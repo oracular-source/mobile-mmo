@@ -53,6 +53,7 @@ K    ember_pit    0   #5a2414 pit
 L    palisade     0   #5a4030 border wall
 Z    drained      1   #2a2f36 floor ground
 j    rail_fence   0   #7a5a3a border
+Q    rail_gate    0   #8a6a4a border
 `;
 // Objects with a footprint (w x h tiles, top-left at x y). blocks: 1 = solid. on: tag every footprint tile must have.
 // clear: tiles of open ground kept around it. door: side that must touch open ground (S = bottom middle, - = none).

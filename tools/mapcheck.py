@@ -95,7 +95,7 @@ def check(m, tiles, objs):
         elif k == 'label': pass
         elif k == 'critter': critters.append(dict(kind=t[1], x=float(t[2]), y=float(t[3])))
         elif k == 'npc':   # townsfolk (v0.158): a known kind standing on open ground
-            if t[1] not in ('smith', 'gems', 'bank', 'marrow', 'wizard'): E.append(f'unknown townsperson: {t[1]}')
+            if t[1] not in ('smith', 'gems', 'bank', 'marrow', 'wizard', 'fisher'): E.append(f'unknown townsperson: {t[1]}')
             npcs.append((t[1], float(t[2]), float(t[3])))
         else: E.append(f'unknown line: {" ".join(t)}')
     # critters (v0.49): known kinds, on the map; frogs on open ground by water, moths near a light

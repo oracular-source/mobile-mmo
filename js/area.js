@@ -609,7 +609,8 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ drawStoneWall(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty)}
       else if(n==='pillar')drawColumn(R,g,bx,by,ah(tx,ty,17));
       else if(n==='palisade'){const isP=(x,y)=>name(x,y)==='palisade';drawPalisade(R,bx,by,isP(tx-1,ty),isP(tx+1,ty),tx,ty)}
-      else if(n==='rail_fence'){const isJ=(x,y)=>{const m=name(x,y);return m==='rail_fence'||m==='palisade'||m==='stone_wall'},isR=(x,y)=>name(x,y)==='rail_fence';drawRailFence(R,g,bx,by,isJ(tx-1,ty),isJ(tx+1,ty),isR(tx,ty-1),isR(tx,ty+1),tx,ty)}
+      else if(n==='rail_fence'){const isJ=(x,y)=>{const m=name(x,y);return m==='rail_fence'||m==='rail_gate'||m==='palisade'||m==='stone_wall'},isR=(x,y)=>name(x,y)==='rail_fence';drawRailFence(R,g,bx,by,isJ(tx-1,ty),isJ(tx+1,ty),isR(tx,ty-1),isR(tx,ty+1),tx,ty)}
+      else if(n==='rail_gate'){const isG=(x,y)=>name(x,y)==='rail_gate';drawRailGate(R,g,bx,by,isG(tx-1,ty),isG(tx+1,ty),tx,ty)}
       else if(n==='earth_wall'||n==='rat_hole'){} // drawn earlier as one shape (paintEarthWalls, v0.74)
       else if(n==='dirt_pile')drawDirtPile(R,bx,by,ah(tx,ty,14));
       else if(n==='bridge')drawBridge(R,bx,by,name(tx,ty-1)!=='bridge',name(tx,ty+1)!=='bridge');
@@ -1077,8 +1078,8 @@ function drawDirtPile(R,bx,by,r){
 // The old plank bridge on the north road: boards across the creek, a rail on each side.
 function drawBridge(R,bx,by,topEnd,botEnd){
   R(bx,by,16,16,AP.plankDk);
-  // (heart pass, v0.59) old planks: one in a few has gone, showing the dark water under it, and the odd one is a shade off
-  for(let y=0;y<16;y+=3){const r=ah(bx,by+y,61);if(r<0.12){R(bx+1,by+y,14,2,'#0d1a22');R(bx+3,by+y+1,4,1,AP.waterHi);continue}
+  // Old planks, the odd one a shade off (v0.190, owner: no missing planks, the gaps looked broken and weird)
+  for(let y=0;y<16;y+=3){const r=ah(bx,by+y,61);
     R(bx,by+y,16,2,r>0.8?'#5e4632':AP.plank);R(bx,by+y,16,1,AP.plankHi);R(bx+5+((y/3)%2)*6,by+y,1,2,AP.plankDk)}
   R(bx,by,1,16,AP.out);R(bx+15,by,1,16,AP.out);
   if(topEnd){R(bx,by-3,2,5,AP.woodDk);R(bx+14,by-3,2,5,AP.woodDk);R(bx,by-3,2,1,AP.moss)}if(botEnd){R(bx,by+13,2,4,AP.woodDk);R(bx+14,by+13,2,4,AP.woodDk);R(bx+14,by+16,2,1,AP.moss)}
@@ -1194,6 +1195,21 @@ function drawRailFence(R,g,bx,by,l,rt,up,dn,tx,ty){
       if(ah(tx,ty,161+i)<0.4)R(x0+3+Math.floor(ah(tx,ty,163+i)*8),yy+1,2,1,AP.plankDk)})} // a knot or split in the rail
   post(bx+7,by,13);
   if(ah(tx,ty,165)<0.35)R(bx+3,by+13,3,1,AP.moss)}
+// Paddock gate (v0.190, owner: the horses looked stuck with no way in or out): a farm gate in the paddock's front fence,
+// shut. What makes it read (refs: pixel farm gate, video game fence gate): a stout hinge post at its outer end, a frame of
+// two rails with upright stiles, a diagonal brace (the Z of a farm gate), and an iron latch where the two leaves meet.
+// A two-tile gate is two leaves meeting in the middle; a one-tile gate is one leaf.
+function drawRailGate(R,g,bx,by,l,rt,tx,ty){
+  g.fillStyle='rgba(0,0,0,0.3)';g.fillRect(bx,by+13,16,2);
+  const hingeLeft=!l; // the hinge is on the side away from the other leaf
+  [2,9].forEach(y=>{R(bx,by+y-1,16,4,AP.out);R(bx,by+y,16,2,AP.plankHi);R(bx,by+y+1,16,1,AP.plank)}); // top and bottom rails
+  [1,14].forEach(x=>{R(bx+x-1,by+1,3,12,AP.out);R(bx+x,by+2,1,10,AP.plankHi)}); // stiles at both ends of the leaf
+  for(let k=0;k<9;k++){const x=hingeLeft?bx+2+k:bx+13-k,y=by+10-k*0.8|0;R(x,y,2,2,AP.out);R(x,y,1,1,AP.plank)} // the brace, low at the hinge
+  const hx=hingeLeft?bx:bx+14;R(hx-1,by-2,4,16,AP.out);R(hx,by-1,2,14,AP.wood);R(hx,by-1,1,14,AP.woodHi);R(hx,by-1,2,1,AP.plankHi); // hinge post
+  R(hingeLeft?bx+2:bx+11,by+3,3,1,AP.iron);R(hingeLeft?bx+2:bx+11,by+10,3,1,AP.iron); // hinge straps
+  if(!rt&&l||rt&&!l){} // two-leaf gate: the latch sits where they meet
+  if(l){R(bx,by+5,2,3,AP.out);R(bx,by+6,1,1,AP.ironHi)} // latch on the meeting edge
+}
 function drawStoneWall(R,g,bx,by,n,s,e,w,tx,ty){
   const hz=e||w||!(n||s),L=w?bx:bx+3,Rx=e?bx+16:bx+13,brick=(x0,y0,ww,hh)=>{R(x0,y0,ww,hh,AP.cst);for(let yy=0;yy<hh;yy+=4){R(x0,y0+yy+3,ww,1,AP.cstMor);const off=((ty*4+yy)/4)%2?4:0;for(let xx=x0+((x0+off)%8?8-((x0+off)%8):0);xx<x0+ww;xx+=8)R(xx,y0+yy,1,3,AP.cstMor)}};
   const top=(x0,y0,ww,hh)=>{R(x0-1,y0-1,ww+2,hh+1,AP.out);R(x0,y0,ww,hh,AP.cstHi);R(x0,y0,ww,1,'#9a9aa4');for(let xx=x0+5+Math.floor(ah(tx,ty,61)*3);xx<x0+ww-1;xx+=6+Math.floor(ah(xx,ty,62)*3))R(xx,y0+1,1,hh-1,AP.cstMor);

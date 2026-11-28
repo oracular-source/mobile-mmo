@@ -94,7 +94,7 @@ NPC['marrow'] = dict(name='Marrow the Peddler', job='Buys junk, sells orbs', fra
 "..DDDDDDDD..o",
 "...ww..ww...o",
 "...ww..ww...o",
-"...OO..OO...o"],None], pal={'P':'#b0965e','R':'#8a3a2a','r':'#6a2a20','T':'#4a3a2a','h':'#6a5a4a','D':'#5a5a3a','y':'#3a2818','I':'#5a5652','o':'#6e4a2a'})
+"...OO..OO...o"],None], pal={'P':'#b0965e','R':'#8a3a2a','r':'#6a2a20','T':'#4a3a2a','h':'#6a5a4a','H':'#3e2a1c','D':'#5a5a3a','y':'#3a2818','I':'#5a5652','o':'#6e4a2a'})
 # The wizard (main quest): long white beard to the belt, deep violet robe with gold stars, tall bent hat, a staff
 # with a glowing orb (he talks to you through his scrying orb).
 NPC['wizard'] = dict(name='The wizard', job='Main quest; sells horses on the side', frames=[[
@@ -115,12 +115,34 @@ NPC['wizard'] = dict(name='The wizard', job='Main quest; sells horses on the sid
 "..VVVVVVVVo..",
 "...OO..OO.o.."],None], pal={'U':'#3a3a8a','Y':'#e8c850','B':'#ece8e0','V':'#4a2a6a','M':'#7ab8ff','o':'#6e4a2a'})
 
+# The fisher (v0.190, map lane, owner Nov 28: a person fishing at the crossroads creek instead of a rod standing up on its
+# own; he'll give the first hint of where Ironshell hides). Reads by: a wide straw hat, a grey beard, sitting low on a little
+# stool with his knees up, a rod held out over the water to his right with the line dropping to a red float.
+# References: seated pixel anglers, relaxed with shoulders slumped, head tilted toward the line.
+NPC['fisher'] = dict(name='Old Wick', job='Fishes the crossroads creek', frames=[[
+".............",
+".............",
+"..HHHHHHHH...",
+"...hhhhhh....",
+"...sesses....",
+"...gggggg....",
+"..VVggggVV...",
+".sVVVVVVVVs..",
+"..VVVVVVVVs..",
+"..ss.VV.ss...",
+"..ww....ww...",
+"..ww....ww...",
+"..OO.TT.OO...",
+".....TT......",
+".....TT......",
+"............."]], pal={'H':'#c8a85a','h':'#8a6e38','g':'#9a948a','V':'#4a5a3a','T':'#5a3e28','o':'#6e4a2a','r':'#c0302a','R':'#e8e2d0'})
+
 # ---- Draft 2 (owner notes, Nov 28): real idle loops instead of two-frame twitches, drawn on a taller grid so a coin,
 # a lifted hat or sparks can rise above the head. Grid 17 x 24 fill (19 x 26 with outline); the body sits at BX, BY.
 # Glow pixels (GLOW) are drawn without an outline so sparks and motes read as light.
 GW, GH, BX, BY = 17, 24, 2, 8
-GLOW = set('*+~^')
-GLOWPAL = {'*':'#fff6c8','+':'#ffe070','~':'#9ad8ff','^':'#d8b0ff'}
+GLOW = set('*+~^|')  # | (v0.190): the fisher's line, thin with no outline
+GLOWPAL = {'*':'#fff6c8','+':'#ffe070','~':'#9ad8ff','^':'#d8b0ff','|':'#b8b0a0'}
 def frame(id, body_mods=None, over=None, bob=0, drop=()):
     rows=[list(r.ljust(13,'.')) for r in NPC[id]['frames'][0]]
     for (x,y),c in (body_mods or {}).items(): rows[y][x]=c
@@ -183,26 +205,35 @@ def loop(id):
            (frame(id,eye,{**big(10,5),**glass}),400),
            (frame(id,eye,big(10,5)),200),
            (frame(id,{**base,(10,9):'s',(10,10):'m'}),300)]
-    if id=='bank':    # flicks a coin high over his head, spinning (face, edge, face...), catches it, eyes follow it
-        hand=(11,10); F=[(frame(id),900)]
-        path=[-2,-6,-10,-13,-15,-16,-15,-13,-10,-6,-2]
+    if id=='bank':    # flicks a coin high over his head, spinning (face, edge, face...), catches it, eyes follow it.
+        # v0.190 (owner: a bit more animation): his arm dips, then snaps up to flick it, stays up a moment, then waits open-handed.
+        F=[(frame(id),900)]
+        dip={(10,9):'R',(10,10):'R',(11,10):'.',(10,11):'s'}                      # arm dropped, hand low by his hip
+        F.append((frame(id,dip,{B(11,11):'Y'}),180))
+        up={(10,10):'R',(11,10):'.',(10,9):'s',(11,8):'s',(11,7):'s'}              # arm snapped up beside his head
+        ready={(11,10):'.',(10,9):'s'}                                             # hand open in front, waiting
+        path=[-6,-10,-13,-15,-16,-15,-13,-10,-6,-3]
         for k,dy in enumerate(path):
-            x,y=B(*hand); y+=dy; o={}
+            x,y=B(11,10); y+=dy; o={}
             if k%2==0: o={(x,y):'Y',(x+1,y):'Y',(x,y+1):'Y',(x+1,y+1):'Y'}   # face on
             else: o={(x,y):'+',(x,y+1):'+'}                                  # edge on: a thin bright line
-            mods={(11,10):'.',(10,9):'s'} if k<len(path)-1 else {}
+            mods=dict(up if k<2 else ready)
             if dy<=-10: mods.update({(4,3):'L',(7,3):'L'})                    # glasses glint as he looks up
             F.append((frame(id,mods,o),80))
-        F.append((frame(id,{},{B(11,9):'*'}),160)); F.append((frame(id),700))
+        F.append((frame(id,{**ready},{B(11,9):'*'}),160)); F.append((frame(id),700))
     if id=='marrow':  # owner (Nov 28): the lifted hat clashed with his pack. Now he reaches up, takes the hat off and holds it
         # at his chest (his hair shows), then puts it back on.
         rows=NPC[id]['frames'][0]
         hat=[(x,y) for y in range(4) for x,c in enumerate(rows[y].ljust(13,'.')) if c=='T']
         reach={(11,7):'.',(11,4):'s',(11,5):'s',(11,6):'s',(11,3):'s'}
+        # v0.190 (owner: the hair didn't read): a plain short haircut, a rounded cap of dark brown over the head with short
+        # sideburns, the pack's frame showing either side of it.
         off={}
         for x,y in hat:
-            if y==3: off[(x,y)]='h' if 3<=x<=8 else ('P' if x in (1,10) else '.')
+            if y==3: off[(x,y)]='H' if 3<=x<=8 else ('P' if x in (1,10) else '.')
+            elif y==2: off[(x,y)]='H' if 4<=x<=7 else 'P'
             else: off[(x,y)]='P'
+        off[(3,4)]='H';off[(8,4)]='H'
         chest={B(5,7):'T',B(6,7):'T',B(7,7):'T',B(5,8):'T',B(6,8):'T',B(7,8):'T'}
         for x in range(3,10): chest[B(x,9)]='T'
         chest[B(10,9)]='s'
@@ -218,6 +249,22 @@ def loop(id):
                 t=(k+m*3)%n; mx=ox+(-1,1,0)[m]+(1 if t%4==2 else 0); my=oy-2-t
                 if my>=0 and t<7: o[(mx,my)]='^' if m==1 else '~'
             F.append((frame(id,{},o),150))
+    if id=='fisher':  # the rod runs from his hands up and out to the right; the line drops to a red float that bobs,
+        # dips under now and then (the tip twitches), and he tugs, then settles. Coordinates on the 17 x 24 grid.
+        def rod(tip_dy=0):
+            o={}
+            pts=[(13,15),(14,14),(14,13),(15,12),(15,11),(16,10),(16,9+tip_dy)]   # the rod, from his hand up to the tip
+            for x,y in pts: o[(x,y)]='o'
+            return o
+        def line(fy,tip_dy=0,dip=False):
+            o={}
+            for y in range(10+tip_dy,fy): o[(16,y)]='|'  # the line: one pale pixel wide, no outline
+            if dip: o[(16,fy)]='~'                                      # the float just under: a ripple
+            else: o[(16,fy)]='r'
+            return o
+        base=lambda fy,td=0,dip=False:{**rod(td),**line(fy,td,dip)}
+        F=[(frame(id,{},base(19)),900),(frame(id,{},base(20)),500),(frame(id,{},base(19)),900),(frame(id,{},base(20)),500),
+           (frame(id,{},base(20,1,True)),180),(frame(id,{},base(19,1)),160),(frame(id,{},base(18,-1)),300),(frame(id,{},base(19)),1100)]
     return F
 
 if __name__=='__main__':
@@ -245,6 +292,7 @@ LINES = {
   'gems': ["An orb, a steady hand and a good eye. That's all enchanting is.", "Plus five is as far as any steel will take it. I've tried.", "Hold still, the light's just right."],
   'bank': ["Your things are safe with me. Safer than with you, out there.", "Deposits, withdrawals. No questions asked. Well, a few.", "Heads I keep it, tails you lose."],
   'marrow': ["Rat whiskers, beetle shells, old bones... bring them to me, I buy it all.", "They say Old Gnawbone ate a whole cart once. Wheels and all.", "Orbs? I've a few. Not cheap, mind."],
+  'fisher': ["Shh. You'll scare the fish.", "Big beetle lives up past the reeds, north-east, by a still pond. Shell like an anvil. I don't fish there any more.", "Twenty years on this creek. Caught a boot once. Good boot."],
   'wizard': ["Ah, you're up. The dead won't stay buried; my orb will call you when I need you.", "Horses? Yes, I sell them. Don't ask why.", "Mind the orb. It bites."],
 }
 def export(path='js/data/townsfolk.js'):

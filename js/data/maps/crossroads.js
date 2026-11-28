@@ -53,6 +53,9 @@ MAPS.crossroads = {
     'TTTTTTTTTTTTTTTTT,,,,,,,,==,,,,,,,,TTTTT,TTTT,T,',
   ],
   things: `
+# v0.190 (owner: no rod standing up on its own): Old Wick fishes the creek from its north bank, water to his right and in
+# front; tap him and he talks (one of his lines points to Ironshell's pond in the north-east corner).
+npc fisher 34.8 8.7
 # v0.183 seamless border with the graveyard (owner: one or two staggered hints, not a forest of them): two dead trees by the
 # west road, one each side, a few steps in from the edge (tiles 8,26 and 5,35). The edge itself matches the graveyard's.
 obj campfire 20 25
@@ -102,7 +105,6 @@ spawn beetle 3 36 6
 obj town_gate 23 38   # v0.168: a stone gatehouse in a stone wall (matches Town 1's wall), gate open; v0.172: 6 x 4 footprint, the same gatehouse as in Town 1, walk through the arch
 obj wagon 11 32
 obj fallen_log 19 27
-obj fishing_rod 26 10
 fog 3 10 17 8
 # critters: moths at every light, crows on the signpost and the wagon, frogs on the creek banks, an owl over the
 # crossing, fireflies over the marsh, rabbits in the meadows that bolt for the trees

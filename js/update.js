@@ -102,6 +102,7 @@ function update(dt){
       if(!m.dead){m.dots=m.dots.filter(d=>d.id!=='bleed');m.dots.push({id:'bleed',name:'Bleed',t:tr.bleedT||12,next:3,dmg:tr.bleed})}}
     else if(tr.t<=0){traps.splice(i,1);log('Your '+tr.name+' rusts away.','#9aa')}}
   if(decoy){decoy.t-=dt;if(decoy.t<=0){burst(decoy.x,decoy.y-6,'#c8a0ff',8);decoy=null;log('Your Phantasm fades.','#9aa')}}
+  tickBubbles(dt); // v0.190: bubbles fade everywhere, not only on the old Gate Road
   if(zoneId==='over'){updateNPCs(dt);updateCritters(dt);}
   folkWalkUp(); // walked up to a townsperson you tapped: they talk and open their service
   {const CAc=curArea();if(CAc)updateAreaCritters(CAc,dt);} // area critters (v0.49)

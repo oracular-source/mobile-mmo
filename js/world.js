@@ -19,7 +19,8 @@ function say(o,text,force){
   if(!force&&o.quietUntil&&now<o.quietUntil)return;
   o.quietUntil=now+(force?3:20);
   for(let i=bubbles.length-1;i>=0;i--)if(bubbles[i].o===o)bubbles.splice(i,1);
-  bubbles.push({o:o,text:text,t:0});log(o.name+' says, "'+text+'"','#d8c8ff');
+  if(o===player||Math.hypot(o.x-player.x,o.y-player.y)<=BUBBLE_NEAR)bubbles.push({o:o,text:text,t:0}); // far off: chat log only
+  log(o.name+' says, "'+text+'"','#d8c8ff');
 }
 let chatT=12;
 // Townsfolk (v0.158, Town 1): who's standing near you. nearFolk('smith') is how the repair, enchant, bank and sell buttons
@@ -41,8 +42,14 @@ function updateNPCs(dt){
   });
   chatT-=dt;
   if(chatT<=0){chatT=rr(22,38);const near=npcs.filter(n=>dist(n,player)<120);if(near.length){const n=pick(near);say(n,pick(LINES[n.kind]))}}
-  for(let i=bubbles.length-1;i>=0;i--){bubbles[i].t+=dt;if(bubbles[i].t>4)bubbles.splice(i,1)}
 }
+// Speech bubbles (v0.190, owner: they never went away outside the old Gate Road, in multiplayer too). Every bubble counts down
+// every tick wherever you are: it stays long enough to read (about 2.5 s plus a little per letter, 3 to 8 s) and fades over its
+// last half second. A townsperson's or other speaker's bubble only shows while you're close (BUBBLE_NEAR), and goes when you walk off.
+const BUBBLE_NEAR=110;
+const bubbleLife=b=>Math.max(3,Math.min(8,2.5+b.text.length*0.06));
+function tickBubbles(dt){for(let i=bubbles.length-1;i>=0;i--){const b=bubbles[i];b.t+=dt;
+  if(b.t>bubbleLife(b)||(b.o!==player&&Math.hypot(b.o.x-player.x,b.o.y-player.y)>BUBBLE_NEAR*1.4))bubbles.splice(i,1)}}
 // Any campfire: the old Gate Road one, or a campfire in a map-file area (the crossroads). v0.38: areas count too.
 // The chapel road's wayside shrine (v0.62) is a rest spot too.
 const nearFire=()=>{const A=curArea();if(A)return A.flames.some(f=>f.camp&&Math.hypot(player.x-f.x,player.y-f.y)<48)||(A.rests||[]).some(r=>Math.hypot(player.x-r.x,player.y-r.y)<44);return zoneId==='over'&&Math.hypot(player.x-CAMPFIRE.x,player.y-CAMPFIRE.y)<48};
@@ -767,7 +774,7 @@ function updateAreaCritters(A,dt){
       // (Town 1 draft 2) the wizard's horses in their paddock: graze, lift the head, swish the tail, now and then amble a
       // few steps (a horse tied at the rail stays put). They're tame: come close and they lift their heads and turn to look at you, they never bolt.
       if(c.coat===undefined){c.coat=(A.crit.filter(q=>q.kind==='horse').indexOf(c))%3;c.pose='graze';c.hop=vr(1,4)}
-      c.hop-=dt;if(c.walk>0){c.walk-=dt;const nx=c.x+c.vx*dt,ny=c.y+c.vy*dt;if(blocked(nx+c.dir*10,ny)||blocked(nx,ny)||Math.hypot(nx-c.hx,ny-c.hy)>26)c.walk=0;else{c.x=nx;c.y=ny}}
+      c.hop-=dt;if(c.walk>0){c.walk-=dt;const nx=c.x+c.vx*dt,ny=c.y+c.vy*dt;if(blocked(nx+c.dir*10,ny)||blocked(nx,ny)||Math.hypot(nx-c.hx,ny-c.hy)>14||A.crit.some(q=>q!==c&&q.kind==='horse'&&Math.abs(q.x-nx)<26&&Math.abs(q.y-ny)<16))c.walk=0; /* v0.190: never walk into another horse */else{c.x=nx;c.y=ny}}
       const near=d<52&&player.dead<=0;
       if(near){c.pose='stand';c.dir=player.x>c.x?1:-1;c.walk=0}
       else if(c.hop<=0){c.hop=vr(2,6);const r=Math.random();

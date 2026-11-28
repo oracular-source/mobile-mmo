@@ -29,7 +29,7 @@ MAPS.town1 = {
     'TTTT,TT,,W,,,,,:ssssssssss,j,,,,W,,TTT,,,T',
     'TT,TTTT,,W,,,,:,ssssssssss,j,,,,W,,TTTTT,T',
     'TTTTT,T,,W,,,,,,,ssssssss,,j,,,,W,,TTTTTTT',
-    'TTTTTT,T,W,,,,,,,ssssssss,,jjjjjW,TT,TTTTT',
+    'TTTTTT,T,W,,,,,,,ssssssss,,jQQjjW,TT,TTTTT',
     'TTT,TTTT,W,,,,,,,:ssssss,,,,,,,,W,,TTT,T,T',
     'TTT,TTTT,WW,,,,,,:,:ss:,,,,,,,,WW,TTT,TTTT',
     ',,T,,TT,T,W,,,,,,::,,,:,,,,,,,,W,TTTTTTT,T',
@@ -80,10 +80,12 @@ obj orb_stand 20 24 half
 # south-east: the wizard's stable, and his paddock against the town wall (your first mount comes from here)
 obj stable 23 25
 obj hay_bale 31 19
-obj trough 29 22
-critter horse 29.6 21.0
-critter horse 30.8 21.7
-critter horse 28.8 20.0
+obj trough 30 22
+# v0.190 (owner: the horses stood on each other and looked stuck): two horses (three was a crowd in a 4 x 4 paddock with
+# the hay and the trough), room between them, clear of the trough and bale, and a shut farm
+# gate in the paddock's front fence (two leaves, tiles 28-29 on the bottom rail, the trough moved aside so the way through is clear) so there's a way in and out
+critter horse 28.9 20.1
+critter horse 30.7 21.3
 # townsfolk (v0.158): each stands at their station; tap one for their service
 npc smith 15.5 16.8
 npc gems 12.6 18.7
