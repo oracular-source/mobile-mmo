@@ -241,7 +241,7 @@ function castGlowStamp(r,col){const k=r+col;if(CGLOW[k])return CGLOW[k];
 const GLOW_TIER={r:[5,7,9],a:[0.5,0.65,0.8],light:[14,20,26]}; // small (under 10 mana), medium (10-19), big (20+)
 const FLASH_T=PPOSE.cast[0]+PPOSE.cast[1]; // an instant spell glows as long as its cast pose lasts
 function glowTier(a){const m=a.mana||0;return m>=20?2:m>=10?1:0}
-function castGlowDraw(){const c=player.castTip;if(!c)return;const p=c.p,T=c.tier,r=Math.max(2,Math.round(2+(GLOW_TIER.r[T]-2)*p));
+function castGlowDraw(o){const c=(o||player).castTip;if(!c)return;const p=c.p,T=c.tier,r=Math.max(2,Math.round(2+(GLOW_TIER.r[T]-2)*p));
   lx.globalCompositeOperation='lighter';lx.globalAlpha=0.25+(GLOW_TIER.a[T]-0.25)*p;lx.drawImage(castGlowStamp(r,c.col),c.x-r,c.y-r);lx.globalCompositeOperation='source-over';
   lx.globalAlpha=Math.min(1,0.4+p);lx.fillStyle='#fffbe8';lx.fillRect(c.x,c.y,1,1);
   if(T===2&&p>0.5){lx.globalAlpha=Math.min(1,(p-0.5)*2);lx.fillRect(c.x-1,c.y,3,1);lx.fillRect(c.x,c.y-1,1,3)}lx.globalAlpha=1}
@@ -249,7 +249,7 @@ function castGlowDraw(){const c=player.castTip;if(!c)return;const p=c.p,T=c.tier
 // lights a very small soft glow round the weapon's head in the class colour. It rises through the wind-up, peaks on the
 // strike and fades. Tiny on purpose: it happens constantly; it can grow later (big hits, the gleam idea on the board).
 const AURA={r:3,a:0.55,t:PPOSE.main[0]+PPOSE.main[1]+0.12}; // radius px, peak strength, seconds
-function auraDraw(){const c=player.atkTip;if(!c)return;const s=Math.sin(Math.PI*Math.min(1,c.p));
+function auraDraw(o){const c=(o||player).atkTip;if(!c)return;const s=Math.sin(Math.PI*Math.min(1,c.p));
   lx.globalCompositeOperation='lighter';lx.globalAlpha=AURA.a*s;lx.drawImage(castGlowStamp(AURA.r,c.col),c.x-AURA.r,c.y-AURA.r);
   lx.globalCompositeOperation='source-over';lx.globalAlpha=1}
 // Ability flair drawing (in the world, before the lighting, like the mob slashes).

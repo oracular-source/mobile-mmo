@@ -425,9 +425,16 @@ function render(){
     }
     // Your partner: their class's look and weapon, walking or sitting, a glow while they cast (multiplayer step 1, js/net.js).
     if(e.net){const im=peerImg(e),wf=walkFrame(im,e.walk,e.moving&&!e.sit),fo=im&&im.fo||0;
-      shadow(Math.round(e.x)+(e.dir<0?-fo:fo),e.y,5);if(net.quiet)lx.globalAlpha=0.5;
-      drawSprite(wf.im,e.x,e.y+1,e.dir,wf.bob,e.sit);lx.globalAlpha=1;
-      if(e.cast){lx.fillStyle=e.cast.col||'#cfc8b2';const k=Math.floor(time*10)%4;lx.fillRect(Math.round(e.x)+e.dir*6,Math.round(e.y)-11-k%2,1,1);lx.fillRect(Math.round(e.x)+e.dir*5,Math.round(e.y)-13+k%2,1,1)}
+      shadow(Math.round(e.x)+(e.dir<0?-fo:fo),e.y,5);if(net.quiet||e.quiet)lx.globalAlpha=0.5;
+      const pp=e.sit?null:peerPose(e,im),mv=e.moving&&!e.sit; // their attack or cast pose (v0.172), legs keep walking
+      if(pp)drawPose(mv&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,e.x,e.y+1,e.dir);else drawSprite(wf.im,e.x,e.y+1,e.dir,wf.bob,e.sit);lx.globalAlpha=1;
+      // The staff tip (or hand) of the pose, for their channel glow and weapon aura, worked out the same way as yours.
+      const tipAt=(dx0,dy0)=>{if(pp&&pp.tip){const pim=mv&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(e.x)-(e.dir<0?pim.w-1-pp.ax:pp.ax),dy=Math.round(e.y+1)-pim.h+(pp.by||0)+(pim.by||0);
+        return{x:e.dir<0?dx+pim.w-1-pp.tip[0]:dx+pp.tip[0],y:dy+pp.tip[1]}}return{x:Math.round(e.x)+e.dir*dx0,y:Math.round(e.y)-dy0}};
+      const flE=e.flash?time-e.flash.t0:9;if(flE>=FLASH_T||e.cast)e.flash=null;
+      e.castTip=null;if((e.cast||e.flash)&&!e.sit){const q=tipAt(6,10);e.castTip={x:q.x,y:q.y,p:e.cast?Math.max(0,Math.min(1,e.cast.p||0)):1-flE/FLASH_T,col:(e.cast||e.flash).col||'#cfc8b2',tier:1}}
+      const auE=e.aura?time-e.aura.t0:9;if(auE>=AURA.t||e.cast)e.aura=null;
+      e.atkTip=null;if(e.aura&&!e.sit){const q=tipAt(7,8);e.atkTip={x:q.x,y:q.y,p:auE/AURA.t,col:e.aura.col}}
       return}
     if(e===decoy){lx.globalAlpha=0.45;drawSprite(playerImg(),e.x,e.y+1,e.dir,0,false);lx.globalAlpha=1;return}
     if(e===pet||e===pet2||e.rpet){const im=IMG[e.img||'pet']||IMG.pet; // rpet: your partner's pet
@@ -525,7 +532,7 @@ function render(){
   lights.forEach(l=>{if(l.w>0){lx.globalAlpha=l.w/255;lx.drawImage(lightStamp(l.r,amb,'warm'),l.x-l.r-1,l.y-l.r-1)}if(l.c>0){lx.globalAlpha=l.c/255;lx.drawImage(lightStamp(l.r,amb,'cool'),l.x-l.r-1,l.y-l.r-1)}}); // c = cold daylight
   lx.restore();
   drawGlows();
-  lx.save();lx.translate(-camX,-camY);fxDrawLit();castGlowDraw();auraDraw();if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
+  lx.save();lx.translate(-camX,-camY);fxDrawLit();castGlowDraw();auraDraw();peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
   cx.setTransform(1,0,0,1,0,0); // back to screen pixels for the crisp text layer
   // Crisp text layer
   cx.textAlign='center';cx.textBaseline='middle';

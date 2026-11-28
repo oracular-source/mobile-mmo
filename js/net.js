@@ -209,10 +209,38 @@ function netMsg(d){
   if(d.t==='s'){peerUpsert(d);return}
   if(authIn(d)||mirrorIn(d)||partyIn(d))return;
   const p=peers.get(d.f);if(!p)return;
-  if(d.t==='c'){if(p.z===zoneId){burst(p.x,p.y-10,d.col||'#cfc8b2',6,true);floatText(p.x,p.y-24,d.n,d.col||'#cfc8b2',false,'word')}return}
+  if(d.t==='c'){if(peerHere(p))peerMove(p,d);return}
   if(d.t==='say'&&typeof d.text==='string'){const t=d.text.slice(0,120);if(peerHere(p))say(p,t,true);else log(p.name+' says, "'+t+'"','#d8c8ff')}}
-// Called when you cast anything (js/combat.js applyAbilityCore): the others see a spark and the spell's name.
-function netCast(a){if(net.state!=='on'||simState.busy||!a)return;netSend({t:'c',n:a.name,col:a.col})}
+// Called when you cast anything (js/combat.js applyAbilityCore): the others see the move as you do (v0.172): your attack or
+// cast pose, the weapon aura on a basic attack, the swing arc or thrust of an ability, a spell's beam to its target and a
+// burst where it lands. Only what the move looks like goes out (who it hit and for how much is the monster's business).
+// Short keys: main attacks go out every swing.
+function netCast(a,t){if(net.state!=='on'||simState.busy||!a)return;
+  const main=a===ABI[loadout[0]],phys=!!((a.melee||a.shot)&&(a.tgt||a.kind==='cleave')),tg=t&&!t.dead&&t!==player?t:null;
+  const d={t:'c',n:a.name,col:a.col,mn:main?1:0,ph:phys?1:0,ins:a.cast>0?0:1,ml:a.melee?1:0};
+  if(a.kind==='cleave')d.cr=Math.round(a.radius||16);
+  if(tg){d.tx=Math.round(tg.x);d.ty=Math.round(tg.y);if(a.beam||a.shot)d.bm=a.beam||'#9fd0d0'}
+  if(phys&&main)d.au=weaponShown()?1:0;
+  netSend(d)}
+// Another player's move, drawn on your phone (the same pose timings and looks as yours, js/anim.js).
+function peerMove(p,d){const im=peerImg(p),P=im&&im.poses,main=!!d.mn,phys=!!d.ph;
+  let k=null;if(P){if(phys)k=!main&&P.skill?'skill':P.main?'main':null;else if(P.cast)k='cast'}
+  if(k)p.pose={k:k,t0:time};
+  const tx=+d.tx,ty=+d.ty,hasT=isFinite(tx)&&isFinite(ty)&&d.tx!=null;
+  if(hasT)p.dir=tx<p.x?-1:1; // face what they hit
+  if(main&&phys){if(d.au){const cw=CLASS_WEAPON[p.cls];p.aura={t0:time,col:cw&&cw[1]||'#ffd27a'}}return} // basic attack: pose and aura only, no words
+  if(d.bm&&hasT){beams.push({x1:p.x,y1:p.y-8,x2:tx,y2:ty-6,t:0,col:d.bm});burst(tx,ty-6,d.bm,6)}
+  if(d.ml&&d.cr){fxo.push({k:'parc',x:p.x,y:p.y-7,dir:p.dir,r:Math.min(13,d.cr*0.6),t:0,life:0.2})}
+  else if(d.ml&&hasT){const dx=tx-p.x,dy=ty-p.y,q=Math.hypot(dx,dy)||1;fxo.push({k:'pthrust',x:p.x+dx/q*6,y:p.y-8+dy/q*2,ux:dx/q,uy:dy/q,t:0,life:0.16});fxBits(tx,ty-8,['#fff4dc','#ffd27a'],3,22,4,0.5)}
+  if(!phys&&k==='cast'&&d.ins)p.flash={t0:time,col:d.col||'#cfc8b2'};
+  if(!d.ml&&!d.bm)burst(p.x,p.y-10,d.col||'#cfc8b2',6,true);
+  floatText(p.x,p.y-24,d.n,d.col||'#cfc8b2',false,'word')}
+// The pose frame to draw for another player right now, or null (their cast holds the cast pose, like yours).
+function peerPose(p,img){const P=img&&img.poses;if(!P)return null;
+  if(p.cast&&P.cast)return P.cast[1];
+  const q=p.pose;if(!q||!P[q.k])return null;const e=time-q.t0,T=PPOSE[q.k];
+  if(e<0||e>=T[0]+T[1]){p.pose=null;return null}
+  return P[q.k][e<T[0]?0:1]}
 function netSay(text){text=(text||'').trim().slice(0,120);if(!text||net.state!=='on')return;netSend({t:'say',text:text});
   for(let i=bubbles.length-1;i>=0;i--)if(bubbles[i].o===player)bubbles.splice(i,1);
   bubbles.push({o:player,text:text,t:0});log('You say, "'+text+'"','#d8c8ff')}
