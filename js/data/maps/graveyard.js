@@ -38,9 +38,9 @@ MAPS.graveyard = {
     ',:,,,,,,,#..::::...........::::::.....t..#,,,,,,',
     ',:,,,::::/:::::..++.+........::::::......#,,t,,,',
     ',::::::::/::::.........t...t...::::::::..#,,,,,,',
-    ',,,,,,,,,#.....o.++.+............::::::::G===,,T',
-    ',,TTTTTT,#...........................::::G====,,',
-    'TTTTTTTT,#.++.++.+o.+.+.+.+.o.+.+.+......#,====,',
+    ',,,,,,,,,#.....o.++.+............::::::::G::=,,T',
+    ',,TTTTTT,#...........................::::G:===,,',
+    'TTTTTTTT,#.++.++.+o.+.+.+.+.o.+.+.+......#,=:==,',
     'TTTTTTT,,#...............................#,,,===',
     'TTTTTTT,,#x.....t.....+.+.+.o.+.+.+.+.+..#,,,,==',
     'TTTTTTT,,#.t..t..........................#,,,:,,',
@@ -52,6 +52,8 @@ MAPS.graveyard = {
     'TTTTTTTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTTT,TTTTTTTTT',
   ],
   things: `
+# v0.187 (owner: the road should ease into the graveyard): the road's last tiles before the east gate wear down to dirt path,
+# staggered, so road and path blend instead of meeting in a line at the gate.
 # v0.183 seamless borders: outside the east fence two dead trees (44,30 and 44,41) pick up from the crossroads' two; at the
 # north edge three firs (25,0 33,1 35,0) so the edge matches Wolfwood's mix of firs and leafy trees.
 # landmarks and buildings

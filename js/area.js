@@ -410,7 +410,7 @@ function* paintWaterGen(A,g,groundOf){ // pauses after each water-edge tile
    plus a nudge per ground decides which one shows at each pixel. Natural ground (grass, dead grass, mud, marsh, needles,
    moss, blight, worn paths) meets in loose curves; built ground (roads, floors, stairs, flagstones) keeps a near-straight,
    tidy edge, because people made it. Walking still uses the tiles. Rules in docs/area-rules.md (Natural shapes). */
-const BUILT_GROUND=new Set(['road','floor','stairs','flagstone','dirt_slope','bridge']);
+const BUILT_GROUND=new Set(['floor','stairs','flagstone','dirt_slope','bridge']); // v0.187 (owner): roads are worn dirt, so they get natural edges too
 // One ground's colour at a pixel: the 8 x 8 colour patches are wobbled a little so they never line up in a checker grid
 // (built floors keep their tidy patches).
 // P: the area's patch noise from paintGround (A.patch), passed in rather than shared, so two areas can be mid-build at once.
@@ -488,7 +488,16 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         else if(i===4&&r1<0.2){R(x,y,2,1,'#4a3424');R(x+1,y-1,1,1,'#5a3e28')}else if(i===5&&r1<0.06){R(x,y,3,1,AP.trunkHi);R(x+2,y-1,1,1,AP.trunkHi)}else if(i===5&&r1<0.1)R(x,y,1,1,AP.stone)}
       else if(gname==='grass'){if(i<4){R(x,y,1,2,i%2?AP.ggTuft:AP.ggTuft2);if(i===1)R(x+1,y,1,1,AP.ggTuft)}}
       else if(gname==='dirt_path'||gname==='gate'){if(i<3)R(x,y,1,1,AP.pebble);else if(i===3)R(x,y,2,1,'#4a3e32')}
-      else if(gname==='road'){if(i<3)R(x,y,1,1,AP.roadHi);if(i===4)R(bx,by+4,16,1,AP.rut);if(i===5)R(bx,by+11,16,1,AP.rut)}
+      else if(gname==='road'){
+        // Packed dirt road (v0.187, owner: the old full-width rut lines read as planks laid across the road): grit and a few
+        // stones, and two broken wheel ruts that run ALONG the road (dashes with gaps and a wobble, never straight across a tile).
+        // A two-wide road gets one rut in each tile, so the pair sits a cart's width apart.
+        if(i<3)R(x,y,1,1,AP.roadHi);else if(i===3&&r1<0.5){R(x,y,2,1,AP.rut);R(x,y-1,2,1,AP.roadHi)}
+        if(i===0){const isR=(x,y)=>groundOf(x,y)==='road'||groundOf(x,y)==='bridge',L=isR(tx-1,ty),Rt=isR(tx+1,ty),U=isR(tx,ty-1),D=isR(tx,ty+1);
+          const along=(L||Rt)&&!(U||D)?'h':(U||D)&&!(L||Rt)?'v':(L&&Rt)?'h':'v';
+          const off=along==='h'?(U&&!D?[10]:D&&!U?[5]:[5,11]):(L&&!Rt?[10]:Rt&&!L?[5]:[5,11]);
+          off.forEach((o,k)=>{for(let p=0;p<16;){const len=3+Math.floor(ah(tx*3+k,ty*5+p,90)*6),gap=1+Math.floor(ah(tx+k,ty+p,91)*4),w=Math.round((ah(tx+p,ty*7+k,92)-0.5)*1.6);
+            const n=Math.min(len,16-p);if(along==='h')R(bx+p,by+o+w,n,1,AP.rut);else R(bx+o+w,by+p,1,n,AP.rut);p+=n+gap}})}}
       else if(gname==='mud'){if(i<2)R(x,y,3,1,AP.mudDk);if(i===2&&r1<0.3)R(x,y,1,1,'#3a4a50')}
       else if(gname==='marsh'){const dead=A.tint==='moonlit'; // reeds inside the graveyard are dead and tan, with a few seed heads (v0.49)
         if(i<3){R(x,y-2,1,3,dead?'#5e5638':AP.reed);R(x,y-2,1,1,dead?'#8a7d52':AP.reedHi);if(dead&&i===0&&r1<0.5)R(x,y-4,1,2,'#3b2a1e')}else if(i===3)R(x,y,3,1,AP.water)}
