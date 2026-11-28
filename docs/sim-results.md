@@ -1,5 +1,29 @@
 # Sim results
 
+## Stats pass and Malrec with gear (v0.197, Nov 28, balance chat)
+`python3 tools/dungeon.py --kit --forks ab` (new: `--kit` wears a typical end-of-Zone-1 kit, the best blue for every slot plus the 3 slots where a pink beats it most, Malrec's own drops left out; `--forks a|b|ab` picks every level 10+ choice on that side). One seed, level 15, the whole monastery including the finale, on top of the animation lane's v0.194 boss moves (the Prior and the Bellringer vanish at a quarter health now). Kit on a caster: about 15 INT, 12 WIS, 3 DEX; melee about 20 STR, 11 DEX (Rogue, Ranger, Monk, Bard).
+
+**What changed (v0.189 → v0.197):** mana costs grow with level at half the bar's pace (v0.189); in-fight mana regen now grows with the base bar (was 1 + level/10); WIS adds +3% in-fight regen a point and no longer adds spell power; new DEX (crit, +0.5% a point); every direct hit and heal can crit for 1.5x (base 5%; Rogue and Wizard 7%, Warrior, Paladin, Shadow Knight 4%); STR now counts for bow shots; bots Blink out of / Mana Shield a telegraphed bolt; a geared Bard fights named in melee.
+
+| Class | A: run (min) · Malrec | B: run (min) · Malrec |
+| --- | --- | --- |
+| Druid | 7.2 · W 88s | 7.2 · W 97s |
+| Warrior | 9.3 · W 123s | 8.6 · W 98s |
+| Rogue | 5.3 · W 55s | 5.5 · W 61s |
+| Necromancer | 7.9 · W 153s | 7.9 · W 103s |
+| Cleric | 10.2 · W 165s | 8.0 · W 114s |
+| Enchanter | 11.8 · W 79s | 10.2 · W 111s |
+| Paladin | 12.2 · W 115s | 5.9 · W 80s |
+| Shadow Knight | 8.8 · W 87s | 8.1 · W 83s |
+| Wizard | 6.7 · W 136s | 7.2 · W 115s |
+| Magician | 8.5 · W 83s (**lost the Bellringer**) | 5.2 · W 62s |
+| Ranger | 9.5 · **lost** | 8.8 · **lost** |
+| Monk | 7.5 · W 103s | 7.3 · W 89s |
+| Shaman | 6.8 · W 69s | 6.5 · W 63s |
+| Bard | 8.9 · W 138s | 8.8 · W 122s |
+
+**Reading it:** with gear every class but the Ranger beats Malrec plus the finale, all first try; the Prior falls to all 14, the Bellringer to all but the Magician on side A (Volatile; one seed). Before the pass (same kit): the Wizard Gated out and the Bard took 30 min and lost. **Ranger:** wins with no choice picked; the level 12 Volley choice (either side) loses, the bot stands in Malrec's melee (Known issues). **Runs are 5–12 min with gear**, under the 10–15 target set for naked best-case bots; real play is slower (owner's playthrough will tell). **Naked at level 15** (v0.189, no forks): Necro, SK, Paladin, Wizard, Druid, Rogue, Warrior, Bard lose; nobody arrives naked, so gear is the yardstick now.
+
 Made by the testing grounds sim (`js/sim.js`), v0.24, Nov 18. Each class's bot plays by its playbook (`docs/playbooks.md`) with no gear, against mobs at its own level (Boss 1 is always level 7). **Every level from 1 to 10** (the level cap) is run now, and Boss 1 is tried from level 6 up, so you can see where a class turns the corner. Each line is 10 fights with fixed seeds 1000–1009, so running it again gives the same numbers until the game changes.
 
 How to read it: **Kill** = seconds from the pull to the last mob dying (wins only). **Rest** = seconds sitting afterward to get back to 80% health and mana. **Dmg taken** and **Mana used** are per fight. **Mob HP left** = how much health the mobs still had when you lost. **Beats Boss 1** = the first level that wins 5 or more fights in 10 (a retry or two gets it done).

@@ -72,12 +72,15 @@ function hitMob(m,dmg,kind,label,src){
   const ally=src==='ally'||src==='allypet'; // another player's hit (multiplayer host): worked out on their phone already
   if(src!=='npc'&&!ally&&m.mark)dmg*=m.mark; // Ranger's Hunter's Mark: your (and your pet's) hits do more
   if(src!=='npc'&&!ally&&m.crack>0)dmg*=1.2; // Sunder (Warrior fork): cracked armor
+  // Crit (stats pass): your own direct hits only (not DoT ticks, songs, shields or pets), on your own phone.
+  let crit=false;if(!src&&kind!=='dot'&&kind!=='song'&&kind!=='shield'&&rng()<critChance()){crit=true;dmg*=CRIT.x}
   dmg=Math.max(1,Math.round(dmg));
   if(m.mirror){mirrorHit(m,dmg,kind,label,src);return} // guest: a copy of the host's monster; the host applies the hit
   m.hp-=dmg;
   if(ally){m.adm=(m.adm||0)+dmg;floatText(m.x,m.y-18,String(dmg),'#9fd8ff',0,'small');engage(m,false,m._af||'?')} // _af: which player (js/net.js authIn)
   else if(src==='npc'){m.odmg+=dmg;floatText(m.x,m.y-18,String(dmg),'#cfd6e0',0,'small');log(label+' hits '+m.def.name+' for '+dmg+'.','#b8c4d4','fight');}
   else if(src==='pet'){m.petT=pet;m.pdmg+=dmg;m.threat.pet+=dmg*((pet&&pet.threat)||3)+(m.petHit?0:20);m.petHit=1;floatText(m.x,m.y-18,String(dmg),'#d8d2c0',0,'small');log('Your '+petName()+' hits '+m.def.name+' for '+dmg+'.','#bdb6a0','fight');engage(m,true);}
+  else if(crit){m.pdmg+=dmg;m.threat.p+=dmg;floatText(m.x,m.y-20,dmg+'!','#ffd27a',true);log('Your '+label+' CRITS '+m.def.name+' for '+dmg+'!','#ffd27a','fight');engage(m);}
   else{m.pdmg+=dmg;m.threat.p+=dmg;floatText(m.x,m.y-18,String(dmg),kind==='dot'?'#9be37a':kind==='song'?'#ffd27a':kind==='shield'?'#ff9a4a':'#ffffff',0,(kind==='dot'||kind==='song'||kind==='shield')?'small':'hit');log('Your '+label+' hits '+m.def.name+' for '+dmg+'.','#e8e2cf','fight');engage(m);}
   // Anything that hits a sleeping (mesmerized) mob wakes it, angry.
   if(m.mez>0&&m.mezDeep){m.mezDeep=0;floatText(m.x,m.y-26,'stirs','#e0c3ff')} // Deep Sleep: the first hit only stirs it
@@ -479,7 +482,7 @@ function applyAbility(a,t,fromHide){
 function applyAbilityCore(a,t,fromHide){
   animPlayer(a,t); // looks only (js/anim.js): the body's attack or cast pose
   netCast(a,t); // multiplayer: the others see the move: pose, beam, swing arc (js/net.js; does nothing when not connected)
-  const L=player.lvl,mult=(a.melee?meleeMult():spellMult())*(a.melee&&player.buffs.stance>0&&player.stanceHit?player.stanceHit:1);
+  const L=player.lvl,mult=(a.melee||a.bow?meleeMult():spellMult())*(a.melee&&player.buffs.stance>0&&player.stanceHit?player.stanceHit:1);
   if(a.hpCost){const c=Math.round(maxHP(L)*a.hpCost);player.hp=Math.max(1,player.hp-c);floatText(player.x,player.y-20,'-'+c,'#a3252f');log(a.name+' costs you '+c+' health.','#c87a80')}
   // A Backstab from Hide never misses: they didn't see you coming.
   // An Evaded mob counts as an ambush too: Evade, then Backstab.
@@ -525,10 +528,11 @@ function applyAbilityCore(a,t,fromHide){
     if(a.sweep){mobs.filter(m=>m!==t&&!m.dead&&dist(m,player)<=a.sweep&&(m.x-player.x)*player.dir>=-4).forEach(m=>{hitMob(m,at(a.dmg)*rr(0.85,1.15)*(1-m.def.armor)*mult,'direct',a.name);if(!m.dead){m.stun=at(a.dur,a)*a.sweepX*durMult(m);m.mez=0}})}
     // Shatter Burst (Wizard fork): splashes onto every mob near the target and chills them.
     if(a.burstR){mobs.filter(m=>m!==t&&!m.dead&&dist(m,t)<=a.burstR).forEach(m=>{hitMob(m,at(a.dmg)*a.burstX*rr(0.85,1.15)*(1-m.def.armor)*mult,'direct',a.name);if(!m.dead){m.chill=Math.min(4,(m.chill||0)+1);m.chillT=8}})}
-  }else if(a.kind==='heal'){const h=a.full?maxHP(L)-player.hp:Math.round(at(a.heal)*rr(0.9,1.1)*mult);
+  }else if(a.kind==='heal'){const hc=!a.full&&rng()<critChance(); // heals can crit too (owner, Nov 28)
+    const h=a.full?maxHP(L)-player.hp:Math.round(at(a.heal)*rr(0.9,1.1)*mult*(hc?CRIT.x:1));
     if(netHealAlly(a,a.full?0:h)){if(a.holy)holyPulse(at(a.heal)*mult*a.holy,a.name);return} // your partner is picked: it lands on them
     if(a.overShield){const over=player.hp+h-maxHP(L);if(over>0){player.vshield=Math.round(over);player.vshieldT=8;floatText(player.x+6,player.y-30,'shield '+Math.round(over),'#a0d890')}} // Verdant Touch (Druid fork)
-    player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#7dffa6');burst(player.x,player.y-6,a.col,12,true);log(a.name+' heals you for '+h+'.','#7dffa6','fight');
+    player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h+(hc?'!':''),'#7dffa6',hc);burst(player.x,player.y-6,a.col,12,true);log(a.name+(hc?' crits and':'')+' heals you for '+h+'.','#7dffa6','fight');
     if(a.holy)holyPulse(Math.max(at(a.heal)*mult,h)*a.holy,a.name);}
   else if(a.kind==='hot'&&netHotAlly(a,at(a.dur,a),at(a.heal,a)*mult)){}
   else if(a.kind==='hot'){player.hots=(player.hots||[]).filter(o=>o.id!==a.id);player.hots.push({id:a.id,name:a.name,t:at(a.dur,a),next:2,heal:at(a.heal,a)*mult,holy:a.holy||0,holyAll:a.holyAll||0});if(a.ward)player.ward=at(a.dur,a);/* Warding Renew: blocks the next big hit while it lasts */burst(player.x,player.y-6,a.col,10,true);log(a.name+' is on you ('+Math.round(at(a.dur,a))+'s).','#7dffa6');}

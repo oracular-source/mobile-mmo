@@ -406,7 +406,7 @@ function renderChar(){
     const near=nearMerchant();
     h+='<div class="doll"><div class="dcol">'+DOLL_L.map(slotCell).join('')+'</div><div class="dfig"><canvas id="dollcv" width="15" height="18"></canvas></div><div class="dcol">'+DOLL_R.map(slotCell).join('')+'</div>';
     h+='<div class="dstats"><div>HP <b>'+maxHP(L)+'</b></div>'+(C.mana?'<div>Mana <b>'+maxMP(L)+'</b></div>':'')+
-      STAT_KEYS.map(k=>'<div>'+k[1]+' <b>'+r1(stat(k[0]))+'</b></div>').join('')+'<div class="cop">'+inv.copper+' copper</div></div></div>';
+      STAT_KEYS.map(k=>'<div>'+k[1]+' <b>'+r1(stat(k[0]))+'</b></div>').join('')+'<div>Crit <b>'+r1(critChance()*100)+'%</b></div>'+'<div class="cop">'+inv.copper+' copper</div></div></div>';
     // Repairs (v0.97): death wears your gear instead of costing XP; fix it all at the smith (v0.168; campfires before).
     const rc=repairCost();if(rc)h+=canRepair()?'<button data-act="repair" class="sellall">Repair all · '+rc+' copper</button>':'<div class="bhead"><span class="q">Gear worn · repair at the smith in Town 1 ('+rc+'c)</span></div>';
     // Enchanting (v0.100): orbs and dust at a glance; at the gem cutter (v0.168) make or buy orbs.

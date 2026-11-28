@@ -6,6 +6,11 @@
 // every level). Owner picked half: mana matters up high, but never feels as tight as level 1. Gear's WIS isn't counted
 // in the growth, so INT/WIS gear makes the bar roomier.
 const MANA_GROW=0.5;
+// Stats pass (owner, Nov 28): every stat has one job. STA health, STR melee and bow damage, DEX crit chance, INT spell /
+// heal / pet power, WIS mana bar and in-fight mana regen, AC softens hits. Crits: every direct hit and heal you make can
+// crit for CRIT.x. Base chance by role, kept close together on purpose (owner: a big spread would be bad long term).
+const STATS={str:0.02,int:0.03,pet:0.02,wisMana:5,wisRegen:0.03,dex:0.005,sta:3};
+const CRIT={x:1.5,base:0.05,cls:{rogue:0.07,wizard:0.07,warrior:0.04,paladin:0.04,shadowknight:0.04}};
 // Classes. Every ability has a "kind" that says what it does; numbers are [base, per level].
 // cast: seconds standing still (0 = instant, usable while moving). cd: [start, floor, seconds shaved per level].
 // dur: [seconds, extra seconds per level after learning it]. Spells grow a little stronger every level.

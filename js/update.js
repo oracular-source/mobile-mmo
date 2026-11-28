@@ -59,7 +59,7 @@ function update(dt){
     // about 5% a second standing (full in ~20s) and 12% sitting (full in ~8s); the campfire doubles it.
     // In a fight the old slow rates stay, so fight balance and the sim's fight numbers don't move.
     const clar=player.buffs.clarity>0?1.5:1; // Clarity: +50% mana regen
-    if(fight)player.mp=Math.min(maxMP(L),player.mp+(player.sit?4:1)*f*clar*dt);
+    if(fight)player.mp=Math.min(maxMP(L),player.mp+(player.sit?4:1)*fightRegen(L)*fire*clar*wisRegen()*dt); // grows with your mana bar, WIS speeds it (stats pass)
     else player.mp=Math.min(maxMP(L),player.mp+maxMP(L)*(player.sit?0.12:0.05)*fire*clar*dt);
     // Heals over time (Cleric's Renew) tick every 2s; each tick also burns nearby undead.
     if(player.hots&&player.hots.length)for(let i=player.hots.length-1;i>=0;i--){const o=player.hots[i];o.t-=dt;o.next-=dt;

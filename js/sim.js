@@ -82,6 +82,11 @@ const B={
     if(a&&B.use(a.id,m))return true;
     const need=BOLT.range+4-d;
     if(m.casting.fled&&need<=0){B.stop();return true} // made it out: wait there until the bolt falls short
+    // Stats pass (Nov 28): a player with Blink hops out of a telegraphed bolt's reach; with Mana Shield up it soaks the bolt.
+    const bl=C.abilities.find(x=>x.kind==='blink');
+    if(bl&&need>0&&need<=bl.range&&B.can(bl.id)){m.casting.fled=true;B.faceAway(m);if(B.use(bl.id))return true}
+    const ms=C.abilities.find(x=>x.buff==='mshield');
+    if(ms&&need>0&&!(player.buffs.mshield>0)&&B.can(ms.id)&&left<1&&B.use(ms.id))return true
     if(need>0&&(m.casting.fled||(B.hp()<0.6&&need/pSpeed()<left-0.1))){ // only worth giving up the attack when you are getting low
       m.casting.fled=true;B.kite(m);return true}
     return false;
@@ -527,7 +532,7 @@ const BOTS={
       if(!fight.length){if(B.near(t,14)&&B.can('slash'))B.use('slash',t);return}
       // Boss: kite it (EverQuest bard style). Song of Travel + Dirge, staying just inside Dirge's reach so it keeps
       // pulsing while the Skeleton King never catches you; when it starts casting, run out of range.
-      if(fight.some(m=>m.def.boss||m.def.named)&&player.lvl>=3){ // named count as bosses (v0.76: Dungeon 1)
+      if(fight.some(m=>m.def.boss||m.def.named)&&player.lvl>=3&&!(stat('str')>=10&&player.lvl>=10)){ // named count as bosses (v0.76: Dungeon 1); a geared Bard (STR 10+, level 10+) stands and fights instead (Nov 28)
         for(const id of ['travel','dirge'])if(!songOn(id)){if(B.can(id)){B.use(id);return}}
         const boss=fight.find(m=>m.def.boss||m.def.named);
         if(boss.casting){B.kite(boss);return}
@@ -769,8 +774,20 @@ function dungeonPace(L,seed,noWade){
         if(r.win)break;deaths++;t+=PACE_DEATH}}
     const ex=A.exits.find(e=>e.name==='down');if(ex)t+=Math.hypot(ex.tx*T+8-px,ex.ty*T+8-py)*1.4/PSPEED}); // on to the stairs down
   return{min:t/60,deaths:deaths,named:named,log:log}}
+// A typical end-of-Zone-1 kit (Balance lane, Nov 28): the gear climb ends with ~3.5 blues and ~3 pinks. Best blue for
+// every slot you can wear, then the 3 slots where a pink beats it most take the pink. Malrec's own drops left out.
+function simKit(){const ok=id=>{const it=ITEMS[id];return it.slot&&forMe(id)&&!it.retired&&!it.starter&&MALREC.indexOf(id)<0};
+  const best=rar=>{const o={};Object.keys(ITEMS).filter(id=>ITEMS[id].rar===rar&&ok(id)).forEach(id=>{const sl=ITEMS[id].slot;if(!o[sl]||gearScore(id)>gearScore(o[sl]))o[sl]=id});return o};
+  const b=best('rare'),p=best('named'),kit=Object.assign({},b);
+  Object.keys(p).sort((x,y)=>(gearScore(p[y])-gearScore(b[y]||''))-(gearScore(p[x])-gearScore(b[x]||''))).slice(0,3).forEach(sl=>{if(gearScore(p[sl])>gearScore(b[sl]||''))kit[sl]=p[sl]});
+  return kit}
 function runDungeon(opts){opts=opts||{};if(simState.busy||!BOTS[CLS])return null;const keep=simBegin(),L=opts.lvl||15,runs=[];
-  for(let i=0;i<(opts.seeds||2);i++)runs.push(dungeonPace(L,1+i,opts.noWade));simEnd(keep);return{cls:CLS,name:C.name,lvl:L,runs:runs}}
+  if(opts.kit){inv.equip=Object.assign({},STARTER[CLS]||{},simKit());inv.wear={};inv.ench={}} // simEnd puts the real gear back
+  // opts.forks: level 10+ choices, 'a' or 'b' on every fork (or {10:'a',...}); left out, none picked (owner, Nov 28: test them too)
+  const oldForks=forkPick;forkPick=opts.forks?(typeof opts.forks==='string'?Object.fromEntries(MYFORKS.map(f=>[f.lvl,opts.forks])):opts.forks):{};
+  try{for(let i=0;i<(opts.seeds||2);i++)runs.push(dungeonPace(L,1+i,opts.noWade))}finally{forkPick=oldForks}
+  const kit=opts.kit?{equip:Object.assign({},inv.equip),stats:{ac:stat('ac'),sta:stat('sta'),str:stat('str'),dex:stat('dex'),int:stat('int'),wis:stat('wis')}}:null;
+  simEnd(keep);applyForks();return{cls:CLS,name:C.name,lvl:L,forks:opts.forks||null,runs:runs,kit:kit}}
 
 /* ---------- Zone 1 climb with gear (v0.137, Items lane, owner Nov 27) ---------- */
 // The whole climb from level 1 to Brother Malrec, picking up and wearing gear as it drops, to time Zone 1 and size Zone 2.
@@ -792,7 +809,7 @@ const CLIMB_HOURS=30;        // give up here
 const CLIMB_KEY={rat_tunnel:'severed_paw',crypt:'crown_shard'};
 // What a sensible player would call an upgrade: the stats that matter to the class, a little extra for a pink's trick.
 function gearScore(id){const it=ITEMS[id];if(!it)return 0;const cas=!!C.caster;
-  return (it.ac||0)*0.5+(it.sta||0)+(it.str||0)*(cas?0.3:1.3)+(it.int||0)*(cas?1.3:0.3)+(it.wis||0)*(C.mana?(cas?1:0.5):0)+(it.rar==='named'?2:0)}
+  return (it.ac||0)*0.5+(it.sta||0)+(it.str||0)*(cas?0.3:1.3)+(it.dex||0)*0.8+(it.int||0)*(cas?1.3:0.3)+(it.wis||0)*(C.mana?(cas?1:0.5):0)+(it.rar==='named'?2:0)}
 // Everything in the bags that beats what's worn goes on (enchants move over when you can pay); the rest is sold or broken.
 function climbEquip(st){
   inv.bags.forEach((b,i)=>{if(!b)return;const it=ITEMS[b.id];if(!it)return;

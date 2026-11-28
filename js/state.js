@@ -20,7 +20,7 @@ const COMMONS=pool('common'),UNCOMMONS=pool('uncommon'),RARES=pool('rare'),BOSS1
   const all=pool('named').filter(id=>id.indexOf('mal')===0),w=all.filter(id=>ITEMS[id].slot==='weapon'),ar=all.filter(id=>ITEMS[id].slot!=='weapon');
   const own=ar.filter(id=>ITEMS[id].cls===CLS||(C.gear&&C.gear.indexOf(ITEMS[id].cls)>=0));return w.concat((own.length?own:ar).slice(0,1))})();
 const JUNK={rat:'whisker',beetle:'shell',dead:'bone',gnaw:'whisker',crat:'whisker',trat:'whisker',brat:'whisker',cskel:'bone',boss1:'bone',ironshell:'shell',palerat:'whisker',bride:'bone',wolf:'pelt',greyfang:'pelt',oldscar:'pelt',boar:'tusk',zealot:'cultrag',ashcaller:'cultrag',chanter:'cultrag',acolyte:'cultrag',wisp:'ember',mender:'dcultjunk',deacon:'dcultjunk',malrec:'dcultjunk',prior:'bone',bellringer:'cultrag',gwisp:'ember',summoner:'cultrag'};
-const BAG_SIZE=16, STAT_KEYS=[['ac','AC'],['sta','STA'],['str','STR'],['wis','WIS'],['int','INT']];
+const BAG_SIZE=16, STAT_KEYS=[['ac','AC'],['sta','STA'],['str','STR'],['dex','DEX'],['wis','WIS'],['int','INT']];
 const inv=(function(){
   const d={bags:new Array(BAG_SIZE).fill(null),equip:{},copper:0};
   try{const v=store.get(KEY('inv'),null);
@@ -58,8 +58,8 @@ const repairCost=()=>{let c=0,any=false;Object.keys(inv.equip).forEach(sl=>{cons
 // have gone by without its pink (bad-luck protection). Saved per character.
 const lootMem=(function(){const d={first:{},dry:{}};try{const v=store.get(KEY('loot'),null);if(v){d.first=v.first||{};d.dry=v.dry||{}}}catch(e){}return d})();
 const saveLoot=()=>store.set(KEY('loot'),lootMem);
-const spellMult=()=>1+stat('int')*0.03+stat('wis')*0.01; // INT +3%, WIS +1% spell damage and healing per point (v0.178: was INT 2%, WIS nothing; owner wants caster gear felt)
-const petMult=()=>1+stat('int')*0.02;              // INT: +2% pet damage per point (v0.178)
+const spellMult=()=>1+stat('int')*STATS.int; // INT: spell damage and healing per point (stats pass: WIS's share moved to mana regen)
+const petMult=()=>1+stat('int')*STATS.pet;              // INT: +2% pet damage per point (v0.178)
 // Pink tricks (v0.121): the trick an item does in your hands (weapons by class, named items for everyone), and the ones you're wearing.
 const trickOf=id=>{const t=TRICKS[id];return t?(t[CLS]||t.all||null):null};
 const myTricks=()=>{const out=[];for(const sl in inv.equip){const id=inv.equip[sl],tr=id&&!broken(sl)&&trickOf(id);if(tr)out.push(Object.assign({item:ITEMS[id].name},tr))}return out};
@@ -73,8 +73,15 @@ const itemStats=(it,e)=>STAT_KEYS.filter(s=>it[s[0]]).map(s=>(s[0]==='ac'?'AC ':
 // What an ability costs at level L (see MANA_GROW in classes.js): its level-1 cost, grown with the class's base mana bar.
 const manaCost=(a,L)=>{if(!a.mana||!C.mana)return a.mana||0;L=L||player.lvl;const g=(C.mana[0]+C.mana[1]*L)/(C.mana[0]+C.mana[1]);
   return Math.round(a.mana*(1+MANA_GROW*(g-1)))};
-const maxHP=L=>Math.round((C.hp[0]+C.hp[1]*L+stat('sta')*3)*(player.buffs&&player.buffs.ward>0?1.1:1)), maxMP=L=>C.mana?Math.round(C.mana[0]+C.mana[1]*L+stat('wis')*5):0; // rounded: enchants make stats fractional
-const meleeMult=()=>1+stat('str')*0.02; // STR: +2% melee damage and bandage healing per point
+const maxHP=L=>Math.round((C.hp[0]+C.hp[1]*L+stat('sta')*STATS.sta)*(player.buffs&&player.buffs.ward>0?1.1:1)), maxMP=L=>C.mana?Math.round(C.mana[0]+C.mana[1]*L+stat('wis')*STATS.wisMana):0; // rounded: enchants make stats fractional
+const meleeMult=()=>1+stat('str')*STATS.str; // STR: melee and bow damage and bandage healing per point
+// Crit chance (stats pass): your class's base plus DEX from gear.
+const critChance=()=>(CRIT.cls[CLS]!=null?CRIT.cls[CLS]:CRIT.base)+stat('dex')*STATS.dex;
+// Mana back per second in a fight (stats pass, Nov 28): 1.1 at level 1 as before, then it grows as fast as your base mana
+// bar, so long high-level fights stay playable now that costs grow with level (MANA_GROW). Was 1 + level/10.
+const fightRegen=L=>C.mana?1.1*(C.mana[0]+C.mana[1]*L)/(C.mana[0]+C.mana[1]):0;
+// WIS: more mana regen in a fight.
+const wisRegen=()=>1+stat('wis')*STATS.wisRegen;
 const GCD=1.5, PSPEED=34;
 // Rogue: Hide lets you sneak at 70% speed; Sprint is +50%.
 // Chill (Wizard's Frost Bolt) only slows mobs; nothing slows you yet.
