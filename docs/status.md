@@ -4,7 +4,7 @@
 
 **Live version: v0.188** (Nov 28, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
-**Showcases (Nov 28):** working showcase = every clip (artifact "Ashfen Hollow working showcase"); public showcase = curated reel to show people (artifact "Ashfen Hollow", page `tools/showcase/public/index.html`). Teaser draft 4 notes on the board (fake players walk paths like real people).
+**Showcases (Nov 28):** working showcase = every clip (artifact "Ashfen Hollow working showcase"); public showcase = curated reel (artifact "Ashfen Hollow", page `tools/showcase/public/index.html`), all picks re-filmed clean (no names, no numbers). **Showcase video draft 1** (31 s, `tools/showcase/reel.py video`) on the working showcase: owner to watch and bring notes; research in `docs/research/showcase.md`.
 
 ## Lanes: last shipped → next pickup
 | Lane (start phrase) | Last shipped | Next pickup |

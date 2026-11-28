@@ -1,55 +1,538 @@
 [
-{"file": "v0.182-bellringer-toll-slower.gif", "title": "The Bellringer's Toll, slower", "version": "v0.182", "date": "2026-11-28", "tag": "Animation", "note": "The shockwave takes about 1.7 s to cross his room, so a caster can see it coming and blink over it."},
-{"file": "v0.180-ranger-bow-draw.gif", "title": "Bows draw", "version": "v0.180", "date": "2026-11-28", "tag": "Character", "note": "The Ranger pulls the string back to his cheek with an arrow nocked, then lets go: the string snaps straight and the arrow flies to the beetle."},
-{"file": "v0.178-bard-whistle-notes.gif", "title": "The Bard's whistled tune", "version": "v0.178", "date": "2026-11-28", "tag": "Character", "note": "Two tiny notes from his mouth as each song starts, then a quiet note every few seconds while they play; with a rapier, he draws it from his hip to slash, with no red glow."},
-{"file": "v0.175-bellringer-toll-shockwave.gif", "title": "The Bellringer's Toll: one shockwave", "version": "v0.175", "date": "2026-11-28", "tag": "Animation", "note": "He heaves the clapper, one ring rolls out along the floor, and it slows and hurts you only when its line reaches you."},
-{"file": "v0.173-ranger-rock-toss.gif", "title": "No bow? Throw a rock", "version": "v0.173", "date": "2026-11-28", "tag": "Character", "note": "A Ranger with no bow winds up and throws a stone at a mire beetle for Shoot: it arcs over and lands in a little puff of dust. Arrow skills need a bow."},
-{"file": "v0.173-bard-whistle-rapier.gif", "title": "The Bard whistles", "version": "v0.173", "date": "2026-11-28", "tag": "Character", "note": "No lute: the Bard whistles his songs (little notes float up as they pulse) and punches bare-handed with no sparkles; then with a rapier, he draws it from his hip for each slash."},
-{"file": "v0.170-gnawbone-rats-natural-speed.gif", "title": "Old Gnawbone's rats climb out at a natural speed", "version": "v0.170", "date": "2026-11-28", "tag": "Animation", "note": "About 1.75 s: down through the hole facing you, onto the floor, turn sideways, then the chase. True speed."},
-{"file": "v0.166-empty-hand-fists.gif", "title": "Empty hands", "version": "v0.166", "date": "2026-11-28", "tag": "Character", "note": "Paladin, Ranger, Rogue and Cleric with no weapon: the arm hangs at the side instead of sticking out, and every attack lands with a fist."},
-{"file": "v0.165-gnawbone-rats-head-first.gif", "title": "Old Gnawbone's rats climb out head-first", "version": "v0.165", "date": "2026-11-28", "tag": "Animation", "note": "Facing you, each rat climbs down out of its hole, steps onto the floor, then turns sideways and runs. No dirt."},
-{"file": "v0.163-town1-townsfolk-pass2.gif", "title": "Town 1's townsfolk, pass 2", "version": "v0.163", "date": "2026-11-28", "tag": "New area", "note": "The smith strikes his own anvil, the gem cutter holds a big gem to the light and peers at it through a magnifying glass, Marrow takes his hat off to his chest, and the wizard stands behind his orb."},
-{"file": "v0.160-town1-townsfolk.gif", "title": "Town 1's townsfolk", "version": "v0.160", "date": "2026-11-28", "tag": "New area", "note": "The square at dusk: the smith strikes sparks, the gem cutter turns her gem, the banker flips a coin, Marrow tips his hat and the wizard's staff sends sparks up. Tap any of them for their service."},
-{"file": "v0.158-gnawbone-rats-climb-out.gif", "title": "Old Gnawbone's rats climb out of the holes", "version": "v0.158", "date": "2026-11-28", "tag": "Animation", "note": "He squeals; at each hole a rat's snout pokes out of the dark, then it scrabbles down onto the floor and runs at you."},
-{"file": "v0.157-weapon-aura.gif", "title": "Weapon aura on basic attacks", "version": "v0.157", "date": "2026-11-28", "tag": "Animation", "note": "Warrior, Shadow Knight, Rogue and Monk hit a skeleton: each basic attack lights a tiny glow round the weapon (or fist) in the class colour, rising on the wind-up and fading after the hit."},
-{"file": "v0.155-gnawbone-screech.gif", "title": "Old Gnawbone's screech", "version": "v0.155", "date": "2026-11-28", "tag": "Boss move", "note": "At 2/3 and 1/3 health he rears up on his back legs and screeches; the dirt round the wall holes cracks and sprays as rats claw out."},
-{"file": "v0.149-bellringer-toll.gif", "title": "The Bellringer's Toll", "version": "v0.149", "date": "2026-11-27", "tag": "Boss move", "note": "He heaves the clapper higher each beat, shaking with the strain, then drives it straight down in front of him, upright, head on the floor: dust and the toll rings out."},
-{"file": "v0.147-ashcaller-cast.gif", "title": "Ashcaller casts Ash Bolt", "version": "v0.147", "date": "2026-11-27", "tag": "Animation", "note": "He lifts his ember overhead while the bar fills, it swells orange, and he hurls it at you."},
-{"file": "v0.141-cultist-death-knocked-back.gif", "title": "Cultist death 2: knocked back", "version": "v0.141", "date": "2026-11-27", "tag": "Animation", "note": "The red eyes dim, then he is thrown backwards and crumples lower as he slides away and fades, a few pale flecks left where he stood."},
-{"file": "v0.140-dungeon1-stairs.gif", "title": "Dungeon 1's way out: the stairs rise", "version": "v0.140", "date": "2026-11-27", "tag": "Area", "note": "After the finale the floor behind Malrec's altar cracks, stone steps grind up out of it one at a time with a thump of dust, an arch splits open in the wall, and daylight pours down the steps. Walk onto them to leave."},
-{"file": "v0.137-cultist-death-fall.gif", "title": "Cultist death 1: falls face down", "version": "v0.137", "date": "2026-11-27", "tag": "Animation", "note": "Drops to his knees, slumps forward and lies face down a moment before fading (cultists stay down longer than rats)."},
-{"file": "v0.137-cultist-death-burn-up.gif", "title": "Cultist death 3: burns up", "version": "v0.137", "date": "2026-11-27", "tag": "Animation", "note": "Embers catch at the hem and climb, the robe charring black, then he falls in as a heap of ash with one ember left."},
-{"file": "v0.135-glow-by-mana.gif", "title": "Staff glow sized by mana", "version": "v0.135", "date": "2026-11-27", "tag": "Animation", "note": "Druid (Mend, small), Necro (Raise Bones, medium) and Cleric (Greater Heal, big) charge a cast, then each fires a cheap and a dearer instant spell: the glow's size follows the mana cost."},
-{"file": "v0.134-beetle-attack-death.gif", "title": "Mire beetle: pincers and a flip", "version": "v0.134", "date": "2026-11-27", "tag": "Animation", "note": "Rears up with its pincers open, snaps them shut on you; dies on its back, legs flailing, then curled in."},
-{"file": "v0.134-ironshell-attack-death.gif", "title": "Ironshell: the shell ram", "version": "v0.134", "date": "2026-11-27", "tag": "Animation", "note": "Rears up high, rams forward and his shell thumps down with dust; dies on his back with a thud."},
-{"file": "v0.134-boar-attack-death.gif", "title": "Thornback boar: tusk toss", "version": "v0.134", "date": "2026-11-27", "tag": "Animation", "note": "Head down, charges in and tosses its tusks up; dies knees first, belly down, one last kick."},
-{"file": "v0.134-wisp-attack-death.gif", "title": "Ash wisp: flare and gutter out", "version": "v0.134", "date": "2026-11-27", "tag": "Animation", "note": "Dims, leans in with a tongue of flame and flares on you; dies down to an ember and a thread of smoke."},
-{"file": "v0.134-zealot-attack-death.gif", "title": "Fen zealot: sickle chop", "version": "v0.134", "date": "2026-11-27", "tag": "Animation", "note": "Raises the sickle overhead and chops down; drops to his knees, slumps forward, the sickle falls."},
-{"file": "v0.134-ashcaller-attack-death.gif", "title": "Fen ashcaller: ember shove", "version": "v0.134", "date": "2026-11-27", "tag": "Animation", "note": "Pulls the ember in, shoves it at you so it flares and spits sparks; the ember drops and goes out."},
-{"file": "v0.134-chanter-attack-death.gif", "title": "Fen chanter: censer swing", "version": "v0.134", "date": "2026-11-27", "tag": "Animation", "note": "Swings the censer up on its chain and smashes it into you; the censer drops beside him."},
-{"file": "v0.133-channel-glow-calm.gif", "title": "Channel glow, calmer", "version": "v0.133", "date": "2026-11-27", "tag": "Animation", "note": "Same four casters: they hold the staff up and the tip just glows, brighter as the bar fills. No drifting specks or flutter (owner)."},
-{"file": "v0.130-channel-glow.gif", "title": "Channel glow", "version": "v0.130", "date": "2026-11-27", "tag": "Animation", "note": "Necro, Magician, Cleric and Enchanter charging a cast in the crypt: light gathers at the staff tip in the spell's colour and grows as the bar fills, then the spell goes off."},
-{"file": "v0.127-gnawbone-red-mouth.gif", "title": "Old Gnawbone: red mouth", "version": "v0.127", "date": "2026-11-27", "tag": "Animation", "note": "Same rear-back bite, now red inside the mouth (owner picked red over black)."},
-{"file": "v0.127-pale-rat-red-mouth.gif", "title": "The Pale Rat: red mouth", "version": "v0.127", "date": "2026-11-27", "tag": "Animation", "note": "Same rear-back bite, red inside the mouth."},
-{"file": "v0.122-gnawbone-bite.gif", "title": "Old Gnawbone rears back and bites", "version": "v0.122", "date": "2026-11-27", "tag": "Boss move", "note": "He tips his head back, jaws open on his yellow teeth (black inside), lunges in and bites down. His bone rides curled in his tail now."},
-{"file": "v0.122-pale-rat-bite-death.gif", "title": "The Pale Rat: rear-back bite and death", "version": "v0.122", "date": "2026-11-27", "tag": "Animation", "note": "Head tips back on the big teeth, bites down; on death he flips belly-up, kicks and is gone."},
-{"file": "v0.122-tunnel-rat-bite-death.gif", "title": "Big tunnel rat: rear-back bite and death", "version": "v0.122", "date": "2026-11-27", "tag": "Animation", "note": "The same rear-back bite as the Pale Rat; dies with a flip, two kicks, gone at once."},
-{"file": "v0.122-grave-rat-bite-death.gif", "title": "Grave rat: dart-and-nip and death", "version": "v0.122", "date": "2026-11-27", "tag": "Animation", "note": "Flattens, darts in and nips; on death a yelp hop, belly-up, two kicks, gone."},
-{"file": "v0.121-weapons-in-hand.gif", "title": "Weapons in your hand", "version": "v0.121", "date": "2026-11-27", "tag": "Characters", "note": "Warrior, Wizard, Ranger and Bard go from empty hands through looks 1 to 4 (white, green, Skeleton King, Malrec) while attacking and casting."},
-{"file": "v0.117-greyfang-bite.gif", "title": "Greyfang bites for real", "version": "v0.117", "date": "2026-11-27", "tag": "Animation", "note": "Greyfang crouches, lunges with his jaws wide (a long row of fangs top and bottom) and snaps them fully shut on you."},
-{"file": "v0.117-old-scar-bite.gif", "title": "Old Scar bites for real", "version": "v0.117", "date": "2026-11-27", "tag": "Animation", "note": "The rare wolf gets the same physical bite as the pack, keeping his torn ear, blind eye and scar."},
-{"file": "v0.116-run-attack-legs.gif", "title": "Running attacks and steady shadows", "version": "v0.116", "date": "2026-11-27", "tag": "Animation", "note": "Warrior, Druid and Rogue running back and forth while attacking: the legs keep stepping through every swing and cast, the Warrior's new forward slash, and a steady shadow under the feet."},
-{"file": "v0.114-wolf-bite.gif", "title": "Blight wolf bites for real", "version": "v0.113", "date": "2026-11-27", "tag": "Animation", "note": "The wolf crouches, springs in with its jaws open and snaps them fully shut on you, then pulls back. No floating fangs."},
-{"file": "v0.114-king-swing.gif", "title": "Skeleton King's overhead swing", "version": "v0.113", "date": "2026-11-27", "tag": "Animation", "note": "He holds his sword overhead, brings it down in one big arc and the blade bites the floor in a puff of dust, then drags it back up."},
-{"file": "v0.114-skeleton-swing.gif", "title": "Crypt skeleton sword swing", "version": "v0.113", "date": "2026-11-27", "tag": "Animation", "note": "The skeleton raises its sword back (the tell), one fast smear, holds the hit with a small lunge, then recovers."},
-{"file": "v0.112-player-attacks.gif", "title": "Player attack poses", "version": "v0.112", "date": "2026-11-27", "tag": "Animation", "note": "Warrior, Rogue, Ranger, Monk, Bard and Druid: two main attacks (plain), then an ability (a short thrust streak and sparks), then a spell (the casters lift the staff, the off hand glows)."},
-{"file": "v0.110-greyfang-howl-run.gif", "title": "Greyfang howls on the run", "version": "v0.110", "date": "2026-11-27", "tag": "Boss move", "note": "The final take: he keeps running and throws his head back in a drawn howl pose for about a second, with short sound lines pulsing from his jaws. No stop and no charge (owner: that reused the boar's mechanic)."},
-{"file": "v0.109-greyfang-howl-stop.gif", "title": "Greyfang stops to howl, then rushes", "version": "v0.109", "date": "2026-11-27", "tag": "Boss move", "note": "He stops, throws his head back in a real howl pose with his mouth open while short sound lines pulse from his jaws, crouches for a moment, then rushes in kicking up dust to catch up."},
-{"file": "v0.108-greyfang-roar.gif", "title": "Greyfang's Howl, toned down", "version": "v0.108", "date": "2026-11-27", "tag": "Boss move", "note": "The v0.107 howl was way too much (owner). Now he just leans back with his nose up and three short sound lines pulse from his jaws, like a Pokemon cry. His pack lift their heads a moment later and come."},
-{"file": "v0.107-greyfang-howl.gif", "title": "Greyfang's Howl", "version": "v0.107", "date": "2026-11-27", "tag": "Boss move", "note": "When you pull him he rears up and throws his head back, cold breath smokes from his jaws, and rings of sound roll out across the wood. Each pack wolf the rings reach flashes its eyes and lifts its head to answer, then they come. Also the new, smaller pack wolves."},
-{"file": "v0.105-skeleton-death.gif", "title": "Skeleton death", "version": "v0.105", "date": "2026-11-27", "tag": "Animation", "note": "The body caves in, the bones spill into a little mound, and the skull hangs a beat, then drops on top and bounces once. The first family death."},
-{"file": "v0.105-skeleton-king-death.gif", "title": "The Skeleton King's death", "version": "v0.105", "date": "2026-11-27", "tag": "Animation", "note": "Same death, bigger pile. His skull keeps its crown, cut from his own picture. (The blue column is his loot drop.)"},
-{"file": "v0.102-bone-throw.gif", "title": "Bone Throw", "version": "v0.102", "date": "2026-11-27", "tag": "Boss move", "note": "While the purple bar fills he raises a bone and grave-light gathers into it, then it spins in an arc and cracks apart on you. Out of range, it clatters to the floor."},
-{"file": "v0.102-crowd-swings.gif", "title": "Three on you", "version": "v0.102", "date": "2026-11-27", "tag": "Animation", "note": "Each skeleton leans back, then lunges on its own swing, with a pale slash across you, so you can count them."},
-{"file": "teaser.mp4", "title": "Teaser, draft 3", "version": "v0.70", "date": "2026-11-22", "tag": "Video", "note": "49 seconds recorded from the real game with fake players: the crossroads, a class montage, a flash of the Skeleton King, the Drowned Prior's Grasp. Personal use only."}
+{
+"file": "v0.187-showcase-video.mp4",
+"title": "Showcase video, draft 1",
+"version": "v0.187",
+"date": "2026-11-28",
+"tag": "Video",
+"note": "31 s, vertical for phones, real game scenes only (no fake players): cold open on the Bellringer's shockwave, title over Town 1, heroes, monsters, bosses, the stairs rising, end card. For owner notes."
+},
+{
+"file": "v0.187-public-town.gif",
+"title": "Town 1 square (public re-film)",
+"version": "v0.187",
+"date": "2026-11-28",
+"tag": "Public pick",
+"note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
+},
+{
+"file": "v0.187-public-stairs.gif",
+"title": "Dungeon 1 stairs rise (public re-film)",
+"version": "v0.187",
+"date": "2026-11-28",
+"tag": "Public pick",
+"note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
+},
+{
+"file": "v0.187-public-bowshot.gif",
+"title": "Ranger draws (public re-film)",
+"version": "v0.187",
+"date": "2026-11-28",
+"tag": "Public pick",
+"note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
+},
+{
+"file": "v0.187-public-bardrapier.gif",
+"title": "Bard rapier (public re-film)",
+"version": "v0.187",
+"date": "2026-11-28",
+"tag": "Public pick",
+"note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
+},
+{
+"file": "v0.187-public-bite.gif",
+"title": "Blight wolf bite (public re-film)",
+"version": "v0.187",
+"date": "2026-11-28",
+"tag": "Public pick",
+"note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
+},
+{
+"file": "v0.187-public-skel.gif",
+"title": "Skeleton death (public re-film)",
+"version": "v0.187",
+"date": "2026-11-28",
+"tag": "Public pick",
+"note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
+},
+{
+"file": "v0.187-public-beetlebite.gif",
+"title": "Mire beetle (public re-film)",
+"version": "v0.187",
+"date": "2026-11-28",
+"tag": "Public pick",
+"note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
+},
+{
+"file": "v0.187-public-cultdeath3.gif",
+"title": "Cultist burns up (public re-film)",
+"version": "v0.187",
+"date": "2026-11-28",
+"tag": "Public pick",
+"note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
+},
+{
+"file": "v0.187-public-palebite.gif",
+"title": "The Pale Rat (public re-film)",
+"version": "v0.187",
+"date": "2026-11-28",
+"tag": "Public pick",
+"note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
+},
+{
+"file": "v0.187-public-howl.gif",
+"title": "Greyfang howls (public re-film)",
+"version": "v0.187",
+"date": "2026-11-28",
+"tag": "Public pick",
+"note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
+},
+{
+"file": "v0.187-public-kingswing.gif",
+"title": "Skeleton King swing (public re-film)",
+"version": "v0.187",
+"date": "2026-11-28",
+"tag": "Public pick",
+"note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
+},
+{
+"file": "v0.187-public-gnawsqueal.gif",
+"title": "Old Gnawbone screech (public re-film)",
+"version": "v0.187",
+"date": "2026-11-28",
+"tag": "Public pick",
+"note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
+},
+{
+"file": "v0.187-public-tollwave.gif",
+"title": "Bellringer shockwave (public re-film)",
+"version": "v0.187",
+"date": "2026-11-28",
+"tag": "Public pick",
+"note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
+},
+{
+"file": "v0.182-bellringer-toll-slower.gif",
+"title": "The Bellringer's Toll, slower",
+"version": "v0.182",
+"date": "2026-11-28",
+"tag": "Animation",
+"note": "The shockwave takes about 1.7 s to cross his room, so a caster can see it coming and blink over it."
+},
+{
+"file": "v0.180-ranger-bow-draw.gif",
+"title": "Bows draw",
+"version": "v0.180",
+"date": "2026-11-28",
+"tag": "Character",
+"note": "The Ranger pulls the string back to his cheek with an arrow nocked, then lets go: the string snaps straight and the arrow flies to the beetle."
+},
+{
+"file": "v0.178-bard-whistle-notes.gif",
+"title": "The Bard's whistled tune",
+"version": "v0.178",
+"date": "2026-11-28",
+"tag": "Character",
+"note": "Two tiny notes from his mouth as each song starts, then a quiet note every few seconds while they play; with a rapier, he draws it from his hip to slash, with no red glow."
+},
+{
+"file": "v0.175-bellringer-toll-shockwave.gif",
+"title": "The Bellringer's Toll: one shockwave",
+"version": "v0.175",
+"date": "2026-11-28",
+"tag": "Animation",
+"note": "He heaves the clapper, one ring rolls out along the floor, and it slows and hurts you only when its line reaches you."
+},
+{
+"file": "v0.173-ranger-rock-toss.gif",
+"title": "No bow? Throw a rock",
+"version": "v0.173",
+"date": "2026-11-28",
+"tag": "Character",
+"note": "A Ranger with no bow winds up and throws a stone at a mire beetle for Shoot: it arcs over and lands in a little puff of dust. Arrow skills need a bow."
+},
+{
+"file": "v0.173-bard-whistle-rapier.gif",
+"title": "The Bard whistles",
+"version": "v0.173",
+"date": "2026-11-28",
+"tag": "Character",
+"note": "No lute: the Bard whistles his songs (little notes float up as they pulse) and punches bare-handed with no sparkles; then with a rapier, he draws it from his hip for each slash."
+},
+{
+"file": "v0.170-gnawbone-rats-natural-speed.gif",
+"title": "Old Gnawbone's rats climb out at a natural speed",
+"version": "v0.170",
+"date": "2026-11-28",
+"tag": "Animation",
+"note": "About 1.75 s: down through the hole facing you, onto the floor, turn sideways, then the chase. True speed."
+},
+{
+"file": "v0.166-empty-hand-fists.gif",
+"title": "Empty hands",
+"version": "v0.166",
+"date": "2026-11-28",
+"tag": "Character",
+"note": "Paladin, Ranger, Rogue and Cleric with no weapon: the arm hangs at the side instead of sticking out, and every attack lands with a fist."
+},
+{
+"file": "v0.165-gnawbone-rats-head-first.gif",
+"title": "Old Gnawbone's rats climb out head-first",
+"version": "v0.165",
+"date": "2026-11-28",
+"tag": "Animation",
+"note": "Facing you, each rat climbs down out of its hole, steps onto the floor, then turns sideways and runs. No dirt."
+},
+{
+"file": "v0.163-town1-townsfolk-pass2.gif",
+"title": "Town 1's townsfolk, pass 2",
+"version": "v0.163",
+"date": "2026-11-28",
+"tag": "New area",
+"note": "The smith strikes his own anvil, the gem cutter holds a big gem to the light and peers at it through a magnifying glass, Marrow takes his hat off to his chest, and the wizard stands behind his orb."
+},
+{
+"file": "v0.160-town1-townsfolk.gif",
+"title": "Town 1's townsfolk",
+"version": "v0.160",
+"date": "2026-11-28",
+"tag": "New area",
+"note": "The square at dusk: the smith strikes sparks, the gem cutter turns her gem, the banker flips a coin, Marrow tips his hat and the wizard's staff sends sparks up. Tap any of them for their service."
+},
+{
+"file": "v0.158-gnawbone-rats-climb-out.gif",
+"title": "Old Gnawbone's rats climb out of the holes",
+"version": "v0.158",
+"date": "2026-11-28",
+"tag": "Animation",
+"note": "He squeals; at each hole a rat's snout pokes out of the dark, then it scrabbles down onto the floor and runs at you."
+},
+{
+"file": "v0.157-weapon-aura.gif",
+"title": "Weapon aura on basic attacks",
+"version": "v0.157",
+"date": "2026-11-28",
+"tag": "Animation",
+"note": "Warrior, Shadow Knight, Rogue and Monk hit a skeleton: each basic attack lights a tiny glow round the weapon (or fist) in the class colour, rising on the wind-up and fading after the hit."
+},
+{
+"file": "v0.155-gnawbone-screech.gif",
+"title": "Old Gnawbone's screech",
+"version": "v0.155",
+"date": "2026-11-28",
+"tag": "Boss move",
+"note": "At 2/3 and 1/3 health he rears up on his back legs and screeches; the dirt round the wall holes cracks and sprays as rats claw out."
+},
+{
+"file": "v0.149-bellringer-toll.gif",
+"title": "The Bellringer's Toll",
+"version": "v0.149",
+"date": "2026-11-27",
+"tag": "Boss move",
+"note": "He heaves the clapper higher each beat, shaking with the strain, then drives it straight down in front of him, upright, head on the floor: dust and the toll rings out."
+},
+{
+"file": "v0.147-ashcaller-cast.gif",
+"title": "Ashcaller casts Ash Bolt",
+"version": "v0.147",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "He lifts his ember overhead while the bar fills, it swells orange, and he hurls it at you."
+},
+{
+"file": "v0.141-cultist-death-knocked-back.gif",
+"title": "Cultist death 2: knocked back",
+"version": "v0.141",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "The red eyes dim, then he is thrown backwards and crumples lower as he slides away and fades, a few pale flecks left where he stood."
+},
+{
+"file": "v0.140-dungeon1-stairs.gif",
+"title": "Dungeon 1's way out: the stairs rise",
+"version": "v0.140",
+"date": "2026-11-27",
+"tag": "Area",
+"note": "After the finale the floor behind Malrec's altar cracks, stone steps grind up out of it one at a time with a thump of dust, an arch splits open in the wall, and daylight pours down the steps. Walk onto them to leave."
+},
+{
+"file": "v0.137-cultist-death-fall.gif",
+"title": "Cultist death 1: falls face down",
+"version": "v0.137",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Drops to his knees, slumps forward and lies face down a moment before fading (cultists stay down longer than rats)."
+},
+{
+"file": "v0.137-cultist-death-burn-up.gif",
+"title": "Cultist death 3: burns up",
+"version": "v0.137",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Embers catch at the hem and climb, the robe charring black, then he falls in as a heap of ash with one ember left."
+},
+{
+"file": "v0.135-glow-by-mana.gif",
+"title": "Staff glow sized by mana",
+"version": "v0.135",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Druid (Mend, small), Necro (Raise Bones, medium) and Cleric (Greater Heal, big) charge a cast, then each fires a cheap and a dearer instant spell: the glow's size follows the mana cost."
+},
+{
+"file": "v0.134-beetle-attack-death.gif",
+"title": "Mire beetle: pincers and a flip",
+"version": "v0.134",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Rears up with its pincers open, snaps them shut on you; dies on its back, legs flailing, then curled in."
+},
+{
+"file": "v0.134-ironshell-attack-death.gif",
+"title": "Ironshell: the shell ram",
+"version": "v0.134",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Rears up high, rams forward and his shell thumps down with dust; dies on his back with a thud."
+},
+{
+"file": "v0.134-boar-attack-death.gif",
+"title": "Thornback boar: tusk toss",
+"version": "v0.134",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Head down, charges in and tosses its tusks up; dies knees first, belly down, one last kick."
+},
+{
+"file": "v0.134-wisp-attack-death.gif",
+"title": "Ash wisp: flare and gutter out",
+"version": "v0.134",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Dims, leans in with a tongue of flame and flares on you; dies down to an ember and a thread of smoke."
+},
+{
+"file": "v0.134-zealot-attack-death.gif",
+"title": "Fen zealot: sickle chop",
+"version": "v0.134",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Raises the sickle overhead and chops down; drops to his knees, slumps forward, the sickle falls."
+},
+{
+"file": "v0.134-ashcaller-attack-death.gif",
+"title": "Fen ashcaller: ember shove",
+"version": "v0.134",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Pulls the ember in, shoves it at you so it flares and spits sparks; the ember drops and goes out."
+},
+{
+"file": "v0.134-chanter-attack-death.gif",
+"title": "Fen chanter: censer swing",
+"version": "v0.134",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Swings the censer up on its chain and smashes it into you; the censer drops beside him."
+},
+{
+"file": "v0.133-channel-glow-calm.gif",
+"title": "Channel glow, calmer",
+"version": "v0.133",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Same four casters: they hold the staff up and the tip just glows, brighter as the bar fills. No drifting specks or flutter (owner)."
+},
+{
+"file": "v0.130-channel-glow.gif",
+"title": "Channel glow",
+"version": "v0.130",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Necro, Magician, Cleric and Enchanter charging a cast in the crypt: light gathers at the staff tip in the spell's colour and grows as the bar fills, then the spell goes off."
+},
+{
+"file": "v0.127-gnawbone-red-mouth.gif",
+"title": "Old Gnawbone: red mouth",
+"version": "v0.127",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Same rear-back bite, now red inside the mouth (owner picked red over black)."
+},
+{
+"file": "v0.127-pale-rat-red-mouth.gif",
+"title": "The Pale Rat: red mouth",
+"version": "v0.127",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Same rear-back bite, red inside the mouth."
+},
+{
+"file": "v0.122-gnawbone-bite.gif",
+"title": "Old Gnawbone rears back and bites",
+"version": "v0.122",
+"date": "2026-11-27",
+"tag": "Boss move",
+"note": "He tips his head back, jaws open on his yellow teeth (black inside), lunges in and bites down. His bone rides curled in his tail now."
+},
+{
+"file": "v0.122-pale-rat-bite-death.gif",
+"title": "The Pale Rat: rear-back bite and death",
+"version": "v0.122",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Head tips back on the big teeth, bites down; on death he flips belly-up, kicks and is gone."
+},
+{
+"file": "v0.122-tunnel-rat-bite-death.gif",
+"title": "Big tunnel rat: rear-back bite and death",
+"version": "v0.122",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "The same rear-back bite as the Pale Rat; dies with a flip, two kicks, gone at once."
+},
+{
+"file": "v0.122-grave-rat-bite-death.gif",
+"title": "Grave rat: dart-and-nip and death",
+"version": "v0.122",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Flattens, darts in and nips; on death a yelp hop, belly-up, two kicks, gone."
+},
+{
+"file": "v0.121-weapons-in-hand.gif",
+"title": "Weapons in your hand",
+"version": "v0.121",
+"date": "2026-11-27",
+"tag": "Characters",
+"note": "Warrior, Wizard, Ranger and Bard go from empty hands through looks 1 to 4 (white, green, Skeleton King, Malrec) while attacking and casting."
+},
+{
+"file": "v0.117-greyfang-bite.gif",
+"title": "Greyfang bites for real",
+"version": "v0.117",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Greyfang crouches, lunges with his jaws wide (a long row of fangs top and bottom) and snaps them fully shut on you."
+},
+{
+"file": "v0.117-old-scar-bite.gif",
+"title": "Old Scar bites for real",
+"version": "v0.117",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "The rare wolf gets the same physical bite as the pack, keeping his torn ear, blind eye and scar."
+},
+{
+"file": "v0.116-run-attack-legs.gif",
+"title": "Running attacks and steady shadows",
+"version": "v0.116",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Warrior, Druid and Rogue running back and forth while attacking: the legs keep stepping through every swing and cast, the Warrior's new forward slash, and a steady shadow under the feet."
+},
+{
+"file": "v0.114-wolf-bite.gif",
+"title": "Blight wolf bites for real",
+"version": "v0.113",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "The wolf crouches, springs in with its jaws open and snaps them fully shut on you, then pulls back. No floating fangs."
+},
+{
+"file": "v0.114-king-swing.gif",
+"title": "Skeleton King's overhead swing",
+"version": "v0.113",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "He holds his sword overhead, brings it down in one big arc and the blade bites the floor in a puff of dust, then drags it back up."
+},
+{
+"file": "v0.114-skeleton-swing.gif",
+"title": "Crypt skeleton sword swing",
+"version": "v0.113",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "The skeleton raises its sword back (the tell), one fast smear, holds the hit with a small lunge, then recovers."
+},
+{
+"file": "v0.112-player-attacks.gif",
+"title": "Player attack poses",
+"version": "v0.112",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Warrior, Rogue, Ranger, Monk, Bard and Druid: two main attacks (plain), then an ability (a short thrust streak and sparks), then a spell (the casters lift the staff, the off hand glows)."
+},
+{
+"file": "v0.110-greyfang-howl-run.gif",
+"title": "Greyfang howls on the run",
+"version": "v0.110",
+"date": "2026-11-27",
+"tag": "Boss move",
+"note": "The final take: he keeps running and throws his head back in a drawn howl pose for about a second, with short sound lines pulsing from his jaws. No stop and no charge (owner: that reused the boar's mechanic)."
+},
+{
+"file": "v0.109-greyfang-howl-stop.gif",
+"title": "Greyfang stops to howl, then rushes",
+"version": "v0.109",
+"date": "2026-11-27",
+"tag": "Boss move",
+"note": "He stops, throws his head back in a real howl pose with his mouth open while short sound lines pulse from his jaws, crouches for a moment, then rushes in kicking up dust to catch up."
+},
+{
+"file": "v0.108-greyfang-roar.gif",
+"title": "Greyfang's Howl, toned down",
+"version": "v0.108",
+"date": "2026-11-27",
+"tag": "Boss move",
+"note": "The v0.107 howl was way too much (owner). Now he just leans back with his nose up and three short sound lines pulse from his jaws, like a Pokemon cry. His pack lift their heads a moment later and come."
+},
+{
+"file": "v0.107-greyfang-howl.gif",
+"title": "Greyfang's Howl",
+"version": "v0.107",
+"date": "2026-11-27",
+"tag": "Boss move",
+"note": "When you pull him he rears up and throws his head back, cold breath smokes from his jaws, and rings of sound roll out across the wood. Each pack wolf the rings reach flashes its eyes and lifts its head to answer, then they come. Also the new, smaller pack wolves."
+},
+{
+"file": "v0.105-skeleton-death.gif",
+"title": "Skeleton death",
+"version": "v0.105",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "The body caves in, the bones spill into a little mound, and the skull hangs a beat, then drops on top and bounces once. The first family death."
+},
+{
+"file": "v0.105-skeleton-king-death.gif",
+"title": "The Skeleton King's death",
+"version": "v0.105",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Same death, bigger pile. His skull keeps its crown, cut from his own picture. (The blue column is his loot drop.)"
+},
+{
+"file": "v0.102-bone-throw.gif",
+"title": "Bone Throw",
+"version": "v0.102",
+"date": "2026-11-27",
+"tag": "Boss move",
+"note": "While the purple bar fills he raises a bone and grave-light gathers into it, then it spins in an arc and cracks apart on you. Out of range, it clatters to the floor."
+},
+{
+"file": "v0.102-crowd-swings.gif",
+"title": "Three on you",
+"version": "v0.102",
+"date": "2026-11-27",
+"tag": "Animation",
+"note": "Each skeleton leans back, then lunges on its own swing, with a pale slash across you, so you can count them."
+},
+{
+"file": "teaser.mp4",
+"title": "Teaser, draft 3",
+"version": "v0.70",
+"date": "2026-11-22",
+"tag": "Video",
+"note": "49 seconds recorded from the real game with fake players: the crossroads, a class montage, a flash of the Skeleton King, the Drowned Prior's Grasp. Personal use only."
+}
 ]

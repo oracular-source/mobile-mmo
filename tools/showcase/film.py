@@ -1,5 +1,5 @@
 """Films a scene from the real game frame by frame at 30 fps, for the showcase (docs/media/clips, owner Nov 27).
-Run from the repo root: python3 tools/showcase/film.py skel   (scenes: skel, king, throw, crowd, howl; add new ones to SETUP)
+Run from the repo root: python3 tools/showcase/film.py skel [clean]   (clean = no floating numbers, for the public showcase; scenes: skel, king, throw, crowd, howl; add new ones to SETUP)
 Frames land in /tmp/film/<scene>NNN.png; crop and join them into a GIF with Pillow (see the showcase notes in docs/board.md).
 The game loop is paused (simState.busy) and stepped by hand, so every clip plays at true speed however slow the machine is."""
 import asyncio,base64,sys
@@ -81,13 +81,14 @@ async def main(scene):
     await pg.wait_for_timeout(1500)
     if AREA.get(scene)=='town':   # Town 1 is DEV-only (no ?area= entry yet): walk in by hand and let it build
       await pg.evaluate("()=>__game.enterZone('town')");await pg.wait_for_timeout(2500)
-    js='''()=>{const G=__game,P=G.player,W={};simState.busy=true;'''+SETUP[scene]+'''
+    js='''()=>{const G=__game,P=G.player,W={};simState.busy=true;'''+SETUP[scene]+('W.clean=1;' if CLEAN else '')+'''
       if(scene==='crowd'){}const cv=document.querySelector('canvas'),out=[];const dt=1/30;
       if('weapon' in W){if(W.weapon)inv.equip.weapon=W.weapon;else delete inv.equip.weapon}if(W.song)P.songNext=W.song;
       for(let i=0;i<W.n;i++){if(W.god)P.hp=P.maxhp;if(i===W.at&&W.act)W.act();
-        (W.casts||[]).forEach(([f,id])=>{if(f===i){P.gcd=0;P.cds[id]=0;P.mp=999;P.target=W.focus&&G.mobs.find(m=>!m.dead)||P.target;cast(ABI[id],true)}});time+=dt;update(dt);render();out.push(cv.toDataURL())}
+        (W.casts||[]).forEach(([f,id])=>{if(f===i){P.gcd=0;P.cds[id]=0;P.mp=999;P.target=W.focus&&G.mobs.find(m=>!m.dead)||P.target;cast(ABI[id],true)}});time+=dt;update(dt);if(W.clean)floats.length=0;render();out.push(cv.toDataURL())}
       return out}'''.replace("scene==='crowd'","true")
     shots=await pg.evaluate(js)
     for i,s in enumerate(shots): open(f'/tmp/film/{scene}{i:03d}.png','wb').write(base64.b64decode(s.split(',')[1]))
     print(scene,len(shots),'errors',errs); await b.close()
+CLEAN=len(sys.argv)>2 and sys.argv[2]=='clean'
 asyncio.run(main(sys.argv[1]))

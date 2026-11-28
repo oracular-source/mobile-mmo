@@ -48,26 +48,26 @@ footer b{color:var(--glow);font-weight:600}
 <script>
 {
 // The public picks: a little of everything, one take per idea (the newest), no superseded drafts.
-const HERO={file:'v0.163-town1-townsfolk-pass2.gif',title:'Town 1 at dusk',note:'The smith works his anvil, the gem cutter checks a stone against the light, and the square goes about its evening.'};
+const HERO={file:'v0.187-public-town.gif',title:'Town 1 at dusk',note:'The square at dusk: the townsfolk go about their evening around the hearth.'};
 const PICKS=[
  {id:'world',name:'The world',sub:'Small places, packed with detail.',clips:[
-  {file:'v0.140-dungeon1-stairs.gif',title:'The way out of Dungeon 1',note:'After the last boss falls, stone steps grind up out of the floor one at a time.'}]},
+  {file:'v0.187-public-stairs.gif',title:'The way out of Dungeon 1',note:'After the last boss falls, stone steps grind up out of the floor one at a time.'}]},
  {id:'heroes',name:'The heroes',sub:'Fourteen classes. Gear changes how you look, and spells show their weight.',clips:[
   {file:'v0.121-weapons-in-hand.gif',title:'Gear you can see',note:'Four classes go from bare hands through four tiers of weapons, each one carried and swung.'},
   {file:'v0.135-glow-by-mana.gif',title:'Bigger spells, brighter staffs',note:'A Druid, Necromancer and Cleric charge casts; the glow grows with what the spell costs.'},
-  {file:'v0.180-ranger-bow-draw.gif',title:'The Ranger draws',note:'String back to the cheek, release, and the arrow flies.'},
-  {file:'v0.178-bard-whistle-notes.gif',title:'The Bard’s songs',note:'A few notes as each song starts, then he draws his rapier from the hip to fight.'}]},
+  {file:'v0.187-public-bowshot.gif',title:'The Ranger draws',note:'String back to the cheek, release, and the arrow flies.'},
+  {file:'v0.187-public-bardrapier.gif',title:'The Bard’s rapier',note:'Drawn from the hip for each slash.'}]},
  {id:'monsters',name:'The monsters',sub:'Every family attacks with its body and dies its own way.',clips:[
-  {file:'v0.114-wolf-bite.gif',title:'Blight wolf',note:'Crouch, spring, jaws snap shut.'},
-  {file:'v0.105-skeleton-death.gif',title:'Crypt skeleton',note:'Caves into a pile of bones; the skull drops on top last.'},
-  {file:'v0.134-beetle-attack-death.gif',title:'Mire beetle',note:'Rears up, pincers shut, dies flailing on its back.'},
-  {file:'v0.137-cultist-death-burn-up.gif',title:'Cultist',note:'Embers climb the robe until he falls in as ash.'},
-  {file:'v0.127-pale-rat-red-mouth.gif',title:'The Pale Rat',note:'A rare rat: head back, big teeth, bite.'}]},
+  {file:'v0.187-public-bite.gif',title:'Blight wolf',note:'Crouch, lunge, jaws snap shut.'},
+  {file:'v0.187-public-skel.gif',title:'Crypt skeleton',note:'Caves into a pile of bones; the skull drops on top last.'},
+  {file:'v0.187-public-beetlebite.gif',title:'Mire beetle',note:'Rears up, pincers shut, dies flailing on its back.'},
+  {file:'v0.187-public-cultdeath3.gif',title:'Cultist',note:'Embers climb the robe until he falls in as ash.'},
+  {file:'v0.187-public-palebite.gif',title:'The Pale Rat',note:'A rare rat: head back, big teeth, bite.'}]},
  {id:'bosses',name:'The bosses',sub:'Named fights with moves you learn to read.',clips:[
-  {file:'v0.110-greyfang-howl-run.gif',title:'Greyfang',note:'The pack leader howls on the run as he comes for you.'},
-  {file:'v0.114-king-swing.gif',title:'The Skeleton King',note:'A long overhead wind-up, then the blade bites the floor.'},
-  {file:'v0.155-gnawbone-screech.gif',title:'Old Gnawbone',note:'He rears up and screeches, and rats claw out of the walls.'},
-  {file:'v0.182-bellringer-toll-slower.gif',title:'The Bellringer',note:'He drives the clapper down and one shockwave rolls across the room. Time your dodge.'}]}
+  {file:'v0.187-public-howl.gif',title:'Greyfang',note:'The pack leader howls on the run as he comes for you.'},
+  {file:'v0.187-public-kingswing.gif',title:'The Skeleton King',note:'A long overhead wind-up, then the blade bites the floor.'},
+  {file:'v0.187-public-gnawsqueal.gif',title:'Old Gnawbone',note:'He rears up and screeches, and rats claw out of the walls.'},
+  {file:'v0.187-public-tollwave.gif',title:'The Bellringer',note:'He drives the clapper down and one shockwave rolls across the room. Time your dodge.'}]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fig=(c,cls)=>'<figure class="'+cls+'"><div class="stage"><img src="'+esc(c.file)+'" alt="'+esc(c.title)+'" loading="lazy" decoding="async"></div><figcaption><p class="t">'+esc(c.title)+'</p><p class="c">'+esc(c.note)+'</p></figcaption></figure>';
