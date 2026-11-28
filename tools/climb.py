@@ -20,6 +20,7 @@ ap.add_argument('--only', default='')
 ap.add_argument('--seeds', type=int, default=1)
 ap.add_argument('--jobs', type=int, default=2)
 ap.add_argument('--nogear-off', action='store_true')
+ap.add_argument('--forks', default='', help="level-10+ choices: '' none, a or b on every fork, or 'each' (each choice alone, the rest unpicked)")
 ap.add_argument('--chrome', default='/usr/bin/google-chrome')
 ap.add_argument('--out', default=os.path.join(ROOT, 'out', 'climb.json'))
 a = ap.parse_args()
@@ -27,7 +28,7 @@ a = ap.parse_args()
 srv = serve(); url = 'http://127.0.0.1:%d/' % srv.server_address[1]
 
 def one(job):
-    cls, gear = job
+    cls, gear, forks = job
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=a.chrome or None, args=['--no-sandbox'])
         ctx = b.new_context()
@@ -36,19 +37,26 @@ def one(job):
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto(url + 'index.html?debug'); pg.wait_for_function('window.__game')
         t = time.time()
-        r = pg.evaluate('o=>__game.runClimb(o)', {'seeds': a.seeds, 'gear': gear})
+        r = pg.evaluate('o=>__game.runClimb(o)', {'seeds': a.seeds, 'gear': gear, 'forks': forks or None})
         b.close()
     r = r or {'cls': cls, 'runs': []}
     r['gearOn'] = gear; r['secs'] = round(time.time() - t); r['errors'] = errs[:5]
-    print('%-14s gear=%-5s %4ds  %s' % (cls, gear, r['secs'], ', '.join('%.1fh L%d malrec=%s' % (x['hours'], x['lvl'], x['malrec']) for x in r['runs'])), flush=True)
+    print('%-14s gear=%-5s %-10s %4ds  %s' % (cls, gear, json.dumps(forks) if forks else '-', r['secs'], ', '.join('%.1fh L%d malrec=%s' % (x['hours'], x['lvl'], x['malrec']) for x in r['runs'])), flush=True)
     return r
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=a.chrome or None, args=['--no-sandbox']); pg = b.new_page()
     pg.goto(url + 'index.html?debug'); pg.wait_for_function('window.__game')
-    classes = pg.evaluate('Object.keys(CLASSES)'); b.close()
+    classes = pg.evaluate('Object.keys(CLASSES)')
+    forks_by_cls = pg.evaluate("Object.fromEntries(Object.entries(FORKS).map(([k,v])=>[k,v.map(f=>({lvl:f.lvl,ab:f.ab,opts:f.opts.map(o=>o.id),names:f.opts.map(o=>o.name)}))]))"); b.close()
 if a.only: classes = [c for c in classes if c in a.only.split(',')]
-jobs = [(c, True) for c in classes] + ([] if a.nogear_off else [(c, False) for c in classes])
+def fork_sets(c):
+    if a.forks != 'each': return [a.forks or None]
+    sets = [None]  # the unpicked run to compare against
+    for f in forks_by_cls.get(c, []):
+        for o in f['opts']: sets.append({str(f['lvl']): o})
+    return sets
+jobs = [(c, True, fs) for c in classes for fs in fork_sets(c)] + ([] if a.nogear_off else [(c, False, fs) for c in classes for fs in fork_sets(c)])
 with ThreadPoolExecutor(a.jobs) as ex: res = list(ex.map(one, jobs))
 os.makedirs(os.path.dirname(a.out), exist_ok=True)
 json.dump(res, open(a.out, 'w'), indent=1)

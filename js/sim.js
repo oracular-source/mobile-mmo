@@ -210,6 +210,8 @@ const BOTS={
       if(dist(player,t)>18)return;
       // 2. Stunned or Evaded: Backstab from any side.
       if((t.stun>0||t.lost>0)&&B.can('backstab')){B.use('backstab',t);return}
+      // 2b. Blind fork (v0.163): with a second mob on you, Blind the extra and fight the target alone.
+      if(ABI.gouge&&ABI.gouge.blind&&B.can('gouge')){const ex=on.find(m=>m!==t&&!m.def.boss&&dist(player,m)<=18);if(ex){B.use('gouge',ex);player.target=t;return}}
       // 3. Gouge, then Backstab. Against a boss, save Gouge to break its bolt (the counter rule uses it when the cast starts).
       if(!t.def.boss&&B.can('gouge')){B.use('gouge',t);return}
       // 4. Rend.
@@ -881,9 +883,12 @@ function climbRun(seed,gear){
     levels:st.levels,areas:st.areaLog,dungeons:st.dungeons,stats:{ac:stat('ac'),sta:stat('sta'),str:stat('str'),int:stat('int'),wis:stat('wis')}};
 }
 // Runs the climb for your class. Headless only (it takes minutes): __game.runClimb({seeds:1,gear:true}).
-function runClimb(opts){opts=opts||{};if(simState.busy||!BOTS[CLS])return null;const keep=simBegin(),runs=[];
-  try{for(let i=0;i<(opts.seeds||1);i++)runs.push(climbRun((opts.seed0||1)+i,opts.gear))}finally{simState.climb=null;simEnd(keep)}
-  return{cls:CLS,name:C.name,caster:!!C.caster,runs:runs}}
+// opts.forks (v0.162): which level-10+ choices the bot has picked, e.g. {10:'a',12:'b'}; 'a' or 'b' picks that side everywhere.
+// Left out, the climb uses whatever this browser has saved (none on a fresh one).
+function runClimb(opts){opts=opts||{};if(simState.busy||!BOTS[CLS])return null;const keep=simBegin(),runs=[],oldForks=forkPick;
+  if(opts.forks){forkPick=typeof opts.forks==='string'?Object.fromEntries(MYFORKS.map(f=>[f.lvl,opts.forks])):opts.forks}
+  try{for(let i=0;i<(opts.seeds||1);i++)runs.push(climbRun((opts.seed0||1)+i,opts.gear))}finally{simState.climb=null;forkPick=oldForks;simEnd(keep);applyForks()}
+  return{cls:CLS,name:C.name,caster:!!C.caster,forks:opts.forks||null,runs:runs}}
 
 // Pace results for the DEV panel: level after the first lap, time to level 8, deaths, and when each named first fell.
 function paceSummary(res){

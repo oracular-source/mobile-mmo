@@ -186,16 +186,16 @@ const FORKS={
     {id:'a',name:'Iron Stance',desc:'Lasts longer and blocks much more (65% less damage), but you hit 25% softer.',set:{dur:[14,0.6],stanceX:0.35,stanceHit:0.75}},
     {id:'b',name:'Retaliation',desc:'Shorter, but every hit you take strikes back at the attacker.',set:{dur:[6,0.3],retal:[4,1.6]}}]}],
   rogue:[{lvl:10,ab:'evade',opts:[
-    {id:'a',name:'Ambush',desc:'Evade also stuns your target for 2s, and your next Backstab crits.',set:{evStun:2,evCrit:1.5}}, 
+    {id:'a',name:'Ambush',desc:'Evade also stuns your target for 3s, and your next Backstab crits for double.',set:{evStun:3,evCrit:2}}, 
     {id:'b',name:'Feint',desc:'Evade also dazes every mob around you for 2s, so you can handle two.',set:{evDaze:2}}]},
   {lvl:12,ab:'gouge',opts:[
-    {id:'a',name:'Blind',desc:'Much longer, but any damage breaks it: park a second mob out of the fight.',set:{dur:[10,0.3],blind:1}},
+    {id:'a',name:'Blind',desc:'With another mob on you, a long sleep that any damage breaks: park it out of the fight. Alone or on a boss, the usual stun.',set:{dur:[12,0.3],cd:[8,5,0.4],blind:1}},
     {id:'b',name:'Kidney Shot',desc:'A shorter stun on a shorter cooldown, and your next 2 Backstabs work from any side.',set:{dur:[2.5,0.08],cd:[7,4,0.4],kidney:2}}]},
   {lvl:14,ab:'rend',opts:[
     {id:'a',name:'Garrote',desc:'From Hide: stops a caster\'s spell, delays its next one, and bleeds double.',set:{dmg:[4.4,2.2],garrote:2}},
     {id:'b',name:'Lacerate',desc:'Stacks up to 3 times on one mob (each a bit weaker), for long fights.',set:{dmg:[3,1.5],stack:3}}]}],
   cleric:[{lvl:10,ab:'renew',opts:[
-    {id:'a',name:'Warding Renew',desc:'While Renew lasts, the next big hit on you is blocked.',set:{ward:1}},
+    {id:'a',name:'Warding Renew',desc:'Renew heals 30% more, and while it lasts the next big hit on you is blocked.',set:{ward:1,heal:[5.2,2.3]}},
     {id:'b',name:'Radiant Renew',desc:'Each tick also burns every mob near you, not just undead (undead take more).',set:{holyAll:0.6}}]},
   {lvl:12,ab:'hlight',opts:[
     {id:'a',name:'Judgment',desc:'A bigger hit, and the target deals 15% less damage for 6s.',set:{dmg:[7.5,3],weak:0.85,weakT:6}},
@@ -231,13 +231,13 @@ const FORKS={
     {id:'a',name:'Ghoul',desc:'A tougher minion that taunts back any mob that turns on you every 8s.',set:{pet:{name:'ghoul',img:'minion',hp:[30,13],dmg:[2.2,1.1],ac:8,taunt:8,say:'A ghoul drags itself up out of the dirt.'}}},
     {id:'b',name:'Wraith',desc:'A fragile wraith whose hits heal you.',set:{pet:{name:'wraith',img:'minion',hp:[11,5],dmg:[3,1.5],ac:1,tap:0.6,say:'A wraith rises, cold and hungry, at your side.'}}}]}],
   wizard:[{lvl:10,ab:'shatter',opts:[
-    {id:'a',name:'Deep Shatter',desc:'A bigger single hit.',set:{dmg:[34,11.7]}},
+    {id:'a',name:'Deep Shatter',desc:'A bigger single hit.',set:{dmg:[44,15.5]}},
     {id:'b',name:'Shatter Burst',desc:'Splashes 40% onto every mob near the target and chills them.',set:{burstR:30,burstX:0.4}}]},
   {lvl:12,ab:'nova',opts:[
-    {id:'a',name:'Deep Freeze',desc:'Freezes twice as long, less damage: sets up a kite.',set:{root:[6,0.4],dmg:[4,1.6]}},
+    {id:'a',name:'Deep Freeze',desc:'Freezes twice as long: sets up a kite.',set:{root:[6,0.4],dmg:[6,2.4]}},
     {id:'b',name:'Nova Blast',desc:'More damage and knocks mobs back, with a short freeze.',set:{dmg:[9,3.6],knock:20,root:[1.5,0.1]}}]},
   {lvl:14,ab:'fireball',opts:[
-    {id:'a',name:'Pyroblast',desc:'A longer cast and a huge hit.',set:{cast:3.5,mana:24,dmg:[36,13]}},
+    {id:'a',name:'Pyroblast',desc:'A longer cast and a huge hit.',set:{cast:3,mana:24,dmg:[42,15]}},
     {id:'b',name:'Living Bomb',desc:'A fast cast that burns over 9s, then explodes onto every mob near the target.',set:{cast:1,dmg:[8,3],bombDot:[3,1.1],bombBoom:[12,4.5],bombR:36}}]}],
   magician:[{lvl:10,ab:'detonate',opts:[
     {id:'a',name:'Volatile',desc:'A bigger blast.',set:{dmg:[24,9.6]}},
@@ -283,5 +283,5 @@ const FORKS={
     {id:'b',name:'Battle Tempo',desc:'Swing speed keeps building through a long fight, up to twice as fast.',set:{tempo:1}}]},
   {lvl:14,ab:'dirge',opts:[
     {id:'a',name:'Dirge of Ruin',desc:'Damage builds the longer a mob stays near you (up to +75%).',set:{dmg:[4.5,2.2],ruin:1}},
-    {id:'b',name:'Requiem',desc:'Weaker, but each mob it kills heals you.',set:{dmg:[3.8,1.8],requiem:0.15}}]}]
+    {id:'b',name:'Requiem',desc:'Doesn\'t build up, but each mob it kills heals you.',set:{dmg:[4.5,2.2],requiem:0.15}}]}]
 };

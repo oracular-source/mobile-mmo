@@ -508,9 +508,12 @@ function applyAbilityCore(a,t,fromHide){
     if(a.petHeal&&pet&&!pet.charm){const h=Math.round(at(a.petHeal,a)*mult);pet.hp=Math.min(pet.maxhp,pet.hp+h);floatText(pet.x,pet.y-20,'+'+h,'#7dffa6')} // Elemental Lash
     // Chill: each Frost Bolt slows a bit more (up to 4 stacks), wearing off 8s after the last one.
     if(a.chill&&!t.dead){t.chill=Math.min(4,(t.chill||0)+1);t.chillT=8}
-    if(a.kind==='stun'&&!t.dead&&a.blind&&!t.def.boss){ // Blind (Rogue fork): a long sleep that any damage breaks
+    // Blind (Rogue fork): a long sleep that any damage breaks, but only when another mob is fighting too (park it out of the fight).
+    // v0.163: alone, or on a boss, it is the normal Gouge stun, so the Gouge-then-Backstab combo and the boss interrupt still work.
+    const blindOk=a.blind&&!t.def.boss&&mobs.some(m=>m!==t&&!m.dead&&m.state==='chase'&&!(m.mez>0));
+    if(a.kind==='stun'&&!t.dead&&blindOk){
       t.mez=at(a.dur,a)*durMult(t);t.stun=0;t.mezDeep=0;if(pet&&pet.target===t)pet.target=null;floatText(t.x,t.y-26,'BLIND','#c9a227');log(cap(t.def.name)+' is blinded ('+Math.round(t.mez)+'s). Any damage breaks it.','#c9a227')}
-    else if(a.kind==='stun'&&!t.dead){t.stun=at(a.dur,a)*durMult(t)*(a.blind?0.4:1);log(cap(t.def.name)+' is stunned ('+t.stun.toFixed(1)+'s).','#9fb8e0')}
+    else if(a.kind==='stun'&&!t.dead){t.stun=(a.blind?at(BASE_AB[a.id].dur,a):at(a.dur,a))*durMult(t);log(cap(t.def.name)+' is stunned ('+t.stun.toFixed(1)+'s).','#9fb8e0')}
     if(a.kidney){player.kidney=a.kidney;player.kidneyT=15} // Kidney Shot: the next 2 Backstabs work from any side
     // Shield Sweep (Warrior fork): every other mob in front of you takes the hit and a shorter stun.
     if(a.sweep){mobs.filter(m=>m!==t&&!m.dead&&dist(m,player)<=a.sweep&&(m.x-player.x)*player.dir>=-4).forEach(m=>{hitMob(m,at(a.dmg)*rr(0.85,1.15)*(1-m.def.armor)*mult,'direct',a.name);if(!m.dead){m.stun=at(a.dur,a)*a.sweepX*durMult(m);m.mez=0}})}

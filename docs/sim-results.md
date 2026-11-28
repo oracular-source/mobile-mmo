@@ -7,6 +7,13 @@ How to read it: **Kill** = seconds from the pull to the last mob dying (wins onl
 Run it yourself on the phone: open the game with `?dev`, DEV → Testing grounds → **Run sim** (runs the class you're playing; a few minutes now). The summary line above the table shows the first level that beats Boss 1.
 
 
+## Level 10+ choices, each alone (v0.167, Nov 28, balance chat)
+`python3 tools/climb.py --nogear-off --forks each --seeds 2` (3 for Rogue, Wizard, Cleric, Bard after fixes). Hours with gear, level 1 to Malrec; each choice picked alone, the rest unpicked.
+- **Broken, fixed:** Rogue Blind 30.1 h (582 deaths, no Malrec) → 5.5 h; Bard Requiem 20.8 h (no Malrec) → 6.4 h.
+- **Lifted:** Wizard Deep Freeze 12.7 → 8.3, Pyroblast 9.4 → 5.8 (Deep Shatter 8.7 → 8.2, its single-target hit doesn't speed a camp-heavy climb); Cleric Warding Renew 6.5 → 5.4; Rogue Ambush 5.7 → 4.7.
+- **Trade-offs left:** Rogue Feint 4.0 / Kidney Shot 4.5 and Wizard Shatter Burst 6.0 are the faster solo picks (they handle camps).
+- **Untested:** both sides give identical numbers for Monk, Shaman, Magician 10 and 14, Ranger 10 and 14, Warrior 14, Necro 14, Enchanter 14, Paladin 12 and 14, Cleric 14: the bots never use those abilities in the climb.
+
 ## Balance pass: Bard, Cleric, Paladin (v0.162, Nov 28, balance chat)
 `python3 tools/climb.py --nogear-off --seeds 3` (gear on, **no forks picked**). Cause: ~85% of the three classes' deaths were one Ruined Chapel camp (fen zealot + ashcaller + chanter), with ~95% mana left at death. The climb now skips a camp that beat you twice until you level.
 
