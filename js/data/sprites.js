@@ -11,6 +11,10 @@ const SPR={
   // Rat (v0.19, monster pass #1): long and low, pointed snout, round pink ear, tail, 4 legs, red eye. 16x8, faces right.
   // Keys: A fur light, a fur, d fur shadow, p pink (ear, nose, feet), P tail. ratstep = the scurry frame.
   rat:["...........kk...","......kkkkkkpk..",".....kAAAAAAAAk.","....kAaaaaaaAeAk","P...kaaaaaaaaaAp",".PPpkdaaaaaaddk.","...kdkddddkddk..","....kpk...kpk..."],
+  // Head-on rat (v0.164, owner: climbing out of a wall hole it should face you, then turn sideways on the floor). 8 wide so it
+  // fits the 8-pixel hole; head down (nearest you), body and tail up behind it in the hole.
+  ratfront:["...PP...","..kkkk..",".kAAAAk.",".kaAAak.","kpkaakpk","kpAaaApk","kkeaaekk",".kdaadk.","..kppk..",".pk..kp."],
+  ratfrontstep:["...PP...","..kkkk..",".kAAAAk.",".kaAAak.","kpkaakpk","kpAaaApk","kkeaaekk",".kdaadk.","..kppk..","kp....pk"],
   ratstep:["...........kk...","......kkkkkkpk..",".....kAAAAAAAAk.","....kAaaaaaaAeAk","....kaaaaaaaaaAp","PPPpkdaaaaaaddk.","...kdkddddkddk..","...kpk.....kpk.."],
   // Big tunnel rat (Nov 18, map chat): the same rat a size up (20x10) for the deeper tunnel.
   brat:["...............kk...","........kkkkkkkkpk..","......kkAAAAAAAAAk..",".....kAAaaaaaaaAAAk.","....kAaaaaaaaaaaAeAk","P...kaaaaaaaaaaaaAAp",".P.kdaaaaaaaaaaaadkk","..Pkddaaaaaaaaaaddk.","...kdkddddddddkdk...","....kpk.....kpk....."],
