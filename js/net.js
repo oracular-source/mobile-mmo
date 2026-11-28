@@ -228,7 +228,7 @@ function peerMove(p,d){const im=peerImg(p),P=im&&im.poses,main=!!d.mn,phys=!!d.p
   if(k)p.pose={k:k,t0:time};
   const tx=+d.tx,ty=+d.ty,hasT=isFinite(tx)&&isFinite(ty)&&d.tx!=null;
   if(hasT)p.dir=tx<p.x?-1:1; // face what they hit
-  if(main&&phys){if(d.au){const cw=CLASS_WEAPON[p.cls];p.aura={t0:time,col:cw&&cw[1]||'#ffd27a'}}return} // basic attack: pose and aura only, no words
+  if(main&&phys){if(d.au&&p.cls!=='bard'){const cw=CLASS_WEAPON[p.cls];p.aura={t0:time,col:cw&&cw[1]||'#ffd27a'}}return} // basic attack: pose and aura only, no words
   if(d.bm&&hasT){beams.push({x1:p.x,y1:p.y-8,x2:tx,y2:ty-6,t:0,col:d.bm});burst(tx,ty-6,d.bm,6)}
   if(d.ml&&d.cr){fxo.push({k:'parc',x:p.x,y:p.y-7,dir:p.dir,r:Math.min(13,d.cr*0.6),t:0,life:0.2})}
   else if(d.ml&&hasT){const dx=tx-p.x,dy=ty-p.y,q=Math.hypot(dx,dy)||1;fxo.push({k:'pthrust',x:p.x+dx/q*6,y:p.y-8+dy/q*2,ux:dx/q,uy:dy/q,t:0,life:0.16});fxBits(tx,ty-8,['#fff4dc','#ffd27a'],3,22,4,0.5)}

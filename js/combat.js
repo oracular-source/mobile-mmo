@@ -608,7 +608,7 @@ function applyAbilityCore(a,t,fromHide){
   else if(a.kind==='canni'){const g=Math.round(maxHP(L)*a.hpCost*(a.ratio||1.2));player.mp=Math.min(maxMP(L),player.mp+g);floatText(player.x+6,player.y-24,'+'+g+' mana','#7dbbff');burst(player.x,player.y-6,a.col,10,true);}
   // Bard songs: start playing. Two at once; a third replaces the oldest. They pulse every 3s on their own.
   else if(a.kind==='song'){player.songs=player.songs||[];if(player.songs.length>=2){const old=player.songs.shift();log('You stop playing '+ABI[old].name+'.','#9aa')}
-    player.songs.push(a.id);if(!(player.songNext>0))player.songNext=3;songPulse(a,1);log('You start playing '+a.name+'.',a.col);}
+    player.songs.push(a.id);if(!(player.songNext>0))player.songNext=3;if(!logMute)songNotes(a,2);songPulse(a,1);log('You start playing '+a.name+'.',a.col);}
   // Crescendo: both songs end in one big pulse of whatever they were.
   else if(a.kind==='crescendo'){const ss=player.songs.slice();if(!a.keep)player.songs=[]; /* Encore (Bard fork): the songs keep playing */burst(player.x,player.y-6,a.col,20,true);floatText(player.x,player.y-30,'CRESCENDO!','#ffd27a',true);
     ss.forEach(id=>songPulse(ABI[id],a.power||4,true));}
@@ -708,7 +708,6 @@ function holyPulse(amount,name,all){
 function bareHanded(){return CLS!=='monk'&&!weaponShown()}
 function hitBurst(x,y,col,n,bare){const k=parts.length;burst(x,y,col,n);if(bare)parts.length=k}
 function songPulse(a,power,finale){
-  if(!logMute)songNote(a); // the Bard whistles his songs (owner, Nov 28): a little note floats up from him each pulse
   const L=player.lvl,mult=spellMult(),r=a.radius||32;
   if(a.song==='heal'){const h=Math.round(at(a.heal,a)*mult*power);player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#7dffa6');
     if(pet&&!pet.charm)pet.hp=Math.min(pet.maxhp,pet.hp+h);}

@@ -146,6 +146,7 @@ function howlDraw(f){const m=f.m;if(m.dead||!howlFrame(m))return;const im=IMG[m.
 
 // Every frame (from update): move the animations along and drop the finished ones.
 function fxTick(dt){
+  if(!logMute)whistleIdle(dt);
   for(let i=0;i<mobs.length;i++){const m=mobs[i];if(m.swT>0)m.swT-=dt;if(m.near>0)m.near-=dt;if(m.howlT>0)m.howlT-=dt}
   for(let i=fxo.length-1;i>=0;i--){const f=fxo[i];f.t+=dt;
     if(f.k==='bone'){if(f.home){f.tx=player.x;f.ty=player.y-8}const p=Math.min(1,f.t/f.life),bx=f.x0+(f.tx-f.x0)*p,by=f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*14;
@@ -212,7 +213,7 @@ function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.pos
   else if(P.cast)k='cast';
   if(!k)return;
   player.pose={k:k,t0:time};
-  if(main&&phys&&weaponShown())player.aura={t0:time}; // basic attack: a tiny aura round the weapon in the class colour; never bare-handed (owner, Nov 28)
+  if(main&&phys&&weaponShown()&&CLS!=='bard')player.aura={t0:time}; // no aura on the Bard's rapier draw: at his hip it read as a red orb (owner, Nov 28) // basic attack: a tiny aura round the weapon in the class colour; never bare-handed (owner, Nov 28)
   if(k==='cast'&&!(a.cast>0)&&!a.melee)player.flash={a:a,t0:time}; // instant spell: a short glow at the staff tip, sized by its mana
   if(main||!a.melee||bareHanded())return; // plain main attack; spells keep their own looks; bare-handed punches stay plain (owner, Nov 28)
   // Ability flair, small for now.
@@ -268,10 +269,15 @@ function rockDraw(f){const p=Math.min(1,f.t/f.fl);
     lx.fillStyle='#8a8070';lx.fillRect(x,y,2,2);lx.fillStyle='#4a443c';lx.fillRect(x+1,y+1,1,1);return}
   const q=(f.t-f.fl)/(f.life-f.fl),r=1+Math.round(q*3);lx.globalAlpha=Math.max(0,0.7*(1-q));lx.fillStyle='#a89c84'; // dust where it lands
   lx.fillRect(Math.round(f.tx)-r,Math.round(f.ty)+2,1,1);lx.fillRect(Math.round(f.tx)+r,Math.round(f.ty)+2,1,1);lx.fillRect(Math.round(f.tx),Math.round(f.ty)+1-r,1,1);lx.globalAlpha=1}
-// The Bard whistles his songs (no instrument needed): each pulse, a tiny note in the song's colour rises from beside his
-// head and fades. Instruments (lute, drums, flute) come later as off-hand items.
-function songNote(a){fxo.push({k:'wnote',x:player.x+player.dir*4,y:player.y-15,col:a.col,t:0,life:1.1,s:Math.random()*6})}
-function noteDraw(f){const p=f.t/f.life,x=Math.round(f.x+Math.sin(f.s+p*5)*1.5),y=Math.round(f.y-p*7);
-  lx.globalAlpha=Math.max(0,p<0.15?p/0.15:1-(p-0.15)/0.85);lx.fillStyle=f.col;
-  lx.fillRect(x,y+2,2,1);lx.fillRect(x+1,y-1,1,3);lx.fillRect(x+2,y-1,1,1); // head, stem, flag: an eighth note
+// The Bard whistles his songs (owner, Nov 28; no instrument needed). Tiny notes (2x3: a stem and a head, the smallest that
+// still reads as a note) come from his mouth in the song's colour, drift up and fade. Starting a song whistles two notes;
+// while songs play, a single quieter note slips out every few seconds (an idle tune, not a show). Later the notes can grow
+// with the song's mana cost, like the staff glow (board card).
+function songNote(a,quiet,delay){fxo.push({k:'wnote',x:player.x+player.dir*4,y:player.y-12,dir:player.dir,col:a.col,t:-(delay||0),life:quiet?1.2:1.0,s:Math.random()*6,q:!!quiet})}
+function songNotes(a,n){for(let i=0;i<n;i++)songNote(a,false,i*0.22)}
+function whistleIdle(dt){const s=player.songs;if(!s||!s.length||player.dead||player.fd>0){player.whT=1.5;return}
+  player.whT=(player.whT||2)-dt;if(player.whT<=0){player.whT=fr(2.5,5);songNote(ABI[s[Math.floor(Math.random()*s.length)]],true)}}
+function noteDraw(f){if(f.t<0)return;const p=f.t/f.life,x=Math.round(f.x+f.dir*p*3+Math.sin(f.s+p*5)),y=Math.round(f.y-p*(f.q?5:7));
+  lx.globalAlpha=Math.max(0,p<0.15?p/0.15:1-(p-0.15)/0.85)*(f.q?0.65:1);lx.fillStyle=f.col;
+  lx.fillRect(x+1,y,1,3);lx.fillRect(x,y+2,1,1); // stem and head: a quarter note
   lx.globalAlpha=1}

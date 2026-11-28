@@ -61,7 +61,7 @@ AREA['town']='town'
 _fight=("const m=G.mobs.find(m=>m.type==='%s'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+%d;P.y=m.y-2;P.dir=-1;P.tx=null;"
   "m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=99;m.hp=m.maxhp=9999;P.target=m;W.focus={x:m.x+%d,y:m.y-6};W.god=1;")
 SETUP['rocktoss']=_fight%('beetle',58,29)+"W.weapon='';W.casts=[[6,'shoot'],[30,'shoot'],[54,'shoot']];W.n=80;"
-SETUP['bardwhistle']=_fight%('beetle',14,7)+"W.weapon='';W.casts=[[2,'smend'],[4,'dirge'],[10,'slash'],[40,'slash'],[70,'slash']];W.song=0.4;W.n=100;"
+SETUP['bardwhistle']=_fight%('beetle',14,7)+"W.weapon='';W.casts=[[2,'smend'],[4,'dirge'],[10,'slash'],[40,'slash'],[70,'slash']];W.song=0.4;W.n=150;"
 SETUP['bardrapier']=_fight%('beetle',14,7)+"W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt==='rapier'&&ITEMS[k].look===2);W.casts=[[8,'slash'],[38,'slash'],[68,'slash']];W.n=96;"
 CLASS={'rocktoss':'ranger','bardwhistle':'bard','bardrapier':'bard'}
 for _k in CLASS:AREA[_k]='crossroads'
