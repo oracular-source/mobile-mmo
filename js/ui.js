@@ -34,7 +34,7 @@ function iconHTML(a,px){
 function slotHTML(i,showMana,px){
   const a=ABI[loadout[i]];
   if(!a)return '<span style="color:#5a5363">empty</span>';
-  return iconHTML(a,px||18)+'<span>'+a.short+'</span>'+(showMana&&a.mana?'<small class="nm">'+a.mana+'</small>':'')+'<span class="cd"></span><span class="cdt"></span>';
+  return iconHTML(a,px||18)+'<span>'+a.short+'</span>'+(showMana&&a.mana?'<small class="nm">'+manaCost(a)+'</small>':'')+'<span class="cd"></span><span class="cdt"></span>';
 }
 let ctrlEls=[];
 function buildControls(){
@@ -214,7 +214,7 @@ function setArranging(on){
 
 /* ---------- Spellbook (drag and drop loadout) ---------- */
 let selected=null,drag=null;
-function chipHTML(a){const locked=player.lvl<a.lvl;return iconHTML(a,28)+'<span><b>'+a.name+(a.fork?': '+a.fork:'')+'</b><small>'+a.tag+' · '+(a.mana?a.mana+' mana':'no cost')+' · '+(a.cast?a.cast+'s cast':'instant')+(a.cd?' · '+Math.round(cdFor(a))+'s cooldown':'')+(locked?' · Lv '+a.lvl:'')+'</small></span>'}
+function chipHTML(a){const locked=player.lvl<a.lvl;return iconHTML(a,28)+'<span><b>'+a.name+(a.fork?': '+a.fork:'')+'</b><small>'+a.tag+' · '+(a.mana?manaCost(a)+' mana':'no cost')+' · '+(a.cast?a.cast+'s cast':'instant')+(a.cd?' · '+Math.round(cdFor(a))+'s cooldown':'')+(locked?' · Lv '+a.lvl:'')+'</small></span>'}
 function renderBook(){
   const book=$('book'),slots=$('slots');
   book.innerHTML='';slots.innerHTML='';

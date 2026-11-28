@@ -33,7 +33,7 @@ function arenaSpawn(f,L){
 
 /* ---------- Bot helpers: what a player sees and can tap ---------- */
 const B={
-  ready:id=>{const a=ABI[id];return !!a&&player.lvl>=a.lvl&&!(player.cds[id]>0)&&(!a.mana||player.mp>=a.mana)},
+  ready:id=>{const a=ABI[id];return !!a&&player.lvl>=a.lvl&&!(player.cds[id]>0)&&(!a.mana||player.mp>=manaCost(a))},
   can:id=>B.ready(id)&&player.gcd<=0&&!player.cast,
   use:(id,t)=>{if(t)player.target=t;return cast(ABI[id],true)},
   hp:()=>player.hp/maxHP(player.lvl),

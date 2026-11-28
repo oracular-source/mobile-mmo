@@ -414,7 +414,7 @@ function cast(a,quiet){
   const free=a.kind==='pet'&&player.freeSummon; // Magician's Rebirth: the next summon is instant and free
   if(own>0&&!free){if(!quiet){if(own<1)player.queued={a:a,until:time+2};else{log(a.name+' is ready in '+Math.ceil(own)+'s.','#9aa','fight');floatText(player.x,player.y-24,a.short+' '+Math.ceil(own)+'s','#9aa')}}return false}
   if(player.cast||player.gcd>0){if(!quiet){player.queued={a:a,until:time+2};}return false}
-  if(a.mana&&player.mp<a.mana&&!free){if(!quiet)log('Not enough mana for '+a.name+'.','#ff8a80');return false}
+  if(a.mana&&player.mp<manaCost(a)&&!free){if(!quiet)log('Not enough mana for '+a.name+'.','#ff8a80');return false}
   let t=null;
   if(player.fd>0&&a.kind!=='feign'){if(!quiet)log('You are playing dead. Move to get up.','#9aa');return false}
   // Rogue: attacking from Hide with your main attack opens with Backstab when it's ready.
@@ -457,7 +457,7 @@ function cast(a,quiet){
   // Using anything but Hide brings you out of hiding (Backstab still gets its stealth bonus).
   const fromHide=hidden();if(a.kind!=='stealth')unhide();
   if(free){player.freeSummon=0;applyAbility(a,t,fromHide);log('Rebirth: your summon comes instantly, at no cost.','#ff9a4a');return true}
-  if(a.cast<=0){player.mp-=a.mana;player.cds[a.id]=cdFor(a);
+  if(a.cast<=0){player.mp-=manaCost(a);player.cds[a.id]=cdFor(a);
     if(a.charges&&!(player.spareT>0)){player.spareT=cdFor(a);player.cds[a.id]=0.6} // Double Hop (Ranger fork): a second hop waits in store
     applyAbility(a,t,fromHide);return true}
   player.tx=null; // cast-time spells stop a tap-to-move walk

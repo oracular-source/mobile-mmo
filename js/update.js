@@ -40,8 +40,8 @@ function update(dt){
       if(player.cast.time>=a.cast){player.cast=null;
         if(a.tgt&&(!t||t.dead)){log('Your target is gone.','#9aa')}
         else if(a.tgt&&dist(player,t)>a.range*1.2){log('Your target moved out of range.','#ff8a80')}
-        else if(a.mana&&player.mp<a.mana){log('Not enough mana.','#ff8a80')}
-        else{player.mp-=a.mana;player.cds[a.id]=cdFor(a);applyAbility(a,t)}}}
+        else if(a.mana&&player.mp<manaCost(a)){log('Not enough mana.','#ff8a80')}
+        else{player.mp-=manaCost(a);player.cds[a.id]=cdFor(a);applyAbility(a,t)}}}
     player.gcd=Math.max(0,player.gcd-dt);
     for(const k in player.cds)player.cds[k]=Math.max(0,player.cds[k]-dt);
     // Auto-cast: whenever your target is in range, the main spell repeats when it's ready, even if the mob hasn't noticed you

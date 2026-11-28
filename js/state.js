@@ -70,6 +70,9 @@ const trickCd=id=>{const tr=myTricks().find(x=>x.cd&&x.on===id);return tr?tr.cd:
 const itemStats=(it,e)=>STAT_KEYS.filter(s=>it[s[0]]).map(s=>(s[0]==='ac'?'AC ':s[1]+' +')+r1(it[s[0]]*enchMul(e))).join(' · ');
 // STA: +3 HP per point. WIS: +3 mana per point.
 // Spirit Ward (Shaman buff): +10% max health.
+// What an ability costs at level L (see MANA_GROW in classes.js): its level-1 cost, grown with the class's base mana bar.
+const manaCost=(a,L)=>{if(!a.mana||!C.mana)return a.mana||0;L=L||player.lvl;const g=(C.mana[0]+C.mana[1]*L)/(C.mana[0]+C.mana[1]);
+  return Math.round(a.mana*(1+MANA_GROW*(g-1)))};
 const maxHP=L=>Math.round((C.hp[0]+C.hp[1]*L+stat('sta')*3)*(player.buffs&&player.buffs.ward>0?1.1:1)), maxMP=L=>C.mana?Math.round(C.mana[0]+C.mana[1]*L+stat('wis')*5):0; // rounded: enchants make stats fractional
 const meleeMult=()=>1+stat('str')*0.02; // STR: +2% melee damage and bandage healing per point
 const GCD=1.5, PSPEED=34;

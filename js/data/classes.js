@@ -1,6 +1,11 @@
 // DATA ONLY. Classes and their abilities. Tune class numbers here.
 'use strict';
 /* ---------- Game data (tune numbers here) ---------- */
+// Mana that matters at every level (owner, Nov 28): each ability's "mana" is its level-1 cost. Costs grow with your level
+// at MANA_GROW times the pace your mana bar grows (0 = flat like before, 1 = a spell takes the same share of the bar at
+// every level). Owner picked half: mana matters up high, but never feels as tight as level 1. Gear's WIS isn't counted
+// in the growth, so INT/WIS gear makes the bar roomier.
+const MANA_GROW=0.5;
 // Classes. Every ability has a "kind" that says what it does; numbers are [base, per level].
 // cast: seconds standing still (0 = instant, usable while moving). cd: [start, floor, seconds shaved per level].
 // dur: [seconds, extra seconds per level after learning it]. Spells grow a little stronger every level.
