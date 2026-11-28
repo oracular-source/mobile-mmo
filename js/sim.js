@@ -231,7 +231,8 @@ const BOTS={
       if(!fight.length){if(player.lvl>=3&&ABI.hlight.tgt){if(B.near(t,75)&&B.can('hlight'))B.use('hlight',t)}else if(B.near(t,14)&&B.can('smite'))B.use('smite',t);return}
       if(t.state==='chase'&&dist(player,t)>16&&!(t.stun>0)&&!(t.fear>0))B.stop();else B.near(t,14);
       // 1. Very low: Divine Aura, then Greater Heal inside it.
-      if(B.hp()<0.2&&B.can('aura')){B.use('aura');return}
+      // Divine Aura: a last resort, but with a level-14 fork (Shelter heals, Wrath burns) use it when a camp is on you (v0.169).
+      if(B.can('aura')&&(B.hp()<0.2||(ABI.aura.fork&&B.onMe().length>=2&&B.hp()<0.6))){B.use('aura');return}
       if(player.buffs.aura>0){if(B.can('gheal')){B.stop();B.use('gheal')}else if(B.can('mheal')){B.stop();B.use('mheal')}return}
       // 2. Low: Greater Heal, else Minor Heal. With two or more on you, heal sooner (v0.155: a camp outruns a heal started at a third).
       if(B.hp()<(on.length>=2?0.6:0.35)){if(B.can('gheal')){B.stop();B.use('gheal');return}if(B.can('mheal')){B.stop();B.use('mheal');return}}
@@ -295,6 +296,8 @@ const BOTS={
         if(isUndead(t)&&B.can('smiteu')){if(B.near(t,75))B.use('smiteu',t);return}
         if(B.can('taunt')){if(B.near(t,38))B.use('taunt',t);return}
         if(B.near(t,14)&&B.can('pstrike'))B.use('pstrike',t);return}
+      // Rebuke fork (v0.169): Taunt weakens its mob, so keep it on whatever hits you.
+      if(ABI.taunt&&ABI.taunt.weak&&B.onMe().length>=2&&B.can('taunt')){const w=B.onMe().find(m=>!(m.weak&&m.weak.t>0));if(w&&dist(w,player)<=38){B.use('taunt',w);player.target=t;return}}
       // Hold the line: once Consecrate is down, stay inside it and let mobs come.
       const g=grounds[0],inG=g&&Math.hypot(player.x-g.x,player.y-g.y)<=g.r-5;
       if(g){if(!inG){player.tx=g.x;player.ty=g.y}else B.stop()}
@@ -407,6 +410,8 @@ const BOTS={
       const nearPet=B.live().filter(m=>dist(m,pet)<=30).length;
       // (An Earth pet that's holding a pair is worth more alive: only blow it up if it's about to die anyway.)
       if(B.can('detonate')&&((pet.img==='fire'&&t.hp/t.maxhp<0.25&&dist(t,pet)<=30)||(nearPet>=2&&(pet.img==='fire'||pet.hp<pet.maxhp*0.25)))){B.use('detonate');return}
+      // Level-10 Detonate forks (v0.169): Rebirth brings the pet back, so blow it on any pair; Volatile hits hard, so finish a low mob with it.
+      if(B.can('detonate')&&((ABI.detonate.rebirth&&nearPet>=2)||(ABI.detonate.fork==='Volatile'&&t.hp/t.maxhp<0.35&&dist(t,pet)<=30))){B.use('detonate');return}
       // 7. Nothing on you: sit for mana. 8. Otherwise Lash.
       if(!on.length){if(B.mp()<0.9){B.stop();player.sit=true}else if(B.near(t,38)&&B.can('lash'))B.use('lash',t);return}
       const th=on[0];if(th&&dist(th,player)<20)B.kite(th);else B.near(t,38);
