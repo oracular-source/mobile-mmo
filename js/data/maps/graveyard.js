@@ -6,12 +6,12 @@ MAPS.graveyard = {
   blend: [['east','dusk',12],['north','wood',10]],
   name: 'Sunken Graveyard', zone: [2, 64], tint: 'moonlit', start: 'east', rules: 'dead-inside',
   tiles: [
-    'TTnFTFTFnnFFTnFTn,TTFTFTFFTFTn::nnFTFFTTFFFTTFFF',
-    'nFnn,,,nnn,,n,,,n,,nnn,,,n,,n,::,FTTFTTTFFTFFFTT',
-    'n,,n::::::::::::::::::::::::::::nFFTFTFFFFFFFTFF',
-    'F,,::,n,,,,,,,,,n,n,,,,,,,,,,,::,nnTTTTFFTTFFTTF',
-    'n,::,,TTTF,,,,n,,n,,,,,,,,,,,,::nn,,,nn,nTTFTFTT',
-    ',::n,TFT,#####################GG##########TFTFTT',
+    'TT,TTTTT,,TTT,TT,,TTTTTTTFTTT,::,,TFTTTTTTTTTTTT',
+    ',T,,,,,,,,,,,,,,,,,,,,,,,,,,,,::,FTTTTTTTTTTTTTT',
+    ',,,,::::::::::::::::::::::::::::,TTTTTTTTTTTTTTT',
+    'T,,::,,,,,,,,,,,,,,,,,,,,,,,,,::,,,TTTTTTTTTTTTT',
+    ',,::,,TTTT,,,,,,,,,,,,,,,,,,,,::,,,,,,,,,TTTTTTT',
+    ',::,,TTT,#####################GG##########TTTTTT',
     ',:,,,TTT,#.......t.........t..::.x.......#,TTTTT',
     ',:,,TTTT,#....tt.............:::.tm......#,TTTTT',
     ',:,TTTTT,#...............r.::::mmmmmmmmt.#,TTTTT',
@@ -36,7 +36,7 @@ MAPS.graveyard = {
     ',:,,,,,,,#.....::.....t..::::......t.x...#,,,,,,',
     ',:,,,,,,,#....:::.+.o.....:::::..........#,,,,,T',
     ',:,,,,,,,#..::::...........::::::.....t..#,,,,,,',
-    ',:,,,::::/:::::..++.+........::::::......#,,T,,,',
+    ',:,,,::::/:::::..++.+........::::::......#,,t,,,',
     ',::::::::/::::.........t...t...::::::::..#,,,,,,',
     ',,,,,,,,,#.....o.++.+............::::::::G===,,T',
     ',,TTTTTT,#...........................::::G====,,',
@@ -47,11 +47,13 @@ MAPS.graveyard = {
     'TTTTTTTTT##################/##############,,:,,T',
     'TTTTTTTTTTTTTTTTTTTTTTTTTTr:,,,,,,,,,,,,,,,:,,TT',
     'TTTTTTTTTTTTTTTTTTTTTTTTTT,::::::,,,,,,::::,,TTT',
-    'TTTTTTTTTTTTTTTTTTTTTTTTTT,,,,,,::::::::,,,,TTTT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTT,,,,,,::::::::,,,,tTTT',
     'TTTTTTTTTTTTTTTTTTTTTTTTTT,,,TT,,,,,,,,,,TTTTTTT',
     'TTTTTTTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTTT,TTTTTTTTT',
   ],
   things: `
+# v0.183 seamless borders: outside the east fence two dead trees (44,30 and 44,41) pick up from the crossroads' two; at the
+# north edge three firs (25,0 33,1 35,0) so the edge matches Wolfwood's mix of firs and leafy trees.
 # landmarks and buildings
 obj crypt_mouth 11 15
 obj bell_tower 22 7

@@ -10,13 +10,13 @@ MAPS.wolfwood = {
   enter: 'The road runs north under the trees. Somewhere ahead, a wolf howls.',
   tiles: [
     'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF::nFFFFFFFFFFFFFFFFFFFFFF',
-    'FFFFFFFFFaFFFFFFFFFFFFFFFaFFFFFFFFFFFFF::aFFFFFFFFnfaFFFFFFFFFFF',
-    'FFFfaFFFFnvFFFFFFFaFFFFFOanFnnFOFFfFanF::aaFFFFFFFFFnFaFFFFFFFFF',
-    'FFFnnanFnnFvvFaaaavvanFOnaannannOanFnaa::nannaFFFFfnnnnannFFFFFF',
-    'FFFnannfnFnvanvFFvFvaFaanannnnnnnnFFnnn::nnnnanfFFFFnnnnnaaFFFFF',
-    'FFFaaFFFFnvnvnvvFaFnFFnnnnaannnnanannFn::nnnnaafnFFFFnanaFFFaFFF',
-    'FFanFnannnnvnvnFFvvvFnnnanannnnBaFnnnan::nnnnnnFFFFFvvnvvvfnnnFF',
-    'FFFnnaFnnFnvvnvfvFFFnFvnnBnnnnnnnnnnnnn:::nnnnFFFFFvvFnFvnnFnnFF',
+    'FFFFFFFFFfFFFFFFFFFFFFFFFnFFFFFFFFFFFFF::nFFFFFFFFnfnFFFFFFFFFFF',
+    'FFFfnFFFFnvFFFFFFFnFFFFFOnnFnnFOFFfFnnF::nnFFFFFFFFFnFnFFFFFFFFF',
+    'FFFnnnnFnnFvvFnvvvvvvnFOnnnnnnnnOnnFnnn::nnnnnFFFFfnnnnnnnFFFFFF',
+    'FFFnnnnfnFnvnnvFFvFvvFvnnnnnnnnnnnFFnnn::nnnnnnfFFFFnnnnnnfFFFFF',
+    'FFFnnFFFFnvnvnvvFnFnFFnnnnnnnnnnnnnnnFn::nnnnnnfnFFFFnnnnFFFnFFF',
+    'FFnnFnnnnnnvnvnFFvvvFnnnnnnnnnnBnFnnnnn::nnnnnnFFFFFvvnvvvfnnnFF',
+    'FFFnnfFnnFnvvnvfvFFFnFvnnBnnnnnnnnnnnnn:::nnnnFFFFFvvFnFvnnFnnFF',
     'FFnnFFFfFFFFnnFFvvnvvFvnnnnnnnnnkknnnnnn::nnnnFFFFFvnvvFvvvFFFFF',
     'FFnnnnnFFFFnnnnnFFnnnFFFnFnvnktvFnnnnnnn::nnFFnFFFfvFvnvvFnnnFFF',
     'FFFnFnnnnnnnnnnnnnnFfnnnFnFknvkkkFtFFnnn:::FFnnnnFFFvvnFnvFnnFFF',
@@ -48,17 +48,20 @@ MAPS.wolfwood = {
     'TFFnnnnnFT,vFn,FvFFFnTnnnnnn:::::::::nnn,nnnnFnnnnF:::nnnnn,nFFF',
     'FFTn,nnnnnnFnnTnvTnnFFT::::::,v,nv,vnnn,vvTvvvF,nnnn:::,nnnnnFFF',
     'FTFTnFn,FFF,,,nnvn,::::,nnnnn,nn,n,,nn,n,vvnnFvnnnnFT:::n,n,n,FF',
-    'TFFFn,t,nTnvnnv,,::,,nnT,,FFnnnn,,,,n,nnvTF,,vnnn,Fnn:::n,n,n,,T',
-    'FFTTnFF,v,,.,,vv:,,,nT,,TTFFFT,n,FnF,n,,FTT,,,v,,,nn,v::nvn,,nFT',
-    'FFFFnFF,,v.,,,n:n,n,,,,,,FFTFF,TTvnTF,TTFF,,,,TT,nT,n,:::nn,,,TF',
-    'tTFF.T,.TF,..,:T,,,,,,,TTFFFFTFFTvFFT,,,,,F,,,FFT,T,,n:::,Fv,,FF',
-    'tTtFvFvFFn,,::,,,,n.,..TFFTFFTFT,vTTF,Tv,FFTF,F,,,,T,,n::,v,,TTF',
-    'TtT,.,FFtF,.::,.....tTtTFTFTFTTTT,FFF,FTTFFF,,,,,TTTTn,===,,,,TT',
-    't.,,t,tTFTT.::Tt,,t,TtttFtTT,,,,,,,TFFTTFTTTTFTTTTTTT,,:==,,,TTT',
-    'Tt,FTTFtTTT,:.tttTTTFtTTTTTF,FTFTTTTTFTFTTFTTTTTFTTFFTF:==,TTTFT',
-    'tTtTttTTttt,:,tttTtTTttTFTTTTTFTFTFTTFTTTTTTTTTTTTTTTTT:==,TTTTF',
+    'TFFFn,T,nTnvnnv,,::,,nnT,,FFnnnn,,,,n,nnvTF,,vnnn,Fnn:::n,n,n,,T',
+    'FFTTnFF,v,,v,,vv:,,,nT,,TTFFFT,n,FnF,n,,FTT,,,v,,nnn,v::nvn,nnFT',
+    'FFFFnFF,,v,,,,n:n,n,,,,,,FFTFF,TTvnTF,TTFF,,,,TT,nF,n,:::nn,,,FF',
+    'FTFF,T,,TF,,,,:t,,,,,,,TTFFFFTFFTvFFT,,,,,F,,,FFT,T,,n:::,Fv,,FF',
+    'FTFFvFvFFn,,::,,,,n,,,,TFFTFFTFT,vTTF,Tv,FFTF,F,,,,T,,n::,v,,TTF',
+    'TFT,,,FFFt,,::,,,,,,TTFTFTFTFTTTT,FFF,FTTFFF,,,,,TTTTn,===,,,,TF',
+    'T,,,T,TTFTT,::TF,,F,TTFFFTTT,,,,,,,TFFTTFTTTFFTTTTTTT,,:==,,,TTT',
+    'TF,FTTFTTTT,:,TTTTTTFTTTTTTF,FTFTTTTTFTFTTFTTTTFFTTFFTF:==,FFFFT',
+    'TTTTFTTTTTT,:,TFFTTTTTTTFTTTTTFTFTFTTFTTTTTTTTTTTTFTTTT:==,TTFFF',
   ],
   things: `
+# v0.183 seamless borders: two dead trees by the path a few steps in from the graveyard way (15,42 and 9,44); a torn cult
+# banner by the north road a few steps before the chapel (the first hint of the cult).
+obj torn_banner 41 6
 # landmarks and props
 obj giant_tree 29 15
 # the crypt tunnel comes up through a rock face in the hillside (v0.118, owner's pick D)
