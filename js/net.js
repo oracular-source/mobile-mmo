@@ -1,4 +1,4 @@
-// Multiplayer (owner, Nov 27): up to 4 phones, phone to phone; built by player id so a real server can take over later (v0.157).
+// Multiplayer (owner, Nov 27): up to 8 phones (v0.186; was 4), phone to phone; built by player id so a real server can take over later (v0.157).
 'use strict';
 /* ---------- The shape of it (built to grow into an MMO) ----------
    Everyone is a PLAYER with an id: the host is 'h', guests are 'g1', 'g2'... (the host hands them out). Nothing in the game
@@ -17,7 +17,7 @@
 const NET={
   lib:'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',
   idPrefix:'ashfen-hollow-v1-', // on the public server, so make it ours
-  max:4,           // players in one game, host included (phone hosting; a real server lifts this)
+  max:8,           // players in one game, host included (owner Nov 28: 8 is plenty; measured safe for a phone host, board card)
   rate:0.1,        // seconds between position updates (10 a second)
   quiet:8,         // seconds without a word before a player shows as "not responding"
   letters:'ABCDEFGHJKMNPQRSTUVWXYZ', // no I, L or O: easy to read out loud
