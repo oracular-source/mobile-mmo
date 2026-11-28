@@ -63,7 +63,8 @@ _fight=("const m=G.mobs.find(m=>m.type==='%s'&&!m.dead);G.mobs.forEach(o=>{if(o!
 SETUP['rocktoss']=_fight%('beetle',58,29)+"W.weapon='';W.casts=[[6,'shoot'],[30,'shoot'],[54,'shoot']];W.n=80;"
 SETUP['bardwhistle']=_fight%('beetle',14,7)+"W.weapon='';W.casts=[[2,'smend'],[4,'dirge'],[10,'slash'],[40,'slash'],[70,'slash']];W.song=0.4;W.n=150;"
 SETUP['bardrapier']=_fight%('beetle',14,7)+"W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt==='rapier'&&ITEMS[k].look===2);W.casts=[[8,'slash'],[38,'slash'],[68,'slash']];W.n=96;"
-CLASS={'rocktoss':'ranger','bardwhistle':'bard','bardrapier':'bard'}
+SETUP['bowshot']=_fight%('beetle',58,29)+"W.weapon='yewbow';W.casts=[[6,'shoot'],[34,'shoot'],[62,'ensnare']];W.n=90;"
+CLASS={'bowshot':'ranger','rocktoss':'ranger','bardwhistle':'bard','bardrapier':'bard'}
 for _k in CLASS:AREA[_k]='crossroads'
 async def main(scene):
   os.makedirs('/tmp/film',exist_ok=True)

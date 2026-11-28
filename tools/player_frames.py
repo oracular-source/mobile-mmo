@@ -44,12 +44,27 @@ BARD_IDLE=['........YY...','....AAAAY....','...AAaaaAA...','...hhhhhh....','...s
  '..HHnnnnNN...','.HHnnnnnRNN..','.HnnnnnnnNN..','.syyyyyyyNS..','...HnnnnnN...','...HnnnnNN...','...ww.ww.....','...ww.ww.....','...OO.OO.....']
 BARD_UP=BARD_IDLE[:8]+['.HHnnnnnRN...','.HnnnnnnNN...','.syyyyyySN...']+BARD_IDLE[11:]
 BARD_OUT=BARD_IDLE[:8]+['.HHnnnnnRNNSS','.HnnnnnnnN...','.syyyyyyyN...']+BARD_IDLE[11:]
+# Ranger's bow draw (owner, Nov 28: "bows don't read"). The bow arm is already locked out toward the target in his old
+# strike frame; for the draw his back hand comes up to the cheek (the hanging left hand goes), and js/render.js draws the
+# bow without its straight string and the string as a V from both tips to that hand, with an arrow along it (RANGER_DH:
+# the hand spot, fill grid). The release keeps the bow arm out, the string snaps straight, and the hand opens back a pixel.
+RANGER_DH=(10,5)
+def ranger_draw(act):
+    g=[list(r) for r in act]
+    if g[9][1]=='s':g[9][1]='.'
+    g[5][10]='S';return [''.join(r) for r in g]
+def ranger_release(act):
+    g=[list(r) for r in act]
+    if g[9][1]=='s':g[9][1]='.'
+    g[4][9]='S';return [''.join(r) for r in g]
 BARD_GRIP={'main':[[8,10,236],[11,8,90]]}  # fill-grid spots: the hand at the hip drawing the blade, then the hand thrust out
 SHIFT={'rogue':1,'monk':1}  # strike frames that step one pixel forward (body drawn one column further right)
 def frames(id):
     d=PD.D[id];poses={}
     if id=='bard':
         d=dict(d,idle=BARD_IDLE);poses['main']=[(BARD_UP,0),(BARD_OUT,0)];return d,poses
+    if id=='ranger':   # bows draw (owner, Nov 28): full draw, then the release (see RANGER_DRAW below)
+        poses['main']=[(ranger_draw(d['act']),0),(ranger_release(d['act']),0)];return d,poses
     if id in KNIGHTS:
         F=W.F if id=='warrior' else {k:PD.rehead(k,PD.heads[id]) for k in ('chop_1','slash_2','stab_1','stab_2')}
         poses['main']=[(F['chop_1'],0),(F['slash_2'],1)]   # auto attack: raise, slash forward
@@ -188,11 +203,12 @@ def build():
         d,poses=frames(id)
         pal={k:v for k,v in d['pal'].items() if v and len(k)==1}
         idle,gi=cut(id,d['idle']);s=grid(idle);mid=len(s[0])//2
-        o1=lambda m:m and [m[0]+1,m[1]+1,m[2]]   # the outline adds one pixel on every side
+        o1=lambda m:m and [m[0]+1,m[1]+1,m[2]]+([m[3]+1,m[4]+1] if len(m)>3 else [])   # the outline adds one pixel on every side; [3:5] = a bow's string hand
         o={'s':s,'a':grid(step(idle,0)),'b':grid(step(idle,1)),'p':{},'x':{},'g':{'s':o1(gi)},'pg':{}}
         for name,fr in poses.items():
             cs=[cut(id,r) for r,_ in fr]
             if id=='bard' and name in BARD_GRIP:cs=[(r,BARD_GRIP[name][i]) for i,(r,_) in enumerate(cs)]
+            if id=='ranger' and name=='main':cs[0]=(cs[0][0],cs[0][1]+list(RANGER_DH))   # draw frame: + the string hand
             o['p'][name]=[grid(r) for r,_ in cs];o['x'][name]=[mid+sh for _,sh in fr];o['pg'][name]=[o1(m) for _,m in cs]
         e=empty_set(id,d,poses,idle)
         if e:o['e']=e

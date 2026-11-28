@@ -154,18 +154,29 @@ function weaponAt(rows,gr,deg,pal){
   return{c:mk(g,pal).c,gx:1-x0,gy:1-y0}}
 // A body picture with the weapon behind it. The canvas grows to fit the weapon, evenly left and right (so the middle stays
 // the middle) and at the top; growth at the bottom is kept in by, so the feet stay on the ground.
-function withWeapon(im,m,wp){if(!m)return im;const w=wp(m[2]),ox=m[0]-w.gx,oy=m[1]-w.gy,
+function withWeapon(im,m,wp,bw){if(!m)return im;const drawn=bw&&m.length>4,w=(drawn?bw.wpS:wp)(m[2]),ox=m[0]-w.gx,oy=m[1]-w.gy,
     L=Math.max(0,-ox,ox+w.c.width-im.w),T=Math.max(0,-oy),B=Math.max(0,oy+w.c.height-im.h),
     c=document.createElement('canvas');c.width=im.w+2*L;c.height=im.h+T+B;const g=c.getContext('2d');
-  g.drawImage(w.c,ox+L,oy+T);g.drawImage(im.c,L,T);
+  g.drawImage(w.c,ox+L,oy+T);g.drawImage(im.c,L,T);if(drawn)bowString(g,m,L,T,bw);
   const f=document.createElement('canvas');f.width=c.width;f.height=c.height;const fg=f.getContext('2d');fg.translate(c.width,0);fg.scale(-1,1);fg.drawImage(c,0,0);
   return{c:c,f:f,w:c.width,h:c.height,by:B,pad:L}}
+// A drawn bow (owner, Nov 28: "bows don't read"): on the Ranger's draw frame the bow is drawn without its straight
+// string ('s' pixels), and the string is drawn as a V from where it meets each tip to his hand at the cheek (m[3], m[4]),
+// with an arrow lying along it from the hand to just past the bow. Upright bows only (the draw holds it upright).
+function bowString(g,m,L,T,bw){const R=bw.rows,gr=bw.gr,line=R[gr],hc=[];for(let i=0;i<line.length;i++)if('oOIi'.indexOf(line[i])>=0)hc.push(i);
+  const gc=hc.length?hc[hc.length>>1]:line.length>>1,ss=[];R.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]==='s')ss.push([x,y])});if(!ss.length)return;
+  const at=q=>[m[0]+L+q[0]-gc,m[1]+T+q[1]-gr],top=at(ss[0]),bot=at(ss[ss.length-1]),hx=m[3]+L,hy=m[4]+T,
+    front=m[0]+L+Math.max.apply(null,R.map(r=>r.length))-gc,px=(x,y,c)=>{g.fillStyle=c;g.fillRect(x,y,1,1)};
+  const ln=(a,b,c)=>{const n=Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]))||1;for(let i=0;i<=n;i++)px(Math.round(a[0]+(b[0]-a[0])*i/n),Math.round(a[1]+(b[1]-a[1])*i/n),c)};
+  const sc=bw.pal.s||'#e8e2cf';ln([top[0],top[1]-1],[hx,hy],sc);ln([hx,hy],[bot[0],bot[1]+1],sc);
+  for(let x=hx;x<=front+1;x++)px(x,hy,'#9a7448');px(front+1,hy,'#d8dde4');px(front+2,hy,'#d8dde4');px(hx-1,hy,'#e8e2cf')} // shaft, steel head, fletching
 function armed(im,pf,cls,wid){const type=ITEMS[wid].wt,look=ITEMS[wid].look,T=WEAPON_LOOKS[type],L=T[look]||T[Math.min(4,look)];
   if(!L)return im;const pal=weaponPal(cls,wid),cache={},wp=deg=>cache[deg]||(cache[deg]=weaponAt(L[0],L[1],deg,pal));
+  const bw=type==='bow'?{rows:L[0],gr:L[1],pal:pal,wpS:deg=>cache['s'+deg]||(cache['s'+deg]=weaponAt(L[0].map(r=>r.replace(/s/g,'.')),L[1],deg,pal))}:null;
   const gs=pf.g&&pf.g.s,o=withWeapon(im,gs,wp);o.fo=im.fo;o.steps=im.steps.map(st=>withWeapon(st,gs,wp));o.poses={};
-  Object.keys(im.poses).forEach(k=>{o.poses[k]=im.poses[k].map((p,i)=>{const m=pf.pg&&pf.pg[k]&&pf.pg[k][i],a=withWeapon(p.im,m,wp);
+  Object.keys(im.poses).forEach(k=>{o.poses[k]=im.poses[k].map((p,i)=>{const m=pf.pg&&pf.pg[k]&&pf.pg[k][i],a=withWeapon(p.im,m,wp,bw);
     // tip: the top of the weapon (grip spot moved up by the grip row; poses hold it upright), where the channel glow sits
-    return{im:a,ax:p.ax+(a.pad||0),tip:m?[m[0]+(a.pad||0),m[1]+(a.h-p.im.h-(a.by||0))-L[1]]:null,legs:p.legs.map(l=>withWeapon(l,m,wp))}})});
+    return{im:a,ax:p.ax+(a.pad||0),tip:m?[m[0]+(a.pad||0),m[1]+(a.h-p.im.h-(a.by||0))-L[1]]:null,legs:p.legs.map(l=>withWeapon(l,m,wp,bw))}})});
   return o}
 // Walk cycle for pictures that have step frames: stand, left foot up, stand, right foot up (body rises on steps).
 // Copy the walk frame's legs (bottom 5 rows, standing columns 0-10) into a pose frame; sh = pose column minus standing column.

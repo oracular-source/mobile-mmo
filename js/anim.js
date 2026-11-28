@@ -188,7 +188,7 @@ function fxDrawLit(){
     boneGlow(bx,by,5+p*5,0.12+p*0.18);
     if(Math.random()<0.3+p*0.5){const a=fr(0,6.3),r=fr(8,14);parts.push({x:bx+Math.cos(a)*r,y:by+Math.sin(a)*r,vx:-Math.cos(a)*r*2.5,vy:-Math.sin(a)*r*2.5,t:0,life:0.35,col:'#b48cff'})}
     drawBone(bx,by,(-0.6-p*0.7)*m.dir,12)}
-  fxo.forEach(f=>{if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='wnote')noteDraw(f)});
+  fxo.forEach(f=>{if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f)});
   fxo.forEach(f=>{
     if(f.k==='bone'){const pos=q=>{const p=Math.min(1,q/f.life);return[f.x0+(f.tx-f.x0)*p,f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*14]};
       const p=Math.min(1,f.t/f.life),[bx,by]=pos(f.t);
@@ -204,6 +204,7 @@ function fxDrawLit(){
 // a little flair to start (a thin swipe arc for area swings, a short thrust streak and a few sparks for single hits), and
 // it can grow bigger and more dramatic later on. Spell looks stay as they are (the Spells lane owns those).
 const PPOSE={main:[0.07,0.16],skill:[0.09,0.2],cast:[0.08,0.18]}; // seconds: wind-up, strike
+const RSHOT=[0.13,0.16]; // a Ranger's bow shot: a longer draw so it can be seen, then the release (looks only; the hit is the same)
 function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.poses;if(!P)return;
   const main=a===ABI[loadout[0]],phys=(a.melee||a.shot)&&(a.tgt||a.kind==='cleave'); // weapon moves that hit enemies (not Bandage)
   // Which pose: knights chop for the main attack and thrust for abilities; robe classes lift the staff for a melee main
@@ -212,7 +213,7 @@ function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.pos
   if(phys)k=!main&&P.skill?'skill':P.main?'main':null;
   else if(P.cast)k='cast';
   if(!k)return;
-  player.pose={k:k,t0:time};
+  player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:null};
   if(main&&phys&&weaponShown()&&CLS!=='bard')player.aura={t0:time}; // no aura on the Bard's rapier draw: at his hip it read as a red orb (owner, Nov 28) // basic attack: a tiny aura round the weapon in the class colour; never bare-handed (owner, Nov 28)
   if(k==='cast'&&!(a.cast>0)&&!a.melee)player.flash={a:a,t0:time}; // instant spell: a short glow at the staff tip, sized by its mana
   if(main||!a.melee||bareHanded())return; // plain main attack; spells keep their own looks; bare-handed punches stay plain (owner, Nov 28)
@@ -225,7 +226,7 @@ function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.pos
 // cast pose for the whole cast.
 function playerPose(img){const P=img&&img.poses;if(!P)return null;
   if(player.cast&&P.cast)return P.cast[1];
-  const p=player.pose;if(!p||!P[p.k])return null;const e=time-p.t0,T=PPOSE[p.k];
+  const p=player.pose;if(!p||!P[p.k])return null;const e=time-p.t0,T=p.T||PPOSE[p.k];
   if(e<0||e>=T[0]+T[1]){player.pose=null;return null}
   return P[p.k][e<T[0]?0:1]}
 // Channel glow (character lane, owner Nov 27): while a spell with a cast time charges, light gathers at the staff tip in the
@@ -281,3 +282,10 @@ function noteDraw(f){if(f.t<0)return;const p=f.t/f.life,x=Math.round(f.x+f.dir*p
   lx.globalAlpha=Math.max(0,p<0.15?p/0.15:1-(p-0.15)/0.85)*(f.q?0.65:1);lx.fillStyle=f.col;
   lx.fillRect(x+1,y,1,3);lx.fillRect(x,y+2,1,1); // stem and head: a quarter note
   lx.globalAlpha=1}
+
+// A Ranger's arrow (owner, Nov 28): leaves the bow at the release (after the draw) and flies straight and fast to the
+// target: a 4-pixel shaft with a steel head (tinted for a special shot, e.g. Ensnaring Shot's teal), then it's gone.
+function arrowFly(t,tint){fxo.push({k:'arrow',x0:player.x+player.dir*8,y0:player.y-11,tx:t.x,ty:t.y-6,t:-RSHOT[0],life:0.12,col:tint||'#d8dde4'})}
+function arrowDraw(f){if(f.t<0)return;const p=Math.min(1,f.t/f.life),dx=f.tx-f.x0,dy=f.ty-f.y0,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,
+  x=f.x0+dx*p,y=f.y0+dy*p;lx.fillStyle='#9a7448';for(let i=1;i<4;i++)lx.fillRect(Math.round(x-ux*i),Math.round(y-uy*i),1,1);
+  lx.fillStyle=f.col;lx.fillRect(Math.round(x),Math.round(y),1,1);lx.fillStyle='#e8e2cf';lx.fillRect(Math.round(x-ux*4),Math.round(y-uy*4),1,1)}
