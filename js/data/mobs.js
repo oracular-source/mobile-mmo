@@ -99,3 +99,9 @@ const TOUGH_RANGE=[0.5,2];
 // step (it stacked on the health and made big groups slower than solo). Plus one extra monster per `extra` players at
 // every camp, pack and lone spawn (js/spawns.js groupExtras). Named and bosses get the health but no extra copies.
 const GROUP_SCALE={hp:0.5,armor:0,armorCap:0.75,dmg:0.08,dmgMax:5,extra:2};
+// Group XP (v0.191, owner Nov 28: "split XP for groups, make it scale and make sense"). Each player's share of a kill's solo
+// XP, by players in the fight's area (index = players). Worked out so a player in a group levels a bit faster than alone,
+// counting how much quicker groups kill (health +50% per player): about 1.2x solo with 2, 1.25x with 3, 1.3x with 4 to 8.
+// Share = speed-up x (1 + 0.5 per extra player) / players. Extras (more monsters) add kills on top, so real groups run a
+// little faster still; healers and no resting add more. Tune here.
+const GROUP_XP=[1,1,0.9,0.83,0.81,0.78,0.76,0.74,0.73];

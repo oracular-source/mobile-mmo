@@ -114,6 +114,7 @@ function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the
   if(how!=='vanish')log('You have slain '+m.def.name+'!','#ffd27a');
   forkOnDeath(m);netKill(m,how); // multiplayer: the guest gets the kill too
   let xp=xpFor(m.lv,m.def,player.lvl);
+  if((m.gn||1)>1)xp=Math.round(xp*(GROUP_XP[Math.min(GROUP_XP.length-1,m.gn)]||1)); // a group shares each kill (v0.191)
   const credit=m.pdmg+(m.adm||0)>=m.odmg; // your partner's damage counts as yours (adm)
   if(player.lvl>=LEVEL_CAP)xp=0;
   if(!credit){xp=0;log('The guards did most of the work. No experience or loot.','#9aa');}
