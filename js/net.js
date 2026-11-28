@@ -186,7 +186,9 @@ function netTick(dt){
   {const sh=netShared();if(sh!==!!net.shared)netShareChange(sh)}
   if(net.role==='host'&&net.shared)hostParty();
   if(player.allyId&&!peerHere(peers.get(player.allyId)))player.allyId=null;
-  if(net.state==='on'&&net.shared&&running&&!document.hidden){if(net.role==='host')authSendMobs(dt);else mirrorSync(dt)}
+  if(net.state==='on'&&net.shared&&running&&!document.hidden){if(net.role==='host'){authSendMobs(dt);authSendFloor(dt)}else{mirrorSync(dt);floorTick(dt)}}
+  // Host down while others fight on: once nobody's left standing in the finale or a locked room, it resets for the next try.
+  if(net.role==='host'&&net.shared&&player.dead&&!peersHere().length){if(finale.on)finaleAbort();resetLocks()}
   if(net.state==='on'){net.sendT-=dt;if(net.sendT<=0){net.sendT=NET.rate;netSendState()}
     const t=nowS();peers.forEach(p=>{const q=t-(p.heardT||t)>NET.quiet;if(q!==!!p.quiet){p.quiet=q;if(q)log('Group: '+p.name+' is not responding (screen off, or the connection dropped?).','#ffd27a');netStatus()}})}
   const k=Math.min(1,dt*12);
@@ -230,14 +232,15 @@ function renderGroup(){const box=$('groupbox');if(!box)return;
 
 /* ==========================================================================================================
    AUTHORITY: the host's phone runs its area's monsters for everyone. This is the part a real server replaces.
-   Monsters are shared in normal areas the host is in (not instances or the testing grounds yet). Guests in another area
-   each fight their own copies until a server runs every area.
+   Monsters are shared in any area the host is in, dungeon floors included (v0.163: an instance belongs to the host's group,
+   and its doors, floods and finale follow the host's floor). Guests in another area each fight their own copies until a
+   server runs every area.
    ========================================================================================================== */
 const SHARE={near:260,fast:0.1,slow:1,roster:1,threat:0.2,healRange:110,keep:0.8,
   fx:['root','snare','stun','mez','fear','aslow','lost','discord','chill','crack','mark']}; // effects a guest can put on a monster
 const mirrors=new Map(); // guest: the host's monsters by id
 let authMobT=0,authRosterT=0,mirrorThreatT=0;
-const shareArea=()=>{if(simState.busy||zoneId==='arena'||zoneId==='dun')return false;const A=curArea();return !(A&&A.instance)};
+const shareArea=()=>!(simState.busy||zoneId==='arena'||zoneId==='dun'); // everywhere but the testing grounds and the frozen Old Zone
 // Host: shared while any guest stands in your area. Guest: shared while the host stands in yours.
 function netShared(){if(net.state!=='on'||!shareArea())return false;
   if(net.role==='host'){for(const p of peers.values())if(p.z===zoneId)return true;return false}
@@ -269,7 +272,8 @@ function netShareChange(on){net.shared=on;
   // Guest: swap your own monsters for the host's (or back).
   const h=peers.get('h'),who=h?h.name:'the host';
   mobs.length=0;mirrors.clear();player.target=null;if(pet)pet.target=null;if(pet2)pet2.target=null;grounds.length=0;traps.length=0;
-  if(on){spawns.forEach(sp=>{sp.mob=null});log('Group: you fight '+who+"'s monsters here now.",'#9fd8ff')}
+  if(on){spawns.forEach(sp=>{sp.mob=null});floorG.on=false;log('Group: you fight '+who+"'s monsters here now.",'#9fd8ff')}
+  else if(curArea()&&curArea().instance){partyN=1;floorG.on=false;if(net.state==='on')log('Group: '+who+' left this floor. Follow them, or walk out.','#9fd8ff')} // a dungeon run is the host's: no fresh monsters for you
   else{partyN=1;spawns.forEach(sp=>{sp.mob=null;if(sp.gone){sp.timer=Infinity;return}sp.timer=0;spawn(sp)});const A=curArea();if(A&&A.rare){A.rare.sp.mob=null;if(A.rare.sp.up)spawn(A.rare.sp)}
     arriveSafe();if(net.state==='on')log('Group: '+who+' is not in this area. You have your own monsters again.','#9fd8ff')}}
 /* Host → guests */
@@ -301,6 +305,32 @@ function netHazard(h){if(net.role!=='host'||!net.shared||!h.m||h.m.nid==null)ret
 // A player went down or left the area: monsters forget them, and go home unless someone else is fighting them.
 function netAllyDown(id){mobs.forEach(m=>{if(m.dead||!m.threat||!m.threat.a)return;delete m.threat.a[id];if(m.ab)delete m.ab[id];
   if(m.state==='chase'&&m.threat.p<=0&&m.threat.pet<=0&&!topAlly(m))m.state='return'})}
+// Host: how far the nearest player is from a monster (you, unless you're down and someone else is here).
+function foeDist(m){let d=player.dead&&peersHere().length?Infinity:dist(m,player);if(net.state==='on')peersHere().forEach(p=>{const q=dist(m,p);if(q<d)d=q});return d}
+/* The floor's state (v0.163): a dungeon floor's seals, doors, flood and finale, sent to guests when it changes (and every
+   few seconds for anyone just arriving). Small: on/off per seal and door, and the flooded tiles as runs. */
+let floorSent='',floorT=0;
+const floorG={on:false,pr:0}; // guest: the host's finale (on, and the Prior's id so his water drags you to him)
+function floorState(A){const runs=[];let st=-1;for(let i=0;i<=A.slow.length;i++){const v=i<A.slow.length&&A.slow[i];if(v&&st<0)st=i;else if(!v&&st>=0){runs.push(st,i-st);st=-1}}
+  const pr=finale.on?finale.mobs.find(o=>o.def.grasp&&!o.dead):null;
+  return {s:A.seals.map(sl=>sl.open?1:0),l:(A.locks||[]).map(L=>L.shut?1:0),w:runs,dr:A.drained?1:0,f:finale.on&&finale.A===A?1:0,pr:pr&&pr.nid||0}}
+function authSendFloor(dt){const A=curArea();if(!A||!A.instance)return;floorT-=dt;const st=floorState(A),j=JSON.stringify(st);
+  if(j===floorSent&&floorT>0)return;floorSent=j;floorT=3;st.t='fs';st.z=zoneId;netZone(st)}
+// Guest: lay the host's floor over yours (doors, gates, water), repainting only when the water changed.
+function floorApply(d){const A=curArea();if(!netGuestMirror()||!A||d.z!==zoneId)return;let path=false;
+  (d.s||[]).forEach((o,i)=>{const sl=A.seals[i];if(!sl||!!sl.open===!!o)return;sl.open=!!o;for(let y=sl.y0;y<=sl.y1;y++)for(let x=sl.x0;x<=sl.x1;x++)A.map[y][x]=o?0:5;path=true;
+    if(o){const cx=(sl.x0+sl.x1+1)*T/2,cy=sl.y0*T+12;burst(cx,cy,'#8a8690',16,true);floatText(cx,cy-16,'The way on','#f0c890',true)}});
+  (d.l||[]).forEach((o,i)=>{const L=A.locks&&A.locks[i];if(!L||!!L.shut===!!o)return;L.shut=!!o;setDoor(A,L,o?5:0);
+    if(o){const dx=(L.x0+L.x1+1)*T/2,dy=L.y0*T+8;burst(dx,dy,'#8a8690',14,true);floatText(dx,dy-14,'SLAM','#f0c890',true);log('A portcullis slams down! Water wells up through the floor.','#9fd8c0')}});
+  const want=new Uint8Array(A.slow.length),w=d.w||[];for(let i=0;i+1<w.length;i+=2)for(let k=w[i];k<w[i]+w[i+1]&&k<want.length;k++)want[k]=1;
+  let wet=false;for(let i=0;i<want.length;i++)if(!!A.slow[i]!==!!want[i]){wet=true;break}
+  if(wet||!!A.drained!==!!d.dr){A.drained=!!d.dr;const R0=A.rows0||A.rows;
+    A.rows=R0.map((r,y)=>{let o='';for(let x=0;x<A.w;x++){const c=r[x];o+=want[y*A.w+x]?'z':(A.drained&&c==='z'?'Z':c)}return o});
+    for(let i=0;i<want.length;i++)A.slow[i]=want[i];repaintArea(A);if(!A.slow.some(v=>v))slowArea=null}
+  if(path)pathReset();floorG.on=!!d.f;floorG.pr=d.pr||0}
+// Guest, every frame: in the host's finale, the black water drags you toward the Prior too.
+function floorTick(dt){if(!floorG.on||!netGuestMirror()||player.dead||player.stunT>0)return;const pr=mirrors.get(floorG.pr);
+  if(pr&&!pr.dead&&inWater(player)&&dist(pr,player)>20)moveToward(player,pr.x,pr.y,FINALE.drag,dt)}
 /* Guests → host: what their players did to the monsters */
 function authIn(d){if(net.role!=='host'||!net.shared)return false;const id=d.f,p=peers.get(id);
   if(d.t==='h'){const m=netMob(d.i);if(m&&!m.dead&&p&&p.z===zoneId&&typeof d.d==='number'){m._af=id;hitMob(m,Math.max(1,Math.min(99999,Math.round(d.d))),d.k||'direct',d.n||'',d.s?'allypet':'ally')}return true}
@@ -333,7 +363,8 @@ function mirrorApply(e){if(!netGuestMirror())return;let m=mirrors.get(e[0]);if(m
   // Effects: the host's word, except one you just put on (it may not have reached the host yet).
   const H={root:e[12],snare:e[13],stun:e[14],mez:e[15],fear:e[16],aslow:e[17],chill:e[18],mark:e[19]}; // lost, discord, crack: only ever set by you here
   for(const k in H){m._h[k]=H[k];if(!(time-(m._mine[k]||-9)<SHARE.keep))m[k]=H[k];m._last[k]=m[k]||0}
-  const cs=e[20];m.casting=Array.isArray(cs)?{name:String(cs[0]),t:+cs[1]||0,dur:+cs[2]||1,shown:1}:null} // the host's cast bar (display only here)
+  const cs=e[20];m.casting=Array.isArray(cs)?{name:String(cs[0]),t:+cs[1]||0,dur:+cs[2]||1,shown:1}:null; // the host's cast bar (display only here)
+  if(m.casting&&m._gspots&&m.casting.name==='Grasp of the Deep'){m.casting.spots=m._gspots;m.casting.grasp=1}} // the ripples on the ground
 // Every guest frame (update.js): the mirror slides to where the host says, your own DoTs on it tick, timers run down.
 function mirrorTick(m,dt){
   if(tickDots(m,dt))return;
@@ -363,7 +394,7 @@ function mirrorIn(d){if(net.role!=='guest'||d.f!=='h')return false;
   if(d.t==='m'){(d.l||[]).forEach(mirrorApply);return true}
   if(d.t==='mr'){if(!netGuestMirror())return true;const keep=new Set(d.l||[]);
     mirrors.forEach((m,id)=>{if(!keep.has(id)&&!m.dead){mirrors.delete(id);const i=mobs.indexOf(m);if(i>=0)mobs.splice(i,1);if(player.target===m)player.target=null}});return true}
-  if(d.t==='k'){const m=mirrors.get(d.i);if(!m||m.dead||!netGuestMirror())return true;m.hp=0;killMob(m,d.v?'vanish':undefined);mirrors.delete(d.i);return true}
+  if(d.t==='k'){const m=mirrors.get(d.i);if(!m||m.dead||!netGuestMirror())return true;m.hp=0;if(d.v)vanishMob(m);else killMob(m);mirrors.delete(d.i);return true} // v: wails and vanishes (the Prior, the Bellringer)
   if(d.t==='mh'){const m=mirrors.get(d.i);if(!m||m.dead||player.dead||!netGuestMirror())return true;
     const toPet=pet&&m.threat.pet>m.threat.p&&dist(m,pet)<30;animSwing(m,toPet?pet:player);m.near=0.3;if(toPet)hurtPet(m,pet);else hurtPlayer(m);return true}
   if(d.t==='sw'){const m=mirrors.get(d.i);if(!m||m.dead)return true;const v=d.g===net.myId?player:peers.get(d.g);if(v&&(v===player||peerHere(v)))animSwing(m,v);m.near=0.3;return true}
@@ -373,6 +404,11 @@ function mirrorIn(d){if(net.role!=='guest'||d.f!=='h')return false;
     if(d.k){let dmg=Math.max(1,Math.round(tankMods(base*rr(0.85,1.15))));if(dev.god)dmg=0;dmg=Math.round(shieldDmg(dmg));player.hp-=dmg; // the Skeleton King's bone: no level gap, like solo
       if(dmg>0)floatText(player.x,player.y-20,String(dmg),col);log(cap(m.def.name)+' hurls a bone at YOU for '+dmg+'.',col);if(player.hp<=0&&!lastStand())playerDie(m);return true}
     mobSpellHit(m,base,String(d.n||'spell'),col);return true}
+  if(d.t==='fs'){floorApply(d);return true}
+  if(d.t==='tl'){const m=mirrors.get(d.i);if(m&&!m.dead)tollRing(m);return true} // the Bellringer's toll: your phone works out how hard it hits you
+  if(d.t==='gs'){const m=mirrors.get(d.i);if(m)m._gspots=(d.s||[]).map(q=>({x:+q[0]||0,y:+q[1]||0}));return true} // the Prior's ripples, so you can step off them
+  if(d.t==='gl'){const m=mirrors.get(d.i);if(m&&!m.dead&&!player.dead)graspLand(m,(d.s||[]).map(q=>({x:+q[0]||0,y:+q[1]||0})));if(m)m._gspots=null;return true}
+  if(d.t==='dc'){const A=curArea();if(A&&A.instance&&netGuestMirror())dungeonCleared(+d.x||0,+d.y||0);return true} // your own chest and the stairs out
   if(d.t==='hz'){const m=mirrors.get(d.i);if(!m||m.dead)return true;
     hazards.push({x:+d.x||0,y:+d.y||0,r:Math.max(4,Math.min(60,+d.r||20)),t:0,dur:Math.max(0.3,Math.min(5,+d.d||1.5)),m:m,mult:+d.mu||0,label:d.n?String(d.n).slice(0,24):undefined});
     floatText(m.x,m.y-26,(d.n||'Ember Brand')+'!','#ff8a3c');return true}

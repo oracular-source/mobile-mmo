@@ -253,7 +253,8 @@ function checkPortals(){
   if(inst&&run.stairs){const S=run.stairs,tx=Math.floor(player.x/T),ty=Math.floor(player.y/T),on=time-S.t0>=STAIRS.form&&(tx===S.tx||tx===S.tx+1)&&ty<=S.ty+1&&ty>=S.ty-1; // its two tiles and the row in front
     if(on&&!run.atPortal)finishRun();run.atPortal=on}
   const A=curArea();
-  if(A){checkSummon(A);checkChests(A);checkBars(A);checkSeals(A);checkLocks(A);const tx=Math.floor(player.x/T),ty=Math.floor(player.y/T),ex=A.exits.find(e=>exitTrigger(A,e,tx,ty)); // v0.94: doorways fire under your feet, not a tile early
+  if(A){checkSummon(A);checkChests(A);checkBars(A);if(!netGuestMirror()){checkSeals(A);checkLocks(A)} // a guest's floor follows the host's (js/net.js)
+    const tx=Math.floor(player.x/T),ty=Math.floor(player.y/T),ex=A.exits.find(e=>exitTrigger(A,e,tx,ty)); // v0.94: doorways fire under your feet, not a tile early
     // The exit you just came out of wakes up 1 second after you arrive (owner, Nov 20; was "after walking 3 tiles away"):
     // you can run straight back in (to help a friend), but you can't flicker in and out. If you're already back on it when the
     // second is up, it takes you through then (you always arrive 2+ tiles off it, so arriving never counts as standing on it).
@@ -417,8 +418,8 @@ function updateHazards(dt){for(let i=hazards.length-1;i>=0;i--){const h=hazards[
 
 /* ---------- Dungeon 1 (v0.63): the altar switch, menders, Grasp of the Deep, Toll, Candle Wake ---------- */
 // The altar: walk up to it and the stone slab behind it grinds aside, opening the stairs down. Shut again on every visit.
-function checkSeals(A){A.seals.forEach(sl=>{if(sl.open||!sl.obj||sl.named)return;const o=sl.obj,tx=Math.floor(player.x/T),ty=Math.floor(player.y/T);
-  const near=tx>=o.x-1&&tx<=o.x+o.w&&ty>=o.y-1&&ty<=o.y+o.h+1;
+function checkSeals(A){A.seals.forEach(sl=>{if(sl.open||!sl.obj||sl.named)return;const o=sl.obj;
+  const near=[player].concat(peersHere()).some(p=>{const tx=Math.floor(p.x/T),ty=Math.floor(p.y/T);return tx>=o.x-1&&tx<=o.x+o.w&&ty>=o.y-1&&ty<=o.y+o.h+1}); // anyone in the group can open it (multiplayer)
   if(near&&!sl.near){sl.open=true;for(let y=sl.y0;y<=sl.y1;y++)for(let x=sl.x0;x<=sl.x1;x++)A.map[y][x]=0;pathReset(); // mobs can path through it now
     const cx=(sl.x0+sl.x1+1)*T/2,cy=sl.y0*T+8;burst(cx,cy,'#8a8690',16,true);floatText(cx,cy-14,'The slab grinds aside','#f0c890',true);
     log('You lay a hand on the altar. Behind it, a stone slab grinds aside, and steps lead down into the sound of water.','#f0c890')}
@@ -456,23 +457,26 @@ const onSpot=(s)=>Math.hypot((player.x-s.x)/GRASP.r,(player.y-s.y)/(GRASP.r*0.6)
 function graspThink(m,dt){
   if(m.def.grasp&&m.state==='chase')riseDead(m,dt);
   if(m.casting&&m.casting.grasp){const c=m.casting;c.t+=dt;if(c.t<c.dur)return true;m.casting=null;m.graspCd=GRASP.every;castPlay(m,'grasp');if(m.finale)finaleNext('grasp');
-    let caught=false;
-    c.spots.forEach(s=>{for(let k=0;k<5;k++){const an=k*1.257+rr(-0.3,0.3);hands.push({x:s.x+Math.cos(an)*GRASP.r*0.7,y:s.y+Math.sin(an)*GRASP.r*0.42,t:0,life:1.4})}
-      if(!caught&&onSpot(s))caught=true});
-    if(caught){player.mireT=GRASP.slow;hands.push({x:player.x,y:player.y,t:0,life:GRASP.slow,on:1});
-      floatText(player.x,player.y-28,'SLOWED','#9fd8c0',true);log('Pale hands rise out of the water and drag at your legs!','#9fd8c0');mobSpellHit(m,(8+2*m.lv)*GRASP.x*finX(m),'Grasp of the Deep','#9fd8c0')}
-    else log('Pale hands rise all round you and close on nothing.','#9fb8e0');
+    graspLand(m,c.spots);if(net.state==='on')netZone({t:'gl',i:m.nid,s:c.spots.map(q=>[Math.round(q.x),Math.round(q.y)])}); // multiplayer: everyone's phone checks its own player's feet
     return false}
   if(m.casting)return false;
-  if(m.finale){if(!finaleTurn('grasp')||dist(m,player)>200)return false}
-  else{m.graspCd=(m.graspCd===undefined?GRASP.first:m.graspCd)-dt;if(m.graspCd>0||dist(m,player)>=160)return false}
-  // Where you're heading: the way you face, about a second of walking on. A spot inside a wall slides back toward you.
-  const ah=PSPEED*GRASP.ahead,fx=player.fx||0,fy=player.fy||0,side=rng()<0.5?-1:1,spots=[{x:player.x,y:player.y}];
-  const fit=(x,y)=>{for(let k=0;k<4&&blocked(x,y);k++){x=(x+player.x)/2;y=(y+player.y)/2}return{x:x,y:y}};
-  if(fx||fy)spots.push(fit(player.x+fx*ah,player.y+fy*ah));
-  spots.push(fit(player.x+(fy?-fy:1)*side*GRASP.side,player.y+(fx||0)*side*GRASP.side*0.6));
-  m.casting={name:'Grasp of the Deep',t:0,dur:GRASP.dur,grasp:1,boss:1,spots:spots};floatText(m.x,m.y-34,'Grasp of the Deep!','#9fd8c0');
+  if(m.finale){if(!finaleTurn('grasp')||foeDist(m)>200)return false}
+  else{m.graspCd=(m.graspCd===undefined?GRASP.first:m.graspCd)-dt;if(m.graspCd>0||foeDist(m)>=160)return false}
+  // Where they're heading: the way they face, about a second of walking on. A spot inside a wall slides back toward them.
+  // P: whoever he's fighting (multiplayer: another player's facing is just the way they look while they walk).
+  const P=net.state==='on'?castFoe(m):player,ah=PSPEED*GRASP.ahead,fx=P===player?(player.fx||0):(P.moving?P.dir:0),fy=P===player?(player.fy||0):0,side=rng()<0.5?-1:1,spots=[{x:P.x,y:P.y}];
+  const fit=(x,y)=>{for(let k=0;k<4&&blocked(x,y);k++){x=(x+P.x)/2;y=(y+P.y)/2}return{x:x,y:y}};
+  if(fx||fy)spots.push(fit(P.x+fx*ah,P.y+fy*ah));
+  spots.push(fit(P.x+(fy?-fy:1)*side*GRASP.side,P.y+(fx||0)*side*GRASP.side*0.6));
+  m.casting={name:'Grasp of the Deep',t:0,dur:GRASP.dur,grasp:1,boss:1,spots:spots};if(net.state==='on')netZone({t:'gs',i:m.nid,s:spots.map(q=>[Math.round(q.x),Math.round(q.y)])}); // the ripples show on every phonefloatText(m.x,m.y-34,'Grasp of the Deep!','#9fd8c0');
   log('The water ripples all round you! Find still water.','#9fd8c0');return true}
+// The hands rise on the spots: anyone still standing on one is slowed and hit. Each phone checks its own player (multiplayer).
+function graspLand(m,spots){let caught=false;
+  spots.forEach(s=>{for(let k=0;k<5;k++){const an=k*1.257+rr(-0.3,0.3);hands.push({x:s.x+Math.cos(an)*GRASP.r*0.7,y:s.y+Math.sin(an)*GRASP.r*0.42,t:0,life:1.4})}
+    if(!caught&&onSpot(s))caught=true});
+  if(caught){player.mireT=GRASP.slow;hands.push({x:player.x,y:player.y,t:0,life:GRASP.slow,on:1});
+    floatText(player.x,player.y-28,'SLOWED','#9fd8c0',true);log('Pale hands rise out of the water and drag at your legs!','#9fd8c0');mobSpellHit(m,(8+2*m.lv)*GRASP.x*finX(m),'Grasp of the Deep','#9fd8c0')}
+  else log('Pale hands rise all round you and close on nothing.','#9fb8e0')}
 // His drowned dead (v0.79): now and then, while he fights in his water, one claws up out of it beside him (two up at most).
 // Two per fight at most (they reset if he walks home). They give no loot and never come back once killed.
 function riseDead(m,dt){if(!inWater(m))return;m.riseCd=(m.riseCd===undefined?RISEN.first:m.riseCd)-dt;if(m.riseCd>0)return;m.riseCd=RISEN.every;
@@ -489,7 +493,7 @@ function namedSeal(m){const A=curArea();if(!A)return;A.seals.forEach(sl=>{if(sl.
   else{log('With a groan of iron, the gate at the north end of the foundry swings open.','#f0c890');banner('The gate opens','The way north is clear','#f0c890')}})}
 // The flood goes: its water becomes wet stone (tile Z), nothing wades any more, and the floor is painted again.
 function drainFlood(A){if(!A.slow||A.slow.indexOf(1)<0)return false;
-  A.rows=A.rows.map(r=>r.replace(/z/g,'Z'));A.slow.fill(0);if(slowArea===A)slowArea=null;
+  A.rows=A.rows.map(r=>r.replace(/z/g,'Z'));A.slow.fill(0);A.drained=true;if(slowArea===A)slowArea=null;
   A.trees=[];A.world=paintArea(A);if(curArea()===A)world=A.world;return true}
 // Locked rooms (v0.71, owner Nov 21: "the door closes behind you, then water fills the whole room, so they have to walk slow
 // no matter what"). Step into the Drowned Prior's chamber while he's up: a portcullis slams down over the door behind you,
@@ -504,8 +508,9 @@ function checkLocks(A){if(!A.locks)return;A.locks.forEach(L=>{if(L.done)return;
   if(L.named&&L.named.sp.gone){if(L.shut)setDoor(A,L,0);L.shut=false;L.rise=null;L.done=true;L.openT=time; // he's dead: the drain already ran (namedSeal)
     log('With a rattle of chains, the portcullis behind you rises.','#f0c890');return}
   if(L.shut){if(L.rise)riseStep(A,L);return}
-  const tx=Math.floor(player.x/T),ty=Math.floor(player.y/T);if(player.dead||!inRoom(L.room,tx,ty))return;
-  if(Math.abs(ty-L.y0)<2&&Math.abs(tx-(L.x0+L.x1)/2)<2.5)return; // a couple of steps in first, so the slam lands behind you, not on you
+  // Anyone in the group a couple of steps into the room (multiplayer: the host's phone checks every player), so the slam lands behind them, not on them.
+  const who=[player].concat(peersHere()).find(p=>{if(p===player&&player.dead)return false;const tx=Math.floor(p.x/T),ty=Math.floor(p.y/T);return inRoom(L.room,tx,ty)&&!(Math.abs(ty-L.y0)<2&&Math.abs(tx-(L.x0+L.x1)/2)<2.5)});
+  if(!who)return;
   L.shut=true;L.closeT=time;setDoor(A,L,5);
   // Every dry, open floor tile in the room floods, nearest the middle first (the pool spreads to the walls). Tiles under
   // things that stand on the floor (braziers) stay dry: their stone footings stick up out of the water.
@@ -514,7 +519,7 @@ function checkLocks(A){if(!A.locks)return;A.locks.forEach(L=>{if(L.done)return;
   const dmax=Math.max(0.01,...list.map(q=>q.d));list.forEach(q=>{q.at=RISE.dur*q.d/dmax});list.sort((a,b)=>a.at-b.at);
   L.rise=list;L.risen=[];L.t0=time;L.painted=time;
   // A pet left in the doorway or the hall comes in with you rather than ending up shut out.
-  [pet,pet2].forEach(p=>{if(p&&!inRoom(r,Math.floor(p.x/T),Math.floor(p.y/T))){p.x=player.x+(p===pet?-10:10);p.y=player.y+4;p.target=null}});
+  [pet,pet2].forEach(p=>{if(p&&!inRoom(r,Math.floor(p.x/T),Math.floor(p.y/T))&&inRoom(r,Math.floor(player.x/T),Math.floor(player.y/T))){p.x=player.x+(p===pet?-10:10);p.y=player.y+4;p.target=null}});
   const dx=(L.x0+L.x1+1)*T/2,dy=L.y0*T+8;burst(dx,dy,'#8a8690',14,true);floatText(dx,dy-14,'SLAM','#f0c890',true);
   log('A portcullis slams down behind you! Water wells up through the cracks in the floor.','#9fd8c0');banner('The door slams shut','The water is rising','#9fd8c0')})}
 function riseStep(A,L){const t=time-L.t0;if(time-L.painted<RISE.step&&L.rise.length&&L.rise[L.rise.length-1].at>t)return;
@@ -523,6 +528,7 @@ function riseStep(A,L){const t=time-L.t0;if(time-L.painted<RISE.step&&L.rise.len
   if(!L.rise.length){L.rise=null;log(L.doneMsg||'The water stops rising: knee-deep from wall to wall.','#9fd8c0')}}
 // You died in a locked room: the water sinks back to the middle pool and the portcullis lifts, ready for the next try.
 function resetLocks(){const A=curArea();if(!A||!A.locks)return;A.locks.forEach(L=>{if(!L.shut||L.done)return;
+  if(peersHere().some(p=>inRoom(L.room,Math.floor(p.x/T),Math.floor(p.y/T))))return; // multiplayer: someone's still fighting in there
   L.shut=false;L.rise=null;setDoor(A,L,0);(L.risen||[]).forEach(q=>{A.rows[q.y]=A.rows[q.y].slice(0,q.x)+q.c+A.rows[q.y].slice(q.x+1);A.slow[q.y*A.w+q.x]=0});L.risen=[];repaintArea(A)})}
 // The great ash wisp: every so often it flares and a ring of fire spreads round where it hangs; 1.6 s to get out of it
 // (or drag the fight away from it). Uses the same ground hazards as Ember Brand.
@@ -534,10 +540,10 @@ function burnThink(m,dt){if(m.casting)return;m.burnCd=(m.burnCd===undefined?GBUR
 // (slowed, not stunned), or stun him first. In the finale the ring also knocks Grasp's hands back down.
 function tollThink(m,dt){
   if(m.casting&&m.casting.toll){m.casting.t+=dt;if(m.casting.t<m.casting.dur)return true;m.casting=null;m.tollCd=TOLL.every;castPlay(m,'toll');if(m.finale)finaleNext('toll');
-    tollRing(m);return false}
+    tollRing(m);if(net.state==='on')netZone({t:'tl',i:m.nid});return false} // multiplayer: the toll rings out on every phone in the room
   if(m.casting)return false;
-  if(m.finale){if(!finaleTurn('toll')||dist(m,player)>TOLL.slowR)return false}
-  else{m.tollCd=(m.tollCd===undefined?TOLL.first:m.tollCd)-dt;if(m.tollCd>0||dist(m,player)>=TOLL.slowR*0.8)return false}
+  if(m.finale){if(!finaleTurn('toll')||foeDist(m)>TOLL.slowR)return false}
+  else{m.tollCd=(m.tollCd===undefined?TOLL.first:m.tollCd)-dt;if(m.tollCd>0||foeDist(m)>=TOLL.slowR*0.8)return false}
   m.casting={name:'Toll',t:0,dur:TOLL.dur,toll:1,boss:1};floatText(m.x,m.y-34,'heaves the clapper','#ffd27a');
   log(cap(m.def.name)+' heaves the clapper overhead! Get back!','#ffd27a');return true}
 function tollRing(m){const d=dist(m,player);
@@ -609,8 +615,8 @@ function startFinale(x,y,lv){const A=curArea();finale.A=A;finale.on=true;finale.
   log('Black water pours in under the door!','#9fd8c0')}
 function finaleTick(dt){if(!finale.on&&!finale.armed)return;const A=curArea();
   // Died in it: walking back into the sanctum starts it again.
-  if(finale.armed){const R=A&&A.finale;if(!R||player.dead)return;const tx=Math.floor(player.x/T),ty=Math.floor(player.y/T);
-    if(tx>=R.x0&&tx<=R.x1&&ty>=R.y0&&ty<=R.y1-2)startFinale(finale.at.x,finale.at.y,finale.at.lv);return}
+  if(finale.armed){const R=A&&A.finale;if(!R)return; // anyone in the group walking back into the sanctum starts it again (multiplayer)
+    if([player].concat(peersHere()).some(p=>{if(p===player&&player.dead)return false;const tx=Math.floor(p.x/T),ty=Math.floor(p.y/T);return tx>=R.x0&&tx<=R.x1&&ty>=R.y0&&ty<=R.y1-2}))startFinale(finale.at.x,finale.at.y,finale.at.lv);return}
   if(finale.L&&finale.L.rise&&A)riseStep(A,finale.L);
   finale.cd-=dt;if(finale.cd<-FINALE.pass){finale.turn=finale.turn==='toll'?'grasp':'toll';finale.cd=0} // the one whose turn it is can't reach you: pass
   const pr=finale.mobs.find(o=>o.def.grasp&&!o.dead);
@@ -625,7 +631,8 @@ function finaleDrain(A){const L=finale.L;if(!L||!A)return;L.rise=null;(L.risen||
 function finaleAbort(){if(!finale.on)return;finale.mobs.forEach(o=>{if(!o.dead)killQuiet(o);const i=mobs.indexOf(o);if(i>=0)mobs.splice(i,1)});
   finale.mobs=[];finaleDrain(finale.A);finale.on=false;finale.armed=true}
 // The end of the dungeon: Malrec's chest where he fell and the way out behind it (moved here from killMob in v0.79).
-function dungeonCleared(x,y){const A=curArea();floatText(player.x,player.y-40,A.name+' cleared!','#ffd27a',true);log('A chest appears where Brother Malrec fell.','#ffd27a');
+function dungeonCleared(x,y){const A=curArea();if(net.role==='host'&&net.shared)netZone({t:'dc',x:Math.round(x),y:Math.round(y)}); // multiplayer: everyone gets their own chest and the stairs
+  floatText(player.x,player.y-40,A.name+' cleared!','#ffd27a',true);log('A chest appears where Brother Malrec fell.','#ffd27a');
   run.chest={x:x,y:y+14,open:false};
   // v0.140 (owner, Nov 27): no more glowing ring. If the map marks a spot (outstairs), the floor there splits and a stair
   // climbs out of it up to the daylight, a few seconds of grinding stone; walk onto it to leave. Otherwise the old ring.

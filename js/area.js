@@ -62,7 +62,7 @@ function buildTick(){
 }
 function* buildAreaGen(id){
   const M=MAPS[id],rows=M.tiles,w=rows[0].length,h=rows.length;
-  const A={id:id,name:M.name,w:w,h:h,rows:rows.slice(),map:[],objs:[],spawns:[],exits:[],fogs:[],lights:[],flames:[],chests:[],holes:[],named:[],start:null,tint:M.tint,enter:M.enter||'',wake:M.wake||'',instance:!!M.instance,seals:[]};
+  const A={id:id,name:M.name,w:w,h:h,rows:rows.slice(),rows0:rows.slice(),map:[],objs:[],spawns:[],exits:[],fogs:[],lights:[],flames:[],chests:[],holes:[],named:[],start:null,tint:M.tint,enter:M.enter||'',wake:M.wake||'',instance:!!M.instance,seals:[]};
   M.things.split('\n').forEach(line=>{const p=line.split('#')[0].trim().split(/\s+/);if(!p[0])return;
     const k=p[0],px=x=>x*T+8,py=y=>y*T+10;
     if(k==='obj'){const o=Object.assign({kind:p[1],x:+p[2],y:+p[3],opt:p[4]||''},AREA_OBJS[p[1]]); // opt: an optional word after x y (e.g. campfire ... pot)

@@ -109,7 +109,7 @@ function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the
   if(m.sp.rare)m.sp.up=false; // the rare is gone until a spawn rolls it again
   m.dead=true;m.hp=0;m.sp.timer=m.sp.noRespawn?Infinity:respawnTime(m);m.sp.mob=null;
   {const tr=how!=='vanish'&&RAT_TYPES.indexOf(m.type)>=0&&wornTrick('rats');if(tr){const h=Math.max(1,Math.round(maxHP(player.lvl)*tr.rats));player.hp=Math.min(maxHP(player.lvl),player.hp+h);floatText(player.x+6,player.y-30,'+'+h,'#ff9de2');trickNote(tr,'mends you for '+h+'.')}} // Gnawed Ring
-  if(curArea()&&curArea().instance){m.sp.gone=1;namedSeal(m)} // v0.66: stays dead for the rest of the run (back up a floor too); a named can open the way on
+  if(curArea()&&curArea().instance){m.sp.gone=1;if(!m.mirror)namedSeal(m)} // v0.66: stays dead for the rest of the run (back up a floor too); a named can open the way on
   if(how!=='vanish')animDeath(m); // each family has its own death now; the old white spark burst is gone (owner, Nov 27)
   if(how!=='vanish')log('You have slain '+m.def.name+'!','#ffd27a');
   forkOnDeath(m);netKill(m,how); // multiplayer: the guest gets the kill too
@@ -123,7 +123,7 @@ function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the
   // The end of an instanced dungeon (v0.63, Brother Malrec): his chest appears where he fell, and the way out behind it.
   // The end of an instanced dungeon (v0.63, Brother Malrec). v0.79: his death starts the finale (both bosses come back,
   // world.js startFinale); the chest and the way out come after it (dungeonCleared). The sim's arena runs the finale too.
-  if(m.def.end&&inst){if(finale.done)dungeonCleared(m.hx,m.hy);else startFinale(m.hx,m.hy,m.lv)}
+  if(m.def.end&&inst&&!m.mirror){if(finale.done)dungeonCleared(m.hx,m.hy);else startFinale(m.hx,m.hy,m.lv)}
   else if(m.def.end&&zoneId==='arena'&&simState.busy&&!finale.done&&!finale.on)startFinale(m.x,m.y,m.lv);
   if(m.def.boss&&zoneId==='dun'){floatText(player.x,player.y-40,'Dungeon 1 cleared!','#ffd27a',true);log(m.def.name+' has been defeated! A chest and a way out appear.','#ffd27a');
     run.chest={x:m.hx,y:m.hy+6,open:false};run.portal={x:m.hx,y:m.hy-22};}
@@ -205,9 +205,9 @@ function tankMods(dmg){
 }
 function playerDie(m){
   player.hp=0;player.dead=1;player.cast=null;player.tx=null;player.target=null;player.sit=false;player.tollT=0;
-  finaleAbort(); // v0.79: die in the finale and it waits for you in the sanctum
+  if(!netGuestMirror()&&!(net.role==='host'&&net.shared&&peersHere().length))finaleAbort(); // v0.79: die in the finale and it waits for you in the sanctum (multiplayer: unless someone's still fighting)
   log('You have been slain by '+m.def.name+'!','#ff4d4d');
-  resetLocks(); // v0.71: a locked, flooded room (the Drowned Prior's) drains back and opens for the next try
+  if(!netGuestMirror())resetLocks(); // v0.71: a locked, flooded room (the Drowned Prior's) drains back and opens for the next try
   // v0.97 (owner, Nov 27): no more XP loss on death (too hardcore for a phone game). Instead every worn item wears a little;
   // repair at any campfire for copper. A broken item (100%) gives no stats until it's repaired.
   const worn=Object.keys(inv.equip);worn.forEach(sl=>{inv.wear[sl]=Math.min(100,(inv.wear[sl]||0)+LOOT.wearDeath)});saveInv();save();
