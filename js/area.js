@@ -87,7 +87,7 @@ function* buildAreaGen(id){
         // Camps (v0.62, chapel cultists): any camp mobs standing within 3 tiles of one another are one camp.
         else if(TYPES[sp.type]&&TYPES[sp.type].camp&&!sp.aloof){const mate=A.spawns.find(o=>o!==sp&&TYPES[o.type]&&TYPES[o.type].camp&&Math.hypot(o.x-sp.x,o.y-sp.y)<=3*T);
           sp.group=mate?(mate.group=mate.group||'cp'+A.spawns.indexOf(mate)):null}}
-    else if(k==='exit')A.exits.push({name:p[1],tx:+p[2],ty:+p[3],to:(p.find(s=>s.indexOf('to=')===0)||'to=?').slice(3),at:(p.find(s=>s.indexOf('at=')===0)||'at=').slice(3)}); // at = the exit you arrive by on the other side
+    else if(k==='exit')A.exits.push({name:p[1],tx:+p[2],ty:+p[3],to:(p.find(s=>s.indexOf('to=')===0)||'to=?').slice(3),at:(p.find(s=>s.indexOf('at=')===0)||'at=').slice(3),land:(p.find(s=>s.indexOf('land=')===0)||'').slice(5).split(',').filter(Boolean).map(Number)}); // land=x,y (tiles, v0.172): exactly where you step out on the other side when you leave by this exit (a gate's far side) // at = the exit you arrive by on the other side
     else if(k==='npc'&&TOWNSFOLK[p[1]])(A.folk=A.folk||[]).push({folk:p[1],name:TOWNSFOLK[p[1]].name,x:+p[2]*T,y:+p[3]*T,ph:(A.folk||[]).length*0.37}); // townsfolk (v0.158, Town 1): stand at their station, tap for their service
     else if(k==='critter')(A.critDefs=A.critDefs||[]).push({kind:p[1],x:+p[2]*T,y:+p[3]*T,n:+p[4]||1,high:p.indexOf('high')>0,tied:p.indexOf('tied')>0}); // small living things (v0.49, world.js)
     // A barred gate (v0.62, the chapel's east gate): closed until you lift the bar from the inside (the side named, W = west).
@@ -138,7 +138,7 @@ function* buildAreaGen(id){
     // Wall torch (v0.96): hangs on the face of a north wall; its light starts on the floor just in front (never inside the wall).
     if(o.kind==='sconce'){A.lights.push({x:cx,y:(o.y+1)*T+3,r:50,w:32});A.flames.push({x:cx,y:o.y*T+3,big:0})}
     if(o.kind==='torch'){A.lights.push({x:cx,y:o.y*T-6,r:58,w:34});A.flames.push({x:cx,y:o.y*T-4,big:0})}
-    if(o.kind==='town_gate'){const m=o.x*T+o.w*T/2;[m-22,m+23].forEach(x=>{A.lights.push({x:x,y:o.y*T+16-26,r:48,w:30});A.flames.push({x:x-6,y:o.y*T+16-22,big:0,lamp:1})});A.lights.push({x:m,y:o.y*T+10,r:34,w:22})} // v0.168: plus the town's glow through the open arch
+    if(o.kind==='town_gate'){const m=o.x*T+o.w*T/2,B=(o.y+o.h)*T;[m-22,m+23].forEach(x=>{A.lights.push({x:x,y:B-26,r:48,w:30});A.flames.push({x:x-6,y:B-22,big:0,lamp:1})});A.lights.push({x:m,y:B-6,r:34,w:22})} // v0.168: plus the town's glow through the open arch
     if(o.kind==='ground_lantern'){A.lights.push({x:o.x*T+8,y:o.y*T+9,r:30,w:24});A.flames.push({x:o.x*T+7,y:o.y*T+10,big:0,tiny:1})} // the gravedigger's lantern, left burning (v0.111)
     if(o.kind==='lantern'){A.lights.push({x:cx,y:o.y*T-4,r:44,w:26});A.flames.push({x:cx,y:o.y*T-1,big:0,lamp:1})}
     // Wolfwood heart pass (v0.81): low gold dusk light through gaps in the canopy (more near the crossroads, fewer deeper in),
@@ -597,7 +597,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       else if(n==='rubble')drawRubble(R,bx,by,ah(tx,ty,8));
       else if(n==='rock')drawRock(R,bx,by,name(tx,ty+1)!=='rock'&&ty+1<A.h,name(tx,ty-1)!=='rock'&&ty>0,ah(tx,ty,9));
       else if(n==='bones')drawBones(R,bx,by,ah(tx,ty,11));
-      else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y);return m==='stone_wall'||m==='gate'};drawStoneWall(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty)}
+      else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ drawStoneWall(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty)}
       else if(n==='pillar')drawColumn(R,g,bx,by,ah(tx,ty,17));
       else if(n==='palisade'){const isP=(x,y)=>name(x,y)==='palisade';drawPalisade(R,bx,by,isP(tx-1,ty),isP(tx+1,ty),tx,ty)}
       else if(n==='rail_fence'){const isJ=(x,y)=>{const m=name(x,y);return m==='rail_fence'||m==='palisade'||m==='stone_wall'},isR=(x,y)=>name(x,y)==='rail_fence';drawRailFence(R,g,bx,by,isJ(tx-1,ty),isJ(tx+1,ty),isR(tx,ty-1),isR(tx,ty+1),tx,ty)}
@@ -629,6 +629,8 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         A.trees.push(treeAt(treeImg('oak',0),X+T/2,Y+(o.h-1)*T,base-2));return}
       if(o.kind==='giant_tree'){const X=o.x*T,Y=o.y*T,base=Y+o.h*T-1;g.fillStyle='rgba(0,0,0,0.4)';g.beginPath();g.ellipse(X+o.w*T/2,base-2,40,9,0,0,7);g.fill();
         A.trees.push(treeAt(treeImg('giant',0),X,Y+(o.h-1)*T,base-2));return}
+      if(o.kind==='town_gate'){const im=gateImg(o),X=o.x*T,Y=o.y*T; // v0.172: sorted with characters, so you walk through the arch (and the gate fades while you're behind it), never over it
+        A.trees.push({tree:im,x:X-im.ox,y:Y+o.h*T-1,px:X-im.ox,py:Y-im.oy,b:[X-im.ox,Y-im.oy,X-im.ox+im.c.width-1,Y+o.h*T],a:1});return}
       if(o.kind==='chapel'){const im=chapelImg(o),X=o.x*T,Y=o.y*T;im.box=[0,0,im.c.width-1,im.c.height-1];
         A.trees.push({tree:im,x:X-im.ox,y:Y+o.h*T-1,px:X-im.ox,py:Y-im.oy,b:[X-im.ox,Y-im.oy+20,X-im.ox+im.c.width,Y+o.h*T],a:1});return} // sorted with characters, like a tree
       drawObj(g,R,o)});
@@ -1665,6 +1667,11 @@ function drawChapelProp(g,R,o,X,Y,W,H,shadow){
 // with holes in it, its front gable facing south, and the steeple rising from the front: whole, with one gold-lit window (the
 // breadcrumb you see from the road in) and the empty belfry where the fallen bell hung. An arched door sized for people.
 // Drawn on its own picture and sorted like a tree, so anyone north of its front wall is behind it and it fades for you.
+// The town gatehouse on its own picture (v0.172): drawObj's town_gate drawing, shifted into a canvas with room above for the towers.
+function gateImg(o){
+  const PAD=4,UP=16,W=o.w*T,H=o.h*T,c=document.createElement('canvas');c.width=W+PAD*2;c.height=H+UP;const g=c.getContext('2d');
+  g.translate(PAD-o.x*T,UP-o.y*T);drawObj(g,(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)},o);
+  return{c:c,ox:PAD,oy:UP,box:[0,0,c.width-1,c.height-1]}}
 function chapelImg(o){
   const W=o.w*T,H=o.h*T,PAD=8,UP=72,c=document.createElement('canvas');c.width=W+PAD*2;c.height=H+UP+4;const g=c.getContext('2d');
   const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x+PAD,y+UP,w,h)};

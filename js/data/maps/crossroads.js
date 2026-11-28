@@ -47,8 +47,8 @@ MAPS.crossroads = {
     'TTT,,,,,,TT,TTT,,TT,T,,,,==,,,TTT,TTTTTTTTTTTT,T',
     'T,TTT,,TTTTTTTTTTTTT,,,,,==,,,,,TTT,TT,TTTTTTT,T',
     'TTTTTTTTTTTTTTTTWWWWWWW,,==,,WWWWWWTTTTTTTTTTTTT',
-    'TTTT,TTTTTTTTTTTTTTTT,,,,==,,TTTTT,TTTTTTTTTTTT,',
-    'TTTTTTTTTTTTTTTTTTTT,,,,,==,,,TTT,TTTTTT,TTTT,T,',
+    'TTTT,TTTTTTTTTTTT,,,,,,,,==,,,,,,,,TTTTTTTTTTTT,',
+    'TTTTTTTTTTTTTTTTT,,,,,,,,==,,,,,,,,TTTTT,TTTT,T,',
   ],
   things: `
 obj campfire 20 25
@@ -57,7 +57,8 @@ obj sinkhole 39 22
 obj lantern 37 24   # v0.64: moved to the path side (it boxed you in north of the sinkhole)
 obj lantern 2 28   # v0.123 (love pass X1): a lantern on a post marks the road west to the graveyard (was a lone torch)
 # ways in and out
-exit south 25 40 to=town1 lit   # v0.168: through the open gate into Town 1
+exit south 25 40 to=town1 land=21,10.6 lit   # v0.172: inside the gatehouse's passage (both road tiles); you step out just inside Town 1's gate
+exit south2 26 40 to=town1 land=21,10.6
 exit west 0 30 to=graveyard
 exit north 26 0 to=wolfwood
 exit sinkhole 38 23 to=rat_tunnel at=mouth
@@ -94,7 +95,7 @@ spawn beetle 3 43 17
 spawn beetle 2 6 10
 spawn beetle 3 36 6
 # small stories and wear (heart pass, v0.59)
-obj town_gate 23 41   # v0.168: a stone gatehouse in a stone wall (matches Town 1's wall), gate open
+obj town_gate 23 38   # v0.168: a stone gatehouse in a stone wall (matches Town 1's wall), gate open; v0.172: 6 x 4 footprint, the same gatehouse as in Town 1, walk through the arch
 obj wagon 11 32
 obj fallen_log 19 27
 obj fishing_rod 26 10

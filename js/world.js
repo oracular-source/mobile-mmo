@@ -174,7 +174,7 @@ function areaSpot(A,ex,dir){
   for(const [dx,dy] of offs){const x=ex.tx+dx,y=ex.ty+dy;if(ok(x,y))return{x:x*T+8,y:y*T+8}}
   return A.start||null}
 // from: the map key of the area you came from, so you arrive at the matching exit (up the crypt stairs -> crypt mouth).
-function enterZone(id,from,at){
+function enterZone(id,from,at,land){ // land (v0.172): [x,y] in tiles where you step out, from the exit you left by (a gate's far side)
   if(MM.dirty&&!simState.busy)mmSave(); // keep what you explored in the area you're leaving
   // A fresh dungeon run (v0.66): walking into an instance from outside it rebuilds every floor (flood back, seals shut,
   // chests full, every mob up). Going between its floors (down the Prior's stairs, back up) keeps the same run.
@@ -192,7 +192,7 @@ function enterZone(id,from,at){
   player.target=null;player.tx=null;player.cast=null;player.queued=null;bubbles.length=0;parts.length=0;floats.length=0;
   if(id==='dun'){run.t0=time;run.kills=0;run.xp=0;run.loot=[];run.chest=null;run.portal=null;run.stairs=null;player.x=DUN.start.x;player.y=DUN.start.y;log('Old Zone: the first crypt (frozen, kept to compare).','#c8a0ff');floatText(player.x,player.y-30,'Old crypt','#c8a0ff',true)}
   else if(id==='arena'){player.x=ARENA.start.x;player.y=ARENA.start.y;log('Testing grounds. Spawn mobs from the DEV panel.','#ff8a80')}
-  else if(A){const ex=(at&&A.exits.find(e=>e.name===at))||(from&&A.exits.find(e=>e.to===from)),p=ex?areaSpot(A,ex,player.lastMove):A.start;player.x=p.x;player.y=p.y;player.atExit=ex||null;player.exitGuard=ex||null;player.exitGuardT=time;player.atSummon=null;
+  else if(A){const ex=(at&&A.exits.find(e=>e.name===at))||(from&&A.exits.find(e=>e.to===from)),p=land&&land.length===2?{x:land[0]*T,y:land[1]*T}:ex?areaSpot(A,ex,player.lastMove):A.start;player.x=p.x;player.y=p.y;player.atExit=ex||null;player.exitGuard=ex||null;player.exitGuardT=time;player.atSummon=null;
     const col=(AREA_TINT[A.tint]||{}).text||'#9fd8c0';
     log(id==='crypt'&&from==='wolfwood'?'You duck into the old tunnel. It slopes down into cold blue light.':id==='crypt'?'You descend the stairs into the crypt. Cold air and old bone, and somewhere below, candles still burning.':from==='crypt'&&id==='wolf'?'You climb out of the tunnel into a hillside of mossy boulders. Firs all around.':from==='crypt'?'You climb back up into the Sunken Graveyard.':from==='rat_tunnel'?'You climb out of the dark into the open air.':A.enter||('You stand in the '+A.name+'.'),col);
     floatText(player.x,player.y-30,A.name,col,true)}
@@ -261,7 +261,7 @@ function checkPortals(){
     const G=player.exitGuard;if(G&&time-player.exitGuardT>=1){player.exitGuard=null;if(ex===G)player.atExit=null}
     if(ex!==player.atExit){player.atExit=ex;if(ex&&ex!==player.exitGuard){
       // Built areas link straight through. You can leave with mobs on you (owner, Nov 19): reaching the edge is fair, and they reset behind you.
-      if(ZONE_OF[ex.to]){if(inCombat())log('You slip away. What was chasing you loses your trail.','#9aa');enterZone(ZONE_OF[ex.to],A.id,ex.at)}
+      if(ZONE_OF[ex.to]){if(inCombat())log('You slip away. What was chasing you loses your trail.','#9aa');enterZone(ZONE_OF[ex.to],A.id,ex.at,ex.land)}
       else if(ex.to==='chapel')log('The road north leads on to an old chapel. It is not built yet.','#9aa');
       else if(ex.to==='dungeon1_old')log('The chapel door is barred from within. Chanting carries through the wood. (Brother Malrec\'s halls come in the next release.)','#f0c890');
       else log('This way is not built yet.','#9aa');}}

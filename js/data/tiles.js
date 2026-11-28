@@ -115,7 +115,7 @@ pine_box     2 1 1      ground 0     -    0
 ground_lantern 1 1 0    ground 0     -    2
 wagon        3 2 1      ground 0     -    0
 fishing_rod  1 1 0      ground 0     -    0
-town_gate    6 1 1      ground 0     -    3
+town_gate    6 4 1      ground 0     -    3
 well         2 2 1      ground 1     -    0
 book_pyre    1 1 1      ground 0     -    2
 torn_banner  1 1 0      ground 0     -    0
@@ -165,6 +165,8 @@ hitching_post 3 1 1     ground 0     -    0
 // root flare stand on its bottom rows; the rest of its footprint is open ground behind the trunk that you can walk on
 // (the tree fades while you're behind it).
 const OBJECT_SOLID = {
+  // the town gatehouse (v0.172): towers and the wall either side of the arch are solid, the passage (middle two tiles) is open
+  town_gate: ['##..##', '##..##', '##..##', '##..##'],
   giant_tree: ['....', '....', '.##.', '####'],
   // the crypt tunnel's hillside in Wolfwood (v0.118, owner's pick D): a rounded rock face, the mouth in its south face
   hill_face: ['..#####..', '.#######.', '#########', '#########', '#########', '.#######.'],

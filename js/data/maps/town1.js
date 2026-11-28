@@ -12,10 +12,10 @@ MAPS.town1 = {
     'TTTTTTTTT,TTTTTT,,TT==TT,TT,TTTTT,,TTTTTTT',
     'TT,,,,,TTTTTTTTT,T,,==,TTTT,,TT,TT,,TTT,T,',
     ',TT,TTTT,,T,,TTTTT,T==T,,TTTTTTTT,TTT,T,TT',
-    'TTTTT,TTTTTTT,TTTTTT==,TTTTTTTT,T,,TT,,TTT',
-    'TTTT,,TTTT,,T,TT,,T,==,TTTTTTTTTT,,,TTTTTT',
+    'TTTTT,TTTTTTT,TTTT,,==,,TTTTTTT,T,,TT,,TTT',
+    'TTTT,,TTTT,,T,TT,,,,==,,TTTTTTTTT,,,TTTTTT',
     'T,,TT,TTTTTTT,T,,,,,==,,,,TTTTTTTTTTTTTTTT',
-    'TTTT,T,TT,TTT,,,WWWW==WWWW,,TTTTTTTTT,,TTT',
+    'TTTT,T,TT,TTT,,,WW,,==,,WW,,TTTTTTTTT,,TTT',
     'TTTTT,,TT,TT,,WWW,,,==,,,WWW,,TTTTTTTTTTTT',
     'TTT,TT,TTTT,,WW,,,,,==,,,,,WW,,,TTT,,,T,TT',
     'TTTTT,TTTT,,WW,,,,,,==,,,,,,WW,,TTTTTTTTTT',
@@ -53,10 +53,11 @@ MAPS.town1 = {
 # Town 1 DRAFT 2 (owner, Nov 27): round and cozier. The town wall is a circle of stone (v0.153, owner: stone walls, not a log palisade), everyone stands round a round flagstone
 # square a few steps from the hearth, worn paths to each door. The wizard keeps a stable and a paddock of horses beside
 # his tower (why does a wizard sell horses? nobody knows). Wrapped in forest so the mirrored edge is woods.
-exit north 20 0 to=crossroads at=south lit
-obj lantern 22 4
-obj torch 18 10
-obj torch 23 10
+# v0.172 (owner: the gate a couple of steps out, 1:1 with the crossroads, no long walk): the same gatehouse sits in the town wall;
+# walk into its arch and you step out just north of the crossroads gate
+obj town_gate 18 6
+exit north 20 7 to=crossroads land=26,37.2 lit
+exit north2 21 7 to=crossroads land=26,37.2
 # the hearth: start, rest, swap forks (what campfires do today)
 obj campfire 20 20 half
 obj bench 18 23
@@ -88,7 +89,7 @@ npc smith 15.5 16.8
 npc gems 12.6 18.7
 npc bank 25.3 16.8
 npc marrow 15.3 21.6
-npc wizard 21.0 23.7
+npc wizard 19.9 24.9   # v0.172 (owner): beside his orb on its left, feet on the same line (behind it read as standing on it)
 # life
 critter crow 25.2 24.6 1 high
 critter crow 15.3 22.4 1 high
