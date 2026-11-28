@@ -213,6 +213,7 @@ function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.pos
   if(phys)k=!main&&P.skill?'skill':P.main?'main':null;
   else if(P.cast)k='cast';
   if(!k)return;
+  if(phys)player.fightT=time; // the Bard slings his lute on his back while he fights (render.js offKey)
   player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:null};
   if(main&&phys&&weaponShown()&&CLS!=='bard')player.aura={t0:time}; // no aura on the Bard's rapier draw: at his hip it read as a red orb (owner, Nov 28) // basic attack: a tiny aura round the weapon in the class colour; never bare-handed (owner, Nov 28)
   if(k==='cast'&&!(a.cast>0)&&!a.melee)player.flash={a:a,t0:time}; // instant spell: a short glow at the staff tip, sized by its mana
@@ -274,7 +275,9 @@ function rockDraw(f){const p=Math.min(1,f.t/f.fl);
 // while songs play, a single quieter note slips out every few seconds (an idle tune, not a show). Later the notes can grow
 // with the song's mana cost, like the staff glow (board card).
 function songNote(a,quiet,delay){fxo.push({k:'wnote',x:player.x+player.dir*4,y:player.y-12,dir:player.dir,col:a.col,t:-(delay||0),life:quiet?1.2:1.0,s:Math.random()*6,q:!!quiet})}
-function songNotes(a,n){for(let i=0;i<n;i++)songNote(a,false,i*0.22)}
+function songNotes(a,n){for(let i=0;i<n;i++)songNote(a,false,i*0.22);
+  // With a lute (owner, Nov 28): a new song brings the lute back to his hands for a short strum, even mid-fight.
+  if(CLS==='bard'&&inv.equip.offhand&&ITEMS[inv.equip.offhand]){player.strumT=time+0.5;player.pose={k:'strum',t0:time,T:[0.3,0.2]}}}
 function whistleIdle(dt){const s=player.songs;if(!s||!s.length||player.dead||player.fd>0){player.whT=1.5;return}
   player.whT=(player.whT||2)-dt;if(player.whT<=0){player.whT=fr(2.5,5);songNote(ABI[s[Math.floor(Math.random()*s.length)]],true)}}
 function noteDraw(f){if(f.t<0)return;const p=f.t/f.life,x=Math.round(f.x+f.dir*p*3+Math.sin(f.s+p*5)),y=Math.round(f.y-p*(f.q?5:7));

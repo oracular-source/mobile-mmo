@@ -64,7 +64,8 @@ SETUP['rocktoss']=_fight%('beetle',58,29)+"W.weapon='';W.casts=[[6,'shoot'],[30,
 SETUP['bardwhistle']=_fight%('beetle',14,7)+"W.weapon='';W.casts=[[2,'smend'],[4,'dirge'],[10,'slash'],[40,'slash'],[70,'slash']];W.song=0.4;W.n=150;"
 SETUP['bardrapier']=_fight%('beetle',14,7)+"W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt==='rapier'&&ITEMS[k].look===2);W.casts=[[8,'slash'],[38,'slash'],[68,'slash']];W.n=96;"
 SETUP['bowshot']=_fight%('beetle',58,29)+"W.weapon='yewbow';W.casts=[[6,'shoot'],[34,'shoot'],[62,'ensnare']];W.n=90;"
-CLASS={'bowshot':'ranger','rocktoss':'ranger','bardwhistle':'bard','bardrapier':'bard'}
+SETUP['bardlute']=_fight%('beetle',14,7)+"W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt==='rapier'&&ITEMS[k].look===2);W.off='lute';W.casts=[[20,'slash'],[48,'slash'],[78,'smend'],[100,'slash']];W.n=250;"
+CLASS={'bardlute':'bard','bowshot':'ranger','rocktoss':'ranger','bardwhistle':'bard','bardrapier':'bard'}
 for _k in CLASS:AREA[_k]='crossroads'
 async def main(scene):
   os.makedirs('/tmp/film',exist_ok=True)
@@ -83,7 +84,7 @@ async def main(scene):
       await pg.evaluate("()=>__game.enterZone('town')");await pg.wait_for_timeout(2500)
     js='''()=>{const G=__game,P=G.player,W={};simState.busy=true;'''+SETUP[scene]+('W.clean=1;' if CLEAN else '')+'''
       if(scene==='crowd'){}const cv=document.querySelector('canvas'),out=[];const dt=1/30;
-      if('weapon' in W){if(W.weapon)inv.equip.weapon=W.weapon;else delete inv.equip.weapon}if(W.song)P.songNext=W.song;
+      if('weapon' in W){if(W.weapon)inv.equip.weapon=W.weapon;else delete inv.equip.weapon}if('off' in W){if(W.off)inv.equip.offhand=W.off;else delete inv.equip.offhand}if(W.song)P.songNext=W.song;
       for(let i=0;i<W.n;i++){if(W.god)P.hp=P.maxhp;if(i===W.at&&W.act)W.act();
         (W.casts||[]).forEach(([f,id])=>{if(f===i){P.gcd=0;P.cds[id]=0;P.mp=999;P.target=W.focus&&G.mobs.find(m=>!m.dead)||P.target;cast(ABI[id],true)}});time+=dt;update(dt);if(W.clean)floats.length=0;render();out.push(cv.toDataURL())}
       return out}'''.replace("scene==='crowd'","true")

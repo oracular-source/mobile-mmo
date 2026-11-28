@@ -97,11 +97,18 @@ function slotLook(eq,sl){const id=eq&&eq[sl],it=id&&ITEMS[id];if(!it)return 0;
   if(it.rar==='named')return GEAR_MAKER[id]||it.zl||1;return it.rar==='rare'?(it.zl||1):0}
 // True when a weapon is drawn in your hand (an equipped weapon with a look, on a class that holds one; never the Monk).
 function weaponShown(){const w=inv.equip.weapon,it=w&&ITEMS[w];return !!(it&&WEAPON_LOOKS[it.wt]&&it.look&&CLASS_WEAPON[CLS])}
-function mkRags(id,wid,lk){
+// Off hand (character lane, owner Nov 28: what's in the off hand is a real item that shows and comes off). Which frame set
+// to draw: knights n (no shield) / plank (the base frames) / band (a blue or better shield: iron band); Rogue and Ranger n
+// when nothing is in the off hand (no knife, no quiver); the Bard with a lute: L (in his hands, calm, with the strum) or B
+// (slung on his back while fighting). '' = the base frames. Charms, idols and wards don't show yet.
+function offKey(cls,oid,fight){const it=oid&&ITEMS[oid],P=PLAYER15[cls];if(!P)return '';
+  if(cls==='bard')return it?(fight?'B':'L'):'';
+  if(!P.n)return '';if(!it)return 'n';return P.band&&(it.rar==='rare'||it.rar==='named')?'band':''}
+function mkRags(id,wid,lk,off){
   // v0.68: the hand-drawn 15x18 look when there is one (all 14 classes); the 20x24 shrink below stays as a fallback.
   // Nov 27 (character lane): the approved draft 2 body with attack poses, built by tools/player_frames.py.
   // Owner (Nov 28): with no weapon, the empty-hand frames (e: arm hanging at the side, fists on strikes) replace the cut ones.
-  const pfA=PLAYER15[id],eh=pfA&&!wid&&pfA.e,pf0=eh?Object.assign({},pfA,eh,{p:Object.assign({},pfA.p,eh.p),pg:Object.assign({},pfA.pg,eh.pg)}):pfA;if(pf0){const D=r=>dress(r,id,lk),pf=lk?Object.assign({},pf0,{s:D(pf0.s),a:D(pf0.a),b:D(pf0.b),p:Object.fromEntries(Object.entries(pf0.p).map(([k,v])=>[k,v.map(D)]))}):pf0;const pal=Object.assign({},RAG15_COMMON,pf.c,dressPal(id,lk)),im=mk(pf.s,pal);im.ax=pf.s[0].length>>1;im.steps=[mk(pf.a,pal),mk(pf.b,pal)];
+  const pfA=PLAYER15[id],eh=pfA&&(pfA[(off||'')+(wid?'':'e')]||(off?pfA[off]:null)||(!wid?pfA.e:null)),pf0=eh?Object.assign({},pfA,eh,{p:Object.assign({},pfA.p,eh.p),pg:Object.assign({},pfA.pg,eh.pg)}):pfA;if(pf0){const D=r=>dress(r,id,lk),pf=lk?Object.assign({},pf0,{s:D(pf0.s),a:D(pf0.a),b:D(pf0.b),p:Object.fromEntries(Object.entries(pf0.p).map(([k,v])=>[k,v.map(D)]))}):pf0;const pal=Object.assign({},RAG15_COMMON,pf.c,dressPal(id,lk)),im=mk(pf.s,pal);im.ax=pf.s[0].length>>1;im.steps=[mk(pf.a,pal),mk(pf.b,pal)];
     im.fo=feetX(pf.s)-(pf.s[0].length>>1); // feet column relative to the middle, for the shadow
     // Owner (Nov 27): legs froze mid-run whenever an attack or cast went off, because a pose frame carries standing (or
     // lunging) legs. Each pose frame also gets three leg versions taken from the walk cycle (standing, left foot, right
@@ -126,8 +133,9 @@ function playerImg(){
   if(dev.old)return IMG[C.sprite];
   // Keyed by the equipped weapon too: equipping or removing one builds (once) the pictures with that weapon in hand.
   const w=inv.equip.weapon,it=w&&ITEMS[w],wid=it&&WEAPON_LOOKS[it.wt]&&it.look&&CLASS_WEAPON[CLS]?w:'',
-    lk={chest:slotLook(inv.equip,'chest'),head:slotLook(inv.equip,'head')},k='rags_'+CLS+'|'+wid+'|'+lk.chest+lk.head;
-  if(!IMG[k])IMG[k]=mkRags(CLS,wid,lk)||IMG.druid;return IMG[k];
+    lk={chest:slotLook(inv.equip,'chest'),head:slotLook(inv.equip,'head')},
+    off=offKey(CLS,inv.equip.offhand,time-(player.fightT==null?-99:player.fightT)<4&&!(player.strumT>time)),k='rags_'+CLS+'|'+wid+'|'+lk.chest+lk.head+'|'+off;
+  if(!IMG[k])IMG[k]=mkRags(CLS,wid,lk,off)||IMG.druid;return IMG[k];
 }
 // ---------- Weapon layer (character lane, Nov 27; owner OK'd the draft 4 looks) ----------
 // The body frames have their old weapon cut out (tools/player_frames.py) and know where the hand closes and which way the

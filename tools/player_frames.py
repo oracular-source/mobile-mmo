@@ -223,6 +223,7 @@ def banded(rows):
             for x,c in enumerate(r):
                 if c in 'oO' and x<r.index('i'):g[y][x]='z'
     return [''.join(r) for r in g]
+def no_quiver(rows):return [''.join('.' if (c in 'Wo' and x<=2 and y<=3) else c for x,c in enumerate(r)) for y,r in enumerate(rows)]  # Ranger: the quiver over his shoulder
 def no_knife(rows):return [''.join('.' if (c=='l' and x<=2) else c for x,c in enumerate(r)) for r in rows]
 # Bard with a lute equipped (owner, Nov 28): calm, the lute is in his hands (the old lute body, L); a song change shows a
 # short strum (pose 'strum'); in a fight the lute is slung on his back (B: only the ends peek out behind him, the round
@@ -233,7 +234,7 @@ def back_lute(rows):
     for x,y,c in LUTE_BACK:
         if 0<=y<len(g) and 0<=x<len(g[y]) and g[y][x]=='.':g[y][x]=c
     return [''.join(r) for r in g]
-OFFHAND_CUT={'warrior':no_shield,'paladin':no_shield,'shadowknight':no_shield,'rogue':no_knife}
+OFFHAND_CUT={'warrior':no_shield,'paladin':no_shield,'shadowknight':no_shield,'rogue':no_knife,'ranger':no_quiver}
 
 def make(id):
     """One class's frame set (s, a, b, poses, grips, and the empty-hand set e), drawn through CUT[0]."""
@@ -249,7 +250,7 @@ def make(id):
     e=empty_set(id,d,poses,idle)
     if e:o['e']=e
     return d,o
-def body(o):return {k:o[k] for k in ('s','a','b','p')}
+def body(o):return {k:o[k] for k in ('s','a','b','p','g','pg') if k in o}   # a variant set carries its own grips (the empty hand's differ)
 def build():
     out={}
     for id in PD.P.ORDER:

@@ -210,21 +210,22 @@ function peerUpsert(d){const id=d.f;if(!id||id===net.myId)return null;const cls=
   p.z=d.z;p.tx=d.x;p.ty=d.y;if(zoneChanged||Math.hypot(p.x-d.x,p.y-d.y)>48){p.x=d.x;p.y=d.y} // a jump (new area, a blink): snap instead of sliding
   if(d.dead&&!p.dead&&net.role==='host')netAllyDown(id); // down: monsters on them go home (unless someone else is fighting them)
   p.hid=!!d.hid;p.dir=d.d<0?-1:1;p.moving=!!d.m;p.sit=!!d.sit;p.dead=!!d.dead;p.hp=d.hp;p.mhp=d.mhp||1;p.lv=d.lv;p.w=d.w&&ITEMS[d.w]?d.w:'';p.cast=d.c||null;
-  p.ch=d.ch&&ITEMS[d.ch]?d.ch:'';p.hd=d.hd&&ITEMS[d.hd]?d.hd:''; // their chest and head looks
+  p.ch=d.ch&&ITEMS[d.ch]?d.ch:'';p.hd=d.hd&&ITEMS[d.hd]?d.hd:'';p.oh=d.oh&&ITEMS[d.oh]?d.oh:''; // their chest and head looks
   const pl=Array.isArray(d.pt)?d.pt.slice(0,2):[];p.pets=pl.map((q,i)=>{const o=(p.pets&&p.pets[i]&&p.pets[i].img===q[0])?p.pets[i]:{rpet:1,img:IMG[q[0]]?q[0]:'pet',x:q[1],y:q[2],walk:0};
     o.tx=q[1];o.ty=q[2];o.dir=q[3]<0?-1:1;o.hp=q[4];o.maxhp=q[5]||1;if(zoneChanged||Math.hypot(o.x-q[1],o.y-q[2])>48){o.x=q[1];o.y=q[2]}return o});
   return p}
 // A player's picture: their class's rags look with their weapon and gear looks (same pictures as yours, built once and kept).
 function peerImg(r){const it=r.w&&ITEMS[r.w],wid=it&&WEAPON_LOOKS[it.wt]&&it.look&&CLASS_WEAPON[r.cls]?r.w:'',
-    eq={chest:r.ch,head:r.hd},lk={chest:slotLook(eq,'chest'),head:slotLook(eq,'head')},k='rags_'+r.cls+'|'+wid+'|'+lk.chest+lk.head;
-  if(!IMG[k])IMG[k]=mkRags(r.cls,wid,lk)||IMG.druid;return IMG[k]}
+    eq={chest:r.ch,head:r.hd},lk={chest:slotLook(eq,'chest'),head:slotLook(eq,'head')},off=offKey(r.cls,r.oh,time-(r.fightT==null?-99:r.fightT)<4),
+    k='rags_'+r.cls+'|'+wid+'|'+lk.chest+lk.head+'|'+off;
+  if(!IMG[k])IMG[k]=mkRags(r.cls,wid,lk,off)||IMG.druid;return IMG[k]}
 
 /* ---------- Messages ---------- */
 // What you look like right now. Short keys: this goes out 10 times a second.
 function netSendState(){const p=player,moving=p.tx!==null||joy.active||(settings.move==='hold'&&joy.id!==null)||keys.w||keys.a||keys.s||keys.d;
   const w=inv.equip.weapon;
   netSend({t:'s',z:zoneId,x:Math.round(p.x*10)/10,y:Math.round(p.y*10)/10,d:p.dir,m:moving&&!p.sit?1:0,sit:p.sit?1:0,dead:p.dead>0?1:0,hid:hidden()||p.fd>0?1:0,
-    hp:Math.round(p.hp),mhp:Math.round(maxHP(p.lvl)),lv:p.lvl,cls:CLS,w:w&&ITEMS[w]?w:'',name:netName(),ch:inv.equip.chest||'',hd:inv.equip.head||'',
+    hp:Math.round(p.hp),mhp:Math.round(maxHP(p.lvl)),lv:p.lvl,cls:CLS,w:w&&ITEMS[w]?w:'',name:netName(),ch:inv.equip.chest||'',hd:inv.equip.head||'',oh:inv.equip.offhand||'',
     pt:[pet,pet2].filter(q=>q&&q.hp>0).map(q=>[q.img||'pet',Math.round(q.x),Math.round(q.y),q.dir<0?-1:1,Math.round(q.hp),Math.round(q.maxhp)]),
     c:p.cast&&!p.cast.a.melee?{n:p.cast.a.name,col:p.cast.a.col,p:Math.min(1,p.cast.time/p.cast.a.cast)}:0})}
 function netMsg(d){
@@ -253,6 +254,7 @@ function peerMove(p,d){const im=peerImg(p),P=im&&im.poses,main=!!d.mn,phys=!!d.p
   if(k)p.pose={k:k,t0:time};
   const tx=+d.tx,ty=+d.ty,hasT=isFinite(tx)&&isFinite(ty)&&d.tx!=null;
   if(hasT)p.dir=tx<p.x?-1:1; // face what they hit
+  if(phys)p.fightT=time; // a Bard's lute goes on his back while he fights
   if(main&&phys){if(d.au&&p.cls!=='bard'){const cw=CLASS_WEAPON[p.cls];p.aura={t0:time,col:cw&&cw[1]||'#ffd27a'}}return} // basic attack: pose and aura only, no words
   if(d.bm&&hasT){beams.push({x1:p.x,y1:p.y-8,x2:tx,y2:ty-6,t:0,col:d.bm});burst(tx,ty-6,d.bm,6)}
   if(d.ml&&d.cr){fxo.push({k:'parc',x:p.x,y:p.y-7,dir:p.dir,r:Math.min(13,d.cr*0.6),t:0,life:0.2})}
