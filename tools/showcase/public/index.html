@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ashfen Hollow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet and confident; the game speaks, the page stays out of the way.
+   IDEA: a short gallery reel from the crypt: a handful of the best clips, grouped like a museum room.
+   PICTURE: the clips themselves, pixel-crisp at whole-number zoom; Town 1 leads as the opening scene.
+   COLOUR and TYPE: crypt blue-black, bone cream, one grave-light purple accent; Cinzel titles, Inter text.
+   LAYOUT: one column on phones, two a row on wide screens; four short sections, no filters, no version numbers.
+   The public pick list lives in PICKS below; clips are the same files as the working showcase (docs/media/clips). */
+:root{color-scheme:dark;--bg:#0d0e16;--slab:#151722;--ink:#e8e2d2;--dim:#a49d8c;--bone:#e8e0c8;--glow:#b48cff;--line:#262838}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:auto;padding:0 max(5vw,16px)}
+header{padding:clamp(28px,5vw,56px) 0 8px}
+h1{font:600 clamp(36px,8vw,56px)/1.02 Cinzel,serif;margin:0 0 10px;color:var(--bone);letter-spacing:.01em}
+.lede{margin:0;color:var(--dim);max-width:60ch;font-size:17px}
+.hero{margin:22px 0 4px;background:var(--slab);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 50px #000a}
+.hero .t{font-size:21px}
+.hero figcaption,.clip figcaption{padding:12px 16px 16px}
+nav.jump{display:flex;flex-wrap:wrap;gap:6px 18px;padding:18px 0 4px;border-bottom:1px solid var(--line)}
+nav.jump a{color:var(--dim);text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav.jump a:hover,nav.jump a:focus-visible{color:var(--bone)}
+section{padding:clamp(26px,4vw,44px) 0 0}
+h2{font:600 clamp(24px,4vw,30px)/1.1 Cinzel,serif;margin:0 0 4px;color:var(--bone)}
+.sub{margin:0 0 16px;color:var(--dim);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px}
+figure{margin:0}
+.clip{background:var(--slab);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.stage{background:#000;display:flex;align-items:center;justify-content:center;flex:1;min-height:120px}
+.stage img,.hero img{display:block;max-width:100%;height:auto;image-rendering:pixelated}
+.t{font:600 18px/1.25 Cinzel,serif;color:var(--bone);margin:0 0 3px}
+.c{margin:0;color:var(--dim);font-size:15px}
+footer{padding:44px 0 48px;color:var(--dim);font-size:14px}
+footer b{color:var(--glow);font-weight:600}
+</style></head><body>
+<div class="wrap">
+<header>
+<h1>Ashfen Hollow</h1>
+<p class="lede">A small, dark fantasy MMO for phones, in the spirit of EverQuest: camps, pulls and classes that need each other. Still in development. Every clip here is recorded from the game at real speed.</p>
+</header>
+<figure class="hero" id="hero"></figure>
+<nav class="jump" aria-label="Sections" id="jump"></nav>
+<main id="main"></main>
+<footer><b>Ashfen Hollow</b> · prototype, in development. Names and art are works in progress.</footer>
+</div>
+<script>
+{
+// The public picks: a little of everything, one take per idea (the newest), no superseded drafts.
+const HERO={file:'v0.163-town1-townsfolk-pass2.gif',title:'Town 1 at dusk',note:'The smith works his anvil, the gem cutter checks a stone against the light, and the square goes about its evening.'};
+const PICKS=[
+ {id:'world',name:'The world',sub:'Small places, packed with detail.',clips:[
+  {file:'v0.140-dungeon1-stairs.gif',title:'The way out of Dungeon 1',note:'After the last boss falls, stone steps grind up out of the floor one at a time.'}]},
+ {id:'heroes',name:'The heroes',sub:'Fourteen classes. Gear changes how you look, and spells show their weight.',clips:[
+  {file:'v0.121-weapons-in-hand.gif',title:'Gear you can see',note:'Four classes go from bare hands through four tiers of weapons, each one carried and swung.'},
+  {file:'v0.135-glow-by-mana.gif',title:'Bigger spells, brighter staffs',note:'A Druid, Necromancer and Cleric charge casts; the glow grows with what the spell costs.'},
+  {file:'v0.180-ranger-bow-draw.gif',title:'The Ranger draws',note:'String back to the cheek, release, and the arrow flies.'},
+  {file:'v0.178-bard-whistle-notes.gif',title:'The Bard’s songs',note:'A few notes as each song starts, then he draws his rapier from the hip to fight.'}]},
+ {id:'monsters',name:'The monsters',sub:'Every family attacks with its body and dies its own way.',clips:[
+  {file:'v0.114-wolf-bite.gif',title:'Blight wolf',note:'Crouch, spring, jaws snap shut.'},
+  {file:'v0.105-skeleton-death.gif',title:'Crypt skeleton',note:'Caves into a pile of bones; the skull drops on top last.'},
+  {file:'v0.134-beetle-attack-death.gif',title:'Mire beetle',note:'Rears up, pincers shut, dies flailing on its back.'},
+  {file:'v0.137-cultist-death-burn-up.gif',title:'Cultist',note:'Embers climb the robe until he falls in as ash.'},
+  {file:'v0.127-pale-rat-red-mouth.gif',title:'The Pale Rat',note:'A rare rat: head back, big teeth, bite.'}]},
+ {id:'bosses',name:'The bosses',sub:'Named fights with moves you learn to read.',clips:[
+  {file:'v0.110-greyfang-howl-run.gif',title:'Greyfang',note:'The pack leader howls on the run as he comes for you.'},
+  {file:'v0.114-king-swing.gif',title:'The Skeleton King',note:'A long overhead wind-up, then the blade bites the floor.'},
+  {file:'v0.155-gnawbone-screech.gif',title:'Old Gnawbone',note:'He rears up and screeches, and rats claw out of the walls.'},
+  {file:'v0.182-bellringer-toll-slower.gif',title:'The Bellringer',note:'He drives the clapper down and one shockwave rolls across the room. Time your dodge.'}]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fig=(c,cls)=>'<figure class="'+cls+'"><div class="stage"><img src="'+esc(c.file)+'" alt="'+esc(c.title)+'" loading="lazy" decoding="async"></div><figcaption><p class="t">'+esc(c.title)+'</p><p class="c">'+esc(c.note)+'</p></figcaption></figure>';
+const hero=document.getElementById('hero');
+hero.outerHTML=fig(HERO,'hero').replace('loading="lazy" ','');
+document.getElementById('jump').innerHTML=PICKS.map(s=>'<a href="#'+s.id+'">'+esc(s.name)+'</a>').join('');
+document.getElementById('main').innerHTML=PICKS.map(s=>'<section id="'+s.id+'"><h2>'+esc(s.name)+'</h2><p class="sub">'+esc(s.sub)+'</p><div class="grid">'+s.clips.map(c=>fig(c,'clip')).join('')+'</div></section>').join('');
+// Whole-number zoom only (owner: blurry or squashed clips look scuffed): each clip shows at 1x, 2x, 3x... of its real size,
+// the biggest that fits its box; a clip wider than its box shrinks to fit.
+// Height is capped too (hero 85% of the screen, other clips 520px) so one clip never fills the whole page.
+const fit=img=>{const box=img.parentElement.clientWidth,w=img.naturalWidth,h=img.naturalHeight;if(!w||!box)return;
+  const maxH=img.closest('.hero')?innerHeight*.85:520;
+  const k=Math.min(Math.floor(box/w),Math.floor(maxH/h),3);img.style.width=k>=1?(w*k)+'px':'100%'};
+const imgs=[...document.querySelectorAll('.stage img')];
+imgs.forEach(i=>{if(i.complete)fit(i);else i.addEventListener('load',()=>fit(i))});
+const ro=new ResizeObserver(()=>imgs.forEach(fit));ro.observe(document.body);
+}
+</script>
+</body></html>
