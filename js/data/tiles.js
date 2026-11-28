@@ -157,6 +157,7 @@ gem_table    2 1 1      ground 0     -    2
 stable       5 3 1      ground 1     S    2
 hay_bale     1 1 1      ground 0     -    0
 trough       2 1 1      ground 0     -    0
+fisher_kit   1 1 0      ground 0     -    0
 barrels      1 1 1      ground 0     -    0
 bench        2 1 1      ground 0     -    0
 hitching_post 3 1 1     ground 0     -    0

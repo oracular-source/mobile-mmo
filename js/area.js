@@ -1507,6 +1507,19 @@ function drawPillar(R,x,y){R(x,y,8,14,AP.out);R(x+1,y+2,6,11,AP.brick);R(x+1,y+2
 // cold blue orb. All 3/4 view: walls face south, roofs seen from above, a shadow at the foot.
 function townRoof(R,x0,x1,y0,y1,c,hi,dk){R(x0-1,y0-1,x1-x0+2,y1-y0+3,AP.out);for(let row=0,y=y0;y<y1;row++,y+=3){for(let x=x0+(row%2?2:0),i=0;x<x1;i++){const w=4+Math.floor(ah(i,row+y0,91)*3);R(x,y,Math.min(w-1,x1-x),3,i%3?c:dk);R(x,y,Math.min(w-1,x1-x),1,hi);x+=w}}R(x0-2,y0-2,x1-x0+4,3,AP.out);R(x0-1,y0-1,x1-x0+2,1,hi);R(x0,y1,x1-x0,2,'rgba(0,0,0,0.45)')}
 function drawTownProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,B=Y+H;
+  if(k==='fisher_kit'){
+    // Old Wick's kit (v0.193, owner): a wooden bucket with a fish poking out (refs: pixel bucket, video game fishing
+    // bucket: staves, two iron hoops, a wire handle; a forked tail and a bit of the fish's body over the rim) and a closed
+    // tackle box (a small green metal box, lid line, a brass latch, a fold-down handle on top). Drawn at the tile's right.
+    shadow(X+2,B-3,14,3);
+    const tx=X+3,ty=B-7;R(tx-1,ty-2,7,8,AP.out);R(tx,ty-1,5,6,'#3a5a3a');R(tx,ty-1,5,1,'#5a7a4a');R(tx,ty+1,5,1,'#24361f'); // tackle box, lid line
+    R(tx+2,ty+1,1,2,'#c9a227');R(tx+1,ty-3,3,1,AP.out); // latch, handle folded on top
+    const bx=X+10,by=B-9;R(bx-1,by-1,8,9,AP.out);R(bx,by,6,7,AP.wood);R(bx,by,1,7,AP.woodHi);R(bx+4,by,2,7,AP.woodDk); // bucket, by his knee
+    R(bx,by+1,6,1,AP.iron);R(bx,by+5,6,1,AP.iron);R(bx,by,6,1,'#2a2018'); // hoops, dark water at the rim
+    // the fish: head down in the water, body leaning out over the rim, a big forked tail up in the air
+    R(bx+1,by-3,3,4,AP.out);R(bx+2,by-3,1,3,'#9ab0b8');R(bx+3,by-2,1,1,'#c8dce4');
+    R(bx,by-6,2,3,AP.out);R(bx+3,by-6,2,3,AP.out);R(bx+1,by-5,1,2,'#b8ccd4');R(bx+3,by-5,1,2,'#b8ccd4');R(bx+2,by-4,1,1,AP.out);
+    return true}
   if(k==='townhouse'){
     shadow(X-1,B-2,W+4,4);const wt=B-26;
     R(X,wt,W,26,AP.out);R(X+1,wt+1,W-2,24,'#c9bfa4');R(X+1,wt+1,W-2,2,'#ddd3b8');R(X+1,B-6,W-2,5,AP.stoneDk);R(X+1,B-6,W-2,1,AP.stone); // plaster over a stone footing
