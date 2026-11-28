@@ -1,5 +1,51 @@
 [
  {
+  "tag": "Draft: gear looks 3",
+  "version": "v0.204 slot looks draft 3, questions",
+  "date": "2026-11-28",
+  "title": "Slot looks draft 3: questions",
+  "note": "Only the four pieces that needed another pass. Everything else from draft 2 is OK'd (orb, skull, sprig, totem, quiver, the three shields, the sun buckler, the Enchanter's pendulum). No necklaces.",
+  "ask": [
+   "Lute: calmer now (small wood and trim changes, a reddish Malrec lute instead of black). Reads better?",
+   "Rogue: the off hand is just a second dagger, same look as the main ones, held point down. Right?",
+   "Monk: a prayer chain with a small holy symbol swinging in his left hand and a rolled scroll in his right. Does it read?",
+   "Magician: the big book stays (shown without his cast, which changes in the build: he lifts the staff, the book stays down). OK?",
+   "If these read: build everything (off hands, legs, feet, gloves as a small extra)?"
+  ]
+ },
+ {
+  "file": "v0.204-draft3-offhand-bard.gif",
+  "title": "Bard: Lute (calmer)",
+  "version": "v0.204 slot looks draft 3",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 3",
+  "note": "Same lute, small changes: lighter or warmer wood, then brass, then gold trim; the pink is reddish wood with an ember trim. Order: none, Zone 1 white/green, Zone 1 blue and up, pink, then Zone 2 and Zone 3+."
+ },
+ {
+  "file": "v0.204-draft3-offhand-rogue.gif",
+  "title": "Rogue: second dagger",
+  "version": "v0.204 slot looks draft 3",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 3",
+  "note": "Just another dagger in the left hand, point down, drawn exactly like the main dagger of the same look. Order: none, Zone 1 white/green, Zone 1 blue and up, pink, then Zone 2 and Zone 3+."
+ },
+ {
+  "file": "v0.204-draft3-offhand-monk.gif",
+  "title": "Monk: prayer chain and scroll",
+  "version": "v0.204 slot looks draft 3",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 3",
+  "note": "Left hand: a short chain with a holy symbol that swings as he walks. Right hand: a rolled scroll with wooden ends (brass and a red cord when blue). Order: none, Zone 1 white/green, Zone 1 blue and up, pink, then Zone 2 and Zone 3+."
+ },
+ {
+  "file": "v0.204-draft3-offhand-magician.gif",
+  "title": "Magician: big spellbook",
+  "version": "v0.204 slot looks draft 3",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 3",
+  "note": "Kept big (owner: it's fun). Shown standing and walking; in the build his cast lifts the staff and the book stays down. Order: none, Zone 1 white/green, Zone 1 blue and up, pink, then Zone 2 and Zone 3+."
+ },
+ {
   "file": "v0.202-prior-flood-drains-quiet.gif",
   "title": "The Prior's flood drains (quieter whirlpool)",
   "version": "v0.202",

@@ -40,12 +40,15 @@ OFF['cleric']=('Buckler with a sun','front',[
  ([".rrr.","rsusr","ruuur","rsHsr",".rrr."],dict(r='#7c828e',s='#b8bec6',u='#c9a24a')),
  (["..rrr..",".rwuwr.","rwwuwwr","ruuguur","rwwuwwr",".rwHwr.","..rrr.."],dict(r='#e8c060',w='#f0ead8',u='#ffd860',g='#fff6c8')),
  (["..rrr..",".rwuwr.","rwwuwwr","ruuguur","rwwuwwr",".rwHwr.","..rrr.."],dict(r=MAL['rim'],w=MAL['soot'],u=MAL['ember'],g=MAL['ember2']))])
-OFF['rogue']=('Parrying blade','held',[
- (["H","l","l"],dict(l='#8a8580')),
- ([".H.","ggg",".l.",".l.",".l."],dict(g='#6a6e76',l='#a8adb5')),
- ([".H.","ggg",".l.",".l.",".l.",".l."],dict(g='#c9a24a',l='#d8dce2')),
- ([".p.",".H.","ggg",".ll",".ll",".l.",".l."],dict(p='#9aff7d',g='#e8c060',l='#eef0f4')),
- ([".p.",".H.","ggg",".ll",".ll",".l.",".l."],dict(p=MAL['ember2'],g=MAL['rim'],l=MAL['ember']))])
+import re as _re
+_W=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','js','data','weapons.js')).read()
+_WL=json.loads(_re.search(r'const WEAPON_LOOKS=(\{.*?\});',_W).group(1));_WP=json.loads(_re.search(r'const WEAPON_PAL=(\{.*?\});',_W).group(1))
+def dagger(look,maker=None):
+    g,grip=_WL['dagger'][str(look)];g=g[::-1];grip=len(g)-1-grip   # point down
+    pal=dict(_WP['base']);pal.update(_WP['look'][str(look)]);pal['g']='#9aff7d'
+    g=[r if i!=grip else r[:len(r)//2]+'H'+r[len(r)//2+1:] for i,r in enumerate(g)]
+    return (g,{k:v for k,v in pal.items() if k!='k'})
+OFF['rogue']=('Second dagger','held',[dagger(1),dagger(2),dagger(3),dagger(4),None])
 OFF['ranger']=('Quiver','back',[
  (["f...",".tt.","..tt","...t","...H"],dict(f='#c8c0a8',t='#6e4a2a')),
  (["ff..","ftt.",".ttt","..tt","...H"],dict(f='#d8d0bc',t='#6e4a2a')),
@@ -102,12 +105,15 @@ OFF['magician']=('Spellbook','held',[
  (["Hycp","ccsp","cccp","ycyp"],dict(c='#c0602a',p='#f0ead8',s='#c9a24a',y='#c9a24a')),
  (["Hyccp","ccgcp","cgggp","ccgcp","yccyp"],dict(c='#c0602a',p='#f0ead8',g='#ffb04a',y='#e8c060')),
  (["Hyccp","ccgcp","cgggp","ccgcp","yccyp"],dict(c=MAL['soot'],p=MAL['rim'],g=MAL['ember'],y=MAL['ember2']))])
-OFF['monk']=('Sutra scroll','held',[
- (["cc","pp","pp","cc","..","H."],dict(c='#6e4a2a',p='#d8cfba')),
- (["cc","pp","pp","cc","r.","H."],dict(c='#6e4a2a',p='#e4dccb',r='#c03030')),
- (["yy","pp","pr","yy","r.","H."],dict(y='#c9a24a',p='#f0ead8',r='#c03030')),
- (["yy","pp","pr","pp","yy","r.","H."],dict(y='#e8c060',p='#f6f0e0',r='#d03030')),
+CH=lambda b,x,extra=None:[[".H.",".b.",".b.",".x.","xxx",".x."],[".H.",".b.","b..","x..","xx.","x.."],[".H.",".b.",".b.",".x.","xxx",".x."],[".H.",".b.","..b","..x",".xx","..x"]]
+OFF['monk']=('Prayer chain and scroll','held',[
+ (CH(0,0),dict(b='#7a5230',x='#a07850')),
+ (CH(0,0),dict(b='#8a5a30',x='#c9a24a')),
+ (CH(0,0),dict(b='#c9a24a',x='#e8c060')),
+ (CH(0,0),dict(b='#e8c060',x='#fff0b0')),
  None])
+OFFR={'monk':[(["cpHpc","cpppc"],dict(c='#6e4a2a',p='#d8cfba')),(["cpHpc","crrrc"],dict(c='#6e4a2a',p='#e4dccb',r='#c03030')),
+ (["ypHpy","yrrry"],dict(y='#c9a24a',p='#f0ead8',r='#c03030')),(["ypHpy","yrrry"],dict(y='#e8c060',p='#f6f0e0',r='#d03030')),None]}
 LABELS=['Zone 1: white / green','Zone 1: blue and up','pink (Malrec): Zone 1 shape','later: Zone 2','later: Zone 3+']
 ORDER5=[0,1,4,2,3]   # draw order of looks for the labels above (4 = the pink, made from look 2)
 
@@ -132,8 +138,10 @@ MALR=[MAL['soot2'],MAL['soot'],MAL['rim'],MAL['ember'],MAL['ember2']]
 def pinkpal(pal):  # a pink wears its boss's colours on its tier's shape: darkest colours soot, brightest ember
     cs=sorted(pal,key=lambda k:sum(rgb(pal[k])[:3]));n=len(cs)
     return {k:MALR[min(4,round(i*4/max(1,n-1)))] for i,k in enumerate(cs)}
-def put_off(frame,cls,look,fi=0,table=None):
+FIX={}   # class -> hand spot taken from the standing frame (the Magician's book stays put while his staff arm casts)
+def put_off(frame,cls,look,fi=0,table=None,right=False):
     name,mode,looks=(table or OFF)[cls]
+    if right:looks=OFFR[cls]
     if looks[look] is None:grid,pal=looks[1][0],pinkpal(looks[1][1])
     else:grid,pal=looks[look]
     if isinstance(grid[0],list):grid=grid[fi%len(grid)]
@@ -142,7 +150,7 @@ def put_off(frame,cls,look,fi=0,table=None):
     hy=[r.find('H') for r in grid];gy=[i for i,v in enumerate(hy) if v>=0][0];gx=hy[gy]
     if mode=='back':ex,ey=eyes(frame);ax,ay=ex-2+P,ey+4+P;ox,oy=ax-gx,ay-gy     # over the left shoulder, behind
     else:
-        h=find_hand(frame) or (2,10);ox,oy=h[0]+P-gx,h[1]+P-gy
+        h=FIX.get(cls) or find_hand(frame,not right) or (2,10);ox,oy=h[0]+P-gx,h[1]+P-gy
         if mode=='front':oy-=1
     layer=Image.new('RGBA',c.size,(0,0,0,0))
     for y,r in enumerate(grid):
@@ -226,12 +234,15 @@ for k in OFF:OFF[k][2][4]=None
 ALL=dict(OFF);ALL.update(OFFX)
 for key,(nm,mode,looks) in ALL.items():
     cls=key.split('-')[0];F=fr(cls);shots=[];fi=0
+    if cls=='magician':FIX['magician']=find_hand(F['s']);F={k:v for k,v in F.items() if not k.startswith('p')}   # cast pose comes in the build (he lifts the staff, not the book)
     for i,lab in enumerate(['no off-hand']+LABELS):
         for im,d in cycle(F):
-            fi+=1;shots.append((scene(im if i==0 else put_off(im,key,ORDER5[i-1],fi//2,ALL),NAMES[cls]+': '+nm,lab),d))
+            fi+=1
+            if i and key in OFFR:im=put_off(im,key,ORDER5[i-1],fi//2,ALL,right=True)
+            shots.append((scene(im if i==0 else put_off(im,key,ORDER5[i-1],fi//2,ALL),NAMES[cls]+': '+nm,lab),d))
     save('offhand-%s.gif'%key,shots);made.append(('offhand',key))
 # Bard: the lute keeps its drawn shape; each look recolours it (found as the pixels that differ from the no-lute body).
-LUTE=[('#c8a070','#a07850','#7a5230'),('#8a5230','#6a3a20','#4a2614'),('#9a5a30','#c9a24a','#5a3018'),('#a05a2a','#e8c060','#ff7dc8'),(MAL['soot'],MAL['ember'],MAL['soot2'])]
+LUTE=[('#b88a5a','#d0a878','#7a5230'),('#b07e4e','#d8b484','#6e4a2a'),('#a8744a','#c9a24a','#6a4428'),('#a06c42','#e8c060','#64402a'),('#8a4a34','#d8783a','#5a2e22')]
 def lute_look(im,base,i):
     o=im.copy();W,H=o.size
     cols=sorted({o.getpixel((x,y)) for y in range(H) for x in range(W) if o.getpixel((x,y))[3] and o.getpixel((x,y))!=K and (x>=base.width or y>=base.height or o.getpixel((x,y))!=base.getpixel((x,y)))},key=lambda c:sum(c[:3]))
