@@ -98,7 +98,8 @@ function weaponShown(){const w=inv.equip.weapon,it=w&&ITEMS[w];return !!(it&&WEA
 function mkRags(id,wid,lk){
   // v0.68: the hand-drawn 15x18 look when there is one (all 14 classes); the 20x24 shrink below stays as a fallback.
   // Nov 27 (character lane): the approved draft 2 body with attack poses, built by tools/player_frames.py.
-  const pf0=PLAYER15[id];if(pf0){const D=r=>dress(r,id,lk),pf=lk?Object.assign({},pf0,{s:D(pf0.s),a:D(pf0.a),b:D(pf0.b),p:Object.fromEntries(Object.entries(pf0.p).map(([k,v])=>[k,v.map(D)]))}):pf0;const pal=Object.assign({},RAG15_COMMON,pf.c,dressPal(id,lk)),im=mk(pf.s,pal);im.ax=pf.s[0].length>>1;im.steps=[mk(pf.a,pal),mk(pf.b,pal)];
+  // Owner (Nov 28): with no weapon, the empty-hand frames (e: arm hanging at the side, fists on strikes) replace the cut ones.
+  const pfA=PLAYER15[id],eh=pfA&&!wid&&pfA.e,pf0=eh?Object.assign({},pfA,eh,{p:Object.assign({},pfA.p,eh.p),pg:Object.assign({},pfA.pg,eh.pg)}):pfA;if(pf0){const D=r=>dress(r,id,lk),pf=lk?Object.assign({},pf0,{s:D(pf0.s),a:D(pf0.a),b:D(pf0.b),p:Object.fromEntries(Object.entries(pf0.p).map(([k,v])=>[k,v.map(D)]))}):pf0;const pal=Object.assign({},RAG15_COMMON,pf.c,dressPal(id,lk)),im=mk(pf.s,pal);im.ax=pf.s[0].length>>1;im.steps=[mk(pf.a,pal),mk(pf.b,pal)];
     im.fo=feetX(pf.s)-(pf.s[0].length>>1); // feet column relative to the middle, for the shadow
     // Owner (Nov 27): legs froze mid-run whenever an attack or cast went off, because a pose frame carries standing (or
     // lunging) legs. Each pose frame also gets three leg versions taken from the walk cycle (standing, left foot, right

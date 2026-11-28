@@ -99,6 +99,64 @@ def cut(id,rows):
         if abs(ang-a)<9:ang=a%360
     return [''.join(r) for r in g],[gx,gy,round(ang)]
 
+# ---------- Empty hand (character lane, owner Nov 28) ----------
+# With no weapon, the cut frames left the weapon arm sticking straight out with a one-pixel hand: a stub (Ranger and
+# Paladin worst). The Monk's hands read naturally (arm hanging at the side; a 2x2 fist on the punch), so empty-hand
+# frames copy him: standing and walking, the arm hangs beside the body and mirrors the class's own off arm; strike
+# frames end in a 2x2 fist; the knights' leftover guard pixels go. Casters' cast poses keep their open reaching hand.
+# Stored as PLAYER15[id].e, used by js/render.js only when no weapon is drawn.
+def hang(id,rows):
+    """Standing body with the weapon arm hanging at the side instead of held out."""
+    g=[list(r) for r in rows]
+    def put(x,y,c):
+        if 0<=y<len(g) and 0<=x<len(g[0]):g[y][x]=c
+    if id in KNIGHTS:          # bare arm down column 9: shoulder, arm, bracer, then the hand beside the belt
+        put(10,7,'.');put(11,7,'.');put(9,9,'S');return [''.join(r) for r in g],[9,9]
+    if id=='ranger':           # the arm held out at row 6 drops to a sleeve down column 10, hand at the belt (like his left)
+        for x in (10,11,12):put(x,6,'.')
+        put(10,7,'N');put(10,8,'N');put(10,9,'S');return [''.join(r) for r in g],[10,9]
+    if id=='rogue':
+        put(10,7,'.');put(11,7,'.');put(10,8,'N');put(10,9,'S');return [''.join(r) for r in g],[10,9]
+    # Robe casters: the hand row is the one with the hand at columns 10-11; the sleeve drops down column 10 (shade
+    # colour, mirroring the lit sleeve on the left) and the hand hangs below it, level with the left hand.
+    hr=next(y for y,r in enumerate(rows) if r[10:12]=='sS')
+    put(11,hr,'.');put(10,hr-1,'d');put(10,hr,'d');put(10,hr+1,'S');return [''.join(r) for r in g],[10,hr+1]
+
+def unguard(id,rows):
+    """Knights: the sword cut left a few guard pixels right of the belt (column 10+, row 9 down)."""
+    if id not in KNIGHTS:return rows
+    return [r if y<9 else r[:10]+r[10:].replace('y','.') for y,r in enumerate(rows)]
+
+def fist(id,rows):
+    """Strike frame: the arm ends in a 2x2 fist, like the Monk's punch."""
+    g=[list(r) for r in unguard(id,rows)];W=len(g[0])
+    if id=='ranger':           # the bow-draw arm is very long; a punch is shorter: arm two pixels, then the fist
+        r=next(y for y,row in enumerate(rows) if 'yyy' in row[9:])
+        for x in range(11,W):g[r][x]='.'
+        xe=12
+    else:
+        r=max(range(len(g)),key=lambda y:max([x for x,c in enumerate(g[y]) if c in 'sS']+[-1]))
+        xe=max(x for x,c in enumerate(g[r]) if c in 'sS')
+    for x in (xe-1,xe):g[r][x]='S' if g[r][x]=='.' else g[r][x];g[r+1][x]='S'
+    return [''.join(r) for r in g]
+
+def empty_set(id,d,poses,idle):
+    """Empty-hand frames for one class (None when nothing changes: the Monk's fists, the Bard's lute)."""
+    if id in ('monk','bard'):return None
+    o1=lambda m:m and [m[0]+1,m[1]+1]
+    h,hp=hang(id,idle);mid=len(grid(h)[0])//2
+    e={'s':grid(h),'a':grid(step(h,0)),'b':grid(step(h,1)),'p':{},'g':{'s':o1(hp)},'pg':{}}
+    for name,fr in poses.items():
+        if name=='cast':continue   # open hand reaching out to cast: reads fine without a staff
+        ps,pg=[],[]
+        for i,(r,_) in enumerate(fr):
+            c,m=cut(id,r)
+            if c==idle:ps.append(grid(h));pg.append(o1(hp))                      # wind-up that is just the standing body
+            elif i==len(fr)-1:ps.append(grid(fist(id,c)));pg.append(o1(m))  # strike: a fist
+            else:ps.append(grid(unguard(id,c)));pg.append(o1(m))
+        e['p'][name]=ps;e['pg'][name]=pg
+    return e
+
 def build():
     out={}
     for id in PD.P.ORDER:
@@ -110,7 +168,10 @@ def build():
         for name,fr in poses.items():
             cs=[cut(id,r) for r,_ in fr]
             o['p'][name]=[grid(r) for r,_ in cs];o['x'][name]=[mid+sh for _,sh in fr];o['pg'][name]=[o1(m) for _,m in cs]
-        used=set(''.join(s+o['a']+o['b']+[l for fr in o['p'].values() for g in fr for l in g]))
+        e=empty_set(id,d,poses,idle)
+        if e:o['e']=e
+        allp=[g for fr in o['p'].values() for g in fr]+([g for fr in e['p'].values() for g in fr]+[e['s'],e['a'],e['b']] if e else [])
+        used=set(''.join(s+o['a']+o['b']+[l for g in allp for l in g]))
         o['c']={k:v for k,v in pal.items() if k in used}
         out[id]=o
     return out
