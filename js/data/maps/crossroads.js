@@ -46,7 +46,7 @@ MAPS.crossroads = {
     'TTTT,:,,,TTTT,,,,,TT,,,,,==,,TT,,,,,TTT,TTTTTTTT',
     'TTT,,,,,,TT,TTT,,TT,T,,,,==,,,TTT,TTTTTTTTTTTT,T',
     'T,TTT,,TTTTTTTTTTTTT,,,,,==,,,,,TTT,TT,TTTTTTT,T',
-    'TTTTTTTTTTTTTTTTLLLLLLL,,==,,LLLLLLTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTWWWWWWW,,==,,WWWWWWTTTTTTTTTTTTT',
     'TTTT,TTTTTTTTTTTTTTTT,,,,==,,TTTTT,TTTTTTTTTTTT,',
     'TTTTTTTTTTTTTTTTTTTT,,,,,==,,,TTT,TTTTTT,TTTT,T,',
   ],
@@ -57,7 +57,7 @@ obj sinkhole 39 22
 obj lantern 37 24   # v0.64: moved to the path side (it boxed you in north of the sinkhole)
 obj lantern 2 28   # v0.123 (love pass X1): a lantern on a post marks the road west to the graveyard (was a lone torch)
 # ways in and out
-exit south 25 40 to=town1 lit   # v0.64: at the closed gate (Town 1 isn't built yet)
+exit south 25 40 to=town1 lit   # v0.168: through the open gate into Town 1
 exit west 0 30 to=graveyard
 exit north 26 0 to=wolfwood
 exit sinkhole 38 23 to=rat_tunnel at=mouth
@@ -94,7 +94,7 @@ spawn beetle 3 43 17
 spawn beetle 2 6 10
 spawn beetle 3 36 6
 # small stories and wear (heart pass, v0.59)
-obj town_gate 23 41   # v0.64: a gatehouse in a palisade wall, doors shut
+obj town_gate 23 41   # v0.168: a stone gatehouse in a stone wall (matches Town 1's wall), gate open
 obj wagon 11 32
 obj fallen_log 19 27
 obj fishing_rod 26 10

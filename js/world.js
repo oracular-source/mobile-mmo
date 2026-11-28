@@ -262,7 +262,6 @@ function checkPortals(){
     if(ex!==player.atExit){player.atExit=ex;if(ex&&ex!==player.exitGuard){
       // Built areas link straight through. You can leave with mobs on you (owner, Nov 19): reaching the edge is fair, and they reset behind you.
       if(ZONE_OF[ex.to]){if(inCombat())log('You slip away. What was chasing you loses your trail.','#9aa');enterZone(ZONE_OF[ex.to],A.id,ex.at)}
-      else if(ex.to==='town1')log('The gates of Town 1 are shut for now. It is not built yet.','#9aa');
       else if(ex.to==='chapel')log('The road north leads on to an old chapel. It is not built yet.','#9aa');
       else if(ex.to==='dungeon1_old')log('The chapel door is barred from within. Chanting carries through the wood. (Brother Malrec\'s halls come in the next release.)','#f0c890');
       else log('This way is not built yet.','#9aa');}}

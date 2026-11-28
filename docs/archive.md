@@ -3,6 +3,7 @@
 Moved out of `docs/board.md` on Nov 24 to keep the board short (every chat reads it). Nothing here is lost: this is history, not open work.
 
 ## Finished backlog cards
+| **Crossroads gate to match Town 1's stone wall** (owner, Nov 27, v0.153): Town 1's wall is stone now, but from the crossroads its gate is still the v0.64 timber gatehouse in a log palisade. Redraw it as a stone gatehouse in a stone wall so both sides match (with the Town 1 build, when the gate opens) | M | S | done v0.168 |
 
 | Idea | Value | Effort | Phase |
 | --- | --- | --- | --- |

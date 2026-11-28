@@ -731,12 +731,12 @@ function blink(range,back){
   player.x+=fx/d*n;player.y+=fy/d*n;player.tx=null;
   log(back?'You hop back.':'You blink.','#c8e8ff');
 }
-// Gate: home to the crossroads by Town 1's road (the start of the game until Town 1 exists). Every fight ends (mobs forget you). In Dungeon 1 this leaves the run.
+// Gate: home to Town 1's hearth (v0.168; the crossroads before the town opened). Every fight ends (mobs forget you). In Dungeon 1 this leaves the run.
 function gateHome(){
-  log('You gate home to the crossroads.','#c8a0ff');
+  log('You gate home to Town 1.','#c8a0ff');
   mobs.forEach(o=>{if(!o.dead&&o.state==='chase'){o.threat.p=0;o.state='return'}});
-  if(zoneId!=='cross')enterZone('cross');
-  player.x=AREAS.crossroads.start.x;player.y=AREAS.crossroads.start.y;player.target=null;
+  if(zoneId!=='town')enterZone('town');
+  player.x=AREAS.town1.start.x;player.y=AREAS.town1.start.y;player.target=null;
   if(pet){pet.x=player.x-10;pet.y=player.y+4;pet.target=null}
   if(pet2){pet2.x=player.x+10;pet2.y=player.y+4;pet2.target=null}
   burst(player.x,player.y-6,'#c8a0ff',16,true);

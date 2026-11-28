@@ -29,7 +29,7 @@ function renderPick(){
 }
 function openIntro(){pickCls=CLS;$('introx').style.display=started?'':'none';renderPick();$('intro').classList.add('show');running=false}
 function startGame(){$('intro').classList.remove('show');running=true;if(started)return; // Change class → same class just resumes where you were
-  started=true;log('Welcome to Ashfen Hollow, '+C.name+'.','#7dffa6');if(player.lvl>1)log('Progress restored: level '+player.lvl+'.','#9aa');enterZone(ZONE_OF[(location.search.match(/[?&]area=(\w+)/)||[])[1]]||'cross')} // a waiting skill choice shows as a pulsing Menu (pauseWatch), never a window
+  started=true;log('Welcome to Ashfen Hollow, '+C.name+'.','#7dffa6');if(player.lvl>1)log('Progress restored: level '+player.lvl+'.','#9aa');enterZone(ZONE_OF[(location.search.match(/[?&]area=(\w+)/)||[])[1]]||'town')} // v0.168: every session starts in Town 1 by the hearth // a waiting skill choice shows as a pulsing Menu (pauseWatch), never a window
 (function(){
   $('pcls').textContent=C.name+' ▸';$('ctitle').textContent=C.name+' · Lv '+player.lvl;
   renderPick();
@@ -37,7 +37,7 @@ function startGame(){$('intro').classList.remove('show');running=true;if(started
   $('introx').addEventListener('click',()=>{$('intro').classList.remove('show');running=true});
   if(!C.mana)document.querySelector('.bar.mp').style.display='none';
 })();
-// The game starts at the crossroads (v0.28); ?area=graveyard, crypt, rat_tunnel or crossroads starts in that area.
+// The game starts in Town 1 by the hearth (v0.168; the crossroads before that); ?area=<map> starts in that area.
 $('start').addEventListener('click',()=>{
   if(pickCls!==CLS){store.set('ashfen-class',pickCls);try{sessionStorage.setItem('ashfen-go','1')}catch(e){}location.reload();return}
   startGame()});

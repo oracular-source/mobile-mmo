@@ -8,7 +8,7 @@ OBJECTS.trim().split('\n').slice(1).forEach(l=>{const p=l.trim().split(/\s+/);AR
 const AREA_MOBS={corpse:'dead',rat:'rat',beetle:'beetle',crypt_rat:'crat',skeleton:'cskel',skeleton_king:'boss1',tunnel_rat:'trat',big_rat:'brat',old_gnawbone:'gnaw',ironshell:'ironshell',pale_rat:'palerat',weeping_bride:'bride',blight_wolf:'wolf',thornback_boar:'boar',greyfang:'greyfang',old_scar:'oldscar',cult_zealot:'zealot',cult_ashcaller:'ashcaller',cult_chanter:'chanter',ash_wisp:'wisp',ashen_acolyte:'acolyte',cult_mender:'mender',cult_deacon:'deacon',drowned_prior:'prior',bellringer:'bellringer',malrec:'malrec',great_wisp:'gwisp',cult_summoner:'summoner'};
 const AREAS={}; // built once, the first time you enter
 // Zone ids that are built from map files (the old 'gy' id is kept so explored maps carry over).
-const AREA_OF={gy:'graveyard',crypt:'crypt',cross:'crossroads',tunnel:'rat_tunnel',wolf:'wolfwood',chapel:'chapel',d1:'dungeon1',d2:'dungeon1_f2',town:'town1'},ZONE_OF={graveyard:'gy',crypt:'crypt',crossroads:'cross',rat_tunnel:'tunnel',wolfwood:'wolf',chapel:'chapel',dungeon1:'d1',dungeon1_f2:'d2'};
+const AREA_OF={gy:'graveyard',crypt:'crypt',cross:'crossroads',tunnel:'rat_tunnel',wolf:'wolfwood',chapel:'chapel',d1:'dungeon1',d2:'dungeon1_f2',town:'town1'},ZONE_OF={graveyard:'gy',crypt:'crypt',crossroads:'cross',rat_tunnel:'tunnel',wolfwood:'wolf',chapel:'chapel',dungeon1:'d1',dungeon1_f2:'d2',town1:'town'}; // town1 joined in v0.168: the crossroads gate opens
 // Each map's light: how bright the dark is (amb) and the colour of the night over it. Indoors, spill (how strong) and reach
 // (times a light's radius) give every light a long faint tail that fills its room (v0.95, bakeLight); outdoors has none. Shared by render.js and the minimap.
 const AREA_TINT={moonlit:{amb:0.44,col:'3,12,14',text:'#9fd8c0'},crypt:{amb:0.22,col:'2,4,14',text:'#9fb4ee',spill:0.35,reach:2.6},dusk:{amb:0.5,col:'14,8,4',text:'#ffd8a0'},earth:{amb:0.34,col:'6,8,8',text:'#c8b89a',spill:0.35,reach:2.6},wood:{amb:0.42,col:'6,12,8',text:'#c8dca0'},
@@ -138,7 +138,7 @@ function* buildAreaGen(id){
     // Wall torch (v0.96): hangs on the face of a north wall; its light starts on the floor just in front (never inside the wall).
     if(o.kind==='sconce'){A.lights.push({x:cx,y:(o.y+1)*T+3,r:50,w:32});A.flames.push({x:cx,y:o.y*T+3,big:0})}
     if(o.kind==='torch'){A.lights.push({x:cx,y:o.y*T-6,r:58,w:34});A.flames.push({x:cx,y:o.y*T-4,big:0})}
-    if(o.kind==='town_gate'){const m=o.x*T+o.w*T/2;[m-22,m+23].forEach(x=>{A.lights.push({x:x,y:o.y*T+16-26,r:48,w:30});A.flames.push({x:x-6,y:o.y*T+16-22,big:0,lamp:1})})}
+    if(o.kind==='town_gate'){const m=o.x*T+o.w*T/2;[m-22,m+23].forEach(x=>{A.lights.push({x:x,y:o.y*T+16-26,r:48,w:30});A.flames.push({x:x-6,y:o.y*T+16-22,big:0,lamp:1})});A.lights.push({x:m,y:o.y*T+10,r:34,w:22})} // v0.168: plus the town's glow through the open arch
     if(o.kind==='ground_lantern'){A.lights.push({x:o.x*T+8,y:o.y*T+9,r:30,w:24});A.flames.push({x:o.x*T+7,y:o.y*T+10,big:0,tiny:1})} // the gravedigger's lantern, left burning (v0.111)
     if(o.kind==='lantern'){A.lights.push({x:cx,y:o.y*T-4,r:44,w:26});A.flames.push({x:cx,y:o.y*T-1,big:0,lamp:1})}
     // Wolfwood heart pass (v0.81): low gold dusk light through gaps in the canopy (more near the crossroads, fewer deeper in),
@@ -2264,31 +2264,48 @@ function drawObj(g,R,o){
     R(X+30,Y-5,1,15,'rgba(220,220,210,0.45)');R(X+29,Y+10,3,1,'#c0302a'); // the line and a red float
     R(X+3,Y+8,7,7,AP.out);R(X+4,Y+9,5,5,AP.wood);R(X+4,Y+9,5,1,AP.woodHi);R(X+4,Y+11,5,1,AP.ironHi);R(X+5,Y+9,3,1,AP.water);return}
   if(k==='town_gate'){
-    // The way south to Town 1, redrawn in v0.64 (owner: "it's not reading gate at all"). References: timber motte gatehouses
-    // and palisade forts. What makes it read: two square timber towers with steep shingle roofs taller than everything
-    // round them, a covered walkway joining them over the road, and big plank doors, shut (Town 1 isn't built yet), with
-    // iron bands and a crest. A palisade wall (tile L) runs off into the woods either side. 96 x ~80 pixels.
+    // The way south to Town 1. v0.168 (owner: match Town 1's stone wall; the town is open now): a stone gatehouse in the
+    // same grey ashlar as the town wall. What makes it read (refs: pixel castle gate, video game town gate): two square
+    // towers with merlons taller than everything round them, a crenellated wall between them over a round arch with a
+    // keystone, the portcullis pulled up (its spikes just showing), the plank doors swung open against the passage sides,
+    // and warm town light on the flagstones through the arch. Stone wall (tile W) runs off into the woods either side.
     const B=Y+H,mid=X+W/2;shadow(X+2,B-3,W-4,5);
-    const tower=tx=>{ // a square timber tower, 22 wide, body 50 tall, roof 18
-      R(tx,B-52,22,52,AP.out);for(let x=1;x<21;x++)R(tx+x,B-51,1,47,x%4===0?AP.woodDk:x<4?AP.woodHi:AP.wood);
-      R(tx+1,B-36,20,3,AP.out);R(tx+1,B-35,20,1,AP.woodHi);R(tx+1,B-18,20,3,AP.out);R(tx+1,B-17,20,1,AP.woodHi); // cross beams
-      R(tx+1,B-5,20,5,AP.stoneDk);R(tx+1,B-5,20,1,AP.stone);[3,9,15].forEach(x=>R(tx+x,B-3,1,3,AP.stoneDk2)); // stone footing
-      R(tx+8,B-31,6,10,AP.out);R(tx+9,B-30,4,8,'#ffb860');R(tx+9,B-30,4,2,'#ffe0a0');R(tx+10,B-30,1,8,AP.out); // a lit window
-      R(tx+1,B-6,3,1,AP.moss);R(tx+17,B-7,3,2,AP.moss);
-      for(let y=0;y<18;y++){const hw=Math.round(13*y/17);R(tx+11-hw-1,B-70+y,hw*2+3,1,AP.out);if(y>0)R(tx+11-hw,B-70+y,hw*2+1,1,y%3===0?AP.slateDk:AP.roof);if(y>1)R(tx+11-hw,B-70+y,Math.max(1,hw-2),1,AP.roofHi)} // steep roof
-      R(tx+10,B-74,2,5,AP.out);R(tx+10,B-73,1,3,AP.ironHi); // finial
-      R(tx-2,B-53,26,2,AP.out);R(tx-1,B-53,24,1,AP.woodDk)}; // eaves
-    tower(X+2);tower(X+W-24);
-    // the covered walkway over the road between the towers
-    R(X+24,B-48,48,12,AP.out);R(X+24,B-47,48,9,AP.wood);for(let x=X+26;x<X+72;x+=5)R(x,B-47,1,9,AP.woodDk);R(X+24,B-47,48,1,AP.woodHi);
-    R(X+22,B-54,52,6,AP.out);R(X+23,B-53,50,4,AP.roof);R(X+23,B-53,50,1,AP.roofHi);for(let x=X+25;x<X+72;x+=4)R(x,B-52,1,3,AP.slateDk);
-    // the doors: two plank leaves under a round-topped frame, shut, iron bands and studs, a ring on each, a crest above
-    const dx=mid-17,dy=B-34;R(dx-3,dy-3,40,37,AP.out);R(dx-2,dy-2,38,3,AP.woodDk);
-    for(let y=0;y<34;y++){const arch=y<4?[9,5,3,1][y]:0;for(let x=arch;x<34-arch;x++)R(dx+x,dy+y,1,1,(x===16||x===17)?AP.out:(x%4===0?AP.plankDk:x%4===1?AP.plankHi:AP.plank))}
-    [7,17,27].forEach(y=>{R(dx,dy+y,34,2,AP.iron);R(dx,dy+y,34,1,AP.ironHi);for(let x=2;x<34;x+=6)R(dx+x,dy+y,1,1,AP.ironTip)});
-    R(dx+12,dy+20,3,3,AP.bell);R(dx+19,dy+20,3,3,AP.bell);R(dx+13,dy+21,1,1,AP.out);R(dx+20,dy+21,1,1,AP.out);
-    R(mid-6,B-47,12,11,AP.out);R(mid-5,B-46,10,9,'#3a4a6a');R(mid-1,B-45,2,7,'#c9a227');R(mid-4,B-43,8,2,'#c9a227'); // crest
-    // lanterns on iron brackets either side of the doors (their light is in buildArea)
+    const ashlar=(x0,y0,ww,hh,sd)=>{R(x0,y0,ww,hh,AP.cst);for(let yy=0;yy<hh;yy+=5){R(x0,y0+yy+4,ww,1,AP.cstMor);
+      const off=((yy/5)%2)?5:0;for(let xx=x0+off+Math.floor(ah(sd,yy,170)*2);xx<x0+ww;xx+=10)R(xx,y0+yy,1,4,AP.cstMor)}};
+    const merlons=(x0,ww,top,n)=>{const step=ww/n;for(let i=0;i<n;i++){const mx=Math.round(x0+i*step+1),mw=Math.round(step)-3;
+      R(mx-1,top-7,mw+2,8,AP.out);R(mx,top-6,mw,7,AP.cst);R(mx,top-6,mw,1,'#9a9aa4');R(mx,top-6,1,7,AP.cstHi);R(mx+mw-1,top-5,1,6,AP.cstDk)}};
+    const tower=(tx,sd)=>{const top=B-58; // a square stone tower, 24 wide, 58 tall to the walkway
+      R(tx,top,24,58,AP.out);ashlar(tx+1,top+1,22,56,sd);R(tx+1,top+1,2,56,AP.cstHi);R(tx+21,top+1,2,56,AP.cstDk);
+      R(tx-1,top-1,26,4,AP.out);R(tx,top,24,2,AP.cstHi);R(tx,top+2,24,1,AP.cstDk);merlons(tx,24,top,3); // the parapet
+      R(tx+11,top+9,2,9,AP.out);R(tx+10,top+12,4,2,AP.out); // an arrow slit (cross shaped)
+      R(tx+8,top+27,8,12,AP.out);R(tx+9,top+29,6,9,'#ffb860');R(tx+10,top+28,4,1,'#ffb860');R(tx+9,top+29,6,2,'#ffe0a0');R(tx+11,top+28,2,10,AP.out);R(tx+9,top+33,6,1,AP.out); // a lit window, round topped
+      R(tx+1,B-6,22,6,AP.cstDk);R(tx+1,B-6,22,1,AP.cst);[4,11,18].forEach(x=>R(tx+x,B-5,1,5,AP.cstMor)); // plinth
+      R(tx+1,B-7,4,2,AP.moss);R(tx+16,B-8,5,2,AP.moss);if(sd)R(tx+3,top+3,3,2,AP.moss)};
+    // the wall between the towers, crenellated on top
+    const wl=X+20,wr=X+W-20,wt=B-46;
+    R(wl,wt,wr-wl,46,AP.out);ashlar(wl,wt+1,wr-wl,45,3);R(wl,wt+1,wr-wl,1,AP.cstHi);
+    R(wl,wt-1,wr-wl,3,AP.out);R(wl,wt,wr-wl,1,AP.cstHi);merlons(wl+1,wr-wl-2,wt,5);
+    // the arch: 30 wide, 34 tall, a ring of lighter voussoirs and a keystone
+    const aw=15,ah0=B-34,archHalf=y=>{const r=aw,dy=Math.max(0,r-(y-ah0));return y-ah0>=r?r:Math.round(Math.sqrt(Math.max(0,r*r-dy*dy)))};
+    for(let y=ah0-3;y<B;y++){const hw=y<ah0?0:archHalf(y);if(y>=ah0-3){const ring=y<ah0?Math.round(Math.sqrt(Math.max(0,(aw+3)*(aw+3)-(aw+3-(y-ah0+3))**2))):Math.min(aw+3,archHalf(y)+3);
+      R(mid-ring,y,ring*2,1,AP.out);if(ring>1)R(mid-ring+1,y,ring*2-2,1,y%4===0?AP.cstMor:AP.cstHi)}}
+    for(let y=ah0;y<B;y++){const hw=archHalf(y);if(hw<=0)continue;
+      // the passage: dark under the vault, warm light on the flagstones from the town side
+      const k=(y-ah0)/34,c=k<0.45?'#14100e':k<0.6?'#2a1e16':k<0.75?'#5a4632':'#7a6044';R(mid-hw,y,hw*2,1,c);
+      if(k>=0.75&&y%3===0)R(mid-hw,y,hw*2,1,'#4a3a2a');if(k>=0.75)for(let x=mid-hw+((y>>2)%2?3:0);x<mid+hw;x+=7)R(x,y,1,1,'#4a3a2a')}
+    R(mid-8,B-11,16,3,'#a07e52');R(mid-5,B-10,10,1,'#c8a070'); // the brightest patch: light pouring in from the square
+    // the portcullis, pulled up into its slot: just the bottom bar and its spikes showing under the arch's crown
+    R(mid-12,ah0+4,24,2,AP.out);R(mid-11,ah0+4,22,1,AP.iron);for(let x=mid-11;x<mid+11;x+=4){R(x,ah0+6,2,2,AP.out);R(x,ah0+6,1,1,AP.ironHi)}
+    // the doors, swung open flat against the sides of the passage (seen edge on, in shadow): a strip of planks with iron bands
+    [-1,1].forEach(sd=>{const dx=sd<0?mid-aw:mid+aw-5;R(dx,ah0+12,5,B-ah0-13,AP.out);R(dx+1,ah0+13,3,B-ah0-15,AP.plankDk);R(dx+(sd<0?1:3),ah0+13,1,B-ah0-15,AP.plank);
+      [ah0+16,ah0+24].forEach(y=>{R(dx+1,y,3,1,AP.iron)});R(dx+(sd<0?3:1),ah0+20,1,2,AP.bell)});
+    R(mid-2,ah0-4,4,5,AP.out);R(mid-1,ah0-3,2,3,'#9a9aa4'); // keystone
+    R(mid-6,wt+3,12,11,AP.out);R(mid-5,wt+4,10,9,'#3a4a6a');R(mid-1,wt+5,2,7,'#c9a227');R(mid-4,wt+7,8,2,'#c9a227'); // the town crest
+    R(wl+2,B-4,3,2,AP.moss);R(wr-7,B-5,4,2,AP.moss);
+    // ivy down the wall face beside the arch, and a little at a tower's foot
+    for(let k=0;k<5;k++){const h=6+((k*7)%5)*2;R(wl+4+k,wt+3,1,h,k%2?AP.ivy:AP.ivyHi);R(wl+4+k,wt+3+h,1,1,AP.out)}R(wl+3,wt+2,7,2,AP.ivy);
+    tower(X-2,0);tower(X+W-22,1);
+    // lanterns on iron brackets either side of the arch (their light is in buildArea)
     [mid-24,mid+21].forEach(lx=>{R(lx,B-30,4,1,AP.out);R(lx+(lx<mid?0:3),B-30,1,3,AP.out);R(lx-1,B-28,5,7,AP.out);R(lx,B-27,3,5,'#ffb860');R(lx,B-27,3,1,'#ffe0a0')});
     return}
   if(k==='cart'){

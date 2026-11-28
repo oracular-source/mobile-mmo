@@ -1,8 +1,9 @@
-// Town 1, DRAFT 2 (map chat, Nov 27): round and cozier, with the wizard's stable. In the game behind DEV → Teleport → Town 1 (draft) only; the crossroads gate stays shut until it's built (town1 has no ZONE_OF entry, on purpose).
+// Town 1 (map chat, draft 2 Nov 27): round and cozier, with the wizard's stable. Open since v0.168: the game starts here by the hearth and the crossroads gate leads in.
 // Format: docs/map-format.md
 'use strict';
 MAPS.town1 = {
-  name: 'Town 1', zone: [53, 113], tint: 'dusk', start: 'north', rules: '',
+  name: 'Town 1', zone: [53, 113], tint: 'dusk', start: 'north', rules: '', startAt: [21, 18], // v0.168: you start (and wake) by the hearth, on the gate side
+  wake: 'You wake by the hearth in Town 1.',
   enter: 'Town 1. Everyone you need is round the square.',
   tiles: [
     'TTTTTTTTTTTTT,TTT,TT==,TTTT,TTTTTTTTTTTTTT',
