@@ -81,20 +81,20 @@ NPC['bank'] = dict(name='Banker', job='Keeps your bank', frames=[[
 NPC['marrow'] = dict(name='Marrow the Peddler', job='Buys junk, sells orbs', frames=[[
 "..RRRRRRR....",
 ".RrrrrrrrR...",
-".PPPTTTTPP.oo",
-"TTTTTTTTTTT.o",
-".P.sesses.P.o",
-".P.ssssss.P.o",
-".P..hhhh..P.o",
-".PDDDDDDDDPso",
-".PDDDyDDDDP.o",
-"isDDDDyDDD..o",
-"I.DDDDDyDD..o",
-"*.DDDDDDDD..o",
-"I.DDDDDDDD..o",
-"...ww..ww...o",
-"...ww..ww...o",
-"...OO..OO...o"],None], pal={'P':'#b0965e','R':'#8a3a2a','r':'#6a2a20','T':'#4a3a2a','h':'#6a5a4a','H':'#3e2a1c','D':'#5a5a3a','y':'#3a2818','I':'#3e3a36','i':'#2a2826','o':'#6e4a2a'})  # v0.193: I/i lantern frame and wire, * its flame
+".PPPTTTTPP...",
+"TTTTTTTTTTT..",
+".P.sesses.P..",
+".P.ssssss.P..",
+".P..hhhh..P..",
+".PDDDDDDDDP..",
+".PDDDyDDDDP..",
+".sDDDDyDDDs..",
+"..DDDDDyDD...",
+"..DDDDDDDD...",
+"..DDDDDDDD...",
+"...ww..ww....",
+"...ww..ww....",
+"...OO..OO...."],None], pal={'P':'#b0965e','R':'#8a3a2a','r':'#6a2a20','T':'#4a3a2a','h':'#6a5a4a','H':'#3e2a1c','D':'#5a5a3a','y':'#3a2818','o':'#6e4a2a'})
 # The wizard (main quest): long white beard to the belt, deep violet robe with gold stars, tall bent hat, a staff
 # with a glowing orb (he talks to you through his scrying orb).
 NPC['wizard'] = dict(name='The wizard', job='Main quest; sells horses on the side', frames=[[
@@ -227,7 +227,7 @@ def loop(id):
         # at his chest (his hair shows), then puts it back on.
         rows=NPC[id]['frames'][0]
         hat=[(x,y) for y in range(4) for x,c in enumerate(rows[y].ljust(13,'.')) if c=='T']
-        reach={(11,7):'.',(11,4):'s',(11,5):'s',(11,6):'s',(11,3):'s'}
+        reach={(10,9):'.',(11,8):'s',(11,4):'s',(11,5):'s',(11,6):'s',(11,7):'s',(11,3):'s'}  # v0.196: the arm comes up from his side
         # v0.190 (owner: the hair didn't read): a plain short haircut. v0.193 (owner: it looked unfinished): the hat's red
         # crown now comes off with the brim (it used to stay on his head), only the pack's two frame poles show above him,
         # and the hat he holds at his chest is the same hat: red crown over a brown brim.
@@ -245,7 +245,7 @@ def loop(id):
         chest={B(5,7):'R',B(6,7):'R',B(7,7):'r'}                          # crown
         for x in range(3,10): chest[B(x,8)]='T'                           # brim
         chest[B(10,8)]='s'
-        F=[(frame(id),1000),(frame(id,reach),220),(frame(id,{**off,(11,7):'.'},chest),1000),(frame(id,reach),220),(frame(id),900)]
+        F=[(frame(id),1000),(frame(id,reach),220),(frame(id,{**off,(10,9):'.'},chest),1000),(frame(id,reach),220),(frame(id),900)]
     if id=='wizard':  # owner (Nov 28): keep only the staff animation: the orb swirls and sends sparks floating up.
         # He stands still: no float, no beard sway, no hat star twinkle.
         n=10
