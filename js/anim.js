@@ -290,7 +290,8 @@ function playerFxDraw(f){const p=f.t/f.life;
 function rockToss(t){fxo.push({k:'rock',x0:player.x+player.dir*7,y0:player.y-12,tx:t.x,ty:t.y-6,t:0,life:0.34,fl:0.16})}
 function rockDraw(f){const p=Math.min(1,f.t/f.fl);
   if(p<1){const x=Math.round(f.x0+(f.tx-f.x0)*p),y=Math.round(f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*5);
-    lx.fillStyle='#8a8070';lx.fillRect(x,y,2,2);lx.fillStyle='#4a443c';lx.fillRect(x+1,y+1,1,1);return}
+    // v0.199 (owner: a fist-coloured blob popped up): the stone is grey with a dark outline, not tan, so it never reads as a second fist
+    lx.fillStyle='#14121a';lx.fillRect(x-1,y-1,4,4);lx.fillStyle='#7a7882';lx.fillRect(x,y,2,2);lx.fillStyle='#a8a6b0';lx.fillRect(x,y,1,1);return}
   const q=(f.t-f.fl)/(f.life-f.fl),r=1+Math.round(q*3);lx.globalAlpha=Math.max(0,0.7*(1-q));lx.fillStyle='#a89c84'; // dust where it lands
   lx.fillRect(Math.round(f.tx)-r,Math.round(f.ty)+2,1,1);lx.fillRect(Math.round(f.tx)+r,Math.round(f.ty)+2,1,1);lx.fillRect(Math.round(f.tx),Math.round(f.ty)+1-r,1,1);lx.globalAlpha=1}
 // The Bard whistles his songs (owner, Nov 28; no instrument needed). Tiny notes (2x3: a stem and a head, the smallest that

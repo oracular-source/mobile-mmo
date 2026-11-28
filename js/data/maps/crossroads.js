@@ -55,8 +55,8 @@ MAPS.crossroads = {
   things: `
 # v0.190 (owner: no rod standing up on its own): Old Wick fishes the creek from its north bank, water to his right and in
 # front; tap him and he talks (one of his lines points to Ironshell's pond in the north-east corner).
-npc fisher 34.8 8.7
-obj fisher_kit 33 8   # v0.193: his bucket (a fish poking out) and a closed tackle box beside him
+npc fisher 34.55 8.8
+obj fisher_kit 32 8   # v0.193: his bucket (a fish poking out) and a closed tackle box beside him
 # v0.183 seamless border with the graveyard (owner: one or two staggered hints, not a forest of them): two dead trees by the
 # west road, one each side, a few steps in from the edge (tiles 8,26 and 5,35). The edge itself matches the graveyard's.
 obj campfire 20 25
