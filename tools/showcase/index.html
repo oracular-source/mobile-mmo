@@ -26,6 +26,7 @@ header p{margin:0 0 14px;color:var(--dim);max-width:62ch}
 .clip>div{padding:14px 16px 18px}
 .clip h2{font:600 20px/1.2 Cinzel,serif;margin:0 0 6px;color:var(--bone)}
 .clip p{margin:0;color:var(--dim);font-size:15px}
+.ask ol{margin:10px 0 0;padding-left:22px;color:var(--ink);font-size:15px}.ask li{margin:6px 0}
 .meta{font-size:13px;color:var(--glow);margin-bottom:6px}
 .empty{color:var(--dim);padding:20px 0}
 @media(prefers-reduced-motion:reduce){.chips button{transition:none}}
@@ -41,7 +42,8 @@ header p{margin:0 0 14px;color:var(--dim);max-width:62ch}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reel=document.getElementById('reel'),chips=document.getElementById('chips');
 let clips=[],tag='All';
-const card=c=>{const f=esc(c.file),media=/\.(mp4|webm)$/i.test(c.file)?'<video src="'+f+'" controls playsinline preload="metadata"></video>':'<img src="'+f+'" alt="'+esc(c.title)+'" loading="lazy">';
+const card=c=>{if(!c.file)return '<section class="clip ask"><div><div class="meta">'+esc(c.tag)+' · '+esc(c.version)+' · '+esc(c.date)+'</div><h2>'+esc(c.title)+'</h2><p>'+esc(c.note)+'</p><ol>'+(c.ask||[]).map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol></div></section>'; // a review's questions (no clip)
+  const f=esc(c.file),media=/\.(mp4|webm)$/i.test(c.file)?'<video src="'+f+'" controls playsinline preload="metadata"></video>':'<img src="'+f+'" alt="'+esc(c.title)+'" loading="lazy">';
   return '<section class="clip">'+media+'<div><div class="meta">'+esc(c.tag)+' · '+esc(c.version)+' · '+esc(c.date)+'</div><h2>'+esc(c.title)+'</h2><p>'+esc(c.note)+'</p></div></section>'};
 const draw=()=>{const list=clips.filter(c=>tag==='All'||c.tag===tag);
   reel.innerHTML=list.length?list.map(card).join(''):'<p class="empty">No clips here yet.</p>';
