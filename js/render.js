@@ -280,13 +280,14 @@ function drawSprite(img,x,y,dir,bob,sit){
 }
 // A pose frame can be wider than the standing body (a sword thrust out front): ax is the column that lines up with the
 // body's middle, so the body stays put and only the weapon reaches out. Facing left, the frame is mirrored, and so is ax.
-// v0.198: the flood draining: a whirlpool where it goes down, drawn over the lighting so it reads in the dark: three arms
-// of foam and dark water turning inward, shrinking as the water goes (gone with the last of it), a dark hole in the middle.
-function drainDraw(){const A=curArea(),D=A&&A.drain;if(!D)return;const left=D.list.length/Math.max(1,D.n),R=8+30*Math.max(left,0.2),sp=time*4;
-  lx.globalAlpha=Math.min(1,D.t*2)*(0.55+0.45*Math.min(1,left*3));
-  for(let a=0;a<3;a++)for(let j=0;j<16;j++){const r=R*(1-j/16),an=sp+a*2.094+j*0.42,x=Math.round(D.x+Math.cos(an)*r),y=Math.round(D.y+Math.sin(an)*r*0.6);
-    lx.fillStyle=j%4===0?'#d4fff0':j%2?'#9fd8c0':'#3a6a5c';lx.fillRect(x,y,j<6?2:1,1)}
-  lx.fillStyle='#0b1414';lx.fillRect(Math.round(D.x)-2,Math.round(D.y)-1,5,2);lx.globalAlpha=1}
+// v0.198: the flood draining: a whirlpool where it goes down. v0.202 (owner: "too flashy, make it smaller, read better"):
+// small and quiet now: two thin arms of slightly lighter water curling into a dark dimple, in the water's own muted
+// colours (no white foam), half see-through, shrinking from about 10 px across to nothing as the water goes.
+function drainDraw(){const A=curArea(),D=A&&A.drain;if(!D)return;const left=D.list.length/Math.max(1,D.n),R=3+7*Math.max(left,0.25),sp=time*3;
+  lx.globalAlpha=Math.min(1,D.t*2)*0.6*Math.min(1,0.4+left*2);
+  for(let a=0;a<2;a++)for(let j=0;j<7;j++){const r=R*(1-j/7),an=sp+a*3.1416+j*0.6;lx.fillStyle=j===0?'#6f9c90':j%2?'#4a7068':'#36564f';
+    lx.fillRect(Math.round(D.x+Math.cos(an)*r),Math.round(D.y+Math.sin(an)*r*0.55),1,1)}
+  lx.fillStyle='#142220';lx.fillRect(Math.round(D.x)-1,Math.round(D.y),3,1);lx.globalAlpha=1}
 function drawPose(p,x,y,dir){const im=p.im,dx=Math.round(x)-(dir<0?im.w-1-p.ax:p.ax),dy=Math.round(y)-im.h+(p.by||0)+(im.by||0);lx.drawImage(dir<0?im.f:im.c,dx,dy)} // im.by: a player frame grown at the bottom to fit a weapon
 function line(x0,y0,x1,y1,col){x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);
   const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let err=dx+dy;lx.fillStyle=col;

@@ -1,5 +1,6 @@
 [
  {
+<<<<<<< HEAD
   "file": "v0.201-old-wick-sitting.gif",
   "title": "Old Wick, sitting (draft)",
   "version": "v0.201",
@@ -14,6 +15,14 @@
   "date": "2026-11-28",
   "tag": "Townsfolk",
   "note": "Owner: something that makes sense in his hand now that he reads right. A small tied sack of goods hangs from his left hand; the hat tip is unchanged."
+=======
+  "file": "v0.202-prior-flood-drains-quiet.gif",
+  "title": "The Prior's flood drains (quieter whirlpool)",
+  "version": "v0.202",
+  "date": "2026-11-28",
+  "tag": "Boss move",
+  "note": "Owner: the whirlpool was too flashy. Now it's a small, quiet curl in the water's own colours (no white foam), about 10 px across, shrinking to nothing as the water goes. The drain itself is unchanged."
+>>>>>>> 1fc2db9 (v0.201 Quieter, smaller whirlpool when the Prior's flood drains)
  },
  {
   "tag": "Draft: gear looks 2",
