@@ -83,7 +83,7 @@ const B={
     const need=BOLT.range+4-d;
     if(m.casting.fled&&need<=0){B.stop();return true} // made it out: wait there until the bolt falls short
     // Stats pass (Nov 28): a player with Blink hops out of a telegraphed bolt's reach; with Mana Shield up it soaks the bolt.
-    const bl=C.abilities.find(x=>x.kind==='blink');
+    const bl=C.abilities.find(x=>x.kind==='blink'&&!x.back); // not a hop backwards (Disengage): facing away, that hops you into the caster
     if(bl&&need>0&&need<=bl.range&&B.can(bl.id)){m.casting.fled=true;B.faceAway(m);if(B.use(bl.id))return true}
     const ms=C.abilities.find(x=>x.buff==='mshield');
     if(ms&&need>0&&!(player.buffs.mshield>0)&&B.can(ms.id)&&left<1&&B.use(ms.id))return true
@@ -320,6 +320,7 @@ const BOTS={
       // 4. Consecrate where you stand when the mob is coming or in melee.
       if(!g&&B.can('consec')&&dist(player,t)<40){B.stop();B.use('consec');return}
       // 5. Two or more next to you: Divine Strike.
+      if(ABI.dstrike.single&&B.can('dstrike')&&dist(player,t)<=20){B.use('dstrike',t);return} // Crusader Strike (fork): one heavy hit that heals, used on cooldown (v0.198)
       if(B.live().filter(m=>dist(m,player)<=24).length>=2&&B.can('dstrike')){B.use('dstrike');return}
       if(dist(player,t)>18)return;
       // 6. Holy Bash. 7. Strike.
@@ -417,7 +418,10 @@ const BOTS={
       // (An Earth pet that's holding a pair is worth more alive: only blow it up if it's about to die anyway.)
       if(B.can('detonate')&&((pet.img==='fire'&&t.hp/t.maxhp<0.25&&dist(t,pet)<=30)||(nearPet>=2&&(pet.img==='fire'||pet.hp<pet.maxhp*0.25)))){B.use('detonate');return}
       // Level-10 Detonate forks (v0.169): Rebirth brings the pet back, so blow it on any pair; Volatile hits hard, so finish a low mob with it.
-      if(B.can('detonate')&&((ABI.detonate.rebirth&&nearPet>=2)||(ABI.detonate.fork==='Volatile'&&nearPet>=2))){B.use('detonate');return}
+      // v0.198: Volatile never throws away a healthy Earth tank in a boss fight; it goes when the pet is Fire, the pet is dying
+      // anyway, or the blast kills at least two of what's around it (as a player would use a big group blast).
+      const boom=(ABI.detonate.dmg[0]+ABI.detonate.dmg[1]*player.lvl)*spellMult(),kills=B.live().filter(m=>dist(m,pet)<=(ABI.detonate.radius||30)&&m.hp<=boom).length;
+      if(B.can('detonate')&&((ABI.detonate.rebirth&&nearPet>=2)||(ABI.detonate.fork==='Volatile'&&nearPet>=2&&(pet.img==='fire'||pet.hp<pet.maxhp*0.4||kills>=2)))){B.use('detonate');return}
       // 7. Nothing on you: sit for mana. 8. Otherwise Lash.
       if(!on.length){if(B.mp()<0.9){B.stop();player.sit=true}else if(B.near(t,38)&&B.can('lash'))B.use('lash',t);return}
       const th=on[0];if(th&&dist(th,player)<20)B.kite(th);else B.near(t,38);
@@ -569,6 +573,7 @@ const hpLeft=()=>{const a=mobs.filter(m=>m.maxhp);return a.reduce((s,m)=>s+Math.
 function simFight(f,L,seed,mode){
   seedRng(seed);
   pet=null;pet2=null;enterZone('arena');finaleReset();resetPlayer(L);
+  inv.wear={}; // v0.198: gear is mended before every sim fight (the climb pays for repairs); a death's wear used to pile up until everything broke
   // wade: the whole arena is knee-deep flood (v0.71: the Drowned Prior locks you in and floods his room wall to wall), so
   // you, your pet and the mobs all walk slowed, as in the game.
   if(f.wade)slowArea={w:ARENA.w,h:ARENA.h,slow:new Uint8Array(ARENA.w*ARENA.h).fill(1),rows:new Array(ARENA.h).fill('')}; // rows: wadeDepth reads them since v0.123 (no '~' = flood, full depth)

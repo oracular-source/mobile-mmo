@@ -1,5 +1,27 @@
 # Sim results
 
+## Zone 1 climb with gear, every class, both sides (v0.204, Nov 28, balance chat)
+`python3 tools/climb.py --nogear-off --forks a` (and `--forks b`): level 1 to Brother Malrec wearing drops as they come, every level 10+ choice on that side, one run. **All 14 beat Malrec on both sides, in 3.4–6.1 bot hours** (v0.144: 4.4 to 16.1 h, the Wizard never). Deaths per climb 0–20 (v0.144: up to 470).
+
+**The big fix was a sim bug, not balance:** a death in the sim wore gear 10% (the game's own death code) but the climb only charged copper for repairs and never mended anything, so classes that died a lot ended up in fully broken gear (zero stats) and spiralled; the Wizard climbed for 30 h wearing nothing that counted. Now gear is mended before every sim fight. The old Cleric, Bard and Paladin climb numbers were mostly this. Also in this pass (bot misplays on level 10+ choices): Ranger's Disengage hopped it into Malrec (the v0.195 bolt-dodge rule), Magician's Volatile blew up its Earth tank at the start of boss fights, Paladin's Crusader Strike was only used on packs.
+
+| Class | v0.144 hours | A: hours · deaths | B: hours · deaths |
+| --- | --- | --- | --- |
+| Druid | 8.5 | 4.4 · 4 | 4.4 · 5 |
+| Warrior | 4.9 | 4.7 · 7 | 4.7 · 6 |
+| Necromancer | 4.5 | 4.1 · 5 | 4.4 · 5 |
+| Rogue | 5.2 | 3.4 · 13 | 3.8 · 10 |
+| Cleric | 15.8 | 5.3 · 5 | 4.7 · 3 |
+| Enchanter | 5.6 | 6.1 · 2 | 5.4 · 2 |
+| Paladin | 10.7 | 4.7 · 5 | 4.2 · 5 |
+| Shadow Knight | 5.3 | 5.1 · 6 | 5.2 · 6 |
+| Wizard | never | 3.8 · 7 | 4.0 · 8 |
+| Magician | 7.1 | 4.1 · 12 | 3.7 · 4 |
+| Ranger | 5.9 | 4.9 · 15 | 4.8 · 12 |
+| Monk | 4.4 | 4.4 · 4 | 4.2 · 4 |
+| Shaman | 4.8 | 4.6 · 0 | 4.6 · 0 |
+| Bard | 16.1 | 4.3 · 19 | 4.7 · 20 |
+
 ## Stats pass and Malrec with gear (v0.197, Nov 28, balance chat)
 `python3 tools/dungeon.py --kit --forks ab` (new: `--kit` wears a typical end-of-Zone-1 kit, the best blue for every slot plus the 3 slots where a pink beats it most, Malrec's own drops left out; `--forks a|b|ab` picks every level 10+ choice on that side). One seed, level 15, the whole monastery including the finale, on top of the animation lane's v0.194 boss moves (the Prior and the Bellringer vanish at a quarter health now). Kit on a caster: about 15 INT, 12 WIS, 3 DEX; melee about 20 STR, 11 DEX (Rogue, Ranger, Monk, Bard).
 
