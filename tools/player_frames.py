@@ -77,7 +77,8 @@ def frames(id):
         poses['main']=[(d['idle'],0),(d['act'],s)]
     return d,poses
 
-def grid(rows):return outline(rows)
+CUT=[None]   # a transform applied to every finished fill frame before its outline (off-hand variants, build())
+def grid(rows):return outline(CUT[0](rows) if CUT[0] else rows)
 
 # ---------- Weapon layer (character lane, Nov 27; owner OK'd the draft 4 weapon looks) ----------
 # The bodies above were drawn holding their starter weapon. The game now draws the equipped weapon as its own layer
@@ -197,24 +198,82 @@ def throw_out(c):
     for x in range(13,len(g[r])):g[r][x]='.'
     g[r][12]='S';return [''.join(r) for r in g]
 
+# ---------- Off hand (character lane, owner Nov 28: what's in the off hand is a real item that shows and comes off) ----------
+# Knights: the shield is cut out of every frame; with no off-hand item the left arm hangs bare at the side (mirroring the
+# sword arm). Shields show again only when one is equipped (white and green: today's plank shield; blue: an iron band
+# across the middle, owner's look ladder). Rogue: the left-hand knife shows only with a parrying blade equipped.
+def is_shield(c,y,H):return c in 'oIi' or (c=='O' and y<H-4)
+def no_shield(rows):
+    g=[list(r) for r in rows];H=len(g)
+    ii=[(x,y) for y,r in enumerate(rows) for x,c in enumerate(r) if c=='i']
+    xi=min(x for x,_ in ii) if ii else None
+    for y,r in enumerate(rows):
+        for x,c in enumerate(r):
+            if is_shield(c,y,H) and (xi is None or x<=xi):g[y][x]='.'
+    top=next(y for y,r in enumerate(rows) if 'n' in r);xa=xi-1
+    for k,c in enumerate('ssxS'):g[top+k][xa]=c                 # bare left arm and hand, like the sword arm
+    for _,y in ii:
+        if g[y][xi]=='.':g[y][xi]='y' if y==top+3 else 'H'     # the tunic's lit edge where the shield rim was; the belt runs on
+    return [''.join(r) for r in g]
+def banded(rows):
+    # Blue shield (owner's look ladder): an iron band across the shield's middle row (the boss row, 'I').
+    g=[list(r) for r in rows]
+    for y,r in enumerate(rows):
+        if 'I' in r:
+            for x,c in enumerate(r):
+                if c in 'oO' and x<r.index('i'):g[y][x]='z'
+    return [''.join(r) for r in g]
+def no_knife(rows):return [''.join('.' if (c=='l' and x<=2) else c for x,c in enumerate(r)) for r in rows]
+# Bard with a lute equipped (owner, Nov 28): calm, the lute is in his hands (the old lute body, L); a song change shows a
+# short strum (pose 'strum'); in a fight the lute is slung on his back (B: only the ends peek out behind him, the round
+# body low on his left, the head over his right shoulder) and his hand is free for the rapier (or a fist).
+LUTE_BACK=[(0,9,'o'),(0,10,'o'),(0,11,'Q'),(1,12,'o'),(9,4,'o'),(10,3,'o'),(10,2,'Q'),(11,2,'Q')]
+def back_lute(rows):
+    g=[list(r) for r in rows]
+    for x,y,c in LUTE_BACK:
+        if 0<=y<len(g) and 0<=x<len(g[y]) and g[y][x]=='.':g[y][x]=c
+    return [''.join(r) for r in g]
+OFFHAND_CUT={'warrior':no_shield,'paladin':no_shield,'shadowknight':no_shield,'rogue':no_knife}
+
+def make(id):
+    """One class's frame set (s, a, b, poses, grips, and the empty-hand set e), drawn through CUT[0]."""
+    d,poses=frames(id)
+    idle,gi=cut(id,d['idle']);s=grid(idle);mid=len(s[0])//2
+    o1=lambda m:m and [m[0]+1,m[1]+1,m[2]]+([m[3]+1,m[4]+1] if len(m)>3 else [])   # the outline adds one pixel on every side; [3:5] = a bow's string hand
+    o={'s':s,'a':grid(step(idle,0)),'b':grid(step(idle,1)),'p':{},'x':{},'g':{'s':o1(gi)},'pg':{}}
+    for name,fr in poses.items():
+        cs=[cut(id,r) for r,_ in fr]
+        if id=='bard' and name in BARD_GRIP:cs=[(r,BARD_GRIP[name][i]) for i,(r,_) in enumerate(cs)]
+        if id=='ranger' and name=='main':cs[0]=(cs[0][0],cs[0][1]+list(RANGER_DH))   # draw frame: + the string hand
+        o['p'][name]=[grid(r) for r,_ in cs];o['x'][name]=[mid+sh for _,sh in fr];o['pg'][name]=[o1(m) for _,m in cs]
+    e=empty_set(id,d,poses,idle)
+    if e:o['e']=e
+    return d,o
+def body(o):return {k:o[k] for k in ('s','a','b','p')}
 def build():
     out={}
     for id in PD.P.ORDER:
-        d,poses=frames(id)
+        CUT[0]=None;d,o=make(id)
         pal={k:v for k,v in d['pal'].items() if v and len(k)==1}
-        idle,gi=cut(id,d['idle']);s=grid(idle);mid=len(s[0])//2
-        o1=lambda m:m and [m[0]+1,m[1]+1,m[2]]+([m[3]+1,m[4]+1] if len(m)>3 else [])   # the outline adds one pixel on every side; [3:5] = a bow's string hand
-        o={'s':s,'a':grid(step(idle,0)),'b':grid(step(idle,1)),'p':{},'x':{},'g':{'s':o1(gi)},'pg':{}}
-        for name,fr in poses.items():
-            cs=[cut(id,r) for r,_ in fr]
-            if id=='bard' and name in BARD_GRIP:cs=[(r,BARD_GRIP[name][i]) for i,(r,_) in enumerate(cs)]
-            if id=='ranger' and name=='main':cs[0]=(cs[0][0],cs[0][1]+list(RANGER_DH))   # draw frame: + the string hand
-            o['p'][name]=[grid(r) for r,_ in cs];o['x'][name]=[mid+sh for _,sh in fr];o['pg'][name]=[o1(m) for _,m in cs]
-        e=empty_set(id,d,poses,idle)
-        if e:o['e']=e
-        allp=[g for fr in o['p'].values() for g in fr]+([g for fr in e['p'].values() for g in fr]+[e['s'],e['a'],e['b']] if e else [])
-        used=set(''.join(s+o['a']+o['b']+[l for g in allp for l in g]))
+        sets=[o]+([o['e']] if 'e' in o else [])
+        # Off-hand variants (owner, Nov 28): n = no off-hand item, ne = no off-hand and no weapon; band / bande = a blue
+        # shield (iron band). Picked in js/render.js (mkRags) from what is equipped.
+        for key,f in ((('n',OFFHAND_CUT[id]),) if id in OFFHAND_CUT else ())+((('band',banded),) if id in KNIGHTS else ()):
+            CUT[0]=f;_,v=make(id);CUT[0]=None
+            o[key]=body(v);sets.append(o[key])
+            if 'e' in v:o[key+'e']=body(v['e']);sets.append(o[key+'e'])
+        if id=='bard':
+            CUT[0]=back_lute;_,v=make(id);CUT[0]=None
+            o['B']=body(v);sets.append(o['B'])
+            if 'e' in v:o['Be']=body(v['e']);sets.append(o['Be'])
+            li=PD.D['bard']['idle'];o['L']={'s':grid(li),'a':grid(step(li,0)),'b':grid(step(li,1)),'p':{'strum':[grid(PD.D['bard']['act']),grid(li)]}}
+            sh=[SHEATH['bard'][0]+1,SHEATH['bard'][1]+1,SHEATH['bard'][2]];o['pg']['strum']=[sh,sh];o['x']['strum']=[len(o['s'][0])//2]*2
+            sets.append(o['L'])
+        used=set()
+        for st in sets:
+            for g in [st['s'],st['a'],st['b']]+[g for fr in st['p'].values() for g in fr]:used|=set(''.join(g))
         o['c']={k:v for k,v in pal.items() if k in used}
+        if 'z' in used:o['c']['z']='#7c828e'   # shield iron band
         out[id]=o
     return out
 
