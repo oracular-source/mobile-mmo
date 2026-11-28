@@ -201,8 +201,8 @@ const FORKS={
     {id:'a',name:'Judgment',desc:'A bigger hit, and the target deals 15% less damage for 6s.',set:{dmg:[7.5,3],weak:0.85,weakT:6}},
     {id:'b',name:'Holy Nova',desc:'Light bursts around you: hits every mob near you and heals you a little per mob hit.',set:{kind:'cleave',tgt:0,radius:36,dmg:[5,2],tapPer:[2.5,1]}}]},
   {lvl:14,ab:'aura',opts:[
-    {id:'a',name:'Divine Shelter',desc:'You also heal over time while you\'re immune.',set:{shelter:[10,4]}},
-    {id:'b',name:'Divine Wrath',desc:'When the aura ends, holy light blasts every mob near you.',set:{wrath:[14,5.5],wrathR:40}}]}],
+    {id:'a',name:'Divine Shelter',desc:'You also heal over time while you\'re immune, and the aura comes back much sooner.',set:{cd:[50,35,1],shelter:[10,4]}},
+    {id:'b',name:'Divine Wrath',desc:'When the aura ends, holy light blasts every mob near you, and the aura comes back much sooner.',set:{cd:[50,35,1],wrath:[14,5.5],wrathR:40}}]}],
   enchanter:[{lvl:10,ab:'mez',opts:[
     {id:'a',name:'Deep Sleep',desc:'One mob sleeps much longer, and the first hit doesn\'t wake it.',set:{dur:[36,0.6],deep:1}},
     {id:'b',name:'Mass Mez',desc:'Up to 3 mobs near the first one fall asleep, for a shorter time.',set:{mass:3,dur:[12,0.2]}}]},
@@ -240,7 +240,7 @@ const FORKS={
     {id:'a',name:'Pyroblast',desc:'A longer cast and a huge hit.',set:{cast:3,mana:24,dmg:[42,15]}},
     {id:'b',name:'Living Bomb',desc:'A fast cast that burns over 9s, then explodes onto every mob near the target.',set:{cast:1,dmg:[8,3],bombDot:[3,1.1],bombBoom:[12,4.5],bombR:36}}]}],
   magician:[{lvl:10,ab:'detonate',opts:[
-    {id:'a',name:'Volatile',desc:'A bigger blast.',set:{dmg:[24,9.6]}},
+    {id:'a',name:'Volatile',desc:'A much bigger blast over a wider area.',set:{dmg:[34,13.5],radius:42}},
     {id:'b',name:'Rebirth',desc:'A slightly smaller blast, but the elemental re-forms out of it at once and the mobs it hit turn back on it.',set:{dmg:[18,7.2],rebirth:1}}]},
   {lvl:12,ab:'burnout',opts:[
     {id:'a',name:'Overdrive',desc:'Your pet attacks much faster for a shorter time, and loses a little health each second.',set:{dur:[10,0],petHaste:1.8,petDrain:0.02}},

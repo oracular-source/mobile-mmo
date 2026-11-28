@@ -203,10 +203,10 @@
 {
 "lvl": 6,
 "fight": "Skeleton King (lvl 7)",
-"wins": 0,
-"deaths": 10,
-"kill": 0,
-"dmg": 117
+"wins": 6,
+"deaths": 4,
+"kill": 108.8,
+"dmg": 331
 },
 {
 "lvl": 6,
@@ -251,10 +251,10 @@
 {
 "lvl": 7,
 "fight": "Skeleton King (lvl 7)",
-"wins": 0,
-"deaths": 10,
-"kill": 0,
-"dmg": 124
+"wins": 10,
+"deaths": 0,
+"kill": 71.5,
+"dmg": 174
 },
 {
 "lvl": 7,
@@ -299,10 +299,10 @@
 {
 "lvl": 8,
 "fight": "Skeleton King (lvl 7)",
-"wins": 6,
-"deaths": 3,
-"kill": 52.6,
-"dmg": 104
+"wins": 10,
+"deaths": 0,
+"kill": 51.7,
+"dmg": 100
 },
 {
 "lvl": 8,
@@ -349,8 +349,8 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 45.6,
-"dmg": 88
+"kill": 46.2,
+"dmg": 96
 },
 {
 "lvl": 9,
@@ -397,8 +397,8 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 49.6,
-"dmg": 96
+"kill": 46.5,
+"dmg": 85
 },
 {
 "lvl": 10,
