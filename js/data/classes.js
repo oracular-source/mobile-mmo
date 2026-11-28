@@ -217,7 +217,7 @@ const FORKS={
     {id:'b',name:'Wide Consecrate',desc:'A bigger circle that burns any mob, not just undead. Heals a little less.',set:{radius:38,all:1,heal:[2.4,1],dmg:[3,1.1]}}]},
   {lvl:12,ab:'taunt',opts:[
     {id:'a',name:'Challenge',desc:'Taunts every mob fighting near you.',set:{aoe:40}},
-    {id:'b',name:'Rebuke',desc:'One mob, and it deals 20% less damage for 8s.',set:{weak:0.8,weakT:8}}]},
+    {id:'b',name:'Rebuke',desc:'One mob, and it deals 25% less damage for 8s. Doesn\'t cost you a swing.',set:{weak:0.75,weakT:8,noGcd:1}}]},
   {lvl:14,ab:'dstrike',opts:[
     {id:'a',name:'Crusader Strike',desc:'One heavy hit on your target that heals you for 30% of the damage.',set:{single:1,dmg:[15,6],healPct:0.3}},
     {id:'b',name:'Divine Storm',desc:'A wider circle all around you, lighter hits.',set:{radius:36,dmg:[5.6,2.25]}}]}],
@@ -241,7 +241,7 @@ const FORKS={
     {id:'b',name:'Living Bomb',desc:'A fast cast that burns over 9s, then explodes onto every mob near the target.',set:{cast:1,dmg:[8,3],bombDot:[3,1.1],bombBoom:[12,4.5],bombR:36}}]}],
   magician:[{lvl:10,ab:'detonate',opts:[
     {id:'a',name:'Volatile',desc:'A bigger blast.',set:{dmg:[24,9.6]}},
-    {id:'b',name:'Rebirth',desc:'A slightly smaller blast, but your next summon is instant and free.',set:{dmg:[18,7.2],rebirth:1}}]},
+    {id:'b',name:'Rebirth',desc:'A slightly smaller blast, but the elemental re-forms out of it at once and the mobs it hit turn back on it.',set:{dmg:[18,7.2],rebirth:1}}]},
   {lvl:12,ab:'burnout',opts:[
     {id:'a',name:'Overdrive',desc:'Your pet attacks much faster for a shorter time, and loses a little health each second.',set:{dur:[10,0],petHaste:1.8,petDrain:0.02}},
     {id:'b',name:'Wildfire',desc:'The normal speed-up, and your pet\'s hits splash 40% onto mobs near its target.',set:{petSplash:0.4}}]},

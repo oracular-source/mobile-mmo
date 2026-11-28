@@ -453,7 +453,7 @@ function cast(a,quiet){
   }
   if(player.sit)player.sit=false;
   // Ranger's Rapid Fire doubles the speed of Shoot; the Bard's Chant of Blades makes melee 25% faster.
-  player.gcd=GCD*(a.shot&&player.buffs.rapid>0?0.5:1)*(a.melee&&songKind('haste')?tempoX():1);
+  player.gcd=a.noGcd?0:GCD*(a.shot&&player.buffs.rapid>0?0.5:1)*(a.melee&&songKind('haste')?tempoX():1); // noGcd (v0.175, Rebuke): doesn't cost you a swing
   // Using anything but Hide brings you out of hiding (Backstab still gets its stealth bonus).
   const fromHide=hidden();if(a.kind!=='stealth')unhide();
   if(free){player.freeSummon=0;applyAbility(a,t,fromHide);log('Rebirth: your summon comes instantly, at no cost.','#ff9a4a');return true}
@@ -599,7 +599,8 @@ function applyAbilityCore(a,t,fromHide){
   else if(a.kind==='trap'){if(traps.length>=2)traps.shift();traps.push({x:player.x,y:player.y,t:60,dmg:at(a.dmg,a)*mult,bleed:at(a.bleed,a)*mult,bleedT:a.bleedT||12,blast:a.blast||0,knock:a.knock||0,name:a.name});burst(player.x,player.y,a.col,8);log('You set a '+a.name+' at your feet. Lead a mob over it.','#cfc8b2');}
   // Magician's Detonate: the pet blows up. Fire hits hardest; Earth hits less but stuns.
   else if(a.kind==='detonate'){const px=pet.x,py=pet.y,boom=pet.boom,st=pet.boomStun,nm=petName();
-    pet=null;mobs.forEach(o=>{if(o.threat)o.threat.pet=0});burst(px,py-6,'#ff9a4a',22,true);log('Your '+nm+' explodes!','#ff9a4a');if(a.rebirth)player.freeSummon=1;
+    const was=pet.name;pet=null;mobs.forEach(o=>{if(o.threat)o.threat.pet=0});burst(px,py-6,'#ff9a4a',22,true);log('Your '+nm+' explodes!','#ff9a4a');if(a.rebirth){ // v0.175 Rebirth (Magician fork): the same elemental re-forms out of its own blast at once, and the mobs it hit turn back on it
+      const src=AB.find(b=>b.kind==='pet'&&b.pet&&b.pet.name===was);if(src){raisePet(src.pet);if(pet){pet.x=px;pet.y=py;mobs.forEach(o=>{if(!o.dead&&o.threat&&dist(o,pet)<=(a.radius||30)+10)o.threat.pet=o.threat.p+30});log('Rebirth: your '+petName()+' re-forms from the flames.','#ff9a4a')}}}
     mobs.filter(m=>!m.dead&&Math.hypot(m.x-px,m.y-py)<=a.radius).forEach(m=>{hitMob(m,at(a.dmg)*boom*rr(0.85,1.15)*(1-m.def.armor)*mult,'direct',a.name);if(!m.dead&&st){m.stun=st*durMult(m);m.mez=0}});}
   // Magician's Burnout: a short pet buff (the pet attacks faster).
   else if(a.kind==='petbuff'){player.buffs[a.buff]=at(a.dur,a);player.petHaste=a.petHaste||0;player.petDrain=a.petDrain||0;player.petSplash=a.petSplash||0; /* Overdrive / Wildfire (forks) */burst(pet.x,pet.y-6,a.col,12,true);log('Your '+petName()+' surges with '+a.name+durTxt(player.buffs[a.buff])+'.',a.col);}
