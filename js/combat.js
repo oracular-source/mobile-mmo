@@ -85,7 +85,7 @@ function hitMob(m,dmg,kind,label,src){
   if(m.def.shell&&kind==='direct'&&!m.shellHint){m.shellHint=1;log('Your hit glances off '+m.def.name+"'s shell. Damage over time gets through.",'#c8b89a')}
   if(kind==='direct')m.lost=0; // a direct hit snaps an Evaded mob out of it (DoT ticks don't)
   if(kind==='direct'&&m.root>0&&rng()<0.25){m.root=0;log('Your Rootgrip on '+m.def.name+' breaks!','#ffb37a')}
-  if(m.def.vanish&&!m.finale&&m.hp<=m.maxhp*VANISH.at)vanishMob(m); // v0.79: at half health he wails and vanishes
+  if(m.def.vanish&&!m.finale&&m.hp<=m.maxhp*VANISH.at)vanishMob(m); // v0.79: he wails and vanishes (v0.188: at a quarter of his health)
   else if(m.hp<=0)killMob(m);
 }
 // XP for a kill (v0.34.1): the mob's level sets the base (xpEven), its toughness scales it, mobs above you pay more and

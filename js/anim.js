@@ -29,6 +29,28 @@ function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
   if(m.def.float)return;
   fxo.push({k:'fall',img:img,x:m.x,y:m.y+1,dir:m.dir,t:0,life:0.55});fxBits(m.x,m.y-1,['#6e6458','#8a7f70','#5a5248'],8,16,4,0.9)}
 
+// ---------- Dungeon 1 boss moves (v0.194, owner OK'd draft 1) ----------
+// The Prior wailing and sinking into his water, the Bellringer's last toll and melt into the dark, and both coming back in
+// Malrec's finale: frame animations (BOSS_FX in sprites.js) played where the boss stands. Returns how long a coming-back
+// takes until the boss is solid (the rule keeps him still and hidden that long, in the sim too).
+function animBoss(m,key){const D=MOB_DEATH_IMG[key];if(!D)return 0;const life=D.t.reduce((a,b)=>a+b,0);
+  if(!logMute)fxo.push({k:'flip',D:D,x:m.x,y:m.y+1,dir:m.dir||1,t:0,life:life});
+  return key.indexOf('return')>0?life-D.t[D.t.length-1]:life}
+// Candle Wake: gold motes cross from Malrec's caged flame to the candle, then its flame stretches up and flares white-gold
+// (the wisp tears free of it at the end, world.js candleWake). Drawn over the lighting, like a spell.
+function wakeFx(m,x,y){if(logMute)return;fxo.push({k:'wake',m:m,x:x,y:y-1,t:0,life:WAKE.form+0.05})}
+// A wisp that reaches him: shrinks into his chest.
+function wispSink(w,L){if(logMute)return;fxo.push({k:'sink',L:L,x:w.x,y:w.y-10,t:0,life:0.22})}
+function wakeDraw(f){const p=f.t/f.life,m=f.m,sx=m.x+(m.dir<0?-9:9),sy=m.y-27;
+  if(p<0.5){const u0=p/0.5;for(let j=0;j<3;j++){const u=u0-j*0.12;if(u<0||u>1)continue;
+    lx.fillStyle=j%2?'#fff0b0':'#ffd070';lx.fillRect(Math.round(sx+(f.x-sx)*u),Math.round(sy+(f.y-6-sy)*u-Math.sin(u*3.1)*10),1,1)}
+    lx.fillStyle='#ffd070';lx.fillRect(Math.round(sx),Math.round(sy)-1,1,1)}
+  else{const q=(p-0.5)/0.5,n=Math.max(2,Math.round(2+q*6)),X=Math.round(f.x),Y=Math.round(f.y);
+    for(let i=0;i<n;i++){lx.fillStyle=q>0.5&&i<n-1?'#fff6d8':(i<n/2?'#fff0b0':'#ffd070');lx.fillRect(X,Y-i,1,1);
+      if(n>3&&i>0&&i<n-1){lx.fillStyle='#ffd070';lx.fillRect(X-1,Y-i,1,1);lx.fillRect(X+1,Y-i,1,1)}}}}
+function sinkDraw(f){const p=f.t/f.life,L=f.L,x=Math.round(f.x+(L.x-f.x)*p),y=Math.round(f.y+(L.y-14-f.y)*p),r=Math.max(0,Math.round(2*(1-p)));
+  lx.fillStyle='#ffd070';lx.fillRect(x-r,y-r,r*2+1,r*2+1);lx.fillStyle='#fff6d8';lx.fillRect(x,y,1,1)}
+
 // ---------- Skeleton death: falls into a pile of bones, the skull drops on top (v0.105, first unique death) ----------
 // The body caves in (squashes toward its feet in about 0.12 s) while its bones spill out and land in a little mound;
 // the skull hangs in the air a beat, then drops onto the pile, bounces once and settles. The pile lies there about
@@ -188,7 +210,7 @@ function fxDrawLit(){
     boneGlow(bx,by,5+p*5,0.12+p*0.18);
     if(Math.random()<0.3+p*0.5){const a=fr(0,6.3),r=fr(8,14);parts.push({x:bx+Math.cos(a)*r,y:by+Math.sin(a)*r,vx:-Math.cos(a)*r*2.5,vy:-Math.sin(a)*r*2.5,t:0,life:0.35,col:'#b48cff'})}
     drawBone(bx,by,(-0.6-p*0.7)*m.dir,12)}
-  fxo.forEach(f=>{if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f)});
+  fxo.forEach(f=>{if(f.k==='wake')wakeDraw(f);else if(f.k==='sink')sinkDraw(f);else if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f)});
   fxo.forEach(f=>{
     if(f.k==='bone'){const pos=q=>{const p=Math.min(1,q/f.life);return[f.x0+(f.tx-f.x0)*p,f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*14]};
       const p=Math.min(1,f.t/f.life),[bx,by]=pos(f.t);

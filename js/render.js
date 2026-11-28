@@ -267,6 +267,10 @@ function shadow(x,y,r){x=Math.round(x);y=Math.round(y);lx.fillStyle='rgba(0,0,0,
 const MOB_POSE_IMG={},MOB_DEATH_IMG={};Object.keys(MOB_POSES._deaths).forEach(k=>{const D=MOB_POSES._deaths[k];MOB_DEATH_IMG[k]={t:D.t,f:D.f.map(p=>({im:mk(p.rows,D.pal),ax:p.ax,by:p.by}))}}); // rat deaths (v0.118)
 // Cast poses (v0.147): MOB_CASTS[img][kind] = {h: frames held while the bar fills, r: frames played once when it goes off}.
 const MOB_CAST_IMG={};Object.keys(MOB_CASTS).forEach(k=>{MOB_CAST_IMG[k]={};Object.keys(MOB_CASTS[k]).forEach(n=>{const C=MOB_CASTS[k][n],f=p=>({im:mk(p.rows,C.pal),ax:p.ax,by:p.by});MOB_CAST_IMG[k][n]={h:C.h.map(f),r:C.r.map(f),rt:C.rt}})});
+// Dungeon 1 boss moves (v0.194, tools/boss_moves_draft.py): the Prior and the Bellringer leaving and coming back play as
+// frame animations where they stood; Malrec's Candle Wake poses join his cast poses.
+Object.keys(BOSS_FX.deaths).forEach(k=>{const D=BOSS_FX.deaths[k];MOB_DEATH_IMG[k]={t:D.t,f:D.f.map(p=>({im:mk(p.rows,D.pal),ax:p.ax,by:p.by}))}});
+Object.keys(BOSS_FX.casts).forEach(k=>{MOB_CAST_IMG[k]=MOB_CAST_IMG[k]||{};Object.keys(BOSS_FX.casts[k]).forEach(n=>{const C=BOSS_FX.casts[k][n],f=p=>({im:mk(p.rows,C.pal),ax:p.ax,by:p.by});MOB_CAST_IMG[k][n]={h:C.h.map(f),r:C.r.map(f),rt:C.rt}})});
 Object.keys(MOB_POSES).forEach(k=>{if(k==='_deaths')return;const P=MOB_POSES[k],o={t:P.t};['wind','smear','hit','rec'].forEach(s=>{o[s]={im:mk(P[s].rows,P.pal),ax:P[s].ax,by:P[s].by}});MOB_POSE_IMG[k]=o});
 function drawSprite(img,x,y,dir,bob,sit){
   const im=dir<0?img.f:img.c,w=img.w,h=img.h;
@@ -369,7 +373,9 @@ function render(){
   // Ember Brand (v0.62): a ring of embers on the ground under where you stood, filling in as it comes to a head; step out.
   hazards.forEach(h=>{const p=h.t/h.dur;for(let a=0;a<56;a++){if((a+Math.floor(time*10))%6===0)continue;const an=a/56*6.283;lx.fillStyle=a%2?'#ff8a3c':'#ffe9a8';lx.fillRect(Math.round(h.x+Math.cos(an)*h.r),Math.round(h.y+Math.sin(an)*h.r*0.6)-1,2,2)}
     lx.globalAlpha=0.18+0.32*p;lx.fillStyle=p>0.8&&Math.floor(time*12)%2?'#ffb060':'#c4471f';lx.beginPath();lx.ellipse(Math.round(h.x),Math.round(h.y),h.r*p,h.r*0.6*p,0,0,7);lx.fill();lx.globalAlpha=1});
-  const CHA=curArea();if(CHA)CHA.chests.forEach(ch=>{const x=Math.round(ch.x),y=Math.round(ch.y),f=(X,Y,w,h,c)=>{lx.fillStyle=c;lx.fillRect(X,Y,w,h)};
+  // v0.194: a chest that pops up where a boss vanished drops in from a little above, lands with a bump of dust.
+  const CHA=curArea();if(CHA)CHA.chests.forEach(ch=>{if(ch.popAt&&time<ch.popAt)return;const pp=ch.popAt?Math.min(1,(time-ch.popAt)/0.22):1,x=Math.round(ch.x),y=Math.round(ch.y-(1-pp*pp)*14),f=(X,Y,w,h,c)=>{lx.fillStyle=c;lx.fillRect(X,Y,w,h)};
+    if(ch.popAt&&pp>=1&&!ch.landed){ch.landed=1;fxBits(ch.x,ch.y,['#6e6458','#8a7f70','#5a5248'],10,18,4,0.9)}
     if(ch.open){f(x-7,y-12,14,14,AP.out);f(x-6,y-11,12,3,AP.woodHi);f(x-6,y-8,12,1,AP.woodDk);f(x-6,y-7,12,8,AP.wood);f(x-5,y-7,10,3,'#120d0a');f(x-6,y-3,12,1,AP.bell)} // lid up, empty inside
     else{f(x-7,y-8,14,10,AP.out);f(x-6,y-7,12,8,AP.wood);f(x-6,y-7,12,2,AP.woodHi);f(x-6,y-4,12,1,AP.bell);f(x-1,y-5,2,3,AP.bellHi)}});
   // Dungeon 1 (v0.63): the slab over the stairs until you touch the altar; Grasp of the Deep's hands; the Toll's ring of sound.
@@ -488,7 +494,7 @@ function render(){
       return}
     if(e.folk){shadow(e.x,e.y,5);drawFolk(e);return}
     if(e.kind){shadow(e.x,e.y,5);const mv=e.target||Math.hypot(e.x-e.hx,e.y-e.hy)>2;drawSprite(IMG[e.kind],e.x,e.y+1,e.dir,mv?(Math.floor(e.walk*6)%2):0,false);return}
-    const m=e;if(m.dead)return;
+    const m=e;if(m.dead||m.rising>0)return; // rising: still coming up out of the water or the dark (its animation draws it)
     const img=IMG[m.def.img];
     // Ash wisps (v0.62) hover: a small shadow, a slow bob, the flame flickering between two frames, a thread of smoke.
     if(m.def.float){const bob=Math.round(Math.sin(time*3+m.hx)*1.5),fpf=poseFrame(m);shadow(m.x,m.y,3);if(fpf)drawPose(fpf,m.x,m.y-5+bob,m.dir);else drawSprite(Math.floor(time*8+m.hx)%2?(IMG[m.def.img+'2']||IMG.wisp2):img,m.x,m.y-5+bob,m.dir,0,false);

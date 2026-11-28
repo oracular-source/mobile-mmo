@@ -1,5 +1,45 @@
 [
  {
+  "file": "v0.194-prior-wail-sink.gif",
+  "title": "The Drowned Prior wails and sinks",
+  "version": "v0.194",
+  "date": "2026-11-28",
+  "tag": "Boss move",
+  "note": "At a quarter health he throws his head back and wails, sinks into his flood water, and a chest drops in where he went under."
+ },
+ {
+  "file": "v0.194-bellringer-last-toll.gif",
+  "title": "The Bellringer's last toll",
+  "version": "v0.194",
+  "date": "2026-11-28",
+  "tag": "Boss move",
+  "note": "At a quarter health he howls, slams the clapper down one last time (a real toll now: it hurts and slows, no stun), then melts into the dark until only his eyes are left. A chest drops in."
+ },
+ {
+  "file": "v0.194-candle-wake.gif",
+  "title": "Malrec's Candle Wake",
+  "version": "v0.194",
+  "date": "2026-11-28",
+  "tag": "Boss move",
+  "note": "His caged flame turns gold, motes cross to a candle, it flares into a candle wisp, and that candle stays dark while its wisp is out."
+ },
+ {
+  "file": "v0.194-wisp-melts-in.gif",
+  "title": "A candle wisp reaches Malrec",
+  "version": "v0.194",
+  "date": "2026-11-28",
+  "tag": "Boss move",
+  "note": "The wisp sinks into his chest, his gold trim burns and he heals."
+ },
+ {
+  "file": "v0.194-finale-return.gif",
+  "title": "They come back for him",
+  "version": "v0.194",
+  "date": "2026-11-28",
+  "tag": "Boss move",
+  "note": "Malrec falls: the Bellringer's eyes open in the dark and the Prior rises out of the water."
+ },
+ {
   "file": "v0.192-offhand-warrior-no-shield.gif",
   "title": "Warrior: no shield",
   "version": "v0.192",

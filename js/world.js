@@ -100,7 +100,7 @@ function drawCritters(){
 function drawGlows(){
   const flame=(x,y,big)=>{const k=Math.floor(time*8)%3;lx.fillStyle='#e0611f';lx.fillRect(x-1,y-4-(k===1?1:0),3,4);if(big){lx.fillRect(x-2,y-2,5,2)}lx.fillStyle='#ffb347';lx.fillRect(x,y-3,1,2);if(k!==2){lx.fillStyle='#ffe9a8';lx.fillRect(x,y-2,1,1)}};
   lx.save();lx.translate(-camX,-camY);
-  const CA=curArea();if(CA){const A=CA;A.flames.forEach(f=>{if(f.hid)return;if(f.tiny){const k=Math.floor(time*6+f.x)%3;lx.fillStyle='#ffb347';lx.fillRect(f.x,f.y-2-(k===1?1:0),1,2);lx.fillStyle='#ffe9a8';lx.fillRect(f.x,f.y-1,1,1)}else if(f.lamp){lx.fillStyle=Math.floor(time*5)%4?'#ffd27a':'#ffb347';lx.fillRect(f.x+4,f.y-4,2,3)}else flame(f.x,f.y,f.big)});
+  const CA=curArea();if(CA){const A=CA;A.flames.forEach(f=>{if(f.hid)return;if(f.out&&!f.out.dead){if(Math.floor(time*3+f.x)%2){lx.fillStyle='#8a8690';lx.fillRect(f.x,f.y-3,1,1);lx.fillRect(f.x+(Math.floor(time*1.5)%2),f.y-5,1,1)}return}if(f.tiny){const k=Math.floor(time*6+f.x)%3;lx.fillStyle='#ffb347';lx.fillRect(f.x,f.y-2-(k===1?1:0),1,2);lx.fillStyle='#ffe9a8';lx.fillRect(f.x,f.y-1,1,1)}else if(f.lamp){lx.fillStyle=Math.floor(time*5)%4?'#ffd27a':'#ffb347';lx.fillRect(f.x+4,f.y-4,2,3)}else flame(f.x,f.y,f.big)});
     // Cold motes drifting up out of the crypt mouth.
     A.objs.forEach(o=>{if(o.kind!=='crypt_mouth')return;const cx=o.x*T+o.w*T/2,cy=(o.y+o.h)*T-8;for(let i=0;i<4;i++){const ph=(time*0.6+i/4)%1;lx.fillStyle=i%2?'#6f8fe0':'#b9cbbf';lx.fillRect(Math.round(cx-8+i*5+Math.sin(time+i)*2),Math.round(cy-ph*22),1,1)}});
     // Dust turning in the daylight shafts (rat tunnel) and rising out of the sinkhole (crossroads).
@@ -579,46 +579,70 @@ function tollWave(r){const m=r.toll;if(!m||r.hit||player.dead)return;const d=flo
   if(rad<d&&rad<TOLL.slowR)return;r.hit=true;
   if(d>TOLL.slowR){log('The toll rolls past. You were far enough away.','#9fb8e0');return}
   const base=(m.def.dmg+m.def.dmgl*m.lv)*TOLL.x*finX(m);
-  if(d<=TOLL.stunR){const s=(TOLL.stunMax-(TOLL.stunMax-TOLL.stunMin)*(d/TOLL.stunR))*((wornTrick('stun')||{}).stun||1); /* Bellringer's Band */player.stunT=s;player.cast=null;
+  if(d<=TOLL.stunR&&!r.last){const s=(TOLL.stunMax-(TOLL.stunMax-TOLL.stunMin)*(d/TOLL.stunR))*((wornTrick('stun')||{}).stun||1); /* Bellringer's Band */player.stunT=s;player.cast=null;
     floatText(player.x,player.y-28,'STUNNED','#ffd27a',true);log('The toll rings through your skull! You are stunned ('+s.toFixed(1)+' s).','#ffd27a');mobSpellHit(m,base,'Toll','#ffd27a');return}
-  const f=1-(d-TOLL.stunR)/(TOLL.slowR-TOLL.stunR);player.tollX=1-TOLL.slowMax*f;player.tollT=TOLL.slow;
+  const f=Math.min(1,1-(d-TOLL.stunR)/(TOLL.slowR-TOLL.stunR));player.tollX=1-TOLL.slowMax*f;player.tollT=TOLL.slow;
   floatText(player.x,player.y-28,'SLOWED','#e8dcc0',true);log('The toll\'s shockwave rolls over you and your legs go heavy.','#e8dcc0');
   mobSpellHit(m,base*(TOLL.minX+(1-TOLL.minX)*f),'Toll','#e8dcc0')}
 // Candle Wake (Brother Malrec): each time he loses a sixth of his health, a candle in the room flares and a candle wisp drifts
 // slowly toward him; one that reaches him heals him. Kill, snare or root the wisps (they never fight back).
-const WAKE={heal:0.08,reach:12};
-function candleWake(m){m.wakes=m.wakes||0;
+// v0.194 (owner OK'd the draft): he lifts his caged flame and it turns gold (the call), gold motes cross to the candle, its
+// flame stretches and flares, and WAKE.form seconds later the wisp tears free of it. That candle stays dark (a thread of
+// smoke) until its wisp is killed or reaches him, so you can count the wisps still out by the dark candles (owner).
+const WAKE={heal:0.08,reach:12,form:0.5};
+function candleWake(m,dt){m.wakes=m.wakes||0;
   while(m.wakes<5&&m.hp<=m.maxhp*(1-(m.wakes+1)/6)){m.wakes++;
     const A=curArea(),cs=A?A.objs.filter(o=>o.kind==='candle'&&Math.hypot(o.x*T+8-m.hx,o.y*T+8-m.hy)<10*T):[];
-    const c=cs.length?cs[(m.wakes*3)%cs.length]:null,an=rng()*6.283,x=c?c.x*T+8:m.x+Math.cos(an)*70,y=c?c.y*T+12:m.y+Math.sin(an)*50;
-    const sp={type:'cwisp',x:x,y:y,timer:0,mob:null,group:null,lv:[m.lv,m.lv],noRespawn:true},w=spawn(sp);w.lord=m;w.state='drift';
-    burst(x,y-6,'#ffd27a',12,true);floatText(x,y-18,'a candle flares','#ffd27a');
-    log('A candle flares, and a wisp of flame drifts toward '+m.def.name+'! Stop it before it reaches him.','#ffd27a')}}
+    const lit=cs.filter(o=>!o.wisp||o.wisp.dead),pool=lit.length?lit:cs; // a dark candle already has its wisp out
+    const c=pool.length?pool[(m.wakes*3)%pool.length]:null,an=rng()*6.283,x=c?c.x*T+8:m.x+Math.cos(an)*70,y=c?c.y*T+12:m.y+Math.sin(an)*50;
+    (m.wakeQ=m.wakeQ||[]).push({c:c,x:x,y:y,t:WAKE.form});castPlay(m,'wake');wakeFx(m,x,y);
+    log('Brother Malrec lifts his caged flame, and a candle flares! A wisp of flame drifts toward him. Stop it before it reaches him.','#ffd27a')}
+  if(m.wakeQ&&m.wakeQ.length)for(let i=m.wakeQ.length-1;i>=0;i--){const q=m.wakeQ[i];q.t-=dt;if(q.t>0)continue;m.wakeQ.splice(i,1);
+    const sp={type:'cwisp',x:q.x,y:q.y,timer:0,mob:null,group:null,lv:[m.lv,m.lv],noRespawn:true},w=spawn(sp);w.lord=m;w.state='drift';
+    if(q.c){q.c.wisp=w;const A=curArea();if(A)A.flames.forEach(f=>{if(Math.abs(f.x-(q.c.x*T+8))<7&&Math.abs(f.y-(q.c.y*T+10))<6)f.out=w})}}}
 // A candle wisp drifts to its master and melts into him, healing him.
 function wispDrift(m,dt,spd){const L=m.lord;if(!L||L.dead){killQuiet(m);return}
   if(spd>0)pathTo(m,L.x,L.y-4,spd,dt);
-  if(dist(m,L)<WAKE.reach){const n=Math.round(L.maxhp*WAKE.heal);L.hp=Math.min(L.maxhp,L.hp+n);floatText(L.x,L.y-30,'+'+n,'#ffd27a');burst(L.x,L.y-10,'#ffd27a',12);
+  if(dist(m,L)<WAKE.reach){const n=Math.round(L.maxhp*WAKE.heal);L.hp=Math.min(L.maxhp,L.hp+n);floatText(L.x,L.y-30,'+'+n,'#ffd27a');castPlay(L,'wakeheal');wispSink(m,L); // sinks into his chest, his gold trim burns
     log('A candle wisp melts into '+L.def.name+', and he heals for '+n+'.','#ffd27a');killQuiet(m)}}
 // Gone without a kill (no XP, no loot, no log line).
 function killQuiet(m){m.dead=true;m.hp=0;m.sp.timer=Infinity;m.sp.mob=null;if(player.target===m)player.target=null}
 /* ---------- Dungeon 1 boss pass (v0.79, owner Nov 24): wail and vanish, then the finale ---------- */
-// The Drowned Prior and the Bellringer can't be skipped (each holds the way on), and neither dies in his own room: at half
-// health he wails and vanishes (the Prior sinks into his water, the Bellringer into the dark; a proper animation comes
+// The Drowned Prior and the Bellringer can't be skipped (each holds the way on), and neither dies in his own room: at a
+// quarter of his health (v0.194; was half) he wails and vanishes (the Prior sinks into his water, the Bellringer into the dark; a proper animation comes
 // later). That ends his fight: XP, his drop, the lock and seal open, his chest is free. When Brother Malrec dies, both come
 // back to avenge him, toned down (FINALE.hp of their solo health, FINALE.dmg of the damage), and they take turns on one
 // clock (Toll, a gap, Grasp, a gap...), never both winding up at once. The flood rises in from the doorway, and a ring of
 // dry stone round the middle of the sanctum shrinks over FINALE.rise seconds, then holds. Water drags you toward the Prior.
 // Malrec's chest and the way out come after the finale. Die in it: the water sinks back, the two go, and walking back
 // into the sanctum starts it again.
-const VANISH={at:0.5};
+// v0.194 (owner, Nov 28): at a quarter of his health, not half, so it feels close to a kill; a chest pops up where he
+// vanished (his room's guarded chest moves there, or a new one), and the Bellringer's last toll is a real one: the
+// shockwave rolls out and hurts (and slows) like his Toll, just no stun. The animations (BOSS_FX) play where he stood.
+const VANISH={at:0.25,chest:1.5,toll:0.42}; // chest: seconds until it drops in (after the animation); toll: the slam in his animation
 const FINALE={hp:0.5,dmg:0.75,gap:4,first:2.5,pass:3,rise:60,ring:3,drag:10};
 const finale={on:false,done:false,armed:false,turn:'toll',cd:0,mobs:[],L:null,at:null,A:null}; // A = the floor it's on
 function finaleReset(){finale.on=false;finale.done=false;finale.armed=false;finale.mobs=[];finale.L=null;finale.at=null;finale.A=null}
 function vanishMob(m){const prior=!!m.def.grasp;m.casting=null;m.vanished=1;
-  for(let k=0;k<26;k++)parts.push({x:m.x+rr(-6,6),y:m.y+rr(-16,2),vx:rr(-8,8),vy:prior?rr(-4,14):rr(-22,-6),t:0,life:rr(0.6,1.4),col:prior?(k%2?'#9fd8c0':'#33505c'):(k%2?'#2a2630':'#5c5866')});
-  floatText(m.x,m.y-34,'WAIL!','#d8e0ff',true);shake(2,0.3);
+  animBoss(m,prior?'prior_vanish':'bellringer_vanish');shake(2,0.3); // a boss leaving is story: a little shake
+  if(!prior)rings.push({x:m.x,y:m.y,t:-VANISH.toll,life:TOLL.slowR/TOLL.spd+0.25,toll:m,hit:false,last:1}); // his last toll, when the clapper hits the floor
+  vanishChest(m);
   log(prior?cap(m.def.name)+' lets out a drowned wail and sinks into the black water. He is not gone.':cap(m.def.name)+' howls, swings the clapper wide, and melts into the dark. You haven\'t seen the last of him.','#d8e0ff');
-  killMob(m,'vanish');const i=mobs.indexOf(m);if(i>=0)mobs.splice(i,1)}
+  // v0.194: he's out of the fight at once, but the kill itself (XP, his drop, the flood draining, the doors) lands with the
+  // chest once his animation has played, so the water is still there to sink into and nothing spoils the chest. The sim
+  // (logMute) takes it at once. Multiplayer: the host tells the guests now, so their animation starts with his.
+  if(net.role==='host')netKill(m,'vanish');m.vanSent=1;
+  if(logMute)killMob(m,'vanish');else soon.push({t:VANISH.chest,f:()=>killMob(m,'vanish')});
+  const i=mobs.indexOf(m);if(i>=0)mobs.splice(i,1);if(player.target===m)player.target=null}
+// Things that happen a moment later (rules, not looks), counted down in game time (update.js soonTick).
+const soon=[];
+function soonTick(dt){for(let i=soon.length-1;i>=0;i--){const q=soon[i];q.t-=dt;if(q.t<=0){soon.splice(i,1);q.f()}}}
+// The chest that pops up where he vanished, so it feels like a kill: his room's guarded chest if it has one (moved, so
+// there's still only one), otherwise a new one for this run. It drops in once his animation has played (VANISH.chest).
+function vanishChest(m){const A=curArea();if(!A||!A.instance)return;let x=m.x,y=m.y+8;if(blocked(x,y)){x=m.x;y=m.y}if(blocked(x,y)){x=m.hx;y=m.hy}
+  let ch=A.chests.find(c=>!c.open&&Math.hypot(m.hx-c.x,m.hy-c.y)<6*T);
+  if(!ch){ch={open:false,at:0};A.chests.push(ch)}
+  ch.x=x;ch.y=y;ch.tx=Math.floor(x/T);ch.ty=Math.floor(y/T);ch.popAt=time+VANISH.chest;ch.landed=0;ch.near=false}
 // One clock for the finale's two casts: true when it's this kind's turn (or the other one is down) and the gap is over.
 function finaleTurn(kind){if(finale.cd>0)return false;const other=finale.mobs.find(o=>o.def[kind==='toll'?'grasp':'toll']);
   return finale.turn===kind||!other||other.dead}
@@ -627,7 +651,7 @@ function startFinale(x,y,lv){const A=curArea();finale.A=A;finale.on=true;finale.
   ['bellringer','prior'].forEach((t,i)=>{let bx=x+(i?44:-44),by=y+14;if(blocked(bx,by)){bx=x;by=y+14}
     const b=spawn({type:t,x:bx,y:by,timer:0,mob:null,group:'finale',lv:[lv,lv],noRespawn:true});
     b.finale=1;b.noLoot=1;b.maxhp=Math.round(b.maxhp*FINALE.hp);b.hp=b.maxhp;b.state='chase';b.threat.p=1;b.graspCd=99;b.tollCd=99;finale.mobs.push(b);
-    for(let k=0;k<18;k++)parts.push({x:bx+rr(-6,6),y:by+rr(-14,4),vx:rr(-6,6),vy:rr(-20,-4),t:0,life:rr(0.6,1.2),col:i?'#9fd8c0':'#5c5866'})});
+    b.rising=animBoss(b,i?'prior_return':'bellringer_return')}); // v0.194: the Prior rises out of the water, the Bellringer's eyes open in the dark
   shake(3,0.5);log('Brother Malrec falls, and the bell tolls by itself. Out of the dark and the water they come back for him: the Bellringer and the Drowned Prior!','#d8e0ff');
   banner('They return','The Bellringer and the Drowned Prior','#9fd8c0');
   // The flood (an instance only): every open floor tile in the sanctum floods except a ring round the middle. Farthest

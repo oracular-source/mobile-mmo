@@ -130,6 +130,7 @@ function update(dt){
     if(m.casting&&(m.mez>0||m.stun>0||m.fear>0||m.lost>0||m.state!=='chase'||(player.dead&&!m.casting.foe)))interruptCast(m); // foe: casting at your partner (multiplayer) keeps going while you're down
     if(m.mez>0){m.mez-=dt;if(m.mez<=0)log(cap(m.def.name)+' wakes up.','#ffb37a');return;} // asleep: stands still until hit or the mez ends
     if(m.stun>0){m.stun-=dt;return;} // stunned: no moving, no attacking
+    if(m.rising>0){m.rising-=dt;return} // v0.194: a finale boss still coming back up (out of the water, out of the dark)
     const spd=m.def.spd*(m.snare>0?0.5:1)*(m.root>0?0:1)*(1-0.12*(m.chill||0)); // each chill stack: -12% speed
     if(m.state==='drift'){wispDrift(m,dt,spd);return} // a candle wisp drifting to Brother Malrec (v0.63)
     if(m.state==='idle'){
@@ -155,7 +156,7 @@ function update(dt){
       if(m.def.callAt&&rareCall(m,dt,spd))return; // the Pale Rat running for help
       if(m.def.boss&&bossThink(m,dt))return;if(m.dead||pOut)return; // casting: stands still
       // Dungeon 1 (v0.63): healers, the Prior's Grasp of the Deep, the Bellringer's Toll, Malrec's Candle Wake.
-      if(m.def.wake)candleWake(m);
+      if(m.def.wake)candleWake(m,dt);
       if(m.def.heal&&healThink(m,dt))return;if(m.dead||pOut)return;
       if(m.def.grasp&&graspThink(m,dt))return;if(m.dead||pOut)return;
       if(m.def.toll&&tollThink(m,dt))return;if(m.dead||pOut)return;
@@ -174,6 +175,7 @@ function update(dt){
   });
   updateHazards(dt);finaleTick(dt);if(shakeT>0)shakeT=Math.max(0,shakeT-dt);
   for(let i=hands.length-1;i>=0;i--){hands[i].t+=dt;if(hands[i].t>hands[i].life)hands.splice(i,1)}
+  soonTick(dt); // v0.194: a vanished boss's kill lands a moment later
   for(let i=rings.length-1;i>=0;i--){rings[i].t+=dt;if(rings[i].toll)tollWave(rings[i]);if(rings[i].t>rings[i].life)rings.splice(i,1)}
   for(let i=floats.length-1;i>=0;i--){floats[i].t+=dt;if(floats[i].t>(floats[i].life||1.1))floats.splice(i,1)}
   for(let i=pillars.length-1;i>=0;i--){pillars[i].t+=dt;if(pillars[i].t>pillars[i].life)pillars.splice(i,1)}

@@ -67,6 +67,16 @@ SETUP['bowshot']=_fight%('beetle',58,29)+"W.weapon='yewbow';W.casts=[[6,'shoot']
 SETUP['bardlute']=_fight%('beetle',14,7)+"W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt==='rapier'&&ITEMS[k].look===2);W.off='lute';W.casts=[[20,'slash'],[48,'slash'],[78,'smend'],[100,'slash']];W.n=250;"
 CLASS={'bardlute':'bard','bowshot':'ranger','rocktoss':'ranger','bardwhistle':'bard','bardrapier':'bard'}
 for _k in CLASS:AREA[_k]='crossroads'
+# Dungeon 1 boss moves (v0.188): the Prior wails and sinks in his flooded room (W.pre: frames run before filming starts,
+# here so the room has flooded), the Bellringer's last toll and melt into the dark, Malrec's Candle Wake (the call, the
+# flare, the wisp tearing free and its candle going dark), a wisp melting into him, and both coming back in the finale.
+_boss="const m=G.mobs.find(m=>m.type==='%s'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=99;m.tollCd=99;m.graspCd=99;m.bolt=99;W.god=1;"
+SETUP['priorvanish']=_boss%'prior'+"P.x=m.x+46;P.y=m.y+6;P.dir=-1;P.tx=null;W.pre=120;W.focus=m;W.at=8;W.act=()=>{m.hp=m.maxhp*0.24;vanishMob(m)};W.n=105;"
+SETUP['bellvanish']=_boss%'bellringer'+"P.x=m.x+62;P.y=m.y+8;P.dir=-1;P.tx=null;W.at=8;W.act=()=>{m.hp=m.maxhp*0.24;vanishMob(m)};W.n=110;"
+SETUP['candlewake']=_boss%'malrec'+"P.x=m.x+40;P.y=m.y+20;P.dir=-1;P.tx=null;m.healCd=99;W.at=8;W.act=()=>{m.hp=m.maxhp*0.82};W.n=120;"
+SETUP['wakemelt']=_boss%'malrec'+"P.x=m.x+40;P.y=m.y+20;P.dir=-1;P.tx=null;m.healCd=99;m.hp=m.maxhp*0.82;W.pre=165;W.n=50;"
+SETUP['finale']="const m=G.mobs.find(m=>m.type==='malrec'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+20;P.y=m.y+44;P.dir=-1;P.tx=null;W.focus={x:m.x,y:m.y+20};W.at=6;W.act=()=>killMob(m);W.n=80;W.god=1;"
+for _k,_a in {'priorvanish':'dungeon1','bellvanish':'dungeon1_f2','candlewake':'dungeon1_f2','wakemelt':'dungeon1_f2','finale':'dungeon1_f2'}.items():AREA[_k]=_a
 async def main(scene):
   os.makedirs('/tmp/film',exist_ok=True)
   async with async_playwright() as p:
@@ -85,6 +95,7 @@ async def main(scene):
     js='''()=>{const G=__game,P=G.player,W={};simState.busy=true;'''+SETUP[scene]+('W.clean=1;' if CLEAN else '')+'''
       if(scene==='crowd'){}const cv=document.querySelector('canvas'),out=[];const dt=1/30;
       if('weapon' in W){if(W.weapon)inv.equip.weapon=W.weapon;else delete inv.equip.weapon}if('off' in W){if(W.off)inv.equip.offhand=W.off;else delete inv.equip.offhand}if(W.song)P.songNext=W.song;
+      for(let i=0;i<(W.pre||0);i++){if(W.god)P.hp=P.maxhp;time+=dt;update(dt)}if(W.preAct)W.preAct();floats.length=0;
       for(let i=0;i<W.n;i++){if(W.god)P.hp=P.maxhp;if(i===W.at&&W.act)W.act();
         (W.casts||[]).forEach(([f,id])=>{if(f===i){P.gcd=0;P.cds[id]=0;P.mp=999;P.target=W.focus&&G.mobs.find(m=>!m.dead)||P.target;cast(ABI[id],true)}});time+=dt;update(dt);if(W.clean)floats.length=0;render();out.push(cv.toDataURL())}
       return out}'''.replace("scene==='crowd'","true")

@@ -184,6 +184,7 @@ def candle_wake(S):
         s = {(x, y - dy): ({'f': 'F', 'F': 'E', 'c': 'y'}.get(c, c) if gold else c) for (x, y), c in staff.items()}
         return reoutline(over(over(body, s), {(16, 10 - dy): 'w', (17, 10 - dy): 'w', (16, 11 - dy): 'w'}))
     call = lifted(2, True); cage = (21, 2)
+    candle_wake.call = (call, pal)  # used by game_data(): his call pose, and the lit trim below
     # Three candles on a 16 x 16 tile, as the game draws them (js/area.js 'candle'), standing 22 px to his right.
     ox, oy = 40, h - 15
     cand = [(4, 10, 3), (9, 12, 4), (12, 9, 2)]
@@ -216,7 +217,7 @@ def candle_wake(S):
     tiny = [".5.", "575", ".5."]
     motes = lambda t: {(round(cage[0] + (tall[0] - cage[0]) * u), round(cage[1] + (tall[1] - 6 - cage[1]) * u + math.sin(u * 3.1) * -6)): '7' if j % 2 else '6'
                        for j, u in enumerate([t - 0.12, t - 0.06, t]) if 0 <= u <= 1}
-    lit = recolour(ready, {'y': 'Y', 'Y': 'E', 'o': 'y'})
+    lit = recolour(ready, {'y': 'Y', 'Y': 'E', 'o': 'y'}); candle_wake.lit = lit
     glowmotes = lambda i: {(2 + (i * 5 + j * 7) % 18, h - 3 - (j * 4 + i * 3) % 12): '7' if j % 2 else '6' for j in range(6)}
     def sc(m, c, extra=None, ms=150, lab=''):
         b = over(c, m)  # Malrec in front of nothing; the candles are off to his right, never overlapping
@@ -251,10 +252,59 @@ def build():
     d['candle_wake'] = candle_wake(S)
     return d, S
 
-if __name__ == '__main__':
+if __name__ == '__main__' and '--game' not in sys.argv:
     from family_anims_draft import sheet
     d, S = build()
     out = os.path.join(ROOT, 'art/drafts/boss-moves-draft1.json')
     json.dump(d, open(out, 'w'), separators=(',', ':'))
     sheet(d, out.replace('.json', '.png'))
     print('wrote', out)
+
+# ---------- into the game (owner OK'd draft 1, Nov 28: "those all look really good") ----------
+# python3 tools/boss_moves_draft.py --game  writes BOSS_FX into js/data/sprites.js:
+#   BOSS_FX.deaths  frame animations played where the boss stood (js/anim.js 'flip'): prior_vanish, prior_return,
+#                   bellringer_vanish, bellringer_return. Empty frames (still water, gone) are dropped: the fade does that.
+#   BOSS_FX.casts   Malrec's Candle Wake poses, merged into MOB_CASTS.malrec: wake (the call) and wakeheal (trim burns).
+# Frames with their own palettes (the Bellringer going dark) are folded into one palette per animation.
+KEYS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789' + ''.join(chr(0xC0 + i) for i in range(300))  # one character per colour (the dark fade needs many)
+
+def unify(frs):
+    cols, out = {}, []
+    for f in frs:
+        px = []
+        for x, y, c in f['px']:
+            col = f['pal'].get(c, '#ff00ff')
+            if col not in cols: cols[col] = KEYS[len(cols)]
+            px.append([x, y, cols[col]])
+        out.append(dict(f, px=px))
+    return {k: c for c, k in cols.items()}, out
+
+def game_data():
+    from mob_attack_draft import to_pose
+    d, S = build(); deaths = {}
+    sizes = {'prior': S['MONASTERY_SPR']['prior'], 'bellringer': S['MONASTERY_SPR']['bellringer']}
+    for key in ('prior_vanish', 'prior_return', 'bellringer_vanish', 'bellringer_return'):
+        rows = sizes[key.split('_')[0]]; w, h = len(rows[0]), len(rows)
+        frs = [f for f in d[key] if f['px']]
+        frs = frs[1:] if key.endswith('vanish') else frs[:-1]  # vanish: from the moment it starts; return: up to his first real frame
+        pal, frs = unify(frs)
+        deaths[key] = {'t': [round(f['ms'] / 1000, 3) for f in frs], 'pal': pal, 'f': [to_pose(f, w, h) for f in frs]}
+    rows = S['UNDEAD_SPR']['malrec']; w, h = len(rows[0]), len(rows)
+    call, pal = candle_wake.call; lit = candle_wake.lit
+    glint = lambda i: {(22, 0 - i): '7', (20, 1 + i): '6'}
+    def cast(frs):
+        p2, frs = unify(frs)
+        return {'pal': p2, 'h': [], 'r': [to_pose(f, w, h) for f in frs], 'rt': [round(f['ms'] / 1000, 3) for f in frs]}
+    wake = cast([frame(over(call, glint(0)), pal, 180, ''), frame(over(call, glint(1)), pal, 180, ''), frame(call, pal, 140, '')])
+    heal = cast([frame(lit, pal, 160, ''), frame(lit, pal, 160, ''), frame(recolour(grid_to_px(rows), {'y': 'Y'}), pal, 160, '')])
+    return {'deaths': deaths, 'casts': {'malrec': {'wake': wake, 'wakeheal': heal}}}
+
+if __name__ == '__main__' and '--game' in sys.argv:
+    data = game_data()
+    block = ('// BOSS_FX (from tools/boss_moves_draft.py --game, owner OK Nov 28): the Prior and the Bellringer vanishing and\n'
+             '// coming back (frame animations), Malrec\'s Candle Wake poses (merged into MOB_CASTS.malrec in render.js).\n'
+             'const BOSS_FX=' + json.dumps(data, separators=(',', ':')) + ';\n// /BOSS_FX\n')
+    p = os.path.join(ROOT, 'js/data/sprites.js'); s = open(p).read()
+    a = s.find('// BOSS_FX'); b = s.find('// /BOSS_FX\n')
+    s = (s[:a] + block + s[b + len('// /BOSS_FX\n'):]) if a >= 0 and b > a else s.rstrip('\n') + '\n' + block
+    open(p, 'w').write(s); print('wrote BOSS_FX into js/data/sprites.js', len(block) // 1024, 'KB')

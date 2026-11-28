@@ -452,7 +452,8 @@ function authSendMobs(dt){authMobT-=dt;authRosterT-=dt;if(authMobT>0)return;auth
         m.casting&&m.casting.dur?[String(m.casting.name||'').slice(0,20),nr1(m.casting.t),nr1(m.casting.dur)]:0])});
     if(l.length)netTo(p.id,{t:'m',l:l});if(roster)netTo(p.id,{t:'mr',l:live.map(m=>m.nid)})})}
 // Called from killMob (combat.js): everyone in the area gets the kill (their own XP and loot).
-function netKill(m,how){if(net.role==='host'&&net.shared&&m.nid!=null)netZone({t:'k',i:m.nid,v:how==='vanish'?1:0})}
+function netKill(m,how){if(m.vanSent)return; // a vanish was sent the moment it started (world.js vanishMob)
+  if(net.role==='host'&&net.shared&&m.nid!=null)netZone({t:'k',i:m.nid,v:how==='vanish'?1:0})}
 // A monster swings: the player it hit takes it on their phone ('mh'); the rest just see the swing ('sw').
 function netSwing(m,v){if(net.role!=='host'||!net.shared||m.nid==null)return;const g=targetId(v);
   if(v&&v.net)netTo(v.id,{t:'mh',i:m.nid});netZone({t:'sw',i:m.nid,g:g},v&&v.net?v.id:null)}
