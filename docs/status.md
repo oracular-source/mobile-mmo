@@ -2,11 +2,11 @@
 
 **Read this first.** Updated on every push and copied into the claude.ai Project on every push (the bigger docs at least every 3 pushes), so a chat that can't reach GitHub still knows the current state. The full detail lives in `docs/board.md`.
 
-**Live version: v0.202** (Nov 28, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.203** (Nov 28, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Showcases (Nov 28):** working showcase = every clip (artifact "Ashfen Hollow working showcase"); public showcase = curated reel (artifact "Ashfen Hollow", page `tools/showcase/public/index.html`), all picks re-filmed clean (no names, no numbers). **Showcase video draft 1** (31 s, `tools/showcase/reel.py video`) on the working showcase: owner to watch and bring notes; research in `docs/research/showcase.md`.
 
-**App icon (Nov 28):** draft 1 on the review page "App icon draft 1" (7 Necromancer options); owner to pick, then swap the icon files.
+**App icon (Nov 28):** v0.203 new icon, option E (Necromancer and his skeleton); owner to re-add the home-screen shortcut and look.
 
 ## Lanes: last shipped → next pickup
 | Lane (start phrase) | Last shipped | Next pickup |
