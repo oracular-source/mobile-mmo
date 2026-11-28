@@ -216,7 +216,7 @@ function fxDrawLit(){
     boneGlow(bx,by,5+p*5,0.12+p*0.18);
     if(Math.random()<0.3+p*0.5){const a=fr(0,6.3),r=fr(8,14);parts.push({x:bx+Math.cos(a)*r,y:by+Math.sin(a)*r,vx:-Math.cos(a)*r*2.5,vy:-Math.sin(a)*r*2.5,t:0,life:0.35,col:'#b48cff'})}
     drawBone(bx,by,(-0.6-p*0.7)*m.dir,12)}
-  fxo.forEach(f=>{if(f.k==='wake')wakeDraw(f);else if(f.k==='sink')sinkDraw(f);else if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f)});
+  fxo.forEach(f=>{if(f.k==='wake')wakeDraw(f);else if(f.k==='sink')sinkDraw(f);else if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f);else if(f.k==='imp')impDraw(f)});
   fxo.forEach(f=>{
     if(f.k==='bone'){const pos=q=>{const p=Math.min(1,q/f.life);return[f.x0+(f.tx-f.x0)*p,f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*14]};
       const p=Math.min(1,f.t/f.life),[bx,by]=pos(f.t);
@@ -243,7 +243,10 @@ function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.pos
   if(!k)return;
   if(phys)player.fightT=time; // the Bard slings his lute on his back while he fights (render.js offKey)
   player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:null};
-  if(main&&phys&&weaponShown()&&CLS!=='bard')player.aura={t0:time}; // no aura on the Bard's rapier draw: at his hip it read as a red orb (owner, Nov 28) // basic attack: a tiny aura round the weapon in the class colour; never bare-handed (owner, Nov 28)
+  // Weapon aura in the class colour on every weapon hit, never bare-handed (owner, Nov 28); no aura on the Bard's rapier
+  // draw (at his hip it read as a red orb). How big it gleams is set a moment later by the hit itself (swingHit).
+  if(phys&&!(a.beam&&!a.shot)&&weaponShown()&&CLS!=='bard')player.aura={t0:time,tier:0,crit:false};
+  if(phys){const T=player.pose.T||PPOSE[k];player.swing={t0:time,wk:swingKind(a),del:T[0]+(a.shot&&hasBow()?ARROW_T:0),hits:[]}}
   if(k==='cast'&&!(a.cast>0)&&!a.melee)player.flash={a:a,t0:time}; // instant spell: a short glow at the staff tip, sized by its mana
   if(main||!a.melee||bareHanded())return; // plain main attack; spells keep their own looks; bare-handed punches stay plain (owner, Nov 28)
   // Ability flair, small for now.
@@ -278,10 +281,75 @@ function castGlowDraw(o){const c=(o||player).castTip;if(!c)return;const p=c.p,T=
 // Weapon aura (character lane, owner Nov 28; first step of "Hits that grow with damage"): every basic attack, melee too,
 // lights a very small soft glow round the weapon's head in the class colour. It rises through the wind-up, peaks on the
 // strike and fades. Tiny on purpose: it happens constantly; it can grow later (big hits, the gleam idea on the board).
-const AURA={r:3,a:0.55,t:PPOSE.main[0]+PPOSE.main[1]+0.12}; // radius px, peak strength, seconds
-function auraDraw(o){const c=(o||player).atkTip;if(!c)return;const s=Math.sin(Math.PI*Math.min(1,c.p));
-  lx.globalCompositeOperation='lighter';lx.globalAlpha=AURA.a*s;lx.drawImage(castGlowStamp(AURA.r,c.col),c.x-AURA.r,c.y-AURA.r);
-  lx.globalCompositeOperation='source-over';lx.globalAlpha=1}
+const AURA={r:3,a:0.55,t:PPOSE.main[0]+PPOSE.main[1]+0.12}; // radius px, peak strength, seconds (a normal hit)
+// Big-hit gleam (character lane, owner Nov 27-28: "a big hit gleams brighter on the wind-up, like a RuneScape XP drop").
+// The hit is already rolled when the swing starts, so the aura knows how big it will be: a normal hit keeps the tiny
+// aura; a big hit (GLEAM tier 1) glows wider and brighter with a white core; the biggest (tier 2) adds a small cross of
+// light. A crit adds a quick four-point glint at the peak. It peaks as the weapon lands, then fades.
+const GLEAM={r:[3,5,7],a:[0.55,0.8,1],t:[1,1.25,1.5]};
+const auraT=au=>AURA.t*GLEAM.t[(au&&au.tier)||0];
+function auraDraw(o){const c=(o||player).atkTip;if(!c)return;const T=c.tier||0,p=Math.min(1,c.p),r=GLEAM.r[T];
+  const s=T?(p<0.3?p/0.3:1-(p-0.3)/0.7):Math.sin(Math.PI*p); // a big hit swells fast on the wind-up and peaks as it lands
+  lx.globalCompositeOperation='lighter';lx.globalAlpha=GLEAM.a[T]*s;lx.drawImage(castGlowStamp(r,c.col),c.x-r,c.y-r);lx.globalCompositeOperation='source-over';
+  if(T>=1){lx.globalAlpha=Math.min(1,s*1.3);lx.fillStyle='#fffbe8';lx.fillRect(c.x,c.y,1,1);
+    if(T===2&&s>0.4){lx.globalAlpha=Math.min(1,(s-0.4)*2.5);lx.fillRect(c.x-1,c.y,3,1);lx.fillRect(c.x,c.y-1,1,3)}}
+  if(c.crit&&p>0.15&&p<0.55){const g=1-Math.abs(p-0.35)/0.2,n=T===2?3:2;lx.globalAlpha=Math.max(0,g);lx.fillStyle='#fffbe8'; // crit glint
+    for(let i=2;i<=n+1;i++){lx.fillRect(c.x-i,c.y,1,1);lx.fillRect(c.x+i,c.y,1,1);lx.fillRect(c.x,c.y-i,1,1);lx.fillRect(c.x,c.y+i,1,1)}}
+  lx.globalAlpha=1}
+
+// ---------- Impacts: one per weapon, growing with the hit (character lane, owner Nov 28) ----------
+// No stock sparkle on any hit. Each weapon lands its own way, sized by how big the hit is next to your normal hit:
+// fists kick up a dust puff, a sword leaves a short cut line, a dagger two quick nicks, a rapier a pinpoint glint, a mace
+// a thud ring, a spear a streak out the far side, an arrow sticks in and quivers. Three sizes (IMP tier 0 normal, 1 big,
+// 2 biggest). No flinch and no white flash on the target (owner: too intrusive). Looks only: nothing here touches rng().
+let impForce=null; // filming and review only: {tier, crit} forces the next hits' size
+function swingKind(a){if(a.shot)return hasBow()?'bow':null; // no bow: the thrown rock has its own dust (rockDraw)
+  if(a.beam)return a.icon==='rock'?'fist':'dagger'; // Throw Stone puffs, Throwing Knife nicks
+  if(!weaponShown())return 'fist';const cw=CLASS_WEAPON[CLS];return cw?cw[0]:'fist'}
+// Your normal hit on this mob: the main attack's average damage with your stats and its armor.
+function normHit(m){const a0=ABI[loadout[0]];if(!a0||!a0.dmg)return 0;return at(a0.dmg)*(a0.melee||a0.bow?meleeMult():spellMult())*(1-m.def.armor)}
+function hitTier(m,dmg){const n=normHit(m),r=n>0?dmg/n:1;return r>=2.4?2:r>=1.45?1:0}
+// Called by hitMob for each of your direct hits. Only weapon swings that just started (this same moment) count.
+function swingHit(m,dmg,crit){const s=player.swing;if(!s||s.t0!==time||!s.wk||logMute)return;
+  let tier=hitTier(m,dmg);if(impForce){tier=impForce.tier;crit=!!impForce.crit}
+  const au=player.aura;if(au&&au.t0===time){au.tier=Math.max(au.tier,tier);au.crit=au.crit||crit}
+  const n=s.hits.filter(x=>x===m).length;s.hits.push(m); // Flurry and the like: the second punch lands a beat later
+  const dx=m.x-player.x,dy=m.y-player.y,d=Math.hypot(dx,dy)||1,img=IMG[m.def.img],h=Math.min(22,(img&&img.h)||14);
+  const w=Math.min(10,((img&&img.w)||12)>>1),hit=s.wk==='spear'||s.wk==='bow'?0:Math.max(2,w-3); // land on the near side of the body, where the weapon meets it
+  fxo.push({k:'imp',wk:s.wk,m:m,ox:-dx/d*hit,oy:-Math.round(h*0.45),ux:dx/d,uy:dy/d,dir:dx<0?-1:1,tier:tier,t:-(s.del+n*0.07),life:IMP_LIFE[s.wk][tier],sd:Math.random()*6})}
+const IMP_LIFE={fist:[0.3,0.38,0.48],sword:[0.2,0.24,0.3],dagger:[0.16,0.2,0.26],rapier:[0.18,0.24,0.3],mace:[0.26,0.34,0.44],spear:[0.2,0.25,0.32],bow:[0.45,0.55,0.7]};
+const ipx=(x,y)=>lx.fillRect(Math.round(x),Math.round(y),1,1);
+function impDraw(f){if(f.t<0)return;const p=Math.min(1,f.t/f.life),T=f.tier,x=f.m.x+f.ox,y=f.m.y+f.oy,fade=Math.max(0,1-p);
+  if(f.wk==='fist'){ // a dust puff: specks burst out and drift up; bigger hits throw more, farther, and a ring at the feet
+    const n=[6,9,13][T],R=[4,6,9][T];
+    if(p<0.35){lx.globalAlpha=(0.35-p)/0.35*0.9;lx.fillStyle='#d8ccb0';lx.fillRect(Math.round(x)-1,Math.round(y)-1,T?3:2,T?3:2)} // the puff itself, for a moment
+    for(let i=0;i<n;i++){const an=f.sd+i/n*6.283,r=1+R*Math.sqrt(p)*(i%2?0.7:1);lx.globalAlpha=fade;lx.fillStyle=i%3?'#c8bc9e':'#8a8070';ipx(x+Math.cos(an)*r,y+Math.sin(an)*r*0.7-p*2)}
+    if(T===2){lx.fillStyle='#8a8070';for(let i=0;i<8;i++){const an=i/8*6.283,r=3+p*7;lx.globalAlpha=fade*0.6;ipx(f.m.x+Math.cos(an)*r,f.m.y+Math.sin(an)*r*0.35)}}}
+  else if(f.wk==='sword'){ // a short cut line slashing down across the body, drawn fast then fading; longer and thicker for big hits
+    const L=[6,8,11][T],q=Math.min(1,p*4),n=Math.round(L*q),ax=0.7*f.dir,ay=0.7;lx.fillStyle='#f2eee0';
+    for(let i=0;i<n;i++){const k=i-L/2;lx.globalAlpha=fade*(0.45+0.55*i/L);ipx(x-ax*k*-1,y+ay*k);if(T===2)ipx(x-ax*k*-1+f.dir,y+ay*k)}
+    if(T>=1&&q>=1){lx.globalAlpha=fade;lx.fillStyle='#fffbe8';ipx(x+ax*L/2,y+ay*L/2)}}
+  else if(f.wk==='dagger'){ // quick little nicks, side by side: two, three, then crossed
+    const n=[2,3,3][T];lx.fillStyle='#e8ecf4';lx.globalAlpha=fade;
+    for(let j=0;j<n;j++){if(p<j*0.15)continue;const cx=x+(j-(n-1)/2)*2*f.dir,cy=y+(j%2?1:-1);ipx(cx-f.dir,cy-2);ipx(cx,cy-1);ipx(cx+f.dir,cy);if(T===2&&j===1){ipx(cx-f.dir,cy);ipx(cx+f.dir*2,cy+1)}}}
+  else if(f.wk==='rapier'){ // a pinpoint: one bright point that flares into a little star, bigger for bigger hits
+    const A=[2,3,4][T],g=p<0.3?p/0.3:fade/0.7;lx.fillStyle='#fff4f8';lx.globalAlpha=Math.min(1,g);ipx(x,y);
+    for(let i=1;i<=A;i++){lx.globalAlpha=Math.min(1,g)*(1-i/(A+1.5));ipx(x-i,y);ipx(x+i,y);ipx(x,y-i);ipx(x,y+i)}
+    if(T===2){lx.globalAlpha=Math.min(1,g)*0.5;ipx(x-1,y-1);ipx(x+1,y-1);ipx(x-1,y+1);ipx(x+1,y+1)}}
+  else if(f.wk==='mace'){ // a thud ring spreading flat from the body; the biggest also knocks a second ring and dust off the ground
+    const ring=(r,a)=>{lx.globalAlpha=a;const k=Math.max(8,Math.round(r*3));for(let i=0;i<k;i++){const an=i/k*6.283;ipx(x+Math.cos(an)*r,y+2+Math.sin(an)*r*0.45)}};
+    lx.fillStyle='#e8e2cf';ring(2+[4,6,9][T]*Math.sqrt(p),fade);
+    if(T===2&&p>0.2){const q=(p-0.2)/0.8;ring(2+11*Math.sqrt(q),(1-q)*0.5);lx.fillStyle='#8a8070';for(let i=0;i<6;i++){const an=i/6*6.283+f.sd;lx.globalAlpha=(1-q)*0.7;ipx(f.m.x+Math.cos(an)*(3+q*6),f.m.y-q*3+Math.sin(an)*1.5)}}}
+  else if(f.wk==='spear'){ // the thrust carries on out the far side of the body: a streak along the jab, longer for bigger hits
+    const L=[5,7,10][T],q=Math.min(1,p*3),n=Math.round(L*q);lx.fillStyle='#eef2f0';
+    for(let i=0;i<n;i++){lx.globalAlpha=fade*(1-i/(L+1))*(T?1:0.8);ipx(x+f.ux*(2+i),y+f.uy*(2+i)*0.5)}
+    lx.globalAlpha=fade;ipx(x-f.ux,y);if(T===2){ipx(x+f.ux*(2+n),y+f.uy*(2+n)*0.5-1);ipx(x+f.ux*(2+n),y+f.uy*(2+n)*0.5+1)}}
+  else if(f.wk==='bow'){ // the arrow sticks in, tail out toward you, and quivers; bigger hits sink it deeper and shake it longer
+    const wob=Math.round(Math.sin(f.t*55)*(1-p)*[1,1,1.5][T]),ux=-f.ux,uy=-f.uy*0.6,dep=T;lx.globalAlpha=p>0.75?(1-p)/0.25:1;
+    lx.fillStyle='#9a7448';for(let i=1+dep;i<4+dep;i++)ipx(x+ux*(i-dep)+(i>2?wob:0)*-uy,y+uy*(i-dep)+(i>2?wob:0)*ux);
+    lx.fillStyle='#e8e2cf';ipx(x+ux*4+wob*-uy,y+uy*4+wob*ux);
+    if(T>=1&&p<0.35){lx.fillStyle='#d8d0bc';lx.globalAlpha=(0.35-p)/0.35;for(let i=0;i<T*2+1;i++){const an=f.sd+i*2.1;ipx(x+Math.cos(an)*(1+p*8),y+Math.sin(an)*(1+p*5))}}}
+  lx.globalAlpha=1}
 // Ability flair drawing (in the world, before the lighting, like the mob slashes).
 function playerFxDraw(f){const p=f.t/f.life;
   if(f.k==='parc'){lx.fillStyle='#f2eee0';const base=f.dir>0?0:Math.PI; // a thin arc sweeping round in front, top to bottom
@@ -316,7 +384,8 @@ function noteDraw(f){if(f.t<0)return;const p=f.t/f.life,x=Math.round(f.x+f.dir*p
 
 // A Ranger's arrow (owner, Nov 28): leaves the bow at the release (after the draw) and flies straight and fast to the
 // target: a 4-pixel shaft with a steel head (tinted for a special shot, e.g. Ensnaring Shot's teal), then it's gone.
-function arrowFly(t,tint){fxo.push({k:'arrow',x0:player.x+player.dir*8,y0:player.y-11,tx:t.x,ty:t.y-6,t:-RSHOT[0],life:0.12,col:tint||'#d8dde4'})}
+const ARROW_T=0.12; // seconds the arrow is in the air
+function arrowFly(t,tint){fxo.push({k:'arrow',x0:player.x+player.dir*8,y0:player.y-11,tx:t.x,ty:t.y-6,t:-RSHOT[0],life:ARROW_T,col:tint||'#d8dde4'})}
 function arrowDraw(f){if(f.t<0)return;const p=Math.min(1,f.t/f.life),dx=f.tx-f.x0,dy=f.ty-f.y0,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,
   x=f.x0+dx*p,y=f.y0+dy*p;lx.fillStyle='#9a7448';for(let i=1;i<4;i++)lx.fillRect(Math.round(x-ux*i),Math.round(y-uy*i),1,1);
   lx.fillStyle=f.col;lx.fillRect(Math.round(x),Math.round(y),1,1);lx.fillStyle='#e8e2cf';lx.fillRect(Math.round(x-ux*4),Math.round(y-uy*4),1,1)}

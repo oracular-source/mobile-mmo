@@ -66,6 +66,14 @@ SETUP['bardrapier']=_fight%('beetle',14,7)+"W.weapon=Object.keys(ITEMS).find(k=>
 SETUP['bowshot']=_fight%('beetle',58,29)+"W.weapon='yewbow';W.casts=[[6,'shoot'],[34,'shoot'],[62,'ensnare']];W.n=90;"
 SETUP['bardlute']=_fight%('beetle',14,7)+"W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt==='rapier'&&ITEMS[k].look===2);W.off='lute';W.casts=[[20,'slash'],[48,'slash'],[78,'smend'],[100,'slash']];W.n=250;"
 CLASS={'bardlute':'bard','bowshot':'ranger','rocktoss':'ranger','bardwhistle':'bard','bardrapier':'bard'}
+# Impacts and the big-hit gleam (character lane, v0.198): the main attack four times: normal, big, biggest, biggest crit
+# (sizes forced with impForce so every weapon shows all three). W.casts entries: [frame, ability, tier, crit].
+_wpn="W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===CLASS_WEAPON[CLS][0]&&ITEMS[k].look===2);"
+for _c,_ab,_g in [('monk','palm',13),('warrior','strike',14),('rogue','stab',13),('bard','slash',14),('paladin','pstrike',14),('shaman','jab',15),('ranger','shoot',58)]:
+  SETUP['imp_'+_c]=_fight%('beetle',_g,_g//2)+("W.weapon='';" if _c=='monk' else ("W.weapon='yewbow';" if _c=='ranger' else _wpn))+\
+    "const _A=curArea();_A.tint=_A.tint||'film';AREA_TINT[_A.tint]=Object.assign({col:'0,0,0'},AREA_TINT[_A.tint],{amb:0.86});"+\
+    "W.hold=1;W.casts=[[8,'%s',0],[40,'%s',1],[72,'%s',2],[104,'%s',2,1]];W.n=134;"%(_ab,_ab,_ab,_ab)
+  CLASS['imp_'+_c]=_c
 for _k in CLASS:AREA[_k]='crossroads'
 # Dungeon 1 boss moves (v0.188): the Prior wails and sinks in his flooded room (W.pre: frames run before filming starts,
 # here so the room has flooded), the Bellringer's last toll and melt into the dark, Malrec's Candle Wake (the call, the
@@ -98,8 +106,8 @@ async def main(scene):
       if(scene==='crowd'){}const cv=document.querySelector('canvas'),out=[];const dt=1/30;
       if('weapon' in W){if(W.weapon)inv.equip.weapon=W.weapon;else delete inv.equip.weapon}if('off' in W){if(W.off)inv.equip.offhand=W.off;else delete inv.equip.offhand}if(W.song)P.songNext=W.song;
       for(let i=0;i<(W.pre||0);i++){if(W.god)P.hp=P.maxhp;time+=dt;update(dt)}if(W.preAct)W.preAct();floats.length=0;
-      for(let i=0;i<W.n;i++){if(W.god)P.hp=P.maxhp;if(i===W.at&&W.act)W.act();
-        (W.casts||[]).forEach(([f,id])=>{if(f===i){P.gcd=0;P.cds[id]=0;P.mp=999;P.target=W.focus&&G.mobs.find(m=>!m.dead)||P.target;cast(ABI[id],true)}});time+=dt;update(dt);if(W.clean)floats.length=0;render();out.push(cv.toDataURL())}
+      for(let i=0;i<W.n;i++){if(W.god)P.hp=P.maxhp;if(W.hold)G.mobs.forEach(m=>{if(!m.dead)m.root=99});if(i===W.at&&W.act)W.act();
+        (W.casts||[]).forEach(([f,id,tier,crit])=>{if(f===i){P.gcd=0;P.cds[id]=0;P.mp=999;P.target=W.focus&&G.mobs.find(m=>!m.dead)||P.target;impForce=tier==null?null:{tier:tier,crit:crit};cast(ABI[id],true);impForce=null}});time+=dt;update(dt);if(W.clean)floats.length=0;render();out.push(cv.toDataURL())}
       return out}'''.replace("scene==='crowd'","true")
     shots=await pg.evaluate(js)
     for i,s in enumerate(shots): open(f'/tmp/film/{scene}{i:03d}.png','wb').write(base64.b64decode(s.split(',')[1]))

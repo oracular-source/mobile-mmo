@@ -1,5 +1,75 @@
 [
  {
+  "file": "v0.205-impact-monk.gif",
+  "title": "Fists: dust puff",
+  "version": "v0.205",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). Bare fists kick up a puff of dust where they land; bigger hits throw it wider, and the biggest leave a ring of dust at the feet. No weapon, so no gleam."
+ },
+ {
+  "file": "v0.205-impact-warrior.gif",
+  "title": "Sword: cut line",
+  "version": "v0.205",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). A short cut line slashes down across the body; longer and thicker for bigger hits. The sword gleams brighter on the wind-up when a big hit is coming; a crit adds a four-point glint."
+ },
+ {
+  "file": "v0.205-impact-rogue.gif",
+  "title": "Dagger: quick nicks",
+  "version": "v0.205",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). Two quick nicks, three for a big hit, crossed for the biggest. Gleam on the wind-up as on every weapon."
+ },
+ {
+  "file": "v0.205-impact-bard.gif",
+  "title": "Rapier: pinpoint",
+  "version": "v0.205",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). One bright point that flares into a little star where the tip goes in; bigger star for bigger hits. (The Bard still has no aura on his rapier.)"
+ },
+ {
+  "file": "v0.205-impact-paladin.gif",
+  "title": "Mace: thud ring",
+  "version": "v0.205",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). A flat ring spreads out from the body; the biggest hit knocks a second ring and some dust off the ground."
+ },
+ {
+  "file": "v0.205-impact-shaman.gif",
+  "title": "Spear: through and out",
+  "version": "v0.205",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). The jab carries on out the far side of the body as a short streak; longer for bigger hits."
+ },
+ {
+  "file": "v0.205-impact-ranger.gif",
+  "title": "Bow: arrow sticks",
+  "version": "v0.205",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). The arrow sticks in, tail toward you, and quivers; bigger hits sink it deeper, shake it longer and chip a few splinters. The bow gleams on the draw for a big shot."
+ },
+ {
+  "title": "Impacts and the big-hit gleam: questions",
+  "version": "v0.205",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Answer in the chat, by number. The game picks the size from how hard the hit is next to your normal hit.",
+  "ask": [
+   "Do the seven impacts read as their weapon (fist dust, sword cut, dagger nicks, rapier pinpoint, mace ring, spear streak, arrow stuck in)? Any to redo?",
+   "Three sizes: is the gap between normal, big and biggest clear enough, or should big hits go bigger?",
+   "The gleam now shows on every weapon hit, abilities too (it used to be basic attacks only). Keep it on abilities?",
+   "Crit glint (the little four-point star at the peak): keep, smaller, or drop?",
+   "Where the gleam sits: on the weapon as it winds up (often above the head for the Rogue and Warrior). Good, or lower, at the hand?"
+  ]
+ },
+ {
   "tag": "Draft: gear looks 3",
   "version": "v0.204 slot looks draft 3, questions",
   "date": "2026-11-28",

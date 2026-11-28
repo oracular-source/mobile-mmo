@@ -75,6 +75,7 @@ function hitMob(m,dmg,kind,label,src){
   // Crit (stats pass): your own direct hits only (not DoT ticks, songs, shields or pets), on your own phone.
   let crit=false;if(!src&&kind!=='dot'&&kind!=='song'&&kind!=='shield'&&rng()<critChance()){crit=true;dmg*=CRIT.x}
   dmg=Math.max(1,Math.round(dmg));
+  if(!src&&(kind==='direct'||kind==='shatter'))swingHit(m,dmg,crit); // looks only: the weapon's gleam and impact, sized by this hit (js/anim.js)
   if(m.mirror){mirrorHit(m,dmg,kind,label,src);return} // guest: a copy of the host's monster; the host applies the hit
   m.hp-=dmg;
   if(ally){m.adm=(m.adm||0)+dmg;floatText(m.x,m.y-18,String(dmg),'#9fd8ff',0,'small');engage(m,false,m._af||'?')} // _af: which player (js/net.js authIn)
