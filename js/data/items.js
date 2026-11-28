@@ -72,6 +72,7 @@ const ITEMS={
   b1helm:{name:"Skeleton King's Helm",slot:'head',rar:'named',ac:4,sta:2,wis:2,value:110,cls:'knight',retired:1},
   b1circlet:{name:"Skeleton King's Circlet",slot:'head',rar:'named',ac:1,int:3,wis:2,value:110,cls:'caster',retired:1},
   // Batch 2 (v0.18). Magician wears caster gear; Shaman wears caster gear plus its own. ranger, monk, shaman, bard = that class only.
+  frayedbow:{name:'Frayed Shortbow',slot:'weapon',rar:'common',value:1,cls:'ranger',wt:'bow',look:1,starter:1}, // the Ranger's starting bow: no stats, never drops (owner, Nov 28)
   hbow:{name:'Hunting Bow',slot:'weapon',rar:'common',str:1,value:8,cls:'ranger',wt:'bow',look:1},
   rjerkin:{name:'Trail Jerkin',slot:'chest',rar:'common',ac:2,str:1,value:10,cls:'ranger'},
   yewbow:{name:'Yew Longbow',slot:'weapon',rar:'uncommon',str:3,sta:1,value:40,cls:'ranger',wt:'bow',look:2},

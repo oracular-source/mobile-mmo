@@ -112,11 +112,11 @@ const CLASSES={
     loadout:['shoot','mark','ensnare','trap','disengage','salve','volley','rapid'],abilities:[
     {id:'shoot',icon:'arrow',name:'Shoot',short:'Shoot',lvl:1,mana:0,cast:0,cd:null,range:80,col:'#e8e2cf',tgt:1,tag:'Ranged, on the move',kind:'nuke',dmg:[7,2.8],melee:1,shot:1,beam:'#e8e2cf'},
     {id:'mark',icon:'target',name:"Hunter's Mark",short:'Mark',lvl:1,mana:4,cast:0,cd:[6,4,0.2],range:80,col:'#ffb37a',tgt:1,tag:'+20% damage on it',kind:'mark',mark:1.2},
-    {id:'ensnare',icon:'boot',name:'Ensnaring Shot',short:'Snare',lvl:2,mana:5,cast:0,cd:[14,8,0.5],range:80,col:'#5f9ea0',tgt:1,tag:'Snare',kind:'snare',dmg:[3,1.2],dur:[14,0.8],melee:1,beam:'#9fd0d0'},
+    {id:'ensnare',icon:'boot',name:'Ensnaring Shot',short:'Snare',lvl:2,mana:5,cast:0,cd:[14,8,0.5],range:80,col:'#5f9ea0',tgt:1,tag:'Snare',kind:'snare',dmg:[3,1.2],dur:[14,0.8],melee:1,beam:'#9fd0d0',bow:1},
     {id:'trap',icon:'trap',name:'Spike Trap',short:'Trap',lvl:3,mana:6,cast:0,cd:[8,5,0.3],col:'#8d8692',tgt:0,tag:'Ground trap',kind:'trap',dmg:[16,6],bleed:[3,1.4],melee:1},
     {id:'disengage',icon:'blink',name:'Disengage',short:'Diseng',lvl:4,mana:0,cast:0,cd:[12,8,0.4],col:'#7dbbd0',tgt:0,tag:'Hop back',kind:'blink',back:1,range:36,melee:1},
     {id:'salve',icon:'heal',name:'Salve',short:'Salve',lvl:5,mana:8,cast:1.5,cd:[8,5,0.3],col:'#7dffa6',tgt:0,tag:'Heal',kind:'heal',heal:[16,6]},
-    {id:'volley',icon:'volley',name:'Volley',short:'Volley',lvl:6,mana:10,cast:0,cd:[20,12,0.8],range:80,col:'#e8e2cf',tgt:1,tag:'Area over time',kind:'ground',all:1,radius:22,dur:[4,0],tick:1,dmg:[4,1.6],melee:1,msg:'Arrows rain down on the area.'},
+    {id:'volley',icon:'volley',name:'Volley',short:'Volley',lvl:6,mana:10,cast:0,cd:[20,12,0.8],range:80,col:'#e8e2cf',tgt:1,tag:'Area over time',kind:'ground',all:1,radius:22,dur:[4,0],tick:1,dmg:[4,1.6],melee:1,msg:'Arrows rain down on the area.',bow:1},
     {id:'rapid',icon:'up',name:'Rapid Fire',short:'Rapid',lvl:8,mana:0,cast:0,cd:[40,25,1.5],col:'#ffd27a',tgt:0,tag:'Shoot 2x faster',kind:'buff',buff:'rapid',dur:[6,0],melee:1}]},
   monk:{name:'Monk',role:'Melee',solo:'Steady',blurb:'Fast fists, no armor. Pull a group, Feign Death, fight the one that stays.',hp:[50,14],mana:null,ac:4,regen:1.4,gear:['monk'],desc:'Fast fists, no armor. Pull a group, then Feign Death: everything walks home except your target. Solo: good, one mob at a time.',
     loadout:['palm','mmend','fkick','mfeign','sweep','flurry','deflect','dragon'],abilities:[

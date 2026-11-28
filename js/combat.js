@@ -405,6 +405,7 @@ function cast(a,quiet){
   if(!a||player.dead)return false;
   if(player.stunT>0){if(!quiet)log('You are stunned!','#ffd27a');return false} // the Bellringer's Toll (v0.63)
   if(player.lvl<a.lvl){if(!quiet)log(a.name+' unlocks at level '+a.lvl+'.','#9aa');return false}
+  if(a.bow&&!hasBow()){if(!quiet)log(a.name+' needs a bow.','#ff8a80');return false} // owner, Nov 28: no arrows without a bow
   // Bard: tapping a song that's playing stops it right away (no cost, no wait).
   if(a.kind==='song'&&songOn(a.id)){player.songs=player.songs.filter(id=>id!==a.id);log('You stop playing '+a.name+'.','#9aa');return true}
   const own=player.cds[a.id]||0;
@@ -490,8 +491,11 @@ function applyAbilityCore(a,t,fromHide){
     // Crane Kick (Monk fork): the landing stuns every mob around you. Tiger Leap: the kick comes back if this mob dies soon.
     if(a.crane)mobs.filter(m=>!m.dead&&dist(m,player)<=a.craneR).forEach(m=>{m.stun=Math.max(m.stun||0,a.crane*(m.def.boss?0.5:1)*durMult(m));m.mez=0;floatText(m.x,m.y-26,'STUN','#9fb8e0')});
     if(a.tiger)t.tiger=a.tiger;
-    if(a.beam)beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});
-    burst(t.x,t.y-6,a.beam||a.col,6);
+    // Owner (Nov 28): a Ranger with no bow throws a rock for Shoot (looks only, same hit); bare-handed hits show no sparkles.
+    const rock=a.shot&&!hasBow(),bare=rock||(a.melee&&!a.beam&&bareHanded());
+    if(a.beam&&!rock)beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});
+    if(rock&&!logMute)rockToss(t);
+    hitBurst(t.x,t.y-6,a.beam||a.col,6,bare);
     let x=a.undead&&isUndead(t)?a.undead:1;
     // Shatter: huge on a frozen (rooted) mob and breaks the freeze; weak on anything else.
     if(a.shatter){if(t.root>0){t.root=0;floatText(t.x,t.y-28,'SHATTER!','#e6f6ff',true);burst(t.x,t.y-6,'#e6f6ff',16,true)}else x*=0.35}
@@ -564,7 +568,7 @@ function applyAbilityCore(a,t,fromHide){
   else if(a.kind==='backstab'){
     // x3 damage from Hide, x2 from behind.
     if(player.kidney>0&&!fromHide&&!behind(t)&&!openTo(t))player.kidney--; // Kidney Shot charge used
-    let x=fromHide?3:2;if(player.ambush){x*=player.ambush;player.ambush=0;floatText(t.x,t.y-34,'CRIT!','#ffd27a')}burst(t.x,t.y-6,a.col,fromHide?14:9); // Ambush (Rogue fork): next Backstab crits
+    let x=fromHide?3:2;if(player.ambush){x*=player.ambush;player.ambush=0;floatText(t.x,t.y-34,'CRIT!','#ffd27a')}hitBurst(t.x,t.y-6,a.col,fromHide?14:9,bareHanded()); // Ambush (Rogue fork): next Backstab crits
     if(fromHide){floatText(t.x,t.y-28,'AMBUSH!','#ffd27a')}
     hitMob(t,at(a.dmg)*x*rr(0.9,1.1)*(1-t.def.armor)*mult,'direct',a.name+(fromHide?' (from hiding)':''));}
   else if(a.kind==='stealth'){player.buffs.hide=9999;burst(player.x,player.y-6,a.col,10,true);log('You melt into the shadows. Mobs won\'t notice you; attacking or getting hit ends it.','#bdbdbd');}
@@ -697,7 +701,13 @@ function holyPulse(amount,name,all){
   near.forEach(m=>hitMob(m,amount*(isUndead(m)?1:all)*rr(0.9,1.1)*(1-m.def.armor),'holy',name+' (holy)'));
 }
 // Bard songs: what one pulse does. power > 1 is Crescendo's big final pulse.
+// Bare-handed (owner, Nov 28): a class that normally holds a weapon, with none in hand, punches with no hit sparkles (the
+// Monk's fists keep theirs). The burst still rolls its dice (rr uses the seeded rng), so the sim doesn't move; its
+// particles are just dropped.
+function bareHanded(){return CLS!=='monk'&&!weaponShown()}
+function hitBurst(x,y,col,n,bare){const k=parts.length;burst(x,y,col,n);if(bare)parts.length=k}
 function songPulse(a,power,finale){
+  if(!logMute)songNote(a); // the Bard whistles his songs (owner, Nov 28): a little note floats up from him each pulse
   const L=player.lvl,mult=spellMult(),r=a.radius||32;
   if(a.song==='heal'){const h=Math.round(at(a.heal,a)*mult*power);player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#7dffa6');
     if(pet&&!pet.charm)pet.hp=Math.min(pet.maxhp,pet.hp+h);}

@@ -36,9 +36,20 @@ def no_glow(rows,glow):
     return [''.join(r) for r in g]
 
 KNIGHTS=('warrior','paladin','shadowknight')
+# Bard without the lute (owner, Nov 28): the Bard doesn't start with a lute and whistles his songs, so the lute is gone from
+# his body; it comes back as an off-hand item in the offhand pass. Both arms hang like everyone else's empty hands. His
+# slash: the right hand goes to the rapier at his left hip (wind-up), then the arm thrusts forward (strike); with a rapier
+# equipped it is drawn in that hand for the slash and is back at the hip the rest of the time (BARD_GRIP), bare-handed it's a fist.
+BARD_IDLE=['........YY...','....AAAAY....','...AAaaaAA...','...hhhhhh....','...sesses....','...ssssss....','....ssss.....',
+ '..HHnnnnNN...','.HHnnnnnRNN..','.HnnnnnnnNN..','.syyyyyyyNS..','...HnnnnnN...','...HnnnnNN...','...ww.ww.....','...ww.ww.....','...OO.OO.....']
+BARD_UP=BARD_IDLE[:8]+['.HHnnnnnRN...','.HnnnnnnNN...','.syyyyyySN...']+BARD_IDLE[11:]
+BARD_OUT=BARD_IDLE[:8]+['.HHnnnnnRNNSS','.HnnnnnnnN...','.syyyyyyyN...']+BARD_IDLE[11:]
+BARD_GRIP={'main':[[8,10,236],[11,8,90]]}  # fill-grid spots: the hand at the hip drawing the blade, then the hand thrust out
 SHIFT={'rogue':1,'monk':1}  # strike frames that step one pixel forward (body drawn one column further right)
 def frames(id):
     d=PD.D[id];poses={}
+    if id=='bard':
+        d=dict(d,idle=BARD_IDLE);poses['main']=[(BARD_UP,0),(BARD_OUT,0)];return d,poses
     if id in KNIGHTS:
         F=W.F if id=='warrior' else {k:PD.rehead(k,PD.heads[id]) for k in ('chop_1','slash_2','stab_1','stab_2')}
         poses['main']=[(F['chop_1'],0),(F['slash_2'],1)]   # auto attack: raise, slash forward
@@ -142,8 +153,11 @@ def fist(id,rows):
 
 def empty_set(id,d,poses,idle):
     """Empty-hand frames for one class (None when nothing changes: the Monk's fists, the Bard's lute)."""
-    if id in ('monk','bard'):return None
+    if id=='monk':return None
     o1=lambda m:m and [m[0]+1,m[1]+1]
+    if id=='bard':   # same body; with no rapier the slash ends in a fist
+        e={'s':grid(idle),'a':grid(step(idle,0)),'b':grid(step(idle,1)),'p':{'main':[grid(BARD_UP),grid(fist(id,BARD_OUT))]},'g':{'s':None},'pg':{'main':[o1(g) for g in BARD_GRIP['main']]}}
+        return e
     h,hp=hang(id,idle);mid=len(grid(h)[0])//2
     e={'s':grid(h),'a':grid(step(h,0)),'b':grid(step(h,1)),'p':{},'g':{'s':o1(hp)},'pg':{}}
     for name,fr in poses.items():
@@ -155,7 +169,18 @@ def empty_set(id,d,poses,idle):
             elif i==len(fr)-1:ps.append(grid(fist(id,c)));pg.append(o1(m))  # strike: a fist
             else:ps.append(grid(unguard(id,c)));pg.append(o1(m))
         e['p'][name]=ps;e['pg'][name]=pg
+    if id=='ranger':e['p']['main']=[grid(throw_up(h)),grid(throw_out(cut(id,poses['main'][1][0])[0]))]
     return e
+
+# Ranger with no bow (owner, Nov 28): Shoot becomes a thrown rock. Wind-up: the hanging arm comes up beside the head with
+# the rock; release: the arm reaches out toward the target, hand open (js/anim.js flies the rock from that hand).
+def throw_up(h):
+    g=[list(r) for r in h];g[8][10]='.';g[9][10]='.';g[6][10]='N';g[5][10]='S';g[4][10]='S'
+    return [''.join(r) for r in g]
+def throw_out(c):
+    g=[list(r) for r in c];r=next(y for y,row in enumerate(c) if 'yyy' in row[9:])
+    for x in range(13,len(g[r])):g[r][x]='.'
+    g[r][12]='S';return [''.join(r) for r in g]
 
 def build():
     out={}
@@ -167,6 +192,7 @@ def build():
         o={'s':s,'a':grid(step(idle,0)),'b':grid(step(idle,1)),'p':{},'x':{},'g':{'s':o1(gi)},'pg':{}}
         for name,fr in poses.items():
             cs=[cut(id,r) for r,_ in fr]
+            if id=='bard' and name in BARD_GRIP:cs=[(r,BARD_GRIP[name][i]) for i,(r,_) in enumerate(cs)]
             o['p'][name]=[grid(r) for r,_ in cs];o['x'][name]=[mid+sh for _,sh in fr];o['pg'][name]=[o1(m) for _,m in cs]
         e=empty_set(id,d,poses,idle)
         if e:o['e']=e

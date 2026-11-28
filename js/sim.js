@@ -600,7 +600,7 @@ const simState={busy:false,last:null};
 function simBegin(){
   simState.busy=true; // the main loop skips its own updates while simState.busy
   const keep={lvl:player.lvl,xp:player.xp,inv:JSON.stringify(inv),loot:JSON.stringify(lootMem),kills:JSON.stringify(kills),auto:settings.autoCast,god:dev.god,set:store.set};
-  store.set=function(){};logMute=true;settings.autoCast=false;dev.god=false;inv.equip={};
+  store.set=function(){};logMute=true;settings.autoCast=false;dev.god=false;inv.equip=Object.assign({},STARTER[CLS]||{});
   return keep;
 }
 function simEnd(keep){
@@ -873,7 +873,7 @@ function climbDungeon(st){const t0=st.time,L0=st.L,k0=st.kills;let malrec=false;
     const ex=A.exits.find(e=>e.name==='down');if(ex)st.time+=Math.hypot(ex.tx*T+8-px,ex.ty*T+8-py)*1.4/PSPEED});
   st.dungeons.push({lvl:L0,min:(st.time-t0)/60,kills:st.kills-k0,malrec:malrec});return malrec}
 function climbRun(seed,gear){
-  inv.equip={};inv.wear={};inv.ench={};inv.bags=new Array(BAG_SIZE).fill(null);lootMem.first={};lootMem.dry={};
+  inv.equip=Object.assign({},STARTER[CLS]||{});inv.wear={};inv.ench={};inv.bags=new Array(BAG_SIZE).fill(null);lootMem.first={};lootMem.dry={};
   const st={seed:seed,gear:gear!==false,L:1,xp:0,time:0,fightT:0,restT:0,deaths:0,fights:0,kills:0,copper:0,spent:0,enchants:0,chests:0,rares:0,
     drops:{},src:{},good:[],equips:[],keys:{},lost:{},lostG:{},namedSeen:{},namedAt:{},chestAt:{},areaLog:[],dungeons:[],levels:[{lvl:1,min:0}]};
   st.gain=n=>{if(st.L>=LEVEL_CAP)return;st.xp+=n;while(st.L<LEVEL_CAP&&st.xp>=need(st.L)){st.xp-=need(st.L);st.L++;st.levels.push({lvl:st.L,min:Math.round(st.time/60),kills:st.kills})}if(st.L>=LEVEL_CAP)st.xp=0};

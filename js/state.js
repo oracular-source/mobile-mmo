@@ -13,7 +13,7 @@ const SLOTS=[['head','Head'],['neck','Neck'],['chest','Chest'],['legs','Legs'],[
 const forMe=id=>{const it=ITEMS[id];if(it.slot==='weapon')return it.wt===WPN_OF[CLS];if(it.lean)return it.lean==='caster'?!!C.caster:!C.caster; // necklaces lean caster (INT/WIS) or melee (STR/STA)
   const c=it.cls;return !c||c===CLS||(c==='caster'&&C.caster)||!!(C.gear&&C.gear.indexOf(c)>=0)};
 // Random pools leave out the items that belong to one mob (a named's ring, a rare mob's own item): those only come from that mob.
-const pool=rar=>Object.keys(ITEMS).filter(id=>ITEMS[id].rar===rar&&ITEMS[id].slot&&forMe(id)&&id!=='gnawring'&&!ITEMS[id].src&&!ITEMS[id].retired);
+const pool=rar=>Object.keys(ITEMS).filter(id=>ITEMS[id].rar===rar&&ITEMS[id].slot&&forMe(id)&&id!=='gnawring'&&!ITEMS[id].src&&!ITEMS[id].retired&&!ITEMS[id].starter);
 // No duplicates of a mob's own items (owner, Nov 27): a pink or a rare mob's own blue you already have (worn or in your bags) won't drop again.
 const owned=id=>Object.keys(inv.equip).some(sl=>inv.equip[sl]===id)||inv.bags.some(b=>b&&b.id===id);
 const COMMONS=pool('common'),UNCOMMONS=pool('uncommon'),RARES=pool('rare'),BOSS1=pool('named').filter(id=>id.indexOf('b1')===0),MALREC=(function(){ // Malrec's two pinks for you: your weapon type's, and one chest piece (your own group's if you have one: a Shaman gets the Censer Mantle, not the caster robe)
@@ -38,6 +38,14 @@ const BANK_SIZE=24;
 const bank=(function(){const d={slots:new Array(BANK_SIZE).fill(null)};try{const v=store.get('ashfen-bank',null);if(v&&v.slots)v.slots.forEach((b,i)=>{if(i<BANK_SIZE&&b&&ITEMS[b.id])d.slots[i]=b})}catch(e){}return d})();
 const saveBank=()=>store.set('ashfen-bank',{v:1,slots:bank.slots});
 const saveInv=()=>store.set(KEY('inv'),{v:1,bags:inv.bags,equip:inv.equip,copper:inv.copper,wear:inv.wear,ench:inv.ench});
+// Starting kit (owner, Nov 28): only the Ranger starts with an item, a frayed no-stat bow, since his arrow skills need one;
+// everyone else starts bare-handed (the Bard whistles his songs). A Ranger with no bow at all (an older save) gets one once.
+const STARTER={ranger:{weapon:'frayedbow'}};
+const hasBow=()=>{const w=inv.equip.weapon;return !!(w&&ITEMS[w]&&ITEMS[w].wt==='bow')};
+(function(){const k=STARTER[CLS];if(!k||store.get(KEY('starter'),0))return;
+  Object.keys(k).forEach(sl=>{const id=k[sl],it=ITEMS[id],own=[inv.equip[sl]].concat(inv.bags.map(b=>b&&b.id)).some(x=>x&&ITEMS[x]&&ITEMS[x].wt===it.wt);
+    if(own)return;if(!inv.equip[sl])inv.equip[sl]=id;else{const i=inv.bags.indexOf(null);if(i>=0)inv.bags[i]={id:id}}});
+  store.set(KEY('starter'),1);saveInv()})();
 const broken=sl=>(inv.wear[sl]||0)>=100;
 const enchMul=e=>1+(e||0)*LOOT.enchStep;           // each step adds a small share of the item's own stats
 const stat=k=>Object.keys(inv.equip).reduce((t,sl)=>t+(broken(sl)?0:(ITEMS[inv.equip[sl]][k]||0)*enchMul(inv.ench[sl])),0);

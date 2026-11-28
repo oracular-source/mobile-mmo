@@ -52,12 +52,23 @@ AREA['gnawsqueal']='rat_tunnel'
 # Town 1's townsfolk (v0.158): stand by the hearth and watch the square for 6 s: every idle loop plays.
 SETUP['town']="P.x=23.5*16;P.y=22*16;P.dir=-1;P.tx=null;G.mobs.length=0;W.n=180;W.god=1;"
 AREA['town']='town'
+# Bare hands and whistling (character lane, v0.173): W.casts = [[frame, ability id], ...] fired through the real cast();
+# CLASS picks the class, W.weapon what's in the hand ('' = none).
+_fight=("const m=G.mobs.find(m=>m.type==='%s'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+%d;P.y=m.y-2;P.dir=-1;P.tx=null;"
+  "m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=99;m.hp=m.maxhp=9999;P.target=m;W.focus={x:m.x+%d,y:m.y-6};W.god=1;")
+SETUP['rocktoss']=_fight%('beetle',58,29)+"W.weapon='';W.casts=[[6,'shoot'],[30,'shoot'],[54,'shoot']];W.n=80;"
+SETUP['bardwhistle']=_fight%('beetle',14,7)+"W.weapon='';W.casts=[[2,'smend'],[4,'dirge'],[10,'slash'],[40,'slash'],[70,'slash']];W.song=0.4;W.n=100;"
+SETUP['bardrapier']=_fight%('beetle',14,7)+"W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt==='rapier'&&ITEMS[k].look===2);W.casts=[[8,'slash'],[38,'slash'],[68,'slash']];W.n=96;"
+CLASS={'rocktoss':'ranger','bardwhistle':'bard','bardrapier':'bard'}
+for _k in CLASS:AREA[_k]='crossroads'
 async def main(scene):
   os.makedirs('/tmp/film',exist_ok=True)
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
     pg=await b.new_page(viewport={'width':390,'height':844},device_scale_factor=2)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    if scene in CLASS:
+      await pg.goto('file://'+ROOT+'/index.html?debug');await pg.evaluate("c=>{localStorage['ashfen-class']=JSON.stringify(c)}",CLASS[scene])
     await pg.goto('file://'+ROOT+'/index.html?debug&level=9&area='+AREA.get(scene,'crypt'))
     await pg.wait_for_timeout(1500)
     try: await pg.click('text=Play',timeout=1500)
@@ -67,7 +78,9 @@ async def main(scene):
       await pg.evaluate("()=>__game.enterZone('town')");await pg.wait_for_timeout(2500)
     js='''()=>{const G=__game,P=G.player,W={};simState.busy=true;'''+SETUP[scene]+'''
       if(scene==='crowd'){}const cv=document.querySelector('canvas'),out=[];const dt=1/30;
-      for(let i=0;i<W.n;i++){if(W.god)P.hp=P.maxhp;if(i===W.at&&W.act)W.act();time+=dt;update(dt);render();out.push(cv.toDataURL())}
+      if('weapon' in W){if(W.weapon)inv.equip.weapon=W.weapon;else delete inv.equip.weapon}if(W.song)P.songNext=W.song;
+      for(let i=0;i<W.n;i++){if(W.god)P.hp=P.maxhp;if(i===W.at&&W.act)W.act();
+        (W.casts||[]).forEach(([f,id])=>{if(f===i){P.gcd=0;P.cds[id]=0;P.mp=999;P.target=W.focus&&G.mobs.find(m=>!m.dead)||P.target;cast(ABI[id],true)}});time+=dt;update(dt);render();out.push(cv.toDataURL())}
       return out}'''.replace("scene==='crowd'","true")
     shots=await pg.evaluate(js)
     for i,s in enumerate(shots): open(f'/tmp/film/{scene}{i:03d}.png','wb').write(base64.b64decode(s.split(',')[1]))

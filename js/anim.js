@@ -187,7 +187,7 @@ function fxDrawLit(){
     boneGlow(bx,by,5+p*5,0.12+p*0.18);
     if(Math.random()<0.3+p*0.5){const a=fr(0,6.3),r=fr(8,14);parts.push({x:bx+Math.cos(a)*r,y:by+Math.sin(a)*r,vx:-Math.cos(a)*r*2.5,vy:-Math.sin(a)*r*2.5,t:0,life:0.35,col:'#b48cff'})}
     drawBone(bx,by,(-0.6-p*0.7)*m.dir,12)}
-  fxo.forEach(f=>{if(f.k==='howl')howlDraw(f)});
+  fxo.forEach(f=>{if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='wnote')noteDraw(f)});
   fxo.forEach(f=>{
     if(f.k==='bone'){const pos=q=>{const p=Math.min(1,q/f.life);return[f.x0+(f.tx-f.x0)*p,f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*14]};
       const p=Math.min(1,f.t/f.life),[bx,by]=pos(f.t);
@@ -214,7 +214,7 @@ function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.pos
   player.pose={k:k,t0:time};
   if(main&&phys&&weaponShown())player.aura={t0:time}; // basic attack: a tiny aura round the weapon in the class colour; never bare-handed (owner, Nov 28)
   if(k==='cast'&&!(a.cast>0)&&!a.melee)player.flash={a:a,t0:time}; // instant spell: a short glow at the staff tip, sized by its mana
-  if(main||!a.melee)return; // plain main attack; spells keep their own looks
+  if(main||!a.melee||bareHanded())return; // plain main attack; spells keep their own looks; bare-handed punches stay plain (owner, Nov 28)
   // Ability flair, small for now.
   if(a.kind==='cleave'){fxo.push({k:'parc',x:player.x,y:player.y-7,dir:player.dir,r:Math.min(13,(a.radius||16)*0.6),t:0,life:0.2});return}
   if(t&&!t.dead){const dx=t.x-player.x,dy=t.y-player.y,d=Math.hypot(dx,dy)||1;
@@ -259,3 +259,19 @@ function playerFxDraw(f){const p=f.t/f.life;
       lx.fillRect(Math.round(f.x+Math.cos(an)*f.r),Math.round(f.y+Math.sin(an)*f.r*0.6),1,1)}lx.globalAlpha=1}
   else if(f.k==='pthrust'){lx.fillStyle='#fff4dc';const n=Math.round(3+p*4); // a short streak along the thrust
     for(let i=0;i<n;i++){lx.globalAlpha=Math.max(0,1-p)*(0.3+0.7*i/n);lx.fillRect(Math.round(f.x+f.ux*(i+p*4)),Math.round(f.y+f.uy*(i+p*4)),1,1)}lx.globalAlpha=1}}
+
+// ---------- Bare-handed extras (character lane, owner Nov 28) ----------
+// A Ranger with no bow throws a rock for Shoot: a small stone arcs from his hand to the target, then a puff of dust.
+function rockToss(t){fxo.push({k:'rock',x0:player.x+player.dir*7,y0:player.y-12,tx:t.x,ty:t.y-6,t:0,life:0.34,fl:0.16})}
+function rockDraw(f){const p=Math.min(1,f.t/f.fl);
+  if(p<1){const x=Math.round(f.x0+(f.tx-f.x0)*p),y=Math.round(f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*5);
+    lx.fillStyle='#8a8070';lx.fillRect(x,y,2,2);lx.fillStyle='#4a443c';lx.fillRect(x+1,y+1,1,1);return}
+  const q=(f.t-f.fl)/(f.life-f.fl),r=1+Math.round(q*3);lx.globalAlpha=Math.max(0,0.7*(1-q));lx.fillStyle='#a89c84'; // dust where it lands
+  lx.fillRect(Math.round(f.tx)-r,Math.round(f.ty)+2,1,1);lx.fillRect(Math.round(f.tx)+r,Math.round(f.ty)+2,1,1);lx.fillRect(Math.round(f.tx),Math.round(f.ty)+1-r,1,1);lx.globalAlpha=1}
+// The Bard whistles his songs (no instrument needed): each pulse, a tiny note in the song's colour rises from beside his
+// head and fades. Instruments (lute, drums, flute) come later as off-hand items.
+function songNote(a){fxo.push({k:'wnote',x:player.x+player.dir*4,y:player.y-15,col:a.col,t:0,life:1.1,s:Math.random()*6})}
+function noteDraw(f){const p=f.t/f.life,x=Math.round(f.x+Math.sin(f.s+p*5)*1.5),y=Math.round(f.y-p*7);
+  lx.globalAlpha=Math.max(0,p<0.15?p/0.15:1-(p-0.15)/0.85);lx.fillStyle=f.col;
+  lx.fillRect(x,y+2,2,1);lx.fillRect(x+1,y-1,1,3);lx.fillRect(x+2,y-1,1,1); // head, stem, flag: an eighth note
+  lx.globalAlpha=1}
