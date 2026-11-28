@@ -1,5 +1,171 @@
 [
  {
+  "tag": "Draft: gear looks 2",
+  "version": "v0.200 slot looks draft 2, questions",
+  "date": "2026-11-28",
+  "title": "Slot looks draft 2: questions",
+  "note": "Your notes from draft 1: the Shadow Knight has a plain kite shield the same size as the others; three new ideas for the Enchanter; the Monk gets a sutra scroll tied at his hip and necklace options (prayer beads, a holy symbol). Off hands now change less often: Zone 1 has two looks (plain, then blue and up), pinks wear Malrec's colours on the Zone 1 shape, and the brighter looks (gold heater, sun buckler, gems) are saved for Zone 2 and later. The slot clips (legs, feet, hands, neck) are unchanged: see draft 1.",
+  "ask": [
+   "Enchanter: A pendulum (a gem swinging on a chain), B mask (an illusionist's face mask), or C floating crystal (bobs above the palm)?",
+   "Two looks in Zone 1, brighter looks saved for Zone 2 and later: OK?",
+   "Slots to build: legs and feet for sure, hands as a small extra? Neck: which kinds (locket, prayer beads, holy symbol, fang, torc)?",
+   "Monk: sutra scroll at the hip plus prayer beads. OK, and is \"sutra scroll\" a good name?",
+   "Shadow Knight kite shield: size right now?"
+  ]
+ },
+ {
+  "file": "v0.200-draft2-offhand-warrior.gif",
+  "title": "Warrior: Round shield",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.200-draft2-offhand-paladin.gif",
+  "title": "Paladin: Heater shield",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.200-draft2-offhand-shadowknight.gif",
+  "title": "Shadow Knight: Kite shield (plain, normal size)",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.200-draft2-offhand-cleric.gif",
+  "title": "Cleric: Sun buckler",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.200-draft2-offhand-rogue.gif",
+  "title": "Rogue: Parrying blade",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.200-draft2-offhand-ranger.gif",
+  "title": "Ranger: Quiver",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.200-draft2-offhand-bard.gif",
+  "title": "Bard: Lute",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Standing and walking."
+ },
+ {
+  "file": "v0.200-draft2-offhand-shaman.gif",
+  "title": "Shaman: Totem",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.200-draft2-offhand-monk.gif",
+  "title": "Monk: Sutra scroll (new)",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.200-draft2-offhand-wizard.gif",
+  "title": "Wizard: Orb",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.200-draft2-offhand-necro.gif",
+  "title": "Necromancer: Skull",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.200-draft2-offhand-druid.gif",
+  "title": "Druid: Sprig",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.200-draft2-offhand-enchanter.gif",
+  "title": "Enchanter: option A: pendulum",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.200-draft2-offhand-enchanter-mask.gif",
+  "title": "Enchanter: option B: mask",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.200-draft2-offhand-enchanter-crystal.gif",
+  "title": "Enchanter: option C: floating crystal",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.200-draft2-offhand-magician.gif",
+  "title": "Magician: Spellbook",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.200-draft2-necks-cleric.gif",
+  "title": "Cleric: necklace options",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "None, a locket, prayer beads, a holy symbol (small cross), a fang on a cord, a torc. On Zone 1 blue gear."
+ },
+ {
+  "file": "v0.200-draft2-necks-monk.gif",
+  "title": "Monk: necklace options",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "None, a locket, prayer beads, a holy symbol (small cross), a fang on a cord, a torc. On Zone 1 blue gear."
+ },
+ {
+  "file": "v0.200-draft2-necks-wizard.gif",
+  "title": "Wizard: necklace options",
+  "version": "v0.200 slot looks draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: gear looks 2",
+  "note": "None, a locket, prayer beads, a holy symbol (small cross), a fang on a cord, a torc. On Zone 1 blue gear."
+ },
+ {
   "file": "v0.199-old-wick-lying.gif",
   "title": "Old Wick, lying back",
   "version": "v0.199",
@@ -16,7 +182,7 @@
   "note": "Owner notes: his arms seemed to go up into his hat (the pack frame ran up beside his face) and his shoulders were too broad. Now just the red hat on his head, normal shoulders, hands at his sides; a real hat tip: hand up the outside to the brim, hat lifted off his hair, held, set back down."
  },
  {
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "version": "v0.197 slot looks draft 1, questions",
   "date": "2026-11-28",
   "title": "Slot looks draft 1: questions",
@@ -35,7 +201,7 @@
   "title": "Warrior: Round shield",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: planks, then an iron band, then a steel rim and brass boss, then a bigger polished shield with a gold gem."
  },
  {
@@ -43,7 +209,7 @@
   "title": "Paladin: Heater shield",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: flat top, pointed foot: bare wood, then a pale painted face, then a blue cross, then taller with a gold rim and a gem at the cross."
  },
  {
@@ -51,7 +217,7 @@
   "title": "Shadow Knight: Kite shield",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: tall and dark: black wood, iron studs, a crimson stripe on black iron, then a crimson field with spiked corners and a bone boss."
  },
  {
@@ -59,7 +225,7 @@
   "title": "Cleric: Buckler with a sun",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: small and round, smaller than the knights' shields: wood, steel, a brass sun, then a gold-rimmed white buckler with a bright sun."
  },
  {
@@ -67,7 +233,7 @@
   "title": "Rogue: Parrying blade",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: held point down in the left hand: a dull stub, then a crossguard, brass guard and longer blade, then a wide main-gauche with a green gem pommel."
  },
  {
@@ -75,7 +241,7 @@
   "title": "Ranger: Quiver",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: fletchings peek over the left shoulder: one nock, then pale feathers, then green fletching and a brass strap, then a full gold-banded quiver."
  },
  {
@@ -83,7 +249,7 @@
   "title": "Bard: Lute",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "Looks 1 to 4 and a pink (Malrec), standing and walking: same lute shape, new finish each look: plain pale wood, dark varnish, brass inlay, then gold with a pink gem."
  },
  {
@@ -91,7 +257,7 @@
   "title": "Shaman: Totem",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: a short carved post in the left hand: a stick with a bone, then a carved face, then teal paint and a feather, then bone horns and teal gem eyes."
  },
  {
@@ -99,7 +265,7 @@
   "title": "Wizard: Orb",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: held on the palm: cloudy glass, then clear glass with a shine, then a blue core in a brass cradle, then a bigger glowing orb in gold."
  },
  {
@@ -107,7 +273,7 @@
   "title": "Necromancer: Skull",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: held in the left hand: a bone lump, then a skull with dark eyes, then violet eyes, then a jawed skull with a violet gem on the brow."
  },
  {
@@ -115,7 +281,7 @@
   "title": "Druid: Sprig",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: a living sprig in the left hand: three leaves, holly with a berry, a flowering bundle, then a glowing green bud."
  },
  {
@@ -123,7 +289,7 @@
   "title": "Enchanter: Hand mirror",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: tin, then steel with a shine, then brass with lilac glass, then a big gold mirror with a lilac gem on top."
  },
  {
@@ -131,7 +297,7 @@
   "title": "Magician: Spellbook",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: carried by the spine: plain leather, a steel clasp, an orange cover with brass corners, then a glowing orange rune and gold corners."
  },
  {
@@ -139,7 +305,7 @@
   "title": "Warrior: every slot showing",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
  },
  {
@@ -147,7 +313,7 @@
   "title": "Paladin: every slot showing",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
  },
  {
@@ -155,7 +321,7 @@
   "title": "Shadow Knight: every slot showing",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
  },
  {
@@ -163,7 +329,7 @@
   "title": "Cleric: every slot showing",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
  },
  {
@@ -171,7 +337,7 @@
   "title": "Rogue: every slot showing",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
  },
  {
@@ -179,7 +345,7 @@
   "title": "Ranger: every slot showing",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
  },
  {
@@ -187,7 +353,7 @@
   "title": "Bard: every slot showing",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
  },
  {
@@ -195,7 +361,7 @@
   "title": "Shaman: every slot showing",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
  },
  {
@@ -203,7 +369,7 @@
   "title": "Monk: every slot showing",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
  },
  {
@@ -211,7 +377,7 @@
   "title": "Wizard: every slot showing",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
  },
  {
@@ -219,7 +385,7 @@
   "title": "Necromancer: every slot showing",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
  },
  {
@@ -227,7 +393,7 @@
   "title": "Druid: every slot showing",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
  },
  {
@@ -235,7 +401,7 @@
   "title": "Enchanter: every slot showing",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
  },
  {
@@ -243,7 +409,7 @@
   "title": "Magician: every slot showing",
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
-  "tag": "Draft: gear looks",
+  "tag": "Draft: gear looks 1",
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
  },
  {

@@ -29,11 +29,11 @@ OFF['paladin']=('Heater shield','front',[
  (["rrrrrrr","rffcffr","rffcffr","rccgccr","rffcffr",".rfHfr.","..rcr..","...r..."],dict(r='#e8c060',f='#f0ead8',c='#3a68c0',g='#9fd8ff')),
  (["rrrrrrr","rffcffr","rffcffr","rccgccr","rffcffr",".rfHfr.","..rcr..","...r..."],dict(r=MAL['rim'],f=MAL['soot'],c=MAL['ember'],g=MAL['ember2']))])
 OFF['shadowknight']=('Kite shield','front',[
- (["qpqpq","pqpqp","qpqpq","pqpqp","qpHpq",".pqp.","..q.."],dict(p='#4a3a34',q='#382b27')),
- (["sqpqs","pqpqp","qpqpq","pqpqp","spHps",".pqp.","..q.."],dict(p='#4a3a34',q='#382b27',s='#8a8d94')),
- (["rrrrr","rfcfr","rfcfr","rcccr","rfHfr",".rcr.","..r.."],dict(r='#5a5860',f='#2a2830',c='#a02030')),
- (["r.....r","rrrrrrr","rcccccr","rccbccr","rcccccr","rccHccr",".rcccr.","..rcr..","...r..."],dict(r='#8a8890',c='#a02030',b='#e4dccb')),
- (["r.....r","rrrrrrr","rcccccr","rccbccr","rcccccr","rccHccr",".rcccr.","..rcr..","...r..."],dict(r=MAL['rim'],c=MAL['soot'],b=MAL['ember']))])
+ ([".qpq.","qpqpq","pqpqp","qpHpq",".qpq.",".qpq.","..q.."],dict(p='#4a3a34',q='#382b27')),
+ ([".rrr.","rfffr","rfsfr","rfHfr",".rfr.",".rfr.","..r.."],dict(r='#5a5860',f='#4a3a34',s='#8a8d94')),
+ ([".rrr.","rfcfr","rfcfr","rfHfr",".rcr.",".rcr.","..r.."],dict(r='#6a6870',f='#2a2830',c='#a02030')),
+ ([".rrr.","rcccr","rcbcr","rcHcr",".rcr.",".rcr.","..r.."],dict(r='#8a8890',c='#a02030',b='#e4dccb')),
+ None])
 OFF['cleric']=('Buckler with a sun','front',[
  (["qpq","pHp","qpq"],WOOD),
  ([".rrr.","rsssr","rsbsr","rsHsr",".rrr."],dict(r='#7c828e',s='#a8adb5',b='#6a6e76')),
@@ -76,19 +76,40 @@ OFF['druid']=('Sprig','held',[
  (["fLf","LrL","LoL",".y.",".H."],dict(f='#f0e080',L='#5f9a3e',r='#d03838',o='#6e4a2a',y='#9c8a5a')),
  ([".g.","fgf","LgL","LoL",".y.",".H."],dict(g='#7dffa6',f='#f0e080',L='#6fae3e',o='#6e4a2a',y='#c9a24a')),
  ([".g.","fgf","LgL","LoL",".y.",".H."],dict(g=MAL['ember'],f=MAL['ember2'],L=MAL['soot'],o=MAL['soot2'],y=MAL['rim']))])
-OFF['enchanter']=('Hand mirror','held',[
- (["fff","fgf","fgf","fff",".h.",".H."],dict(f='#6a6e76',g='#8a94a0',h='#5e3d22')),
- (["fff","fWf","fgf","fff",".h.",".H."],dict(f='#a8adb5',W='#f0f6ff',g='#c8d4e0',h='#5e3d22')),
- ([".f.","fWf","fgf","fgf",".f.",".h.",".H."],dict(f='#c9a24a',W='#f6f0ff',g='#c8b0e8',h='#7a5230')),
- (["..j..",".fff.","fWggf","fgggf","fgggf",".fff.","..h..","..H.."],dict(j='#e0c3ff',f='#e8c060',W='#ffffff',g='#d4bcf4',h='#8a5a30')),
- (["..j..",".fff.","fWggf","fgggf","fgggf",".fff.","..h..","..H.."],dict(j=MAL['ember2'],f=MAL['rim'],W=MAL['ember2'],g=MAL['ember'],h=MAL['soot2']))])
+# Pendulum: a gem on a short chain swings from the hand (lists of grids = frames of a little swing).
+OFF['enchanter']=('Pendulum','held',[
+ ([[".H.",".c.",".g."],[".H.",".c.","g.."],[".H.",".c.",".g."],[".H.",".c.","..g"]],dict(c='#8a8d94',g='#8a94a0')),
+ ([[".H.",".c.",".c.",".g."],[".H.",".c.","c..","g.."],[".H.",".c.",".c.",".g."],[".H.",".c.","..c","..g"]],dict(c='#a8adb5',g='#c8b0e8')),
+ ([[".H.",".c.",".c.","ggg",".g."],[".H.",".c.","c..","gg.","g.."],[".H.",".c.",".c.","ggg",".g."],[".H.",".c.","..c",".gg","..g"]],dict(c='#c9a24a',g='#d4bcf4')),
+ ([["..H..","..c..","..c..",".ggg.","gGWGg",".ggg."],["..H..","..c..",".c...","ggg..","GWG..","ggg.."],["..H..","..c..","..c..",".ggg.","gGWGg",".ggg."],["..H..","..c..","...c.","..ggg","..GWG","..ggg"]],dict(c='#e8c060',g='#b48cff',G='#e0c3ff',W='#ffffff')),
+ None])
+OFFX={}
+OFFX['enchanter-mask']=('Mask','held',[
+ (["mmm","eme","mmm",".H."],dict(m='#8a6038',e='#1a1820')),
+ (["WWW","eWe","WmW",".H."],dict(W='#e8e2d4',e='#1a1820',m='#a89c84')),
+ (["WWl","eWe","WWl",".H."],dict(W='#f0ead8',l='#c8b0e8',e='#1a1820')),
+ ([".j.","WWl","eWe","WWl",".H."],dict(j='#e0c3ff',W='#ffffff',l='#d4bcf4',e='#3a2850')),
+ None])
+OFFX['enchanter-crystal']=('Floating crystal','held',[
+ ([["a","b",".","H"],["a","b",".","H"],[".",".","a","b","H"],[".",".","a","b","H"]],dict(a='#9a94a8',b='#6a6478')),
+ ([[".a.","acb",".b.","...",".H."],[".a.","acb",".b.","...",".H."],["...",".a.","acb",".b.",".H."],["...",".a.","acb",".b.",".H."]],dict(a='#d4bcf4',c='#b48cff',b='#7a5aa8')),
+ ([["W..",".a.","acb",".b.","...",".H."],["W..",".a.","acb",".b.","...",".H."],["...","Wa.","acb",".b.","...",".H."],["...","Wa.","acb",".b.","...",".H."]],dict(W='#ffffff',a='#e0c3ff',c='#c9a4ff',b='#8a6ac0')),
+ ([[".a.","acb","acb",".b.","...",".H."],[".a.","acb","acb",".b.","...",".H."],["...",".a.","acb","acb",".b.",".H."],["...",".a.","acb","acb",".b.",".H."]],dict(a='#ffffff',c='#e0c3ff',b='#b48cff')),
+ None])
 OFF['magician']=('Spellbook','held',[
  (["Hcc","ccp","ccp","ccp"],dict(c='#6e4a2a',p='#e4dccb')),
  (["Hccp","ccsp","cccp","cccp"],dict(c='#7a5230',p='#e4dccb',s='#a8adb5')),
  (["Hycp","ccsp","cccp","ycyp"],dict(c='#c0602a',p='#f0ead8',s='#c9a24a',y='#c9a24a')),
  (["Hyccp","ccgcp","cgggp","ccgcp","yccyp"],dict(c='#c0602a',p='#f0ead8',g='#ffb04a',y='#e8c060')),
  (["Hyccp","ccgcp","cgggp","ccgcp","yccyp"],dict(c=MAL['soot'],p=MAL['rim'],g=MAL['ember'],y=MAL['ember2']))])
-LABELS=['look 1','look 2','look 3','look 4','pink (Malrec)']
+OFF['monk']=('Sutra scroll','held',[
+ (["cc","pp","pp","cc","..","H."],dict(c='#6e4a2a',p='#d8cfba')),
+ (["cc","pp","pp","cc","r.","H."],dict(c='#6e4a2a',p='#e4dccb',r='#c03030')),
+ (["yy","pp","pr","yy","r.","H."],dict(y='#c9a24a',p='#f0ead8',r='#c03030')),
+ (["yy","pp","pr","pp","yy","r.","H."],dict(y='#e8c060',p='#f6f0e0',r='#d03030')),
+ None])
+LABELS=['Zone 1: white / green','Zone 1: blue and up','pink (Malrec): Zone 1 shape','later: Zone 2','later: Zone 3+']
+ORDER5=[0,1,4,2,3]   # draw order of looks for the labels above (4 = the pink, made from look 2)
 
 def find_hand(im,left=True):
     W,H=im.size;best=None
@@ -107,8 +128,16 @@ def outline_into(canvas,layer,keep=()):
             if layer.getpixel((x,y))[3]:continue
             if any(0<=x+dx<W and 0<=y+dy<H and layer.getpixel((x+dx,y+dy))[3] for dx,dy in((1,0),(-1,0),(0,1),(0,-1))) and (x,y) not in keep:edge.append((x,y))
     for p in edge:canvas.putpixel(p,K)
-def put_off(frame,cls,look):
-    name,mode,looks=OFF[cls];grid,pal=looks[look];W,H=frame.size;P=4   # pad so items can stick out
+MALR=[MAL['soot2'],MAL['soot'],MAL['rim'],MAL['ember'],MAL['ember2']]
+def pinkpal(pal):  # a pink wears its boss's colours on its tier's shape: darkest colours soot, brightest ember
+    cs=sorted(pal,key=lambda k:sum(rgb(pal[k])[:3]));n=len(cs)
+    return {k:MALR[min(4,round(i*4/max(1,n-1)))] for i,k in enumerate(cs)}
+def put_off(frame,cls,look,fi=0,table=None):
+    name,mode,looks=(table or OFF)[cls]
+    if looks[look] is None:grid,pal=looks[1][0],pinkpal(looks[1][1])
+    else:grid,pal=looks[look]
+    if isinstance(grid[0],list):grid=grid[fi%len(grid)]
+    W,H=frame.size;P=4   # pad so items can stick out
     c=Image.new('RGBA',(W+2*P,H+2*P),(0,0,0,0));body=Image.new('RGBA',c.size,(0,0,0,0));body.paste(frame,(P,P))
     hy=[r.find('H') for r in grid];gy=[i for i,v in enumerate(hy) if v>=0][0];gx=hy[gy]
     if mode=='back':ex,ey=eyes(frame);ax,ay=ex-2+P,ey+4+P;ox,oy=ax-gx,ay-gy     # over the left shoulder, behind
@@ -193,11 +222,14 @@ NAMES={'warrior':'Warrior','paladin':'Paladin','shadowknight':'Shadow Knight','c
  'shaman':'Shaman','monk':'Monk','wizard':'Wizard','necro':'Necromancer','druid':'Druid','enchanter':'Enchanter','magician':'Magician'}
 def fr(cls,kind='rags'):return {f[0]:load(f) for f in D[cls][kind]}
 made=[]
-for cls in OFF:
-    F=fr(cls);shots=[]
+for k in OFF:OFF[k][2][4]=None
+ALL=dict(OFF);ALL.update(OFFX)
+for key,(nm,mode,looks) in ALL.items():
+    cls=key.split('-')[0];F=fr(cls);shots=[];fi=0
     for i,lab in enumerate(['no off-hand']+LABELS):
-        for im,d in cycle(F):shots.append((scene(im if i==0 else put_off(im,cls,i-1),NAMES[cls]+': '+OFF[cls][0],lab),d))
-    save('offhand-%s.gif'%cls,shots);made.append(('offhand',cls))
+        for im,d in cycle(F):
+            fi+=1;shots.append((scene(im if i==0 else put_off(im,key,ORDER5[i-1],fi//2,ALL),NAMES[cls]+': '+nm,lab),d))
+    save('offhand-%s.gif'%key,shots);made.append(('offhand',key))
 # Bard: the lute keeps its drawn shape; each look recolours it (found as the pixels that differ from the no-lute body).
 LUTE=[('#c8a070','#a07850','#7a5230'),('#8a5230','#6a3a20','#4a2614'),('#9a5a30','#c9a24a','#5a3018'),('#a05a2a','#e8c060','#ff7dc8'),(MAL['soot'],MAL['ember'],MAL['soot2'])]
 def lute_look(im,base,i):
@@ -213,7 +245,7 @@ def lute_look(im,base,i):
 L={f[0]:load(f) for f in D['bard']['lute']};N=load(D['bard']['nolute'][0]);shots=[]
 for i,lab in enumerate(LABELS):
     seq=[(L['s'],600)]+[(L[k],150) for k in ('s','w0','s','w1','s','w0','s','w1')]+[(L['s'],400)]
-    for im,d in seq:shots.append((scene(lute_look(im,N,i),'Bard: Lute',lab),d))
+    for im,d in seq:shots.append((scene(lute_look(im,N,ORDER5[i]),'Bard: Lute',lab),d))
 save('offhand-bard.gif',shots);made.append(('offhand','bard'))
 SLOTS=['rags (white / green)','blue head + chest (today)','+ legs','+ feet','+ hands','+ neck']
 for cls in NAMES:
@@ -222,4 +254,21 @@ for cls in NAMES:
         F=R if i==0 else B
         for k,(im,d) in enumerate(cycle(F)):shots.append((scene(im if i<2 else put_slots(im,cls,i-1),NAMES[cls]+': Zone 1 blue',lab),d))
     save('slots-%s.gif'%cls,shots);made.append(('slots',cls))
+# Necklace options (owner, Nov 28: prayer beads, crosses, symbols): what the neck slot can really show at 15 x 18.
+def neck(frame,kind):
+    f=frame.copy();W,H=f.size;ex,ey=eyes(frame);y=ey+1
+    while y<H-1 and f.getpixel((ex,y))[:3] in SKIN:y+=1
+    P=lambda x,yy,c:f.putpixel((x,yy),rgb(c))
+    if kind=='locket':[P(ex+dx,y,'#c9a24a') for dx in(-1,1)];P(ex,y+1,'#e8c060')
+    if kind=='beads':[P(ex+dx,y+(1 if abs(dx)<2 else 0),'#7a5230' if dx%2 else '#a07850') for dx in(-2,-1,0,1,2)];P(ex,y+2,'#7a5230')
+    if kind=='symbol':P(ex,y,'#c9a24a');[P(ex+dx,y+2,'#ffd860') for dx in(-1,0,1)];P(ex,y+1,'#ffd860');P(ex,y+3,'#ffd860')
+    if kind=='fang':[P(ex+dx,y,'#7a5230') for dx in(-1,0,1)];P(ex,y+1,'#f0ead8')
+    if kind=='torc':[P(ex+dx,y,'#c9a24a') for dx in(-1,0,1)]
+    return f
+NECKS=[('none',None),('locket (a gold drop)','locket'),('prayer beads','beads'),('holy symbol (a small cross)','symbol'),('fang on a cord','fang'),('torc (a bronze band)','torc')]
+for cls in ('cleric','monk','wizard'):
+    B=fr(cls,'blue');shots=[]
+    for lab,k in NECKS:
+        for im,d in cycle(B):shots.append((scene(neck(im,k) if k else im,NAMES[cls]+': necklace options',lab),d))
+    save('necks-%s.gif'%cls,shots);made.append(('necks',cls))
 print(len(made),'clips')
