@@ -452,7 +452,13 @@ const RISEN={first:12,every:18,max:2,total:2,lv:14}; // total: per fight (v0.79:
 // Toll (the Bellringer). Boss pass (v0.79, owner Nov 24: "quiet and bland"): graded by distance. Close in you're stunned,
 // longer the closer (stunMax right next to him down to stunMin at stunR); further out you're slowed, fading with distance
 // to slowR (about the size of his foundry). A sound wave rolls out, the screen shakes and dust falls from the ceiling.
-const TOLL={first:4,every:10,dur:1.5,stunR:36,stunMax:3,stunMin:1,slowR:150,slow:3,slowMax:0.5,x:1.2};
+// v0.175 (owner, Nov 28: "one wave that hits the floor so it reads better"): the toll is ONE shockwave ring rolling out
+// along the floor from the bell (spd px/s, out to slowR). Nothing happens until its line crosses you; then it slows you
+// and hurts you, both harder the closer you are to the bell (full right by him, down to minX of the damage at the edge).
+// Point-blank (inside stunR) still stuns, so hugging him is still the mistake. Distances are measured on the floor's
+// squashed circle (the ring is drawn 0.6 as tall as wide), so it hits exactly when the line you see reaches your feet.
+const TOLL={first:4,every:10,dur:1.5,stunR:36,stunMax:3,stunMin:1,slowR:150,slow:3,slowMax:0.5,x:1.2,spd:170,minX:0.25};
+const floorDist=(a,b)=>Math.hypot(b.x-a.x,(b.y-a.y)/0.6);
 const inWater=e=>{const A=slowArea;if(!A)return false;const x=Math.floor(e.x/T),y=Math.floor(e.y/T);return x>=0&&y>=0&&x<A.w&&y<A.h&&!!A.slow[y*A.w+x]};
 const finX=m=>m.finale?FINALE.dmg:1; // the finale's returning bosses hit softer
 const onSpot=(s)=>Math.hypot((player.x-s.x)/GRASP.r,(player.y-s.y)/(GRASP.r*0.6))<=1;
@@ -548,18 +554,22 @@ function tollThink(m,dt){
   else{m.tollCd=(m.tollCd===undefined?TOLL.first:m.tollCd)-dt;if(m.tollCd>0||foeDist(m)>=TOLL.slowR*0.8)return false}
   m.casting={name:'Toll',t:0,dur:TOLL.dur,toll:1,boss:1};floatText(m.x,m.y-34,'heaves the clapper','#ffd27a');
   log(cap(m.def.name)+' heaves the clapper overhead! Get back!','#ffd27a');return true}
-function tollRing(m){const d=dist(m,player);
-  rings.push({x:m.x,y:m.y,r:TOLL.stunR,t:0,life:0.5},{x:m.x,y:m.y,r:TOLL.slowR,t:0,life:1.1,col:'#e8dcc0'},{x:m.x,y:m.y,r:TOLL.slowR*0.7,t:-0.15,life:1.1,col:'#c8b890'});
+function tollRing(m){
+  rings.push({x:m.x,y:m.y,t:0,life:TOLL.slowR/TOLL.spd+0.25,toll:m,hit:false}); // the one shockwave (tollWave checks it each tick)
   shake(3,0.45);burst(m.x,m.y-10,'#ffd27a',14,true);
   for(let k=0;k<26;k++)parts.push({x:player.x+rr(-110,110),y:player.y+rr(-130,30),vx:rr(-3,3),vy:rr(30,60),t:0,life:rr(0.7,1.3),col:k%3?'#6e6a72':'#8a8690'}); // dust off the ceiling
   // The bell's ring knocks the hands back down (finale: the safe spot is mid range, slowed but not stunned).
-  for(let i=hands.length-1;i>=0;i--)hands.splice(i,1);player.mireT=0;
-  if(player.dead)return;
+  for(let i=hands.length-1;i>=0;i--)hands.splice(i,1);player.mireT=0}
+// Each tick: has the ring's line reached you yet? Each phone checks its own player (multiplayer), once per wave.
+function tollWave(r){const m=r.toll;if(!m||r.hit||player.dead)return;const d=floorDist(r,player),rad=r.t*TOLL.spd;
+  if(rad<d&&rad<TOLL.slowR)return;r.hit=true;
+  if(d>TOLL.slowR){log('The toll rolls past. You were far enough away.','#9fb8e0');return}
+  const base=(m.def.dmg+m.def.dmgl*m.lv)*TOLL.x*finX(m);
   if(d<=TOLL.stunR){const s=(TOLL.stunMax-(TOLL.stunMax-TOLL.stunMin)*(d/TOLL.stunR))*((wornTrick('stun')||{}).stun||1); /* Bellringer's Band */player.stunT=s;player.cast=null;
-    floatText(player.x,player.y-28,'STUNNED','#ffd27a',true);log('The toll rings through your skull! You are stunned ('+s.toFixed(1)+' s).','#ffd27a');mobSpellHit(m,(m.def.dmg+m.def.dmgl*m.lv)*TOLL.x*finX(m),'Toll','#ffd27a')}
-  else if(d<=TOLL.slowR){const f=1-(d-TOLL.stunR)/(TOLL.slowR-TOLL.stunR);player.tollX=1-TOLL.slowMax*f;player.tollT=TOLL.slow;
-    floatText(player.x,player.y-28,'SLOWED','#e8dcc0',true);log('The toll booms through the room and your legs go heavy.','#e8dcc0')}
-  else log('The toll booms out. You were far enough away.','#9fb8e0')}
+    floatText(player.x,player.y-28,'STUNNED','#ffd27a',true);log('The toll rings through your skull! You are stunned ('+s.toFixed(1)+' s).','#ffd27a');mobSpellHit(m,base,'Toll','#ffd27a');return}
+  const f=1-(d-TOLL.stunR)/(TOLL.slowR-TOLL.stunR);player.tollX=1-TOLL.slowMax*f;player.tollT=TOLL.slow;
+  floatText(player.x,player.y-28,'SLOWED','#e8dcc0',true);log('The toll\'s shockwave rolls over you and your legs go heavy.','#e8dcc0');
+  mobSpellHit(m,base*(TOLL.minX+(1-TOLL.minX)*f),'Toll','#e8dcc0')}
 // Candle Wake (Brother Malrec): each time he loses a sixth of his health, a candle in the room flares and a candle wisp drifts
 // slowly toward him; one that reaches him heals him. Kill, snare or root the wisps (they never fight back).
 const WAKE={heal:0.08,reach:12};

@@ -376,3 +376,7 @@ No style takes: same setting as the chapel grounds and the crypt (Nov 20). **Nav
 - **Their casts:** a small upward spark burst in the spell's colour and the spell's name as floating word text; a two-pixel glow flickers in front of them while a cast charges.
 - **Speech bubbles** sit higher over a partner than over an NPC (above the name and bar).
 - **Not responding** (no word for 8 s): they draw at half see-through until they're back.
+
+### Shockwaves on the floor (v0.175, owner Nov 28: the Bellringer's Toll should be one wave that hits the floor)
+- **One ring, and it lands where you see it.** A shockwave is a single solid ring drawn on the floor (squashed to 0.6 as tall as wide, the 3/4 view), bright cream front line, a dimmer echo 3 px and 7 px behind, fading as it spreads and for 0.25 s at its full reach. It is clipped to the floor: never drawn over walls. Its hit is checked on the same squashed circle, so it lands exactly when the line reaches your feet, never before.
+- How it's drawn: `rings` entries with `toll` in `js/world.js` (`tollWave` checks the hit), drawn in `js/render.js` (search "Toll's shockwave"). **Rule: any ground effect that travels hits when its drawn edge arrives, not when it starts.**

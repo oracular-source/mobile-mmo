@@ -363,7 +363,11 @@ function render(){
     lx.globalAlpha=0.15+0.35*p;lx.fillStyle=p>0.75&&Math.floor(time*12)%2?'#d8f0e8':'#33505c';lx.beginPath();lx.ellipse(sx,sy,GRASP.r,GRASP.r*0.6,0,0,7);lx.fill();lx.globalAlpha=1})});
   hands.forEach(h=>{const p=Math.min(1,h.t/0.35),fade=h.on?1:Math.max(0,1-(h.t-0.9)/0.5),x=Math.round(h.x),y=Math.round(h.y),up=Math.round(6*p),f=(X,Y,w,hh,c)=>{lx.fillStyle=c;lx.fillRect(X,Y,w,hh)};
     lx.globalAlpha=fade;f(x-3,y-up,2,up+1,'#b8c8c0');f(x+1,y-up,2,up+1,'#9fb4ac');f(x-4,y-up-2,1,2,'#cfdcd4');f(x-2,y-up-3,1,3,'#cfdcd4');f(x,y-up-3,1,3,'#cfdcd4');f(x+2,y-up-2,1,2,'#cfdcd4');f(x-4,y,9,1,'#33505c');lx.globalAlpha=1});
-  rings.forEach(r=>{if(r.t<0)return;const p=r.t/r.life,rad=r.r*(0.4+0.6*p);lx.globalAlpha=1-p;lx.fillStyle=r.col||'#ffd27a';for(let a=0;a<48;a++){const an=a/48*6.283;lx.fillRect(Math.round(r.x+Math.cos(an)*rad),Math.round(r.y+Math.sin(an)*rad*0.6),2,1)}lx.globalAlpha=1});
+  // The Toll's shockwave (v0.175): one bright ring rolling along the floor, a fainter echo just behind it, fading as it
+  // spreads. Its front line is exactly where it hits (tollWave in js/world.js).
+  rings.forEach(r=>{if(r.t<0)return;const rad=Math.min(TOLL.slowR,r.t*TOLL.spd),p=rad/TOLL.slowR,end=r.t*TOLL.spd>TOLL.slowR?Math.max(0,1-(r.t-TOLL.slowR/TOLL.spd)/0.25):1;
+    const ring=(R,a,c,w)=>{if(R<2)return;lx.globalAlpha=a*end;lx.fillStyle=c;const n=Math.max(32,Math.round(R*4));for(let k=0;k<n;k++){const an=k/n*6.283,X=Math.round(r.x+Math.cos(an)*R),Y=Math.round(r.y+Math.sin(an)*R*0.6);if(!blocked(X,Y))lx.fillRect(X,Y,w,1)}}; // solid line, floor only (never over walls)
+    ring(rad-7,0.25*(1-p*0.5),'#a89878',2);ring(rad-3,0.5*(1-p*0.5),'#e8dcc0',2);ring(rad,0.95-0.4*p,'#fff2cc',2);lx.globalAlpha=1});
   const instNow=zoneId==='dun'||(CHA&&CHA.instance);
   if(instNow&&run.portal&&CHA){const p=run.portal,x=Math.round(p.x),y=Math.round(p.y);for(let a=0;a<32;a++){if((a+Math.floor(time*6))%4===0)continue;const an=a/32*6.283;lx.fillStyle=a%2?'#ffd27a':'#fff0c8';lx.fillRect(Math.round(x+Math.cos(an)*9),Math.round(y+Math.sin(an)*4),1,1)}} // the way out
   if(instNow&&run.stairs&&CHA)drawOutStairs(run.stairs); // v0.140: the way out rising from the floor
