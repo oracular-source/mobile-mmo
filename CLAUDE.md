@@ -29,7 +29,7 @@ Launch classes (later phases): Warrior, Cleric, Druid, Enchanter, Rogue, Necroma
 - One feature per session; big builds are fine (owner, Nov 19), e.g. a whole system plus its content in one go. Finish it, test it, then stop.
 - Keep code simple and readable over clever. Add short comments that explain *why*.
 - Before finishing, open the game in a headless browser if you can and check for JavaScript errors.
-- **Reviews are animated (owner, Nov 28):** show looks as moving clips on a showcase-style artifact page (each state its own looping clip: stand, walk, attack), never still sprite sheets (hard to read); bright plain ground or good light, enlarged by whole numbers, slowed a little if needed; questions at the end of the page and repeated in the reply. `tools/review_clips.py` makes character clips from the real game pictures.
+- **Reviews are animated (owner, Nov 28):** show looks as moving clips on the **working showcase** (each state its own looping clip: stand, walk, attack), never still sprite sheets (hard to read); bright plain ground or good light, enlarged by whole numbers, slowed a little if needed; questions at the end of the page and repeated in the reply. `tools/review_clips.py` makes character clips from the real game pictures.
 - **Review in bulk (owner, Nov 27):** the draft → review page → notes → build flow works, so scale it: draft several pieces at once (e.g. several mob families) on one artifact review page showing what's new (side by side with today only when it helps), so I can give all my notes in one go.
 - When I report a bug, ask for what I saw (or a screenshot) before guessing.
 - When a feature works, commit with a short, clear message.

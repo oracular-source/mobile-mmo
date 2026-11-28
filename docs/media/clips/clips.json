@@ -1,5 +1,125 @@
 [
  {
+  "file": "v0.192-offhand-warrior-no-shield.gif",
+  "title": "Warrior: no shield",
+  "version": "v0.192",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
+ },
+ {
+  "file": "v0.192-offhand-warrior-dented-shield.gif",
+  "title": "Warrior: Dented Shield",
+  "version": "v0.192",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
+ },
+ {
+  "file": "v0.192-offhand-warrior-tower-of-the-vigil-blue.gif",
+  "title": "Warrior: Tower of the Vigil (blue)",
+  "version": "v0.192",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
+ },
+ {
+  "file": "v0.192-offhand-paladin-no-shield.gif",
+  "title": "Paladin: no shield",
+  "version": "v0.192",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
+ },
+ {
+  "file": "v0.192-offhand-paladin-dented-shield.gif",
+  "title": "Paladin: Dented Shield",
+  "version": "v0.192",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
+ },
+ {
+  "file": "v0.192-offhand-paladin-tower-of-the-vigil-blue.gif",
+  "title": "Paladin: Tower of the Vigil (blue)",
+  "version": "v0.192",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
+ },
+ {
+  "file": "v0.192-offhand-shadowknight-no-shield.gif",
+  "title": "Shadow Knight: no shield",
+  "version": "v0.192",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
+ },
+ {
+  "file": "v0.192-offhand-shadowknight-dented-shield.gif",
+  "title": "Shadow Knight: Dented Shield",
+  "version": "v0.192",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
+ },
+ {
+  "file": "v0.192-offhand-shadowknight-tower-of-the-vigil-blue.gif",
+  "title": "Shadow Knight: Tower of the Vigil (blue)",
+  "version": "v0.192",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
+ },
+ {
+  "file": "v0.192-offhand-rogue-no-off-hand.gif",
+  "title": "Rogue: no off-hand",
+  "version": "v0.192",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
+ },
+ {
+  "file": "v0.192-offhand-rogue-parrying-dagger.gif",
+  "title": "Rogue: Parrying Dagger",
+  "version": "v0.192",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
+ },
+ {
+  "file": "v0.192-offhand-ranger-no-quiver.gif",
+  "title": "Ranger: no quiver",
+  "version": "v0.192",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
+ },
+ {
+  "file": "v0.192-offhand-ranger-fletcher-s-quiver.gif",
+  "title": "Ranger: Fletcher's Quiver",
+  "version": "v0.192",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
+ },
+ {
+  "file": "v0.192-offhand-bard-no-lute-whistles.gif",
+  "title": "Bard: no lute: whistles",
+  "version": "v0.192",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
+ },
+ {
+  "file": "v0.192-offhand-bard-old-lute-calm-fight-new-song.gif",
+  "title": "Bard: Old Lute: calm, fight, new song",
+  "version": "v0.192",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read). With a lute: calm, then the fight (lute on his back, rapier out), a strum on a new song, then calm again."
+ },
+ {
   "file": "v0.193-fisher.gif",
   "title": "Old Wick, the crossroads fisher",
   "version": "v0.193",
