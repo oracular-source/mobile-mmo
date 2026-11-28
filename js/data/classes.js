@@ -45,9 +45,9 @@ const CLASSES={
   // pet:{...} (which pet a summon makes), and area kinds that can stun, root or heal per mob hit.
   cleric:{name:'Cleric',role:'Healer',solo:'Steady',blurb:'Healer with a hammer. Slow kills, almost never dies; heals burn undead.',hp:[44,13],mana:[44,11],ac:6,regen:1,gear:['cleric'],desc:'Healer with a hammer. Slow kills, almost never dies. Every heal also burns nearby undead. Solo: slow but safe.',
     loadout:['smite','mheal','renew','hlight','daze','turn','gheal','aura'],abilities:[
-    {id:'smite',icon:'hammer',name:'Smite',short:'Smite',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#e8e2cf',tgt:1,tag:'Melee',kind:'nuke',dmg:[6,2.6],melee:1},
-    {id:'mheal',icon:'heal',name:'Minor Heal',short:'Heal',lvl:1,mana:8,cast:1.5,cd:[6,3,0.4],col:'#ffe9a8',tgt:0,tag:'Heal',kind:'heal',heal:[14,6],holy:0.6},
-    {id:'renew',icon:'renew',name:'Renew',short:'Renew',lvl:2,mana:10,cast:0,cd:[14,8,0.5],col:'#fff3c4',tgt:0,tag:'Heal over time',kind:'hot',heal:[3,1.4],dur:[12,0],holy:0.6},
+    {id:'smite',icon:'hammer',name:'Smite',short:'Smite',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#e8e2cf',tgt:1,tag:'Melee',kind:'nuke',dmg:[6.5,3],melee:1},
+    {id:'mheal',icon:'heal',name:'Minor Heal',short:'Heal',lvl:1,mana:8,cast:1.5,cd:[5,2,0.4],col:'#ffe9a8',tgt:0,tag:'Heal',kind:'heal',heal:[16,7],holy:0.6},
+    {id:'renew',icon:'renew',name:'Renew',short:'Renew',lvl:2,mana:10,cast:0,cd:[14,8,0.5],col:'#fff3c4',tgt:0,tag:'Heal over time',kind:'hot',heal:[4,1.8],dur:[12,0],holy:0.6},
     {id:'hlight',icon:'holy',name:'Holy Light',short:'Light',lvl:3,mana:6,cast:0,cd:[6,4,0.25],range:80,col:'#ffe9a8',tgt:1,tag:'Nuke',kind:'nuke',dmg:[6,2.4],undead:2,beam:'#ffe9a8'},
     {id:'daze',icon:'star',name:'Daze',short:'Daze',lvl:4,mana:0,cast:0,cd:[14,9,0.5],range:18,col:'#c9a227',tgt:1,tag:'Stun',kind:'stun',dmg:[3,1],dur:[1.8,0.1],melee:1},
     {id:'turn',icon:'ghost',name:'Turn Undead',short:'Turn',lvl:5,mana:8,cast:0,cd:[20,12,0.8],range:80,col:'#fff3c4',tgt:1,tag:'Fear undead',kind:'fear',dur:[6,0.3],undeadOnly:1},
@@ -66,13 +66,13 @@ const CLASSES={
     {id:'phantasm',icon:'mask',name:'Phantasm',short:'Phantm',lvl:8,mana:12,cast:0,cd:[45,30,1.5],col:'#c8a0ff',tgt:0,tag:'Decoy',kind:'decoy',dur:[5,0.2]}]},
   paladin:{name:'Paladin',role:'Tank',solo:'Steady',blurb:'Holy tank. Heals, stuns and holy ground. Strong in the crypt.',hp:[54,15],mana:[24,6],ac:10,regen:1.3,gear:['warrior','knight'],desc:'Holy tank. Heals, stuns, and lays holy ground that heals you and burns the undead. Very strong in the crypt. Solo: steady.',
     loadout:['pstrike','pmend','hbash','loh','smiteu','taunt','consec','dstrike'],abilities:[
-    {id:'pstrike',icon:'sword',name:'Strike',short:'Strike',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#cfd6e0',tgt:1,tag:'Melee',kind:'nuke',dmg:[7,2.8],melee:1},
+    {id:'pstrike',icon:'sword',name:'Strike',short:'Strike',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#cfd6e0',tgt:1,tag:'Melee',kind:'nuke',dmg:[7.5,3.1],melee:1},
     {id:'loh',icon:'hand',name:'Lay on Hands',short:'LoH',lvl:5,mana:0,cast:0,cd:[180,120,4],col:'#ffd27a',tgt:0,tag:'Full heal',kind:'heal',heal:[0,0],full:1},
     {id:'hbash',icon:'shield',name:'Holy Bash',short:'Bash',lvl:2,mana:0,cast:0,cd:[12,8,0.5],range:18,col:'#6a82b0',tgt:1,tag:'Stun',kind:'stun',dmg:[4,1],dur:[2,0.1],melee:1},
-    {id:'pmend',icon:'heal',name:'Mend',short:'Mend',lvl:1,mana:8,cast:2,cd:[8,5,0.4],col:'#ffe9a8',tgt:0,tag:'Heal',kind:'heal',heal:[12,5]},
+    {id:'pmend',icon:'heal',name:'Mend',short:'Mend',lvl:1,mana:8,cast:2,cd:[7,4,0.4],col:'#ffe9a8',tgt:0,tag:'Heal',kind:'heal',heal:[14,6]},
     {id:'smiteu',icon:'holy',name:'Smite Undead',short:'SmiteU',lvl:4,mana:10,cast:0,cd:[12,8,0.5],range:80,col:'#ffe9a8',tgt:1,tag:'Undead nuke',kind:'nuke',dmg:[16,6],undeadOnly:1,beam:'#ffe9a8'},
     {id:'taunt',icon:'taunt',name:'Taunt',short:'Taunt',lvl:5,mana:0,cast:0,cd:[8,6,0.2],range:40,col:'#ffb37a',tgt:1,tag:'Taunt',kind:'taunt'},
-    {id:'consec',icon:'consec',name:'Consecrate',short:'Consec',lvl:6,mana:14,cast:0,cd:[30,20,1],col:'#ffd27a',tgt:0,tag:'Holy ground',kind:'ground',radius:26,dur:[15,0],heal:[2,0.8],dmg:[3,1.2]},
+    {id:'consec',icon:'consec',name:'Consecrate',short:'Consec',lvl:6,mana:14,cast:0,cd:[30,20,1],col:'#ffd27a',tgt:0,tag:'Holy ground',kind:'ground',radius:26,dur:[15,0],heal:[3,1.2],dmg:[3,1.2]},
     {id:'dstrike',icon:'nova',name:'Divine Strike',short:'Divine',lvl:8,mana:6,cast:0,cd:[10,6,0.5],col:'#ffe9a8',tgt:0,tag:'Area',kind:'cleave',dmg:[7,2.8],undead:1.6,radius:24,melee:1}]},
   shadowknight:{name:'Shadow Knight',role:'Tank',solo:'Steady',blurb:'Dark tank. Lifetaps, a small skeleton, fear. Likes two mobs at once.',hp:[52,14],mana:[26,7],ac:10,regen:1.2,gear:['warrior','knight'],desc:'Dark tank. Lifetaps, a small skeleton, fear, and a Harm Touch paid for in blood. Likes two mobs at once: Dark Cleave heals per mob. Solo: good.',
     loadout:['sstrike','siphon','disease','terror','minion','dcleave','sfeign','harm'],abilities:[
@@ -139,13 +139,13 @@ const CLASSES={
     {id:'totem',icon:'totem',name:'Venom Totem',short:'Totem',lvl:5,mana:10,cast:0,cd:[24,16,0.8],col:'#7a9a3a',tgt:0,tag:'Poison totem',kind:'ground',all:1,totem:1,radius:26,dur:[20,0],tick:2,dmg:[4,1.6],msg:'You plant a Venom Totem. Mobs that come near it are poisoned.'},
     {id:'ward',icon:'shield',name:'Spirit Ward',short:'Ward',lvl:6,mana:14,cast:1.5,cd:[10,10,0],col:'#c9a227',tgt:0,tag:'Armor + health',kind:'buff',buff:'ward',dur:[99999,0]},
     {id:'canni',icon:'mana',name:'Cannibalize',short:'Canni',lvl:8,mana:0,cast:0,cd:[8,5,0.3],col:'#a3252f',tgt:0,tag:'Health for mana',kind:'canni',hpCost:0.15,ratio:1.2}]},
-  bard:{name:'Bard',role:'Hybrid',solo:'Steady',blurb:'Light melee. Two songs pulse on their own: heal, hurt, speed, slow.',hp:[46,13],mana:[26,6],ac:5,regen:1.2,gear:['bard'],desc:'Light melee who is always playing. Two songs pulse around you on their own: heal, hurt, run fast, swing faster, or slow the mobs. Solo: steady.',
+  bard:{name:'Bard',role:'Hybrid',solo:'Steady',blurb:'Light melee. Two songs pulse on their own: heal, hurt, speed, slow.',hp:[50,14],mana:[26,6],ac:5,regen:1.2,gear:['bard'],desc:'Light melee who is always playing. Two songs pulse around you on their own: heal, hurt, run fast, swing faster, or slow the mobs. Solo: steady.',
     loadout:['slash','smend','dirge','travel','lullaby','chant','discord','crescendo'],abilities:[
-    {id:'slash',icon:'sword',name:'Slash',short:'Slash',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#cfd6e0',tgt:1,tag:'Melee',kind:'nuke',dmg:[7,2.8],melee:1},
+    {id:'slash',icon:'sword',name:'Slash',short:'Slash',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#cfd6e0',tgt:1,tag:'Melee',kind:'nuke',dmg:[9,3.6],melee:1},
     {id:'smend',icon:'note',name:'Song of Mending',short:'Mending',lvl:1,mana:5,cast:0,cd:[2,2,0],col:'#7dffa6',tgt:0,tag:'Song: heal',kind:'song',song:'heal',heal:[3,1.2]},
-    {id:'dirge',icon:'note',name:'Dirge',short:'Dirge',lvl:2,mana:5,cast:0,cd:[2,2,0],col:'#c8506a',tgt:0,tag:'Song: hurt mobs near you',kind:'song',song:'dmg',dmg:[4,2],radius:32},
+    {id:'dirge',icon:'note',name:'Dirge',short:'Dirge',lvl:2,mana:5,cast:0,cd:[2,2,0],col:'#c8506a',tgt:0,tag:'Song: hurt mobs near you',kind:'song',song:'dmg',dmg:[5,2.4],radius:32},
     {id:'travel',icon:'note',name:'Song of Travel',short:'Travel',lvl:3,mana:3,cast:0,cd:[2,2,0],col:'#7dbbd0',tgt:0,tag:'Song: run faster (less in a fight)',kind:'song',song:'speed'},
-    {id:'lullaby',icon:'moon',name:'Lullaby',short:'Lullaby',lvl:4,mana:8,cast:0,cd:[10,7,0.3],range:70,col:'#e0c3ff',tgt:1,tag:'Sleep',kind:'mez',dur:[9,0.2]},
+    {id:'lullaby',icon:'moon',name:'Lullaby',short:'Lullaby',lvl:4,mana:8,cast:0,cd:[10,7,0.3],range:70,col:'#e0c3ff',tgt:1,tag:'Sleep: 2 mobs',kind:'mez',dur:[9,0.2],mass:2},
     {id:'chant',icon:'note',name:'Chant of Blades',short:'Chant',lvl:5,mana:5,cast:0,cd:[2,2,0],col:'#cfd6e0',tgt:0,tag:'Song: swing faster',kind:'song',song:'haste'},
     {id:'discord',icon:'note',name:'Discord',short:'Discord',lvl:6,mana:5,cast:0,cd:[2,2,0],col:'#8a6ad0',tgt:0,tag:'Song: mobs attack slower',kind:'song',song:'discord',radius:32},
     {id:'crescendo',icon:'notes',name:'Crescendo',short:'Cresc',lvl:8,mana:12,cast:0,cd:[60,40,2],col:'#ffd27a',tgt:0,tag:'Big final pulse',kind:'crescendo',power:4}]}
@@ -213,8 +213,8 @@ const FORKS={
     {id:'a',name:'Deep Slow',desc:'A stronger slow (mobs attack half as often), and slowed mobs take 25% more from Mind Rot.',set:{slowX:2,deepSlow:1.25}},
     {id:'b',name:'Mind Drain',desc:'The normal slow, and you get mana back while it lasts.',set:{drain:0.02}}]}],
   paladin:[{lvl:10,ab:'consec',opts:[
-    {id:'a',name:'Sanctuary',desc:'A smaller circle with a stronger heal, and you take 20% less damage inside it.',set:{radius:18,heal:[3.2,1.3],sanct:0.8}},
-    {id:'b',name:'Wide Consecrate',desc:'A bigger circle that burns any mob, not just undead. Heals a little less.',set:{radius:38,all:1,heal:[1.6,0.65],dmg:[3,1.1]}}]},
+    {id:'a',name:'Sanctuary',desc:'A smaller circle with a stronger heal, and you take 20% less damage inside it.',set:{radius:18,heal:[4.8,1.9],sanct:0.8}},
+    {id:'b',name:'Wide Consecrate',desc:'A bigger circle that burns any mob, not just undead. Heals a little less.',set:{radius:38,all:1,heal:[2.4,1],dmg:[3,1.1]}}]},
   {lvl:12,ab:'taunt',opts:[
     {id:'a',name:'Challenge',desc:'Taunts every mob fighting near you.',set:{aoe:40}},
     {id:'b',name:'Rebuke',desc:'One mob, and it deals 20% less damage for 8s.',set:{weak:0.8,weakT:8}}]},
@@ -282,6 +282,6 @@ const FORKS={
     {id:'a',name:'Bladesong',desc:'Your swings also hit one mob next to your target, for half.',set:{blade:0.5}},
     {id:'b',name:'Battle Tempo',desc:'Swing speed keeps building through a long fight, up to twice as fast.',set:{tempo:1}}]},
   {lvl:14,ab:'dirge',opts:[
-    {id:'a',name:'Dirge of Ruin',desc:'Damage builds the longer a mob stays near you (up to +75%).',set:{dmg:[3.6,1.8],ruin:1}},
-    {id:'b',name:'Requiem',desc:'Weaker, but each mob it kills heals you.',set:{dmg:[3,1.5],requiem:0.15}}]}]
+    {id:'a',name:'Dirge of Ruin',desc:'Damage builds the longer a mob stays near you (up to +75%).',set:{dmg:[4.5,2.2],ruin:1}},
+    {id:'b',name:'Requiem',desc:'Weaker, but each mob it kills heals you.',set:{dmg:[3.8,1.8],requiem:0.15}}]}]
 };

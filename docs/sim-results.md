@@ -7,6 +7,30 @@ How to read it: **Kill** = seconds from the pull to the last mob dying (wins onl
 Run it yourself on the phone: open the game with `?dev`, DEV → Testing grounds → **Run sim** (runs the class you're playing; a few minutes now). The summary line above the table shows the first level that beats Boss 1.
 
 
+## Balance pass: Bard, Cleric, Paladin (v0.162, Nov 28, balance chat)
+`python3 tools/climb.py --nogear-off --seeds 3` (gear on, **no forks picked**). Cause: ~85% of the three classes' deaths were one Ruined Chapel camp (fen zealot + ashcaller + chanter), with ~95% mana left at death. The climb now skips a camp that beat you twice until you level.
+
+| Class | Hours | Deaths |
+| --- | --- | --- |
+| Monk | 4.4 | 5 |
+| Necromancer | 4.6 | 6 |
+| Shaman | 4.9 | 2 |
+| Warrior | 5.0 | 7 |
+| Paladin | 5.4 (was 10.7) | 19 (was 248) |
+| Shadow Knight | 5.4 | 12 |
+| Cleric | 5.7 (was 15.8) | 18 (was 471) |
+| Enchanter | 5.7 | 8 |
+| Ranger | 5.9 | 37 |
+| Rogue | 6.2 | 57 |
+| Magician | 6.2 | 45 |
+| Bard | 6.7 (was 11.8) | 37 (was 319) |
+| Druid | 8.0 | 71 |
+| Wizard | 8.5 | 23 |
+
+Same camp, level-matched, no gear, wins out of 10: Bard 0 → 8–10, Cleric 0–1 → 5–9, Paladin 0–3 → 4–7 (Warrior 9–10).
+
+**Forks quick check (2 seeds, hours):** none / all first / all second. Druid 8.0/7.1/6.4, Warrior 5.0/4.6/4.8, **Rogue 6.2/30.1 (582 deaths)/3.4**, Necro 4.6/4.5/4.8, Cleric 5.7/6.5/5.1, Enchanter 5.7/6.4/5.5, Paladin 5.4/4.7/4.3, SK 5.4/5.2/5.3, **Wizard 8.5/10.0/4.0**, Magician 6.2/6.1/4.4, Ranger 5.9/5.4/5.3, Monk 4.4/4.5/4.3, Shaman 4.9/4.8/4.7, **Bard 6.7/6.7/15.4**. Next card: forks pass.
+
 ## Zone 1 climb with gear (v0.144, Nov 27, Items lane)
 
 `__game.runClimb()` / `python3 tools/climb.py` (all 14 classes, 5 runs each, gear on and off, ~5 min). Level 1 to Brother Malrec: laps of every built area in order, camps fought as one pull, Dungeon 1 from level 14, ends when Malrec falls. Every kill rolls the game's own loot (`lootIds`, real area), chests open when refilled, rares 1 spawn in 100, anything better goes on at once (`gearScore`), orbs enchant the best item. Review page: artifact page "Zone 1 climb with gear" (slug `8fea2d6f-d4ba-4ae9-a464-d5fc8090c1ed`).

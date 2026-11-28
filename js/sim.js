@@ -231,8 +231,8 @@ const BOTS={
       // 1. Very low: Divine Aura, then Greater Heal inside it.
       if(B.hp()<0.2&&B.can('aura')){B.use('aura');return}
       if(player.buffs.aura>0){if(B.can('gheal')){B.stop();B.use('gheal')}else if(B.can('mheal')){B.stop();B.use('mheal')}return}
-      // 2. Low: Greater Heal, else Minor Heal.
-      if(B.hp()<0.35){if(B.can('gheal')){B.stop();B.use('gheal');return}if(B.can('mheal')){B.stop();B.use('mheal');return}}
+      // 2. Low: Greater Heal, else Minor Heal. With two or more on you, heal sooner (v0.155: a camp outruns a heal started at a third).
+      if(B.hp()<(on.length>=2?0.6:0.35)){if(B.can('gheal')){B.stop();B.use('gheal');return}if(B.can('mheal')){B.stop();B.use('mheal');return}}
       // 3. Taking hits and no Renew: Renew.
       if(on.length&&!B.hot('renew')&&B.can('renew')){B.use('renew');return}
       // 4. Two mobs and one is undead: Turn Undead on it, fight the other.
@@ -301,8 +301,9 @@ const BOTS={
       // 1. Very low: Lay on Hands.
       if(B.hp()<0.2&&B.can('loh')){B.use('loh');return}
       // 2. Low: Holy Bash, then Mend while it's stunned.
-      if(B.hp()<0.35){if(dist(player,t)<=18&&B.can('hbash')){B.use('hbash',t);return}
-        if((!hitting.length||t.stun>0)&&B.can('pmend')){B.stop();B.use('pmend');return}}
+      const low=hitting.length>=2?0.55:0.35; // v0.155: on a camp, heal sooner
+      if(B.hp()<low){if(dist(player,t)<=18&&B.can('hbash')){B.use('hbash',t);return}
+        if((hitting.length<=1||t.stun>0||hitting.length>=2)&&B.can('pmend')){B.stop();B.use('pmend');return}}
       // 3. Undead: Smite Undead.
       if(isUndead(t)&&B.can('smiteu')&&dist(player,t)<=80){B.use('smiteu',t);return}
       // 4. Consecrate where you stand when the mob is coming or in melee.
@@ -522,6 +523,9 @@ const BOTS={
         for(const id of ['travel','dirge'])if(!songOn(id)){if(B.can(id)){B.use(id);return}}
         const boss=fight.find(m=>m.def.boss||m.def.named);
         if(boss.casting){B.kite(boss);return}
+        // v0.155: put the boss's guards to sleep first (Lullaby takes two), then kite the boss alone.
+        const adds=fight.filter(m=>!m.def.boss&&!m.def.named&&!(m.mez>0)&&dist(m,player)<=70);
+        if(adds.length&&B.can('lullaby')){B.use('lullaby',adds[0]);player.target=boss;return}
         const near=fight.filter(m=>dist(m,player)<22);
         if(near.length)B.kite(near[0]);else if(dist(player,boss)>28)B.near(boss,24);else B.kite(boss);
         return}
@@ -831,13 +835,14 @@ function climbGroups(A){const by={},order=[],named=A.named.map(n=>n.sp);
 function climbArea(st,id,lap){
   const A=buildArea(id),zone=ZONE_OF[id],named=A.named.map(n=>n.sp),t0=st.time,L0=st.L,k0=st.kills;let px=null,py=null,visited=false;
   const keyHad=CLIMB_KEY[id]?(st.keys[CLIMB_KEY[id]]||0):0;
-  climbGroups(A).forEach(g=>{
+  climbGroups(A).forEach((g,gi)=>{
     seedRng(st.seed*7919+st.fights*31+st.kills*17+1);
     const lvs=g.map(sp=>sp.lv[0]+Math.floor(rng()*(sp.lv[1]-sp.lv[0]+1))),top=Math.max.apply(null,lvs),isN=g.some(sp=>named.indexOf(sp)>=0);
     if(top>st.L+(isN?1:2)||top<st.L-3)return;
     if(isN){const ty=g.find(sp=>named.indexOf(sp)>=0).type;
       if(st.lost[ty]>=st.L)return;
       if(st.namedSeen[ty]&&CLIMB_KEY[id]){if((st.keys[CLIMB_KEY[id]]||0)<1)return;st.keys[CLIMB_KEY[id]]--}}
+    const gk=id+':'+gi;if(!isN&&st.lostG[gk]>=st.L)return; // v0.155: a camp that beat you twice is skipped until you level, as a player would
     if(!visited){visited=true;st.time+=PACE_HOP;climbChest(st,A)}
     if(px!==null)st.time+=Math.hypot(g[0].x-px,g[0].y-py)*1.4/PSPEED;px=g[0].x;py=g[0].y;
     for(let tries=0;tries<2;tries++){const r=climbFight(st,g.map(sp=>sp.type),lvs,zone,false);
@@ -845,7 +850,7 @@ function climbArea(st,id,lap){
         // a rare: 1 spawn in 100 in an area that has one
         if(A.rare&&!isN){seedRng(st.seed*13+st.kills);if(rng()<RARE_CHANCE*g.length){st.rares++;climbFight(st,[A.rare.sp.type],[A.rare.sp.lv[1]],zone,false)}}
         return}}
-    if(isN)st.lost[g.find(sp=>named.indexOf(sp)>=0).type]=st.L});
+    if(isN)st.lost[g.find(sp=>named.indexOf(sp)>=0).type]=st.L;else st.lostG[gk]=st.L});
   if(visited)st.areaLog.push({lap:lap,area:A.name,from:L0,to:st.L,min:(st.time-t0)/60,kills:st.kills-k0});
 }
 // One run of Dungeon 1 at your level, nearest camp next (as dungeonPace), with loot. True if Malrec fell.
@@ -863,7 +868,7 @@ function climbDungeon(st){const t0=st.time,L0=st.L,k0=st.kills;let malrec=false;
 function climbRun(seed,gear){
   inv.equip={};inv.wear={};inv.ench={};inv.bags=new Array(BAG_SIZE).fill(null);lootMem.first={};lootMem.dry={};
   const st={seed:seed,gear:gear!==false,L:1,xp:0,time:0,fightT:0,restT:0,deaths:0,fights:0,kills:0,copper:0,spent:0,enchants:0,chests:0,rares:0,
-    drops:{},src:{},good:[],equips:[],keys:{},lost:{},namedSeen:{},namedAt:{},chestAt:{},areaLog:[],dungeons:[],levels:[{lvl:1,min:0}]};
+    drops:{},src:{},good:[],equips:[],keys:{},lost:{},lostG:{},namedSeen:{},namedAt:{},chestAt:{},areaLog:[],dungeons:[],levels:[{lvl:1,min:0}]};
   st.gain=n=>{if(st.L>=LEVEL_CAP)return;st.xp+=n;while(st.L<LEVEL_CAP&&st.xp>=need(st.L)){st.xp-=need(st.L);st.L++;st.levels.push({lvl:st.L,min:Math.round(st.time/60),kills:st.kills})}if(st.L>=LEVEL_CAP)st.xp=0};
   let done=false,lap=0;
   while(!done&&st.time<CLIMB_HOURS*3600){lap++;
