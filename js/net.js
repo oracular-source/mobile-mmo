@@ -22,11 +22,15 @@ const NET={
   quiet:8,         // seconds without a word before a player shows as "not responding"
   letters:'ABCDEFGHJKMNPQRSTUVWXYZ', // no I, L or O: easy to read out loud
   timeout:20,      // seconds to wait for the phones to link up before giving up with a clear message
+  // Coming back (v0.165): a locked phone or a dropped line isn't the end. A guest keeps knocking on the same code every
+  // retry seconds for up to rejoin seconds; a host keeps its code and reopens it. A player silent for drop seconds is let go,
+  // so their spot is free when they come back.
+  retry:5,rejoin:180,drop:30,
   // STUN servers tell each phone its public address so they can find a route to each other (free, public).
   ice:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]
 };
 const net={role:null,state:'off',code:'',err:'',step:'',stepT:0,myId:'',links:new Map(),seq:0,host:null,peer:null,chan:null,lid:'',
-  sendT:0,heardT:0,quiet:false,knock:false,shared:false};
+  sendT:0,heardT:0,quiet:false,knock:false,shared:false,was:'',lostT:0,retryT:0,reopenT:0};
 // Everyone else in the game, by id. x, y ease toward tx, ty so movement looks smooth at 10 updates a second.
 const peers=new Map();
 // This build's version, read from net.js's own cache tag, so phones on different versions get told to reload.
@@ -51,53 +55,70 @@ function netFail(msg){net.err=msg;netClose(true);log('Group: '+msg,'#ff8a80')}
 
 /* ---------- Transport: host and join ---------- */
 // A link is one guest as the host sees it (or the host as a guest sees it): an id and a way to send.
+// was: the id a returning guest had before (their old link is let go first, so they don't count twice). If the game is full,
+// the longest-silent player who's gone quiet makes room (most likely the one coming back on a new line).
+function hostRoom(was){if(was&&net.links.has(was))hostDrop(was,false);if(net.links.size<NET.max-1)return true;
+  let worst=null;net.links.forEach(L=>{const q=nowS()-(L.heardT||0);if(q>NET.quiet&&(!worst||q>worst.q))worst={id:L.id,q:q}});
+  if(worst){hostDrop(worst.id,false);return true}return false}
 function hostAddLink(send,close){if(net.links.size>=NET.max-1)return null;const id='g'+(++net.seq),L={id:id,send:send,close:close};net.links.set(id,L);return L}
 function netHost(){if(net.state!=='off')return;net.role='host';net.myId='h';net.code=netCode();net.err='';net.state='opening';netStatus();
   if(netLocal){netLocalOpen();return}
-  netLib().then(()=>{
-    netStep('reaching the matchmaker…');
+  netLib().then(hostPeer).catch(e=>netFail(e.message))}
+// The host's line to the matchmaker under its code. Also used to reopen the same code after a locked phone (v0.165).
+function hostPeer(){const back=net.state==='on'||net.state==='waiting';
+    if(!back)netStep('reaching the matchmaker…');
+    try{if(net.peer)net.peer.destroy()}catch(e){}
     const p=new Peer(NET.idPrefix+net.code.toLowerCase(),{config:{iceServers:NET.ice}});net.peer=p;
-    p.on('open',()=>{net.state='waiting';net.step='waiting for players';netStatus();log('Group: hosting. Your code is '+net.code+'.','#9fd8ff')});
-    p.on('connection',c=>{
-      if(net.links.size>=NET.max-1){c.on('open',()=>{c.send({t:'full'});setTimeout(()=>c.close(),300)});return}
+    p.on('open',()=>{net.reopenT=0;if(net.state==='on'){if(back)log('Group: your game is open again (code '+net.code+').','#9fd8ff');return}
+      net.state='waiting';net.step='waiting for players';netStatus();log('Group: hosting. Your code is '+net.code+'.','#9fd8ff')});
+    p.on('connection',c=>{const was=c.metadata&&typeof c.metadata.was==='string'?c.metadata.was:'';
+      if(!hostRoom(was)){c.on('open',()=>{c.send({t:'full'});setTimeout(()=>c.close(),300)});return}
       net.knock=true;if(net.state!=='on')netStep('a player found you; linking the phones…');
       c.on('iceStateChanged',st=>{if(net.state!=='on'&&net.state!=='off')netStep('phone to phone: '+iceWord(st))});
       c.on('open',()=>{const L=hostAddLink(d=>c.send(d),()=>c.close());if(!L){c.send({t:'full'});return}
         c.on('data',d=>hostIn(L,d));c.on('close',()=>hostDrop(L.id,false));c.on('error',()=>hostDrop(L.id,false));hostWelcome(L)});
-      netWatch()});
-    p.on('error',e=>netFail(e.type==='unavailable-id'?'That code is taken. Tap Host again for a new one.':'Connection error ('+(e.type||e.message)+').'));
-    p.on('disconnected',()=>{if(net.state==='waiting'||net.state==='on')try{p.reconnect()}catch(e){}}) // lost the introducer: keep the code open for late joiners
-  }).catch(e=>netFail(e.message))}
+      if(net.state!=='on')netWatch()});
+    // Already hosting (back from a locked phone): the matchmaker may still hold the old line under this code for a while,
+    // so keep trying to reopen it instead of giving up. Players still linked keep playing meanwhile.
+    p.on('error',e=>{if(net.peer!==p)return;if(net.state==='on'||net.state==='waiting'){hostReopenLater();return}
+      netFail(e.type==='unavailable-id'?'That code is taken. Tap Host again for a new one.':'Connection error ('+(e.type||e.message)+').')});
+    p.on('disconnected',()=>{if(net.peer!==p)return;if(net.state==='waiting'||net.state==='on')try{p.reconnect()}catch(e){hostReopenLater()}}) // lost the introducer: keep the code open for late joiners
+}
+function hostReopenLater(){if(!net.reopenT)net.reopenT=nowS();if(nowS()-net.reopenT>NET.rejoin){log('Group: could not reopen your code. Players still linked can keep playing; Leave and Host again for new ones.','#ffd27a');net.reopenT=0;return}
+  setTimeout(()=>{if(net.role==='host'&&(net.state==='on'||net.state==='waiting')&&(!net.peer||net.peer.destroyed||net.peer.disconnected))hostPeer()},NET.retry*1000)}
 function netJoin(code){if(net.state!=='off')return;code=(code||'').toUpperCase().replace(/[^A-Z]/g,'');
   if(code.length!==4){net.err='Type the 4-letter code from the host.';netStatus();return}
-  net.role='guest';net.code=code;net.err='';net.state='opening';netStatus();
+  net.role='guest';net.code=code;net.err='';net.was='';net.state='opening';netStatus();
   if(netLocal){netLocalOpen();return}
   netWatch();netStep('loading the connection library…');
-  netLib().then(()=>{
-    netStep('reaching the matchmaker…');
+  netLib().then(guestPeer).catch(e=>netFail(e.message))}
+// One try at reaching the host. While coming back (state 'rejoin') a failure just waits for the next try.
+function guestPeer(){const code=net.code,back=net.state==='rejoin';
+    if(!back)netStep('reaching the matchmaker…');
+    try{if(net.peer)net.peer.destroy()}catch(e){}
     const p=new Peer({config:{iceServers:NET.ice}});net.peer=p;
-    p.on('open',()=>{net.state='joining';netStep('found the matchmaker; asking for game '+code+'…');
-      const c=p.connect(NET.idPrefix+code.toLowerCase(),{reliable:true,serialization:'json'});
-      net.host={id:'h',send:d=>c.send(d),close:()=>c.close()};
-      c.on('iceStateChanged',st=>{if(net.state!=='on'&&net.state!=='off')netStep('phone to phone: '+iceWord(st))});
-      c.on('data',d=>guestIn(d));c.on('close',()=>netLost());c.on('error',()=>netLost())});
-    p.on('error',e=>netFail(e.type==='peer-unavailable'?'No game with code '+code+'. Check the code, and that the host is still on Host.':'Connection error ('+(e.type||e.message)+').'))
-  }).catch(e=>netFail(e.message))}
+    p.on('open',()=>{if(net.peer!==p)return;if(!back){net.state='joining';netStep('found the matchmaker; asking for game '+code+'…')}
+      const c=p.connect(NET.idPrefix+code.toLowerCase(),{reliable:true,serialization:'json',metadata:{was:net.was||''}});
+      const H={id:'h',send:d=>c.send(d),close:()=>c.close(),c:c};net.host=H;
+      c.on('iceStateChanged',st=>{if(net.state!=='on'&&net.state!=='off'&&net.state!=='rejoin')netStep('phone to phone: '+iceWord(st))});
+      c.on('data',d=>{if(net.host===H)guestIn(d)});c.on('close',()=>{if(net.host===H)netLost()});c.on('error',()=>{if(net.host===H)netLost()})});
+    p.on('error',e=>{if(net.peer!==p)return;if(net.state==='rejoin'){try{p.destroy()}catch(x){}return} // the next try comes round by itself
+      netFail(e.type==='peer-unavailable'?'No game with code '+code+'. Check the code, and that the host is still on Host.':'Connection error ('+(e.type||e.message)+').')})}
 const iceWord=st=>({checking:'trying routes…',connected:'linked, opening…',completed:'linked, opening…',failed:'no route found',disconnected:'line dropped',closed:'closed'}[st]||st);
 // Test transport: one BroadcastChannel per code; every tab has a random id (lid) and messages carry who they're for.
 function netLocalOpen(){const ch=new BroadcastChannel('ashfen-net-'+net.code);net.chan=ch;net.lid=netRand(8);const byLid=new Map();
   ch.onmessage=e=>{const x=e.data;if(!x)return;
     if(net.role==='host'){
-      if(x.k==='knock'){const L=hostAddLink(d=>ch.postMessage({to:x.lid,d:d}),()=>{});if(!L){ch.postMessage({to:x.lid,d:{t:'full'}});return}byLid.set(x.lid,L);hostWelcome(L);return}
+      if(x.k==='knock'){if(!hostRoom(x.was||'')){ch.postMessage({to:x.lid,d:{t:'full'}});return}const L=hostAddLink(d=>ch.postMessage({to:x.lid,d:d}),()=>{});if(!L){ch.postMessage({to:x.lid,d:{t:'full'}});return}byLid.set(x.lid,L);hostWelcome(L);return}
       if(x.to==='h'){const L=byLid.get(x.from);if(L)hostIn(L,x.d)}return}
     if(x.to===net.lid)guestIn(x.d)};
   if(net.role==='host'){net.state='waiting';log('Group: hosting. Your code is '+net.code+'.','#9fd8ff')}
-  else{net.state='joining';net.host={id:'h',send:d=>ch.postMessage({to:'h',from:net.lid,d:d}),close:()=>ch.close()};ch.postMessage({k:'knock',lid:net.lid})}
+  else{if(net.state!=='rejoin')net.state='joining';net.host={id:'h',send:d=>ch.postMessage({to:'h',from:net.lid,d:d}),close:()=>ch.close()};ch.postMessage({k:'knock',lid:net.lid,was:net.was||''})}
   netStatus()}
 // Host: a guest is in. Give them their id, then say hello so they know who you are.
 function hostWelcome(L){L.heardT=nowS();try{L.send({t:'welcome',id:L.id,f:'h'})}catch(e){}
   if(net.state!=='on')netOpened();else{netHello(L.id);netSendState()}}
-function netOpened(){net.state='on';net.step='';net.knock=false;net.heardT=nowS();net.quiet=false;net.err='';netHello();netSendState();netStatus()}
+function netOpened(){if(net.state==='rejoin'){log('Group: back in the game.','#9fd8ff');banner('Reconnected','Playing together again')}net.lostT=0;net.state='on';net.step='';net.knock=false;net.heardT=nowS();net.quiet=false;net.err='';netHello();netSendState();netStatus()}
 function netHello(to){const d={t:'hi',name:netName(),cls:CLS,v:GAME_V};if(to)netTo(to,d);else netSend(d)}
 /* ---------- Routing ---------- */
 // netSend: to everyone (a guest sends to the host, which passes it on when it's for everyone). netTo: to one player.
@@ -110,7 +131,7 @@ function netZone(d,except){if(net.role!=='host')return;d.f='h';peers.forEach(p=>
 const RELAY={s:1,c:1,say:1,hi:1}; // player-to-player messages the host passes on to everyone else
 // Host: a message from a guest. Stamp who sent it, pass it on if it's for someone else, then handle it.
 function hostIn(L,d){if(!d||!d.t)return;d.f=L.id;L.heardT=nowS();const p=peers.get(L.id);if(p){p.heardT=L.heardT;if(p.quiet){p.quiet=false;netStatus()}}
-  if(d.t==='bye'){hostDrop(L.id,true);return}
+  if(d.t==='bye'){hostDrop(L.id,!d.away);return} // away: their page went to sleep (they may come back)
   if(d.to&&d.to!=='h'){const T=net.links.get(d.to);if(T)try{T.send(d)}catch(e){}return}
   if(RELAY[d.t])net.links.forEach(o=>{if(o!==L)try{o.send(d)}catch(e){}});
   netMsg(d)}
@@ -120,7 +141,7 @@ function guestIn(d){if(!d||!d.t)return;net.heardT=nowS();if(net.quiet){net.quiet
   if(d.t==='full'){netFail('That game is full ('+NET.max+' players).');return}
   if(d.to&&d.to!==net.myId)return;
   const p=peers.get(d.f);if(p)p.heardT=net.heardT;
-  if(d.t==='bye'&&d.f==='h'){netClose(true);log('Group: the host left the game.','#9fd8ff');return}
+  if(d.t==='bye'&&d.f==='h'){if(d.away){netLost();return}netClose(true);log('Group: the host left the game.','#9fd8ff');return} // away: the host's page went to sleep; wait for them
   if(d.t==='gone'){peerGone(d.id,d.why==='lost'?'lost the connection':'left the game');return}
   netMsg(d)}
 // Host: a guest left (bye) or their line dropped. Everyone else hears about it.
@@ -129,9 +150,24 @@ function hostDrop(id,bye){const L=net.links.get(id);if(!L)return;net.links.delet
 // Leave on purpose (bye tells everyone right away) or after a failure.
 function netClose(quietly){if(net.state==='on'&&!quietly)netSend({t:'bye'});
   net.links.forEach(L=>{try{L.close()}catch(e){}});try{if(net.host)net.host.close()}catch(e){}try{if(net.peer)net.peer.destroy()}catch(e){}try{if(net.chan)net.chan.close()}catch(e){}
-  const had=peers.size>0;net.links.clear();net.host=null;net.peer=null;net.chan=null;net.state='off';net.role=null;net.myId='';net.step='';net.knock=false;
+  const had=peers.size>0;net.links.clear();net.host=null;net.peer=null;net.chan=null;net.state='off';net.role=null;net.myId='';net.step='';net.knock=false;net.was='';net.lostT=0;net.reopenT=0;player.follow=null;F.goal=null;
   if(had&&!quietly)log('Group: you left the game.','#9fd8ff');peers.clear();player.allyId=null;netStatus()}
-function netLost(){if(net.state==='off')return;net.err='';netClose(true);log('Group: lost the connection to the host. Host or join again to reconnect.','#ff8a80')}
+// Guest: the line to the host dropped (their phone locked, a tunnel, a lost signal). Don't give up: keep the code and knock
+// again every few seconds (v0.165). The others drop out of sight until you're back; your id is sent along so the host lets
+// your old line go.
+function netLost(){if(net.state==='off'||net.role!=='guest')return;
+  if(net.state!=='on'&&net.state!=='rejoin'){net.err='';netClose(true);log('Group: lost the connection to the host. Host or join again to reconnect.','#ff8a80');return}
+  if(net.state==='rejoin')return;
+  if(net.myId)net.was=net.myId;const H=net.host;net.host=null;try{if(H)H.close()}catch(e){}try{if(net.chan)net.chan.close()}catch(e){}net.chan=null;
+  net.state='rejoin';net.lostT=nowS();net.retryT=0;net.quiet=false;
+  peers.forEach((p,id)=>{if(id!=='h')peers.delete(id)});const h=peers.get('h');if(h)h.quiet=true;player.allyId=null;
+  log('Group: lost the host. Trying to reconnect (up to '+Math.round(NET.rejoin/60)+' min)…','#ffd27a');netStatus()}
+// Guest, every frame while coming back: knock again every NET.retry seconds, give up after NET.rejoin.
+function rejoinTick(){if(net.state!=='rejoin')return;const t=nowS();
+  if(t-net.lostT>NET.rejoin){net.err='The host did not come back. Join again when they are back on Host.';netClose(true);log('Group: '+net.err,'#ff8a80');return}
+  if(document.hidden||t<net.retryT)return;net.retryT=t+NET.retry;
+  if(netLocal){try{if(net.chan)net.chan.close()}catch(e){}netLocalOpen();return}
+  if(window.Peer)guestPeer()}
 
 /* ---------- Players ---------- */
 const peersHere=()=>{const o=[];if(net.state!=='on')return o;peers.forEach(p=>{if(p.z===zoneId&&!p.dead)o.push(p)});return o};
@@ -182,7 +218,13 @@ function netSay(text){text=(text||'').trim().slice(0,120);if(!text||net.state!==
   bubbles.push({o:player,text:text,t:0});log('You say, "'+text+'"','#d8c8ff')}
 
 /* ---------- Every frame (js/main.js) ---------- */
+let netTickT=0;
 function netTick(dt){
+  // Back from a frozen page (locked screen): nobody counts as silent for the time we weren't looking.
+  {const t=nowS();if(t-netTickT>3){net.heardT=t;net.links.forEach(L=>{L.heardT=t});peers.forEach(p=>{p.heardT=t})}netTickT=t}
+  rejoinTick();followTick(dt);
+  if(net.role==='guest'&&net.state==='on'&&nowS()-net.heardT>NET.drop)netLost(); // the host went silent and the line never said so
+  if(net.role==='host'&&net.state==='on'){const t=nowS();net.links.forEach(L=>{if(t-(L.heardT||t)>NET.drop)hostDrop(L.id,false)})} // silent too long: let them go (they can come back)
   {const sh=netShared();if(sh!==!!net.shared)netShareChange(sh)}
   if(net.role==='host'&&net.shared)hostParty();
   if(player.allyId&&!peerHere(peers.get(player.allyId)))player.allyId=null;
@@ -207,28 +249,87 @@ function renderGroup(){const box=$('groupbox');if(!box)return;
       '<label class="netl">Or join with a code<input id="netcode" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="ABCD"></label>'+
       '<button class="go" id="netjoin">Join</button>'+err+
       '<p class="hint">If phones on the same Wi-Fi can\'t link, put the guests on mobile data.</p>';
+  }else if(net.state==='rejoin'){const left=Math.max(0,Math.ceil(NET.rejoin-(nowS()-net.lostT)));
+    h='<p>Lost the host. Reconnecting to <b>'+esc(net.code)+'</b>…</p><p class="hint">Trying every '+NET.retry+' seconds for '+Math.ceil(left/60)+' more min. If the host\'s phone locked, they just open the game again.</p>'+err+'<button class="go" id="netleave">Stop trying</button>';
   }else if(net.state==='opening'||net.state==='joining'){
     h='<p>'+(net.role==='host'?'Setting up your game…':'Looking for game <b>'+esc(net.code)+'</b>…')+'</p>'+(net.step?'<p class="hint">Step: '+esc(net.step)+'</p>':'')+err+'<button class="go" id="netleave">Cancel</button>';
   }else if(net.state==='waiting'){
     h='<p>Your code:</p><p class="netcode">'+esc(net.code)+'</p><p class="hint">Tell the others. They open the game, go to Menu → Group, type the code and tap Join. Keep this screen on until someone shows up.</p>'+(net.knock?'<p class="hint">Step: '+esc(net.step)+'</p>':'')+err+'<button class="go" id="netleave">Cancel</button>';
   }else{const rows=[];peers.forEach(p=>{const A=p.z?zoneName(p.z):null;
-      rows.push('<p><b>'+esc(p.name)+'</b> · '+esc(CLASSES[p.cls].name)+(p.lv?' · Lv '+p.lv:'')+(p.id==='h'?' · host':'')+'<br><span class="hint">'+(p.quiet?'Not responding…':p.z===zoneId?'Here with you.':A?'In '+esc(A)+'.':'Somewhere else.')+'</span></p>')});
+      const fl=player.follow===p.id;
+      rows.push('<p><b>'+esc(p.name)+'</b> · '+esc(CLASSES[p.cls].name)+(p.lv?' · Lv '+p.lv:'')+(p.id==='h'?' · host':'')+'<br><span class="hint">'+(p.quiet?'Not responding…':p.z===zoneId?'Here with you.':A?'In '+esc(A)+'.':'Somewhere else.')+'</span>'+
+        '<button class="netfol'+(fl?' on':'')+'" data-fol="'+esc(p.id)+'">'+(fl?'Stop following':'Follow')+'</button></p>')});
     const n=peers.size+1;
     h='<p>Playing together ('+n+' of '+NET.max+')</p>'+rows.join('')+
       (net.role==='host'?'<p class="hint">You are hosting. Code <b>'+esc(net.code)+'</b>'+(n<NET.max?': more can join with it.':' (full).')+'</p>':'')+
+      '<p class="hint">Follow walks you after them, through doorways and across areas. Moving yourself stops it.</p>'+
       '<div class="netsay"><input id="netmsg" maxlength="120" placeholder="Say something" autocomplete="off"><button id="netsend">Say</button></div>'+
       '<button class="go" id="netleave">Leave</button>';}
   box.innerHTML=h}
 (function(){const box=$('groupbox');if(!box)return;
   const saveName=()=>{const i=$('netname');if(!i)return;settings.netName=i.value.trim().slice(0,14);store.set('ashfen-settings',settings)};
-  box.addEventListener('click',e=>{const id=e.target.id;
+  box.addEventListener('click',e=>{const id=e.target.id,fol=e.target.dataset&&e.target.dataset.fol;
+    if(fol){netFollow(fol);return}
     if(id==='nethost'){saveName();netHost()}
     else if(id==='netjoin'){saveName();netJoin(($('netcode')||{}).value)}
     else if(id==='netleave')netClose(false);
     else if(id==='netsend'){const i=$('netmsg');netSay(i.value);i.value=''}});
   box.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='netmsg'){netSay(e.target.value);e.target.value=''}else if(e.target.id==='netcode'){saveName();netJoin(e.target.value)}});
-  window.addEventListener('pagehide',()=>{if(net.state==='on')netSend({t:'bye'})}) // closing the tab tells everyone straight away
+  // The page going away (tab closed, or the phone putting it to sleep): tell everyone, but as "away", so they wait for you
+  // to come back instead of ending the game. Leave (the button) is the only real goodbye.
+  window.addEventListener('pagehide',()=>{if(net.state==='on')netSend({t:'bye',away:1})});
+  // Back from a locked screen: a host reopens its code if the matchmaker line died; a guest that hasn't heard from the
+  // host in a while starts knocking again straight away instead of waiting for the old line to time out.
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)return;
+    if(net.role==='host'&&(net.state==='on'||net.state==='waiting')&&!netLocal&&net.peer&&(net.peer.destroyed||net.peer.disconnected)){try{net.peer.reconnect()}catch(e){hostPeer()}}
+    // A short lock often leaves the line alive: give it 3 seconds to speak before calling it lost.
+    if(net.role==='guest'&&net.state==='on')setTimeout(()=>{if(net.role==='guest'&&net.state==='on'&&nowS()-net.heardT>NET.quiet)netLost()},3000);
+    if(net.state==='rejoin')net.retryT=0})
+
 })();
+
+/* ---------- Follow (v0.165) ----------
+   EverQuest's /follow: you walk after another player. In the same area you trail them (close out of a fight, a loose leash
+   inside one so a healer stays in reach without chasing every step). When they're in another area, you walk to the doorway
+   that leads toward them (area by area, using the maps' exits) and through it. Your own joystick, a tap, or a key stops it.
+   Works on any player by id, host or guest. */
+const FOLLOW={near:22,go:34,fightNear:60,fightGo:100,repath:0.4};
+const F={goal:null,t:0,z:'',seen:null,told:''};
+// Which areas link to which, read once from the map files (also areas you haven't been to and aren't built yet).
+let exitLinks=null;
+function exitGraph(){if(exitLinks)return exitLinks;exitLinks={};
+  Object.keys(MAPS).forEach(k=>{const l=exitLinks[k]=[];String(MAPS[k].things||'').split('\n').forEach(line=>{const p=line.split('#')[0].trim().split(/\s+/);if(p[0]!=='exit')return;
+    const to=(p.find(s=>s.indexOf('to=')===0)||'').slice(3);if(MAPS[to]&&ZONE_OF[to]&&l.indexOf(to)<0)l.push(to)})});return exitLinks}
+// The next area on the shortest walk from one area to another (breadth-first over the exits), or null if there's no way.
+function nextArea(from,to){if(from===to)return null;const g=exitGraph(),prev={[from]:null},q=[from];
+  while(q.length){const k=q.shift();if(k===to)break;(g[k]||[]).forEach(n=>{if(!(n in prev)){prev[n]=k;q.push(n)}})}
+  if(!(to in prev))return null;let k=to;while(prev[k]!==from)k=prev[k];return k}
+function netFollow(id){if(player.follow===id){netUnfollow('');return}const p=peers.get(id);if(!p)return;
+  player.follow=id;F.goal=null;F.t=0;F.z=zoneId;F.seen=p.z===zoneId?{x:p.x,y:p.y}:null;F.told='';
+  log('You follow '+p.name+'. Move yourself to stop.','#9fd8ff');floatText(player.x,player.y-28,'Following '+p.name,'#9fd8ff');netStatus()}
+function netUnfollow(why){if(!player.follow)return;const p=peers.get(player.follow);player.follow=null;
+  if(F.goal&&player.tapGoal===F.goal){player.tx=null;player.tapGoal=null}F.goal=null;
+  log('You stop following'+(p?' '+p.name:'')+(why?' ('+why+')':'')+'.','#9fd8ff');netStatus()}
+function followWalk(x,y){const g=walkGoal(player,x,y);player.tx=g.x;player.ty=g.y;player.tapGoal=g;player.stuckT=0;player.sit=false;F.goal=g;F.t=FOLLOW.repath}
+function followTick(dt){if(!player.follow)return;
+  if(net.state==='rejoin')return; // wait: the line to the host is coming back
+  const p=peers.get(player.follow);if(net.state!=='on'||!p){netUnfollow('they left');return}
+  // You took the wheel: the joystick, a key, or a tap of your own (a walk goal that isn't ours).
+  if(joy.active||(settings.move==='hold'&&joy.id!==null)||keys.w||keys.a||keys.s||keys.d||(player.tapGoal&&player.tapGoal!==F.goal)){netUnfollow('');return}
+  if(F.z!==zoneId){F.z=zoneId;if(F.goal&&player.tapGoal===F.goal)player.tapGoal=null;F.goal=null;F.t=0} // just came through a doorway
+  if(player.dead||player.cast||player.stunT>0||player.held>0||simState.busy)return;
+  F.t-=dt;const walking=F.goal&&player.tapGoal===F.goal&&player.tx!==null;
+  if(p.z===zoneId){F.seen={x:p.x,y:p.y};F.told='';if(p.dead)return;
+    const d=dist(player,p),fight=inCombat(),near=fight?FOLLOW.fightNear:FOLLOW.near,go=fight?FOLLOW.fightGo:FOLLOW.go;
+    if(walking){if(d<near){player.tx=null;player.tapGoal=null;F.goal=null}else if(F.t<=0)followWalk(p.x,p.y);return}
+    if(d>=go)followWalk(p.x,p.y);return}
+  // They're in another area: head for the doorway toward them.
+  const A=curArea(),toK=p.z&&AREA_OF[p.z];if(!A||!toK)return;
+  const hop=nextArea(A.id,toK),exs=hop?A.exits.filter(e=>e.to===hop):[];
+  if(!exs.length){if(F.told!==p.z){F.told=p.z;log('Group: no way to '+p.name+' from here'+(zoneName(p.z)?' ('+zoneName(p.z)+')':'')+'.','#ffd27a')}return}
+  if(walking&&F.t>0)return;
+  const from=F.seen||player;let ex=exs[0],bd=Infinity;exs.forEach(e=>{const q=Math.hypot(e.tx*T+8-from.x,e.ty*T+8-from.y);if(q<bd){bd=q;ex=e}});
+  followWalk(ex.tx*T+8,ex.ty*T+8)}
 
 /* ==========================================================================================================
    AUTHORITY: the host's phone runs its area's monsters for everyone. This is the part a real server replaces.

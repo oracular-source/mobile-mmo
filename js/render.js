@@ -614,7 +614,7 @@ function ui(){
   // Other players' rows (multiplayer): health, and whether your heals go to them. Tapping one picks them (js/ui.js).
   {const row=$('partyrow'),ids=net.state==='on'?[...peers.keys()]:[],key=ids.join(',');
     if(row.dataset.k!==key){row.dataset.k=key;row.innerHTML=ids.map(id=>'<div class="prow" data-id="'+id+'"><div class="row"><span class="pnm"></span><span class="pst"></span></div><div class="bar pbar"><i style="background:#d8433e"></i></div></div>').join('');row.style.display=ids.length?'block':'none'}
-    row.querySelectorAll('.prow').forEach(el=>{const r=peers.get(el.dataset.id);if(!r)return;const here=peerHere(r),pk=player.allyId===r.id,nm=r.name+(r.lv?' · Lv '+r.lv:''),st=r.dead?'down':!here?'away':pk?'+ healing':'';
+    row.querySelectorAll('.prow').forEach(el=>{const r=peers.get(el.dataset.id);if(!r)return;const here=peerHere(r),pk=player.allyId===r.id,nm=r.name+(r.lv?' · Lv '+r.lv:''),fl=player.follow===r.id,st=(r.dead?'down':!here?'away':pk?'+ healing':'')+(fl?(r.dead||!here||pk?' ›':'› following'):'');
       const a=el.querySelector('.pnm'),b=el.querySelector('.pst');if(a.textContent!==nm)a.textContent=nm;if(b.textContent!==st)b.textContent=st;
       el.querySelector('i').style.width=(r.dead?0:Math.max(0,Math.min(100,100*r.hp/(r.mhp||1))))+'%';el.classList.toggle('picked',pk)})}
   ['bpetatk','bpetback'].forEach(id=>{const b=$(id);if(b)b.style.display=pet&&!player.dead?'flex':'none'});
