@@ -277,6 +277,23 @@ function treesInView(A){
     for(let i=0;i<c.length;i++){const tr=c[i];if(tr.ts===tgStamp)continue;tr.ts=tgStamp;
       if(tr.b[2]>=camX&&tr.b[0]<=camX+VW&&tr.b[3]>=camY&&tr.b[1]<=camY+VH)tgOut.push(tr)}}
   return tgOut.sort((a,b)=>a.ti-b.ti)}
+// Seamless borders (v0.177, owner): near an edge that leads to another outdoor area, the light's colour fades toward that
+// area's, so both sides of the seam meet in the same in-between colour (half and half at the edge, and past it). A map lists
+// these as blend: [['west','moonlit',12], ...] (side, the neighbour's tint, how many tiles deep the fade runs, and optionally
+// the stretch of that edge it covers, from and to in tiles, when one edge leads to two places).
+const tintRGBA=(t,k)=>{const a=AREA_TINT[t]||{amb:0.38,col:'0,0,0'};return [...a.col.split(',').map(Number),1-a.amb]};
+function blendEdges(A,AT,ox,oy,DW,DH){if(!AT)return;const own=tintRGBA(A.tint);
+  A.blend.forEach(([side,to,depth,r0,r1])=>{ /* r0..r1 (optional): only this stretch of the edge, in tiles (an edge with two neighbours) */ const nb=tintRGBA(to),mid=own.map((v,i)=>(v+nb[i])/2),css=c=>'rgba('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+','+c[3].toFixed(3)+')';
+    const W=A.w*T,H=A.h*T,D=depth*T;let x0,y0,x1,y1,gx0,gy0,gx1,gy1; // band in world pixels, gradient from the edge (mid) inward (own)
+    if(side==='west'){x0=-9999;x1=D;y0=-9999;y1=H+9999;gx0=0;gy0=0;gx1=D;gy1=0}
+    else if(side==='east'){x0=W-D;x1=W+9999;y0=-9999;y1=H+9999;gx0=W;gy0=0;gx1=W-D;gy1=0}
+    else if(side==='north'){y0=-9999;y1=D;x0=-9999;x1=W+9999;gx0=0;gy0=0;gx1=0;gy1=D}
+    else{y0=H-D;y1=H+9999;x0=-9999;x1=W+9999;gx0=0;gy0=H;gx1=0;gy1=H-D}
+    if(r0!==undefined){if(side==='west'||side==='east'){y0=Math.max(y0,r0*T);y1=Math.min(y1,r1*T)}else{x0=Math.max(x0,r0*T);x1=Math.min(x1,r1*T)}
+      if(r0===0){if(side==='west'||side==='east')y0=-9999;else x0=-9999}if(side==='west'||side==='east'?r1*T>=A.h*T:r1*T>=A.w*T){if(side==='west'||side==='east')y1=A.h*T+9999;else x1=A.w*T+9999}}
+    const bx0=Math.max(0,x0-ox),by0=Math.max(0,y0-oy),bx1=Math.min(DW,x1-ox),by1=Math.min(DH,y1-oy);if(bx1<=bx0||by1<=by0)return;
+    const gr=dg.createLinearGradient(gx0-ox,gy0-oy,gx1-ox,gy1-oy);gr.addColorStop(0,css(mid));gr.addColorStop(1,css(own));
+    dg.clearRect(bx0,by0,bx1-bx0,by1-by0);dg.fillStyle=gr;dg.fillRect(bx0,by0,bx1-bx0,by1-by0)})}
 let time=0;
 function render(){
   // Smooth camera (v0.45, optimization lane): the camera and every moving sprite snap to a SCREEN pixel (1/S of a game pixel),
@@ -522,6 +539,7 @@ function render(){
     .map(l=>({x:Math.round(l.x),y:Math.round(l.y),r:Math.round(l.r*(l.c||l.steady?1:fl)),w:l.w,c:l.c})).filter(l=>l.x>camX-l.r&&l.x<camX+VW+l.r&&l.y>camY-l.r&&l.y<camY+VH+l.r);
   if(dark.width!==DW||dark.height!==DH){dark.width=DW;dark.height=DH}
   dg.globalCompositeOperation='source-over';dg.clearRect(0,0,DW,DH);dg.fillStyle='rgba('+(AT?AT.col:'0,0,0')+','+(1-amb)+')';dg.fillRect(0,0,DW,DH);
+  if(AR&&AR.blend)blendEdges(AR,AT,ox,oy,DW,DH);
   dg.globalCompositeOperation='destination-out';
   if(baked)drawLightMap(dg,AR.lmCut,ox,oy,DW,DH,0,0);
   lights.forEach(l=>dg.drawImage(lightStamp(l.r,amb,'cut'),l.x-ox-l.r-1,l.y-oy-l.r-1));

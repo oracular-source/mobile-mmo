@@ -6,6 +6,8 @@
 // In the game since v0.62.
 'use strict';
 MAPS.chapel = {
+  // v0.177 seamless borders: near an edge the light fades toward the next area's
+  blend: [['south','wood',12]],
   name: 'Ruined Chapel', zone: [24, -24], tint: 'chapel', start: 'south', rules: '',
   enter: 'The firs open onto a low stone wall. Candles burn on it, and smoke hangs over the grass.',
   tiles: [

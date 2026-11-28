@@ -4,17 +4,19 @@
 // In the game since v0.40 (monsters in js/data/mobs.js, behaviour in js/world.js).
 'use strict';
 MAPS.wolfwood = {
+  // v0.177 seamless borders: near an edge the light fades toward the next area's
+  blend: [['south','moonlit',12,0,32],['south','dusk',12,32,64],['north','chapel',12]], // south-west leads to the graveyard, south-east to the crossroads
   name: 'Wolfwood', zone: [20, 16], tint: 'wood', start: 'south', rules: '',
   enter: 'The road runs north under the trees. Somewhere ahead, a wolf howls.',
   tiles: [
     'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF::nFFFFFFFFFFFFFFFFFFFFFF',
-    'FFFFFFFFFfFFFFFFFFFFFFFFFnFFFFFFFFFFFFF::nFFFFFFFFnfnFFFFFFFFFFF',
-    'FFFfnFFFFnvFFFFFFFnFFFFFOnnFnnFOFFfFnnF::nnFFFFFFFFFnFnFFFFFFFFF',
-    'FFFnnnnFnnFvvFnvvvvvvnFOnnnnnnnnOnnFnnn::nnnnnFFFFfnnnnnnnFFFFFF',
-    'FFFnnnnfnFnvnnvFFvFvvFvnnnnnnnnnnnFFnnn::nnnnnnfFFFFnnnnnnfFFFFF',
-    'FFFnnFFFFnvnvnvvFnFnFFnnnnnnnnnnnnnnnFn::nnnnnnfnFFFFnnnnFFFnFFF',
-    'FFnnFnnnnnnvnvnFFvvvFnnnnnnnnnnBnFnnnnn::nnnnnnFFFFFvvnvvvfnnnFF',
-    'FFFnnfFnnFnvvnvfvFFFnFvnnBnnnnnnnnnnnnn:::nnnnFFFFFvvFnFvnnFnnFF',
+    'FFFFFFFFFaFFFFFFFFFFFFFFFaFFFFFFFFFFFFF::aFFFFFFFFnfaFFFFFFFFFFF',
+    'FFFfaFFFFnvFFFFFFFaFFFFFOanFnnFOFFfFanF::aaFFFFFFFFFnFaFFFFFFFFF',
+    'FFFnnanFnnFvvFaaaavvanFOnaannannOanFnaa::nannaFFFFfnnnnannFFFFFF',
+    'FFFnannfnFnvanvFFvFvaFaanannnnnnnnFFnnn::nnnnanfFFFFnnnnnaaFFFFF',
+    'FFFaaFFFFnvnvnvvFaFnFFnnnnaannnnanannFn::nnnnaafnFFFFnanaFFFaFFF',
+    'FFanFnannnnvnvnFFvvvFnnnanannnnBaFnnnan::nnnnnnFFFFFvvnvvvfnnnFF',
+    'FFFnnaFnnFnvvnvfvFFFnFvnnBnnnnnnnnnnnnn:::nnnnFFFFFvvFnFvnnFnnFF',
     'FFnnFFFfFFFFnnFFvvnvvFvnnnnnnnnnkknnnnnn::nnnnFFFFFvnvvFvvvFFFFF',
     'FFnnnnnFFFFnnnnnFFnnnFFFnFnvnktvFnnnnnnn::nnFFnFFFfvFvnvvFnnnFFF',
     'FFFnFnnnnnnnnnnnnnnFfnnnFnFknvkkkFtFFnnn:::FFnnnnFFFvvnFnvFnnFFF',
@@ -46,15 +48,15 @@ MAPS.wolfwood = {
     'TFFnnnnnFT,vFn,FvFFFnTnnnnnn:::::::::nnn,nnnnFnnnnF:::nnnnn,nFFF',
     'FFTn,nnnnnnFnnTnvTnnFFT::::::,v,nv,vnnn,vvTvvvF,nnnn:::,nnnnnFFF',
     'FTFTnFn,FFF,,,nnvn,::::,nnnnn,nn,n,,nn,n,vvnnFvnnnnFT:::n,n,n,FF',
-    'TFFFn,T,nTnvnnv,,::,,nnT,,FFnnnn,,,,n,nnvTF,,vnnn,Fnn:::n,n,n,,T',
-    'FFTTnFF,v,,v,,vv:,,,nT,,TTFFFT,n,FnF,n,,FTT,,,v,,nnn,v::nvn,nnFT',
-    'FFFFnFF,,v,,,,n:n,n,,,,,,FFTFF,TTvnTF,TTFF,,,,TT,nF,n,:::nn,,,FF',
-    'FTFF,T,,TF,,,,:T,,,,,,,TTFFFFTFFTvFFT,,,,,F,,,FFT,T,,n:::,Fv,,FF',
-    'FTFFvFvFFn,,::,,,,n,,,,TFFTFFTFT,vTTF,Tv,FFTF,F,,,,T,,n::,v,,TTF',
-    'TFT,,,FFFF,,::,,,,,,TTFTFTFTFTTTT,FFF,FTTFFF,,,,,TTTTn,===,,,,TF',
-    'T,,,T,TTFTT,::TF,,F,TTFFFTTT,,,,,,,TFFTTFTTTFFTTTTTTT,,:==,,,TTT',
-    'TF,FTTFTTTT,:,TTTTTTFTTTTTTF,FTFTTTTTFTFTTFTTTTFFTTFFTF:==,FFFFT',
-    'TTTTFTTTTTT,:,TFFTTTTTTTFTTTTTFTFTFTTFTTTTTTTTTTTTFTTTT:==,TTFFF',
+    'TFFFn,t,nTnvnnv,,::,,nnT,,FFnnnn,,,,n,nnvTF,,vnnn,Fnn:::n,n,n,,T',
+    'FFTTnFF,v,,.,,vv:,,,nT,,TTFFFT,n,FnF,n,,FTT,,,v,,,nn,v::nvn,,nFT',
+    'FFFFnFF,,v.,,,n:n,n,,,,,,FFTFF,TTvnTF,TTFF,,,,TT,nT,n,:::nn,,,TF',
+    'tTFF.T,.TF,..,:T,,,,,,,TTFFFFTFFTvFFT,,,,,F,,,FFT,T,,n:::,Fv,,FF',
+    'tTtFvFvFFn,,::,,,,n.,..TFFTFFTFT,vTTF,Tv,FFTF,F,,,,T,,n::,v,,TTF',
+    'TtT,.,FFtF,.::,.....tTtTFTFTFTTTT,FFF,FTTFFF,,,,,TTTTn,===,,,,TT',
+    't.,,t,tTFTT.::Tt,,t,TtttFtTT,,,,,,,TFFTTFTTTTFTTTTTTT,,:==,,,TTT',
+    'Tt,FTTFtTTT,:.tttTTTFtTTTTTF,FTFTTTTTFTFTTFTTTTTFTTFFTF:==,TTTFT',
+    'tTtTttTTttt,:,tttTtTTttTFTTTTTFTFTFTTFTTTTTTTTTTTTTTTTT:==,TTTTF',
   ],
   things: `
 # landmarks and props

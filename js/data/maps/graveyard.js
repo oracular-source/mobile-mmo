@@ -2,14 +2,16 @@
 // Check and draw it: python3 tools/mapcheck.py js/data/maps/*.js
 'use strict';
 MAPS.graveyard = {
+  // v0.177 seamless borders: the light warms toward the crossroads' dusk near the east edge
+  blend: [['east','dusk',12],['north','wood',10]],
   name: 'Sunken Graveyard', zone: [2, 64], tint: 'moonlit', start: 'east', rules: 'dead-inside',
   tiles: [
-    'TT,TTTTT,,TTT,TT,,TTTTTTTTTTT,::,,TTTTTTTTTTTTTT',
-    ',T,,,,,,,,,,,,,,,,,,,,,,,,,,,,::,TTTTTTTTTTTTTTT',
-    ',,,,::::::::::::::::::::::::::::,TTTTTTTTTTTTTTT',
-    'T,,::,,,,,,,,,,,,,,,,,,,,,,,,,::,,,TTTTTTTTTTTTT',
-    ',,::,,TTTT,,,,,,,,,,,,,,,,,,,,::,,,,,,,,,TTTTTTT',
-    ',::,,TTT,#####################GG##########TTTTTT',
+    'TTnFTFTFnnFFTnFTn,TTFTFTFFTFTn::nnFTFFTTFFFTTFFF',
+    'nFnn,,,nnn,,n,,,n,,nnn,,,n,,n,::,FTTFTTTFFTFFFTT',
+    'n,,n::::::::::::::::::::::::::::nFFTFTFFFFFFFTFF',
+    'F,,::,n,,,,,,,,,n,n,,,,,,,,,,,::,nnTTTTFFTTFFTTF',
+    'n,::,,TTTF,,,,n,,n,,,,,,,,,,,,::nn,,,nn,nTTFTFTT',
+    ',::n,TFT,#####################GG##########TFTFTT',
     ',:,,,TTT,#.......t.........t..::.x.......#,TTTTT',
     ',:,,TTTT,#....tt.............:::.tm......#,TTTTT',
     ',:,TTTTT,#...............r.::::mmmmmmmmt.#,TTTTT',
