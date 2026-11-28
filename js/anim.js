@@ -120,14 +120,13 @@ const HOWL={time:1.0,pulse:0.22,col:'#e8f4ff',mouth:[35,1]}; // mouth = his nose
 // v0.157 (owner: the rats looked like they came out of the wall itself, not the hole as drafted): the rat starts inside the
 // hole's dark mouth, seen only through it, pokes its snout out and scrabbles down onto the floor, sliding to where it
 // really is over EMERGE seconds. Looks only: the rat's real spot, timing and chase never change (sims stay the same).
-const EMERGE={climb:0.45,down:0.3,turn:0.25}; // seconds: head-on down through the hole, out onto the floor, turn sideways
 function animEmerge(r,h){if(logMute||h.mx===undefined)return;r.emerge={t:time,h:h}}
 // Draws an emerging rat, or sets up the shift for its last phase. Returns 1 if it drew the rat itself, 2 if it shifted the
 // canvas (the caller draws the rat as usual, then restores), 0 when the climb is over.
 // 1) Head-on (facing you), seen only through the hole's dark mouth, it climbs down until its head reaches the floor line.
 // 2) Still head-on, it comes out of the hole onto the floor (anything above the floor line outside the mouth stays hidden).
 // 3) It turns sideways (its normal look) and slides from the foot of the hole to where it really is.
-function emergeDraw(m){const e=m.emerge,h=e.h,t=time-e.t,c=EMERGE;if(m.dead||t>=c.climb+c.down+c.turn){m.emerge=null;return 0}
+function emergeDraw(m){const e=m.emerge,h=e.h,t=time-e.t,c=HOLE_CLIMB;if(m.dead||t>=c.climb+c.down+c.turn){m.emerge=null;return 0}
   const cx=h.mx+h.mw/2,fb=h.f+7; // where its feet end up: just out from the foot of the wall
   if(t<c.climb+c.down){const im=IMG.tratfront,fr=Math.floor(t/0.09)%2?im.steps[0]:im;
     const y=t<c.climb?h.my+3+(h.f-h.my-3)*(t/c.climb):h.f+(fb-h.f)*((t-c.climb)/c.down); // y = the bottom of its sprite

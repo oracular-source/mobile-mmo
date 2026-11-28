@@ -306,6 +306,9 @@ function bossThink(m,dt){
 
 // A named with adds (Old Gnawbone): at each share of health it squeals and rats burrow out of the nearest holes in the walls.
 // Seen coming: the squeal and a puff of dirt at each hole before the rats join the fight. Holes come from the map (h tiles).
+// v0.170 (owner: they ran out too quickly): a rat from a wall hole really takes this long to climb out, and only then
+// chases you. Seconds: head-on down through the hole, out onto the floor, turn sideways (js/anim.js draws it).
+const HOLE_CLIMB={climb:0.9,down:0.5,turn:0.35};
 function namedAdds(m){
   const list=m.def.adds;m.addsDone=m.addsDone||0;
   while(m.addsDone<list.length&&m.hp<=m.maxhp*list[m.addsDone].at){
@@ -314,7 +317,7 @@ function namedAdds(m){
     if(a.from==='ground')holes.length=0; // rising from the earth beside it, not out of wall holes
     for(let i=0;i<a.n;i++){const h=holes[i%Math.max(1,holes.length)],sp={type:a.type,x:h?h.x:m.x+(i?16:-16),y:h?h.y:m.y+6,timer:0,mob:null,group:null,lv:[a.lv,a.lv],noRespawn:true};
       if(blocked(sp.x,sp.y)){sp.x=m.x;sp.y=m.y}const r=spawn(sp);r.state='chase';// Out of a hole the rat just climbs out, no dirt (owner, v0.164); summoned beside him it still kicks up a puff.
-      if(h)animEmerge(r,h);else burst(r.x,r.y-4,a.col||'#5a4836',10,true)}
+      if(h){r.climb=HOLE_CLIMB.climb+HOLE_CLIMB.down+HOLE_CLIMB.turn;animEmerge(r,h)}else burst(r.x,r.y-4,a.col||'#5a4836',10,true)}
   }
 }
 

@@ -47,7 +47,7 @@ SETUP['toll']=("const m=G.mobs.find(m=>m.type==='bellringer'&&!m.dead);G.mobs.fo
 AREA['toll']='dungeon1_f2'
 # Old Gnawbone's screech (v0.155): drop him just under 2/3 health so he squeals and rats claw out of the wall holes.
 SETUP['gnawsqueal']=("const m=G.mobs.find(m=>m.type==='gnaw'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+34;P.y=m.y-2;m.state='chase';"
-  "m.threat={p:999,pet:0};m.root=99;m.atk=99;m.hp=m.maxhp*0.65;W.n=75;W.god=1;")
+  "m.threat={p:999,pet:0};m.root=99;m.atk=99;m.hp=m.maxhp*0.65;W.n=105;W.god=1;")
 AREA['gnawsqueal']='rat_tunnel'
 # Town 1's townsfolk (v0.158): stand by the hearth and watch the square for 6 s: every idle loop plays.
 SETUP['town']="P.x=23.5*16;P.y=22*16;P.dir=-1;P.tx=null;G.mobs.length=0;W.n=180;W.god=1;"
