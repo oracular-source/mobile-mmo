@@ -256,7 +256,7 @@ function peerMove(p,d){const im=peerImg(p),P=im&&im.poses,main=!!d.mn,phys=!!d.p
   if(main&&phys){if(d.au&&p.cls!=='bard'){const cw=CLASS_WEAPON[p.cls];p.aura={t0:time,col:cw&&cw[1]||'#ffd27a'}}return} // basic attack: pose and aura only, no words
   if(d.bm&&hasT){beams.push({x1:p.x,y1:p.y-8,x2:tx,y2:ty-6,t:0,col:d.bm});burst(tx,ty-6,d.bm,6)}
   if(d.ml&&d.cr){fxo.push({k:'parc',x:p.x,y:p.y-7,dir:p.dir,r:Math.min(13,d.cr*0.6),t:0,life:0.2})}
-  else if(d.ml&&hasT){const dx=tx-p.x,dy=ty-p.y,q=Math.hypot(dx,dy)||1;fxo.push({k:'pthrust',x:p.x+dx/q*6,y:p.y-8+dy/q*2,ux:dx/q,uy:dy/q,t:0,life:0.16});fxBits(tx,ty-8,['#fff4dc','#ffd27a'],3,22,4,0.5)}
+  else if(d.ml&&hasT){const dx=tx-p.x,dy=ty-p.y,q=Math.hypot(dx,dy)||1;fxo.push({k:'pthrust',x:p.x+dx/q*6,y:p.y-8+dy/q*2,ux:dx/q,uy:dy/q,t:0,life:0.16})} // no hit sparks (owner, Nov 28)
   if(!phys&&k==='cast'&&d.ins)p.flash={t0:time,col:d.col||'#cfc8b2'};
   if(!d.ml&&!d.bm)burst(p.x,p.y-10,d.col||'#cfc8b2',6,true);
   floatText(p.x,p.y-24,d.n,d.col||'#cfc8b2',false,'word')}

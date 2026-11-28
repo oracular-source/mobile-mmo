@@ -1,4 +1,5 @@
 [
+{"file": "v0.182-bellringer-toll-slower.gif", "title": "The Bellringer's Toll, slower", "version": "v0.182", "date": "2026-11-28", "tag": "Animation", "note": "The shockwave takes about 1.7 s to cross his room, so a caster can see it coming and blink over it."},
 {"file": "v0.180-ranger-bow-draw.gif", "title": "Bows draw", "version": "v0.180", "date": "2026-11-28", "tag": "Character", "note": "The Ranger pulls the string back to his cheek with an arrow nocked, then lets go: the string snaps straight and the arrow flies to the beetle."},
 {"file": "v0.178-bard-whistle-notes.gif", "title": "The Bard's whistled tune", "version": "v0.178", "date": "2026-11-28", "tag": "Character", "note": "Two tiny notes from his mouth as each song starts, then a quiet note every few seconds while they play; with a rapier, he draws it from his hip to slash, with no red glow."},
 {"file": "v0.175-bellringer-toll-shockwave.gif", "title": "The Bellringer's Toll: one shockwave", "version": "v0.175", "date": "2026-11-28", "tag": "Animation", "note": "He heaves the clapper, one ring rolls out along the floor, and it slows and hurts you only when its line reaches you."},

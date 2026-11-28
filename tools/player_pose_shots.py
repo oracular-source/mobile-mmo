@@ -24,9 +24,9 @@ async def main(ids):
     pg=await b.new_page(viewport={'width':390,'height':844},device_scale_factor=1)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     for id in ids:
-      await pg.goto('file://'+ROOT+'/index.html?debug&level=9&area=cross')
+      await pg.goto('file://'+ROOT+'/index.html?debug&film&level=9&area=cross')
       await pg.evaluate("id=>{localStorage['ashfen-class']=JSON.stringify(id)}",id)
-      await pg.goto('file://'+ROOT+'/index.html?debug&level=9&area=cross');await pg.wait_for_timeout(1200)
+      await pg.goto('file://'+ROOT+'/index.html?debug&film&level=9&area=cross');await pg.wait_for_timeout(1200)
       try: await pg.click('text=Play',timeout=1200)
       except Exception: pass
       await pg.wait_for_timeout(1200)

@@ -457,7 +457,9 @@ const RISEN={first:12,every:18,max:2,total:2,lv:14}; // total: per fight (v0.79:
 // and hurts you, both harder the closer you are to the bell (full right by him, down to minX of the damage at the edge).
 // Point-blank (inside stunR) still stuns, so hugging him is still the mistake. Distances are measured on the floor's
 // squashed circle (the ring is drawn 0.6 as tall as wide), so it hits exactly when the line you see reaches your feet.
-const TOLL={first:4,every:10,dur:1.5,stunR:36,stunMax:3,stunMin:1,slowR:150,slow:3,slowMax:0.5,x:1.2,spd:170,minX:0.25};
+// v0.182 (owner: too fast, even a Wizard couldn't blink over it): spd 170 -> 90, so it takes ~1.7 s to cross his room,
+// and it only lands if its line sweeps over where you stand: blink or hop across it (to the inside) and it misses you.
+const TOLL={first:4,every:10,dur:1.5,stunR:36,stunMax:3,stunMin:1,slowR:150,slow:3,slowMax:0.5,x:1.2,spd:90,minX:0.25};
 const floorDist=(a,b)=>Math.hypot(b.x-a.x,(b.y-a.y)/0.6);
 const inWater=e=>{const A=slowArea;if(!A)return false;const x=Math.floor(e.x/T),y=Math.floor(e.y/T);return x>=0&&y>=0&&x<A.w&&y<A.h&&!!A.slow[y*A.w+x]};
 const finX=m=>m.finale?FINALE.dmg:1; // the finale's returning bosses hit softer
@@ -561,7 +563,8 @@ function tollRing(m){
   // The bell's ring knocks the hands back down (finale: the safe spot is mid range, slowed but not stunned).
   for(let i=hands.length-1;i>=0;i--)hands.splice(i,1);player.mireT=0}
 // Each tick: has the ring's line reached you yet? Each phone checks its own player (multiplayer), once per wave.
-function tollWave(r){const m=r.toll;if(!m||r.hit||player.dead)return;const d=floorDist(r,player),rad=r.t*TOLL.spd;
+function tollWave(r){const m=r.toll;if(!m||r.hit||player.dead)return;const d=floorDist(r,player),rad=Math.min(TOLL.slowR,r.t*TOLL.spd),was=r.rad||0;r.rad=rad;
+  if(d<was-3){r.hit=true;log('You slip past the toll\'s shockwave.','#9fb8e0');return} // you got inside the ring without it crossing you (a blink, a hop)
   if(rad<d&&rad<TOLL.slowR)return;r.hit=true;
   if(d>TOLL.slowR){log('The toll rolls past. You were far enough away.','#9fb8e0');return}
   const base=(m.def.dmg+m.def.dmgl*m.lv)*TOLL.x*finX(m);

@@ -220,8 +220,7 @@ function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.pos
   // Ability flair, small for now.
   if(a.kind==='cleave'){fxo.push({k:'parc',x:player.x,y:player.y-7,dir:player.dir,r:Math.min(13,(a.radius||16)*0.6),t:0,life:0.2});return}
   if(t&&!t.dead){const dx=t.x-player.x,dy=t.y-player.y,d=Math.hypot(dx,dy)||1;
-    fxo.push({k:'pthrust',x:player.x+dx/d*6,y:player.y-8+dy/d*2,ux:dx/d,uy:dy/d,t:0,life:0.16});
-    fxBits(t.x,t.y-8,['#fff4dc','#ffd27a'],3,22,4,0.5)}}
+    fxo.push({k:'pthrust',x:player.x+dx/d*6,y:player.y-8+dy/d*2,ux:dx/d,uy:dy/d,t:0,life:0.16})}} // no hit sparks on the target (owner, Nov 28)
 // The frame to draw right now ({im, ax}) or null for the normal standing/walking body. Spells with a cast time hold the
 // cast pose for the whole cast.
 function playerPose(img){const P=img&&img.poses;if(!P)return null;

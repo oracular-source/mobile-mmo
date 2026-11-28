@@ -1,5 +1,7 @@
 // Drawing: sprites to pictures, camera and zoom, lighting, the world, and the HUD bars.
 'use strict';
+// ?film (test clips and review shots, owner Nov 28): no name over the target's head, it covers the animation being shown.
+const FILMING=/[?&]film\b/.test(location.search);
 const PLAYER_LIGHT=0; // 0 = no light around your character (owner, Nov 21: play by natural light); 1 = the old glow
 function mk(rows,pal,scale){
   scale=scale||1;const h=rows.length,w=rows[0].length;
@@ -569,7 +571,7 @@ function render(){
   cx.setTransform(1,0,0,1,0,0); // back to screen pixels for the crisp text layer
   // Crisp text layer
   cx.textAlign='center';cx.textBaseline='middle';
-  if(t&&!t.dead){const sx=(t.x-camX)*S,sy=(t.y-(IMG[t.def.img].h)-6-camY)*S;cx.font='600 '+Math.round(10*dpr)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*dpr;cx.strokeStyle='#000';cx.strokeText(cap(t.def.name),sx,sy);cx.fillStyle=con(t.lv);cx.fillText(cap(t.def.name),sx,sy)}
+  if(t&&!t.dead&&!FILMING){const sx=(t.x-camX)*S,sy=(t.y-(IMG[t.def.img].h)-6-camY)*S;cx.font='600 '+Math.round(10*dpr)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*dpr;cx.strokeStyle='#000';cx.strokeText(cap(t.def.name),sx,sy);cx.fillStyle=con(t.lv);cx.fillText(cap(t.def.name),sx,sy)}
   // Your partner's name over their head, with a thin health bar and their cast bar (multiplayer step 1).
   peersHere().forEach(r=>{const pk=player.allyId===r.id,sx=(r.x-camX)*S,sy=(r.y-24-camY)*S,w=26*dpr,h=3*dpr;
     cx.font='600 '+Math.round(10*dpr)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*dpr;cx.strokeStyle='#000';const nm=(pk?'+ ':'')+r.name;cx.strokeText(nm,sx,sy);cx.fillStyle=pk?'#ffd27a':'#9fd8ff';cx.fillText(nm,sx,sy); // gold with a + while picked for your heals

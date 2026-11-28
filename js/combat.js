@@ -492,7 +492,7 @@ function applyAbilityCore(a,t,fromHide){
     if(a.crane)mobs.filter(m=>!m.dead&&dist(m,player)<=a.craneR).forEach(m=>{m.stun=Math.max(m.stun||0,a.crane*(m.def.boss?0.5:1)*durMult(m));m.mez=0;floatText(m.x,m.y-26,'STUN','#9fb8e0')});
     if(a.tiger)t.tiger=a.tiger;
     // Owner (Nov 28): a Ranger with no bow throws a rock for Shoot (looks only, same hit); bare-handed hits show no sparkles.
-    const rock=a.shot&&!hasBow(),bare=rock||(a.melee&&!a.beam&&bareHanded());
+    const rock=a.shot&&!hasBow(),bare=rock||a.melee||a.shot; // owner (Nov 28): no generic hit sparkles on any weapon hit (punch, sword, rapier, arrow, rock); each attack gets its own impact look later
     const arrow=a.shot&&!rock; // with a bow: a real arrow flies from the bow at the release (owner, Nov 28), not a line
     if(a.beam&&!rock&&!arrow)beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});
     if(rock&&!logMute)rockToss(t);if(arrow&&!logMute)arrowFly(t);
@@ -569,7 +569,7 @@ function applyAbilityCore(a,t,fromHide){
   else if(a.kind==='backstab'){
     // x3 damage from Hide, x2 from behind.
     if(player.kidney>0&&!fromHide&&!behind(t)&&!openTo(t))player.kidney--; // Kidney Shot charge used
-    let x=fromHide?3:2;if(player.ambush){x*=player.ambush;player.ambush=0;floatText(t.x,t.y-34,'CRIT!','#ffd27a')}hitBurst(t.x,t.y-6,a.col,fromHide?14:9,bareHanded()); // Ambush (Rogue fork): next Backstab crits
+    let x=fromHide?3:2;if(player.ambush){x*=player.ambush;player.ambush=0;floatText(t.x,t.y-34,'CRIT!','#ffd27a')}hitBurst(t.x,t.y-6,a.col,fromHide?14:9,true); // Ambush (Rogue fork): next Backstab crits
     if(fromHide){floatText(t.x,t.y-28,'AMBUSH!','#ffd27a')}
     hitMob(t,at(a.dmg)*x*rr(0.9,1.1)*(1-t.def.armor)*mult,'direct',a.name+(fromHide?' (from hiding)':''));}
   else if(a.kind==='stealth'){player.buffs.hide=9999;burst(player.x,player.y-6,a.col,10,true);log('You melt into the shadows. Mobs won\'t notice you; attacking or getting hit ends it.','#bdbdbd');}
@@ -703,9 +703,8 @@ function holyPulse(amount,name,all){
   near.forEach(m=>hitMob(m,amount*(isUndead(m)?1:all)*rr(0.9,1.1)*(1-m.def.armor),'holy',name+' (holy)'));
 }
 // Bard songs: what one pulse does. power > 1 is Crescendo's big final pulse.
-// Bare-handed (owner, Nov 28): a class that normally holds a weapon, with none in hand, punches with no hit sparkles (the
-// Monk's fists keep theirs). The burst still rolls its dice (rr uses the seeded rng), so the sim doesn't move; its
-// particles are just dropped.
+// No generic hit sparkles on melee hits (owner, Nov 28: "get rid of it everywhere", every attack should feel unique).
+// The burst still rolls its dice (rr uses the seeded rng), so the sim doesn't move; its particles are just dropped.
 function bareHanded(){return CLS!=='monk'&&!weaponShown()}
 function hitBurst(x,y,col,n,bare){const k=parts.length;burst(x,y,col,n);if(bare)parts.length=k}
 function songPulse(a,power,finale){
