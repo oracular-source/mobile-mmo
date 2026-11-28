@@ -202,6 +202,7 @@ function fxDraw(){
 })}
 // Every frame, after the lighting (so the dark doesn't swallow it): the bone in the King's hand, in the air and in pieces.
 function fxDrawLit(){
+  drainDraw(); // v0.198: the Prior's flood swirling down (render.js)
   // The bone raised over his head while the cast bar fills, rising and trembling as it comes to the throw, grave-light
   // gathering into it.
   for(let i=0;i<mobs.length;i++){const m=mobs[i];if(m.dead||!m.casting||!m.casting.bone||m.casting.thrown)continue;

@@ -176,6 +176,7 @@ function update(dt){
   updateHazards(dt);finaleTick(dt);if(shakeT>0)shakeT=Math.max(0,shakeT-dt);
   for(let i=hands.length-1;i>=0;i--){hands[i].t+=dt;if(hands[i].t>hands[i].life)hands.splice(i,1)}
   soonTick(dt); // v0.194: a vanished boss's kill lands a moment later
+  {const DA=curArea();if(DA&&DA.drain)drainTick(DA,dt)} // v0.198: the Prior's flood drains away toward the middle
   for(let i=rings.length-1;i>=0;i--){rings[i].t+=dt;if(rings[i].toll)tollWave(rings[i]);if(rings[i].t>rings[i].life)rings.splice(i,1)}
   for(let i=floats.length-1;i>=0;i--){floats[i].t+=dt;if(floats[i].t>(floats[i].life||1.1))floats.splice(i,1)}
   for(let i=pillars.length-1;i>=0;i--){pillars[i].t+=dt;if(pillars[i].t>pillars[i].life)pillars.splice(i,1)}

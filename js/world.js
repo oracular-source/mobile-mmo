@@ -506,12 +506,25 @@ function riseDead(m,dt){if(!inWater(m))return;m.riseCd=(m.riseCd===undefined?RIS
 function namedSeal(m){const A=curArea();if(!A)return;A.seals.forEach(sl=>{if(sl.open||!sl.named||sl.named.sp!==m.sp)return;
   sl.open=true;sl.openT=time;for(let y=sl.y0;y<=sl.y1;y++)for(let x=sl.x0;x<=sl.x1;x++)A.map[y][x]=0;pathReset();
   const drained=drainFlood(A),cx=(sl.x0+sl.x1+1)*T/2,cy=sl.y0*T+12;burst(cx,cy,drained?'#9fd8c0':'#8a8690',18,true);floatText(cx,cy-16,'The way on','#f0c890',true);
-  if(drained){log('The flood drains away through the cracks with a long gurgle. At the north wall, steps rise out of the silt.','#f0c890');banner('The flood drains','Steps lead down at the north wall','#9fd8c0')}
+  if(drained){log('The water starts to drain, swirling down into the middle of the floor. At the north wall, steps rise out of the silt.','#f0c890');banner('The flood drains','Steps lead down at the north wall','#9fd8c0')}
   else{log('With a groan of iron, the gate at the north end of the foundry swings open.','#f0c890');banner('The gate opens','The way north is clear','#f0c890')}})}
 // The flood goes: its water becomes wet stone (tile Z), nothing wades any more, and the floor is painted again.
+// v0.198 (owner, Nov 28: "make sure the water doesn't just disappear, it flows down in the middle"): it drains over
+// DRAIN.dur seconds toward a whirlpool in the middle of the room: the edges dry first and the dry stone closes in on the
+// middle pool, which goes last with a gurgle (repainted in steps, like the water rising). You wade until your tile dries.
+const DRAIN={dur:4,step:0.25};
 function drainFlood(A){if(!A.slow||A.slow.indexOf(1)<0)return false;
-  A.rows=A.rows.map(r=>r.replace(/z/g,'Z'));A.slow.fill(0);A.drained=true;if(slowArea===A)slowArea=null;
-  A.trees=[];A.world=paintArea(A);if(curArea()===A)world=A.world;return true}
+  const L=(A.locks||[]).find(l=>l.room),list=[];let cx=0,cy=0,n=0;
+  for(let y=0;y<A.h;y++)for(let x=0;x<A.w;x++)if(A.slow[y*A.w+x]){list.push({x:x,y:y});cx+=x;cy+=y;n++}
+  if(L){cx=(L.room.x0+L.room.x1+1)/2;cy=(L.room.y0+L.room.y1+1)/2}else{cx=cx/n+0.5;cy=cy/n+0.5} // the drain: the room's middle (its pool)
+  list.forEach(q=>q.d=Math.hypot(q.x+0.5-cx,q.y+0.5-cy));const dmax=Math.max(0.01,...list.map(q=>q.d));
+  list.forEach(q=>q.at=DRAIN.dur*(1-q.d/dmax)*0.9);list.sort((a,b)=>a.at-b.at); // farthest first; the last tenth is the pool going down
+  A.drain={list:list,t:0,painted:0,x:cx*T,y:cy*T,n:list.length};return true}
+function drainTick(A,dt){const D=A.drain;D.t+=dt;if(D.t-D.painted<DRAIN.step&&D.list.length)return;D.painted=D.t;let k=0;
+  while(D.list.length&&D.list[0].at<=D.t){const q=D.list.shift(),i=q.y*A.w+q.x;A.slow[i]=0;A.rows[q.y]=A.rows[q.y].slice(0,q.x)+(q.c||'Z')+A.rows[q.y].slice(q.x+1);k++} // q.c: the floor it rose over (the finale's flood)
+  if(k)repaintArea(A);
+  if(!D.list.length&&D.t>=DRAIN.dur){A.drain=null;if(!D.fin)A.drained=true;if(slowArea===A&&A.slow.indexOf(1)<0)slowArea=null;
+    log(D.fin?'The black water swirls away into the middle of the sanctum and is gone.':'The last of the water swirls down through the cracks in the middle of the floor with a long gurgle.','#9fd8c0')}}
 // Locked rooms (v0.71, owner Nov 21: "the door closes behind you, then water fills the whole room, so they have to walk slow
 // no matter what"). Step into the Drowned Prior's chamber while he's up: a portcullis slams down over the door behind you,
 // then the flood spreads out from the middle pool over every dry floor tile in about 3 s. No dry ground left, so the whole
@@ -672,9 +685,15 @@ function finaleTick(dt){if(!finale.on&&!finale.armed)return;const A=curArea();
   const pr=finale.mobs.find(o=>o.def.grasp&&!o.dead);
   if(pr&&!player.dead&&!(player.stunT>0)&&inWater(player)&&dist(pr,player)>20)moveToward(player,pr.x,pr.y,FINALE.drag,dt); // the water drags you toward him
   if(finale.mobs.length&&finale.mobs.every(o=>o.dead))finishFinale()}
-function finishFinale(){finale.on=false;finale.done=true;const A=curArea();finaleDrain(finale.A);
+function finishFinale(){finale.on=false;finale.done=true;const A=curArea();finaleDrainSlow(finale.A);
   log('The two of them break apart into water and ash, and the monastery falls quiet at last.','#ffd27a');
   if(A&&A.instance&&finale.at)dungeonCleared(finale.at.x,finale.at.y)}
+// The finale won (v0.198): its flood drains away toward the ring of stone in the middle like the Prior's room, back to the
+// floor it rose over. (Dying in it still sinks it back at once, finaleDrain, so the next try starts clean.)
+function finaleDrainSlow(A){const L=finale.L;if(!L||!A||!L.risen||!L.risen.length||!finale.at){finaleDrain(A);return}
+  const cx=finale.at.x,cy=finale.at.y,list=L.risen.map(q=>({x:q.x,y:q.y,c:q.c,d:Math.hypot((q.x+0.5)*T-cx,(q.y+0.5)*T-cy)}));
+  const dmax=Math.max(0.01,...list.map(q=>q.d));list.forEach(q=>q.at=DRAIN.dur*(1-q.d/dmax)*0.9);list.sort((a,b)=>a.at-b.at);
+  L.rise=null;L.risen=[];finale.L=null;A.drain={list:list,t:0,painted:0,x:cx,y:cy,n:list.length,fin:1}}
 // The flood sinks back (the finale won, or you died in it).
 function finaleDrain(A){const L=finale.L;if(!L||!A)return;L.rise=null;(L.risen||[]).forEach(q=>{A.rows[q.y]=A.rows[q.y].slice(0,q.x)+q.c+A.rows[q.y].slice(q.x+1);A.slow[q.y*A.w+q.x]=0});L.risen=[];finale.L=null;repaintArea(A)}
 // You died, or left the floor, mid-finale: the two go, the water goes, and it waits for you in the sanctum.

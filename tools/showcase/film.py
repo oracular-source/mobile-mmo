@@ -76,6 +76,8 @@ SETUP['bellvanish']=_boss%'bellringer'+"P.x=m.x+62;P.y=m.y+8;P.dir=-1;P.tx=null;
 SETUP['candlewake']=_boss%'malrec'+"P.x=m.x+40;P.y=m.y+20;P.dir=-1;P.tx=null;m.healCd=99;W.at=8;W.act=()=>{m.hp=m.maxhp*0.82};W.n=120;"
 SETUP['wakemelt']=_boss%'malrec'+"P.x=m.x+40;P.y=m.y+20;P.dir=-1;P.tx=null;m.healCd=99;m.hp=m.maxhp*0.82;W.pre=165;W.n=50;"
 SETUP['finale']="const m=G.mobs.find(m=>m.type==='malrec'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+20;P.y=m.y+44;P.dir=-1;P.tx=null;W.focus={x:m.x,y:m.y+20};W.at=6;W.act=()=>killMob(m);W.n=80;W.god=1;"
+SETUP['priordrain']=_boss%'prior'+"P.x=m.x+46;P.y=m.y+6;P.dir=-1;P.tx=null;W.pre=120;W.at=4;W.act=()=>{m.hp=m.maxhp*0.24;vanishMob(m)};W.n=200;"  # v0.198: the flood drains to the middle
+AREA['priordrain']='dungeon1'
 for _k,_a in {'priorvanish':'dungeon1','bellvanish':'dungeon1_f2','candlewake':'dungeon1_f2','wakemelt':'dungeon1_f2','finale':'dungeon1_f2'}.items():AREA[_k]=_a
 async def main(scene):
   os.makedirs('/tmp/film',exist_ok=True)
