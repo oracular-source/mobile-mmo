@@ -571,7 +571,8 @@ function render(){
   cx.setTransform(1,0,0,1,0,0); // back to screen pixels for the crisp text layer
   // Crisp text layer
   cx.textAlign='center';cx.textBaseline='middle';
-  if(t&&!t.dead&&!FILMING){const sx=(t.x-camX)*S,sy=(t.y-(IMG[t.def.img].h)-6-camY)*S;cx.font='600 '+Math.round(10*dpr)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*dpr;cx.strokeStyle='#000';cx.strokeText(cap(t.def.name),sx,sy);cx.fillStyle=con(t.lv);cx.fillText(cap(t.def.name),sx,sy)}
+  if(t&&!t.dead&&!FILMING&&settings.mobNames!==false){ // Settings → Display can hide it too (owner, Nov 28)
+    const sx=(t.x-camX)*S,sy=(t.y-(IMG[t.def.img].h)-6-camY)*S;cx.font='600 '+Math.round(10*dpr)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*dpr;cx.strokeStyle='#000';cx.strokeText(cap(t.def.name),sx,sy);cx.fillStyle=con(t.lv);cx.fillText(cap(t.def.name),sx,sy)}
   // Your partner's name over their head, with a thin health bar and their cast bar (multiplayer step 1).
   peersHere().forEach(r=>{const pk=player.allyId===r.id,sx=(r.x-camX)*S,sy=(r.y-24-camY)*S,w=26*dpr,h=3*dpr;
     cx.font='600 '+Math.round(10*dpr)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*dpr;cx.strokeStyle='#000';const nm=(pk?'+ ':'')+r.name;cx.strokeText(nm,sx,sy);cx.fillStyle=pk?'#ffd27a':'#9fd8ff';cx.fillText(nm,sx,sy); // gold with a + while picked for your heals
