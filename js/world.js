@@ -518,9 +518,13 @@ function checkLocks(A){if(!A.locks)return;A.locks.forEach(L=>{if(L.done)return;
   if(L.named&&L.named.sp.gone){if(L.shut)setDoor(A,L,0);L.shut=false;L.rise=null;L.done=true;L.openT=time; // he's dead: the drain already ran (namedSeal)
     log('With a rattle of chains, the portcullis behind you rises.','#f0c890');return}
   if(L.shut){if(L.rise)riseStep(A,L);return}
-  // Anyone in the group a couple of steps into the room (multiplayer: the host's phone checks every player), so the slam lands behind them, not on them.
-  const who=[player].concat(peersHere()).find(p=>{if(p===player&&player.dead)return false;const tx=Math.floor(p.x/T),ty=Math.floor(p.y/T);return inRoom(L.room,tx,ty)&&!(Math.abs(ty-L.y0)<2&&Math.abs(tx-(L.x0+L.x1)/2)<2.5)});
-  if(!who)return;
+  // When it slams (owner, Nov 28): once the whole group on this floor is a couple of steps in (so nobody gets shut out by
+  // accident and the slam lands behind them, not on them), or as soon as he's pulled while anyone is inside: start the
+  // fight before everyone's in and the ones outside are locked out (that's on the puller). Solo: you're the whole group.
+  const inside=p=>{const tx=Math.floor(p.x/T),ty=Math.floor(p.y/T);return inRoom(L.room,tx,ty)&&!(Math.abs(ty-L.y0)<2&&Math.abs(tx-(L.x0+L.x1)/2)<2.5)};
+  const group=(player.dead?[]:[player]).concat(peersHere()),boss=L.named&&L.named.sp&&L.named.sp.mob;
+  const who=group.find(inside);if(!who)return;
+  if(!group.every(inside)&&!(boss&&!boss.dead&&boss.state==='chase'))return;
   L.shut=true;L.closeT=time;setDoor(A,L,5);
   // Every dry, open floor tile in the room floods, nearest the middle first (the pool spreads to the walls). Tiles under
   // things that stand on the floor (braziers) stay dry: their stone footings stick up out of the water.
