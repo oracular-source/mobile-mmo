@@ -56,7 +56,6 @@ exit north 20 0 to=crossroads at=south lit
 obj lantern 22 4
 obj torch 18 10
 obj torch 23 10
-obj signpost 22 15
 # the hearth: start, rest, swap forks (what campfires do today)
 obj campfire 20 20 half
 obj bench 18 23
@@ -88,7 +87,7 @@ npc smith 15.5 16.8
 npc gems 12.6 18.7
 npc bank 25.3 16.8
 npc marrow 15.3 21.6
-npc wizard 19.6 25.3
+npc wizard 21.0 23.7
 # life
 critter crow 25.2 24.6 1 high
 critter crow 15.3 22.4 1 high

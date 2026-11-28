@@ -1495,8 +1495,7 @@ function drawTownProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,B=Y+H;
     R(hx+4,hy+6,10,7,'#1a0c06');R(hx+5,hy+8,8,5,'#e0602a');R(hx+6,hy+9,6,3,'#ffb840');R(hx+7,hy+10,4,1,'#fff0b0'); // the hearth's glowing mouth
     R(hx+6,Y-22,8,26,AP.out);R(hx+7,Y-21,6,25,AP.stoneDk);for(let y=Y-20;y<Y+3;y+=4)R(hx+7,y,6,1,AP.stone); // chimney
     townRoof(R,X-3,X+W+3,Y-8,Y+6,'#4a4a52','#6a6a74','#36363e');
-    const ax=X+W-18,ay=B-6;R(ax,ay-6,14,4,AP.out);R(ax+1,ay-5,12,2,'#5a5e68');R(ax+1,ay-5,12,1,'#9aa0aa');R(ax-2,ay-5,4,2,AP.out);R(ax+4,ay-2,6,6,AP.out);R(ax+5,ay-2,4,5,'#4a3424'); // anvil on its stump
-    R(ax+3,ay-8,6,1,AP.out);R(ax+7,ay-10,1,3,'#6a4c36'); // hammer on the anvil
+    // (v0.163) the anvil moved off the forge: the smith works his own anvil in front of him (owner: natural, not two anvils)
     R(X+W-6,B-12,7,11,AP.out);R(X+W-5,B-11,5,9,'#3e2c1e');R(X+W-5,B-11,5,2,'#2a4a5a');return true} // quench barrel
   if(k==='bank'){
     shadow(X-1,B-2,W+4,4);const wt=B-28;

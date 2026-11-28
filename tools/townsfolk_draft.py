@@ -40,7 +40,7 @@ NPC['smith'] = dict(name='Smith', job='Repairs your gear', frames=[[
 "...AAyAAA....",
 "...ww..ww....",
 "...ww..ww....",
-"...OO..OO...."]], pal={'h':'#2a2220','C':'#7a7672','A':'#6a4428','y':'#3a2818','I':'#8e8a86','o':'#5a3a22'})
+"...OO..OO...."]], pal={'h':'#2a2220','C':'#7a7672','A':'#6a4428','y':'#3a2818','I':'#8e8a86','o':'#5a3a22','N':'#4a4e58','n':'#c4cad2','K':'#5a3e28','I':'#2e3036'})
 # Gem cutter (enchanting): green cap, brass loupe over one eye, waistcoat over a work apron, a gem in hand.
 NPC['gems'] = dict(name='Gem cutter', job='Enchants your gear (orbs, +1 to +5)', frames=[[
 "....GGGG.....",
@@ -58,7 +58,7 @@ NPC['gems'] = dict(name='Gem cutter', job='Enchants your gear (orbs, +1 to +5)',
 "..VPPPPPV....",
 "...PPPPP.....",
 "...ww.ww.....",
-"...OO.OO....."],None], pal={'G':'#3e6a4a','g':'#2c4c36','h':'#8a8a8a','B':'#c8a040','V':'#4a3a5a','c':'#e4dccb','P':'#8a6a4a','y':'#c8a040','m':'#5ad0e0','M':'#c0f8ff'})
+"...OO.OO....."],None], pal={'G':'#3e6a4a','g':'#2c4c36','h':'#8a8a8a','B':'#c8a040','V':'#4a3a5a','c':'#e4dccb','P':'#8a6a4a','y':'#c8a040','m':'#5ad0e0','M':'#c0f8ff','L':'#d8f0f4','o':'#6e4a2a'})
 # Banker: grey hair, spectacles, a moustache, a long burgundy coat with gold buttons and a white cravat, a coin purse.
 NPC['bank'] = dict(name='Banker', job='Keeps your bank', frames=[[
 "....hhhh.....",
@@ -149,19 +149,40 @@ B=lambda x,y:(x+BX,y+BY)   # body coords -> grid coords
 def loop(id):
     """List of (grid, ms) for one idle loop."""
     F=[]
-    if id=='smith':   # rest, lift the hammer, bring it down on an unseen anvil: a burst of sparks
-        up={(10,10):'.',(10,11):'.',(10,12):'.',(11,12):'.',(10,13):'.',(11,13):'.',(10,9):'.',(10,6):'s',(10,5):'s',(10,4):'o',(10,3):'o',(10,2):'I',(11,2):'I',(10,1):'I',(11,1):'I'}
-        down={(10,10):'.',(10,11):'.',(10,12):'.',(11,12):'.',(10,13):'.',(11,13):'.',(10,9):'s',(11,9):'o',(12,9):'I',(12,10):'I'}
-        sp={B(13,9):'*',B(14,8):'+',B(13,11):'+',B(14,11):'*',B(15,10):'+',B(12,12):'+'}
-        F=[(frame(id),900),(frame(id,up),260),(frame(id,down,sp),120),(frame(id,down,{B(14,8):'+',B(15,11):'+'}),160),(frame(id,down),300),(frame(id),700)]
-    if id=='gems':    # lifts the gem under her chin, turns it in the light, it flashes, lowers it
+    if id=='smith':   # owner (Nov 28): he works an anvil right in front of him: hammer resting on it, raised overhead,
+        # brought down on the face with a burst of sparks, twice, then a rest. The anvil stands on his ground line.
+        anvil={}
+        for x in range(2,12): anvil[B(x,11)]='n'                      # the face, horn to the left
+        anvil[B(2,12)]='.'
+        for x in range(4,11): anvil[B(x,12)]='N'
+        for x in range(6,10): anvil[B(x,13)]='N'                      # the waist
+        for y in (14,15):
+            for x in range(5,11): anvil[B(x,y)]='K'                   # the stump it sits on
+        nohammer={(10,10):'.',(10,11):'.',(10,12):'.',(11,12):'.',(10,13):'.',(11,13):'.'}
+        rest={**nohammer,(10,10):'o',(9,10):'I',(8,10):'I'}                       # hammer head resting on the face, his hand on it
+        up={**nohammer,(10,9):'.',(10,6):'s',(10,5):'s',(10,4):'o',(10,3):'o',(10,2):'I',(11,2):'I',(10,1):'I',(11,1):'I'}
+        sp={B(8,9):'*',B(11,9):'+',B(7,10):'+',B(12,10):'*',B(9,8):'+',B(12,8):'+',B(6,9):'+'}
+        sp2={B(12,9):'+',B(6,10):'+',B(10,8):'+'}
+        F=[(frame(id,rest,anvil),800),(frame(id,up,anvil),240),(frame(id,rest,{**anvil,**sp}),110),(frame(id,rest,{**anvil,**sp2}),150),
+           (frame(id,rest,anvil),260),(frame(id,up,anvil),240),(frame(id,rest,{**anvil,**sp}),110),(frame(id,rest,{**anvil,**sp2}),150),(frame(id,rest,anvil),900)]
+    if id=='gems':    # owner (Nov 28): holds a bigger gem up to the light, then pulls out a magnifying glass and peers at it
         base={(10,10):'.',(10,11):'.'}
-        lift={**base,(10,9):'s',(10,8):'m'}
-        held={**base,(10,9):'s',(9,8):'s',(8,7):'m'}
-        F=[(frame(id),900),(frame(id,lift),180),(frame(id,held),300),
-           (frame(id,{**held,(8,7):'M'},{B(8,5):'*',B(7,6):'+',B(9,6):'+',B(6,7):'+',B(10,7):'+',B(8,4):'+'}),140),
-           (frame(id,{**held,(8,7):'M'},{B(8,6):'*',B(10,6):'+'}),160),(frame(id,held),260),
-           (frame(id,{**held,(8,7):'M'},{B(9,6):'*'}),160),(frame(id,held),260),(frame(id,lift),180)]
+        big=lambda x,y:{B(x,y):'M',B(x+1,y):'m',B(x,y+1):'m',B(x+1,y+1):'m'}
+        hold=lambda x,y:{**base,(10,9):'s'}
+        up={**base,(10,9):'s',(10,8):'s',(11,7):'s',(11,6):'s'}       # arm raised high to her side
+        eye={**base,(10,9):'s',(10,8):'s',(10,7):'s'}                  # gem brought to eye level
+        glass={B(7,4):'B',B(8,4):'B',B(9,4):'B',B(7,5):'B',B(8,5):'L',B(9,5):'B',B(7,6):'B',B(8,6):'B',B(9,6):'B',B(7,7):'o',B(6,8):'o',B(5,9):'s'}
+        gl={**glass,B(8,5):'*'}
+        F=[(frame(id),900),
+           (frame(id,up,big(11,4)),200),
+           (frame(id,up,{**big(11,4),B(13,3):'*',B(12,2):'+',B(14,4):'+',B(11,2):'+'}),160),
+           (frame(id,up,{**big(11,4),B(13,3):'+'}),200),
+           (frame(id,eye,big(10,5)),220),
+           (frame(id,eye,{**big(10,5),**glass}),500),
+           (frame(id,eye,{**big(10,5),**gl,B(12,4):'+'}),160),
+           (frame(id,eye,{**big(10,5),**glass}),400),
+           (frame(id,eye,big(10,5)),200),
+           (frame(id,{**base,(10,9):'s',(10,10):'m'}),300)]
     if id=='bank':    # flicks a coin high over his head, spinning (face, edge, face...), catches it, eyes follow it
         hand=(11,10); F=[(frame(id),900)]
         path=[-2,-6,-10,-13,-15,-16,-15,-13,-10,-6,-2]
@@ -173,15 +194,19 @@ def loop(id):
             if dy<=-10: mods.update({(4,3):'L',(7,3):'L'})                    # glasses glint as he looks up
             F.append((frame(id,mods,o),80))
         F.append((frame(id,{},{B(11,9):'*'}),160)); F.append((frame(id),700))
-    if id=='marrow':  # tips his hat right off his head, a little bow, puts it back
-        hat=[(x,y) for y in range(4) for x,c in enumerate(NPC[id]['frames'][0][y].ljust(13,'.')) if c=='T']
-        def lifted(dy, hand=True):
-            o={B(x,y-dy):'T' for x,y in hat}
-            if hand: o.update({B(11,4-dy+1):'s',B(11,5):'s',B(11,6):'s'})
-            mods={(x,y):('h' if y==3 and 3<=x<=8 else 'P' if NPC[id]['frames'][0][y][x] in 'T' and y<3 else '.') for x,y in hat}
-            mods[(11,7)]='.'
-            return frame(id,mods,o)
-        F=[(frame(id),1000),(lifted(1),140),(lifted(2),160),(lifted(3),600),(lifted(2),140),(lifted(1),140),(frame(id),900)]
+    if id=='marrow':  # owner (Nov 28): the lifted hat clashed with his pack. Now he reaches up, takes the hat off and holds it
+        # at his chest (his hair shows), then puts it back on.
+        rows=NPC[id]['frames'][0]
+        hat=[(x,y) for y in range(4) for x,c in enumerate(rows[y].ljust(13,'.')) if c=='T']
+        reach={(11,7):'.',(11,4):'s',(11,5):'s',(11,6):'s',(11,3):'s'}
+        off={}
+        for x,y in hat:
+            if y==3: off[(x,y)]='h' if 3<=x<=8 else ('P' if x in (1,10) else '.')
+            else: off[(x,y)]='P'
+        chest={B(5,7):'T',B(6,7):'T',B(7,7):'T',B(5,8):'T',B(6,8):'T',B(7,8):'T'}
+        for x in range(3,10): chest[B(x,9)]='T'
+        chest[B(10,9)]='s'
+        F=[(frame(id),1000),(frame(id,reach),220),(frame(id,{**off,(11,7):'.'},chest),1000),(frame(id,reach),220),(frame(id),900)]
     if id=='wizard':  # owner (Nov 28): keep only the staff animation: the orb swirls and sends sparks floating up.
         # He stands still: no float, no beard sway, no hat star twinkle.
         n=10
