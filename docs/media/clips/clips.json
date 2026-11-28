@@ -1,5 +1,133 @@
 [
  {
+  "file": "v0.195-cleric-mace-pummel.gif",
+  "title": "Cleric: mace: pummel",
+  "version": "v0.195",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "Mace pummel: raised up and back, then brought down in front (no more stab). Real game pictures on plain grass, enlarged 6x, slowed a little to read."
+ },
+ {
+  "file": "v0.195-paladin-mace-pummel.gif",
+  "title": "Paladin: mace: pummel",
+  "version": "v0.195",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "Mace pummel: raised up and back, then brought down in front (no more stab). Real game pictures on plain grass, enlarged 6x, slowed a little to read."
+ },
+ {
+  "file": "v0.195-warrior-no-weapon.gif",
+  "title": "Warrior: no weapon",
+  "version": "v0.195",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
+ },
+ {
+  "file": "v0.195-paladin-no-weapon.gif",
+  "title": "Paladin: no weapon",
+  "version": "v0.195",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
+ },
+ {
+  "file": "v0.195-shadowknight-no-weapon.gif",
+  "title": "Shadow Knight: no weapon",
+  "version": "v0.195",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
+ },
+ {
+  "file": "v0.195-rogue-no-weapon.gif",
+  "title": "Rogue: no weapon",
+  "version": "v0.195",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
+ },
+ {
+  "file": "v0.195-ranger-no-weapon.gif",
+  "title": "Ranger: no weapon",
+  "version": "v0.195",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
+ },
+ {
+  "file": "v0.195-monk-no-weapon.gif",
+  "title": "Monk: no weapon",
+  "version": "v0.195",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
+ },
+ {
+  "file": "v0.195-bard-no-weapon.gif",
+  "title": "Bard: no weapon",
+  "version": "v0.195",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
+ },
+ {
+  "file": "v0.195-druid-no-weapon.gif",
+  "title": "Druid: no weapon",
+  "version": "v0.195",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
+ },
+ {
+  "file": "v0.195-necro-no-weapon.gif",
+  "title": "Necromancer: no weapon",
+  "version": "v0.195",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
+ },
+ {
+  "file": "v0.195-cleric-no-weapon.gif",
+  "title": "Cleric: no weapon",
+  "version": "v0.195",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
+ },
+ {
+  "file": "v0.195-enchanter-no-weapon.gif",
+  "title": "Enchanter: no weapon",
+  "version": "v0.195",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
+ },
+ {
+  "file": "v0.195-wizard-no-weapon.gif",
+  "title": "Wizard: no weapon",
+  "version": "v0.195",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
+ },
+ {
+  "file": "v0.195-magician-no-weapon.gif",
+  "title": "Magician: no weapon",
+  "version": "v0.195",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
+ },
+ {
+  "file": "v0.195-shaman-no-weapon.gif",
+  "title": "Shaman: no weapon",
+  "version": "v0.195",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
+ },
+ {
   "file": "v0.194-prior-wail-sink.gif",
   "title": "The Drowned Prior wails and sinks",
   "version": "v0.194",

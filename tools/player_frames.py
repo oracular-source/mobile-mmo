@@ -57,6 +57,10 @@ def ranger_release(act):
     g=[list(r) for r in act]
     if g[9][1]=='s':g[9][1]='.'
     g[4][9]='S';return [''.join(r) for r in g]
+# Cleric's mace pummel (owner, Nov 28: maces pummel, not stab): the arm comes up with the mace tipped back over his head
+# (wind-up), then down with the head smashing forward and low (strike). The Paladin's swings are the knights' raise and
+# downward slash, which reads as a smash with a mace.
+MACE_ANG={'cleric':[325,130]}
 BARD_GRIP={'main':[[8,10,236],[11,8,90]]}  # fill-grid spots: the hand at the hip drawing the blade, then the hand thrust out
 SHIFT={'rogue':1,'monk':1}  # strike frames that step one pixel forward (body drawn one column further right)
 def frames(id):
@@ -69,9 +73,11 @@ def frames(id):
         F=W.F if id=='warrior' else {k:PD.rehead(k,PD.heads[id]) for k in ('chop_1','slash_2','stab_1','stab_2')}
         poses['main']=[(F['chop_1'],0),(F['slash_2'],1)]   # auto attack: raise, slash forward
         poses['skill']=[(F['stab_1'],0),(F['stab_2'],1)]  # abilities: draw back, thrust
+        if id=='paladin':poses['skill']=poses['main']      # a mace pummels, never stabs (owner, Nov 28): raise, then bring it down
     elif id in PD.GLOW:
         poses['cast']=[(d['act'],0),(d['act'],0)]
         poses['main']=[(d['idle'],0),(no_glow(d['act'],PD.GLOW[id]),0)]  # staff strike for Cleric's Smite, Shaman's Jab
+        if id=='cleric':poses['main']=[(no_glow(d['act'],PD.GLOW[id]),0),(d['idle'],0)]  # mace pummel: arm up, then down (angles in MACE_ANG)
     else:
         s=SHIFT.get(id,0)
         poses['main']=[(d['idle'],0),(d['act'],s)]
@@ -245,6 +251,7 @@ def make(id):
     for name,fr in poses.items():
         cs=[cut(id,r) for r,_ in fr]
         if id=='bard' and name in BARD_GRIP:cs=[(r,BARD_GRIP[name][i]) for i,(r,_) in enumerate(cs)]
+        if id in MACE_ANG and name=='main':cs=[(r,m and [m[0],m[1],MACE_ANG[id][i]]) for i,(r,m) in enumerate(cs)]
         if id=='ranger' and name=='main':cs[0]=(cs[0][0],cs[0][1]+list(RANGER_DH))   # draw frame: + the string hand
         o['p'][name]=[grid(r) for r,_ in cs];o['x'][name]=[mid+sh for _,sh in fr];o['pg'][name]=[o1(m) for _,m in cs]
     e=empty_set(id,d,poses,idle)

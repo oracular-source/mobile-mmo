@@ -11,7 +11,7 @@ S=[('warrior','no shield','',2),('warrior','Dented Shield','ishield',2),('warrio
    ('rogue','no off-hand','',2),('rogue','Parrying Dagger','pdagger',2),
    ('ranger','no quiver','',2),('ranger',"Fletcher's Quiver",'quiver',2),
    ('bard','no lute: whistles','',2),('bard','Old Lute: calm, fight, new song','lute',2)]
-JS='''([lab,oid,look])=>{const cw=CLASS_WEAPON[CLS];if(cw)inv.equip.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===cw[0]&&ITEMS[k].look===look);
+JS='''([lab,oid,look])=>{const cw=CLASS_WEAPON[CLS];if(cw&&look)inv.equip.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===cw[0]&&ITEMS[k].look===look);else delete inv.equip.weapon; // look 0 = no weapon
  if(oid)inv.equip.offhand=oid;else delete inv.equip.offhand;
  const W=44,H=34,out=[],base=PLAYER15[CLS].s[0].length>>1;
  const shot=(im,ax,dur)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
@@ -26,6 +26,10 @@ JS='''([lab,oid,look])=>{const cw=CLASS_WEAPON[CLS];if(cw)inv.equip.weapon=Objec
    shot(F.poses.main[0].im,F.poses.main[0].ax,180);shot(F.poses.main[1].im,F.poses.main[1].ax,320);shot(F,base+(F.pad||0),700);shot(im,base+(im.pad||0),700)}
  else atk(im);
  return out}'''
+import sys
+if len(sys.argv)>1 and sys.argv[1]=='unarmed':   # mace pummels, then every class with no weapon and no off-hand
+  S=[('cleric','mace: pummel','',2),('paladin','mace: pummel','',2)]+[(c,'no weapon','',0) for c in
+    ['warrior','paladin','shadowknight','rogue','ranger','monk','bard','druid','necro','cleric','enchanter','wizard','magician','shaman']]
 async def main():
   res=[]
   async with async_playwright() as p:
