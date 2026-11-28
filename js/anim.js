@@ -20,6 +20,10 @@ function animSwing(m,v){if(logMute)return;
   m.swDur=SWING;m.swT=SWING;
   if(m.def.bite)return; // a biter without its own frames yet: the lunge only, never floating fangs (physical attacks)
   fxo.push({k:'slash',x:v.x,y:v.y-8,ax:-dx/d,ay:-dy/d,t:0,life:0.16,col:m.def.slash||'#f2eee0'})}
+// A pet hits (v0.200, multiplayer lane): the same quick lunge toward its target, so a pet's attack reads (yours, and other
+// players' pets on your phone). Drawn as an offset only; the pet itself never moves.
+function petLunge(e,t){if(logMute||!e||!t)return;const dx=t.x-e.x,dy=t.y-e.y,d=Math.hypot(dx,dy)||1;e.swx=dx/d;e.swy=dy/d;e.swDur=SWING;e.swT=SWING;e.dir=dx<0?-1:1}
+function petOff(e){if(!(e.swT>0))return{dx:0,dy:0};const p=1-e.swT/(e.swDur||SWING),o=p<0.25?p/0.25:1-(p-0.25)/0.75,L=4;return{dx:Math.round(e.swx*L*o),dy:Math.round(e.swy*L*o*0.7)}}
 // A mob dies. Its family's death if it has one (def.death in js/data/mobs.js), otherwise it sinks into the ground and
 // fades while dust puffs out at its feet. (No white flash: owner, Nov 27, it looked like a hit.)
 function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
@@ -170,6 +174,7 @@ function howlDraw(f){const m=f.m;if(m.dead||!howlFrame(m))return;const im=IMG[m.
 function fxTick(dt){
   if(!logMute)whistleIdle(dt);
   for(let i=0;i<mobs.length;i++){const m=mobs[i];if(m.swT>0)m.swT-=dt;if(m.near>0)m.near-=dt;if(m.howlT>0)m.howlT-=dt}
+  [pet,pet2].forEach(q=>{if(q&&q.swT>0)q.swT-=dt});peers.forEach(r=>(r.pets||[]).forEach(q=>{if(q.swT>0)q.swT-=dt}));
   for(let i=fxo.length-1;i>=0;i--){const f=fxo[i];f.t+=dt;
     if(f.k==='bone'){if(f.home){f.tx=player.x;f.ty=player.y-8}const p=Math.min(1,f.t/f.life),bx=f.x0+(f.tx-f.x0)*p,by=f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*14;
       if(Math.random()<0.8)parts.push({x:bx+fr(-1,1),y:by+fr(-1,1),vx:fr(-4,4),vy:fr(-6,2),t:0,life:fr(0.25,0.5),col:Math.random()<0.35?'#9a7cc8':'#cfc6ae'}); // bone dust and a thread of grave-light

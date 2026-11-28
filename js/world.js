@@ -212,7 +212,7 @@ function enterZone(id,from,at,land){ // land (v0.172): [x,y] in tiles where you 
   if(fresh)finaleReset();else if(finale.on)finaleAbort(); // v0.79: a new run starts clean; leaving the floor mid-finale puts it back to wait
   if(A&&A.instance&&fresh){run.t0=time;run.kills=0;run.xp=0;run.loot=[];run.chest=null;run.portal=null;run.stairs=null;run.atPortal=false;run.wakes=0;run.home=A.id}
   player.held=0;player.stunT=0;player.mireT=0;player.tollT=0;
-  if(pet&&pet.charm)pet=null; // a charmed mob belongs to the zone you left
+  if(pet&&pet.charm){if(pet.charm.mirror)releaseCharm(true);pet=null} // a charmed mob belongs to the zone you left (a shared one goes back to the host)
   if(pet){pet.x=player.x-10;pet.y=player.y+4;pet.target=null;}
   if(pet2){pet2.x=player.x+10;pet2.y=player.y+4;pet2.target=null;}
   decoy=null;grounds.length=0;traps.length=0;hazards.length=0;

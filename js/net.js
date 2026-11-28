@@ -153,7 +153,7 @@ function netTo(id,d){if(net.state!=='on'&&d.t!=='hi')return;d.f=net.myId;d.to=id
   if(net.role==='host'){const L=net.links.get(id);if(L)try{L.send(d)}catch(e){}}else if(net.host)try{net.host.send(d)}catch(e){}}
 // Host: to every guest standing in this area (the ones its monsters matter to).
 function netZone(d,except){if(net.role!=='host')return;d.f='h';peers.forEach(p=>{if(p.id!==except&&p.z===zoneId){const L=net.links.get(p.id);if(L)try{L.send(d)}catch(e){}}})}
-const RELAY={s:1,c:1,say:1,hi:1}; // player-to-player messages the host passes on to everyone else
+const RELAY={s:1,c:1,say:1,hi:1,pa:1}; // player-to-player messages the host passes on to everyone else
 // Host: a message from a guest. Stamp who sent it, pass it on if it's for someone else, then handle it.
 function hostIn(L,d){if(!d||!d.t)return;d.f=L.id;L.heardT=nowS();const p=peers.get(L.id);if(p){p.heardT=L.heardT;if(p.quiet){p.quiet=false;netStatus()}}
   if(d.t==='bye'){hostDrop(L.id,!d.away);return} // away: their page went to sleep (they may come back)
@@ -197,7 +197,7 @@ function rejoinTick(){if(net.state!=='rejoin')return;const t=nowS();
 /* ---------- Players ---------- */
 const peersHere=()=>{const o=[];if(net.state!=='on')return o;peers.forEach(p=>{if(p.z===zoneId&&!p.dead)o.push(p)});return o};
 const peerHere=p=>!!(p&&p.net&&net.state==='on'&&peers.get(p.id)===p&&p.z===zoneId&&!p.dead);
-function peerGone(id,why){const p=peers.get(id);if(!p)return;if(net.role==='host')netAllyDown(id);peers.delete(id);if(player.allyId===id)player.allyId=null;
+function peerGone(id,why){const p=peers.get(id);if(!p)return;if(net.role==='host'){netAllyDown(id);charmFreeAll(id)}peers.delete(id);if(player.allyId===id)player.allyId=null;
   log('Group: '+p.name+' '+why+'.','#9fd8ff');netStatus()}
 // Fill in a player from a hello or a state update.
 function peerUpsert(d){const id=d.f;if(!id||id===net.myId)return null;const cls=CLASSES[d.cls]?d.cls:'druid';let p=peers.get(id);const known=!!p;
@@ -212,7 +212,7 @@ function peerUpsert(d){const id=d.f;if(!id||id===net.myId)return null;const cls=
   p.hid=!!d.hid;p.dir=d.d<0?-1:1;p.moving=!!d.m;p.sit=!!d.sit;p.dead=!!d.dead;p.hp=d.hp;p.mhp=d.mhp||1;p.lv=d.lv;p.w=d.w&&ITEMS[d.w]?d.w:'';p.cast=d.c||null;
   p.ch=d.ch&&ITEMS[d.ch]?d.ch:'';p.hd=d.hd&&ITEMS[d.hd]?d.hd:'';p.oh=d.oh&&ITEMS[d.oh]?d.oh:''; // their chest and head looks
   const pl=Array.isArray(d.pt)?d.pt.slice(0,2):[];p.pets=pl.map((q,i)=>{const o=(p.pets&&p.pets[i]&&p.pets[i].img===q[0])?p.pets[i]:{rpet:1,img:IMG[q[0]]?q[0]:'pet',x:q[1],y:q[2],walk:0};
-    o.tx=q[1];o.ty=q[2];o.dir=q[3]<0?-1:1;o.hp=q[4];o.maxhp=q[5]||1;if(zoneChanged||Math.hypot(o.x-q[1],o.y-q[2])>48){o.x=q[1];o.y=q[2]}return o});
+    o.tx=q[1];o.ty=q[2];if(!(o.swT>0))o.dir=q[3]<0?-1:1;o.hp=q[4];o.maxhp=q[5]||1;o.charm=q[6]?1:0;if(zoneChanged||Math.hypot(o.x-q[1],o.y-q[2])>48){o.x=q[1];o.y=q[2]}return o});
   return p}
 // A player's picture: their class's rags look with their weapon and gear looks (same pictures as yours, built once and kept).
 function peerImg(r){const it=r.w&&ITEMS[r.w],wid=it&&WEAPON_LOOKS[it.wt]&&it.look&&CLASS_WEAPON[r.cls]?r.w:'',
@@ -226,7 +226,7 @@ function netSendState(){const p=player,moving=p.tx!==null||joy.active||(settings
   const w=inv.equip.weapon;
   netSend({t:'s',z:zoneId,x:Math.round(p.x*10)/10,y:Math.round(p.y*10)/10,d:p.dir,m:moving&&!p.sit?1:0,sit:p.sit?1:0,dead:p.dead>0?1:0,hid:hidden()||p.fd>0?1:0,
     hp:Math.round(p.hp),mhp:Math.round(maxHP(p.lvl)),lv:p.lvl,cls:CLS,w:w&&ITEMS[w]?w:'',name:netName(),ch:inv.equip.chest||'',hd:inv.equip.head||'',oh:inv.equip.offhand||'',
-    pt:[pet,pet2].filter(q=>q&&q.hp>0).map(q=>[q.img||'pet',Math.round(q.x),Math.round(q.y),q.dir<0?-1:1,Math.round(q.hp),Math.round(q.maxhp)]),
+    pt:[pet,pet2].filter(q=>q&&q.hp>0).map(q=>[q.img||'pet',Math.round(q.x),Math.round(q.y),q.dir<0?-1:1,Math.round(q.hp),Math.round(q.maxhp),q.charm?1:0]),
     c:p.cast&&!p.cast.a.melee?{n:p.cast.a.name,col:p.cast.a.col,p:Math.min(1,p.cast.time/p.cast.a.cast)}:0})}
 function netMsg(d){
   if(d.t==='hi'){const first=!peers.get(d.f),p=peerUpsert(d);if(!p)return;
@@ -236,6 +236,7 @@ function netMsg(d){
   if(authIn(d)||mirrorIn(d)||partyIn(d))return;
   const p=peers.get(d.f);if(!p)return;
   if(d.t==='c'){if(peerHere(p))peerMove(p,d);return}
+  if(d.t==='pa'){const o=p.pets&&p.pets[d.i|0];if(o&&peerHere(p)){const t={x:+d.x||0,y:+d.y||0};petLunge(o,t);burst(t.x,t.y-6,d.c||'#cfc8b2',3)}return} // their pet's swing
   if(d.t==='say'&&typeof d.text==='string'){const t=d.text.slice(0,120);if(peerHere(p))say(p,t,true);else log(p.name+' says, "'+t+'"','#d8c8ff')}}
 // Called when you cast anything (js/combat.js applyAbilityCore): the others see the move as you do (v0.172): your attack or
 // cast pose, the weapon aura on a basic attack, the swing arc or thrust of an ability, a spell's beam to its target and a
@@ -268,6 +269,8 @@ function peerPose(p,img){const P=img&&img.poses;if(!P)return null;
   const q=p.pose;if(!q||!P[q.k])return null;const e=time-q.t0,T=PPOSE[q.k];
   if(e<0||e>=T[0]+T[1]){p.pose=null;return null}
   return P[q.k][e<T[0]?0:1]}
+// Your pet hit something (js/combat.js): the others see it lunge (v0.200). Looks only; the hit itself goes as a normal hit.
+function netPetHit(i,t,col){if(net.state!=='on'||simState.busy||!t)return;netSend({t:'pa',i:i,x:Math.round(t.x),y:Math.round(t.y),c:col})}
 function netSay(text){text=(text||'').trim().slice(0,120);if(!text||net.state!=='on')return;netSend({t:'say',text:text});
   for(let i=bubbles.length-1;i>=0;i--)if(bubbles[i].o===player)bubbles.splice(i,1);
   bubbles.push({o:player,text:text,t:0});log('You say, "'+text+'"','#d8c8ff')}
@@ -398,7 +401,7 @@ function followTick(dt){if(!player.follow)return;
    and its doors, floods and finale follow the host's floor). Guests in another area each fight their own copies until a
    server runs every area.
    ========================================================================================================== */
-const SHARE={near:260,fast:0.1,slow:1,roster:1,threat:0.2,healRange:110,keep:0.8,
+const SHARE={knock:0.6,near:260,fast:0.1,slow:1,roster:1,threat:0.2,healRange:110,keep:0.8,
   fx:['root','snare','stun','mez','fear','aslow','lost','discord','chill','crack','mark']}; // effects a guest can put on a monster
 const mirrors=new Map(); // guest: the host's monsters by id
 let authMobT=0,authRosterT=0,mirrorThreatT=0;
@@ -429,10 +432,11 @@ function hostParty(){let n=1;peers.forEach(p=>{if(p.z===zoneId)n++});n=Math.min(
   partyN=n;mobs.forEach(mobScale);log('Group: monsters here are tuned for '+n+' players.','#9fd8ff')}
 function netShareChange(on){net.shared=on;
   if(net.role==='host'){if(on){authMobT=0;authRosterT=0;hostParty()}
-    else{partyN=1;mobs.forEach(mobScale);mobs.forEach(m=>{if(m.dead||!m.threat)return;m.threat.a=null;m.ab=null;if(m.state==='chase'&&m.threat.p<=0&&m.threat.pet<=0)m.state='return'});
+    else{charmFreeAll(null);partyN=1;mobs.forEach(mobScale);mobs.forEach(m=>{if(m.dead||!m.threat)return;m.threat.a=null;m.ab=null;if(m.state==='chase'&&m.threat.p<=0&&m.threat.pet<=0)m.state='return'});
       log('Group: monsters here are back to solo strength.','#9fd8ff')}return}
   // Guest: swap your own monsters for the host's (or back).
   const h=peers.get('h'),who=h?h.name:'the host';
+  if(pet&&pet.charm&&pet.charm.mirror)releaseCharm(true);charmIds.clear(); // a charmed shared monster goes back to the host
   mobs.length=0;mirrors.clear();player.target=null;if(pet)pet.target=null;if(pet2)pet2.target=null;grounds.length=0;traps.length=0;
   if(on){spawns.forEach(sp=>{sp.mob=null});floorG.on=false;log('Group: you fight '+who+"'s monsters here now.",'#9fd8ff')}
   else if(curArea()&&curArea().instance){partyN=1;floorG.on=false;if(net.state==='on')log('Group: '+who+' left this floor. Follow them, or walk out.','#9fd8ff')} // a dungeon run is the host's: no fresh monsters for you
@@ -504,6 +508,11 @@ function authIn(d){if(net.role!=='host'||!net.shared)return false;const id=d.f,p
   if(d.t==='th'){(d.l||[]).forEach(f=>{const m=netMob(f[0]);if(!m||m.dead)return;const v=Math.max(0,+f[1]||0);
     if(v===0){if(m.threat.a)delete m.threat.a[id];if(m.ab)delete m.ab[id];if(m.state==='chase'&&m.threat.p<=0&&m.threat.pet<=0&&!topAlly(m)&&!(m.lost>0))m.state='return';return}
     m.threat.a=m.threat.a||{};m.threat.a[id]=v+((m.ab&&m.ab[id])||0);m.allyHad=1;if(m.state!=='chase')engage(m,false,id)});return true}
+  if(d.t==='kb'){const m=netMob(d.i),x=+d.x,y=+d.y;if(!m||m.dead||m.def.boss||!p||p.z!==zoneId||!isFinite(x)||!isFinite(y))return true;
+    if(Math.hypot(m.x-x,m.y-y)<=80&&!blocked(x,y)){m.x=x;m.y=y;m._ns={};burst(x,y-6,'#ffd27a',6)}return true} // a guest's knockback lands here too
+  if(d.t==='cm'){charmTaken(d.i,id);return true}
+  if(d.t==='cx'){charmBack(d,id);return true}
+  if(d.t==='cd'){const c=hostCharmed.get(d.i);if(c&&c.by===id){hostCharmed.delete(d.i);const m=c.m;m.dead=true;if(m.sp){m.sp.mob=null;m.sp.timer=m.sp.noRespawn?Infinity:respawnTime(m)}}return true} // their charmed pet was slain: it respawns as usual
   if(d.t==='tn'){const m=netMob(d.i);if(!m||m.dead)return true;m.threat.a=m.threat.a||{};m.ab=m.ab||{};
     let top=Math.max(m.threat.p,m.threat.pet);for(const k in m.threat.a)if(k!==id)top=Math.max(top,m.threat.a[k]);top+=40;
     const cur=m.threat.a[id]||0;if(cur<top){m.ab[id]=(m.ab[id]||0)+top-cur;m.threat.a[id]=top}engage(m,false,id);return true}
@@ -516,11 +525,11 @@ function mirrorMake(e){const T0=TYPES[e[1]];if(!T0)return null;const def=groupDe
   const m={nid:e[0],mirror:1,sp:{},type:e[1],def:def,gn:e[3],lv:e[2],maxhp:e[7],hp:e[6],x:e[4],y:e[5],hx:e[4],hy:e[5],tx:e[4],ty:e[5],wx:e[4],wy:e[5],
     state:'idle',dots:[],atk:1,dir:e[9],dead:false,walk:0,pdmg:0,odmg:0,threat:{p:0,pet:0},root:0,snare:0,_h:{},_last:{},_mine:{},_ts:0,_hitT:-9};
   mirrors.set(m.nid,m);mobs.push(m);return m}
-function mirrorApply(e){if(!netGuestMirror())return;let m=mirrors.get(e[0]);if(m&&m.dead)return;
+function mirrorApply(e){if(!netGuestMirror()||charmIds.has(e[0]))return;let m=mirrors.get(e[0]);if(m&&m.dead)return;
   if(!m){m=mirrorMake(e);if(!m)return}
   if(m.gn!==e[3]){m.gn=e[3];m.def=groupDef(TYPES[m.type],e[3])}
   m.lv=e[2];m.maxhp=e[7];m.hp=time-m._hitT<0.4?Math.min(m.hp,e[6]):e[6];
-  m.tx=e[4];m.ty=e[5];m.wx=e[4];m.wy=e[5];if(Math.hypot(m.x-e[4],m.y-e[5])>48){m.x=e[4];m.y=e[5]}
+  if(!(time-(m._kbT||-9)<SHARE.knock)){m.tx=e[4];m.ty=e[5];m.wx=e[4];m.wy=e[5];if(Math.hypot(m.x-e[4],m.y-e[5])>48){m.x=e[4];m.y=e[5]}} // just knocked back: hold where you pushed it until the host has heard
   const st=ST_NAME[e[8]]||'idle';if(m.state==='chase'&&st!=='chase'){m.threat.p=0;m.threat.pet=0}m.state=st;
   m.dir=e[9];m.tg=e[10]||0;m.near=e[11]?0.3:0;
   // Effects: the host's word, except one you just put on (it may not have reached the host yet).
@@ -550,6 +559,9 @@ function mirrorSync(dt){const fx=[];
   mirrorThreatT-=dt;if(mirrorThreatT>0)return;mirrorThreatT=SHARE.threat;const th=[];
   mirrors.forEach(m=>{if(m.dead)return;const v=Math.round(m.threat.p+m.threat.pet);if(v!==m._ts&&(v===0||Math.abs(v-m._ts)>=1)){m._ts=v;th.push([m.nid,v])}});
   if(th.length)netSend({t:'th',l:th})}
+// Knockbacks (combat.js knockBack, v0.200): you pushed a host monster. Hold your copy where it landed for a moment and
+// tell the host, so the next update doesn't drag it back to where it stood before.
+function netKnock(m){m._kbT=time;m.tx=m.x;m.ty=m.y;m.wx=m.x;m.wy=m.y;netSend({t:'kb',i:m.nid,x:Math.round(m.x*10)/10,y:Math.round(m.y*10)/10})}
 // Taunts (combat.js): on a mirror, ask the host to put you on top of its list.
 function netTaunt(m){if(m&&m.mirror)netSend({t:'tn',i:m.nid})}
 /* Host → this guest: what its monsters did */
@@ -612,3 +624,39 @@ function partyIn(d){if(d.t!=='hl'&&d.t!=='ho'&&d.t!=='bf')return false;if(player
     log(who+"'s "+(d.n||'heal')+' is on you ('+Math.round(+d.d||0)+'s).','#7dffa6');return true}
   if(GROUP_BUFFS.indexOf(d.k)<0)return true;const dur=Math.max(0,Math.min(99999,+d.d||0));
   player.buffs[d.k]=Math.max(player.buffs[d.k]||0,dur);burst(player.x,player.y-6,'#c8b07a',10,true);log(who+"'s "+String(d.n||'buff')+' is on you'+(dur<100?' ('+Math.round(dur)+'s)':'')+'.','#c8b07a');return true}
+
+/* ==========================================================================================================
+   CHARM ON SHARED MONSTERS (v0.200): the host hands the monster to the player who charmed it. It leaves the host's world
+   (and everyone else's) and becomes that player's pet on their phone, seen by the others like any pet. When the charm breaks,
+   the charmer sends it back with where it stands and its health, and the host lets it loose: it turns on the charmer (or falls
+   asleep for a thrall, or just walks home if the charmer left). If the pet is slain, it respawns like any kill.
+   ========================================================================================================== */
+const hostCharmed=new Map(); // host: monster id -> {m, by: player id, z: area}
+const charmIds=new Set();    // guest: ids of host monsters you hold as a pet (so a late update doesn't bring a copy back)
+// Guest (combat.js charmMob): the copy becomes your pet; ask the host for the real one.
+function netCharmTake(m){mirrors.delete(m.nid);charmIds.add(m.nid);netSend({t:'cm',i:m.nid})}
+// Guest (combat.js releaseCharm): the charm broke. quiet: it just goes home (you left, or you're down).
+function netCharmGive(m,quiet){const P=pet;pet=null;charmIds.delete(m.nid);
+  const mode=quiet?0:m.thrallT?2:1;
+  if(mode===2){floatText(P.x,P.y-26,'Zz','#e0c3ff');log(cap(m.def.name)+' slips out of your charm and falls asleep.','#e0c3ff')}
+  else if(mode===1){burst(P.x,P.y-6,'#ff4d4d',12);floatText(P.x,P.y-26,'FREE!','#ff4d4d');log(cap(m.def.name)+' breaks free of your charm and turns on YOU!','#ff4d4d')}
+  netSend({t:'cx',i:m.nid,x:Math.round(P.x),y:Math.round(P.y),hp:Math.max(1,Math.round(P.hp)),md:mode,mz:m.thrallT||0});m.thrallT=0}
+// Guest (combat.js damagePet): your charmed pet was slain.
+function netCharmSlain(m){charmIds.delete(m.nid);netSend({t:'cd',i:m.nid})}
+// Host: a guest charmed one of your monsters. Take it out of the world until it comes back.
+function charmTaken(nid,by){const m=netMob(nid),p=peers.get(by);if(!m||m.dead||m.def.boss||!p||p.z!==zoneId)return;
+  const i=mobs.indexOf(m);if(i>=0)mobs.splice(i,1);hostCharmed.set(nid,{m:m,by:by,z:zoneId});
+  if(player.target===m)player.target=null;authRosterT=0;authMobT=0; // the others drop their copy straight away
+  log(p.name+' charms '+m.def.name+'.','#ff9de2')}
+// Host: put a held monster back. how: 0 walks home, 1 turns on the charmer, 2 falls asleep (thrall).
+function charmRestore(c,how,x,y,hp,mz){const m=c.m;
+  if(isFinite(x)&&isFinite(y)&&!blocked(x,y)&&Math.hypot(m.x-x,m.y-y)<400){m.x=x;m.y=y}
+  Object.assign(m,{hp:Math.max(1,Math.min(m.maxhp,isFinite(hp)?hp:m.hp)),dots:[],mez:0,stun:0,fear:0,root:0,snare:0,lost:0,aslow:0,chill:0,_ns:{}});
+  mobs.push(m);
+  if(how===2){m.state='idle';m.threat={p:0,pet:0};m.mez=mz;m.mezDeep=0;m.calm=mz+6;m.wx=m.x;m.wy=m.y;return}
+  if(how===1&&peerHere(peers.get(c.by))){m.state='chase';m.threat={p:0,pet:0,a:{[c.by]:999}};m.allyHad=1;m.atk=1;return}
+  m.state='return';m.threat={p:0,pet:0}}
+function charmBack(d,by){const c=hostCharmed.get(d.i);if(!c||c.by!==by)return;hostCharmed.delete(d.i);if(c.z!==zoneId)return;
+  charmRestore(c,d.md===2?2:d.md===1?1:0,+d.x,+d.y,+d.hp,Math.max(0,Math.min(30,+d.mz||0)))}
+// Host: a player left (or everyone left your area): their charmed monsters come back and walk home.
+function charmFreeAll(by){hostCharmed.forEach((c,nid)=>{if(by&&c.by!==by)return;hostCharmed.delete(nid);if(c.z===zoneId)charmRestore(c,0)})}

@@ -492,11 +492,11 @@ function render(){
       e.atkTip=null;if(e.aura&&!e.sit){const q=tipAt(7,8);e.atkTip={x:q.x,y:q.y,p:auE/AURA.t,col:e.aura.col}}
       return}
     if(e===decoy){lx.globalAlpha=0.45;drawSprite(playerImg(),e.x,e.y+1,e.dir,0,false);lx.globalAlpha=1;return}
-    if(e===pet||e===pet2||e.rpet){const im=IMG[e.img||'pet']||IMG.pet; // rpet: your partner's pet
-      if(e.img==='blade'){shadow(e.x,e.y,2);drawSprite(im,e.x,e.y-4+Math.round(Math.sin(time*3)),e.dir,0,false);return} // the sword floats
+    if(e===pet||e===pet2||e.rpet){const im=IMG[e.img||'pet']||IMG.pet,lo=petOff(e),ex=e.x+lo.dx,ey=e.y+lo.dy; // rpet: another player's pet; lo: its attack lunge
+      if(e.img==='blade'){shadow(e.x,e.y,2);drawSprite(im,ex,ey-4+Math.round(Math.sin(time*3)),e.dir,0,false);return} // the sword floats
       shadow(e.x,e.y,Math.max(4,Math.round(im.w/2.4)));
-      if(im.steps){const mv=e._lw!==e.walk;e._lw=e.walk;drawSprite(walkFrame(im,e.walk,mv).im,e.x,e.y+1,e.dir,0,false)} // new pets step their legs, standing still when idle
-      else drawSprite(im,e.x,e.y+1,e.dir,Math.floor(e.walk*6)%2,false);
+      if(im.steps){const mv=e._lw!==e.walk;e._lw=e.walk;drawSprite(walkFrame(im,e.walk,mv).im,ex,ey+1,e.dir,0,false)} // new pets step their legs, standing still when idle
+      else drawSprite(im,ex,ey+1,e.dir,Math.floor(e.walk*6)%2,false);
       if(e.charm&&Math.floor(time*3)%2===0){lx.fillStyle='#ff9de2';const hy=Math.round(e.y-im.h-3);lx.fillRect(Math.round(e.x)-1,hy,1,1);lx.fillRect(Math.round(e.x)+1,hy,1,1);lx.fillRect(Math.round(e.x),hy+1,1,1)} // little heart over a charmed mob
       return}
     if(e.folk){shadow(e.x,e.y,5);drawFolk(e);return}

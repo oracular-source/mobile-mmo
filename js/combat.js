@@ -236,7 +236,8 @@ function damagePet(dmg){
   if(!pet)return;
   pet.hp-=dmg;floatText(pet.x,pet.y-18,String(dmg),'#ffb37a',0,'small');
   if(pet.hp<=0){burst(pet.x,pet.y-6,'#cfc8b2',12);
-    if(pet.charm){const cm=pet.charm;cm.dead=true;cm.sp.mob=null;cm.sp.timer=cm.sp.noRespawn?Infinity:respawnTime(cm);log('Your charmed '+cm.def.name.replace(/^an? /,'')+' is slain.','#ffb37a')}
+    if(pet.charm&&pet.charm.mirror){netCharmSlain(pet.charm);log('Your charmed '+pet.charm.def.name.replace(/^an? /,'')+' is slain.','#ffb37a')}
+    else if(pet.charm){const cm=pet.charm;cm.dead=true;cm.sp.mob=null;cm.sp.timer=cm.sp.noRespawn?Infinity:respawnTime(cm);log('Your charmed '+cm.def.name.replace(/^an? /,'')+' is slain.','#ffb37a')}
     else log('Your '+petName()+' is destroyed.','#ffb37a');
     const gone=pet;pet=null;mobs.forEach(o=>{if(o.threat&&(!pet2||o.petT===gone||!o.petT))o.threat.pet=0});}
 }
@@ -256,6 +257,7 @@ function raisePet(def){
 function charmMob(m,dur,thrall){
   if(pet&&pet.charm)releaseCharm();pet2=null;
   const i=mobs.indexOf(m);if(i>=0)mobs.splice(i,1);
+  if(m.mirror)netCharmTake(m); // multiplayer (v0.200): the host hands the shared monster over to you while the charm lasts
   mobs.forEach(o=>{if(o.threat)o.threat.pet=0});
   if(player.target===m)player.target=null;
   const d=m.def.dmg+m.def.dmgl*m.lv;
@@ -265,6 +267,7 @@ function charmMob(m,dur,thrall){
 function releaseCharm(quiet){
   if(!pet||!pet.charm)return;
   const m=pet.charm;m.thrallT=pet.thrall||0;
+  if(m.mirror){netCharmGive(m,quiet||player.dead);return} // a shared monster goes back to the host, who lets it loose (js/net.js)
   // It comes back where your pet stood, with your pet's health, and nothing from before still on it.
   Object.assign(m,{x:pet.x,y:pet.y,hp:Math.max(1,Math.round(pet.hp)),dots:[],mez:0,stun:0,fear:0,root:0,snare:0,lost:0,aslow:0,chill:0});
   pet=null;mobs.push(m);
@@ -303,7 +306,8 @@ function updatePetOne(dt,second){
     if(pt&&!pt.dead&&pt.state==='chase'&&!(pt.mez>0))pet.target=pt;
     else{const m=mobs.filter(m=>!m.dead&&m.state==='chase'&&!(m.mez>0)&&dist(m,player)<90).sort((a,b)=>dist(a,pet)-dist(b,pet))[0];if(m)pet.target=m;}}
   const t=pet.target;
-  if(t){if(dist(pet,t)>12)pathTo(pet,t.x,t.y,38,dt);else{pet.dir=t.x>pet.x?1:-1;if(pet.atk<=0){pet.atk=(pet.rate||1.8)/(player.buffs.burnout>0?(player.petHaste||1.3):1);burst(t.x,t.y-6,pet.img==='fire'?'#ff9a4a':'#cfc8b2',3);const pd=pet.dmg*rr(0.8,1.2)*(pet.firstHit||1)*petMult();pet.firstHit=0; /* first hit after a summon (pink trick) */hitMob(t,pd*(1-t.def.armor),'melee',petName(),'pet');
+  if(t){if(dist(pet,t)>12)pathTo(pet,t.x,t.y,38,dt);else{pet.dir=t.x>pet.x?1:-1;if(pet.atk<=0){pet.atk=(pet.rate||1.8)/(player.buffs.burnout>0?(player.petHaste||1.3):1);burst(t.x,t.y-6,pet.img==='fire'?'#ff9a4a':'#cfc8b2',3);petLunge(pet,t);netPetHit(second?1:0,t,pet.img==='fire'?'#ff9a4a':'#cfc8b2'); // looks only: a lunge here, and the others see it (v0.200)
+const pd=pet.dmg*rr(0.8,1.2)*(pet.firstHit||1)*petMult();pet.firstHit=0; /* first hit after a summon (pink trick) */hitMob(t,pd*(1-t.def.armor),'melee',petName(),'pet');
       // Wildfire (Magician fork): during Burnout the pet's hits splash onto mobs near its target.
       if(pet&&player.buffs.burnout>0&&player.petSplash)mobs.filter(o=>o!==t&&!o.dead&&dist(o,t)<=20).forEach(o=>hitMob(o,pd*player.petSplash*(1-o.def.armor),'melee',petName(),'pet'));
       // Wraith (Shadow Knight fork): its hits heal you.
@@ -451,7 +455,6 @@ function cast(a,quiet){
     if(a.kind==='backstab'&&!hidden()&&!behind(t)&&!openTo(t)&&!(player.kidney>0)){if(!quiet){log('Backstab needs you hidden, behind the target, or the target stunned or Evaded.','#ff8a80');floatText(player.x,player.y-24,'Get behind it','#ff8a80')}return false}
     if(a.undeadOnly&&!isUndead(t)){if(!quiet){log(a.name+' only works on the undead.','#ff8a80');floatText(player.x,player.y-24,'Undead only','#ff8a80')}return false}
     if((a.kind==='mez'||a.kind==='charm')&&t.def.boss){if(!quiet)log(cap(t.def.name)+' can not be '+(a.kind==='mez'?'mesmerized':'charmed')+'.','#ff8a80');return false}
-    if(a.kind==='charm'&&t.mirror){if(!quiet)log("Charm doesn't work on shared monsters yet.",'#ff8a80');return false}
     if(a.kind==='charm'&&(t.def.named||t.lv>player.lvl)){if(!quiet)log('Charm only works on ordinary mobs your level or lower.','#ff8a80');return false}
     if(t.x!==player.x)player.dir=t.x>player.x?1:-1;
   }
@@ -738,6 +741,7 @@ function knockBack(m,px,ox,oy){ // ox,oy: push away from this point instead of y
   const dx=m.x-ox,dy=m.y-oy,d=Math.hypot(dx,dy)||1;let n=0;
   for(let s=2;s<=px;s+=2){if(blocked(m.x+dx/d*s,m.y+dy/d*s))break;n=s}
   m.x+=dx/d*n;m.y+=dy/d*n;burst(m.x,m.y-6,'#ffd27a',6);
+  if(m.mirror)netKnock(m); // a shared monster: tell the host where it landed, or the next update drags it back (v0.200)
 }
 // Blink: a short teleport the way you last moved (or faced). Stops early at a wall.
 function blink(range,back){
