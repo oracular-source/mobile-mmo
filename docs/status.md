@@ -6,6 +6,8 @@
 
 **Showcases (Nov 28):** working showcase = every clip (artifact "Ashfen Hollow working showcase"); public showcase = curated reel (artifact "Ashfen Hollow", page `tools/showcase/public/index.html`), all picks re-filmed clean (no names, no numbers). **Showcase video draft 1** (31 s, `tools/showcase/reel.py video`) on the working showcase: owner to watch and bring notes; research in `docs/research/showcase.md`.
 
+**App icon (Nov 28):** draft 1 on the review page "App icon draft 1" (7 Necromancer options); owner to pick, then swap the icon files.
+
 ## Lanes: last shipped → next pickup
 | Lane (start phrase) | Last shipped | Next pickup |
 | --- | --- | --- |
