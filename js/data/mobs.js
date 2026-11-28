@@ -94,4 +94,8 @@ const TOUGH_RANGE=[0.5,2];
 //   dmg:   +15% to its hits                 (2 players: 1.15x damage)
 // With the armor, two players face about 1.84x the effective health with about 2x the damage: kills ~8% faster,
 // and each player takes roughly 58% of the hits they would alone. Solo (n = 1) is unchanged.
-const GROUP_SCALE={hp:0.75,armor:0.05,armorCap:0.75,dmg:0.15};
+// Group scaling (v0.188, owner Nov 28: "more monsters > stronger monsters", loose, up to 8 for fun, tune for ~5 later).
+// Per extra player: +50% health, +8% damage (damage stops growing past 5 players: the healer covers the rest), no armor
+// step (it stacked on the health and made big groups slower than solo). Plus one extra monster per `extra` players at
+// every camp, pack and lone spawn (js/spawns.js groupExtras). Named and bosses get the health but no extra copies.
+const GROUP_SCALE={hp:0.5,armor:0,armorCap:0.75,dmg:0.08,dmgMax:5,extra:2};

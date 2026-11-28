@@ -25,10 +25,27 @@ const mobs=[];
 // Players sharing the world's mobs (multiplayer step 2 sets this; DEV -> World -> "Group of 2" tries it solo).
 // Mobs spawned while it's above 1 get a scaled copy of their type (GROUP_SCALE in js/data/mobs.js).
 let partyN=1,mobSeq=0; // mobSeq: every monster's id, so the two phones can talk about the same one
-function groupDef(T0,n){if(n<=1)return T0;const G=GROUP_SCALE,k=n-1;
-  return Object.assign({},T0,{hp:T0.hp*(1+G.hp*k),hpl:T0.hpl*(1+G.hp*k),dmg:T0.dmg*(1+G.dmg*k),dmgl:T0.dmgl*(1+G.dmg*k),
+function groupDef(T0,n){if(n<=1)return T0;const G=GROUP_SCALE,k=n-1,kd=Math.min(k,(G.dmgMax||99)-1);
+  return Object.assign({},T0,{hp:T0.hp*(1+G.hp*k),hpl:T0.hpl*(1+G.hp*k),dmg:T0.dmg*(1+G.dmg*kd),dmgl:T0.dmgl*(1+G.dmg*kd),
     armor:Math.min(G.armorCap,(T0.armor||0)+G.armor*k),base:T0})}
+// More monsters for bigger groups (v0.188): every camp, pack and lone spawn gets extra copies that only come out while
+// enough players share the area: one per GROUP_SCALE.extra players (2 players: +1, 4: +2, 6: +3, 8: +4). They join their
+// camp or pack (a pack's extras walk with the leader); a lone monster's extras stand near it on their own. Made the first
+// time a group shares an area, so solo play never has them; when the group shrinks, idle extras fade out.
+const GX_MAX=4;
+function groupExtras(list){if(list._gx||!list.length)return;list._gx=1;const A=curArea(),named=new Set(((A&&A.named)||[]).map(n=>n.sp));
+  const seen=new Set(),roots=[];
+  list.forEach(sp=>{if(sp.extra||sp.aloof||sp.follow||named.has(sp)||!TYPES[sp.type]||TYPES[sp.type].named)return;
+    if(sp.group){if(seen.has(sp.group))return;seen.add(sp.group)}roots.push(sp)});
+  const offs=[[14,4],[-14,4],[4,14],[-4,-14],[18,-8],[-18,-8],[10,16],[-10,16]];
+  roots.forEach((r,ri)=>{let o=0;for(let i=0;i<GX_MAX;i++){let x=r.x,y=r.y;
+      for(;o<offs.length;o++){const q=[r.x+offs[o][0],r.y+offs[o][1]];if(!blocked(q[0],q[1])){x=q[0];y=q[1];o++;break}}
+      const e={type:r.type,x:x,y:y,timer:0,mob:null,lv:r.lv,extra:1,need:(i+1)*GROUP_SCALE.extra,group:r.group||('gx'+ri),noRespawn:r.noRespawn};
+      if(r.route){e.follow=r;e.fo={x:x-r.x,y:y-r.y}} // a wanderer's extras walk with it
+      else if(r.group&&list.some(o=>o.follow&&o.group===r.group)){const lead=list.find(o=>o.group===r.group&&!o.follow);if(lead){e.follow=lead;e.fo={x:x-lead.x,y:y-lead.y}}}
+      list.push(e)}})}
 function spawn(sp){
+  if(sp.need>partyN){sp.timer=1;return null} // an extra for a bigger group than is here
   let type=sp.type;
   const T0=groupDef(TYPES[type],partyN),range=type==='gnaw'?T0.lv:(sp.lv||T0.lv),lv=Math.floor(rr(range[0],range[1]+1));
   const m={sp:sp,type:type,def:T0,lv:lv,maxhp:T0.hp+T0.hpl*lv,x:sp.x,y:sp.y,hx:sp.x,hy:sp.y,state:'idle',wt:rr(1,4),wx:sp.x,wy:sp.y,root:0,snare:0,dots:[],atk:1,dir:1,dead:false,walk:0,pdmg:0,odmg:0};

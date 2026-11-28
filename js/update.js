@@ -107,7 +107,10 @@ function update(dt){
   {const CAc=curArea();if(CAc)updateAreaCritters(CAc,dt);} // area critters (v0.49)
   if(!player.dead)checkPortals();
   updatePet(dt);
-  if(!netGuestMirror())spawns.forEach(sp=>{if(!sp.mob){sp.timer-=dt;if(sp.timer<=0){spawn(sp);rollRare(curArea())}}}); // every respawn has a small chance to bring out the area's rare
+  if(partyN>1&&!netGuestMirror())groupExtras(spawns);
+  // The group got smaller: extras for more players than are here fade out unless they're in a fight.
+  spawns.forEach(sp=>{if(sp.extra&&sp.mob&&sp.need>partyN&&!sp.mob.dead&&sp.mob.state!=='chase'){const m=sp.mob,i=mobs.indexOf(m);m.dead=true;sp.mob=null;sp.timer=1;if(i>=0)mobs.splice(i,1);if(player.target===m)player.target=null}});
+  if(!netGuestMirror())spawns.forEach(sp=>{if(!sp.mob&&!(sp.need>partyN)){sp.timer-=dt;if(sp.timer<=0){spawn(sp);rollRare(curArea())}}}); // every respawn has a small chance to bring out the area's rare
   mobs.forEach(m=>{
     if(m.dead)return;
     if(m.mirror){mirrorTick(m,dt);return} // multiplayer guest: a copy of the host's monster (js/net.js)
