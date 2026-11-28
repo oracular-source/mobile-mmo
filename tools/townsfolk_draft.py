@@ -90,11 +90,11 @@ NPC['marrow'] = dict(name='Marrow the Peddler', job='Buys junk, sells orbs', fra
 ".DDDDyDDDDD..",
 ".DDDDDyDDDD..",
 ".D.DDDDDy.D..",
-".s.DDDDDD.s..",
-"...DDDDDD....",
+"bs.DDDDDD.s..",
+"KK.DDDDDD....",
 "...ww..ww....",
 "...ww..ww....",
-"...OO..OO...."],None], pal={'P':'#7a5e3a','B':'#5a6a7e','b':'#3e4a5a','R':'#8a3a2a','r':'#6a2a20','T':'#4a3a2a','h':'#6a5a4a','H':'#3e2a1c','D':'#5a5a3a','y':'#3a2818'})  # P pack canvas, B/b the rolled blanket on top
+"...OO..OO...."],None], pal={'P':'#7a5e3a','B':'#5a6a7e','b':'#4a3420','K':'#8a6a44','R':'#8a3a2a','r':'#6a2a20','T':'#4a3a2a','h':'#6a5a4a','H':'#3e2a1c','D':'#5a5a3a','y':'#3a2818'})  # P pack canvas, B/b the rolled blanket on top
 # v0.199 (owner: his arms seemed to go up into his hat; then: shoulders too broad): redrawn. Only his red hat sits on his
 # head, normal shoulders like the other townsfolk, a strap across his coat; arms hang at his sides, hands by his hips.
 # (The pack used to run up both sides of his face and read as raised arms.)
@@ -124,16 +124,26 @@ NPC['wizard'] = dict(name='The wizard', job='Main quest; sells horses on the sid
 # References: seated pixel anglers, relaxed with shoulders slumped, head tilted toward the line.
 # v0.193 (owner): no stool between his legs; he sits on the bank, knees up and apart, feet out in front; the hat is a dome
 # crown over a wide brim with his head and grey hair showing under it. His bucket and tackle box are a map prop beside him.
-NPC['fisher'] = dict(name='Old Wick', job='Fishes the crossroads creek', frames=[["."*13]*16], pal={'H':'#c8a85a','j':'#9a7c40','g':'#9a948a','V':'#4a5a3a','v':'#3a4a2e','o':'#6e4a2a','r':'#c0302a','w':'#5a4a3a','L':'#6a4a2e','l':'#a88a5a','O':'#3a2e26'})
-# v0.199 (owner: sitting looked awkward; maybe lying down with the pole propped on a log): he lies back on the bank, his
-# straw hat tipped over his face, hands folded on his belly, boots up on a log; the rod rests on the log's end, angled out
-# over the water, its line dropping to the red float. Drawn straight onto the 17 x 24 grid (feet line = bottom row).
-WICK=["..HHH............",
-      ".jjjjjj..........",
-      "..ggVVVVVVV......",
-      "...VVVssVVVww....",
-      "....vvvvvvw.OO...",
-      "...........LLLl.."]
+NPC['fisher'] = dict(name='Old Wick', job='Fishes the crossroads creek', frames=[[
+".............",
+".............",
+"....HHHH.....",
+"..jjjjjjjj...",
+"...hsssssh...",
+"...sesses....",
+"...gssssg....",
+"....gggg.....",
+"..VVVVVVVV...",
+".sVVVVVVVVss.",
+"..VVVVVVVV...",
+"..wwwwwwww...",
+"..ww....ww...",
+"..ww....ww...",
+"..ww....ww...",
+"..OO....OO..."]], pal={'H':'#c8a85a','j':'#9a7c40','h':'#9a948a','g':'#9a948a','V':'#4a5a3a','o':'#6e4a2a','r':'#c0302a','w':'#5a4a3a','O':'#3a2e26'})
+# v0.201 (owner: back to sitting, but make it look good): he sits on the edge of the bank facing the water, legs hanging
+# down over the edge, both hands up at chest height on the rod, which angles up and out to his right over the water; a
+# dome-crowned straw hat over a wide brim with his head showing under it.
 
 # ---- Draft 2 (owner notes, Nov 28): real idle loops instead of two-frame twitches, drawn on a taller grid so a coin,
 # a lifted hat or sparks can rise above the head. Grid 17 x 24 fill (19 x 26 with outline); the body sits at BX, BY.
@@ -247,20 +257,15 @@ def loop(id):
                 t=(k+m*3)%n; mx=ox+(-1,1,0)[m]+(1 if t%4==2 else 0); my=oy-2-t
                 if my>=0 and t<7: o[(mx,my)]='^' if m==1 else '~'
             F.append((frame(id,{},o),150))
-    if id=='fisher':  # lying back, hat over his face: his belly rises and falls, the float bobs and now and then dips (the
-        # rod tip twitches), then settles. Everything is drawn on the grid (his body rows are empty).
-        def scene(fy,tip=0,dip=False,breath=0):
+    if id=='fisher':  # the float bobs, now and then dips under (the tip twitches, he tugs), then settles. Rod from his hands
+        # (chest height, grid 13,17) up and out to the right; line from the tip down to the float.
+        def scene(fy,tip=0,dip=False):
             o={}
-            for dy,row in enumerate(WICK):
-                for x,c in enumerate(row):
-                    if c!='.': o[(x,18+dy)]=c
-            if breath: o[(5,21)]='V';o[(6,21)]='V';o[(5,20)]='s';o[(6,20)]='s'    # hands rise with his breath
-            for x,y in [(11,22),(12,21),(13,20),(13,19),(14,18),(15,17),(15,16),(16,15+tip)]: o[(x,y)]='o'   # the rod, butt by his boots, resting across the log, out over the water
-            for y in range(16+tip,fy): o[(16,y)]='|'
+            for x,y in [(13,16),(14,15),(14,14),(15,13),(15,12),(16,11+tip)]: o[(x,y)]='o'
+            for y in range(12+tip,fy): o[(16,y)]='|'
             o[(16,fy)]='~' if dip else 'r'
             return frame(id,{},o)
-        F=[(scene(21),900),(scene(22,breath=1),700),(scene(21),900),(scene(22,breath=1),700),
-           (scene(22,1,True),180),(scene(21,1),160),(scene(20,-1),300),(scene(21,breath=1),1100)]
+        F=[(scene(21),900),(scene(22),500),(scene(21),900),(scene(22),500),(scene(22,1,True),180),(scene(21,1),160),(scene(20,-1),300),(scene(21),1100)]
     return F
 
 if __name__=='__main__':
