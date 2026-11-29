@@ -56,8 +56,8 @@ AREA['gnawsqueal']='rat_tunnel'
 # Town 1's townsfolk (v0.158): stand by the hearth and watch the square for 6 s: every idle loop plays.
 SETUP['town']="P.x=23.5*16;P.y=22*16;P.dir=-1;P.tx=null;G.mobs.length=0;W.n=180;W.god=1;"
 AREA['town']='town'
-# DEV mount (v0.211): the Wizard rides the chestnut across Town 1's square and back.
-SETUP['mount']="dev.mount=true;P.x=20*16;P.y=25*16;P.dir=1;P.tx=P.x+64;P.ty=P.y;G.mobs.length=0;W.focus=P;W.at=70;W.act=()=>{P.tx=P.x-64;P.ty=P.y};W.n=140;W.god=1;"
+# DEV mount (v0.211; mounts build v0.223): the Wizard trots the saddled chestnut past the paddock (the new horses) and back.
+SETUP['mount']="dev.mount=true;P.x=21.5*16;P.y=21.3*16;P.dir=1;P.tx=P.x+72;P.ty=P.y;G.mobs.length=0;W.focus=P;W.at=50;W.act=()=>{P.tx=P.x-72;P.ty=P.y};W.n=110;W.god=1;"
 AREA['mount']='town'
 # Bare hands and whistling (character lane, v0.173): W.casts = [[frame, ability id], ...] fired through the real cast();
 # CLASS picks the class, W.weapon what's in the hand ('' = none).

@@ -1576,10 +1576,11 @@ function drawTownProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,B=Y+H;
     R(X+23,wt+4,5,8,AP.out);R(X+24,wt+5,3,6,'#ffb860');R(X+24,wt+5,3,1,'#ffe0a0'); // lantern on the post by the door
     const stall=(sx,horse)=>{R(sx-1,wt+5,20,22,AP.out);R(sx,wt+6,18,10,'#160f0a');R(sx,wt+16,18,10,AP.plank);R(sx,wt+16,18,1,AP.plankHi);
       for(let i=0;i<18;i++){R(sx+i,wt+17+Math.round(i*8/17),1,1,AP.plankDk);R(sx+i,wt+25-Math.round(i*8/17),1,1,AP.plankDk)} // half door with its brace
-      if(horse){const c=horse,hx=sx+5; // a horse looking out over the half door: long face, ears, a pale blaze
-        R(hx-1,wt+6,9,11,AP.out);R(hx,wt+8,7,8,c[0]);R(hx+1,wt+6,1,2,c[0]);R(hx+5,wt+6,1,2,c[0]);R(hx+1,wt+12,5,4,c[1]);R(hx+3,wt+8,1,6,c[2]);
-        R(hx+1,wt+10,1,1,AP.out);R(hx+5,wt+10,1,1,AP.out);R(hx+2,wt+14,1,1,AP.out);R(hx+4,wt+14,1,1,AP.out)}}; // eyes, nostrils
-    stall(X+5,['#8a4a26','#663218','#e8e2d4']);stall(X+57,['#b8b4ac','#8e8a84','#d8d4cc']);
+      // a horse looking out over the half door (mounts build, v0.223): the same head and neck as the paddock horses (the
+      // approved 35 x 26 frames, looking up), cut off by the door; facing in toward the big door
+      if(horse){const G=HORSES[horse.coat].alert[0];for(let j=0;j<10;j++)for(let i=0;i<15;i++){const ch=G[j][20+i];if(ch==='.')continue;
+        R(horse.dir<0?sx+17-i:sx+1+i,wt+6+j,1,1,HORSE_PAL[ch])}}};
+    stall(X+5,{coat:'chestnut',dir:1});stall(X+57,{coat:'grey',dir:-1});
     const dx=X+29;R(dx-1,wt+3,24,25,AP.out);[0,11].forEach(o2=>{R(dx+o2,wt+4,10,23,AP.plank);R(dx+o2,wt+4,10,1,AP.plankHi);
       for(let i=0;i<10;i++){R(dx+o2+i,wt+5+Math.round(i*21/9),1,1,AP.plankDk);R(dx+o2+i,wt+26-Math.round(i*21/9),1,1,AP.plankDk)}; // X brace
       R(dx+o2,wt+4,1,23,AP.plankDk);R(dx+o2+9,wt+4,1,23,AP.plankDk)});R(dx+9,wt+13,1,3,AP.ironHi);R(dx+12,wt+13,1,3,AP.ironHi); // handles

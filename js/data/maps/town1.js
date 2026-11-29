@@ -23,8 +23,8 @@ MAPS.town1 = {
     'TTTT,T,,T,WW,,,,,,,,==,,,,,,,,WW,,TTT,TTTT',
     ',T,T,TT,T,W,,,,,,,,,==,,,,,,,,,W,TTTTTT,TT',
     ',T,T,TTT,WW,,,,:::,,ss,,:::,,,,WW,TTTTT,T,',
-    'TTTTT,,,,W,,,,,,,,ssssss,,,,,,,,W,,TTTTTTT',
-    'TT,TTTTT,W,,,,,,,ssssssss,,jjjjjW,TTTTTTT,',
+    'TTTTT,,,,W,,,,,,,,ssssss,,,jjjjjW,,TTTTTTT',
+    'TT,TTTTT,W,,,,,,,ssssssss,,j,,,,W,TTTTTTT,',
     'TT,,TTT,,W,,,,,,,ssssssss,,j,,,,W,,TT,TTTT',
     'TTTT,TT,,W,,,,,:ssssssssss,j,,,,W,,TTT,,,T',
     'TT,TTTT,,W,,,,:,ssssssssss,j,,,,W,,TTTTT,T',
@@ -79,13 +79,15 @@ obj wizard_tower 19 28 half
 obj orb_stand 20 24 half
 # south-east: the wizard's stable, and his paddock against the town wall (your first mount comes from here)
 obj stable 23 25
-obj hay_bale 31 19
+obj hay_bale 28 18
 obj trough 30 22
 # v0.190 (owner: the horses stood on each other and looked stuck): two horses (three was a crowd in a 4 x 4 paddock with
 # the hay and the trough), room between them, clear of the trough and bale, and a shut farm
 # gate in the paddock's front fence (two leaves, tiles 28-29 on the bottom rail, the trough moved aside so the way through is clear) so there's a way in and out
-critter horse 28.9 20.1
-critter horse 30.7 21.3
+# v0.223 (mounts build): the new horses are bigger (35 long, owner OK'd), so the paddock grew a row north (rows 18-22
+# inside, the space there was open grass) hay top-left, trough bottom-right (out of the gate's way), a horse in each of the other two corners.
+critter horse 30.6 19.7
+critter horse 29.0 21.6
 # townsfolk (v0.158): each stands at their station; tap one for their service
 npc smith 15.5 16.8
 npc gems 12.6 18.7

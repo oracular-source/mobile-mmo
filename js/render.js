@@ -341,26 +341,45 @@ const MOB_CAST_IMG={};Object.keys(MOB_CASTS).forEach(k=>{MOB_CAST_IMG[k]={};Obje
 Object.keys(BOSS_FX.deaths).forEach(k=>{const D=BOSS_FX.deaths[k];MOB_DEATH_IMG[k]={t:D.t,f:D.f.map(p=>({im:mk(p.rows,D.pal),ax:p.ax,by:p.by}))}});
 Object.keys(BOSS_FX.casts).forEach(k=>{MOB_CAST_IMG[k]=MOB_CAST_IMG[k]||{};Object.keys(BOSS_FX.casts[k]).forEach(n=>{const C=BOSS_FX.casts[k][n],f=p=>({im:mk(p.rows,C.pal),ax:p.ax,by:p.by});MOB_CAST_IMG[k][n]={h:C.h.map(f),r:C.r.map(f),rt:C.rt}})});
 Object.keys(MOB_POSES).forEach(k=>{if(k==='_deaths')return;const P=MOB_POSES[k],o={t:P.t};['wind','smear','hit','rec'].forEach(s=>{o[s]={im:mk(P[s].rows,P.pal),ax:P[s].ax,by:P[s].by}});MOB_POSE_IMG[k]=o});
-// DEV mount (v0.211): you ride the wizard's chestnut, saddled. The horse draws first; you sit in the saddle with
-// everything below your waist hidden behind its body (clipped at the horse's back), and a boot in the stirrup on
-// the near side. Looks are a first pass; the horse art pass redraws the horse and saddle properly.
-const SADDLE=[ // drawn over the horse's back, same 24 x 18 grid as HORSE (b blanket, g gold trim, s leather, S light leather, i iron)
-"........................","........................","........................","....ss..................","....sS......s...........",
-"....bssssssssS..........","...gbbbbbbbbbg..........","...gbbbbbbbbbg..........","...gggggsgggg...........",
-"........s...............",".......iii..............","........................","........................",
-"........................","........................","........................","........................","........................"];
-const SADDLE_PAL={b:'#4a2a6a',g:'#c9a227',s:'#3a2414',S:'#6a4a2a',i:'#8d8692'};
+// Riding (mounts build, owner OK'd the horse drafts Nov 28; replaces v0.211's first saddle). You sit on the saddled
+// chestnut from js/data/horses.js the way tools/horse_draft.py rider_frame seats you: everything above your legs in
+// the saddle, one leg astride down the horse's near side (one thigh step forward, then straight down) as long as your
+// own character's legs (shorter characters ride with shorter legs and higher stirrups; the approved lengths per class are
+// RIDE_LEG), a robe draped over the thigh for robed classes and the Necromancer, the boot in a thin dark stirrup,
+// reins from your hand to the bit. Moving, the horse trots and you ride the bounce a frame late. Facing left mirrors it all.
+const TROT_BY=[0,-1,0,0,-1,0],RIDE_INFO={};
+// How this class sits: leg rows, where the body ends (crotch), robed or not. Measured once from its 15 x 18 picture.
+function rideInfo(cls){if(RIDE_INFO[cls])return RIDE_INFO[cls];const q=RAG15[cls];let I={n:3,crotch:14,robe:false};
+  if(q){const pal=Object.assign({},RAG15_COMMON,q.c),fill=ch=>{const v=pal[ch];if(!v||ch==='.')return false;const n=parseInt(v.slice(1),16);return((n>>16)&255)+((n>>8)&255)+(n&255)>45};
+    const runs=q.r.map(row=>{let r=0,cur=false;for(let x=0;x<row.length;x++){const f=fill(row[x]);if(f&&!cur)r++;cur=f}return r});
+    let feet=0;runs.forEach((r,y)=>{if(r)feet=y});let m=0;while(feet-m>=0&&runs[feet-m]>=2)m++;
+    const L=RIDE_LEG[cls]||[m,m],n=L[0];I={n:n,crotch:feet-Math.max(n,L[1]),feet:feet,robe:n<=2||cls==='necro'}} // RIDE_LEG: the seat the owner approved (js/data/horses.js)
+  return RIDE_INFO[cls]=I}
+// Trouser, boot and hem colours from your picture as it is now (gear legs show on the leg you ride with).
+function rideCols(pim,I){if(pim._ride)return pim._ride;const off=pim.h-(pim.by||0)-18,d=pim.c.getContext('2d').getImageData(0,0,pim.w,pim.h).data;
+  const pick=rows=>{const n={};let best=null,bn=0;rows.forEach(r=>{const j=r+off;if(j<0||j>=pim.h)return;for(let x=0;x<pim.w;x++){const o=(j*pim.w+x)*4;
+      if(d[o+3]<200||d[o]+d[o+1]+d[o+2]<=45)continue;const k=d[o]+','+d[o+1]+','+d[o+2];if(k==='217,167,124'||k==='240,201,154')continue;n[k]=(n[k]||0)+1;if(n[k]>bn){bn=n[k];best=k}}});
+    return best?'rgb('+best+')':'#3c322c'};
+  const rows=[];for(let r=I.crotch+1;r<I.feet;r++)rows.push(r);
+  return pim._ride={trou:pick(rows.length?rows:[I.crotch+1]),boot:pick([I.feet]),hem:pick([I.crotch,I.crotch-1])}}
+function rideBit(G){let b=null;for(let y=0;y<14;y++)for(let x=G[y].length-1;x>0;x--)if(G[y][x]==='E')b=[x,y];return b} // the bit (iron) on the bridle
 function drawMounted(pim,moving){
-  const x=player.x,y=player.y+1,d=player.dir,step=moving&&Math.floor(time*8)%2,G=step?HORSE.walk:HORSE.stand,bob=moving&&step?1:0;
-  horseGrid(G,x,y,d,HORSE_COATS[0]);
-  const w=24,x0=Math.round(x)-12,y0=Math.round(y)-18;
-  SADDLE.forEach((row,j)=>{for(let i=0;i<w;i++){const ch=row[d<0?w-1-i:i];if(ch==='.')continue;lx.fillStyle=SADDLE_PAL[ch];lx.fillRect(x0+i,y0+j,1,1)}});
-  // the rider: seat over the saddle (col 8 of the horse), clipped at the horse's back so the legs sit behind its body
-  const rx=x0+(d<0?w-1-8:8),backY=y0+6;
-  lx.save();lx.beginPath();lx.rect(rx-12,backY-30,24,30);lx.clip();
-  drawSprite(pim,rx,backY+6-bob,d,0,false);lx.restore();
-  // boot in the stirrup on the near side
-  lx.fillStyle='#2a2018';lx.fillRect(rx-(d<0?0:1),backY+1,2,2);lx.fillStyle='#0b0a0f';lx.fillRect(rx-(d<0?0:1),backY+3,3,1); // short leg, high stirrup (owner, Nov 28: long legs looked silly)
+  const d=player.dir,i=moving?Math.floor(time*1000/HORSE_T.trot)%6:0,st=moving?'trot':'stand',G=HORSES.ridden[st][i];
+  const x0=Math.round(player.x)-17,yH=Math.round(player.y+1)-26,bob=moving?TROT_BY[(i+5)%6]:0;
+  drawHorse('ridden',[st,i],player.x,player.y+1,d);
+  const I=rideInfo(CLS),C=rideCols(pim,I),seat=yH+9+bob,off=pim.h-(pim.by||0)-18,top=I.crotch+off;
+  const X=c=>d<0?x0+34-c:x0+c,px=(c,y,col)=>{lx.fillStyle=col;lx.fillRect(X(c),y,1,1)};
+  // everything above the legs sits in the saddle (your middle column over the seat)
+  if(top>0)lx.drawImage(d<0?pim.f:pim.c,0,0,pim.w,top,X(15)-(pim.w>>1),seat-top+1,pim.w,top);
+  // the near leg: thigh one step forward, shin straight down, boot, outline, stirrup under the boot
+  const P={},n=I.n;for(let k=1;k<=n;k++){const col=k===1&&I.robe?C.hem:C.trou,a=k===1?15:16;P[a+','+(seat+k)]=col;P[(a+1)+','+(seat+k)]=col}
+  const bx=n===1?15:16;for(let c=bx;c<bx+3;c++)P[c+','+(seat+n+1)]=C.boot;
+  Object.keys(P).forEach(k=>{const [c,y]=k.split(',').map(Number);[[1,0],[-1,0],[0,1],[0,-1]].forEach(o=>{const q=(c+o[0])+','+(y+o[1]);if(!P[q]&&y+o[1]>seat)px(c+o[0],y+o[1],'#0b0a0f')})});
+  Object.keys(P).forEach(k=>{const [c,y]=k.split(',').map(Number);px(c,y,P[k])});
+  px(bx,seat+n+2,'#5a5652');px(bx+1,seat+n+2,'#5a5652'); // thin dark stirrup (a bright one read as a hoof)
+  // reins: hand to the bit in a soft curve
+  const bit=rideBit(G);if(bit){const hx=19,hy=seat-3-Math.max(0,I.crotch-12),by=yH+bit[1];
+    for(let k=1;k<12;k++){const t=k/12;px(Math.round(hx+(bit[0]-hx)*t),Math.round(hy+(by-hy)*t+Math.sin(t*Math.PI)*1.5),'#1e120a')}px(hx,hy,'#d9a77c')}
 }
 // Animation round (v0.211, owner OK'd all): the named moves play as cast frames (Bride's Wail, Pale Rat's call, Ironshell
 // tucking in); Old Scar's rend replaces every third bite. (Enemy big-hit gleam taken out, v0.217: physical attacks stay physical.)
@@ -546,7 +565,7 @@ function render(){
       const moving=player.tx!==null||joy.active||(settings.move==='hold'&&joy.id!==null)||keys.w||keys.a||keys.s||keys.d;
       const pim=playerImg(),pp=player.sit||player.fd>0?null:playerPose(pim),wf=walkFrame(pim,player.walk,moving&&!player.sit);
       // Shadow under the feet: the feet column measured from the standing picture, mirrored when facing left.
-      const fo=pim&&pim.fo||0;if(dev.mount&&!player.sit)shadow(player.x,player.y,10);else shadow(Math.round(player.x)+(player.dir<0?-fo:fo),player.y,5);
+      const fo=pim&&pim.fo||0;if(dev.mount&&!player.sit)shadow(player.x,player.y,14);else shadow(Math.round(player.x)+(player.dir<0?-fo:fo),player.y,5);
       if(hidden())lx.globalAlpha=0.4; // hidden Rogue draws see-through
       if(dev.mount&&!player.sit&&!(player.fd>0)){drawMounted(pim,moving);lx.globalAlpha=1}
       else if(pp)drawPose(moving&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,player.x,player.y+1,player.dir); // attack or cast pose (js/anim.js); legs keep walking

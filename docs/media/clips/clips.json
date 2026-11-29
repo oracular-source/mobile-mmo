@@ -3098,5 +3098,47 @@
   "tag": "Video",
   "note": "49 seconds recorded from the real game with fake players: the crossroads, a class montage, a flash of the Skeleton King, the Drowned Prior's Grasp. Personal use only.",
   "lane": "showcase"
+ },
+ {
+  "file": "v0.223-mount-all-classes.gif",
+  "title": "All 14 classes riding (in the game)",
+  "version": "v0.223",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "The approved horse, now in the game: every class standing, then trotting (6 frames, 70 ms), facing right then left. Robed casters (Druid, Cleric, Enchanter, Wizard, Magician, Shaman) ride with the short 2-row leg and the robe over the thigh (fixed after your note: the Wizard's leg was too long); Rogue 3; Warrior, Shadow Knight, Ranger, Monk 3; Paladin 4; Bard and Necromancer 2. Rider rides the bounce a frame late. Top row: Warrior, Paladin, Shadow Knight, Ranger, Monk, Rogue, Bard. Bottom: Necromancer, Druid, Cleric, Enchanter, Wizard, Magician, Shaman."
+ },
+ {
+  "file": "v0.223-mount-town.gif",
+  "title": "Riding past the paddock in Town 1",
+  "version": "v0.223",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "The DEV mount (Mount button with ?dev) trots across the square and back at 1.6x walking speed. The paddock grew one row north for the bigger horses: hay top-left, trough bottom-right clear of the gate, a horse in each other corner. The stable's two horses (bottom of the clip) are redrawn with the same head, looking toward the big door."
+ },
+ {
+  "file": "v0.223-paddock-horses.gif",
+  "title": "Paddock horses: chestnut, bay, grey",
+  "version": "v0.223",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "The exact frames the paddock uses now: looking up at you with an ear flick (when you come close), tail swish, the 8-frame amble, grazing. Replaces the old 24 x 18 horses."
+ },
+ {
+  "title": "Mounts build: questions",
+  "version": "v0.223",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Answer any of these in chat (keep / change / skip is fine).",
+  "ask": [
+   "Seats: the Wizard and the other robed casters now ride with the short 2-row leg. Does every class look right now, or is anyone still off?",
+   "Trot speed: at 1.6x walking speed, do the trotting legs match how fast the ground goes by, or do they look like they slide?",
+   "Paddock: it grew one row north, with the hay and trough in the corners. Enough room for the horses, or make it bigger?",
+   "Stable: the two horses over the half doors are now side-view heads facing the big door, to match the paddock. Keep, or go back to the old front-on faces?",
+   "Mount speed (still open): is 1.6x walking speed right?"
+  ]
  }
 ]
