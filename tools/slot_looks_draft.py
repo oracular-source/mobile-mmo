@@ -109,9 +109,8 @@ OFF['magician']=('Spellbook','held',[
 # symbol hanging from the scroll and swinging as he moves. Frames = a little swing.
 def SC(top):
     t=[top[0]+top[1]+"p"+"H"+"p"+top[1],top]
-    return [t+[".b....",".b....",".x....","xxx...",".x...."],t+[".b....","b.....","x.....","xx....","x....."],
-            t+[".b....",".b....",".x....","xxx...",".x...."],t+[".b....","..b...","..x...",".xxx..","..x..."]]
-OFF['monk']=('Scroll with a prayer chain','held',[
+    return t   # owner, Nov 28: just the scroll (the hanging prayer chain and symbol are gone)
+OFF['monk']=('Scroll','held',[
  (SC(".cpppc"),dict(c='#6e4a2a',p='#d8cfba',b='#7a5230',x='#a07850')),
  (SC(".crrrc"),dict(c='#6e4a2a',p='#e4dccb',r='#c03030',b='#8a5a30',x='#c9a24a')),
  (SC(".yrrry"),dict(y='#c9a24a',p='#f0ead8',r='#c03030',b='#c9a24a',x='#e8c060')),
