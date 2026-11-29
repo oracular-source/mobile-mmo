@@ -368,7 +368,7 @@ $('barr').addEventListener('click',()=>{$('menuUI').classList.remove('show');set
   ['buffbar','tfx'].forEach(id=>{$(id).addEventListener('pointerdown',show);$(id).addEventListener('click',e=>{if(e.target.closest('.fx'))e.stopPropagation()})})}
 $('partyrow').addEventListener('click',e=>{e.stopPropagation();const el=e.target.closest('.prow'),p=el&&peers.get(el.dataset.id);if(!p)return;if(peerHere(p))allyToggle(p.id);else log(p.name+(p.dead?' is down.':' is not in this area.'),'#9aa')}); // multiplayer: pick a player for heals
 $('pframe').addEventListener('click',()=>{charTab='char';charSel=null;openModal('charUI')});
-let charTab='char',charSel=null; // charSel: {bag:i} or {slot:'head'}
+let charTab='char',charSel=null,jSel=null; // charSel: {bag:i} or {slot:'head'}; jSel: the Journal item card open ({mob,id})
 const DOLL_L=['head','neck','chest','legs','feet'],DOLL_R=['ring','hands','weapon','offhand'];
 const nearMerchant=()=>{if(nearFolk('marrow'))return true;const m=npcs.find(n=>n.kind==='peddler');return m&&dist(m,player)<52};
 // Who does what (v0.158, Town 1): each service works only at the right townsperson since the gate opened (v0.168).
@@ -381,7 +381,7 @@ const atBank=()=>nearFolk('bank');
 const shortName=n=>{const w=n.replace(/^the /i,'').split(' ');return w[w.length-1]};
 // Longer words get smaller text so "Leggings" fits a bag square instead of being cut off.
 const fitPx=w=>w.length<=5?9.5:w.length<=7?8.5:7.5;
-$('ctabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;charTab=b.dataset.tab;charSel=null;renderChar()});
+$('ctabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;charTab=b.dataset.tab;charSel=null;jSel=null;renderChar()});
 function slotCell(sl){const id=inv.equip[sl],it=id&&ITEMS[id],nm=SLOTS.find(x=>x[0]===sl)[1],sel=charSel&&charSel.slot===sl;
   return '<div class="dslot'+(sel?' sel':'')+'" data-act="pickslot" data-slot="'+sl+'"'+(it?' style="border-color:'+RAR[it.rar]+'"':'')+'>'+
     (it?'<span class="'+enchCls(inv.ench[sl])+'" style="color:'+RAR[it.rar]+'">'+(inv.ench[sl]?'+'+inv.ench[sl]+' ':'')+shortName(it.name)+'</span>'+(inv.wear[sl]?'<small style="color:'+(broken(sl)?'#ff6b6b':'#e0b060')+'">'+(broken(sl)?'broken':(100-inv.wear[sl])+'%')+'</small>':''):'<span class="q">'+nm+'</span>')+'</div>'}
@@ -407,7 +407,6 @@ function renderChar(){
     h+='<div class="doll"><div class="dcol">'+DOLL_L.map(slotCell).join('')+'</div><div class="dfig"><canvas id="dollcv" width="15" height="18"></canvas></div><div class="dcol">'+DOLL_R.map(slotCell).join('')+'</div>';
     h+='<div class="dstats"><div>HP <b>'+maxHP(L)+'</b></div>'+(C.mana?'<div>Mana <b>'+maxMP(L)+'</b></div>':'')+
       STAT_KEYS.map(k=>'<div>'+k[1]+' <b>'+r1(stat(k[0]))+'</b></div>').join('')+'<div>Crit <b>'+r1(critChance()*100)+'%</b></div>'+'<div class="cop">'+inv.copper+' copper</div></div></div>';
-    {const nx=nextLine(L);h+='<div class="nextup">'+(nx||'Everything for your class is unlocked.')+'</div>'} // what the next level that brings something brings
     // Repairs (v0.97): death wears your gear instead of costing XP; fix it all at the smith (v0.168; campfires before).
     const rc=repairCost();if(rc)h+=canRepair()?'<button data-act="repair" class="sellall">Repair all · '+rc+' copper</button>':'<div class="bhead"><span class="q">Gear worn · repair at the smith in Town 1 ('+rc+'c)</span></div>';
     // Enchanting (v0.100): orbs and dust at a glance; at the gem cutter (v0.168) make or buy orbs.
@@ -424,16 +423,19 @@ function renderChar(){
     h+='</div>';
     h+='<div class="idet">'+detailStrip(near)+'</div>';
   }else{
-    // Collection log (owner backlog, like OSRS): named, bosses and rares grouped by area. Once you've slain one, the items it
-    // can drop for you show under it: found ones in their colour, the rest as ???.
+    // Collection log (owner backlog, like OSRS): named, bosses and rares grouped by area, each with every item it can drop for
+    // your class by its real name (owner, Nov 29: so you can hunt a boss for a drop), slain or not. Found ones are in their
+    // rarity colour with a tick, the rest dimmer. Tap a name to open its card under the row (read-only: nothing to equip).
     const all=Object.keys(TYPES).filter(k=>TYPES[k].named||TYPES[k].rare);
-    let found=0,total=0;all.forEach(k=>{if(!kills[TYPES[k].name])return;dropsOf(k).forEach(id=>{total++;if(gotItem(id))found++})});
+    let found=0,total=0;all.forEach(k=>dropsOf(k).forEach(id=>{total++;if(gotItem(id))found++}));
     h+='<div class="jsum q">Named and rares: '+all.filter(k=>kills[TYPES[k].name]).length+'/'+all.length+' slain · items found '+found+'/'+total+'</div>';
     JOURNAL_AREAS.forEach(area=>{const list=all.filter(k=>journalArea(k)===area);if(!list.length)return;
       h+='<h2>'+area+'</h2>';
-      list.forEach(k=>{const t=TYPES[k],kk=kills[t.name],tag=t.boss||t.end?'boss':t.named?'named':'rare';
+      list.forEach(k=>{const t=TYPES[k],kk=kills[t.name],tag=t.boss||t.end?'boss':t.named?'named':'rare',ds=dropsOf(k);
         h+='<div class="jrow jmob"><span>'+cap(t.name)+' <small class="q">'+tag+'</small></span><span class="q">'+(kk?'×'+kk.count+' · first '+kk.first:'Not yet slain')+'</span></div>';
-        if(kk){const ds=dropsOf(k);if(ds.length)h+='<div class="jdrops">'+ds.map(id=>gotItem(id)?'<span style="color:'+RAR[ITEMS[id].rar]+'">'+ITEMS[id].name+'</span>':'<span class="q">???</span>').join('')+'</div>'}});
+        h+='<div class="jdrops">'+(ds.length?ds.map(id=>{const it=ITEMS[id],g=gotItem(id),sel=jSel&&jSel.mob===k&&jSel.id===id;
+          return '<span class="jit'+(g?' got':'')+(sel?' sel':'')+'" data-act="jitem" data-mob="'+k+'" data-id="'+id+'" style="color:'+RAR[it.rar]+'">'+it.name+(g?' <b>✓</b>':'')+'</span>'}).join(''):'<span class="q">Nothing for your class.</span>')+'</div>';
+        if(jSel&&jSel.mob===k&&ds.indexOf(jSel.id)>=0)h+='<div class="idet jcard">'+journalCard(jSel.id,k)+'</div>'});
     });
     h+='<h2>Creatures</h2>';
     const rest=Object.keys(kills).filter(n=>!kills[n].named).sort((a,b)=>kills[b].count-kills[a].count);
@@ -454,6 +456,17 @@ function equipBag(bi){const b=inv.bags[bi],sl=ITEMS[b.id].slot,old=inv.equip[sl]
 const dustFor=b=>(LOOT.dust[ITEMS[b.id].rar]||1)+Math.floor((b.e||0)*LOOT.dustPerOrb/2); // half an orb back for every enchant step
 function addDust(n){const i=inv.bags.findIndex(b=>b&&b.id==='dust');if(i>=0){inv.bags[i].n+=n;return true}
   const j=inv.bags.indexOf(null);if(j<0)return false;inv.bags[j]={id:'dust',n:n};return true}
+// A Journal item card: the same lines as a bag item's card (name, slot, rarity, stats, its pink trick), read-only. Gear takes
+// the level of the mob that drops it (item levels, v0.214), so stats are shown at that level, with what they grow to.
+function journalCard(id,type){
+  const it=ITEMS[id],lv=TYPES[type].lv?TYPES[type].lv[1]:0,sl=it.slot&&SLOTS.find(x=>x[0]===it.slot);
+  let h='<b style="color:'+RAR[it.rar]+'">'+it.name+'</b>'+(gotItem(id)?' <span class="up">✓ found</span>':' <span class="q">· not found yet</span>')+
+    '<br><span class="q">'+(sl?sl[1]+' · ':'')+it.rar+lvTag(lv)+' · from '+cap(TYPES[type].name)+'</span>';
+  if(it.slot){h+='<br>'+(itemStats(it,0,lv)||'No stats')+trickLine(it);
+    if(lv&&lv<ILV.cap)h+='<br><span class="q">Stats grow with item level (the level of the mob that dropped it). At Lv '+ILV.cap+': '+(itemStats(it,0,ILV.cap)||'no stats')+'</span>'}
+  else if(it.desc)h+='<br>'+it.desc;
+  return h+'<div class="acts"><button data-act="jclose">Close</button></div>';
+}
 // The strip under the bags: what's selected, its stats, how it compares to what you wear, and what you can do with it.
 function detailStrip(near){
   if(!charSel)return '<span class="q">Tap a bag item or a worn slot to see it here.</span>';
@@ -483,6 +496,8 @@ $('cbox').addEventListener('click',e=>{
   if(act==='bankin'||act==='bankout'){const i=+el.dataset.i,from=act==='bankin'?inv.bags:bank.slots,to=act==='bankin'?bank.slots:inv.bags,b=from[i];
     if(!b||!atBank()){}else{const st=ITEMS[b.id].slot?-1:to.findIndex(x=>x&&x.id===b.id&&!x.e&&!x.w),j=st>=0?st:to.indexOf(null); // stack plain things
       if(j<0)log(act==='bankin'?'The bank is full.':'Your bags are full.','#ff8a80');else{if(st>=0)to[j].n+=b.n;else to[j]=b;from[i]=null;saveBank()}}}
+  else if(act==='jitem'){const k=el.dataset.mob,id=el.dataset.id;jSel=jSel&&jSel.mob===k&&jSel.id===id?null:{mob:k,id:id}}
+  else if(act==='jclose')jSel=null;
   else if(act==='pick'){const i=+el.dataset.i;charSel=inv.bags[i]&&!(charSel&&charSel.bag===i)?{bag:i}:null}
   else if(act==='pickslot'){const sl=el.dataset.slot;charSel=charSel&&charSel.slot===sl?null:{slot:sl}}
   else if(act==='unequip'&&charSel&&charSel.slot){const sl=charSel.slot,id=inv.equip[sl];if(!id)return;const i=inv.bags.indexOf(null);if(i<0){log('Your bags are full.','#ff8a80');return}

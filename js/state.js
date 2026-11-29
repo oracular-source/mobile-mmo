@@ -146,13 +146,4 @@ function applyForks(){
 }
 // The first fork you've reached but not picked yet (shown as "pick your new toy").
 const forkDue=()=>MYFORKS.find(f=>player.lvl>=f.lvl&&!forkPick[f.lvl])||null;
-// "Next unlock" preview (owner backlog): the first level above L that brings something, and what (new abilities and/or a
-// skill choice), so the Character screen and the level-up banner can say what's coming. Null once everything is unlocked.
-function nextUnlock(L){
-  const lv=AB.map(a=>a.lvl).concat(MYFORKS.map(f=>f.lvl)).filter(x=>x>L&&x<=LEVEL_CAP).sort((a,b)=>a-b)[0];
-  if(!lv)return null;
-  const parts=AB.filter(a=>a.lvl===lv).map(a=>BASE_AB[a.id].name).concat(MYFORKS.filter(f=>f.lvl===lv).map(f=>'a choice for '+BASE_AB[f.ab].name));
-  return {lvl:lv,text:parts.join(', ')};
-}
-const nextLine=L=>{const n=nextUnlock(L);return n?'Next: '+n.text+' at level '+n.lvl:''};
 applyForks();

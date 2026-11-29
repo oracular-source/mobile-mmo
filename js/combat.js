@@ -152,9 +152,8 @@ function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the
     applyForks();buildControls();
     // A new skill choice (level 10, 12, 14): never pause (v0.56), so no window; the banner says it and Menu pulses.
     const fd=forkDue()&&forkDue().lvl===player.lvl;
-    // Second line: what the next level that brings something will bring (the banner shows line breaks).
-    const nx=nextLine(player.lvl),sub=(learned.length?'New: '+learned.map(a=>a.name).join(', '):'')+(fd?(learned.length?' · ':'')+'Skill choice: open Menu':'');
-    banner('Level '+player.lvl,sub+(nx?(sub?'\n':'')+nx:''));if(nx)log(nx+'.','#9aa');
+    const sub=(learned.length?'New: '+learned.map(a=>a.name).join(', '):'')+(fd?(learned.length?' · ':'')+'Skill choice: open Menu':'');
+    banner('Level '+player.lvl,sub);
     if(fd)log('A new skill choice is waiting: open Menu → Skills.','#ffd27a');
   }
   save();
