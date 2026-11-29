@@ -78,6 +78,42 @@ def mag_cast(act,idle):
     for y in range(len(g)):
         for x in range(3):g[y][x]=idle[y-dy][x] if y>=dy else '.'
     return [''.join(r) for r in g]
+# Rogue double stab (owner OK'd "plan 2", Nov 28): every Stab is a quick right-dagger stab, then a quick left-dagger stab.
+# Frames: home, right arm out (the old stab), home, left arm out. On the left stab the body lunges a pixel like the
+# right one, the right hand comes home (dagger up), and the left forearm drives out across the chest at row 9 (skin, a
+# shade line under it so it reads as an arm in front of the tunic) to a fist past the body's front edge. The left dagger
+# is the off-hand layer's own picture, only turned to point forward (ROGUE_PH: hand spot and turn, js/render.js withOff).
+# Timings (POSE_T) and which frames land a hit (POSE_HIT) are data, so Build's "Stab hits twice" can line its second hit up.
+def rogue_left(upper,act):
+    """The left-dagger stab: upper body (13 wide, rows 0-12) shifted one column forward, the lunging legs of the right stab."""
+    g=[list('.'+r.ljust(len(act[0])-1,'.')) for r in upper[:13]]+[list(r) for r in act[13:]]
+    for y in (9,10,11):g[y][2]='.'                      # the left arm leaves the side (knife too)
+    for x in range(7,12):g[9][x]='s'                     # forearm across the chest
+    g[9][12]='S'                                         # the fist, just past the front edge
+    for x in range(7,11):
+        if g[10][x]!='.':g[10][x]='d'                    # its shadow on the tunic
+    return [''.join(r) for r in g]
+# Cleric's sideways swat (DRAFT, owner judges the clip first; behind ?swat in js/anim.js): a horizontal arc, not the
+# overhead pummel the Paladin keeps. Wind-up: the mace arm cocks across the chest, hand out past the left side, mace
+# level and pointing back (270). Pass: the hand sweeps in front of the belly, the mace now level forward (90), its head
+# just showing past the body. Strike: the arm straight out at chest height, mace level forward. Only square turns (270 and
+# 90), so the mace keeps exactly its picture in every frame.
+def cleric_swat(idle):
+    def base():
+        g=[list(r) for r in idle];g[8][10]='.';g[8][11]='.';return g
+    w=base()
+    for x in range(2,10):w[8][x]='N' if x<9 else 'n'   # the sleeve across the chest
+    w[7][1]='H';w[8][1]='s';w[8][0]='S'                 # the hand past the left side
+    m=base();m[8][9]='N';m[9][8]='N';m[9][7]='s';m[9][6]='S'
+    st=base();st[8][10]='N';st[8]+=['.'];st[8][11]='s';st[8][12]='S'
+    for g in (w,m,st):
+        n=max(len(r) for r in g)
+        for r in g:r+=['.']*(n-len(r))
+    return [[''.join(r) for r in g] for g in (w,m,st)]
+SWAT_GRIP=[[0,8,270],[6,9,90],[12,8,90]]   # fill-grid hand spot and mace angle per frame
+POSE_T={'rogue':{'dbl':[0.04,0.08,0.04,0.09]},'cleric':{'swat':[0.1,0.04,0.14]}}   # seconds per frame
+POSE_HIT={'rogue':{'dbl':[1,3]},'cleric':{'swat':[2]}}                             # frames where a hit lands
+ROGUE_PH=[None,None,None,[13,10,270]]   # off-hand spot (outlined grid) and turn (degrees clockwise) on the left stab
 SHIFT={'rogue':1,'monk':1}  # strike frames that step one pixel forward (body drawn one column further right)
 def frames(id):
     d=PD.D[id];poses={}
@@ -97,9 +133,11 @@ def frames(id):
         poses['main']=[(d['idle'],0),(no_glow(d['act'],PD.GLOW[id]),0)]  # staff strike for Cleric's Smite, Shaman's Jab
         if id=='cleric':poses['main']=[(no_glow(d['act'],PD.GLOW[id]),0),(d['idle'],0)]  # mace pummel: arm up, then down (angles in MACE_ANG)
         if id=='shaman':poses['main']=[(spear_body(9),0),(spear_body(12),0)]  # spear stab: pull back, thrust (SPEAR_GRIP)
+        if id=='cleric':poses['swat']=[(f,0) for f in cleric_swat(d['idle'])]  # draft sideways swat (SWAT_GRIP)
     else:
         s=SHIFT.get(id,0)
         poses['main']=[(d['idle'],0),(d['act'],s)]
+        if id=='rogue':poses['dbl']=[(d['idle'],0),(d['act'],1),(d['idle'],0),(rogue_left(d['idle'],d['act']),1)]  # double stab
     return d,poses
 
 CUT=[None]   # a transform applied to every finished fill frame before its outline (off-hand variants, build())
@@ -211,6 +249,11 @@ def empty_set(id,d,poses,idle):
             else:ps.append(grid(unguard(id,c)));pg.append(o1(m))
         e['p'][name]=ps;e['pg'][name]=pg
     if id=='ranger':e['p']['main']=[grid(throw_up(h)),grid(throw_out(cut(id,poses['main'][1][0])[0]))]
+    if id=='rogue':   # bare hands: right jab (2x2 fist), home, left jab (2x2 fist; the hanging right hand hides behind the forearm)
+        jab=grid(fist(id,cut(id,poses['dbl'][1][0])[0]))
+        e['p']['dbl']=[grid(h),jab,grid(h),grid(fist(id,rogue_left(h,d['act'])))]
+        e['pg']['dbl']=[o1(hp),e['pg']['main'][1],o1(hp),[hp[0]+2,hp[1]+1]]
+        e['ph']={'dbl':ROGUE_PH}
     return e
 
 # Ranger with no bow (owner, Nov 28): Shoot becomes a thrown rock. Wind-up: the hanging arm comes up beside the head with
@@ -271,14 +314,28 @@ def make(id):
         cs=[cut(id,r) for r,_ in fr]
         if id=='bard' and name in BARD_GRIP:cs=[(r,BARD_GRIP[name][i]) for i,(r,_) in enumerate(cs)]
         if id=='shaman' and name in SPEAR_GRIP:cs=[(r,SPEAR_GRIP[name][i]) for i,(r,_) in enumerate(cs)]
+        if id=='cleric' and name=='swat':cs=[(r,SWAT_GRIP[i]) for i,(r,_) in enumerate(cs)]
+        if id=='rogue' and name=='dbl':g0=cut(id,d['idle'])[1];cs[3]=(cs[3][0],[g0[0]+1,g0[1],g0[2]])   # left stab: right hand home, a column forward
         if id in MACE_ANG and name=='main':cs=[(r,m and [m[0],m[1],MACE_ANG[id][i]]) for i,(r,m) in enumerate(cs)]
         if id=='magician' and name=='cast':cs=[(r,m and [m[0],m[1],20]) for r,m in cs]   # owner (Nov 28): the raised staff hid behind his hat; it leans out 20 degrees
         if id=='ranger' and name=='main':cs[0]=(cs[0][0],cs[0][1]+list(RANGER_DH))   # draw frame: + the string hand
         o['p'][name]=[grid(r) for r,_ in cs];o['x'][name]=[mid+sh for _,sh in fr];o['pg'][name]=[o1(m) for _,m in cs]
+    # Owner (Nov 28): a weapon keeps its picture in every frame. Frames listed in LEAN lean the weapon (js/render.js turns it
+    # by whole quarter turns only, then slides each row sideways by its distance from the hand) instead of turning it pixel
+    # by pixel, which redrew the Magician's scepter and bent the Shadow Knight's sword on the hack.
+    if id in LEAN:
+        o['lean']={k:[1]*len(o['p'][k]) for k in LEAN[id] if k in o['p']}
+        if 's' in LEAN[id]:o['lean']['s']=1   # standing and walking frames too (the Bard's rapier at his hip, 236 degrees)
+    if id in FRONT:o['wf']=1
+    if id in POSE_T:o['t']=POSE_T[id];o['hit']=POSE_HIT[id]
+    if id=='rogue':o['ph']={'dbl':ROGUE_PH}
     e=empty_set(id,d,poses,idle)
     if e:o['e']=e
     return d,o
-def body(o):return {k:o[k] for k in ('s','a','b','p','g','pg') if k in o}   # a variant set carries its own grips (the empty hand's differ)
+LEAN={'magician':('cast',),'shadowknight':('main',),'warrior':('main',),'paladin':('main','skill'),'shaman':('main',),
+      'bard':('s','main','strum')}   # every odd angle except the Cleric and Rogue (their swings are being redone separately)
+FRONT=('magician',)   # owner (Nov 28): the scepter's head hid behind his tall hat; the weapon above the hand is drawn in front
+def body(o):return {k:o[k] for k in ('s','a','b','p','g','pg','ph') if k in o}   # a variant set carries its own grips (the empty hand's differ)
 def build():
     out={}
     for id in PD.P.ORDER:
@@ -296,7 +353,7 @@ def build():
             o['B']=body(v);sets.append(o['B'])
             if 'e' in v:o['Be']=body(v['e']);sets.append(o['Be'])
             li=PD.D['bard']['idle'];o['L']={'s':grid(li),'a':grid(step(li,0)),'b':grid(step(li,1)),'p':{'strum':[grid(PD.D['bard']['act']),grid(li)]}}
-            sh=[SHEATH['bard'][0]+1,SHEATH['bard'][1]+1,SHEATH['bard'][2]];o['pg']['strum']=[sh,sh];o['x']['strum']=[len(o['s'][0])//2]*2
+            sh=[SHEATH['bard'][0]+1,SHEATH['bard'][1]+1,SHEATH['bard'][2]];o['pg']['strum']=[sh,sh];o['lean']['strum']=[1,1];o['x']['strum']=[len(o['s'][0])//2]*2
             sets.append(o['L'])
         used=set()
         for st in sets:

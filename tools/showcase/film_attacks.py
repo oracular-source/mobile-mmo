@@ -3,12 +3,12 @@ Run from the repo root: python3 tools/showcase/film_attacks.py [type ...]   (no 
 Each mob walks up to you from 40 px away (its real approach and stopping distance) in an open spot of the crossroads with its specials switched off (no casts, heals, tolls,
 charges), swings three times at you from the left, then three times from the right. The game loop is stepped by hand at
 30 fps, so the clip plays at true speed. Frames are read back at native game pixels and enlarged by whole numbers.
-Out: /tmp/atk/<type>.gif (looping clip) and /tmp/atk/<type>_strip.png (every frame side by side, for checking)."""
+Out (ATK_OUT, default /tmp/atk): <type>.gif (looping clip) and /tmp/atk/<type>_strip.png (every frame side by side, for checking)."""
 import asyncio,base64,io,os,sys
 from playwright.async_api import async_playwright
 from PIL import Image
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT='/tmp/atk';SCALE=4;FPS=30
+OUT=os.environ.get('ATK_OUT','/tmp/atk');SCALE=4;FPS=30
 # Specials off so only the plain attack plays (flags read in js/update.js).
 OFF="wake:0,heal:0,grasp:0,toll:0,cast:0,chant:0,brand:0,burn:0,blink:0,flee:0,charge:0,adds:0,callAt:0,boss:0"
 JS='''([type,swings])=>{const G=__game,P=G.player;simState.busy=true;const dt=1/30;

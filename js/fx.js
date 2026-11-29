@@ -42,6 +42,10 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 /* ---------- Helpers ---------- */
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+// Enemy size (Art, v0.225): each enemy stops def.reach px from you (a small gap before its nose or weapon; tools/mob_reach.py).
+// Melee and point-blank checks that used to assume everyone stood 11 px off add pad(m), the extra distance, so a big
+// monster you can be hit by is one you can hit back.
+const REACH0=11,reachOf=m=>(m&&m.def&&m.def.reach)||REACH0,pad=m=>reachOf(m)-REACH0;
 function con(lv){const d=lv-player.lvl;return d<=-2?'#5fbf5f':d===-1?'#5fa8ff':d===0?'#f2f2f2':d===1?'#ffd23f':'#ff4d4d'}
 // Screen shake (v0.79, the Toll): looks only (Math.random in render), never touches a game roll.
 let shakeT=0,shakeA=0;function shake(a,d){if(logMute)return;if(shakeT<=0||a>shakeA)shakeA=a;shakeT=Math.max(shakeT,d)}

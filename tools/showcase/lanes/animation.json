@@ -3,278 +3,263 @@
  "title": "Animation lane",
  "clips": [
   {
-   "title": "Enemy attacks: questions",
-   "version": "v0.224",
+   "title": "Weapons, swings and deaths: questions",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Every enemy's regular attack, three swings at you from each side. Fixed: (1) big enemies stood on top of you, so the bite landed behind your back (Gnawbone, the big rats, Ironshell, wolves, boar, Greyfang, Old Scar, beetle, the Prior, Bellringer, Malrec, Skeleton King); they now stop farther out by their size. (2) Malrec's staff floated off his hand and the lantern changed picture; redrawn so the staff swings in his hand and the lantern stays the same. (3) Facing left, most enemies twitched a pixel on every swing; fixed.",
+   "note": "Preview (not live yet; the enemy-attack second pass is still being built). Weapons now lean instead of being redrawn, so they keep their picture; Rogue stabs right then left; Cleric sideways swat as a draft; enemy deaths redone so big creatures slump instead of flipping, and bodies linger and fade instead of popping.",
    "ask": [
-    "Which of these still look broken to you, and what do you see (a jump, a frozen frame, a weapon that pops, something else)?",
-    "Malrec: does the new staff swing read? Bigger or smaller swing?",
-    "Big enemies now stand a little farther from you. Does that look right (Gnawbone, Greyfang, the boar)?"
+    "Magician: does the scepter look the same when he lifts it, and is it fully in front of his hat now?",
+    "Shadow Knight: is the blade straight the whole way down?",
+    "Rogue double stab: right then left, fast enough? Should the second stab be quicker or slower?",
+    "Cleric: keep the sideways swat (draft) or stay with the overhead pummel he has today?",
+    "Gnawbone's death: does the slump, the tail unwinding and the bone dropping read?",
+    "Bodies now lie about 1 to 2 seconds before fading. Right length, or should small rats go faster?"
    ]
   },
   {
-   "file": "v0.224-attack-gnaw-before.gif",
-   "title": "Old Gnawbone, before",
-   "version": "v0.224",
+   "file": "v0.225-magician-cast-before.gif",
+   "title": "Magician cast, before",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "v0.223 and before, for comparison: he stands on top of you and bites behind your back."
+   "note": "Scepter redrawn when lifted; hides behind the hat at idle."
   },
   {
-   "file": "v0.224-attack-malrec-before.gif",
-   "title": "Brother Malrec, before",
-   "version": "v0.224",
+   "file": "v0.225-magician-cast.gif",
+   "title": "Magician cast",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "v0.223 and before, for comparison: the staff jumps off his hand and the lantern changes picture; the swing is lost in front of your face."
+   "note": "Scepter keeps its picture, leans out, sits in front of the hat."
   },
   {
-   "file": "v0.224-attack-rat.gif",
-   "title": "Grave rat",
-   "version": "v0.224",
+   "file": "v0.225-magician-cast-big.gif",
+   "title": "Magician cast, biggest scepter",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right."
+   "note": "Same fix on the largest scepter."
   },
   {
-   "file": "v0.224-attack-beetle.gif",
-   "title": "Mire beetle",
-   "version": "v0.224",
+   "file": "v0.225-sk-hack-before.gif",
+   "title": "Shadow Knight hack, before",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right. Now stops a little farther out so the hit lands on you."
+   "note": "Blade kinks (bends) on the way down."
   },
   {
-   "file": "v0.224-attack-gnaw.gif",
-   "title": "Old Gnawbone",
-   "version": "v0.224",
+   "file": "v0.225-sk-hack.gif",
+   "title": "Shadow Knight hack",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right. Now stops a little farther out so the hit lands on you."
+   "note": "Blade stays straight the whole way down."
   },
   {
-   "file": "v0.224-attack-trat.gif",
-   "title": "Tunnel rat",
-   "version": "v0.224",
+   "file": "v0.225-warrior-swing.gif",
+   "title": "Warrior swing",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right."
+   "note": "Same straight-blade fix (it had the same bend)."
   },
   {
-   "file": "v0.224-attack-brat.gif",
-   "title": "Big tunnel rat",
-   "version": "v0.224",
+   "file": "v0.225-paladin-swing.gif",
+   "title": "Paladin pummel",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right. Now stops a little farther out so the hit lands on you."
+   "note": "Mace head keeps its picture."
   },
   {
-   "file": "v0.224-attack-crat.gif",
-   "title": "Crypt rat",
-   "version": "v0.224",
+   "file": "v0.225-shaman-stab.gif",
+   "title": "Shaman spear",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right."
+   "note": "Spearhead keeps its picture."
   },
   {
-   "file": "v0.224-attack-cskel.gif",
-   "title": "Crypt skeleton",
-   "version": "v0.224",
+   "file": "v0.225-bard-slash.gif",
+   "title": "Bard rapier",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right."
+   "note": "Rapier straight at his hip and on the slash."
   },
   {
-   "file": "v0.224-attack-ironshell.gif",
-   "title": "Ironshell",
-   "version": "v0.224",
+   "file": "v0.225-rogue-double-stab.gif",
+   "title": "Rogue double stab",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right. Now stops a little farther out so the hit lands on you."
+   "note": "Every Stab: right dagger, then left dagger."
   },
   {
-   "file": "v0.224-attack-palerat.gif",
-   "title": "The Pale Rat",
-   "version": "v0.224",
+   "file": "v0.225-rogue-double-stab-slow.gif",
+   "title": "Rogue double stab, 4x slower",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right. Now stops a little farther out so the hit lands on you."
+   "note": "Slowed down to see both stabs."
   },
   {
-   "file": "v0.224-attack-bride.gif",
-   "title": "The Weeping Bride",
-   "version": "v0.224",
+   "file": "v0.225-cleric-swat-draft.gif",
+   "title": "Cleric sideways swat (draft)",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right."
+   "note": "Draft only, not in the game: a level sideways mace swing."
   },
   {
-   "file": "v0.224-attack-wolf.gif",
-   "title": "Blight wolf",
-   "version": "v0.224",
+   "file": "v0.225-cleric-swat-draft-slow.gif",
+   "title": "Cleric swat draft, 4x slower",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right. Now stops a little farther out so the hit lands on you."
+   "note": "Slowed down."
   },
   {
-   "file": "v0.224-attack-boar.gif",
-   "title": "Thornback boar",
-   "version": "v0.224",
+   "file": "v0.225-cleric-pummel-today.gif",
+   "title": "Cleric today (pummel)",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right. Now stops a little farther out so the hit lands on you."
+   "note": "What the Cleric does now, to compare."
   },
   {
-   "file": "v0.224-attack-greyfang.gif",
-   "title": "Greyfang",
-   "version": "v0.224",
+   "file": "v0.225-death-gnaw-before.gif",
+   "title": "Gnawbone death, before",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right. Now stops a little farther out so the hit lands on you."
+   "note": "Squashed, flipped belly-up and blinked out."
   },
   {
-   "file": "v0.224-attack-oldscar.gif",
-   "title": "Old Scar",
-   "version": "v0.224",
+   "file": "v0.225-death-gnaw.gif",
+   "title": "Gnawbone death",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right. Now stops a little farther out so the hit lands on you."
+   "note": "Slumps onto his belly, tail unwinds, bone drops and rolls, lies a moment, fades."
   },
   {
-   "file": "v0.224-attack-zealot.gif",
-   "title": "Fen zealot",
-   "version": "v0.224",
+   "file": "v0.225-death-ironshell-before.gif",
+   "title": "Ironshell death, before",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right."
+   "note": "Flipped onto his back."
   },
   {
-   "file": "v0.224-attack-ashcaller.gif",
-   "title": "Fen ashcaller",
-   "version": "v0.224",
+   "file": "v0.225-death-ironshell.gif",
+   "title": "Ironshell death",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right."
+   "note": "Legs splay, shell drops flat, feelers go limp."
   },
   {
-   "file": "v0.224-attack-chanter.gif",
-   "title": "Fen chanter",
-   "version": "v0.224",
+   "file": "v0.225-death-brat.gif",
+   "title": "Big tunnel rat death",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right."
+   "note": "Slumps instead of flipping."
   },
   {
-   "file": "v0.224-attack-wisp.gif",
-   "title": "Ash wisp",
-   "version": "v0.224",
+   "file": "v0.225-death-palerat.gif",
+   "title": "The Pale Rat death",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right."
+   "note": "Slumps, tail sags, one last kick."
   },
   {
-   "file": "v0.224-attack-acolyte.gif",
-   "title": "The Ashen Acolyte",
-   "version": "v0.224",
+   "file": "v0.225-death-boar.gif",
+   "title": "Boar death",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right."
+   "note": "Lies a moment, then fades."
   },
   {
-   "file": "v0.224-attack-mender.gif",
-   "title": "Fen mender",
-   "version": "v0.224",
+   "file": "v0.225-death-wolf.gif",
+   "title": "Wolf death",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right."
+   "note": "Lies a moment, then fades."
   },
   {
-   "file": "v0.224-attack-deacon.gif",
-   "title": "Cult deacon",
-   "version": "v0.224",
+   "file": "v0.225-death-greyfang.gif",
+   "title": "Greyfang death",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right."
+   "note": "Lies a moment, then fades."
   },
   {
-   "file": "v0.224-attack-prior.gif",
-   "title": "The Drowned Prior",
-   "version": "v0.224",
+   "file": "v0.225-death-oldscar.gif",
+   "title": "Old Scar death",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right. Now stops a little farther out so the hit lands on you."
+   "note": "Lies a moment, then fades."
   },
   {
-   "file": "v0.224-attack-bellringer.gif",
-   "title": "The Bellringer",
-   "version": "v0.224",
+   "file": "v0.225-death-corpse.gif",
+   "title": "Shambling corpse death",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right. Now stops a little farther out so the hit lands on you."
+   "note": "Sinks into the ground with dust instead of squashing flat."
   },
   {
-   "file": "v0.224-attack-malrec.gif",
-   "title": "Brother Malrec",
-   "version": "v0.224",
+   "file": "v0.225-death-prior.gif",
+   "title": "Drowned Prior final death",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right. Now stops a little farther out so the hit lands on you. Staff swing redrawn."
+   "note": "Sinks into his water."
   },
   {
-   "file": "v0.224-attack-gwisp.gif",
-   "title": "Great ash wisp",
-   "version": "v0.224",
+   "file": "v0.225-death-bellringer.gif",
+   "title": "Bellringer final death",
+   "version": "v0.225",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Regular attack, left then right."
-  },
-  {
-   "file": "v0.224-attack-summoner.gif",
-   "title": "Cult summoner",
-   "version": "v0.224",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Regular attack, left then right."
-  },
-  {
-   "file": "v0.224-attack-boss1.gif",
-   "title": "The Skeleton King",
-   "version": "v0.224",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Regular attack, left then right. Now stops a little farther out so the hit lands on you."
+   "note": "Melts into the dark."
   }
  ]
 }

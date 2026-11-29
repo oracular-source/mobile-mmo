@@ -446,9 +446,9 @@ function cast(a,quiet){
   // Divine Aura: nothing can hurt you, but you can't attack either (heals and buffs still work).
   if(player.buffs.aura>0&&!/^(heal|hot|buff)$/.test(a.kind)){if(!quiet)log("You can't attack inside Divine Aura.",'#9aa');return false}
   if(a.hpCost&&player.hp<=maxHP(player.lvl)*a.hpCost+1){if(!quiet)log('Not enough health for '+a.name+'.','#ff8a80');return false}
-  if(a.kind==='cleave'&&!mobs.some(m=>!m.dead&&dist(m,player)<=a.radius)){if(!quiet)log('No enemies close enough to '+a.name+'.','#9aa');return false}
+  if(a.kind==='cleave'&&!mobs.some(m=>!m.dead&&dist(m,player)<=a.radius+pad(m))){if(!quiet)log('No enemies close enough to '+a.name+'.','#9aa');return false}
   // Reaping Cleave (Shadow Knight fork) needs two or more mobs next to you; Rending Blow needs your target next to you.
-  if(a.need2&&mobs.filter(m=>!m.dead&&dist(m,player)<=a.radius).length<2){if(!quiet)log(a.fork+' needs two or more enemies next to you.','#9aa');return false}
+  if(a.need2&&mobs.filter(m=>!m.dead&&dist(m,player)<=a.radius+pad(m)).length<2){if(!quiet)log(a.fork+' needs two or more enemies next to you.','#9aa');return false}
   if((a.single||a.needT)&&!(player.target&&!player.target.dead&&dist(player.target,player)<=a.radius)){if(!quiet)log(a.fork+' needs your target next to you.','#9aa');return false}
   if((a.kind==='heal'||a.kind==='hot')&&allyPicked()&&!allyReach(quiet))return false; // healing your partner: in range and in sight
   if(a.tgt){
@@ -460,7 +460,7 @@ function cast(a,quiet){
     // Smart targeting: no target means the nearest enemy, preferring one already in range.
     if(!picked&&(!t||t.dead)){t=nearestMob(a.range)||nearestMob(150);if(t)player.target=t;}
     if(!t){if(!quiet)log('No enemy nearby.','#9aa');return false}
-    if(dist(player,t)>a.range){if(!quiet){log('Out of range. Move closer.','#ff8a80');floatText(player.x,player.y-24,'Out of range','#ff8a80')}rangeShow=0.8;rangeR=a.range;return false}
+    if(dist(player,t)>a.range+(a.melee?pad(t):0)){if(!quiet){log('Out of range. Move closer.','#ff8a80');floatText(player.x,player.y-24,'Out of range','#ff8a80')}rangeShow=0.8;rangeR=a.range;return false}
     if(!sightClear(player,t)){if(!quiet){log("You can't see your target from here.",'#ff8a80');floatText(player.x,player.y-24,'Not in sight','#ff8a80')}return false} // v0.126: no casting through walls
     if(a.kind==='backstab'&&!hidden()&&!behind(t)&&!openTo(t)&&!(player.kidney>0)){if(!quiet){log('Backstab needs you hidden, behind the target, or the target stunned or Evaded.','#ff8a80');floatText(player.x,player.y-24,'Get behind it','#ff8a80')}return false}
     if(a.undeadOnly&&!isUndead(t)){if(!quiet){log(a.name+' only works on the undead.','#ff8a80');floatText(player.x,player.y-24,'Undead only','#ff8a80')}return false}
@@ -506,7 +506,7 @@ function applyAbilityCore(a,t,fromHide){
   if(a.kind==='nuke'||a.kind==='stun'){
     if(a.dash)dashTo(t); // Monk's Flying Kick: leap in first
     // Crane Kick (Monk fork): the landing stuns every mob around you. Tiger Leap: the kick comes back if this mob dies soon.
-    if(a.crane)mobs.filter(m=>!m.dead&&dist(m,player)<=a.craneR).forEach(m=>{m.stun=Math.max(m.stun||0,a.crane*(m.def.boss?0.5:1)*durMult(m));m.mez=0;floatText(m.x,m.y-26,'STUN','#9fb8e0')});
+    if(a.crane)mobs.filter(m=>!m.dead&&dist(m,player)<=a.craneR+pad(m)).forEach(m=>{m.stun=Math.max(m.stun||0,a.crane*(m.def.boss?0.5:1)*durMult(m));m.mez=0;floatText(m.x,m.y-26,'STUN','#9fb8e0')});
     if(a.tiger)t.tiger=a.tiger;
     // Owner (Nov 28): a Ranger with no bow throws a rock for Shoot (looks only, same hit); bare-handed hits show no sparkles.
     const rock=a.shot&&!hasBow(),bare=rock||a.melee||a.shot; // owner (Nov 28): no generic hit sparkles on any weapon hit (punch, sword, rapier, arrow, rock); each attack gets its own impact look later
@@ -538,7 +538,7 @@ function applyAbilityCore(a,t,fromHide){
     else if(a.kind==='stun'&&!t.dead){t.stun=(a.blind?at(BASE_AB[a.id].dur,a):at(a.dur,a))*durMult(t);log(cap(t.def.name)+' is stunned ('+t.stun.toFixed(1)+'s).','#9fb8e0')}
     if(a.kidney){player.kidney=a.kidney;player.kidneyT=15} // Kidney Shot: the next 2 Backstabs work from any side
     // Shield Sweep (Warrior fork): every other mob in front of you takes the hit and a shorter stun.
-    if(a.sweep){mobs.filter(m=>m!==t&&!m.dead&&dist(m,player)<=a.sweep&&(m.x-player.x)*player.dir>=-4).forEach(m=>{hitMob(m,at(a.dmg)*rr(0.85,1.15)*(1-m.def.armor)*mult,'direct',a.name);if(!m.dead){m.stun=at(a.dur,a)*a.sweepX*durMult(m);m.mez=0}})}
+    if(a.sweep){mobs.filter(m=>m!==t&&!m.dead&&dist(m,player)<=a.sweep+pad(m)&&(m.x-player.x)*player.dir>=-4).forEach(m=>{hitMob(m,at(a.dmg)*rr(0.85,1.15)*(1-m.def.armor)*mult,'direct',a.name);if(!m.dead){m.stun=at(a.dur,a)*a.sweepX*durMult(m);m.mez=0}})}
     // Shatter Burst (Wizard fork): splashes onto every mob near the target and chills them.
     if(a.burstR){mobs.filter(m=>m!==t&&!m.dead&&dist(m,t)<=a.burstR).forEach(m=>{hitMob(m,at(a.dmg)*a.burstX*rr(0.85,1.15)*(1-m.def.armor)*mult,'direct',a.name);if(!m.dead){m.chill=Math.min(4,(m.chill||0)+1);m.chillT=8}})}
   }else if(a.kind==='heal'){const hc=!a.full&&rng()<critChance(); // heals can crit too (owner, Nov 28)
@@ -653,7 +653,7 @@ function applyAbilityCore(a,t,fromHide){
     log(keep?'You drop to the ground. Everything but '+keep.def.name+' loses interest and walks home.':'You fall to the ground, feigning death.'+(n?' Your foes lose interest in you.':''),'#bdbdbd');}
   // Area: hits every mob around you. Depending on the ability it also stuns (Color Flash), freezes (Frost Nova),
   // hits undead harder (Divine Strike) or heals you per mob hit (Dark Cleave).
-  else if(a.kind==='cleave'){const hits=a.single?[player.target]:mobs.filter(m=>!m.dead&&dist(m,player)<=a.radius); /* Rending Blow: target only */burst(player.x,player.y-6,a.col,14);let healed=0,dealt=0;
+  else if(a.kind==='cleave'){const hits=a.single?[player.target]:mobs.filter(m=>!m.dead&&dist(m,player)<=a.radius+pad(m)); /* Rending Blow: target only */burst(player.x,player.y-6,a.col,14);let healed=0,dealt=0;
     hits.forEach(m=>{if(rng()<resistChance(m)){floatText(m.x,m.y-18,a.melee?'MISS':'RESIST','#cfd6e0');engage(m);return}
       // Sunder (Warrior fork): heavy on your target, light on the rest.
       const sx=a.mainX?(m===player.target?a.mainX:a.sideX):1;
@@ -736,7 +736,7 @@ function songPulse(a,power,finale){
       if(m.dead&&a.requiem){const h=Math.round(maxHP(L)*a.requiem);player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#7dffa6');log('Requiem: '+m.def.name+"'s end heals you.",'#7dffa6','fight')}})}
   else if(a.song==='discord'){mobs.filter(m=>!m.dead&&dist(m,player)<=r).forEach(m=>{m.discord=3.5;if(finale&&!m.def.boss){m.stun=2*durMult(m);m.mez=0}})}
   else if(a.song==='speed'&&finale){player.buffs.sprint=6}
-  else if(a.song==='haste'&&finale){const t=player.target;if(t&&!t.dead&&dist(t,player)<=20)hitMob(t,at(ABI[loadout[0]].dmg||[6,2.4])*meleeMult()*3*(1-t.def.armor),'direct',a.name)}
+  else if(a.song==='haste'&&finale){const t=player.target;if(t&&!t.dead&&dist(t,player)<=20+pad(t))hitMob(t,at(ABI[loadout[0]].dmg||[6,2.4])*meleeMult()*3*(1-t.def.armor),'direct',a.name)}
   if(power>1||a.song==='dmg'||a.song==='heal')burst(player.x,player.y-6,a.col,power>1?14:5,true);
 }
 // Monk's Flying Kick: leap toward the target, stopping next to it (or at a wall).

@@ -13,7 +13,7 @@ function fxBits(x,y,cols,n,sp,up,life){for(let i=0;i<n;i++)parts.push({x:x+fr(-2
 // A mob swings: a quick lunge toward whoever it hits, and a slash that sweeps across them. Each mob lunges on its own
 // swing, so a stack of three ripples instead of blurring into one shape.
 function animSwing(m,v){if(logMute)return;
-  const dx=v.x-m.x,dy=v.y-m.y,d=Math.hypot(dx,dy)||1,P=MOB_POSES[m.def.img];m.swx=dx/d;m.swy=dy/d;
+  const dx=v.x-m.x,dy=v.y-m.y,d=Math.hypot(dx,dy)||1,P=MOB_POSES[m.def.img];m.swx=dx/d;m.swy=dy/d;m.swTop=1; // drawn over whoever it hits while it swings (render.js sortY)
   // Physical attacks (owner, Nov 27): a mob with drawn attack frames shows the swing or the bite with its own body,
   // no slash or floating fangs over you. The frames carry the lunge.
   if(P){m.swDur=P.t[1]+P.t[2]+P.t[3];m.swT=m.swDur;
@@ -28,20 +28,27 @@ function petLunge(e,t){if(logMute||!e||!t)return;const dx=t.x-e.x,dy=t.y-e.y,d=M
 function petOff(e){if(!(e.swT>0))return{dx:0,dy:0};const p=1-e.swT/(e.swDur||SWING),o=p<0.25?p/0.25:1-(p-0.25)/0.75,L=4;return{dx:Math.round(e.swx*L*o),dy:Math.round(e.swy*L*o*0.7)}}
 // A mob dies. Its family's death if it has one (def.death in js/data/mobs.js), otherwise it sinks into the ground and
 // fades while dust puffs out at its feet. (No white flash: owner, Nov 27, it looked like a hit.)
+// Deaths pass (Nov 28): the body keeps its shadow while it lies there, lies still a moment (D.hold) and then fades
+// (D.fade), and facing left it lines up with the standing picture (iw) instead of jumping a pixel.
+function deathLife(D){return D.t.reduce((a,b)=>a+b,0)+(D.hold||0)+(D.fade||0)}
 function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
   if(m.def.death==='bones'){boneCollapse(m,img);return}
+  const sr=m.def.float?3:Math.max(4,Math.round(img.w/2.4)); // the same shadow it had standing
   if(m.def.death==='flip'&&MOB_DEATH_IMG[m.def.img]){const k=m.def.img,vs=[k,k+'_2',k+'_3'].filter(v=>MOB_DEATH_IMG[v]),D=MOB_DEATH_IMG[vs[Math.floor(Math.random()*vs.length)]]; // cultists have 2 more deaths, picked at random (looks only, so Math.random, not the game's dice)
     if(m.def.end)fxo.push({k:'dim',x:m.x,y:m.y,t:0,life:2.6}); // Malrec: the room dims as he falls (owner, Nov 28)
-    fxo.push({k:'flip',D:D,x:m.x,y:m.y+1-(m.def.float?6:0),dir:m.dir,t:0,life:D.t.reduce((a,b)=>a+b,0)});return} // a family death drawn as frames (rats, beetles, boar, wisp, cultists); a floating wisp dies where it hovers
+    fxo.push({k:'flip',D:D,x:m.x,y:m.y+1-(m.def.float?6:0),dir:m.dir,iw:img.w,sr:sr,sy:m.y,fl:!!m.def.float,t:0,life:deathLife(D)});return} // a family death drawn as frames (rats, beetles, boar, wisp, cultists); a floating wisp dies where it hovers
+  // The Prior and the Bellringer, killed for good in the finale: they leave the way they left at half health (sinking
+  // into his water, melting into the dark) rather than the plain sink.
+  const V=MOB_DEATH_IMG[m.def.img+'_vanish'];if(V){fxo.push({k:'flip',D:V,x:m.x,y:m.y+1,dir:m.dir||1,iw:img.w,sr:sr,sy:m.y,fl:true,t:0,life:deathLife(V)});return}
   if(m.def.float)return;
-  fxo.push({k:'fall',img:img,x:m.x,y:m.y+1,dir:m.dir,t:0,life:0.55});fxBits(m.x,m.y-1,['#6e6458','#8a7f70','#5a5248'],8,16,4,0.9)}
+  fxo.push({k:'fall',img:img,x:m.x,y:m.y+1,dir:m.dir,sr:sr,t:0,life:0.9});fxBits(m.x,m.y-1,['#6e6458','#8a7f70','#5a5248'],8,16,4,0.9)}
 
 // ---------- Dungeon 1 boss moves (v0.194, owner OK'd draft 1) ----------
 // The Prior wailing and sinking into his water, the Bellringer's last toll and melt into the dark, and both coming back in
 // Malrec's finale: frame animations (BOSS_FX in sprites.js) played where the boss stands. Returns how long a coming-back
 // takes until the boss is solid (the rule keeps him still and hidden that long, in the sim too).
 function animBoss(m,key){const D=MOB_DEATH_IMG[key];if(!D)return 0;const life=D.t.reduce((a,b)=>a+b,0);
-  if(!logMute)fxo.push({k:'flip',D:D,x:m.x,y:m.y+1,dir:m.dir||1,t:0,life:life});
+  if(!logMute)fxo.push({k:'flip',D:D,x:m.x,y:m.y+1,dir:m.dir||1,iw:(IMG[m.def.img]||{}).w,t:0,life:life});
   return key.indexOf('return')>0?life-D.t[D.t.length-1]:life}
 // Candle Wake: gold motes cross from Malrec's caged flame to the candle, then its flame stretches up and flares white-gold
 // (the wisp tears free of it at the end, world.js candleWake). Drawn over the lighting, like a spell.
@@ -75,7 +82,7 @@ function bonesTick(f,dt){const g=320;
   if(!f.puffed&&f.t>0.2){f.puffed=1;fxBits(f.x,f.gy-1,['#6e6458','#8a7f70','#5a5248'],8,18,4,0.9)}
   const s=f.sk;if(f.t<0.24){s.y+=Math.sin(f.t*40)*0.08;return} // the skull hangs a beat while the body caves in under it
   if(s.landed)return;s.vy+=g*dt;s.y+=s.vy*dt;s.x+=s.vx*dt;s.ang+=s.vx*dt*0.15;
-  if(s.y>=s.rest){s.y=s.rest;if(!s.bounced){s.bounced=1;s.vy*=-0.32;s.vx*=0.5;fxBits(s.x,s.rest+2,['#8a7f70','#cfc6ae'],4,10,3,0.6)}else{s.landed=1;s.vy=0}}}
+  if(s.y>=s.rest){s.y=s.rest;if(!s.bounced){s.bounced=1;s.vy*=-0.32;s.vx*=0.5;fxBits(s.x,s.rest+2,['#8a7f70','#cfc6ae'],4,10,3,0.6)}else{s.landed=1;s.vy=0;s.ang=0}}} // settles upright: a skull left at an odd angle smears its pixels (deaths pass, Nov 28)
 function bonesDraw(f){const im=f.img,dirIm=f.dir<0?im.f:im.c,H=f.H,sc=f.sc,fade=f.t>f.life-0.5?(f.life-f.t)/0.5:1;
   // The body below the skull caving in.
   if(f.t<0.14){const p=f.t/0.14,top=Math.round((H[1]+H[3])*sc),bh=im.h-top,h=Math.max(1,Math.round(bh*(1-p*0.8)));
@@ -101,14 +108,18 @@ function castFrame(m){const C=MOB_CAST_IMG[m.def.img];if(!C)return null;
     return A.h[Math.min(A.h.length-1,Math.floor(m.casting.t/m.casting.dur*A.h.length))]}
   if(m.cpK){const A=C[m.cpK];let e=time-m.cpAt;for(let i=0;i<A.r.length;i++){if(e<A.rt[i])return A.r[i];e-=A.rt[i]}m.cpK=null}
   return null}
-function poseFrame(m){const cf=castFrame(m);if(cf)return cf;const P=MOB_POSE_IMG[m.def.img];if(!P||m.casting)return null;const t=P.t;
-  if(m.swT>0&&m.rendAt!=null){const R=MOB_REND_IMG[m.def.img];let e=time-m.rendAt;for(let i=0;i<R.f.length;i++){if(e<R.t[i])return R.f[i];e-=R.t[i]}return R.f[R.f.length-1]}
-  if(m.swT>0){const e=(m.swDur||0)-m.swT;return e<t[1]?P.smear:e<t[1]+t[2]?P.hit:P.rec}
+function poseFrame(m){m.pfL=0;const cf=castFrame(m);if(cf)return cf;const P=MOB_POSE_IMG[m.def.img];if(!P||m.casting)return null;const t=P.t;
+  if(m.swT>0&&m.rendAt!=null){m.pfL=1;const R=MOB_REND_IMG[m.def.img];let e=time-m.rendAt;for(let i=0;i<R.f.length;i++){if(e<R.t[i])return R.f[i];e-=R.t[i]}return R.f[R.f.length-1]}
+  if(m.swT>0){const e=(m.swDur||0)-m.swT;if(e<t[1]){m.pfL=0.5;return P.smear}if(e<t[1]+t[2]){m.pfL=1;return P.hit}m.pfL=0.35;return P.rec}
   if(m.def.charge&&m.wind>0)return P.wind; // the boar lowering its head before a charge shows its head-down frame
   if(m.near>0&&m.atk>0&&m.atk<t[0]&&m.aimX!==undefined)return P.wind; // no gleam on physical attacks (owner, Nov 28): glow is for casters
   return null}
+// The lunge (Art, v0.225): enemies stand a few pixels off you (def.reach), so their attack frames slide forward def.lunge
+// pixels toward you, the hit frame landing on your body: half way on the smear, all the way on the hit, a little on the
+// way back. Call right after poseFrame (it sets m.pfL). Looks only, from tools/mob_reach.py.
+function poseLunge(m){const L=(m.def.lunge||0)*(m.pfL||0);return{dx:Math.round((m.swx||0)*L),dy:Math.round((m.swy||0)*L*0.7)}}
 function mobAnim(m){let dx=0,dy=0;if(MOB_POSES[m.def.img])return{dx:0,dy:0}; // drawn frames move the body themselves
-  const img=IMG[m.def.img],L=Math.min(6,Math.max(3,Math.round(((img&&img.w)||14)*0.18)));
+  const img=IMG[m.def.img],L=m.def.lunge||Math.min(6,Math.max(3,Math.round(((img&&img.w)||14)*0.18)));
   if(m.near>0&&m.atk>0&&m.atk<0.3&&m.aimX!==undefined){const k=(0.3-m.atk)/0.3,ax=m.aimX-m.x,ay=m.aimY-m.y,d=Math.hypot(ax,ay)||1;dx-=ax/d*k;dy-=ay/d*k} // the wind-up: leans back a pixel
   if(m.swT>0){const p=1-m.swT/(m.swDur||SWING),o=p<0.25?p/0.25:1-(p-0.25)/0.75;dx+=m.swx*L*o;dy+=m.swy*L*o*0.7}
   return{dx:Math.round(dx),dy:Math.round(dy)}}
@@ -202,12 +213,15 @@ function fxDraw(){
       f.seg.forEach(([cx,cy,len])=>{const n=Math.round(len*Math.min(1,p*4));for(let j=2;j<n;j++)lx.fillRect(Math.round(f.x+cx*j),Math.round(f.y+cy*j),1,1)});lx.globalAlpha=1}
     else if(f.k==='slash'){const p=f.t/f.life,base=Math.atan2(f.ay,f.ax);lx.fillStyle=f.col;
       for(let j=0;j<6;j++){const q=j/5;if(q>p*1.6)break;const an=base-1+q*2;lx.globalAlpha=Math.max(0,1-p)*(0.5+0.5*q);lx.fillRect(Math.round(f.x+Math.cos(an)*5),Math.round(f.y+Math.sin(an)*5),1,1)}lx.globalAlpha=1}
-    else if(f.k==='fall'){const p=f.t/f.life,im=f.img,h=Math.max(1,Math.round(im.h*(1-p*0.75))),w=im.w,dx=Math.round(f.x)-(w>>1),dy=Math.round(f.y)-h;
-      lx.globalAlpha=1-p*p;lx.drawImage(f.dir<0?im.f:im.c,0,0,w,im.h,dx,dy,w,h);lx.globalAlpha=1}
+    else if(f.k==='fall'){const p=f.t/f.life,im=f.img,sink=Math.round(im.h*0.7*Math.min(1,p/0.8)),h=im.h-sink,dx=Math.round(f.x)-(im.w>>1),dy=Math.round(f.y)-h; // sinks into the ground: cut at the feet, never squashed (owner, Nov 27: squashed looks scuffed)
+      lx.globalAlpha=p>0.6?Math.max(0,1-(p-0.6)/0.4):1;shadow(f.x,f.y-1,f.sr);if(h>0)lx.drawImage(f.dir<0?im.f:im.c,0,0,im.w,h,dx,dy,im.w,h);lx.globalAlpha=1}
     else if(f.k==='dim'){const p=f.t/f.life;lx.globalAlpha=0.4*(p<0.25?p/0.25:p>0.75?(1-p)/0.25:1);lx.fillStyle='#000';lx.fillRect(Math.round(f.x)-400,Math.round(f.y)-300,800,600);lx.globalAlpha=1}
     else if(f.k==='bones')bonesDraw(f)
-    else if(f.k==='flip'){let acc=0,i=0;const T=f.D.t;for(;i<T.length-1;i++){acc+=T[i];if(f.t<acc)break} // the frame for this moment; the last one fades out at once
-      const last=i===T.length-1;if(last)lx.globalAlpha=Math.max(0,1-(f.t-acc)/T[i]);drawPose(f.D.f[i],f.x,f.y,f.dir);lx.globalAlpha=1}
+    else if(f.k==='flip'){let acc=0,i=0;const D=f.D,T=D.t;for(;i<T.length-1;i++){acc+=T[i];if(f.t<acc)break} // the frame for this moment
+      const last=i===T.length-1,e=f.t-acc; // on the last frame: lies there (its time + hold), then fades; old deaths without fade fade over the last frame
+      const a=!last?1:D.fade?Math.max(0,Math.min(1,1-(e-T[i]-(D.hold||0))/D.fade)):Math.max(0,1-e/T[i]);
+      if(f.sr){lx.globalAlpha=f.fl?a*Math.max(0,1-f.t/f.life):a;shadow(f.x,f.sy,f.sr)} // its shadow stays under it (a wisp's goes as it does)
+      lx.globalAlpha=a;drawPose(D.f[i],f.x,f.y,f.dir,f.iw);lx.globalAlpha=1}
     else if(f.k==='parc'||f.k==='pthrust')playerFxDraw(f)
 })}
 // Every frame, after the lighting (so the dark doesn't swallow it): the bone in the King's hand, in the air and in pieces.
@@ -245,13 +259,15 @@ function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.pos
   let k=null;
   if(phys)k=!main&&P.skill?'skill':P.main?'main':null;
   else if(P.cast)k='cast';
+  if(phys&&a.id==='stab'&&P.dbl)k='dbl'; // the Rogue's Stab: right dagger, then left dagger (owner, Nov 28, plan 2)
+  if(k==='main'&&SWAT_DRAFT&&P.swat)k='swat'; // the Cleric's sideways swat, draft only (?swat)
   if(!k)return;
   if(phys)player.fightT=time; // the Bard slings his lute on his back while he fights (render.js offKey)
-  player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:null};
+  player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:poseT(CLS,k)};
   // Weapon aura in the class colour on every weapon hit, never bare-handed (owner, Nov 28); no aura on the Bard's rapier
   // draw (at his hip it read as a red orb). How big it gleams is set a moment later by the hit itself (swingHit).
   if(WEAPON_GLOW&&phys&&!(a.beam&&!a.shot)&&weaponShown()&&CLS!=='bard'){const T=player.pose.T||PPOSE[k];player.aura={t0:time,tier:0,w:T[0]}} // w: the wind-up; the glow only shows from the strike on (owner, v0.210)
-  if(phys){const T=player.pose.T||PPOSE[k];player.swing={t0:time,wk:swingKind(a),del:T[0]+(a.shot&&hasBow()?ARROW_T:0),hits:[]}}
+  if(phys){const T=player.pose.T||PPOSE[k],at=poseHits(CLS,k,T);player.swing={t0:time,wk:swingKind(a),del:at[0]+(a.shot&&hasBow()?ARROW_T:0),at:at,hits:[]}}
   if(k==='cast'&&!(a.cast>0)&&!a.melee)player.flash={a:a,t0:time}; // instant spell: a short glow at the staff tip, sized by its mana
   if(main||!a.melee||bareHanded())return; // plain main attack; spells keep their own looks; bare-handed punches stay plain (owner, Nov 28)
   // Ability flair, small for now.
@@ -262,9 +278,18 @@ function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.pos
 // cast pose for the whole cast.
 function playerPose(img){const P=img&&img.poses;if(!P)return null;
   if(player.cast&&P.cast)return P.cast[1];
-  const p=player.pose;if(!p||!P[p.k])return null;const e=time-p.t0,T=p.T||PPOSE[p.k];
-  if(e<0||e>=T[0]+T[1]){player.pose=null;return null}
-  return P[p.k][e<T[0]?0:1]}
+  const p=player.pose;if(!p||!P[p.k])return null;const T=p.T||PPOSE[p.k];let e=time-p.t0,i=0;
+  if(e<0){player.pose=null;return null}
+  while(i<T.length&&e>=T[i]){e-=T[i];i++} // most poses are two frames (wind-up, strike); the double stab and the swat have more
+  if(i>=T.length||!P[p.k][i]){player.pose=null;return null}
+  return P[p.k][i]}
+// Pose timing: two-frame poses use PPOSE; poses with more frames carry their own seconds per frame and which frames land
+// a hit (PLAYER15[cls].t / .hit, written by tools/player_frames.py). poseHits gives the seconds from the press to each
+// landing: the Rogue's double stab lands at [0.04, 0.16], so Build's "Stab hits twice" puts its second hit 0.12 s after the first.
+function poseT(cls,k){const d=PLAYER15[cls];return d&&d.t&&d.t[k]||null}
+function poseHits(cls,k,T){const d=PLAYER15[cls],h=d&&d.hit&&d.hit[k];if(!h)return[T[0]];return h.map(i=>T.slice(0,i).reduce((a,b)=>a+b,0))}
+// Cleric's sideways swat (draft, owner judges the clip first): off in the game; open the game with ?swat to see it.
+const SWAT_DRAFT=typeof location!=='undefined'&&/[?&]swat(&|=1|$)/.test(location.search);
 // Channel glow (character lane, owner Nov 27): while a spell with a cast time charges, light gathers at the staff tip in the
 // spell's colour and grows as the bar fills (a soft glow and a bright core that becomes a small cross past half), and render.js grows a light pool around it. Instant spells keep the quick lift. Small to start; can grow later.
 const CGLOW={};
@@ -316,14 +341,17 @@ function swingKind(a){if(a.shot)return hasBow()?'bow':null; // no bow: the throw
 function normHit(m){const a0=ABI[loadout[0]];if(!a0||!a0.dmg)return 0;return at(a0.dmg)*(a0.melee||a0.bow?meleeMult():spellMult())*(1-m.def.armor)}
 function hitTier(m,dmg){const n=normHit(m),r=n>0?dmg/n:1;return r>=2.4?2:r>=1.45?1:0}
 // Called by hitMob for each of your direct hits. Only weapon swings that just started (this same moment) count.
-function swingHit(m,dmg,crit){const s=player.swing;if(!s||s.t0!==time||!s.wk||logMute)return;
+function swingHit(m,dmg,crit){const s=player.swing;if(!s||!s.wk||logMute)return;
+  // A hit that comes a moment later still belongs to a pose with more landings (the double stab's second dagger), if the
+  // pose has a landing left for it; everything else must land the same moment the move went off.
+  const late=time-s.t0;if(late&&!(s.at&&s.hits.length<s.at.length&&late<=s.at[s.at.length-1]+0.05))return;
   let tier=hitTier(m,dmg);if(impForce){tier=impForce.tier;crit=!!impForce.crit}
   if(crit)tier=Math.min(2,tier+1); // a crit is simply a bigger hit, one size up (owner, v0.210: no separate crit glint)
   const au=player.aura;if(au&&au.t0===time)au.tier=Math.max(au.tier,tier);
   const n=s.hits.filter(x=>x===m).length;s.hits.push(m); // Flurry and the like: the second punch lands a beat later
   const dx=m.x-player.x,dy=m.y-player.y,d=Math.hypot(dx,dy)||1,img=IMG[m.def.img],h=Math.min(22,(img&&img.h)||14);
   const w=Math.min(10,((img&&img.w)||12)>>1),near={fist:1,mace:1,rapier:1,dagger:0.5}[s.wk]||0; // fists, mace heads and the rapier's tip land on the near side; cuts and stabs mid-body
-  fxo.push({k:'imp',wk:s.wk,m:m,ox:-dx/d*Math.max(0,w-3)*near,oy:-Math.round(h*0.5),ux:dx/d,uy:dy/d,dir:dx<0?-1:1,tier:tier,t:-(s.del+n*0.07),life:IMP_LIFE[s.wk][tier],sd:Math.random()*6})}
+  fxo.push({k:'imp',wk:s.wk,m:m,ox:-dx/d*Math.max(0,w-3)*near,oy:-Math.round(h*0.5),ux:dx/d,uy:dy/d,dir:dx<0?-1:1,tier:tier,t:-Math.max(0,(n&&s.at&&s.at[n]!=null?s.at[n]:s.del+n*0.07)-late),life:IMP_LIFE[s.wk][tier],sd:Math.random()*6})}
 // The spear's puncture rims: a plus (reads as a dot), a 5x5 circle, a 7x7 circle.
 const SPEAR_RING=[[[0,-1],[1,0],[0,1],[-1,0]],[[-1,-2],[0,-2],[1,-2],[2,-1],[2,0],[2,1],[1,2],[0,2],[-1,2],[-2,1],[-2,0],[-2,-1]],
   [[-1,-3],[0,-3],[1,-3],[2,-2],[3,-1],[3,0],[3,1],[2,2],[1,3],[0,3],[-1,3],[-2,2],[-3,1],[-3,0],[-3,-1],[-2,-2]]];

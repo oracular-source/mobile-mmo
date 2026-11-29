@@ -47,7 +47,7 @@ const B={
   dot:(m,id)=>m.dots.some(d=>d.id===id),
   stop:()=>{player.tx=null},
   // Walk toward a mob until within r. Returns true once in range.
-  near:(m,r)=>{if(dist(player,m)>r){player.sit=false;player.tx=m.x;player.ty=m.y;return false}player.tx=null;return true},
+  near:(m,r)=>{if(r<=20)r+=pad(m); /* melee: stand where its size lets you reach (fx.js pad) */if(dist(player,m)>r){player.sit=false;player.tx=m.x;player.ty=m.y;return false}player.tx=null;return true},
   // Kite: back away from the mob, curving around the room so you don't get stuck in a corner.
   kite:m=>{
     player.sit=false;
@@ -62,7 +62,8 @@ const B={
   },
   // Boss telegraph (any class, checked before the playbook): when a boss starts its big cast, a player taps a stun or fear
   // that reaches; failing that, steps out of range if there's time to make it. Returns true if it acted this tick.
-  counter:()=>{
+  // How far a stun reaches this mob: melee and point-blank ones reach a big monster's edge (fx.js pad), spells go by range.
+  counter:()=>{const stunR=(a,m)=>(a.radius||a.range||18)+(a.melee||a.radius||!a.range?pad(m):0);
     // Telegraphed ground (v0.76): a player steps out of rings marked under them (Ember Brand, a great wisp's Fire Ring, the
     // Prior's ripples) and back out of the Bellringer's Toll, unless a stun that reaches stops the caster first.
     const inEll=(cx,cy,r)=>Math.hypot((player.x-cx)/r,(player.y-cy)/(r*0.6))<=1;
@@ -70,15 +71,15 @@ const B={
     // v0.79: the Toll only stuns close in (step back to mid range, slowed but free), and Grasp has three spots: get off the one you're on.
     const gs=x=>x.casting.spots.find(s=>inEll(s.x,s.y,GRASP.r+3));
     const tg=B.live().find(x=>x.casting&&((x.casting.toll&&dist(x,player)<TOLL.stunR+4)||(x.casting.grasp&&gs(x))));
-    if(tg){const st=C.abilities.find(a=>(a.kind==='stun'||(a.kind==='fear'&&(!a.undeadOnly||isUndead(tg)))||(a.kind==='cleave'&&a.stun))&&B.can(a.id)&&dist(player,tg)<=(a.radius||a.range||18));
+    if(tg){const st=C.abilities.find(a=>(a.kind==='stun'||(a.kind==='fear'&&(!a.undeadOnly||isUndead(tg)))||(a.kind==='cleave'&&a.stun))&&B.can(a.id)&&dist(player,tg)<=stunR(a,tg));
       if(st&&B.use(st.id,tg))return true;
       if(tg.casting.toll)B.stepOut(tg.x,tg.y,TOLL.stunR+8);else{const g=gs(tg);B.stepOut(g.x,g.y,GRASP.r+8,tg)}return true}
     // A heal cast (Mend, Malrec's Rite) is worth a stun but never worth running from.
     const hc=B.live().find(x=>x.casting&&x.casting.heal);
-    if(hc){const st=C.abilities.find(a=>(a.kind==='stun'||(a.kind==='cleave'&&a.stun))&&B.can(a.id)&&dist(player,hc)<=(a.radius||a.range||18));if(st&&B.use(st.id,hc))return true}
+    if(hc){const st=C.abilities.find(a=>(a.kind==='stun'||(a.kind==='cleave'&&a.stun))&&B.can(a.id)&&dist(player,hc)<=stunR(a,hc));if(st&&B.use(st.id,hc))return true}
     const m=B.live().find(x=>x.casting&&!x.casting.heal&&victim(x)===player&&!x.casting.toll&&!x.casting.grasp);if(!m)return false;
     const left=m.casting.dur-m.casting.t,d=dist(player,m);
-    const a=C.abilities.find(a=>(a.kind==='stun'||(a.kind==='fear'&&(!a.undeadOnly||isUndead(m)))||(a.kind==='cleave'&&a.stun))&&B.can(a.id)&&d<=(a.radius||a.range||18));
+    const a=C.abilities.find(a=>(a.kind==='stun'||(a.kind==='fear'&&(!a.undeadOnly||isUndead(m)))||(a.kind==='cleave'&&a.stun))&&B.can(a.id)&&d<=stunR(a,m));
     if(a&&B.use(a.id,m))return true;
     const need=BOLT.range+4-d;
     if(m.casting.fled&&need<=0){B.stop();return true} // made it out: wait there until the bolt falls short
@@ -127,7 +128,7 @@ const BOTS={
       // Movement: kite whatever is close and free; otherwise get in range of the target.
       // Low on health: keep backing off until there's room to Mend (Nov 28: it kited only inside 30 and Mend needs 45, so a
       // snared Malrec trailing at ~30 never left room and the Druid died to his Ash Bolts with mana to spare).
-      if(th&&d<(low&&on.length<2?48:30))B.kite(th);else if(dist(player,t)>75)B.near(t,75);else B.stop();
+      if(th&&d<(low&&on.length<2?48:30)+pad(th))B.kite(th);else if(dist(player,t)>75)B.near(t,75);else B.stop();
       // 1. Low health: heal once there's room.
       if(low){if((d>45||on.length>=2)&&B.can('mend')){B.stop();B.use('mend')}return}
       // Barkskin wore off mid-fight (long boss fights): put it back up; it's instant.
@@ -151,16 +152,16 @@ const BOTS={
       const t=B.target();if(!t)return;
       // Pull: Throw Stone, then wait for it to come.
       if(!B.fighting().length){if(B.near(t,75)&&B.can('throw'))B.use('throw',t);return}
-      if(t.state==='chase'&&dist(player,t)>16&&!(t.stun>0))B.stop();else B.near(t,14);
-      const hitting=B.onMe().filter(m=>dist(m,player)<16&&!(m.stun>0));
+      if(t.state==='chase'&&dist(player,t)>16+pad(t)&&!(t.stun>0))B.stop();else B.near(t,14);
+      const hitting=B.onMe().filter(m=>dist(m,player)<16+pad(m)&&!(m.stun>0));
       // Last Stand window: get a Bandage off while nothing can kill you.
       if(player.buffs.laststand>0&&B.can('bandage')){B.stop();B.use('bandage');return}
       if(B.hp()<0.35&&B.can('stance')){B.use('stance');return}
       if(B.hp()<0.35&&!hitting.length&&B.can('bandage')){B.stop();B.use('bandage');return}
-      if(dist(player,t)>18)return;
+      if(dist(player,t)>18+pad(t))return;
       if(t.hp/t.maxhp<0.3&&!(t.snare>0)&&B.can('ham')){B.use('ham',t);return}
       if(B.can('bash')){B.use('bash',t);return}
-      if(B.live().filter(m=>dist(m,player)<=24).length>=2&&B.can('cleave')){B.use('cleave');return}
+      if(B.live().filter(m=>dist(m,player)<=24+pad(m)).length>=2&&B.can('cleave')){B.use('cleave');return}
       if(B.can('strike'))B.use('strike',t);
     }
   },
@@ -183,7 +184,7 @@ const BOTS={
           if(B.can('tap')&&B.near(tt,75))B.use('tap',tt);return}
         if(th&&B.can('dread')){B.use('dread',th);return}
         if((!th||dist(th,player)>50)&&B.can('raise')){B.stop();B.use('raise');return}
-        if(th&&dist(th,player)<30)B.kite(th);
+        if(th&&dist(th,player)<30+pad(th))B.kite(th);
         if(th&&B.can('tap')&&dist(th,player)<=80)B.use('tap',th);return}
       // 2. Two mobs: Dread the one with the most health, fight the weaker one; re-Dread when it comes back.
       if(fight.length>=2){const big=fight.slice().sort((a,b)=>b.hp-a.hp)[0];
@@ -220,11 +221,11 @@ const BOTS={
       // 1. Evade as damage (owner's call): Evade, then Backstab right away. Version B (escape) is kept for comparison runs.
       if(st.mode!=='B'&&on.length&&B.can('evade')){B.use('evade');return}
       if(st.mode==='B'&&B.hp()<0.35&&on.length&&B.can('evade')){B.use('evade');st.escape=true;return}
-      if(dist(player,t)>18)return;
+      if(dist(player,t)>18+pad(t))return;
       // 2. Stunned or Evaded: Backstab from any side.
       if((t.stun>0||t.lost>0)&&B.can('backstab')){B.use('backstab',t);return}
       // 2b. Blind fork (v0.163): with a second mob on you, Blind the extra and fight the target alone.
-      if(ABI.gouge&&ABI.gouge.blind&&B.can('gouge')){const ex=on.find(m=>m!==t&&!m.def.boss&&dist(player,m)<=18);if(ex){B.use('gouge',ex);player.target=t;return}}
+      if(ABI.gouge&&ABI.gouge.blind&&B.can('gouge')){const ex=on.find(m=>m!==t&&!m.def.boss&&dist(player,m)<=18+pad(m));if(ex){B.use('gouge',ex);player.target=t;return}}
       // 3. Gouge, then Backstab. Against a boss, save Gouge to break its bolt (the counter rule uses it when the cast starts).
       if(!t.def.boss&&B.can('gouge')){B.use('gouge',t);return}
       // 4. Rend.
@@ -242,7 +243,7 @@ const BOTS={
       const fight=B.fighting(),on=B.onMe();
       // Pull: Holy Light (level 3), then let it come. Before that, walk in and Smite.
       if(!fight.length){if(player.lvl>=3&&ABI.hlight.tgt){if(B.near(t,75)&&B.can('hlight'))B.use('hlight',t)}else if(B.near(t,14)&&B.can('smite'))B.use('smite',t);return}
-      if(t.state==='chase'&&dist(player,t)>16&&!(t.stun>0)&&!(t.fear>0))B.stop();else B.near(t,14);
+      if(t.state==='chase'&&dist(player,t)>16+pad(t)&&!(t.stun>0)&&!(t.fear>0))B.stop();else B.near(t,14);
       // 1. Very low: Divine Aura, then Greater Heal inside it.
       // Divine Aura: a last resort, but with a level-14 fork (Shelter heals, Wrath burns) use it when a camp is on you (v0.169).
       if(B.can('aura')&&(B.hp()<0.2||(ABI.aura.fork&&B.onMe().length>=2&&B.hp()<0.8))){B.use('aura');return}
@@ -257,7 +258,7 @@ const BOTS={
       // Against undead: heal on cooldown, since every heal also burns them.
       const dead=fight.some(m=>isUndead(m)&&dist(m,player)<=40);
       if(dead&&B.hp()<0.95&&B.mp()>0.25&&B.can('mheal')){B.stop();B.use('mheal');return}
-      if(dist(player,t)>18)return;
+      if(dist(player,t)>18+pad(t))return;
       // 5. Daze. 6. Smite.
       if(B.can('daze')){B.use('daze',t);return}
       if(B.can('smite'))B.use('smite',t);
@@ -291,7 +292,7 @@ const BOTS={
         if(c){B.stop();B.use('charm',c);player.target=main;return}}
       // Keep away from anything hitting you while the pet works.
       const th=on.filter(m=>!(m.stun>0)).sort((a,b)=>dist(a,player)-dist(b,player))[0];
-      if(th&&dist(th,player)<26)B.kite(th);else if(dist(player,main)>75)B.near(main,75);else B.stop();
+      if(th&&dist(th,player)<26+pad(th))B.kite(th);else if(dist(player,main)>75)B.near(main,75);else B.stop();
       // 4. Slow Mind. 5. Mind Rot.
       if(!(main.aslow>0)&&B.can('slow')&&dist(player,main)<=80){B.use('slow',main);return}
       if(!B.dot(main,'mrot')&&B.can('mrot')&&dist(player,main)<=80){B.use('mrot',main);return}
@@ -320,22 +321,22 @@ const BOTS={
       // Hold the line: once Consecrate is down, stay inside it and let mobs come.
       const g=grounds[0],inG=g&&Math.hypot(player.x-g.x,player.y-g.y)<=g.r-5;
       if(g){if(!inG){player.tx=g.x;player.ty=g.y}else B.stop()}
-      else if(t.state==='chase'&&dist(player,t)>16&&!(t.stun>0))B.stop();else B.near(t,14);
-      const hitting=B.onMe().filter(m=>dist(m,player)<16&&!(m.stun>0));
+      else if(t.state==='chase'&&dist(player,t)>16+pad(t)&&!(t.stun>0))B.stop();else B.near(t,14);
+      const hitting=B.onMe().filter(m=>dist(m,player)<16+pad(m)&&!(m.stun>0));
       // 1. Very low: Lay on Hands.
       if(B.hp()<0.2&&B.can('loh')){B.use('loh');return}
       // 2. Low: Holy Bash, then Mend while it's stunned.
       const low=hitting.length>=2?0.55:0.35; // v0.155: on a camp, heal sooner
-      if(B.hp()<low){if(dist(player,t)<=18&&B.can('hbash')){B.use('hbash',t);return}
+      if(B.hp()<low){if(dist(player,t)<=18+pad(t)&&B.can('hbash')){B.use('hbash',t);return}
         if((hitting.length<=1||t.stun>0||hitting.length>=2)&&B.can('pmend')){B.stop();B.use('pmend');return}}
       // 3. Undead: Smite Undead.
       if(isUndead(t)&&B.can('smiteu')&&dist(player,t)<=80){B.use('smiteu',t);return}
       // 4. Consecrate where you stand when the mob is coming or in melee.
       if(!g&&B.can('consec')&&dist(player,t)<40){B.stop();B.use('consec');return}
       // 5. Two or more next to you: Divine Strike.
-      if(ABI.dstrike.single&&B.can('dstrike')&&dist(player,t)<=20){B.use('dstrike',t);return} // Crusader Strike (fork): one heavy hit that heals, used on cooldown (v0.198)
-      if(B.live().filter(m=>dist(m,player)<=24).length>=2&&B.can('dstrike')){B.use('dstrike');return}
-      if(dist(player,t)>18)return;
+      if(ABI.dstrike.single&&B.can('dstrike')&&dist(player,t)<=20+pad(t)){B.use('dstrike',t);return} // Crusader Strike (fork): one heavy hit that heals, used on cooldown (v0.198)
+      if(B.live().filter(m=>dist(m,player)<=24+pad(m)).length>=2&&B.can('dstrike')){B.use('dstrike');return}
+      if(dist(player,t)>18+pad(t))return;
       // 6. Holy Bash. 7. Strike.
       if(B.can('hbash')){B.use('hbash',t);return}
       if(B.can('pstrike'))B.use('pstrike',t);
@@ -349,7 +350,7 @@ const BOTS={
       const fight=B.fighting();
       // Pull: Disease Cloud (level 2), then wait.
       if(!fight.length){if(B.can('disease')){if(B.near(t,75))B.use('disease',t);return}if(B.near(t,14)&&B.can('sstrike'))B.use('sstrike',t);return}
-      if(t.state==='chase'&&dist(player,t)>16&&!(t.stun>0)&&!(t.fear>0))B.stop();else B.near(t,14);
+      if(t.state==='chase'&&dist(player,t)>16+pad(t)&&!(t.stun>0)&&!(t.fear>0))B.stop();else B.near(t,14);
       // 1. Very low: Feign Death.
       if(B.hp()<0.2&&B.can('sfeign')){B.stop();B.use('sfeign');return}
       // 2. Three or more: Terror the one with the most health. Two is fine (Dark Cleave).
@@ -361,9 +362,9 @@ const BOTS={
       // 5. Disease Cloud on the target.
       if(!B.dot(t,'disease')&&B.can('disease')){B.use('disease',t);return}
       // 6. Two or more next to you: Dark Cleave.
-      if(B.live().filter(m=>dist(m,player)<=24).length>=2&&B.can('dcleave')){B.use('dcleave');return}
-      if(ABI.dcleave&&ABI.dcleave.single&&dist(t,player)<=24&&B.can('dcleave')){B.use('dcleave',t);return} // Rending Blow fork: a single-target hit, so use it on one mob too
-      if(dist(player,t)>18)return;
+      if(B.live().filter(m=>dist(m,player)<=24+pad(m)).length>=2&&B.can('dcleave')){B.use('dcleave');return}
+      if(ABI.dcleave&&ABI.dcleave.single&&dist(t,player)<=24+pad(t)&&B.can('dcleave')){B.use('dcleave',t);return} // Rending Blow fork: a single-target hit, so use it on one mob too
+      if(dist(player,t)>18+pad(t))return;
       if(B.can('sstrike'))B.use('sstrike',t);
     }
   },
@@ -382,7 +383,7 @@ const BOTS={
       if(B.hp()<0.35&&gl.hp/gl.maxhp>0.4&&B.can('gate')&&d>40){B.stop();B.use('gate');return}
       // 2. Low: Mana Shield, Blink away, Freeze.
       if(B.hp()<0.35){if(!(player.buffs.mshield>0)&&B.can('mshield')){B.use('mshield');return}
-        if(th&&d<20&&B.can('blink')){B.faceAway(th);B.use('blink');return}
+        if(th&&d<20+pad(th)&&B.can('blink')){B.faceAway(th);B.use('blink');return}
         if(th&&B.can('freeze')){B.use('freeze',th);return}}
       // 2b. (v0.225) Out of mana with everything frozen: back off past bolt range and sit (a fight sit regens 4x). What a
       // player does with a long boss fight on an empty bar: Freeze lasts ~13 s at level 15, so there's time to med a big
@@ -404,17 +405,17 @@ const BOTS={
       // Out of reach and nothing loose on you: walk in, it can't move. Something loose on you: deal with that first.
       if(t.root>0&&B.can('shatter')){if(dist(player,t)<=ABI.shatter.range){B.use('shatter',t);return}if(!th){B.near(t,ABI.shatter.range-4);return}}
       // 4. Close and Freeze ready: Freeze, step back, then Shatter.
-      if(th&&d<26&&B.can('freeze')){B.use('freeze',th);return}
+      if(th&&d<26+pad(th)&&B.can('freeze')){B.use('freeze',th);return}
       // (v0.225) A boss that stands off and casts (Malrec keeps ~30 away) never walks into the close-range rule above: Freeze
       // it from range, for the Shatter or, on an empty bar, the time to back off and sit (2b).
       // Only once it's the last thing loose on you: Freeze is the answer to an add walking up, so don't spend it on the boss at the pull.
       if(th&&on.length===1&&(th.def.named||th.def.boss)&&d<=ABI.freeze.range&&B.can('freeze')){B.use('freeze',th);return}
       // 5. Two or more close: Frost Nova, then Shatter the strongest.
-      if(B.live().filter(m=>dist(m,player)<=34).length>=2&&B.can('nova')){B.use('nova');player.target=fight.slice().sort((a,b)=>b.hp-a.hp)[0];return}
+      if(B.live().filter(m=>dist(m,player)<=34+pad(m)).length>=2&&B.can('nova')){B.use('nova');player.target=fight.slice().sort((a,b)=>b.hp-a.hp)[0];return}
       // Movement: kite whatever is close and free (Blink if it's on top of you); otherwise stay in range.
-      if(th&&d<14&&B.can('blink')){B.faceAway(th);B.use('blink');return}
+      if(th&&d<14+pad(th)&&B.can('blink')){B.faceAway(th);B.use('blink');return}
       const rz=fight.find(m=>m.root>0&&!m.def.drift&&dist(m,player)<(m.def.reach||12)+8);
-      if(th&&d<30){B.kite(th);
+      if(th&&d<Math.max(30,reachOf(th)+6)){B.kite(th);
         // (v0.225) Keep the kite off the room's edge row: a Blink away from Malrec could leave the Wizard against a wall
         // brazier, and the kite step along the wall walked into it and stood there while a deacon beat it down.
         if(player.tx!=null){const lo=2*T+8;player.tx=Math.max(lo,Math.min(ARENA.w*T-lo,player.tx));player.ty=Math.max(lo,Math.min(ARENA.h*T-lo,player.ty))}}
@@ -450,12 +451,12 @@ const BOTS={
       // Lost the pet: back off and call Earth.
       if(!pet){const th=on.sort((a,b)=>dist(a,player)-dist(b,player))[0];
         if((!th||dist(th,player)>40)&&B.can('earth')){B.stop();B.use('earth');return}
-        if(th&&dist(th,player)<30)B.kite(th);
+        if(th&&dist(th,player)<30+pad(th))B.kite(th);
         if(th&&B.can('lash')&&dist(th,player)<=40)B.use('lash',th);return}
       // 1. Low: Elemental Link. 2. Low with a Fire pet: back off; Detonate it if it's dying anyway, then Earth.
       if(B.hp()<0.35&&B.can('elink')){B.use('elink');return}
       if(B.hp()<0.35&&pet.img==='fire'){if(pet.hp<pet.maxhp*0.3&&B.can('detonate')){B.use('detonate');return}
-        const th=on[0];if(th&&dist(th,player)<30){B.kite(th);return}}
+        const th=on[0];if(th&&dist(th,player)<30+pad(th)){B.kite(th);return}}
       // 3. Pet below half: Mend Elemental.
       if(pet.hp<pet.maxhp/2&&B.can('mende')){B.stop();B.use('mende');return}
       // 4. Burnout while the mob is healthy.
@@ -471,7 +472,7 @@ const BOTS={
       if(B.can('detonate')&&((ABI.detonate.rebirth&&nearPet>=2)||(ABI.detonate.fork==='Volatile'&&nearPet>=2&&(pet.img==='fire'||pet.hp<pet.maxhp*0.4||kills>=2)))){B.use('detonate');return}
       // 7. Nothing on you: sit for mana. 8. Otherwise Lash.
       if(!on.length){if(B.mp()<0.9){B.stop();player.sit=true}else if(B.near(t,38)&&B.can('lash'))B.use('lash',t);return}
-      const th=on[0];if(th&&dist(th,player)<20)B.kite(th);else B.near(t,38);
+      const th=on[0];if(th&&dist(th,player)<20+pad(th))B.kite(th);else B.near(t,38);
       // Something on you and the target out of reach: Lash what's on you (v0.76; kiting toward a far caster never got there).
       if(B.can('lash')&&dist(player,t)>40&&th&&dist(th,player)<=40){B.use('lash',th);return}
       if(B.can('lash')&&dist(player,t)<=40)B.use('lash',t);
@@ -489,11 +490,11 @@ const BOTS={
       const on=B.onMe().filter(m=>!(m.stun>0)).sort((a,b)=>dist(a,player)-dist(b,player));
       const th=on[0],d=th?dist(th,player):999;
       // Keep moving: kite anything close, otherwise stay in range. Shots go off while walking.
-      if(th&&d<34)B.kite(th);else if(dist(player,t)>75)B.near(t,75);else B.stop();
+      if(th&&d<34+pad(th))B.kite(th);else if(dist(player,t)>75)B.near(t,75);else B.stop();
       // 1. Low: Salve with nothing in melee; Disengage first if something is.
-      if(B.hp()<0.35){if(th&&d<18&&B.can('disengage')){B.faceAway(th);B.use('disengage');return}if(d>30&&B.can('salve')){B.stop();B.use('salve');return}}
+      if(B.hp()<0.35){if(th&&d<18+pad(th)&&B.can('disengage')){B.faceAway(th);B.use('disengage');return}if(d>30&&B.can('salve')){B.stop();B.use('salve');return}}
       // 2. In melee: Disengage.
-      if(th&&d<14&&B.can('disengage')){B.use('disengage');return}
+      if(th&&d<14+pad(th)&&B.can('disengage')){B.use('disengage');return}
       // Mark the target if it isn't.
       if(!(t.mark>0)&&B.can('mark')&&dist(player,t)<=80){B.use('mark',t);return}
       // 3. Not snared: Ensnaring Shot.
@@ -525,11 +526,11 @@ const BOTS={
       if(fight.length>=2&&B.can('mfeign')){B.stop();B.use('mfeign');st.split=true;return}
       // Losing: Feign Death with one mob drops it too (an escape, not a death).
       if(B.hp()<0.15&&fight.length===1&&t.hp/t.maxhp>0.3&&B.can('mfeign')){B.stop();B.use('mfeign');st.escaped=true;return}
-      if(t.state==='chase'&&dist(player,t)>16&&!(t.stun>0))B.stop();else B.near(t,14);
+      if(t.state==='chase'&&dist(player,t)>16+pad(t)&&!(t.stun>0))B.stop();else B.near(t,14);
       // 2. Low: Mend. 3. Low: Deflect.
       if(B.hp()<0.35&&B.can('mmend')){B.use('mmend');return}
       if(B.hp()<0.35&&on.length&&B.can('deflect')){B.use('deflect');return}
-      if(dist(player,t)>18)return;
+      if(dist(player,t)>18+pad(t))return;
       // 4. Leg Sweep. 5. Flurry. 6. Dragon Strike. 7. Palm Strike.
       if(!t.def.boss&&B.can('sweep')){B.use('sweep',t);return} // against a boss, save it to break the bolt
       if(B.can('flurry')){B.use('flurry',t);return}
@@ -563,11 +564,11 @@ const BOTS={
       const s1=inR.find(m=>!B.dot(m,'sicken'));if(s1&&B.can('sicken')){B.use('sicken',s1);player.target=t;return}
       const s2=inR.find(m=>!B.dot(m,'swarm'));if(s2&&B.can('swarm')){B.use('swarm',s2);player.target=t;return}
       // 5. Mob close and no totem: Venom Totem at your feet, then walk away so it follows through.
-      if(th&&d<30&&!grounds.length&&B.can('totem')){B.use('totem');return}
+      if(th&&d<30+pad(th)&&!grounds.length&&B.can('totem')){B.use('totem');return}
       // 6. Mana low and health fine: Cannibalize.
       if(B.mp()<0.25&&B.hp()>0.7&&B.can('canni')){B.use('canni');return}
       // 7. Everything ticking: kite and let it rot. Out of reach of the mobs, top up with a heal.
-      if(th&&d<34)B.kite(th);else if(dist(player,t)>75)B.near(t,75);else B.stop();
+      if(th&&d<34+pad(th))B.kite(th);else if(dist(player,t)>75)B.near(t,75);else B.stop();
       if(B.hp()<0.7&&d>40&&B.can('sheal')){B.stop();B.use('sheal')}
     }
   },
@@ -593,8 +594,8 @@ const BOTS={
         // v0.155: put the boss's guards to sleep first (Lullaby takes two), then kite the boss alone.
         const adds=fight.filter(m=>!m.def.boss&&!m.def.named&&!(m.mez>0)&&dist(m,player)<=70);
         if(adds.length&&B.can('lullaby')){B.use('lullaby',adds[0]);player.target=boss;return}
-        const near=fight.filter(m=>dist(m,player)<22);
-        if(near.length)B.kite(near[0]);else if(dist(player,boss)>28)B.near(boss,24);else B.kite(boss);
+        const near=fight.filter(m=>dist(m,player)<Math.max(22,reachOf(m)+2)); // just outside where it can hit you (v0.225: big ones reach farther)
+        if(near.length)B.kite(near[0]);else if(dist(player,boss)>Math.max(28,reachOf(boss)+3))B.near(boss,Math.max(24,reachOf(boss)+3));else B.kite(boss);
         return}
       // 1. Low: swap to Mending; level 8: Crescendo with Mending playing.
       if(B.hp()<0.35){if(!songOn('smend')&&B.can('smend')){B.use('smend');return}if(songOn('smend')&&B.can('crescendo')){B.use('crescendo');return}}
@@ -605,8 +606,8 @@ const BOTS={
       if(extra.length&&B.can('lullaby')&&dist(extra[0],player)<=70){B.use('lullaby');player.target=t;return}
       // Let a mob come to you, but not one you put to sleep (Nov 28): it never comes, so the bot used to stand at full mana
       // until the Lullaby wore off (~9 s a sleeper, ~11 min of a 5.8 h climb). With only sleepers left, walk over and wake one.
-      if(t.state==='chase'&&dist(player,t)>16&&!(t.stun>0)&&!(t.mez>0))B.stop();else B.near(t,14);
-      if(dist(player,t)>18)return;
+      if(t.state==='chase'&&dist(player,t)>16+pad(t)&&!(t.stun>0)&&!(t.mez>0))B.stop();else B.near(t,14);
+      if(dist(player,t)>18+pad(t))return;
       if(B.can('slash'))B.use('slash',t);
     }
   }

@@ -147,7 +147,9 @@ function offData(cls,ol){const k=cls+'|'+ol;if(OFF_CACHE[k]!==undefined)return O
 // A picture with the off-hand item drawn on (fi = swing frame). The canvas grows to fit, evenly left and right (the middle
 // stays the middle) and at the top; growth at the bottom is kept in by, so the feet stay on the ground.
 function withOff(im,O,fi){if(!O)return im;const back=O.mode==='back',a=back?(im.eye&&[im.eye[0]-2,im.eye[1]+4]):im.hand;if(!a)return im;
-  const pts=O.frames[(fi||0)%O.frames.length],oy=O.mode==='front'?-1:0,set=new Set(pts.map(q=>(q[0]+a[0])+','+(q[1]+a[1]+oy)));
+  // A frame may turn the item a square turn about the grip (im.turn, degrees clockwise; the Rogue's left dagger points
+  // forward on its stab): every pixel kept, only turned, so the picture stays the same.
+  const tn=im.turn||0,pts=O.frames[(fi||0)%O.frames.length].map(q=>tn===270?[q[1],-q[0],q[2]]:tn===90?[-q[1],q[0],q[2]]:tn===180?[-q[0],-q[1],q[2]]:q),oy=O.mode==='front'?-1:0,set=new Set(pts.map(q=>(q[0]+a[0])+','+(q[1]+a[1]+oy)));
   const ol=[];pts.forEach(q=>[[1,0],[-1,0],[0,1],[0,-1]].forEach(d=>{const x=q[0]+a[0]+d[0],y=q[1]+a[1]+oy+d[1],key=x+','+y;
     if(!set.has(key)&&!(O.mode==='held'&&x===a[0]&&y===a[1])){set.add(key+'o');ol.push([x,y])}}));
   let x0=0,x1=im.w-1,y0=0,y1=im.h-1;pts.forEach(q=>{x0=Math.min(x0,q[0]+a[0]);x1=Math.max(x1,q[0]+a[0]);y0=Math.min(y0,q[1]+a[1]+oy);y1=Math.max(y1,q[1]+a[1]+oy)});
@@ -179,9 +181,11 @@ function mkRags(id,wid,lk,off,ol){
     // lunging) legs. Each pose frame also gets three leg versions taken from the walk cycle (standing, left foot, right
     // foot): the bottom 5 rows, columns 0-10 of the standing body (legs only; a staff foot at 11+ stays the pose's own).
     const wk=[pf.s,pf.a,pf.b];
-    im.poses={};Object.keys(pf.p).forEach(k=>{im.poses[k]=pf.p[k].map((r,i)=>{const ax=pf.x[k][i],hf=fix&&[fix[0]+ax-mid,fix[1]+r.length-pf.s.length];
-      return{im:mkH(r,pal,ax,hf),ax:ax,tip:pf.pg&&pf.pg[k]&&pf.pg[k][i]?[pf.pg[k][i][0],pf.pg[k][i][1]]:null, // tip: the hand, where the channel glow sits (no weapon)
-      legs:wk.map(w=>mkH(withLegs(r,ax-mid,w),pal,ax,hf))}})});
+    // ph: a pose frame that names its off hand (the Rogue's left stab reaches past the middle) and how the off-hand item turns.
+    im.poses={};Object.keys(pf.p).forEach(k=>{im.poses[k]=pf.p[k].map((r,i)=>{const ax=pf.x[k][i],ph=pf.ph&&pf.ph[k]&&pf.ph[k][i],
+      hf=ph?[ph[0],ph[1]]:fix&&[fix[0]+ax-mid,fix[1]+r.length-pf.s.length],tn=ph&&ph[2]||0,H=q=>{q.turn=tn;return q};
+      return{im:H(mkH(r,pal,ax,hf)),ax:ax,tip:pf.pg&&pf.pg[k]&&pf.pg[k][i]?[pf.pg[k][i][0],pf.pg[k][i][1]]:null, // tip: the hand, where the channel glow sits (no weapon)
+      legs:wk.map(w=>H(mkH(withLegs(r,ax-mid,w),pal,ax,hf)))}})});
     const O=id==='bard'?null:offData(id,ol);return offAll(wid?armed(im,pf,id,wid):im,O)}
   const q=RAG15[id];if(q){const pal=Object.assign({},RAG15_COMMON,q.c),im=mk(q.r,pal);im.steps=[mk(q.a,pal),mk(q.b,pal)];return im}
   const c=RAGS[id];if(!c)return null;
@@ -215,7 +219,26 @@ function weaponPal(cls,wid){const cw=CLASS_WEAPON[cls],acc=cw[1],handle=cw[2],lo
   if(look>=2)p.g=acc;if(maker)Object.assign(p,P.named[maker]);return p}
 // One weapon turned to an angle: nearest-pixel rotation of its upright drawing about the grip, then its own outline.
 // Returns {c, gx, gy}: the picture and where the grip sits in it.
-function weaponAt(rows,gr,deg,pal){
+// lean (owner, Nov 28: the Magician's scepter changed its picture on the cast, the Shadow Knight's hack bent the sword):
+// turn only by whole quarter turns (exact, every pixel kept), then lean the rest by sliding each row across the weapon
+// sideways by tan(rest) x its distance from the grip, so every row of the drawing stays the same and the blade stays straight.
+function leanOf(deg){const k=Math.round(deg/90),r=(deg-k*90)*Math.PI/180,q=((k%4)+4)%4;
+  return{k:k,t:Math.tan(r),u:[[0,-1],[1,0],[0,1],[-1,0]][q],p:[[1,0],[0,1],[-1,0],[0,-1]][q]}}
+// Where the weapon's top sits from the grip, len rows up the drawing, at this angle (leaned or turned).
+function weaponTop(deg,len,lean,rows){if(lean&&deg%90){const L=leanOf(deg),R=rows?leanRows(rows,len,L.t,lean==='head'):null,
+    s=R?R[0].search(/[^.]/)-R[len].search(/[^.]/)-(rows[0].search(/[^.]/)-rows[len].search(/[^.]/)):Math.round(L.t*len);return[L.u[0]*len+L.p[0]*s,L.u[1]*len+L.p[1]*s]}
+  const a=deg*Math.PI/180;return[Math.round(Math.sin(a)*len),-Math.round(Math.cos(a)*len)]}
+// The upright drawing with each row slid sideways by tan x its rows from the grip (the grip row stays put). head: a weapon
+// with a head (scepter, mace, staff) keeps its head as one block (every row from the top down to where the plain shaft
+// starts: one pixel of wood or trim), moved with its middle row but never more than a pixel past the shaft row under it, so
+// the head's picture never skews.
+function leanRows(rows,gr,t,head){const W=Math.max.apply(null,rows.map(r=>r.length)),sh=rows.map((r,j)=>Math.round(t*(gr-j)));
+  if(head){let he=gr-1;while(he>=0&&/^\.*[oOiIyY]\.*$/.test(rows[he]))he--;
+    if(he>=0&&he+1<rows.length){const b=sh[he+1],m=Math.round(t*(gr-he/2)),v=b+Math.max(-1,Math.min(1,m-b));for(let j=0;j<=he;j++)sh[j]=v}}
+  const lo=Math.min(0,...sh),hi=Math.max(0,...sh);
+  return rows.map((r,j)=>'.'.repeat(sh[j]-lo)+r.padEnd(W,'.')+'.'.repeat(hi-sh[j]))}
+function weaponAt(rows,gr,deg,pal,lean){
+  const ln=lean&&deg%90?leanOf(deg):null;if(ln){deg=((ln.k%4)+4)%4*90;rows=leanRows(rows,gr,ln.t,lean==='head')}
   const line=rows[gr],hc=[];for(let i=0;i<line.length;i++)if('oOIi'.indexOf(line[i])>=0)hc.push(i);
   const gc=hc.length?hc[hc.length>>1]:line.length>>1,a=deg*Math.PI/180,sq=deg%90===0,
     cs=sq?Math.round(Math.cos(a)):Math.cos(a),sn=sq?Math.round(Math.sin(a)):Math.sin(a);
@@ -231,12 +254,15 @@ function weaponAt(rows,gr,deg,pal){
   return{c:mk(g,pal).c,gx:1-x0,gy:1-y0}}
 // A body picture with the weapon behind it. The canvas grows to fit the weapon, evenly left and right (so the middle stays
 // the middle) and at the top; growth at the bottom is kept in by, so the feet stay on the ground.
-function withWeapon(im,m,wp,bw){if(!m)return im;const drawn=bw&&m.length>4,w=(drawn?bw.wpS:wp)(m[2]),ox=m[0]-w.gx,oy=m[1]-w.gy,
+// front (the Magician, owner Nov 28: the scepter's head hid behind his hat): the part of the weapon above the hand is drawn
+// again over the body, so it sits in front of the hat; the fist still closes over the grip.
+function withWeapon(im,m,wp,bw,lean,front){if(!m)return im;const drawn=bw&&m.length>4,w=(drawn?bw.wpS:wp)(m[2],lean),ox=m[0]-w.gx,oy=m[1]-w.gy,
     L=Math.max(0,-ox,ox+w.c.width-im.w),T=Math.max(0,-oy),B=Math.max(0,oy+w.c.height-im.h),
     c=document.createElement('canvas');c.width=im.w+2*L;c.height=im.h+T+B;const g=c.getContext('2d');
   g.drawImage(w.c,ox+L,oy+T);g.drawImage(im.c,L,T);if(drawn)bowString(g,m,L,T,bw);
+  if(front&&w.gy>0)g.drawImage(w.c,0,0,w.c.width,w.gy,ox+L,oy+T,w.c.width,w.gy);
   const f=document.createElement('canvas');f.width=c.width;f.height=c.height;const fg=f.getContext('2d');fg.translate(c.width,0);fg.scale(-1,1);fg.drawImage(c,0,0);
-  const sh=q=>q&&[q[0]+L,q[1]+T];return{c:c,f:f,w:c.width,h:c.height,by:B,pad:L,hand:sh(im.hand),eye:sh(im.eye)}}
+  const sh=q=>q&&[q[0]+L,q[1]+T];return{c:c,f:f,w:c.width,h:c.height,by:B,pad:L,hand:sh(im.hand),eye:sh(im.eye),turn:im.turn}}
 // A drawn bow (owner, Nov 28: "bows don't read"): on the Ranger's draw frame the bow is drawn without its straight
 // string ('s' pixels), and the string is drawn as a V from where it meets each tip to his hand at the cheek (m[3], m[4]),
 // with an arrow lying along it from the hand to just past the bow. Upright bows only (the draw holds it upright).
@@ -248,14 +274,16 @@ function bowString(g,m,L,T,bw){const R=bw.rows,gr=bw.gr,line=R[gr],hc=[];for(let
   const sc=bw.pal.s||'#e8e2cf';ln([top[0],top[1]-1],[hx,hy],sc);ln([hx,hy],[bot[0],bot[1]+1],sc);
   for(let x=hx;x<=front+1;x++)px(x,hy,'#9a7448');px(front+1,hy,'#d8dde4');px(front+2,hy,'#d8dde4');px(hx-1,hy,'#e8e2cf')} // shaft, steel head, fletching
 function armed(im,pf,cls,wid){const type=ITEMS[wid].wt,look=ITEMS[wid].look,T=WEAPON_LOOKS[type],L=T[look]||T[Math.min(4,look)];
-  if(!L)return im;const pal=weaponPal(cls,wid),cache={},wp=deg=>cache[deg]||(cache[deg]=weaponAt(L[0],L[1],deg,pal));
+  if(!L)return im;const pal=weaponPal(cls,wid),cache={},wp=(deg,ln)=>cache[deg+(ln?'l':'')]||(cache[deg+(ln?'l':'')]=weaponAt(L[0],L[1],deg,pal,ln));
   const bw=type==='bow'?{rows:L[0],gr:L[1],pal:pal,wpS:deg=>cache['s'+deg]||(cache['s'+deg]=weaponAt(L[0].map(r=>r.replace(/s/g,'.')),L[1],deg,pal))}:null;
-  const gs=pf.g&&pf.g.s,o=withWeapon(im,gs,wp);o.fo=im.fo;o.steps=im.steps.map(st=>withWeapon(st,gs,wp));o.poses={};
-  Object.keys(im.poses).forEach(k=>{o.poses[k]=im.poses[k].map((p,i)=>{const m=pf.pg&&pf.pg[k]&&pf.pg[k][i],a=withWeapon(p.im,m,wp,bw);
+  const fr=!!pf.wf,lean=pf.lean||{},lk=/sword|dagger|rapier/.test(type)?1:'head'; // PLAYER15 wf: weapon head in front of the body; lean[pose][i]: leaned, not turned (tools/player_frames.py)
+  const gs=pf.g&&pf.g.s,ls=lean.s?lk:0,o=withWeapon(im,gs,wp,null,ls,fr);o.fo=im.fo;o.steps=im.steps.map(st=>withWeapon(st,gs,wp,null,ls,fr));o.poses={};
+  Object.keys(im.poses).forEach(k=>{o.poses[k]=im.poses[k].map((p,i)=>{const m=pf.pg&&pf.pg[k]&&pf.pg[k][i],ln=lean[k]&&lean[k][i]?lk:0,a=withWeapon(p.im,m,wp,bw,ln,fr);
     // tip: the top of the weapon (grip spot moved up by the grip row; poses hold it upright), where the channel glow sits
-    const r=m&&(m[2]||0)*Math.PI/180; // head: where the weapon's head really is at its angle (the gleam and tip impacts use it, owner v0.210)
-    const an=m&&k==='cast'?(m[2]||0)*Math.PI/180:0; // a leaning staff on a cast (the Magician, 20 degrees): the channel glow follows its top
-    return{im:a,ax:p.ax+(a.pad||0),tip:m?[m[0]+(a.pad||0)+Math.round(Math.sin(an)*L[1]),m[1]+(a.h-p.im.h-(a.by||0))-Math.round(Math.cos(an)*L[1])]:null,head:m?[m[0]+(a.pad||0)+Math.round(Math.sin(r)*L[1]),m[1]+(a.h-p.im.h-(a.by||0))-Math.round(Math.cos(r)*L[1])]:null,legs:p.legs.map(l=>withWeapon(l,m,wp,bw))}})});
+    // head: where the weapon's head really is at its angle (the gleam and tip impacts use it, owner v0.210)
+    // a leaning staff on a cast (the Magician, 20 degrees): the channel glow follows its top
+    const dy=m?a.h-p.im.h-(a.by||0):0,tp=m&&weaponTop(k==='cast'?(m[2]||0):0,L[1],ln,L[0]),hd=m&&weaponTop(m[2]||0,L[1],ln,L[0]);
+    return{im:a,ax:p.ax+(a.pad||0),tip:m?[m[0]+(a.pad||0)+tp[0],m[1]+dy+tp[1]]:null,head:m?[m[0]+(a.pad||0)+hd[0],m[1]+dy+hd[1]]:null,legs:p.legs.map(l=>withWeapon(l,m,wp,bw,ln,fr))}})});
   return o}
 // Walk cycle for pictures that have step frames: stand, left foot up, stand, right foot up (body rises on steps).
 // Copy the walk frame's legs (bottom 5 rows, standing columns 0-10) into a pose frame; sh = pose column minus standing column.
@@ -333,12 +361,12 @@ function lightStamp(r,amb,kind){
 // smeared the edge pixels a little differently every frame while the body snapped to whole pixels).
 function shadow(x,y,r){x=Math.round(x);y=Math.round(y);lx.fillStyle='rgba(0,0,0,0.5)';lx.fillRect(x-r,y-1,r*2+1,2);lx.fillRect(x-r+1,y+1,r*2-1,1)}
 // Mob attack frames (MOB_POSES, from tools/mob_attack_draft.py) turned into pictures once: each with its ax and by.
-const MOB_POSE_IMG={},MOB_DEATH_IMG={};Object.keys(MOB_POSES._deaths).forEach(k=>{const D=MOB_POSES._deaths[k];MOB_DEATH_IMG[k]={t:D.t,f:D.f.map(p=>({im:mk(p.rows,D.pal),ax:p.ax,by:p.by}))}}); // rat deaths (v0.118)
+const MOB_POSE_IMG={},MOB_DEATH_IMG={};Object.keys(MOB_POSES._deaths).forEach(k=>{const D=MOB_POSES._deaths[k];MOB_DEATH_IMG[k]={t:D.t,hold:D.hold||0,fade:D.fade||0,f:D.f.map(p=>({im:mk(p.rows,D.pal),ax:p.ax,by:p.by}))}}); // rat deaths (v0.118); hold/fade: how long the body lies there, then fades (deaths pass, Nov 28)
 // Cast poses (v0.147): MOB_CASTS[img][kind] = {h: frames held while the bar fills, r: frames played once when it goes off}.
 const MOB_CAST_IMG={};Object.keys(MOB_CASTS).forEach(k=>{MOB_CAST_IMG[k]={};Object.keys(MOB_CASTS[k]).forEach(n=>{const C=MOB_CASTS[k][n],f=p=>({im:mk(p.rows,C.pal),ax:p.ax,by:p.by});MOB_CAST_IMG[k][n]={h:C.h.map(f),r:C.r.map(f),rt:C.rt}})});
 // Dungeon 1 boss moves (v0.194, tools/boss_moves_draft.py): the Prior and the Bellringer leaving and coming back play as
 // frame animations where they stood; Malrec's Candle Wake poses join his cast poses.
-Object.keys(BOSS_FX.deaths).forEach(k=>{const D=BOSS_FX.deaths[k];MOB_DEATH_IMG[k]={t:D.t,f:D.f.map(p=>({im:mk(p.rows,D.pal),ax:p.ax,by:p.by}))}});
+Object.keys(BOSS_FX.deaths).forEach(k=>{const D=BOSS_FX.deaths[k];MOB_DEATH_IMG[k]={t:D.t,hold:0,fade:0,f:D.f.map(p=>({im:mk(p.rows,D.pal),ax:p.ax,by:p.by}))}});
 Object.keys(BOSS_FX.casts).forEach(k=>{MOB_CAST_IMG[k]=MOB_CAST_IMG[k]||{};Object.keys(BOSS_FX.casts[k]).forEach(n=>{const C=BOSS_FX.casts[k][n],f=p=>({im:mk(p.rows,C.pal),ax:p.ax,by:p.by});MOB_CAST_IMG[k][n]={h:C.h.map(f),r:C.r.map(f),rt:C.rt}})});
 Object.keys(MOB_POSES).forEach(k=>{if(k==='_deaths')return;const P=MOB_POSES[k],o={t:P.t};['wind','smear','hit','rec'].forEach(s=>{o[s]={im:mk(P[s].rows,P.pal),ax:P[s].ax,by:P[s].by}});MOB_POSE_IMG[k]=o});
 // Riding (mounts build, owner OK'd the horse drafts Nov 28; replaces v0.211's first saddle). You sit on the saddled
@@ -412,7 +440,9 @@ function line(x0,y0,x1,y1,col){x0=Math.round(x0);y0=Math.round(y0);x1=Math.round
 // edges) and checking every one each frame made most of the frame's garbage. The trees are sorted once into 128-pixel
 // squares; each frame only the squares in view are checked. The grid rebuilds itself if the area's tree list changes
 // (repaintArea). Visible trees keep the area's list order, so the depth sort draws exactly as before.
-const TG=128,tgOut=[],entsBuf=[],byY=(a,b)=>a.y-b.y;
+// An enemy in the middle of its swing sorts a few pixels further south (Art, v0.225), so its bite or weapon is drawn
+// over you instead of vanishing under your sprite when you stand level with it. Only while swT runs (0.2-0.6 s).
+const sortY=e=>e.swT>0&&e.swTop?e.y+6:e.y,TG=128,tgOut=[],entsBuf=[],byY=(a,b)=>sortY(a)-sortY(b);
 let tgStamp=0;
 function treesInView(A){
   const L=A.trees;
@@ -625,7 +655,7 @@ function render(){
     const m=e;if(m.dead||m.rising>0)return; // rising: still coming up out of the water or the dark (its animation draws it)
     const img=IMG[m.def.img];
     // Ash wisps (v0.62) hover: a small shadow, a slow bob, the flame flickering between two frames, a thread of smoke.
-    if(m.def.float){const bob=Math.round(Math.sin(time*3+m.hx)*1.5),fpf=poseFrame(m);shadow(m.x,m.y,3);if(fpf)drawPose(fpf,m.x,m.y-5+bob,m.dir,img.w);else drawSprite(Math.floor(time*8+m.hx)%2?(IMG[m.def.img+'2']||IMG.wisp2):img,m.x,m.y-5+bob,m.dir,0,false);
+    if(m.def.float){const bob=Math.round(Math.sin(time*3+m.hx)*1.5),fpf=poseFrame(m);shadow(m.x,m.y,3);if(fpf){const lg=poseLunge(m);drawPose(fpf,m.x+lg.dx,m.y-5+bob+lg.dy,m.dir,img.w)}else drawSprite(Math.floor(time*8+m.hx)%2?(IMG[m.def.img+'2']||IMG.wisp2):img,m.x,m.y-5+bob,m.dir,0,false);
       if(Math.random()<0.2)parts.push({x:m.x+(Math.random()-0.5)*2,y:m.y-6+bob,vx:(Math.random()-0.5)*4,vy:-9,t:0,life:0.9,col:'#6a6670'});return}
     shadow(m.x,m.y,Math.max(4,Math.round(img.w/2.4)));
     if(m.def.rare){const pr=0.5+0.5*Math.sin(time*3),rw=Math.round(img.w/2)+2;lx.globalAlpha=0.09+0.08*pr;lx.fillStyle='#d8c8ff';lx.beginPath();lx.ellipse(Math.round(m.x),Math.round(m.y),rw,Math.max(2,Math.round(rw/3)),0,0,7);lx.fill();lx.globalAlpha=1;
@@ -635,7 +665,7 @@ function render(){
     const an=mobAnim(m),fim=img.steps?walkFrame(img,m.walk,mmv).im:img,fb=img.steps?0:(mmv?(Math.floor(m.walk*6)%2):0);
     const hp=howlFrame(m); // Greyfang's howl pose while he howls, running legs and all (js/anim.js)
     const pf=hp?null:poseFrame(m); // an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
-    if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf)drawPose(pf,m.x,m.y+1,m.dir,img.w);else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
+    if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
     if(m.root>0){lx.fillStyle='#5e3e24';for(let i=-5;i<=5;i+=2)lx.fillRect(Math.round(m.x)+i,Math.round(m.y)-((i+Math.floor(time*3))%3===0?2:1),1,2);lx.fillStyle='#3f6b3a';lx.fillRect(Math.round(m.x)-4,Math.round(m.y)-3,1,1);lx.fillRect(Math.round(m.x)+4,Math.round(m.y)-2,1,1)}
     if(m.snare>0&&Math.floor(time*3)%2===0){lx.fillStyle='#5f9ea0';lx.fillRect(Math.round(m.x)-3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x)+3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x),Math.round(m.y)+1,1,1)}
     if(m.mark>0&&Math.floor(time*2)%2===0){lx.fillStyle='#ffb37a';const my=Math.round(m.y-img.h-4);lx.fillRect(Math.round(m.x),my,1,2);lx.fillRect(Math.round(m.x)-1,my+1,3,1)} // Hunter's Mark

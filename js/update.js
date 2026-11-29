@@ -94,7 +94,7 @@ function update(dt){
     if(g.t<=0){grounds.splice(i,1);log((g.name==='Consecrate'?'The holy ground':'Your '+g.name)+' fades.','#9aa')}}
   // Spike Traps: the first mob to step in sets it off.
   for(let i=traps.length-1;i>=0;i--){const tr=traps[i];tr.t-=dt;
-    const m=mobs.find(m=>!m.dead&&Math.hypot(m.x-tr.x,m.y-tr.y)<=12); // 12: mobs stop about 11px from you to swing, so a trap at your feet still catches them
+    const m=mobs.find(m=>!m.dead&&Math.hypot(m.x-tr.x,m.y-tr.y)<=reachOf(m)+1); // mobs stop reach px from you to swing, so a trap at your feet still catches them
     if(m){traps.splice(i,1);burst(tr.x,tr.y-2,'#cfc8b2',10,true);floatText(m.x,m.y-28,'SNAP!','#ffd27a');
       // Blast Trap (Ranger fork): hits every mob near the trap and knocks them back from it.
       const hit=tr.blast?mobs.filter(o=>!o.dead&&Math.hypot(o.x-tr.x,o.y-tr.y)<=tr.blast):[m];
@@ -164,7 +164,7 @@ function update(dt){
       if(m.def.chant)chantThink(m,dt);if(m.def.brand)brandThink(m,dt);if(m.def.burn)burnThink(m,dt);if(m.def.blink)wispBlink(m,dt);
       if(m.def.flee&&wolfFlee(m,dt,spd))return; // a wolf running off at low health
       if(m.def.charge&&boarCharge(m,v,d,dt,spd))return; // the boar lowering its head or rushing in
-      if(d>(m.def.reach||11)){if(spd>0)pathTo(m,v.x,v.y,spd,dt)} // around trees and walls, not into them (js/path.js). reach: big monsters stop farther out so their bite lands on you, not behind you (Art, Nov 28)
+      if(d>reachOf(m)){if(spd>0)pathTo(m,v.x,v.y,spd,dt)} // around trees and walls, not into them (js/path.js). reach: every enemy stops a few pixels off you, its attack frames lunge in (Art, v0.225)
       else{m.dir=v.x>m.x?1:-1;m.aimX=v.x;m.aimY=v.y;m.near=0.2;m.atk-=dt;if(m.atk<=0){m.atk=2*(m.aslow>0?(m.aslowX||1.6):1)*(m.discord>0?1.25:1); // Slow Mind 60% slower, Drowsy 40%, Bard's Discord 25%
         animSwing(m,v); // looks only (js/anim.js): the lunge and slash
         if(net.state==='on')netSwing(m,v); // multiplayer: everyone sees it (and the player it's at takes the hit on their phone)
@@ -189,7 +189,7 @@ function tickDots(m,dt){
     for(let i=m.dots.length-1;i>=0;i--){const d=m.dots[i];d.t-=dt;d.next-=dt;
       // Shaman's small stacking bonus: each DoT ticks 10% harder for every other DoT on the same mob.
       // Thornsnare ticks only while the mob is walking (not while it stands and swings, or is held).
-      if(d.next<=0&&d.walk&&(m.root>0||m.stun>0||m.mez>0||m.state!=='chase'||dist(m,victim(m))<=12)){d.next+=3}
+      if(d.next<=0&&d.walk&&(m.root>0||m.stun>0||m.mez>0||m.state!=='chase'||dist(m,victim(m))<=reachOf(m)+1)){d.next+=3}
       else if(d.next<=0){d.next+=3;const sx=C.dotStack&&!d.pet?1+C.dotStack*(m.dots.filter(o=>!o.pet).reduce((n,o)=>n+(o.cnt||1),0)-(d.cnt||1)):1; // Stinging Swarm counts as two
         const ds=d.id==='mrot'&&m.aslow>0&&m.deepSlow?m.deepSlow:1; // Deep Slow (Enchanter fork): Mind Rot hits harder on a slowed mob
         hitMob(m,d.dmg*sx*ds*rr(0.9,1.1),'dot',d.name||'Creeping Rot',d.pet?'pet':undefined);if(m.dead)return true;}
