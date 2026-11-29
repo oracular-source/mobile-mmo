@@ -1,5 +1,129 @@
 [
  {
+  "tag": "Draft: legs",
+  "version": "v0.205 legs draft 1, questions",
+  "date": "2026-11-28",
+  "title": "Legs draft 1: questions",
+  "note": "Only head, chest and legs show; gloves and boots are stats only. The legs piece colours the trousers and the feet, so boots come with it. Blue shows the class look (plate steel, chain mail, leather and cloth in a darker shade of the class colour); pink wears the boss's colours (Malrec: soot with an ember fleck on the boot).",
+  "ask": [
+   "Do the legs read? Robe classes (Wizard, Necro, Druid, Enchanter, Magician, Shaman, Cleric) only show a strip under the hem: OK, or skip legs on robes?",
+   "Plate legs grey steel, chain grey mail with brown boots, leather and cloth a darker shade of the class colour: right colours?",
+   "Then build everything (weapons as they are, off hands, head, chest, legs)?"
+  ]
+ },
+ {
+  "file": "v0.205-draft-legs-warrior.gif",
+  "title": "Warrior: legs",
+  "version": "v0.205 legs draft 1",
+  "date": "2026-11-28",
+  "tag": "Draft: legs",
+  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.205-draft-legs-paladin.gif",
+  "title": "Paladin: legs",
+  "version": "v0.205 legs draft 1",
+  "date": "2026-11-28",
+  "tag": "Draft: legs",
+  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.205-draft-legs-shadowknight.gif",
+  "title": "Shadow Knight: legs",
+  "version": "v0.205 legs draft 1",
+  "date": "2026-11-28",
+  "tag": "Draft: legs",
+  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.205-draft-legs-cleric.gif",
+  "title": "Cleric: legs",
+  "version": "v0.205 legs draft 1",
+  "date": "2026-11-28",
+  "tag": "Draft: legs",
+  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.205-draft-legs-rogue.gif",
+  "title": "Rogue: legs",
+  "version": "v0.205 legs draft 1",
+  "date": "2026-11-28",
+  "tag": "Draft: legs",
+  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.205-draft-legs-ranger.gif",
+  "title": "Ranger: legs",
+  "version": "v0.205 legs draft 1",
+  "date": "2026-11-28",
+  "tag": "Draft: legs",
+  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.205-draft-legs-bard.gif",
+  "title": "Bard: legs",
+  "version": "v0.205 legs draft 1",
+  "date": "2026-11-28",
+  "tag": "Draft: legs",
+  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.205-draft-legs-shaman.gif",
+  "title": "Shaman: legs",
+  "version": "v0.205 legs draft 1",
+  "date": "2026-11-28",
+  "tag": "Draft: legs",
+  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.205-draft-legs-monk.gif",
+  "title": "Monk: legs",
+  "version": "v0.205 legs draft 1",
+  "date": "2026-11-28",
+  "tag": "Draft: legs",
+  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.205-draft-legs-wizard.gif",
+  "title": "Wizard: legs",
+  "version": "v0.205 legs draft 1",
+  "date": "2026-11-28",
+  "tag": "Draft: legs",
+  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.205-draft-legs-necro.gif",
+  "title": "Necromancer: legs",
+  "version": "v0.205 legs draft 1",
+  "date": "2026-11-28",
+  "tag": "Draft: legs",
+  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.205-draft-legs-druid.gif",
+  "title": "Druid: legs",
+  "version": "v0.205 legs draft 1",
+  "date": "2026-11-28",
+  "tag": "Draft: legs",
+  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.205-draft-legs-enchanter.gif",
+  "title": "Enchanter: legs",
+  "version": "v0.205 legs draft 1",
+  "date": "2026-11-28",
+  "tag": "Draft: legs",
+  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
+ },
+ {
+  "file": "v0.205-draft-legs-magician.gif",
+  "title": "Magician: legs",
+  "version": "v0.205 legs draft 1",
+  "date": "2026-11-28",
+  "tag": "Draft: legs",
+  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
+ },
+ {
   "file": "v0.206-old-wick-standing.gif",
   "title": "Old Wick, standing",
   "version": "v0.206",
