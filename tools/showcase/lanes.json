@@ -6,5 +6,9 @@
  "mounts": {
   "slug": "95d4a92e-8f18-4e19-bc32-ba3f3a9cc3b9",
   "title": "Mounts lane showcase"
+ },
+ "animation": {
+  "slug": "75a3d620-07c1-47ae-bf4b-906c6fc34936",
+  "title": "Animation lane showcase"
  }
 }
