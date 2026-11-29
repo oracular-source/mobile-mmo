@@ -453,7 +453,7 @@ def write_round_fx():
     rend = [(mv(fr, len(OS[0]) // 2, 0), ms) for fr, ms in scar_rend()[2:9]]; f, t, pal = anim_set(rend, OS, to_pose)
     # anim_set lines frames up on the standing sprite's middle; the rend frames came from MOB_POSES (already centred)
     data = {'casts': casts, 'rend': {'oldscar': {'pal': pal, 'f': f, 't': t}},
-            'edge': {'skel': 'Gg', 'boss1': 'Gg', 'wolf': 'we', 'oldscar': 'we', 'greyfang': 'wm'}}
+            }
     block = ('// ROUND_FX (from tools/anim_round_draft.py --game, owner OK\'d all, Nov 28): the named moves as cast frames (the\n'
              '// Weeping Bride\'s Wail, the Pale Rat\'s call, Ironshell tucking in), Old Scar\'s rend, and which pose colours gleam on a big hit.\n'
              'const ROUND_FX=' + json.dumps(data, separators=(',', ':')) + ';\n// /ROUND_FX\n')

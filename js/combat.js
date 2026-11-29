@@ -26,7 +26,7 @@ const songKind=k=>(player.songs||[]).some(id=>ABI[id]&&ABI[id].song===k);
 const isUndead=m=>!!(m&&m.def.undead);
 // Respawn wait (owner, Nov 18): 2 minutes for regular mobs (was 24s), 5 for named and bosses (was 30s / 24s),
 // so a solo player can clear a path to the boss. Revisit when more players share a zone.
-const respawnTime=m=>(m.def.boss||m.def.named||m.type==='gnaw')?300:120;
+const respawnTime=m=>(m.def.boss||m.def.named||m.def.rare||m.type==='gnaw')?300:120; // rares are named now (v0.217): back 5 min after a kill
 // Divine Aura blocks all damage; Mana Shield takes damage out of your mana first. Returns what's left to hit your health.
 function shieldDmg(dmg){
   if(player.buffs.aura>0){floatText(player.x,player.y-20,'IMMUNE','#ffd27a');return 0}
@@ -157,18 +157,12 @@ function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the
   save();
   setTimeout(()=>{const i=mobs.indexOf(m);if(i>=0)mobs.splice(i,1)},800);
 }
-// The next hit's roll, made early so the wind-up can show its size: 0 normal, 1 big (top quarter), 2 biggest (top 13%).
-// Only in normal play (rng is Math.random there, so rolling a moment early changes nothing); never while the sim runs.
-function mobPreRoll(m){if(rngSeed!==null||logMute)return 0;if(m.preRoll==null)m.preRoll=Math.random();const x=0.7+m.preRoll*0.55;return x>=1.18?2:x>=1.05?1:0}
 function hurtPlayer(m){
   // Monk's Deflect: every melee hit misses for a few seconds.
   if(player.buffs.deflect>0){floatText(player.x,player.y-20,'DODGE','#cfd6e0');return}
   // Class passive dodge (Rogue): a chance for any melee hit to miss outright.
   if(C.dodge&&rng()<C.dodge){floatText(player.x,player.y-20,'DODGE','#cfd6e0');log('You dodge '+m.def.name+"'s attack.",'#9aa','fight');return}
-  // Big hits (v0.211): in normal play the roll was made as the wind-up started (mobPreRoll) so the swing could show it;
-  // the sim (seeded rng) never pre-rolls, so its fights roll exactly as before.
-  const roll=m.preRoll!=null&&rngSeed===null?m.preRoll:rng();m.preRoll=null;
-  let dmg=(m.def.dmg+m.def.dmgl*m.lv)*(0.7+roll*0.55);
+  let dmg=(m.def.dmg+m.def.dmgl*m.lv)*rr(0.7,1.25);
   // Higher-level mobs hit much harder; lower-level ones a little softer.
   const ld=m.lv-player.lvl;dmg*=ld>0?1+0.15*ld:Math.max(0.7,1+0.05*ld);
   if(player.buffs.bark>0)dmg*=0.75;
@@ -352,14 +346,20 @@ const LIFETAP_HEAL=0.85; // Lifetap returns this share of its damage as healing 
 const blueOrGreen=()=>RARES.length?pick(RARES):pick(UNCOMMONS); // some classes have no blue yet: a green stands in
 // A named's offer: n items for its pinks list. Rolls the pink chance once per item; the first item of a first kill is blue or better.
 // Any pink offered resets the dry count, otherwise it grows. n = 3 for Malrec's chest (pick one), 1 for everyone else.
+// Blue cooldown (v0.217, owner Nov 28: keep blues down now that rares come back every 5 minutes): once a named or rare has
+// dropped a blue, it can't drop another for LOOT.blueCD minutes; its blue roll gives a green instead. Same rng() calls as
+// before. Real minutes in play (saved, so leaving and coming back counts); the climb sim counts its own game time.
+const lootNow=()=>simState.busy?time/60:Date.now()/60000;
+function blueReady(type){const t=lootMem.blueAt[type];return !(t>0)||lootNow()-t>=LOOT.blueCD||lootNow()<t}
+function blueTaken(type){lootMem.blueAt[type]=lootNow();saveLoot()}
 function namedOffer(type,pinks,n){
   const first=!lootMem.first[type],p=LOOT.namedPink+LOOT.pinkStep*(lootMem.dry[type]||0),out=[];let pink=false;
   for(let i=0;i<n;i++){let id=null;
     for(let tries=0;tries<6&&(!id||out.indexOf(id)>=0);tries++){
       const left=pinks.filter(x=>!owned(x)&&out.indexOf(x)<0); // pinks you already have never drop again: you get a normal roll instead
       if(left.length&&rng()<p){id=pick(left)}
-      else id=(first&&i===0)||rng()<LOOT.namedBlue?blueOrGreen():pick(UNCOMMONS.length?UNCOMMONS:COMMONS)}
-    if(ITEMS[id].rar==='named')pink=true;out.push(id)}
+      else id=(first&&i===0)||rng()<LOOT.namedBlue&&blueReady(type)?blueOrGreen():pick(UNCOMMONS.length?UNCOMMONS:COMMONS)}
+    if(ITEMS[id].rar==='named')pink=true;if(ITEMS[id].rar==='rare')blueTaken(type);out.push(id)}
   lootMem.first[type]=1;lootMem.dry[type]=pink?0:(lootMem.dry[type]||0)+1;saveLoot();return out}
 // Brother Malrec's chest (v0.131, owner Nov 27): no choosing. It holds one of his two pinks for your class (weapon or chest piece,
 // at random, never one you already have) plus a blue. Run him again for the other pink. With both owned: two blues (or greens).
@@ -382,7 +382,7 @@ function lootIds(m,zone,direct){
     if(m.lv>=LOOT.mobRareLv&&rng()<LOOT.mobRare*cave&&RARES.length)got.push(pick(RARES))}
   // Summon keys: only from that area's mobs, in that area (the zone check comes first, so the arena sim rolls nothing extra).
   const key=KEY_DROPS[zone]&&KEY_DROPS[zone][m.type];if(key&&rng()<KEY_CHANCE)got.push(key);
-  if(m.def.rare){const own=OWN_ITEM[m.type];got.push(rng()<LOOT.rareMobBlue?(own&&!owned(own)?own:blueOrGreen()):pick(UNCOMMONS))} // a rare always pays one item: green, sometimes its own blue
+  if(m.def.rare){const own=OWN_ITEM[m.type];const b=rng()<LOOT.rareMobBlue&&blueReady(m.type);if(b)blueTaken(m.type);got.push(b?(own&&!owned(own)?own:blueOrGreen()):pick(UNCOMMONS))} // a rare always pays one item: green, sometimes its own blue
   if(NAMED_PINKS[m.type])got.push(namedOffer(m.type,NAMED_PINKS[m.type](),1)[0]);
   // The Skeleton King's item waits in his chest; so does Brother Malrec's: one of his two pinks plus a blue (v0.131).
   const toChest=items=>{if(run.chest&&!direct){run.chest.items=items;return}got.push.apply(got,items)};

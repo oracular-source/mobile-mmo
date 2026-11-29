@@ -361,17 +361,10 @@ function drawMounted(pim,moving){
   lx.fillStyle='#2a2018';lx.fillRect(rx-(d<0?0:1),backY+1,2,2);lx.fillStyle='#0b0a0f';lx.fillRect(rx-(d<0?0:1),backY+3,3,1); // short leg, high stirrup (owner, Nov 28: long legs looked silly)
 }
 // Animation round (v0.211, owner OK'd all): the named moves play as cast frames (Bride's Wail, Pale Rat's call, Ironshell
-// tucking in); Old Scar's rend replaces every third bite; big hits: the wind-up and smear redrawn with the gleaming
-// colours (ROUND_FX.edge) brighter (tier 1) or white-gold (tier 2), plus an all-white flash frame, and where the tip is.
+// tucking in); Old Scar's rend replaces every third bite. (Enemy big-hit gleam taken out, v0.217: physical attacks stay physical.)
 Object.keys(ROUND_FX.casts).forEach(k=>{MOB_CAST_IMG[k]=MOB_CAST_IMG[k]||{};Object.keys(ROUND_FX.casts[k]).forEach(n=>{const C=ROUND_FX.casts[k][n],f=p=>({im:mk(p.rows,C.pal),ax:p.ax,by:p.by});MOB_CAST_IMG[k][n]={h:C.h.map(f),r:C.r.map(f),rt:C.rt}})});
 const MOB_REND_IMG={};Object.keys(ROUND_FX.rend).forEach(k=>{const R=ROUND_FX.rend[k];MOB_REND_IMG[k]={t:R.t,life:R.t.reduce((a,b)=>a+b,0),f:R.f.map(p=>({im:mk(p.rows,R.pal),ax:p.ax,by:p.by}))}});
-function hexMix(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),c=i=>Math.round(((A>>i)&255)+(((B>>i)&255)-((A>>i)&255))*t);return '#'+((1<<24)|(c(16)<<16)|(c(8)<<8)|c(0)).toString(16).slice(1)}
-Object.keys(ROUND_FX.edge).forEach(k=>{const P=MOB_POSES[k],o=MOB_POSE_IMG[k];if(!P||!o)return;const E=ROUND_FX.edge[k];
-  const tp=(to,t)=>{const q=Object.assign({},P.pal);E.split('').forEach(c=>{if(q[c])q[c]=hexMix(q[c],to,t)});return q};
-  const fr=(s,pal)=>({im:mk(P[s].rows,pal),ax:P[s].ax,by:P[s].by});
-  let tip=null;P.wind.rows.forEach((r,y)=>{if(tip)return;const x=r.split('').findIndex(c=>E.indexOf(c)>=0);if(x>=0)tip={x:x,y:y}}); // topmost gleaming pixel: the blade's tip, or the eye
-  o.big=[null,{wind:fr('wind',tp('#ffffff',0.45)),smear:fr('smear',tp('#ffffff',0.3))},{wind:fr('wind',tp('#fff6d8',0.75)),smear:fr('smear',tp('#fff6d8',0.55)),flash:fr('wind',tp('#ffffff',1))}];
-  o.tip=tip});
+
 function drawSprite(img,x,y,dir,bob,sit){
   const im=dir<0?img.f:img.c,w=img.w,h=img.h;
   // Round the position first, then offset by whole pixels: with an odd width (15) Math.round(x-w/2) flipped a pixel out of step with the camera, so sprites shook while walking sideways (v0.27.4).
@@ -619,7 +612,7 @@ function render(){
     const an=mobAnim(m),fim=img.steps?walkFrame(img,m.walk,mmv).im:img,fb=img.steps?0:(mmv?(Math.floor(m.walk*6)%2):0);
     const hp=howlFrame(m); // Greyfang's howl pose while he howls, running legs and all (js/anim.js)
     const pf=hp?null:poseFrame(m); // an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
-    if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){drawPose(pf,m.x,m.y+1,m.dir);if(pf.tipT)bigTipDraw(m,pf)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
+    if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf)drawPose(pf,m.x,m.y+1,m.dir);else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
     if(m.root>0){lx.fillStyle='#5e3e24';for(let i=-5;i<=5;i+=2)lx.fillRect(Math.round(m.x)+i,Math.round(m.y)-((i+Math.floor(time*3))%3===0?2:1),1,2);lx.fillStyle='#3f6b3a';lx.fillRect(Math.round(m.x)-4,Math.round(m.y)-3,1,1);lx.fillRect(Math.round(m.x)+4,Math.round(m.y)-2,1,1)}
     if(m.snare>0&&Math.floor(time*3)%2===0){lx.fillStyle='#5f9ea0';lx.fillRect(Math.round(m.x)-3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x)+3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x),Math.round(m.y)+1,1,1)}
     if(m.mark>0&&Math.floor(time*2)%2===0){lx.fillStyle='#ffb37a';const my=Math.round(m.y-img.h-4);lx.fillRect(Math.round(m.x),my,1,2);lx.fillRect(Math.round(m.x)-1,my+1,3,1)} // Hunter's Mark

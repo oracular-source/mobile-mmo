@@ -59,7 +59,7 @@ const enchCls=e=>e>=5?' ench5':e>=3?' ench3':'';     // the glow: faint at +3, s
 const repairCost=()=>{let c=0,any=false;Object.keys(inv.equip).forEach(sl=>{const w=inv.wear[sl]||0;if(w>0){any=true;c+=ITEMS[inv.equip[sl]].value*w/100}});return any?Math.max(1,Math.ceil(c)):0};
 // Loot memory (v0.97): which named you've killed at least once (first kill pays blue or better) and how many kills of each
 // have gone by without its pink (bad-luck protection). Saved per character.
-const lootMem=(function(){const d={first:{},dry:{}};try{const v=store.get(KEY('loot'),null);if(v){d.first=v.first||{};d.dry=v.dry||{}}}catch(e){}return d})();
+const lootMem=(function(){const d={first:{},dry:{},blueAt:{}};try{const v=store.get(KEY('loot'),null);if(v){d.first=v.first||{};d.dry=v.dry||{};d.blueAt=v.blueAt||{}}}catch(e){}return d})();
 const saveLoot=()=>store.set(KEY('loot'),lootMem);
 const spellMult=()=>1+stat('int')*STATS.int; // INT: spell damage and healing per point (stats pass: WIS's share moved to mana regen)
 const petMult=()=>1+stat('int')*STATS.pet;              // INT: +3% pet damage per point, same as spells (v0.209; was 2%)

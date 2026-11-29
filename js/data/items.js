@@ -255,7 +255,12 @@ const LOOT={
   caveX:1.5,                          // rat tunnel and crypt pay a little better (they used to double)
   rareMobBlue:0.3,                    // a rare mob drops one item: green, or blue this often
   namedPink:0.10,pinkStep:0.05,       // a named's own pink: 10%, +5% for every kill of it without one (resets when one drops)
+<<<<<<< Updated upstream
   namedBlue:0.25,                     // when the pink doesn't drop: blue this often, else green. First kill of each named: blue or better
+=======
+  blueCD:30,                          // minutes: after a named or rare drops a blue, it can't drop another for this long (v0.217)
+  namedBlue:0.33,                     // when the pink doesn't drop: blue this often, else green. First kill of each named: blue or better
+>>>>>>> Stashed changes
   wearDeath:10,                       // each death wears every worn item 10% (repair at any campfire); replaces the XP loss
   // Enchanting (v0.100, owner Nov 27): small sure steps, never fails. Owner: about 10% at +5, felt more than it's big
   // (the +N in the name, a glow at +3 and +5, a flash when it lands). Raise enchStep to make every step stronger.

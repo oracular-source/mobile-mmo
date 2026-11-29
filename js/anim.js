@@ -18,8 +18,7 @@ function animSwing(m,v){if(logMute)return;
   // no slash or floating fangs over you. The frames carry the lunge.
   if(P){m.swDur=P.t[1]+P.t[2]+P.t[3];m.swT=m.swDur;
     const R=MOB_REND_IMG[m.def.img];m.rendAt=null;if(R&&(m.bites=(m.bites||0)+1)%3===0){m.rendAt=time;m.swDur=R.life;m.swT=R.life} // Old Scar: every third bite he clamps on and shakes (looks only)
-    if(m.bigT===2)fxBits(v.x,v.y-2,['#e8e2d4','#a39a88','#ffffff'],7,22,6,0.6); // the biggest hit throws a little burst where it lands
-    m.bigT=0;return}
+    return}
   m.swDur=SWING;m.swT=SWING;
   if(m.def.bite)return; // a biter without its own frames yet: the lunge only, never floating fangs (physical attacks)
   fxo.push({k:'slash',x:v.x,y:v.y-8,ax:-dx/d,ay:-dy/d,t:0,life:0.16,col:m.def.slash||'#f2eee0'})}
@@ -104,18 +103,10 @@ function castFrame(m){const C=MOB_CAST_IMG[m.def.img];if(!C)return null;
   return null}
 function poseFrame(m){const cf=castFrame(m);if(cf)return cf;const P=MOB_POSE_IMG[m.def.img];if(!P||m.casting)return null;const t=P.t;
   if(m.swT>0&&m.rendAt!=null){const R=MOB_REND_IMG[m.def.img];let e=time-m.rendAt;for(let i=0;i<R.f.length;i++){if(e<R.t[i])return R.f[i];e-=R.t[i]}return R.f[R.f.length-1]}
-  if(m.swT>0){const e=(m.swDur||0)-m.swT;if(e<t[1]&&m.bigS&&P.big)return P.big[m.bigS].smear;if(e>=t[1])m.bigS=0;return e<t[1]?P.smear:e<t[1]+t[2]?P.hit:P.rec}
+  if(m.swT>0){const e=(m.swDur||0)-m.swT;return e<t[1]?P.smear:e<t[1]+t[2]?P.hit:P.rec}
   if(m.def.charge&&m.wind>0)return P.wind; // the boar lowering its head before a charge shows its head-down frame
-  if(m.near>0&&m.atk>0&&m.atk<t[0]&&m.aimX!==undefined){
-    // Big hits (v0.211, owner OK'd): the hit is rolled as the wind-up starts (mobPreRoll, js/combat.js), so the swing shows
-    // how hard it will land: tier 1 the edge gleams, tier 2 white-gold with a flash just before it lands. Plain otherwise.
-    if(P.big){const T=mobPreRoll(m);m.bigT=T;m.bigS=T;if(T){const B=P.big[T];return T===2&&m.atk<0.06?B.flash:Object.assign({tipT:T,tip:P.tip},B.wind)}}
-    return P.wind}
+  if(m.near>0&&m.atk>0&&m.atk<t[0]&&m.aimX!==undefined)return P.wind; // no gleam on physical attacks (owner, Nov 28): glow is for casters
   return null}
-// The little star of light on a big hit's blade tip (or a biter's eye) during the wind-up.
-function bigTipDraw(m,pf){const tp=pf.tip;if(!tp)return;const im=pf.im,x=Math.round(m.x)-(m.dir<0?im.w-1-pf.ax:pf.ax)+(m.dir<0?im.w-1-tp.x:tp.x),y=Math.round(m.y+1)-im.h+(pf.by||0)+tp.y;
-  const n=pf.tipT===2?2:1,a=0.6+0.4*Math.sin(time*30);lx.globalAlpha=a;lx.fillStyle=pf.tipT===2?'#fffbe8':'#fff6d8';
-  lx.fillRect(x-n,y,n*2+1,1);lx.fillRect(x,y-n,1,n*2+1);lx.globalAlpha=1}
 function mobAnim(m){let dx=0,dy=0;if(MOB_POSES[m.def.img])return{dx:0,dy:0}; // drawn frames move the body themselves
   const img=IMG[m.def.img],L=Math.min(6,Math.max(3,Math.round(((img&&img.w)||14)*0.18)));
   if(m.near>0&&m.atk>0&&m.atk<0.3&&m.aimX!==undefined){const k=(0.3-m.atk)/0.3,ax=m.aimX-m.x,ay=m.aimY-m.y,d=Math.hypot(ax,ay)||1;dx-=ax/d*k;dy-=ay/d*k} // the wind-up: leans back a pixel
