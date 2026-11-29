@@ -492,6 +492,13 @@ function applyAbility(a,t,fromHide){
   if(applyAbilityCore(a,t,fromHide)==='miss')return;
   pinkTricks(a,t,before);
 }
+// Follow-up hits waiting to land (Rogue Stab's second dagger). Skipped if the mob died or left (zone change).
+let lateHits=[];
+function tickLateHits(dt){if(!lateHits.length)return;
+  for(const h of lateHits)h.wait-=dt;
+  const due=lateHits.filter(h=>h.wait<=0);lateHits=lateHits.filter(h=>h.wait>0);
+  for(const h of due){const t=h.t;if(!t||t.dead||!mobs.includes(t))continue;
+    hitMob(t,at(h.a.dmg)*rr(0.85,1.15)*(1-t.def.armor)*h.mult,'direct',h.a.name)}}
 function applyAbilityCore(a,t,fromHide){
   animPlayer(a,t); // looks only (js/anim.js): the body's attack or cast pose
   netCast(a,t); // multiplayer: the others see the move: pose, beam, swing arc (js/net.js; does nothing when not connected)
@@ -521,6 +528,10 @@ function applyAbilityCore(a,t,fromHide){
     if(a.spread){ // Whirling Flurry (Monk fork): the punches go round every mob next to you, your target first
       const list=[t].concat(mobs.filter(m=>m!==t&&!m.dead&&dist(m,player)<=a.spread));
       for(let h=0;h<a.hits;h++){const m=list.filter(o=>!o.dead)[h%Math.max(1,list.filter(o=>!o.dead).length)];if(!m)break;hitMob(m,at(a.dmg)*rr(0.85,1.15)*(1-m.def.armor)*mult,'direct',a.name)}}
+    // Rogue Stab (owner, Nov 28): with a beat, the hits after the first land that many seconds apart (lateHits, ticked in update),
+    // each with its own damage roll, crit and number, so the two daggers read as two blows.
+    else if(a.beat){hitMob(t,at(a.dmg)*rr(0.85,1.15)*(1-t.def.armor)*mult*x,'direct',a.name);
+      for(let h=1;h<(a.hits||1);h++)lateHits.push({t,wait:a.beat*h,a,mult:mult*x})}
     else for(let h=0;h<(a.hits||1)&&!t.dead;h++)hitMob(t,at(a.dmg)*rr(0.85,1.15)*(1-t.def.armor)*mult*x,a.shatter?'shatter':'direct',a.name);
     if(a.melee)bladesong(t); // Bladesong (Bard fork): melee also nicks a mob beside the target
     if(a.weak&&!t.dead)weaken(t,a.weak,a.weakT); // Judgment (Cleric fork)

@@ -213,7 +213,9 @@ const BOTS={
         if(!hidden()){if(B.can('hide'))B.use('hide');return}
         if(B.hp()<0.8&&st.reset){B.stop();player.sit=true;return}
         st.reset=false;player.sit=false;
-        if(B.near(t,14)&&B.can('backstab'))B.use('backstab',t);return}
+        if(B.near(t,14)&&B.can('backstab')){B.use('backstab',t);return}
+        // (v0.226) Hidden beside a mob that's already in the fight with Backstab still cooling down: Stab, don't stand and wait.
+        if(fight.includes(t)&&dist(player,t)<=18&&!B.ready('backstab')&&B.can('stab'))B.use('stab',t);return}
       // Version B: after Evade, Hide right away so the mob walks home.
       if(st.escape){if(B.can('hide')){B.use('hide');st.escape=false;st.reset=true}return}
       B.near(t,14);
@@ -226,7 +228,9 @@ const BOTS={
       // 2b. Blind fork (v0.163): with a second mob on you, Blind the extra and fight the target alone.
       if(ABI.gouge&&ABI.gouge.blind&&B.can('gouge')){const ex=on.find(m=>m!==t&&!m.def.boss&&dist(player,m)<=18);if(ex){B.use('gouge',ex);player.target=t;return}}
       // 3. Gouge, then Backstab. Against a boss, save Gouge to break its bolt (the counter rule uses it when the cast starts).
-      if(!t.def.boss&&B.can('gouge')){B.use('gouge',t);return}
+      // (v0.226) With Blind, Gouge on the target while another mob is awake blinds it instead of stunning (no Backstab after): skip it.
+      const blinds=ABI.gouge&&ABI.gouge.blind&&mobs.some(m=>m!==t&&!m.dead&&m.state==='chase'&&!(m.mez>0));
+      if(!t.def.boss&&!blinds&&B.can('gouge')){B.use('gouge',t);return}
       // 4. Rend.
       if(!B.dot(t,'rend')&&B.can('rend')){B.use('rend',t);return}
       // 5. Stab.

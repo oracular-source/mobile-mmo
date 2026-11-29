@@ -43,6 +43,7 @@ function update(dt){
         else if(a.mana&&player.mp<manaCost(a)){log('Not enough mana.','#ff8a80')}
         else{player.mp-=manaCost(a);player.cds[a.id]=cdFor(a);applyAbility(a,t)}}}
     player.gcd=Math.max(0,player.gcd-dt);
+    tickLateHits(dt); // Rogue Stab's second dagger (js/combat.js)
     for(const k in player.cds)player.cds[k]=Math.max(0,player.cds[k]-dt);
     // Auto-cast: whenever your target is in range, the main spell repeats when it's ready, even if the mob hasn't noticed you
     // (v0.33.3, owner: run past and hit things). Not from Hide (a Rogue's Backstab opener) or Feign Death and not on a sleeping mob.
