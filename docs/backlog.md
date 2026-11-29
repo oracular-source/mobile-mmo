@@ -154,3 +154,5 @@ Value: H/M/L. Effort: S/M/L. Phase: when it fits.
 | **Full map cleanup** (owner, Nov 19, later): another pass on the full map screen after v0.42's tidy; the minimap stays as is (fun to have). Owner to bring notes | M | S | later (UI chat) |
 | **Spell order as a setting** (owner, Nov 18): v0.29.1 put the first spells on top (main top left) because the thumb rests high on the owner's phone. Maybe a Settings choice: first spells on top or on the bottom. Low need since Arrange already moves anything | L | S | with the settings cleanup |
 | **Classic controls (parked)** (owner, Nov 18): the old fan of round buttons was removed from Settings in v0.29.1; the code is in git history (v0.28.1, `js/ui.js`). Touch base later on whether any part of it is worth keeping; owner doubts it | L | S | someday |
+
+- **Attack speed grows with level (owner, Nov 28, back burner):** swings get a little quicker as you level (maybe the Monk most). | M | M | back burner |
