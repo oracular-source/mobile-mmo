@@ -1290,3 +1290,15 @@ One seed per fight (the full 10-seed run takes about 10 minutes a class on the b
 | Bard | 13.8 / 13.4 | 12 / 12 | lost | lost | lost |
 
 **Pace:** every class lands in 8.5–15.7 min (most 10–14), inside the 10–15 target (sim runs are a best case on walking, a worst case on retries). **Balance chat:** the Prior with his two dead is now a real wall for Warrior, Rogue, Shadow Knight, Bard and sometimes the Wizard, though the owner wants him forgiving; the Bellringer stops seven classes; Malrec still beats six (Cleric in ~15 s, as in v0.63). Shaman, Ranger and Enchanter never die.
+
+## v0.225 balance gaps (Nov 28, one seed each, climb to Malrec)
+| Class | Run | Before | After |
+|---|---|---|---|
+| Enchanter | gear, side A / B | 5.7 h / 5.2 h (monastery 13.3 / 8.1 min) | 4.3 h / 4.4 h (6.7 / 6.8 min) |
+| Shaman | gear, side A / B | 5.0 h / 4.9 h (gear speed-up 8% / 4%) | 4.5 h / 4.5 h (20% / 13%); no gear unchanged 5.4 / 5.1 h |
+| Wizard | naked vs Malrec alone, 6 seeds a side | 0 of 12 | 6 of 12 |
+| Wizard | gear, hours to Malrec | 7.7 h (52 deaths, lost Malrec many laps) | 3.7 h (1 death) |
+| Druid | naked, no choices | 30.2 h, 263 deaths, no win | 6.9 h, 17 deaths, Malrec beaten |
+| Druid | naked side A / B | 7.4 h / 24.7 h | 5.3 h / 6.5 h |
+| Druid | gear side A / B | 4.3 h / 4.3 h | 4.5 h / 4.5 h (monastery 7.1 min) |
+| Bard | gear, hours / monastery A | 5.8 h / 9.2 min | 5.5 h / 6.6 min |

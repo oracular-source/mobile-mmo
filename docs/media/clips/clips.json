@@ -3408,5 +3408,25 @@
   "lane": "mounts",
   "note": "Answered Nov 28: all seats look right, trot legs keep up, paddock fine, keep the new stable heads, 1.6x is good for now.",
   "answered": true
+ },
+ {
+  "title": "v0.225 balance gaps: what changed",
+  "version": "v0.225",
+  "date": "2026-11-28",
+  "tag": "Balance",
+  "lane": "balance",
+  "note": "Mostly bots that played badly, not weak classes (sim numbers, one run each, gear on unless it says naked). ENCHANTER: sat to let pets work while its target slept out of reach, and waited out leftover charms. Side A 5.7 to 4.3 h, side B 5.2 to 4.4 h, monastery 13 to 7 min. SHAMAN: its gear gave WIS but all its damage is INT. Its items now lean INT, and INT counts double for it. Gear now speeds it up 13 to 20% (was 4 to 8%), 4.5 h with gear, no-gear unchanged. WIZARD: spammed Shatter at a target out of range, ran out of mana with no rest. Bot fixed, Frost Bolt 6 to 5 mana, Mana Shield blocks 2 damage per mana (was 1). Naked now beats Malrec about half its tries (never before); geared wins every time, 7.7 to 3.7 h. DRUID: naked it never beat Malrec (30 h, 263 deaths): it never got far enough away to heal and never cast Barkskin. Fixed: naked 6.9 h and wins, geared 4.5 h. BARD: waited for slept mobs to walk over. Now fights the awake one first: monastery 9 to 6.5 min, 5.8 to 5.5 h. Every class with gear now lands about 3.6 to 5.5 h to Malrec."
+ },
+ {
+  "title": "Balance: questions",
+  "version": "v0.225",
+  "date": "2026-11-28",
+  "tag": "Balance",
+  "lane": "balance",
+  "note": "Answer any of these in chat (keep / change / skip is fine).",
+  "ask": [
+   "Shaman: each INT point now counts double for the Shaman only (its whole kit runs on INT). Keep that, or would you rather no class gets special scaling (then the item swap alone gives a smaller gain, 8% to 12%)?",
+   "Wizard: with gear it now reaches Malrec in 3.7 h, at the fast edge next to the Rogue (average about 4.5 h). Leave it, or slow its early levels a little in a later pass?"
+  ]
  }
 ]
