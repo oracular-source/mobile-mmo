@@ -3,6 +3,111 @@
  "title": "Animation lane",
  "clips": [
   {
+   "file": "v0.236-cleric-swat.gif",
+   "title": "Cleric: sideways swat is his real attack",
+   "version": "v0.236",
+   "date": "2026-11-29",
+   "tag": "Character",
+   "lane": "animation",
+   "note": "Your approved swat is now the Cleric's normal melee attack. The ?swat switch is gone. The Paladin keeps the pummel."
+  },
+  {
+   "file": "v0.236-paladin-pummel.gif",
+   "title": "Paladin: smash stops halfway",
+   "version": "v0.236",
+   "date": "2026-11-29",
+   "tag": "Character",
+   "lane": "animation",
+   "note": "The strike now stops level and straight at chest height. It lands on a small monster's head or the middle of a tall one, not the ground."
+  },
+  {
+   "file": "v0.236-rogue-double-stab.gif",
+   "title": "Rogue: double stab with hands swapped",
+   "version": "v0.236",
+   "date": "2026-11-29",
+   "tag": "Character",
+   "lane": "animation",
+   "note": "The back hand stabs forward first, then the near hand lifts its dagger and stabs down in reverse grip. The stabs land 0.42 s apart (filmed with a Parrying Dagger in the off hand)."
+  },
+  {
+   "file": "v0.236-greyfang-bite.gif",
+   "title": "Greyfang: bites the face and neck",
+   "version": "v0.236",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Bigger lunge: neck stretches, forelegs land on your chest, and the jaws clamp at your face and neck. The bite lands about 7 px further in than the old nose boop."
+  },
+  {
+   "file": "v0.236-boar-death.gif",
+   "title": "Boar death: no hoof pixels",
+   "version": "v0.236",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "The brown hoof poke under the rump is gone. The legs fold away and the body lies flat. Same length as before."
+  },
+  {
+   "file": "v0.236-blightwolf-death.gif",
+   "title": "Blight wolf death: mouth closes",
+   "version": "v0.236",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "On the last frame the jaw closes the same way Old Scar's does, and the eye shuts."
+  },
+  {
+   "file": "v0.236-prior-lantern.gif",
+   "title": "Drowned Prior: lantern stays upright, warm flame",
+   "version": "v0.236",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "The lantern now hangs upright through the whole swing (it moves but never turns), swung underarm onto you. The flame and its light pool are warm and flicker like fire."
+  },
+  {
+   "file": "v0.236-magician-bolt.mp4",
+   "title": "Magician: bolt leaves the staff head",
+   "version": "v0.236",
+   "date": "2026-11-29",
+   "tag": "Spell",
+   "lane": "animation",
+   "note": "Bolts now start at the staff's head as it's drawn on the cast frame, fly to the target's middle and follow it, so they always land. The beetle bobs here to show the tracking."
+  },
+  {
+   "file": "v0.236-caster-bolts.mp4",
+   "title": "Every caster's bolts from the staff",
+   "version": "v0.236",
+   "date": "2026-11-29",
+   "tag": "Spell",
+   "lane": "animation",
+   "note": "Wizard Frost Bolt and Fireball, Necromancer Lifetap, Druid Thornlash, Shadow Knight Siphon (from the hand). Also Cleric, Enchanter and Paladin. Damage and timing are unchanged."
+  },
+  {
+   "file": "v0.236-draft-corpse-hands.gif",
+   "title": "Draft: hands pull the shambling corpse under",
+   "version": "v0.236",
+   "date": "2026-11-29",
+   "tag": "Draft: animation round",
+   "lane": "animation",
+   "note": "Draft only, still off in the game (open with ?hands to see it). Three bony hands rise at its feet, grab the shins and drag it under with a puff of dirt. It runs 1.3 s, a bit longer than today's sink."
+  },
+  {
+   "title": "Art round v0.235: questions",
+   "version": "v0.236",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Answer any of these in chat (keep / change / skip is fine).",
+   "ask": [
+    "Rogue: the back hand stabs forward with the Parrying Dagger (or a fist if he has none), then the near hand stabs down with his main dagger. Each dagger stays in the hand that already holds it. Is that right, or should the main dagger do the forward stab?",
+    "Once you OK the Rogue, the Build chat turns on the two hits, 0.42 s apart. Go?",
+    "Corpse hands draft: put it in the game in place of the sink, change it, or skip?",
+    "Drowned Prior: while he charges his drowned grasp spell, the lantern still glows ghostly green (that's the spell charging). Keep it, or make that warm too?",
+    "Damage numbers still pop when the spell goes off, a split second before the bolt lands. Keep that, or wait for the bolt to land?"
+   ]
+  },
+  {
    "title": "Drowned Prior: lantern swing",
    "version": "v0.230",
    "date": "2026-11-29",
