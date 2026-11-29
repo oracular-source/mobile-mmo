@@ -1,5 +1,37 @@
 [
  {
+  "file": "v0.212-gleam-bard.gif",
+  "title": "Rapier lands at its tip",
+  "version": "v0.212",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced). Owner (Nov 28): the glow shows only as the weapon lands (none while it is raised), on its head where it hits, bigger for bigger hits; a crit is simply one size bigger (no glint). The pinpoint now sits where the rapier tip actually touches the enemy."
+ },
+ {
+  "file": "v0.212-gleam-paladin.gif",
+  "title": "Mace: glow and ring where it lands",
+  "version": "v0.212",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced). Owner (Nov 28): the glow shows only as the weapon lands (none while it is raised), on its head where it hits, bigger for bigger hits; a crit is simply one size bigger (no glint). The glow and the thud ring sit on the mace head at the moment it hits."
+ },
+ {
+  "file": "v0.212-gleam-warrior.gif",
+  "title": "Sword: glow as it lands",
+  "version": "v0.212",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced). Owner (Nov 28): the glow shows only as the weapon lands (none while it is raised), on its head where it hits, bigger for bigger hits; a crit is simply one size bigger (no glint). No glow while the sword is raised; it lights on the blade as it lands, with the slash mark."
+ },
+ {
+  "file": "v0.212-gleam-rogue.gif",
+  "title": "Dagger: glow as it lands",
+  "version": "v0.212",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced). Owner (Nov 28): the glow shows only as the weapon lands (none while it is raised), on its head where it hits, bigger for bigger hits; a crit is simply one size bigger (no glint). Same rule for the dagger."
+ },
+ {
   "file": "v0.211-dev-mount.gif",
   "title": "DEV mount: riding the chestnut",
   "version": "v0.211",

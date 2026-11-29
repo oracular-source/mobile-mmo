@@ -245,7 +245,7 @@ function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.pos
   player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:null};
   // Weapon aura in the class colour on every weapon hit, never bare-handed (owner, Nov 28); no aura on the Bard's rapier
   // draw (at his hip it read as a red orb). How big it gleams is set a moment later by the hit itself (swingHit).
-  if(phys&&!(a.beam&&!a.shot)&&weaponShown()&&CLS!=='bard')player.aura={t0:time,tier:0,crit:false};
+  if(phys&&!(a.beam&&!a.shot)&&weaponShown()&&CLS!=='bard'){const T=player.pose.T||PPOSE[k];player.aura={t0:time,tier:0,w:T[0]}} // w: the wind-up; the glow only shows from the strike on (owner, v0.210)
   if(phys){const T=player.pose.T||PPOSE[k];player.swing={t0:time,wk:swingKind(a),del:T[0]+(a.shot&&hasBow()?ARROW_T:0),hits:[]}}
   if(k==='cast'&&!(a.cast>0)&&!a.melee)player.flash={a:a,t0:time}; // instant spell: a short glow at the staff tip, sized by its mana
   if(main||!a.melee||bareHanded())return; // plain main attack; spells keep their own looks; bare-handed punches stay plain (owner, Nov 28)
@@ -282,19 +282,17 @@ function castGlowDraw(o){const c=(o||player).castTip;if(!c)return;const p=c.p,T=
 // lights a very small soft glow round the weapon's head in the class colour. It rises through the wind-up, peaks on the
 // strike and fades. Tiny on purpose: it happens constantly; it can grow later (big hits, the gleam idea on the board).
 const AURA={r:3,a:0.55,t:PPOSE.main[0]+PPOSE.main[1]+0.12}; // radius px, peak strength, seconds (a normal hit)
-// Big-hit gleam (character lane, owner Nov 27-28: "a big hit gleams brighter on the wind-up, like a RuneScape XP drop").
-// The hit is already rolled when the swing starts, so the aura knows how big it will be: a normal hit keeps the tiny
-// aura; a big hit (GLEAM tier 1) glows wider and brighter with a white core; the biggest (tier 2) adds a small cross of
-// light. A crit adds a quick four-point glint at the peak. It peaks as the weapon lands, then fades.
+// Big-hit gleam (character lane, owner Nov 27-28): the glow on the weapon sized by the hit. Owner (v0.210): it shows only
+// as the weapon lands (nothing while it's raised in the wind-up), on abilities too: a normal hit keeps the tiny aura; a big
+// hit (GLEAM tier 1) glows wider and brighter with a white core; the biggest (tier 2) adds a small cross of light. A crit
+// is one size bigger (no separate glint).
 const GLEAM={r:[3,5,7],a:[0.55,0.8,1],t:[1,1.25,1.5]};
 const auraT=au=>AURA.t*GLEAM.t[(au&&au.tier)||0];
 function auraDraw(o){const c=(o||player).atkTip;if(!c)return;const T=c.tier||0,p=Math.min(1,c.p),r=GLEAM.r[T];
-  const s=T?(p<0.3?p/0.3:1-(p-0.3)/0.7):Math.sin(Math.PI*p); // a big hit swells fast on the wind-up and peaks as it lands
+  const s=c.w!=null?1-p:Math.sin(Math.PI*p); // yours: shown from the strike on, brightest as it lands, then fading; others' still rise and fall
   lx.globalCompositeOperation='lighter';lx.globalAlpha=GLEAM.a[T]*s;lx.drawImage(castGlowStamp(r,c.col),c.x-r,c.y-r);lx.globalCompositeOperation='source-over';
   if(T>=1){lx.globalAlpha=Math.min(1,s*1.3);lx.fillStyle='#fffbe8';lx.fillRect(c.x,c.y,1,1);
     if(T===2&&s>0.4){lx.globalAlpha=Math.min(1,(s-0.4)*2.5);lx.fillRect(c.x-1,c.y,3,1);lx.fillRect(c.x,c.y-1,1,3)}}
-  if(c.crit&&p>0.15&&p<0.55){const g=1-Math.abs(p-0.35)/0.2,n=T===2?3:2;lx.globalAlpha=Math.max(0,g);lx.fillStyle='#fffbe8'; // crit glint
-    for(let i=2;i<=n+1;i++){lx.fillRect(c.x-i,c.y,1,1);lx.fillRect(c.x+i,c.y,1,1);lx.fillRect(c.x,c.y-i,1,1);lx.fillRect(c.x,c.y+i,1,1)}}
   lx.globalAlpha=1}
 
 // ---------- Impacts: one per weapon, growing with the hit (character lane, owner Nov 28) ----------
@@ -312,7 +310,8 @@ function hitTier(m,dmg){const n=normHit(m),r=n>0?dmg/n:1;return r>=2.4?2:r>=1.45
 // Called by hitMob for each of your direct hits. Only weapon swings that just started (this same moment) count.
 function swingHit(m,dmg,crit){const s=player.swing;if(!s||s.t0!==time||!s.wk||logMute)return;
   let tier=hitTier(m,dmg);if(impForce){tier=impForce.tier;crit=!!impForce.crit}
-  const au=player.aura;if(au&&au.t0===time){au.tier=Math.max(au.tier,tier);au.crit=au.crit||crit}
+  if(crit)tier=Math.min(2,tier+1); // a crit is simply a bigger hit, one size up (owner, v0.210: no separate crit glint)
+  const au=player.aura;if(au&&au.t0===time)au.tier=Math.max(au.tier,tier);
   const n=s.hits.filter(x=>x===m).length;s.hits.push(m); // Flurry and the like: the second punch lands a beat later
   const dx=m.x-player.x,dy=m.y-player.y,d=Math.hypot(dx,dy)||1,img=IMG[m.def.img],h=Math.min(22,(img&&img.h)||14);
   const w=Math.min(10,((img&&img.w)||12)>>1),near={fist:1,mace:1,rapier:1,dagger:0.5}[s.wk]||0; // fists, mace heads and the rapier's tip land on the near side; cuts and stabs mid-body
@@ -322,7 +321,10 @@ const SPEAR_RING=[[[0,-1],[1,0],[0,1],[-1,0]],[[-1,-2],[0,-2],[1,-2],[2,-1],[2,0
   [[-1,-3],[0,-3],[1,-3],[2,-2],[3,-1],[3,0],[3,1],[2,2],[1,3],[0,3],[-1,3],[-2,2],[-3,1],[-3,0],[-3,-1],[-2,-2]]];
 const IMP_LIFE={fist:[0.28,0.38,0.48],sword:[0.22,0.26,0.32],dagger:[0.2,0.24,0.3],rapier:[0.18,0.24,0.3],mace:[0.24,0.32,0.44],spear:[0.24,0.3,0.36],bow:[0.45,0.55,0.7]};
 const ipx=(x,y)=>lx.fillRect(Math.round(x),Math.round(y),1,1);
-function impDraw(f){if(f.t<0)return;const p=Math.min(1,f.t/f.life),T=f.tier,x=f.m.x+f.ox,y=f.m.y+f.oy,fade=Math.max(0,1-p);
+function impDraw(f){if(f.t<0)return;
+  // Rapier and mace land where the weapon's tip actually is on the strike frame (owner, v0.210), kept inside the body.
+  if(!f.fix){f.fix=1;const pt=player.poseTip;if(pt&&(f.wk==='rapier'||f.wk==='mace')){const img=IMG[f.m.def.img],w=((img&&img.w)||12)>>1,h=(img&&img.h)||14;
+    f.ox=Math.max(-w+1,Math.min(w-1,pt.x-f.m.x));f.oy=Math.max(-h+2,Math.min(-1,pt.y-f.m.y))}}const p=Math.min(1,f.t/f.life),T=f.tier,x=f.m.x+f.ox,y=f.m.y+f.oy,fade=Math.max(0,1-p);
   // Owner (Nov 28, v0.206): everything starts small at the normal size and works its way up.
   if(f.wk==='fist'){ // a dust puff: specks burst out and drift up; bigger hits throw more, farther, and a ring at the feet
     const n=[4,8,12][T],R=[2.5,5,8][T];

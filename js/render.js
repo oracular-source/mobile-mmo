@@ -186,7 +186,8 @@ function armed(im,pf,cls,wid){const type=ITEMS[wid].wt,look=ITEMS[wid].look,T=WE
   const gs=pf.g&&pf.g.s,o=withWeapon(im,gs,wp);o.fo=im.fo;o.steps=im.steps.map(st=>withWeapon(st,gs,wp));o.poses={};
   Object.keys(im.poses).forEach(k=>{o.poses[k]=im.poses[k].map((p,i)=>{const m=pf.pg&&pf.pg[k]&&pf.pg[k][i],a=withWeapon(p.im,m,wp,bw);
     // tip: the top of the weapon (grip spot moved up by the grip row; poses hold it upright), where the channel glow sits
-    return{im:a,ax:p.ax+(a.pad||0),tip:m?[m[0]+(a.pad||0),m[1]+(a.h-p.im.h-(a.by||0))-L[1]]:null,legs:p.legs.map(l=>withWeapon(l,m,wp,bw))}})});
+    const r=m&&(m[2]||0)*Math.PI/180; // head: where the weapon's head really is at its angle (the gleam and tip impacts use it, owner v0.210)
+    return{im:a,ax:p.ax+(a.pad||0),tip:m?[m[0]+(a.pad||0),m[1]+(a.h-p.im.h-(a.by||0))-L[1]]:null,head:m?[m[0]+(a.pad||0)+Math.round(Math.sin(r)*L[1]),m[1]+(a.h-p.im.h-(a.by||0))-Math.round(Math.cos(r)*L[1])]:null,legs:p.legs.map(l=>withWeapon(l,m,wp,bw))}})});
   return o}
 // Walk cycle for pictures that have step frames: stand, left foot up, stand, right foot up (body rises on steps).
 // Copy the walk frame's legs (bottom 5 rows, standing columns 0-10) into a pose frame; sh = pose column minus standing column.
@@ -488,12 +489,15 @@ function render(){
         else{tx=Math.round(player.x)+player.dir*6;ty=Math.round(player.y)-10}
         player.castTip={x:tx,y:ty,p:player.cast?Math.min(1,player.cast.time/ga.cast):1-flE/FLASH_T,col:ga.col,tier:glowTier(ga)}}
       // Weapon aura on a basic attack (js/anim.js auraDraw): at the weapon's tip in the pose, or the fist / in front of the body.
+      // Where the weapon's tip is in this pose frame: impacts that land at the tip (rapier, mace) read it (js/anim.js impDraw).
+      player.poseTip=null;const ph=pp&&(pp.head||pp.tip);if(ph&&!player.sit){const im=moving&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(player.x)-(player.dir<0?im.w-1-pp.ax:pp.ax),dy=Math.round(player.y+1)-im.h+(pp.by||0)+(im.by||0);
+        player.poseTip={x:player.dir<0?dx+im.w-1-ph[0]:dx+ph[0],y:dy+ph[1]}}
       player.atkTip=null;const au=player.aura,auE=au?time-au.t0:9;if(auE>=auraT(au))player.aura=null;
-      if(au&&auE<auraT(au)&&!player.sit&&!player.cast){let tx,ty;
-        if(pp&&pp.tip){const im=moving&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(player.x)-(player.dir<0?im.w-1-pp.ax:pp.ax),dy=Math.round(player.y+1)-im.h+(pp.by||0)+(im.by||0);
+      if(au&&pp&&auE>=(au.w||0)&&auE<auraT(au)&&!player.sit&&!player.cast){let tx,ty;
+        if(player.poseTip){tx=player.poseTip.x;ty=player.poseTip.y}else if(pp&&pp.tip){const im=moving&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(player.x)-(player.dir<0?im.w-1-pp.ax:pp.ax),dy=Math.round(player.y+1)-im.h+(pp.by||0)+(im.by||0);
           tx=player.dir<0?dx+im.w-1-pp.tip[0]:dx+pp.tip[0];ty=dy+pp.tip[1]}
         else{tx=Math.round(player.x)+player.dir*7;ty=Math.round(player.y)-8}
-        const cw=CLASS_WEAPON[CLS];player.atkTip={x:tx,y:ty,p:auE/auraT(au),col:cw&&cw[1]||'#ffd27a',tier:au.tier,crit:au.crit}}
+        const cw=CLASS_WEAPON[CLS];player.atkTip={x:tx,y:ty,p:(auE-(au.w||0))/(auraT(au)-(au.w||0)),col:cw&&cw[1]||'#ffd27a',tier:au.tier,w:au.w||0}}
       if(player.buffs.stance>0&&Math.floor(time*4)%2===0){lx.fillStyle='#c9a227';lx.fillRect(Math.round(player.x)-7,Math.round(player.y)-12,1,1);lx.fillRect(Math.round(player.x)+7,Math.round(player.y)-12,1,1)}
       if(player.buffs.bark>0&&Math.floor(time*4)%4===0){lx.fillStyle='#a07850';lx.fillRect(Math.round(player.x)-6,Math.round(player.y)-10,1,1);lx.fillRect(Math.round(player.x)+6,Math.round(player.y)-6,1,1)}
       if(player.buffs.aura>0){lx.fillStyle='#ffd27a';for(let a=0;a<16;a++){if((a+Math.floor(time*8))%2)continue;const an=a/16*Math.PI*2;lx.fillRect(Math.round(player.x+Math.cos(an)*8),Math.round(player.y-7+Math.sin(an)*10),1,1)}}
