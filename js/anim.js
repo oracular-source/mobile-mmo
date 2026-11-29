@@ -16,13 +16,9 @@ function animSwing(m,v){if(logMute)return;
   const dx=v.x-m.x,dy=v.y-m.y,d=Math.hypot(dx,dy)||1,P=MOB_POSES[m.def.img];m.swx=dx/d;m.swy=dy/d;
   // Physical attacks (owner, Nov 27): a mob with drawn attack frames shows the swing or the bite with its own body,
   // no slash or floating fangs over you. The frames carry the lunge.
-<<<<<<< HEAD
   if(P){m.swDur=P.t[1]+P.t[2]+P.t[3];m.swT=m.swDur;
     const R=MOB_REND_IMG[m.def.img];m.rendAt=null;if(R&&(m.bites=(m.bites||0)+1)%3===0){m.rendAt=time;m.swDur=R.life;m.swT=R.life} // Old Scar: every third bite he clamps on and shakes (looks only)
     return}
-=======
-  if(P){m.swDur=P.t[1]+P.t[2]+P.t[3];m.swT=m.swDur;return}
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
   m.swDur=SWING;m.swT=SWING;
   if(m.def.bite)return; // a biter without its own frames yet: the lunge only, never floating fangs (physical attacks)
   fxo.push({k:'slash',x:v.x,y:v.y-8,ax:-dx/d,ay:-dy/d,t:0,life:0.16,col:m.def.slash||'#f2eee0'})}
@@ -35,10 +31,7 @@ function petOff(e){if(!(e.swT>0))return{dx:0,dy:0};const p=1-e.swT/(e.swDur||SWI
 function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
   if(m.def.death==='bones'){boneCollapse(m,img);return}
   if(m.def.death==='flip'&&MOB_DEATH_IMG[m.def.img]){const k=m.def.img,vs=[k,k+'_2',k+'_3'].filter(v=>MOB_DEATH_IMG[v]),D=MOB_DEATH_IMG[vs[Math.floor(Math.random()*vs.length)]]; // cultists have 2 more deaths, picked at random (looks only, so Math.random, not the game's dice)
-<<<<<<< HEAD
     if(m.def.end)fxo.push({k:'dim',x:m.x,y:m.y,t:0,life:2.6}); // Malrec: the room dims as he falls (owner, Nov 28)
-=======
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
     fxo.push({k:'flip',D:D,x:m.x,y:m.y+1-(m.def.float?6:0),dir:m.dir,t:0,life:D.t.reduce((a,b)=>a+b,0)});return} // a family death drawn as frames (rats, beetles, boar, wisp, cultists); a floating wisp dies where it hovers
   if(m.def.float)return;
   fxo.push({k:'fall',img:img,x:m.x,y:m.y+1,dir:m.dir,t:0,life:0.55});fxBits(m.x,m.y-1,['#6e6458','#8a7f70','#5a5248'],8,16,4,0.9)}
@@ -109,16 +102,10 @@ function castFrame(m){const C=MOB_CAST_IMG[m.def.img];if(!C)return null;
   if(m.cpK){const A=C[m.cpK];let e=time-m.cpAt;for(let i=0;i<A.r.length;i++){if(e<A.rt[i])return A.r[i];e-=A.rt[i]}m.cpK=null}
   return null}
 function poseFrame(m){const cf=castFrame(m);if(cf)return cf;const P=MOB_POSE_IMG[m.def.img];if(!P||m.casting)return null;const t=P.t;
-<<<<<<< HEAD
   if(m.swT>0&&m.rendAt!=null){const R=MOB_REND_IMG[m.def.img];let e=time-m.rendAt;for(let i=0;i<R.f.length;i++){if(e<R.t[i])return R.f[i];e-=R.t[i]}return R.f[R.f.length-1]}
   if(m.swT>0){const e=(m.swDur||0)-m.swT;return e<t[1]?P.smear:e<t[1]+t[2]?P.hit:P.rec}
   if(m.def.charge&&m.wind>0)return P.wind; // the boar lowering its head before a charge shows its head-down frame
   if(m.near>0&&m.atk>0&&m.atk<t[0]&&m.aimX!==undefined)return P.wind; // no gleam on physical attacks (owner, Nov 28): glow is for casters
-=======
-  if(m.swT>0){const e=(m.swDur||0)-m.swT;return e<t[1]?P.smear:e<t[1]+t[2]?P.hit:P.rec}
-  if(m.def.charge&&m.wind>0)return P.wind; // the boar lowering its head before a charge shows its head-down frame
-  if(m.near>0&&m.atk>0&&m.atk<t[0]&&m.aimX!==undefined)return P.wind;
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
   return null}
 function mobAnim(m){let dx=0,dy=0;if(MOB_POSES[m.def.img])return{dx:0,dy:0}; // drawn frames move the body themselves
   const img=IMG[m.def.img],L=Math.min(6,Math.max(3,Math.round(((img&&img.w)||14)*0.18)));
@@ -217,10 +204,7 @@ function fxDraw(){
       for(let j=0;j<6;j++){const q=j/5;if(q>p*1.6)break;const an=base-1+q*2;lx.globalAlpha=Math.max(0,1-p)*(0.5+0.5*q);lx.fillRect(Math.round(f.x+Math.cos(an)*5),Math.round(f.y+Math.sin(an)*5),1,1)}lx.globalAlpha=1}
     else if(f.k==='fall'){const p=f.t/f.life,im=f.img,h=Math.max(1,Math.round(im.h*(1-p*0.75))),w=im.w,dx=Math.round(f.x)-(w>>1),dy=Math.round(f.y)-h;
       lx.globalAlpha=1-p*p;lx.drawImage(f.dir<0?im.f:im.c,0,0,w,im.h,dx,dy,w,h);lx.globalAlpha=1}
-<<<<<<< HEAD
     else if(f.k==='dim'){const p=f.t/f.life;lx.globalAlpha=0.4*(p<0.25?p/0.25:p>0.75?(1-p)/0.25:1);lx.fillStyle='#000';lx.fillRect(Math.round(f.x)-400,Math.round(f.y)-300,800,600);lx.globalAlpha=1}
-=======
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
     else if(f.k==='bones')bonesDraw(f)
     else if(f.k==='flip'){let acc=0,i=0;const T=f.D.t;for(;i<T.length-1;i++){acc+=T[i];if(f.t<acc)break} // the frame for this moment; the last one fades out at once
       const last=i===T.length-1;if(last)lx.globalAlpha=Math.max(0,1-(f.t-acc)/T[i]);drawPose(f.D.f[i],f.x,f.y,f.dir);lx.globalAlpha=1}
@@ -266,11 +250,7 @@ function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.pos
   player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:null};
   // Weapon aura in the class colour on every weapon hit, never bare-handed (owner, Nov 28); no aura on the Bard's rapier
   // draw (at his hip it read as a red orb). How big it gleams is set a moment later by the hit itself (swingHit).
-<<<<<<< HEAD
   if(WEAPON_GLOW&&phys&&!(a.beam&&!a.shot)&&weaponShown()&&CLS!=='bard'){const T=player.pose.T||PPOSE[k];player.aura={t0:time,tier:0,w:T[0]}} // w: the wind-up; the glow only shows from the strike on (owner, v0.210)
-=======
-  if(phys&&!(a.beam&&!a.shot)&&weaponShown()&&CLS!=='bard'){const T=player.pose.T||PPOSE[k];player.aura={t0:time,tier:0,w:T[0]}} // w: the wind-up; the glow only shows from the strike on (owner, v0.210)
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
   if(phys){const T=player.pose.T||PPOSE[k];player.swing={t0:time,wk:swingKind(a),del:T[0]+(a.shot&&hasBow()?ARROW_T:0),hits:[]}}
   if(k==='cast'&&!(a.cast>0)&&!a.melee)player.flash={a:a,t0:time}; // instant spell: a short glow at the staff tip, sized by its mana
   if(main||!a.melee||bareHanded())return; // plain main attack; spells keep their own looks; bare-handed punches stay plain (owner, Nov 28)
@@ -311,12 +291,9 @@ const AURA={r:3,a:0.55,t:PPOSE.main[0]+PPOSE.main[1]+0.12}; // radius px, peak s
 // as the weapon lands (nothing while it's raised in the wind-up), on abilities too: a normal hit keeps the tiny aura; a big
 // hit (GLEAM tier 1) glows wider and brighter with a white core; the biggest (tier 2) adds a small cross of light. A crit
 // is one size bigger (no separate glint).
-<<<<<<< HEAD
 // Owner (Nov 28, v0.213): no glowing on physical attacks at all; glow is only for casters (the staff and channel glow).
 // Hit size shows through the impacts alone. Kept behind this switch in case it comes back.
 const WEAPON_GLOW=false;
-=======
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 const GLEAM={r:[3,5,7],a:[0.55,0.8,1],t:[1,1.25,1.5]};
 const auraT=au=>AURA.t*GLEAM.t[(au&&au.tier)||0];
 function auraDraw(o){const c=(o||player).atkTip;if(!c)return;const T=c.tier||0,p=Math.min(1,c.p),r=GLEAM.r[T];

@@ -109,13 +109,9 @@ function* buildAreaGen(id){
     else if(k==='fog')A.fogs.push({x:+p[1]*T,y:+p[2]*T,w:+p[3]*T,h:+p[4]*T});
     else if(k==='chest')A.chests.push({x:px(+p[1]),y:py(+p[2]),tx:+p[1],ty:+p[2],open:false,at:0});
     // The area's named rare (v0.32): its own spot, empty until a spawn somewhere in the area rolls it (world.js rollRare). up = still out there.
-<<<<<<< HEAD
     // v0.217 (owner, Nov 28: hunting rares isn't fun and stops the fighting): rares are named now. Always standing at their
     // spot from the start, back 5 minutes after a kill (respawnTime), like Ironshell; a blue cooldown keeps blues down.
     else if(k==='rare'){const ty=AREA_MOBS[p[1]];if(TYPES[ty])A.spawns.push({type:ty,x:px(+p[2]),y:py(+p[3]),timer:0,mob:null,group:null,lv:TYPES[ty].lv})}
-=======
-    else if(k==='rare'){const ty=AREA_MOBS[p[1]];if(TYPES[ty])A.rare={name:p[1],x:+p[2],y:+p[3],sp:{type:ty,x:px(+p[2]),y:py(+p[3]),timer:Infinity,mob:null,group:null,lv:TYPES[ty].lv,noRespawn:true,rare:1,up:false}}}
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
   });
   A.named.forEach(n=>{n.obj=n.summon?A.objs.find(o=>o.kind===n.summon):null});
   // An instance (v0.63, Dungeon 1): nothing comes back while you're inside; walking in again starts a fresh run.

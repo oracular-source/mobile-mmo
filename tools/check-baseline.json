@@ -69,11 +69,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.3,
-=======
-"kill": 9.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -81,11 +77,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.9,
-=======
-"kill": 13.4,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -93,11 +85,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.6,
-=======
-"kill": 12.9,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -105,11 +93,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 35.1,
-=======
-"kill": 35.9,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -117,11 +101,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.3,
-=======
-"kill": 9.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -129,11 +109,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.9,
-=======
-"kill": 13.5,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -141,11 +117,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.6,
-=======
-"kill": 12.9,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -153,11 +125,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 32.8,
-=======
-"kill": 33.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -165,11 +133,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.3,
-=======
-"kill": 9.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -177,11 +141,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.9,
-=======
-"kill": 13.4,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -189,11 +149,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.6,
-=======
-"kill": 13.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -201,11 +157,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 31.7,
-=======
-"kill": 33.3,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -213,11 +165,7 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 107.9,
-=======
-"kill": 104.0,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -225,11 +173,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.3,
-=======
-"kill": 9.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -237,11 +181,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.9,
-=======
-"kill": 13.5,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -249,11 +189,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.6,
-=======
-"kill": 13.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -261,51 +197,31 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 33.1,
-=======
-"kill": 32.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
 "lvl": 6,
 "fight": "Skeleton King (lvl 7)",
-<<<<<<< HEAD
 "wins": 4,
 "deaths": 6,
 "kill": 234.6,
 "dmg": 465
-=======
-"wins": 0,
-"deaths": 10,
-"kill": 0,
-"dmg": 388
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 82.7,
 "dmg": 0
-=======
-"kill": 82.3,
-"dmg": 1
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 7,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.3,
-=======
-"kill": 9.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -313,11 +229,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.9,
-=======
-"kill": 13.4,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -325,11 +237,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.6,
-=======
-"kill": 13.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -337,38 +245,23 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 31.6,
-=======
-"kill": 33.4,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
 "lvl": 7,
 "fight": "Skeleton King (lvl 7)",
-<<<<<<< HEAD
 "wins": 4,
 "deaths": 6,
 "kill": 108.1,
 "dmg": 305
-=======
-"wins": 3,
-"deaths": 7,
-"kill": 106.3,
-"dmg": 272
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 7,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 71.0,
-=======
-"kill": 69.0,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -376,11 +269,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.3,
-=======
-"kill": 9.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -388,11 +277,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.9,
-=======
-"kill": 13.4,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -400,11 +285,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.6,
-=======
-"kill": 13.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -412,38 +293,23 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 32.2,
-=======
-"kill": 32.9,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
 "lvl": 8,
 "fight": "Skeleton King (lvl 7)",
-<<<<<<< HEAD
 "wins": 5,
 "deaths": 5,
 "kill": 85.3,
 "dmg": 207
-=======
-"wins": 8,
-"deaths": 2,
-"kill": 76.1,
-"dmg": 187
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 54.6,
-=======
-"kill": 54.2,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 1
 },
 {
@@ -451,11 +317,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.3,
-=======
-"kill": 9.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -463,11 +325,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.9,
-=======
-"kill": 13.4,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -475,11 +333,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.6,
-=======
-"kill": 13.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -487,38 +341,23 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 29.3,
-=======
-"kill": 31.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
 "lvl": 9,
 "fight": "Skeleton King (lvl 7)",
-<<<<<<< HEAD
 "wins": 9,
 "deaths": 1,
 "kill": 51.3,
 "dmg": 97
-=======
-"wins": 10,
-"deaths": 0,
-"kill": 56.4,
-"dmg": 104
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 9,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 42.3,
-=======
-"kill": 45.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -526,11 +365,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.3,
-=======
-"kill": 9.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -538,11 +373,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.9,
-=======
-"kill": 13.4,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -550,11 +381,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.6,
-=======
-"kill": 13.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -562,11 +389,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 31.4,
-=======
-"kill": 30.3,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -574,24 +397,15 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 51.7,
 "dmg": 103
-=======
-"kill": 52.8,
-"dmg": 90
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 37.1,
-=======
-"kill": 38.3,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 }
 ],
@@ -1084,11 +898,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 12.4,
-<<<<<<< HEAD
 "dmg": 11
-=======
-"dmg": 13
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 3,
@@ -1096,24 +906,15 @@
 "wins": 10,
 "deaths": 0,
 "kill": 11.1,
-<<<<<<< HEAD
 "dmg": 13
-=======
-"dmg": 15
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 3,
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 22.7,
 "dmg": 62
-=======
-"kill": 23.1,
-"dmg": 64
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 4,
@@ -1128,37 +929,23 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.4,
 "dmg": 13
-=======
-"kill": 12.3,
-"dmg": 15
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 4,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 10.9,
 "dmg": 15
-=======
-"kill": 11.1,
-"dmg": 18
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 4,
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 22.7,
-=======
-"kill": 23.0,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 73
 },
 {
@@ -1175,11 +962,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 13.8,
-<<<<<<< HEAD
 "dmg": 20
-=======
-"dmg": 21
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 5,
@@ -1187,24 +970,15 @@
 "wins": 10,
 "deaths": 0,
 "kill": 12.3,
-<<<<<<< HEAD
 "dmg": 21
-=======
-"dmg": 22
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 5,
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 24.8,
 "dmg": 89
-=======
-"kill": 24.6,
-"dmg": 86
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 5,
@@ -1212,11 +986,7 @@
 "wins": 1,
 "deaths": 9,
 "kill": 35.9,
-<<<<<<< HEAD
 "dmg": 124
-=======
-"dmg": 123
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 6,
@@ -1231,13 +1001,8 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 13.8,
 "dmg": 16
-=======
-"kill": 13.6,
-"dmg": 17
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 6,
@@ -1252,13 +1017,8 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 23.6,
 "dmg": 91
-=======
-"kill": 24.2,
-"dmg": 93
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 6,
@@ -1290,11 +1050,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 13.6,
-<<<<<<< HEAD
 "dmg": 18
-=======
-"dmg": 19
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 7,
@@ -1309,13 +1065,8 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 23.1,
 "dmg": 93
-=======
-"kill": 23.7,
-"dmg": 94
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 7,
@@ -1323,24 +1074,15 @@
 "wins": 1,
 "deaths": 9,
 "kill": 40.3,
-<<<<<<< HEAD
 "dmg": 153
-=======
-"dmg": 154
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 7,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 1,
 "deaths": 9,
-<<<<<<< HEAD
 "kill": 43.3,
 "dmg": 153
-=======
-"kill": 34.3,
-"dmg": 154
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 8,
@@ -1356,11 +1098,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 13.6,
-<<<<<<< HEAD
 "dmg": 19
-=======
-"dmg": 20
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 8,
@@ -1375,24 +1113,15 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 22.8,
 "dmg": 88
-=======
-"kill": 22.5,
-"dmg": 84
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 8,
 "fight": "Skeleton King (lvl 7)",
 "wins": 7,
 "deaths": 3,
-<<<<<<< HEAD
 "kill": 36.9,
-=======
-"kill": 37.7,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 151
 },
 {
@@ -1400,13 +1129,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 29.7,
 "dmg": 61
-=======
-"kill": 30.0,
-"dmg": 60
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 9,
@@ -1422,11 +1146,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 13.6,
-<<<<<<< HEAD
 "dmg": 20
-=======
-"dmg": 22
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 9,
@@ -1441,39 +1161,24 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 23.1,
 "dmg": 93
-=======
-"kill": 22.5,
-"dmg": 97
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 9,
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 34.3,
 "dmg": 105
-=======
-"kill": 35.2,
-"dmg": 114
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 9,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 24.9,
 "dmg": 40
-=======
-"kill": 25.2,
-"dmg": 39
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 10,
@@ -1489,11 +1194,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 13.6,
-<<<<<<< HEAD
 "dmg": 22
-=======
-"dmg": 24
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 10,
@@ -1508,39 +1209,24 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 22.7,
 "dmg": 96
-=======
-"kill": 22.2,
-"dmg": 105
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 10,
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 30.3,
 "dmg": 72
-=======
-"kill": 28.9,
-"dmg": 76
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 24.3,
 "dmg": 38
-=======
-"kill": 24.4,
-"dmg": 37
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 }
 ],
 "necro": [
@@ -1557,24 +1243,15 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.8,
 "dmg": 23
-=======
-"kill": 13.5,
-"dmg": 25
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 1,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 13.1,
-=======
-"kill": 13.2,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 38
 },
 {
@@ -1583,22 +1260,14 @@
 "wins": 0,
 "deaths": 10,
 "kill": 0,
-<<<<<<< HEAD
 "dmg": 81
-=======
-"dmg": 84
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 2,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.8,
-=======
-"kill": 9.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 16
 },
 {
@@ -1606,7 +1275,6 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.8,
 "dmg": 29
 },
@@ -1651,73 +1319,19 @@
 "dmg": 28
 },
 {
-=======
-"kill": 13.5,
-"dmg": 33
-},
-{
-"lvl": 2,
-"fight": "Skeleton",
-"wins": 10,
-"deaths": 0,
-"kill": 13.2,
-"dmg": 49
-},
-{
-"lvl": 2,
-"fight": "Two skeletons",
-"wins": 0,
-"deaths": 10,
-"kill": 0,
-"dmg": 107
-},
-{
-"lvl": 3,
-"fight": "Rat",
-"wins": 10,
-"deaths": 0,
-"kill": 11.8,
-"dmg": 8
-},
-{
-"lvl": 3,
-"fight": "Beetle (armored)",
-"wins": 10,
-"deaths": 0,
-"kill": 14.7,
-"dmg": 18
-},
-{
-"lvl": 3,
-"fight": "Skeleton",
-"wins": 10,
-"deaths": 0,
-"kill": 14.8,
-"dmg": 29
-},
-{
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "lvl": 3,
 "fight": "Two skeletons",
 "wins": 0,
 "deaths": 10,
 "kill": 0,
-<<<<<<< HEAD
 "dmg": 155
-=======
-"dmg": 153
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 4,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 13.6,
-=======
-"kill": 14.0,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -1725,7 +1339,6 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 18.0,
 "dmg": 0
 },
@@ -1734,32 +1347,15 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-=======
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "kill": 18.1,
 "dmg": 0
 },
 {
 "lvl": 4,
-<<<<<<< HEAD
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
 "kill": 28.1,
-=======
-"fight": "Skeleton",
-"wins": 10,
-"deaths": 0,
-"kill": 18.3,
-"dmg": 0
-},
-{
-"lvl": 4,
-"fight": "Two skeletons",
-"wins": 10,
-"deaths": 0,
-"kill": 29.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 33
 },
 {
@@ -1767,11 +1363,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 13.3,
-=======
-"kill": 13.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -1779,11 +1371,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 17.8,
-=======
-"kill": 18.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -1791,11 +1379,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 18.1,
-=======
-"kill": 18.2,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -1803,13 +1387,8 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 33.0,
 "dmg": 16
-=======
-"kill": 32.2,
-"dmg": 31
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 5,
@@ -1817,73 +1396,17 @@
 "wins": 0,
 "deaths": 10,
 "kill": 0,
-<<<<<<< HEAD
 "dmg": 203
-=======
-"dmg": 206
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 6,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
-=======
-"kill": 13.4,
-"dmg": 0
-},
-{
-"lvl": 6,
-"fight": "Beetle (armored)",
-"wins": 10,
-"deaths": 0,
-"kill": 18.0,
-"dmg": 0
-},
-{
-"lvl": 6,
-"fight": "Skeleton",
-"wins": 10,
-"deaths": 0,
-"kill": 18.2,
-"dmg": 0
-},
-{
-"lvl": 6,
-"fight": "Two skeletons",
-"wins": 10,
-"deaths": 0,
-"kill": 31.0,
-"dmg": 27
-},
-{
-"lvl": 6,
-"fight": "Skeleton King (lvl 7)",
-"wins": 2,
-"deaths": 8,
-"kill": 78.7,
-"dmg": 258
-},
-{
-"lvl": 6,
-"fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
-"deaths": 0,
-"kill": 52.8,
-"dmg": 157
-},
-{
-"lvl": 7,
-"fight": "Rat",
-"wins": 10,
-"deaths": 0,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "kill": 13.1,
 "dmg": 0
 },
 {
-<<<<<<< HEAD
 "lvl": 6,
 "fight": "Beetle (armored)",
 "wins": 10,
@@ -1925,49 +1448,6 @@
 },
 {
 "lvl": 7,
-=======
-"lvl": 7,
-"fight": "Beetle (armored)",
-"wins": 10,
-"deaths": 0,
-"kill": 17.9,
-"dmg": 0
-},
-{
-"lvl": 7,
-"fight": "Skeleton",
-"wins": 10,
-"deaths": 0,
-"kill": 18.2,
-"dmg": 0
-},
-{
-"lvl": 7,
-"fight": "Two skeletons",
-"wins": 10,
-"deaths": 0,
-"kill": 32.9,
-"dmg": 22
-},
-{
-"lvl": 7,
-"fight": "Skeleton King (lvl 7)",
-"wins": 5,
-"deaths": 5,
-"kill": 75.6,
-"dmg": 319
-},
-{
-"lvl": 7,
-"fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
-"deaths": 0,
-"kill": 42.7,
-"dmg": 100
-},
-{
-"lvl": 8,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
@@ -1975,7 +1455,6 @@
 "dmg": 0
 },
 {
-<<<<<<< HEAD
 "lvl": 7,
 "fight": "Beetle (armored)",
 "wins": 10,
@@ -2096,115 +1575,27 @@
 "dmg": 29
 },
 {
-=======
-"lvl": 8,
-"fight": "Beetle (armored)",
-"wins": 10,
-"deaths": 0,
-"kill": 17.9,
-"dmg": 0
-},
-{
-"lvl": 8,
-"fight": "Skeleton",
-"wins": 10,
-"deaths": 0,
-"kill": 18.2,
-"dmg": 0
-},
-{
-"lvl": 8,
-"fight": "Two skeletons",
-"wins": 10,
-"deaths": 0,
-"kill": 30.6,
-"dmg": 23
-},
-{
-"lvl": 8,
-"fight": "Skeleton King (lvl 7)",
-"wins": 9,
-"deaths": 1,
-"kill": 48.4,
-"dmg": 249
-},
-{
-"lvl": 8,
-"fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
-"deaths": 0,
-"kill": 38.7,
-"dmg": 102
-},
-{
-"lvl": 9,
-"fight": "Rat",
-"wins": 10,
-"deaths": 0,
-"kill": 12.9,
-"dmg": 0
-},
-{
-"lvl": 9,
-"fight": "Beetle (armored)",
-"wins": 10,
-"deaths": 0,
-"kill": 17.9,
-"dmg": 0
-},
-{
-"lvl": 9,
-"fight": "Skeleton",
-"wins": 10,
-"deaths": 0,
-"kill": 18.2,
-"dmg": 0
-},
-{
-"lvl": 9,
-"fight": "Two skeletons",
-"wins": 10,
-"deaths": 0,
-"kill": 29.7,
-"dmg": 22
-},
-{
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "lvl": 9,
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 41.8,
 "dmg": 203
-=======
-"kill": 43.2,
-"dmg": 204
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 9,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 34.6,
 "dmg": 69
-=======
-"kill": 37.3,
-"dmg": 77
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 10,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.6,
-=======
-"kill": 12.7,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2212,11 +1603,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 17.2,
-=======
-"kill": 17.4,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2224,11 +1611,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 17.8,
-=======
-"kill": 18.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2236,39 +1619,24 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 29.4,
 "dmg": 32
-=======
-"kill": 31.2,
-"dmg": 23
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 10,
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 39.1,
 "dmg": 164
-=======
-"kill": 39.0,
-"dmg": 167
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 25.1,
 "dmg": 47
-=======
-"kill": 24.6,
-"dmg": 48
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 }
 ],
 "cleric": [
@@ -2687,11 +2055,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.3,
-=======
-"kill": 11.3,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2699,11 +2063,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.9,
-=======
-"kill": 16.9,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2711,11 +2071,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 13.4,
-=======
-"kill": 16.5,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2723,11 +2079,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 31.3,
-=======
-"kill": 36.8,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2735,11 +2087,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 6.4,
-=======
-"kill": 7.4,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2747,11 +2095,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.2,
-=======
-"kill": 11.0,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2759,11 +2103,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.0,
-=======
-"kill": 10.8,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2771,11 +2111,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 24.7,
-=======
-"kill": 30.2,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2783,11 +2119,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 6.9,
-=======
-"kill": 8.0,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2795,11 +2127,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.8,
-=======
-"kill": 11.7,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2807,11 +2135,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.6,
-=======
-"kill": 10.9,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2819,11 +2143,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 23.3,
-=======
-"kill": 29.9,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2831,11 +2151,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 10.5,
-=======
-"kill": 12.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2843,11 +2159,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 13.1,
-=======
-"kill": 17.9,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2855,11 +2167,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 14.0,
-=======
-"kill": 17.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2867,11 +2175,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 31.9,
-=======
-"kill": 34.7,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2879,11 +2183,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 10.4,
-=======
-"kill": 12.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2891,11 +2191,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.9,
-=======
-"kill": 18.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2903,11 +2199,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 13.7,
-=======
-"kill": 17.8,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2915,11 +2207,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 32.3,
-=======
-"kill": 36.4,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2927,24 +2215,15 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 79.6,
 "dmg": 0
-=======
-"kill": 90.4,
-"dmg": 4
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 6,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 10.4,
-=======
-"kill": 12.5,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2952,11 +2231,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.9,
-=======
-"kill": 18.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2964,11 +2239,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 13.2,
-=======
-"kill": 17.8,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -2976,38 +2247,23 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 32.7,
-=======
-"kill": 35.9,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
 "lvl": 6,
 "fight": "Skeleton King (lvl 7)",
-<<<<<<< HEAD
 "wins": 10,
 "deaths": 0,
 "kill": 71.9,
 "dmg": 69
-=======
-"wins": 7,
-"deaths": 3,
-"kill": 77.3,
-"dmg": 80
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 75.0,
-=======
-"kill": 83.0,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3015,11 +2271,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 10.2,
-=======
-"kill": 12.3,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3027,11 +2279,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.8,
-=======
-"kill": 16.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3039,11 +2287,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 13.4,
-=======
-"kill": 15.9,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3051,11 +2295,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 31.1,
-=======
-"kill": 35.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3063,24 +2303,15 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 66.2,
 "dmg": 38
-=======
-"kill": 81.8,
-"dmg": 44
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 7,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 85.3,
-=======
-"kill": 92.3,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3088,11 +2319,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 10.2,
-=======
-"kill": 12.2,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3100,11 +2327,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.8,
-=======
-"kill": 15.9,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3112,11 +2335,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 13.4,
-=======
-"kill": 15.9,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3124,11 +2343,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 31.6,
-=======
-"kill": 35.3,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3136,24 +2351,15 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 72.1,
 "dmg": 21
-=======
-"kill": 87.4,
-"dmg": 39
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 98.1,
-=======
-"kill": 102.0,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3161,11 +2367,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 10.2,
-=======
-"kill": 12.2,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3173,11 +2375,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.8,
-=======
-"kill": 15.9,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3185,11 +2383,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 13.2,
-=======
-"kill": 15.9,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3197,11 +2391,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 31.6,
-=======
-"kill": 36.0,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3209,24 +2399,15 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 92.5,
 "dmg": 21
-=======
-"kill": 93.1,
-"dmg": 24
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 9,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 87.8,
-=======
-"kill": 94.4,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3234,11 +2415,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 10.2,
-=======
-"kill": 12.2,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3246,11 +2423,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.8,
-=======
-"kill": 15.8,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3258,11 +2431,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 13.2,
-=======
-"kill": 15.8,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3270,11 +2439,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 31.9,
-=======
-"kill": 36.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3282,24 +2447,15 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 88.1,
 "dmg": 21
-=======
-"kill": 92.8,
-"dmg": 20
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 87.7,
-=======
-"kill": 84.7,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 }
 ],
@@ -3751,93 +2907,56 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.9,
 "dmg": 14
-=======
-"kill": 9.6,
-"dmg": 13
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 2,
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 14.8,
 "dmg": 27
-=======
-"kill": 14.5,
-"dmg": 26
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 2,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 13.6,
 "dmg": 37
-=======
-"kill": 13.3,
-"dmg": 36
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 2,
 "fight": "Two skeletons",
-<<<<<<< HEAD
 "wins": 0,
 "deaths": 10,
 "kill": 0,
 "dmg": 92
-=======
-"wins": 1,
-"deaths": 9,
-"kill": 26.2,
-"dmg": 98
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 3,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.8,
 "dmg": 16
-=======
-"kill": 9.6,
-"dmg": 17
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 3,
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 14.6,
 "dmg": 33
-=======
-"kill": 14.2,
-"dmg": 32
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 3,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 13.5,
 "dmg": 44
-=======
-"kill": 13.2,
-"dmg": 43
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 3,
@@ -3845,22 +2964,14 @@
 "wins": 0,
 "deaths": 10,
 "kill": 0,
-<<<<<<< HEAD
 "dmg": 106
-=======
-"dmg": 116
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 4,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 19.4,
-=======
-"kill": 19.9,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3868,50 +2979,31 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 22.9,
 "dmg": 12
-=======
-"kill": 23.1,
-"dmg": 13
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 4,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 18.2,
 "dmg": 21
-=======
-"kill": 18.3,
-"dmg": 22
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 4,
 "fight": "Two skeletons",
 "wins": 1,
 "deaths": 9,
-<<<<<<< HEAD
 "kill": 28.0,
 "dmg": 134
-=======
-"kill": 31.2,
-"dmg": 132
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 5,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 19.3,
-=======
-"kill": 19.5,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3919,39 +3011,24 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 22.6,
 "dmg": 13
-=======
-"kill": 23.0,
-"dmg": 16
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 5,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 18.0,
 "dmg": 24
-=======
-"kill": 18.3,
-"dmg": 21
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 5,
 "fight": "Two skeletons",
 "wins": 4,
 "deaths": 6,
-<<<<<<< HEAD
 "kill": 31.9,
 "dmg": 164
-=======
-"kill": 30.2,
-"dmg": 159
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 5,
@@ -3959,22 +3036,14 @@
 "wins": 0,
 "deaths": 10,
 "kill": 0,
-<<<<<<< HEAD
 "dmg": 162
-=======
-"dmg": 158
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 6,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 19.1,
-=======
-"kill": 19.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -3982,41 +3051,24 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 22.9,
 "dmg": 15
-=======
-"kill": 23.2,
-"dmg": 17
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 6,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 18.0,
 "dmg": 26
-=======
-"kill": 18.4,
-"dmg": 22
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 6,
 "fight": "Two skeletons",
-<<<<<<< HEAD
 "wins": 10,
 "deaths": 0,
 "kill": 34.8,
 "dmg": 193
-=======
-"wins": 9,
-"deaths": 1,
-"kill": 35.2,
-"dmg": 195
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 6,
@@ -4024,37 +3076,22 @@
 "wins": 0,
 "deaths": 10,
 "kill": 0,
-<<<<<<< HEAD
 "dmg": 209
-=======
-"dmg": 202
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
-<<<<<<< HEAD
 "wins": 4,
 "deaths": 6,
 "kill": 65.3,
 "dmg": 241
-=======
-"wins": 5,
-"deaths": 5,
-"kill": 65.4,
-"dmg": 250
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 7,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 19.4,
-=======
-"kill": 19.5,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -4062,13 +3099,8 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 23.4,
 "dmg": 18
-=======
-"kill": 23.9,
-"dmg": 20
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 7,
@@ -4076,26 +3108,15 @@
 "wins": 10,
 "deaths": 0,
 "kill": 18.4,
-<<<<<<< HEAD
 "dmg": 26
-=======
-"dmg": 25
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 7,
 "fight": "Two skeletons",
-<<<<<<< HEAD
 "wins": 10,
 "deaths": 0,
 "kill": 35.9,
 "dmg": 223
-=======
-"wins": 9,
-"deaths": 1,
-"kill": 34.6,
-"dmg": 213
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 7,
@@ -4103,35 +3124,22 @@
 "wins": 0,
 "deaths": 10,
 "kill": 0,
-<<<<<<< HEAD
 "dmg": 251
-=======
-"dmg": 255
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 7,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 55.2,
 "dmg": 205
-=======
-"kill": 53.2,
-"dmg": 196
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 8,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 19.0,
-=======
-"kill": 19.5,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -4140,76 +3148,46 @@
 "wins": 10,
 "deaths": 0,
 "kill": 24.2,
-<<<<<<< HEAD
 "dmg": 23
-=======
-"dmg": 20
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 8,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 16.2,
 "dmg": 29
-=======
-"kill": 15.3,
-"dmg": 32
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 8,
 "fight": "Two skeletons",
-<<<<<<< HEAD
 "wins": 8,
 "deaths": 2,
 "kill": 34.7,
 "dmg": 239
-=======
-"wins": 10,
-"deaths": 0,
-"kill": 33.9,
-"dmg": 227
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 8,
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 57.6,
 "dmg": 293
-=======
-"kill": 57.4,
-"dmg": 297
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 39.7,
 "dmg": 120
-=======
-"kill": 42.3,
-"dmg": 132
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 9,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 19.1,
-=======
-"kill": 19.5,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -4217,24 +3195,15 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 22.9,
 "dmg": 10
-=======
-"kill": 21.8,
-"dmg": 5
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 9,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 16.9,
-=======
-"kill": 16.8,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 32
 },
 {
@@ -4242,50 +3211,31 @@
 "fight": "Two skeletons",
 "wins": 9,
 "deaths": 1,
-<<<<<<< HEAD
 "kill": 32.9,
 "dmg": 252
-=======
-"kill": 34.2,
-"dmg": 256
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 9,
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 52.8,
 "dmg": 301
-=======
-"kill": 53.1,
-"dmg": 294
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 9,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 32.9,
 "dmg": 83
-=======
-"kill": 34.4,
-"dmg": 84
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 10,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 19.1,
-=======
-"kill": 19.3,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -4293,66 +3243,40 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 22.5,
 "dmg": 8
-=======
-"kill": 21.9,
-"dmg": 4
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 10,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 18.5,
-=======
-"kill": 17.4,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 34
 },
 {
 "lvl": 10,
 "fight": "Two skeletons",
-<<<<<<< HEAD
 "wins": 10,
 "deaths": 0,
 "kill": 32.8,
 "dmg": 270
-=======
-"wins": 9,
-"deaths": 1,
-"kill": 34.1,
-"dmg": 278
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 10,
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 45.4,
 "dmg": 246
-=======
-"kill": 46.6,
-"dmg": 258
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 32.2,
 "dmg": 73
-=======
-"kill": 30.9,
-"dmg": 76
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 }
 ],
 "wizard": [
@@ -4771,11 +3695,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 10.4,
-=======
-"kill": 10.5,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -4783,11 +3703,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 18.5,
-=======
-"kill": 18.3,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -4795,11 +3711,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 14.5,
-=======
-"kill": 14.7,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -4807,11 +3719,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 35.7,
-=======
-"kill": 35.2,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -4827,82 +3735,11 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
-=======
-"kill": 15.2,
-"dmg": 0
-},
-{
-"lvl": 2,
-"fight": "Skeleton",
-"wins": 10,
-"deaths": 0,
-"kill": 11.7,
-"dmg": 0
-},
-{
-"lvl": 2,
-"fight": "Two skeletons",
-"wins": 10,
-"deaths": 0,
-"kill": 32.9,
-"dmg": 0
-},
-{
-"lvl": 3,
-"fight": "Rat",
-"wins": 10,
-"deaths": 0,
-"kill": 8.7,
-"dmg": 0
-},
-{
-"lvl": 3,
-"fight": "Beetle (armored)",
-"wins": 10,
-"deaths": 0,
-"kill": 15.0,
-"dmg": 0
-},
-{
-"lvl": 3,
-"fight": "Skeleton",
-"wins": 10,
-"deaths": 0,
-"kill": 12.6,
-"dmg": 0
-},
-{
-"lvl": 3,
-"fight": "Two skeletons",
-"wins": 10,
-"deaths": 0,
-"kill": 35.2,
-"dmg": 0
-},
-{
-"lvl": 4,
-"fight": "Rat",
-"wins": 10,
-"deaths": 0,
-"kill": 8.1,
-"dmg": 0
-},
-{
-"lvl": 4,
-"fight": "Beetle (armored)",
-"wins": 10,
-"deaths": 0,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "kill": 14.2,
 "dmg": 0
 },
 {
-<<<<<<< HEAD
 "lvl": 2,
-=======
-"lvl": 4,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
@@ -4910,7 +3747,6 @@
 "dmg": 0
 },
 {
-<<<<<<< HEAD
 "lvl": 2,
 "fight": "Two skeletons",
 "wins": 10,
@@ -4975,17 +3811,11 @@
 "dmg": 0
 },
 {
-=======
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "lvl": 4,
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 32.5,
-=======
-"kill": 33.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -4993,11 +3823,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 7.4,
-=======
-"kill": 7.2,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5005,11 +3831,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 11.9,
-=======
-"kill": 12.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5025,11 +3847,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 31.8,
-=======
-"kill": 33.5,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5045,11 +3863,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 7.5,
-=======
-"kill": 7.2,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5057,11 +3871,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 11.5,
-=======
-"kill": 12.3,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5069,11 +3879,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.7,
-=======
-"kill": 10.3,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5081,53 +3887,31 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 30.5,
-=======
-"kill": 33.0,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
 "lvl": 6,
 "fight": "Skeleton King (lvl 7)",
-<<<<<<< HEAD
 "wins": 8,
 "deaths": 2,
 "kill": 70.0,
 "dmg": 71
-=======
-"wins": 10,
-"deaths": 0,
-"kill": 72.3,
-"dmg": 65
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
-<<<<<<< HEAD
 "wins": 2,
 "deaths": 8,
 "kill": 49.5,
 "dmg": 89
-=======
-"wins": 8,
-"deaths": 2,
-"kill": 46.0,
-"dmg": 53
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 7,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 7.5,
-=======
-"kill": 7.2,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5135,11 +3919,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 11.7,
-=======
-"kill": 12.3,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5147,11 +3927,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.7,
-=======
-"kill": 10.2,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5159,11 +3935,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 29.9,
-=======
-"kill": 31.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5171,7 +3943,6 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 58.7,
 "dmg": 43
 },
@@ -5224,65 +3995,10 @@
 "dmg": 44
 },
 {
-=======
-"kill": 61.2,
-"dmg": 48
-},
-{
-"lvl": 7,
-"fight": "Old Gnawbone (lvl 6)",
-"wins": 9,
-"deaths": 1,
-"kill": 45.3,
-"dmg": 60
-},
-{
-"lvl": 8,
-"fight": "Rat",
-"wins": 10,
-"deaths": 0,
-"kill": 7.2,
-"dmg": 0
-},
-{
-"lvl": 8,
-"fight": "Beetle (armored)",
-"wins": 10,
-"deaths": 0,
-"kill": 12.1,
-"dmg": 0
-},
-{
-"lvl": 8,
-"fight": "Skeleton",
-"wins": 10,
-"deaths": 0,
-"kill": 10.2,
-"dmg": 0
-},
-{
-"lvl": 8,
-"fight": "Two skeletons",
-"wins": 10,
-"deaths": 0,
-"kill": 32.2,
-"dmg": 0
-},
-{
-"lvl": 8,
-"fight": "Skeleton King (lvl 7)",
-"wins": 10,
-"deaths": 0,
-"kill": 54.1,
-"dmg": 43
-},
-{
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 39.9,
 "dmg": 20
 },
@@ -5335,69 +4051,11 @@
 "dmg": 14
 },
 {
-=======
-"kill": 38.7,
-"dmg": 14
-},
-{
-"lvl": 9,
-"fight": "Rat",
-"wins": 10,
-"deaths": 0,
-"kill": 7.2,
-"dmg": 0
-},
-{
-"lvl": 9,
-"fight": "Beetle (armored)",
-"wins": 10,
-"deaths": 0,
-"kill": 12.1,
-"dmg": 0
-},
-{
-"lvl": 9,
-"fight": "Skeleton",
-"wins": 10,
-"deaths": 0,
-"kill": 10.0,
-"dmg": 0
-},
-{
-"lvl": 9,
-"fight": "Two skeletons",
-"wins": 10,
-"deaths": 0,
-"kill": 30.9,
-"dmg": 0
-},
-{
-"lvl": 9,
-"fight": "Skeleton King (lvl 7)",
-"wins": 10,
-"deaths": 0,
-"kill": 48.6,
-"dmg": 44
-},
-{
-"lvl": 9,
-"fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
-"deaths": 0,
-"kill": 36.5,
-"dmg": 10
-},
-{
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "lvl": 10,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 7.5,
-=======
-"kill": 7.2,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5405,11 +4063,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 11.5,
-=======
-"kill": 12.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5417,11 +4071,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.6,
-=======
-"kill": 9.9,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5429,11 +4079,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 30.0,
-=======
-"kill": 31.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5441,26 +4087,16 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 44.5,
 "dmg": 45
-=======
-"kill": 45.4,
-"dmg": 43
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 25.4,
 "dmg": 8
-=======
-"kill": 25.5,
-"dmg": 11
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 }
 ],
 "ranger": [
@@ -5661,38 +4297,23 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 37.2,
-=======
-"kill": 38.5,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
 "lvl": 6,
 "fight": "Skeleton King (lvl 7)",
-<<<<<<< HEAD
 "wins": 3,
 "deaths": 7,
 "kill": 78.1,
 "dmg": 176
-=======
-"wins": 2,
-"deaths": 8,
-"kill": 84.1,
-"dmg": 179
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 89.9,
-=======
-"kill": 92.7,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5724,38 +4345,23 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 40.3,
-=======
-"kill": 41.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
 "lvl": 7,
 "fight": "Skeleton King (lvl 7)",
-<<<<<<< HEAD
 "wins": 4,
 "deaths": 6,
 "kill": 71.9,
 "dmg": 187
-=======
-"wins": 2,
-"deaths": 8,
-"kill": 69.9,
-"dmg": 194
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 7,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 78.9,
-=======
-"kill": 82.8,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5787,11 +4393,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 40.7,
-=======
-"kill": 40.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5799,24 +4401,15 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 8,
 "deaths": 2,
-<<<<<<< HEAD
 "kill": 67.8,
 "dmg": 130
-=======
-"kill": 67.6,
-"dmg": 128
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 76.6,
-=======
-"kill": 76.5,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5856,24 +4449,15 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 58.0,
 "dmg": 94
-=======
-"kill": 62.2,
-"dmg": 98
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 9,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 55.4,
-=======
-"kill": 55.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5905,11 +4489,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 39.1,
-=======
-"kill": 38.5,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -5917,24 +4497,15 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 49.1,
 "dmg": 76
-=======
-"kill": 48.8,
-"dmg": 78
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 63.4,
-=======
-"kill": 62.0,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 }
 ],
@@ -6354,11 +4925,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 9.2,
-=======
-"kill": 9.5,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 12
 },
 {
@@ -6367,22 +4934,14 @@
 "wins": 10,
 "deaths": 0,
 "kill": 12.9,
-<<<<<<< HEAD
 "dmg": 22
-=======
-"dmg": 21
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 1,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 12.9,
-=======
-"kill": 13.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 32
 },
 {
@@ -6391,11 +4950,7 @@
 "wins": 0,
 "deaths": 10,
 "kill": 0,
-<<<<<<< HEAD
 "dmg": 58
-=======
-"dmg": 60
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 2,
@@ -6403,117 +4958,70 @@
 "wins": 10,
 "deaths": 0,
 "kill": 10.7,
-<<<<<<< HEAD
 "dmg": 14
-=======
-"dmg": 12
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 2,
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 14.3,
 "dmg": 24
-=======
-"kill": 14.0,
-"dmg": 22
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 2,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 14.6,
 "dmg": 36
-=======
-"kill": 13.8,
-"dmg": 33
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 2,
 "fight": "Two skeletons",
-<<<<<<< HEAD
 "wins": 1,
 "deaths": 9,
 "kill": 33.2,
 "dmg": 92
-=======
-"wins": 0,
-"deaths": 10,
-"kill": 0,
-"dmg": 89
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 3,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 11.4,
 "dmg": 18
-=======
-"kill": 10.7,
-"dmg": 17
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 3,
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 14.7,
 "dmg": 31
-=======
-"kill": 15.0,
-"dmg": 30
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 3,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 14.9,
 "dmg": 46
-=======
-"kill": 14.1,
-"dmg": 43
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 3,
 "fight": "Two skeletons",
-<<<<<<< HEAD
 "wins": 0,
 "deaths": 10,
 "kill": 0,
 "dmg": 105
-=======
-"wins": 1,
-"deaths": 9,
-"kill": 36.5,
-"dmg": 113
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 4,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 16.4,
-=======
-"kill": 16.7,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6529,11 +5037,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 20.3,
-=======
-"kill": 22.0,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6541,11 +5045,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 31.1,
-=======
-"kill": 31.5,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6553,11 +5053,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 15.8,
-=======
-"kill": 16.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6565,11 +5061,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 15.5,
-=======
-"kill": 15.8,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6577,11 +5069,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 19.9,
-=======
-"kill": 20.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6589,11 +5077,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 31.8,
-=======
-"kill": 30.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6601,13 +5085,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 73.0,
 "dmg": 1
-=======
-"kill": 78.2,
-"dmg": 5
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 6,
@@ -6622,11 +5101,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 15.5,
-=======
-"kill": 15.8,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6634,11 +5109,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 19.7,
-=======
-"kill": 20.5,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6646,38 +5117,23 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 30.9,
-=======
-"kill": 30.5,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
 "lvl": 6,
 "fight": "Skeleton King (lvl 7)",
-<<<<<<< HEAD
 "wins": 8,
 "deaths": 2,
 "kill": 77.5,
 "dmg": 179
-=======
-"wins": 7,
-"deaths": 3,
-"kill": 80.6,
-"dmg": 164
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 60.4,
-=======
-"kill": 59.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6693,11 +5149,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 15.2,
-=======
-"kill": 15.8,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6705,11 +5157,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 19.9,
-=======
-"kill": 20.8,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6717,11 +5165,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 30.7,
-=======
-"kill": 31.0,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6729,24 +5173,15 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 7,
 "deaths": 3,
-<<<<<<< HEAD
 "kill": 62.7,
 "dmg": 160
-=======
-"kill": 67.7,
-"dmg": 161
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 7,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 55.1,
-=======
-"kill": 56.4,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6762,11 +5197,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 15.2,
-=======
-"kill": 15.7,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6774,11 +5205,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 19.6,
-=======
-"kill": 20.2,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6786,11 +5213,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 29.3,
-=======
-"kill": 28.9,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6798,24 +5221,15 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 51.8,
 "dmg": 96
-=======
-"kill": 55.5,
-"dmg": 105
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 43.8,
-=======
-"kill": 44.0,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6831,11 +5245,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 15.2,
-=======
-"kill": 15.7,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6843,11 +5253,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 19.7,
-=======
-"kill": 19.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6855,11 +5261,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 29.1,
-=======
-"kill": 28.6,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6867,24 +5269,15 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 53.7,
 "dmg": 118
-=======
-"kill": 55.6,
-"dmg": 124
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 9,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 42.8,
-=======
-"kill": 42.9,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6900,11 +5293,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 15.2,
-=======
-"kill": 15.7,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6912,11 +5301,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 19.4,
-=======
-"kill": 19.1,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6924,11 +5309,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 27.7,
-=======
-"kill": 28.4,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 },
 {
@@ -6936,24 +5317,15 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 46.6,
 "dmg": 91
-=======
-"kill": 47.9,
-"dmg": 93
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 },
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-<<<<<<< HEAD
 "kill": 41.9,
-=======
-"kill": 41.5,
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "dmg": 0
 }
 ],

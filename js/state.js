@@ -32,22 +32,15 @@ const inv=(function(){
 inv.wear=(function(){try{const v=store.get(KEY('inv'),null);return v&&v.wear?v.wear:{}}catch(e){return {}}})();
 // Enchants (v0.100): inv.ench[slot] = the worn item's step (0 to 5); a bag item carries its own as b.e, the same way wear travels.
 inv.ench=(function(){try{const v=store.get(KEY('inv'),null);return v&&v.ench?v.ench:{}}catch(e){return {}}})();
-<<<<<<< HEAD
 // Item levels (v0.214): inv.lv[slot] = the worn item's level; a bag or bank item carries its own as b.l. None = full stats.
 inv.lv=(function(){try{const v=store.get(KEY('inv'),null);return v&&v.lv?v.lv:{}}catch(e){return {}}})();
 const ilvMul=l=>{if(!l)return 1;l=Math.max(1,Math.min(ILV.cap,l));return ILV.lo+(1-ILV.lo)*(l-1)/(ILV.cap-1)};
-=======
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 // The bank (v0.158, Town 1): one shared vault for every character on this phone (alts can pass things along), opened at
 // the banker. 24 slots for now (more bank space is the one thing the game may sell later). Saved apart from the bags.
 const BANK_SIZE=24;
 const bank=(function(){const d={slots:new Array(BANK_SIZE).fill(null)};try{const v=store.get('ashfen-bank',null);if(v&&v.slots)v.slots.forEach((b,i)=>{if(i<BANK_SIZE&&b&&ITEMS[b.id])d.slots[i]=b})}catch(e){}return d})();
 const saveBank=()=>store.set('ashfen-bank',{v:1,slots:bank.slots});
-<<<<<<< HEAD
 const saveInv=()=>store.set(KEY('inv'),{v:1,bags:inv.bags,equip:inv.equip,copper:inv.copper,wear:inv.wear,ench:inv.ench,lv:inv.lv});
-=======
-const saveInv=()=>store.set(KEY('inv'),{v:1,bags:inv.bags,equip:inv.equip,copper:inv.copper,wear:inv.wear,ench:inv.ench});
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 // Starting kit (owner, Nov 28): only the Ranger starts with an item, a frayed no-stat bow, since his arrow skills need one;
 // everyone else starts bare-handed (the Bard whistles his songs). A Ranger with no bow at all (an older save) gets one once.
 const STARTER={ranger:{weapon:'frayedbow'}};
@@ -58,11 +51,7 @@ const hasBow=()=>{const w=inv.equip.weapon;return !!(w&&ITEMS[w]&&ITEMS[w].wt===
   store.set(KEY('starter'),1);saveInv()})();
 const broken=sl=>(inv.wear[sl]||0)>=100;
 const enchMul=e=>1+(e||0)*LOOT.enchStep;           // each step adds a small share of the item's own stats
-<<<<<<< HEAD
 const stat=k=>Object.keys(inv.equip).reduce((t,sl)=>t+(broken(sl)?0:(ITEMS[inv.equip[sl]][k]||0)*enchMul(inv.ench[sl])*ilvMul(inv.lv[sl])),0);
-=======
-const stat=k=>Object.keys(inv.equip).reduce((t,sl)=>t+(broken(sl)?0:(ITEMS[inv.equip[sl]][k]||0)*enchMul(inv.ench[sl])),0);
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 const r1=x=>Math.round(x*10)/10;                     // stats can be fractional with enchants: show one decimal at most
 const enchName=(it,e)=>(e?'+'+e+' ':'')+it.name;
 const enchCls=e=>e>=5?' ench5':e>=3?' ench3':'';     // the glow: faint at +3, strong at +5 (css)
@@ -70,17 +59,10 @@ const enchCls=e=>e>=5?' ench5':e>=3?' ench3':'';     // the glow: faint at +3, s
 const repairCost=()=>{let c=0,any=false;Object.keys(inv.equip).forEach(sl=>{const w=inv.wear[sl]||0;if(w>0){any=true;c+=ITEMS[inv.equip[sl]].value*w/100}});return any?Math.max(1,Math.ceil(c)):0};
 // Loot memory (v0.97): which named you've killed at least once (first kill pays blue or better) and how many kills of each
 // have gone by without its pink (bad-luck protection). Saved per character.
-<<<<<<< HEAD
 const lootMem=(function(){const d={first:{},dry:{},blueAt:{}};try{const v=store.get(KEY('loot'),null);if(v){d.first=v.first||{};d.dry=v.dry||{};d.blueAt=v.blueAt||{}}}catch(e){}return d})();
 const saveLoot=()=>store.set(KEY('loot'),lootMem);
 const spellMult=()=>1+stat('int')*STATS.int; // INT: spell damage and healing per point (stats pass: WIS's share moved to mana regen)
 const petMult=()=>1+stat('int')*STATS.pet;              // INT: +3% pet damage per point, same as spells (v0.209; was 2%)
-=======
-const lootMem=(function(){const d={first:{},dry:{}};try{const v=store.get(KEY('loot'),null);if(v){d.first=v.first||{};d.dry=v.dry||{}}}catch(e){}return d})();
-const saveLoot=()=>store.set(KEY('loot'),lootMem);
-const spellMult=()=>1+stat('int')*STATS.int; // INT: spell damage and healing per point (stats pass: WIS's share moved to mana regen)
-const petMult=()=>1+stat('int')*STATS.pet;              // INT: +2% pet damage per point (v0.178)
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 // Pink tricks (v0.121): the trick an item does in your hands (weapons by class, named items for everyone), and the ones you're wearing.
 const trickOf=id=>{const t=TRICKS[id];return t?(t[CLS]||t.all||null):null};
 const myTricks=()=>{const out=[];for(const sl in inv.equip){const id=inv.equip[sl],tr=id&&!broken(sl)&&trickOf(id);if(tr)out.push(Object.assign({item:ITEMS[id].name},tr))}return out};
@@ -88,12 +70,8 @@ const wornTrick=key=>myTricks().find(tr=>tr[key]); // e.g. wornTrick('wade') -> 
 // The trick line on an item card, in pink (for your class; blank if it does nothing in your hands).
 const trickLine=it=>{const id=Object.keys(ITEMS).find(k=>ITEMS[k]===it),tr=id&&trickOf(id);return tr?'<br><span style="color:#ff9de2">'+tr.desc+'</span>':''};
 const trickCd=id=>{const tr=myTricks().find(x=>x.cd&&x.on===id);return tr?tr.cd:0};
-<<<<<<< HEAD
 const itemStats=(it,e,l)=>STAT_KEYS.filter(s=>it[s[0]]).map(s=>(s[0]==='ac'?'AC ':s[1]+' +')+r1(it[s[0]]*enchMul(e)*ilvMul(l))).join(' · ');
 const lvTag=l=>l?' · Lv '+Math.min(ILV.cap,l):''; // item level on an item card (shown capped: 15 reads as 14's stats)
-=======
-const itemStats=(it,e)=>STAT_KEYS.filter(s=>it[s[0]]).map(s=>(s[0]==='ac'?'AC ':s[1]+' +')+r1(it[s[0]]*enchMul(e))).join(' · ');
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 // STA: +3 HP per point. WIS: +3 mana per point.
 // Spirit Ward (Shaman buff): +10% max health.
 // What an ability costs at level L (see MANA_GROW in classes.js): its level-1 cost, grown with the class's base mana bar.

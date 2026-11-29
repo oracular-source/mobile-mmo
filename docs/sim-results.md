@@ -1,6 +1,5 @@
 # Sim results
 
-<<<<<<< HEAD
 ## Tighter balance part 1: pets and DoTs crit, pets get full INT (v0.213, Nov 28, balance chat)
 `python3 tools/climb.py --nogear-off --forks a|b` (one run each) plus naked runs for the pet/DoT classes, and `tools/dungeon.py --kit --forks ab` for the level 10+ choices. Target band (owner picked): every class within about ±20% of the median climb time with gear.
 
@@ -23,8 +22,6 @@
 
 Median ~4.5 h, band 3.6–5.4 h. In the band except Enchanter A (5.6, +22%) and Rogue A on the edge (3.6). One run each, so ±0.3 h is noise. Enchanter levers tested: doubling the sword pet's damage only took 6% off its climb, doubling Mind Rot 14%: its time is mostly one-at-a-time pack clears with Deep Sleep, not raw damage. Monastery with kit (level 15): Enchanter A 12.2 min, B 8.1; everyone else tested 5–9 min, no deaths.
 
-=======
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 ## Zone 1 climb with gear, every class, both sides (v0.204, Nov 28, balance chat)
 `python3 tools/climb.py --nogear-off --forks a` (and `--forks b`): level 1 to Brother Malrec wearing drops as they come, every level 10+ choice on that side, one run. **All 14 beat Malrec on both sides, in 3.4–6.1 bot hours** (v0.144: 4.4 to 16.1 h, the Wizard never). Deaths per climb 0–20 (v0.144: up to 470).
 

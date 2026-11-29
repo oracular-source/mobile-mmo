@@ -1,6 +1,5 @@
 [
  {
-<<<<<<< HEAD
   "title": "Questions: v0.217 gear looks",
   "version": "v0.217",
   "date": "2026-11-28",
@@ -235,19 +234,13 @@
   "lane": "character"
  },
  {
-=======
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
   "file": "v0.211-draft-old-vs-new.gif",
   "title": "Horses: today vs draft 1",
   "version": "v0.211 draft",
   "date": "2026-11-28",
   "tag": "Horses",
-<<<<<<< HEAD
   "note": "Left: today's paddock horse (two-frame walk). Right: draft 1, a bit bigger so it sits right next to a player, with a real four-beat walk (8 frames), an arched neck with a mane, a longer head, a smooth back and light from above like the characters. Natural pass: legs a touch shorter.",
   "lane": "mounts"
-=======
-  "note": "Left: today's paddock horse (two-frame walk). Right: draft 1, a bit bigger so it sits right next to a player, with a real four-beat walk (8 frames), an arched neck with a mane, a longer head, a smooth back and light from above like the characters."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.211-draft-horse-chestnut.gif",
@@ -255,12 +248,8 @@
   "version": "v0.211 draft",
   "date": "2026-11-28",
   "tag": "Horses",
-<<<<<<< HEAD
   "note": "Stands and flicks an ear, swishes its tail, walks, then grazes. Now with a flaxen (pale gold) mane and tail and a white blaze down the face so it reads at a glance.",
   "lane": "mounts"
-=======
-  "note": "Stands and flicks an ear, swishes its tail, walks, then grazes. Now with a flaxen (pale gold) mane and tail and a white blaze down the face so it reads at a glance."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.211-draft-horse-bay.gif",
@@ -268,12 +257,8 @@
   "version": "v0.211 draft",
   "date": "2026-11-28",
   "tag": "Horses",
-<<<<<<< HEAD
   "note": "Same loop. Brown body with black mane, tail and lower legs, the classic bay look.",
   "lane": "mounts"
-=======
-  "note": "Same loop. Brown body with black mane, tail and lower legs, the classic bay look."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.211-draft-horse-grey.gif",
@@ -281,12 +266,8 @@
   "version": "v0.211 draft",
   "date": "2026-11-28",
   "tag": "Horses",
-<<<<<<< HEAD
   "note": "Same loop. Light grey with a few dapples on the barrel and a darker grey mane and tail.",
   "lane": "mounts"
-=======
-  "note": "Same loop. Light grey with a few dapples on the barrel and a darker grey mane and tail."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.211-draft-saddled.gif",
@@ -294,7 +275,6 @@
   "version": "v0.211 draft",
   "date": "2026-11-28",
   "tag": "Horses",
-<<<<<<< HEAD
   "note": "The riding tack on its own: a small saddle behind the withers with a raised back and front, the wizard's purple blanket with a gold edge, a girth strap, an empty stirrup, and a bridle with a bit.",
   "lane": "mounts"
  },
@@ -378,9 +358,6 @@
   "tag": "Horses",
   "note": "The real Enchanter picture from the game in the saddle. Leg measured from the character itself: 2 rows, so the stirrup sits high on the horse's side. The robe drapes over the thigh. Reins from the hand to the bit; bobs a pixel with the walk.",
   "lane": "mounts"
-=======
-  "note": "The riding tack on its own: a small saddle behind the withers with a raised back and front, the wizard's purple blanket with a gold edge, a girth strap, an empty stirrup, and a bridle with a bit."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.211-draft-ridden-wizard.gif",
@@ -388,7 +365,6 @@
   "version": "v0.211 draft",
   "date": "2026-11-28",
   "tag": "Horses",
-<<<<<<< HEAD
   "note": "The real Wizard picture from the game in the saddle. Leg measured from the character itself: 2 rows, so the stirrup sits high on the horse's side. The robe drapes over the thigh. Reins from the hand to the bit; bobs a pixel with the walk.",
   "lane": "mounts"
  },
@@ -418,41 +394,6 @@
   "tag": "Horses",
   "note": "The real Monk picture from the game in the saddle. Leg measured from the character itself: 4 rows, so the stirrup sits lowest (longest legs). Reins from the hand to the bit; bobs a pixel with the walk.",
   "lane": "mounts"
-=======
-  "note": "The real Wizard picture from the game seated in the saddle, one leg astride down the horse's side with his boot in the stirrup, reins from his hand to the bit, bobbing a pixel with the walk."
- },
- {
-  "file": "v0.211-draft-ridden-warrior.gif",
-  "title": "Warrior riding (draft 1)",
-  "version": "v0.211 draft",
-  "date": "2026-11-28",
-  "tag": "Horses",
-  "note": "Same seat on a different body, to check it works for every class."
- },
- {
-  "file": "v0.211-draft-ridden-druid.gif",
-  "title": "Druid riding (draft 1)",
-  "version": "v0.211 draft",
-  "date": "2026-11-28",
-  "tag": "Horses",
-  "note": "Same seat."
- },
- {
-  "file": "v0.211-draft-ridden-rogue.gif",
-  "title": "Rogue riding (draft 1)",
-  "version": "v0.211 draft",
-  "date": "2026-11-28",
-  "tag": "Horses",
-  "note": "Same seat."
- },
- {
-  "file": "v0.211-draft-ridden-paladin.gif",
-  "title": "Paladin riding (draft 1)",
-  "version": "v0.211 draft",
-  "date": "2026-11-28",
-  "tag": "Horses",
-  "note": "Same seat."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.211-draft-ridden-bard.gif",
@@ -460,12 +401,8 @@
   "version": "v0.211 draft",
   "date": "2026-11-28",
   "tag": "Horses",
-<<<<<<< HEAD
   "note": "The real Bard picture from the game in the saddle. Leg measured from the character itself: 3 rows, so the stirrup sits a little lower. Reins from the hand to the bit; bobs a pixel with the walk.",
   "lane": "mounts"
-=======
-  "note": "Same seat."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "title": "Horses draft 1: questions",
@@ -477,16 +414,10 @@
    "Size: the new horse is bigger than today's, about as tall at the shoulder as a player. Keep this size, or a little smaller?",
    "Coats: chestnut with a flaxen mane and blaze, bay with black points, dapple grey. Keep all three, or change any?",
    "Saddle: keep the wizard's purple blanket with gold trim, or plain leather and brown?",
-<<<<<<< HEAD
    "Riders: each class's leg is now measured from its own picture (robed casters: short leg, high stirrup, robe over the thigh; Warrior, Paladin, Shadow Knight, Ranger, Monk: longest legs, lowest stirrup). Does every seat look natural? Anyone to sit further forward or back?",
    "Walk: is the 8-frame walk the right pace for 1.6x speed, or should a mounted horse trot (faster legs)?"
   ],
   "lane": "mounts"
-=======
-   "Rider: does the seat read (leg astride, boot in the stirrup, reins to the hand)? Sit further forward or back?",
-   "Walk: is the 8-frame walk the right pace for 1.6x speed, or should a mounted horse trot (faster legs)?"
-  ]
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.212-gleam-bard.gif",
@@ -494,12 +425,8 @@
   "version": "v0.212",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced). Owner (Nov 28): the glow shows only as the weapon lands (none while it is raised), on its head where it hits, bigger for bigger hits; a crit is simply one size bigger (no glint). The pinpoint now sits where the rapier tip actually touches the enemy.",
   "lane": "character"
-=======
-  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced). Owner (Nov 28): the glow shows only as the weapon lands (none while it is raised), on its head where it hits, bigger for bigger hits; a crit is simply one size bigger (no glint). The pinpoint now sits where the rapier tip actually touches the enemy."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.212-gleam-paladin.gif",
@@ -507,12 +434,8 @@
   "version": "v0.212",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced). Owner (Nov 28): the glow shows only as the weapon lands (none while it is raised), on its head where it hits, bigger for bigger hits; a crit is simply one size bigger (no glint). The glow and the thud ring sit on the mace head at the moment it hits.",
   "lane": "character"
-=======
-  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced). Owner (Nov 28): the glow shows only as the weapon lands (none while it is raised), on its head where it hits, bigger for bigger hits; a crit is simply one size bigger (no glint). The glow and the thud ring sit on the mace head at the moment it hits."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.212-gleam-warrior.gif",
@@ -520,12 +443,8 @@
   "version": "v0.212",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced). Owner (Nov 28): the glow shows only as the weapon lands (none while it is raised), on its head where it hits, bigger for bigger hits; a crit is simply one size bigger (no glint). No glow while the sword is raised; it lights on the blade as it lands, with the slash mark.",
   "lane": "character"
-=======
-  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced). Owner (Nov 28): the glow shows only as the weapon lands (none while it is raised), on its head where it hits, bigger for bigger hits; a crit is simply one size bigger (no glint). No glow while the sword is raised; it lights on the blade as it lands, with the slash mark."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.212-gleam-rogue.gif",
@@ -533,12 +452,8 @@
   "version": "v0.212",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced). Owner (Nov 28): the glow shows only as the weapon lands (none while it is raised), on its head where it hits, bigger for bigger hits; a crit is simply one size bigger (no glint). Same rule for the dagger.",
   "lane": "character"
-=======
-  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced). Owner (Nov 28): the glow shows only as the weapon lands (none while it is raised), on its head where it hits, bigger for bigger hits; a crit is simply one size bigger (no glint). Same rule for the dagger."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.211-dev-mount.gif",
@@ -546,12 +461,8 @@
   "version": "v0.211",
   "date": "2026-11-28",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "First pass of mounts, dev only: the Wizard rides the wizard's chestnut across Town 1 and back at 1.6x walking speed. Saddle with a purple blanket and gold trim, boot in the stirrup, the horse's walk cycle under you. The horse art pass comes next.",
   "lane": "animation"
-=======
-  "note": "First pass of mounts, dev only: the Wizard rides the wizard's chestnut across Town 1 and back at 1.6x walking speed. Saddle with a purple blanket and gold trim, boot in the stirrup, the horse's walk cycle under you. The horse art pass comes next."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.210-old-wick-legs.gif",
@@ -559,12 +470,8 @@
   "version": "v0.210",
   "date": "2026-11-28",
   "tag": "Townsfolk",
-<<<<<<< HEAD
   "note": "Owner: too much of a thigh gap (meant Old Wick, not Marrow). His trousers join under the coat with a thin seam and split low. Rod, float, bucket and tackle box unchanged.",
   "lane": "map"
-=======
-  "note": "Owner: too much of a thigh gap (meant Old Wick, not Marrow). His trousers join under the coat with a thin seam and split low. Rod, float, bucket and tackle box unchanged."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.206-draft-old-wick-legs.gif",
@@ -572,12 +479,8 @@
   "version": "v0.206 draft",
   "date": "2026-11-28",
   "tag": "Draft: townsfolk",
-<<<<<<< HEAD
   "note": "Left: today (a wide gap between his thighs). Right: his trousers come down as one piece for two rows, then the legs split with only a thin dark seam between them, boots turned slightly out. Everything else unchanged.",
   "lane": "map"
-=======
-  "note": "Left: today (a wide gap between his thighs). Right: his trousers come down as one piece for two rows, then the legs split with only a thin dark seam between them, boots turned slightly out. Everything else unchanged."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.209-impact-warrior.gif",
@@ -585,12 +488,8 @@
   "version": "v0.209",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner: the straight cut read as part of the sword. Now a curved slash mark sweeps down across the body, bowing away from you, white over a dark edge.",
   "lane": "character"
-=======
-  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner: the straight cut read as part of the sword. Now a curved slash mark sweeps down across the body, bowing away from you, white over a dark edge."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.209-impact-shaman.gif",
@@ -598,12 +497,8 @@
   "version": "v0.209",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner: the small hole read as a square. Now hand-placed round rims: a tiny plus (reads as a dot) for a normal jab, a 5x5 circle for big, 7x7 for the biggest.",
   "lane": "character"
-=======
-  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner: the small hole read as a square. Now hand-placed round rims: a tiny plus (reads as a dot) for a normal jab, a 5x5 circle for big, 7x7 for the biggest."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "title": "Impacts take 3: questions",
@@ -614,12 +509,8 @@
   "ask": [
    "Does the sword slash mark read as a cut on the enemy now?",
    "Spear puncture round enough at every size?"
-<<<<<<< HEAD
   ],
   "lane": "character"
-=======
-  ]
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "tag": "Draft: legs 2",
@@ -631,12 +522,8 @@
    "Legs: do the plain colours read as a small, real upgrade?",
    "Bard and Shadow Knight toned down: better? Any other class top that feels too bright for Zone 1 (Warrior red, Magician orange, Druid green, Wizard blue)?",
    "Then build it all (off hands, head, chest, legs) in a new chat?"
-<<<<<<< HEAD
   ],
   "lane": "character"
-=======
-  ]
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.206-draft2-legs-warrior.gif",
@@ -644,12 +531,8 @@
   "version": "v0.206 legs draft 2",
   "date": "2026-11-28",
   "tag": "Draft: legs 2",
-<<<<<<< HEAD
   "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec.",
   "lane": "character"
-=======
-  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.206-draft2-legs-paladin.gif",
@@ -657,12 +540,8 @@
   "version": "v0.206 legs draft 2",
   "date": "2026-11-28",
   "tag": "Draft: legs 2",
-<<<<<<< HEAD
   "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec.",
   "lane": "character"
-=======
-  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.206-draft2-legs-shadowknight.gif",
@@ -670,12 +549,8 @@
   "version": "v0.206 legs draft 2",
   "date": "2026-11-28",
   "tag": "Draft: legs 2",
-<<<<<<< HEAD
   "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec. Top toned down for Zone 1.",
   "lane": "character"
-=======
-  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec. Top toned down for Zone 1."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.206-draft2-legs-cleric.gif",
@@ -683,12 +558,8 @@
   "version": "v0.206 legs draft 2",
   "date": "2026-11-28",
   "tag": "Draft: legs 2",
-<<<<<<< HEAD
   "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec.",
   "lane": "character"
-=======
-  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.206-draft2-legs-rogue.gif",
@@ -696,12 +567,8 @@
   "version": "v0.206 legs draft 2",
   "date": "2026-11-28",
   "tag": "Draft: legs 2",
-<<<<<<< HEAD
   "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec.",
   "lane": "character"
-=======
-  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.206-draft2-legs-ranger.gif",
@@ -709,12 +576,8 @@
   "version": "v0.206 legs draft 2",
   "date": "2026-11-28",
   "tag": "Draft: legs 2",
-<<<<<<< HEAD
   "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec.",
   "lane": "character"
-=======
-  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.206-draft2-legs-bard.gif",
@@ -722,12 +585,8 @@
   "version": "v0.206 legs draft 2",
   "date": "2026-11-28",
   "tag": "Draft: legs 2",
-<<<<<<< HEAD
   "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec. Top toned down for Zone 1.",
   "lane": "character"
-=======
-  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec. Top toned down for Zone 1."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.206-draft2-legs-shaman.gif",
@@ -735,12 +594,8 @@
   "version": "v0.206 legs draft 2",
   "date": "2026-11-28",
   "tag": "Draft: legs 2",
-<<<<<<< HEAD
   "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec.",
   "lane": "character"
-=======
-  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.206-draft2-legs-monk.gif",
@@ -748,12 +603,8 @@
   "version": "v0.206 legs draft 2",
   "date": "2026-11-28",
   "tag": "Draft: legs 2",
-<<<<<<< HEAD
   "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec.",
   "lane": "character"
-=======
-  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.206-draft2-legs-wizard.gif",
@@ -761,12 +612,8 @@
   "version": "v0.206 legs draft 2",
   "date": "2026-11-28",
   "tag": "Draft: legs 2",
-<<<<<<< HEAD
   "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec.",
   "lane": "character"
-=======
-  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.206-draft2-legs-necro.gif",
@@ -774,12 +621,8 @@
   "version": "v0.206 legs draft 2",
   "date": "2026-11-28",
   "tag": "Draft: legs 2",
-<<<<<<< HEAD
   "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec.",
   "lane": "character"
-=======
-  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.206-draft2-legs-druid.gif",
@@ -787,12 +630,8 @@
   "version": "v0.206 legs draft 2",
   "date": "2026-11-28",
   "tag": "Draft: legs 2",
-<<<<<<< HEAD
   "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec.",
   "lane": "character"
-=======
-  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.206-draft2-legs-enchanter.gif",
@@ -800,12 +639,8 @@
   "version": "v0.206 legs draft 2",
   "date": "2026-11-28",
   "tag": "Draft: legs 2",
-<<<<<<< HEAD
   "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec.",
   "lane": "character"
-=======
-  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.206-draft2-legs-magician.gif",
@@ -813,12 +648,8 @@
   "version": "v0.206 legs draft 2",
   "date": "2026-11-28",
   "tag": "Draft: legs 2",
-<<<<<<< HEAD
   "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec.",
   "lane": "character"
-=======
-  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.207-impact-monk.gif",
@@ -826,12 +657,8 @@
   "version": "v0.207",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. The normal punch is a single puff pixel and four specks now; big and biggest grow from there.",
   "lane": "character"
-=======
-  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. The normal punch is a single puff pixel and four specks now; big and biggest grow from there."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.207-impact-warrior.gif",
@@ -839,12 +666,8 @@
   "version": "v0.207",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. The cut now crosses the middle of the body with a dark line under the bright edge so it reads on any colour; 5 px normal up to 11 px biggest.",
   "lane": "character"
-=======
-  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. The cut now crosses the middle of the body with a dark line under the bright edge so it reads on any colour; 5 px normal up to 11 px biggest."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.207-impact-rogue.gif",
@@ -852,12 +675,8 @@
   "version": "v0.207",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. Two quick sweeps that cross in an X, the second a beat after the first; 3 px normal up to 6 px biggest.",
   "lane": "character"
-=======
-  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. Two quick sweeps that cross in an X, the second a beat after the first; 3 px normal up to 6 px biggest."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.207-impact-bard.gif",
@@ -865,12 +684,8 @@
   "version": "v0.207",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. A smaller point: a faint plus at normal, a small star only on the big hits.",
   "lane": "character"
-=======
-  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. A smaller point: a faint plus at normal, a small star only on the big hits."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.207-impact-paladin.gif",
@@ -878,12 +693,8 @@
   "version": "v0.207",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. The ring sits on the body where the mace head comes down and starts small (about 3 px across), growing to a second ring and dust only on the biggest hit.",
   "lane": "character"
-=======
-  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. The ring sits on the body where the mace head comes down and starts small (about 3 px across), growing to a second ring and dust only on the biggest hit."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.207-impact-shaman.gif",
@@ -891,12 +702,8 @@
   "version": "v0.207",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. The Shaman now stabs: the hand pulls back with the spear levelled, then the arm shoots out and the spear drives in flat. The impact is a little round hole (dark middle, pale rim) that is bigger for bigger hits.",
   "lane": "character"
-=======
-  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. The Shaman now stabs: the hand pulls back with the spear levelled, then the arm shoots out and the spear drives in flat. The impact is a little round hole (dark middle, pale rim) that is bigger for bigger hits."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "title": "Impacts take 2: questions",
@@ -909,12 +716,8 @@
    "Dagger X, smaller rapier, smaller mace ring: right size for a start?",
    "Spear stab and the round puncture: good?",
    "Arrows: leave as they are for now (just the arrow at normal, deeper and splinters on big hits)?"
-<<<<<<< HEAD
   ],
   "lane": "character"
-=======
-  ]
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "tag": "Draft: legs",
@@ -926,12 +729,8 @@
    "Do the legs read? Robe classes (Wizard, Necro, Druid, Enchanter, Magician, Shaman, Cleric) only show a strip under the hem: OK, or skip legs on robes?",
    "Plate legs grey steel, chain grey mail with brown boots, leather and cloth a darker shade of the class colour: right colours?",
    "Then build everything (weapons as they are, off hands, head, chest, legs)?"
-<<<<<<< HEAD
   ],
   "lane": "character"
-=======
-  ]
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-draft-legs-warrior.gif",
@@ -939,12 +738,8 @@
   "version": "v0.205 legs draft 1",
   "date": "2026-11-28",
   "tag": "Draft: legs",
-<<<<<<< HEAD
   "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-draft-legs-paladin.gif",
@@ -952,12 +747,8 @@
   "version": "v0.205 legs draft 1",
   "date": "2026-11-28",
   "tag": "Draft: legs",
-<<<<<<< HEAD
   "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-draft-legs-shadowknight.gif",
@@ -965,12 +756,8 @@
   "version": "v0.205 legs draft 1",
   "date": "2026-11-28",
   "tag": "Draft: legs",
-<<<<<<< HEAD
   "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-draft-legs-cleric.gif",
@@ -978,12 +765,8 @@
   "version": "v0.205 legs draft 1",
   "date": "2026-11-28",
   "tag": "Draft: legs",
-<<<<<<< HEAD
   "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-draft-legs-rogue.gif",
@@ -991,12 +774,8 @@
   "version": "v0.205 legs draft 1",
   "date": "2026-11-28",
   "tag": "Draft: legs",
-<<<<<<< HEAD
   "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-draft-legs-ranger.gif",
@@ -1004,12 +783,8 @@
   "version": "v0.205 legs draft 1",
   "date": "2026-11-28",
   "tag": "Draft: legs",
-<<<<<<< HEAD
   "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-draft-legs-bard.gif",
@@ -1017,12 +792,8 @@
   "version": "v0.205 legs draft 1",
   "date": "2026-11-28",
   "tag": "Draft: legs",
-<<<<<<< HEAD
   "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-draft-legs-shaman.gif",
@@ -1030,12 +801,8 @@
   "version": "v0.205 legs draft 1",
   "date": "2026-11-28",
   "tag": "Draft: legs",
-<<<<<<< HEAD
   "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-draft-legs-monk.gif",
@@ -1043,12 +810,8 @@
   "version": "v0.205 legs draft 1",
   "date": "2026-11-28",
   "tag": "Draft: legs",
-<<<<<<< HEAD
   "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-draft-legs-wizard.gif",
@@ -1056,12 +819,8 @@
   "version": "v0.205 legs draft 1",
   "date": "2026-11-28",
   "tag": "Draft: legs",
-<<<<<<< HEAD
   "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-draft-legs-necro.gif",
@@ -1069,12 +828,8 @@
   "version": "v0.205 legs draft 1",
   "date": "2026-11-28",
   "tag": "Draft: legs",
-<<<<<<< HEAD
   "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-draft-legs-druid.gif",
@@ -1082,12 +837,8 @@
   "version": "v0.205 legs draft 1",
   "date": "2026-11-28",
   "tag": "Draft: legs",
-<<<<<<< HEAD
   "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-draft-legs-enchanter.gif",
@@ -1095,12 +846,8 @@
   "version": "v0.205 legs draft 1",
   "date": "2026-11-28",
   "tag": "Draft: legs",
-<<<<<<< HEAD
   "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-draft-legs-magician.gif",
@@ -1108,12 +855,8 @@
   "version": "v0.205 legs draft 1",
   "date": "2026-11-28",
   "tag": "Draft: legs",
-<<<<<<< HEAD
   "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "Rags, today's blue head and chest, then blue legs (feet included), then pink legs in Malrec's colours. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.206-old-wick-standing.gif",
@@ -1121,12 +864,8 @@
   "version": "v0.206",
   "date": "2026-11-28",
   "tag": "Townsfolk",
-<<<<<<< HEAD
   "note": "Owner: done tuning, just stand him up naturally. He stands on the bank, right hand at his hip on the rod; the rod is now long and thin, angled out over the creek, the line drops to a red float that bobs and dips. Bucket with a fish and the tackle box stay on the ground beside him.",
   "lane": "map"
-=======
-  "note": "Owner: done tuning, just stand him up naturally. He stands on the bank, right hand at his hip on the rod; the rod is now long and thin, angled out over the creek, the line drops to a red float that bobs and dips. Bucket with a fish and the tackle box stay on the ground beside him."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.208-marrow-legs.gif",
@@ -1134,12 +873,8 @@
   "version": "v0.208",
   "date": "2026-11-28",
   "tag": "Townsfolk",
-<<<<<<< HEAD
   "note": "Owner: too much of a thigh gap. His trousers now join under the coat and split one row above the boots. Bigger sack and hat tip unchanged.",
   "lane": "map"
-=======
-  "note": "Owner: too much of a thigh gap. His trousers now join under the coat and split one row above the boots. Bigger sack and hat tip unchanged."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.206-marrow-big-sack.gif",
@@ -1147,12 +882,8 @@
   "version": "v0.206",
   "date": "2026-11-28",
   "tag": "Townsfolk",
-<<<<<<< HEAD
   "note": "Owner: the small pouch was fine, make it bigger so it reads. Now a burlap sack about three times the size hangs from his left hand: hand on the bunched neck, a rope tie, a round bulging bottom by his boot. Hat tip unchanged.",
   "lane": "map"
-=======
-  "note": "Owner: the small pouch was fine, make it bigger so it reads. Now a burlap sack about three times the size hangs from his left hand: hand on the bunched neck, a rope tie, a round bulging bottom by his boot. Hat tip unchanged."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft5-offhand-monk.gif",
@@ -1160,12 +891,8 @@
   "version": "v0.204 slot looks draft 5",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 3",
-<<<<<<< HEAD
   "note": "Owner: no symbols, only the scroll, in his off hand (the punching hand stays free). Order: none, Zone 1 white/green, blue and up, pink, then Zone 2 and Zone 3+.",
   "lane": "character"
-=======
-  "note": "Owner: no symbols, only the scroll, in his off hand (the punching hand stays free). Order: none, Zone 1 white/green, blue and up, pink, then Zone 2 and Zone 3+."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft4-offhand-monk.gif",
@@ -1173,7 +900,6 @@
   "version": "v0.204 slot looks draft 4",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 3",
-<<<<<<< HEAD
   "note": "Owner: the punching hand stays free. The scroll is in his off hand now, with the prayer chain and its holy symbol hanging from it and swinging. Order: none, Zone 1 white/green, blue and up, pink, then Zone 2 and Zone 3+.",
   "lane": "character"
  },
@@ -1185,281 +911,150 @@
   "note": "Owner OK'd all 16 and the picks: big hits start with skeletons, the Skeleton King and wolves; the eye and teeth glint is the biters' tell; Old Scar's rend is looks only; Ironshell tucks in every time a hit glances; Malrec's death dims the room, no shake; the Prior and Bellringer keep small plain attacks.",
   "ask": [],
   "lane": "animation"
-=======
-  "note": "Owner: the punching hand stays free. The scroll is in his off hand now, with the prayer chain and its holy symbol hanging from it and swinging. Order: none, Zone 1 white/green, blue and up, pink, then Zone 2 and Zone 3+."
- },
- {
-  "tag": "Draft: animation round",
-  "version": "animation drafts, questions",
-  "date": "2026-11-28",
-  "title": "Animation drafts: questions",
-  "note": "Three parts in one go, rough drafts from the real sprites at true speed. Nothing in the game has changed yet. Part 1: every mob still missing an attack or death. Part 2: enemy wind-ups that show how big the hit is (the enemy side of v0.205's player gleam). Part 3: a signature move for the named that don't have one yet.",
-  "ask": [
-   "Mark each clip keep / change / skip.",
-   "Big hits on enemies: same three sizes as your own hits in v0.205. Start with skeletons, the Skeleton King and wolves, then everyone?",
-   "Big hits: for biters (wolves, rats), is the eye glint plus teeth catching the light enough of a tell?",
-   "Old Scar's rend: looks only (every third bite is drawn as a shake), or a real move with a small bleed (the Balance lane tunes it)?",
-   "Ironshell: tuck into his shell every time a hit glances off, or only the first time in a fight?",
-   "Malrec's death: slow on purpose (about 2.5 s) since he's the last boss. Want a screen shake or the room lights dimming with it (a story moment)?",
-   "Prior and Bellringer: their plain melee kept small so the Grasp and the Toll stay the big moves. Right?"
-  ]
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft-anim-wolf-death.gif",
   "title": "Blight wolf death",
-<<<<<<< HEAD
   "version": "v0.214 (in the game)",
   "date": "2026-11-28",
   "tag": "Animation",
   "note": "Yelps and hops, legs fold under, drops flat, the head flops, eyes shut, gone. Old Scar uses it in his colours. In the game since v0.214.",
   "lane": "animation"
-=======
-  "version": "animation drafts",
-  "date": "2026-11-28",
-  "tag": "Draft: anim gaps",
-  "note": "Yelps and hops, legs fold under, drops flat, the head flops, eyes shut, gone. Old Scar uses it in his colours."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft-anim-greyfang-death.gif",
   "title": "Greyfang death",
-<<<<<<< HEAD
   "version": "v0.214 (in the game)",
   "date": "2026-11-28",
   "tag": "Animation",
   "note": "The same wolf death at Greyfang's size: the big frame folds down, head last. In the game since v0.214.",
   "lane": "animation"
-=======
-  "version": "animation drafts",
-  "date": "2026-11-28",
-  "tag": "Draft: anim gaps",
-  "note": "The same wolf death at Greyfang's size: the big frame folds down, head last."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft-anim-gnaw-death.gif",
   "title": "Old Gnawbone death",
-<<<<<<< HEAD
   "version": "v0.214 (in the game)",
   "date": "2026-11-28",
   "tag": "Animation",
   "note": "The rat death at his size: hop, roll belly-up, kick twice, gone. The bone on his tail snaps loose and clatters away as he flips. In the game since v0.214.",
   "lane": "animation"
-=======
-  "version": "animation drafts",
-  "date": "2026-11-28",
-  "tag": "Draft: anim gaps",
-  "note": "The rat death at his size: hop, roll belly-up, kick twice, gone. The bone on his tail snaps loose and clatters away as he flips."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft-anim-bride-attack.gif",
   "title": "Weeping Bride attack",
-<<<<<<< HEAD
   "version": "v0.214 (in the game)",
   "date": "2026-11-28",
   "tag": "Animation",
   "note": "Rises a little and lifts both pale hands (the tell), then rakes down at you with her nails, three thin scratches, and draws back. In the game since v0.214.",
   "lane": "animation"
-=======
-  "version": "animation drafts",
-  "date": "2026-11-28",
-  "tag": "Draft: anim gaps",
-  "note": "Rises a little and lifts both pale hands (the tell), then rakes down at you with her nails, three thin scratches, and draws back."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft-anim-bride-death.gif",
   "title": "Weeping Bride death",
-<<<<<<< HEAD
   "version": "v0.214 (in the game)",
   "date": "2026-11-28",
   "tag": "Animation",
   "note": "Flinches back, sinks to her knees, then slips down into the grave dirt while pale mist rises off her and thins away. In the game since v0.214.",
   "lane": "animation"
-=======
-  "version": "animation drafts",
-  "date": "2026-11-28",
-  "tag": "Draft: anim gaps",
-  "note": "Flinches back, sinks to her knees, then slips down into the grave dirt while pale mist rises off her and thins away."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft-anim-malrec-attack.gif",
   "title": "Brother Malrec staff strike",
-<<<<<<< HEAD
   "version": "v0.214 (in the game)",
   "date": "2026-11-28",
   "tag": "Animation",
   "note": "Lifts his staff straight up, the caged flame brightening (the tell), and drives it down in front of him: dust at the foot, embers shaken out of the cage. The staff never bends or tilts. In the game since v0.214.",
   "lane": "animation"
-=======
-  "version": "animation drafts",
-  "date": "2026-11-28",
-  "tag": "Draft: anim gaps",
-  "note": "Lifts his staff straight up, the caged flame brightening (the tell), and drives it down in front of him: dust at the foot, embers shaken out of the cage. The staff never bends or tilts."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft-anim-malrec-death.gif",
   "title": "Brother Malrec death",
-<<<<<<< HEAD
   "version": "v0.214 (in the game)",
   "date": "2026-11-28",
   "tag": "Animation",
   "note": "The last boss goes down slowly: staggers, his staff tips over stiff and hits the floor, he sinks to his knees and folds into his robe while embers lift off him, then the staff flame goes out in a curl of smoke. In the game since v0.214.",
   "lane": "animation"
-=======
-  "version": "animation drafts",
-  "date": "2026-11-28",
-  "tag": "Draft: anim gaps",
-  "note": "The last boss goes down slowly: staggers, his staff tips over stiff and hits the floor, he sinks to his knees and folds into his robe while embers lift off him, then the staff flame goes out in a curl of smoke."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft-anim-prior-attack.gif",
   "title": "Drowned Prior lantern bash",
-<<<<<<< HEAD
   "version": "v0.214 (in the game)",
   "date": "2026-11-28",
   "tag": "Animation",
   "note": "Hoists his lantern (the light inside brightens: the tell), swings it into you and the sea water in it slops out in drips. A plain bash: his Grasp stays the spell. In the game since v0.214.",
   "lane": "animation"
-=======
-  "version": "animation drafts",
-  "date": "2026-11-28",
-  "tag": "Draft: anim gaps",
-  "note": "Hoists his lantern (the light inside brightens: the tell), swings it into you and the sea water in it slops out in drips. A plain bash: his Grasp stays the spell."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft-anim-bellringer-attack.gif",
   "title": "Bellringer clapper slam",
-<<<<<<< HEAD
   "version": "v0.214 (in the game)",
   "date": "2026-11-28",
   "tag": "Animation",
   "note": "Heaves the clapper straight up (the tell) and slams it down in front of him, upright the whole way, with a puff of dust. No sound rings: those stay for his Toll. In the game since v0.214.",
   "lane": "animation"
-=======
-  "version": "animation drafts",
-  "date": "2026-11-28",
-  "tag": "Draft: anim gaps",
-  "note": "Heaves the clapper straight up (the tell) and slams it down in front of him, upright the whole way, with a puff of dust. No sound rings: those stay for his Toll."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft-anim-bighit-skeleton.gif",
   "title": "Big hits: skeleton",
-<<<<<<< HEAD
   "version": "v0.214 (in the game)",
   "date": "2026-11-28",
   "tag": "Animation",
   "note": "Left to right: a normal hit (plain, as today), a big hit (the blade gleams as it winds up) and the biggest (gleams white-gold, flashes just before it lands, a ring of dust on impact). Gold dots over each = hit size. In the game since v0.214.",
   "lane": "animation"
-=======
-  "version": "animation drafts",
-  "date": "2026-11-28",
-  "tag": "Draft: big hits",
-  "note": "Left to right: a normal hit (plain, as today), a big hit (the blade gleams as it winds up) and the biggest (gleams white-gold, flashes just before it lands, a ring of dust on impact). Gold dots over each = hit size."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft-anim-bighit-king.gif",
   "title": "Big hits: Skeleton King",
-<<<<<<< HEAD
   "version": "v0.214 (in the game)",
   "date": "2026-11-28",
   "tag": "Animation",
   "note": "His overhead swing at the three sizes. The biggest flashes at the top of the swing and throws a wider ring of dust where the blade bites the floor. In the game since v0.214.",
   "lane": "animation"
-=======
-  "version": "animation drafts",
-  "date": "2026-11-28",
-  "tag": "Draft: big hits",
-  "note": "His overhead swing at the three sizes. The biggest flashes at the top of the swing and throws a wider ring of dust where the blade bites the floor."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft-anim-bighit-wolf.gif",
   "title": "Big hits: wolf",
-<<<<<<< HEAD
   "version": "v0.214 (in the game)",
   "date": "2026-11-28",
   "tag": "Animation",
   "note": "For biters the tell is in the face: on a big bite the eye glints and the teeth catch the light on the crouch; the biggest flashes and the snap throws a few pale flecks. In the game since v0.214.",
   "lane": "animation"
-=======
-  "version": "animation drafts",
-  "date": "2026-11-28",
-  "tag": "Draft: big hits",
-  "note": "For biters the tell is in the face: on a big bite the eye glints and the teeth catch the light on the crouch; the biggest flashes and the snap throws a few pale flecks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft-anim-named-bride-wail.gif",
   "title": "Weeping Bride's Wail",
-<<<<<<< HEAD
   "version": "v0.214 (in the game)",
   "date": "2026-11-28",
   "tag": "Boss move",
   "note": "Her move at half health (today: text and a burst). She throws her head back and wails, shaking, pale rings rolling off her, while hands claw up out of the dirt on both sides where the dead rise. Looks only. In the game since v0.214.",
   "lane": "animation"
-=======
-  "version": "animation drafts",
-  "date": "2026-11-28",
-  "tag": "Draft: named moves",
-  "note": "Her move at half health (today: text and a burst). She throws her head back and wails, shaking, pale rings rolling off her, while hands claw up out of the dirt on both sides where the dead rise. Looks only."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft-anim-named-pale-rat-call.gif",
   "title": "The Pale Rat's call for help",
-<<<<<<< HEAD
   "version": "v0.214 (in the game)",
   "date": "2026-11-28",
   "tag": "Boss move",
   "note": "At low health it runs off for help (today you only see it flee). Now it rears up and squeals two thin shrieks, sound lines off its snout, then turns tail and dashes off. Looks only. In the game since v0.214.",
   "lane": "animation"
-=======
-  "version": "animation drafts",
-  "date": "2026-11-28",
-  "tag": "Draft: named moves",
-  "note": "At low health it runs off for help (today you only see it flee). Now it rears up and squeals two thin shrieks, sound lines off its snout, then turns tail and dashes off. Looks only."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft-anim-named-ironshell-tuck.gif",
   "title": "Ironshell tucks into his shell",
-<<<<<<< HEAD
   "version": "v0.214 (in the game)",
   "date": "2026-11-28",
   "tag": "Boss move",
   "note": "Ties a look to his rule (your direct hits glance off, damage over time gets through): when a hit glances he pulls his head and legs in, the hit pings off with a spark, he rocks, then pokes back out. Looks only. In the game since v0.214.",
   "lane": "animation"
-=======
-  "version": "animation drafts",
-  "date": "2026-11-28",
-  "tag": "Draft: named moves",
-  "note": "Ties a look to his rule (your direct hits glance off, damage over time gets through): when a hit glances he pulls his head and legs in, the hit pings off with a spark, he rocks, then pokes back out. Looks only."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft-anim-named-oldscar-rend.gif",
   "title": "Old Scar's rend",
-<<<<<<< HEAD
   "version": "v0.214 (in the game)",
   "date": "2026-11-28",
   "tag": "Boss move",
   "note": "His own bite: he clamps on and shakes his head side to side three times before letting go, a few dark flecks. Could be looks only (an every-third-bite variant) or a real move with a small bleed: your call. In the game since v0.214.",
   "lane": "animation"
-=======
-  "version": "animation drafts",
-  "date": "2026-11-28",
-  "tag": "Draft: named moves",
-  "note": "His own bite: he clamps on and shakes his head side to side three times before letting go, a few dark flecks. Could be looks only (an every-third-bite variant) or a real move with a small bleed: your call."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-impact-monk.gif",
@@ -1467,12 +1062,8 @@
   "version": "v0.205",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). Bare fists kick up a puff of dust where they land; bigger hits throw it wider, and the biggest leave a ring of dust at the feet. No weapon, so no gleam.",
   "lane": "character"
-=======
-  "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). Bare fists kick up a puff of dust where they land; bigger hits throw it wider, and the biggest leave a ring of dust at the feet. No weapon, so no gleam."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-impact-warrior.gif",
@@ -1480,12 +1071,8 @@
   "version": "v0.205",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). A short cut line slashes down across the body; longer and thicker for bigger hits. The sword gleams brighter on the wind-up when a big hit is coming; a crit adds a four-point glint.",
   "lane": "character"
-=======
-  "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). A short cut line slashes down across the body; longer and thicker for bigger hits. The sword gleams brighter on the wind-up when a big hit is coming; a crit adds a four-point glint."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-impact-rogue.gif",
@@ -1493,12 +1080,8 @@
   "version": "v0.205",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). Two quick nicks, three for a big hit, crossed for the biggest. Gleam on the wind-up as on every weapon.",
   "lane": "character"
-=======
-  "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). Two quick nicks, three for a big hit, crossed for the biggest. Gleam on the wind-up as on every weapon."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-impact-bard.gif",
@@ -1506,12 +1089,8 @@
   "version": "v0.205",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). One bright point that flares into a little star where the tip goes in; bigger star for bigger hits. (The Bard still has no aura on his rapier.)",
   "lane": "character"
-=======
-  "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). One bright point that flares into a little star where the tip goes in; bigger star for bigger hits. (The Bard still has no aura on his rapier.)"
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-impact-paladin.gif",
@@ -1519,12 +1098,8 @@
   "version": "v0.205",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). A flat ring spreads out from the body; the biggest hit knocks a second ring and some dust off the ground.",
   "lane": "character"
-=======
-  "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). A flat ring spreads out from the body; the biggest hit knocks a second ring and some dust off the ground."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-impact-shaman.gif",
@@ -1532,12 +1107,8 @@
   "version": "v0.205",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). The jab carries on out the far side of the body as a short streak; longer for bigger hits.",
   "lane": "character"
-=======
-  "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). The jab carries on out the far side of the body as a short streak; longer for bigger hits."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.205-impact-ranger.gif",
@@ -1545,12 +1116,8 @@
   "version": "v0.205",
   "date": "2026-11-28",
   "tag": "Impact",
-<<<<<<< HEAD
   "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). The arrow sticks in, tail toward you, and quivers; bigger hits sink it deeper, shake it longer and chip a few splinters. The bow gleams on the draw for a big shot.",
   "lane": "character"
-=======
-  "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). The arrow sticks in, tail toward you, and quivers; bigger hits sink it deeper, shake it longer and chip a few splinters. The bow gleams on the draw for a big shot."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "title": "Impacts and the big-hit gleam: questions",
@@ -1564,12 +1131,8 @@
    "The gleam now shows on every weapon hit, abilities too (it used to be basic attacks only). Keep it on abilities?",
    "Crit glint (the little four-point star at the peak): keep, smaller, or drop?",
    "Where the gleam sits: on the weapon as it winds up (often above the head for the Rogue and Warrior). Good, or lower, at the hand?"
-<<<<<<< HEAD
   ],
   "lane": "character"
-=======
-  ]
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "tag": "Draft: gear looks 3",
@@ -1583,12 +1146,8 @@
    "Monk: a prayer chain with a small holy symbol swinging in his left hand and a rolled scroll in his right. Does it read?",
    "Magician: the big book stays (shown without his cast, which changes in the build: he lifts the staff, the book stays down). OK?",
    "If these read: build everything (off hands, legs, feet, gloves as a small extra)?"
-<<<<<<< HEAD
   ],
   "lane": "character"
-=======
-  ]
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft3-offhand-bard.gif",
@@ -1596,12 +1155,8 @@
   "version": "v0.204 slot looks draft 3",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 3",
-<<<<<<< HEAD
   "note": "Same lute, small changes: lighter or warmer wood, then brass, then gold trim; the pink is reddish wood with an ember trim. Order: none, Zone 1 white/green, Zone 1 blue and up, pink, then Zone 2 and Zone 3+.",
   "lane": "character"
-=======
-  "note": "Same lute, small changes: lighter or warmer wood, then brass, then gold trim; the pink is reddish wood with an ember trim. Order: none, Zone 1 white/green, Zone 1 blue and up, pink, then Zone 2 and Zone 3+."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft3-offhand-rogue.gif",
@@ -1609,12 +1164,8 @@
   "version": "v0.204 slot looks draft 3",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 3",
-<<<<<<< HEAD
   "note": "Just another dagger in the left hand, point down, drawn exactly like the main dagger of the same look. Order: none, Zone 1 white/green, Zone 1 blue and up, pink, then Zone 2 and Zone 3+.",
   "lane": "character"
-=======
-  "note": "Just another dagger in the left hand, point down, drawn exactly like the main dagger of the same look. Order: none, Zone 1 white/green, Zone 1 blue and up, pink, then Zone 2 and Zone 3+."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft3-offhand-monk.gif",
@@ -1622,12 +1173,8 @@
   "version": "v0.204 slot looks draft 3",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 3",
-<<<<<<< HEAD
   "note": "Left hand: a short chain with a holy symbol that swings as he walks. Right hand: a rolled scroll with wooden ends (brass and a red cord when blue). Order: none, Zone 1 white/green, Zone 1 blue and up, pink, then Zone 2 and Zone 3+.",
   "lane": "character"
-=======
-  "note": "Left hand: a short chain with a holy symbol that swings as he walks. Right hand: a rolled scroll with wooden ends (brass and a red cord when blue). Order: none, Zone 1 white/green, Zone 1 blue and up, pink, then Zone 2 and Zone 3+."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.204-draft3-offhand-magician.gif",
@@ -1635,12 +1182,8 @@
   "version": "v0.204 slot looks draft 3",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 3",
-<<<<<<< HEAD
   "note": "Kept big (owner: it's fun). Shown standing and walking; in the build his cast lifts the staff and the book stays down. Order: none, Zone 1 white/green, Zone 1 blue and up, pink, then Zone 2 and Zone 3+.",
   "lane": "character"
-=======
-  "note": "Kept big (owner: it's fun). Shown standing and walking; in the build his cast lifts the staff and the book stays down. Order: none, Zone 1 white/green, Zone 1 blue and up, pink, then Zone 2 and Zone 3+."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.202-prior-flood-drains-quiet.gif",
@@ -1648,12 +1191,8 @@
   "version": "v0.202",
   "date": "2026-11-28",
   "tag": "Boss move",
-<<<<<<< HEAD
   "note": "Owner: the whirlpool was too flashy. Now it's a small, quiet curl in the water's own colours (no white foam), about 10 px across, shrinking to nothing as the water goes. The drain itself is unchanged.",
   "lane": "animation"
-=======
-  "note": "Owner: the whirlpool was too flashy. Now it's a small, quiet curl in the water's own colours (no white foam), about 10 px across, shrinking to nothing as the water goes. The drain itself is unchanged."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.201-old-wick-sitting.gif",
@@ -1661,12 +1200,8 @@
   "version": "v0.201",
   "date": "2026-11-28",
   "tag": "Townsfolk",
-<<<<<<< HEAD
   "note": "Owner: back to sitting, done right. He sits on the bank's edge facing the water, legs hanging over, both hands up at chest height on the rod, which angles out over the water; float bobs and dips.",
   "lane": "map"
-=======
-  "note": "Owner: back to sitting, done right. He sits on the bank's edge facing the water, legs hanging over, both hands up at chest height on the rod, which angles out over the water; float bobs and dips."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.201-marrow-sack.gif",
@@ -1674,12 +1209,8 @@
   "version": "v0.201",
   "date": "2026-11-28",
   "tag": "Townsfolk",
-<<<<<<< HEAD
   "note": "Owner: something that makes sense in his hand now that he reads right. A small tied sack of goods hangs from his left hand; the hat tip is unchanged.",
   "lane": "map"
-=======
-  "note": "Owner: something that makes sense in his hand now that he reads right. A small tied sack of goods hangs from his left hand; the hat tip is unchanged."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "tag": "Draft: gear looks 2",
@@ -1693,12 +1224,8 @@
    "Slots to build: legs and feet for sure, hands as a small extra? Neck: which kinds (locket, prayer beads, holy symbol, fang, torc)?",
    "Monk: sutra scroll at the hip plus prayer beads. OK, and is \"sutra scroll\" a good name?",
    "Shadow Knight kite shield: size right now?"
-<<<<<<< HEAD
   ],
   "lane": "character"
-=======
-  ]
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-offhand-warrior.gif",
@@ -1706,12 +1233,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-offhand-paladin.gif",
@@ -1719,12 +1242,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-offhand-shadowknight.gif",
@@ -1732,12 +1251,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-offhand-cleric.gif",
@@ -1745,12 +1260,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-offhand-rogue.gif",
@@ -1758,12 +1269,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-offhand-ranger.gif",
@@ -1771,12 +1278,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-offhand-bard.gif",
@@ -1784,12 +1287,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Standing and walking.",
   "lane": "character"
-=======
-  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Standing and walking."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-offhand-shaman.gif",
@@ -1797,12 +1296,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-offhand-monk.gif",
@@ -1810,12 +1305,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-offhand-wizard.gif",
@@ -1823,12 +1314,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-offhand-necro.gif",
@@ -1836,12 +1323,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-offhand-druid.gif",
@@ -1849,12 +1332,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-offhand-enchanter.gif",
@@ -1862,12 +1341,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-offhand-enchanter-mask.gif",
@@ -1875,12 +1350,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-offhand-enchanter-crystal.gif",
@@ -1888,12 +1359,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-offhand-magician.gif",
@@ -1901,12 +1368,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks.",
   "lane": "character"
-=======
-  "note": "No off hand, then Zone 1 white/green, Zone 1 blue and up, the pink (Malrec's colours on the Zone 1 shape), then the looks saved for Zone 2 and Zone 3+. Each stands, walks and attacks."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-necks-cleric.gif",
@@ -1914,12 +1377,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "None, a locket, prayer beads, a holy symbol (small cross), a fang on a cord, a torc. On Zone 1 blue gear.",
   "lane": "character"
-=======
-  "note": "None, a locket, prayer beads, a holy symbol (small cross), a fang on a cord, a torc. On Zone 1 blue gear."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-necks-monk.gif",
@@ -1927,12 +1386,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "None, a locket, prayer beads, a holy symbol (small cross), a fang on a cord, a torc. On Zone 1 blue gear.",
   "lane": "character"
-=======
-  "note": "None, a locket, prayer beads, a holy symbol (small cross), a fang on a cord, a torc. On Zone 1 blue gear."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.200-draft2-necks-wizard.gif",
@@ -1940,12 +1395,8 @@
   "version": "v0.200 slot looks draft 2",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 2",
-<<<<<<< HEAD
   "note": "None, a locket, prayer beads, a holy symbol (small cross), a fang on a cord, a torc. On Zone 1 blue gear.",
   "lane": "character"
-=======
-  "note": "None, a locket, prayer beads, a holy symbol (small cross), a fang on a cord, a torc. On Zone 1 blue gear."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.199-old-wick-lying.gif",
@@ -1953,12 +1404,8 @@
   "version": "v0.199",
   "date": "2026-11-28",
   "tag": "Townsfolk",
-<<<<<<< HEAD
   "note": "Owner note (sitting looked awkward): he lies back on the bank, hat tipped over his face, hands folded, boots up on a log; the rod rests across the log, the float bobs and dips, his hands rise with his breath.",
   "lane": "map"
-=======
-  "note": "Owner note (sitting looked awkward): he lies back on the bank, hat tipped over his face, hands folded, boots up on a log; the rod rests across the log, the float bobs and dips, his hands rise with his breath."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.199-marrow-hat-tip.gif",
@@ -1966,12 +1413,8 @@
   "version": "v0.199",
   "date": "2026-11-28",
   "tag": "Townsfolk",
-<<<<<<< HEAD
   "note": "Owner notes: his arms seemed to go up into his hat (the pack frame ran up beside his face) and his shoulders were too broad. Now just the red hat on his head, normal shoulders, hands at his sides; a real hat tip: hand up the outside to the brim, hat lifted off his hair, held, set back down.",
   "lane": "map"
-=======
-  "note": "Owner notes: his arms seemed to go up into his hat (the pack frame ran up beside his face) and his shoulders were too broad. Now just the red hat on his head, normal shoulders, hands at his sides; a real hat tip: hand up the outside to the brim, hat lifted off his hair, held, set back down."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "tag": "Draft: gear looks 1",
@@ -1986,12 +1429,8 @@
    "Look 4 on some (the Cleric's gold sun, the Paladin's gold heater) is bright. Too much for Zone 1, or fine as the top?",
    "Slots: which should show? Legs (trouser colour), feet (boots, a row taller for plate and leather), hands (gloves), neck (a torc, fang or locket at the collar). Ring stays hidden (too small to read).",
    "Monk: no off hand at all (fists only), or a light item like prayer beads at the wrist?"
-<<<<<<< HEAD
   ],
   "lane": "character"
-=======
-  ]
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-offhand-warrior.gif",
@@ -1999,12 +1438,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: planks, then an iron band, then a steel rim and brass boss, then a bigger polished shield with a gold gem.",
   "lane": "character"
-=======
-  "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: planks, then an iron band, then a steel rim and brass boss, then a bigger polished shield with a gold gem."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-offhand-paladin.gif",
@@ -2012,12 +1447,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: flat top, pointed foot: bare wood, then a pale painted face, then a blue cross, then taller with a gold rim and a gem at the cross.",
   "lane": "character"
-=======
-  "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: flat top, pointed foot: bare wood, then a pale painted face, then a blue cross, then taller with a gold rim and a gem at the cross."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-offhand-shadowknight.gif",
@@ -2025,12 +1456,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: tall and dark: black wood, iron studs, a crimson stripe on black iron, then a crimson field with spiked corners and a bone boss.",
   "lane": "character"
-=======
-  "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: tall and dark: black wood, iron studs, a crimson stripe on black iron, then a crimson field with spiked corners and a bone boss."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-offhand-cleric.gif",
@@ -2038,12 +1465,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: small and round, smaller than the knights' shields: wood, steel, a brass sun, then a gold-rimmed white buckler with a bright sun.",
   "lane": "character"
-=======
-  "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: small and round, smaller than the knights' shields: wood, steel, a brass sun, then a gold-rimmed white buckler with a bright sun."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-offhand-rogue.gif",
@@ -2051,12 +1474,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: held point down in the left hand: a dull stub, then a crossguard, brass guard and longer blade, then a wide main-gauche with a green gem pommel.",
   "lane": "character"
-=======
-  "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: held point down in the left hand: a dull stub, then a crossguard, brass guard and longer blade, then a wide main-gauche with a green gem pommel."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-offhand-ranger.gif",
@@ -2064,12 +1483,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: fletchings peek over the left shoulder: one nock, then pale feathers, then green fletching and a brass strap, then a full gold-banded quiver.",
   "lane": "character"
-=======
-  "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: fletchings peek over the left shoulder: one nock, then pale feathers, then green fletching and a brass strap, then a full gold-banded quiver."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-offhand-bard.gif",
@@ -2077,12 +1492,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "Looks 1 to 4 and a pink (Malrec), standing and walking: same lute shape, new finish each look: plain pale wood, dark varnish, brass inlay, then gold with a pink gem.",
   "lane": "character"
-=======
-  "note": "Looks 1 to 4 and a pink (Malrec), standing and walking: same lute shape, new finish each look: plain pale wood, dark varnish, brass inlay, then gold with a pink gem."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-offhand-shaman.gif",
@@ -2090,12 +1501,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: a short carved post in the left hand: a stick with a bone, then a carved face, then teal paint and a feather, then bone horns and teal gem eyes.",
   "lane": "character"
-=======
-  "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: a short carved post in the left hand: a stick with a bone, then a carved face, then teal paint and a feather, then bone horns and teal gem eyes."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-offhand-wizard.gif",
@@ -2103,12 +1510,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: held on the palm: cloudy glass, then clear glass with a shine, then a blue core in a brass cradle, then a bigger glowing orb in gold.",
   "lane": "character"
-=======
-  "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: held on the palm: cloudy glass, then clear glass with a shine, then a blue core in a brass cradle, then a bigger glowing orb in gold."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-offhand-necro.gif",
@@ -2116,12 +1519,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: held in the left hand: a bone lump, then a skull with dark eyes, then violet eyes, then a jawed skull with a violet gem on the brow.",
   "lane": "character"
-=======
-  "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: held in the left hand: a bone lump, then a skull with dark eyes, then violet eyes, then a jawed skull with a violet gem on the brow."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-offhand-druid.gif",
@@ -2129,12 +1528,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: a living sprig in the left hand: three leaves, holly with a berry, a flowering bundle, then a glowing green bud.",
   "lane": "character"
-=======
-  "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: a living sprig in the left hand: three leaves, holly with a berry, a flowering bundle, then a glowing green bud."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-offhand-enchanter.gif",
@@ -2142,12 +1537,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: tin, then steel with a shine, then brass with lilac glass, then a big gold mirror with a lilac gem on top.",
   "lane": "character"
-=======
-  "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: tin, then steel with a shine, then brass with lilac glass, then a big gold mirror with a lilac gem on top."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-offhand-magician.gif",
@@ -2155,12 +1546,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: carried by the spine: plain leather, a steel clasp, an orange cover with brass corners, then a glowing orange rune and gold corners.",
   "lane": "character"
-=======
-  "note": "No off hand, then looks 1 to 4 and a pink (Malrec's soot and ember), each standing, walking and attacking: carried by the spine: plain leather, a steel clasp, an orange cover with brass corners, then a glowing orange rune and gold corners."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-slots-warrior.gif",
@@ -2168,12 +1555,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking).",
   "lane": "character"
-=======
-  "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-slots-paladin.gif",
@@ -2181,12 +1564,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking).",
   "lane": "character"
-=======
-  "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-slots-shadowknight.gif",
@@ -2194,12 +1573,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking).",
   "lane": "character"
-=======
-  "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-slots-cleric.gif",
@@ -2207,12 +1582,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking).",
   "lane": "character"
-=======
-  "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-slots-rogue.gif",
@@ -2220,12 +1591,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking).",
   "lane": "character"
-=======
-  "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-slots-ranger.gif",
@@ -2233,12 +1600,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking).",
   "lane": "character"
-=======
-  "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-slots-bard.gif",
@@ -2246,12 +1609,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking).",
   "lane": "character"
-=======
-  "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-slots-shaman.gif",
@@ -2259,12 +1618,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking).",
   "lane": "character"
-=======
-  "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-slots-monk.gif",
@@ -2272,12 +1627,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking).",
   "lane": "character"
-=======
-  "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-slots-wizard.gif",
@@ -2285,12 +1636,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking).",
   "lane": "character"
-=======
-  "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-slots-necro.gif",
@@ -2298,12 +1645,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking).",
   "lane": "character"
-=======
-  "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-slots-druid.gif",
@@ -2311,12 +1654,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking).",
   "lane": "character"
-=======
-  "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-slots-enchanter.gif",
@@ -2324,12 +1663,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking).",
   "lane": "character"
-=======
-  "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.197-draft-slots-magician.gif",
@@ -2337,12 +1672,8 @@
   "version": "v0.197 slot looks draft 1",
   "date": "2026-11-28",
   "tag": "Draft: gear looks 1",
-<<<<<<< HEAD
   "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking).",
   "lane": "character"
-=======
-  "note": "Rags, then today's Zone 1 blue head and chest, then adding legs, feet, hands and neck one at a time (each standing, walking and attacking)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.198-prior-flood-drains.gif",
@@ -2350,12 +1681,8 @@
   "version": "v0.198",
   "date": "2026-11-28",
   "tag": "Boss move",
-<<<<<<< HEAD
   "note": "Once he's gone the water doesn't just vanish: it dries from the walls inward and swirls down a whirlpool in the middle of the room over about 4 seconds.",
   "lane": "animation"
-=======
-  "note": "Once he's gone the water doesn't just vanish: it dries from the walls inward and swirls down a whirlpool in the middle of the room over about 4 seconds."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.196-marrow-empty-hands.gif",
@@ -2363,12 +1690,8 @@
   "version": "v0.196",
   "date": "2026-11-28",
   "tag": "Townsfolk",
-<<<<<<< HEAD
   "note": "Owner note: nothing in his hands (no lantern, no walking stick). Hands hang at his sides; he reaches up, takes the whole hat off and holds it at his chest, then puts it back.",
   "lane": "map"
-=======
-  "note": "Owner note: nothing in his hands (no lantern, no walking stick). Hands hang at his sides; he reaches up, takes the whole hat off and holds it at his chest, then puts it back."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.195-cleric-mace-pummel.gif",
@@ -2376,12 +1699,8 @@
   "version": "v0.195",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Mace pummel: raised up and back, then brought down in front (no more stab). Real game pictures on plain grass, enlarged 6x, slowed a little to read.",
   "lane": "character"
-=======
-  "note": "Mace pummel: raised up and back, then brought down in front (no more stab). Real game pictures on plain grass, enlarged 6x, slowed a little to read."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.195-paladin-mace-pummel.gif",
@@ -2389,12 +1708,8 @@
   "version": "v0.195",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Mace pummel: raised up and back, then brought down in front (no more stab). Real game pictures on plain grass, enlarged 6x, slowed a little to read.",
   "lane": "character"
-=======
-  "note": "Mace pummel: raised up and back, then brought down in front (no more stab). Real game pictures on plain grass, enlarged 6x, slowed a little to read."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.195-warrior-no-weapon.gif",
@@ -2402,12 +1717,8 @@
   "version": "v0.195",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read.",
   "lane": "character"
-=======
-  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.195-paladin-no-weapon.gif",
@@ -2415,12 +1726,8 @@
   "version": "v0.195",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read.",
   "lane": "character"
-=======
-  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.195-shadowknight-no-weapon.gif",
@@ -2428,12 +1735,8 @@
   "version": "v0.195",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read.",
   "lane": "character"
-=======
-  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.195-rogue-no-weapon.gif",
@@ -2441,12 +1744,8 @@
   "version": "v0.195",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read.",
   "lane": "character"
-=======
-  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.195-ranger-no-weapon.gif",
@@ -2454,12 +1753,8 @@
   "version": "v0.195",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read.",
   "lane": "character"
-=======
-  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.195-monk-no-weapon.gif",
@@ -2467,12 +1762,8 @@
   "version": "v0.195",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read.",
   "lane": "character"
-=======
-  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.195-bard-no-weapon.gif",
@@ -2480,12 +1771,8 @@
   "version": "v0.195",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read.",
   "lane": "character"
-=======
-  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.195-druid-no-weapon.gif",
@@ -2493,12 +1780,8 @@
   "version": "v0.195",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read.",
   "lane": "character"
-=======
-  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.195-necro-no-weapon.gif",
@@ -2506,12 +1789,8 @@
   "version": "v0.195",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read.",
   "lane": "character"
-=======
-  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.195-cleric-no-weapon.gif",
@@ -2519,12 +1798,8 @@
   "version": "v0.195",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read.",
   "lane": "character"
-=======
-  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.195-enchanter-no-weapon.gif",
@@ -2532,12 +1807,8 @@
   "version": "v0.195",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read.",
   "lane": "character"
-=======
-  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.195-wizard-no-weapon.gif",
@@ -2545,12 +1816,8 @@
   "version": "v0.195",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read.",
   "lane": "character"
-=======
-  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.195-magician-no-weapon.gif",
@@ -2558,12 +1825,8 @@
   "version": "v0.195",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read.",
   "lane": "character"
-=======
-  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.195-shaman-no-weapon.gif",
@@ -2571,12 +1834,8 @@
   "version": "v0.195",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read.",
   "lane": "character"
-=======
-  "note": "No weapon, no off-hand: stand, walk, then attack bare-handed. Real game pictures on plain grass, enlarged 6x, slowed a little to read."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.194-prior-wail-sink.gif",
@@ -2584,12 +1843,8 @@
   "version": "v0.194",
   "date": "2026-11-28",
   "tag": "Boss move",
-<<<<<<< HEAD
   "note": "At a quarter health he throws his head back and wails, sinks into his flood water, and a chest drops in where he went under.",
   "lane": "animation"
-=======
-  "note": "At a quarter health he throws his head back and wails, sinks into his flood water, and a chest drops in where he went under."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.194-bellringer-last-toll.gif",
@@ -2597,12 +1852,8 @@
   "version": "v0.194",
   "date": "2026-11-28",
   "tag": "Boss move",
-<<<<<<< HEAD
   "note": "At a quarter health he howls, slams the clapper down one last time (a real toll now: it hurts and slows, no stun), then melts into the dark until only his eyes are left. A chest drops in.",
   "lane": "animation"
-=======
-  "note": "At a quarter health he howls, slams the clapper down one last time (a real toll now: it hurts and slows, no stun), then melts into the dark until only his eyes are left. A chest drops in."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.194-candle-wake.gif",
@@ -2610,12 +1861,8 @@
   "version": "v0.194",
   "date": "2026-11-28",
   "tag": "Boss move",
-<<<<<<< HEAD
   "note": "His caged flame turns gold, motes cross to a candle, it flares into a candle wisp, and that candle stays dark while its wisp is out.",
   "lane": "animation"
-=======
-  "note": "His caged flame turns gold, motes cross to a candle, it flares into a candle wisp, and that candle stays dark while its wisp is out."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.194-wisp-melts-in.gif",
@@ -2623,12 +1870,8 @@
   "version": "v0.194",
   "date": "2026-11-28",
   "tag": "Boss move",
-<<<<<<< HEAD
   "note": "The wisp sinks into his chest, his gold trim burns and he heals.",
   "lane": "animation"
-=======
-  "note": "The wisp sinks into his chest, his gold trim burns and he heals."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.194-finale-return.gif",
@@ -2636,12 +1879,8 @@
   "version": "v0.194",
   "date": "2026-11-28",
   "tag": "Boss move",
-<<<<<<< HEAD
   "note": "Malrec falls: the Bellringer's eyes open in the dark and the Prior rises out of the water.",
   "lane": "animation"
-=======
-  "note": "Malrec falls: the Bellringer's eyes open in the dark and the Prior rises out of the water."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.192-offhand-warrior-no-shield.gif",
@@ -2649,12 +1888,8 @@
   "version": "v0.192",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read).",
   "lane": "character"
-=======
-  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.192-offhand-warrior-dented-shield.gif",
@@ -2662,12 +1897,8 @@
   "version": "v0.192",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read).",
   "lane": "character"
-=======
-  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.192-offhand-warrior-tower-of-the-vigil-blue.gif",
@@ -2675,12 +1906,8 @@
   "version": "v0.192",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read).",
   "lane": "character"
-=======
-  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.192-offhand-paladin-no-shield.gif",
@@ -2688,12 +1915,8 @@
   "version": "v0.192",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read).",
   "lane": "character"
-=======
-  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.192-offhand-paladin-dented-shield.gif",
@@ -2701,12 +1924,8 @@
   "version": "v0.192",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read).",
   "lane": "character"
-=======
-  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.192-offhand-paladin-tower-of-the-vigil-blue.gif",
@@ -2714,12 +1933,8 @@
   "version": "v0.192",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read).",
   "lane": "character"
-=======
-  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.192-offhand-shadowknight-no-shield.gif",
@@ -2727,12 +1942,8 @@
   "version": "v0.192",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read).",
   "lane": "character"
-=======
-  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.192-offhand-shadowknight-dented-shield.gif",
@@ -2740,12 +1951,8 @@
   "version": "v0.192",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read).",
   "lane": "character"
-=======
-  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.192-offhand-shadowknight-tower-of-the-vigil-blue.gif",
@@ -2753,12 +1960,8 @@
   "version": "v0.192",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read).",
   "lane": "character"
-=======
-  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.192-offhand-rogue-no-off-hand.gif",
@@ -2766,12 +1969,8 @@
   "version": "v0.192",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read).",
   "lane": "character"
-=======
-  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.192-offhand-rogue-parrying-dagger.gif",
@@ -2779,12 +1978,8 @@
   "version": "v0.192",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read).",
   "lane": "character"
-=======
-  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.192-offhand-ranger-no-quiver.gif",
@@ -2792,12 +1987,8 @@
   "version": "v0.192",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read).",
   "lane": "character"
-=======
-  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.192-offhand-ranger-fletcher-s-quiver.gif",
@@ -2805,12 +1996,8 @@
   "version": "v0.192",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read).",
   "lane": "character"
-=======
-  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.192-offhand-bard-no-lute-whistles.gif",
@@ -2818,12 +2005,8 @@
   "version": "v0.192",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read).",
   "lane": "character"
-=======
-  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.192-offhand-bard-old-lute-calm-fight-new-song.gif",
@@ -2831,12 +2014,8 @@
   "version": "v0.192",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read). With a lute: calm, then the fight (lute on his back, rapier out), a strum on a new song, then calm again.",
   "lane": "character"
-=======
-  "note": "Off-hand look, stand, walk, then attack (real game pictures on plain grass, enlarged 6x, slowed a little to read). With a lute: calm, then the fight (lute on his back, rapier out), a strum on a new song, then calm again."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.193-fisher.gif",
@@ -2844,12 +2023,8 @@
   "version": "v0.193",
   "date": "2026-11-28",
   "tag": "Townsfolk",
-<<<<<<< HEAD
   "note": "Sits on the creek bank, knees up, rod out over the water; the float bobs, dips under, he tugs. His bucket (a fish poking out) and tackle box sit beside him. Tap him for a hint about Ironshell.",
   "lane": "map"
-=======
-  "note": "Sits on the creek bank, knees up, rod out over the water; the float bobs, dips under, he tugs. His bucket (a fish poking out) and tackle box sit beside him. Tap him for a hint about Ironshell."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.193-marrow-hat.gif",
@@ -2857,12 +2032,8 @@
   "version": "v0.193",
   "date": "2026-11-28",
   "tag": "Townsfolk",
-<<<<<<< HEAD
   "note": "Takes the whole hat off (plain short haircut under it) and holds the same red hat at his chest; a small lantern in his other hand, a crook on his walking stick.",
   "lane": "map"
-=======
-  "note": "Takes the whole hat off (plain short haircut under it) and holds the same red hat at his chest; a small lantern in his other hand, a crook on his walking stick."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.193-banker-flick.gif",
@@ -2870,12 +2041,8 @@
   "version": "v0.193",
   "date": "2026-11-28",
   "tag": "Townsfolk",
-<<<<<<< HEAD
   "note": "Arm dips, snaps up to flick the coin high, then waits open-handed to catch it.",
   "lane": "map"
-=======
-  "note": "Arm dips, snaps up to flick the coin high, then waits open-handed to catch it."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.192-bard-lute-fight.gif",
@@ -2883,12 +2050,8 @@
   "version": "v0.192",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "With a lute equipped: in a fight it hangs on his back and his rapier comes out; a new song brings the lute round for a quick strum, then back to the blade.",
   "lane": "character"
-=======
-  "note": "With a lute equipped: in a fight it hangs on his back and his rapier comes out; a new song brings the lute round for a quick strum, then back to the blade."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.187-showcase-video.mp4",
@@ -2896,12 +2059,8 @@
   "version": "v0.187",
   "date": "2026-11-28",
   "tag": "Video",
-<<<<<<< HEAD
   "note": "31 s, vertical for phones, real game scenes only (no fake players): cold open on the Bellringer's shockwave, title over Town 1, heroes, monsters, bosses, the stairs rising, end card. For owner notes.",
   "lane": "showcase"
-=======
-  "note": "31 s, vertical for phones, real game scenes only (no fake players): cold open on the Bellringer's shockwave, title over Town 1, heroes, monsters, bosses, the stairs rising, end card. For owner notes."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.187-public-town.gif",
@@ -2909,12 +2068,8 @@
   "version": "v0.187",
   "date": "2026-11-28",
   "tag": "Public pick",
-<<<<<<< HEAD
   "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop.",
   "lane": "showcase"
-=======
-  "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.187-public-stairs.gif",
@@ -2922,12 +2077,8 @@
   "version": "v0.187",
   "date": "2026-11-28",
   "tag": "Public pick",
-<<<<<<< HEAD
   "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop.",
   "lane": "showcase"
-=======
-  "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.187-public-bowshot.gif",
@@ -2935,12 +2086,8 @@
   "version": "v0.187",
   "date": "2026-11-28",
   "tag": "Public pick",
-<<<<<<< HEAD
   "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop.",
   "lane": "showcase"
-=======
-  "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.187-public-bardrapier.gif",
@@ -2948,12 +2095,8 @@
   "version": "v0.187",
   "date": "2026-11-28",
   "tag": "Public pick",
-<<<<<<< HEAD
   "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop.",
   "lane": "showcase"
-=======
-  "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.187-public-bite.gif",
@@ -2961,12 +2104,8 @@
   "version": "v0.187",
   "date": "2026-11-28",
   "tag": "Public pick",
-<<<<<<< HEAD
   "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop.",
   "lane": "showcase"
-=======
-  "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.187-public-skel.gif",
@@ -2974,12 +2113,8 @@
   "version": "v0.187",
   "date": "2026-11-28",
   "tag": "Public pick",
-<<<<<<< HEAD
   "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop.",
   "lane": "showcase"
-=======
-  "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.187-public-beetlebite.gif",
@@ -2987,12 +2122,8 @@
   "version": "v0.187",
   "date": "2026-11-28",
   "tag": "Public pick",
-<<<<<<< HEAD
   "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop.",
   "lane": "showcase"
-=======
-  "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.187-public-cultdeath3.gif",
@@ -3000,12 +2131,8 @@
   "version": "v0.187",
   "date": "2026-11-28",
   "tag": "Public pick",
-<<<<<<< HEAD
   "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop.",
   "lane": "showcase"
-=======
-  "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.187-public-palebite.gif",
@@ -3013,12 +2140,8 @@
   "version": "v0.187",
   "date": "2026-11-28",
   "tag": "Public pick",
-<<<<<<< HEAD
   "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop.",
   "lane": "showcase"
-=======
-  "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.187-public-howl.gif",
@@ -3026,12 +2149,8 @@
   "version": "v0.187",
   "date": "2026-11-28",
   "tag": "Public pick",
-<<<<<<< HEAD
   "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop.",
   "lane": "showcase"
-=======
-  "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.187-public-kingswing.gif",
@@ -3039,12 +2158,8 @@
   "version": "v0.187",
   "date": "2026-11-28",
   "tag": "Public pick",
-<<<<<<< HEAD
   "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop.",
   "lane": "showcase"
-=======
-  "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.187-public-gnawsqueal.gif",
@@ -3052,12 +2167,8 @@
   "version": "v0.187",
   "date": "2026-11-28",
   "tag": "Public pick",
-<<<<<<< HEAD
   "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop.",
   "lane": "showcase"
-=======
-  "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.187-public-tollwave.gif",
@@ -3065,12 +2176,8 @@
   "version": "v0.187",
   "date": "2026-11-28",
   "tag": "Public pick",
-<<<<<<< HEAD
   "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop.",
   "lane": "showcase"
-=======
-  "note": "Re-filmed clean for the public showcase: no enemy names or floating numbers, tight crop, short loop."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.182-bellringer-toll-slower.gif",
@@ -3078,12 +2185,8 @@
   "version": "v0.182",
   "date": "2026-11-28",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "The shockwave takes about 1.7 s to cross his room, so a caster can see it coming and blink over it.",
   "lane": "animation"
-=======
-  "note": "The shockwave takes about 1.7 s to cross his room, so a caster can see it coming and blink over it."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.180-ranger-bow-draw.gif",
@@ -3091,12 +2194,8 @@
   "version": "v0.180",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "The Ranger pulls the string back to his cheek with an arrow nocked, then lets go: the string snaps straight and the arrow flies to the beetle.",
   "lane": "character"
-=======
-  "note": "The Ranger pulls the string back to his cheek with an arrow nocked, then lets go: the string snaps straight and the arrow flies to the beetle."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.178-bard-whistle-notes.gif",
@@ -3104,12 +2203,8 @@
   "version": "v0.178",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Two tiny notes from his mouth as each song starts, then a quiet note every few seconds while they play; with a rapier, he draws it from his hip to slash, with no red glow.",
   "lane": "character"
-=======
-  "note": "Two tiny notes from his mouth as each song starts, then a quiet note every few seconds while they play; with a rapier, he draws it from his hip to slash, with no red glow."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.175-bellringer-toll-shockwave.gif",
@@ -3117,12 +2212,8 @@
   "version": "v0.175",
   "date": "2026-11-28",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "He heaves the clapper, one ring rolls out along the floor, and it slows and hurts you only when its line reaches you.",
   "lane": "animation"
-=======
-  "note": "He heaves the clapper, one ring rolls out along the floor, and it slows and hurts you only when its line reaches you."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.173-ranger-rock-toss.gif",
@@ -3130,12 +2221,8 @@
   "version": "v0.173",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "A Ranger with no bow winds up and throws a stone at a mire beetle for Shoot: it arcs over and lands in a little puff of dust. Arrow skills need a bow.",
   "lane": "character"
-=======
-  "note": "A Ranger with no bow winds up and throws a stone at a mire beetle for Shoot: it arcs over and lands in a little puff of dust. Arrow skills need a bow."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.173-bard-whistle-rapier.gif",
@@ -3143,12 +2230,8 @@
   "version": "v0.173",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "No lute: the Bard whistles his songs (little notes float up as they pulse) and punches bare-handed with no sparkles; then with a rapier, he draws it from his hip for each slash.",
   "lane": "character"
-=======
-  "note": "No lute: the Bard whistles his songs (little notes float up as they pulse) and punches bare-handed with no sparkles; then with a rapier, he draws it from his hip for each slash."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.170-gnawbone-rats-natural-speed.gif",
@@ -3156,12 +2239,8 @@
   "version": "v0.170",
   "date": "2026-11-28",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "About 1.75 s: down through the hole facing you, onto the floor, turn sideways, then the chase. True speed.",
   "lane": "animation"
-=======
-  "note": "About 1.75 s: down through the hole facing you, onto the floor, turn sideways, then the chase. True speed."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.166-empty-hand-fists.gif",
@@ -3169,12 +2248,8 @@
   "version": "v0.166",
   "date": "2026-11-28",
   "tag": "Character",
-<<<<<<< HEAD
   "note": "Paladin, Ranger, Rogue and Cleric with no weapon: the arm hangs at the side instead of sticking out, and every attack lands with a fist.",
   "lane": "character"
-=======
-  "note": "Paladin, Ranger, Rogue and Cleric with no weapon: the arm hangs at the side instead of sticking out, and every attack lands with a fist."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.165-gnawbone-rats-head-first.gif",
@@ -3182,12 +2257,8 @@
   "version": "v0.165",
   "date": "2026-11-28",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Facing you, each rat climbs down out of its hole, steps onto the floor, then turns sideways and runs. No dirt.",
   "lane": "animation"
-=======
-  "note": "Facing you, each rat climbs down out of its hole, steps onto the floor, then turns sideways and runs. No dirt."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.163-town1-townsfolk-pass2.gif",
@@ -3195,12 +2266,8 @@
   "version": "v0.163",
   "date": "2026-11-28",
   "tag": "New area",
-<<<<<<< HEAD
   "note": "The smith strikes his own anvil, the gem cutter holds a big gem to the light and peers at it through a magnifying glass, Marrow takes his hat off to his chest, and the wizard stands behind his orb.",
   "lane": "map"
-=======
-  "note": "The smith strikes his own anvil, the gem cutter holds a big gem to the light and peers at it through a magnifying glass, Marrow takes his hat off to his chest, and the wizard stands behind his orb."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.160-town1-townsfolk.gif",
@@ -3208,12 +2275,8 @@
   "version": "v0.160",
   "date": "2026-11-28",
   "tag": "New area",
-<<<<<<< HEAD
   "note": "The square at dusk: the smith strikes sparks, the gem cutter turns her gem, the banker flips a coin, Marrow tips his hat and the wizard's staff sends sparks up. Tap any of them for their service.",
   "lane": "map"
-=======
-  "note": "The square at dusk: the smith strikes sparks, the gem cutter turns her gem, the banker flips a coin, Marrow tips his hat and the wizard's staff sends sparks up. Tap any of them for their service."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.158-gnawbone-rats-climb-out.gif",
@@ -3221,12 +2284,8 @@
   "version": "v0.158",
   "date": "2026-11-28",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "He squeals; at each hole a rat's snout pokes out of the dark, then it scrabbles down onto the floor and runs at you.",
   "lane": "animation"
-=======
-  "note": "He squeals; at each hole a rat's snout pokes out of the dark, then it scrabbles down onto the floor and runs at you."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.157-weapon-aura.gif",
@@ -3234,12 +2293,8 @@
   "version": "v0.157",
   "date": "2026-11-28",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Warrior, Shadow Knight, Rogue and Monk hit a skeleton: each basic attack lights a tiny glow round the weapon (or fist) in the class colour, rising on the wind-up and fading after the hit.",
   "lane": "animation"
-=======
-  "note": "Warrior, Shadow Knight, Rogue and Monk hit a skeleton: each basic attack lights a tiny glow round the weapon (or fist) in the class colour, rising on the wind-up and fading after the hit."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.155-gnawbone-screech.gif",
@@ -3247,12 +2302,8 @@
   "version": "v0.155",
   "date": "2026-11-28",
   "tag": "Boss move",
-<<<<<<< HEAD
   "note": "At 2/3 and 1/3 health he rears up on his back legs and screeches; the dirt round the wall holes cracks and sprays as rats claw out.",
   "lane": "animation"
-=======
-  "note": "At 2/3 and 1/3 health he rears up on his back legs and screeches; the dirt round the wall holes cracks and sprays as rats claw out."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.149-bellringer-toll.gif",
@@ -3260,12 +2311,8 @@
   "version": "v0.149",
   "date": "2026-11-27",
   "tag": "Boss move",
-<<<<<<< HEAD
   "note": "He heaves the clapper higher each beat, shaking with the strain, then drives it straight down in front of him, upright, head on the floor: dust and the toll rings out.",
   "lane": "animation"
-=======
-  "note": "He heaves the clapper higher each beat, shaking with the strain, then drives it straight down in front of him, upright, head on the floor: dust and the toll rings out."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.147-ashcaller-cast.gif",
@@ -3273,12 +2320,8 @@
   "version": "v0.147",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "He lifts his ember overhead while the bar fills, it swells orange, and he hurls it at you.",
   "lane": "animation"
-=======
-  "note": "He lifts his ember overhead while the bar fills, it swells orange, and he hurls it at you."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.141-cultist-death-knocked-back.gif",
@@ -3286,12 +2329,8 @@
   "version": "v0.141",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "The red eyes dim, then he is thrown backwards and crumples lower as he slides away and fades, a few pale flecks left where he stood.",
   "lane": "animation"
-=======
-  "note": "The red eyes dim, then he is thrown backwards and crumples lower as he slides away and fades, a few pale flecks left where he stood."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.140-dungeon1-stairs.gif",
@@ -3299,12 +2338,8 @@
   "version": "v0.140",
   "date": "2026-11-27",
   "tag": "Area",
-<<<<<<< HEAD
   "note": "After the finale the floor behind Malrec's altar cracks, stone steps grind up out of it one at a time with a thump of dust, an arch splits open in the wall, and daylight pours down the steps. Walk onto them to leave.",
   "lane": "map"
-=======
-  "note": "After the finale the floor behind Malrec's altar cracks, stone steps grind up out of it one at a time with a thump of dust, an arch splits open in the wall, and daylight pours down the steps. Walk onto them to leave."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.137-cultist-death-fall.gif",
@@ -3312,12 +2347,8 @@
   "version": "v0.137",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Drops to his knees, slumps forward and lies face down a moment before fading (cultists stay down longer than rats).",
   "lane": "animation"
-=======
-  "note": "Drops to his knees, slumps forward and lies face down a moment before fading (cultists stay down longer than rats)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.137-cultist-death-burn-up.gif",
@@ -3325,12 +2356,8 @@
   "version": "v0.137",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Embers catch at the hem and climb, the robe charring black, then he falls in as a heap of ash with one ember left.",
   "lane": "animation"
-=======
-  "note": "Embers catch at the hem and climb, the robe charring black, then he falls in as a heap of ash with one ember left."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.135-glow-by-mana.gif",
@@ -3338,12 +2365,8 @@
   "version": "v0.135",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Druid (Mend, small), Necro (Raise Bones, medium) and Cleric (Greater Heal, big) charge a cast, then each fires a cheap and a dearer instant spell: the glow's size follows the mana cost.",
   "lane": "animation"
-=======
-  "note": "Druid (Mend, small), Necro (Raise Bones, medium) and Cleric (Greater Heal, big) charge a cast, then each fires a cheap and a dearer instant spell: the glow's size follows the mana cost."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.134-beetle-attack-death.gif",
@@ -3351,12 +2374,8 @@
   "version": "v0.134",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Rears up with its pincers open, snaps them shut on you; dies on its back, legs flailing, then curled in.",
   "lane": "animation"
-=======
-  "note": "Rears up with its pincers open, snaps them shut on you; dies on its back, legs flailing, then curled in."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.134-ironshell-attack-death.gif",
@@ -3364,12 +2383,8 @@
   "version": "v0.134",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Rears up high, rams forward and his shell thumps down with dust; dies on his back with a thud.",
   "lane": "animation"
-=======
-  "note": "Rears up high, rams forward and his shell thumps down with dust; dies on his back with a thud."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.134-boar-attack-death.gif",
@@ -3377,12 +2392,8 @@
   "version": "v0.134",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Head down, charges in and tosses its tusks up; dies knees first, belly down, one last kick.",
   "lane": "animation"
-=======
-  "note": "Head down, charges in and tosses its tusks up; dies knees first, belly down, one last kick."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.134-wisp-attack-death.gif",
@@ -3390,12 +2401,8 @@
   "version": "v0.134",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Dims, leans in with a tongue of flame and flares on you; dies down to an ember and a thread of smoke.",
   "lane": "animation"
-=======
-  "note": "Dims, leans in with a tongue of flame and flares on you; dies down to an ember and a thread of smoke."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.134-zealot-attack-death.gif",
@@ -3403,12 +2410,8 @@
   "version": "v0.134",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Raises the sickle overhead and chops down; drops to his knees, slumps forward, the sickle falls.",
   "lane": "animation"
-=======
-  "note": "Raises the sickle overhead and chops down; drops to his knees, slumps forward, the sickle falls."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.134-ashcaller-attack-death.gif",
@@ -3416,12 +2419,8 @@
   "version": "v0.134",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Pulls the ember in, shoves it at you so it flares and spits sparks; the ember drops and goes out.",
   "lane": "animation"
-=======
-  "note": "Pulls the ember in, shoves it at you so it flares and spits sparks; the ember drops and goes out."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.134-chanter-attack-death.gif",
@@ -3429,12 +2428,8 @@
   "version": "v0.134",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Swings the censer up on its chain and smashes it into you; the censer drops beside him.",
   "lane": "animation"
-=======
-  "note": "Swings the censer up on its chain and smashes it into you; the censer drops beside him."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.133-channel-glow-calm.gif",
@@ -3442,12 +2437,8 @@
   "version": "v0.133",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Same four casters: they hold the staff up and the tip just glows, brighter as the bar fills. No drifting specks or flutter (owner).",
   "lane": "animation"
-=======
-  "note": "Same four casters: they hold the staff up and the tip just glows, brighter as the bar fills. No drifting specks or flutter (owner)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.130-channel-glow.gif",
@@ -3455,12 +2446,8 @@
   "version": "v0.130",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Necro, Magician, Cleric and Enchanter charging a cast in the crypt: light gathers at the staff tip in the spell's colour and grows as the bar fills, then the spell goes off.",
   "lane": "animation"
-=======
-  "note": "Necro, Magician, Cleric and Enchanter charging a cast in the crypt: light gathers at the staff tip in the spell's colour and grows as the bar fills, then the spell goes off."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.127-gnawbone-red-mouth.gif",
@@ -3468,12 +2455,8 @@
   "version": "v0.127",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Same rear-back bite, now red inside the mouth (owner picked red over black).",
   "lane": "animation"
-=======
-  "note": "Same rear-back bite, now red inside the mouth (owner picked red over black)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.127-pale-rat-red-mouth.gif",
@@ -3481,12 +2464,8 @@
   "version": "v0.127",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Same rear-back bite, red inside the mouth.",
   "lane": "animation"
-=======
-  "note": "Same rear-back bite, red inside the mouth."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.122-gnawbone-bite.gif",
@@ -3494,12 +2473,8 @@
   "version": "v0.122",
   "date": "2026-11-27",
   "tag": "Boss move",
-<<<<<<< HEAD
   "note": "He tips his head back, jaws open on his yellow teeth (black inside), lunges in and bites down. His bone rides curled in his tail now.",
   "lane": "animation"
-=======
-  "note": "He tips his head back, jaws open on his yellow teeth (black inside), lunges in and bites down. His bone rides curled in his tail now."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.122-pale-rat-bite-death.gif",
@@ -3507,12 +2482,8 @@
   "version": "v0.122",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Head tips back on the big teeth, bites down; on death he flips belly-up, kicks and is gone.",
   "lane": "animation"
-=======
-  "note": "Head tips back on the big teeth, bites down; on death he flips belly-up, kicks and is gone."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.122-tunnel-rat-bite-death.gif",
@@ -3520,12 +2491,8 @@
   "version": "v0.122",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "The same rear-back bite as the Pale Rat; dies with a flip, two kicks, gone at once.",
   "lane": "animation"
-=======
-  "note": "The same rear-back bite as the Pale Rat; dies with a flip, two kicks, gone at once."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.122-grave-rat-bite-death.gif",
@@ -3533,12 +2500,8 @@
   "version": "v0.122",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Flattens, darts in and nips; on death a yelp hop, belly-up, two kicks, gone.",
   "lane": "animation"
-=======
-  "note": "Flattens, darts in and nips; on death a yelp hop, belly-up, two kicks, gone."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.121-weapons-in-hand.gif",
@@ -3546,12 +2509,8 @@
   "version": "v0.121",
   "date": "2026-11-27",
   "tag": "Characters",
-<<<<<<< HEAD
   "note": "Warrior, Wizard, Ranger and Bard go from empty hands through looks 1 to 4 (white, green, Skeleton King, Malrec) while attacking and casting.",
   "lane": "character"
-=======
-  "note": "Warrior, Wizard, Ranger and Bard go from empty hands through looks 1 to 4 (white, green, Skeleton King, Malrec) while attacking and casting."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.117-greyfang-bite.gif",
@@ -3559,12 +2518,8 @@
   "version": "v0.117",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Greyfang crouches, lunges with his jaws wide (a long row of fangs top and bottom) and snaps them fully shut on you.",
   "lane": "animation"
-=======
-  "note": "Greyfang crouches, lunges with his jaws wide (a long row of fangs top and bottom) and snaps them fully shut on you."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.117-old-scar-bite.gif",
@@ -3572,12 +2527,8 @@
   "version": "v0.117",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "The rare wolf gets the same physical bite as the pack, keeping his torn ear, blind eye and scar.",
   "lane": "animation"
-=======
-  "note": "The rare wolf gets the same physical bite as the pack, keeping his torn ear, blind eye and scar."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.116-run-attack-legs.gif",
@@ -3585,12 +2536,8 @@
   "version": "v0.116",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Warrior, Druid and Rogue running back and forth while attacking: the legs keep stepping through every swing and cast, the Warrior's new forward slash, and a steady shadow under the feet.",
   "lane": "animation"
-=======
-  "note": "Warrior, Druid and Rogue running back and forth while attacking: the legs keep stepping through every swing and cast, the Warrior's new forward slash, and a steady shadow under the feet."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.114-wolf-bite.gif",
@@ -3598,12 +2545,8 @@
   "version": "v0.113",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "The wolf crouches, springs in with its jaws open and snaps them fully shut on you, then pulls back. No floating fangs.",
   "lane": "animation"
-=======
-  "note": "The wolf crouches, springs in with its jaws open and snaps them fully shut on you, then pulls back. No floating fangs."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.114-king-swing.gif",
@@ -3611,12 +2554,8 @@
   "version": "v0.113",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "He holds his sword overhead, brings it down in one big arc and the blade bites the floor in a puff of dust, then drags it back up.",
   "lane": "animation"
-=======
-  "note": "He holds his sword overhead, brings it down in one big arc and the blade bites the floor in a puff of dust, then drags it back up."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.114-skeleton-swing.gif",
@@ -3624,12 +2563,8 @@
   "version": "v0.113",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "The skeleton raises its sword back (the tell), one fast smear, holds the hit with a small lunge, then recovers.",
   "lane": "animation"
-=======
-  "note": "The skeleton raises its sword back (the tell), one fast smear, holds the hit with a small lunge, then recovers."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.112-player-attacks.gif",
@@ -3637,12 +2572,8 @@
   "version": "v0.112",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Warrior, Rogue, Ranger, Monk, Bard and Druid: two main attacks (plain), then an ability (a short thrust streak and sparks), then a spell (the casters lift the staff, the off hand glows).",
   "lane": "animation"
-=======
-  "note": "Warrior, Rogue, Ranger, Monk, Bard and Druid: two main attacks (plain), then an ability (a short thrust streak and sparks), then a spell (the casters lift the staff, the off hand glows)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.110-greyfang-howl-run.gif",
@@ -3650,12 +2581,8 @@
   "version": "v0.110",
   "date": "2026-11-27",
   "tag": "Boss move",
-<<<<<<< HEAD
   "note": "The final take: he keeps running and throws his head back in a drawn howl pose for about a second, with short sound lines pulsing from his jaws. No stop and no charge (owner: that reused the boar's mechanic).",
   "lane": "animation"
-=======
-  "note": "The final take: he keeps running and throws his head back in a drawn howl pose for about a second, with short sound lines pulsing from his jaws. No stop and no charge (owner: that reused the boar's mechanic)."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.109-greyfang-howl-stop.gif",
@@ -3663,12 +2590,8 @@
   "version": "v0.109",
   "date": "2026-11-27",
   "tag": "Boss move",
-<<<<<<< HEAD
   "note": "He stops, throws his head back in a real howl pose with his mouth open while short sound lines pulse from his jaws, crouches for a moment, then rushes in kicking up dust to catch up.",
   "lane": "animation"
-=======
-  "note": "He stops, throws his head back in a real howl pose with his mouth open while short sound lines pulse from his jaws, crouches for a moment, then rushes in kicking up dust to catch up."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.108-greyfang-roar.gif",
@@ -3676,12 +2599,8 @@
   "version": "v0.108",
   "date": "2026-11-27",
   "tag": "Boss move",
-<<<<<<< HEAD
   "note": "The v0.107 howl was way too much (owner). Now he just leans back with his nose up and three short sound lines pulse from his jaws, like a Pokemon cry. His pack lift their heads a moment later and come.",
   "lane": "animation"
-=======
-  "note": "The v0.107 howl was way too much (owner). Now he just leans back with his nose up and three short sound lines pulse from his jaws, like a Pokemon cry. His pack lift their heads a moment later and come."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.107-greyfang-howl.gif",
@@ -3689,12 +2608,8 @@
   "version": "v0.107",
   "date": "2026-11-27",
   "tag": "Boss move",
-<<<<<<< HEAD
   "note": "When you pull him he rears up and throws his head back, cold breath smokes from his jaws, and rings of sound roll out across the wood. Each pack wolf the rings reach flashes its eyes and lifts its head to answer, then they come. Also the new, smaller pack wolves.",
   "lane": "animation"
-=======
-  "note": "When you pull him he rears up and throws his head back, cold breath smokes from his jaws, and rings of sound roll out across the wood. Each pack wolf the rings reach flashes its eyes and lifts its head to answer, then they come. Also the new, smaller pack wolves."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.105-skeleton-death.gif",
@@ -3702,12 +2617,8 @@
   "version": "v0.105",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "The body caves in, the bones spill into a little mound, and the skull hangs a beat, then drops on top and bounces once. The first family death.",
   "lane": "animation"
-=======
-  "note": "The body caves in, the bones spill into a little mound, and the skull hangs a beat, then drops on top and bounces once. The first family death."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.105-skeleton-king-death.gif",
@@ -3715,12 +2626,8 @@
   "version": "v0.105",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Same death, bigger pile. His skull keeps its crown, cut from his own picture. (The blue column is his loot drop.)",
   "lane": "animation"
-=======
-  "note": "Same death, bigger pile. His skull keeps its crown, cut from his own picture. (The blue column is his loot drop.)"
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.102-bone-throw.gif",
@@ -3728,12 +2635,8 @@
   "version": "v0.102",
   "date": "2026-11-27",
   "tag": "Boss move",
-<<<<<<< HEAD
   "note": "While the purple bar fills he raises a bone and grave-light gathers into it, then it spins in an arc and cracks apart on you. Out of range, it clatters to the floor.",
   "lane": "animation"
-=======
-  "note": "While the purple bar fills he raises a bone and grave-light gathers into it, then it spins in an arc and cracks apart on you. Out of range, it clatters to the floor."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "v0.102-crowd-swings.gif",
@@ -3741,12 +2644,8 @@
   "version": "v0.102",
   "date": "2026-11-27",
   "tag": "Animation",
-<<<<<<< HEAD
   "note": "Each skeleton leans back, then lunges on its own swing, with a pale slash across you, so you can count them.",
   "lane": "animation"
-=======
-  "note": "Each skeleton leans back, then lunges on its own swing, with a pale slash across you, so you can count them."
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  },
  {
   "file": "teaser.mp4",
@@ -3754,13 +2653,7 @@
   "version": "v0.70",
   "date": "2026-11-22",
   "tag": "Video",
-<<<<<<< HEAD
   "note": "49 seconds recorded from the real game with fake players: the crossroads, a class montage, a flash of the Skeleton King, the Drowned Prior's Grasp. Personal use only.",
   "lane": "showcase"
  }
 ]
-=======
-  "note": "49 seconds recorded from the real game with fake players: the crossroads, a class montage, a flash of the Skeleton King, the Drowned Prior's Grasp. Personal use only."
- }
-]
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))

@@ -406,18 +406,13 @@ clip_add('named-oldscar-rend', "Old Scar's rend", 'Draft: animation', "His own b
          [scar_rend()], target=17, part='3')
 
 # ---------- write ----------
-<<<<<<< HEAD
 if __name__ == '__main__' and '--game' not in __import__('sys').argv:
-=======
-if __name__ == '__main__':
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
     os.makedirs(OUT, exist_ok=True)
     res = []
     for c in CLIPS:
         f, ms = render(c); res.append((c, f)); print(f, ms, 'ms')
     json.dump([{'file': f, 'title': c['title'], 'tag': c['tag'], 'note': c['note'], 'part': c['part']} for c, f in res],
               open('/tmp/rd/clips.json', 'w'), indent=1)
-<<<<<<< HEAD
 
 # ===================== game export (owner OK'd all of it, Nov 28: "yes to all") =====================
 # python3 tools/mob_attack_draft.py --game merges the attacks and deaths below into MOB_POSES (game_data);
@@ -469,5 +464,3 @@ def write_round_fx():
 
 if __name__ == '__main__' and '--game' in __import__('sys').argv:
     write_round_fx()
-=======
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))

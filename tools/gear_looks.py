@@ -16,13 +16,8 @@ LOOKS={   # draft 2 (owner, Nov 27: v0.142 was "pretty much nothing"): each clas
              'head': {1:{'R':'#e04848','h':'#6e4a2a'}}},
  'paladin': {'chest':{1:{'H':'#ffffff','n':'#f4f0e4','N':'#c4c0b4','d':'#9c988e','y':'#ffd24a'}},
              'head': {1:{'J':'#e4e8f4','j':'#a0a8c0'}}},
-<<<<<<< HEAD
  'shadowknight':{'chest':{1:{'H':'#5a5660','n':'#46434c','N':'#34323a','d':'#24222a','y':'#8a2a30'}},
              'head': {1:{'J':'#6a6e7a','j':'#464a56'}}},
-=======
- 'shadowknight':{'chest':{1:{'H':'#8a4a6a','n':'#6e3456','N':'#52243e','d':'#3a182c','y':'#d03a4a'}},
-             'head': {1:{'J':'#7a82a8','j':'#4a5070'}}},
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
  'rogue':   {'chest':{1:{'H':'#7c9a5c','n':'#5e7a44','N':'#465c32','d':'#344424','y':'#c8aa60'}},
              'head': {1:{'A':'#566e48','a':'#3e5234','Q':'#283622'}}},
  'necro':   {'chest':{1:{'H':'#8a62a0','n':'#6c4886','N':'#52346a','d':'#3a2450','y':'#b08ae0'}},
@@ -41,15 +36,10 @@ LOOKS={   # draft 2 (owner, Nov 27: v0.142 was "pretty much nothing"): each clas
              'head': {1:{'A':'#c89a64','a':'#a0784c','Q':'#765636'}}},
  'monk':    {'chest':{1:{'H':'#f0b858','n':'#d89a40','N':'#b07a2e','T':'#b02a2a'}},
              'head': {1:{'T':'#d03434'}}},
-<<<<<<< HEAD
  # Owner (Nov 28, legs draft 2): the Bard and Shadow Knight blues were too bright; conventional colours, small steps
  # (bright colours saved for later gear): Bard wine red with dull gold, Shadow Knight dark iron with deep red.
  'bard':    {'chest':{1:{'H':'#9a5a66','n':'#7e4654','N':'#623442','y':'#c9a24a'}},
              'head': {1:{'A':'#8a4a5e','a':'#683244'}}},
-=======
- 'bard':    {'chest':{1:{'H':'#e07890','n':'#c45a74','N':'#a0445c','y':'#ffcc50'}},
-             'head': {1:{'A':'#c84080','a':'#962c5c'}}},
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 }
 
 # ---------- Rarity (owner, Nov 27): white and green show nothing (rags), blue shows the zone's bright look (LOOKS above),
@@ -79,7 +69,6 @@ def item_makers():
     src=open('js/data/items.js').read();out={}
     for m in re.finditer(r"\n\s*(\w+):\{([^}]*)\}",src):
         id,b=m.groups()
-<<<<<<< HEAD
         if "rar:'named'" not in b or not re.search(r"slot:'(chest|head|legs|offhand)'",b):continue
         out[id]='sk' if id.startswith('b1') else 'mal' if id.startswith('mal') else 'prior' if id.startswith('prior') else 'fang' if id.startswith('fang') else None
     return {k:v for k,v in out.items() if v}
@@ -93,12 +82,6 @@ LEG_MAKERS={'mal':['#1e1c22','#2c2a30','#141218'],'sk':['#9c927e','#cfc5b0','#3a
 def leg_looks():
     return {c:dict({'1':LEGS[LEG_GROUP.get(c,'cloth')]},**LEG_MAKERS) for c in LOOKS}
 
-=======
-        if "rar:'named'" not in b or not re.search(r"slot:'(chest|head)'",b):continue
-        out[id]='sk' if id.startswith('b1') else 'mal' if id.startswith('mal') else 'prior' if id.startswith('prior') else 'fang' if id.startswith('fang') else None
-    return {k:v for k,v in out.items() if v}
-
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 HEAD_KEYS='12345';CHEST_KEYS='6789@#$%'   # stand-in letters the game swaps in, so head and chest colours never mix
 
 def head_rows(rows):
@@ -134,13 +117,9 @@ if __name__=='__main__':
      "// no item = the class's own (rags) colours. Zone 1 is colour only. Head colours apply above the shoulders, chest colours\n"
      "// below (js/render.js dress()). An item's zone look is its zl field (js/data/items.js), Zone 1 when it has none.\n"
           "// Rarity (owner, Nov 27): white and green show nothing, blue the zone look (1), pink its boss's colours (GEAR_MAKER[item]).\n"
-<<<<<<< HEAD
      "const GEAR_LOOKS="+J(data)+";\nconst GEAR_SLOTS=['chest','head','legs'];\n"
      "// LEG_LOOKS[class][look] = [trouser, trouser light, boot] (owner, Nov 28: the legs piece colours the trousers and the boots).\n"
      "const LEG_LOOKS="+J(leg_looks())+";\nconst GEAR_MAKER="+J(item_makers())+";\n")
-=======
-     "const GEAR_LOOKS="+J(data)+";\nconst GEAR_SLOTS=['chest','head'];\nconst GEAR_MAKER="+J(item_makers())+";\n")
->>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
     # Review sheet: every class four ways: rags, chest item, head item, both. Standing, with its starter weapon look 1.
     from PIL import Image,ImageDraw,ImageFont
     import player_frames as F, player_pass_draft as PD, look_ladder_draft as LL
