@@ -17,8 +17,8 @@ const ITEMS={
   crown_shard:{name:'Crown Shard',rar:'key',value:1,stack:true,desc:"Summon key · set it on the empty throne in the crypt to call the Skeleton King"},
   // Enchanting (v0.100, Items lane): orbs raise a worn item one step (+1 to +5); unwanted gear breaks into dust, enough dust makes an orb.
   // One orb tier for now (Zone 1); higher tiers and merging 3 into 1 come with Zone 2.
-  orb1:{name:'Enchant Orb',rar:'orb',value:100,stack:true,desc:"Enchant orb · at a campfire, raise a worn item one step (+1 to +5)"},
-  dust:{name:'Orb Dust',rar:'orb',value:1,stack:true,desc:"Orb dust · from gear you break down; at a campfire, enough of it makes an Enchant Orb"},
+  orb1:{name:'Enchant Orb',rar:'orb',value:100,stack:true,desc:"Enchant orb · at the gem cutter in Town 1, raise a worn item one step (+1 to +5)"},
+  dust:{name:'Orb Dust',rar:'orb',value:1,stack:true,desc:"Orb dust · from gear you break down; at the gem cutter in Town 1, 40 of it makes an Enchant Orb"},
   cap:{name:'Cloth Cap',slot:'head',rar:'common',ac:1,value:6},
   robe:{name:'Frayed Robe',slot:'chest',rar:'common',ac:2,wis:1,value:10,cls:'caster'},
   legs:{name:'Patched Leggings',slot:'legs',rar:'common',ac:1,value:6},
