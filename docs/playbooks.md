@@ -419,6 +419,7 @@ New rules this batch needs:
 **Fight, in order:**
 1. Health low → swap a song to Song of Mending; level 8: Crescendo with Mending playing.
 2. A second mob is coming and Lullaby ready → Lullaby it.
+   Sleepers (Nov 28): fight the awake mob, never one you put to sleep while something is awake. Once only sleepers are left, walk over and wake one with Slash (don't stand waiting for it: a sleeping mob never comes to you).
 3. Two or more mobs and Dirge playing → kite them in circles inside the Dirge (keep moving).
 **Bosses (owner, Nov 17, v0.18.4): kite, slow but safe.** (v0.76: Travel is only 1.35x in a fight, so getting out of a bolt's range now takes a quick reaction; named count as bosses.) From level 3, play Song of Travel and Dirge and drag Boss 1 around just inside Dirge's reach so it never catches you; when it starts casting, run out of range. Takes a few minutes, almost no risk.
 4. Otherwise → Slash.

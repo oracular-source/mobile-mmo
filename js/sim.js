@@ -570,8 +570,11 @@ const BOTS={
       for(const id of want){if(!songOn(id)){if(B.can(id))B.use(id);return false}}return true},
     think(st){
       if(player.cast)return;
-      const t=B.target();if(!t)return;
+      let t=B.target();if(!t)return;
       const fight=B.fighting(),on=B.onMe();
+      // Never pick a sleeper while something is awake (Nov 28): when the target dies, the next mob in the list may be one
+      // you put to sleep; walking over and slashing it would wake it while the awake one keeps hitting you.
+      if(t.mez>0){const aw=fight.find(m=>!(m.mez>0));if(aw){player.target=aw;t=aw}}
       // Pull: walk in and Slash; Dirge is already hitting.
       if(!fight.length){if(B.near(t,14)&&B.can('slash'))B.use('slash',t);return}
       // Boss: kite it (EverQuest bard style). Song of Travel + Dirge, staying just inside Dirge's reach so it keeps
@@ -593,7 +596,9 @@ const BOTS={
       // 2. A second mob coming: Lullaby it.
       const extra=fight.filter(m=>m!==t&&!(m.mez>0)&&!m.def.boss);
       if(extra.length&&B.can('lullaby')&&dist(extra[0],player)<=70){B.use('lullaby');player.target=t;return}
-      if(t.state==='chase'&&dist(player,t)>16&&!(t.stun>0))B.stop();else B.near(t,14);
+      // Let a mob come to you, but not one you put to sleep (Nov 28): it never comes, so the bot used to stand at full mana
+      // until the Lullaby wore off (~9 s a sleeper, ~11 min of a 5.8 h climb). With only sleepers left, walk over and wake one.
+      if(t.state==='chase'&&dist(player,t)>16&&!(t.stun>0)&&!(t.mez>0))B.stop();else B.near(t,14);
       if(dist(player,t)>18)return;
       if(B.can('slash'))B.use('slash',t);
     }
