@@ -253,7 +253,11 @@ function tapSummon(wx,wy){const A=curArea();if(!A)return false;
 function checkPortals(){
   const inst=zoneId==='dun'||(curArea()&&curArea().instance);
   if(inst&&run.chest&&!run.chest.open&&dist(player,run.chest)<12){run.chest.open=true;burst(run.chest.x,run.chest.y-4,'#ffd27a',16,true);
+<<<<<<< HEAD
     const c=20+Math.floor(rr(0,15));inv.copper+=c;log('You open the chest: '+c+' copper.','#c9a227','loot');(run.chest.items||[pick(UNCOMMONS)]).forEach((id,i)=>giveItem(id,1,i,run.chest.lv||15));
+=======
+    const c=20+Math.floor(rr(0,15));inv.copper+=c;log('You open the chest: '+c+' copper.','#c9a227','loot');(run.chest.items||[pick(UNCOMMONS)]).forEach((id,i)=>giveItem(id,1,i));
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
     if(run.chest.offer){renderChestPick();log('Some things lie in the chest. Take one.','#ffd27a')}else lootPillar(run.chest.x,run.chest.y,run.chest.items||[]);saveInv();}
   if(inst&&run.portal){const near=dist(player,run.portal)<10;if(near&&!run.atPortal)finishRun();run.atPortal=near;}
   // v0.140: the risen stairs work like a doorway: step onto either of their two tiles once they're up.
@@ -725,7 +729,10 @@ function rareCall(m,dt,spd){
   if(m.called||m.hp>m.maxhp*m.def.callAt)return false;
   if(!m.friend){m.friend=mobs.filter(o=>o!==m&&!o.dead&&o.state==='idle'&&Math.hypot(o.x-m.x,o.y-m.y)<220).sort((p,q)=>Math.hypot(p.x-m.x,p.y-m.y)-Math.hypot(q.x-m.x,q.y-m.y))[0]||null;
     if(!m.friend){m.called=true;return false}
+<<<<<<< HEAD
     castPlay(m,'call'); // rears up and squeals before it runs (v0.211, looks only)
+=======
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
     floatText(m.x,m.y-20,'flees!','#ffb37a');log(cap(m.def.name)+' turns tail and runs, squeaking for help!','#ffb37a')}
   const f=m.friend;
   if(f.dead||f.state!=='idle'||Math.hypot(f.x-m.x,f.y-m.y)<20){m.called=true;
@@ -749,7 +756,11 @@ function openChest(A,ch){
   let pool=r<o.rare?RARES:r<o.rare+o.unc?UNCOMMONS:COMMONS;if(!pool.length)pool=UNCOMMONS.length?UNCOMMONS:COMMONS;
   ch.open=true;ch.at=time;burst(ch.x,ch.y-4,'#ffd27a',16,true);
   const c=Math.floor(rr(o.cu,o.cu*2));inv.copper+=c;log('You open a hidden chest: '+c+' copper.','#c9a227','loot');
+<<<<<<< HEAD
   if(pool.length)giveItem(pick(pool),1,0,o.lv);if(rng()<LOOT.orbChest)giveItem('orb1',1,1);saveInv()}
+=======
+  if(pool.length)giveItem(pick(pool),1,0);if(rng()<LOOT.orbChest)giveItem('orb1',1,1);saveInv()}
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 
 /* ---------- Area critters (Heart pass, v0.49): the small living things a map file places ---------- */
 // A map's things can hold "critter <kind> x y [n]" (tile units, decimals fine, docs/map-format.md):

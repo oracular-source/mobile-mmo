@@ -9,8 +9,13 @@ small saddle behind the withers on a blanket, girth strap, bridle with a bit and
 import json, math, os, sys
 from PIL import Image
 
+<<<<<<< HEAD
 W, H = 35, 26          # grid, horse facing right; ground (hoof row) at y=25, a free row round the edge for the outline
 GROUND = 23            # in shape coordinates; everything is drawn one row lower (DY) so the ears get their outline
+=======
+W, H = 35, 27          # grid, horse facing right; ground (hoof row) at y=25, a free row round the edge for the outline
+GROUND = 24            # in shape coordinates; everything is drawn one row lower (DY) so the ears get their outline
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 DY = 1
 
 def ellipse(cx, cy, rx, ry):
@@ -49,8 +54,13 @@ def ik(root, hoof, a, b, forward):
     return (root[0] + a * math.cos(ang + s * off), root[1] + a * math.sin(ang + s * off))
 
 # Leg roots and lengths (upper to the knee/hock, lower to the fetlock; the hoof adds one row)
+<<<<<<< HEAD
 FRONT = dict(x=21.5, y=14.5, a=4.2, b=4.4, fwd=True)   # natural pass (owner, Nov 28): legs a touch shorter
 HIND = dict(x=8.5, y=14.0, a=4.6, b=4.4, fwd=False)
+=======
+FRONT = dict(x=21.5, y=14.5, a=4.6, b=5.0, fwd=True)
+HIND = dict(x=8.5, y=14.0, a=5.2, b=5.0, fwd=False)
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 
 def leg_hoof(L, phase, stride=2.6, lift=2.2):
     """Hoof spot for a walk phase 0..1 (stance 0..0.62 slides back on the ground, swing comes forward lifted)."""
@@ -81,6 +91,7 @@ def body(pose):
         P['jaw'] = {(26, 6 + hy), (27, 7 + hy)}
         P['crest'] = range(18, 26)
     else:
+<<<<<<< HEAD
         P['neck'] = poly([(17.4, 8.6), (21.4, 8.0), (25.0, 12.0), (27.0, 15.8), (25.2, 17.8), (23.2, 14.6), (20.5, 13.2)])
         P['head'] = poly([(24.6, 15.4), (27.0, 14.4), (29.0, 17.6), (30.0, 21.6), (29.2, 22.8), (27.2, 22.8), (26.2, 20.0), (25.0, 18.0)])
         P['ear'] = {(25, 14), (24, 14), (24, 13)}
@@ -89,6 +100,16 @@ def body(pose):
         P['nostril'] = {(29, 21)}
         P['muzzle'] = {(28, 22), (29, 22), (30, 21)}
         P['jaw'] = {(26, 19)}
+=======
+        P['neck'] = poly([(17.4, 8.6), (21.4, 8.0), (25.0, 12.0), (27.6, 16.6), (25.6, 18.6), (23.4, 15.0), (20.5, 13.2)])
+        P['head'] = poly([(25.0, 16.2), (27.4, 15.2), (29.4, 18.4), (30.4, 22.6), (29.6, 23.8), (27.6, 23.8), (26.6, 21.0), (25.4, 18.8)])
+        P['ear'] = {(25, 15), (24, 15), (24, 14)}
+        P['forelock'] = {(27, 16)}
+        P['eye'] = {(27, 18)}
+        P['nostril'] = {(29, 22)}
+        P['muzzle'] = {(28, 23), (29, 23), (30, 22)}
+        P['jaw'] = {(26, 20)}
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
         P['crest'] = range(18, 28)
     sw = pose.get('tail', 0)
     P['tail'] = line((4.6, 8.6), (2.8 - sw, 12.0), 2) | line((2.8 - sw, 12.0), (2.4 - sw * 1.6, 17.0), 2) | line((2.4 - sw * 1.6, 17.0), (3.0 - sw * 1.6, 19.4), 1)
@@ -99,7 +120,11 @@ def body(pose):
             root = (L['x'] + (0 if side == 'near' else 1.0), L['y'])
             hoof = leg_hoof(dict(L, x=root[0]), ph) if ph is not None else (root[0] + (0.4 if L is FRONT else -0.6), GROUND - 1)
             j = ik(root, hoof, L['a'], L['b'], L['fwd'])
+<<<<<<< HEAD
             legs[side] |= line(root, j, 2) | line((root[0] - 0.5, root[1] - 1), root, 3) | line(j, hoof, 1)   # owner notes: no knobbly joint bump
+=======
+            legs[side] |= line(root, j, 2) | line((root[0] - 0.5, root[1] - 1), root, 3) | line(j, hoof, 1) | line((j[0] - (0 if L is FRONT else 0.5), j[1]), (j[0] + 0.5, j[1]), 2)
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
             hx, hy = int(math.floor(hoof[0])), int(math.floor(hoof[1])) + 1
             legs['hoof' if side == 'near' else 'hooffar'] |= {(hx, hy), (hx + 1, hy)}
     P.update(legs)
@@ -145,7 +170,11 @@ def paint(P, coat, tack=None):
         if col: mane |= {(x, col[0]), (x, col[0] + 1)} if len(col) > 3 else {(x, col[0])}
     put(P['ear'], C['c']); put(mane, C['M']); put({(x, y - 1) for (x, y) in mane if x % 2 and (x, y - 1) not in P['neck']}, C['Mh']); put(P['forelock'], C['M'])
     if C['b']:   # a blaze: one stripe from the forehead down the front of the face to the nose
+<<<<<<< HEAD
         put({p for p in (line((27, 1.6), (31.2, 7.2)) if not pose_graze(P) else line((27.2, 15.6), (28.8, 20.6))) if p in P['head']}, C['b'])
+=======
+        put({p for p in (line((27, 1.6), (31.2, 7.2)) if not pose_graze(P) else line((27.6, 16.4), (29.2, 21.6))) if p in P['head']}, C['b'])
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
     put(P['jaw'], C['c']); put(P['muzzle'], C['n']); put(P['nostril'], '#0b0a0f'); put(P['eye'], '#0b0a0f')
     if coat == 'grey':   # a few dapples on the barrel and rump
         put({(x, y) for (x, y) in P['body'] if (x * 7 + y * 3) % 11 == 0 and 10 <= y <= 13}, C['c'])
@@ -176,10 +205,17 @@ def saddle(g, P):
     for x in range(12, 17): s(x, top[x] - 1, T['seat']); s(x, top[x], T['seatL'] if x == 13 else T['seat'])   # the seat on top of the back
     s(12, top[12] - 2, T['seat']); s(11, top[11] - 2, T['seat']); s(11, top[11] - 1, T['seat'])            # cantle rises at the back
     s(16, top[16] - 2, T['seatL']); s(17, top[17] - 1, T['seat'])                                          # pommel at the front
+<<<<<<< HEAD
     for y in range(top[15] + 4, 15): s(15, y, T['strap'])                                                  # girth under the barrel
     if not RIDER_ON:
         for y in range(top[14] + 4, 14): s(14, y, T['strap'])                                              # stirrup hanging empty
         s(13, 14, T['iron']); s(14, 14, T['iron']); s(15, 14, T['iron'])
+=======
+    for y in range(top[15] + 4, 16): s(15, y, T['strap'])                                                  # girth under the barrel
+    if not RIDER_ON:
+        for y in range(top[14] + 4, 15): s(14, y, T['strap'])                                              # stirrup hanging empty
+        s(13, 15, T['iron']); s(14, 15, T['iron']); s(15, 15, T['iron'])
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 def bridle(g, P):
     """Headstall behind the ear, a browband, the noseband round the muzzle and the bit at the corner of the mouth."""
     T = TACK
@@ -221,6 +257,7 @@ def frames(coat, tack=None):
     return F
 
 # ---------- the rider ----------
+<<<<<<< HEAD
 LEG_FIX = {'shadowknight': 3, 'monk': 3, 'bard': 2, 'necro': 2}   # owner notes, Nov 28: these read a row too long
 ROBED = {'necro'}                                                   # the Necromancer's robe drapes over his thigh
 def cls_of(path): return os.path.basename(path)[6:-4]
@@ -228,6 +265,8 @@ def runs_n(runs, feet):
     n = 0
     while feet - n >= 0 and runs[feet - n] >= 2: n += 1
     return n
+=======
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 UP = 10   # rows of headroom above the horse grid for the rider
 def rider_frame(horse, rider_png, bob=0):
     """Seat a real 15 x 18 character (picture from the game) in the saddle: upper body to the waist, one leg astride
@@ -238,6 +277,7 @@ def rider_frame(horse, rider_png, bob=0):
     def px(x, y): return R.getpixel((x, y))
     def solid(c): return c[3] and sum(c[:3]) > 45
     # colours: trousers from the hips (row 13), boots from the feet (row 16)
+<<<<<<< HEAD
     def pick(*rows):   # the most common colour in these rows (outline and skin left out), so a shaded pixel can't win
         from collections import Counter
         n = Counter(px(x, r) for r in rows for x in range(15) if solid(px(x, r)) and px(x, r)[:3] not in ((217, 167, 124), (240, 201, 154)))
@@ -273,14 +313,41 @@ def rider_frame(horse, rider_png, bob=0):
         pts[(xa, seat_y + i)] = col; pts[(xb, seat_y + i)] = col
     bx = 15 if n == 1 else 16
     for x in (bx, bx + 1, bx + 2): pts[(x, seat_y + n + 1)] = boot
+=======
+    def pick(row):
+        for x in (5, 6, 8, 4, 9, 7):
+            c = px(x, row)
+            if solid(c): return c
+        return (60, 50, 44, 255)
+    trou, boot = pick(13), pick(16)
+    K = (11, 10, 15, 255)
+    seat_y = UP + 8 + DY + bob        # the top of the horse's back under the seat
+    rx0 = 15 - 7                      # rider's middle column over the seat
+    crop = R.crop((0, 0, 15, 12))     # head and body to the waist
+    im.alpha_composite(crop, (rx0, seat_y - 11))
+    # waist line closes the crop with the outline colour where the body was cut
+    for x in range(15):
+        if px(x, 11)[3] and px(x, 12)[3]: pass
+    # the leg on our side: thigh forward and down over the blanket, shin down, boot in the stirrup
+    leg = [(15, 1), (16, 1), (16, 2), (17, 2), (17, 3), (18, 3), (17, 4), (18, 4), (17, 5), (18, 5)]
+    bootp = [(17, 6), (18, 6), (19, 6)]
+    pts = {(x, seat_y + dy): trou for x, dy in leg}
+    pts.update({(x, seat_y + dy): boot for x, dy in bootp})
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
     for (x, y) in list(pts):          # outline round the leg
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             q = (x + dx, y + dy)
             if q not in pts and q[1] > seat_y: im.putpixel(q, K)
     for (x, y), c in pts.items(): im.putpixel((x, y), c)
+<<<<<<< HEAD
     for x in (bx, bx + 1): im.putpixel((x, seat_y + n + 2), (90, 86, 82, 255))   # a thin dark stirrup bar under the boot (a bright one read as a hoof)
     # reins: from the hand (front of the body, waist height) in a soft curve to the bit
     hand = (rx0 + 11, seat_y - 3 - max(0, crotch - 12))
+=======
+    [im.putpixel((x, seat_y + 7), (168, 162, 154, 255)) for x in (16, 17, 18)]  # stirrup iron under the boot
+    # reins: from the hand (front of the body, waist height) in a soft curve to the bit
+    hand = (rx0 + 11, seat_y - 3)
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
     bit = None
     for y in range(H):
         for x in range(W - 1, 0, -1):
@@ -339,7 +406,11 @@ if __name__ == '__main__':
     fr = [to_img(g) for g in out['saddled']['alert'] + out['saddled']['swish']]
     clip(fr, [500, 500] + [90] * 7, D + '/saddled.gif')
     # ridden walks for a few classes
+<<<<<<< HEAD
     for cls in ['druid', 'warrior', 'paladin', 'shadowknight', 'rogue', 'necro', 'ranger', 'cleric', 'enchanter', 'wizard', 'magician', 'shaman', 'monk', 'bard']:
+=======
+    for cls in ['wizard', 'warrior', 'druid', 'rogue', 'paladin', 'bard']:
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
         fr = [rider_frame(g, '/tmp/horse/rider-%s.png' % cls, bob=(1 if i % 4 in (1, 2) else 0)) for i, g in enumerate(out['ridden']['walk'])] * 3
         stand = [rider_frame(out['ridden']['stand'][0], '/tmp/horse/rider-%s.png' % cls)]
         clip(stand + fr, [700] + [WALK] * len(fr), '%s/ridden-%s.gif' % (D, cls))

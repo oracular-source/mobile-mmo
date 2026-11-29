@@ -71,6 +71,7 @@ def spear_body(hand):
     for x in range(10,hand):g[8][x]='s'
     g[8][hand]='S';return [''.join(r) for r in g]
 SPEAR_GRIP={'main':[[9,8,78],[12,8,90]]}
+<<<<<<< HEAD
 # Magician's cast (owner, Nov 28, slot looks): his cast lifts the staff, not the book arm. The off arm (fill columns 0-2)
 # stays down where it hangs when he stands, so the spellbook in his off hand stays put; the glow sits on the staff top.
 def mag_cast(act,idle):
@@ -78,6 +79,8 @@ def mag_cast(act,idle):
     for y in range(len(g)):
         for x in range(3):g[y][x]=idle[y-dy][x] if y>=dy else '.'
     return [''.join(r) for r in g]
+=======
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 SHIFT={'rogue':1,'monk':1}  # strike frames that step one pixel forward (body drawn one column further right)
 def frames(id):
     d=PD.D[id];poses={}
@@ -92,7 +95,10 @@ def frames(id):
         if id=='paladin':poses['skill']=poses['main']      # a mace pummels, never stabs (owner, Nov 28): raise, then bring it down
     elif id in PD.GLOW:
         poses['cast']=[(d['act'],0),(d['act'],0)]
+<<<<<<< HEAD
         if id=='magician':poses['cast']=[(mag_cast(d['act'],d['idle']),0)]*2
+=======
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
         poses['main']=[(d['idle'],0),(no_glow(d['act'],PD.GLOW[id]),0)]  # staff strike for Cleric's Smite, Shaman's Jab
         if id=='cleric':poses['main']=[(no_glow(d['act'],PD.GLOW[id]),0),(d['idle'],0)]  # mace pummel: arm up, then down (angles in MACE_ANG)
         if id=='shaman':poses['main']=[(spear_body(9),0),(spear_body(12),0)]  # spear stab: pull back, thrust (SPEAR_GRIP)

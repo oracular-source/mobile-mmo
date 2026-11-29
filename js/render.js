@@ -83,6 +83,7 @@ function mkSkin(id){
 // What you wear shows: a worn chest or head item swaps that part's colours for its zone's look. The swapped letters become
 // stand-in letters (1-5 head, 6-9 @ # $ % chest) so head colours apply only above the shoulders and chest colours only below.
 // lk = {chest: zone look, head: zone look}; 0 or missing = rags.
+<<<<<<< HEAD
 // Legs (owner, Nov 28, legs draft 2): a blue or better legs item colours the trousers (w) and the boots (O in the bottom
 // four rows; gloves and boots are stats only, so the boots come with the legs). Stand-ins: ! trouser, ? its lit pixel
 // (every third pixel), & boot. Robes keep their thin strip of trouser.
@@ -101,6 +102,16 @@ function dressPal(cls,lk){const L=GEAR_LOOKS[cls],p={};if(!L||!lk)return p;
   const lg=lk.legs&&LEG_LOOKS[cls]&&LEG_LOOKS[cls][lk.legs];if(lg){p['!']=lg[0];p['?']=lg[1];p['&']=lg[2]}return p}
 // The looks you wear (head, chest, legs) from an equipment list (yours or another player's).
 function gearLk(eq){return{chest:slotLook(eq,'chest'),head:slotLook(eq,'head'),legs:slotLook(eq,'legs')}}
+=======
+const LOOK_HEAD='12345',LOOK_CHEST='6789@#$%';
+function dress(rows,cls,lk){const L=GEAR_LOOKS[cls];if(!L||!lk)return rows;
+  const hl=Object.keys((L.head||{})[lk.head]||{}),cl=Object.keys((L.chest||{})[lk.chest]||{});if(!hl.length&&!cl.length)return rows;
+  let hy=rows.findIndex(r=>r.indexOf('H')>=0||r.indexOf('n')>=0);if(hy<0)hy=0;   // first row with clothes = the shoulders
+  return rows.map((r,y)=>{let o='';for(const c of r){const i=y<hy?hl.indexOf(c):cl.indexOf(c);o+=i<0?c:(y<hy?LOOK_HEAD:LOOK_CHEST)[i]}return o})}
+function dressPal(cls,lk){const L=GEAR_LOOKS[cls],p={};if(!L||!lk)return p;
+  Object.values((L.head||{})[lk.head]||{}).forEach((v,i)=>p[LOOK_HEAD[i]]=v);
+  Object.values((L.chest||{})[lk.chest]||{}).forEach((v,i)=>p[LOOK_CHEST[i]]=v);return p}
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 // The look a slot shows (owner, Nov 27): white and green show nothing (rags); blue shows its zone's look (zl, Zone 1 when it
 // has none); pink shows the colours of the boss it came from (GEAR_MAKER), so you can tell where gear was won.
 function slotLook(eq,sl){const id=eq&&eq[sl],it=id&&ITEMS[id];if(!it)return 0;
@@ -111,6 +122,7 @@ function weaponShown(){const w=inv.equip.weapon,it=w&&ITEMS[w];return !!(it&&WEA
 // to draw: knights n (no shield) / plank (the base frames) / band (a blue or better shield: iron band); Rogue and Ranger n
 // when nothing is in the off hand (no knife, no quiver); the Bard with a lute: L (in his hands, calm, with the strum) or B
 // (slung on his back while fighting). '' = the base frames. Charms, idols and wards don't show yet.
+<<<<<<< HEAD
 // v0.211 (owner OK'd the slot-looks drafts, Nov 28): knights, the Rogue and the Ranger always use their bare frames (n) and
 // the off-hand item is drawn on by the off-hand layer below; the Bard keeps his drawn lute (recoloured by its look).
 function offKey(cls,oid,fight){const it=oid&&ITEMS[oid],P=PLAYER15[cls];if(!P)return '';
@@ -173,15 +185,31 @@ function mkRags(id,wid,lk,off,ol){
     if(id==='bard'&&ol&&(off==='L'||off==='B'))Object.assign(pal,ol[0]==='p'?OFFHAND_LUTE_PINK:OFFHAND_LUTE[+ol]||OFFHAND_LUTE[1]); // calm lute ladder (owner, Nov 28)
     const mid=pf.s[0].length>>1,h0=gridHand(pf.s,mid),fix=id==='magician'?h0:null, // the Magician's book stays put while he casts
       im=mkH(pf.s,pal,mid);im.ax=mid;im.steps=[mkH(pf.a,pal,mid,fix),mkH(pf.b,pal,mid,fix)];
+=======
+function offKey(cls,oid,fight){const it=oid&&ITEMS[oid],P=PLAYER15[cls];if(!P)return '';
+  if(cls==='bard')return it?(fight?'B':'L'):'';
+  if(!P.n)return '';if(!it)return 'n';return P.band&&(it.rar==='rare'||it.rar==='named')?'band':''}
+function mkRags(id,wid,lk,off){
+  // v0.68: the hand-drawn 15x18 look when there is one (all 14 classes); the 20x24 shrink below stays as a fallback.
+  // Nov 27 (character lane): the approved draft 2 body with attack poses, built by tools/player_frames.py.
+  // Owner (Nov 28): with no weapon, the empty-hand frames (e: arm hanging at the side, fists on strikes) replace the cut ones.
+  const pfA=PLAYER15[id],eh=pfA&&(pfA[(off||'')+(wid?'':'e')]||(off?pfA[off]:null)||(!wid?pfA.e:null)),pf0=eh?Object.assign({},pfA,eh,{p:Object.assign({},pfA.p,eh.p),pg:Object.assign({},pfA.pg,eh.pg)}):pfA;if(pf0){const D=r=>dress(r,id,lk),pf=lk?Object.assign({},pf0,{s:D(pf0.s),a:D(pf0.a),b:D(pf0.b),p:Object.fromEntries(Object.entries(pf0.p).map(([k,v])=>[k,v.map(D)]))}):pf0;const pal=Object.assign({},RAG15_COMMON,pf.c,dressPal(id,lk)),im=mk(pf.s,pal);im.ax=pf.s[0].length>>1;im.steps=[mk(pf.a,pal),mk(pf.b,pal)];
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
     im.fo=feetX(pf.s)-(pf.s[0].length>>1); // feet column relative to the middle, for the shadow
     // Owner (Nov 27): legs froze mid-run whenever an attack or cast went off, because a pose frame carries standing (or
     // lunging) legs. Each pose frame also gets three leg versions taken from the walk cycle (standing, left foot, right
     // foot): the bottom 5 rows, columns 0-10 of the standing body (legs only; a staff foot at 11+ stays the pose's own).
+<<<<<<< HEAD
     const wk=[pf.s,pf.a,pf.b];
     im.poses={};Object.keys(pf.p).forEach(k=>{im.poses[k]=pf.p[k].map((r,i)=>{const ax=pf.x[k][i],hf=fix&&[fix[0]+ax-mid,fix[1]+r.length-pf.s.length];
       return{im:mkH(r,pal,ax,hf),ax:ax,tip:pf.pg&&pf.pg[k]&&pf.pg[k][i]?[pf.pg[k][i][0],pf.pg[k][i][1]]:null, // tip: the hand, where the channel glow sits (no weapon)
       legs:wk.map(w=>mkH(withLegs(r,ax-mid,w),pal,ax,hf))}})});
     const O=id==='bard'?null:offData(id,ol);return offAll(wid?armed(im,pf,id,wid):im,O)}
+=======
+    const wk=[pf.s,pf.a,pf.b],mid=pf.s[0].length>>1;
+    im.poses={};Object.keys(pf.p).forEach(k=>{im.poses[k]=pf.p[k].map((r,i)=>({im:mk(r,pal),ax:pf.x[k][i],tip:pf.pg&&pf.pg[k]&&pf.pg[k][i]?[pf.pg[k][i][0],pf.pg[k][i][1]]:null, // tip: the hand, where the channel glow sits (no weapon)
+      legs:wk.map(w=>mk(withLegs(r,pf.x[k][i]-mid,w),pal))}))});return wid?armed(im,pf,id,wid):im}
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
   const q=RAG15[id];if(q){const pal=Object.assign({},RAG15_COMMON,q.c),im=mk(q.r,pal);im.steps=[mk(q.a,pal),mk(q.b,pal)];return im}
   const c=RAGS[id];if(!c)return null;
   const W=20,g=RAG_HEADS[id].concat(RAG_BODIES[c.body]).map(r=>{const a=r.split('');while(a.length<W)a.push('.');return a});
@@ -199,9 +227,15 @@ function playerImg(){
   if(dev.old)return IMG[C.sprite];
   // Keyed by the equipped weapon too: equipping or removing one builds (once) the pictures with that weapon in hand.
   const w=inv.equip.weapon,it=w&&ITEMS[w],wid=it&&WEAPON_LOOKS[it.wt]&&it.look&&CLASS_WEAPON[CLS]?w:'',
+<<<<<<< HEAD
     lk=gearLk(inv.equip),ol=offLook(CLS,inv.equip.offhand),
     off=offKey(CLS,inv.equip.offhand,time-(player.fightT==null?-99:player.fightT)<4&&!(player.strumT>time)),k='rags_'+CLS+'|'+wid+'|'+lk.chest+lk.head+lk.legs+'|'+off+ol;
   if(!IMG[k])IMG[k]=mkRags(CLS,wid,lk,off,ol)||IMG.druid;return IMG[k];
+=======
+    lk={chest:slotLook(inv.equip,'chest'),head:slotLook(inv.equip,'head')},
+    off=offKey(CLS,inv.equip.offhand,time-(player.fightT==null?-99:player.fightT)<4&&!(player.strumT>time)),k='rags_'+CLS+'|'+wid+'|'+lk.chest+lk.head+'|'+off;
+  if(!IMG[k])IMG[k]=mkRags(CLS,wid,lk,off)||IMG.druid;return IMG[k];
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 }
 // ---------- Weapon layer (character lane, Nov 27; owner OK'd the draft 4 looks) ----------
 // The body frames have their old weapon cut out (tools/player_frames.py) and know where the hand closes and which way the
@@ -235,7 +269,11 @@ function withWeapon(im,m,wp,bw){if(!m)return im;const drawn=bw&&m.length>4,w=(dr
     c=document.createElement('canvas');c.width=im.w+2*L;c.height=im.h+T+B;const g=c.getContext('2d');
   g.drawImage(w.c,ox+L,oy+T);g.drawImage(im.c,L,T);if(drawn)bowString(g,m,L,T,bw);
   const f=document.createElement('canvas');f.width=c.width;f.height=c.height;const fg=f.getContext('2d');fg.translate(c.width,0);fg.scale(-1,1);fg.drawImage(c,0,0);
+<<<<<<< HEAD
   const sh=q=>q&&[q[0]+L,q[1]+T];return{c:c,f:f,w:c.width,h:c.height,by:B,pad:L,hand:sh(im.hand),eye:sh(im.eye)}}
+=======
+  return{c:c,f:f,w:c.width,h:c.height,by:B,pad:L}}
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 // A drawn bow (owner, Nov 28: "bows don't read"): on the Ranger's draw frame the bow is drawn without its straight
 // string ('s' pixels), and the string is drawn as a V from where it meets each tip to his hand at the cheek (m[3], m[4]),
 // with an arrow lying along it from the hand to just past the bow. Upright bows only (the draw holds it upright).
@@ -345,7 +383,11 @@ Object.keys(MOB_POSES).forEach(k=>{if(k==='_deaths')return;const P=MOB_POSES[k],
 const SADDLE=[ // drawn over the horse's back, same 24 x 18 grid as HORSE (b blanket, g gold trim, s leather, S light leather, i iron)
 "........................","........................","........................","....ss..................","....sS......s...........",
 "....bssssssssS..........","...gbbbbbbbbbg..........","...gbbbbbbbbbg..........","...gggggsgggg...........",
+<<<<<<< HEAD
 "........s...............",".......iii..............","........................","........................",
+=======
+"........s...............","........s...............","........s...............",".......iii..............",
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 "........................","........................","........................","........................","........................"];
 const SADDLE_PAL={b:'#4a2a6a',g:'#c9a227',s:'#3a2414',S:'#6a4a2a',i:'#8d8692'};
 function drawMounted(pim,moving){
@@ -358,6 +400,7 @@ function drawMounted(pim,moving){
   lx.save();lx.beginPath();lx.rect(rx-12,backY-30,24,30);lx.clip();
   drawSprite(pim,rx,backY+6-bob,d,0,false);lx.restore();
   // boot in the stirrup on the near side
+<<<<<<< HEAD
   lx.fillStyle='#2a2018';lx.fillRect(rx-(d<0?0:1),backY+1,2,2);lx.fillStyle='#0b0a0f';lx.fillRect(rx-(d<0?0:1),backY+3,3,1); // short leg, high stirrup (owner, Nov 28: long legs looked silly)
 }
 // Animation round (v0.211, owner OK'd all): the named moves play as cast frames (Bride's Wail, Pale Rat's call, Ironshell
@@ -365,6 +408,10 @@ function drawMounted(pim,moving){
 Object.keys(ROUND_FX.casts).forEach(k=>{MOB_CAST_IMG[k]=MOB_CAST_IMG[k]||{};Object.keys(ROUND_FX.casts[k]).forEach(n=>{const C=ROUND_FX.casts[k][n],f=p=>({im:mk(p.rows,C.pal),ax:p.ax,by:p.by});MOB_CAST_IMG[k][n]={h:C.h.map(f),r:C.r.map(f),rt:C.rt}})});
 const MOB_REND_IMG={};Object.keys(ROUND_FX.rend).forEach(k=>{const R=ROUND_FX.rend[k];MOB_REND_IMG[k]={t:R.t,life:R.t.reduce((a,b)=>a+b,0),f:R.f.map(p=>({im:mk(p.rows,R.pal),ax:p.ax,by:p.by}))}});
 
+=======
+  lx.fillStyle='#2a2018';lx.fillRect(rx-(d<0?0:1),backY+1,2,4);lx.fillStyle='#0b0a0f';lx.fillRect(rx-(d<0?0:1)-(d<0?-1:1)*0,backY+5,3,1);
+}
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 function drawSprite(img,x,y,dir,bob,sit){
   const im=dir<0?img.f:img.c,w=img.w,h=img.h;
   // Round the position first, then offset by whole pixels: with an odd width (15) Math.round(x-w/2) flipped a pixel out of step with the camera, so sprites shook while walking sideways (v0.27.4).

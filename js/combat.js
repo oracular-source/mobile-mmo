@@ -26,7 +26,11 @@ const songKind=k=>(player.songs||[]).some(id=>ABI[id]&&ABI[id].song===k);
 const isUndead=m=>!!(m&&m.def.undead);
 // Respawn wait (owner, Nov 18): 2 minutes for regular mobs (was 24s), 5 for named and bosses (was 30s / 24s),
 // so a solo player can clear a path to the boss. Revisit when more players share a zone.
+<<<<<<< HEAD
 const respawnTime=m=>(m.def.boss||m.def.named||m.def.rare||m.type==='gnaw')?300:120; // rares are named now (v0.217): back 5 min after a kill
+=======
+const respawnTime=m=>(m.def.boss||m.def.named||m.type==='gnaw')?300:120;
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 // Divine Aura blocks all damage; Mana Shield takes damage out of your mana first. Returns what's left to hit your health.
 function shieldDmg(dmg){
   if(player.buffs.aura>0){floatText(player.x,player.y-20,'IMMUNE','#ffd27a');return 0}
@@ -72,22 +76,34 @@ function hitMob(m,dmg,kind,label,src){
   const ally=src==='ally'||src==='allypet'; // another player's hit (multiplayer host): worked out on their phone already
   if(src!=='npc'&&!ally&&m.mark)dmg*=m.mark; // Ranger's Hunter's Mark: your (and your pet's) hits do more
   if(src!=='npc'&&!ally&&m.crack>0)dmg*=1.2; // Sunder (Warrior fork): cracked armor
+<<<<<<< HEAD
   // Crit (stats pass): your own hits, on your own phone. Since v0.209 (tighter balance) DoT ticks and your pet's hits can
   // crit too, so DEX gear helps pet and DoT classes as much as nukers. Songs and damage shields still never crit.
   let crit=false;if((!src||src==='pet')&&kind!=='song'&&kind!=='shield'&&rng()<critChance()){crit=true;dmg*=CRIT.x}
+=======
+  // Crit (stats pass): your own direct hits only (not DoT ticks, songs, shields or pets), on your own phone.
+  let crit=false;if(!src&&kind!=='dot'&&kind!=='song'&&kind!=='shield'&&rng()<critChance()){crit=true;dmg*=CRIT.x}
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
   dmg=Math.max(1,Math.round(dmg));
   if(!src&&(kind==='direct'||kind==='shatter'))swingHit(m,dmg,crit); // looks only: the weapon's gleam and impact, sized by this hit (js/anim.js)
   if(m.mirror){mirrorHit(m,dmg,kind,label,src);return} // guest: a copy of the host's monster; the host applies the hit
   m.hp-=dmg;
   if(ally){m.adm=(m.adm||0)+dmg;floatText(m.x,m.y-18,String(dmg),'#9fd8ff',0,'small');engage(m,false,m._af||'?')} // _af: which player (js/net.js authIn)
   else if(src==='npc'){m.odmg+=dmg;floatText(m.x,m.y-18,String(dmg),'#cfd6e0',0,'small');log(label+' hits '+m.def.name+' for '+dmg+'.','#b8c4d4','fight');}
+<<<<<<< HEAD
   else if(src==='pet'){m.petT=pet;m.pdmg+=dmg;m.threat.pet+=dmg*((pet&&pet.threat)||3)+(m.petHit?0:20);m.petHit=1;floatText(m.x,m.y-18,String(dmg)+(crit?'!':''),crit?'#ffd27a':'#d8d2c0',crit,crit?'hit':'small');log('Your '+petName()+(crit?' CRITS ':' hits ')+m.def.name+' for '+dmg+(crit?'!':'.'),crit?'#ffd27a':'#bdb6a0','fight');engage(m,true);}
+=======
+  else if(src==='pet'){m.petT=pet;m.pdmg+=dmg;m.threat.pet+=dmg*((pet&&pet.threat)||3)+(m.petHit?0:20);m.petHit=1;floatText(m.x,m.y-18,String(dmg),'#d8d2c0',0,'small');log('Your '+petName()+' hits '+m.def.name+' for '+dmg+'.','#bdb6a0','fight');engage(m,true);}
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
   else if(crit){m.pdmg+=dmg;m.threat.p+=dmg;floatText(m.x,m.y-20,dmg+'!','#ffd27a',true);log('Your '+label+' CRITS '+m.def.name+' for '+dmg+'!','#ffd27a','fight');engage(m);}
   else{m.pdmg+=dmg;m.threat.p+=dmg;floatText(m.x,m.y-18,String(dmg),kind==='dot'?'#9be37a':kind==='song'?'#ffd27a':kind==='shield'?'#ff9a4a':'#ffffff',0,(kind==='dot'||kind==='song'||kind==='shield')?'small':'hit');log('Your '+label+' hits '+m.def.name+' for '+dmg+'.','#e8e2cf','fight');engage(m);}
   // Anything that hits a sleeping (mesmerized) mob wakes it, angry.
   if(m.mez>0&&m.mezDeep){m.mezDeep=0;floatText(m.x,m.y-26,'stirs','#e0c3ff')} // Deep Sleep: the first hit only stirs it
   else if(m.mez>0){m.mez=0;floatText(m.x,m.y-26,'awake!','#ffb37a');log(cap(m.def.name)+' wakes up!','#ffb37a')}
+<<<<<<< HEAD
   if(m.def.shell&&kind==='direct'&&!m.cpK)castPlay(m,'tuck'); // Ironshell pulls in as the hit glances off (v0.211, looks only)
+=======
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
   if(m.def.shell&&kind==='direct'&&!m.shellHint){m.shellHint=1;log('Your hit glances off '+m.def.name+"'s shell. Damage over time gets through.",'#c8b89a')}
   if(kind==='direct')m.lost=0; // a direct hit snaps an Evaded mob out of it (DoT ticks don't)
   if(kind==='direct'&&m.root>0&&rng()<0.25){m.root=0;log('Your Rootgrip on '+m.def.name+' breaks!','#ffb37a')}
@@ -346,20 +362,28 @@ const LIFETAP_HEAL=0.85; // Lifetap returns this share of its damage as healing 
 const blueOrGreen=()=>RARES.length?pick(RARES):pick(UNCOMMONS); // some classes have no blue yet: a green stands in
 // A named's offer: n items for its pinks list. Rolls the pink chance once per item; the first item of a first kill is blue or better.
 // Any pink offered resets the dry count, otherwise it grows. n = 3 for Malrec's chest (pick one), 1 for everyone else.
+<<<<<<< HEAD
 // Blue cooldown (v0.217, owner Nov 28: keep blues down now that rares come back every 5 minutes): once a named or rare has
 // dropped a blue, it can't drop another for LOOT.blueCD minutes; its blue roll gives a green instead. Same rng() calls as
 // before. Real minutes in play (saved, so leaving and coming back counts); the climb sim counts its own game time.
 const lootNow=()=>simState.busy?time/60:Date.now()/60000;
 function blueReady(type){const t=lootMem.blueAt[type];return !(t>0)||lootNow()-t>=LOOT.blueCD||lootNow()<t}
 function blueTaken(type){lootMem.blueAt[type]=lootNow();saveLoot()}
+=======
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
 function namedOffer(type,pinks,n){
   const first=!lootMem.first[type],p=LOOT.namedPink+LOOT.pinkStep*(lootMem.dry[type]||0),out=[];let pink=false;
   for(let i=0;i<n;i++){let id=null;
     for(let tries=0;tries<6&&(!id||out.indexOf(id)>=0);tries++){
       const left=pinks.filter(x=>!owned(x)&&out.indexOf(x)<0); // pinks you already have never drop again: you get a normal roll instead
       if(left.length&&rng()<p){id=pick(left)}
+<<<<<<< HEAD
       else id=(first&&i===0)||rng()<LOOT.namedBlue&&blueReady(type)?blueOrGreen():pick(UNCOMMONS.length?UNCOMMONS:COMMONS)}
     if(ITEMS[id].rar==='named')pink=true;if(ITEMS[id].rar==='rare')blueTaken(type);out.push(id)}
+=======
+      else id=(first&&i===0)||rng()<LOOT.namedBlue?blueOrGreen():pick(UNCOMMONS.length?UNCOMMONS:COMMONS)}
+    if(ITEMS[id].rar==='named')pink=true;out.push(id)}
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
   lootMem.first[type]=1;lootMem.dry[type]=pink?0:(lootMem.dry[type]||0)+1;saveLoot();return out}
 // Brother Malrec's chest (v0.131, owner Nov 27): no choosing. It holds one of his two pinks for your class (weapon or chest piece,
 // at random, never one you already have) plus a blue. Run him again for the other pink. With both owned: two blues (or greens).
@@ -382,7 +406,11 @@ function lootIds(m,zone,direct){
     if(m.lv>=LOOT.mobRareLv&&rng()<LOOT.mobRare*cave&&RARES.length)got.push(pick(RARES))}
   // Summon keys: only from that area's mobs, in that area (the zone check comes first, so the arena sim rolls nothing extra).
   const key=KEY_DROPS[zone]&&KEY_DROPS[zone][m.type];if(key&&rng()<KEY_CHANCE)got.push(key);
+<<<<<<< HEAD
   if(m.def.rare){const own=OWN_ITEM[m.type];const b=rng()<LOOT.rareMobBlue&&blueReady(m.type);if(b)blueTaken(m.type);got.push(b?(own&&!owned(own)?own:blueOrGreen()):pick(UNCOMMONS))} // a rare always pays one item: green, sometimes its own blue
+=======
+  if(m.def.rare){const own=OWN_ITEM[m.type];got.push(rng()<LOOT.rareMobBlue?(own&&!owned(own)?own:blueOrGreen()):pick(UNCOMMONS))} // a rare always pays one item: green, sometimes its own blue
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
   if(NAMED_PINKS[m.type])got.push(namedOffer(m.type,NAMED_PINKS[m.type](),1)[0]);
   // The Skeleton King's item waits in his chest; so does Brother Malrec's: one of his two pinks plus a blue (v0.131).
   const toChest=items=>{if(run.chest&&!direct){run.chest.items=items;return}got.push.apply(got,items)};
@@ -395,18 +423,30 @@ function lootIds(m,zone,direct){
 }
 function rollLoot(m){
   const got=lootIds(m,zoneId,false);
+<<<<<<< HEAD
   got.forEach((id,i)=>giveItem(id,1,i,m.lv)); // gear carries the dropper's level (item levels, v0.214)
+=======
+  got.forEach((id,i)=>giveItem(id,1,i));
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
   lootPillar(m.x,m.y,got); // a column of light for a blue, a pink or an orb
 }
 // Looks only: a column of light in the drop's colour where it fell (blue or pink), so a good drop reads as a moment.
 const PILLAR_RANK={named:3,rare:2,orb:1}; // the best drop sets the colour; an orb gets a shorter column of its own teal
 function lootPillar(x,y,ids){const best=ids.map(id=>ITEMS[id]).filter(it=>it&&PILLAR_RANK[it.rar]).sort((p,q)=>PILLAR_RANK[q.rar]-PILLAR_RANK[p.rar])[0];
   if(best&&!logMute){pillars.push({x:x,y:y,col:RAR[best.rar],t:0,life:best.rar==='named'?4:best.rar==='rare'?3:2.2});burst(x,y-6,RAR[best.rar],14,true)}}
+<<<<<<< HEAD
 function giveItem(id,n,k,lv){
   const it=ITEMS[id];n=n||1;
   let i=it.stack?inv.bags.findIndex(b=>b&&b.id===id):-1;
   if(i>=0)inv.bags[i].n+=n;
   else{i=inv.bags.indexOf(null);if(i<0){log('Your bags are full. The '+it.name+' is left behind.','#ff8a80');banner('Bags full',it.name+' left behind','#ff8a80');return false}inv.bags[i]={id:id,n:n};if(it.slot&&lv)inv.bags[i].l=lv}
+=======
+function giveItem(id,n,k){
+  const it=ITEMS[id];n=n||1;
+  let i=it.stack?inv.bags.findIndex(b=>b&&b.id===id):-1;
+  if(i>=0)inv.bags[i].n+=n;
+  else{i=inv.bags.indexOf(null);if(i<0){log('Your bags are full. The '+it.name+' is left behind.','#ff8a80');banner('Bags full',it.name+' left behind','#ff8a80');return false}inv.bags[i]={id:id,n:n}}
+>>>>>>> 8b44aed (Horses draft 1: new horses, saddle and riders on the working showcase (tools/horse_draft.py))
   if((zoneId==='dun'||(curArea()&&curArea().instance))&&it.rar!=='junk'&&it.rar!=='key')run.loot.push(it.name);
   // Junk and commons stay in the Log; anything better shows in the chat box and gets a banner (v0.37). Bags full shows in both too.
   const good=it.rar!=='junk'&&it.rar!=='common';
