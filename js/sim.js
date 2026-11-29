@@ -56,9 +56,11 @@ const B={
     let tx=-ry,ty=rx;if(tx*ax+ty*ay<0){tx=-tx;ty=-ty}
     const w=Math.max(0,Math.min(1,(rd-50)/70));
     let dx=ax*(1-w)+tx*w,dy=ay*(1-w)+ty*w;const dd=Math.hypot(dx,dy)||1;
-    let px=player.x+dx/dd*24,py=player.y+dy/dd*24;
-    if(blocked(px,py)){px=player.x+tx*24;py=player.y+ty*24}
-    player.tx=px;player.ty=py;
+    // (v0.226) Check the whole step, not just where it ends: an end point past a wall brazier walked the bot into it, pinned.
+    // Try the curve, then each side along the wall, then straight away; keep the first with a clear path.
+    const clear=(ux,uy)=>{for(let k=6;k<=24;k+=6)if(blocked(player.x+ux*k,player.y+uy*k))return false;return true};
+    const opts=[[dx/dd,dy/dd],[tx,ty],[-tx,-ty],[ax,ay]],pick=opts.find(o=>clear(o[0],o[1]))||[tx,ty];
+    player.tx=player.x+pick[0]*24;player.ty=player.y+pick[1]*24;
   },
   // Boss telegraph (any class, checked before the playbook): when a boss starts its big cast, a player taps a stun or fear
   // that reaches; failing that, steps out of range if there's time to make it. Returns true if it acted this tick.
