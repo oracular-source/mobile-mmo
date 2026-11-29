@@ -248,10 +248,11 @@ function netCast(a,t){if(net.state!=='on'||simState.busy||!a)return;
   if(a.kind==='cleave')d.cr=Math.round(a.radius||16);
   if(tg){d.tx=Math.round(tg.x);d.ty=Math.round(tg.y);if(a.beam||a.shot)d.bm=a.beam||'#9fd0d0'}
   if(phys&&main)d.au=weaponShown()?1:0;
+  if(a.id==='stab')d.ds=1; // the Rogue's double stab: the others see both daggers too
   netSend(d)}
 // Another player's move, drawn on your phone (the same pose timings and looks as yours, js/anim.js).
 function peerMove(p,d){const im=peerImg(p),P=im&&im.poses,main=!!d.mn,phys=!!d.ph;
-  let k=null;if(P){if(phys)k=!main&&P.skill?'skill':P.main?'main':null;else if(P.cast)k='cast'}
+  let k=null;if(P){if(phys)k=!main&&P.skill?'skill':P.main?'main':null;else if(P.cast)k='cast';if(phys&&d.ds&&P.dbl)k='dbl'}
   if(k)p.pose={k:k,t0:time};
   const tx=+d.tx,ty=+d.ty,hasT=isFinite(tx)&&isFinite(ty)&&d.tx!=null;
   if(hasT)p.dir=tx<p.x?-1:1; // face what they hit
@@ -266,9 +267,11 @@ function peerMove(p,d){const im=peerImg(p),P=im&&im.poses,main=!!d.mn,phys=!!d.p
 // The pose frame to draw for another player right now, or null (their cast holds the cast pose, like yours).
 function peerPose(p,img){const P=img&&img.poses;if(!P)return null;
   if(p.cast&&P.cast)return P.cast[1];
-  const q=p.pose;if(!q||!P[q.k])return null;const e=time-q.t0,T=PPOSE[q.k];
-  if(e<0||e>=T[0]+T[1]){p.pose=null;return null}
-  return P[q.k][e<T[0]?0:1]}
+  const q=p.pose;if(!q||!P[q.k])return null;const T=poseT(p.cls,q.k)||PPOSE[q.k];let e=time-q.t0,i=0; // poses with more frames (the double stab) carry their own timings
+  if(e<0){p.pose=null;return null}
+  while(i<T.length&&e>=T[i]){e-=T[i];i++}
+  if(i>=T.length||!P[q.k][i]){p.pose=null;return null}
+  return P[q.k][i]}
 // Your pet hit something (js/combat.js): the others see it lunge (v0.200). Looks only; the hit itself goes as a normal hit.
 function netPetHit(i,t,col){if(net.state!=='on'||simState.busy||!t)return;netSend({t:'pa',i:i,x:Math.round(t.x),y:Math.round(t.y),c:col})}
 function netSay(text){text=(text||'').trim().slice(0,120);if(!text||net.state!=='on')return;netSend({t:'say',text:text});

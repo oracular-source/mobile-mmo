@@ -41,7 +41,7 @@ function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
   // into his water, melting into the dark) rather than the plain sink.
   const V=MOB_DEATH_IMG[m.def.img+'_vanish'];if(V){fxo.push({k:'flip',D:V,x:m.x,y:m.y+1,dir:m.dir||1,iw:img.w,sr:sr,sy:m.y,fl:true,t:0,life:deathLife(V)});return}
   if(m.def.float)return;
-  fxo.push({k:'fall',img:img,x:m.x,y:m.y+1,dir:m.dir,sr:sr,t:0,life:0.9});fxBits(m.x,m.y-1,['#6e6458','#8a7f70','#5a5248'],8,16,4,0.9)}
+  fxo.push({k:'fall',img:img,x:m.x,y:m.y+1,dir:m.dir,sr:sr,t:0,life:1.1});fxBits(m.x,m.y-1,['#6e6458','#8a7f70','#5a5248'],8,16,4,0.9)}
 
 // ---------- Dungeon 1 boss moves (v0.194, owner OK'd draft 1) ----------
 // The Prior wailing and sinking into his water, the Bellringer's last toll and melt into the dark, and both coming back in
@@ -213,8 +213,8 @@ function fxDraw(){
       f.seg.forEach(([cx,cy,len])=>{const n=Math.round(len*Math.min(1,p*4));for(let j=2;j<n;j++)lx.fillRect(Math.round(f.x+cx*j),Math.round(f.y+cy*j),1,1)});lx.globalAlpha=1}
     else if(f.k==='slash'){const p=f.t/f.life,base=Math.atan2(f.ay,f.ax);lx.fillStyle=f.col;
       for(let j=0;j<6;j++){const q=j/5;if(q>p*1.6)break;const an=base-1+q*2;lx.globalAlpha=Math.max(0,1-p)*(0.5+0.5*q);lx.fillRect(Math.round(f.x+Math.cos(an)*5),Math.round(f.y+Math.sin(an)*5),1,1)}lx.globalAlpha=1}
-    else if(f.k==='fall'){const p=f.t/f.life,im=f.img,sink=Math.round(im.h*0.7*Math.min(1,p/0.8)),h=im.h-sink,dx=Math.round(f.x)-(im.w>>1),dy=Math.round(f.y)-h; // sinks into the ground: cut at the feet, never squashed (owner, Nov 27: squashed looks scuffed)
-      lx.globalAlpha=p>0.6?Math.max(0,1-(p-0.6)/0.4):1;shadow(f.x,f.y-1,f.sr);if(h>0)lx.drawImage(f.dir<0?im.f:im.c,0,0,im.w,h,dx,dy,im.w,h);lx.globalAlpha=1}
+    else if(f.k==='fall'){const p=f.t/f.life,im=f.img,sink=Math.round(im.h*Math.min(1,p/0.85)),h=im.h-sink,dx=Math.round(f.x)-(im.w>>1),dy=Math.round(f.y)-h; // sinks into the ground: cut at the feet, never squashed (owner, Nov 27: squashed looks scuffed); all the way under, head included, before the shadow fades (owner, Nov 28: it stopped before the head)
+      lx.globalAlpha=p>0.85?Math.max(0,1-(p-0.85)/0.15):1;shadow(f.x,f.y-1,f.sr);if(h>0)lx.drawImage(f.dir<0?im.f:im.c,0,0,im.w,h,dx,dy,im.w,h);lx.globalAlpha=1}
     else if(f.k==='dim'){const p=f.t/f.life;lx.globalAlpha=0.4*(p<0.25?p/0.25:p>0.75?(1-p)/0.25:1);lx.fillStyle='#000';lx.fillRect(Math.round(f.x)-400,Math.round(f.y)-300,800,600);lx.globalAlpha=1}
     else if(f.k==='bones')bonesDraw(f)
     else if(f.k==='flip'){let acc=0,i=0;const D=f.D,T=D.t;for(;i<T.length-1;i++){acc+=T[i];if(f.t<acc)break} // the frame for this moment
@@ -285,7 +285,7 @@ function playerPose(img){const P=img&&img.poses;if(!P)return null;
   return P[p.k][i]}
 // Pose timing: two-frame poses use PPOSE; poses with more frames carry their own seconds per frame and which frames land
 // a hit (PLAYER15[cls].t / .hit, written by tools/player_frames.py). poseHits gives the seconds from the press to each
-// landing: the Rogue's double stab lands at [0.04, 0.16], so Build's "Stab hits twice" puts its second hit 0.12 s after the first.
+// landing: the Rogue's double stab (0.70 s, owner Nov 28: slower) lands at [0.06, 0.48], so Stab's second hit comes 0.42 s after the first (beat).
 function poseT(cls,k){const d=PLAYER15[cls];return d&&d.t&&d.t[k]||null}
 function poseHits(cls,k,T){const d=PLAYER15[cls],h=d&&d.hit&&d.hit[k];if(!h)return[T[0]];return h.map(i=>T.slice(0,i).reduce((a,b)=>a+b,0))}
 // Cleric's sideways swat (draft, owner judges the clip first): off in the game; open the game with ?swat to see it.

@@ -117,15 +117,26 @@ def gnaw(I):
         return outlined(core)
     eye = {'#ff2a20': '#352a24'}
     legs = [21, 22]
-    # body poses
-    sag1 = slump(drop_rows(body, [22]), ramp(28, 36, 0, 1), [12, 10])
-    down = slump(drop_rows(body, legs), ramp(26, 36, 0, 2), [12, 10, 14])
+    # Owner (Nov 28): "the head shouldn't get shrunken in so much, it doesn't read. I like how the rest of the body fades
+    # down." So the head is cut out and moves as one piece (full size, eye shut at the end); only the body sags, and the
+    # head comes down with the neck until his chin rests on the ground.
+    isHead = lambda x, y: x >= 32 and y <= 15
+    head = pick(body, isHead); torso = {p: c for p, c in body.items() if not isHead(*p)}
     P = [12, 10, 14, 8, 11, 9, 13, 7]
+    def pose(drop, a, n, hdy, shut=False, x0=14):
+        """drop: leg rows folded away; the body sags a..n rows (n at the neck, x=31); the head comes down hdy."""
+        t = slump(drop_rows(torso, drop), ramp(x0, 31, a, n), P)
+        hd = mv(head, 0, len(drop) + hdy)
+        px = merge(t, hd)
+        return recol(px, eye) if shut else px
     # lying on his side: his feet stick out from under the belly toward you (drawn first, so the body covers their roots)
     feet = lambda n: merge(outlined({(14, 22 + n): '#b07a76', (15, 22 + n): '#b07a76', (16, 22 + n): '#b07a76'}), outlined({(31, 22 + n): '#b07a76', (32, 22 + n): '#b07a76', (33, 21 + n): '#b07a76'}))
-    flat = merge(feet(1), recol(slump(drop_rows(body, legs), ramp(14, 34, 1, 5), P), eye))
-    flat2 = merge(feet(1), recol(slump(drop_rows(body, legs), ramp(14, 34, 2, 6), P), eye))
-    breath = merge(feet(1), recol(slump(drop_rows(body, legs), ramp(14, 34, 1, 6), P), eye))
+    hit = pose([], 0, 0, 1, x0=28)                       # the blow lands: head dips
+    sag1 = pose([22], 0, 1, 1, x0=28)
+    down = pose(legs, 0, 2, 3, x0=26)
+    flat = merge(feet(1), pose(legs, 1, 4, 5, True))   # chin on the ground (row 15 + 2 + 5 = the ground row)
+    flat2 = merge(feet(1), pose(legs, 2, 5, 5, True))  # the body settles a row more; the head stays put on the ground
+    breath = merge(feet(1), pose(legs, 1, 5, 5, True))
     # tail: root at the rump (moves down with him); curled -> loosening -> straight -> limp on the ground
     t1 = tail([(9, 20), (6, 20), (4, 19), (3, 18), (4, 17)])
     t2 = tail([(9, 21), (6, 21), (3, 21), (1, 20), (0, 19)])
@@ -134,7 +145,7 @@ def gnaw(I):
     t4b = tail([(9, 21), (6, 20), (2, 20), (-2, 19), (-4, 18)])
     B = lambda dx, dy: mv(bone, dx, dy)
     fr = [
-        (merge(rear, slump(body, ramp(28, 36, 0, 1), [12])), 0.10),                     # the blow lands: head dips
+        (merge(rear, hit), 0.10),                                                          # the blow lands: head dips
         (merge(t1, B(0, 2), sag1), 0.10),                                                 # legs buckle, the tail lets go
         (merge(t1, B(0, rest), down), 0.10),                                              # the bone hits the ground
         (merge(t2, B(-1, rest - 1), flat), 0.12),                                         # he slumps; bone bounces
@@ -202,6 +213,73 @@ def ironshell(I):
     ]
     return to_game(fr, S['w'], h, fade=0.7)
 
+
+# ===================== wolves (blight wolf, Old Scar, Greyfang) =====================
+def shear(px, off, ylim):
+    """Lean the head down: every pixel of column x at or above row ylim moves down off(x) rows as one piece (a lean, not
+    a squash: no row is removed, nothing is scaled). What sits below ylim stays where it was."""
+    o = {p: c for p, c in px.items() if not (p[1] <= ylim and off(p[0]))}
+    for (x, y), c in px.items():
+        if y <= ylim and off(x): o[(x, y + off(x))] = c
+    return o
+def edit(px, ch):
+    o = dict(px)
+    for p, c in ch.items():
+        if c is None: o.pop(p, None)
+        else: o[p] = c
+    return o
+# Closing the mouth (owner, Nov 28: Greyfang and Old Scar "close his mouth, rest his face on the ground"): the lower jaw
+# comes up under the snout, the red and the teeth go, a dark lip line is left.
+G_SHUT = {**{(x, 7): '#aeb4be' for x in range(33, 39)}, (39, 7): K, (40, 7): None,
+          (30, 8): '#6c7280', **{(x, 8): K for x in range(31, 37)}, (37, 8): None,
+          (31, 9): '#aeb4be', (32, 9): '#aeb4be', (33, 9): '#6c7280', (34, 9): K, (35, 9): None, (36, 9): None}
+S_SHUT = {(22, 5): '#726c66', (23, 5): '#726c66', (24, 5): '#726c66', (25, 5): K,
+          (23, 6): K, (24, 6): K, (25, 6): None, (22, 7): '#45413d', (23, 7): K, (24, 7): None}
+WOLVES = {   # legs: leg rows top..bottom; keep: x at or left of it stays with the body (the tail); fold: rows dropped in
+             # the first two frames; ylim/x0/x1/n: the head lean (0 at x0, n rows at x1 and beyond); feet: where the paws
+             # poke out under the lying body; eye: open -> shut colours; shut: the closed mouth
+    'wolf':     dict(legs=(9, 13), keep=5, fold=([10, 11], [9, 10, 11, 12]), ylim=7, x0=17, x1=20, n=1, feet=(8, 16),
+                     paw='#3e4046', eye={'#ff3b30': '#3e4046'}, shut=None),
+    'oldscar':  dict(legs=(9, 13), keep=5, fold=([10, 11], [9, 10, 11, 12]), ylim=7, x0=17, x1=20, n=1, feet=(8, 16),
+                     paw='#33302d', eye={'#c8c4bc': '#45413d'}, shut=S_SHUT),
+    'greyfang': dict(legs=(15, 20), keep=4, fold=([16, 17], [15, 16, 17, 18]), ylim=12, x0=22, x1=28, n=3, feet=(7, 20),
+                     paw='#4e5360', eye={'#9fe8ff': '#4e5360'}, shut=G_SHUT),
+}
+def wolf(I, k):
+    """Owner (Nov 28) on the old one: "it almost looks like it's getting cut in half". Now the body stays one piece: the
+    legs fold away under it (leg rows only), the whole body comes down onto the ground together, and the head leans down
+    until the face rests on the ground, eye shut (and for Greyfang and Old Scar the mouth closes). The paws poke out one
+    row under the belly, toward you."""
+    S = I[k]; base = S['px']; h = S['h']; W = WOLVES[k]; l0, l1 = W['legs']
+    off = lambda n: (lambda x: 0 if x <= W['x0'] else n if x >= W['x1'] else round(n * (x - W['x0']) / (W['x1'] - W['x0'])))
+    upper = pick(base, lambda x, y: y < l0 or (x <= W['keep'] and y <= l0))   # the body and the tail
+    legs = {p: c for p, c in base.items() if p not in upper}
+    allrows = list(range(l0, l1 + 1))
+    def fold(rows): return merge(drop_rows(legs, rows), mv(upper, 0, len(rows)))   # the body comes down whole (the tail too)
+    paws = lambda: merge(*[outlined({(fx + i, h): W['paw'] for i in range(3)}) for fx in W['feet']])
+    shutp = lambda px: edit(px, W['shut']) if W['shut'] else px
+    eye = lambda px: recol(px, W['eye'])
+    lie = lambda n, mouth=True: merge(paws(), mv(shear(eye(shutp(upper) if mouth else upper), off(n), W['ylim']), 0, len(allrows)))
+    fr = [
+        (fold(W['fold'][0]), 0.09),                                                    # legs buckle
+        (shear(fold(W['fold'][1]), off(max(1, W['n'] // 3)), W['ylim'] + len(W['fold'][1])), 0.08),   # down on its knees, head sinking
+        (lie(max(1, W['n'] - 1), False), 0.11),                                        # body hits the ground
+        (lie(W['n']), 0.22),                                                           # face on the ground, mouth shut
+    ]
+    return to_game(fr, S['w'], h)
+
+# ===================== boar: fix the hind-quarter pop =====================
+def boar_fix(D):
+    """Owner (Nov 28): "something happens to a couple of pixels on its rear when it dies". The old third frame was a
+    hind-leg twitch drawn as outline pixels inside the rump, so a few rump pixels flashed black for a frame. Now that frame
+    is the lying body with a hind hoof poking out under the rump for one beat instead. (Everything else on the boar was
+    approved, so the rest is kept as it was.)"""
+    E = json.loads(json.dumps(D['boar'])); F = E['f']
+    lie = F[3]; rows = list(lie['rows'])
+    r = list(rows[-1]); r[3:7] = list('kDDk'); rows[-1] = ''.join(r)   # a hoof under the rump, on the row the feet poke out
+    F[2] = {'rows': rows, 'ax': lie['ax'], 'by': lie['by']}
+    return E
+
 # How long each family's body lies there (seconds added to its last frame) and how long it fades. Small critters go
 # quickly; the big and the named lie a while. (The deaths in OWN set their own.)
 LIE = {'rat': (0.25, 0.35), 'crat': (0.25, 0.35), 'trat': (0.25, 0.35), 'beetle': (0.3, 0.4),
@@ -212,10 +290,12 @@ for c in ('zealot', 'ashcaller', 'chanter', 'mender', 'deacon', 'summoner', 'aco
 
 def main():
     I = standing()
-    OWN = {'gnaw': gnaw(I), 'brat': bigrat(I, 'brat'), 'palerat': bigrat(I, 'palerat'), 'ironshell': ironshell(I)}
+    OWN = {'gnaw': gnaw(I), 'brat': bigrat(I, 'brat'), 'palerat': bigrat(I, 'palerat'), 'ironshell': ironshell(I),
+           'wolf': wolf(I, 'wolf'), 'oldscar': wolf(I, 'oldscar'), 'greyfang': wolf(I, 'greyfang')}
     s = open(SPR).read(); a = s.index('const MOB_POSES=') + len('const MOB_POSES='); b = s.index(';\n// /MOB_POSES')
     P = json.loads(s[a:b]); D = P['_deaths']
     D.update(OWN)
+    D['boar'] = boar_fix(D); OWN['boar'] = D['boar']
     for k, (hold, fade) in LIE.items():
         for v in (k, k + '_2', k + '_3'):
             if v in D:
@@ -237,7 +317,7 @@ def sheet(I, OWN):
             for y, r in enumerate(f['rows']):
                 for x, ch in enumerate(r):
                     if ch != '.' and 0 <= ox + x < im.width and 0 <= oy + y < H: im.putpixel((ox + x, oy + y), tuple(int(D['pal'][ch][j:j + 2], 16) for j in (1, 3, 5)))
-        im.resize((im.width * 6, im.height * 6), Image.NEAREST).save('/tmp/wt-deaths/pass_' + k + '.png')
+        im.resize((im.width * 6, im.height * 6), Image.NEAREST).save('/tmp/wt2-deaths/pass_' + k + '.png')
 
 if __name__ == '__main__':
     main()

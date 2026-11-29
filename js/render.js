@@ -225,7 +225,8 @@ function weaponPal(cls,wid){const cw=CLASS_WEAPON[cls],acc=cw[1],handle=cw[2],lo
 function leanOf(deg){const k=Math.round(deg/90),r=(deg-k*90)*Math.PI/180,q=((k%4)+4)%4;
   return{k:k,t:Math.tan(r),u:[[0,-1],[1,0],[0,1],[-1,0]][q],p:[[1,0],[0,1],[-1,0],[0,-1]][q]}}
 // Where the weapon's top sits from the grip, len rows up the drawing, at this angle (leaned or turned).
-function weaponTop(deg,len,lean,rows){if(lean&&deg%90){const L=leanOf(deg),R=rows?leanRows(rows,len,L.t,lean==='head'):null,
+function weaponTop(deg,len,lean,rows){if(lean&&lean.tilt&&deg%90){const T=tiltSlope(deg),L=leanOf(deg),s=tiltOff(T,len);return[L.u[0]*len+L.p[0]*s,L.u[1]*len+L.p[1]*s]}
+  if(lean&&deg%90){const L=leanOf(deg),R=rows?leanRows(rows,len,L.t,lean==='head'):null,
     s=R?R[0].search(/[^.]/)-R[len].search(/[^.]/)-(rows[0].search(/[^.]/)-rows[len].search(/[^.]/)):Math.round(L.t*len);return[L.u[0]*len+L.p[0]*s,L.u[1]*len+L.p[1]*s]}
   const a=deg*Math.PI/180;return[Math.round(Math.sin(a)*len),-Math.round(Math.cos(a)*len)]}
 // The upright drawing with each row slid sideways by tan x its rows from the grip (the grip row stays put). head: a weapon
@@ -237,7 +238,31 @@ function leanRows(rows,gr,t,head){const W=Math.max.apply(null,rows.map(r=>r.leng
     if(he>=0&&he+1<rows.length){const b=sh[he+1],m=Math.round(t*(gr-he/2)),v=b+Math.max(-1,Math.min(1,m-b));for(let j=0;j<=he;j++)sh[j]=v}}
   const lo=Math.min(0,...sh),hi=Math.max(0,...sh);
   return rows.map((r,j)=>'.'.repeat(sh[j]-lo)+r.padEnd(W,'.')+'.'.repeat(hi-sh[j]))}
+// tilt (owner, Nov 28: "the angle of the staff doesn't read like it's the angle, it has to be tilted"; the Paladin's mace
+// head didn't tilt down with the haft; the Shaman's spear tip broke). A slanted weapon is drawn the way a pixel artist draws
+// a slanted staff: a straight line with an even step pattern, one pixel across every n pixels along (1:1 at 45 degrees,
+// 1:2 near 27, 1:3, 1:4), never an uneven staircase. Shaft, blade, guard and pommel rows each move sideways by the line's
+// offset at their distance from the hand; a head (scepter, mace, spear) is its own picture moved to the top of the line,
+// centred on it, and at a 45-degree slant it is swapped for its drawn 45-degree head (WEAPON_HEAD45), if it has one.
+// Then the whole weapon turns by whole quarter turns (exact). Returns the slanted upright rows, the grip row, the turn.
+function tiltSlope(deg){const k=Math.round(deg/90),r=deg-k*90;if(Math.abs(r)<1e-6)return{k:k,sg:0,n:1};
+  const a=Math.abs(r)*Math.PI/180;let n=1;[2,3,4].forEach(m=>{if(Math.abs(Math.atan(1/m)-a)<Math.abs(Math.atan(1/n)-a))n=m});return{k:k,sg:r>0?1:-1,n:n}}
+function tiltOff(T,d){return T.sg?T.sg*Math.floor((d+(T.n>>1))/T.n):0}   // the line's sideways offset d pixels up from the hand
+function tiltRows(rows,gr,deg,blade,h45){const T=tiltSlope(deg),W=Math.max.apply(null,rows.map(r=>r.length));rows=rows.map(r=>r.padEnd(W,'.'));
+  const line=rows[gr],hc=[];for(let i=0;i<line.length;i++)if('oOIi'.indexOf(line[i])>=0)hc.push(i);const ac=hc.length?hc[hc.length>>1]:W>>1;
+  const px=[],put=(x,y,c)=>px.push([x,y,c]),one=r=>{const q=[];for(let x=0;x<r.length;x++)if(r[x]!=='.')q.push(x);return q.length===1&&q[0]===ac};
+  let he=-1;if(!blade){he=gr-1;while(he>=0&&one(rows[he]))he--}   // the head: every row above the plain one-pixel shaft
+  rows.forEach((r,y)=>{if(y<=he)return;const d=gr-y,o=tiltOff(T,d);for(let x=0;x<r.length;x++)if(r[x]!=='.')put(x-ac+o,-d,r[x])});
+  if(he>=0){const dt=gr-he-1,b=tiltOff(T,dt),V=T.n===1&&T.sg&&h45;
+    if(V){const vr=T.sg<0?V.map(r=>r.split('').reverse().join('')):V,ay=vr.findIndex(r=>r.indexOf('+')>=0),ax=vr[ay].indexOf('+');
+      vr.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.'&&r[x]!=='+')put(b+x-ax,-dt+y-ay,r[x])})}
+    else{const v=b+Math.max(-1,Math.min(1,tiltOff(T,gr-(he>>1))-b));   // centred on the line, never more than a pixel off the shaft under it
+      for(let y=0;y<=he;y++)for(let x=0;x<W;x++)if(rows[y][x]!=='.')put(x-ac+v,-(gr-y),rows[y][x])}}
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;px.forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});
+  const g=[];for(let y=y0;y<=y1;y++)g.push(new Array(x1-x0+1).fill('.'));px.forEach(q=>{g[q[1]-y0][q[0]-x0]=q[2]});
+  return{rows:g.map(r=>r.join('')),gr:-y0,k:T.k}}
 function weaponAt(rows,gr,deg,pal,lean){
+  if(lean&&lean.tilt&&deg%90){const R=tiltRows(rows,gr,deg,lean.blade,lean.h45);rows=R.rows;gr=R.gr;deg=((R.k%4)+4)%4*90;lean=0}
   const ln=lean&&deg%90?leanOf(deg):null;if(ln){deg=((ln.k%4)+4)%4*90;rows=leanRows(rows,gr,ln.t,lean==='head')}
   const line=rows[gr],hc=[];for(let i=0;i<line.length;i++)if('oOIi'.indexOf(line[i])>=0)hc.push(i);
   const gc=hc.length?hc[hc.length>>1]:line.length>>1,a=deg*Math.PI/180,sq=deg%90===0,
@@ -274,11 +299,14 @@ function bowString(g,m,L,T,bw){const R=bw.rows,gr=bw.gr,line=R[gr],hc=[];for(let
   const sc=bw.pal.s||'#e8e2cf';ln([top[0],top[1]-1],[hx,hy],sc);ln([hx,hy],[bot[0],bot[1]+1],sc);
   for(let x=hx;x<=front+1;x++)px(x,hy,'#9a7448');px(front+1,hy,'#d8dde4');px(front+2,hy,'#d8dde4');px(hx-1,hy,'#e8e2cf')} // shaft, steel head, fletching
 function armed(im,pf,cls,wid){const type=ITEMS[wid].wt,look=ITEMS[wid].look,T=WEAPON_LOOKS[type],L=T[look]||T[Math.min(4,look)];
-  if(!L)return im;const pal=weaponPal(cls,wid),cache={},wp=(deg,ln)=>cache[deg+(ln?'l':'')]||(cache[deg+(ln?'l':'')]=weaponAt(L[0],L[1],deg,pal,ln));
+  if(!L)return im;const pal=weaponPal(cls,wid),cache={},ck=(deg,ln)=>deg+(ln?ln.tilt?'t':'l':''),wp=(deg,ln)=>cache[ck(deg,ln)]||(cache[ck(deg,ln)]=weaponAt(L[0],L[1],deg,pal,ln));
   const bw=type==='bow'?{rows:L[0],gr:L[1],pal:pal,wpS:deg=>cache['s'+deg]||(cache['s'+deg]=weaponAt(L[0].map(r=>r.replace(/s/g,'.')),L[1],deg,pal))}:null;
-  const fr=!!pf.wf,lean=pf.lean||{},lk=/sword|dagger|rapier/.test(type)?1:'head'; // PLAYER15 wf: weapon head in front of the body; lean[pose][i]: leaned, not turned (tools/player_frames.py)
-  const gs=pf.g&&pf.g.s,ls=lean.s?lk:0,o=withWeapon(im,gs,wp,null,ls,fr);o.fo=im.fo;o.steps=im.steps.map(st=>withWeapon(st,gs,wp,null,ls,fr));o.poses={};
-  Object.keys(im.poses).forEach(k=>{o.poses[k]=im.poses[k].map((p,i)=>{const m=pf.pg&&pf.pg[k]&&pf.pg[k][i],ln=lean[k]&&lean[k][i]?lk:0,a=withWeapon(p.im,m,wp,bw,ln,fr);
+  // PLAYER15 wf: weapon head in front of the body; lean[pose][i] (tools/player_frames.py): 1 = leaned (rows slid sideways,
+  // the Shadow Knight's hack and the Bard's rapier as approved), 2 = tilted (a straight slanted line, tiltRows).
+  const fr=!!pf.wf,lean=pf.lean||{},bl=/sword|dagger|rapier/.test(type),H=WEAPON_HEAD45[type],
+    tk={tilt:1,blade:bl,h45:H&&(H[look]||H[Math.min(4,look)])},lv=v=>v===2?tk:v?(bl?1:'head'):0;
+  const gs=pf.g&&pf.g.s,ls=lv(lean.s),o=withWeapon(im,gs,wp,null,ls,fr);o.fo=im.fo;o.steps=im.steps.map(st=>withWeapon(st,gs,wp,null,ls,fr));o.poses={};
+  Object.keys(im.poses).forEach(k=>{o.poses[k]=im.poses[k].map((p,i)=>{const m=pf.pg&&pf.pg[k]&&pf.pg[k][i],ln=lv(lean[k]&&lean[k][i]),a=withWeapon(p.im,m,wp,bw,ln,fr);
     // tip: the top of the weapon (grip spot moved up by the grip row; poses hold it upright), where the channel glow sits
     // head: where the weapon's head really is at its angle (the gleam and tip impacts use it, owner v0.210)
     // a leaning staff on a cast (the Magician, 20 degrees): the channel glow follows its top

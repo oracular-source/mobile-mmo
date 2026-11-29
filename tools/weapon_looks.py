@@ -98,6 +98,20 @@ W['fists']={
 2:(["lil","wWw","wWw"],0),
 3:(["yly","iii","wWw"],0),
 4:(["l.l","yly","igi","iiI"],1)}
+# Heads tilted 45 degrees (owner, Nov 28: "the angle of the staff doesn't read, it has to be tilted"; the Paladin's mace head
+# "doesn't fully tilt down"). A weapon held at a slant is drawn as a straight line (js/render.js tiltRows); at a 45-degree
+# slant its head is swapped for one of these, drawn pointing up and to the right in the same colours ('+' = where the top
+# pixel of the shaft meets it; not drawn). Mirrored for the other slant. Scepter 3-4 started from a RotSprite pass, then tidied; mace 2-3 keep their upright picture.
+H45={'scepter':{
+ 1:[".I.","IgI",".I.","+.."],
+ 2:["..l.",".lgl","lgl.",".l..","+..."],
+ 3:["..yy.","..y.y",".ygyy",".yy..","+...."],
+ 4:["...y..",".yyg..","..gggy",".yggy.",".yy.y.","+....."]},
+'mace':{
+ 1:[".II","+II"],
+ 2:[".l.","lil","lil","+.."],                     # the block and the diamond read best as their own pictures, only moved
+ 3:["..l..",".lil.","liyil",".lil.",".+..."],
+ 4:[".l...y","..lll.","..igl.","..iil.",".y...l","+....."]}}
 ROWS=[('Wizard','staff','#7dbbff'),('Necromancer','staff','#b48cff'),('Magician','scepter','#ff9a4a'),('Enchanter','scepter','#e0c3ff'),
       ('Druid','crook','#7dffa6'),('Shaman','spear','#7de0d0'),('Warrior','sword','#ffd27a'),('Shadow Knight','sword','#ff3b30','#24222a'),
       ('Cleric','mace','#fff0b0','#d8c890'),('Paladin','mace','#6aa8ff','#3a68c0'),('Bard','rapier','#ff7dc8'),('Rogue','dagger','#9aff7d'),('Ranger','bow','#7dffa6')]

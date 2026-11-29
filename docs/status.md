@@ -2,7 +2,7 @@
 
 **Read this first.** Updated and copied to the claude.ai Project on every push, so a chat that can't reach GitHub yet still knows the current state. Detail lives in `docs/board.md` (Now has each chat's list, top to bottom).
 
-**Live version: v0.228** (Nov 28, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.229** (Nov 28, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
@@ -12,10 +12,11 @@ Running ~10 lane chats at once broke the live game twice in one night (two chats
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
 | **Build** ("Connect to GitHub. Build chat.") — bugs, balance, multiplayer, map, items, mounts code | (1) Rogue Stab hits twice: **held again** (v0.228 back to one hit) until Art settles the double stab's speed; Rogue bot fixes and sim kite fix live; (later) **final balance pass** at the end of Zone 1 work: even out the Wizard, mixed level 10+ picks; (2) mounts: v0.223 shipped and owner OK'd (seats, trot, stable heads, 1.6x speed); (3) balance gaps: v0.225 shipped (owner to look at the Balance showcase). Waiting on owner: two-phone test, timed climb, borders walk. Parked: items, skill tree build, optimization, server, wizard's quest |
-| **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | (1) **Owner's notes on v0.226** (attacks pass 2, weapons, Rogue double stab, deaths; clips in chat, showcase on the back burner); Cleric swat (draft, `?swat`) or pummel? bodies 1–2 s right? (2) Cleric/Rogue weapon lean once the swat is decided; (3) pet spacing by monster size; then owner's pick |
+| **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | (1) **Owner's notes on v0.229** (Animation lane showcase: weapon tilt, Rogue reverse-grip stab and speed, Greyfang bite, Cleric swat or pummel); then owner's pick (spells, secondary motion for big creatures) |
 | **Playtest** ("Playtest chat.") — owner's live notes while he plays Zone 1 | Checklist on the board (Now → Playtest): gear looks, no glow on physical hits, enemy attacks, time to Malrec, blues per hour, mount speed, borders, Bellringer freeze |
 
 ## Last shipped (Nov 28)
+- v0.229 Art round 2 (owner's v0.226 notes: skeleton swords, Greyfang bite, Old Scar, Prior's arm; weapons tilt as straight lines; Rogue reverse-grip stab, slower; deaths: Gnawbone head, wolves whole, jaws and eyes shut, corpse sinks)
 - v0.228 Stab back to one hit (held for Art) · v0.227 Rogue Stab hits twice, Rogue bot fixes, sim kite fix · v0.226 Art round (enemy gap + lunge, melee reach counts monster size: fixes Gnawbone unreachable by melee; weapons lean not bend; Rogue double stab; deaths pass)
 - v0.224 enemy attacks fixed (big enemies stop by size, Malrec staff swing, left-facing twitch) · v0.223 mounts build (new horses in the paddock, stable and DEV mount; every class rides with its approved seat) · v0.222 Shadow Knight hacks down · v0.221 Ironshell's glade · v0.220 Magician's staff clears his hat · v0.219 named rares + 30-min blue cooldown · v0.218 item levels · v0.217 gear looks (off hands, legs) · v0.216 DEV mount stirrup · v0.215 enemy animation round
 - Docs (Nov 28): board slimmed (351 KB → 56 KB): idea backlog moved to `docs/backlog.md`, history to `docs/archive.md`; `tools/push.sh` safe push.

@@ -1,5 +1,353 @@
 [
  {
+  "title": "v0.229 Art round: questions",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Your v0.226 notes, fixed. Attacks: skeletons one sword per frame, Greyfang bite with a wind-up, Old Scar whole, Prior's lantern stays on his arm. Weapons now tilt as clean straight lines (Magician, Warrior, Paladin, Shaman); Paladin mace head tilts all the way, spear tip keeps its shape. Rogue: right stab forward, left dagger reverse grip stabbing down, much slower (0.7 s). Deaths: Gnawbone's head full size, wolves collapse whole with faces down, Greyfang and Old Scar shut jaw and eye, boar fixed, corpse sinks fully.",
+  "ask": [
+   "Weapons: do they read as tilted now? The Magician's cast leans the scepter out to 45° (was 20°): too far?",
+   "Biggest scepters (cup and starry orb) had to be redrawn at the 45° tilt: do they still look like themselves?",
+   "Rogue: does the reverse-grip down stab read, and is the new speed right? Once you OK it, Stab goes back to two real hits.",
+   "Greyfang's bite: reads now, or should his head lift more like Gnawbone's?",
+   "Cleric sideways swat (draft from last round): make it his real attack, or keep the pummel?"
+  ]
+ },
+ {
+  "file": "v0.229-attack3-boss1-before.gif",
+  "title": "Skeleton King attack, before",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "v0.226."
+ },
+ {
+  "file": "v0.229-attack3-boss1.gif",
+  "title": "Skeleton King attack",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "One sword per frame; swish only at the top."
+ },
+ {
+  "file": "v0.229-attack3-cskel-before.gif",
+  "title": "Crypt skeleton attack, before",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "v0.226."
+ },
+ {
+  "file": "v0.229-attack3-cskel.gif",
+  "title": "Crypt skeleton attack",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "One sword per frame; swish only at the top."
+ },
+ {
+  "file": "v0.229-attack3-greyfang-before.gif",
+  "title": "Greyfang attack, before",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "v0.226."
+ },
+ {
+  "file": "v0.229-attack3-greyfang.gif",
+  "title": "Greyfang attack",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Clear wind-up (head back), jaws open on the lunge, snap shut."
+ },
+ {
+  "file": "v0.229-attack3-oldscar-before.gif",
+  "title": "Old Scar attack, before",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "v0.226."
+ },
+ {
+  "file": "v0.229-attack3-oldscar.gif",
+  "title": "Old Scar attack",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Body moves as one piece on the rend."
+ },
+ {
+  "file": "v0.229-attack3-prior-before.gif",
+  "title": "Drowned Prior attack, before",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "v0.226."
+ },
+ {
+  "file": "v0.229-attack3-prior.gif",
+  "title": "Drowned Prior attack",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Sleeve runs to the lantern hand; it stays on his arm."
+ },
+ {
+  "file": "v0.229-death2-boar-before.gif",
+  "title": "Boar death, before",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "v0.226."
+ },
+ {
+  "file": "v0.229-death2-boar.gif",
+  "title": "Boar death",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Hind pixels no longer pop."
+ },
+ {
+  "file": "v0.229-death2-dead-before.gif",
+  "title": "Shambling corpse death, before",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "v0.226."
+ },
+ {
+  "file": "v0.229-death2-dead.gif",
+  "title": "Shambling corpse death",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Sinks all the way, head included."
+ },
+ {
+  "file": "v0.229-death2-gnaw-before.gif",
+  "title": "Gnawbone death, before",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "v0.226."
+ },
+ {
+  "file": "v0.229-death2-gnaw.gif",
+  "title": "Gnawbone death",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Head keeps its full size, chin to the ground, eye shut; body slumps."
+ },
+ {
+  "file": "v0.229-death2-wolf-before.gif",
+  "title": "Blight wolf death, before",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "v0.226."
+ },
+ {
+  "file": "v0.229-death2-wolf.gif",
+  "title": "Blight wolf death",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Collapses as one piece, face to the ground."
+ },
+ {
+  "file": "v0.229-death2-greyfang-before.gif",
+  "title": "Greyfang death, before",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "v0.226."
+ },
+ {
+  "file": "v0.229-death2-greyfang.gif",
+  "title": "Greyfang death",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Collapses whole, jaw closes, eye shuts, face on the ground."
+ },
+ {
+  "file": "v0.229-death2-oldscar-before.gif",
+  "title": "Old Scar death, before",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "v0.226."
+ },
+ {
+  "file": "v0.229-death2-oldscar.gif",
+  "title": "Old Scar death",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Jaw closes, eye shuts, face on the ground."
+ },
+ {
+  "file": "v0.229-magician-cast-before.gif",
+  "title": "Magician cast, before",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "v0.226."
+ },
+ {
+  "file": "v0.229-magician-cast.gif",
+  "title": "Magician cast",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Weapon drawn as a straight line at a clean angle; head kept whole."
+ },
+ {
+  "file": "v0.229-magician-cast-look4.gif",
+  "title": "Magician cast, biggest scepter",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Weapon drawn as a straight line at a clean angle; head kept whole."
+ },
+ {
+  "file": "v0.229-paladin-attack-before.gif",
+  "title": "Paladin pummel, before",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "v0.226."
+ },
+ {
+  "file": "v0.229-paladin-attack.gif",
+  "title": "Paladin pummel",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Weapon drawn as a straight line at a clean angle; head kept whole."
+ },
+ {
+  "file": "v0.229-paladin-attack-look4.gif",
+  "title": "Paladin pummel, best mace",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Weapon drawn as a straight line at a clean angle; head kept whole."
+ },
+ {
+  "file": "v0.229-shaman-attack-before.gif",
+  "title": "Shaman spear, before",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "v0.226."
+ },
+ {
+  "file": "v0.229-shaman-attack.gif",
+  "title": "Shaman spear",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Weapon drawn as a straight line at a clean angle; head kept whole."
+ },
+ {
+  "file": "v0.229-warrior-attack-before.gif",
+  "title": "Warrior swing, before",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "v0.226."
+ },
+ {
+  "file": "v0.229-warrior-attack.gif",
+  "title": "Warrior swing",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Weapon drawn as a straight line at a clean angle; head kept whole."
+ },
+ {
+  "file": "v0.229-rogue-stab-before.gif",
+  "title": "Rogue double stab, before",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "v0.226."
+ },
+ {
+  "file": "v0.229-rogue-stab.gif",
+  "title": "Rogue double stab",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Right stab forward, then left dagger reverse grip stabbing down; 0.7 s in all."
+ },
+ {
+  "file": "v0.229-rogue-stab-slow4x-before.gif",
+  "title": "Rogue double stab, 4x slower, before",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "v0.226."
+ },
+ {
+  "file": "v0.229-rogue-stab-slow4x.gif",
+  "title": "Rogue double stab, 4x slower",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Right stab forward, then left dagger reverse grip stabbing down; 0.7 s in all."
+ },
+ {
+  "file": "v0.229-rogue-stab-look1.gif",
+  "title": "Rogue double stab, main-gauche",
+  "version": "v0.229",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Right stab forward, then left dagger reverse grip stabbing down; 0.7 s in all."
+ },
+ {
   "file": "v0.226-attack2-acolyte.gif",
   "title": "acolyte attack, pass 2",
   "version": "v0.226",
