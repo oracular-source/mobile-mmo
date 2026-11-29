@@ -8,6 +8,7 @@ function devAct(a){
   else if(a==='cds'){player.cds={};player.gcd=0;log('Dev: cooldowns reset.','#ff8a80')}
   else if(a==='skin'){dev.skin=!dev.skin;log('Dev: default skin '+(dev.skin?'on':'off')+'.','#ff8a80')}
   else if(a==='old'){dev.old=!dev.old;log('Dev: old look '+(dev.old?'on':'off')+'.','#ff8a80')}
+  else if(a==='mount'){toggleMount()}
   else if(a==='god'){dev.god=!dev.god;log('Dev: god mode '+(dev.god?'on':'off')+'.','#ff8a80')}
   else if(a==='kill'){const t=player.target;if(t&&!t.dead)hitMob(t,t.hp+999,'direct','dev strike');else log('Dev: no target.','#ff8a80')}
   // Loot by rarity (owner, Nov 27): pick the colour you want to test. Every pink for your class, including named and Malrec ones.
@@ -56,12 +57,12 @@ function devAct(a){
 // Which DEV sections are open (Character open by default). Not saved; resets on reload.
 const devOpen={char:true};
 function renderDev(){
-  const b=(a,t)=>'<button data-dev="'+a+'"'+((a==='god'&&dev.god)||(a==='skin'&&dev.skin)||(a==='old'&&dev.old)||(a==='watch'&&simWatch.on)||(a==='grp2'&&partyN>1)?' class="active"':'')+'>'+t+'</button>';
+  const b=(a,t)=>'<button data-dev="'+a+'"'+((a==='god'&&dev.god)||(a==='mount'&&dev.mount)||(a==='skin'&&dev.skin)||(a==='old'&&dev.old)||(a==='watch'&&simWatch.on)||(a==='grp2'&&partyN>1)?' class="active"':'')+'>'+t+'</button>';
   // Sections fold away (tap a heading) so the panel isn't one long wall of buttons. Which ones are open is kept between re-draws.
   const sec=(id,title,body)=>'<details data-sec="'+id+'"'+(devOpen[id]?' open':'')+'><summary>'+title+'</summary>'+body+'</details>';
   const g=(...btns)=>'<div class="dgrid">'+btns.join('')+'</div>';
   $('devbox').innerHTML=
-    sec('char','Character',g(b('lvldn','Level −'),b('lvlup','Level +'),b('heal','Full heal'),b('cds','Reset cooldowns'),b('god','God mode'),b('kill','Kill target')))+
+    sec('char','Character',g(b('lvldn','Level −'),b('lvlup','Level +'),b('heal','Full heal'),b('cds','Reset cooldowns'),b('god','God mode'),b('mount','Mount'),b('kill','Kill target')))+
     sec('loot','Loot',g(b('white','White'),b('gear','Green'),b('rare','Blue'),b('pink','Pink'),b('boss','Skeleton King item'),b('wpns','All my weapons'),b('copper','+500 copper'),b('orbs','+5 orbs')))+
     sec('tp','Teleport',g(b('town','Town 1'),b('cross','Crossroads'),b('tunnel','Rat tunnel'),b('den','Gnawbone den'),b('gy','Graveyard'),b('crypt','Crypt'),b('wolf','Wolfwood'),b('chapel','Chapel'),b('d1','Dungeon 1'),b('prior','Drowned Prior'),b('bell','Bellringer'),b('malrec','Malrec')))+
     // Old Zone (owner, Nov 27): the first build (Gate Road, guards, the first crypt), kept only to compare then and now.
@@ -77,4 +78,9 @@ function renderDev(){
   // Every monster type as it draws in the game (list and status in docs/monsters.md).
   $('mobgal').innerHTML=Object.keys(TYPES).map(k=>{const im=IMG[TYPES[k].img];return '<figure><img src="'+im.c.toDataURL()+'" alt=""><figcaption>'+TYPES[k].name.replace(/^an? /,'')+'</figcaption></figure>'}).join('');
 }
-if(dev.on){$('devbtn').style.display='block';$('devbtn').addEventListener('click',()=>{renderDev();openModal('devUI')});$('devbox').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.sec)devOpen[d.dataset.sec]=d.open},true);$('devbox').addEventListener('click',e=>{const b=e.target.closest('button[data-dev]');if(b)devAct(b.dataset.dev)});}
+// DEV mount (v0.211, owner Nov 28): ride a horse on any class, anywhere (dungeons too), 1.6x speed. A button sits
+// beside DEV so it's one tap, no menu. Dev only: the real mount rules (earned, auto-mount, off when hit, no dungeons) come later.
+function toggleMount(){dev.mount=!dev.mount;player.sit=false;const b=$('mountbtn');if(b)b.classList.toggle('active',dev.mount);log('Dev: '+(dev.mount?'mounted.':'dismounted.'),'#ff8a80')}
+if(dev.on){const mb=$('mountbtn');if(mb){mb.style.display='block';mb.addEventListener('click',toggleMount);
+    setInterval(()=>{const db=$('devbtn');if(db)mb.style.top=getComputedStyle(db).top},300)} // keep it level with DEV (DEV moves with the safe area and layout)
+  $('devbtn').style.display='block';$('devbtn').addEventListener('click',()=>{renderDev();openModal('devUI')});$('devbox').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.sec)devOpen[d.dataset.sec]=d.open},true);$('devbox').addEventListener('click',e=>{const b=e.target.closest('button[data-dev]');if(b)devAct(b.dataset.dev)});}

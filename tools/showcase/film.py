@@ -56,6 +56,9 @@ AREA['gnawsqueal']='rat_tunnel'
 # Town 1's townsfolk (v0.158): stand by the hearth and watch the square for 6 s: every idle loop plays.
 SETUP['town']="P.x=23.5*16;P.y=22*16;P.dir=-1;P.tx=null;G.mobs.length=0;W.n=180;W.god=1;"
 AREA['town']='town'
+# DEV mount (v0.211): the Wizard rides the chestnut across Town 1's square and back.
+SETUP['mount']="dev.mount=true;P.x=20*16;P.y=25*16;P.dir=1;P.tx=P.x+64;P.ty=P.y;G.mobs.length=0;W.focus=P;W.at=70;W.act=()=>{P.tx=P.x-64;P.ty=P.y};W.n=140;W.god=1;"
+AREA['mount']='town'
 # Bare hands and whistling (character lane, v0.173): W.casts = [[frame, ability id], ...] fired through the real cast();
 # CLASS picks the class, W.weapon what's in the hand ('' = none).
 _fight=("const m=G.mobs.find(m=>m.type==='%s'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+%d;P.y=m.y-2;P.dir=-1;P.tx=null;"
@@ -65,7 +68,7 @@ SETUP['bardwhistle']=_fight%('beetle',14,7)+"W.weapon='';W.casts=[[2,'smend'],[4
 SETUP['bardrapier']=_fight%('beetle',14,7)+"W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt==='rapier'&&ITEMS[k].look===2);W.casts=[[8,'slash'],[38,'slash'],[68,'slash']];W.n=96;"
 SETUP['bowshot']=_fight%('beetle',58,29)+"W.weapon='yewbow';W.casts=[[6,'shoot'],[34,'shoot'],[62,'ensnare']];W.n=90;"
 SETUP['bardlute']=_fight%('beetle',14,7)+"W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt==='rapier'&&ITEMS[k].look===2);W.off='lute';W.casts=[[20,'slash'],[48,'slash'],[78,'smend'],[100,'slash']];W.n=250;"
-CLASS={'bardlute':'bard','bowshot':'ranger','rocktoss':'ranger','bardwhistle':'bard','bardrapier':'bard'}
+CLASS={'mount':'wizard','bardlute':'bard','bowshot':'ranger','rocktoss':'ranger','bardwhistle':'bard','bardrapier':'bard'}
 # Impacts and the big-hit gleam (character lane, v0.198): the main attack four times: normal, big, biggest, biggest crit
 # (sizes forced with impForce so every weapon shows all three). W.casts entries: [frame, ability, tier, crit].
 _wpn="W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===CLASS_WEAPON[CLS][0]&&ITEMS[k].look===2);"
@@ -74,7 +77,8 @@ for _c,_ab,_g in [('monk','palm',13),('warrior','strike',14),('rogue','stab',13)
     "const _A=curArea();_A.tint=_A.tint||'film';AREA_TINT[_A.tint]=Object.assign({col:'0,0,0'},AREA_TINT[_A.tint],{amb:0.86});"+\
     "W.hold=1;W.casts=[[8,'%s',0],[40,'%s',1],[72,'%s',2],[104,'%s',2,1]];W.n=134;"%(_ab,_ab,_ab,_ab)
   CLASS['imp_'+_c]=_c
-for _k in CLASS:AREA[_k]='crossroads'
+for _k in CLASS:
+  if _k!='mount':AREA[_k]='crossroads'
 # Dungeon 1 boss moves (v0.188): the Prior wails and sinks in his flooded room (W.pre: frames run before filming starts,
 # here so the room has flooded), the Bellringer's last toll and melt into the dark, Malrec's Candle Wake (the call, the
 # flare, the wisp tearing free and its candle going dark), a wisp melting into him, and both coming back in the finale.

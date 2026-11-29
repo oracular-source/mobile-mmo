@@ -272,6 +272,27 @@ const MOB_CAST_IMG={};Object.keys(MOB_CASTS).forEach(k=>{MOB_CAST_IMG[k]={};Obje
 Object.keys(BOSS_FX.deaths).forEach(k=>{const D=BOSS_FX.deaths[k];MOB_DEATH_IMG[k]={t:D.t,f:D.f.map(p=>({im:mk(p.rows,D.pal),ax:p.ax,by:p.by}))}});
 Object.keys(BOSS_FX.casts).forEach(k=>{MOB_CAST_IMG[k]=MOB_CAST_IMG[k]||{};Object.keys(BOSS_FX.casts[k]).forEach(n=>{const C=BOSS_FX.casts[k][n],f=p=>({im:mk(p.rows,C.pal),ax:p.ax,by:p.by});MOB_CAST_IMG[k][n]={h:C.h.map(f),r:C.r.map(f),rt:C.rt}})});
 Object.keys(MOB_POSES).forEach(k=>{if(k==='_deaths')return;const P=MOB_POSES[k],o={t:P.t};['wind','smear','hit','rec'].forEach(s=>{o[s]={im:mk(P[s].rows,P.pal),ax:P[s].ax,by:P[s].by}});MOB_POSE_IMG[k]=o});
+// DEV mount (v0.211): you ride the wizard's chestnut, saddled. The horse draws first; you sit in the saddle with
+// everything below your waist hidden behind its body (clipped at the horse's back), and a boot in the stirrup on
+// the near side. Looks are a first pass; the horse art pass redraws the horse and saddle properly.
+const SADDLE=[ // drawn over the horse's back, same 24 x 18 grid as HORSE (b blanket, g gold trim, s leather, S light leather, i iron)
+"........................","........................","........................","....ss..................","....sS......s...........",
+"....bssssssssS..........","...gbbbbbbbbbg..........","...gbbbbbbbbbg..........","...gggggsgggg...........",
+"........s...............","........s...............","........s...............",".......iii..............",
+"........................","........................","........................","........................","........................"];
+const SADDLE_PAL={b:'#4a2a6a',g:'#c9a227',s:'#3a2414',S:'#6a4a2a',i:'#8d8692'};
+function drawMounted(pim,moving){
+  const x=player.x,y=player.y+1,d=player.dir,step=moving&&Math.floor(time*8)%2,G=step?HORSE.walk:HORSE.stand,bob=moving&&step?1:0;
+  horseGrid(G,x,y,d,HORSE_COATS[0]);
+  const w=24,x0=Math.round(x)-12,y0=Math.round(y)-18;
+  SADDLE.forEach((row,j)=>{for(let i=0;i<w;i++){const ch=row[d<0?w-1-i:i];if(ch==='.')continue;lx.fillStyle=SADDLE_PAL[ch];lx.fillRect(x0+i,y0+j,1,1)}});
+  // the rider: seat over the saddle (col 8 of the horse), clipped at the horse's back so the legs sit behind its body
+  const rx=x0+(d<0?w-1-8:8),backY=y0+6;
+  lx.save();lx.beginPath();lx.rect(rx-12,backY-30,24,30);lx.clip();
+  drawSprite(pim,rx,backY+6-bob,d,0,false);lx.restore();
+  // boot in the stirrup on the near side
+  lx.fillStyle='#2a2018';lx.fillRect(rx-(d<0?0:1),backY+1,2,4);lx.fillStyle='#0b0a0f';lx.fillRect(rx-(d<0?0:1)-(d<0?-1:1)*0,backY+5,3,1);
+}
 function drawSprite(img,x,y,dir,bob,sit){
   const im=dir<0?img.f:img.c,w=img.w,h=img.h;
   // Round the position first, then offset by whole pixels: with an odd width (15) Math.round(x-w/2) flipped a pixel out of step with the camera, so sprites shook while walking sideways (v0.27.4).
@@ -451,9 +472,10 @@ function render(){
       const moving=player.tx!==null||joy.active||(settings.move==='hold'&&joy.id!==null)||keys.w||keys.a||keys.s||keys.d;
       const pim=playerImg(),pp=player.sit||player.fd>0?null:playerPose(pim),wf=walkFrame(pim,player.walk,moving&&!player.sit);
       // Shadow under the feet: the feet column measured from the standing picture, mirrored when facing left.
-      const fo=pim&&pim.fo||0;shadow(Math.round(player.x)+(player.dir<0?-fo:fo),player.y,5);
+      const fo=pim&&pim.fo||0;if(dev.mount&&!player.sit)shadow(player.x,player.y,10);else shadow(Math.round(player.x)+(player.dir<0?-fo:fo),player.y,5);
       if(hidden())lx.globalAlpha=0.4; // hidden Rogue draws see-through
-      if(pp)drawPose(moving&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,player.x,player.y+1,player.dir); // attack or cast pose (js/anim.js); legs keep walking
+      if(dev.mount&&!player.sit&&!(player.fd>0)){drawMounted(pim,moving);lx.globalAlpha=1}
+      else if(pp)drawPose(moving&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,player.x,player.y+1,player.dir); // attack or cast pose (js/anim.js); legs keep walking
       else drawSprite(wf.im,player.x,player.y+1,player.dir,wf.bob,player.sit||player.fd>0);
       lx.globalAlpha=1;
       // Channel glow (character lane, owner Nov 27): a spell with a cast time charges at the staff tip (or the hand, or in

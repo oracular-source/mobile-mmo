@@ -1,5 +1,13 @@
 [
  {
+  "file": "v0.211-dev-mount.gif",
+  "title": "DEV mount: riding the chestnut",
+  "version": "v0.211",
+  "date": "2026-11-28",
+  "tag": "Animation",
+  "note": "First pass of mounts, dev only: the Wizard rides the wizard's chestnut across Town 1 and back at 1.6x walking speed. Saddle with a purple blanket and gold trim, boot in the stirrup, the horse's walk cycle under you. The horse art pass comes next."
+ },
+ {
   "file": "v0.210-old-wick-legs.gif",
   "title": "Old Wick, no thigh gap",
   "version": "v0.210",

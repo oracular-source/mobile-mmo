@@ -86,7 +86,8 @@ const GCD=1.5, PSPEED=34;
 // Rogue: Hide lets you sneak at 70% speed; Sprint is +50%.
 // Chill (Wizard's Frost Bolt) only slows mobs; nothing slows you yet.
 // Shaman's Spirit of the Wolf +30%; the Bard's Song of Travel +60% (they don't add up: the faster one counts).
-const pSpeed=()=>PSPEED*(player.mireT>0?MIRE_SLOW:1)*(player.tollT>0?player.tollX:1)*(player.buffs.hide>0?0.7:1)*(player.buffs.sprint>0?1.5:1)*Math.max(player.buffs.wolf>0&&!inCombat()?1.3:1,songKind('speed')?(inCombat()?1.35:1.6):1); // Spirit of the Wolf is a travel spell: no speed while anything is fighting (owner, v0.24). Song of Travel: 1.6x out of fights, 1.35x while anything fights you (owner, v0.76: still kites, not risk-free; below about 1.33x the Bard can't get out of a boss bolt's range in time and can't solo the King at all)
+const MOUNT_X=1.6; // DEV mount speed (v0.211, owner's draft: 1.6x walking). Real mounts reuse this knob later.
+const pSpeed=()=>PSPEED*(dev.mount?MOUNT_X:1)*(player.mireT>0?MIRE_SLOW:1)*(player.tollT>0?player.tollX:1)*(player.buffs.hide>0?0.7:1)*(player.buffs.sprint>0?1.5:1)*Math.max(player.buffs.wolf>0&&!inCombat()?1.3:1,songKind('speed')?(inCombat()?1.35:1.6):1); // Spirit of the Wolf is a travel spell: no speed while anything is fighting (owner, v0.24). Song of Travel: 1.6x out of fights, 1.35x while anything fights you (owner, v0.76: still kites, not risk-free; below about 1.33x the Bard can't get out of a boss bolt's range in time and can't solo the King at all)
 
 /* ---------- Saved progress, settings and loadout ---------- */
 // Storage itself (store.get / store.set, save version, upgrades) lives in js/save.js.
@@ -113,7 +114,7 @@ let loadout=store.get(KEY('loadout'),null);
 if(!Array.isArray(loadout)||!ABI[loadout[0]])loadout=C.loadout.slice();
 loadout=fillLoadout(loadout);
 // Developer tools: open the game once with ?dev in the address to turn them on (?dev=0 turns them off).
-const dev={on:(function(){const m=/[?&]dev(=(\d))?/.exec(location.search);if(m)store.set('ashfen-dev',m[2]!=='0');return !!store.get('ashfen-dev',false)})(),god:false,skin:false,old:false}; // skin / old: DEV previews of the default skin and the pre-rags sprites (not saved)
+const dev={on:(function(){const m=/[?&]dev(=(\d))?/.exec(location.search);if(m)store.set('ashfen-dev',m[2]!=='0');return !!store.get('ashfen-dev',false)})(),god:false,skin:false,old:false,mount:false}; // mount: DEV horse (v0.211), not saved // skin / old: DEV previews of the default skin and the pre-rags sprites (not saved)
 const kills=store.get('ashfen-kills',{});
 const saveSettings=()=>store.set('ashfen-settings',settings), saveLoadout=()=>store.set(KEY('loadout'),loadout);
 

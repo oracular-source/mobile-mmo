@@ -414,3 +414,8 @@ No style takes: same setting as the chapel grounds and the crypt (Nov 20). **Nav
 - **Test clips and review shots hide the target's name:** load the game with `?film` (the name over the target's head covers the animation). Any new filming tool adds `&film`.
 
 - **No thigh gaps on standing people (owner, Nov 28, Old Wick v0.210, Marrow v0.208):** trousers stay one piece for the top two leg rows, then split with at most a 2-pixel gap, which the outline fills as a thin dark seam; never show ground between the thighs.
+
+## Riding a horse (mounts lane, v0.211 DEV mount, owner Nov 28)
+- The horse (24 x 18, `HORSE` in `js/world.js`) draws first, then a saddle overlay on the same grid (`SADDLE` in `js/render.js`): leather seat with a raised cantle and pommel, a purple blanket with gold trim (the wizard's colours, like his stable sign), a stirrup leather and iron.
+- The rider is the normal standing sprite, seated over horse column 8, **clipped at the horse's back** so everything below the waist is hidden behind the body; a 2-pixel boot in the stirrup on the near side sells the seat. The rider bobs a pixel with the horse's step.
+- Shadow is wide (radius 10) to cover the horse's footprint. First pass only: the horse art pass redraws the horse, saddle and a legs-astride rider.
