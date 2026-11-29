@@ -109,7 +109,9 @@ const B={
 // prep(st): before the pull (not counted in kill time); returns true when ready. think(st): one decision per tick.
 const BOTS={
   druid:{
-    prep:()=>true,
+    // Barkskin (level 8, 25% less damage, 2 min) goes up before the pull, as a player buffs before a fight. Until Nov 28 the
+    // bot never cast it at all, which left naked Druids taking full Ash Bolts from Malrec.
+    prep:()=>{if(player.lvl<8||(player.buffs.bark>0&&player.gcd<=0))return true;if(B.can('bark'))B.use('bark');return player.buffs.bark>0&&player.gcd<=0}, // wait out the global cooldown too: in play you buff before walking up
     think(st){
       if(player.cast)return;
       const L=player.lvl,t=B.target();if(!t)return;
@@ -120,11 +122,16 @@ const BOTS={
       if(!B.fighting().length){if(B.near(t,75)){if(B.can('rot'))B.use('rot',t);else if(B.can('thorn'))B.use('thorn',t)}return}
       const on=B.onMe().filter(m=>!(m.root>0)&&!(m.stun>0)).sort((a,b)=>dist(a,player)-dist(b,player));
       const th=on[0],d=th?dist(th,player):999;
-      // Movement: kite whatever is close and free; otherwise get in range of the target.
-      if(th&&d<30)B.kite(th);else if(dist(player,t)>75)B.near(t,75);else B.stop();
-      // 1. Low health: heal once there's room.
       // v0.178: with two or more on you there's never room to kite clear, so heal sooner and where you stand (it died with full mana).
-      if(B.hp()<(on.length>=2?0.55:0.35)){if((d>45||on.length>=2)&&B.can('mend')){B.stop();B.use('mend')}return}
+      const low=B.hp()<(on.length>=2?0.55:0.35);
+      // Movement: kite whatever is close and free; otherwise get in range of the target.
+      // Low on health: keep backing off until there's room to Mend (Nov 28: it kited only inside 30 and Mend needs 45, so a
+      // snared Malrec trailing at ~30 never left room and the Druid died to his Ash Bolts with mana to spare).
+      if(th&&d<(low&&on.length<2?48:30))B.kite(th);else if(dist(player,t)>75)B.near(t,75);else B.stop();
+      // 1. Low health: heal once there's room.
+      if(low){if((d>45||on.length>=2)&&B.can('mend')){B.stop();B.use('mend')}return}
+      // Barkskin wore off mid-fight (long boss fights): put it back up; it's instant.
+      if(L>=8&&!(player.buffs.bark>0)&&B.can('bark')){B.use('bark');return}
       // 2. Close and not snared: Tanglefoot, else Rootgrip.
       if(th&&d<45&&!(th.snare>0)){if(B.can('snare')){B.use('snare',th);return}if(B.can('root')){B.stop();B.use('root',th);return}}
       // Two mobs: root the extra one (level 6) and fight the first.

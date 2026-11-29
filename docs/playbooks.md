@@ -21,12 +21,14 @@ Things all classes share (from the game rules today):
 ## Druid: the kiter
 **Idea:** never let the mob touch you. Slow it, rot it, and nuke it while backing away.
 
+**Before the pull (level 8+):** Barkskin up (25% less damage for 2 minutes); put it back up if it wears off mid-fight.
+
 **Pull:** Creeping Rot from max range, then Tanglefoot (snare) as it comes in.
 
 **Levels 1–2** (only Thornlash and Mend): stand and fight. Thornlash until it dies; Mend if health gets low.
 
 **Fight, level 3 and up, in order:**
-1. Health low → back off and cast Mending Touch once you have room (it takes 1.2s standing still).
+1. Health low → back off (keep kiting until the nearest free mob is well clear, not just out of reach) and cast Mending Touch once you have room (it takes 1.2s standing still).
 2. The mob is close and not snared → Tanglefoot. If Tanglefoot is on cooldown, Rootgrip (level 6) and step away.
 3. Rot not on the target → Creeping Rot.
 4. The mob is within melee range → walk away from it (kite) rather than stand and cast.
