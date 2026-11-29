@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lane showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet review desk for one chat lane, plain and clear on a phone.
+   IDEA: the lane's current work laid on the top slab (open questions first), older takes in a drawer below.
+   PICTURE: the clips themselves, big and pixel-crisp.
+   COLOUR and TYPE: crypt blue-black, bone cream, grave-light purple accent; Cinzel titles, Inter text (same as the working showcase).
+   LAYOUT: one column on phones, two a row on wide screens; "Now" first, "Earlier" folded.
+   Built by tools/showcase/lane.py: reads lane.json ({lane, title, start, clips}); every clip lives beside this page. */
+:root{color-scheme:dark;--bg:#0d0e16;--slab:#171925;--ink:#e8e2d2;--dim:#a49d8c;--bone:#e8e0c8;--glow:#b48cff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,.drawer{max-width:1100px;margin:auto;padding:0 max(5vw,16px)}
+header{padding-top:26px}
+h1{font:600 clamp(28px,6vw,42px)/1.05 Cinzel,serif;margin:0 0 6px;color:var(--bone);text-wrap:balance}
+header p{margin:0 0 6px;color:var(--dim);max-width:62ch}
+h2.band{font:600 22px/1.2 Cinzel,serif;color:var(--bone);margin:22px 0 10px}
+.reel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;padding-bottom:16px}
+.clip{background:var(--slab);border-radius:10px;overflow:hidden;box-shadow:0 10px 30px #0008}
+.clip img{display:block;width:100%;height:auto;image-rendering:pixelated;background:#000}
+.clip video{display:block;width:100%;max-height:80vh;background:#000}
+.clip>div{padding:14px 16px 18px}
+.clip h3{font:600 19px/1.2 Cinzel,serif;margin:0 0 6px;color:var(--bone)}
+.clip p{margin:0;color:var(--dim);font-size:15px}
+.ask{border:1px solid var(--glow)}.ask ol{margin:10px 0 0;padding-left:22px}.ask li{margin:0 0 8px}
+.meta{font-size:13px;color:var(--glow);margin-bottom:6px}
+details{margin:8px 0 40px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 16px Inter,sans-serif;color:var(--bone)}
+summary:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.empty{color:var(--dim);padding:20px 0}
+</style></head><body>
+<header><h1 id="title">Lane showcase</h1>
+<p id="sub">This chat's current work first, open questions on top. The full archive stays on the working showcase.</p></header>
+<main><h2 class="band">Now</h2><div class="reel" id="now"><p class="empty">Loading…</p></div></main>
+<section class="drawer"><details id="older" hidden><summary>Earlier in this lane</summary><div class="reel" id="old"></div></details></section>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=c=>{const meta='<div class="meta">'+esc(c.tag)+' · '+esc(c.version)+' · '+esc(c.date)+'</div>';
+  if(!c.file)return '<section class="clip ask"><div>'+meta+'<h3>'+esc(c.title)+'</h3><p>'+esc(c.note||'')+'</p><ol>'+(c.ask||[]).map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol></div></section>';
+  const f=esc(c.file),media=/\.(mp4|webm)$/i.test(c.file)?'<video src="'+f+'" controls playsinline preload="metadata"></video>':'<img src="'+f+'" alt="'+esc(c.title)+'" loading="lazy">';
+  return '<section class="clip">'+media+'<div>'+meta+'<h3>'+esc(c.title)+'</h3><p>'+esc(c.note)+'</p></div></section>'};
+const vnum=v=>{const m=/(\d+)\.(\d+)/.exec(v||'');return m?+m[1]*1000+ +m[2]:0};
+fetch('lane.json').then(r=>r.json()).then(L=>{
+  document.getElementById('title').textContent=L.title;document.title=L.title;
+  const list=L.clips.slice().sort((a,b)=>vnum(b.version)-vnum(a.version)||(a.file?0:1)-(b.file?0:1));
+  // "Now": the newest round (its version), questions first; everything older goes in the drawer.
+  const top=list.length?vnum(list[0].version):0,now=list.filter(c=>vnum(c.version)===top),old=list.filter(c=>vnum(c.version)!==top);
+  now.sort((a,b)=>(a.file?1:0)-(b.file?1:0));
+  document.getElementById('now').innerHTML=now.length?now.map(card).join(''):'<p class="empty">Nothing in review right now.</p>';
+  if(old.length){document.getElementById('old').innerHTML=old.map(card).join('');document.getElementById('older').hidden=false}
+}).catch(()=>{document.getElementById('now').innerHTML='<p class="empty">The clip list didn’t load. Try reloading the page.</p>'});
+}
+</script>
+</body></html>

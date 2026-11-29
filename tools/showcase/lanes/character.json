@@ -1,0 +1,220 @@
+{
+ "lane": "character",
+ "title": "Character lane",
+ "clips": [
+  {
+   "file": "v0.214-noglow-warrior.gif",
+   "title": "Sword: impacts only, no glow",
+   "version": "v0.214",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Owner (Nov 28): no glow on physical attacks at all (glow is only for casters); hit size shows through the impacts on the body alone, which get bigger for bigger hits. Four swings: normal, big, biggest, crit (one size up)."
+  },
+  {
+   "file": "v0.214-noglow-paladin.gif",
+   "title": "Mace: impacts only, no glow",
+   "version": "v0.214",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Owner (Nov 28): no glow on physical attacks at all (glow is only for casters); hit size shows through the impacts on the body alone, which get bigger for bigger hits. Four swings: normal, big, biggest, crit (one size up)."
+  },
+  {
+   "file": "v0.214-noglow-rogue.gif",
+   "title": "Dagger: impacts only, no glow",
+   "version": "v0.214",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Owner (Nov 28): no glow on physical attacks at all (glow is only for casters); hit size shows through the impacts on the body alone, which get bigger for bigger hits. Four swings: normal, big, biggest, crit (one size up)."
+  },
+  {
+   "file": "v0.212-gleam-bard.gif",
+   "title": "Rapier lands at its tip",
+   "version": "v0.212",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced). Owner (Nov 28): the glow shows only as the weapon lands (none while it is raised), on its head where it hits, bigger for bigger hits; a crit is simply one size bigger (no glint). The pinpoint now sits where the rapier tip actually touches the enemy."
+  },
+  {
+   "file": "v0.212-gleam-paladin.gif",
+   "title": "Mace: glow and ring where it lands",
+   "version": "v0.212",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced). Owner (Nov 28): the glow shows only as the weapon lands (none while it is raised), on its head where it hits, bigger for bigger hits; a crit is simply one size bigger (no glint). The glow and the thud ring sit on the mace head at the moment it hits."
+  },
+  {
+   "file": "v0.212-gleam-warrior.gif",
+   "title": "Sword: glow as it lands",
+   "version": "v0.212",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced). Owner (Nov 28): the glow shows only as the weapon lands (none while it is raised), on its head where it hits, bigger for bigger hits; a crit is simply one size bigger (no glint). No glow while the sword is raised; it lights on the blade as it lands, with the slash mark."
+  },
+  {
+   "file": "v0.212-gleam-rogue.gif",
+   "title": "Dagger: glow as it lands",
+   "version": "v0.212",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced). Owner (Nov 28): the glow shows only as the weapon lands (none while it is raised), on its head where it hits, bigger for bigger hits; a crit is simply one size bigger (no glint). Same rule for the dagger."
+  },
+  {
+   "file": "v0.209-impact-warrior.gif",
+   "title": "Sword: crescent slash mark",
+   "version": "v0.209",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner: the straight cut read as part of the sword. Now a curved slash mark sweeps down across the body, bowing away from you, white over a dark edge."
+  },
+  {
+   "file": "v0.209-impact-shaman.gif",
+   "title": "Spear: round puncture",
+   "version": "v0.209",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner: the small hole read as a square. Now hand-placed round rims: a tiny plus (reads as a dot) for a normal jab, a 5x5 circle for big, 7x7 for the biggest."
+  },
+  {
+   "title": "Impacts take 3: questions",
+   "version": "v0.209",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Answer in the chat.",
+   "ask": [
+    "Does the sword slash mark read as a cut on the enemy now?",
+    "Spear puncture round enough at every size?"
+   ]
+  },
+  {
+   "file": "v0.207-impact-monk.gif",
+   "title": "Fists: dust puff, smaller start",
+   "version": "v0.207",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. The normal punch is a single puff pixel and four specks now; big and biggest grow from there."
+  },
+  {
+   "file": "v0.207-impact-warrior.gif",
+   "title": "Sword: cut across the middle",
+   "version": "v0.207",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. The cut now crosses the middle of the body with a dark line under the bright edge so it reads on any colour; 5 px normal up to 11 px biggest."
+  },
+  {
+   "file": "v0.207-impact-rogue.gif",
+   "title": "Dagger: an X",
+   "version": "v0.207",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. Two quick sweeps that cross in an X, the second a beat after the first; 3 px normal up to 6 px biggest."
+  },
+  {
+   "file": "v0.207-impact-bard.gif",
+   "title": "Rapier: smaller pinpoint",
+   "version": "v0.207",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. A smaller point: a faint plus at normal, a small star only on the big hits."
+  },
+  {
+   "file": "v0.207-impact-paladin.gif",
+   "title": "Mace: small ring where the head lands",
+   "version": "v0.207",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. The ring sits on the body where the mace head comes down and starts small (about 3 px across), growing to a second ring and dust only on the biggest hit."
+  },
+  {
+   "file": "v0.207-impact-shaman.gif",
+   "title": "Spear: a real stab and a puncture",
+   "version": "v0.207",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. The Shaman now stabs: the hand pulls back with the spear levelled, then the arm shoots out and the spear drives in flat. The impact is a little round hole (dark middle, pale rim) that is bigger for bigger hits."
+  },
+  {
+   "title": "Impacts take 2: questions",
+   "version": "v0.207",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Answer in the chat, by number.",
+   "ask": [
+    "Sword cut across the middle with the dark under-line: does it read now?",
+    "Dagger X, smaller rapier, smaller mace ring: right size for a start?",
+    "Spear stab and the round puncture: good?",
+    "Arrows: leave as they are for now (just the arrow at normal, deeper and splinters on big hits)?"
+   ]
+  },
+  {
+   "file": "v0.205-impact-monk.gif",
+   "title": "Fists: dust puff",
+   "version": "v0.205",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). Bare fists kick up a puff of dust where they land; bigger hits throw it wider, and the biggest leave a ring of dust at the feet. No weapon, so no gleam."
+  },
+  {
+   "file": "v0.205-impact-warrior.gif",
+   "title": "Sword: cut line",
+   "version": "v0.205",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). A short cut line slashes down across the body; longer and thicker for bigger hits. The sword gleams brighter on the wind-up when a big hit is coming; a crit adds a four-point glint."
+  },
+  {
+   "file": "v0.205-impact-rogue.gif",
+   "title": "Dagger: quick nicks",
+   "version": "v0.205",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). Two quick nicks, three for a big hit, crossed for the biggest. Gleam on the wind-up as on every weapon."
+  },
+  {
+   "file": "v0.205-impact-bard.gif",
+   "title": "Rapier: pinpoint",
+   "version": "v0.205",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). One bright point that flares into a little star where the tip goes in; bigger star for bigger hits. (The Bard still has no aura on his rapier.)"
+  },
+  {
+   "file": "v0.205-impact-paladin.gif",
+   "title": "Mace: thud ring",
+   "version": "v0.205",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). A flat ring spreads out from the body; the biggest hit knocks a second ring and some dust off the ground."
+  },
+  {
+   "file": "v0.205-impact-shaman.gif",
+   "title": "Spear: through and out",
+   "version": "v0.205",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). The jab carries on out the far side of the body as a short streak; longer for bigger hits."
+  },
+  {
+   "file": "v0.205-impact-ranger.gif",
+   "title": "Bow: arrow sticks",
+   "version": "v0.205",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Four swings: a normal hit, a big hit, the biggest hit, then the biggest as a crit (sizes forced for the review). The arrow sticks in, tail toward you, and quivers; bigger hits sink it deeper, shake it longer and chip a few splinters. The bow gleams on the draw for a big shot."
+  },
+  {
+   "title": "Impacts and the big-hit gleam: questions",
+   "version": "v0.205",
+   "date": "2026-11-28",
+   "tag": "Impact",
+   "note": "Answer in the chat, by number. The game picks the size from how hard the hit is next to your normal hit.",
+   "ask": [
+    "Do the seven impacts read as their weapon (fist dust, sword cut, dagger nicks, rapier pinpoint, mace ring, spear streak, arrow stuck in)? Any to redo?",
+    "Three sizes: is the gap between normal, big and biggest clear enough, or should big hits go bigger?",
+    "The gleam now shows on every weapon hit, abilities too (it used to be basic attacks only). Keep it on abilities?",
+    "Crit glint (the little four-point star at the peak): keep, smaller, or drop?",
+    "Where the gleam sits: on the weapon as it winds up (often above the head for the Rogue and Warrior). Good, or lower, at the hand?"
+   ]
+  }
+ ]
+}

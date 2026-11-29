@@ -1,0 +1,47 @@
+"""Lane showcases (owner, Nov 28): one small showcase page per chat lane, so the work a chat is on is right in front of
+the owner instead of buried in the one big working showcase.
+  python3 tools/showcase/lane.py character        -> tools/showcase/lanes/character.json (the page's lane.json)
+                                                    and prints the publish_files list for that lane's artifact
+Each page holds only the lane's newest clips (NEWEST, plus question cards from those rounds); the working showcase stays
+the full archive. A clip's lane is its "lane" field in docs/media/clips/clips.json, else guessed from its tag (TAG_LANE).
+Lane artifacts (slug per lane) are listed in tools/showcase/lanes.json; a new lane: run this, publish_files without a slug
+(title "<Lane> lane showcase"), then add its slug there."""
+import json,os,sys
+ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CLIPS=os.path.join(ROOT,'docs/media/clips')
+NEWEST=24
+TAGS=None
+TITLES={'character':'Character lane','animation':'Animation lane','map':'Map lane','mounts':'Mounts lane','spells':'Spells lane',
+        'multiplayer':'Multiplayer lane','balance':'Balance lane','items':'Items lane','showcase':'Showcase and video'}
+TAG_LANE={'Character':'character','Characters':'character','Impact':'character','Animation':'animation','Boss move':'animation',
+          'Draft: animation round':'animation','Townsfolk':'map','Draft: townsfolk':'map','New area':'map','Area':'map',
+          'Horses':'mounts','Video':'showcase','Public pick':'showcase','Spell':'spells'}
+def lane_of(c):
+    if c.get('lane'):return c['lane']
+    t=c.get('tag','')
+    if t.startswith('Draft: gear') or t.startswith('Draft: legs'):return 'character'
+    return TAG_LANE.get(t,'other')
+import re
+def vnum(v):
+    m=re.search(r'(\d+)\.(\d+)',v or '');return int(m.group(1))*1000+int(m.group(2)) if m else 0
+def build(lane):
+    allc=json.load(open(os.path.join(CLIPS,'clips.json')))
+    mine=sorted([c for c in allc if lane_of(c)==lane and (not TAGS or c.get('tag') in TAGS)],key=lambda c:-vnum(c.get('version','')))
+    keep=[]   # whole rounds (one version each), newest first, until about NEWEST clips
+    for c in mine:
+        n=sum(1 for x in mine if x.get('file') and vnum(x['version']) in keep)
+        if n>=NEWEST:break
+        if vnum(c['version']) not in keep:keep.append(vnum(c['version']))
+    files=[c for c in mine if c.get('file') and vnum(c['version']) in keep]
+    clips=[c for c in mine if c.get('file') in {f['file'] for f in files} or (not c.get('file') and vnum(c.get('version')) in keep)]
+    out={'lane':lane,'title':TITLES.get(lane,lane.title()+' lane'),'clips':clips}
+    os.makedirs(os.path.join(ROOT,'tools/showcase/lanes'),exist_ok=True)
+    p=os.path.join(ROOT,'tools/showcase/lanes/%s.json'%lane);json.dump(out,open(p,'w'),indent=1,ensure_ascii=False)
+    pub=[{'as':'index.html','path':os.path.join(ROOT,'tools/showcase/lane.html')},{'as':'lane.json','path':p}]
+    pub+=[{'as':c['file'],'path':os.path.join(CLIPS,c['file'])} for c in files]
+    return out,pub
+if __name__=='__main__':
+    if len(sys.argv)>2:TAGS=set(sys.argv[2].split(','))  # optional: only these tags (e.g. the clips this chat made)
+    out,pub=build(sys.argv[1])
+    print(json.dumps(pub))
+    print('# %d clips, %d question cards'%(sum(1 for c in out['clips'] if c.get('file')),sum(1 for c in out['clips'] if not c.get('file'))),file=sys.stderr)

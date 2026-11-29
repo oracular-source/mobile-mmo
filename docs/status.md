@@ -4,7 +4,7 @@
 
 **Live version: v0.216** (Nov 28, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
-**Showcases (Nov 28):** working showcase = every clip (artifact "Ashfen Hollow working showcase"); public showcase = curated reel (artifact "Ashfen Hollow", page `tools/showcase/public/index.html`), all picks re-filmed clean (no names, no numbers). **Showcase video draft 1** (31 s, `tools/showcase/reel.py video`) on the working showcase: owner to watch and bring notes; research in `docs/research/showcase.md`.
+**Showcases (Nov 28):** **each lane has its own showcase now** (owner: the big one got too heavy): `tools/showcase/lane.py <lane>`, slugs in `tools/showcase/lanes.json`; Character lane showcase is up, other lanes build theirs on their next push and send that link. Working showcase = full archive of every clip (artifact "Ashfen Hollow working showcase"); public showcase = curated reel (artifact "Ashfen Hollow", page `tools/showcase/public/index.html`), all picks re-filmed clean (no names, no numbers). **Showcase video draft 1** (31 s, `tools/showcase/reel.py video`) on the working showcase: owner to watch and bring notes; research in `docs/research/showcase.md`.
 
 **App icon (Nov 28):** v0.203 new icon, option E (Necromancer and his skeleton); owner to re-add the home-screen shortcut and look.
 
