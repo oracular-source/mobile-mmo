@@ -1,5 +1,198 @@
 [
  {
+  "file": "v0.220-draft4-closeup-trot-chestnut.gif",
+  "title": "Chestnut trot close-up (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Owner notes on draft 3: the tail now bounces with the body (it rises and drops with it, the tip landing a beat later, no side-to-side swing of its own); the mane is three pixels thick and solid, no coat showing through; the white blaze moves with the head so the nose stays white in every frame."
+ },
+ {
+  "file": "v0.220-draft4-closeup-trot.gif",
+  "title": "Bay trot close-up (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Same fixes on the bay: tail bouncing with the body, thick solid mane."
+ },
+ {
+  "file": "v0.220-draft4-closeup-walk.gif",
+  "title": "Walk close-up (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "The walk with the same fixes: the tail dips and lifts with the body a frame late, solid mane, blaze held."
+ },
+ {
+  "file": "v0.220-draft4-horse-chestnut.gif",
+  "title": "Chestnut: stand, walk, trot, graze (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Full loop with the draft 4 fixes."
+ },
+ {
+  "file": "v0.220-draft4-horse-bay.gif",
+  "title": "Bay: stand, walk, trot, graze (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Full loop with the draft 4 fixes."
+ },
+ {
+  "file": "v0.220-draft4-horse-grey.gif",
+  "title": "Grey: stand, walk, trot, graze (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Full loop with the draft 4 fixes."
+ },
+ {
+  "file": "v0.220-draft4-ridden-druid.gif",
+  "title": "Druid trotting (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+ },
+ {
+  "file": "v0.220-draft4-ridden-warrior.gif",
+  "title": "Warrior trotting (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+ },
+ {
+  "file": "v0.220-draft4-ridden-paladin.gif",
+  "title": "Paladin trotting (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+ },
+ {
+  "file": "v0.220-draft4-ridden-shadowknight.gif",
+  "title": "Shadow Knight trotting (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+ },
+ {
+  "file": "v0.220-draft4-ridden-rogue.gif",
+  "title": "Rogue trotting (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+ },
+ {
+  "file": "v0.220-draft4-ridden-necro.gif",
+  "title": "Necromancer trotting (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+ },
+ {
+  "file": "v0.220-draft4-ridden-ranger.gif",
+  "title": "Ranger trotting (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+ },
+ {
+  "file": "v0.220-draft4-ridden-cleric.gif",
+  "title": "Cleric trotting (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+ },
+ {
+  "file": "v0.220-draft4-ridden-enchanter.gif",
+  "title": "Enchanter trotting (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+ },
+ {
+  "file": "v0.220-draft4-ridden-wizard.gif",
+  "title": "Wizard trotting (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+ },
+ {
+  "file": "v0.220-draft4-ridden-magician.gif",
+  "title": "Magician trotting (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+ },
+ {
+  "file": "v0.220-draft4-ridden-shaman.gif",
+  "title": "Shaman trotting (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+ },
+ {
+  "file": "v0.220-draft4-ridden-monk.gif",
+  "title": "Monk trotting (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+ },
+ {
+  "file": "v0.220-draft4-ridden-bard.gif",
+  "title": "Bard trotting (draft 4)",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+ },
+ {
+  "title": "Horses draft 4: ready to build?",
+  "version": "v0.220 draft 4",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Your draft 3 notes are done (tail bounce, thick mane, white nose).",
+  "ask": [
+   "Anything left on the horses, or build it in? (paddock horses, horses at the stable doors, the dev mount on the new horse with each class's seat, trot when mounted)",
+   "Size: keep about player height at the shoulder?",
+   "Coats and the purple-and-gold saddle OK?"
+  ]
+ },
+ {
   "file": "v0.222-shadowknight-hack.gif",
   "title": "Shadow Knight hacks down",
   "version": "v0.222",

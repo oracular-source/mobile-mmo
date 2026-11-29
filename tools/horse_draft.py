@@ -70,6 +70,7 @@ def body(pose):
     neck_dn = pose.get('neck') == 'graze'
     if not neck_dn:
         hy = -1 if pose.get('neck') == 'alert' else 0
+        P['ady'] = hy
         P['neck'] = poly([(17.4, 8.6), (20.0, 5.4), (22.8, 2.8 + hy), (25.4, 1.8 + hy), (27.0, 4.6 + hy), (25.6, 8.0), (24.6, 12.8), (20.5, 13.0)])
         P['head'] = poly([(24.4, 1.6 + hy), (26.6, 1.0 + hy), (28.4, 3.0 + hy), (32.0, 7.2 + hy), (32.0, 9.0 + hy), (30.2, 9.8 + hy), (27.2, 7.8 + hy), (25.4, 6.4 + hy)])
         ear = (25 if not pose.get('ear') else 24, -1 + hy)
@@ -90,9 +91,9 @@ def body(pose):
         P['muzzle'] = {(28, 22), (29, 22), (30, 21)}
         P['jaw'] = {(26, 19)}
         P['crest'] = range(18, 28)
-    sw = pose.get('tail', 0); lt = pose.get('lift', 0); tp = pose.get('tip', 0)
+    sw = pose.get('tail', 0); lt = pose.get('lift', 0); tp = pose.get('tip', 0); ty = pose.get('tipy', 0)   # ty: the tail's lag behind the body bob (owner: bounce with the body)
     # tail: the dock comes off the rump, the hair falls in a curve; lift carries it out (trot), the tip trails behind (follow-through)
-    mid = (2.8 - sw - lt * 0.8, 12.0 - lt * 1.4); low = (2.4 - sw * 1.6 - lt * 1.6 + tp, 17.0 - lt * 2.2)
+    mid = (2.8 - sw - lt * 0.8, 12.0 - lt * 1.4 + ty * 0.5); low = (2.4 - sw * 1.6 - lt * 1.6 + tp, 17.0 - lt * 2.2 + ty * 1.6)
     P['tail'] = line((4.6, 8.6), mid, 2) | line(mid, low, 2) | line(low, (low[0] + 0.6 + tp, low[1] + 2.4 - lt * 0.4), 1)
     # legs: near pair (front + hind on our side) and far pair (darker, one pixel behind)
     legs = {'near': set(), 'far': set(), 'hoof': set(), 'hooffar': set()}
@@ -108,7 +109,7 @@ def body(pose):
     def sh(px, d): return {(x, y + d) for (x, y) in px} if d else px
     for k in ('body', 'tail'): P[k] = sh(P[k], by)
     for k in ('neck', 'head', 'ear', 'forelock', 'eye', 'nostril', 'muzzle', 'jaw'): P[k] = sh(P[k], by + hy)
-    P['crest_dy'] = by + hy
+    P['crest_dy'] = by + hy; P['hdy'] = by + hy
     P['mf'] = pose.get('mf')     # mane flow frame (None = still)
     P.update(legs)
     return P
@@ -150,12 +151,14 @@ def paint(P, coat, tack=None):
     mane = set()
     for x in P['crest']:
         col = sorted(y for (X, y) in P['neck'] if X == x)
-        if col: mane |= {(x, col[0]), (x, col[0] + 1)} if len(col) > 3 else {(x, col[0])}
+        if col: mane |= {(x, y) for y in col[:3]} if len(col) > 4 else {(x, y) for y in col[:2]}   # thick and solid: no coat showing through (owner)
     if P.get('mf') is not None:   # flowing mane: a few strands stand off the crest and the wave travels back toward the withers
         mane |= {(x - 1, y - 1) for (x, y) in mane if (x + P['mf']) % 3 == 0 and (x - 1, y - 1) not in P['neck'] and y == min(yy for (xx, yy) in mane if xx == x)}
     put(P['ear'], C['c']); put(mane, C['M']); put({(x, y - 1) for (x, y) in mane if x % 2 and (x, y - 1) not in P['neck']}, C['Mh']); put(P['forelock'], C['M'])
     if C['b']:   # a blaze: one stripe from the forehead down the front of the face to the nose
-        put({p for p in (line((27, 1.6), (31.2, 7.2)) if not pose_graze(P) else line((27.2, 15.6), (28.8, 20.6))) if p in P['head']}, C['b'])
+        bl = line((27, 1.6), (31.2, 7.2)) if not pose_graze(P) else line((27.2, 15.6), (28.8, 20.6))
+        dy = P.get('hdy', 0) + P.get('ady', 0)
+        put({(x, y + dy) for (x, y) in bl if (x, y + dy) in P['head']}, C['b'])   # moves with the head so the nose stays white (owner)
     put(P['jaw'], C['c']); put(P['muzzle'], C['n']); put(P['nostril'], '#0b0a0f'); put(P['eye'], '#0b0a0f')
     if coat == 'grey':   # a few dapples on the barrel and rump
         put({(x, y) for (x, y) in P['body'] if (x * 7 + y * 3) % 11 == 0 and 10 <= y <= 13}, C['c'])
@@ -228,12 +231,12 @@ WALK_HY = [1, 0, 0, 0, 1, 0, 0, 0]          # the head nods as each front foot l
 def walk_pose(i):
     t = i / 8
     return dict(ph=walk_phases(8)[i], by=WALK_BY[i], hy=WALK_HY[(i + 7) % 8] if False else WALK_HY[i],
-                tail=0.7 * math.sin(2 * math.pi * (t - 0.15)), tip=round(0.6 * math.sin(2 * math.pi * (t - 0.35))), mf=i)
+                tipy=WALK_BY[(i + 7) % 8] - WALK_BY[i] + (WALK_BY[(i + 7) % 8] * 0.6), mf=i)   # the tail rides the body bob a frame late
 TROT_BY = [0, -1, 0, 0, -1, 0]               # up in the moment of suspension, down as the diagonal pair lands
 def trot_pose(i):
     t = i / 6
     return dict(ph=(t, (t + .5) % 1, (t + .5) % 1, t), gait=dict(stride=3.2, lift=3.0, st=0.45), by=TROT_BY[i], hy=-TROT_BY[(i + 5) % 6] if TROT_BY[(i + 5) % 6] else 0,
-                tail=0.4 * math.sin(4 * math.pi * t), lift=1, tip=(1 if TROT_BY[(i + 5) % 6] else 0), mf=i * 2)
+                lift=1, tipy=1.6 * (TROT_BY[(i + 5) % 6] - TROT_BY[i]) - 0.6 * TROT_BY[i], mf=i * 2)   # tail flips up as the body drops, settles as it lifts
 
 def frames(coat, tack=None):
     F = {}

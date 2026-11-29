@@ -3,6 +3,199 @@
  "title": "Mounts lane",
  "clips": [
   {
+   "file": "v0.220-draft4-closeup-trot-chestnut.gif",
+   "title": "Chestnut trot close-up (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Owner notes on draft 3: the tail now bounces with the body (it rises and drops with it, the tip landing a beat later, no side-to-side swing of its own); the mane is three pixels thick and solid, no coat showing through; the white blaze moves with the head so the nose stays white in every frame."
+  },
+  {
+   "file": "v0.220-draft4-closeup-trot.gif",
+   "title": "Bay trot close-up (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Same fixes on the bay: tail bouncing with the body, thick solid mane."
+  },
+  {
+   "file": "v0.220-draft4-closeup-walk.gif",
+   "title": "Walk close-up (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "The walk with the same fixes: the tail dips and lifts with the body a frame late, solid mane, blaze held."
+  },
+  {
+   "file": "v0.220-draft4-horse-chestnut.gif",
+   "title": "Chestnut: stand, walk, trot, graze (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Full loop with the draft 4 fixes."
+  },
+  {
+   "file": "v0.220-draft4-horse-bay.gif",
+   "title": "Bay: stand, walk, trot, graze (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Full loop with the draft 4 fixes."
+  },
+  {
+   "file": "v0.220-draft4-horse-grey.gif",
+   "title": "Grey: stand, walk, trot, graze (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Full loop with the draft 4 fixes."
+  },
+  {
+   "file": "v0.220-draft4-ridden-druid.gif",
+   "title": "Druid trotting (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+  },
+  {
+   "file": "v0.220-draft4-ridden-warrior.gif",
+   "title": "Warrior trotting (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+  },
+  {
+   "file": "v0.220-draft4-ridden-paladin.gif",
+   "title": "Paladin trotting (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+  },
+  {
+   "file": "v0.220-draft4-ridden-shadowknight.gif",
+   "title": "Shadow Knight trotting (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+  },
+  {
+   "file": "v0.220-draft4-ridden-rogue.gif",
+   "title": "Rogue trotting (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+  },
+  {
+   "file": "v0.220-draft4-ridden-necro.gif",
+   "title": "Necromancer trotting (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+  },
+  {
+   "file": "v0.220-draft4-ridden-ranger.gif",
+   "title": "Ranger trotting (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+  },
+  {
+   "file": "v0.220-draft4-ridden-cleric.gif",
+   "title": "Cleric trotting (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+  },
+  {
+   "file": "v0.220-draft4-ridden-enchanter.gif",
+   "title": "Enchanter trotting (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+  },
+  {
+   "file": "v0.220-draft4-ridden-wizard.gif",
+   "title": "Wizard trotting (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+  },
+  {
+   "file": "v0.220-draft4-ridden-magician.gif",
+   "title": "Magician trotting (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+  },
+  {
+   "file": "v0.220-draft4-ridden-shaman.gif",
+   "title": "Shaman trotting (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+  },
+  {
+   "file": "v0.220-draft4-ridden-monk.gif",
+   "title": "Monk trotting (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+  },
+  {
+   "file": "v0.220-draft4-ridden-bard.gif",
+   "title": "Bard trotting (draft 4)",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Trot with the draft 4 horse (tail bounces with the body, thick mane, blaze held). Seat and leg unchanged."
+  },
+  {
+   "title": "Horses draft 4: ready to build?",
+   "version": "v0.220 draft 4",
+   "date": "2026-11-28",
+   "tag": "Horses",
+   "lane": "mounts",
+   "note": "Your draft 3 notes are done (tail bounce, thick mane, white nose).",
+   "ask": [
+    "Anything left on the horses, or build it in? (paddock horses, horses at the stable doors, the dev mount on the new horse with each class's seat, trot when mounted)",
+    "Size: keep about player height at the shoulder?",
+    "Coats and the purple-and-gold saddle OK?"
+   ]
+  },
+  {
    "file": "v0.220-draft3-closeup-trot.gif",
    "title": "Trot close-up: the whole body moves (draft 3)",
    "version": "v0.220 draft 3",
@@ -185,192 +378,6 @@
     "Size: keep about player height at the shoulder, or a little smaller?",
     "Coats (chestnut, bay, grey) and the purple-and-gold saddle OK?",
     "Then I build it in: paddock horses, stable, and the dev mount on the new horse."
-   ],
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-old-vs-new.gif",
-   "title": "Horses draft 2: today vs new",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Owner notes on draft 1: the knees and hocks were too knobbly. The joint bumps are gone, so the legs taper cleanly from the body to the hoof.",
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-horse-chestnut.gif",
-   "title": "Chestnut (draft 2)",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Cleaner legs, no joint bumps. Otherwise as draft 1.",
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-horse-bay.gif",
-   "title": "Bay (draft 2)",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Cleaner legs, no joint bumps.",
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-horse-grey.gif",
-   "title": "Grey (draft 2)",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Cleaner legs, no joint bumps.",
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-saddled.gif",
-   "title": "Saddled chestnut (draft 2)",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Cleaner legs; tack unchanged.",
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-ridden-druid.gif",
-   "title": "Druid riding (draft 2)",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Unchanged seat (owner OK'd), now with the thin dark stirrup and leg colours taken from the trousers' main shade.",
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-ridden-warrior.gif",
-   "title": "Warrior riding (draft 2)",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Unchanged seat (owner OK'd), now with the thin dark stirrup and leg colours taken from the trousers' main shade.",
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-ridden-paladin.gif",
-   "title": "Paladin riding (draft 2)",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Unchanged seat (owner OK'd), now with the thin dark stirrup and leg colours taken from the trousers' main shade.",
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-ridden-shadowknight.gif",
-   "title": "Shadow Knight riding (draft 2)",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Leg one row shorter (owner: too long).",
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-ridden-rogue.gif",
-   "title": "Rogue riding (draft 2)",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Leg reshaped: one step forward at the thigh, then straight down (it zig-zagged before), in the trousers' main colour.",
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-ridden-necro.gif",
-   "title": "Necromancer riding (draft 2)",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Robe now drapes over the thigh, shorter leg, and a thin dark stirrup instead of the bright bar that made it look like a horse hoof.",
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-ridden-ranger.gif",
-   "title": "Ranger riding (draft 2)",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Unchanged seat (owner OK'd), now with the thin dark stirrup and leg colours taken from the trousers' main shade.",
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-ridden-cleric.gif",
-   "title": "Cleric riding (draft 2)",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Unchanged seat (owner OK'd), now with the thin dark stirrup and leg colours taken from the trousers' main shade.",
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-ridden-enchanter.gif",
-   "title": "Enchanter riding (draft 2)",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Unchanged seat (owner OK'd), now with the thin dark stirrup and leg colours taken from the trousers' main shade.",
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-ridden-wizard.gif",
-   "title": "Wizard riding (draft 2)",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Unchanged seat (owner OK'd), now with the thin dark stirrup and leg colours taken from the trousers' main shade.",
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-ridden-magician.gif",
-   "title": "Magician riding (draft 2)",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Unchanged seat (owner OK'd), now with the thin dark stirrup and leg colours taken from the trousers' main shade.",
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-ridden-shaman.gif",
-   "title": "Shaman riding (draft 2)",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Unchanged seat (owner OK'd), now with the thin dark stirrup and leg colours taken from the trousers' main shade.",
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-ridden-monk.gif",
-   "title": "Monk riding (draft 2)",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Leg one row shorter (owner: a little long).",
-   "lane": "mounts"
-  },
-  {
-   "file": "v0.216-draft2-ridden-bard.gif",
-   "title": "Bard riding (draft 2)",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Leg one row shorter (owner: a little too long).",
-   "lane": "mounts"
-  },
-  {
-   "title": "Horses draft 2: what's left",
-   "version": "v0.216 draft 2",
-   "date": "2026-11-28",
-   "tag": "Horses",
-   "note": "Draft 1 notes done: joints, Shadow Knight, Rogue, Necromancer, Monk, Bard. Still open from draft 1:",
-   "ask": [
-    "Size: keep the horse about player height at the shoulder, or a little smaller?",
-    "Coats: chestnut, bay, grey OK?",
-    "Saddle: purple blanket with gold trim, or plain brown?",
-    "Walk pace OK for 1.6x speed, or trot?",
-    "Anything else before I build it into the game (paddock horses, the stable and the dev mount)?"
    ],
    "lane": "mounts"
   }
