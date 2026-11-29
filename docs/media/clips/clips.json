@@ -1,5 +1,107 @@
 [
  {
+  "file": "v0.211-draft-old-vs-new.gif",
+  "title": "Horses: today vs draft 1",
+  "version": "v0.211 draft",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Left: today's paddock horse (two-frame walk). Right: draft 1, a bit bigger so it sits right next to a player, with a real four-beat walk (8 frames), an arched neck with a mane, a longer head, a smooth back and light from above like the characters."
+ },
+ {
+  "file": "v0.211-draft-horse-chestnut.gif",
+  "title": "Chestnut (draft 1)",
+  "version": "v0.211 draft",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Stands and flicks an ear, swishes its tail, walks, then grazes. Now with a flaxen (pale gold) mane and tail and a white blaze down the face so it reads at a glance."
+ },
+ {
+  "file": "v0.211-draft-horse-bay.gif",
+  "title": "Bay (draft 1)",
+  "version": "v0.211 draft",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Same loop. Brown body with black mane, tail and lower legs, the classic bay look."
+ },
+ {
+  "file": "v0.211-draft-horse-grey.gif",
+  "title": "Grey (draft 1)",
+  "version": "v0.211 draft",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Same loop. Light grey with a few dapples on the barrel and a darker grey mane and tail."
+ },
+ {
+  "file": "v0.211-draft-saddled.gif",
+  "title": "Saddled chestnut (draft 1)",
+  "version": "v0.211 draft",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "The riding tack on its own: a small saddle behind the withers with a raised back and front, the wizard's purple blanket with a gold edge, a girth strap, an empty stirrup, and a bridle with a bit."
+ },
+ {
+  "file": "v0.211-draft-ridden-wizard.gif",
+  "title": "Wizard riding (draft 1)",
+  "version": "v0.211 draft",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "The real Wizard picture from the game seated in the saddle, one leg astride down the horse's side with his boot in the stirrup, reins from his hand to the bit, bobbing a pixel with the walk."
+ },
+ {
+  "file": "v0.211-draft-ridden-warrior.gif",
+  "title": "Warrior riding (draft 1)",
+  "version": "v0.211 draft",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Same seat on a different body, to check it works for every class."
+ },
+ {
+  "file": "v0.211-draft-ridden-druid.gif",
+  "title": "Druid riding (draft 1)",
+  "version": "v0.211 draft",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Same seat."
+ },
+ {
+  "file": "v0.211-draft-ridden-rogue.gif",
+  "title": "Rogue riding (draft 1)",
+  "version": "v0.211 draft",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Same seat."
+ },
+ {
+  "file": "v0.211-draft-ridden-paladin.gif",
+  "title": "Paladin riding (draft 1)",
+  "version": "v0.211 draft",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Same seat."
+ },
+ {
+  "file": "v0.211-draft-ridden-bard.gif",
+  "title": "Bard riding (draft 1)",
+  "version": "v0.211 draft",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Same seat."
+ },
+ {
+  "title": "Horses draft 1: questions",
+  "version": "v0.211 draft",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Answer any of these in chat (keep / change / skip is fine).",
+  "ask": [
+   "Size: the new horse is bigger than today's, about as tall at the shoulder as a player. Keep this size, or a little smaller?",
+   "Coats: chestnut with a flaxen mane and blaze, bay with black points, dapple grey. Keep all three, or change any?",
+   "Saddle: keep the wizard's purple blanket with gold trim, or plain leather and brown?",
+   "Rider: does the seat read (leg astride, boot in the stirrup, reins to the hand)? Sit further forward or back?",
+   "Walk: is the 8-frame walk the right pace for 1.6x speed, or should a mounted horse trot (faster legs)?"
+  ]
+ },
+ {
   "file": "v0.212-gleam-bard.gif",
   "title": "Rapier lands at its tip",
   "version": "v0.212",
