@@ -17,15 +17,15 @@ MAPS.crossroads = {
     'TTTTTTTTTT,TTTTTTT,TTTT,,==,,,,,,,,,,,,~~~~~~~,,',
     'TTTTTTTTTTTbTTTTTTTTTT,,,==,,,b,,,,~~~~~~~,,,,,,',
     'TTTTTT,,b,,,,,T,,TT,,,,,,==,,,~~~~~~~~~,,,,,,,,,',
-    'T,TT,,,,,,,,,,,,,,ww,,,,,HH~~~~~~~~,,T,,,,,,,,,,',
-    ',TT,,,,,,,,,,,w,,,,w,~~~~HH~~~,,,,,,,,,,,~~,,,TT',
-    'TTT,,,,,,,w,w,wwww~~~~~~~==,,,,,,b,,,T,,,~~,:,,T',
-    'TT,,w,w,w,,www~~~~~~~,T,,==,,T,T,TTTTTT,,,,,:,,,',
-    'wwww,,www~~~~~~~~~,,,,,,,==,,,,TTTTTTT,,,,,:T,,T',
-    'T,,w~~~~~~~~~~wwww,,,,,,,==,,,TTT,TTTTTT,,,:TTTT',
-    '~~~~~~~~~w,,ww,,,,,,Tb,T,==,,,TTTTTTTTTT,,:,,TTT',
-    '~~~~wwwww,,,,,,,,TTTTT,T,==,,,TTTTTTTTTT,,:,,,TT',
-    'wwb,,,,,,TT,,TTTTTTTTT,,,==,,,TT,TTTTTTT,:,,,TTT',
+    'T,TT,,,,,,,,,,,,,,ww,,,,,HH~~~~~~~~,,,,,b,T,,,TT',
+    ',TT,,,,,,,,,,,w,,,,w,~~~~HH~~~,,,,,,,TTbTTFbTTTT',
+    'TTT,,,,,,,w,w,wwww~~~~~~~==,,,,,,b,,ff,,,,,,ffTT',
+    'TT,,w,w,w,,www~~~~~~~,T,,==,,T,T,TTT,,~~~~w,,OTT',
+    'wwww,,www~~~~~~~~~,,,,,,,==,,,,TTTTTw~~~~~~vv,TT',
+    'T,,w~~~~~~~~~~wwww,,,,,,,==,,,TTT,TT,~~~~~wv,vTT',
+    '~~~~~~~~~w,,ww,,,,,,Tb,T,==,,,TTTTTT,w~~~w,vv,TT',
+    '~~~~wwwww,,,,,,,,TTTTT,T,==,,,TTTTTTf,,f,,:,,OTT',
+    'wwb,,,,,,TT,,TTTTTTTTT,,,==,,,TT,TTTb,,,,,:,bbTT',
     ',,,,,TTTTTTT,TTTTT,TTT,,,==,,,T,TTT,T,,,,:,,TTTT',
     'TTTTTTTTT,,,TTTTTTTTTT,,,==,,,TTTT,T,,,,:,,,bTTT',
     'T,TTT,T,,,,,TTTTTTTTTT,,,==,,,TT,,,bT,,:,,,,,,TT',
@@ -98,8 +98,8 @@ spawn rat 1-2 15 34
 spawn rat 2 3 33
 spawn rat 1-2 33 35
 spawn rat 1-2 31 37
-spawn rat 2-3 42 15
-spawn beetle 3 43 17
+spawn rat 2-3 44 21   # v0.212: moved out of Ironshell's glade
+spawn beetle 3 45 8   # v0.212: beetles stay on the creek side, out of Ironshell's glade
 spawn beetle 2 6 10
 spawn beetle 3 36 6
 # small stories and wear (heart pass, v0.59)
@@ -130,13 +130,19 @@ critter firefly 33 8 4
 critter rabbit 9.5 22.5
 critter rabbit 33.5 34.5
 critter rabbit 14 36.5
-critter rabbit 41.5 16.5
+critter rabbit 37.5 18.4
 # secret: a chest at the end of a deer trail in the south-west woods
 chest 5 38
 # Ironshell (v0.132, owner, Nov 27): the big mossy beetle lives on his own in the far north-east corner, where the old path
 # up to the chapel used to go; the path now ends in a little glade with a pond. Always home (a named, not a rare).
-named ironshell 3 43 10
-critter frog 43.4 12.4
+# v0.212 (owner, Nov 28: the pond read as a puddle by the creek): a real glade behind a line of trees, a bigger pond set
+# back from the creek, his mossy bed and shed shell on the east bank, the sinkhole path fading in at the south edge.
+named ironshell 3 44 15
+obj old_shell 42 13   # his shed shell and the fish he ate, on the bank between the pond and his bed
+critter frog 42.4 13.6
+critter frog 36.6 15.4
+critter frog 41.4 17.3
+critter firefly 40 14 3
 label 24 24 Crossroads
 label 40 19 Sinkhole
 label 25 9 Old bridge

@@ -2252,6 +2252,26 @@ function drawObj(g,R,o){
     R(X+1,Y+9,4,3,AP.out);R(X+2,Y+9,2,2,AP.bouldHi);R(X+8,Y+9,4,3,AP.out);R(X+9,Y+9,2,2,AP.bould);
     R(X+2,Y+3,9,7,AP.out);R(X+3,Y+4,7,5,'#24222a');R(X+3,Y+4,7,1,'#3e3a46');R(X+5,Y+2,3,1,AP.out); // pot and its handle
     [[11,10,0],[13,12,1]].forEach(([x,y,full])=>{R(X+x-1,Y+y-1,4,4,AP.out);R(X+x,Y+y,2,2,'#8d8692');R(X+x,Y+y,2,1,full?'#3a2a1e':'#b8b2bc')});return}
+  if(k==='old_shell'){
+    // Ironshell's corner (v0.212): an old shell he grew out of, lying empty on the bank: an oval dome with his centre seam,
+    // the two wing covers split apart at the back so the dark hollow shows, furred with moss. Beside it (pond side), three
+    // fish picked clean: he eats from the pond. Shell colours match his sprite (RARE_PAL.ironshell).
+    const c='#454b40',C='#7d8670',m='#55733d',B=AP.bone,D=AP.boneDk,x0=X+11;
+    shadow(x0,Y+12,20,3);
+    // oval dome: row widths top to bottom
+    const w=[8,14,18,20,20,20,18,14];
+    w.forEach((n,i)=>{const l=x0+10-n/2;R(l-1,Y+3+i,n+2,1,AP.out)});R(x0+6,Y+2,8,1,AP.out);R(x0+3,Y+11,14,1,AP.out);
+    w.forEach((n,i)=>{const l=x0+10-n/2;R(l,Y+3+i,n,1,i<2?C:c)});
+    R(x0+4,Y+4,4,2,C);R(x0+13,Y+4,3,1,C);                                     // light on the shoulders of the dome
+    // the seam, parted into a V toward the back (bottom): dark hollow between the two covers
+    R(x0+9,Y+3,2,2,AP.out);R(x0+8,Y+5,4,2,'#15131a');R(x0+7,Y+7,6,3,'#15131a');R(x0+6,Y+10,8,1,'#15131a');
+    R(x0+7,Y+5,1,5,AP.out);R(x0+12,Y+5,1,5,AP.out);
+    R(x0+3,Y+8,1,1,AP.out);R(x0+16,Y+6,1,2,AP.out);                            // old cracks
+    R(x0+14,Y+3,3,2,m);R(x0+2,Y+6,3,1,m);R(x0+15,Y+8,2,1,m);R(x0+4,Y+3,2,1,m);R(x0+15,Y+3,1,1,AP.mossHi);
+    // three fish skeletons on the pond side: head, spine with ribs, forked tail
+    [[1,4],[3,9],[0,12]].forEach(([x,y],i)=>{const fx=X+x;R(fx+1,Y+y,6,1,i===1?D:B);R(fx,Y+y-1,2,3,B);R(fx,Y+y,1,1,AP.out);
+      R(fx+7,Y+y-1,1,1,B);R(fx+7,Y+y+1,1,1,B);for(let r=2;r<7;r+=2){R(fx+r,Y+y-1,1,1,D);R(fx+r,Y+y+1,1,1,D)}});
+    return}
   if(k==='toadstools'){
     // A ring of pale toadstools where something rots under the needles.
     [[3,10],[6,7],[10,6],[13,9],[11,12],[5,13]].forEach(([x,y],i)=>{R(X+x,Y+y,1,2,'#d8d0b8');R(X+x-2,Y+y-2,5,2,AP.out);R(X+x-1,Y+y-2,3,1,i%3?AP.fungus:'#d8b890');R(X+x-1,Y+y-1,3,1,AP.fungusDk)});return}
