@@ -1,15 +1,12 @@
 [
  {
-  "title": "Questions: v0.217 gear looks",
-  "version": "v0.217",
+  "file": "v0.220-magician-cast.gif",
+  "title": "Magician cast: staff clears the hat",
+  "version": "v0.220",
   "date": "2026-11-28",
-  "tag": "Questions",
+  "tag": "Character",
   "lane": "character",
-  "ask": [
-   "Do the off hands read on the phone at real size, especially the Enchanter's pendulum, which is small on his dark robe?",
-   "Do the blue legs feel like a small real upgrade without being too much?",
-   "Is the Magician's cast (staff up, book down) right?"
-  ]
+  "note": "Owner (Nov 28): on the cast the raised staff hid behind his tall hat. It now leans out 20 degrees so the top shows past the hat; the spell glow follows the staff top. Standing and the book stay as v0.217."
  },
  {
   "file": "v0.217-gear-looks.gif",

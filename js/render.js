@@ -163,7 +163,8 @@ function withOff(im,O,fi){if(!O)return im;const back=O.mode==='back',a=back?(im.
 // Every frame of a player picture with the off hand on: standing, steps, and each pose (with its walking-leg versions).
 function offAll(im,O){if(!O)return im;const o=withOff(im,O,0);o.ax=im.ax;o.fo=im.fo;o.steps=im.steps.map((st,i)=>withOff(st,O,i?3:1));o.poses={};
   Object.keys(im.poses||{}).forEach(k=>{o.poses[k]=im.poses[k].map((p,i)=>{const a=withOff(p.im,O,0),dx=(a.pad||0)-(p.im.pad||0);
-    return{im:a,ax:p.ax+dx,tip:p.tip?[p.tip[0]+dx,p.tip[1]+(a.dt||0)]:null,legs:p.legs.map((l,j)=>withOff(l,O,[0,1,3][j]))}})});
+    const sh=q=>q?[q[0]+dx,q[1]+(a.dt||0)]:null;
+    return{im:a,ax:p.ax+dx,tip:sh(p.tip),head:sh(p.head),legs:p.legs.map((l,j)=>withOff(l,O,[0,1,3][j]))}})});
   return o}
 function mkRags(id,wid,lk,off,ol){
   // v0.68: the hand-drawn 15x18 look when there is one (all 14 classes); the 20x24 shrink below stays as a fallback.
@@ -253,7 +254,8 @@ function armed(im,pf,cls,wid){const type=ITEMS[wid].wt,look=ITEMS[wid].look,T=WE
   Object.keys(im.poses).forEach(k=>{o.poses[k]=im.poses[k].map((p,i)=>{const m=pf.pg&&pf.pg[k]&&pf.pg[k][i],a=withWeapon(p.im,m,wp,bw);
     // tip: the top of the weapon (grip spot moved up by the grip row; poses hold it upright), where the channel glow sits
     const r=m&&(m[2]||0)*Math.PI/180; // head: where the weapon's head really is at its angle (the gleam and tip impacts use it, owner v0.210)
-    return{im:a,ax:p.ax+(a.pad||0),tip:m?[m[0]+(a.pad||0),m[1]+(a.h-p.im.h-(a.by||0))-L[1]]:null,head:m?[m[0]+(a.pad||0)+Math.round(Math.sin(r)*L[1]),m[1]+(a.h-p.im.h-(a.by||0))-Math.round(Math.cos(r)*L[1])]:null,legs:p.legs.map(l=>withWeapon(l,m,wp,bw))}})});
+    const an=m&&k==='cast'?(m[2]||0)*Math.PI/180:0; // a leaning staff on a cast (the Magician, 20 degrees): the channel glow follows its top
+    return{im:a,ax:p.ax+(a.pad||0),tip:m?[m[0]+(a.pad||0)+Math.round(Math.sin(an)*L[1]),m[1]+(a.h-p.im.h-(a.by||0))-Math.round(Math.cos(an)*L[1])]:null,head:m?[m[0]+(a.pad||0)+Math.round(Math.sin(r)*L[1]),m[1]+(a.h-p.im.h-(a.by||0))-Math.round(Math.cos(r)*L[1])]:null,legs:p.legs.map(l=>withWeapon(l,m,wp,bw))}})});
   return o}
 // Walk cycle for pictures that have step frames: stand, left foot up, stand, right foot up (body rises on steps).
 // Copy the walk frame's legs (bottom 5 rows, standing columns 0-10) into a pose frame; sh = pose column minus standing column.

@@ -271,6 +271,7 @@ def make(id):
         if id=='bard' and name in BARD_GRIP:cs=[(r,BARD_GRIP[name][i]) for i,(r,_) in enumerate(cs)]
         if id=='shaman' and name in SPEAR_GRIP:cs=[(r,SPEAR_GRIP[name][i]) for i,(r,_) in enumerate(cs)]
         if id in MACE_ANG and name=='main':cs=[(r,m and [m[0],m[1],MACE_ANG[id][i]]) for i,(r,m) in enumerate(cs)]
+        if id=='magician' and name=='cast':cs=[(r,m and [m[0],m[1],20]) for r,m in cs]   # owner (Nov 28): the raised staff hid behind his hat; it leans out 20 degrees
         if id=='ranger' and name=='main':cs[0]=(cs[0][0],cs[0][1]+list(RANGER_DH))   # draw frame: + the string hand
         o['p'][name]=[grid(r) for r,_ in cs];o['x'][name]=[mid+sh for _,sh in fr];o['pg'][name]=[o1(m) for _,m in cs]
     e=empty_set(id,d,poses,idle)
