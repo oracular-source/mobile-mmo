@@ -1,5 +1,32 @@
 [
  {
+  "file": "v0.209-impact-warrior.gif",
+  "title": "Sword: crescent slash mark",
+  "version": "v0.209",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner: the straight cut read as part of the sword. Now a curved slash mark sweeps down across the body, bowing away from you, white over a dark edge."
+ },
+ {
+  "file": "v0.209-impact-shaman.gif",
+  "title": "Spear: round puncture",
+  "version": "v0.209",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner: the small hole read as a square. Now hand-placed round rims: a tiny plus (reads as a dot) for a normal jab, a 5x5 circle for big, 7x7 for the biggest."
+ },
+ {
+  "title": "Impacts take 3: questions",
+  "version": "v0.209",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Answer in the chat.",
+  "ask": [
+   "Does the sword slash mark read as a cut on the enemy now?",
+   "Spear puncture round enough at every size?"
+  ]
+ },
+ {
   "tag": "Draft: legs 2",
   "version": "v0.206 legs draft 2, questions",
   "date": "2026-11-28",
