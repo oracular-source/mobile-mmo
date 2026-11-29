@@ -239,7 +239,12 @@ const KEY_DROPS={tunnel:{trat:'severed_paw',brat:'severed_paw'},crypt:{cskel:'cr
 const KEY_CHANCE=0.1;
 // Hidden chests (v0.32): each opening rolls one piece of gear your class can use. Chance of uncommon and rare by area (the rest is common), plus copper.
 // Deeper areas pay better. An opened chest fills again after CHEST_REFILL seconds.
-const CHEST_ODDS={crossroads:{unc:0.3,rare:0,cu:5},rat_tunnel:{unc:0.5,rare:0.05,cu:10},graveyard:{unc:0.55,rare:0.08,cu:14},crypt:{unc:0.6,rare:0.12,cu:16},wolfwood:{unc:0.6,rare:0.12,cu:20},chapel:{unc:0.65,rare:0.15,cu:26},dungeon1:{unc:0.75,rare:0.25,cu:34}};
+// lv (v0.214): the item level of what a chest gives, about the area's mob level.
+const CHEST_ODDS={crossroads:{unc:0.3,rare:0,cu:5,lv:2},rat_tunnel:{unc:0.5,rare:0.05,cu:10,lv:4},graveyard:{unc:0.55,rare:0.08,cu:14,lv:5},crypt:{unc:0.6,rare:0.12,cu:16,lv:6},wolfwood:{unc:0.6,rare:0.12,cu:20,lv:9},chapel:{unc:0.65,rare:0.15,cu:26,lv:12},dungeon1:{unc:0.75,rare:0.25,cu:34,lv:15}};
+// Item levels (v0.214, owner Nov 28): a gear item's stats grow with the level of what dropped it, so every area has upgrades.
+// Level 1 has lo (40%) of the stats in ITEMS, rising evenly to 100% at cap (14, the end of Zone 1: the Malrec kit is unchanged).
+// Zone 2 raises cap (and the table's numbers become that zone's top). An item with no level (older saves, DEV) has full stats.
+const ILV={lo:0.4,cap:14};
 const CHEST_REFILL=1200; // seconds; v0.154 (owner, Nov 28): 20 min. v0.146 made it an hour (was 10 min); owner wants players decked out and is fine with chest farming
 // Loot feel (v0.97, Items lane, owner Nov 27): fewer drops so each one counts. Normal mobs drop gear rarely (about 1 kill in 30),
 // blues are a highlight, pinks (named items) only come from named and bosses, about 1 in 10 kills, and creep up each kill without one.

@@ -18,7 +18,7 @@ const store={
    The whole save carries one number. When a future release changes how something is saved,
    bump SAVE_VERSION and add a step below that turns the old shape into the new one, so
    players keep their characters instead of losing them. Steps run in order, oldest first. */
-const SAVE_VERSION=5;
+const SAVE_VERSION=6;
 const SAVE_STEPS={
   // 0 → 1 (v0.14.1): saves from before version numbers. Shapes are unchanged; just clear out
   // any value that can't be read (half-written or corrupted) so it can't cause trouble later.
@@ -34,7 +34,10 @@ const SAVE_STEPS={
     store.keys().forEach(k=>{if(k.indexOf('ashfen-inv')!==0)return;const v=store.get(k,null);if(!v||!v.bags)return;
       v.bags.forEach(b=>{if(b&&swap[b.id])b.id=swap[b.id]});Object.keys(v.equip||{}).forEach(sl=>{if(swap[v.equip[sl]])v.equip[sl]=swap[v.equip[sl]]});store.set(k,v)})},
   // 4 → 5 (v0.158, Town 1): a new shared bank ('ashfen-bank'). It starts empty, so old saves need no change.
-  5(){}
+  5(){},
+  // 5 → 6 (v0.214, item levels): worn gear gains inv.lv, bag and bank items b.l (the level of what dropped it). Items with no level
+  // keep their full stats, so old saves need no change: nothing you already own gets weaker.
+  6(){}
 };
 (function upgradeSave(){
   const keys=store.keys();

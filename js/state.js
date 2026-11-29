@@ -32,12 +32,15 @@ const inv=(function(){
 inv.wear=(function(){try{const v=store.get(KEY('inv'),null);return v&&v.wear?v.wear:{}}catch(e){return {}}})();
 // Enchants (v0.100): inv.ench[slot] = the worn item's step (0 to 5); a bag item carries its own as b.e, the same way wear travels.
 inv.ench=(function(){try{const v=store.get(KEY('inv'),null);return v&&v.ench?v.ench:{}}catch(e){return {}}})();
+// Item levels (v0.214): inv.lv[slot] = the worn item's level; a bag or bank item carries its own as b.l. None = full stats.
+inv.lv=(function(){try{const v=store.get(KEY('inv'),null);return v&&v.lv?v.lv:{}}catch(e){return {}}})();
+const ilvMul=l=>{if(!l)return 1;l=Math.max(1,Math.min(ILV.cap,l));return ILV.lo+(1-ILV.lo)*(l-1)/(ILV.cap-1)};
 // The bank (v0.158, Town 1): one shared vault for every character on this phone (alts can pass things along), opened at
 // the banker. 24 slots for now (more bank space is the one thing the game may sell later). Saved apart from the bags.
 const BANK_SIZE=24;
 const bank=(function(){const d={slots:new Array(BANK_SIZE).fill(null)};try{const v=store.get('ashfen-bank',null);if(v&&v.slots)v.slots.forEach((b,i)=>{if(i<BANK_SIZE&&b&&ITEMS[b.id])d.slots[i]=b})}catch(e){}return d})();
 const saveBank=()=>store.set('ashfen-bank',{v:1,slots:bank.slots});
-const saveInv=()=>store.set(KEY('inv'),{v:1,bags:inv.bags,equip:inv.equip,copper:inv.copper,wear:inv.wear,ench:inv.ench});
+const saveInv=()=>store.set(KEY('inv'),{v:1,bags:inv.bags,equip:inv.equip,copper:inv.copper,wear:inv.wear,ench:inv.ench,lv:inv.lv});
 // Starting kit (owner, Nov 28): only the Ranger starts with an item, a frayed no-stat bow, since his arrow skills need one;
 // everyone else starts bare-handed (the Bard whistles his songs). A Ranger with no bow at all (an older save) gets one once.
 const STARTER={ranger:{weapon:'frayedbow'}};
@@ -48,7 +51,7 @@ const hasBow=()=>{const w=inv.equip.weapon;return !!(w&&ITEMS[w]&&ITEMS[w].wt===
   store.set(KEY('starter'),1);saveInv()})();
 const broken=sl=>(inv.wear[sl]||0)>=100;
 const enchMul=e=>1+(e||0)*LOOT.enchStep;           // each step adds a small share of the item's own stats
-const stat=k=>Object.keys(inv.equip).reduce((t,sl)=>t+(broken(sl)?0:(ITEMS[inv.equip[sl]][k]||0)*enchMul(inv.ench[sl])),0);
+const stat=k=>Object.keys(inv.equip).reduce((t,sl)=>t+(broken(sl)?0:(ITEMS[inv.equip[sl]][k]||0)*enchMul(inv.ench[sl])*ilvMul(inv.lv[sl])),0);
 const r1=x=>Math.round(x*10)/10;                     // stats can be fractional with enchants: show one decimal at most
 const enchName=(it,e)=>(e?'+'+e+' ':'')+it.name;
 const enchCls=e=>e>=5?' ench5':e>=3?' ench3':'';     // the glow: faint at +3, strong at +5 (css)
@@ -67,7 +70,8 @@ const wornTrick=key=>myTricks().find(tr=>tr[key]); // e.g. wornTrick('wade') -> 
 // The trick line on an item card, in pink (for your class; blank if it does nothing in your hands).
 const trickLine=it=>{const id=Object.keys(ITEMS).find(k=>ITEMS[k]===it),tr=id&&trickOf(id);return tr?'<br><span style="color:#ff9de2">'+tr.desc+'</span>':''};
 const trickCd=id=>{const tr=myTricks().find(x=>x.cd&&x.on===id);return tr?tr.cd:0};
-const itemStats=(it,e)=>STAT_KEYS.filter(s=>it[s[0]]).map(s=>(s[0]==='ac'?'AC ':s[1]+' +')+r1(it[s[0]]*enchMul(e))).join(' · ');
+const itemStats=(it,e,l)=>STAT_KEYS.filter(s=>it[s[0]]).map(s=>(s[0]==='ac'?'AC ':s[1]+' +')+r1(it[s[0]]*enchMul(e)*ilvMul(l))).join(' · ');
+const lvTag=l=>l?' · Lv '+Math.min(ILV.cap,l):''; // item level on an item card (shown capped: 15 reads as 14's stats)
 // STA: +3 HP per point. WIS: +3 mana per point.
 // Spirit Ward (Shaman buff): +10% max health.
 // What an ability costs at level L (see MANA_GROW in classes.js): its level-1 cost, grown with the class's base mana bar.
