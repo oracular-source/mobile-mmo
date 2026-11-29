@@ -491,27 +491,47 @@ function boltAim(m){if(!m.def)return{x:m.x,y:m.y-6};const img=IMG[m.def.img],h=(
 function isSpellBolt(a){return !!(a&&a.beam&&!a.melee&&!a.shot&&!a.bow)}
 // src: who casts (you, or another player's figure), m: the target (a mob, or a fixed {x,y}). Returns the bolt or null.
 function spellBolt(src,m,col,tier){if(logMute||!m)return null;const P=src.pose,del=P&&P.k==='cast'&&P.t0===time?(P.T||PPOSE.cast)[0]:0;
-  const f={k:'sbolt',src:src,m:m,col:col,tier:tier||0,t:-del,life:9,hold:[],mx:m.x,my:m.y,k0:parts.length,z:zoneId};fxo.push(f);return f}
+  const f={k:'sbolt',src:src,m:m,col:col,tier:tier||0,t:-del,life:9,hold:[],holdF:[],mx:m.x,my:m.y,sx:src.x,sy:src.y,k0:parts.length,f0:floats.length,z:zoneId};fxo.push(f);return f}
 // Called right after the spell's own effects: the sparks it just made around the target go into the bolt until it lands.
 function boltHold(){const f=boltNew;boltNew=null;if(!f||f.go)return;const m=f.m,img=m.def&&IMG[m.def.img],h=(img&&img.h)||14;
-  for(let i=parts.length-1;i>=f.k0;i--){const p=parts[i];if(Math.abs(p.x-m.x)<16&&p.y>m.y-h-8&&p.y<m.y+8){f.hold.push(p);parts.splice(i,1)}}}
+  for(let i=parts.length-1;i>=f.k0;i--){const p=parts[i];if(Math.abs(p.x-m.x)<16&&p.y>m.y-h-8&&p.y<m.y+8){f.hold.push(p);parts.splice(i,1)}}
+  boltTakeFloats(f,f.f0)}
+// Damage numbers wait for the bolt too (owner, Nov 29: "now we'll know a brighter spell will mean a crit"). The numbers the
+// spell just made over the target (its damage, crit styling, RESIST-type words) come out of the float list and are put back
+// when the bolt lands; a Lifetap's heal number over the caster waits the same way. Only the text waits: the damage itself,
+// the log line and every roll happened at the cast as before. k0: where in the float list this spell's numbers start.
+function boltTakeFloats(f,k0){const m=f.m,s=f.src;
+  for(let i=floats.length-1;i>=k0;i--){const q=floats[i],onM=Math.abs(q.x0-m.x)<16&&q.y0>m.y-40&&q.y0<m.y+8,
+    onS=f.tap&&s&&/^\+\d/.test(q.txt)&&Math.abs(q.x0-s.x)<16&&q.y0>s.y-40&&q.y0<s.y+8;
+    if(onM||onS){q.on=onM?'m':'s';f.holdF.unshift(q);floats.splice(i,1)}}}
+// Another player's hit reaching the host (js/net.js authIn) after their bolt took off: its number waits in that bolt.
+function boltCatchAlly(p,m,k0){if(k0>=floats.length)return;for(let i=fxo.length-1;i>=0;i--){const f=fxo[i];
+  if(f.k==='sbolt'&&f.src===p&&f.m===m&&!f.landed){boltTakeFloats(f,k0);return}}}
+// Put the waiting numbers up where they land: moved along with the target (or the caster) since the cast, spaced out
+// against what is on screen now. Dropped if you changed zone mid-flight.
+function boltFloats(f){const L=f.holdF;f.holdF=[];if(zoneId!==f.z)return;
+  L.forEach(q=>{const sm=q.on==='m',e=sm?f.m:f.src,dx=e.x-(sm?f.mx:f.sx),dy=e.y-(sm?f.my:f.sy);
+    floatText(q.x0+dx,q.y0+dy,q.txt,q.col,q.big,q.big?null:q.kind)})}
 function boltPos(f,t){const a=boltAim(f.m),p=Math.max(0,Math.min(1,t/f.fl));return{x:f.x0+(a.x-f.x0)*p,y:f.y0+(a.y-f.y0)*p}}
 function boltTick(f){
   if(!f.go&&f.t>=0){const s=f.src.boltTip||{x:f.src.x+(f.src.dir||1)*6,y:f.src.y-10},a=boltAim(f.m);f.go=1;f.x0=s.x;f.y0=s.y;
     f.fl=Math.max(SBOLT.min,Math.min(SBOLT.max,Math.hypot(a.x-s.x,a.y-s.y)/SBOLT.spd));f.life=f.fl+SBOLT.imp;f.t=0}
   if(f.go&&!f.landed&&f.t>=f.fl){f.landed=1;const a=boltAim(f.m);f.ix=a.x;f.iy=a.y;
-    if(zoneId===f.z){const dx=f.m.x-f.mx,dy=f.m.y-f.my;f.hold.forEach(p=>{p.x+=dx;p.y+=dy;parts.push(p)})}f.hold=[]}}
-function boltDraw(f){if(!f.go)return;const T=f.tier,px=(x,y,s)=>lx.fillRect(Math.round(x)-(s>>1),Math.round(y)-(s>>1),s,s);
-  if(!f.landed){const q=boltPos(f,f.t),r=SBOLT.glow[T];
-    lx.globalCompositeOperation='lighter';lx.globalAlpha=0.75;lx.drawImage(castGlowStamp(r,f.col),Math.round(q.x)-r,Math.round(q.y)-r);lx.globalCompositeOperation='source-over';
-    lx.fillStyle=f.col;const n=SBOLT.trail[T];for(let i=n;i>=1;i--){const b=boltPos(f,f.t-i*0.012);lx.globalAlpha=0.85*(1-i/(n+1));px(b.x,b.y,i<=1&&T===2?2:1)} // a fading tail
-    lx.globalAlpha=1;px(q.x,q.y,SBOLT.core[T]+2);lx.fillStyle='#fffbe8';px(q.x,q.y,SBOLT.core[T]);return} // spell-coloured body, white-hot core
+    if(zoneId===f.z){const dx=f.m.x-f.mx,dy=f.m.y-f.my;f.hold.forEach(p=>{p.x+=dx;p.y+=dy;parts.push(p)})}f.hold=[];boltFloats(f)}}
+// A crit (owner, Nov 29: "a brighter spell will mean a crit"; hitMob marks the bolt) flies one size up (the top size gets a
+// thicker core), with a wider, full-strength glow, a white tail tip, and lands with a full 8-point star and a longer flash.
+function boltDraw(f){if(!f.go)return;const C=f.crit?1:0,T=Math.min(2,f.tier+C),big=C&&f.tier===2?1:0,px=(x,y,s)=>lx.fillRect(Math.round(x)-(s>>1),Math.round(y)-(s>>1),s,s);
+  if(!f.landed){const q=boltPos(f,f.t),r=SBOLT.glow[T]+C*2;
+    lx.globalCompositeOperation='lighter';lx.globalAlpha=C?1:0.75;lx.drawImage(castGlowStamp(r,f.col),Math.round(q.x)-r,Math.round(q.y)-r);lx.globalCompositeOperation='source-over';
+    lx.fillStyle=f.col;const n=SBOLT.trail[T]+C*2;for(let i=n;i>=1;i--){const b=boltPos(f,f.t-i*0.012);lx.globalAlpha=0.85*(1-i/(n+1));px(b.x,b.y,i<=1+C&&T===2?2:1)} // a fading tail
+    if(C){lx.fillStyle='#fffbe8';lx.globalAlpha=0.8;const b=boltPos(f,f.t-0.012);px(b.x,b.y,1);lx.fillStyle=f.col}
+    lx.globalAlpha=1;px(q.x,q.y,SBOLT.core[T]+2+big);lx.fillStyle='#fffbe8';px(q.x,q.y,SBOLT.core[T]+big);return} // spell-coloured body, white-hot core
   // Lands: a quick flash on the target and a small star of the spell's colour opening out and fading.
-  const e=(f.t-f.fl)/SBOLT.imp;if(e>=1)return;const a=zoneId===f.z?boltAim(f.m):{x:f.ix,y:f.iy},r=SBOLT.glow[T]+1;
-  lx.globalCompositeOperation='lighter';lx.globalAlpha=0.8*(1-e);lx.drawImage(castGlowStamp(r,f.col),Math.round(a.x)-r,Math.round(a.y)-r);lx.globalCompositeOperation='source-over';
-  const R=1+e*(2+T*1.5);lx.fillStyle=f.col;lx.globalAlpha=1-e;
+  const e=(f.t-f.fl)/SBOLT.imp;if(e>=1)return;const a=zoneId===f.z?boltAim(f.m):{x:f.ix,y:f.iy},r=SBOLT.glow[T]+1+C*2;
+  lx.globalCompositeOperation='lighter';lx.globalAlpha=(C?1:0.8)*(1-e);lx.drawImage(castGlowStamp(r,f.col),Math.round(a.x)-r,Math.round(a.y)-r);lx.globalCompositeOperation='source-over';
+  const R=1+e*(2+T*1.5+C);lx.fillStyle=f.col;lx.globalAlpha=1-e;
   for(let i=0;i<8;i++){const an=i/8*6.283;if(T===0&&i%2)continue;px(a.x+Math.cos(an)*R,a.y+Math.sin(an)*R*0.8,1)}
-  if(e<0.4){lx.fillStyle='#fffbe8';lx.globalAlpha=1-e/0.4;px(a.x,a.y,T?2:1)}lx.globalAlpha=1}
+  if(e<0.4+C*0.2){lx.fillStyle='#fffbe8';lx.globalAlpha=1-e/(0.4+C*0.2);px(a.x,a.y,(T?2:1)+C)}lx.globalAlpha=1}
 // Bolts in the air light the ground under them as they fly (render.js lights).
 function boltLights(){const L=[];for(let i=0;i<fxo.length;i++){const f=fxo[i];if(f.k!=='sbolt'||!f.go||f.t>f.fl+0.08)continue;
-  const q=f.landed?{x:f.ix,y:f.iy}:boltPos(f,f.t);L.push({x:q.x,y:q.y,r:SBOLT.light[f.tier],w:0,steady:1})}return L}
+  const q=f.landed?{x:f.ix,y:f.iy}:boltPos(f,f.t);L.push({x:q.x,y:q.y,r:SBOLT.light[f.tier]+(f.crit?6:0),w:0,steady:1})}return L}

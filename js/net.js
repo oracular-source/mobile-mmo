@@ -505,7 +505,7 @@ function floorTick(dt){if(!floorG.on||!netGuestMirror()||player.dead||player.stu
   if(pr&&!pr.dead&&inWater(player)&&dist(pr,player)>20)moveToward(player,pr.x,pr.y,FINALE.drag,dt)}
 /* Guests → host: what their players did to the monsters */
 function authIn(d){if(net.role!=='host'||!net.shared)return false;const id=d.f,p=peers.get(id);
-  if(d.t==='h'){const m=netMob(d.i);if(m&&!m.dead&&p&&p.z===zoneId&&typeof d.d==='number'){m._af=id;hitMob(m,Math.max(1,Math.min(99999,Math.round(d.d))),d.k||'direct',d.n||'',d.s?'allypet':'ally')}return true}
+  if(d.t==='h'){const m=netMob(d.i);if(m&&!m.dead&&p&&p.z===zoneId&&typeof d.d==='number'){m._af=id;const k0=floats.length;hitMob(m,Math.max(1,Math.min(99999,Math.round(d.d))),d.k||'direct',d.n||'',d.s?'allypet':'ally');if(!d.s&&d.k!=='dot')boltCatchAlly(p,m,k0)}return true} // their spell's number waits for its bolt (js/anim.js)
   if(d.t==='fx'){(d.l||[]).forEach(f=>{const m=netMob(f[0]);if(!m||m.dead)return;const k=f[1],v=+f[2]||0;
     if(k==='aslowX'){m.aslowX=v;return}if(SHARE.fx.indexOf(k)<0)return;
     m[k]=Math.max(m[k]||0,v);if(k==='mez'){m.stun=0;m.mezDeep=0}if(k==='chill')m.chillT=8;if(k==='crack'||k==='lost')return;
