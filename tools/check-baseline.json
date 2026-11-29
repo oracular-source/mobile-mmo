@@ -46,7 +46,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 16.4,
-"dmg": 39
+"dmg": 40
 },
 {
 "lvl": 2,
@@ -203,10 +203,10 @@
 {
 "lvl": 6,
 "fight": "Skeleton King (lvl 7)",
-"wins": 4,
-"deaths": 6,
-"kill": 234.6,
-"dmg": 465
+"wins": 2,
+"deaths": 8,
+"kill": 231.6,
+"dmg": 452
 },
 {
 "lvl": 6,
@@ -251,10 +251,10 @@
 {
 "lvl": 7,
 "fight": "Skeleton King (lvl 7)",
-"wins": 4,
-"deaths": 6,
-"kill": 108.1,
-"dmg": 305
+"wins": 5,
+"deaths": 5,
+"kill": 111.5,
+"dmg": 298
 },
 {
 "lvl": 7,
@@ -302,7 +302,7 @@
 "wins": 5,
 "deaths": 5,
 "kill": 85.3,
-"dmg": 207
+"dmg": 200
 },
 {
 "lvl": 8,
@@ -520,7 +520,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 21.9,
-"dmg": 37
+"dmg": 38
 },
 {
 "lvl": 4,
@@ -552,7 +552,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 22.2,
-"dmg": 43
+"dmg": 44
 },
 {
 "lvl": 5,
@@ -576,7 +576,7 @@
 "wins": 0,
 "deaths": 10,
 "kill": 0,
-"dmg": 170
+"dmg": 201
 },
 {
 "lvl": 6,
@@ -591,8 +591,8 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 22.1,
-"dmg": 46
+"kill": 21.9,
+"dmg": 48
 },
 {
 "lvl": 6,
@@ -621,10 +621,10 @@
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
-"deaths": 0,
-"kill": 67.6,
-"dmg": 173
+"wins": 0,
+"deaths": 10,
+"kill": 0,
+"dmg": 328
 },
 {
 "lvl": 7,
@@ -669,10 +669,10 @@
 {
 "lvl": 7,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
-"deaths": 0,
-"kill": 62.2,
-"dmg": 154
+"wins": 0,
+"deaths": 10,
+"kill": 0,
+"dmg": 603
 },
 {
 "lvl": 8,
@@ -717,10 +717,10 @@
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
+"wins": 0,
 "deaths": 0,
-"kill": 42.1,
-"dmg": 107
+"kill": 0,
+"dmg": 1301
 },
 {
 "lvl": 9,
@@ -765,10 +765,10 @@
 {
 "lvl": 9,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
+"wins": 0,
 "deaths": 0,
-"kill": 38.9,
-"dmg": 81
+"kill": 0,
+"dmg": 1230
 },
 {
 "lvl": 10,
@@ -783,8 +783,8 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 22.8,
-"dmg": 60
+"kill": 22.7,
+"dmg": 61
 },
 {
 "lvl": 10,
@@ -813,10 +813,10 @@
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
+"wins": 0,
 "deaths": 0,
-"kill": 37.0,
-"dmg": 70
+"kill": 0,
+"dmg": 1138
 }
 ],
 "rogue": [
@@ -1002,7 +1002,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 13.8,
-"dmg": 16
+"dmg": 22
 },
 {
 "lvl": 6,
@@ -1122,15 +1122,15 @@
 "wins": 7,
 "deaths": 3,
 "kill": 36.9,
-"dmg": 151
+"dmg": 150
 },
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 29.7,
-"dmg": 61
+"kill": 29.5,
+"dmg": 63
 },
 {
 "lvl": 9,
@@ -1170,7 +1170,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 34.3,
-"dmg": 105
+"dmg": 102
 },
 {
 "lvl": 9,
@@ -1178,7 +1178,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 24.9,
-"dmg": 40
+"dmg": 41
 },
 {
 "lvl": 10,
@@ -1218,7 +1218,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 30.3,
-"dmg": 72
+"dmg": 71
 },
 {
 "lvl": 10,
@@ -1226,7 +1226,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 24.3,
-"dmg": 38
+"dmg": 40
 }
 ],
 "necro": [
@@ -1307,7 +1307,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 14.1,
+"kill": 14.2,
 "dmg": 17
 },
 {
@@ -1393,10 +1393,10 @@
 {
 "lvl": 5,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 0,
-"deaths": 10,
-"kill": 0,
-"dmg": 203
+"wins": 1,
+"deaths": 9,
+"kill": 68.2,
+"dmg": 210
 },
 {
 "lvl": 6,
@@ -1433,18 +1433,18 @@
 {
 "lvl": 6,
 "fight": "Skeleton King (lvl 7)",
-"wins": 3,
-"deaths": 7,
-"kill": 77.9,
-"dmg": 240
+"wins": 2,
+"deaths": 8,
+"kill": 77.1,
+"dmg": 238
 },
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 49.5,
-"dmg": 151
+"kill": 53.1,
+"dmg": 147
 },
 {
 "lvl": 7,
@@ -1481,17 +1481,17 @@
 {
 "lvl": 7,
 "fight": "Skeleton King (lvl 7)",
-"wins": 7,
-"deaths": 3,
-"kill": 66.6,
-"dmg": 318
+"wins": 6,
+"deaths": 4,
+"kill": 69.0,
+"dmg": 305
 },
 {
 "lvl": 7,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 42.3,
+"kill": 42.9,
 "dmg": 107
 },
 {
@@ -1531,16 +1531,16 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 6,
 "deaths": 4,
-"kill": 47.3,
-"dmg": 233
+"kill": 45.2,
+"dmg": 229
 },
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 38.5,
-"dmg": 103
+"kill": 40.1,
+"dmg": 100
 },
 {
 "lvl": 9,
@@ -1579,16 +1579,16 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 41.8,
-"dmg": 203
+"kill": 41.3,
+"dmg": 211
 },
 {
 "lvl": 9,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 34.6,
-"dmg": 69
+"kill": 36.7,
+"dmg": 71
 },
 {
 "lvl": 10,
@@ -1627,16 +1627,16 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 39.1,
-"dmg": 164
+"kill": 37.7,
+"dmg": 175
 },
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 25.1,
-"dmg": 47
+"kill": 24.8,
+"dmg": 48
 }
 ],
 "cleric": [
@@ -1781,8 +1781,8 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 23.2,
-"dmg": 70
+"kill": 22.1,
+"dmg": 64
 },
 {
 "lvl": 5,
@@ -1804,9 +1804,9 @@
 "lvl": 5,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 0,
-"deaths": 10,
+"deaths": 0,
 "kill": 0,
-"dmg": 392
+"dmg": 2912
 },
 {
 "lvl": 6,
@@ -1843,18 +1843,18 @@
 {
 "lvl": 6,
 "fight": "Skeleton King (lvl 7)",
-"wins": 5,
-"deaths": 5,
-"kill": 43.1,
-"dmg": 346
+"wins": 4,
+"deaths": 6,
+"kill": 42.9,
+"dmg": 351
 },
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 5,
-"deaths": 5,
-"kill": 81.0,
-"dmg": 501
+"wins": 0,
+"deaths": 0,
+"kill": 0,
+"dmg": 2538
 },
 {
 "lvl": 7,
@@ -1893,16 +1893,16 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 37.9,
-"dmg": 276
+"kill": 38.5,
+"dmg": 285
 },
 {
 "lvl": 7,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 8,
-"deaths": 2,
-"kill": 70.1,
-"dmg": 452
+"wins": 0,
+"deaths": 0,
+"kill": 0,
+"dmg": 2393
 },
 {
 "lvl": 8,
@@ -1918,7 +1918,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 23.3,
-"dmg": 95
+"dmg": 96
 },
 {
 "lvl": 8,
@@ -1941,16 +1941,16 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 36.9,
-"dmg": 249
+"kill": 38.5,
+"dmg": 269
 },
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
+"wins": 0,
 "deaths": 0,
-"kill": 60.6,
-"dmg": 433
+"kill": 0,
+"dmg": 2268
 },
 {
 "lvl": 9,
@@ -1989,16 +1989,16 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 36.7,
-"dmg": 193
+"kill": 36.6,
+"dmg": 192
 },
 {
 "lvl": 9,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
+"wins": 0,
 "deaths": 0,
-"kill": 52.8,
-"dmg": 329
+"kill": 0,
+"dmg": 2145
 },
 {
 "lvl": 10,
@@ -2013,8 +2013,8 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 22.3,
-"dmg": 105
+"kill": 23.2,
+"dmg": 112
 },
 {
 "lvl": 10,
@@ -2037,16 +2037,16 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 38.1,
+"kill": 38.8,
 "dmg": 130
 },
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
+"wins": 0,
 "deaths": 0,
-"kill": 45.6,
-"dmg": 253
+"kill": 0,
+"dmg": 2013
 }
 ],
 "enchanter": [
@@ -2127,7 +2127,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 9.8,
+"kill": 9.7,
 "dmg": 0
 },
 {
@@ -2569,8 +2569,8 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 20.2,
-"dmg": 42
+"kill": 20.0,
+"dmg": 43
 },
 {
 "lvl": 4,
@@ -2624,9 +2624,9 @@
 "lvl": 5,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 0,
-"deaths": 10,
+"deaths": 9,
 "kill": 0,
-"dmg": 346
+"dmg": 1009
 },
 {
 "lvl": 6,
@@ -2671,10 +2671,10 @@
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 6,
-"deaths": 4,
-"kill": 76.3,
-"dmg": 495
+"wins": 0,
+"deaths": 0,
+"kill": 0,
+"dmg": 1926
 },
 {
 "lvl": 7,
@@ -2689,8 +2689,8 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 22.6,
-"dmg": 71
+"kill": 22.8,
+"dmg": 74
 },
 {
 "lvl": 7,
@@ -2713,16 +2713,16 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 6,
 "deaths": 4,
-"kill": 53.0,
-"dmg": 411
+"kill": 52.5,
+"dmg": 406
 },
 {
 "lvl": 7,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
+"wins": 0,
 "deaths": 0,
-"kill": 66.9,
-"dmg": 430
+"kill": 0,
+"dmg": 1931
 },
 {
 "lvl": 8,
@@ -2761,16 +2761,16 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 36.1,
-"dmg": 328
+"kill": 36.2,
+"dmg": 332
 },
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
+"wins": 0,
 "deaths": 0,
-"kill": 43.1,
-"dmg": 244
+"kill": 0,
+"dmg": 1886
 },
 {
 "lvl": 9,
@@ -2809,16 +2809,16 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 32.9,
-"dmg": 252
+"kill": 32.3,
+"dmg": 248
 },
 {
 "lvl": 9,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
+"wins": 0,
 "deaths": 0,
-"kill": 41.1,
-"dmg": 193
+"kill": 0,
+"dmg": 1881
 },
 {
 "lvl": 10,
@@ -2857,16 +2857,16 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 26.7,
+"kill": 27.0,
 "dmg": 170
 },
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
+"wins": 0,
 "deaths": 0,
-"kill": 37.2,
-"dmg": 165
+"kill": 0,
+"dmg": 1792
 }
 ],
 "shadowknight": [
@@ -3036,7 +3036,7 @@
 "wins": 0,
 "deaths": 10,
 "kill": 0,
-"dmg": 162
+"dmg": 170
 },
 {
 "lvl": 6,
@@ -3076,15 +3076,15 @@
 "wins": 0,
 "deaths": 10,
 "kill": 0,
-"dmg": 209
+"dmg": 205
 },
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 4,
 "deaths": 6,
-"kill": 65.3,
-"dmg": 241
+"kill": 66.2,
+"dmg": 275
 },
 {
 "lvl": 7,
@@ -3124,15 +3124,15 @@
 "wins": 0,
 "deaths": 10,
 "kill": 0,
-"dmg": 251
+"dmg": 239
 },
 {
 "lvl": 7,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 55.2,
-"dmg": 205
+"kill": 55.8,
+"dmg": 228
 },
 {
 "lvl": 8,
@@ -3171,23 +3171,23 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 57.6,
-"dmg": 293
+"kill": 56.9,
+"dmg": 289
 },
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 39.7,
-"dmg": 120
+"kill": 43.2,
+"dmg": 131
 },
 {
 "lvl": 9,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-"kill": 19.1,
+"kill": 19.2,
 "dmg": 0
 },
 {
@@ -3220,15 +3220,15 @@
 "wins": 10,
 "deaths": 0,
 "kill": 52.8,
-"dmg": 301
+"dmg": 298
 },
 {
 "lvl": 9,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 32.9,
-"dmg": 83
+"kill": 32.6,
+"dmg": 82
 },
 {
 "lvl": 10,
@@ -3267,16 +3267,16 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 45.4,
-"dmg": 246
+"kill": 45.3,
+"dmg": 244
 },
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 32.2,
-"dmg": 73
+"kill": 30.1,
+"dmg": 70
 }
 ],
 "wizard": [
@@ -3541,7 +3541,7 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 71.2,
+"kill": 71.5,
 "dmg": 7
 },
 {
@@ -3637,8 +3637,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 43.3,
-"dmg": 4
+"kill": 43.2,
+"dmg": 6
 },
 {
 "lvl": 10,
@@ -3893,17 +3893,17 @@
 {
 "lvl": 6,
 "fight": "Skeleton King (lvl 7)",
-"wins": 8,
-"deaths": 2,
-"kill": 70.0,
-"dmg": 71
+"wins": 10,
+"deaths": 0,
+"kill": 69.6,
+"dmg": 58
 },
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 2,
 "deaths": 8,
-"kill": 49.5,
+"kill": 45.8,
 "dmg": 89
 },
 {
@@ -3943,16 +3943,16 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 58.7,
-"dmg": 43
+"kill": 58.5,
+"dmg": 44
 },
 {
 "lvl": 7,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
-"deaths": 0,
-"kill": 45.0,
-"dmg": 50
+"wins": 5,
+"deaths": 5,
+"kill": 43.3,
+"dmg": 82
 },
 {
 "lvl": 8,
@@ -3991,16 +3991,16 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 52.3,
-"dmg": 44
+"kill": 51.6,
+"dmg": 45
 },
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 39.9,
-"dmg": 20
+"kill": 39.8,
+"dmg": 22
 },
 {
 "lvl": 9,
@@ -4039,7 +4039,7 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 46.7,
+"kill": 46.6,
 "dmg": 44
 },
 {
@@ -4305,7 +4305,7 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 3,
 "deaths": 7,
-"kill": 78.1,
+"kill": 78.2,
 "dmg": 176
 },
 {
@@ -4353,7 +4353,7 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 4,
 "deaths": 6,
-"kill": 71.9,
+"kill": 72.1,
 "dmg": 187
 },
 {
@@ -4674,9 +4674,9 @@
 "lvl": 5,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 0,
-"deaths": 10,
+"deaths": 0,
 "kill": 0,
-"dmg": 173
+"dmg": 165
 },
 {
 "lvl": 6,
@@ -4714,17 +4714,17 @@
 "lvl": 6,
 "fight": "Skeleton King (lvl 7)",
 "wins": 0,
-"deaths": 5,
+"deaths": 6,
 "kill": 0,
-"dmg": 190
+"dmg": 192
 },
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 1,
-"deaths": 8,
-"kill": 66.9,
-"dmg": 215
+"wins": 0,
+"deaths": 0,
+"kill": 0,
+"dmg": 177
 },
 {
 "lvl": 7,
@@ -4769,10 +4769,10 @@
 {
 "lvl": 7,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
+"wins": 0,
 "deaths": 0,
-"kill": 52.5,
-"dmg": 178
+"kill": 0,
+"dmg": 199
 },
 {
 "lvl": 8,
@@ -4811,16 +4811,16 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 49.9,
+"kill": 51.4,
 "dmg": 210
 },
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
+"wins": 0,
 "deaths": 0,
-"kill": 41.0,
-"dmg": 109
+"kill": 0,
+"dmg": 222
 },
 {
 "lvl": 9,
@@ -4859,16 +4859,16 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 44.4,
-"dmg": 162
+"kill": 44.8,
+"dmg": 163
 },
 {
 "lvl": 9,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
+"wins": 0,
 "deaths": 0,
-"kill": 38.9,
-"dmg": 102
+"kill": 0,
+"dmg": 238
 },
 {
 "lvl": 10,
@@ -4884,7 +4884,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 15.9,
-"dmg": 66
+"dmg": 65
 },
 {
 "lvl": 10,
@@ -4908,15 +4908,15 @@
 "wins": 10,
 "deaths": 0,
 "kill": 41.8,
-"dmg": 144
+"dmg": 148
 },
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 10,
+"wins": 0,
 "deaths": 0,
-"kill": 36.1,
-"dmg": 71
+"kill": 0,
+"dmg": 260
 }
 ],
 "shaman": [
@@ -5125,8 +5125,8 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 8,
 "deaths": 2,
-"kill": 77.5,
-"dmg": 179
+"kill": 78.5,
+"dmg": 184
 },
 {
 "lvl": 6,
@@ -5472,7 +5472,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 13.0,
-"dmg": 45
+"dmg": 44
 },
 {
 "lvl": 5,
@@ -5511,8 +5511,8 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 12.6,
-"dmg": 42
+"kill": 12.9,
+"dmg": 40
 },
 {
 "lvl": 6,
@@ -5520,23 +5520,23 @@
 "wins": 10,
 "deaths": 0,
 "kill": 10.0,
-"dmg": 42
+"dmg": 46
 },
 {
 "lvl": 6,
 "fight": "Two skeletons",
 "wins": 9,
 "deaths": 1,
-"kill": 29.5,
-"dmg": 128
+"kill": 30.2,
+"dmg": 132
 },
 {
 "lvl": 6,
 "fight": "Skeleton King (lvl 7)",
 "wins": 6,
 "deaths": 4,
-"kill": 298.4,
-"dmg": 138
+"kill": 296.5,
+"dmg": 137
 },
 {
 "lvl": 6,
@@ -5559,7 +5559,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 12.8,
+"kill": 13.2,
 "dmg": 50
 },
 {
@@ -5567,24 +5567,24 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-"kill": 10.1,
-"dmg": 50
+"kill": 10.0,
+"dmg": 47
 },
 {
 "lvl": 7,
 "fight": "Two skeletons",
-"wins": 8,
-"deaths": 2,
-"kill": 30.3,
-"dmg": 145
+"wins": 9,
+"deaths": 1,
+"kill": 29.7,
+"dmg": 141
 },
 {
 "lvl": 7,
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 233.1,
-"dmg": 124
+"kill": 230.5,
+"dmg": 127
 },
 {
 "lvl": 7,
@@ -5607,8 +5607,8 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 12.7,
-"dmg": 54
+"kill": 13.2,
+"dmg": 56
 },
 {
 "lvl": 8,
@@ -5623,7 +5623,7 @@
 "fight": "Two skeletons",
 "wins": 9,
 "deaths": 1,
-"kill": 32.2,
+"kill": 32.1,
 "dmg": 159
 },
 {
@@ -5631,15 +5631,15 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 206.5,
-"dmg": 106
+"kill": 211.2,
+"dmg": 102
 },
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 144.1,
+"kill": 144.8,
 "dmg": 8
 },
 {
@@ -5655,16 +5655,16 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 12.7,
-"dmg": 58
+"kill": 12.8,
+"dmg": 56
 },
 {
 "lvl": 9,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-"kill": 10.0,
-"dmg": 60
+"kill": 10.1,
+"dmg": 58
 },
 {
 "lvl": 9,
@@ -5672,15 +5672,15 @@
 "wins": 9,
 "deaths": 1,
 "kill": 25.2,
-"dmg": 168
+"dmg": 171
 },
 {
 "lvl": 9,
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 184.9,
-"dmg": 103
+"kill": 181.5,
+"dmg": 99
 },
 {
 "lvl": 9,
@@ -5688,7 +5688,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 153.3,
-"dmg": 8
+"dmg": 9
 },
 {
 "lvl": 10,
@@ -5696,23 +5696,23 @@
 "wins": 10,
 "deaths": 0,
 "kill": 7.4,
-"dmg": 25
+"dmg": 27
 },
 {
 "lvl": 10,
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 12.7,
-"dmg": 63
+"kill": 12.9,
+"dmg": 59
 },
 {
 "lvl": 10,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-"kill": 10.0,
-"dmg": 65
+"kill": 10.1,
+"dmg": 63
 },
 {
 "lvl": 10,
@@ -5720,23 +5720,23 @@
 "wins": 9,
 "deaths": 1,
 "kill": 25.2,
-"dmg": 184
+"dmg": 188
 },
 {
 "lvl": 10,
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 153.1,
-"dmg": 74
+"kill": 151.0,
+"dmg": 72
 },
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 145.8,
-"dmg": 2
+"kill": 145.6,
+"dmg": 3
 }
 ]
 }

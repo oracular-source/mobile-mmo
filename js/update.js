@@ -164,7 +164,7 @@ function update(dt){
       if(m.def.chant)chantThink(m,dt);if(m.def.brand)brandThink(m,dt);if(m.def.burn)burnThink(m,dt);if(m.def.blink)wispBlink(m,dt);
       if(m.def.flee&&wolfFlee(m,dt,spd))return; // a wolf running off at low health
       if(m.def.charge&&boarCharge(m,v,d,dt,spd))return; // the boar lowering its head or rushing in
-      if(d>11){if(spd>0)pathTo(m,v.x,v.y,spd,dt)} // around trees and walls, not into them (js/path.js)
+      if(d>(m.def.reach||11)){if(spd>0)pathTo(m,v.x,v.y,spd,dt)} // around trees and walls, not into them (js/path.js). reach: big monsters stop farther out so their bite lands on you, not behind you (Art, Nov 28)
       else{m.dir=v.x>m.x?1:-1;m.aimX=v.x;m.aimY=v.y;m.near=0.2;m.atk-=dt;if(m.atk<=0){m.atk=2*(m.aslow>0?(m.aslowX||1.6):1)*(m.discord>0?1.25:1); // Slow Mind 60% slower, Drowsy 40%, Bard's Discord 25%
         animSwing(m,v); // looks only (js/anim.js): the lunge and slash
         if(net.state==='on')netSwing(m,v); // multiplayer: everyone sees it (and the player it's at takes the hit on their phone)

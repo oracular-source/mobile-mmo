@@ -402,7 +402,9 @@ function drainDraw(){const A=curArea(),D=A&&A.drain;if(!D)return;const left=D.li
   for(let a=0;a<2;a++)for(let j=0;j<7;j++){const r=R*(1-j/7),an=sp+a*3.1416+j*0.6;lx.fillStyle=j===0?'#6f9c90':j%2?'#4a7068':'#36564f';
     lx.fillRect(Math.round(D.x+Math.cos(an)*r),Math.round(D.y+Math.sin(an)*r*0.55),1,1)}
   lx.fillStyle='#142220';lx.fillRect(Math.round(D.x)-1,Math.round(D.y),3,1);lx.globalAlpha=1}
-function drawPose(p,x,y,dir){const im=p.im,dx=Math.round(x)-(dir<0?im.w-1-p.ax:p.ax),dy=Math.round(y)-im.h+(p.by||0)+(im.by||0);lx.drawImage(dir<0?im.f:im.c,dx,dy)} // im.by: a player frame grown at the bottom to fit a weapon
+// iw: the mob's standing width. Facing left, an even-width standing picture mirrors one pixel over (drawSprite), so its
+// frames follow it, or the body twitched a pixel on every left-facing swing (Art, Nov 28).
+function drawPose(p,x,y,dir,iw){const im=p.im,dx=Math.round(x)-(dir<0?im.w-1-p.ax-(iw?iw-1-2*(iw>>1):0):p.ax),dy=Math.round(y)-im.h+(p.by||0)+(im.by||0);lx.drawImage(dir<0?im.f:im.c,dx,dy)} // im.by: a player frame grown at the bottom to fit a weapon
 function line(x0,y0,x1,y1,col){x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);
   const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let err=dx+dy;lx.fillStyle=col;
   for(let i=0;i<400;i++){lx.fillRect(x0,y0,1,1);if(x0===x1&&y0===y1)break;const e2=2*err;if(e2>=dy){err+=dy;x0+=sx}if(e2<=dx){err+=dx;y0+=sy}}}
@@ -623,7 +625,7 @@ function render(){
     const m=e;if(m.dead||m.rising>0)return; // rising: still coming up out of the water or the dark (its animation draws it)
     const img=IMG[m.def.img];
     // Ash wisps (v0.62) hover: a small shadow, a slow bob, the flame flickering between two frames, a thread of smoke.
-    if(m.def.float){const bob=Math.round(Math.sin(time*3+m.hx)*1.5),fpf=poseFrame(m);shadow(m.x,m.y,3);if(fpf)drawPose(fpf,m.x,m.y-5+bob,m.dir);else drawSprite(Math.floor(time*8+m.hx)%2?(IMG[m.def.img+'2']||IMG.wisp2):img,m.x,m.y-5+bob,m.dir,0,false);
+    if(m.def.float){const bob=Math.round(Math.sin(time*3+m.hx)*1.5),fpf=poseFrame(m);shadow(m.x,m.y,3);if(fpf)drawPose(fpf,m.x,m.y-5+bob,m.dir,img.w);else drawSprite(Math.floor(time*8+m.hx)%2?(IMG[m.def.img+'2']||IMG.wisp2):img,m.x,m.y-5+bob,m.dir,0,false);
       if(Math.random()<0.2)parts.push({x:m.x+(Math.random()-0.5)*2,y:m.y-6+bob,vx:(Math.random()-0.5)*4,vy:-9,t:0,life:0.9,col:'#6a6670'});return}
     shadow(m.x,m.y,Math.max(4,Math.round(img.w/2.4)));
     if(m.def.rare){const pr=0.5+0.5*Math.sin(time*3),rw=Math.round(img.w/2)+2;lx.globalAlpha=0.09+0.08*pr;lx.fillStyle='#d8c8ff';lx.beginPath();lx.ellipse(Math.round(m.x),Math.round(m.y),rw,Math.max(2,Math.round(rw/3)),0,0,7);lx.fill();lx.globalAlpha=1;
@@ -633,7 +635,7 @@ function render(){
     const an=mobAnim(m),fim=img.steps?walkFrame(img,m.walk,mmv).im:img,fb=img.steps?0:(mmv?(Math.floor(m.walk*6)%2):0);
     const hp=howlFrame(m); // Greyfang's howl pose while he howls, running legs and all (js/anim.js)
     const pf=hp?null:poseFrame(m); // an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
-    if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf)drawPose(pf,m.x,m.y+1,m.dir);else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
+    if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf)drawPose(pf,m.x,m.y+1,m.dir,img.w);else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
     if(m.root>0){lx.fillStyle='#5e3e24';for(let i=-5;i<=5;i+=2)lx.fillRect(Math.round(m.x)+i,Math.round(m.y)-((i+Math.floor(time*3))%3===0?2:1),1,2);lx.fillStyle='#3f6b3a';lx.fillRect(Math.round(m.x)-4,Math.round(m.y)-3,1,1);lx.fillRect(Math.round(m.x)+4,Math.round(m.y)-2,1,1)}
     if(m.snare>0&&Math.floor(time*3)%2===0){lx.fillStyle='#5f9ea0';lx.fillRect(Math.round(m.x)-3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x)+3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x),Math.round(m.y)+1,1,1)}
     if(m.mark>0&&Math.floor(time*2)%2===0){lx.fillStyle='#ffb37a';const my=Math.round(m.y-img.h-4);lx.fillRect(Math.round(m.x),my,1,2);lx.fillRect(Math.round(m.x)-1,my+1,3,1)} // Hunter's Mark

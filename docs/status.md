@@ -2,7 +2,7 @@
 
 **Read this first.** Updated and copied to the claude.ai Project on every push, so a chat that can't reach GitHub yet still knows the current state. Detail lives in `docs/board.md` (Now has each chat's list, top to bottom).
 
-**Live version: v0.223** (Nov 28, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.224** (Nov 28, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
@@ -12,15 +12,15 @@ Running ~10 lane chats at once broke the live game twice in one night (two chats
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
 | **Build** ("Connect to GitHub. Build chat.") — bugs, balance, multiplayer, map, items, mounts code | (1) Rogue Stab hits twice: **built, held** on the Build chat's `stab-hold` branch until Art's double stab ships; (2) mounts: v0.223 shipped, owner notes pending on the Mounts showcase; (3) balance gaps: Enchanter side A, Shaman gear gains, naked Wizard vs Malrec. Waiting on owner: two-phone test, timed climb, borders walk. Parked: items, skill tree build, optimization, server, wizard's quest |
-| **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | (1) **Bug: enemy regular attacks are broken** (Malrec's included): film them all, mark the broken ones, fix; (2) **Bug: Magician's scepter** changes its picture when lifted on cast, and hides a few pixels behind the hat at idle; (3) **Bug: Shadow Knight's sword bends** on the hack-down, keep it straight; (4) Rogue double stab; (5) Cleric sideways swat as a draft clip |
+| **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | (1) **Enemy attacks: owner's notes** on the fixed v0.224 clips (Animation lane showcase); (2) **Bug: Magician's scepter** changes its picture when lifted on cast, and hides a few pixels behind the hat at idle; (3) **Bug: Shadow Knight's sword bends** on the hack-down, keep it straight; (4) Rogue double stab; (5) Cleric sideways swat as a draft clip |
 | **Playtest** ("Playtest chat.") — owner's live notes while he plays Zone 1 | Checklist on the board (Now → Playtest): gear looks, no glow on physical hits, enemy attacks, time to Malrec, blues per hour, mount speed, borders, Bellringer freeze |
 
 ## Last shipped (Nov 28)
-- v0.223 mounts build (new horses in the paddock, stable and DEV mount; every class rides with its approved seat) · v0.222 Shadow Knight hacks down · v0.221 Ironshell's glade · v0.220 Magician's staff clears his hat · v0.219 named rares + 30-min blue cooldown · v0.218 item levels · v0.217 gear looks (off hands, legs) · v0.216 DEV mount stirrup · v0.215 enemy animation round
+- v0.224 enemy attacks fixed (big enemies stop by size, Malrec staff swing, left-facing twitch) · v0.223 mounts build (new horses in the paddock, stable and DEV mount; every class rides with its approved seat) · v0.222 Shadow Knight hacks down · v0.221 Ironshell's glade · v0.220 Magician's staff clears his hat · v0.219 named rares + 30-min blue cooldown · v0.218 item levels · v0.217 gear looks (off hands, legs) · v0.216 DEV mount stirrup · v0.215 enemy animation round
 - Docs (Nov 28): board slimmed (351 KB → 56 KB): idea backlog moved to `docs/backlog.md`, history to `docs/archive.md`; `tools/push.sh` safe push.
 
 ## Showcases
-- Each area of work keeps its own showcase page (`tools/showcase/lane.py <lane>`, slugs in `tools/showcase/lanes.json`; Character and Mounts have one; Mounts has the v0.223 round with 5 questions, others get one on their next clip). Send the owner that page's link.
+- Each area of work keeps its own showcase page (`tools/showcase/lane.py <lane>`, slugs in `tools/showcase/lanes.json`; Character, Mounts and Animation have one; Mounts has the v0.223 round with 5 questions, others get one on their next clip). Send the owner that page's link.
 - Working showcase = full archive ("Ashfen Hollow working showcase"); public showcase = curated reel ("Ashfen Hollow"). Showcase video draft 1 waits for owner notes.
 
 ## Open owner decisions
