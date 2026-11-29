@@ -9,7 +9,7 @@ const MANA_GROW=0.5;
 // Stats pass (owner, Nov 28): every stat has one job. STA health, STR melee and bow damage, DEX crit chance, INT spell /
 // heal / pet power, WIS mana bar and in-fight mana regen, AC softens hits. Crits: every direct hit and heal you make can
 // crit for CRIT.x. Base chance by role, kept close together on purpose (owner: a big spread would be bad long term).
-const STATS={str:0.02,int:0.03,pet:0.02,wisMana:5,wisRegen:0.03,dex:0.005,sta:3};
+const STATS={str:0.02,int:0.03,pet:0.03,wisMana:5,wisRegen:0.03,dex:0.005,sta:3};
 const CRIT={x:1.5,base:0.05,cls:{rogue:0.07,wizard:0.07,warrior:0.04,paladin:0.04,shadowknight:0.04}};
 // Classes. Every ability has a "kind" that says what it does; numbers are [base, per level].
 // cast: seconds standing still (0 = instant, usable while moving). cd: [start, floor, seconds shaved per level].
@@ -65,10 +65,10 @@ const CLASSES={
     {id:'aura',icon:'aura',name:'Divine Aura',short:'Aura',lvl:8,mana:10,cast:0,cd:[120,90,3],col:'#ffd27a',tgt:0,tag:'Immune',kind:'buff',buff:'aura',dur:[4,0]}]},
   enchanter:{name:'Enchanter',role:'CC',solo:'Steady',blurb:'Puts extra mobs to sleep and slows the one you fight. Keep control.',hp:[34,9],mana:[48,12],ac:0,regen:1,caster:1,desc:'Crowd control. Puts extra mobs to sleep, slows the one you fight, and lets a floating sword or a charmed mob do the hitting. Solo: fine if you keep control.',
     loadout:['mlash','mrot','mez','blade','slow','charm','flash','phantasm'],abilities:[
-    {id:'mlash',icon:'mind',name:'Mind Lash',short:'Lash',lvl:1,mana:3,cast:0,cd:null,range:80,col:'#e0c3ff',tgt:1,tag:'Nuke',kind:'nuke',dmg:[5,2],beam:'#e0c3ff'},
-    {id:'mrot',icon:'drip',name:'Mind Rot',short:'Rot',lvl:1,mana:6,cast:0,cd:[8,5,0.4],range:80,col:'#c8a0ff',tgt:1,tag:'DoT',kind:'dot',dmg:[4,2],dur:[12,0.5]},
+    {id:'mlash',icon:'mind',name:'Mind Lash',short:'Lash',lvl:1,mana:3,cast:0,cd:null,range:80,col:'#e0c3ff',tgt:1,tag:'Nuke',kind:'nuke',dmg:[5.5,2.3],beam:'#e0c3ff'},
+    {id:'mrot',icon:'drip',name:'Mind Rot',short:'Rot',lvl:1,mana:6,cast:0,cd:[8,5,0.4],range:80,col:'#c8a0ff',tgt:1,tag:'DoT',kind:'dot',dmg:[5,2.5],dur:[12,0.5]},
     {id:'mez',icon:'mez',name:'Mesmerize',short:'Mez',lvl:1,mana:8,cast:0,cd:[6,4,0.2],range:80,col:'#e0c3ff',tgt:1,tag:'Sleep',kind:'mez',dur:[18,0.3]},
-    {id:'blade',icon:'sword',name:'Animate Blade',short:'Blade',lvl:2,mana:14,cast:2,cd:[20,10,1],col:'#cfd6e0',tgt:0,tag:'Pet',kind:'pet',pet:{name:'floating sword',img:'blade',hp:[16,6],dmg:[3,1.5],ac:2,life:120,atk:1.5}},
+    {id:'blade',icon:'sword',name:'Animate Blade',short:'Blade',lvl:2,mana:14,cast:2,cd:[20,10,1],col:'#cfd6e0',tgt:0,tag:'Pet',kind:'pet',pet:{name:'floating sword',img:'blade',hp:[16,6],dmg:[3.5,1.75],ac:2,life:120,atk:1.5}},
     {id:'slow',icon:'boot',name:'Slow Mind',short:'Slow',lvl:3,mana:7,cast:0,cd:[14,8,0.5],range:80,col:'#9fb8e0',tgt:1,tag:'Slow',kind:'snare',dur:[20,1],aslow:1},
     {id:'clarity',icon:'mana',name:'Clarity',short:'Clarity',lvl:4,mana:10,cast:1,cd:[10,10,0],col:'#7dbbff',tgt:0,tag:'Mana regen',kind:'buff',buff:'clarity',dur:[99999,0]},
     {id:'charm',icon:'heart',name:'Charm',short:'Charm',lvl:5,mana:15,cast:1,cd:[40,25,1.5],range:60,col:'#ff9de2',tgt:1,tag:'Charm',kind:'charm',dur:[24,1.5]},

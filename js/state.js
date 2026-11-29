@@ -59,7 +59,7 @@ const repairCost=()=>{let c=0,any=false;Object.keys(inv.equip).forEach(sl=>{cons
 const lootMem=(function(){const d={first:{},dry:{}};try{const v=store.get(KEY('loot'),null);if(v){d.first=v.first||{};d.dry=v.dry||{}}}catch(e){}return d})();
 const saveLoot=()=>store.set(KEY('loot'),lootMem);
 const spellMult=()=>1+stat('int')*STATS.int; // INT: spell damage and healing per point (stats pass: WIS's share moved to mana regen)
-const petMult=()=>1+stat('int')*STATS.pet;              // INT: +2% pet damage per point (v0.178)
+const petMult=()=>1+stat('int')*STATS.pet;              // INT: +3% pet damage per point, same as spells (v0.209; was 2%)
 // Pink tricks (v0.121): the trick an item does in your hands (weapons by class, named items for everyone), and the ones you're wearing.
 const trickOf=id=>{const t=TRICKS[id];return t?(t[CLS]||t.all||null):null};
 const myTricks=()=>{const out=[];for(const sl in inv.equip){const id=inv.equip[sl],tr=id&&!broken(sl)&&trickOf(id);if(tr)out.push(Object.assign({item:ITEMS[id].name},tr))}return out};
