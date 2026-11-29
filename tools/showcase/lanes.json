@@ -1,3 +1,10 @@
 {
- "character": {"slug": "17da7a13-eccf-491e-8b77-1d212baca080", "title": "Character lane showcase"}
+ "character": {
+  "slug": "17da7a13-eccf-491e-8b77-1d212baca080",
+  "title": "Character lane showcase"
+ },
+ "mounts": {
+  "slug": "95d4a92e-8f18-4e19-bc32-ba3f3a9cc3b9",
+  "title": "Mounts lane showcase"
+ }
 }
