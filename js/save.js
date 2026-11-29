@@ -18,7 +18,7 @@ const store={
    The whole save carries one number. When a future release changes how something is saved,
    bump SAVE_VERSION and add a step below that turns the old shape into the new one, so
    players keep their characters instead of losing them. Steps run in order, oldest first. */
-const SAVE_VERSION=6;
+const SAVE_VERSION=7;
 const SAVE_STEPS={
   // 0 → 1 (v0.14.1): saves from before version numbers. Shapes are unchanged; just clear out
   // any value that can't be read (half-written or corrupted) so it can't cause trouble later.
@@ -37,7 +37,10 @@ const SAVE_STEPS={
   5(){},
   // 5 → 6 (v0.214, item levels): worn gear gains inv.lv, bag and bank items b.l (the level of what dropped it). Items with no level
   // keep their full stats, so old saves need no change: nothing you already own gets weaker.
-  6(){}
+  6(){},
+  // 6 → 7 (Journal collection log): the per-character loot memory gains got (named and rare items you've found). It starts empty
+  // and the Journal also counts what you already own, so old saves need no change.
+  7(){}
 };
 (function upgradeSave(){
   const keys=store.keys();

@@ -407,6 +407,7 @@ function renderChar(){
     h+='<div class="doll"><div class="dcol">'+DOLL_L.map(slotCell).join('')+'</div><div class="dfig"><canvas id="dollcv" width="15" height="18"></canvas></div><div class="dcol">'+DOLL_R.map(slotCell).join('')+'</div>';
     h+='<div class="dstats"><div>HP <b>'+maxHP(L)+'</b></div>'+(C.mana?'<div>Mana <b>'+maxMP(L)+'</b></div>':'')+
       STAT_KEYS.map(k=>'<div>'+k[1]+' <b>'+r1(stat(k[0]))+'</b></div>').join('')+'<div>Crit <b>'+r1(critChance()*100)+'%</b></div>'+'<div class="cop">'+inv.copper+' copper</div></div></div>';
+    {const nx=nextLine(L);h+='<div class="nextup">'+(nx||'Everything for your class is unlocked.')+'</div>'} // what the next level that brings something brings
     // Repairs (v0.97): death wears your gear instead of costing XP; fix it all at the smith (v0.168; campfires before).
     const rc=repairCost();if(rc)h+=canRepair()?'<button data-act="repair" class="sellall">Repair all · '+rc+' copper</button>':'<div class="bhead"><span class="q">Gear worn · repair at the smith in Town 1 ('+rc+'c)</span></div>';
     // Enchanting (v0.100): orbs and dust at a glance; at the gem cutter (v0.168) make or buy orbs.
@@ -423,10 +424,17 @@ function renderChar(){
     h+='</div>';
     h+='<div class="idet">'+detailStrip(near)+'</div>';
   }else{
-    const sect=(title,list)=>{h+='<h2>'+title+'</h2>';list.forEach(t=>{const k=kills[t.name];h+='<div class="jrow"><span>'+cap(t.name)+' <small class="q">'+(t.zone||'')+'</small></span><span class="q">'+(k?'Slain ×'+k.count+' · first '+k.first:'Not yet slain')+'</span></div>'})};
-    const all=Object.keys(TYPES).map(k=>TYPES[k]);
-    sect('Named',all.filter(t=>t.named));
-    sect('Rares',all.filter(t=>t.rare));
+    // Collection log (owner backlog, like OSRS): named, bosses and rares grouped by area. Once you've slain one, the items it
+    // can drop for you show under it: found ones in their colour, the rest as ???.
+    const all=Object.keys(TYPES).filter(k=>TYPES[k].named||TYPES[k].rare);
+    let found=0,total=0;all.forEach(k=>{if(!kills[TYPES[k].name])return;dropsOf(k).forEach(id=>{total++;if(gotItem(id))found++})});
+    h+='<div class="jsum q">Named and rares: '+all.filter(k=>kills[TYPES[k].name]).length+'/'+all.length+' slain · items found '+found+'/'+total+'</div>';
+    JOURNAL_AREAS.forEach(area=>{const list=all.filter(k=>journalArea(k)===area);if(!list.length)return;
+      h+='<h2>'+area+'</h2>';
+      list.forEach(k=>{const t=TYPES[k],kk=kills[t.name],tag=t.boss||t.end?'boss':t.named?'named':'rare';
+        h+='<div class="jrow jmob"><span>'+cap(t.name)+' <small class="q">'+tag+'</small></span><span class="q">'+(kk?'×'+kk.count+' · first '+kk.first:'Not yet slain')+'</span></div>';
+        if(kk){const ds=dropsOf(k);if(ds.length)h+='<div class="jdrops">'+ds.map(id=>gotItem(id)?'<span style="color:'+RAR[ITEMS[id].rar]+'">'+ITEMS[id].name+'</span>':'<span class="q">???</span>').join('')+'</div>'}});
+    });
     h+='<h2>Creatures</h2>';
     const rest=Object.keys(kills).filter(n=>!kills[n].named).sort((a,b)=>kills[b].count-kills[a].count);
     if(!rest.length)h+='<div class="jrow"><span class="q">Nothing slain yet.</span></div>';

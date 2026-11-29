@@ -152,7 +152,9 @@ function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the
     applyForks();buildControls();
     // A new skill choice (level 10, 12, 14): never pause (v0.56), so no window; the banner says it and Menu pulses.
     const fd=forkDue()&&forkDue().lvl===player.lvl;
-    banner('Level '+player.lvl,(learned.length?'New: '+learned.map(a=>a.name).join(', '):'')+(fd?(learned.length?' · ':'')+'Skill choice: open Menu':''));
+    // Second line: what the next level that brings something will bring (the banner shows line breaks).
+    const nx=nextLine(player.lvl),sub=(learned.length?'New: '+learned.map(a=>a.name).join(', '):'')+(fd?(learned.length?' · ':'')+'Skill choice: open Menu':'');
+    banner('Level '+player.lvl,sub+(nx?(sub?'\n':'')+nx:''));if(nx)log(nx+'.','#9aa');
     if(fd)log('A new skill choice is waiting: open Menu → Skills.','#ffd27a');
   }
   save();
@@ -370,6 +372,15 @@ function malrecChest(){const left=MALREC.filter(id=>!owned(id)),out=[];if(left.l
 const NAMED_PINKS={gnaw:()=>['gnawring'],ironshell:()=>['ironbracers'],greyfang:()=>['fangring'],prior:()=>['priorcowl'],bellringer:()=>['bellband']};
 // A rare mob's own item (src in items.js): it's the blue a rare drops, unless you already have it (then any blue for your class).
 const OWN_ITEM={};Object.keys(ITEMS).forEach(id=>{if(ITEMS[id].src)OWN_ITEM[ITEMS[id].src]=id});
+// Journal collection log: the items a named, boss or rare can drop for your class (its pink, its own blue, a boss chest's pinks).
+const dropsOf=type=>{const out=[];if(NAMED_PINKS[type])out.push.apply(out,NAMED_PINKS[type]());if(OWN_ITEM[type]&&out.indexOf(OWN_ITEM[type])<0)out.push(OWN_ITEM[type]);
+  if(type==='boss1')out.push.apply(out,BOSS1);if(type==='malrec')out.push.apply(out,MALREC);return out.filter(id=>ITEMS[id])};
+// Found = it landed in your bags once (saved), or you have it now (worn or in your bags), so saves from before the log still count it.
+// The bank is shared by every character on the phone, so it doesn't count: the log is per character.
+const gotItem=id=>!!lootMem.got[id]||owned(id);
+// Journal areas in the order you meet them. The Skeleton King's data says Dungeon 1 (his old home); he lives in the crypt now.
+const JOURNAL_AREAS=['Crossroads','Rat tunnel','Sunken Graveyard','Crypt','Wolfwood','Ruined Chapel','Dungeon 1','Elsewhere'];
+const journalArea=type=>type==='boss1'?'Crypt':JOURNAL_AREAS.indexOf(TYPES[type].zone)>=0?TYPES[type].zone:'Elsewhere';
 // lootIds (v0.137): the roll itself, for any zone, without handing anything out. rollLoot gives the result to you; the Zone 1
 // climb sim (sim.js) calls it with the real area so its drops follow exactly these rules. direct = boss chest items come
 // straight back instead of waiting in the chest. Same rng() calls in the same order as before, so the sim numbers don't move.
@@ -411,6 +422,8 @@ function giveItem(id,n,k,lv){
   if(i>=0)inv.bags[i].n+=n;
   else{i=inv.bags.indexOf(null);if(i<0){log('Your bags are full. The '+it.name+' is left behind.','#ff8a80');banner('Bags full',it.name+' left behind','#ff8a80');return false}inv.bags[i]={id:id,n:n};if(it.slot&&lv)inv.bags[i].l=lv}
   if((zoneId==='dun'||(curArea()&&curArea().instance))&&it.rar!=='junk'&&it.rar!=='key')run.loot.push(it.name);
+  // Collection log: remember the first time each named or rare item reaches your bags (never during a sim, which borrows your character).
+  if((it.rar==='named'||it.rar==='rare')&&!lootMem.got[id]&&!simState.busy){lootMem.got[id]=1;saveLoot();log('Journal: '+it.name+' added to your collection.','#ff9de2')}
   // Junk and commons stay in the Log; anything better shows in the chat box and gets a banner (v0.37). Bags full shows in both too.
   const good=it.rar!=='junk'&&it.rar!=='common';
   log('You loot: '+it.name+(it.rar==='junk'?'':' ('+it.rar+')'),RAR[it.rar],good?'main':'loot');

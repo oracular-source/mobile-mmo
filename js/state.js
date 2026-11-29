@@ -59,7 +59,8 @@ const enchCls=e=>e>=5?' ench5':e>=3?' ench3':'';     // the glow: faint at +3, s
 const repairCost=()=>{let c=0,any=false;Object.keys(inv.equip).forEach(sl=>{const w=inv.wear[sl]||0;if(w>0){any=true;c+=ITEMS[inv.equip[sl]].value*w/100}});return any?Math.max(1,Math.ceil(c)):0};
 // Loot memory (v0.97): which named you've killed at least once (first kill pays blue or better) and how many kills of each
 // have gone by without its pink (bad-luck protection). Saved per character.
-const lootMem=(function(){const d={first:{},dry:{},blueAt:{}};try{const v=store.get(KEY('loot'),null);if(v){d.first=v.first||{};d.dry=v.dry||{};d.blueAt=v.blueAt||{}}}catch(e){}return d})();
+// got (save v7): every named or rare item that has ever landed in this character's bags, for the Journal's collection log.
+const lootMem=(function(){const d={first:{},dry:{},blueAt:{},got:{}};try{const v=store.get(KEY('loot'),null);if(v){d.first=v.first||{};d.dry=v.dry||{};d.blueAt=v.blueAt||{};d.got=v.got||{}}}catch(e){}return d})();
 const saveLoot=()=>store.set(KEY('loot'),lootMem);
 const spellMult=()=>1+stat('int')*STATS.int*(C.intX||1); // INT: spell damage and healing per point (stats pass: WIS's share moved to mana regen). intX: a class whose INT counts extra (Shaman)
 const petMult=()=>1+stat('int')*STATS.pet;              // INT: +3% pet damage per point, same as spells (v0.209; was 2%)
@@ -145,4 +146,13 @@ function applyForks(){
 }
 // The first fork you've reached but not picked yet (shown as "pick your new toy").
 const forkDue=()=>MYFORKS.find(f=>player.lvl>=f.lvl&&!forkPick[f.lvl])||null;
+// "Next unlock" preview (owner backlog): the first level above L that brings something, and what (new abilities and/or a
+// skill choice), so the Character screen and the level-up banner can say what's coming. Null once everything is unlocked.
+function nextUnlock(L){
+  const lv=AB.map(a=>a.lvl).concat(MYFORKS.map(f=>f.lvl)).filter(x=>x>L&&x<=LEVEL_CAP).sort((a,b)=>a-b)[0];
+  if(!lv)return null;
+  const parts=AB.filter(a=>a.lvl===lv).map(a=>BASE_AB[a.id].name).concat(MYFORKS.filter(f=>f.lvl===lv).map(f=>'a choice for '+BASE_AB[f.ab].name));
+  return {lvl:lv,text:parts.join(', ')};
+}
+const nextLine=L=>{const n=nextUnlock(L);return n?'Next: '+n.text+' at level '+n.lvl:''};
 applyForks();
