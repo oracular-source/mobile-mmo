@@ -5,7 +5,7 @@
 const RAR={junk:'#9a9a9a',common:'#e8e2cf',uncommon:'#5fdf6f',rare:'#5fa8ff',named:'#ff9de2',key:'#e8c060',orb:'#7fe0d8'};
 const ITEMS={
   whisker:{name:'Rat Whisker',rar:'junk',value:1,stack:true},
-  shell:{name:'Beetle Shell',rar:'junk',value:3,stack:true},
+  shell:{name:'Beetle Shell',rar:'junk',value:8,stack:true}, // tough mobs pay better (beetles take half damage): was 3, less than a Brittle Bone
   bone:{name:'Brittle Bone',rar:'junk',value:4,stack:true},
   rag:{name:'Grave Rag',rar:'junk',value:2,stack:true},
   pelt:{name:'Mangy Wolf Pelt',rar:'junk',value:6,stack:true},

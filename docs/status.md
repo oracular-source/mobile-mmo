@@ -2,7 +2,7 @@
 
 **Read this first.** Updated and copied to the claude.ai Project on every push, so a chat that can't reach GitHub yet still knows the current state. Detail lives in `docs/board.md` (Now has each chat's list, top to bottom).
 
-**Live version: v0.230** (Nov 28, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.231** (Nov 28, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
@@ -15,7 +15,8 @@ Running ~10 lane chats at once broke the live game twice in one night (two chats
 | **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | Owner's v0.229/v0.230 notes on the board (Art list): (1) Greyfang bites the face/neck; (2) boar death no hoof pixels; (3) wolf death mouth closes; (4) Paladin smash stops halfway; (5) Prior's lantern flips upside down, warm flame; (6) Rogue: off hand stabs down, main hand forward; Cleric sideways swat approved: make it real; (7) spell bolts leave the staff and always hit; (8) idea: hands pull the corpse under. UI pass (skill trees) after Zone 1 is in the backlog |
 | **Playtest** ("Playtest chat.") — owner's live notes while he plays Zone 1 | Checklist on the board (Now → Playtest): gear looks, no glow on physical hits, enemy attacks, time to Malrec, blues per hour, mount speed, borders, Bellringer freeze |
 
-## Last shipped (Nov 28)
+## Last shipped (Nov 28–29)
+- v0.231 beetle shells pay more (sell for 8, always drop)
 - v0.230 Drowned Prior swings his lantern overhead onto you
 - v0.229 Art round 2 (owner's v0.226 notes: skeleton swords, Greyfang bite, Old Scar, Prior's arm; weapons tilt as straight lines; Rogue reverse-grip stab, slower; deaths: Gnawbone head, wolves whole, jaws and eyes shut, corpse sinks)
 - v0.228 Stab back to one hit (held for Art) · v0.227 Rogue Stab hits twice, Rogue bot fixes, sim kite fix · v0.226 Art round (enemy gap + lunge, melee reach counts monster size: fixes Gnawbone unreachable by melee; weapons lean not bend; Rogue double stab; deaths pass)

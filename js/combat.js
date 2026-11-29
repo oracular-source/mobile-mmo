@@ -375,7 +375,9 @@ const OWN_ITEM={};Object.keys(ITEMS).forEach(id=>{if(ITEMS[id].src)OWN_ITEM[ITEM
 // straight back instead of waiting in the chest. Same rng() calls in the same order as before, so the sim numbers don't move.
 function lootIds(m,zone,direct){
   const got=[];
-  if(rng()<0.6)got.push(JUNK[m.type]);
+  // Beetles (and Ironshell) always drop their shell: tough to kill, so a sure payout. The roll still happens so every
+  // later rng() call stays in the same order (sim numbers don't move).
+  {const jr=rng();if(jr<0.6||JUNK[m.type]==='shell')got.push(JUNK[m.type]);}
   if(m.type==='dead'&&rng()<0.3)got.push('rag');
   const cave=zone==='crypt'||zone==='tunnel'?LOOT.caveX:1,boss=m.def.named||m.type==='boss1'||NAMED_PINKS[m.type]||m.type==='malrec';
   if(!boss&&!m.def.rare){const r=rng(),pc=LOOT.mobCommon+LOOT.mobCommonLv*m.lv,pu=LOOT.mobUnc*cave;
