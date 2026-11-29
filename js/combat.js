@@ -27,11 +27,12 @@ const isUndead=m=>!!(m&&m.def.undead);
 // Respawn wait (owner, Nov 18): 2 minutes for regular mobs (was 24s), 5 for named and bosses (was 30s / 24s),
 // so a solo player can clear a path to the boss. Revisit when more players share a zone.
 const respawnTime=m=>(m.def.boss||m.def.named||m.def.rare||m.type==='gnaw')?300:120; // rares are named now (v0.217): back 5 min after a kill
-// Divine Aura blocks all damage; Mana Shield takes damage out of your mana first. Returns what's left to hit your health.
+// Divine Aura blocks all damage; Mana Shield takes damage out of your mana first (each mana point soaks the ability's
+// soak, 2 for the Wizard since v0.225, so the shield is worth its mana). Returns what's left to hit your health.
 function shieldDmg(dmg){
   if(player.buffs.aura>0){floatText(player.x,player.y-20,'IMMUNE','#ffd27a');return 0}
   if(player.vshield>0&&dmg>0){const soak=Math.min(player.vshield,dmg);player.vshield-=soak;dmg-=soak;floatText(player.x+6,player.y-24,'-'+Math.round(soak)+' shield','#a0d890')} // Verdant Touch's shield
-  if(player.buffs.mshield>0&&player.mp>0){const soak=Math.min(player.mp,dmg);player.mp-=soak;dmg-=soak;floatText(player.x+6,player.y-24,'-'+Math.round(soak)+' mana','#7dbbff');if(player.mp<1){player.buffs.mshield=0;log('Your Mana Shield collapses.','#ffb37a')}}
+  if(player.buffs.mshield>0&&player.mp>0){const per=(ABI.mshield&&ABI.mshield.soak)||1,soak=Math.min(player.mp*per,dmg);player.mp-=soak/per;dmg-=soak;floatText(player.x+6,player.y-24,'-'+Math.round(soak)+' mana','#7dbbff');if(player.mp<1){player.buffs.mshield=0;log('Your Mana Shield collapses.','#ffb37a')}}
   return dmg;
 }
 // Rogue helpers. "Behind" = on the side the mob's back faces (mobs face left or right).

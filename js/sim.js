@@ -377,19 +377,53 @@ const BOTS={
       if(B.hp()<0.35){if(!(player.buffs.mshield>0)&&B.can('mshield')){B.use('mshield');return}
         if(th&&d<20&&B.can('blink')){B.faceAway(th);B.use('blink');return}
         if(th&&B.can('freeze')){B.use('freeze',th);return}}
+      // 2b. (v0.225) Out of mana with everything frozen: back off past bolt range and sit (a fight sit regens 4x). What a
+      // player does with a long boss fight on an empty bar: Freeze lasts ~13 s at level 15, so there's time to med a big
+      // chunk back, walk in and Shatter. Without this a naked Wizard ran dry ~35 s into Malrec (1140 health, plus deacons,
+      // candle wisps and the finale) and its regen (~4 mana/s, ~16 damage/s) couldn't outlast his Ash Bolts.
+      // Not with a candle wisp drifting in (it would heal him), and stand up with 3 s of freeze left to get back in range.
+      const frozen=fight.filter(m=>!m.def.drift),minRoot=Math.min(...frozen.map(m=>m.root>0?m.root:0));
+      // Also top off before landing Malrec's last blows (end: the finale comes out the moment he falls, and there's no
+      // pause to rest in it).
+      const topOff=frozen.some(m=>m.def.end&&m.hp<m.maxhp*0.3)&&B.mp()<0.8;
+      if(frozen.length&&minRoot>3&&!B.live().some(m=>m.def.drift)&&(player.sit?B.mp()<0.9:(B.mp()<0.25||topOff))){
+        const nm=frozen.slice().sort((a,b)=>dist(a,player)-dist(b,player))[0];
+        if(dist(nm,player)<BOLT.range+8){player.sit=false;B.stepOut(nm.x,nm.y,BOLT.range+14);return}
+        B.stop();player.sit=true;return}
+      if(player.sit)player.sit=false;
       // 3. Frozen and Shatter ready: Shatter.
-      if(t.root>0&&B.can('shatter')){B.use('shatter',t);return}
+      // (v0.225) Only when it's in reach: a frozen add left out past Shatter's range used to make the bot press Shatter
+      // every tick and do nothing else, standing still while Malrec walked up and ate its Mana Shield (and all its mana).
+      // Out of reach and nothing loose on you: walk in, it can't move. Something loose on you: deal with that first.
+      if(t.root>0&&B.can('shatter')){if(dist(player,t)<=ABI.shatter.range){B.use('shatter',t);return}if(!th){B.near(t,ABI.shatter.range-4);return}}
       // 4. Close and Freeze ready: Freeze, step back, then Shatter.
       if(th&&d<26&&B.can('freeze')){B.use('freeze',th);return}
+      // (v0.225) A boss that stands off and casts (Malrec keeps ~30 away) never walks into the close-range rule above: Freeze
+      // it from range, for the Shatter or, on an empty bar, the time to back off and sit (2b).
+      // Only once it's the last thing loose on you: Freeze is the answer to an add walking up, so don't spend it on the boss at the pull.
+      if(th&&on.length===1&&(th.def.named||th.def.boss)&&d<=ABI.freeze.range&&B.can('freeze')){B.use('freeze',th);return}
       // 5. Two or more close: Frost Nova, then Shatter the strongest.
       if(B.live().filter(m=>dist(m,player)<=34).length>=2&&B.can('nova')){B.use('nova');player.target=fight.slice().sort((a,b)=>b.hp-a.hp)[0];return}
       // Movement: kite whatever is close and free (Blink if it's on top of you); otherwise stay in range.
       if(th&&d<14&&B.can('blink')){B.faceAway(th);B.use('blink');return}
-      if(th&&d<30)B.kite(th);else if(dist(player,t)>75)B.near(t,75);else B.stop();
+      const rz=fight.find(m=>m.root>0&&!m.def.drift&&dist(m,player)<(m.def.reach||12)+8);
+      if(th&&d<30){B.kite(th);
+        // (v0.225) Keep the kite off the room's edge row: a Blink away from Malrec could leave the Wizard against a wall
+        // brazier, and the kite step along the wall walked into it and stood there while a deacon beat it down.
+        if(player.tx!=null){const lo=2*T+8;player.tx=Math.max(lo,Math.min(ARENA.w*T-lo,player.tx));player.ty=Math.max(lo,Math.min(ARENA.h*T-lo,player.ty))}}
+      // (v0.225) A frozen mob still swings at anything in its reach: step out of it (Malrec frozen at arm's length beat a
+      // naked Wizard to death while it stood there bolting a candle wisp).
+      else if(rz)B.stepOut(rz.x,rz.y,40);
+      else if(dist(player,t)>75)B.near(t,75);else B.stop();
       // 6. Far away and Fireball ready: Fireball.
       if(dist(player,t)>50&&!th&&B.can('fireball')){B.stop();B.use('fireball',t);return}
       // 7. Frost Bolt.
+      // (v0.225) Against a boss, keep a Freeze's worth of mana: bolting the bar to zero left no way to lock him down and sit.
+      if(bossM&&ABI.freeze&&player.mp<manaCost(ABI.frost)+manaCost(ABI.freeze))return;
       if(B.can('frost')&&dist(player,t)<=80)B.use('frost',t);
+      // (v0.225) Target out of reach (a candle wisp across the room) while something is on you: bolt that instead of
+      // dithering between kiting it and walking to the wisp.
+      else if(th&&B.can('frost')&&d<=80)B.use('frost',th);
     }
   },
   // ---- Batch 2 (v0.18) ----

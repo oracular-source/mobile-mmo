@@ -3309,7 +3309,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 42.3,
+"kill": 27.5,
 "dmg": 0
 },
 {
@@ -3341,7 +3341,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 40.1,
+"kill": 27.7,
 "dmg": 0
 },
 {
@@ -3373,7 +3373,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 35.1,
+"kill": 26.3,
 "dmg": 0
 },
 {
@@ -3405,7 +3405,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 30.4,
+"kill": 23.9,
 "dmg": 0
 },
 {
@@ -3437,7 +3437,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 20.9,
+"kill": 20.7,
 "dmg": 0
 },
 {
@@ -3445,7 +3445,7 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 114.2,
+"kill": 93.9,
 "dmg": 0
 },
 {
@@ -3477,7 +3477,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 22.4,
+"kill": 21.0,
 "dmg": 0
 },
 {
@@ -3493,8 +3493,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 87.6,
-"dmg": 3
+"kill": 70.7,
+"dmg": 0
 },
 {
 "lvl": 7,
@@ -3525,24 +3525,24 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 22.4,
+"kill": 21.0,
 "dmg": 0
 },
 {
 "lvl": 7,
 "fight": "Skeleton King (lvl 7)",
-"wins": 0,
-"deaths": 10,
-"kill": 0,
-"dmg": 102
+"wins": 3,
+"deaths": 7,
+"kill": 118.7,
+"dmg": 94
 },
 {
 "lvl": 7,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 71.5,
-"dmg": 7
+"kill": 49.9,
+"dmg": 0
 },
 {
 "lvl": 8,
@@ -3573,24 +3573,24 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 22.2,
+"kill": 21.0,
 "dmg": 0
 },
 {
 "lvl": 8,
 "fight": "Skeleton King (lvl 7)",
-"wins": 0,
-"deaths": 10,
-"kill": 0,
-"dmg": 112
+"wins": 3,
+"deaths": 7,
+"kill": 116.1,
+"dmg": 93
 },
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 50.1,
-"dmg": 4
+"kill": 41.7,
+"dmg": 0
 },
 {
 "lvl": 9,
@@ -3621,24 +3621,24 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 22.4,
+"kill": 21.2,
 "dmg": 0
 },
 {
 "lvl": 9,
 "fight": "Skeleton King (lvl 7)",
-"wins": 0,
-"deaths": 10,
-"kill": 0,
-"dmg": 122
+"wins": 9,
+"deaths": 1,
+"kill": 88.4,
+"dmg": 65
 },
 {
 "lvl": 9,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 43.2,
-"dmg": 6
+"kill": 35.6,
+"dmg": 0
 },
 {
 "lvl": 10,
@@ -3669,24 +3669,24 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 22.2,
+"kill": 21.0,
 "dmg": 0
 },
 {
 "lvl": 10,
 "fight": "Skeleton King (lvl 7)",
-"wins": 1,
-"deaths": 9,
-"kill": 75.5,
-"dmg": 132
+"wins": 9,
+"deaths": 1,
+"kill": 85.4,
+"dmg": 72
 },
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 38.2,
-"dmg": 6
+"kill": 28.2,
+"dmg": 0
 }
 ],
 "magician": [

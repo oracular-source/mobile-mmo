@@ -94,15 +94,20 @@ const CLASSES={
     {id:'dcleave',icon:'swing',name:'Dark Cleave',short:'DCleave',lvl:5,mana:6,cast:0,cd:[10,6,0.5],col:'#a3252f',tgt:0,tag:'Area lifetap',kind:'cleave',dmg:[6,2.4],tapPer:[4,1.5],radius:24,melee:1},
     {id:'sfeign',icon:'tomb',name:'Feign Death',short:'Feign',lvl:6,mana:5,cast:0,cd:[60,35,2.5],col:'#9a9a9a',tgt:0,tag:'Escape',kind:'feign'},
     {id:'harm',icon:'hand',name:'Harm Touch',short:'Harm',lvl:8,mana:0,cast:0,cd:[90,60,2],range:30,col:'#a3252f',tgt:1,tag:'Big hit',kind:'nuke',dmg:[40,14],hpCost:0.2,beam:'#a3252f'}]},
+  // Wizard (v0.225, balance): Frost Bolt 6 -> 5 mana and Mana Shield soaks 2 damage per mana point (soak:2; was 1). Why: a
+  // naked level-15 Wizard never beat Malrec. Its long boss fights run on in-fight regen (~4 mana/s), and Frost Bolt at 15 mana
+  // gave ~16 damage/s against ~3,800 health to chew through (Malrec, deacons, Rite heals, candle wisps, the finale); the shield
+  // traded mana for health one for one, so a 182-health Wizard couldn't outlast his Ash Bolts. Now a Frost Bolt is 12 mana at
+  // 15 (~20% more damage per bar) and the shield is a real answer to bolts. Geared climb 3.7 h (was 7.7 h, stuck on Malrec).
   wizard:{name:'Wizard',role:'Caster',solo:'Steady',blurb:'Glass cannon. Freeze and Shatter, Blink away. Strong on one mob, weak on two.',hp:[32,10],mana:[50,13],ac:0,regen:1,caster:1,desc:'Glass cannon. Frost Bolt chills, Freeze holds, Shatter hits huge. Blink to get around, Gate home. Solo: strong on one mob, weak on two.',
     loadout:['frost','blink','freeze','shatter','fireball','nova','mshield','gate'],abilities:[
-    {id:'frost',icon:'frost',name:'Frost Bolt',short:'Frost',lvl:1,mana:6,cast:0,cd:null,range:80,col:'#9fd8ff',tgt:1,tag:'Nuke + chill',kind:'nuke',dmg:[8,3.2],chill:1,beam:'#9fd8ff'},
+    {id:'frost',icon:'frost',name:'Frost Bolt',short:'Frost',lvl:1,mana:5,cast:0,cd:null,range:80,col:'#9fd8ff',tgt:1,tag:'Nuke + chill',kind:'nuke',dmg:[8,3.2],chill:1,beam:'#9fd8ff'},
     {id:'blink',icon:'blink',name:'Blink',short:'Blink',lvl:1,mana:5,cast:0,cd:[12,6,0.6],col:'#c8e8ff',tgt:0,tag:'Teleport',kind:'blink',range:50},
     {id:'freeze',icon:'ice',name:'Freeze',short:'Freeze',lvl:2,mana:7,cast:0,cd:[14,8,0.6],range:80,col:'#bfe6ff',tgt:1,tag:'Root',kind:'root',dur:[8,0.4]},
     {id:'shatter',icon:'shatter',name:'Shatter',short:'Shattr',lvl:3,mana:10,cast:0,cd:[10,6,0.4],range:80,col:'#e6f6ff',tgt:1,tag:'Combo nuke',kind:'nuke',dmg:[26,9],shatter:1,beam:'#e6f6ff'},
     {id:'fireball',icon:'flame',name:'Fireball',short:'Fire',lvl:4,mana:18,cast:2.5,cd:[8,5,0.3],range:80,col:'#ff9a4a',tgt:1,tag:'Big nuke',kind:'nuke',dmg:[22,8],beam:'#ff9a4a'},
     {id:'nova',icon:'nova',name:'Frost Nova',short:'Nova',lvl:5,mana:14,cast:0,cd:[20,12,0.8],col:'#bfe6ff',tgt:0,tag:'Area freeze',kind:'cleave',dmg:[6,2.4],root:[3,0.2],radius:34},
-    {id:'mshield',icon:'aura',name:'Mana Shield',short:'Shield',lvl:6,mana:10,cast:0,cd:[40,25,1.5],col:'#7dbbff',tgt:0,tag:'Absorb',kind:'buff',buff:'mshield',dur:[10,0.5]},
+    {id:'mshield',icon:'aura',name:'Mana Shield',short:'Shield',lvl:6,mana:10,cast:0,cd:[40,25,1.5],col:'#7dbbff',tgt:0,tag:'Absorb',kind:'buff',buff:'mshield',dur:[10,0.5],soak:2},
     {id:'gate',icon:'portal',name:'Gate',short:'Gate',lvl:8,mana:20,cast:6,cd:[300,200,0],col:'#c8a0ff',tgt:0,tag:'Go home',kind:'gate'}]},
   // ---- Batch 2 (v0.18). New kinds: song (Bard: toggles on/off, pulses every 3s, two at once), crescendo, slow (attack slow only),
   // mark, trap, detonate, petbuff, canni (health for mana). New fields: dash, hits, knock, petHeal, shot, back (Disengage),

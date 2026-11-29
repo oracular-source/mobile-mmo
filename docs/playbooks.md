@@ -246,7 +246,7 @@ New rules this batch needs (everything else reuses what the game already has):
 | 3 | Shatter | nuke | Huge hit on a frozen mob, breaks the freeze; weak on anything else |
 | 4 | Fireball | nuke | Big nuke, 2.5s cast, costs a lot |
 | 5 | Frost Nova | area nuke | Hits and freezes every mob around you briefly |
-| 6 | Mana Shield | buff | Damage hits your mana first for 10s |
+| 6 | Mana Shield | buff | Damage hits your mana first for 10s (1 mana per 2 damage) |
 | 8 | Gate | move | Teleport to the Gate Road guards (safe stop / escape), long cast |
 
 **Pull:** Fireball from max range (level 4), else Frost Bolt.
@@ -257,7 +257,8 @@ New rules this batch needs (everything else reuses what the game already has):
 4. Mob within melee range and Freeze ready → Freeze, step back, then Shatter.
 5. Two or more mobs close → Frost Nova, then Shatter the strongest.
 6. Mob far away and Fireball ready → Fireball.
-7. Otherwise → Frost Bolt.
+7. Otherwise → Frost Bolt. Against a boss, keep enough mana for a Freeze.
+**Long boss fights (v0.225):** Freeze the boss from range once it's the last thing loose on you (Malrec stands off and casts). Out of mana (under a quarter) with everything frozen and no candle wisp drifting in: back off past bolt range and sit until about 90%, standing with 3s of freeze left. Top off the same way before Malrec's last 30% (the finale has no pause). Step out of a frozen mob's reach (it still swings). Only Shatter what's in range; walk in to a frozen target only when nothing loose is on you. Keep the kite off the room's edge (wall braziers).
 **Between fights:** sit until mana is about 80%. Expect long sits.
 
 ### Settled for batch 1 (Nov 17)
