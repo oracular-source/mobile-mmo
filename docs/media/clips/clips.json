@@ -1,5 +1,149 @@
 [
  {
+  "tag": "Draft: animation round",
+  "version": "animation drafts, questions",
+  "date": "2026-11-28",
+  "title": "Animation drafts: questions",
+  "note": "Three parts in one go, rough drafts from the real sprites at true speed. Nothing in the game has changed yet. Part 1: every mob still missing an attack or death. Part 2: enemy wind-ups that show how big the hit is (the enemy side of v0.205's player gleam). Part 3: a signature move for the named that don't have one yet.",
+  "ask": [
+   "Mark each clip keep / change / skip.",
+   "Big hits on enemies: same three sizes as your own hits in v0.205. Start with skeletons, the Skeleton King and wolves, then everyone?",
+   "Big hits: for biters (wolves, rats), is the eye glint plus teeth catching the light enough of a tell?",
+   "Old Scar's rend: looks only (every third bite is drawn as a shake), or a real move with a small bleed (the Balance lane tunes it)?",
+   "Ironshell: tuck into his shell every time a hit glances off, or only the first time in a fight?",
+   "Malrec's death: slow on purpose (about 2.5 s) since he's the last boss. Want a screen shake or the room lights dimming with it (a story moment)?",
+   "Prior and Bellringer: their plain melee kept small so the Grasp and the Toll stay the big moves. Right?"
+  ]
+ },
+ {
+  "file": "v0.204-draft-anim-wolf-death.gif",
+  "title": "Blight wolf death",
+  "version": "animation drafts",
+  "date": "2026-11-28",
+  "tag": "Draft: anim gaps",
+  "note": "Yelps and hops, legs fold under, drops flat, the head flops, eyes shut, gone. Old Scar uses it in his colours."
+ },
+ {
+  "file": "v0.204-draft-anim-greyfang-death.gif",
+  "title": "Greyfang death",
+  "version": "animation drafts",
+  "date": "2026-11-28",
+  "tag": "Draft: anim gaps",
+  "note": "The same wolf death at Greyfang's size: the big frame folds down, head last."
+ },
+ {
+  "file": "v0.204-draft-anim-gnaw-death.gif",
+  "title": "Old Gnawbone death",
+  "version": "animation drafts",
+  "date": "2026-11-28",
+  "tag": "Draft: anim gaps",
+  "note": "The rat death at his size: hop, roll belly-up, kick twice, gone. The bone on his tail snaps loose and clatters away as he flips."
+ },
+ {
+  "file": "v0.204-draft-anim-bride-attack.gif",
+  "title": "Weeping Bride attack",
+  "version": "animation drafts",
+  "date": "2026-11-28",
+  "tag": "Draft: anim gaps",
+  "note": "Rises a little and lifts both pale hands (the tell), then rakes down at you with her nails, three thin scratches, and draws back."
+ },
+ {
+  "file": "v0.204-draft-anim-bride-death.gif",
+  "title": "Weeping Bride death",
+  "version": "animation drafts",
+  "date": "2026-11-28",
+  "tag": "Draft: anim gaps",
+  "note": "Flinches back, sinks to her knees, then slips down into the grave dirt while pale mist rises off her and thins away."
+ },
+ {
+  "file": "v0.204-draft-anim-malrec-attack.gif",
+  "title": "Brother Malrec staff strike",
+  "version": "animation drafts",
+  "date": "2026-11-28",
+  "tag": "Draft: anim gaps",
+  "note": "Lifts his staff straight up, the caged flame brightening (the tell), and drives it down in front of him: dust at the foot, embers shaken out of the cage. The staff never bends or tilts."
+ },
+ {
+  "file": "v0.204-draft-anim-malrec-death.gif",
+  "title": "Brother Malrec death",
+  "version": "animation drafts",
+  "date": "2026-11-28",
+  "tag": "Draft: anim gaps",
+  "note": "The last boss goes down slowly: staggers, his staff tips over stiff and hits the floor, he sinks to his knees and folds into his robe while embers lift off him, then the staff flame goes out in a curl of smoke."
+ },
+ {
+  "file": "v0.204-draft-anim-prior-attack.gif",
+  "title": "Drowned Prior lantern bash",
+  "version": "animation drafts",
+  "date": "2026-11-28",
+  "tag": "Draft: anim gaps",
+  "note": "Hoists his lantern (the light inside brightens: the tell), swings it into you and the sea water in it slops out in drips. A plain bash: his Grasp stays the spell."
+ },
+ {
+  "file": "v0.204-draft-anim-bellringer-attack.gif",
+  "title": "Bellringer clapper slam",
+  "version": "animation drafts",
+  "date": "2026-11-28",
+  "tag": "Draft: anim gaps",
+  "note": "Heaves the clapper straight up (the tell) and slams it down in front of him, upright the whole way, with a puff of dust. No sound rings: those stay for his Toll."
+ },
+ {
+  "file": "v0.204-draft-anim-bighit-skeleton.gif",
+  "title": "Big hits: skeleton",
+  "version": "animation drafts",
+  "date": "2026-11-28",
+  "tag": "Draft: big hits",
+  "note": "Left to right: a normal hit (plain, as today), a big hit (the blade gleams as it winds up) and the biggest (gleams white-gold, flashes just before it lands, a ring of dust on impact). Gold dots over each = hit size."
+ },
+ {
+  "file": "v0.204-draft-anim-bighit-king.gif",
+  "title": "Big hits: Skeleton King",
+  "version": "animation drafts",
+  "date": "2026-11-28",
+  "tag": "Draft: big hits",
+  "note": "His overhead swing at the three sizes. The biggest flashes at the top of the swing and throws a wider ring of dust where the blade bites the floor."
+ },
+ {
+  "file": "v0.204-draft-anim-bighit-wolf.gif",
+  "title": "Big hits: wolf",
+  "version": "animation drafts",
+  "date": "2026-11-28",
+  "tag": "Draft: big hits",
+  "note": "For biters the tell is in the face: on a big bite the eye glints and the teeth catch the light on the crouch; the biggest flashes and the snap throws a few pale flecks."
+ },
+ {
+  "file": "v0.204-draft-anim-named-bride-wail.gif",
+  "title": "Weeping Bride's Wail",
+  "version": "animation drafts",
+  "date": "2026-11-28",
+  "tag": "Draft: named moves",
+  "note": "Her move at half health (today: text and a burst). She throws her head back and wails, shaking, pale rings rolling off her, while hands claw up out of the dirt on both sides where the dead rise. Looks only."
+ },
+ {
+  "file": "v0.204-draft-anim-named-pale-rat-call.gif",
+  "title": "The Pale Rat's call for help",
+  "version": "animation drafts",
+  "date": "2026-11-28",
+  "tag": "Draft: named moves",
+  "note": "At low health it runs off for help (today you only see it flee). Now it rears up and squeals two thin shrieks, sound lines off its snout, then turns tail and dashes off. Looks only."
+ },
+ {
+  "file": "v0.204-draft-anim-named-ironshell-tuck.gif",
+  "title": "Ironshell tucks into his shell",
+  "version": "animation drafts",
+  "date": "2026-11-28",
+  "tag": "Draft: named moves",
+  "note": "Ties a look to his rule (your direct hits glance off, damage over time gets through): when a hit glances he pulls his head and legs in, the hit pings off with a spark, he rocks, then pokes back out. Looks only."
+ },
+ {
+  "file": "v0.204-draft-anim-named-oldscar-rend.gif",
+  "title": "Old Scar's rend",
+  "version": "animation drafts",
+  "date": "2026-11-28",
+  "tag": "Draft: named moves",
+  "note": "His own bite: he clamps on and shakes his head side to side three times before letting go, a few dark flecks. Could be looks only (an every-third-bite variant) or a real move with a small bleed: your call."
+ },
+ {
   "file": "v0.205-impact-monk.gif",
   "title": "Fists: dust puff",
   "version": "v0.205",
