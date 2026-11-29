@@ -1,5 +1,66 @@
 [
  {
+  "file": "v0.207-impact-monk.gif",
+  "title": "Fists: dust puff, smaller start",
+  "version": "v0.207",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. The normal punch is a single puff pixel and four specks now; big and biggest grow from there."
+ },
+ {
+  "file": "v0.207-impact-warrior.gif",
+  "title": "Sword: cut across the middle",
+  "version": "v0.207",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. The cut now crosses the middle of the body with a dark line under the bright edge so it reads on any colour; 5 px normal up to 11 px biggest."
+ },
+ {
+  "file": "v0.207-impact-rogue.gif",
+  "title": "Dagger: an X",
+  "version": "v0.207",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. Two quick sweeps that cross in an X, the second a beat after the first; 3 px normal up to 6 px biggest."
+ },
+ {
+  "file": "v0.207-impact-bard.gif",
+  "title": "Rapier: smaller pinpoint",
+  "version": "v0.207",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. A smaller point: a faint plus at normal, a small star only on the big hits."
+ },
+ {
+  "file": "v0.207-impact-paladin.gif",
+  "title": "Mace: small ring where the head lands",
+  "version": "v0.207",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. The ring sits on the body where the mace head comes down and starts small (about 3 px across), growing to a second ring and dust only on the biggest hit."
+ },
+ {
+  "file": "v0.207-impact-shaman.gif",
+  "title": "Spear: a real stab and a puncture",
+  "version": "v0.207",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Four swings: normal, big, biggest, biggest crit (sizes forced for the review). Owner notes on v0.205: everything starts smaller. The Shaman now stabs: the hand pulls back with the spear levelled, then the arm shoots out and the spear drives in flat. The impact is a little round hole (dark middle, pale rim) that is bigger for bigger hits."
+ },
+ {
+  "title": "Impacts take 2: questions",
+  "version": "v0.207",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Answer in the chat, by number.",
+  "ask": [
+   "Sword cut across the middle with the dark under-line: does it read now?",
+   "Dagger X, smaller rapier, smaller mace ring: right size for a start?",
+   "Spear stab and the round puncture: good?",
+   "Arrows: leave as they are for now (just the arrow at normal, deeper and splinters on big hits)?"
+  ]
+ },
+ {
   "tag": "Draft: legs",
   "version": "v0.205 legs draft 1, questions",
   "date": "2026-11-28",

@@ -315,35 +315,38 @@ function swingHit(m,dmg,crit){const s=player.swing;if(!s||s.t0!==time||!s.wk||lo
   const au=player.aura;if(au&&au.t0===time){au.tier=Math.max(au.tier,tier);au.crit=au.crit||crit}
   const n=s.hits.filter(x=>x===m).length;s.hits.push(m); // Flurry and the like: the second punch lands a beat later
   const dx=m.x-player.x,dy=m.y-player.y,d=Math.hypot(dx,dy)||1,img=IMG[m.def.img],h=Math.min(22,(img&&img.h)||14);
-  const w=Math.min(10,((img&&img.w)||12)>>1),hit=s.wk==='spear'||s.wk==='bow'?0:Math.max(2,w-3); // land on the near side of the body, where the weapon meets it
-  fxo.push({k:'imp',wk:s.wk,m:m,ox:-dx/d*hit,oy:-Math.round(h*0.45),ux:dx/d,uy:dy/d,dir:dx<0?-1:1,tier:tier,t:-(s.del+n*0.07),life:IMP_LIFE[s.wk][tier],sd:Math.random()*6})}
-const IMP_LIFE={fist:[0.3,0.38,0.48],sword:[0.2,0.24,0.3],dagger:[0.16,0.2,0.26],rapier:[0.18,0.24,0.3],mace:[0.26,0.34,0.44],spear:[0.2,0.25,0.32],bow:[0.45,0.55,0.7]};
+  const w=Math.min(10,((img&&img.w)||12)>>1),near={fist:1,mace:1,rapier:1,dagger:0.5}[s.wk]||0; // fists, mace heads and the rapier's tip land on the near side; cuts and stabs mid-body
+  fxo.push({k:'imp',wk:s.wk,m:m,ox:-dx/d*Math.max(0,w-3)*near,oy:-Math.round(h*0.5),ux:dx/d,uy:dy/d,dir:dx<0?-1:1,tier:tier,t:-(s.del+n*0.07),life:IMP_LIFE[s.wk][tier],sd:Math.random()*6})}
+const IMP_LIFE={fist:[0.28,0.38,0.48],sword:[0.22,0.26,0.32],dagger:[0.2,0.24,0.3],rapier:[0.18,0.24,0.3],mace:[0.24,0.32,0.44],spear:[0.24,0.3,0.36],bow:[0.45,0.55,0.7]};
 const ipx=(x,y)=>lx.fillRect(Math.round(x),Math.round(y),1,1);
 function impDraw(f){if(f.t<0)return;const p=Math.min(1,f.t/f.life),T=f.tier,x=f.m.x+f.ox,y=f.m.y+f.oy,fade=Math.max(0,1-p);
+  // Owner (Nov 28, v0.206): everything starts small at the normal size and works its way up.
   if(f.wk==='fist'){ // a dust puff: specks burst out and drift up; bigger hits throw more, farther, and a ring at the feet
-    const n=[6,9,13][T],R=[4,6,9][T];
-    if(p<0.35){lx.globalAlpha=(0.35-p)/0.35*0.9;lx.fillStyle='#d8ccb0';lx.fillRect(Math.round(x)-1,Math.round(y)-1,T?3:2,T?3:2)} // the puff itself, for a moment
+    const n=[4,8,12][T],R=[2.5,5,8][T];
+    if(p<0.35){lx.globalAlpha=(0.35-p)/0.35*0.9;lx.fillStyle='#d8ccb0';const z=T?T+1:1;lx.fillRect(Math.round(x)-(z>>1),Math.round(y)-(z>>1),z,z)} // the puff itself, for a moment
     for(let i=0;i<n;i++){const an=f.sd+i/n*6.283,r=1+R*Math.sqrt(p)*(i%2?0.7:1);lx.globalAlpha=fade;lx.fillStyle=i%3?'#c8bc9e':'#8a8070';ipx(x+Math.cos(an)*r,y+Math.sin(an)*r*0.7-p*2)}
     if(T===2){lx.fillStyle='#8a8070';for(let i=0;i<8;i++){const an=i/8*6.283,r=3+p*7;lx.globalAlpha=fade*0.6;ipx(f.m.x+Math.cos(an)*r,f.m.y+Math.sin(an)*r*0.35)}}}
-  else if(f.wk==='sword'){ // a short cut line slashing down across the body, drawn fast then fading; longer and thicker for big hits
-    const L=[6,8,11][T],q=Math.min(1,p*4),n=Math.round(L*q),ax=0.7*f.dir,ay=0.7;lx.fillStyle='#f2eee0';
-    for(let i=0;i<n;i++){const k=i-L/2;lx.globalAlpha=fade*(0.45+0.55*i/L);ipx(x-ax*k*-1,y+ay*k);if(T===2)ipx(x-ax*k*-1+f.dir,y+ay*k)}
-    if(T>=1&&q>=1){lx.globalAlpha=fade;lx.fillStyle='#fffbe8';ipx(x+ax*L/2,y+ay*L/2)}}
-  else if(f.wk==='dagger'){ // quick little nicks, side by side: two, three, then crossed
-    const n=[2,3,3][T];lx.fillStyle='#e8ecf4';lx.globalAlpha=fade;
-    for(let j=0;j<n;j++){if(p<j*0.15)continue;const cx=x+(j-(n-1)/2)*2*f.dir,cy=y+(j%2?1:-1);ipx(cx-f.dir,cy-2);ipx(cx,cy-1);ipx(cx+f.dir,cy);if(T===2&&j===1){ipx(cx-f.dir,cy);ipx(cx+f.dir*2,cy+1)}}}
-  else if(f.wk==='rapier'){ // a pinpoint: one bright point that flares into a little star, bigger for bigger hits
-    const A=[2,3,4][T],g=p<0.3?p/0.3:fade/0.7;lx.fillStyle='#fff4f8';lx.globalAlpha=Math.min(1,g);ipx(x,y);
-    for(let i=1;i<=A;i++){lx.globalAlpha=Math.min(1,g)*(1-i/(A+1.5));ipx(x-i,y);ipx(x+i,y);ipx(x,y-i);ipx(x,y+i)}
-    if(T===2){lx.globalAlpha=Math.min(1,g)*0.5;ipx(x-1,y-1);ipx(x+1,y-1);ipx(x-1,y+1);ipx(x+1,y+1)}}
-  else if(f.wk==='mace'){ // a thud ring spreading flat from the body; the biggest also knocks a second ring and dust off the ground
-    const ring=(r,a)=>{lx.globalAlpha=a;const k=Math.max(8,Math.round(r*3));for(let i=0;i<k;i++){const an=i/k*6.283;ipx(x+Math.cos(an)*r,y+2+Math.sin(an)*r*0.45)}};
-    lx.fillStyle='#e8e2cf';ring(2+[4,6,9][T]*Math.sqrt(p),fade);
-    if(T===2&&p>0.2){const q=(p-0.2)/0.8;ring(2+11*Math.sqrt(q),(1-q)*0.5);lx.fillStyle='#8a8070';for(let i=0;i<6;i++){const an=i/6*6.283+f.sd;lx.globalAlpha=(1-q)*0.7;ipx(f.m.x+Math.cos(an)*(3+q*6),f.m.y-q*3+Math.sin(an)*1.5)}}}
-  else if(f.wk==='spear'){ // the thrust carries on out the far side of the body: a streak along the jab, longer for bigger hits
-    const L=[5,7,10][T],q=Math.min(1,p*3),n=Math.round(L*q);lx.fillStyle='#eef2f0';
-    for(let i=0;i<n;i++){lx.globalAlpha=fade*(1-i/(L+1))*(T?1:0.8);ipx(x+f.ux*(2+i),y+f.uy*(2+i)*0.5)}
-    lx.globalAlpha=fade;ipx(x-f.ux,y);if(T===2){ipx(x+f.ux*(2+n),y+f.uy*(2+n)*0.5-1);ipx(x+f.ux*(2+n),y+f.uy*(2+n)*0.5+1)}}
+  else if(f.wk==='sword'){ // a cut line slashing down across the middle of the body: a bright edge with a dark line under it so it reads on any colour
+    const L=[5,8,11][T],q=Math.min(1,p*4),n=Math.round(L*q),ax=0.75*f.dir,ay=0.6,lit=fade*fade;
+    for(let i=0;i<n;i++){const k=i-L/2,cx=x+ax*k,cy=y+ay*k;
+      lx.globalAlpha=lit*0.7;lx.fillStyle='#2a1a1a';ipx(cx,cy+1);if(T===2)ipx(cx,cy+2);
+      lx.globalAlpha=lit*(0.55+0.45*i/L);lx.fillStyle='#ffffff';ipx(cx,cy);if(T===2)ipx(cx,cy+1)}
+    if(T>=1&&q>=1){lx.globalAlpha=lit;lx.fillStyle='#fffbe8';ipx(x+ax*(L/2+1),y+ay*(L/2+1))}}
+  else if(f.wk==='dagger'){ // two quick sweeps that cross in an X: one down, then the other a beat later
+    const L=[3,4,6][T],sw=(k,d)=>{const q=Math.min(1,Math.max(0,(p-k)*5)),n=Math.round(L*q);for(let i=0;i<n;i++){const j=i-(L-1)/2;lx.globalAlpha=fade*(0.5+0.5*i/L);ipx(x+j*d*f.dir,y+j)}};
+    lx.fillStyle='#eef2fa';sw(0,1);sw(0.15,-1)}
+  else if(f.wk==='rapier'){ // a pinpoint: one bright point that flares into a little star where the tip goes in
+    const A=[1,1,2][T],g=p<0.3?p/0.3:fade/0.7;lx.fillStyle='#fff4f8';lx.globalAlpha=Math.min(1,g);ipx(x,y);
+    for(let i=1;i<=A;i++){lx.globalAlpha=Math.min(1,g)*(T?1-i/(A+1.5):0.5);ipx(x-i,y);ipx(x+i,y);ipx(x,y-i);ipx(x,y+i)}
+    if(T===2){lx.globalAlpha=Math.min(1,g)*0.45;ipx(x-1,y-1);ipx(x+1,y-1);ipx(x-1,y+1);ipx(x+1,y+1)}}
+  else if(f.wk==='mace'){ // a small thud ring on the body where the mace head lands; the biggest knocks out a second ring and some dust
+    const ring=(r,a)=>{lx.globalAlpha=a;const k=Math.max(6,Math.round(r*3.2));for(let i=0;i<k;i++){const an=i/k*6.283;ipx(x+Math.cos(an)*r,y+Math.sin(an)*r*0.55)}};
+    lx.fillStyle='#e8e2cf';ring(1+[1.5,2.5,4.5][T]*Math.sqrt(p),fade);
+    if(T===2&&p>0.2){const q=(p-0.2)/0.8;ring(1+7*Math.sqrt(q),(1-q)*0.5);lx.fillStyle='#8a8070';for(let i=0;i<5;i++){const an=i/5*6.283+f.sd;lx.globalAlpha=(1-q)*0.7;ipx(x+Math.cos(an)*(2+q*5),y+3-q*3+Math.sin(an))}}}
+  else if(f.wk==='spear'){ // a puncture: a little round hole pops open where the point goes in (dark middle, pale rim), bigger for bigger hits
+    const r=[1,1.5,2.5][T]+p*0.6,k=T?12:8;lx.globalAlpha=fade;lx.fillStyle='#e8eee8';
+    for(let i=0;i<k;i++){const an=i/k*6.283;ipx(x+Math.cos(an)*r,y+Math.sin(an)*r)}
+    if(p<0.6){lx.globalAlpha=(0.6-p)/0.6;lx.fillStyle='#1a1214';ipx(x,y);if(T===2){ipx(x+1,y);ipx(x,y+1);ipx(x+1,y+1)}}}
   else if(f.wk==='bow'){ // the arrow sticks in, tail out toward you, and quivers; bigger hits sink it deeper and shake it longer
     const wob=Math.round(Math.sin(f.t*55)*(1-p)*[1,1,1.5][T]),ux=-f.ux,uy=-f.uy*0.6,dep=T;lx.globalAlpha=p>0.75?(1-p)/0.25:1;
     lx.fillStyle='#9a7448';for(let i=1+dep;i<4+dep;i++)ipx(x+ux*(i-dep)+(i>2?wob:0)*-uy,y+uy*(i-dep)+(i>2?wob:0)*ux);
