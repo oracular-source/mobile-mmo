@@ -123,25 +123,61 @@ def jaw_open(rows,c0=32,c1=38,r0=9):
   for r in range(len(g)-1,r0-1,-1):
     for c in range(c0,c1+1):g[r][c]=g[r-1][c] if r>r0 else g[r0-1][c]
   return [''.join(x) for x in g]
+def stretch(rows,dc,cmin=24,rmax=13):
+  "Stretch the neck: the head (columns cmin and right, rows up to rmax) moves dc to the right, whole; the gap is filled by repeating column cmin-1 (the neck's own pixels)."
+  g=G(move(rows,cmin,rmax,0,dc))
+  for c in range(cmin,cmin+dc):
+    for r in range(0,rmax+1):g.set(r,c,g.get(r,cmin-1))
+  return [''.join(x) for x in g.g]
+def lean(rows,c0,c1,n,rmax=None):
+  "Lean the front up: every column right of c0 moves up as one piece, 0 rows at c0 rising to n rows at c1 and beyond (a tilt, nothing scaled)."
+  g=G(rows);H=len(g.g);out=G(['.'*g.w for _ in range(H)])
+  for c in range(g.w):
+    d=0 if c<=c0 else n if c>=c1 else round(n*(c-c0)/(c1-c0))
+    for r in range(H):
+      ch=g.get(r,c)
+      if ch!='.' and (rmax is None or r<=rmax):out.set(r-d,c,ch)
+      elif ch!='.':out.set(r,c,ch)
+  return [''.join(x) for x in out.g]
+def foreleg(rows,s,p,far=False):
+  "A foreleg reaching forward and down from the shoulder s=(row,col) to the paw p: 2 px thick like his standing legs (near leg light 'a', far leg shade 'D'), black outline, the paw a pixel longer at the tip."
+  g=G(rows);cells=set();pts=line(s[0],s[1],p[0],p[1]);pr,pc=p;ch='D' if far else 'a'
+  for r,c in pts:
+    for q in ((r,c),(r,c+1)):g.set(q[0],q[1],ch);cells.add(q)
+  g.set(pr,pc+2,'D');cells.add((pr,pc+2))   # the paw's toes
+  outline(g,list(cells))
+  return [''.join(x) for x in g.g]
+GF_HIND=[r[:17].ljust(len(r),'.') for r in GF_LEGS]   # the stretched legs with the front pair taken out: the hind legs push off the ground
 def gf_frames():
+  """Greyfang's bite (owner, Nov 29: "reads as a nose boop; he must get closer and bite the face/neck"). Wind-up as before
+  (crouched, head back, jaws opening); smear: he springs, front lifting off the ground, neck stretched, jaws wide; hit: up
+  on you, forelegs reaching onto your chest, neck at full stretch and the jaws clamped shut at your neck and face, the
+  whole wolf 7 px further in than the old hit (his muzzle reaches your middle, drawn over you); recover: dropping
+  back onto all fours."""
   I=wolf_idle('greyfang');W=len(I[0]);ax=W>>1
-  pad=lambda rows:[r.ljust(W+2,'.') for r in rows]
+  pad=lambda rows,n=2:[r.ljust(W+n,'.') for r in rows]
   # wind-up: crouched (one leg row folded), head drawn back and down, jaws coming open
   wind=jaw_open(pad(I)+['.'*(W+2)])
   wind=move(wind,24,13,1,-2)
   wind=[list(r) for r in wind];wind[5][22]='A';wind[14][22]='k';wind=[''.join(r) for r in wind]   # neck seams left by the move
   wind=wind[:17]+wind[18:]          # fold a leg row: the body sinks a pixel
   wind=wind[:len(I)]
-  # smear: springing in, jaws wide
-  sm=jaw_open(pad(I[:14])+[r.ljust(W+2,'.') for r in GF_LEGS],r0=9)
-  # hit: jaws snapped shut, the head driven down onto you
-  ht=pad([GF_SHUT.get(i,r) for i,r in enumerate(I[:14])]+GF_LEGS)
-  # (the shut jaw at his standing head height: the forward lunge carries it onto you)
+  # smear: springing in: hind legs pushing off, forelegs coming up, neck stretching, jaws wide; the front leans up 1
+  sm=jaw_open(pad(I[:14],10)+[r.ljust(W+10,'.') for r in GF_HIND],r0=9)
+  sm=stretch(sm,2)
+  sm=foreleg(sm,(13,26),(17,32),far=True);sm=foreleg(sm,(14,22),(18,28))
+  sm=lean(sm,10,26,1)
+  # hit: on you: neck at full stretch, jaws snapped shut, forelegs up on your chest, front leaning up 2, muzzle dipped 1 into the bite
+  ht=pad([GF_SHUT.get(i,r) for i,r in enumerate(I[:14])],12)+[r.ljust(W+12,'.') for r in GF_HIND]
+  ht=stretch(ht,4)
+  ht=foreleg(ht,(13,29),(16,36),far=True);ht=foreleg(ht,(14,25),(17,33))
+  ht=lean(ht,8,26,2)
+  ht=lean(ht,34,35,-1,rmax=12)      # the muzzle dips a pixel: the bite comes down onto your neck
   rc=pad(I)
-  f=lambda rows,a:{'rows':G(rows).rows(),'ax':a,'by':0}
-  return {'wind':f(wind,ax+3),'smear':f(sm,ax-4),'hit':f(ht,ax-5),'rec':f(rc,ax-1)}
+  f=lambda rows,a,by=0:{'rows':G(rows).rows(),'ax':a,'by':by}
+  return {'wind':f(wind,ax+3),'smear':f(sm,ax-5),'hit':f(ht,ax-6),'rec':f(rc,ax-2)}
 def fix_greyfang(E):
-  E.update(gf_frames());E['t']=[0.3,0.07,0.16,0.13]   # Gnawbone's rhythm: a wind-up you can see, then the snap
+  E.update(gf_frames());E['t']=[0.3,0.08,0.18,0.14]   # Gnawbone's rhythm: a wind-up you can see, then the snap
 
 
 # ---------- 3. Old Scar's rend moves as one piece ----------

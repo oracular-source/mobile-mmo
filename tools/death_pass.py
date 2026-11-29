@@ -233,13 +233,17 @@ def edit(px, ch):
 G_SHUT = {**{(x, 7): '#aeb4be' for x in range(33, 39)}, (39, 7): K, (40, 7): None,
           (30, 8): '#6c7280', **{(x, 8): K for x in range(31, 37)}, (37, 8): None,
           (31, 9): '#aeb4be', (32, 9): '#aeb4be', (33, 9): '#6c7280', (34, 9): K, (35, 9): None, (36, 9): None}
+# The blight wolf's mouth shuts the same way (owner, Nov 29: "close the mouth like Old Scar"): his snout is drawn one
+# pixel longer on the top row, so the same lip line sits one pixel further right there.
+W_SHUT = {(23, 5): '#7d8086', (24, 5): '#7d8086', (25, 5): K, (26, 5): None,
+          (23, 6): K, (24, 6): K, (25, 6): None, (22, 7): '#55585f', (23, 7): K, (24, 7): None}
 S_SHUT = {(22, 5): '#726c66', (23, 5): '#726c66', (24, 5): '#726c66', (25, 5): K,
           (23, 6): K, (24, 6): K, (25, 6): None, (22, 7): '#45413d', (23, 7): K, (24, 7): None}
 WOLVES = {   # legs: leg rows top..bottom; keep: x at or left of it stays with the body (the tail); fold: rows dropped in
              # the first two frames; ylim/x0/x1/n: the head lean (0 at x0, n rows at x1 and beyond); feet: where the paws
              # poke out under the lying body; eye: open -> shut colours; shut: the closed mouth
     'wolf':     dict(legs=(9, 13), keep=5, fold=([10, 11], [9, 10, 11, 12]), ylim=7, x0=17, x1=20, n=1, feet=(8, 16),
-                     paw='#3e4046', eye={'#ff3b30': '#3e4046'}, shut=None),
+                     paw='#3e4046', eye={'#ff3b30': '#3e4046'}, shut=W_SHUT),
     'oldscar':  dict(legs=(9, 13), keep=5, fold=([10, 11], [9, 10, 11, 12]), ylim=7, x0=17, x1=20, n=1, feet=(8, 16),
                      paw='#33302d', eye={'#c8c4bc': '#45413d'}, shut=S_SHUT),
     'greyfang': dict(legs=(15, 20), keep=4, fold=([16, 17], [15, 16, 17, 18]), ylim=12, x0=22, x1=28, n=3, feet=(7, 20),
@@ -270,14 +274,13 @@ def wolf(I, k):
 
 # ===================== boar: fix the hind-quarter pop =====================
 def boar_fix(D):
-    """Owner (Nov 28): "something happens to a couple of pixels on its rear when it dies". The old third frame was a
-    hind-leg twitch drawn as outline pixels inside the rump, so a few rump pixels flashed black for a frame. Now that frame
-    is the lying body with a hind hoof poking out under the rump for one beat instead. (Everything else on the boar was
-    approved, so the rest is kept as it was.)"""
-    E = json.loads(json.dumps(D['boar'])); F = E['f']
-    lie = F[3]; rows = list(lie['rows'])
-    r = list(rows[-1]); r[3:7] = list('kDDk'); rows[-1] = ''.join(r)   # a hoof under the rump, on the row the feet poke out
-    F[2] = {'rows': rows, 'ax': lie['ax'], 'by': lie['by']}
+    """Owner (Nov 28): "something happens to a couple of pixels on its rear when it dies"; then (Nov 29) the hoof that
+    replaced it ("the brown pixels under the rump") still read as a glitch: "remove them; the feet just go away". So the
+    third frame is gone: the legs fold away (frames 1-2) and the boar lies there; the lying frame takes the dropped frame's
+    time, so the death runs as long as before. (Everything else on the boar was approved, so the rest is kept as it was.)"""
+    E = json.loads(json.dumps(D['boar'])); F = E['f']; T = E['t']
+    if len(F) == 4:   # the old twitch/hoof frame is still there: drop it (a second run finds 3 frames and leaves them be)
+        T[3] = round(T[2] + T[3], 3); del F[2]; del T[2]
     return E
 
 # How long each family's body lies there (seconds added to its last frame) and how long it fades. Small critters go
