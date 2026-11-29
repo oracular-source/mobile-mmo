@@ -11,8 +11,8 @@ Running ~10 lane chats at once broke the live game twice in one night (two chats
 
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
-| **Build** ("Connect to GitHub. Build chat.") — bugs, balance, multiplayer, map, items, mounts code | (1) Rogue Stab hits twice: **held** until the owner OKs Art's v0.237 double stab, then `beat:0.42`; Rogue bot fixes and sim kite fix live; (later) **final balance pass** at the end of Zone 1 work: even out the Wizard, mixed level 10+ picks; (2) mounts: v0.223 shipped and owner OK'd (seats, trot, stable heads, 1.6x speed); (3) balance gaps: v0.225 shipped (owner to look at the Balance showcase). Waiting on owner: two-phone test, timed climb, borders walk. Parked: items, skill tree build, optimization, server, wizard's quest |
-| **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | v0.237 shipped the owner's v0.236 notes (Rogue diagonal stab with main dagger forward, Paladin legs, Greyfang feet, numbers on bolt landing). Next: owner's answers on the Animation showcase (diagonal stab reads? then Build's two hits at beat 0.42 s; `?stance` draft; plant Warrior/SK legs; corpse hands); then owner's pick: big spells setting, secondary motion, pet spacing, Cleric/Rogue weapon tilt |
+| **Build** ("Connect to GitHub. Build chat.") — bugs, balance, multiplayer, map, items, mounts code | (1) Rogue Stab hits twice: **owner OK'd (Nov 29)**: set `hits:2, beat:0.42` (with Art's second-hit impact); Rogue bot fixes and sim kite fix live; (later) **final balance pass** at the end of Zone 1 work: even out the Wizard, mixed level 10+ picks; (2) mounts: v0.223 shipped and owner OK'd (seats, trot, stable heads, 1.6x speed); (3) balance gaps: v0.225 shipped (owner to look at the Balance showcase). Waiting on owner: two-phone test, timed climb, borders walk. Parked: items, skill tree build, optimization, server, wizard's quest |
+| **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | Owner's v0.237 notes on the board (Art list): (1) Rogue lift without the spin (blade held up and back, then stab down); (2) impact on the second stab hit (with Build's two hits); (3) shared melee stance for real, legs spread wider, Paladin included, plant Warrior/SK; (4) Greyfang bite back to the old spot (not on top of you); (5) crits bolder, no "!"; (6) corpse hands in the game with a darker hole; then owner's pick |
 | **Playtest** ("Playtest chat.") — owner's live notes while he plays Zone 1 | Checklist on the board (Now → Playtest): gear looks, no glow on physical hits, enemy attacks, time to Malrec, blues per hour, mount speed, borders, Bellringer freeze |
 
 ## Last shipped (Nov 28–29)
@@ -34,5 +34,6 @@ Running ~10 lane chats at once broke the live game twice in one night (two chats
 - Working showcase = full archive ("Ashfen Hollow working showcase"); public showcase = curated reel ("Ashfen Hollow"). Showcase video draft 1 waits for owner notes.
 
 ## Open owner decisions
+- Casting while moving (backlog card, options a–d); pet control bar (Enchanter weapon out while charmed, tap pet portraits / All); new spells auto-fill the bar; spellbook drag-and-drop in the UI pass. Questline is next to think about (enchanting system approved as a first version).
 - Zone 2: levels 15–18 or 15–22; basic mount around level 10; faster climb / level cap; zones from a kit.
 - Notes from the playthrough decide what Items and Balance do next.
