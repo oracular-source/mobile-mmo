@@ -129,6 +129,7 @@ NPC['wizard'] = dict(name='The wizard', job='Main quest; sells horses on the sid
 # hip on the rod's grip, the left arm hanging easy. The rod is thin (1 px, no outline) and long, angled up and out to his
 # right over the water, the line dropping to a red float on the creek. Refs: pixel fisherman standing, video game
 # angler NPC: the long thin diagonal rod and the hanging line are what read as fishing (a thick rod reads as a staff).
+# v0.210 (owner: thigh gap too big): trousers one piece for two rows, then the legs split by a thin dark seam, boots out.
 NPC['fisher'] = dict(name='Old Wick', job='Fishes the crossroads creek', gw=29, frames=[[
 ".............",
 "....HHHH.....",
@@ -142,10 +143,10 @@ NPC['fisher'] = dict(name='Old Wick', job='Fishes the crossroads creek', gw=29, 
 ".VVVVVVVVVs..",
 ".sVVVVVVVV...",
 "..wwwwwwww...",
-"..www..www...",
-"..ww....ww...",
-"..ww....ww...",
-"..OO....OO..."]], pal={'H':'#c8a85a','j':'#9a7c40','h':'#9a948a','g':'#9a948a','V':'#4a5a3a','o':'#6e4a2a','r':'#c0302a','w':'#5a4a3a','O':'#3a2e26'})
+"..wwwwwwww...",
+"...ww..ww....",
+"...ww..ww....",
+"..OOO..OOO..."]], pal={'H':'#c8a85a','j':'#9a7c40','h':'#9a948a','g':'#9a948a','V':'#4a5a3a','o':'#6e4a2a','r':'#c0302a','w':'#5a4a3a','O':'#3a2e26'})
 
 # ---- Draft 2 (owner notes, Nov 28): real idle loops instead of two-frame twitches, drawn on a taller grid so a coin,
 # a lifted hat or sparks can rise above the head. Grid 17 x 24 fill (19 x 26 with outline); the body sits at BX, BY.

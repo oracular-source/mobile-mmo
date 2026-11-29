@@ -2,7 +2,7 @@
 
 **Read this first.** Updated on every push and copied into the claude.ai Project on every push (the bigger docs at least every 3 pushes), so a chat that can't reach GitHub still knows the current state. The full detail lives in `docs/board.md`.
 
-**Live version: v0.209** (Nov 28, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.210** (Nov 28, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Showcases (Nov 28):** working showcase = every clip (artifact "Ashfen Hollow working showcase"); public showcase = curated reel (artifact "Ashfen Hollow", page `tools/showcase/public/index.html`), all picks re-filmed clean (no names, no numbers). **Showcase video draft 1** (31 s, `tools/showcase/reel.py video`) on the working showcase: owner to watch and bring notes; research in `docs/research/showcase.md`.
 
