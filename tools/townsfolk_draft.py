@@ -92,9 +92,10 @@ NPC['marrow'] = dict(name='Marrow the Peddler', job='Buys junk, sells orbs', fra
 ".D.DDDDDy.D..",
 ".s.DDDDDD.s..",
 "...DDDDDD....",
-"...ww..ww....",
+"...wwwwww....",
 "...ww..ww....",
 "...OO..OO...."],None], pal={'P':'#7a5e3a','B':'#5a6a7e','b':'#4a3420','R':'#8a3a2a','r':'#6a2a20','T':'#4a3a2a','h':'#6a5a4a','H':'#3e2a1c','D':'#5a5a3a','y':'#3a2818','L':'#c8a878','K':'#a8865a'})  # P pack canvas, B/b the rolled blanket on top
+# v0.208 (owner: too much of a thigh gap): his trousers join under the coat and split a row lower.
 # v0.199 (owner: his arms seemed to go up into his hat; then: shoulders too broad): redrawn. Only his red hat sits on his
 # head, normal shoulders like the other townsfolk, a strap across his coat; arms hang at his sides, hands by his hips.
 # (The pack used to run up both sides of his face and read as raised arms.)
