@@ -243,13 +243,15 @@
   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
  },
  {
-  "title": "Weapons, swings and deaths: questions",
+  "title": "v0.226 Art round: questions",
   "version": "v0.226",
   "date": "2026-11-28",
   "tag": "Animation",
   "lane": "animation",
-  "note": "Preview (not live yet; the enemy-attack second pass is still being built). Weapons now lean instead of being redrawn, so they keep their picture; Rogue stabs right then left; Cleric sideways swat as a draft; enemy deaths redone so big creatures slump instead of flipping, and bodies linger and fade instead of popping.",
+  "note": "Live in v0.226. Enemy attacks pass 2: every enemy stops with a small gap, lunges onto you on the hit and is drawn over you while it swings; Malrec's staff turns in his hand as one piece. Weapons lean instead of being redrawn (no more bent blades or changing scepter). Rogue stabs right then left. Cleric sideways swat is a draft (add &swat to the game address). Deaths redone: big creatures slump instead of flipping, bodies linger and fade.",
   "ask": [
+   "Enemy attacks: can you see the bites now? Any enemy still too close or too far?",
+   "Malrec: does the staff swing read now?",
    "Magician: does the scepter look the same when he lifts it, and is it fully in front of his hat now?",
    "Shadow Knight: is the blade straight the whole way down?",
    "Rogue double stab: right then left, fast enough? Should the second stab be quicker or slower?",

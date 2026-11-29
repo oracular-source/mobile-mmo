@@ -3,13 +3,258 @@
  "title": "Animation lane",
  "clips": [
   {
-   "title": "Weapons, swings and deaths: questions",
-   "version": "v0.225",
+   "file": "v0.226-attack2-acolyte.gif",
+   "title": "acolyte attack, pass 2",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Preview (not live yet; the enemy-attack second pass is still being built). Weapons now lean instead of being redrawn, so they keep their picture; Rogue stabs right then left; Cleric sideways swat as a draft; enemy deaths redone so big creatures slump instead of flipping, and bodies linger and fade instead of popping.",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-ashcaller.gif",
+   "title": "ashcaller attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-beetle.gif",
+   "title": "beetle attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-bellringer.gif",
+   "title": "bellringer attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-boar.gif",
+   "title": "boar attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-boss1.gif",
+   "title": "boss1 attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-brat.gif",
+   "title": "brat attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-bride.gif",
+   "title": "bride attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-chanter.gif",
+   "title": "chanter attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-crat.gif",
+   "title": "crat attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-cskel.gif",
+   "title": "cskel attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-deacon.gif",
+   "title": "deacon attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-gnaw.gif",
+   "title": "gnaw attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-greyfang.gif",
+   "title": "greyfang attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-gwisp.gif",
+   "title": "gwisp attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-ironshell.gif",
+   "title": "ironshell attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-malrec.gif",
+   "title": "malrec attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings. Staff turns in his hand as one straight piece."
+  },
+  {
+   "file": "v0.226-attack2-mender.gif",
+   "title": "mender attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-oldscar.gif",
+   "title": "oldscar attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-palerat.gif",
+   "title": "palerat attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-prior.gif",
+   "title": "prior attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-rat.gif",
+   "title": "rat attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-summoner.gif",
+   "title": "summoner attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-trat.gif",
+   "title": "trat attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-wisp.gif",
+   "title": "wisp attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-wolf.gif",
+   "title": "wolf attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "file": "v0.226-attack2-zealot.gif",
+   "title": "zealot attack, pass 2",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Stops with a small gap, lunges onto you on the hit, drawn over you while it swings."
+  },
+  {
+   "title": "v0.226 Art round: questions",
+   "version": "v0.226",
+   "date": "2026-11-28",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Live in v0.226. Enemy attacks pass 2: every enemy stops with a small gap, lunges onto you on the hit and is drawn over you while it swings; Malrec's staff turns in his hand as one piece. Weapons lean instead of being redrawn (no more bent blades or changing scepter). Rogue stabs right then left. Cleric sideways swat is a draft (add &swat to the game address). Deaths redone: big creatures slump instead of flipping, bodies linger and fade.",
    "ask": [
+    "Enemy attacks: can you see the bites now? Any enemy still too close or too far?",
+    "Malrec: does the staff swing read now?",
     "Magician: does the scepter look the same when he lifts it, and is it fully in front of his hat now?",
     "Shadow Knight: is the blade straight the whole way down?",
     "Rogue double stab: right then left, fast enough? Should the second stab be quicker or slower?",
@@ -19,243 +264,243 @@
    ]
   },
   {
-   "file": "v0.225-magician-cast-before.gif",
+   "file": "v0.226-magician-cast-before.gif",
    "title": "Magician cast, before",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Scepter redrawn when lifted; hides behind the hat at idle."
   },
   {
-   "file": "v0.225-magician-cast.gif",
+   "file": "v0.226-magician-cast.gif",
    "title": "Magician cast",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Scepter keeps its picture, leans out, sits in front of the hat."
   },
   {
-   "file": "v0.225-magician-cast-big.gif",
+   "file": "v0.226-magician-cast-big.gif",
    "title": "Magician cast, biggest scepter",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Same fix on the largest scepter."
   },
   {
-   "file": "v0.225-sk-hack-before.gif",
+   "file": "v0.226-sk-hack-before.gif",
    "title": "Shadow Knight hack, before",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Blade kinks (bends) on the way down."
   },
   {
-   "file": "v0.225-sk-hack.gif",
+   "file": "v0.226-sk-hack.gif",
    "title": "Shadow Knight hack",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Blade stays straight the whole way down."
   },
   {
-   "file": "v0.225-warrior-swing.gif",
+   "file": "v0.226-warrior-swing.gif",
    "title": "Warrior swing",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Same straight-blade fix (it had the same bend)."
   },
   {
-   "file": "v0.225-paladin-swing.gif",
+   "file": "v0.226-paladin-swing.gif",
    "title": "Paladin pummel",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Mace head keeps its picture."
   },
   {
-   "file": "v0.225-shaman-stab.gif",
+   "file": "v0.226-shaman-stab.gif",
    "title": "Shaman spear",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Spearhead keeps its picture."
   },
   {
-   "file": "v0.225-bard-slash.gif",
+   "file": "v0.226-bard-slash.gif",
    "title": "Bard rapier",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Rapier straight at his hip and on the slash."
   },
   {
-   "file": "v0.225-rogue-double-stab.gif",
+   "file": "v0.226-rogue-double-stab.gif",
    "title": "Rogue double stab",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Every Stab: right dagger, then left dagger."
   },
   {
-   "file": "v0.225-rogue-double-stab-slow.gif",
+   "file": "v0.226-rogue-double-stab-slow.gif",
    "title": "Rogue double stab, 4x slower",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Slowed down to see both stabs."
   },
   {
-   "file": "v0.225-cleric-swat-draft.gif",
+   "file": "v0.226-cleric-swat-draft.gif",
    "title": "Cleric sideways swat (draft)",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Draft only, not in the game: a level sideways mace swing."
   },
   {
-   "file": "v0.225-cleric-swat-draft-slow.gif",
+   "file": "v0.226-cleric-swat-draft-slow.gif",
    "title": "Cleric swat draft, 4x slower",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Slowed down."
   },
   {
-   "file": "v0.225-cleric-pummel-today.gif",
+   "file": "v0.226-cleric-pummel-today.gif",
    "title": "Cleric today (pummel)",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "What the Cleric does now, to compare."
   },
   {
-   "file": "v0.225-death-gnaw-before.gif",
+   "file": "v0.226-death-gnaw-before.gif",
    "title": "Gnawbone death, before",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Squashed, flipped belly-up and blinked out."
   },
   {
-   "file": "v0.225-death-gnaw.gif",
+   "file": "v0.226-death-gnaw.gif",
    "title": "Gnawbone death",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Slumps onto his belly, tail unwinds, bone drops and rolls, lies a moment, fades."
   },
   {
-   "file": "v0.225-death-ironshell-before.gif",
+   "file": "v0.226-death-ironshell-before.gif",
    "title": "Ironshell death, before",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Flipped onto his back."
   },
   {
-   "file": "v0.225-death-ironshell.gif",
+   "file": "v0.226-death-ironshell.gif",
    "title": "Ironshell death",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Legs splay, shell drops flat, feelers go limp."
   },
   {
-   "file": "v0.225-death-brat.gif",
+   "file": "v0.226-death-brat.gif",
    "title": "Big tunnel rat death",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Slumps instead of flipping."
   },
   {
-   "file": "v0.225-death-palerat.gif",
+   "file": "v0.226-death-palerat.gif",
    "title": "The Pale Rat death",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Slumps, tail sags, one last kick."
   },
   {
-   "file": "v0.225-death-boar.gif",
+   "file": "v0.226-death-boar.gif",
    "title": "Boar death",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Lies a moment, then fades."
   },
   {
-   "file": "v0.225-death-wolf.gif",
+   "file": "v0.226-death-wolf.gif",
    "title": "Wolf death",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Lies a moment, then fades."
   },
   {
-   "file": "v0.225-death-greyfang.gif",
+   "file": "v0.226-death-greyfang.gif",
    "title": "Greyfang death",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Lies a moment, then fades."
   },
   {
-   "file": "v0.225-death-oldscar.gif",
+   "file": "v0.226-death-oldscar.gif",
    "title": "Old Scar death",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Lies a moment, then fades."
   },
   {
-   "file": "v0.225-death-corpse.gif",
+   "file": "v0.226-death-corpse.gif",
    "title": "Shambling corpse death",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Sinks into the ground with dust instead of squashing flat."
   },
   {
-   "file": "v0.225-death-prior.gif",
+   "file": "v0.226-death-prior.gif",
    "title": "Drowned Prior final death",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
    "note": "Sinks into his water."
   },
   {
-   "file": "v0.225-death-bellringer.gif",
+   "file": "v0.226-death-bellringer.gif",
    "title": "Bellringer final death",
-   "version": "v0.225",
+   "version": "v0.226",
    "date": "2026-11-28",
    "tag": "Animation",
    "lane": "animation",
