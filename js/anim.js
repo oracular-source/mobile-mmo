@@ -196,6 +196,7 @@ function fxTick(dt){
       if(f.t>=f.life){fxo.splice(i,1);boneEnd(f,bx,by);continue}}
     else if(f.k==='bones')bonesTick(f,dt);
     else if(f.k==='howl')howlTick(f,dt);
+    else if(f.k==='sbolt')boltTick(f);
     else if(f.k==='frag'){if(f.y<f.gy)f.ang+=f.va*dt;f.vy+=160*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.y>f.gy){f.y=f.gy;f.vy*=-0.35;f.vx*=0.5}}
     if(f.t>=f.life)fxo.splice(i,1)}}
 // Where the bone ends up. Hit: it cracks apart on you. Dodged: it glances off and tumbles away. Short or broken off: it
@@ -235,7 +236,7 @@ function fxDrawLit(){
     boneGlow(bx,by,5+p*5,0.12+p*0.18);
     if(Math.random()<0.3+p*0.5){const a=fr(0,6.3),r=fr(8,14);parts.push({x:bx+Math.cos(a)*r,y:by+Math.sin(a)*r,vx:-Math.cos(a)*r*2.5,vy:-Math.sin(a)*r*2.5,t:0,life:0.35,col:'#b48cff'})}
     drawBone(bx,by,(-0.6-p*0.7)*m.dir,12)}
-  fxo.forEach(f=>{if(f.k==='wake')wakeDraw(f);else if(f.k==='sink')sinkDraw(f);else if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f);else if(f.k==='imp')impDraw(f)});
+  fxo.forEach(f=>{if(f.k==='wake')wakeDraw(f);else if(f.k==='sink')sinkDraw(f);else if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f);else if(f.k==='imp')impDraw(f);else if(f.k==='sbolt')boltDraw(f)});
   fxo.forEach(f=>{
     if(f.k==='bone'){const pos=q=>{const p=Math.min(1,q/f.life);return[f.x0+(f.tx-f.x0)*p,f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*14]};
       const p=Math.min(1,f.t/f.life),[bx,by]=pos(f.t);
@@ -432,3 +433,43 @@ function arrowFly(t,tint){fxo.push({k:'arrow',x0:player.x+player.dir*8,y0:player
 function arrowDraw(f){if(f.t<0)return;const p=Math.min(1,f.t/f.life),dx=f.tx-f.x0,dy=f.ty-f.y0,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,
   x=f.x0+dx*p,y=f.y0+dy*p;lx.fillStyle='#9a7448';for(let i=1;i<4;i++)lx.fillRect(Math.round(x-ux*i),Math.round(y-uy*i),1,1);
   lx.fillStyle=f.col;lx.fillRect(Math.round(x),Math.round(y),1,1);lx.fillStyle='#e8e2cf';lx.fillRect(Math.round(x-ux*4),Math.round(y-uy*4),1,1)}
+
+// ---------- Spell bolts (Art, owner Nov 29: "spell bolts come out of the staff, Magician first, then all casters") ----------
+// One system for every spell that throws a bolt (a non-weapon ability with a beam colour: Thornlash, Lifetap, Holy Light,
+// Mind Lash, Smite Undead, Siphon, Harm Touch, Frost Bolt, Shatter, Fireball, Elemental Lash). The bolt leaves on the cast
+// pose's strike frame from the weapon's top as it is drawn that frame (render.js boltTip: the staff or scepter head, facing
+// and the pose's tilt included; the hand with no weapon; the weapon hand for knights, who have no cast pose), flies to the
+// target's middle, following it as it moves, and always lands; the spell's sparks at the target wait inside the bolt and
+// burst where it lands. Size grows with the spell's mana like the staff glow (glowTier). Looks only: the damage, its
+// timing and every rng() roll are unchanged (the sparks are made at the cast as before, only shown later).
+const SBOLT={spd:300,min:0.07,max:0.32,imp:0.22,core:[1,1,2],glow:[3,4,6],trail:[3,4,6],light:[10,14,20]}; // px/s, seconds, px
+let boltNew=null; // the bolt made by the spell going off right now (boltHold takes the target's sparks into it)
+// Where a mob's middle is (where a bolt lands): half its picture up from the feet, hovering ones a little higher.
+function boltAim(m){if(!m.def)return{x:m.x,y:m.y-6};const img=IMG[m.def.img],h=(img&&img.h)||14;return{x:m.x,y:m.y+1-Math.round(h/2)-(m.def.float?5:0)}}
+function isSpellBolt(a){return !!(a&&a.beam&&!a.melee&&!a.shot&&!a.bow)}
+// src: who casts (you, or another player's figure), m: the target (a mob, or a fixed {x,y}). Returns the bolt or null.
+function spellBolt(src,m,col,tier){if(logMute||!m)return null;const P=src.pose,del=P&&P.k==='cast'&&P.t0===time?(P.T||PPOSE.cast)[0]:0;
+  const f={k:'sbolt',src:src,m:m,col:col,tier:tier||0,t:-del,life:9,hold:[],mx:m.x,my:m.y,k0:parts.length,z:zoneId};fxo.push(f);return f}
+// Called right after the spell's own effects: the sparks it just made around the target go into the bolt until it lands.
+function boltHold(){const f=boltNew;boltNew=null;if(!f||f.go)return;const m=f.m,img=m.def&&IMG[m.def.img],h=(img&&img.h)||14;
+  for(let i=parts.length-1;i>=f.k0;i--){const p=parts[i];if(Math.abs(p.x-m.x)<16&&p.y>m.y-h-8&&p.y<m.y+8){f.hold.push(p);parts.splice(i,1)}}}
+function boltPos(f,t){const a=boltAim(f.m),p=Math.max(0,Math.min(1,t/f.fl));return{x:f.x0+(a.x-f.x0)*p,y:f.y0+(a.y-f.y0)*p}}
+function boltTick(f){
+  if(!f.go&&f.t>=0){const s=f.src.boltTip||{x:f.src.x+(f.src.dir||1)*6,y:f.src.y-10},a=boltAim(f.m);f.go=1;f.x0=s.x;f.y0=s.y;
+    f.fl=Math.max(SBOLT.min,Math.min(SBOLT.max,Math.hypot(a.x-s.x,a.y-s.y)/SBOLT.spd));f.life=f.fl+SBOLT.imp;f.t=0}
+  if(f.go&&!f.landed&&f.t>=f.fl){f.landed=1;const a=boltAim(f.m);f.ix=a.x;f.iy=a.y;
+    if(zoneId===f.z){const dx=f.m.x-f.mx,dy=f.m.y-f.my;f.hold.forEach(p=>{p.x+=dx;p.y+=dy;parts.push(p)})}f.hold=[]}}
+function boltDraw(f){if(!f.go)return;const T=f.tier,px=(x,y,s)=>lx.fillRect(Math.round(x)-(s>>1),Math.round(y)-(s>>1),s,s);
+  if(!f.landed){const q=boltPos(f,f.t),r=SBOLT.glow[T];
+    lx.globalCompositeOperation='lighter';lx.globalAlpha=0.75;lx.drawImage(castGlowStamp(r,f.col),Math.round(q.x)-r,Math.round(q.y)-r);lx.globalCompositeOperation='source-over';
+    lx.fillStyle=f.col;const n=SBOLT.trail[T];for(let i=n;i>=1;i--){const b=boltPos(f,f.t-i*0.012);lx.globalAlpha=0.85*(1-i/(n+1));px(b.x,b.y,i<=1&&T===2?2:1)} // a fading tail
+    lx.globalAlpha=1;px(q.x,q.y,SBOLT.core[T]+2);lx.fillStyle='#fffbe8';px(q.x,q.y,SBOLT.core[T]);return} // spell-coloured body, white-hot core
+  // Lands: a quick flash on the target and a small star of the spell's colour opening out and fading.
+  const e=(f.t-f.fl)/SBOLT.imp;if(e>=1)return;const a=zoneId===f.z?boltAim(f.m):{x:f.ix,y:f.iy},r=SBOLT.glow[T]+1;
+  lx.globalCompositeOperation='lighter';lx.globalAlpha=0.8*(1-e);lx.drawImage(castGlowStamp(r,f.col),Math.round(a.x)-r,Math.round(a.y)-r);lx.globalCompositeOperation='source-over';
+  const R=1+e*(2+T*1.5);lx.fillStyle=f.col;lx.globalAlpha=1-e;
+  for(let i=0;i<8;i++){const an=i/8*6.283;if(T===0&&i%2)continue;px(a.x+Math.cos(an)*R,a.y+Math.sin(an)*R*0.8,1)}
+  if(e<0.4){lx.fillStyle='#fffbe8';lx.globalAlpha=1-e/0.4;px(a.x,a.y,T?2:1)}lx.globalAlpha=1}
+// Bolts in the air light the ground under them as they fly (render.js lights).
+function boltLights(){const L=[];for(let i=0;i<fxo.length;i++){const f=fxo[i];if(f.k!=='sbolt'||!f.go||f.t>f.fl+0.08)continue;
+  const q=f.landed?{x:f.ix,y:f.iy}:boltPos(f,f.t);L.push({x:q.x,y:q.y,r:SBOLT.light[f.tier],w:0,steady:1})}return L}

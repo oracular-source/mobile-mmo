@@ -329,6 +329,12 @@ function walkFrame(img,walk,moving){
   return{im:f===1?img.steps[0]:f===3?img.steps[1]:img,bob:0,leg:f===1?1:f===3?2:0}; // feet move, body stays put (the bob made it look jittery)
 }
 
+// The weapon hand on the standing body (no cast pose: the knights' spells leave from it), from the class's grip spot
+// (PLAYER15 g.s, or the empty-hand frames' when unarmed), mirrored when facing left. Falls back to in front of the chest.
+function handTip(e,cls,armedNow){const d=PLAYER15[cls],g=d&&((armedNow&&d.g&&d.g.s)||(d.e&&d.e.g&&d.e.g.s)||(d.g&&d.g.s));
+  if(!g||!d.s)return{x:Math.round(e.x)+e.dir*6,y:Math.round(e.y)-10};const mid=d.s[0].length>>1;
+  return{x:Math.round(e.x)+e.dir*(g[0]-mid),y:Math.round(e.y)+1-d.s.length+g[1]}}
+
 /* ---------- Render ---------- */
 let S=3,VW=160,VH=200,camX=0,camY=0,dpr=1;
 // Screen space the top and bottom UI leave free over the player, in CSS pixels from the top of the view (ui() measures it,
@@ -678,6 +684,11 @@ function render(){
       // Where the weapon's tip is in this pose frame: impacts that land at the tip (rapier, mace) read it (js/anim.js impDraw).
       player.poseTip=null;const ph=pp&&(pp.head||pp.tip);if(ph&&!player.sit){const im=moving&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(player.x)-(player.dir<0?im.w-1-pp.ax:pp.ax),dy=Math.round(player.y+1)-im.h+(pp.by||0)+(im.by||0);
         player.poseTip={x:player.dir<0?dx+im.w-1-ph[0]:dx+ph[0],y:dy+ph[1]}}
+      // Spell bolts (Art, owner Nov 29; js/anim.js spellBolt) leave from here this frame: in a cast pose, the weapon's top as
+      // drawn (the staff or scepter head, facing and the pose's tilt included; the hand with no weapon); otherwise the hand.
+      if(pp&&pp.tip){const im=moving&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(player.x)-(player.dir<0?im.w-1-pp.ax:pp.ax),dy=Math.round(player.y+1)-im.h+(pp.by||0)+(im.by||0);
+        player.boltTip={x:player.dir<0?dx+im.w-1-pp.tip[0]:dx+pp.tip[0],y:dy+pp.tip[1]}}
+      else player.boltTip=handTip(player,CLS,weaponShown());
       player.atkTip=null;const au=player.aura,auE=au?time-au.t0:9;if(auE>=auraT(au))player.aura=null;
       if(au&&pp&&auE>=(au.w||0)&&auE<auraT(au)&&!player.sit&&!player.cast){let tx,ty;
         if(player.poseTip){tx=player.poseTip.x;ty=player.poseTip.y}else if(pp&&pp.tip){const im=moving&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(player.x)-(player.dir<0?im.w-1-pp.ax:pp.ax),dy=Math.round(player.y+1)-im.h+(pp.by||0)+(im.by||0);
@@ -700,6 +711,7 @@ function render(){
       const tipAt=(dx0,dy0)=>{if(pp&&pp.tip){const pim=mv&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(e.x)-(e.dir<0?pim.w-1-pp.ax:pp.ax),dy=Math.round(e.y+1)-pim.h+(pp.by||0)+(pim.by||0);
         return{x:e.dir<0?dx+pim.w-1-pp.tip[0]:dx+pp.tip[0],y:dy+pp.tip[1]}}return{x:Math.round(e.x)+e.dir*dx0,y:Math.round(e.y)-dy0}};
       const flE=e.flash?time-e.flash.t0:9;if(flE>=FLASH_T||e.cast)e.flash=null;
+      e.boltTip=tipAt(6,10); // their spell bolts leave from here (js/anim.js spellBolt)
       e.castTip=null;if((e.cast||e.flash)&&!e.sit){const q=tipAt(6,10);e.castTip={x:q.x,y:q.y,p:e.cast?Math.max(0,Math.min(1,e.cast.p||0)):1-flE/FLASH_T,col:(e.cast||e.flash).col||'#cfc8b2',tier:1}}
       const auE=e.aura?time-e.aura.t0:9;if(auE>=AURA.t||e.cast)e.aura=null;
       e.atkTip=null;if(e.aura&&!e.sit){const q=tipAt(7,8);e.atkTip={x:q.x,y:q.y,p:auE/AURA.t,col:e.aura.col}}
@@ -784,7 +796,7 @@ function render(){
   const ox=Math.floor(camX),oy=Math.floor(camY),DW=VW+2,DH=VH+2;
   // v0.72 (owner, Nov 21): the player no longer carries a light; you see by the world's own lights and ambient.
   // PLAYER_LIGHT = 1 brings the old glow back (radius 95) if dark spots turn out unreadable on the phone.
-  const ct=player.castTip,lights=(PLAYER_LIGHT?[{x:player.x,y:player.y-8,r:95,w:18}]:[]).concat(ct?[{x:ct.x,y:ct.y,r:6+(GLOW_TIER.light[ct.tier]-6)*ct.p,w:0,steady:1}]:[],zl) // channel glow lights the ground around the caster
+  const ct=player.castTip,lights=(PLAYER_LIGHT?[{x:player.x,y:player.y-8,r:95,w:18}]:[]).concat(ct?[{x:ct.x,y:ct.y,r:6+(GLOW_TIER.light[ct.tier]-6)*ct.p,w:0,steady:1}]:[],boltLights(),zl) // channel glow lights the ground around the caster
     .map(l=>({x:Math.round(l.x),y:Math.round(l.y),r:Math.round(l.r*(l.c||l.steady?1:fl)),w:l.w,c:l.c})).filter(l=>l.x>camX-l.r&&l.x<camX+VW+l.r&&l.y>camY-l.r&&l.y<camY+VH+l.r);
   if(dark.width!==DW||dark.height!==DH){dark.width=DW;dark.height=DH}
   dg.globalCompositeOperation='source-over';dg.clearRect(0,0,DW,DH);dg.fillStyle='rgba('+(AT?AT.col:'0,0,0')+','+(1-amb)+')';dg.fillRect(0,0,DW,DH);
