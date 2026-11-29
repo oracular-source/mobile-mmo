@@ -104,11 +104,7 @@ def fix_king(E):
 
 
 # ---------- 2. Greyfang's bite reads (like Gnawbone's) ----------
-# The stretched running legs of his approved smear/hit frames (rows 14-20), and the shut jaw of his hit frame (rows 7-9).
-GF_LEGS=[".kakkdkdkdkdkdkdddkdk.k.kk...............","..k..k.kaakDDk.kkkkaak.kDDk..............",
-  "......kaak.kDDk..kaak...DDk..............",".....kaak...kDDk.kaak...DDk..............",
-  ".....kaak...kDDkkaak....DDk..............",".....kaaak...kDDDkaaak..DDDk.............",
-  "......kkk.....kkk.kkk...kkk.............."]
+# The shut jaw of his hit frame (rows 7-9).
 GF_SHUT={7:"...k.kAadddddddddddddAAAAAAaaaaaawwwwwwkk",8:"..kAkAaaaddddddddddaAAAAAAAAaadaaaaakk...",
   9:".kAAAaaaaSaaaaaaaaaaAAAAAAAAaaadddkk....."}
 def move(rows,cmin,rmax,dr,dc):
@@ -147,7 +143,23 @@ def foreleg(rows,s,p,far=False):
   g.set(pr,pc+2,'D');cells.add((pr,pc+2))   # the paw's toes
   outline(g,list(cells))
   return [''.join(x) for x in g.g]
-GF_HIND=[r[:17].ljust(len(r),'.') for r in GF_LEGS]   # the stretched legs with the front pair taken out: the hind legs push off the ground
+def gf_hind(I,push):
+  """Both hind legs planted (owner, Nov 29: the old galloping hind pair left him on one leg). His standing picture's
+  hind pair (rows 14-20, columns 0-16: belly fringe, near leg light, far leg shaded), with the lower leg slanted back
+  so the feet sit behind the hips and push: push=1 moves rows 17 and down 1 px back; push=2 also moves rows 18 and down
+  a second pixel. The feet stay on the bottom row in every frame."""
+  out=[]
+  for i,r in enumerate(I[14:21]):
+    r=r[:17];row=14+i;d=(1 if row>=17 else 0)+(1 if push>1 and row>=18 else 0)
+    out.append((r[d:]+'.'*d) if d else r)
+  return out
+def close_belly(rows,c0=14,c1=24,r0=11,r1=14):
+  "Black outline under any belly fur left open where the front legs were taken out (between the hind legs and the forelegs)."
+  g=G(rows)
+  for c in range(c0,c1+1):
+    for r in range(r0,r1+1):
+      if g.get(r,c) not in '.k' and g.get(r+1,c)=='.':g.set(r+1,c,'k')
+  return [''.join(x) for x in g.g]
 def gf_frames():
   """Greyfang's bite (owner, Nov 29: "reads as a nose boop; he must get closer and bite the face/neck"). Wind-up as before
   (crouched, head back, jaws opening); smear: he springs, front lifting off the ground, neck stretched, jaws wide; hit: up
@@ -162,17 +174,19 @@ def gf_frames():
   wind=[list(r) for r in wind];wind[5][22]='A';wind[14][22]='k';wind=[''.join(r) for r in wind]   # neck seams left by the move
   wind=wind[:17]+wind[18:]          # fold a leg row: the body sinks a pixel
   wind=wind[:len(I)]
-  # smear: springing in: hind legs pushing off, forelegs coming up, neck stretching, jaws wide; the front leans up 1
-  sm=jaw_open(pad(I[:14],10)+[r.ljust(W+10,'.') for r in GF_HIND],r0=9)
+  # smear: springing in: hind legs planted and pushing (feet stay down), forelegs coming up, neck stretching, jaws wide; the front leans up 1
+  sm=jaw_open(pad(I[:14],10)+[r.ljust(W+10,'.') for r in gf_hind(I,1)],r0=9)
   sm=stretch(sm,2)
   sm=foreleg(sm,(13,26),(17,32),far=True);sm=foreleg(sm,(14,22),(18,28))
-  sm=lean(sm,10,26,1)
+  sm=lean(sm,17,26,1)             # pivots at the hips, so the hind legs and feet never lift
+  sm=close_belly(sm)
   # hit: on you: neck at full stretch, jaws snapped shut, forelegs up on your chest, front leaning up 2, muzzle dipped 1 into the bite
-  ht=pad([GF_SHUT.get(i,r) for i,r in enumerate(I[:14])],12)+[r.ljust(W+12,'.') for r in GF_HIND]
+  ht=pad([GF_SHUT.get(i,r) for i,r in enumerate(I[:14])],12)+[r.ljust(W+12,'.') for r in gf_hind(I,2)]
   ht=stretch(ht,4)
   ht=foreleg(ht,(13,29),(16,36),far=True);ht=foreleg(ht,(14,25),(17,33))
-  ht=lean(ht,8,26,2)
+  ht=lean(ht,17,30,2)              # pivots at the hips: rear and hind feet stay down, the front rises onto you
   ht=lean(ht,34,35,-1,rmax=12)      # the muzzle dips a pixel: the bite comes down onto your neck
+  ht=close_belly(ht)
   rc=pad(I)
   f=lambda rows,a,by=0:{'rows':G(rows).rows(),'ax':a,'by':by}
   return {'wind':f(wind,ax+3),'smear':f(sm,ax-5),'hit':f(ht,ax-6),'rec':f(rc,ax-2)}
