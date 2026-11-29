@@ -438,10 +438,10 @@ function renderChar(){
 // Bag helpers for enchanting (v0.100).
 const bagCount=id=>inv.bags.reduce((t,b)=>t+(b&&b.id===id?b.n:0),0);
 function takeItem(id,n){inv.bags.forEach((b,i)=>{if(n>0&&b&&b.id===id){const k=Math.min(n,b.n);b.n-=k;n-=k;if(!b.n)inv.bags[i]=null}})}
-const gearItem=(id,w,e)=>{const g={id:id,n:1};if(w)g.w=w;if(e)g.e=e;return g}; // wear and enchant travel with the item
+const gearItem=(id,w,e,l)=>{const g={id:id,n:1};if(w)g.w=w;if(e)g.e=e;if(l)g.l=l;return g}; // wear, enchant and item level travel with the item
 // Wear the bag item at bi; whatever was in that slot goes into the same bag square.
 function equipBag(bi){const b=inv.bags[bi],sl=ITEMS[b.id].slot,old=inv.equip[sl];
-  const prev=old?gearItem(old,inv.wear[sl],inv.ench[sl]):null;inv.equip[sl]=b.id;
+  const prev=old?gearItem(old,inv.wear[sl],inv.ench[sl],inv.lv[sl]):null;inv.equip[sl]=b.id;if(b.l)inv.lv[sl]=b.l;else delete inv.lv[sl];
   if(b.w)inv.wear[sl]=b.w;else delete inv.wear[sl];if(b.e)inv.ench[sl]=b.e;else delete inv.ench[sl];inv.bags[bi]=prev}
 const dustFor=b=>(LOOT.dust[ITEMS[b.id].rar]||1)+Math.floor((b.e||0)*LOOT.dustPerOrb/2); // half an orb back for every enchant step
 function addDust(n){const i=inv.bags.findIndex(b=>b&&b.id==='dust');if(i>=0){inv.bags[i].n+=n;return true}
@@ -454,14 +454,14 @@ function detailStrip(near){
     const w=inv.wear[sl]||0,e=inv.ench[sl]||0;
     // Enchant button: one orb plus a copper fee that grows with each step; only at the gem cutter.
     const eb=e>=LOOT.enchMax?'<button disabled>+'+LOOT.enchMax+' (max)</button>':canEnchant()?'<button data-act="enchant">Enchant to +'+(e+1)+' · 1 orb + '+LOOT.enchFee[e]+'c</button>':'';
-    return '<b class="'+enchCls(e)+'" style="color:'+RAR[it.rar]+'">'+enchName(it,e)+'</b><br><span class="q">'+nm+' · '+it.rar+' · worn</span>'+(w?' · <span style="color:'+(w>=100?'#ff6b6b':'#e0b060')+'">'+(w>=100?'broken: no stats until repaired':'condition '+(100-w)+'%')+'</span>':'')+'<br>'+(itemStats(it,e)||'No stats')+trickLine(it)+
+    return '<b class="'+enchCls(e)+'" style="color:'+RAR[it.rar]+'">'+enchName(it,e)+'</b><br><span class="q">'+nm+' · '+it.rar+lvTag(inv.lv[sl])+' · worn</span>'+(w?' · <span style="color:'+(w>=100?'#ff6b6b':'#e0b060')+'">'+(w>=100?'broken: no stats until repaired':'condition '+(100-w)+'%')+'</span>':'')+'<br>'+(itemStats(it,e,inv.lv[sl])||'No stats')+trickLine(it)+
       (e?' <span class="q">(+'+r1(e*LOOT.enchStep*100)+'%)</span>':'')+(!canEnchant()&&e<LOOT.enchMax&&bagCount('orb1')?'<br><span class="q">Enchant it at the gem cutter in Town 1.</span>':'')+
       '<div class="acts"><button data-act="unequip">Take off</button>'+eb+'</div>'}
   const b=inv.bags[charSel.bag];if(!b)return '<span class="q">Tap a bag item or a worn slot to see it here.</span>';
-  const it=ITEMS[b.id],be=b.e||0;let h='<b class="'+enchCls(be)+'" style="color:'+RAR[it.rar]+'">'+enchName(it,be)+'</b>'+(b.n>1?' ×'+b.n:'')+'<br><span class="q">'+(it.slot?SLOTS.find(x=>x[0]===it.slot)[1]+' · '+it.rar:(it.desc||'Junk'))+' · sells for '+it.value*b.n+'c</span>';
+  const it=ITEMS[b.id],be=b.e||0;let h='<b class="'+enchCls(be)+'" style="color:'+RAR[it.rar]+'">'+enchName(it,be)+'</b>'+(b.n>1?' ×'+b.n:'')+'<br><span class="q">'+(it.slot?SLOTS.find(x=>x[0]===it.slot)[1]+' · '+it.rar+lvTag(b.l):(it.desc||'Junk'))+' · sells for '+it.value*b.n+'c</span>';
   let move='';
-  if(it.slot){h+='<br>'+(itemStats(it,be)||'No stats')+trickLine(it);const cur=inv.equip[it.slot]&&ITEMS[inv.equip[it.slot]],ce=inv.ench[it.slot]||0;
-    const diffs=STAT_KEYS.map(k=>{const d=r1((it[k[0]]||0)*enchMul(be)-(cur&&cur[k[0]]||0)*enchMul(ce));return d?'<span class="'+(d>0?'up':'down')+'">'+k[1]+' '+(d>0?'+':'')+d+'</span>':''}).filter(Boolean);
+  if(it.slot){h+='<br>'+(itemStats(it,be,b.l)||'No stats')+trickLine(it);const cur=inv.equip[it.slot]&&ITEMS[inv.equip[it.slot]],ce=inv.ench[it.slot]||0,cl=inv.lv[it.slot];
+    const diffs=STAT_KEYS.map(k=>{const d=r1((it[k[0]]||0)*enchMul(be)*ilvMul(b.l)-(cur&&cur[k[0]]||0)*enchMul(ce)*ilvMul(cl));return d?'<span class="'+(d>0?'up':'down')+'">'+k[1]+' '+(d>0?'+':'')+d+'</span>':''}).filter(Boolean);
     h+='<br><span class="q">vs '+(cur?enchName(cur,ce):'nothing worn')+':</span> '+(diffs.join(' · ')||'<span class="q">same</span>');
     // Moving an enchant (v0.100): so a new drop never feels like losing your +4. The worn item's steps go onto this one as you equip it.
     if(cur&&ce>be&&canEnchant())move='<button data-act="moveench">Equip with +'+ce+' · '+LOOT.moveFee*(ce-be)+'c</button>';
@@ -478,7 +478,7 @@ $('cbox').addEventListener('click',e=>{
   else if(act==='pick'){const i=+el.dataset.i;charSel=inv.bags[i]&&!(charSel&&charSel.bag===i)?{bag:i}:null}
   else if(act==='pickslot'){const sl=el.dataset.slot;charSel=charSel&&charSel.slot===sl?null:{slot:sl}}
   else if(act==='unequip'&&charSel&&charSel.slot){const sl=charSel.slot,id=inv.equip[sl];if(!id)return;const i=inv.bags.indexOf(null);if(i<0){log('Your bags are full.','#ff8a80');return}
-    inv.bags[i]=gearItem(id,inv.wear[sl],inv.ench[sl]);delete inv.equip[sl];delete inv.wear[sl];delete inv.ench[sl];log('You remove the '+ITEMS[id].name+'.','#9aa');charSel={bag:i}}
+    inv.bags[i]=gearItem(id,inv.wear[sl],inv.ench[sl],inv.lv[sl]);delete inv.equip[sl];delete inv.wear[sl];delete inv.ench[sl];delete inv.lv[sl];log('You remove the '+ITEMS[id].name+'.','#9aa');charSel={bag:i}}
   else if(act==='equip'&&bi!==null){const it=ITEMS[inv.bags[bi].id];equipBag(bi);log('You equip the '+it.name+'.',RAR[it.rar]);charSel=inv.bags[bi]?{bag:bi}:{slot:it.slot}}
   else if(act==='moveench'&&bi!==null){const b=inv.bags[bi],it=ITEMS[b.id],sl=it.slot,ce=inv.ench[sl]||0,be=b.e||0,fee=LOOT.moveFee*(ce-be);
     if(!canEnchant())log('Move enchants at the gem cutter in Town 1.','#9aa');else if(inv.copper<fee)log('Moving the enchant costs '+fee+' copper; you have '+inv.copper+'.','#ff8a80');
@@ -553,9 +553,9 @@ $('logclose').addEventListener('pointerdown',e=>{e.preventDefault();toggleLogPan
 // Malrec's chest (v0.97): three items, take one. Each shows its slot, stats and how it compares to what you wear.
 function renderChestPick(){const c=run.chest;if(!c||!c.offer)return;
   $('plist').innerHTML=c.offer.map((id,i)=>{const it=ITEMS[id],cur=inv.equip[it.slot]&&ITEMS[inv.equip[it.slot]];
-    const diffs=STAT_KEYS.map(k=>{const d=(it[k[0]]||0)-(cur&&cur[k[0]]||0);return d?'<span class="'+(d>0?'up':'down')+'">'+k[1]+' '+(d>0?'+':'')+d+'</span>':''}).filter(Boolean);
+    const cl=inv.lv[it.slot],diffs=STAT_KEYS.map(k=>{const d=r1((it[k[0]]||0)*ilvMul(c.lv||15)-(cur&&cur[k[0]]||0)*ilvMul(cl));return d?'<span class="'+(d>0?'up':'down')+'">'+k[1]+' '+(d>0?'+':'')+d+'</span>':''}).filter(Boolean);
     return '<button data-i="'+i+'"><b style="color:'+RAR[it.rar]+'">'+it.name+'</b><br><span class="q">'+SLOTS.find(x=>x[0]===it.slot)[1]+' · '+it.rar+'</span> · '+(itemStats(it)||'No stats')+trickLine(it)+
       '<br><span class="q">vs '+(cur?cur.name:'nothing worn')+':</span> '+(diffs.join(' · ')||'<span class="q">same</span>')+'</button>'}).join('')}
 $('plist').addEventListener('click',e=>{const b=e.target.closest('button[data-i]'),c=run.chest;if(!b||!c||!c.offer||c.taken)return;
-  const id=c.offer[+b.dataset.i];if(!giveItem(id,1,0))return;c.taken=true;lootPillar(c.x,c.y,[id]);saveInv();$('pickUI').style.display='none'});
+  const id=c.offer[+b.dataset.i];if(!giveItem(id,1,0,c.lv||15))return;c.taken=true;lootPillar(c.x,c.y,[id]);saveInv();$('pickUI').style.display='none'});
 $('drespawn').addEventListener('click',()=>{if(player.dead>0)respawnPlayer()});

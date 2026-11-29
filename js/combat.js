@@ -395,18 +395,18 @@ function lootIds(m,zone,direct){
 }
 function rollLoot(m){
   const got=lootIds(m,zoneId,false);
-  got.forEach((id,i)=>giveItem(id,1,i));
+  got.forEach((id,i)=>giveItem(id,1,i,m.lv)); // gear carries the dropper's level (item levels, v0.214)
   lootPillar(m.x,m.y,got); // a column of light for a blue, a pink or an orb
 }
 // Looks only: a column of light in the drop's colour where it fell (blue or pink), so a good drop reads as a moment.
 const PILLAR_RANK={named:3,rare:2,orb:1}; // the best drop sets the colour; an orb gets a shorter column of its own teal
 function lootPillar(x,y,ids){const best=ids.map(id=>ITEMS[id]).filter(it=>it&&PILLAR_RANK[it.rar]).sort((p,q)=>PILLAR_RANK[q.rar]-PILLAR_RANK[p.rar])[0];
   if(best&&!logMute){pillars.push({x:x,y:y,col:RAR[best.rar],t:0,life:best.rar==='named'?4:best.rar==='rare'?3:2.2});burst(x,y-6,RAR[best.rar],14,true)}}
-function giveItem(id,n,k){
+function giveItem(id,n,k,lv){
   const it=ITEMS[id];n=n||1;
   let i=it.stack?inv.bags.findIndex(b=>b&&b.id===id):-1;
   if(i>=0)inv.bags[i].n+=n;
-  else{i=inv.bags.indexOf(null);if(i<0){log('Your bags are full. The '+it.name+' is left behind.','#ff8a80');banner('Bags full',it.name+' left behind','#ff8a80');return false}inv.bags[i]={id:id,n:n}}
+  else{i=inv.bags.indexOf(null);if(i<0){log('Your bags are full. The '+it.name+' is left behind.','#ff8a80');banner('Bags full',it.name+' left behind','#ff8a80');return false}inv.bags[i]={id:id,n:n};if(it.slot&&lv)inv.bags[i].l=lv}
   if((zoneId==='dun'||(curArea()&&curArea().instance))&&it.rar!=='junk'&&it.rar!=='key')run.loot.push(it.name);
   // Junk and commons stay in the Log; anything better shows in the chat box and gets a banner (v0.37). Bags full shows in both too.
   const good=it.rar!=='junk'&&it.rar!=='common';
