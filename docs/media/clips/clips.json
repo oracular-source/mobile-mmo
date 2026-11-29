@@ -1,5 +1,50 @@
 [
  {
+  "file": "v0.222-draft5-closeup-trot-chestnut.gif",
+  "title": "Faster trot (draft 5, final look)",
+  "version": "v0.222 draft 5",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Owner (Nov 28): trot faster (70 ms a frame, was 90); size, coats and saddle approved. This is the look the build uses."
+ },
+ {
+  "file": "v0.222-draft5-ridden-ranger.gif",
+  "title": "Ranger trotting (draft 5)",
+  "version": "v0.222 draft 5",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Owner: Ranger's leg too long. Now one row shorter, like the others."
+ },
+ {
+  "file": "v0.222-draft5-ridden-warrior.gif",
+  "title": "Warrior trotting (draft 5)",
+  "version": "v0.222 draft 5",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Owner: Warrior's leg a little long. Now one row shorter, like the others."
+ },
+ {
+  "file": "v0.222-draft5-ridden-paladin.gif",
+  "title": "Paladin trotting (draft 5)",
+  "version": "v0.222 draft 5",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Unchanged seat, shown for comparison with the shorter Ranger and Warrior."
+ },
+ {
+  "title": "Horses approved: build next (new chat)",
+  "version": "v0.222 draft 5",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "lane": "mounts",
+  "note": "Owner OK'd the look (Nov 28). Next chat builds it into the game: new paddock horses, horses at the stable doors, the dev Mount button on the new horse with each class's seat, faster trot when mounted. Saddle colours a player picks: on the backlog for later.",
+  "ask": []
+ },
+ {
   "file": "v0.220-draft4-closeup-trot-chestnut.gif",
   "title": "Chestnut trot close-up (draft 4)",
   "version": "v0.220 draft 4",

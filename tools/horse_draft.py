@@ -249,7 +249,7 @@ def frames(coat, tack=None):
     return F
 
 # ---------- the rider ----------
-LEG_FIX = {'shadowknight': 3, 'monk': 3, 'bard': 2, 'necro': 2}   # owner notes, Nov 28: these read a row too long
+LEG_FIX = {'shadowknight': 3, 'monk': 3, 'bard': 2, 'necro': 2, 'ranger': 3, 'warrior': 3}   # owner notes, Nov 28: these read a row too long
 ROBED = {'necro'}                                                   # the Necromancer's robe drapes over his thigh
 def cls_of(path): return os.path.basename(path)[6:-4]
 def runs_n(runs, feet):
@@ -349,7 +349,7 @@ if __name__ == '__main__':
     RIDER_ON = True; out['ridden'] = frames('chestnut', ridden_tack)
     json.dump(out, open('/tmp/horse/grids.json', 'w'))
     D = '/tmp/horse/clips'; os.makedirs(D, exist_ok=True)
-    WALK, TROT = 110, 90
+    WALK, TROT = 110, 70   # owner, Nov 28: a faster trot
     for c in COATS:   # one loop per horse: stand and look, swish, walk a cycle twice, graze
         F = out[c]; fr, du = [], []
         for g in F['alert']: fr.append(to_img(g)); du.append(500)
