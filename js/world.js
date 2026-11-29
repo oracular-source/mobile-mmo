@@ -519,11 +519,11 @@ function drainFlood(A){if(!A.slow||A.slow.indexOf(1)<0)return false;
   if(L){cx=(L.room.x0+L.room.x1+1)/2;cy=(L.room.y0+L.room.y1+1)/2}else{cx=cx/n+0.5;cy=cy/n+0.5} // the drain: the room's middle (its pool)
   list.forEach(q=>q.d=Math.hypot(q.x+0.5-cx,q.y+0.5-cy));const dmax=Math.max(0.01,...list.map(q=>q.d));
   list.forEach(q=>q.at=DRAIN.dur*(1-q.d/dmax)*0.9);list.sort((a,b)=>a.at-b.at); // farthest first; the last tenth is the pool going down
-  A.drain={list:list,t:0,painted:0,x:cx*T,y:cy*T,n:list.length};return true}
-function drainTick(A,dt){const D=A.drain;D.t+=dt;if(D.t-D.painted<DRAIN.step&&D.list.length)return;D.painted=D.t;let k=0;
+  floodFreeze(A);const D=A.drain={list:list,t:0,painted:0,x:cx*T,y:cy*T,n:list.length};D.fx=floodFx(A,list,q=>q.c||'Z','drain',()=>D.t);return true}
+function drainTick(A,dt){const D=A.drain;D.t+=dt;floodTick(A);if(D.t-D.painted<DRAIN.step&&D.list.length)return;D.painted=D.t;let k=0;
   while(D.list.length&&D.list[0].at<=D.t){const q=D.list.shift(),i=q.y*A.w+q.x;A.slow[i]=0;A.rows[q.y]=A.rows[q.y].slice(0,q.x)+(q.c||'Z')+A.rows[q.y].slice(q.x+1);k++} // q.c: the floor it rose over (the finale's flood)
-  if(k)repaintArea(A);
-  if(!D.list.length&&D.t>=DRAIN.dur){A.drain=null;if(!D.fin)A.drained=true;if(slowArea===A&&A.slow.indexOf(1)<0)slowArea=null;
+  if(k&&curArea()===A)slowArea=A.slow.indexOf(1)>=0?A:null; // wading stops tile by tile, on the same steps as before (render.js draws the floor drying in between)
+  if(!D.list.length&&D.t>=DRAIN.dur){A.drain=null;if(D.fx)floodSwap(A,D.fx);if(!D.fin)A.drained=true;if(slowArea===A&&A.slow.indexOf(1)<0)slowArea=null;
     log(D.fin?'The black water swirls away into the middle of the sanctum and is gone.':'The last of the water swirls down through the cracks in the middle of the floor with a long gurgle.','#9fd8c0')}}
 // Locked rooms (v0.71, owner Nov 21: "the door closes behind you, then water fills the whole room, so they have to walk slow
 // no matter what"). Step into the Drowned Prior's chamber while he's up: a portcullis slams down over the door behind you,
@@ -532,7 +532,28 @@ function drainTick(A,dt){const D=A.drain;D.t+=dt;if(D.t-D.painted<DRAIN.step&&D.
 // and lifts the portcullis. If you die in there, the water sinks back and the door opens, so the next try starts the same.
 const RISE={dur:3,step:0.4}; // seconds for the water to reach the walls; how often the floor gets repainted while it rises
 const inRoom=(r,x,y)=>x>=r.x0&&x<=r.x1&&y>=r.y0&&y<=r.y1;
-function repaintArea(A){A.trees=[];A.world=paintArea(A);if(curArea()===A){world=A.world;slowArea=A.slow.indexOf(1)>=0?A:null}}
+function repaintArea(A){A.flx=[];A.trees=[];A.world=paintArea(A);if(curArea()===A){world=A.world;slowArea=A.slow.indexOf(1)>=0?A:null}}
+// Smooth water (owner's card "Smooth rising water", Nov 21): repainting the whole floor every 0.4 s made the water jump in
+// steps, with a hitch on each (a full paint is ~57 ms on a laptop, much more on a phone). Now, as soon as water starts to
+// rise or drain, the floor as it will look at the end is painted once in the background, a few ms a tick (floodFx), and
+// render.js fades it in over the old floor a few pixels at a time as the water reaches each spot, with a foam line on the
+// edge (floodDraw). When the water stops, that picture simply becomes the floor (floodSwap): no repaint at all.
+// Only the picture changed: each tile still turns to wading water (A.slow) on exactly the same step as before.
+const FLOODFX={slice:4}; // ms of background painting per tick (like BUILD_SLICE)
+// tiles: [{x,y,at}] (at: seconds on clock()); ch(q): the tile's letter once the water's done; kind: 'rise' or 'drain'.
+function floodFx(A,tiles,ch,kind,clock){const rows=A.rows.map(r=>r.split(''));tiles.forEach(q=>{rows[q.y][q.x]=ch(q)});
+  const B=Object.create(A);B.rows=rows.map(r=>r.join(''));B.trees=[]; // a stand-in for the area with the end state's floor: the paint reads (and writes trees, wetV) on it, A stays as it is
+  const fx={kind:kind,tiles:tiles.slice(),clock:clock,B:B,gen:paintAreaGen(B),F:null,wet0:kind==='rise'?A.slow.slice():null};
+  (A.flx=A.flx||[]).push(fx);return fx}
+function floodPaint(fx,all){if(fx.F)return fx.F;const end=performance.now()+FLOODFX.slice;let r;
+  do{r=fx.gen.next()}while(!r.done&&(all||performance.now()<end));
+  if(r.done){fx.F=r.value;fx.readyT=fx.clock()}return fx.F}
+function floodTick(A){const fx=(A.flx||[]).find(o=>!o.F);if(fx)floodPaint(fx)} // one picture at a time, a slice per tick
+// Water still rising when the drain starts (he died fast): what has risen stays drawn, nothing more comes in.
+function floodFreeze(A){(A.flx||[]).forEach(o=>{if(o.kind==='rise')o.frozen=true})}
+// The water's done: its end picture becomes the floor (finished at once if it isn't yet), and the overlays go.
+function floodSwap(A,fx){A.world=floodPaint(fx,true);A.trees=fx.B.trees;A.wetV=fx.B.wetV;if(curArea()===A)world=A.world;
+  A.flx=(A.flx||[]).filter(o=>o!==fx&&!o.frozen)}
 function setDoor(A,L,v){for(let y=L.y0;y<=L.y1;y++)for(let x=L.x0;x<=L.x1;x++)A.map[y][x]=v;pathReset()} // 5 = shut, 0 = open
 function checkLocks(A){if(!A.locks)return;A.locks.forEach(L=>{if(L.done)return;
   if(L.named&&L.named.sp.gone){if(L.shut)setDoor(A,L,0);L.shut=false;L.rise=null;L.done=true;L.openT=time; // he's dead: the drain already ran (namedSeal)
@@ -551,19 +572,19 @@ function checkLocks(A){if(!A.locks)return;A.locks.forEach(L=>{if(L.done)return;
   const r=L.room,cx=(r.x0+r.x1)/2,cy=(r.y0+r.y1)/2,list=[];
   for(let y=r.y0;y<=r.y1;y++)for(let x=r.x0;x<=r.x1;x++)if(A.map[y][x]===0&&!A.slow[y*A.w+x]&&AREA_TILES[A.rows[y][x]].walk)list.push({x:x,y:y,d:Math.hypot((x-cx)/(r.x1-r.x0+1),(y-cy)/(r.y1-r.y0+1))});
   const dmax=Math.max(0.01,...list.map(q=>q.d));list.forEach(q=>{q.at=RISE.dur*q.d/dmax});list.sort((a,b)=>a.at-b.at);
-  L.rise=list;L.risen=[];L.t0=time;L.painted=time;
+  L.rise=list;L.risen=[];L.t0=time;L.painted=time;L.fx=floodFx(A,list,()=>'z','rise',()=>time-L.t0);
   // A pet left in the doorway or the hall comes in with you rather than ending up shut out.
   [pet,pet2].forEach(p=>{if(p&&!inRoom(r,Math.floor(p.x/T),Math.floor(p.y/T))&&inRoom(r,Math.floor(player.x/T),Math.floor(player.y/T))){p.x=player.x+(p===pet?-10:10);p.y=player.y+4;p.target=null}});
   const dx=(L.x0+L.x1+1)*T/2,dy=L.y0*T+8;burst(dx,dy,'#8a8690',14,true);floatText(dx,dy-14,'SLAM','#f0c890',true);
   log('A portcullis slams down behind you! Water wells up through the cracks in the floor.','#9fd8c0');banner('The door slams shut','The water is rising','#9fd8c0')})}
-function riseStep(A,L){const t=time-L.t0;if(time-L.painted<RISE.step&&L.rise.length&&L.rise[L.rise.length-1].at>t)return;
-  let n=0;while(L.rise.length&&L.rise[0].at<=t){const q=L.rise.shift();q.c=A.rows[q.y][q.x];A.rows[q.y]=A.rows[q.y].slice(0,q.x)+'z'+A.rows[q.y].slice(q.x+1);A.slow[q.y*A.w+q.x]=1;L.risen.push(q);n++}
-  L.painted=time;if(n)repaintArea(A);
-  if(!L.rise.length){L.rise=null;log(L.doneMsg||'The water stops rising: knee-deep from wall to wall.','#9fd8c0')}}
+function riseStep(A,L){const t=time-L.t0;floodTick(A);if(time-L.painted<RISE.step&&L.rise.length&&L.rise[L.rise.length-1].at>t)return;
+  let n=0;while(L.rise.length&&L.rise[0].at<=t){const q=L.rise.shift();q.c=A.rows[q.y][q.x];A.rows[q.y]=A.rows[q.y].slice(0,q.x)+'z'+A.rows[q.y].slice(q.x+1);A.slow[q.y*A.w+q.x]=1;q.wet=1;L.risen.push(q);n++}
+  L.painted=time;if(n&&curArea()===A)slowArea=A; // wading starts on the same steps as before; render.js draws the water coming in between
+  if(!L.rise.length){L.rise=null;if(L.fx){floodSwap(A,L.fx);L.fx=null}log(L.doneMsg||'The water stops rising: knee-deep from wall to wall.','#9fd8c0')}}
 // You died in a locked room: the water sinks back to the middle pool and the portcullis lifts, ready for the next try.
 function resetLocks(){const A=curArea();if(!A||!A.locks)return;A.locks.forEach(L=>{if(!L.shut||L.done)return;
   if(peersHere().some(p=>inRoom(L.room,Math.floor(p.x/T),Math.floor(p.y/T))))return; // multiplayer: someone's still fighting in there
-  L.shut=false;L.rise=null;setDoor(A,L,0);(L.risen||[]).forEach(q=>{A.rows[q.y]=A.rows[q.y].slice(0,q.x)+q.c+A.rows[q.y].slice(q.x+1);A.slow[q.y*A.w+q.x]=0});L.risen=[];repaintArea(A)})}
+  L.shut=false;L.rise=null;L.fx=null;setDoor(A,L,0);(L.risen||[]).forEach(q=>{A.rows[q.y]=A.rows[q.y].slice(0,q.x)+q.c+A.rows[q.y].slice(q.x+1);A.slow[q.y*A.w+q.x]=0});L.risen=[];repaintArea(A)})}
 // The great ash wisp: every so often it flares and a ring of fire spreads round where it hangs; 1.6 s to get out of it
 // (or drag the fight away from it). Uses the same ground hazards as Ember Brand.
 const GBURN={first:4,every:8,dur:1.6,r:34,x:1.1};
@@ -674,7 +695,8 @@ function startFinale(x,y,lv){const A=curArea();finale.A=A;finale.on=true;finale.
     if(d<=R.ring||A.map[ty][tx]!==0||A.slow[ty*A.w+tx]||!AREA_TILES[A.rows[ty][tx]].walk)continue;list.push({x:tx,y:ty,d:d,dd:Math.hypot(tx+0.5-dx,ty+0.5-dy)})}
   const dmax=Math.max(R.ring+0.01,...list.map(q=>q.d)),ddmax=Math.max(0.01,...list.map(q=>q.dd));
   list.forEach(q=>{q.at=Math.max(0,FINALE.rise*(1-(q.d-R.ring)/(dmax-R.ring))-FINALE.rise*0.3*(1-q.dd/ddmax))});list.sort((a,b)=>a.at-b.at);
-  finale.L={rise:list,risen:[],t0:time,painted:time,doneMsg:'The water stops rising. Only the ring of stone round the middle is still dry.'};
+  const FL=finale.L={rise:list,risen:[],t0:time,painted:time,doneMsg:'The water stops rising. Only the ring of stone round the middle is still dry.'};
+  FL.fx=floodFx(A,list,()=>'z','rise',()=>time-FL.t0);
   log('Black water pours in under the door!','#9fd8c0')}
 function finaleTick(dt){if(!finale.on&&!finale.armed)return;const A=curArea();
   // Died in it: walking back into the sanctum starts it again.
@@ -693,7 +715,7 @@ function finishFinale(){finale.on=false;finale.done=true;const A=curArea();final
 function finaleDrainSlow(A){const L=finale.L;if(!L||!A||!L.risen||!L.risen.length||!finale.at){finaleDrain(A);return}
   const cx=finale.at.x,cy=finale.at.y,list=L.risen.map(q=>({x:q.x,y:q.y,c:q.c,d:Math.hypot((q.x+0.5)*T-cx,(q.y+0.5)*T-cy)}));
   const dmax=Math.max(0.01,...list.map(q=>q.d));list.forEach(q=>q.at=DRAIN.dur*(1-q.d/dmax)*0.9);list.sort((a,b)=>a.at-b.at);
-  L.rise=null;L.risen=[];finale.L=null;A.drain={list:list,t:0,painted:0,x:cx,y:cy,n:list.length,fin:1}}
+  L.rise=null;L.risen=[];finale.L=null;floodFreeze(A);const D=A.drain={list:list,t:0,painted:0,x:cx,y:cy,n:list.length,fin:1};D.fx=floodFx(A,list,q=>q.c,'drain',()=>D.t)}
 // The flood sinks back (the finale won, or you died in it).
 function finaleDrain(A){const L=finale.L;if(!L||!A)return;L.rise=null;(L.risen||[]).forEach(q=>{A.rows[q.y]=A.rows[q.y].slice(0,q.x)+q.c+A.rows[q.y].slice(q.x+1);A.slow[q.y*A.w+q.x]=0});L.risen=[];finale.L=null;repaintArea(A)}
 // You died, or left the floor, mid-finale: the two go, the water goes, and it waits for you in the sanctum.

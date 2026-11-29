@@ -1,6 +1,6 @@
 """Films a scene from the real game frame by frame at 30 fps, for the showcase (docs/media/clips, owner Nov 27).
 Run from the repo root: python3 tools/showcase/film.py skel [clean]   (clean = no floating numbers, for the public showcase; scenes: skel, king, throw, crowd, howl; add new ones to SETUP)
-Frames land in /tmp/film/<scene>NNN.png; crop and join them into a GIF with Pillow (see the showcase notes in docs/board.md).
+Frames land in /tmp/film/<scene>NNN.png (FILM_OUT=<folder> to use another); crop and join them into a GIF with Pillow (see the showcase notes in docs/board.md).
 The game loop is paused (simState.busy) and stepped by hand, so every clip plays at true speed however slow the machine is."""
 import asyncio,base64,sys
 from playwright.async_api import async_playwright
@@ -90,9 +90,12 @@ SETUP['wakemelt']=_boss%'malrec'+"P.x=m.x+40;P.y=m.y+20;P.dir=-1;P.tx=null;m.hea
 SETUP['finale']="const m=G.mobs.find(m=>m.type==='malrec'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+20;P.y=m.y+44;P.dir=-1;P.tx=null;W.focus={x:m.x,y:m.y+20};W.at=6;W.act=()=>killMob(m);W.n=80;W.god=1;"
 SETUP['priordrain']=_boss%'prior'+"P.x=m.x+46;P.y=m.y+6;P.dir=-1;P.tx=null;W.pre=120;W.at=4;W.act=()=>{m.hp=m.maxhp*0.24;vanishMob(m)};W.n=200;"  # v0.198: the flood drains to the middle
 AREA['priordrain']='dungeon1'
+# Smooth rising water (card, owner Nov 21): stand in the Prior's doorway, step in, the portcullis slams and the flood spreads.
+SETUP['priorrise']=_boss%'prior'+"P.x=23*16;P.y=16*16+12;P.dir=-1;P.tx=null;W.focus=m;W.at=6;W.act=()=>{P.y=12*16+8};W.n=130;"
+AREA['priorrise']='dungeon1'
 for _k,_a in {'priorvanish':'dungeon1','bellvanish':'dungeon1_f2','candlewake':'dungeon1_f2','wakemelt':'dungeon1_f2','finale':'dungeon1_f2'}.items():AREA[_k]=_a
 async def main(scene):
-  os.makedirs('/tmp/film',exist_ok=True)
+  os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
     pg=await b.new_page(viewport={'width':390,'height':844},device_scale_factor=2)
@@ -114,7 +117,8 @@ async def main(scene):
         (W.casts||[]).forEach(([f,id,tier,crit])=>{if(f===i){P.gcd=0;P.cds[id]=0;P.mp=999;P.target=W.focus&&G.mobs.find(m=>!m.dead)||P.target;impForce=tier==null?null:{tier:tier,crit:crit};cast(ABI[id],true);impForce=null}});time+=dt;update(dt);if(W.clean)floats.length=0;render();out.push(cv.toDataURL())}
       return out}'''.replace("scene==='crowd'","true")
     shots=await pg.evaluate(js)
-    for i,s in enumerate(shots): open(f'/tmp/film/{scene}{i:03d}.png','wb').write(base64.b64decode(s.split(',')[1]))
+    for i,s in enumerate(shots): open(f'{OUT}/{scene}{i:03d}.png','wb').write(base64.b64decode(s.split(',')[1]))
     print(scene,len(shots),'errors',errs); await b.close()
+OUT=os.environ.get('FILM_OUT','/tmp/film')
 CLEAN=len(sys.argv)>2 and sys.argv[2]=='clean'
 asyncio.run(main(sys.argv[1]))

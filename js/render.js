@@ -458,6 +458,39 @@ function drainDraw(){const A=curArea(),D=A&&A.drain;if(!D)return;const left=D.li
   for(let a=0;a<2;a++)for(let j=0;j<7;j++){const r=R*(1-j/7),an=sp+a*3.1416+j*0.6;lx.fillStyle=j===0?'#6f9c90':j%2?'#4a7068':'#36564f';
     lx.fillRect(Math.round(D.x+Math.cos(an)*r),Math.round(D.y+Math.sin(an)*r*0.55),1,1)}
   lx.fillStyle='#142220';lx.fillRect(Math.round(D.x)-1,Math.round(D.y),3,1);lx.globalAlpha=1}
+// Smooth water (card "Smooth rising water"): the water's end picture (world.js floodFx) faded in over the floor in 4 px
+// squares, each one as the water reaches it, so the edge flows outward instead of jumping a ring of tiles at a time.
+// A thin broken foam line in the water's own muted colours rides the edge where it's still coming in. Draining is the
+// same backwards: wet stone shows through as the water goes, with a darker wet line where the water's edge pulls back.
+const FLW={b:4,fade:0.35}; // square size (px); seconds each square takes to fade in
+// Once per overlay: each square's own time, blended from its tile's time and its neighbours' (so the edge moves smoothly
+// across a tile, not tile by tile), a little ragged, and which way the edge is heading there (where the foam goes).
+function floodPrep(fx,A){const w=A.w,h=A.h,G=new Float32Array(w*h).fill(NaN),n=T/FLW.b;
+  if(fx.wet0)for(let i=0;i<G.length;i++)if(fx.wet0[i])G[i]=-FLW.fade; // water already there (the middle pool): the edge grows out of it
+  fx.tiles.forEach(q=>{G[q.y*w+q.x]=q.at});
+  fx.tiles.forEach(q=>{const own=q.at,g=(x,y)=>{if(x<0||y<0||x>=w||y>=h)return own;const v=G[y*w+x];return v!==v?own:v};
+    const f=(u,v)=>{const x0=Math.floor(u),y0=Math.floor(v),a=u-x0,b=v-y0;return (g(x0,y0)*(1-a)+g(x0+1,y0)*a)*(1-b)+(g(x0,y0+1)*(1-a)+g(x0+1,y0+1)*a)*b};
+    const step=Math.max(0.05,...[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>Math.abs(g(q.x+dx,q.y+dy)-own)));
+    q.sub=new Float32Array(n*n);q.dir=new Uint8Array(n*n);q.lo=1e9;q.hi=-1e9;
+    for(let j=0;j<n;j++)for(let i=0;i<n;i++){const u=q.x+(i+0.5)/n-0.5,v=q.y+(j+0.5)/n-0.5,k=j*n+i;
+      const s=f(u,v)+(ah(q.x*n+i,q.y*n+j,7)-0.5)*0.5*step;q.sub[k]=s;q.lo=Math.min(q.lo,s);q.hi=Math.max(q.hi,s);
+      const e=0.25,d=[f(u+e,v),f(u,v+e),f(u-e,v),f(u,v-e)];q.dir[k]=d.indexOf(Math.max(...d))}}); // 0 right, 1 down, 2 left, 3 up: toward later water
+  fx.prep=1}
+function floodDraw(A){if(!A.flx||!A.flx.length)return;const b=FLW.b,n=T/b;
+  A.flx.forEach(fx=>{const F=fx.F;if(!F)return;if(!fx.prep)floodPrep(fx,A);
+    const t=fx.clock(),ramp=fx.frozen?1:Math.min(1,(t-fx.readyT)/FLW.fade+0.001),rise=fx.kind==='rise',tk=Math.floor(time*8);
+    const foam=rise?['#86b4a6','#5a8478']:['#33505c','#0f181e'];
+    for(let ti=0;ti<fx.tiles.length;ti++){const q=fx.tiles[ti],X=q.x*T,Y=q.y*T;
+      if(X+T<camX||X>camX+VW||Y+T<camY||Y>camY+VH)continue;
+      if(fx.frozen){if(q.wet)lx.drawImage(F,X,Y,T,T,X,Y,T,T);continue} // rising stopped: only what really rose
+      if(t<q.lo-FLW.fade)continue;
+      if(t>=q.hi&&ramp>=1){lx.drawImage(F,X,Y,T,T,X,Y,T,T);continue}
+      for(let k=0;k<n*n;k++){const p=Math.min(1,(t-q.sub[k]+FLW.fade)/FLW.fade)*ramp;if(p<=0)continue;
+        const sx=X+(k%n)*b,sy=Y+Math.floor(k/n)*b;lx.globalAlpha=p;lx.drawImage(F,sx,sy,b,b,sx,sy,b,b);
+        if(p<0.45){const d=q.dir[k];lx.globalAlpha=Math.sin(Math.PI*p/0.45)*0.85; // the edge line (only the squares just starting, so it stays thin), broken and shimmering
+          for(let m=0;m<b;m++){if((sx+sy+m+tk)%5===0)continue;lx.fillStyle=foam[(sx+m+tk)%3?0:1];
+            if(d===0)lx.fillRect(sx+b-1,sy+m,1,1);else if(d===2)lx.fillRect(sx,sy+m,1,1);else if(d===1)lx.fillRect(sx+m,sy+b-1,1,1);else lx.fillRect(sx+m,sy,1,1)}}}
+      lx.globalAlpha=1}})}
 // iw: the mob's standing width. Facing left, an even-width standing picture mirrors one pixel over (drawSprite), so its
 // frames follow it, or the body twitched a pixel on every left-facing swing (Art, Nov 28).
 function drawPose(p,x,y,dir,iw){const im=p.im,dx=Math.round(x)-(dir<0?im.w-1-p.ax-(iw?iw-1-2*(iw>>1):0):p.ax),dy=Math.round(y)-im.h+(p.by||0)+(im.by||0);lx.drawImage(dir<0?im.f:im.c,dx,dy)} // im.by: a player frame grown at the bottom to fit a weapon
@@ -543,6 +576,7 @@ function render(){
     m(eT,eT.width-cr,0,cr,ht,1,1,2*W-(W-cr),0);                 // top-right corner
     m(eB,0,eB.height-hb,cw,hb,1,1,0,2*H-(H-hb));                // bottom-left corner
     m(eB,eB.width-cr,eB.height-hb,cr,hb,1,1,2*W-(W-cr),2*H-(H-hb));} // bottom-right corner
+  if(curArea())floodDraw(curArea()); // water rising or draining, drawn in smoothly between floor paints
   if(curArea())drawAreaCritters(curArea(),0); // frogs, ripples, crows on the ground (v0.49)
   if(curArea())drawAreaFog(curArea());
   if(zoneId==='over'){drawCamp();drawCritters();}
