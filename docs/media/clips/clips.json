@@ -1,5 +1,171 @@
 [
  {
+  "file": "v0.220-draft3-closeup-trot.gif",
+  "title": "Trot close-up: the whole body moves (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Owner (Nov 28): the tail and mane should move, animate the full body. The trot: diagonal legs together, the body lifts in the moment of suspension and drops as the feet land, the tail is carried out and its tip trails a beat behind, mane strands lift off the crest and the wave runs back toward the withers."
+ },
+ {
+  "file": "v0.220-draft3-closeup-walk.gif",
+  "title": "Walk close-up (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "The walk: the body dips a pixel as each pair of legs passes, the head nods as each front foot lands (a frame after the body), the tail sways with its tip lagging, the mane ripples."
+ },
+ {
+  "file": "v0.220-draft3-horse-chestnut.gif",
+  "title": "Chestnut: stand, walk, trot, graze (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "The full loop with the new body motion: ear flick, tail swish, walk, trot, graze."
+ },
+ {
+  "file": "v0.220-draft3-horse-bay.gif",
+  "title": "Bay: stand, walk, trot, graze (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Same loop."
+ },
+ {
+  "file": "v0.220-draft3-horse-grey.gif",
+  "title": "Grey: stand, walk, trot, graze (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Same loop."
+ },
+ {
+  "file": "v0.220-draft3-ridden-druid.gif",
+  "title": "Druid trotting (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Mounted horses trot. The rider rides the bounce a frame late (settles as the horse lands, rises as it pushes off). Seat and leg from draft 2."
+ },
+ {
+  "file": "v0.220-draft3-ridden-warrior.gif",
+  "title": "Warrior trotting (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Mounted horses trot. The rider rides the bounce a frame late (settles as the horse lands, rises as it pushes off). Seat and leg from draft 2."
+ },
+ {
+  "file": "v0.220-draft3-ridden-paladin.gif",
+  "title": "Paladin trotting (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Mounted horses trot. The rider rides the bounce a frame late (settles as the horse lands, rises as it pushes off). Seat and leg from draft 2."
+ },
+ {
+  "file": "v0.220-draft3-ridden-shadowknight.gif",
+  "title": "Shadow Knight trotting (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Mounted horses trot. The rider rides the bounce a frame late (settles as the horse lands, rises as it pushes off). Seat and leg from draft 2."
+ },
+ {
+  "file": "v0.220-draft3-ridden-rogue.gif",
+  "title": "Rogue trotting (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Mounted horses trot. The rider rides the bounce a frame late (settles as the horse lands, rises as it pushes off). Seat and leg from draft 2."
+ },
+ {
+  "file": "v0.220-draft3-ridden-necro.gif",
+  "title": "Necromancer trotting (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Mounted horses trot. The rider rides the bounce a frame late (settles as the horse lands, rises as it pushes off). Seat and leg from draft 2."
+ },
+ {
+  "file": "v0.220-draft3-ridden-ranger.gif",
+  "title": "Ranger trotting (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Mounted horses trot. The rider rides the bounce a frame late (settles as the horse lands, rises as it pushes off). Seat and leg from draft 2."
+ },
+ {
+  "file": "v0.220-draft3-ridden-cleric.gif",
+  "title": "Cleric trotting (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Mounted horses trot. The rider rides the bounce a frame late (settles as the horse lands, rises as it pushes off). Seat and leg from draft 2."
+ },
+ {
+  "file": "v0.220-draft3-ridden-enchanter.gif",
+  "title": "Enchanter trotting (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Mounted horses trot. The rider rides the bounce a frame late (settles as the horse lands, rises as it pushes off). Seat and leg from draft 2."
+ },
+ {
+  "file": "v0.220-draft3-ridden-wizard.gif",
+  "title": "Wizard trotting (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Mounted horses trot. The rider rides the bounce a frame late (settles as the horse lands, rises as it pushes off). Seat and leg from draft 2."
+ },
+ {
+  "file": "v0.220-draft3-ridden-magician.gif",
+  "title": "Magician trotting (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Mounted horses trot. The rider rides the bounce a frame late (settles as the horse lands, rises as it pushes off). Seat and leg from draft 2."
+ },
+ {
+  "file": "v0.220-draft3-ridden-shaman.gif",
+  "title": "Shaman trotting (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Mounted horses trot. The rider rides the bounce a frame late (settles as the horse lands, rises as it pushes off). Seat and leg from draft 2."
+ },
+ {
+  "file": "v0.220-draft3-ridden-monk.gif",
+  "title": "Monk trotting (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Mounted horses trot. The rider rides the bounce a frame late (settles as the horse lands, rises as it pushes off). Seat and leg from draft 2."
+ },
+ {
+  "file": "v0.220-draft3-ridden-bard.gif",
+  "title": "Bard trotting (draft 3)",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Mounted horses trot. The rider rides the bounce a frame late (settles as the horse lands, rises as it pushes off). Seat and leg from draft 2."
+ },
+ {
+  "title": "Horses draft 3: questions",
+  "version": "v0.220 draft 3",
+  "date": "2026-11-28",
+  "tag": "Horses",
+  "note": "Whole-body motion added (body bob, head nod, flowing mane, tail sway and lift, trot).",
+  "ask": [
+   "Does the body motion read: too much bounce, too little, or right?",
+   "Mounted: trot as shown, or walk?",
+   "Size: keep about player height at the shoulder, or a little smaller?",
+   "Coats (chestnut, bay, grey) and the purple-and-gold saddle OK?",
+   "Then I build it in: paddock horses, stable, and the dev mount on the new horse."
+  ]
+ },
+ {
   "file": "v0.220-magician-cast.gif",
   "title": "Magician cast: staff clears the hat",
   "version": "v0.220",

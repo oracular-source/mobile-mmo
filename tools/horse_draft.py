@@ -52,9 +52,9 @@ def ik(root, hoof, a, b, forward):
 FRONT = dict(x=21.5, y=14.5, a=4.2, b=4.4, fwd=True)   # natural pass (owner, Nov 28): legs a touch shorter
 HIND = dict(x=8.5, y=14.0, a=4.6, b=4.4, fwd=False)
 
-def leg_hoof(L, phase, stride=2.6, lift=2.2):
-    """Hoof spot for a walk phase 0..1 (stance 0..0.62 slides back on the ground, swing comes forward lifted)."""
-    st = 0.62
+def leg_hoof(L, phase, stride=2.6, lift=2.2, st=0.62):
+    """Hoof spot for a gait phase 0..1 (stance slides back on the ground, swing comes forward lifted). Walk: long stance;
+    trot: short stance, longer stride, higher lift."""
     if phase < st:
         t = phase / st; return (L['x'] + stride - 2 * stride * t, GROUND - 1)
     t = (phase - st) / (1 - st); return (L['x'] - stride + 2 * stride * t, GROUND - 1 - math.sin(t * math.pi) * lift)
@@ -90,18 +90,26 @@ def body(pose):
         P['muzzle'] = {(28, 22), (29, 22), (30, 21)}
         P['jaw'] = {(26, 19)}
         P['crest'] = range(18, 28)
-    sw = pose.get('tail', 0)
-    P['tail'] = line((4.6, 8.6), (2.8 - sw, 12.0), 2) | line((2.8 - sw, 12.0), (2.4 - sw * 1.6, 17.0), 2) | line((2.4 - sw * 1.6, 17.0), (3.0 - sw * 1.6, 19.4), 1)
+    sw = pose.get('tail', 0); lt = pose.get('lift', 0); tp = pose.get('tip', 0)
+    # tail: the dock comes off the rump, the hair falls in a curve; lift carries it out (trot), the tip trails behind (follow-through)
+    mid = (2.8 - sw - lt * 0.8, 12.0 - lt * 1.4); low = (2.4 - sw * 1.6 - lt * 1.6 + tp, 17.0 - lt * 2.2)
+    P['tail'] = line((4.6, 8.6), mid, 2) | line(mid, low, 2) | line(low, (low[0] + 0.6 + tp, low[1] + 2.4 - lt * 0.4), 1)
     # legs: near pair (front + hind on our side) and far pair (darker, one pixel behind)
     legs = {'near': set(), 'far': set(), 'hoof': set(), 'hooffar': set()}
     for L, ph_near, ph_far in ((FRONT, pose['ph'][0], pose['ph'][1]), (HIND, pose['ph'][2], pose['ph'][3])):
         for side, ph in (('near', ph_near), ('far', ph_far)):
-            root = (L['x'] + (0 if side == 'near' else 1.0), L['y'])
-            hoof = leg_hoof(dict(L, x=root[0]), ph) if ph is not None else (root[0] + (0.4 if L is FRONT else -0.6), GROUND - 1)
+            root = (L['x'] + (0 if side == 'near' else 1.0), L['y'] + pose.get('by', 0))
+            hoof = leg_hoof(dict(L, x=root[0]), ph, **pose.get('gait', {})) if ph is not None else (root[0] + (0.4 if L is FRONT else -0.6), GROUND - 1)
             j = ik(root, hoof, L['a'], L['b'], L['fwd'])
             legs[side] |= line(root, j, 2) | line((root[0] - 0.5, root[1] - 1), root, 3) | line(j, hoof, 1)   # owner notes: no knobbly joint bump
             hx, hy = int(math.floor(hoof[0])), int(math.floor(hoof[1])) + 1
             legs['hoof' if side == 'near' else 'hooffar'] |= {(hx, hy), (hx + 1, hy)}
+    by, hy = pose.get('by', 0), pose.get('hy', 0)
+    def sh(px, d): return {(x, y + d) for (x, y) in px} if d else px
+    for k in ('body', 'tail'): P[k] = sh(P[k], by)
+    for k in ('neck', 'head', 'ear', 'forelock', 'eye', 'nostril', 'muzzle', 'jaw'): P[k] = sh(P[k], by + hy)
+    P['crest_dy'] = by + hy
+    P['mf'] = pose.get('mf')     # mane flow frame (None = still)
     P.update(legs)
     return P
 
@@ -143,6 +151,8 @@ def paint(P, coat, tack=None):
     for x in P['crest']:
         col = sorted(y for (X, y) in P['neck'] if X == x)
         if col: mane |= {(x, col[0]), (x, col[0] + 1)} if len(col) > 3 else {(x, col[0])}
+    if P.get('mf') is not None:   # flowing mane: a few strands stand off the crest and the wave travels back toward the withers
+        mane |= {(x - 1, y - 1) for (x, y) in mane if (x + P['mf']) % 3 == 0 and (x - 1, y - 1) not in P['neck'] and y == min(yy for (xx, yy) in mane if xx == x)}
     put(P['ear'], C['c']); put(mane, C['M']); put({(x, y - 1) for (x, y) in mane if x % 2 and (x, y - 1) not in P['neck']}, C['Mh']); put(P['forelock'], C['M'])
     if C['b']:   # a blaze: one stripe from the forehead down the front of the face to the nose
         put({p for p in (line((27, 1.6), (31.2, 7.2)) if not pose_graze(P) else line((27.2, 15.6), (28.8, 20.6))) if p in P['head']}, C['b'])
@@ -210,11 +220,26 @@ def walk_phases(n=8):
     """Four-beat walk: near hind, near front, far hind, far front, a quarter apart."""
     return [((i / n + .25) % 1, (i / n + .75) % 1, (i / n) % 1, (i / n + .5) % 1) for i in range(n)]
 STAND = (None, None, None, None)
+# Whole-body motion (owner, Nov 28: tail and mane should move; animate the full body, it's big enough). References:
+# hips and chest bob as the legs pass; the head is another bouncing ball, a frame behind the body (follow-through);
+# in a trot hips and shoulders rise and fall together, faster; the tail waves and its set follows the hips.
+WALK_BY = [0, 1, 1, 0, 0, 1, 1, 0]          # body dips twice a cycle as each pair of legs passes
+WALK_HY = [1, 0, 0, 0, 1, 0, 0, 0]          # the head nods as each front foot lands, after the body (overlap)
+def walk_pose(i):
+    t = i / 8
+    return dict(ph=walk_phases(8)[i], by=WALK_BY[i], hy=WALK_HY[(i + 7) % 8] if False else WALK_HY[i],
+                tail=0.7 * math.sin(2 * math.pi * (t - 0.15)), tip=round(0.6 * math.sin(2 * math.pi * (t - 0.35))), mf=i)
+TROT_BY = [0, -1, 0, 0, -1, 0]               # up in the moment of suspension, down as the diagonal pair lands
+def trot_pose(i):
+    t = i / 6
+    return dict(ph=(t, (t + .5) % 1, (t + .5) % 1, t), gait=dict(stride=3.2, lift=3.0, st=0.45), by=TROT_BY[i], hy=-TROT_BY[(i + 5) % 6] if TROT_BY[(i + 5) % 6] else 0,
+                tail=0.4 * math.sin(4 * math.pi * t), lift=1, tip=(1 if TROT_BY[(i + 5) % 6] else 0), mf=i * 2)
 
 def frames(coat, tack=None):
     F = {}
     F['stand'] = [paint(body(dict(ph=STAND)), coat, tack)]
-    F['walk'] = [paint(body(dict(ph=p)), coat, tack) for p in walk_phases(8)]
+    F['walk'] = [paint(body(walk_pose(i)), coat, tack) for i in range(8)]
+    F['trot'] = [paint(body(trot_pose(i)), coat, tack) for i in range(6)]
     F['swish'] = [paint(body(dict(ph=STAND, tail=s)), coat, tack) for s in (0, 1, 2, 1, 0, -1, 0)]
     F['graze'] = [paint(body(dict(ph=STAND, neck='graze', tail=t)), coat, tack) for t in (0, 0, 1, 0)]
     F['alert'] = [paint(body(dict(ph=STAND, neck='alert', ear=e)), coat, tack) for e in (0, 1)]
@@ -261,7 +286,7 @@ def rider_frame(horse, rider_png, bob=0):
     trou, boot, hem = pick(*range(crotch + 1, feet)) if feet - crotch > 1 else pick(crotch + 1), pick(feet), pick(crotch, crotch - 1)
     robe = n <= 2 or cls_of(rider_png) in ROBED
     K = (11, 10, 15, 255)
-    seat_y = UP + 8 + DY + bob        # the top of the horse's back under the seat
+    seat_y = UP + 8 + DY + bob        # the top of the horse's back under the seat (bob = body bob + the rider's lag)
     rx0 = 15 - 7                      # rider's middle column over the seat
     crop = R.crop((0, 0, 15, crotch))  # everything above the legs sits in the saddle
     im.alpha_composite(crop, (rx0, seat_y - crotch + 1))
@@ -321,12 +346,13 @@ if __name__ == '__main__':
     RIDER_ON = True; out['ridden'] = frames('chestnut', ridden_tack)
     json.dump(out, open('/tmp/horse/grids.json', 'w'))
     D = '/tmp/horse/clips'; os.makedirs(D, exist_ok=True)
-    WALK = 110
+    WALK, TROT = 110, 90
     for c in COATS:   # one loop per horse: stand and look, swish, walk a cycle twice, graze
         F = out[c]; fr, du = [], []
         for g in F['alert']: fr.append(to_img(g)); du.append(500)
         for g in F['swish']: fr.append(to_img(g)); du.append(90)
         for g in F['walk'] * 3: fr.append(to_img(g)); du.append(WALK)
+        for g in F['trot'] * 4: fr.append(to_img(g)); du.append(TROT)
         for g in F['graze']: fr.append(to_img(g)); du.append(450)
         clip(fr, du, '%s/horse-%s.gif' % (D, c))
     # old vs new, walking: today's two-frame walk beside the new eight-frame walk
@@ -340,7 +366,8 @@ if __name__ == '__main__':
     clip(fr, [500, 500] + [90] * 7, D + '/saddled.gif')
     # ridden walks for a few classes
     for cls in ['druid', 'warrior', 'paladin', 'shadowknight', 'rogue', 'necro', 'ranger', 'cleric', 'enchanter', 'wizard', 'magician', 'shaman', 'monk', 'bard']:
-        fr = [rider_frame(g, '/tmp/horse/rider-%s.png' % cls, bob=(1 if i % 4 in (1, 2) else 0)) for i, g in enumerate(out['ridden']['walk'])] * 3
+        # the rider rides the body bob a frame late (follow-through): down when the horse lands, up as it pushes off
+        fr = [rider_frame(g, '/tmp/horse/rider-%s.png' % cls, bob=TROT_BY[(i + 5) % 6]) for i, g in enumerate(out['ridden']['trot'])] * 5
         stand = [rider_frame(out['ridden']['stand'][0], '/tmp/horse/rider-%s.png' % cls)]
-        clip(stand + fr, [700] + [WALK] * len(fr), '%s/ridden-%s.gif' % (D, cls))
+        clip(stand + fr, [700] + [TROT] * len(fr), '%s/ridden-%s.gif' % (D, cls))
     print('ok')
