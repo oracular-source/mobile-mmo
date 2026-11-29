@@ -2,7 +2,7 @@
 
 **Read this first.** Updated and copied to the claude.ai Project on every push, so a chat that can't reach GitHub yet still knows the current state. Detail lives in `docs/board.md` (Now has each chat's list, top to bottom).
 
-**Live version: v0.229** (Nov 28, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.230** (Nov 28, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
@@ -16,6 +16,7 @@ Running ~10 lane chats at once broke the live game twice in one night (two chats
 | **Playtest** ("Playtest chat.") — owner's live notes while he plays Zone 1 | Checklist on the board (Now → Playtest): gear looks, no glow on physical hits, enemy attacks, time to Malrec, blues per hour, mount speed, borders, Bellringer freeze |
 
 ## Last shipped (Nov 28)
+- v0.230 Drowned Prior swings his lantern overhead onto you
 - v0.229 Art round 2 (owner's v0.226 notes: skeleton swords, Greyfang bite, Old Scar, Prior's arm; weapons tilt as straight lines; Rogue reverse-grip stab, slower; deaths: Gnawbone head, wolves whole, jaws and eyes shut, corpse sinks)
 - v0.228 Stab back to one hit (held for Art) · v0.227 Rogue Stab hits twice, Rogue bot fixes, sim kite fix · v0.226 Art round (enemy gap + lunge, melee reach counts monster size: fixes Gnawbone unreachable by melee; weapons lean not bend; Rogue double stab; deaths pass)
 - v0.224 enemy attacks fixed (big enemies stop by size, Malrec staff swing, left-facing twitch) · v0.223 mounts build (new horses in the paddock, stable and DEV mount; every class rides with its approved seat) · v0.222 Shadow Knight hacks down · v0.221 Ironshell's glade · v0.220 Magician's staff clears his hat · v0.219 named rares + 30-min blue cooldown · v0.218 item levels · v0.217 gear looks (off hands, legs) · v0.216 DEV mount stirrup · v0.215 enemy animation round

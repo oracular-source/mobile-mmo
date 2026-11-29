@@ -3,6 +3,35 @@
  "title": "Animation lane",
  "clips": [
   {
+   "title": "Drowned Prior: lantern swing",
+   "version": "v0.230",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Owner asked: swing the lantern at you.",
+   "ask": [
+    "Does the overhead lantern swing read? The lantern stays upright when raised (same picture); natural enough?"
+   ]
+  },
+  {
+   "file": "v0.230-attack4-prior-before.gif",
+   "title": "Drowned Prior attack, before",
+   "version": "v0.230",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "v0.229."
+  },
+  {
+   "file": "v0.230-attack4-prior.gif",
+   "title": "Drowned Prior attack",
+   "version": "v0.230",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Arm up and back, lantern over his head on its chain, over the top and onto you, back down to his side."
+  },
+  {
    "title": "v0.229 Art round: questions",
    "version": "v0.229",
    "date": "2026-11-28",
