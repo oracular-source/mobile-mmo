@@ -41,7 +41,47 @@ function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
   // into his water, melting into the dark) rather than the plain sink.
   const V=MOB_DEATH_IMG[m.def.img+'_vanish'];if(V){fxo.push({k:'flip',D:V,x:m.x,y:m.y+1,dir:m.dir||1,iw:img.w,sr:sr,sy:m.y,fl:true,t:0,life:deathLife(V)});return}
   if(m.def.float)return;
+  if(HANDS_DRAFT&&m.def.img==='dead'){fxo.push({k:'hands',img:img,x:m.x,y:m.y+1,dir:m.dir,sr:sr,t:0,life:HANDS_LIFE,d:0});return}
   fxo.push({k:'fall',img:img,x:m.x,y:m.y+1,dir:m.dir,sr:sr,t:0,life:1.1});fxBits(m.x,m.y-1,['#6e6458','#8a7f70','#5a5248'],8,16,4,0.9)}
+
+// Shambling corpse: skeletal hands pull it under (owner idea #8, DRAFT: the owner judges a clip first). Off in the game;
+// open it with ?hands to see it (else the corpse keeps the plain sink above). Purely visual.
+// Beats (share of HANDS_LIFE): three bony hands punch up out of the dirt at its feet one after another (0-0.3), the two
+// at the legs hook their fingers over the shins and the body jolts (0.3-0.4), then hands and body go under together, cut
+// at the ground line like the sink (0.4-0.88), and the dug-up dirt fades (to 1).
+const HANDS_DRAFT=typeof location!=='undefined'&&/[?&]hands(&|=1|$)/.test(location.search);
+const HANDS_LIFE=1.3;
+// Hands as pixel grids (w bone, k outline), bottom row at the ground. Open: reaching up, two finger bones and a thumb.
+// Grab: palm against the side of the shin, two finger bones across it (the leg shows between them), tips to the right
+// (mirrored for the other side).
+const HAND_OPEN=['.k.k..','kwkwk.','kwkwkk','kwwwwk','.kwwk.','.kwk..','.kwk..'];
+const HAND_GRAB=['kwwwk','kw...','kwwwk','kwk..','kwk..','kwk..'];
+const HAND_SMALL=['.k.k.','kwkwk','kwwwk','.kwk.','.kwk.']; // the third, in front between the legs: smaller, so the two at the legs read first
+const HAND_COL={w:'#cfc8b2',k:'#0b0a0f'};
+function handPix(G,x,y,flip,cut){const h=G.length,w=G[0].length; // x,y = bottom-left on the ground; pixels at or below cut stay hidden
+  for(let r=0;r<h;r++){const py=y-h+r;if(py>=cut)continue;const row=G[r];
+    for(let c=0;c<w;c++){const ch=row[flip?w-1-c:c];if(ch==='.')continue;lx.fillStyle=HAND_COL[ch];lx.fillRect(x+c,py,1,1)}}}
+// Where each hand comes up, in the corpse picture's columns (16x20, faces right; shins at columns 4-5 and 10-11): the left
+// one's palm on the left leg's outer side, the right one's on the right leg's, the third in front between the legs.
+const HAND_SPOTS=[{c:2,flip:false,at:0,grab:1},{c:9,flip:true,at:0.07,grab:1},{c:6,flip:false,at:0.14,grab:0,front:2}];
+function handsSpots(f){const im=f.img,x0=Math.round(f.x)-(im.w>>1),R=f.dir<0;
+  return HAND_SPOTS.map(s=>Object.assign({},s,{flip:s.flip!==R,X:gw=>R?x0+im.w-s.c-gw:x0+s.c}))}
+function handsTick(f){const p=f.t/f.life;handsSpots(f).forEach((s,i)=>{const b=1<<i; // a puff of dirt as each hand breaks the ground, and as the body goes under
+  if(p>=s.at&&!(f.d&b)){f.d|=b;fxBits(s.X(6)+3,f.y+(s.front||0)-1,['#4a3e32','#5a4a3a','#2e261e'],5,14,14,0.8)}});
+  if(p>=0.8&&!(f.d&8)){f.d|=8;fxBits(f.x,f.y-1,['#4a3e32','#5a4a3a','#6e6458'],8,18,8,0.9)}}
+function handsDraw(f){const p=f.t/f.life,im=f.img,gy=Math.round(f.y),spots=handsSpots(f);
+  const q=p<0.4?0:Math.min(1,(p-0.4)/0.48),sink=Math.round(im.h*q*q*(3-2*q))+(p>=0.3&&p<0.4?1:0); // eased: slow tug, then down it goes; the jolt as they grab
+  const shk=p>=0.3&&p<0.6?(Math.floor(f.t*30)%2?1:-1)*(p<0.36||p>0.4?1:0):0,fade=p>0.88?Math.max(0,1-(p-0.88)/0.12):1;
+  lx.globalAlpha=fade;shadow(f.x,f.y-1,f.sr);
+  spots.forEach(s=>{const hx=s.X(5)+(s.front?0:shk),g=gy+(s.front||0)-1;lx.fillStyle='#1e1914';lx.fillRect(hx,g,5,1);lx.fillStyle='#4a3e32';lx.fillRect(hx-1,g,1,1);lx.fillRect(hx+5,g,1,1)}); // the holes they dug up through
+  lx.globalAlpha=1;
+  const grab=p>=0.3,over=s=>s.front||(s.grab&&grab); // reaching, the leg hands sit behind the shins; once they grab, their fingers wrap over the front
+  const hand=s=>{const u=Math.min(1,Math.max(0,(p-s.at)/0.16)),g=s.front||0;if(u<=0)return;
+    const G=s.front?HAND_SMALL:grab&&s.grab?HAND_GRAB:HAND_OPEN,rise=Math.round(G.length*(1-(1-u)*(1-u)));
+    handPix(G,s.X(G[0].length)+(s.front?0:shk),gy+g+G.length-rise+sink,s.flip,gy+g)};
+  spots.forEach(s=>{if(!over(s))hand(s)});
+  const h=im.h-sink,dx=Math.round(f.x)-(im.w>>1)+shk;if(h>0)lx.drawImage(f.dir<0?im.f:im.c,0,0,im.w,h,dx,gy-h,im.w,h);
+  spots.forEach(s=>{if(over(s))hand(s)})}
 
 // ---------- Dungeon 1 boss moves (v0.194, owner OK'd draft 1) ----------
 // The Prior wailing and sinking into his water, the Bellringer's last toll and melt into the dark, and both coming back in
@@ -195,6 +235,7 @@ function fxTick(dt){
       if(Math.random()<0.8)parts.push({x:bx+fr(-1,1),y:by+fr(-1,1),vx:fr(-4,4),vy:fr(-6,2),t:0,life:fr(0.25,0.5),col:Math.random()<0.35?'#9a7cc8':'#cfc6ae'}); // bone dust and a thread of grave-light
       if(f.t>=f.life){fxo.splice(i,1);boneEnd(f,bx,by);continue}}
     else if(f.k==='bones')bonesTick(f,dt);
+    else if(f.k==='hands')handsTick(f);
     else if(f.k==='howl')howlTick(f,dt);
     else if(f.k==='sbolt')boltTick(f);
     else if(f.k==='frag'){if(f.y<f.gy)f.ang+=f.va*dt;f.vy+=160*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.y>f.gy){f.y=f.gy;f.vy*=-0.35;f.vx*=0.5}}
@@ -216,6 +257,7 @@ function fxDraw(){
       for(let j=0;j<6;j++){const q=j/5;if(q>p*1.6)break;const an=base-1+q*2;lx.globalAlpha=Math.max(0,1-p)*(0.5+0.5*q);lx.fillRect(Math.round(f.x+Math.cos(an)*5),Math.round(f.y+Math.sin(an)*5),1,1)}lx.globalAlpha=1}
     else if(f.k==='fall'){const p=f.t/f.life,im=f.img,sink=Math.round(im.h*Math.min(1,p/0.85)),h=im.h-sink,dx=Math.round(f.x)-(im.w>>1),dy=Math.round(f.y)-h; // sinks into the ground: cut at the feet, never squashed (owner, Nov 27: squashed looks scuffed); all the way under, head included, before the shadow fades (owner, Nov 28: it stopped before the head)
       lx.globalAlpha=p>0.85?Math.max(0,1-(p-0.85)/0.15):1;shadow(f.x,f.y-1,f.sr);if(h>0)lx.drawImage(f.dir<0?im.f:im.c,0,0,im.w,h,dx,dy,im.w,h);lx.globalAlpha=1}
+    else if(f.k==='hands')handsDraw(f)
     else if(f.k==='dim'){const p=f.t/f.life;lx.globalAlpha=0.4*(p<0.25?p/0.25:p>0.75?(1-p)/0.25:1);lx.fillStyle='#000';lx.fillRect(Math.round(f.x)-400,Math.round(f.y)-300,800,600);lx.globalAlpha=1}
     else if(f.k==='bones')bonesDraw(f)
     else if(f.k==='flip'){let acc=0,i=0;const D=f.D,T=D.t;for(;i<T.length-1;i++){acc+=T[i];if(f.t<acc)break} // the frame for this moment
