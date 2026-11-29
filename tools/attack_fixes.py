@@ -1,7 +1,7 @@
 """Owner's notes on the enemy attacks (Art lane, Nov 28): one blade per frame, a bite that reads, a body that moves as one
 piece, and a lantern that stays in the hand. Rewrites only its own entries in js/data/sprites.js, so it can be re-run
-after a merge: MOB_POSES.skel (graveyard and crypt skeletons), MOB_POSES.boss1 (Skeleton King), MOB_POSES.greyfang,
-MOB_POSES.prior and ROUND_FX.rend.oldscar. Every step is a fixed pixel edit or is drawn from the standing picture, so a
+after a merge: MOB_POSES.skel (graveyard and crypt skeletons), MOB_POSES.boss1 (Skeleton King), MOB_POSES.greyfang
+and ROUND_FX.rend.oldscar (the Prior's attack moved to tools/prior_swing.py). Every step is a fixed pixel edit or is drawn from the standing picture, so a
 second run gives the same result.
   1. Skeletons and the Skeleton King: on the smear the swing trail forked past the blade's tip and ran on below it, so the
      sword looked doubled; the blade now runs out to a single tip and the trail only sits above it (where the sword came
@@ -14,8 +14,7 @@ second run gives the same result.
   3. Old Scar's rend (every third bite): frames 3-5 slid his back half up and down against his front half, so he looked
      split in two. Now the whole body tugs back and forth as one piece (the clamped bite picture moved whole), with the
      blood drops kept.
-  4. The Drowned Prior: his lantern hand floated off his robe on the smear, hit and recover frames (no arm), so it read
-     as thrown. A sleeve now runs from his shoulder to the hand in every frame, and the robe's right edge has its outline.
+  4. The Drowned Prior: moved to tools/prior_swing.py (Nov 29), which redraws his whole lantern swing.
 Run from the repo root: python3 tools/attack_fixes.py"""
 import json,re,sys
 P='js/data/sprites.js'
@@ -156,25 +155,12 @@ def fix_rend(R):
     F[i]={'rows':g.rows(),'ax':ax,'by':0}
 
 
-# ---------- 4. the Prior's lantern stays in his hand ----------
-def fix_prior(E):
-  for k in ('wind','smear','hit','rec'):
-    g=G(E[k]['rows'])
-    hand=[(r,c) for r in range(len(g.g)) for c in range(20,g.w) if g.get(r,c) in 'qn']
-    if not hand:continue
-    hr=min(r for r,c in hand);hc=min(c for r,c in hand if r==hr)
-    if hc>20:                       # a gap between robe and hand: the sleeve fills it
-      cells=[]
-      for r,c in line(11,19,hr,hc-1):
-        for rr,ch in ((r,'f'),(r+1,'c')):
-          if g.get(rr,c) not in 'qno':g.set(rr,c,ch);cells.append((rr,c))
-      outline(g,cells)
-    for r in range(12,len(g.g)):    # the robe's right edge gets its outline back
-      if g.get(r,19) not in '.k' and g.get(r,20)=='.':g.set(r,20,'k')
-    E[k]['rows']=g.rows()
+# ---------- 4. the Prior: moved ----------
+# His lantern attack is now drawn whole from his standing picture by tools/prior_swing.py (Nov 29: an overhead swing on
+# the chain, the sleeve drawn to the hand in every frame), so this tool leaves MOB_POSES.prior alone.
 
 # ---------- main ----------
-fix_skel(MP['skel']);fix_king(MP['boss1']);fix_greyfang(MP['greyfang']);fix_rend(RF['rend']['oldscar']);fix_prior(MP['prior'])
+fix_skel(MP['skel']);fix_king(MP['boss1']);fix_greyfang(MP['greyfang']);fix_rend(RF['rend']['oldscar'])
 if __name__=='__main__':
   out=src
   out=out[:mMP.start(1)]+json.dumps(MP,separators=(',',':'))+out[mMP.end(1):]
