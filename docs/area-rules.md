@@ -356,6 +356,9 @@ No style takes: same setting as the chapel grounds and the crypt (Nov 20). **Nav
 - **How it's drawn:** `animPlayer` sets `player.aura` on a weapon main attack; `render.js` finds the weapon tip in the pose (same spot as the channel glow; in front of the body when a pose has no tip) and `auraDraw` (js/anim.js) draws the channel glow stamp at radius 3, added light, strength 0.55 × a rise-and-fall curve over the pose plus 0.12 s (`AURA`). Spell basic attacks keep the instant staff flash instead.
 - Later, maybe a setting to turn other players' auras on or off if crowds get busy (owner).
 
+## Swings: one per class sharing a weapon (owner, v0.222)
+- The Warrior's main attack slashes across (raise, forward slash ending just below level); the Shadow Knight's raises and **hacks straight down** (chop frames, blade at 158° on the strike); both thrust for abilities. Maces both pummel (raise, smash) until the owner picks a Cleric swing. The Rogue will stab with both daggers (board card).
+
 ## Impacts and the big-hit gleam (character lane, v0.205, owner Nov 27–28)
 - **No stock hit effect.** Every weapon lands its own way and the look scales with the hit, like the staff glow scales with mana. **No flinch and no white flash on the target** (owner: too intrusive).
 - **Hit size:** the hit next to your normal hit (your main attack's average damage on that mob with your stats and its armor): under 1.45x = normal, under 2.4x = big, above = biggest (`hitTier` in js/anim.js). Crits are flagged separately.

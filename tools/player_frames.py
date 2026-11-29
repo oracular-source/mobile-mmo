@@ -86,10 +86,11 @@ def frames(id):
     if id=='ranger':   # bows draw (owner, Nov 28): full draw, then the release (see RANGER_DRAW below)
         poses['main']=[(ranger_draw(d['act']),0),(ranger_release(d['act']),0)];return d,poses
     if id in KNIGHTS:
-        F=W.F if id=='warrior' else {k:PD.rehead(k,PD.heads[id]) for k in ('chop_1','slash_2','stab_1','stab_2')}
+        F=W.F if id=='warrior' else {k:PD.rehead(k,PD.heads[id]) for k in ('chop_1','chop_2','slash_2','stab_1','stab_2')}
         poses['main']=[(F['chop_1'],0),(F['slash_2'],1)]   # auto attack: raise, slash forward
         poses['skill']=[(F['stab_1'],0),(F['stab_2'],1)]  # abilities: draw back, thrust
         if id=='paladin':poses['skill']=poses['main']      # a mace pummels, never stabs (owner, Nov 28): raise, then bring it down
+        if id=='shadowknight':poses['main']=[(F['chop_1'],0),(F['chop_2'],1)]  # two sword classes, two swings (owner, Nov 28): the Warrior slashes across, the Shadow Knight hacks straight down
     elif id in PD.GLOW:
         poses['cast']=[(d['act'],0),(d['act'],0)]
         if id=='magician':poses['cast']=[(mag_cast(d['act'],d['idle']),0)]*2

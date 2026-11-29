@@ -72,7 +72,7 @@ CLASS={'mount':'wizard','bardlute':'bard','bowshot':'ranger','rocktoss':'ranger'
 # Impacts and the big-hit gleam (character lane, v0.198): the main attack four times: normal, big, biggest, biggest crit
 # (sizes forced with impForce so every weapon shows all three). W.casts entries: [frame, ability, tier, crit].
 _wpn="W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===CLASS_WEAPON[CLS][0]&&ITEMS[k].look===2);"
-for _c,_ab,_g in [('monk','palm',13),('warrior','strike',14),('rogue','stab',13),('bard','slash',14),('paladin','pstrike',14),('shaman','jab',15),('ranger','shoot',58)]:
+for _c,_ab,_g in [('shadowknight','sstrike',14),('monk','palm',13),('warrior','strike',14),('rogue','stab',13),('bard','slash',14),('paladin','pstrike',14),('shaman','jab',15),('ranger','shoot',58)]:
   SETUP['imp_'+_c]=_fight%('beetle',_g,_g//2)+("W.weapon='';" if _c=='monk' else ("W.weapon='yewbow';" if _c=='ranger' else _wpn))+\
     "const _A=curArea();_A.tint=_A.tint||'film';AREA_TINT[_A.tint]=Object.assign({col:'0,0,0'},AREA_TINT[_A.tint],{amb:0.86});"+\
     "W.hold=1;W.casts=[[8,'%s',0],[40,'%s',1],[72,'%s',2],[104,'%s',2,1]];W.n=134;"%(_ab,_ab,_ab,_ab)

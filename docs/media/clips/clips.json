@@ -1,5 +1,27 @@
 [
  {
+  "file": "v0.222-shadowknight-hack.gif",
+  "title": "Shadow Knight hacks down",
+  "version": "v0.222",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "lane": "character",
+  "note": "Owner: two sword classes should swing differently. The Warrior keeps his slash across; the Shadow Knight now raises the sword and hacks straight down into the enemy (his abilities still thrust)."
+ },
+ {
+  "title": "Shadow Knight swing and the Rogue double stab: questions",
+  "version": "v0.222",
+  "date": "2026-11-28",
+  "tag": "Character",
+  "lane": "character",
+  "note": "Answer in the chat.",
+  "ask": [
+   "Shadow Knight hacking down: does it read as different from the Warrior now?",
+   "Rogue double stab (next build): right dagger then left dagger on every Stab, both quick. OK to build that way, with the real two hits coming from the Balance chat?",
+   "Maces: keep both pummelling, or give the Cleric his own swing (e.g. a sideways swat) and leave the overhead smash to the Paladin?"
+  ]
+ },
+ {
   "file": "v0.220-draft3-closeup-trot.gif",
   "title": "Trot close-up: the whole body moves (draft 3)",
   "version": "v0.220 draft 3",
