@@ -90,11 +90,11 @@ NPC['marrow'] = dict(name='Marrow the Peddler', job='Buys junk, sells orbs', fra
 ".DDDDyDDDDD..",
 ".DDDDDyDDDD..",
 ".D.DDDDDy.D..",
-"bs.DDDDDD.s..",
-"KK.DDDDDD....",
+".s.DDDDDD.s..",
+"...DDDDDD....",
 "...ww..ww....",
 "...ww..ww....",
-"...OO..OO...."],None], pal={'P':'#7a5e3a','B':'#5a6a7e','b':'#4a3420','K':'#8a6a44','R':'#8a3a2a','r':'#6a2a20','T':'#4a3a2a','h':'#6a5a4a','H':'#3e2a1c','D':'#5a5a3a','y':'#3a2818'})  # P pack canvas, B/b the rolled blanket on top
+"...OO..OO...."],None], pal={'P':'#7a5e3a','B':'#5a6a7e','b':'#4a3420','R':'#8a3a2a','r':'#6a2a20','T':'#4a3a2a','h':'#6a5a4a','H':'#3e2a1c','D':'#5a5a3a','y':'#3a2818','L':'#c8a878','K':'#a8865a'})  # P pack canvas, B/b the rolled blanket on top
 # v0.199 (owner: his arms seemed to go up into his hat; then: shoulders too broad): redrawn. Only his red hat sits on his
 # head, normal shoulders like the other townsfolk, a strap across his coat; arms hang at his sides, hands by his hips.
 # (The pack used to run up both sides of his face and read as raised arms.)
@@ -124,45 +124,47 @@ NPC['wizard'] = dict(name='The wizard', job='Main quest; sells horses on the sid
 # References: seated pixel anglers, relaxed with shoulders slumped, head tilted toward the line.
 # v0.193 (owner): no stool between his legs; he sits on the bank, knees up and apart, feet out in front; the hat is a dome
 # crown over a wide brim with his head and grey hair showing under it. His bucket and tackle box are a map prop beside him.
-NPC['fisher'] = dict(name='Old Wick', job='Fishes the crossroads creek', frames=[[
-".............",
+# v0.206 (owner, Nov 28: "just make him standing"): he stands on the bank facing out, his right hand forward at the
+# hip on the rod's grip, the left arm hanging easy. The rod is thin (1 px, no outline) and long, angled up and out to his
+# right over the water, the line dropping to a red float on the creek. Refs: pixel fisherman standing, video game
+# angler NPC: the long thin diagonal rod and the hanging line are what read as fishing (a thick rod reads as a staff).
+NPC['fisher'] = dict(name='Old Wick', job='Fishes the crossroads creek', gw=29, frames=[[
 ".............",
 "....HHHH.....",
-"..jjjjjjjj...",
+"..jjjjjjjjj..",
 "...hsssssh...",
 "...sesses....",
 "...gssssg....",
 "....gggg.....",
 "..VVVVVVVV...",
-".sVVVVVVVVss.",
-"..VVVVVVVV...",
+".VVVVVVVVVV..",
+".VVVVVVVVVs..",
+".sVVVVVVVV...",
 "..wwwwwwww...",
-"..ww....ww...",
+"..www..www...",
 "..ww....ww...",
 "..ww....ww...",
 "..OO....OO..."]], pal={'H':'#c8a85a','j':'#9a7c40','h':'#9a948a','g':'#9a948a','V':'#4a5a3a','o':'#6e4a2a','r':'#c0302a','w':'#5a4a3a','O':'#3a2e26'})
-# v0.201 (owner: back to sitting, but make it look good): he sits on the edge of the bank facing the water, legs hanging
-# down over the edge, both hands up at chest height on the rod, which angles up and out to his right over the water; a
-# dome-crowned straw hat over a wide brim with his head showing under it.
 
 # ---- Draft 2 (owner notes, Nov 28): real idle loops instead of two-frame twitches, drawn on a taller grid so a coin,
 # a lifted hat or sparks can rise above the head. Grid 17 x 24 fill (19 x 26 with outline); the body sits at BX, BY.
 # Glow pixels (GLOW) are drawn without an outline so sparks and motes read as light.
 GW, GH, BX, BY = 17, 24, 2, 8
-GLOW = set('*+~^|')  # | (v0.190): the fisher's line, thin with no outline
-GLOWPAL = {'*':'#fff6c8','+':'#ffe070','~':'#9ad8ff','^':'#d8b0ff','|':'#b8b0a0'}
+GLOW = set('*+~^|qQ')  # | (v0.190): the fisher's line, thin with no outline
+GLOWPAL = {'*':'#fff6c8','+':'#ffe070','~':'#9ad8ff','^':'#d8b0ff','|':'#b8b0a0','q':'#7a5a36','Q':'#a8865a'}  # q/Q (v0.206): the fisher's rod, 1 px, no outline
+gw=lambda id: NPC[id].get('gw',GW)   # v0.206: the fisher's grid is wider so his rod and line fit to his right
 def frame(id, body_mods=None, over=None, bob=0, drop=()):
     rows=[list(r.ljust(13,'.')) for r in NPC[id]['frames'][0]]
     for (x,y),c in (body_mods or {}).items(): rows[y][x]=c
-    g=[['.']*GW for _ in range(GH)]
+    g=[['.']*gw(id) for _ in range(GH)]
     for y,r in enumerate(rows):
         for x,c in enumerate(r):
             if c!='.' and c not in drop: g[y+BY-bob][x+BX]=c
     for (x,y),c in (over or {}).items():
-        if 0<=x<GW and 0<=y<GH: g[y][x]=c
+        if 0<=x<gw(id) and 0<=y<GH: g[y][x]=c
     return g
 def render(id, g, S=1):
-    W,H=GW+2,GH+2; pal={'W':'#e8f4ff',**COMMON, **NPC[id]['pal'], **GLOWPAL}
+    W,H=gw(id)+2,GH+2; pal={'W':'#e8f4ff',**COMMON, **NPC[id]['pal'], **GLOWPAL}
     G=[['.']*W]+[['.']+r+['.'] for r in g]+[['.']*W]
     solid=lambda x,y: 0<=x<W and 0<=y<H and G[y][x] not in GLOW and G[y][x]!='.'
     im=Image.new('RGBA',(W,H),(0,0,0,0))
@@ -176,6 +178,10 @@ def render(id, g, S=1):
     return im.resize((W*S,H*S),Image.NEAREST) if S>1 else im
 B=lambda x,y:(x+BX,y+BY)   # body coords -> grid coords
 
+def _addover(g,o):
+    g=[r[:] for r in g]
+    for (x,y),c in o.items(): g[y][x]=c
+    return g
 def loop(id):
     """List of (grid, ms) for one idle loop."""
     F=[]
@@ -257,22 +263,34 @@ def loop(id):
                 t=(k+m*3)%n; mx=ox+(-1,1,0)[m]+(1 if t%4==2 else 0); my=oy-2-t
                 if my>=0 and t<7: o[(mx,my)]='^' if m==1 else '~'
             F.append((frame(id,{},o),150))
-    if id=='fisher':  # the float bobs, now and then dips under (the tip twitches, he tugs), then settles. Rod from his hands
-        # (chest height, grid 13,17) up and out to the right; line from the tip down to the float.
+    if id=='fisher':  # v0.206: the float bobs, now and then dips under (the tip twitches down, he lifts), then settles.
+        # Rod: butt tucked under his forearm (grid 11,18), through his hand (12,17), up and out to the tip near (27,4).
         def scene(fy,tip=0,dip=False):
-            o={}
-            for x,y in [(13,16),(14,15),(14,14),(15,13),(15,12),(16,11+tip)]: o[(x,y)]='o'
-            for y in range(12+tip,fy): o[(16,y)]='|'
-            o[(16,fy)]='~' if dip else 'r'
+            o={(11,18):'q'}
+            pts=[]
+            x0,y0,x1,y1=12,17,27,4+tip
+            n=max(abs(x1-x0),abs(y1-y0))
+            for k in range(1,n+1): pts.append((round(x0+(x1-x0)*k/n),round(y0+(y1-y0)*k/n)))
+            for k,(x,y) in enumerate(pts): o[(x,y)]='Q' if k>=len(pts)-4 else 'q'
+            for y in range(5+tip,fy): o[(27,y)]='|'
+            o[(27,fy)]='~' if dip else 'r'
             return frame(id,{},o)
-        F=[(scene(21),900),(scene(22),500),(scene(21),900),(scene(22),500),(scene(22,1,True),180),(scene(21,1),160),(scene(20,-1),300),(scene(21),1100)]
+        F=[(scene(22),900),(scene(23),500),(scene(22),900),(scene(23),500),(scene(23,2,True),180),(scene(22,1),160),(scene(21,-1),300),(scene(22),1100)]
+    if id=='marrow' and F:  # v0.206 (owner: "make the sack bigger, if it'll read"): a tied burlap sack of goods hangs from
+        # his left hand on every frame: the hand grips the bunched neck, a rope tie, then a round, bulging bottom.
+        sack={(3,19):'s',                                         # his hand on the bunched neck
+              (2,20):'K',(3,20):'b',(4,20):'K',                       # rope tie, cloth bunched either side
+              (1,21):'K',(2,21):'L',(3,21):'K',(4,21):'K',(5,21):'P',
+              (0,22):'K',(1,22):'L',(2,22):'K',(3,22):'K',(4,22):'P',(5,22):'P',
+              (0,23):'K',(1,23):'K',(2,23):'K',(3,23):'P',(4,23):'P'}  # round bulging bottom resting by his boot
+        F=[(_addover(g,sack),ms) for g,ms in F]
     return F
 
 if __name__=='__main__':
     out='art/drafts/townsfolk-draft2'; ids=list(NPC); S=8
     loops={id:loop(id) for id in ids}
     # sheet: every frame of every loop, one row per person
-    mx=max(len(v) for v in loops.values()); cw=(GW+2)*S+10
+    mx=max(len(v) for v in loops.values()); cw=(max(gw(i) for i in ids)+2)*S+10
     sheet=Image.new('RGB',(mx*cw+20,len(ids)*((GH+2)*S+30)+10),'#1e2226'); d=ImageDraw.Draw(sheet)
     for r,id in enumerate(ids):
         for c,(g,ms) in enumerate(loops[id]):
@@ -283,7 +301,7 @@ if __name__=='__main__':
     for id in ids:
         fr=[];du=[]
         for g,ms in loops[id]:
-            bg=Image.new('RGB',((GW+2)*6,(GH+2)*6),'#2f3d26'); im=render(id,g,6); bg.paste(im,(0,0),im); fr.append(bg); du.append(ms)
+            bg=Image.new('RGB',((gw(id)+2)*6,(GH+2)*6),'#2f3d26'); im=render(id,g,6); bg.paste(im,(0,0),im); fr.append(bg); du.append(ms)
         fr[0].save(f'{out}-{id}.gif',save_all=True,append_images=fr[1:],duration=du,loop=0)
     print('ok')
 
@@ -302,7 +320,7 @@ def export(path='js/data/townsfolk.js'):
     for id in NPC:
         frames=[];seq=[]
         for g,ms in loop(id):
-            W,H=GW+2,GH+2;G=[['.']*W]+[['.']+r+['.'] for r in g]+[['.']*W]
+            W,H=gw(id)+2,GH+2;G=[['.']*W]+[['.']+r+['.'] for r in g]+[['.']*W]
             solid=lambda x,y: 0<=x<W and 0<=y<H and G[y][x] not in GLOW and G[y][x]!='.'
             rows=[''.join(('k' if any(solid(x+a,y+b) for a,b in((1,0),(-1,0),(0,1),(0,-1))) else '.') if G[y][x]=='.' else G[y][x] for x in range(W)) for y in range(H)]
             key='\n'.join(rows)
