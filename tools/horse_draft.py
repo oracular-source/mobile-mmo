@@ -99,7 +99,7 @@ def body(pose):
             root = (L['x'] + (0 if side == 'near' else 1.0), L['y'])
             hoof = leg_hoof(dict(L, x=root[0]), ph) if ph is not None else (root[0] + (0.4 if L is FRONT else -0.6), GROUND - 1)
             j = ik(root, hoof, L['a'], L['b'], L['fwd'])
-            legs[side] |= line(root, j, 2) | line((root[0] - 0.5, root[1] - 1), root, 3) | line(j, hoof, 1) | line((j[0] - (0 if L is FRONT else 0.5), j[1]), (j[0] + 0.5, j[1]), 2)
+            legs[side] |= line(root, j, 2) | line((root[0] - 0.5, root[1] - 1), root, 3) | line(j, hoof, 1)   # owner notes: no knobbly joint bump
             hx, hy = int(math.floor(hoof[0])), int(math.floor(hoof[1])) + 1
             legs['hoof' if side == 'near' else 'hooffar'] |= {(hx, hy), (hx + 1, hy)}
     P.update(legs)
@@ -221,6 +221,13 @@ def frames(coat, tack=None):
     return F
 
 # ---------- the rider ----------
+LEG_FIX = {'shadowknight': 3, 'monk': 3, 'bard': 2, 'necro': 2}   # owner notes, Nov 28: these read a row too long
+ROBED = {'necro'}                                                   # the Necromancer's robe drapes over his thigh
+def cls_of(path): return os.path.basename(path)[6:-4]
+def runs_n(runs, feet):
+    n = 0
+    while feet - n >= 0 and runs[feet - n] >= 2: n += 1
+    return n
 UP = 10   # rows of headroom above the horse grid for the rider
 def rider_frame(horse, rider_png, bob=0):
     """Seat a real 15 x 18 character (picture from the game) in the saddle: upper body to the waist, one leg astride
@@ -231,11 +238,10 @@ def rider_frame(horse, rider_png, bob=0):
     def px(x, y): return R.getpixel((x, y))
     def solid(c): return c[3] and sum(c[:3]) > 45
     # colours: trousers from the hips (row 13), boots from the feet (row 16)
-    def pick(row):
-        for x in (5, 6, 8, 4, 9, 7):
-            c = px(x, row)
-            if solid(c): return c
-        return (60, 50, 44, 255)
+    def pick(*rows):   # the most common colour in these rows (outline and skin left out), so a shaded pixel can't win
+        from collections import Counter
+        n = Counter(px(x, r) for r in rows for x in range(15) if solid(px(x, r)) and px(x, r)[:3] not in ((217, 167, 124), (240, 201, 154)))
+        return n.most_common(1)[0][0] if n else (60, 50, 44, 255)
     # Measure this character's own legs (owner, Nov 28: shorter characters get shorter legs and higher stirrups):
     # feet = lowest filled row; legs = rows at the bottom where the two legs stand apart; the body above that is seated.
     def fill(c): return c[3] and sum(c[:3]) > 45
@@ -250,28 +256,29 @@ def rider_frame(horse, rider_png, bob=0):
         runs.append(len(r))
     feet = max(y for y in range(18) if runs[y]); n = 0
     while feet - n >= 0 and runs[feet - n] >= 2: n += 1
-    crotch = feet - n                       # last row of the body (a robe's hem for the casters)
-    trou, boot, hem = pick(crotch + 1), pick(feet), pick(crotch)
+    n = LEG_FIX.get(cls_of(rider_png), n)   # owner notes, Nov 28: a few legs read too long
+    crotch = feet - max(n, runs_n(runs, feet))  # the body still ends where the drawn legs start
+    trou, boot, hem = pick(*range(crotch + 1, feet)) if feet - crotch > 1 else pick(crotch + 1), pick(feet), pick(crotch, crotch - 1)
+    robe = n <= 2 or cls_of(rider_png) in ROBED
     K = (11, 10, 15, 255)
     seat_y = UP + 8 + DY + bob        # the top of the horse's back under the seat
     rx0 = 15 - 7                      # rider's middle column over the seat
     crop = R.crop((0, 0, 15, crotch))  # everything above the legs sits in the saddle
     im.alpha_composite(crop, (rx0, seat_y - crotch + 1))
     # the leg on our side, as long as the character's own legs: thigh forward, then straight down, boot, stirrup under it
-    LEGX = {1: (15, 16), 2: (16, 17)}
     pts = {}
-    for i in range(1, n + 1):
-        xa, xb = LEGX.get(i, (17, 18))
-        col = hem if (i == 1 and n <= 2) else trou   # a robe drapes over the thigh
+    for i in range(1, n + 1):   # thigh: one step forward, then the shin hangs straight down (owner: no zig-zag)
+        xa, xb = (15, 16) if i == 1 else (16, 17)
+        col = hem if (i == 1 and robe) else trou   # a robe drapes over the thigh
         pts[(xa, seat_y + i)] = col; pts[(xb, seat_y + i)] = col
-    bx = LEGX.get(n, (17, 18))[0]
+    bx = 15 if n == 1 else 16
     for x in (bx, bx + 1, bx + 2): pts[(x, seat_y + n + 1)] = boot
     for (x, y) in list(pts):          # outline round the leg
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             q = (x + dx, y + dy)
             if q not in pts and q[1] > seat_y: im.putpixel(q, K)
     for (x, y), c in pts.items(): im.putpixel((x, y), c)
-    for x in (bx, bx + 1, bx + 2): im.putpixel((x, seat_y + n + 2), (168, 162, 154, 255))   # stirrup iron under the boot
+    for x in (bx, bx + 1): im.putpixel((x, seat_y + n + 2), (90, 86, 82, 255))   # a thin dark stirrup bar under the boot (a bright one read as a hoof)
     # reins: from the hand (front of the body, waist height) in a soft curve to the bit
     hand = (rx0 + 11, seat_y - 3 - max(0, crotch - 12))
     bit = None
