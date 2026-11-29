@@ -2,7 +2,7 @@
 
 **Read this first.** Updated and copied to the claude.ai Project on every push, so a chat that can't reach GitHub yet still knows the current state. Detail lives in `docs/board.md` (Now has each chat's list, top to bottom).
 
-**Live version: v0.232** (Nov 28, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.233** (Nov 28, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
@@ -16,6 +16,7 @@ Running ~10 lane chats at once broke the live game twice in one night (two chats
 | **Playtest** ("Playtest chat.") — owner's live notes while he plays Zone 1 | Checklist on the board (Now → Playtest): gear looks, no glow on physical hits, enemy attacks, time to Malrec, blues per hour, mount speed, borders, Bellringer freeze |
 
 ## Last shipped (Nov 28–29)
+- v0.233 map: drag, pinch-zoom, layers, marker hook (helpers now building: enchanting first build, Journal items tappable)
 - v0.232 Journal collection log, next-unlock preview, smooth flood
 - v0.231 beetle shells pay more (sell for 8, always drop)
 - v0.230 Drowned Prior swings his lantern overhead onto you
