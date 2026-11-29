@@ -83,14 +83,24 @@ function mkSkin(id){
 // What you wear shows: a worn chest or head item swaps that part's colours for its zone's look. The swapped letters become
 // stand-in letters (1-5 head, 6-9 @ # $ % chest) so head colours apply only above the shoulders and chest colours only below.
 // lk = {chest: zone look, head: zone look}; 0 or missing = rags.
+// Legs (owner, Nov 28, legs draft 2): a blue or better legs item colours the trousers (w) and the boots (O in the bottom
+// four rows; gloves and boots are stats only, so the boots come with the legs). Stand-ins: ! trouser, ? its lit pixel
+// (every third pixel), & boot. Robes keep their thin strip of trouser.
 const LOOK_HEAD='12345',LOOK_CHEST='6789@#$%';
 function dress(rows,cls,lk){const L=GEAR_LOOKS[cls];if(!L||!lk)return rows;
-  const hl=Object.keys((L.head||{})[lk.head]||{}),cl=Object.keys((L.chest||{})[lk.chest]||{});if(!hl.length&&!cl.length)return rows;
+  const hl=Object.keys((L.head||{})[lk.head]||{}),cl=Object.keys((L.chest||{})[lk.chest]||{}),lg=lk.legs&&LEG_LOOKS[cls]&&LEG_LOOKS[cls][lk.legs];
+  if(!hl.length&&!cl.length&&!lg)return rows;
   let hy=rows.findIndex(r=>r.indexOf('H')>=0||r.indexOf('n')>=0);if(hy<0)hy=0;   // first row with clothes = the shoulders
-  return rows.map((r,y)=>{let o='';for(const c of r){const i=y<hy?hl.indexOf(c):cl.indexOf(c);o+=i<0?c:(y<hy?LOOK_HEAD:LOOK_CHEST)[i]}return o})}
+  const H=rows.length;
+  return rows.map((r,y)=>{let o='';for(let x=0;x<r.length;x++){const c=r[x];
+    if(lg&&c==='w'){o+=(x+y)%3?'!':'?';continue}if(lg&&c==='O'&&y>=H-4){o+='&';continue}
+    const i=y<hy?hl.indexOf(c):cl.indexOf(c);o+=i<0?c:(y<hy?LOOK_HEAD:LOOK_CHEST)[i]}return o})}
 function dressPal(cls,lk){const L=GEAR_LOOKS[cls],p={};if(!L||!lk)return p;
   Object.values((L.head||{})[lk.head]||{}).forEach((v,i)=>p[LOOK_HEAD[i]]=v);
-  Object.values((L.chest||{})[lk.chest]||{}).forEach((v,i)=>p[LOOK_CHEST[i]]=v);return p}
+  Object.values((L.chest||{})[lk.chest]||{}).forEach((v,i)=>p[LOOK_CHEST[i]]=v);
+  const lg=lk.legs&&LEG_LOOKS[cls]&&LEG_LOOKS[cls][lk.legs];if(lg){p['!']=lg[0];p['?']=lg[1];p['&']=lg[2]}return p}
+// The looks you wear (head, chest, legs) from an equipment list (yours or another player's).
+function gearLk(eq){return{chest:slotLook(eq,'chest'),head:slotLook(eq,'head'),legs:slotLook(eq,'legs')}}
 // The look a slot shows (owner, Nov 27): white and green show nothing (rags); blue shows its zone's look (zl, Zone 1 when it
 // has none); pink shows the colours of the boss it came from (GEAR_MAKER), so you can tell where gear was won.
 function slotLook(eq,sl){const id=eq&&eq[sl],it=id&&ITEMS[id];if(!it)return 0;
@@ -101,21 +111,77 @@ function weaponShown(){const w=inv.equip.weapon,it=w&&ITEMS[w];return !!(it&&WEA
 // to draw: knights n (no shield) / plank (the base frames) / band (a blue or better shield: iron band); Rogue and Ranger n
 // when nothing is in the off hand (no knife, no quiver); the Bard with a lute: L (in his hands, calm, with the strum) or B
 // (slung on his back while fighting). '' = the base frames. Charms, idols and wards don't show yet.
+// v0.211 (owner OK'd the slot-looks drafts, Nov 28): knights, the Rogue and the Ranger always use their bare frames (n) and
+// the off-hand item is drawn on by the off-hand layer below; the Bard keeps his drawn lute (recoloured by its look).
 function offKey(cls,oid,fight){const it=oid&&ITEMS[oid],P=PLAYER15[cls];if(!P)return '';
   if(cls==='bard')return it?(fight?'B':'L'):'';
-  if(!P.n)return '';if(!it)return 'n';return P.band&&(it.rar==='rare'||it.rar==='named')?'band':''}
-function mkRags(id,wid,lk,off){
+  return P.n?'n':''}
+// Which look the off-hand item shows (owner, Nov 28): white/green = '0' (look 1), blue = its zone's look ('1' in Zone 1;
+// '2' and '3' are saved for Zone 2 and Zone 3+), pink = 'p' + its boss (the blue shape in the boss's colours). '' = none.
+function offLook(cls,oid){const it=oid&&ITEMS[oid];if(!it||!(OFFHAND_LOOKS[cls]||cls==='bard'))return '';
+  if(it.rar==='named')return 'p'+(GEAR_MAKER[oid]||'mal');return it.rar==='rare'?String(Math.min(3,it.zl||1)):'0'}
+// ---------- Off-hand layer (v0.211, character lane; js/data/offhands.js from tools/offhand_looks.py) ----------
+// Each class has one off-hand type (shield, buckler, quiver, totem, orb, skull, sprig, pendulum, spellbook, scroll, a
+// second dagger), drawn at the off hand (the lowest skin pixel left of the body's middle) on every frame: shields in
+// front, held items in front with the fist drawn back over the grip, the quiver behind, over the left shoulder. Swinging
+// items (the Enchanter's pendulum) change frame with the walk. The Magician's book stays where it is when he stands
+// (owner: his cast lifts the staff, not the book).
+const OFF_SKIN='Ssx';
+function gridHand(rows,ax){let b=null;for(let y=8;y<rows.length;y++){const r=rows[y];for(let x=0;x<ax-1&&x<r.length;x++)
+  if(OFF_SKIN.indexOf(r[x])>=0&&(!b||y>b[1]||(y===b[1]&&x<b[0])))b=[x,y]}return b}
+function gridEye(rows){for(let y=0;y<rows.length;y++){const xs=[];for(let x=0;x<rows[y].length;x++)if(rows[y][x]==='e')xs.push(x);
+  if(xs.length){const m=xs.reduce((a,b)=>a+b,0)/xs.length,f=Math.floor(m);return[m-f===0.5?(f%2?f+1:f):Math.round(m),y]}}return null} // halves round to even, like the approved draft
+// A picture made from rows, remembering where the off hand and the eyes are (grid = picture coordinates here).
+function mkH(rows,pal,ax,hand){const im=mk(rows,pal);im.hand=hand||gridHand(rows,ax==null?rows[0].length>>1:ax);im.eye=gridEye(rows);return im}
+function hexSum(h){return parseInt(h.slice(1,3),16)+parseInt(h.slice(3,5),16)+parseInt(h.slice(5,7),16)}
+function pinkPal(pal,ramp){const ks=Object.keys(pal).sort((a,b)=>hexSum(pal[a])-hexSum(pal[b])),n=ks.length,o={};
+  ks.forEach((k,i)=>o[k]=ramp[Math.min(4,Math.round(i*4/Math.max(1,n-1)))]);return o}
+const OFF_CACHE={};
+// The off-hand look for a class and look code: {mode, frames: [[x, y, colour]...] relative to the grip}.
+function offData(cls,ol){const k=cls+'|'+ol;if(OFF_CACHE[k]!==undefined)return OFF_CACHE[k];const D=OFFHAND_LOOKS[cls];
+  if(!D||!ol)return OFF_CACHE[k]=null;const pink=ol[0]==='p',L=D.looks[pink?1:+ol]||D.looks[1];if(!L)return OFF_CACHE[k]=null;
+  const pal=pink?pinkPal(L.p,OFFHAND_PINK[ol.slice(1)]||OFFHAND_PINK.mal):L.p,grids=Array.isArray(L.g[0])?L.g:[L.g];
+  const frames=grids.map(g=>{const hy=g.findIndex(r=>r.indexOf('H')>=0),hx=g[hy].indexOf('H'),pts=[];
+    g.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.'&&r[x]!=='H'&&pal[r[x]])pts.push([x-hx,y-hy,pal[r[x]]])});return pts});
+  return OFF_CACHE[k]={mode:D.mode,frames:frames}}
+// A picture with the off-hand item drawn on (fi = swing frame). The canvas grows to fit, evenly left and right (the middle
+// stays the middle) and at the top; growth at the bottom is kept in by, so the feet stay on the ground.
+function withOff(im,O,fi){if(!O)return im;const back=O.mode==='back',a=back?(im.eye&&[im.eye[0]-2,im.eye[1]+4]):im.hand;if(!a)return im;
+  const pts=O.frames[(fi||0)%O.frames.length],oy=O.mode==='front'?-1:0,set=new Set(pts.map(q=>(q[0]+a[0])+','+(q[1]+a[1]+oy)));
+  const ol=[];pts.forEach(q=>[[1,0],[-1,0],[0,1],[0,-1]].forEach(d=>{const x=q[0]+a[0]+d[0],y=q[1]+a[1]+oy+d[1],key=x+','+y;
+    if(!set.has(key)&&!(O.mode==='held'&&x===a[0]&&y===a[1])){set.add(key+'o');ol.push([x,y])}}));
+  let x0=0,x1=im.w-1,y0=0,y1=im.h-1;pts.forEach(q=>{x0=Math.min(x0,q[0]+a[0]);x1=Math.max(x1,q[0]+a[0]);y0=Math.min(y0,q[1]+a[1]+oy);y1=Math.max(y1,q[1]+a[1]+oy)});
+  ol.forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});
+  const L=Math.max(0,-x0,x1-(im.w-1)),T=Math.max(0,-y0),B=Math.max(0,y1-(im.h-1)),c=document.createElement('canvas');
+  c.width=im.w+2*L;c.height=im.h+T+B;const g=c.getContext('2d'),px=(x,y,col)=>{g.fillStyle=col;g.fillRect(x+L,y+T,1,1)};
+  if(back){ol.forEach(q=>px(q[0],q[1],'#0b0a0f'));pts.forEach(q=>px(q[0]+a[0],q[1]+a[1]+oy,q[2]));g.drawImage(im.c,L,T)}
+  else{g.drawImage(im.c,L,T);const hp=O.mode==='held'?im.c.getContext('2d').getImageData(a[0],a[1],1,1).data:null;
+    ol.forEach(q=>px(q[0],q[1],'#0b0a0f'));pts.forEach(q=>px(q[0]+a[0],q[1]+a[1]+oy,q[2]));
+    if(hp&&hp[3])px(a[0],a[1],'rgb('+hp[0]+','+hp[1]+','+hp[2]+')')}
+  const f=document.createElement('canvas');f.width=c.width;f.height=c.height;const fg=f.getContext('2d');fg.translate(c.width,0);fg.scale(-1,1);fg.drawImage(c,0,0);
+  return{c:c,f:f,w:c.width,h:c.height,by:(im.by||0)+B,pad:(im.pad||0)+L,hand:[a[0]+L,a[1]+T],eye:im.eye&&[im.eye[0]+L,im.eye[1]+T],dt:T}}
+// Every frame of a player picture with the off hand on: standing, steps, and each pose (with its walking-leg versions).
+function offAll(im,O){if(!O)return im;const o=withOff(im,O,0);o.ax=im.ax;o.fo=im.fo;o.steps=im.steps.map((st,i)=>withOff(st,O,i?3:1));o.poses={};
+  Object.keys(im.poses||{}).forEach(k=>{o.poses[k]=im.poses[k].map((p,i)=>{const a=withOff(p.im,O,0),dx=(a.pad||0)-(p.im.pad||0);
+    return{im:a,ax:p.ax+dx,tip:p.tip?[p.tip[0]+dx,p.tip[1]+(a.dt||0)]:null,legs:p.legs.map((l,j)=>withOff(l,O,[0,1,3][j]))}})});
+  return o}
+function mkRags(id,wid,lk,off,ol){
   // v0.68: the hand-drawn 15x18 look when there is one (all 14 classes); the 20x24 shrink below stays as a fallback.
   // Nov 27 (character lane): the approved draft 2 body with attack poses, built by tools/player_frames.py.
   // Owner (Nov 28): with no weapon, the empty-hand frames (e: arm hanging at the side, fists on strikes) replace the cut ones.
-  const pfA=PLAYER15[id],eh=pfA&&(pfA[(off||'')+(wid?'':'e')]||(off?pfA[off]:null)||(!wid?pfA.e:null)),pf0=eh?Object.assign({},pfA,eh,{p:Object.assign({},pfA.p,eh.p),pg:Object.assign({},pfA.pg,eh.pg)}):pfA;if(pf0){const D=r=>dress(r,id,lk),pf=lk?Object.assign({},pf0,{s:D(pf0.s),a:D(pf0.a),b:D(pf0.b),p:Object.fromEntries(Object.entries(pf0.p).map(([k,v])=>[k,v.map(D)]))}):pf0;const pal=Object.assign({},RAG15_COMMON,pf.c,dressPal(id,lk)),im=mk(pf.s,pal);im.ax=pf.s[0].length>>1;im.steps=[mk(pf.a,pal),mk(pf.b,pal)];
+  const pfA=PLAYER15[id],eh=pfA&&(pfA[(off||'')+(wid?'':'e')]||(off?pfA[off]:null)||(!wid?pfA.e:null)),pf0=eh?Object.assign({},pfA,eh,{p:Object.assign({},pfA.p,eh.p),pg:Object.assign({},pfA.pg,eh.pg)}):pfA;if(pf0){const D=r=>dress(r,id,lk),pf=lk?Object.assign({},pf0,{s:D(pf0.s),a:D(pf0.a),b:D(pf0.b),p:Object.fromEntries(Object.entries(pf0.p).map(([k,v])=>[k,v.map(D)]))}):pf0;const pal=Object.assign({},RAG15_COMMON,pf.c,dressPal(id,lk));
+    if(id==='bard'&&ol&&(off==='L'||off==='B'))Object.assign(pal,ol[0]==='p'?OFFHAND_LUTE_PINK:OFFHAND_LUTE[+ol]||OFFHAND_LUTE[1]); // calm lute ladder (owner, Nov 28)
+    const mid=pf.s[0].length>>1,h0=gridHand(pf.s,mid),fix=id==='magician'?h0:null, // the Magician's book stays put while he casts
+      im=mkH(pf.s,pal,mid);im.ax=mid;im.steps=[mkH(pf.a,pal,mid,fix),mkH(pf.b,pal,mid,fix)];
     im.fo=feetX(pf.s)-(pf.s[0].length>>1); // feet column relative to the middle, for the shadow
     // Owner (Nov 27): legs froze mid-run whenever an attack or cast went off, because a pose frame carries standing (or
     // lunging) legs. Each pose frame also gets three leg versions taken from the walk cycle (standing, left foot, right
     // foot): the bottom 5 rows, columns 0-10 of the standing body (legs only; a staff foot at 11+ stays the pose's own).
-    const wk=[pf.s,pf.a,pf.b],mid=pf.s[0].length>>1;
-    im.poses={};Object.keys(pf.p).forEach(k=>{im.poses[k]=pf.p[k].map((r,i)=>({im:mk(r,pal),ax:pf.x[k][i],tip:pf.pg&&pf.pg[k]&&pf.pg[k][i]?[pf.pg[k][i][0],pf.pg[k][i][1]]:null, // tip: the hand, where the channel glow sits (no weapon)
-      legs:wk.map(w=>mk(withLegs(r,pf.x[k][i]-mid,w),pal))}))});return wid?armed(im,pf,id,wid):im}
+    const wk=[pf.s,pf.a,pf.b];
+    im.poses={};Object.keys(pf.p).forEach(k=>{im.poses[k]=pf.p[k].map((r,i)=>{const ax=pf.x[k][i],hf=fix&&[fix[0]+ax-mid,fix[1]+r.length-pf.s.length];
+      return{im:mkH(r,pal,ax,hf),ax:ax,tip:pf.pg&&pf.pg[k]&&pf.pg[k][i]?[pf.pg[k][i][0],pf.pg[k][i][1]]:null, // tip: the hand, where the channel glow sits (no weapon)
+      legs:wk.map(w=>mkH(withLegs(r,ax-mid,w),pal,ax,hf))}})});
+    const O=id==='bard'?null:offData(id,ol);return offAll(wid?armed(im,pf,id,wid):im,O)}
   const q=RAG15[id];if(q){const pal=Object.assign({},RAG15_COMMON,q.c),im=mk(q.r,pal);im.steps=[mk(q.a,pal),mk(q.b,pal)];return im}
   const c=RAGS[id];if(!c)return null;
   const W=20,g=RAG_HEADS[id].concat(RAG_BODIES[c.body]).map(r=>{const a=r.split('');while(a.length<W)a.push('.');return a});
@@ -133,9 +199,9 @@ function playerImg(){
   if(dev.old)return IMG[C.sprite];
   // Keyed by the equipped weapon too: equipping or removing one builds (once) the pictures with that weapon in hand.
   const w=inv.equip.weapon,it=w&&ITEMS[w],wid=it&&WEAPON_LOOKS[it.wt]&&it.look&&CLASS_WEAPON[CLS]?w:'',
-    lk={chest:slotLook(inv.equip,'chest'),head:slotLook(inv.equip,'head')},
-    off=offKey(CLS,inv.equip.offhand,time-(player.fightT==null?-99:player.fightT)<4&&!(player.strumT>time)),k='rags_'+CLS+'|'+wid+'|'+lk.chest+lk.head+'|'+off;
-  if(!IMG[k])IMG[k]=mkRags(CLS,wid,lk,off)||IMG.druid;return IMG[k];
+    lk=gearLk(inv.equip),ol=offLook(CLS,inv.equip.offhand),
+    off=offKey(CLS,inv.equip.offhand,time-(player.fightT==null?-99:player.fightT)<4&&!(player.strumT>time)),k='rags_'+CLS+'|'+wid+'|'+lk.chest+lk.head+lk.legs+'|'+off+ol;
+  if(!IMG[k])IMG[k]=mkRags(CLS,wid,lk,off,ol)||IMG.druid;return IMG[k];
 }
 // ---------- Weapon layer (character lane, Nov 27; owner OK'd the draft 4 looks) ----------
 // The body frames have their old weapon cut out (tools/player_frames.py) and know where the hand closes and which way the
@@ -169,7 +235,7 @@ function withWeapon(im,m,wp,bw){if(!m)return im;const drawn=bw&&m.length>4,w=(dr
     c=document.createElement('canvas');c.width=im.w+2*L;c.height=im.h+T+B;const g=c.getContext('2d');
   g.drawImage(w.c,ox+L,oy+T);g.drawImage(im.c,L,T);if(drawn)bowString(g,m,L,T,bw);
   const f=document.createElement('canvas');f.width=c.width;f.height=c.height;const fg=f.getContext('2d');fg.translate(c.width,0);fg.scale(-1,1);fg.drawImage(c,0,0);
-  return{c:c,f:f,w:c.width,h:c.height,by:B,pad:L}}
+  const sh=q=>q&&[q[0]+L,q[1]+T];return{c:c,f:f,w:c.width,h:c.height,by:B,pad:L,hand:sh(im.hand),eye:sh(im.eye)}}
 // A drawn bow (owner, Nov 28: "bows don't read"): on the Ranger's draw frame the bow is drawn without its straight
 // string ('s' pixels), and the string is drawn as a V from where it meets each tip to his hand at the cheek (m[3], m[4]),
 // with an arrow lying along it from the hand to just past the bow. Upright bows only (the draw holds it upright).
