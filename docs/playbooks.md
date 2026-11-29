@@ -175,7 +175,8 @@ New rules this batch needs (everything else reuses what the game already has):
 5. Mind Rot not on the target → Mind Rot.
 6. Blade expired and nothing on you → Animate Blade.
 7. Mana above half (or no sword yet) → Mind Lash.
-8. Otherwise → stand back and let the pets work (sit if nothing is hitting you).
+8. Otherwise → stand back and let the pets work (sit if nothing is hitting you). If your target is out of reach (a mob you put to sleep far away), walk to it first: don't sit and wait for it to wake (fixed Nov 28).
+9. **Only your charmed mob is left** → end the charm by casting Animate Blade (a new pet sends the charmed one off), then kill the freed mob. Don't stand around waiting for the charm to run out (Nov 28).
 **Between fights:** sit until mana is about 80%.
 **Touch control for mez (built, v0.17):** the Mez button sleeps the closest awake mob coming at you that you're not fighting (no extra around: your target). Sleeping mobs show "Zz" and the seconds left. Tapping a sleeping mob only targets it.
 

@@ -263,6 +263,10 @@ const BOTS={
       return true},
     think(st){
       if(player.cast)return;
+      // The charmed mob is all that's left: end the charm by raising the sword (a new pet sends the charmed one off), then
+      // kill it (Nov 28). Before, the bot stood waiting out the charm, ~25 s a pack (~45 s with Lasting Charm), since the
+      // charmed mob still has to die before the pack is done.
+      if(pet&&pet.charm&&!B.fighting().length){if(B.can('blade')){B.stop();B.use('blade')}return}
       const t=B.target();if(!t)return;
       const fight=B.fighting();
       // Pull: Mind Rot on one mob.
@@ -288,8 +292,10 @@ const BOTS={
       if(!pet&&!on.length&&B.can('blade')){B.stop();B.use('blade');return}
       // 7. Mind Lash while mana is above half (always before the sword, level 1).
       if((B.mp()>0.5||!pet)&&B.can('mlash')&&dist(player,main)<=80){B.use('mlash',main);return}
-      // 8. Otherwise let the pets work; sit if nothing is on you.
-      if(!on.length&&pet){B.stop();player.sit=true}
+      // 8. Otherwise let the pets work; sit if nothing is on you. Not while walking to a target out of reach (Nov 28): the
+      // sit used to cancel that walk every tick, so a mob slept far away (a caster, put to sleep where it stood) was left
+      // alone until it woke. Deep Sleep's ~45 s sleeps made that cost the most (side A ~22% slower to Malrec).
+      if(!on.length&&pet&&dist(player,main)<=80){B.stop();player.sit=true}
     }
   },
   paladin:{
