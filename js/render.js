@@ -2,6 +2,9 @@
 'use strict';
 // ?film (test clips and review shots, owner Nov 28): no name over the target's head, it covers the animation being shown.
 const FILMING=/[?&]film\b/.test(location.search);
+// ?stance (DRAFT, owner v0.236 notes): one shared melee attack stance on every melee class's strike (front foot steps a
+// pixel forward, back leg stays; STANCE15 in js/data/sprites.js). Off = the live looks, unchanged.
+const STANCE_DRAFT=/[?&]stance(&|=1|$)/.test(location.search);
 const PLAYER_LIGHT=0; // 0 = no light around your character (owner, Nov 21: play by natural light); 1 = the old glow
 function mk(rows,pal,scale){
   scale=scale||1;const h=rows.length,w=rows[0].length;
@@ -149,7 +152,10 @@ function offData(cls,ol){const k=cls+'|'+ol;if(OFF_CACHE[k]!==undefined)return O
 function withOff(im,O,fi){if(!O)return im;const back=O.mode==='back',a=back?(im.eye&&[im.eye[0]-2,im.eye[1]+4]):im.hand;if(!a)return im;
   // A frame may turn the item a square turn about the grip (im.turn, degrees clockwise; the Rogue's left dagger points
   // forward on its stab): every pixel kept, only turned, so the picture stays the same.
-  const tn=im.turn||0,pts=O.frames[(fi||0)%O.frames.length].map(q=>tn===270?[q[1],-q[0],q[2]]:tn===90?[-q[1],q[0],q[2]]:tn===180?[-q[0],-q[1],q[2]]:q),oy=O.mode==='front'?-1:0,set=new Set(pts.map(q=>(q[0]+a[0])+','+(q[1]+a[1]+oy)));
+  // im.tilt (degrees, the Rogue's diagonal down stab): after the turn, each pixel slides forward by the clean-slope offset of
+  // its rows from the grip (tiltSlope / tiltOff, the same 1:1, 1:2 steps the weapon layer uses), so the blade stays straight;
+  // positive = the blade end leans toward his front.
+  const tn=im.turn||0,TL=im.tilt?{sg:Math.sign(im.tilt),n:tiltSlope(Math.abs(im.tilt)).n}:null,pts=O.frames[(fi||0)%O.frames.length].map(q=>tn===270?[q[1],-q[0],q[2]]:tn===90?[-q[1],q[0],q[2]]:tn===180?[-q[0],-q[1],q[2]]:q).map(q=>TL?[q[0]+tiltOff(TL,q[1]),q[1],q[2]]:q),oy=O.mode==='front'?-1:0,set=new Set(pts.map(q=>(q[0]+a[0])+','+(q[1]+a[1]+oy)));
   const ol=[];pts.forEach(q=>[[1,0],[-1,0],[0,1],[0,-1]].forEach(d=>{const x=q[0]+a[0]+d[0],y=q[1]+a[1]+oy+d[1],key=x+','+y;
     if(!set.has(key)&&!(O.mode==='held'&&x===a[0]&&y===a[1])){set.add(key+'o');ol.push([x,y])}}));
   let x0=0,x1=im.w-1,y0=0,y1=im.h-1;pts.forEach(q=>{x0=Math.min(x0,q[0]+a[0]);x1=Math.max(x1,q[0]+a[0]);y0=Math.min(y0,q[1]+a[1]+oy);y1=Math.max(y1,q[1]+a[1]+oy)});
@@ -172,10 +178,14 @@ function mkRags(id,wid,lk,off,ol){
   // v0.68: the hand-drawn 15x18 look when there is one (all 14 classes); the 20x24 shrink below stays as a fallback.
   // Nov 27 (character lane): the approved draft 2 body with attack poses, built by tools/player_frames.py.
   // Owner (Nov 28): with no weapon, the empty-hand frames (e: arm hanging at the side, fists on strikes) replace the cut ones.
-  const pfA=PLAYER15[id],eh=pfA&&(pfA[(off||'')+(wid?'':'e')]||(off?pfA[off]:null)||(!wid?pfA.e:null)),pf0=eh?Object.assign({},pfA,eh,{p:Object.assign({},pfA.p,eh.p),pg:Object.assign({},pfA.pg,eh.pg)}):pfA;if(pf0){const D=r=>dress(r,id,lk),pf=lk?Object.assign({},pf0,{s:D(pf0.s),a:D(pf0.a),b:D(pf0.b),p:Object.fromEntries(Object.entries(pf0.p).map(([k,v])=>[k,v.map(D)]))}):pf0;const pal=Object.assign({},RAG15_COMMON,pf.c,dressPal(id,lk));
+  const pfA=PLAYER15[id],ek=pfA&&[(off||'')+(wid?'':'e'),off||null,!wid?'e':null].find(k=>k&&pfA[k]),eh=ek?pfA[ek]:null,pf1=eh?Object.assign({},pfA,eh,{p:Object.assign({},pfA.p,eh.p),pg:Object.assign({},pfA.pg,eh.pg)}):pfA;
+  // ?stance draft: swap in the shared-stance strike frames for this frame set (base frames come from the base set '').
+  const SD=STANCE_DRAFT&&typeof STANCE15!=='undefined'&&STANCE15[id],pf0=SD&&pf1?Object.assign({},pf1,{p:Object.fromEntries(Object.entries(pf1.p).map(([k,v])=>{
+    const src=eh&&eh.p&&eh.p[k]?(SD[ek]||{})[k]:(SD['']||{})[k];return[k,src?v.map((f,i)=>src[i]||f):v]}))}):pf1;if(pf0){const D=r=>dress(r,id,lk),pf=lk?Object.assign({},pf0,{s:D(pf0.s),a:D(pf0.a),b:D(pf0.b),p:Object.fromEntries(Object.entries(pf0.p).map(([k,v])=>[k,v.map(D)]))}):pf0;const pal=Object.assign({},RAG15_COMMON,pf.c,dressPal(id,lk));
     if(id==='bard'&&ol&&(off==='L'||off==='B'))Object.assign(pal,ol[0]==='p'?OFFHAND_LUTE_PINK:OFFHAND_LUTE[+ol]||OFFHAND_LUTE[1]); // calm lute ladder (owner, Nov 28)
     const mid=pf.s[0].length>>1,h0=gridHand(pf.s,mid),fix=id==='magician'?h0:null, // the Magician's book stays put while he casts
-      im=mkH(pf.s,pal,mid);im.ax=mid;im.steps=[mkH(pf.a,pal,mid,fix),mkH(pf.b,pal,mid,fix)];
+      oh=pf.oh,ohf=q=>{if(oh){q.hand=[oh[0],oh[1]];q.turn=oh[2]||0}return q}, // oh: where the off-hand item hangs when standing (the Rogue's near hand)
+      im=ohf(mkH(pf.s,pal,mid));im.ax=mid;im.steps=[ohf(mkH(pf.a,pal,mid,fix)),ohf(mkH(pf.b,pal,mid,fix))];
     im.fo=feetX(pf.s)-(pf.s[0].length>>1); // feet column relative to the middle, for the shadow
     // Owner (Nov 27): legs froze mid-run whenever an attack or cast went off, because a pose frame carries standing (or
     // lunging) legs. Each pose frame also gets three leg versions taken from the walk cycle (standing, left foot, right
@@ -183,7 +193,7 @@ function mkRags(id,wid,lk,off,ol){
     const wk=[pf.s,pf.a,pf.b];
     // ph: a pose frame that names its off hand (the Rogue's left stab reaches past the middle) and how the off-hand item turns.
     im.poses={};Object.keys(pf.p).forEach(k=>{im.poses[k]=pf.p[k].map((r,i)=>{const ax=pf.x[k][i],ph=pf.ph&&pf.ph[k]&&pf.ph[k][i],
-      hf=ph?[ph[0],ph[1]]:fix&&[fix[0]+ax-mid,fix[1]+r.length-pf.s.length],tn=ph&&ph[2]||0,H=q=>{q.turn=tn;return q};
+      hf=ph?[ph[0],ph[1]]:fix&&[fix[0]+ax-mid,fix[1]+r.length-pf.s.length],tn=ph&&ph[2]||0,tl=ph&&ph[3]||0,H=q=>{q.turn=tn;q.tilt=tl;return q};
       return{im:H(mkH(r,pal,ax,hf)),ax:ax,tip:pf.pg&&pf.pg[k]&&pf.pg[k][i]?[pf.pg[k][i][0],pf.pg[k][i][1]]:null, // tip: the hand, where the channel glow sits (no weapon)
       legs:wk.map(w=>H(mkH(withLegs(r,ax-mid,w),pal,ax,hf)))}})});
     const O=id==='bard'?null:offData(id,ol);return offAll(wid?armed(im,pf,id,wid):im,O)}
@@ -281,13 +291,18 @@ function weaponAt(rows,gr,deg,pal,lean){
 // the middle) and at the top; growth at the bottom is kept in by, so the feet stay on the ground.
 // front (the Magician, owner Nov 28: the scepter's head hid behind his hat): the part of the weapon above the hand is drawn
 // again over the body, so it sits in front of the hat; the fist still closes over the grip.
-function withWeapon(im,m,wp,bw,lean,front){if(!m)return im;const drawn=bw&&m.length>4,w=(drawn?bw.wpS:wp)(m[2],lean),ox=m[0]-w.gx,oy=m[1]-w.gy,
+// front 2 (the Rogue, v0.236 notes: his main dagger hangs from the far hand at his back side, where the body's own outline
+// would hide it): the whole weapon is drawn again over the body without its outline (wpN), then the fist pixel goes back
+// on top, so the blade lies over the tunic's edge like the old belt knife did.
+function withWeapon(im,m,wp,bw,lean,front,wpN){if(!m)return im;const drawn=bw&&m.length>4,w=(drawn?bw.wpS:wp)(m[2],lean),ox=m[0]-w.gx,oy=m[1]-w.gy,
     L=Math.max(0,-ox,ox+w.c.width-im.w),T=Math.max(0,-oy),B=Math.max(0,oy+w.c.height-im.h),
     c=document.createElement('canvas');c.width=im.w+2*L;c.height=im.h+T+B;const g=c.getContext('2d');
   g.drawImage(w.c,ox+L,oy+T);g.drawImage(im.c,L,T);if(drawn)bowString(g,m,L,T,bw);
-  if(front&&w.gy>0)g.drawImage(w.c,0,0,w.c.width,w.gy,ox+L,oy+T,w.c.width,w.gy);
+  if(front===2&&wpN){g.drawImage(wpN(m[2],lean).c,ox+L,oy+T);const hp=im.c.getContext('2d').getImageData(m[0],m[1],1,1).data;
+    if(hp[3]){g.fillStyle='rgb('+hp[0]+','+hp[1]+','+hp[2]+')';g.fillRect(m[0]+L,m[1]+T,1,1)}}
+  else if(front&&w.gy>0)g.drawImage(w.c,0,0,w.c.width,w.gy,ox+L,oy+T,w.c.width,w.gy);
   const f=document.createElement('canvas');f.width=c.width;f.height=c.height;const fg=f.getContext('2d');fg.translate(c.width,0);fg.scale(-1,1);fg.drawImage(c,0,0);
-  const sh=q=>q&&[q[0]+L,q[1]+T];return{c:c,f:f,w:c.width,h:c.height,by:B,pad:L,hand:sh(im.hand),eye:sh(im.eye),turn:im.turn}}
+  const sh=q=>q&&[q[0]+L,q[1]+T];return{c:c,f:f,w:c.width,h:c.height,by:B,pad:L,hand:sh(im.hand),eye:sh(im.eye),turn:im.turn,tilt:im.tilt}}
 // A drawn bow (owner, Nov 28: "bows don't read"): on the Ranger's draw frame the bow is drawn without its straight
 // string ('s' pixels), and the string is drawn as a V from where it meets each tip to his hand at the cheek (m[3], m[4]),
 // with an arrow lying along it from the hand to just past the bow. Upright bows only (the draw holds it upright).
@@ -303,15 +318,16 @@ function armed(im,pf,cls,wid){const type=ITEMS[wid].wt,look=ITEMS[wid].look,T=WE
   const bw=type==='bow'?{rows:L[0],gr:L[1],pal:pal,wpS:deg=>cache['s'+deg]||(cache['s'+deg]=weaponAt(L[0].map(r=>r.replace(/s/g,'.')),L[1],deg,pal))}:null;
   // PLAYER15 wf: weapon head in front of the body; lean[pose][i] (tools/player_frames.py): 1 = leaned (rows slid sideways,
   // the Shadow Knight's hack and the Bard's rapier as approved), 2 = tilted (a straight slanted line, tiltRows).
-  const fr=!!pf.wf,lean=pf.lean||{},bl=/sword|dagger|rapier/.test(type),H=WEAPON_HEAD45[type],
-    tk={tilt:1,blade:bl,h45:H&&(H[look]||H[Math.min(4,look)])},lv=v=>v===2?tk:v?(bl?1:'head'):0;
-  const gs=pf.g&&pf.g.s,ls=lv(lean.s),o=withWeapon(im,gs,wp,null,ls,fr);o.fo=im.fo;o.steps=im.steps.map(st=>withWeapon(st,gs,wp,null,ls,fr));o.poses={};
-  Object.keys(im.poses).forEach(k=>{o.poses[k]=im.poses[k].map((p,i)=>{const m=pf.pg&&pf.pg[k]&&pf.pg[k][i],ln=lv(lean[k]&&lean[k][i]),a=withWeapon(p.im,m,wp,bw,ln,fr);
+  const fr=pf.wf===2?2:!!pf.wf,lean=pf.lean||{},bl=/sword|dagger|rapier/.test(type),H=WEAPON_HEAD45[type],
+    tk={tilt:1,blade:bl,h45:H&&(H[look]||H[Math.min(4,look)])},lv=v=>v===2?tk:v?(bl?1:'head'):0,
+    palN=Object.assign({},pal,{k:null}),wpN=(deg,ln)=>cache['n'+ck(deg,ln)]||(cache['n'+ck(deg,ln)]=weaponAt(L[0],L[1],deg,palN,ln));
+  const gs=pf.g&&pf.g.s,ls=lv(lean.s),o=withWeapon(im,gs,wp,null,ls,fr,wpN);o.fo=im.fo;o.steps=im.steps.map(st=>withWeapon(st,gs,wp,null,ls,fr,wpN));o.poses={};
+  Object.keys(im.poses).forEach(k=>{o.poses[k]=im.poses[k].map((p,i)=>{const m=pf.pg&&pf.pg[k]&&pf.pg[k][i],ln=lv(lean[k]&&lean[k][i]),a=withWeapon(p.im,m,wp,bw,ln,fr,wpN);
     // tip: the top of the weapon (grip spot moved up by the grip row; poses hold it upright), where the channel glow sits
     // head: where the weapon's head really is at its angle (the gleam and tip impacts use it, owner v0.210)
     // a leaning staff on a cast (the Magician, 20 degrees): the channel glow follows its top
     const dy=m?a.h-p.im.h-(a.by||0):0,tp=m&&weaponTop(k==='cast'?(m[2]||0):0,L[1],ln,L[0]),hd=m&&weaponTop(m[2]||0,L[1],ln,L[0]);
-    return{im:a,ax:p.ax+(a.pad||0),tip:m?[m[0]+(a.pad||0)+tp[0],m[1]+dy+tp[1]]:null,head:m?[m[0]+(a.pad||0)+hd[0],m[1]+dy+hd[1]]:null,legs:p.legs.map(l=>withWeapon(l,m,wp,bw,ln,fr))}})});
+    return{im:a,ax:p.ax+(a.pad||0),tip:m?[m[0]+(a.pad||0)+tp[0],m[1]+dy+tp[1]]:null,head:m?[m[0]+(a.pad||0)+hd[0],m[1]+dy+hd[1]]:null,legs:p.legs.map(l=>withWeapon(l,m,wp,bw,ln,fr,wpN))}})});
   return o}
 // Walk cycle for pictures that have step frames: stand, left foot up, stand, right foot up (body rises on steps).
 // Copy the walk frame's legs (bottom 5 rows, standing columns 0-10) into a pose frame; sh = pose column minus standing column.

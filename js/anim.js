@@ -303,7 +303,7 @@ function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.pos
   let k=null;
   if(phys)k=!main&&P.skill?'skill':P.main?'main':null;
   else if(P.cast)k='cast';
-  if(phys&&a.id==='stab'&&P.dbl)k='dbl'; // the Rogue's Stab: the far hand stabs forward, then the near hand stabs down (owner, Nov 29)
+  if(phys&&a.id==='stab'&&P.dbl)k='dbl'; // the Rogue's Stab: the far hand stabs forward with the main dagger, then the near hand stabs diagonally down with the off-hand item (owner, Nov 29)
   if(!k)return;
   if(phys)player.fightT=time; // the Bard slings his lute on his back while he fights (render.js offKey)
   player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:poseT(CLS,k)};
