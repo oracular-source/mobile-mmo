@@ -825,7 +825,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-"kill": 5.9,
+"kill": 5.7,
 "dmg": 2
 },
 {
@@ -833,7 +833,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 14.2,
+"kill": 14.0,
 "dmg": 13
 },
 {
@@ -841,16 +841,16 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-"kill": 10.3,
-"dmg": 13
+"kill": 10.8,
+"dmg": 14
 },
 {
 "lvl": 1,
 "fight": "Two skeletons",
-"wins": 4,
-"deaths": 6,
-"kill": 22.9,
-"dmg": 61
+"wins": 7,
+"deaths": 3,
+"kill": 23.6,
+"dmg": 55
 },
 {
 "lvl": 2,
@@ -865,31 +865,31 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 14.8,
-"dmg": 14
+"kill": 14.2,
+"dmg": 12
 },
 {
 "lvl": 2,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-"kill": 10.9,
-"dmg": 11
+"kill": 10.7,
+"dmg": 10
 },
 {
 "lvl": 2,
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 22.0,
-"dmg": 53
+"kill": 24.8,
+"dmg": 58
 },
 {
 "lvl": 3,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-"kill": 7.6,
+"kill": 7.5,
 "dmg": 3
 },
 {
@@ -897,24 +897,24 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 12.1,
-"dmg": 13
+"kill": 12.4,
+"dmg": 12
 },
 {
 "lvl": 3,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-"kill": 10.9,
-"dmg": 16
+"kill": 10.8,
+"dmg": 13
 },
 {
 "lvl": 3,
 "fight": "Two skeletons",
 "wins": 9,
 "deaths": 1,
-"kill": 23.0,
-"dmg": 64
+"kill": 22.8,
+"dmg": 67
 },
 {
 "lvl": 4,
@@ -929,160 +929,160 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 11.8,
+"kill": 12.4,
+"dmg": 14
+},
+{
+"lvl": 4,
+"fight": "Skeleton",
+"wins": 10,
+"deaths": 0,
+"kill": 10.7,
+"dmg": 15
+},
+{
+"lvl": 4,
+"fight": "Two skeletons",
+"wins": 10,
+"deaths": 0,
+"kill": 22.9,
+"dmg": 79
+},
+{
+"lvl": 5,
+"fight": "Rat",
+"wins": 10,
+"deaths": 0,
+"kill": 8.4,
+"dmg": 5
+},
+{
+"lvl": 5,
+"fight": "Beetle (armored)",
+"wins": 10,
+"deaths": 0,
+"kill": 13.4,
+"dmg": 17
+},
+{
+"lvl": 5,
+"fight": "Skeleton",
+"wins": 10,
+"deaths": 0,
+"kill": 12.0,
+"dmg": 20
+},
+{
+"lvl": 5,
+"fight": "Two skeletons",
+"wins": 10,
+"deaths": 0,
+"kill": 24.4,
+"dmg": 84
+},
+{
+"lvl": 5,
+"fight": "Old Gnawbone (lvl 6)",
+"wins": 1,
+"deaths": 9,
+"kill": 35.2,
+"dmg": 123
+},
+{
+"lvl": 6,
+"fight": "Rat",
+"wins": 10,
+"deaths": 0,
+"kill": 8.4,
+"dmg": 6
+},
+{
+"lvl": 6,
+"fight": "Beetle (armored)",
+"wins": 10,
+"deaths": 0,
+"kill": 13.4,
+"dmg": 15
+},
+{
+"lvl": 6,
+"fight": "Skeleton",
+"wins": 10,
+"deaths": 0,
+"kill": 11.7,
+"dmg": 21
+},
+{
+"lvl": 6,
+"fight": "Two skeletons",
+"wins": 10,
+"deaths": 0,
+"kill": 23.5,
+"dmg": 96
+},
+{
+"lvl": 6,
+"fight": "Skeleton King (lvl 7)",
+"wins": 0,
+"deaths": 10,
+"kill": 0,
+"dmg": 140
+},
+{
+"lvl": 6,
+"fight": "Old Gnawbone (lvl 6)",
+"wins": 0,
+"deaths": 10,
+"kill": 0,
+"dmg": 140
+},
+{
+"lvl": 7,
+"fight": "Rat",
+"wins": 10,
+"deaths": 0,
+"kill": 8.1,
+"dmg": 6
+},
+{
+"lvl": 7,
+"fight": "Beetle (armored)",
+"wins": 10,
+"deaths": 0,
+"kill": 13.3,
 "dmg": 16
 },
 {
-"lvl": 4,
-"fight": "Skeleton",
-"wins": 10,
-"deaths": 0,
-"kill": 10.9,
-"dmg": 19
-},
-{
-"lvl": 4,
-"fight": "Two skeletons",
-"wins": 10,
-"deaths": 0,
-"kill": 22.8,
-"dmg": 76
-},
-{
-"lvl": 5,
-"fight": "Rat",
-"wins": 10,
-"deaths": 0,
-"kill": 8.5,
-"dmg": 5
-},
-{
-"lvl": 5,
-"fight": "Beetle (armored)",
-"wins": 10,
-"deaths": 0,
-"kill": 13.6,
-"dmg": 17
-},
-{
-"lvl": 5,
-"fight": "Skeleton",
-"wins": 10,
-"deaths": 0,
-"kill": 12.4,
-"dmg": 22
-},
-{
-"lvl": 5,
-"fight": "Two skeletons",
-"wins": 9,
-"deaths": 1,
-"kill": 25.1,
-"dmg": 87
-},
-{
-"lvl": 5,
-"fight": "Old Gnawbone (lvl 6)",
-"wins": 3,
-"deaths": 7,
-"kill": 35.2,
-"dmg": 119
-},
-{
-"lvl": 6,
-"fight": "Rat",
-"wins": 10,
-"deaths": 0,
-"kill": 8.5,
-"dmg": 6
-},
-{
-"lvl": 6,
-"fight": "Beetle (armored)",
-"wins": 10,
-"deaths": 0,
-"kill": 13.6,
-"dmg": 17
-},
-{
-"lvl": 6,
-"fight": "Skeleton",
-"wins": 10,
-"deaths": 0,
-"kill": 12.2,
-"dmg": 22
-},
-{
-"lvl": 6,
-"fight": "Two skeletons",
-"wins": 10,
-"deaths": 0,
-"kill": 24.8,
-"dmg": 90
-},
-{
-"lvl": 6,
-"fight": "Skeleton King (lvl 7)",
-"wins": 0,
-"deaths": 10,
-"kill": 0,
-"dmg": 140
-},
-{
-"lvl": 6,
-"fight": "Old Gnawbone (lvl 6)",
-"wins": 0,
-"deaths": 10,
-"kill": 0,
-"dmg": 140
-},
-{
-"lvl": 7,
-"fight": "Rat",
-"wins": 10,
-"deaths": 0,
-"kill": 8.0,
-"dmg": 5
-},
-{
-"lvl": 7,
-"fight": "Beetle (armored)",
-"wins": 10,
-"deaths": 0,
-"kill": 13.6,
-"dmg": 19
-},
-{
 "lvl": 7,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-"kill": 12.1,
-"dmg": 26
+"kill": 11.7,
+"dmg": 24
 },
 {
 "lvl": 7,
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 24.2,
-"dmg": 92
+"kill": 23.3,
+"dmg": 95
 },
 {
 "lvl": 7,
 "fight": "Skeleton King (lvl 7)",
 "wins": 1,
 "deaths": 9,
-"kill": 41.5,
-"dmg": 154
+"kill": 40.0,
+"dmg": 153
 },
 {
 "lvl": 7,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 1,
-"deaths": 9,
-"kill": 42.8,
-"dmg": 154
+"wins": 0,
+"deaths": 10,
+"kill": 0,
+"dmg": 155
 },
 {
 "lvl": 8,
@@ -1097,16 +1097,16 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 13.7,
-"dmg": 18
+"kill": 13.4,
+"dmg": 17
 },
 {
 "lvl": 8,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-"kill": 12.1,
-"dmg": 26
+"kill": 11.9,
+"dmg": 24
 },
 {
 "lvl": 8,
@@ -1114,15 +1114,15 @@
 "wins": 10,
 "deaths": 0,
 "kill": 22.9,
-"dmg": 89
+"dmg": 101
 },
 {
 "lvl": 8,
 "fight": "Skeleton King (lvl 7)",
-"wins": 8,
-"deaths": 2,
-"kill": 37.4,
-"dmg": 139
+"wins": 5,
+"deaths": 5,
+"kill": 36.6,
+"dmg": 157
 },
 {
 "lvl": 8,
@@ -1130,7 +1130,7 @@
 "wins": 10,
 "deaths": 0,
 "kill": 27.7,
-"dmg": 53
+"dmg": 56
 },
 {
 "lvl": 9,
@@ -1145,15 +1145,15 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 13.6,
-"dmg": 20
+"kill": 13.4,
+"dmg": 19
 },
 {
 "lvl": 9,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-"kill": 12.1,
+"kill": 11.9,
 "dmg": 27
 },
 {
@@ -1161,24 +1161,24 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 22.5,
-"dmg": 90
+"kill": 23.2,
+"dmg": 103
 },
 {
 "lvl": 9,
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 34.1,
-"dmg": 98
+"kill": 34.7,
+"dmg": 104
 },
 {
 "lvl": 9,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 24.1,
-"dmg": 38
+"kill": 24.7,
+"dmg": 42
 },
 {
 "lvl": 10,
@@ -1193,40 +1193,40 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 13.6,
-"dmg": 22
+"kill": 13.4,
+"dmg": 20
 },
 {
 "lvl": 10,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-"kill": 12.1,
-"dmg": 30
+"kill": 11.9,
+"dmg": 29
 },
 {
 "lvl": 10,
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 22.0,
-"dmg": 92
+"kill": 22.7,
+"dmg": 107
 },
 {
 "lvl": 10,
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 28.4,
-"dmg": 63
+"kill": 31.3,
+"dmg": 76
 },
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 23.5,
-"dmg": 36
+"kill": 24.4,
+"dmg": 38
 }
 ],
 "necro": [
