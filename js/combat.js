@@ -87,6 +87,7 @@ function hitMob(m,dmg,kind,label,src){
   // Anything that hits a sleeping (mesmerized) mob wakes it, angry.
   if(m.mez>0&&m.mezDeep){m.mezDeep=0;floatText(m.x,m.y-26,'stirs','#e0c3ff')} // Deep Sleep: the first hit only stirs it
   else if(m.mez>0){m.mez=0;floatText(m.x,m.y-26,'awake!','#ffb37a');log(cap(m.def.name)+' wakes up!','#ffb37a')}
+  if(m.def.shell&&kind==='direct'&&!m.cpK)castPlay(m,'tuck'); // Ironshell pulls in as the hit glances off (v0.211, looks only)
   if(m.def.shell&&kind==='direct'&&!m.shellHint){m.shellHint=1;log('Your hit glances off '+m.def.name+"'s shell. Damage over time gets through.",'#c8b89a')}
   if(kind==='direct')m.lost=0; // a direct hit snaps an Evaded mob out of it (DoT ticks don't)
   if(kind==='direct'&&m.root>0&&rng()<0.25){m.root=0;log('Your Rootgrip on '+m.def.name+' breaks!','#ffb37a')}
@@ -156,12 +157,18 @@ function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the
   save();
   setTimeout(()=>{const i=mobs.indexOf(m);if(i>=0)mobs.splice(i,1)},800);
 }
+// The next hit's roll, made early so the wind-up can show its size: 0 normal, 1 big (top quarter), 2 biggest (top 13%).
+// Only in normal play (rng is Math.random there, so rolling a moment early changes nothing); never while the sim runs.
+function mobPreRoll(m){if(rngSeed!==null||logMute)return 0;if(m.preRoll==null)m.preRoll=Math.random();const x=0.7+m.preRoll*0.55;return x>=1.18?2:x>=1.05?1:0}
 function hurtPlayer(m){
   // Monk's Deflect: every melee hit misses for a few seconds.
   if(player.buffs.deflect>0){floatText(player.x,player.y-20,'DODGE','#cfd6e0');return}
   // Class passive dodge (Rogue): a chance for any melee hit to miss outright.
   if(C.dodge&&rng()<C.dodge){floatText(player.x,player.y-20,'DODGE','#cfd6e0');log('You dodge '+m.def.name+"'s attack.",'#9aa','fight');return}
-  let dmg=(m.def.dmg+m.def.dmgl*m.lv)*rr(0.7,1.25);
+  // Big hits (v0.211): in normal play the roll was made as the wind-up started (mobPreRoll) so the swing could show it;
+  // the sim (seeded rng) never pre-rolls, so its fights roll exactly as before.
+  const roll=m.preRoll!=null&&rngSeed===null?m.preRoll:rng();m.preRoll=null;
+  let dmg=(m.def.dmg+m.def.dmgl*m.lv)*(0.7+roll*0.55);
   // Higher-level mobs hit much harder; lower-level ones a little softer.
   const ld=m.lv-player.lvl;dmg*=ld>0?1+0.15*ld:Math.max(0.7,1+0.05*ld);
   if(player.buffs.bark>0)dmg*=0.75;

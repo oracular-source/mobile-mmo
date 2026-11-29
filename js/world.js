@@ -725,6 +725,7 @@ function rareCall(m,dt,spd){
   if(m.called||m.hp>m.maxhp*m.def.callAt)return false;
   if(!m.friend){m.friend=mobs.filter(o=>o!==m&&!o.dead&&o.state==='idle'&&Math.hypot(o.x-m.x,o.y-m.y)<220).sort((p,q)=>Math.hypot(p.x-m.x,p.y-m.y)-Math.hypot(q.x-m.x,q.y-m.y))[0]||null;
     if(!m.friend){m.called=true;return false}
+    castPlay(m,'call'); // rears up and squeals before it runs (v0.211, looks only)
     floatText(m.x,m.y-20,'flees!','#ffb37a');log(cap(m.def.name)+' turns tail and runs, squeaking for help!','#ffb37a')}
   const f=m.friend;
   if(f.dead||f.state!=='idle'||Math.hypot(f.x-m.x,f.y-m.y)<20){m.called=true;

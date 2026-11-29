@@ -406,10 +406,61 @@ clip_add('named-oldscar-rend', "Old Scar's rend", 'Draft: animation', "His own b
          [scar_rend()], target=17, part='3')
 
 # ---------- write ----------
-if __name__ == '__main__':
+if __name__ == '__main__' and '--game' not in __import__('sys').argv:
     os.makedirs(OUT, exist_ok=True)
     res = []
     for c in CLIPS:
         f, ms = render(c); res.append((c, f)); print(f, ms, 'ms')
     json.dump([{'file': f, 'title': c['title'], 'tag': c['tag'], 'note': c['note'], 'part': c['part']} for c, f in res],
               open('/tmp/rd/clips.json', 'w'), indent=1)
+
+# ===================== game export (owner OK'd all of it, Nov 28: "yes to all") =====================
+# python3 tools/mob_attack_draft.py --game merges the attacks and deaths below into MOB_POSES (game_data);
+# python3 tools/anim_round_draft.py --game writes ROUND_FX (the named moves as cast frames, Old Scar's rend, which
+# pixels gleam on a big hit) into js/data/sprites.js. Frames are converted from (x, y = ground 0) hex pixels to rows.
+CHARS = 'abcdefghijlmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@$%&*+=?!<>~^'
+def to_game(frames, w, h):
+    """[(px, ms)] -> ({'px': [[x, y, char]], 'ms'}, pal) with one palette for the whole animation ('k' is black)."""
+    cols = sorted({c for f, _ in frames for c in f.values()} - {KO})
+    pal = {'k': KO}; pal.update({CHARS[i]: c for i, c in enumerate(cols)}); inv = {v: k for k, v in pal.items()}
+    return [{'px': [[x, y + h, inv[c]] for (x, y), c in f.items()], 'ms': ms} for f, ms in frames], pal
+
+def anim_set(frames, rows, to_pose):
+    w, h = len(rows[0]), len(rows); fr, pal = to_game(frames, w, h)
+    return [to_pose(f, w, h) for f in fr], [round(f['ms'] / 1000, 3) for f in fr], pal
+
+def game_data(to_pose):
+    poses, deaths = {}, {}
+    for name, frames, rows in (('bride', bride_attack(), BR), ('malrec', malrec_attack(), MR), ('prior', prior_attack(), PR), ('bellringer', bell_attack(), BL)):
+        f, t, pal = anim_set(frames[1:5], rows, to_pose)
+        poses[name] = {'t': t, 'pal': pal, 'wind': f[0], 'smear': f[1], 'hit': f[2], 'rec': f[3]}
+    OSR = S['REDO_SPR']['oldscar']
+    gn = trim(S['SPR']['gnaw'])
+    for name, frames, rows in (('wolf', wolf_death(W, WP, 9, 15)[1:5], W), ('oldscar', wolf_death(OSR, S['REDO_PAL']['oldscar'], 9, 15)[1:5], OSR),
+                               ('greyfang', wolf_death(GF, GFP, 14, 24, eye='m', shut='#4e5360')[1:5], GF), ('gnaw', gnaw_death()[1:6], gn),
+                               ('bride', bride_death()[1:8], BR), ('malrec', malrec_death()[1:9], MR)):
+        f, t, pal = anim_set(frames, rows, to_pose)
+        deaths[name] = {'t': t, 'pal': pal, 'f': f}
+    return poses, deaths
+
+def write_round_fx():
+    from mob_attack_draft import to_pose
+    casts = {}
+    for img, kind, frames, rows in (('bride', 'squeal', bride_wail()[1:-1], BR), ('palerat', 'call', pale_call()[1:6], PRR),
+                                    ('ironshell', 'tuck', iron_tuck()[1:-1], IS)):
+        f, t, pal = anim_set(frames, rows, to_pose)
+        casts[img] = {kind: {'pal': pal, 'h': [], 'r': f, 'rt': t}}
+    rend = [(mv(fr, len(OS[0]) // 2, 0), ms) for fr, ms in scar_rend()[2:9]]; f, t, pal = anim_set(rend, OS, to_pose)
+    # anim_set lines frames up on the standing sprite's middle; the rend frames came from MOB_POSES (already centred)
+    data = {'casts': casts, 'rend': {'oldscar': {'pal': pal, 'f': f, 't': t}},
+            'edge': {'skel': 'Gg', 'boss1': 'Gg', 'wolf': 'we', 'oldscar': 'we', 'greyfang': 'wm'}}
+    block = ('// ROUND_FX (from tools/anim_round_draft.py --game, owner OK\'d all, Nov 28): the named moves as cast frames (the\n'
+             '// Weeping Bride\'s Wail, the Pale Rat\'s call, Ironshell tucking in), Old Scar\'s rend, and which pose colours gleam on a big hit.\n'
+             'const ROUND_FX=' + json.dumps(data, separators=(',', ':')) + ';\n// /ROUND_FX\n')
+    p = os.path.join(ROOT, 'js/data/sprites.js'); s = open(p).read()
+    a = s.find('// ROUND_FX'); b = s.find('// /ROUND_FX\n')
+    s = (s[:a] + block + s[b + len('// /ROUND_FX\n'):]) if a >= 0 and b > a else s.rstrip('\n') + '\n' + block
+    open(p, 'w').write(s); print('wrote ROUND_FX', len(block) // 1024, 'KB')
+
+if __name__ == '__main__' and '--game' in __import__('sys').argv:
+    write_round_fx()

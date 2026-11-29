@@ -397,6 +397,10 @@ def write_game_data(data, S):
     # The gaps: great ash wisp, deacon, mender, summoner, Acolyte, candle wisp (tools/gap_anims_draft.py, owner OK'd Nov 28).
     from gap_anims_draft import game_data as gap_data
     gp, gd = gap_data(to_pose); out.update(gp); deaths.update(gd)
+    # The last gaps: wolves', Old Gnawbone's, the Weeping Bride's and Malrec's deaths; the Bride, Malrec, Prior and Bellringer
+    # attacks (tools/anim_round_draft.py, owner OK'd all, Nov 28).
+    from anim_round_draft import game_data as round_data
+    rp, rd = round_data(to_pose); out.update(rp); deaths.update(rd)
     out['_deaths'] = deaths
     block = ('// MOB_POSES (from tools/mob_attack_draft.py, owner OK Nov 27): attack frames drawn from each sprite. t = seconds for\n'
              '// wind-up (held before the hit lands), smear, hit (held), recover. Physical attacks: the weapon or the jaws do the work.\n'
