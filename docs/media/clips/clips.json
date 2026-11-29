@@ -3406,13 +3406,7 @@
   "date": "2026-11-28",
   "tag": "Horses",
   "lane": "mounts",
-  "note": "Answer any of these in chat (keep / change / skip is fine).",
-  "ask": [
-   "Seats: the Wizard and the other robed casters now ride with the short 2-row leg. Does every class look right now, or is anyone still off?",
-   "Trot speed: at 1.6x walking speed, do the trotting legs match how fast the ground goes by, or do they look like they slide?",
-   "Paddock: it grew one row north, with the hay and trough in the corners. Enough room for the horses, or make it bigger?",
-   "Stable: the two horses over the half doors are now side-view heads facing the big door, to match the paddock. Keep, or go back to the old front-on faces?",
-   "Mount speed (still open): is 1.6x walking speed right?"
-  ]
+  "note": "Answered Nov 28: all seats look right, trot legs keep up, paddock fine, keep the new stable heads, 1.6x is good for now.",
+  "answered": true
  }
 ]

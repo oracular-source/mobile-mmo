@@ -39,7 +39,7 @@ Gate review after milestone 4: 5–10 friends play, then decide whether the core
 1. **Bug: merge guard** ✅ done Nov 28: `tools/push.sh` (see How we work). Every push goes through it.
 2. **Bug: confirm the Bellringer freeze** (Necromancer, seen once): only if it shows up in the owner's playthrough (needs a crash report from Settings → Game).
 3. **Rogue Stab hits twice: built, held** (Nov 28): two real hits 0.2 s apart, half damage each, own roll, crit and number each (`hits:2, beat:0.2`, `lateHits` in `js/combat.js`; sim baseline updated). Sits on the local branch `stab-hold` in the Build chat; **ships the moment Art pushes the double stab** (Build chat: rebase it onto main, push). If that chat is gone, redo it from this note (small).
-4. **Mounts build** ✅ v0.223 (Nov 28): owner notes on the Mounts lane showcase pending (seats, trot speed, paddock room, stable heads, 1.6x). Next for mounts after notes: a real (non-DEV) mount, around level 10 (Zone 2 talk).
+4. **Mounts build** ✅ v0.223, **owner OK'd (Nov 28):** every seat looks right, trot legs keep up with the ground, paddock fine, keep the new side-view stable heads, 1.6x mount speed is good for now. Next for mounts after notes: a real (non-DEV) mount, around level 10 (Zone 2 talk).
 5. **Balance gaps** (light math first, short sims): Enchanter side A just outside ±20%, Shaman gains least from gear, naked Wizard can't beat Malrec.
 6. **Wait for owner notes:** multiplayer two-phone test, timed climb to Malrec, borders walk. Parked: Items, skill tree build, optimization, multiplayer server (step 4), the wizard's quest line.
 

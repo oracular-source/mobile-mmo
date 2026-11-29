@@ -11,7 +11,7 @@ Running ~10 lane chats at once broke the live game twice in one night (two chats
 
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
-| **Build** ("Connect to GitHub. Build chat.") — bugs, balance, multiplayer, map, items, mounts code | (1) Rogue Stab hits twice: **built, held** on the Build chat's `stab-hold` branch until Art's double stab ships; (2) mounts: v0.223 shipped, owner notes pending on the Mounts showcase; (3) balance gaps: Enchanter side A, Shaman gear gains, naked Wizard vs Malrec. Waiting on owner: two-phone test, timed climb, borders walk. Parked: items, skill tree build, optimization, server, wizard's quest |
+| **Build** ("Connect to GitHub. Build chat.") — bugs, balance, multiplayer, map, items, mounts code | (1) Rogue Stab hits twice: **built, held** on the Build chat's `stab-hold` branch until Art's double stab ships; (2) mounts: v0.223 shipped and owner OK'd (seats, trot, stable heads, 1.6x speed); (3) balance gaps: Enchanter side A, Shaman gear gains, naked Wizard vs Malrec. Waiting on owner: two-phone test, timed climb, borders walk. Parked: items, skill tree build, optimization, server, wizard's quest |
 | **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | (1) **Enemy attacks: owner's notes** on the fixed v0.224 clips (Animation lane showcase); (2) **Bug: Magician's scepter** changes its picture when lifted on cast, and hides a few pixels behind the hat at idle; (3) **Bug: Shadow Knight's sword bends** on the hack-down, keep it straight; (4) Rogue double stab; (5) Cleric sideways swat as a draft clip |
 | **Playtest** ("Playtest chat.") — owner's live notes while he plays Zone 1 | Checklist on the board (Now → Playtest): gear looks, no glow on physical hits, enemy attacks, time to Malrec, blues per hour, mount speed, borders, Bellringer freeze |
 
@@ -20,10 +20,9 @@ Running ~10 lane chats at once broke the live game twice in one night (two chats
 - Docs (Nov 28): board slimmed (351 KB → 56 KB): idea backlog moved to `docs/backlog.md`, history to `docs/archive.md`; `tools/push.sh` safe push.
 
 ## Showcases
-- Each area of work keeps its own showcase page (`tools/showcase/lane.py <lane>`, slugs in `tools/showcase/lanes.json`; Character, Mounts and Animation have one; Mounts has the v0.223 round with 5 questions, others get one on their next clip). Send the owner that page's link.
+- Each area of work keeps its own showcase page (`tools/showcase/lane.py <lane>`, slugs in `tools/showcase/lanes.json`; Character, Mounts and Animation have one; Mounts' v0.223 round approved, others get one on their next clip). Send the owner that page's link.
 - Working showcase = full archive ("Ashfen Hollow working showcase"); public showcase = curated reel ("Ashfen Hollow"). Showcase video draft 1 waits for owner notes.
 
 ## Open owner decisions
-- Is the DEV mount's 1.6x speed right?
 - Zone 2: levels 15–18 or 15–22; basic mount around level 10; faster climb / level cap; zones from a kit.
 - Notes from the playthrough decide what Items and Balance do next.
