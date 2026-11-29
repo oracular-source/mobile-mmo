@@ -108,6 +108,10 @@ const CLASSES={
   // mark, trap, detonate, petbuff, canni (health for mana). New fields: dash, hits, knock, petHeal, shot, back (Disengage),
   // split (Monk's Feign Death), all/totem/tick (ground circles that hit any mob), val (a buff's strength, e.g. Flame Shield),
   // pet:{threat, burn, boom, boomStun, say}. Class field dotStack: each DoT ticks this much harder per other DoT on the mob (Shaman).
+  // Class field intX (Shaman, balance Nov 28): each INT point counts this many times for spell power. Gear sped the Shaman's
+  // climb least of all classes (~5-8%; others 25%+): it's already safe with no gear (others gain mostly by dying less), and a
+  // DoT fight has a fixed part (the pull walking in, ticks every 3 s) that damage can't shorten. INT 0 = no change, so the
+  // no-gear Shaman is exactly as before; 2 brings its gear gain to ~13-20% and its geared climb to the ~4.5 h median.
   magician:{name:'Magician',role:'Pet',solo:'Easy',blurb:'Summons an elemental for each fight, then blows it up and calls the next.',hp:[34,10],mana:[48,12],ac:0,regen:1,caster:1,desc:'Summoner. Pick an elemental for the fight (Earth tanks, Fire burns), then blow it up with Detonate and call the next. Solo: strong, like the Necro.',
     loadout:['lash','earth','fire','mende','burnout','detonate','fshield','elink'],abilities:[
     {id:'lash',icon:'flame',name:'Elemental Lash',short:'Lash',lvl:1,mana:4,cast:0,cd:null,range:40,col:'#ff9a4a',tgt:1,tag:'Short-range hit, heals pet',kind:'nuke',dmg:[5,2],petHeal:[2,1],beam:'#ffb37a'},
@@ -138,7 +142,7 @@ const CLASSES={
     {id:'flurry',icon:'flurry',name:'Flurry',short:'Flurry',lvl:5,mana:0,cast:0,cd:[14,9,0.5],range:18,col:'#ffe9a8',tgt:1,tag:'Five punches',kind:'nuke',dmg:[3,1.2],hits:5,melee:1},
     {id:'deflect',icon:'shield',name:'Deflect',short:'Deflct',lvl:6,mana:0,cast:0,cd:[40,28,1.2],col:'#cfd6e0',tgt:0,tag:'Dodge all hits',kind:'buff',buff:'deflect',dur:[3,0.1],melee:1},
     {id:'dragon',icon:'flame',name:'Dragon Strike',short:'Dragon',lvl:8,mana:0,cast:0,cd:[16,10,0.6],range:18,col:'#ff9a4a',tgt:1,tag:'Big hit + knockback',kind:'nuke',dmg:[18,6],knock:22,melee:1}]},
-  shaman:{name:'Shaman',role:'Hybrid',solo:'Easy',blurb:'Slows the mob so it barely hurts, stacks poisons, drops a totem.',hp:[40,12],mana:[42,11],ac:4,regen:1,caster:1,gear:['shaman'],dotStack:0.1,desc:'Never casts a bolt. Slows the mob so it barely hurts, stacks poisons (each one a bit stronger with the other on), drops a totem and walks away. Solo: strong and safe.',
+  shaman:{name:'Shaman',role:'Hybrid',solo:'Easy',blurb:'Slows the mob so it barely hurts, stacks poisons, drops a totem.',hp:[40,12],mana:[42,11],ac:4,regen:1,caster:1,gear:['shaman'],dotStack:0.1,intX:2,desc:'Never casts a bolt. Slows the mob so it barely hurts, stacks poisons (each one a bit stronger with the other on), drops a totem and walks away. Solo: strong and safe.',
     loadout:['jab','sicken','sheal','drowsy','wolf','swarm','totem','canni'],abilities:[
     {id:'jab',icon:'spear',name:'Spear Jab',short:'Jab',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#cfd6e0',tgt:1,tag:'Melee',kind:'nuke',dmg:[6,2.4],melee:1},
     {id:'sicken',icon:'drip',name:'Sicken',short:'Sicken',lvl:1,mana:6,cast:0,cd:[8,5,0.4],range:80,col:'#7a9a3a',tgt:1,tag:'DoT',kind:'dot',dmg:[4,2],dur:[18,0.5]},

@@ -61,7 +61,7 @@ const repairCost=()=>{let c=0,any=false;Object.keys(inv.equip).forEach(sl=>{cons
 // have gone by without its pink (bad-luck protection). Saved per character.
 const lootMem=(function(){const d={first:{},dry:{},blueAt:{}};try{const v=store.get(KEY('loot'),null);if(v){d.first=v.first||{};d.dry=v.dry||{};d.blueAt=v.blueAt||{}}}catch(e){}return d})();
 const saveLoot=()=>store.set(KEY('loot'),lootMem);
-const spellMult=()=>1+stat('int')*STATS.int; // INT: spell damage and healing per point (stats pass: WIS's share moved to mana regen)
+const spellMult=()=>1+stat('int')*STATS.int*(C.intX||1); // INT: spell damage and healing per point (stats pass: WIS's share moved to mana regen). intX: a class whose INT counts extra (Shaman)
 const petMult=()=>1+stat('int')*STATS.pet;              // INT: +3% pet damage per point, same as spells (v0.209; was 2%)
 // Pink tricks (v0.121): the trick an item does in your hands (weapons by class, named items for everyone), and the ones you're wearing.
 const trickOf=id=>{const t=TRICKS[id];return t?(t[CLS]||t.all||null):null};

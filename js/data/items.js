@@ -73,6 +73,9 @@ const ITEMS={
   b1helm:{name:"Skeleton King's Helm",slot:'head',rar:'named',dex:1,ac:4,sta:2,wis:2,value:110,cls:'knight',retired:1},
   b1circlet:{name:"Skeleton King's Circlet",slot:'head',rar:'named',dex:1,ac:1,int:3,wis:2,value:110,cls:'caster',retired:1},
   // Batch 2 (v0.18). Magician wears caster gear; Shaman wears caster gear plus its own. ranger, monk, shaman, bard = that class only.
+  // Shaman gear leans INT (balance, Nov 28): all its damage after level 4 is DoTs and the totem (INT), and Cannibalize pays its
+  // mana, so its old WIS-heavy spears and armour did little (gear sped its climb least of all 14 classes; end INT ~9 vs ~17 for
+  // other casters). Same stat budget per item, INT and WIS swapped; spears now match the caster staff of the same tier.
   frayedbow:{name:'Frayed Shortbow',slot:'weapon',rar:'common',value:1,cls:'ranger',wt:'bow',look:1,starter:1}, // the Ranger's starting bow: no stats, never drops (owner, Nov 28)
   hbow:{name:'Hunting Bow',slot:'weapon',rar:'common',str:1,value:8,cls:'ranger',wt:'bow',look:1},
   rjerkin:{name:'Trail Jerkin',slot:'chest',rar:'common',ac:2,str:1,value:10,cls:'ranger'},
@@ -90,12 +93,12 @@ const ITEMS={
   b1fists:{name:"Skeleton King's Fist Wraps",slot:'weapon',rar:'named',dex:3,value:120,cls:'monk',wt:'wraps',look:3,str:7,sta:2},
   b1gi:{name:"Skeleton King's Gi",slot:'chest',rar:'named',dex:3,ac:6,sta:4,str:2,value:120,cls:'monk',retired:1},
   b1hands:{name:"Skeleton King's Handwraps",slot:'hands',rar:'named',dex:3,ac:2,str:3,sta:1,value:110,cls:'monk',retired:1},
-  fspear:{name:'Fishing Spear',slot:'weapon',rar:'common',str:1,wis:1,value:8,cls:'shaman',wt:'spear',look:1},
+  fspear:{name:'Fishing Spear',slot:'weapon',rar:'common',int:1,wis:1,value:8,cls:'shaman',wt:'spear',look:1},
   mantle:{name:'Hide Mantle',slot:'chest',rar:'common',ac:2,wis:1,value:10,cls:'shaman'},
-  bspear:{name:'Bone Spear',slot:'weapon',rar:'uncommon',wis:2,int:1,str:1,value:40,cls:'shaman',wt:'spear',look:2},
-  fetish:{name:'Spirit Idol',slot:'offhand',rar:'uncommon',wis:2,int:1,value:30,cls:'shaman'},
-  ancest:{name:'Ancestral Hides',slot:'chest',rar:'rare',ac:5,sta:2,wis:3,int:1,value:90,cls:'shaman'},
-  b1spear:{name:"Skeleton King's Spear",slot:'weapon',rar:'named',dex:1,value:120,cls:'shaman',wt:'spear',look:3,int:5,wis:3,sta:1},
+  bspear:{name:'Bone Spear',slot:'weapon',rar:'uncommon',int:3,wis:1,value:40,cls:'shaman',wt:'spear',look:2},
+  fetish:{name:'Spirit Idol',slot:'offhand',rar:'uncommon',int:2,wis:1,value:30,cls:'shaman'},
+  ancest:{name:'Ancestral Hides',slot:'chest',rar:'rare',ac:4,sta:2,int:3,wis:2,value:90,cls:'shaman'},
+  b1spear:{name:"Skeleton King's Spear",slot:'weapon',rar:'named',dex:1,value:120,cls:'shaman',wt:'spear',look:3,int:6,wis:2,sta:1},
   b1mantle:{name:"Skeleton King's Mantle",slot:'chest',rar:'named',dex:1,ac:5,sta:3,wis:3,value:120,cls:'shaman',retired:1},
   b1fetish:{name:"Skeleton King's Idol",slot:'offhand',rar:'named',dex:1,wis:3,int:2,sta:1,value:110,cls:'shaman',retired:1},
   rapier:{name:'Thin Rapier',slot:'weapon',rar:'common',str:1,value:8,cls:'bard',wt:'rapier',look:1},
@@ -120,7 +123,7 @@ const ITEMS={
   mosscrook:{name:'Mossheart Crook',slot:'weapon',rar:'rare',int:4,wis:3,sta:1,value:90,cls:'caster',wt:'crook',look:3},
   b1crook:{name:"Skeleton King's Crook",slot:'weapon',rar:'named',dex:1,int:5,wis:3,sta:1,value:120,cls:'caster',wt:'crook',look:3},
   malcrook:{name:"Malrec's Briar Crook",slot:'weapon',rar:'named',dex:1,int:6,wis:4,sta:1,value:200,cls:'caster',wt:'crook',look:4},
-  wolfspear:{name:'Wolfbone Spear',slot:'weapon',rar:'rare',wis:3,int:3,sta:2,value:90,cls:'shaman',wt:'spear',look:3},
+  wolfspear:{name:'Wolfbone Spear',slot:'weapon',rar:'rare',int:5,wis:2,sta:1,value:90,cls:'shaman',wt:'spear',look:3},
   gwblade:{name:'Gravewarden Blade',slot:'weapon',rar:'rare',str:5,sta:3,value:90,cls:'warrior',wt:'sword',look:3},
   vigilmace:{name:'Vigil Mace',slot:'weapon',rar:'rare',str:3,wis:3,sta:2,value:90,cls:'cleric',wt:'mace',look:3},
   moonrapier:{name:'Moonsteel Rapier',slot:'weapon',rar:'rare',dex:2,str:5,sta:2,wis:1,value:90,cls:'bard',wt:'rapier',look:3},
@@ -142,8 +145,8 @@ const ITEMS={
   greyquiver:{name:'Quiver of Grey Fletching',slot:'offhand',rar:'rare',dex:2,str:4,sta:2,value:80,cls:'ranger'},
   windtrousers:{name:'Wind-step Trousers',slot:'legs',rar:'rare',dex:2,ac:3,str:2,sta:2,value:80,cls:'monk'},
   stonefist:{name:'Stonefist Bindings',slot:'hands',rar:'rare',dex:2,ac:2,str:2,sta:1,value:70,cls:'monk'},
-  antler:{name:'Antler Headdress',slot:'head',rar:'rare',ac:2,wis:3,int:1,sta:1,value:80,cls:'shaman'},
-  fentotem:{name:'Totem of the Fen',slot:'offhand',rar:'rare',wis:3,int:2,sta:1,value:80,cls:'shaman'},
+  antler:{name:'Antler Headdress',slot:'head',rar:'rare',ac:2,int:3,wis:1,sta:1,value:80,cls:'shaman'},
+  fentotem:{name:'Totem of the Fen',slot:'offhand',rar:'rare',int:4,wis:1,sta:1,value:80,cls:'shaman'},
   minhat:{name:"Minstrel's Feathered Hat",slot:'head',rar:'rare',dex:2,ac:2,sta:2,wis:2,str:1,value:80,cls:'bard'},
   lowbells:{name:'Lute of Low Bells',slot:'offhand',rar:'rare',dex:2,wis:3,int:2,sta:1,value:80,cls:'bard'},
   // Any class: greens for the empty hands and legs slots.
@@ -174,7 +177,7 @@ const ITEMS={
   malvest:{name:"Malrec's Ember Vestments",slot:'chest',rar:'named',dex:1,ac:6,wis:4,sta:3,int:1,value:200,cls:'cleric'},
   malcloak:{name:"Malrec's Pyrewood Cloak",slot:'chest',rar:'named',dex:3,ac:6,str:5,sta:3,value:200,cls:'ranger'},
   malgi:{name:"Malrec's Penitent Gi",slot:'chest',rar:'named',dex:3,ac:6,str:4,sta:4,value:200,cls:'monk'},
-  malmantle:{name:"Malrec's Censer Mantle",slot:'chest',rar:'named',dex:1,ac:5,wis:4,sta:3,int:1,value:200,cls:'shaman'},
+  malmantle:{name:"Malrec's Censer Mantle",slot:'chest',rar:'named',dex:1,ac:5,int:3,wis:2,sta:3,value:200,cls:'shaman'},
   malcoat:{name:"Malrec's Choir Coat",slot:'chest',rar:'named',dex:3,ac:6,sta:4,str:2,wis:2,value:200,cls:'bard'},
   // Dungeon 1 (v0.63). The Drowned Prior and the Bellringer each drop one item any class can wear; Brother Malrec's chest holds
   // one for your gear group (a step above the Skeleton King's). Placeholder names until the setting is decided.
@@ -187,7 +190,7 @@ const ITEMS={
   malmace:{name:"Malrec's Ember Mace",slot:'weapon',rar:'named',dex:1,value:200,cls:'cleric',wt:'mace',look:4,str:5,wis:4,sta:2},
   malbow:{name:"Malrec's Pyre Bow",slot:'weapon',rar:'named',dex:3,value:200,cls:'ranger',wt:'bow',look:4,str:8,sta:3},
   malwraps:{name:"Malrec's Penitent Wraps",slot:'weapon',rar:'named',dex:3,value:200,cls:'monk',wt:'wraps',look:4,str:8,sta:3},
-  malspear:{name:"Malrec's Smoke Spear",slot:'weapon',rar:'named',dex:1,value:200,cls:'shaman',wt:'spear',look:4,int:6,wis:4,sta:1},
+  malspear:{name:"Malrec's Smoke Spear",slot:'weapon',rar:'named',dex:1,value:200,cls:'shaman',wt:'spear',look:4,int:7,wis:3,sta:1},
   malrapier:{name:"Malrec's Vesper Rapier",slot:'weapon',rar:'named',dex:3,value:200,cls:'bard',wt:'rapier',look:4,str:7,sta:3,wis:1}
 };
 // Which mobs drop which summon key, by area (zone id -> mob type -> key). One in KEY_CHANCE kills drops one.
