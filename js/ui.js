@@ -144,6 +144,12 @@ function autoPill(side,bottom,noNext){
   const tr=document.createElement('div');tr.id='topbtns';ctrl.appendChild(tr);
   const lg=document.createElement('button');lg.id='blog';lg.textContent='Log';lg.className='hudb'+(logPanelOpen?' on':'');
   lg.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();toggleLogPanel()});
+  // The Wizard's Orb (owner, Nov 29): a small orb left of Log once the wizard has given it to you. Not an ability button.
+  // It glows when it has something for you (pauseWatch); tapping opens its panel over the running game.
+  const ob=document.createElement('button');ob.id='borb';ob.className='hudb';ob.setAttribute('aria-label',"Wizard's Orb");ob.innerHTML='<i class="orbi"></i>';
+  ob.style.display=wiz.orb?'':'none';
+  ob.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;openModal('orbUI')});
+  tr.appendChild(ob);
   tr.appendChild(lg);
   const m=document.createElement('button');m.id='bmenu';m.textContent=arranging?'Done':'Menu';m.className='hudb'+(arranging?' on':'');
   m.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)setArranging(false);else openModal('menuUI')});
@@ -340,8 +346,11 @@ function pauseWatch(){
   const due=!!forkDue()&&!simState.busy,bm=$('bmenu');
   if(bm)bm.classList.toggle('due',due&&!arranging);
   const sk=document.querySelector('#menuUI .tabs button[data-tab="skills"]');if(sk)sk.classList.toggle('due',due&&menuTab!=='skills');
+  const ob=$('borb');if(ob){ob.style.display=wiz.orb?'':'none';ob.classList.toggle('glow',orbGlow()&&!arranging)}
   promptWatch();
 }
+// The Wizard's Orb glows when it has something for you: a first-time tip you haven't read, or dust enough for an orb.
+const orbGlow=()=>!!wiz.orb&&(!wiz.seen||inv.dust>=LOOT.dustPerOrb);
 // Menu tab: remembered for this session so the Menu reopens where you left it.
 let menuTab='spells';
 function setMenuTab(t){menuTab=t;
@@ -352,7 +361,7 @@ function setMenuTab(t){menuTab=t;
 // One window at a time (the frames stay tappable above windows now, so tapping yours while the Menu is open swaps).
 function openModal(id){if(arranging)setArranging(false);document.querySelectorAll('.modal.show').forEach(m=>{if(m.id!==id&&m.id!=='intro')m.classList.remove('show')});
   if(id==='menuUI'&&forkDue())menuTab='skills'; // a waiting skill choice: open straight onto it
-  $(id).classList.add('show');running=!pausing();if(id==='charUI')renderChar();if(id==='menuUI')setMenuTab(menuTab)}
+  $(id).classList.add('show');running=!pausing();if(id==='charUI')renderChar();if(id==='orbUI')renderOrb();if(id==='menuUI')setMenuTab(menuTab)}
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{$(b.dataset.close).classList.remove('show');running=!pausing();selected=null}));
 document.querySelectorAll('#menuUI .tabs button').forEach(b=>b.addEventListener('click',()=>setMenuTab(b.dataset.tab)));
 $('barr').addEventListener('click',()=>{$('menuUI').classList.remove('show');setArranging(true)});
@@ -388,7 +397,10 @@ function slotCell(sl){const id=inv.equip[sl],it=id&&ITEMS[id],nm=SLOTS.find(x=>x
 // Tapping a townsperson (v0.158): walk up if they're far, then they say a line and open what they do.
 function folkTap(n){if(Math.hypot(player.x-n.x,player.y-n.y)<FOLK_REACH){folkOpen(n);return}
   const g=walkGoal(player,n.x,n.y+10);player.tx=g.x;player.ty=g.y;player.tapGoal=g;player.stuckT=0;player.sit=false;player.folkGoal={n:n,area:curArea()}}
-function folkOpen(n){const d=TOWNSFOLK[n.folk];player.dir=n.x>player.x?1:-1;say(n,pick(d.lines),true);
+function folkOpen(n){const d=TOWNSFOLK[n.folk];player.dir=n.x>player.x?1:-1;
+  if(n.folk==='wizard'&&(!wiz.orb||!wiz.gift)){wizardGift(n);return}
+  // The gem cutter walks you through your first enchant (the hint on the character screen does the rest).
+  say(n,n.folk==='gems'&&wiz.orb&&!wiz.gemTip?"The wizard sent you? Tap a piece you're wearing and I'll show you.":pick(d.lines),true);
   if(n.folk==='wizard'||n.folk==='fisher')return;    // they only talk (the wizard's quest line comes later)
   charTab=n.folk==='bank'?'bank':'char';charSel=null;openModal('charUI')}
 function renderChar(){
@@ -410,16 +422,19 @@ function renderChar(){
     // Repairs (v0.97): death wears your gear instead of costing XP; fix it all at the smith (v0.168; campfires before).
     const rc=repairCost();if(rc)h+=canRepair()?'<button data-act="repair" class="sellall">Repair all · '+rc+' copper</button>':'<div class="bhead"><span class="q">Gear worn · repair at the smith in Town 1 ('+rc+'c)</span></div>';
     // Enchanting (v0.100): orbs and dust at a glance; at the gem cutter (v0.168) make or buy orbs.
-    const orbs=bagCount('orb1'),dust=bagCount('dust'),fire=canEnchant()||canBuyOrb(),ench=canEnchant();
-    if(orbs||dust||fire)h+='<div class="bhead"><span style="color:'+RAR.orb+'">Orbs '+orbs+' · Dust '+dust+'/'+LOOT.dustPerOrb+'</span>'+(ench?'':'<span class="q">enchant at the gem cutter in Town 1</span>')+'</div>';
-    if(fire)h+='<div class="orbrow">'+(ench&&dust>=LOOT.dustPerOrb?'<button data-act="makeorb" class="sellall">Make orb · '+LOOT.dustPerOrb+' dust</button>':'')+(canBuyOrb()?'<button data-act="buyorb" class="sellall">Buy orb · '+LOOT.orbPrice+' copper</button>':'')+'</div>';
+    // Gem cutter's first-enchant walk-through (owner, Nov 29): shown at the gem cutter until your first enchant or "Got it".
+    if(canEnchant()&&wiz.orb&&!wiz.gemTip)h+='<div class="gemtip"><b>Your first enchant</b><br>1. Tap a piece of gear you are wearing (the squares around your picture).<br>2. Tap <b>Enchant to +1</b> below. It costs 1 Enchant Orb and '+LOOT.enchFee[0]+' copper, and it never fails.<br>Each step makes the item '+Math.round(LOOT.enchStep*100)+'% stronger, up to +'+LOOT.enchMax+'.<button data-act="gemtip">Got it</button></div>';
+    // Dust is a counter since save v8 (no bag square); Make orb works anywhere now (also in the Wizard's Orb).
+    const orbs=bagCount('orb1'),dust=inv.dust,fire=canEnchant()||canBuyOrb(),ench=canEnchant();
+    if(orbs||dust||fire||wiz.orb)h+='<div class="bhead"><span style="color:'+RAR.orb+';white-space:nowrap">Orbs '+orbs+' · Dust '+dust+'/'+LOOT.dustPerOrb+'</span>'+(ench?'':'<span class="q">enchant at the gem cutter</span>')+'</div>';
+    if(fire||dust>=LOOT.dustPerOrb)h+='<div class="orbrow">'+(dust>=LOOT.dustPerOrb?'<button data-act="makeorb" class="sellall">Make orb · '+LOOT.dustPerOrb+' dust</button>':'')+(canBuyOrb()?'<button data-act="buyorb" class="sellall">Buy orb · '+LOOT.orbPrice+' copper</button>':'')+'</div>';
     const used=inv.bags.filter(Boolean).length;
     h+='<div class="bhead"><span>Bags '+used+'/'+inv.bags.length+'</span>'+(near?'<span class="q">Marrow is buying</span>':'')+'</div>'; // v0.60: no sell note where there's no merchant
     if(near)h+='<button data-act="selljunk" class="sellall">Sell all junk</button>';
     h+='<div class="bag8">';
     inv.bags.forEach((b,i)=>{const it=b&&ITEMS[b.id],sel=charSel&&charSel.bag===i;
       h+='<div class="bc8'+(sel?' sel':'')+'" data-act="pick" data-i="'+i+'"'+(it?' style="border-color:'+RAR[it.rar]+'"':'')+'>'+
-        (it?'<span style="color:'+RAR[it.rar]+';font-size:'+fitPx(shortName(it.name))+'px">'+shortName(it.name)+'</span>'+(b.n>1?'<small>×'+b.n+'</small>':b.e?'<small class="'+enchCls(b.e)+'" style="color:'+RAR.orb+'">+'+b.e+'</small>':''):'')+'</div>'});
+        (it?(it.slot&&wiz.keep[b.id]?'<i class="star">★</i>':'')+'<span style="color:'+RAR[it.rar]+';font-size:'+fitPx(shortName(it.name))+'px">'+shortName(it.name)+'</span>'+(b.n>1?'<small>×'+b.n+'</small>':b.e?'<small class="'+enchCls(b.e)+'" style="color:'+RAR.orb+'">+'+b.e+'</small>':''):'')+'</div>'});
     h+='</div>';
     h+='<div class="idet">'+detailStrip(near)+'</div>';
   }else{
@@ -445,6 +460,26 @@ function renderChar(){
   $('cbox').innerHTML=h;
   const cv=$('dollcv');if(cv){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;const im=playerImg();cv.width=im.w;cv.height=im.h;x.drawImage(im.c,0,0)} // drawn at 1x, scaled up 4x by CSS so pixels stay crisp
 }
+/* ---------- The Wizard's Orb (owner, Nov 29) ----------
+   The wizard's gift, carried like a key (no bag square). Tapping it in the top bar opens this panel over the running game:
+   a first-time tip, dust and Make orb (anywhere), auto-disenchant for gear as it's picked up, and an empty Quest card
+   that the wizard's quest talk-through fills in later. */
+const AUTO_OPTS=[['Off','Keep everything you pick up.'],['White','White gear breaks into dust.'],['Up to green','White and green gear break into dust.'],['Up to blue','White, green and blue gear break into dust.']];
+function renderOrb(){
+  if(!wiz.seen){wiz.seen=1;saveWiz()} // opening it once reads the first-time tip (the glow stops unless dust is ready)
+  const orbs=bagCount('orb1'),d=inv.dust,ready=d>=LOOT.dustPerOrb;let h='';
+  if(!wiz.gemTip)h+='<div class="gemtip"><b>First time?</b><br>Take your Enchant Orb to the gem cutter in Town 1 and tap them. They will walk you through your first enchant.</div>';
+  h+='<h2>Orbs and dust</h2><div class="orbline"><span style="color:'+RAR.orb+'">Orbs '+orbs+' · Dust '+d+'/'+LOOT.dustPerOrb+'</span></div>';
+  h+='<button data-act="makeorb" class="sellall"'+(ready?'':' disabled')+'>Make orb · '+LOOT.dustPerOrb+' dust</button>';
+  h+='<p class="hint">Break down gear you don\'t need (tap it in your bags) to get dust. Enchanting itself happens at the gem cutter.</p>';
+  h+='<h2>Auto-disenchant</h2><div class="autorow">'+AUTO_OPTS.map((o,i)=>'<button data-act="auto" data-v="'+i+'" class="'+(wiz.auto===i?'on':'')+'">'+o[0]+'</button>').join('')+'</div>';
+  h+='<p class="hint">'+AUTO_OPTS[wiz.auto][1]+(wiz.auto?' Only gear as you pick it up. Never what you wear, starred (★) items, pinks or enchanted items.':'')+'</p>';
+  h+='<h2>Quest</h2><div class="questph">The wizard has nothing for you yet.</div>';
+  $('orbbox').innerHTML=h}
+$('orbbox').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const act=el.dataset.act;
+  if(act==='makeorb')makeOrb();
+  else if(act==='auto'){wiz.auto=+el.dataset.v;saveWiz();log('Auto-disenchant: '+AUTO_OPTS[wiz.auto][0].toLowerCase()+'.',RAR.orb)}
+  renderOrb();if($('charUI').classList.contains('show'))renderChar()});
 // Bag helpers for enchanting (v0.100).
 const bagCount=id=>inv.bags.reduce((t,b)=>t+(b&&b.id===id?b.n:0),0);
 function takeItem(id,n){inv.bags.forEach((b,i)=>{if(n>0&&b&&b.id===id){const k=Math.min(n,b.n);b.n-=k;n-=k;if(!b.n)inv.bags[i]=null}})}
@@ -454,8 +489,17 @@ function equipBag(bi){const b=inv.bags[bi],sl=ITEMS[b.id].slot,old=inv.equip[sl]
   const prev=old?gearItem(old,inv.wear[sl],inv.ench[sl],inv.lv[sl]):null;inv.equip[sl]=b.id;if(b.l)inv.lv[sl]=b.l;else delete inv.lv[sl];
   if(b.w)inv.wear[sl]=b.w;else delete inv.wear[sl];if(b.e)inv.ench[sl]=b.e;else delete inv.ench[sl];inv.bags[bi]=prev}
 const dustFor=b=>(LOOT.dust[ITEMS[b.id].rar]||1)+Math.floor((b.e||0)*LOOT.dustPerOrb/2); // half an orb back for every enchant step
-function addDust(n){const i=inv.bags.findIndex(b=>b&&b.id==='dust');if(i>=0){inv.bags[i].n+=n;return true}
-  const j=inv.bags.indexOf(null);if(j<0)return false;inv.bags[j]={id:'dust',n:n};return true}
+function addDust(n){inv.dust+=n;return true} // a counter since save v8: never needs a bag square
+// Make orb (Wizard's Orb, owner Nov 29): 40 dust into an orb anywhere, no longer only at the gem cutter.
+function makeOrb(){if(inv.dust<LOOT.dustPerOrb){log('You need '+LOOT.dustPerOrb+' dust.','#ff8a80');return}
+  if(!giveItem('orb1',1))return;inv.dust-=LOOT.dustPerOrb;burst(player.x,player.y-10,RAR.orb,12,true);saveInv()}
+// The wizard's first talk (owner, Nov 29): one Enchant Orb and the Wizard's Orb, and off to the gem cutter. Older characters
+// get the same the next time they talk to him. Bags full: the Wizard's Orb still comes; the Enchant Orb waits for the next talk.
+function wizardGift(n){const first=!wiz.orb;wiz.orb=1;
+  if(first){banner("Wizard's Orb",'Tap the orb at the top to open it',RAR.orb);log("The wizard gives you the Wizard's Orb. Tap the orb at the top of the screen to open it.",RAR.orb,'main')} // first, so its banner leads
+  if(giveItem('orb1',1)){wiz.gift=1;say(n,first?"Take my orb: it will call you when I need you. And this Enchant Orb: show it to the gem cutter.":"Here's that Enchant Orb. The gem cutter will show you what to do.",true)}
+  else say(n,"Take my orb: it will call you when I need you. Make room in your bags and I'll give you something else.",true);
+  saveWiz();saveInv()}
 // A Journal item card: the same lines as a bag item's card (name, slot, rarity, stats, its pink trick), read-only. Gear takes
 // the level of the mob that drops it (item levels, v0.214), so stats are shown at that level, with what they grow to.
 function journalCard(id,type){
@@ -477,7 +521,7 @@ function detailStrip(near){
     const eb=e>=LOOT.enchMax?'<button disabled>+'+LOOT.enchMax+' (max)</button>':canEnchant()?'<button data-act="enchant">Enchant to +'+(e+1)+' · 1 orb + '+LOOT.enchFee[e]+'c</button>':'';
     return '<b class="'+enchCls(e)+'" style="color:'+RAR[it.rar]+'">'+enchName(it,e)+'</b><br><span class="q">'+nm+' · '+it.rar+lvTag(inv.lv[sl])+' · worn</span>'+(w?' · <span style="color:'+(w>=100?'#ff6b6b':'#e0b060')+'">'+(w>=100?'broken: no stats until repaired':'condition '+(100-w)+'%')+'</span>':'')+'<br>'+(itemStats(it,e,inv.lv[sl])||'No stats')+trickLine(it)+
       (e?' <span class="q">(+'+r1(e*LOOT.enchStep*100)+'%)</span>':'')+(!canEnchant()&&e<LOOT.enchMax&&bagCount('orb1')?'<br><span class="q">Enchant it at the gem cutter in Town 1.</span>':'')+
-      '<div class="acts"><button data-act="unequip">Take off</button>'+eb+'</div>'}
+      '<div class="acts"><button data-act="unequip">Take off</button>'+eb+starBtn(id)+'</div>'}
   const b=inv.bags[charSel.bag];if(!b)return '<span class="q">Tap a bag item or a worn slot to see it here.</span>';
   const it=ITEMS[b.id],be=b.e||0;let h='<b class="'+enchCls(be)+'" style="color:'+RAR[it.rar]+'">'+enchName(it,be)+'</b>'+(b.n>1?' ×'+b.n:'')+'<br><span class="q">'+(it.slot?SLOTS.find(x=>x[0]===it.slot)[1]+' · '+it.rar+lvTag(b.l):(it.desc||'Junk'))+' · sells for '+it.value*b.n+'c</span>';
   let move='';
@@ -488,9 +532,12 @@ function detailStrip(near){
     if(cur&&ce>be&&canEnchant())move='<button data-act="moveench">Equip with +'+ce+' · '+LOOT.moveFee*(ce-be)+'c</button>';
     else if(cur&&ce>be)h+='<br><span class="q">At the gem cutter you can move your +'+ce+' onto this.</span>'}
   // Gear breaks down into orb dust (enchanted gear gives some of its orbs back); junk and keys can still be destroyed.
-  const dz=it.slot?dustFor(b):0;
-  return h+'<div class="acts">'+(it.slot?'<button data-act="equip">Equip</button>':'')+move+(near?'<button data-act="sell">Sell</button>':'')+(it.slot?'<button data-act="breakdown">Break down · '+dz+' dust</button>':'<button data-act="destroy">Destroy</button>')+'</div>';
+  // Starred kinds (Wizard's Orb, owner Nov 29) can't be sold or broken down until unstarred, so a stray tap never loses them.
+  const dz=it.slot?dustFor(b):0,kept=it.slot&&wiz.keep[b.id];
+  return h+(kept?'<br><span class="q">★ Starred: kept safe from selling, breaking down and auto-disenchant.</span>':'')+'<div class="acts">'+(it.slot?'<button data-act="equip">Equip</button>':'')+move+(near&&!kept?'<button data-act="sell">Sell</button>':'')+(it.slot?(kept?'':'<button data-act="breakdown">Break down · '+dz+' dust</button>')+starBtn(b.id):'<button data-act="destroy">Destroy</button>')+'</div>';
 }
+// Star an item kind: every item of that kind is kept (auto-disenchant skips it; no Sell or Break down until unstarred).
+const starBtn=id=>'<button data-act="star" data-id="'+id+'">'+(wiz.keep[id]?'★ Unstar':'☆ Star')+'</button>';
 $('cbox').addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el)return;const act=el.dataset.act;const bi=charSel&&charSel.bag!=null?charSel.bag:null;
   if(act==='bankin'||act==='bankout'){const i=+el.dataset.i,from=act==='bankin'?inv.bags:bank.slots,to=act==='bankin'?bank.slots:inv.bags,b=from[i];
@@ -511,14 +558,17 @@ $('cbox').addEventListener('click',e=>{
     if(!id||e>=LOOT.enchMax){}else if(!canEnchant())log('Enchant at the gem cutter in Town 1.','#9aa');else if(!bagCount('orb1'))log('You need an Enchant Orb.','#ff8a80');
     else if(inv.copper<fee)log('This step costs '+fee+' copper; you have '+inv.copper+'.','#ff8a80');
     else{takeItem('orb1',1);inv.copper-=fee;inv.ench[sl]=e+1;const nm=enchName(ITEMS[id],e+1);
+      if(!wiz.gemTip){wiz.gemTip=1;saveWiz()} // the first-enchant walk-through is done
       log('The orb sinks into your gear: '+nm+'.',RAR.orb,'main');banner('Enchanted',nm,RAR.orb);burst(player.x,player.y-10,RAR.orb,e+1>=5?30:e+1>=3?22:16,true)}}
-  else if(act==='breakdown'&&bi!==null){const b=inv.bags[bi],it=ITEMS[b.id],d=dustFor(b);inv.bags[bi]=null;
+  else if(act==='breakdown'&&bi!==null&&!wiz.keep[inv.bags[bi].id]){const b=inv.bags[bi],it=ITEMS[b.id],d=dustFor(b);inv.bags[bi]=null;
     if(!addDust(d)){inv.bags[bi]=b;log('No room for the dust.','#ff8a80')}else{log('You break down the '+enchName(it,b.e)+' into '+d+' orb dust.',RAR.orb,'loot');charSel=null}}
-  else if(act==='makeorb'){if(!canEnchant())log('Make orbs at the gem cutter in Town 1.','#9aa');else if(bagCount('dust')<LOOT.dustPerOrb)log('You need '+LOOT.dustPerOrb+' dust.','#ff8a80');
-    else{takeItem('dust',LOOT.dustPerOrb);giveItem('orb1',1)}}
+  else if(act==='makeorb')makeOrb();
+  else if(act==='gemtip'){wiz.gemTip=1;saveWiz()}
+  else if(act==='star'){const id=el.dataset.id;if(!ITEMS[id])return;if(wiz.keep[id])delete wiz.keep[id];else wiz.keep[id]=1;saveWiz();
+    log(wiz.keep[id]?'★ Starred: every '+ITEMS[id].name+' is kept.':ITEMS[id].name+' unstarred.','#ffd27a')}
   else if(act==='buyorb'){if(!canBuyOrb())log('Buy orbs from the gem cutter or Marrow in Town 1.','#9aa');else if(inv.copper<LOOT.orbPrice)log('An orb costs '+LOOT.orbPrice+' copper; you have '+inv.copper+'.','#ff8a80');
     else if(giveItem('orb1',1)){inv.copper-=LOOT.orbPrice;log('You buy an Enchant Orb for '+LOOT.orbPrice+' copper.','#c9a227','loot')}}
-  else if(act==='sell'&&bi!==null){const b=inv.bags[bi],it=ITEMS[b.id],c=it.value*b.n;inv.copper+=c;inv.bags[bi]=null;charSel=null;log('Marrow pays you '+c+' copper for the '+it.name+(b.n>1?' ×'+b.n:'')+'.','#c9a227')}
+  else if(act==='sell'&&bi!==null&&!(ITEMS[inv.bags[bi].id].slot&&wiz.keep[inv.bags[bi].id])){const b=inv.bags[bi],it=ITEMS[b.id],c=it.value*b.n;inv.copper+=c;inv.bags[bi]=null;charSel=null;log('Marrow pays you '+c+' copper for the '+it.name+(b.n>1?' ×'+b.n:'')+'.','#c9a227')}
   else if(act==='selljunk'){let c=0;inv.bags.forEach((b,i)=>{if(b&&ITEMS[b.id].rar==='junk'){c+=ITEMS[b.id].value*b.n;inv.bags[i]=null}});charSel=null;
     log(c?'Marrow pays you '+c+' copper for your junk.':'You have no junk to sell.','#c9a227','loot');inv.copper+=c}
   else if(act==='repair'){const rc=repairCost();if(!rc){}else if(!canRepair())log('Repair at the smith in Town 1.','#9aa');else if(inv.copper<rc)log('Repairs cost '+rc+' copper; you have '+inv.copper+'.','#ff8a80');
@@ -580,5 +630,5 @@ function renderChestPick(){const c=run.chest;if(!c||!c.offer)return;
     return '<button data-i="'+i+'"><b style="color:'+RAR[it.rar]+'">'+it.name+'</b><br><span class="q">'+SLOTS.find(x=>x[0]===it.slot)[1]+' · '+it.rar+'</span> · '+(itemStats(it)||'No stats')+trickLine(it)+
       '<br><span class="q">vs '+(cur?cur.name:'nothing worn')+':</span> '+(diffs.join(' · ')||'<span class="q">same</span>')+'</button>'}).join('')}
 $('plist').addEventListener('click',e=>{const b=e.target.closest('button[data-i]'),c=run.chest;if(!b||!c||!c.offer||c.taken)return;
-  const id=c.offer[+b.dataset.i];if(!giveItem(id,1,0,c.lv||15))return;c.taken=true;lootPillar(c.x,c.y,[id]);saveInv();$('pickUI').style.display='none'});
+  const id=c.offer[+b.dataset.i];if(!giveItem(id,1,0,c.lv||15,true))return;c.taken=true;lootPillar(c.x,c.y,[id]);saveInv();$('pickUI').style.display='none'});
 $('drespawn').addEventListener('click',()=>{if(player.dead>0)respawnPlayer()});

@@ -362,3 +362,20 @@ body.land #banner{top:auto;bottom:10px}
 #groupbox .netfol.on{background:#2c4a5c;color:#cfefff}
 #groupbox .netsay input{margin:0;flex:1}
 #groupbox .netsay button{height:40px;padding:0 14px}
+
+/* The Wizard's Orb (owner, Nov 29): a small glowing ball in the top bar, left of Log. It pulses when it has something for you. */
+#borb{padding:0 9px}
+#borb .orbi{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8fffb 0,#7fe0d8 35%,#2a6a78 80%,#163844 100%);border:1px solid #0b0a0f;box-shadow:0 0 3px rgba(127,224,216,.5)}
+@keyframes orbpulse{0%,100%{border-color:#8a8a8a;box-shadow:none}50%{border-color:#7fe0d8;box-shadow:0 0 0 2px rgba(127,224,216,.55),0 0 10px rgba(127,224,216,.7)}}
+#borb.glow{animation:orbpulse 1.2s ease-in-out infinite}
+#borb.glow .orbi{box-shadow:0 0 6px 2px rgba(127,224,216,.9)}
+.autorow{display:flex;gap:4px}
+.autorow button{flex:1;padding:6px 2px;font-size:11px;border-radius:0;background:#1c1922;border:1px solid #3a3343;color:#ccc}
+.autorow button.on{border-color:#7fe0d8;background:#1a2a2c;color:#bff4ee}
+.orbline{margin-bottom:4px}
+#orbbox .sellall:disabled{opacity:.45}
+.questph{border:1px dashed #4a4252;padding:10px;color:#8a8494;text-align:center;font-style:italic}
+.gemtip{border:1px solid #7fe0d8;background:#14262a;padding:8px;margin:6px 0;font-size:12px;line-height:1.45}
+.gemtip button{display:block;margin-top:6px;width:100%;height:30px}
+.bc8{position:relative}
+.bc8 .star{position:absolute;top:0;right:2px;font-style:normal;font-size:9px;color:#ffd27a}

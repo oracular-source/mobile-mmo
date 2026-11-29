@@ -34,13 +34,21 @@ inv.wear=(function(){try{const v=store.get(KEY('inv'),null);return v&&v.wear?v.w
 inv.ench=(function(){try{const v=store.get(KEY('inv'),null);return v&&v.ench?v.ench:{}}catch(e){return {}}})();
 // Item levels (v0.214): inv.lv[slot] = the worn item's level; a bag or bank item carries its own as b.l. None = full stats.
 inv.lv=(function(){try{const v=store.get(KEY('inv'),null);return v&&v.lv?v.lv:{}}catch(e){return {}}})();
+// Orb dust (save v8, the Wizard's Orb): a counter like copper instead of a bag square. Old dust stacks were moved in by the upgrade.
+inv.dust=(function(){try{const v=store.get(KEY('inv'),null);return v&&v.dust>0?v.dust|0:0}catch(e){return 0}})();
+// The Wizard's Orb (save v8): the Town 1 wizard hands it over on your first talk, with one Enchant Orb. A carried key item, not a
+// bag item. orb: you have it; gift: the free Enchant Orb reached your bags (bags full: he tries again next talk); seen: you've opened it once (it glows until then); gemTip: the gem cutter's first-enchant hint is
+// done; auto: auto-disenchant level for gear as it's picked up (0 off, 1 white, 2 up to green, 3 up to blue);
+// keep: item kinds you've starred, which auto-disenchant, selling and breaking down all leave alone.
+const wiz=(function(){const d={orb:0,gift:0,seen:0,gemTip:0,auto:0,keep:{}};try{const v=store.get(KEY('wiz'),null);if(v){d.orb=v.orb|0;d.gift=v.gift|0;d.seen=v.seen|0;d.gemTip=v.gemTip|0;d.auto=Math.max(0,Math.min(3,v.auto|0));d.keep=v.keep||{}}}catch(e){}return d})();
+const saveWiz=()=>store.set(KEY('wiz'),wiz);
 const ilvMul=l=>{if(!l)return 1;l=Math.max(1,Math.min(ILV.cap,l));return ILV.lo+(1-ILV.lo)*(l-1)/(ILV.cap-1)};
 // The bank (v0.158, Town 1): one shared vault for every character on this phone (alts can pass things along), opened at
 // the banker. 24 slots for now (more bank space is the one thing the game may sell later). Saved apart from the bags.
 const BANK_SIZE=24;
 const bank=(function(){const d={slots:new Array(BANK_SIZE).fill(null)};try{const v=store.get('ashfen-bank',null);if(v&&v.slots)v.slots.forEach((b,i)=>{if(i<BANK_SIZE&&b&&ITEMS[b.id])d.slots[i]=b})}catch(e){}return d})();
 const saveBank=()=>store.set('ashfen-bank',{v:1,slots:bank.slots});
-const saveInv=()=>store.set(KEY('inv'),{v:1,bags:inv.bags,equip:inv.equip,copper:inv.copper,wear:inv.wear,ench:inv.ench,lv:inv.lv});
+const saveInv=()=>store.set(KEY('inv'),{v:1,bags:inv.bags,equip:inv.equip,copper:inv.copper,wear:inv.wear,ench:inv.ench,lv:inv.lv,dust:inv.dust});
 // Starting kit (owner, Nov 28): only the Ranger starts with an item, a frayed no-stat bow, since his arrow skills need one;
 // everyone else starts bare-handed (the Bard whistles his songs). A Ranger with no bow at all (an older save) gets one once.
 const STARTER={ranger:{weapon:'frayedbow'}};

@@ -415,8 +415,17 @@ function rollLoot(m){
 const PILLAR_RANK={named:3,rare:2,orb:1}; // the best drop sets the colour; an orb gets a shorter column of its own teal
 function lootPillar(x,y,ids){const best=ids.map(id=>ITEMS[id]).filter(it=>it&&PILLAR_RANK[it.rar]).sort((p,q)=>PILLAR_RANK[q.rar]-PILLAR_RANK[p.rar])[0];
   if(best&&!logMute){pillars.push({x:x,y:y,col:RAR[best.rar],t:0,life:best.rar==='named'?4:best.rar==='rare'?3:2.2});burst(x,y-6,RAR[best.rar],14,true)}}
-function giveItem(id,n,k,lv){
+// Wizard's Orb auto-disenchant (owner, Nov 29): gear at or under the chosen rarity breaks into dust as it's picked up.
+// Never pinks, never a kind you've starred, never during a sim. Worn and enchanted items never come through here.
+const autoBreaks=id=>{const it=ITEMS[id],need=LOOT.autoRar[it.rar];return !!(it.slot&&need&&wiz.orb&&wiz.auto>=need&&!wiz.keep[id]&&!simState.busy)};
+// keep: a pick the player made on purpose (Brother Malrec's chest) is never auto-broken.
+function giveItem(id,n,k,lv,keep){
   const it=ITEMS[id];n=n||1;
+  if(id==='dust'){inv.dust+=n;return true} // dust is a counter now (save v8), never a bag square
+  if(!keep&&autoBreaks(id)){
+    if((it.rar==='named'||it.rar==='rare')&&!lootMem.got[id]){lootMem.got[id]=1;saveLoot();log('Journal: '+it.name+' added to your collection.','#ff9de2')}
+    const d=dustFor({id:id})*n;inv.dust+=d;
+    log('Your orb breaks the '+it.name+' into '+d+' dust.',RAR.orb,'loot');floatText(player.x,player.y-30-(k||0)*8,'+'+d+' dust',RAR.orb);return true}
   let i=it.stack?inv.bags.findIndex(b=>b&&b.id===id):-1;
   if(i>=0)inv.bags[i].n+=n;
   else{i=inv.bags.indexOf(null);if(i<0){log('Your bags are full. The '+it.name+' is left behind.','#ff8a80');banner('Bags full',it.name+' left behind','#ff8a80');return false}inv.bags[i]={id:id,n:n};if(it.slot&&lv)inv.bags[i].l=lv}

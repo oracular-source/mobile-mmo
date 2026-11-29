@@ -18,7 +18,7 @@ const ITEMS={
   // Enchanting (v0.100, Items lane): orbs raise a worn item one step (+1 to +5); unwanted gear breaks into dust, enough dust makes an orb.
   // One orb tier for now (Zone 1); higher tiers and merging 3 into 1 come with Zone 2.
   orb1:{name:'Enchant Orb',rar:'orb',value:100,stack:true,desc:"Enchant orb · at the gem cutter in Town 1, raise a worn item one step (+1 to +5)"},
-  dust:{name:'Orb Dust',rar:'orb',value:1,stack:true,desc:"Orb dust · from gear you break down; at the gem cutter in Town 1, 40 of it makes an Enchant Orb"},
+  dust:{name:'Orb Dust',rar:'orb',value:1,stack:true,desc:"Orb dust · from gear you break down; 40 of it makes an Enchant Orb (tap the Wizard's Orb)"},
   cap:{name:'Cloth Cap',slot:'head',rar:'common',ac:1,value:6},
   robe:{name:'Frayed Robe',slot:'chest',rar:'common',ac:2,wis:1,value:10,cls:'caster'},
   legs:{name:'Patched Leggings',slot:'legs',rar:'common',ac:1,value:6},
@@ -263,12 +263,14 @@ const LOOT={
   wearDeath:10,                       // each death wears every worn item 10% (repair at any campfire); replaces the XP loss
   // Enchanting (v0.100, owner Nov 27): small sure steps, never fails. Owner: about 10% at +5, felt more than it's big
   // (the +N in the name, a glow at +3 and +5, a flash when it lands). Raise enchStep to make every step stronger.
-  enchStep:0.02,enchMax:5,            // each step: +2% of the item's stats (+5 = +10%)
+  // Owner, Nov 29: make it felt: 0.02 → 0.03 (+15% at +5).
+  enchStep:0.03,enchMax:5,            // each step: +3% of the item's stats (+5 = +15%)
   enchFee:[20,40,80,120,200],         // copper for the step to +1, +2, +3, +4, +5 (plus one orb)
   moveFee:15,                         // copper per step to move an enchant onto a new item of the same slot
   orbMob:1/150,orbMobLv:3,            // normal mobs: an orb about 1 kill in 150, from level 3 mobs up (outside the arena)
   orbRare:0.5,orbNamed:0.25,orbChest:0.1, // rare mobs, named and bosses, hidden chests. Brother Malrec always drops one
   orbPrice:1000,                      // backstop: buy an orb at a campfire for about an hour of copper
   dustPerOrb:40,                      // dust to make one orb
-  dust:{common:2,uncommon:5,rare:12,named:25} // dust from breaking down an item of each rarity
+  dust:{common:2,uncommon:5,rare:16,named:35}, // dust from breaking down an item of each rarity (owner, Nov 29: blues 12 → 16, pinks 25 → 35)
+  autoRar:{common:1,uncommon:2,rare:3}  // Wizard's Orb auto-disenchant: the lowest setting that breaks gear of each rarity (pinks never)
 };

@@ -18,7 +18,7 @@ const store={
    The whole save carries one number. When a future release changes how something is saved,
    bump SAVE_VERSION and add a step below that turns the old shape into the new one, so
    players keep their characters instead of losing them. Steps run in order, oldest first. */
-const SAVE_VERSION=7;
+const SAVE_VERSION=8;
 const SAVE_STEPS={
   // 0 → 1 (v0.14.1): saves from before version numbers. Shapes are unchanged; just clear out
   // any value that can't be read (half-written or corrupted) so it can't cause trouble later.
@@ -40,7 +40,18 @@ const SAVE_STEPS={
   6(){},
   // 6 → 7 (Journal collection log): the per-character loot memory gains got (named and rare items you've found). It starts empty
   // and the Journal also counts what you already own, so old saves need no change.
-  7(){}
+  7(){},
+  // 7 → 8 (the Wizard's Orb): orb dust stops taking a bag square and becomes a counter (inv.dust), like copper. Every dust stack
+  // in a character's bags moves into that character's counter. The bank is shared, so dust kept there goes to the character
+  // played last (or, if that one has no save yet, the first character found). New per-character key 'wiz' starts empty.
+  8(){const invKeys=store.keys().filter(k=>k==='ashfen-inv'||k.indexOf('ashfen-inv-')===0);
+    invKeys.forEach(k=>{const v=store.get(k,null);if(!v||!v.bags)return;let n=0;
+      v.bags.forEach((b,i)=>{if(b&&b.id==='dust'){n+=b.n|0;v.bags[i]=null}});v.dust=(v.dust|0)+n;store.set(k,v)});
+    const bk=store.get('ashfen-bank',null);if(!bk||!bk.slots)return;let n=0;
+    bk.slots.forEach((b,i)=>{if(b&&b.id==='dust'){n+=b.n|0;bk.slots[i]=null}});if(!n)return;store.set('ashfen-bank',bk);
+    const c=store.get('ashfen-class','druid'),last=c==='druid'?'ashfen-inv':'ashfen-inv-'+c;
+    const k=store.raw(last)!=null?last:(invKeys[0]||last);const v=store.get(k,null)||{v:1,bags:[],equip:{},copper:0};
+    v.dust=(v.dust|0)+n;store.set(k,v)}
 };
 (function upgradeSave(){
   const keys=store.keys();
