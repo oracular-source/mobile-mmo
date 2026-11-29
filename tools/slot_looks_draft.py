@@ -105,15 +105,19 @@ OFF['magician']=('Spellbook','held',[
  (["Hycp","ccsp","cccp","ycyp"],dict(c='#c0602a',p='#f0ead8',s='#c9a24a',y='#c9a24a')),
  (["Hyccp","ccgcp","cgggp","ccgcp","yccyp"],dict(c='#c0602a',p='#f0ead8',g='#ffb04a',y='#e8c060')),
  (["Hyccp","ccgcp","cgggp","ccgcp","yccyp"],dict(c=MAL['soot'],p=MAL['rim'],g=MAL['ember'],y=MAL['ember2']))])
-CH=lambda b,x,extra=None:[[".H.",".b.",".b.",".x.","xxx",".x."],[".H.",".b.","b..","x..","xx.","x.."],[".H.",".b.",".b.",".x.","xxx",".x."],[".H.",".b.","..b","..x",".xx","..x"]]
-OFF['monk']=('Prayer chain and scroll','held',[
- (CH(0,0),dict(b='#7a5230',x='#a07850')),
- (CH(0,0),dict(b='#8a5a30',x='#c9a24a')),
- (CH(0,0),dict(b='#c9a24a',x='#e8c060')),
- (CH(0,0),dict(b='#e8c060',x='#fff0b0')),
+# Monk (owner, Nov 28): the scroll goes in his off hand (never the punching hand), with the prayer chain and its holy
+# symbol hanging from the scroll and swinging as he moves. Frames = a little swing.
+def SC(top):
+    t=[top[0]+top[1]+"p"+"H"+"p"+top[1],top]
+    return [t+[".b....",".b....",".x....","xxx...",".x...."],t+[".b....","b.....","x.....","xx....","x....."],
+            t+[".b....",".b....",".x....","xxx...",".x...."],t+[".b....","..b...","..x...",".xxx..","..x..."]]
+OFF['monk']=('Scroll with a prayer chain','held',[
+ (SC(".cpppc"),dict(c='#6e4a2a',p='#d8cfba',b='#7a5230',x='#a07850')),
+ (SC(".crrrc"),dict(c='#6e4a2a',p='#e4dccb',r='#c03030',b='#8a5a30',x='#c9a24a')),
+ (SC(".yrrry"),dict(y='#c9a24a',p='#f0ead8',r='#c03030',b='#c9a24a',x='#e8c060')),
+ (SC(".yrrry"),dict(y='#e8c060',p='#f6f0e0',r='#d03030',b='#e8c060',x='#fff0b0')),
  None])
-OFFR={'monk':[(["cpHpc","cpppc"],dict(c='#6e4a2a',p='#d8cfba')),(["cpHpc","crrrc"],dict(c='#6e4a2a',p='#e4dccb',r='#c03030')),
- (["ypHpy","yrrry"],dict(y='#c9a24a',p='#f0ead8',r='#c03030')),(["ypHpy","yrrry"],dict(y='#e8c060',p='#f6f0e0',r='#d03030')),None]}
+OFFR={}
 LABELS=['Zone 1: white / green','Zone 1: blue and up','pink (Malrec): Zone 1 shape','later: Zone 2','later: Zone 3+']
 ORDER5=[0,1,4,2,3]   # draw order of looks for the labels above (4 = the pink, made from look 2)
 
