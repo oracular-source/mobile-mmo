@@ -2,7 +2,7 @@
 
 **Read this first.** Updated and copied to the claude.ai Project on every push, so a chat that can't reach GitHub yet still knows the current state. Detail lives in `docs/board.md` (Now has each chat's list, top to bottom).
 
-**Live version: v0.236** (Nov 29, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.237** (Nov 29, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
@@ -11,11 +11,12 @@ Running ~10 lane chats at once broke the live game twice in one night (two chats
 
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
-| **Build** ("Connect to GitHub. Build chat.") — bugs, balance, multiplayer, map, items, mounts code | (1) Rogue Stab hits twice: **held** until the owner OKs Art's v0.236 double stab, then `beat:0.42`; Rogue bot fixes and sim kite fix live; (later) **final balance pass** at the end of Zone 1 work: even out the Wizard, mixed level 10+ picks; (2) mounts: v0.223 shipped and owner OK'd (seats, trot, stable heads, 1.6x speed); (3) balance gaps: v0.225 shipped (owner to look at the Balance showcase). Waiting on owner: two-phone test, timed climb, borders walk. Parked: items, skill tree build, optimization, server, wizard's quest |
-| **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | v0.236 shipped the owner's v0.229/v0.230 notes (clips + questions on the Animation lane showcase). Next: (1) owner's answers (Rogue hands, then Build's two hits at beat 0.42 s; corpse hands draft `?hands`; Prior grasp glow; damage numbers timing); (2) owner's pick: big spells setting, secondary motion, pet spacing, Cleric/Rogue weapon tilt. UI pass (skill trees) after Zone 1 is in the backlog |
+| **Build** ("Connect to GitHub. Build chat.") — bugs, balance, multiplayer, map, items, mounts code | (1) Rogue Stab hits twice: **held** until the owner OKs Art's v0.237 double stab, then `beat:0.42`; Rogue bot fixes and sim kite fix live; (later) **final balance pass** at the end of Zone 1 work: even out the Wizard, mixed level 10+ picks; (2) mounts: v0.223 shipped and owner OK'd (seats, trot, stable heads, 1.6x speed); (3) balance gaps: v0.225 shipped (owner to look at the Balance showcase). Waiting on owner: two-phone test, timed climb, borders walk. Parked: items, skill tree build, optimization, server, wizard's quest |
+| **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | v0.237 shipped the owner's v0.236 notes (Rogue diagonal stab with main dagger forward, Paladin legs, Greyfang feet, numbers on bolt landing). Next: owner's answers on the Animation showcase (diagonal stab reads? then Build's two hits at beat 0.42 s; `?stance` draft; plant Warrior/SK legs; corpse hands); then owner's pick: big spells setting, secondary motion, pet spacing, Cleric/Rogue weapon tilt |
 | **Playtest** ("Playtest chat.") — owner's live notes while he plays Zone 1 | Checklist on the board (Now → Playtest): gear looks, no glow on physical hits, enemy attacks, time to Malrec, blues per hour, mount speed, borders, Bellringer freeze |
 
 ## Last shipped (Nov 28–29)
+- v0.237 Art round: Rogue main dagger forward + diagonal down stab, Paladin legs planted, Greyfang hind feet down, numbers wait for the bolt (crit bolts bigger); drafts `?stance`, corpse hands at real size
 - v0.236 Art round: Cleric swat real, Paladin smash level, Rogue hands swapped, Greyfang neck bite, boar/blight wolf deaths, Prior's warm upright lantern, spell bolts from the staff; corpse hands draft (`?hands`)
 - v0.235 the Wizard's Orb: learn enchanting from the wizard, top-bar orb with auto-disenchant and Make orb, dust counter, +3% enchant steps
 - v0.234 Journal: drops by name, tap for the item card; Next line removed

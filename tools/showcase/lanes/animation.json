@@ -3,6 +3,101 @@
  "title": "Animation lane",
  "clips": [
   {
+   "file": "v0.237-rogue-stab.gif",
+   "title": "Rogue: main dagger forward, diagonal down stab",
+   "version": "v0.237",
+   "date": "2026-11-29",
+   "tag": "Character",
+   "lane": "animation",
+   "note": "The main dagger now stabs forward. Then the off hand lifts and stabs down at a 45° angle, so the tip lands in the enemy's body, not the ground. He now carries the main dagger in his back hand when standing, so nothing swaps hands. Backstab, Gouge and his other weapon moves use the same forward jab."
+  },
+  {
+   "file": "v0.237-rogue-stab-slow.gif",
+   "title": "Rogue double stab at half speed",
+   "version": "v0.237",
+   "date": "2026-11-29",
+   "tag": "Character",
+   "lane": "animation",
+   "note": "The same clip at 0.5x so you can see each frame."
+  },
+  {
+   "file": "v0.237-paladin-legs.gif",
+   "title": "Paladin: legs stay planted",
+   "version": "v0.237",
+   "date": "2026-11-29",
+   "tag": "Character",
+   "lane": "animation",
+   "note": "His legs used to slide back a pixel on every smash. Now they stay under his hips like the Cleric's."
+  },
+  {
+   "file": "v0.237-draft-stance.gif",
+   "title": "Draft: one shared melee stance",
+   "version": "v0.237",
+   "date": "2026-11-29",
+   "tag": "Draft: animation round",
+   "lane": "animation",
+   "note": "Draft only (open the game with ?stance). On every melee strike the back leg stays and the front foot steps a pixel forward: just the boot on short legs (Cleric, Shaman), boot and shin on longer ones. In order: Warrior swing, Warrior Bash, Paladin, Shadow Knight, Monk, Bard, Cleric, Shaman. The Rogue keeps his own lunge."
+  },
+  {
+   "file": "v0.237-greyfang-bite.gif",
+   "title": "Greyfang: jumps at you, both hind feet down",
+   "version": "v0.237",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Still the jump onto your chest and the bite at your face and neck, but both hind feet stay on the ground and push."
+  },
+  {
+   "file": "v0.237-greyfang-bite-slow.gif",
+   "title": "Greyfang bite at half speed",
+   "version": "v0.237",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "The same at 0.5x."
+  },
+  {
+   "file": "v0.237-corpse-hands-far.gif",
+   "title": "Corpse hands at real size (Far zoom)",
+   "version": "v0.237",
+   "date": "2026-11-29",
+   "tag": "Draft: animation round",
+   "lane": "animation",
+   "note": "How the ?hands draft looks on a phone at the default Far zoom, in the graveyard's real night light (2x, no close crop)."
+  },
+  {
+   "file": "v0.237-corpse-hands-near.gif",
+   "title": "Corpse hands at real size (Near zoom)",
+   "version": "v0.237",
+   "date": "2026-11-29",
+   "tag": "Draft: animation round",
+   "lane": "animation",
+   "note": "The same at Near zoom."
+  },
+  {
+   "file": "v0.237-bolt-numbers.gif",
+   "title": "Numbers pop when the bolt lands; crit bolts are bigger",
+   "version": "v0.237",
+   "date": "2026-11-29",
+   "tag": "Spell",
+   "lane": "animation",
+   "note": "Damage numbers wait inside the bolt and pop where it lands. A crit bolt is bigger and brighter with a white-tipped tail and a bigger flash. Here: a normal Frost Bolt (17), a crit (gold 32!), then Shatter. Damage itself still happens at the cast, so fights are unchanged."
+  },
+  {
+   "title": "Art round v0.237: questions",
+   "version": "v0.237",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Answer any of these in chat (keep / change / skip is fine).",
+   "ask": [
+    "Rogue: does the diagonal down stab read now? If yes, the Build chat turns on the two hits (0.42 s apart).",
+    "Shared melee stance (?stance draft): put it in the game for every melee class, change it, or skip? The Warrior's and Monk's bigger lunges would become the calmer shared step.",
+    "Warrior and Shadow Knight: their legs slide back a pixel on the main swing, like the Paladin's did. Plant them too?",
+    "Corpse hands at real size: in the game, calmer (drop the little front hand, only the two leg hands), or skip?"
+   ]
+  },
+  {
    "file": "v0.236-cleric-swat.gif",
    "title": "Cleric: sideways swat is his real attack",
    "version": "v0.236",
