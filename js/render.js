@@ -279,7 +279,7 @@ Object.keys(MOB_POSES).forEach(k=>{if(k==='_deaths')return;const P=MOB_POSES[k],
 const SADDLE=[ // drawn over the horse's back, same 24 x 18 grid as HORSE (b blanket, g gold trim, s leather, S light leather, i iron)
 "........................","........................","........................","....ss..................","....sS......s...........",
 "....bssssssssS..........","...gbbbbbbbbbg..........","...gbbbbbbbbbg..........","...gggggsgggg...........",
-"........s...............","........s...............","........s...............",".......iii..............",
+"........s...............",".......iii..............","........................","........................",
 "........................","........................","........................","........................","........................"];
 const SADDLE_PAL={b:'#4a2a6a',g:'#c9a227',s:'#3a2414',S:'#6a4a2a',i:'#8d8692'};
 function drawMounted(pim,moving){
@@ -292,7 +292,7 @@ function drawMounted(pim,moving){
   lx.save();lx.beginPath();lx.rect(rx-12,backY-30,24,30);lx.clip();
   drawSprite(pim,rx,backY+6-bob,d,0,false);lx.restore();
   // boot in the stirrup on the near side
-  lx.fillStyle='#2a2018';lx.fillRect(rx-(d<0?0:1),backY+1,2,4);lx.fillStyle='#0b0a0f';lx.fillRect(rx-(d<0?0:1)-(d<0?-1:1)*0,backY+5,3,1);
+  lx.fillStyle='#2a2018';lx.fillRect(rx-(d<0?0:1),backY+1,2,2);lx.fillStyle='#0b0a0f';lx.fillRect(rx-(d<0?0:1),backY+3,3,1); // short leg, high stirrup (owner, Nov 28: long legs looked silly)
 }
 // Animation round (v0.211, owner OK'd all): the named moves play as cast frames (Bride's Wail, Pale Rat's call, Ironshell
 // tucking in); Old Scar's rend replaces every third bite; big hits: the wind-up and smear redrawn with the gleaming
