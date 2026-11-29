@@ -245,7 +245,7 @@ function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.pos
   player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:null};
   // Weapon aura in the class colour on every weapon hit, never bare-handed (owner, Nov 28); no aura on the Bard's rapier
   // draw (at his hip it read as a red orb). How big it gleams is set a moment later by the hit itself (swingHit).
-  if(phys&&!(a.beam&&!a.shot)&&weaponShown()&&CLS!=='bard'){const T=player.pose.T||PPOSE[k];player.aura={t0:time,tier:0,w:T[0]}} // w: the wind-up; the glow only shows from the strike on (owner, v0.210)
+  if(WEAPON_GLOW&&phys&&!(a.beam&&!a.shot)&&weaponShown()&&CLS!=='bard'){const T=player.pose.T||PPOSE[k];player.aura={t0:time,tier:0,w:T[0]}} // w: the wind-up; the glow only shows from the strike on (owner, v0.210)
   if(phys){const T=player.pose.T||PPOSE[k];player.swing={t0:time,wk:swingKind(a),del:T[0]+(a.shot&&hasBow()?ARROW_T:0),hits:[]}}
   if(k==='cast'&&!(a.cast>0)&&!a.melee)player.flash={a:a,t0:time}; // instant spell: a short glow at the staff tip, sized by its mana
   if(main||!a.melee||bareHanded())return; // plain main attack; spells keep their own looks; bare-handed punches stay plain (owner, Nov 28)
@@ -286,6 +286,9 @@ const AURA={r:3,a:0.55,t:PPOSE.main[0]+PPOSE.main[1]+0.12}; // radius px, peak s
 // as the weapon lands (nothing while it's raised in the wind-up), on abilities too: a normal hit keeps the tiny aura; a big
 // hit (GLEAM tier 1) glows wider and brighter with a white core; the biggest (tier 2) adds a small cross of light. A crit
 // is one size bigger (no separate glint).
+// Owner (Nov 28, v0.213): no glowing on physical attacks at all; glow is only for casters (the staff and channel glow).
+// Hit size shows through the impacts alone. Kept behind this switch in case it comes back.
+const WEAPON_GLOW=false;
 const GLEAM={r:[3,5,7],a:[0.55,0.8,1],t:[1,1.25,1.5]};
 const auraT=au=>AURA.t*GLEAM.t[(au&&au.tier)||0];
 function auraDraw(o){const c=(o||player).atkTip;if(!c)return;const T=c.tier||0,p=Math.min(1,c.p),r=GLEAM.r[T];

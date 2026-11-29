@@ -1,5 +1,29 @@
 [
  {
+  "file": "v0.214-noglow-warrior.gif",
+  "title": "Sword: impacts only, no glow",
+  "version": "v0.214",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Owner (Nov 28): no glow on physical attacks at all (glow is only for casters); hit size shows through the impacts on the body alone, which get bigger for bigger hits. Four swings: normal, big, biggest, crit (one size up)."
+ },
+ {
+  "file": "v0.214-noglow-paladin.gif",
+  "title": "Mace: impacts only, no glow",
+  "version": "v0.214",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Owner (Nov 28): no glow on physical attacks at all (glow is only for casters); hit size shows through the impacts on the body alone, which get bigger for bigger hits. Four swings: normal, big, biggest, crit (one size up)."
+ },
+ {
+  "file": "v0.214-noglow-rogue.gif",
+  "title": "Dagger: impacts only, no glow",
+  "version": "v0.214",
+  "date": "2026-11-28",
+  "tag": "Impact",
+  "note": "Owner (Nov 28): no glow on physical attacks at all (glow is only for casters); hit size shows through the impacts on the body alone, which get bigger for bigger hits. Four swings: normal, big, biggest, crit (one size up)."
+ },
+ {
   "file": "v0.211-draft-old-vs-new.gif",
   "title": "Horses: today vs draft 1",
   "version": "v0.211 draft",
