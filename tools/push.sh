@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Safe push to main (Nov 28): two chats pushing at once broke the live game twice
+# (leftover merge lines). This puts your commits on top of the newest main, refuses
+# to push if a rebase is stuck or any merge line is left, runs the quick checks,
+# then pushes. Use it for every push:  bash tools/push.sh
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ] || [ -f .git/MERGE_HEAD ]; then
+  echo "STOP: a rebase or merge is still in progress. Finish or abort it first."; exit 1
+fi
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+  echo "STOP: uncommitted changes. Commit them first."; exit 1
+fi
+
+git fetch -q --depth=50 origin main || { echo "STOP: fetch failed"; exit 1; }
+if ! git rebase -q origin/main; then
+  echo "STOP: your work clashes with a newer push. Fix the clash (or git rebase --abort), then run this again."; exit 1
+fi
+
+# Any leftover merge line anywhere in the game or docs stops the whole game from loading.
+if git grep -n -E '^(<<<<<<<|>>>>>>>)( |$)|^=======$' -- js index.html css docs tools/check-baseline.json >/tmp/markers.txt 2>/dev/null; then
+  echo "STOP: leftover merge lines found:"; head -20 /tmp/markers.txt; exit 1
+fi
+
+CHROME=""; [ -x /usr/bin/google-chrome ] && CHROME="--chrome /usr/bin/google-chrome"
+if ! python3 tools/check.py --quick $CHROME >/tmp/check.txt 2>&1; then
+  echo "STOP: quick checks failed:"; tail -15 /tmp/check.txt; exit 1
+fi
+
+git -c push.negotiate=true push -q origin HEAD:main 2>&1 | grep -v negotiat
+git fetch -q --depth=5 origin main
+if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+  echo "PUSHED: $(git log --oneline -1)"
+else
+  echo "STOP: push did not land (someone pushed in between?). Run this again."; exit 1
+fi
