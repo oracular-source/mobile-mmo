@@ -156,3 +156,5 @@ Value: H/M/L. Effort: S/M/L. Phase: when it fits.
 | **Classic controls (parked)** (owner, Nov 18): the old fan of round buttons was removed from Settings in v0.29.1; the code is in git history (v0.28.1, `js/ui.js`). Touch base later on whether any part of it is worth keeping; owner doubts it | L | S | someday |
 
 - **Attack speed grows with level (owner, Nov 28, back burner):** swings get a little quicker as you level (maybe the Monk most). | M | M | back burner |
+
+- **UI pass at the end of Zone 1 (owner, Nov 29):** "I do want a better UI." A full UI pass once Zone 1 is done; above all a visually appealing way to browse and show the **skill trees** (forks at 10+, majors at 20 and 30). | H | M–L | after Zone 1 |

@@ -47,11 +47,16 @@ Gate review after milestone 4: 5–10 friends play, then decide whether the core
 8. **Wait for owner notes:** multiplayer two-phone test, timed climb to Malrec, borders walk. Parked: Items, skill tree build, optimization, multiplayer server (step 4), the wizard's quest line.
 
 ### Art chat (top to bottom)
-1. **Owner's notes on v0.229 and v0.230** (Prior lantern swing added) (Animation lane showcase): weapons tilt as straight lines (Magician 45°: too far?), redrawn 45° scepter heads, Rogue reverse-grip down stab and speed (0.7 s; **when OK'd, Build sets Stab to `dmg:[3.5,1.4],hits:2,beat:0.42`**; second dagger lands 0.48 s after the press, the first at 0.06 s), Greyfang's bite, Cleric swat (draft `?swat`) or pummel. v0.226 notes all fixed in v0.229 (skeleton sword doubling, Greyfang bite, Old Scar split, Prior's arm, weapon tilt, Paladin head, Shaman tip, Rogue stab, Gnawbone head, boar hind, wolf cut, Greyfang/Old Scar mouth and eye, corpse sinks fully).
-2. **Rogue double stab for Build:** frames 0.04/0.08/0.04/0.09 s; hits land 0.04 s and 0.16 s after the press (second hit 0.12 s after the first; `poseHits('rogue','dbl',T)` in js/anim.js). Build shipped "Stab hits twice" in v0.227. Other players' phones still show one stab (`peerPose` in js/net.js).
-3. **Cleric:** the swat's Cleric frames still turn the old way (325°/130°); add Cleric and Rogue to `LEAN` in `tools/player_frames.py` once the swat is decided.
-4. **Pets** walk to 12 px from big monsters and overlap them; give pets the same size-based stop.
-5. **Then owner's pick:** spells (big spells as a setting), secondary motion for big creatures, more character cards.
+Owner's notes on v0.229 + v0.230 (Nov 29). **Approved:** Skeleton King and crypt skeleton attacks, Gnawbone death, Greyfang death, shambling corpse death (keep it; idea below), Magician cast tilt, Shaman spear, Warrior swing (for now), **Cleric sideways swat ("looks fantastic"): make it his real attack** (drop `?swat`, Paladin keeps the pummel).
+1. **Greyfang attack:** reads as a nose boop. He must get closer and bite the face/neck area (bigger lunge onto the player, jaws close on the head/neck).
+2. **Boar death:** the brown pixels under the rump (the hoof poke) look like a glitch: remove them; the feet just go away.
+3. **Blight wolf death:** close the mouth like Old Scar.
+4. **Paladin pummel:** the smash goes too far down (looks like hitting the ground). Stop about halfway (level, straight and symmetrical), landing on the top of the head or middle of the body.
+5. **Drowned Prior lantern swing:** doesn't read. The lantern turns upside down as it swings (it may rotate with the chain), and its light is a natural warm flame colour, not the ghostly one.
+6. **Rogue double stab:** swap hands: the off hand (already nearer the target) lifts and stabs down reverse grip; the main hand does the forward stab. Easier to animate and reads better. When OK'd, Build sets Stab to two hits (`dmg:[3.5,1.4],hits:2,beat:<gap between the two landings>`).
+7. **Spell bolts come out of the staff (Magician first, then all casters):** a cast's bolt leaves from the staff's head and is aimed at the mob so it hits it every time (a system: start at the weapon-top point, travel to the target's centre, land on it).
+8. **Idea (owner):** shambling corpse death: skeletal hands pop out of the ground, grab its legs and pull it under.
+9. **Then owner's pick:** spells (big spells as a setting), secondary motion for big creatures, pet spacing by monster size, Cleric/Rogue weapon tilt.
 
 ### Playtest chat: owner's live-note Zone 1 playthrough
 The owner plays through Zone 1 talking to the chat; each note becomes a card under Build or Art. Look for:
