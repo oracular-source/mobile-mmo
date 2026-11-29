@@ -12,7 +12,7 @@ Running ~10 lane chats at once broke the live game twice in one night (two chats
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
 | **Build** ("Connect to GitHub. Build chat.") — bugs, balance, multiplayer, map, items, mounts code | (1) Rogue Stab hits twice (ships with Art's double stab); (2) mounts build from the approved horse plan; (3) balance gaps: Enchanter side A, Shaman gear gains, naked Wizard vs Malrec. Waiting on owner: two-phone test, timed climb, borders walk. Parked: items, skill tree build, optimization, server, wizard's quest |
-| **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | (1) **Bug: enemy regular attacks are broken** (Malrec's included): film them all, mark the broken ones, fix; (2) **Bug: Shadow Knight's sword bends** on the hack-down, keep it straight; (3) Rogue double stab; (4) Cleric sideways swat as a draft clip |
+| **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | (1) **Bug: enemy regular attacks are broken** (Malrec's included): film them all, mark the broken ones, fix; (2) **Bug: Magician's scepter** changes its picture when lifted on cast, and hides a few pixels behind the hat at idle; (3) **Bug: Shadow Knight's sword bends** on the hack-down, keep it straight; (4) Rogue double stab; (5) Cleric sideways swat as a draft clip |
 | **Playtest** ("Playtest chat.") — owner's live notes while he plays Zone 1 | Checklist on the board (Now → Playtest): gear looks, no glow on physical hits, enemy attacks, time to Malrec, blues per hour, mount speed, borders, Bellringer freeze |
 
 ## Last shipped (Nov 28)

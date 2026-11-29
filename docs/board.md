@@ -45,10 +45,11 @@ Gate review after milestone 4: 5–10 friends play, then decide whether the core
 
 ### Art chat (top to bottom)
 1. **Bug: enemy regular attacks are broken (owner, Nov 28).** The plain (not special) attack animations from the enemy animation work don't look right, Malrec's regular attacks included. Film every enemy's regular attack, show them on the Animation lane showcase, mark which are broken, fix those.
-2. **Bug: the Shadow Knight's hack-down bends the sword.** Keep the hack (reads different from the Warrior); the blade must stay straight the whole way down.
-3. **Rogue double stab** (owner OK'd plan 2): right dagger then left dagger on every Stab, both quick. Ships with Build's "Rogue Stab hits twice".
-4. **Cleric's sideways swat** (draft clip only): Cleric gets his own mace swing, the Paladin keeps the overhead pummel. Owner judges the clip first.
-5. **Then owner's pick:** spells (big spells as a setting), secondary motion for big creatures, more character cards.
+2. **Bug: Magician's scepter (owner, Nov 28, after v0.220).** (a) When the cast lifts it away from the hat, the scepter's picture changes; it must look exactly the same, only moved/leaned. (b) At idle (standing still, not casting), a couple of pixels of the scepter hide behind the hat when it should be in front (seen on the side where he holds it). The lean-out on cast looks better; keep that. Show before/after clips on the Character lane showcase.
+3. **Bug: the Shadow Knight's hack-down bends the sword.** Keep the hack (reads different from the Warrior); the blade must stay straight the whole way down.
+4. **Rogue double stab** (owner OK'd plan 2): right dagger then left dagger on every Stab, both quick. Ships with Build's "Rogue Stab hits twice".
+5. **Cleric's sideways swat** (draft clip only): Cleric gets his own mace swing, the Paladin keeps the overhead pummel. Owner judges the clip first.
+6. **Then owner's pick:** spells (big spells as a setting), secondary motion for big creatures, more character cards.
 
 ### Playtest chat: owner's live-note Zone 1 playthrough
 The owner plays through Zone 1 talking to the chat; each note becomes a card under Build or Art. Look for:
