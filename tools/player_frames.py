@@ -57,10 +57,8 @@ def ranger_release(act):
     g=[list(r) for r in act]
     if g[9][1]=='s':g[9][1]='.'
     g[4][9]='S';return [''.join(r) for r in g]
-# Cleric's mace pummel (owner, Nov 28: maces pummel, not stab): the arm comes up with the mace tipped back over his head
-# (wind-up), then down with the head smashing forward and low (strike). The Paladin's swings are the knights' raise and
-# downward slash, which reads as a smash with a mace.
-MACE_ANG={'cleric':[325,130]}
+# Maces (owner, Nov 28: maces pummel, not stab): the Paladin's swings are the knights' raise and a smash (TILT below); the
+# Cleric swats sideways (cleric_swat, Nov 29; his old overhead pummel is gone).
 BARD_GRIP={'main':[[8,10,236],[11,8,90]]}  # fill-grid spots: the hand at the hip drawing the blade, then the hand thrust out
 # Shaman's spear stab (owner, Nov 28: "the spear doesn't stab"): it used to lift like a staff. Wind-up: the hand pulls back
 # to the body with the spear levelled at the target, point a little up; strike: the arm shoots straight out and the spear
@@ -78,42 +76,56 @@ def mag_cast(act,idle):
     for y in range(len(g)):
         for x in range(3):g[y][x]=idle[y-dy][x] if y>=dy else '.'
     return [''.join(r) for r in g]
-# Rogue double stab (owner OK'd "plan 2", Nov 28): every Stab is a right-dagger stab, then a left-dagger stab.
-# Owner (Nov 28, second round): keep the right-hand forward stab exactly as it was; the off hand holds its dagger in
-# reverse grip (blade down out of the bottom of the fist, as it hangs when he stands) and stabs DOWN at the target,
-# overhand, instead of the old forward jab ("looks like tapping it with the other hand"); and much slower (he liked the
-# clip slowed 4x). Frames: home, right arm out (the old stab), left fist raised high beside the head with the blade
-# cocked back, left fist come over in front at shoulder height (blade down), left fist driven down to the target (blade
-# down into it). The left stab lunges a pixel like the right one, and the right hand comes home (dagger up). The left
-# dagger is the off-hand layer's own picture, only turned by square turns (ROGUE_PH: hand spot and turn, js/render.js withOff).
-# Timings (POSE_T) and which frames land a hit (POSE_HIT) are data; Build's two hits use the gap between them (Stab's beat).
-def _no_left(g,rows):
-    for y in rows:
-        if g[y][1] in 'HSl':g[y][1]='.'          # the left arm (and knife) leaves the side
-def rogue_raise(idle):
-    """Left fist up beside the head (sleeve up the left side), standing legs."""
-    g=[list(r) for r in idle];_no_left(g,(8,9,10,11))
-    for y in (3,4,5):g[y][2]='H'                 # the sleeve up beside the hood
-    g[2][2]='S';return [''.join(r) for r in g]
+# Rogue double stab (owner OK'd "plan 2", Nov 28; hands swapped Nov 29). Every Stab is two stabs. Owner (Nov 29): "swap
+# hands: the off hand (already nearer the target) lifts and stabs down reverse grip; the main hand does the forward stab."
+# So the far hand (the one at his back side, column 1, holding the off-hand item) now does the forward stab: the body lunges
+# a pixel and that arm reaches across the chest and out past the front edge (its off-hand blade, if any, levelled forward).
+# Then the near hand (the front one, holding his dagger) lifts high beside the head with the blade cocked back, comes over in
+# front at shoulder height and drives down onto the target, the dagger in reverse grip (blade down out of the bottom of the
+# fist). Weapons only turn by square turns (the dagger's own picture: pg angles below; the off-hand item: ROGUE_PH turns).
+# Frames: home, far hand out (hit), near fist raised, near fist over, near fist down (hit). Timings (POSE_T) and which frames
+# land a hit (POSE_HIT) are data; Build's two hits use the gap between the landings (Stab's beat).
 def _lunge(upper,act):
     return [list('.'+r.ljust(len(act[0])-1,'.')) for r in upper[:13]]+[list(r) for r in act[13:]]
+def _no_far(g,x):
+    for y in (8,9,10,11):
+        if g[y][x] in 'HSl':g[y][x]='.'          # the far arm (sleeve, hand, and its hanging knife) leaves the side
+def _no_near(g,x0):
+    for y in (6,7,8,9):
+        for x in range(x0,len(g[y])):
+            if g[y][x] in 'SsNly':g[y][x]='.'     # the near arm leaves its spot (held out with the dagger, or hanging empty)
+def _fist(g,x,y,big):
+    g[y][x]='S'
+    if big:                                       # bare hands: a 2x2 fist, like the Monk's punch
+        for a,b in ((x+1,y),(x,y+1),(x+1,y+1)):
+            while len(g[b])<=a:g[b].append('.')
+            g[b][a]='S'
+def rogue_jab(upper,act,big=False):
+    """The far hand stabs forward: lunging, the arm runs across the chest and out past the front edge."""
+    g=_lunge(upper,act);_no_far(g,2)
+    for x in range(7,13):g[9][x]='s'             # forearm across the chest
+    _fist(g,13,9,big)
+    for x in range(7,11):
+        if g[10][x]!='.':g[10][x]='d'            # its shadow on the tunic
+    return [''.join(r) for r in g]
+def rogue_lift(upper):
+    """The near fist raised high beside the head (sleeve up the front of the hood), standing legs."""
+    g=[list(r) for r in upper];_no_near(g,10)
+    for y in (4,5,6):g[y][10]='N'
+    g[3][10]='S';return [''.join(r) for r in g]
 def rogue_over(upper,act):
-    """Left fist come over in front at shoulder height, past the right fist (lunging)."""
-    g=_lunge(upper,act);_no_left(g,(9,10,11))
-    for x in range(7,12):g[8][x]='s'             # forearm across the chest
-    g[7][12]='s';g[6][13]='S'                    # rising to the fist, high in front
-    for x in range(7,11):
-        if g[9][x]!='.':g[9][x]='d'              # its shadow on the tunic
+    """The near fist come over in front at shoulder height (lunging)."""
+    g=_lunge(upper,act);_no_near(g,11)
+    g[7][11]='N';g[6][12]='N';g[5][13]='S'
     return [''.join(r) for r in g]
-def rogue_down(upper,act):
-    """Left fist driven down to the target, blade down into it (lunging)."""
-    g=_lunge(upper,act);_no_left(g,(9,10,11))
-    for x in range(7,13):g[9][x]='s'             # forearm across the chest, lower
-    g[9][13]='S'                                 # the fist, out past the front edge
-    for x in range(7,11):
-        if g[10][x]!='.':g[10][x]='d'
+def rogue_down(upper,act,big=False):
+    """The near fist driven down to the target, past the front edge (lunging)."""
+    g=_lunge(upper,act);_no_near(g,11)
+    g[7][11]='N';g[8][12]='s';_fist(g,13,9,big)
     return [''.join(r) for r in g]
-# Cleric's sideways swat (DRAFT, owner judges the clip first; behind ?swat in js/anim.js): a horizontal arc, not the
+ROGUE_PG=[None,'home',[10,3,270],[13,5,180],[13,9,180]]   # the dagger hand per frame (fill grid): home = his standing grip, a column
+# forward while lunging; raised with the blade cocked back behind his head (270), then blade down (180, reverse grip)
+# Cleric's sideways swat (owner, Nov 29: "looks fantastic", his real melee attack, pose main): a horizontal arc, not the
 # overhead pummel the Paladin keeps. Wind-up: the mace arm cocks across the chest, hand out past the left side, mace
 # level and pointing back (270). Pass: the hand sweeps in front of the belly, the mace now level forward (90), its head
 # just showing past the body. Strike: the arm straight out at chest height, mace level forward. Only square turns (270 and
@@ -131,9 +143,10 @@ def cleric_swat(idle):
         for r in g:r+=['.']*(n-len(r))
     return [[''.join(r) for r in g] for g in (w,m,st)]
 SWAT_GRIP=[[0,8,270],[6,9,90],[12,8,90]]   # fill-grid hand spot and mace angle per frame
-POSE_T={'rogue':{'dbl':[0.06,0.2,0.14,0.08,0.22]},'cleric':{'swat':[0.1,0.04,0.14]}}   # seconds per frame
-POSE_HIT={'rogue':{'dbl':[1,4]},'cleric':{'swat':[2]}}                             # frames where a hit lands
-ROGUE_PH=[None,None,[3,3,90],[14,7,0],[14,10,0]]   # off-hand spot (outlined grid) and turn (degrees clockwise): raised (blade back), over, down
+POSE_T={'rogue':{'dbl':[0.06,0.2,0.14,0.08,0.22]},'cleric':{'main':[0.1,0.04,0.14]}}   # seconds per frame
+POSE_HIT={'rogue':{'dbl':[1,4]},'cleric':{'main':[2]}}                             # frames where a hit lands
+ROGUE_PH=[None,[14,10,270],None,[3,10,0],[3,10,0]]   # off-hand spot (outlined grid) and turn (degrees clockwise): out front with the blade
+# levelled forward (270), then home at his side while the near hand stabs (a column forward while lunging)
 SHIFT={'rogue':1,'monk':1}  # strike frames that step one pixel forward (body drawn one column further right)
 def frames(id):
     d=PD.D[id];poses={}
@@ -151,13 +164,13 @@ def frames(id):
         poses['cast']=[(d['act'],0),(d['act'],0)]
         if id=='magician':poses['cast']=[(mag_cast(d['act'],d['idle']),0)]*2
         poses['main']=[(d['idle'],0),(no_glow(d['act'],PD.GLOW[id]),0)]  # staff strike for Cleric's Smite, Shaman's Jab
-        if id=='cleric':poses['main']=[(no_glow(d['act'],PD.GLOW[id]),0),(d['idle'],0)]  # mace pummel: arm up, then down (angles in MACE_ANG)
         if id=='shaman':poses['main']=[(spear_body(9),0),(spear_body(12),0)]  # spear stab: pull back, thrust (SPEAR_GRIP)
-        if id=='cleric':poses['swat']=[(f,0) for f in cleric_swat(d['idle'])]  # draft sideways swat (SWAT_GRIP)
+        if id=='cleric':poses['main']=[(f,0) for f in cleric_swat(d['idle'])]  # sideways swat (SWAT_GRIP)
     else:
         s=SHIFT.get(id,0)
         poses['main']=[(d['idle'],0),(d['act'],s)]
-        if id=='rogue':poses['dbl']=[(d['idle'],0),(d['act'],1),(rogue_raise(d['idle']),0),(rogue_over(d['idle'],d['act']),1),(rogue_down(d['idle'],d['act']),1)]  # double stab
+        if id=='rogue':   # double stab, from the standing body with its dagger cut out (the dagger is put back by ROGUE_PG)
+            h=cut(id,d['idle'])[0];poses['dbl']=[(d['idle'],0),(rogue_jab(h,d['act']),1),(rogue_lift(h),0),(rogue_over(h,d['act']),1),(rogue_down(h,d['act']),1)]
     return d,poses
 
 CUT=[None]   # a transform applied to every finished fill frame before its outline (off-hand variants, build())
@@ -269,10 +282,9 @@ def empty_set(id,d,poses,idle):
             else:ps.append(grid(unguard(id,c)));pg.append(o1(m))
         e['p'][name]=ps;e['pg'][name]=pg
     if id=='ranger':e['p']['main']=[grid(throw_up(h)),grid(throw_out(cut(id,poses['main'][1][0])[0]))]
-    if id=='rogue':   # bare hands: right jab (2x2 fist), then the left fist raised, over and down (the hanging right hand stays home)
-        jab=grid(fist(id,cut(id,poses['dbl'][1][0])[0]))
-        e['p']['dbl']=[grid(h),jab,grid(rogue_raise(h)),grid(rogue_over(h,d['act'])),grid(rogue_down(h,d['act']))]
-        e['pg']['dbl']=[o1(hp),e['pg']['main'][1],o1(hp),[hp[0]+2,hp[1]+1],[hp[0]+2,hp[1]+1]]
+    if id=='rogue':   # bare hands: the far fist jabs (2x2 fist; the near hand hangs home), then the near fist raised, over and down
+        e['p']['dbl']=[grid(h),grid(rogue_jab(h,d['act'],True)),grid(rogue_lift(h)),grid(rogue_over(h,d['act'])),grid(rogue_down(h,d['act'],True))]
+        e['pg']['dbl']=[o1(hp),[hp[0]+2,hp[1]+1],[11,4],[14,6],[14,10]]
         e['ph']={'dbl':ROGUE_PH}
     return e
 
@@ -334,12 +346,11 @@ def make(id):
         cs=[cut(id,r) for r,_ in fr]
         if id=='bard' and name in BARD_GRIP:cs=[(r,BARD_GRIP[name][i]) for i,(r,_) in enumerate(cs)]
         if id=='shaman' and name in SPEAR_GRIP:cs=[(r,SPEAR_GRIP[name][i]) for i,(r,_) in enumerate(cs)]
-        if id=='cleric' and name=='swat':cs=[(r,SWAT_GRIP[i]) for i,(r,_) in enumerate(cs)]
-        if id=='rogue' and name=='dbl':   # left stab: the right fist pulls back home (a column forward while lunging) with its
-            # dagger turned to point back (270), hidden behind his body, so the only blade you see is the left one going down
-            g0=cut(id,d['idle'])[1];cs[2]=(cs[2][0],[g0[0],g0[1],270]);cs[3]=(cs[3][0],[g0[0]+1,g0[1],270]);cs[4]=(cs[4][0],[g0[0]+1,g0[1],270])
-        if id in MACE_ANG and name=='main':cs=[(r,m and [m[0],m[1],MACE_ANG[id][i]]) for i,(r,m) in enumerate(cs)]
+        if id=='cleric' and name=='main':cs=[(r,SWAT_GRIP[i]) for i,(r,_) in enumerate(cs)]
+        if id=='rogue' and name=='dbl':   # the dagger hand: home while the far hand stabs (a column forward, lunging), then up and down
+            g0=cut(id,d['idle'])[1];cs=[(r,[g0[0]+1,g0[1],g0[2]] if ROGUE_PG[i]=='home' else ROGUE_PG[i] or m) for i,(r,m) in enumerate(cs)]
         if id in TILT and name in TILT[id]:cs=[(r,m and [m[0],m[1],TILT[id][name][i]]) for i,(r,m) in enumerate(cs)]
+        if id=='paladin' and name in ('main','skill'):cs[1]=pal_level(*cs[1])
         if id=='ranger' and name=='main':cs[0]=(cs[0][0],cs[0][1]+list(RANGER_DH))   # draw frame: + the string hand
         o['p'][name]=[grid(r) for r,_ in cs];o['x'][name]=[mid+sh for _,sh in fr];o['pg'][name]=[o1(m) for _,m in cs]
     # Owner (Nov 28): a weapon keeps its picture in every frame. Frames listed in LEAN lean the weapon (js/render.js turns it
@@ -361,8 +372,19 @@ LEAN={'shadowknight':('main',),'bard':('s','main','strum')}   # leaned (rows sli
 # (one pixel across every two along), 76 = 1:4. Angles per pose frame, replacing the measured ones.
 TILT={'magician':{'cast':[45,45]},             # the scepter points out and up at the target (45-degree head)
       'warrior':{'main':[27,117]},             # raise, then the slash forward ending just below level
-      'paladin':{'main':[27,135],'skill':[27,135]},   # raise, then the smash: the mace and its head come down at 45 degrees
+      'paladin':{'main':[27,90],'skill':[27,90]},     # raise, then the smash stops halfway (owner, Nov 29: 135 looked like hitting the
+                                                      # ground): the mace level, straight out at chest height onto the target's head or body
       'shaman':{'main':[76,90]}}               # spear pulled back, point a little up; then driven straight out
+def pal_level(rows,m):
+    """Paladin's level smash (owner, Nov 29): the mace runs straight out of the fist along the arm's own row, so it sits level
+    and even (its head centred on that row), and the old sword's guard pixels left past the fist (hidden under the slanted
+    mace before) go."""
+    r=next(y for y,row in enumerate(rows) if 'SS' in row[9:]);x=rows[r].rindex('S')
+    g=[list(row) for row in rows]
+    for y in range(r-1,r+2):
+        for k in range(x+1,len(g[y])):
+            if g[y][k]=='y':g[y][k]='.'
+    return [''.join(row) for row in g],[x,r,90]
 FRONT=('magician',)   # owner (Nov 28): the scepter's head hid behind his tall hat; the weapon above the hand is drawn in front
 def body(o):return {k:o[k] for k in ('s','a','b','p','g','pg','ph') if k in o}   # a variant set carries its own grips (the empty hand's differ)
 def build():

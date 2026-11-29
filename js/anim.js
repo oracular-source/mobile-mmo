@@ -255,12 +255,12 @@ const RSHOT=[0.13,0.16]; // a Ranger's bow shot: a longer draw so it can be seen
 function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.poses;if(!P)return;
   const main=a===ABI[loadout[0]],phys=(a.melee||a.shot)&&(a.tgt||a.kind==='cleave'); // weapon moves that hit enemies (not Bandage)
   // Which pose: knights chop for the main attack and thrust for abilities; robe classes lift the staff for a melee main
-  // attack and cast for spells; everyone else has one pose for any weapon attack.
+  // attack (the Cleric's main pose is his sideways mace swat, owner Nov 29) and cast for spells; everyone else has one pose
+  // for any weapon attack.
   let k=null;
   if(phys)k=!main&&P.skill?'skill':P.main?'main':null;
   else if(P.cast)k='cast';
-  if(phys&&a.id==='stab'&&P.dbl)k='dbl'; // the Rogue's Stab: right dagger, then left dagger (owner, Nov 28, plan 2)
-  if(k==='main'&&SWAT_DRAFT&&P.swat)k='swat'; // the Cleric's sideways swat, draft only (?swat)
+  if(phys&&a.id==='stab'&&P.dbl)k='dbl'; // the Rogue's Stab: the far hand stabs forward, then the near hand stabs down (owner, Nov 29)
   if(!k)return;
   if(phys)player.fightT=time; // the Bard slings his lute on his back while he fights (render.js offKey)
   player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:poseT(CLS,k)};
@@ -280,16 +280,15 @@ function playerPose(img){const P=img&&img.poses;if(!P)return null;
   if(player.cast&&P.cast)return P.cast[1];
   const p=player.pose;if(!p||!P[p.k])return null;const T=p.T||PPOSE[p.k];let e=time-p.t0,i=0;
   if(e<0){player.pose=null;return null}
-  while(i<T.length&&e>=T[i]){e-=T[i];i++} // most poses are two frames (wind-up, strike); the double stab and the swat have more
+  while(i<T.length&&e>=T[i]){e-=T[i];i++} // most poses are two frames (wind-up, strike); the double stab and the Cleric's swat have more
   if(i>=T.length||!P[p.k][i]){player.pose=null;return null}
   return P[p.k][i]}
 // Pose timing: two-frame poses use PPOSE; poses with more frames carry their own seconds per frame and which frames land
 // a hit (PLAYER15[cls].t / .hit, written by tools/player_frames.py). poseHits gives the seconds from the press to each
-// landing: the Rogue's double stab (0.70 s, owner Nov 28: slower) lands at [0.06, 0.48], so Stab's second hit comes 0.42 s after the first (beat).
+// landing: the Rogue's double stab (0.70 s, owner Nov 28: slower; hands swapped Nov 29: far hand forward, then the near
+// hand down) lands at [0.06, 0.48], so Stab's second hit comes 0.42 s after the first (beat).
 function poseT(cls,k){const d=PLAYER15[cls];return d&&d.t&&d.t[k]||null}
 function poseHits(cls,k,T){const d=PLAYER15[cls],h=d&&d.hit&&d.hit[k];if(!h)return[T[0]];return h.map(i=>T.slice(0,i).reduce((a,b)=>a+b,0))}
-// Cleric's sideways swat (draft, owner judges the clip first): off in the game; open the game with ?swat to see it.
-const SWAT_DRAFT=typeof location!=='undefined'&&/[?&]swat(&|=1|$)/.test(location.search);
 // Channel glow (character lane, owner Nov 27): while a spell with a cast time charges, light gathers at the staff tip in the
 // spell's colour and grows as the bar fills (a soft glow and a bright core that becomes a small cross past half), and render.js grows a light pool around it. Instant spells keep the quick lift. Small to start; can grow later.
 const CGLOW={};
