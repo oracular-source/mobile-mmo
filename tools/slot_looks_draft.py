@@ -285,25 +285,38 @@ for cls in ('cleric','monk','wizard'):
     for lab,k in NECKS:
         for im,d in cycle(B):shots.append((scene(neck(im,k) if k else im,NAMES[cls]+': necklace options',lab),d))
     save('necks-%s.gif'%cls,shots);made.append(('necks',cls))
-# Legs cover the feet (owner, Nov 28): gloves and boots are stats only; the legs piece colours the trousers and the feet,
-# so the bottom half reads as one piece. Blue = the class's Zone 1 look; pink = the boss's colours (Malrec here).
-PINKLEG=dict(leg=rgb(MAL['soot']),leg2=rgb(MAL['rim']),boot=rgb(MAL['soot2']))
+# Legs cover the feet (owner, Nov 28): gloves and boots are stats only; the legs piece colours the trousers and the feet.
+# Draft 2 (owner): conventional colours, small steps (bright colours saved for later gear): plate darker steel, chain grey
+# mail, leather brown, cloth dark charcoal; pink = plain black trousers (no ember fleck). Robes keep the thin strip.
+LEGPAL={'plate':dict(leg=rgb('#5e626a'),leg2=rgb('#7a7e86'),boot=rgb('#6a6e76')),'chain':dict(leg=rgb('#6e747e'),leg2=rgb('#868c96'),boot=rgb('#4e3a2a')),
+ 'leather':dict(leg=rgb('#4e3e32'),leg2=rgb('#5e4c3e'),boot=rgb('#2e2420')),'cloth':dict(leg=rgb('#3a3640'),leg2=rgb('#46424c'),boot=rgb('#26222a'))}
+PINKLEG=dict(leg=rgb('#1e1c22'),leg2=rgb('#2c2a30'),boot=rgb('#141218'))
+# Toned-down Zone 1 blue tops for the two loudest classes (owner: Bard and Shadow Knight were too bright).
+CALM={'shadowknight':{'#8a4a6a':'#5a5660','#6e3456':'#46434c','#52243e':'#34323a','#3a182c':'#24222a','#d03a4a':'#8a2a30','#7a82a8':'#6a6e7a','#4a5070':'#464a56'},
+      'bard':{'#e07890':'#9a5a66','#c45a74':'#7e4654','#a0445c':'#623442','#ffcc50':'#c9a24a','#c84080':'#8a4a5e','#962c5c':'#683244'}}
+def calm(frame,cls):
+    m={rgb(a):rgb(b) for a,b in CALM.get(cls,{}).items()}
+    if not m:return frame
+    f=frame.copy();W,H=f.size
+    for y in range(H):
+        for x in range(W):
+            q=f.getpixel((x,y))
+            if q in m:f.putpixel((x,y),m[q])
+    return f
 def legs(frame,cls,pink=False):
-    S=dict(slot_pal(cls));S.update(PINKLEG if pink else {});S['tall']=1 if GROUP.get(cls) in ('plate','leather') else 0
+    S=dict(LEGPAL[GROUP.get(cls,'cloth')]);S.update(PINKLEG if pink else {})
     f=frame.copy();W,H=f.size;px=lambda x,y:f.getpixel((x,y))[:3]
     for y in range(H):
         for x in range(W):
             if px(x,y)==WRAP:f.putpixel((x,y),S['leg'] if (x+y)%3 else S['leg2'])
-    for x,y in [(x,y) for y in range(H) for x in range(W) if px(x,y) in FEET and y>=H-4]:
-        f.putpixel((x,y),S['boot'])
-    if pink:  # an ember trim pixel on each boot top, like the other Malrec pieces
-        for x,y in [(x,y) for y in range(H-4,H) for x in range(W) if f.getpixel((x,y))==S['boot']][:1]:f.putpixel((x,y),rgb(MAL['ember']))
+    for x,y in [(x,y) for y in range(H) for x in range(W) if px(x,y) in FEET and y>=H-4]:f.putpixel((x,y),S['boot'])
     return f
-LEGS=['rags (white / green)','blue head + chest (today)','+ blue legs (feet included)','+ pink legs (Malrec)']
+LEGS=['rags (white / green)','blue head + chest','+ blue legs (feet included)','+ pink legs (Malrec: black)']
 for cls in NAMES:
     R=fr(cls,'rags');B=fr(cls,'blue');shots=[]
     for i,lab in enumerate(LEGS):
         for im,d in cycle(R if i==0 else B):
+            if i:im=calm(im,cls)
             shots.append((scene(im if i<2 else legs(im,cls,i==3),NAMES[cls]+': legs',lab),d))
     save('legs-%s.gif'%cls,shots);made.append(('legs',cls))
 print(len(made),'clips')

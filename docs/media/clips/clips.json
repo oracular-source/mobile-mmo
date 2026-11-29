@@ -1,5 +1,129 @@
 [
  {
+  "tag": "Draft: legs 2",
+  "version": "v0.206 legs draft 2, questions",
+  "date": "2026-11-28",
+  "title": "Legs draft 2: questions",
+  "note": "Your notes: no ember fleck (Malrec pink legs are plain black trousers), robes keep the thin strip, conventional colours with bright ones saved for later gear. Legs: plate darker steel, chain grey mail with brown boots, leather brown, cloth dark charcoal. The Bard (wine red, dull gold trim) and Shadow Knight (dark iron, deep red trim) tops are toned down too.",
+  "ask": [
+   "Legs: do the plain colours read as a small, real upgrade?",
+   "Bard and Shadow Knight toned down: better? Any other class top that feels too bright for Zone 1 (Warrior red, Magician orange, Druid green, Wizard blue)?",
+   "Then build it all (off hands, head, chest, legs) in a new chat?"
+  ]
+ },
+ {
+  "file": "v0.206-draft2-legs-warrior.gif",
+  "title": "Warrior: legs (calmer)",
+  "version": "v0.206 legs draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: legs 2",
+  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
+ },
+ {
+  "file": "v0.206-draft2-legs-paladin.gif",
+  "title": "Paladin: legs (calmer)",
+  "version": "v0.206 legs draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: legs 2",
+  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
+ },
+ {
+  "file": "v0.206-draft2-legs-shadowknight.gif",
+  "title": "Shadow Knight: legs (calmer)",
+  "version": "v0.206 legs draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: legs 2",
+  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec. Top toned down for Zone 1."
+ },
+ {
+  "file": "v0.206-draft2-legs-cleric.gif",
+  "title": "Cleric: legs (calmer)",
+  "version": "v0.206 legs draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: legs 2",
+  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
+ },
+ {
+  "file": "v0.206-draft2-legs-rogue.gif",
+  "title": "Rogue: legs (calmer)",
+  "version": "v0.206 legs draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: legs 2",
+  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
+ },
+ {
+  "file": "v0.206-draft2-legs-ranger.gif",
+  "title": "Ranger: legs (calmer)",
+  "version": "v0.206 legs draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: legs 2",
+  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
+ },
+ {
+  "file": "v0.206-draft2-legs-bard.gif",
+  "title": "Bard: legs (calmer)",
+  "version": "v0.206 legs draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: legs 2",
+  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec. Top toned down for Zone 1."
+ },
+ {
+  "file": "v0.206-draft2-legs-shaman.gif",
+  "title": "Shaman: legs (calmer)",
+  "version": "v0.206 legs draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: legs 2",
+  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
+ },
+ {
+  "file": "v0.206-draft2-legs-monk.gif",
+  "title": "Monk: legs (calmer)",
+  "version": "v0.206 legs draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: legs 2",
+  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
+ },
+ {
+  "file": "v0.206-draft2-legs-wizard.gif",
+  "title": "Wizard: legs (calmer)",
+  "version": "v0.206 legs draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: legs 2",
+  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
+ },
+ {
+  "file": "v0.206-draft2-legs-necro.gif",
+  "title": "Necromancer: legs (calmer)",
+  "version": "v0.206 legs draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: legs 2",
+  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
+ },
+ {
+  "file": "v0.206-draft2-legs-druid.gif",
+  "title": "Druid: legs (calmer)",
+  "version": "v0.206 legs draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: legs 2",
+  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
+ },
+ {
+  "file": "v0.206-draft2-legs-enchanter.gif",
+  "title": "Enchanter: legs (calmer)",
+  "version": "v0.206 legs draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: legs 2",
+  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
+ },
+ {
+  "file": "v0.206-draft2-legs-magician.gif",
+  "title": "Magician: legs (calmer)",
+  "version": "v0.206 legs draft 2",
+  "date": "2026-11-28",
+  "tag": "Draft: legs 2",
+  "note": "Rags, blue head and chest, blue legs (feet included), then pink legs: plain black for Malrec."
+ },
+ {
   "file": "v0.207-impact-monk.gif",
   "title": "Fists: dust puff, smaller start",
   "version": "v0.207",
