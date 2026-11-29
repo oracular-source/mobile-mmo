@@ -9,6 +9,7 @@ One place for the work: what's being built now, what's next, every idea, and wha
 | **Build** ("Connect to GitHub. Build chat.") | bugs, balance, multiplayer, map, items, mounts code, skill tree, optimization | game rules, data numbers, maps, `net.js`, sim |
 | **Art** ("Connect to GitHub. Art chat.") | character and enemy animations, gear looks, horses, spells, sprites, showcases | sprites, `anim.js`, art tools, lane showcases |
 | **Playtest** ("Playtest chat.") | the owner's live notes while he plays | turns notes into cards on this board; no building |
+- **Helper agents by default (owner, Nov 29):** every chat splits its work into as many helper agents as make sense, without asking (rule in `CLAUDE.md`); if it can't, it asks the owner first.
 - **Open one Build and one Art chat at most.** Each works its own section of Now, top to bottom. Parallel work happens inside a chat with helper agents (research, sims, drafts, reviews), not in extra chats. If a helper builds code, it gets its own copy of the repo and the chat merges.
 - **The owner queues work by telling any chat "next for Build/Art: …"**; it goes on this board under that chat. New ideas go to `docs/backlog.md` first.
 - **Defects before features.** Bugs sit at the top of each chat's list.
