@@ -44,6 +44,8 @@ function groupExtras(list){if(list._gx||!list.length)return;list._gx=1;const A=c
       if(r.route){e.follow=r;e.fo={x:x-r.x,y:y-r.y}} // a wanderer's extras walk with it
       else if(r.group&&list.some(o=>o.follow&&o.group===r.group)){const lead=list.find(o=>o.group===r.group&&!o.follow);if(lead){e.follow=lead;e.fo={x:x-lead.x,y:y-lead.y}}}
       list.push(e)}})}
+// How many adds a boss calls (owner, Nov 29 23:56): the solo count plus BOSS_ADDS.perPlayer for each extra player here.
+function bossAdds(solo){return solo+BOSS_ADDS.perPlayer*Math.max(0,partyN-1)}
 function spawn(sp){
   if(sp.need>partyN){sp.timer=1;return null} // an extra for a bigger group than is here
   let type=sp.type;

@@ -291,6 +291,10 @@ function interruptCast(m){if(!m.casting)return;const c=m.casting;m.casting=null;
 function bossThink(m,dt){
   // The Enchanter's Slow Mind slows its spellcasting too: longer casts, longer gaps. The Shaman's Drowsy only slows attacks (v0.24).
   if(m.aslow>0&&m.slowCast)dt/=(m.aslowX||1.6);
+  // v0.277: his head and bats (kingHeadStart below). He starts it at half health once any Bone Throw is out of his hand,
+  // and stands still tearing his head off until the tell and the rip are done (kingHeadTick runs the clock).
+  if(m.kh&&!m.kh.out)return true;
+  if(!m.added&&!m.casting&&m.hp<m.maxhp/2&&!KINGHEAD_OLD){m.added=true;kingHeadStart(m);return true}
   if(m.casting){m.casting.t+=dt;
     if(m.casting.bone&&!m.casting.thrown&&m.casting.t>=m.casting.dur-BONE_FLIGHT)boneLaunch(m); // thrown a moment early so it lands with the hit (looks only)
     if(m.casting.t<m.casting.dur)return true;
@@ -307,10 +311,49 @@ function bossThink(m,dt){
   const bf=net.state==='on'?castFoe(m):player; // multiplayer: he throws at whoever he's fighting
   if(m.bolt<=0&&dist(m,bf)<BOLT.range&&sightClear(m,bf)){m.casting={name:'Bone Throw',t:0,dur:BOLT.cast,bone:1};if(bf!==player)m.casting.foe=bf;floatText(m.x,m.y-34,'Bone Throw!','#e8e0c8');
     log('The Skeleton King raises a bone to throw! Stun or fear him, or get out of range.','#c8a0ff');return true}
-  if(!m.added&&m.hp<m.maxhp/2){m.added=true;log('The Skeleton King calls the dead to its side!','#ffb37a');
-    [[-18,6],[18,6]].forEach(o=>{const sp={type:'cskel',x:m.x+o[0],y:m.y+o[1],timer:0,mob:null,group:null,lv:[5,5],noRespawn:true};if(blocked(sp.x,sp.y)){sp.x=m.x;sp.y=m.y}const a=spawn(sp);a.state='chase';burst(a.x,a.y-6,'#b48cff',8)})}
+  if(!m.added&&m.hp<m.maxhp/2){m.added=true;log('The Skeleton King calls the dead to its side!','#ffb37a'); // ?kinghead=0: the old skeleton call, to compare
+    [[-18,6],[18,6],[0,16],[-24,-6],[24,-6],[-12,18],[12,18],[0,-14]].slice(0,bossAdds(2)).forEach(o=>{const sp={type:'cskel',x:m.x+o[0],y:m.y+o[1],timer:0,mob:null,group:null,lv:[5,5],noRespawn:true};if(blocked(sp.x,sp.y)){sp.x=m.x;sp.y=m.y}const a=spawn(sp);a.state='chase';burst(a.x,a.y-6,'#b48cff',8)})}
   return false;
 }
+
+// The Skeleton King's head and bats (owner, Nov 29, v0.277; replaces his half-health skeleton call). At half health he
+// grips his skull (the tell, about 1.3 s, standing still), rips it off, and bats pour out of his open neck: KING_BATS.solo,
+// plus one for each extra player in the area (bossAdds, js/spawns.js). The bats are real mobs (kbat in js/data/mobs.js): fragile, low damage,
+// swooping round whoever he's fighting. He fights on headless, holding his head up high (looks: js/kinghead.js). When he
+// dies, the living bats are gone at once (they fly back into him, looks only) and he dies as normal: XP, loot, quest.
+// m.kh: e = seconds into the move (the rules' own clock, so it runs the same in the sim), n = bats out so far, want = how
+// many, out = the tell is over, bats = the bat mobs.
+function kingHeadStart(m){m.kh={e:0,n:0,want:bossAdds(KING_BATS.solo),out:false,bats:[]};m.casting=null;m.near=0;
+  floatText(m.x,m.y-34,'The Skeleton King grips his skull!','#c8a0ff');log('The Skeleton King grips his own skull...','#c8a0ff')} // multiplayer: his clock goes out with him (js/net.js authSendMobs), so every phone plays it
+// Every tick, stunned or not (update.js): the clock runs and the bats come out on time. A guest's copy only runs the clock.
+function kingHeadTick(m,dt){const K=m.kh;K.e+=dt;if(m.mirror)return;const T=khT();
+  if(!K.out&&K.e>=T.out){K.out=true;log('The Skeleton King tears off his head, and bats pour out of his neck!','#ffb37a')}
+  while(K.n<K.want&&K.e>=T.born+K.n*KH_STAGGER)kingBatOut(m,K.n++)}
+function kingBatOut(m,i){const n=m.kh.want,N=khNeck(m);
+  const sp={type:'kbat',x:N.x,y:m.y+2,timer:0,mob:null,group:null,lv:[m.lv,m.lv],noRespawn:true};if(blocked(sp.x,sp.y)){sp.x=m.x;sp.y=m.y}
+  const b=spawn(sp);b.lord=m;b.state='chase';b.atPull=1;
+  b.threat={p:m.threat.p,pet:m.threat.pet};if(m.threat.a){b.threat.a=Object.assign({},m.threat.a);b.allyHad=m.allyHad} // they go for whoever he's fighting
+  b.def=TYPES.kbat;b.maxhp=b.hp=Math.round(TYPES.kbat.hp+TYPES.kbat.hpl*b.lv); // one hit in any group: no group health (more players get more bats instead)
+  b.burst=KH_BURST;b.fan=n>1?(i-(n-1)/2)/((n-1)/2):0;b.orb=i*2.4;b.ow=(i%2?1:-1)*(2.4+0.3*(i%3));b.orr=11+(i*5)%7;b.atk=1+0.25*i; // each its own swoop
+  m.kh.bats.push(b)}
+// A bat's fight (update.js, in place of walking up and swinging): it bursts out of his neck fanning sideways, then circles
+// its target at its own speed and distance, nipping whenever its bite is ready and it's close enough.
+function batSwoop(m,v,d,dt,spd){
+  if(m.burst>0){m.burst-=dt;if(spd>0)moveToward(m,m.x+m.fan*40,m.y+8,spd,dt);return}
+  m.orb+=m.ow*dt;const R=m.orr*(0.75+0.25*Math.cos(m.orb*1.3)),gx=v.x+Math.cos(m.orb)*R*1.3,gy=v.y+Math.sin(m.orb)*R*0.6;
+  if(spd>0){const ox=m.x;moveToward(m,gx,gy,spd,dt);m.walk+=dt;if(Math.abs(m.x-ox)>0.01)m.dir=m.x>ox?1:-1}
+  m.atk-=dt;if(m.atk<=0&&d<=reachOf(m)+10){m.atk=MOBX.atk*KING_BATS.atkX*(m.aslow>0?(m.aslowX||MOBX.aslow):1)*(m.discord>0?MOBX.discord:1);
+    m.aimX=v.x;m.aimY=v.y;animSwing(m,v);if(net.state==='on')netSwing(m,v);
+    if(v===decoy){floatText(decoy.x,decoy.y-20,'miss','#c8a0ff')}else if(v&&v.net){}else if(v===pet||v===pet2)hurtPet(m,v);else hurtPlayer(m)}}
+// Gone without a kill: no XP, no loot, no log line, off the guest's list too.
+function batGone(o){o.dead=true;o.hp=0;if(o.sp){o.sp.timer=Infinity;o.sp.mob=null}if(player.target===o)player.target=null;
+  if(o.mirror&&typeof mirrors!=='undefined')mirrors.delete(o.nid);setTimeout(()=>{const i=mobs.indexOf(o);if(i>=0)mobs.splice(i,1)},0)} // later, not mid-loop
+// He dies (killMob, before his death plays): note where each living bat is (they fly home into his neck, js/kinghead.js)
+// and take them out of the fight. A guest's copy does the same with its copies of the host's bats.
+function kingDeathBats(m){const live=(m.mirror?mobs.filter(o=>o.mirror&&o.def.swoop):m.kh.bats).filter(o=>!o.dead);
+  m.kh.back=live.map(o=>({x:o.x,y:o.y}));live.forEach(batGone)}
+// The fight resets (you died or got away; he walks home and heals): bats gone, head back on, the move can happen again.
+function kingHeadReset(m){if(!m.kh)return;m.kh.bats.forEach(o=>{if(!o.dead)batGone(o)});m.kh=null;m.added=false}
 
 // A named with adds (Old Gnawbone): at each share of health it squeals and rats burrow out of the nearest holes in the walls.
 // Seen coming: the squeal and a puff of dirt at each hole before the rats join the fight. Holes come from the map (h tiles).
@@ -323,7 +366,7 @@ function namedAdds(m){
     const a=list[m.addsDone++],A=curArea(),holes=(A?A.holes:[]).filter(h=>Math.hypot(h.x-m.x,h.y-m.y)<160).sort((p,q)=>Math.hypot(p.x-m.x,p.y-m.y)-Math.hypot(q.x-m.x,q.y-m.y));
     castPlay(m,'squeal');floatText(m.x,m.y-26,a.shout||'SQUEAL!','#ffb37a',true);log(cap(m.def.name)+' '+(a.say||'squeals, and rats pour out of the walls!'),'#ffb37a');
     if(a.from==='ground')holes.length=0; // rising from the earth beside it, not out of wall holes
-    for(let i=0;i<a.n;i++){const h=holes[i%Math.max(1,holes.length)],sp={type:a.type,x:h?h.x:m.x+(i?16:-16),y:h?h.y:m.y+6,timer:0,mob:null,group:null,lv:[a.lv,a.lv],noRespawn:true};
+    for(let i=0,n=bossAdds(a.n);i<n;i++){const h=holes[i%Math.max(1,holes.length)],sp={type:a.type,x:h?h.x:m.x+(i?16:-16),y:h?h.y:m.y+6,timer:0,mob:null,group:null,lv:[a.lv,a.lv],noRespawn:true};
       if(blocked(sp.x,sp.y)){sp.x=m.x;sp.y=m.y}const r=spawn(sp);r.state='chase';if(a.spd)r.spd=a.spd;/* adds.spd: this add runs at its own speed */ // Out of a hole the rat just climbs out, no dirt (owner, v0.164); summoned beside him it still kicks up a puff.
       if(h){r.climb=HOLE_CLIMB.climb+HOLE_CLIMB.down+HOLE_CLIMB.turn;animEmerge(r,h)}else burst(r.x,r.y-4,a.col||'#5a4836',10,true)}
   }
@@ -498,7 +541,7 @@ function graspLand(m,spots){let caught=false;
 // His drowned dead (v0.79): now and then, while he fights in his water, one claws up out of it beside him (two up at most).
 // Two per fight at most (they reset if he walks home). They give no loot and never come back once killed.
 function riseDead(m,dt){if(!inWater(m))return;m.riseCd=(m.riseCd===undefined?RISEN.first:m.riseCd)-dt;if(m.riseCd>0)return;m.riseCd=RISEN.every;
-  m.risen=(m.risen||[]).filter(o=>!o.dead);if(m.risen.length>=RISEN.max||(m.riseN||0)>=RISEN.total)return;m.riseN=(m.riseN||0)+1;
+  m.risen=(m.risen||[]).filter(o=>!o.dead);if(m.risen.length>=bossAdds(RISEN.max)||(m.riseN||0)>=bossAdds(RISEN.total))return; // more players, more risers (bossAdds)m.riseN=(m.riseN||0)+1;
   let x=m.x,y=m.y;for(let k=0;k<8;k++){const an=rng()*6.283,qx=m.x+Math.cos(an)*rr(18,34),qy=m.y+Math.sin(an)*rr(12,22);if(!blocked(qx,qy)){x=qx;y=qy;break}}
   const d=spawn({type:'dead',x:x,y:y,timer:0,mob:null,group:m.sp.group,lv:[RISEN.lv,RISEN.lv],noRespawn:true});d.noLoot=1;d.state='chase';d.threat.p=1;m.risen.push(d);
   burst(x,y-4,'#9fd8c0',12,true);floatText(x,y-20,'rises','#9fd8c0');log('The water churns, and one of the drowned dead claws its way up!','#9fd8c0')}

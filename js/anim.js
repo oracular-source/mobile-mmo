@@ -32,6 +32,8 @@ function petOff(e){if(!(e.swT>0))return{dx:0,dy:0};const p=1-e.swT/(e.swDur||SWI
 // (D.fade), and facing left it lines up with the standing picture (iw) instead of jumping a pixel.
 function deathLife(D){return D.t.reduce((a,b)=>a+b,0)+(D.hold||0)+(D.fade||0)}
 function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
+  if(m.kh){kingEndStart(m);return} // the headless Skeleton King: bats home, head back on, then the bones (js/kinghead.js)
+  if(m.def.death==='puff'){fxBits(m.x,m.y-KH_LIFT-3,['#9a6aff','#4a3660','#2a2034','#d8b8ff'],9,22,4,0.7);return} // a bone bat bursts into violet dust
   if(m.def.death==='bones'){boneCollapse(m,img);return}
   const sr=m.def.float?3:Math.max(4,Math.round(img.w/2.4)); // the same shadow it had standing
   if(m.def.death==='flip'&&MOB_DEATH_IMG[m.def.img]){const k=m.def.img,vs=[k,k+'_2',k+'_3'].filter(v=>MOB_DEATH_IMG[v]),D=MOB_DEATH_IMG[vs[Math.floor(Math.random()*vs.length)]]; // cultists have 2 more deaths, picked at random (looks only, so Math.random, not the game's dice)
@@ -266,6 +268,7 @@ function fxTick(dt){
       if(Math.random()<0.8)parts.push({x:bx+fr(-1,1),y:by+fr(-1,1),vx:fr(-4,4),vy:fr(-6,2),t:0,life:fr(0.25,0.5),col:Math.random()<0.35?'#9a7cc8':'#cfc6ae'}); // bone dust and a thread of grave-light
       if(f.t>=f.life){fxo.splice(i,1);boneEnd(f,bx,by);continue}}
     else if(f.k==='bones')bonesTick(f,dt);
+    else if(f.k==='kingend')kingEndTick(f);
     else if(f.k==='hands')handsTick(f);
     else if(f.k==='howl')howlTick(f,dt);
     else if(f.k==='sbolt')boltTick(f);
@@ -292,6 +295,7 @@ function fxDraw(){
     else if(f.k==='hands')handsDraw(f)
     else if(f.k==='dim'){const p=f.t/f.life;lx.globalAlpha=0.4*(p<0.25?p/0.25:p>0.75?(1-p)/0.25:1);lx.fillStyle='#000';lx.fillRect(Math.round(f.x)-400,Math.round(f.y)-300,800,600);lx.globalAlpha=1}
     else if(f.k==='bones')bonesDraw(f)
+    else if(f.k==='kingend')kingEndDraw(f)
     else if(f.k==='flip'){let acc=0,i=0;const D=f.D,T=D.t;for(;i<T.length-1;i++){acc+=T[i];if(f.t<acc)break} // the frame for this moment
       const last=i===T.length-1,e=f.t-acc; // on the last frame: lies there (its time + hold), then fades; old deaths without fade fade over the last frame
       const a=!last?1:D.fade?Math.max(0,Math.min(1,1-(e-T[i]-(D.hold||0))/D.fade)):Math.max(0,1-e/T[i]);

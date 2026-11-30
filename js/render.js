@@ -813,6 +813,7 @@ function render(){
     const m=e;if(m.dead||m.rising>0)return; // rising: still coming up out of the water or the dark (its animation draws it)
     const img=IMG[m.def.img];
     // Ash wisps (v0.62) hover: a small shadow, a slow bob, the flame flickering between two frames, a thread of smoke.
+    if(m.def.swoop){kbatDraw(m);return} // the Skeleton King's bats fly, flapping, over their shadows (js/kinghead.js)
     if(m.def.float){const bob=Math.round(Math.sin(time*3+m.hx)*1.5),fpf=poseFrame(m);shadow(m.x,m.y,3);if(fpf){const lg=poseLunge(m);drawPose(fpf,m.x+lg.dx,m.y-5+bob+lg.dy,m.dir,img.w)}else drawSprite(Math.floor(time*8+m.hx)%2?(IMG[m.def.img+'2']||IMG.wisp2):img,m.x,m.y-5+bob,m.dir,0,false);
       if(Math.random()<0.2)parts.push({x:m.x+(Math.random()-0.5)*2,y:m.y-6+bob,vx:(Math.random()-0.5)*4,vy:-9,t:0,life:0.9,col:'#6a6670'});return}
     shadow(m.x,m.y,Math.max(4,Math.round(img.w/2.4)));
@@ -822,7 +823,7 @@ function render(){
     // v0.102 (js/anim.js): the swing lunge moves the sprite only, never the mob itself.
     const an=mobAnim(m),fim=img.steps?walkFrame(img,m.walk,mmv).im:img,fb=img.steps?0:(mmv?(Math.floor(m.walk*6)%2):0);
     const hp=howlFrame(m); // Greyfang's howl pose while he howls, running legs and all (js/anim.js)
-    const pf=hp?null:kingHeadFrame(m)||poseFrame(m); // kingHeadFrame: the ?kinghead draft (js/kinghead.js); an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
+    const pf=hp?null:kingHeadFrame(m)||poseFrame(m); // kingHeadFrame: the Skeleton King tearing his head off, then headless (js/kinghead.js); an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
     if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
     if(m.root>0){lx.fillStyle='#5e3e24';for(let i=-5;i<=5;i+=2)lx.fillRect(Math.round(m.x)+i,Math.round(m.y)-((i+Math.floor(time*3))%3===0?2:1),1,2);lx.fillStyle='#3f6b3a';lx.fillRect(Math.round(m.x)-4,Math.round(m.y)-3,1,1);lx.fillRect(Math.round(m.x)+4,Math.round(m.y)-2,1,1)}
     if(m.snare>0&&Math.floor(time*3)%2===0&&!fxo.some(f=>f.k==='bola'&&f.m===m)){ // the bola's wrap already shows the snare (v0.245)
@@ -843,7 +844,7 @@ function render(){
     const em=e.emerge?emergeDraw(e):0;if(em===2){drawEnt(e);lx.restore()}else if(em!==1)drawEnt(e); // a rat climbing out of its hole (js/anim.js)
     // Wading (v0.64): in slow water (Dungeon 1's flood, the crossroads creek) the water covers your feet and shins, with a
     // ripple ring that moves, so you can see why you're slow. Floating things (wisps, the sword) skim over.
-    if(slowArea&&!e.dead&&!(e.def&&e.def.float)&&e.img!=='blade'&&e!==decoy&&!(e===player&&player.dead>0)){const SA=slowArea,tx=Math.floor(e.x/T),ty=Math.floor(e.y/T);
+    if(slowArea&&!e.dead&&!(e.def&&(e.def.float||e.def.swoop))&&e.img!=='blade'&&e!==decoy&&!(e===player&&player.dead>0)){const SA=slowArea,tx=Math.floor(e.x/T),ty=Math.floor(e.y/T);
       const dep=tx>=0&&ty>=0&&tx<SA.w&&ty<SA.h&&SA.slow[ty*SA.w+tx]?wadeDepth(e.x,e.y):0;
       // v0.123 (owner): the wading look starts only once you're really in the water and gets deeper as you go in; a splash
       // when you step in, and a ring of ripples spreading from your legs while you're in it.
@@ -864,7 +865,6 @@ function render(){
     lx.globalAlpha=0.35*f;lx.fillStyle=p.col;lx.fillRect(x-3,y-h,7,h);lx.globalAlpha=0.9*f;lx.fillRect(x-1,y-h-4,3,h+4);lx.globalAlpha=1});
   parts.forEach(p=>{lx.fillStyle=p.col;lx.fillRect(Math.round(p.x),Math.round(p.y),1,1)});
   fxDraw(); // slashes, sinking bodies, the Skeleton King's bone (js/anim.js)
-  kingHeadDraw(0); // the ?kinghead draft's bats (js/kinghead.js)
   lx.restore();
   // v0.71: def.glow = a named that carries its own cold light (the Drowned Prior's lantern; without it he melted into his
   // dark water and read as a plain hooded shape).

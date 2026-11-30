@@ -115,6 +115,8 @@ function update(dt){
   if(!netGuestMirror())spawns.forEach(sp=>{if(!sp.mob&&!(sp.need>partyN)){sp.timer-=dt;if(sp.timer<=0){spawn(sp);rollRare(curArea())}}}); // every respawn has a small chance to bring out the area's rare
   mobs.forEach(m=>{
     if(m.dead)return;
+    if(m.kh)kingHeadTick(m,dt); // the Skeleton King tearing his head off: the clock runs and the bats come out even while he's stunned (js/world.js)
+    if(m.lord&&!m.mirror&&(m.state!=='chase'||m.lord.dead)){batGone(m);return} // a bat whose fight is over flies back into him
     if(m.mirror){mirrorTick(m,dt);return} // multiplayer guest: a copy of the host's monster (js/net.js)
     if(tickDots(m,dt))return;
     if(m.climb>0){m.climb-=dt;return} // still climbing out of its wall hole (HOLE_CLIMB in js/world.js): it can be hit, but doesn't move or attack yet
@@ -165,13 +167,14 @@ function update(dt){
       if(m.def.chant)chantThink(m,dt);if(m.def.brand)brandThink(m,dt);if(m.def.burn)burnThink(m,dt);if(m.def.blink)wispBlink(m,dt);
       if(m.def.flee&&wolfFlee(m,dt,spd))return; // a wolf running off at low health
       if(m.def.charge&&boarCharge(m,v,d,dt,spd))return; // the boar lowering its head or rushing in
+      if(m.def.swoop){batSwoop(m,v,d,dt,spd);return} // the Skeleton King's bats circle you instead (js/world.js)
       if(d>reachOf(m)){if(spd>0)pathTo(m,v.x,v.y,spd,dt)} // around trees and walls, not into them (js/path.js). reach: every enemy stops a few pixels off you, its attack frames lunge in (Art, v0.225)
       else{m.dir=v.x>m.x?1:-1;m.aimX=v.x;m.aimY=v.y;m.near=0.2;const a0=m.atk;m.atk-=dt;if(net.state==='on')netWindup(m,a0,v);if(m.atk<=0){m.atk=MOBX.atk*(m.aslow>0?(m.aslowX||MOBX.aslow):1)*(m.discord>0?MOBX.discord:1); // Slow Mind 60% slower, Drowsy 40%, Bard's Discord 25%
         animSwing(m,v); // looks only (js/anim.js): the lunge and slash
         if(net.state==='on')netSwing(m,v); // multiplayer: everyone sees it (and the player it's at takes the hit on their phone)
         if(v===decoy){floatText(decoy.x,decoy.y-20,'miss','#c8a0ff')}else if(v&&v.net){}else if(v===pet||v===pet2)hurtPet(m,v);else hurtPlayer(m)}}
     }else if(m.state==='return'){
-      if(pathTo(m,m.hx,m.hy,m.def.spd*1.6,dt)||Math.hypot(m.x-m.hx,m.y-m.hy)<3){m.state='idle';if((m.gn||1)!==partyN)mobScale(m); /* multiplayer: back home, it takes the group size */m.allyHad=0;m.hp=m.maxhp;m.root=0;m.snare=0;m.aslow=0;m.chill=0;m.mark=0;m.weak=null;m.crack=0;m.ruin=0;m.fled=false;m.fleeT=0;m.fleeTo=null;m.rush=false;m.wind=0;m.howled=false;m.shouted=false;m.chantT=0;m.casting=null;m.bolt=undefined;m.brandCd=undefined;m.healCd=undefined;m.graspCd=undefined;m.tollCd=undefined;m.riseCd=undefined;m.riseN=0;m.wakes=0}
+      if(pathTo(m,m.hx,m.hy,m.def.spd*1.6,dt)||Math.hypot(m.x-m.hx,m.y-m.hy)<3){m.state='idle';if((m.gn||1)!==partyN)mobScale(m); /* multiplayer: back home, it takes the group size */m.allyHad=0;m.hp=m.maxhp;m.root=0;m.snare=0;m.aslow=0;m.chill=0;m.mark=0;m.weak=null;m.crack=0;m.ruin=0;m.fled=false;m.fleeT=0;m.fleeTo=null;m.rush=false;m.wind=0;m.howled=false;m.shouted=false;m.chantT=0;m.casting=null;m.bolt=undefined;m.brandCd=undefined;m.healCd=undefined;m.graspCd=undefined;m.tollCd=undefined;m.riseCd=undefined;m.riseN=0;m.wakes=0;kingHeadReset(m)}
     }
   });
   updateHazards(dt);finaleTick(dt);if(shakeT>0)shakeT=Math.max(0,shakeT-dt);

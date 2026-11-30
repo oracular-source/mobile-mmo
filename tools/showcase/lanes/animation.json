@@ -3,6 +3,46 @@
  "title": "Animation lane",
  "clips": [
   {
+   "file": "v0.277-king-full.gif",
+   "title": "Skeleton King: head off, bats out (real fight)",
+   "version": "v0.277",
+   "date": "2026-11-30",
+   "tag": "Animation: Skeleton King",
+   "lane": "animation",
+   "note": "The real fight now, filmed with the game's rules. He has a second arm now (hanging at his side); the sword never leaves his other hand. At half health the free hand grips his skull and rips it off, and 3 bone bats pour out of his neck (solo). He fights on headless, holding his head up high in the free hand while he keeps swinging. Each bat dies in one hit (here you pick them off one by one).",
+   "ask": [
+    "Do 3 bats solo feel right, or would you like more (or fewer) to swat?",
+    "Does his new arm (hanging at his side, then gripping and holding the head) read?"
+   ]
+  },
+  {
+   "file": "v0.277-king-group2.gif",
+   "title": "Skeleton King: bats with 2 players",
+   "version": "v0.277",
+   "date": "2026-11-30",
+   "tag": "Animation: Skeleton King",
+   "lane": "animation",
+   "note": "Same start with 2 players in the room: 4 bats (3 solo, +1 per extra player). Every boss that calls adds now scales the same way."
+  },
+  {
+   "file": "v0.277-king-deathbats.gif",
+   "title": "Skeleton King dies with bats still out",
+   "version": "v0.277",
+   "date": "2026-11-30",
+   "tag": "Animation: Skeleton King",
+   "lane": "animation",
+   "note": "The killing blow: the bats still alive fly back into his neck, his free hand sets the head back on, then he falls into his pile of bones. XP, loot and quest credit land at the blow, as before."
+  },
+  {
+   "file": "v0.277-king-deathclean.gif",
+   "title": "Skeleton King dies with every bat killed",
+   "version": "v0.277",
+   "date": "2026-11-30",
+   "tag": "Animation: Skeleton King",
+   "lane": "animation",
+   "note": "No bats left: none fly back. He puts his head back on and falls."
+  },
+  {
    "version": "v0.270",
    "date": "2026-11-29",
    "lane": "animation",
@@ -13,7 +53,8 @@
    "ask": [
     "Is the tell clear enough to see coming (hands to the head, glowing ribs, shudder, about 1.3 s)? Longer or shorter?",
     "Does the head rip read?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.270",
@@ -26,7 +67,8 @@
    "ask": [
     "Do the bats read as bats at game zoom?",
     "Swarm size: about right, fewer, or more?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.270",
@@ -38,7 +80,8 @@
    "note": "His own greatsword swing with the head off: same wind-up and timing as today, the head hanging from his left hand, the bats swooping round you.",
    "ask": [
     "Headless with the head in his hand: does that read, or would you rather he held it under his arm or up high?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.270",
@@ -59,7 +102,8 @@
    "note": "The bats swarm back in but he keeps the head in his hand and fights on headless for the rest of the fight.",
    "ask": [
     "Which ending: 1 (head back on) or 2 (fights on carrying it)?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.270",
@@ -71,7 +115,8 @@
    "note": "One bat for both: left the King's swarm bat (violet eyes, his eye-fire), right the crypt bat as a normal mob (red eyes). 9x6 pixels, seen from the front: two ear points, two eyes, wide wings with a jagged bottom edge, a white fang; a 6-step flap.",
    "ask": [
     "Crypt bats: red eyes like other monsters, or violet like the King's?"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.270-death-fall-warrior.gif",
@@ -84,7 +129,8 @@
    "ask": [
     "Does the fall read as dying (not tripping or sitting down)?",
     "Is the speed right (about 0.4 s to hit the ground), or should it be slower and heavier?"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.270-death-fall-wizard.gif",
@@ -96,7 +142,8 @@
    "note": "Same fall, built from the Wizard's own picture (hat, robe and staff all come along).",
    "ask": [
     "Lying flat is the standing picture turned on its back (every pixel kept). Does it read as a body on the ground, or would you like a flatter, hand-drawn side-on lie like the Monk's Feign Death (more work, one per class)?"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.270-death-fall-monk.gif",
@@ -117,7 +164,8 @@
    "note": "Same fall for the Ranger. The soul waits for the body to land, then rises up out of the chest and settles into its hover.",
    "ask": [
     "The soul rises out of the chest and then hovers over the body until you respawn. Good, or should it drift a step off the body once it's up?"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.270-death-fall-peer.gif",
@@ -129,7 +177,8 @@
    "note": "Filmed from a Druid's phone: another player (a Warrior) dies beside you. Same fall, the body stays lying where they fell, and their faint soul rises out of it. Before this, other players simply vanished when they died.",
    "ask": [
     "Should another player's body fade a little (like their faint soul) so it's clear they're not lying in Feign Death?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.270",
@@ -151,7 +200,8 @@
    "ask": [
     "Does the new bite read now?",
     "Legs down, a low lunge with the jaws clamping on your head: is that the look you wanted?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.270",
@@ -163,7 +213,8 @@
    "note": "The same frames, a little slower: wind-up 0.78 s, lunge 0.08 s, jaws held 0.22 s. Try it in game with ?gfslow on the address. Only Greyfang changes; his hits still land at the same moment.",
    "ask": [
     "Normal take or this slower one?"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.270-soul-two.gif",
@@ -175,7 +226,8 @@
    "note": "Real game, crossroads, level 9. You die, get up, walk on and die again before going back: both souls stay, each with its own XP and its own small light (no more replacing). Walking back you take each one, a moment apart, each with its own rush.",
    "ask": [
     "Keeping every soul: the safety cap is 20 souls (past that, the oldest one's XP joins the new soul, so nothing is ever lost). OK, or a smaller cap?"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.270-soul-tip.gif",
@@ -187,7 +239,8 @@
    "note": "Your first death that leaves a soul (level 6 and up) adds a pale-blue line to the death panel, once per character: \"You lost your soul. Go back to where you fell to reclaim it.\" It also goes in the chat log. Players who already had a soul before this update don't see it.",
    "ask": [
     "Is the wording right, or do you want it shorter?"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.270-soul-mark.gif",
@@ -200,7 +253,8 @@
    "ask": [
     "That smudge was the player's name. Keep the name over other players (now readable), or hide it?",
     "Little soul by the name: right size and brightness?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.267",

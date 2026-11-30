@@ -471,7 +471,8 @@ function authSendMobs(dt){authMobT-=dt;authRosterT-=dt;if(authMobT>0)return;auth
     live.forEach(m=>{const ns=m._ns||(m._ns={}),near=m.state==='chase'||dist(m,p)<SHARE.near;if(time-(ns[p.id]||-9)<(near?SHARE.fast:SHARE.slow)-0.01)return;ns[p.id]=time;
       l.push([m.nid,m.type,m.lv,m.gn||1,nr1(m.x),nr1(m.y),Math.ceil(m.hp),Math.round(m.maxhp),ST_CODE[m.state]||0,m.dir<0?-1:1,m.state==='chase'?targetId(victim(m)):0,m.near>0?1:0,
         nr1(m.root),nr1(m.snare),nr1(m.stun),nr1(m.mez),nr1(m.fear),nr1(m.aslow),m.chill||0,nr1(m.mark),
-        m.casting&&m.casting.dur?[String(m.casting.name||'').slice(0,20),nr1(m.casting.t),nr1(m.casting.dur)]:0])});
+        m.casting&&m.casting.dur?[String(m.casting.name||'').slice(0,20),nr1(m.casting.t),nr1(m.casting.dur)]:0,
+        m.kh?Math.max(0.1,nr1(m.kh.e)):0])}); // the Skeleton King's head-off clock (js/world.js kingHeadStart): 0 = head on
     if(l.length)netTo(p.id,{t:'m',l:l});if(roster)netTo(p.id,{t:'mr',l:live.map(m=>m.nid)})})}
 // Called from killMob (combat.js): everyone in the area gets the kill (their own XP and loot).
 function netKill(m,how){if(m.vanSent)return; // a vanish was sent the moment it started (world.js vanishMob)
@@ -567,7 +568,8 @@ function mirrorApply(e){if(!netGuestMirror()||charmIds.has(e[0]))return;let m=mi
   const H={root:e[12],snare:e[13],stun:e[14],mez:e[15],fear:e[16],aslow:e[17],chill:e[18],mark:e[19]}; // lost, discord, crack: only ever set by you here
   for(const k in H){m._h[k]=H[k];if(!(time-(m._mine[k]||-9)<SHARE.keep))m[k]=H[k];m._last[k]=m[k]||0}
   const cs=e[20];m.casting=Array.isArray(cs)?{name:String(cs[0]),t:+cs[1]||0,dur:+cs[2]||1,shown:1}:null; // the host's cast bar (display only here)
-  if(m.casting&&m._gspots&&m.casting.name==='Grasp of the Deep'){m.casting.spots=m._gspots;m.casting.grasp=1}} // the ripples on the ground
+  if(m.casting&&m._gspots&&m.casting.name==='Grasp of the Deep'){m.casting.spots=m._gspots;m.casting.grasp=1}
+  const kh=+e[21]||0;if(kh>0){if(!m.kh)m.kh={e:kh,bats:[]};else if(Math.abs(m.kh.e-kh)>0.5)m.kh.e=kh}else if(m.kh)m.kh=null} // the Skeleton King's head: the host's clock (your copy runs it between updates) // the ripples on the ground
 // Every guest frame (update.js): the mirror slides to where the host says, your own DoTs on it tick, timers run down.
 function mirrorTick(m,dt){
   if(tickDots(m,dt))return;

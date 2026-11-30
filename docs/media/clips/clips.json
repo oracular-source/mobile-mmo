@@ -6401,5 +6401,45 @@
   "file": "v0.275-horse-turning-druid.gif",
   "title": "Turning loop with the new back view",
   "note": "The same loop as before (east, straight down, shallow diagonal, steep up) with take 2 of the back view."
+ },
+ {
+  "file": "v0.277-king-full.gif",
+  "title": "Skeleton King: head off, bats out (real fight)",
+  "version": "v0.277",
+  "date": "2026-11-30",
+  "tag": "Animation: Skeleton King",
+  "lane": "animation",
+  "note": "The real fight now, filmed with the game's rules. He has a second arm now (hanging at his side); the sword never leaves his other hand. At half health the free hand grips his skull and rips it off, and 3 bone bats pour out of his neck (solo). He fights on headless, holding his head up high in the free hand while he keeps swinging. Each bat dies in one hit (here you pick them off one by one).",
+  "ask": [
+   "Do 3 bats solo feel right, or would you like more (or fewer) to swat?",
+   "Does his new arm (hanging at his side, then gripping and holding the head) read?"
+  ]
+ },
+ {
+  "file": "v0.277-king-group2.gif",
+  "title": "Skeleton King: bats with 2 players",
+  "version": "v0.277",
+  "date": "2026-11-30",
+  "tag": "Animation: Skeleton King",
+  "lane": "animation",
+  "note": "Same start with 2 players in the room: 4 bats (3 solo, +1 per extra player). Every boss that calls adds now scales the same way."
+ },
+ {
+  "file": "v0.277-king-deathbats.gif",
+  "title": "Skeleton King dies with bats still out",
+  "version": "v0.277",
+  "date": "2026-11-30",
+  "tag": "Animation: Skeleton King",
+  "lane": "animation",
+  "note": "The killing blow: the bats still alive fly back into his neck, his free hand sets the head back on, then he falls into his pile of bones. XP, loot and quest credit land at the blow, as before."
+ },
+ {
+  "file": "v0.277-king-deathclean.gif",
+  "title": "Skeleton King dies with every bat killed",
+  "version": "v0.277",
+  "date": "2026-11-30",
+  "tag": "Animation: Skeleton King",
+  "lane": "animation",
+  "note": "No bats left: none fly back. He puts his head back on and falls."
  }
 ]

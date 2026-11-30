@@ -72,6 +72,10 @@ const TYPES={
   summoner:{name:'a cult summoner',img:'summoner',reach:17,death:'flip',lv:[14,15],hp:46,hpl:18,dmg:2.6,dmgl:1.2,spd:27,aggro:56,armor:0,camp:1,
     cast:{name:'Cinder Lash',first:2,every:5,dur:1.2,range:90,x:1.5,col:'#ffb060'}},
   cwisp:{name:'a candle wisp',img:'cwisp',reach:13,lunge:6,death:'flip',lv:[15,15],hp:30,hpl:6,dmg:0,dmgl:0,spd:11,aggro:0,armor:0,float:1,drift:1,noxp:1},
+  // The Skeleton King's bats (owner, Nov 29, v0.277): at half health he rips off his head and they pour out of his neck.
+  // One hit kills one (owner, Nov 29 23:56: hp 1, any hit or area hit), low damage, they swoop round whoever he's fighting (swoop:1, js/world.js
+  // batSwoop). Part of the boss: no XP, no loot (noxp). death:'puff' = bursts into violet dust.
+  kbat:{name:'a bone bat',img:'kbat',reach:12,death:'puff',lv:[7,7],hp:1,hpl:0,dmg:0.6,dmgl:0.25,spd:40,aggro:90,undead:1,armor:0,swoop:1,noxp:1},
   boss1:{name:'the Skeleton King',img:'boss1',reach:19,death:'bones',deathHead:[5,0,13,10,24],lv:[7,7],hp:247,hpl:44,dmg:6.5,dmgl:2.4,spd:27,aggro:70,undead:1,armor:0.1,named:1,boss:1,zone:'Dungeon 1'}
 };
 // XP has three knobs (v0.34.1, owner Nov 19); tune these, never single mobs' XP or the XP-needed numbers:
@@ -109,6 +113,16 @@ const TOUGH_RANGE=[0.5,2];
 // Per extra player: +50% health, +8% damage (damage stops growing past 5 players: the healer covers the rest), no armor
 // step (it stacked on the health and made big groups slower than solo). Plus one extra monster per `extra` players at
 // every camp, pack and lone spawn (js/spawns.js groupExtras). Named and bosses get the health but no extra copies.
+// Boss adds scale with group size (owner, Nov 29 23:56; every boss and named that calls adds mid-fight): the solo count,
+// plus perPlayer for each extra player in the area (partyN, the same group count the spawns use). Groups are tuned for
+// about 5 players long term (cap 8 for now). Used by js/spawns.js bossAdds for the Skeleton King's bats, Old Gnawbone's
+// rats (and the Weeping Bride's dead, same code), and the Drowned Prior's risen dead. Malrec's candle wisps are a heal
+// to stop, not fighters, so they stay one per candle.
+const BOSS_ADDS={perPlayer:1};
+// The Skeleton King's bats (owner, Nov 29): how many pour out of his neck at half health when you're alone (bossAdds adds
+// one per extra player). atkX: their swoop-bite comes this many times slower than a normal mob's swing (MOBX.atk), so a
+// cloud of them nips rather than mauls. A knob for the balance pass later.
+const KING_BATS={solo:3,atkX:1.4};
 const GROUP_SCALE={hp:0.5,armor:0,armorCap:0.75,dmg:0.08,dmgMax:5,extra:2};
 // Group XP (v0.191, owner Nov 28: "split XP for groups, make it scale and make sense"). Each player's share of a kill's solo
 // XP, by players in the fight's area (index = players). Worked out so a player in a group levels a bit faster than alone,

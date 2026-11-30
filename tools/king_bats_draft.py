@@ -4,10 +4,10 @@
 At half health: the tell (he lets go of his planted greatsword, grips his crowned skull with both hands; violet light
 leaks between his ribs where the bats are stirring and his eye-fire flares; he shudders), the rip (the skull lifts off
 the neck, goes up overhead, then down into his left hand), bats pour out of the open neck. While they're out he is
-headless, carrying the head by its crown at his side (stand + his four attack frames, headless). Ending 1: the bats swarm
+headless, holding the head up high in his left hand (stand + his four attack frames, headless). Ending 1: the bats swarm
 back in and he sets the head back on (eye-fire flashes white as it settles). Ending 2: he fights on carrying it.
 The bat: 9x6, front-on (both eyes, two ear points, wide wings with a scalloped trailing edge), a 4-frame flap; the same
-bat is the crypt bat mob (red eyes) and the King's swarm (violet eyes, his eye-fire).
+bat is the crypt bat mob (violet eyes too, owner Nov 29 23:56) and the King's swarm (violet eyes, his eye-fire).
 
 Run:  python3 tools/king_bats_draft.py         -> js/data/king_fx.js (KING_FX) + out/king_fx_sheet.png (contact sheet)
       python3 tools/king_bats_draft.py --gif   -> also the bat close-up clip docs/media/clips/v0.268-king-bat-flap.gif
@@ -21,7 +21,42 @@ def load():
     pal = json.loads(re.search(r'\n  king:(\{.*?\}),?\n', s).group(1))
     i = s.index('const MOB_POSES='); j = s.index('\n', i)
     poses = json.loads(s[i + len('const MOB_POSES='):j].rstrip(';'))['boss1']
+    king = unarm_rows(king)
+    for n, oy in POSE_OY.items(): poses[n] = dict(poses[n], rows=unarm_rows(poses[n]['rows'], oy))
     return king, pal, poses
+
+# His second arm (owner, Nov 30 00:05): the King was drawn with only his sword arm; now his left arm hangs at his side in
+# every headed frame, a 1-px bone arm down the front edge of his cloak from under the collar's end to a three-finger hand
+# at his thigh. That free arm is the one that grips, rips and holds the head up; the sword never leaves his right hand.
+# ARM: (x, y, char) in the standing picture's rows; CLOAK: what was under it (to take the arm back off).
+ARM = [(3, 13, 'W'), (3, 14, 'w'), (3, 15, 'W'), (3, 16, 'W'), (3, 17, 'b'), (3, 18, 'W'), (3, 19, 'w'), (3, 20, 'W'), (3, 21, 'W'), (2, 22, 'w'), (4, 22, 'w')]
+CLOAK = dict(zip([(x, y) for x, y, c in ARM], 'qppppppQQpQ'))  # the same in all six of his pictures
+POSE_OY = {'wind': 12, 'smear': 10, 'hit': 0, 'rec': 0}  # rows the attack frames sit lower than the standing picture
+def _set(rows, x, y, c): rows[y] = rows[y][:x] + c + rows[y][x + 1:]
+def arm_rows(rows, oy=0):
+    rows = list(rows)
+    for x, y, c in ARM: _set(rows, x, y + oy, c)
+    return rows
+def unarm_rows(rows, oy=0):
+    rows = list(rows)
+    if rows[13 + oy][3] != 'W': return rows  # no arm on it yet
+    for (x, y), c in CLOAK.items(): _set(rows, x, y + oy, c)
+    return rows
+def hanging_arm(F, oy=0):
+    for x, y, c in ARM: F[(x, y + oy)] = c
+
+def patch_sprites():
+    """Puts the hanging arm on his normal pictures in js/data/sprites.js (standing, step, his four swings). Safe to rerun
+    (rerun it after tools/mob_attack_draft.py, which rewrites MOB_POSES)."""
+    path = os.path.join(ROOT, 'js/data/sprites.js'); s = open(path).read()
+    for k in ('king', 'kingstep'):
+        m = re.search(r'\n  ' + k + r':(\[.*?\]),?\n', s); g = json.loads(m.group(1))
+        s = s[:m.start(1)] + json.dumps(arm_rows(unarm_rows(g)), separators=(',', ':')) + s[m.end(1):]
+    i = s.index('const MOB_POSES=') + len('const MOB_POSES='); j = s.index('\n', i); body = s[i:j]; semi = body.endswith(';')
+    MP = json.loads(body.rstrip(';'))
+    for n, oy in POSE_OY.items(): MP['boss1'][n]['rows'] = arm_rows(unarm_rows(MP['boss1'][n]['rows'], oy), oy)
+    s = s[:i] + json.dumps(MP, separators=(',', ':')) + (';' if semi else '') + s[j:]
+    open(path, 'w').write(s)
 
 # A frame = dict {(x, y): char} in the standing picture's coordinates (x 0-23, y 0-28, ground row 28); it may reach
 # outside that box (the head carried at his side), and to_rows() works out ax/by so the body stays put.
@@ -108,16 +143,18 @@ def arms_up(F, top):  # both arms up, elbows a little out, hands holding the sku
     mid = (10 + top) // 2
     arm(F, [(3, 10), (2, mid), (4, top)], [(5, top), (5, top + 1)]); arm(F, [(19, 10), (20, mid), (18, top)], [(17, top), (17, top + 1)])
 
-# Carrying: his left arm hangs down outside the cloak, the hand round the crown's points; the head hangs beside his
-# knee, eye-fire still burning. Head drawn at dx=-11 (cols -6..6), crown top at row 15.
-CARRY_DX, CARRY_DY = -13, 14
+# Carrying (owner, v0.270 review: "hold his head up high, that would be funny"): his left arm goes up over his shoulder,
+# elbow a little out, and he holds the skull aloft on his palm, jaw resting on his fingers, eye-fire still burning, high
+# above the open neck like a trophy. Head drawn at dx=-12 (cols -7..5, out past his shoulder so the arm reads as an arm, not a long neck), jaw at row -3 (dy=-12), fingers curled up its sides; bob=1 drops head and hand
+# a pixel (he jiggles it).
+CARRY_DX, CARRY_DY = -12, -12
 def arm_carry(F, oy=0, dx=CARRY_DX, dy=CARRY_DY):
-    hx = 11 + dx  # the crown's middle point (col 11 in the head) = where the hand closes
-    arm(F, [(3, oy + 10), (1, oy + 11), (hx + 1, oy + dy - 1)], [(hx, oy + dy - 1), (hx - 1, oy + dy - 1), (hx, oy + dy)])
+    hx = 11 + dx; jaw = oy + dy + 9  # the jaw's middle and its bottom row
+    arm(F, [(3, oy + 10), (1, oy + 5), (hx, jaw + 2)], [(hx - 1, jaw + 1), (hx, jaw + 1), (hx + 1, jaw + 1), (hx - 2, jaw), (hx + 2, jaw)])
 
-def carried(base, H, oy=0, eyes=None, glow='V'):
+def carried(base, H, oy=0, eyes=None, glow='V', bob=0):
     F = dict(base); remove_head(F, oy); stump(F, oy, glow)
-    put_head(F, H, CARRY_DX, oy + CARRY_DY, eyes); arm_carry(F, oy)
+    put_head(F, H, CARRY_DX, oy + CARRY_DY + bob, eyes); arm_carry(F, oy, dy=CARRY_DY + bob)
     return F
 
 def build():
@@ -126,42 +163,38 @@ def build():
     FLARE = {'e': 'V', 'E': 'x'}   # eye-fire flaring (tell)
     WHITE = {'e': 'x', 'E': 'x'}   # the flash when the head goes back on
     out = {}
-    # --- tell ---
-    F = dict(S); free_sword_hand(F); arms_reach(F); rib_glow(F, 1); out['tell1'] = F
+    # --- tell: his free (left) arm comes up to the skull; the right hand never leaves the sword ---
+    F = dict(S); arm(F, [(3, 11), (0, 9), (3, 7)]); rib_glow(F, 1); out['tell1'] = F
     for k, (lv, ph, sh) in enumerate([(2, 0, 0), (3, 1, 1), (3, 2, -1)]):  # grip, then shudder with the glow building
-        F = dict(S); free_sword_hand(F); remove_head(F); put_head(F, H, 0, 0, FLARE); arms_grip(F); rib_glow(F, lv, ph)
-        if sh: F = {(x + sh, y): c for (x, y), c in F.items() if not (c in SWORD or (x >= 19 and y >= 10 and c in 'yoYk' and False))}
+        F = dict(S); remove_head(F); put_head(F, H, 0, 0, FLARE); arm(F, [(3, 11), (0, 8), (4, 6)], [(5, 6), (5, 7)]); rib_glow(F, lv, ph)
+        if sh: F = {(x + sh, y): c for (x, y), c in F.items() if c not in SWORD}
         out['tell%d' % (k + 2)] = F
-    # shaking moves the whole body a pixel, sword too: put the sword back where it was planted
+    # shaking moves the body a pixel; the sword stays planted and his hand stays on it
     for k in ('tell3', 'tell4'):
         F = out[k]
         for (x, y), c in S.items():
             if c in SWORD or (x >= 19 and 10 <= y <= 15): F[(x, y)] = c
-        free_sword_hand(F)
-    # --- rip ---
-    F = dict(S); free_sword_hand(F); remove_head(F); stump(F, 0, 'x'); put_head(F, H, 0, -4, FLARE); arms_grip(F, -4); rib_glow(F, 3, 0)
+    # --- rip: one-handed, the skull wrenched up off the neck, then out and up into the held-high pose ---
+    F = dict(S); remove_head(F); stump(F, 0, 'x'); put_head(F, H, 0, -4, FLARE); arm(F, [(3, 11), (0, 6), (4, 2)], [(5, 2), (5, 3)]); rib_glow(F, 3, 0)
     for y in range(6, 9): F[(11, y)] = 'x' if y % 2 else 'V'  # the glowing thread between jaw and neck
     out['rip1'] = F
-    F = dict(S); free_sword_hand(F); remove_head(F); stump(F, 0, 'x'); put_head(F, H, 0, -11, FLARE); arms_up(F, -6); rib_glow(F, 2, 1); out['rip2'] = F
-    # rip3: on its way down to his left side (half way)
-    F = dict(S); free_sword_hand(F); remove_head(F); stump(F, 0, 'x'); put_head(F, H, -9, 2, FLARE)
-    arm(F, [(3, 10), (-1, 7), (1, 1)], [(2, 1), (3, 1), (2, 2)])
-    rib_glow(F, 1, 0); out['rip3'] = F
+    F = dict(S); remove_head(F); stump(F, 0, 'x'); put_head(F, H, -5, -10, FLARE); arm(F, [(3, 11), (-1, 4), (0, -4)], [(0, -3), (1, -3), (-1, -3)]); rib_glow(F, 2, 1); out['rip2'] = F
+    F = dict(S); remove_head(F); stump(F, 0, 'x'); put_head(F, H, CARRY_DX, CARRY_DY + 1, FLARE); arm_carry(F, dy=CARRY_DY + 1); rib_glow(F, 1, 0); out['rip3'] = F
     # --- headless, carrying the head ---
     out['carry'] = carried(S, H)
-    out['carry2'] = carried(S, H, glow='v')  # the neck's glow flickers (and on the step frame)
+    out['carry2'] = carried(S, H, glow='v', bob=1)  # the neck's glow flickers and the held head jiggles down a pixel
     out['carrystep'] = carried(grid(json.loads(re.search(r'\n  kingstep:(\[.*?\]),?\n', open(os.path.join(ROOT, 'js/data/sprites.js')).read()).group(1))), H)
-    # headless attack frames: his own four, head off, carried at his side
+    # headless attack frames: his own four, head off, held up high
     offs = {'wind': 12, 'smear': 10, 'hit': 0, 'rec': 0}
     hpose = {}
     for n, oy in offs.items():
         P = poses[n]
         F = carried(grid(P['rows'], 0, -oy), H, 0)  # crown moved up to row 0: the body sits on the standing picture's rows
         r = to_rows(F); x0 = min(x for x, y in F); r['ax'] = P['ax'] - x0; hpose[n] = r
-    # --- ending 1: head goes back on ---
-    F = dict(S); free_sword_hand(F); remove_head(F); stump(F, 0, 'x'); put_head(F, H, 0, -8); arms_up(F, -3); out['on1'] = F
-    F = dict(S); free_sword_hand(F); remove_head(F); put_head(F, H, 0, -2, WHITE); arms_grip(F, -2); out['on2'] = F
-    F = dict(S); remove_head(F); put_head(F, H, 0, 0, WHITE); out['on3'] = F
+    # --- at his death: the free hand brings the head down and sets it back on, then the arm drops to his side ---
+    F = dict(S); remove_head(F); stump(F, 0, 'x'); put_head(F, H, -2, -7); arm(F, [(3, 11), (-1, 5), (1, 0)], [(2, 0), (3, 0), (1, 1)]); out['on1'] = F
+    F = dict(S); remove_head(F); put_head(F, H, 0, -2, WHITE); arm(F, [(3, 11), (0, 7), (4, 4)], [(5, 4), (5, 5)]); out['on2'] = F
+    F = dict(S); remove_head(F); put_head(F, H, 0, 0, WHITE); hanging_arm(F); out['on3'] = F
     frames = {k: to_rows(v) for k, v in out.items()}
     # attack frames keep their own ax (the lunge lines up with his normal swing); shift by the frame's own anchor
     for n in offs: frames['h' + n] = hpose[n]
@@ -179,7 +212,7 @@ BAT = {
 BAT_CYCLE = ['up', 'mid', 'flat', 'down', 'flat', 'mid']  # a flap loop: down-stroke and back up
 BAT_T = 0.06  # seconds per flap frame (about 2.8 flaps a second, a fast flutter)
 BAT_PAL = {'k': '#0b0a0f', 'd': '#2a2034', 'm': '#4a3660', 'n': '#7a62a0', 'f': '#e8e0d0'}
-BAT_EYES = {'swarm': '#d8b8ff', 'crypt': '#ff3b30'}
+BAT_EYES = {'swarm': '#d8b8ff', 'crypt': '#d8b8ff'}  # owner, Nov 29 23:56: violet for both (crypt bats match the King's)
 
 def write_js(frames, kpal):
     data = {'king': {'pal': kpal, 'f': frames,
@@ -229,6 +262,7 @@ def bat_gif(path, scale=8):
 
 if __name__ == '__main__':
     frames, kpal, _ = build()
+    patch_sprites()
     write_js(frames, kpal)
     sheet(frames, kpal, os.path.join(ROOT, 'out/king_fx_sheet.png'))
     if '--gif' in sys.argv: bat_gif(os.path.join(ROOT, 'docs/media/clips/v0.268-king-bat-flap.gif'))
