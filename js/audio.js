@@ -5,7 +5,7 @@
 // v0.257 (owner: v0.256 "sounds like Pong"): noise-led layers, material "modes" (ringing filters), soft distortion,
 // a shared short room echo (reverb) and a compressor, after docs/research/sound-design.md (synth section).
 let actx=null,amaster=null,anoise=null,arev=null;
-const sfxLive={},sfxLast={},sfxClimb={n:0,t:-9};let sfxTotal=0;
+const sfxLive={},sfxLast={};let sfxTotal=0;
 const sfxCurves={};
 function sfxOn(){const s=typeof settings!=='undefined'?settings:null;return !(s&&s.sound===false)&&!(typeof simState!=='undefined'&&simState.busy)}
 function sfxVol(){const s=typeof settings!=='undefined'?settings:null;return (s&&typeof s.sfxVol==='number'?s.sfxVol:70)/100}
@@ -61,7 +61,7 @@ function sfxBuildSound(ctx,nb,rv,master,R,now,pitch,vol,muffle){
     bus.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(out)}
   let end=now;R.layers.forEach(L=>{end=Math.max(end,sfxLayer(ctx,nb,L,now+(L.at||0),pitch*(L.p||1),vol,bus))});return end;
 }
-// Play a sound by name. o (optional): {pitch, vol, other: another player's sound (quiet + muffled), climb: step up CLIMB}.
+// Play a sound by name. o (optional): {pitch, vol, other: another player's sound (quiet + muffled)}.
 function sfx(name,o){
   o=o||{};const R=SOUNDS[name];if(!R||!sfxOn())return;audioWake();if(!actx||actx.state!=='running')return;
   const now=actx.currentTime;
@@ -70,15 +70,14 @@ function sfx(name,o){
   if((sfxLive[name]||0)>=(R.max||3)||sfxTotal>=SFX_LIMIT)return; // too many at once: drop it, don't queue it
   sfxLast[name]=now;
   let pitch=(o.pitch||1)*(1+(Math.random()*2-1)*(R.jit||0));
-  if(o.climb){sfxClimb.n=now-sfxClimb.t<=CLIMB.window?Math.min(sfxClimb.n+1,CLIMB.scale.length-1):0;sfxClimb.t=now;pitch*=CLIMB.scale[sfxClimb.n]}
   const vol=SFX_BASE*sfxVol()*(R.vol||1)*(o.vol||1)*(o.other?OTHERS.vol:1)*(1+(Math.random()*2-1)*0.1);
   const end=sfxBuildSound(actx,anoise,arev,amaster,R,now,pitch,vol,o.other?OTHERS.lp:0);
   sfxLive[name]=(sfxLive[name]||0)+1;sfxTotal++;
   setTimeout(()=>{sfxLive[name]--;sfxTotal--},(end-now)*1000+60);
 }
-// Your hit: the sound follows what you hit with (blade, blunt, fist); crits are heavier; climbs the scale when
-// Settings → Sound → Hits climb is on. Anything unknown sounds like a blade.
-function sfxHit(crit,w){const k=w==='blunt'||w==='fist'?w:'blade';sfx((crit?'crit_':'hit_')+k,{climb:typeof settings!=='undefined'&&settings.climb===true})}
+// Your hit: the sound follows what you hit with (blade, blunt, fist); crits are heavier. Anything unknown sounds like a
+// blade. (Hits that climbed a scale were tried and dropped, owner v0.265.)
+function sfxHit(crit,w){const k=w==='blunt'||w==='fist'?w:'blade';sfx((crit?'crit_':'hit_')+k)}
 // Was this hit a weapon swing that just went off (not a spell)? player.swing is the weapon move (js/anim.js).
 function sfxMelee(){const s=typeof player!=='undefined'&&player.swing;return !!(s&&s.wk&&time-s.t0<0.6)}
 // What you hit with, from the weapon move's kind (js/anim.js swingKind): fists punch; staffs, scepters, crooks, maces are blunt.

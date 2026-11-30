@@ -29,17 +29,17 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
 <div class="band">
-<p class="tag">Sound chat · round 4 · Nov 29</p>
-<h1>Hits, round 4</h1>
-<p>Your notes on round 3, and what changed: blade sounded like a stick breaking → now a smooth slicing swish with a soft thud and a faint metal shimmer. Blunt too deep next to the blade → higher, lighter, and as loud as the blade. Fist kept. Blade crit's ring sounded like bouncing off → ring gone, a bigger slice that lands twice. Blunt crit's ring liked but too much → shorter and quieter. Fist crit sounded blunt → deep thump gone, a bigger double slap.</p>
+<p class="tag">Sound chat · round 5 · Nov 29</p>
+<h1>Hits, round 5</h1>
+<p>Your notes on round 4: blade, blunt and the blade crit are good. Fist crit wasn't, and the blunt crit's ring was still too much. Changes: the fist crit is now built like the blade crit (the normal slap, bigger, landing twice), and the blunt crit's ring is just a faint touch. Climbing hits are gone.</p>
 <h2>The sounds (in the game now)</h2>
 <div class="board">
 <button data-s="hit_blade">Blade hit<small>slicing swish</small></button>
 <button data-s="hit_blunt">Blunt hit<small>lighter thump, wood knock</small></button>
 <button data-s="hit_fist">Fist hit<small>dry slap</small></button>
 <button data-s="crit_blade">Crit (blade)<small>big slice, lands twice</small></button>
-<button data-s="crit_blunt">Crit (blunt)<small>heavy, small ring</small></button>
-<button data-s="crit_fist">Crit (fist)<small>big double slap</small></button>
+<button data-s="crit_blunt">Crit (blunt)<small>heavy, faint ring</small></button>
+<button data-s="crit_fist">Crit (fist)<small>the slap, bigger, twice</small></button>
 <button data-s="hurt">Getting hit<small>unchanged</small></button>
 <button data-s="nope">Can't do that<small>unchanged</small></button>
 </div>
@@ -48,23 +48,15 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 <button data-run="crits">Three crits<small>back to back</small></button>
 </div>
 
-<h2>Hits that climb</h2>
-<p>Six blade hits in a row, plain then climbing.</p>
-<div class="pair">
-<button data-run="plain">Plain hits ×6<small>default</small></button>
-<button data-run="climb">Climbing hits ×6<small>steps up, then resets</small></button>
-</div>
-
 <div class="ask"><b>Questions</b>
 <ol>
-<li>Blade: does it read as a cut now?</li>
-<li>Blunt vs blade: even now?</li>
-<li>The three crits: closer?</li>
-<li>Climbing hits: On by default, Off, or drop it?</li>
+<li>Fist crit: better now?</li>
+<li>Blunt crit's ring: right amount?</li>
+<li>If the hits are done: on to monster sounds next (noticing you, dying)?</li>
 </ol></div>
 <p class="note">Settled: take B (made in code), button taps silent, strangers' hits faint when close. Parked: footsteps. Next: monster sounds, loot, spells, built on these.</p>
 </div>
-<script>window.sfxNoTap=true;var settings={sound:true,sfxVol:80,climb:false},player={x:0,y:0};</script>
+<script>window.sfxNoTap=true;var settings={sound:true,sfxVol:80},player={x:0,y:0};</script>
 <script>
 {
   // Load the game's own sound files: next to this page when published, from the repo folders when opened locally.
@@ -76,8 +68,6 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
   const runs={
     three:async()=>{for(const k of ['hit_blade','hit_blunt','hit_fist']){sfx(k);await wait(650)}},
     crits:async()=>{for(const k of ['crit_blade','crit_blunt','crit_fist']){sfx(k);await wait(800)}},
-    plain:async()=>{settings.climb=false;sfxClimb.t=-9;for(let i=0;i<6;i++){sfxHit(false);await wait(450)}},
-    climb:async()=>{settings.climb=true;sfxClimb.t=-9;for(let i=0;i<6;i++){sfxHit(false);await wait(450)}settings.climb=false},
     
   };
   document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;await go();

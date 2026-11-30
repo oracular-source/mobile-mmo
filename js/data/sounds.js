@@ -38,12 +38,16 @@ const SOUNDS={
   crit_blunt:{vol:1.13,rev:0.06,max:2,gap:0.05,jit:0.03,layers:[
     {wave:'sine',f0:210,f1:75,drop:0.05,dur:0.16,vol:0.8,drive:3},
     {wave:'impulse',hit:0.006,modes:[[270,10,0.11,0.4],[560,12,0.08,0.35],[940,14,0.06,0.3]]},
-    {wave:'impulse',ring:0.35,modes:[[1250,35,0.18,0.15],[1256,35,0.18,0.15]]},
+    {wave:'impulse',ring:0.1,modes:[[1250,35,0.12,0.1],[1256,35,0.12,0.1]]},
     {wave:'noise',lp:900,dur:0.05,vol:0.4},{wave:'noise',lp:900,dur:0.035,vol:0.3,at:0.025}]},
-  crit_fist:{vol:7,rev:0.04,max:2,gap:0.05,jit:0.04,layers:[
-    {wave:'noise',bp:2600,q:0.7,dur:0.014,vol:0.65},{wave:'noise',bp:2400,q:0.7,dur:0.012,vol:0.55,at:0.03},
-    {wave:'noise',bp:1000,q:1.2,dur:0.045,vol:0.5},
-    {wave:'noise',lp:400,dur:0.07,vol:0.45,drive:2}]},
+  // Fist crit, v0.265 (owner: didn't like it; liked how the blade crit is "similar to the blade"): the normal fist slap,
+  // bigger and a touch lower, landing twice.
+  crit_fist:{vol:10,rev:0.04,max:2,gap:0.05,jit:0.04,layers:[
+    {wave:'noise',bp:2300,q:0.7,dur:0.012,vol:0.6},
+    {wave:'noise',bp:800,q:1.2,dur:0.04,vol:0.45},
+    {wave:'noise',lp:280,dur:0.08,vol:0.55,drive:2},
+    {wave:'noise',bp:2100,q:0.7,dur:0.01,vol:0.45,at:0.03},
+    {wave:'noise',bp:750,q:1.2,dur:0.035,vol:0.35,at:0.03}]},
   // Something hits you: a muffled thud (nothing above ~2 kHz) with a faint breathy "oof", so it reads as "on you".
   hurt:{vol:1.6,rev:0.05,max:2,gap:0.08,jit:0.06,layers:[
     {wave:'noise',lp:1200,lp1:300,fdur:0.08,dur:0.15,vol:0.6},
@@ -55,9 +59,6 @@ const SOUNDS={
     {wave:'impulse',lp:2500,at:0.09,p:0.9,modes:[[380,25,0.06,0.35],[950,25,0.04,0.3]]},
     {wave:'noise',bp:600,q:3,dur:0.04,vol:0.1}]}
 };
-// Hits that climb (Settings → Sound, off by default): each hit within CLIMB.window s of the last steps one note up
-// this scale (a major pentatonic), then a pause starts it over.
-const CLIMB={window:2.5,scale:[1,9/8,5/4,3/2,5/3,2,9/4,5/2]};
 // Other players' sounds (owner, Nov 29: faint when close is right): quieter, muffled, and only within range.
 const OTHERS={vol:0.25,lp:900,range:6*16};
 const SFX_LIMIT=14; // at most this many sounds at once; extras are dropped, never queued

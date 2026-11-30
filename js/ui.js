@@ -350,7 +350,6 @@ function renderSettings(){
     grp('Sound')+
     seg('Sound','sound',[['true','On'],['false','Mute']])+
     seg('Effects volume','sfxVol',[[25,'25%'],[50,'50%'],[70,'70%'],[100,'100%']])+
-    seg('Hits climb in pitch','climb',[['false','Off'],['true','On']])+ // owner trying it (Nov 29): a run of hits steps up a scale
     grp('Display')+
     seg('Zoom (or pinch)','zoom',[[160,'Near'],[999,'Far']])+
     seg('Minimap','minimap',[['true','On'],['false','Off']])+
