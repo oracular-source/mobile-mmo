@@ -1,5 +1,30 @@
 # Sim results
 
+## Shaman INT: intX 2 → 1.5 (final balance pass, Nov 29, Code chat helper)
+**Math first.** Spell power = 1 + INT × 3% × intX. With no gear INT is 0, so intX changes nothing naked. Gear INT in the climb (3 seeds): ~2 at level 5, ~10 at level 10, ~16 at level 14 (~18 at Malrec). Spear Jab is melee (STR), so only the DoTs, totem and heal scale.
+
+| Level (INT) | intX 2 | intX 1.5 | intX 1 (every other class) |
+| --- | --- | --- | --- |
+| 5 (~2) | x1.12 | x1.09 | x1.06 |
+| 10 (~10) | x1.60 | x1.45 | x1.30 |
+| 14 (~16) | x1.96 | x1.72 | x1.48 |
+
+At level 14 the "double INT" is about a third of the Shaman's spell power (x1.96 vs x1.48); 1.5 halves that extra. It barely moves the climb, though: a DoT fight has a fixed part (the pull walking in, ticks every 3 s).
+
+**Climb** (`tools/climb.py --only shaman --seeds 3`, hours to Malrec with gear, 0 deaths everywhere; no gear 5.27 h, 3 seeds, same for every option):
+
+| Option | Side A | Side B | Mixed (A·B·A) | Gear speed-up |
+| --- | --- | --- | --- | --- |
+| Keep 2 (today) | 4.26 | 4.27 | 4.33 | 19% |
+| **1.5 (picked)** | **4.44** | **4.40** | **4.48** | **16%** |
+| 1 (reference) | 4.61 | 4.57 | | 13% |
+
+Option "1.5 plus a small base tweak" not needed: 1.5 alone lands on the ~4.5 h median, and a base tweak would speed up the no-gear Shaman, already the fastest naked class (5.3 h vs 7+ for most).
+
+**Monastery with kit** (`tools/dungeon.py --kit`, level 15, one seed): intX 2: A 5.4 min (Malrec W47s), B 5.7 (W49s), mixed 5.6 (W43s). intX 1.5: A 5.7 (W51s), B 5.9 (W55s), mixed 5.9 (W55s). No deaths, every named beaten. Naked level 15: 9.0 min both (unchanged). Sim baseline unchanged (check.py passes).
+
+**Level 10+ choices:** A, B and the mixed pick land within 0.1 h of each other in the climb and 0.3 min in the monastery: no side is a trap. They still barely differ (the bot kites, so Torpor's attack slow rarely matters).
+
 ## Tighter balance part 1: pets and DoTs crit, pets get full INT (v0.213, Nov 28, balance chat)
 `python3 tools/climb.py --nogear-off --forks a|b` (one run each) plus naked runs for the pet/DoT classes, and `tools/dungeon.py --kit --forks ab` for the level 10+ choices. Target band (owner picked): every class within about ±20% of the median climb time with gear.
 
