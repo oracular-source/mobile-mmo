@@ -175,7 +175,8 @@ function mkRags(id,wid,lk,off,ol){
   // v0.68: the hand-drawn 15x18 look when there is one (all 14 classes); the 20x24 shrink below stays as a fallback.
   // Nov 27 (character lane): the approved draft 2 body with attack poses, built by tools/player_frames.py.
   // Owner (Nov 28): with no weapon, the empty-hand frames (e: arm hanging at the side, fists on strikes) replace the cut ones.
-  const pfA=PLAYER15[id],ek=pfA&&[(off||'')+(wid?'':'e'),off||null,!wid?'e':null].find(k=>k&&pfA[k]),eh=ek?pfA[ek]:null,pf0=eh?Object.assign({},pfA,eh,{p:Object.assign({},pfA.p,eh.p),pg:Object.assign({},pfA.pg,eh.pg)}):pfA;if(pf0){const D=r=>dress(r,id,lk),pf=lk?Object.assign({},pf0,{s:D(pf0.s),a:D(pf0.a),b:D(pf0.b),p:Object.fromEntries(Object.entries(pf0.p).map(([k,v])=>[k,v.map(D)]))}):pf0;const pal=Object.assign({},RAG15_COMMON,pf.c,dressPal(id,lk));
+  // castDraftPf: the ?cast draft adds its frames as pose cx (js/anim.js); without ?cast it hands the entry back unchanged.
+  const pfA=PLAYER15[id],ek=pfA&&[(off||'')+(wid?'':'e'),off||null,!wid?'e':null].find(k=>k&&pfA[k]),eh=ek?pfA[ek]:null,pf0=castDraftPf(id,eh?Object.assign({},pfA,eh,{p:Object.assign({},pfA.p,eh.p),pg:Object.assign({},pfA.pg,eh.pg)}):pfA,wid);if(pf0){const D=r=>dress(r,id,lk),pf=lk?Object.assign({},pf0,{s:D(pf0.s),a:D(pf0.a),b:D(pf0.b),p:Object.fromEntries(Object.entries(pf0.p).map(([k,v])=>[k,v.map(D)]))}):pf0;const pal=Object.assign({},RAG15_COMMON,pf.c,dressPal(id,lk));
     if(id==='bard'&&ol&&(off==='L'||off==='B'))Object.assign(pal,ol[0]==='p'?OFFHAND_LUTE_PINK:OFFHAND_LUTE[+ol]||OFFHAND_LUTE[1]); // calm lute ladder (owner, Nov 28)
     const mid=pf.s[0].length>>1,h0=gridHand(pf.s,mid),fix=id==='magician'?h0:null, // the Magician's book stays put while he casts
       oh=pf.oh,ohf=q=>{if(oh){q.hand=[oh[0],oh[1]];q.turn=oh[2]||0}return q}, // oh: where the off-hand item hangs when standing (the Rogue's near hand)
@@ -320,7 +321,7 @@ function armed(im,pf,cls,wid){const type=ITEMS[wid].wt,look=ITEMS[wid].look,T=WE
     // tip: the top of the weapon (grip spot moved up by the grip row; poses hold it upright), where the channel glow sits
     // head: where the weapon's head really is at its angle (the gleam and tip impacts use it, owner v0.210)
     // a leaning staff on a cast (the Magician, 20 degrees): the channel glow follows its top
-    const dy=m?a.h-p.im.h-(a.by||0):0,tp=m&&weaponTop(k==='cast'?(m[2]||0):0,L[1],ln,L[0]),hd=m&&weaponTop(m[2]||0,L[1],ln,L[0]);
+    const dy=m?a.h-p.im.h-(a.by||0):0,tp=m&&weaponTop(k==='cast'||k==='cx'?(m[2]||0):0,L[1],ln,L[0]),hd=m&&weaponTop(m[2]||0,L[1],ln,L[0]);
     return{im:a,ax:p.ax+(a.pad||0),tip:m?[m[0]+(a.pad||0)+tp[0],m[1]+dy+tp[1]]:null,head:m?[m[0]+(a.pad||0)+hd[0],m[1]+dy+hd[1]]:null,legs:p.legs.map(l=>withWeapon(l,m,wp,bw,ln,fr,wpN))}})});
   return o}
 // Walk cycle for pictures that have step frames: stand, left foot up, stand, right foot up (body rises on steps).
@@ -684,12 +685,13 @@ function render(){
       // Channel glow (character lane, owner Nov 27): a spell with a cast time charges at the staff tip (or the hand, or in
       // front of the body for classes with no cast pose); js/anim.js castGlowDraw draws it and the light pool grows with it.
       const fl0=player.flash,flE=fl0?time-fl0.t0:9;if(flE>=FLASH_T||player.cast)player.flash=null;
-      const ga=player.cast&&!player.cast.a.melee?player.cast.a:player.flash?player.flash.a:null;
+      const cdg=player.cast?null:castDraftGlow(); // ?cast draft: the glow follows the raise, hold and release (js/anim.js)
+      const ga=player.cast&&!player.cast.a.melee?player.cast.a:cdg!=null?player.pose.cd.a:player.flash?player.flash.a:null;
       if(ga&&!player.sit){let tx,ty;
         if(pp&&pp.tip){const im=moving&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(player.x)-(player.dir<0?im.w-1-pp.ax:pp.ax),dy=Math.round(player.y+1)-im.h+(pp.by||0)+(im.by||0);
           tx=player.dir<0?dx+im.w-1-pp.tip[0]:dx+pp.tip[0];ty=dy+pp.tip[1]}
         else{tx=Math.round(player.x)+player.dir*6;ty=Math.round(player.y)-10}
-        player.castTip={x:tx,y:ty,p:player.cast?Math.min(1,player.cast.time/ga.cast):1-flE/FLASH_T,col:ga.col,tier:glowTier(ga)}}
+        player.castTip={x:tx,y:ty,p:player.cast?Math.min(1,player.cast.time/ga.cast):cdg!=null?cdg:1-flE/FLASH_T,col:ga.col,tier:glowTier(ga)}}
       // Weapon aura on a basic attack (js/anim.js auraDraw): at the weapon's tip in the pose, or the fist / in front of the body.
       // Where the weapon's tip is in this pose frame: impacts that land at the tip (rapier, mace) read it (js/anim.js impDraw).
       player.poseTip=null;const ph=pp&&(pp.head||pp.tip);if(ph&&!player.sit){const im=moving&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(player.x)-(player.dir<0?im.w-1-pp.ax:pp.ax),dy=Math.round(player.y+1)-im.h+(pp.by||0)+(im.by||0);

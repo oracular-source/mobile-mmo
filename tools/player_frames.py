@@ -165,15 +165,16 @@ SHIFT={'rogue':1,'monk':1}  # strike frames that step one pixel forward (body dr
 # Shared melee stance (owner, v0.237 notes: "put it in for real, legs spread apart a little more"). Every melee strike
 # frame stands wide: the front leg steps forward and the back leg braces back, sized by leg length, never squashed or cut
 # (each leg row slides sideways whole, the outline is drawn after). STANCE_STEP[leg rows] = (front leg, back leg) sideways
-# offsets per leg row, top to bottom: 2-row legs (Cleric, Shaman under their robes) just the boots, a pixel each way;
+# offsets per leg row, top to bottom: 2-row legs (Cleric, Shaman under their robes) step 2 px each way at the boots, the
+# leg above them 1 px so the slant stays joined (owner, v0.241: 1 px didn't read as a step; ease-in frames 1 px at the boots);
 # 3-row legs (Bard) and 4-row legs (knights, Monk) slant out on a clean 1:1 / 1:2 line to two pixels forward and one back.
 # The strike legs go under the strike frame's hips (sh = its body shift), so a frame whose upper body is drawn a column
 # forward no longer leaves the legs sliding back a pixel (the Paladin's v0.237 fix, now the Warrior and Shadow Knight too).
 # Wind-up (and the Cleric's pass) frames ease in: half the step (STANCE_EASE), so the strike doesn't pop. The Rogue keeps
 # his own lunge (owner likes it); the Warrior's thrust (skill) takes the shared stance too.
 STANCE_IDS=('warrior','paladin','shadowknight','monk','bard','cleric','shaman')
-STANCE_STEP={2:([0,1],[0,-1]),3:([0,1,2],[0,0,-1]),4:([0,1,1,2],[0,0,-1,-1])}
-STANCE_EASE={2:([0,0],[0,0]),3:([0,0,1],[0,0,0]),4:([0,0,1,1],[0,0,0,0])}
+STANCE_STEP={2:([1,2],[-1,-2]),3:([0,1,2],[0,0,-1]),4:([0,1,1,2],[0,0,-1,-1])}
+STANCE_EASE={2:([0,1],[0,-1]),3:([0,0,1],[0,0,0]),4:([0,0,1,1],[0,0,0,0])}
 def leg_rows(stand):
     """How many rows at the bottom of a standing fill frame are legs (boot and leg pixels in columns 0-10, no tunic)."""
     n=0

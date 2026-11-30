@@ -31,7 +31,7 @@ const TYPES={
   boar:{name:'a thornback boar',img:'boar',reach:22,lunge:2,death:'flip',lv:[8,11],hp:56,hpl:23,dmg:3.5,dmgl:1.65,spd:27,aggro:44,armor:0.15,charge:1},
   // Greyfang (named, 11): walks a loop round the middle of the wood with two pack wolves (route on the map). howl = when it's pulled,
   // its whole pack comes from much farther off. Never flees. No summon key: it comes back on its own timer.
-  greyfang:{name:'Greyfang',img:'greyfang',reach:29,lunge:1,death:'flip',lv:[11,11],hp:138,hpl:34,dmg:4.9,dmgl:1.95,spd:34,bite:1,aggro:60,armor:0.1,named:1,howl:1,zone:'Wolfwood'},
+  greyfang:{name:'Greyfang',img:'greyfang',reach:29,death:'flip',lv:[11,11],hp:138,hpl:34,dmg:4.9,dmgl:1.95,spd:34,bite:1,aggro:60,armor:0.1,named:1,howl:1,zone:'Wolfwood'},
   // Old Scar (rare, 11): an old one-eyed wolf, alone, hits hard.
   oldscar:{name:'Old Scar',img:'oldscar',reach:22,lunge:2,death:'flip',lv:[11,11],hp:112,hpl:32,dmg:5.6,dmgl:2.1,spd:36,bite:1,aggro:56,armor:0.05,rare:1,zone:'Wolfwood'},
   // Ruined Chapel grounds (v0.62, levels 10-14). camp = fen cultists standing within 3 tiles of one another fight as one camp, and

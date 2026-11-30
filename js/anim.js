@@ -304,6 +304,13 @@ function fxDrawLit(){
 // a little flair to start (a thin swipe arc for area swings, a short thrust streak and a few sparks for single hits), and
 // it can grow bigger and more dramatic later on. Spell looks stay as they are (the Spells lane owns those).
 const PPOSE={main:[0.07,0.16],skill:[0.09,0.2],cast:[0.08,0.18]}; // seconds: wind-up, strike
+// ?punch (DRAFT, Art lane Nov 29; ?punch=b for take B): PUNCH15 (tools/punch_draft.py) is merged over PLAYER15 so the
+// bare-handed Rogue's Stab is a one-two (take A: cross then a jab at head height; B: cross then an uppercut) and the Monk's
+// main punch cycles three punches (straight, low body shot, off-hand cross with the scroll). Without ?punch: unchanged.
+const PUNCH_DRAFT=/[?&]punch(=|&|$)/.test(location.search),PUNCH_B=/[?&]punch=b/.test(location.search);
+(function(){if(!PUNCH_DRAFT||typeof PUNCH15==='undefined')return;
+  const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v),merge=(a,b)=>{Object.keys(b).forEach(k=>{if(isObj(a[k])&&isObj(b[k]))merge(a[k],b[k]);else a[k]=b[k]})};
+  Object.keys(PUNCH15).forEach(c=>{if(PLAYER15[c])merge(PLAYER15[c],PUNCH15[c])})})();
 const RSHOT=[0.13,0.16]; // a Ranger's bow shot: a longer draw so it can be seen, then the release (looks only; the hit is the same)
 function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.poses;if(!P)return;
   const main=a===ABI[loadout[0]],phys=(a.melee||a.shot)&&(a.tgt||a.kind==='cleave'); // weapon moves that hit enemies (not Bandage)
@@ -314,14 +321,17 @@ function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.pos
   if(phys)k=!main&&P.skill?'skill':P.main?'main':null;
   else if(P.cast)k='cast';
   if(phys&&a.id==='stab'&&P.dbl)k='dbl'; // the Rogue's Stab: the far hand stabs forward with the main dagger, then the near hand stabs diagonally down with the off-hand item (owner, Nov 29)
+  if(PUNCH_DRAFT&&k==='dbl'&&!weaponShown()&&!offLook(CLS,inv.equip.offhand)&&P.pdbl)k=PUNCH_B?'pdblb':'pdbl'; // ?punch: bare-handed one-two
+  if(PUNCH_DRAFT&&k==='main'&&main&&CLS==='monk'&&P.m2){const c=(player.combo||0)%3;player.combo=c+1;k=['main','m2','m3'][c]} // ?punch: Monk combo, one punch per swing in turn
   if(!k)return;
+  if(k==='cast'&&!a.melee&&castDraftPose(a,P))return; // ?cast draft: raise, hold, release (looks only)
   if(phys)player.fightT=time; // the Bard slings his lute on his back while he fights (render.js offKey)
   player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:poseT(CLS,k)};
   // Weapon aura in the class colour on every weapon hit, never bare-handed (owner, Nov 28); no aura on the Bard's rapier
   // draw (at his hip it read as a red orb). How big it gleams is set a moment later by the hit itself (swingHit).
   if(WEAPON_GLOW&&phys&&!(a.beam&&!a.shot)&&weaponShown()&&CLS!=='bard'){const T=player.pose.T||PPOSE[k];player.aura={t0:time,tier:0,w:T[0]}} // w: the wind-up; the glow only shows from the strike on (owner, v0.210)
   if(phys){const T=player.pose.T||PPOSE[k],at=poseHits(CLS,k,T);player.swing={t0:time,wk:swingKind(a),del:at[0]+(a.shot&&hasBow()?ARROW_T:0),at:at,hits:[]};
-    if(k==='dbl')player.swing.wk2=offLook(CLS,inv.equip.offhand)?'dagger':'fist'} // the down stab is the near hand: its off-hand dagger nicks, an empty fist puffs (Art v0.238)
+    if(k==='pdbl'||k==='pdblb')player.swing.wk2='fist';else if(k==='dbl')player.swing.wk2=offLook(CLS,inv.equip.offhand)?'dagger':'fist'} // the down stab is the near hand: its off-hand dagger nicks, an empty fist puffs (Art v0.238)
   if(k==='cast'&&!(a.cast>0)&&!a.melee)player.flash={a:a,t0:time}; // instant spell: a short glow at the staff tip, sized by its mana
   if(main||!a.melee||bareHanded())return; // plain main attack; spells keep their own looks; bare-handed punches stay plain (owner, Nov 28)
   // Ability flair, small for now.
@@ -331,10 +341,12 @@ function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.pos
 // The frame to draw right now ({im, ax}) or null for the normal standing/walking body. Spells with a cast time hold the
 // cast pose for the whole cast.
 function playerPose(img){const P=img&&img.poses;if(!P)return null;
+  if(player.cast&&P.cx&&!player.cast.a.melee)return P.cx[castDraftHold(player.cast.time,player.cast.time/player.cast.a.cast)]; // ?cast draft
   if(player.cast&&P.cast)return P.cast[1];
   const p=player.pose;if(!p||!P[p.k])return null;const T=p.T||PPOSE[p.k];let e=time-p.t0,i=0;
   if(e<0){player.pose=null;return null}
   while(i<T.length&&e>=T[i]){e-=T[i];i++} // most poses are two frames (wind-up, strike); the double stab and the Cleric's swat have more
+  if(p.fi){if(i>=T.length){player.pose=null;return null}const f=p.fi[i];return P[p.k][f<0?castDraftHold(CASTD.raise+e,e/T[i]):f]} // ?cast draft: frame list, -1 = the living hold
   if(i>=T.length||!P[p.k][i]){player.pose=null;return null}
   return P[p.k][i]}
 // Pose timing: two-frame poses use PPOSE; poses with more frames carry their own seconds per frame and which frames land
@@ -343,6 +355,34 @@ function playerPose(img){const P=img&&img.poses;if(!P)return null;
 // hand down) lands at [0.06, 0.48], so Stab's second hit comes 0.42 s after the first (beat).
 function poseT(cls,k){const d=PLAYER15[cls];return d&&d.t&&d.t[k]||null}
 function poseHits(cls,k,T){const d=PLAYER15[cls],h=d&&d.hit&&d.hit[k];if(!h)return[T[0]];return h.map(i=>T.slice(0,i).reduce((a,b)=>a+b,0))}
+// ---------- Cast hold DRAFT (Art, owner Nov 29: "they don't hold up their staff long enough for spells"; only with ?cast) ----------
+// Looks only: cast times, the sim and every roll are unchanged. Robe casters (frames from tools/cast_hold_draft.py, pose 'cx':
+// 0 raise, 1 hold A, 2 hold B, 3 release with the staff tilted forward) raise into the cast, hold it with a slow one-pixel
+// pump of the staff (A/B, quicker in the last quarter of the bar), then release as the spell goes off and ease back down.
+// Bolt spells release by tipping the staff toward the target (the bolt leaves then); heals, buffs and summons release
+// with the staff pumped high and the glow flaring. Instant spells get the same raise, a short hold sized by mana (CASTD.hold
+// by glowTier) and the release, so they no longer flicker (about 0.4-0.5 s). Classes with no cast pose (knights, Bard)
+// keep today's look.
+const CAST_DRAFT=typeof location!=='undefined'&&/[?&]cast(&|=1|$)/.test(location.search);
+const CASTD={raise:0.07,hold:[0.12,0.18,0.24],rel:0.11,follow:0.09,pump:[0.3,0.15]}; // seconds
+// Merge the draft frames into a class's PLAYER15 entry as pose 'cx' (render.js mkRags).
+// With no weapon (owner, Nov 29: one hand glowed while the other still gripped a staff that isn't there) the bare set (e)
+// opens the staff hand.
+function castDraftPf(id,pf,wid){let F=typeof CAST_DRAFT_FRAMES!=='undefined'&&CAST_DRAFT_FRAMES[id];
+  if(!CAST_DRAFT||!F||!pf||!pf.p||!pf.p.cast)return pf;if(!wid)F=F.e;
+  return Object.assign({},pf,{p:Object.assign({},pf.p,{cx:F.p}),x:Object.assign({},pf.x,{cx:F.x}),pg:Object.assign({},pf.pg,{cx:F.pg}),lean:Object.assign({},pf.lean||{},{cx:[2,2,2,2]})})}
+// Which frame while charging: the raise for its first moment, then hold A / hold B swapping (q: how far along, 0-1).
+function castDraftHold(e,q){if(e<CASTD.raise)return 0;const T=q>0.75?CASTD.pump[1]:CASTD.pump[0];return 1+Math.floor((e-CASTD.raise)/T)%2}
+// The pose when a spell goes off. A cast-time spell has held through its bar, so it goes straight to the release.
+function castDraftPose(a,P){if(!CAST_DRAFT||!P.cx)return false;const bolt=isSpellBolt(a),rf=bolt?3:2,h=CASTD.hold[glowTier(a)];
+  if(a.cast>0)player.pose={k:'cx',t0:time,T:[CASTD.rel,CASTD.follow],fi:[rf,0],rel:0,cd:{a:a,bolt:bolt,r:0}};
+  else player.pose={k:'cx',t0:time,T:[CASTD.raise,h,CASTD.rel,CASTD.follow],fi:[0,-1,rf,0],rel:CASTD.raise+h,cd:{a:a,bolt:bolt,r:CASTD.raise+h}};
+  player.flash=null;return true}
+// The staff-tip glow during the draft pose: builds through the raise and hold, holds at full on the release (a bolt takes
+// it with it after a moment; a heal's flare stays through the release) and fades on the way down. null = no glow.
+function castDraftGlow(){const p=player.pose;if(!p||p.k!=="cx"||!p.cd)return null;const r=p.cd.r;let e=time-p.t0;
+  if(e<r)return 0.3+0.7*e/r;e-=r;if(p.cd.bolt)return e<0.05?1:null;
+  if(e<CASTD.rel)return 1;e-=CASTD.rel;return e<CASTD.follow?1-e/CASTD.follow:null}
 // Channel glow (character lane, owner Nov 27): while a spell with a cast time charges, light gathers at the staff tip in the
 // spell's colour and grows as the bar fills (a soft glow and a bright core that becomes a small cross past half), and render.js grows a light pool around it. Instant spells keep the quick lift. Small to start; can grow later.
 const CGLOW={};
@@ -502,7 +542,7 @@ let boltNew=null; // the bolt made by the spell going off right now (boltHold ta
 function boltAim(m){if(!m.def)return{x:m.x,y:m.y-6};const img=IMG[m.def.img],h=(img&&img.h)||14;return{x:m.x,y:m.y+1-Math.round(h/2)-(m.def.float?5:0)}}
 function isSpellBolt(a){return !!(a&&a.beam&&!a.melee&&!a.shot&&!a.bow)}
 // src: who casts (you, or another player's figure), m: the target (a mob, or a fixed {x,y}). Returns the bolt or null.
-function spellBolt(src,m,col,tier){if(logMute||!m)return null;const P=src.pose,del=P&&P.k==='cast'&&P.t0===time?(P.T||PPOSE.cast)[0]:0;
+function spellBolt(src,m,col,tier){if(logMute||!m)return null;const P=src.pose,del=P&&P.t0===time?(P.k==='cast'?(P.T||PPOSE.cast)[0]:P.k==='cx'?P.rel:0):0; // cx: the ?cast draft's release
   const f={k:'sbolt',src:src,m:m,col:col,tier:tier||0,t:-del,life:9,hold:[],holdF:[],mx:m.x,my:m.y,sx:src.x,sy:src.y,k0:parts.length,f0:floats.length,z:zoneId};fxo.push(f);return f}
 // Called right after the spell's own effects: the sparks it just made around the target go into the bolt until it lands.
 function boltHold(){const f=boltNew;boltNew=null;if(!f||f.go)return;const m=f.m,img=m.def&&IMG[m.def.img],h=(img&&img.h)||14;

@@ -2,7 +2,7 @@
 
 **Read this first.** Updated and copied to the claude.ai Project on every push, so a chat that can't reach GitHub yet still knows the current state. Detail lives in `docs/board.md` (Now has each chat's list, top to bottom).
 
-**Live version: v0.241** (Nov 29, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.242** (Nov 29, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
@@ -12,10 +12,11 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
 | **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | (1) Rogue Stab hits twice ✅ v0.238; Smite/Turn Undead on any mob ✅ v0.239; Auto on rooted mobs setting ✅ v0.240; **quest line first build** ✅ v0.241 (Wizard's orb, 5 steps with side tasks, 3/4 level each; the owner's timed run tunes `QUEST_XP`); (later) **final balance pass** at the end of Zone 1 work: even out the Wizard, mixed level 10+ picks; (2) mounts: v0.223 shipped and owner OK'd; (3) balance gaps: v0.225 shipped (owner to look at the Balance showcase). Waiting on owner: two-phone test, timed climb, borders walk. Parked: items, skill tree build, optimization, server |
-| **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | v0.240 shipped all six v0.237 notes; 7 questions on the Animation lane showcase. Next: (1) Gnawbone's feet (stray green/brown pixels); (2) spell casts hold the staff up longer with a little flavour (before/after clips first); (3) north/south views, horses first (then the wolf family; player back view only if wanted); then owner's pick |
+| **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | v0.242 shipped the owner's v0.240 answers (Greyfang bites your face, Stab numbers on the blows, Cleric/Shaman 2-px step, no CRIT! word) plus two drafts: `?cast` (cast hold, open palms bare-handed) and `?punch` (Rogue one-two, Monk combo); 8 questions on the Animation lane showcase. Next: (1) build the drafts from his answers; (2) attack timing pass (long wind-up, fast strike, very short hold on the hit); (3) north/south views, horses first; then owner's pick. Gnawbone's feet checked: fine, parked |
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him | Next: the **quest line** is built (v0.241): wizard's lines and XP to review after the timed run; play-note checklist on the board (Now → Desk): gear looks, no glow on physical hits, enemy attacks, time to Malrec, blues per hour, mount speed, borders, Bellringer freeze |
 
 ## Last shipped (Nov 28–29)
+- v0.242 Art round: Greyfang bites your face, Stab numbers land on the blows, Cleric/Shaman boots step 2 px, no CRIT! word; drafts `?cast` (cast hold) and `?punch` (Rogue one-two, Monk combo)
 - v0.241 the wizard's quest line: 5 steps (boss + side task), turned in at the orb, map marker
 - v0.240 Settings → Auto on rooted mobs (Hit them / Wait); Auto waits on sleeping mobs and resumes when they wake
 - v0.240 Art round: Rogue lift with no spin + impact on the second Stab hit, shared melee stance in for real and wider (Warrior/SK planted), Greyfang bites from in front, bold crits with no "!", corpse hands in the game with a near-black pit

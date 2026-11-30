@@ -10,7 +10,8 @@ second run gives the same result.
      and shoulder are whole again.
   2. Greyfang: his wind-up was his standing picture one row lower for 0.16 s, so the bite came out of nowhere. Now (like
      Gnawbone's): wind-up 0.3 s, head drawn back and down with the jaws opening; smear: lunging with the jaws wide;
-     hit: jaws snapped shut, head down onto you; recover.
+     hit: jaws snapped shut, head down onto you; recover. v0.241: the jaws gape around your head on the
+     smear and the head comes down so they shut across your face (hit 5 px onto you).
   3. Old Scar's rend (every third bite): frames 3-5 slid his back half up and down against his front half, so he looked
      split in two. Now the whole body tugs back and forth as one piece (the clamped bite picture moved whole), with the
      blood drops kept.
@@ -160,12 +161,21 @@ def close_belly(rows,c0=14,c1=24,r0=11,r1=14):
     for r in range(r0,r1+1):
       if g.get(r,c) not in '.k' and g.get(r+1,c)=='.':g.set(r+1,c,'k')
   return [''.join(x) for x in g.g]
+SM_STRETCH,SM_LIFT=3,3   # smear: neck stretch, front lift
+HT_STRETCH,HT_LIFT,HT_DIP,HT_DOWN,HT_NECK=6,2,(39,40,-1),2,30    # hit: neck stretch, front lift, muzzle dip (from col, full col, rows), head brought down
+TOP=4   # blank rows added above every Greyfang attack frame, so the lifted front and head have room to rise
+def top(rows,n=TOP):return ['.'*len(rows[0])]*n+rows
+def untop(rows):
+  "Drop blank rows at the top (frames stand on their bottom row, so this moves nothing on screen)."
+  while rows and not rows[0].strip('.'):rows=rows[1:]
+  return rows
 def gf_frames():
-  """Greyfang's bite (owner, Nov 29: "reads as a nose boop; he must get closer and bite the face/neck"). Wind-up as before
-  (crouched, head back, jaws opening); smear: he springs, front lifting off the ground, neck stretched, jaws wide; hit: up
-  at you, forelegs raised in front of you, neck at full stretch and the jaws clamped shut at your neck and face, landing
-  at the old v0.229 bite spot (3 px onto you, never 7 px on top of you); recover: dropping back onto all fours."""
-  I=wolf_idle('greyfang');W=len(I[0]);ax=W>>1
+  """Greyfang's bite. v0.240 (owner: "reads as a nose boop; he must get closer and bite the face/neck") brought him in front
+  of you; v0.241 (owner, Nov 29: "spring in a little bit more and make sure his bite is going over your head ... it's got
+  to bite your face"): the whole body springs 1 px further, the front rises higher on the hips (both hind feet planted),
+  the neck stretches further, the jaws gape in a V on the smear (upper jaw up over your head, lower jaw at your chin) and
+  snap shut on your face at the hit, the head coming down onto it from above."""
+  I=wolf_idle('greyfang');W=len(I[0]);ax=W>>1;T=TOP
   pad=lambda rows,n=2:[r.ljust(W+n,'.') for r in rows]
   # wind-up: crouched (one leg row folded), head drawn back and down, jaws coming open
   wind=jaw_open(pad(I)+['.'*(W+2)])
@@ -173,26 +183,29 @@ def gf_frames():
   wind=[list(r) for r in wind];wind[5][22]='A';wind[14][22]='k';wind=[''.join(r) for r in wind]   # neck seams left by the move
   wind=wind[:17]+wind[18:]          # fold a leg row: the body sinks a pixel
   wind=wind[:len(I)]
-  # smear: springing in: hind legs planted and pushing (feet stay down), forelegs coming up, neck stretching, jaws wide; the front leans up 1
-  sm=jaw_open(pad(I[:14],10)+[r.ljust(W+10,'.') for r in gf_hind(I,1)],r0=9)
-  sm=stretch(sm,2)
-  sm=foreleg(sm,(13,26),(17,32),far=True);sm=foreleg(sm,(14,22),(18,28))
-  sm=lean(sm,17,26,1)             # pivots at the hips, so the hind legs and feet never lift
-  sm=close_belly(sm)
-  # hit: on you: neck at full stretch, jaws snapped shut, forelegs up on your chest, front leaning up 2, muzzle dipped 1 into the bite
-  ht=pad([GF_SHUT.get(i,r) for i,r in enumerate(I[:14])],12)+[r.ljust(W+12,'.') for r in gf_hind(I,2)]
-  ht=stretch(ht,4)
-  ht=foreleg(ht,(13,29),(16,36),far=True);ht=foreleg(ht,(14,25),(17,33))
-  ht=lean(ht,17,30,2)              # pivots at the hips: rear and hind feet stay down, the front rises onto you
-  ht=lean(ht,34,35,-1,rmax=12)      # the muzzle dips a pixel: the bite comes down onto your neck
-  ht=close_belly(ht)
+  # smear: springing in: hind legs planted and pushing (feet stay down), forelegs coming up, neck stretching, jaws gaping
+  sm=top(jaw_open(jaw_open(pad(I[:14],12)+[r.ljust(W+12,'.') for r in gf_hind(I,1)],r0=9),r0=10))
+  sm=stretch(sm,SM_STRETCH,rmax=13+T)
+  sm=foreleg(sm,(13+T,26),(17+T,32),far=True);sm=foreleg(sm,(14+T,22),(18+T,28))
+  sm=lean(sm,17,28,SM_LIFT)             # pivots at the hips, so the hind legs and feet never lift
+  sm=close_belly(sm,r0=11+T-SM_LIFT,r1=14+T)
+  # hit: on you: neck at full stretch, front up on the hips, jaws snapped shut, the muzzle coming down onto your face
+  ht=top(pad([GF_SHUT.get(i,r) for i,r in enumerate(I[:14])],14)+[r.ljust(W+14,'.') for r in gf_hind(I,2)])
+  ht=stretch(ht,HT_STRETCH,rmax=13+T)
+  ht=foreleg(ht,(13+T,29),(16+T,36),far=True);ht=foreleg(ht,(14+T,25),(17+T,33))
+  ht=lean(ht,17,30,HT_LIFT)              # pivots at the hips: rear and hind feet stay down, the front rises
+  ht=lean(ht,*HT_DIP,rmax=12+T)         # the muzzle tips down: the bite comes down over your head onto your face
+  ht=move(ht,HT_NECK,12+T,HT_DOWN,0)   # the whole head comes down a pixel onto your face (moved whole, never squashed)
+  ht=[list(r) for r in ht]
+  for r,c,ch in ((2+T,30,'k'),(2+T,31,'k'),(3+T,30,'A'),(3+T,31,'A'),(4+T,30,'A')):ht[r][c]=ch   # neck seam left by bringing the head down
+  ht=[''.join(r) for r in ht]
+  ht=close_belly(ht,r0=11+T-HT_LIFT,r1=14+T)
   rc=pad(I)
-  f=lambda rows,a,by=0:{'rows':G(rows).rows(),'ax':a,'by':by}
-  # Where it lands (owner, v0.237 notes: "too much on top of you"): the newer frames are anchored so the muzzle sits where
-  # v0.229/v0.235's bite did (hit front 25, smear 23, rec 21 px past his middle; mob_reach's lunge 1 then puts the hit 3 px
-  # onto you, like every enemy). His hips stay a pixel ahead of standing from smear to recover, so the planted hind feet
-  # don't slide and the stretching neck carries the bite; the forelegs come up in front of you, not onto your chest.
-  return {'wind':f(wind,ax+3),'smear':f(sm,ax-1),'hit':f(ht,ax-1),'rec':f(rc,ax-1)}
+  f=lambda rows,a,by=0:{'rows':untop(G(rows).rows()),'ax':a,'by':by}
+  # Where it lands: v0.229-v0.240 put the hit 3 px onto you (front 25); v0.237's 30 sat on top of you. v0.241 springs the
+  # whole body a pixel further (hips 2 px ahead of standing on smear and hit) and stretches the neck further, so the shut
+  # jaws reach over your face (hit front 28, about 5 px onto you: the near eye; mob_reach's lunge drops to 0).
+  return {'wind':f(wind,ax+3),'smear':f(sm,ax-2),'hit':f(ht,ax-2),'rec':f(rc,ax-1)}
 def fix_greyfang(E):
   E.update(gf_frames());E['t']=[0.3,0.08,0.18,0.14]   # Gnawbone's rhythm: a wind-up you can see, then the snap
 

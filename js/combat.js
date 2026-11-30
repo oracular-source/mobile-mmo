@@ -68,6 +68,7 @@ function engage(m,byPet,ally){ // ally: the id of another player who pulled it (
   if(m.def.camp)campCall(m); // a chapel camp shouts for the nearest other camp (v0.62)
 }
 // src 'npc' = a guard. XP only goes to the player if they did at least half the damage.
+let critShow=0; // set just before a hit that is a crit by rule (Ambush), so it reads as one; no 'CRIT!' word (owner, v0.241)
 function hitMob(m,dmg,kind,label,src){
   if(m.dead)return;
   const ally=src==='ally'||src==='allypet'; // another player's hit (multiplayer host): worked out on their phone already
@@ -76,6 +77,7 @@ function hitMob(m,dmg,kind,label,src){
   // Crit (stats pass): your own hits, on your own phone. Since v0.209 (tighter balance) DoT ticks and your pet's hits can
   // crit too, so DEX gear helps pet and DoT classes as much as nukers. Songs and damage shields still never crit.
   let crit=false;if((!src||src==='pet')&&kind!=='song'&&kind!=='shield'&&rng()<critChance()){crit=true;dmg*=CRIT.x}
+  if(critShow&&!src){crit=true;critShow=0} // Ambush's sure crit (damage already doubled by the caller): shown as a crit, the big bold gold number
   dmg=Math.max(1,Math.round(dmg));
   if(crit&&boltNew&&boltNew.m===m)boltNew.crit=1; // looks only: a crit's spell bolt flies bigger and brighter (js/anim.js boltDraw)
   if(!src&&(kind==='direct'||kind==='shatter'))swingHit(m,dmg,crit); // looks only: the weapon's gleam and impact, sized by this hit (js/anim.js)
@@ -559,10 +561,10 @@ function applyAbilityCore(a,t,fromHide){
     if(a.spread){ // Whirling Flurry (Monk fork): the punches go round every mob next to you, your target first
       const list=[t].concat(mobs.filter(m=>m!==t&&!m.dead&&dist(m,player)<=a.spread));
       for(let h=0;h<a.hits;h++){const m=list.filter(o=>!o.dead)[h%Math.max(1,list.filter(o=>!o.dead).length)];if(!m)break;hitMob(m,at(a.dmg)*rr(0.85,1.15)*(1-m.def.armor)*mult,'direct',a.name)}}
-    // Rogue Stab (owner, Nov 28): with a beat, the hits after the first land that many seconds apart (lateHits, ticked in update),
-    // each with its own damage roll, crit and number, so the two daggers read as two blows.
-    else if(a.beat){hitMob(t,at(a.dmg)*rr(0.85,1.15)*(1-t.def.armor)*mult*x,'direct',a.name);
-      for(let h=1;h<(a.hits||1);h++)lateHits.push({t,wait:a.beat*h,a,mult:mult*x})}
+    // Rogue Stab (owner, Nov 28): with a beat, each hit lands that many seconds after the press (lateHits, ticked in update),
+    // each with its own damage roll, crit and number, so the two daggers read as two blows. The beats are the pose's hit
+    // frames, so number, damage and impact all land exactly on the jab and on the down stab (owner, v0.241).
+    else if(a.beat){a.beat.forEach(w=>lateHits.push({t,wait:w,a,mult:mult*x}))}
     else for(let h=0;h<(a.hits||1)&&!t.dead;h++)hitMob(t,at(a.dmg)*rr(0.85,1.15)*(1-t.def.armor)*mult*x,a.shatter?'shatter':'direct',a.name);
     if(a.melee)bladesong(t); // Bladesong (Bard fork): melee also nicks a mob beside the target
     if(a.weak&&!t.dead)weaken(t,a.weak,a.weakT); // Judgment (Cleric fork)
@@ -629,9 +631,9 @@ function applyAbilityCore(a,t,fromHide){
   else if(a.kind==='backstab'){
     // x3 damage from Hide, x2 from behind.
     if(player.kidney>0&&!fromHide&&!behind(t)&&!openTo(t))player.kidney--; // Kidney Shot charge used
-    let x=fromHide?3:2;if(player.ambush){x*=player.ambush;player.ambush=0;floatText(t.x,t.y-34,'CRIT!','#ffd27a')}hitBurst(t.x,t.y-6,a.col,fromHide?14:9,true); // Ambush (Rogue fork): next Backstab crits
+    let x=fromHide?3:2,amb=0;if(player.ambush){x*=player.ambush;player.ambush=0;amb=1}hitBurst(t.x,t.y-6,a.col,fromHide?14:9,true); // Ambush (Rogue fork): next Backstab crits
     if(fromHide){floatText(t.x,t.y-28,'AMBUSH!','#ffd27a')}
-    hitMob(t,at(a.dmg)*x*rr(0.9,1.1)*(1-t.def.armor)*mult,'direct',a.name+(fromHide?' (from hiding)':''));}
+    critShow=amb;hitMob(t,at(a.dmg)*x*rr(0.9,1.1)*(1-t.def.armor)*mult,'direct',a.name+(fromHide?' (from hiding)':''));critShow=0;}
   else if(a.kind==='stealth'){player.buffs.hide=9999;burst(player.x,player.y-6,a.col,10,true);log('You melt into the shadows. Mobs won\'t notice you; attacking or getting hit ends it.','#bdbdbd');}
   else if(a.kind==='evade'){let n=0;const d=at(a.dur,a);
     fightingMe().forEach(m=>{m.threat.p=0;m.lost=m.def.boss?d*0.5:d;n++});
