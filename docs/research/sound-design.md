@@ -2,7 +2,7 @@
 
 Research for the Sound chat's first card (Nov 29, 2026; four helper agents: OSRS, Diablo 2, sound fatigue on phones, simple-but-great games + multiplayer clutter). No game changes. Music has its own note later (`music.md`).
 
-## The short version (proposed direction, waiting on the owner's OK)
+## The short version (direction OK'd by the owner, Nov 29; decisions below)
 1. **One sound, one meaning, never changed (OSRS, Overwatch).** Players learn a sound in a few hours and react to it for years. Small random wobble (±3–5% pitch, ±10% volume) only on very frequent sounds, never enough to blur what it is.
 2. **Small sounds often, big sounds rarely (sound hierarchy).** Frequent sounds (hits, taps, coins) are short (<0.15 s), soft and plain. Long, rich sounds are saved for rare moments: level up, rare drop, boss, death. The rarer the moment, the bigger the sound; the top drop sound should be one most players hear only a few times.
 3. **No footsteps by default.** OSRS has none; steady ticks are the first thing players get sick of. Maybe later: a very soft step only on special ground (wood bridge, water), with an off switch.
@@ -12,7 +12,7 @@ Research for the Sound chat's first card (Nov 29, 2026; four helper agents: OSRS
 7. **Loot by type, rarity on top (Diablo 2, Diablo 4).** Each item kind has its own ping (coins jingle, potion clink, gem ding). Rarity adds a short rising chime on top: plain → blue → pink, each longer and brighter. Pickup sounds different from drop.
 8. **Every spell its own sound, in families (owner's wish).** School sets the base (fire: noise burst + thump; frost: glassy "tink"; holy: bell chord; shadow: low falling hum; nature: plucky sweep); each spell gets its own pitch or 2–3 note shape. All tuned to one musical key (Peggle), so several casters sound like a chord, not a clash.
 9. **Other players never become mush (FFXIV, Overwatch).** Your own spells play wind-up + release at full volume; your group hears only the short release (~0.3 s) at ~60%; strangers ~25% and muffled, or nothing, and only when close. Caps: at most 2 copies of one sound at once, ~12–16 sounds total; the farthest/quietest is dropped first. Settings get Self / Group / Others sliders later.
-10. **Combos climb (Peggle, Balatro).** Repeated hits or DoT ticks step up a scale and reset after a pause: feels great and stays readable.
+10. ~~**Combos climb (Peggle, Balatro).**~~ Tried in v0.256–v0.264 and **dropped (owner, Nov 29: no climbing hits).**
 11. **Short "can't do that" sound, with a cooldown.** Repeated error barks are the classic annoyance (Diablo 4 added an option: off / beep / voice). One soft blip, at most every couple of seconds.
 
 ## How the games did it
@@ -29,10 +29,11 @@ Research for the Sound chat's first card (Nov 29, 2026; four helper agents: OSRS
 - Settings → Sound: master/effects volume and mute first; music, ambience, and Self/Group/Others sliders as those arrive.
 - Test on a real phone speaker.
 
-## Open questions for the owner
-1. Footsteps: none at all, or very soft on special ground only (bridges, water) later?
-2. Strangers' spells in the open world: quiet and muffled when close, or silent (only your group)?
-3. Combo pitch climb on auto-attack hits: try it, or keep hits plain?
+## Owner decisions (Nov 29)
+- **Made in code (take B), not recorded packs.** Kenney CC0 recordings were compared (take A) and passed on; they stay as a backup for gaps.
+- **Footsteps: parked.** **Strangers' spells and hits: faint when close** (level in v0.256 was right). **No climbing hits.** **Button taps silent.**
+- **Hits approved (v0.266):** blade = smooth slice; blunt = wooden knock with a small thump; fist = dry slap; crits = the same sound bigger, landing twice (blunt crit with a faint shimmering ring; big rings and chamber-like echo were too much). Getting hit = low muffled thud; can't-do-that = wooden tok-tok.
+- **Way of working:** small chunk → showcase with play buttons → owner notes in plain words → tune → next. Build new sounds off the approved ones.
 
 ## Sources
 - OSRS: https://oldschool.runescape.wiki/w/Audio , https://oldschool.runescape.wiki/w/%228-bit%22 , https://oldschool.runescape.wiki/w/Level_up_jingles , https://pcgamer.com/games/mmo/old-school-runescape-developers-left-mystified-as-players-whipped-up-into-a-religious-fervour-demand-that-gaming-s-loudest-mole-rat-get-even-louder
