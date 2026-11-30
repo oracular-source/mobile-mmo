@@ -99,15 +99,20 @@ const CLASSES={
   // gave ~16 damage/s against ~3,800 health to chew through (Malrec, deacons, Rite heals, candle wisps, the finale); the shield
   // traded mana for health one for one, so a 182-health Wizard couldn't outlast his Ash Bolts. Now a Frost Bolt is 12 mana at
   // 15 (~20% more damage per bar) and the shield is a real answer to bolts. Geared climb 3.7 h (was 7.7 h, stuck on Malrec).
+  // Wizard even-out (final balance pass, Nov 29): fastest class to Malrec (3.8 h vs ~4.6 h median) because it killed fastest
+  // (fight time 1.8 h vs ~2.6 h), not because it rested less. Boss fights are mana-bound, trash is press-bound, so: Frost Bolt
+  // hits ~15% softer but costs 4 (same damage per mana, so long boss fights keep their sustain; quick pulls die slower);
+  // Fireball, mostly the opener on a pull, about half (Pyroblast to match). Its deaths to Malrec are his bolts (the Wizard
+  // has no interrupt), so Mana Shield lasts longer, comes back sooner and soaks 2.5 a mana point: safer vs bosses, not faster.
   wizard:{name:'Wizard',role:'Caster',solo:'Steady',blurb:'Glass cannon. Freeze and Shatter, Blink away. Strong on one mob, weak on two.',hp:[32,10],mana:[50,13],ac:0,regen:1,caster:1,desc:'Glass cannon. Frost Bolt chills, Freeze holds, Shatter hits huge. Blink to get around, Gate home. Solo: strong on one mob, weak on two.',
     loadout:['frost','blink','freeze','shatter','fireball','nova','mshield','gate'],abilities:[
-    {id:'frost',icon:'frost',name:'Frost Bolt',short:'Frost',lvl:1,mana:5,cast:0,cd:null,range:80,col:'#9fd8ff',tgt:1,tag:'Nuke + chill',kind:'nuke',dmg:[8,3.2],chill:1,beam:'#9fd8ff'},
+    {id:'frost',icon:'frost',name:'Frost Bolt',short:'Frost',lvl:1,mana:4,cast:0,cd:null,range:80,col:'#9fd8ff',tgt:1,tag:'Nuke + chill',kind:'nuke',dmg:[6.8,2.7],chill:1,beam:'#9fd8ff'},
     {id:'blink',icon:'blink',name:'Blink',short:'Blink',lvl:1,mana:5,cast:0,cd:[12,6,0.6],col:'#c8e8ff',tgt:0,tag:'Teleport',kind:'blink',range:50},
     {id:'freeze',icon:'ice',name:'Freeze',short:'Freeze',lvl:2,mana:7,cast:0,cd:[14,8,0.6],range:80,col:'#bfe6ff',tgt:1,tag:'Root',kind:'root',dur:[8,0.4]},
     {id:'shatter',icon:'shatter',name:'Shatter',short:'Shattr',lvl:3,mana:10,cast:0,cd:[10,6,0.4],range:80,col:'#e6f6ff',tgt:1,tag:'Combo nuke',kind:'nuke',dmg:[26,9],shatter:1,beam:'#e6f6ff'},
-    {id:'fireball',icon:'flame',name:'Fireball',short:'Fire',lvl:4,mana:18,cast:2.5,cd:[8,5,0.3],range:80,col:'#ff9a4a',tgt:1,tag:'Big nuke',kind:'nuke',dmg:[22,8],beam:'#ff9a4a'},
+    {id:'fireball',icon:'flame',name:'Fireball',short:'Fire',lvl:4,mana:18,cast:2.5,cd:[8,5,0.3],range:80,col:'#ff9a4a',tgt:1,tag:'Big nuke',kind:'nuke',dmg:[12,4.2],beam:'#ff9a4a'},
     {id:'nova',icon:'nova',name:'Frost Nova',short:'Nova',lvl:5,mana:14,cast:0,cd:[20,12,0.8],col:'#bfe6ff',tgt:0,tag:'Area freeze',kind:'cleave',dmg:[6,2.4],root:[3,0.2],radius:34},
-    {id:'mshield',icon:'aura',name:'Mana Shield',short:'Shield',lvl:6,mana:10,cast:0,cd:[40,25,1.5],col:'#7dbbff',tgt:0,tag:'Absorb',kind:'buff',buff:'mshield',dur:[10,0.5],soak:2},
+    {id:'mshield',icon:'aura',name:'Mana Shield',short:'Shield',lvl:6,mana:10,cast:0,cd:[24,15,0.6],col:'#7dbbff',tgt:0,tag:'Absorb',kind:'buff',buff:'mshield',dur:[12,0.6],soak:2.5},
     {id:'gate',icon:'portal',name:'Gate',short:'Gate',lvl:8,mana:20,cast:6,cd:[300,200,0],col:'#c8a0ff',tgt:0,tag:'Go home',kind:'gate'}]},
   // ---- Batch 2 (v0.18). New kinds: song (Bard: toggles on/off, pulses every 3s, two at once), crescendo, slow (attack slow only),
   // mark, trap, detonate, petbuff, canni (health for mana). New fields: dash, hits, knock, petHeal, shot, back (Disengage),
@@ -258,7 +263,7 @@ const FORKS={
     {id:'a',name:'Deep Freeze',desc:'Freezes twice as long: sets up a kite.',set:{root:[6,0.4],dmg:[6,2.4]}},
     {id:'b',name:'Nova Blast',desc:'More damage and knocks mobs back, with a short freeze.',set:{dmg:[9,3.6],knock:20,root:[1.5,0.1]}}]},
   {lvl:14,ab:'fireball',opts:[
-    {id:'a',name:'Pyroblast',desc:'A longer cast and a huge hit.',set:{cast:3,mana:24,dmg:[42,15]}},
+    {id:'a',name:'Pyroblast',desc:'A longer cast and a huge hit.',set:{cast:3,mana:24,dmg:[26,9]}},
     {id:'b',name:'Living Bomb',desc:'A fast cast that burns over 9s, then explodes onto every mob near the target.',set:{cast:1,dmg:[8,3],bombDot:[3,1.1],bombBoom:[12,4.5],bombR:36}}]}],
   magician:[{lvl:10,ab:'detonate',opts:[
     {id:'a',name:'Volatile',desc:'A much bigger blast over a wider area.',set:{dmg:[34,13.5],radius:42}},

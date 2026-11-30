@@ -25,6 +25,26 @@ Option "1.5 plus a small base tweak" not needed: 1.5 alone lands on the ~4.5 h m
 
 **Level 10+ choices:** A, B and the mixed pick land within 0.1 h of each other in the climb and 0.3 min in the monastery: no side is a trap. They still barely differ (the bot kites, so Torpor's attack slow rarely matters).
 
+## Wizard even-out (final balance pass, Nov 29, Code helper)
+**Where the Wizard was fast:** raw kill speed, not resting. Geared climb, side A: fight time 1.8 h vs ~2.6 h for the median class (rest 0.26 h, walking 1.6 h like everyone). Level 8 at 42 min (median ~50), level 10 at 81 (median ~95). **Math:** Frost Bolt gave the most damage per mana of any caster's spam spell except the Enchanter's Lash (4.7 at level 15) on the biggest mana bar (245). Boss fights are mana-bound (damage per mana decides them), trash is press-bound (damage per press). **The v0.226 worries** (Gnawbone 60→45 wins, more Malrec deaths) no longer show up after the v0.225 bot fixes: Gnawbone 59/60, no deaths with the kit at 15. A probe of what hits the Wizard in the monastery: ~95% is spell bolts (Malrec's Ash Bolt, the Toll), almost none is melee, and the Wizard has no interrupt.
+
+**Options tried** (each is one or two seeds; ±0.2 h is noise): (1) cut Frost Bolt only: 4.1 h, but each cut to damage per mana cost naked Malrec wins; (2) also cut Shatter and Deep Shatter: 4.3 h, but lost Malrec at 14 in the climb and naked wins dropped to ~6 of 24; (3) **picked:** cut damage per press, keep damage per mana, make Mana Shield the answer to bolts. Extra health did nothing for Malrec (bolts, not melee), so it stays a glass cannon.
+
+**Changes:** Frost Bolt 5 → 4 mana, damage [8, 3.2] → [6.8, 2.7] (same damage per mana; ~15% less per press). Fireball [22, 8] → [12, 4.2] (it's mostly the pull opener); Pyroblast [42, 15] → [26, 9]. Mana Shield cooldown [40, 25, 1.5] → [24, 15, 0.6], lasts [10, 0.5] → [12, 0.6] s, soaks 2 → 2.5 damage a mana point.
+
+| Run | Before | After |
+| --- | --- | --- |
+| Climb with gear, side A / B (2 seeds, hours) | 3.86 / 3.70 | 4.09 / 4.06 |
+| Mixed picks A-B-A / B-A-B (10, 12, 14) | n/a | 4.06 / 4.08 |
+| Level 8 / level 10 (minutes) | 44 / 81 | 46–50 / 94 |
+| Climb, no gear (hours, deaths) | 9.3 h, 64 deaths, 9 tries at Dungeon 1 | 8.5 h, 54 deaths, 5 tries |
+| Old Gnawbone, levels 5–10, 10 each | 59 / 60 | 57 / 60 (faster at levels 5–6) |
+| Malrec with kit at 15, sides A / B (2 seeds) | no deaths | no deaths |
+| Malrec with kit at 14, sides A / B, deaths in 8 runs | 0 / 3 | 2 / 1 |
+| Naked at 15, Malrec first try / any try (12 seeds a side) | 13 / 16 of 24 | 11 / 16 of 24 |
+
+**Reading it:** about a third of the gap to the median closed (3.8 → 4.1 h), with bosses no worse (a little safer with the kit at 14). Past ~4.2 h every damage cut started costing Malrec wins, because his fight is mana-bound. Closing the rest without hurting bosses would need a non-number tool. Idea: Freeze stops a cast, the Wizard's version of an interrupt. Bigger cuts (option 2) reach 4.3 h but lose Malrec more.
+
 ## Tighter balance part 1: pets and DoTs crit, pets get full INT (v0.213, Nov 28, balance chat)
 `python3 tools/climb.py --nogear-off --forks a|b` (one run each) plus naked runs for the pet/DoT classes, and `tools/dungeon.py --kit --forks ab` for the level 10+ choices. Target band (owner picked): every class within about ±20% of the median climb time with gear.
 
