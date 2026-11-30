@@ -45,6 +45,6 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 
 ## Open owner decisions
 - Decided Nov 29 (Desk): no casting while moving; pet control bar built now (Code 0b); death = soul you walk back to, no repairs (Art 1c). Still open: new spells auto-fill the bar; spellbook drag-and-drop in the UI pass. Quest line built (v0.241): tune `QUEST_XP` after the timed run.
-- Name: likes "<name>'s Heart" but wants short, punchy, maybe soft-sounding (twist idea: the demon is really a god training players for a war). Hunter: no orb, prove kills with task-only trophy drops.
+- Name: shortlist Soren's Heart / Ira's Heart (owner, Nov 29); wants short, punchy, soft-sounding (twist idea: the demon is really a god training players for a war). Hunter: no orb, prove kills with task-only trophy drops.
 - Zone 2: levels 15–18 or 15–22; basic mount around level 10; faster climb / level cap; zones from a kit.
 - Notes from the playthrough decide what Items and Balance do next.
