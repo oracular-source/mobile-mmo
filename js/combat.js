@@ -80,14 +80,16 @@ function hitMob(m,dmg,kind,label,src){
   if(critShow&&!src){crit=true;critShow=0} // Ambush's sure crit (damage already doubled by the caller): shown as a crit, the big bold gold number
   dmg=Math.max(1,Math.round(dmg));
   if(crit&&boltNew&&boltNew.m===m)boltNew.crit=1; // looks only: a crit's spell bolt flies bigger and brighter (js/anim.js boltDraw)
-  if(!src&&(kind==='direct'||kind==='shatter'))swingHit(m,dmg,crit); // looks only: the weapon's gleam and impact, sized by this hit (js/anim.js)
+  let numWait=0;if(!src&&(kind==='direct'||kind==='shatter'))numWait=swingHit(m,dmg,crit)||0; // looks only: the weapon's gleam and impact, sized by this hit (js/anim.js)
   if(m.mirror){mirrorHit(m,dmg,kind,label,src);return} // guest: a copy of the host's monster; the host applies the hit
+  if(!src)floatWait=numWait; // ?atkt draft: your weapon hit's number shows on the strike frame (looks only; the damage is already done)
   m.hp-=dmg;
   if(ally){m.adm=(m.adm||0)+dmg;floatText(m.x,m.y-18,String(dmg),'#9fd8ff',0,'small');engage(m,false,m._af||'?')} // _af: which player (js/net.js authIn)
   else if(src==='npc'){m.odmg+=dmg;floatText(m.x,m.y-18,String(dmg),'#cfd6e0',0,'small');log(label+' hits '+m.def.name+' for '+dmg+'.','#b8c4d4','fight');}
   else if(src==='pet'){m.petT=pet;m.pdmg+=dmg;m.threat.pet+=dmg*((pet&&pet.threat)||3)+(m.petHit?0:20);m.petHit=1;floatText(m.x,m.y-18,String(dmg),crit?'#ffd27a':'#d8d2c0',crit,crit?'hit':'small');log('Your '+petName()+(crit?' CRITS ':' hits ')+m.def.name+' for '+dmg+(crit?'!':'.'),crit?'#ffd27a':'#bdb6a0','fight');engage(m,true);}
   else if(crit){m.pdmg+=dmg;m.threat.p+=dmg;floatText(m.x,m.y-20,String(dmg),'#ffd27a',true);log('Your '+label+' CRITS '+m.def.name+' for '+dmg+'!','#ffd27a','fight');engage(m);}
   else{m.pdmg+=dmg;m.threat.p+=dmg;floatText(m.x,m.y-18,String(dmg),kind==='dot'?'#9be37a':kind==='song'?'#ffd27a':kind==='shield'?'#ff9a4a':'#ffffff',0,(kind==='dot'||kind==='song'||kind==='shield')?'small':'hit');log('Your '+label+' hits '+m.def.name+' for '+dmg+'.','#e8e2cf','fight');engage(m);}
+  floatWait=0;
   // Anything that hits a sleeping (mesmerized) mob wakes it, angry.
   if(m.mez>0&&m.mezDeep){m.mezDeep=0;floatText(m.x,m.y-26,'stirs','#e0c3ff')} // Deep Sleep: the first hit only stirs it
   else if(m.mez>0){m.mez=0;floatText(m.x,m.y-26,'awake!','#ffb37a');log(cap(m.def.name)+' wakes up!','#ffb37a')}

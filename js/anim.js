@@ -313,6 +313,16 @@ const PPOSE={main:[0.07,0.16],skill:[0.09,0.2],cast:[0.08,0.18]}; // seconds: wi
 // only in the bare picture sets, so their being there is the test. Looks only (no rng): o = you or another player
 // (js/net.js peerMove), who keeps the count; shot = a ranged shot (the Ranger's thrown rock keeps its own throw).
 PPOSE.p1=PPOSE.p2=PPOSE.p3=PPOSE.main;
+// Attack timing pass (draft behind ?atkt, owner Nov 29): a long wind-up, a fast snap to the strike frame, and only a beat
+// on the hit (0.07-0.08 s, "not a big hold"), in place of today's short wind-up and long strike. About 25% longer for the
+// heavy hitters, 15% for the mid ones, Rogue and Monk barely longer. Looks only: the damage still lands at the press (sim
+// unchanged); the impact and your damage number wait for the strike frame. Every attack stays well inside the 1.5 s swing
+// gap. Poses whose hits carry their own timing (the Rogue's double stab, the Monk's moves) keep it. Flag off = today.
+const ATKT=/[?&]atkt\b/.test(location.search);
+const ATK_T={warrior:{main:[0.2,0.08],skill:[0.28,0.08]},paladin:{main:[0.2,0.08],skill:[0.28,0.08]},shadowknight:{main:[0.2,0.08],skill:[0.28,0.08]},
+  shaman:{main:[0.2,0.07],skill:[0.27,0.07]},bard:{main:[0.2,0.07],skill:[0.27,0.07]},cleric:{main:[0.19,0.06,0.07],skill:[0.27,0.07]},
+  rogue:{main:[0.16,0.08],skill:[0.22,0.08]},monk:{main:[0.16,0.08],skill:[0.22,0.08]}};
+function atkT(cls,k){const c=ATKT&&ATK_T[cls];if(!c)return null;return c[/^p[123]$/.test(k)?'main':k]||null} // bare-hand punches use the main timing
 function punchPose(o,k,main,cls,oh,P,shot){if(!P||shot)return k;
   if(k==='dbl'&&P.pdblb&&!offLook(cls,oh))return 'pdblb';
   if(k==='main'&&main&&P.p1){const n=P.p3&&(cls==='monk'||!offLook(cls,oh))?3:2,c=(o.combo||0)%n;o.combo=c+1;return 'p'+(c+1)}
@@ -354,6 +364,7 @@ function animPlayer(a,t){if(logMute||!a)return;
   if(!k)return;
   if(k==='cast'&&!a.melee&&castPose(a,P))return; // cast hold: raise, hold, release by spell type (looks only)
   player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:poseT(CLS,k)};
+  if(phys){const nt=atkT(CLS,k);if(nt)player.pose.T=nt} // ?atkt draft: the new attack timing (above)
   if(mm){if(a.dash&&t)player.pose.from={x:player.x,y:player.y}; // a leap: where he jumps from (the dash moves him right after this)
     if(mm==='fd')player.fdRise=!!a.standStun} // Perfect Split springs up into the palm
   // Weapon aura in the class colour on every weapon hit, never bare-handed (owner, Nov 28); no aura on the Bard's rapier
@@ -514,7 +525,8 @@ function swingHit(m,dmg,crit){if(!logMute)rockTier(m,dmg,crit);const s=player.sw
   const dx=m.x-player.x,dy=m.y-player.y,d=Math.hypot(dx,dy)||1,img=IMG[m.def.img],h=Math.min(22,(img&&img.h)||14);
   const w=Math.min(10,((img&&img.w)||12)>>1),near={fist:1,mace:1,rapier:1,dagger:0.5}[n&&s.wk2?s.wk2:s.wk]||0; // fists, mace heads and the rapier's tip land on the near side; cuts and stabs mid-body
   const wk=n&&s.wk2?s.wk2:s.wk; // the double stab's second landing is the other hand
-  fxo.push({k:'imp',wk:wk,m:m,ox:-dx/d*Math.max(0,w-3)*near,oy:-Math.round(h*0.5),ux:dx/d,uy:dy/d,dir:dx<0?-1:1,tier:tier,t:-Math.max(0,(n&&s.at&&s.at[n]!=null?s.at[n]:s.del+n*0.07)-late),life:IMP_LIFE[wk][tier],sd:Math.random()*6})}
+  fxo.push({k:'imp',wk:wk,m:m,ox:-dx/d*Math.max(0,w-3)*near,oy:-Math.round(h*0.5),ux:dx/d,uy:dy/d,dir:dx<0?-1:1,tier:tier,t:-Math.max(0,(n&&s.at&&s.at[n]!=null?s.at[n]:s.del+n*0.07)-late),life:IMP_LIFE[wk][tier],sd:Math.random()*6});
+  if(ATKT)return Math.max(0,(n&&s.at&&s.at[n]!=null?s.at[n]:s.del+n*0.07)-late)} // ?atkt: how long your number waits for the strike frame (combat.js hitMob)
 // The spear's puncture rims: a plus (reads as a dot), a 5x5 circle, a 7x7 circle.
 const SPEAR_RING=[[[0,-1],[1,0],[0,1],[-1,0]],[[-1,-2],[0,-2],[1,-2],[2,-1],[2,0],[2,1],[1,2],[0,2],[-1,2],[-2,1],[-2,0],[-2,-1]],
   [[-1,-3],[0,-3],[1,-3],[2,-2],[3,-1],[3,0],[3,1],[2,2],[1,3],[0,3],[-1,3],[-2,2],[-3,1],[-3,0],[-3,-1],[-2,-2]]];

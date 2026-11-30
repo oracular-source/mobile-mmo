@@ -5736,5 +5736,90 @@
    "Keep the hat red with a dark band, or try a brown felt hat with a red band?",
    "Does the sack look right at this size?"
   ]
+ },
+ {
+  "version": "v0.254",
+  "date": "2026-11-29",
+  "tag": "Draft: attack timing (?atkt)",
+  "lane": "animation",
+  "file": "v0.254-atkt-warrior.gif",
+  "title": "Warrior: attack timing draft",
+  "note": "Left today, right new: a longer wind-up, a quick strike and a short beat on the hit; the number appears as the sword lands. About 22% longer (0.23 to 0.28 s). Damage unchanged."
+ },
+ {
+  "version": "v0.254",
+  "date": "2026-11-29",
+  "tag": "Draft: attack timing (?atkt)",
+  "lane": "animation",
+  "file": "v0.254-atkt-paladin.gif",
+  "title": "Paladin: attack timing draft",
+  "note": "Left today, right new: the mace smash winds up longer, lands fast and holds a beat. About 22% longer. Damage unchanged."
+ },
+ {
+  "version": "v0.254",
+  "date": "2026-11-29",
+  "tag": "Draft: attack timing (?atkt)",
+  "lane": "animation",
+  "file": "v0.254-atkt-shadowknight.gif",
+  "title": "Shadow Knight: attack timing draft",
+  "note": "Left today, right new: the hack winds up longer, strikes fast and holds a beat. About 22% longer. Damage unchanged."
+ },
+ {
+  "version": "v0.254",
+  "date": "2026-11-29",
+  "tag": "Draft: attack timing (?atkt)",
+  "lane": "animation",
+  "file": "v0.254-atkt-shaman.gif",
+  "title": "Shaman: attack timing draft",
+  "note": "Left today, right new: the spear jab pulls back longer, then a quick thrust and a short beat. About 17% longer. Damage unchanged."
+ },
+ {
+  "version": "v0.254",
+  "date": "2026-11-29",
+  "tag": "Draft: attack timing (?atkt)",
+  "lane": "animation",
+  "file": "v0.254-atkt-bard.gif",
+  "title": "Bard: attack timing draft",
+  "note": "Left today, right new: the rapier draws back longer, lunges fast, holds a beat. About 17% longer. Damage unchanged."
+ },
+ {
+  "version": "v0.254",
+  "date": "2026-11-29",
+  "tag": "Draft: attack timing (?atkt)",
+  "lane": "animation",
+  "file": "v0.254-atkt-cleric.gif",
+  "title": "Cleric: attack timing draft",
+  "note": "Left today, right new: the mace swat winds up longer, then a quick swing and a short beat. About 14% longer. Damage unchanged."
+ },
+ {
+  "version": "v0.254",
+  "date": "2026-11-29",
+  "tag": "Draft: attack timing (?atkt)",
+  "lane": "animation",
+  "file": "v0.254-atkt-rogue.gif",
+  "title": "Rogue (Backstab): attack timing draft",
+  "note": "Left today, right new: Backstab gets a slightly longer wind-up and a short beat, still snappy (+3%). The double Stab keeps its timing. Damage unchanged."
+ },
+ {
+  "version": "v0.254",
+  "date": "2026-11-29",
+  "tag": "Draft: attack timing (?atkt)",
+  "lane": "animation",
+  "file": "v0.254-atkt-monk.gif",
+  "title": "Monk (punches): attack timing draft",
+  "note": "Left today, right new: punches pull back a little longer and snap out, still the quickest (+4%). Special moves keep their timing. Damage unchanged."
+ },
+ {
+  "version": "v0.254",
+  "date": "2026-11-29",
+  "tag": "Draft",
+  "lane": "animation",
+  "title": "Attack timing: your call",
+  "note": "Try it in the game: add ?atkt to the address.",
+  "ask": [
+   "Does the longer wind-up make the hits feel weightier?",
+   "Is the beat on the hit short enough?",
+   "Go live for all these classes, then do enemies next?"
+  ]
  }
 ]

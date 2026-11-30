@@ -887,7 +887,7 @@ function render(){
   mobs.forEach(m=>{if(m.dead||!m.casting)return;const w=40*td,h=5*td,sx=(m.x-camX)*S-w/2,sy=(m.y-IMG[m.def.img].h-(m===t?22:10)-camY)*S;
     cx.fillStyle='#000';cx.fillRect(sx-td,sy-td,w+2*td,h+2*td);cx.fillStyle='#2a2033';cx.fillRect(sx,sy,w,h);cx.fillStyle=Math.floor(time*8)%2?'#d8b8ff':'#b48cff';cx.fillRect(sx,sy,w*Math.min(1,m.casting.t/m.casting.dur),h)});
   // Floating text (v0.33, option A): solid for the first two thirds, then fades; numbers ease upward, words hold still.
-  floats.forEach(f=>{const F=FLOAT[f.kind]||FLOAT.num,p=Math.min(1,f.t/f.life),a=p<0.65?1:1-(p-0.65)/0.35,rise=F.rise*(1-(1-p)*(1-p)),
+  floats.forEach(f=>{if(f.t<0)return;const F=FLOAT[f.kind]||FLOAT.num,p=Math.min(1,f.t/f.life),a=p<0.65?1:1-(p-0.65)/0.35,rise=F.rise*(1-(1-p)*(1-p)),
     sx=(f.x-camX)*S,sy=(f.y-camY-rise)*S;cx.globalAlpha=Math.max(0,a);
     cx.font=(f.crit?'900 ':'700 ')+Math.round(F.px*td)+'px ui-monospace,Menlo,monospace';cx.strokeStyle='#000';
     // A crit is heavier, not louder (owner, v0.237 notes: no "!"): a thicker black outline (round joins, no spikes) and the
