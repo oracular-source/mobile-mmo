@@ -3,6 +3,55 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.253",
+   "date": "2026-11-29",
+   "tag": "Animation: cast hold",
+   "lane": "animation",
+   "file": "v0.253-cast-summon-necro.gif",
+   "title": "Necromancer: Raise Bones, the summon wave",
+   "note": "Left today (quick up-and-down shake), right new: a slow side-to-side wave, the staff hand stepping one pixel out in front of the body and back every 0.35 s, steady glow, then the flare."
+  },
+  {
+   "version": "v0.253",
+   "date": "2026-11-29",
+   "tag": "Animation: cast hold",
+   "lane": "animation",
+   "file": "v0.253-cast-summon-buff-magician.gif",
+   "title": "Magician: Summon Earth (summon wave), then Flame Shield (buff hold)",
+   "note": "Left today, right new. The summon waves side to side with the scepter in front of him; the buff goes straight up and just holds, no shake, then buffs."
+  },
+  {
+   "version": "v0.253",
+   "date": "2026-11-29",
+   "tag": "Animation: cast hold",
+   "lane": "animation",
+   "file": "v0.253-cast-heal-buff-cleric.gif",
+   "title": "Cleric: Greater Heal (unchanged), then Aura (buff hold)",
+   "note": "Left today, right new. The heal keeps its slow up-and-down shake and glow pulse; the buff (shown with a 1.5 s cast for the look) goes straight up and holds still."
+  },
+  {
+   "version": "v0.253",
+   "date": "2026-11-29",
+   "tag": "Animation: cast hold",
+   "lane": "animation",
+   "file": "v0.253-cast-offensive-buff-wizard.gif",
+   "title": "Wizard: Fireball (unchanged), then Mana Shield (buff hold)",
+   "note": "Left today, right new. Offensive casts stay aimed with the fast shake-hold-shake; the instant Mana Shield now pops straight up and holds a beat instead of shaking."
+  },
+  {
+   "version": "v0.253",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "title": "Art round v0.253: question",
+   "note": "Answer in chat.",
+   "ask": [
+    "Summons now wave slowly side to side, the staff stepping out in front of the body and back. Reads right?",
+    "Buffs go straight up and just hold, then buff (no shake). Feels right?",
+    "All four now read as their own thing (offensive, heal, buff, summon)?"
+   ]
+  },
+  {
    "file": "v0.248-cast-summon-necro.gif",
    "title": "Necromancer: Raise Bones, the summon hold",
    "version": "v0.249",
