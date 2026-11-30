@@ -384,3 +384,13 @@ body.land #banner{top:auto;bottom:10px}
 .gemtip button{display:block;margin-top:6px;width:100%;height:30px}
 .bc8{position:relative}
 .bc8 .star{position:absolute;top:0;right:2px;font-style:normal;font-size:9px;color:#ffd27a}
+/* Big desktop screens (PC check, Nov 29): js/render.js uiScale() adds "pcz" and --uiz on a large screen with a mouse.
+   Only the HUD, buttons and windows grow; the game picture is never zoomed (it stays crisp). The map window keeps its
+   own size because its drag and zoom maths work in plain screen pixels. Phones never get "pcz". */
+body.pcz #hud,body.pcz #controls,body.pcz #toggles,body.pcz #topbtns,body.pcz #mm,body.pcz #log,body.pcz #logpanel,
+body.pcz #castbar,body.pcz #qchip,body.pcz #bcast,body.pcz #banner,body.pcz #deathUI,body.pcz #pickUI,body.pcz #promptUI,
+body.pcz #devbtn,body.pcz #mountbtn,body.pcz .modal:not(#mapUI)>.card{zoom:var(--uiz)}
+/* The keyboard key on each spell button, only on a computer with a mouse (body.mouse, js/render.js). */
+.hk{display:none}
+body.mouse .hk{display:block;position:absolute;left:3px;top:1px;font-size:10px;color:#cfc8b2;opacity:.8;pointer-events:none}
+ul.keys{list-style:none;padding:0;margin:4px 0 6px;font-size:12px}ul.keys li{margin-bottom:3px;display:grid;grid-template-columns:132px 1fr;gap:6px}ul.keys b{color:#f0dfb0;font-weight:600}

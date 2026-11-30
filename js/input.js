@@ -9,6 +9,8 @@
 const joy={id:null,sx:0,sy:0,cx:0,cy:0,dx:0,dy:0,t0:0,active:false};
 const HOLD_MS=180; // hold-to-move: a press longer than this walks instead of tapping
 const keys={};
+// Walking by keyboard: WASD or the arrow keys (the walk animation and multiplayer use this too, so arrows count the same).
+const keyMove=()=>!!(keys.w||keys.a||keys.s||keys.d||keys.arrowup||keys.arrowdown||keys.arrowleft||keys.arrowright);
 // Extra fingers while the joystick is held: a quick tap with a second finger
 // targets an enemy (it never walks, so it can't fight the joystick).
 const taps={};
@@ -70,6 +72,30 @@ function tapWorld(clientX,clientY,targetOnly){
   // sets tx (the sim's bots) keeps walking straight, and the sims stay the same.
   const g=walkGoal(player,wx,wy);player.tx=g.x;player.ty=g.y;player.tapGoal=g;player.stuckT=0;player.sit=false;
 }
-window.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return; // typing a chat line or a code isn't moving or casting
-  keys[e.key.toLowerCase()]=true;const n=parseInt(e.key,10);if(n>=1&&n<=NSLOTS)castSlot(n-1);if(e.key==='Tab'){e.preventDefault();if(e.shiftKey)backTarget();else nextTarget()}});
+// Keyboard (PC): WASD or arrows walk (update.js reads keys), 1-8 cast, Tab / Shift+Tab pick targets, Esc closes the
+// open window (or drops your target), C opens your character and bags, M the map. Settings → Keyboard & mouse lists them.
+const typing=e=>{const t=e.target;return t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable)};
+function escKey(){
+  const open=[...document.querySelectorAll('.modal.show')].filter(m=>m.id!=='intro'||$('introx').style.display!=='none');
+  if(open.length){const m=open[open.length-1],x=m.querySelector('[data-close],.mx');if(x)x.click();else{m.classList.remove('show');running=!pausing()}return}
+  if($('logpanel').style.display==='flex'){$('logclose').click();return}
+  if(arranging){setArranging(false);return}
+  if(player.target)player.target=null;
+}
+window.addEventListener('keydown',e=>{if(typing(e)){if(e.key==='Escape')e.target.blur();return} // typing a chat line or a code isn't moving or casting (Esc leaves the box)
+  if(e.ctrlKey||e.metaKey||e.altKey)return; // browser shortcuts (Ctrl+R, Ctrl+1 for tabs) stay the browser's
+  keys[e.key.toLowerCase()]=true;
+  if(e.key==='Escape'){escKey();return}
+  if(e.repeat)return; // holding a key down doesn't machine-gun casts or windows
+  const n=parseInt(e.key,10);if(n>=1&&n<=NSLOTS)castSlot(n-1);
+  if(e.key==='Tab'){e.preventDefault();if(e.shiftKey)backTarget();else nextTarget()}
+  const k=e.key.toLowerCase();
+  if(k==='c'){if($('charUI').classList.contains('show'))escKey();else{charTab='char';charSel=null;openModal('charUI')}}
+  if(k==='m'&&MM_ZONES[zoneId]){if($('mapUI').classList.contains('show'))escKey();else openMapScreen()}
+});
 window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
+// Switching windows (Alt+Tab) while holding W would leave you walking forever: let go of every key.
+window.addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
+// Mouse wheel zooms the world, like a pinch on the phone. Trackpads send many tiny steps, so add them up to a notch.
+{let acc=0;cv.addEventListener('wheel',e=>{e.preventDefault();acc+=e.deltaMode?e.deltaY*40:e.deltaY;
+  if(Math.abs(acc)>=60){zoomStep(acc<0?1:-1);acc=0}},{passive:false})}

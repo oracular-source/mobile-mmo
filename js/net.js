@@ -223,7 +223,7 @@ function peerImg(r){const it=r.w&&ITEMS[r.w],wid=it&&WEAPON_LOOKS[it.wt]&&it.loo
 
 /* ---------- Messages ---------- */
 // What you look like right now. Short keys: this goes out 10 times a second.
-function netSendState(){const p=player,moving=p.tx!==null||joy.active||(settings.move==='hold'&&joy.id!==null)||keys.w||keys.a||keys.s||keys.d;
+function netSendState(){const p=player,moving=p.tx!==null||joy.active||(settings.move==='hold'&&joy.id!==null)||keyMove();
   const w=inv.equip.weapon;
   netSend({t:'s',z:zoneId,x:Math.round(p.x*10)/10,y:Math.round(p.y*10)/10,d:p.dir,m:moving&&!p.sit?1:0,sit:p.sit?1:0,dead:p.dead>0?1:0,hid:hidden()||p.fd>0?1:0,
     hp:Math.round(p.hp),mhp:Math.round(maxHP(p.lvl)),lv:p.lvl,cls:CLS,w:w&&ITEMS[w]?w:'',name:netName(),ch:inv.equip.chest||'',hd:inv.equip.head||'',oh:inv.equip.offhand||'',lg:inv.equip.legs||'',
@@ -387,7 +387,7 @@ function followTick(dt){if(!player.follow)return;
   if(net.state==='rejoin')return; // wait: the line to the host is coming back
   const p=peers.get(player.follow);if(net.state!=='on'||!p){netUnfollow('they left');return}
   // You took the wheel: the joystick, a key, or a tap of your own (a walk goal that isn't ours).
-  if(joy.active||(settings.move==='hold'&&joy.id!==null)||keys.w||keys.a||keys.s||keys.d||(player.tapGoal&&player.tapGoal!==F.goal)){netUnfollow('');return}
+  if(joy.active||(settings.move==='hold'&&joy.id!==null)||keyMove()||(player.tapGoal&&player.tapGoal!==F.goal)){netUnfollow('');return}
   if(F.z!==zoneId){F.z=zoneId;if(F.goal&&player.tapGoal===F.goal)player.tapGoal=null;F.goal=null;F.t=0} // just came through a doorway
   if(player.dead||player.cast||player.stunT>0||player.held>0||simState.busy)return;
   F.t-=dt;const walking=F.goal&&player.tapGoal===F.goal&&player.tx!==null;

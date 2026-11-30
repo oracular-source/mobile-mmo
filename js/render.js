@@ -380,13 +380,28 @@ function applyZoom(){
 }
 // LAND = phone held sideways. Turning the phone just re-lays the HUD (class "land" on <body>, controls rebuilt); nothing reloads.
 let LAND=false;
+// Big desktop screens (PC check, Nov 29): the HUD, buttons and windows are sized for a phone, so on a large monitor
+// with a mouse they'd sit tiny in the corners. UIZ scales just those (CSS zoom, class "pcz"), never the game picture.
+// Phones and tablets (touch, or under ~1400x800) keep UIZ=1, so their layout is exactly as before.
+let UIZ=1;
+function uiScale(){
+  const fine=window.matchMedia&&matchMedia('(pointer: fine)').matches&&!matchMedia('(pointer: coarse)').matches;
+  document.body.classList.toggle('mouse',!!fine); // shows the 1-8 key on each spell button
+  const z=fine?Math.max(1,Math.round(Math.min(innerWidth/1400,innerHeight/800)*4)/4):1; // quarter steps
+  if(z===UIZ)return false;UIZ=z;document.body.classList.toggle('pcz',z>1);document.documentElement.style.setProperty('--uiz',z);
+  // The start screen's class picture: keep a whole number of screen pixels per art pixel.
+  const cc=$('clscv');if(cc){cc.style.width=z>1?Math.round(3*z)*20/z+'px':'';cc.style.height=z>1?Math.round(3*z)*24/z+'px':''}
+  return true;
+}
 function resize(){
+  const zc=uiScale();
   const r=$('view').getBoundingClientRect();dpr=Math.min(3,window.devicePixelRatio||1);
   cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
   const land=r.width>r.height;
   if(land!==LAND){LAND=land;document.body.classList.toggle('land',land);
     ['toggles','topbtns','mm','logpanel','devbtn'].forEach(id=>{const el=$(id);if(el){el.style.top='';delete el.dataset.dy;delete el.dataset.top}});
     if(typeof ctrl!=='undefined'&&ctrl.children.length)buildControls();}
+  else if(zc&&typeof ctrl!=='undefined'&&ctrl.children.length)buildControls(); // icons are re-cut for the new UI scale
   applyZoom();
 }
 // Step the zoom by one notch (+1 = closer, -1 = farther) and remember it.
@@ -679,7 +694,7 @@ function render(){
   const drawEnt=e=>{
     if(e===player){
       player.castTip=null;if(player.dead>0)return;
-      const moving=player.tx!==null||joy.active||(settings.move==='hold'&&joy.id!==null)||keys.w||keys.a||keys.s||keys.d;
+      const moving=player.tx!==null||joy.active||(settings.move==='hold'&&joy.id!==null)||keyMove();
       const pim=playerImg(),pp=player.sit||player.fd>0?null:playerPose(pim),wf=walkFrame(pim,player.walk,moving&&!player.sit);
       // Shadow under the feet: the feet column measured from the standing picture, mirrored when facing left.
       const fo=pim&&pim.fo||0;if(dev.mount&&!player.sit)shadow(player.x,player.y,14);else shadow(Math.round(player.x)+(player.dir<0?-fo:fo),player.y,5);
@@ -837,28 +852,28 @@ function render(){
   lx.save();lx.translate(-camX,-camY);fxDrawLit();castGlowDraw();auraDraw();peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
   cx.setTransform(1,0,0,1,0,0); // back to screen pixels for the crisp text layer
   // Crisp text layer
-  cx.textAlign='center';cx.textBaseline='middle';
+  cx.textAlign='center';cx.textBaseline='middle'; const td=dpr*UIZ; // td: text and bar size; UIZ grows them with the desktop HUD (PC check), 1 on phones
   if(t&&!t.dead&&!FILMING&&settings.mobNames!==false){ // Settings → Display can hide it too (owner, Nov 28)
-    const sx=(t.x-camX)*S,sy=(t.y-(IMG[t.def.img].h)-6-camY)*S;cx.font='600 '+Math.round(10*dpr)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*dpr;cx.strokeStyle='#000';cx.strokeText(cap(t.def.name),sx,sy);cx.fillStyle=con(t.lv);cx.fillText(cap(t.def.name),sx,sy)}
+    const sx=(t.x-camX)*S,sy=(t.y-(IMG[t.def.img].h)-6-camY)*S;cx.font='600 '+Math.round(10*td)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*td;cx.strokeStyle='#000';cx.strokeText(cap(t.def.name),sx,sy);cx.fillStyle=con(t.lv);cx.fillText(cap(t.def.name),sx,sy)}
   // Your partner's name over their head, with a thin health bar and their cast bar (multiplayer step 1).
-  peersHere().forEach(r=>{const pk=player.allyId===r.id,sx=(r.x-camX)*S,sy=(r.y-24-camY)*S,w=26*dpr,h=3*dpr;
-    cx.font='600 '+Math.round(10*dpr)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*dpr;cx.strokeStyle='#000';const nm=(pk?'+ ':'')+r.name;cx.strokeText(nm,sx,sy);cx.fillStyle=pk?'#ffd27a':'#9fd8ff';cx.fillText(nm,sx,sy); // gold with a + while picked for your heals
-    cx.fillStyle='#000';cx.fillRect(sx-w/2-dpr,sy+6*dpr-dpr,w+2*dpr,h+2*dpr);cx.fillStyle='#3a1418';cx.fillRect(sx-w/2,sy+6*dpr,w,h);cx.fillStyle='#d8433e';cx.fillRect(sx-w/2,sy+6*dpr,w*Math.max(0,Math.min(1,r.hp/r.mhp)),h);
-    if(r.cast){cx.fillStyle='#000';cx.fillRect(sx-w/2-dpr,sy+10*dpr-dpr,w+2*dpr,h+2*dpr);cx.fillStyle=r.cast.col||'#cfc8b2';cx.fillRect(sx-w/2,sy+10*dpr,w*r.cast.p,h)}});
+  peersHere().forEach(r=>{const pk=player.allyId===r.id,sx=(r.x-camX)*S,sy=(r.y-24-camY)*S,w=26*td,h=3*td;
+    cx.font='600 '+Math.round(10*td)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*td;cx.strokeStyle='#000';const nm=(pk?'+ ':'')+r.name;cx.strokeText(nm,sx,sy);cx.fillStyle=pk?'#ffd27a':'#9fd8ff';cx.fillText(nm,sx,sy); // gold with a + while picked for your heals
+    cx.fillStyle='#000';cx.fillRect(sx-w/2-td,sy+6*td-td,w+2*td,h+2*td);cx.fillStyle='#3a1418';cx.fillRect(sx-w/2,sy+6*td,w,h);cx.fillStyle='#d8433e';cx.fillRect(sx-w/2,sy+6*td,w*Math.max(0,Math.min(1,r.hp/r.mhp)),h);
+    if(r.cast){cx.fillStyle='#000';cx.fillRect(sx-w/2-td,sy+10*td-td,w+2*td,h+2*td);cx.fillStyle=r.cast.col||'#cfc8b2';cx.fillRect(sx-w/2,sy+10*td,w*r.cast.p,h)}});
   // Sleeping (mesmerized) mobs: "Zz" and seconds left, so you know when to re-mez.
-  mobs.forEach(m=>{if(m.dead||!(m.mez>0))return;const sx=(m.x-camX)*S,sy=(m.y-IMG[m.def.img].h-(m===t?14:4)-camY)*S;cx.font='700 '+Math.round(10*dpr)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*dpr;cx.strokeStyle='#000';const s='Zz '+Math.ceil(m.mez);cx.strokeText(s,sx,sy);cx.fillStyle=m.mez<4?'#ffb37a':'#e0c3ff';cx.fillText(s,sx,sy)});
+  mobs.forEach(m=>{if(m.dead||!(m.mez>0))return;const sx=(m.x-camX)*S,sy=(m.y-IMG[m.def.img].h-(m===t?14:4)-camY)*S;cx.font='700 '+Math.round(10*td)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*td;cx.strokeStyle='#000';const s='Zz '+Math.ceil(m.mez);cx.strokeText(s,sx,sy);cx.fillStyle=m.mez<4?'#ffb37a':'#e0c3ff';cx.fillText(s,sx,sy)});
   // A boss casting its big spell: a purple bar over its head that fills up, so you can see it coming and stun it or step away.
-  mobs.forEach(m=>{if(m.dead||!m.casting)return;const w=40*dpr,h=5*dpr,sx=(m.x-camX)*S-w/2,sy=(m.y-IMG[m.def.img].h-(m===t?22:10)-camY)*S;
-    cx.fillStyle='#000';cx.fillRect(sx-dpr,sy-dpr,w+2*dpr,h+2*dpr);cx.fillStyle='#2a2033';cx.fillRect(sx,sy,w,h);cx.fillStyle=Math.floor(time*8)%2?'#d8b8ff':'#b48cff';cx.fillRect(sx,sy,w*Math.min(1,m.casting.t/m.casting.dur),h)});
+  mobs.forEach(m=>{if(m.dead||!m.casting)return;const w=40*td,h=5*td,sx=(m.x-camX)*S-w/2,sy=(m.y-IMG[m.def.img].h-(m===t?22:10)-camY)*S;
+    cx.fillStyle='#000';cx.fillRect(sx-td,sy-td,w+2*td,h+2*td);cx.fillStyle='#2a2033';cx.fillRect(sx,sy,w,h);cx.fillStyle=Math.floor(time*8)%2?'#d8b8ff':'#b48cff';cx.fillRect(sx,sy,w*Math.min(1,m.casting.t/m.casting.dur),h)});
   // Floating text (v0.33, option A): solid for the first two thirds, then fades; numbers ease upward, words hold still.
   floats.forEach(f=>{const F=FLOAT[f.kind]||FLOAT.num,p=Math.min(1,f.t/f.life),a=p<0.65?1:1-(p-0.65)/0.35,rise=F.rise*(1-(1-p)*(1-p)),
     sx=(f.x-camX)*S,sy=(f.y-camY-rise)*S;cx.globalAlpha=Math.max(0,a);
-    cx.font=(f.crit?'900 ':'700 ')+Math.round(F.px*dpr)+'px ui-monospace,Menlo,monospace';cx.strokeStyle='#000';
+    cx.font=(f.crit?'900 ':'700 ')+Math.round(F.px*td)+'px ui-monospace,Menlo,monospace';cx.strokeStyle='#000';
     // A crit is heavier, not louder (owner, v0.237 notes: no "!"): a thicker black outline (round joins, no spikes) and the
     // glyphs fattened by a thin stroke in their own colour, so the same big gold number reads bold and stays crisp.
-    if(f.crit){cx.lineJoin='round';cx.lineWidth=4.5*dpr;cx.strokeText(f.txt,sx,sy);cx.fillStyle=f.col;cx.fillText(f.txt,sx,sy);
-      cx.lineWidth=1.1*dpr;cx.strokeStyle=f.col;cx.strokeText(f.txt,sx,sy);cx.lineJoin='miter'}
-    else{cx.lineWidth=(F.px<10?2.5:3)*dpr;cx.strokeText(f.txt,sx,sy);cx.fillStyle=f.col;cx.fillText(f.txt,sx,sy)}
+    if(f.crit){cx.lineJoin='round';cx.lineWidth=4.5*td;cx.strokeText(f.txt,sx,sy);cx.fillStyle=f.col;cx.fillText(f.txt,sx,sy);
+      cx.lineWidth=1.1*td;cx.strokeStyle=f.col;cx.strokeText(f.txt,sx,sy);cx.lineJoin='miter'}
+    else{cx.lineWidth=(F.px<10?2.5:3)*td;cx.strokeText(f.txt,sx,sy);cx.fillStyle=f.col;cx.fillText(f.txt,sx,sy)}
     cx.globalAlpha=1});
   if(settings.move==='joy'&&settings.showJoy&&joy.active){
     const r=cv.getBoundingClientRect(),bx=(joy.sx-r.left)*dpr,by=(joy.sy-r.top)*dpr,R=40*dpr,d=Math.hypot(joy.dx,joy.dy)||1,k=Math.min(1,40/d);
@@ -866,13 +881,13 @@ function render(){
     cx.globalAlpha=0.7;cx.fillStyle='#c9a227';cx.beginPath();cx.arc(bx+joy.dx*k*dpr,by+joy.dy*k*dpr,16*dpr,0,Math.PI*2);cx.fill();cx.globalAlpha=1;
   }
   bubbles.forEach(b=>{
-    const o=b.o,sx=(o.x-camX)*S,sy=(o.y-(o.net?30:22)-camY)*S,fs=Math.round(10*dpr),pad=5*dpr,maxW=170*dpr;
+    const o=b.o,sx=(o.x-camX)*S,sy=(o.y-(o.net?30:22)-camY)*S,fs=Math.round(10*td),pad=5*td,maxW=170*td;
     cx.font=fs+'px ui-monospace,Menlo,monospace';
     const words=b.text.split(' '),ls=[];let cur='';words.forEach(w=>{const t2=cur?cur+' '+w:w;if(cx.measureText(t2).width>maxW&&cur){ls.push(cur);cur=w}else cur=t2});if(cur)ls.push(cur);
     const w=Math.max(...ls.map(l=>cx.measureText(l).width))+pad*2,h=ls.length*fs*1.25+pad*2;
     const bx=Math.max(4,Math.min(cv.width-w-4,sx-w/2)),by=Math.max(4,sy-h);
     const life=bubbleLife(b);cx.globalAlpha=b.t>life-0.5?Math.max(0,(life-b.t)*2):1; // fades over its last half second
-    cx.fillStyle='rgba(20,18,26,0.92)';cx.strokeStyle='#c9a227';cx.lineWidth=1*dpr;cx.beginPath();cx.rect(bx,by,w,h);cx.fill();cx.stroke();
+    cx.fillStyle='rgba(20,18,26,0.92)';cx.strokeStyle='#c9a227';cx.lineWidth=1*td;cx.beginPath();cx.rect(bx,by,w,h);cx.fill();cx.stroke();
     cx.fillStyle='#e8e2cf';ls.forEach((l,i)=>cx.fillText(l,bx+w/2,by+pad+fs*0.6+i*fs*1.25));cx.globalAlpha=1;
   });
   if(player.dead>0){cx.fillStyle='rgba(60,0,0,0.35)';cx.fillRect(0,0,cv.width,cv.height);}
@@ -958,7 +973,7 @@ function ui(){
   const bc=$('bcast'),cm=mobs.find(m=>!m.dead&&m.casting&&(m.def.boss||m.def.named||m.def.rare));
   if(cm){bc.style.display='block';$('bcastname').textContent=cap(cm.def.name)+': '+cm.casting.name;$('bcastfill').style.width=Math.min(100,100*cm.casting.t/cm.casting.dur)+'%'}else bc.style.display='none';
   // Log, Menu, the minimap and DEV sit under the top frames and move down when the frames grow (debuff tags, buffs wrapping).
-  {const hb=$('hud').getBoundingClientRect(),vt=$('view').getBoundingClientRect().top,base=$('hud').offsetTop+52,dy=Math.max(0,Math.round(hb.bottom-vt-base));
+  {const hb=$('hud').getBoundingClientRect(),vt=$('view').getBoundingClientRect().top,base=$('hud').offsetTop+52,dy=Math.max(0,Math.round((hb.bottom-vt)/UIZ-base)); // /UIZ: the rect is on-screen size, offsetTop is before the desktop UI zoom
     // Sideways (v0.75) only the Log window sits under the centred frames; Log/Menu, the minimap and DEV live in the top-right corner.
     (LAND?[['logpanel',76]]:[['topbtns',62],['mm',100],['logpanel',100],['devbtn',194]]).forEach(([id,top])=>{const el=$(id);if(el&&el.dataset.dy!==String(dy)){el.dataset.dy=dy;el.style.top='calc('+(top+dy)+'px + env(safe-area-inset-top))'}})}
 
@@ -983,7 +998,7 @@ function ui(){
     (player.songs||[]).forEach(id=>{const a=ABI[id];if(a)fx.push({k:'song'+id,icon:a.icon||'note',col:a.col,name:a.name})});
     fxRow(bb,fx);
     // Keep the 1st hit / Auto toggles just under the portrait, which grows when buffs wrap to a new line.
-    const tg=$('toggles');if(tg&&!LAND){const top=Math.round($('pframe').getBoundingClientRect().bottom-tg.parentNode.getBoundingClientRect().top+4);if(tg.dataset.top!==String(top)){tg.dataset.top=top;tg.style.top=top+'px'}}}
+    const tg=$('toggles');if(tg&&!LAND){const top=Math.round(($('pframe').getBoundingClientRect().bottom-tg.parentNode.getBoundingClientRect().top)/UIZ+4);if(tg.dataset.top!==String(top)){tg.dataset.top=top;tg.style.top=top+'px'}}}
   // Songs that are playing light up their buttons.
   ctrlEls.forEach(el=>{const s=el.dataset.slot==='c'?0:+el.dataset.slot,a=ABI[loadout[s]];el.classList.toggle('playing',!!(a&&a.kind==='song'&&songOn(a.id)))});
   const sb=$('bsit');if(sb){sb.classList.toggle('sitting',player.sit);sb.textContent=player.sit?'Stand':'Sit'}

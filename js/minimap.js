@@ -172,7 +172,7 @@ function drawMinimap(){
   mapLive();
   const show=settings.minimap&&MM_ZONES[zoneId];
   mmEl.style.display=show?'block':'none';if(!show)return;
-  const Z=mmZone(zoneId),dpr=Math.min(2,window.devicePixelRatio||1),W=mmEl.clientWidth||86,H=mmEl.clientHeight||86;
+  const Z=mmZone(zoneId),dpr=Math.min(2,window.devicePixelRatio||1)*UIZ,W=mmEl.clientWidth||86,H=mmEl.clientHeight||86;
   if(mmEl.width!==Math.round(W*dpr)){mmEl.width=Math.round(W*dpr);mmEl.height=Math.round(H*dpr)}
   const strip=Math.round(13*dpr);                       // the area's name sits in a grey strip along the bottom
   const s=Math.round(MM_TILE*dpr),cxp=mmEl.width/2,cyp=(mmEl.height-strip)/2,ptx=player.x/T,pty=player.y/T,u=Math.max(1,Math.round(dpr));
@@ -356,5 +356,6 @@ function mapTap(mx,my){let best=null,bd=22;(mapV.pins||[]).forEach(p=>{if(p.sx==
 // Keep the open map live (you move, the world never pauses): redraw a few times a second, but not mid-drag.
 let mapLiveT=0;
 function mapLive(){if(!$('mapUI').classList.contains('show')||mapPtr.pts.size)return;if(++mapLiveT%3)return;renderMapScreen()}
-mmEl.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;mapSel=null;mapV.id=zoneId;mapV.centre=true;openModal('mapUI');renderMapScreen()}); // opens on your area, centred on you
+function openMapScreen(){mapSel=null;mapV.id=zoneId;mapV.centre=true;openModal('mapUI');renderMapScreen()} // opens on your area, centred on you (also the M key)
+mmEl.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;openMapScreen()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&MM.dirty)mmSave()}); // save the map when the app goes to the background

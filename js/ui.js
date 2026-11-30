@@ -28,13 +28,13 @@ function iconURL(shape,col){
 // px = room for the icon in CSS pixels; snapped so each icon pixel is a whole number of screen pixels (stays crisp).
 function iconHTML(a,px){
   if(!a.icon||!ICON_SHAPES[a.icon])return '<span class="ic" style="background:'+a.col+'"></span>';
-  const d=window.devicePixelRatio||1,s=Math.max(14,Math.floor(px*d/14)*14)/d;
+  const d=(window.devicePixelRatio||1)*UIZ,s=Math.max(14,Math.floor(px*d/14)*14)/d;
   return '<img class="ic sp" src="'+iconURL(a.icon,a.col)+'" style="width:'+s+'px;height:'+s+'px" alt="">';
 }
 function slotHTML(i,showMana,px){
   const a=ABI[loadout[i]];
   if(!a)return '<span style="color:#5a5363">empty</span>';
-  return iconHTML(a,px||18)+'<span>'+a.short+'</span>'+(showMana&&a.mana?'<small class="nm">'+manaCost(a)+'</small>':'')+'<span class="cd"></span><span class="cdt"></span>';
+  return iconHTML(a,px||18)+'<span>'+a.short+'</span>'+(showMana&&a.mana?'<small class="nm">'+manaCost(a)+'</small>':'')+(showMana?'<small class="hk">'+(i+1)+'</small>':'')+'<span class="cd"></span><span class="cdt"></span>';
 }
 let ctrlEls=[];
 function buildControls(){
@@ -287,6 +287,12 @@ function renderSettings(){
     seg('Minimap','minimap',[['true','On'],['false','Off']])+
     seg('Enemy name over its head','mobNames',[['true','On'],['false','Off']])+
     seg('Map pins','pins',[['S','Small'],['M','Medium'],['L','Large']])+
+    // PC check (Nov 29): the controls for a computer, only shown when there's a mouse (body.mouse, js/render.js).
+    (document.body.classList.contains('mouse')?grp('Keyboard &amp; mouse')+'<ul class="keys">'+
+      [['W A S D / arrows','walk'],['1 – 8','cast the spell in that slot'],['Tab / Shift+Tab','next / previous target'],
+       ['Click','target an enemy, talk, use (like a tap)'],['Click and drag','steer (Movement: Joystick or Hold)'],
+       ['Mouse wheel','zoom in and out'],['C','character and bags'],['M','map'],['Esc','close a window, or drop your target']]
+      .map(([k,v])=>'<li><b>'+k+'</b> '+v+'</li>').join('')+'</ul><p class="hint">Want to click the ground to walk? Set Movement to Tap to walk.</p>':'')+
     grp('Game')+
     '<button class="go" id="chgcls" style="margin:2px 0 6px">Change class</button>'+
     // v0.73: copy saved crash reports to send to Claude (js/crash.js).
