@@ -4,12 +4,13 @@ Run from anywhere: python3 tools/showcase/film_stabs.py '[["name","class","abili
 e.g. '[["cleric-swat","cleric","smite",2,"","&swat",1]]' -> /tmp/handoff/stabs/name.gif
 Env: STAB_EVERY=<frames between presses> (default 14; the Rogue's double stab lasts 21 frames, so use 30), STAB_N=<frames
 per side>, STAB_NUMS=1 keeps the damage numbers (crop grows taller to fit them), STAB_GAP=<px between you and the beetle> (default
-17; ranged throws use ~50), STAB_W / STAB_H=<crop size in game pixels> (default 64 x 36)."""
+17; ranged throws use ~50), STAB_W / STAB_H=<crop size in game pixels> (default 64 x 36),
+STAB_TIERS=0,1,2 forces each press's hit size in turn (normal, big, biggest) so a clip shows the impact growing."""
 import asyncio,base64,io,os,sys,json
 from playwright.async_api import async_playwright
 from PIL import Image
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));OUT='/tmp/handoff/stabs';SCALE=4;FPS=30
-JS='''([ab,wl,off,n,gap,slow,every,nums])=>{const G=__game,P=G.player;simState.busy=true;const dt=1/30/slow;
+JS='''([ab,wl,off,n,gap,slow,every,nums,tiers])=>{let k=0;const G=__game,P=G.player;simState.busy=true;const dt=1/30/slow;
   const cw=CLASS_WEAPON[CLS];if(wl)inv.equip.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===cw[0]&&ITEMS[k].look===wl);else delete inv.equip.weapon;
   if(off)inv.equip.offhand=off;else delete inv.equip.offhand;
   const m=G.mobs.find(o=>!o.dead&&o.type==='beetle')||G.mobs.find(o=>!o.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});
@@ -17,12 +18,13 @@ JS='''([ab,wl,off,n,gap,slow,every,nums])=>{const G=__game,P=G.player;simState.b
   const A=curArea();if(A){A.tint=A.tint||'film';AREA_TINT[A.tint]=Object.assign({col:'0,0,0'},AREA_TINT[A.tint],{amb:1})}
   let out=[],boxes=[];
   for(const s of [-1,1]){P.x=m.x-s*gap;P.y=m.y+1;P.dir=s;P.tx=null;P.target=m;m.dir=-s;
-    for(let i=0;i<n;i++){P.hp=P.maxhp;P.tx=null;if(i%(every*slow)===4*slow){P.gcd=0;P.cds[ab]=0;P.mp=999;P.dir=s;cast(ABI[ab],true)}
+    for(let i=0;i<n;i++){P.hp=P.maxhp;P.tx=null;if(i%(every*slow)===4*slow){P.gcd=0;P.cds[ab]=0;P.mp=999;P.dir=s;if(tiers.length)impForce={tier:tiers[k++%tiers.length]};cast(ABI[ab],true);impForce=null}
       time+=dt;update(dt);P.dir=s;if(!nums)floats.length=0;render();out.push(document.querySelector('canvas').toDataURL());boxes.push([(P.x-camX)*S,(P.y-camY)*S,(m.x-camX)*S,S])}}
   return {shots:out,boxes:boxes}}'''
 EVERY=int(os.environ.get('STAB_EVERY',14));NUMS=os.environ.get('STAB_NUMS')=='1';N=int(os.environ.get('STAB_N',46));GAP=int(os.environ.get('STAB_GAP',17))
+TIERS=[int(x) for x in os.environ.get('STAB_TIERS','').split(',') if x!='']
 async def film(pg,name,ab,wl,off,slow=1,n=N,gap=GAP):
-  r=await pg.evaluate(JS,[ab,wl,off,n*slow,gap,slow,EVERY,NUMS])
+  r=await pg.evaluate(JS,[ab,wl,off,n*slow,gap,slow,EVERY,NUMS,TIERS])
   W=int(os.environ.get('STAB_W',64));H=int(os.environ.get('STAB_H',46 if NUMS else 36));frames=[]
   for s,(px,py,mx,S) in zip(r['shots'],r['boxes']):
     im=Image.open(io.BytesIO(base64.b64decode(s.split(',')[1]))).convert('RGB')

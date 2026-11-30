@@ -442,7 +442,7 @@ function auraDraw(o){const c=(o||player).atkTip;if(!c)return;const T=c.tier||0,p
 // a thud ring, a spear a streak out the far side, an arrow sticks in and quivers. Three sizes (IMP tier 0 normal, 1 big,
 // 2 biggest). No flinch and no white flash on the target (owner: too intrusive). Looks only: nothing here touches rng().
 let impForce=null; // filming and review only: {tier, crit} forces the next hits' size
-function swingKind(a){if(a.shot)return hasBow()?'bow':null; // no bow: the thrown rock has its own dust (rockDraw)
+function swingKind(a){if(a.shot)return hasBow()?'bow':null; // no bow: the thrown rock has its own hit marker (rockChips)
   if(a.bow&&!hasBow())return null; // no bow: the rock volley and the bola land with their own looks (rockVolley, bolaToss)
   if(a.beam)return a.icon==='rock'?'fist':'dagger'; // Throw Stone puffs, Throwing Knife nicks
   if(!weaponShown())return 'fist';const cw=CLASS_WEAPON[CLS];return cw?cw[0]:'fist'}
@@ -450,7 +450,7 @@ function swingKind(a){if(a.shot)return hasBow()?'bow':null; // no bow: the throw
 function normHit(m){const a0=ABI[loadout[0]];if(!a0||!a0.dmg)return 0;return at(a0.dmg)*(a0.melee||a0.bow?meleeMult():spellMult())*(1-m.def.armor)}
 function hitTier(m,dmg){const n=normHit(m),r=n>0?dmg/n:1;return r>=2.4?2:r>=1.45?1:0}
 // Called by hitMob for each of your direct hits. Only weapon swings that just started (this same moment) count.
-function swingHit(m,dmg,crit){const s=player.swing;if(!s||!s.wk||logMute)return;
+function swingHit(m,dmg,crit){if(!logMute)rockTier(m,dmg,crit);const s=player.swing;if(!s||!s.wk||logMute)return;
   // A hit that comes a moment later still belongs to a pose with more landings (the double stab's second dagger), if the
   // pose has a landing left for it; everything else must land the same moment the move went off.
   const late=time-s.t0;if(late&&!(s.at&&s.hits.length<s.at.length&&late<=s.at[s.at.length-1]+0.05))return;
@@ -513,46 +513,74 @@ function playerFxDraw(f){const p=f.t/f.life;
     for(let i=0;i<n;i++){lx.globalAlpha=Math.max(0,1-p)*(0.3+0.7*i/n);lx.fillRect(Math.round(f.x+f.ux*(i+p*4)),Math.round(f.y+f.uy*(i+p*4)),1,1)}lx.globalAlpha=1}}
 
 // ---------- Bare-handed extras (character lane, owner Nov 28) ----------
-// A Ranger with no bow throws a rock for Shoot: a small stone arcs from his hand to the target, then a puff of dust.
-function rockToss(t){fxo.push({k:'rock',x0:player.x+player.dir*7,y0:player.y-12,tx:t.x,ty:t.y-6,t:0,life:0.34,fl:0.16})}
-function rockDraw(f){const p=Math.min(1,f.t/f.fl);
-  if(p<1){const x=Math.round(f.x0+(f.tx-f.x0)*p),y=Math.round(f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*5);
+// A Ranger with no bow throws a rock for Shoot: a small stone arcs from his hand to the target and cracks on it.
+// v0.245 (owner): the landing has its own hit marker that grows with the hit like every other weapon: stone chips burst off
+// the body and fall, with a puff of dust; swingHit sizes it (normal, big, biggest) the moment the hit lands.
+let rockPend=null; // the rock in the air whose size the next hit on its target decides (looks only)
+const ROCK_LIFE=[0.3,0.38,0.48];
+function rockToss(t){const img=IMG[t.def&&t.def.img],h=Math.min(22,(img&&img.h)||14),w=Math.min(10,((img&&img.w)||12)>>1);
+  rockPend={k:'rock',m:t,x0:player.x+player.dir*7,y0:player.y-12,ox:(t.x<player.x?1:-1)*Math.max(0,w-3),oy:-Math.round(h*0.5),t:0,fl:0.16,tier:0,sd:Math.random()*6,dir:t.x<player.x?-1:1}; // ox: it cracks on the near side of the body
+  rockPend.life=rockPend.fl+ROCK_LIFE[2];fxo.push(rockPend)}
+function rockTier(m,dmg,crit){if(!rockPend||rockPend.m!==m)return;let T=hitTier(m,dmg);if(impForce){T=impForce.tier;crit=!!impForce.crit}
+  if(crit)T=Math.min(2,T+1);rockPend.tier=T;rockPend.life=rockPend.fl+ROCK_LIFE[T];rockPend=null}
+// The rock's hit marker at (x,y), q = 0..1 through it, T = size. Grey chips (dark, mid, light stone) fly out away from
+// the thrower and drop; a tan dust puff for a moment; the biggest also kicks a dust ring at the feet (fy).
+function rockChips(x,y,T,q,sd,dir,fy,fx){const n=[5,8,12][T],R=[3,5,8][T],fade=Math.max(0,1-q),cols=['#d6d2dc','#a8a6b0','#d6d2dc','#8a8892'];
+  // light stone greys: the hit lands on dark bodies at night, so the chips must be the bright side of the rock
+  if(q<0.3){lx.globalAlpha=(0.3-q)/0.3*0.9;lx.fillStyle='#e0d4b4';const z=T+2;lx.fillRect(Math.round(x)-(z>>1),Math.round(y)-(z>>1),z,z)}
+  for(let i=0;i<n;i++){const an=sd+i/n*6.283,sp=R*(i%2?0.65:1),cx=Math.cos(an)*sp+dir*R*0.35,cy=Math.sin(an)*sp*0.6;
+    lx.globalAlpha=fade;lx.fillStyle=cols[i%4];ipx(x+cx*Math.sqrt(q),y+cy*Math.sqrt(q)+q*q*(3+T*2))}
+  if(T===2&&fy!=null){lx.fillStyle='#8a8070';for(let i=0;i<8;i++){const an=i/8*6.283,r=3+q*7;lx.globalAlpha=fade*0.6;ipx(fx+Math.cos(an)*r,fy+Math.sin(an)*r*0.35)}}
+  lx.globalAlpha=1}
+function rockDraw(f){const m=f.m,tx=m.x+f.ox,ty=m.y+f.oy,p=Math.min(1,f.t/f.fl);
+  if(p<1){const x=Math.round(f.x0+(tx-f.x0)*p),y=Math.round(f.y0+(ty-f.y0)*p-Math.sin(Math.PI*p)*5);
     // v0.199 (owner: a fist-coloured blob popped up): the stone is grey with a dark outline, not tan, so it never reads as a second fist
     lx.fillStyle='#14121a';lx.fillRect(x-1,y-1,4,4);lx.fillStyle='#7a7882';lx.fillRect(x,y,2,2);lx.fillStyle='#a8a6b0';lx.fillRect(x,y,1,1);return}
-  const q=(f.t-f.fl)/(f.life-f.fl),r=1+Math.round(q*3);lx.globalAlpha=Math.max(0,0.7*(1-q));lx.fillStyle='#a89c84'; // dust where it lands
-  lx.fillRect(Math.round(f.tx)-r,Math.round(f.ty)+2,1,1);lx.fillRect(Math.round(f.tx)+r,Math.round(f.ty)+2,1,1);lx.fillRect(Math.round(f.tx),Math.round(f.ty)+1-r,1,1);lx.globalAlpha=1}
-// Volley with no bow (owner, Nov 29): a handful of small stones (3x3, half the Shoot rock) leave his hand a beat apart,
-// arc high over the area and land spread across it, each with a puff of dust and a dot of shadow below it in the air.
-// Looks only: the landing spots use Math.random, never rng(), and the damage is the area's as always.
-const RVOL={n:5,gap:0.035,fl:0.24,arc:9,dust:0.22};
+  if(f===rockPend)rockPend=null; // landed without a hit (missed or resisted): smallest marker
+  rockChips(tx,ty,f.tier,(f.t-f.fl)/(f.life-f.fl),f.sd,f.dir,m.y,m.x)}
+// Volley with no bow (owner, Nov 29; v0.245: four, not five): small stones (3x3, half the Shoot rock) leave his hand a beat
+// apart, arc high over the area and land spread across it, each cracking into the smallest rock hit marker, with a dot of
+// shadow below it in the air. Looks only: the landing spots use Math.random, never rng(), and the damage is the area's as always.
+const RVOL={n:4,gap:0.04,fl:0.24,arc:9,dust:ROCK_LIFE[0]};
 function rockVolley(gx,gy,r){const x0=player.x+player.dir*7,y0=player.y-12,st=[];
-  for(let i=0;i<RVOL.n;i++){const an=(i/RVOL.n)*Math.PI*2+Math.random()*0.9,d=r*(i?fr(0.25,0.7):0.1);
-    st.push({tx:gx+Math.cos(an)*d,ty:gy+Math.sin(an)*d*0.6,w:i*RVOL.gap,arc:RVOL.arc+fr(-2,2)})}
+  for(let i=0;i<RVOL.n;i++){const an=(i/RVOL.n)*Math.PI*2+Math.random()*0.9,d=r*(i?fr(0.3,0.7):0.1);
+    st.push({tx:gx+Math.cos(an)*d,ty:gy+Math.sin(an)*d*0.6,w:i*RVOL.gap,arc:RVOL.arc+fr(-2,2),sd:Math.random()*6})}
   fxo.push({k:'rvol',x0:x0,y0:y0,st:st,t:0,life:RVOL.n*RVOL.gap+RVOL.fl+RVOL.dust})}
 function rockVolleyDraw(f){f.st.forEach(s=>{const e=f.t-s.w;if(e<0)return;
   if(e<RVOL.fl){const p=e/RVOL.fl,gx=f.x0+(s.tx-f.x0)*p,gyl=(f.y0+12)+(s.ty-(f.y0+12))*p,x=Math.round(f.x0+(s.tx-f.x0)*p),y=Math.round(f.y0+(s.ty-f.y0)*p-Math.sin(Math.PI*p)*s.arc);
     lx.globalAlpha=0.35;lx.fillStyle='#000';lx.fillRect(Math.round(gx),Math.round(gyl),2,1);lx.globalAlpha=1; // shadow on the ground
     lx.fillStyle='#14121a';lx.fillRect(x-1,y-1,3,3);lx.fillStyle='#a8a6b0';lx.fillRect(x,y,1,1);return}
-  const q=Math.min(1,(e-RVOL.fl)/RVOL.dust);if(q>=1)return;const r=1+Math.round(q*2),tx=Math.round(s.tx),ty=Math.round(s.ty);
-  lx.globalAlpha=Math.max(0,0.75*(1-q));lx.fillStyle='#a89c84';lx.fillRect(tx-r,ty,1,1);lx.fillRect(tx+r,ty,1,1);lx.fillRect(tx,ty-r,1,1);
-  if(q<0.4){lx.fillStyle='#7a7882';lx.fillRect(tx,ty,1,1)}lx.globalAlpha=1})}
-// Ensnaring Shot with no bow (owner, Nov 29): a thrown bola. Three round weights (3x3: dark ring, light middle) on short
-// tan cords tied in the middle, spinning as it flies to the target. On the hit the weights whip once round the legs and the
-// cord stays wrapped across them (two tan lines, one weight hanging) for as long as the snare lasts. Looks only.
-const BOLA={fl:0.2,arc:4,spin:24,r:5,wrap:0.16};
+  const q=(e-RVOL.fl)/RVOL.dust;if(q<1)rockChips(Math.round(s.tx),Math.round(s.ty)-1,0,q,s.sd,0,null,0)})}
+// Ensnaring Shot with no bow (owner, Nov 29): a thrown bola. Three round weights (3x3: dark ring, light middle) on 1-px
+// tan cords tied in the middle, spinning as it flies. v0.245 (owner: it flashed pixels in flight, and the wrap didn't cover
+// the body): the spin is slow and steady (about a third of a turn over the flight, so it turns rather than jumping about), the cast's teal
+// particle burst is hidden for the bola, and on the hit the cords wrap the WHOLE body: three level tan lines across the
+// sprite's real outline (top, middle, legs; each as wide as the body at that row), two weights hanging off the end, for as
+// long as the snare lasts. Looks only.
+const BOLA={fl:0.2,arc:4,spin:9,r:4,wrap:0.14};
 function bolaToss(t){fxo.push({k:'bola',m:t,x0:player.x+player.dir*7,y0:player.y-12,t:0,fl:BOLA.fl,life:BOLA.fl+30})}
 function bolaWeight(x,y){lx.fillStyle='#0b0a0f';lx.fillRect(x-1,y-1,3,3);lx.fillStyle='#a8a6b0';lx.fillRect(x,y,1,1)} // 3x3: a dark ring, a light middle
 function bolaCord(x1,y1,x2,y2){const n=Math.max(Math.abs(x2-x1),Math.abs(y2-y1));lx.fillStyle='#c8b07a';
   for(let i=0;i<=n;i++)lx.fillRect(Math.round(x1+(x2-x1)*i/(n||1)),Math.round(y1+(y2-y1)*i/(n||1)),1,1)}
-function bolaDraw(f){const m=f.m,img=IMG[m.def&&m.def.img],w=(img&&img.w)||12,tx=m.x,ty=m.y-6;
-  if(f.t<f.fl){const p=f.t/f.fl,cx=f.x0+(tx-f.x0)*p,cy=f.y0+(ty-f.y0)*p-Math.sin(Math.PI*p)*BOLA.arc,a0=f.t*BOLA.spin,
-      pts=[0,1,2].map(i=>[Math.round(cx+Math.cos(a0+i*2.094)*BOLA.r),Math.round(cy+Math.sin(a0+i*2.094)*BOLA.r*0.6)]);
-    pts.forEach(q=>bolaCord(Math.round(cx),Math.round(cy),q[0],q[1]));pts.forEach(q=>bolaWeight(q[0],q[1]));return}
-  const e=f.t-f.fl,half=Math.max(3,Math.min(6,Math.round(w*0.3))),x=Math.round(m.x),y=Math.round(m.y);
-  if(e<BOLA.wrap){const p=e/BOLA.wrap,a0=e*BOLA.spin*1.5,rr2=half+1-p*2; // the weights whip round the legs, closing in
-    [0,1,2].forEach(i=>{const qx=Math.round(x+Math.cos(a0+i*2.094)*rr2),qy=Math.round(y-3+Math.sin(a0+i*2.094)*rr2*0.4);bolaCord(x,y-3,qx,qy);bolaWeight(qx,qy)});return}
-  bolaCord(x-half,y-4,x+half,y-4);bolaCord(x-half,y-2,x+half,y-2); // wrapped twice across the legs
-  bolaCord(x+half,y-2,x+half+1,y);bolaWeight(x+half+1,y+1)} // one weight hangs off the end
+// Each picture's solid span per row (first and last filled column), read once from the picture itself and kept on it.
+function spriteRows(img){if(img.rowsX)return img.rowsX;const out=[];try{const d=img.c.getContext('2d').getImageData(0,0,img.w,img.h).data;
+  for(let y=0;y<img.h;y++){let a=-1,b=-1;for(let x=0;x<img.w;x++)if(d[(y*img.w+x)*4+3]>0){if(a<0)a=x;b=x}out.push(a<0?null:[a,b])}}catch(e){}
+  return img.rowsX=out}
+function bolaDraw(f){const m=f.m,img=IMG[m.def&&m.def.img],tx=m.x,ty=m.y-6;
+  if(f.t<f.fl){const p=f.t/f.fl,cx=Math.round(f.x0+(tx-f.x0)*p),cy=Math.round(f.y0+(ty-f.y0)*p-Math.sin(Math.PI*p)*BOLA.arc),
+      a0=f.t*BOLA.spin*(m.x<f.x0?1:-1), // a steady turn, the same way round every throw
+      pts=[0,1,2].map(i=>[cx+Math.round(Math.cos(a0+i*2.094)*BOLA.r),cy+Math.round(Math.sin(a0+i*2.094)*BOLA.r*0.7)]);
+    pts.forEach(q=>bolaCord(cx,cy,q[0],q[1]));pts.forEach(q=>bolaWeight(q[0],q[1]));return}
+  if(!f.landed){f.landed=1;fxo.forEach(o=>{if(o!==f&&o.k==='bola'&&o.m===m&&o.landed)o.t=o.life})} // a fresh bola replaces the old wrap
+  const w=(img&&img.w)||12,h=(img&&img.h)||14,x0=Math.round(m.x)-(w>>1),y0=Math.round(m.y)+1-h,rows=img?spriteRows(img):[],fl=m.dir<0;
+  const span=y=>{const r=rows[y];return r?(fl?[w-1-r[1],w-1-r[0]]:r):null};
+  let top=0,bot=h-1;while(top<h-1&&!span(top))top++;while(bot>top&&!span(bot))bot--;
+  const H=bot-top,e=f.t-f.fl,lines=[0.28,0.55,0.82].map(u=>{const y=top+Math.round(H*u),r=span(y)||[1,w-2];return [x0+r[0]-1,y0+y,x0+r[1]+1,y0+y]}); // level lines: a slant stair-steps into a 2-px smear at this size
+  if(e<BOLA.wrap){const q=e/BOLA.wrap; // the cords snap tight one after another, top to bottom
+    lines.forEach((L,i)=>{const u=Math.min(1,Math.max(0,q*3-i));if(u>0)bolaCord(L[0],L[1],Math.round(L[0]+(L[2]-L[0])*u),Math.round(L[1]+(L[3]-L[1])*u))});return}
+  lines.forEach(L=>bolaCord(L[0],L[1],L[2],L[3])); // wrapped round the whole body: chest, middle, legs
+  const end=lines[2],side=fl?0:2,hx=end[side],hy=end[side+1]; // the two loose weights hang off the end of the low cord
+  bolaCord(hx,hy,hx+(fl?-1:1),hy+2);bolaWeight(hx+(fl?-1:1),hy+3);bolaCord(hx,hy,hx+(fl?-3:3),hy+1);bolaWeight(hx+(fl?-3:3),hy+2)}
 // The Bard whistles his songs (owner, Nov 28; no instrument needed). Tiny notes (2x3: a stem and a head, the smallest that
 // still reads as a note) come from his mouth in the song's colour, drift up and fade. Starting a song whistles two notes;
 // while songs play, a single quieter note slips out every few seconds (an idle tune, not a show). Later the notes can grow
