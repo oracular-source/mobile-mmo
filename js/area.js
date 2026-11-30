@@ -371,7 +371,8 @@ function* paintWaterGen(A,g,groundOf){ // pauses after each water-edge tile
   const V=waterField(A,groundOf);A.wetV=V;
   const near=[];for(let y=0;y<A.h;y++)for(let x=0;x<A.w;x++){let n=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const a=x+i,b=y+j;if(a>=0&&b>=0&&a<A.w&&b<A.h&&groundOf(a,b)==='water')n=1}if(n)near.push([x,y])}
   if(!near.length)return;
-  const W=A.w*T,H=A.h*T,img=g.getImageData(0,0,W,H),d=img.data;
+  // Written into a blank layer laid over the ground (putOver), not read back from it: Firefox can block pixel reads (v0.247).
+  const W=A.w*T,H=A.h*T,img=g.createImageData(W,H),d=img.data;
   // Colours written as whole pixels (one 32-bit number each, in the byte order of this device) rather than four bytes apiece.
   const d32=new Uint32Array(d.buffer),le=new Uint8Array(new Uint32Array([1]).buffer)[0]===1,C={};
   const col=h=>{let c=C[h];if(c===undefined){const r=parseInt(h.slice(1,3),16),gg=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);
@@ -394,7 +395,7 @@ function* paintWaterGen(A,g,groundOf){ // pauses after each water-edge tile
       else if(v<0.2)c=ah(px,py,8)<0.5?'#16293a':AP.water;                  // stepping down
       else c=v>0.42&&N9(px,py)<0.5?'#0f202b':(N11(px,py)<0.45?'#16293a':AP.water); // deep, in soft patches
       put(px,py,c)}yield}
-  g.putImageData(img,0,0);
+  putOver(g,img);
   // Bank details on top: pebbles in the wet strip, reeds in clumps, lily pads in still water, light catching the deep.
   const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};const dead=A.tint==='moonlit';
   near.forEach(([tx,ty])=>{for(let i=0;i<8;i++){const x=tx*T+Math.floor(ah(tx,ty,300+i)*16),y=ty*T+Math.floor(ah(tx,ty,320+i)*16),v=V(x,y),r=ah(tx,ty,340+i);
@@ -458,6 +459,7 @@ function* paintGroundGen(A,g,groundOf){ // pauses after each row of tiles (see B
       let cx=px,cy=py;if(!built[t]){const k=((py>>1)*OW+(px>>1))*2;cx+=OFF[k];cy+=OFF[k+1]}
       d32[py*W+px]=pal[t][cell[((cy>>3)+1)*CW+(cx>>3)+1]]}}yield}
   g.putImageData(img,0,0);
+  if(!readsPixels())A.groundPx=img.data; // the minimap's colours when this browser can't read the canvas back (Firefox privacy)
   return {types:types,at:at}}
 const EDGE_STRIP=256; // game pixels of edge ground kept for the mirror past each map edge (more than the camera ever shows: about half a screen)
 function* paintAreaGen(A){ // pauses between rows (see Build in slices)
@@ -687,11 +689,14 @@ function pickTree(A,n,tx,ty){
   // Dead: mostly crooked, some leaning or forked, a few snapped-off snags and stumps.
   const d=ah(tx,ty,34);return treeImg('dead',d<0.38?'crooked':d<0.6?'lean':d<0.78?'forked':d<0.92?'snag':'stump',size,0,v);
 }
+// Grow a picture's drawn box [x0,y0,x1,y1] by a filled rect, clipped to the w x h canvas (whole pixels it touches).
+function boxGrow(b,x,y,w,h,W,H){if(w<=0||h<=0)return;const a=Math.max(0,Math.floor(x)),c=Math.min(W-1,Math.ceil(x+w)-1),d=Math.max(0,Math.floor(y)),e=Math.min(H-1,Math.ceil(y+h)-1);
+  if(a>c||d>e)return;if(a<b[0])b[0]=a;if(d<b[1])b[1]=d;if(c>b[2])b[2]=c;if(e>b[3])b[3]=e}
 function treeImg(kind,sp,size,shade,v){
   sp=sp||'';size=size===undefined?1:size;shade=shade||0;v=v||0;
   const key=[kind,sp,size,shade,v].join('|');if(TREE_IMGS[key])return TREE_IMGS[key];
   const [w,h,ox,oy]=TREE_BOX[kind==='fir'?'live':kind],c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
-  const R=(x,y,ww,hh,col)=>{g.fillStyle=col;g.fillRect(x,y,ww,hh)},r=(v+0.5)/4;
+  const bb=[w,h,-1,-1],R=(x,y,ww,hh,col)=>{g.fillStyle=col;g.fillRect(x,y,ww,hh);boxGrow(bb,x,y,ww,hh,w,h)},r=(v+0.5)/4;
   let sh=10,shx=1;
   if(kind==='live'){const L=LEAVES[sp].map(col=>shiftCol(col,SHADE[shade]));sh=drawLiving(R,ox,oy,sp,size,L,v)}
   else if(kind==='fir'){const sc=[0.55,0.95,1.22][size]+r*0.08,C=CONIFER_COL[sp]||CONIFER_COL.fir,
@@ -701,8 +706,9 @@ function treeImg(kind,sp,size,shade,v){
   else if(kind==='dead')sh=drawDeadTree(R,ox,oy,r,sp,size,v);
   else if(kind==='giant')drawGiant(R,ox,oy);else drawDeadOak(R,ox,oy);
   // Find the drawn part (for the "are you behind it?" check).
-  const d=g.getImageData(0,0,w,h).data;let x0=w,x1=0,y0=h,y1=0;
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  let [x0,y0,x1,y1]=bb; // the box of what was drawn, kept while drawing (Firefox can block reading it back)
+  if(readsPixels()){const d=g.getImageData(0,0,w,h).data;x0=w;x1=0;y0=h;y1=0;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
   return TREE_IMGS[key]={c:c,ox:ox,oy:oy,box:[x0,y0,x1,y1],sh:sh,shx:shx};
 }
 function treeAt(im,bx,by,sy){const x=bx-im.ox,y=by-im.oy;return{tree:im,x:x,y:sy,px:x,py:y,b:[x+im.box[0],y+im.box[1],x+im.box[2],y+im.box[3]],a:1}}
@@ -859,7 +865,7 @@ const SHRUB_MIX=[['leafy',0.36],['berry',0.16],['bilberry',0.18],['juniper',0.3]
 function shrubImg(kind,size,v,shade){
   const key=[kind,size,v,shade].join('|');if(SHRUB_IMGS[key])return SHRUB_IMGS[key];
   const W=40,Hh=28,ox=12,oy=10,c=document.createElement('canvas');c.width=W;c.height=Hh;const g=c.getContext('2d');
-  const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)},cells=new Map(),j=i=>ah(v,i,130+size*7);
+  const bb=[W,Hh,-1,-1],R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h);boxGrow(bb,x,y,w,h,W,Hh)},cells=new Map(),j=i=>ah(v,i,130+size*7);
   const cx=ox+8+Math.round((j(0)-0.5)*4),base=oy+15;
   if(kind==='juniper'){
     // Juniper: a low dark spiky mound of needles, a few pale blue berries on the big ones.
@@ -879,8 +885,9 @@ function shrubImg(kind,size,v,shade){
     if(kind==='berry'||kind==='bilberry'){const B=kind==='berry'?['#8e2f2a','#c8583c']:['#2c3460','#5a6aa8'];
       cells.forEach((col,k)=>{const [x,y]=k.split(',').map(Number);if(ah(x,y,31+v)<0.09&&cells.has(x+','+(y+1))&&cells.has((x+1)+','+y)&&cells.has(x+','+(y-1))){cells.set(k,B[0]);if(ah(x,y,32)<0.6)cells.set((x+1)+','+y,B[1])}})}}
   outlined(R,cells);
-  const d=g.getImageData(0,0,W,Hh).data;let x0=W,x1=0,y0=Hh,y1=0;
-  for(let y=0;y<Hh;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  let [x0,y0,x1,y1]=bb; // the box of what was drawn, kept while drawing (Firefox can block reading it back)
+  if(readsPixels()){const d=g.getImageData(0,0,W,Hh).data;x0=W;x1=0;y0=Hh;y1=0;
+    for(let y=0;y<Hh;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
   return SHRUB_IMGS[key]={c:c,ox:ox,oy:oy,box:[x0,y0,x1,y1],sh:0,shx:0,shrub:1}}
 function drawGiant(R,bx,by){
   // The dead giant tree: a huge pale bare trunk on a 4x4 footprint, branches spread far above the firs, a dark hollow at its foot.
@@ -1029,7 +1036,7 @@ function* paintEarthWallsGen(A,g,name){ // pauses after each row of pixels
     f+=(N1(px+16,py+16)-0.5)*0.36+(N2(px+16,py+16)-0.5)*0.16;
     M[py*W+px]=f>0.5?1:0}yield}
   const wall=(x,y)=>x<0||y<0||x>=W||y>=H?1:M[y*W+x];
-  const img=g.getImageData(0,0,W,H),d=img.data;
+  const img=g.createImageData(W,H),d=img.data; // a blank layer laid over the ground (putOver): no pixel reads (v0.247)
   // Colours written as whole pixels (one 32-bit number each, in the byte order of this device) rather than four bytes apiece.
   const d32=new Uint32Array(d.buffer),le=new Uint8Array(new Uint32Array([1]).buffer)[0]===1,C={};
   const col=h=>{let c=C[h];if(c===undefined){const r=parseInt(h.slice(1,3),16),gg=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);
@@ -1051,7 +1058,7 @@ function* paintEarthWallsGen(A,g,name){ // pauses after each row of pixels
     else if(py>1&&!wall(px,py-2))put(px,py,AP.out);
     else if(!wall(px-1,py)||!wall(px+1,py))put(px,py,'#1f1913'); // a thin rim on the sides
     else put(px,py,ah(px,py,44)<0.02?'#211b15':AP.earth)}yield}
-  g.putImageData(img,0,0);
+  putOver(g,img);
   const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
   // Where a face column ends: the last wall pixel above the floor, searched down from y0. -1 if there's no full face there.
   const footAt=(x,y0,y1)=>{for(let y=y0;y<y1&&y<H-1;y++)if(wall(x,y)&&!wall(x,y+1)){for(let s=1;s<EARTH_FACE;s++)if(!wall(x,y-s))return -1;return y}return -1};

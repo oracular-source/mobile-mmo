@@ -39,26 +39,34 @@ const MM_PIN_COL={exit:'#7dffa6',dun:'#c8a0ff',camp:'#ffd27a',boss:'#ff6b6b'};
 // Build an area's map picture once: one pixel per tile, one flat colour per kind of ground (v0.48, UI 14 option A).
 // Each area's grass, road and floor colours come from its own painted ground (averaged over the whole area), so
 // Wolfwood's dusk and the crossroads still look different, but every road is one clean colour that stands out.
+// The painted area's pixels to take colours from. Firefox with fingerprinting protection blanks canvas reads, which turned the
+// whole minimap black (owner, Nov 29): then use the bare ground kept from painting (no scenery), or none (default colours).
+function mmPixels(src,w,h){
+  if(readsPixels())try{const d=src.world.getContext('2d').getImageData(0,0,w*T,h*T).data;
+    // The painted area is solid; see-through pixels mean the read was blanked after all (some Firefox settings only allow
+    // reads after the first tap). Then stop trusting reads.
+    if(d[3]&&d[d.length-1]&&d[((h*T>>1)*w*T+(w*T>>1))*4+3])return d;_readsPx=false}catch(e){_readsPx=false}
+  return src.groundPx||null}
 function mmZone(id){
   if(MM.z[id])return MM.z[id];
   let src;
   if(id==='over')src={w:40,h:30,world:overWorld,map:overMap,name:'Old Zone'};
   else if(id==='dun')src={w:DUN.w,h:DUN.h,world:DUN.world,map:DUN.map,name:'Dungeon 1'};
-  else if(AREA_OF[id]){const A=buildArea(AREA_OF[id]);src={w:A.w,h:A.h,world:A.world,map:A.map,name:A.name,rows:A.rows}}
+  else if(AREA_OF[id]){const A=buildArea(AREA_OF[id]);src={w:A.w,h:A.h,world:A.world,map:A.map,name:A.name,rows:A.rows,groundPx:A.groundPx}}
   else return null;
-  const w=src.w,h=src.h,pix=src.world.getContext('2d').getImageData(0,0,w*T,h*T).data,under=!!MM_UNDER[id];
+  const w=src.w,h=src.h,pix=mmPixels(src,w,h),under=!!MM_UNDER[id];
   // Map-file areas say which tiles are road (the 'path' tag in tiles.js); the old Gate Road falls back to colour.
   const isPath=(tx,ty,r,g)=>src.rows?((AREA_TILES[src.rows[ty][tx]]||{tags:[]}).tags.indexOf('path')>=0):(r>g*1.04&&r>40);
   // 1) Sort every tile into a kind, using the painted colour to tell road from grass.
   const kind=[],sum={grass:[0,0,0,0],path:[0,0,0,0]};
   for(let ty=0;ty<h;ty++)for(let tx=0;tx<w;tx++){
     let r=0,g=0,b=0,n=0;
-    for(let y=ty*T;y<ty*T+T;y+=2)for(let x=tx*T;x<tx*T+T;x+=2){const o=(y*w*T+x)*4;r+=pix[o];g+=pix[o+1];b+=pix[o+2];n++}
-    r/=n;g/=n;b/=n;
+    if(pix)for(let y=ty*T;y<ty*T+T;y+=2)for(let x=tx*T;x<tx*T+T;x+=2){const o=(y*w*T+x)*4;r+=pix[o];g+=pix[o+1];b+=pix[o+2];n++}
+    if(n){r/=n;g/=n;b/=n}
     const t=src.map[ty][tx];let k;
     if(t===3)k='tree';else if(t===2)k='water';else if(t===7)k='rock';else if(t===5)k='wall';else if(t===10||t===8)k='door';
     else k=(!under&&isPath(tx,ty,r,g))?'path':'grass';   // underground floors are all 'grass' (one floor colour)
-    kind.push(k);if(sum[k]){sum[k][0]+=r;sum[k][1]+=g;sum[k][2]+=b;sum[k][3]++}
+    kind.push(k);if(sum[k]&&n){sum[k][0]+=r;sum[k][1]+=g;sum[k][2]+=b;sum[k][3]++}
   }
   // 2) One colour per kind. Brightened, because the world is drawn dark and lit later.
   const avg=(k,f,d)=>{const q=sum[k];if(!q[3])return d;return q.slice(0,3).map(v=>Math.min(255,v/q[3]*f|0))};
