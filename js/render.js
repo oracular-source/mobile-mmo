@@ -970,7 +970,8 @@ function ui(){
       const a=el.querySelector('.pnm'),b=el.querySelector('.pst');if(a.textContent!==nm)a.textContent=nm;if(b.textContent!==st)b.textContent=st;
       el.querySelector('i').style.width=(r.dead?0:Math.max(0,Math.min(100,100*r.hp/(r.mhp||1))))+'%';el.classList.toggle('picked',pk)})}
   ['bpetatk','bpetback'].forEach(id=>{const b=$(id);if(b)b.style.display=pet&&!player.dead?'flex':'none'});
-  const bb0=$('bpetback');if(bb0)bb0.classList.toggle('held',!!(pet&&pet.hold));
+  petPickDraw(); // pet bar: portraits to pick one pet when two or more are out (js/ui.js)
+  const bb0=$('bpetback');if(bb0)bb0.classList.toggle('held',!!petsOrdered().some(q=>q.hold));
   $('pxp').style.width=(L>=LEVEL_CAP?100:Math.min(100,100*player.xp/need(L)))+'%'; // capped: a save from before v0.34.1 can hold more XP than the new table needs (it dings on the next kill)
   const t=player.target,tf=$('tframe');
   if(t&&!t.dead){tf.style.visibility='visible';$('tname').textContent=cap(t.def.name);$('tname').style.color=con(t.lv);

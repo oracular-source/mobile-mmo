@@ -86,6 +86,14 @@ const KEY_NAMES={Space:'Space',Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'['
 const keyName=c=>KEY_NAMES[c]||c.replace(/^(Key|Digit)/,'').replace(/^Numpad/,'Num').slice(0,5);
 // The label on a spell button (short: ⇧Q) and in the Settings list (long: Shift+Q).
 function slotKeyLabel(i,long){const b=settings.spellKeys[i];if(!b)return '';return (b.shift?(long?'Shift+':'⇧'):'')+keyName(b.code)}
+function petKeyLabel(i,long){const b=settings.petKeys[i];if(!b)return '';return (b.shift?(long?'Shift+':'⇧'):'')+keyName(b.code)}
+const petForKey=e=>settings.petKeys.findIndex(b=>b&&b.code===keyCode(e.code)&&!!b.shift===e.shiftKey);
+// A pet key (pet bar): the first press picks that pet (or All), like tapping its portrait; pressing it again while it's
+// already picked sends Attack at your target. With one pet out there's nothing to pick, so Pet 1 or All attacks at once.
+function petKey(i){const all=myPets();if(!all.length||player.dead)return;
+  const want=i===PETKEYS_N-1?null:all[i];if(i<PETKEYS_N-1&&!want)return; // no pet in that place
+  const now=all.length>1?petSel:want; // one pet: it's always the picked one
+  if(now===want)petAttack();else{petPick(want);petPickDraw()}}
 const slotForKey=e=>settings.spellKeys.findIndex(b=>b&&b.code===keyCode(e.code)&&!!b.shift===e.shiftKey);
 const typing=e=>{const t=e.target;return t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable)};
 function escKey(){
@@ -103,7 +111,8 @@ window.addEventListener('keydown',e=>{if(typing(e)){if(e.key==='Escape')e.target
   keys[e.key.toLowerCase()]=true;
   if(e.key==='Escape'){escKey();return}
   if(e.repeat)return; // holding a key down doesn't machine-gun casts or windows
-  {const si=slotForKey(e);if(si>=0&&si<NSLOTS){e.preventDefault();castSlot(si);return}} // a bound key only casts (no browser quick-find on ' or /)
+  {const si=slotForKey(e);if(si>=0&&si<NSLOTS){e.preventDefault();castSlot(si);return}}
+  {const pi=petForKey(e);if(pi>=0){e.preventDefault();petKey(pi);return}} // pet keys (pet bar): pick a pet, again to send it // a bound key only casts (no browser quick-find on ' or /)
   if(e.key==='Tab'){e.preventDefault();if(e.shiftKey)backTarget();else nextTarget()}
   const k=e.key.toLowerCase();
   if(k==='c'){if($('charUI').classList.contains('show'))escKey();else{charTab='char';charSel=null;openModal('charUI')}}

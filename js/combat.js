@@ -268,7 +268,11 @@ function raisePet(def){
 }
 // Charm: the mob leaves the enemy list and becomes your pet until the charm runs out. Then it breaks free and always comes for you.
 function charmMob(m,dur,thrall){
-  if(pet&&pet.charm)releaseCharm();pet2=null;
+  // Pet bar card (owner, Nov 29): the Enchanter keeps his floating sword out while a charm is up. A summoned pet already out
+  // (the sword) moves to the second pet slot and fights next to the charmed mob, instead of vanishing. A new sword cast
+  // still ends a charm (raisePet), which is how you let a charmed mob go early.
+  const keep=pet&&!pet.charm?pet:pet2&&!pet2.charm?pet2:null;
+  if(pet&&pet.charm)releaseCharm();pet2=keep;
   const i=mobs.indexOf(m);if(i>=0)mobs.splice(i,1);
   if(m.mirror)netCharmTake(m); // multiplayer (v0.200): the host hands the shared monster over to you while the charm lasts
   mobs.forEach(o=>{if(o.threat)o.threat.pet=0});
@@ -314,7 +318,7 @@ function updatePetOne(dt,second){
   // Held (Back off): picks nothing on its own until you press Attack.
   // Bone Pair's second skeleton goes for a mob that's hitting you and that the first one isn't fighting.
   if(second&&!pet.hold){const o=petOther&&petOther.target;const want=mobs.filter(m=>!m.dead&&m.state==='chase'&&!(m.mez>0)&&m!==o&&m.threat.p>=m.threat.pet&&dist(m,player)<90).sort((a,b)=>dist(a,player)-dist(b,player))[0];
-    if(want&&(!pet.target||pet.target===o))pet.target=want;}
+    if(want&&(!pet.target||pet.target===o)&&!(pet.sent&&pet.sent===pet.target))pet.target=want;}
   if(!pet.target&&!pet.hold){const pt=player.target;
     if(pt&&!pt.dead&&pt.state==='chase'&&!(pt.mez>0))pet.target=pt;
     else{const m=mobs.filter(m=>!m.dead&&m.state==='chase'&&!(m.mez>0)&&dist(m,player)<90).sort((a,b)=>dist(a,pet)-dist(b,pet))[0];if(m)pet.target=m;}}
@@ -337,15 +341,27 @@ function respawnPlayer(){const A=curArea();if(A){player.x=A.start.x;player.y=A.s
 
 // Pet orders (v0.34, owner): Attack sends the pet at your target, even one that isn't fighting you yet (so it can pull),
 // and lets it pick its own fights again. Back off pulls it out and keeps it out until you press Attack.
+// Pet bar (owner, Nov 29): with two or more pets out, tapping a pet's portrait picks that one (petSel) and the orders go to it
+// alone; All (petSel null) orders every pet. One pet: orders go to it, as before. Pets live on your own phone, so in a group
+// each player orders only their own pets (nothing travels over the net for an order).
+let petSel=null;
+function myPets(){return [pet,pet2].filter(Boolean)} // every pet you have out, first pet first (room for more later: the UI takes up to 5)
+function petsOrdered(){const all=myPets();if(petSel&&all.indexOf(petSel)<0)petSel=null;return petSel?[petSel]:all}
+function petPick(p){petSel=p&&myPets().indexOf(p)>=0&&myPets().length>1?p:null}
+const petNm=q=>{const n=q.name||'skeleton';return !q.charm&&q===pet2&&pet&&pet.name===q.name?'second '+n:n};
 function petAttack(){
-  if(!pet||player.dead)return;pet.hold=false;if(pet2)pet2.hold=false;const t=player.target;
+  if(!myPets().length||player.dead)return;const qs=petsOrdered(),t=player.target,who=qs.length>1?'pets':petNm(qs[0]);qs.forEach(q=>{q.hold=false});
   if(t&&!t.dead&&t.kind!=='pet'&&mobs.indexOf(t)>=0){
-    if(t.mez>0){log(cap(t.def.name)+' is asleep; your '+petName()+' leaves it be.','#9aa');return}
-    pet.target=t;pet.follow=false;log('Your '+petName()+' goes for '+t.def.name+'.','#cfc8b2');
-  }else log('Your '+petName()+' is ready to fight.','#cfc8b2');
+    if(t.mez>0){log(cap(t.def.name)+' is asleep; your '+who+' leave'+(qs.length>1?'':'s')+' it be.','#9aa');return}
+    // One pet: as before. All: every pet goes for it. A picked pet: just that one; sent pins it there, so a second
+    // skeleton doesn't wander off to an extra (updatePetOne).
+    if(qs.length>1||petSel)qs.forEach(q=>{q.target=t;q.follow=false;q.sent=t});else{pet.target=t;pet.follow=false}
+    log('Your '+who+' go'+(qs.length>1?'':'es')+' for '+t.def.name+'.','#cfc8b2');
+  }else log('Your '+who+(qs.length>1?' are':' is')+' ready to fight.','#cfc8b2');
 }
 function petBackOff(){
-  if(!pet||player.dead)return;pet.hold=true;pet.target=null;pet.follow=true;if(pet2){pet2.hold=true;pet2.target=null;pet2.follow=true}log('Your '+petName()+' backs off.','#cfc8b2');
+  if(!myPets().length||player.dead)return;const qs=petsOrdered();qs.forEach(q=>{q.hold=true;q.target=null;q.follow=true;q.sent=null});
+  log('Your '+(qs.length>1?'pets back':petNm(qs[0])+' backs')+' off.','#cfc8b2');
 }
 const RAT_TYPES=['rat','crat','trat','brat','palerat','gnaw']; // Gnawed Ring's rats
 const LIFETAP_HEAL=0.85; // Lifetap returns this share of its damage as healing (v0.11.1: was 100%)

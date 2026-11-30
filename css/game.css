@@ -195,6 +195,19 @@ button.active{border-color:#c9a227;color:#ffd27a;box-shadow:inset 0 0 6px rgba(2
 .prow.picked{outline:1px solid #ffd27a;background:rgba(255,210,122,.12)}.prow.picked .pnm,.prow.picked .pst{color:#ffd27a}
 #pframe .pbar{height:6px;margin-top:1px;background:#111;border:1px solid #555;border-radius:2px;box-shadow:none}#pframe .pbar>i{box-shadow:none}
 .gb.petcmd{font-size:10px;line-height:1.05}.gb.held{border-color:#c9a227;color:#ffd27a} /* Back off turns gold while the pet is held */
+/* Pet bar (Nov 29): portraits of your pets above Attack when two or more are out; gold = the one(s) your orders go to.
+   A held pet (Back off) shows dimmed. Flex column from the bottom up: All sits next to Attack, pets 1-5 above it. */
+#petpick{position:absolute;display:flex;flex-direction:column-reverse;align-items:center;align-content:flex-start}
+#petpick .gb{position:relative;flex:none;padding:0}
+#petpick .pall{font-size:11px;font-weight:700}
+.gb.ppet{justify-content:flex-start;padding-top:2px}
+.gb.ppet canvas{image-rendering:pixelated;display:block;flex:none}
+.gb.ppet .pn{position:absolute;left:3px;top:1px;font-size:9px;line-height:9px;color:#bbb}
+.gb.ppet .hpb{position:absolute;left:3px;right:3px;bottom:3px;height:3px;background:#111}.gb.ppet .hpb i{display:block;height:100%}
+#petpick .gb.held{border-color:#8a8a8a;color:#eee}#petpick .gb.ppet.held canvas{opacity:.5}
+body.mouse .gb.ppet .pn{display:none}body.mouse #petpick .hk{left:1px;top:1px;font-size:9px;line-height:10px;padding:0 1px;background:rgba(0,0,0,.7);border-radius:2px;opacity:1;z-index:1}
+body.mouse #petpick .pall{align-items:flex-end;padding-right:4px}body.mouse #petpick .pall .hk{top:50%;transform:translateY(-50%)}
+#petpick .gb.picked{border:2px solid #ffd27a;background:#4a4228;box-shadow:0 0 6px rgba(255,210,122,.55)}
 /* v0.35 Menu window: header with ✕, two square tabs (plain grey, like the spell grid), grouped settings */
 .mhead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #3a3020;margin-bottom:8px}
 .mhead h1{border:0!important;margin:0;padding:0 0 6px}

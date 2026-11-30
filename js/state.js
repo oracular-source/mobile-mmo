@@ -114,6 +114,10 @@ if(settings.move==='drag'){settings.move='joy';store.set('ashfen-settings',setti
 // Shift+1 is still the "1" key), shift means Shift must be held. Defaults are 1-8, so older settings need no upgrade.
 const DEF_SPELLKEYS=()=>Array.from({length:8},(_,i)=>({code:'Digit'+(i+1),shift:false}));
 if(!Array.isArray(settings.spellKeys)||settings.spellKeys.length!==8||settings.spellKeys.some(b=>b&&typeof b.code!=='string'))settings.spellKeys=DEF_SPELLKEYS();
+// Pet keys (PC, owner Nov 29, pet bar): pets 1-5 and All. Defaults Shift+1 … Shift+5 and Shift+6 for All, so they never
+// clash with the default spell keys. Same shape as spellKeys; one list of 6 (index 5 = All).
+const PETKEYS_N=6,DEF_PETKEYS=()=>Array.from({length:PETKEYS_N},(_,i)=>({code:'Digit'+(i+1),shift:true}));
+if(!Array.isArray(settings.petKeys)||settings.petKeys.length!==PETKEYS_N||settings.petKeys.some(b=>b&&typeof b.code!=='string'))settings.petKeys=DEF_PETKEYS();
 // 8 ability slots: on the grid all 8 sit together; on the spell pad 0-5 are the pad and 6-7 the small side bar.
 // A slot can be empty (null) when a class has fewer than 8 abilities. Slot 0 (main attack) is never empty.
 const NSLOTS=8;

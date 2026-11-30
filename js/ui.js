@@ -114,6 +114,12 @@ function sideBar(side,sitOnly){
     b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;fn();flash(b)});
     ctrl.appendChild(b);
   });
+  // Pet bar (owner, Nov 29): with two or more pets out, their portraits stack above Attack, with All just above Attack
+  // (closest to the thumb). Tap a portrait to pick that pet; Attack and Back off then order only it. All orders every pet.
+  // Filled in by petPickDraw (called from render.js ui()); it wraps into a second column if the screen is short (sideways).
+  const pp=document.createElement('div');pp.id='petpick';pp.dataset.side=side;pp.dataset.w=W;pp.dataset.h=H;pp.dataset.g=G;
+  pp.style.cssText='display:none;bottom:'+(pb0+2*(H+G)+G)+'px;'+side+':10px;gap:'+G+'px;flex-wrap:'+(side==='left'?'wrap':'wrap-reverse');
+  ctrl.appendChild(pp);
   if(sitOnly)return;
   [6,7].forEach((i,k)=>{
     const b=document.createElement('div');b.className='fb side'+(loadout[i]?'':' empty');b.dataset.slot=i;
@@ -161,6 +167,32 @@ function autoPill(side,bottom,noNext){
   t.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;nextTarget();flash(t)});
   ctrl.appendChild(t);
 }
+// Pet portraits (pet bar): rebuilt only when the set of pets changes; each frame just moves the health bars and the pick.
+// A portrait is the pet's own picture, head and shoulders, at a whole-number scale with crisp pixels.
+function petPortrait(q,i,W){
+  const im=IMG[q.img||'pet']||IMG.pet,b=document.createElement('button');b.className='gb ppet';b.style.cssText='width:'+W+'px;height:'+W+'px';
+  const s=Math.max(1,Math.min(3,Math.floor((W-6)/im.w))),rows=Math.min(im.h,Math.floor((W-9)/s)); // crop from the top: head first
+  const c=document.createElement('canvas');c.width=im.w;c.height=rows;c.getContext('2d').drawImage(im.c,0,0);
+  c.style.cssText='width:'+im.w*s+'px;height:'+rows*s+'px';
+  b.appendChild(c);b.insertAdjacentHTML('beforeend','<span class="pn">'+(i+1)+'</span><small class="hk">'+petKeyLabel(i)+'</small><div class="hpb"><i></i></div>');
+  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;petPick(q);flash(b);petPickDraw()});
+  return b}
+function petPickDraw(){
+  const pp=$('petpick');if(!pp)return;const all=myPets(),show=all.length>1&&!player.dead;
+  if(!show){if(pp.style.display!=='none')pp.style.display='none';petPick(petSel);return}
+  if(pp.style.display!=='flex')pp.style.display='flex';
+  const W=+pp.dataset.w,H=+pp.dataset.h;
+  if(!pp._pets||pp._pets.length!==all.length||pp._pets.some((q,i)=>q!==all[i])){
+    pp._pets=all.slice();pp.innerHTML='';
+    const a=document.createElement('button');a.className='gb pall';a.innerHTML='All<small class="hk">'+petKeyLabel(PETKEYS_N-1)+'</small>';a.style.cssText='width:'+W+'px;height:'+Math.round(H*0.62)+'px';
+    a.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;petPick(null);flash(a);petPickDraw()});
+    pp.appendChild(a);all.forEach((q,i)=>pp.appendChild(petPortrait(q,i,W)));
+    pp.style.maxHeight=Math.max(W*2,Math.round(innerHeight/UIZ-parseFloat(pp.style.bottom)-110))+'px'} // short screen: wrap
+  petsOrdered(); // drops a pick whose pet is gone
+  pp.firstChild.classList.toggle('picked',!petSel);
+  [...pp.querySelectorAll('.ppet')].forEach((b,i)=>{const q=pp._pets[i];b.classList.toggle('picked',petSel===q);
+    const w=q.charm?100*q.charmT/q.charmMax:100*q.hp/q.maxhp,col=q.charm?(q.charmT<5?'#ff4d4d':'#ff9de2'):q.life&&q.life<5?'#ff4d4d':'#7fd1a0',bar=b.querySelector('i');
+    bar.style.width=Math.max(0,Math.min(100,w))+'%';bar.style.background=col;b.classList.toggle('held',!!q.hold)})}
 function flash(el){if(!el)return;el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),160)}
 function padDown(e){
   e.preventDefault();if(gest)return;
@@ -268,17 +300,28 @@ function spellKeysHTML(){
   return '<h3 class="skh">Spell keys</h3><div class="skeys">'+Array.from({length:NSLOTS},(_,i)=>{const a=ABI[loadout[i]],w=keyBindSlot===i;
     return '<button class="skrow'+(w?' wait':'')+'" data-sk="'+i+'"><span>'+(i+1)+'. '+(a?a.name:'<i>empty</i>')+'</span><b>'+(w?'Press a key…':slotKeyLabel(i,true))+'</b></button>'}).join('')+
     '</div><p class="hint" id="skmsg">'+(keyBindMsg||'Click a spell, then press any key. Hold Shift for a Shift combo (Shift+Q is not Q).')+'</p>'+
-    '<button class="go" id="skreset" style="margin:0 0 6px">Reset to 1 – 8</button>';
+    '<button class="go" id="skreset" style="margin:0 0 6px">Reset to 1 – 8</button>'+petKeysHTML();
 }
+// Pet keys (pet bar, owner Nov 29): pets 1-5 and All, rebound the same way; a key is unique across both lists (a clash swaps).
+// While waiting, keyBindSlot holds 'p0'…'p5' for a pet row (a number for a spell row).
+function petKeysHTML(){
+  return '<h3 class="skh">Pet keys</h3><div class="skeys">'+Array.from({length:PETKEYS_N},(_,i)=>{const w=keyBindSlot==='p'+i;
+    return '<button class="skrow'+(w?' wait':'')+'" data-pk="'+i+'"><span>'+(i<PETKEYS_N-1?'Pet '+(i+1):'All pets')+'</span><b>'+(w?'Press a key…':petKeyLabel(i,true))+'</b></button>'}).join('')+
+    '</div><p class="hint">With two or more pets out: press once to pick that pet (or All), again to send it at your target.</p>'+
+    '<button class="go" id="pkreset" style="margin:0 0 6px">Reset to Shift+1 – Shift+6</button>';
+}
+const keyRow=id=>typeof id==='string'?{list:settings.petKeys,i:+id.slice(1),name:i=>i<PETKEYS_N-1?'pet '+(i+1):'All pets',lbl:petKeyLabel}:{list:settings.spellKeys,i:id,name:i=>'slot '+(i+1),lbl:slotKeyLabel};
 function bindSpellKey(e){
   const i=keyBindSlot;if(i===null||MOD_KEY.test(e.code)||!e.code)return; // Shift on its own: keep waiting for the key
   if(e.code==='Escape'){keyBindSlot=null;keyBindMsg='No change.';renderSettings();return}
   const code=keyCode(e.code),why=KEY_RESERVED[code];
   if(why){keyBindMsg=keyName(code)+' is used for '+why+'. Pick another key (Esc to cancel).';renderSettings();return}
-  const nb={code,shift:e.shiftKey},old=settings.spellKeys[i],o=settings.spellKeys.findIndex((b,j)=>j!==i&&b&&b.code===code&&!!b.shift===nb.shift);
-  settings.spellKeys[i]=nb;
-  if(o>=0){settings.spellKeys[o]=old;keyBindMsg='Swapped: slot '+(i+1)+' is now '+slotKeyLabel(i,true)+', slot '+(o+1)+' is now '+slotKeyLabel(o,true)+'.'}
-  else keyBindMsg='Slot '+(i+1)+' is now '+slotKeyLabel(i,true)+'.';
+  // Spell and pet rows share one pool of keys: whichever row already had this key gets this row's old key (a swap).
+  const me=keyRow(i),nb={code,shift:e.shiftKey},old=me.list[me.i],same=b=>b&&b.code===code&&!!b.shift===nb.shift;
+  let other=null;[...Array(NSLOTS).keys(),...Array.from({length:PETKEYS_N},(_,j)=>'p'+j)].forEach(id=>{if(id===i||other)return;const r=keyRow(id);if(same(r.list[r.i]))other=r});
+  me.list[me.i]=nb;const nm=r=>r.name(r.i).replace(/^./,c=>c.toUpperCase());
+  if(other){other.list[other.i]=old;keyBindMsg='Swapped: '+nm(me)+' is now '+me.lbl(me.i,true)+', '+other.name(other.i)+' is now '+other.lbl(other.i,true)+'.'}
+  else keyBindMsg=nm(me)+' is now '+me.lbl(me.i,true)+'.';
   keyBindSlot=null;saveSettings();renderSettings();buildControls();
 }
 function renderSettings(){
@@ -308,7 +351,7 @@ function renderSettings(){
     seg('Map pins','pins',[['S','Small'],['M','Medium'],['L','Large']])+
     // PC check (Nov 29): the controls for a computer, only shown when there's a mouse (body.mouse, js/render.js).
     (document.body.classList.contains('mouse')?grp('Keyboard &amp; mouse')+'<ul class="keys">'+
-      [['W A S D / arrows','walk'],['Spell keys','cast the spell in that slot (1 – 8 unless changed below)'],['Tab / Shift+Tab','next / previous target'],
+      [['W A S D / arrows','walk'],['Spell keys','cast the spell in that slot (1 – 8 unless changed below)'],['Pet keys','pick a pet, press again to send it (Shift+1 – 5, All Shift+6 unless changed below)'],['Tab / Shift+Tab','next / previous target'],
        ['Click','target an enemy, talk, use (like a tap)'],['Click and drag','steer (Movement: Joystick or Hold)'],
        ['Mouse wheel','zoom in and out'],['C','character and bags'],['M','map'],['Z','sit / stand'],['Esc','close a window, or drop your target']]
       .map(([k,v])=>'<li><b>'+k+'</b> '+v+'</li>').join('')+'</ul><p class="hint">Want to click the ground to walk? Set Movement to Tap to walk.</p>'+spellKeysHTML():'')+
@@ -325,7 +368,10 @@ $('setbox').addEventListener('click',e=>{
   if(e.target.id==='crashbtn'){crashCopy();return}
   {const r=e.target.closest('button[data-sk]');if(r){const i=+r.dataset.sk;keyBindSlot=keyBindSlot===i?null:i;
     keyBindMsg=keyBindSlot===null?'No change.':'Press a key for slot '+(i+1)+' (hold Shift for a Shift combo). Esc cancels.';renderSettings();return}}
-  if(e.target.id==='skreset'){settings.spellKeys=DEF_SPELLKEYS();keyBindSlot=null;keyBindMsg='Spell keys are back to 1 – 8.';saveSettings();renderSettings();buildControls();return}
+  {const r=e.target.closest('button[data-pk]');if(r){const id='p'+r.dataset.pk,i=+r.dataset.pk;keyBindSlot=keyBindSlot===id?null:id;
+    keyBindMsg=keyBindSlot===null?'No change.':'Press a key for '+(i<PETKEYS_N-1?'pet '+(i+1):'All pets')+' (hold Shift for a Shift combo). Esc cancels.';renderSettings();return}}
+  if(e.target.id==='pkreset'){settings.petKeys=DEF_PETKEYS();settings.spellKeys.forEach((b,j)=>{if(b&&b.shift&&/^Digit[1-6]$/.test(b.code)){const d=DEF_SPELLKEYS()[j];settings.spellKeys[j]=settings.spellKeys.some(o=>o&&o.code===d.code&&!o.shift)?null:d}}); /* a spell on Shift+1-6 goes back to its own default key (or none if that's taken) */keyBindSlot=null;keyBindMsg='Pet keys are back to Shift+1 – Shift+6.';saveSettings();renderSettings();buildControls();return}
+  if(e.target.id==='skreset'){settings.spellKeys=DEF_SPELLKEYS();settings.petKeys.forEach((b,j)=>{if(b&&!b.shift&&/^Digit[1-8]$/.test(b.code))settings.petKeys[j]=DEF_PETKEYS()[j]}); /* a pet key on a plain 1-8 goes back to its Shift default */keyBindSlot=null;keyBindMsg='Spell keys are back to 1 – 8.';saveSettings();renderSettings();buildControls();return}
   const b=e.target.closest('button[data-k]');if(!b)return;
   let v=b.dataset.v;if(v==='true')v=true;else if(v==='false')v=false;else if(/^\d+$/.test(v))v=+v;
   settings[b.dataset.k]=v;saveSettings();renderSettings();buildControls();if(b.dataset.k==='zoom')applyZoom();
