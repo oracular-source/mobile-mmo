@@ -5,7 +5,7 @@
 <style>body{background:#222;color:#ddd;font:14px monospace;margin:12px}td{padding:6px 10px;vertical-align:middle}canvas{width:96px;height:64px;image-rendering:pixelated;border:1px solid #555;background:#000}
 .ok{color:#7d7}.bad{color:#f77}</style></head><body>
 <h3>Graphics check</h3>
-<p>Each box should show a <b>green</b> square with a <b>pink</b> stripe. Black or empty = that way of drawing is broken here.</p>
+<p>Rows D and E are the fix being tested (v0.263). Each box should show a <b>green</b> square with a <b>pink</b> stripe. Black or empty = that way of drawing is broken here.</p>
 <table id="t"></table>
 <p id="info"></p>
 <script>
@@ -16,13 +16,13 @@ const put=(g,w,h)=>{const im=g.createImageData(w,h),d=im.data;for(let y=0;y<h;y+
 const bitmap=async(g,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;put(c.getContext('2d'),w,h);const im=c.getContext('2d').createImageData(w,h);
   const d=im.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const o=(y*w+x)*4,p=y>=(h*0.4|0)&&y<(h*0.4|0)+Math.max(1,h*0.2|0);d[o]=p?200:58;d[o+1]=p?30:127;d[o+2]=p?100:28;d[o+3]=255}
   const b=await createImageBitmap(im);g.drawImage(b,0,0)};
-const WAYS=[['A fillRect',fill],['B putImageData',put],['C ImageBitmap',bitmap]];
+const WAYS=[['A fillRect',fill],['B putImageData',put],['C ImageBitmap',bitmap],['D fillRect (CPU)',fill,1],['E drawImage (CPU)',async(g,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fill(c.getContext('2d',{willReadFrequently:true}),w,h);g.drawImage(c,0,0)},1]];
 const readBack=(g,w,h)=>{try{const d=g.getImageData(w>>1,h>>1,1,1).data;return d[0]+','+d[1]+','+d[2]+','+d[3]}catch(e){return 'error: '+e.name}};
 (async()=>{
   const t=document.getElementById('t');
-  for(const [name,fn] of WAYS){const tr=t.insertRow();tr.insertCell().textContent=name;
+  for(const [name,fn,cpu] of WAYS){const tr=t.insertRow();tr.insertCell().textContent=name;
     for(const [w,h] of SIZES){const td=tr.insertCell(),off=document.createElement('canvas');off.width=w;off.height=h;
-      const g=off.getContext('2d');let err='';try{await fn(g,w,h)}catch(e){err=e.name}
+      const g=off.getContext('2d',cpu?{willReadFrequently:true}:undefined);let err='';try{await fn(g,w,h)}catch(e){err=e.name}
       const v=document.createElement('canvas');v.width=48;v.height=32;v.getContext('2d').imageSmoothingEnabled=false;
       try{v.getContext('2d').drawImage(off,0,0,48,32)}catch(e){err+=' draw:'+e.name}
       td.appendChild(v);const s=document.createElement('div');s.textContent=w+'x'+h+(err?' ERR '+err:'')+' read '+readBack(g,w,h);s.style.fontSize='10px';td.appendChild(s)}}
