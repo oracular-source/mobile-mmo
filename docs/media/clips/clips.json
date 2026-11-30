@@ -5705,5 +5705,36 @@
    "Is the pickup the right size (quick rush, tiny flash, a few motes)?",
    "One soul colour for everyone (pale blue-white), or tinted by class colour?"
   ]
+ },
+ {
+  "version": "v0.253",
+  "date": "2026-11-29",
+  "tag": "Draft: peddler",
+  "lane": "animation",
+  "file": "v0.253-peddler-idle.gif",
+  "title": "Marrow the Peddler: new hat and sack (idle loop)",
+  "note": "Old left, new right. The hat is even on both sides now: rounded top, a dark band, and a red brim 3 pixels out each side (the old brim was lopsided and near-black, so it read as eyebrows). The sack is the same size but a tied pear shape (tuft, rope tie, round bottom) with an outline between it and his leg. Hat tip kept."
+ },
+ {
+  "version": "v0.253",
+  "date": "2026-11-29",
+  "tag": "Draft: peddler",
+  "lane": "animation",
+  "file": "v0.253-peddler-town.gif",
+  "title": "Marrow the Peddler in Town 1, before and after",
+  "note": "Real game in Town 1 at night, true speed, old left, new right. Same spot and size; only the hat and sack change."
+ },
+ {
+  "version": "v0.253",
+  "date": "2026-11-29",
+  "tag": "Draft",
+  "lane": "animation",
+  "title": "Marrow's hat and sack: your call",
+  "note": "Answer in chat.",
+  "ask": [
+   "Does the new hat read as a wide-brimmed traveller's hat now, and does it look even?",
+   "Keep the hat red with a dark band, or try a brown felt hat with a red band?",
+   "Does the sack look right at this size?"
+  ]
  }
 ]
