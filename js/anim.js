@@ -645,8 +645,11 @@ function bolaToss(t){fxo.push({k:'bola',m:t,x0:player.x+player.dir*7,y0:player.y
 function bolaWeight(x,y){lx.fillStyle='#0b0a0f';lx.fillRect(x-1,y-1,3,3);lx.fillStyle='#a8a6b0';lx.fillRect(x,y,1,1)} // 3x3: a dark ring, a light middle
 function bolaCord(x1,y1,x2,y2){const n=Math.max(Math.abs(x2-x1),Math.abs(y2-y1));lx.fillStyle='#c8b07a';
   for(let i=0;i<=n;i++)lx.fillRect(Math.round(x1+(x2-x1)*i/(n||1)),Math.round(y1+(y2-y1)*i/(n||1)),1,1)}
-// Each picture's solid span per row (first and last filled column), read once from the picture itself and kept on it.
-function spriteRows(img){if(img.rowsX)return img.rowsX;const out=[];try{const d=img.c.getContext('2d').getImageData(0,0,img.w,img.h).data;
+// Each picture's solid span per row (first and last filled column), measured once from the picture's own pixels (px, kept
+// in memory from the sprite text, js/render.js mk) and kept on it. Not read off the canvas: Firefox's canvas privacy
+// scrambles that. A picture without px (none today) is read off the canvas only where that works.
+function spriteRows(img){if(img.rowsX)return img.rowsX;const out=[];try{const d=img.px||(readsPixels()?img.c.getContext('2d').getImageData(0,0,img.w,img.h).data:null);
+  if(!d)return img.rowsX=out;
   for(let y=0;y<img.h;y++){let a=-1,b=-1;for(let x=0;x<img.w;x++)if(d[(y*img.w+x)*4+3]>0){if(a<0)a=x;b=x}out.push(a<0?null:[a,b])}}catch(e){}
   return img.rowsX=out}
 function bolaDraw(f){const m=f.m,img=IMG[m.def&&m.def.img],tx=m.x,ty=m.y-6;

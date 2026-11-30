@@ -9,7 +9,7 @@ Things all classes share (from the game rules today):
 - Mobs don't leash: once they chase you, they chase until someone dies.
 - Sitting regenerates mana 4x and health about 4x faster (doubled again by the campfire). Getting hit while sitting does +25% damage and stands you up.
 - "Low health" below means about 35%; "low mana" means about 20%.
-- **Boss casts (every class, checked before the class rules, v0.18.3):** when Boss 1 starts its 2s Shadow Bolt cast (purple bar), use a stun or fear that reaches to interrupt it. If none is ready and you are below 60% health, step out of range (110) if you can get there before it lands, and wait there until it falls short.
+- **Boss casts (every class, checked before the class rules, v0.18.3):** when Boss 1 starts its 2s Shadow Bolt cast (purple bar), use a stun or fear that reaches to interrupt it (or an ability marked to interrupt: the Wizard's Freeze, Nov 29). If none is ready and you are below 60% health, step out of range (110) if you can get there before it lands, and wait there until it falls short.
 - **Telegraphed bolts, Blink and Mana Shield (every class that has them, v0.197):** when a bolt starts and you're inside its reach, Blink out if the hop gets you clear; if not, put Mana Shield up just before it lands (under a second left). Then the usual walk-out rule.
 - **Level 10+ choices the bots now play right (v0.198):** the bolt-dodge Blink rule never uses a hop backwards (the Ranger's Disengage); Magician with **Volatile** only blows up a pair when the pet is Fire, the pet is dying, or the blast kills two (never a healthy Earth tank in a boss fight); Paladin with **Crusader Strike** uses it on its target whenever it's ready.
 - **Bard with gear (v0.197):** at level 10+ with STR 10 or more, the Bard stands and fights named in melee like the other melee classes instead of the slow Dirge kite (the kite stays for a naked or low-level Bard).
@@ -244,7 +244,7 @@ New rules this batch needs (everything else reuses what the game already has):
 | --- | --- | --- | --- |
 | 1 | Frost Bolt | nuke | Medium nuke; each hit chills (stacks a slow) (main attack) |
 | 1 | Blink | move | Short teleport forward: escape, or just get around faster |
-| 2 | Freeze | root | Freezes the mob in place |
+| 2 | Freeze | root | Freezes the mob in place; interrupts a cast (Nov 29) |
 | 3 | Shatter | nuke | Huge hit on a frozen mob, breaks the freeze; weak on anything else |
 | 4 | Fireball | nuke | Big nuke, 2.5s cast, costs a lot |
 | 5 | Frost Nova | area nuke | Hits and freezes every mob around you briefly |
@@ -260,6 +260,7 @@ New rules this batch needs (everything else reuses what the game already has):
 5. Two or more mobs close → Frost Nova, then Shatter the strongest.
 6. Mob far away and Fireball ready → Fireball.
 7. Otherwise → Frost Bolt. Against a boss, keep enough mana for a Freeze.
+**Interrupt (Nov 29):** Freeze breaks off a mob's cast when it lands (not when resisted). When a caster or boss starts a cast (a bolt at you, a heal, the Toll or Grasp), Freeze it if Freeze is ready and in range (80): it stops the cast and sets up a Shatter. This is the shared boss-cast rule above, so it comes before the list.
 **Long boss fights (v0.225):** Freeze the boss from range once it's the last thing loose on you (Malrec stands off and casts). Out of mana (under a quarter) with everything frozen and no candle wisp drifting in: back off past bolt range and sit until about 90%, standing with 3s of freeze left. Top off the same way before Malrec's last 30% (the finale has no pause). Step out of a frozen mob's reach (it still swings). Only Shatter what's in range; walk in to a frozen target only when nothing loose is on you. Keep the kite off the room's edge (wall braziers).
 **Between fights:** sit until mana is about 80%. Expect long sits.
 

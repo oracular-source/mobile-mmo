@@ -1,0 +1,808 @@
+# Spells: every ability's real numbers
+
+Made by `python3 tools/spells_doc.py` from the game itself (the same helper as the in-game spell card, Menu → Spells → tap a
+spell). Rerun it after any change to `js/data/classes.js` or the fight formulas; never edit this file by hand.
+
+How to read it:
+- **Lv** the level you learn it. **Mana** the cost when learned → at level 15 (costs grow with your mana bar).
+- **Cast** seconds standing still (0 = instant, works on the move). **CD** cooldown when learned → its floor (it shrinks a
+  little every level). **Range** in tiles (16 px = 1 tile; melee is about 1 tile). **Dur** how long it lasts when learned →
+  at level 15 (timers grow from the level you learn them).
+- **Lv 1 / 5 / 10 / 15**: damage or healing at that level with **no gear**, before the mob's armor, as the min–max roll
+  (`×2` = that many hits). DoTs, heals over time and ground circles show per tick × ticks ≈ total. `—` = not learned yet
+  (fork sides: before the choice level). Gear adds STR (melee, bows) or INT (spells, heals, pets) on top; crit is 1.5×.
+- Fork sides ("lv 10 choice for ...") are the full ability with that side picked.
+- **Rules** under each class: what it does in plain words, stacking, area, and the special rules from the code.
+
+Rules for every ability (from the code, not repeated below):
+- Every ability starts a 1.5s global wait before the next one (unless it says otherwise).
+- Spells on a target can be resisted and weapon skills can miss: 5% on an even-level mob, +10% per level it is above you, down to 2% on much lower mobs. Mana is still spent.
+- Cast-time spells: moving cancels the cast, and each hit you take has a 15% chance to interrupt it.
+- Direct hits, DoT ticks and pet hits can crit for 1.5×: 5% base chance (rogue 7%, wizard 7%, warrior 4%, paladin 4%, shadowknight 4%), +0.5% per DEX point. Heals crit too; heal ticks, songs and damage shields never do.
+- Damage numbers are before the mob's armor (each mob takes its armor share off).
+- Roots, snares, slows, stuns, fears, sleeps and DoTs last 15% shorter per level the mob is above you (down to ×0.25) and longer on lower mobs (up to ×1.5). The table shows an even-level mob.
+- A direct hit breaks a root 1 time in 4; DoT ticks never do. DoTs tick every 3s, heals over time every 2s.
+
+
+## Druid
+
+*Caster.* Nature caster. Kites with snares, roots and rot.
+
+| Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Thornlash | nuke | 1 | 5→12 | 0 | — | 5 | — | 9–13 | 20–26 | 32–44 | 45–61 |
+| Mending Touch | heal | 1 | 9→22 | 1.2 | 8→4 | — | — | 19–23 | 41–50 | 68–83 | 95–116 |
+| Tanglefoot | snare | 3 | 7→14 | 0 | 18→10 | 5 | 24→36 | — | 26s snare | 31s snare | 36s snare |
+| Creeping Rot | dot | 2 | 9→19 | 0 | 12→6 | 5 | 18→24.5 | — | 10–12/tick ×6 ≈66 | 17–21/tick ×7 ≈133 | 24–30/tick ×8 ≈216 |
+| Rootgrip | root | 6 | 11→17 | 0.6 | 24→12 | 5 | 12→16.5 | — | — | 14s hold | 16.5s hold |
+| Barkskin | buff | 8 | 17→24 | 0 | 30→15 | — | 120 | — | — | 120s | 120s |
+| Tanglefoot → **Thornsnare** | snare | 10 | 11→14 | 0 | 11→10 | 5 | 31→36 | — | — | 31s snare | 36s snare |
+| Tanglefoot → **Tangle Field** | snare | 10 | 11→14 | 0 | 11→10 | 5 | 31→36 | — | — | 31s snare | 36s snare |
+| Creeping Rot → **Sap Strength** | dot | 12 | 17→19 | 0 | 6 | 5 | 23→24.5 | — | — | — | 26–32/tick ×8 ≈229 |
+| Creeping Rot → **Blight Spores** | dot | 12 | 17→19 | 0 | 6 | 5 | 23→24.5 | — | — | — | 24–30/tick ×8 ≈216 |
+| Mending Touch → **Wild Regrowth** | hot | 14 | 21→22 | 0 | 4 | — | 8 | — | — | — | 27–33/tick, 4 ticks ≈119 |
+| Mending Touch → **Verdant Touch** | heal | 14 | 21→22 | 2 | 4 | — | — | — | — | — | 126–154 |
+
+### Druid: rules
+
+- **Thornlash** (Nuke). Hits your target.
+- **Mending Touch** (Heal). Heals you (or the player you picked in a group).
+- **Tanglefoot** (Snare). Slows your target's walking to 50% speed. Stacking: Recast sets it again (no stacking).
+  - Lasts longer on lower-level mobs, shorter on higher ones.
+- **Creeping Rot** (DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
+  - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
+- **Rootgrip** (Root). Holds your target in place: it can't walk, but it can still swing and cast. Stacking: Recast sets it again.
+  - Each direct hit on it has a 1 in 4 chance to break it. DoT ticks never do.
+- **Barkskin** (Armor). You take 25% less damage from every hit. Stacking: Recast refreshes it.
+- **Tanglefoot → Thornsnare (lv 10 choice for Tanglefoot)** (Snare). Slows your target's walking to 50% speed. Stacking: Recast sets it again (no stacking).
+  - Thorns: 11 every 3s while it walks (not while it stands and swings).
+  - Lasts longer on lower-level mobs, shorter on higher ones.
+- **Tanglefoot → Tangle Field (lv 10 choice for Tanglefoot)** (Snare). Slows your target's walking to 50% speed. Stacking: Recast sets it again (no stacking).
+  - Also snares every mob within 3 tiles of your target for 80% as long.
+  - Lasts longer on lower-level mobs, shorter on higher ones.
+- **Creeping Rot → Sap Strength (lv 12 choice for Creeping Rot)** (DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
+  - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
+  - The mob hits 15% softer while it lasts.
+- **Creeping Rot → Blight Spores (lv 12 choice for Creeping Rot)** (DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
+  - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
+  - Also lands on up to 2 mobs within 2.5 tiles of the target, at 60%.
+- **Mending Touch → Wild Regrowth (lv 14 choice for Mending Touch)** (Heal). Heals you a little every 2s. Stacking: Recast restarts it (one at a time).
+  - Heal ticks can't crit.
+- **Mending Touch → Verdant Touch (lv 14 choice for Mending Touch)** (Heal). Heals you (or the player you picked in a group).
+  - Healing past full becomes a shield for 8s.
+
+## Warrior
+
+*Tank.* Armored tank. No mana; skills on cooldowns. Hold the Line: takes 20% less damage for each mob on you (up to 3). Last Stand: once a fight, a killing blow leaves you at 1 HP and you can't die for 5s (damage cut by 75%). Hardest class to kill.
+
+| Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Strike | nuke | 1 | 0 | 0 | — | 1.1 | — | 9–12 | 19–25 | 31–43 | 44–60 |
+| Bandage | heal | 1 | 0 | 2 | 20→12 | — | — | 15–19 | 33–41 | 56–68 | 78–96 |
+| Throw Stone | nuke | 1 | 0 | 0 | 6→4 | 5 | — | 3–5 | 7–9 | 11–15 | 15–21 |
+| Shield Bash | stun | 2 | 0 | 0 | 12→8 | 1.1 | 2→3.3 | — | 8–10, stun 2.3s | 12–16, stun 2.8s | 16–22, stun 3.3s |
+| Hamstring | snare | 3 | 0 | 0 | 18→10 | 1.1 | 16→28 | — | 18s snare | 23s snare | 28s snare |
+| Defensive Stance | buff | 6 | 0 | 0 | 45→30 | — | 10→14.5 | — | — | 12s | 14.5s |
+| Cleave | cleave | 8 | 0 | 0 | 10→6 | — | — | — | — | 26–36 each | 37–50 each |
+| Shield Bash → **Shield Slam** | stun | 10 | 0 | 0 | 8 | 1.1 | 4.5→5.3 | — | — | 12–16, stun 4.5s | 16–22, stun 5.3s |
+| Shield Bash → **Shield Sweep** | stun | 10 | 0 | 0 | 8 | 1.1 | 2.8→3.3 | — | — | 12–16, stun 2.8s | 16–22, stun 3.3s |
+| Cleave → **Whirlwind** | cleave | 12 | 0 | 0 | 8→6 | — | — | — | — | — | 41–55 each |
+| Cleave → **Sunder** | cleave | 12 | 0 | 0 | 8→6 | — | — | — | — | — | 37–50 each |
+| Defensive Stance → **Iron Stance** | buff | 14 | 0 | 0 | 33→30 | — | 18.8→19.4 | — | — | — | 19.4s |
+| Defensive Stance → **Retaliation** | buff | 14 | 0 | 0 | 33→30 | — | 8.4→8.7 | — | — | — | 8.7s |
+
+### Warrior: rules
+
+- **Strike** (Melee). Hits your target.
+- **Bandage** (Heal). Heals you (or the player you picked in a group).
+- **Throw Stone** (Pull). Hits your target.
+- **Shield Bash** (Stun). Hits your target and stuns it: it can't move, attack or cast. Stacking: Recast sets the stun again (no stacking).
+  - A stun stops a mob's spell (interrupt).
+- **Hamstring** (Snare). Slows your target's walking to 50% speed. Stacking: Recast sets it again (no stacking).
+  - Lasts longer on lower-level mobs, shorter on higher ones.
+- **Defensive Stance** (Defense). You take 50% less damage from every hit. Stacking: Recast refreshes it.
+- **Cleave** (Area). Hits every mob around you. Area: Every mob within 1.5 tiles of you (plus its reach).
+  - Each mob rolls its own resist.
+- **Shield Bash → Shield Slam (lv 10 choice for Shield Bash)** (Stun). Hits your target and stuns it: it can't move, attack or cast. Stacking: Recast sets the stun again (no stacking).
+  - A stun stops a mob's spell (interrupt).
+  - Never misses, so it always breaks a cast.
+- **Shield Bash → Shield Sweep (lv 10 choice for Shield Bash)** (Stun). Hits your target and stuns it: it can't move, attack or cast. Stacking: Recast sets the stun again (no stacking).
+  - A stun stops a mob's spell (interrupt).
+  - Also hits and stuns every other mob in front of you within 1.6 tiles (stun 60% as long).
+- **Cleave → Whirlwind (lv 12 choice for Cleave)** (Area). Hits every mob around you. Area: Every mob within 2.1 tiles of you (plus its reach).
+  - 2× threat on every mob hit.
+  - Each mob rolls its own resist.
+- **Cleave → Sunder (lv 12 choice for Cleave)** (Area). Hits every mob around you. Area: Every mob within 1.5 tiles of you (plus its reach).
+  - Needs your target next to you.
+  - Cracks your target's armor: +20% damage taken for 10s.
+  - Each mob rolls its own resist.
+- **Defensive Stance → Iron Stance (lv 14 choice for Defensive Stance)** (Defense). You take 65% less damage from every hit. Your melee hits 25% softer. Stacking: Recast refreshes it.
+- **Defensive Stance → Retaliation (lv 14 choice for Defensive Stance)** (Defense). You take 50% less damage from every hit. Stacking: Recast refreshes it.
+  - Retaliation: every hit you take strikes back for 18.
+
+## Rogue
+
+*Melee.* Sneaky melee damage. Open from Hide with a huge Backstab, hit hard from behind, Evade to drop aggro. Dodges a quarter of melee hits, but has no heal: best with a tank.
+
+| Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Stab | nuke | 1 | 0 | 0 | — | 1.1 | — | 4–6 ×2 | 9–12 ×2 | 15–20 ×2 | 21–28 ×2 |
+| Backstab | backstab | 1 | 0 | 0 | 10→6 | 1.1 | — | behind 29–35 / Hide 43–53 | behind 72–88 / Hide 108–132 | behind 126–154 / Hide 189–231 | behind 180–220 / Hide 270–330 |
+| Hide | stealth | 1 | 0 | 0 | 6→3 | — | — | — | — | — | — |
+| Throwing Knife | nuke | 1 | 0 | 0 | 6→4 | 5 | — | 4–5 | 8–10 | 13–17 | 18–24 |
+| Gouge | stun | 2 | 0 | 0 | 10→6 | 1.1 | 3.5→4.8 | — | 7–9, stun 3.8s | 11–15, stun 4.3s | 15–21, stun 4.8s |
+| Rend | dot | 3 | 0 | 0 | 12→6 | 1.1 | 15→21 | — | 13–15/tick ×5 ≈70 | 22–26/tick ×6 ≈144 | 31–37/tick ×7 ≈238 |
+| Evade | evade | 5 | 0 | 0 | 30→18 | — | 3→4.5 | — | 3s | 3.8s | 4.5s |
+| Sprint | buff | 7 | 0 | 0 | 40→25 | — | 8→10.4 | — | — | 8.9s | 10.4s |
+| Evade → **Ambush** | evade | 10 | 0 | 0 | 24→18 | — | 3.8→4.5 | — | — | 3.8s | 4.5s |
+| Evade → **Feint** | evade | 10 | 0 | 0 | 24→18 | — | 3.8→4.5 | — | — | 3.8s | 4.5s |
+| Gouge → **Blind** | stun | 12 | 0 | 0 | 5 | 1.1 | 15→15.9 | — | — | — | 15–21, stun 4.8s |
+| Gouge → **Kidney Shot** | stun | 12 | 0 | 0 | 4 | 1.1 | 3.3→3.5 | — | — | — | 15–21, stun 3.5s |
+| Rend → **Garrote** | dot | 14 | 0 | 0 | 6 | 1.1 | 20.5→21 | — | — | — | 34–41/tick ×7 ≈262 |
+| Rend → **Lacerate** | dot | 14 | 0 | 0 | 6 | 1.1 | 20.5→21 | — | — | — | 23–28/tick ×7 ≈179 |
+
+### Rogue: rules
+
+- **Stab** (Melee). Several quick hits on your target, each with its own roll and crit.
+  - Each hit lands on its own frame of the move.
+- **Backstab** (Backstab). A big stab. Needs you hidden, behind the target, or the target stunned or Evaded.
+  - Attacking from Hide with your main attack opens with Backstab when it's ready.
+- **Hide** (Stealth). You melt into the shadows: mobs won't notice you. Attacking or getting hit ends it.
+  - You sneak at 70% speed. Can't start while something is fighting you.
+- **Throwing Knife** (Pull). Hits your target.
+- **Gouge** (Stun). Hits your target and stuns it: it can't move, attack or cast. Stacking: Recast sets the stun again (no stacking).
+  - A stun stops a mob's spell (interrupt).
+- **Rend** (Bleed). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
+  - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
+  - Uses STR (a bleed).
+- **Evade** (Drop aggro). Every mob fighting you forgets you for a moment: Hide to escape, or get behind to Backstab.
+  - Only works while something is fighting you. A direct hit snaps a mob out of it.
+- **Sprint** (Speed). You run 50% faster. Stacking: Recast refreshes it.
+- **Evade → Ambush (lv 10 choice for Evade)** (Drop aggro). Every mob fighting you forgets you for a moment: Hide to escape, or get behind to Backstab.
+  - Only works while something is fighting you. A direct hit snaps a mob out of it.
+  - Ambush: your target is stunned 3s and your next Backstab crits for 2×.
+- **Evade → Feint (lv 10 choice for Evade)** (Drop aggro). Every mob fighting you forgets you for a moment: Hide to escape, or get behind to Backstab.
+  - Only works while something is fighting you. A direct hit snaps a mob out of it.
+  - Feint: every mob within 1.9 tiles is dazed (stunned) for 2s.
+- **Gouge → Blind (lv 12 choice for Gouge)** (Stun). Hits your target and stuns it: it can't move, attack or cast. Stacking: Recast sets the stun again (no stacking).
+  - A stun stops a mob's spell (interrupt).
+  - With another mob fighting you: a 15.9s sleep instead, broken by any damage (not on bosses). Alone or on a boss: the normal stun.
+- **Gouge → Kidney Shot (lv 12 choice for Gouge)** (Stun). Hits your target and stuns it: it can't move, attack or cast. Stacking: Recast sets the stun again (no stacking).
+  - A stun stops a mob's spell (interrupt).
+  - Your next 2 Backstabs work from any side (for 15s).
+- **Rend → Garrote (lv 14 choice for Rend)** (Bleed). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
+  - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
+  - From Hide: stops the mob's spell, delays its next one by 3s, and bleeds 2×.
+  - Uses STR (a bleed).
+- **Rend → Lacerate (lv 14 choice for Rend)** (Bleed). Poisons your target: it takes damage every 3s. Stacking: Stacks up to 3 times on one mob; past that a recast replaces the oldest.
+  - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
+  - Uses STR (a bleed).
+
+## Necromancer
+
+*Pet.* Dark caster with an undead pet that tanks for you. Lifetaps, plague, fear and feign death.
+
+| Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Lifetap | lifetap | 1 | 6→14 | 0 | — | 5 | — | 7–10 | 15–21 | 26–35 | 36–48 |
+| Raise Bones | pet | 4 | 20→36 | 3 | 30→15 | — | — | — | 100 hp, 9–13/1.8s | 170 hp, 15–23/1.8s | 240 hp, 22–32/1.8s |
+| Siphon Plague | dot | 1 | 9→22 | 0 | 10→5 | 5 | 18→25 | 5–7/tick ×6 ≈36 | 13–15/tick ×6 ≈84 | 22–26/tick ×7 ≈168 | 31–37/tick ×8 ≈272 |
+| Dread | fear | 3 | 10→19 | 0 | 20→12 | 5 | 6→9.6 | — | 6.6s | 8.1s | 9.6s |
+| Feign Death | feign | 6 | 8→12 | 0 | 60→35 | — | — | — | — | — | — |
+| Mend Bones | petheal | 8 | 17→24 | 1 | 10→6 | — | — | — | — | 90–110 | 126–154 |
+| Raise Bones → **Bone Pair** | pet | 10 | 29→36 | 3 | 21→15 | — | — | — | — | 102 hp, 10–14/1.8s | 144 hp, 14–20/1.8s |
+| Raise Bones → **Bone Knight** | pet | 10 | 29→36 | 3 | 21→15 | — | — | — | — | 255 hp, 15–23/1.8s | 360 hp, 22–33/1.8s |
+| Siphon Plague → **Leaping Plague** | dot | 12 | 19→22 | 0 | 5 | 5 | 23.5→25 | — | — | — | 34–41/tick ×8 ≈299 |
+| Siphon Plague → **Twin Plague** | dot | 12 | 19→22 | 0 | 5 | 5 | 23.5→25 | — | — | — | 24–30/tick ×8 ≈218 |
+| Lifetap → **Bone Tap** | lifetap | 14 | 14 | 0 | — | 5 | — | — | — | — | 36–48 |
+| Lifetap → **Twin Tap** | lifetap | 14 | 14 | 0 | — | 5 | — | — | — | — | 36–48 |
+
+### Necromancer: rules
+
+- **Lifetap** (Lifetap). Hits your target and heals you for part of the damage.
+- **Raise Bones** (Pet). Summons a skeleton that fights for you and holds mobs on itself.
+  - One pet at a time: a new summon replaces it. Pet hits can crit; INT from gear adds 3% pet damage a point.
+  - Its hits count 3× for threat, so mobs turn to it.
+- **Siphon Plague** (DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
+  - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
+- **Dread** (Fear). Your target runs away in terror. Stacking: Recast sets it again.
+  - Damage doesn't break it. Stops a mob's spell. Lasts longer on lower-level mobs.
+- **Feign Death** (Escape). Fall down and play dead: mobs fighting you lose interest.
+  - Moving gets you up.
+- **Mend Bones** (Pet heal). Heals your pet.
+  - Needs a summoned pet out. With two skeletons it mends the more hurt one.
+- **Raise Bones → Bone Pair (lv 10 choice for Raise Bones)** (Pet). Raises two skeletons that fight for you.
+  - One pet at a time: a new summon replaces it. Pet hits can crit; INT from gear adds 3% pet damage a point.
+  - Its hits count 3× for threat, so mobs turn to it.
+  - The second one picks up any extra mob that hits you.
+- **Raise Bones → Bone Knight (lv 10 choice for Raise Bones)** (Pet). Summons a bone knight that fights for you and holds mobs on itself.
+  - One pet at a time: a new summon replaces it. Pet hits can crit; INT from gear adds 3% pet damage a point.
+  - Its hits count 3× for threat, so mobs turn to it.
+  - Every 8s it taunts back a mob that turned on you.
+- **Siphon Plague → Leaping Plague (lv 12 choice for Siphon Plague)** (DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
+  - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
+  - When the mob dies, the rest jumps to the nearest mob fighting you (within 5.6 tiles).
+- **Siphon Plague → Twin Plague (lv 12 choice for Siphon Plague)** (DoT). Poisons your target: it takes damage every 3s. Stacking: Stacks up to 2 times on one mob; past that a recast replaces the oldest.
+  - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
+- **Lifetap → Bone Tap (lv 14 choice for Lifetap)** (Lifetap). Hits your target and heals you for part of the damage.
+  - Your skeleton(s) heal for 50% of what it heals you.
+- **Lifetap → Twin Tap (lv 14 choice for Lifetap)** (Lifetap). Hits your target and heals you for part of the damage.
+  - A second mob within 2.5 tiles of the target takes 50%.
+
+## Cleric
+
+*Healer.* Healer with a hammer. Slow kills, almost never dies. Every heal also burns nearby undead. Solo: slow but safe.
+
+| Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Smite | nuke | 1 | 0 | 0 | — | 1.1 | — | 8–11 | 18–25 | 31–42 | 44–59 |
+| Minor Heal | heal | 1 | 8→19 | 1.5 | 5→2 | — | — | 21–25 | 46–56 | 77–95 | 109–133 |
+| Renew | hot | 2 | 11→24 | 0 | 14→8 | — | 12 | — | 8–10/tick, 6 ticks ≈56 | 17–20/tick, 6 ticks ≈110 | 25–30/tick, 6 ticks ≈164 |
+| Holy Light | nuke | 3 | 7→14 | 0 | 6→4 | 5 | — | — | 15–21 | 26–35 | 36–48 |
+| Daze | stun | 4 | 0 | 0 | 14→9 | 1.1 | 1.8→2.9 | — | 7–9, stun 1.9s | 11–15, stun 2.4s | 15–21, stun 2.9s |
+| Turn Undead | fear | 5 | 11→19 | 0 | 20→12 | 5 | 6→9 | — | 6s | 7.5s | 9s |
+| Greater Heal | heal | 6 | 33→53 | 2.5 | 12→8 | — | — | — | — | 144–176 | 198–242 |
+| Divine Aura | buff | 8 | 17→24 | 0 | 120→90 | — | 4 | — | — | 4s | 4s |
+| Renew → **Warding Renew** | hot | 10 | 19→24 | 0 | 10→8 | — | 12 | — | — | 24–29/tick, 6 ticks ≈161 | 36–44/tick, 6 ticks ≈239 |
+| Renew → **Radiant Renew** | hot | 10 | 19→24 | 0 | 10→8 | — | 12 | — | — | 17–20/tick, 6 ticks ≈110 | 25–30/tick, 6 ticks ≈164 |
+| Holy Light → **Judgment** | nuke | 12 | 13→14 | 0 | 4 | 5 | — | — | — | — | 45–60 |
+| Holy Light → **Holy Nova** | cleave | 12 | 13→14 | 0 | 4 | — | — | — | — | — | 30–40 each |
+| Divine Aura → **Divine Shelter** | buff | 14 | 23→24 | 0 | 44→35 | — | 4 | — | — | — | 4s |
+| Divine Aura → **Divine Wrath** | buff | 14 | 23→24 | 0 | 44→35 | — | 4 | — | — | — | 4s |
+
+### Cleric: rules
+
+- **Smite** (Melee). Hits your target.
+- **Minor Heal** (Heal). Heals you (or the player you picked in a group).
+  - Holy: 60% of the heal (14) burns every undead fighting within 2.5 tiles of you.
+- **Renew** (Heal over time). Heals you a little every 2s. Stacking: Recast restarts it (one at a time).
+  - Holy: each tick burns undead fighting within 2.5 tiles for 6.
+  - Heal ticks can't crit.
+- **Holy Light** (Nuke). Hits your target.
+  - Undead take 2× damage (living mobs take the normal amount).
+- **Daze** (Stun). Hits your target and stuns it: it can't move, attack or cast. Stacking: Recast sets the stun again (no stacking).
+  - A stun stops a mob's spell (interrupt).
+- **Turn Undead** (Fear). Your target runs away in terror. Stacking: Recast sets it again.
+  - Damage doesn't break it. Stops a mob's spell. Lasts longer on lower-level mobs.
+- **Greater Heal** (Big heal). Heals you (or the player you picked in a group).
+  - Holy: 60% of the heal (96) burns every undead fighting within 2.5 tiles of you.
+- **Divine Aura** (Immune). Nothing can hurt you. You can't attack either (heals and buffs still work). Stacking: Recast refreshes it.
+- **Renew → Warding Renew (lv 10 choice for Renew)** (Heal over time). Heals you a little every 2s. Stacking: Recast restarts it (one at a time).
+  - Holy: each tick burns undead fighting within 2.5 tiles for 16.
+  - While it lasts, the next big hit on you (a tenth of your health or more) is blocked.
+  - Heal ticks can't crit.
+- **Renew → Radiant Renew (lv 10 choice for Renew)** (Heal over time). Heals you a little every 2s. Stacking: Recast restarts it (one at a time).
+  - Holy: each tick burns undead fighting within 2.5 tiles for 11.
+  - Radiant: each tick also burns living mobs near you for 45% of that.
+  - Heal ticks can't crit.
+- **Holy Light → Judgment (lv 12 choice for Holy Light)** (Nuke). Hits your target.
+  - The target hits 15% softer for 6s.
+  - Undead take 2× damage (living mobs take the normal amount).
+- **Holy Light → Holy Nova (lv 12 choice for Holy Light)** (Nuke). Hits every mob around you. Area: Every mob within 2.3 tiles of you.
+  - Undead take 2× damage.
+  - Each mob rolls its own resist.
+- **Divine Aura → Divine Shelter (lv 14 choice for Divine Aura)** (Immune). Nothing can hurt you. You can't attack either (heals and buffs still work). Stacking: Recast refreshes it.
+  - You also heal 38 every 2s while it lasts.
+- **Divine Aura → Divine Wrath (lv 14 choice for Divine Aura)** (Immune). Nothing can hurt you. You can't attack either (heals and buffs still work). Stacking: Recast refreshes it.
+  - When it ends, holy light hits every mob within 2.5 tiles for 53 (1.5× on undead).
+
+## Enchanter
+
+*CC.* Crowd control. Puts extra mobs to sleep, slows the one you fight, and lets a floating sword or a charmed mob do the hitting. Solo: fine if you keep control.
+
+| Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Mind Lash | nuke | 1 | 3→7 | 0 | — | 5 | — | 7–9 | 14–20 | 24–33 | 34–46 |
+| Mind Rot | dot | 1 | 6→14 | 0 | 8→5 | 5 | 12→19 | 7–8/tick ×4 ≈30 | 16–19/tick ×4 ≈70 | 27–33/tick ×5 ≈150 | 38–47/tick ×6 ≈255 |
+| Mesmerize | mez | 1 | 8→19 | 0 | 6→4 | 5 | 18→22.2 | 18s | 19.2s | 20.7s | 22.2s |
+| Animate Blade | pet | 2 | 15→34 | 2 | 20→10 | — | — | — | 46 hp, 10–15/1.5s | 76 hp, 17–25/1.5s | 106 hp, 24–36/1.5s |
+| Slow Mind | snare | 3 | 8→17 | 0 | 14→8 | 5 | 20→32 | — | 22s snare | 27s snare | 32s snare |
+| Clarity | buff | 4 | 13→24 | 1 | 10 | — | until death | — | until death | until death | until death |
+| Charm | charm | 5 | 21→36 | 1 | 40→25 | 3.8 | 24→39 | — | 24s | 31.5s | 39s |
+| Color Flash | cleave | 7 | 19→29 | 0 | 30→20 | — | — | — | — | stun 3.3s | stun 3.8s |
+| Phantasm | decoy | 8 | 20→29 | 0 | 45→30 | — | 5→6.4 | — | — | 5.4s | 6.4s |
+| Mesmerize → **Deep Sleep** | mez | 10 | 15→19 | 0 | 4.2→4 | 5 | 41.4→44.4 | — | — | 41.4s | 44.4s |
+| Mesmerize → **Mass Mez** | mez | 10 | 15→19 | 0 | 4.2→4 | 5 | 13.8→14.8 | — | — | 13.8s | 14.8s |
+| Charm → **Lasting Charm** | charm | 12 | 32→36 | 1 | 29.5→25 | 3.8 | 57.5→65 | — | — | — | 65s |
+| Charm → **Thrall** | charm | 12 | 32→36 | 1 | 29.5→25 | 3.8 | 34.5→39 | — | — | — | 39s |
+| Slow Mind → **Deep Slow** | snare | 14 | 16→17 | 0 | 8.5→8 | 5 | 31→32 | — | — | — | 32s snare |
+| Slow Mind → **Mind Drain** | snare | 14 | 16→17 | 0 | 8.5→8 | 5 | 31→32 | — | — | — | 32s snare |
+
+### Enchanter: rules
+
+- **Mind Lash** (Nuke). Hits your target.
+- **Mind Rot** (DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
+  - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
+- **Mesmerize** (Sleep). Puts a mob to sleep. It picks the closest awake mob coming at you that isn't your target; with none, your target. Stacking: Recast sets it again.
+  - Any hit wakes it.
+  - Not on bosses. Stops a mob's spell.
+- **Animate Blade** (Pet). Summons a floating sword that fights for you and holds mobs on itself.
+  - One pet at a time: a new summon replaces it. Pet hits can crit; INT from gear adds 3% pet damage a point.
+  - Its hits count 3× for threat, so mobs turn to it.
+- **Slow Mind** (Slow). Slows your target's walking to 50% speed. It also attacks and casts slower. Stacking: Recast sets it again (no stacking).
+  - Also slows its spellcasting by as much.
+  - Lasts longer on lower-level mobs, shorter on higher ones.
+- **Clarity** (Mana regen). Your mana comes back 50% faster. Stacking: Recast refreshes it.
+  - Lasts until you die.
+- **Charm** (Charm). Turns an ordinary mob into your pet for a while. When it breaks free it comes for YOU.
+  - Only ordinary mobs your level or lower (not named or bosses). It hits 30% harder for you than it did.
+- **Color Flash** (Area stun). Hits every mob around you. Area: Every mob within 1.9 tiles of you.
+  - Each mob rolls its own resist.
+- **Phantasm** (Decoy). A see-through copy of you appears. Mobs within 6.9 tiles attack it instead.
+- **Mesmerize → Deep Sleep (lv 10 choice for Mesmerize)** (Sleep). Puts a mob to sleep. It picks the closest awake mob coming at you that isn't your target; with none, your target. Stacking: Recast sets it again.
+  - Deep Sleep: the first hit only stirs it; the second wakes it.
+  - Not on bosses. Stops a mob's spell.
+- **Mesmerize → Mass Mez (lv 10 choice for Mesmerize)** (Sleep). Puts a mob to sleep. It picks the closest awake mob coming at you that isn't your target; with none, your target. Stacking: Recast sets it again. Area: Up to 3 mobs (the extra ones within 2.5 tiles of the first).
+  - Any hit wakes it.
+  - Not on bosses. Stops a mob's spell.
+- **Charm → Lasting Charm (lv 12 choice for Charm)** (Charm). Turns an ordinary mob into your pet for a while. When it breaks free it comes for YOU.
+  - Only ordinary mobs your level or lower (not named or bosses). It hits 30% harder for you than it did.
+- **Charm → Thrall (lv 12 choice for Charm)** (Charm). Turns an ordinary mob into your pet for a while. When it breaks free it comes for YOU.
+  - Only ordinary mobs your level or lower (not named or bosses). It hits 30% harder for you than it did.
+  - Thrall: when it ends the mob sleeps 6s, then walks home instead of attacking you.
+- **Slow Mind → Deep Slow (lv 14 choice for Slow Mind)** (Slow). Slows your target's walking to 50% speed. It also attacks and casts slower. Stacking: Recast sets it again (no stacking).
+  - Also slows its spellcasting by as much.
+  - Slowed mobs take 1.25× from Mind Rot.
+  - Lasts longer on lower-level mobs, shorter on higher ones.
+- **Slow Mind → Mind Drain (lv 14 choice for Slow Mind)** (Slow). Slows your target's walking to 50% speed. It also attacks and casts slower. Stacking: Recast sets it again (no stacking).
+  - Also slows its spellcasting by as much.
+  - You get 2% of your mana back every second while it lasts.
+  - Lasts longer on lower-level mobs, shorter on higher ones.
+
+## Paladin
+
+*Tank.* Holy tank. Heals, stuns, and lays holy ground that heals you and burns the undead. Very strong in the crypt. Solo: steady.
+
+| Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Strike | nuke | 1 | 0 | 0 | — | 1.1 | — | 9–12 | 20–26 | 33–44 | 46–62 |
+| Lay on Hands | heal | 5 | 0 | 0 | 180→120 | — | — | — | full | full | full |
+| Holy Bash | stun | 2 | 0 | 0 | 12→8 | 1.1 | 2→3.3 | — | 8–10, stun 2.3s | 12–16, stun 2.8s | 16–22, stun 3.3s |
+| Mend | heal | 1 | 8→19 | 2 | 7→4 | — | — | 18–22 | 40–48 | 67–81 | 94–114 |
+| Smite Undead | nuke | 4 | 13→24 | 0 | 12→8 | 5 | — | — | 20–26 | 32–44 | 45–61 |
+| Taunt | taunt | 5 | 0 | 0 | 8→6 | 2.5 | — | — | — | — | — |
+| Consecrate | ground | 6 | 21→34 | 0 | 30→20 | — | 15 | — | — | 7–9/tick ×15 ≈117 (undead) + heal 8/tick | 12–15/tick ×15 ≈207 (undead) + heal 14/tick |
+| Divine Strike | cleave | 8 | 10→14 | 0 | 10→6 | — | — | — | — | 30–40 each | 42–56 each |
+| Consecrate → **Sanctuary** | ground | 10 | 27→34 | 0 | 26→20 | — | 15 | — | — | 7–9/tick ×15 ≈117 (undead) + heal 12/tick | 12–15/tick ×15 ≈207 (undead) + heal 22/tick |
+| Consecrate → **Wide Consecrate** | ground | 10 | 27→34 | 0 | 26→20 | — | 15 | — | — | 7–8/tick ×15 ≈111 + heal 6/tick | 12–14/tick ×15 ≈194 + heal 11/tick |
+| Taunt → **Challenge** | taunt | 12 | 0 | 0 | 6.6→6 | 2.5 | — | — | — | — | — |
+| Taunt → **Rebuke** | taunt | 12 | 0 | 0 | 6.6→6 | 2.5 | — | — | — | — | — |
+| Divine Strike → **Crusader Strike** | cleave | 14 | 14 | 0 | 7→6 | — | — | — | — | — | 89–121 |
+| Divine Strike → **Divine Storm** | cleave | 14 | 14 | 0 | 7→6 | — | — | — | — | — | 33–45 each |
+
+### Paladin: rules
+
+- **Strike** (Melee). Hits your target.
+- **Lay on Hands** (Full heal). Heals you to full health.
+  - Can't crit.
+- **Holy Bash** (Stun). Hits your target and stuns it: it can't move, attack or cast. Stacking: Recast sets the stun again (no stacking).
+  - A stun stops a mob's spell (interrupt).
+- **Mend** (Heal). Heals you (or the player you picked in a group).
+- **Smite Undead** (Holy nuke). Hits your target.
+  - Undead take 2× damage (living mobs take the normal amount).
+- **Taunt** (Taunt). Your target turns to attack you.
+  - Never misses.
+- **Consecrate** (Holy ground). A circle on the ground at your feet. Stacking: One circle at a time: a new one replaces the old. Area: Every mob fighting you in a 1.6 tiles radius circle.
+  - Mobs that aren't fighting you are never pulled by it.
+- **Divine Strike** (Area). Hits every mob around you. Area: Every mob within 1.5 tiles of you (plus its reach).
+  - Undead take 1.6× damage.
+  - Each mob rolls its own resist.
+- **Consecrate → Sanctuary (lv 10 choice for Consecrate)** (Holy ground). A circle on the ground at your feet. Stacking: One circle at a time: a new one replaces the old. Area: Every mob fighting you in a 1.1 tiles radius circle.
+  - You take 20% less damage inside it.
+  - Mobs that aren't fighting you are never pulled by it.
+- **Consecrate → Wide Consecrate (lv 10 choice for Consecrate)** (Holy ground). A circle on the ground at your feet. Stacking: One circle at a time: a new one replaces the old. Area: Every mob fighting you in a 2.4 tiles radius circle.
+  - Mobs that aren't fighting you are never pulled by it.
+- **Taunt → Challenge (lv 12 choice for Taunt)** (Taunt). Your target turns to attack you. Area: Every mob fighting within 2.5 tiles of you.
+  - Never misses.
+- **Taunt → Rebuke (lv 12 choice for Taunt)** (Taunt). Your target turns to attack you.
+  - It hits 25% softer for 8s.
+  - Never misses.
+  - Doesn't cost you a swing (no 1.5s global wait).
+- **Divine Strike → Crusader Strike (lv 14 choice for Divine Strike)** (Area). One heavy hit on the target next to you.
+  - Needs your target next to you.
+  - Heals you 30% of the damage dealt.
+  - Undead take 1.6× damage.
+  - Each mob rolls its own resist.
+- **Divine Strike → Divine Storm (lv 14 choice for Divine Strike)** (Area). Hits every mob around you. Area: Every mob within 2.3 tiles of you (plus its reach).
+  - Undead take 1.6× damage.
+  - Each mob rolls its own resist.
+
+## Shadow Knight
+
+*Tank.* Dark tank. Lifetaps, a small skeleton, fear, and a Harm Touch paid for in blood. Likes two mobs at once: Dark Cleave heals per mob. Solo: good.
+
+| Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Strike | nuke | 1 | 0 | 0 | — | 1.1 | — | 8–11 | 18–24 | 30–40 | 42–56 |
+| Siphon | lifetap | 1 | 6→15 | 0 | 6→4 | 3.8 | — | 6–8 | 13–17 | 21–29 | 30–40 |
+| Disease Cloud | dot | 2 | 7→15 | 0 | 10→6 | 5 | 18→24.5 | — | 9–11/tick ×6 ≈60 | 15–19/tick ×7 ≈119 | 22–26/tick ×8 ≈192 |
+| Terror | fear | 3 | 8→17 | 0 | 20→12 | 5 | 4→6.4 | — | 4.4s | 5.4s | 6.4s |
+| Raise Minion | pet | 4 | 18→35 | 3 | 30→15 | — | — | — | 58 hp, 6–8/1.8s | 98 hp, 10–14/1.8s | 138 hp, 14–20/1.8s |
+| Dark Cleave | cleave | 5 | 9→15 | 0 | 10→6 | — | — | — | 15–21 each | 26–35 each | 36–48 each |
+| Feign Death | feign | 6 | 8→12 | 0 | 60→35 | — | — | — | — | — | — |
+| Harm Touch | nuke | 8 | 0 | 0 | 90→60 | 1.9 | — | — | — | 153–207 | 213–288 |
+| Dark Cleave → **Reaping Cleave** | cleave | 10 | 12→15 | 0 | 7.5→6 | — | — | — | — | 26–35 each | 36–48 each |
+| Dark Cleave → **Rending Blow** | cleave | 10 | 12→15 | 0 | 7.5→6 | — | — | — | — | 46–62 | 64–87 |
+| Disease Cloud → **Plague Cloud** | dot | 12 | 13→15 | 0 | 6 | 5 | 23→24.5 | — | — | — | 22–26/tick ×8 ≈192 |
+| Disease Cloud → **Withering Cloud** | dot | 12 | 13→15 | 0 | 6 | 5 | 23→24.5 | — | — | — | 23–28/tick ×8 ≈206 |
+| Raise Minion → **Ghoul** | pet | 14 | 33→35 | 3 | 15 | — | — | — | — | — | 225 hp, 18–27/1.8s |
+| Raise Minion → **Wraith** | pet | 14 | 33→35 | 3 | 15 | — | — | — | — | — | 86 hp, 20–31/1.8s |
+
+### Shadow Knight: rules
+
+- **Strike** (Melee). Hits your target.
+- **Siphon** (Lifetap). Hits your target and heals you for part of the damage.
+- **Disease Cloud** (DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
+  - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
+- **Terror** (Fear). Your target runs away in terror. Stacking: Recast sets it again.
+  - Damage doesn't break it. Stops a mob's spell. Lasts longer on lower-level mobs.
+- **Raise Minion** (Pet). Summons a minion that fights for you and holds mobs on itself.
+  - One pet at a time: a new summon replaces it. Pet hits can crit; INT from gear adds 3% pet damage a point.
+  - Its hits count 3× for threat, so mobs turn to it.
+- **Dark Cleave** (Area lifetap). Hits every mob around you. Area: Every mob within 1.5 tiles of you (plus its reach).
+  - Each mob rolls its own resist.
+- **Feign Death** (Escape). Fall down and play dead: mobs fighting you lose interest.
+  - Moving gets you up.
+- **Harm Touch** (Big hit). Hits your target.
+  - Costs 20% of your max health (38 now). Needs more health than that to use.
+- **Dark Cleave → Reaping Cleave (lv 10 choice for Dark Cleave)** (Area lifetap). Hits every mob around you. Area: Every mob within 1.5 tiles of you (plus its reach).
+  - Needs two or more mobs next to you.
+  - Each mob rolls its own resist.
+- **Dark Cleave → Rending Blow (lv 10 choice for Dark Cleave)** (Area lifetap). One heavy hit on the target next to you.
+  - Needs your target next to you.
+  - Each mob rolls its own resist.
+- **Disease Cloud → Plague Cloud (lv 12 choice for Disease Cloud)** (DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
+  - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
+  - Also lands on up to 3 mobs within 2.5 tiles of the target, at 70%.
+- **Disease Cloud → Withering Cloud (lv 12 choice for Disease Cloud)** (DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
+  - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
+  - The mob hits 15% softer while it lasts.
+  - Your Siphon heals 1.5× off a mob with it.
+- **Raise Minion → Ghoul (lv 14 choice for Raise Minion)** (Pet). Summons a ghoul that fights for you and holds mobs on itself.
+  - One pet at a time: a new summon replaces it. Pet hits can crit; INT from gear adds 3% pet damage a point.
+  - Its hits count 3× for threat, so mobs turn to it.
+  - Every 8s it taunts back a mob that turned on you.
+- **Raise Minion → Wraith (lv 14 choice for Raise Minion)** (Pet). Summons a wraith that fights for you and holds mobs on itself.
+  - One pet at a time: a new summon replaces it. Pet hits can crit; INT from gear adds 3% pet damage a point.
+  - Its hits count 3× for threat, so mobs turn to it.
+  - Its hits heal you for 60% of their damage.
+
+## Wizard
+
+*Caster.* Glass cannon. Frost Bolt chills, Freeze holds, Shatter hits huge. Blink to get around, Gate home. Solo: strong on one mob, weak on two.
+
+| Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Frost Bolt | nuke | 1 | 4→10 | 0 | — | 5 | — | 8–11 | 17–23 | 29–39 | 40–54 |
+| Blink | blink | 1 | 5→12 | 0 | 12→6 | — | — | — | — | — | — |
+| Freeze | root | 2 | 8→17 | 0 | 14→8 | 5 | 8→13.2 | — | 9.2s hold | 11.2s hold | 13.2s hold |
+| Shatter | nuke | 3 | 12→24 | 0 | 10→6 | 5 | — | — | 60–82 | 99–133 | 137–185 |
+| Fireball | nuke | 4 | 24→44 | 2.5 | 8→5 | 5 | — | — | 28–38 | 46–62 | 64–86 |
+| Frost Nova | cleave | 5 | 20→34 | 0 | 20→12 | — | — | — | 15–21 each, root 3s | 26–35 each, root 4s | 36–48 each, root 5s |
+| Mana Shield | buff | 6 | 15→24 | 0 | 24→15 | — | 12→17.4 | — | — | 14.4s | 17.4s |
+| Gate | gate | 8 | 34→49 | 6 | 300→200 | — | — | — | — | — | — |
+| Shatter → **Deep Shatter** | nuke | 10 | 19→24 | 0 | 7.2→6 | 5 | — | — | — | 169–229 | 235–318 |
+| Shatter → **Shatter Burst** | nuke | 10 | 19→24 | 0 | 7.2→6 | 5 | — | — | — | 99–133 | 137–185 |
+| Frost Nova → **Deep Freeze** | cleave | 12 | 30→34 | 0 | 14.4→12 | — | — | — | — | — | 36–48 each, root 10s |
+| Frost Nova → **Nova Blast** | cleave | 12 | 30→34 | 0 | 14.4→12 | — | — | — | — | — | 54–72 each, root 2.5s |
+| Fireball → **Pyroblast** | nuke | 14 | 56→59 | 3 | 5 | 5 | — | — | — | — | 137–185 |
+| Fireball → **Living Bomb** | nuke | 14 | 42→44 | 1 | 5 | 5 | — | — | — | — | 45–61 |
+
+### Wizard: rules
+
+- **Frost Bolt** (Nuke + chill). Hits your target.
+  - Chill: each hit slows the mob 12% more (up to 4 stacks, 48%), fading 8s after your last one.
+- **Blink** (Teleport). Teleport a short way the way you're moving or facing.
+- **Freeze** (Root). Holds your target in place: it can't walk, but it can still swing and cast. Stacking: Recast sets it again.
+  - Each direct hit on it has a 1 in 4 chance to break it. DoT ticks never do.
+  - Shatter does its full hit on a frozen target (and breaks it).
+  - Also stops a mob's spell if it lands mid-cast (interrupt); a resisted one doesn't.
+- **Shatter** (Combo nuke). A big hit that is made for a frozen (rooted) target.
+  - A frozen (rooted) target takes the full hit and the freeze breaks.
+- **Fireball** (Big nuke). Hits your target.
+- **Frost Nova** (Area freeze). Hits every mob around you. Area: Every mob within 2.1 tiles of you.
+  - Each mob rolls its own resist.
+- **Mana Shield** (Absorb). Hits take your mana first: each mana point soaks 2.5 damage. It collapses when your mana runs out. Stacking: Recast refreshes it.
+- **Gate** (Go home). Teleport home to Town 1. Every fight ends. In a dungeon this leaves the run.
+- **Shatter → Deep Shatter (lv 10 choice for Shatter)** (Combo nuke). A big hit that is made for a frozen (rooted) target.
+  - A frozen (rooted) target takes the full hit and the freeze breaks.
+- **Shatter → Shatter Burst (lv 10 choice for Shatter)** (Combo nuke). A big hit that is made for a frozen (rooted) target.
+  - A frozen (rooted) target takes the full hit and the freeze breaks.
+  - Splashes 40% (39–53) onto every mob within 1.9 tiles of the target and chills them.
+- **Frost Nova → Deep Freeze (lv 12 choice for Frost Nova)** (Area freeze). Hits every mob around you. Area: Every mob within 2.1 tiles of you.
+  - Each mob rolls its own resist.
+- **Frost Nova → Nova Blast (lv 12 choice for Frost Nova)** (Area freeze). Hits every mob around you. Area: Every mob within 2.1 tiles of you.
+  - Knocks mobs back 1.3 tiles (not bosses).
+  - Each mob rolls its own resist.
+- **Fireball → Pyroblast (lv 14 choice for Fireball)** (Big nuke). Hits your target.
+- **Fireball → Living Bomb (lv 14 choice for Fireball)** (Big nuke). Hits your target.
+  - Then burns 15 every 3s for 9s (3 ticks, 45), then explodes for 62 on every mob within 2.3 tiles (early if the mob dies).
+
+## Magician
+
+*Pet.* Summoner. Pick an elemental for the fight (Earth tanks, Fire burns), then blow it up with Detonate and call the next. Solo: strong, like the Necro.
+
+| Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Elemental Lash | nuke | 1 | 4→10 | 0 | — | 2.5 | — | 6–8 | 13–17 | 21–29 | 30–40 |
+| Summon Earth | pet | 1 | 15→36 | 3 | 8→5 | — | — | 49 hp, 3–5/2s | 109 hp, 7–11/2s | 184 hp, 12–19/2s | 259 hp, 18–26/2s |
+| Summon Fire | pet | 2 | 17→36 | 3 | 8→5 | — | — | — | 58 hp, 11–17/1.6s | 98 hp, 19–29/1.6s | 138 hp, 27–41/1.6s |
+| Mend Elemental | petheal | 3 | 11→22 | 1 | 8→5 | — | — | — | 46–56 | 77–95 | 109–133 |
+| Burnout | petbuff | 4 | 10→19 | 0 | 30→20 | — | 20 | — | 20s | 20s | 20s |
+| Detonate | detonate | 5 | 14→24 | 0 | 20→12 | — | — | — | earth 26–35 / fire 66–90 | earth 43–57 / fire 111–150 | earth 60–81 / fire 155–209 |
+| Flame Shield | buff | 6 | 18→29 | 1 | 10 | — | until death | — | — | 5–6 per hit | 8–10 per hit |
+| Elemental Link | buff | 8 | 17→24 | 0 | 45→30 | — | 10 | — | — | 10s | 10s |
+| Detonate → **Volatile** | detonate | 10 | 19→24 | 0 | 16→12 | — | — | — | — | earth 72–97 / fire 187–253 | earth 101–136 / fire 261–354 |
+| Detonate → **Rebirth** | detonate | 10 | 19→24 | 0 | 16→12 | — | — | — | — | earth 38–52 / fire 99–135 | earth 54–72 / fire 139–188 |
+| Burnout → **Overdrive** | petbuff | 12 | 17→19 | 0 | 22→20 | — | 10 | — | — | — | 10s |
+| Burnout → **Wildfire** | petbuff | 12 | 17→19 | 0 | 22→20 | — | 20 | — | — | — | 20s |
+| Flame Shield → **Inferno Shield** | buff | 14 | 28→29 | 1 | 10 | — | until death | — | — | — | 12–15 per hit |
+| Flame Shield → **Shared Flames** | buff | 14 | 28→29 | 1 | 10 | — | until death | — | — | — | 11–13 per hit |
+
+### Magician: rules
+
+- **Elemental Lash** (Short-range hit, heals pet). Hits your target.
+- **Summon Earth** (Pet: tank, stone fist). Summons a earth elemental that fights for you and holds mobs on itself.
+  - One pet at a time: a new summon replaces it. Pet hits can crit; INT from gear adds 3% pet damage a point.
+  - Its hits count 5× for threat, so mobs turn to it.
+  - Stone Fist: when its mob starts a spell, it stuns it 0.5s (every 10s).
+  - Detonate does 0.5× with this pet and stuns 2.5s.
+- **Summon Fire** (Pet: damage). Summons a fire elemental that fights for you and holds mobs on itself.
+  - One pet at a time: a new summon replaces it. Pet hits can crit; INT from gear adds 3% pet damage a point.
+  - Its hits count 2× for threat, so mobs turn to it.
+  - Each hit sets the mob burning: 5 a tick, 2 ticks over 6s (refreshed by each hit).
+  - Detonate does 1.3× with this pet.
+- **Mend Elemental** (Pet heal). Heals your pet.
+  - Needs a summoned pet out. With two skeletons it mends the more hurt one.
+- **Burnout** (Pet attacks faster). Your pet attacks 30% faster.
+  - Needs a pet out.
+- **Detonate** (Pet explodes). Your pet explodes, hitting every mob near it. The pet is gone. Area: Every mob within 1.9 tiles of the pet.
+  - Needs a pet out.
+- **Flame Shield** (Damage shield). Whatever hits you takes damage back. Stacking: Recast refreshes it.
+  - Lasts until you die.
+- **Elemental Link** (Pet takes half your damage). Your pet takes half of every hit on you. Stacking: Recast refreshes it.
+- **Detonate → Volatile (lv 10 choice for Detonate)** (Pet explodes). Your pet explodes, hitting every mob near it. The pet is gone. Area: Every mob within 2.6 tiles of the pet.
+  - Needs a pet out.
+- **Detonate → Rebirth (lv 10 choice for Detonate)** (Pet explodes). Your pet explodes, hitting every mob near it. The pet is gone. Area: Every mob within 1.9 tiles of the pet.
+  - Rebirth: the elemental re-forms at once, and mobs it hit turn back on it.
+  - Needs a pet out.
+- **Burnout → Overdrive (lv 12 choice for Burnout)** (Pet attacks faster). Your pet attacks 80% faster.
+  - Your pet loses 2% of its health every second while it lasts.
+  - Needs a pet out.
+- **Burnout → Wildfire (lv 12 choice for Burnout)** (Pet attacks faster). Your pet attacks 30% faster.
+  - Your pet's hits splash 40% onto mobs within 1.3 tiles of its target.
+  - Needs a pet out.
+- **Flame Shield → Inferno Shield (lv 14 choice for Flame Shield)** (Damage shield). Whatever hits you takes damage back. Stacking: Recast refreshes it.
+  - Lasts until you die.
+- **Flame Shield → Shared Flames (lv 14 choice for Flame Shield)** (Damage shield). Whatever hits you takes damage back. Stacking: Recast refreshes it.
+  - Goes on your pet (on you when no pet is out).
+  - Lasts until you die.
+
+## Ranger
+
+*Hybrid.* Archer who never stops moving. Shoots while walking, lays traps, and drags mobs through them. Solo: good if you keep moving.
+
+| Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Shoot | nuke | 1 | 0 | 0 | — | 5 | — | 8–11 | 18–24 | 30–40 | 42–56 |
+| Hunter's Mark | mark | 1 | 4→10 | 0 | 6→4 | 5 | — | +20% | +20% | +20% | +20% |
+| Ensnaring Shot | snare | 2 | 6→12 | 0 | 14→8 | 5 | 14→24.4 | — | 8–10 + 16.4s snare | 13–17 + 20.4s snare | 18–24 + 24.4s snare |
+| Spike Trap | trap | 3 | 7→14 | 0 | 8→5 | — | — | — | 25–31 + bleed ≈23 | 52–64 + bleed ≈51 | 79–97 + bleed ≈79 |
+| Disengage | blink | 4 | 0 | 0 | 12→8 | — | — | — | — | — | — |
+| Salve | heal | 5 | 11→19 | 1.5 | 8→5 | — | — | — | 41–51 | 68–84 | 95–117 |
+| Volley | ground | 6 | 15→24 | 0 | 20→12 | 5 | 4 | — | — | 9–11/tick ×4 ≈42 | 17–20/tick ×4 ≈74 |
+| Rapid Fire | buff | 8 | 0 | 0 | 40→25 | — | 6 | — | — | 6s | 6s |
+| Spike Trap → **Barbed Trap** | trap | 10 | 11→14 | 0 | 5.9→5 | — | — | — | — | 65–80 + bleed ≈137 | 99–121 + bleed ≈212 |
+| Spike Trap → **Blast Trap** | trap | 10 | 11→14 | 0 | 5.9→5 | — | — | — | — | 52–64 + bleed ≈51 | 79–97 + bleed ≈79 |
+| Volley → **Rain of Arrows** | ground | 12 | 21→24 | 0 | 15.2→12 | 5 | 6 | — | — | — | 13–16/tick ×6 ≈89 |
+| Volley → **Pinning Volley** | ground | 12 | 21→24 | 0 | 15.2→12 | 5 | 4 | — | — | — | 18–21/tick ×4 ≈78 |
+| Disengage → **Recoil Shot** | blink | 14 | 0 | 0 | 8 | — | — | — | — | — | — |
+| Disengage → **Double Hop** | blink | 14 | 0 | 0 | 8 | — | — | — | — | — | — |
+
+### Ranger: rules
+
+- **Shoot** (Ranged, on the move). Hits your target.
+  - Shoot while walking. With no bow you throw a rock: same damage.
+- **Hunter's Mark** (+20% damage on it). Marks your target: your hits (and your pet's) on it do 20% more until it dies.
+- **Ensnaring Shot** (Snare). Slows your target's walking to 50% speed. Stacking: Recast sets it again (no stacking).
+  - A bow shot (with no bow, a thrown bola: same numbers).
+  - Lasts longer on lower-level mobs, shorter on higher ones.
+- **Spike Trap** (Ground trap). Set a trap at your feet. The first mob to step in takes a big hit and bleeds. Stacking: Two traps at most (a third replaces the oldest). Each waits 60s.
+- **Disengage** (Hop back). Hop backward, away from what's fighting you.
+- **Salve** (Heal). Heals you (or the player you picked in a group).
+- **Volley** (Area over time). Rains down on the area around your target. Stacking: One circle at a time: a new one replaces the old. Area: Every mob fighting you in a 1.4 tiles radius circle.
+  - With no bow: a handful of thrown rocks, same numbers.
+  - Mobs that aren't fighting you are never pulled by it.
+- **Rapid Fire** (Shoot 2x faster). Shoot fires 2× as fast. Stacking: Recast refreshes it.
+- **Spike Trap → Barbed Trap (lv 10 choice for Spike Trap)** (Ground trap). Set a trap at your feet. The first mob to step in takes a big hit and bleeds. Stacking: Two traps at most (a third replaces the oldest). Each waits 60s.
+- **Spike Trap → Blast Trap (lv 10 choice for Spike Trap)** (Ground trap). Set a trap at your feet. The first mob to step in takes a big hit and bleeds. Stacking: Two traps at most (a third replaces the oldest). Each waits 60s. Area: Every mob within 1.9 tiles of the trap, knocked back 1.5 tiles.
+- **Volley → Rain of Arrows (lv 12 choice for Volley)** (Area over time). Rains down on the area around your target. Stacking: One circle at a time: a new one replaces the old. Area: Every mob fighting you in a 2 tiles radius circle.
+  - With no bow: a handful of thrown rocks, same numbers.
+  - Mobs that aren't fighting you are never pulled by it.
+- **Volley → Pinning Volley (lv 12 choice for Volley)** (Area over time). Rains down on the area around your target. Stacking: One circle at a time: a new one replaces the old. Area: Every mob fighting you in a 1.4 tiles radius circle.
+  - Every mob it hits is rooted 3s, once.
+  - With no bow: a handful of thrown rocks, same numbers.
+  - Mobs that aren't fighting you are never pulled by it.
+- **Disengage → Recoil Shot (lv 14 choice for Disengage)** (Hop back). Hop backward, away from what's fighting you.
+  - Recoil Shot: a free Shoot at what you hopped from, snaring it 5s.
+- **Disengage → Double Hop (lv 14 choice for Disengage)** (Hop back). Hop backward, away from what's fighting you.
+  - Two hops stored.
+
+## Monk
+
+*Melee.* Fast fists, no armor. Pull a group, then Feign Death: everything walks home except your target. Solo: good, one mob at a time.
+
+| Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Palm Strike | nuke | 1 | 0 | 0 | — | 1.1 | — | 10–13 | 20–28 | 34–46 | 48–64 |
+| Mend | heal | 1 | 0 | 0 | 40→25 | — | — | 23–28 | 48–58 | 79–97 | 111–135 |
+| Flying Kick | nuke | 2 | 0 | 0 | 12→8 | 3.8 | — | — | 15–21 | 26–35 | 36–48 |
+| Feign Death | feign | 3 | 0 | 0 | 20→12 | — | — | — | — | — | — |
+| Leg Sweep | stun | 4 | 0 | 0 | 10→6 | 1.1 | 2→3.1 | — | 7–9, stun 2.1s | 11–15, stun 2.6s | 15–21, stun 3.1s |
+| Flurry | nuke | 5 | 0 | 0 | 14→9 | 1.1 | — | — | 8–10 ×5 | 13–17 ×5 | 18–24 ×5 |
+| Deflect | buff | 6 | 0 | 0 | 40→28 | — | 3→3.9 | — | — | 3.4s | 3.9s |
+| Dragon Strike | nuke | 8 | 0 | 0 | 16→10 | 1.1 | — | — | — | 66–90 | 92–124 |
+| Feign Death → **Perfect Split** | feign | 10 | 0 | 0 | 15.8→12 | — | — | — | — | — | — |
+| Feign Death → **Still Water** | feign | 10 | 0 | 0 | 15.8→12 | — | — | — | — | — | — |
+| Flurry → **Hundred Fists** | nuke | 12 | 0 | 0 | 10.5→9 | 1.1 | — | — | — | — | 15–20 ×7 |
+| Flurry → **Whirling Flurry** | nuke | 12 | 0 | 0 | 10.5→9 | 1.1 | — | — | — | — | 18–24 ×6 |
+| Flying Kick → **Tiger Leap** | nuke | 14 | 0 | 0 | 8 | 3.8 | — | — | — | — | 39–52 |
+| Flying Kick → **Crane Kick** | nuke | 14 | 0 | 0 | 8 | 3.8 | — | — | — | — | 18–24 ×2 |
+
+### Monk: rules
+
+- **Palm Strike** (Melee). Hits your target.
+- **Mend** (Instant heal). Heals you (or the player you picked in a group).
+- **Flying Kick** (Leap + kick). Leap to your target and kick it.
+  - You leap next to the target first (stops at walls).
+- **Feign Death** (Split the pull). Drop to the ground: every mob fighting you walks home except your target. Alone with one mob: it drops that one too.
+  - Mobs sent home stay calm for 10s.
+  - Moving gets you up.
+- **Leg Sweep** (Stun). Hits your target and stuns it: it can't move, attack or cast. Stacking: Recast sets the stun again (no stacking).
+  - A stun stops a mob's spell (interrupt).
+- **Flurry** (Five punches). Several quick hits on your target, each with its own roll and crit.
+  - Each hit lands on its own frame of the move.
+- **Deflect** (Dodge all hits). Every melee hit on you misses. Stacking: Recast refreshes it.
+- **Dragon Strike** (Big hit + knockback). Hits your target.
+  - Knocks the mob back 1.4 tiles (not bosses).
+- **Feign Death → Perfect Split (lv 10 choice for Feign Death)** (Split the pull). Drop to the ground: every mob fighting you walks home except your target. Alone with one mob: it drops that one too.
+  - Mobs sent home stay calm for 10s.
+  - When you stand up, the mob you kept is stunned 2s.
+  - Moving gets you up.
+- **Feign Death → Still Water (lv 10 choice for Feign Death)** (Split the pull). Drop to the ground: every mob fighting you walks home except your target. Alone with one mob: it drops that one too.
+  - Mobs sent home stay calm for 10s.
+  - Still Water: you get 8% of your health and mana back each second while you lie there.
+  - Moving gets you up.
+- **Flurry → Hundred Fists (lv 12 choice for Flurry)** (Five punches). Several quick hits on your target, each with its own roll and crit.
+  - Each hit lands on its own frame of the move.
+- **Flurry → Whirling Flurry (lv 12 choice for Flurry)** (Five punches). Several quick hits on your target, each with its own roll and crit.
+  - The punches go round every mob within 1.5 tiles of you, your target first.
+  - Each hit lands on its own frame of the move.
+- **Flying Kick → Tiger Leap (lv 14 choice for Flying Kick)** (Leap + kick). Leap to your target and kick it.
+  - You leap next to the target first (stops at walls).
+  - If the mob dies within 3s, Flying Kick is ready again.
+- **Flying Kick → Crane Kick (lv 14 choice for Flying Kick)** (Leap + kick). Several quick hits on your target, each with its own roll and crit.
+  - You leap next to the target first (stops at walls).
+  - Landing stuns every mob within 1.5 tiles for 1.5s (half on bosses).
+  - Each hit lands on its own frame of the move.
+
+## Shaman
+
+*Hybrid.* Never casts a bolt. Slows the mob so it barely hurts, stacks poisons (each one a bit stronger with the other on), drops a totem and walks away. Solo: strong and safe.
+
+| Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Spear Jab | nuke | 1 | 0 | 0 | — | 1.1 | — | 7–10 | 15–21 | 26–35 | 36–48 |
+| Sicken | dot | 1 | 6→15 | 0 | 8→5 | 5 | 18→25 | 5–7/tick ×6 ≈36 | 13–15/tick ×6 ≈84 | 22–26/tick ×7 ≈168 | 31–37/tick ×8 ≈272 |
+| Minor Healing | heal | 1 | 8→20 | 1.5 | 6→3 | — | — | 18–22 | 40–48 | 67–81 | 94–114 |
+| Drowsy | slow | 2 | 7→15 | 0 | 12→8 | 5 | 24→37 | — | 30% slower, 27s | 30% slower, 32s | 30% slower, 37s |
+| Spirit of the Wolf | buff | 3 | 12→25 | 1 | 10 | — | until death | — | until death | until death | until death |
+| Swarm | dot | 4 | 10→20 | 0 | 10→6 | 5 | 15→20.5 | — | 13–15/tick ×5 ≈70 | 22–26/tick ×6 ≈144 | 31–37/tick ×6 ≈204 |
+| Venom Totem | ground | 5 | 14→25 | 0 | 24→16 | — | 20 | — | 4/tick ×10 ≈40 | 11–13/tick ×10 ≈120 | 18–22/tick ×10 ≈200 |
+| Spirit Ward | buff | 6 | 21→34 | 1.5 | 10 | — | until death | — | — | until death | until death |
+| Cannibalize | canni | 8 | 0 | 0 | 8→5 | — | — | — | — | 24 hp → 29 mana | 33 hp → 40 mana |
+| Drowsy → **Torpor** | slow | 10 | 12→15 | 0 | 8.8→8 | 5 | 32→37 | — | — | 43% slower, 32s | 43% slower, 37s |
+| Drowsy → **Drowsy Cloud** | slow | 10 | 12→15 | 0 | 8.8→8 | 5 | 32→37 | — | — | 23% slower, 32s | 23% slower, 37s |
+| Swarm → **Locust Swarm** | dot | 12 | 17→20 | 0 | 6.8→6 | 5 | 19→20.5 | — | — | — | 31–37/tick ×6 ≈204 |
+| Swarm → **Stinging Swarm** | dot | 12 | 17→20 | 0 | 6.8→6 | 5 | 19→20.5 | — | — | — | 34–41/tick ×6 ≈224 |
+| Venom Totem → **Toxic Totem** | ground | 14 | 23→25 | 0 | 16.8→16 | — | 20 | — | — | — | 24–29/tick ×10 ≈262 |
+| Venom Totem → **Mending Totem** | ground | 14 | 23→25 | 0 | 16.8→16 | — | 20 | — | — | — | 18–22/tick ×10 ≈200 + heal 15/tick |
+
+### Shaman: rules
+
+- **Spear Jab** (Melee). Hits your target.
+- **Sicken** (DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
+  - Shaman: each DoT ticks 10% harder for every other DoT on the same mob.
+  - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
+- **Minor Healing** (Heal). Heals you (or the player you picked in a group).
+- **Drowsy** (Attack slow). Your target swings slower (it still runs at full speed). Stacking: Recast sets it again (no stacking).
+  - Lasts longer on lower-level mobs, shorter on higher ones.
+- **Spirit of the Wolf** (Run faster (out of fights)). You run 30% faster, but only while nothing is fighting you. Stacking: Recast refreshes it.
+  - Lasts until you die.
+- **Swarm** (Second DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
+  - Shaman: each DoT ticks 10% harder for every other DoT on the same mob.
+  - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
+- **Venom Totem** (Poison totem). A totem at your feet poisons mobs that come near. Stacking: One circle at a time: a new one replaces the old. Area: Every mob fighting you in a 1.6 tiles radius circle.
+  - Mobs that aren't fighting you are never pulled by it.
+- **Spirit Ward** (Armor + health). +8 armor and +10% max health. Stacking: Recast refreshes it.
+  - Lasts until you die.
+- **Cannibalize** (Health for mana). Trade health for mana.
+- **Drowsy → Torpor (lv 10 choice for Drowsy)** (Attack slow). Your target swings slower (it still runs at full speed). Stacking: Recast sets it again (no stacking).
+  - Lasts longer on lower-level mobs, shorter on higher ones.
+- **Drowsy → Drowsy Cloud (lv 10 choice for Drowsy)** (Attack slow). Your target swings slower (it still runs at full speed). Stacking: Recast sets it again (no stacking).
+  - Also slows every mob within 2.5 tiles of your target.
+  - Lasts longer on lower-level mobs, shorter on higher ones.
+- **Swarm → Locust Swarm (lv 12 choice for Swarm)** (Second DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
+  - Shaman: each DoT ticks 10% harder for every other DoT on the same mob.
+  - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
+  - When the mob dies, the rest jumps to the nearest mob fighting you (within 5.6 tiles).
+- **Swarm → Stinging Swarm (lv 12 choice for Swarm)** (Second DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
+  - Shaman: each DoT ticks 10% harder for every other DoT on the same mob (this one counts as 2 for the others).
+  - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
+- **Venom Totem → Toxic Totem (lv 14 choice for Venom Totem)** (Poison totem). A totem at your feet poisons mobs that come near. Stacking: One circle at a time: a new one replaces the old. Area: Every mob fighting you in a 1.6 tiles radius circle.
+  - Mobs that aren't fighting you are never pulled by it.
+- **Venom Totem → Mending Totem (lv 14 choice for Venom Totem)** (Poison totem). A totem at your feet poisons mobs that come near. Stacking: One circle at a time: a new one replaces the old. Area: The nearest mob in a 1.6 tiles radius circle.
+  - Mobs that aren't fighting you are never pulled by it.
+
+## Bard
+
+*Hybrid.* Light melee who is always playing. Two songs pulse around you on their own: heal, hurt, run fast, swing faster, or slow the mobs. Solo: steady.
+
+| Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Slash | nuke | 1 | 0 | 0 | — | 1.1 | — | 11–14 | 23–31 | 38–52 | 54–72 |
+| Song of Mending | song | 1 | 5→12 | 0 | 2 | — | — | 3/pulse | 8/pulse | 14/pulse | 20/pulse |
+| Dirge | song | 2 | 5→12 | 0 | 2 | — | — | — | 11–13/pulse | 22–27/pulse | 33–40/pulse |
+| Song of Travel | song | 3 | 4→7 | 0 | 2 | — | — | — | +60% run | +60% run | +60% run |
+| Lullaby | mez | 4 | 10→19 | 0 | 10→7 | 4.4 | 9→11.2 | — | 9.2s | 10.2s | 11.2s |
+| Chant of Blades | song | 5 | 7→12 | 0 | 2 | — | — | — | 25% faster swings | 25% faster swings | 25% faster swings |
+| Discord | song | 6 | 7→12 | 0 | 2 | — | — | — | — | mobs swing 2.5s | mobs swing 2.5s |
+| Crescendo | crescendo | 8 | 20→28 | 0 | 60→40 | — | — | — | — | 4× | 4× |
+| Crescendo → **Finale** | crescendo | 10 | 22→28 | 0 | 56→40 | — | — | — | — | 5.5× | 5.5× |
+| Crescendo → **Encore** | crescendo | 10 | 22→28 | 0 | 56→40 | — | — | — | — | 2.6× | 2.6× |
+| Chant of Blades → **Bladesong** | song | 12 | 10→12 | 0 | 2 | — | — | — | — | — | 25% faster swings |
+| Chant of Blades → **Battle Tempo** | song | 12 | 10→12 | 0 | 2 | — | — | — | — | — | 25% faster swings |
+| Dirge → **Dirge of Ruin** | song | 14 | 11→12 | 0 | 2 | — | — | — | — | — | 30–36/pulse |
+| Dirge → **Requiem** | song | 14 | 11→12 | 0 | 2 | — | — | — | — | — | 30–36/pulse |
+
+### Bard: rules
+
+- **Slash** (Melee). Hits your target.
+- **Song of Mending** (Song: heal). A song that plays on its own, pulsing every 3s. Two songs at once; a third replaces the oldest. Tap again to stop.
+  - Mana is paid once, when you start it.
+- **Dirge** (Song: hurt mobs near you). A song that plays on its own, pulsing every 3s. Two songs at once; a third replaces the oldest. Tap again to stop. Area: Every mob fighting within 2 tiles of you.
+  - Doesn't wake sleeping mobs. Song hits never crit.
+  - Mana is paid once, when you start it.
+- **Song of Travel** (Song: run faster (less in a fight)). A song that plays on its own, pulsing every 3s. Two songs at once; a third replaces the oldest. Tap again to stop.
+  - Mana is paid once, when you start it.
+- **Lullaby** (Sleep: 2 mobs). Puts a mob to sleep. It picks the closest awake mob coming at you that isn't your target; with none, your target. Stacking: Recast sets it again. Area: Up to 2 mobs (the extra ones within 2.5 tiles of the first).
+  - Any hit wakes it.
+  - Not on bosses. Stops a mob's spell.
+- **Chant of Blades** (Song: swing faster). A song that plays on its own, pulsing every 3s. Two songs at once; a third replaces the oldest. Tap again to stop.
+  - Mana is paid once, when you start it.
+- **Discord** (Song: mobs attack slower). A song that plays on its own, pulsing every 3s. Two songs at once; a third replaces the oldest. Tap again to stop. Area: Every mob within 2 tiles of you.
+  - Mana is paid once, when you start it.
+- **Crescendo** (Big final pulse). Both songs end in one big pulse of whatever they were.
+  - Travel gives a 6s sprint; Chant hits your target for 3× your main attack; Discord stuns mobs 2s (not bosses).
+  - Needs a song playing.
+- **Crescendo → Finale (lv 10 choice for Crescendo)** (Big final pulse). Both songs end in one big pulse of whatever they were.
+  - Travel gives a 6s sprint; Chant hits your target for 3× your main attack; Discord stuns mobs 2s (not bosses).
+  - Needs a song playing.
+- **Crescendo → Encore (lv 10 choice for Crescendo)** (Big final pulse). Both songs end in one big pulse of whatever they were.
+  - Travel gives a 6s sprint; Chant hits your target for 3× your main attack; Discord stuns mobs 2s (not bosses).
+  - Encore: your songs keep playing.
+  - Needs a song playing.
+- **Chant of Blades → Bladesong (lv 12 choice for Chant of Blades)** (Song: swing faster). A song that plays on its own, pulsing every 3s. Two songs at once; a third replaces the oldest. Tap again to stop.
+  - Bladesong: your swings also hit one mob next to your target for 50%.
+  - Mana is paid once, when you start it.
+- **Chant of Blades → Battle Tempo (lv 12 choice for Chant of Blades)** (Song: swing faster). A song that plays on its own, pulsing every 3s. Two songs at once; a third replaces the oldest. Tap again to stop.
+  - Battle Tempo: swing speed keeps building through a fight, up to twice as fast.
+  - Mana is paid once, when you start it.
+- **Dirge → Dirge of Ruin (lv 14 choice for Dirge)** (Song: hurt mobs near you). A song that plays on its own, pulsing every 3s. Two songs at once; a third replaces the oldest. Tap again to stop. Area: Every mob fighting within 2 tiles of you.
+  - Doesn't wake sleeping mobs. Song hits never crit.
+  - Dirge of Ruin: +15% for each pulse in a row a mob stays near you (up to +75%).
+  - Mana is paid once, when you start it.
+- **Dirge → Requiem (lv 14 choice for Dirge)** (Song: hurt mobs near you). A song that plays on its own, pulsing every 3s. Two songs at once; a third replaces the oldest. Tap again to stop. Area: Every mob fighting within 2 tiles of you.
+  - Doesn't wake sleeping mobs. Song hits never crit.
+  - Requiem: each mob it kills heals you 15% of your max health.
+  - Mana is paid once, when you start it.

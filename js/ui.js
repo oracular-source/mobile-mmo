@@ -259,7 +259,8 @@ function chipHTML(a){const locked=player.lvl<a.lvl;return iconHTML(a,28)+'<span>
 function renderBook(){
   const book=$('book'),slots=$('slots');
   book.innerHTML='';slots.innerHTML='';
-  AB.forEach(a=>{const c=document.createElement('div');c.className='chip'+(player.lvl<a.lvl?' lock':'')+(selected===a.id?' sel':'');c.dataset.id=a.id;c.innerHTML=chipHTML(a);book.appendChild(c)});
+  // Only spells you've learned are listed (owner, Nov 29: no peeking at future spells).
+  AB.filter(a=>player.lvl>=a.lvl).forEach(a=>{const c=document.createElement('div');c.className='chip'+(player.lvl<a.lvl?' lock':'')+(selected===a.id?' sel':'');c.dataset.id=a.id;c.innerHTML=chipHTML(a);book.appendChild(c)});
   const labels=SLOT_LABELS[settings.scheme];
   loadout.forEach((id,i)=>{const s=document.createElement('div');s.className='slot';s.dataset.i=i;
     const a=ABI[id];s.innerHTML='<div class="lbl">'+labels[i]+'</div>'+(a?'<div class="chip'+(player.lvl<a.lvl?' lock':'')+'" data-id="'+id+'" data-from="'+i+'">'+chipHTML(a)+'</div>':'<div class="hint" style="margin:6px 0 0">Empty</div>');slots.appendChild(s)});
@@ -291,7 +292,7 @@ window.addEventListener('pointerup',e=>{
   else{
     const inSlot=drag.el.closest('.slot');
     if(inSlot&&selected){assign(selected,+inSlot.dataset.i);selected=null}
-    else selected=(selected===drag.id?null:drag.id);
+    else{selected=(selected===drag.id?null:drag.id);if(!inSlot)openSpellCard(drag.id)} // card 8e: tap a spell in the list to see exactly what it does
   }
   drag=null;renderBook();
 });
@@ -389,14 +390,16 @@ $('setbox').addEventListener('click',e=>{
 function renderForks(){
   const box=$('forkbox'),due=forkDue(),fire=nearFire();
   if(!MYFORKS.length){box.innerHTML='<p class="hint">No skill choices for this class yet.</p>';return}
+  if(!MYFORKS.some(f=>player.lvl>=BASE_AB[f.ab].lvl)){box.innerHTML='<p class="hint">Skill choices open up from level '+MYFORKS[0].lvl+'.</p>';return}
   box.innerHTML=(due?'<p class="forknew">New at level '+due.lvl+': pick one version of '+BASE_AB[due.ab].name+'.</p>':
       '<p class="hint">'+(fire?'You are by a campfire: tap the other version to swap.':'To change a choice, stand by any campfire.')+'</p>')+
-    MYFORKS.map(f=>{const lock=player.lvl<f.lvl,pick=forkPick[f.lvl];
-      return '<h2>Level '+f.lvl+' · '+BASE_AB[f.ab].name+'</h2><div class="forkrow">'+f.opts.map(o=>
-        '<button class="fork'+(pick===o.id?' on':'')+(lock?' lock':'')+'" data-l="'+f.lvl+'" data-o="'+o.id+'"><b>'+o.name+'</b><span>'+o.desc+'</span></button>').join('')+'</div>'+
+    MYFORKS.filter(f=>player.lvl>=BASE_AB[f.ab].lvl).map(f=>{const lock=player.lvl<f.lvl,pick=forkPick[f.lvl]; // a choice for a spell you haven't learned yet stays hidden (owner, Nov 29)
+      return '<h2>Level '+f.lvl+' · '+BASE_AB[f.ab].name+' <span class="finfo" data-ab="'+f.ab+'">details</span></h2><div class="forkrow">'+f.opts.map(o=>
+        '<button class="fork'+(pick===o.id?' on':'')+(lock?' lock':'')+'" data-l="'+f.lvl+'" data-o="'+o.id+'"><b>'+o.name+'</b><span>'+o.desc+'</span><span class="finfo" data-l="'+f.lvl+'" data-o="'+o.id+'">details</span></button>').join('')+'</div>'+
         (lock?'<p class="hint">Unlocks at level '+f.lvl+'.</p>':'');}).join('');
 }
 $('forkbox').addEventListener('click',e=>{
+  const fi=e.target.closest('.finfo');if(fi){e.stopPropagation();if(fi.dataset.ab)openSpellCard(fi.dataset.ab);else openSpellCard(null,{lvl:+fi.dataset.l,o:fi.dataset.o});return} // card 8e: details, without picking
   const b=e.target.closest('button.fork');if(!b)return;
   const L=+b.dataset.l,o=b.dataset.o,f=MYFORKS.find(f=>f.lvl===L);if(!f)return;
   if(player.lvl<L){log('That choice unlocks at level '+L+'.','#9aa');return}
@@ -411,6 +414,34 @@ $('forkbox').addEventListener('click',e=>{
 // Never pause (v0.56): a waiting skill choice no longer opens anything. Menu and its Skills tab pulse gold (in
 // pauseWatch, below) until you pick; opening the Menu then lands on Skills.
 
+/* ---------- Spell detail card (card 8e) ----------
+   Tap a spell in Menu → Spells, or "details" on a skill choice, to see exactly what it does at your level with your gear.
+   All numbers come from spellInfo (js/spellinfo.js), which uses the fight code's own formulas. An overlay over the menu:
+   the game keeps running (never pause). Close with ✕ or by tapping outside the card. */
+const scEsc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function spellCardBody(a,L,title){
+  const I=spellInfo(a,{L:L}),rows=I.rows.map(r=>'<tr><th>'+scEsc(r[0])+'</th><td>'+scEsc(r[1])+'</td></tr>').join('');
+  return '<p class="scwhat">'+scEsc(I.what)+'</p><table class="scrows">'+rows+'</table>'+
+    (I.rules.length+I.common.length?'<h2>Rules</h2><ul class="scrules">'+I.rules.concat(I.common).map(t=>'<li>'+scEsc(t)+'</li>').join('')+'</ul>':'')}
+// id: an ability of yours (as it is now, picked choice included). side {lvl,o}: one side of a skill choice instead.
+function openSpellCard(id,side){
+  let el=$('spellUI');
+  if(!el){el=document.createElement('div');el.id='spellUI';el.className='modal';$('view').appendChild(el);
+    el.addEventListener('click',e=>{if(e.target===el||e.target.closest('.mx'))el.classList.remove('show')})}
+  let a,f=null,o=null,L=player.lvl,head;
+  if(side){f=MYFORKS.find(x=>x.lvl===side.lvl);o=f&&f.opts.find(x=>x.id===side.o);if(!o)return;a=forkSide(f,o);L=Math.max(L,f.lvl,a.lvl)}
+  else{a=ABI[id];if(!a)return;L=Math.max(L,a.lvl)}
+  const lockTxt=L>player.lvl?'Unlocks at level '+L+': numbers shown for level '+L+'.':'Numbers for level '+L+(Object.keys(inv.equip).length?' with your gear.':' (no gear on).');
+  head='<div class="mhead"><h1>'+iconHTML(a,20)+' '+scEsc(side?o.name:a.name)+'</h1><button class="mx" aria-label="Close">✕</button></div>'+
+    '<div class="sctag">'+scEsc(a.tag)+' · learned at level '+a.lvl+(side?' · level '+f.lvl+' choice for '+scEsc(BASE_AB[f.ab].name):a.fork?' · your choice: '+scEsc(a.fork):'')+'</div>';
+  let body=spellCardBody(a,L);
+  if(side){const d=forkDiff(f,o,{L:L});body='<p class="scwhat">'+scEsc(o.desc)+'</p>'+(d.length?'<h2>Changes from '+scEsc(BASE_AB[f.ab].name)+'</h2><table class="scrows">'+d.map(r=>'<tr><th>'+scEsc(r[0])+'</th><td>'+scEsc(r[1])+'</td></tr>').join('')+'</table>':'')+body}
+  else{const fs=MYFORKS.filter(x=>x.ab===a.id);
+    if(fs.length)body+=fs.map(x=>{const LL=Math.max(L,x.lvl);return '<h2>Level '+x.lvl+' choice</h2>'+x.opts.map(q=>{const d=forkDiff(x,q,{L:LL});
+      return '<div class="scfork'+(forkPick[x.lvl]===q.id&&player.lvl>=x.lvl?' on':'')+'"><b>'+scEsc(q.name)+(forkPick[x.lvl]===q.id&&player.lvl>=x.lvl?' (yours)':'')+'</b> '+scEsc(q.desc)+
+        (d.length?'<table class="scrows">'+d.map(r=>'<tr><th>'+scEsc(r[0])+'</th><td>'+scEsc(r[1])+'</td></tr>').join('')+'</table>':'')+'</div>'}).join('')}).join('')}
+  el.innerHTML='<div class="card spellcard">'+head+body+'<p class="hint">'+lockTxt+'</p></div>';
+  el.classList.add('show');el.querySelector('.card').scrollTop=0}
 /* ---------- Modals and utility buttons ---------- */
 let running=false;
 // Never pause (v0.56, owner picked A): only the DEV panel and the start screen stop the world. Every other window

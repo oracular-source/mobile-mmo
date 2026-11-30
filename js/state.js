@@ -6,8 +6,12 @@ const KEY=k=>CLS==='druid'?'ashfen-'+k:'ashfen-'+k+'-'+CLS; // Druid keeps the o
 const AB=C.abilities;
 const ABI={};AB.forEach(a=>ABI[a.id]=a);
 // Each spell's own cooldown shrinks as you level past the level you learned it, down to a floor.
-const at=(arr,a)=>arr[0]+arr[1]*Math.max(0,player.lvl-(a?a.lvl:0)); // value that grows each level
-const cdFor=a=>a.cd?Math.max(a.cd[1],a.cd[0]-a.cd[2]*Math.max(0,player.lvl-a.lvl))*(1-trickCd(a.id)):0;
+// lvAt / cdAt take the level as an argument so the spell detail card and docs/spells.md (js/spellinfo.js) work out any
+// level with the very same formulas the fight code uses (card 8e).
+const lvAt=(arr,from,L)=>arr[0]+arr[1]*Math.max(0,L-from); // value that grows each level past "from"
+const at=(arr,a)=>lvAt(arr,a?a.lvl:0,player.lvl); // value that grows each level
+const cdAt=(a,L)=>a.cd?Math.max(a.cd[1],a.cd[0]-a.cd[2]*Math.max(0,L-a.lvl)):0;
+const cdFor=a=>a.cd?cdAt(a,player.lvl)*(1-trickCd(a.id)):0;
 const SLOTS=[['head','Head'],['neck','Neck'],['chest','Chest'],['legs','Legs'],['feet','Feet'],['hands','Hands'],['weapon','Weapon'],['offhand','Off-hand'],['ring','Ring']];
 // Personal loot: only gear your class can use drops for you. Weapons go by weapon type (WPN_OF: a Paladin finds maces), armour by gear group.
 const forMe=id=>{const it=ITEMS[id];if(it.slot==='weapon')return it.wt===WPN_OF[CLS];if(it.lean)return it.lean==='caster'?!!C.caster:!C.caster; // necklaces lean caster (INT/WIS) or melee (STR/STA)
@@ -85,21 +89,26 @@ const lvTag=l=>l?' · Lv '+Math.min(ILV.cap,l):''; // item level on an item card
 // What an ability costs at level L (see MANA_GROW in classes.js): its level-1 cost, grown with the class's base mana bar.
 const manaCost=(a,L)=>{if(!a.mana||!C.mana)return a.mana||0;L=L||player.lvl;const g=(C.mana[0]+C.mana[1]*L)/(C.mana[0]+C.mana[1]);
   return Math.round(a.mana*(1+MANA_GROW*(g-1)))};
-const maxHP=L=>Math.round((C.hp[0]+C.hp[1]*L+stat('sta')*STATS.sta)*(player.buffs&&player.buffs.ward>0?1.1:1)), maxMP=L=>C.mana?Math.round(C.mana[0]+C.mana[1]*L+stat('wis')*STATS.wisMana):0; // rounded: enchants make stats fractional
+const maxHP=L=>Math.round((C.hp[0]+C.hp[1]*L+stat('sta')*STATS.sta)*(player.buffs&&player.buffs.ward>0?BUFFX.wardHP:1)), maxMP=L=>C.mana?Math.round(C.mana[0]+C.mana[1]*L+stat('wis')*STATS.wisMana):0; // rounded: enchants make stats fractional
 const meleeMult=()=>1+stat('str')*STATS.str; // STR: melee and bow damage and bandage healing per point
 // Crit chance (stats pass): your class's base plus DEX from gear.
-const critChance=()=>(CRIT.cls[CLS]!=null?CRIT.cls[CLS]:CRIT.base)+stat('dex')*STATS.dex;
+const critBase=()=>CRIT.cls[CLS]!=null?CRIT.cls[CLS]:CRIT.base; // with no gear
+const critChance=()=>critBase()+stat('dex')*STATS.dex;
 // Mana back per second in a fight (stats pass, Nov 28): 1.1 at level 1 as before, then it grows as fast as your base mana
 // bar, so long high-level fights stay playable now that costs grow with level (MANA_GROW). Was 1 + level/10.
 const fightRegen=L=>C.mana?1.1*(C.mana[0]+C.mana[1]*L)/(C.mana[0]+C.mana[1]):0;
 // WIS: more mana regen in a fight.
 const wisRegen=()=>1+stat('wis')*STATS.wisRegen;
 const GCD=1.5, PSPEED=34;
+// What the self buffs do (shared by the fight code and the spell detail card, js/spellinfo.js). bark/stance: share of a hit
+// you still take; clarity: mana regen x; sprint/wolf: run speed x (wolf only out of fights); ward: +AC and max health x;
+// hide: sneak speed x.
+const BUFFX={bark:0.75,stance:0.5,clarity:1.5,sprint:1.5,wolf:1.3,wardAC:8,wardHP:1.1,hide:0.7,travel:1.6,travelFight:1.35}; // travel: Song of Travel, out of / in a fight
 // Rogue: Hide lets you sneak at 70% speed; Sprint is +50%.
 // Chill (Wizard's Frost Bolt) only slows mobs; nothing slows you yet.
 // Shaman's Spirit of the Wolf +30%; the Bard's Song of Travel +60% (they don't add up: the faster one counts).
 const MOUNT_X=1.6; // DEV mount speed (v0.211, owner's draft: 1.6x walking). Real mounts reuse this knob later.
-const pSpeed=()=>PSPEED*(dev.mount?MOUNT_X:1)*(player.mireT>0?MIRE_SLOW:1)*(player.tollT>0?player.tollX:1)*(player.buffs.hide>0?0.7:1)*(player.buffs.sprint>0?1.5:1)*Math.max(player.buffs.wolf>0&&!inCombat()?1.3:1,songKind('speed')?(inCombat()?1.35:1.6):1); // Spirit of the Wolf is a travel spell: no speed while anything is fighting (owner, v0.24). Song of Travel: 1.6x out of fights, 1.35x while anything fights you (owner, v0.76: still kites, not risk-free; below about 1.33x the Bard can't get out of a boss bolt's range in time and can't solo the King at all)
+const pSpeed=()=>PSPEED*(dev.mount?MOUNT_X:1)*(player.mireT>0?MIRE_SLOW:1)*(player.tollT>0?player.tollX:1)*(player.buffs.hide>0?BUFFX.hide:1)*(player.buffs.sprint>0?BUFFX.sprint:1)*Math.max(player.buffs.wolf>0&&!inCombat()?BUFFX.wolf:1,songKind('speed')?(inCombat()?BUFFX.travelFight:BUFFX.travel):1); // Spirit of the Wolf is a travel spell: no speed while anything is fighting (owner, v0.24). Song of Travel: 1.6x out of fights, 1.35x while anything fights you (owner, v0.76: still kites, not risk-free; below about 1.33x the Bard can't get out of a boss bolt's range in time and can't solo the King at all)
 
 /* ---------- Saved progress, settings and loadout ---------- */
 // Storage itself (store.get / store.set, save version, upgrades) lives in js/save.js.
@@ -122,17 +131,24 @@ if(!Array.isArray(settings.petKeys)||settings.petKeys.length!==PETKEYS_N||settin
 // 8 ability slots: on the grid all 8 sit together; on the spell pad 0-5 are the pad and 6-7 the small side bar.
 // A slot can be empty (null) when a class has fewer than 8 abilities. Slot 0 (main attack) is never empty.
 const NSLOTS=8;
-function fillLoadout(base){
-  const out=base.slice(0,NSLOTS).map(id=>ABI[id]?id:null);
-  // Put any abilities that aren't loaded yet into the empty slots (e.g. the Warrior's Throw Stone).
-  AB.forEach(a=>{if(out.indexOf(a.id)<0){const e=out.indexOf(null);if(e>=0)out[e]=a.id;else if(out.length<NSLOTS)out.push(a.id)}});
+// Spells you haven't learned yet never show (owner, Nov 29): they go on the bar by themselves as you level up.
+// syncBar() takes unlearned spells off the bar (the learned ones stay exactly where the player put them), then puts
+// every learned spell that isn't on the bar into the next empty slot, lowest level first. Once all 8 slots are full,
+// new spells wait in the spellbook (Menu → Spells). The player can't empty a slot by hand, so a spell only lands in
+// an empty slot when it's new (or after a DEV level-down took a spell off). Runs on load and on every level change.
+function syncBar(){
+  const known=a=>a&&player.lvl>=a.lvl;
+  const out=loadout.slice(0,NSLOTS).map(id=>known(ABI[id])?id:null);
   while(out.length<NSLOTS)out.push(null);
-  return out;
+  AB.filter(known).sort((a,b)=>a.lvl-b.lvl||AB.indexOf(a)-AB.indexOf(b)).forEach(a=>{if(out.indexOf(a.id)<0){const e=out.indexOf(null);if(e>=0)out[e]=a.id}});
+  if(!out[0]){const k=out.findIndex(Boolean);if(k>0){out[0]=out[k];out[k]=null}} // slot 0 (main attack, what Auto casts) is never empty
+  const changed=out.some((id,i)=>id!==loadout[i])||loadout.length!==NSLOTS;
+  loadout=out;if(changed)saveLoadout();
+  return changed;
 }
 let loadout=store.get(KEY('loadout'),null);
-// Older saves have 6 slots: keep the player's arrangement and add the two new slots.
+// New characters start from the class's default order (only the learned spells end up on it, see syncBar).
 if(!Array.isArray(loadout)||!ABI[loadout[0]])loadout=C.loadout.slice();
-loadout=fillLoadout(loadout);
 // Developer tools: open the game once with ?dev in the address to turn them on (?dev=0 turns them off).
 const dev={on:(function(){const m=/[?&]dev(=(\d))?/.exec(location.search);if(m)store.set('ashfen-dev',m[2]!=='0');return !!store.get('ashfen-dev',false)})(),god:false,skin:false,old:false,mount:false}; // mount: DEV horse (v0.211), not saved // skin / old: DEV previews of the default skin and the pre-rags sprites (not saved)
 const kills=store.get('ashfen-kills',{});
@@ -145,6 +161,7 @@ const prog=store.get(PROGKEY,null);if(prog&&prog.v===2&&prog.lvl){player.lvl=Mat
 (function(){const m=/[?&]level=(\d+)/.exec(location.search);if(m){player.lvl=Math.max(1,Math.min(TEST_MAX,+m[1]));player.xp=0;store.set(PROGKEY,{v:2,lvl:player.lvl,xp:0});}})();
 player.hp=maxHP(player.lvl);player.mp=maxMP(player.lvl);
 const save=()=>store.set(PROGKEY,{v:2,lvl:player.lvl,xp:player.xp});
+syncBar(); // now that the level is known
 
 /* ---------- Skill tree forks (v0.38) ---------- */
 // Your pick for each fork level ({10:'a'}), saved per character. Picking happens on the Skills tab: free when the fork

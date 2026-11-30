@@ -3,25 +3,76 @@
 # (leftover merge lines). This puts your commits on top of the newest main, refuses
 # to push if a rebase is stuck or any merge line is left, runs the quick checks,
 # then pushes. Use it for every push:  bash tools/push.sh
+# Nov 29: also merges docs/status.md clashes on its own and bumps a version number
+# another chat already took.
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
-if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ] || [ -f .git/MERGE_HEAD ]; then
+CLASH="STOP: your work clashes with a newer push. Fix the clash (or git rebase --abort), then run this again."
+
+# git-path, not .git/...: in a worktree copy .git is a file, so the old check never fired there.
+rebasing() { [ -d "$(git rev-parse --git-path rebase-merge)" ] || [ -d "$(git rev-parse --git-path rebase-apply)" ]; }
+
+if rebasing || [ -f "$(git rev-parse --git-path MERGE_HEAD)" ]; then
   echo "STOP: a rebase or merge is still in progress. Finish or abort it first."; exit 1
 fi
 if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
   echo "STOP: uncommitted changes. Commit them first."; exit 1
 fi
 
-git fetch -q --depth=50 origin main || { echo "STOP: fetch failed"; exit 1; }
-if ! git rebase -q origin/main; then
-  echo "STOP: your work clashes with a newer push. Fix the clash (or git rebase --abort), then run this again."; exit 1
-fi
+# Rebase onto origin/main. Every chat edits docs/status.md, so when that file is the
+# ONLY clash, tools/merge_status.py merges it (other chats' copy + our own row and
+# Last shipped lines). Anything else, or a merge it can't do cleanly, stays a STOP.
+rebase_on_main() {
+  git rebase -q origin/main >/tmp/rebase.txt 2>&1 && return 0
+  while rebasing; do
+    [ "$(git diff --name-only --diff-filter=U)" = "docs/status.md" ] || return 1
+    python3 tools/merge_status.py || return 1
+    git add docs/status.md
+    # Our status change may already be fully upstream, leaving nothing to commit: skip it then.
+    if git diff --cached --quiet; then
+      GIT_EDITOR=true git rebase --skip >/tmp/rebase.txt 2>&1 && return 0
+    else
+      GIT_EDITOR=true git rebase --continue >/tmp/rebase.txt 2>&1 && return 0
+    fi
+  done
+  return 1
+}
 
 # Any leftover merge line anywhere in the game or docs stops the whole game from loading.
-if git grep -n -E '^(<<<<<<<|>>>>>>>)( |$)|^=======$' -- js index.html css docs tools/check-baseline.json >/tmp/markers.txt 2>/dev/null; then
-  echo "STOP: leftover merge lines found:"; head -20 /tmp/markers.txt; exit 1
-fi
+check_markers() {
+  if git grep -n -E '^(<<<<<<<|>>>>>>>)( |$)|^=======$' -- js index.html css docs tools/check-baseline.json >/tmp/markers.txt 2>/dev/null; then
+    echo "STOP: leftover merge lines found:"; head -20 /tmp/markers.txt; exit 1
+  fi
+}
+
+# Version clash (Nov 29, hit 4 times): two chats both bump to the same number and git
+# merges that silently. If this push changes game files and its version isn't above
+# main's, take main's + 0.001 for every ?v= tag and the start-screen text in index.html.
+# Docs (incl. status.md) are left alone: only index.html holds the real version.
+game_version() { git show "$1:index.html" 2>/dev/null | grep -o 'css/game\.css?v=[0-9.]*' | head -1 | sed 's/.*?v=//'; }
+fix_version() {
+  git diff --name-only origin/main HEAD | grep -qv '\.md$' || return 0   # docs-only: no version
+  local mine live new
+  mine=$(game_version HEAD); live=$(game_version origin/main)
+  if [ -z "$mine" ] || [ -z "$live" ]; then
+    echo "STOP: couldn't read the version from index.html (the css/game.css?v= tag)."; exit 1
+  fi
+  awk -v a="$mine" -v b="$live" 'BEGIN{exit !(a+0 <= b+0)}' || return 0
+  new=$(awk -v b="$live" 'BEGIN{printf "%.3f", b+0.001}')
+  sed -i -E "s/\?v=[0-9]+\.[0-9]+\"/?v=$new\"/g; s/Prototype v[0-9]+\.[0-9]+ /Prototype v$new /" index.html
+  if grep -q -E "\?v=[0-9.]+\"" index.html && grep -o -E "\?v=[0-9.]+\"" index.html | grep -qv "?v=$new\""; then
+    echo "STOP: version bump to v$new missed some ?v= tags in index.html."; exit 1
+  fi
+  grep -q "Prototype v$new " index.html || { echo "STOP: version bump missed the start-screen text."; exit 1; }
+  git commit -q -m "Bump version to v$new (clashed with another chat)" -- index.html
+  echo "NOTE: v$mine was taken by another chat (main is at v$live); this push is now v$new."
+}
+
+git fetch -q --depth=50 origin main || { echo "STOP: fetch failed"; exit 1; }
+rebase_on_main || { echo "$CLASH"; exit 1; }
+check_markers
+fix_version
 
 # Docs-only fast path (owner, Nov 29): notes can't break the game, so a push that only
 # changes .md files skips the browser checks (the merge-line check above still runs) and
@@ -33,10 +84,8 @@ if ! git diff --name-only origin/main HEAD | grep -qv '\.md$'; then
     if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
       echo "PUSHED (docs only, no game checks needed): $(git log --oneline -1)"; exit 0
     fi
-    git rebase -q origin/main || { echo "STOP: your work clashes with a newer push. Fix the clash (or git rebase --abort), then run this again."; exit 1; }
-    if git grep -n -E '^(<<<<<<<|>>>>>>>)( |$)|^=======$' -- js index.html css docs tools/check-baseline.json >/tmp/markers.txt 2>/dev/null; then
-      echo "STOP: leftover merge lines found:"; head -20 /tmp/markers.txt; exit 1
-    fi
+    rebase_on_main || { echo "$CLASH"; exit 1; }
+    check_markers
   done
   echo "STOP: push did not land after 6 tries. Run this again."; exit 1
 fi
@@ -57,10 +106,9 @@ for try in 1 2 3 4 5 6; do
     echo "PUSHED: $(git log --oneline -1)"; exit 0
   fi
   echo "Another chat landed first; putting this on top and trying again ($try/6)."
-  git rebase -q origin/main || { echo "STOP: your work clashes with a newer push. Fix the clash (or git rebase --abort), then run this again."; exit 1; }
-  if git grep -n -E '^(<<<<<<<|>>>>>>>)( |$)|^=======$' -- js index.html css docs tools/check-baseline.json >/tmp/markers.txt 2>/dev/null; then
-    echo "STOP: leftover merge lines found:"; head -20 /tmp/markers.txt; exit 1
-  fi
+  rebase_on_main || { echo "$CLASH"; exit 1; }
+  check_markers
+  fix_version   # the commits that just landed may have taken our number too
   if git diff --name-only "$checked" origin/main | grep -qv '\.md$'; then
     if ! python3 tools/check.py --quick $CHROME >/tmp/check.txt 2>&1; then
       echo "STOP: quick checks failed after the rebase:"; tail -15 /tmp/check.txt; exit 1

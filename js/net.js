@@ -280,7 +280,8 @@ function peerPose(p,img){const P=img&&img.poses;if(!P)return null;
   if(p.cast&&P.cx)return P.cx[castHoldFrame(time-(p.castT0==null?time:p.castT0),+p.cast.L||(+p.cast.p>0.05?(+p.cast.e||0)/p.cast.p:2),!!p.cast.ai,+p.cast.su||0)]; // their cast hold (L missing from an older version: worked out from e and p)
   if(p.cast&&P.cast)return P.cast[1];
   const q=p.pose;if(!q||!P[q.k])return null;
-  if(q.fi){const f=cxFrame(p,P);if(!f)p.pose=null;return f} // the cast hold's releaseconst T=atkT(p.cls,q.k)||poseT(p.cls,q.k)||PPOSE[q.k];let e=time-q.t0,i=0; // poses with more frames (the double stab) carry their own timings
+  if(q.fi){const f=cxFrame(p,P);if(!f)p.pose=null;return f} // the cast hold's release
+  const T=atkT(p.cls,q.k)||poseT(p.cls,q.k)||PPOSE[q.k];let e=time-q.t0,i=0; // poses with more frames (the double stab) carry their own timings
   if(e<0){p.pose=null;return null}
   while(i<T.length&&e>=T[i]){e-=T[i];i++}
   if(i>=T.length||!P[q.k][i]){p.pose=null;return null}
@@ -477,6 +478,12 @@ function netKill(m,how){if(m.vanSent)return; // a vanish was sent the moment it 
 // A monster swings: the player it hit takes it on their phone ('mh'); the rest just see the swing ('sw').
 function netSwing(m,v){if(net.role!=='host'||!net.shared||m.nid==null)return;const g=targetId(v);
   if(v&&v.net)netTo(v.id,{t:'mh',i:m.nid});netZone({t:'sw',i:m.nid,g:g},v&&v.net?v.id:null)}
+// A monster starts its wind-up (v0.262 enemy attack timing): guests near it get the countdown so their copy shows the
+// wind-up frame before the strike ('sw'/'mh'). Sent once per swing, the tick the countdown drops into the wind-up.
+function windLead(m){const P=typeof MOB_POSES!=='undefined'&&MOB_POSES[m.def.img];return P?mobT(m.def.img)[0]:0.3} // drawn frames: their wind-up; others lean back for 0.3 s (anim.js mobAnim)
+function netWindup(m,a0,v){if(net.role!=='host'||!net.shared||m.nid==null||!(m.atk>0))return;const W=windLead(m);if(!(a0>=W&&m.atk<W))return;
+  const d={t:'wu',i:m.nid,a:Math.round(m.atk*100)/100,x:Math.round(v.x),y:Math.round(v.y),f:'h'};
+  peers.forEach(p=>{if(p.z!==zoneId||dist(m,p)>=SHARE.near)return;const L=net.links.get(p.id);if(L)try{L.send(d)}catch(e){}})}
 // Who a caster aims at: whoever it's fighting (a player object), or you.
 function castFoe(m){if(net.state==='on'){const v=victim(m);if(v&&v.net&&allyOn(m))return v}return player}
 // The spell landed on another player: their phone takes the hit with their own dodges and shields.
@@ -518,7 +525,8 @@ function floorTick(dt){if(!floorG.on||!netGuestMirror()||player.dead||player.stu
 function authIn(d){if(net.role!=='host'||!net.shared)return false;const id=d.f,p=peers.get(id);
   if(d.t==='h'){const m=netMob(d.i);if(m&&!m.dead&&p&&p.z===zoneId&&typeof d.d==='number'){m._af=id;const k0=floats.length;hitMob(m,Math.max(1,Math.min(99999,Math.round(d.d))),d.k||'direct',d.n||'',d.s?'allypet':'ally');if(!d.s&&d.k!=='dot')boltCatchAlly(p,m,k0)}return true} // their spell's number waits for its bolt (js/anim.js)
   if(d.t==='fx'){(d.l||[]).forEach(f=>{const m=netMob(f[0]);if(!m||m.dead)return;const k=f[1],v=+f[2]||0;
-    if(k==='aslowX'){m.aslowX=v;return}if(SHARE.fx.indexOf(k)<0)return;
+    if(k==='aslowX'){m.aslowX=v;return}if(k==='brk'){interruptCast(m);return} // their Freeze (interrupt:1) broke its cast
+    if(SHARE.fx.indexOf(k)<0)return;
     m[k]=Math.max(m[k]||0,v);if(k==='mez'){m.stun=0;m.mezDeep=0}if(k==='chill')m.chillT=8;if(k==='crack'||k==='lost')return;
     if(m.state!=='chase'&&k!=='mez')engage(m,false,id)});return true}
   if(d.t==='th'){(d.l||[]).forEach(f=>{const m=netMob(f[0]);if(!m||m.dead)return;const v=Math.max(0,+f[1]||0);
@@ -558,6 +566,7 @@ function mirrorTick(m,dt){
   if(tickDots(m,dt))return;
   ['root','snare','aslow','discord','stun','mez','fear','lost','crack','near'].forEach(k=>{if(m[k]>0)m[k]=Math.max(0,m[k]-dt)});
   if(m.casting&&m.casting.shown){m.casting.t+=dt;if(m.casting.t>m.casting.dur+0.3)m.casting=null}
+  if(m.wuEnd){if(time>m.wuEnd||m.stun>0||m.mez>0||m.fear>0){m.wuEnd=0;m.atk=1}else m.atk=Math.max(0.01,m.atk-dt)} // the host's wind-up ('wu'): held until the strike arrives, or dropped if it never does
   if(m.chill>0){m.chillT=(m.chillT||8)-dt;if(m.chillT<=0)m.chill=0}if(m.weak&&m.weak.t>0)m.weak.t-=dt;
   const dx=m.tx-m.x,dy=m.ty-m.y,d=Math.hypot(dx,dy);if(d>0.05){const k=Math.min(1,dt*10);m.x+=dx*k;m.y+=dy*k;m.walk+=dt*1.4}}
 // Your hit on a mirror (combat.js hitMob): shows here at once, the host applies it for real.
@@ -587,8 +596,9 @@ function mirrorIn(d){if(net.role!=='guest'||d.f!=='h')return false;
     mirrors.forEach((m,id)=>{if(!keep.has(id)&&!m.dead){mirrors.delete(id);const i=mobs.indexOf(m);if(i>=0)mobs.splice(i,1);if(player.target===m)player.target=null}});return true}
   if(d.t==='k'){const m=mirrors.get(d.i);if(!m||m.dead||!netGuestMirror())return true;m.hp=0;if(d.v)vanishMob(m);else killMob(m);mirrors.delete(d.i);return true} // v: wails and vanishes (the Prior, the Bellringer)
   if(d.t==='mh'){const m=mirrors.get(d.i);if(!m||m.dead||player.dead||!netGuestMirror())return true;
-    const toPet=pet&&m.threat.pet>m.threat.p&&dist(m,pet)<30;animSwing(m,toPet?pet:player);m.near=0.3;if(toPet)hurtPet(m,pet);else hurtPlayer(m);return true}
-  if(d.t==='sw'){const m=mirrors.get(d.i);if(!m||m.dead)return true;const v=d.g===net.myId?player:peers.get(d.g);if(v&&(v===player||peerHere(v)))animSwing(m,v);m.near=0.3;return true}
+    const toPet=pet&&m.threat.pet>m.threat.p&&dist(m,pet)<30;m.wuEnd=0;m.atk=1;animSwing(m,toPet?pet:player);m.near=0.3;if(toPet)hurtPet(m,pet);else hurtPlayer(m);return true}
+  if(d.t==='sw'){const m=mirrors.get(d.i);if(!m||m.dead)return true;const v=d.g===net.myId?player:peers.get(d.g);m.wuEnd=0;m.atk=1;if(v&&(v===player||peerHere(v)))animSwing(m,v);m.near=0.3;return true}
+  if(d.t==='wu'){const m=mirrors.get(d.i);if(!m||m.dead||!netGuestMirror())return true;m.atk=Math.max(0.01,Math.min(2,+d.a||0));m.aimX=+d.x||m.x;m.aimY=+d.y||m.y;m.wuEnd=time+m.atk+0.4;m.near=0.3;return true} // the wind-up starts: same countdown the host runs
   if(d.t==='sp'){const m=mirrors.get(d.i);if(!m||m.dead||player.dead)return true;const col=d.c||'#c8a0ff',base=Math.max(0,Math.min(9999,+d.b||0));
     beams.push({x1:m.x,y1:m.y-12,x2:player.x,y2:player.y-8,t:0,col:col});burst(player.x,player.y-8,col,8);
     if(player.buffs.deflect>0){floatText(player.x,player.y-20,'DODGE','#cfd6e0');log('You dodge the '+String(d.n||'spell').toLowerCase()+'.','#9fb8e0');return true}

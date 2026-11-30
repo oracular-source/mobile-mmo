@@ -59,12 +59,12 @@ function update(dt){
     // Out of combat (owner, Nov 18: no potions in this game): health and mana come back fast,
     // about 5% a second standing (full in ~20s) and 12% sitting (full in ~8s); the campfire doubles it.
     // In a fight the old slow rates stay, so fight balance and the sim's fight numbers don't move.
-    const clar=player.buffs.clarity>0?1.5:1; // Clarity: +50% mana regen
+    const clar=player.buffs.clarity>0?BUFFX.clarity:1; // Clarity: +50% mana regen
     if(fight)player.mp=Math.min(maxMP(L),player.mp+(player.sit?4:1)*fightRegen(L)*fire*clar*wisRegen()*dt); // grows with your mana bar, WIS speeds it (stats pass)
     else player.mp=Math.min(maxMP(L),player.mp+maxMP(L)*(player.sit?0.12:0.05)*fire*clar*dt);
     // Heals over time (Cleric's Renew) tick every 2s; each tick also burns nearby undead.
     if(player.hots&&player.hots.length)for(let i=player.hots.length-1;i>=0;i--){const o=player.hots[i];o.t-=dt;o.next-=dt;
-      if(o.next<=0){o.next+=2;const h=Math.round(o.heal*rr(0.9,1.1));player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#7dffa6');if(o.holy)holyPulse(o.heal*o.holy,o.name,o.holyAll);}
+      if(o.next<=0){o.next+=HOT_TICK;const h=Math.round(o.heal*rr(ROLL.soft[0],ROLL.soft[1]));player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#7dffa6');if(o.holy)holyPulse(o.heal*o.holy,o.name,o.holyAll);}
       if(o.t<=0)player.hots.splice(i,1);}
     if(!fight)player.hp=Math.min(maxHP(L),player.hp+maxHP(L)*(player.sit?0.12:0.05)*fire*dt);
     for(const k in player.buffs)player.buffs[k]=Math.max(0,player.buffs[k]-dt);
@@ -75,11 +75,11 @@ function update(dt){
     if(player.spareT>0)player.spareT-=dt; // Double Hop's stored hop comes back
     if(player.wrathT>0){player.wrathT-=dt;if(player.wrathT<=0&&player.wrath){const w=player.wrath; // Divine Wrath: the aura ends in a blast
       burst(player.x,player.y-6,'#ffd27a',22,true);floatText(player.x,player.y-30,'DIVINE WRATH','#ffd27a',true);
-      mobs.filter(m=>!m.dead&&dist(m,player)<=w.r).forEach(m=>hitMob(m,w.dmg*(isUndead(m)?1.5:1)*rr(0.9,1.1)*(1-m.def.armor),'direct','Divine Wrath'))}}
+      mobs.filter(m=>!m.dead&&dist(m,player)<=w.r).forEach(m=>hitMob(m,w.dmg*(isUndead(m)?1.5:1)*rr(ROLL.soft[0],ROLL.soft[1])*(1-m.def.armor),'direct','Divine Wrath'))}}
     if(player.drainM){const dm=player.drainM.m;if(dm.dead||!(dm.aslow>0)||mobs.indexOf(dm)<0)player.drainM=null;else player.mp=Math.min(maxMP(L),player.mp+maxMP(L)*player.drainM.x*dt)} // Mind Drain
     if(!fight)player.tempo=0; // Battle Tempo starts over each fight
     // Bard songs pulse every 3s while they play: walking, fighting or sitting.
-    if(player.songs&&player.songs.length){player.songNext-=dt;if(player.songNext<=0){player.songNext+=3;player.songs.forEach(id=>songPulse(ABI[id],1))}}
+    if(player.songs&&player.songs.length){player.songNext-=dt;if(player.songNext<=0){player.songNext+=SONG_EVERY;player.songs.forEach(id=>songPulse(ABI[id],1))}}
   }
   rangeShow=Math.max(0,rangeShow-dt);
   // Holy ground (Paladin's Consecrate): once a second, heals you if you stand in it and burns undead inside.
@@ -91,7 +91,7 @@ function update(dt){
       const inG=mobs.filter(m=>!m.dead&&m.state==='chase'&&Math.hypot(m.x-g.x,m.y-g.y)<=g.r).sort((a,b)=>Math.hypot(a.x-g.x,a.y-g.y)-Math.hypot(b.x-g.x,b.y-g.y));
       (g.one?inG.slice(0,1):inG).forEach(m=>{
         if(g.pin&&g.pinned.indexOf(m)<0){g.pinned.push(m);m.root=Math.max(m.root||0,g.pin*durMult(m));floatText(m.x,m.y-26,'PINNED','#e8e2cf')}
-        if(g.all)hitMob(m,g.dmg*rr(0.9,1.1)*(1-m.def.armor),'dot',g.name);else if(isUndead(m))hitMob(m,g.dmg*rr(0.9,1.1),'holy',g.name)});}
+        if(g.all)hitMob(m,g.dmg*rr(ROLL.soft[0],ROLL.soft[1])*(1-m.def.armor),'dot',g.name);else if(isUndead(m))hitMob(m,g.dmg*rr(ROLL.soft[0],ROLL.soft[1]),'holy',g.name)});}
     if(g.t<=0){grounds.splice(i,1);log((g.name==='Consecrate'?'The holy ground':'Your '+g.name)+' fades.','#9aa')}}
   // Spike Traps: the first mob to step in sets it off.
   for(let i=traps.length-1;i>=0;i--){const tr=traps[i];tr.t-=dt;
@@ -99,7 +99,7 @@ function update(dt){
     if(m){traps.splice(i,1);burst(tr.x,tr.y-2,'#cfc8b2',10,true);floatText(m.x,m.y-28,'SNAP!','#ffd27a');
       // Blast Trap (Ranger fork): hits every mob near the trap and knocks them back from it.
       const hit=tr.blast?mobs.filter(o=>!o.dead&&Math.hypot(o.x-tr.x,o.y-tr.y)<=tr.blast):[m];
-      hit.forEach(o=>{hitMob(o,tr.dmg*rr(0.9,1.1)*(1-o.def.armor),'direct',tr.name);if(!o.dead&&tr.knock&&!o.def.boss)knockBack(o,tr.knock,tr.x,tr.y)});
+      hit.forEach(o=>{hitMob(o,tr.dmg*rr(ROLL.soft[0],ROLL.soft[1])*(1-o.def.armor),'direct',tr.name);if(!o.dead&&tr.knock&&!o.def.boss)knockBack(o,tr.knock,tr.x,tr.y)});
       if(!m.dead){m.dots=m.dots.filter(d=>d.id!=='bleed');m.dots.push({id:'bleed',name:'Bleed',t:tr.bleedT||12,next:3,dmg:tr.bleed})}}
     else if(tr.t<=0){traps.splice(i,1);log('Your '+tr.name+' rusts away.','#9aa')}}
   if(decoy){decoy.t-=dt;if(decoy.t<=0){burst(decoy.x,decoy.y-6,'#c8a0ff',8);decoy=null;log('Your Phantasm fades.','#9aa')}}
@@ -132,7 +132,7 @@ function update(dt){
     if(m.mez>0){m.mez-=dt;if(m.mez<=0)log(cap(m.def.name)+' wakes up.','#ffb37a');return;} // asleep: stands still until hit or the mez ends
     if(m.stun>0){m.stun-=dt;return;} // stunned: no moving, no attacking
     if(m.rising>0){m.rising-=dt;return} // v0.194: a finale boss still coming back up (out of the water, out of the dark)
-    const spd=m.def.spd*(m.snare>0?0.5:1)*(m.root>0?0:1)*(1-0.12*(m.chill||0)); // each chill stack: -12% speed
+    const spd=(m.spd||m.def.spd)*(m.snare>0?MOBX.snare:1)*(m.root>0?0:1)*(1-MOBX.chill*(m.chill||0)); // each chill stack: -12% speed
     if(m.state==='drift'){wispDrift(m,dt,spd);return} // a candle wisp drifting to Brother Malrec (v0.63)
     if(m.state==='idle'){
       if(m.sp.route)walkRoute(m,dt); // Greyfang walks his loop
@@ -166,7 +166,7 @@ function update(dt){
       if(m.def.flee&&wolfFlee(m,dt,spd))return; // a wolf running off at low health
       if(m.def.charge&&boarCharge(m,v,d,dt,spd))return; // the boar lowering its head or rushing in
       if(d>reachOf(m)){if(spd>0)pathTo(m,v.x,v.y,spd,dt)} // around trees and walls, not into them (js/path.js). reach: every enemy stops a few pixels off you, its attack frames lunge in (Art, v0.225)
-      else{m.dir=v.x>m.x?1:-1;m.aimX=v.x;m.aimY=v.y;m.near=0.2;m.atk-=dt;if(m.atk<=0){m.atk=2*(m.aslow>0?(m.aslowX||1.6):1)*(m.discord>0?1.25:1); // Slow Mind 60% slower, Drowsy 40%, Bard's Discord 25%
+      else{m.dir=v.x>m.x?1:-1;m.aimX=v.x;m.aimY=v.y;m.near=0.2;const a0=m.atk;m.atk-=dt;if(net.state==='on')netWindup(m,a0,v);if(m.atk<=0){m.atk=MOBX.atk*(m.aslow>0?(m.aslowX||MOBX.aslow):1)*(m.discord>0?MOBX.discord:1); // Slow Mind 60% slower, Drowsy 40%, Bard's Discord 25%
         animSwing(m,v); // looks only (js/anim.js): the lunge and slash
         if(net.state==='on')netSwing(m,v); // multiplayer: everyone sees it (and the player it's at takes the hit on their phone)
         if(v===decoy){floatText(decoy.x,decoy.y-20,'miss','#c8a0ff')}else if(v&&v.net){}else if(v===pet||v===pet2)hurtPet(m,v);else hurtPlayer(m)}}
@@ -190,9 +190,9 @@ function tickDots(m,dt){
     for(let i=m.dots.length-1;i>=0;i--){const d=m.dots[i];d.t-=dt;d.next-=dt;
       // Shaman's small stacking bonus: each DoT ticks 10% harder for every other DoT on the same mob.
       // Thornsnare ticks only while the mob is walking (not while it stands and swings, or is held).
-      if(d.next<=0&&d.walk&&(m.root>0||m.stun>0||m.mez>0||m.state!=='chase'||dist(m,victim(m))<=reachOf(m)+1)){d.next+=3}
-      else if(d.next<=0){d.next+=3;const sx=C.dotStack&&!d.pet?1+C.dotStack*(m.dots.filter(o=>!o.pet).reduce((n,o)=>n+(o.cnt||1),0)-(d.cnt||1)):1; // Stinging Swarm counts as two
+      if(d.next<=0&&d.walk&&(m.root>0||m.stun>0||m.mez>0||m.state!=='chase'||dist(m,victim(m))<=reachOf(m)+1)){d.next+=DOT_TICK}
+      else if(d.next<=0){d.next+=DOT_TICK;const sx=C.dotStack&&!d.pet?1+C.dotStack*(m.dots.filter(o=>!o.pet).reduce((n,o)=>n+(o.cnt||1),0)-(d.cnt||1)):1; // Stinging Swarm counts as two
         const ds=d.id==='mrot'&&m.aslow>0&&m.deepSlow?m.deepSlow:1; // Deep Slow (Enchanter fork): Mind Rot hits harder on a slowed mob
-        hitMob(m,d.dmg*sx*ds*rr(0.9,1.1),'dot',d.name||'Creeping Rot',d.pet?'pet':undefined);if(m.dead)return true;}
+        hitMob(m,d.dmg*sx*ds*rr(ROLL.soft[0],ROLL.soft[1]),'dot',d.name||'Creeping Rot',d.pet?'pet':undefined);if(m.dead)return true;}
       if(d.t<=0){m.dots.splice(i,1);if(d.boom){bombGo(m,d);if(m.dead)return true}log((d.name||'Creeping Rot')+' on '+m.def.name+' wears off.','#9aa')}}
   return false}

@@ -3,12 +3,33 @@
 // ?film (test clips and review shots, owner Nov 28): no name over the target's head, it covers the animation being shown.
 const FILMING=/[?&]film\b/.test(location.search);
 const PLAYER_LIGHT=0; // 0 = no light around your character (owner, Nov 21: play by natural light); 1 = the old glow
+// Every picture also keeps its own pixels in memory (px: red, green, blue, alpha per pixel), worked out from the sprite text
+// and palette as it's drawn, never read back off the canvas. Firefox with canvas privacy protection hands back blank or
+// scrambled pixels from getImageData (v0.248), so the looks that measure a picture (the trouser colour when mounted, the
+// bola rope's width) read px instead and come out the same on every browser.
+const _rgba={},_pxG=document.createElement('canvas').getContext('2d');
+function rgbaOf(col){let v=_rgba[col];if(v!==undefined)return v;v=null;
+  // The browser turns any colour into '#rrggbb' or 'rgba(r, g, b, a)' when it's set (a string, no pixel read); an
+  // invalid colour is ignored by the canvas, so it stays null here and the last good colour is kept, as on the canvas.
+  _pxG.fillStyle='#000001';_pxG.fillStyle=col;const n=_pxG.fillStyle;
+  if(n!=='#000001'||col==='#000001'){let m=/^#([0-9a-f]{6})$/i.exec(n);
+    if(m){const h=parseInt(m[1],16);v=[h>>16,h>>8&255,h&255,255]}
+    else if((m=/^rgba?\(([^)]*)\)$/.exec(n))){const q=m[1].split(',').map(Number);v=[q[0],q[1],q[2],Math.round((q.length>3?q[3]:1)*255)]}}
+  return _rgba[col]=v}
+// Lay one colour (or a picture's pixel) over a px buffer the way the canvas does: opaque replaces, see-through blends.
+function pxPut(d,w,x,y,c,o){const o0=o||0;if(!c||!c[o0+3]||x<0||y<0||x>=w||(x+y*w)*4>=d.length)return;const i=(y*w+x)*4,a=c[o0+3]/255;
+  if(c[o0+3]===255||!d[i+3]){d[i]=c[o0];d[i+1]=c[o0+1];d[i+2]=c[o0+2];d[i+3]=c[o0+3];return}
+  const b=d[i+3]/255,A=a+b*(1-a);for(let k=0;k<3;k++)d[i+k]=Math.round((c[o0+k]*a+d[i+k]*b*(1-a))/A);d[i+3]=Math.round(A*255)}
+// drawImage of one picture's px onto another's (whole picture, or the rows sy..sy+sh of it), same placement.
+function pxBlit(d,w,s,sw,dx,dy,sy,sh){const H=s.length/4/sw;sy=sy||0;sh=sh==null?H-sy:sh;
+  for(let y=sy;y<sy+sh;y++)for(let x=0;x<sw;x++){const o=(y*sw+x)*4;if(s[o+3])pxPut(d,w,x+dx,y-sy+dy,s,o)}}
 function mk(rows,pal,scale){
   scale=scale||1;const h=rows.length,w=rows[0].length;
-  const c=document.createElement('canvas');c.width=w*scale;c.height=h*scale;const g=c.getContext('2d');
-  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const ch=rows[j][i];if(ch!=='.'&&pal[ch]){g.fillStyle=pal[ch];g.fillRect(i*scale,j*scale,scale,scale)}}
+  const c=document.createElement('canvas');c.width=w*scale;c.height=h*scale;const g=c.getContext('2d'),W=c.width,px=new Uint8ClampedArray(W*c.height*4);let cur=null;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const ch=rows[j][i];if(ch!=='.'&&pal[ch]){g.fillStyle=pal[ch];g.fillRect(i*scale,j*scale,scale,scale);
+    cur=rgbaOf(pal[ch])||cur;for(let b=0;b<scale;b++)for(let a=0;a<scale;a++)pxPut(px,W,i*scale+a,j*scale+b,cur)}}
   const f=document.createElement('canvas');f.width=c.width;f.height=c.height;const fg=f.getContext('2d');fg.translate(c.width,0);fg.scale(-1,1);fg.drawImage(c,0,0);
-  return{c:c,f:f,w:c.width,h:c.height};
+  return{c:c,f:f,w:c.width,h:c.height,px:px};
 }
 // A picture with step frames (walk cycle: stand, step, stand, step). One step frame is used for both steps.
 function mkWalk(rows,step,pal,scale){const im=mk(rows,pal,scale),st=mk(step,pal,scale);im.steps=[st,st];return im}
@@ -158,13 +179,15 @@ function withOff(im,O,fi){if(!O)return im;const back=O.mode==='back',a=back?(im.
   let x0=0,x1=im.w-1,y0=0,y1=im.h-1;pts.forEach(q=>{x0=Math.min(x0,q[0]+a[0]);x1=Math.max(x1,q[0]+a[0]);y0=Math.min(y0,q[1]+a[1]+oy);y1=Math.max(y1,q[1]+a[1]+oy)});
   ol.forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});
   const L=Math.max(0,-x0,x1-(im.w-1)),T=Math.max(0,-y0),B=Math.max(0,y1-(im.h-1)),c=document.createElement('canvas');
-  c.width=im.w+2*L;c.height=im.h+T+B;const g=c.getContext('2d'),px=(x,y,col)=>{g.fillStyle=col;g.fillRect(x+L,y+T,1,1)};
-  if(back){ol.forEach(q=>px(q[0],q[1],'#0b0a0f'));pts.forEach(q=>px(q[0]+a[0],q[1]+a[1]+oy,q[2]));g.drawImage(im.c,L,T)}
-  else{g.drawImage(im.c,L,T);const hp=O.mode==='held'?im.c.getContext('2d').getImageData(a[0],a[1],1,1).data:null;
-    ol.forEach(q=>px(q[0],q[1],'#0b0a0f'));pts.forEach(q=>px(q[0]+a[0],q[1]+a[1]+oy,q[2]));
-    if(hp&&hp[3])px(a[0],a[1],'rgb('+hp[0]+','+hp[1]+','+hp[2]+')')}
+  c.width=im.w+2*L;c.height=im.h+T+B;const g=c.getContext('2d'),D=im.px&&new Uint8ClampedArray(c.width*c.height*4),
+    px=(x,y,col)=>{g.fillStyle=col;g.fillRect(x+L,y+T,1,1);if(D)pxPut(D,c.width,x+L,y+T,rgbaOf(col))},body=()=>{g.drawImage(im.c,L,T);if(D)pxBlit(D,c.width,im.px,im.w,L,T)};
+  if(back){ol.forEach(q=>px(q[0],q[1],'#0b0a0f'));pts.forEach(q=>px(q[0]+a[0],q[1]+a[1]+oy,q[2]));body()}
+  else{body();ol.forEach(q=>px(q[0],q[1],'#0b0a0f'));pts.forEach(q=>px(q[0]+a[0],q[1]+a[1]+oy,q[2]));
+    // the fist closes over the grip: the body's own hand pixel goes back on top, copied straight from the body picture
+    // (drawImage of that one pixel, nothing read back, so it's the same in Firefox with canvas privacy on)
+    if(O.mode==='held'){g.drawImage(im.c,a[0],a[1],1,1,a[0]+L,a[1]+T,1,1);if(D)pxBlit(D,c.width,im.px.subarray((a[1]*im.w+a[0])*4,(a[1]*im.w+a[0])*4+4),1,a[0]+L,a[1]+T)}}
   const f=document.createElement('canvas');f.width=c.width;f.height=c.height;const fg=f.getContext('2d');fg.translate(c.width,0);fg.scale(-1,1);fg.drawImage(c,0,0);
-  return{c:c,f:f,w:c.width,h:c.height,by:(im.by||0)+B,pad:(im.pad||0)+L,hand:[a[0]+L,a[1]+T],eye:im.eye&&[im.eye[0]+L,im.eye[1]+T],dt:T}}
+  return{c:c,f:f,w:c.width,h:c.height,px:D||undefined,by:(im.by||0)+B,pad:(im.pad||0)+L,hand:[a[0]+L,a[1]+T],eye:im.eye&&[im.eye[0]+L,im.eye[1]+T],dt:T}}
 // Every frame of a player picture with the off hand on: standing, steps, and each pose (with its walking-leg versions).
 function offAll(im,O){if(!O)return im;const o=withOff(im,O,0);o.ax=im.ax;o.fo=im.fo;o.soft=im.soft;o.steps=im.steps.map((st,i)=>withOff(st,O,i?3:1));o.poses={};
   Object.keys(im.poses||{}).forEach(k=>{o.poses[k]=im.poses[k].map((p,i)=>{const a=withOff(p.im,O,0),dx=(a.pad||0)-(p.im.pad||0);
@@ -285,7 +308,7 @@ function weaponAt(rows,gr,deg,pal,lean){
   const at=(x,y)=>(out[y]||'')[x],g=[];
   for(let y=-1;y<=out.length;y++){let r='';for(let x=-1;x<=out[0].length;x++){const c=at(x,y);
     if(c&&c!=='.'){r+=c;continue}const n=[at(x+1,y),at(x-1,y),at(x,y+1),at(x,y-1)].some(q=>q&&q!=='.');r+=n?'k':'.'}g.push(r)}
-  return{c:mk(g,pal).c,gx:1-x0,gy:1-y0}}
+  const p=mk(g,pal);return{c:p.c,px:p.px,gx:1-x0,gy:1-y0}}
 // A body picture with the weapon behind it. The canvas grows to fit the weapon, evenly left and right (so the middle stays
 // the middle) and at the top; growth at the bottom is kept in by, so the feet stay on the ground.
 // front (the Magician, owner Nov 28: the scepter's head hid behind his hat): the part of the weapon above the hand is drawn
@@ -295,20 +318,22 @@ function weaponAt(rows,gr,deg,pal,lean){
 // on top, so the blade lies over the tunic's edge like the old belt knife did.
 function withWeapon(im,m,wp,bw,lean,front,wpN){if(!m)return im;const drawn=bw&&m.length>4,w=(drawn?bw.wpS:wp)(m[2],lean),ox=m[0]-w.gx,oy=m[1]-w.gy,
     L=Math.max(0,-ox,ox+w.c.width-im.w),T=Math.max(0,-oy),B=Math.max(0,oy+w.c.height-im.h),
-    c=document.createElement('canvas');c.width=im.w+2*L;c.height=im.h+T+B;const g=c.getContext('2d');
-  g.drawImage(w.c,ox+L,oy+T);g.drawImage(im.c,L,T);if(drawn)bowString(g,m,L,T,bw);
-  if(front===2&&wpN){g.drawImage(wpN(m[2],lean).c,ox+L,oy+T);const hp=im.c.getContext('2d').getImageData(m[0],m[1],1,1).data;
-    if(hp[3]){g.fillStyle='rgb('+hp[0]+','+hp[1]+','+hp[2]+')';g.fillRect(m[0]+L,m[1]+T,1,1)}}
-  else if(front&&w.gy>0)g.drawImage(w.c,0,0,w.c.width,w.gy,ox+L,oy+T,w.c.width,w.gy);
+    c=document.createElement('canvas');c.width=im.w+2*L;c.height=im.h+T+B;const g=c.getContext('2d'),CW=c.width,D=im.px&&w.px&&new Uint8ClampedArray(CW*c.height*4);
+  g.drawImage(w.c,ox+L,oy+T);g.drawImage(im.c,L,T);if(D){pxBlit(D,CW,w.px,w.c.width,ox+L,oy+T);pxBlit(D,CW,im.px,im.w,L,T)}
+  if(drawn)bowString(g,m,L,T,bw,D&&((x,y,col)=>pxPut(D,CW,x,y,rgbaOf(col))));
+  if(front===2&&wpN){const n=wpN(m[2],lean);g.drawImage(n.c,ox+L,oy+T);if(D)pxBlit(D,CW,n.px,n.c.width,ox+L,oy+T);
+    // the fist pixel back on top: copied from the body picture with drawImage (no read-back, same in every browser)
+    g.drawImage(im.c,m[0],m[1],1,1,m[0]+L,m[1]+T,1,1);if(D){const o=(m[1]*im.w+m[0])*4;pxBlit(D,CW,im.px.subarray(o,o+4),1,m[0]+L,m[1]+T)}}
+  else if(front&&w.gy>0){g.drawImage(w.c,0,0,w.c.width,w.gy,ox+L,oy+T,w.c.width,w.gy);if(D)pxBlit(D,CW,w.px,w.c.width,ox+L,oy+T,0,w.gy)}
   const f=document.createElement('canvas');f.width=c.width;f.height=c.height;const fg=f.getContext('2d');fg.translate(c.width,0);fg.scale(-1,1);fg.drawImage(c,0,0);
-  const sh=q=>q&&[q[0]+L,q[1]+T];return{c:c,f:f,w:c.width,h:c.height,by:B,pad:L,hand:sh(im.hand),eye:sh(im.eye),turn:im.turn,tilt:im.tilt}}
+  const sh=q=>q&&[q[0]+L,q[1]+T];return{c:c,f:f,w:c.width,h:c.height,px:D||undefined,by:B,pad:L,hand:sh(im.hand),eye:sh(im.eye),turn:im.turn,tilt:im.tilt}}
 // A drawn bow (owner, Nov 28: "bows don't read"): on the Ranger's draw frame the bow is drawn without its straight
 // string ('s' pixels), and the string is drawn as a V from where it meets each tip to his hand at the cheek (m[3], m[4]),
 // with an arrow lying along it from the hand to just past the bow. Upright bows only (the draw holds it upright).
-function bowString(g,m,L,T,bw){const R=bw.rows,gr=bw.gr,line=R[gr],hc=[];for(let i=0;i<line.length;i++)if('oOIi'.indexOf(line[i])>=0)hc.push(i);
+function bowString(g,m,L,T,bw,P){const R=bw.rows,gr=bw.gr,line=R[gr],hc=[];for(let i=0;i<line.length;i++)if('oOIi'.indexOf(line[i])>=0)hc.push(i);
   const gc=hc.length?hc[hc.length>>1]:line.length>>1,ss=[];R.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]==='s')ss.push([x,y])});if(!ss.length)return;
   const at=q=>[m[0]+L+q[0]-gc,m[1]+T+q[1]-gr],top=at(ss[0]),bot=at(ss[ss.length-1]),hx=m[3]+L,hy=m[4]+T,
-    front=m[0]+L+Math.max.apply(null,R.map(r=>r.length))-gc,px=(x,y,c)=>{g.fillStyle=c;g.fillRect(x,y,1,1)};
+    front=m[0]+L+Math.max.apply(null,R.map(r=>r.length))-gc,px=(x,y,c)=>{g.fillStyle=c;g.fillRect(x,y,1,1);if(P)P(x,y,c)};
   const ln=(a,b,c)=>{const n=Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]))||1;for(let i=0;i<=n;i++)px(Math.round(a[0]+(b[0]-a[0])*i/n),Math.round(a[1]+(b[1]-a[1])*i/n),c)};
   const sc=bw.pal.s||'#e8e2cf';ln([top[0],top[1]-1],[hx,hy],sc);ln([hx,hy],[bot[0],bot[1]+1],sc);
   for(let x=hx;x<=front+1;x++)px(x,hy,'#9a7448');px(front+1,hy,'#d8dde4');px(front+2,hy,'#d8dde4');px(hx-1,hy,'#e8e2cf')} // shaft, steel head, fletching
@@ -464,7 +489,11 @@ function rideInfo(cls){if(RIDE_INFO[cls])return RIDE_INFO[cls];const q=RAG15[cls
     const L=RIDE_LEG[cls]||[m,m],n=L[0];I={n:n,crotch:feet-Math.max(n,L[1]),feet:feet,robe:n<=2||cls==='necro'}} // RIDE_LEG: the seat the owner approved (js/data/horses.js)
   return RIDE_INFO[cls]=I}
 // Trouser, boot and hem colours from your picture as it is now (gear legs show on the leg you ride with).
-function rideCols(pim,I){if(pim._ride)return pim._ride;const off=pim.h-(pim.by||0)-18,d=pim.c.getContext('2d').getImageData(0,0,pim.w,pim.h).data;
+// Read from the picture's own pixels (px, kept in memory as it was drawn), not the canvas, so Firefox's canvas privacy can't
+// scramble them; a picture without px (none today) is read off the canvas only where that works, else the plain brown.
+function rideCols(pim,I){if(pim._ride)return pim._ride;const off=pim.h-(pim.by||0)-18,
+    d=pim.px||(readsPixels()?pim.c.getContext('2d').getImageData(0,0,pim.w,pim.h).data:null);
+  if(!d)return pim._ride={trou:'#3c322c',boot:'#3c322c',hem:'#3c322c'};
   const pick=rows=>{const n={};let best=null,bn=0;rows.forEach(r=>{const j=r+off;if(j<0||j>=pim.h)return;for(let x=0;x<pim.w;x++){const o=(j*pim.w+x)*4;
       if(d[o+3]<200||d[o]+d[o+1]+d[o+2]<=45)continue;const k=d[o]+','+d[o+1]+','+d[o+2];if(k==='217,167,124'||k==='240,201,154')continue;n[k]=(n[k]||0)+1;if(n[k]>bn){bn=n[k];best=k}}});
     return best?'rgb('+best+')':'#3c322c'};

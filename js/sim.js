@@ -64,7 +64,7 @@ const B={
     player.tx=player.x+pick[0]*24;player.ty=player.y+pick[1]*24;
   },
   // Boss telegraph (any class, checked before the playbook): when a boss starts its big cast, a player taps a stun or fear
-  // that reaches; failing that, steps out of range if there's time to make it. Returns true if it acted this tick.
+  // that reaches (or any ability with interrupt:1: the Wizard's Freeze, owner Nov 29); failing that, steps out of range if there's time to make it. Returns true if it acted this tick.
   // How far a stun reaches this mob: melee and point-blank ones reach a big monster's edge (fx.js pad), spells go by range.
   counter:()=>{const stunR=(a,m)=>(a.radius||a.range||18)+(a.melee||a.radius||!a.range?pad(m):0);
     // Telegraphed ground (v0.76): a player steps out of rings marked under them (Ember Brand, a great wisp's Fire Ring, the
@@ -74,15 +74,15 @@ const B={
     // v0.79: the Toll only stuns close in (step back to mid range, slowed but free), and Grasp has three spots: get off the one you're on.
     const gs=x=>x.casting.spots.find(s=>inEll(s.x,s.y,GRASP.r+3));
     const tg=B.live().find(x=>x.casting&&((x.casting.toll&&dist(x,player)<TOLL.stunR+4)||(x.casting.grasp&&gs(x))));
-    if(tg){const st=C.abilities.find(a=>(a.kind==='stun'||(a.kind==='fear'&&(!a.undeadOnly||isUndead(tg)))||(a.kind==='cleave'&&a.stun))&&B.can(a.id)&&dist(player,tg)<=stunR(a,tg));
+    if(tg){const st=C.abilities.find(a=>(a.kind==='stun'||a.interrupt||(a.kind==='fear'&&(!a.undeadOnly||isUndead(tg)))||(a.kind==='cleave'&&a.stun))&&B.can(a.id)&&dist(player,tg)<=stunR(a,tg));
       if(st&&B.use(st.id,tg))return true;
       if(tg.casting.toll)B.stepOut(tg.x,tg.y,TOLL.stunR+8);else{const g=gs(tg);B.stepOut(g.x,g.y,GRASP.r+8,tg)}return true}
     // A heal cast (Mend, Malrec's Rite) is worth a stun but never worth running from.
     const hc=B.live().find(x=>x.casting&&x.casting.heal);
-    if(hc){const st=C.abilities.find(a=>(a.kind==='stun'||(a.kind==='cleave'&&a.stun))&&B.can(a.id)&&dist(player,hc)<=stunR(a,hc));if(st&&B.use(st.id,hc))return true}
+    if(hc){const st=C.abilities.find(a=>(a.kind==='stun'||a.interrupt||(a.kind==='cleave'&&a.stun))&&B.can(a.id)&&dist(player,hc)<=stunR(a,hc));if(st&&B.use(st.id,hc))return true}
     const m=B.live().find(x=>x.casting&&!x.casting.heal&&victim(x)===player&&!x.casting.toll&&!x.casting.grasp);if(!m)return false;
     const left=m.casting.dur-m.casting.t,d=dist(player,m);
-    const a=C.abilities.find(a=>(a.kind==='stun'||(a.kind==='fear'&&(!a.undeadOnly||isUndead(m)))||(a.kind==='cleave'&&a.stun))&&B.can(a.id)&&d<=stunR(a,m));
+    const a=C.abilities.find(a=>(a.kind==='stun'||a.interrupt||(a.kind==='fear'&&(!a.undeadOnly||isUndead(m)))||(a.kind==='cleave'&&a.stun))&&B.can(a.id)&&d<=stunR(a,m));
     if(a&&B.use(a.id,m))return true;
     const need=BOLT.range+4-d;
     if(m.casting.fled&&need<=0){B.stop();return true} // made it out: wait there until the bolt falls short

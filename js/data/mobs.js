@@ -12,7 +12,9 @@ const TYPES={
   // Old Gnawbone (rat tunnel, Nov 18): level 6 (the tunnel comes before the crypt), above every rat around him. adds: at each share of health he squeals and
   // that many rats burrow out of the nearest holes in the walls (beside him if there are none, e.g. the testing grounds).
   gnaw:{name:'Old Gnawbone',img:'gnaw',reach:26,lunge:2,death:'flip',lv:[6,6],hp:125,hpl:31,dmg:4.6,dmgl:1.8,spd:31,aggro:56,armor:0.1,named:1,zone:'Rat tunnel',
-    adds:[{at:0.66,type:'trat',n:2,lv:4},{at:0.33,type:'trat',n:2,lv:4}]},
+    // spd (owner, Nov 29): his rats run at 42, faster than you (34) and him (31), so you can't just kite him: kill them
+    // (or snare, root or chill them). Song of Travel in a fight (34x1.35=46) still outruns them. Plain tunnel rats stay at 31.
+    adds:[{at:0.66,type:'trat',n:2,lv:4,spd:42},{at:0.33,type:'trat',n:2,lv:4,spd:42}]},
   trat:{name:'a tunnel rat',img:'trat',reach:16,lunge:3,death:'flip',lv:[2,4],hp:48,hpl:18,dmg:2.4,dmgl:1.35,spd:31,aggro:44,armor:0},
   brat:{name:'a big tunnel rat',img:'brat',reach:23,lunge:3,death:'flip',lv:[4,5],hp:56,hpl:21,dmg:3,dmgl:1.55,spd:30,aggro:46,armor:0.05},
   crat:{name:'a crypt rat',img:'crat',reach:16,lunge:3,death:'flip',lv:[4,5],hp:50,hpl:20,dmg:2.8,dmgl:1.45,spd:31,aggro:44,armor:0},
