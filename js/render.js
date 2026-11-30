@@ -731,7 +731,7 @@ function render(){
         if(pp&&pp.tip){const im=moving&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(player.x)-(player.dir<0?im.w-1-pp.ax:pp.ax),dy=Math.round(player.y+1)-im.h+(pp.by||0)+(im.by||0);
           tx=player.dir<0?dx+im.w-1-pp.tip[0]:dx+pp.tip[0];ty=dy+pp.tip[1]}
         else{tx=Math.round(player.x)+player.dir*6;ty=Math.round(player.y)-10}
-        player.castTip={x:tx,y:ty,p:player.cast?Math.min(1,player.cast.time/ga.cast):cdg!=null?cdg:1-flE/FLASH_T,col:ga.col,tier:glowTier(ga),pu:player.cast&&!castAimed(ga)?castPulse(player.cast.time):1,soft:!!(pim&&pim.soft)}}
+        player.castTip={x:tx,y:ty,p:player.cast?Math.min(1,player.cast.time/ga.cast):cdg!=null?cdg:1-flE/FLASH_T,col:ga.col,tier:glowTier(ga),pu:player.cast&&!castAimed(ga)&&!castSummon(ga)?castPulse(player.cast.time):1,soft:!!(pim&&pim.soft)}}
       // Weapon aura on a basic attack (js/anim.js auraDraw): at the weapon's tip in the pose, or the fist / in front of the body.
       // Where the weapon's tip is in this pose frame: impacts that land at the tip (rapier, mace) read it (js/anim.js impDraw).
       player.poseTip=null;const ph=pp&&(pp.head||pp.tip);if(ph&&!player.sit){const im=moving&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(player.x)-(player.dir<0?im.w-1-pp.ax:pp.ax),dy=Math.round(player.y+1)-im.h+(pp.by||0)+(im.by||0);
@@ -766,7 +766,7 @@ function render(){
       const flE=e.flash?time-e.flash.t0:9;if(flE>=FLASH_T||e.cast)e.flash=null;
       e.boltTip=tipAt(6,10); // their spell bolts leave from here (js/anim.js spellBolt)
       const cdg=e.cast?null:castHoldGlow(e),cd=cdg!=null?e.pose.cd:null; // their cast hold's glow (js/anim.js)
-      e.castTip=null;if((e.cast||e.flash||cd)&&!e.sit){const q=tipAt(6,10);e.castTip={x:q.x,y:q.y,p:e.cast?Math.max(0,Math.min(1,e.cast.p||0)):cd?cdg:1-flE/FLASH_T,col:(cd||e.cast||e.flash).col||'#cfc8b2',tier:cd?cd.tier:1,pu:e.cast&&!e.cast.ai&&e.castT0!=null?castPulse(time-e.castT0):1,soft:!!(im&&im.soft)}}
+      e.castTip=null;if((e.cast||e.flash||cd)&&!e.sit){const q=tipAt(6,10);e.castTip={x:q.x,y:q.y,p:e.cast?Math.max(0,Math.min(1,e.cast.p||0)):cd?cdg:1-flE/FLASH_T,col:(cd||e.cast||e.flash).col||'#cfc8b2',tier:cd?cd.tier:1,pu:e.cast&&!e.cast.ai&&!e.cast.su&&e.castT0!=null?castPulse(time-e.castT0):1,soft:!!(im&&im.soft)}}
       const auE=e.aura?time-e.aura.t0:9;if(auE>=AURA.t||e.cast)e.aura=null;
       e.atkTip=null;if(e.aura&&!e.sit){const q=tipAt(7,8);e.atkTip={x:q.x,y:q.y,p:auE/AURA.t,col:e.aura.col}}
       return}

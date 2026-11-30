@@ -370,7 +370,7 @@ function animPlayer(a,t){if(logMute||!a)return;
 // The frame to draw right now ({im, ax}) or null for the normal standing/walking body. Spells with a cast time hold the
 // cast pose for the whole cast.
 function playerPose(img){const P=img&&img.poses;if(!P)return null;
-  if(player.cast&&P.cx&&!player.cast.a.melee)return P.cx[castHoldFrame(player.cast.time,player.cast.a.cast,castAimed(player.cast.a))]; // the cast hold (below)
+  if(player.cast&&P.cx&&!player.cast.a.melee)return P.cx[castHoldFrame(player.cast.time,player.cast.a.cast,castAimed(player.cast.a),castSummon(player.cast.a))]; // the cast hold (below)
   if(player.cast&&P.cast)return P.cast[1];
   const p=player.pose;if(!p||!P[p.k])return null;const T=p.T||PPOSE[p.k];let e=time-p.t0,i=0;
   if(e<0){player.pose=null;return null}
@@ -405,30 +405,36 @@ const CX_HOLD={high:[1,2],aim:[3,4]};
 // blowing up, a venom totem); everything else (heals, buffs, summons, a decoy, blink, gate) goes high.
 const CAST_OFF_KINDS={nuke:1,dot:1,root:1,snare:1,slow:1,stun:1,cleave:1,lifetap:1,detonate:1,fear:1,mez:1,charm:1,taunt:1,ground:1,trap:1,mark:1};
 function castAimed(a){return !!(a&&(a.tgt||isSpellBolt(a)||CAST_OFF_KINDS[a.kind]||(a.dmg&&!a.heal)))}
+// v0.248 (owner, Nov 29): a summon is cast on yourself but is not a buff, so it must not look like one. Summons (a pet:
+// Raise Bones, Raise Minion, the Magician's elementals, Animate Blade; and the Enchanter's Phantasm decoy) go raised high
+// like a heal but shake quickly straight up and down (one step every 0.06 s, like the offensive shake) with a steady glow
+// (no slow pulse), then the same flare on release.
+const CAST_SUM_KINDS={pet:1,decoy:1};
+function castSummon(a){return !!(a&&CAST_SUM_KINDS[a.kind]&&!castAimed(a))}
 // Merge the cast frames into a class's PLAYER15 entry as pose 'cx' (render.js mkRags). wid: a weapon in hand (else the
 // open-palm set); emptyOff: no off-hand item showing, so the off hand is an open palm on top (casting and standing).
 function castHoldPf(id,pf,wid,emptyOff){const F=typeof CAST_HOLD_FRAMES!=='undefined'&&CAST_HOLD_FRAMES[id];
   if(!F||!pf||!pf.p||!pf.p.cast)return pf;const fr=wid?(emptyOff?F.po:F.p):(emptyOff?F.eo:F.e),o=Object.assign({},pf,{p:Object.assign({},pf.p,{cx:fr}),x:Object.assign({},pf.x,{cx:F.x}),pg:Object.assign({},pf.pg,{cx:wid?F.pg:F.epg}),lean:Object.assign({},pf.lean||{},{cx:F.x.map(()=>2)})});
   if(emptyOff){const S=wid?F.so:F.eso;o.s=S[0];o.a=S[1];o.b=S[2]}return o}
 // Which frame while charging (e: seconds in, L: the whole cast time): the raise for its first moment, then by kind.
-// Defensive: high A / high B swapping slowly. Offensive: a fast aim A / aim B burst, aim A held steady, a fast burst to
+// Defensive: high A / high B swapping slowly (a summon: swapping fast). Offensive: a fast aim A / aim B burst, aim A held steady, a fast burst to
 // finish (each burst 0.36 s, or 30% of a short cast: short casts are shake-hold-shake squeezed together).
-function castHoldFrame(e,L,aimed){if(e<CASTD.raise)return 0;const t=e-CASTD.raise;
-  if(!aimed)return CX_HOLD.high[Math.floor(t/CASTD.def)%2];
+function castHoldFrame(e,L,aimed,sum){if(e<CASTD.raise)return 0;const t=e-CASTD.raise;
+  if(!aimed)return CX_HOLD.high[Math.floor(t/(sum?CASTD.fast:CASTD.def))%2]; // sum: a summon's quick up-and-down shake
   const D=Math.max(0,(L||0)-CASTD.raise),b=Math.min(CASTD.burst,D*CASTD.burstQ);
   return t<b||t>D-b?CX_HOLD.aim[Math.floor(t/CASTD.fast)%2]:CX_HOLD.aim[0]}
 // The defensive glow pulse, in time with the slow shake: brightest while the staff is up (high B). 0.65-1.
 function castPulse(e){const t=Math.max(0,e-CASTD.raise),D=CASTD.def;return 0.65+0.35*(0.5-0.5*Math.cos(Math.PI*(t-D/2)/D))}
 // The pose when a spell goes off (yours, or another player's from what they sent: js/net.js). A cast-time spell has held
 // through its bar, so it goes straight to the release.
-function castHoldPose(a,inst,aimed,tier,col,bolt){bolt=bolt!=null?!!bolt:isSpellBolt(a);const rf=aimed?(inst?3:5):2,h=CASTD.hold[tier||0],cd={a:a,col:col||a&&a.col,tier:tier||0,bolt:bolt,aimed:aimed,r:0};
+function castHoldPose(a,inst,aimed,tier,col,bolt,sum){bolt=bolt!=null?!!bolt:isSpellBolt(a);sum=sum!=null?!!sum:castSummon(a);const rf=aimed?(inst?3:5):2,h=CASTD.hold[tier||0],cd={a:a,col:col||a&&a.col,tier:tier||0,bolt:bolt,aimed:aimed,su:sum,r:0};
   if(!inst)return{k:'cx',t0:time,T:[CASTD.rel,CASTD.follow],fi:[rf,0],rel:0,cd:cd};
   cd.r=CASTD.raise+h;return{k:'cx',t0:time,T:[CASTD.raise,h,CASTD.rel,CASTD.follow],fi:[0,-1,rf,0],rel:CASTD.raise+h,cd:cd}}
 function castPose(a,P){if(!P.cx)return false;player.pose=castHoldPose(a,!(a.cast>0),castAimed(a),glowTier(a));player.flash=null;return true}
 // A pose frame from a frame list (fi, -1 = the living hold) or null when it is over. o: you or another player.
 function cxFrame(o,P){const p=o.pose,T=p.T;let e=time-p.t0,i=0;if(e<0)return null;
   while(i<T.length&&e>=T[i]){e-=T[i];i++}
-  if(i>=T.length)return null;const f=p.fi[i],am=p.cd&&p.cd.aimed;return P[p.k][f<0?(am?CX_HOLD.aim[0]:castHoldFrame(CASTD.raise+e,0,false)):f]} // an instant offensive spell's hold: the quick tip, no shake
+  if(i>=T.length)return null;const f=p.fi[i],am=p.cd&&p.cd.aimed;return P[p.k][f<0?(am?CX_HOLD.aim[0]:castHoldFrame(CASTD.raise+e,0,false,p.cd&&p.cd.su)):f]} // an instant offensive spell's hold: the quick tip, no shake
 // The staff-tip glow during the pose: builds through the raise and hold, holds at full on the release (a bolt takes it
 // with it after a moment; a heal's flare stays through the release) and fades on the way down. null = no glow.
 function castHoldGlow(o){const p=(o||player).pose;if(!p||p.k!=="cx"||!p.cd)return null;const r=p.cd.r;let e=time-p.t0;

@@ -229,7 +229,7 @@ function netSendState(){const p=player,moving=p.tx!==null||joy.active||(settings
   netSend({t:'s',z:zoneId,x:Math.round(p.x*10)/10,y:Math.round(p.y*10)/10,d:p.dir,m:moving&&!p.sit?1:0,sit:p.sit?1:0,dead:p.dead>0?1:0,hid:hidden()||p.fd>0?1:0,fd:p.fd>0?(p.fdStill?2:1):0,
     hp:Math.round(p.hp),mhp:Math.round(maxHP(p.lvl)),lv:p.lvl,cls:CLS,w:w&&ITEMS[w]?w:'',name:netName(),ch:inv.equip.chest||'',hd:inv.equip.head||'',oh:inv.equip.offhand||'',lg:inv.equip.legs||'',
     pt:[pet,pet2].filter(q=>q&&q.hp>0).map(q=>[q.img||'pet',Math.round(q.x),Math.round(q.y),q.dir<0?-1:1,Math.round(q.hp),Math.round(q.maxhp),q.charm?1:0]),
-    c:p.cast&&!p.cast.a.melee?{n:p.cast.a.name,col:p.cast.a.col,p:Math.min(1,p.cast.time/p.cast.a.cast),e:Math.round(p.cast.time*100)/100,ai:castAimed(p.cast.a)?1:0,L:p.cast.a.cast}:0})} // e, ai, L: seconds in, aimed (offensive) or not and the whole cast time, for the cast hold others see
+    c:p.cast&&!p.cast.a.melee?{n:p.cast.a.name,col:p.cast.a.col,p:Math.min(1,p.cast.time/p.cast.a.cast),e:Math.round(p.cast.time*100)/100,ai:castAimed(p.cast.a)?1:0,su:castSummon(p.cast.a)?1:0,L:p.cast.a.cast}:0})} // e, ai, su, L: seconds in, aimed (offensive) or not, a summon (quick shake; older versions ignore it), and the whole cast time, for the cast hold others see
 function netMsg(d){
   if(d.t==='hi'){const first=!peers.get(d.f),p=peerUpsert(d);if(!p)return;
     if(first){log('Group: '+p.name+' ('+(CLASSES[d.cls]?CLASSES[d.cls].name:d.cls)+') joined. Say hi from Menu → Group.','#9fd8ff');banner('Playing together',p.name+' is here')}
@@ -247,7 +247,7 @@ function netMsg(d){
 function netCast(a,t){if(net.state!=='on'||simState.busy||!a)return;
   const main=a===ABI[loadout[0]],phys=!!((a.melee||a.shot)&&(a.tgt||a.kind==='cleave')),tg=t&&!t.dead&&t!==player?t:null;
   const d={t:'c',n:a.name,col:a.col,mn:main?1:0,ph:phys?1:0,ins:a.cast>0?0:1,ml:a.melee?1:0};
-  if(!phys&&!a.melee){d.ai=castAimed(a)?1:0;d.gt=glowTier(a);if(isSpellBolt(a))d.bo=1} // the cast hold others see: aimed or raised high, its length, a bolt
+  if(!phys&&!a.melee){d.ai=castAimed(a)?1:0;d.gt=glowTier(a);if(isSpellBolt(a))d.bo=1;if(castSummon(a))d.su=1} // the cast hold others see: aimed or raised high, its length, a bolt
   if(a.kind==='cleave')d.cr=Math.round(a.radius||16);
   if(tg){d.tx=Math.round(tg.x);d.ty=Math.round(tg.y);if(a.beam||a.shot)d.bm=a.beam||'#9fd0d0'}
   if(phys&&main)d.au=weaponShown()?1:0;
@@ -261,7 +261,7 @@ function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys)p.fightT=time; // a
   let k=null;if(P){if(phys)k=!main&&P.skill?'skill':P.main?'main':null;else if(P.cast)k='cast';if(phys&&d.ds&&P.dbl)k='dbl';
     if(phys)k=punchPose(p,k,main,p.cls,p.oh,P,!!d.sh); // bare hands: the same punch cycle and uppercut as yours (js/anim.js), counted per player
     if(d.mm&&P[d.mm]){k=d.mm;if(k==='fd')p.fdRise=!!d.fr}} // a Monk's own move (js/anim.js monkMove)
-  if(k==='cast'&&P.cx)p.pose=castHoldPose(null,!!d.ins,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo); // their cast hold (js/anim.js)
+  if(k==='cast'&&P.cx)p.pose=castHoldPose(null,!!d.ins,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,!!d.su); // their cast hold (js/anim.js)
   else if(k)p.pose={k:k,t0:time};
   const tx=+d.tx,ty=+d.ty,hasT=isFinite(tx)&&isFinite(ty)&&d.tx!=null;
   if(hasT)p.dir=tx<p.x?-1:1; // face what they hit
@@ -276,7 +276,7 @@ function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys)p.fightT=time; // a
   floatText(p.x,p.y-24,d.n,d.col||'#cfc8b2',false,'word')}
 // The pose frame to draw for another player right now, or null (their cast holds the cast pose, like yours).
 function peerPose(p,img){const P=img&&img.poses;if(!P)return null;
-  if(p.cast&&P.cx)return P.cx[castHoldFrame(time-(p.castT0==null?time:p.castT0),+p.cast.L||(+p.cast.p>0.05?(+p.cast.e||0)/p.cast.p:2),!!p.cast.ai)]; // their cast hold (L missing from an older version: worked out from e and p)
+  if(p.cast&&P.cx)return P.cx[castHoldFrame(time-(p.castT0==null?time:p.castT0),+p.cast.L||(+p.cast.p>0.05?(+p.cast.e||0)/p.cast.p:2),!!p.cast.ai,!!p.cast.su)]; // their cast hold (L missing from an older version: worked out from e and p)
   if(p.cast&&P.cast)return P.cast[1];
   const q=p.pose;if(!q||!P[q.k])return null;
   if(q.fi){const f=cxFrame(p,P);if(!f)p.pose=null;return f} // the cast hold's releaseconst T=poseT(p.cls,q.k)||PPOSE[q.k];let e=time-q.t0,i=0; // poses with more frames (the double stab) carry their own timings

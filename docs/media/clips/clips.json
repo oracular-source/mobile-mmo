@@ -5577,5 +5577,43 @@
   "tag": "Animation",
   "lane": "code",
   "note": "Owner's note: so effects don't pile up on a mob (roots still have to read), the bola is now two weights on one cord in the air, and on the hit one rope across the body with a weight on each side, a little above the middle (feet left free for roots). Not real physics on purpose; it reads."
+ },
+ {
+  "file": "v0.248-cast-summon-necro.gif",
+  "title": "Necromancer: Raise Bones, the summon hold",
+  "version": "v0.249",
+  "date": "2026-11-29",
+  "tag": "Animation: cast hold",
+  "lane": "animation",
+  "note": "Before (left) / after (right). Summons no longer look like a buff: the staff goes up high like a heal but shakes quickly straight up and down (one step every 0.06 s) through the whole cast, the glow stays steady (no slow pulse), then the flare on release. Other players see the same."
+ },
+ {
+  "file": "v0.248-cast-summon-magician.gif",
+  "title": "Magician: Summon Earth, the summon hold",
+  "version": "v0.249",
+  "date": "2026-11-29",
+  "tag": "Animation: cast hold",
+  "lane": "animation",
+  "note": "Before (left) / after (right). Same quick up-and-down shake with a steady glow for the elemental summons (Earth and Fire)."
+ },
+ {
+  "file": "v0.248-cast-heal-cleric.gif",
+  "title": "Cleric: Greater Heal, the slow heal hold (unchanged)",
+  "version": "v0.249",
+  "date": "2026-11-29",
+  "tag": "Animation: cast hold",
+  "lane": "animation",
+  "note": "Unchanged, for comparison with the summons: heals and buffs keep the raised staff with the slow 1-px up-and-down shake (one step every 0.4 s) and the glow pulsing in time, then the flare."
+ },
+ {
+  "title": "Art round v0.249: question",
+  "version": "v0.249",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Answer in chat.",
+  "ask": [
+   "Summons (Raise Bones, elementals, Animate Blade, Phantasm) now go up high with a quick straight up-and-down shake, so they no longer look like a buff; heals and buffs keep the slow shake. Reads right?"
+  ]
  }
 ]
