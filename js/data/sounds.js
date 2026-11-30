@@ -11,38 +11,39 @@ const SOUNDS={
   // v0.260 (owner on v0.259: blade/blunt/fist too alike; crit ring good but too ringy; everything too echoey, "like a
   // chamber"): each weapon gets its own colour, room echo cut way down, crit rings shimmer (two close notes beating
   // against each other, "back and forth") instead of echoing.
-  // Blade (sword, dagger, axe): bright and airy: a sharp tick, a long whistling swish, a quick thin steel ring. Little low end.
-  hit_blade:{vol:6,rev:0.05,max:3,gap:0.04,jit:0.05,layers:[
-    {wave:'noise',hp:3500,dur:0.006,vol:0.5},
-    {wave:'noise',bp:1500,bp1:5500,fdur:0.09,q:3,dur:0.1,vol:0.55},
-    {wave:'impulse',modes:[[3100,50,0.07,0.2],[4650,50,0.05,0.12]]},
-    {wave:'noise',lp:1200,dur:0.025,vol:0.25}]},
-  // Blunt (mace, staff, club): dark and heavy: a deep saturated thump and a hollow wooden knock, nothing bright.
-  hit_blunt:{vol:0.9,rev:0.06,max:3,gap:0.04,jit:0.05,layers:[
-    {wave:'sine',f0:160,f1:48,drop:0.05,dur:0.15,vol:0.8,drive:3.5},
-    {wave:'impulse',hit:0.006,modes:[[220,10,0.11,0.35],[480,12,0.08,0.3],[820,14,0.05,0.25]]},
-    {wave:'noise',lp:600,dur:0.05,vol:0.4}]},
+  // Blade (sword, dagger, axe), v0.262 (owner: "too much like a stick breaking"): no crackly tick; a smooth slicing
+  // swish that falls in pitch, a soft cut-into-flesh thud, and a faint high metal shimmer.
+  hit_blade:{vol:4.1,rev:0.05,max:3,gap:0.04,jit:0.05,layers:[
+    {wave:'noise',bp:2600,bp1:1300,fdur:0.11,q:1.2,dur:0.12,att:0.008,vol:0.55},
+    {wave:'noise',lp:500,dur:0.05,att:0.004,vol:0.45},
+    {wave:'sine',f0:3300,dur:0.09,att:0.004,vol:0.04},{wave:'sine',f0:3311,dur:0.09,att:0.004,vol:0.04}]},
+  // Blunt (mace, staff, club), v0.262 (owner: "too deep compared to the blade"): higher, lighter thump, same wooden knock.
+  hit_blunt:{vol:1.24,rev:0.05,max:3,gap:0.04,jit:0.05,layers:[
+    {wave:'sine',f0:240,f1:95,drop:0.04,dur:0.1,vol:0.6,drive:2},
+    {wave:'impulse',hit:0.005,modes:[[300,10,0.08,0.35],[620,12,0.06,0.3],[1040,14,0.04,0.25]]},
+    {wave:'noise',lp:900,dur:0.04,vol:0.35}]},
   // Fist (Monk, bare hands): a skin slap, short and dry, a soft padded body; no knock, no ring.
   hit_fist:{vol:9,rev:0.03,max:3,gap:0.04,jit:0.06,layers:[
     {wave:'noise',bp:2600,q:0.7,dur:0.01,vol:0.55},
     {wave:'noise',bp:900,q:1.2,dur:0.03,vol:0.4},
     {wave:'noise',lp:300,dur:0.06,vol:0.5,drive:2}]},
-  // Crits: the hit, heavier, plus a ring made of note pairs a few Hz apart so it wobbles back and forth as it fades.
-  crit_blade:{vol:5,rev:0.08,max:2,gap:0.05,jit:0.03,layers:[
-    {wave:'noise',hp:3000,dur:0.008,vol:0.6},
-    {wave:'noise',hp:2500,dur:0.008,vol:0.45,at:0.025},
-    {wave:'noise',bp:1300,bp1:5000,fdur:0.1,q:3,dur:0.11,vol:0.55},
-    {wave:'impulse',ring:0.12,modes:[[2200,45,0.35,0.22],[2207,45,0.35,0.22],[3310,45,0.22,0.12],[3319,45,0.22,0.12]]},
-    {wave:'noise',lp:900,dur:0.04,vol:0.4,drive:3}]},
-  crit_blunt:{vol:0.85,rev:0.08,max:2,gap:0.05,jit:0.03,layers:[
-    {wave:'sine',f0:140,f1:42,drop:0.06,dur:0.2,vol:1,drive:5},
-    {wave:'impulse',hit:0.007,modes:[[200,10,0.14,0.4],[440,12,0.1,0.35],[760,14,0.07,0.3]]},
-    {wave:'impulse',ring:1,modes:[[1250,35,0.3,0.15],[1256,35,0.3,0.15]]},
-    {wave:'noise',lp:600,dur:0.06,vol:0.45},{wave:'noise',lp:700,dur:0.04,vol:0.3,at:0.025}]},
-  crit_fist:{vol:2.1,rev:0.05,max:2,gap:0.05,jit:0.04,layers:[
-    {wave:'noise',bp:2400,q:0.7,dur:0.012,vol:0.6},{wave:'noise',bp:2200,q:0.7,dur:0.01,vol:0.45,at:0.025},
-    {wave:'sine',f0:120,f1:50,drop:0.04,dur:0.12,vol:0.6,drive:4},
-    {wave:'noise',lp:350,dur:0.09,vol:0.6,drive:3}]},
+  // Crits, v0.262 (owner: the blade ring sounded like the blade bouncing off; blunt ring liked but too much; fist crit
+  // sounded blunt). Blade: a bigger, longer slice that lands twice, deeper cut, no ring. Blunt: heavy, with a short,
+  // quiet shimmering ring behind it. Fist: a bigger double slap, bright, no deep thump.
+  crit_blade:{vol:3.2,rev:0.06,max:2,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:2400,bp1:1000,fdur:0.15,q:1.2,dur:0.16,att:0.006,vol:0.6},
+    {wave:'noise',bp:2000,bp1:900,fdur:0.1,q:1.5,dur:0.1,att:0.004,vol:0.45,at:0.03},
+    {wave:'noise',lp:450,dur:0.08,att:0.004,vol:0.6,drive:2.5},
+    {wave:'sine',f0:200,f1:90,drop:0.05,dur:0.09,vol:0.3,drive:2}]},
+  crit_blunt:{vol:1.13,rev:0.06,max:2,gap:0.05,jit:0.03,layers:[
+    {wave:'sine',f0:210,f1:75,drop:0.05,dur:0.16,vol:0.8,drive:3},
+    {wave:'impulse',hit:0.006,modes:[[270,10,0.11,0.4],[560,12,0.08,0.35],[940,14,0.06,0.3]]},
+    {wave:'impulse',ring:0.35,modes:[[1250,35,0.18,0.15],[1256,35,0.18,0.15]]},
+    {wave:'noise',lp:900,dur:0.05,vol:0.4},{wave:'noise',lp:900,dur:0.035,vol:0.3,at:0.025}]},
+  crit_fist:{vol:7,rev:0.04,max:2,gap:0.05,jit:0.04,layers:[
+    {wave:'noise',bp:2600,q:0.7,dur:0.014,vol:0.65},{wave:'noise',bp:2400,q:0.7,dur:0.012,vol:0.55,at:0.03},
+    {wave:'noise',bp:1000,q:1.2,dur:0.045,vol:0.5},
+    {wave:'noise',lp:400,dur:0.07,vol:0.45,drive:2}]},
   // Something hits you: a muffled thud (nothing above ~2 kHz) with a faint breathy "oof", so it reads as "on you".
   hurt:{vol:1.6,rev:0.05,max:2,gap:0.08,jit:0.06,layers:[
     {wave:'noise',lp:1200,lp1:300,fdur:0.08,dur:0.15,vol:0.6},
