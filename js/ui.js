@@ -464,7 +464,6 @@ const DOLL_L=['head','neck','chest','legs','feet'],DOLL_R=['ring','hands','weapo
 const nearMerchant=()=>{if(nearFolk('marrow'))return true;const m=npcs.find(n=>n.kind==='peddler');return m&&dist(m,player)<52};
 // Who does what (v0.158, Town 1): each service works only at the right townsperson since the gate opened (v0.168).
 // Campfires keep resting and fork swaps (the hearth is one).
-const canRepair=()=>nearFolk('smith');
 const canEnchant=()=>nearFolk('gems');             // enchant, move enchants, dust into orbs
 const canBuyOrb=()=>nearFolk('gems')||nearFolk('marrow');
 const atBank=()=>nearFolk('bank');
@@ -475,7 +474,7 @@ const fitPx=w=>w.length<=5?9.5:w.length<=7?8.5:7.5;
 $('ctabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;charTab=b.dataset.tab;charSel=null;jSel=null;renderChar()});
 function slotCell(sl){const id=inv.equip[sl],it=id&&ITEMS[id],nm=SLOTS.find(x=>x[0]===sl)[1],sel=charSel&&charSel.slot===sl;
   return '<div class="dslot'+(sel?' sel':'')+'" data-act="pickslot" data-slot="'+sl+'"'+(it?' style="border-color:'+RAR[it.rar]+'"':'')+'>'+
-    (it?'<span class="'+enchCls(inv.ench[sl])+'" style="color:'+RAR[it.rar]+'">'+(inv.ench[sl]?'+'+inv.ench[sl]+' ':'')+shortName(it.name)+'</span>'+(inv.wear[sl]?'<small style="color:'+(broken(sl)?'#ff6b6b':'#e0b060')+'">'+(broken(sl)?'broken':(100-inv.wear[sl])+'%')+'</small>':''):'<span class="q">'+nm+'</span>')+'</div>'}
+    (it?'<span class="'+enchCls(inv.ench[sl])+'" style="color:'+RAR[it.rar]+'">'+(inv.ench[sl]?'+'+inv.ench[sl]+' ':'')+shortName(it.name)+'</span>':'<span class="q">'+nm+'</span>')+'</div>'}
 // Tapping a townsperson (v0.158): walk up if they're far, then they say a line and open what they do.
 function folkTap(n){if(Math.hypot(player.x-n.x,player.y-n.y)<FOLK_REACH){folkOpen(n);return}
   const g=walkGoal(player,n.x,n.y+10);player.tx=g.x;player.ty=g.y;player.tapGoal=g;player.stuckT=0;player.sit=false;player.folkGoal={n:n,area:curArea()}}
@@ -484,7 +483,7 @@ function folkOpen(n){const d=TOWNSFOLK[n.folk];player.dir=n.x>player.x?1:-1;
   // The gem cutter walks you through your first enchant (the hint on the character screen does the rest).
   say(n,n.folk==='gems'&&wiz.orb&&!wiz.gemTip?"The wizard sent you? Tap a piece you're wearing and I'll show you.":pick(d.lines),true);
   if(n.folk==='wizard'){openModal('orbUI');return} // the wizard talks you through the quest line in his orb (v0.241)
-  if(n.folk==='fisher')return;    // he only talks
+  if(n.folk==='fisher'||n.folk==='smith')return;    // they only talk (the smith mended gear until Nov 29, when repairs were cut; his new work comes later)
   charTab=n.folk==='bank'?'bank':'char';charSel=null;openModal('charUI')}
 function renderChar(){
   document.querySelectorAll('#ctabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===charTab));
@@ -502,8 +501,6 @@ function renderChar(){
     h+='<div class="doll"><div class="dcol">'+DOLL_L.map(slotCell).join('')+'</div><div class="dfig"><canvas id="dollcv" width="15" height="18"></canvas></div><div class="dcol">'+DOLL_R.map(slotCell).join('')+'</div>';
     h+='<div class="dstats"><div>HP <b>'+maxHP(L)+'</b></div>'+(C.mana?'<div>Mana <b>'+maxMP(L)+'</b></div>':'')+
       STAT_KEYS.map(k=>'<div>'+k[1]+' <b>'+r1(stat(k[0]))+'</b></div>').join('')+'<div>Crit <b>'+r1(critChance()*100)+'%</b></div>'+'<div class="cop">'+inv.copper+' copper</div></div></div>';
-    // Repairs (v0.97): death wears your gear instead of costing XP; fix it all at the smith (v0.168; campfires before).
-    const rc=repairCost();if(rc)h+=canRepair()?'<button data-act="repair" class="sellall">Repair all · '+rc+' copper</button>':'<div class="bhead"><span class="q">Gear worn · repair at the smith in Town 1 ('+rc+'c)</span></div>';
     // Enchanting (v0.100): orbs and dust at a glance; at the gem cutter (v0.168) make or buy orbs.
     // Gem cutter's first-enchant walk-through (owner, Nov 29): shown at the gem cutter until your first enchant or "Got it".
     if(canEnchant()&&wiz.orb&&!wiz.gemTip)h+='<div class="gemtip"><b>Your first enchant</b><br>1. Tap a piece of gear you are wearing (the squares around your picture).<br>2. Tap <b>Enchant to +1</b> below. It costs 1 Enchant Orb and '+LOOT.enchFee[0]+' copper, and it never fails.<br>Each step makes the item '+Math.round(LOOT.enchStep*100)+'% stronger, up to +'+LOOT.enchMax+'.<button data-act="gemtip">Got it</button></div>';
@@ -566,11 +563,11 @@ $('orbbox').addEventListener('click',e=>{const el=e.target.closest('[data-act]')
 // Bag helpers for enchanting (v0.100).
 const bagCount=id=>inv.bags.reduce((t,b)=>t+(b&&b.id===id?b.n:0),0);
 function takeItem(id,n){inv.bags.forEach((b,i)=>{if(n>0&&b&&b.id===id){const k=Math.min(n,b.n);b.n-=k;n-=k;if(!b.n)inv.bags[i]=null}})}
-const gearItem=(id,w,e,l)=>{const g={id:id,n:1};if(w)g.w=w;if(e)g.e=e;if(l)g.l=l;return g}; // wear, enchant and item level travel with the item
+const gearItem=(id,e,l)=>{const g={id:id,n:1};if(e)g.e=e;if(l)g.l=l;return g}; // enchant and item level travel with the item
 // Wear the bag item at bi; whatever was in that slot goes into the same bag square.
 function equipBag(bi){const b=inv.bags[bi],sl=ITEMS[b.id].slot,old=inv.equip[sl];
-  const prev=old?gearItem(old,inv.wear[sl],inv.ench[sl],inv.lv[sl]):null;inv.equip[sl]=b.id;if(b.l)inv.lv[sl]=b.l;else delete inv.lv[sl];
-  if(b.w)inv.wear[sl]=b.w;else delete inv.wear[sl];if(b.e)inv.ench[sl]=b.e;else delete inv.ench[sl];inv.bags[bi]=prev}
+  const prev=old?gearItem(old,inv.ench[sl],inv.lv[sl]):null;inv.equip[sl]=b.id;if(b.l)inv.lv[sl]=b.l;else delete inv.lv[sl];
+  if(b.e)inv.ench[sl]=b.e;else delete inv.ench[sl];inv.bags[bi]=prev}
 const dustFor=b=>(LOOT.dust[ITEMS[b.id].rar]||1)+Math.floor((b.e||0)*LOOT.dustPerOrb/2); // half an orb back for every enchant step
 function addDust(n){inv.dust+=n;return true} // a counter since save v8: never needs a bag square
 // Make orb (Wizard's Orb, owner Nov 29): 40 dust into an orb anywhere, no longer only at the gem cutter.
@@ -599,10 +596,10 @@ function detailStrip(near){
   if(!charSel)return '<span class="q">Tap a bag item or a worn slot to see it here.</span>';
   if(charSel.slot){const sl=charSel.slot,id=inv.equip[sl],it=id&&ITEMS[id],nm=SLOTS.find(x=>x[0]===sl)[1];
     if(!it)return '<b>'+nm+'</b> <span class="q">· empty. Equip something from your bags.</span>';
-    const w=inv.wear[sl]||0,e=inv.ench[sl]||0;
+    const e=inv.ench[sl]||0;
     // Enchant button: one orb plus a copper fee that grows with each step; only at the gem cutter.
     const eb=e>=LOOT.enchMax?'<button disabled>+'+LOOT.enchMax+' (max)</button>':canEnchant()?'<button data-act="enchant">Enchant to +'+(e+1)+' · 1 orb + '+LOOT.enchFee[e]+'c</button>':'';
-    return '<b class="'+enchCls(e)+'" style="color:'+RAR[it.rar]+'">'+enchName(it,e)+'</b><br><span class="q">'+nm+' · '+it.rar+lvTag(inv.lv[sl])+' · worn</span>'+(w?' · <span style="color:'+(w>=100?'#ff6b6b':'#e0b060')+'">'+(w>=100?'broken: no stats until repaired':'condition '+(100-w)+'%')+'</span>':'')+'<br>'+(itemStats(it,e,inv.lv[sl])||'No stats')+trickLine(it)+
+    return '<b class="'+enchCls(e)+'" style="color:'+RAR[it.rar]+'">'+enchName(it,e)+'</b><br><span class="q">'+nm+' · '+it.rar+lvTag(inv.lv[sl])+' · worn</span><br>'+(itemStats(it,e,inv.lv[sl])||'No stats')+trickLine(it)+
       (e?' <span class="q">(+'+r1(e*LOOT.enchStep*100)+'%)</span>':'')+(!canEnchant()&&e<LOOT.enchMax&&bagCount('orb1')?'<br><span class="q">Enchant it at the gem cutter in Town 1.</span>':'')+
       '<div class="acts"><button data-act="unequip">Take off</button>'+eb+starBtn(id)+'</div>'}
   const b=inv.bags[charSel.bag];if(!b)return '<span class="q">Tap a bag item or a worn slot to see it here.</span>';
@@ -631,7 +628,7 @@ $('cbox').addEventListener('click',e=>{
   else if(act==='pick'){const i=+el.dataset.i;charSel=inv.bags[i]&&!(charSel&&charSel.bag===i)?{bag:i}:null}
   else if(act==='pickslot'){const sl=el.dataset.slot;charSel=charSel&&charSel.slot===sl?null:{slot:sl}}
   else if(act==='unequip'&&charSel&&charSel.slot){const sl=charSel.slot,id=inv.equip[sl];if(!id)return;const i=inv.bags.indexOf(null);if(i<0){log('Your bags are full.','#ff8a80');return}
-    inv.bags[i]=gearItem(id,inv.wear[sl],inv.ench[sl],inv.lv[sl]);delete inv.equip[sl];delete inv.wear[sl];delete inv.ench[sl];delete inv.lv[sl];log('You remove the '+ITEMS[id].name+'.','#9aa');charSel={bag:i}}
+    inv.bags[i]=gearItem(id,inv.ench[sl],inv.lv[sl]);delete inv.equip[sl];delete inv.ench[sl];delete inv.lv[sl];log('You remove the '+ITEMS[id].name+'.','#9aa');charSel={bag:i}}
   else if(act==='equip'&&bi!==null){const it=ITEMS[inv.bags[bi].id];equipBag(bi);log('You equip the '+it.name+'.',RAR[it.rar]);charSel=inv.bags[bi]?{bag:bi}:{slot:it.slot}}
   else if(act==='moveench'&&bi!==null){const b=inv.bags[bi],it=ITEMS[b.id],sl=it.slot,ce=inv.ench[sl]||0,be=b.e||0,fee=LOOT.moveFee*(ce-be);
     if(!canEnchant())log('Move enchants at the gem cutter in Town 1.','#9aa');else if(inv.copper<fee)log('Moving the enchant costs '+fee+' copper; you have '+inv.copper+'.','#ff8a80');
@@ -654,8 +651,6 @@ $('cbox').addEventListener('click',e=>{
   else if(act==='sell'&&bi!==null&&!(ITEMS[inv.bags[bi].id].slot&&wiz.keep[inv.bags[bi].id])){const b=inv.bags[bi],it=ITEMS[b.id],c=it.value*b.n;inv.copper+=c;inv.bags[bi]=null;charSel=null;log('Marrow pays you '+c+' copper for the '+it.name+(b.n>1?' ×'+b.n:'')+'.','#c9a227')}
   else if(act==='selljunk'){let c=0;inv.bags.forEach((b,i)=>{if(b&&ITEMS[b.id].rar==='junk'){c+=ITEMS[b.id].value*b.n;inv.bags[i]=null}});charSel=null;
     log(c?'Marrow pays you '+c+' copper for your junk.':'You have no junk to sell.','#c9a227','loot');inv.copper+=c}
-  else if(act==='repair'){const rc=repairCost();if(!rc){}else if(!canRepair())log('Repair at the smith in Town 1.','#9aa');else if(inv.copper<rc)log('Repairs cost '+rc+' copper; you have '+inv.copper+'.','#ff8a80');
-    else{inv.copper-=rc;inv.wear={};log((nearFolk('smith')?'The smith mends your gear for ':'You mend your gear by the fire for ')+rc+' copper.','#c9a227','loot');banner('Gear repaired',rc+' copper','#c9a227')}}
   else if(act==='destroy'&&bi!==null){log('You destroy the '+ITEMS[inv.bags[bi].id].name+'.','#9aa');inv.bags[bi]=null;charSel=null}
   player.hp=Math.min(player.hp,maxHP(player.lvl));player.mp=Math.min(player.mp,maxMP(player.lvl));
   saveInv();renderChar();

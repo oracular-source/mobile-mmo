@@ -171,7 +171,9 @@ function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the
   save();
   setTimeout(()=>{const i=mobs.indexOf(m);if(i>=0)mobs.splice(i,1)},800);
 }
-function hurtPlayer(m){
+// Looks only: the number (and hurt sound) for a melee hit waits for the enemy's strike frame (js/anim.js EATK_T, mobHurtWait).
+function hurtPlayer(m){floatWait=mobHurtWait(m);try{hurtPlayerNow(m)}finally{floatWait=0}}
+function hurtPlayerNow(m){
   // Monk's Deflect: every melee hit misses for a few seconds.
   if(player.buffs.deflect>0){floatText(player.x,player.y-20,'DODGE','#cfd6e0');return}
   // Class passive dodge (Rogue): a chance for any melee hit to miss outright.
@@ -195,7 +197,7 @@ function hurtPlayer(m){
   // Magician's Elemental Link: the pet takes half of the hit.
   if(player.buffs.link>0&&pet&&!pet.charm&&dmg>1){const h=Math.floor(dmg/2);dmg-=h;damagePet(h)}
   dmg=Math.round(shieldDmg(dmg));player.hp-=dmg;
-  if(dmg>0){floatText(player.x,player.y-20,String(dmg),'#ff5a5a');sfx('hurt')}
+  if(dmg>0){floatText(player.x,player.y-20,String(dmg),'#ff5a5a');if(floatWait>0){const w=floatWait;setTimeout(()=>sfx('hurt'),w*1000)}else sfx('hurt')}
   // Magician's Flame Shield: whatever hits you gets burned back.
   if(player.buffs.fshield>0&&player.bval&&player.bval.fshield&&!m.dead&&!(player.fsPet&&pet))hitMob(m,player.bval.fshield*rr(0.9,1.1)*(1-m.def.armor),'shield','Flame Shield');
   // Retaliation (Warrior fork): every hit taken during the stance strikes back.
@@ -229,12 +231,10 @@ function playerDie(m){
   if(!netGuestMirror()&&!(net.role==='host'&&net.shared&&peersHere().length))finaleAbort(); // v0.79: die in the finale and it waits for you in the sanctum (multiplayer: unless someone's still fighting)
   log('You have been slain by '+m.def.name+'!','#ff4d4d');
   if(!netGuestMirror())resetLocks(); // v0.71: a locked, flooded room (the Drowned Prior's) drains back and opens for the next try
-  // v0.97 (owner, Nov 27): no more XP loss on death (too hardcore for a phone game). Instead every worn item wears a little;
-  // repair at any campfire for copper. A broken item (100%) gives no stats until it's repaired.
-  const worn=Object.keys(inv.equip);worn.forEach(sl=>{inv.wear[sl]=Math.min(100,(inv.wear[sl]||0)+LOOT.wearDeath)});saveInv();save();
-  const brk=worn.filter(broken).length;
+  // Owner, Nov 29: a death costs a little XP, held in your soul where you fell (soulDrop, below). Gear wear and repairs
+  // (v0.97 until then) are gone.
   // The death panel (v0.37) shows these; you stay down until you tap Respawn.
-  $('dkiller').textContent='Slain by '+m.def.name;$('dxp').textContent=worn.length?(brk?brk+' item'+(brk>1?'s':'')+' broken · repair at a campfire':'Your gear is worn (−'+LOOT.wearDeath+'%)'):'';
+  $('dkiller').textContent='Slain by '+m.def.name;$('dxp').textContent=soulDrop();
   // Death ends every fight: clear threat and lingering DoTs (a DoT tick after you respawn used to re-aggro the mob), then send mobs home.
   mobs.forEach(o=>{if(o.dead)return;const al=allyOn(o);o.threat.p=0;o.threat.pet=0;o.petHit=0;o.dots=[];if(al)return;o.root=0;o.snare=0;o.fear=0;o.stun=0;o.lost=0;if(o.state==='chase')o.state='return'}); // multiplayer: a monster your partner is fighting keeps fighting them
   player.buffs={};player.bval={};player.lsUsed=false;player.hots=[];player.songs=[];decoy=null;grounds.length=0;traps.length=0; // buffs (Clarity, Barkskin...) and songs last until you die
@@ -242,8 +242,9 @@ function playerDie(m){
   else if(pet){log('Your '+petName()+' is gone.','#9aa');pet=null;}
   pet2=null;player.ward=0;player.ambush=0;player.freeSummon=0;player.vshield=0;player.wrathT=0;player.kidney=0;player.tempo=0;player.drainM=null;
 }
-function hurtPet(m,v){
-  if(v&&v===pet2&&v!==pet){withPet2(()=>hurtPet(m));return}
+function hurtPet(m,v){floatWait=mobHurtWait(m);try{hurtPetNow(m,v)}finally{floatWait=0}}
+function hurtPetNow(m,v){
+  if(v&&v===pet2&&v!==pet){withPet2(()=>hurtPetNow(m));return}
   const dmg=(m.def.dmg+m.def.dmgl*m.lv)*rr(0.7,1.25)*100/(100+pet.ac*4)*weakX(m);
   damagePet(Math.max(1,Math.round(dmg)));
   // Shared Flames (Magician fork): the Flame Shield sits on the pet, so whatever hits it burns.
@@ -342,6 +343,46 @@ const pd=pet.dmg*rr(0.8,1.2)*(pet.firstHit||1)*petMult();pet.firstHit=0; /* firs
   if(dist(pet,player)>240){pet.x=player.x;pet.y=player.y;pet.target=null;}
 }
 function respawnPlayer(){const A=curArea();if(A){player.x=A.start.x;player.y=A.start.y}else if(zoneId==='dun'){player.x=DUN.start.x;player.y=DUN.start.y}else if(zoneId==='arena'){player.x=ARENA.start.x;player.y=ARENA.start.y}else{player.x=3.5*T;player.y=15*T+8}player.hp=Math.round(maxHP(player.lvl)*0.5);player.mp=Math.round(maxMP(player.lvl)*0.5);player.dead=0;player.held=0;player.stunT=0;arriveSafe();log(A&&A.wake?A.wake:zoneId==='dun'||zoneId==='crypt'?'You wake at the foot of the crypt stairs.':zoneId==='gy'?'You wake by the graveyard gate.':zoneId==='cross'?'You wake on the road by Town 1.':zoneId==='tunnel'?'You wake under the sinkhole.':'You return to the Gate Road.','#9aa')}
+
+/* ---------- Death souls (owner, Nov 29) ----------
+   Dying costs SOUL_XP (5%) of the current level's XP need, but never more than the XP you have into the level: you never
+   drop a level. That XP floats where you fell as your soul; walk back and touch it to take all of it back.
+   Free deaths (nothing lost, no soul) through level SOUL_FREE_LV, at the level cap, and with no XP into the level yet.
+   ONE SOUL AT A TIME per character: dying again before you pick it up replaces the old soul, and the old soul's XP is lost
+   for good (like corpses in EverQuest; kept simple on purpose).
+   Dungeons (instances, js/world.js enterZone): the soul stays inside where you fell while the run lasts (you wake on the
+   same floor and the run carries on, so you can walk back to it). Once you leave, the run is over (walking back in starts a
+   fresh one with every floor rebuilt), so a soul left inside moves to the dungeon's door outside (soulSettle).
+   Never in the testing grounds, the old frozen crypt or the sim: the sim measures fights, and its deaths stay as they were.
+   Drawing: js/anim.js soulDraw. Multiplayer: js/net.js netSoul (others see it faintly). */
+function soulLoss(){const L=player.lvl;if(L<=SOUL_FREE_LV||L>=LEVEL_CAP)return 0;return Math.max(0,Math.min(player.xp|0,Math.round(need(L)*SOUL_XP)))}
+// On death: leave the soul and say what it cost (the death panel's line).
+function soulDrop(){
+  if(!curArea())return ''; // the sim fights in the testing grounds (no area), so its deaths never leave a soul
+  if(player.lvl<=SOUL_FREE_LV)return 'Free deaths until level '+(SOUL_FREE_LV+1)+': nothing lost.';
+  const lost=soulLoss();if(!lost)return 'Nothing lost: no experience into this level yet.';
+  const old=soul.cur;
+  player.xp-=lost;soul.cur={z:zoneId,x:Math.round(player.x),y:Math.round(player.y),xp:lost};saveSoul();save();soul.bornT=time;
+  log('Your soul stays where you fell, holding '+lost+' experience. Walk back and touch it to get it back.','#b0d8ff','main');
+  if(old)log('Your old soul fades away, and its '+old.xp+' experience with it.','#9aa');
+  netSoul(null,0,1);
+  return 'Your soul stays where you fell (−'+lost+' XP). Touch it to get it back.'+(old?' Your old soul faded (−'+old.xp+' XP).':'');
+}
+// Every tick: walk into your soul (alive, same area) and it's yours again: the XP comes back and it rushes into you.
+function soulTick(){const s=soul.cur;if(!s||player.dead>0||s.z!==zoneId)return; // never true in the sim (testing grounds)
+  if(Math.hypot(player.x-s.x,player.y-s.y)>SOUL_TOUCH)return;
+  soul.cur=null;saveSoul();player.xp+=s.xp;save();
+  soulPickFx(s.x,s.y,player,1);
+  floatText(player.x,player.y-30,'+'+s.xp+' xp','#b0d8ff',true);log('You take back your soul. '+s.xp+' experience returns.','#b0d8ff','main');
+  netSoul(null,1);levelUps()}
+// A soul left inside a dungeon moves to the dungeon's door outside once that run is over (you're outside it, or a fresh run
+// just started). fresh: enterZone rebuilt the dungeon. A soul in an area that no longer exists is let go.
+function soulSettle(fresh){const s=soul.cur;if(!s)return;const k=AREA_OF[s.z];
+  if(!k||!MAPS[k]){soul.cur=null;saveSoul();return}
+  if(!MAPS[k].instance)return;const A=curArea();if(A&&A.instance&&!fresh)return; // still in the same run
+  const d=instanceDoor(k),B=d&&AREA_OF[d.z]&&buildArea(AREA_OF[d.z]),ex=B&&B.exits.find(e=>e.to===d.from),p=ex&&areaSpot(B,ex);if(!p)return;
+  s.z=d.z;s.x=Math.round(p.x);s.y=Math.round(p.y);saveSoul();netSoul();
+  log('Your soul drifts out of the dungeon and waits by its door.','#b0d8ff')}
 
 // Pet orders (v0.34, owner): Attack sends the pet at your target, even one that isn't fighting you yet (so it can pull),
 // and lets it pick its own fights again. Back off pulls it out and keeps it out until you press Attack.

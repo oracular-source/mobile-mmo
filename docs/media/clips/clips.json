@@ -5878,6 +5878,110 @@
   "note": "Answer in chat.",
   "ask": [
    "Magician's summon: scepter upright the whole way now, like the Necromancer. Right?"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.262",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "file": "v0.262-soul-mine.gif",
+  "tag": "Death soul",
+  "title": "Death soul: die, then walk back for your soul",
+  "note": "Real game, crossroads. You fall and your soul (take B, echo of you) rises where you fell with its small pale-blue ground light; you come back and touch it: it rushes into your chest, a tiny flash, motes rise, and the XP comes back. Repairs and gear wear are gone."
+ },
+ {
+  "version": "v0.262",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "file": "v0.262-soul-faint.gif",
+  "tag": "Death soul",
+  "title": "Death soul: what other players see",
+  "note": "Another player's soul shows faintly (50%, a touch brighter than the draft per your note), slower bob, no ground light; when they take it the pickup plays faintly. Filmed by feeding the game's real soul messages for a stand-in second player."
+ },
+ {
+  "version": "v0.262",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "file": "v0.262-eatk-rat.gif",
+  "tag": "Animation: enemy attack timing",
+  "title": "Enemy attack timing: grave rat",
+  "note": "Left today, right new: small critters barely change (+5%): a touch more wind-up, a faster bite, your number pops on the bite."
+ },
+ {
+  "version": "v0.262",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "file": "v0.262-eatk-wolf.gif",
+  "tag": "Animation: enemy attack timing",
+  "title": "Enemy attack timing: blight wolf",
+  "note": "Left today, right new: mid enemies +15%, almost all wind-up (crouch 0.16 to 0.31 s), a fast lunge and a short beat; your number shows on the bite."
+ },
+ {
+  "version": "v0.262",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "file": "v0.262-eatk-cskel.gif",
+  "tag": "Animation: enemy attack timing",
+  "title": "Enemy attack timing: crypt skeleton (sword)",
+  "note": "Left today, right new: heavy +22%: the sword is held back longer (0.30 to 0.48 s), snaps down fast and holds only 0.08 s."
+ },
+ {
+  "version": "v0.262",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "file": "v0.262-eatk-boar.gif",
+  "tag": "Animation: enemy attack timing",
+  "title": "Enemy attack timing: thornback boar",
+  "note": "Left today, right new: heavy +22%: longer head-down wind-up, a quick gore and a short beat."
+ },
+ {
+  "version": "v0.262",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "file": "v0.262-eatk-greyfang.gif",
+  "tag": "Animation: enemy attack timing",
+  "title": "Enemy attack timing: Greyfang",
+  "note": "Left today, right new: heavy +21%: he crouches almost twice as long before the lunging bite, then a short beat."
+ },
+ {
+  "version": "v0.262",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "file": "v0.262-eatk-gnaw.gif",
+  "tag": "Animation: enemy attack timing",
+  "title": "Enemy attack timing: Old Gnawbone",
+  "note": "Left today, right new: heavy +22%: longer wind-up, a fast snap and a short beat."
+ },
+ {
+  "version": "v0.262",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "file": "v0.262-eatk-prior.gif",
+  "tag": "Animation: enemy attack timing",
+  "title": "Enemy attack timing: the Drowned Prior",
+  "note": "Left today, right new: heavy +22%: the lantern is drawn back longer, swings fast and holds only 0.08 s."
+ },
+ {
+  "version": "v0.262",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "file": "v0.262-eatk-malrec.gif",
+  "tag": "Animation: enemy attack timing",
+  "title": "Enemy attack timing: Brother Malrec",
+  "note": "Left today, right new: heavy +22%: a longer wind-up, a fast strike and a short beat."
+ },
+ {
+  "version": "v0.262",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "tag": "Animation",
+  "title": "Art round v0.262: question",
+  "note": "Answer in chat. Also: Magician's summon is now upright from raise to lift (v0.260 clip below).",
+  "ask": [
+   "Magician's summon: scepter upright the whole way now, like the Necromancer. Right?",
+   "Death soul in the game: does it read the way you wanted, and is the faint one for other players right now?",
+   "Enemy attack timing: does the longer wind-up feel right on enemies too?"
   ]
  }
 ]

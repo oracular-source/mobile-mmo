@@ -3,6 +3,109 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.262",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "file": "v0.262-soul-mine.gif",
+   "tag": "Death soul",
+   "title": "Death soul: die, then walk back for your soul",
+   "note": "Real game, crossroads. You fall and your soul (take B, echo of you) rises where you fell with its small pale-blue ground light; you come back and touch it: it rushes into your chest, a tiny flash, motes rise, and the XP comes back. Repairs and gear wear are gone."
+  },
+  {
+   "version": "v0.262",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "file": "v0.262-soul-faint.gif",
+   "tag": "Death soul",
+   "title": "Death soul: what other players see",
+   "note": "Another player's soul shows faintly (50%, a touch brighter than the draft per your note), slower bob, no ground light; when they take it the pickup plays faintly. Filmed by feeding the game's real soul messages for a stand-in second player."
+  },
+  {
+   "version": "v0.262",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "file": "v0.262-eatk-rat.gif",
+   "tag": "Animation: enemy attack timing",
+   "title": "Enemy attack timing: grave rat",
+   "note": "Left today, right new: small critters barely change (+5%): a touch more wind-up, a faster bite, your number pops on the bite."
+  },
+  {
+   "version": "v0.262",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "file": "v0.262-eatk-wolf.gif",
+   "tag": "Animation: enemy attack timing",
+   "title": "Enemy attack timing: blight wolf",
+   "note": "Left today, right new: mid enemies +15%, almost all wind-up (crouch 0.16 to 0.31 s), a fast lunge and a short beat; your number shows on the bite."
+  },
+  {
+   "version": "v0.262",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "file": "v0.262-eatk-cskel.gif",
+   "tag": "Animation: enemy attack timing",
+   "title": "Enemy attack timing: crypt skeleton (sword)",
+   "note": "Left today, right new: heavy +22%: the sword is held back longer (0.30 to 0.48 s), snaps down fast and holds only 0.08 s."
+  },
+  {
+   "version": "v0.262",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "file": "v0.262-eatk-boar.gif",
+   "tag": "Animation: enemy attack timing",
+   "title": "Enemy attack timing: thornback boar",
+   "note": "Left today, right new: heavy +22%: longer head-down wind-up, a quick gore and a short beat."
+  },
+  {
+   "version": "v0.262",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "file": "v0.262-eatk-greyfang.gif",
+   "tag": "Animation: enemy attack timing",
+   "title": "Enemy attack timing: Greyfang",
+   "note": "Left today, right new: heavy +21%: he crouches almost twice as long before the lunging bite, then a short beat."
+  },
+  {
+   "version": "v0.262",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "file": "v0.262-eatk-gnaw.gif",
+   "tag": "Animation: enemy attack timing",
+   "title": "Enemy attack timing: Old Gnawbone",
+   "note": "Left today, right new: heavy +22%: longer wind-up, a fast snap and a short beat."
+  },
+  {
+   "version": "v0.262",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "file": "v0.262-eatk-prior.gif",
+   "tag": "Animation: enemy attack timing",
+   "title": "Enemy attack timing: the Drowned Prior",
+   "note": "Left today, right new: heavy +22%: the lantern is drawn back longer, swings fast and holds only 0.08 s."
+  },
+  {
+   "version": "v0.262",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "file": "v0.262-eatk-malrec.gif",
+   "tag": "Animation: enemy attack timing",
+   "title": "Enemy attack timing: Brother Malrec",
+   "note": "Left today, right new: heavy +22%: a longer wind-up, a fast strike and a short beat."
+  },
+  {
+   "version": "v0.262",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "tag": "Animation",
+   "title": "Art round v0.262: question",
+   "note": "Answer in chat. Also: Magician's summon is now upright from raise to lift (v0.260 clip below).",
+   "ask": [
+    "Magician's summon: scepter upright the whole way now, like the Necromancer. Right?",
+    "Death soul in the game: does it read the way you wanted, and is the faint one for other players right now?",
+    "Enemy attack timing: does the longer wind-up feel right on enemies too?"
+   ]
+  },
+  {
    "file": "v0.260-cast-summon-magician-upright.gif",
    "title": "Magician: Summon Earth, scepter upright the whole way",
    "version": "v0.260",
@@ -20,7 +123,8 @@
    "note": "Answer in chat.",
    "ask": [
     "Magician's summon: scepter upright the whole way now, like the Necromancer. Right?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.257",
@@ -251,323 +355,6 @@
     "Does the new hat read as a wide-brimmed traveller's hat now, and does it look even?",
     "Keep the hat red with a dark band, or try a brown felt hat with a red band?",
     "Does the sack look right at this size?"
-   ],
-   "answered": true
-  },
-  {
-   "file": "v0.248-cast-summon-necro.gif",
-   "title": "Necromancer: Raise Bones, the summon hold",
-   "version": "v0.249",
-   "date": "2026-11-29",
-   "tag": "Animation: cast hold",
-   "lane": "animation",
-   "note": "Before (left) / after (right). Summons no longer look like a buff: the staff goes up high like a heal but shakes quickly straight up and down (one step every 0.06 s) through the whole cast, the glow stays steady (no slow pulse), then the flare on release. Other players see the same."
-  },
-  {
-   "file": "v0.248-cast-summon-magician.gif",
-   "title": "Magician: Summon Earth, the summon hold",
-   "version": "v0.249",
-   "date": "2026-11-29",
-   "tag": "Animation: cast hold",
-   "lane": "animation",
-   "note": "Before (left) / after (right). Same quick up-and-down shake with a steady glow for the elemental summons (Earth and Fire)."
-  },
-  {
-   "file": "v0.248-cast-heal-cleric.gif",
-   "title": "Cleric: Greater Heal, the slow heal hold (unchanged)",
-   "version": "v0.249",
-   "date": "2026-11-29",
-   "tag": "Animation: cast hold",
-   "lane": "animation",
-   "note": "Unchanged, for comparison with the summons: heals and buffs keep the raised staff with the slow 1-px up-and-down shake (one step every 0.4 s) and the glow pulsing in time, then the flare."
-  },
-  {
-   "title": "Art round v0.249: question",
-   "version": "v0.249",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Answer in chat.",
-   "ask": [
-    "Summons (Raise Bones, elementals, Animate Blade, Phantasm) now go up high with a quick straight up-and-down shake, so they no longer look like a buff; heals and buffs keep the slow shake. Reads right?"
-   ],
-   "answered": true
-  },
-  {
-   "file": "v0.245-greyfang-bite.gif",
-   "title": "Greyfang's bite: he leaps in, no long neck",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Your note: the neck was too long and he turned into a hot dog. Now his neck stays normal and his whole body springs in: he rears up on his straightened hind legs (front up 4 px, body up 1), jaws wide at your face, then snaps shut over your whole head. Same reach, same timing, same damage. Facing left and right."
-  },
-  {
-   "file": "v0.245-greyfang-bite-before.gif",
-   "title": "Greyfang's bite: before (v0.243, the long neck)",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "The v0.243 bite for comparison: the neck stretched 10 px on the hit and 6 on the smear."
-  },
-  {
-   "file": "v0.245-cast-necro-long.gif",
-   "title": "Necromancer: long offensive cast",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "cast",
-   "lane": "animation",
-   "note": "Before left, after right. A long cast at an enemy now starts with a burst of fast 1-px side-to-side shakes, holds the staff steady on the target, shakes fast again near the end, then snaps as the spell leaves. (Plague filmed as if it had a 2.5 s cast, to show the long hold; the Necromancer has no long hostile cast today.)"
-  },
-  {
-   "file": "v0.245-cast-wizard.gif",
-   "title": "Wizard: Fireball, Frost Bolt, Frost Nova",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "cast",
-   "lane": "animation",
-   "note": "Fireball (2.5 s): fast shake, steady hold, fast shake, snap. Frost Bolt (instant): the quick tip, unchanged. Frost Nova (area, no target): now the aimed hold pointed forward instead of the raised one."
-  },
-  {
-   "file": "v0.245-cast-enchanter-flash.gif",
-   "title": "Enchanter: Color Flash (area)",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "cast",
-   "lane": "animation",
-   "note": "An area spell with no target now tips the staff forward (the way she faces), not raised high like a heal."
-  },
-  {
-   "file": "v0.245-cast-cleric-heal.gif",
-   "title": "Cleric: heal (defensive)",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "cast",
-   "lane": "animation",
-   "note": "Defensive casts stay raised high, now with a slower, steady 1-px up-and-down shake and the glow pulsing in time, then the flare at the top."
-  },
-  {
-   "file": "v0.245-cast-shaman-ward.gif",
-   "title": "Shaman: buff (defensive)",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "cast",
-   "lane": "animation",
-   "note": "A self-buff: the slow raised shake and glow pulse, flare on release."
-  },
-  {
-   "file": "v0.245-cast-necro-summon.gif",
-   "title": "Necromancer: summon (defensive)",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "cast",
-   "lane": "animation",
-   "note": "Summons use the raised hold: slow steady shake, glow pulse, flare."
-  },
-  {
-   "file": "v0.245-cast-offhand.gif",
-   "title": "Off hand: standing and casting",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "cast",
-   "lane": "animation",
-   "note": "The empty off hand while casting is now one skin pixel tucked on top of the raised sleeve (holding the robe open): it rises 1 px, not 2, no thumb sticking out, sleeve covering the arm."
-  },
-  {
-   "file": "v0.245-crook-glow.gif",
-   "title": "Druid's crook: glow on the hook's tip",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "animation",
-   "lane": "animation",
-   "note": "Today left, new right: standing, Thorn, Mending Touch (long cast) and Rootgrip. The cast glow and bolts now sit on the very end of the crook's hook (the tip where the curl ends) instead of inside the hook, on every look and through the tilted release. The crook's glow is light only now: the hard white pixel (and the big spell's little cross) is gone."
-  },
-  {
-   "file": "v0.245-punch-cleric.gif",
-   "title": "Cleric punching in his sleeves",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "The robe sleeve now goes out with the punch (sleeve colour with a shade row under it); only the fist is skin, and on the hit it's a touch bigger (2 wide, 3 tall). The cross reaches over his chest in the sleeve, not a bare arm."
-  },
-  {
-   "file": "v0.245-punch-rogue-uppercut.gif",
-   "title": "Bare Rogue Stab: sleeved cross and uppercut",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "The cross across his chest and the uppercut's upright forearm are his leather sleeve now; the fist is bigger on each blow (2x3 on the cross, 3x2 on the uppercut, kept level with his eyes)."
-  },
-  {
-   "file": "v0.245-punch-bard.gif",
-   "title": "Bard punching in his sleeves",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Straight, body shot and cross all use his wine sleeve with a shade row under it; only the fist is skin, a touch bigger on the hit."
-  },
-  {
-   "file": "v0.245-punch-shaman.gif",
-   "title": "Shaman punching in his sleeves",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Same sleeved punches on the Shaman's robe: sleeve and shade out to a bigger skin fist on the hit."
-  },
-  {
-   "file": "v0.245-punch-warrior.gif",
-   "title": "Warrior punching bare-armed (for comparison)",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Unchanged: he is bare-armed, so his arm stays skin with the 2x2 fist. Paladin and Shadow Knight (bare arms in their bodies) and the Monk stay the same way."
-  },
-  {
-   "file": "v0.245-monk-crane-kick.gif",
-   "title": "Monk Crane Kick (Flying Kick, level 14 B)",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Monk moves",
-   "lane": "animation",
-   "note": "Redone per the owner: he leaps in, kicks twice in the air (a mid kick, then a high kick) with both arms held straight up the whole time, then lands. Two kicks = two real hits now (half damage each, same total), each number lands on its kick. In the game, true speed: the move, then a Palm Strike after it (the punch cycle carries on)."
-  },
-  {
-   "file": "v0.245-monk-flying-kick.gif",
-   "title": "Monk Flying Kick",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Monk moves",
-   "lane": "animation",
-   "note": "Live: crouch, leap in with the knee chambered, flying side kick, land in guard. The leap is drawn along the real dash (crouch where he jumped from, chamber half way). In the game, true speed: the move, then a Palm Strike after it (the punch cycle carries on)."
-  },
-  {
-   "file": "v0.245-monk-tiger-leap.gif",
-   "title": "Monk Tiger Leap (Flying Kick, level 14 A)",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Monk moves",
-   "lane": "animation",
-   "note": "Live: the same leap with a flying knee and the front hand reaching in like a claw. In the game, true speed: the move, then a Palm Strike after it (the punch cycle carries on)."
-  },
-  {
-   "file": "v0.245-monk-feign-death.gif",
-   "title": "Monk Feign Death (breathing)",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Monk moves",
-   "lane": "animation",
-   "note": "Live: staggers back, knees go, flat on his back with his chest rising a pixel every half second (he breathes), then up through the crouch when he moves. Lies a few pixels back so his boots stay clear of the mob. In the game, true speed."
-  },
-  {
-   "file": "v0.245-monk-still-water.gif",
-   "title": "Monk Still Water (Feign Death, level 10 B)",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Monk moves",
-   "lane": "animation",
-   "note": "Live: the same fall, but he lies perfectly still (no breathing) while his health comes back. In the game, true speed."
-  },
-  {
-   "file": "v0.245-monk-perfect-split.gif",
-   "title": "Monk Perfect Split (Feign Death, level 10 A)",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Monk moves",
-   "lane": "animation",
-   "note": "Live: the same fall (breathing); when he gets up he springs straight into the open-palm thrust (the stun). In the game, true speed."
-  },
-  {
-   "file": "v0.245-monk-flurry.gif",
-   "title": "Monk Flurry",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Monk moves",
-   "lane": "animation",
-   "note": "Live: five punches, and now five real hits: each punch lands its own damage number on its frame (like Rogue Stab), same total damage. In the game, true speed: the move, then a Palm Strike after it (the punch cycle carries on)."
-  },
-  {
-   "file": "v0.245-monk-hundred-fists.gif",
-   "title": "Monk Hundred Fists (Flurry, level 12 A)",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Monk moves",
-   "lane": "animation",
-   "note": "Live: seven fast punches with pale after-image fists, seven real hits, one number per punch. In the game, true speed: the move, then a Palm Strike after it (the punch cycle carries on)."
-  },
-  {
-   "file": "v0.245-monk-whirling-flurry.gif",
-   "title": "Monk Whirling Flurry (Flurry, level 12 B)",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Monk moves",
-   "lane": "animation",
-   "note": "Live: six punches spinning front and behind, six real hits, spread over the mobs around him as before, each landing on its punch. In the game, true speed: the move, then a Palm Strike after it (the punch cycle carries on)."
-  },
-  {
-   "file": "v0.245-monk-dragon-strike.gif",
-   "title": "Monk Dragon Strike",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Monk moves",
-   "lane": "animation",
-   "note": "Live: the long coil, then the push kick that throws the mob back. In the game, true speed: the move, then a Palm Strike after it (the punch cycle carries on)."
-  },
-  {
-   "file": "v0.245-monk-leg-sweep.gif",
-   "title": "Monk Leg Sweep",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Monk moves",
-   "lane": "animation",
-   "note": "Live: drops low, sweeps the front leg along the ground and hooks the ankle (the stun), back up into guard. In the game, true speed: the move, then a Palm Strike after it (the punch cycle carries on)."
-  },
-  {
-   "file": "v0.245-monk-mend.gif",
-   "title": "Monk Mend",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Monk moves",
-   "lane": "animation",
-   "note": "Live: palm raised at the chest, eyes shut, one slow breath. In the game, true speed: the move, then a Palm Strike after it (the punch cycle carries on)."
-  },
-  {
-   "file": "v0.245-monk-deflect.gif",
-   "title": "Monk Deflect",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Monk moves",
-   "lane": "animation",
-   "note": "Live: crossed-arm block, two parries (the scroll as a baton), settles in guard. In the game, true speed: the move, then a Palm Strike after it (the punch cycle carries on)."
-  },
-  {
-   "file": "v0.245-offhand-crops.png",
-   "title": "Off hand while casting: before | after (10x)",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Animation: cast hold",
-   "lane": "animation",
-   "note": "Rows: Druid, Necro, Cleric, Enchanter, Wizard, Shaman, Magician. Columns: raise, raised high, aimed, no-staff raised; each before | after. The floating hand pixel (it read like holding something) is now one skin pixel tucked on the sleeve's top edge, holding the robe open; it rises 1 px, sleeve all the way up."
-  },
-  {
-   "title": "Art round v0.247: questions",
-   "version": "v0.247",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Answer any of these in chat (keep / change / skip is fine).",
-   "ask": [
-    "Greyfang: neck back to normal; the whole wolf rears up and springs in instead. Better? (On the hit his front legs sit tucked under his chest; want them pushed onto your chest?)",
-    "Casts: offensive = fast shake, steady hold, fast shake, snap; defensive = raised high, slow steady shake with the glow pulsing in time. Different enough? (The Necromancer clip is a demo: he has no long cast at an enemy today, so Plague is filmed as if it took 2.5 s. Fireball is the real example.)",
-    "Off hand while casting: the hand is now one pixel on top of the raised sleeve (crop sheet). Is that the fix you meant?",
-    "Crook: glow now sits on the end of the hook with no hard pixel. On long casts the leaf at the tip lights up bright green (that's the leaf being lit, not a painted pixel). OK, or move the glow just past the leaf into open air? Looks 3–4 also have a small gem inside the hook: keep or remove?",
-    "Punches: robed classes punch with their sleeve, fist bigger on the hit. Warrior, Paladin and Shadow Knight stay bare-armed with the old 2x2 fist. Give them the bigger fist too?",
-    "Monk: Crane Kick is now two real hits at half damage each (same total), so both kicks land. OK?"
    ],
    "answered": true
   }

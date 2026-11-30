@@ -23,7 +23,7 @@ function say(o,text,force){
   log(o.name+' says, "'+text+'"','#d8c8ff');
 }
 let chatT=12;
-// Townsfolk (v0.158, Town 1): who's standing near you. nearFolk('smith') is how the repair, enchant, bank and sell buttons
+// Townsfolk (v0.158, Town 1): who's standing near you. nearFolk('gems') is how the enchant, bank and sell buttons
 // know you're at the right person. Tapping someone far off walks you up to them first (folkWalkUp opens them on arrival).
 const FOLK_REACH=40;
 const nearFolk=kind=>{const A=curArea();return !!(A&&A.folk&&A.folk.some(n=>n.folk===kind&&Math.hypot(player.x-n.x,player.y-n.y)<FOLK_REACH))};
@@ -219,6 +219,7 @@ function enterZone(id,from,at,land){ // land (v0.172): [x,y] in tiles where you 
   player.onTile=tileAt(player.x,player.y);
   arriveSafe(); // v0.77: nothing jumps you on arrival
   prebuildNext(); // v0.92: build the areas next door in spare moments so the next doorway doesn't freeze
+  if(!simState.busy)soulSettle(fresh); // a soul left in a dungeon whose run is over moves to its door (js/combat.js)
 }
 /* ---------- Summoning a named (v0.31) ---------- */
 // At a named's spot (the crypt throne, Gnawbone's bone pile) you can call it back if it isn't up, so a trip is never wasted.

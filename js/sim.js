@@ -633,7 +633,6 @@ const hpLeft=()=>{const a=mobs.filter(m=>m.maxhp);return a.reduce((s,m)=>s+Math.
 function simFight(f,L,seed,mode){
   seedRng(seed);
   pet=null;pet2=null;enterZone('arena');finaleReset();resetPlayer(L);
-  inv.wear={}; // v0.198: gear is mended before every sim fight (the climb pays for repairs); a death's wear used to pile up until everything broke
   // wade: the whole arena is knee-deep flood (v0.71: the Drowned Prior locks you in and floods his room wall to wall), so
   // you, your pet and the mobs all walk slowed, as in the game.
   if(f.wade)slowArea={w:ARENA.w,h:ARENA.h,slow:new Uint8Array(ARENA.w*ARENA.h).fill(1),rows:new Array(ARENA.h).fill('')}; // rows: wadeDepth reads them since v0.123 (no '~' = flood, full depth)
@@ -677,7 +676,7 @@ function simBegin(){
 function simEnd(keep){
   finaleReset();
   seedRng(null);store.set=keep.set;logMute=false;settings.autoCast=keep.auto;dev.god=keep.god;pet=null;pet2=null;
-  const iv=JSON.parse(keep.inv);inv.bags=iv.bags;inv.equip=iv.equip;inv.copper=iv.copper;inv.wear=iv.wear||{};inv.ench=iv.ench||{};inv.lv=iv.lv||{};{const l=JSON.parse(keep.loot);lootMem.first=l.first;lootMem.dry=l.dry}
+  const iv=JSON.parse(keep.inv);inv.bags=iv.bags;inv.equip=iv.equip;inv.copper=iv.copper;inv.ench=iv.ench||{};inv.lv=iv.lv||{};{const l=JSON.parse(keep.loot);lootMem.first=l.first;lootMem.dry=l.dry}
   Object.keys(kills).forEach(k=>delete kills[k]);Object.assign(kills,JSON.parse(keep.kills));
   if(keep.forks){forkPick=keep.forks}
   enterZone('arena');player.lvl=keep.lvl;applyForks();player.xp=keep.xp;player.hp=maxHP(keep.lvl);player.mp=maxMP(keep.lvl);
@@ -847,7 +846,7 @@ function simKit(){const ok=id=>{const it=ITEMS[id];return it.slot&&forMe(id)&&!i
   Object.keys(p).sort((x,y)=>(gearScore(p[y])-gearScore(b[y]||''))-(gearScore(p[x])-gearScore(b[x]||''))).slice(0,3).forEach(sl=>{if(gearScore(p[sl])>gearScore(b[sl]||''))kit[sl]=p[sl]});
   return kit}
 function runDungeon(opts){opts=opts||{};if(simState.busy||!BOTS[CLS])return null;const keep=simBegin(),L=opts.lvl||15,runs=[];
-  if(opts.kit){inv.equip=Object.assign({},STARTER[CLS]||{},simKit());inv.wear={};inv.ench={};inv.lv={}} // simEnd puts the real gear back
+  if(opts.kit){inv.equip=Object.assign({},STARTER[CLS]||{},simKit());inv.ench={};inv.lv={}} // simEnd puts the real gear back
   // opts.forks: level 10+ choices, 'a' or 'b' on every fork (or {10:'a',...}); left out, none picked (owner, Nov 28: test them too)
   const oldForks=forkPick;forkPick=opts.forks?(typeof opts.forks==='string'?Object.fromEntries(MYFORKS.map(f=>[f.lvl,opts.forks])):opts.forks):{};
   try{for(let i=0;i<(opts.seeds||2);i++)runs.push(dungeonPace(L,1+i,opts.noWade))}finally{forkPick=oldForks}
@@ -865,7 +864,8 @@ function runDungeon(opts){opts=opts||{};if(simState.busy||!BOTS[CLS])return null
 //    hidden chests open when you pass and they've refilled (10 min); a rare mob shows up 1 spawn in 100 where an area has one.
 //  - gear: anything better for the slot goes on at once (gear:false never wears anything: the old naked numbers).
 //    "Better" = a simple stat score for your class (below). Enchant orbs go on the best item when you have the fee.
-//  - copper: coin per kill, junk sold, chest coin; minus enchant fees and repairs (each death wears gear 10%).
+//  - copper: coin per kill, junk sold, chest coin; minus enchant fees (repairs are gone since the death souls, Nov 29).
+//  - deaths: you run back and take your soul (PACE_DEATH covers the walk), so a death costs time, not XP.
 //  - named: up the first time you reach them; after that the rat tunnel's and the crypt's need their summon key, which must
 //    drop from that area's mobs on that lap (the others are assumed up again by the next lap).
 const CLIMB_AREAS=['crossroads','rat_tunnel','graveyard','crypt','wolfwood','chapel'];
@@ -882,7 +882,7 @@ function climbEquip(st){
     if(!it.slot)return; // orbs and keys stay
     const sl=it.slot,cur=inv.equip[sl];
     if(st.gear&&(!cur||gearScore(b.id,b.l)>gearScore(cur,inv.lv[sl]))){
-      const e=inv.ench[sl]||0;inv.equip[sl]=b.id;delete inv.wear[sl];if(b.l)inv.lv[sl]=b.l;else delete inv.lv[sl];
+      const e=inv.ench[sl]||0;inv.equip[sl]=b.id;if(b.l)inv.lv[sl]=b.l;else delete inv.lv[sl];
       if(e&&st.copper>=LOOT.moveFee*e){st.copper-=LOOT.moveFee*e;st.spent+=LOOT.moveFee*e}else delete inv.ench[sl];
       st.equips.push({min:Math.round(st.time/60),lvl:st.L,id:b.id,rar:it.rar})}
     inv.bags[i]=null}); // not worn: broken into dust or sold, either way gone
@@ -908,8 +908,7 @@ function climbFight(st,types,lvs,zone,wade){
     const m={type:k.type,lv:k.lv,def:k.def};lootIds(m,zone,true).forEach(id=>{climbGive(id,k.lv);const it=ITEMS[id];
       if(it.slot||it.rar==='orb'){st.drops[it.rar]=(st.drops[it.rar]||0)+1;const so=k.def.named||k.def.boss||k.def.end||NAMED_PINKS[k.type]?'named':k.def.rare?'rare':'mob';st.src[so+' '+it.rar]=(st.src[so+' '+it.rar]||0)+1;if(it.rar==='named'||it.rar==='rare')st.good.push({min:Math.round(st.time/60),lvl:st.L,id:id,from:TYPES[k.type].name})}
       if(it.rar==='key')st.keys[id]=(st.keys[id]||0)+1})});
-  if(r.death){st.deaths++;st.time+=PACE_DEATH;
-    Object.keys(inv.equip).forEach(sl=>{const c=ITEMS[inv.equip[sl]].value*LOOT.wearDeath/100;st.copper-=c;st.spent+=c})} // mended at the next fire
+  if(r.death){st.deaths++;st.time+=PACE_DEATH} // the soul's XP is taken back on the walk in
   climbEquip(st);
   return r;
 }
@@ -957,7 +956,7 @@ function climbDungeon(st){const t0=st.time,L0=st.L,k0=st.kills;let malrec=false;
     const ex=A.exits.find(e=>e.name==='down');if(ex)st.time+=Math.hypot(ex.tx*T+8-px,ex.ty*T+8-py)*1.4/PSPEED});
   st.dungeons.push({lvl:L0,min:(st.time-t0)/60,kills:st.kills-k0,malrec:malrec});return malrec}
 function climbRun(seed,gear){
-  inv.equip=Object.assign({},STARTER[CLS]||{});inv.wear={};inv.ench={};inv.lv={};inv.bags=new Array(BAG_SIZE).fill(null);lootMem.first={};lootMem.dry={};
+  inv.equip=Object.assign({},STARTER[CLS]||{});inv.ench={};inv.lv={};inv.bags=new Array(BAG_SIZE).fill(null);lootMem.first={};lootMem.dry={};
   const st={seed:seed,gear:gear!==false,L:1,xp:0,time:0,fightT:0,restT:0,deaths:0,fights:0,kills:0,copper:0,spent:0,enchants:0,chests:0,rares:0,
     drops:{},src:{},good:[],equips:[],keys:{},lost:{},lostG:{},namedSeen:{},namedAt:{},chestAt:{},areaLog:[],dungeons:[],levels:[{lvl:1,min:0}]};
   st.gain=n=>{if(st.L>=LEVEL_CAP)return;st.xp+=n;while(st.L<LEVEL_CAP&&st.xp>=need(st.L)){st.xp-=need(st.L);st.L++;st.levels.push({lvl:st.L,min:Math.round(st.time/60),kills:st.kills})}if(st.L>=LEVEL_CAP)st.xp=0};

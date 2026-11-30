@@ -27,10 +27,9 @@ const inv=(function(){
     if(v&&v.v===1){v.bags.forEach((b,i)=>{if(i<BAG_SIZE&&b&&ITEMS[b.id])d.bags[i]=b});Object.keys(v.equip||{}).forEach(k=>{if(ITEMS[v.equip[k]])d.equip[k]=v.equip[k]});d.copper=v.copper|0}}catch(e){}
   return d;
 })();
-// Gear wear (v0.97): inv.wear[slot] = how worn the item in that slot is, 0 (fine) to 100 (broken: no stats). A bag item carries its
-// own wear as b.w, so taking something off and putting it back on can't reset it. Older saves have none: everything starts fine.
-inv.wear=(function(){try{const v=store.get(KEY('inv'),null);return v&&v.wear?v.wear:{}}catch(e){return {}}})();
-// Enchants (v0.100): inv.ench[slot] = the worn item's step (0 to 5); a bag item carries its own as b.e, the same way wear travels.
+// Gear wear and repairs (v0.97) are gone (owner, Nov 29): a death costs a little XP instead, held in your soul (js/combat.js).
+// Save v11 cleared the old wear out of every save.
+// Enchants (v0.100): inv.ench[slot] = the worn item's step (0 to 5); a bag item carries its own as b.e, so it travels with the item.
 inv.ench=(function(){try{const v=store.get(KEY('inv'),null);return v&&v.ench?v.ench:{}}catch(e){return {}}})();
 // Item levels (v0.214): inv.lv[slot] = the worn item's level; a bag or bank item carries its own as b.l. None = full stats.
 inv.lv=(function(){try{const v=store.get(KEY('inv'),null);return v&&v.lv?v.lv:{}}catch(e){return {}}})();
@@ -48,31 +47,33 @@ const ilvMul=l=>{if(!l)return 1;l=Math.max(1,Math.min(ILV.cap,l));return ILV.lo+
 const BANK_SIZE=24;
 const bank=(function(){const d={slots:new Array(BANK_SIZE).fill(null)};try{const v=store.get('ashfen-bank',null);if(v&&v.slots)v.slots.forEach((b,i)=>{if(i<BANK_SIZE&&b&&ITEMS[b.id])d.slots[i]=b})}catch(e){}return d})();
 const saveBank=()=>store.set('ashfen-bank',{v:1,slots:bank.slots});
-const saveInv=()=>store.set(KEY('inv'),{v:1,bags:inv.bags,equip:inv.equip,copper:inv.copper,wear:inv.wear,ench:inv.ench,lv:inv.lv,dust:inv.dust});
+const saveInv=()=>store.set(KEY('inv'),{v:1,bags:inv.bags,equip:inv.equip,copper:inv.copper,ench:inv.ench,lv:inv.lv,dust:inv.dust});
 // Starting kit (owner, Nov 29): everyone starts bare-handed, the Ranger too. Without a bow his bow skills are thrown
 // versions with the same numbers (Shoot a rock, Volley a handful of rocks, Ensnaring Shot a bola; looks in js/anim.js);
 // his first bow switches him to arrows. Rangers who already have the old Frayed Shortbow keep it. STARTER stays (empty)
 // for the sim, which resets to it.
 const STARTER={};
 const hasBow=()=>{const w=inv.equip.weapon;return !!(w&&ITEMS[w]&&ITEMS[w].wt==='bow')};
-const broken=sl=>(inv.wear[sl]||0)>=100;
 const enchMul=e=>1+(e||0)*LOOT.enchStep;           // each step adds a small share of the item's own stats
-const stat=k=>Object.keys(inv.equip).reduce((t,sl)=>t+(broken(sl)?0:(ITEMS[inv.equip[sl]][k]||0)*enchMul(inv.ench[sl])*ilvMul(inv.lv[sl])),0);
+const stat=k=>Object.keys(inv.equip).reduce((t,sl)=>t+(ITEMS[inv.equip[sl]][k]||0)*enchMul(inv.ench[sl])*ilvMul(inv.lv[sl]),0);
 const r1=x=>Math.round(x*10)/10;                     // stats can be fractional with enchants: show one decimal at most
 const enchName=(it,e)=>(e?'+'+e+' ':'')+it.name;
 const enchCls=e=>e>=5?' ench5':e>=3?' ench3':'';     // the glow: faint at +3, strong at +5 (css)
-// Repair price: the share of an item's value that's worn off, for every worn item. At least 1 copper if anything is worn.
-const repairCost=()=>{let c=0,any=false;Object.keys(inv.equip).forEach(sl=>{const w=inv.wear[sl]||0;if(w>0){any=true;c+=ITEMS[inv.equip[sl]].value*w/100}});return any?Math.max(1,Math.ceil(c)):0};
 // Loot memory (v0.97): which named you've killed at least once (first kill pays blue or better) and how many kills of each
 // have gone by without its pink (bad-luck protection). Saved per character.
 // got (save v7): every named or rare item that has ever landed in this character's bags, for the Journal's collection log.
 const lootMem=(function(){const d={first:{},dry:{},blueAt:{},got:{}};try{const v=store.get(KEY('loot'),null);if(v){d.first=v.first||{};d.dry=v.dry||{};d.blueAt=v.blueAt||{};d.got=v.got||{}}}catch(e){}return d})();
 const saveLoot=()=>store.set(KEY('loot'),lootMem);
+// Your soul (save v11, owner Nov 29): where this character last died with XP to lose, and how much XP it holds:
+// soul.cur = {z: area, x, y, xp} or null. One per character (its own key, 'ashfen-soul[-class]'); the rules are in js/combat.js.
+const soul={cur:(function(){try{const v=store.get(KEY('soul'),null);
+  return v&&typeof v.z==='string'&&isFinite(v.x)&&isFinite(v.y)&&v.xp>0?{z:v.z,x:+v.x,y:+v.y,xp:v.xp|0}:null}catch(e){return null}})(),fx:[]};
+const saveSoul=()=>{if(soul.cur)store.set(KEY('soul'),soul.cur);else store.del(KEY('soul'))};
 const spellMult=()=>1+stat('int')*STATS.int*(C.intX||1); // INT: spell damage and healing per point (stats pass: WIS's share moved to mana regen). intX: a class whose INT counts extra (Shaman)
 const petMult=()=>1+stat('int')*STATS.pet;              // INT: +3% pet damage per point, same as spells (v0.209; was 2%)
 // Pink tricks (v0.121): the trick an item does in your hands (weapons by class, named items for everyone), and the ones you're wearing.
 const trickOf=id=>{const t=TRICKS[id];return t?(t[CLS]||t.all||null):null};
-const myTricks=()=>{const out=[];for(const sl in inv.equip){const id=inv.equip[sl],tr=id&&!broken(sl)&&trickOf(id);if(tr)out.push(Object.assign({item:ITEMS[id].name},tr))}return out};
+const myTricks=()=>{const out=[];for(const sl in inv.equip){const id=inv.equip[sl],tr=id&&trickOf(id);if(tr)out.push(Object.assign({item:ITEMS[id].name},tr))}return out};
 const wornTrick=key=>myTricks().find(tr=>tr[key]); // e.g. wornTrick('wade') -> the Drowned Prior's Cowl's trick, if worn
 // The trick line on an item card, in pink (for your class; blank if it does nothing in your hands).
 const trickLine=it=>{const id=Object.keys(ITEMS).find(k=>ITEMS[k]===it),tr=id&&trickOf(id);return tr?'<br><span style="color:#ff9de2">'+tr.desc+'</span>':''};

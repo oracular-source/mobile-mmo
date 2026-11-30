@@ -22,5 +22,15 @@ Dark 2D pixel art. Keep new art inside this palette so hand-made and generated s
 | C | #6a82b0 | Beetle shell highlight |
 | w | #cfc8b2 | Bone |
 
+Death soul (owner picked take B "echo of you", Nov 29; `SOUL_PAL` in `js/data/sprites.js`). One colour for everyone, no black
+outline: the deep blue is its edge.
+
+| Key | Hex | Use |
+| --- | --- | --- |
+| d | #34568c | Soul edge (deep blue, in place of the black outline) |
+| b | #6ea0de | Soul mid |
+| l | #b0d8ff | Soul light |
+| w | #f0faff | Soul core |
+
 Environment: grass #242c20, road #4a3e32, water #16242e, stone wall #3a3343, mortar #15131a, tree canopy #223020 / #3a4d33, gravestone #6b6470.
 UI: health #b3302f, mana #3b6fd1, XP #c9a227, target ring #ffcc33.

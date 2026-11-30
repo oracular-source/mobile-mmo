@@ -18,7 +18,7 @@ const store={
    The whole save carries one number. When a future release changes how something is saved,
    bump SAVE_VERSION and add a step below that turns the old shape into the new one, so
    players keep their characters instead of losing them. Steps run in order, oldest first. */
-const SAVE_VERSION=10;
+const SAVE_VERSION=11;
 const SAVE_STEPS={
   // 0 → 1 (v0.14.1): saves from before version numbers. Shapes are unchanged; just clear out
   // any value that can't be read (half-written or corrupted) so it can't cause trouble later.
@@ -56,7 +56,14 @@ const SAVE_STEPS={
   9(){},
   // 9 → 10 (resume where you left off): each character gains its own 'spot' key (area and position when you last played).
   // It starts empty, so the first session after this update starts in Town 1 as before. Nothing to move.
-  10(){}
+  10(){},
+  // 10 → 11 (death souls, owner Nov 29): gear wear and repairs are gone; a death now leaves your soul holding some XP (new
+  // per-character key 'soul', starts empty). Clear the old wear out of every character's worn gear (inv.wear) and every bag
+  // and bank item (b.w), so nothing is left that could ever count as worn or broken.
+  11(){const strip=b=>{if(b&&b.w!=null)delete b.w};
+    store.keys().forEach(k=>{if(k!=='ashfen-inv'&&k.indexOf('ashfen-inv-')!==0)return;const v=store.get(k,null);if(!v)return;
+      delete v.wear;(v.bags||[]).forEach(strip);store.set(k,v)});
+    const bk=store.get('ashfen-bank',null);if(bk&&bk.slots){bk.slots.forEach(strip);store.set('ashfen-bank',bk)}}
 };
 (function upgradeSave(){
   const keys=store.keys();

@@ -107,7 +107,7 @@ function update(dt){
   if(zoneId==='over'){updateNPCs(dt);updateCritters(dt);}
   folkWalkUp(); // walked up to a townsperson you tapped: they talk and open their service
   {const CAc=curArea();if(CAc)updateAreaCritters(CAc,dt);} // area critters (v0.49)
-  if(!player.dead)checkPortals();
+  if(!player.dead){checkPortals();soulTick()} // soulTick: walk into your soul to take it back (js/combat.js)
   updatePet(dt);
   if(partyN>1&&!netGuestMirror())groupExtras(spawns);
   // The group got smaller: extras for more players than are here fade out unless they're in a fight.

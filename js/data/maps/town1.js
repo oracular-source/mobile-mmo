@@ -62,7 +62,7 @@ exit north2 21 7 to=crossroads land=26,37.2
 obj campfire 20 20 half
 obj bench 18 23
 obj bench 23 23
-# north-west: the smith (repair); his barrels by the road
+# north-west: the smith; his barrels by the road
 obj forge 14 14
 obj barrels 18 14
 # north-east: the bank

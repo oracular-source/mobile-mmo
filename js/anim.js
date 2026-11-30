@@ -16,8 +16,8 @@ function animSwing(m,v){if(logMute)return;
   const dx=v.x-m.x,dy=v.y-m.y,d=Math.hypot(dx,dy)||1,P=MOB_POSES[m.def.img];m.swx=dx/d;m.swy=dy/d;m.swTop=1; // drawn over whoever it hits while it swings (render.js sortY)
   // Physical attacks (owner, Nov 27): a mob with drawn attack frames shows the swing or the bite with its own body,
   // no slash or floating fangs over you. The frames carry the lunge.
-  if(P){m.swDur=P.t[1]+P.t[2]+P.t[3];m.swT=m.swDur;
-    const R=MOB_REND_IMG[m.def.img];m.rendAt=null;if(R&&(m.bites=(m.bites||0)+1)%3===0){m.rendAt=time;m.swDur=R.life;m.swT=R.life} // Old Scar: every third bite he clamps on and shakes (looks only)
+  if(P){const T=mobT(m.def.img);m.swDur=T[1]+T[2]+T[3];m.swT=m.swDur;m.swAt=time;m.swWait=EATKT?T[1]:0; // swWait: your hurt number waits for the strike frame (mobHurtWait)
+    const R=MOB_REND_IMG[m.def.img];m.rendAt=null;if(R&&(m.bites=(m.bites||0)+1)%3===0){m.rendAt=time;m.swDur=R.life;m.swT=R.life;m.swWait=0} // Old Scar: every third bite he clamps on and shakes (looks only)
     return}
   m.swDur=SWING;m.swT=SWING;
   if(m.def.bite)return; // a biter without its own frames yet: the lunge only, never floating fangs (physical attacks)
@@ -158,7 +158,24 @@ function castFrame(m){const C=MOB_CAST_IMG[m.def.img];if(!C)return null;
     return A.h[Math.min(A.h.length-1,Math.floor(m.casting.t/m.casting.dur*A.h.length))]}
   if(m.cpK){const A=C[m.cpK];let e=time-m.cpAt;for(let i=0;i<A.r.length;i++){if(e<A.rt[i])return A.r[i];e-=A.rt[i]}m.cpK=null}
   return null}
-function poseFrame(m){m.pfL=0;const cf=castFrame(m);if(cf)return cf;const P=MOB_POSE_IMG[m.def.img];if(!P||m.casting)return null;const t=P.t;
+// Enemy attack timing pass (owner, Nov 29: "do the same thing for enemies, winding up definitely feels good"): like the
+// player's ATK_T, a long wind-up, a fast snap to the strike and only a short beat on the hit (0.06-0.08 s). Each attack
+// plays 15-25% longer than before, nearly all of it in the wind-up: big and heavy enemies most (+22%), wolves, cultists and
+// big rats a middle amount (+15%), small fast critters barely (+5%). [wind-up, smear, hit, recover] in seconds, from the
+// old MOB_POSES t. Looks only: the wind-up just starts earlier in the same 2 s countdown (m.atk) and the hit still lands
+// on the same tick, so damage, timing and the sim are untouched. Your hurt number waits for the strike frame (the smear's
+// length, mobHurtWait). ?eatkt=0 shows the old timing.
+const EATKT=!/[?&]eatkt=0\b/.test(location.search);
+const EATK_T={boss1:[0.81,0.05,0.08,0.16],malrec:[0.63,0.05,0.08,0.14],prior:[0.66,0.05,0.08,0.16],bellringer:[0.73,0.05,0.08,0.15],
+  gnaw:[0.54,0.05,0.08,0.12],greyfang:[0.58,0.05,0.08,0.14],oldscar:[0.33,0.05,0.08,0.11],skel:[0.48,0.05,0.08,0.11],boar:[0.37,0.05,0.08,0.12],ironshell:[0.58,0.05,0.08,0.14],bride:[0.54,0.05,0.08,0.12], // heavy
+  wolf:[0.31,0.05,0.07,0.11],zealot:[0.39,0.05,0.07,0.13],ashcaller:[0.33,0.05,0.07,0.12],chanter:[0.39,0.05,0.07,0.13],deacon:[0.39,0.05,0.07,0.13],mender:[0.35,0.05,0.07,0.12],
+  summoner:[0.33,0.05,0.07,0.12],acolyte:[0.39,0.05,0.07,0.13],brat:[0.51,0.05,0.07,0.12],palerat:[0.51,0.05,0.07,0.12], // mid
+  rat:[0.24,0.05,0.06,0.1],crat:[0.24,0.05,0.06,0.1],trat:[0.24,0.05,0.06,0.1],beetle:[0.27,0.05,0.06,0.11],wisp:[0.27,0.05,0.06,0.11],gwisp:[0.29,0.05,0.06,0.12]}; // small
+function mobT(img){return EATKT&&EATK_T[img]||MOB_POSES[img].t}
+// How long the number for a melee hit you (or your pet) just took waits: the smear's length when the swing started this
+// very tick, so it pops on the strike frame. Guests get it too (their copy plays the same swing on 'mh').
+function mobHurtWait(m){return m&&m.swAt===time&&m.swT>0?(m.swWait||0):0}
+function poseFrame(m){m.pfL=0;const cf=castFrame(m);if(cf)return cf;const P=MOB_POSE_IMG[m.def.img];if(!P||m.casting)return null;const t=mobT(m.def.img);
   if(m.swT>0&&m.rendAt!=null){m.pfL=1;const R=MOB_REND_IMG[m.def.img];let e=time-m.rendAt;for(let i=0;i<R.f.length;i++){if(e<R.t[i])return R.f[i];e-=R.t[i]}return R.f[R.f.length-1]}
   if(m.swT>0){const e=(m.swDur||0)-m.swT;if(e<t[1]){m.pfL=0.5;return P.smear}if(e<t[1]+t[2]){m.pfL=1;return P.hit}m.pfL=0.35;return P.rec}
   if(m.def.charge&&m.wind>0)return P.wind; // the boar lowering its head before a charge shows its head-down frame
@@ -728,3 +745,51 @@ function boltDraw(f){if(!f.go)return;const C=f.crit?1:0,T=Math.min(2,f.tier+C),b
 // Bolts in the air light the ground under them as they fly (render.js lights).
 function boltLights(){const L=[];for(let i=0;i<fxo.length;i++){const f=fxo[i];if(f.k!=='sbolt'||!f.go||f.t>f.fl+0.08)continue;
   const q=f.landed?{x:f.ix,y:f.iy}:boltPos(f,f.t);L.push({x:q.x,y:q.y,r:SBOLT.light[f.tier]+(f.crit?6:0),w:0,steady:1})}return L}
+
+/* ---------- Death souls (owner picked take B "echo of you", Nov 29; looks in js/data/sprites.js SOUL_*) ----------
+   Your soul: full colour, a 1-px bob on a 1.6 s cycle, the wisp tail flickering every 0.2 s, hovering 3 px up over a small
+   pale-blue pool of light (3 stepped rings added to the ground, plus a small cool light in the darkness, render.js).
+   Another player's soul: drawn at 50% strength (draft 40%; owner Nov 29: a teeny bit brighter, still clearly dim), bob and flicker 1.5x slower, no ground light. One colour for everyone.
+   Drawn after the darkness (render.js), so it glows in the darkest crypt. The rules are in js/combat.js (soulDrop). */
+let SOUL_IMGS=null,SOUL_POOL=null;
+function soulImgs(){if(SOUL_IMGS)return SOUL_IMGS;
+  SOUL_IMGS=SOUL_FR.map(rows=>{const c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const g=c.getContext('2d');
+    rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const k=r[x];if(k==='.')continue;g.fillStyle=SOUL_PAL[k];g.fillRect(x,y,1,1)}});return c});
+  // The ground pool, made once at full and at the dimmer strength it has while the soul is at the top of its bob.
+  SOUL_POOL=[1,0.85].map(k=>{const c=document.createElement('canvas');c.width=15;c.height=6;const g=c.getContext('2d'),L=SOUL_FX.light;
+    for(let dy=-3;dy<3;dy++)for(let dx=-7;dx<=7;dx++){const d=(dx/6.5)*(dx/6.5)+((dy+0.5)/2.6)*((dy+0.5)/2.6),ring=d<0.15?3:d<0.45?2:d<1?1:0;if(!ring)continue;
+      const a=ring*k;g.fillStyle='rgb('+Math.round(L[0]*a)+','+Math.round(L[1]*a)+','+Math.round(L[2]*a)+')';g.fillRect(dx+7,dy+3,1,1)}
+    return c});
+  return SOUL_IMGS}
+// The soul's frame and bob at a moment (slow: 1 for yours, SOUL_FX.slow for someone else's).
+function soulPose(t,slow){const F=SOUL_FX;return{fr:Math.floor(t/(F.flick*slow))%4,bob:F.bob[Math.floor(t/(F.step*slow))%16]}}
+// One soul standing on the ground at (x, y): mine = full with its ground light, else the faint view.
+// rise: 0..1 as a new soul comes up out of the ground (3 steps: see-through and 2 px low, to full), 1 once it's up.
+function soulOne(x,y,mine,t,rise){const im=soulImgs(),F=SOUL_FX,P=soulPose(t,mine?1:F.slow),c=im[P.fr],st=rise==null?3:Math.min(3,1+Math.floor(rise*3));x=Math.round(x);y=Math.round(y)+(3-st);
+  if(mine){lx.globalCompositeOperation='lighter';lx.globalAlpha=st/3;lx.drawImage(SOUL_POOL[P.bob>-2?0:1],x-7,y-(3-st)-3);lx.globalAlpha=1;lx.globalCompositeOperation='source-over'}
+  lx.globalAlpha=(mine?1:F.faint)*st/3;lx.drawImage(c,x-(c.width>>1),y-F.hover-c.height+P.bob);lx.globalAlpha=1}
+// The pickup: it leans away, rushes into the chest of whoever took it (two faint copies behind it), a tiny 2-frame flash,
+// then 5 motes rise off them for about a second. a: 1 for yours, faint for someone else's.
+function soulPickFx(x,y,who,a){soul.fx.push({x:Math.round(x),y:Math.round(y),who:who,t0:time,a:a,z:zoneId})}
+function soulPickDraw(f){const F=SOUL_FX,e=time-f.t0,c=soulImgs()[0],w=c.width,h=c.height,A=f.a,W=f.who;
+  const cx=Math.round(W.x),cy=Math.round(W.y)-10,x0=f.x-(w>>1),y0=f.y-F.hover-h; // the chest, and where the soul hung
+  const blit=(x,y,al)=>{lx.globalAlpha=al*A;lx.drawImage(c,Math.round(x),Math.round(y))};
+  const dot=(x,y,col,al)=>{lx.globalAlpha=al*A;lx.fillStyle=col;lx.fillRect(Math.round(x),Math.round(y),1,1)};
+  const at=k=>[x0+(cx-(w>>1)-x0)*k,y0+(cy-(h>>1)-y0)*k];
+  const rushT=F.rush.length*F.rushStep,P=SOUL_PAL;
+  if(e<F.lean){blit(x0+1,y0+1,1)} // leans away (anticipation)
+  else if(e<F.lean+rushT){const i=Math.min(F.rush.length-1,Math.floor((e-F.lean)/F.rushStep)),k=F.rush[i];
+    F.rush.slice(0,i).slice(-2).forEach((kk,j)=>{const p=at(kk);blit(p[0],p[1],0.25+0.15*j)});
+    const p=at(k);blit(p[0],p[1],k<1?1:0.6)}
+  else if(e<F.lean+rushT+F.flash){[[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(d=>dot(cx+d[0],cy+d[1],P.w,1));[[2,0],[-2,0],[0,2],[0,-2]].forEach(d=>dot(cx+d[0],cy+d[1],P.l,0.8))}
+  else if(e<F.lean+rushT+2*F.flash){dot(cx,cy,P.l,0.9);[[3,0],[-3,0],[0,3],[0,-3],[2,2],[-2,2],[2,-2],[-2,-2]].forEach(d=>dot(cx+d[0],cy+d[1],P.b,0.7))}
+  else{const t=Math.floor((e-F.lean-rushT-2*F.flash)/F.mote);if(t>=F.motes)return false;
+    F.moteAt.forEach(d=>{if(t<Math.floor(Math.abs(d[1])/2))return;const al=Math.max(0,1-t/F.motes);dot(cx+d[0]+Math.floor(t/6)*(d[0]>0?1:-1),cy-2-d[1]-t,al>0.5?P.l:P.b,al)})}
+  lx.globalAlpha=1;return true}
+// Every frame, after the darkness: your soul, other players' recent souls (faint), and pickups playing.
+function soulDraw(){
+  const s=soul.cur;if(s&&s.z===zoneId)soulOne(s.x,s.y,true,time,soul.bornT!=null?(time-soul.bornT)/SOUL_FX.rise:1);
+  if(net.state==='on')peers.forEach(p=>{const q=p.soul;if(q&&q.z===zoneId&&time-q.at<SOUL_SEEN)soulOne(q.x,q.y,false,time-q.at,q.born?(time-q.at)/SOUL_FX.rise:1)});
+  soul.fx=soul.fx.filter(f=>f.z===zoneId&&soulPickDraw(f))}
+// Your soul lights the ground a little in the darkness (render.js lights); someone else's faint one gives no light.
+function soulLights(){const s=soul.cur;return s&&s.z===zoneId?[{x:s.x,y:s.y-2,r:10,w:0,c:16}]:[]}

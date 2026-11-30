@@ -1,5 +1,26 @@
 # Sim results
 
+## Death souls: what a death costs (Nov 29, Art chat helper)
+
+Dying now costs 5% of the current level's XP need (never below the start of the level; free through level 5), held in your
+soul where you fell; walking back and touching it gives it all back. The sim is unchanged: its fights run in the testing
+grounds, which never leave a soul, and the baseline passes as is. The climb now counts a death as time only (the 25 s run
+back picks the soul up); the pace sim keeps its own old 10% loss.
+
+One chunk (5% of the level): level 6: 285 XP (about 1.9 even kills), 7: 485 (2.4), 8: 773 (2.4), 9: 1204 (3.7),
+10: 1847 (4.6), 12: 4132 (7.1), 15: 12593 (13.9).
+
+Deaths in the baseline (10 seeds of each test fight, levels 6+) times the chunk, if none were picked back up:
+
+| Class | Deaths (lv 6+) | Where | XP at risk |
+| --- | --- | --- | --- |
+| Warrior | 20 | Skeleton King at 6 and 7 (10 each) | 7,700 |
+| Cleric | 12 | Skeleton King at 6 (3), Gnawbone at 6 (6) and 7 (3) | 4,020 |
+| Bard | 7 | Two skeletons 6-10 (1 each), Skeleton King at 6 (2) | 5,164 |
+
+These are the test fights built to be hard (named and boss tries), so real play dies far less. Even the worst row (a
+Warrior dying to the King at level 7) costs 485 XP a death, about 5% of the level, and nothing if he walks back.
+
 ## Shaman INT: intX 2 → 1.5 (final balance pass, Nov 29, Code chat helper)
 **Math first.** Spell power = 1 + INT × 3% × intX. With no gear INT is 0, so intX changes nothing naked. Gear INT in the climb (3 seeds): ~2 at level 5, ~10 at level 10, ~16 at level 14 (~18 at Malrec). Spear Jab is melee (STR), so only the DoTs, totem and heal scale.
 

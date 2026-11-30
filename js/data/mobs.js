@@ -80,6 +80,12 @@ const KILLS_PER_LEVEL=[0,8,12,17,22,29,38,48,59,73,91,114,142,178,222,278]; // v
 // TEST_MAX is how high ?level= and the DEV panel can go, so forks past the cap can be tried before the world has mobs for them.
 const LEVEL_CAP=16;
 const TEST_MAX=20;
+// Death souls (owner, Nov 29): dying costs a chunk of the level's XP, held in your soul where you fell; walk back and touch it
+// to get it back. Replaces gear wear and repairs (v0.97-v0.255).
+const SOUL_XP=0.05;     // the chunk: this share of the current level's XP need (never below the start of the level)
+const SOUL_FREE_LV=5;   // deaths through this level are free: no XP lost, no soul
+const SOUL_TOUCH=10;    // px: this close to your soul and it's yours again
+const SOUL_SEEN=900;    // seconds another player's soul stays visible to you (15 min), unless they pick it up first
 // 2) Toughness: a regular mob pays more or less than a standard mob of its level by how tanky it is (health, with armor)
 //    and how hard it hits, so stat changes carry their XP with them. STD_MOB is the standard; TOUGH_RANGE caps the swing.
 //    Named, rares and bosses skip it: they keep their flat 3x / 6x.

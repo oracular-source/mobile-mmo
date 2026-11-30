@@ -8,7 +8,7 @@ from player_rags import outline, COMMON
 
 NPC = {}
 # Smith (repair): bald and burly, black beard, leather apron over a grey shirt, bare forearms, a hammer.
-NPC['smith'] = dict(name='Smith', job='Repairs your gear', frames=[[
+NPC['smith'] = dict(name='Smith', job='Town smith', frames=[[
 "....SSSS.....",
 "...SSSSss....",
 "...sesses....",
@@ -321,7 +321,7 @@ if __name__=='__main__':
 
 # ---- Game export (v0.157): python3 tools/townsfolk_draft.py --game -> js/data/townsfolk.js (numbers only).
 LINES = {
-  'smith': ["Dented, chipped, cracked: bring it here, I'll hammer it true.", "Death is hard on armour. Easy on my purse.", "Mind the sparks."],
+  'smith': ["Iron, fire and patience. That's the whole trade.", "Lost a fight? Go find your soul before it gets cold out there.", "Mind the sparks."],
   'gems': ["An orb, a steady hand and a good eye. That's all enchanting is.", "Plus five is as far as any steel will take it. I've tried.", "Hold still, the light's just right."],
   'bank': ["Your things are safe with me. Safer than with you, out there.", "Deposits, withdrawals. No questions asked. Well, a few.", "Heads I keep it, tails you lose."],
   'marrow': ["Rat whiskers, beetle shells, old bones... bring them to me, I buy it all.", "They say Old Gnawbone ate a whole cart once. Wheels and all.", "Orbs? I've a few. Not cheap, mind."],
