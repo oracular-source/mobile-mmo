@@ -81,7 +81,7 @@ function hitMob(m,dmg,kind,label,src){
   dmg=Math.max(1,Math.round(dmg));
   if(crit&&boltNew&&boltNew.m===m)boltNew.crit=1; // looks only: a crit's spell bolt flies bigger and brighter (js/anim.js boltDraw)
   let numWait=0;if(!src&&(kind==='direct'||kind==='shatter'))numWait=swingHit(m,dmg,crit)||0; // looks only: the weapon's gleam and impact, sized by this hit (js/anim.js)
-  if(!src&&(kind==='direct'||kind==='shatter'))sfxHit(crit); // sound (js/audio.js): your hit lands
+  if(!src&&kind==='direct'&&sfxMelee())sfxHit(crit,sfxWeaponKind()); // sound (js/audio.js): your weapon hit lands (spells get their own sounds later)
   else if(src==='ally'&&kind==='direct')sfxOther('hit',m.x,m.y); // another player's hit near you: faint
   if(m.mirror){mirrorHit(m,dmg,kind,label,src);return} // guest: a copy of the host's monster; the host applies the hit
   if(!src)floatWait=numWait; // ?atkt draft: your weapon hit's number shows on the strike frame (looks only; the damage is already done)

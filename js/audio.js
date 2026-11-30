@@ -1,20 +1,64 @@
 // Sound engine: plays the recipes in js/data/sounds.js with Web Audio (made in code, no files). Never touches game rules or rng().
 // Phones only allow sound after a tap, so the engine wakes on the first tap. Sound is extra information: every sound
-// here also has something you can see (numbers, flashes, log lines). Uses Math.random for the small pitch wobble so
-// the game's seeded random rolls (and the sim) stay exactly the same.
-let actx=null,amaster=null,anoise=null;
+// here also has something you can see (numbers, flashes, log lines). Uses Math.random for the small wobble so the
+// game's seeded random rolls (and the sim) stay exactly the same.
+// v0.257 (owner: v0.256 "sounds like Pong"): noise-led layers, material "modes" (ringing filters), soft distortion,
+// a shared short room echo (reverb) and a compressor, after docs/research/sound-design.md (synth section).
+let actx=null,amaster=null,anoise=null,arev=null;
 const sfxLive={},sfxLast={},sfxClimb={n:0,t:-9};let sfxTotal=0;
+const sfxCurves={};
 function sfxOn(){const s=typeof settings!=='undefined'?settings:null;return !(s&&s.sound===false)&&!(typeof simState!=='undefined'&&simState.busy)}
 function sfxVol(){const s=typeof settings!=='undefined'?settings:null;return (s&&typeof s.sfxVol==='number'?s.sfxVol:70)/100}
+function sfxBuild(ctx){
+  // master: everything → compressor (keeps stacked hits from clipping) → speakers
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.attack.value=0.003;comp.release.value=0.12;comp.connect(ctx.destination);
+  const m=ctx.createGain();m.connect(comp);
+  // one second of white noise, reused by every noise layer (started at a random spot)
+  const nb=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  // room echo: a made-up "impulse" of fading stereo noise, darkened, at a low level (SFX_ROOM)
+  const len=Math.round(ctx.sampleRate*SFX_ROOM.len),ib=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let c=0;c<2;c++){const b=ib.getChannelData(c);for(let i=0;i<len;i++){const t=i/len;b[i]=(Math.random()*2-1)*Math.exp(-6.9*t)*Math.min(1,i/(ctx.sampleRate*0.005))}}
+  const conv=ctx.createConvolver();conv.buffer=ib;const dark=ctx.createBiquadFilter();dark.type='lowpass';dark.frequency.value=SFX_ROOM.lp;
+  const rv=ctx.createGain();rv.connect(conv);conv.connect(dark);dark.connect(m);
+  return {m:m,nb:nb,rv:rv};
+}
 function audioWake(){
-  if(!actx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=new AC();
-    amaster=actx.createGain();amaster.connect(actx.destination);
-    // one second of white noise, reused by every noise layer
-    anoise=actx.createBuffer(1,actx.sampleRate,actx.sampleRate);const d=anoise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  if(!actx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=new AC();const b=sfxBuild(actx);amaster=b.m;anoise=b.nb;arev=b.rv}
   if(actx.state==='suspended')actx.resume();
 }
-// Play a sound by name. o (optional): {pitch: multiplier, vol: multiplier, other: true for another player's sound
-// (quiet + muffled), climb: true to step up the CLIMB scale}.
+function sfxCurve(drive){const k=drive.toFixed(1);if(sfxCurves[k])return sfxCurves[k];const n=1024,c=new Float32Array(n);
+  for(let i=0;i<n;i++){const x=i/(n-1)*2-1;c[i]=Math.tanh(x*drive)/Math.tanh(drive)}return sfxCurves[k]=c}
+// Build one layer starting at t0, scaled by pitch and vol, into node `out`. Returns its end time.
+// Layer: wave (noise, impulse = a tiny noise strike, or an oscillator type), f0→f1 pitch drop over `drop` s, dur, att,
+// vol, hp/bp/lp filters (optional sweep to hp1/bp1/lp1 over fdur, q), drive = soft distortion, modes = ringing
+// filters [freq, Q, decay s, gain] that the source strikes (the "material": steel, wood, bone).
+function sfxLayer(ctx,nb,L,t0,pitch,vol,out){
+  const dur=L.dur||(L.hit||0.003)+0.002,t1=t0+dur,isN=L.wave==='noise'||L.wave==='impulse';
+  let s;if(isN){s=ctx.createBufferSource();s.buffer=nb;s.loop=true;s.start(t0,Math.random()*0.9)}
+  else{s=ctx.createOscillator();s.type=L.wave;s.frequency.setValueAtTime(L.f0*pitch,t0);if(L.f1)s.frequency.exponentialRampToValueAtTime(Math.max(20,L.f1*pitch),t0+(L.drop||dur));if(L.detune)s.detune.value=L.detune;s.start(t0)}
+  const env=(g,peak,att,dec)=>{g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(Math.max(0.0002,peak),t0+att);g.gain.exponentialRampToValueAtTime(0.0001,t0+att+dec)};
+  let node=s;
+  if(L.wave==='impulse'){const e=ctx.createGain();env(e,1,0.0005,L.hit||0.003);node.connect(e);node=e}
+  const filt=(type,f,f1,q)=>{const b=ctx.createBiquadFilter();b.type=type;b.frequency.setValueAtTime(f*pitch,t0);
+    if(f1)b.frequency.exponentialRampToValueAtTime(f1*pitch,t0+(L.fdur||dur));if(q)b.Q.value=q;node.connect(b);node=b};
+  if(L.hp)filt('highpass',L.hp,L.hp1,L.q);if(L.bp)filt('bandpass',L.bp,L.bp1,L.q||1);if(L.lp)filt('lowpass',L.lp,L.lp1,L.q);
+  if(L.drive){const w=ctx.createWaveShaper();w.curve=sfxCurve(L.drive);node.connect(w);node=w}
+  let end=t1;
+  if(L.modes){L.modes.forEach(([f,q,dec,gn])=>{const b=ctx.createBiquadFilter();b.type='bandpass';b.frequency.value=f*pitch;b.Q.value=q;
+      const g=ctx.createGain();env(g,gn*vol*q*SFX_MODE,0.001,dec);node.connect(b);b.connect(g);g.connect(out);end=Math.max(end,t0+dec)})}
+  else{const g=ctx.createGain();env(g,L.vol*vol,L.att||0.002,dur);node.connect(g);g.connect(out)}
+  s.stop(end+0.05);return end;
+}
+// Build a whole sound (all its layers) at time `now`. Also used by the showcase to check levels offline.
+function sfxBuildSound(ctx,nb,rv,master,R,now,pitch,vol,muffle){
+  let out=master;if(muffle){out=ctx.createBiquadFilter();out.type='lowpass';out.frequency.value=muffle;out.connect(master)}
+  const bus=ctx.createGain();bus.connect(out);
+  if(R.rev&&rv){const s=ctx.createGain();s.gain.value=R.rev;bus.connect(s);s.connect(rv)}
+  if(R.echo){const dl=ctx.createDelay(1);dl.delayTime.value=R.echo[0];const fb=ctx.createGain();fb.gain.value=R.echo[1];const wet=ctx.createGain();wet.gain.value=R.echo[2];
+    bus.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(out)}
+  let end=now;R.layers.forEach(L=>{end=Math.max(end,sfxLayer(ctx,nb,L,now+(L.at||0),pitch*(L.p||1),vol,bus))});return end;
+}
+// Play a sound by name. o (optional): {pitch, vol, other: another player's sound (quiet + muffled), climb: step up CLIMB}.
 function sfx(name,o){
   o=o||{};const R=SOUNDS[name];if(!R||!sfxOn())return;audioWake();if(!actx||actx.state!=='running')return;
   const now=actx.currentTime;
@@ -24,26 +68,19 @@ function sfx(name,o){
   sfxLast[name]=now;
   let pitch=(o.pitch||1)*(1+(Math.random()*2-1)*(R.jit||0));
   if(o.climb){sfxClimb.n=now-sfxClimb.t<=CLIMB.window?Math.min(sfxClimb.n+1,CLIMB.scale.length-1):0;sfxClimb.t=now;pitch*=CLIMB.scale[sfxClimb.n]}
-  const vol=SFX_BASE*sfxVol()*(o.vol||1)*(o.other?OTHERS.vol:1)*(1+(Math.random()*2-1)*0.1);
-  // other players' sounds go through one extra muffling filter
-  let out=amaster;if(o.other){out=actx.createBiquadFilter();out.type='lowpass';out.frequency.value=OTHERS.lp;out.connect(amaster)}
-  let end=0;
-  R.layers.forEach(L=>{
-    const t0=now+(L.at||0),t1=t0+L.dur,g=actx.createGain();let src;
-    if(L.wave==='noise'){src=actx.createBufferSource();src.buffer=anoise}
-    else{src=actx.createOscillator();src.type=L.wave;src.frequency.setValueAtTime(L.f0*pitch,t0);src.frequency.exponentialRampToValueAtTime(Math.max(20,(L.f1||L.f0)*pitch),t1)}
-    let node=src;
-    [['lp','lowpass'],['bp','bandpass'],['hp','highpass']].forEach(([k,type])=>{if(!L[k])return;const f=actx.createBiquadFilter();f.type=type;f.frequency.value=L[k]*(L.wave==='noise'?pitch:1);node.connect(f);node=f});
-    // soft fade in (no click), quick curved fade out
-    g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(Math.max(0.0002,L.vol*vol),t0+(L.att||0.003));g.gain.exponentialRampToValueAtTime(0.0001,t1);
-    node.connect(g);g.connect(out);src.start(t0);src.stop(t1+0.02);end=Math.max(end,t1);
-  });
+  const vol=SFX_BASE*sfxVol()*(R.vol||1)*(o.vol||1)*(o.other?OTHERS.vol:1)*(1+(Math.random()*2-1)*0.1);
+  const end=sfxBuildSound(actx,anoise,arev,amaster,R,now,pitch,vol,o.other?OTHERS.lp:0);
   sfxLive[name]=(sfxLive[name]||0)+1;sfxTotal++;
-  setTimeout(()=>{sfxLive[name]--;sfxTotal--},(end-now)*1000+40);
+  setTimeout(()=>{sfxLive[name]--;sfxTotal--},(end-now)*1000+60);
 }
-// Your hit: climbs the scale when Settings → Sound → Hits climb is on.
-function sfxHit(crit){sfx(crit?'crit':'hit',{climb:typeof settings!=='undefined'&&settings.climb===true})}
+// Your hit: the sound follows what you hit with (blade, blunt, fist); crits are heavier; climbs the scale when
+// Settings → Sound → Hits climb is on. Anything unknown sounds like a blade.
+function sfxHit(crit,w){const k=w==='blunt'||w==='fist'?w:'blade';sfx((crit?'crit_':'hit_')+k,{climb:typeof settings!=='undefined'&&settings.climb===true})}
+// Was this hit a weapon swing that just went off (not a spell)? player.swing is the weapon move (js/anim.js).
+function sfxMelee(){const s=typeof player!=='undefined'&&player.swing;return !!(s&&s.wk&&time-s.t0<0.6)}
+// What you hit with, from the weapon move's kind (js/anim.js swingKind): fists punch; staffs, scepters, crooks, maces are blunt.
+function sfxWeaponKind(){const k=player.swing&&player.swing.wk;return k==='fist'?'fist':/^(staff|scepter|crook|mace)$/.test(k)?'blunt':'blade'}
 // Another player's sound near you: faint and muffled, silent beyond OTHERS.range (owner, Nov 29: "faint when close").
 function sfxOther(name,x,y){if(typeof player==='undefined')return;const d=Math.hypot(player.x-x,player.y-y);if(d>OTHERS.range)return;sfx(name,{other:true,vol:1-d/OTHERS.range*0.6})}
-// Wake on the first tap anywhere, and a soft tap sound on buttons.
-document.addEventListener('pointerdown',e=>{audioWake();if(!window.sfxNoTap&&e.target.closest&&e.target.closest('button,.btn'))sfx('tap')},true);
+// Wake on the first tap anywhere. Buttons stay silent (owner, Nov 29).
+document.addEventListener('pointerdown',()=>audioWake(),true);

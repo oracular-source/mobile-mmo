@@ -29,41 +29,47 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
 <div class="band">
-<p class="tag">Sound chat · v0.256 · Nov 29</p>
-<h1>Starter sounds</h1>
-<p>Every sound is made in code (nothing recorded). Tap to hear. Turn your phone's volume up a bit, and try it on the phone speaker as well as headphones.</p>
+<p class="tag">Sound chat · round 2 · Nov 29</p>
+<h1>Pick a direction</h1>
+<p>Your note on round 1: "sounds like Pong, too clicky." Two takes of the same six sounds. Tap each and compare, ideally on the phone speaker.</p>
 
-<h2>The four in the game now</h2>
+<h2>Take A: recorded sounds (free CC0 packs)</h2>
+<p>Real recordings from Kenney's free game sound packs (public domain, free to use). Each button picks one of 2–3 versions.</p>
 <div class="board">
-<button data-s="hit">Your hit<small>weapon lands</small></button>
-<button data-s="crit">Your crit<small>same hit, heavier</small></button>
-<button data-s="hurt">Getting hit<small>dull, muffled thud</small></button>
-<button data-s="nope">Can't do that<small>no mana, not ready</small></button>
-<button data-s="tap">Button tap<small>very soft</small></button>
+<button data-a="knifeSlice,knifeSlice2,chop">Blade hit<small>sword, dagger</small></button>
+<button data-a="impactWood_heavy_000,impactWood_heavy_001">Blunt hit<small>mace, staff</small></button>
+<button data-a="impactPunch_medium_000,impactPunch_medium_001">Fist hit<small>Monk, bare hands</small></button>
+<button data-a="impactPlate_heavy_000,impactPunch_heavy_000,impactPunch_heavy_001">Crit<small>heavier</small></button>
+<button data-a="impactSoft_heavy_000,impactSoft_heavy_001">Getting hit<small>soft thud</small></button>
+<button data-a="error_001,error_004">Can't do that<small>no mana, not ready</small></button>
 </div>
 
-<h2>Hits that climb in pitch</h2>
-<p>Six hits in a row. Plain stays the same; climbing steps up a scale and starts over after a pause. It's in Settings → Sound (Off for now) so you can try both while playing.</p>
+<h2>Take B: rebuilt in code</h2>
+<p>Made from scratch, but no longer beeps: mostly noise shaped like real contact, a metal or wood "ring", a little grit so phone speakers carry the weight, and a short room echo.</p>
+<div class="board">
+<button data-s="hit_blade">Blade hit<small>tick, swish, steel ring</small></button>
+<button data-s="hit_blunt">Blunt hit<small>thump, wood knock</small></button>
+<button data-s="hit_fist">Fist hit<small>slap, padded body</small></button>
+<button data-s="crit_blade">Crit (blade)<small>double tap, ring</small></button>
+<button data-s="crit_blunt">Crit (blunt)<small>heavy thump</small></button>
+<button data-s="hurt">Getting hit<small>muffled thud</small></button>
+<button data-s="nope">Can't do that<small>wooden tok-tok</small></button>
+</div>
+
+<h2>Take B: hits that climb</h2>
+<p>Six blade hits in a row, plain then climbing.</p>
 <div class="pair">
-<button data-run="plain">Plain hits ×6<small>today's default</small></button>
+<button data-run="plain">Plain hits ×6<small>default</small></button>
 <button data-run="climb">Climbing hits ×6<small>steps up, then resets</small></button>
-</div>
-
-<h2>A stranger's hit, faint when close</h2>
-<p>Your hit at full volume, then another player's hit next to you, then one a few steps away. Farther than about 6 tiles is silent.</p>
-<div class="pair">
-<button data-run="mine">Your hit<small>full volume</small></button>
-<button data-run="other">Stranger, close then farther<small>quiet, muffled</small></button>
 </div>
 
 <div class="ask"><b>Questions</b>
 <ol>
-<li>Hit and crit: do they feel like hitting something? Too clicky, too soft?</li>
-<li>Climbing hits: keep it On by default, Off, or drop it?</li>
-<li>Stranger hits: is that the right "faint"? Quieter, louder?</li>
-<li>Button tap: keep it, or silent buttons?</li>
+<li>Take A (recorded), Take B (code), or a mix (e.g. recorded hits, code-made for the rest)?</li>
+<li>Any single sound that's clearly best or worst?</li>
+<li>Climbing hits: On by default, Off, or drop it?</li>
 </ol></div>
-<p class="note">Parked for later: footsteps. Next after your notes: monster notices and deaths, loot stings, cast sounds by school.</p>
+<p class="note">Settled: button taps silent, strangers' hits faint when close. Parked: footsteps. Recorded sounds would come from Kenney's CC0 packs (and other CC0 packs for spells and monsters), logged in credits.</p>
 </div>
 <script>window.sfxNoTap=true;var settings={sound:true,sfxVol:80,climb:false},player={x:0,y:0};</script>
 <script>
@@ -77,10 +83,10 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
   const runs={
     plain:async()=>{settings.climb=false;sfxClimb.t=-9;for(let i=0;i<6;i++){sfxHit(false);await wait(450)}},
     climb:async()=>{settings.climb=true;sfxClimb.t=-9;for(let i=0;i<6;i++){sfxHit(false);await wait(450)}settings.climb=false},
-    mine:async()=>{sfxHit(false);await wait(300)},
-    other:async()=>{sfxOther('hit',16,0);await wait(700);sfxOther('hit',64,0);await wait(300)}
+    
   };
   document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;await go();
+    if(b.dataset.a){const f=b.dataset.a.split(','),n=f[(+b.dataset.i||0)%f.length];b.dataset.i=(+b.dataset.i||0)+1;const au=new Audio('a/'+n+'.mp3');au.volume=0.8;au.play().catch(()=>{});lit(b,300);return}
     if(b.dataset.s){sfx(b.dataset.s);lit(b,250)}else if(runs[b.dataset.run]){b.classList.add('on');await runs[b.dataset.run]();b.classList.remove('on')}});
 }
 </script>
