@@ -74,7 +74,8 @@ Gate review after milestone 4: 5–10 friends play, then decide whether the core
 ### Desk chat: owner's notes, ideas and design talks
 **Order (owner, Nov 29):** finish the Zone 1 animations (Art) and the final balance pass (Code) first; the owner's playthrough comes after, as a check, not as the balance source. The owner plays through Zone 1 talking to Desk; each note becomes a card under Code or Art. **Open for the owner:** Balance showcase question on the Shaman's INT moved to the final balance pass (no answer needed). Desk also holds design talks and keeps the **waiting on the owner** list, split in two (owner, Nov 29):
 - **Waiting for your playtest:** the Zone 1 playthrough (notes become cards), timed climb to Malrec (then `QUEST_XP`), two-phone test, walking the outdoor borders, the wizard's quest lines read in game (v0.241).
-- **Waiting for your OK (showcase questions):** Art's 6 v0.243 questions and 6 Monk-move questions, the 3 Ranger throw questions (all on the Animation showcase); showcase video draft 1; soon the death soul looks (Art 1c).
+- **Waiting for your OK (showcase questions):** Art's 6 v0.247 questions, the 3 Ranger throw questions (all on the Animation showcase); showcase video draft 1; soon the death soul looks (Art 1c).
+- **Open design threads (Desk, Nov 29 night; all in `docs/backlog.md`):** name leaning **Oren's Heart** (quick web check clean; trademark search before final); Zone 1 boss pass (Skeleton King rips off his head and bats pour out, headless or carrying the head to decide; Gnawbone's summoned rats run faster); Hunter proves kills with task-only trophies; god-not-demon story twist.
 
 In the playthrough, look for:
 - **Gear looks (v0.217):** off hands at real size (Enchanter's pendulum), blue legs, Magician's cast; Zone 1 gear colours (v0.145).
