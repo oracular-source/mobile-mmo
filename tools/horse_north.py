@@ -18,6 +18,7 @@ W, H = 21, 26
 UP = 10                    # headroom above the grid for the rider (same as the side view)
 K = '#0b0a0f'
 COATS, TACK = hd.COATS, hd.TACK
+GREY_TAIL, GREY_TAIL_LIT = '#4a4644', '#6e6a66'   # grey coat only: darker than the coat so the tail stands out
 GROUND = 24                # hind hoof row (outline under it on row 25); the front hooves stand a row higher (further away)
 
 def mirror(px): return {(20 - x, y) for (x, y) in px}
@@ -161,14 +162,24 @@ def paint(P, coat, tack=None):
         if x in (4, 5, 15, 16): put({(x, y) for y in ys if y >= ys[0] + 3}, C['c'])  # the outer curve turns away from the light
     put({(10, y) for y in rc.get(10, []) if y > min(rc[10])}, C['c'])        # the line between the haunches
     if coat == 'grey':
-        put({(x, y) for (x, y) in rump if (x * 5 + y * 3) % 9 == 0 and 10 <= y <= 15 and abs(x - 10) >= 2}, C['c'])
+        # dapples, but none on the strip either side of the tail (its black edge would melt into them), and that strip
+        # kept the plain light coat, so the tail always has clean light grey round its outline (owner, Nov 30)
+        T0 = P['tail']
+        def near_tail(x, y): return any(abs(x - tx) <= 3 and ty == y for (tx, ty) in T0)
+        put({(x, y) for (x, y) in rump if (x * 5 + y * 3) % 9 == 0 and 10 <= y <= 15 and abs(x - 10) >= 2
+             and not near_tail(x, y)}, C['c'])
+        put({(x, y) for (x, y) in rump if near_tail(x, y) and g[y][x] == C['c'] and y < max(rc[x]) - 1}, C['C'])
     if tack: tack(g, P, 'cantle')
     # 6. tail down the middle, over the rump
     T = P['tail']
     ring(T, lambda q: K if q[1] > 15 or coat != 'chestnut' else C['d'])   # soft on the rump, black below it
-    put(T, C['M'])
     tt = P['tail_top']
-    put({(x, y) for (x, y) in T if y <= tt + 2 or (x == min(xx for (xx, yy) in T if yy == y) and y < tt + 8)}, C['Mh'])
+    lit = {(x, y) for (x, y) in T if y <= tt + 2 or (x == min(xx for (xx, yy) in T if yy == y) and y < tt + 8)}
+    if coat == 'grey':
+        # the grey's mane colour is too close to its coat: a darker tail (still lit down one side) reads as its own shape
+        put(T, GREY_TAIL); put(lit, GREY_TAIL_LIT)
+    else:
+        put(T, C['M']); put(lit, C['Mh'])
     # outer outline
     out = [r[:] for r in g]
     for y in range(H):
