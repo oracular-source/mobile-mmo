@@ -78,11 +78,11 @@ NPC['bank'] = dict(name='Banker', job='Keeps your bank', frames=[[
 "...ww..ww....",
 "...OO..OO...."],None], pal={'h':'#b8b4ac','L':'#c8c4b8','x':'#9a948a','R':'#6a2430','c':'#ece6d8','Y':'#e8c850','Q':'#8a6a3a'})
 # Marrow the Peddler (sell, buy orbs): a huge pack on his back, wide-brimmed hat, stubble, a walking stick, a pot.
-NPC['marrow'] = dict(name='Marrow the Peddler', job='Buys junk, sells orbs', frames=[[
-".............",
-"...RRRRRR....",
-"..RRRrrRRR...",
-"TTTTTTTTTTT..",
+NPC['marrow'] = dict(name='Marrow the Peddler', job='Buys junk, sells orbs', gw=18, pad=1, frames=[[  # gw 18 + pad 1 (v0.252): one spare column on his left for the sack
+"....RRRR.....",
+"...URRRRR....",
+"...NNNNNN....",
+"TTTTTTTTTTTT.",
 "...sesses....",
 "...ssssss....",
 "....hhhh.....",
@@ -94,7 +94,12 @@ NPC['marrow'] = dict(name='Marrow the Peddler', job='Buys junk, sells orbs', fra
 "...DDDDDD....",
 "...wwwwww....",
 "...ww..ww....",
-"...OO..OO...."],None], pal={'P':'#7a5e3a','B':'#5a6a7e','b':'#4a3420','R':'#8a3a2a','r':'#6a2a20','T':'#4a3a2a','h':'#6a5a4a','H':'#3e2a1c','D':'#5a5a3a','y':'#3a2818','L':'#c8a878','K':'#a8865a'})  # P pack canvas, B/b the rolled blanket on top
+"...OO..OO...."],None], pal={'P':'#7a5e3a','B':'#5a6a7e','b':'#4a3420','R':'#8a3a2a','U':'#a84e36','N':'#3a1c14','T':'#9a4430','h':'#6a5a4a','H':'#3e2a1c','D':'#5a5a3a','y':'#3a2818','L':'#c8a878','K':'#a8865a'})  # P pack canvas, B/b the rolled blanket on top
+# v0.252 (owner, Nov 29: the hat still didn't read and looked uneven): redrawn symmetric on his face (face x3-8, middle 5.5).
+# Refs (pixel/video game peddler and traveller hats): a hat reads by three stacked shapes, a domed crown narrower than
+# the brim, a dark band right across the crown's foot, and a brim clearly wider than the head on both sides by the same
+# amount. Crown 4 then 6 px (lit pixel top left), a full dark band, a 12 px brim lighter than the old near-black one
+# (that dark brim melted into the outline and read as eyebrows; it was also 3 px out on the left and 2 on the right).
 # v0.208 (owner: too much of a thigh gap): his trousers join under the coat and split a row lower.
 # v0.199 (owner: his arms seemed to go up into his hat; then: shoulders too broad): redrawn. Only his red hat sits on his
 # head, normal shoulders like the other townsfolk, a strap across his coat; arms hang at his sides, hands by his hips.
@@ -241,7 +246,7 @@ def loop(id):
         # hat a couple of pixels off his head (short dark hair showing under it), holds it, and sets it back down. The arm
         # stays outside the hat the whole time: hand at the brim's right end, never inside it.
         rows=[r.ljust(13,'.') for r in NPC[id]['frames'][0]]
-        hat=[(x,y) for y in range(1,4) for x,c in enumerate(rows[y]) if c in 'RrT']
+        hat=[(x,y) for y in range(0,4) for x,c in enumerate(rows[y]) if c in 'RUNT']
         arm_up={(10,8):'D',(10,9):'.',(10,10):'.',(10,11):'.',(10,7):'D',(11,6):'D',(11,5):'s',(11,4):'s'}   # sleeve up the side, hand at the brim
         def lifted(dy):
             mods=dict(arm_up);over={}
@@ -249,7 +254,8 @@ def loop(id):
             for x in range(3,9): mods[(x,3)]='H'                                   # hair under the hat
             for x in range(4,8): mods[(x,2)]='H'
             for x,y in hat: over[B(x,y-dy)]=rows[y][x]                             # the hat, raised
-            mods[(11,4)]='.';mods[(11,5)]='s';over[B(11,3-dy)]='s';over[B(11,4-dy)]='D'   # hand rises with the brim
+            for y in range(4-dy,6): over[B(11,y)]='D'                              # sleeve follows the hand up
+            over[B(11,4-dy)]='s'                                                   # hand under the brim's right tip (v0.252: the brim is 12 wide, so the hand pushes it up from below instead of covering its tip)
             return mods,over
         up1=lifted(1);up2=lifted(2)
         F=[(frame(id),1100),(frame(id,arm_up),200),(frame(id,up1[0],up1[1]),120),(frame(id,up2[0],up2[1]),700),
@@ -279,12 +285,18 @@ def loop(id):
             return frame(id,{},o)
         F=[(scene(22),900),(scene(23),500),(scene(22),900),(scene(23),500),(scene(23,2,True),180),(scene(22,1),160),(scene(21,-1),300),(scene(22),1100)]
     if id=='marrow' and F:  # v0.206 (owner: "make the sack bigger, if it'll read"): a tied burlap sack of goods hangs from
-        # his left hand on every frame: the hand grips the bunched neck, a rope tie, then a round, bulging bottom.
-        sack={(3,19):'s',                                         # his hand on the bunched neck
-              (2,20):'K',(3,20):'b',(4,20):'K',                       # rope tie, cloth bunched either side
-              (1,21):'K',(2,21):'L',(3,21):'K',(4,21):'K',(5,21):'P',
-              (0,22):'K',(1,22):'L',(2,22):'K',(3,22):'K',(4,22):'P',(5,22):'P',
-              (0,23):'K',(1,23):'K',(2,23):'K',(3,23):'P',(4,23):'P'}  # round bulging bottom resting by his boot
+        # his left hand on every frame. v0.252 (owner: it looked a little off): the old one was a slanted wedge that painted
+        # over his left trouser leg, so sack and leg ran together. Now a pear: a tuft of cloth above his fist, a dark rope
+        # tie under it, then a round body 3 then 4 wide resting by his boot, lit on the left, shadowed right and low, kept
+        # with a black outline always between it and his leg.
+        # His frame is one column wider on the left (pad 1, exported as ox so the game draws him in the same spot), which
+        # lets the sack keep its old size: 5 wide at the bottom, clear of his leg. Coordinates below are in the padded grid.
+        F=[([['.']+r[:-1] for r in g],ms) for g,ms in F]
+        sack={(3,19):'K',(4,19):'s',                                # tuft of gathered cloth, his hand on the neck
+              (3,20):'K',(4,20):'b',                                # bunched neck and the rope tie
+              (1,21):'K',(2,21):'L',(3,21):'K',(4,21):'K',
+              (0,22):'K',(1,22):'L',(2,22):'L',(3,22):'K',(4,22):'P',
+              (0,23):'P',(1,23):'K',(2,23):'K',(3,23):'P',(4,23):'P'}   # round bottom resting by his boot
         F=[(_addover(g,sack),ms) for g,ms in F]
     return F
 
@@ -331,6 +343,7 @@ def export(path='js/data/townsfolk.js'):
         used=set(''.join(frames))-set('.\n')
         pal={c:v for c,v in {'W':'#e8f4ff','k':'#0b0a0f',**COMMON,**NPC[id]['pal'],**GLOWPAL}.items() if c in used}
         out[id]={'name':NPC[id]['name'],'job':NPC[id]['job'],'lines':LINES[id],'pal':pal,'frames':[f.split('\n') for f in frames],'seq':seq}
+        if NPC[id].get('pad'): out[id]['ox']=NPC[id]['pad']   # v0.252: extra columns on the left; the game shifts him back by ox
     src=('// Town 1 townsfolk (v0.157, map lane; owner OK\'d draft 2, Nov 28): smith, gem cutter, banker, Marrow the Peddler, the wizard.\n'
          '// Numbers only, generated by tools/townsfolk_draft.py --game. Each frame is 19 x 26 (body 15 x 18 at the bottom, room above for\n'
          '// a coin, a lifted hat or sparks); seq is the idle loop as [frame, ms]. Glow pixels (* + ~ ^) have no outline.\n'

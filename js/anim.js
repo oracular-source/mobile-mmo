@@ -318,7 +318,7 @@ PPOSE.p1=PPOSE.p2=PPOSE.p3=PPOSE.main;
 // heavy hitters, 15% for the mid ones, Rogue and Monk barely longer. Looks only: the damage still lands at the press (sim
 // unchanged); the impact and your damage number wait for the strike frame. Every attack stays well inside the 1.5 s swing
 // gap. Poses whose hits carry their own timing (the Rogue's double stab, the Monk's moves) keep it. Flag off = today.
-const ATKT=/[?&]atkt\b/.test(location.search);
+const ATKT=!/[?&]atkt=0\b/.test(location.search); // live since v0.257 (owner OK'd the draft, Nov 29); ?atkt=0 shows the old timing
 const ATK_T={warrior:{main:[0.2,0.08],skill:[0.28,0.08]},paladin:{main:[0.2,0.08],skill:[0.28,0.08]},shadowknight:{main:[0.2,0.08],skill:[0.28,0.08]},
   shaman:{main:[0.2,0.07],skill:[0.27,0.07]},bard:{main:[0.2,0.07],skill:[0.27,0.07]},cleric:{main:[0.19,0.06,0.07],skill:[0.27,0.07]},
   rogue:{main:[0.16,0.08],skill:[0.22,0.08]},monk:{main:[0.16,0.08],skill:[0.22,0.08]}};
@@ -411,7 +411,7 @@ function poseHits(cls,k,T){const d=PLAYER15[cls],h=d&&d.hit&&d.hit[k];if(!h)retu
 // grows with the cast time), another fast burst near the end, then the snap. Area spells with no target (Frost Nova, Color
 // Flash) are offensive too: the same aimed hold, pointed the way you face.
 const CASTD={raise:0.07,hold:[0.12,0.18,0.24],rel:0.11,follow:0.09,def:0.4,fast:0.06,wave:0.35,burst:0.36,burstQ:0.3}; // seconds (burstQ: a burst is at most this share of a short cast)
-const CX_HOLD={high:[1,2],aim:[3,4],wave:[1,6],up:2};
+const CX_HOLD={high:[1,2],aim:[3,4],wave:[7,6],up:2}; // wave: frames 7/6 (the Magician's scepter upright, v0.257)
 // Offensive = cast at an enemy, a bolt, or anything that hurts or holds monsters with no target (area spells, a pet
 // blowing up, a venom totem); everything else (heals, buffs, summons, a decoy, blink, gate) goes high.
 const CAST_OFF_KINDS={nuke:1,dot:1,root:1,snare:1,slow:1,stun:1,cleave:1,lifetap:1,detonate:1,fear:1,mez:1,charm:1,taunt:1,ground:1,trap:1,mark:1};

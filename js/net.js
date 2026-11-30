@@ -279,7 +279,7 @@ function peerPose(p,img){const P=img&&img.poses;if(!P)return null;
   if(p.cast&&P.cx)return P.cx[castHoldFrame(time-(p.castT0==null?time:p.castT0),+p.cast.L||(+p.cast.p>0.05?(+p.cast.e||0)/p.cast.p:2),!!p.cast.ai,+p.cast.su||0)]; // their cast hold (L missing from an older version: worked out from e and p)
   if(p.cast&&P.cast)return P.cast[1];
   const q=p.pose;if(!q||!P[q.k])return null;
-  if(q.fi){const f=cxFrame(p,P);if(!f)p.pose=null;return f} // the cast hold's releaseconst T=poseT(p.cls,q.k)||PPOSE[q.k];let e=time-q.t0,i=0; // poses with more frames (the double stab) carry their own timings
+  if(q.fi){const f=cxFrame(p,P);if(!f)p.pose=null;return f} // the cast hold's releaseconst T=atkT(p.cls,q.k)||poseT(p.cls,q.k)||PPOSE[q.k];let e=time-q.t0,i=0; // poses with more frames (the double stab) carry their own timings
   if(e<0){p.pose=null;return null}
   while(i<T.length&&e>=T[i]){e-=T[i];i++}
   if(i>=T.length||!P[q.k][i]){p.pose=null;return null}

@@ -45,9 +45,11 @@ const vnum=v=>{const m=/(\d+)\.(\d+)/.exec(v||'');return m?+m[1]*1000+ +m[2]:0};
 fetch('lane.json').then(r=>r.json()).then(L=>{
   document.getElementById('title').textContent=L.title;document.title=L.title;
   const list=L.clips.slice().sort((a,b)=>vnum(b.version)-vnum(a.version)||(a.file?0:1)-(b.file?0:1));
-  // "Now": the newest round (its version), questions first; everything older goes in the drawer.
-  const top=list.length?vnum(list[0].version):0,now=list.filter(c=>vnum(c.version)===top),old=list.filter(c=>vnum(c.version)!==top);
-  now.sort((a,b)=>(a.file?1:0)-(b.file?1:0));
+  // "Now": the newest round plus every round whose question card is still open (no answered flag; owner, Nov 29: an
+  // open round folded under a newer one got missed), newest first, each round's questions first; the rest in the drawer.
+  const top=list.length?vnum(list[0].version):0,open=new Set(list.filter(c=>!c.file&&c.ask&&!c.answered).map(c=>vnum(c.version)));open.add(top);
+  const now=list.filter(c=>open.has(vnum(c.version))),old=list.filter(c=>!open.has(vnum(c.version)));
+  now.sort((a,b)=>vnum(b.version)-vnum(a.version)||(a.file?1:0)-(b.file?1:0));
   document.getElementById('now').innerHTML=now.length?now.map(card).join(''):'<p class="empty">Nothing in review right now.</p>';
   if(old.length){document.getElementById('old').innerHTML=old.map(card).join('');document.getElementById('older').hidden=false}
 }).catch(()=>{document.getElementById('now').innerHTML='<p class="empty">The clip list didn’t load. Try reloading the page.</p>'});

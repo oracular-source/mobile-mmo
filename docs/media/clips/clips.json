@@ -8,7 +8,8 @@
   "note": "Owner asked: swing the lantern at you.",
   "ask": [
    "Does the overhead lantern swing read? The lantern stays upright when raised (same picture); natural enough?"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.230-attack4-prior-before.gif",
@@ -41,7 +42,8 @@
    "Rogue: does the reverse-grip down stab read, and is the new speed right? Once you OK it, Stab goes back to two real hits.",
    "Greyfang's bite: reads now, or should his head lift more like Gnawbone's?",
    "Cleric sideways swat (draft from last round): make it his real attack, or keep the pummel?"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.229-attack3-boss1-before.gif",
@@ -635,7 +637,8 @@
    "Cleric: keep the sideways swat (draft) or stay with the overhead pummel he has today?",
    "Gnawbone's death: does the slump, the tail unwinding and the bone dropping read?",
    "Bodies now lie about 1 to 2 seconds before fading. Right length, or should small rats go faster?"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.226-magician-cast-before.gif",
@@ -891,7 +894,8 @@
    "Which of these still look broken to you, and what do you see (a jump, a frozen frame, a weapon that pops, something else)?",
    "Malrec: does the new staff swing read? Bigger or smaller swing?",
    "Big enemies now stand a little farther from you. Does that look right (Gnawbone, Greyfang, the boar)?"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.224-attack-gnaw-before.gif",
@@ -4413,7 +4417,8 @@
    "Corpse hands draft: put it in the game in place of the sink, change it, or skip?",
    "Drowned Prior: while he charges his drowned grasp spell, the lantern still glows ghostly green (that's the spell charging). Keep it, or make that warm too?",
    "Damage numbers still pop when the spell goes off, a split second before the bolt lands. Keep that, or wait for the bolt to land?"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.237-rogue-stab.gif",
@@ -4508,7 +4513,8 @@
    "Shared melee stance (?stance draft): put it in the game for every melee class, change it, or skip? The Warrior's and Monk's bigger lunges would become the calmer shared step.",
    "Warrior and Shadow Knight: their legs slide back a pixel on the main swing, like the Paladin's did. Plant them too?",
    "Corpse hands at real size: in the game, calmer (drop the little front hand, only the two leg hands), or skip?"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.238-rogue-stab-offhand.gif",
@@ -4660,7 +4666,8 @@
    "Monk: he lost his bigger lunge for the shared stance. OK?",
    "Greyfang: his body now barely moves forward and the neck does the work. Enough, or spring in 1-2 px more?",
    "Crits: bold enough on your phone? And should the Rogue's \"CRIT!\" word lose its ! too?"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.242-greyfang-bite.gif",
@@ -4876,7 +4883,8 @@
    "Bare-handed Rogue: take A (jab at head height) or take B (uppercut)? Lead with the back-hand cross like now, or front-hand jab first like a boxer?",
    "Monk: straight, body shot, off-hand cross in turn - right order? Cross less often (every 4th-5th)? Should his abilities join the cycle?",
    "Monk's cross: does the scroll held in the punching fist read, or should that hand throw a palm strike instead?"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.243-greyfang-bite-before.gif",
@@ -5198,7 +5206,8 @@
    "Feign Death: drop flat on his back like this, instead of today's crouch?",
    "Flurry, Hundred Fists and Whirling Flurry show each punch, but in the game all the hits land at once on the press. Spread the hits out to match the punches (like Rogue Stab), or keep the numbers as they are?",
    "An ability plays its move in place of the next punch and the punch cycle carries on after it. Right, or should the cycle start over after an ability?"
-  ]
+  ],
+  "answered": true
  },
  {
   "title": "Art round v0.243: questions",
@@ -5214,7 +5223,8 @@
    "Druid's crook: the hook now curls forward on top (it used to curl back behind his head and read as a bent pole), with the glow in the hook. Reads as a shepherd's staff?",
    "Magician's scepter: straight at 45° on every look now?",
    "Bare-handed punches: only the main attack cycles straight, body shot, cross (any class with a shield or off-hand item skips the cross). Other bare-handed abilities still use one plain punch for now. Fine?"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.244-ranger-shoot-rock.gif",
@@ -5567,7 +5577,8 @@
    "Crook: glow now sits on the end of the hook with no hard pixel. On long casts the leaf at the tip lights up bright green (that's the leaf being lit, not a painted pixel). OK, or move the glow just past the leaf into open air? Looks 3–4 also have a small gem inside the hook: keep or remove?",
    "Punches: robed classes punch with their sleeve, fist bigger on the hit. Warrior, Paladin and Shadow Knight stay bare-armed with the old 2x2 fist. Give them the bigger fist too?",
    "Monk: Crane Kick is now two real hits at half damage each (same total), so both kicks land. OK?"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.248-ranger-bola-one-rope.gif",
@@ -5614,7 +5625,8 @@
   "note": "Answer in chat.",
   "ask": [
    "Summons (Raise Bones, elementals, Animate Blade, Phantasm) now go up high with a quick straight up-and-down shake, so they no longer look like a buff; heals and buffs keep the slow shake. Reads right?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.253",
@@ -5663,7 +5675,8 @@
    "Summons now wave slowly side to side, the staff stepping out in front of the body and back. Reads right?",
    "Buffs go straight up and just hold, then buff (no shake). Feels right?",
    "All four now read as their own thing (offensive, heal, buff, summon)?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.253",
@@ -5735,7 +5748,8 @@
    "Does the new hat read as a wide-brimmed traveller's hat now, and does it look even?",
    "Keep the hat red with a dark band, or try a brown felt hat with a red band?",
    "Does the sack look right at this size?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.254",
@@ -5820,6 +5834,29 @@
    "Does the longer wind-up make the hits feel weightier?",
    "Is the beat on the hit short enough?",
    "Go live for all these classes, then do enemies next?"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.257",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "tag": "Animation: cast hold",
+  "file": "v0.257-cast-summon-magician-upright.gif",
+  "title": "Magician: Summon Earth, scepter upright for the summon wave",
+  "note": "Left v0.253 (the scepter tilted at 45° while waving), right new: the scepter stands straight up and sways side to side in front of him, like the Necromancer's staff (upright = defensive). His other casts keep the 45° hold."
+ },
+ {
+  "version": "v0.257",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "tag": "Animation",
+  "title": "Art round v0.257: question",
+  "note": "Answer in chat.",
+  "ask": [
+   "Magician's summon now holds the scepter straight up while it sways. Right?",
+   "Death soul (take B): should other players' souls look as faint as the draft (40% see-through, no ground light), or dimmer or brighter?",
+   "Attack timing is now on for everyone. Do enemies next (same long wind-up, fast strike, short beat)?"
   ]
  }
 ]

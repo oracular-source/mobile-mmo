@@ -3,6 +3,28 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.257",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "tag": "Animation: cast hold",
+   "file": "v0.257-cast-summon-magician-upright.gif",
+   "title": "Magician: Summon Earth, scepter upright for the summon wave",
+   "note": "Left v0.253 (the scepter tilted at 45° while waving), right new: the scepter stands straight up and sways side to side in front of him, like the Necromancer's staff (upright = defensive). His other casts keep the 45° hold."
+  },
+  {
+   "version": "v0.257",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "tag": "Animation",
+   "title": "Art round v0.257: question",
+   "note": "Answer in chat.",
+   "ask": [
+    "Magician's summon now holds the scepter straight up while it sways. Right?",
+    "Death soul (take B): should other players' souls look as faint as the draft (40% see-through, no ground light), or dimmer or brighter?",
+    "Attack timing is now on for everyone. Do enemies next (same long wind-up, fast strike, short beat)?"
+   ]
+  },
+  {
    "version": "v0.254",
    "date": "2026-11-29",
    "tag": "Draft: attack timing (?atkt)",
@@ -85,7 +107,8 @@
     "Does the longer wind-up make the hits feel weightier?",
     "Is the beat on the hit short enough?",
     "Go live for all these classes, then do enemies next?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.253",
@@ -134,7 +157,8 @@
     "Summons now wave slowly side to side, the staff stepping out in front of the body and back. Reads right?",
     "Buffs go straight up and just hold, then buff (no shake). Feels right?",
     "All four now read as their own thing (offensive, heal, buff, summon)?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.253",
@@ -206,7 +230,8 @@
     "Does the new hat read as a wide-brimmed traveller's hat now, and does it look even?",
     "Keep the hat red with a dark band, or try a brown felt hat with a red band?",
     "Does the sack look right at this size?"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.248-cast-summon-necro.gif",
@@ -244,7 +269,8 @@
    "note": "Answer in chat.",
    "ask": [
     "Summons (Raise Bones, elementals, Animate Blade, Phantasm) now go up high with a quick straight up-and-down shake, so they no longer look like a buff; heals and buffs keep the slow shake. Reads right?"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.245-greyfang-bite.gif",
@@ -521,7 +547,8 @@
     "Crook: glow now sits on the end of the hook with no hard pixel. On long casts the leaf at the tip lights up bright green (that's the leaf being lit, not a painted pixel). OK, or move the glow just past the leaf into open air? Looks 3–4 also have a small gem inside the hook: keep or remove?",
     "Punches: robed classes punch with their sleeve, fist bigger on the hit. Warrior, Paladin and Shadow Knight stay bare-armed with the old 2x2 fist. Give them the bigger fist too?",
     "Monk: Crane Kick is now two real hits at half damage each (same total), so both kicks land. OK?"
-   ]
+   ],
+   "answered": true
   }
  ]
 }

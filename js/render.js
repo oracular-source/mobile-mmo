@@ -924,7 +924,7 @@ function folkFrames(id){if(FOLK_IMG[id])return FOLK_IMG[id];const d=TOWNSFOLK[id
   FOLK_IMG[id].total=d.seq.reduce((t,s)=>t+s[1],0);return FOLK_IMG[id]}
 function drawFolk(e){const d=TOWNSFOLK[e.folk],im=folkFrames(e.folk);let t=((time+e.ph*7)*1000)%im.total,f=d.seq[0][0];
   for(const s of d.seq){if(t<s[1]){f=s[0];break}t-=s[1]}
-  const c=im[f];lx.drawImage(c,Math.round(e.x)-9,Math.round(e.y)+1-c.height)}
+  const c=im[f];lx.drawImage(c,Math.round(e.x)-9-(d.ox||0),Math.round(e.y)+1-c.height)}  // ox (v0.252): spare columns on the left of a wider frame (Marrow's sack)
 
 /* ---------- HUD ---------- */
 // Buff bar names and colours come from the abilities that give them (plus a few that aren't on every class).

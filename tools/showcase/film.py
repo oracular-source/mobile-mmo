@@ -56,6 +56,9 @@ AREA['gnawsqueal']='rat_tunnel'
 # Town 1's townsfolk (v0.158): stand by the hearth and watch the square for 6 s: every idle loop plays.
 SETUP['town']="P.x=23.5*16;P.y=22*16;P.dir=-1;P.tx=null;G.mobs.length=0;W.n=180;W.god=1;"
 AREA['town']='town'
+# Marrow the Peddler up close (v0.252, hat and sack pass): stand a few steps to his right and watch his hat-tip loop.
+SETUP['peddler']="P.x=18.6*16;P.y=21.9*16;P.dir=-1;P.tx=null;G.mobs.length=0;W.focus={x:15.3*16+24,y:21.6*16-10};W.n=120;W.god=1;"
+AREA['peddler']='town'
 # DEV mount (v0.211; mounts build v0.223): the Wizard trots the saddled chestnut past the paddock (the new horses) and back.
 SETUP['mount']="dev.mount=true;P.x=21.5*16;P.y=21.3*16;P.dir=1;P.tx=P.x+72;P.ty=P.y;G.mobs.length=0;W.focus=P;W.at=50;W.act=()=>{P.tx=P.x-72;P.ty=P.y};W.n=110;W.god=1;"
 AREA['mount']='town'
