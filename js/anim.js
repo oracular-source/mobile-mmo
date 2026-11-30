@@ -502,7 +502,7 @@ function glowTier(a){const m=a.mana||0;return m>=20?2:m>=10?1:0}
 // level-1 spell looks as before), plus GLOW_GROW.k steps for each doubling of the cost since level 1, at most GLOW_GROW.max.
 // With half growth that's about +0.6 of a step at level 8 and +1 at level 15 (Zone 1 starts small; grandeur saved for later).
 // L: the caster's level (yours by default; another player's phone works out their own and sends it, js/net.js d.gt).
-const GLOW_GROW={k:0.8,max:2.5};
+const GLOW_GROW={k:0.4,max:2.5}; // owner, Nov 30: k 0.8 grew too bright too fast; 0.4 puts the old level-15 look at level 50 (top for now, room left for later)
 function glowLv(a,L){if(!a)return 0;const T=glowTier(a);if(!a.mana)return T;const r=manaCost(a,L)/a.mana;
   return r>1?Math.min(GLOW_GROW.max,T+GLOW_GROW.k*Math.log2(r)):T}
 // A size table read at a smooth step g (0, 1, 2 are the table's own entries; between them it blends, past the end it carries on).
