@@ -75,10 +75,12 @@ def frames(id,openh):
     return fr
 # Angles, degrees clockwise from straight up, on the clean steps js/render.js tiltRows draws (27 = 1:2, 45 = 1:1).
 # The Magician holds his scepter at 45 (approved); he aims it at 63 (1:2 off level) and snaps it level at the target.
-CAST_HOLD={'magician':45}
-CAST_AIM={'magician':63}
-CAST_SNAP={'magician':90}
-CAST_WAVE={'magician':0}   # the summon wave (frames 6-7): scepter straight up
+# Owner (Nov 29): the Magician casts exactly like the Necromancer, scepter for staff: no special angles any more (his old
+# 45° hold / 63° aim / level snap are gone). Kept as empty tables so a class could still get its own angles later.
+CAST_HOLD={}
+CAST_AIM={}
+CAST_SNAP={}
+CAST_WAVE={}
 def angles(id):
     h=CAST_HOLD.get(id,0);a=CAST_AIM.get(id,27);w=CAST_WAVE.get(id,h);return [h,h,h,a,a,CAST_SNAP.get(id,45),w,w,w,w]
 # The standing off hand, empty: the knob of a fist under the sleeve opens into a flat palm turned up (two skin pixels side

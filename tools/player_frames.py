@@ -478,7 +478,7 @@ LEAN={'shadowknight':('main',),'bard':('s','main','strum')}   # leaned (rows sli
 # Tilted (owner, Nov 28: "the angle of the staff doesn't read, it has to be tilted"): the weapon is drawn as a straight
 # slanted line with an even step pattern (js/render.js tiltRows), at angles that land on a clean step: 45 = 1:1, 27 = 1:2
 # (one pixel across every two along), 76 = 1:4. Angles per pose frame, replacing the measured ones.
-TILT={'magician':{'cast':[45,45]},             # the scepter points out and up at the target (45-degree head)
+TILT={# Magician: no tilt (owner, Nov 29: he holds and casts his scepter exactly like the Necromancer's staff)
       'warrior':{'main':[27,117]},             # raise, then the slash forward ending just below level
       'paladin':{'main':[27,90],'skill':[27,90]},     # raise, then the smash stops halfway (owner, Nov 29: 135 looked like hitting the
                                                       # ground): the mace level, straight out at chest height onto the target's head or body

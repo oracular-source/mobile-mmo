@@ -3,6 +3,35 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.267",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "tag": "Animation: cast hold",
+   "file": "v0.267-magician-like-necro.gif",
+   "title": "Magician: scepter held and cast exactly like the Necromancer's staff",
+   "note": "Left before, right new. Standing: scepter straight up. Summon Earth: raised upright, slow side-to-side wave, upright lift. Elemental Lash: tipped at the target at the Necromancer's angle. Flame Shield (buff): straight up and hold. No 45° tilt anywhere."
+  },
+  {
+   "version": "v0.267",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "tag": "Animation: cast hold",
+   "file": "v0.267-necro-reference.gif",
+   "title": "Necromancer for comparison (unchanged)",
+   "note": "Standing, Raise Bones (summon wave) and Lifetap, so you can check the Magician matches."
+  },
+  {
+   "version": "v0.267",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "tag": "Animation",
+   "title": "Magician: does he match the Necromancer now?",
+   "note": "Answer in chat.",
+   "ask": [
+    "The Magician now stands, summons, buffs and attacks with his scepter exactly like the Necromancer's staff (no tilt). Right?"
+   ]
+  },
+  {
    "version": "v0.262",
    "date": "2026-11-29",
    "lane": "animation",
@@ -103,7 +132,8 @@
     "Magician's summon: scepter upright the whole way now, like the Necromancer. Right?",
     "Death soul in the game: does it read the way you wanted, and is the faint one for other players right now?",
     "Enemy attack timing: does the longer wind-up feel right on enemies too?"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.260-cast-summon-magician-upright.gif",
