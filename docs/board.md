@@ -3,15 +3,18 @@
 One place for the work: what's being built now, what's next, every idea, and what shipped. The game design lives in `design.md`; this file is the flow.
 
 ## How we work (lean)
-**Three chats (owner, Nov 28).** Running ~10 lane chats at once broke the live game twice (two chats pushing the same files) and every chat paid the start-up cost for a small piece of work. Now:
+**Three chats: Code, Art, Desk (owner, Nov 29; replaces Build/Art/Playtest from Nov 28).** Running ~10 lane chats at once broke the live game twice (two chats pushing the same files) and every chat paid the start-up cost for a small piece of work. "Build" was renamed **Code** (owner: "art build" kept getting mixed up with the Build chat). Now:
 | Chat (start phrase) | Covers | Owns |
 | --- | --- | --- |
-| **Build** ("Connect to GitHub. Build chat.") | bugs, balance, multiplayer, map, items, mounts code, skill tree, optimization | game rules, data numbers, maps, `net.js`, sim |
+| **Code** ("Connect to GitHub. Code chat.") | bugs, balance, multiplayer, map, items, mounts code, skill tree, optimization | game rules, data numbers, maps, `net.js`, sim |
 | **Art** ("Connect to GitHub. Art chat.") | character and enemy animations, gear looks, horses, spells, sprites, showcases | sprites, `anim.js`, art tools, lane showcases |
-| **Playtest** ("Playtest chat.") | the owner's live notes while he plays | turns notes into cards on this board; no building |
+| **Desk** ("Connect to GitHub. Desk chat.") | the owner's live play notes, new ideas, design talks (quest line, casting while moving, PC version…), "what's going on?", what's waiting on the owner | writes cards onto Code's and Art's lists and `docs/backlog.md`; **never touches game code** |
+- **Chats don't talk to each other; the board is the go-between.** Desk writes cards → Code/Art read their list, build, push, and write back what shipped plus any questions → Desk reads the board to tell the owner what shipped, what's next and what's waiting on him.
+- **Code and Art only build (owner, Nov 29).** They build, push, show clips and ask short yes/no questions. When a talk in Code or Art starts to run long (a design discussion, weighing options, a big new idea), say so in one line: **"This is getting long, I'm moving it to Desk. Pick it up there with 'Connect to GitHub. Desk chat.'"**, put it on the board as a Desk card, and go back to building. Quick answers ("looks good", "go") stay in Code/Art.
+- **One feature, one chat (owner, Nov 29).** A card that needs both code and art (like the Rogue's two-hit Stab) is done end to end by the chat that starts it, with a helper agent for the other half, and ships in one push. No passing it back and forth between Code and Art.
 - **Helper agents by default (owner, Nov 29):** every chat splits its work into as many helper agents as make sense, without asking (rule in `CLAUDE.md`); if it can't, it asks the owner first.
-- **Open one Build and one Art chat at most.** Each works its own section of Now, top to bottom. Parallel work happens inside a chat with helper agents (research, sims, drafts, reviews), not in extra chats. If a helper builds code, it gets its own copy of the repo and the chat merges.
-- **The owner queues work by telling any chat "next for Build/Art: …"**; it goes on this board under that chat. New ideas go to `docs/backlog.md` first.
+- **Open one Code, one Art and one Desk chat at most.** Each works its own section of Now, top to bottom. Parallel work happens inside a chat with helper agents (research, sims, drafts, reviews), not in extra chats. If a helper builds code, it gets its own copy of the repo and the chat merges.
+- **The owner queues work by telling any chat "next for Code/Art: …" (best in Desk)**; it goes on this board under that chat. New ideas go to `docs/backlog.md` first.
 - **Defects before features.** Bugs sit at the top of each chat's list.
 - **Push only with `bash tools/push.sh`** (fetches main, puts your work on top, blocks leftover merge lines, runs the quick checks, confirms it landed).
 - **Read `docs/status.md` first**, then only the parts of this board you need (Now, your cards). Don't read `docs/archive.md` unless you're looking up history.
@@ -36,7 +39,7 @@ One place for the work: what's being built now, what's next, every idea, and wha
 Gate review after milestone 4: 5–10 friends play, then decide whether the core is fun, web vs Godot, and whether to start phase 3 (multiplayer).
 
 ## Now
-### Build chat (top to bottom)
+### Code chat (top to bottom)
 1. **Bug: merge guard** ✅ done Nov 28: `tools/push.sh` (see How we work). Every push goes through it.
 2. **Bug: confirm the Bellringer freeze** (Necromancer, seen once): only if it shows up in the owner's playthrough (needs a crash report from Settings → Game).
 3. **Rogue Stab hits twice** ✅ v0.238 (owner said go, Nov 29): two real hits at half damage each, each rolling its own damage and crit, 0.42 s apart with the daggers; only Stab does this (Backstab and the rest stay one hit). Sim: wins the same (457 vs 453 of 510), fights ~5% longer (the second dagger lands a beat later). **Art #2 adds the impact on the second hit.**
@@ -56,8 +59,8 @@ Gate review after milestone 4: 5–10 friends play, then decide whether the core
 3. **North/south views, horses first (owner, Nov 29: horses walking north or south look silly, always side-on).** Draft the horse's south view (head and chest toward you, rider on top) and north view (rump and tail, rider's back), walk/trot and standing only; one body, the three coats are recolours; rider seat from `RIDE_LEG`. Switch to north/south only when movement is mostly vertical (steeper than ~60°) with a little hysteresis, so diagonals stay side-on and it never flickers. Attacks, casts and deaths stay left/right (you face your target). References first ("pixel horse front view", "video game horse back view"). Draft → lane showcase clips → owner notes → build. Next after horses: the wolf family (wolf, blight wolf, Greyfang, Old Scar, maybe boar); player back view only if the owner wants it after seeing the horses. Card "North/south views" in the backlog.
 4. **Then owner's pick:** spells (big spells as a setting), secondary motion for big creatures, pet spacing by monster size, Cleric/Rogue weapon tilt.
 
-### Playtest chat: owner's live-note Zone 1 playthrough
-The owner plays through Zone 1 talking to the chat; each note becomes a card under Build or Art. Look for:
+### Desk chat: owner's notes, ideas and design talks
+The owner plays through Zone 1 talking to Desk; each note becomes a card under Code or Art. Desk also holds design talks (next up: the quest line) and keeps the "waiting on the owner" list (#9 under Code). Look for:
 - **Gear looks (v0.217):** off hands at real size (Enchanter's pendulum), blue legs, Magician's cast; Zone 1 gear colours (v0.145).
 - **Hits:** no glow on physical attacks (v0.214); enemy regular attacks (Art #1).
 - **Pace:** your own time to Malrec (bots ~5 h with gear); do blues feel sparse but fair (~3 an hour)? Items reopens with these notes.

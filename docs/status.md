@@ -6,14 +6,14 @@
 
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
-## Three chats (owner, Nov 28)
-Running ~10 lane chats at once broke the live game twice in one night (two chats pushing the same files). Now there are three chats; parallel work happens inside a chat with helper agents. Push only with `bash tools/push.sh`.
+## Three chats: Code, Art, Desk (owner, Nov 29)
+Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks; never touches code). Code and Art only build; long talks move to Desk. A feature needing code and art is done end to end by one chat. Parallel work happens inside a chat with helper agents. Push only with `bash tools/push.sh`.
 
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
-| **Build** ("Connect to GitHub. Build chat.") — bugs, balance, multiplayer, map, items, mounts code | (1) Rogue Stab hits twice ✅ v0.238 (Art adds the second-hit impact); Smite/Turn Undead on any mob ✅ v0.239; Auto on rooted mobs setting ✅ v0.240; **building now: quest line** (Wizard's orb, 5 steps with side tasks, 3/4 level each); next: talk through the **quest line** (Wizard's orb quests); (later) **final balance pass** at the end of Zone 1 work: even out the Wizard, mixed level 10+ picks; (2) mounts: v0.223 shipped and owner OK'd (seats, trot, stable heads, 1.6x speed); (3) balance gaps: v0.225 shipped (owner to look at the Balance showcase). Waiting on owner: two-phone test, timed climb, borders walk. Parked: items, skill tree build, optimization, server, wizard's quest |
+| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | (1) Rogue Stab hits twice ✅ v0.238 (Art adds the second-hit impact); Smite/Turn Undead on any mob ✅ v0.239; Auto on rooted mobs setting ✅ v0.240; **building now: quest line** (Wizard's orb, 5 steps with side tasks, 3/4 level each); next: the **quest line** once Desk has talked it through (Wizard's orb quests); (later) **final balance pass** at the end of Zone 1 work: even out the Wizard, mixed level 10+ picks; (2) mounts: v0.223 shipped and owner OK'd (seats, trot, stable heads, 1.6x speed); (3) balance gaps: v0.225 shipped (owner to look at the Balance showcase). Waiting on owner: two-phone test, timed climb, borders walk. Parked: items, skill tree build, optimization, server, wizard's quest |
 | **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | v0.240 shipped all six v0.237 notes; 7 questions on the Animation lane showcase. Next: (1) Gnawbone's feet (stray green/brown pixels); (2) spell casts hold the staff up longer with a little flavour (before/after clips first); (3) north/south views, horses first (then the wolf family; player back view only if wanted); then owner's pick |
-| **Playtest** ("Playtest chat.") — owner's live notes while he plays Zone 1 | Checklist on the board (Now → Playtest): gear looks, no glow on physical hits, enemy attacks, time to Malrec, blues per hour, mount speed, borders, Bellringer freeze |
+| **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him | Next: talk through the **quest line** (draft 1 in the board/backlog); play-note checklist on the board (Now → Desk): gear looks, no glow on physical hits, enemy attacks, time to Malrec, blues per hour, mount speed, borders, Bellringer freeze |
 
 ## Last shipped (Nov 28–29)
 - v0.240 Settings → Auto on rooted mobs (Hit them / Wait); Auto waits on sleeping mobs and resumes when they wake
