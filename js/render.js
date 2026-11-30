@@ -435,7 +435,7 @@ function lightStamp(r,amb,kind){
     let a=kind==='cut'?Math.min(1,v*v*0.9/(1-amb)):v*v;
     const o=(y*size+x)*4;if(kind==='warm'){d[o]=255;d[o+1]=150;d[o+2]=60}else if(kind==='cool'){d[o]=170;d[o+1]=200;d[o+2]=215}d[o+3]=a*255;
   }
-  g.putImageData(id,0,0);stampCache[key]=c;return c;
+  putPx(g,id);stampCache[key]=c;return c;
 }
 // Whole pixels and the same width on both sides of x (owner, Nov 27: shadows shook, because a fractional position
 // smeared the edge pixels a little differently every frame while the body snapped to whole pixels).

@@ -19,5 +19,30 @@ function readsPixels(){if(_readsPx!==null)return _readsPx;
 // Lay pixels written into a fresh (see-through) ImageData over a canvas: the pixels written are opaque and replace what's
 // there exactly, the rest stays as it was. Same result as getImageData + edit + putImageData, without reading anything back.
 function putOver(g,img){const t=document.createElement('canvas');t.width=img.width;t.height=img.height;
-  t.getContext('2d').putImageData(img,0,0);g.drawImage(t,0,0)}
+  putPx(t.getContext('2d'),img);g.drawImage(t,0,0)}
+// Does putImageData really write pixels? In the owner's Windows Firefox it silently writes nothing (some canvas-blocking
+// add-on or setting; Edge and Chrome are fine), so the ground, the light map and the minimap came out black (Nov 29).
+// Write a known pattern and read it back; if it isn't there, or reads can't be trusted, putPx paints with fillRect instead.
+let _putsPx=null;
+function putsPixels(){if(_putsPx!==null)return _putsPx;
+  _putsPx=false;if(!readsPixels())return false;
+  try{const c=document.createElement('canvas');c.width=c.height=4;const g=c.getContext('2d'),img=g.createImageData(4,4);
+    for(let i=0;i<16;i++)img.data.set(i===6?[200,30,100,255]:[58,127,28,255],i*4);
+    g.putImageData(img,0,0);const d=g.getImageData(0,0,4,4).data;let ok=true;
+    for(let i=0;i<64;i++)if(d[i]!==img.data[i])ok=false;
+    _putsPx=ok}catch(e){}
+  return _putsPx}
+// putImageData that always shows up. Fallback: one fillRect per run of same-coloured pixels in a row (see-through ones
+// skipped), so a 1120x768 ground costs a few hundred thousand rects once per area, not per frame. Only drawn on a fresh,
+// see-through canvas (every caller does), so skipping clear pixels gives the same picture.
+const _pxCol=new Map();
+function putPx(g,img,x0,y0){x0=x0||0;y0=y0||0;
+  if(putsPixels()){g.putImageData(img,x0,y0);return}
+  const w=img.width,h=img.height,u=new Uint32Array(img.data.buffer,img.data.byteOffset,w*h),d=img.data;
+  let last=-1;
+  for(let y=0;y<h;y++){let x=0,r=y*w;
+    while(x<w){const v=u[r+x];if(d[(r+x)*4+3]===0){x++;continue}
+      let e=x+1;while(e<w&&u[r+e]===v)e++;
+      if(v!==last){let s=_pxCol.get(v);if(!s){const i=(r+x)*4;s='rgba('+d[i]+','+d[i+1]+','+d[i+2]+','+(d[i+3]/255)+')';if(_pxCol.size<65536)_pxCol.set(v,s)}g.fillStyle=s;last=v}
+      g.fillRect(x0+x,y0+y,e-x,1);x=e}}}
 const T=16;let MW=40,MH=30,WW=MW*T,WH=MH*T,zoneId='over';

@@ -46,7 +46,7 @@ function renderWorld(){
     if(t===10)c=[8,7,11];
     const o=(y*WW+x)*4;d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255;
   }
-  wg.putImageData(id,0,0);
+  putPx(wg,id);
   const px=(x,y,c)=>{wg.fillStyle=c;wg.fillRect(x,y,1,1)};
   for(let ty=0;ty<MH;ty++)for(let tx=0;tx<MW;tx++){
     const t=map[ty][tx],bx=tx*T,by=ty*T;

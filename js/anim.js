@@ -468,7 +468,7 @@ function castGlowStamp(r,col){const k=r+col;if(CGLOW[k])return CGLOW[k];
   const n=parseInt(col.slice(1),16),R=n>>16,G=n>>8&255,B=n&255,z=r*2+1,c=document.createElement('canvas');c.width=c.height=z;
   const g=c.getContext('2d'),id=g.createImageData(z,z),d=id.data;
   for(let y=0;y<z;y++)for(let x=0;x<z;x++){const v=Math.max(0,1-Math.hypot(x-r,y-r)/(r+0.5)),o=(y*z+x)*4;d[o]=R;d[o+1]=G;d[o+2]=B;d[o+3]=v*v*255}
-  g.putImageData(id,0,0);return CGLOW[k]=c}
+  putPx(g,id);return CGLOW[k]=c}
 // Owner (Nov 27, v0.133): no drifting motes and no flutter; just a steady glow that grows brighter as the bar fills.
 // Owner (Nov 27, v0.135): how big and bright it can get comes from the spell's mana cost, in three steps (GLOW_TIER), for
 // cast-time and instant spells alike; c.p is how far along it is (the cast bar, or the instant flash fading out).

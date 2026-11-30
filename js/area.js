@@ -254,7 +254,7 @@ function* bakeLightGen(A){ // pauses after each light
     const aw=warm[o],ac=cool[o],a=Math.min(1,aw+ac);if(a<=0)continue;const s=aw+ac;
     gi.data[p]=(255*aw+170*ac)/s;gi.data[p+1]=(150*aw+200*ac)/s;gi.data[p+2]=(60*aw+215*ac)/s;gi.data[p+3]=Math.round(a*255)}
     if(cy%32===31)yield}
-  cutC.getContext('2d').putImageData(ci,0,0);gloC.getContext('2d').putImageData(gi,0,0);
+  putPx(cutC.getContext("2d"),ci);putPx(gloC.getContext("2d"),gi);
   A.lmCut=cutC;A.lmGlow=gloC;
 }
 // Box blur in place, r cells each way, across then down.
@@ -458,7 +458,7 @@ function* paintGroundGen(A,g,groundOf){ // pauses after each row of tiles (see B
       // The colour patch: 8 x 8 blocks, wobbled for natural ground so they don't form a checker grid.
       let cx=px,cy=py;if(!built[t]){const k=((py>>1)*OW+(px>>1))*2;cx+=OFF[k];cy+=OFF[k+1]}
       d32[py*W+px]=pal[t][cell[((cy>>3)+1)*CW+(cx>>3)+1]]}}yield}
-  g.putImageData(img,0,0);
+  putPx(g,img);
   if(!readsPixels())A.groundPx=img.data; // the minimap's colours when this browser can't read the canvas back (Firefox privacy)
   return {types:types,at:at}}
 const EDGE_STRIP=256; // game pixels of edge ground kept for the mirror past each map edge (more than the camera ever shows: about half a screen)
