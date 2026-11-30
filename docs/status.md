@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.279** (Nov 29, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.280** (Nov 29, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
@@ -20,6 +20,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Order (owner, Nov 29):** animations first, playthrough after; balance on the back burner. **Waiting for his OK:** Art 1's ~20 v0.270 questions (unblocks Code's Skeleton King work), Sound's 4 monster-sound questions, his v0.269 test notes for Code, showcase draft 4 notes (v0.266, 52 s, music back). **Waiting for his playtest:** playthrough, timed climb, two-phone test, borders walk, wizard's lines. **Open:** teammate jump (testing-only) to Code now or backlog. After Zone 1: fight clips with bot captions, UI pass |
 
 ## Last shipped (Nov 28–30)
+- v0.280 sound: monster sounds round 2 (every Zone 1 family: notice, attack, death; bosses lower)
 - v0.279 Art 1: Skeleton King's real fight (head off, bats by group size, head held high, death sequence); boss adds scale with group size
 - v0.277 Code: spell glow grows more slowly (brightest at level 50, room for more later)
 - v0.276 Art 2: horse back view take 2 (space between the legs, short rider legs from behind)
