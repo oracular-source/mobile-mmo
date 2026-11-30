@@ -317,9 +317,9 @@ const BOTS={
     think(st){
       if(player.cast)return;
       const t=B.target();if(!t)return;
-      // Pull: Smite Undead on undead, Taunt (level 5), or walk in.
+      // Pull: Smite Undead (any mob since v0.239), Taunt (level 5), or walk in.
       if(!B.fighting().length){
-        if(isUndead(t)&&B.can('smiteu')){if(B.near(t,75))B.use('smiteu',t);return}
+        if(B.can('smiteu')){if(B.near(t,75))B.use('smiteu',t);return}
         if(B.can('taunt')){if(B.near(t,38))B.use('taunt',t);return}
         if(B.near(t,14)&&B.can('pstrike'))B.use('pstrike',t);return}
       // Rebuke fork (v0.169): Taunt weakens its mob, so keep it on whatever hits you.
@@ -335,8 +335,8 @@ const BOTS={
       const low=hitting.length>=2?0.55:0.35; // v0.155: on a camp, heal sooner
       if(B.hp()<low){if(dist(player,t)<=18+pad(t)&&B.can('hbash')){B.use('hbash',t);return}
         if((hitting.length<=1||t.stun>0||hitting.length>=2)&&B.can('pmend')){B.stop();B.use('pmend');return}}
-      // 3. Undead: Smite Undead.
-      if(isUndead(t)&&B.can('smiteu')&&dist(player,t)<=80){B.use('smiteu',t);return}
+      // 3. Smite Undead (double on undead).
+      if(B.can('smiteu')&&dist(player,t)<=80){B.use('smiteu',t);return}
       // 4. Consecrate where you stand when the mob is coming or in melee.
       if(!g&&B.can('consec')&&dist(player,t)<40){B.stop();B.use('consec');return}
       // 5. Two or more next to you: Divine Strike.

@@ -52,7 +52,7 @@ function update(dt){
     if(player.queued&&(time>player.queued.until||player.dead))player.queued=null;
     if(player.queued&&!player.cast&&player.gcd<=0){const q=player.queued.a;player.queued=null;cast(q);}
     const tg=player.target;
-    if(!player.queued&&settings.autoCast&&tg&&!tg.dead&&!hidden()&&!(player.fd>0)&&!(tg.lost>0)&&!(tg.mez>0)&&!player.cast&&player.gcd<=0&&!player.sit&&dist(player,tg)<=(ABI[loadout[0]].range||80)&&(!C.mana||player.mp>maxMP(player.lvl)*0.15))castSlot(0,true);
+    if(!player.queued&&settings.autoCast&&tg&&!tg.dead&&!hidden()&&!(player.fd>0)&&!(tg.lost>0)&&!(tg.mez>0)&&!tg.ccHold&&!player.cast&&player.gcd<=0&&!player.sit&&dist(player,tg)<=(ABI[loadout[0]].range||80)&&(!C.mana||player.mp>maxMP(player.lvl)*0.15))castSlot(0,true);
     const fight=inCombat(),L=player.lvl,fire=player.sit&&nearFire()?2:1,f=(1+L*0.1)*fire;
     if(!fight)player.lsUsed=false; // Last Stand comes back once the fight is over
     if(fire>1&&!player.warmed){player.warmed=true;log("The fire's warmth speeds your rest.",'#ffb347')}if(!player.sit)player.warmed=false;

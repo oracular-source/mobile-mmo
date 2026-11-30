@@ -115,7 +115,7 @@ const NEED=KILLS_PER_LEVEL.map((k,L)=>Math.round(k*xpEven(L)));
 const need=L=>NEED[L]||NEED[NEED.length-1];
 function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the Prior, the Bellringer)
   if(m.sp.rare)m.sp.up=false; // the rare is gone until a spawn rolls it again
-  m.dead=true;m.hp=0;m.sp.timer=m.sp.noRespawn?Infinity:respawnTime(m);m.sp.mob=null;
+  m.dead=true;m.hp=0;m.ccHold=0;m.sp.timer=m.sp.noRespawn?Infinity:respawnTime(m);m.sp.mob=null;
   {const tr=how!=='vanish'&&RAT_TYPES.indexOf(m.type)>=0&&wornTrick('rats');if(tr){const h=Math.max(1,Math.round(maxHP(player.lvl)*tr.rats));player.hp=Math.min(maxHP(player.lvl),player.hp+h);floatText(player.x+6,player.y-30,'+'+h,'#ff9de2');trickNote(tr,'mends you for '+h+'.')}} // Gnawed Ring
   if(curArea()&&curArea().instance){m.sp.gone=1;if(!m.mirror)namedSeal(m)} // v0.66: stays dead for the rest of the run (back up a floor too); a named can open the way on
   if(how!=='vanish')animDeath(m); // each family has its own death now; the old white spark burst is gone (owner, Nov 27)
@@ -497,6 +497,7 @@ function cast(a,quiet){
   player.gcd=a.noGcd?0:GCD*(a.shot&&player.buffs.rapid>0?0.5:1)*(a.melee&&songKind('haste')?tempoX():1); // noGcd (v0.175, Rebuke): doesn't cost you a swing
   // Using anything but Hide brings you out of hiding (Backstab still gets its stealth bonus).
   const fromHide=hidden();if(a.kind!=='stealth')unhide();
+  if(!quiet&&t&&t.ccHold)t.ccHold=0; // you pressed something at a mob you slept or rooted: Auto may hit it again (owner, Nov 29)
   if(free){player.freeSummon=0;applyAbility(a,t,fromHide);log('Rebirth: your summon comes instantly, at no cost.','#ff9a4a');return true}
   if(a.cast<=0){player.mp-=manaCost(a);player.cds[a.id]=cdFor(a);
     if(a.charges&&!(player.spareT>0)){player.spareT=cdFor(a);player.cds[a.id]=0.6} // Double Hop (Ranger fork): a second hop waits in store
@@ -571,7 +572,7 @@ function applyAbilityCore(a,t,fromHide){
     // v0.163: alone, or on a boss, it is the normal Gouge stun, so the Gouge-then-Backstab combo and the boss interrupt still work.
     const blindOk=a.blind&&!t.def.boss&&mobs.some(m=>m!==t&&!m.dead&&m.state==='chase'&&!(m.mez>0));
     if(a.kind==='stun'&&!t.dead&&blindOk){
-      t.mez=at(a.dur,a)*durMult(t);t.stun=0;t.mezDeep=0;if(pet&&pet.target===t)pet.target=null;floatText(t.x,t.y-26,'BLIND','#c9a227');log(cap(t.def.name)+' is blinded ('+Math.round(t.mez)+'s). Any damage breaks it.','#c9a227')}
+      t.mez=at(a.dur,a)*durMult(t);t.stun=0;t.mezDeep=0;t.ccHold=1;if(pet&&pet.target===t)pet.target=null;floatText(t.x,t.y-26,'BLIND','#c9a227');log(cap(t.def.name)+' is blinded ('+Math.round(t.mez)+'s). Any damage breaks it.','#c9a227')}
     else if(a.kind==='stun'&&!t.dead){t.stun=(a.blind?at(BASE_AB[a.id].dur,a):at(a.dur,a))*durMult(t);log(cap(t.def.name)+' is stunned ('+t.stun.toFixed(1)+'s).','#9fb8e0')}
     if(a.kidney){player.kidney=a.kidney;player.kidneyT=15} // Kidney Shot: the next 2 Backstabs work from any side
     // Shield Sweep (Warrior fork): every other mob in front of you takes the hit and a shorter stun.
@@ -586,7 +587,7 @@ function applyAbilityCore(a,t,fromHide){
     if(a.holy)holyPulse(Math.max(at(a.heal)*mult,h)*a.holy,a.name);}
   else if(a.kind==='hot'&&netHotAlly(a,at(a.dur,a),at(a.heal,a)*mult)){}
   else if(a.kind==='hot'){player.hots=(player.hots||[]).filter(o=>o.id!==a.id);player.hots.push({id:a.id,name:a.name,t:at(a.dur,a),next:2,heal:at(a.heal,a)*mult,holy:a.holy||0,holyAll:a.holyAll||0});if(a.ward)player.ward=at(a.dur,a);/* Warding Renew: blocks the next big hit while it lasts */burst(player.x,player.y-6,a.col,10,true);log(a.name+' is on you ('+Math.round(at(a.dur,a))+'s).','#7dffa6');}
-  else if(a.kind==='root'){t.root=at(a.dur,a)*durMult(t);burst(t.x,t.y,a.col,8);log(cap(t.def.name)+' is held by roots ('+Math.round(t.root)+'s).','#c8b07a');engage(t);}
+  else if(a.kind==='root'){t.root=at(a.dur,a)*durMult(t);t.ccHold=1;burst(t.x,t.y,a.col,8);log(cap(t.def.name)+' is held by roots ('+Math.round(t.root)+'s).','#c8b07a');engage(t);}
   else if(a.kind==='snare'){if(a.dmg){if(a.beam&&!a.bow&&!(isSpellBolt(a)&&(boltNew=spellBolt(player,t,a.beam,glowTier(a)))))beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});if(a.bow&&!logMute)arrowFly(t,a.beam);hitMob(t,at(a.dmg)*rr(0.85,1.15)*(1-t.def.armor)*mult,'direct',a.name);if(t.dead)return}
     t.snare=at(a.dur,a)*durMult(t);if(a.aslow){t.aslow=t.snare;t.aslowX=a.slowX||1.6;t.slowCast=1;t.deepSlow=a.deepSlow||0;if(a.drain)player.drainM={m:t,x:a.drain}} /* Deep Slow, Mind Drain (Enchanter forks) */burst(t.x,t.y,a.col,8);log(cap(t.def.name)+' is slowed by your '+a.name+' ('+Math.round(t.snare)+'s).','#9fd0d0');engage(t);
     // Thornsnare (Druid fork): thorns tick while the mob walks (update.js skips the tick while it stands and swings).
@@ -637,9 +638,9 @@ function applyAbilityCore(a,t,fromHide){
     burst(player.x,player.y-6,a.col,10,true);
     log('You slip away. '+n+(n===1?' foe loses':' foes lose')+' track of you for a moment: Hide now to escape, or get behind to Backstab.','#bdbdbd');}
   else if(a.kind==='pet'){raisePet(a.pet);}
-  else if(a.kind==='mez'){t.mez=at(a.dur,a)*durMult(t);t.stun=0;t.mezDeep=a.deep?1:0;if(pet&&pet.target===t)pet.target=null;
+  else if(a.kind==='mez'){t.mez=at(a.dur,a)*durMult(t);t.stun=0;t.mezDeep=a.deep?1:0;t.ccHold=1;if(pet&&pet.target===t)pet.target=null;
     // Mass Mez (Enchanter fork): up to 2 more awake mobs near the first one fall asleep too (never your target or a boss).
-    if(a.mass){mobs.filter(m=>m!==t&&m!==player.target&&!m.dead&&!m.def.boss&&!(m.mez>0)&&dist(m,t)<=40).slice(0,a.mass-1).forEach(m=>{m.mez=at(a.dur,a)*durMult(m);m.stun=0;m.mezDeep=0;if(pet&&pet.target===m)pet.target=null;floatText(m.x,m.y-26,'Zz','#e0c3ff');engage(m)})}burst(t.x,t.y-10,a.col,10,true);floatText(t.x,t.y-26,'Zz','#e0c3ff');log(cap(t.def.name)+' falls asleep ('+Math.round(t.mez)+'s). Anything that hits it wakes it.','#e0c3ff');}
+    if(a.mass){mobs.filter(m=>m!==t&&m!==player.target&&!m.dead&&!m.def.boss&&!(m.mez>0)&&dist(m,t)<=40).slice(0,a.mass-1).forEach(m=>{m.mez=at(a.dur,a)*durMult(m);m.stun=0;m.mezDeep=0;m.ccHold=1;if(pet&&pet.target===m)pet.target=null;floatText(m.x,m.y-26,'Zz','#e0c3ff');engage(m)})}burst(t.x,t.y-10,a.col,10,true);floatText(t.x,t.y-26,'Zz','#e0c3ff');log(cap(t.def.name)+' falls asleep ('+Math.round(t.mez)+'s). Anything that hits it wakes it.','#e0c3ff');}
   else if(a.kind==='charm'){charmMob(t,at(a.dur,a),a.thrall);}
   else if(a.kind==='taunt'){
     // Challenge (Paladin fork): every mob fighting near you. Rebuke: the one mob also hits softer.

@@ -2561,16 +2561,16 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-"kill": 10.9,
-"dmg": 15
+"kill": 9.9,
+"dmg": 16
 },
 {
 "lvl": 4,
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 19.8,
-"dmg": 42
+"kill": 18.7,
+"dmg": 39
 },
 {
 "lvl": 4,
@@ -2593,7 +2593,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-"kill": 10.9,
+"kill": 9.6,
 "dmg": 18
 },
 {
@@ -2601,8 +2601,8 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 21.0,
-"dmg": 55
+"kill": 19.0,
+"dmg": 46
 },
 {
 "lvl": 5,
@@ -2626,23 +2626,23 @@
 "wins": 0,
 "deaths": 10,
 "kill": 0,
-"dmg": 346
+"dmg": 293
 },
 {
 "lvl": 6,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-"kill": 12.3,
-"dmg": 27
+"kill": 11.0,
+"dmg": 22
 },
 {
 "lvl": 6,
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 22.9,
-"dmg": 63
+"kill": 20.8,
+"dmg": 59
 },
 {
 "lvl": 6,
@@ -2671,26 +2671,26 @@
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 5,
-"deaths": 5,
-"kill": 75.1,
-"dmg": 466
+"wins": 9,
+"deaths": 1,
+"kill": 73.6,
+"dmg": 492
 },
 {
 "lvl": 7,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-"kill": 12.3,
-"dmg": 31
+"kill": 11.0,
+"dmg": 26
 },
 {
 "lvl": 7,
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 22.8,
-"dmg": 74
+"kill": 20.9,
+"dmg": 67
 },
 {
 "lvl": 7,
@@ -2721,24 +2721,24 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 65.9,
-"dmg": 428
+"kill": 61.3,
+"dmg": 398
 },
 {
 "lvl": 8,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-"kill": 12.3,
-"dmg": 35
+"kill": 11.4,
+"dmg": 29
 },
 {
 "lvl": 8,
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 22.9,
-"dmg": 82
+"kill": 20.9,
+"dmg": 75
 },
 {
 "lvl": 8,
@@ -2769,15 +2769,15 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 42.5,
-"dmg": 244
+"kill": 44.6,
+"dmg": 259
 },
 {
 "lvl": 9,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-"kill": 12.5,
+"kill": 11.6,
 "dmg": 32
 },
 {
@@ -2785,8 +2785,8 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 24.0,
-"dmg": 88
+"kill": 20.5,
+"dmg": 74
 },
 {
 "lvl": 9,
@@ -2817,15 +2817,15 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 41.6,
-"dmg": 208
+"kill": 36.8,
+"dmg": 177
 },
 {
 "lvl": 10,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-"kill": 12.5,
+"kill": 11.7,
 "dmg": 35
 },
 {
@@ -2833,8 +2833,8 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 23.8,
-"dmg": 82
+"kill": 20.5,
+"dmg": 81
 },
 {
 "lvl": 10,
@@ -2865,8 +2865,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 36.3,
-"dmg": 169
+"kill": 35.0,
+"dmg": 160
 }
 ],
 "shadowknight": [

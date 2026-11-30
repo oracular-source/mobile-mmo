@@ -136,7 +136,7 @@ New rules this batch needs (everything else reuses what the game already has):
 | 2 | Renew | heal over time | Heals a bit every second for 12s |
 | 3 | Holy Light | nuke | Small ranged nuke, double vs undead (pull) |
 | 4 | Daze | stun | Short stun with the hammer |
-| 5 | Turn Undead | fear | Undead flee; doesn't work on anything else |
+| 5 | Turn Undead | fear | Any mob flees (v0.239; was undead only) |
 | 6 | Greater Heal | heal | Big heal, 2.5s cast, costs a lot of mana |
 | 8 | Divine Aura | buff | Can't be hurt for 4s (can't attack either), long cooldown |
 
@@ -192,16 +192,16 @@ New rules this batch needs (everything else reuses what the game already has):
 | 1 | Mend | heal | Small heal, 2s cast (was level 3) |
 | 2 | Holy Bash | stun | Shield stun |
 | 5 | Lay on Hands | heal | Full heal, very long cooldown (once a fight at most; was level 1) |
-| 4 | Smite Undead | nuke | Big nuke, undead only |
+| 4 | Smite Undead | nuke | Nuke on any mob, double on undead (v0.239) |
 | 5 | Taunt | taunt | Pull a mob off your pet or a friend (matters in groups) |
 | 6 | Consecrate | holy ground | A circle under you for 15s: you heal slowly in it, undead in it take damage |
 | 8 | Divine Strike | cleave | Hits all mobs in front of you, extra vs undead |
 
-**Pull:** Smite Undead on undead (level 4), otherwise Taunt or walk in. Level 6+: let the mob come to you, then Consecrate.
+**Pull:** Smite Undead (level 4, any mob), otherwise Taunt or walk in. Level 6+: let the mob come to you, then Consecrate.
 **Fight, in order:**
 1. Health very low and Lay on Hands ready → Lay on Hands.
 2. Health low and Holy Bash ready → Holy Bash, then Mend while it's stunned.
-3. Undead target and Smite Undead ready → Smite Undead.
+3. Smite Undead ready → Smite Undead (double on undead).
 4. Consecrate ready and the mob is coming or in melee → Consecrate where you stand, and **don't leave the circle**.
 5. Two or more next to you and Divine Strike ready → Divine Strike.
 6. Holy Bash ready → Holy Bash.
