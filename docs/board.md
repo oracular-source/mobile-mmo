@@ -40,6 +40,7 @@ Gate review after milestone 4: 5–10 friends play, then decide whether the core
 
 ## Now
 ### Code chat (top to bottom)
+0. **Owner wants to play tonight with his wife (Nov 29), maybe on PC: next up for Code.** (a) **Resume where you left off:** each character comes back in the area and spot it was in (today every session starts in Town 1 by the hearth, v0.168); inside an instanced dungeon or mid-fight, come back at the nearest safe spot (dungeon door, last campfire). Per character, saved with the rest (bump `SAVE_VERSION`). Small. (b) **PC check:** the game already runs in a PC browser at the live link (WASD/arrows move, 1–8 cast, Tab/Shift+Tab target, click = tap); quick pass so it plays well on a wide screen (layout centred/scaled sensibly, key hints in Settings, mouse wheel zoom) and phone↔PC multiplayer works. A real Steam build (desktop wrapper, store page) is a later card.
 1. **Bug: merge guard** ✅ done Nov 28: `tools/push.sh` (see How we work). Every push goes through it.
 2. **Bug: confirm the Bellringer freeze** (Necromancer, seen once): only if it shows up in the owner's playthrough (needs a crash report from Settings → Game).
 3. **Rogue Stab hits twice** ✅ v0.238 (owner said go, Nov 29): two real hits at half damage each, each rolling its own damage and crit, 0.42 s apart with the daggers; only Stab does this (Backstab and the rest stay one hit). Sim: wins the same (457 vs 453 of 510), fights ~5% longer (the second dagger lands a beat later). **Art #2 adds the impact on the second hit.**
