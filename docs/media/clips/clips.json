@@ -5222,7 +5222,7 @@
   "version": "v0.244",
   "date": "2026-11-29",
   "tag": "Animation",
-  "lane": "animation",
+  "lane": "code",
   "note": "Rangers now start with no bow, like everyone. Shoot without a bow is the thrown rock (as before): same damage, same timing."
  },
  {
@@ -5231,7 +5231,7 @@
   "version": "v0.244",
   "date": "2026-11-29",
   "tag": "Animation",
-  "lane": "animation",
+  "lane": "code",
   "note": "New: without a bow, Volley throws five small stones a beat apart that arc high and land spread across the area, each with a puff of dust. Same numbers as the arrow Volley (looks only); it no longer needs a bow."
  },
  {
@@ -5240,7 +5240,7 @@
   "version": "v0.244",
   "date": "2026-11-29",
   "tag": "Animation",
-  "lane": "animation",
+  "lane": "code",
   "note": "New: without a bow, Ensnaring Shot throws a bola: three weights on tan cords spinning through the air. On the hit they whip round the target and the cord stays wrapped across it while the snare lasts. Same numbers; it no longer needs a bow."
  },
  {
@@ -5249,7 +5249,7 @@
   "version": "v0.244",
   "date": "2026-11-29",
   "tag": "Animation",
-  "lane": "animation",
+  "lane": "code",
   "note": "Unchanged: with a bow equipped he draws and shoots as before. His first bow switches every skill back to arrows."
  },
  {
@@ -5257,7 +5257,7 @@
   "version": "v0.244",
   "date": "2026-11-29",
   "tag": "Animation",
-  "lane": "animation",
+  "lane": "code",
   "note": "Answer any of these in chat (keep / change / skip is fine).",
   "ask": [
    "Rock Volley: do five small stones arcing onto the area read as a handful of thrown rocks? More stones, bigger stones, or fine?",
@@ -5272,7 +5272,7 @@
   "version": "v0.246",
   "date": "2026-11-29",
   "tag": "Animation",
-  "lane": "animation"
+  "lane": "code"
  },
  {
   "file": "v0.246-ranger-volley-rocks.gif",
@@ -5281,7 +5281,7 @@
   "version": "v0.246",
   "date": "2026-11-29",
   "tag": "Animation",
-  "lane": "animation"
+  "lane": "code"
  },
  {
   "file": "v0.246-ranger-ensnare-bola.gif",
@@ -5290,7 +5290,7 @@
   "version": "v0.246",
   "date": "2026-11-29",
   "tag": "Animation",
-  "lane": "animation"
+  "lane": "code"
  },
  {
   "file": "v0.245-greyfang-bite.gif",
@@ -5575,7 +5575,7 @@
   "version": "v0.248",
   "date": "2026-11-29",
   "tag": "Animation",
-  "lane": "animation",
+  "lane": "code",
   "note": "Owner's note: so effects don't pile up on a mob (roots still have to read), the bola is now two weights on one cord in the air, and on the hit one rope across the body with a weight on each side, a little above the middle (feet left free for roots). Not real physics on purpose; it reads."
  }
 ]

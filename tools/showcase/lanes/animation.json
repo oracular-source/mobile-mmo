@@ -3,15 +3,6 @@
  "title": "Animation lane",
  "clips": [
   {
-   "file": "v0.248-ranger-bola-one-rope.gif",
-   "title": "Ranger, no bow: bola with one rope",
-   "version": "v0.248",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Owner's note: so effects don't pile up on a mob (roots still have to read), the bola is now two weights on one cord in the air, and on the hit one rope across the body with a weight on each side, a little above the middle (feet left free for roots). Not real physics on purpose; it reads."
-  },
-  {
    "file": "v0.245-greyfang-bite.gif",
    "title": "Greyfang's bite: he leaps in, no long neck",
    "version": "v0.247",
