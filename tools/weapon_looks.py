@@ -82,7 +82,7 @@ W['rapier']={
 W['crook']={
 # Druid: living wood with a curled hook at the top (no point to stab with), leaves on it. The hook curls forward, away
 # from his body (owner, Nov 29: it read upside down when it curled back over his head and hid behind it), and the cast
-# glow sits in the hook (TIP below).
+# glow sits on the end of the hook (TIP below).
 1:([".oo.","o..o","o..L","o...","o...","o...","o...","o...","o...","o...","o...","o...","o...","o...","O..."],9),
 2:([".oo.","o..o","o.Lo","o..L","o...","o...","o...","o...","o...","o...","o...","o...","o...","o...","O..."],9),
 3:([".oo.","o..o","o.go","o..L","y...","o...","o...","o...","o...","o...","o...","o...","y...","o...","O..."],9),
@@ -119,8 +119,10 @@ H45={'scepter':{
  3:["..l..",".lil.","liyil",".lil.",".+..."],
  4:[".l...y","..lll.","..igl.","..iil.",".y...l","+....."]}}
 # Where the cast glow and spell bolts sit, from the top of the shaft: [pixels across toward the head's side, pixels down
-# the weapon]. Only weapons whose head is off to one side of the shaft need one: the crook's glow sits in its hook.
-TIP={'crook':{1:[2,1],2:[2,1],3:[2,1],4:[3,2]}}
+# the weapon]. Only weapons whose head is off to one side of the shaft need one. The crook's glow sits on the very end of
+# its hook (owner, Nov 29, v0.245: "at the end of the arch, on the tip", not in the middle of the hook): the lowest pixel
+# of the hook's hanging leg, leaf or wood.
+TIP={'crook':{1:[3,2],2:[3,3],3:[3,3],4:[5,3]}}
 ROWS=[('Wizard','staff','#7dbbff'),('Necromancer','staff','#b48cff'),('Magician','scepter','#ff9a4a'),('Enchanter','scepter','#e0c3ff'),
       ('Druid','crook','#7dffa6'),('Shaman','spear','#7de0d0'),('Warrior','sword','#ffd27a'),('Shadow Knight','sword','#ff3b30','#24222a'),
       ('Cleric','mace','#fff0b0','#d8c890'),('Paladin','mace','#6aa8ff','#3a68c0'),('Bard','rapier','#ff7dc8'),('Rogue','dagger','#9aff7d'),('Ranger','bow','#7dffa6')]

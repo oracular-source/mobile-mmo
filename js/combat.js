@@ -528,7 +528,9 @@ let lateHits=[];
 function tickLateHits(dt){if(!lateHits.length)return;
   for(const h of lateHits)h.wait-=dt;
   const due=lateHits.filter(h=>h.wait<=0);lateHits=lateHits.filter(h=>h.wait>0);
-  for(const h of due){const t=h.t;if(!t||t.dead||!mobs.includes(t))continue;
+  for(const h of due){let t=h.t;
+    if(h.list){const L=h.list.filter(o=>!o.dead&&mobs.includes(o));t=L[h.h%Math.max(1,L.length)]} // Whirling Flurry: the punches go round the mobs that are still there
+    if(!t||t.dead||!mobs.includes(t))continue;
     hitMob(t,at(h.a.dmg)*rr(0.85,1.15)*(1-t.def.armor)*h.mult,'direct',h.a.name)}}
 function applyAbilityCore(a,t,fromHide){
   animPlayer(a,t); // looks only (js/anim.js): the body's attack or cast pose
@@ -559,7 +561,9 @@ function applyAbilityCore(a,t,fromHide){
     // Flurry: several quick hits in a row.
     if(a.spread){ // Whirling Flurry (Monk fork): the punches go round every mob next to you, your target first
       const list=[t].concat(mobs.filter(m=>m!==t&&!m.dead&&dist(m,player)<=a.spread));
-      for(let h=0;h<a.hits;h++){const m=list.filter(o=>!o.dead)[h%Math.max(1,list.filter(o=>!o.dead).length)];if(!m)break;hitMob(m,at(a.dmg)*rr(0.85,1.15)*(1-m.def.armor)*mult,'direct',a.name)}}
+      // v0.245 (owner: every punch shown must really land): with a beat, each punch lands on its own frame, picking its mob then
+      if(a.beat)a.beat.forEach((w,h)=>lateHits.push({t,wait:w,a,mult,list,h}));
+      else for(let h=0;h<a.hits;h++){const m=list.filter(o=>!o.dead)[h%Math.max(1,list.filter(o=>!o.dead).length)];if(!m)break;hitMob(m,at(a.dmg)*rr(0.85,1.15)*(1-m.def.armor)*mult,'direct',a.name)}}
     // Rogue Stab (owner, Nov 28): with a beat, each hit lands that many seconds after the press (lateHits, ticked in update),
     // each with its own damage roll, crit and number, so the two daggers read as two blows. The beats are the pose's hit
     // frames, so number, damage and impact all land exactly on the jab and on the down stab (owner, v0.241).

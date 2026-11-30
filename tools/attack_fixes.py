@@ -13,6 +13,8 @@ second run gives the same result.
      hit: jaws snapped shut, head down onto you; recover. v0.241: the jaws gape around your head on the
      smear and the head comes down so they shut across your face (hit 5 px onto you). v0.243: the neck reaches 4 px
      further on the hit (3 on the smear) so the nose ends just past your far eye and the bite covers your whole head.
+     v0.245 (owner: "the neck is too long ... he turns into a hot dog"): the neck stretches only 1-2 px; the whole wolf
+     springs in instead (drawn 5/8 px further in on smear/hit), rearing up on straightened hind legs, nose on the same spot.
   3. Old Scar's rend (every third bite): frames 3-5 slid his back half up and down against his front half, so he looked
      split in two. Now the whole body tugs back and forth as one piece (the clamped bite picture moved whole), with the
      blood drops kept.
@@ -145,7 +147,7 @@ def foreleg(rows,s,p,far=False):
   g.set(pr,pc+2,'D');cells.add((pr,pc+2))   # the paw's toes
   outline(g,list(cells))
   return [''.join(x) for x in g.g]
-def gf_hind(I,push):
+def gf_hind(I,push,rise=0):
   """Both hind legs planted (owner, Nov 29: the old galloping hind pair left him on one leg). His standing picture's
   hind pair (rows 14-20, columns 0-16: belly fringe, near leg light, far leg shaded), with the lower leg slanted back
   so the feet sit behind the hips and push: push=1 moves rows 17 and down 1 px back; push=2 also moves rows 18 and down
@@ -154,7 +156,7 @@ def gf_hind(I,push):
   for i,r in enumerate(I[14:21]):
     r=r[:17];row=14+i;d=(1 if row>=17 else 0)+(1 if push>1 and row>=18 else 0)
     out.append((r[d:]+'.'*d) if d else r)
-  return out
+  return out[:3]+[out[2]]*rise+out[3:]   # rise: the thigh row repeated, the hind legs straighten and lift the body (v0.245)
 def close_belly(rows,c0=14,c1=24,r0=11,r1=14):
   "Black outline under any belly fur left open where the front legs were taken out (between the hind legs and the forelegs)."
   g=G(rows)
@@ -162,11 +164,21 @@ def close_belly(rows,c0=14,c1=24,r0=11,r1=14):
     for r in range(r0,r1+1):
       if g.get(r,c) not in '.k' and g.get(r+1,c)=='.':g.set(r+1,c,'k')
   return [''.join(x) for x in g.g]
-SM_STRETCH,SM_LIFT=6,3   # smear: neck stretch, front lift
-HT_STRETCH,HT_LIFT,HT_DOWN=10,2,2    # hit: neck stretch, front lift, head brought down
+# v0.245 (owner: "the neck is too long ... he just turns into a hot dog"): the neck barely stretches; the whole wolf
+# springs in instead (FWD: px further in than v0.243's hips, a draw offset only), rearing up on the hips (LIFT) so his
+# head meets yours without a long reach. FWD + STRETCH = v0.243's stretch, so the nose lands where it did.
+def notch(rows,c0=17,c1=31):
+  "Close one-pixel notches the lean leaves at its pivot (a gap with body left, right and above it gets the black outline)."
+  g=G(rows)
+  for r in range(1,len(g.g)):
+    for c in range(c0,c1+1):
+      if g.get(r,c)=='.' and '.' not in (g.get(r,c-1),g.get(r,c+1),g.get(r-1,c)):g.set(r,c,'k')
+  return [''.join(x) for x in g.g]
+SM_STRETCH,SM_LIFT,SM_FWD,SM_RISE=1,4,5,1          # smear: neck stretch, front lift, whole body forward, body up on straightened hind legs
+HT_STRETCH,HT_LIFT,HT_DOWN,HT_FWD,HT_RISE=2,4,3,8,1    # hit: same, plus the head brought down onto your face
 # The head starts where the stretched neck ends, so the muzzle dip and the head-down cut follow the stretch.
 HT_NECK=24+HT_STRETCH;HT_DIP=(HT_NECK+9,HT_NECK+10,-1)   # head-down cut (column), muzzle dip (from col, full col, rows)
-TOP=4   # blank rows added above every Greyfang attack frame, so the lifted front and head have room to rise
+TOP=6   # blank rows added above every Greyfang attack frame, so the lifted front and head have room to rise
 def top(rows,n=TOP):return ['.'*len(rows[0])]*n+rows
 def untop(rows):
   "Drop blank rows at the top (frames stand on their bottom row, so this moves nothing on screen)."
@@ -187,23 +199,23 @@ def gf_frames():
   wind=wind[:17]+wind[18:]          # fold a leg row: the body sinks a pixel
   wind=wind[:len(I)]
   # smear: springing in: hind legs planted and pushing (feet stay down), forelegs coming up, neck stretching, jaws gaping
-  sm=top(jaw_open(jaw_open(pad(I[:14],12)+[r.ljust(W+12,'.') for r in gf_hind(I,1)],r0=9),r0=10))
+  sm=top(jaw_open(jaw_open(pad(I[:14],12)+[r.ljust(W+12,'.') for r in gf_hind(I,1,SM_RISE)],r0=9),r0=10))
   sm=stretch(sm,SM_STRETCH,rmax=13+T)
-  sm=foreleg(sm,(13+T,26),(17+T,32),far=True);sm=foreleg(sm,(14+T,22),(18+T,28))
-  sm=lean(sm,17,28,SM_LIFT)             # pivots at the hips, so the hind legs and feet never lift
-  sm=close_belly(sm,r0=11+T-SM_LIFT,r1=14+T)
+  sm=foreleg(sm,(13+T,24),(18+T,28),far=True);sm=foreleg(sm,(14+T,21),(19+T,25))   # from the chest under the short neck
+  sm=lean(sm,17,25,SM_LIFT)             # pivots at the hips, so the hind legs and feet never lift
+  sm=notch(close_belly(sm,r0=11+T-SM_LIFT,r1=14+T))
   # hit: on you: neck at full stretch, front up on the hips, jaws snapped shut, the muzzle coming down onto your face
-  ht=top(pad([GF_SHUT.get(i,r) for i,r in enumerate(I[:14])],14)+[r.ljust(W+14,'.') for r in gf_hind(I,2)])
+  ht=top(pad([GF_SHUT.get(i,r) for i,r in enumerate(I[:14])],14)+[r.ljust(W+14,'.') for r in gf_hind(I,2,HT_RISE)])
   ht=stretch(ht,HT_STRETCH,rmax=13+T)
-  ht=foreleg(ht,(13+T,29),(16+T,36),far=True);ht=foreleg(ht,(14+T,25),(17+T,33))
-  ht=lean(ht,17,30,HT_LIFT)              # pivots at the hips: rear and hind feet stay down, the front rises
+  ht=foreleg(ht,(12+T,25),(17+T,30),far=True);ht=foreleg(ht,(13+T,22),(18+T,26))
+  ht=lean(ht,17,HT_NECK,HT_LIFT)            # pivots at the hips: rear and hind feet stay down, the front rises
   ht=lean(ht,*HT_DIP,rmax=12+T)         # the muzzle tips down: the bite comes down over your head onto your face
   ht=move(ht,HT_NECK,12+T,HT_DOWN,0)   # the whole head comes down a pixel onto your face (moved whole, never squashed)
   ht=[list(r) for r in ht]
   n=HT_NECK
   for r,c,ch in ((2+T,n,'k'),(2+T,n+1,'k'),(3+T,n,'A'),(3+T,n+1,'A'),(4+T,n,'A')):ht[r][c]=ch   # neck seam left by bringing the head down
   ht=[''.join(r) for r in ht]
-  ht=close_belly(ht,r0=11+T-HT_LIFT,r1=14+T)
+  ht=notch(close_belly(ht,r0=11+T-HT_LIFT,r1=14+T))
   rc=pad(I)
   f=lambda rows,a,by=0:{'rows':untop(G(rows).rows()),'ax':a,'by':by}
   # Where it lands: v0.229-v0.240 put the hit 3 px onto you (front 25); v0.237's 30 sat on top of you. v0.241 springs the
@@ -211,7 +223,8 @@ def gf_frames():
   # jaws reach over your face (hit front 28, about 5 px onto you: the near eye; mob_reach's lunge drops to 0).
   # v0.243 (owner: "his nose ends a little past your far eye, so he bites your whole head"): the neck alone reaches
   # 4 px further on the hit (HT_STRETCH 6->10) and 3 on the smear, so the hips, hind feet and anchors stay put.
-  return {'wind':f(wind,ax+3),'smear':f(sm,ax-2),'hit':f(ht,ax-2),'rec':f(rc,ax-1)}
+  # v0.245: the neck gives most of that back and the whole wolf springs in instead (ax moved by FWD, a draw offset only).
+  return {'wind':f(wind,ax+3),'smear':f(sm,ax-2-SM_FWD),'hit':f(ht,ax-2-HT_FWD),'rec':f(rc,ax-1)}
 def fix_greyfang(E):
   E.update(gf_frames());E['t']=[0.3,0.08,0.18,0.14]   # Gnawbone's rhythm: a wind-up you can see, then the snap
 

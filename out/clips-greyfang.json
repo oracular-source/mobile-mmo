@@ -1,20 +1,4 @@
 [
- {
-  "file": "v0.243-greyfang-bite-before.gif",
-  "title": "Greyfang bite, before (v0.242)",
-  "version": "v0.243",
-  "date": "2026-11-29",
-  "tag": "Animation",
-  "lane": "animation",
-  "note": "Before: the bite as it was in v0.242. His nose stops on your near eye, so the jaws only catch the front of your face."
- },
- {
-  "file": "v0.243-greyfang-bite.gif",
-  "title": "Greyfang bites your whole head",
-  "version": "v0.243",
-  "date": "2026-11-29",
-  "tag": "Animation",
-  "lane": "animation",
-  "note": "His neck reaches 4 px further on the bite: the open jaws now reach your face on the lunge, and when they snap shut his nose ends just past your far eye, so the bite covers your whole head. Both hind feet stay planted; reach and hit timing unchanged. Filmed from both sides."
- }
+ {"file":"v0.245-greyfang-bite.gif","title":"Greyfang's bite: he leaps in, no long neck","version":"v0.245","date":"2026-11-29","tag":"Animation","lane":"animation","note":"Your note: the neck was too long and he turned into a hot dog. Now his neck stays normal and his whole body springs in: he rears up on his straightened hind legs (front up 4 px, body up 1), jaws wide at your face, then snaps shut over your whole head. Same reach, same timing, same damage. Facing left and right."},
+ {"file":"v0.245-greyfang-bite-before.gif","title":"Greyfang's bite: before (v0.243, the long neck)","version":"v0.245","date":"2026-11-29","tag":"Animation","lane":"animation","note":"The v0.243 bite for comparison: the neck stretched 10 px on the hit and 6 on the smear."}
 ]

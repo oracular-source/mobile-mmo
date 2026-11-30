@@ -151,7 +151,7 @@ const CLASSES={
     {id:'fkick',icon:'kick',name:'Flying Kick',short:'Kick',lvl:2,mana:0,cast:0,cd:[12,8,0.4],range:60,col:'#ffb37a',tgt:1,tag:'Leap + kick',kind:'nuke',dmg:[6,2.4],dash:1,melee:1},
     {id:'mfeign',icon:'tomb',name:'Feign Death',short:'Feign',lvl:3,mana:0,cast:0,cd:[20,12,0.6],col:'#9a9a9a',tgt:0,tag:'Split the pull',kind:'feign',split:1,melee:1},
     {id:'sweep',icon:'star',name:'Leg Sweep',short:'Sweep',lvl:4,mana:0,cast:0,cd:[10,6,0.5],range:18,col:'#c9a227',tgt:1,tag:'Stun',kind:'stun',dmg:[3,1],dur:[2,0.1],melee:1},
-    {id:'flurry',icon:'flurry',name:'Flurry',short:'Flurry',lvl:5,mana:0,cast:0,cd:[14,9,0.5],range:18,col:'#ffe9a8',tgt:1,tag:'Five punches',kind:'nuke',dmg:[3,1.2],hits:5,melee:1},
+    {id:'flurry',icon:'flurry',name:'Flurry',short:'Flurry',lvl:5,mana:0,cast:0,cd:[14,9,0.5],range:18,col:'#ffe9a8',tgt:1,tag:'Five punches',kind:'nuke',dmg:[3,1.2],hits:5,beat:[0.05,0.15,0.25,0.35,0.45],melee:1}, // beat: each punch lands on its own frame of the move (tools/monk_moves.py beats('fl'); owner: shown hits are real hits, like Stab)
     {id:'deflect',icon:'shield',name:'Deflect',short:'Deflct',lvl:6,mana:0,cast:0,cd:[40,28,1.2],col:'#cfd6e0',tgt:0,tag:'Dodge all hits',kind:'buff',buff:'deflect',dur:[3,0.1],melee:1},
     {id:'dragon',icon:'flame',name:'Dragon Strike',short:'Dragon',lvl:8,mana:0,cast:0,cd:[16,10,0.6],range:18,col:'#ff9a4a',tgt:1,tag:'Big hit + knockback',kind:'nuke',dmg:[18,6],knock:22,melee:1}]},
   shaman:{name:'Shaman',role:'Hybrid',solo:'Easy',blurb:'Slows the mob so it barely hurts, stacks poisons, drops a totem.',hp:[40,12],mana:[42,11],ac:4,regen:1,caster:1,gear:['shaman'],dotStack:0.1,intX:1.5,desc:'Never casts a bolt. Slows the mob so it barely hurts, stacks poisons (each one a bit stronger with the other on), drops a totem and walks away. Solo: strong and safe.',
@@ -283,15 +283,17 @@ const FORKS={
   {lvl:14,ab:'disengage',opts:[
     {id:'a',name:'Recoil Shot',desc:'Hop back and fire a free shot that snares.',set:{recoil:5}},
     {id:'b',name:'Double Hop',desc:'Two hops stored, for long kites.',set:{charges:2}}]}],
+  // v0.245: beats = seconds from the press to each punch or kick frame of the Monk's moves (tools/monk_moves.py beats()), so every
+  // hit shown is a real hit with its own roll (owner's rule, like Stab). Crane Kick's move is two kicks: two hits at half damage, same total.
   monk:[{lvl:10,ab:'mfeign',opts:[
     {id:'a',name:'Perfect Split',desc:'When you stand up, the mob you kept is stunned for 2s.',set:{standStun:2}},
     {id:'b',name:'Still Water',desc:'You get health and mana back fast while you lie there: a rest in the middle of a fight.',set:{still:0.08}}]},
   {lvl:12,ab:'flurry',opts:[
-    {id:'a',name:'Hundred Fists',desc:'More punches on one mob.',set:{hits:7,dmg:[2.4,1]}},
-    {id:'b',name:'Whirling Flurry',desc:'Six punches spread across every mob around you.',set:{hits:6,spread:24}}]},
+    {id:'a',name:'Hundred Fists',desc:'More punches on one mob.',set:{hits:7,dmg:[2.4,1],beat:[0.05,0.1,0.15,0.2,0.25,0.3,0.35]}},
+    {id:'b',name:'Whirling Flurry',desc:'Six punches spread across every mob around you.',set:{hits:6,spread:24,beat:[0.04,0.15,0.26,0.37,0.48,0.59]}}]},
   {lvl:14,ab:'fkick',opts:[
     {id:'a',name:'Tiger Leap',desc:'If the mob you leap at dies within 3s, Flying Kick is ready again.',set:{dmg:[6.6,2.6],tiger:3}},
-    {id:'b',name:'Crane Kick',desc:'Landing stuns every mob near you for 1.5s.',set:{crane:1.5,craneR:24}}]}],
+    {id:'b',name:'Crane Kick',desc:'Landing stuns every mob near you for 1.5s.',set:{crane:1.5,craneR:24,hits:2,beat:[0.13,0.33],dmg:[3,1.2]}}]}],
   shaman:[{lvl:10,ab:'drowsy',opts:[
     {id:'a',name:'Torpor',desc:'A stronger attack slow on one mob.',set:{aslowX:1.75}},
     {id:'b',name:'Drowsy Cloud',desc:'A weaker slow on every mob near your target.',set:{splash:40,aslowX:1.3}}]},

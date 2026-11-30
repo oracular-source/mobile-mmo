@@ -4,13 +4,14 @@ Each spell is cast once at a wolf standing 44 px to the right in an open spot of
 still, you can't be hurt), with a short pause before and after. The page loads once from CAST_BEFORE (a copy of the game
 before the change, e.g. git archive main into /tmp; left) and once from this repo (right), both with ?film; the game loop is stepped by hand at 30 fps so it plays at true speed. Frames are cropped at native game
 pixels, put side by side (today left, draft right, a 2 px divider) and enlarged x4 by whole pixels with no smoothing.
+A spell id with @seconds (e.g. plague@2.5) films it as if it had that cast time (a look demo only).
 Spell id 'stand' films a few seconds standing still (the off hand). Out (CAST_OUT, default /tmp/castfilm): <class>.gif and
 <class>_strip.png (every frame, for checking)."""
 import asyncio,base64,io,os,sys
 from playwright.async_api import async_playwright
 from PIL import Image
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT=os.environ.get('CAST_OUT','/tmp/castfilm');BEFORE=os.environ.get('CAST_BEFORE','/tmp/castbefore');SCALE=4;FPS=30;W,H=80,50;GAP=44
+OUT=os.environ.get('CAST_OUT','/tmp/castfilm');BEFORE=os.environ.get('CAST_BEFORE','/tmp/castbefore');SCALE=4;FPS=30;W,H=80,50;GAP=int(os.environ.get('CAST_GAP',44))  # CAST_GAP: closer for area spells (Frost Nova reaches 34 px)
 # The class's common starter-look weapon in hand (the draft only changes casters holding a weapon).
 WPN={'wizard':'oakstaff','necro':'oakstaff','druid':'gcrook','magician':'tinscep','enchanter':'tinscep','shaman':'fspear','cleric':'imace'}
 JS='''([ids,gap,wpn])=>{delete inv.equip.offhand;if(wpn)inv.equip.weapon=wpn;else delete inv.equip.weapon;const G=__game,P=G.player;simState.busy=true;settings.autoCast=false;const dt=1/30;
@@ -23,7 +24,7 @@ JS='''([ids,gap,wpn])=>{delete inv.equip.offhand;if(wpn)inv.equip.weapon=wpn;els
     time+=dt;update(dt);P.dir=1;render();
     out.push(document.querySelector('canvas').toDataURL());boxes.push([(P.x-camX),(P.y-camY)])};
   for(let i=0;i<10;i++)step();
-  ids.forEach(id=>{if(id==='stand'){for(let i=0;i<60;i++)step();return}const a=ABI[id];P.cds={};P.gcd=0;P.cast=null;P.queued=null;P.pose=null;cast(a,true);
+  ids.forEach(id=>{if(id==='stand'){for(let i=0;i<60;i++)step();return}const [aid,ct]=id.split('@'),a=ct?Object.assign({},ABI[aid],{cast:+ct}):ABI[aid];P.cds={};P.gcd=0;P.cast=null;P.queued=null;P.pose=null;cast(a,true);
     const n=Math.round(((a.cast||0)+1.0)/dt);for(let i=0;i<n;i++)step();
     for(let i=0;i<6;i++)step()});
   return {shots:out,boxes:boxes,S:S}}'''

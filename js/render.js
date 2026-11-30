@@ -166,7 +166,7 @@ function withOff(im,O,fi){if(!O)return im;const back=O.mode==='back',a=back?(im.
   const f=document.createElement('canvas');f.width=c.width;f.height=c.height;const fg=f.getContext('2d');fg.translate(c.width,0);fg.scale(-1,1);fg.drawImage(c,0,0);
   return{c:c,f:f,w:c.width,h:c.height,by:(im.by||0)+B,pad:(im.pad||0)+L,hand:[a[0]+L,a[1]+T],eye:im.eye&&[im.eye[0]+L,im.eye[1]+T],dt:T}}
 // Every frame of a player picture with the off hand on: standing, steps, and each pose (with its walking-leg versions).
-function offAll(im,O){if(!O)return im;const o=withOff(im,O,0);o.ax=im.ax;o.fo=im.fo;o.steps=im.steps.map((st,i)=>withOff(st,O,i?3:1));o.poses={};
+function offAll(im,O){if(!O)return im;const o=withOff(im,O,0);o.ax=im.ax;o.fo=im.fo;o.soft=im.soft;o.steps=im.steps.map((st,i)=>withOff(st,O,i?3:1));o.poses={};
   Object.keys(im.poses||{}).forEach(k=>{o.poses[k]=im.poses[k].map((p,i)=>{const a=withOff(p.im,O,0),dx=(a.pad||0)-(p.im.pad||0);
     const sh=q=>q?[q[0]+dx,q[1]+(a.dt||0)]:null;
     return{im:a,ax:p.ax+dx,tip:sh(p.tip),head:sh(p.head),legs:p.legs.map((l,j)=>withOff(l,O,[0,1,3][j]))}})});
@@ -190,8 +190,11 @@ function mkRags(id,wid,lk,off,ol){
     // ph: a pose frame that names its off hand (the Rogue's left stab reaches past the middle) and how the off-hand item turns.
     im.poses={};Object.keys(pf.p).forEach(k=>{im.poses[k]=pf.p[k].map((r,i)=>{const ax=pf.x[k][i],ph=pf.ph&&pf.ph[k]&&pf.ph[k][i],
       hf=ph?[ph[0],ph[1]]:fix&&[fix[0]+ax-mid,fix[1]+r.length-pf.s.length],tn=ph&&ph[2]||0,tl=ph&&ph[3]||0,H=q=>{q.turn=tn;q.tilt=tl;return q};
-      return{im:H(mkH(r,pal,ax,hf)),ax:ax,tip:pf.pg&&pf.pg[k]&&pf.pg[k][i]?[pf.pg[k][i][0],pf.pg[k][i][1]]:null, // tip: the hand, where the channel glow sits (no weapon)
-      legs:wk.map(w=>H(mkH(withLegs(r,ax-mid,w),pal,ax,hf)))}})});
+      // by: rows a frame reaches below the feet (the Monk lying flat, his leg sweep); nl: the move keeps its own legs while
+      // walking (a kick or a fall can't take the walk cycle's legs). Both from tools/monk_moves.py (v0.245).
+      const fim=H(mkH(r,pal,ax,hf));if(pf.by&&pf.by[k]&&pf.by[k][i])fim.by=pf.by[k][i];
+      return{im:fim,ax:ax,tip:pf.pg&&pf.pg[k]&&pf.pg[k][i]?[pf.pg[k][i][0],pf.pg[k][i][1]]:null, // tip: the hand, where the channel glow sits (no weapon)
+      legs:pf.nl&&pf.nl[k]?[fim,fim,fim]:wk.map(w=>H(mkH(withLegs(r,ax-mid,w),pal,ax,hf)))}})});
     const O=id==='bard'?null:offData(id,ol);return offAll(wid?armed(im,pf,id,wid):im,O)}
   const q=RAG15[id];if(q){const pal=Object.assign({},RAG15_COMMON,q.c),im=mk(q.r,pal);im.steps=[mk(q.a,pal),mk(q.b,pal)];return im}
   const c=RAGS[id];if(!c)return null;
@@ -311,9 +314,19 @@ function bowString(g,m,L,T,bw){const R=bw.rows,gr=bw.gr,line=R[gr],hc=[];for(let
   for(let x=hx;x<=front+1;x++)px(x,hy,'#9a7448');px(front+1,hy,'#d8dde4');px(front+2,hy,'#d8dde4');px(hx-1,hy,'#e8e2cf')} // shaft, steel head, fletching
 // The glow spot moved from the top of the shaft to the weapon's head when the head sits off to one side (the crook's
 // hook: WEAPON_TIP [across, down]), turned with the weapon (its quarter turns and slant, or its real angle).
-function tipOff(t,deg,lean,o){if(!o)return t;let u,p;if(lean&&deg%90){const L=leanOf(deg);u=L.u;p=L.p}
+// Tilted (tiltRows): the head block sits upright, slid by its own shift (tiltHeadV), not by the shaft line's top
+// offset, so the spot slides with the head (v0.245: the crook's glow stayed on the hook's end at 27 and 45 degrees).
+function tipOff(t,deg,lean,o,rows,gr){if(!o)return t;let u,p,dv=0;if(lean&&deg%90){const L=leanOf(deg);u=L.u;p=L.p;
+    if(lean.tilt&&rows)dv=tiltHeadV(rows,gr,deg,lean)-tiltOff(tiltSlope(deg),gr)}
   else{const a=deg*Math.PI/180;u=[Math.sin(a),-Math.cos(a)];p=[Math.cos(a),Math.sin(a)]}
-  return[t[0]+Math.round(p[0]*o[0]-u[0]*o[1]),t[1]+Math.round(p[1]*o[0]-u[1]*o[1])]}
+  return[t[0]+Math.round(p[0]*(o[0]+dv)-u[0]*o[1]),t[1]+Math.round(p[1]*(o[0]+dv)-u[1]*o[1])]}
+// The head's sideways shift in tiltRows (same steps; a turned 45-degree head or a blade keeps the shaft's top offset).
+function tiltHeadV(rows,gr,deg,lean){const T=tiltSlope(deg),W=Math.max.apply(null,rows.map(r=>r.length));rows=rows.map(r=>r.padEnd(W,'.'));
+  if(lean.blade||(T.n===1&&T.sg&&lean.h45))return tiltOff(T,gr);
+  const line=rows[gr],hc=[];for(let i=0;i<line.length;i++)if('oOIi'.indexOf(line[i])>=0)hc.push(i);const ac=hc.length?hc[hc.length>>1]:W>>1;
+  const one=r=>{const q=[];for(let x=0;x<r.length;x++)if(r[x]!=='.')q.push(x);return q.length===1&&q[0]===ac};
+  let he=gr-1;while(he>=0&&one(rows[he]))he--;if(he<0)return tiltOff(T,gr);
+  const b=tiltOff(T,gr-he-1);return b+Math.max(-1,Math.min(1,tiltOff(T,gr-(he>>1))-b))}
 function armed(im,pf,cls,wid){const type=ITEMS[wid].wt,look=ITEMS[wid].look,T=WEAPON_LOOKS[type],L=T[look]||T[Math.min(4,look)];
   if(!L)return im;const pal=weaponPal(cls,wid),cache={},ck=(deg,ln)=>deg+(ln?ln.tilt?'t':'l':''),wp=(deg,ln)=>cache[ck(deg,ln)]||(cache[ck(deg,ln)]=weaponAt(L[0],L[1],deg,pal,ln));
   const bw=type==='bow'?{rows:L[0],gr:L[1],pal:pal,wpS:deg=>cache['s'+deg]||(cache['s'+deg]=weaponAt(L[0].map(r=>r.replace(/s/g,'.')),L[1],deg,pal))}:null;
@@ -322,12 +335,13 @@ function armed(im,pf,cls,wid){const type=ITEMS[wid].wt,look=ITEMS[wid].look,T=WE
   const fr=pf.wf===2?2:!!pf.wf,lean=pf.lean||{},bl=/sword|dagger|rapier/.test(type),H=WEAPON_HEAD45[type],
     tk={tilt:1,blade:bl,h45:H&&(H[look]||H[Math.min(4,look)])},lv=v=>v===2?tk:v?(bl?1:'head'):0,
     palN=Object.assign({},pal,{k:null}),TO=typeof WEAPON_TIP!=='undefined'&&WEAPON_TIP[type]&&(WEAPON_TIP[type][look]||WEAPON_TIP[type][Math.min(4,look)]),wpN=(deg,ln)=>cache['n'+ck(deg,ln)]||(cache['n'+ck(deg,ln)]=weaponAt(L[0],L[1],deg,palN,ln));
-  const gs=pf.g&&pf.g.s,ls=lv(lean.s),o=withWeapon(im,gs,wp,null,ls,fr,wpN);o.fo=im.fo;o.steps=im.steps.map(st=>withWeapon(st,gs,wp,null,ls,fr,wpN));o.poses={};
+  const gs=pf.g&&pf.g.s,ls=lv(lean.s),o=withWeapon(im,gs,wp,null,ls,fr,wpN);o.fo=im.fo;o.soft=!!TO; // soft: the glow is light only, no bright core pixel (the crook, owner v0.245)
+  o.steps=im.steps.map(st=>withWeapon(st,gs,wp,null,ls,fr,wpN));o.poses={};
   Object.keys(im.poses).forEach(k=>{o.poses[k]=im.poses[k].map((p,i)=>{const m=pf.pg&&pf.pg[k]&&pf.pg[k][i],ln=lv(lean[k]&&lean[k][i]),a=withWeapon(p.im,m,wp,bw,ln,fr,wpN);
     // tip: the top of the weapon (grip spot moved up by the grip row; poses hold it upright), where the channel glow sits
     // head: where the weapon's head really is at its angle (the gleam and tip impacts use it, owner v0.210)
     // a leaning staff on a cast (the Magician, 20 degrees): the channel glow follows its top
-    const dy=m?a.h-p.im.h-(a.by||0):0,cd=k==='cast'||k==='cx'?(m&&m[2]||0):0,tp=m&&tipOff(weaponTop(cd,L[1],ln,L[0]),cd,ln,TO),hd=m&&tipOff(weaponTop(m[2]||0,L[1],ln,L[0]),m[2]||0,ln,TO);
+    const dy=m?a.h-p.im.h-(a.by||0):0,cd=k==='cast'||k==='cx'?(m&&m[2]||0):0,tp=m&&tipOff(weaponTop(cd,L[1],ln,L[0]),cd,ln,TO,L[0],L[1]),hd=m&&tipOff(weaponTop(m[2]||0,L[1],ln,L[0]),m[2]||0,ln,TO,L[0],L[1]);
     return{im:a,ax:p.ax+(a.pad||0),tip:m?[m[0]+(a.pad||0)+tp[0],m[1]+dy+tp[1]]:null,head:m?[m[0]+(a.pad||0)+hd[0],m[1]+dy+hd[1]]:null,legs:p.legs.map(l=>withWeapon(l,m,wp,bw,ln,fr,wpN))}})});
   return o}
 // Walk cycle for pictures that have step frames: stand, left foot up, stand, right foot up (body rises on steps).
@@ -695,12 +709,17 @@ function render(){
     if(e===player){
       player.castTip=null;if(player.dead>0)return;
       const moving=player.tx!==null||joy.active||(settings.move==='hold'&&joy.id!==null)||keyMove();
-      const pim=playerImg(),pp=player.sit||player.fd>0?null:playerPose(pim),wf=walkFrame(pim,player.walk,moving&&!player.sit);
+      // The Monk's Feign Death (v0.245, js/anim.js monkLie): the fall, then flat on his back until he gets up (the crouch, or
+      // Perfect Split's palm). Classes without the lying frames keep the old crouch.
+      const pim=playerImg(),P0=pim&&pim.poses;
+      if(player.fd>0)player.fdWas=1;else if(player.fdWas){player.fdWas=0;if(!(player.dead>0))monkRise(player,P0,player.fdRise)}
+      const pp=player.sit?null:player.fd>0?(P0&&P0.fdl?playerPose(pim)||monkLie(player,P0):null):playerPose(pim),wf=walkFrame(pim,player.walk,moving&&!player.sit);
+      const lo=pp&&leapOff(player)||{dx:0,dy:0}; // a Monk's leap: drawn back toward where he jumped from for its first frames
       // Shadow under the feet: the feet column measured from the standing picture, mirrored when facing left.
-      const fo=pim&&pim.fo||0;if(dev.mount&&!player.sit)shadow(player.x,player.y,14);else shadow(Math.round(player.x)+(player.dir<0?-fo:fo),player.y,5);
+      const fo=pim&&pim.fo||0;if(dev.mount&&!player.sit)shadow(player.x,player.y,14);else shadow(Math.round(player.x)+lo.dx+(player.dir<0?-fo:fo),player.y+lo.dy,5);
       if(hidden())lx.globalAlpha=0.4; // hidden Rogue draws see-through
       if(dev.mount&&!player.sit&&!(player.fd>0)){drawMounted(pim,moving);lx.globalAlpha=1}
-      else if(pp)drawPose(moving&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,player.x,player.y+1,player.dir); // attack or cast pose (js/anim.js); legs keep walking
+      else if(pp)drawPose(moving&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,player.x+lo.dx,player.y+1+lo.dy,player.dir); // attack or cast pose (js/anim.js); legs keep walking
       else drawSprite(wf.im,player.x,player.y+1,player.dir,wf.bob,player.sit||player.fd>0);
       lx.globalAlpha=1;
       // Channel glow (character lane, owner Nov 27): a spell with a cast time charges at the staff tip (or the hand, or in
@@ -712,7 +731,7 @@ function render(){
         if(pp&&pp.tip){const im=moving&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(player.x)-(player.dir<0?im.w-1-pp.ax:pp.ax),dy=Math.round(player.y+1)-im.h+(pp.by||0)+(im.by||0);
           tx=player.dir<0?dx+im.w-1-pp.tip[0]:dx+pp.tip[0];ty=dy+pp.tip[1]}
         else{tx=Math.round(player.x)+player.dir*6;ty=Math.round(player.y)-10}
-        player.castTip={x:tx,y:ty,p:player.cast?Math.min(1,player.cast.time/ga.cast):cdg!=null?cdg:1-flE/FLASH_T,col:ga.col,tier:glowTier(ga)}}
+        player.castTip={x:tx,y:ty,p:player.cast?Math.min(1,player.cast.time/ga.cast):cdg!=null?cdg:1-flE/FLASH_T,col:ga.col,tier:glowTier(ga),pu:player.cast&&!castAimed(ga)?castPulse(player.cast.time):1,soft:!!(pim&&pim.soft)}}
       // Weapon aura on a basic attack (js/anim.js auraDraw): at the weapon's tip in the pose, or the fist / in front of the body.
       // Where the weapon's tip is in this pose frame: impacts that land at the tip (rapier, mace) read it (js/anim.js impDraw).
       player.poseTip=null;const ph=pp&&(pp.head||pp.tip);if(ph&&!player.sit){const im=moving&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(player.x)-(player.dir<0?im.w-1-pp.ax:pp.ax),dy=Math.round(player.y+1)-im.h+(pp.by||0)+(im.by||0);
@@ -738,7 +757,8 @@ function render(){
     // Your partner: their class's look and weapon, walking or sitting, a glow while they cast (multiplayer step 1, js/net.js).
     if(e.net){const im=peerImg(e),wf=walkFrame(im,e.walk,e.moving&&!e.sit),fo=im&&im.fo||0;
       shadow(Math.round(e.x)+(e.dir<0?-fo:fo),e.y,5);if(net.quiet||e.quiet)lx.globalAlpha=0.5;
-      const pp=e.sit?null:peerPose(e,im),mv=e.moving&&!e.sit; // their attack or cast pose (v0.172), legs keep walking
+      const P0=im&&im.poses;if(e.fd)e.fdWas=1;else if(e.fdWas){e.fdWas=0;if(!e.dead)monkRise(e,P0,e.fdRise)} // a Monk's Feign Death: lying, then up (js/anim.js)
+      const pp=e.sit?null:e.fd&&P0&&P0.fdl?peerPose(e,im)||monkLie(e,P0):peerPose(e,im),mv=e.moving&&!e.sit; // their attack or cast pose (v0.172), legs keep walking
       if(pp)drawPose(mv&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,e.x,e.y+1,e.dir);else drawSprite(wf.im,e.x,e.y+1,e.dir,wf.bob,e.sit);lx.globalAlpha=1;
       // The staff tip (or hand) of the pose, for their channel glow and weapon aura, worked out the same way as yours.
       const tipAt=(dx0,dy0)=>{if(pp&&pp.tip){const pim=mv&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(e.x)-(e.dir<0?pim.w-1-pp.ax:pp.ax),dy=Math.round(e.y+1)-pim.h+(pp.by||0)+(pim.by||0);
@@ -746,7 +766,7 @@ function render(){
       const flE=e.flash?time-e.flash.t0:9;if(flE>=FLASH_T||e.cast)e.flash=null;
       e.boltTip=tipAt(6,10); // their spell bolts leave from here (js/anim.js spellBolt)
       const cdg=e.cast?null:castHoldGlow(e),cd=cdg!=null?e.pose.cd:null; // their cast hold's glow (js/anim.js)
-      e.castTip=null;if((e.cast||e.flash||cd)&&!e.sit){const q=tipAt(6,10);e.castTip={x:q.x,y:q.y,p:e.cast?Math.max(0,Math.min(1,e.cast.p||0)):cd?cdg:1-flE/FLASH_T,col:(cd||e.cast||e.flash).col||'#cfc8b2',tier:cd?cd.tier:1}}
+      e.castTip=null;if((e.cast||e.flash||cd)&&!e.sit){const q=tipAt(6,10);e.castTip={x:q.x,y:q.y,p:e.cast?Math.max(0,Math.min(1,e.cast.p||0)):cd?cdg:1-flE/FLASH_T,col:(cd||e.cast||e.flash).col||'#cfc8b2',tier:cd?cd.tier:1,pu:e.cast&&!e.cast.ai&&e.castT0!=null?castPulse(time-e.castT0):1,soft:!!(im&&im.soft)}}
       const auE=e.aura?time-e.aura.t0:9;if(auE>=AURA.t||e.cast)e.aura=null;
       e.atkTip=null;if(e.aura&&!e.sit){const q=tipAt(7,8);e.atkTip={x:q.x,y:q.y,p:auE/AURA.t,col:e.aura.col}}
       return}

@@ -209,7 +209,8 @@ function peerUpsert(d){const id=d.f;if(!id||id===net.myId)return null;const cls=
   if(net.role==='host'&&wasHere&&zoneChanged)netAllyDown(id); // left your area: your monsters forget them
   p.z=d.z;p.tx=d.x;p.ty=d.y;if(zoneChanged||Math.hypot(p.x-d.x,p.y-d.y)>48){p.x=d.x;p.y=d.y} // a jump (new area, a blink): snap instead of sliding
   if(d.dead&&!p.dead&&net.role==='host')netAllyDown(id); // down: monsters on them go home (unless someone else is fighting them)
-  p.hid=!!d.hid;p.dir=d.d<0?-1:1;p.moving=!!d.m;p.sit=!!d.sit;p.dead=!!d.dead;p.hp=d.hp;p.mhp=d.mhp||1;p.lv=d.lv;p.w=d.w&&ITEMS[d.w]?d.w:'';p.cast=d.c&&typeof d.c==='object'?d.c:null;
+  p.hid=!!d.hid;p.fd=+d.fd||0;p.fdStill=p.fd===2; // a Monk lying in Feign Death (2: Still Water, perfectly still; js/anim.js monkLie)
+  p.dir=d.d<0?-1:1;p.moving=!!d.m;p.sit=!!d.sit;p.dead=!!d.dead;p.hp=d.hp;p.mhp=d.mhp||1;p.lv=d.lv;p.w=d.w&&ITEMS[d.w]?d.w:'';p.cast=d.c&&typeof d.c==='object'?d.c:null;
   if(p.cast){const t0=time-Math.max(0,+p.cast.e||0);if(p.castT0==null||Math.abs(p.castT0-t0)>0.25)p.castT0=t0}else p.castT0=null; // when their cast started (their cast hold's raise and wobble, js/anim.js)
   p.ch=d.ch&&ITEMS[d.ch]?d.ch:'';p.hd=d.hd&&ITEMS[d.hd]?d.hd:'';p.oh=d.oh&&ITEMS[d.oh]?d.oh:'';p.lg=d.lg&&ITEMS[d.lg]?d.lg:''; // their chest, head, legs and off-hand looks
   const pl=Array.isArray(d.pt)?d.pt.slice(0,2):[];p.pets=pl.map((q,i)=>{const o=(p.pets&&p.pets[i]&&p.pets[i].img===q[0])?p.pets[i]:{rpet:1,img:IMG[q[0]]?q[0]:'pet',x:q[1],y:q[2],walk:0};
@@ -225,10 +226,10 @@ function peerImg(r){const it=r.w&&ITEMS[r.w],wid=it&&WEAPON_LOOKS[it.wt]&&it.loo
 // What you look like right now. Short keys: this goes out 10 times a second.
 function netSendState(){const p=player,moving=p.tx!==null||joy.active||(settings.move==='hold'&&joy.id!==null)||keyMove();
   const w=inv.equip.weapon;
-  netSend({t:'s',z:zoneId,x:Math.round(p.x*10)/10,y:Math.round(p.y*10)/10,d:p.dir,m:moving&&!p.sit?1:0,sit:p.sit?1:0,dead:p.dead>0?1:0,hid:hidden()||p.fd>0?1:0,
+  netSend({t:'s',z:zoneId,x:Math.round(p.x*10)/10,y:Math.round(p.y*10)/10,d:p.dir,m:moving&&!p.sit?1:0,sit:p.sit?1:0,dead:p.dead>0?1:0,hid:hidden()||p.fd>0?1:0,fd:p.fd>0?(p.fdStill?2:1):0,
     hp:Math.round(p.hp),mhp:Math.round(maxHP(p.lvl)),lv:p.lvl,cls:CLS,w:w&&ITEMS[w]?w:'',name:netName(),ch:inv.equip.chest||'',hd:inv.equip.head||'',oh:inv.equip.offhand||'',lg:inv.equip.legs||'',
     pt:[pet,pet2].filter(q=>q&&q.hp>0).map(q=>[q.img||'pet',Math.round(q.x),Math.round(q.y),q.dir<0?-1:1,Math.round(q.hp),Math.round(q.maxhp),q.charm?1:0]),
-    c:p.cast&&!p.cast.a.melee?{n:p.cast.a.name,col:p.cast.a.col,p:Math.min(1,p.cast.time/p.cast.a.cast),e:Math.round(p.cast.time*100)/100,ai:castAimed(p.cast.a)?1:0}:0})} // e, ai: seconds in and aimed or not, for the cast hold others see
+    c:p.cast&&!p.cast.a.melee?{n:p.cast.a.name,col:p.cast.a.col,p:Math.min(1,p.cast.time/p.cast.a.cast),e:Math.round(p.cast.time*100)/100,ai:castAimed(p.cast.a)?1:0,L:p.cast.a.cast}:0})} // e, ai, L: seconds in, aimed (offensive) or not and the whole cast time, for the cast hold others see
 function netMsg(d){
   if(d.t==='hi'){const first=!peers.get(d.f),p=peerUpsert(d);if(!p)return;
     if(first){log('Group: '+p.name+' ('+(CLASSES[d.cls]?CLASSES[d.cls].name:d.cls)+') joined. Say hi from Menu → Group.','#9fd8ff');banner('Playing together',p.name+' is here')}
@@ -252,12 +253,14 @@ function netCast(a,t){if(net.state!=='on'||simState.busy||!a)return;
   if(phys&&main)d.au=weaponShown()?1:0;
   if(a.id==='stab')d.ds=1; // the Rogue's double stab: the others see both daggers too
   if(a.shot)d.sh=1; // a ranged shot (a bare Ranger's thrown rock is not a punch)
+  const mm=monkMove(a,(playerImg()||{}).poses);if(mm){d.mm=mm;if(mm==='fd'&&a.standStun)d.fr=1} // the Monk's move for this ability (js/anim.js), so the others see the same one
   netSend(d)}
 // Another player's move, drawn on your phone (the same pose timings and looks as yours, js/anim.js).
 function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys)p.fightT=time; // a Bard's lute goes on his back while he fights (before his picture is picked)
   const im=peerImg(p),P=im&&im.poses;
   let k=null;if(P){if(phys)k=!main&&P.skill?'skill':P.main?'main':null;else if(P.cast)k='cast';if(phys&&d.ds&&P.dbl)k='dbl';
-    if(phys)k=punchPose(p,k,main,p.cls,p.oh,P,!!d.sh)} // bare hands: the same punch cycle and uppercut as yours (js/anim.js), counted per player
+    if(phys)k=punchPose(p,k,main,p.cls,p.oh,P,!!d.sh); // bare hands: the same punch cycle and uppercut as yours (js/anim.js), counted per player
+    if(d.mm&&P[d.mm]){k=d.mm;if(k==='fd')p.fdRise=!!d.fr}} // a Monk's own move (js/anim.js monkMove)
   if(k==='cast'&&P.cx)p.pose=castHoldPose(null,!!d.ins,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo); // their cast hold (js/anim.js)
   else if(k)p.pose={k:k,t0:time};
   const tx=+d.tx,ty=+d.ty,hasT=isFinite(tx)&&isFinite(ty)&&d.tx!=null;
@@ -273,7 +276,7 @@ function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys)p.fightT=time; // a
   floatText(p.x,p.y-24,d.n,d.col||'#cfc8b2',false,'word')}
 // The pose frame to draw for another player right now, or null (their cast holds the cast pose, like yours).
 function peerPose(p,img){const P=img&&img.poses;if(!P)return null;
-  if(p.cast&&P.cx)return P.cx[castHoldFrame(time-(p.castT0==null?time:p.castT0),Math.max(0,Math.min(1,+p.cast.p||0)),!!p.cast.ai)]; // their cast hold
+  if(p.cast&&P.cx)return P.cx[castHoldFrame(time-(p.castT0==null?time:p.castT0),+p.cast.L||(+p.cast.p>0.05?(+p.cast.e||0)/p.cast.p:2),!!p.cast.ai)]; // their cast hold (L missing from an older version: worked out from e and p)
   if(p.cast&&P.cast)return P.cast[1];
   const q=p.pose;if(!q||!P[q.k])return null;
   if(q.fi){const f=cxFrame(p,P);if(!f)p.pose=null;return f} // the cast hold's releaseconst T=poseT(p.cls,q.k)||PPOSE[q.k];let e=time-q.t0,i=0; // poses with more frames (the double stab) carry their own timings

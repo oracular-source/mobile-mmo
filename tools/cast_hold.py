@@ -10,7 +10,8 @@
 #   5 snap     the arm one row lower and the staff pointed further down at the target (CAST_SNAP): a long hostile cast's release
 # Sets: p = staff in hand, e = no weapon (the staff hand an open palm, fingers up; palm pushed forward on the aim frames).
 # po / eo = the same with an EMPTY off hand (owner, Nov 29: the old off hand, a fist under its glow, read as holding
-# something): the hand sits up on top of the raised sleeve, palm open, fingers up, thumb out, no painted glow. so / eso:
+# something): the hand sits up on top of the raised sleeve, no painted glow (v0.245: one pixel on the sleeve's top edge,
+# holding the robe open, no thumb out). so / eso:
 # the standing and walking frames (s, a, b) with the empty off hand opened the same way (palm flat and turned up).
 # Run from the repo root: python3 tools/cast_hold.py
 import os,sys,json;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -25,8 +26,11 @@ def off_hand(o,hand,glow,openh):
         if hand==1:o[11+s][1]='H';o[11+s][0]='s'
         if hand==2:o[11+s][1]='H';o[10+s][1]='H';o[10+s][0]='s';o[9+s][0]=glow;o[8+s][0]=glow
         return
-    if hand==1:o[11+s][1]='H';o[10+s][1]='s';o[9+s][1]='s'                                # sleeve, then palm and fingers on top
-    if hand==2:o[11+s][1]='H';o[10+s][1]='H';o[9+s][1]='s';o[8+s][1]='s';o[9+s][0]='s'    # raised: palm, fingers up, thumb out
+    # v0.245 (owner, Nov 29): the hand holds the robe open, so it is one skin pixel tucked on the top edge of the sleeve,
+    # rising only 1 px above it (it rose 2, fingers stacked, with a thumb out that floated like it held something). The
+    # sleeve colour covers the arm all the way up.
+    if hand==1:o[11+s][1]='H';o[10+s][1]='s'                  # sleeve, the hand on top
+    if hand==2:o[11+s][1]='H';o[10+s][1]='H';o[9+s][1]='s'    # raised: sleeve two rows, the hand on top
 def lift(rows,glow,n,hand,openh):
     """PD.cast() with the lift as a knob: the staff arm lifts the staff n rows."""
     g=[list('.'*13) for _ in range(PAD)]+[list(r.ljust(13,'.')) for r in rows];h=len(g);o=[r[:] for r in g];P=PAD

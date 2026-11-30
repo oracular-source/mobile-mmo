@@ -6,6 +6,7 @@
 import os,sys,json,re;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import player_pass_draft as PD, warrior_draft as W
 import punch_set as PS   # v0.243 bare-handed punch set
+import monk_moves as MM  # v0.245 the Monk's ability moves
 import warrior_swing_draft as WS
 # Owner (Nov 27): the old chop ended with the blade pointing at the ground and read as stabbing down; option A,
 # a forward slash ending just below level, replaces it for all three knights (same body as chop_2, so same head spot).
@@ -107,10 +108,18 @@ def _fist(g,x,y,big):
 def rogue_jab(upper,act,big=False):
     """The far hand stabs forward: lunging, the arm runs across the chest and out past the front edge."""
     g=_lunge(upper,act);_no_far(g,2)
-    for x in range(7,13):g[9][x]='s'             # forearm across the chest
-    _fist(g,13,9,big)
+    for x in range(7,13):g[9][x]='H' if big else 's'   # forearm across the chest (bare hands, v0.245: his sleeve, not a bare arm)
     for x in range(7,11):
         if g[10][x]!='.':g[10][x]='d'            # its shadow on the tunic
+    if big:                                       # v0.245 bare: the sleeve's shade under it past the body, then the impact fist (2x3)
+        for x in (11,12):
+            while len(g[10])<=x:g[10].append('.')
+            g[10][x]='N'
+        for y,c in ((8,'S'),(9,'S'),(10,'s')):
+            for x in (13,14):
+                while len(g[y])<=x:g[y].append('.')
+                g[y][x]=c
+    else:_fist(g,13,9,big)
     return [''.join(r) for r in g]
 def rogue_lift(upper):
     """The near fist raised high beside the top of the hood (sleeve up the front of the hood), standing legs. The item
@@ -449,6 +458,15 @@ def make(id):
     if id=='monk':   # v0.243: the Monk's combo (tools/punch_set.py): p1 is his own straight punch, then the body shot and the cross
         mp,mph=PS.monk(sys.modules[__name__],PD);o['p']['p1']=o['p']['main'];o['p'].update(mp);o['ph']=mph
         o['pg'].update({k:[None,None] for k in ('p1','p2','p3')})
+        # v0.245: every Monk ability's own move (tools/monk_moves.py), played in place of the next punch (js/anim.js
+        # monkMove). Frames carry their own anchor (x), rows below the feet (by), scroll hand (ph), timing (t), hit frames
+        # (hit) and the leaps' travel (tr); nl = keep the move's own legs while walking (a kick or a fall can't take the
+        # walk cycle's legs).
+        o.setdefault('t',{});o.setdefault('hit',{});o['by']={};o['nl']={};o['tr']=dict(MM.TRAVEL)
+        for k,m in MM.build().items():
+            o['p'][k]=m['f'];o['x'][k]=m['x'];o['pg'][k]=[None]*len(m['f']);o['ph'][k]=m['ph']
+            o['t'][k]=m['t'];o['hit'][k]=m['hit'];o['nl'][k]=1
+            if any(m['by']):o['by'][k]=m['by']
     e=empty_set(id,d,poses,idle)
     if e:o['e']=e
     for k in (e['p'] if e else {}):   # bare-only poses take their anchor columns here (variant sets carry no x of their own)
@@ -501,6 +519,7 @@ def build():
             for g in [st['s'],st['a'],st['b']]+[g for fr in st['p'].values() for g in fr]:used|=set(''.join(g))
         o['c']={k:v for k,v in pal.items() if k in used}
         if 'z' in used:o['c']['z']='#7c828e'   # shield iron band
+        if 'u' in used and id=='monk':o['c']['u']=MM.D.PAL['u']   # Hundred Fists' pale after-image fists
         out[id]=o
     return out
 

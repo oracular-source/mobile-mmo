@@ -9,6 +9,11 @@
 #   - strikes step in: the upper body moves one column forward and the legs take the shared melee stance;
 #   - every punch ends in the shared 2x2 fist, two pixels of arm (sleeve, then skin) past the body's front edge;
 #   - straight at the shoulder row, body shot two rows lower, cross one row under the shoulder.
+# v0.245 (owner, Nov 29: "they're wearing a robe ... that bare arm looks awkward"): a class whose arms are sleeved (robes,
+# tunics, leather) punches with its sleeve: every punching arm is drawn in sleeve colours, two rows deep (the lit sleeve,
+# its shade under it), and only the fist is skin; on the strike frame the fist is a touch bigger, 2 wide and 3 tall (lit
+# skin over a row of shade skin), so it reads as a fist coming at you. Bare-armed bodies (Warrior, Paladin, Shadow
+# Knight; the Monk's own frames) keep the bare skin arm and the 2x2 fist.
 import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 
 def G(rows):return [list(r) for r in rows]
@@ -25,6 +30,15 @@ def punch_arm(g,front,y,arm,fc,fy=None):
     right after them, its top row at fy (default: the arm's row). arm = colours from the shoulder outward."""
     for i,c in enumerate(arm):put(g,front+i,y,c)
     fist2(g,front+len(arm),y if fy is None else fy,fc)
+
+def fist_big(g,x,y,c='S',sh='s'):
+    """The impact fist (v0.245): 2 wide, 3 tall, centred on the arm's row y (lit skin, a row of shade skin at the bottom)."""
+    for a in (x,x+1):put(g,a,y-1,c);put(g,a,y,c);put(g,a,y+1,sh)
+def sleeve_punch(g,front,y,n,SL,SD):
+    """A sleeved arm out from the body's front edge: n pixels of lit sleeve on row y with its shade under them, then the
+    impact fist."""
+    for i in range(n):put(g,front+i,y,SL);put(g,front+i,y+1,SD)
+    fist_big(g,front+n,y)
 
 # ---------- Every class but the Monk: the same moves on its own body ----------
 ARMCH='sSxNnHd'   # sleeve, skin and bracer letters an arm is drawn with
@@ -54,6 +68,10 @@ def shared(F,id,h):
     fa=_arm(g0,fh);T=fa[0][1];ch=[g0[y][x] for x,y in fa][:-1] or ['s']
     arm=lambda i:ch[i] if i<len(ch) else 's'          # the arm's own letters from the shoulder down, skin past them
     bh=_hand(g0,False);ba=_arm(g0,bh) if bh else []
+    # Sleeved arms (v0.245): the far arm's sleeve letter is the lit sleeve, the near arm's the shade; bare arms stay skin.
+    sleeved=any(c not in 'sSx' for c in ch)
+    SD=ch[0];SL=next((g0[y][x] for x,y in ba if g0[y][x] not in 'sSx'),SD) if sleeved else 's'
+    if sleeved:arm=lambda i:SD                       # a sleeved arm is sleeve all the way to the fist
     for x,y in fa:g0[y][x]='.'
     fe=_front(g0,T);L=F.leg_rows(h)
     def legs(g,sh,strike):return G(F.legs_into(S(g),h,sh,(F.STANCE_STEP if strike else F.STANCE_EASE)[L]))
@@ -65,27 +83,32 @@ def shared(F,id,h):
         return g
     out={}
     # p1 straight: wind-up = the standing body; strike = the near arm straight out at the shoulder row.
-    s=strike_body();punch_arm(s,fe+1,T,[arm(0),'s'],'S')
+    s=strike_body()
+    if sleeved:sleeve_punch(s,fe+1,T,2,SL,SD)
+    else:punch_arm(s,fe+1,T,[arm(0),'s'],'S')
     out['p1']=[F.outline(post(S(G(h))))]+[fin(legs(s,1,1))]
     # p2 body shot: wind-up = the near fist drawn back low beside the belt; strike = driven out two rows lower.
     w=[r[:] for r in g0]
     for i in range(3):put(w,fe,T+i,arm(i))
     fist2(w,fe,T+3,'S')
-    s=strike_body();put(s,fe+1,T,arm(0));put(s,fe+1,T+1,arm(1));punch_arm(s,fe+1,T+2,[arm(2),'s'],'S')
+    s=strike_body();put(s,fe+1,T,arm(0));put(s,fe+1,T+1,arm(1))
+    if sleeved:sleeve_punch(s,fe+1,T+2,2,SL,SD)
+    else:punch_arm(s,fe+1,T+2,[arm(2),'s'],'S')
     out['p2']=[fin(legs(w,0,0)),fin(legs(s,1,1))]
     # p3 off-hand cross (needs a free far arm: knights' raw shield frames have none, so they skip it).
     if ba:
         bx,bT=ba[0];bc=[g0[y][x] for x,y in ba][:-1] or ['s']
         w=[r[:] for r in g0]
         for x,y in ba:w[y][x]='.'
-        put(w,fe,T,arm(0));put(w,fe+1,T,'s');fist2(w,fe+1,T-2,'S')          # near fist up at the chin guard
-        put(w,bx,bT,bc[0]);put(w,max(0,bx-1),bT+1,bc[1] if len(bc)>1 else 's');put(w,max(0,bx-1),bT+2,'S')   # far hand drawn back
+        put(w,fe,T,arm(0));put(w,fe+1,T,arm(1) if sleeved else 's');fist2(w,fe+1,T-2,'S')          # near fist up at the chin guard
+        put(w,bx,bT,bc[0]);put(w,max(0,bx-1),bT+1,bc[1] if len(bc)>1 else (SL if sleeved else 's'));put(w,max(0,bx-1),bT+2,'S')   # far hand drawn back
         s=strike_body(True);y=T+1
         x0=min(x for x,c in enumerate(s[y]) if c!='.')
-        for x in range(x0,fe+1):s[y][x]='s'                                     # forearm across the chest
+        for x in range(x0,fe+1):s[y][x]=SL                                      # forearm across the chest (sleeve, or skin)
         for x in range(x0+1,fe):
             if s[y+1][x] in 'nNH':s[y+1][x]='d'                                 # its shadow on the clothes
-        punch_arm(s,fe+1,y,['s','s'],'S')
+        if sleeved:sleeve_punch(s,fe+1,y,2,SL,SD)
+        else:punch_arm(s,fe+1,y,['s','s'],'S')
         put(s,fe+1,T,arm(0));fist2(s,fe+1,T-2,'S')                             # near fist stays up at the guard
         out['p3']=[fin(legs(w,0,0)),fin(legs(s,1,1))]
     return out
@@ -99,11 +122,16 @@ def r_low(idle):
     """Frame 2: the near fist dropped to the hip (sleeve down his front), knees still, loading the uppercut."""
     g=G(idle);near_off(g,10);put(g,10,7,'N');put(g,10,8,'N');fist2(g,10,9,'S');return S(g)
 def r_rise(F,idle,act):
-    """Frame 3 (lunging): the fist swinging forward and up from the hip, at the belt line."""
-    g=F._lunge(idle,act);near_off(g,11);put(g,11,7,'N');put(g,11,8,'N');put(g,12,8,'s');fist2(g,13,7,'S');return S(g)
+    """Frame 3 (lunging): the fist swinging forward and up from the hip, at the belt line (the forearm in his sleeve, v0.245)."""
+    g=F._lunge(idle,act);near_off(g,11);put(g,11,7,'N');put(g,11,8,'N');put(g,12,8,'H');fist2(g,13,7,'S');return S(g)
 def r_upper(F,idle,act):
-    """Frame 4 (lunging, hit): the uppercut's top, forearm upright in front of his chin, fist level with the eyes."""
-    g=F._lunge(idle,act);near_off(g,11);put(g,11,7,'N');put(g,12,6,'s');put(g,12,5,'s');fist2(g,12,3,'S');return S(g)
+    """Frame 4 (lunging, hit): the uppercut's top, forearm upright in front of his chin, fist level with the eyes.
+    v0.245: the forearm is his sleeve, two wide (lit on the side toward you, shade behind), and the fist is the bigger
+    impact fist, 3 wide and 2 tall (lit skin over shade skin), so it stays level with the eyes."""
+    g=F._lunge(idle,act);near_off(g,11);put(g,11,7,'N')
+    for y in (5,6):put(g,12,y,'H');put(g,13,y,'N')
+    for x in (12,13,14):put(g,x,3,'S');put(g,x,4,'s')
+    return S(g)
 ROGUE_UPPER_PG=[[2,10],[14,10],[12,11],[15,9],[14,5]]   # the fist spots (outlined grid) per frame
 
 # ---------- Monk: the combo exactly as the owner approved it ----------

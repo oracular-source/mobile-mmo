@@ -317,6 +317,26 @@ function punchPose(o,k,main,cls,oh,P,shot){if(!P||shot)return k;
   if(k==='dbl'&&P.pdblb&&!offLook(cls,oh))return 'pdblb';
   if(k==='main'&&main&&P.p1){const n=P.p3&&(cls==='monk'||!offLook(cls,oh))?3:2,c=(o.combo||0)%n;o.combo=c+1;return 'p'+(c+1)}
   return k}
+// The Monk's moves (owner, v0.243 draft: "everything on the Monk looks fantastic"; live v0.245). Each ability plays its own
+// move (PLAYER15.monk poses from tools/monk_moves.py) in place of the next punch, and the punch cycle carries on after it
+// (the combo count only moves on the main attack). Forks pick their own move: Tiger Leap's flying knee, Crane Kick's two
+// kicks with both arms up, Hundred Fists' after-images, Whirling Flurry's spin. Feign Death's fall is 'fd'; lying there
+// and getting up are drawn by render.js (monkLie). Looks only; js/net.js sends the key so the others see the same move.
+const MONK_MOVE={mmend:'mend',fkick:'fk',mfeign:'fd',sweep:'ls',flurry:'fl',deflect:'df',dragon:'ds'};
+function monkMove(a,P){let k=a&&MONK_MOVE[a.id];if(!k||!P)return null;
+  if(k==='fk')k=a.crane?'ck':a.tiger?'tl':'fk';
+  else if(k==='fl')k=a.spread?'wf':a.hits>5?'hf':'fl';
+  return P[k]?k:null}
+// Lying after Feign Death ({im, ax} or null): the fall plays first, then he lies flat; Feign Death breathes (the chest rises a
+// pixel every half second), Still Water lies perfectly still (owner, v0.243 notes). o: you or another player (o.fdStill).
+function monkLie(o,P){if(!P||!P.fdl)return null;return P.fdl[o.fdStill?0:Math.floor(time*2)%2]}
+// Getting up from Feign Death: up through the crouch, or Perfect Split's spring into the palm thrust.
+function monkRise(o,P,split){const k=split&&P&&P.ps?'ps':'fdup';if(P&&P[k])o.pose={k:k,t0:time,T:poseT(o.cls||CLS,k)}}
+// The leaps travel with the dash (Flying Kick, Tiger Leap, Crane Kick): the game moves you at the press, so the crouch is
+// drawn back where you jumped from and the chamber part way (PLAYER15.monk.tr). Returns the pixel offset for this frame.
+function leapOff(o){const p=o.pose,d=PLAYER15[o.cls||CLS],tr=p&&p.from&&d&&d.tr&&d.tr[p.k];if(!tr)return null;
+  const T=p.T||poseT(o.cls||CLS,p.k)||[];let e=time-p.t0,i=0;while(i<T.length&&e>=T[i]){e-=T[i];i++}
+  const f=tr[i]||0;if(!f)return null;return{dx:Math.round((p.from.x-o.x)*f),dy:Math.round((p.from.y-o.y)*f)}}
 const RSHOT=[0.13,0.16]; // a Ranger's bow shot: a longer draw so it can be seen, then the release (looks only; the hit is the same)
 function animPlayer(a,t){if(logMute||!a)return;
   const main=a===ABI[loadout[0]],phys=(a.melee||a.shot)&&(a.tgt||a.kind==='cleave'); // weapon moves that hit enemies (not Bandage)
@@ -330,9 +350,12 @@ function animPlayer(a,t){if(logMute||!a)return;
   else if(P.cast)k='cast';
   if(phys&&a.id==='stab'&&P.dbl)k='dbl'; // the Rogue's Stab: the far hand stabs forward with the main dagger, then the near hand stabs diagonally down with the off-hand item (owner, Nov 29)
   if(phys)k=punchPose(player,k,main,CLS,inv.equip.offhand,P,!!a.shot); // bare hands: the shared punch cycle and the Rogue's uppercut
+  const mm=monkMove(a,P);if(mm)k=mm; // the Monk's own move for each ability (above)
   if(!k)return;
   if(k==='cast'&&!a.melee&&castPose(a,P))return; // cast hold: raise, hold, release by spell type (looks only)
   player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:poseT(CLS,k)};
+  if(mm){if(a.dash&&t)player.pose.from={x:player.x,y:player.y}; // a leap: where he jumps from (the dash moves him right after this)
+    if(mm==='fd')player.fdRise=!!a.standStun} // Perfect Split springs up into the palm
   // Weapon aura in the class colour on every weapon hit, never bare-handed (owner, Nov 28); no aura on the Bard's rapier
   // draw (at his hip it read as a red orb). How big it gleams is set a moment later by the hit itself (swingHit).
   if(WEAPON_GLOW&&phys&&!(a.beam&&!a.shot)&&weaponShown()&&CLS!=='bard'){const T=player.pose.T||PPOSE[k];player.aura={t0:time,tier:0,w:T[0]}} // w: the wind-up; the glow only shows from the strike on (owner, v0.210)
@@ -347,7 +370,7 @@ function animPlayer(a,t){if(logMute||!a)return;
 // The frame to draw right now ({im, ax}) or null for the normal standing/walking body. Spells with a cast time hold the
 // cast pose for the whole cast.
 function playerPose(img){const P=img&&img.poses;if(!P)return null;
-  if(player.cast&&P.cx&&!player.cast.a.melee)return P.cx[castHoldFrame(player.cast.time,player.cast.time/player.cast.a.cast,castAimed(player.cast.a))]; // the cast hold (below)
+  if(player.cast&&P.cx&&!player.cast.a.melee)return P.cx[castHoldFrame(player.cast.time,player.cast.a.cast,castAimed(player.cast.a))]; // the cast hold (below)
   if(player.cast&&P.cast)return P.cast[1];
   const p=player.pose;if(!p||!P[p.k])return null;const T=p.T||PPOSE[p.k];let e=time-p.t0,i=0;
   if(e<0){player.pose=null;return null}
@@ -371,18 +394,31 @@ function poseHits(cls,k,T){const d=PLAYER15[cls],h=d&&d.hit&&d.hit[k];if(!h)retu
 // - heals, buffs and summons: the staff raised high with a 1-px up-and-down shake (high A / high B) and the glow pulse,
 //   released with a flare at the top (high B).
 // Every wobble is 1 px so it never reads as jitter. Classes with no cast pose (knights, Bard) keep their look.
-const CASTD={raise:0.07,hold:[0.12,0.18,0.24],rel:0.11,follow:0.09,pump:[0.3,0.15]}; // seconds
+// v0.245 (owner, Nov 29): the two kinds read differently. Defensive (raised high): a slow, steady up-and-down shake (one
+// step every 0.4 s, never speeding up) with the glow pulsing in time. Offensive (aimed): fast side-to-side shakes (one step
+// every 0.06 s) in a burst at the start, the staff held steady and straight on the target through the middle (its length
+// grows with the cast time), another fast burst near the end, then the snap. Area spells with no target (Frost Nova, Color
+// Flash) are offensive too: the same aimed hold, pointed the way you face.
+const CASTD={raise:0.07,hold:[0.12,0.18,0.24],rel:0.11,follow:0.09,def:0.4,fast:0.06,burst:0.36,burstQ:0.3}; // seconds (burstQ: a burst is at most this share of a short cast)
 const CX_HOLD={high:[1,2],aim:[3,4]};
-// Aimed = cast at an enemy (or a bolt that flies at one); everything else (heals, buffs, summons, area spells) goes high.
-function castAimed(a){return !!(a&&(a.tgt||isSpellBolt(a)))}
+// Offensive = cast at an enemy, a bolt, or anything that hurts or holds monsters with no target (area spells, a pet
+// blowing up, a venom totem); everything else (heals, buffs, summons, a decoy, blink, gate) goes high.
+const CAST_OFF_KINDS={nuke:1,dot:1,root:1,snare:1,slow:1,stun:1,cleave:1,lifetap:1,detonate:1,fear:1,mez:1,charm:1,taunt:1,ground:1,trap:1,mark:1};
+function castAimed(a){return !!(a&&(a.tgt||isSpellBolt(a)||CAST_OFF_KINDS[a.kind]||(a.dmg&&!a.heal)))}
 // Merge the cast frames into a class's PLAYER15 entry as pose 'cx' (render.js mkRags). wid: a weapon in hand (else the
 // open-palm set); emptyOff: no off-hand item showing, so the off hand is an open palm on top (casting and standing).
 function castHoldPf(id,pf,wid,emptyOff){const F=typeof CAST_HOLD_FRAMES!=='undefined'&&CAST_HOLD_FRAMES[id];
   if(!F||!pf||!pf.p||!pf.p.cast)return pf;const fr=wid?(emptyOff?F.po:F.p):(emptyOff?F.eo:F.e),o=Object.assign({},pf,{p:Object.assign({},pf.p,{cx:fr}),x:Object.assign({},pf.x,{cx:F.x}),pg:Object.assign({},pf.pg,{cx:wid?F.pg:F.epg}),lean:Object.assign({},pf.lean||{},{cx:F.x.map(()=>2)})});
   if(emptyOff){const S=wid?F.so:F.eso;o.s=S[0];o.a=S[1];o.b=S[2]}return o}
-// Which frame while charging: the raise for its first moment, then the hold pair swapping (q: how far along, 0-1; quicker
-// in the last quarter of the bar).
-function castHoldFrame(e,q,aimed){if(e<CASTD.raise)return 0;const T=q>0.75?CASTD.pump[1]:CASTD.pump[0],H=aimed?CX_HOLD.aim:CX_HOLD.high;return H[Math.floor((e-CASTD.raise)/T)%2]}
+// Which frame while charging (e: seconds in, L: the whole cast time): the raise for its first moment, then by kind.
+// Defensive: high A / high B swapping slowly. Offensive: a fast aim A / aim B burst, aim A held steady, a fast burst to
+// finish (each burst 0.36 s, or 30% of a short cast: short casts are shake-hold-shake squeezed together).
+function castHoldFrame(e,L,aimed){if(e<CASTD.raise)return 0;const t=e-CASTD.raise;
+  if(!aimed)return CX_HOLD.high[Math.floor(t/CASTD.def)%2];
+  const D=Math.max(0,(L||0)-CASTD.raise),b=Math.min(CASTD.burst,D*CASTD.burstQ);
+  return t<b||t>D-b?CX_HOLD.aim[Math.floor(t/CASTD.fast)%2]:CX_HOLD.aim[0]}
+// The defensive glow pulse, in time with the slow shake: brightest while the staff is up (high B). 0.65-1.
+function castPulse(e){const t=Math.max(0,e-CASTD.raise),D=CASTD.def;return 0.65+0.35*(0.5-0.5*Math.cos(Math.PI*(t-D/2)/D))}
 // The pose when a spell goes off (yours, or another player's from what they sent: js/net.js). A cast-time spell has held
 // through its bar, so it goes straight to the release.
 function castHoldPose(a,inst,aimed,tier,col,bolt){bolt=bolt!=null?!!bolt:isSpellBolt(a);const rf=aimed?(inst?3:5):2,h=CASTD.hold[tier||0],cd={a:a,col:col||a&&a.col,tier:tier||0,bolt:bolt,aimed:aimed,r:0};
@@ -392,7 +428,7 @@ function castPose(a,P){if(!P.cx)return false;player.pose=castHoldPose(a,!(a.cast
 // A pose frame from a frame list (fi, -1 = the living hold) or null when it is over. o: you or another player.
 function cxFrame(o,P){const p=o.pose,T=p.T;let e=time-p.t0,i=0;if(e<0)return null;
   while(i<T.length&&e>=T[i]){e-=T[i];i++}
-  if(i>=T.length)return null;const f=p.fi[i];return P[p.k][f<0?castHoldFrame(CASTD.raise+e,e/T[i],p.cd&&p.cd.aimed):f]}
+  if(i>=T.length)return null;const f=p.fi[i],am=p.cd&&p.cd.aimed;return P[p.k][f<0?(am?CX_HOLD.aim[0]:castHoldFrame(CASTD.raise+e,0,false)):f]} // an instant offensive spell's hold: the quick tip, no shake
 // The staff-tip glow during the pose: builds through the raise and hold, holds at full on the release (a bolt takes it
 // with it after a moment; a heal's flare stays through the release) and fades on the way down. null = no glow.
 function castHoldGlow(o){const p=(o||player).pose;if(!p||p.k!=="cx"||!p.cd)return null;const r=p.cd.r;let e=time-p.t0;
@@ -413,7 +449,8 @@ const GLOW_TIER={r:[5,7,9],a:[0.5,0.65,0.8],light:[14,20,26]}; // small (under 1
 const FLASH_T=PPOSE.cast[0]+PPOSE.cast[1]; // an instant spell glows as long as its cast pose lasts
 function glowTier(a){const m=a.mana||0;return m>=20?2:m>=10?1:0}
 function castGlowDraw(o){const c=(o||player).castTip;if(!c)return;const p=c.p,T=c.tier,r=Math.max(2,Math.round(2+(GLOW_TIER.r[T]-2)*p));
-  lx.globalCompositeOperation='lighter';lx.globalAlpha=0.25+(GLOW_TIER.a[T]-0.25)*p;lx.drawImage(castGlowStamp(r,c.col),c.x-r,c.y-r);lx.globalCompositeOperation='source-over';
+  lx.globalCompositeOperation='lighter';lx.globalAlpha=(0.25+(GLOW_TIER.a[T]-0.25)*p)*(c.pu||1); /* pu: a defensive cast's pulse */lx.drawImage(castGlowStamp(r,c.col),c.x-r,c.y-r);lx.globalCompositeOperation='source-over';
+  if(c.soft){lx.globalAlpha=1;return} // the crook (owner, v0.245): light only on the hook's tip, no hard pixel on the wood
   lx.globalAlpha=Math.min(1,0.4+p);lx.fillStyle='#fffbe8';lx.fillRect(c.x,c.y,1,1);
   if(T===2&&p>0.5){lx.globalAlpha=Math.min(1,(p-0.5)*2);lx.fillRect(c.x-1,c.y,3,1);lx.fillRect(c.x,c.y-1,1,3)}lx.globalAlpha=1}
 // Weapon aura (character lane, owner Nov 28; first step of "Hits that grow with damage"): every basic attack, melee too,

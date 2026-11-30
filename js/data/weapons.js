@@ -12,4 +12,4 @@ const WEAPON_MAKER={"b1staff":"sk","b1blade":"sk","b1dagger":"sk","b1mace":"sk",
 const WEAPON_HEAD45={"scepter":{"1":[".I.","IgI","+I."],"2":["...l",".lgl","lgl.","+..."],"3":["..y.y",".ygy.","ygy..","+...."],"4":["..y...","......",".ygy..",".ggg.y",".ygy..","+....."]},"mace":{"1":[".II","+II"],"2":[".l.","lil","lil","+.."],"3":["..l..",".lil.","liyil",".lil.",".+..."],"4":[".l...y","..lll.","..igl.","..iil.",".y...l","+....."]}};
 // WEAPON_TIP[type][look] = [across, down] from the top of the shaft: where the cast glow and bolts sit when the head
 // is off to one side of the shaft (the crook's hook). Types without one use the top of the shaft.
-const WEAPON_TIP={"crook":{"1":[2,1],"2":[2,1],"3":[2,1],"4":[3,2]}};
+const WEAPON_TIP={"crook":{"1":[3,2],"2":[3,3],"3":[3,3],"4":[5,3]}};
