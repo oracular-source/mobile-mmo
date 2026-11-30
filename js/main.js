@@ -59,7 +59,9 @@ function resumeSpot(){const s=store.get(SPOTKEY,null);if(!s||typeof s.z!=='strin
   try{if(s.from&&MAPS[s.from])enterZone(s.z,s.from);else enterZone(s.z)}catch(e){return false}
   const A=curArea();if(!A)return false;
   if(typeof s.x==='number'&&typeof s.y==='number'){const tx=Math.floor(s.x/T),ty=Math.floor(s.y/T);
-    const ok=tx>=0&&ty>=0&&tx<A.w&&ty<A.h&&A.map[ty][tx]===0&&!A.exits.some(e=>exitTrigger(A,e,tx,ty)); // never on a doorway: it would fire at once
+    // Same test the movement code uses (blocked() and deep water, js/fx.js moveToward), so any spot you could stand on counts;
+    // never on a doorway though: it would fire at once.
+    const ok=s.x>=4&&s.y>=8&&s.x<=WW-4&&s.y<=WH-2&&!blocked(s.x,s.y)&&tileAt(s.x-4,s.y)!==2&&tileAt(s.x+4,s.y)!==2&&tileAt(s.x,s.y-4)!==2&&!A.exits.some(e=>exitTrigger(A,e,tx,ty));
     if(ok){player.x=s.x;player.y=s.y;player.atExit=null;player.exitGuard=null;player.onTile=tileAt(player.x,player.y);
       if(pet){pet.x=player.x-10;pet.y=player.y+4}if(pet2){pet2.x=player.x+10;pet2.y=player.y+4}arriveSafe()}} // nothing jumps you here either
   log('You pick up where you left off.','#9aa');return true}
