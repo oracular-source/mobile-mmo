@@ -2,7 +2,7 @@
 
 **Read this first.** Updated and copied to the claude.ai Project on every push, so a chat that can't reach GitHub yet still knows the current state. Detail lives in `docs/board.md` (Now has each chat's list, top to bottom).
 
-**Live version: v0.243** (Nov 29, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.244** (Nov 29, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
@@ -11,11 +11,12 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
-| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | **(0) tonight: resume where you left off + PC check (owner wants to play with his wife)**; (1) Rogue Stab hits twice ✅ v0.238; Smite/Turn Undead on any mob ✅ v0.239; Auto on rooted mobs setting ✅ v0.240; **quest line first build** ✅ v0.241 (Wizard's orb, 5 steps with side tasks, 3/4 level each; the owner's timed run tunes `QUEST_XP`); **spell details in the menu** (exact damage, range, stacking, all from the data); **sound and music first core** (made in code, OSRS + Diablo 2 mood, research first, crossroads loop + a few sounds of each kind); **Ranger starts bare** (thrown rock / rocks / bola, looks only); (later) **final balance pass** at the end of Zone 1 work: even out the Wizard, mixed level 10+ picks; (2) mounts: v0.223 shipped and owner OK'd; (3) balance gaps: v0.225 shipped (owner to look at the Balance showcase). Waiting on owner: two-phone test, timed climb, borders walk. Parked: items, skill tree build, optimization, server |
+| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | v0.244 shipped: **Ranger starts bare** (rock volley, bola) and **final balance pass round 1** (Wizard 3.8 → 4.1 h, Shaman intX 1.5, mixed level 10+ picks all win; Cleric/SK/Necro tweaks). Next: **(0) tonight: resume where you left off + PC check (owner wants to play with his wife)**; (1) **spell details in the menu** (card 8e: exact damage, range, stacking, all from the data); (2) **sound and music first core** (card 8d: made in code, OSRS + Diablo 2 mood, research first, crossroads loop + a few sounds of each kind); (3) owner's answers to the Ranger throw questions (Animation showcase); (4) known issues from the pass if he wants them: Paladin Sanctuary, Necro Bone Pair + Twin Plague, Monk/Magician all-B, Wizard interrupt idea (backlog); (5) `QUEST_XP` after his timed run. Waiting on owner: two-phone test, timed climb, borders walk. Parked: items, skill tree build, optimization, server |
 | **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | v0.243 shipped (owner's v0.242 answers: Greyfang whole-head bite, cast hold by spell type live, open palm, scepter at 45°, crook hook forward, shared bare-hand punches live) + Monk moves draft. **Waiting on owner:** 6 v0.243 questions + 6 Monk-move questions on the Animation showcase. Next: (1b) peddler hat + bag pass; (2) attack timing pass (long wind-up, fast strike); (3) north/south horses; build Monk moves after his answers; then owner's pick |
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him | **Order (owner, Nov 29):** animations + final balance pass first, playthrough after (sims stand in for playing every class). Waiting on owner: wizard's quest lines, two-phone test, borders walk. After Zone 1: fight clips with bot captions (backlog), UI pass |
 
 ## Last shipped (Nov 28–29)
+- v0.244 Ranger starts bare (bare Volley throws rocks, Ensnaring Shot a bola); final balance pass round 1: Wizard evened out (4.1 h), Shaman INT 1.5, mixed level 10+ picks tested (all win), Cleric/SK/Necro pick tweaks, bots restack DoTs
 - v0.243 Art round: Greyfang bites your whole head; casts hold by spell type (aim + wobble, raised + shake); open palm on an empty off hand; Magician scepter straight at 45°; Druid crook hook forward; one shared bare-hand punch set (Rogue uppercut, Monk scroll cross); Monk moves draft
 - v0.242 Art round: Greyfang bites your face, Stab numbers land on the blows, Cleric/Shaman boots step 2 px, no CRIT! word; drafts `?cast` (cast hold) and `?punch` (Rogue one-two, Monk combo)
 - v0.241 the wizard's quest line: 5 steps (boss + side task), turned in at the orb, map marker

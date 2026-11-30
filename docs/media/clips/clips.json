@@ -5217,44 +5217,44 @@
   ]
  },
  {
-  "file": "v0.243-ranger-shoot-rock.gif",
+  "file": "v0.244-ranger-shoot-rock.gif",
   "title": "Ranger, no bow: Shoot throws a rock",
-  "version": "v0.243",
+  "version": "v0.244",
   "date": "2026-11-29",
   "tag": "Animation",
   "lane": "animation",
   "note": "Rangers now start with no bow, like everyone. Shoot without a bow is the thrown rock (as before): same damage, same timing."
  },
  {
-  "file": "v0.243-ranger-volley-rocks.gif",
+  "file": "v0.244-ranger-volley-rocks.gif",
   "title": "Ranger, no bow: Volley is a handful of rocks",
-  "version": "v0.243",
+  "version": "v0.244",
   "date": "2026-11-29",
   "tag": "Animation",
   "lane": "animation",
   "note": "New: without a bow, Volley throws five small stones a beat apart that arc high and land spread across the area, each with a puff of dust. Same numbers as the arrow Volley (looks only); it no longer needs a bow."
  },
  {
-  "file": "v0.243-ranger-ensnare-bola.gif",
+  "file": "v0.244-ranger-ensnare-bola.gif",
   "title": "Ranger, no bow: Ensnaring Shot throws a bola",
-  "version": "v0.243",
+  "version": "v0.244",
   "date": "2026-11-29",
   "tag": "Animation",
   "lane": "animation",
   "note": "New: without a bow, Ensnaring Shot throws a bola: three weights on tan cords spinning through the air. On the hit they whip round the target and the cord stays wrapped across it while the snare lasts. Same numbers; it no longer needs a bow."
  },
  {
-  "file": "v0.243-ranger-volley-bow.gif",
+  "file": "v0.244-ranger-volley-bow.gif",
   "title": "Ranger with a bow: Volley (for comparison)",
-  "version": "v0.243",
+  "version": "v0.244",
   "date": "2026-11-29",
   "tag": "Animation",
   "lane": "animation",
   "note": "Unchanged: with a bow equipped he draws and shoots as before. His first bow switches every skill back to arrows."
  },
  {
-  "title": "Ranger starts bare v0.243: questions",
-  "version": "v0.243",
+  "title": "Ranger starts bare v0.244: questions",
+  "version": "v0.244",
   "date": "2026-11-29",
   "tag": "Animation",
   "lane": "animation",
