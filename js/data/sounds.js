@@ -108,12 +108,107 @@ const SOUNDS={
     {wave:'impulse',hit:0.004,at:0.42,p:0.65,modes:[[1300,12,0.07,0.5],[2200,14,0.05,0.3]]},
     {wave:'impulse',hit:0.005,at:0.47,modes:[[600,10,0.07,0.55],[1100,12,0.05,0.35]]},
     {wave:'noise',bp:600,q:1.2,dur:0.06,vol:0.3,at:0.47}]}
+  ,
+  // ---- Monsters, round 2 (v0.280, owner Nov 30: notice, attack and death are three different sounds per family; the
+  // warning ding was dropped because each notice sound is its own warning). attack_* plays when that monster's hit
+  // lands on you, with the shared "hurt" thud kept underneath, quieter, so "it hit me" reads the same everywhere.
+  // Rat bite: a tiny chirp and a click of teeth.
+  attack_rat:{vol:3.389,rev:0.03,max:2,gap:0.08,jit:0.08,layers:[
+    {wave:'triangle',f0:2200,f1:1700,drop:0.04,dur:0.05,att:0.002,vol:0.35},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.01,modes:[[2600,18,0.02,0.4],[3400,20,0.015,0.25]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.04,p:0.9,modes:[[2600,18,0.02,0.3],[3400,20,0.015,0.2]]}]},
+  // Wolf snap: the jaws clack shut with a short snarl.
+  attack_wolf:{vol:2.239,rev:0.04,max:2,gap:0.08,jit:0.06,layers:[
+    {wave:'sawtooth',f0:130,f1:105,drop:0.12,dur:0.14,att:0.01,vol:0.45,bp:560,q:1.4,drive:3,trem:[30,0.8]},
+    {wave:'impulse',fix:0.31,hit:0.003,at:0.07,modes:[[950,12,0.04,0.6],[1700,14,0.03,0.4]]},
+    {wave:'noise',bp:450,q:2,dur:0.12,vol:0.25,trem:[30,0.9]}]},
+  // Skeleton sword: a dry bony swish and a clack.
+  attack_skel:{vol:2.213,rev:0.04,max:2,gap:0.08,jit:0.05,layers:[
+    {wave:'noise',bp:1900,bp1:900,fdur:0.09,q:1.5,dur:0.1,att:0.01,vol:0.4},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.08,modes:[[1500,16,0.035,0.5],[2500,18,0.025,0.35]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.105,p:1.15,modes:[[1500,16,0.03,0.3],[2500,18,0.02,0.2]]}]},
+  // Beetles: a dry chitter (fast clicks), a pincer snap, and a shell crunch.
+  notice_beetle:{vol:4.786,rev:0.04,max:2,gap:0.3,jit:0.05,layers:[
+    {wave:'noise',bp:2300,q:3,dur:0.28,att:0.02,vol:0.5,trem:[42,1]},
+    {wave:'noise',bp:1400,q:3,dur:0.22,att:0.02,vol:0.25,at:0.05,trem:[37,1]}]},
+  attack_beetle:{vol:2.85,rev:0.03,max:2,gap:0.08,jit:0.06,layers:[
+    {wave:'impulse',fix:0.31,hit:0.002,modes:[[1500,12,0.035,0.5],[1050,10,0.035,0.4]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.05,p:0.85,modes:[[1500,12,0.045,0.55],[1050,10,0.04,0.45]]}]},
+  die_beetle:{vol:6.237,rev:0.05,max:2,gap:0.1,jit:0.05,layers:[
+    {wave:'noise',bp:1800,q:1.5,dur:0.08,vol:0.5,trem:[60,1]},
+    {wave:'noise',bp:900,q:1.2,dur:0.12,vol:0.35,at:0.04,trem:[45,1]},
+    {wave:'noise',bp:2200,q:3,dur:0.25,att:0.01,vol:0.18,at:0.12,trem:[25,1]},
+    {wave:'noise',bp:500,q:1.2,dur:0.05,vol:0.3,at:0.32}]},
+  // Boar: two wet snorts and a grunt; a short grunt behind the tusks; a rough squeal that ends in a grunt.
+  notice_boar:{vol:1.135,rev:0.05,max:2,gap:0.4,jit:0.05,layers:[
+    {wave:'noise',lp:900,lp1:400,fdur:0.08,dur:0.08,att:0.01,vol:0.5},
+    {wave:'noise',lp:900,lp1:400,fdur:0.08,dur:0.08,att:0.01,vol:0.5,at:0.12},
+    {wave:'sawtooth',f0:150,f1:120,drop:0.2,dur:0.22,att:0.02,vol:0.5,at:0.24,bp:650,q:1.3,drive:3,trem:[18,0.7]}]},
+  attack_boar:{vol:2.138,rev:0.04,max:2,gap:0.08,jit:0.05,layers:[
+    {wave:'sawtooth',f0:170,f1:120,drop:0.1,dur:0.12,att:0.01,vol:0.5,bp:700,q:1.3,drive:3,trem:[20,0.6]},
+    {wave:'noise',bp:600,q:1,dur:0.05,vol:0.35,at:0.06}]},
+  die_boar:{vol:0.977,rev:0.05,max:2,gap:0.1,jit:0.05,layers:[
+    {wave:'sawtooth',f0:1250,f1:520,drop:0.35,dur:0.36,att:0.01,vol:0.3,bp:1000,q:1.5,drive:2.5,vib:[14,60]},
+    {wave:'sawtooth',f0:140,f1:95,drop:0.2,dur:0.22,att:0.02,vol:0.45,at:0.36,bp:600,q:1.3,drive:3,trem:[16,0.7]}]},
+  // Shambling corpse: a low throaty groan; a wet slap; a long groan sinking away and a slump.
+  notice_dead:{vol:0.944,rev:0.06,max:2,gap:0.5,jit:0.05,layers:[
+    {wave:'sawtooth',f0:105,f1:125,drop:0.5,dur:0.55,att:0.12,vol:0.5,bp:480,q:2,drive:2,vib:[5,40],trem:[7,0.4]},
+    {wave:'noise',bp:700,q:3,dur:0.5,att:0.12,vol:0.18,trem:[7,0.5]}]},
+  attack_dead:{vol:3.758,rev:0.04,max:2,gap:0.08,jit:0.06,layers:[
+    {wave:'noise',bp:800,q:1,dur:0.06,att:0.003,vol:0.5},{wave:'noise',lp:400,dur:0.08,vol:0.4,drive:2},
+    {wave:'sawtooth',f0:115,f1:95,drop:0.12,dur:0.13,att:0.02,vol:0.3,bp:500,q:2}]},
+  die_dead:{vol:0.794,rev:0.06,max:2,gap:0.1,jit:0.05,layers:[
+    {wave:'sawtooth',f0:120,f1:70,drop:0.7,dur:0.75,att:0.05,vol:0.5,bp:450,q:2,drive:2,vib:[4,50],trem:[6,0.5]},
+    {wave:'noise',bp:500,q:1.2,dur:0.08,vol:0.35,at:0.7}]},
+  // The Weeping Bride: a ghostly wail rising; a sharp shriek; the wail falling away.
+  notice_bride:{vol:0.269,rev:0.12,max:1,gap:0.6,jit:0.03,layers:[
+    {wave:'sine',f0:620,f1:930,drop:0.6,dur:0.7,att:0.15,vol:0.45,vib:[5,45]},
+    {wave:'sine',f0:1240,f1:1860,drop:0.6,dur:0.6,att:0.15,vol:0.08,vib:[5,45]},
+    {wave:'noise',bp:1600,q:2,dur:0.6,att:0.15,vol:0.12}]},
+  attack_bride:{vol:1.288,rev:0.1,max:1,gap:0.08,jit:0.04,layers:[
+    {wave:'triangle',f0:1300,f1:950,drop:0.15,dur:0.16,att:0.005,vol:0.4,vib:[9,60]},
+    {wave:'noise',bp:2400,q:2,dur:0.12,att:0.005,vol:0.2}]},
+  die_bride:{vol:0.324,rev:0.15,max:1,gap:0.1,jit:0.03,layers:[
+    {wave:'sine',f0:930,f1:300,drop:1,dur:1.05,att:0.03,vol:0.45,vib:[5,60]},
+    {wave:'sine',f0:1860,f1:600,drop:1,dur:0.9,att:0.03,vol:0.07,vib:[5,60]},
+    {wave:'noise',bp:1400,bp1:500,fdur:1,q:2,dur:1,att:0.03,vol:0.1}]},
+  // Cultists (people): a shouted "hah!", an effort grunt with a swish, a falling "ahh". Two vowel bands (~700 and
+  // ~1150 Hz) on a buzzy tone make it read as a voice; bosses play it lower (MOB_SFX).
+  notice_cult:{vol:2.265,rev:0.06,max:2,gap:0.4,jit:0.05,layers:[
+    {wave:'sawtooth',f0:150,f1:195,drop:0.08,dur:0.22,att:0.015,vol:0.55,bp:720,q:3,drive:1.5},
+    {wave:'sawtooth',f0:150,f1:195,drop:0.08,dur:0.22,att:0.015,vol:0.35,bp:1150,q:4},
+    {wave:'noise',bp:1800,q:2,dur:0.05,att:0.005,vol:0.15}]},
+  attack_cult:{vol:3.055,rev:0.04,max:2,gap:0.08,jit:0.06,layers:[
+    {wave:'sawtooth',f0:140,f1:115,drop:0.1,dur:0.11,att:0.01,vol:0.5,bp:650,q:3,drive:1.5},
+    {wave:'sawtooth',f0:140,f1:115,drop:0.1,dur:0.11,att:0.01,vol:0.3,bp:1050,q:4},
+    {wave:'noise',bp:1500,bp1:700,fdur:0.1,q:1.5,dur:0.1,att:0.01,vol:0.25,at:0.04}]},
+  die_cult:{vol:1.216,rev:0.06,max:2,gap:0.1,jit:0.05,layers:[
+    {wave:'sawtooth',f0:175,f1:95,drop:0.5,dur:0.55,att:0.02,vol:0.5,bp:700,bp1:500,fdur:0.5,q:3,drive:1.5},
+    {wave:'sawtooth',f0:175,f1:95,drop:0.5,dur:0.5,att:0.02,vol:0.3,bp:1100,bp1:800,fdur:0.5,q:4},
+    {wave:'noise',bp:500,q:1.2,dur:0.06,vol:0.3,at:0.52}]},
+  // Wisps: an airy flare rising; a crackle of embers; a puff going out.
+  notice_wisp:{vol:0.676,rev:0.08,max:2,gap:0.4,jit:0.05,layers:[
+    {wave:'noise',bp:900,bp1:2800,fdur:0.3,q:2,dur:0.08,att:0.25,vol:0.45},
+    {wave:'sine',f0:880,f1:1400,drop:0.3,dur:0.1,att:0.25,vol:0.2}]},
+  attack_wisp:{vol:6.384,rev:0.05,max:2,gap:0.08,jit:0.08,layers:[
+    {wave:'noise',bp:2400,q:1.2,dur:0.08,att:0.003,vol:0.4,trem:[55,1]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.02,modes:[[2200,10,0.015,0.4]]},{wave:'impulse',fix:0.31,hit:0.002,at:0.06,p:0.8,modes:[[2200,10,0.015,0.3]]}]},
+  die_wisp:{vol:1.462,rev:0.08,max:2,gap:0.1,jit:0.05,layers:[
+    {wave:'noise',bp:2200,bp1:450,fdur:0.4,q:2,dur:0.42,att:0.01,vol:0.4},
+    {wave:'sine',f0:1400,f1:500,drop:0.4,dur:0.4,att:0.01,vol:0.15}]}
 };
 // Other players' sounds (owner, Nov 29: faint when close is right): quieter, muffled, and only within range.
 const OTHERS={vol:0.25,lp:900,range:6*16};
-// Which monsters use which voice (v0.268, round 1: rats, wolves, skeletons). p = pitch (bigger = lower), v = level.
+// Which monsters use which voice (v0.268 round 1: rats, wolves, skeletons; v0.280 round 2: every Zone 1 family). p = pitch (bigger = lower), v = level.
 // Monsters not listed are silent until their family gets a sound.
 const MOB_SFX={rat:{fam:'rat'},trat:{fam:'rat',p:0.95},crat:{fam:'rat',p:0.93},brat:{fam:'rat',p:0.8},palerat:{fam:'rat',p:1.12},
-  gnaw:{fam:'rat',p:0.6,v:1.3},wolf:{fam:'wolf'},oldscar:{fam:'wolf',p:0.9,v:1.1},greyfang:{fam:'wolf',p:0.82,v:1.25},cskel:{fam:'skel'}};
+  gnaw:{fam:'rat',p:0.6,v:1.3},wolf:{fam:'wolf'},oldscar:{fam:'wolf',p:0.9,v:1.1},greyfang:{fam:'wolf',p:0.82,v:1.25},cskel:{fam:'skel'},
+  // round 2 (v0.280)
+  beetle:{fam:'beetle'},ironshell:{fam:'beetle',p:0.75,v:1.25},boar:{fam:'boar'},dead:{fam:'dead'},bride:{fam:'bride',v:1.1},
+  zealot:{fam:'cult'},ashcaller:{fam:'cult',p:1.05},chanter:{fam:'cult',p:1.08},summoner:{fam:'cult',p:0.97},mender:{fam:'cult',p:1.12},
+  deacon:{fam:'cult',p:0.93},acolyte:{fam:'cult',p:0.9,v:1.15},prior:{fam:'cult',p:0.78,v:1.25},bellringer:{fam:'cult',p:0.72,v:1.25},
+  malrec:{fam:'cult',p:0.84,v:1.3},wisp:{fam:'wisp'},gwisp:{fam:'wisp',p:0.8,v:1.2},cwisp:{fam:'wisp',p:1.2,v:0.8}};
+// Under a monster's own attack sound the shared "hurt" thud plays at this level (owner, Nov 30: keep both)
+const HURT_UNDER=0.55;
 const MOB_SFX_FAR=12*16; // noticing is heard at any distance, down to half volume this far away (12 tiles)
 const SFX_LIMIT=14; // at most this many sounds at once; extras are dropped, never queued

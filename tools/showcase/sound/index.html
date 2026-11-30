@@ -29,42 +29,84 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
 <div class="band">
-<p class="tag">Sound chat · monsters · Nov 30</p>
-<h1>Monsters: round 1 approved</h1>
-<p>Next: monster attack sounds (each family hits you with its own sound) and the other families.</p>
-<h2>Monsters: round 1 (approved, in the game since v0.268)</h2>
-<p>Rats, wolves and skeletons make a sound when they <b>notice you</b> (heard even off-screen, a little quieter far away) and when they <b>die</b>. One voice per family; bigger ones play it lower. Every other monster stays silent until its family's turn.</p>
-<h2>Noticing you</h2>
+<p class="tag">Sound chat · monsters, round 2 · v0.280 · Nov 30</p>
+<h1>Every monster: notice, attack, death</h1>
+<p>Every Zone 1 monster family now has three sounds: <b>noticing you</b> (its own warning, heard off-screen), <b>attacking</b> (plays when its hit lands on you, with the usual thud underneath, quieter) and <b>dying</b>. Bigger ones and bosses play their family's voice lower. New this round: all the attack sounds, and beetles, boar, the corpse, the Weeping Bride, cultists and wisps.</p>
+<h2>Rats <span class="tag">(notice + death approved)</span></h2>
 <div class="board">
-<button data-s="notice_rat">Rat<small>two quick squeaks</small></button>
-<button data-s="notice_rat" data-p="0.8">Big tunnel rat<small>same, lower</small></button>
-<button data-s="notice_rat" data-p="0.6" data-v="1.3">Old Gnawbone<small>much lower, louder</small></button>
-<button data-s="notice_wolf">Blight wolf<small>rough rising growl</small></button>
-<button data-s="notice_wolf" data-p="0.82" data-v="1.25">Greyfang<small>deeper growl</small></button>
-<button data-s="notice_skel">Crypt skeleton<small>bone rattle, jaw clack</small></button>
+<button data-s="notice_rat">Notices you<small>two squeaks</small></button>
+<button data-s="attack_rat" data-hurt="1">Hits you<small>bite and teeth click</small></button>
+<button data-s="die_rat">Dies<small>falling squeal</small></button>
 </div>
-<h2>Dying</h2>
+<h2>Wolves <span class="tag">(notice + death approved)</span></h2>
 <div class="board">
-<button data-s="die_rat">Rat<small>falling squeal, flop</small></button>
-<button data-s="die_rat" data-p="0.6" data-v="1.3">Old Gnawbone<small>same, deep</small></button>
-<button data-s="die_wolf">Blight wolf<small>yelp into a whimper</small></button>
-<button data-s="die_wolf" data-p="0.82" data-v="1.25">Greyfang<small>deeper whimper</small></button>
-<button data-s="die_skel">Crypt skeleton<small>bones clatter down</small></button>
+<button data-s="notice_wolf">Notices you<small>rising growl</small></button>
+<button data-s="attack_wolf" data-hurt="1">Hits you<small>jaw snap and snarl</small></button>
+<button data-s="die_wolf">Dies<small>yelp into whimper</small></button>
+</div>
+<h2>Skeletons <span class="tag">(notice + death approved)</span></h2>
+<div class="board">
+<button data-s="notice_skel">Notices you<small>bone rattle</small></button>
+<button data-s="attack_skel" data-hurt="1">Hits you<small>bony swish and clack</small></button>
+<button data-s="die_skel">Dies<small>bones clatter down</small></button>
+</div>
+<h2>Beetles <span class="tag">new</span></h2>
+<div class="board">
+<button data-s="notice_beetle">Notices you<small>dry chitter</small></button>
+<button data-s="attack_beetle" data-hurt="1">Hits you<small>pincer snap</small></button>
+<button data-s="die_beetle">Dies<small>shell crunch</small></button>
+</div>
+<h2>Boar <span class="tag">new</span></h2>
+<div class="board">
+<button data-s="notice_boar">Notices you<small>two snorts, a grunt</small></button>
+<button data-s="attack_boar" data-hurt="1">Hits you<small>grunt behind the tusks</small></button>
+<button data-s="die_boar">Dies<small>squeal into a grunt</small></button>
+</div>
+<h2>Shambling corpse <span class="tag">new</span></h2>
+<div class="board">
+<button data-s="notice_dead">Notices you<small>low groan</small></button>
+<button data-s="attack_dead" data-hurt="1">Hits you<small>wet slap</small></button>
+<button data-s="die_dead">Dies<small>groan sinking, slump</small></button>
+</div>
+<h2>Weeping Bride <span class="tag">new</span></h2>
+<div class="board">
+<button data-s="notice_bride">Notices you<small>ghostly wail rising</small></button>
+<button data-s="attack_bride" data-hurt="1">Hits you<small>sharp shriek</small></button>
+<button data-s="die_bride">Dies<small>wail falling away</small></button>
+</div>
+<h2>Cultists <span class="tag">new</span></h2>
+<div class="board">
+<button data-s="notice_cult">Notices you<small>shouted "hah!"</small></button>
+<button data-s="attack_cult" data-hurt="1">Hits you<small>effort grunt and swish</small></button>
+<button data-s="die_cult">Dies<small>falling "ahh"</small></button>
+</div>
+<h2>Wisps <span class="tag">new</span></h2>
+<div class="board">
+<button data-s="notice_wisp">Notices you<small>airy flare</small></button>
+<button data-s="attack_wisp" data-hurt="1">Hits you<small>ember crackle</small></button>
+<button data-s="die_wisp">Dies<small>puff going out</small></button>
+</div>
+<h2>Bosses (their family's voice, lower)</h2>
+<div class="board">
+<button data-s="notice_rat" data-p="0.6" data-v="1.3">Old Gnawbone<small>rat, much lower</small></button>
+<button data-s="notice_wolf" data-p="0.82" data-v="1.25">Greyfang<small>wolf, deeper</small></button>
+<button data-s="notice_beetle" data-p="0.75" data-v="1.25">Ironshell<small>beetle, lower</small></button>
+<button data-s="notice_cult" data-p="0.78" data-v="1.25">Drowned Prior<small>cultist, low</small></button>
+<button data-s="notice_cult" data-p="0.72" data-v="1.25">Bellringer<small>cultist, lowest</small></button>
+<button data-s="notice_cult" data-p="0.84" data-v="1.3">Brother Malrec<small>cultist, low</small></button>
 </div>
 <div class="pair">
-<button data-run="fight">A rat fight<small>notice, three hits, death</small></button>
-<button data-run="pack">Wolves<small>growl, crit, whimper</small></button>
+<button data-run="fight">A boar fight<small>notice, trade hits, death</small></button>
+<button data-run="pack">Cultist fight<small>notice, trade hits, death</small></button>
 </div>
-<h2>Hits (done, for comparison)</h2>
-<div class="board">
-<button data-s="hit_blade">Blade hit<small>slicing swish</small></button>
-<button data-s="hit_blunt">Blunt hit<small>wood knock</small></button>
-<button data-s="hit_fist">Fist hit<small>dry slap</small></button>
-<button data-s="hurt">Getting hit<small>muffled thud</small></button>
-</div>
-
-
-<p class="note">Next after your notes: the other families (beetles, boar, corpse and Weeping Bride, cultists, wisps), then loot, then spell casts, then each ability's own hit. Also fixed: other players' hits near you were silent since round 2; they now play faint again.</p>
+<div class="ask"><b>Questions</b>
+<ol>
+<li>Does each new family (beetles, boar, corpse, Bride, cultists, wisps) sound like what it is?</li>
+<li>Attack sounds: can you tell what hit you, and is the thud underneath still right?</li>
+<li>Cultists are a made-up voice ("hah!", grunt, "ahh"): does it read as a person, or should they be something else (a hiss, a chant)?</li>
+<li>Bosses use their family's voice, lower. Enough for now, or should bosses get their own sounds next?</li>
+</ol></div>
+<p class="note">Next after your notes: loot sounds (by item type, with a rarity chime), then spell casts, then each ability's own hit. Warning ding dropped (each monster's notice is its warning).</p>
 </div>
 <script>window.sfxNoTap=true;var settings={sound:true,sfxVol:80},player={x:0,y:0};</script>
 <script>
@@ -76,13 +118,13 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
   const lit=async(b,ms)=>{b.classList.add('on');await wait(ms);b.classList.remove('on')};
   const go=async()=>{await ready;audioWake();for(let i=0;i<10&&actx.state!=='running';i++)await wait(50)};
   const runs={
-    fight:async()=>{sfx('notice_rat');await wait(900);for(let i=0;i<3;i++){sfx('hit_blade');await wait(i==1?300:700);if(i==1){sfx('hurt');await wait(400)}}sfx('die_rat')},
-    pack:async()=>{sfx('notice_wolf');await wait(1000);sfx('hit_blunt');await wait(700);sfx('crit_blunt');await wait(250);sfx('die_wolf')},
+    fight:async()=>{sfx('notice_boar');await wait(900);sfx('hit_blade');await wait(600);sfx('attack_boar');sfx('hurt',{vol:HURT_UNDER});await wait(700);sfx('crit_blade');await wait(300);sfx('die_boar')},
+    pack:async()=>{sfx('notice_cult');await wait(800);sfx('hit_blunt');await wait(600);sfx('attack_cult');sfx('hurt',{vol:HURT_UNDER});await wait(700);sfx('hit_blunt');await wait(500);sfx('die_cult')},
     
   };
   document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;await go();
     if(b.dataset.a){const f=b.dataset.a.split(','),n=f[(+b.dataset.i||0)%f.length];b.dataset.i=(+b.dataset.i||0)+1;const au=new Audio('a/'+n+'.mp3');au.volume=0.8;au.play().catch(()=>{});lit(b,300);return}
-    if(b.dataset.s){sfx(b.dataset.s,{pitch:+b.dataset.p||1,vol:+b.dataset.v||1});lit(b,300)}else if(runs[b.dataset.run]){b.classList.add('on');await runs[b.dataset.run]();b.classList.remove('on')}});
+    if(b.dataset.s){sfx(b.dataset.s,{pitch:+b.dataset.p||1,vol:+b.dataset.v||1});if(b.dataset.hurt)sfx('hurt',{vol:HURT_UNDER});lit(b,300)}else if(runs[b.dataset.run]){b.classList.add('on');await runs[b.dataset.run]();b.classList.remove('on')}});
 }
 </script>
 </body></html>

@@ -15,6 +15,9 @@ function sfxBuild(ctx){
   const m=ctx.createGain();m.connect(comp);
   // one second of white noise, reused by every noise layer (started at a random spot)
   const nb=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  // the same noise every time (a fixed-seed sequence, not the game's dice): layers with `fix` read from here, so a click
+  // strikes identically on every play and every device (v0.280)
+  const ck=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),cd=ck.getChannelData(0);let q=12345;for(let i=0;i<cd.length;i++){q=(q*1103515245+12345)&0x7fffffff;cd[i]=q/0x3fffffff-1}nb.ck=ck;
   // room echo: a made-up "impulse" of fading stereo noise, darkened, at a low level (SFX_ROOM)
   const len=Math.round(ctx.sampleRate*SFX_ROOM.len),ib=ctx.createBuffer(2,len,ctx.sampleRate);
   for(let c=0;c<2;c++){const b=ib.getChannelData(c);for(let i=0;i<len;i++){const t=i/len;b[i]=(Math.random()*2-1)*Math.exp(-6.9*t)*Math.min(1,i/(ctx.sampleRate*0.005))}}
@@ -31,10 +34,12 @@ function sfxCurve(drive){const k=drive.toFixed(1);if(sfxCurves[k])return sfxCurv
 // Build one layer starting at t0, scaled by pitch and vol, into node `out`. Returns its end time.
 // Layer: wave (noise, impulse = a tiny noise strike, or an oscillator type), f0→f1 pitch drop over `drop` s, dur, att,
 // vol, hp/bp/lp filters (optional sweep to hp1/bp1/lp1 over fdur, q), drive = soft distortion, modes = ringing
-// filters [freq, Q, decay s, gain] that the source strikes (the "material": steel, wood, bone).
+// filters [freq, Q, decay s, gain] that the source strikes (the "material": steel, wood, bone). fix: read a fixed noise
+// sequence from this spot (s) instead of random noise, so a tiny impulse strikes the same every time (v0.280: a random 2 ms of
+// noise made click sounds swing up to ~15 dB from play to play).
 function sfxLayer(ctx,nb,L,t0,pitch,vol,out){
   const dur=L.dur||(L.hit||0.003)+0.002,t1=t0+(L.att||0)+dur,isN=L.wave==='noise'||L.wave==='impulse';
-  let s;if(isN){s=ctx.createBufferSource();s.buffer=nb;s.loop=true;s.start(t0,Math.random()*0.9)}
+  let s;if(isN){s=ctx.createBufferSource();s.buffer=L.fix!=null&&nb.ck?nb.ck:nb;s.loop=true;s.start(t0,L.fix!=null?L.fix:Math.random()*0.9)}
   else{s=ctx.createOscillator();s.type=L.wave;s.frequency.setValueAtTime(L.f0*pitch,t0);if(L.f1)s.frequency.exponentialRampToValueAtTime(Math.max(20,L.f1*pitch),t0+(L.drop||dur));if(L.detune)s.detune.value=L.detune;s.start(t0)}
   const env=(g,peak,att,dec)=>{g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(Math.max(0.0002,peak),t0+att);g.gain.exponentialRampToValueAtTime(0.0001,t0+att+dec)};
   let node=s;
@@ -89,11 +94,15 @@ function sfxMelee(){const s=typeof player!=='undefined'&&player.swing;return !!(
 function sfxWeaponKind(){const k=player.swing&&player.swing.wk;return k==='fist'?'fist':/^(staff|scepter|crook|mace)$/.test(k)?'blunt':'blade'}
 // Another player's sound near you: faint and muffled, silent beyond OTHERS.range (owner, Nov 29: "faint when close").
 function sfxOther(name,x,y){if(typeof player==='undefined')return;const d=Math.hypot(player.x-x,player.y-y);if(d>OTHERS.range)return;sfx(name,{other:true,vol:1-d/OTHERS.range*0.6})}
-// A monster's voice (v0.268): what = 'notice' (it spots you and comes at you) or 'die'. MOB_SFX (js/data/sounds.js) gives
+// A monster's voice (v0.268): what = 'notice' (it spots you and comes at you), 'attack' (v0.280: its hit lands on you) or 'die'. MOB_SFX (js/data/sounds.js) gives
 // its family and a pitch (bigger = lower). Families without a sound yet stay silent. Noticing is heard even off-screen
 // (owner: you should hear the wolf before you see it), just a little quieter far away.
 function sfxMob(m,what){const f=typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type];if(!f||typeof player==='undefined')return;
   const R=SOUNDS[what+'_'+f.fam];if(!R)return;const d=Math.hypot(player.x-m.x,player.y-m.y);
   sfx(what+'_'+f.fam,{pitch:f.p||1,vol:(f.v||1)*(1-Math.min(1,d/MOB_SFX_FAR)*0.5)})}
+// A monster's hit lands on you (v0.280): its own attack sound, with the shared thud underneath, quieter (owner, Nov 30).
+// Monsters with no attack sound yet just play the thud.
+function sfxHurt(m){const f=m&&typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type];
+  if(f&&SOUNDS['attack_'+f.fam]){sfxMob(m,'attack');sfx('hurt',{vol:HURT_UNDER})}else sfx('hurt')}
 // Wake on the first tap anywhere. Buttons stay silent (owner, Nov 29).
 document.addEventListener('pointerdown',()=>audioWake(),true);

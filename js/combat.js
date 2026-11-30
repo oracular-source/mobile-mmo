@@ -219,7 +219,7 @@ function hurtPlayerNow(m){
   // Magician's Elemental Link: the pet takes half of the hit.
   if(player.buffs.link>0&&pet&&!pet.charm&&dmg>1){const h=Math.floor(dmg/2);dmg-=h;damagePet(h)}
   dmg=Math.round(shieldDmg(dmg));player.hp-=dmg;
-  if(dmg>0){floatText(player.x,player.y-20,String(dmg),'#ff5a5a');if(floatWait>0){const w=floatWait;setTimeout(()=>sfx('hurt'),w*1000)}else sfx('hurt')}
+  if(dmg>0){floatText(player.x,player.y-20,String(dmg),'#ff5a5a');if(floatWait>0){const w=floatWait;setTimeout(()=>sfxHurt(m),w*1000)}else sfxHurt(m)} // sound: the monster's own attack + the thud (js/audio.js)
   // Magician's Flame Shield: whatever hits you gets burned back.
   if(player.buffs.fshield>0&&player.bval&&player.bval.fshield&&!m.dead&&!(player.fsPet&&pet))hitMob(m,player.bval.fshield*rr(ROLL.soft[0],ROLL.soft[1])*(1-m.def.armor),'shield','Flame Shield');
   // Retaliation (Warrior fork): every hit taken during the stance strikes back.
