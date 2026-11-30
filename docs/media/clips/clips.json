@@ -6267,7 +6267,8 @@
   "note": "Answer in chat.",
   "ask": [
    "Does the glow grow enough from level 4 to 15, or should it grow more/less?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.274",
