@@ -200,14 +200,16 @@ const SOUNDS={
 // Other players' sounds (owner, Nov 29: faint when close is right): quieter, muffled, and only within range.
 const OTHERS={vol:0.25,lp:900,range:6*16};
 // Which monsters use which voice (v0.268 round 1: rats, wolves, skeletons; v0.280 round 2: every Zone 1 family). p = pitch (bigger = lower), v = level.
-// Monsters not listed are silent until their family gets a sound.
+// Monsters not listed are silent until their family gets a sound. Rule (owner, Nov 30): a family shares one voice and
+// each kind in it gets its own tone (pitch), so you hear "a cultist" and also which one; steps of ~7%+ so the
+// per-play wobble (jit) doesn't blur two kinds together.
 const MOB_SFX={rat:{fam:'rat'},trat:{fam:'rat',p:0.95},crat:{fam:'rat',p:0.93},brat:{fam:'rat',p:0.8},palerat:{fam:'rat',p:1.12},
   gnaw:{fam:'rat',p:0.6,v:1.3},wolf:{fam:'wolf'},oldscar:{fam:'wolf',p:0.9,v:1.1},greyfang:{fam:'wolf',p:0.82,v:1.25},cskel:{fam:'skel'},
   // round 2 (v0.280)
   beetle:{fam:'beetle'},ironshell:{fam:'beetle',p:0.75,v:1.25},boar:{fam:'boar'},dead:{fam:'dead'},bride:{fam:'bride',v:1.1},
-  zealot:{fam:'cult'},ashcaller:{fam:'cult',p:1.05},chanter:{fam:'cult',p:1.08},summoner:{fam:'cult',p:0.97},mender:{fam:'cult',p:1.12},
-  deacon:{fam:'cult',p:0.93},acolyte:{fam:'cult',p:0.9,v:1.15},prior:{fam:'cult',p:0.78,v:1.25},bellringer:{fam:'cult',p:0.72,v:1.25},
-  malrec:{fam:'cult',p:0.84,v:1.3},wisp:{fam:'wisp'},gwisp:{fam:'wisp',p:0.8,v:1.2},cwisp:{fam:'wisp',p:1.2,v:0.8}};
+  zealot:{fam:'cult'},ashcaller:{fam:'cult',p:1.07},chanter:{fam:'cult',p:1.15},summoner:{fam:'cult',p:0.93},mender:{fam:'cult',p:1.23},
+  deacon:{fam:'cult',p:0.86},acolyte:{fam:'cult',p:0.8,v:1.15},prior:{fam:'cult',p:0.68,v:1.25},bellringer:{fam:'cult',p:0.62,v:1.25},
+  malrec:{fam:'cult',p:0.74,v:1.3},wisp:{fam:'wisp'},gwisp:{fam:'wisp',p:0.8,v:1.2},cwisp:{fam:'wisp',p:1.2,v:0.8}};
 // Under a monster's own attack sound the shared "hurt" thud plays at this level (owner, Nov 30: keep both)
 const HURT_UNDER=0.55;
 const MOB_SFX_FAR=12*16; // noticing is heard at any distance, down to half volume this far away (12 tiles)
