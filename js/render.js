@@ -501,6 +501,7 @@ function rideCols(pim,I){if(pim._ride)return pim._ride;const off=pim.h-(pim.by||
   return pim._ride={trou:pick(rows.length?rows:[I.crotch+1]),boot:pick([I.feet]),hem:pick([I.crotch,I.crotch-1])}}
 function rideBit(G){let b=null;for(let y=0;y<14;y++)for(let x=G[y].length-1;x>0;x--)if(G[y][x]==='E')b=[x,y];return b} // the bit (iron) on the bridle
 function drawMounted(pim,moving){
+  if(RIDE_VIEW.ns){drawMountedNS(pim,moving,RIDE_VIEW.ns);return} // north/south view (rideView picks it)
   const d=player.dir,i=moving?Math.floor(time*1000/HORSE_T.trot)%6:0,st=moving?'trot':'stand',G=HORSES.ridden[st][i];
   const x0=Math.round(player.x)-17,yH=Math.round(player.y+1)-26,bob=moving?TROT_BY[(i+5)%6]:0;
   drawHorse('ridden',[st,i],player.x,player.y+1,d);
@@ -518,6 +519,90 @@ function drawMounted(pim,moving){
   const bit=rideBit(G);if(bit){const hx=19,hy=seat-3-Math.max(0,I.crotch-12),by=yH+bit[1];
     for(let k=1;k<12;k++){const t=k/12;px(Math.round(hx+(bit[0]-hx)*t),Math.round(hy+(by-hy)*t+Math.sin(t*Math.PI)*1.5),'#1e120a')}px(hx,hy,'#d9a77c')}
 }
+// North and south riding views (owner OK'd the drafts Nov 30; tools/horse_south.py and tools/horse_north.py rider_frame).
+// Riding steeply up or down the screen shows the horse from behind or the front (21 x 26 frames, never mirrored).
+// Which way you're going is worked out from how your position changed, smoothed over a few frames so one odd step
+// doesn't flip it; tiny moves (pushed a pixel) are ignored. Fights and casts stay side-on.
+const RIDE_VIEW={x:null,y:null,vx:0,vy:0,ns:''};
+function rideView(moving){const R=RIDE_VIEW,dx=R.x===null?0:player.x-R.x,dy=R.y===null?0:player.y-R.y;R.x=player.x;R.y=player.y;
+  if(Math.hypot(dx,dy)>12){R.vx=R.vy=0;return R.ns} // a teleport or zone change, not a step
+  R.vx=R.vx*0.6+dx*0.4;R.vy=R.vy*0.6+dy*0.4;
+  if(inCombat()||player.cast||player.pose)return R.ns=''; // attacks and casts are drawn side-on
+  if(moving&&Math.hypot(R.vx,R.vy)>0.15)R.ns=nsView(R.ns,R.vx,R.vy);
+  return R.ns}
+// The rider's back for the north view, made from your own picture (gear included), the way tools/horse_north.py
+// rider_back does: mirrored (the weapon swaps hands, owner wanted that), the face filled with the back of the head (the
+// hair, hood or hat colour round it), the nape a shade darker, and front-only bits (beard, mask, emblem) covered.
+const BACK_FACE={wizard:[[214,208,190]],rogue:[[163,42,52]],necro:[[176,138,224],[34,30,27]],enchanter:[[236,230,218],[192,156,255],[154,122,192]],shadowknight:[[255,59,48]],shaman:[[176,64,46]]}; // beard, mask, hood shadow; Enchanter's pale mask, SK's red eyes, Shaman's warpaint
+const BACK_FRONT={wizard:[[214,208,190]],rogue:[[163,42,52]],necro:[[228,220,203]],paladin:[[201,162,39]]}; // beard, mask, clasp, emblem
+const BACK_HAIR={wizard:[180,174,158],paladin:[154,158,172],warrior:[110,74,42],shadowknight:[78,80,96],shaman:[138,112,86]}; // grey hair under the hat; the back of the steel helm; the Warrior's brown hair (the vote picked his red bandana)
+function riderBack(pim){if(pim._back)return pim._back;const w=pim.w,h=pim.h,off=pim.h-(pim.by||0)-18,S=pim.px,cx=(w-15)>>1;
+  const P=new Uint8ClampedArray(w*h*4);if(S)for(let y=0;y<h;y++)for(let x=0;x<w;x++)for(let k=0;k<4;k++)P[(y*w+x)*4+k]=S[(y*w+w-1-x)*4+k];
+  const at=(x,y)=>x>=0&&y>=0&&x<w&&y<h?(y*w+x)*4:-1,op=(x,y)=>{const o=at(x,y);return o>=0&&P[o+3]>0},
+    rgb=(x,y)=>{const o=at(x,y);return P[o]+','+P[o+1]+','+P[o+2]},set=(x,y,c)=>{const o=at(x,y);P[o]=c[0];P[o+1]=c[1];P[o+2]=c[2];P[o+3]=255},
+    key=c=>c.join(','),SKIN={'217,167,124':1,'240,201,154':1},KK='11,10,15',
+    extra={};(BACK_FACE[CLS]||[]).forEach(c=>extra[key(c)]=1);
+  const face={},fk=(x,y)=>x+','+y;let x0=1e9,x1=-1,y0=1e9,y1=-1,any=false;
+  // the face ends a few rows under the eyes, so arms and hands lower down never count as face (the Warrior's shoulders went red)
+  let eyeY=-1;for(let y=0;y<h&&eyeY<0;y++)for(let x=0;x<w;x++)if(op(x,y)&&rgb(x,y)==='26,24,32'){eyeY=y;break}
+  const lastY=eyeY>=0?eyeY+2:off+8;
+  for(let y=0;y<h&&y-off<=10&&y<=lastY;y++)for(let x=0;x<w;x++){if(!op(x,y))continue;const c=rgb(x,y);
+    if((SKIN[c]||c==='26,24,32'||extra[c])&&c!=='240,201,154'){face[fk(x,y)]=[x,y];any=true;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}}
+  if(any){
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++) // the dark inside of a hood, the outline round eyes and chin, inside the face box
+      if(op(x,y)&&rgb(x,y)===KK&&op(x+1,y)&&op(x-1,y)&&op(x,y+1)&&op(x,y-1))face[fk(x,y)]=[x,y];
+    let hair=BACK_HAIR[CLS];
+    if(!hair){const v={};let best=null,bn=0;Object.keys(face).forEach(k=>{const [x,y]=face[k];[[1,0,2],[-1,0,2],[0,-1,1]].forEach(([dx,dy,wt])=>{const q=fk(x+dx,y+dy);
+        if(!face[q]&&op(x+dx,y+dy)&&rgb(x+dx,y+dy)!==KK){const c=rgb(x+dx,y+dy);v[c]=(v[c]||0)+wt;if(v[c]>bn){bn=v[c];best=c}}})});
+      hair=best?best.split(',').map(Number):[60,50,44]}
+    const dk=hair.map(c=>Math.floor(c*0.72));
+    Object.keys(face).forEach(k=>set(face[k][0],face[k][1],hair));
+    for(let x=x0;x<=x1;x++){let n=0,mx=-1;Object.keys(face).forEach(k=>{if(face[k][0]===x){n++;mx=Math.max(mx,face[k][1])}});if(mx===y1&&n>1)set(x,y1,dk)} // the nape in shadow
+    // front-only details below the face, covered by the colour beside them (a belt stays a belt); rare chest bits too
+    const drop={};(BACK_FRONT[CLS]||[]).forEach(c=>drop[key(c)]=1);const torso=[],cnt={};
+    for(let x=3+cx;x<=11+cx;x++)for(let y=y1+1;y-off<=14&&y<h;y++)if(op(x,y)){torso.push([x,y]);const c=rgb(x,y);cnt[c]=(cnt[c]||0)+1}
+    const bad={};torso.forEach(([x,y])=>{const c=rgb(x,y);if(drop[c]||(cnt[c]<=3&&!SKIN[c]&&c!==KK))bad[fk(x,y)]=[x,y]});
+    const ok=(x,y)=>op(x,y)&&rgb(x,y)!==KK&&!drop[rgb(x,y)];
+    for(let it=0;it<4;it++)Object.keys(bad).map(k=>bad[k]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).forEach(([x,y])=>{
+      if(ok(x-1,y)&&ok(x+1,y)&&!bad[fk(x-1,y)]&&!bad[fk(x+1,y)]&&rgb(x-1,y)===rgb(x+1,y)){set(x,y,rgb(x-1,y).split(',').map(Number));delete bad[fk(x,y)];return}
+      const v={};let best=null,bn=0;[[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,1],[-1,1],[1,-1]].forEach(([dx,dy])=>{const qx=x+dx,qy=y+dy;
+        if(!op(qx,qy)||bad[fk(qx,qy)])return;const c=rgb(qx,qy);if(c===KK||SKIN[c])return;v[c]=(v[c]||0)+1;if(v[c]>bn){bn=v[c];best=c}});
+      if(best){set(x,y,best.split(',').map(Number));delete bad[fk(x,y)]}})}
+  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),id=g.createImageData(w,h);id.data.set(P);putPx(g,id);
+  return pim._back=c}
+// South view legs (owner, Nov 30: the first try read as saddle flaps; tools/horse_south.py rider_frame): each leg comes
+// off the seat, bends at the knee just outside the horse, a 1-px shin hangs down past the belly, then the boot (toe turned
+// out) in a thin dark stirrup. Outlined below the seat, so a dark line parts leg from horse. Right leg mirrors the left.
+function rideLegsS(x0,seat,I,C){const px=(c,y,col)=>{lx.fillStyle=col;lx.fillRect(x0+c,y,1,1)},P={},n=I.n,sum=c=>{const v=rgbaOf(c)||[0,0,0];return v[0]+v[1]+v[2]};
+  let boot=C.boot;if(sum(boot)>=sum(C.trou)-30){const v=rgbaOf(boot)||[60,50,44];boot='rgb('+v.slice(0,3).map(q=>Math.floor(q*0.7)).join(',')+')'} // the boot always reads darker than the trousers
+  [c=>c,c=>20-c].forEach(m=>{const put=(c,y,col)=>P[m(c)+','+y]=col;
+    put(4,seat+1,I.robe?C.hem:C.trou);put(5,seat+1,I.robe?C.hem:C.trou); // thigh
+    put(3,seat+2,C.trou);put(4,seat+2,C.trou); // knee
+    for(let y=seat+3;y<=seat+n+4;y++)put(3,y,C.trou); // shin
+    put(2,seat+n+5,boot);put(3,seat+n+5,boot)});
+  Object.keys(P).forEach(k=>{const [c,y]=k.split(',').map(Number);[[1,0],[-1,0],[0,1],[0,-1]].forEach(o=>{const q=(c+o[0])+','+(y+o[1]);if(!P[q]&&y+o[1]>seat)px(c+o[0],y+o[1],'#0b0a0f')})});
+  Object.keys(P).forEach(k=>{const [c,y]=k.split(',').map(Number);px(c,y,P[k])});
+  [2,3,17,18].forEach(c=>px(c,seat+n+6,'#5a5652'))} // stirrup bars, no outline
+// North view legs: only a short bit shows, from the row HORSE_NS.nFlap gives for this frame, the same for every class:
+// one trouser row, the boot, outline where the horse doesn't cover it, the stirrup under the boot.
+function rideLegsN(x0,yH,G,flap,I,C){const px=(c,y,col)=>{lx.fillStyle=col;lx.fillRect(x0+c,yH+y,1,1)},L=HORSE_NS.nLegX;
+  const P={};L.forEach(c=>{P[c+','+(flap+1)]=I.robe?C.hem:C.trou;P[c+','+(flap+2)]=C.boot});
+  Object.keys(P).forEach(k=>{const [c,y]=k.split(',').map(Number);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const qx=c+dx,qy=y+dy;
+    if(!P[qx+','+qy]&&qy>flap&&qx>=0&&qx<HORSE_NS.w&&((G[qy]||'')[qx]==='.'||Math.abs(qx-10)>=7))px(qx,qy,'#0b0a0f')})});
+  Object.keys(P).forEach(k=>{const [c,y]=k.split(',').map(Number);px(c,y,P[k])});
+  L.forEach(c=>px(c,flap+3,'#5a5652'))}
+function drawMountedNS(pim,moving,ns){
+  const i=moving?Math.floor(time*1000/HORSE_T.trot)%6:0,st=ns+(moving?'_trot':'_stand'),G=HORSES.ridden[st][i];
+  const x0=Math.round(player.x)-10,yH=Math.round(player.y+1)-26,bob=moving?TROT_BY[(i+5)%6]:0;
+  drawHorse('ridden',[st,i],player.x,player.y+1,1);
+  const I=rideInfo(CLS),C=rideCols(pim,I),off=pim.h-(pim.by||0)-18,top=I.crotch+off+1,rx=x0+10-(pim.w>>1); // rows down to the crotch sit in the saddle
+  if(ns==='s'){const seat=yH+HORSE_NS.sSeat+bob; // facing you: body in the saddle, legs both sides, then the neck and head in front
+    if(top>0)lx.drawImage(pim.c,0,0,pim.w,top,rx,seat-top+1,pim.w,top);
+    rideLegsS(x0,seat,I,C);
+    drawHorse('ridden',['s_front_'+(moving?'trot':'stand'),i],player.x,player.y+1,1)}
+  else{const seat=yH+HORSE_NS.nSeat+bob; // going away: legs down the sides, then your back over the horse's neck
+    rideLegsN(x0,yH,G,HORSE_NS.nFlap[moving?'trot':'stand'][i],I,C);
+    if(top>0)lx.drawImage(riderBack(pim),0,0,pim.w,top,rx,seat-top+1,pim.w,top)}}
 // Animation round (v0.211, owner OK'd all): the named moves play as cast frames (Bride's Wail, Pale Rat's call, Ironshell
 // tucking in); Old Scar's rend replaces every third bite. (Enemy big-hit gleam taken out, v0.217: physical attacks stay physical.)
 Object.keys(ROUND_FX.casts).forEach(k=>{MOB_CAST_IMG[k]=MOB_CAST_IMG[k]||{};Object.keys(ROUND_FX.casts[k]).forEach(n=>{const C=ROUND_FX.casts[k][n],f=p=>({im:mk(p.rows,C.pal),ax:p.ax,by:p.by});MOB_CAST_IMG[k][n]={h:C.h.map(f),r:C.r.map(f),rt:C.rt}})});
@@ -745,7 +830,7 @@ function render(){
       const pp=player.sit?null:player.fd>0?(P0&&P0.fdl?playerPose(pim)||monkLie(player,P0):null):playerPose(pim),wf=walkFrame(pim,player.walk,moving&&!player.sit);
       const lo=pp&&leapOff(player)||{dx:0,dy:0}; // a Monk's leap: drawn back toward where he jumped from for its first frames
       // Shadow under the feet: the feet column measured from the standing picture, mirrored when facing left.
-      const fo=pim&&pim.fo||0;if(dev.mount&&!player.sit)shadow(player.x,player.y,14);else shadow(Math.round(player.x)+lo.dx+(player.dir<0?-fo:fo),player.y+lo.dy,5);
+      const fo=pim&&pim.fo||0;if(dev.mount&&!player.sit)shadow(player.x,player.y,rideView(moving)?9:14); /* narrower from the front or back */else shadow(Math.round(player.x)+lo.dx+(player.dir<0?-fo:fo),player.y+lo.dy,5);
       if(hidden())lx.globalAlpha=0.4; // hidden Rogue draws see-through
       if(dev.mount&&!player.sit&&!(player.fd>0)){drawMounted(pim,moving);lx.globalAlpha=1}
       else if(pp)drawPose(moving&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,player.x+lo.dx,player.y+1+lo.dy,player.dir); // attack or cast pose (js/anim.js); legs keep walking

@@ -92,7 +92,7 @@ def frame(lift=None, by=0, hy=0, coat='chestnut', tack=None, ear=0):
             if len(col) > 3: stamp(g, {(x, col[1])}, C['C'])
             stamp(g, {(x, col[-1])}, C['d'] if 6 <= x <= 14 else C['c'])
     for (x, y) in ch_seam(by): stamp(g, {(x, y)}, C['d'])          # the elbow: where the chest meets the barrel
-    if tack: tack_blanket(g, bar, by)
+    # no saddle from the front (owner, Nov 30: it's draped over the back, the rider hides it; only the side view shows it)
     # chest
     ch = shift(CHEST, by); stamp(g, ch, C['C'])
     for x in range(W):
@@ -220,21 +220,26 @@ def rider_frame(grid, rider_png, bob=0):
     robe = n <= 2 or cls in hd.ROBED
     seat_y = UP + SEAT + OY + bob
     im.alpha_composite(R.crop((0, 0, 15, crotch + 1)), (10 - 7, seat_y - crotch))
-    # legs: down both sides of the barrel, boot at the bottom, stirrup under it
+    # legs (owner, Nov 30: the old 2-px blocks read as saddle flaps). Each leg, left side (the right is the mirror,
+    # x -> 20 - x): thigh comes out from under the body over the barrel's edge (row s+1 cols 4-5, row s+2 cols 3-4),
+    # then a 1-px shin hangs just outside the horse at col 3 for n+2 rows, down past the belly, then a 2-px boot with
+    # the toe turned out (cols 2-3) and a thin dark stirrup under it. Black outline round the whole leg, over the horse.
+    def dark(c, k=0.7): return tuple(int(v * k) for v in c[:3]) + (255,)
+    if sum(boot[:3]) >= sum(trou[:3]) - 30: boot = dark(boot)      # the boot always reads darker than the trousers
     pts = {}
-    for side in (-1, 1):
-        xs = (4, 5) if side < 0 else (15, 16)
-        for i in range(1, n + 1):
-            col = hem if (i == 1 and robe) else trou
-            for x in xs: pts[(x, seat_y + i)] = col
-        for x in xs: pts[(x, seat_y + n + 1)] = boot
+    for m in (lambda x: x, lambda x: 20 - x):
+        pts[(m(4), seat_y + 1)] = pts[(m(5), seat_y + 1)] = hem if robe else trou       # thigh, out from under the body
+        pts[(m(3), seat_y + 2)] = pts[(m(4), seat_y + 2)] = trou                       # knee, over the barrel's edge
+        for i in range(n + 2): pts[(m(3), seat_y + 3 + i)] = trou                      # shin, just outside the horse
+        yb = seat_y + 3 + n + 2
+        pts[(m(3), yb)] = pts[(m(2), yb)] = boot                                       # boot, toe turned out
     Kc = (11, 10, 15, 255)
     for (x, y) in list(pts):
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             q = (x + dx, y + dy)
             if q not in pts and q[1] > seat_y and 0 <= q[0] < W: im.putpixel(q, Kc)
     for (x, y), c in pts.items(): im.putpixel((x, y), c)
-    for x in (4, 5, 15, 16): im.putpixel((x, seat_y + n + 2), (90, 86, 82, 255))   # thin dark stirrup bars
+    for x in (2, 3, 17, 18): im.putpixel((x, yb + 1), (90, 86, 82, 255))   # thin dark stirrup bar under each boot
     # the horse's neck and head in front of the rider
     for (x, y) in grid.front:
         c = grid[y][x]

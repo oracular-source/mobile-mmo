@@ -3,6 +3,57 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.283",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Horses north/south",
+   "file": "v0.283-horse-south-coats.gif",
+   "title": "In the game: horses walking toward you",
+   "note": "Built (owner OK). Paddock horses use the front view when they walk mostly down the screen; grazing, swishing and looking at you stay side-on."
+  },
+  {
+   "version": "v0.283",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Horses north/south",
+   "file": "v0.283-horse-north-coats.gif",
+   "title": "In the game: horses walking away",
+   "note": "Built. The grey's tail is darker now with no dapples beside it, so its outline doesn't get lost (owner)."
+  },
+  {
+   "version": "v0.283",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Horses north/south",
+   "file": "v0.283-horse-south-ridden.gif",
+   "title": "Riding toward you: no saddle, legs that read as legs",
+   "note": "Owner's notes: the saddle doesn't show from the front (it's draped over the back, the rider hides it); the legs looked like saddle flaps, so now each leg bends at the knee just outside the horse, a thin shin hangs past the belly, and a darker boot sits in the stirrup.",
+   "ask": [
+    "Do the legs read as legs now?"
+   ]
+  },
+  {
+   "version": "v0.283",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Horses north/south",
+   "file": "v0.283-horse-north-ridden.gif",
+   "title": "Riding away: no saddle",
+   "note": "No saddle from behind either (owner). Short legs under the rider, the back of each character's head (the Warrior's back of the head was a red block from his bandana; now his brown hair, and the Enchanter, Magician, Shadow Knight and Shaman no longer show their faces from behind).",
+   "ask": [
+    "Every class's back look right? (Warrior, Enchanter, Shadow Knight, Shaman got fixes)"
+   ]
+  },
+  {
+   "version": "v0.283",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Horses north/south",
+   "file": "v0.283-horse-turning-warrior.gif",
+   "title": "Turning: front, side and back",
+   "note": "Front/back only when heading steeper than 60°, side-on again under 50°; fights, attacks and casts stay side-on. Same rule in the game for your mount and the paddock horses."
+  },
+  {
    "version": "v0.275",
    "date": "2026-11-30",
    "lane": "art2",
@@ -14,7 +65,8 @@
     "Does the gap read now?",
     "Bay: black tail plus black legs make the bottom half dark. Right for a bay, or lighten the tail?",
     "Grey: are the rump dapples too busy?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.275",
@@ -27,7 +79,8 @@
    "ask": [
     "Does each rider's back read as the same character?",
     "Weapons swap to the other side from behind (like real life). Keep, or keep them on the same side as the front?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.275",
@@ -36,7 +89,8 @@
    "tag": "Draft: horse north/south",
    "file": "v0.275-horse-turning-druid.gif",
    "title": "Turning loop with the new back view",
-   "note": "The same loop as before (east, straight down, shallow diagonal, steep up) with take 2 of the back view."
+   "note": "The same loop as before (east, straight down, shallow diagonal, steep up) with take 2 of the back view.",
+   "answered": true
   },
   {
    "version": "v0.274",
@@ -49,7 +103,8 @@
    "ask": [
     "Does it read as a horse coming toward you?",
     "Bay: its dark mane barely shows on the dark coat. Fine, or lighten it a touch?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.274",
@@ -77,7 +132,8 @@
    "ask": [
     "The horse's head covers the rider's chest. Fine, or sit the rider higher so more of the body shows?",
     "OK without reins on this view?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.274",
@@ -104,7 +160,8 @@
    "ask": [
     "Is 60 degrees the right point to switch, or should it go front/back sooner?",
     "The switch is instant (no in-between turning frame). Fine?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.274",
@@ -113,7 +170,8 @@
    "tag": "Draft: horse north/south",
    "file": "v0.274-horse-turning-wizard.gif",
    "title": "How the turns will work (Wizard)",
-   "note": "Same loop with the Wizard, to see a tall hat from both sides."
+   "note": "Same loop with the Wizard, to see a tall hat from both sides.",
+   "answered": true
   },
   {
    "version": "v0.274",
@@ -132,7 +190,8 @@
     "v0.274-horse-north-ridden.gif",
     "v0.274-horse-turning-druid.gif",
     "v0.274-horse-turning-wizard.gif"
-   ]
+   ],
+   "answered": true
   }
  ]
 }

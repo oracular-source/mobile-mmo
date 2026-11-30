@@ -168,7 +168,7 @@ def paint(P, coat, tack=None):
         def near_tail(x, y): return any(abs(x - tx) <= 3 and ty == y for (tx, ty) in T0)
         put({(x, y) for (x, y) in rump if (x * 5 + y * 3) % 9 == 0 and 10 <= y <= 15 and abs(x - 10) >= 2
              and not near_tail(x, y)}, C['c'])
-        put({(x, y) for (x, y) in rump if near_tail(x, y) and g[y][x] == C['c'] and y < max(rc[x]) - 1}, C['C'])
+        put({(x, y) for (x, y) in rump if near_tail(x, y) and g[y][x] == C['c'] and y < max(rc[x])}, C['C'])
     if tack: tack(g, P, 'cantle')
     # 6. tail down the middle, over the rump
     T = P['tail']
@@ -192,23 +192,13 @@ def paint(P, coat, tack=None):
     return out
 
 def ridden_tack(g, P, stage):
-    """Saddle blanket showing on both sides of the back (purple, gold trim), and the cantle at the back of the seat."""
-    T = TACK
-    def s(x, y, c):
-        if 0 <= x < W and 0 <= y < H: g[y][x] = c
-    by = P['by']
-    if stage == 'blanket':
-        for x in range(8, 13): s(x, 5 + by, T['seat']); s(x, 6 + by, T['seat'])   # the seat on the back
-    else:
-        y0 = min(y for (x, y) in P['rump'] if x == 10) - 2
-        for y in range(y0 + 1, y0 + 6):          # the saddle pad's flaps hanging down both sides, past the croup
-            for x in range(3, 7):
-                if (x == 6 and y > y0 + 2) or (x == 3 and y == y0 + 1): continue
-                for X in (x, 20 - x):
-                    s(X, y, T['trim'] if (y == y0 + 5 or x == 3 or (x == 6 and y == y0 + 2)) else T['blanket'])
-        for x in range(8, 13): s(x, y0 + 1, T['seat'])
-        for x in range(9, 12): s(x, y0, T['seatL'])          # the cantle: the back of the saddle, nearest us
-        s(8, y0, K); s(12, y0, K)
+    """No saddle from behind (owner, Nov 30: it's draped over the back and the rider hides it; only the side view shows
+    it). Kept as a hook so 'ridden' frames still go through here."""
+    return
+
+def leg_row(P):
+    """Where the rider's legs start (the row the saddle flap used to end on): 3 rows below the top of the rump."""
+    return min(y for (x, y) in P['rump'] if x == 10) + 3
 
 def walk_pose(i):
     ph = hd.walk_phases(8)[i]                           # (front near, front far, hind near, hind far); near = the horse's left
@@ -230,11 +220,15 @@ def trot_pose(i):
                 hip=(-1 if r < 0 else 0, -1 if r > 0 else 0), tail=0,
                 tipy=1.6 * (hd.TROT_BY[(i + 5) % 6] - hd.TROT_BY[i]) - 0.6 * hd.TROT_BY[i])
 
+class Frame(list):
+    """A grid that also knows where a rider's legs start (flap)."""
+def _fr(P, coat, tack):
+    g = Frame(paint(P, coat, tack)); g.flap = leg_row(P); return g
 def frames(coat, tack=None):
     if tack == 'ridden': tack = ridden_tack
-    return {'stand': [paint(body(dict(lift=(0, 0, 0, 0))), coat, tack)],
-            'walk': [paint(body(walk_pose(i)), coat, tack) for i in range(8)],
-            'trot': [paint(body(trot_pose(i)), coat, tack) for i in range(6)]}
+    return {'stand': [_fr(body(dict(lift=(0, 0, 0, 0))), coat, tack)],
+            'walk': [_fr(body(walk_pose(i)), coat, tack) for i in range(8)],
+            'trot': [_fr(body(trot_pose(i)), coat, tack) for i in range(6)]}
 
 def to_img(grid, S=1, bg=None):
     w, h = len(grid[0]), len(grid)
@@ -329,7 +323,7 @@ def rider_frame(horse, rider_png, bob=0):
     seat = UP + 6 + bob                              # the rider's lowest row sits on the seat, the cantle just behind it
     # legs first (they hang down the far side of the cantle line, beside the haunches)
     # legs: only a short bit shows below the saddle pad's flap (it hides the thigh), hugging the barrel; same for every class
-    flap = max((y for y in range(H) if horse[y][3] == TACK['trim']), default=11) + UP
+    flap = getattr(horse, 'flap', 11) + UP
     pts = {}
     for side in (-1, 1):
         def X(x): return x if side < 0 else 20 - x

@@ -888,8 +888,11 @@ function updateAreaCritters(A,dt){
       const near=d<52&&player.dead<=0;
       c.look=near;if(near){c.pose='stand';c.dir=player.x>c.x?1:-1;c.walk=0}
       else if(c.hop<=0){c.hop=vr(2,6);const r=Math.random();
-        if(r<0.45)c.pose='graze';else if(r<0.75)c.pose='stand';else if(c.tied)c.pose='stand';else{const a=Math.random()*6.28;c.vx=Math.cos(a)*9;c.vy=Math.sin(a)*5;c.dir=c.vx>0?1:-1;c.walk=vr(1,2.2)}}
-      c.swish=Math.sin(time*1.7+c.ph*3)>0.92}
+        if(r<0.45)c.pose='graze';else if(r<0.75)c.pose='stand';else if(c.tied)c.pose='stand';else{const a=Math.random()*6.28;c.vx=Math.cos(a)*9;c.vy=Math.sin(a)*5;c.dir=c.vx>0?1:-1;c.walk=vr(1,2.2);c.pose='stand'}}
+      c.swish=Math.sin(time*1.7+c.ph*3)>0.92;
+      // North/south views (owner OK'd, Nov 30): walking steeply up or down the screen shows the horse from behind or the
+      // front; it keeps that view standing still, and grazing, swishing or looking at you turn it side-on again.
+      if(c.walk>0)c.ns=nsView(c.ns,c.vx,c.vy);else if(c.pose==='graze'||c.swish||c.look)c.ns=''}
     else if(c.kind==='eyes'){
       // (v0.82, owner: v0.81's two dots didn't read) a wolf watching from the treeline: a low dark head-and-shoulders
       // shape you can just make out against the trunks, two eyes with real eyeshine. It blinks and tilts its head;
@@ -949,12 +952,19 @@ const CRIT_PAL={D:'#6e4e34',L:'#9a7452',k:'#0b0a0f',e:'#d8e070',g:'#4d7034',G:'#
 // The wizard's horses (mounts build, Nov 28): the approved 35 x 26 frames from js/data/horses.js, made into pictures once.
 const HORSE_COATS=['chestnut','bay','grey'],HORSE_IMG={};
 function horseImg(set,st,i){const S=HORSE_IMG[set]||(HORSE_IMG[set]={});if(!S[st])S[st]=HORSES[set][st].map(g=>mk(g,HORSE_PAL));const F=S[st];return F[i%F.length]}
-// Hooves on x,y (middle of the 35-wide frame); facing left draws the mirrored picture.
-function drawHorse(set,sf,x,y,dir){const im=horseImg(set,sf[0],sf[1]);lx.drawImage(dir<0?im.f:im.c,Math.round(x)-17,Math.round(y)-im.h)}
+// Hooves on x,y (middle of the frame: column 17 of the 35-wide side frames, 10 of the 21-wide north/south ones); facing
+// left draws the mirrored side picture. North/south frames ('s_...', 'n_...') are never mirrored.
+function drawHorse(set,sf,x,y,dir){const im=horseImg(set,sf[0],sf[1]),ns=sf[0][1]==='_';lx.drawImage(dir<0&&!ns?im.f:im.c,Math.round(x)-(im.w>>1),Math.round(y)-im.h)}
+// Which view a moving horse shows: '' side-on, 's' coming toward you (down the screen), 'n' going away (up). Steeper than
+// 60 degrees from level switches to north/south; it only goes back to side-on below 50, so diagonals stay side-on and
+// the picture never flickers between the two.
+function nsView(cur,vx,vy){const a=Math.atan2(Math.abs(vy),Math.abs(vx))*180/Math.PI;
+  if(cur?a<50:a<=60)return'';return vy>0?'s':'n'}
 // Which frame a paddock horse shows: amble (8-frame walk), graze (the tail flicks now and then), swish, look up at you
 // (ear flick), or stand. ph spreads them so two horses never move in step.
 function horseState(c){const ms=time*1000+c.ph*997;
-  if(c.walk>0)return['walk',Math.floor(ms/HORSE_T.walk)];
+  if(c.walk>0)return[c.ns?c.ns+'_walk':'walk',Math.floor(ms/HORSE_T.walk)];
+  if(c.ns)return[c.ns+'_stand',0]; // stopped while walking north or south: stands in that view
   if(c.pose==='graze')return['graze',Math.floor(ms/HORSE_T.graze)];
   if(c.swish)return['swish',Math.floor(ms/HORSE_T.swish)];
   if(c.look)return['alert',Math.floor(ms/1400)%4===3?1:0];

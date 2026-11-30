@@ -31,17 +31,17 @@ def main():
     # North/south views (Art 2, owner OK'd Nov 30): 21 x 26 frames, hooves on the bottom row, centred on column 10.
     # s_* = coming toward you (horse_south.py), n_* = going away (horse_north.py). Paddock coats get stand + walk,
     # the ridden chestnut stand + trot, plus two masks drawn over the rider: s_front_* (the neck and head, nearer the
-    # camera than a rider coming toward you) and n_cantle_* (the back of the saddle over a rider going away).
+    # camera than a rider coming toward you). No saddle shows from the front or back (owner, Nov 30): only the side view.
+    global NFLAP
     def mask(g, keep): return [[g[y][x] if keep(x, y) else None for x in range(len(g[0]))] for y in range(len(g))]
     for c in hd.COATS:
         S, N = hs.frames(c), hn.frames(c)
         sets[c].update({'s_stand': S['stand'], 's_walk': S['walk'], 'n_stand': N['stand'], 'n_walk': N['walk']})
     S, N = hs.frames('chestnut', 'ridden'), hn.frames('chestnut', 'ridden')
-    cant = lambda g: (lambda x, y: g[y][x] == hd.TACK['seatL'] or (g[y][x] == hd.TACK['seat'] and y >= 7))
+    NFLAP = {'stand': [g.flap for g in N['stand']], 'trot': [g.flap for g in N['trot']]}
     sets['ridden'].update({'s_stand': S['stand'], 's_trot': S['trot'], 'n_stand': N['stand'], 'n_trot': N['trot'],
         's_front_stand': [mask(g, lambda x, y, g=g: (x, y) in g.front) for g in S['stand']],
-        's_front_trot': [mask(g, lambda x, y, g=g: (x, y) in g.front) for g in S['trot']],
-        'n_cantle_stand': [mask(g, cant(g)) for g in N['stand']], 'n_cantle_trot': [mask(g, cant(g)) for g in N['trot']]})
+        's_front_trot': [mask(g, lambda x, y, g=g: (x, y) in g.front) for g in S['trot']]})
     cols = []
     for s in sets.values():
         for fr in s.values():
@@ -60,7 +60,7 @@ def main():
           'const HORSE_PAL=' + json.dumps(pal, separators=(',', ':')) + ';',
           'const HORSE_T={walk:110,trot:70,swish:90,graze:450}; // ms a frame (owner, Nov 28: the faster trot)',
           'const RIDE_LEG=' + json.dumps(RIDE_LEG, separators=(',', ':')) + '; // [leg rows, body ends this many rows above the feet] per class (owner-approved seat)',
-          'const HORSE_NS={w:21,h:26,sSeat:%d,nSeat:6,sLegX:[4,5,15,16],nLegX:[2,3,17,18],trim:"%s"}; // north/south views: seat row (rider\'s lowest row, before the bob), leg columns, the blanket trim colour (its lowest row in column 3 is the north flap)' % (hs.SEAT + hs.OY, hd.TACK['trim']),
+          'const HORSE_NS={w:21,h:26,sSeat:%d,nSeat:6,sLegX:[4,5,15,16],nLegX:[2,3,17,18],nFlap:%s}; // north/south views: seat row (the rider\'s lowest row, before the bob), leg columns; north: the row the rider\'s legs start under, per ridden frame' % (hs.SEAT + hs.OY, json.dumps(NFLAP, separators=(',', ':'))),
           'const HORSES={']
     for s, F2 in out.items():
         js.append('  %s:{' % s)
