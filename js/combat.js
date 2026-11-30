@@ -113,6 +113,22 @@ function xpFor(lv,def,L){const mult=Math.max(0.1,Math.min(1.6,1+0.2*(lv-L)));
 // XP needed for each level, worked out from KILLS_PER_LEVEL (mobs.js): that many even-level standard kills.
 const NEED=KILLS_PER_LEVEL.map((k,L)=>Math.round(k*xpEven(L)));
 const need=L=>NEED[L]||NEED[NEED.length-1];
+// Levels gained from XP in hand (kills, quest turn-ins): banners, new spells, skill choices.
+function levelUps(){
+  while(player.lvl<LEVEL_CAP&&player.xp>=need(player.lvl)){
+    player.xp-=need(player.lvl);player.lvl++;player.hp=maxHP(player.lvl);player.mp=maxMP(player.lvl);
+    floatText(player.x,player.y-26,'LEVEL '+player.lvl+'!','#ffd27a',true);burst(player.x,player.y-8,'#ffd27a',24,true);
+    log('You have reached level '+player.lvl+'!','#ffd27a');
+    const learned=AB.filter(a=>a.lvl===player.lvl);
+    learned.forEach(a=>log('You have learned '+a.name+'! Check your Spells.','#7dffa6'));
+    applyForks();buildControls();
+    // A new skill choice (level 10, 12, 14): never pause (v0.56), so no window; the banner says it and Menu pulses.
+    const fd=forkDue()&&forkDue().lvl===player.lvl;
+    const sub=(learned.length?'New: '+learned.map(a=>a.name).join(', '):'')+(fd?(learned.length?' · ':'')+'Skill choice: open Menu':'');
+    banner('Level '+player.lvl,sub);
+    if(fd)log('A new skill choice is waiting: open Menu → Skills.','#ffd27a');
+  }
+}
 function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the Prior, the Bellringer)
   if(m.sp.rare)m.sp.up=false; // the rare is gone until a spawn rolls it again
   m.dead=true;m.hp=0;m.sp.timer=m.sp.noRespawn?Infinity:respawnTime(m);m.sp.mob=null;
@@ -137,26 +153,15 @@ function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the
   if(m.def.boss&&zoneId==='dun'){floatText(player.x,player.y-40,'Dungeon 1 cleared!','#ffd27a',true);log(m.def.name+' has been defeated! A chest and a way out appear.','#ffd27a');
     run.chest={x:m.hx,y:m.hy+6,open:false};run.portal={x:m.hx,y:m.hy-22};}
   if(credit){const k=kills[m.def.name]||{count:0,named:!!(m.def.named||m.def.rare),first:new Date().toISOString().slice(0,10)};k.count++;kills[m.def.name]=k;store.set('ashfen-kills',kills);
-    if((m.def.named||m.def.rare)&&k.count===1){log('Journal updated: first kill of '+m.def.name+'!','#ff9de2');banner('Journal: first kill',cap(m.def.name),'#ff9de2')}}
+    if((m.def.named||m.def.rare)&&k.count===1){log('Journal updated: first kill of '+m.def.name+'!','#ff9de2');banner('Journal: first kill',cap(m.def.name),'#ff9de2')}
+    if(how!=='vanish')questKill(m)} // the wizard's quest line (js/quest.js)
   // The crypt boss (v0.37): one banner with how long the visit took. Once per visit; the clock starts at the stairs.
   if(m.def.boss&&zoneId==='crypt'&&run.cryptT0!=null){const s=Math.round(time-run.cryptT0),mm=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');banner('Crypt cleared','in '+mm);log('Crypt cleared in '+mm+'.','#ffd27a');run.cryptT0=null}
   if(m.def.noxp){if(player.target===m)player.target=null;return}
   if(credit&&simState.climb){simState.climb.push({type:m.type,lv:m.lv,def:m.def,noLoot:!!m.noLoot})} // the climb sim pays it out after the fight (noxp mobs returned above)
   else if(credit&&!m.noLoot){const coin=Math.floor(rr(0,3)+m.lv);if(coin>0){inv.copper+=coin;log('You receive '+coin+' copper.','#c9a227','loot')}rollLoot(m);saveInv();}
   if(player.target===m)player.target=null;
-  while(player.lvl<LEVEL_CAP&&player.xp>=need(player.lvl)){
-    player.xp-=need(player.lvl);player.lvl++;player.hp=maxHP(player.lvl);player.mp=maxMP(player.lvl);
-    floatText(player.x,player.y-26,'LEVEL '+player.lvl+'!','#ffd27a',true);burst(player.x,player.y-8,'#ffd27a',24,true);
-    log('You have reached level '+player.lvl+'!','#ffd27a');
-    const learned=AB.filter(a=>a.lvl===player.lvl);
-    learned.forEach(a=>log('You have learned '+a.name+'! Check your Spells.','#7dffa6'));
-    applyForks();buildControls();
-    // A new skill choice (level 10, 12, 14): never pause (v0.56), so no window; the banner says it and Menu pulses.
-    const fd=forkDue()&&forkDue().lvl===player.lvl;
-    const sub=(learned.length?'New: '+learned.map(a=>a.name).join(', '):'')+(fd?(learned.length?' · ':'')+'Skill choice: open Menu':'');
-    banner('Level '+player.lvl,sub);
-    if(fd)log('A new skill choice is waiting: open Menu → Skills.','#ffd27a');
-  }
+  levelUps();
   save();
   setTimeout(()=>{const i=mobs.indexOf(m);if(i>=0)mobs.splice(i,1)},800);
 }

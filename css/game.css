@@ -375,6 +375,11 @@ body.land #banner{top:auto;bottom:10px}
 .orbline{margin-bottom:4px}
 #orbbox .sellall:disabled{opacity:.45}
 .questph{border:1px dashed #4a4252;padding:10px;color:#8a8494;text-align:center;font-style:italic}
+.qsay{color:#c9b6ff;font-style:italic;margin:4px 0 8px}
+.qrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #2e2a34}
+.qrow.qin{color:#7a7484}
+.qrow .qxp{color:#c9a227;font-size:.9em;white-space:nowrap}
+.qrow button{white-space:nowrap}
 .gemtip{border:1px solid #7fe0d8;background:#14262a;padding:8px;margin:6px 0;font-size:12px;line-height:1.45}
 .gemtip button{display:block;margin-top:6px;width:100%;height:30px}
 .bc8{position:relative}

@@ -351,7 +351,7 @@ function pauseWatch(){
   promptWatch();
 }
 // The Wizard's Orb glows when it has something for you: a first-time tip you haven't read, or dust enough for an orb.
-const orbGlow=()=>!!wiz.orb&&(!wiz.seen||inv.dust>=LOOT.dustPerOrb);
+const orbGlow=()=>!!wiz.orb&&(!wiz.seen||inv.dust>=LOOT.dustPerOrb||questReady()); // v0.241: or a quest to read or turn in
 // Menu tab: remembered for this session so the Menu reopens where you left it.
 let menuTab='spells';
 function setMenuTab(t){menuTab=t;
@@ -402,7 +402,8 @@ function folkOpen(n){const d=TOWNSFOLK[n.folk];player.dir=n.x>player.x?1:-1;
   if(n.folk==='wizard'&&(!wiz.orb||!wiz.gift)){wizardGift(n);return}
   // The gem cutter walks you through your first enchant (the hint on the character screen does the rest).
   say(n,n.folk==='gems'&&wiz.orb&&!wiz.gemTip?"The wizard sent you? Tap a piece you're wearing and I'll show you.":pick(d.lines),true);
-  if(n.folk==='wizard'||n.folk==='fisher')return;    // they only talk (the wizard's quest line comes later)
+  if(n.folk==='wizard'){openModal('orbUI');return} // the wizard talks you through the quest line in his orb (v0.241)
+  if(n.folk==='fisher')return;    // he only talks
   charTab=n.folk==='bank'?'bank':'char';charSel=null;openModal('charUI')}
 function renderChar(){
   document.querySelectorAll('#ctabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===charTab));
@@ -475,10 +476,10 @@ function renderOrb(){
   h+='<p class="hint">Break down gear you don\'t need (tap it in your bags) to get dust. Enchanting itself happens at the gem cutter.</p>';
   h+='<h2>Auto-disenchant</h2><div class="autorow">'+AUTO_OPTS.map((o,i)=>'<button data-act="auto" data-v="'+i+'" class="'+(wiz.auto===i?'on':'')+'">'+o[0]+'</button>').join('')+'</div>';
   h+='<p class="hint">'+AUTO_OPTS[wiz.auto][1]+(wiz.auto?' Only gear as you pick it up. Never what you wear, starred (★) items, pinks or enchanted items.':'')+'</p>';
-  h+='<h2>Quest</h2><div class="questph">The wizard has nothing for you yet.</div>';
-  $('orbbox').innerHTML=h}
+  $('orbbox').innerHTML=questCard()+h} // the quest comes first (v0.241, js/quest.js)
 $('orbbox').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const act=el.dataset.act;
   if(act==='makeorb')makeOrb();
+  else if(act==='qturn')questTurnIn(el.dataset.v);
   else if(act==='auto'){wiz.auto=+el.dataset.v;saveWiz();log('Auto-disenchant: '+AUTO_OPTS[wiz.auto][0].toLowerCase()+'.',RAR.orb)}
   renderOrb();if($('charUI').classList.contains('show'))renderChar()});
 // Bag helpers for enchanting (v0.100).
