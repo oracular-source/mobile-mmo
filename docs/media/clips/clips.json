@@ -5266,28 +5266,28 @@
   ]
  },
  {
-  "file": "v0.245-ranger-shoot-rock.gif",
+  "file": "v0.246-ranger-shoot-rock.gif",
   "title": "Ranger, no bow: thrown rock with its own hit marker",
   "note": "Owner's note: the rock needed a hit marker that grows with the hit. It now cracks into light stone chips and a dust puff on the near side of the body, sized like every weapon impact. This clip forces normal, big, biggest in turn on each side.",
-  "version": "v0.245",
+  "version": "v0.246",
   "date": "2026-11-29",
   "tag": "Animation",
   "lane": "animation"
  },
  {
-  "file": "v0.245-ranger-volley-rocks.gif",
+  "file": "v0.246-ranger-volley-rocks.gif",
   "title": "Ranger, no bow: Volley throws four rocks",
   "note": "Owner's notes: four rocks instead of five, and each one cracks into the small stone-chip marker where it lands. The ground circle stays (it shows the area).",
-  "version": "v0.245",
+  "version": "v0.246",
   "date": "2026-11-29",
   "tag": "Animation",
   "lane": "animation"
  },
  {
-  "file": "v0.245-ranger-ensnare-bola.gif",
+  "file": "v0.246-ranger-ensnare-bola.gif",
   "title": "Ranger, no bow: bola, clean flight and full-body wrap",
   "note": "Owner's notes: no more flashing pixels in flight (a slow, steady spin, and the teal snare specks are hidden when it's a bola), and the wrap now goes across the whole body: three tan cords at chest, middle and legs, each as wide as the monster, two weights hanging, for the whole snare.",
-  "version": "v0.245",
+  "version": "v0.246",
   "date": "2026-11-29",
   "tag": "Animation",
   "lane": "animation"
