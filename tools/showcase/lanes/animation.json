@@ -52,6 +52,47 @@
    ]
   },
   {
+   "version": "v0.253",
+   "date": "2026-11-29",
+   "tag": "Draft: death soul",
+   "lane": "animation",
+   "file": "v0.253-soul-wisp.gif",
+   "title": "Death soul, take A: teardrop wisp",
+   "note": "Draft. A small teardrop of pale light: glowing bulb, thin tail flickering above it, soft blue light on the ground. Plays your soul, then how other players see it (faint, slower, no light), then the pickup (it rushes into you, tiny flash, motes rise)."
+  },
+  {
+   "version": "v0.253",
+   "date": "2026-11-29",
+   "tag": "Draft: death soul",
+   "lane": "animation",
+   "file": "v0.253-soul-echo.gif",
+   "title": "Death soul, take B: echo of you",
+   "note": "Draft. A tiny see-through hooded figure with dark eye hollows, its lower half trailing off into a wisp. Same three parts: your soul, other players' faint view, the pickup."
+  },
+  {
+   "version": "v0.253",
+   "date": "2026-11-29",
+   "tag": "Draft: death soul",
+   "lane": "animation",
+   "file": "v0.253-soul-flame.gif",
+   "title": "Death soul, take C: soul-flame",
+   "note": "Draft. A cold blue flame with three flickering tongues and small motes drifting up. Same three parts: your soul, other players' faint view, the pickup."
+  },
+  {
+   "version": "v0.253",
+   "date": "2026-11-29",
+   "tag": "Draft",
+   "lane": "animation",
+   "title": "Death souls: your picks",
+   "note": "Answer in chat.",
+   "ask": [
+    "Which soul: A wisp, B echo of you, or C soul-flame?",
+    "Does the faint one (other players' souls) still read, or should it be dimmer or brighter?",
+    "Is the pickup the right size (quick rush, tiny flash, a few motes)?",
+    "One soul colour for everyone (pale blue-white), or tinted by class colour?"
+   ]
+  },
+  {
    "file": "v0.248-cast-summon-necro.gif",
    "title": "Necromancer: Raise Bones, the summon hold",
    "version": "v0.249",
