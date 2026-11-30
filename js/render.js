@@ -533,7 +533,7 @@ function rideView(moving){const R=RIDE_VIEW,dx=R.x===null?0:player.x-R.x,dy=R.y=
 // The rider's back for the north view, made from your own picture (gear included), the way tools/horse_north.py
 // rider_back does: mirrored (the weapon swaps hands, owner wanted that), the face filled with the back of the head (the
 // hair, hood or hat colour round it), the nape a shade darker, and front-only bits (beard, mask, emblem) covered.
-const BACK_FACE={wizard:[[214,208,190]],rogue:[[163,42,52]],necro:[[176,138,224],[34,30,27]],enchanter:[[236,230,218],[192,156,255],[154,122,192]],shadowknight:[[255,59,48]],shaman:[[176,64,46]]}; // beard, mask, hood shadow; Enchanter's pale mask, SK's red eyes, Shaman's warpaint
+const BACK_FACE={wizard:[[214,208,190]],rogue:[[163,42,52]],necro:[[176,138,224],[34,30,27]],enchanter:[[236,230,218],[192,156,255],[154,122,192]],shadowknight:[[255,59,48]],shaman:[[176,64,46],[228,220,203]]}; // beard, mask, hood shadow; Enchanter's pale mask, SK's red eyes, Shaman's warpaint
 const BACK_FRONT={wizard:[[214,208,190]],rogue:[[163,42,52]],necro:[[228,220,203]],paladin:[[201,162,39]]}; // beard, mask, clasp, emblem
 const BACK_HAIR={wizard:[180,174,158],paladin:[154,158,172],warrior:[110,74,42],shadowknight:[78,80,96],shaman:[138,112,86]}; // grey hair under the hat; the back of the steel helm; the Warrior's brown hair (the vote picked his red bandana)
 function riderBack(pim){if(pim._back)return pim._back;const w=pim.w,h=pim.h,off=pim.h-(pim.by||0)-18,S=pim.px,cx=(w-15)>>1;
@@ -547,7 +547,7 @@ function riderBack(pim){if(pim._back)return pim._back;const w=pim.w,h=pim.h,off=
   let eyeY=-1;for(let y=0;y<h&&eyeY<0;y++)for(let x=0;x<w;x++)if(op(x,y)&&rgb(x,y)==='26,24,32'){eyeY=y;break}
   const lastY=eyeY>=0?eyeY+2:off+8;
   for(let y=0;y<h&&y-off<=10&&y<=lastY;y++)for(let x=0;x<w;x++){if(!op(x,y))continue;const c=rgb(x,y);
-    if((SKIN[c]||c==='26,24,32'||extra[c])&&c!=='240,201,154'){face[fk(x,y)]=[x,y];any=true;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}}
+    if(SKIN[c]||c==='26,24,32'||extra[c]) /* the light skin pixel counts too now (the Monk's forehead showed through); hands are below lastY */{face[fk(x,y)]=[x,y];any=true;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}}
   if(any){
     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++) // the dark inside of a hood, the outline round eyes and chin, inside the face box
       if(op(x,y)&&rgb(x,y)===KK&&op(x+1,y)&&op(x-1,y)&&op(x,y+1)&&op(x,y-1))face[fk(x,y)]=[x,y];
@@ -570,27 +570,20 @@ function riderBack(pim){if(pim._back)return pim._back;const w=pim.w,h=pim.h,off=
       if(best){set(x,y,best.split(',').map(Number));delete bad[fk(x,y)]}})}
   const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),id=g.createImageData(w,h);id.data.set(P);putPx(g,id);
   return pim._back=c}
-// South view legs (owner, Nov 30: the first try read as saddle flaps; tools/horse_south.py rider_frame): each leg comes
-// off the seat, bends at the knee just outside the horse, a 1-px shin hangs down past the belly, then the boot (toe turned
-// out) in a thin dark stirrup. Outlined below the seat, so a dark line parts leg from horse. Right leg mirrors the left.
-function rideLegsS(x0,seat,I,C){const px=(c,y,col)=>{lx.fillStyle=col;lx.fillRect(x0+c,y,1,1)},P={},n=I.n,sum=c=>{const v=rgbaOf(c)||[0,0,0];return v[0]+v[1]+v[2]};
+// Rider's legs in the front and back views (owner, Nov 30 night: the long hanging legs looked wonky and went down way too
+// far; from behind they were cut off; take 2 stuck out sideways like stubs). Seen from the front or back a rider's legs
+// come out of the hips over the horse's back and hang down its sides: thigh, knee, a short shin (n-1 rows, so shorter
+// characters get shorter legs), the boot. Outlined below the seat so a dark line parts leg from horse. No stirrup.
+// The same in both views; the right leg mirrors the left.
+function rideLegs(x0,seat,I,C){const px=(c,y,col)=>{lx.fillStyle=col;lx.fillRect(x0+c,y,1,1)},P={},n=Math.max(2,I.n),sum=c=>{const v=rgbaOf(c)||[0,0,0];return v[0]+v[1]+v[2]};
   let boot=C.boot;if(sum(boot)>=sum(C.trou)-30){const v=rgbaOf(boot)||[60,50,44];boot='rgb('+v.slice(0,3).map(q=>Math.floor(q*0.7)).join(',')+')'} // the boot always reads darker than the trousers
   [c=>c,c=>20-c].forEach(m=>{const put=(c,y,col)=>P[m(c)+','+y]=col;
-    put(4,seat+1,I.robe?C.hem:C.trou);put(5,seat+1,I.robe?C.hem:C.trou); // thigh
-    put(3,seat+2,C.trou);put(4,seat+2,C.trou); // knee
-    for(let y=seat+3;y<=seat+n+4;y++)put(3,y,C.trou); // shin
-    put(2,seat+n+5,boot);put(3,seat+n+5,boot)});
+    put(5,seat+1,I.robe?C.hem:C.trou);put(6,seat+1,I.robe?C.hem:C.trou); // thigh, out of the hips over the horse's back
+    put(4,seat+2,C.trou);put(5,seat+2,C.trou); // knee, at the horse's side
+    for(let y=seat+3;y<=seat+n+1;y++)put(4,y,C.trou); // shin straight down, n-1 rows (shorter characters, shorter legs)
+    put(3,seat+n+2,boot);put(4,seat+n+2,boot)}); // the boot
   Object.keys(P).forEach(k=>{const [c,y]=k.split(',').map(Number);[[1,0],[-1,0],[0,1],[0,-1]].forEach(o=>{const q=(c+o[0])+','+(y+o[1]);if(!P[q]&&y+o[1]>seat)px(c+o[0],y+o[1],'#0b0a0f')})});
-  Object.keys(P).forEach(k=>{const [c,y]=k.split(',').map(Number);px(c,y,P[k])});
-  [2,3,17,18].forEach(c=>px(c,seat+n+6,'#5a5652'))} // stirrup bars, no outline
-// North view legs: only a short bit shows, from the row HORSE_NS.nFlap gives for this frame, the same for every class:
-// one trouser row, the boot, outline where the horse doesn't cover it, the stirrup under the boot.
-function rideLegsN(x0,yH,G,flap,I,C){const px=(c,y,col)=>{lx.fillStyle=col;lx.fillRect(x0+c,yH+y,1,1)},L=HORSE_NS.nLegX;
-  const P={};L.forEach(c=>{P[c+','+(flap+1)]=I.robe?C.hem:C.trou;P[c+','+(flap+2)]=C.boot});
-  Object.keys(P).forEach(k=>{const [c,y]=k.split(',').map(Number);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const qx=c+dx,qy=y+dy;
-    if(!P[qx+','+qy]&&qy>flap&&qx>=0&&qx<HORSE_NS.w&&((G[qy]||'')[qx]==='.'||Math.abs(qx-10)>=7))px(qx,qy,'#0b0a0f')})});
-  Object.keys(P).forEach(k=>{const [c,y]=k.split(',').map(Number);px(c,y,P[k])});
-  L.forEach(c=>px(c,flap+3,'#5a5652'))}
+  Object.keys(P).forEach(k=>{const [c,y]=k.split(',').map(Number);px(c,y,P[k])})}
 function drawMountedNS(pim,moving,ns){
   const i=moving?Math.floor(time*1000/HORSE_T.trot)%6:0,st=ns+(moving?'_trot':'_stand'),G=HORSES.ridden[st][i];
   const x0=Math.round(player.x)-10,yH=Math.round(player.y+1)-26,bob=moving?TROT_BY[(i+5)%6]:0;
@@ -598,10 +591,10 @@ function drawMountedNS(pim,moving,ns){
   const I=rideInfo(CLS),C=rideCols(pim,I),off=pim.h-(pim.by||0)-18,top=I.crotch+off+1,rx=x0+10-(pim.w>>1); // rows down to the crotch sit in the saddle
   if(ns==='s'){const seat=yH+HORSE_NS.sSeat+bob; // facing you: body in the saddle, legs both sides, then the neck and head in front
     if(top>0)lx.drawImage(pim.c,0,0,pim.w,top,rx,seat-top+1,pim.w,top);
-    rideLegsS(x0,seat,I,C);
+    rideLegs(x0,seat,I,C);
     drawHorse('ridden',['s_front_'+(moving?'trot':'stand'),i],player.x,player.y+1,1)}
   else{const seat=yH+HORSE_NS.nSeat+bob; // going away: legs down the sides, then your back over the horse's neck
-    rideLegsN(x0,yH,G,HORSE_NS.nFlap[moving?'trot':'stand'][i],I,C);
+    rideLegs(x0,seat,I,C);
     if(top>0)lx.drawImage(riderBack(pim),0,0,pim.w,top,rx,seat-top+1,pim.w,top)}}
 // Animation round (v0.211, owner OK'd all): the named moves play as cast frames (Bride's Wail, Pale Rat's call, Ironshell
 // tucking in); Old Scar's rend replaces every third bite. (Enemy big-hit gleam taken out, v0.217: physical attacks stay physical.)

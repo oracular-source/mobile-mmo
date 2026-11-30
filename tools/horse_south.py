@@ -73,7 +73,7 @@ def frame(lift=None, by=0, hy=0, coat='chestnut', tack=None, ear=0):
         for y in rows:
             k = (y - top_) / max(1, (hoof - top_))
             col = upper if k < 0.5 else lower
-            if far: stamp(g, {(x0 + (1 if name == 'HL' else 0), y)}, K if y == top_ + 1 else col)   # thin, the top hidden behind the belly
+            if far: stamp(g, {(x0 + (1 if name == 'HL' else 0), y)}, col)   # thin and darker; no black notch near the top (owner, Nov 30: it read as clipped)
             else: stamp(g, {(x0, y), (x0 + 1, y)}, col)
         if far:
             hx = x0 + (1 if name == 'HL' else 0)

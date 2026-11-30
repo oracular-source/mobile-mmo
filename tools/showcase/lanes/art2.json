@@ -3,13 +3,38 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.284",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Horses north/south",
+   "file": "v0.284-horse-south-ridden-ingame.gif",
+   "title": "Riding toward you: new legs (filmed in the game)",
+   "note": "Your bedtime notes: the long hanging legs were wonky and went down way too far. Now each leg comes out of the hips over the horse's back, bends at its side and hangs a short way down: as long as your own character's legs (short characters, short legs), boot at the bottom, no stirrup. Also: the horse's back legs facing you no longer have the black notch that made them look clipped.",
+   "ask": [
+    "Do the legs read as a rider straddling the horse now?"
+   ]
+  },
+  {
+   "version": "v0.284",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Horses north/south",
+   "file": "v0.284-horse-north-ridden-ingame.gif",
+   "title": "Riding away: same legs, nothing cut off (filmed in the game)",
+   "note": "The same short legs from behind, connected to the body instead of a cut-off stub under a saddle. Monk's stray pixel and the Shaman's two white dots from behind are gone.",
+   "ask": [
+    "Anything still look cut off from behind?"
+   ]
+  },
+  {
    "version": "v0.283",
    "date": "2026-11-30",
    "lane": "art2",
    "tag": "Horses north/south",
    "file": "v0.283-horse-south-coats.gif",
    "title": "In the game: horses walking toward you",
-   "note": "Built (owner OK). Paddock horses use the front view when they walk mostly down the screen; grazing, swishing and looking at you stay side-on."
+   "note": "Built (owner OK). Paddock horses use the front view when they walk mostly down the screen; grazing, swishing and looking at you stay side-on.",
+   "answered": true
   },
   {
    "version": "v0.283",
@@ -18,7 +43,8 @@
    "tag": "Horses north/south",
    "file": "v0.283-horse-north-coats.gif",
    "title": "In the game: horses walking away",
-   "note": "Built. The grey's tail is darker now with no dapples beside it, so its outline doesn't get lost (owner)."
+   "note": "Built. The grey's tail is darker now with no dapples beside it, so its outline doesn't get lost (owner).",
+   "answered": true
   },
   {
    "version": "v0.283",
@@ -30,7 +56,8 @@
    "note": "Owner's notes: the saddle doesn't show from the front (it's draped over the back, the rider hides it); the legs looked like saddle flaps, so now each leg bends at the knee just outside the horse, a thin shin hangs past the belly, and a darker boot sits in the stirrup.",
    "ask": [
     "Do the legs read as legs now?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.283",
@@ -42,7 +69,8 @@
    "note": "No saddle from behind either (owner). Short legs under the rider, the back of each character's head (the Warrior's back of the head was a red block from his bandana; now his brown hair, and the Enchanter, Magician, Shadow Knight and Shaman no longer show their faces from behind).",
    "ask": [
     "Every class's back look right? (Warrior, Enchanter, Shadow Knight, Shaman got fixes)"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.283",
@@ -51,7 +79,8 @@
    "tag": "Horses north/south",
    "file": "v0.283-horse-turning-warrior.gif",
    "title": "Turning: front, side and back",
-   "note": "Front/back only when heading steeper than 60°, side-on again under 50°; fights, attacks and casts stay side-on. Same rule in the game for your mount and the paddock horses."
+   "note": "Front/back only when heading steeper than 60°, side-on again under 50°; fights, attacks and casts stay side-on. Same rule in the game for your mount and the paddock horses.",
+   "answered": true
   },
   {
    "version": "v0.275",
