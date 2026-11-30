@@ -7,7 +7,7 @@
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
 ## Three chats: Code, Art, Desk (owner, Nov 29)
-Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks; never touches code). Code and Art only build; long talks move to Desk. A feature needing code and art is done end to end by one chat. Parallel work happens inside a chat with helper agents. Push only with `bash tools/push.sh`.
+Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks; never touches code). Code and Art only build; long talks move to Desk. A feature needing code and art is done end to end by one chat. Parallel work happens inside a chat with helper agents: **as many as the job needs (owner, Nov 29), and say how many you used.** Push only with `bash tools/push.sh`.
 
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
