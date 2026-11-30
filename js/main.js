@@ -8,6 +8,7 @@ function loop(ts){
   requestAnimationFrame(loop);
   if(running&&!document.hidden&&!simState.busy){time+=dt;crashGuard(()=>{botTick();update(dt)},'update')} // the sim runs its own fixed steps
   if(running&&!document.hidden)crashGuard(buildTick,'build'); // areas next door, a few ms a frame (js/area.js, Build in slices)
+  if(running&&!document.hidden&&!simState.busy)crashGuard(()=>spotTick(dt),'spot'); // resume where you left off (below)
   crashGuard(()=>netTick(dt),'net'); // multiplayer: keeps talking even while a window is open (js/net.js)
   crashGuard(render,'render');uiT+=dt;if(uiT>0.1){crashGuard(()=>{ui();pauseWatch()},'ui');uiT=0}
 }
@@ -28,8 +29,45 @@ function renderPick(){
   $('start').textContent=started&&pickCls===CLS?'Back to game':'Play '+c.name;
 }
 function openIntro(){pickCls=CLS;$('introx').style.display=started?'':'none';renderPick();$('intro').classList.add('show');running=false}
+/* ---------- Resume where you left off (owner, Nov 29) ----------
+   Each character remembers the area and spot it was in (its own key, 'ashfen-spot[-class]'), and the next session starts
+   there instead of by Town 1's hearth. Saved on every change of area, every few seconds while you move, and when the
+   page goes to the background (phones kill hidden tabs without warning, so pagehide/visibilitychange, not unload).
+   Safe spots only: inside a dungeon (any instance) it saves the dungeon's door outside; in a fight or dead it saves just the
+   area, so you come back at its normal way in. A spot that's no longer open ground (the map changed) also falls back to
+   the way in. URL flags win: ?area=, ?level= and ?film start where they always did. The testing grounds, the old frozen
+   crypt and the sim never touch it, so tests and the sim baseline are unchanged. */
+const SPOTKEY=KEY('spot');
+let spotT=0,spotZ=null,spotLast='',spotHold=false,spotDoor={}; // spotHold: DEV Wipe sets it so a reload can't write the spot back
+// The way out of an instance: follow its exits floor by floor until one leads to an ordinary area ({z, from} = come out by
+// the door that leads in). Found once per instance.
+function instanceDoor(k){if(k in spotDoor)return spotDoor[k];let out=null;const seen={},q=[k];seen[k]=1;
+  while(q.length&&!out){const c=q.shift(),M=MAPS[c],A=M&&buildArea(c);if(!A)continue;
+    for(const e of A.exits){const t=e.to,TM=MAPS[t];if(!TM||seen[t]||!ZONE_OF[t])continue;if(!TM.instance){out={z:ZONE_OF[t],from:c};break}seen[t]=1;q.push(t)}}
+  return spotDoor[k]=out}
+function spotNow(){if(!started||simState.busy)return null;const k=AREA_OF[zoneId],A=k&&curArea();if(!A)return null; // arena, Old Zone: keep the last spot
+  if(A.instance)return instanceDoor(k);
+  if(player.dead>0||inCombat())return {z:zoneId};
+  return {z:zoneId,x:Math.round(player.x),y:Math.round(player.y)}}
+function saveSpot(){if(spotHold)return;const s=spotNow();if(!s)return;const j=JSON.stringify(s);if(j===spotLast)return;spotLast=j;store.set(SPOTKEY,s)}
+function spotTick(dt){if(!started)return;spotT+=dt;if(zoneId!==spotZ){spotZ=zoneId;spotT=0;saveSpot();return}if(spotT>=3){spotT=0;saveSpot()}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSpot()});
+window.addEventListener('pagehide',saveSpot);
+// Where this session starts. Returns false when there's no usable saved spot (then Town 1 by the hearth, as before).
+function resumeSpot(){const s=store.get(SPOTKEY,null);if(!s||typeof s.z!=='string')return false;const k=AREA_OF[s.z];
+  if(!k||!MAPS[k]||MAPS[k].instance)return false;
+  try{if(s.from&&MAPS[s.from])enterZone(s.z,s.from);else enterZone(s.z)}catch(e){return false}
+  const A=curArea();if(!A)return false;
+  if(typeof s.x==='number'&&typeof s.y==='number'){const tx=Math.floor(s.x/T),ty=Math.floor(s.y/T);
+    const ok=tx>=0&&ty>=0&&tx<A.w&&ty<A.h&&A.map[ty][tx]===0&&!A.exits.some(e=>exitTrigger(A,e,tx,ty)); // never on a doorway: it would fire at once
+    if(ok){player.x=s.x;player.y=s.y;player.atExit=null;player.exitGuard=null;player.onTile=tileAt(player.x,player.y);
+      if(pet){pet.x=player.x-10;pet.y=player.y+4}if(pet2){pet2.x=player.x+10;pet2.y=player.y+4}arriveSafe()}} // nothing jumps you here either
+  log('You pick up where you left off.','#9aa');return true}
 function startGame(){$('intro').classList.remove('show');running=true;if(started)return; // Change class → same class just resumes where you were
-  started=true;log('Welcome to Ashfen Hollow, '+C.name+'.','#7dffa6');if(player.lvl>1)log('Progress restored: level '+player.lvl+'.','#9aa');enterZone(ZONE_OF[(location.search.match(/[?&]area=(\w+)/)||[])[1]]||'town')} // v0.168: every session starts in Town 1 by the hearth // a waiting skill choice shows as a pulsing Menu (pauseWatch), never a window
+  started=true;log('Welcome to Ashfen Hollow, '+C.name+'.','#7dffa6');if(player.lvl>1)log('Progress restored: level '+player.lvl+'.','#9aa');
+  const q=location.search,ua=/[?&]area=/.test(q);
+  if(ua||/[?&](level=|film\b)/.test(q)||!resumeSpot())enterZone(ZONE_OF[(q.match(/[?&]area=(\w+)/)||[])[1]]||'town'); // URL flags win; no saved spot: Town 1 by the hearth (v0.168)
+  spotZ=zoneId;spotT=0;saveSpot()} // a waiting skill choice shows as a pulsing Menu (pauseWatch), never a window
 (function(){
   $('pcls').textContent=C.name+' ▸';$('ctitle').textContent=C.name+' · Lv '+player.lvl;
   renderPick();
@@ -37,7 +75,7 @@ function startGame(){$('intro').classList.remove('show');running=true;if(started
   $('introx').addEventListener('click',()=>{$('intro').classList.remove('show');running=true});
   if(!C.mana)document.querySelector('.bar.mp').style.display='none';
 })();
-// The game starts in Town 1 by the hearth (v0.168; the crossroads before that); ?area=<map> starts in that area.
+// The game starts where this character left off (Resume, above), else in Town 1 by the hearth (v0.168); ?area=<map> starts in that area.
 $('start').addEventListener('click',()=>{
   if(pickCls!==CLS){store.set('ashfen-class',pickCls);try{sessionStorage.setItem('ashfen-go','1')}catch(e){}location.reload();return}
   startGame()});

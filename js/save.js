@@ -18,7 +18,7 @@ const store={
    The whole save carries one number. When a future release changes how something is saved,
    bump SAVE_VERSION and add a step below that turns the old shape into the new one, so
    players keep their characters instead of losing them. Steps run in order, oldest first. */
-const SAVE_VERSION=9;
+const SAVE_VERSION=10;
 const SAVE_STEPS={
   // 0 → 1 (v0.14.1): saves from before version numbers. Shapes are unchanged; just clear out
   // any value that can't be read (half-written or corrupted) so it can't cause trouble later.
@@ -53,7 +53,10 @@ const SAVE_STEPS={
     const k=store.raw(last)!=null?last:(invKeys[0]||last);const v=store.get(k,null)||{v:1,bags:[],equip:{},copper:0};
     v.dust=(v.dust|0)+n;store.set(k,v)},
   // 8 → 9 (v0.241): the quest line adds its own key (ashfen-quest...), which starts empty. Nothing to move.
-  9(){}
+  9(){},
+  // 9 → 10 (resume where you left off): each character gains its own 'spot' key (area and position when you last played).
+  // It starts empty, so the first session after this update starts in Town 1 as before. Nothing to move.
+  10(){}
 };
 (function upgradeSave(){
   const keys=store.keys();

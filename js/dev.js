@@ -61,7 +61,7 @@ function devAct(a){
   else if(a==='pace'){if(simState.busy||!BOTS[CLS])return;
     runPace({onProgress:(i,n)=>{const o=$('simout');if(o)o.textContent='Zone 1 pace: run '+i+' of '+n+'…'}}).then(()=>{log('Dev: Zone 1 pace finished.','#ff8a80');renderDev()});renderDev();return}
   else if(a==='wipe'){if(!devAct.armed){devAct.armed=true;log('Dev: tap Wipe again to erase all saves for every class.','#ff8a80');renderDev();return}
-    store.keys().filter(k=>k!=='ashfen-dev').forEach(k=>store.del(k));location.reload();return}
+    spotHold=true;store.keys().filter(k=>k!=='ashfen-dev').forEach(k=>store.del(k));location.reload();return} // spotHold: the reload must not save your spot back
   devAct.armed=false;renderDev();
 }
 // Which DEV sections are open (Character open by default). Not saved; resets on reload.
