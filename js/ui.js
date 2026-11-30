@@ -5,7 +5,9 @@
 // Ring order is clockwise from straight up, 72 degrees apart.
 const SLOT_LABELS={pad:['Tap center','Flick up','Flick up-right','Flick down-right','Flick down-left','Flick up-left','Side bar top','Side bar bottom'],grid:['Top row left (main)','Top row right','Row 2 left','Row 2 right','Row 3 left','Row 3 right','Bottom row left','Bottom row right']};
 // Grid button sizes (v0.29.1: owner found the v0.28 size, now Large, too big). Width, height, gap, font size.
-const SIT_BASE=8+96+8+44; // portrait: chat box bottom + height + gap, lifted 44px; Sit's bottom edge, and since v0.252 the spell grid's too
+// Portrait: Sit's bottom edge, and since v0.252 the spell grid's too. v0.253 (owner): both came down to halfway between
+// the old grid bottom (~84 px on Medium) and the old Sit bottom (156 px): chat box bottom + height + 16 px gap.
+const SIT_BASE=8+96+16;
 const GRID_LIFT=1.6; // v0.41 (owner): spells up a bit more off the bottom edge (was 1)
 const TGT_GAP=16; // v0.41 (owner): clear space between Back/Next and the spells so you don't hit a spell by mistake
 const GRID_PX={S:[44,36,5,9],M:[50,41,5,10],L:[58,48,6,11]};
