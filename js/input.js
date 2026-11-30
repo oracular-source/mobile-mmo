@@ -72,8 +72,21 @@ function tapWorld(clientX,clientY,targetOnly){
   // sets tx (the sim's bots) keeps walking straight, and the sims stay the same.
   const g=walkGoal(player,wx,wy);player.tx=g.x;player.ty=g.y;player.tapGoal=g;player.stuckT=0;player.sit=false;
 }
-// Keyboard (PC): WASD or arrows walk (update.js reads keys), 1-8 cast, Tab / Shift+Tab pick targets, Esc closes the
-// open window (or drops your target), C opens your character and bags, M the map. Settings → Keyboard & mouse lists them.
+// Keyboard (PC): WASD or arrows walk (update.js reads keys), the spell keys cast (1-8 unless rebound in Settings →
+// Keyboard & mouse), Tab / Shift+Tab pick targets, Esc closes the open window (or drops your target), C opens your
+// character and bags, M the map.
+// Keys a spell can't take: walking, targeting and windows (Shift doesn't free them up, Shift+Tab and Shift+W are in use),
+// plus the browser's own reload / fullscreen / dev tools keys.
+const KEY_RESERVED={KeyW:'walking',KeyA:'walking',KeyS:'walking',KeyD:'walking',ArrowUp:'walking',ArrowDown:'walking',ArrowLeft:'walking',ArrowRight:'walking',
+  Tab:'targeting',Escape:'closing windows',KeyC:'your character window',KeyM:'the map',F5:'the browser',F11:'the browser',F12:'the browser'};
+const MOD_KEY=/^(Shift|Control|Alt|Meta|OS|CapsLock|NumLock|Fn)/; // pressed alone these wait for the real key
+const keyCode=c=>{const m=/^Numpad(\d)$/.exec(c);return m?'Digit'+m[1]:c}; // number pad digits count as the top-row digits (as before)
+const KEY_NAMES={Space:'Space',Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backslash:'\\',Semicolon:';',Quote:"'",
+  Comma:',',Period:'.',Slash:'/',Enter:'Enter',Backspace:'Bksp',Delete:'Del',Insert:'Ins',Home:'Home',End:'End',PageUp:'PgUp',PageDown:'PgDn'};
+const keyName=c=>KEY_NAMES[c]||c.replace(/^(Key|Digit)/,'').replace(/^Numpad/,'Num').slice(0,5);
+// The label on a spell button (short: ⇧Q) and in the Settings list (long: Shift+Q).
+function slotKeyLabel(i,long){const b=settings.spellKeys[i];if(!b)return '';return (b.shift?(long?'Shift+':'⇧'):'')+keyName(b.code)}
+const slotForKey=e=>settings.spellKeys.findIndex(b=>b&&b.code===keyCode(e.code)&&!!b.shift===e.shiftKey);
 const typing=e=>{const t=e.target;return t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable)};
 function escKey(){
   const open=[...document.querySelectorAll('.modal.show')].filter(m=>m.id!=='intro'||$('introx').style.display!=='none');
@@ -84,10 +97,13 @@ function escKey(){
 }
 window.addEventListener('keydown',e=>{if(typing(e)){if(e.key==='Escape')e.target.blur();return} // typing a chat line or a code isn't moving or casting (Esc leaves the box)
   if(e.ctrlKey||e.metaKey||e.altKey)return; // browser shortcuts (Ctrl+R, Ctrl+1 for tabs) stay the browser's
+  if(keyBindSlot!==null){ // Settings is waiting for a new spell key: this press is the answer, not a cast (js/ui.js)
+    if($('menuUI').classList.contains('show')){e.preventDefault();if(!e.repeat)bindSpellKey(e);return}
+    keyBindSlot=null;} // the menu closed while waiting: back to normal
   keys[e.key.toLowerCase()]=true;
   if(e.key==='Escape'){escKey();return}
   if(e.repeat)return; // holding a key down doesn't machine-gun casts or windows
-  const n=parseInt(e.key,10);if(n>=1&&n<=NSLOTS)castSlot(n-1);
+  {const si=slotForKey(e);if(si>=0&&si<NSLOTS){e.preventDefault();castSlot(si);return}} // a bound key only casts (no browser quick-find on ' or /)
   if(e.key==='Tab'){e.preventDefault();if(e.shiftKey)backTarget();else nextTarget()}
   const k=e.key.toLowerCase();
   if(k==='c'){if($('charUI').classList.contains('show'))escKey();else{charTab='char';charSel=null;openModal('charUI')}}

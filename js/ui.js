@@ -34,7 +34,7 @@ function iconHTML(a,px){
 function slotHTML(i,showMana,px){
   const a=ABI[loadout[i]];
   if(!a)return '<span style="color:#5a5363">empty</span>';
-  return iconHTML(a,px||18)+'<span>'+a.short+'</span>'+(showMana&&a.mana?'<small class="nm">'+manaCost(a)+'</small>':'')+(showMana?'<small class="hk">'+(i+1)+'</small>':'')+'<span class="cd"></span><span class="cdt"></span>';
+  return iconHTML(a,px||18)+'<span>'+a.short+'</span>'+(showMana&&a.mana?'<small class="nm">'+manaCost(a)+'</small>':'')+(showMana?'<small class="hk">'+slotKeyLabel(i)+'</small>':'')+'<span class="cd"></span><span class="cdt"></span>';
 }
 let ctrlEls=[];
 function buildControls(){
@@ -262,6 +262,25 @@ window.addEventListener('pointerup',e=>{
 });
 
 /* ---------- Settings ---------- */
+/* Spell keys (PC, owner Nov 29): click a row, press any key (hold Shift for a Shift combo) and that key casts the slot. */
+let keyBindSlot=null,keyBindMsg=''; // which row is waiting for a key press (js/input.js sends it to bindSpellKey)
+function spellKeysHTML(){
+  return '<h3 class="skh">Spell keys</h3><div class="skeys">'+Array.from({length:NSLOTS},(_,i)=>{const a=ABI[loadout[i]],w=keyBindSlot===i;
+    return '<button class="skrow'+(w?' wait':'')+'" data-sk="'+i+'"><span>'+(i+1)+'. '+(a?a.name:'<i>empty</i>')+'</span><b>'+(w?'Press a key…':slotKeyLabel(i,true))+'</b></button>'}).join('')+
+    '</div><p class="hint" id="skmsg">'+(keyBindMsg||'Click a spell, then press any key. Hold Shift for a Shift combo (Shift+Q is not Q).')+'</p>'+
+    '<button class="go" id="skreset" style="margin:0 0 6px">Reset to 1 – 8</button>';
+}
+function bindSpellKey(e){
+  const i=keyBindSlot;if(i===null||MOD_KEY.test(e.code)||!e.code)return; // Shift on its own: keep waiting for the key
+  if(e.code==='Escape'){keyBindSlot=null;keyBindMsg='No change.';renderSettings();return}
+  const code=keyCode(e.code),why=KEY_RESERVED[code];
+  if(why){keyBindMsg=keyName(code)+' is used for '+why+'. Pick another key (Esc to cancel).';renderSettings();return}
+  const nb={code,shift:e.shiftKey},old=settings.spellKeys[i],o=settings.spellKeys.findIndex((b,j)=>j!==i&&b&&b.code===code&&!!b.shift===nb.shift);
+  settings.spellKeys[i]=nb;
+  if(o>=0){settings.spellKeys[o]=old;keyBindMsg='Swapped: slot '+(i+1)+' is now '+slotKeyLabel(i,true)+', slot '+(o+1)+' is now '+slotKeyLabel(o,true)+'.'}
+  else keyBindMsg='Slot '+(i+1)+' is now '+slotKeyLabel(i,true)+'.';
+  keyBindSlot=null;saveSettings();renderSettings();buildControls();
+}
 function renderSettings(){
   const box=$('setbox');
   // v0.35: four groups (Controls, Combat, Display, Game), short labels. Rows that only matter
@@ -289,10 +308,10 @@ function renderSettings(){
     seg('Map pins','pins',[['S','Small'],['M','Medium'],['L','Large']])+
     // PC check (Nov 29): the controls for a computer, only shown when there's a mouse (body.mouse, js/render.js).
     (document.body.classList.contains('mouse')?grp('Keyboard &amp; mouse')+'<ul class="keys">'+
-      [['W A S D / arrows','walk'],['1 – 8','cast the spell in that slot'],['Tab / Shift+Tab','next / previous target'],
+      [['W A S D / arrows','walk'],['Spell keys','cast the spell in that slot (1 – 8 unless changed below)'],['Tab / Shift+Tab','next / previous target'],
        ['Click','target an enemy, talk, use (like a tap)'],['Click and drag','steer (Movement: Joystick or Hold)'],
        ['Mouse wheel','zoom in and out'],['C','character and bags'],['M','map'],['Esc','close a window, or drop your target']]
-      .map(([k,v])=>'<li><b>'+k+'</b> '+v+'</li>').join('')+'</ul><p class="hint">Want to click the ground to walk? Set Movement to Tap to walk.</p>':'')+
+      .map(([k,v])=>'<li><b>'+k+'</b> '+v+'</li>').join('')+'</ul><p class="hint">Want to click the ground to walk? Set Movement to Tap to walk.</p>'+spellKeysHTML():'')+
     grp('Game')+
     '<button class="go" id="chgcls" style="margin:2px 0 6px">Change class</button>'+
     // v0.73: copy saved crash reports to send to Claude (js/crash.js).
@@ -304,6 +323,9 @@ $('setbox').addEventListener('click',e=>{
   if(e.target.id==='devon'||e.target.id==='devoff'){const on=e.target.id==='devon';if(on!==dev.on){store.set('ashfen-dev',on);location.reload()}return}
   if(e.target.id==='chgcls'){$('menuUI').classList.remove('show');openIntro();return}
   if(e.target.id==='crashbtn'){crashCopy();return}
+  {const r=e.target.closest('button[data-sk]');if(r){const i=+r.dataset.sk;keyBindSlot=keyBindSlot===i?null:i;
+    keyBindMsg=keyBindSlot===null?'No change.':'Press a key for slot '+(i+1)+' (hold Shift for a Shift combo). Esc cancels.';renderSettings();return}}
+  if(e.target.id==='skreset'){settings.spellKeys=DEF_SPELLKEYS();keyBindSlot=null;keyBindMsg='Spell keys are back to 1 – 8.';saveSettings();renderSettings();buildControls();return}
   const b=e.target.closest('button[data-k]');if(!b)return;
   let v=b.dataset.v;if(v==='true')v=true;else if(v==='false')v=false;else if(/^\d+$/.test(v))v=+v;
   settings[b.dataset.k]=v;saveSettings();renderSettings();buildControls();if(b.dataset.k==='zoom')applyZoom();
