@@ -81,6 +81,8 @@ function hitMob(m,dmg,kind,label,src){
   dmg=Math.max(1,Math.round(dmg));
   if(crit&&boltNew&&boltNew.m===m)boltNew.crit=1; // looks only: a crit's spell bolt flies bigger and brighter (js/anim.js boltDraw)
   let numWait=0;if(!src&&(kind==='direct'||kind==='shatter'))numWait=swingHit(m,dmg,crit)||0; // looks only: the weapon's gleam and impact, sized by this hit (js/anim.js)
+  if(!src&&(kind==='direct'||kind==='shatter'))sfxHit(crit); // sound (js/audio.js): your hit lands
+  else if(src==='ally'&&kind==='direct')sfxOther('hit',m.x,m.y); // another player's hit near you: faint
   if(m.mirror){mirrorHit(m,dmg,kind,label,src);return} // guest: a copy of the host's monster; the host applies the hit
   if(!src)floatWait=numWait; // ?atkt draft: your weapon hit's number shows on the strike frame (looks only; the damage is already done)
   m.hp-=dmg;
@@ -193,7 +195,7 @@ function hurtPlayer(m){
   // Magician's Elemental Link: the pet takes half of the hit.
   if(player.buffs.link>0&&pet&&!pet.charm&&dmg>1){const h=Math.floor(dmg/2);dmg-=h;damagePet(h)}
   dmg=Math.round(shieldDmg(dmg));player.hp-=dmg;
-  if(dmg>0)floatText(player.x,player.y-20,String(dmg),'#ff5a5a');
+  if(dmg>0){floatText(player.x,player.y-20,String(dmg),'#ff5a5a');sfx('hurt')}
   // Magician's Flame Shield: whatever hits you gets burned back.
   if(player.buffs.fshield>0&&player.bval&&player.bval.fshield&&!m.dead&&!(player.fsPet&&pet))hitMob(m,player.bval.fshield*rr(0.9,1.1)*(1-m.def.armor),'shield','Flame Shield');
   // Retaliation (Warrior fork): every hit taken during the stance strikes back.
@@ -478,9 +480,9 @@ function cast(a,quiet){
   // Tapping the spell that's already queued cancels it (a different spell just swaps in).
   if(!quiet&&player.queued&&player.queued.a===a&&(own>0||player.cast||player.gcd>0)){player.queued=null;log(a.name+' unqueued.','#9aa','fight');return false}
   const free=a.kind==='pet'&&player.freeSummon; // Magician's Rebirth: the next summon is instant and free
-  if(own>0&&!free){if(!quiet){if(own<1)player.queued={a:a,until:time+2};else{log(a.name+' is ready in '+Math.ceil(own)+'s.','#9aa','fight');floatText(player.x,player.y-24,a.short+' '+Math.ceil(own)+'s','#9aa')}}return false}
+  if(own>0&&!free){if(!quiet){if(own<1)player.queued={a:a,until:time+2};else{sfx('nope');log(a.name+' is ready in '+Math.ceil(own)+'s.','#9aa','fight');floatText(player.x,player.y-24,a.short+' '+Math.ceil(own)+'s','#9aa')}}return false}
   if(player.cast||player.gcd>0){if(!quiet){player.queued={a:a,until:time+2};}return false}
-  if(a.mana&&player.mp<manaCost(a)&&!free){if(!quiet)log('Not enough mana for '+a.name+'.','#ff8a80');return false}
+  if(a.mana&&player.mp<manaCost(a)&&!free){if(!quiet){sfx('nope');log('Not enough mana for '+a.name+'.','#ff8a80')}return false}
   let t=null;
   if(player.fd>0&&a.kind!=='feign'){if(!quiet)log('You are playing dead. Move to get up.','#9aa');return false}
   // Rogue: attacking from Hide with your main attack opens with Backstab when it's ready.

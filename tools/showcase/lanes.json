@@ -18,5 +18,10 @@
  "code": {
   "slug": "686a733a-9466-4647-adbe-050e7ad1787f",
   "title": "Code lane showcase"
+ },
+ "sound": {
+  "slug": "37e720d7-4fdf-42f1-bc71-0ae46f8945c3",
+  "title": "Sound lane showcase",
+  "page": "tools/showcase/sound/index.html"
  }
 }
