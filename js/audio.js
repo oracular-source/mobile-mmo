@@ -45,7 +45,10 @@ function sfxLayer(ctx,nb,L,t0,pitch,vol,out){
   if(L.drive){const w=ctx.createWaveShaper();w.curve=sfxCurve(L.drive);node.connect(w);node=w}
   let end=t1;
   if(L.modes){L.modes.forEach(([f,q,dec,gn])=>{const b=ctx.createBiquadFilter();b.type='bandpass';b.frequency.value=f*pitch;b.Q.value=q;
-      const g=ctx.createGain();env(g,gn*vol*q*SFX_MODE,0.001,dec);node.connect(b);b.connect(g);g.connect(out);end=Math.max(end,t0+dec)})}
+      const g=ctx.createGain();env(g,gn*vol*q*SFX_MODE,0.001,dec);node.connect(b);b.connect(g);g.connect(out);end=Math.max(end,t0+dec);
+      // ring: a real held tone at the mode's pitch that fades over its decay (filters alone only ring a few ms).
+      // Two modes a few Hz apart beat against each other: the "back and forth" shimmer (owner, v0.260).
+      if(L.ring){const o=ctx.createOscillator();o.type='sine';o.frequency.value=f*pitch;const rg=ctx.createGain();env(rg,gn*vol*L.ring,0.002,dec);o.connect(rg);rg.connect(out);o.start(t0);o.stop(t0+dec+0.05)}})}
   else{const g=ctx.createGain();env(g,L.vol*vol,L.att||0.002,dur);node.connect(g);g.connect(out)}
   s.stop(end+0.05);return end;
 }
