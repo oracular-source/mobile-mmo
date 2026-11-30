@@ -85,7 +85,8 @@ const TEST_MAX=20;
 // Death souls (owner, Nov 29): dying costs a chunk of the level's XP, held in your soul where you fell; walk back and touch it
 // to get it back. Replaces gear wear and repairs (v0.97-v0.255).
 const SOUL_XP=0.05;     // the chunk: this share of the current level's XP need (never below the start of the level)
-const SOUL_FREE_LV=5;   // deaths through this level are free: no XP lost, no soul
+const SOUL_FREE_LV=5;   // deaths through this level are free: no XP lost, no soul (owner, Nov 29 late: souls start at level 6)
+const SOUL_MAX=20;      // most souls kept at once (a safety cap; owner: keep every soul). A 21st folds the oldest one's XP into itself, so no XP is ever lost
 const SOUL_TOUCH=10;    // px: this close to your soul and it's yours again
 const SOUL_SEEN=900;    // seconds another player's soul stays visible to you (15 min), unless they pick it up first
 // 2) Toughness: a regular mob pays more or less than a standard mob of its level by how tanky it is (health, with armor)

@@ -1,0 +1,73 @@
+[
+ {
+  "version": "v0.268",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "tag": "Animation: Skeleton King bats (draft)",
+  "file": "v0.268-king-tellrip.gif",
+  "title": "Skeleton King: the tell and the head rip",
+  "note": "At half health he lets go of his planted sword, grabs his skull with both hands, his eye-fire flares and violet light leaks between his ribs (the bats stirring inside) while he shudders, about 1.3 s. Then he lifts the head off, raises it overhead and drops it into his left hand; bats burst out of the open neck.",
+  "ask": [
+   "Is the tell clear enough to see coming (hands to the head, glowing ribs, shudder, about 1.3 s)? Longer or shorter?",
+   "Does the head rip read?"
+  ]
+ },
+ {
+  "version": "v0.268",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "tag": "Animation: Skeleton King bats (draft)",
+  "file": "v0.268-king-bats.gif",
+  "title": "Skeleton King: bats pour out and swoop at you",
+  "note": "8 bats (draft number; Code sets the real count) burst up out of his neck, fan out and swoop round you in loops for about 3 s, then fly back into him one by one. He stands headless meanwhile, holding his head by the crown, its eyes still burning; his neck glows.",
+  "ask": [
+   "Do the bats read as bats at game zoom?",
+   "Swarm size: about right, fewer, or more?"
+  ]
+ },
+ {
+  "version": "v0.268",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "tag": "Animation: Skeleton King bats (draft)",
+  "file": "v0.268-king-attack.gif",
+  "title": "Skeleton King: headless attack",
+  "note": "His own greatsword swing with the head off: same wind-up and timing as today, the head hanging from his left hand, the bats swooping round you.",
+  "ask": [
+   "Headless with the head in his hand: does that read, or would you rather he held it under his arm or up high?"
+  ]
+ },
+ {
+  "version": "v0.268",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "tag": "Animation: Skeleton King bats (draft)",
+  "file": "v0.268-king-end1.gif",
+  "title": "Ending 1: the head goes back on",
+  "note": "The bats swarm back into his neck, he lifts the head with both hands and sets it back on; his eye-fire flashes white as it settles, then he's his normal self."
+ },
+ {
+  "version": "v0.268",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "tag": "Animation: Skeleton King bats (draft)",
+  "file": "v0.268-king-end2.gif",
+  "title": "Ending 2: he fights on carrying his head",
+  "note": "The bats swarm back in but he keeps the head in his hand and fights on headless for the rest of the fight.",
+  "ask": [
+   "Which ending: 1 (head back on) or 2 (fights on carrying it)?"
+  ]
+ },
+ {
+  "version": "v0.268",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "tag": "Animation: Skeleton King bats (draft)",
+  "file": "v0.268-king-bat-flap.gif",
+  "title": "The bat (close-up, true speed)",
+  "note": "One bat for both: left the King's swarm bat (violet eyes, his eye-fire), right the crypt bat as a normal mob (red eyes). 9x6 pixels, seen from the front: two ear points, two eyes, wide wings with a jagged bottom edge, a white fang; a 6-step flap.",
+  "ask": [
+   "Crypt bats: red eyes like other monsters, or violet like the King's?"
+  ]
+ }
+]

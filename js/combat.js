@@ -371,42 +371,53 @@ function respawnPlayer(){const A=curArea();if(A){player.x=A.start.x;player.y=A.s
 /* ---------- Death souls (owner, Nov 29) ----------
    Dying costs SOUL_XP (5%) of the current level's XP need, but never more than the XP you have into the level: you never
    drop a level. That XP floats where you fell as your soul; walk back and touch it to take all of it back.
-   Free deaths (nothing lost, no soul) through level SOUL_FREE_LV, at the level cap, and with no XP into the level yet.
-   ONE SOUL AT A TIME per character: dying again before you pick it up replaces the old soul, and the old soul's XP is lost
-   for good (like corpses in EverQuest; kept simple on purpose).
-   Dungeons (instances, js/world.js enterZone): the soul stays inside where you fell while the run lasts (you wake on the
+   Free deaths (nothing lost, no soul) through level SOUL_FREE_LV (souls start at level 6), at the level cap, and with no XP
+   into the level yet.
+   EVERY SOUL IS KEPT (owner, Nov 29 late): dying again before you pick one up leaves another soul; each holds its own XP and
+   is taken back by touching it (soul.list, js/state.js). Safety cap SOUL_MAX: past it the oldest soul's XP folds into the
+   new one, so no XP is ever lost. The first death that leaves a soul shows a short line once per character (soul.told).
+   Dungeons (instances, js/world.js enterZone): a soul stays inside where you fell while the run lasts (you wake on the
    same floor and the run carries on, so you can walk back to it). Once you leave, the run is over (walking back in starts a
-   fresh one with every floor rebuilt), so a soul left inside moves to the dungeon's door outside (soulSettle).
+   fresh one with every floor rebuilt), so souls left inside move to the dungeon's door outside (soulSettle).
    Never in the testing grounds, the old frozen crypt or the sim: the sim measures fights, and its deaths stay as they were.
-   Drawing: js/anim.js soulDraw. Multiplayer: js/net.js netSoul (others see it faintly). */
+   Drawing: js/anim.js soulDraw. Multiplayer: js/net.js netSoul (others see them faintly, and a small soul by your name). */
 function soulLoss(){const L=player.lvl;if(L<=SOUL_FREE_LV||L>=LEVEL_CAP)return 0;return Math.max(0,Math.min(player.xp|0,Math.round(need(L)*SOUL_XP)))}
-// On death: leave the soul and say what it cost (the death panel's line).
+const SOUL_TIP='You lost your soul. Go back to where you fell to reclaim it.';
+// On death: leave a soul and say what it cost (the death panel's line). The first soul also shows SOUL_TIP, once.
 function soulDrop(){
+  const tip=$('dtip');if(tip)tip.textContent='';
   if(!curArea())return ''; // the sim fights in the testing grounds (no area), so its deaths never leave a soul
   if(player.lvl<=SOUL_FREE_LV)return 'Free deaths until level '+(SOUL_FREE_LV+1)+': nothing lost.';
   const lost=soulLoss();if(!lost)return 'Nothing lost: no experience into this level yet.';
-  const old=soul.cur;
-  player.xp-=lost;soul.cur={z:zoneId,x:Math.round(player.x),y:Math.round(player.y),xp:lost};saveSoul();save();soul.bornT=time;
+  const s={z:zoneId,x:Math.round(player.x),y:Math.round(player.y),xp:lost,bornT:time};
+  if(soul.list.length>=SOUL_MAX){const o=soul.list.shift();s.xp+=o.xp} // safety cap: the oldest soul joins the new one
+  player.xp-=lost;soul.list.push(s);
+  const first=!soul.told;soul.told=1;saveSoul();save();
+  if(first){if(tip)tip.textContent=SOUL_TIP;log(SOUL_TIP,'#b0d8ff','main')}
   log('Your soul stays where you fell, holding '+lost+' experience. Walk back and touch it to get it back.','#b0d8ff','main');
-  if(old)log('Your old soul fades away, and its '+old.xp+' experience with it.','#9aa');
-  netSoul(null,0,1);
-  return 'Your soul stays where you fell (−'+lost+' XP). Touch it to get it back.'+(old?' Your old soul faded (−'+old.xp+' XP).':'');
+  const n=soul.list.length;if(n>1)log('You have '+n+' souls waiting. Each one keeps its own experience.','#b0d8ff');
+  netSoul(null,null,s);
+  return 'Your soul stays where you fell (−'+lost+' XP). Touch it to get it back.'+(n>1?' Souls waiting: '+n+'.':'');
 }
-// Every tick: walk into your soul (alive, same area) and it's yours again: the XP comes back and it rushes into you.
-function soulTick(){const s=soul.cur;if(!s||player.dead>0||s.z!==zoneId)return; // never true in the sim (testing grounds)
-  if(Math.hypot(player.x-s.x,player.y-s.y)>SOUL_TOUCH)return;
-  soul.cur=null;saveSoul();player.xp+=s.xp;save();
-  soulPickFx(s.x,s.y,player,1);
-  floatText(player.x,player.y-30,'+'+s.xp+' xp','#b0d8ff',true);log('You take back your soul. '+s.xp+' experience returns.','#b0d8ff','main');
-  netSoul(null,1);levelUps()}
-// A soul left inside a dungeon moves to the dungeon's door outside once that run is over (you're outside it, or a fresh run
+// Every tick: walk into one of your souls (alive, same area) and it's yours again: its XP comes back and it rushes into you.
+function soulTick(){if(!soul.list.length||player.dead>0)return; // never true in the sim (testing grounds)
+  for(let i=soul.list.length-1;i>=0;i--){const s=soul.list[i];
+    if(s.z!==zoneId||Math.hypot(player.x-s.x,player.y-s.y)>SOUL_TOUCH)continue;
+    soul.list.splice(i,1);saveSoul();player.xp+=s.xp;save();
+    soulPickFx(s.x,s.y,player,1);
+    floatText(player.x,player.y-30,'+'+s.xp+' xp','#b0d8ff',true);
+    log('You take back your soul. '+s.xp+' experience returns.'+(soul.list.length?' Souls still waiting: '+soul.list.length+'.':''),'#b0d8ff','main');
+    netSoul(null,s);levelUps();return} // one per tick: two souls on one spot come back a moment apart, each with its own rush
+}
+// Souls left inside a dungeon move to the dungeon's door outside once that run is over (you're outside it, or a fresh run
 // just started). fresh: enterZone rebuilt the dungeon. A soul in an area that no longer exists is let go.
-function soulSettle(fresh){const s=soul.cur;if(!s)return;const k=AREA_OF[s.z];
-  if(!k||!MAPS[k]){soul.cur=null;saveSoul();return}
-  if(!MAPS[k].instance)return;const A=curArea();if(A&&A.instance&&!fresh)return; // still in the same run
-  const d=instanceDoor(k),B=d&&AREA_OF[d.z]&&buildArea(AREA_OF[d.z]),ex=B&&B.exits.find(e=>e.to===d.from),p=ex&&areaSpot(B,ex);if(!p)return;
-  s.z=d.z;s.x=Math.round(p.x);s.y=Math.round(p.y);saveSoul();netSoul();
-  log('Your soul drifts out of the dungeon and waits by its door.','#b0d8ff')}
+function soulSettle(fresh){if(!soul.list.length)return;let moved=0,gone=0;const A=curArea();
+  soul.list=soul.list.filter(s=>{const k=AREA_OF[s.z];if(!k||!MAPS[k]){gone=1;return false}
+    if(!MAPS[k].instance||(A&&A.instance&&!fresh))return true; // not in a dungeon, or still in the same run
+    const d=instanceDoor(k),B=d&&AREA_OF[d.z]&&buildArea(AREA_OF[d.z]),ex=B&&B.exits.find(e=>e.to===d.from),p=ex&&areaSpot(B,ex);if(!p)return true;
+    s.z=d.z;s.x=Math.round(p.x);s.y=Math.round(p.y);moved++;return true});
+  if(!moved&&!gone)return;saveSoul();netSoul();
+  if(moved)log((moved>1?'Your souls drift':'Your soul drifts')+' out of the dungeon and '+(moved>1?'wait':'waits')+' by its door.','#b0d8ff')}
 
 // Pet orders (v0.34, owner): Attack sends the pet at your target, even one that isn't fighting you yet (so it can pull),
 // and lets it pick its own fights again. Back off pulls it out and keeps it out until you press Attack.

@@ -23,7 +23,7 @@ SCENES={
   player.xp=Math.round(need(player.lvl)/2);playerDie({def:{name:'a rat'}});
   for(let i=0;i<75;i++)shot();
   P.dead=0;P.hp=maxHP(P.lvl);P.x=sx+62;P.y=sy+3;P.dir=-1;P.tx=sx;P.ty=sy;
-  let n=0;while(n<200&&(soul.cur||soul.fx.length)){shot();n++}for(let i=0;i<14;i++)shot();
+  let n=0;while(n<200&&(soul.list.length||soul.fx.length)){shot();n++}for(let i=0;i<14;i++)shot();
   return {shots:out,cams:cams,cx:sx+26,cy:sy}''',
 # Another player (a stand-in warrior, id g1) beside you: they fall, their soul rises faintly; they come back and take it.
 'faint':PRE+'''net.state='on';const p={id:'g1',net:1,name:'Ash',cls:'warrior',x:sx+30,y:sy,tx:sx+30,ty:sy,dir:-1,walk:0,z:zoneId,hp:100,mhp:100,lv:9,heardT:nowS(),pets:[]};

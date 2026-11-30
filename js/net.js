@@ -144,7 +144,7 @@ function netLocalOpen(){const ch=new BroadcastChannel('ashfen-net-'+net.code);ne
 function hostWelcome(L){L.heardT=nowS();try{L.send({t:'welcome',id:L.id,f:'h'})}catch(e){}
   if(net.state!=='on')netOpened();else{netHello(L.id);netSendState()}}
 function netOpened(){if(net.state==='rejoin'){log('Group: back in the game.','#9fd8ff');banner('Reconnected','Playing together again')}net.lostT=0;net.state='on';net.step='';net.knock=false;net.heardT=nowS();net.quiet=false;net.err='';netHello();netSendState();netStatus()}
-function netHello(to){const d={t:'hi',name:netName(),cls:CLS,v:GAME_V};if(to)netTo(to,d);else netSend(d);if(soul.cur)netSoul(to)} // then your soul, if you have one out
+function netHello(to){const d={t:'hi',name:netName(),cls:CLS,v:GAME_V};if(to)netTo(to,d);else netSend(d);if(soul.list.length)netSoul(to)} // then your souls, if you have any out
 /* ---------- Routing ---------- */
 // netSend: to everyone (a guest sends to the host, which passes it on when it's for everyone). netTo: to one player.
 function netSend(d){if(net.state!=='on'&&d.t!=='hi'&&d.t!=='bye')return;d.f=net.myId;
@@ -208,7 +208,8 @@ function peerUpsert(d){const id=d.f;if(!id||id===net.myId)return null;const cls=
   if(known&&zoneChanged&&p.z){log('Group: '+p.name+(d.z===zoneId?' is here with you.':' went to '+(zoneName(d.z)||'another area')+'.'),'#9fd8ff');netStatus()}
   if(net.role==='host'&&wasHere&&zoneChanged)netAllyDown(id); // left your area: your monsters forget them
   p.z=d.z;p.tx=d.x;p.ty=d.y;if(zoneChanged||Math.hypot(p.x-d.x,p.y-d.y)>48){p.x=d.x;p.y=d.y} // a jump (new area, a blink): snap instead of sliding
-  if(d.dead&&!p.dead&&net.role==='host')netAllyDown(id); // down: monsters on them go home (unless someone else is fighting them)
+  if(d.dead&&!p.dead&&net.role==='host')netAllyDown(id);
+  if(!d.dead)p.deadT=null;else if(!p.dead)p.deadT=known&&wasHere&&!zoneChanged?time:-99; // when they fell (js/anim.js deathDraw): seen falling here, else already lying // down: monsters on them go home (unless someone else is fighting them)
   p.hid=!!d.hid;p.fd=+d.fd||0;p.fdStill=p.fd===2; // a Monk lying in Feign Death (2: Still Water, perfectly still; js/anim.js monkLie)
   p.dir=d.d<0?-1:1;p.moving=!!d.m;p.sit=!!d.sit;p.dead=!!d.dead;p.hp=d.hp;p.mhp=d.mhp||1;p.lv=d.lv;p.w=d.w&&ITEMS[d.w]?d.w:'';p.cast=d.c&&typeof d.c==='object'?d.c:null;
   if(p.cast){const t0=time-Math.max(0,+p.cast.e||0);if(p.castT0==null||Math.abs(p.castT0-t0)>0.25)p.castT0=t0}else p.castT0=null; // when their cast started (their cast hold's raise and wobble, js/anim.js)
@@ -232,7 +233,7 @@ function netSendState(){const p=player,moving=p.tx!==null||joy.active||(settings
     c:p.cast&&!p.cast.a.melee?{n:p.cast.a.name,col:p.cast.a.col,p:Math.min(1,p.cast.time/p.cast.a.cast),e:Math.round(p.cast.time*100)/100,ai:castAimed(p.cast.a)?1:0,su:castSu(p.cast.a),L:p.cast.a.cast}:0})} // e, ai, su, L: seconds in, aimed (offensive) or not, su 1 summon wave, 2 buff hold (older versions ignore it), and the whole cast time, for the cast hold others see
 function netMsg(d){
   if(d.t==='hi'){const first=!peers.get(d.f),p=peerUpsert(d);if(!p)return;
-    if(first){log('Group: '+p.name+' ('+(CLASSES[d.cls]?CLASSES[d.cls].name:d.cls)+') joined. Say hi from Menu → Group.','#9fd8ff');banner('Playing together',p.name+' is here');if(soul.cur)netSoul(d.f)} // a newcomer sees your soul too
+    if(first){log('Group: '+p.name+' ('+(CLASSES[d.cls]?CLASSES[d.cls].name:d.cls)+') joined. Say hi from Menu → Group.','#9fd8ff');banner('Playing together',p.name+' is here');if(soul.list.length)netSoul(d.f)} // a newcomer sees your souls too
     if(d.v!==GAME_V)log('Group: '+p.name+' is on v'+d.v+', you are on v'+GAME_V+'. Both reload the page so you match.','#ffd27a');netStatus();return}
   if(d.t==='s'){peerUpsert(d);return}
   if(authIn(d)||mirrorIn(d)||partyIn(d))return;
@@ -688,15 +689,23 @@ function charmBack(d,by){const c=hostCharmed.get(d.i);if(!c||c.by!==by)return;ho
 function charmFreeAll(by){hostCharmed.forEach((c,nid)=>{if(by&&c.by!==by)return;hostCharmed.delete(nid);if(c.z===zoneId)charmRestore(c,0)})}
 
 /* ---------- Death souls (owner, Nov 29; the rules are in js/combat.js) ----------
-   Your soul goes out to everyone when it appears, moves (to a dungeon's door) or is taken back, and to anyone who joins:
-   {t:'soul', z, x, y} while it's out, {t:'soul', z:''} once it's gone (pk:1 = taken back, so the others see the pickup).
-   Each player's soul is kept on their own entry by id (p.soul), never "the partner", and shows faintly to everyone else
-   for SOUL_SEEN seconds. Older versions don't know 'soul': netMsg drops messages it doesn't know, so they simply ignore it. */
-function netSoul(to,pk,born){if(net.state!=='on'||simState.busy)return;const s=soul.cur,d=s?{t:'soul',z:s.z,x:s.x,y:s.y}:{t:'soul',z:''};if(s&&born)d.b=1; // b: just died (it rises for them too)
- 
-  if(!s&&pk)d.pk=1;if(to)netTo(to,d);else netSend(d)}
-function soulIn(p,d){const q=p.soul;
-  if(typeof d.z==='string'&&AREA_OF[d.z]&&isFinite(+d.x)&&isFinite(+d.y)){p.soul={z:d.z,x:Math.round(+d.x),y:Math.round(+d.y),at:time,born:!!d.b};return}
-  // Gone: taken back (the pickup plays, faintly, if you're there to see it) or simply cleared.
-  if(d.pk&&q&&q.z===zoneId&&peerHere(p)&&time-q.at<SOUL_SEEN)soulPickFx(q.x,q.y,p,SOUL_FX.faint);
-  p.soul=null}
+   Your souls go out to everyone whenever the list changes (a new one, one moved to a dungeon's door, one taken back) and to
+   anyone who joins: {t:'soul', l:[[z,x,y],...]} is every soul you have out (empty: none). b:[z,x,y] = that one just rose
+   (it rises for them too); pk:[z,x,y] = that one was just taken back (they see the pickup). Owner, Nov 29 late: every soul
+   is kept, so a player can have several.
+   Each player's souls are kept on their own entry by id (p.souls), never "the partner"; each shows faintly to everyone else
+   for SOUL_SEEN seconds, and while any are out a small soul shows by the player's name (render.js), so others know they
+   could help them back. z,x,y alone (the newest soul) is still sent for v0.262-0.267 phones, which knew one soul. */
+function netSoul(to,picked,born){if(net.state!=='on'||simState.busy)return;const L=soul.list,one=q=>[q.z,q.x,q.y],last=L[L.length-1];
+  const d={t:'soul',l:L.map(one),z:last?last.z:'',x:last?last.x:0,y:last?last.y:0};
+  if(born)d.b=one(born);if(picked)d.pk=one(picked);if(to)netTo(to,d);else netSend(d)}
+function soulIn(p,d){const old=p.souls||[],ok=a=>Array.isArray(a)&&typeof a[0]==='string'&&AREA_OF[a[0]]&&isFinite(+a[1])&&isFinite(+a[2]);
+  const same=(q,a)=>q.z===a[0]&&q.x===Math.round(+a[1])&&q.y===Math.round(+a[2]);
+  // An older phone sends one soul as z,x,y (z '' = none); a newer one sends the list.
+  const L=Array.isArray(d.l)?d.l.filter(ok).slice(0,SOUL_MAX):typeof d.z==='string'&&d.z?[[d.z,d.x,d.y]].filter(ok):[];
+  const bornHere=a=>d.b&&ok(d.b)&&same({z:a[0],x:Math.round(+a[1]),y:Math.round(+a[2])},d.b);
+  // A soul already known keeps its own clock (so it still fades out after SOUL_SEEN); a new one starts now.
+  p.souls=L.map(a=>{const k=old.find(q=>same(q,a));return k&&!bornHere(a)?k:{z:a[0],x:Math.round(+a[1]),y:Math.round(+a[2]),at:time,born:!!bornHere(a)}});
+  // Taken back: the pickup plays, faintly, if you're there to see it. (An older phone only says pk:1 with no spot.)
+  const pk=ok(d.pk)?old.find(q=>same(q,d.pk)):d.pk&&old.length&&!L.length?old[old.length-1]:null;
+  if(pk&&pk.z===zoneId&&peerHere(p)&&time-pk.at<SOUL_SEEN)soulPickFx(pk.x,pk.y,p,SOUL_FX.faint)}

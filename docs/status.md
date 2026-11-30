@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.269** (Nov 29, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.270** (Nov 29, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
@@ -14,11 +14,12 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
 | **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | v0.269 **night batch** (6 helpers): spell detail card (Menu → Spells tap, Skills "details") + `docs/spells.md` (every spell's numbers for math), spells hidden until learned then auto-placed on the bar, Freeze interrupts casts, Gnawbone's rats faster, guests see enemy wind-ups + peer pose crash fixed, Firefox looks without pixel read-back, push.sh fixes clashing versions and status.md clashes. **Next:** Skeleton King mechanics after Art card S; owner's v0.269 test notes. **Back burner (owner):** balance (level 10+ picks, Gnawbone vs level 5–6 kiting casters). Waiting on owner: two-phone test, timed climb, borders walk. Parked: items, skill tree build, optimization, server |
-| **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | v0.267 Magician casts exactly like the Necromancer (no tilt); v0.262 death souls + enemy attack timing. **Next (board Art A–D):** (A) one shared player death fall, soul rises from the body; (B) Greyfang love pass (bite in place, legs down, maybe slower); (C) showcase questions next to their clips; (D) remove what's above the other player's health bar in the faint-soul view. Then north/south horses. |
+| **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | v0.270 Art round (5 helpers): Skeleton King head-off + bats **draft** (`?kinghead`, `?kinghead=2`), shared player death fall, Greyfang bites in place (`?gfslow`), souls kept as a list + first-soul line + soul by other players' names (souls still from level 6), showcase questions under their clips. **Waiting on owner:** ~20 questions on the Art lane showcase (King ending, fall, Greyfang take, soul cap/line/names). **Then:** owner's answers, then north/south horses; Code wires the King's bats after he picks an ending. |
 | **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | v0.268 **monster sounds round 1**: rats, wolves, skeletons notice you (heard off-screen) and die with their own sound; owner to answer 4 questions on the Sound showcase. **Order (owner):** other monster families → loot → spell casts → unique ability hits (backlog) → ambience, big moments, music. Parked: footsteps |
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him | **Order (owner, Nov 29):** animations + final balance pass first, playthrough after (sims stand in for playing every class). **Waiting for his playtest:** playthrough, timed climb, two-phone test, borders walk, wizard's lines. **Waiting for his OK:** Art's 3 v0.253 cast-hold questions, Sound's 4 round-4 questions (Ranger throws OK'd Nov 29 late). **Showcase video draft 4 in progress** (brief: `docs/research/showcase.md`). After Zone 1: fight clips with bot captions (backlog), UI pass |
 
 ## Last shipped (Nov 28–29)
+- v0.270 Art round: Skeleton King head/bats draft, one death fall for everyone (soul rises from the body), Greyfang bites in place, every soul kept + first-soul line + soul by names, showcase questions under clips
 - v0.268 sound: monster sounds round 1 (rats, wolves, skeletons notice you and die); other players' hits audible again
 - v0.269 Code night batch: spell detail card + docs/spells.md, spells hidden until learned / auto-placed on the bar, Freeze interrupts casts, faster Gnawbone rats, guest wind-ups, Firefox looks, push.sh version + status.md clash fixes
 - v0.266 sound: hits done (last pass: blunt into phone range); next monster sounds

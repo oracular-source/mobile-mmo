@@ -23,3 +23,4 @@ Every asset in the game is listed here with its source and license.
 | Teaser video soundtrack (`tools/teaser/music.py`, synthesized from sine waves and noise; not in the game) | Made for this project (Claude, Nov 21) | Original |
 | `js/data/weapons.js` (weapon looks, all types and tiers) | Made by us (Claude, from the owner-approved draft 4) | Original |
 | PeerJS 1.5.4 (multiplayer connection library, `js/net.js` loads it from unpkg.com only when you tap Host or Join; not stored in the repo) | PeerJS contributors, https://peerjs.com | MIT licence (code, not art) |
+| Skeleton King head-off/bats-out draft frames and the bat (`js/data/king_fx.js`, drawn by `tools/king_bats_draft.py`, played by `js/kinghead.js`) (draft, v0.268) | Made for this game (Claude, Nov 29) | Original |

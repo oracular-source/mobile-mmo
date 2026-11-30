@@ -1,0 +1,16 @@
+[
+ {"file":"v0.268-death-fall-warrior.gif","title":"Death fall: Warrior","version":"v0.268","date":"2026-11-29","tag":"animation","lane":"animation",
+  "note":"New shared death fall (same for all 14 classes): knocked back, knees buckle, tips backward, lands flat with a puff of dust, lies still until you respawn. The soul now rises out of the body after the fall instead of out of the ground. True speed; the red tint is the game's own death screen.",
+  "ask":["Does the fall read as dying (not tripping or sitting down)?","Is the speed right (about 0.4 s to hit the ground), or should it be slower and heavier?"]},
+ {"file":"v0.268-death-fall-wizard.gif","title":"Death fall: Wizard","version":"v0.268","date":"2026-11-29","tag":"animation","lane":"animation",
+  "note":"Same fall, built from the Wizard's own picture (hat, robe and staff all come along).",
+  "ask":["Lying flat is the standing picture turned on its back (every pixel kept). Does it read as a body on the ground, or would you like a flatter, hand-drawn side-on lie like the Monk's Feign Death (more work, one per class)?"]},
+ {"file":"v0.268-death-fall-monk.gif","title":"Death fall: Monk","version":"v0.268","date":"2026-11-29","tag":"animation","lane":"animation",
+  "note":"The Monk dies with the shared fall; his Feign Death roll stays its own move."},
+ {"file":"v0.268-death-fall-ranger.gif","title":"Death fall: Ranger","version":"v0.268","date":"2026-11-29","tag":"animation","lane":"animation",
+  "note":"Same fall for the Ranger. The soul waits for the body to land, then rises up out of the chest and settles into its hover.",
+  "ask":["The soul rises out of the chest and then hovers over the body until you respawn. Good, or should it drift a step off the body once it's up?"]},
+ {"file":"v0.268-death-fall-peer.gif","title":"Death fall: what other players see","version":"v0.268","date":"2026-11-29","tag":"animation","lane":"animation",
+  "note":"Filmed from a Druid's phone: another player (a Warrior) dies beside you. Same fall, the body stays lying where they fell, and their faint soul rises out of it. Before this, other players simply vanished when they died.",
+  "ask":["Should another player's body fade a little (like their faint soul) so it's clear they're not lying in Feign Death?"]}
+]

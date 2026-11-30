@@ -3,6 +3,206 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.270",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "tag": "Animation: Skeleton King bats (draft)",
+   "file": "v0.270-king-tellrip.gif",
+   "title": "Skeleton King: the tell and the head rip",
+   "note": "At half health he lets go of his planted sword, grabs his skull with both hands, his eye-fire flares and violet light leaks between his ribs (the bats stirring inside) while he shudders, about 1.3 s. Then he lifts the head off, raises it overhead and drops it into his left hand; bats burst out of the open neck.",
+   "ask": [
+    "Is the tell clear enough to see coming (hands to the head, glowing ribs, shudder, about 1.3 s)? Longer or shorter?",
+    "Does the head rip read?"
+   ]
+  },
+  {
+   "version": "v0.270",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "tag": "Animation: Skeleton King bats (draft)",
+   "file": "v0.270-king-bats.gif",
+   "title": "Skeleton King: bats pour out and swoop at you",
+   "note": "8 bats (draft number; Code sets the real count) burst up out of his neck, fan out and swoop round you in loops for about 3 s, then fly back into him one by one. He stands headless meanwhile, holding his head by the crown, its eyes still burning; his neck glows.",
+   "ask": [
+    "Do the bats read as bats at game zoom?",
+    "Swarm size: about right, fewer, or more?"
+   ]
+  },
+  {
+   "version": "v0.270",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "tag": "Animation: Skeleton King bats (draft)",
+   "file": "v0.270-king-attack.gif",
+   "title": "Skeleton King: headless attack",
+   "note": "His own greatsword swing with the head off: same wind-up and timing as today, the head hanging from his left hand, the bats swooping round you.",
+   "ask": [
+    "Headless with the head in his hand: does that read, or would you rather he held it under his arm or up high?"
+   ]
+  },
+  {
+   "version": "v0.270",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "tag": "Animation: Skeleton King bats (draft)",
+   "file": "v0.270-king-end1.gif",
+   "title": "Ending 1: the head goes back on",
+   "note": "The bats swarm back into his neck, he lifts the head with both hands and sets it back on; his eye-fire flashes white as it settles, then he's his normal self."
+  },
+  {
+   "version": "v0.270",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "tag": "Animation: Skeleton King bats (draft)",
+   "file": "v0.270-king-end2.gif",
+   "title": "Ending 2: he fights on carrying his head",
+   "note": "The bats swarm back in but he keeps the head in his hand and fights on headless for the rest of the fight.",
+   "ask": [
+    "Which ending: 1 (head back on) or 2 (fights on carrying it)?"
+   ]
+  },
+  {
+   "version": "v0.270",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "tag": "Animation: Skeleton King bats (draft)",
+   "file": "v0.270-king-bat-flap.gif",
+   "title": "The bat (close-up, true speed)",
+   "note": "One bat for both: left the King's swarm bat (violet eyes, his eye-fire), right the crypt bat as a normal mob (red eyes). 9x6 pixels, seen from the front: two ear points, two eyes, wide wings with a jagged bottom edge, a white fang; a 6-step flap.",
+   "ask": [
+    "Crypt bats: red eyes like other monsters, or violet like the King's?"
+   ]
+  },
+  {
+   "file": "v0.270-death-fall-warrior.gif",
+   "title": "Death fall: Warrior",
+   "version": "v0.270",
+   "date": "2026-11-29",
+   "tag": "animation",
+   "lane": "animation",
+   "note": "New shared death fall (same for all 14 classes): knocked back, knees buckle, tips backward, lands flat with a puff of dust, lies still until you respawn. The soul now rises out of the body after the fall instead of out of the ground. True speed; the red tint is the game's own death screen.",
+   "ask": [
+    "Does the fall read as dying (not tripping or sitting down)?",
+    "Is the speed right (about 0.4 s to hit the ground), or should it be slower and heavier?"
+   ]
+  },
+  {
+   "file": "v0.270-death-fall-wizard.gif",
+   "title": "Death fall: Wizard",
+   "version": "v0.270",
+   "date": "2026-11-29",
+   "tag": "animation",
+   "lane": "animation",
+   "note": "Same fall, built from the Wizard's own picture (hat, robe and staff all come along).",
+   "ask": [
+    "Lying flat is the standing picture turned on its back (every pixel kept). Does it read as a body on the ground, or would you like a flatter, hand-drawn side-on lie like the Monk's Feign Death (more work, one per class)?"
+   ]
+  },
+  {
+   "file": "v0.270-death-fall-monk.gif",
+   "title": "Death fall: Monk",
+   "version": "v0.270",
+   "date": "2026-11-29",
+   "tag": "animation",
+   "lane": "animation",
+   "note": "The Monk dies with the shared fall; his Feign Death roll stays its own move."
+  },
+  {
+   "file": "v0.270-death-fall-ranger.gif",
+   "title": "Death fall: Ranger",
+   "version": "v0.270",
+   "date": "2026-11-29",
+   "tag": "animation",
+   "lane": "animation",
+   "note": "Same fall for the Ranger. The soul waits for the body to land, then rises up out of the chest and settles into its hover.",
+   "ask": [
+    "The soul rises out of the chest and then hovers over the body until you respawn. Good, or should it drift a step off the body once it's up?"
+   ]
+  },
+  {
+   "file": "v0.270-death-fall-peer.gif",
+   "title": "Death fall: what other players see",
+   "version": "v0.270",
+   "date": "2026-11-29",
+   "tag": "animation",
+   "lane": "animation",
+   "note": "Filmed from a Druid's phone: another player (a Warrior) dies beside you. Same fall, the body stays lying where they fell, and their faint soul rises out of it. Before this, other players simply vanished when they died.",
+   "ask": [
+    "Should another player's body fade a little (like their faint soul) so it's clear they're not lying in Feign Death?"
+   ]
+  },
+  {
+   "version": "v0.270",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "tag": "Animation: Greyfang",
+   "file": "v0.270-greyfang-bite-before.gif",
+   "title": "Greyfang's bite before (v0.267)",
+   "note": "Today's bite at true speed, for comparison: he rears up on his hind legs and springs in, and the snap is over in about an eighth of a second."
+  },
+  {
+   "version": "v0.270",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "tag": "Animation: Greyfang",
+   "file": "v0.270-greyfang-bite.gif",
+   "title": "Greyfang's new bite (in the game now)",
+   "note": "Legs down the whole time, no rear-up. He coils back low, then his jaws gape wide (a second wind-up frame you can see coming), lunges in low and clamps his jaws shut on your face, holding a beat. Wind-up 0.62 s, bite held 0.16 s (was 0.08).",
+   "ask": [
+    "Does the new bite read now?",
+    "Legs down, a low lunge with the jaws clamping on your head: is that the look you wanted?"
+   ]
+  },
+  {
+   "version": "v0.270",
+   "date": "2026-11-29",
+   "lane": "animation",
+   "tag": "Animation: Greyfang",
+   "file": "v0.270-greyfang-bite-slower.gif",
+   "title": "Greyfang's new bite, slower take",
+   "note": "The same frames, a little slower: wind-up 0.78 s, lunge 0.08 s, jaws held 0.22 s. Try it in game with ?gfslow on the address. Only Greyfang changes; his hits still land at the same moment.",
+   "ask": [
+    "Normal take or this slower one?"
+   ]
+  },
+  {
+   "file": "v0.270-soul-two.gif",
+   "lane": "animation",
+   "tag": "Death soul",
+   "title": "Death souls: die twice, keep both",
+   "version": "v0.270",
+   "date": "2026-11-29",
+   "note": "Real game, crossroads, level 9. You die, get up, walk on and die again before going back: both souls stay, each with its own XP and its own small light (no more replacing). Walking back you take each one, a moment apart, each with its own rush.",
+   "ask": [
+    "Keeping every soul: the safety cap is 20 souls (past that, the oldest one's XP joins the new soul, so nothing is ever lost). OK, or a smaller cap?"
+   ]
+  },
+  {
+   "file": "v0.270-soul-tip.gif",
+   "lane": "animation",
+   "tag": "Death soul",
+   "title": "First soul: the one-time line",
+   "version": "v0.270",
+   "date": "2026-11-29",
+   "note": "Your first death that leaves a soul (level 6 and up) adds a pale-blue line to the death panel, once per character: \"You lost your soul. Go back to where you fell to reclaim it.\" It also goes in the chat log. Players who already had a soul before this update don't see it.",
+   "ask": [
+    "Is the wording right, or do you want it shorter?"
+   ]
+  },
+  {
+   "file": "v0.270-soul-mark.gif",
+   "lane": "animation",
+   "tag": "Death soul",
+   "title": "A little soul by another player's name",
+   "version": "v0.270",
+   "date": "2026-11-29",
+   "note": "What was above the other player's health bar in the last clip was their name, \"Ash\": the clip tool squashed it into a smudge. Now filmed so it reads. While they have a soul (XP) on the ground, a little soul hangs right of their name (same flicker, a little see-through), so you know you could help them back. It goes away once they take their soul back.",
+   "ask": [
+    "That smudge was the player's name. Keep the name over other players (now readable), or hide it?",
+    "Little soul by the name: right size and brightness?"
+   ]
+  },
+  {
    "version": "v0.267",
    "date": "2026-11-29",
    "lane": "animation",
@@ -29,7 +229,8 @@
    "note": "Answer in chat.",
    "ask": [
     "The Magician now stands, summons, buffs and attacks with his scepter exactly like the Necromancer's staff (no tilt). Right?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.262",
@@ -132,259 +333,6 @@
     "Magician's summon: scepter upright the whole way now, like the Necromancer. Right?",
     "Death soul in the game: does it read the way you wanted, and is the faint one for other players right now?",
     "Enemy attack timing: does the longer wind-up feel right on enemies too?"
-   ],
-   "answered": true
-  },
-  {
-   "file": "v0.260-cast-summon-magician-upright.gif",
-   "title": "Magician: Summon Earth, scepter upright the whole way",
-   "version": "v0.260",
-   "date": "2026-11-29",
-   "tag": "Animation: cast hold",
-   "lane": "animation",
-   "note": "Left v0.259, right new: the scepter now stays straight up from the raise, through the side-to-side wave, into the lift with the flare and back down, like the Necromancer's staff. His offensive casts keep the tilted hold."
-  },
-  {
-   "title": "Art round v0.260: question",
-   "version": "v0.260",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Answer in chat.",
-   "ask": [
-    "Magician's summon: scepter upright the whole way now, like the Necromancer. Right?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.257",
-   "date": "2026-11-29",
-   "lane": "animation",
-   "tag": "Animation: cast hold",
-   "file": "v0.257-cast-summon-magician-upright.gif",
-   "title": "Magician: Summon Earth, scepter upright for the summon wave",
-   "note": "Left v0.253 (the scepter tilted at 45° while waving), right new: the scepter stands straight up and sways side to side in front of him, like the Necromancer's staff (upright = defensive). His other casts keep the 45° hold."
-  },
-  {
-   "version": "v0.257",
-   "date": "2026-11-29",
-   "lane": "animation",
-   "tag": "Animation",
-   "title": "Art round v0.257: question",
-   "note": "Answer in chat.",
-   "ask": [
-    "Magician's summon now holds the scepter straight up while it sways. Right?",
-    "Death soul (take B): should other players' souls look as faint as the draft (40% see-through, no ground light), or dimmer or brighter?",
-    "Attack timing is now on for everyone. Do enemies next (same long wind-up, fast strike, short beat)?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.254",
-   "date": "2026-11-29",
-   "tag": "Draft: attack timing (?atkt)",
-   "lane": "animation",
-   "file": "v0.254-atkt-warrior.gif",
-   "title": "Warrior: attack timing draft",
-   "note": "Left today, right new: a longer wind-up, a quick strike and a short beat on the hit; the number appears as the sword lands. About 22% longer (0.23 to 0.28 s). Damage unchanged."
-  },
-  {
-   "version": "v0.254",
-   "date": "2026-11-29",
-   "tag": "Draft: attack timing (?atkt)",
-   "lane": "animation",
-   "file": "v0.254-atkt-paladin.gif",
-   "title": "Paladin: attack timing draft",
-   "note": "Left today, right new: the mace smash winds up longer, lands fast and holds a beat. About 22% longer. Damage unchanged."
-  },
-  {
-   "version": "v0.254",
-   "date": "2026-11-29",
-   "tag": "Draft: attack timing (?atkt)",
-   "lane": "animation",
-   "file": "v0.254-atkt-shadowknight.gif",
-   "title": "Shadow Knight: attack timing draft",
-   "note": "Left today, right new: the hack winds up longer, strikes fast and holds a beat. About 22% longer. Damage unchanged."
-  },
-  {
-   "version": "v0.254",
-   "date": "2026-11-29",
-   "tag": "Draft: attack timing (?atkt)",
-   "lane": "animation",
-   "file": "v0.254-atkt-shaman.gif",
-   "title": "Shaman: attack timing draft",
-   "note": "Left today, right new: the spear jab pulls back longer, then a quick thrust and a short beat. About 17% longer. Damage unchanged."
-  },
-  {
-   "version": "v0.254",
-   "date": "2026-11-29",
-   "tag": "Draft: attack timing (?atkt)",
-   "lane": "animation",
-   "file": "v0.254-atkt-bard.gif",
-   "title": "Bard: attack timing draft",
-   "note": "Left today, right new: the rapier draws back longer, lunges fast, holds a beat. About 17% longer. Damage unchanged."
-  },
-  {
-   "version": "v0.254",
-   "date": "2026-11-29",
-   "tag": "Draft: attack timing (?atkt)",
-   "lane": "animation",
-   "file": "v0.254-atkt-cleric.gif",
-   "title": "Cleric: attack timing draft",
-   "note": "Left today, right new: the mace swat winds up longer, then a quick swing and a short beat. About 14% longer. Damage unchanged."
-  },
-  {
-   "version": "v0.254",
-   "date": "2026-11-29",
-   "tag": "Draft: attack timing (?atkt)",
-   "lane": "animation",
-   "file": "v0.254-atkt-rogue.gif",
-   "title": "Rogue (Backstab): attack timing draft",
-   "note": "Left today, right new: Backstab gets a slightly longer wind-up and a short beat, still snappy (+3%). The double Stab keeps its timing. Damage unchanged."
-  },
-  {
-   "version": "v0.254",
-   "date": "2026-11-29",
-   "tag": "Draft: attack timing (?atkt)",
-   "lane": "animation",
-   "file": "v0.254-atkt-monk.gif",
-   "title": "Monk (punches): attack timing draft",
-   "note": "Left today, right new: punches pull back a little longer and snap out, still the quickest (+4%). Special moves keep their timing. Damage unchanged."
-  },
-  {
-   "version": "v0.254",
-   "date": "2026-11-29",
-   "tag": "Draft",
-   "lane": "animation",
-   "title": "Attack timing: your call",
-   "note": "Try it in the game: add ?atkt to the address.",
-   "ask": [
-    "Does the longer wind-up make the hits feel weightier?",
-    "Is the beat on the hit short enough?",
-    "Go live for all these classes, then do enemies next?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.253",
-   "date": "2026-11-29",
-   "tag": "Animation: cast hold",
-   "lane": "animation",
-   "file": "v0.253-cast-summon-necro.gif",
-   "title": "Necromancer: Raise Bones, the summon wave",
-   "note": "Left today (quick up-and-down shake), right new: a slow side-to-side wave, the staff hand stepping one pixel out in front of the body and back every 0.35 s, steady glow, then the flare."
-  },
-  {
-   "version": "v0.253",
-   "date": "2026-11-29",
-   "tag": "Animation: cast hold",
-   "lane": "animation",
-   "file": "v0.253-cast-summon-buff-magician.gif",
-   "title": "Magician: Summon Earth (summon wave), then Flame Shield (buff hold)",
-   "note": "Left today, right new. The summon waves side to side with the scepter in front of him; the buff goes straight up and just holds, no shake, then buffs."
-  },
-  {
-   "version": "v0.253",
-   "date": "2026-11-29",
-   "tag": "Animation: cast hold",
-   "lane": "animation",
-   "file": "v0.253-cast-heal-buff-cleric.gif",
-   "title": "Cleric: Greater Heal (unchanged), then Aura (buff hold)",
-   "note": "Left today, right new. The heal keeps its slow up-and-down shake and glow pulse; the buff (shown with a 1.5 s cast for the look) goes straight up and holds still."
-  },
-  {
-   "version": "v0.253",
-   "date": "2026-11-29",
-   "tag": "Animation: cast hold",
-   "lane": "animation",
-   "file": "v0.253-cast-offensive-buff-wizard.gif",
-   "title": "Wizard: Fireball (unchanged), then Mana Shield (buff hold)",
-   "note": "Left today, right new. Offensive casts stay aimed with the fast shake-hold-shake; the instant Mana Shield now pops straight up and holds a beat instead of shaking."
-  },
-  {
-   "version": "v0.253",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "title": "Art round v0.253: question",
-   "note": "Answer in chat.",
-   "ask": [
-    "Summons now wave slowly side to side, the staff stepping out in front of the body and back. Reads right?",
-    "Buffs go straight up and just hold, then buff (no shake). Feels right?",
-    "All four now read as their own thing (offensive, heal, buff, summon)?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.253",
-   "date": "2026-11-29",
-   "tag": "Draft: death soul",
-   "lane": "animation",
-   "file": "v0.253-soul-wisp.gif",
-   "title": "Death soul, take A: teardrop wisp",
-   "note": "Draft. A small teardrop of pale light: glowing bulb, thin tail flickering above it, soft blue light on the ground. Plays your soul, then how other players see it (faint, slower, no light), then the pickup (it rushes into you, tiny flash, motes rise)."
-  },
-  {
-   "version": "v0.253",
-   "date": "2026-11-29",
-   "tag": "Draft: death soul",
-   "lane": "animation",
-   "file": "v0.253-soul-echo.gif",
-   "title": "Death soul, take B: echo of you",
-   "note": "Draft. A tiny see-through hooded figure with dark eye hollows, its lower half trailing off into a wisp. Same three parts: your soul, other players' faint view, the pickup."
-  },
-  {
-   "version": "v0.253",
-   "date": "2026-11-29",
-   "tag": "Draft: death soul",
-   "lane": "animation",
-   "file": "v0.253-soul-flame.gif",
-   "title": "Death soul, take C: soul-flame",
-   "note": "Draft. A cold blue flame with three flickering tongues and small motes drifting up. Same three parts: your soul, other players' faint view, the pickup."
-  },
-  {
-   "version": "v0.253",
-   "date": "2026-11-29",
-   "tag": "Draft",
-   "lane": "animation",
-   "title": "Death souls: your picks",
-   "note": "Answer in chat.",
-   "ask": [
-    "Which soul: A wisp, B echo of you, or C soul-flame?",
-    "Does the faint one (other players' souls) still read, or should it be dimmer or brighter?",
-    "Is the pickup the right size (quick rush, tiny flash, a few motes)?",
-    "One soul colour for everyone (pale blue-white), or tinted by class colour?"
-   ]
-  },
-  {
-   "version": "v0.253",
-   "date": "2026-11-29",
-   "tag": "Draft: peddler",
-   "lane": "animation",
-   "file": "v0.253-peddler-idle.gif",
-   "title": "Marrow the Peddler: new hat and sack (idle loop)",
-   "note": "Old left, new right. The hat is even on both sides now: rounded top, a dark band, and a red brim 3 pixels out each side (the old brim was lopsided and near-black, so it read as eyebrows). The sack is the same size but a tied pear shape (tuft, rope tie, round bottom) with an outline between it and his leg. Hat tip kept."
-  },
-  {
-   "version": "v0.253",
-   "date": "2026-11-29",
-   "tag": "Draft: peddler",
-   "lane": "animation",
-   "file": "v0.253-peddler-town.gif",
-   "title": "Marrow the Peddler in Town 1, before and after",
-   "note": "Real game in Town 1 at night, true speed, old left, new right. Same spot and size; only the hat and sack change."
-  },
-  {
-   "version": "v0.253",
-   "date": "2026-11-29",
-   "tag": "Draft",
-   "lane": "animation",
-   "title": "Marrow's hat and sack: your call",
-   "note": "Answer in chat.",
-   "ask": [
-    "Does the new hat read as a wide-brimmed traveller's hat now, and does it look even?",
-    "Keep the hat red with a dark band, or try a brown felt hat with a red band?",
-    "Does the sack look right at this size?"
    ],
    "answered": true
   }

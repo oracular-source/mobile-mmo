@@ -16,6 +16,7 @@ function devAct(a){
     if(L<=SOUL_FREE_LV)log('Dev: levels 1-'+SOUL_FREE_LV+' die for free (no soul). Use Level + to reach '+(SOUL_FREE_LV+1)+'.','#ff8a80');
     else if(L<LEVEL_CAP&&player.xp<Math.round(need(L)*SOUL_XP)){player.xp=Math.round(need(L)/2);save();log('Dev: XP set to half the level so the soul has something to hold.','#ff8a80')}
     playerDie({def:{name:'a DEV test'}})}
+  else if(a==='soultip'){soul.told=0;saveSoul();log('Dev: your next death with a soul shows the first-soul line again.','#ff8a80')} // owner's test of the one-time line
   else if(a==='kill'){const t=player.target;if(t&&!t.dead)hitMob(t,t.hp+999,'direct','dev strike');else log('Dev: no target.','#ff8a80')}
   // Loot by rarity (owner, Nov 27): pick the colour you want to test. Every pink for your class, including named and Malrec ones.
   else if(a==='white'){giveItem(pick(COMMONS));saveInv()}
@@ -78,7 +79,7 @@ function renderDev(){
   const sec=(id,title,body)=>'<details data-sec="'+id+'"'+(devOpen[id]?' open':'')+'><summary>'+title+'</summary>'+body+'</details>';
   const g=(...btns)=>'<div class="dgrid">'+btns.join('')+'</div>';
   $('devbox').innerHTML=
-    sec('char','Character',g(b('lvldn','Level −'),b('lvlup','Level +'),b('heal','Full heal'),b('cds','Reset cooldowns'),b('god','God mode'),b('mount','Mount'),b('kill','Kill target'),b('die','Die here (soul test)')))+
+    sec('char','Character',g(b('lvldn','Level −'),b('lvlup','Level +'),b('heal','Full heal'),b('cds','Reset cooldowns'),b('god','God mode'),b('mount','Mount'),b('kill','Kill target'),b('die','Die here (soul test)'),b('soultip','Soul tip again')))+
     sec('loot','Loot',g(b('white','White'),b('gear','Green'),b('rare','Blue'),b('pink','Pink'),b('boss','Skeleton King item'),b('wpns','All my weapons'),b('copper','+500 copper'),b('orbs','+5 orbs')))+
     sec('tp','Teleport',g(b('town','Town 1'),b('cross','Crossroads'),b('tunnel','Rat tunnel'),b('den','Gnawbone den'),b('gy','Graveyard'),b('crypt','Crypt'),b('wolf','Wolfwood'),b('chapel','Chapel'),b('d1','Dungeon 1'),b('prior','Drowned Prior'),b('bell','Bellringer'),b('malrec','Malrec')))+
     // Old Zone (owner, Nov 27): the first build (Gate Road, guards, the first crypt), kept only to compare then and now.

@@ -167,11 +167,15 @@ function castFrame(m){const C=MOB_CAST_IMG[m.def.img];if(!C)return null;
 // length, mobHurtWait). ?eatkt=0 shows the old timing.
 const EATKT=!/[?&]eatkt=0\b/.test(location.search);
 const EATK_T={boss1:[0.81,0.05,0.08,0.16],malrec:[0.63,0.05,0.08,0.14],prior:[0.66,0.05,0.08,0.16],bellringer:[0.73,0.05,0.08,0.15],
-  gnaw:[0.54,0.05,0.08,0.12],greyfang:[0.58,0.05,0.08,0.14],oldscar:[0.33,0.05,0.08,0.11],skel:[0.48,0.05,0.08,0.11],boar:[0.37,0.05,0.08,0.12],ironshell:[0.58,0.05,0.08,0.14],bride:[0.54,0.05,0.08,0.12], // heavy
+  gnaw:[0.54,0.05,0.08,0.12],greyfang:[0.62,0.06,0.16,0.16],oldscar:[0.33,0.05,0.08,0.11],skel:[0.48,0.05,0.08,0.11],boar:[0.37,0.05,0.08,0.12],ironshell:[0.58,0.05,0.08,0.14],bride:[0.54,0.05,0.08,0.12], // heavy
   wolf:[0.31,0.05,0.07,0.11],zealot:[0.39,0.05,0.07,0.13],ashcaller:[0.33,0.05,0.07,0.12],chanter:[0.39,0.05,0.07,0.13],deacon:[0.39,0.05,0.07,0.13],mender:[0.35,0.05,0.07,0.12],
   summoner:[0.33,0.05,0.07,0.12],acolyte:[0.39,0.05,0.07,0.13],brat:[0.51,0.05,0.07,0.12],palerat:[0.51,0.05,0.07,0.12], // mid
   rat:[0.24,0.05,0.06,0.1],crat:[0.24,0.05,0.06,0.1],trat:[0.24,0.05,0.06,0.1],beetle:[0.27,0.05,0.06,0.11],wisp:[0.27,0.05,0.06,0.11],gwisp:[0.29,0.05,0.06,0.12]}; // small
-function mobT(img){return EATKT&&EATK_T[img]||MOB_POSES[img].t}
+// Greyfang love pass (Art, v0.270; owner: the bite looked too fast, the rear-up barely read): legs down, a coil, a gape you
+// can see coming (wind2, the last GF_TELL of the wind-up), a low lunge and the jaws held shut on your face a beat. ?gfslow
+// plays a slightly slower take of his bite only, for comparison. Looks only, like the rest of EATK_T.
+const GF_SLOW=/[?&]gfslow\b/.test(location.search)?[0.78,0.08,0.22,0.2]:null,GF_TELL=0.45;
+function mobT(img){return EATKT&&(img==='greyfang'&&GF_SLOW||EATK_T[img])||MOB_POSES[img].t}
 // How long the number for a melee hit you (or your pet) just took waits: the smear's length when the swing started this
 // very tick, so it pops on the strike frame. Guests get it too (their copy plays the same swing on 'mh').
 function mobHurtWait(m){return m&&m.swAt===time&&m.swT>0?(m.swWait||0):0}
@@ -179,7 +183,7 @@ function poseFrame(m){m.pfL=0;const cf=castFrame(m);if(cf)return cf;const P=MOB_
   if(m.swT>0&&m.rendAt!=null){m.pfL=1;const R=MOB_REND_IMG[m.def.img];let e=time-m.rendAt;for(let i=0;i<R.f.length;i++){if(e<R.t[i])return R.f[i];e-=R.t[i]}return R.f[R.f.length-1]}
   if(m.swT>0){const e=(m.swDur||0)-m.swT;if(e<t[1]){m.pfL=0.5;return P.smear}if(e<t[1]+t[2]){m.pfL=1;return P.hit}m.pfL=0.35;return P.rec}
   if(m.def.charge&&m.wind>0)return P.wind; // the boar lowering its head before a charge shows its head-down frame
-  if(m.near>0&&m.atk>0&&m.atk<t[0]&&m.aimX!==undefined)return P.wind; // no gleam on physical attacks (owner, Nov 28): glow is for casters
+  if(m.near>0&&m.atk>0&&m.atk<t[0]&&m.aimX!==undefined)return P.wind2&&m.atk<t[0]*GF_TELL?P.wind2:P.wind; // wind2: a second wind-up frame (the tell) for its last part // no gleam on physical attacks (owner, Nov 28): glow is for casters
   return null}
 // The lunge (Art, v0.225): enemies stand a few pixels off you (def.reach), so their attack frames slide forward def.lunge
 // pixels toward you, the hit frame landing on your body: half way on the smear, all the way on the hit, a little on the
@@ -749,6 +753,37 @@ function boltDraw(f){if(!f.go)return;const C=f.crit?1:0,T=Math.min(2,f.tier+C),b
 function boltLights(){const L=[];for(let i=0;i<fxo.length;i++){const f=fxo[i];if(f.k!=='sbolt'||!f.go||f.t>f.fl+0.08)continue;
   const q=f.landed?{x:f.ix,y:f.iy}:boltPos(f,f.t);L.push({x:q.x,y:q.y,r:SBOLT.light[f.tier]+(f.crit?6:0),w:0,steady:1})}return L}
 
+/* ---------- Player death fall (Art card A, owner Nov 29: "everyone dies the same"; numbers in js/data/sprites.js PDEATH) ----------
+   One fall for all 14 classes, built from each player picture's own standing frame (gear colours, weapon and off hand
+   included), so nothing is drawn per class and every pixel is the real one, never shrunk or squashed:
+   0 hit: standing, knocked back 1 px;  1 buckle: the knees give (the crouch: the feet tuck, the body drops 4 px);
+   2 topple: still crouched, the body tipping backward (each row slid back 1 px per 2 rows up, the slanted-staff trick, so
+   no pixel is lost); 3 land: lying flat, 1 px up, a puff of dust; 4 lying still until you respawn.
+   Lying = the standing picture turned a square quarter turn (exact), head away from where you faced: you fall on your back,
+   away from what killed you. Separate from Feign Death (the Monk's hand-drawn roll and lie, js/anim.js monkLie, and the
+   crouch the other feigners use): those are a choice and you get up; this one stays down.
+   Others see the same fall: js/net.js already sends 'dead'; peerUpsert notes when they went down (o.deadT). */
+function deathImgs(img){if(img._death)return img._death;const W=img.w,H=img.h,by=img.by||0,src=img.c;
+  const mkc=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'));
+    const f=document.createElement('canvas');f.width=w;f.height=h;const fg=f.getContext('2d');fg.translate(w,0);fg.scale(-1,1);fg.drawImage(c,0,0);return{c:c,f:f,w:w,h:h}};
+  // Topple: the crouch (all but the bottom 4 rows, 4 px lower), each row slid back (to the left: the picture faces right).
+  const ch=H-4-by,lean=PDEATH.lean,sh=j=>Math.floor((ch-1-j)/lean),L=sh(0);
+  const top=mkc(W+L,H-by,g=>{for(let j=0;j<ch;j++)g.drawImage(src,0,j,W,1,L-sh(j),j+4,W,1)});top.ax=(W>>1)+L;
+  // Lying: turned a quarter turn counter-clockwise (head to the left, feet to the right), the weapon below the feet trimmed off.
+  const ly=mkc(H-by,W,g=>{g.translate(0,W);g.rotate(-Math.PI/2);g.drawImage(src,0,0,W,H-by,0,0,W,H-by)});
+  ly.ax=Math.round((H-by)*PDEATH.mid);
+  return img._death={top:top,ly:ly}}
+// Which frame of the fall o (you or another player) is on: 0..3, then 4 (lying) for good.
+function deathFrame(o){if(o.deadT==null)o.deadT=time;let e=time-o.deadT,i=0;const T=PDEATH.t;while(i<T.length&&e>=T[i]){e-=T[i];i++}return i}
+// Draws a fallen player at their spot, with their shadow. img: their picture (playerImg / peerImg).
+function deathDraw(o,img){if(!img||!img.c)return;const i=deathFrame(o),dir=o.dir<0?-1:1,x=Math.round(o.x),y=Math.round(o.y);
+  if(i<2){shadow(x,y,5);drawSprite(img,x-dir,y+1,dir,0,i===1);return}
+  const D=deathImgs(img);
+  if(i===2){const P=D.top;shadow(x-dir*2,y,6);lx.drawImage(dir<0?P.f:P.c,dir<0?x-(P.w-1-P.ax)+1:x-P.ax-1,y+1-P.h);return}
+  if(i===3&&o._dust!==o.deadT){o._dust=o.deadT;fxBits(x-dir*4,y-1,PDEATH.dust,6,12,3,0.6)} // the body hits the ground
+  const P=D.ly,up=i===3?1:0;shadow(x,y,PDEATH.shadow);
+  lx.drawImage(dir<0?P.f:P.c,dir<0?x-(P.w-1-P.ax):x-P.ax,y+PDEATH.dy-P.h-up)}
+
 /* ---------- Death souls (owner picked take B "echo of you", Nov 29; looks in js/data/sprites.js SOUL_*) ----------
    Your soul: full colour, a 1-px bob on a 1.6 s cycle, the wisp tail flickering every 0.2 s, hovering 3 px up over a small
    pale-blue pool of light (3 stepped rings added to the ground, plus a small cool light in the darkness, render.js).
@@ -768,8 +803,12 @@ function soulImgs(){if(SOUL_IMGS)return SOUL_IMGS;
 function soulPose(t,slow){const F=SOUL_FX;return{fr:Math.floor(t/(F.flick*slow))%4,bob:F.bob[Math.floor(t/(F.step*slow))%16]}}
 // One soul standing on the ground at (x, y): mine = full with its ground light, else the faint view.
 // rise: 0..1 as a new soul comes up out of the ground (3 steps: see-through and 2 px low, to full), 1 once it's up.
-function soulOne(x,y,mine,t,rise){const im=soulImgs(),F=SOUL_FX,P=soulPose(t,mine?1:F.slow),c=im[P.fr],st=rise==null?3:Math.min(3,1+Math.floor(rise*3));x=Math.round(x);y=Math.round(y)+(3-st);
-  if(mine){lx.globalCompositeOperation='lighter';lx.globalAlpha=st/3;lx.drawImage(SOUL_POOL[P.bob>-2?0:1],x-7,y-(3-st)-3);lx.globalAlpha=1;lx.globalCompositeOperation='source-over'}
+// Card A (Nov 29): a new soul now rises out of the fallen body: hidden while the body falls (PDEATH.soul.wait), then it
+// comes up from inside the body (from px low), fast then slowing into its hover, fading in over 3 steps.
+function soulOne(x,y,mine,t,rise){const im=soulImgs(),F=SOUL_FX,P=soulPose(t,mine?1:F.slow),c=im[P.fr],R=PDEATH.soul,e=rise==null||rise===1?Infinity:rise*F.rise;
+  if(e<R.wait)return;const p=Math.min(1,(e-R.wait)/R.up),st=Math.min(3,1+Math.floor(p*3)),low=Math.round(R.from*(1-p)*(1-p));
+  x=Math.round(x);y=Math.round(y)+low;
+  if(mine){lx.globalCompositeOperation='lighter';lx.globalAlpha=st/3;lx.drawImage(SOUL_POOL[P.bob>-2?0:1],x-7,y-low-3);lx.globalAlpha=1;lx.globalCompositeOperation='source-over'}
   lx.globalAlpha=(mine?1:F.faint)*st/3;lx.drawImage(c,x-(c.width>>1),y-F.hover-c.height+P.bob);lx.globalAlpha=1}
 // The pickup: it leans away, rushes into the chest of whoever took it (two faint copies behind it), a tiny 2-frame flash,
 // then 5 motes rise off them for about a second. a: 1 for yours, faint for someone else's.
@@ -789,10 +828,17 @@ function soulPickDraw(f){const F=SOUL_FX,e=time-f.t0,c=soulImgs()[0],w=c.width,h
   else{const t=Math.floor((e-F.lean-rushT-2*F.flash)/F.mote);if(t>=F.motes)return false;
     F.moteAt.forEach(d=>{if(t<Math.floor(Math.abs(d[1])/2))return;const al=Math.max(0,1-t/F.motes);dot(cx+d[0]+Math.floor(t/6)*(d[0]>0?1:-1),cy-2-d[1]-t,al>0.5?P.l:P.b,al)})}
   lx.globalAlpha=1;return true}
-// Every frame, after the darkness: your soul, other players' recent souls (faint), and pickups playing.
+// Every frame, after the darkness: your souls, other players' recent souls (faint), and pickups playing.
 function soulDraw(){
-  const s=soul.cur;if(s&&s.z===zoneId)soulOne(s.x,s.y,true,time,soul.bornT!=null?(time-soul.bornT)/SOUL_FX.rise:1);
-  if(net.state==='on')peers.forEach(p=>{const q=p.soul;if(q&&q.z===zoneId&&time-q.at<SOUL_SEEN)soulOne(q.x,q.y,false,time-q.at,q.born?(time-q.at)/SOUL_FX.rise:1)});
+  soul.list.forEach(s=>{if(s.z===zoneId)soulOne(s.x,s.y,true,time,s.bornT!=null?(time-s.bornT)/SOUL_FX.rise:1)}); // every soul you have out (owner: keep them all)
+  if(net.state==='on')peers.forEach(p=>(p.souls||[]).forEach(q=>{if(q.z===zoneId&&time-q.at<SOUL_SEEN)soulOne(q.x,q.y,false,time-q.at,q.born?(time-q.at)/SOUL_FX.rise:1)}));
   soul.fx=soul.fx.filter(f=>f.z===zoneId&&soulPickDraw(f))}
+// The soul by another player's name (owner, Nov 29 late): while they have a soul (XP) on the ground, a little soul hangs just
+// right of their name, so others know they could help them back. The soul's own picture at one screen pixel per pixel
+// (k = the HUD's text size, td), a little see-through, with the same tail flicker and 1-px bob as the faint soul.
+// x: its left edge; y: the name's middle. Drawn on the HUD layer (render.js, names and bars).
+function peerSoulMark(x,y,k){const P=soulPose(time,SOUL_FX.slow),c=soulImgs()[P.fr],q=Math.max(1,Math.round(k));
+  cx.save();cx.imageSmoothingEnabled=false;cx.globalAlpha=SOUL_FX.mark;
+  cx.drawImage(c,Math.round(x),Math.round(y-c.height*q/2+P.bob*q),c.width*q,c.height*q);cx.restore()}
 // Your soul lights the ground a little in the darkness (render.js lights); someone else's faint one gives no light.
-function soulLights(){const s=soul.cur;return s&&s.z===zoneId?[{x:s.x,y:s.y-2,r:10,w:0,c:16}]:[]}
+function soulLights(){return soul.list.filter(s=>s.z===zoneId).map(s=>({x:s.x,y:s.y-2,r:10,w:0,c:16}))}

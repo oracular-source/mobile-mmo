@@ -1,0 +1,39 @@
+[
+ {
+  "file": "v0.268-soul-two.gif",
+  "lane": "animation",
+  "tag": "Death soul",
+  "title": "Death souls: die twice, keep both",
+  "version": "v0.268",
+  "date": "2026-11-29",
+  "note": "Real game, crossroads, level 9. You die, get up, walk on and die again before going back: both souls stay, each with its own XP and its own small light (no more replacing). Walking back you take each one, a moment apart, each with its own rush.",
+  "ask": [
+   "Keeping every soul: the safety cap is 20 souls (past that, the oldest one's XP joins the new soul, so nothing is ever lost). OK, or a smaller cap?"
+  ]
+ },
+ {
+  "file": "v0.268-soul-tip.gif",
+  "lane": "animation",
+  "tag": "Death soul",
+  "title": "First soul: the one-time line",
+  "version": "v0.268",
+  "date": "2026-11-29",
+  "note": "Your first death that leaves a soul (level 6 and up) adds a pale-blue line to the death panel, once per character: \"You lost your soul. Go back to where you fell to reclaim it.\" It also goes in the chat log. Players who already had a soul before this update don't see it.",
+  "ask": [
+   "Is the wording right, or do you want it shorter?"
+  ]
+ },
+ {
+  "file": "v0.268-soul-mark.gif",
+  "lane": "animation",
+  "tag": "Death soul",
+  "title": "A little soul by another player's name",
+  "version": "v0.268",
+  "date": "2026-11-29",
+  "note": "What was above the other player's health bar in the last clip was their name, \"Ash\": the clip tool squashed it into a smudge. Now filmed so it reads. While they have a soul (XP) on the ground, a little soul hangs right of their name (same flicker, a little see-through), so you know you could help them back. It goes away once they take their soul back.",
+  "ask": [
+   "That smudge was the player's name. Keep the name over other players (now readable), or hide it?",
+   "Little soul by the name: right size and brightness?"
+  ]
+ }
+]

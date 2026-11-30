@@ -37,8 +37,8 @@
   "lane": "animation",
   "note": "Your v0.226 notes, fixed. Attacks: skeletons one sword per frame, Greyfang bite with a wind-up, Old Scar whole, Prior's lantern stays on his arm. Weapons now tilt as clean straight lines (Magician, Warrior, Paladin, Shaman); Paladin mace head tilts all the way, spear tip keeps its shape. Rogue: right stab forward, left dagger reverse grip stabbing down, much slower (0.7 s). Deaths: Gnawbone's head full size, wolves collapse whole with faces down, Greyfang and Old Scar shut jaw and eye, boar fixed, corpse sinks fully.",
   "ask": [
-   "Weapons: do they read as tilted now? The Magician's cast leans the scepter out to 45\u00b0 (was 20\u00b0): too far?",
-   "Biggest scepters (cup and starry orb) had to be redrawn at the 45\u00b0 tilt: do they still look like themselves?",
+   "Weapons: do they read as tilted now? The Magician's cast leans the scepter out to 45° (was 20°): too far?",
+   "Biggest scepters (cup and starry orb) had to be redrawn at the 45° tilt: do they still look like themselves?",
    "Rogue: does the reverse-grip down stab read, and is the new speed right? Once you OK it, Stab goes back to two real hits.",
    "Greyfang's bite: reads now, or should his head lift more like Gnawbone's?",
    "Cleric sideways swat (draft from last round): make it his real attack, or keep the pummel?"
@@ -4427,7 +4427,7 @@
   "date": "2026-11-29",
   "tag": "Character",
   "lane": "animation",
-  "note": "The main dagger now stabs forward. Then the off hand lifts and stabs down at a 45\u00b0 angle, so the tip lands in the enemy's body, not the ground. He now carries the main dagger in his back hand when standing, so nothing swaps hands. Backstab, Gouge and his other weapon moves use the same forward jab."
+  "note": "The main dagger now stabs forward. Then the off hand lifts and stabs down at a 45° angle, so the tip lands in the enemy's body, not the ground. He now carries the main dagger in his back hand when standing, so nothing swaps hands. Backstab, Gouge and his other weapon moves use the same forward jab."
  },
  {
   "file": "v0.237-rogue-stab-slow.gif",
@@ -5082,7 +5082,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Mend \u2192 open palm raised upright at the chest (a monk's salute), eyes shut, one slow breath (rises a pixel). 0.8 s, no hit. Instant heal, so the heal still lands on the press. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Mend → open palm raised upright at the chest (a monk's salute), eyes shut, one slow breath (rises a pixel). 0.8 s, no hit. Instant heal, so the heal still lands on the press. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-flying-kick.gif",
@@ -5091,7 +5091,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Flying Kick \u2192 crouch, leap in with the front knee chambered, flying side kick at hip height (the hit, held longest), land low in guard. 0.42 s, one hit. The leap covers ground like the dash. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Flying Kick → crouch, leap in with the front knee chambered, flying side kick at hip height (the hit, held longest), land low in guard. 0.42 s, one hit. The leap covers ground like the dash. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-tiger-leap.gif",
@@ -5100,7 +5100,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Tiger Leap \u2192 same leap, but a flying knee with both hands reaching in like claws (pouncing). 0.42 s, one hit, a little meaner than the plain kick. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Tiger Leap → same leap, but a flying knee with both hands reaching in like claws (pouncing). 0.42 s, one hit, a little meaner than the plain kick. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-crane-kick.gif",
@@ -5109,7 +5109,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Crane Kick \u2192 the flying side kick, then he lands in the crane stance (standing on one leg, knee up, arms spread like wings) as the stun goes off around him. 0.72 s, one hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Crane Kick → the flying side kick, then he lands in the crane stance (standing on one leg, knee up, arms spread like wings) as the stun goes off around him. 0.72 s, one hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-feign-death.gif",
@@ -5118,7 +5118,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Feign Death \u2192 staggers back with an arm flung up, knees go, and he drops flat on his back, head away from the mob (today he just crouches like sitting). Lies there until he moves; then up through the crouch. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Feign Death → staggers back with an arm flung up, knees go, and he drops flat on his back, head away from the mob (today he just crouches like sitting). Lies there until he moves; then up through the crouch. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-perfect-split.gif",
@@ -5127,7 +5127,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Perfect Split \u2192 the same fall; when he stands up he springs straight into an open-palm thrust, which is when the kept mob gets stunned. No damage (stun only). True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Perfect Split → the same fall; when he stands up he springs straight into an open-palm thrust, which is when the kept mob gets stunned. No damage (stun only). True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-still-water.gif",
@@ -5136,7 +5136,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Still Water \u2192 the same fall, but he lies with his hands folded on his chest and breathes slowly (chest rises a pixel every half second) while health comes back. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Still Water → the same fall, but he lies with his hands folded on his chest and breathes slowly (chest rises a pixel every half second) while health comes back. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-leg-sweep.gif",
@@ -5145,7 +5145,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Leg Sweep \u2192 drops low with a hand down, sweeps the front leg along the ground and hooks the ankle (the hit and the stun), back up into guard. 0.38 s, one hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Leg Sweep → drops low with a hand down, sweeps the front leg along the ground and hooks the ankle (the hit and the stun), back up into guard. 0.38 s, one hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-flurry.gif",
@@ -5154,7 +5154,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Flurry \u2192 five quick alternating punches at different heights: front, cross with the scroll, front low, cross high, front. 0.55 s. Mismatch: in the game all five hits land at once on the press; to match this the hits would need beats like Rogue Stab. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Flurry → five quick alternating punches at different heights: front, cross with the scroll, front low, cross high, front. 0.55 s. Mismatch: in the game all five hits land at once on the press; to match this the hits would need beats like Rogue Stab. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-hundred-fists.gif",
@@ -5163,7 +5163,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Hundred Fists \u2192 the front fist alone fires seven even faster punches, every 0.05 s, leaving pale after-image fists so it looks like a hundred. 0.46 s. Same mismatch as Flurry: the seven hits land at once today. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Hundred Fists → the front fist alone fires seven even faster punches, every 0.05 s, leaving pale after-image fists so it looks like a hundred. 0.46 s. Same mismatch as Flurry: the seven hits land at once today. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-whirling-flurry.gif",
@@ -5172,7 +5172,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Whirling Flurry \u2192 he spins, punching the mob in front, then turning to punch behind him, six times (each turn shows a square-on beat). 0.62 s. Six punches spread across nearby mobs like the data; same mismatch: the hits land at once today. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Whirling Flurry → he spins, punching the mob in front, then turning to punch behind him, six times (each turn shows a square-on beat). 0.62 s. Six punches spread across nearby mobs like the data; same mismatch: the hits land at once today. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-deflect.gif",
@@ -5181,7 +5181,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Deflect \u2192 crossed-arm block in front of the face, a circling parry with the front palm, a bat-away with the scroll hand (scroll upright like a baton), then settles in a high guard. 0.6 s, no hit (Deflect deals no damage, so no counter punch). True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Deflect → crossed-arm block in front of the face, a circling parry with the front palm, a bat-away with the scroll hand (scroll upright like a baton), then settles in a high guard. 0.6 s, no hit (Deflect deals no damage, so no counter punch). True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-dragon-strike.gif",
@@ -5190,7 +5190,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Dragon Strike \u2192 the long coil (leans back, knee pulled up high, fist cocked at the hip), then a flat-footed push kick at the belly that throws the mob back (the knockback), held longest. 0.5 s, one big hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Dragon Strike → the long coil (leans back, knee pulled up high, fist cocked at the hip), then a flat-footed push kick at the belly that throws the mob back (the knockback), held longest. 0.5 s, one big hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "title": "Monk moves: questions",
@@ -5221,7 +5221,7 @@
    "Casts: I gave the aimed hold (staff tipped at the target) to every spell cast at an enemy, including DoTs, roots, slows, mez, charm and fear. Area spells with no target (Frost Nova, Color Flash) get the raised-high hold. OK?",
    "Empty off hand: casting, the palm sits open on top. Standing, it's a flat palm turned up at the side. Does the standing one read, or should it match the casting one?",
    "Druid's crook: the hook now curls forward on top (it used to curl back behind his head and read as a bent pole), with the glow in the hook. Reads as a shepherd's staff?",
-   "Magician's scepter: straight at 45\u00b0 on every look now?",
+   "Magician's scepter: straight at 45° on every look now?",
    "Bare-handed punches: only the main attack cycles straight, body shot, cross (any class with a shield or off-hand item skips the cross). Other bare-handed abilities still use one plain punch for now. Fine?"
   ],
   "answered": true
@@ -5574,7 +5574,7 @@
    "Greyfang: neck back to normal; the whole wolf rears up and springs in instead. Better? (On the hit his front legs sit tucked under his chest; want them pushed onto your chest?)",
    "Casts: offensive = fast shake, steady hold, fast shake, snap; defensive = raised high, slow steady shake with the glow pulsing in time. Different enough? (The Necromancer clip is a demo: he has no long cast at an enemy today, so Plague is filmed as if it took 2.5 s. Fireball is the real example.)",
    "Off hand while casting: the hand is now one pixel on top of the raised sleeve (crop sheet). Is that the fix you meant?",
-   "Crook: glow now sits on the end of the hook with no hard pixel. On long casts the leaf at the tip lights up bright green (that's the leaf being lit, not a painted pixel). OK, or move the glow just past the leaf into open air? Looks 3\u20134 also have a small gem inside the hook: keep or remove?",
+   "Crook: glow now sits on the end of the hook with no hard pixel. On long casts the leaf at the tip lights up bright green (that's the leaf being lit, not a painted pixel). OK, or move the glow just past the leaf into open air? Looks 3–4 also have a small gem inside the hook: keep or remove?",
    "Punches: robed classes punch with their sleeve, fist bigger on the hit. Warrior, Paladin and Shadow Knight stay bare-armed with the old 2x2 fist. Give them the bigger fist too?",
    "Monk: Crane Kick is now two real hits at half damage each (same total), so both kicks land. OK?"
   ],
@@ -5717,7 +5717,8 @@
    "Does the faint one (other players' souls) still read, or should it be dimmer or brighter?",
    "Is the pickup the right size (quick rush, tiny flash, a few motes)?",
    "One soul colour for everyone (pale blue-white), or tinted by class colour?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.253",
@@ -5844,7 +5845,7 @@
   "tag": "Animation: cast hold",
   "file": "v0.257-cast-summon-magician-upright.gif",
   "title": "Magician: Summon Earth, scepter upright for the summon wave",
-  "note": "Left v0.253 (the scepter tilted at 45\u00b0 while waving), right new: the scepter stands straight up and sways side to side in front of him, like the Necromancer's staff (upright = defensive). His other casts keep the 45\u00b0 hold."
+  "note": "Left v0.253 (the scepter tilted at 45° while waving), right new: the scepter stands straight up and sways side to side in front of him, like the Necromancer's staff (upright = defensive). His other casts keep the 45° hold."
  },
  {
   "version": "v0.257",
@@ -5992,7 +5993,7 @@
   "tag": "Animation: cast hold",
   "file": "v0.267-magician-like-necro.gif",
   "title": "Magician: scepter held and cast exactly like the Necromancer's staff",
-  "note": "Left before, right new. Standing: scepter straight up. Summon Earth: raised upright, slow side-to-side wave, upright lift. Elemental Lash: tipped at the target at the Necromancer's angle. Flame Shield (buff): straight up and hold. No 45\u00b0 tilt anywhere."
+  "note": "Left before, right new. Standing: scepter straight up. Summon Earth: raised upright, slow side-to-side wave, upright lift. Elemental Lash: tipped at the target at the Necromancer's angle. Flame Shield (buff): straight up and hold. No 45° tilt anywhere."
  },
  {
   "version": "v0.267",
@@ -6012,7 +6013,8 @@
   "note": "Answer in chat.",
   "ask": [
    "The Magician now stands, summons, buffs and attacks with his scepter exactly like the Necromancer's staff (no tilt). Right?"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.266-showcase-draft4.mp4",
@@ -6021,6 +6023,206 @@
   "date": "2026-11-29",
   "tag": "Showcase video",
   "lane": "showcase",
-  "note": "52 s vertical, music back on (owner: keep the teaser soundtrack). Group fight on Gnawbone (real bots as multiplayer players) \u2192 Monk alone \u2192 Monk vs wolves \u2192 gear tiers \u2192 horses \u2192 dynamic spells (Magician summon, Frost Bolt, Druid heal, Bard songs) \u2192 group walk \u2192 group on Greyfang, the Bellringer and the Drowned Prior \u2192 Oren's Heart. Malrec held back until his pass."
+  "note": "52 s vertical, music back on (owner: keep the teaser soundtrack). Group fight on Gnawbone (real bots as multiplayer players) → Monk alone → Monk vs wolves → gear tiers → horses → dynamic spells (Magician summon, Frost Bolt, Druid heal, Bard songs) → group walk → group on Greyfang, the Bellringer and the Drowned Prior → Oren's Heart. Malrec held back until his pass."
+ },
+ {
+  "version": "v0.270",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "tag": "Animation: Skeleton King bats (draft)",
+  "file": "v0.270-king-tellrip.gif",
+  "title": "Skeleton King: the tell and the head rip",
+  "note": "At half health he lets go of his planted sword, grabs his skull with both hands, his eye-fire flares and violet light leaks between his ribs (the bats stirring inside) while he shudders, about 1.3 s. Then he lifts the head off, raises it overhead and drops it into his left hand; bats burst out of the open neck.",
+  "ask": [
+   "Is the tell clear enough to see coming (hands to the head, glowing ribs, shudder, about 1.3 s)? Longer or shorter?",
+   "Does the head rip read?"
+  ]
+ },
+ {
+  "version": "v0.270",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "tag": "Animation: Skeleton King bats (draft)",
+  "file": "v0.270-king-bats.gif",
+  "title": "Skeleton King: bats pour out and swoop at you",
+  "note": "8 bats (draft number; Code sets the real count) burst up out of his neck, fan out and swoop round you in loops for about 3 s, then fly back into him one by one. He stands headless meanwhile, holding his head by the crown, its eyes still burning; his neck glows.",
+  "ask": [
+   "Do the bats read as bats at game zoom?",
+   "Swarm size: about right, fewer, or more?"
+  ]
+ },
+ {
+  "version": "v0.270",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "tag": "Animation: Skeleton King bats (draft)",
+  "file": "v0.270-king-attack.gif",
+  "title": "Skeleton King: headless attack",
+  "note": "His own greatsword swing with the head off: same wind-up and timing as today, the head hanging from his left hand, the bats swooping round you.",
+  "ask": [
+   "Headless with the head in his hand: does that read, or would you rather he held it under his arm or up high?"
+  ]
+ },
+ {
+  "version": "v0.270",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "tag": "Animation: Skeleton King bats (draft)",
+  "file": "v0.270-king-end1.gif",
+  "title": "Ending 1: the head goes back on",
+  "note": "The bats swarm back into his neck, he lifts the head with both hands and sets it back on; his eye-fire flashes white as it settles, then he's his normal self."
+ },
+ {
+  "version": "v0.270",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "tag": "Animation: Skeleton King bats (draft)",
+  "file": "v0.270-king-end2.gif",
+  "title": "Ending 2: he fights on carrying his head",
+  "note": "The bats swarm back in but he keeps the head in his hand and fights on headless for the rest of the fight.",
+  "ask": [
+   "Which ending: 1 (head back on) or 2 (fights on carrying it)?"
+  ]
+ },
+ {
+  "version": "v0.270",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "tag": "Animation: Skeleton King bats (draft)",
+  "file": "v0.270-king-bat-flap.gif",
+  "title": "The bat (close-up, true speed)",
+  "note": "One bat for both: left the King's swarm bat (violet eyes, his eye-fire), right the crypt bat as a normal mob (red eyes). 9x6 pixels, seen from the front: two ear points, two eyes, wide wings with a jagged bottom edge, a white fang; a 6-step flap.",
+  "ask": [
+   "Crypt bats: red eyes like other monsters, or violet like the King's?"
+  ]
+ },
+ {
+  "file": "v0.270-death-fall-warrior.gif",
+  "title": "Death fall: Warrior",
+  "version": "v0.270",
+  "date": "2026-11-29",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "New shared death fall (same for all 14 classes): knocked back, knees buckle, tips backward, lands flat with a puff of dust, lies still until you respawn. The soul now rises out of the body after the fall instead of out of the ground. True speed; the red tint is the game's own death screen.",
+  "ask": [
+   "Does the fall read as dying (not tripping or sitting down)?",
+   "Is the speed right (about 0.4 s to hit the ground), or should it be slower and heavier?"
+  ]
+ },
+ {
+  "file": "v0.270-death-fall-wizard.gif",
+  "title": "Death fall: Wizard",
+  "version": "v0.270",
+  "date": "2026-11-29",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "Same fall, built from the Wizard's own picture (hat, robe and staff all come along).",
+  "ask": [
+   "Lying flat is the standing picture turned on its back (every pixel kept). Does it read as a body on the ground, or would you like a flatter, hand-drawn side-on lie like the Monk's Feign Death (more work, one per class)?"
+  ]
+ },
+ {
+  "file": "v0.270-death-fall-monk.gif",
+  "title": "Death fall: Monk",
+  "version": "v0.270",
+  "date": "2026-11-29",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "The Monk dies with the shared fall; his Feign Death roll stays its own move."
+ },
+ {
+  "file": "v0.270-death-fall-ranger.gif",
+  "title": "Death fall: Ranger",
+  "version": "v0.270",
+  "date": "2026-11-29",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "Same fall for the Ranger. The soul waits for the body to land, then rises up out of the chest and settles into its hover.",
+  "ask": [
+   "The soul rises out of the chest and then hovers over the body until you respawn. Good, or should it drift a step off the body once it's up?"
+  ]
+ },
+ {
+  "file": "v0.270-death-fall-peer.gif",
+  "title": "Death fall: what other players see",
+  "version": "v0.270",
+  "date": "2026-11-29",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "Filmed from a Druid's phone: another player (a Warrior) dies beside you. Same fall, the body stays lying where they fell, and their faint soul rises out of it. Before this, other players simply vanished when they died.",
+  "ask": [
+   "Should another player's body fade a little (like their faint soul) so it's clear they're not lying in Feign Death?"
+  ]
+ },
+ {
+  "version": "v0.270",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "tag": "Animation: Greyfang",
+  "file": "v0.270-greyfang-bite-before.gif",
+  "title": "Greyfang's bite before (v0.267)",
+  "note": "Today's bite at true speed, for comparison: he rears up on his hind legs and springs in, and the snap is over in about an eighth of a second."
+ },
+ {
+  "version": "v0.270",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "tag": "Animation: Greyfang",
+  "file": "v0.270-greyfang-bite.gif",
+  "title": "Greyfang's new bite (in the game now)",
+  "note": "Legs down the whole time, no rear-up. He coils back low, then his jaws gape wide (a second wind-up frame you can see coming), lunges in low and clamps his jaws shut on your face, holding a beat. Wind-up 0.62 s, bite held 0.16 s (was 0.08).",
+  "ask": [
+   "Does the new bite read now?",
+   "Legs down, a low lunge with the jaws clamping on your head: is that the look you wanted?"
+  ]
+ },
+ {
+  "version": "v0.270",
+  "date": "2026-11-29",
+  "lane": "animation",
+  "tag": "Animation: Greyfang",
+  "file": "v0.270-greyfang-bite-slower.gif",
+  "title": "Greyfang's new bite, slower take",
+  "note": "The same frames, a little slower: wind-up 0.78 s, lunge 0.08 s, jaws held 0.22 s. Try it in game with ?gfslow on the address. Only Greyfang changes; his hits still land at the same moment.",
+  "ask": [
+   "Normal take or this slower one?"
+  ]
+ },
+ {
+  "file": "v0.270-soul-two.gif",
+  "lane": "animation",
+  "tag": "Death soul",
+  "title": "Death souls: die twice, keep both",
+  "version": "v0.270",
+  "date": "2026-11-29",
+  "note": "Real game, crossroads, level 9. You die, get up, walk on and die again before going back: both souls stay, each with its own XP and its own small light (no more replacing). Walking back you take each one, a moment apart, each with its own rush.",
+  "ask": [
+   "Keeping every soul: the safety cap is 20 souls (past that, the oldest one's XP joins the new soul, so nothing is ever lost). OK, or a smaller cap?"
+  ]
+ },
+ {
+  "file": "v0.270-soul-tip.gif",
+  "lane": "animation",
+  "tag": "Death soul",
+  "title": "First soul: the one-time line",
+  "version": "v0.270",
+  "date": "2026-11-29",
+  "note": "Your first death that leaves a soul (level 6 and up) adds a pale-blue line to the death panel, once per character: \"You lost your soul. Go back to where you fell to reclaim it.\" It also goes in the chat log. Players who already had a soul before this update don't see it.",
+  "ask": [
+   "Is the wording right, or do you want it shorter?"
+  ]
+ },
+ {
+  "file": "v0.270-soul-mark.gif",
+  "lane": "animation",
+  "tag": "Death soul",
+  "title": "A little soul by another player's name",
+  "version": "v0.270",
+  "date": "2026-11-29",
+  "note": "What was above the other player's health bar in the last clip was their name, \"Ash\": the clip tool squashed it into a smudge. Now filmed so it reads. While they have a soul (XP) on the ground, a little soul hangs right of their name (same flicker, a little see-through), so you know you could help them back. It goes away once they take their soul back.",
+  "ask": [
+   "That smudge was the player's name. Keep the name over other players (now readable), or hide it?",
+   "Little soul by the name: right size and brightness?"
+  ]
  }
 ]

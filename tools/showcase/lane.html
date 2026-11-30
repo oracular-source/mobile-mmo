@@ -4,11 +4,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a quiet review desk for one chat lane, plain and clear on a phone.
-   IDEA: the lane's current work laid on the top slab (open questions first), older takes in a drawer below.
+   IDEA: the lane's current work laid on the top slab, each question right under the clip it asks about (owner, Nov 29:
+   question cards apart from their clips felt sprawled), a short list of every open question at the very top.
    PICTURE: the clips themselves, big and pixel-crisp.
    COLOUR and TYPE: crypt blue-black, bone cream, grave-light purple accent; Cinzel titles, Inter text (same as the working showcase).
    LAYOUT: one column on phones, two a row on wide screens; "Now" first, "Earlier" folded.
-   Built by tools/showcase/lane.py: reads lane.json ({lane, title, start, clips}); every clip lives beside this page. */
+   Built by tools/showcase/lane.py: reads lane.json ({lane, title, clips}); every clip lives beside this page.
+   Questions: "ask" on a clip entry shows under that clip; a question card (no file, an "ask" list) with "for": [clip files]
+   shows under those clips (grouped); a question card with no "for" shows at the top of its round. "answered": true closes it. */
 :root{color-scheme:dark;--bg:#0d0e16;--slab:#171925;--ink:#e8e2d2;--dim:#a49d8c;--bone:#e8e0c8;--glow:#b48cff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -24,34 +27,106 @@ h2.band{font:600 22px/1.2 Cinzel,serif;color:var(--bone);margin:22px 0 10px}
 .clip>div{padding:14px 16px 18px}
 .clip h3{font:600 19px/1.2 Cinzel,serif;margin:0 0 6px;color:var(--bone)}
 .clip p{margin:0;color:var(--dim);font-size:15px}
-.ask{border:1px solid var(--glow)}.ask ol{margin:10px 0 0;padding-left:22px}.ask li{margin:0 0 8px}
 .meta{font-size:13px;color:var(--glow);margin-bottom:6px}
+/* a group: several clips one question is about, framed together, the question under them */
+.group{grid-column:1/-1;border:1px solid #b48cff55;border-radius:12px;padding:12px}
+.group>.reel{padding-bottom:12px}
+/* the questions box, under its clip (inside the clip card) or under its group */
+.qs{border:1px solid var(--glow);border-radius:10px;padding:12px 14px 4px;margin-top:14px;background:#b48cff10;scroll-margin-top:16px}
+.group>.qs{margin-top:0;background:var(--slab)}
+.qs .qh{font:600 14px Inter,sans-serif;color:var(--glow);margin:0 0 2px}
+.qs .qt{font:600 17px/1.25 Cinzel,serif;color:var(--bone);margin:2px 0 4px}
+.qs p{font-size:14px}
+.qs ol{margin:8px 0 8px;padding-left:22px}.qs li{margin:0 0 8px;color:var(--ink)}
+.qs.done{border-color:#a49d8c55;background:none}.qs.done .qh{color:var(--dim)}.qs.done li{color:var(--dim)}
+.qs.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 4px var(--glow)}100%{box-shadow:0 0 0 0 transparent}}
+/* the top summary: every open question, one line each; tap to jump to it */
+#open{background:var(--slab);border:1px solid var(--glow);border-radius:10px;padding:12px 14px;margin:14px 0 4px}
+#open h2{font:600 18px/1.2 Cinzel,serif;color:var(--bone);margin:0 0 6px}
+#open ol{list-style:none;margin:0;padding:0}
+#open a{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;color:var(--ink);text-decoration:none;border-top:1px solid #ffffff12}
+#open a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#open .about{font-size:13px;color:var(--glow);font-weight:600;margin:10px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#open a:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 details{margin:8px 0 40px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 16px Inter,sans-serif;color:var(--bone)}
 summary:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 .empty{color:var(--dim);padding:20px 0}
 </style></head><body>
 <header><h1 id="title">Lane showcase</h1>
-<p id="sub">This chat's current work first, open questions on top. The full archive stays on the working showcase.</p></header>
+<p id="sub">This chat's current work first. Each question sits right under the clip it's about. The full archive stays on the working showcase.</p>
+<nav id="open" hidden aria-label="Open questions"></nav></header>
 <main><h2 class="band">Now</h2><div class="reel" id="now"><p class="empty">Loading…</p></div></main>
 <section class="drawer"><details id="older" hidden><summary>Earlier in this lane</summary><div class="reel" id="old"></div></details></section>
 <script>
 {
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const card=c=>{const meta='<div class="meta">'+esc(c.tag)+' · '+esc(c.version)+' · '+esc(c.date)+'</div>';
-  if(!c.file)return '<section class="clip ask"><div>'+meta+'<h3>'+esc(c.title)+'</h3><p>'+esc(c.note||'')+'</p><ol>'+(c.ask||[]).map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol></div></section>';
-  const f=esc(c.file),media=/\.(mp4|webm)$/i.test(c.file)?'<video src="'+f+'" controls playsinline preload="metadata"></video>':'<img src="'+f+'" alt="'+esc(c.title)+'" loading="lazy">';
-  return '<section class="clip">'+media+'<div>'+meta+'<h3>'+esc(c.title)+'</h3><p>'+esc(c.note)+'</p></div></section>'};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const vnum=v=>{const m=/(\d+)\.(\d+)/.exec(v||'');return m?+m[1]*1000+ +m[2]:0};
+const meta=c=>'<div class="meta">'+esc(c.tag)+' · '+esc(c.version)+' · '+esc(c.date)+'</div>';
+let qn=0;const openQs=[];   // every open question, for the summary at the top
+// a questions box: from a clip's own "ask" (head=null) or from a question card (shows its title and note)
+const qbox=(src,about,card)=>{
+  if(!(src.ask&&src.ask.length))return '';
+  const id='q'+(++qn),done=!!src.answered;
+  if(!done)src.ask.forEach(q=>openQs.push({id,about,q}));
+  return '<div class="qs'+(done?' done':'')+'" id="'+id+'"><div class="qh">'+(done?'Answered':'Question'+(src.ask.length>1?'s':'')+' for you')+'</div>'+
+    (card?'<div class="qt">'+esc(src.title)+'</div>'+(src.note?'<p>'+esc(src.note)+'</p>':''):'')+
+    '<ol>'+src.ask.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol></div>'};
+const media=c=>{const f=esc(c.file);return /\.(mp4|webm)$/i.test(c.file)?'<video src="'+f+'" controls playsinline preload="metadata"></video>':'<img src="'+f+'" alt="'+esc(c.title)+'" loading="lazy">'};
+// one clip card; extra = question boxes from cards linked to just this clip
+const clip=(c,extra)=>'<section class="clip">'+media(c)+'<div>'+meta(c)+'<h3>'+esc(c.title)+'</h3><p>'+esc(c.note)+'</p>'+qbox(c,c.title)+(extra||'')+'</div></section>';
+// a question card that isn't tied to any clip on the page: shown on its own, as before
+const loose=c=>'<section class="clip"><div>'+meta(c)+qbox(c,c.title,true)+'</div></section>';
+// lay out one section (Now or Earlier): rounds newest first; in each round, loose question cards first, then the clips,
+// with linked question cards right under their clip, or under their group of clips
+function lay(list){
+  const rounds=[];for(const c of list){const v=vnum(c.version);let r=rounds.find(r=>r.v===v);if(!r)rounds.push(r={v,items:[]});r.items.push(c)}
+  rounds.sort((a,b)=>b.v-a.v);
+  const onPage=new Set(list.filter(c=>c.file).map(c=>c.file));
+  let html='';
+  for(const r of rounds){
+    const files=r.items.filter(c=>c.file),cards=r.items.filter(c=>!c.file);
+    // groups: clips joined by question cards' "for" lists (a card whose clips overlap an earlier group joins it)
+    const groupOf=new Map(),groups=[];
+    for(const q of cards){
+      const fs=(q.for||[]).filter(f=>onPage.has(f)&&files.some(c=>c.file===f));
+      if(!fs.length)continue;
+      let g=fs.map(f=>groupOf.get(f)).find(Boolean);
+      if(!g)groups.push(g={files:[],cards:[]});
+      g.cards.push(q);for(const f of fs)if(!groupOf.has(f)){groupOf.set(f,g);g.files.push(f)}
+    }
+    for(const q of cards)if(!groups.some(g=>g.cards.includes(q)))html+=loose(q);
+    const drawn=new Set();
+    for(const c of files){
+      if(drawn.has(c.file))continue;
+      const g=groupOf.get(c.file);
+      if(!g){html+=clip(c);drawn.add(c.file);continue}
+      const gc=g.files.map(f=>files.find(x=>x.file===f));gc.forEach(x=>drawn.add(x.file));
+      const boxes=g.cards.map(q=>qbox(q,q.title,true)).join('');
+      html+=gc.length===1?clip(gc[0],boxes):'<div class="group"><div class="reel">'+gc.map(x=>clip(x)).join('')+'</div>'+boxes+'</div>';
+    }
+  }
+  return html}
 fetch('lane.json').then(r=>r.json()).then(L=>{
   document.getElementById('title').textContent=L.title;document.title=L.title;
-  const list=L.clips.slice().sort((a,b)=>vnum(b.version)-vnum(a.version)||(a.file?0:1)-(b.file?0:1));
-  // "Now": the newest round plus every round whose question card is still open (no answered flag; owner, Nov 29: an
-  // open round folded under a newer one got missed), newest first, each round's questions first; the rest in the drawer.
-  const top=list.length?vnum(list[0].version):0,open=new Set(list.filter(c=>!c.file&&c.ask&&!c.answered).map(c=>vnum(c.version)));open.add(top);
+  const list=L.clips.slice();
+  // "Now": the newest round plus every round with a question still open (no "answered" flag; owner, Nov 29: an
+  // open round folded under a newer one got missed); the rest in the drawer.
+  const top=list.reduce((m,c)=>Math.max(m,vnum(c.version)),0),open=new Set(list.filter(c=>c.ask&&c.ask.length&&!c.answered).map(c=>vnum(c.version)));open.add(top);
   const now=list.filter(c=>open.has(vnum(c.version))),old=list.filter(c=>!open.has(vnum(c.version)));
-  now.sort((a,b)=>vnum(b.version)-vnum(a.version)||(a.file?1:0)-(b.file?1:0));
-  document.getElementById('now').innerHTML=now.length?now.map(card).join(''):'<p class="empty">Nothing in review right now.</p>';
-  if(old.length){document.getElementById('old').innerHTML=old.map(card).join('');document.getElementById('older').hidden=false}
+  document.getElementById('now').innerHTML=now.length?lay(now):'<p class="empty">Nothing in review right now.</p>';
+  if(old.length){document.getElementById('old').innerHTML=lay(old);document.getElementById('older').hidden=false}
+  if(openQs.length){const nav=document.getElementById('open');nav.hidden=false;
+    // grouped by what they ask about: the clip or card name once (small), then each question on one line
+    let h='<h2>Open questions ('+openQs.length+')</h2>',last=null;
+    for(const o of openQs){if(o.id!==last){h+=(last?'</ol>':'')+'<div class="about">'+esc(o.about)+'</div><ol>';last=o.id}
+      h+='<li><a href="#'+o.id+'"><span>'+esc(o.q)+'</span></a></li>'}
+    nav.innerHTML=h+'</ol>';
+    nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();
+      const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+      const d=t.closest('details');if(d)d.open=true;
+      // clips above load lazily and push things down, so jump, then settle again once they've loaded
+      const go=()=>t.scrollIntoView({block:'center'});go();setTimeout(go,400);setTimeout(go,1200);t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')})}
 }).catch(()=>{document.getElementById('now').innerHTML='<p class="empty">The clip list didn’t load. Try reloading the page.</p>'});
 }
 </script>

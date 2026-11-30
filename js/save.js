@@ -18,7 +18,7 @@ const store={
    The whole save carries one number. When a future release changes how something is saved,
    bump SAVE_VERSION and add a step below that turns the old shape into the new one, so
    players keep their characters instead of losing them. Steps run in order, oldest first. */
-const SAVE_VERSION=11;
+const SAVE_VERSION=12;
 const SAVE_STEPS={
   // 0 → 1 (v0.14.1): saves from before version numbers. Shapes are unchanged; just clear out
   // any value that can't be read (half-written or corrupted) so it can't cause trouble later.
@@ -63,7 +63,13 @@ const SAVE_STEPS={
   11(){const strip=b=>{if(b&&b.w!=null)delete b.w};
     store.keys().forEach(k=>{if(k!=='ashfen-inv'&&k.indexOf('ashfen-inv-')!==0)return;const v=store.get(k,null);if(!v)return;
       delete v.wear;(v.bags||[]).forEach(strip);store.set(k,v)});
-    const bk=store.get('ashfen-bank',null);if(bk&&bk.slots){bk.slots.forEach(strip);store.set('ashfen-bank',bk)}}
+    const bk=store.get('ashfen-bank',null);if(bk&&bk.slots){bk.slots.forEach(strip);store.set('ashfen-bank',bk)}},
+  // 11 → 12 (keep every soul, owner Nov 29 late): a character's 'soul' key held one soul {z, x, y, xp}; now it holds
+  // {list: [souls], told} so dying again adds a soul instead of replacing it. An old soul becomes the first in the list, and
+  // since that player has already died with a soul, the one-time "You lost your soul" line counts as seen (told: 1).
+  12(){store.keys().forEach(k=>{if(k!=='ashfen-soul'&&k.indexOf('ashfen-soul-')!==0)return;const v=store.get(k,null);
+    if(!v||Array.isArray(v.list))return;
+    if(typeof v.z==='string'&&isFinite(v.x)&&isFinite(v.y)&&v.xp>0)store.set(k,{list:[{z:v.z,x:+v.x,y:+v.y,xp:v.xp|0}],told:1});else store.del(k)})}
 };
 (function upgradeSave(){
   const keys=store.keys();

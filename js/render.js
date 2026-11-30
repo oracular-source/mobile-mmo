@@ -473,7 +473,7 @@ const MOB_CAST_IMG={};Object.keys(MOB_CASTS).forEach(k=>{MOB_CAST_IMG[k]={};Obje
 // frame animations where they stood; Malrec's Candle Wake poses join his cast poses.
 Object.keys(BOSS_FX.deaths).forEach(k=>{const D=BOSS_FX.deaths[k];MOB_DEATH_IMG[k]={t:D.t,hold:0,fade:0,f:D.f.map(p=>({im:mk(p.rows,D.pal),ax:p.ax,by:p.by}))}});
 Object.keys(BOSS_FX.casts).forEach(k=>{MOB_CAST_IMG[k]=MOB_CAST_IMG[k]||{};Object.keys(BOSS_FX.casts[k]).forEach(n=>{const C=BOSS_FX.casts[k][n],f=p=>({im:mk(p.rows,C.pal),ax:p.ax,by:p.by});MOB_CAST_IMG[k][n]={h:C.h.map(f),r:C.r.map(f),rt:C.rt}})});
-Object.keys(MOB_POSES).forEach(k=>{if(k==='_deaths')return;const P=MOB_POSES[k],o={t:P.t};['wind','smear','hit','rec'].forEach(s=>{o[s]={im:mk(P[s].rows,P.pal),ax:P[s].ax,by:P[s].by}});MOB_POSE_IMG[k]=o});
+Object.keys(MOB_POSES).forEach(k=>{if(k==='_deaths')return;const P=MOB_POSES[k],o={t:P.t};['wind','wind2','smear','hit','rec'].forEach(s=>{if(P[s])o[s]={im:mk(P[s].rows,P.pal),ax:P[s].ax,by:P[s].by}});MOB_POSE_IMG[k]=o});
 // Riding (mounts build, owner OK'd the horse drafts Nov 28; replaces v0.211's first saddle). You sit on the saddled
 // chestnut from js/data/horses.js the way tools/horse_draft.py rider_frame seats you: everything above your legs in
 // the saddle, one leg astride down the horse's near side (one thigh step forward, then straight down) as long as your
@@ -729,14 +729,14 @@ function render(){
   for(let i=0;i<mobs.length;i++)ents.push(mobs[i]);
   if(zoneId==='over')for(let i=0;i<npcs.length;i++)ents.push(npcs[i]);
   if(A0&&A0.folk)for(let i=0;i<A0.folk.length;i++)ents.push(A0.folk[i]); // Town 1's townsfolk
-  if(pet)ents.push(pet);if(pet2)ents.push(pet2);if(decoy)ents.push(decoy);ents.push(player);peersHere().forEach(p=>{ents.push(p);(p.pets||[]).forEach(q=>ents.push(q))}); // other players and their pets (multiplayer, js/net.js)
+  if(pet)ents.push(pet);if(pet2)ents.push(pet2);if(decoy)ents.push(decoy);ents.push(player);peersHere().forEach(p=>{ents.push(p);(p.pets||[]).forEach(q=>ents.push(q))});if(net.state==='on')peers.forEach(p=>{if(p.dead&&p.z===zoneId)ents.push(p)}); // fallen players lie where they fell (card A) // other players and their pets (multiplayer, js/net.js)
   if(A0){const tv=treesInView(A0);for(let i=0;i<tv.length;i++)ents.push(tv[i])}
   ents.sort(byY);
   // A tree you (or your target) are behind fades so you never lose sight of the fight.
   const behind=(o,tr)=>o&&!o.dead&&o.y<tr.y&&o.x+6>tr.b[0]&&o.x-6<tr.b[2]&&o.y>tr.b[1]+4&&o.y-14<tr.b[3];
   const drawEnt=e=>{
     if(e===player){
-      player.castTip=null;if(player.dead>0)return;
+      player.castTip=null;if(player.dead>0){deathDraw(player,playerImg());return}player.deadT=null; // dead: the shared fall, then lying where you fell (js/anim.js deathDraw)
       const moving=player.tx!==null||joy.active||(settings.move==='hold'&&joy.id!==null)||keyMove();
       // The Monk's Feign Death (v0.245, js/anim.js monkLie): the fall, then flat on his back until he gets up (the crouch, or
       // Perfect Split's palm). Classes without the lying frames keep the old crouch.
@@ -784,6 +784,7 @@ function render(){
       return;
     }
     // Your partner: their class's look and weapon, walking or sitting, a glow while they cast (multiplayer step 1, js/net.js).
+    if(e.net&&e.dead){deathDraw(e,peerImg(e));return} // another player down: the same fall, lying until they respawn
     if(e.net){const im=peerImg(e),wf=walkFrame(im,e.walk,e.moving&&!e.sit),fo=im&&im.fo||0;
       shadow(Math.round(e.x)+(e.dir<0?-fo:fo),e.y,5);if(net.quiet||e.quiet)lx.globalAlpha=0.5;
       const P0=im&&im.poses;if(e.fd)e.fdWas=1;else if(e.fdWas){e.fdWas=0;if(!e.dead)monkRise(e,P0,e.fdRise)} // a Monk's Feign Death: lying, then up (js/anim.js)
@@ -821,7 +822,7 @@ function render(){
     // v0.102 (js/anim.js): the swing lunge moves the sprite only, never the mob itself.
     const an=mobAnim(m),fim=img.steps?walkFrame(img,m.walk,mmv).im:img,fb=img.steps?0:(mmv?(Math.floor(m.walk*6)%2):0);
     const hp=howlFrame(m); // Greyfang's howl pose while he howls, running legs and all (js/anim.js)
-    const pf=hp?null:poseFrame(m); // an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
+    const pf=hp?null:kingHeadFrame(m)||poseFrame(m); // kingHeadFrame: the ?kinghead draft (js/kinghead.js); an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
     if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
     if(m.root>0){lx.fillStyle='#5e3e24';for(let i=-5;i<=5;i+=2)lx.fillRect(Math.round(m.x)+i,Math.round(m.y)-((i+Math.floor(time*3))%3===0?2:1),1,2);lx.fillStyle='#3f6b3a';lx.fillRect(Math.round(m.x)-4,Math.round(m.y)-3,1,1);lx.fillRect(Math.round(m.x)+4,Math.round(m.y)-2,1,1)}
     if(m.snare>0&&Math.floor(time*3)%2===0&&!fxo.some(f=>f.k==='bola'&&f.m===m)){ // the bola's wrap already shows the snare (v0.245)
@@ -863,6 +864,7 @@ function render(){
     lx.globalAlpha=0.35*f;lx.fillStyle=p.col;lx.fillRect(x-3,y-h,7,h);lx.globalAlpha=0.9*f;lx.fillRect(x-1,y-h-4,3,h+4);lx.globalAlpha=1});
   parts.forEach(p=>{lx.fillStyle=p.col;lx.fillRect(Math.round(p.x),Math.round(p.y),1,1)});
   fxDraw(); // slashes, sinking bodies, the Skeleton King's bone (js/anim.js)
+  kingHeadDraw(0); // the ?kinghead draft's bats (js/kinghead.js)
   lx.restore();
   // v0.71: def.glow = a named that carries its own cold light (the Drowned Prior's lantern; without it he melted into his
   // dark water and read as a plain hooded shape).
@@ -899,7 +901,7 @@ function render(){
   lights.forEach(l=>{if(l.w>0){lx.globalAlpha=l.w/255;lx.drawImage(lightStamp(l.r,amb,'warm'),l.x-l.r-1,l.y-l.r-1)}if(l.c>0){lx.globalAlpha=l.c/255;lx.drawImage(lightStamp(l.r,amb,'cool'),l.x-l.r-1,l.y-l.r-1)}}); // c = cold daylight
   lx.restore();
   drawGlows();
-  lx.save();lx.translate(-camX,-camY);fxDrawLit();soulDraw();castGlowDraw();auraDraw();peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
+  lx.save();lx.translate(-camX,-camY);fxDrawLit();kingHeadDraw(1);soulDraw();castGlowDraw();auraDraw();peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
   cx.setTransform(1,0,0,1,0,0); // back to screen pixels for the crisp text layer
   // Crisp text layer
   cx.textAlign='center';cx.textBaseline='middle'; const td=dpr*UIZ; // td: text and bar size; UIZ grows them with the desktop HUD (PC check), 1 on phones
@@ -908,6 +910,7 @@ function render(){
   // Your partner's name over their head, with a thin health bar and their cast bar (multiplayer step 1).
   peersHere().forEach(r=>{const pk=player.allyId===r.id,sx=(r.x-camX)*S,sy=(r.y-24-camY)*S,w=26*td,h=3*td;
     cx.font='600 '+Math.round(10*td)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*td;cx.strokeStyle='#000';const nm=(pk?'+ ':'')+r.name;cx.strokeText(nm,sx,sy);cx.fillStyle=pk?'#ffd27a':'#9fd8ff';cx.fillText(nm,sx,sy); // gold with a + while picked for your heals
+    if(r.souls&&r.souls.length)peerSoulMark(sx+cx.measureText(nm).width/2+3*td,sy,td); // they have XP waiting in a soul (js/anim.js)
     cx.fillStyle='#000';cx.fillRect(sx-w/2-td,sy+6*td-td,w+2*td,h+2*td);cx.fillStyle='#3a1418';cx.fillRect(sx-w/2,sy+6*td,w,h);cx.fillStyle='#d8433e';cx.fillRect(sx-w/2,sy+6*td,w*Math.max(0,Math.min(1,r.hp/r.mhp)),h);
     if(r.cast){cx.fillStyle='#000';cx.fillRect(sx-w/2-td,sy+10*td-td,w+2*td,h+2*td);cx.fillStyle=r.cast.col||'#cfc8b2';cx.fillRect(sx-w/2,sy+10*td,w*r.cast.p,h)}});
   // Sleeping (mesmerized) mobs: "Zz" and seconds left, so you know when to re-mez.

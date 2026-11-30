@@ -5,7 +5,11 @@ the owner instead of buried in the one big working showcase.
 Each page holds only the lane's newest clips (NEWEST, plus question cards from those rounds); the working showcase stays
 the full archive. A clip's lane is its "lane" field in docs/media/clips/clips.json, else guessed from its tag (TAG_LANE).
 Lane artifacts (slug per lane) are listed in tools/showcase/lanes.json; a new lane: run this, publish_files without a slug
-(title "<Lane> lane showcase"), then add its slug there."""
+(title "<Lane> lane showcase"), then add its slug there.
+Questions (owner, Nov 29): put "ask": [...] on the clip entry it's about (shows under that clip). For one question about
+several clips, a question card (no file, "ask") with "for": [clip file names] shows under that group of clips. A card with no
+"for" still shows at the top of its round. "answered": true closes a clip's or card's questions. The page lists every open
+question at the top; tapping one scrolls to it."""
 import json,os,sys
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CLIPS=os.path.join(ROOT,'docs/media/clips')
@@ -33,7 +37,9 @@ def build(lane):
         if n>=NEWEST:break
         if vnum(c['version']) not in keep:keep.append(vnum(c['version']))
     files=[c for c in mine if c.get('file') and vnum(c['version']) in keep]
-    clips=[c for c in mine if c.get('file') in {f['file'] for f in files} or (not c.get('file') and vnum(c.get('version')) in keep)]
+    kept={f['file'] for f in files}
+    # question cards: those from the kept rounds, plus any whose "for" names a kept clip (it shows under that clip)
+    clips=[c for c in mine if c.get('file') in kept or (not c.get('file') and (vnum(c.get('version')) in keep or kept & set(c.get('for') or [])))]
     out={'lane':lane,'title':TITLES.get(lane,lane.title()+' lane'),'clips':clips}
     os.makedirs(os.path.join(ROOT,'tools/showcase/lanes'),exist_ok=True)
     p=os.path.join(ROOT,'tools/showcase/lanes/%s.json'%lane);json.dump(out,open(p,'w'),indent=1,ensure_ascii=False)

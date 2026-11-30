@@ -245,7 +245,7 @@ def fix_rend(R):
 # the chain, the sleeve drawn to the hand in every frame), so this tool leaves MOB_POSES.prior alone.
 
 # ---------- main ----------
-fix_skel(MP['skel']);fix_king(MP['boss1']);fix_greyfang(MP['greyfang']);fix_rend(RF['rend']['oldscar'])
+fix_skel(MP['skel']);fix_king(MP['boss1']);fix_rend(RF['rend']['oldscar'])   # Greyfang moved to tools/greyfang_bite.py (v0.268, legs down)
 if __name__=='__main__':
   out=src
   out=out[:mMP.start(1)]+json.dumps(MP,separators=(',',':'))+out[mMP.end(1):]

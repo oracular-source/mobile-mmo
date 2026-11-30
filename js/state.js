@@ -68,11 +68,13 @@ const enchCls=e=>e>=5?' ench5':e>=3?' ench3':'';     // the glow: faint at +3, s
 // got (save v7): every named or rare item that has ever landed in this character's bags, for the Journal's collection log.
 const lootMem=(function(){const d={first:{},dry:{},blueAt:{},got:{}};try{const v=store.get(KEY('loot'),null);if(v){d.first=v.first||{};d.dry=v.dry||{};d.blueAt=v.blueAt||{};d.got=v.got||{}}}catch(e){}return d})();
 const saveLoot=()=>store.set(KEY('loot'),lootMem);
-// Your soul (save v11, owner Nov 29): where this character last died with XP to lose, and how much XP it holds:
-// soul.cur = {z: area, x, y, xp} or null. One per character (its own key, 'ashfen-soul[-class]'); the rules are in js/combat.js.
-const soul={cur:(function(){try{const v=store.get(KEY('soul'),null);
-  return v&&typeof v.z==='string'&&isFinite(v.x)&&isFinite(v.y)&&v.xp>0?{z:v.z,x:+v.x,y:+v.y,xp:v.xp|0}:null}catch(e){return null}})(),fx:[]};
-const saveSoul=()=>{if(soul.cur)store.set(KEY('soul'),soul.cur);else store.del(KEY('soul'))};
+// Your souls (save v12; owner Nov 29 late: keep every soul, dying again never replaces one): soul.list = [{z: area, x, y, xp}]
+// oldest first, each holding its own XP, each taken back by touching it (rules in js/combat.js). told: the first-soul line
+// ("You lost your soul...") has been shown, once per character. Its own key per character, 'ashfen-soul[-class]'.
+// bornT (not saved) is when a soul rose, for its rise.
+const soul=(function(){const d={list:[],told:0,fx:[]};try{const v=store.get(KEY('soul'),null);
+  if(v&&Array.isArray(v.list)){d.told=v.told?1:0;d.list=v.list.filter(q=>q&&typeof q.z==='string'&&isFinite(q.x)&&isFinite(q.y)&&q.xp>0).map(q=>({z:q.z,x:+q.x,y:+q.y,xp:q.xp|0}))}}catch(e){}return d})();
+const saveSoul=()=>{if(soul.list.length||soul.told)store.set(KEY('soul'),{list:soul.list.map(q=>({z:q.z,x:q.x,y:q.y,xp:q.xp})),told:soul.told});else store.del(KEY('soul'))};
 const spellMult=()=>1+stat('int')*STATS.int*(C.intX||1); // INT: spell damage and healing per point (stats pass: WIS's share moved to mana regen). intX: a class whose INT counts extra (Shaman)
 const petMult=()=>1+stat('int')*STATS.pet;              // INT: +3% pet damage per point, same as spells (v0.209; was 2%)
 // Pink tricks (v0.121): the trick an item does in your hands (weapons by class, named items for everyone), and the ones you're wearing.
