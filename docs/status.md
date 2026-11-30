@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.274** (Nov 29, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.275** (Nov 29, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
@@ -20,6 +20,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Order (owner, Nov 29):** animations first, playthrough after; balance on the back burner. **Waiting for his OK:** Art 1's ~20 v0.270 questions (unblocks Code's Skeleton King work), Sound's 4 monster-sound questions, his v0.269 test notes for Code, showcase draft 4 notes (v0.266, 52 s, music back). **Waiting for his playtest:** playthrough, timed climb, two-phone test, borders walk, wizard's lines. **Open:** teammate jump (testing-only) to Code now or backlog. After Zone 1: fight clips with bot captions, UI pass |
 
 ## Last shipped (Nov 28–29)
+- v0.275 sound: warning ding dropped (owner: each monster's notice sound is its warning); next: each monster family's own attack sound
 - v0.274 Art 2 round 1: horse north/south views draft (front/back, all coats, riders both ways, turning mock-up); Art 2 lane showcase opened
 - v0.273 Code: spells grow with level (cast glow/bolts by current mana cost); guests see boar charge, Greyfang howl, monster moves; guest Garrote interrupts
 - v0.272 sound: warning ding drafts (4 takes on the Sound showcase, not in the game yet); slow fade-ins no longer cut short
