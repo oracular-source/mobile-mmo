@@ -184,7 +184,7 @@ const FORKS={
     {id:'b',name:'Bone Knight',desc:'One tougher skeleton (half again the health, more armor, about the same damage). Every 8s it taunts back any mob that turned on you.',set:{pet:{name:'bone knight',img:'pet',hp:[45,21],dmg:[3.1,1.6],ac:12,taunt:8,say:'A bone knight in rusted plate claws its way out of the ground.'}}}]},
   {lvl:12,ab:'plague',opts:[
     {id:'a',name:'Leaping Plague',desc:'When the plagued mob dies, the rest of the plague jumps to the nearest mob that\'s fighting you.',set:{dmg:[4.4,2.2],leap:1}},
-    {id:'b',name:'Twin Plague',desc:'Stacks twice on one mob (each copy a bit weaker): cast it again while it\'s still on.',set:{dmg:[2.6,1.3],stack:2}}]},
+    {id:'b',name:'Twin Plague',desc:'Stacks twice on one mob (each copy a bit weaker): cast it again while it\'s still on.',set:{dmg:[3.2,1.6],stack:2}}]},
   {lvl:14,ab:'tap',opts:[
     {id:'a',name:'Bone Tap',desc:'Lifetap also heals your skeleton for half of what it heals you.',set:{petTap:0.5}},
     {id:'b',name:'Twin Tap',desc:'Lifetap also hits a second mob near your target for half.',set:{twin:0.5}}]}],
@@ -216,8 +216,8 @@ const FORKS={
     {id:'a',name:'Garrote',desc:'From Hide: stops a caster\'s spell, delays its next one, and bleeds double.',set:{dmg:[4.4,2.2],garrote:2}},
     {id:'b',name:'Lacerate',desc:'Stacks up to 3 times on one mob (each a bit weaker), for long fights.',set:{dmg:[3,1.5],stack:3}}]}],
   cleric:[{lvl:10,ab:'renew',opts:[
-    {id:'a',name:'Warding Renew',desc:'Renew heals 30% more, and while it lasts the next big hit on you is blocked.',set:{ward:1,heal:[5.2,2.3]}},
-    {id:'b',name:'Radiant Renew',desc:'Each tick also burns every mob near you, not just undead (undead take more).',set:{holyAll:0.6}}]},
+    {id:'a',name:'Warding Renew',desc:'Renew heals 50% more, and while it lasts the next big hit on you is blocked.',set:{ward:1,heal:[6,2.6]}},
+    {id:'b',name:'Radiant Renew',desc:'Each tick also burns every mob near you, not just undead (undead take more).',set:{holyAll:0.45}}]},
   {lvl:12,ab:'hlight',opts:[
     {id:'a',name:'Judgment',desc:'A bigger hit, and the target deals 15% less damage for 6s.',set:{dmg:[7.5,3],weak:0.85,weakT:6}},
     {id:'b',name:'Holy Nova',desc:'Light bursts around you: hits every mob near you and heals you a little per mob hit.',set:{kind:'cleave',tgt:0,radius:36,dmg:[5,2],tapPer:[2.5,1]}}]},
@@ -249,7 +249,7 @@ const FORKS={
     {id:'a',name:'Plague Cloud',desc:'Also spreads to up to 3 mobs near your target, at 70% strength.',set:{spores:3,sporeX:0.7}},
     {id:'b',name:'Withering Cloud',desc:'One mob: it hits 15% softer, and your Siphon heals half again as much off it.',set:{dmg:[3.3,1.5],weak:0.85,wither:1.5}}]},
   {lvl:14,ab:'minion',opts:[
-    {id:'a',name:'Ghoul',desc:'A tougher minion that taunts back any mob that turns on you every 8s.',set:{pet:{name:'ghoul',img:'minion',hp:[30,13],dmg:[2.2,1.1],ac:8,taunt:8,say:'A ghoul drags itself up out of the dirt.'}}},
+    {id:'a',name:'Ghoul',desc:'A tougher minion that taunts back any mob that turns on you every 8s.',set:{pet:{name:'ghoul',img:'minion',hp:[30,13],dmg:[2.7,1.3],ac:8,taunt:8,say:'A ghoul drags itself up out of the dirt.'}}},
     {id:'b',name:'Wraith',desc:'A fragile wraith whose hits heal you.',set:{pet:{name:'wraith',img:'minion',hp:[11,5],dmg:[3,1.5],ac:1,tap:0.6,say:'A wraith rises, cold and hungry, at your side.'}}}]}],
   wizard:[{lvl:10,ab:'shatter',opts:[
     {id:'a',name:'Deep Shatter',desc:'A bigger single hit.',set:{dmg:[44,15.5]}},

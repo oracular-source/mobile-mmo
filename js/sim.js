@@ -44,7 +44,8 @@ const B={
   hot:id=>(player.hots||[]).some(o=>o.id===id),
   // Point Blink away from a mob (Blink goes the way you last moved).
   faceAway:m=>{const dx=player.x-m.x,dy=player.y-m.y,d=Math.hypot(dx,dy)||1;player.fx=dx/d;player.fy=dy/d},
-  dot:(m,id)=>m.dots.some(d=>d.id===id),
+  // A stacking DoT (Twin Plague, Lacerate) counts as 'on' only at full stacks, so the bot re-casts it as the choice says.
+  dot:(m,id)=>m.dots.filter(d=>d.id===id).length>=((ABI[id]&&ABI[id].stack)||1),
   stop:()=>{player.tx=null},
   // Walk toward a mob until within r. Returns true once in range.
   near:(m,r)=>{if(r<=20)r+=pad(m); /* melee: stand where its size lets you reach (fx.js pad) */if(dist(player,m)>r){player.sit=false;player.tx=m.x;player.ty=m.y;return false}player.tx=null;return true},

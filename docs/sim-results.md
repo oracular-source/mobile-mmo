@@ -93,6 +93,40 @@ Median ~4.5 h, band 3.6–5.4 h. In the band except Enchanter A (5.6, +22%) and 
 
 **Reading it:** with gear every class but the Ranger beats Malrec plus the finale, all first try; the Prior falls to all 14, the Bellringer to all but the Magician on side A (Volatile; one seed). Before the pass (same kit): the Wizard Gated out and the Bard took 30 min and lost. **Ranger:** wins with no choice picked; the level 12 Volley choice (either side) loses, the bot stands in Malrec's melee (Known issues). **Runs are 5–12 min with gear**, under the 10–15 target set for naked best-case bots; real play is slower (owner's playthrough will tell). **Naked at level 15** (v0.189, no forks): Necro, SK, Paladin, Wizard, Druid, Rogue, Warrior, Bard lose; nobody arrives naked, so gear is the yardstick now.
 
+## Level 10+ choices, mixed picks (Nov 29, final balance pass, Code chat helper)
+`python3 tools/dungeon.py --kit --mix AAA,AAB,ABA,ABB,BAA,BAB,BBA,BBB` (new `--mix`: three letters = the level 10 / 12 / 14 picks). One seed, level 15, kit on, the whole monastery plus the finale. All 12 classes below (Wizard and Shaman done by other helpers). Cell: run minutes · Malrec kill seconds. Numbers are from **before** this pass's tweaks.
+
+**All 96 runs won, 0 deaths** (the Ranger's old Volley loss is gone).
+
+| Class | AAA | AAB | ABA | ABB | BAA | BAB | BBA | BBB |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Druid | 7.3 · 77s | 7.3 · 77s | 6.6 · 77s | 6.6 · 77s | 7.6 · 91s | 7.7 · 97s | 7.3 · 93s | 7.2 · 91s |
+| Warrior | 9.3 · 126s | 8.9 · 119s | 8.8 · 109s | 8.5 · 99s | 8.7 · 118s | 8.6 · 111s | 8.9 · 105s | 8.7 · 102s |
+| Rogue | 5.4 · 58s | 5.4 · 64s | 5.4 · 52s | 5.3 · 46s | 5.3 · 55s | 5.4 · 58s | 5.2 · 53s | 5.3 · 60s |
+| Necromancer | 7.5 · 130s | 7.1 · 134s | 8.3 · 129s | 8.4 · 140s | 6.4 · 88s | 6.4 · 85s | 7.5 · 104s | 7.5 · 99s |
+| Cleric | 9.6 · 143s | 9.6 · 143s | 9.6 · 137s | 9.6 · 137s | 8.3 · 117s | 8.1 · 117s | 8.3 · 114s | 8.2 · 114s |
+| Enchanter | 6.7 · 64s | 6.9 · 65s | 6.9 · 67s | 7.0 · 68s | 6.8 · 78s | 6.9 · 70s | 6.8 · 78s | 6.9 · 73s |
+| Paladin | 7.6 · 101s | 7.8 · 105s | 7.6 · 100s | 7.5 · 100s | 6.2 · 78s | 6.0 · 72s | 6.2 · 75s | 6.2 · 79s |
+| Shadow Knight | 9.0 · 90s | 6.9 · 85s | 9.4 · 84s | 7.5 · 79s | 8.8 · 82s | 7.2 · 78s | 9.4 · 88s | 7.8 · 80s |
+| Magician | 6.6 · 83s | 6.0 · 69s | 6.1 · 73s | 5.9 · 61s | 6.2 · 75s | 5.6 · 69s | 5.6 · 70s | 5.0 · 57s |
+| Ranger | 7.7 · 90s | 7.9 · 94s | 7.3 · 80s | 7.4 · 85s | 7.8 · 106s | 7.9 · 105s | 7.6 · 95s | 7.6 · 95s |
+| Monk | 9.1 · 169s | 8.3 · 117s | 8.2 · 136s | 8.0 · 118s | 7.8 · 117s | 7.8 · 119s | 7.4 · 120s | 7.2 · 114s |
+| Bard | 6.5 · 86s | 6.5 · 86s | 6.1 · 64s | 6.1 · 64s | 6.4 · 88s | 6.4 · 88s | 6.1 · 64s | 6.1 · 64s |
+
+**Reading it (before the tweaks):**
+- **Flat, fine:** Rogue (5.2–5.4), Enchanter (6.7–7.0), Ranger (7.3–7.9), Warrior (8.5–9.3), Bard (6.1–6.5), Druid (6.6–7.7).
+- **Lopsided:** Cleric 10 (Radiant Renew ~15% faster than Warding Renew), Paladin 10 (Wide Consecrate ~20% faster than Sanctuary), Shadow Knight 14 (Wraith ~20% faster than Ghoul), Necro 12 (Twin Plague ~14% slower than Leaping Plague). Dungeon 1 is mostly living mobs, so undead-only bonuses (Warding's holy pulse, Sanctuary's burn) count for little here; the B sides hit everything.
+- **Mixed-pick finding:** Necro **Bone Pair + Twin Plague** (ABA/ABB 8.3–8.4 min) is the worst combo; Bone Knight + Leaping (BAA/BAB 6.4) the best, a 30% spread. Twin Plague with Bone Knight is fine on Malrec.
+- **Every A slower, a little each:** Monk (AAA 9.1 vs BBB 7.2; Perfect Split costs ~11%, AAA's Malrec 169s is the outlier) and Magician (AAA 6.6 vs BBB 5.0; each B ~0.3–0.5 min faster). Not lopsided per pick, but all-B is the clear build.
+- **Choice untested here (identical times):** Bard 14 (Dirge), Druid 14 (Mend: with gear the bot never needs the heal), Cleric 12 barely moves.
+
+**Changes:**
+- **Sim bot:** a stacking DoT (Twin Plague, Lacerate) now counts as "on" only at full stacks, so the bots re-cast it as the choice says (before they played one copy, a straight downgrade). No-choice sim unchanged (`check.py` baseline passes).
+- **Cleric Warding Renew:** heals 50% more (was 30%): heal 5.2+2.3/lvl → 6+2.6/lvl. **Radiant Renew:** burn on living mobs 0.6 → 0.45. Cleric A vs B gap ~15% → ~8% (AAA 9.5, BBB 8.5 min).
+- **Shadow Knight Ghoul:** damage 2.2+1.1/lvl → 2.7+1.3/lvl (still below the Wraith's 3). AAA 9.0 → 8.2 min.
+- **Necro Twin Plague:** each copy 2.6+1.3/lvl → 3.2+1.6/lvl (two copies 6.4 vs Leaping's 4.4 + the jump). Barely moved (ABA 8.3 → 8.5): left as a Known issue.
+- **Paladin:** tried Sanctuary radius 22 + more undead burn, and a lighter Wide Consecrate on living mobs: no change in the run (7.6 vs 6.2), so both were reverted. Known issue.
+
 Made by the testing grounds sim (`js/sim.js`), v0.24, Nov 18. Each class's bot plays by its playbook (`docs/playbooks.md`) with no gear, against mobs at its own level (Boss 1 is always level 7). **Every level from 1 to 10** (the level cap) is run now, and Boss 1 is tried from level 6 up, so you can see where a class turns the corner. Each line is 10 fights with fixed seeds 1000–1009, so running it again gives the same numbers until the game changes.
 
 How to read it: **Kill** = seconds from the pull to the last mob dying (wins only). **Rest** = seconds sitting afterward to get back to 80% health and mana. **Dmg taken** and **Mana used** are per fight. **Mob HP left** = how much health the mobs still had when you lost. **Beats Boss 1** = the first level that wins 5 or more fights in 10 (a retry or two gets it done).
