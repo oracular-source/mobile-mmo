@@ -175,8 +175,9 @@ function mkRags(id,wid,lk,off,ol){
   // v0.68: the hand-drawn 15x18 look when there is one (all 14 classes); the 20x24 shrink below stays as a fallback.
   // Nov 27 (character lane): the approved draft 2 body with attack poses, built by tools/player_frames.py.
   // Owner (Nov 28): with no weapon, the empty-hand frames (e: arm hanging at the side, fists on strikes) replace the cut ones.
-  // castDraftPf: the ?cast draft adds its frames as pose cx (js/anim.js); without ?cast it hands the entry back unchanged.
-  const pfA=PLAYER15[id],ek=pfA&&[(off||'')+(wid?'':'e'),off||null,!wid?'e':null].find(k=>k&&pfA[k]),eh=ek?pfA[ek]:null,pf0=castDraftPf(id,eh?Object.assign({},pfA,eh,{p:Object.assign({},pfA.p,eh.p),pg:Object.assign({},pfA.pg,eh.pg)}):pfA,wid);if(pf0){const D=r=>dress(r,id,lk),pf=lk?Object.assign({},pf0,{s:D(pf0.s),a:D(pf0.a),b:D(pf0.b),p:Object.fromEntries(Object.entries(pf0.p).map(([k,v])=>[k,v.map(D)]))}):pf0;const pal=Object.assign({},RAG15_COMMON,pf.c,dressPal(id,lk));
+  // castHoldPf: robe casters get their cast hold frames as pose cx (js/anim.js), and with no off-hand item showing (ol '')
+  // the open-palm off hand, standing and casting.
+  const pfA=PLAYER15[id],ek=pfA&&[(off||'')+(wid?'':'e'),off||null,!wid?'e':null].find(k=>k&&pfA[k]),eh=ek?pfA[ek]:null,pf0=castHoldPf(id,eh?Object.assign({},pfA,eh,{p:Object.assign({},pfA.p,eh.p),pg:Object.assign({},pfA.pg,eh.pg)}):pfA,wid,!ol);if(pf0){const D=r=>dress(r,id,lk),pf=lk?Object.assign({},pf0,{s:D(pf0.s),a:D(pf0.a),b:D(pf0.b),p:Object.fromEntries(Object.entries(pf0.p).map(([k,v])=>[k,v.map(D)]))}):pf0;const pal=Object.assign({},RAG15_COMMON,pf.c,dressPal(id,lk));
     if(id==='bard'&&ol&&(off==='L'||off==='B'))Object.assign(pal,ol[0]==='p'?OFFHAND_LUTE_PINK:OFFHAND_LUTE[+ol]||OFFHAND_LUTE[1]); // calm lute ladder (owner, Nov 28)
     const mid=pf.s[0].length>>1,h0=gridHand(pf.s,mid),fix=id==='magician'?h0:null, // the Magician's book stays put while he casts
       oh=pf.oh,ohf=q=>{if(oh){q.hand=[oh[0],oh[1]];q.turn=oh[2]||0}return q}, // oh: where the off-hand item hangs when standing (the Rogue's near hand)
@@ -308,6 +309,11 @@ function bowString(g,m,L,T,bw){const R=bw.rows,gr=bw.gr,line=R[gr],hc=[];for(let
   const ln=(a,b,c)=>{const n=Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]))||1;for(let i=0;i<=n;i++)px(Math.round(a[0]+(b[0]-a[0])*i/n),Math.round(a[1]+(b[1]-a[1])*i/n),c)};
   const sc=bw.pal.s||'#e8e2cf';ln([top[0],top[1]-1],[hx,hy],sc);ln([hx,hy],[bot[0],bot[1]+1],sc);
   for(let x=hx;x<=front+1;x++)px(x,hy,'#9a7448');px(front+1,hy,'#d8dde4');px(front+2,hy,'#d8dde4');px(hx-1,hy,'#e8e2cf')} // shaft, steel head, fletching
+// The glow spot moved from the top of the shaft to the weapon's head when the head sits off to one side (the crook's
+// hook: WEAPON_TIP [across, down]), turned with the weapon (its quarter turns and slant, or its real angle).
+function tipOff(t,deg,lean,o){if(!o)return t;let u,p;if(lean&&deg%90){const L=leanOf(deg);u=L.u;p=L.p}
+  else{const a=deg*Math.PI/180;u=[Math.sin(a),-Math.cos(a)];p=[Math.cos(a),Math.sin(a)]}
+  return[t[0]+Math.round(p[0]*o[0]-u[0]*o[1]),t[1]+Math.round(p[1]*o[0]-u[1]*o[1])]}
 function armed(im,pf,cls,wid){const type=ITEMS[wid].wt,look=ITEMS[wid].look,T=WEAPON_LOOKS[type],L=T[look]||T[Math.min(4,look)];
   if(!L)return im;const pal=weaponPal(cls,wid),cache={},ck=(deg,ln)=>deg+(ln?ln.tilt?'t':'l':''),wp=(deg,ln)=>cache[ck(deg,ln)]||(cache[ck(deg,ln)]=weaponAt(L[0],L[1],deg,pal,ln));
   const bw=type==='bow'?{rows:L[0],gr:L[1],pal:pal,wpS:deg=>cache['s'+deg]||(cache['s'+deg]=weaponAt(L[0].map(r=>r.replace(/s/g,'.')),L[1],deg,pal))}:null;
@@ -315,13 +321,13 @@ function armed(im,pf,cls,wid){const type=ITEMS[wid].wt,look=ITEMS[wid].look,T=WE
   // the Shadow Knight's hack and the Bard's rapier as approved), 2 = tilted (a straight slanted line, tiltRows).
   const fr=pf.wf===2?2:!!pf.wf,lean=pf.lean||{},bl=/sword|dagger|rapier/.test(type),H=WEAPON_HEAD45[type],
     tk={tilt:1,blade:bl,h45:H&&(H[look]||H[Math.min(4,look)])},lv=v=>v===2?tk:v?(bl?1:'head'):0,
-    palN=Object.assign({},pal,{k:null}),wpN=(deg,ln)=>cache['n'+ck(deg,ln)]||(cache['n'+ck(deg,ln)]=weaponAt(L[0],L[1],deg,palN,ln));
+    palN=Object.assign({},pal,{k:null}),TO=typeof WEAPON_TIP!=='undefined'&&WEAPON_TIP[type]&&(WEAPON_TIP[type][look]||WEAPON_TIP[type][Math.min(4,look)]),wpN=(deg,ln)=>cache['n'+ck(deg,ln)]||(cache['n'+ck(deg,ln)]=weaponAt(L[0],L[1],deg,palN,ln));
   const gs=pf.g&&pf.g.s,ls=lv(lean.s),o=withWeapon(im,gs,wp,null,ls,fr,wpN);o.fo=im.fo;o.steps=im.steps.map(st=>withWeapon(st,gs,wp,null,ls,fr,wpN));o.poses={};
   Object.keys(im.poses).forEach(k=>{o.poses[k]=im.poses[k].map((p,i)=>{const m=pf.pg&&pf.pg[k]&&pf.pg[k][i],ln=lv(lean[k]&&lean[k][i]),a=withWeapon(p.im,m,wp,bw,ln,fr,wpN);
     // tip: the top of the weapon (grip spot moved up by the grip row; poses hold it upright), where the channel glow sits
     // head: where the weapon's head really is at its angle (the gleam and tip impacts use it, owner v0.210)
     // a leaning staff on a cast (the Magician, 20 degrees): the channel glow follows its top
-    const dy=m?a.h-p.im.h-(a.by||0):0,tp=m&&weaponTop(k==='cast'||k==='cx'?(m[2]||0):0,L[1],ln,L[0]),hd=m&&weaponTop(m[2]||0,L[1],ln,L[0]);
+    const dy=m?a.h-p.im.h-(a.by||0):0,cd=k==='cast'||k==='cx'?(m&&m[2]||0):0,tp=m&&tipOff(weaponTop(cd,L[1],ln,L[0]),cd,ln,TO),hd=m&&tipOff(weaponTop(m[2]||0,L[1],ln,L[0]),m[2]||0,ln,TO);
     return{im:a,ax:p.ax+(a.pad||0),tip:m?[m[0]+(a.pad||0)+tp[0],m[1]+dy+tp[1]]:null,head:m?[m[0]+(a.pad||0)+hd[0],m[1]+dy+hd[1]]:null,legs:p.legs.map(l=>withWeapon(l,m,wp,bw,ln,fr,wpN))}})});
   return o}
 // Walk cycle for pictures that have step frames: stand, left foot up, stand, right foot up (body rises on steps).
@@ -685,7 +691,7 @@ function render(){
       // Channel glow (character lane, owner Nov 27): a spell with a cast time charges at the staff tip (or the hand, or in
       // front of the body for classes with no cast pose); js/anim.js castGlowDraw draws it and the light pool grows with it.
       const fl0=player.flash,flE=fl0?time-fl0.t0:9;if(flE>=FLASH_T||player.cast)player.flash=null;
-      const cdg=player.cast?null:castDraftGlow(); // ?cast draft: the glow follows the raise, hold and release (js/anim.js)
+      const cdg=player.cast?null:castHoldGlow(player); // the cast hold: the glow follows the raise, hold and release (js/anim.js)
       const ga=player.cast&&!player.cast.a.melee?player.cast.a:cdg!=null?player.pose.cd.a:player.flash?player.flash.a:null;
       if(ga&&!player.sit){let tx,ty;
         if(pp&&pp.tip){const im=moving&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(player.x)-(player.dir<0?im.w-1-pp.ax:pp.ax),dy=Math.round(player.y+1)-im.h+(pp.by||0)+(im.by||0);
@@ -724,7 +730,8 @@ function render(){
         return{x:e.dir<0?dx+pim.w-1-pp.tip[0]:dx+pp.tip[0],y:dy+pp.tip[1]}}return{x:Math.round(e.x)+e.dir*dx0,y:Math.round(e.y)-dy0}};
       const flE=e.flash?time-e.flash.t0:9;if(flE>=FLASH_T||e.cast)e.flash=null;
       e.boltTip=tipAt(6,10); // their spell bolts leave from here (js/anim.js spellBolt)
-      e.castTip=null;if((e.cast||e.flash)&&!e.sit){const q=tipAt(6,10);e.castTip={x:q.x,y:q.y,p:e.cast?Math.max(0,Math.min(1,e.cast.p||0)):1-flE/FLASH_T,col:(e.cast||e.flash).col||'#cfc8b2',tier:1}}
+      const cdg=e.cast?null:castHoldGlow(e),cd=cdg!=null?e.pose.cd:null; // their cast hold's glow (js/anim.js)
+      e.castTip=null;if((e.cast||e.flash||cd)&&!e.sit){const q=tipAt(6,10);e.castTip={x:q.x,y:q.y,p:e.cast?Math.max(0,Math.min(1,e.cast.p||0)):cd?cdg:1-flE/FLASH_T,col:(cd||e.cast||e.flash).col||'#cfc8b2',tier:cd?cd.tier:1}}
       const auE=e.aura?time-e.aura.t0:9;if(auE>=AURA.t||e.cast)e.aura=null;
       e.atkTip=null;if(e.aura&&!e.sit){const q=tipAt(7,8);e.atkTip={x:q.x,y:q.y,p:auE/AURA.t,col:e.aura.col}}
       return}

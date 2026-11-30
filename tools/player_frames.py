@@ -5,6 +5,7 @@
 # Run: python3 tools/player_frames.py
 import os,sys,json,re;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import player_pass_draft as PD, warrior_draft as W
+import punch_set as PS   # v0.243 bare-handed punch set
 import warrior_swing_draft as WS
 # Owner (Nov 27): the old chop ended with the blade pointing at the ground and read as stabbing down; option A,
 # a forward slash ending just below level, replaces it for all three knights (same body as chop_2, so same head spot).
@@ -159,8 +160,8 @@ def cleric_swat(idle):
         for r in g:r+=['.']*(n-len(r))
     return [[''.join(r) for r in g] for g in (w,m,st)]
 SWAT_GRIP=[[0,8,270],[6,9,90],[12,8,90]]   # fill-grid hand spot and mace angle per frame
-POSE_T={'rogue':{'dbl':[0.06,0.2,0.14,0.08,0.22]},'cleric':{'main':[0.1,0.04,0.14]}}   # seconds per frame
-POSE_HIT={'rogue':{'dbl':[1,4]},'cleric':{'main':[2]}}                             # frames where a hit lands
+POSE_T={'rogue':{'dbl':[0.06,0.2,0.14,0.08,0.22],'pdblb':[0.06,0.2,0.14,0.08,0.22]},'cleric':{'main':[0.1,0.04,0.14]}}   # seconds per frame
+POSE_HIT={'rogue':{'dbl':[1,4],'pdblb':[1,4]},'cleric':{'main':[2]}}                             # frames where a hit lands (pdblb: the bare one-two, same beat as Stab)
 SHIFT={'rogue':1,'monk':1}  # strike frames that step one pixel forward (body drawn one column further right)
 # Shared melee stance (owner, v0.237 notes: "put it in for real, legs spread apart a little more"). Every melee strike
 # frame stands wide: the front leg steps forward and the back leg braces back, sized by leg length, never squashed or cut
@@ -340,6 +341,7 @@ def empty_set(id,d,poses,idle):
     o1=lambda m:m and [m[0]+1,m[1]+1]
     if id=='bard':   # same body; with no rapier the slash ends in a fist
         e={'s':grid(idle),'a':grid(step(idle,0)),'b':grid(step(idle,1)),'p':{'main':[grid(poses['main'][0][0]),grid(fist(id,poses['main'][1][0]))]},'g':{'s':None},'pg':{'main':[o1(g) for g in BARD_GRIP['main']]}}
+        ps=PS.shared(sys.modules[__name__],id,idle);e['p'].update(ps);e['pg'].update({k:[None]*len(v) for k,v in ps.items()})   # v0.243 shared punch set
         return e
     h,hp=hang(id,idle);mid=len(grid(h)[0])//2
     e={'s':grid(h),'a':grid(step(h,0)),'b':grid(step(h,1)),'p':{},'g':{'s':o1(hp)},'pg':{}}
@@ -359,6 +361,12 @@ def empty_set(id,d,poses,idle):
         e['p']['dbl']=[grid(idle),jab,grid(rogue_lift(idle)),grid(rogue_over(idle,d['act'],True)),grid(rogue_down(idle,d['act'],True))]
         e['pg']['dbl']=[[2,10],[14,10],[11,4],[14,6],[14,7]]
         e['ph']=ROGUE_PH;e['oh']=ROGUE_OH
+        # v0.243 (owner): with no off-hand item the second blow is an uppercut, not the raised fist driven down (pdblb)
+        e['p']['pdblb']=[grid(idle),jab,grid(PS.r_low(idle)),grid(PS.r_rise(sys.modules[__name__],idle,d['act'])),grid(PS.r_upper(sys.modules[__name__],idle,d['act']))]
+        e['pg']['pdblb']=PS.ROGUE_UPPER_PG
+    # v0.243: the shared bare-handed punch set (p1 straight, p2 body shot, p3 cross; tools/punch_set.py)
+    ps=PS.shared(sys.modules[__name__],id,idle if id=='bard' else h)
+    e['p'].update(ps);e['pg'].update({k:[None]*len(v) for k,v in ps.items()})
     return e
 
 # Ranger with no bow (owner, Nov 28): Shoot becomes a thrown rock. Wind-up: the hanging arm comes up beside the head with
@@ -438,8 +446,15 @@ def make(id):
     if id=='rogue':o['wf']=2   # his main dagger is drawn whole over the body (js/render.js withWeapon front 2)
     if id in POSE_T:o['t']=POSE_T[id];o['hit']=POSE_HIT[id]
     if id=='rogue':o['ph']=ROGUE_PH;o['oh']=ROGUE_OH
+    if id=='monk':   # v0.243: the Monk's combo (tools/punch_set.py): p1 is his own straight punch, then the body shot and the cross
+        mp,mph=PS.monk(sys.modules[__name__],PD);o['p']['p1']=o['p']['main'];o['p'].update(mp);o['ph']=mph
+        o['pg'].update({k:[None,None] for k in ('p1','p2','p3')})
     e=empty_set(id,d,poses,idle)
     if e:o['e']=e
+    for k in (e['p'] if e else {}):   # bare-only poses take their anchor columns here (variant sets carry no x of their own)
+        if k not in o['x']:o['x'][k]=o['x']['dbl'] if k=='pdblb' else [mid,mid+1]
+    for k in ('p1','p2','p3'):   # every class: a variant set may have a pose the base set lacks (knights cross only without the shield)
+        if k not in o['x']:o['x'][k]=[mid,mid+1]
     return d,o
 LEAN={'shadowknight':('main',),'bard':('s','main','strum')}   # leaned (rows slid sideways): the hack and the rapier, as the owner approved them
 # Tilted (owner, Nov 28: "the angle of the staff doesn't read, it has to be tilted"): the weapon is drawn as a straight

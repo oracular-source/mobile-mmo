@@ -1,0 +1,56 @@
+[
+ {
+  "file": "v0.243-punch-rogue-uppercut.gif",
+  "title": "Bare-handed Rogue Stab: cross, then uppercut",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Owner picked take B: with no weapon and nothing in his off hand, Stab is a cross then an uppercut. Both numbers still land on the two blows. Live, no flag."
+ },
+ {
+  "file": "v0.243-punch-monk-combo.gif",
+  "title": "Monk combo, live",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Straight, low body shot, then the off-hand cross with the scroll in his fist, one per swing. Same frames as the draft, no flag now."
+ },
+ {
+  "file": "v0.243-punch-warrior.gif",
+  "title": "Warrior punching bare-handed",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "The shared punch set: with no weapon every class cycles straight, body shot, cross (empty fist). With a shield showing he skips the cross."
+ },
+ {
+  "file": "v0.243-punch-cleric.gif",
+  "title": "Cleric punching bare-handed",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Same three punches on the robe body (sleeve, then skin, then the 2x2 fist)."
+ },
+ {
+  "file": "v0.243-punch-shaman.gif",
+  "title": "Shaman punching bare-handed",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Same three punches, shared stance on the strikes."
+ },
+ {
+  "file": "v0.243-punch-bard.gif",
+  "title": "Bard punching bare-handed",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Same three punches; with a lute it goes on his back while he fights."
+ }
+]

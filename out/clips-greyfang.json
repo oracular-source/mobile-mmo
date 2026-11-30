@@ -1,0 +1,20 @@
+[
+ {
+  "file": "v0.243-greyfang-bite-before.gif",
+  "title": "Greyfang bite, before (v0.242)",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Before: the bite as it was in v0.242. His nose stops on your near eye, so the jaws only catch the front of your face."
+ },
+ {
+  "file": "v0.243-greyfang-bite.gif",
+  "title": "Greyfang bites your whole head",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "His neck reaches 4 px further on the bite: the open jaws now reach your face on the lunge, and when they snap shut his nose ends just past your far eye, so the bite covers your whole head. Both hind feet stay planted; reach and hit timing unchanged. Filmed from both sides."
+ }
+]

@@ -35,5 +35,8 @@ if __name__=='__main__':
     "const WEAPON_MAKER="+J(items)+";\n"
     "// WEAPON_HEAD45[type][look]: the head drawn tilted 45 degrees (pointing up-right; '+' = where the shaft meets it), used\n"
     "// when a weapon is held at a 45-degree slant (js/render.js tiltRows). Types without one keep their head's own picture.\n"
-    "const WEAPON_HEAD45="+J({t:{str(k):v for k,v in d.items()} for t,d in WL.H45.items()})+";\n")
+    "const WEAPON_HEAD45="+J({t:{str(k):v for k,v in d.items()} for t,d in WL.H45.items()})+";\n"
+    "// WEAPON_TIP[type][look] = [across, down] from the top of the shaft: where the cast glow and bolts sit when the head\n"
+    "// is off to one side of the shaft (the crook's hook). Types without one use the top of the shaft.\n"
+    "const WEAPON_TIP="+J({t:{str(k):v for k,v in d.items()} for t,d in WL.TIP.items()})+";\n")
     open('js/data/weapons.js','w').write(out);print('weapons.js',len(out),'bytes,',len(items),'named weapons')

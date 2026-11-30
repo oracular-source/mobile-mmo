@@ -1,0 +1,6 @@
+[
+ {"file":"v0.243-scepter-cast.gif","title":"Magician: scepter stays straight when he points it","version":"v0.243","date":"2026-11-29","tag":"weapon","lane":"animation",
+  "note":"Before (left) and after (right), one row per scepter look (Tin, Candlewax, Emberglass, Malrec's Thurible), casting Elemental Lash at true speed. When he points the scepter out at 45 degrees, its head now sits right on the line of the rod, so the rod runs straight into it instead of kinking at the tip. Looks 2 and 3 keep their own rows, slanted with the rod; look 1's knob and look 4's orb keep their round picture, and look 4's two horns turn with it."},
+ {"file":"v0.243-crook-cast.gif","title":"Druid: crook hook on top, glow in the hook","version":"v0.243","date":"2026-11-29","tag":"weapon","lane":"animation",
+  "note":"Before (left) and after (right), one row per crook look (Gnarled, Thornwood, Mossheart, Malrec's Briar), standing then casting Thorn at true speed. The hook used to curl back over his head and hide behind it, so the crook read upside down; it now curls forward, away from him, so the hook is clearly the top end. The cast glow and the spell bolt now start inside the hook instead of at the top of the pole."}
+]

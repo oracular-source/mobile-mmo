@@ -1,0 +1,92 @@
+[
+ {
+  "file": "v0.243-cast-wizard.gif",
+  "title": "Wizard cast hold (left before, right now)",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation: cast hold",
+  "lane": "animation",
+  "note": "Frost Bolt (instant: quick tip at the target), then Fireball (long cast: staff stays tipped at the target and wobbles side to side by 1 px while the glow builds, then snaps down as the bolt leaves). Empty off hand opens, palm up on top. Cast times unchanged."
+ },
+ {
+  "file": "v0.243-cast-cleric.gif",
+  "title": "Cleric cast hold",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation: cast hold",
+  "lane": "animation",
+  "note": "Holy Light (aimed tip), then Minor Heal: staff raised high with a 1-px up-and-down shake and the glow pulse, flare at the top on release."
+ },
+ {
+  "file": "v0.243-cast-necro.gif",
+  "title": "Necromancer cast hold",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation: cast hold",
+  "lane": "animation",
+  "note": "Lifetap (instant tip at the target), then Raise Dead: summon cast, staff raised high with the shake, flare on release."
+ },
+ {
+  "file": "v0.243-cast-enchanter.gif",
+  "title": "Enchanter cast hold",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation: cast hold",
+  "lane": "animation",
+  "note": "Mind Lash (instant tip), then Clarity: buff cast held high with the 1-px shake and flare."
+ },
+ {
+  "file": "v0.243-cast-magician.gif",
+  "title": "Magician cast hold",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation: cast hold",
+  "lane": "animation",
+  "note": "Elemental Lash (scepter tipped at the target), then Summon Earth (held high, shake, flare). His book arm stays down."
+ },
+ {
+  "file": "v0.243-cast-druid.gif",
+  "title": "Druid cast hold",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation: cast hold",
+  "lane": "animation",
+  "note": "Thornlash (instant tip), then Mending Touch (heal held high, flare)."
+ },
+ {
+  "file": "v0.243-cast-shaman.gif",
+  "title": "Shaman cast hold",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation: cast hold",
+  "lane": "animation",
+  "note": "Sicken (DoT: aimed like damage, quick tip), then Minor Healing (held high, flare)."
+ },
+ {
+  "file": "v0.243-cast-bare-wizard.gif",
+  "title": "Wizard with no weapon",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation: cast hold",
+  "lane": "animation",
+  "note": "Open palm keeps the draft look: fingers up through the hold, pushed out at the target on release, wobbling a pixel on Fireball. The other hand is open too."
+ },
+ {
+  "file": "v0.243-cast-wizard-stand.gif",
+  "title": "Wizard standing, empty off hand",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation: cast hold",
+  "lane": "animation",
+  "note": "Before: the off hand a knob under the sleeve. Now: palm open, flat and turned up, nothing in it."
+ },
+ {
+  "file": "v0.243-cast-cleric-stand.gif",
+  "title": "Cleric standing, empty off hand",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation: cast hold",
+  "lane": "animation",
+  "note": "Same open palm on the Cleric's empty off hand."
+ }
+]

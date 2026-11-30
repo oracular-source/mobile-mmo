@@ -11,7 +11,8 @@ second run gives the same result.
   2. Greyfang: his wind-up was his standing picture one row lower for 0.16 s, so the bite came out of nowhere. Now (like
      Gnawbone's): wind-up 0.3 s, head drawn back and down with the jaws opening; smear: lunging with the jaws wide;
      hit: jaws snapped shut, head down onto you; recover. v0.241: the jaws gape around your head on the
-     smear and the head comes down so they shut across your face (hit 5 px onto you).
+     smear and the head comes down so they shut across your face (hit 5 px onto you). v0.243: the neck reaches 4 px
+     further on the hit (3 on the smear) so the nose ends just past your far eye and the bite covers your whole head.
   3. Old Scar's rend (every third bite): frames 3-5 slid his back half up and down against his front half, so he looked
      split in two. Now the whole body tugs back and forth as one piece (the clamped bite picture moved whole), with the
      blood drops kept.
@@ -161,8 +162,10 @@ def close_belly(rows,c0=14,c1=24,r0=11,r1=14):
     for r in range(r0,r1+1):
       if g.get(r,c) not in '.k' and g.get(r+1,c)=='.':g.set(r+1,c,'k')
   return [''.join(x) for x in g.g]
-SM_STRETCH,SM_LIFT=3,3   # smear: neck stretch, front lift
-HT_STRETCH,HT_LIFT,HT_DIP,HT_DOWN,HT_NECK=6,2,(39,40,-1),2,30    # hit: neck stretch, front lift, muzzle dip (from col, full col, rows), head brought down
+SM_STRETCH,SM_LIFT=6,3   # smear: neck stretch, front lift
+HT_STRETCH,HT_LIFT,HT_DOWN=10,2,2    # hit: neck stretch, front lift, head brought down
+# The head starts where the stretched neck ends, so the muzzle dip and the head-down cut follow the stretch.
+HT_NECK=24+HT_STRETCH;HT_DIP=(HT_NECK+9,HT_NECK+10,-1)   # head-down cut (column), muzzle dip (from col, full col, rows)
 TOP=4   # blank rows added above every Greyfang attack frame, so the lifted front and head have room to rise
 def top(rows,n=TOP):return ['.'*len(rows[0])]*n+rows
 def untop(rows):
@@ -197,7 +200,8 @@ def gf_frames():
   ht=lean(ht,*HT_DIP,rmax=12+T)         # the muzzle tips down: the bite comes down over your head onto your face
   ht=move(ht,HT_NECK,12+T,HT_DOWN,0)   # the whole head comes down a pixel onto your face (moved whole, never squashed)
   ht=[list(r) for r in ht]
-  for r,c,ch in ((2+T,30,'k'),(2+T,31,'k'),(3+T,30,'A'),(3+T,31,'A'),(4+T,30,'A')):ht[r][c]=ch   # neck seam left by bringing the head down
+  n=HT_NECK
+  for r,c,ch in ((2+T,n,'k'),(2+T,n+1,'k'),(3+T,n,'A'),(3+T,n+1,'A'),(4+T,n,'A')):ht[r][c]=ch   # neck seam left by bringing the head down
   ht=[''.join(r) for r in ht]
   ht=close_belly(ht,r0=11+T-HT_LIFT,r1=14+T)
   rc=pad(I)
@@ -205,6 +209,8 @@ def gf_frames():
   # Where it lands: v0.229-v0.240 put the hit 3 px onto you (front 25); v0.237's 30 sat on top of you. v0.241 springs the
   # whole body a pixel further (hips 2 px ahead of standing on smear and hit) and stretches the neck further, so the shut
   # jaws reach over your face (hit front 28, about 5 px onto you: the near eye; mob_reach's lunge drops to 0).
+  # v0.243 (owner: "his nose ends a little past your far eye, so he bites your whole head"): the neck alone reaches
+  # 4 px further on the hit (HT_STRETCH 6->10) and 3 on the smear, so the hips, hind feet and anchors stay put.
   return {'wind':f(wind,ax+3),'smear':f(sm,ax-2),'hit':f(ht,ax-2),'rec':f(rc,ax-1)}
 def fix_greyfang(E):
   E.update(gf_frames());E['t']=[0.3,0.08,0.18,0.14]   # Gnawbone's rhythm: a wind-up you can see, then the snap

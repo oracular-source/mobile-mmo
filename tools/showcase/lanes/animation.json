@@ -3,371 +3,341 @@
  "title": "Animation lane",
  "clips": [
   {
-   "file": "v0.242-greyfang-bite.gif",
-   "title": "Greyfang bites your face",
-   "version": "v0.242",
+   "file": "v0.243-greyfang-bite-before.gif",
+   "title": "Greyfang bite, before (v0.242)",
+   "version": "v0.243",
    "date": "2026-11-29",
    "tag": "Animation",
    "lane": "animation",
-   "note": "He springs in further with his jaws wide around your head, then snaps them shut across your face (teeth over the eyes, snout over the face). Both hind feet stay planted."
+   "note": "Before: the bite as it was in v0.242. His nose stops on your near eye, so the jaws only catch the front of your face."
   },
   {
-   "file": "v0.242-greyfang-bite-slow.gif",
-   "title": "Greyfang bite at half speed",
-   "version": "v0.242",
+   "file": "v0.243-greyfang-bite.gif",
+   "title": "Greyfang bites your whole head",
+   "version": "v0.243",
    "date": "2026-11-29",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Same bite at 0.5x so you can see the jaws open around the head and close on the face."
+   "note": "His neck reaches 4 px further on the bite: the open jaws now reach your face on the lunge, and when they snap shut his nose ends just past your far eye, so the bite covers your whole head. Both hind feet stay planted; reach and hit timing unchanged. Filmed from both sides."
   },
   {
-   "file": "v0.242-rogue-stab-timed.gif",
-   "title": "Rogue Stab: numbers land on the blows",
-   "version": "v0.242",
+   "file": "v0.243-cast-wizard.gif",
+   "title": "Wizard cast hold (left before, right now)",
+   "version": "v0.243",
    "date": "2026-11-29",
-   "tag": "Character",
+   "tag": "Animation: cast hold",
    "lane": "animation",
-   "note": "Both Stab numbers now pop exactly when each dagger lands: the forward jab, then the down stab. (Auto attack fires Stab too, so you'll see extra numbers.)"
+   "note": "Frost Bolt (instant: quick tip at the target), then Fireball (long cast: staff stays tipped at the target and wobbles side to side by 1 px while the glow builds, then snaps down as the bolt leaves). Empty off hand opens, palm up on top. Cast times unchanged."
   },
   {
-   "file": "v0.242-stance-cleric.gif",
-   "title": "Cleric: boots step 2 pixels",
-   "version": "v0.242",
+   "file": "v0.243-cast-cleric.gif",
+   "title": "Cleric cast hold",
+   "version": "v0.243",
    "date": "2026-11-29",
-   "tag": "Character",
+   "tag": "Animation: cast hold",
    "lane": "animation",
-   "note": "The robed boots now spread 2 pixels each way on the swat instead of 1. Still subtle on dark ground."
+   "note": "Holy Light (aimed tip), then Minor Heal: staff raised high with a 1-px up-and-down shake and the glow pulse, flare at the top on release."
   },
   {
-   "file": "v0.242-stance-shaman.gif",
-   "title": "Shaman: boots step 2 pixels",
-   "version": "v0.242",
+   "file": "v0.243-cast-necro.gif",
+   "title": "Necromancer cast hold",
+   "version": "v0.243",
    "date": "2026-11-29",
-   "tag": "Character",
+   "tag": "Animation: cast hold",
    "lane": "animation",
-   "note": "Same 2-pixel step on the spear jab."
+   "note": "Lifetap (instant tip at the target), then Raise Dead: summon cast, staff raised high with the shake, flare on release."
   },
   {
-   "file": "v0.242-cast-wizard.gif",
-   "title": "Draft: Wizard cast hold (left today, right draft)",
-   "version": "v0.242",
+   "file": "v0.243-cast-enchanter.gif",
+   "title": "Enchanter cast hold",
+   "version": "v0.243",
    "date": "2026-11-29",
-   "tag": "Draft: animation round",
+   "tag": "Animation: cast hold",
    "lane": "animation",
-   "note": "Frost Bolt, then Fireball. Draft: staff raises, holds and bobs a pixel through the whole cast bar while the glow builds, then tips toward the target as the bolt leaves. Instant spells get a short raise-hold-release (about 0.4-0.5 s) instead of a flicker. Cast times unchanged."
+   "note": "Mind Lash (instant tip), then Clarity: buff cast held high with the 1-px shake and flare."
   },
   {
-   "file": "v0.242-cast-magician.gif",
-   "title": "Draft: Magician cast hold",
-   "version": "v0.242",
+   "file": "v0.243-cast-magician.gif",
+   "title": "Magician cast hold",
+   "version": "v0.243",
    "date": "2026-11-29",
-   "tag": "Draft: animation round",
+   "tag": "Animation: cast hold",
    "lane": "animation",
-   "note": "Elemental Lash, then Summon Earth. Summons raise the staff high with a glow flare instead of tipping it."
+   "note": "Elemental Lash (scepter tipped at the target), then Summon Earth (held high, shake, flare). His book arm stays down."
   },
   {
-   "file": "v0.242-cast-necro.gif",
-   "title": "Draft: Necromancer cast hold",
-   "version": "v0.242",
+   "file": "v0.243-cast-druid.gif",
+   "title": "Druid cast hold",
+   "version": "v0.243",
    "date": "2026-11-29",
-   "tag": "Draft: animation round",
+   "tag": "Animation: cast hold",
    "lane": "animation",
-   "note": "Lifetap: raise, hold, tip toward the target on release."
+   "note": "Thornlash (instant tip), then Mending Touch (heal held high, flare)."
   },
   {
-   "file": "v0.242-cast-druid.gif",
-   "title": "Draft: Druid cast hold",
-   "version": "v0.242",
+   "file": "v0.243-cast-shaman.gif",
+   "title": "Shaman cast hold",
+   "version": "v0.243",
    "date": "2026-11-29",
-   "tag": "Draft: animation round",
+   "tag": "Animation: cast hold",
    "lane": "animation",
-   "note": "Thornlash, then Mending Touch (heal: staff high, glow flares)."
+   "note": "Sicken (DoT: aimed like damage, quick tip), then Minor Healing (held high, flare)."
   },
   {
-   "file": "v0.242-cast-cleric.gif",
-   "title": "Draft: Cleric cast hold",
-   "version": "v0.242",
+   "file": "v0.243-cast-bare-wizard.gif",
+   "title": "Wizard with no weapon",
+   "version": "v0.243",
    "date": "2026-11-29",
-   "tag": "Draft: animation round",
+   "tag": "Animation: cast hold",
    "lane": "animation",
-   "note": "Holy Light, then Minor Heal."
+   "note": "Open palm keeps the draft look: fingers up through the hold, pushed out at the target on release, wobbling a pixel on Fireball. The other hand is open too."
   },
   {
-   "file": "v0.242-cast-enchanter.gif",
-   "title": "Draft: Enchanter cast hold",
-   "version": "v0.242",
+   "file": "v0.243-cast-wizard-stand.gif",
+   "title": "Wizard standing, empty off hand",
+   "version": "v0.243",
    "date": "2026-11-29",
-   "tag": "Draft: animation round",
+   "tag": "Animation: cast hold",
    "lane": "animation",
-   "note": "Mind Lash."
+   "note": "Before: the off hand a knob under the sleeve. Now: palm open, flat and turned up, nothing in it."
   },
   {
-   "file": "v0.242-cast-shaman.gif",
-   "title": "Draft: Shaman cast hold",
-   "version": "v0.242",
+   "file": "v0.243-cast-cleric-stand.gif",
+   "title": "Cleric standing, empty off hand",
+   "version": "v0.243",
    "date": "2026-11-29",
-   "tag": "Draft: animation round",
+   "tag": "Animation: cast hold",
    "lane": "animation",
-   "note": "Sicken, then Minor Healing (heal flare)."
+   "note": "Same open palm on the Cleric's empty off hand."
   },
   {
-   "file": "v0.242-cast-bare-wizard.gif",
-   "title": "Draft: Wizard with no weapon, open palm",
-   "version": "v0.242",
+   "file": "v0.243-scepter-cast.gif",
+   "title": "Magician: scepter stays straight when he points it",
+   "version": "v0.243",
    "date": "2026-11-29",
-   "tag": "Draft: animation round",
+   "tag": "weapon",
    "lane": "animation",
-   "note": "Today the empty staff hand is a fist gripping nothing. Draft: an open palm, fingers up, pushing out toward the target on release, with the glow on the hand."
+   "note": "Before (left) and after (right), one row per scepter look (Tin, Candlewax, Emberglass, Malrec's Thurible), casting Elemental Lash at true speed. When he points the scepter out at 45 degrees, its head now sits right on the line of the rod, so the rod runs straight into it instead of kinking at the tip. Looks 2 and 3 keep their own rows, slanted with the rod; look 1's knob and look 4's orb keep their round picture, and look 4's two horns turn with it."
   },
   {
-   "file": "v0.242-cast-bare-enchanter.gif",
-   "title": "Draft: Enchanter with no weapon, open palm",
-   "version": "v0.242",
+   "file": "v0.243-crook-cast.gif",
+   "title": "Druid: crook hook on top, glow in the hook",
+   "version": "v0.243",
    "date": "2026-11-29",
-   "tag": "Draft: animation round",
+   "tag": "weapon",
    "lane": "animation",
-   "note": "Same fix on the Enchanter: open palm instead of a gripping fist."
+   "note": "Before (left) and after (right), one row per crook look (Gnarled, Thornwood, Mossheart, Malrec's Briar), standing then casting Thorn at true speed. The hook used to curl back over his head and hide behind it, so the crook read upside down; it now curls forward, away from him, so the hook is clearly the top end. The cast glow and the spell bolt now start inside the hook instead of at the top of the pole."
   },
   {
-   "file": "v0.242-draft-rogue-punch-today.gif",
-   "title": "Today: bare-handed Rogue Stab",
-   "version": "v0.242",
-   "date": "2026-11-29",
-   "tag": "Draft: animation round",
-   "lane": "animation",
-   "note": "For comparison: a cross, then the raised fist driven down like a dagger."
-  },
-  {
-   "file": "v0.242-draft-rogue-punch.gif",
-   "title": "Draft A: bare-handed Rogue one-two (jab)",
-   "version": "v0.242",
-   "date": "2026-11-29",
-   "tag": "Draft: animation round",
-   "lane": "animation",
-   "note": "Cross at the belly, then a straight jab at head height. Same two hit times."
-  },
-  {
-   "file": "v0.242-draft-rogue-punch-slow.gif",
-   "title": "Draft A at half speed",
-   "version": "v0.242",
-   "date": "2026-11-29",
-   "tag": "Draft: animation round",
-   "lane": "animation",
-   "note": "Take A at 0.5x."
-  },
-  {
-   "file": "v0.242-draft-rogue-punch-b.gif",
-   "title": "Draft B: bare-handed Rogue one-two (uppercut)",
-   "version": "v0.242",
-   "date": "2026-11-29",
-   "tag": "Draft: animation round",
-   "lane": "animation",
-   "note": "Cross, then an uppercut ending at eye level. More dramatic, but lands above low monsters like rats and beetles."
-  },
-  {
-   "file": "v0.242-draft-rogue-punch-b-slow.gif",
-   "title": "Draft B at half speed",
-   "version": "v0.242",
-   "date": "2026-11-29",
-   "tag": "Draft: animation round",
-   "lane": "animation",
-   "note": "Take B at 0.5x."
-  },
-  {
-   "file": "v0.242-draft-monk-today.gif",
-   "title": "Today: Monk punch",
-   "version": "v0.242",
-   "date": "2026-11-29",
-   "tag": "Draft: animation round",
-   "lane": "animation",
-   "note": "For comparison: the same straight punch every swing."
-  },
-  {
-   "file": "v0.242-draft-monk-combo.gif",
-   "title": "Draft: Monk combo",
-   "version": "v0.242",
-   "date": "2026-11-29",
-   "tag": "Draft: animation round",
-   "lane": "animation",
-   "note": "His auto attack cycles: straight punch, low body shot, then an off-hand cross with the scroll held in the fist. Same fist shapes as the Rogue. Looks only."
-  },
-  {
-   "file": "v0.242-draft-monk-combo-slow.gif",
-   "title": "Draft: Monk combo at half speed",
-   "version": "v0.242",
-   "date": "2026-11-29",
-   "tag": "Draft: animation round",
-   "lane": "animation",
-   "note": "The combo at 0.5x."
-  },
-  {
-   "title": "Art round v0.242: questions",
-   "version": "v0.242",
+   "file": "v0.243-punch-rogue-uppercut.gif",
+   "title": "Bare-handed Rogue Stab: cross, then uppercut",
+   "version": "v0.243",
    "date": "2026-11-29",
    "tag": "Animation",
+   "lane": "animation",
+   "note": "Owner picked take B: with no weapon and nothing in his off hand, Stab is a cross then an uppercut. Both numbers still land on the two blows. Live, no flag."
+  },
+  {
+   "file": "v0.243-punch-monk-combo.gif",
+   "title": "Monk combo, live",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Straight, low body shot, then the off-hand cross with the scroll in his fist, one per swing. Same frames as the draft, no flag now."
+  },
+  {
+   "file": "v0.243-punch-warrior.gif",
+   "title": "Warrior punching bare-handed",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "The shared punch set: with no weapon every class cycles straight, body shot, cross (empty fist). With a shield showing he skips the cross."
+  },
+  {
+   "file": "v0.243-punch-cleric.gif",
+   "title": "Cleric punching bare-handed",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Same three punches on the robe body (sleeve, then skin, then the 2x2 fist)."
+  },
+  {
+   "file": "v0.243-punch-shaman.gif",
+   "title": "Shaman punching bare-handed",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Same three punches, shared stance on the strikes."
+  },
+  {
+   "file": "v0.243-punch-bard.gif",
+   "title": "Bard punching bare-handed",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Same three punches; with a lute it goes on his back while he fights."
+  },
+  {
+   "file": "v0.243-monk-palm.gif",
+   "title": "Draft: Monk Palm Strike (main attack): the punch cycle",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Draft: Monk moves",
+   "lane": "animation",
+   "note": "Palm Strike is his auto attack, so it keeps the v0.242 three-punch cycle (straight, body shot, off-hand cross with the scroll in the fist), one punch per 1.5 s swing. Proposal: an ability press plays its own move in place of the next punch, and the cycle carries on after it (no reset). True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  },
+  {
+   "file": "v0.243-monk-mend.gif",
+   "title": "Draft: Monk Mend",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Draft: Monk moves",
+   "lane": "animation",
+   "note": "Mend → open palm raised upright at the chest (a monk's salute), eyes shut, one slow breath (rises a pixel). 0.8 s, no hit. Instant heal, so the heal still lands on the press. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  },
+  {
+   "file": "v0.243-monk-flying-kick.gif",
+   "title": "Draft: Monk Flying Kick",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Draft: Monk moves",
+   "lane": "animation",
+   "note": "Flying Kick → crouch, leap in with the front knee chambered, flying side kick at hip height (the hit, held longest), land low in guard. 0.42 s, one hit. The leap covers ground like the dash. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  },
+  {
+   "file": "v0.243-monk-tiger-leap.gif",
+   "title": "Draft: Monk Tiger Leap (Flying Kick, level 14 A)",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Draft: Monk moves",
+   "lane": "animation",
+   "note": "Tiger Leap → same leap, but a flying knee with both hands reaching in like claws (pouncing). 0.42 s, one hit, a little meaner than the plain kick. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  },
+  {
+   "file": "v0.243-monk-crane-kick.gif",
+   "title": "Draft: Monk Crane Kick (Flying Kick, level 14 B)",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Draft: Monk moves",
+   "lane": "animation",
+   "note": "Crane Kick → the flying side kick, then he lands in the crane stance (standing on one leg, knee up, arms spread like wings) as the stun goes off around him. 0.72 s, one hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  },
+  {
+   "file": "v0.243-monk-feign-death.gif",
+   "title": "Draft: Monk Feign Death",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Draft: Monk moves",
+   "lane": "animation",
+   "note": "Feign Death → staggers back with an arm flung up, knees go, and he drops flat on his back, head away from the mob (today he just crouches like sitting). Lies there until he moves; then up through the crouch. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  },
+  {
+   "file": "v0.243-monk-perfect-split.gif",
+   "title": "Draft: Monk Perfect Split (Feign Death, level 10 A)",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Draft: Monk moves",
+   "lane": "animation",
+   "note": "Perfect Split → the same fall; when he stands up he springs straight into an open-palm thrust, which is when the kept mob gets stunned. No damage (stun only). True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  },
+  {
+   "file": "v0.243-monk-still-water.gif",
+   "title": "Draft: Monk Still Water (Feign Death, level 10 B)",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Draft: Monk moves",
+   "lane": "animation",
+   "note": "Still Water → the same fall, but he lies with his hands folded on his chest and breathes slowly (chest rises a pixel every half second) while health comes back. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  },
+  {
+   "file": "v0.243-monk-leg-sweep.gif",
+   "title": "Draft: Monk Leg Sweep",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Draft: Monk moves",
+   "lane": "animation",
+   "note": "Leg Sweep → drops low with a hand down, sweeps the front leg along the ground and hooks the ankle (the hit and the stun), back up into guard. 0.38 s, one hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  },
+  {
+   "file": "v0.243-monk-flurry.gif",
+   "title": "Draft: Monk Flurry",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Draft: Monk moves",
+   "lane": "animation",
+   "note": "Flurry → five quick alternating punches at different heights: front, cross with the scroll, front low, cross high, front. 0.55 s. Mismatch: in the game all five hits land at once on the press; to match this the hits would need beats like Rogue Stab. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  },
+  {
+   "file": "v0.243-monk-hundred-fists.gif",
+   "title": "Draft: Monk Hundred Fists (Flurry, level 12 A)",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Draft: Monk moves",
+   "lane": "animation",
+   "note": "Hundred Fists → the front fist alone fires seven even faster punches, every 0.05 s, leaving pale after-image fists so it looks like a hundred. 0.46 s. Same mismatch as Flurry: the seven hits land at once today. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  },
+  {
+   "file": "v0.243-monk-whirling-flurry.gif",
+   "title": "Draft: Monk Whirling Flurry (Flurry, level 12 B)",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Draft: Monk moves",
+   "lane": "animation",
+   "note": "Whirling Flurry → he spins, punching the mob in front, then turning to punch behind him, six times (each turn shows a square-on beat). 0.62 s. Six punches spread across nearby mobs like the data; same mismatch: the hits land at once today. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  },
+  {
+   "file": "v0.243-monk-deflect.gif",
+   "title": "Draft: Monk Deflect",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Draft: Monk moves",
+   "lane": "animation",
+   "note": "Deflect → crossed-arm block in front of the face, a circling parry with the front palm, a bat-away with the scroll hand (scroll upright like a baton), then settles in a high guard. 0.6 s, no hit (Deflect deals no damage, so no counter punch). True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  },
+  {
+   "file": "v0.243-monk-dragon-strike.gif",
+   "title": "Draft: Monk Dragon Strike",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Draft: Monk moves",
+   "lane": "animation",
+   "note": "Dragon Strike → the long coil (leans back, knee pulled up high, fist cocked at the hip), then a flat-footed push kick at the belly that throws the mob back (the knockback), held longest. 0.5 s, one big hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  },
+  {
+   "title": "Monk moves: questions",
+   "version": "v0.243",
+   "date": "2026-11-29",
+   "tag": "Draft: Monk moves",
    "lane": "animation",
    "note": "Answer any of these in chat (keep / change / skip is fine).",
    "ask": [
-    "Greyfang: jaws open around your head and snap shut across your face. Bite now? (If you meant his head going higher above yours, say so.)",
-    "Spell casts: instant spells now take about 0.4-0.5 s (raise, hold, release). Right, or shorter so spamming feels snappier?",
-    "Spell casts: the hold is a 1-pixel staff bob (no glow pulse, per your old note). Enough, or add a gentle glow pulse?",
-    "Spell casts: bolts tip the staff at the target; heals and summons raise it high with a flare. Does that split read right?",
-    "No weapon casters: does the open palm read? Should the other hand open toward the target too?",
-    "Bare-handed Rogue: take A (jab at head height) or take B (uppercut)? Lead with the back-hand cross like now, or front-hand jab first like a boxer?",
-    "Monk: straight, body shot, off-hand cross in turn - right order? Cross less often (every 4th-5th)? Should his abilities join the cycle?",
-    "Monk's cross: does the scroll held in the punching fist read, or should that hand throw a palm strike instead?"
+    "Does each move fit its ability?",
+    "Any ability you would swap moves on (for example Dragon Strike as a double palm push instead of the push kick)?",
+    "Kicks OK for the Monk (Flying Kick, Leg Sweep, Dragon Strike, Crane Kick), or fists only?",
+    "Feign Death: drop flat on his back like this, instead of today's crouch?",
+    "Flurry, Hundred Fists and Whirling Flurry show each punch, but in the game all the hits land at once on the press. Spread the hits out to match the punches (like Rogue Stab), or keep the numbers as they are?",
+    "An ability plays its move in place of the next punch and the punch cycle carries on after it. Right, or should the cycle start over after an ability?"
    ]
   },
   {
-   "file": "v0.238-rogue-stab-offhand.gif",
-   "title": "Rogue Stab: no spin on the lift, two hits",
-   "version": "v0.240",
-   "date": "2026-11-29",
-   "tag": "Character",
-   "lane": "animation",
-   "note": "With a Parrying Dagger. The off-hand dagger now stays cocked back over his head (no more spinning past his face), then drives down diagonally. Stab hits twice (two numbers, 0.42 s apart), and the second hit now gets its own little impact."
-  },
-  {
-   "file": "v0.238-rogue-stab-dagger.gif",
-   "title": "Rogue Stab, main dagger only",
-   "version": "v0.240",
-   "date": "2026-11-29",
-   "tag": "Character",
-   "lane": "animation",
-   "note": "No off-hand item: the dagger stabs forward, then the empty near fist is raised high and driven down. The second hit makes a small dust puff."
-  },
-  {
-   "file": "v0.238-rogue-stab-bare.gif",
-   "title": "Rogue Stab, bare hands",
-   "version": "v0.240",
-   "date": "2026-11-29",
-   "tag": "Character",
-   "lane": "animation",
-   "note": "No weapons: a fist jab, then the other fist raised high, held and driven down. Both hits puff."
-  },
-  {
-   "file": "v0.238-stance-warrior.gif",
-   "title": "Warrior: wide stance on the swing and Bash",
-   "version": "v0.240",
-   "date": "2026-11-29",
-   "tag": "Character",
-   "lane": "animation",
-   "note": "The shared melee stance is in the game now. On the strike the front leg steps forward and the back leg braces back. His legs no longer slide back a pixel."
-  },
-  {
-   "file": "v0.238-stance-paladin.gif",
-   "title": "Paladin: wide stance on the smash",
-   "version": "v0.240",
-   "date": "2026-11-29",
-   "tag": "Character",
-   "lane": "animation",
-   "note": "The planted legs from v0.237, now spread wider on the strike."
-  },
-  {
-   "file": "v0.238-stance-shadowknight.gif",
-   "title": "Shadow Knight: wide stance on the hack",
-   "version": "v0.240",
-   "date": "2026-11-29",
-   "tag": "Character",
-   "lane": "animation",
-   "note": "Spread stance on the hack, and his legs no longer slide back a pixel."
-  },
-  {
-   "file": "v0.238-stance-monk.gif",
-   "title": "Monk: shared stance on the palm strike",
-   "version": "v0.240",
-   "date": "2026-11-29",
-   "tag": "Character",
-   "lane": "animation",
-   "note": "The Monk now uses the shared stance (front foot 2 forward, back foot 1 back) plus his one-column step in. His old bigger lunge is gone."
-  },
-  {
-   "file": "v0.238-stance-bard.gif",
-   "title": "Bard: wide stance on the rapier thrust",
-   "version": "v0.240",
-   "date": "2026-11-29",
-   "tag": "Character",
-   "lane": "animation",
-   "note": "Shorter legs: front boot two pixels forward, back boot one back."
-  },
-  {
-   "file": "v0.238-stance-cleric.gif",
-   "title": "Cleric: boots step apart on the swat",
-   "version": "v0.240",
-   "date": "2026-11-29",
-   "tag": "Character",
-   "lane": "animation",
-   "note": "Robed, 2-row legs: each boot moves one pixel. Small at phone size."
-  },
-  {
-   "file": "v0.238-stance-shaman.gif",
-   "title": "Shaman: boots step apart on the spear jab",
-   "version": "v0.240",
-   "date": "2026-11-29",
-   "tag": "Character",
-   "lane": "animation",
-   "note": "Same small step as the Cleric."
-  },
-  {
-   "file": "v0.238-greyfang-bite.gif",
-   "title": "Greyfang bites from in front",
-   "version": "v0.240",
+   "title": "Art round v0.243: questions",
+   "version": "v0.243",
    "date": "2026-11-29",
    "tag": "Animation",
    "lane": "animation",
-   "note": "Back to the old bite spot: he lands his bite from in front instead of climbing onto you. Kept the jaws snapping at the face and neck and both hind feet planted."
-  },
-  {
-   "file": "v0.238-crit-melee.gif",
-   "title": "Crit numbers: bold, no !",
-   "version": "v0.240",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Warrior hits: plain, crit, plain, crit. A crit is now a heavier gold number with no exclamation mark. Shown at your phone's own pixels."
-  },
-  {
-   "file": "v0.238-crit-bolt.gif",
-   "title": "Crit number on a spell bolt",
-   "version": "v0.240",
-   "date": "2026-11-29",
-   "tag": "Spell",
-   "lane": "animation",
-   "note": "Wizard Frost Bolt: plain, crit, plain, crit. The bold gold number pops where the bigger crit bolt lands."
-  },
-  {
-   "file": "v0.238-corpse-hands.gif",
-   "title": "Corpse hands, in the game",
-   "version": "v0.240",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Every shambling corpse now dies this way: bony hands grab it and pull it down into a near-black pit with a dirt lip."
-  },
-  {
-   "file": "v0.238-corpse-hands-phone.gif",
-   "title": "Corpse hands at real phone size",
-   "version": "v0.240",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Same death at the phone's own zoom. At this size the sink and the dark pit are what read."
-  },
-  {
-   "title": "Art round v0.240: questions",
-   "version": "v0.240",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Answer any of these in chat (keep / change / skip is fine).",
+   "note": "Answer any of these in chat (keep / change / skip is fine). The Monk moves have their own question card.",
    "ask": [
-    "Rogue: a true down-and-back Michael Myers blade crosses his eyes at this size, so he holds it level, cocked back over his head. Does that read, or go back to the old spin?",
-    "Rogue: the second number shows a hair before the down stab lands (same lead as the first hit). Fine, or line it up exactly?",
-    "Stance: Cleric and Shaman only move each boot 1 pixel (hard to see on the phone). Bump to 2?",
-    "Stance: the front leg steps 2 forward and the back braces 1 back (stepping into the hit). Keep, or make it an even straddle?",
-    "Monk: he lost his bigger lunge for the shared stance. OK?",
-    "Greyfang: his body now barely moves forward and the neck does the work. Enough, or spring in 1-2 px more?",
-    "Crits: bold enough on your phone? And should the Rogue's \"CRIT!\" word lose its ! too?"
+    "Greyfang: his nose now lands just past your far eye and the jaws close over your whole head. Good? (On the bite frame his neck stretches, so he looks a little long for a split second.)",
+    "Casts: I gave the aimed hold (staff tipped at the target) to every spell cast at an enemy, including DoTs, roots, slows, mez, charm and fear. Area spells with no target (Frost Nova, Color Flash) get the raised-high hold. OK?",
+    "Empty off hand: casting, the palm sits open on top. Standing, it's a flat palm turned up at the side. Does the standing one read, or should it match the casting one?",
+    "Druid's crook: the hook now curls forward on top (it used to curl back behind his head and read as a bent pole), with the glow in the hook. Reads as a shepherd's staff?",
+    "Magician's scepter: straight at 45° on every look now?",
+    "Bare-handed punches: only the main attack cycles straight, body shot, cross (any class with a shield or off-hand item skips the cross). Other bare-handed abilities still use one plain punch for now. Fine?"
    ]
   }
  ]

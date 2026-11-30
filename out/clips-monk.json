@@ -1,0 +1,144 @@
+[
+ {
+  "file": "v0.243-monk-palm.gif",
+  "title": "Draft: Monk Palm Strike (main attack): the punch cycle",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Draft: Monk moves",
+  "lane": "animation",
+  "note": "Palm Strike is his auto attack, so it keeps the v0.242 three-punch cycle (straight, body shot, off-hand cross with the scroll in the fist), one punch per 1.5 s swing. Proposal: an ability press plays its own move in place of the next punch, and the cycle carries on after it (no reset). True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+ },
+ {
+  "file": "v0.243-monk-mend.gif",
+  "title": "Draft: Monk Mend",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Draft: Monk moves",
+  "lane": "animation",
+  "note": "Mend → open palm raised upright at the chest (a monk's salute), eyes shut, one slow breath (rises a pixel). 0.8 s, no hit. Instant heal, so the heal still lands on the press. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+ },
+ {
+  "file": "v0.243-monk-flying-kick.gif",
+  "title": "Draft: Monk Flying Kick",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Draft: Monk moves",
+  "lane": "animation",
+  "note": "Flying Kick → crouch, leap in with the front knee chambered, flying side kick at hip height (the hit, held longest), land low in guard. 0.42 s, one hit. The leap covers ground like the dash. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+ },
+ {
+  "file": "v0.243-monk-tiger-leap.gif",
+  "title": "Draft: Monk Tiger Leap (Flying Kick, level 14 A)",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Draft: Monk moves",
+  "lane": "animation",
+  "note": "Tiger Leap → same leap, but a flying knee with both hands reaching in like claws (pouncing). 0.42 s, one hit, a little meaner than the plain kick. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+ },
+ {
+  "file": "v0.243-monk-crane-kick.gif",
+  "title": "Draft: Monk Crane Kick (Flying Kick, level 14 B)",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Draft: Monk moves",
+  "lane": "animation",
+  "note": "Crane Kick → the flying side kick, then he lands in the crane stance (standing on one leg, knee up, arms spread like wings) as the stun goes off around him. 0.72 s, one hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+ },
+ {
+  "file": "v0.243-monk-feign-death.gif",
+  "title": "Draft: Monk Feign Death",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Draft: Monk moves",
+  "lane": "animation",
+  "note": "Feign Death → staggers back with an arm flung up, knees go, and he drops flat on his back, head away from the mob (today he just crouches like sitting). Lies there until he moves; then up through the crouch. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+ },
+ {
+  "file": "v0.243-monk-perfect-split.gif",
+  "title": "Draft: Monk Perfect Split (Feign Death, level 10 A)",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Draft: Monk moves",
+  "lane": "animation",
+  "note": "Perfect Split → the same fall; when he stands up he springs straight into an open-palm thrust, which is when the kept mob gets stunned. No damage (stun only). True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+ },
+ {
+  "file": "v0.243-monk-still-water.gif",
+  "title": "Draft: Monk Still Water (Feign Death, level 10 B)",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Draft: Monk moves",
+  "lane": "animation",
+  "note": "Still Water → the same fall, but he lies with his hands folded on his chest and breathes slowly (chest rises a pixel every half second) while health comes back. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+ },
+ {
+  "file": "v0.243-monk-leg-sweep.gif",
+  "title": "Draft: Monk Leg Sweep",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Draft: Monk moves",
+  "lane": "animation",
+  "note": "Leg Sweep → drops low with a hand down, sweeps the front leg along the ground and hooks the ankle (the hit and the stun), back up into guard. 0.38 s, one hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+ },
+ {
+  "file": "v0.243-monk-flurry.gif",
+  "title": "Draft: Monk Flurry",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Draft: Monk moves",
+  "lane": "animation",
+  "note": "Flurry → five quick alternating punches at different heights: front, cross with the scroll, front low, cross high, front. 0.55 s. Mismatch: in the game all five hits land at once on the press; to match this the hits would need beats like Rogue Stab. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+ },
+ {
+  "file": "v0.243-monk-hundred-fists.gif",
+  "title": "Draft: Monk Hundred Fists (Flurry, level 12 A)",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Draft: Monk moves",
+  "lane": "animation",
+  "note": "Hundred Fists → the front fist alone fires seven even faster punches, every 0.05 s, leaving pale after-image fists so it looks like a hundred. 0.46 s. Same mismatch as Flurry: the seven hits land at once today. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+ },
+ {
+  "file": "v0.243-monk-whirling-flurry.gif",
+  "title": "Draft: Monk Whirling Flurry (Flurry, level 12 B)",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Draft: Monk moves",
+  "lane": "animation",
+  "note": "Whirling Flurry → he spins, punching the mob in front, then turning to punch behind him, six times (each turn shows a square-on beat). 0.62 s. Six punches spread across nearby mobs like the data; same mismatch: the hits land at once today. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+ },
+ {
+  "file": "v0.243-monk-deflect.gif",
+  "title": "Draft: Monk Deflect",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Draft: Monk moves",
+  "lane": "animation",
+  "note": "Deflect → crossed-arm block in front of the face, a circling parry with the front palm, a bat-away with the scroll hand (scroll upright like a baton), then settles in a high guard. 0.6 s, no hit (Deflect deals no damage, so no counter punch). True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+ },
+ {
+  "file": "v0.243-monk-dragon-strike.gif",
+  "title": "Draft: Monk Dragon Strike",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Draft: Monk moves",
+  "lane": "animation",
+  "note": "Dragon Strike → the long coil (leans back, knee pulled up high, fist cocked at the hip), then a flat-footed push kick at the belly that throws the mob back (the knockback), held longest. 0.5 s, one big hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+ },
+ {
+  "title": "Monk moves: questions",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Draft: Monk moves",
+  "lane": "animation",
+  "note": "Answer any of these in chat (keep / change / skip is fine).",
+  "ask": [
+   "Does each move fit its ability?",
+   "Any ability you would swap moves on (for example Dragon Strike as a double palm push instead of the push kick)?",
+   "Kicks OK for the Monk (Flying Kick, Leg Sweep, Dragon Strike, Crane Kick), or fists only?",
+   "Feign Death: drop flat on his back like this, instead of today's crouch?",
+   "Flurry, Hundred Fists and Whirling Flurry show each punch, but in the game all the hits land at once on the press. Spread the hits out to match the punches (like Rogue Stab), or keep the numbers as they are?",
+   "An ability plays its move in place of the next punch and the punch cycle carries on after it. Right, or should the cycle start over after an ability?"
+  ]
+ }
+]
