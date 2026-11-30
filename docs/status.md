@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.270** (Nov 29, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.272** (Nov 29, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
@@ -20,6 +20,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Order (owner, Nov 29):** animations first, playthrough after; balance on the back burner. **Waiting for his OK:** Art 1's ~20 v0.270 questions (unblocks Code's Skeleton King work), Sound's 4 monster-sound questions, his v0.269 test notes for Code, showcase draft 4 notes (v0.266, 52 s, music back). **Waiting for his playtest:** playthrough, timed climb, two-phone test, borders walk, wizard's lines. **Open:** teammate jump (testing-only) to Code now or backlog. After Zone 1: fight clips with bot captions, UI pass |
 
 ## Last shipped (Nov 28–29)
+- v0.272 sound: warning ding drafts (4 takes on the Sound showcase, not in the game yet); slow fade-ins no longer cut short
 - v0.270 Art round: Skeleton King head/bats draft, one death fall for everyone (soul rises from the body), Greyfang bites in place, every soul kept + first-soul line + soul by names, showcase questions under clips
 - v0.268 sound: monster sounds round 1 (rats, wolves, skeletons notice you and die); other players' hits audible again
 - v0.269 Code night batch: spell detail card + docs/spells.md, spells hidden until learned / auto-placed on the bar, Freeze interrupts casts, faster Gnawbone rats, guest wind-ups, Firefox looks, push.sh version + status.md clash fixes
