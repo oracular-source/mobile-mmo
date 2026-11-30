@@ -43,6 +43,11 @@ function sfxLayer(ctx,nb,L,t0,pitch,vol,out){
     if(f1)b.frequency.exponentialRampToValueAtTime(f1*pitch,t0+(L.fdur||dur));if(q)b.Q.value=q;node.connect(b);node=b};
   if(L.hp)filt('highpass',L.hp,L.hp1,L.q);if(L.bp)filt('bandpass',L.bp,L.bp1,L.q||1);if(L.lp)filt('lowpass',L.lp,L.lp1,L.q);
   if(L.drive){const w=ctx.createWaveShaper();w.curve=sfxCurve(L.drive);node.connect(w);node=w}
+  // trem [rate Hz, depth 0–1]: the level flutters (a growl's roughness, a rattle's shake). vib [rate Hz, cents]: the pitch
+  // wobbles (a whimper, a squeal). Both are slow helper oscillators, added for monster voices (v0.268).
+  if(L.trem){const t=ctx.createGain(),[r,dp]=L.trem;t.gain.value=1-dp/2;const o=ctx.createOscillator();o.frequency.value=r;const og=ctx.createGain();og.gain.value=dp/2;
+    o.connect(og);og.connect(t.gain);o.start(t0);o.stop(t1+0.05);node.connect(t);node=t}
+  if(L.vib&&!isN){const o=ctx.createOscillator();o.frequency.value=L.vib[0];const og=ctx.createGain();og.gain.value=L.vib[1];o.connect(og);og.connect(s.detune);o.start(t0);o.stop(t1+0.05)}
   let end=t1;
   if(L.modes){L.modes.forEach(([f,q,dec,gn])=>{const b=ctx.createBiquadFilter();b.type='bandpass';b.frequency.value=f*pitch;b.Q.value=q;
       const g=ctx.createGain();env(g,gn*vol*q*SFX_MODE,0.001,dec);node.connect(b);b.connect(g);g.connect(out);end=Math.max(end,t0+dec);
@@ -84,5 +89,11 @@ function sfxMelee(){const s=typeof player!=='undefined'&&player.swing;return !!(
 function sfxWeaponKind(){const k=player.swing&&player.swing.wk;return k==='fist'?'fist':/^(staff|scepter|crook|mace)$/.test(k)?'blunt':'blade'}
 // Another player's sound near you: faint and muffled, silent beyond OTHERS.range (owner, Nov 29: "faint when close").
 function sfxOther(name,x,y){if(typeof player==='undefined')return;const d=Math.hypot(player.x-x,player.y-y);if(d>OTHERS.range)return;sfx(name,{other:true,vol:1-d/OTHERS.range*0.6})}
+// A monster's voice (v0.268): what = 'notice' (it spots you and comes at you) or 'die'. MOB_SFX (js/data/sounds.js) gives
+// its family and a pitch (bigger = lower). Families without a sound yet stay silent. Noticing is heard even off-screen
+// (owner: you should hear the wolf before you see it), just a little quieter far away.
+function sfxMob(m,what){const f=typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type];if(!f||typeof player==='undefined')return;
+  const R=SOUNDS[what+'_'+f.fam];if(!R)return;const d=Math.hypot(player.x-m.x,player.y-m.y);
+  sfx(what+'_'+f.fam,{pitch:f.p||1,vol:(f.v||1)*(1-Math.min(1,d/MOB_SFX_FAR)*0.5)})}
 // Wake on the first tap anywhere. Buttons stay silent (owner, Nov 29).
 document.addEventListener('pointerdown',()=>audioWake(),true);

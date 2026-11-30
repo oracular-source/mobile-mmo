@@ -61,7 +61,7 @@ function engage(m,byPet,ally){ // ally: the id of another player who pulled it (
   if(m.aloof)return; // v0.126: seen but out of reach : never joins a fight (kept for teasers; unused since v0.132)
   arriveEnd(); // a fight started: arrival calm is over
   if(ally)allyEngage(m,ally);else if(byPet)m.threat.pet+=1;else m.threat.p+=1;
-  if(m.state!=='chase'){m.state='chase';if(!player.target&&!ally)player.target=m;}
+  if(m.state!=='chase'){m.state='chase';if(!player.target&&!ally)player.target=m;if(!ally)sfxMob(m,'notice')} // sound: it spots you (js/audio.js)
   // Greyfang howls (v0.40): his pack comes from much farther off than a normal group's 70.
   const reach=m.def.howl?260:70;if(m.def.howl&&!m.howled){m.howled=true;animHowl(m);log(cap(m.def.name)+' throws back his head and howls!','#ffb37a')}
   if(m.sp.group)mobs.forEach(o=>{if(o!==m&&!o.dead&&o.sp.group===m.sp.group&&o.state!=='chase'&&!(o.calm>0)&&dist(o,m)<reach){o.state='chase';log(cap(o.def.name)+' joins the fight!','#ffb37a')}});
@@ -82,7 +82,7 @@ function hitMob(m,dmg,kind,label,src){
   if(crit&&boltNew&&boltNew.m===m)boltNew.crit=1; // looks only: a crit's spell bolt flies bigger and brighter (js/anim.js boltDraw)
   let numWait=0;if(!src&&(kind==='direct'||kind==='shatter'))numWait=swingHit(m,dmg,crit)||0; // looks only: the weapon's gleam and impact, sized by this hit (js/anim.js)
   if(!src&&kind==='direct'&&sfxMelee())sfxHit(crit,sfxWeaponKind()); // sound (js/audio.js): your weapon hit lands (spells get their own sounds later)
-  else if(src==='ally'&&kind==='direct')sfxOther('hit',m.x,m.y); // another player's hit near you: faint
+  else if(src==='ally'&&kind==='direct')sfxOther('hit_blade',m.x,m.y); // another player's hit near you: faint (v0.268: was 'hit', a sound removed in v0.259, so it played nothing)
   if(m.mirror){mirrorHit(m,dmg,kind,label,src);return} // guest: a copy of the host's monster; the host applies the hit
   if(!src)floatWait=numWait; // ?atkt draft: your weapon hit's number shows on the strike frame (looks only; the damage is already done)
   m.hp-=dmg;
@@ -140,7 +140,7 @@ function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the
   m.dead=true;m.hp=0;m.sp.timer=m.sp.noRespawn?Infinity:respawnTime(m);m.sp.mob=null;
   {const tr=how!=='vanish'&&RAT_TYPES.indexOf(m.type)>=0&&wornTrick('rats');if(tr){const h=Math.max(1,Math.round(maxHP(player.lvl)*tr.rats));player.hp=Math.min(maxHP(player.lvl),player.hp+h);floatText(player.x+6,player.y-30,'+'+h,'#ff9de2');trickNote(tr,'mends you for '+h+'.')}} // Gnawed Ring
   if(curArea()&&curArea().instance){m.sp.gone=1;if(!m.mirror)namedSeal(m)} // v0.66: stays dead for the rest of the run (back up a floor too); a named can open the way on
-  if(how!=='vanish')animDeath(m); // each family has its own death now; the old white spark burst is gone (owner, Nov 27)
+  if(how!=='vanish'){animDeath(m);if(!logMute)sfxMob(m,'die')} // sound: its death cry (js/audio.js) // each family has its own death now; the old white spark burst is gone (owner, Nov 27)
   if(how!=='vanish')log('You have slain '+m.def.name+'!','#ffd27a');
   forkOnDeath(m);netKill(m,how); // multiplayer: the guest gets the kill too
   let xp=xpFor(m.lv,m.def,player.lvl);

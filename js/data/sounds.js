@@ -59,7 +59,61 @@ const SOUNDS={
     {wave:'impulse',lp:2500,modes:[[380,25,0.06,0.35],[950,25,0.04,0.3]]},
     {wave:'impulse',lp:2500,at:0.09,p:0.9,modes:[[380,25,0.06,0.35],[950,25,0.04,0.3]]},
     {wave:'noise',bp:600,q:3,dur:0.04,vol:0.1}]}
+  ,
+  // ---- Monsters, round 1 (v0.268): rats, wolves, skeletons; noticing you and dying. One family, one voice; bigger
+  // members play it lower (MOB_SFX pitch). Kept in the 300 Hz–3 kHz phone band; checked apart from the hits offline.
+  // Rat noticing you: two quick nasal squeaks, the second higher (an alarmed "eek-eek").
+  notice_rat:{vol:0.85,rev:0.04,max:2,gap:0.3,jit:0.06,layers:[
+    {wave:'triangle',f0:1700,f1:2500,drop:0.035,dur:0.05,att:0.004,vol:0.5,vib:[38,60]},
+    {wave:'triangle',f0:2500,f1:1600,drop:0.05,dur:0.06,att:0.002,vol:0.45,at:0.045},
+    {wave:'sawtooth',f0:1700,f1:2400,drop:0.04,dur:0.09,att:0.004,vol:0.05,bp:2000,q:3},
+    {wave:'triangle',f0:1900,f1:2800,drop:0.035,dur:0.05,att:0.004,vol:0.45,at:0.15,vib:[38,60]},
+    {wave:'triangle',f0:2800,f1:1800,drop:0.06,dur:0.07,att:0.002,vol:0.4,at:0.195}]},
+  // Rat dying: one long squeal falling away, wobbling, then a soft flop.
+  die_rat:{vol:1.2,rev:0.05,max:2,gap:0.1,jit:0.06,layers:[
+    {wave:'triangle',f0:2600,f1:900,drop:0.22,dur:0.24,att:0.006,vol:0.5,vib:[22,90]},
+    {wave:'sawtooth',f0:2600,f1:900,drop:0.22,dur:0.22,att:0.006,vol:0.05,bp:1600,q:2},
+    {wave:'noise',bp:500,q:1.2,dur:0.05,vol:0.35,at:0.2}]},
+  // Wolf noticing you: a rough snarl rising into a growl (the roughness is a fast flutter on a buzzy tone).
+  notice_wolf:{vol:1.3,rev:0.06,max:2,gap:0.4,jit:0.05,layers:[
+    {wave:'sawtooth',f0:95,f1:135,drop:0.4,dur:0.5,att:0.06,vol:0.5,bp:520,q:1.4,drive:3,trem:[27,0.8]},
+    {wave:'noise',bp:420,q:2.5,dur:0.48,att:0.05,vol:0.45,trem:[27,0.9]},
+    {wave:'noise',bp:1300,q:2,dur:0.35,att:0.08,vol:0.12,at:0.08,trem:[31,0.9]}]},
+  // Wolf dying: a sharp yelp that breaks into a falling whimper.
+  die_wolf:{vol:0.45,rev:0.06,max:2,gap:0.1,jit:0.05,layers:[
+    {wave:'triangle',f0:560,f1:980,drop:0.04,dur:0.06,att:0.004,vol:0.5},
+    {wave:'triangle',f0:980,f1:400,drop:0.34,dur:0.36,att:0.004,vol:0.45,at:0.05,vib:[9,70]},
+    {wave:'sawtooth',f0:980,f1:400,drop:0.34,dur:0.3,att:0.01,vol:0.07,at:0.05,bp:800,q:2},
+    {wave:'noise',bp:700,q:2,dur:0.3,att:0.02,vol:0.12,at:0.05},
+    {wave:'noise',bp:450,q:1.2,dur:0.06,vol:0.35,at:0.36}]},
+  // Skeleton noticing you: a quick dry bone rattle and a jaw clack.
+  notice_skel:{vol:2.6,rev:0.05,max:2,gap:0.3,jit:0.04,layers:[
+    {wave:'impulse',hit:0.002,modes:[[1500,16,0.03,0.4],[2400,18,0.025,0.3]]},
+    {wave:'impulse',hit:0.002,at:0.035,p:1.12,modes:[[1500,16,0.03,0.35],[2400,18,0.025,0.25]]},
+    {wave:'impulse',hit:0.002,at:0.06,p:0.92,modes:[[1500,16,0.03,0.4],[2400,18,0.025,0.3]]},
+    {wave:'impulse',hit:0.002,at:0.1,p:1.2,modes:[[1500,16,0.03,0.3],[2400,18,0.025,0.25]]},
+    {wave:'impulse',hit:0.002,at:0.125,p:1.02,modes:[[1500,16,0.03,0.35],[2400,18,0.025,0.25]]},
+    {wave:'impulse',hit:0.002,at:0.165,p:0.95,modes:[[1500,16,0.03,0.3],[2400,18,0.025,0.2]]},
+    {wave:'noise',bp:2000,q:1.5,dur:0.2,att:0.01,vol:0.08,trem:[30,1]},
+    {wave:'impulse',hit:0.003,at:0.26,modes:[[850,14,0.05,0.6],[1700,16,0.035,0.4]]},
+    {wave:'impulse',hit:0.003,at:0.31,p:1.1,modes:[[850,14,0.05,0.5],[1700,16,0.035,0.35]]}]},
+  // Skeleton dying: the bones clatter down, spreading out and slowing, ending lower as they land.
+  die_skel:{vol:2.3,rev:0.06,max:2,gap:0.1,jit:0.04,layers:[
+    {wave:'impulse',hit:0.002,modes:[[1300,15,0.04,0.45],[2200,17,0.03,0.3]]},
+    {wave:'impulse',hit:0.002,at:0.05,p:1.15,modes:[[1300,15,0.04,0.4],[2200,17,0.03,0.3]]},
+    {wave:'impulse',hit:0.002,at:0.09,p:0.9,modes:[[1300,15,0.04,0.45],[2200,17,0.03,0.3]]},
+    {wave:'impulse',hit:0.002,at:0.15,p:1.05,modes:[[1300,15,0.04,0.4],[2200,17,0.03,0.25]]},
+    {wave:'impulse',hit:0.003,at:0.22,p:0.8,modes:[[1300,14,0.05,0.45],[2200,16,0.04,0.3]]},
+    {wave:'impulse',hit:0.003,at:0.31,p:0.85,modes:[[1300,14,0.05,0.35],[2200,16,0.04,0.25]]},
+    {wave:'impulse',hit:0.004,at:0.42,p:0.65,modes:[[1300,12,0.07,0.5],[2200,14,0.05,0.3]]},
+    {wave:'impulse',hit:0.005,at:0.47,modes:[[600,10,0.07,0.55],[1100,12,0.05,0.35]]},
+    {wave:'noise',bp:600,q:1.2,dur:0.06,vol:0.3,at:0.47}]}
 };
 // Other players' sounds (owner, Nov 29: faint when close is right): quieter, muffled, and only within range.
 const OTHERS={vol:0.25,lp:900,range:6*16};
+// Which monsters use which voice (v0.268, round 1: rats, wolves, skeletons). p = pitch (bigger = lower), v = level.
+// Monsters not listed are silent until their family gets a sound.
+const MOB_SFX={rat:{fam:'rat'},trat:{fam:'rat',p:0.95},crat:{fam:'rat',p:0.93},brat:{fam:'rat',p:0.8},palerat:{fam:'rat',p:1.12},
+  gnaw:{fam:'rat',p:0.6,v:1.3},wolf:{fam:'wolf'},oldscar:{fam:'wolf',p:0.9,v:1.1},greyfang:{fam:'wolf',p:0.82,v:1.25},cskel:{fam:'skel'}};
+const MOB_SFX_FAR=12*16; // noticing is heard at any distance, down to half volume this far away (12 tiles)
 const SFX_LIMIT=14; // at most this many sounds at once; extras are dropped, never queued
