@@ -18,7 +18,7 @@ Take EverQuest's social danger and Dreadmyst's small, tight scope. Leave out the
 | --- | --- | --- |
 | Camps and pulls | EverQuest | Named camps with spawn timers; pull mobs back to a safe spot |
 | Classes need each other | EverQuest | Buffs, heals and crowd control make groups clearly faster |
-| Death has weight | EverQuest | Death costs time and wears your gear (repair at Town 1's smith for copper); no XP loss (owner, Nov 27: too hardcore for a phone game) |
+| Death has weight | EverQuest | Dying leaves a **soul** where you fell holding a small chunk of XP (~5% of the level, never a level lost; free through about level 5); walk back and touch it to get it back. No gear wear or repairs (owner, Nov 29; replaces Nov 27's wear plus repairs). Building: board Art 1c |
 | Small, finished scope | Dreadmyst | Six launch classes and a few zones, polished before adding more |
 | Build customization | Dreadmyst | Ability forks, majors and loadouts as you level |
 | Short repeatable runs | Dreadmyst | Camps and dungeons that fit 15–30 minutes |
