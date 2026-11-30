@@ -163,9 +163,8 @@ def close_belly(rows,c0=14,c1=24,r0=11,r1=14):
 def gf_frames():
   """Greyfang's bite (owner, Nov 29: "reads as a nose boop; he must get closer and bite the face/neck"). Wind-up as before
   (crouched, head back, jaws opening); smear: he springs, front lifting off the ground, neck stretched, jaws wide; hit: up
-  on you, forelegs reaching onto your chest, neck at full stretch and the jaws clamped shut at your neck and face, the
-  whole wolf 7 px further in than the old hit (his muzzle reaches your middle, drawn over you); recover: dropping
-  back onto all fours."""
+  at you, forelegs raised in front of you, neck at full stretch and the jaws clamped shut at your neck and face, landing
+  at the old v0.229 bite spot (3 px onto you, never 7 px on top of you); recover: dropping back onto all fours."""
   I=wolf_idle('greyfang');W=len(I[0]);ax=W>>1
   pad=lambda rows,n=2:[r.ljust(W+n,'.') for r in rows]
   # wind-up: crouched (one leg row folded), head drawn back and down, jaws coming open
@@ -189,7 +188,11 @@ def gf_frames():
   ht=close_belly(ht)
   rc=pad(I)
   f=lambda rows,a,by=0:{'rows':G(rows).rows(),'ax':a,'by':by}
-  return {'wind':f(wind,ax+3),'smear':f(sm,ax-5),'hit':f(ht,ax-6),'rec':f(rc,ax-2)}
+  # Where it lands (owner, v0.237 notes: "too much on top of you"): the newer frames are anchored so the muzzle sits where
+  # v0.229/v0.235's bite did (hit front 25, smear 23, rec 21 px past his middle; mob_reach's lunge 1 then puts the hit 3 px
+  # onto you, like every enemy). His hips stay a pixel ahead of standing from smear to recover, so the planted hind feet
+  # don't slide and the stretching neck carries the bite; the forelegs come up in front of you, not onto your chest.
+  return {'wind':f(wind,ax+3),'smear':f(sm,ax-1),'hit':f(ht,ax-1),'rec':f(rc,ax-1)}
 def fix_greyfang(E):
   E.update(gf_frames());E['t']=[0.3,0.08,0.18,0.14]   # Gnawbone's rhythm: a wind-up you can see, then the snap
 

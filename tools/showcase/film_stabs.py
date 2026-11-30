@@ -1,12 +1,14 @@
 """Films a player class hitting a beetle with one ability, three times from each side, at true speed (or slowed), native
 game pixels enlarged 4x, 255 colours, no dithering (Art lane, Nov 28: the Rogue double stab and the Cleric swat draft).
 Run from anywhere: python3 tools/showcase/film_stabs.py '[["name","class","ability",weapon look (0 = none),"offhand id","url flags",slow]]'
-e.g. '[["cleric-swat","cleric","smite",2,"","&swat",1]]' -> /tmp/handoff/stabs/name.gif"""
+e.g. '[["cleric-swat","cleric","smite",2,"","&swat",1]]' -> /tmp/handoff/stabs/name.gif
+Env: STAB_EVERY=<frames between presses> (default 14; the Rogue's double stab lasts 21 frames, so use 30), STAB_N=<frames
+per side>, STAB_NUMS=1 keeps the damage numbers (crop grows taller to fit them)."""
 import asyncio,base64,io,os,sys,json
 from playwright.async_api import async_playwright
 from PIL import Image
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));OUT='/tmp/handoff/stabs';SCALE=4;FPS=30
-JS='''([ab,wl,off,n,gap,slow])=>{const G=__game,P=G.player;simState.busy=true;const dt=1/30/slow;
+JS='''([ab,wl,off,n,gap,slow,every,nums])=>{const G=__game,P=G.player;simState.busy=true;const dt=1/30/slow;
   const cw=CLASS_WEAPON[CLS];if(wl)inv.equip.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===cw[0]&&ITEMS[k].look===wl);else delete inv.equip.weapon;
   if(off)inv.equip.offhand=off;else delete inv.equip.offhand;
   const m=G.mobs.find(o=>!o.dead&&o.type==='beetle')||G.mobs.find(o=>!o.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});
@@ -14,19 +16,20 @@ JS='''([ab,wl,off,n,gap,slow])=>{const G=__game,P=G.player;simState.busy=true;co
   const A=curArea();if(A){A.tint=A.tint||'film';AREA_TINT[A.tint]=Object.assign({col:'0,0,0'},AREA_TINT[A.tint],{amb:1})}
   let out=[],boxes=[];
   for(const s of [-1,1]){P.x=m.x-s*gap;P.y=m.y+1;P.dir=s;P.tx=null;P.target=m;m.dir=-s;
-    for(let i=0;i<n;i++){P.hp=P.maxhp;P.tx=null;if(i%(14*slow)===4*slow){P.gcd=0;P.cds[ab]=0;P.mp=999;P.dir=s;cast(ABI[ab],true)}
-      time+=dt;update(dt);P.dir=s;floats.length=0;render();out.push(document.querySelector('canvas').toDataURL());boxes.push([(P.x-camX)*S,(P.y-camY)*S,(m.x-camX)*S,S])}}
+    for(let i=0;i<n;i++){P.hp=P.maxhp;P.tx=null;if(i%(every*slow)===4*slow){P.gcd=0;P.cds[ab]=0;P.mp=999;P.dir=s;cast(ABI[ab],true)}
+      time+=dt;update(dt);P.dir=s;if(!nums)floats.length=0;render();out.push(document.querySelector('canvas').toDataURL());boxes.push([(P.x-camX)*S,(P.y-camY)*S,(m.x-camX)*S,S])}}
   return {shots:out,boxes:boxes}}'''
-async def film(pg,name,ab,wl,off,slow=1,n=46,gap=17):
-  r=await pg.evaluate(JS,[ab,wl,off,n*slow,gap,slow])
-  W,H=64,36;frames=[]
+EVERY=int(os.environ.get('STAB_EVERY',14));NUMS=os.environ.get('STAB_NUMS')=='1';N=int(os.environ.get('STAB_N',46))
+async def film(pg,name,ab,wl,off,slow=1,n=N,gap=17):
+  r=await pg.evaluate(JS,[ab,wl,off,n*slow,gap,slow,EVERY,NUMS])
+  W,H=64,(46 if NUMS else 36);frames=[]
   for s,(px,py,mx,S) in zip(r['shots'],r['boxes']):
     im=Image.open(io.BytesIO(base64.b64decode(s.split(',')[1]))).convert('RGB')
     cx=(px+mx)/2/S;x0=round(cx-W/2)*S;y0=round(py/S-H+8)*S
     frames.append(im.crop((x0,y0,x0+W*S,y0+H*S)).resize((W,H),Image.NEAREST))
   big=[f.resize((W*SCALE,H*SCALE),Image.NEAREST) for f in frames]
   pal=[b.quantize(colors=255,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE) for b in big]
-  pal[0].save(f'{OUT}/{name}.gif',save_all=True,append_images=pal[1:],duration=round(1000/FPS),loop=0,disposal=1)
+  pal[0].save(f'{OUT}/{name}.gif',save_all=True,append_images=pal[1:],duration=[(40 if i%3==2 else 30) for i in range(len(pal))],loop=0,disposal=1)
   strip=Image.new('RGB',(W*len(frames),H));[strip.paste(f,(i*W,0)) for i,f in enumerate(frames)]
   strip.resize((strip.width*3,H*3),Image.NEAREST).save(f'{OUT}/{name}_strip.png')
   return len(frames)

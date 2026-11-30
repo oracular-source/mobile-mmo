@@ -24,7 +24,7 @@ JS='''([type])=>{const G=__game,P=G.player;simState.busy=true;const dt=1/30;
     m.noLoot=1;m.sp=m.sp||{};m.sp.noRespawn=1;m.x=m.hx=P.x+s*gap;m.y=m.hy=P.y;m.state='idle';m.threat={p:0,pet:0};m.atk=9;m.swT=0;m.near=0;
     m.dir=-s;P.dir=s;m.root=99;
     step(10);
-    const life=()=>fxo.filter(f=>f.k==='flip'||f.k==='bones'||f.k==='fall').reduce((a,f)=>Math.max(a,f.life-f.t),0);
+    const life=()=>fxo.filter(f=>f.k==='flip'||f.k==='bones'||f.k==='fall'||f.k==='hands').reduce((a,f)=>Math.max(a,f.life-f.t),0);
     killMob(m);let n=0;while(n<300&&life()>0){step(1);n++}step(8)});
   return {shots:out,boxes:boxes,w:im.w,h:im.h,gap:gap}}'''
 async def film(pg,t,OUT):

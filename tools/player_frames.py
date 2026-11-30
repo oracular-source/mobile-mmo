@@ -112,14 +112,19 @@ def rogue_jab(upper,act,big=False):
         if g[10][x]!='.':g[10][x]='d'            # its shadow on the tunic
     return [''.join(r) for r in g]
 def rogue_lift(upper):
-    """The near fist raised high beside the head (sleeve up the front of the hood), standing legs."""
+    """The near fist raised high beside the top of the hood (sleeve up the front of the hood), standing legs. The item
+    is held cocked back level over the top of his head (ROGUE_PH turn 90), above the eyes, "like Michael Myers"."""
     g=[list(r) for r in upper];_no_near(g,10)
-    for y in (4,5,6):g[y][10]='N'
-    g[3][10]='S';return [''.join(r) for r in g]
+    for y in (2,3,4,5,6):g[y][10]='N'
+    g[1][10]='S';return [''.join(r) for r in g]
 def rogue_over(upper,act,big=False):
-    """The near fist come over in front at shoulder height (lunging)."""
+    """The near fist come forward, still held high (lunging): the item stays cocked back level (the same turn as the
+    lift, no spin), now in front of the hood, ready to drive down."""
     g=_lunge(upper,act);_no_near(g,11)
-    g[7][11]='N';g[6][12]='N';_fist(g,13,5,big)
+    for x,y in ((11,7),(11,6),(12,5),(12,4),(12,3)):
+        while len(g[y])<=x:g[y].append('.')
+        g[y][x]='N'
+    _fist(g,12,2,big)
     return [''.join(r) for r in g]
 def rogue_down(upper,act,big=False):
     """The near fist driven forward at shoulder height (lunging), a row under the over frame; the off-hand blade
@@ -134,7 +139,7 @@ ROGUE_PG={'main':[ROGUE_FAR,ROGUE_JAB],'dbl':[ROGUE_FAR,ROGUE_JAB,ROGUE_FAR,ROGU
 # The off-hand item (in the near hand) per frame, outlined grid [x, y, turn, tilt]: the item's own picture points blade down;
 # turn = square turn clockwise (180 = blade up at the guard, 90 = cocked back behind the head, 270 = levelled forward),
 # tilt = degrees the blade then leans forward on a clean slope (45 = 1:1). Standing (ROGUE_OH): hanging blade down.
-ROGUE_PH={'main':[[12,8,180],[13,8,180]],'dbl':[[12,8,180],[13,8,180],[11,4,90],[14,6,270],[14,7,0,45]]}
+ROGUE_PH={'main':[[12,8,180],[13,8,180]],'dbl':[[12,8,180],[13,8,180],[11,2,90],[13,3,90],[14,7,0,45]]}
 ROGUE_OH=[11,10,0]
 # Cleric's sideways swat (owner, Nov 29: "looks fantastic", his real melee attack, pose main): a horizontal arc, not the
 # overhead pummel the Paladin keeps. Wind-up: the mace arm cocks across the chest, hand out past the left side, mace
@@ -157,16 +162,18 @@ SWAT_GRIP=[[0,8,270],[6,9,90],[12,8,90]]   # fill-grid hand spot and mace angle 
 POSE_T={'rogue':{'dbl':[0.06,0.2,0.14,0.08,0.22]},'cleric':{'main':[0.1,0.04,0.14]}}   # seconds per frame
 POSE_HIT={'rogue':{'dbl':[1,4]},'cleric':{'main':[2]}}                             # frames where a hit lands
 SHIFT={'rogue':1,'monk':1}  # strike frames that step one pixel forward (body drawn one column further right)
-# Legs on melee strikes (owner, v0.236 notes). Paladin: his strike frame drew the upper body a column forward over legs
-# left where they were, so the legs slid back a pixel on every smash; now his legs stay planted like the Cleric's on the
-# swat (the standing legs, under the standing hips). Draft (?stance, STANCE[0]): one shared melee stance on every melee
-# strike frame, modelled on the Rogue's lunge but calmer: the back leg stays, the front foot steps forward one pixel; how
-# much of the front leg moves scales with leg length (the bottom half, rounded up: the boot on 2-row legs, boot and shin
-# on 3- and 4-row legs). The Rogue keeps his own lunge (owner likes it). The Warrior's thrust (skill) had its own wide
-# stance; under the draft it takes the shared one too.
-PLANT=('paladin',)
+# Shared melee stance (owner, v0.237 notes: "put it in for real, legs spread apart a little more"). Every melee strike
+# frame stands wide: the front leg steps forward and the back leg braces back, sized by leg length, never squashed or cut
+# (each leg row slides sideways whole, the outline is drawn after). STANCE_STEP[leg rows] = (front leg, back leg) sideways
+# offsets per leg row, top to bottom: 2-row legs (Cleric, Shaman under their robes) just the boots, a pixel each way;
+# 3-row legs (Bard) and 4-row legs (knights, Monk) slant out on a clean 1:1 / 1:2 line to two pixels forward and one back.
+# The strike legs go under the strike frame's hips (sh = its body shift), so a frame whose upper body is drawn a column
+# forward no longer leaves the legs sliding back a pixel (the Paladin's v0.237 fix, now the Warrior and Shadow Knight too).
+# Wind-up (and the Cleric's pass) frames ease in: half the step (STANCE_EASE), so the strike doesn't pop. The Rogue keeps
+# his own lunge (owner likes it); the Warrior's thrust (skill) takes the shared stance too.
 STANCE_IDS=('warrior','paladin','shadowknight','monk','bard','cleric','shaman')
-STANCE=[False]
+STANCE_STEP={2:([0,1],[0,-1]),3:([0,1,2],[0,0,-1]),4:([0,1,1,2],[0,0,-1,-1])}
+STANCE_EASE={2:([0,0],[0,0]),3:([0,0,1],[0,0,0]),4:([0,0,1,1],[0,0,0,0])}
 def leg_rows(stand):
     """How many rows at the bottom of a standing fill frame are legs (boot and leg pixels in columns 0-10, no tunic)."""
     n=0
@@ -175,17 +182,21 @@ def leg_rows(stand):
         if ('w' in c or 'O' in c) and not any(t in c for t in 'nNH'):n+=1
         else:break
     return n
-def legs_into(pose,stand,sh,step_n=0):
-    """The standing legs (bottom rows, columns 0-10) put under the strike frame's hips (sh = its body shift), the front
-    leg's bottom step_n rows one pixel forward."""
+def legs_into(pose,stand,sh,step=None):
+    """The standing legs (bottom rows, columns 0-10) put under the pose frame's hips (sh = its body shift); step = (front,
+    back) sideways offsets per leg row (STANCE_STEP), the front leg = the boot group right of the gap between the feet."""
     L=leg_rows(stand);P=[list(r) for r in pose];dy=len(P)-len(stand)
     legs=[list(r[:11].ljust(11,'.')) for r in stand[len(stand)-L:]]
     boots=[x for x,c in enumerate(legs[-1]) if c=='O'];gap=next((x for x in range(boots[0],boots[-1]) if legs[-1][x]=='.'),None) if boots else None
-    if gap is not None:
-        for j in range(L-step_n,L):
-            row=legs[j];new=row[:gap]+['.']*(len(row)-gap)+['.']
-            for x in range(gap,len(row)):
-                if row[x]!='.':new[x+1]=row[x]
+    if gap is not None and step:
+        fr,bk=step;W=len(legs[0])
+        for j,row in enumerate(legs):
+            new=['.']*W
+            for x,c in enumerate(row):
+                if c=='.':continue
+                X=x+(fr[j] if x>gap else bk[j])
+                assert 0<=X<W,'stance leg leaves the frame'
+                new[X]=c
             legs[j]=new
     for j,row in enumerate(legs):
         y=len(stand)-L+j+dy
@@ -197,11 +208,13 @@ def legs_into(pose,stand,sh,step_n=0):
 def frames(id):
     d,poses=_frames(id)
     stand=d['idle']
-    if id in PLANT or (STANCE[0] and id in STANCE_IDS):
-        n=(leg_rows(stand)+1)//2 if STANCE[0] else 0
+    if id in STANCE_IDS:
+        L=leg_rows(stand)
         for k,fr in poses.items():
             if k=='cast':continue
-            r,sh=fr[-1];fr[-1]=(legs_into(r,stand,sh,n),sh)
+            for i,(r,sh) in enumerate(fr):
+                if i==len(fr)-1:fr[i]=(legs_into(r,stand,sh,STANCE_STEP[L]),sh)
+                else:fr[i]=(legs_into(r,stand,sh,STANCE_EASE[L]),sh)
     return d,poses
 def _frames(id):
     d=PD.D[id];poses={}
@@ -485,17 +498,7 @@ if __name__=='__main__':
           '// Weapon layer (Nov 27): the old weapon is cut out; g.s / pg = [grip x, grip y, angle clockwise from up] per frame\n'
           '// (null = nothing in that hand), where js/render.js puts the equipped weapon (js/data/weapons.js).\n')
     txt='const PLAYER15={\n'+',\n'.join('  %s:%s'%(k,json.dumps(v,separators=(',',':'))) for k,v in data.items())+'\n};\n'
-    # Draft (?stance, owner v0.236 notes): the shared melee stance. Only the pose frames that differ, per class, frame set
-    # ('' = base, e, n, ne, band, ...), pose and frame index; js/render.js mkRags swaps them in when the flag is on.
-    STANCE[0]=True;alt=build();STANCE[0]=False;diff={}
-    for id in STANCE_IDS:
-        for key in ['']+[k for k in data[id] if isinstance(data[id][k],dict) and 'p' in data[id][k]]:
-            a=data[id] if key=='' else data[id][key];b=alt[id] if key=='' else alt[id][key]
-            for pn,fr in a['p'].items():
-                for i,f in enumerate(fr):
-                    if b['p'][pn][i]!=f:diff.setdefault(id,{}).setdefault(key,{}).setdefault(pn,{})[str(i)]=b['p'][pn][i]
-    txt+=('// STANCE15: draft shared melee stance (?stance only): {class: {frame set: {pose: {frame index: frame}}}}\n'
-           'const STANCE15='+json.dumps(diff,separators=(',',':'))+';\n// PLAYER15_END\n')
+    txt+='// PLAYER15_END\n'
     block=head+txt
     if 'PLAYER15_START' in src:src=re.sub(r'// PLAYER15_START.*?// PLAYER15_END\n',lambda m:block,src,flags=re.S)
     else:src=src.rstrip('\n')+'\n'+block

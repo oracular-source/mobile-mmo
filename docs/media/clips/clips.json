@@ -4509,5 +4509,157 @@
    "Warrior and Shadow Knight: their legs slide back a pixel on the main swing, like the Paladin's did. Plant them too?",
    "Corpse hands at real size: in the game, calmer (drop the little front hand, only the two leg hands), or skip?"
   ]
+ },
+ {
+  "file": "v0.238-rogue-stab-offhand.gif",
+  "title": "Rogue Stab: no spin on the lift, two hits",
+  "version": "v0.240",
+  "date": "2026-11-29",
+  "tag": "Character",
+  "lane": "animation",
+  "note": "With a Parrying Dagger. The off-hand dagger now stays cocked back over his head (no more spinning past his face), then drives down diagonally. Stab hits twice (two numbers, 0.42 s apart), and the second hit now gets its own little impact."
+ },
+ {
+  "file": "v0.238-rogue-stab-dagger.gif",
+  "title": "Rogue Stab, main dagger only",
+  "version": "v0.240",
+  "date": "2026-11-29",
+  "tag": "Character",
+  "lane": "animation",
+  "note": "No off-hand item: the dagger stabs forward, then the empty near fist is raised high and driven down. The second hit makes a small dust puff."
+ },
+ {
+  "file": "v0.238-rogue-stab-bare.gif",
+  "title": "Rogue Stab, bare hands",
+  "version": "v0.240",
+  "date": "2026-11-29",
+  "tag": "Character",
+  "lane": "animation",
+  "note": "No weapons: a fist jab, then the other fist raised high, held and driven down. Both hits puff."
+ },
+ {
+  "file": "v0.238-stance-warrior.gif",
+  "title": "Warrior: wide stance on the swing and Bash",
+  "version": "v0.240",
+  "date": "2026-11-29",
+  "tag": "Character",
+  "lane": "animation",
+  "note": "The shared melee stance is in the game now. On the strike the front leg steps forward and the back leg braces back. His legs no longer slide back a pixel."
+ },
+ {
+  "file": "v0.238-stance-paladin.gif",
+  "title": "Paladin: wide stance on the smash",
+  "version": "v0.240",
+  "date": "2026-11-29",
+  "tag": "Character",
+  "lane": "animation",
+  "note": "The planted legs from v0.237, now spread wider on the strike."
+ },
+ {
+  "file": "v0.238-stance-shadowknight.gif",
+  "title": "Shadow Knight: wide stance on the hack",
+  "version": "v0.240",
+  "date": "2026-11-29",
+  "tag": "Character",
+  "lane": "animation",
+  "note": "Spread stance on the hack, and his legs no longer slide back a pixel."
+ },
+ {
+  "file": "v0.238-stance-monk.gif",
+  "title": "Monk: shared stance on the palm strike",
+  "version": "v0.240",
+  "date": "2026-11-29",
+  "tag": "Character",
+  "lane": "animation",
+  "note": "The Monk now uses the shared stance (front foot 2 forward, back foot 1 back) plus his one-column step in. His old bigger lunge is gone."
+ },
+ {
+  "file": "v0.238-stance-bard.gif",
+  "title": "Bard: wide stance on the rapier thrust",
+  "version": "v0.240",
+  "date": "2026-11-29",
+  "tag": "Character",
+  "lane": "animation",
+  "note": "Shorter legs: front boot two pixels forward, back boot one back."
+ },
+ {
+  "file": "v0.238-stance-cleric.gif",
+  "title": "Cleric: boots step apart on the swat",
+  "version": "v0.240",
+  "date": "2026-11-29",
+  "tag": "Character",
+  "lane": "animation",
+  "note": "Robed, 2-row legs: each boot moves one pixel. Small at phone size."
+ },
+ {
+  "file": "v0.238-stance-shaman.gif",
+  "title": "Shaman: boots step apart on the spear jab",
+  "version": "v0.240",
+  "date": "2026-11-29",
+  "tag": "Character",
+  "lane": "animation",
+  "note": "Same small step as the Cleric."
+ },
+ {
+  "file": "v0.238-greyfang-bite.gif",
+  "title": "Greyfang bites from in front",
+  "version": "v0.240",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Back to the old bite spot: he lands his bite from in front instead of climbing onto you. Kept the jaws snapping at the face and neck and both hind feet planted."
+ },
+ {
+  "file": "v0.238-crit-melee.gif",
+  "title": "Crit numbers: bold, no !",
+  "version": "v0.240",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Warrior hits: plain, crit, plain, crit. A crit is now a heavier gold number with no exclamation mark. Shown at your phone's own pixels."
+ },
+ {
+  "file": "v0.238-crit-bolt.gif",
+  "title": "Crit number on a spell bolt",
+  "version": "v0.240",
+  "date": "2026-11-29",
+  "tag": "Spell",
+  "lane": "animation",
+  "note": "Wizard Frost Bolt: plain, crit, plain, crit. The bold gold number pops where the bigger crit bolt lands."
+ },
+ {
+  "file": "v0.238-corpse-hands.gif",
+  "title": "Corpse hands, in the game",
+  "version": "v0.240",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Every shambling corpse now dies this way: bony hands grab it and pull it down into a near-black pit with a dirt lip."
+ },
+ {
+  "file": "v0.238-corpse-hands-phone.gif",
+  "title": "Corpse hands at real phone size",
+  "version": "v0.240",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Same death at the phone's own zoom. At this size the sink and the dark pit are what read."
+ },
+ {
+  "title": "Art round v0.240: questions",
+  "version": "v0.240",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Answer any of these in chat (keep / change / skip is fine).",
+  "ask": [
+   "Rogue: a true down-and-back Michael Myers blade crosses his eyes at this size, so he holds it level, cocked back over his head. Does that read, or go back to the old spin?",
+   "Rogue: the second number shows a hair before the down stab lands (same lead as the first hit). Fine, or line it up exactly?",
+   "Stance: Cleric and Shaman only move each boot 1 pixel (hard to see on the phone). Bump to 2?",
+   "Stance: the front leg steps 2 forward and the back braces 1 back (stepping into the hit). Keep, or make it an even straddle?",
+   "Monk: he lost his bigger lunge for the shared stance. OK?",
+   "Greyfang: his body now barely moves forward and the neck does the work. Enough, or spring in 1-2 px more?",
+   "Crits: bold enough on your phone? And should the Rogue's \"CRIT!\" word lose its ! too?"
+  ]
  }
 ]

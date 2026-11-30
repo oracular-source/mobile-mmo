@@ -41,15 +41,15 @@ function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
   // into his water, melting into the dark) rather than the plain sink.
   const V=MOB_DEATH_IMG[m.def.img+'_vanish'];if(V){fxo.push({k:'flip',D:V,x:m.x,y:m.y+1,dir:m.dir||1,iw:img.w,sr:sr,sy:m.y,fl:true,t:0,life:deathLife(V)});return}
   if(m.def.float)return;
-  if(HANDS_DRAFT&&m.def.img==='dead'){fxo.push({k:'hands',img:img,x:m.x,y:m.y+1,dir:m.dir,sr:sr,t:0,life:HANDS_LIFE,d:0});return}
+  if(m.def.img==='dead'){fxo.push({k:'hands',img:img,x:m.x,y:m.y+1,dir:m.dir,sr:sr,t:0,life:HANDS_LIFE,d:0});return}
   fxo.push({k:'fall',img:img,x:m.x,y:m.y+1,dir:m.dir,sr:sr,t:0,life:1.1});fxBits(m.x,m.y-1,['#6e6458','#8a7f70','#5a5248'],8,16,4,0.9)}
 
-// Shambling corpse: skeletal hands pull it under (owner idea #8, DRAFT: the owner judges a clip first). Off in the game;
-// open it with ?hands to see it (else the corpse keeps the plain sink above). Purely visual.
+// Shambling corpse: skeletal hands pull it under (owner idea #8; in the game since v0.238, the ?hands draft flag is gone).
+// Purely visual. The ground it goes into opens as a near-black hole (owner, v0.237 notes: darker, so it reads as pulled
+// into the ground, not just sinking).
 // Beats (share of HANDS_LIFE): three bony hands punch up out of the dirt at its feet one after another (0-0.3), the two
 // at the legs hook their fingers over the shins and the body jolts (0.3-0.4), then hands and body go under together, cut
 // at the ground line like the sink (0.4-0.88), and the dug-up dirt fades (to 1).
-const HANDS_DRAFT=typeof location!=='undefined'&&/[?&]hands(&|=1|$)/.test(location.search);
 const HANDS_LIFE=1.3;
 // Hands as pixel grids (w bone, k outline), bottom row at the ground. Open: reaching up, two finger bones and a thumb.
 // Grab: palm against the side of the shin, two finger bones across it (the leg shows between them), tips to the right
@@ -69,11 +69,21 @@ function handsSpots(f){const im=f.img,x0=Math.round(f.x)-(im.w>>1),R=f.dir<0;
 function handsTick(f){const p=f.t/f.life;handsSpots(f).forEach((s,i)=>{const b=1<<i; // a puff of dirt as each hand breaks the ground, and as the body goes under
   if(p>=s.at&&!(f.d&b)){f.d|=b;fxBits(s.X(6)+3,f.y+(s.front||0)-1,['#4a3e32','#5a4a3a','#2e261e'],5,14,14,0.8)}});
   if(p>=0.8&&!(f.d&8)){f.d|=8;fxBits(f.x,f.y-1,['#4a3e32','#5a4a3a','#6e6458'],8,18,8,0.9)}}
+// The hole it is pulled into: a near-black pit on the ground in 3/4 view (rows from the ground line: [offset, width]),
+// wider in the middle, a very dark brown edge pixel each end and a lip of dug-up dirt along its front. It opens out from
+// the middle over ~0.15 s as the hands grab; the body (cut at the ground line) covers its back half, so the black shows
+// between the legs and in front of the feet while it goes down.
+const HOLE_ROWS=[[-2,8],[-1,12],[0,14],[1,10]],HOLE_COL={core:'#060504',edge:'#1a120c',dirt:'#4a3e32',lip:'#5e4e3c'};
+function handsHole(cx,gy,o){
+  HOLE_ROWS.forEach(([dy,w])=>{const n=Math.round(w*o);if(n<2)return;const x=cx-(n>>1);
+    lx.fillStyle=HOLE_COL.core;lx.fillRect(x,gy+dy,n,1);lx.fillStyle=HOLE_COL.edge;lx.fillRect(x,gy+dy,1,1);lx.fillRect(x+n-1,gy+dy,1,1)});
+  const n=Math.round(8*o);if(n>=2){lx.fillStyle=HOLE_COL.lip;lx.fillRect(cx-(n>>1),gy+2,n,1);lx.fillStyle=HOLE_COL.dirt;lx.fillRect(cx-(n>>1)-1,gy+2,1,1);lx.fillRect(cx-(n>>1)+n,gy+2,1,1)}}
 function handsDraw(f){const p=f.t/f.life,im=f.img,gy=Math.round(f.y),spots=handsSpots(f);
   const q=p<0.4?0:Math.min(1,(p-0.4)/0.48),sink=Math.round(im.h*q*q*(3-2*q))+(p>=0.3&&p<0.4?1:0); // eased: slow tug, then down it goes; the jolt as they grab
   const shk=p>=0.3&&p<0.6?(Math.floor(f.t*30)%2?1:-1)*(p<0.36||p>0.4?1:0):0,fade=p>0.88?Math.max(0,1-(p-0.88)/0.12):1;
   lx.globalAlpha=fade;shadow(f.x,f.y-1,f.sr);
-  spots.forEach(s=>{const hx=s.X(5)+(s.front?0:shk),g=gy+(s.front||0)-1;lx.fillStyle='#1e1914';lx.fillRect(hx,g,5,1);lx.fillStyle='#4a3e32';lx.fillRect(hx-1,g,1,1);lx.fillRect(hx+5,g,1,1)}); // the holes they dug up through
+  spots.forEach(s=>{const hx=s.X(5)+(s.front?0:shk),g=gy+(s.front||0)-1;lx.fillStyle=HOLE_COL.core;lx.fillRect(hx,g,5,1);lx.fillStyle=HOLE_COL.dirt;lx.fillRect(hx-1,g,1,1);lx.fillRect(hx+5,g,1,1)}); // the holes they dug up through
+  if(p>=0.3)handsHole(Math.round(f.x),gy,Math.min(1,(p-0.3)/0.12)); // once they grab, the ground under it opens
   lx.globalAlpha=1;
   const grab=p>=0.3,over=s=>s.front||(s.grab&&grab); // reaching, the leg hands sit behind the shins; once they grab, their fingers wrap over the front
   const hand=s=>{const u=Math.min(1,Math.max(0,(p-s.at)/0.16)),g=s.front||0;if(u<=0)return;
@@ -310,7 +320,8 @@ function animPlayer(a,t){if(logMute||!a)return;const im=playerImg(),P=im&&im.pos
   // Weapon aura in the class colour on every weapon hit, never bare-handed (owner, Nov 28); no aura on the Bard's rapier
   // draw (at his hip it read as a red orb). How big it gleams is set a moment later by the hit itself (swingHit).
   if(WEAPON_GLOW&&phys&&!(a.beam&&!a.shot)&&weaponShown()&&CLS!=='bard'){const T=player.pose.T||PPOSE[k];player.aura={t0:time,tier:0,w:T[0]}} // w: the wind-up; the glow only shows from the strike on (owner, v0.210)
-  if(phys){const T=player.pose.T||PPOSE[k],at=poseHits(CLS,k,T);player.swing={t0:time,wk:swingKind(a),del:at[0]+(a.shot&&hasBow()?ARROW_T:0),at:at,hits:[]}}
+  if(phys){const T=player.pose.T||PPOSE[k],at=poseHits(CLS,k,T);player.swing={t0:time,wk:swingKind(a),del:at[0]+(a.shot&&hasBow()?ARROW_T:0),at:at,hits:[]};
+    if(k==='dbl')player.swing.wk2=offLook(CLS,inv.equip.offhand)?'dagger':'fist'} // the down stab is the near hand: its off-hand dagger nicks, an empty fist puffs (Art v0.238)
   if(k==='cast'&&!(a.cast>0)&&!a.melee)player.flash={a:a,t0:time}; // instant spell: a short glow at the staff tip, sized by its mana
   if(main||!a.melee||bareHanded())return; // plain main attack; spells keep their own looks; bare-handed punches stay plain (owner, Nov 28)
   // Ability flair, small for now.
@@ -392,8 +403,9 @@ function swingHit(m,dmg,crit){const s=player.swing;if(!s||!s.wk||logMute)return;
   const au=player.aura;if(au&&au.t0===time)au.tier=Math.max(au.tier,tier);
   const n=s.hits.filter(x=>x===m).length;s.hits.push(m); // Flurry and the like: the second punch lands a beat later
   const dx=m.x-player.x,dy=m.y-player.y,d=Math.hypot(dx,dy)||1,img=IMG[m.def.img],h=Math.min(22,(img&&img.h)||14);
-  const w=Math.min(10,((img&&img.w)||12)>>1),near={fist:1,mace:1,rapier:1,dagger:0.5}[s.wk]||0; // fists, mace heads and the rapier's tip land on the near side; cuts and stabs mid-body
-  fxo.push({k:'imp',wk:s.wk,m:m,ox:-dx/d*Math.max(0,w-3)*near,oy:-Math.round(h*0.5),ux:dx/d,uy:dy/d,dir:dx<0?-1:1,tier:tier,t:-Math.max(0,(n&&s.at&&s.at[n]!=null?s.at[n]:s.del+n*0.07)-late),life:IMP_LIFE[s.wk][tier],sd:Math.random()*6})}
+  const w=Math.min(10,((img&&img.w)||12)>>1),near={fist:1,mace:1,rapier:1,dagger:0.5}[n&&s.wk2?s.wk2:s.wk]||0; // fists, mace heads and the rapier's tip land on the near side; cuts and stabs mid-body
+  const wk=n&&s.wk2?s.wk2:s.wk; // the double stab's second landing is the other hand
+  fxo.push({k:'imp',wk:wk,m:m,ox:-dx/d*Math.max(0,w-3)*near,oy:-Math.round(h*0.5),ux:dx/d,uy:dy/d,dir:dx<0?-1:1,tier:tier,t:-Math.max(0,(n&&s.at&&s.at[n]!=null?s.at[n]:s.del+n*0.07)-late),life:IMP_LIFE[wk][tier],sd:Math.random()*6})}
 // The spear's puncture rims: a plus (reads as a dot), a 5x5 circle, a 7x7 circle.
 const SPEAR_RING=[[[0,-1],[1,0],[0,1],[-1,0]],[[-1,-2],[0,-2],[1,-2],[2,-1],[2,0],[2,1],[1,2],[0,2],[-1,2],[-2,1],[-2,0],[-2,-1]],
   [[-1,-3],[0,-3],[1,-3],[2,-2],[3,-1],[3,0],[3,1],[2,2],[1,3],[0,3],[-1,3],[-2,2],[-3,1],[-3,0],[-3,-1],[-2,-2]]];

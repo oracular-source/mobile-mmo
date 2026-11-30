@@ -3,6 +3,158 @@
  "title": "Animation lane",
  "clips": [
   {
+   "file": "v0.238-rogue-stab-offhand.gif",
+   "title": "Rogue Stab: no spin on the lift, two hits",
+   "version": "v0.240",
+   "date": "2026-11-29",
+   "tag": "Character",
+   "lane": "animation",
+   "note": "With a Parrying Dagger. The off-hand dagger now stays cocked back over his head (no more spinning past his face), then drives down diagonally. Stab hits twice (two numbers, 0.42 s apart), and the second hit now gets its own little impact."
+  },
+  {
+   "file": "v0.238-rogue-stab-dagger.gif",
+   "title": "Rogue Stab, main dagger only",
+   "version": "v0.240",
+   "date": "2026-11-29",
+   "tag": "Character",
+   "lane": "animation",
+   "note": "No off-hand item: the dagger stabs forward, then the empty near fist is raised high and driven down. The second hit makes a small dust puff."
+  },
+  {
+   "file": "v0.238-rogue-stab-bare.gif",
+   "title": "Rogue Stab, bare hands",
+   "version": "v0.240",
+   "date": "2026-11-29",
+   "tag": "Character",
+   "lane": "animation",
+   "note": "No weapons: a fist jab, then the other fist raised high, held and driven down. Both hits puff."
+  },
+  {
+   "file": "v0.238-stance-warrior.gif",
+   "title": "Warrior: wide stance on the swing and Bash",
+   "version": "v0.240",
+   "date": "2026-11-29",
+   "tag": "Character",
+   "lane": "animation",
+   "note": "The shared melee stance is in the game now. On the strike the front leg steps forward and the back leg braces back. His legs no longer slide back a pixel."
+  },
+  {
+   "file": "v0.238-stance-paladin.gif",
+   "title": "Paladin: wide stance on the smash",
+   "version": "v0.240",
+   "date": "2026-11-29",
+   "tag": "Character",
+   "lane": "animation",
+   "note": "The planted legs from v0.237, now spread wider on the strike."
+  },
+  {
+   "file": "v0.238-stance-shadowknight.gif",
+   "title": "Shadow Knight: wide stance on the hack",
+   "version": "v0.240",
+   "date": "2026-11-29",
+   "tag": "Character",
+   "lane": "animation",
+   "note": "Spread stance on the hack, and his legs no longer slide back a pixel."
+  },
+  {
+   "file": "v0.238-stance-monk.gif",
+   "title": "Monk: shared stance on the palm strike",
+   "version": "v0.240",
+   "date": "2026-11-29",
+   "tag": "Character",
+   "lane": "animation",
+   "note": "The Monk now uses the shared stance (front foot 2 forward, back foot 1 back) plus his one-column step in. His old bigger lunge is gone."
+  },
+  {
+   "file": "v0.238-stance-bard.gif",
+   "title": "Bard: wide stance on the rapier thrust",
+   "version": "v0.240",
+   "date": "2026-11-29",
+   "tag": "Character",
+   "lane": "animation",
+   "note": "Shorter legs: front boot two pixels forward, back boot one back."
+  },
+  {
+   "file": "v0.238-stance-cleric.gif",
+   "title": "Cleric: boots step apart on the swat",
+   "version": "v0.240",
+   "date": "2026-11-29",
+   "tag": "Character",
+   "lane": "animation",
+   "note": "Robed, 2-row legs: each boot moves one pixel. Small at phone size."
+  },
+  {
+   "file": "v0.238-stance-shaman.gif",
+   "title": "Shaman: boots step apart on the spear jab",
+   "version": "v0.240",
+   "date": "2026-11-29",
+   "tag": "Character",
+   "lane": "animation",
+   "note": "Same small step as the Cleric."
+  },
+  {
+   "file": "v0.238-greyfang-bite.gif",
+   "title": "Greyfang bites from in front",
+   "version": "v0.240",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Back to the old bite spot: he lands his bite from in front instead of climbing onto you. Kept the jaws snapping at the face and neck and both hind feet planted."
+  },
+  {
+   "file": "v0.238-crit-melee.gif",
+   "title": "Crit numbers: bold, no !",
+   "version": "v0.240",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Warrior hits: plain, crit, plain, crit. A crit is now a heavier gold number with no exclamation mark. Shown at your phone's own pixels."
+  },
+  {
+   "file": "v0.238-crit-bolt.gif",
+   "title": "Crit number on a spell bolt",
+   "version": "v0.240",
+   "date": "2026-11-29",
+   "tag": "Spell",
+   "lane": "animation",
+   "note": "Wizard Frost Bolt: plain, crit, plain, crit. The bold gold number pops where the bigger crit bolt lands."
+  },
+  {
+   "file": "v0.238-corpse-hands.gif",
+   "title": "Corpse hands, in the game",
+   "version": "v0.240",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Every shambling corpse now dies this way: bony hands grab it and pull it down into a near-black pit with a dirt lip."
+  },
+  {
+   "file": "v0.238-corpse-hands-phone.gif",
+   "title": "Corpse hands at real phone size",
+   "version": "v0.240",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Same death at the phone's own zoom. At this size the sink and the dark pit are what read."
+  },
+  {
+   "title": "Art round v0.240: questions",
+   "version": "v0.240",
+   "date": "2026-11-29",
+   "tag": "Animation",
+   "lane": "animation",
+   "note": "Answer any of these in chat (keep / change / skip is fine).",
+   "ask": [
+    "Rogue: a true down-and-back Michael Myers blade crosses his eyes at this size, so he holds it level, cocked back over his head. Does that read, or go back to the old spin?",
+    "Rogue: the second number shows a hair before the down stab lands (same lead as the first hit). Fine, or line it up exactly?",
+    "Stance: Cleric and Shaman only move each boot 1 pixel (hard to see on the phone). Bump to 2?",
+    "Stance: the front leg steps 2 forward and the back braces 1 back (stepping into the hit). Keep, or make it an even straddle?",
+    "Monk: he lost his bigger lunge for the shared stance. OK?",
+    "Greyfang: his body now barely moves forward and the neck does the work. Enough, or spring in 1-2 px more?",
+    "Crits: bold enough on your phone? And should the Rogue's \"CRIT!\" word lose its ! too?"
+   ]
+  },
+  {
    "file": "v0.237-rogue-stab.gif",
    "title": "Rogue: main dagger forward, diagonal down stab",
    "version": "v0.237",
@@ -96,488 +248,6 @@
     "Warrior and Shadow Knight: their legs slide back a pixel on the main swing, like the Paladin's did. Plant them too?",
     "Corpse hands at real size: in the game, calmer (drop the little front hand, only the two leg hands), or skip?"
    ]
-  },
-  {
-   "file": "v0.236-cleric-swat.gif",
-   "title": "Cleric: sideways swat is his real attack",
-   "version": "v0.236",
-   "date": "2026-11-29",
-   "tag": "Character",
-   "lane": "animation",
-   "note": "Your approved swat is now the Cleric's normal melee attack. The ?swat switch is gone. The Paladin keeps the pummel."
-  },
-  {
-   "file": "v0.236-paladin-pummel.gif",
-   "title": "Paladin: smash stops halfway",
-   "version": "v0.236",
-   "date": "2026-11-29",
-   "tag": "Character",
-   "lane": "animation",
-   "note": "The strike now stops level and straight at chest height. It lands on a small monster's head or the middle of a tall one, not the ground."
-  },
-  {
-   "file": "v0.236-rogue-double-stab.gif",
-   "title": "Rogue: double stab with hands swapped",
-   "version": "v0.236",
-   "date": "2026-11-29",
-   "tag": "Character",
-   "lane": "animation",
-   "note": "The back hand stabs forward first, then the near hand lifts its dagger and stabs down in reverse grip. The stabs land 0.42 s apart (filmed with a Parrying Dagger in the off hand)."
-  },
-  {
-   "file": "v0.236-greyfang-bite.gif",
-   "title": "Greyfang: bites the face and neck",
-   "version": "v0.236",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Bigger lunge: neck stretches, forelegs land on your chest, and the jaws clamp at your face and neck. The bite lands about 7 px further in than the old nose boop."
-  },
-  {
-   "file": "v0.236-boar-death.gif",
-   "title": "Boar death: no hoof pixels",
-   "version": "v0.236",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "The brown hoof poke under the rump is gone. The legs fold away and the body lies flat. Same length as before."
-  },
-  {
-   "file": "v0.236-blightwolf-death.gif",
-   "title": "Blight wolf death: mouth closes",
-   "version": "v0.236",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "On the last frame the jaw closes the same way Old Scar's does, and the eye shuts."
-  },
-  {
-   "file": "v0.236-prior-lantern.gif",
-   "title": "Drowned Prior: lantern stays upright, warm flame",
-   "version": "v0.236",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "The lantern now hangs upright through the whole swing (it moves but never turns), swung underarm onto you. The flame and its light pool are warm and flicker like fire."
-  },
-  {
-   "file": "v0.236-magician-bolt.mp4",
-   "title": "Magician: bolt leaves the staff head",
-   "version": "v0.236",
-   "date": "2026-11-29",
-   "tag": "Spell",
-   "lane": "animation",
-   "note": "Bolts now start at the staff's head as it's drawn on the cast frame, fly to the target's middle and follow it, so they always land. The beetle bobs here to show the tracking."
-  },
-  {
-   "file": "v0.236-caster-bolts.mp4",
-   "title": "Every caster's bolts from the staff",
-   "version": "v0.236",
-   "date": "2026-11-29",
-   "tag": "Spell",
-   "lane": "animation",
-   "note": "Wizard Frost Bolt and Fireball, Necromancer Lifetap, Druid Thornlash, Shadow Knight Siphon (from the hand). Also Cleric, Enchanter and Paladin. Damage and timing are unchanged."
-  },
-  {
-   "file": "v0.236-draft-corpse-hands.gif",
-   "title": "Draft: hands pull the shambling corpse under",
-   "version": "v0.236",
-   "date": "2026-11-29",
-   "tag": "Draft: animation round",
-   "lane": "animation",
-   "note": "Draft only, still off in the game (open with ?hands to see it). Three bony hands rise at its feet, grab the shins and drag it under with a puff of dirt. It runs 1.3 s, a bit longer than today's sink."
-  },
-  {
-   "title": "Art round v0.235: questions",
-   "version": "v0.236",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Answer any of these in chat (keep / change / skip is fine).",
-   "ask": [
-    "Rogue: the back hand stabs forward with the Parrying Dagger (or a fist if he has none), then the near hand stabs down with his main dagger. Each dagger stays in the hand that already holds it. Is that right, or should the main dagger do the forward stab?",
-    "Once you OK the Rogue, the Build chat turns on the two hits, 0.42 s apart. Go?",
-    "Corpse hands draft: put it in the game in place of the sink, change it, or skip?",
-    "Drowned Prior: while he charges his drowned grasp spell, the lantern still glows ghostly green (that's the spell charging). Keep it, or make that warm too?",
-    "Damage numbers still pop when the spell goes off, a split second before the bolt lands. Keep that, or wait for the bolt to land?"
-   ]
-  },
-  {
-   "title": "Drowned Prior: lantern swing",
-   "version": "v0.230",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Owner asked: swing the lantern at you.",
-   "ask": [
-    "Does the overhead lantern swing read? The lantern stays upright when raised (same picture); natural enough?"
-   ]
-  },
-  {
-   "file": "v0.230-attack4-prior-before.gif",
-   "title": "Drowned Prior attack, before",
-   "version": "v0.230",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "v0.229."
-  },
-  {
-   "file": "v0.230-attack4-prior.gif",
-   "title": "Drowned Prior attack",
-   "version": "v0.230",
-   "date": "2026-11-29",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Arm up and back, lantern over his head on its chain, over the top and onto you, back down to his side."
-  },
-  {
-   "title": "v0.229 Art round: questions",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Your v0.226 notes, fixed. Attacks: skeletons one sword per frame, Greyfang bite with a wind-up, Old Scar whole, Prior's lantern stays on his arm. Weapons now tilt as clean straight lines (Magician, Warrior, Paladin, Shaman); Paladin mace head tilts all the way, spear tip keeps its shape. Rogue: right stab forward, left dagger reverse grip stabbing down, much slower (0.7 s). Deaths: Gnawbone's head full size, wolves collapse whole with faces down, Greyfang and Old Scar shut jaw and eye, boar fixed, corpse sinks fully.",
-   "ask": [
-    "Weapons: do they read as tilted now? The Magician's cast leans the scepter out to 45° (was 20°): too far?",
-    "Biggest scepters (cup and starry orb) had to be redrawn at the 45° tilt: do they still look like themselves?",
-    "Rogue: does the reverse-grip down stab read, and is the new speed right? Once you OK it, Stab goes back to two real hits.",
-    "Greyfang's bite: reads now, or should his head lift more like Gnawbone's?",
-    "Cleric sideways swat (draft from last round): make it his real attack, or keep the pummel?"
-   ]
-  },
-  {
-   "file": "v0.229-attack3-boss1-before.gif",
-   "title": "Skeleton King attack, before",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "v0.226."
-  },
-  {
-   "file": "v0.229-attack3-boss1.gif",
-   "title": "Skeleton King attack",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "One sword per frame; swish only at the top."
-  },
-  {
-   "file": "v0.229-attack3-cskel-before.gif",
-   "title": "Crypt skeleton attack, before",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "v0.226."
-  },
-  {
-   "file": "v0.229-attack3-cskel.gif",
-   "title": "Crypt skeleton attack",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "One sword per frame; swish only at the top."
-  },
-  {
-   "file": "v0.229-attack3-greyfang-before.gif",
-   "title": "Greyfang attack, before",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "v0.226."
-  },
-  {
-   "file": "v0.229-attack3-greyfang.gif",
-   "title": "Greyfang attack",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Clear wind-up (head back), jaws open on the lunge, snap shut."
-  },
-  {
-   "file": "v0.229-attack3-oldscar-before.gif",
-   "title": "Old Scar attack, before",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "v0.226."
-  },
-  {
-   "file": "v0.229-attack3-oldscar.gif",
-   "title": "Old Scar attack",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Body moves as one piece on the rend."
-  },
-  {
-   "file": "v0.229-attack3-prior-before.gif",
-   "title": "Drowned Prior attack, before",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "v0.226."
-  },
-  {
-   "file": "v0.229-attack3-prior.gif",
-   "title": "Drowned Prior attack",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Sleeve runs to the lantern hand; it stays on his arm."
-  },
-  {
-   "file": "v0.229-death2-boar-before.gif",
-   "title": "Boar death, before",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "v0.226."
-  },
-  {
-   "file": "v0.229-death2-boar.gif",
-   "title": "Boar death",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Hind pixels no longer pop."
-  },
-  {
-   "file": "v0.229-death2-dead-before.gif",
-   "title": "Shambling corpse death, before",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "v0.226."
-  },
-  {
-   "file": "v0.229-death2-dead.gif",
-   "title": "Shambling corpse death",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Sinks all the way, head included."
-  },
-  {
-   "file": "v0.229-death2-gnaw-before.gif",
-   "title": "Gnawbone death, before",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "v0.226."
-  },
-  {
-   "file": "v0.229-death2-gnaw.gif",
-   "title": "Gnawbone death",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Head keeps its full size, chin to the ground, eye shut; body slumps."
-  },
-  {
-   "file": "v0.229-death2-wolf-before.gif",
-   "title": "Blight wolf death, before",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "v0.226."
-  },
-  {
-   "file": "v0.229-death2-wolf.gif",
-   "title": "Blight wolf death",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Collapses as one piece, face to the ground."
-  },
-  {
-   "file": "v0.229-death2-greyfang-before.gif",
-   "title": "Greyfang death, before",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "v0.226."
-  },
-  {
-   "file": "v0.229-death2-greyfang.gif",
-   "title": "Greyfang death",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Collapses whole, jaw closes, eye shuts, face on the ground."
-  },
-  {
-   "file": "v0.229-death2-oldscar-before.gif",
-   "title": "Old Scar death, before",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "v0.226."
-  },
-  {
-   "file": "v0.229-death2-oldscar.gif",
-   "title": "Old Scar death",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Jaw closes, eye shuts, face on the ground."
-  },
-  {
-   "file": "v0.229-magician-cast-before.gif",
-   "title": "Magician cast, before",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "v0.226."
-  },
-  {
-   "file": "v0.229-magician-cast.gif",
-   "title": "Magician cast",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Weapon drawn as a straight line at a clean angle; head kept whole."
-  },
-  {
-   "file": "v0.229-magician-cast-look4.gif",
-   "title": "Magician cast, biggest scepter",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Weapon drawn as a straight line at a clean angle; head kept whole."
-  },
-  {
-   "file": "v0.229-paladin-attack-before.gif",
-   "title": "Paladin pummel, before",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "v0.226."
-  },
-  {
-   "file": "v0.229-paladin-attack.gif",
-   "title": "Paladin pummel",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Weapon drawn as a straight line at a clean angle; head kept whole."
-  },
-  {
-   "file": "v0.229-paladin-attack-look4.gif",
-   "title": "Paladin pummel, best mace",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Weapon drawn as a straight line at a clean angle; head kept whole."
-  },
-  {
-   "file": "v0.229-shaman-attack-before.gif",
-   "title": "Shaman spear, before",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "v0.226."
-  },
-  {
-   "file": "v0.229-shaman-attack.gif",
-   "title": "Shaman spear",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Weapon drawn as a straight line at a clean angle; head kept whole."
-  },
-  {
-   "file": "v0.229-warrior-attack-before.gif",
-   "title": "Warrior swing, before",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "v0.226."
-  },
-  {
-   "file": "v0.229-warrior-attack.gif",
-   "title": "Warrior swing",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Weapon drawn as a straight line at a clean angle; head kept whole."
-  },
-  {
-   "file": "v0.229-rogue-stab-before.gif",
-   "title": "Rogue double stab, before",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "v0.226."
-  },
-  {
-   "file": "v0.229-rogue-stab.gif",
-   "title": "Rogue double stab",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Right stab forward, then left dagger reverse grip stabbing down; 0.7 s in all."
-  },
-  {
-   "file": "v0.229-rogue-stab-slow4x-before.gif",
-   "title": "Rogue double stab, 4x slower, before",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "v0.226."
-  },
-  {
-   "file": "v0.229-rogue-stab-slow4x.gif",
-   "title": "Rogue double stab, 4x slower",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Right stab forward, then left dagger reverse grip stabbing down; 0.7 s in all."
-  },
-  {
-   "file": "v0.229-rogue-stab-look1.gif",
-   "title": "Rogue double stab, main-gauche",
-   "version": "v0.229",
-   "date": "2026-11-28",
-   "tag": "Animation",
-   "lane": "animation",
-   "note": "Right stab forward, then left dagger reverse grip stabbing down; 0.7 s in all."
   }
  ]
 }

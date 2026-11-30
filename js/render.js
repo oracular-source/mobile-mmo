@@ -2,9 +2,6 @@
 'use strict';
 // ?film (test clips and review shots, owner Nov 28): no name over the target's head, it covers the animation being shown.
 const FILMING=/[?&]film\b/.test(location.search);
-// ?stance (DRAFT, owner v0.236 notes): one shared melee attack stance on every melee class's strike (front foot steps a
-// pixel forward, back leg stays; STANCE15 in js/data/sprites.js). Off = the live looks, unchanged.
-const STANCE_DRAFT=/[?&]stance(&|=1|$)/.test(location.search);
 const PLAYER_LIGHT=0; // 0 = no light around your character (owner, Nov 21: play by natural light); 1 = the old glow
 function mk(rows,pal,scale){
   scale=scale||1;const h=rows.length,w=rows[0].length;
@@ -178,10 +175,7 @@ function mkRags(id,wid,lk,off,ol){
   // v0.68: the hand-drawn 15x18 look when there is one (all 14 classes); the 20x24 shrink below stays as a fallback.
   // Nov 27 (character lane): the approved draft 2 body with attack poses, built by tools/player_frames.py.
   // Owner (Nov 28): with no weapon, the empty-hand frames (e: arm hanging at the side, fists on strikes) replace the cut ones.
-  const pfA=PLAYER15[id],ek=pfA&&[(off||'')+(wid?'':'e'),off||null,!wid?'e':null].find(k=>k&&pfA[k]),eh=ek?pfA[ek]:null,pf1=eh?Object.assign({},pfA,eh,{p:Object.assign({},pfA.p,eh.p),pg:Object.assign({},pfA.pg,eh.pg)}):pfA;
-  // ?stance draft: swap in the shared-stance strike frames for this frame set (base frames come from the base set '').
-  const SD=STANCE_DRAFT&&typeof STANCE15!=='undefined'&&STANCE15[id],pf0=SD&&pf1?Object.assign({},pf1,{p:Object.fromEntries(Object.entries(pf1.p).map(([k,v])=>{
-    const src=eh&&eh.p&&eh.p[k]?(SD[ek]||{})[k]:(SD['']||{})[k];return[k,src?v.map((f,i)=>src[i]||f):v]}))}):pf1;if(pf0){const D=r=>dress(r,id,lk),pf=lk?Object.assign({},pf0,{s:D(pf0.s),a:D(pf0.a),b:D(pf0.b),p:Object.fromEntries(Object.entries(pf0.p).map(([k,v])=>[k,v.map(D)]))}):pf0;const pal=Object.assign({},RAG15_COMMON,pf.c,dressPal(id,lk));
+  const pfA=PLAYER15[id],ek=pfA&&[(off||'')+(wid?'':'e'),off||null,!wid?'e':null].find(k=>k&&pfA[k]),eh=ek?pfA[ek]:null,pf0=eh?Object.assign({},pfA,eh,{p:Object.assign({},pfA.p,eh.p),pg:Object.assign({},pfA.pg,eh.pg)}):pfA;if(pf0){const D=r=>dress(r,id,lk),pf=lk?Object.assign({},pf0,{s:D(pf0.s),a:D(pf0.a),b:D(pf0.b),p:Object.fromEntries(Object.entries(pf0.p).map(([k,v])=>[k,v.map(D)]))}):pf0;const pal=Object.assign({},RAG15_COMMON,pf.c,dressPal(id,lk));
     if(id==='bard'&&ol&&(off==='L'||off==='B'))Object.assign(pal,ol[0]==='p'?OFFHAND_LUTE_PINK:OFFHAND_LUTE[+ol]||OFFHAND_LUTE[1]); // calm lute ladder (owner, Nov 28)
     const mid=pf.s[0].length>>1,h0=gridHand(pf.s,mid),fix=id==='magician'?h0:null, // the Magician's book stays put while he casts
       oh=pf.oh,ohf=q=>{if(oh){q.hand=[oh[0],oh[1]];q.turn=oh[2]||0}return q}, // oh: where the off-hand item hangs when standing (the Rogue's near hand)
@@ -850,7 +844,13 @@ function render(){
   // Floating text (v0.33, option A): solid for the first two thirds, then fades; numbers ease upward, words hold still.
   floats.forEach(f=>{const F=FLOAT[f.kind]||FLOAT.num,p=Math.min(1,f.t/f.life),a=p<0.65?1:1-(p-0.65)/0.35,rise=F.rise*(1-(1-p)*(1-p)),
     sx=(f.x-camX)*S,sy=(f.y-camY-rise)*S;cx.globalAlpha=Math.max(0,a);
-    cx.font='700 '+Math.round(F.px*dpr)+'px ui-monospace,Menlo,monospace';cx.lineWidth=(F.px<10?2.5:3)*dpr;cx.strokeStyle='#000';cx.strokeText(f.txt,sx,sy);cx.fillStyle=f.col;cx.fillText(f.txt,sx,sy);cx.globalAlpha=1});
+    cx.font=(f.crit?'900 ':'700 ')+Math.round(F.px*dpr)+'px ui-monospace,Menlo,monospace';cx.strokeStyle='#000';
+    // A crit is heavier, not louder (owner, v0.237 notes: no "!"): a thicker black outline (round joins, no spikes) and the
+    // glyphs fattened by a thin stroke in their own colour, so the same big gold number reads bold and stays crisp.
+    if(f.crit){cx.lineJoin='round';cx.lineWidth=4.5*dpr;cx.strokeText(f.txt,sx,sy);cx.fillStyle=f.col;cx.fillText(f.txt,sx,sy);
+      cx.lineWidth=1.1*dpr;cx.strokeStyle=f.col;cx.strokeText(f.txt,sx,sy);cx.lineJoin='miter'}
+    else{cx.lineWidth=(F.px<10?2.5:3)*dpr;cx.strokeText(f.txt,sx,sy);cx.fillStyle=f.col;cx.fillText(f.txt,sx,sy)}
+    cx.globalAlpha=1});
   if(settings.move==='joy'&&settings.showJoy&&joy.active){
     const r=cv.getBoundingClientRect(),bx=(joy.sx-r.left)*dpr,by=(joy.sy-r.top)*dpr,R=40*dpr,d=Math.hypot(joy.dx,joy.dy)||1,k=Math.min(1,40/d);
     cx.globalAlpha=0.35;cx.fillStyle='#14121a';cx.beginPath();cx.arc(bx,by,R,0,Math.PI*2);cx.fill();cx.strokeStyle='#c9a227';cx.lineWidth=2*dpr;cx.stroke();
