@@ -594,7 +594,7 @@ function rockVolleyDraw(f){f.st.forEach(s=>{const e=f.t-s.w;if(e<0)return;
 // particle burst is hidden for the bola, and on the hit the cords wrap the WHOLE body: three level tan lines across the
 // sprite's real outline (top, middle, legs; each as wide as the body at that row), two weights hanging off the end, for as
 // long as the snare lasts. Looks only.
-const BOLA={fl:0.2,arc:4,spin:9,r:4,wrap:0.14};
+const BOLA={fl:0.2,arc:4,spin:9,r:4,wrap:0.1}; // v0.247: two weights and a single rope (owner)
 function bolaToss(t){fxo.push({k:'bola',m:t,x0:player.x+player.dir*7,y0:player.y-12,t:0,fl:BOLA.fl,life:BOLA.fl+30})}
 function bolaWeight(x,y){lx.fillStyle='#0b0a0f';lx.fillRect(x-1,y-1,3,3);lx.fillStyle='#a8a6b0';lx.fillRect(x,y,1,1)} // 3x3: a dark ring, a light middle
 function bolaCord(x1,y1,x2,y2){const n=Math.max(Math.abs(x2-x1),Math.abs(y2-y1));lx.fillStyle='#c8b07a';
@@ -606,18 +606,17 @@ function spriteRows(img){if(img.rowsX)return img.rowsX;const out=[];try{const d=
 function bolaDraw(f){const m=f.m,img=IMG[m.def&&m.def.img],tx=m.x,ty=m.y-6;
   if(f.t<f.fl){const p=f.t/f.fl,cx=Math.round(f.x0+(tx-f.x0)*p),cy=Math.round(f.y0+(ty-f.y0)*p-Math.sin(Math.PI*p)*BOLA.arc),
       a0=f.t*BOLA.spin*(m.x<f.x0?1:-1), // a steady turn, the same way round every throw
-      pts=[0,1,2].map(i=>[cx+Math.round(Math.cos(a0+i*2.094)*BOLA.r),cy+Math.round(Math.sin(a0+i*2.094)*BOLA.r*0.7)]);
-    pts.forEach(q=>bolaCord(cx,cy,q[0],q[1]));pts.forEach(q=>bolaWeight(q[0],q[1]));return}
+      pts=[0,1].map(i=>[cx+Math.round(Math.cos(a0+i*Math.PI)*BOLA.r),cy+Math.round(Math.sin(a0+i*Math.PI)*BOLA.r*0.7)]); // two weights, one each end of the cord
+    bolaCord(pts[0][0],pts[0][1],pts[1][0],pts[1][1]);pts.forEach(q=>bolaWeight(q[0],q[1]));return}
   if(!f.landed){f.landed=1;fxo.forEach(o=>{if(o!==f&&o.k==='bola'&&o.m===m&&o.landed)o.t=o.life})} // a fresh bola replaces the old wrap
   const w=(img&&img.w)||12,h=(img&&img.h)||14,x0=Math.round(m.x)-(w>>1),y0=Math.round(m.y)+1-h,rows=img?spriteRows(img):[],fl=m.dir<0;
   const span=y=>{const r=rows[y];return r?(fl?[w-1-r[1],w-1-r[0]]:r):null};
   let top=0,bot=h-1;while(top<h-1&&!span(top))top++;while(bot>top&&!span(bot))bot--;
-  const H=bot-top,e=f.t-f.fl,lines=[0.28,0.55,0.82].map(u=>{const y=top+Math.round(H*u),r=span(y)||[1,w-2];return [x0+r[0]-1,y0+y,x0+r[1]+1,y0+y]}); // level lines: a slant stair-steps into a 2-px smear at this size
-  if(e<BOLA.wrap){const q=e/BOLA.wrap; // the cords snap tight one after another, top to bottom
-    lines.forEach((L,i)=>{const u=Math.min(1,Math.max(0,q*3-i));if(u>0)bolaCord(L[0],L[1],Math.round(L[0]+(L[2]-L[0])*u),Math.round(L[1]+(L[3]-L[1])*u))});return}
-  lines.forEach(L=>bolaCord(L[0],L[1],L[2],L[3])); // wrapped round the whole body: chest, middle, legs
-  const end=lines[2],side=fl?0:2,hx=end[side],hy=end[side+1]; // the two loose weights hang off the end of the low cord
-  bolaCord(hx,hy,hx+(fl?-1:1),hy+2);bolaWeight(hx+(fl?-1:1),hy+3);bolaCord(hx,hy,hx+(fl?-3:3),hy+1);bolaWeight(hx+(fl?-3:3),hy+2)}
+  // Owner (v0.247): one rope only, with a weight on each side, so the mob doesn't get buried when roots and other effects
+  // stack on it (not real bola physics, on purpose: it still reads). Sits a little above the middle, leaving the feet for roots.
+  const y=top+Math.round((bot-top)*0.45),r=span(y)||[1,w-2],L=[x0+r[0]-1,y0+y,x0+r[1]+1,y0+y],e=f.t-f.fl;
+  const u=Math.min(1,e/BOLA.wrap),mid=(L[0]+L[2])/2,hw=(L[2]-L[0])/2*u; // the rope snaps tight outward from the middle
+  const a=Math.round(mid-hw),b=Math.round(mid+hw);bolaCord(a,L[1],b,L[3]);bolaWeight(a-1,L[1]+1);bolaWeight(b+1,L[1]+1)}
 // The Bard whistles his songs (owner, Nov 28; no instrument needed). Tiny notes (2x3: a stem and a head, the smallest that
 // still reads as a note) come from his mouth in the song's colour, drift up and fade. Starting a song whistles two notes;
 // while songs play, a single quieter note slips out every few seconds (an idle tune, not a show). Later the notes can grow

@@ -5568,5 +5568,14 @@
    "Punches: robed classes punch with their sleeve, fist bigger on the hit. Warrior, Paladin and Shadow Knight stay bare-armed with the old 2x2 fist. Give them the bigger fist too?",
    "Monk: Crane Kick is now two real hits at half damage each (same total), so both kicks land. OK?"
   ]
+ },
+ {
+  "file": "v0.248-ranger-bola-one-rope.gif",
+  "title": "Ranger, no bow: bola with one rope",
+  "version": "v0.248",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Owner's note: so effects don't pile up on a mob (roots still have to read), the bola is now two weights on one cord in the air, and on the hit one rope across the body with a weight on each side, a little above the middle (feet left free for roots). Not real physics on purpose; it reads."
  }
 ]
