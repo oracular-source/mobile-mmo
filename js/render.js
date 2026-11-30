@@ -760,7 +760,7 @@ function render(){
         if(pp&&pp.tip){const im=moving&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(player.x)-(player.dir<0?im.w-1-pp.ax:pp.ax),dy=Math.round(player.y+1)-im.h+(pp.by||0)+(im.by||0);
           tx=player.dir<0?dx+im.w-1-pp.tip[0]:dx+pp.tip[0];ty=dy+pp.tip[1]}
         else{tx=Math.round(player.x)+player.dir*6;ty=Math.round(player.y)-10}
-        player.castTip={x:tx,y:ty,p:player.cast?Math.min(1,player.cast.time/ga.cast):cdg!=null?cdg:1-flE/FLASH_T,col:ga.col,tier:glowTier(ga),pu:player.cast&&!castAimed(ga)&&!castSu(ga)?castPulse(player.cast.time):1,soft:!!(pim&&pim.soft)}}
+        player.castTip={x:tx,y:ty,p:player.cast?Math.min(1,player.cast.time/ga.cast):cdg!=null?cdg:1-flE/FLASH_T,col:ga.col,tier:glowLv(ga),pu:player.cast&&!castAimed(ga)&&!castSu(ga)?castPulse(player.cast.time):1,soft:!!(pim&&pim.soft)}}
       // Weapon aura on a basic attack (js/anim.js auraDraw): at the weapon's tip in the pose, or the fist / in front of the body.
       // Where the weapon's tip is in this pose frame: impacts that land at the tip (rapier, mace) read it (js/anim.js impDraw).
       player.poseTip=null;const ph=pp&&(pp.head||pp.tip);if(ph&&!player.sit){const im=moving&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(player.x)-(player.dir<0?im.w-1-pp.ax:pp.ax),dy=Math.round(player.y+1)-im.h+(pp.by||0)+(im.by||0);
@@ -882,7 +882,7 @@ function render(){
   const ox=Math.floor(camX),oy=Math.floor(camY),DW=VW+2,DH=VH+2;
   // v0.72 (owner, Nov 21): the player no longer carries a light; you see by the world's own lights and ambient.
   // PLAYER_LIGHT = 1 brings the old glow back (radius 95) if dark spots turn out unreadable on the phone.
-  const ct=player.castTip,lights=(PLAYER_LIGHT?[{x:player.x,y:player.y-8,r:95,w:18}]:[]).concat(ct?[{x:ct.x,y:ct.y,r:6+(GLOW_TIER.light[ct.tier]-6)*ct.p,w:0,steady:1}]:[],boltLights(),zl) // channel glow lights the ground around the caster
+  const ct=player.castTip,lights=(PLAYER_LIGHT?[{x:player.x,y:player.y-8,r:95,w:18}]:[]).concat(ct?[{x:ct.x,y:ct.y,r:6+(tierAt(GLOW_TIER.light,ct.tier)-6)*ct.p,w:0,steady:1}]:[],boltLights(),zl) // channel glow lights the ground around the caster
     .map(l=>({x:Math.round(l.x),y:Math.round(l.y),r:Math.round(l.r*(l.c||l.steady?1:fl)),w:l.w,c:l.c})).filter(l=>l.x>camX-l.r&&l.x<camX+VW+l.r&&l.y>camY-l.r&&l.y<camY+VH+l.r);
   if(dark.width!==DW||dark.height!==DH){dark.width=DW;dark.height=DH}
   dg.globalCompositeOperation='source-over';dg.clearRect(0,0,DW,DH);dg.fillStyle='rgba('+(AT?AT.col:'0,0,0')+','+(1-amb)+')';dg.fillRect(0,0,DW,DH);

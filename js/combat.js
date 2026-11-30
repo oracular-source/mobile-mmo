@@ -83,7 +83,7 @@ function engage(m,byPet,ally){ // ally: the id of another player who pulled it (
   if(ally)allyEngage(m,ally);else if(byPet)m.threat.pet+=1;else m.threat.p+=1;
   if(m.state!=='chase'){m.state='chase';if(!player.target&&!ally)player.target=m;if(!ally)sfxMob(m,'notice')} // sound: it spots you (js/audio.js)
   // Greyfang howls (v0.40): his pack comes from much farther off than a normal group's 70.
-  const reach=m.def.howl?260:70;if(m.def.howl&&!m.howled){m.howled=true;animHowl(m);log(cap(m.def.name)+' throws back his head and howls!','#ffb37a')}
+  const reach=m.def.howl?260:70;if(m.def.howl&&!m.howled){m.howled=true;animHowl(m);if(net.state==='on')netTell(m,'howl');log(cap(m.def.name)+' throws back his head and howls!','#ffb37a')}
   if(m.sp.group)mobs.forEach(o=>{if(o!==m&&!o.dead&&o.sp.group===m.sp.group&&o.state!=='chase'&&!(o.calm>0)&&dist(o,m)<reach){o.state='chase';log(cap(o.def.name)+' joins the fight!','#ffb37a')}});
   if(m.def.camp)campCall(m); // a chapel camp shouts for the nearest other camp (v0.62)
 }
@@ -653,7 +653,7 @@ function applyAbilityCore(a,t,fromHide){
     const rock=a.shot&&!hasBow(),bare=rock||a.melee||a.shot; // owner (Nov 28): no generic hit sparkles on any weapon hit (punch, sword, rapier, arrow, rock); each attack gets its own impact look later
     const arrow=a.shot&&!rock; // with a bow: a real arrow flies from the bow at the release (owner, Nov 28), not a line
     // Spells fly as a bolt from the staff head to the target (looks only, js/anim.js spellBolt); weapon throws keep the line.
-    if(a.beam&&!rock&&!arrow&&!(isSpellBolt(a)&&(boltNew=spellBolt(player,t,a.beam,glowTier(a)))))beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});
+    if(a.beam&&!rock&&!arrow&&!(isSpellBolt(a)&&(boltNew=spellBolt(player,t,a.beam,glowLv(a)))))beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});
     if(rock&&!logMute)rockToss(t);if(arrow&&!logMute)arrowFly(t);
     hitBurst(t.x,t.y-6,a.beam||a.col,6,bare);
     let x=a.undead&&isUndead(t)?a.undead:1;
@@ -698,7 +698,7 @@ function applyAbilityCore(a,t,fromHide){
   else if(a.kind==='hot'&&netHotAlly(a,at(a.dur,a),abVal(a,'heal')*mult)){}
   else if(a.kind==='hot'){player.hots=(player.hots||[]).filter(o=>o.id!==a.id);player.hots.push({id:a.id,name:a.name,t:at(a.dur,a),next:HOT_TICK,heal:abVal(a,'heal')*mult,holy:a.holy||0,holyAll:a.holyAll||0});if(a.ward)player.ward=at(a.dur,a);/* Warding Renew: blocks the next big hit while it lasts */burst(player.x,player.y-6,a.col,10,true);log(a.name+' is on you ('+Math.round(at(a.dur,a))+'s).','#7dffa6');}
   else if(a.kind==='root'){t.root=at(a.dur,a)*durMult(t);burst(t.x,t.y,a.col,8);log(cap(t.def.name)+' is held by roots ('+Math.round(t.root)+'s).','#c8b07a');engage(t);}
-  else if(a.kind==='snare'){if(a.dmg){if(a.beam&&!a.bow&&!(isSpellBolt(a)&&(boltNew=spellBolt(player,t,a.beam,glowTier(a)))))beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});if(a.bow&&!logMute){if(hasBow())arrowFly(t,a.beam);else bolaToss(t)}hitMob(t,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult,'direct',a.name);if(t.dead)return}
+  else if(a.kind==='snare'){if(a.dmg){if(a.beam&&!a.bow&&!(isSpellBolt(a)&&(boltNew=spellBolt(player,t,a.beam,glowLv(a)))))beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});if(a.bow&&!logMute){if(hasBow())arrowFly(t,a.beam);else bolaToss(t)}hitMob(t,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult,'direct',a.name);if(t.dead)return}
     t.snare=at(a.dur,a)*durMult(t);if(a.aslow){t.aslow=t.snare;t.aslowX=a.slowX||MOBX.aslow;t.slowCast=1;t.deepSlow=a.deepSlow||0;if(a.drain)player.drainM={m:t,x:a.drain}} /* Deep Slow, Mind Drain (Enchanter forks) */{const n0=parts.length;burst(t.x,t.y,a.col,8);if(a.bow&&!hasBow())parts.length=n0} /* the bola wraps it instead: same rolls, no teal specks (owner, v0.245) */log(cap(t.def.name)+' is slowed by your '+a.name+' ('+Math.round(t.snare)+'s).','#9fd0d0');engage(t);
     // Thornsnare (Druid fork): thorns tick while the mob walks (update.js skips the tick while it stands and swings).
     if(a.thorns){t.dots=t.dots.filter(d=>d.id!=='thorns');t.dots.push({id:'thorns',name:'Thornsnare',t:t.snare,next:DOT_TICK,dmg:at(a.thorns,a)*mult,walk:1})}
@@ -711,7 +711,7 @@ function applyAbilityCore(a,t,fromHide){
     const mk=(m,x)=>({id:a.id,name:a.name,t:at(a.dur,a)*durMult(m),next:DOT_TICK,dmg:abVal(a,'dmg')*mult*x,leap:a.leap||0,cnt:a.cnt||1,weak:a.weak||0,wither:a.wither||0});
     t.dots.push(mk(t,gar?a.garrote:1));
     // Garrote (Rogue fork): from Hide it also stops a spell and pushes the next one back.
-    if(gar){interruptCast(t);t.bolt=Math.max(t.bolt||0,3);floatText(t.x,t.y-26,'GARROTE','#a3252f')}
+    if(gar){if(t.mirror)netSend({t:'fx',l:[[t.nid,'brk',3]]});else{interruptCast(t);t.bolt=Math.max(t.bolt||0,3)}floatText(t.x,t.y-26,'GARROTE','#a3252f')} // a host monster: the host breaks it ('brk', 3 s push)
     // Blight Spores / Plague Cloud (forks): the DoT also lands on mobs near the target, weaker.
     if(a.spores)mobs.filter(m=>m!==t&&!m.dead&&dist(m,t)<=40).slice(0,a.spores).forEach(m=>{m.dots=m.dots.filter(d=>d.id!==a.id);m.dots.push(mk(m,a.sporeX));engage(m)});burst(t.x,t.y-6,a.col,8,true);log(cap(t.def.name)+' is afflicted by '+a.name+' ('+Math.round(dur)+'s).','#9be37a');engage(t);}
   // Attack slow (Shaman's Drowsy): the mob swings slower but still runs at full speed.
@@ -726,7 +726,7 @@ function applyAbilityCore(a,t,fromHide){
     if(a.wrath){player.wrathT=at(a.dur,a);player.wrath={dmg:at(a.wrath,a)*mult,r:a.wrathR}}
     if(a.buff==='fshield')player.fsPet=a.onPet?1:0;if(a.val){player.bval=player.bval||{};player.bval[a.buff]=at(a.val,a)*mult}burst(player.x,player.y-6,a.col,12,true);log(a.name+' is on you'+durTxt(player.buffs[a.buff])+'.','#c8b07a');if(net.state==='on')netBuffAlly(a,player.buffs[a.buff]);} // multiplayer: group buffs land on players close by too
   else if(a.kind==='lifetap'){
-    if(boltNew=spellBolt(player,t,a.beam,glowTier(a)))boltNew.tap=1;else beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});burst(t.x,t.y-6,a.beam,6);
+    if(boltNew=spellBolt(player,t,a.beam,glowLv(a)))boltNew.tap=1;else beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});burst(t.x,t.y-6,a.beam,6);
     const dmg=Math.max(1,Math.round(abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult));hitMob(t,dmg,'direct',a.name);
     const h=Math.max(1,Math.round(dmg*LIFETAP_HEAL*(t.dots.reduce((x,d)=>d.wither?Math.max(x,d.wither):x,1))));player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#b48cff'); // Withering Cloud (SK fork): Siphon heals more off it
     // Bone Tap (Necro fork): your skeleton(s) heal too. Twin Tap: a second mob near the target takes half.

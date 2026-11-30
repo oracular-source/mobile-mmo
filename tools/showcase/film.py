@@ -80,6 +80,13 @@ for _c,_ab,_g in [('shadowknight','sstrike',14),('monk','palm',13),('warrior','s
     "const _A=curArea();_A.tint=_A.tint||'film';AREA_TINT[_A.tint]=Object.assign({col:'0,0,0'},AREA_TINT[_A.tint],{amb:0.86});"+\
     "W.hold=1;W.casts=[[8,'%s',0],[40,'%s',1],[72,'%s',2],[104,'%s',2,1]];W.n=134;"%(_ab,_ab,_ab,_ab)
   CLASS['imp_'+_c]=_c
+# Spells grow with level (card 0d, v0.270): the same Wizard casts Frost Bolt, Fireball and Frost Bolt again at level 4
+# (Fireball's first level) and at 15, so the staff glow and the bolts can be compared. Crits off so both clips match.
+for _l in (4,15):
+  SETUP['glow%d'%_l]=_fight%('beetle',58,29)+"P.lvl=%d;CRIT.base=0;CRIT.cls={};"%_l+\
+    "const _A=curArea();_A.tint=_A.tint||'film';AREA_TINT[_A.tint]=Object.assign({col:'0,0,0'},AREA_TINT[_A.tint],{amb:0.86});"+\
+    "W.hold=1;W.casts=[[6,'frost'],[34,'fireball'],[124,'frost']];W.n=156;"
+  CLASS['glow%d'%_l]='wizard'
 for _k in CLASS:
   if _k!='mount':AREA[_k]='crossroads'
 # Dungeon 1 boss moves (v0.188): the Prior wails and sinks in his flooded room (W.pre: frames run before filming starts,

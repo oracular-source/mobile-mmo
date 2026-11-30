@@ -3,6 +3,35 @@
  "title": "Code lane",
  "clips": [
   {
+   "file": "v0.272-cast-glow-l4.gif",
+   "title": "Wizard at level 4: Frost Bolt, Fireball, Frost Bolt",
+   "version": "v0.272",
+   "date": "2026-11-29",
+   "lane": "code",
+   "tag": "Spells",
+   "note": "Before: the cast looks at a low level. Spells now grow with you (card 0d): the staff glow, the bolt and the light they throw are sized by what the spell costs at your level, not its level-1 cost. At level 4 it looks almost exactly as before. Crits switched off for filming so the two clips match."
+  },
+  {
+   "file": "v0.272-cast-glow-l15.gif",
+   "title": "Wizard at level 15: the same three casts",
+   "version": "v0.272",
+   "date": "2026-11-29",
+   "lane": "code",
+   "tag": "Spells",
+   "note": "After: the same Wizard at level 15. Mana costs are about 2.4x their level-1 cost by now, and each spell's look climbs about one size step: Frost Bolt's glow and bolt grow from small to medium, Fireball from medium to big (the white cross at the staff head and a thicker bolt). Only looks changed: damage and mana numbers are the same."
+  },
+  {
+   "title": "Spells growing with level: enough?",
+   "version": "v0.272",
+   "date": "2026-11-29",
+   "lane": "code",
+   "tag": "Spells",
+   "note": "Answer in chat.",
+   "ask": [
+    "Does the glow grow enough from level 4 to 15, or should it grow more/less?"
+   ]
+  },
+  {
    "file": "v0.248-ranger-bola-one-rope.gif",
    "title": "Ranger, no bow: bola with one rope",
    "version": "v0.248",
@@ -85,7 +114,8 @@
     "Rock Volley: do five small stones arcing onto the area read as a handful of thrown rocks? More stones, bigger stones, or fine?",
     "Bola: does the spinning three-weight bola read in the air, and does the cord wrapped across the target read as tied up? Keep it, or try vines instead?",
     "Should the bola wrap stay on the mob for the whole snare (now), or drop off after a moment?"
-   ]
+   ],
+   "answered": true
   }
  ]
 }

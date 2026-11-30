@@ -152,7 +152,7 @@ function bonesDraw(f){const im=f.img,dirIm=f.dir<0?im.f:im.c,H=f.H,sc=f.sc,fade=
 // time; when the spell goes off (castPlay) the release frames play once. Instant moves (chant, flare, Ember Brand) play
 // their whole move through castPlay. Looks only.
 function castKind(c){return c.heal?'heal':c.grasp?'grasp':c.toll?'toll':c.bone?null:'bolt'}
-function castPlay(m,kind){if(logMute)return;const C=MOB_CAST_IMG[m.def.img];if(C&&C[kind]){m.cpK=kind;m.cpAt=time}}
+function castPlay(m,kind){if(logMute)return;const C=MOB_CAST_IMG[m.def.img];if(C&&C[kind]){m.cpK=kind;m.cpAt=time;if(net.state==='on'&&!m.mirror)netTell(m,kind)}} // multiplayer host: guests near it see the move too
 function castFrame(m){const C=MOB_CAST_IMG[m.def.img];if(!C)return null;
   if(m.casting){const k=castKind(m.casting),A=k&&C[k];if(!A||!A.h.length)return null;m.cpK=null;
     return A.h[Math.min(A.h.length-1,Math.floor(m.casting.t/m.casting.dur*A.h.length))]}
@@ -469,11 +469,11 @@ function castHoldFrame(e,L,aimed,su){if(e<CASTD.raise)return su===1?CX_HOLD.sumR
 function castPulse(e){const t=Math.max(0,e-CASTD.raise),D=CASTD.def;return 0.65+0.35*(0.5-0.5*Math.cos(Math.PI*(t-D/2)/D))}
 // The pose when a spell goes off (yours, or another player's from what they sent: js/net.js). A cast-time spell has held
 // through its bar, so it goes straight to the release.
-function castHoldPose(a,inst,aimed,tier,col,bolt,sum){bolt=bolt!=null?!!bolt:isSpellBolt(a);sum=sum!=null?+sum||0:castSu(a);const rf=aimed?(inst?3:5):sum===1?CX_HOLD.sumUp:2,h=CASTD.hold[tier||0],cd={a:a,col:col||a&&a.col,tier:tier||0,bolt:bolt,aimed:aimed,su:sum,r:0};
+function castHoldPose(a,inst,aimed,tier,col,bolt,sum){bolt=bolt!=null?!!bolt:isSpellBolt(a);sum=sum!=null?+sum||0:castSu(a);const rf=aimed?(inst?3:5):sum===1?CX_HOLD.sumUp:2,h=tierAt(CASTD.hold,tier),cd={a:a,col:col||a&&a.col,tier:tier||0,bolt:bolt,aimed:aimed,su:sum,r:0};
   const r0=sum===1?CX_HOLD.sumRaise:0; // a summon raises and lowers with its own upright frames (the Magician's scepter)
   if(!inst)return{k:'cx',t0:time,T:[CASTD.rel,CASTD.follow],fi:[rf,r0],rel:0,cd:cd};
   cd.r=CASTD.raise+h;return{k:'cx',t0:time,T:[CASTD.raise,h,CASTD.rel,CASTD.follow],fi:[r0,-1,rf,r0],rel:CASTD.raise+h,cd:cd}}
-function castPose(a,P){if(!P.cx)return false;player.pose=castHoldPose(a,!(a.cast>0),castAimed(a),glowTier(a));player.flash=null;return true}
+function castPose(a,P){if(!P.cx)return false;player.pose=castHoldPose(a,!(a.cast>0),castAimed(a),glowLv(a));player.flash=null;return true}
 // A pose frame from a frame list (fi, -1 = the living hold) or null when it is over. o: you or another player.
 function cxFrame(o,P){const p=o.pose,T=p.T;let e=time-p.t0,i=0;if(e<0)return null;
   while(i<T.length&&e>=T[i]){e-=T[i];i++}
@@ -497,11 +497,21 @@ function castGlowStamp(r,col){const k=r+col;if(CGLOW[k])return CGLOW[k];
 const GLOW_TIER={r:[5,7,9],a:[0.5,0.65,0.8],light:[14,20,26]}; // small (under 10 mana), medium (10-19), big (20+)
 const FLASH_T=PPOSE.cast[0]+PPOSE.cast[1]; // an instant spell glows as long as its cast pose lasts
 function glowTier(a){const m=a.mana||0;return m>=20?2:m>=10?1:0}
-function castGlowDraw(o){const c=(o||player).castTip;if(!c)return;const p=c.p,T=c.tier,r=Math.max(2,Math.round(2+(GLOW_TIER.r[T]-2)*p));
-  lx.globalCompositeOperation='lighter';lx.globalAlpha=(0.25+(GLOW_TIER.a[T]-0.25)*p)*(c.pu||1); /* pu: a defensive cast's pulse */lx.drawImage(castGlowStamp(r,c.col),c.x-r,c.y-r);lx.globalCompositeOperation='source-over';
+// Spells grow with your level (card 0d, owner Nov 28): costs rise as you level (MANA_GROW), and the cast looks grow with
+// the spell's cost right now, not its level-1 cost. glowLv is the size as a smooth number: the level-1 step above (so a
+// level-1 spell looks as before), plus GLOW_GROW.k steps for each doubling of the cost since level 1, at most GLOW_GROW.max.
+// With half growth that's about +0.6 of a step at level 8 and +1 at level 15 (Zone 1 starts small; grandeur saved for later).
+// L: the caster's level (yours by default; another player's phone works out their own and sends it, js/net.js d.gt).
+const GLOW_GROW={k:0.8,max:2.5};
+function glowLv(a,L){if(!a)return 0;const T=glowTier(a);if(!a.mana)return T;const r=manaCost(a,L)/a.mana;
+  return r>1?Math.min(GLOW_GROW.max,T+GLOW_GROW.k*Math.log2(r)):T}
+// A size table read at a smooth step g (0, 1, 2 are the table's own entries; between them it blends, past the end it carries on).
+function tierAt(t,g){g=Math.max(0,g||0);const n=t.length-1,i=Math.min(n-1,Math.floor(g));return t[i]+(t[i+1]-t[i])*(g-i)}
+function castGlowDraw(o){const c=(o||player).castTip;if(!c)return;const p=c.p,T=c.tier||0,r=Math.max(2,Math.round(2+(tierAt(GLOW_TIER.r,T)-2)*p));
+  lx.globalCompositeOperation='lighter';lx.globalAlpha=(0.25+(tierAt(GLOW_TIER.a,T)-0.25)*p)*(c.pu||1); /* pu: a defensive cast's pulse */lx.drawImage(castGlowStamp(r,c.col),c.x-r,c.y-r);lx.globalCompositeOperation='source-over';
   if(c.soft){lx.globalAlpha=1;return} // the crook (owner, v0.245): light only on the hook's tip, no hard pixel on the wood
   lx.globalAlpha=Math.min(1,0.4+p);lx.fillStyle='#fffbe8';lx.fillRect(c.x,c.y,1,1);
-  if(T===2&&p>0.5){lx.globalAlpha=Math.min(1,(p-0.5)*2);lx.fillRect(c.x-1,c.y,3,1);lx.fillRect(c.x,c.y-1,1,3)}lx.globalAlpha=1}
+  if(T>=2&&p>0.5){lx.globalAlpha=Math.min(1,(p-0.5)*2);lx.fillRect(c.x-1,c.y,3,1);lx.fillRect(c.x,c.y-1,1,3)}lx.globalAlpha=1}
 // Weapon aura (character lane, owner Nov 28; first step of "Hits that grow with damage"): every basic attack, melee too,
 // lights a very small soft glow round the weapon's head in the class colour. It rises through the wind-up, peaks on the
 // strike and fades. Tiny on purpose: it happens constantly; it can grow later (big hits, the gleam idea on the board).
@@ -699,7 +709,7 @@ function arrowDraw(f){if(f.t<0)return;const p=Math.min(1,f.t/f.life),dx=f.tx-f.x
 // pose's strike frame from the weapon's top as it is drawn that frame (render.js boltTip: the staff or scepter head, facing
 // and the pose's tilt included; the hand with no weapon; the weapon hand for knights, who have no cast pose), flies to the
 // target's middle, following it as it moves, and always lands; the spell's sparks at the target wait inside the bolt and
-// burst where it lands. Size grows with the spell's mana like the staff glow (glowTier). Looks only: the damage, its
+// burst where it lands. Size grows with the spell's mana like the staff glow (glowLv: its cost at your level). Looks only: the damage, its
 // timing and every rng() roll are unchanged (the sparks are made at the cast as before, only shown later).
 const SBOLT={spd:300,min:0.07,max:0.32,imp:0.22,core:[1,1,2],glow:[3,4,6],trail:[3,4,6],light:[10,14,20]}; // px/s, seconds, px
 let boltNew=null; // the bolt made by the spell going off right now (boltHold takes the target's sparks into it)
@@ -737,21 +747,22 @@ function boltTick(f){
     if(zoneId===f.z){const dx=f.m.x-f.mx,dy=f.m.y-f.my;f.hold.forEach(p=>{p.x+=dx;p.y+=dy;parts.push(p)})}f.hold=[];boltFloats(f)}}
 // A crit (owner, Nov 29: "a brighter spell will mean a crit"; hitMob marks the bolt) flies one size up (the top size gets a
 // thicker core), with a wider, full-strength glow, a white tail tip, and lands with a full 8-point star and a longer flash.
-function boltDraw(f){if(!f.go)return;const C=f.crit?1:0,T=Math.min(2,f.tier+C),big=C&&f.tier===2?1:0,px=(x,y,s)=>lx.fillRect(Math.round(x)-(s>>1),Math.round(y)-(s>>1),s,s);
-  if(!f.landed){const q=boltPos(f,f.t),r=SBOLT.glow[T]+C*2;
+// f.tier is the smooth size (glowLv): the pixel sizes step on its whole part, the glow around the bolt grows smoothly.
+function boltDraw(f){if(!f.go)return;const C=f.crit?1:0,T=Math.min(2,Math.floor(f.tier)+C),big=C&&f.tier>=2?1:0,gr=Math.round(C?SBOLT.glow[T]:tierAt(SBOLT.glow,f.tier)),px=(x,y,s)=>lx.fillRect(Math.round(x)-(s>>1),Math.round(y)-(s>>1),s,s);
+  if(!f.landed){const q=boltPos(f,f.t),r=gr+C*2;
     lx.globalCompositeOperation='lighter';lx.globalAlpha=C?1:0.75;lx.drawImage(castGlowStamp(r,f.col),Math.round(q.x)-r,Math.round(q.y)-r);lx.globalCompositeOperation='source-over';
     lx.fillStyle=f.col;const n=SBOLT.trail[T]+C*2;for(let i=n;i>=1;i--){const b=boltPos(f,f.t-i*0.012);lx.globalAlpha=0.85*(1-i/(n+1));px(b.x,b.y,i<=1+C&&T===2?2:1)} // a fading tail
     if(C){lx.fillStyle='#fffbe8';lx.globalAlpha=0.8;const b=boltPos(f,f.t-0.012);px(b.x,b.y,1);lx.fillStyle=f.col}
     lx.globalAlpha=1;px(q.x,q.y,SBOLT.core[T]+2+big);lx.fillStyle='#fffbe8';px(q.x,q.y,SBOLT.core[T]+big);return} // spell-coloured body, white-hot core
   // Lands: a quick flash on the target and a small star of the spell's colour opening out and fading.
-  const e=(f.t-f.fl)/SBOLT.imp;if(e>=1)return;const a=zoneId===f.z?boltAim(f.m):{x:f.ix,y:f.iy},r=SBOLT.glow[T]+1+C*2;
+  const e=(f.t-f.fl)/SBOLT.imp;if(e>=1)return;const a=zoneId===f.z?boltAim(f.m):{x:f.ix,y:f.iy},r=gr+1+C*2;
   lx.globalCompositeOperation='lighter';lx.globalAlpha=(C?1:0.8)*(1-e);lx.drawImage(castGlowStamp(r,f.col),Math.round(a.x)-r,Math.round(a.y)-r);lx.globalCompositeOperation='source-over';
   const R=1+e*(2+T*1.5+C);lx.fillStyle=f.col;lx.globalAlpha=1-e;
   for(let i=0;i<8;i++){const an=i/8*6.283;if(T===0&&i%2)continue;px(a.x+Math.cos(an)*R,a.y+Math.sin(an)*R*0.8,1)}
   if(e<0.4+C*0.2){lx.fillStyle='#fffbe8';lx.globalAlpha=1-e/(0.4+C*0.2);px(a.x,a.y,(T?2:1)+C)}lx.globalAlpha=1}
 // Bolts in the air light the ground under them as they fly (render.js lights).
 function boltLights(){const L=[];for(let i=0;i<fxo.length;i++){const f=fxo[i];if(f.k!=='sbolt'||!f.go||f.t>f.fl+0.08)continue;
-  const q=f.landed?{x:f.ix,y:f.iy}:boltPos(f,f.t);L.push({x:q.x,y:q.y,r:SBOLT.light[f.tier]+(f.crit?6:0),w:0,steady:1})}return L}
+  const q=f.landed?{x:f.ix,y:f.iy}:boltPos(f,f.t);L.push({x:q.x,y:q.y,r:tierAt(SBOLT.light,f.tier)+(f.crit?6:0),w:0,steady:1})}return L}
 
 /* ---------- Player death fall (Art card A, owner Nov 29: "everyone dies the same"; numbers in js/data/sprites.js PDEATH) ----------
    One fall for all 14 classes, built from each player picture's own standing frame (gear colours, weapon and off hand
