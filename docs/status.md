@@ -2,7 +2,7 @@
 
 **Read this first.** Updated and copied to the claude.ai Project on every push, so a chat that can't reach GitHub yet still knows the current state. Detail lives in `docs/board.md` (Now has each chat's list, top to bottom).
 
-**Live version: v0.237** (Nov 29, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.238** (Nov 29, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
@@ -11,11 +11,12 @@ Running ~10 lane chats at once broke the live game twice in one night (two chats
 
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
-| **Build** ("Connect to GitHub. Build chat.") — bugs, balance, multiplayer, map, items, mounts code | (1) Rogue Stab hits twice: **owner OK'd (Nov 29)**: set `hits:2, beat:0.42` (with Art's second-hit impact); Rogue bot fixes and sim kite fix live; (later) **final balance pass** at the end of Zone 1 work: even out the Wizard, mixed level 10+ picks; (2) mounts: v0.223 shipped and owner OK'd (seats, trot, stable heads, 1.6x speed); (3) balance gaps: v0.225 shipped (owner to look at the Balance showcase). Waiting on owner: two-phone test, timed climb, borders walk. Parked: items, skill tree build, optimization, server, wizard's quest |
-| **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | Owner's v0.237 notes on the board (Art list): (1) Rogue lift without the spin (blade held up and back, then stab down); (2) impact on the second stab hit (with Build's two hits); (3) shared melee stance for real, legs spread wider, Paladin included, plant Warrior/SK; (4) Greyfang bite back to the old spot (not on top of you); (5) crits bolder, no "!"; (6) corpse hands in the game with a darker hole; then owner's pick |
+| **Build** ("Connect to GitHub. Build chat.") — bugs, balance, multiplayer, map, items, mounts code | (1) Rogue Stab hits twice ✅ v0.238 (Art adds the second-hit impact); next: talk through the **quest line** (Wizard's orb quests); (later) **final balance pass** at the end of Zone 1 work: even out the Wizard, mixed level 10+ picks; (2) mounts: v0.223 shipped and owner OK'd (seats, trot, stable heads, 1.6x speed); (3) balance gaps: v0.225 shipped (owner to look at the Balance showcase). Waiting on owner: two-phone test, timed climb, borders walk. Parked: items, skill tree build, optimization, server, wizard's quest |
+| **Art** ("Connect to GitHub. Art chat.") — character and enemy animations, gear looks, horses, spells, showcases | Gnawbone's feet first (stray green/brown pixels, owner Nov 29). Owner's v0.237 notes on the board (Art list): (1) Rogue lift without the spin (blade held up and back, then stab down); (2) impact on the second stab hit (with Build's two hits); (3) shared melee stance for real, legs spread wider, Paladin included, plant Warrior/SK; (4) Greyfang bite back to the old spot (not on top of you); (5) crits bolder, no "!"; (6) corpse hands in the game with a darker hole; then owner's pick |
 | **Playtest** ("Playtest chat.") — owner's live notes while he plays Zone 1 | Checklist on the board (Now → Playtest): gear looks, no glow on physical hits, enemy attacks, time to Malrec, blues per hour, mount speed, borders, Bellringer freeze |
 
 ## Last shipped (Nov 28–29)
+- v0.238 Rogue Stab hits twice (half damage each, same total)
 - v0.237 Art round: Rogue main dagger forward + diagonal down stab, Paladin legs planted, Greyfang hind feet down, numbers wait for the bolt (crit bolts bigger); drafts `?stance`, corpse hands at real size
 - v0.236 Art round: Cleric swat real, Paladin smash level, Rogue hands swapped, Greyfang neck bite, boar/blight wolf deaths, Prior's warm upright lantern, spell bolts from the staff; corpse hands draft (`?hands`)
 - v0.235 the Wizard's Orb: learn enchanting from the wizard, top-bar orb with auto-disenchant and Make orb, dust counter, +3% enchant steps
