@@ -23,6 +23,24 @@ if git grep -n -E '^(<<<<<<<|>>>>>>>)( |$)|^=======$' -- js index.html css docs 
   echo "STOP: leftover merge lines found:"; head -20 /tmp/markers.txt; exit 1
 fi
 
+# Docs-only fast path (owner, Nov 29): notes can't break the game, so a push that only
+# changes .md files skips the browser checks (the merge-line check above still runs) and
+# retries straight away if another chat lands first, instead of losing the race for minutes.
+if ! git diff --name-only origin/main HEAD | grep -qv '\.md$'; then
+  for try in 1 2 3 4 5 6; do
+    git -c push.negotiate=true push -q origin HEAD:main 2>&1 | grep -v negotiat
+    git fetch -q --depth=50 origin main
+    if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+      echo "PUSHED (docs only, no game checks needed): $(git log --oneline -1)"; exit 0
+    fi
+    git rebase -q origin/main || { echo "STOP: your work clashes with a newer push. Fix the clash (or git rebase --abort), then run this again."; exit 1; }
+    if git grep -n -E '^(<<<<<<<|>>>>>>>)( |$)|^=======$' -- js index.html css docs tools/check-baseline.json >/tmp/markers.txt 2>/dev/null; then
+      echo "STOP: leftover merge lines found:"; head -20 /tmp/markers.txt; exit 1
+    fi
+  done
+  echo "STOP: push did not land after 6 tries. Run this again."; exit 1
+fi
+
 CHROME=""; [ -x /usr/bin/google-chrome ] && CHROME="--chrome /usr/bin/google-chrome"
 if ! python3 tools/check.py --quick $CHROME >/tmp/check.txt 2>&1; then
   echo "STOP: quick checks failed:"; tail -15 /tmp/check.txt; exit 1
