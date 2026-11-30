@@ -5,7 +5,7 @@
   {
    "file": "v0.248-cast-summon-necro.gif",
    "title": "Necromancer: Raise Bones, the summon hold",
-   "version": "v0.248",
+   "version": "v0.249",
    "date": "2026-11-29",
    "tag": "Animation: cast hold",
    "lane": "animation",
@@ -14,7 +14,7 @@
   {
    "file": "v0.248-cast-summon-magician.gif",
    "title": "Magician: Summon Earth, the summon hold",
-   "version": "v0.248",
+   "version": "v0.249",
    "date": "2026-11-29",
    "tag": "Animation: cast hold",
    "lane": "animation",
@@ -23,15 +23,15 @@
   {
    "file": "v0.248-cast-heal-cleric.gif",
    "title": "Cleric: Greater Heal, the slow heal hold (unchanged)",
-   "version": "v0.248",
+   "version": "v0.249",
    "date": "2026-11-29",
    "tag": "Animation: cast hold",
    "lane": "animation",
    "note": "Unchanged, for comparison with the summons: heals and buffs keep the raised staff with the slow 1-px up-and-down shake (one step every 0.4 s) and the glow pulsing in time, then the flare."
   },
   {
-   "title": "Art round v0.248: question",
-   "version": "v0.248",
+   "title": "Art round v0.249: question",
+   "version": "v0.249",
    "date": "2026-11-29",
    "tag": "Animation",
    "lane": "animation",
