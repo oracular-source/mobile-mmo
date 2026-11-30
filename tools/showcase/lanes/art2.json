@@ -1,0 +1,100 @@
+{
+ "lane": "art2",
+ "title": "Art 2 lane",
+ "clips": [
+  {
+   "version": "v0.274",
+   "date": "2026-11-29",
+   "lane": "art2",
+   "tag": "Draft: horse north/south",
+   "file": "v0.274-horse-south-coats.gif",
+   "title": "Horse walking toward you (all three coats)",
+   "note": "New south view, draft (not in the game yet). Long face toward you with the ears up top, broad chest, the barrel showing a little wider behind it, front legs in front and the hind legs peeking out behind. Stands, walks (four-beat, a leg at a time), then trots (diagonal pairs). Chestnut keeps its white blaze; bay keeps its black legs.",
+   "ask": [
+    "Does it read as a horse coming toward you?",
+    "Bay: its dark mane barely shows on the dark coat. Fine, or lighten it a touch?"
+   ]
+  },
+  {
+   "version": "v0.274",
+   "date": "2026-11-29",
+   "lane": "art2",
+   "tag": "Draft: horse north/south",
+   "file": "v0.274-horse-north-coats.gif",
+   "title": "Horse walking away (all three coats)",
+   "note": "New north view, draft. Round rump with two haunches, the tail down the middle swaying a frame behind the hips, hind legs with the hocks toward you, front legs peeking between them, ears just showing beyond. Stands, walks, trots.",
+   "ask": [
+    "Does it read as a horse walking away?",
+    "Bay: black tail plus black legs make the bottom half dark. Right for a bay, or lighten the tail a little?",
+    "Grey: are the rump dapples too busy?"
+   ]
+  },
+  {
+   "version": "v0.274",
+   "date": "2026-11-29",
+   "lane": "art2",
+   "tag": "Draft: horse north/south",
+   "file": "v0.274-horse-south-ridden.gif",
+   "title": "Riding toward you (6 classes)",
+   "note": "Your mount coming toward you: your own character in the saddle facing you, a leg and boot down each side, the horse's head in front of your chest (it's closer to the camera). Reins left out: they crossed the face and cluttered it.",
+   "ask": [
+    "The horse's head covers the rider's chest. Fine, or sit the rider higher so more of the body shows?",
+    "OK without reins on this view?"
+   ]
+  },
+  {
+   "version": "v0.274",
+   "date": "2026-11-29",
+   "lane": "art2",
+   "tag": "Draft: horse north/south",
+   "file": "v0.274-horse-north-ridden.gif",
+   "title": "Riding away (6 classes)",
+   "note": "Your mount going away: the rider's back, made from your own picture (face swapped for the back of the head, hood or hat; beard, masks and emblems hidden). Legs down each side, saddle blanket showing past the rider.",
+   "ask": [
+    "Does each rider's back read as the same character?",
+    "Weapons swap to the other side from behind (like real life). Keep, or keep them on the same side as the front?"
+   ]
+  },
+  {
+   "version": "v0.274",
+   "date": "2026-11-29",
+   "lane": "art2",
+   "tag": "Draft: horse north/south",
+   "file": "v0.274-horse-turning-druid.gif",
+   "title": "How the turns will work (Druid)",
+   "note": "Mock-up of the switching rule (filmed outside the game): trot east, then straight down (front view), then a shallow diagonal (stays side-on), then steep up (back view). Only goes front/back when moving steeper than 60 degrees, and only goes back to side-on below 50, so it never flickers on diagonals. Attacks, casts and deaths stay side-on (you face your target).",
+   "ask": [
+    "Is 60 degrees the right point to switch, or should it go front/back sooner?",
+    "The switch is instant (no in-between turning frame). Fine?"
+   ]
+  },
+  {
+   "version": "v0.274",
+   "date": "2026-11-29",
+   "lane": "art2",
+   "tag": "Draft: horse north/south",
+   "file": "v0.274-horse-turning-wizard.gif",
+   "title": "How the turns will work (Wizard)",
+   "note": "Same loop with the Wizard, to see a tall hat from both sides."
+  },
+  {
+   "version": "v0.274",
+   "date": "2026-11-29",
+   "lane": "art2",
+   "tag": "Draft: horse north/south",
+   "title": "After your OK",
+   "ask": [
+    "Build it into the game for your mount and the paddock horses, then move on to the wolf family (wolf, blight wolf, Greyfang, Old Scar, maybe the boar)?"
+   ],
+   "note": "",
+   "for": [
+    "v0.274-horse-south-coats.gif",
+    "v0.274-horse-north-coats.gif",
+    "v0.274-horse-south-ridden.gif",
+    "v0.274-horse-north-ridden.gif",
+    "v0.274-horse-turning-druid.gif",
+    "v0.274-horse-turning-wizard.gif"
+   ]
+  }
+ ]
+}

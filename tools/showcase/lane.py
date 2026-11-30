@@ -16,7 +16,7 @@ CLIPS=os.path.join(ROOT,'docs/media/clips')
 NEWEST=24
 TAGS=None
 TITLES={'character':'Character lane','animation':'Animation lane','map':'Map lane','mounts':'Mounts lane','spells':'Spells lane',
-        'multiplayer':'Multiplayer lane','balance':'Balance lane','items':'Items lane','showcase':'Showcase and video','code':'Code lane'}
+        'multiplayer':'Multiplayer lane','balance':'Balance lane','items':'Items lane','showcase':'Showcase and video','code':'Code lane','art2':'Art 2 lane'}
 TAG_LANE={'Character':'character','Characters':'character','Impact':'character','Animation':'animation','Boss move':'animation',
           'Draft: animation round':'animation','Townsfolk':'map','Draft: townsfolk':'map','New area':'map','Area':'map',
           'Horses':'mounts','Video':'showcase','Public pick':'showcase','Spell':'spells'}
