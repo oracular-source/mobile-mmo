@@ -1,11 +1,11 @@
-"""Clips of the Skeleton King's real head-off fight (v0.277, Art card K), filmed in the real game renderer with the real rules.
+"""Clips of the Skeleton King's real head-off fight (v0.278, Art card K), filmed in the real game renderer with the real rules.
 Run from the repo root: python3 tools/showcase/film_kinghead.py [clip ...]   (default: all)
 Clips: full (solo: he drops under half health, the tell, the rip, 3 bats pour out and swoop round you, he fights on
 headless holding his head up high, you pick the bats off one by one), group2 (the same start with 2 players in the area:
 4 bats), deathbats (he dies with bats still out: they fly back into his neck, head back on, he falls), deathclean (every
 bat already dead: head back on, he falls). In the crypt's throne room, Bone Throw held back so the clip shows the move,
 30 fps stepped by hand so it plays at true speed, ?film (no names). Each frame cropped round him and you at game pixels,
-enlarged by a whole number (nearest pixel), full colour, no dithering. Out: docs/media/clips/v0.277-king-<clip>.gif"""
+enlarged by a whole number (nearest pixel), full colour, no dithering. Out: docs/media/clips/v0.278-king-<clip>.gif"""
 import asyncio, base64, io, os, sys
 from playwright.async_api import async_playwright
 from PIL import Image
@@ -47,7 +47,7 @@ async def film(b, name, spec):
         x0 = round(kx / S - 40) * S; y0 = round(ky / S - 56) * S
         g = im.crop((x0, y0, x0 + W * S, y0 + H * S)).resize((W, H), Image.NEAREST)
         frames.append(g.resize((W * SCALE, H * SCALE), Image.NEAREST).quantize(colors=255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE))
-    fn = f'{OUT}/v0.277-king-{name}.gif'
+    fn = f'{OUT}/v0.278-king-{name}.gif'
     frames[0].save(fn, save_all=True, append_images=frames[1:], duration=round(1000 / FPS), loop=0, disposal=1)
     print(name, len(frames), 'frames', fn, os.path.getsize(fn) // 1024, 'KB')
 async def main(names):

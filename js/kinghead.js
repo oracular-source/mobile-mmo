@@ -1,4 +1,4 @@
-// The Skeleton King's head-off, bats-out move: how it looks (v0.277, Art card K; pictures from js/data/king_fx.js).
+// The Skeleton King's head-off, bats-out move: how it looks (v0.278, Art card K; pictures from js/data/king_fx.js).
 'use strict';
 // Looks only: the rules (when it starts, the bats as real mobs, his death) are in js/world.js (kingHeadTick, batSwoop,
 // kingDeathBats). This file never calls rng() and never moves anything the rules use.

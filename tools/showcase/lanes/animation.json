@@ -3,9 +3,9 @@
  "title": "Animation lane",
  "clips": [
   {
-   "file": "v0.277-king-full.gif",
+   "file": "v0.278-king-full.gif",
    "title": "Skeleton King: head off, bats out (real fight)",
-   "version": "v0.277",
+   "version": "v0.278",
    "date": "2026-11-30",
    "tag": "Animation: Skeleton King",
    "lane": "animation",
@@ -16,27 +16,27 @@
    ]
   },
   {
-   "file": "v0.277-king-group2.gif",
+   "file": "v0.278-king-group2.gif",
    "title": "Skeleton King: bats with 2 players",
-   "version": "v0.277",
+   "version": "v0.278",
    "date": "2026-11-30",
    "tag": "Animation: Skeleton King",
    "lane": "animation",
    "note": "Same start with 2 players in the room: 4 bats (3 solo, +1 per extra player). Every boss that calls adds now scales the same way."
   },
   {
-   "file": "v0.277-king-deathbats.gif",
+   "file": "v0.278-king-deathbats.gif",
    "title": "Skeleton King dies with bats still out",
-   "version": "v0.277",
+   "version": "v0.278",
    "date": "2026-11-30",
    "tag": "Animation: Skeleton King",
    "lane": "animation",
    "note": "The killing blow: the bats still alive fly back into his neck, his free hand sets the head back on, then he falls into his pile of bones. XP, loot and quest credit land at the blow, as before."
   },
   {
-   "file": "v0.277-king-deathclean.gif",
+   "file": "v0.278-king-deathclean.gif",
    "title": "Skeleton King dies with every bat killed",
-   "version": "v0.277",
+   "version": "v0.278",
    "date": "2026-11-30",
    "tag": "Animation: Skeleton King",
    "lane": "animation",

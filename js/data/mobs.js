@@ -72,7 +72,7 @@ const TYPES={
   summoner:{name:'a cult summoner',img:'summoner',reach:17,death:'flip',lv:[14,15],hp:46,hpl:18,dmg:2.6,dmgl:1.2,spd:27,aggro:56,armor:0,camp:1,
     cast:{name:'Cinder Lash',first:2,every:5,dur:1.2,range:90,x:1.5,col:'#ffb060'}},
   cwisp:{name:'a candle wisp',img:'cwisp',reach:13,lunge:6,death:'flip',lv:[15,15],hp:30,hpl:6,dmg:0,dmgl:0,spd:11,aggro:0,armor:0,float:1,drift:1,noxp:1},
-  // The Skeleton King's bats (owner, Nov 29, v0.277): at half health he rips off his head and they pour out of his neck.
+  // The Skeleton King's bats (owner, Nov 29, v0.278): at half health he rips off his head and they pour out of his neck.
   // One hit kills one (owner, Nov 29 23:56: hp 1, any hit or area hit), low damage, they swoop round whoever he's fighting (swoop:1, js/world.js
   // batSwoop). Part of the boss: no XP, no loot (noxp). death:'puff' = bursts into violet dust.
   kbat:{name:'a bone bat',img:'kbat',reach:12,death:'puff',lv:[7,7],hp:1,hpl:0,dmg:0.6,dmgl:0.25,spd:40,aggro:90,undead:1,armor:0,swoop:1,noxp:1},

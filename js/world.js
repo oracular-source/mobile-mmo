@@ -291,7 +291,7 @@ function interruptCast(m){if(!m.casting)return;const c=m.casting;m.casting=null;
 function bossThink(m,dt){
   // The Enchanter's Slow Mind slows its spellcasting too: longer casts, longer gaps. The Shaman's Drowsy only slows attacks (v0.24).
   if(m.aslow>0&&m.slowCast)dt/=(m.aslowX||1.6);
-  // v0.277: his head and bats (kingHeadStart below). He starts it at half health once any Bone Throw is out of his hand,
+  // v0.278: his head and bats (kingHeadStart below). He starts it at half health once any Bone Throw is out of his hand,
   // and stands still tearing his head off until the tell and the rip are done (kingHeadTick runs the clock).
   if(m.kh&&!m.kh.out)return true;
   if(!m.added&&!m.casting&&m.hp<m.maxhp/2&&!KINGHEAD_OLD){m.added=true;kingHeadStart(m);return true}
@@ -316,7 +316,7 @@ function bossThink(m,dt){
   return false;
 }
 
-// The Skeleton King's head and bats (owner, Nov 29, v0.277; replaces his half-health skeleton call). At half health he
+// The Skeleton King's head and bats (owner, Nov 29, v0.278; replaces his half-health skeleton call). At half health he
 // grips his skull (the tell, about 1.3 s, standing still), rips it off, and bats pour out of his open neck: KING_BATS.solo,
 // plus one for each extra player in the area (bossAdds, js/spawns.js). The bats are real mobs (kbat in js/data/mobs.js): fragile, low damage,
 // swooping round whoever he's fighting. He fights on headless, holding his head up high (looks: js/kinghead.js). When he
