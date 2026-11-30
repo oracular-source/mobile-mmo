@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.277** (Nov 29, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.278** (Nov 29, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
