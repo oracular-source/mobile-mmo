@@ -46,10 +46,10 @@ def body(pose):
     # the rump: two round haunches meeting at the top, thighs parting below the tail and tapering to the hocks
     def haunch(r):
         e = hd.ellipse(7.8, 11.6, 3.1, 3.9)
-        thigh = hd.poly([(4.9, 11.5), (10.4, 12.0), (8.6, 15.6), (7.4, 17.4), (5.2, 17.4), (4.8, 15.0)])
+        thigh = hd.poly([(4.9, 11.5), (10.2, 11.8), (7.6, 15.2), (6.6, 17.4), (4.2, 17.4), (4.4, 14.4)])
         return shift(e | thigh, r)
     hl = haunch(0); hr = mirror(haunch(0))
-    mid = hd.poly([(8.0, 8.6), (13.0, 8.6), (12.0, 13.0), (9.0, 13.0)])
+    mid = hd.poly([(8.0, 8.6), (13.0, 8.6), (12.0, 12.6), (9.0, 12.6)])
     P['hl'] = shift(hl, by + rl); P['hr'] = shift(hr, by + rr)
     P['rump'] = P['hl'] | P['hr'] | shift(mid, by + min(rl, rr))
     # legs: (lift) for left front, right front, left hind, right hind
@@ -59,30 +59,30 @@ def body(pose):
         r = rl if side == 'l' else rr
         hock = 18 + by + (r if r < 0 else 0) - (1 if l else 0)
         hoof = GROUND - l
-        gas = {(x, y) for y in range(16 + by + r, hock) for x in (5, 6)}
-        cannon = {(x, y) for y in range(hock, hoof) for x in (5, 6)}
-        hoofpx = {(5, hoof), (6, hoof)} if not l else {(5, hoof), (6, hoof), (5, hoof - 1), (6, hoof - 1)}
-        pts = dict(gas=gas, hock={(5, hock), (6, hock)}, cannon=cannon - {(5, hock), (6, hock)}, hoof=hoofpx,
-                   heel={(5, hoof - 1), (6, hoof - 1)} if l else set())
+        gas = {(x, y) for y in range(16 + by + r, hock) for x in (4, 5)}
+        cannon = {(x, y) for y in range(hock, hoof) for x in (4, 5)}
+        hoofpx = {(4, hoof), (5, hoof)} if not l else {(4, hoof), (5, hoof), (4, hoof - 1), (5, hoof - 1)}
+        pts = dict(gas=gas, hock={(4, hock), (5, hock)}, cannon=cannon - {(4, hock), (5, hock)}, hoof=hoofpx,
+                   heel={(4, hoof - 1), (5, hoof - 1)} if l else set())
         if side == 'r': pts = {k: mirror(v) for k, v in pts.items()}
         P['legs']['h' + side] = pts
-    for side, l in (('l', lf), ('r', rf)):            # front: straight thin legs between the hind ones, a row higher
+    for side, l in (('l', lf), ('r', rf)):            # front: thin dark legs just inside the hind ones, a row higher
         hoof = GROUND - 1 - l
         top = 15 + by
-        cannon = {(x, y) for y in range(top, hoof) for x in (8, 9)}
-        hoofpx = {(8, hoof), (9, hoof)}
-        pts = dict(cannon=cannon, hoof=hoofpx, sole={(8, hoof - 1), (9, hoof - 1)} if l else set())
+        cannon = {(7, y) for y in range(top, hoof)}       # one pixel wide, so the gap between the hind legs stays open
+        hoofpx = {(7, hoof)}
+        pts = dict(cannon=cannon, hoof=hoofpx, sole={(7, hoof - 1)} if l else set())
         if side == 'r': pts = {k: mirror(v) for k, v in pts.items()}
         P['legs']['f' + side] = pts
     # tail: the dock at the top of the rump, hair falling down the middle, the tip swaying (sway) and bouncing (tipy)
     sw = pose.get('tail', 0); ty = pose.get('tipy', 0)
     top = 9 + by + min(rl, rr)
     tail = set()
-    for y in range(top, 21 + int(round(ty))):
-        t = (y - top) / max(1, 20 - top)
+    for y in range(top, 18 + int(round(ty))):          # ends just below the thighs: it hangs into the top of the leg gap
+        t = (y - top) / max(1, 17 - top)
         x0 = 9.5 + sw * t * t * 1.6                    # the bottom swings most
         w = 1 if y < top + 2 else 3 if y < top + 7 else 2          # a thin dock, the hair fanning out, then narrowing
-        if y >= 19 + int(round(ty)): w = 2 if y < 20 + int(round(ty)) else 1
+        if y >= 16 + int(round(ty)): w = 2 if y < 17 + int(round(ty)) else 1
         xs = [int(math.floor(x0 + (3 - w) * 0.5)) + k for k in range(w)]
         tail |= {(x, y) for x in xs}
     P['tail'] = tail
@@ -141,9 +141,9 @@ def paint(P, coat, tack=None):
         put(L['gas'], C['c']); put(L['hock'], C['C']); put(L['cannon'], C['C'])
         put({p for p in L['cannon'] if p[1] >= max(q[1] for q in L['cannon'] | L['hock']) - 1}, C['c'])
         if sock: put({p for p in L['cannon'] | L['hock'] if p[1] >= 19 + P['by'] - 1} | L['hock'], sock)
-        inner = {p for p in L['cannon'] | L['hock'] if abs(p[0] - 10) == 4}
+        inner = {p for p in L['cannon'] | L['hock'] if abs(p[0] - 10) == 5}
         put(inner, C['c'] if not sock else sock)
-        put({p for p in L['hock'] if abs(p[0] - 10) == 5}, C['L'] if not sock else C['Mh'] if coat == 'bay' else C['L'])   # point of the hock catches the light
+        put({p for p in L['hock'] if abs(p[0] - 10) == 6}, C['L'] if not sock else C['Mh'] if coat == 'bay' else C['L'])   # point of the hock catches the light
         put(L['hoof'], C['H'])
         if L['heel']: put(L['heel'], C['n'] if not sock else '#2c2630')   # a lifted hind hoof turns its heel and sole to us
     # 5. rump: two haunches, light top edge, faint centre line, shaded underneath and toward the legs
@@ -155,10 +155,10 @@ def paint(P, coat, tack=None):
     for (x, y) in rump: rc.setdefault(x, []).append(y)
     for x, ys in rc.items():
         ys.sort()
-        put({(x, ys[0])}, C['L'])
+        put({(x, ys[0])}, C['L'] if abs(x - 10) <= 5 else C['c'])
         if 6 <= x <= 8 or 12 <= x <= 14: put({(x, ys[0] + 1)}, C['L'])       # each haunch's round top catches the light
         put({(x, y) for y in ys if y >= ys[-1] - 1}, C['c'])                 # under the thighs
-        if x in (5, 15): put({(x, y) for y in ys if y >= ys[0] + 3}, C['c'])  # the outer curve turns away from the light
+        if x in (4, 5, 15, 16): put({(x, y) for y in ys if y >= ys[0] + 3}, C['c'])  # the outer curve turns away from the light
     put({(10, y) for y in rc.get(10, []) if y > min(rc[10])}, C['c'])        # the line between the haunches
     if coat == 'grey':
         put({(x, y) for (x, y) in rump if (x * 5 + y * 3) % 9 == 0 and 10 <= y <= 15 and abs(x - 10) >= 2}, C['c'])
@@ -317,23 +317,21 @@ def rider_frame(horse, rider_png, bob=0):
     robe = n <= 2 or cls in hd.ROBED
     seat = UP + 6 + bob                              # the rider's lowest row sits on the seat, the cantle just behind it
     # legs first (they hang down the far side of the cantle line, beside the haunches)
+    # legs: only a short bit shows below the saddle pad's flap (it hides the thigh), hugging the barrel; same for every class
+    flap = max((y for y in range(H) if horse[y][3] == TACK['trim']), default=11) + UP
     pts = {}
     for side in (-1, 1):
         def X(x): return x if side < 0 else 20 - x
-        th = hem if robe else trou
-        for k, xs in enumerate(((5, 6), (4, 5), (3, 4))):               # thigh: down and out over the side of the back...
-            for x in xs: pts[(X(x), seat + 1 + k)] = th
-        for i in range(n - 1):                                           # ...the shin down the barrel, beside the haunch
-            for x in (2, 3): pts[(X(x), seat + 4 + i)] = trou
-        for x in (2, 3): pts[(X(x), seat + 3 + n)] = boot
+        for x in (2, 3): pts[(X(x), flap + 1)] = hem if robe else trou
+        for x in (2, 3): pts[(X(x), flap + 2)] = boot
     for (x, y) in list(pts):
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             q = (x + dx, y + dy)
-            if q not in pts and q[1] > seat and 0 <= q[0] < W and (im.getpixel(q)[3] == 0 or abs(q[0] - 10) >= 7 or q[1] <= seat + 2):
+            if q not in pts and q[1] > flap and 0 <= q[0] < W and (im.getpixel(q)[3] == 0 or abs(q[0] - 10) >= 7):
                 im.putpixel(q, KK + (255,))
     for p, c in pts.items(): im.putpixel(p, c)
     for side in (-1, 1):                                                 # a thin dark stirrup under the boot
-        for x in (2, 3): im.putpixel((x if side < 0 else 20 - x, seat + 4 + n), (90, 86, 82, 255))
+        for x in (2, 3): im.putpixel((x if side < 0 else 20 - x, flap + 3), (90, 86, 82, 255))
     crop = B.crop((0, 0, 15, crotch))
     im.alpha_composite(crop, (3, seat - crotch + 1))
     # the cantle again, over the seat of the rider's trousers

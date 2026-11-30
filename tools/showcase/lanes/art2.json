@@ -3,6 +3,42 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.275",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Draft: horse north/south",
+   "file": "v0.275-horse-north-coats.gif",
+   "title": "Walking away, take 2: space between the legs",
+   "note": "Your note: the back view needed a gap between the legs like the front view. The hind legs moved out, the thighs part higher up, the tail is shorter and hangs just into the top of the gap, and the far front legs are thin dark lines inside it. Open ground now shows down the middle from under the tail to the hooves.",
+   "ask": [
+    "Does the gap read now?",
+    "Bay: black tail plus black legs make the bottom half dark. Right for a bay, or lighten the tail?",
+    "Grey: are the rump dapples too busy?"
+   ]
+  },
+  {
+   "version": "v0.275",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Draft: horse north/south",
+   "file": "v0.275-horse-north-ridden.gif",
+   "title": "Riding away, take 2: short legs",
+   "note": "Your note: the riders' legs looked far too long from behind. Now the saddle flap hides the thigh and you only see a row of trouser (or robe hem), the boot and the stirrup, tight against the horse, the same for every class.",
+   "ask": [
+    "Does each rider's back read as the same character?",
+    "Weapons swap to the other side from behind (like real life). Keep, or keep them on the same side as the front?"
+   ]
+  },
+  {
+   "version": "v0.275",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Draft: horse north/south",
+   "file": "v0.275-horse-turning-druid.gif",
+   "title": "Turning loop with the new back view",
+   "note": "The same loop as before (east, straight down, shallow diagonal, steep up) with take 2 of the back view."
+  },
+  {
    "version": "v0.274",
    "date": "2026-11-29",
    "lane": "art2",
@@ -27,7 +63,8 @@
     "Does it read as a horse walking away?",
     "Bay: black tail plus black legs make the bottom half dark. Right for a bay, or lighten the tail a little?",
     "Grey: are the rump dapples too busy?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.274",
@@ -53,7 +90,8 @@
    "ask": [
     "Does each rider's back read as the same character?",
     "Weapons swap to the other side from behind (like real life). Keep, or keep them on the same side as the front?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.274",
