@@ -5,7 +5,7 @@
 // Beats (KING_FX.king.t): the tell (he lets go of his sword, grips his skull, light leaks between his ribs, he shudders),
 // the rip (skull lifted, up overhead, down into his left hand), bats pour out of the open neck. Then he fights on headless,
 // holding his head up high in his left hand (owner, v0.270 review). When he dies, any bats still alive fly back into his
-// neck, he puts his head back on, then falls into his pile of bones (kingEnd*, started from animDeath in js/anim.js).
+// neck, then he falls headless into his pile of bones and the head drops beside him (kingEnd*, started from animDeath in js/anim.js).
 // ?kinghead=0: his old half-health skeleton call instead, to compare.
 const KINGHEAD_OLD=/[?&]kinghead=0\b/.test(location.search);
 let KH_IMG=null;
@@ -58,22 +58,24 @@ function kingHeadDraw(lit){if(!lit)return;const I=khImgs(),B=KING_FX.bat;
     lx.globalAlpha=0.3;lx.fillStyle='#b48cff';lx.fillRect(N.x-1,N.y-1,3,3);lx.globalAlpha=1;
     kingEndBats(f,(b,x,y,n)=>{lx.fillStyle=B.eyes.swarm;I.eyes[n].forEach(([ex,ey])=>lx.fillRect(x+ex,y+ey,1,1))})})}
 
-/* ---------- His death (owner, Nov 29): bats home, head back on, then he falls ---------- */
+/* ---------- His death (owner, Nov 30, card K3): bats home, then he falls headless and his head drops beside him ---------- */
 // back: where each living bat was when he died (js/world.js kingDeathBats). They fly back into his neck one after another,
-// speeding up (KH_BACK each, KH_STAGGER apart), with a puff as each goes in; then the head goes back on (on1-on3, the
-// eye-fire flashing white as it settles); then his normal death (the pile of bones). No bats left: straight to the head.
+// speeding up (KH_BACK each, KH_STAGGER apart), with a puff as each goes in (owner: "it looks cool", kept). Then he lets go:
+// his body caves into a pile of bones and the held-up head drops from his hand and lands beside him (no putting it back on;
+// the old on1-on3 frames stay in KING_FX unused). No bats left: he falls straight away.
 const KH_BACK=0.45;
-function kingEndStart(m){const K=KING_FX.king.t,back=(m.kh&&m.kh.back)||[],tb=back.length?KH_BACK+(back.length-1)*KH_STAGGER+0.1:0.15;
-  fxo.push({k:'kingend',x:m.x,y:m.y,dir:m.dir||1,def:m.def,back:back.map((b,i)=>({x:b.x,y:b.y,i:i,in:0})),t:0,on0:tb,life:tb+K.on.reduce((a,b)=>a+b,0)+0.05})}
+function kingEndStart(m){const back=(m.kh&&m.kh.back)||[],tb=back.length?KH_BACK+(back.length-1)*KH_STAGGER+0.1:0.05;
+  fxo.push({k:'kingend',x:m.x,y:m.y,dir:m.dir||1,def:m.def,back:back.map((b,i)=>({x:b.x,y:b.y,i:i,in:0})),t:0,on0:tb,life:tb+0.05})}
 function kingEndBats(f,fn){const N=khNeck(f),B=KING_FX.bat;
   f.back.forEach(b=>{const s=f.t-b.i*KH_STAGGER;if(s<0){draw(b.x,b.y-KH_LIFT);return}const u=Math.min(1,s/KH_BACK);if(u>=1)return;const k=u*u;
     draw(b.x+(N.x-b.x)*k+Math.sin(u*Math.PI)*(b.i%2?6:-6),(b.y-KH_LIFT)+(N.y-(b.y-KH_LIFT))*k-Math.sin(u*Math.PI)*8)});
   function draw(x,y){const n=B.cycle[Math.floor(time/B.t)%B.cycle.length],im=khImgs().bat.swarm[n];fn(null,Math.round(x)-(im.w>>1),Math.round(y)-im.h,n)}}
 function kingEndTick(f){const N=khNeck(f);
   f.back.forEach(b=>{if(!b.in&&f.t-b.i*KH_STAGGER>=KH_BACK){b.in=1;fxBits(N.x,N.y,['#9a6aff','#2a2034','#b48cff'],4,10,2,0.5)}}); // a puff as each one goes back in
-  if(f.t+1/60>=f.life&&!f.fell){f.fell=1;boneCollapse(f,IMG.boss1)}} // then he falls, as every skeleton does
-function kingEndDraw(f){const F=khImgs().k,K=KING_FX.king.t;let im;
-  if(f.t<f.on0)im=Math.floor(time*6)%3?F.carry:F.carry2;
-  else{const o=f.t-f.on0;im=o<K.on[0]?F.on1:o<K.on[0]+K.on[1]?F.on2:F.on3}
-  if(f.fell)return;shadow(f.x,f.y,Math.max(4,Math.round(IMG.boss1.w/2.4)));drawPose(im,f.x,f.y+1,f.dir,IMG.boss1.w);
+  if(f.t>=f.on0&&!f.fell){f.fell=1;boneCollapse(f,IMG.boss1); // he falls, as every skeleton does...
+    const b=fxo[fxo.length-1],s=b.sk,H=KING_FX.king.head; // ...but his skull starts where he held it up high, not on his neck
+    s.x=f.x+H.dx*f.dir;s.y=f.y+H.top;s.vx=f.dir*fr(4,7)}} // and drops on his free-hand side, drifting in toward the pile so it lands right beside him
+function kingEndDraw(f){const F=khImgs().k;if(f.fell)return;
+  const im=Math.floor(time*6)%3?F.carry:F.carry2; // still holding his head up while the bats come home
+  shadow(f.x,f.y,Math.max(4,Math.round(IMG.boss1.w/2.4)));drawPose(im,f.x,f.y+1,f.dir,IMG.boss1.w);
   kingEndBats(f,(b,x,y,n)=>{const im=khImgs().bat.swarm[n];lx.drawImage(im.c,x,y)})}

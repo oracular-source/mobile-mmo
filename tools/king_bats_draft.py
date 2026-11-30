@@ -147,10 +147,11 @@ def arms_up(F, top):  # both arms up, elbows a little out, hands holding the sku
 # elbow a little out, and he holds the skull aloft on his palm, jaw resting on his fingers, eye-fire still burning, high
 # above the open neck like a trophy. Head drawn at dx=-12 (cols -7..5, out past his shoulder so the arm reads as an arm, not a long neck), jaw at row -3 (dy=-12), fingers curled up its sides; bob=1 drops head and hand
 # a pixel (he jiggles it).
-CARRY_DX, CARRY_DY = -12, -12
+CARRY_DX, CARRY_DY = -12, -9  # K2 (owner, Nov 30): head 3 px lower, so the arm holding it is shorter (was -12)
 def arm_carry(F, oy=0, dx=CARRY_DX, dy=CARRY_DY):
     hx = 11 + dx; jaw = oy + dy + 9  # the jaw's middle and its bottom row
-    arm(F, [(3, oy + 10), (1, oy + 5), (hx, jaw + 2)], [(hx - 1, jaw + 1), (hx, jaw + 1), (hx + 1, jaw + 1), (hx - 2, jaw), (hx + 2, jaw)])
+    arm(F, [(3, oy + 10), (1, oy + 6), (hx, jaw + 2)],  # K2: elbow a row lower with the lower head
+        [(hx - 1, jaw + 1), (hx, jaw + 1), (hx + 1, jaw + 1), (hx - 2, jaw), (hx + 2, jaw)])
 
 def carried(base, H, oy=0, eyes=None, glow='V', bob=0):
     F = dict(base); remove_head(F, oy); stump(F, oy, glow)
@@ -216,6 +217,7 @@ BAT_EYES = {'swarm': '#d8b8ff', 'crypt': '#d8b8ff'}  # owner, Nov 29 23:56: viol
 
 def write_js(frames, kpal):
     data = {'king': {'pal': kpal, 'f': frames,
+                     'head': {'dx': 11 + CARRY_DX - 12, 'top': CARRY_DY - 28},
                      't': {'tell': [0.22, 1.1], 'rip': [0.12, 0.2, 0.14], 'out': 3.2, 'on': [0.18, 0.16, 0.34]}},
             'bat': {'pal': BAT_PAL, 'eyes': BAT_EYES, 'f': BAT, 'cycle': BAT_CYCLE, 't': BAT_T}}
     js = ("// The Skeleton King's head-off, bats-out move and the bat (DRAFT, Art card S, Nov 29; tools/king_bats_draft.py).\n"

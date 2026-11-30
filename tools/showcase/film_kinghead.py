@@ -47,7 +47,7 @@ async def film(b, name, spec):
         x0 = round(kx / S - 40) * S; y0 = round(ky / S - 56) * S
         g = im.crop((x0, y0, x0 + W * S, y0 + H * S)).resize((W, H), Image.NEAREST)
         frames.append(g.resize((W * SCALE, H * SCALE), Image.NEAREST).quantize(colors=255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE))
-    fn = f'{OUT}/v0.278-king-{name}.gif'
+    fn = f"{OUT}/{os.environ.get('VER', 'v0.278')}-king-{name}.gif"  # VER=v0.285 for a new round
     frames[0].save(fn, save_all=True, append_images=frames[1:], duration=round(1000 / FPS), loop=0, disposal=1)
     print(name, len(frames), 'frames', fn, os.path.getsize(fn) // 1024, 'KB')
 async def main(names):

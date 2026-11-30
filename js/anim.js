@@ -32,7 +32,7 @@ function petOff(e){if(!(e.swT>0))return{dx:0,dy:0};const p=1-e.swT/(e.swDur||SWI
 // (D.fade), and facing left it lines up with the standing picture (iw) instead of jumping a pixel.
 function deathLife(D){return D.t.reduce((a,b)=>a+b,0)+(D.hold||0)+(D.fade||0)}
 function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
-  if(m.kh){kingEndStart(m);return} // the headless Skeleton King: bats home, head back on, then the bones (js/kinghead.js)
+  if(m.kh){kingEndStart(m);return} // the headless Skeleton King: bats home, then he falls headless, head dropping beside him (js/kinghead.js)
   if(m.def.death==='puff'){fxBits(m.x,m.y-KH_LIFT-3,['#9a6aff','#4a3660','#2a2034','#d8b8ff'],9,22,4,0.7);return} // a bone bat bursts into violet dust
   if(m.def.death==='bones'){boneCollapse(m,img);return}
   const sr=m.def.float?3:Math.max(4,Math.round(img.w/2.4)); // the same shadow it had standing

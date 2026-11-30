@@ -6530,5 +6530,38 @@
   "ask": [
    "Anything still look cut off from behind?"
   ]
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: Skeleton King",
+  "version": "v0.285",
+  "file": "v0.285-king-full.gif",
+  "title": "Skeleton King: head held a little lower",
+  "note": "K2: the held-up head sits 3 px lower, so the arm holding it is shorter. Same fight otherwise (3 bats solo).",
+  "ask": [
+   "Head height and arm length right now, or lower still?"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: Skeleton King",
+  "version": "v0.285",
+  "file": "v0.285-king-deathbats.gif",
+  "title": "Skeleton King dies with bats out",
+  "note": "K3: living bats fly back into his neck (kept), then he falls headless and his head drops beside the bones (no putting it back on).",
+  "ask": [
+   "Does the head dropping beside him read?"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: Skeleton King",
+  "version": "v0.285",
+  "file": "v0.285-king-deathclean.gif",
+  "title": "Skeleton King dies with every bat killed",
+  "note": "K3: no bats come back; he falls headless at once and the head drops beside him."
  }
 ]
