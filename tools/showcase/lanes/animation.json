@@ -21,7 +21,7 @@
    "note": "The v0.243 bite for comparison: the neck stretched 10 px on the hit and 6 on the smear."
   },
   {
-   "file": "docs/media/clips/v0.245-cast-necro-long.gif",
+   "file": "v0.245-cast-necro-long.gif",
    "title": "Necromancer: long offensive cast",
    "version": "v0.247",
    "date": "2026-11-29",
@@ -30,7 +30,7 @@
    "note": "Before left, after right. A long cast at an enemy now starts with a burst of fast 1-px side-to-side shakes, holds the staff steady on the target, shakes fast again near the end, then snaps as the spell leaves. (Plague filmed as if it had a 2.5 s cast, to show the long hold; the Necromancer has no long hostile cast today.)"
   },
   {
-   "file": "docs/media/clips/v0.245-cast-wizard.gif",
+   "file": "v0.245-cast-wizard.gif",
    "title": "Wizard: Fireball, Frost Bolt, Frost Nova",
    "version": "v0.247",
    "date": "2026-11-29",
@@ -39,7 +39,7 @@
    "note": "Fireball (2.5 s): fast shake, steady hold, fast shake, snap. Frost Bolt (instant): the quick tip, unchanged. Frost Nova (area, no target): now the aimed hold pointed forward instead of the raised one."
   },
   {
-   "file": "docs/media/clips/v0.245-cast-enchanter-flash.gif",
+   "file": "v0.245-cast-enchanter-flash.gif",
    "title": "Enchanter: Color Flash (area)",
    "version": "v0.247",
    "date": "2026-11-29",
@@ -48,7 +48,7 @@
    "note": "An area spell with no target now tips the staff forward (the way she faces), not raised high like a heal."
   },
   {
-   "file": "docs/media/clips/v0.245-cast-cleric-heal.gif",
+   "file": "v0.245-cast-cleric-heal.gif",
    "title": "Cleric: heal (defensive)",
    "version": "v0.247",
    "date": "2026-11-29",
@@ -57,7 +57,7 @@
    "note": "Defensive casts stay raised high, now with a slower, steady 1-px up-and-down shake and the glow pulsing in time, then the flare at the top."
   },
   {
-   "file": "docs/media/clips/v0.245-cast-shaman-ward.gif",
+   "file": "v0.245-cast-shaman-ward.gif",
    "title": "Shaman: buff (defensive)",
    "version": "v0.247",
    "date": "2026-11-29",
@@ -66,7 +66,7 @@
    "note": "A self-buff: the slow raised shake and glow pulse, flare on release."
   },
   {
-   "file": "docs/media/clips/v0.245-cast-necro-summon.gif",
+   "file": "v0.245-cast-necro-summon.gif",
    "title": "Necromancer: summon (defensive)",
    "version": "v0.247",
    "date": "2026-11-29",
@@ -75,7 +75,7 @@
    "note": "Summons use the raised hold: slow steady shake, glow pulse, flare."
   },
   {
-   "file": "docs/media/clips/v0.245-cast-offhand.gif",
+   "file": "v0.245-cast-offhand.gif",
    "title": "Off hand: standing and casting",
    "version": "v0.247",
    "date": "2026-11-29",
