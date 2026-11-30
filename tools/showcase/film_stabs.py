@@ -3,7 +3,8 @@ game pixels enlarged 4x, 255 colours, no dithering (Art lane, Nov 28: the Rogue 
 Run from anywhere: python3 tools/showcase/film_stabs.py '[["name","class","ability",weapon look (0 = none),"offhand id","url flags",slow]]'
 e.g. '[["cleric-swat","cleric","smite",2,"","&swat",1]]' -> /tmp/handoff/stabs/name.gif
 Env: STAB_EVERY=<frames between presses> (default 14; the Rogue's double stab lasts 21 frames, so use 30), STAB_N=<frames
-per side>, STAB_NUMS=1 keeps the damage numbers (crop grows taller to fit them)."""
+per side>, STAB_NUMS=1 keeps the damage numbers (crop grows taller to fit them), STAB_GAP=<px between you and the beetle> (default
+17; ranged throws use ~50), STAB_W / STAB_H=<crop size in game pixels> (default 64 x 36)."""
 import asyncio,base64,io,os,sys,json
 from playwright.async_api import async_playwright
 from PIL import Image
@@ -19,10 +20,10 @@ JS='''([ab,wl,off,n,gap,slow,every,nums])=>{const G=__game,P=G.player;simState.b
     for(let i=0;i<n;i++){P.hp=P.maxhp;P.tx=null;if(i%(every*slow)===4*slow){P.gcd=0;P.cds[ab]=0;P.mp=999;P.dir=s;cast(ABI[ab],true)}
       time+=dt;update(dt);P.dir=s;if(!nums)floats.length=0;render();out.push(document.querySelector('canvas').toDataURL());boxes.push([(P.x-camX)*S,(P.y-camY)*S,(m.x-camX)*S,S])}}
   return {shots:out,boxes:boxes}}'''
-EVERY=int(os.environ.get('STAB_EVERY',14));NUMS=os.environ.get('STAB_NUMS')=='1';N=int(os.environ.get('STAB_N',46))
-async def film(pg,name,ab,wl,off,slow=1,n=N,gap=17):
+EVERY=int(os.environ.get('STAB_EVERY',14));NUMS=os.environ.get('STAB_NUMS')=='1';N=int(os.environ.get('STAB_N',46));GAP=int(os.environ.get('STAB_GAP',17))
+async def film(pg,name,ab,wl,off,slow=1,n=N,gap=GAP):
   r=await pg.evaluate(JS,[ab,wl,off,n*slow,gap,slow,EVERY,NUMS])
-  W,H=64,(46 if NUMS else 36);frames=[]
+  W=int(os.environ.get('STAB_W',64));H=int(os.environ.get('STAB_H',46 if NUMS else 36));frames=[]
   for s,(px,py,mx,S) in zip(r['shots'],r['boxes']):
     im=Image.open(io.BytesIO(base64.b64decode(s.split(',')[1]))).convert('RGB')
     cx=(px+mx)/2/S;x0=round(cx-W/2)*S;y0=round(py/S-H+8)*S

@@ -5215,5 +5215,54 @@
    "Magician's scepter: straight at 45° on every look now?",
    "Bare-handed punches: only the main attack cycles straight, body shot, cross (any class with a shield or off-hand item skips the cross). Other bare-handed abilities still use one plain punch for now. Fine?"
   ]
+ },
+ {
+  "file": "v0.243-ranger-shoot-rock.gif",
+  "title": "Ranger, no bow: Shoot throws a rock",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Rangers now start with no bow, like everyone. Shoot without a bow is the thrown rock (as before): same damage, same timing."
+ },
+ {
+  "file": "v0.243-ranger-volley-rocks.gif",
+  "title": "Ranger, no bow: Volley is a handful of rocks",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "New: without a bow, Volley throws five small stones a beat apart that arc high and land spread across the area, each with a puff of dust. Same numbers as the arrow Volley (looks only); it no longer needs a bow."
+ },
+ {
+  "file": "v0.243-ranger-ensnare-bola.gif",
+  "title": "Ranger, no bow: Ensnaring Shot throws a bola",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "New: without a bow, Ensnaring Shot throws a bola: three weights on tan cords spinning through the air. On the hit they whip round the target and the cord stays wrapped across it while the snare lasts. Same numbers; it no longer needs a bow."
+ },
+ {
+  "file": "v0.243-ranger-volley-bow.gif",
+  "title": "Ranger with a bow: Volley (for comparison)",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Unchanged: with a bow equipped he draws and shoots as before. His first bow switches every skill back to arrows."
+ },
+ {
+  "title": "Ranger starts bare v0.243: questions",
+  "version": "v0.243",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Answer any of these in chat (keep / change / skip is fine).",
+  "ask": [
+   "Rock Volley: do five small stones arcing onto the area read as a handful of thrown rocks? More stones, bigger stones, or fine?",
+   "Bola: does the spinning three-weight bola read in the air, and does the cord wrapped across the target read as tied up? Keep it, or try vines instead?",
+   "Should the bola wrap stay on the mob for the whole snare (now), or drop off after a moment?"
+  ]
  }
 ]

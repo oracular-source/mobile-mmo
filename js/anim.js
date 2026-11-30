@@ -248,6 +248,7 @@ function fxTick(dt){
     else if(f.k==='hands')handsTick(f);
     else if(f.k==='howl')howlTick(f,dt);
     else if(f.k==='sbolt')boltTick(f);
+    else if(f.k==='bola'&&f.t>f.fl&&(f.m.dead||!(f.m.snare>0)))f.t=f.life; // the cord falls away when the snare ends
     else if(f.k==='frag'){if(f.y<f.gy)f.ang+=f.va*dt;f.vy+=160*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.y>f.gy){f.y=f.gy;f.vy*=-0.35;f.vx*=0.5}}
     if(f.t>=f.life)fxo.splice(i,1)}}
 // Where the bone ends up. Hit: it cracks apart on you. Dodged: it glances off and tumbles away. Short or broken off: it
@@ -288,7 +289,7 @@ function fxDrawLit(){
     boneGlow(bx,by,5+p*5,0.12+p*0.18);
     if(Math.random()<0.3+p*0.5){const a=fr(0,6.3),r=fr(8,14);parts.push({x:bx+Math.cos(a)*r,y:by+Math.sin(a)*r,vx:-Math.cos(a)*r*2.5,vy:-Math.sin(a)*r*2.5,t:0,life:0.35,col:'#b48cff'})}
     drawBone(bx,by,(-0.6-p*0.7)*m.dir,12)}
-  fxo.forEach(f=>{if(f.k==='wake')wakeDraw(f);else if(f.k==='sink')sinkDraw(f);else if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f);else if(f.k==='imp')impDraw(f);else if(f.k==='sbolt')boltDraw(f)});
+  fxo.forEach(f=>{if(f.k==='wake')wakeDraw(f);else if(f.k==='sink')sinkDraw(f);else if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='rvol')rockVolleyDraw(f);else if(f.k==='bola')bolaDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f);else if(f.k==='imp')impDraw(f);else if(f.k==='sbolt')boltDraw(f)});
   fxo.forEach(f=>{
     if(f.k==='bone'){const pos=q=>{const p=Math.min(1,q/f.life);return[f.x0+(f.tx-f.x0)*p,f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*14]};
       const p=Math.min(1,f.t/f.life),[bx,by]=pos(f.t);
@@ -442,6 +443,7 @@ function auraDraw(o){const c=(o||player).atkTip;if(!c)return;const T=c.tier||0,p
 // 2 biggest). No flinch and no white flash on the target (owner: too intrusive). Looks only: nothing here touches rng().
 let impForce=null; // filming and review only: {tier, crit} forces the next hits' size
 function swingKind(a){if(a.shot)return hasBow()?'bow':null; // no bow: the thrown rock has its own dust (rockDraw)
+  if(a.bow&&!hasBow())return null; // no bow: the rock volley and the bola land with their own looks (rockVolley, bolaToss)
   if(a.beam)return a.icon==='rock'?'fist':'dagger'; // Throw Stone puffs, Throwing Knife nicks
   if(!weaponShown())return 'fist';const cw=CLASS_WEAPON[CLS];return cw?cw[0]:'fist'}
 // Your normal hit on this mob: the main attack's average damage with your stats and its armor.
@@ -519,6 +521,38 @@ function rockDraw(f){const p=Math.min(1,f.t/f.fl);
     lx.fillStyle='#14121a';lx.fillRect(x-1,y-1,4,4);lx.fillStyle='#7a7882';lx.fillRect(x,y,2,2);lx.fillStyle='#a8a6b0';lx.fillRect(x,y,1,1);return}
   const q=(f.t-f.fl)/(f.life-f.fl),r=1+Math.round(q*3);lx.globalAlpha=Math.max(0,0.7*(1-q));lx.fillStyle='#a89c84'; // dust where it lands
   lx.fillRect(Math.round(f.tx)-r,Math.round(f.ty)+2,1,1);lx.fillRect(Math.round(f.tx)+r,Math.round(f.ty)+2,1,1);lx.fillRect(Math.round(f.tx),Math.round(f.ty)+1-r,1,1);lx.globalAlpha=1}
+// Volley with no bow (owner, Nov 29): a handful of small stones (3x3, half the Shoot rock) leave his hand a beat apart,
+// arc high over the area and land spread across it, each with a puff of dust and a dot of shadow below it in the air.
+// Looks only: the landing spots use Math.random, never rng(), and the damage is the area's as always.
+const RVOL={n:5,gap:0.035,fl:0.24,arc:9,dust:0.22};
+function rockVolley(gx,gy,r){const x0=player.x+player.dir*7,y0=player.y-12,st=[];
+  for(let i=0;i<RVOL.n;i++){const an=(i/RVOL.n)*Math.PI*2+Math.random()*0.9,d=r*(i?fr(0.25,0.7):0.1);
+    st.push({tx:gx+Math.cos(an)*d,ty:gy+Math.sin(an)*d*0.6,w:i*RVOL.gap,arc:RVOL.arc+fr(-2,2)})}
+  fxo.push({k:'rvol',x0:x0,y0:y0,st:st,t:0,life:RVOL.n*RVOL.gap+RVOL.fl+RVOL.dust})}
+function rockVolleyDraw(f){f.st.forEach(s=>{const e=f.t-s.w;if(e<0)return;
+  if(e<RVOL.fl){const p=e/RVOL.fl,gx=f.x0+(s.tx-f.x0)*p,gyl=(f.y0+12)+(s.ty-(f.y0+12))*p,x=Math.round(f.x0+(s.tx-f.x0)*p),y=Math.round(f.y0+(s.ty-f.y0)*p-Math.sin(Math.PI*p)*s.arc);
+    lx.globalAlpha=0.35;lx.fillStyle='#000';lx.fillRect(Math.round(gx),Math.round(gyl),2,1);lx.globalAlpha=1; // shadow on the ground
+    lx.fillStyle='#14121a';lx.fillRect(x-1,y-1,3,3);lx.fillStyle='#a8a6b0';lx.fillRect(x,y,1,1);return}
+  const q=Math.min(1,(e-RVOL.fl)/RVOL.dust);if(q>=1)return;const r=1+Math.round(q*2),tx=Math.round(s.tx),ty=Math.round(s.ty);
+  lx.globalAlpha=Math.max(0,0.75*(1-q));lx.fillStyle='#a89c84';lx.fillRect(tx-r,ty,1,1);lx.fillRect(tx+r,ty,1,1);lx.fillRect(tx,ty-r,1,1);
+  if(q<0.4){lx.fillStyle='#7a7882';lx.fillRect(tx,ty,1,1)}lx.globalAlpha=1})}
+// Ensnaring Shot with no bow (owner, Nov 29): a thrown bola. Three round weights (3x3: dark ring, light middle) on short
+// tan cords tied in the middle, spinning as it flies to the target. On the hit the weights whip once round the legs and the
+// cord stays wrapped across them (two tan lines, one weight hanging) for as long as the snare lasts. Looks only.
+const BOLA={fl:0.2,arc:4,spin:24,r:5,wrap:0.16};
+function bolaToss(t){fxo.push({k:'bola',m:t,x0:player.x+player.dir*7,y0:player.y-12,t:0,fl:BOLA.fl,life:BOLA.fl+30})}
+function bolaWeight(x,y){lx.fillStyle='#0b0a0f';lx.fillRect(x-1,y-1,3,3);lx.fillStyle='#a8a6b0';lx.fillRect(x,y,1,1)} // 3x3: a dark ring, a light middle
+function bolaCord(x1,y1,x2,y2){const n=Math.max(Math.abs(x2-x1),Math.abs(y2-y1));lx.fillStyle='#c8b07a';
+  for(let i=0;i<=n;i++)lx.fillRect(Math.round(x1+(x2-x1)*i/(n||1)),Math.round(y1+(y2-y1)*i/(n||1)),1,1)}
+function bolaDraw(f){const m=f.m,img=IMG[m.def&&m.def.img],w=(img&&img.w)||12,tx=m.x,ty=m.y-6;
+  if(f.t<f.fl){const p=f.t/f.fl,cx=f.x0+(tx-f.x0)*p,cy=f.y0+(ty-f.y0)*p-Math.sin(Math.PI*p)*BOLA.arc,a0=f.t*BOLA.spin,
+      pts=[0,1,2].map(i=>[Math.round(cx+Math.cos(a0+i*2.094)*BOLA.r),Math.round(cy+Math.sin(a0+i*2.094)*BOLA.r*0.6)]);
+    pts.forEach(q=>bolaCord(Math.round(cx),Math.round(cy),q[0],q[1]));pts.forEach(q=>bolaWeight(q[0],q[1]));return}
+  const e=f.t-f.fl,half=Math.max(3,Math.min(6,Math.round(w*0.3))),x=Math.round(m.x),y=Math.round(m.y);
+  if(e<BOLA.wrap){const p=e/BOLA.wrap,a0=e*BOLA.spin*1.5,rr2=half+1-p*2; // the weights whip round the legs, closing in
+    [0,1,2].forEach(i=>{const qx=Math.round(x+Math.cos(a0+i*2.094)*rr2),qy=Math.round(y-3+Math.sin(a0+i*2.094)*rr2*0.4);bolaCord(x,y-3,qx,qy);bolaWeight(qx,qy)});return}
+  bolaCord(x-half,y-4,x+half,y-4);bolaCord(x-half,y-2,x+half,y-2); // wrapped twice across the legs
+  bolaCord(x+half,y-2,x+half+1,y);bolaWeight(x+half+1,y+1)} // one weight hangs off the end
 // The Bard whistles his songs (owner, Nov 28; no instrument needed). Tiny notes (2x3: a stem and a head, the smallest that
 // still reads as a note) come from his mouth in the song's colour, drift up and fade. Starting a song whistles two notes;
 // while songs play, a single quieter note slips out every few seconds (an idle tune, not a show). Later the notes can grow

@@ -968,7 +968,7 @@ function ui(){
   ctrlEls.forEach(el=>{
     const s=el.dataset.slot==='c'?0:+el.dataset.slot,a=ABI[loadout[s]];
     if(!a)return;
-    el.classList.toggle('lock',L<a.lvl);el.classList.toggle('nomana',L>=a.lvl&&(player.mp<manaCost(a)||(a.bow&&!hasBow())));
+    el.classList.toggle('lock',L<a.lvl);el.classList.toggle('nomana',L>=a.lvl&&player.mp<manaCost(a));
     const own=player.cds[a.id]||0,full=cdFor(a)||1,pct=L<a.lvl?0:Math.max(cdPct,100*own/full);
     const cd=el.querySelector('.cd');if(cd)cd.style.height=pct+'%';
     const ct=el.querySelector('.cdt');if(ct)ct.textContent=own>0.05?Math.ceil(own):'';

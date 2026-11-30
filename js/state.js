@@ -49,14 +49,12 @@ const BANK_SIZE=24;
 const bank=(function(){const d={slots:new Array(BANK_SIZE).fill(null)};try{const v=store.get('ashfen-bank',null);if(v&&v.slots)v.slots.forEach((b,i)=>{if(i<BANK_SIZE&&b&&ITEMS[b.id])d.slots[i]=b})}catch(e){}return d})();
 const saveBank=()=>store.set('ashfen-bank',{v:1,slots:bank.slots});
 const saveInv=()=>store.set(KEY('inv'),{v:1,bags:inv.bags,equip:inv.equip,copper:inv.copper,wear:inv.wear,ench:inv.ench,lv:inv.lv,dust:inv.dust});
-// Starting kit (owner, Nov 28): only the Ranger starts with an item, a frayed no-stat bow, since his arrow skills need one;
-// everyone else starts bare-handed (the Bard whistles his songs). A Ranger with no bow at all (an older save) gets one once.
-const STARTER={ranger:{weapon:'frayedbow'}};
+// Starting kit (owner, Nov 29): everyone starts bare-handed, the Ranger too. Without a bow his bow skills are thrown
+// versions with the same numbers (Shoot a rock, Volley a handful of rocks, Ensnaring Shot a bola; looks in js/anim.js);
+// his first bow switches him to arrows. Rangers who already have the old Frayed Shortbow keep it. STARTER stays (empty)
+// for the sim, which resets to it.
+const STARTER={};
 const hasBow=()=>{const w=inv.equip.weapon;return !!(w&&ITEMS[w]&&ITEMS[w].wt==='bow')};
-(function(){const k=STARTER[CLS];if(!k||store.get(KEY('starter'),0))return;
-  Object.keys(k).forEach(sl=>{const id=k[sl],it=ITEMS[id],own=[inv.equip[sl]].concat(inv.bags.map(b=>b&&b.id)).some(x=>x&&ITEMS[x]&&ITEMS[x].wt===it.wt);
-    if(own)return;if(!inv.equip[sl])inv.equip[sl]=id;else{const i=inv.bags.indexOf(null);if(i>=0)inv.bags[i]={id:id}}});
-  store.set(KEY('starter'),1);saveInv()})();
 const broken=sl=>(inv.wear[sl]||0)>=100;
 const enchMul=e=>1+(e||0)*LOOT.enchStep;           // each step adds a small share of the item's own stats
 const stat=k=>Object.keys(inv.equip).reduce((t,sl)=>t+(broken(sl)?0:(ITEMS[inv.equip[sl]][k]||0)*enchMul(inv.ench[sl])*ilvMul(inv.lv[sl])),0);

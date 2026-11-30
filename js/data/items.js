@@ -76,7 +76,7 @@ const ITEMS={
   // Shaman gear leans INT (balance, Nov 28): all its damage after level 4 is DoTs and the totem (INT), and Cannibalize pays its
   // mana, so its old WIS-heavy spears and armour did little (gear sped its climb least of all 14 classes; end INT ~9 vs ~17 for
   // other casters). Same stat budget per item, INT and WIS swapped; spears now match the caster staff of the same tier.
-  frayedbow:{name:'Frayed Shortbow',slot:'weapon',rar:'common',value:1,cls:'ranger',wt:'bow',look:1,starter:1}, // the Ranger's starting bow: no stats, never drops (owner, Nov 28)
+  frayedbow:{name:'Frayed Shortbow',slot:'weapon',rar:'common',value:1,cls:'ranger',wt:'bow',look:1,starter:1}, // the Ranger's old starting bow (no longer given since v0.243; older saves keep it): no stats, never drops
   hbow:{name:'Hunting Bow',slot:'weapon',rar:'common',str:1,value:8,cls:'ranger',wt:'bow',look:1},
   rjerkin:{name:'Trail Jerkin',slot:'chest',rar:'common',ac:2,str:1,value:10,cls:'ranger'},
   yewbow:{name:'Yew Longbow',slot:'weapon',rar:'uncommon',dex:1,str:3,sta:1,value:40,cls:'ranger',wt:'bow',look:2},
