@@ -37,8 +37,8 @@
   "lane": "animation",
   "note": "Your v0.226 notes, fixed. Attacks: skeletons one sword per frame, Greyfang bite with a wind-up, Old Scar whole, Prior's lantern stays on his arm. Weapons now tilt as clean straight lines (Magician, Warrior, Paladin, Shaman); Paladin mace head tilts all the way, spear tip keeps its shape. Rogue: right stab forward, left dagger reverse grip stabbing down, much slower (0.7 s). Deaths: Gnawbone's head full size, wolves collapse whole with faces down, Greyfang and Old Scar shut jaw and eye, boar fixed, corpse sinks fully.",
   "ask": [
-   "Weapons: do they read as tilted now? The Magician's cast leans the scepter out to 45° (was 20°): too far?",
-   "Biggest scepters (cup and starry orb) had to be redrawn at the 45° tilt: do they still look like themselves?",
+   "Weapons: do they read as tilted now? The Magician's cast leans the scepter out to 45\u00b0 (was 20\u00b0): too far?",
+   "Biggest scepters (cup and starry orb) had to be redrawn at the 45\u00b0 tilt: do they still look like themselves?",
    "Rogue: does the reverse-grip down stab read, and is the new speed right? Once you OK it, Stab goes back to two real hits.",
    "Greyfang's bite: reads now, or should his head lift more like Gnawbone's?",
    "Cleric sideways swat (draft from last round): make it his real attack, or keep the pummel?"
@@ -4427,7 +4427,7 @@
   "date": "2026-11-29",
   "tag": "Character",
   "lane": "animation",
-  "note": "The main dagger now stabs forward. Then the off hand lifts and stabs down at a 45° angle, so the tip lands in the enemy's body, not the ground. He now carries the main dagger in his back hand when standing, so nothing swaps hands. Backstab, Gouge and his other weapon moves use the same forward jab."
+  "note": "The main dagger now stabs forward. Then the off hand lifts and stabs down at a 45\u00b0 angle, so the tip lands in the enemy's body, not the ground. He now carries the main dagger in his back hand when standing, so nothing swaps hands. Backstab, Gouge and his other weapon moves use the same forward jab."
  },
  {
   "file": "v0.237-rogue-stab-slow.gif",
@@ -5082,7 +5082,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Mend → open palm raised upright at the chest (a monk's salute), eyes shut, one slow breath (rises a pixel). 0.8 s, no hit. Instant heal, so the heal still lands on the press. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Mend \u2192 open palm raised upright at the chest (a monk's salute), eyes shut, one slow breath (rises a pixel). 0.8 s, no hit. Instant heal, so the heal still lands on the press. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-flying-kick.gif",
@@ -5091,7 +5091,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Flying Kick → crouch, leap in with the front knee chambered, flying side kick at hip height (the hit, held longest), land low in guard. 0.42 s, one hit. The leap covers ground like the dash. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Flying Kick \u2192 crouch, leap in with the front knee chambered, flying side kick at hip height (the hit, held longest), land low in guard. 0.42 s, one hit. The leap covers ground like the dash. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-tiger-leap.gif",
@@ -5100,7 +5100,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Tiger Leap → same leap, but a flying knee with both hands reaching in like claws (pouncing). 0.42 s, one hit, a little meaner than the plain kick. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Tiger Leap \u2192 same leap, but a flying knee with both hands reaching in like claws (pouncing). 0.42 s, one hit, a little meaner than the plain kick. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-crane-kick.gif",
@@ -5109,7 +5109,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Crane Kick → the flying side kick, then he lands in the crane stance (standing on one leg, knee up, arms spread like wings) as the stun goes off around him. 0.72 s, one hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Crane Kick \u2192 the flying side kick, then he lands in the crane stance (standing on one leg, knee up, arms spread like wings) as the stun goes off around him. 0.72 s, one hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-feign-death.gif",
@@ -5118,7 +5118,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Feign Death → staggers back with an arm flung up, knees go, and he drops flat on his back, head away from the mob (today he just crouches like sitting). Lies there until he moves; then up through the crouch. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Feign Death \u2192 staggers back with an arm flung up, knees go, and he drops flat on his back, head away from the mob (today he just crouches like sitting). Lies there until he moves; then up through the crouch. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-perfect-split.gif",
@@ -5127,7 +5127,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Perfect Split → the same fall; when he stands up he springs straight into an open-palm thrust, which is when the kept mob gets stunned. No damage (stun only). True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Perfect Split \u2192 the same fall; when he stands up he springs straight into an open-palm thrust, which is when the kept mob gets stunned. No damage (stun only). True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-still-water.gif",
@@ -5136,7 +5136,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Still Water → the same fall, but he lies with his hands folded on his chest and breathes slowly (chest rises a pixel every half second) while health comes back. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Still Water \u2192 the same fall, but he lies with his hands folded on his chest and breathes slowly (chest rises a pixel every half second) while health comes back. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-leg-sweep.gif",
@@ -5145,7 +5145,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Leg Sweep → drops low with a hand down, sweeps the front leg along the ground and hooks the ankle (the hit and the stun), back up into guard. 0.38 s, one hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Leg Sweep \u2192 drops low with a hand down, sweeps the front leg along the ground and hooks the ankle (the hit and the stun), back up into guard. 0.38 s, one hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-flurry.gif",
@@ -5154,7 +5154,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Flurry → five quick alternating punches at different heights: front, cross with the scroll, front low, cross high, front. 0.55 s. Mismatch: in the game all five hits land at once on the press; to match this the hits would need beats like Rogue Stab. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Flurry \u2192 five quick alternating punches at different heights: front, cross with the scroll, front low, cross high, front. 0.55 s. Mismatch: in the game all five hits land at once on the press; to match this the hits would need beats like Rogue Stab. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-hundred-fists.gif",
@@ -5163,7 +5163,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Hundred Fists → the front fist alone fires seven even faster punches, every 0.05 s, leaving pale after-image fists so it looks like a hundred. 0.46 s. Same mismatch as Flurry: the seven hits land at once today. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Hundred Fists \u2192 the front fist alone fires seven even faster punches, every 0.05 s, leaving pale after-image fists so it looks like a hundred. 0.46 s. Same mismatch as Flurry: the seven hits land at once today. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-whirling-flurry.gif",
@@ -5172,7 +5172,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Whirling Flurry → he spins, punching the mob in front, then turning to punch behind him, six times (each turn shows a square-on beat). 0.62 s. Six punches spread across nearby mobs like the data; same mismatch: the hits land at once today. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Whirling Flurry \u2192 he spins, punching the mob in front, then turning to punch behind him, six times (each turn shows a square-on beat). 0.62 s. Six punches spread across nearby mobs like the data; same mismatch: the hits land at once today. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-deflect.gif",
@@ -5181,7 +5181,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Deflect → crossed-arm block in front of the face, a circling parry with the front palm, a bat-away with the scroll hand (scroll upright like a baton), then settles in a high guard. 0.6 s, no hit (Deflect deals no damage, so no counter punch). True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Deflect \u2192 crossed-arm block in front of the face, a circling parry with the front palm, a bat-away with the scroll hand (scroll upright like a baton), then settles in a high guard. 0.6 s, no hit (Deflect deals no damage, so no counter punch). True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "file": "v0.243-monk-dragon-strike.gif",
@@ -5190,7 +5190,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Dragon Strike → the long coil (leans back, knee pulled up high, fist cocked at the hip), then a flat-footed push kick at the belly that throws the mob back (the knockback), held longest. 0.5 s, one big hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
+  "note": "Dragon Strike \u2192 the long coil (leans back, knee pulled up high, fist cocked at the hip), then a flat-footed push kick at the belly that throws the mob back (the knockback), held longest. 0.5 s, one big hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game."
  },
  {
   "title": "Monk moves: questions",
@@ -5221,7 +5221,7 @@
    "Casts: I gave the aimed hold (staff tipped at the target) to every spell cast at an enemy, including DoTs, roots, slows, mez, charm and fear. Area spells with no target (Frost Nova, Color Flash) get the raised-high hold. OK?",
    "Empty off hand: casting, the palm sits open on top. Standing, it's a flat palm turned up at the side. Does the standing one read, or should it match the casting one?",
    "Druid's crook: the hook now curls forward on top (it used to curl back behind his head and read as a bent pole), with the glow in the hook. Reads as a shepherd's staff?",
-   "Magician's scepter: straight at 45° on every look now?",
+   "Magician's scepter: straight at 45\u00b0 on every look now?",
    "Bare-handed punches: only the main attack cycles straight, body shot, cross (any class with a shield or off-hand item skips the cross). Other bare-handed abilities still use one plain punch for now. Fine?"
   ],
   "answered": true
@@ -5574,7 +5574,7 @@
    "Greyfang: neck back to normal; the whole wolf rears up and springs in instead. Better? (On the hit his front legs sit tucked under his chest; want them pushed onto your chest?)",
    "Casts: offensive = fast shake, steady hold, fast shake, snap; defensive = raised high, slow steady shake with the glow pulsing in time. Different enough? (The Necromancer clip is a demo: he has no long cast at an enemy today, so Plague is filmed as if it took 2.5 s. Fireball is the real example.)",
    "Off hand while casting: the hand is now one pixel on top of the raised sleeve (crop sheet). Is that the fix you meant?",
-   "Crook: glow now sits on the end of the hook with no hard pixel. On long casts the leaf at the tip lights up bright green (that's the leaf being lit, not a painted pixel). OK, or move the glow just past the leaf into open air? Looks 3–4 also have a small gem inside the hook: keep or remove?",
+   "Crook: glow now sits on the end of the hook with no hard pixel. On long casts the leaf at the tip lights up bright green (that's the leaf being lit, not a painted pixel). OK, or move the glow just past the leaf into open air? Looks 3\u20134 also have a small gem inside the hook: keep or remove?",
    "Punches: robed classes punch with their sleeve, fist bigger on the hit. Warrior, Paladin and Shadow Knight stay bare-armed with the old 2x2 fist. Give them the bigger fist too?",
    "Monk: Crane Kick is now two real hits at half damage each (same total), so both kicks land. OK?"
   ],
@@ -5844,7 +5844,7 @@
   "tag": "Animation: cast hold",
   "file": "v0.257-cast-summon-magician-upright.gif",
   "title": "Magician: Summon Earth, scepter upright for the summon wave",
-  "note": "Left v0.253 (the scepter tilted at 45° while waving), right new: the scepter stands straight up and sways side to side in front of him, like the Necromancer's staff (upright = defensive). His other casts keep the 45° hold."
+  "note": "Left v0.253 (the scepter tilted at 45\u00b0 while waving), right new: the scepter stands straight up and sways side to side in front of him, like the Necromancer's staff (upright = defensive). His other casts keep the 45\u00b0 hold."
  },
  {
   "version": "v0.257",
@@ -5992,7 +5992,7 @@
   "tag": "Animation: cast hold",
   "file": "v0.267-magician-like-necro.gif",
   "title": "Magician: scepter held and cast exactly like the Necromancer's staff",
-  "note": "Left before, right new. Standing: scepter straight up. Summon Earth: raised upright, slow side-to-side wave, upright lift. Elemental Lash: tipped at the target at the Necromancer's angle. Flame Shield (buff): straight up and hold. No 45° tilt anywhere."
+  "note": "Left before, right new. Standing: scepter straight up. Summon Earth: raised upright, slow side-to-side wave, upright lift. Elemental Lash: tipped at the target at the Necromancer's angle. Flame Shield (buff): straight up and hold. No 45\u00b0 tilt anywhere."
  },
  {
   "version": "v0.267",
@@ -6013,5 +6013,14 @@
   "ask": [
    "The Magician now stands, summons, buffs and attacks with his scepter exactly like the Necromancer's staff (no tilt). Right?"
   ]
+ },
+ {
+  "file": "v0.266-showcase-draft4.mp4",
+  "title": "Showcase video draft 4",
+  "version": "v0.266",
+  "date": "2026-11-29",
+  "tag": "Showcase video",
+  "lane": "showcase",
+  "note": "52 s vertical, no music. Group fight on Gnawbone (real bots as multiplayer players) \u2192 Monk alone \u2192 Monk vs wolves \u2192 gear tiers \u2192 horses \u2192 dynamic spells (Magician summon, Frost Bolt, Druid heal, Bard songs) \u2192 group walk \u2192 group on Greyfang, the Bellringer and the Drowned Prior \u2192 Oren's Heart. Malrec held back until his pass."
  }
 ]
