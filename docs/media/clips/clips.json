@@ -5857,6 +5857,27 @@
    "Magician's summon now holds the scepter straight up while it sways. Right?",
    "Death soul (take B): should other players' souls look as faint as the draft (40% see-through, no ground light), or dimmer or brighter?",
    "Attack timing is now on for everyone. Do enemies next (same long wind-up, fast strike, short beat)?"
+  ],
+  "answered": true
+ },
+ {
+  "file": "v0.260-cast-summon-magician-upright.gif",
+  "title": "Magician: Summon Earth, scepter upright the whole way",
+  "version": "v0.260",
+  "date": "2026-11-29",
+  "tag": "Animation: cast hold",
+  "lane": "animation",
+  "note": "Left v0.259, right new: the scepter now stays straight up from the raise, through the side-to-side wave, into the lift with the flare and back down, like the Necromancer's staff. His offensive casts keep the tilted hold."
+ },
+ {
+  "title": "Art round v0.260: question",
+  "version": "v0.260",
+  "date": "2026-11-29",
+  "tag": "Animation",
+  "lane": "animation",
+  "note": "Answer in chat.",
+  "ask": [
+   "Magician's summon: scepter upright the whole way now, like the Necromancer. Right?"
   ]
  }
 ]

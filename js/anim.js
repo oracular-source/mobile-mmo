@@ -411,7 +411,7 @@ function poseHits(cls,k,T){const d=PLAYER15[cls],h=d&&d.hit&&d.hit[k];if(!h)retu
 // grows with the cast time), another fast burst near the end, then the snap. Area spells with no target (Frost Nova, Color
 // Flash) are offensive too: the same aimed hold, pointed the way you face.
 const CASTD={raise:0.07,hold:[0.12,0.18,0.24],rel:0.11,follow:0.09,def:0.4,fast:0.06,wave:0.35,burst:0.36,burstQ:0.3}; // seconds (burstQ: a burst is at most this share of a short cast)
-const CX_HOLD={high:[1,2],aim:[3,4],wave:[7,6],up:2}; // wave: frames 7/6 (the Magician's scepter upright, v0.257)
+const CX_HOLD={high:[1,2],aim:[3,4],wave:[7,6],up:2,sumUp:8,sumRaise:9}; // wave: frames 7/6 (the Magician's scepter upright, v0.257)
 // Offensive = cast at an enemy, a bolt, or anything that hurts or holds monsters with no target (area spells, a pet
 // blowing up, a venom totem); everything else (heals, buffs, summons, a decoy, blink, gate) goes high.
 const CAST_OFF_KINDS={nuke:1,dot:1,root:1,snare:1,slow:1,stun:1,cleave:1,lifetap:1,detonate:1,fear:1,mez:1,charm:1,taunt:1,ground:1,trap:1,mark:1};
@@ -438,7 +438,7 @@ function castHoldPf(id,pf,wid,emptyOff){const F=typeof CAST_HOLD_FRAMES!=='undef
 // Which frame while charging (e: seconds in, L: the whole cast time): the raise for its first moment, then by kind.
 // Defensive: high A / high B swapping slowly (a summon: swapping fast). Offensive: a fast aim A / aim B burst, aim A held steady, a fast burst to
 // finish (each burst 0.36 s, or 30% of a short cast: short casts are shake-hold-shake squeezed together).
-function castHoldFrame(e,L,aimed,su){if(e<CASTD.raise)return 0;const t=e-CASTD.raise;
+function castHoldFrame(e,L,aimed,su){if(e<CASTD.raise)return su===1?CX_HOLD.sumRaise:0;const t=e-CASTD.raise;
   if(!aimed){if(su===2)return CX_HOLD.up; // a buff: straight up and held
     if(su)return CX_HOLD.wave[Math.floor(t/CASTD.wave)%2]; // a summon: the slow side-to-side wave in front of the body
     return CX_HOLD.high[Math.floor(t/CASTD.def)%2]} // a heal: the slow up-and-down shake
@@ -448,9 +448,10 @@ function castHoldFrame(e,L,aimed,su){if(e<CASTD.raise)return 0;const t=e-CASTD.r
 function castPulse(e){const t=Math.max(0,e-CASTD.raise),D=CASTD.def;return 0.65+0.35*(0.5-0.5*Math.cos(Math.PI*(t-D/2)/D))}
 // The pose when a spell goes off (yours, or another player's from what they sent: js/net.js). A cast-time spell has held
 // through its bar, so it goes straight to the release.
-function castHoldPose(a,inst,aimed,tier,col,bolt,sum){bolt=bolt!=null?!!bolt:isSpellBolt(a);sum=sum!=null?+sum||0:castSu(a);const rf=aimed?(inst?3:5):2,h=CASTD.hold[tier||0],cd={a:a,col:col||a&&a.col,tier:tier||0,bolt:bolt,aimed:aimed,su:sum,r:0};
-  if(!inst)return{k:'cx',t0:time,T:[CASTD.rel,CASTD.follow],fi:[rf,0],rel:0,cd:cd};
-  cd.r=CASTD.raise+h;return{k:'cx',t0:time,T:[CASTD.raise,h,CASTD.rel,CASTD.follow],fi:[0,-1,rf,0],rel:CASTD.raise+h,cd:cd}}
+function castHoldPose(a,inst,aimed,tier,col,bolt,sum){bolt=bolt!=null?!!bolt:isSpellBolt(a);sum=sum!=null?+sum||0:castSu(a);const rf=aimed?(inst?3:5):sum===1?CX_HOLD.sumUp:2,h=CASTD.hold[tier||0],cd={a:a,col:col||a&&a.col,tier:tier||0,bolt:bolt,aimed:aimed,su:sum,r:0};
+  const r0=sum===1?CX_HOLD.sumRaise:0; // a summon raises and lowers with its own upright frames (the Magician's scepter)
+  if(!inst)return{k:'cx',t0:time,T:[CASTD.rel,CASTD.follow],fi:[rf,r0],rel:0,cd:cd};
+  cd.r=CASTD.raise+h;return{k:'cx',t0:time,T:[CASTD.raise,h,CASTD.rel,CASTD.follow],fi:[r0,-1,rf,r0],rel:CASTD.raise+h,cd:cd}}
 function castPose(a,P){if(!P.cx)return false;player.pose=castHoldPose(a,!(a.cast>0),castAimed(a),glowTier(a));player.flash=null;return true}
 // A pose frame from a frame list (fi, -1 = the living hold) or null when it is over. o: you or another player.
 function cxFrame(o,P){const p=o.pose,T=p.T;let e=time-p.t0,i=0;if(e<0)return null;

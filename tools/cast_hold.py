@@ -10,6 +10,9 @@
 #   5 snap     the arm one row lower and the staff pointed further down at the target (CAST_SNAP): a long hostile cast's release
 #   6 wave B   high A with the staff hand and staff one pixel forward (away from the body): high A / wave B swap slowly = a
 #              summon's side-to-side wave, always in front of the body (owner, Nov 29; replaces v0.249's quick up-and-down)
+#   9 sum raise the raise again with CAST_WAVE's angle: a summon starts and ends upright too
+#   8 sum up   high B again, its own frame so a summon's release (staff lifted up with the flare) keeps CAST_WAVE's angle:
+#              the Magician's scepter stays upright from the wave into the lift (owner, Nov 29)
 #   7 wave A   high A again, but its own frame so the summon wave can hold the weapon straight up (CAST_WAVE): the Magician's
 #              scepter stands upright while he summons, like the Necromancer's staff (owner, Nov 29: upright = defensive)
 # Sets: p = staff in hand, e = no weapon (the staff hand an open palm, fingers up; palm pushed forward on the aim frames).
@@ -67,7 +70,7 @@ def mag(fr,idle,openh):
 def frames(id,openh):
     idle=PD.D[id]['idle'];gl=PD.GLOW[id];L=lambda n,hd:lift(idle,gl,n,hd,openh)
     a=L(3,2)
-    fr=[L(2,1),a,L(4,2),a,nudge(a,1),L(2,2),nudge(a,1),a]
+    fr=[L(2,1),a,L(4,2),a,nudge(a,1),L(2,2),nudge(a,1),a,L(4,2),L(2,1)]
     if id=='magician':fr=[mag(f,idle,openh) for f in fr]
     return fr
 # Angles, degrees clockwise from straight up, on the clean steps js/render.js tiltRows draws (27 = 1:2, 45 = 1:1).
@@ -77,7 +80,7 @@ CAST_AIM={'magician':63}
 CAST_SNAP={'magician':90}
 CAST_WAVE={'magician':0}   # the summon wave (frames 6-7): scepter straight up
 def angles(id):
-    h=CAST_HOLD.get(id,0);a=CAST_AIM.get(id,27);w=CAST_WAVE.get(id,h);return [h,h,h,a,a,CAST_SNAP.get(id,45),w,w]
+    h=CAST_HOLD.get(id,0);a=CAST_AIM.get(id,27);w=CAST_WAVE.get(id,h);return [h,h,h,a,a,CAST_SNAP.get(id,45),w,w,w,w]
 # The standing off hand, empty: the knob of a fist under the sleeve opens into a flat palm turned up (two skin pixels side
 # by side on top of the hand row), so it never reads as gripping anything.
 def stand_open(rows):
@@ -95,7 +98,7 @@ def open_hand(rows,push):
     tip=(12,fy-1) if push else (11,fy-1)
     return [''.join(r) for r in g],tip
 def bare(id,openh):
-    fr=frames(id,openh);fr[4]=fr[3];fr[6]=fr[1];fr[7]=fr[1]   # aim B is the palm pulled back (below), not a nudged staff; wave B = high A, palm a pixel forward
+    fr=frames(id,openh);fr[4]=fr[3];fr[6]=fr[1];fr[7]=fr[1];fr[8]=fr[2];fr[9]=fr[0]   # aim B is the palm pulled back (below), not a nudged staff; wave B = high A, palm a pixel forward
     out=[open_hand(PF.cut(id,r)[0],i in (3,5,6)) for i,r in enumerate(fr)]
     r4,t4=open_hand(PF.cut(id,fr[3])[0],False)   # aim B: the palm a pixel back from aim A, fingers up
     out[4]=(r4,t4)
@@ -113,14 +116,14 @@ def build():
         e,epg=bare(id,False);eo,_=bare(id,True)
         idle=PF.cut(id,PD.D[id]['idle'])[0];hang=PF.hang(id,idle)[0]
         st=lambda r:[PF.grid(stand_open(x)) for x in (r,PF.step(r,0),PF.step(r,1))]
-        out[id]={'x':[mid]*8,'pg':pg,'epg':epg,'p':[PF.grid(r) for r,_ in cs],'po':[PF.grid(r) for r,_ in co],'e':e,'eo':eo,
+        out[id]={'x':[mid]*10,'pg':pg,'epg':epg,'p':[PF.grid(r) for r,_ in cs],'po':[PF.grid(r) for r,_ in co],'e':e,'eo':eo,
                  'so':st(idle),'eso':st(hang)}
     return out
 if __name__=='__main__':
     os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
     d=build()
     txt=('// Cast hold frames (written by tools/cast_hold.py). Per robe caster, pose cx: 0 raise, 1 high A, 2 high B, 3 aim A,\n'
-         '// 4 aim B, 5 snap, 6 wave B, 7 wave A (15x18 bodies drawn pixel by pixel). p = staff in hand, e = no weapon (open palm); po / eo = the same\n'
+         '// 4 aim B, 5 snap, 6 wave B, 7 wave A, 8 summon lift, 9 summon raise (15x18 bodies drawn pixel by pixel). p = staff in hand, e = no weapon (open palm); po / eo = the same\n'
          '// with an empty off hand (palm open on top); so / eso = standing and walking (s, a, b) with the empty off hand open.\n'
          '// x = anchor column, pg = [grip x, grip y, angle] (staff), epg = [x, y] of the open hand (where the glow sits).\n'
          'const CAST_HOLD_FRAMES={\n'+',\n'.join('  %s:%s'%(k,json.dumps(v,separators=(',',':'))) for k,v in d.items())+'\n};\n')
