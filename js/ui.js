@@ -310,7 +310,7 @@ function renderSettings(){
     (document.body.classList.contains('mouse')?grp('Keyboard &amp; mouse')+'<ul class="keys">'+
       [['W A S D / arrows','walk'],['Spell keys','cast the spell in that slot (1 – 8 unless changed below)'],['Tab / Shift+Tab','next / previous target'],
        ['Click','target an enemy, talk, use (like a tap)'],['Click and drag','steer (Movement: Joystick or Hold)'],
-       ['Mouse wheel','zoom in and out'],['C','character and bags'],['M','map'],['Esc','close a window, or drop your target']]
+       ['Mouse wheel','zoom in and out'],['C','character and bags'],['M','map'],['Z','sit / stand'],['Esc','close a window, or drop your target']]
       .map(([k,v])=>'<li><b>'+k+'</b> '+v+'</li>').join('')+'</ul><p class="hint">Want to click the ground to walk? Set Movement to Tap to walk.</p>'+spellKeysHTML():'')+
     grp('Game')+
     '<button class="go" id="chgcls" style="margin:2px 0 6px">Change class</button>'+
