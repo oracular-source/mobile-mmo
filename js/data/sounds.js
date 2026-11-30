@@ -108,6 +108,25 @@ const SOUNDS={
     {wave:'impulse',hit:0.004,at:0.42,p:0.65,modes:[[1300,12,0.07,0.5],[2200,14,0.05,0.3]]},
     {wave:'impulse',hit:0.005,at:0.47,modes:[[600,10,0.07,0.55],[1100,12,0.05,0.35]]},
     {wave:'noise',bp:600,q:1.2,dur:0.06,vol:0.3,at:0.47}]}
+  ,
+  // ---- "Aware" ding drafts (owner, Nov 29: a spidey-sense ding when a monster notices you, the same everywhere in the
+  // game, a little unnatural, faint but not too faint). Not played by the game yet: four takes for the showcase.
+  // A: glass ping, two soft notes a fifth apart, rising.
+  aware_a:{vol:0.25,rev:0.12,max:1,gap:0.8,jit:0,layers:[
+    {wave:'sine',f0:1319,dur:0.3,att:0.004,vol:0.35},{wave:'sine',f0:2637,dur:0.12,att:0.003,vol:0.05},
+    {wave:'sine',f0:1976,dur:0.45,att:0.004,vol:0.35,at:0.07},{wave:'sine',f0:3951,dur:0.15,att:0.003,vol:0.04,at:0.07}]},
+  // B: one bell note made of two tones a few Hz apart, so it shimmers and wavers (the "unnatural" part).
+  aware_b:{vol:0.29,rev:0.12,max:1,gap:0.8,jit:0,layers:[
+    {wave:'sine',f0:1568,dur:0.7,att:0.003,vol:0.3},{wave:'sine',f0:1575,dur:0.7,att:0.003,vol:0.3},
+    {wave:'sine',f0:3940,dur:0.25,att:0.002,vol:0.05}]},
+  // C: a backwards swell: a soft tone and a breath fade IN and then cut off, like a sound played in reverse.
+  aware_c:{vol:0.23,rev:0.15,max:1,gap:0.8,jit:0,layers:[
+    {wave:'sine',f0:1175,dur:0.04,att:0.32,vol:0.4,vib:[6,15]},{wave:'sine',f0:1760,dur:0.04,att:0.32,vol:0.2},
+    {wave:'noise',bp:2500,q:4,dur:0.03,att:0.3,vol:0.25}]},
+  // D: two quick notes falling, an "uh-oh", with a faint glassy tail.
+  aware_d:{vol:0.31,rev:0.12,max:1,gap:0.8,jit:0,layers:[
+    {wave:'triangle',f0:1760,dur:0.1,att:0.003,vol:0.4},
+    {wave:'triangle',f0:1319,dur:0.35,att:0.003,vol:0.4,at:0.1},{wave:'sine',f0:2637,dur:0.25,att:0.003,vol:0.06,at:0.1}]}
 };
 // Other players' sounds (owner, Nov 29: faint when close is right): quieter, muffled, and only within range.
 const OTHERS={vol:0.25,lp:900,range:6*16};

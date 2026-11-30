@@ -33,7 +33,7 @@ function sfxCurve(drive){const k=drive.toFixed(1);if(sfxCurves[k])return sfxCurv
 // vol, hp/bp/lp filters (optional sweep to hp1/bp1/lp1 over fdur, q), drive = soft distortion, modes = ringing
 // filters [freq, Q, decay s, gain] that the source strikes (the "material": steel, wood, bone).
 function sfxLayer(ctx,nb,L,t0,pitch,vol,out){
-  const dur=L.dur||(L.hit||0.003)+0.002,t1=t0+dur,isN=L.wave==='noise'||L.wave==='impulse';
+  const dur=L.dur||(L.hit||0.003)+0.002,t1=t0+(L.att||0)+dur,isN=L.wave==='noise'||L.wave==='impulse';
   let s;if(isN){s=ctx.createBufferSource();s.buffer=nb;s.loop=true;s.start(t0,Math.random()*0.9)}
   else{s=ctx.createOscillator();s.type=L.wave;s.frequency.setValueAtTime(L.f0*pitch,t0);if(L.f1)s.frequency.exponentialRampToValueAtTime(Math.max(20,L.f1*pitch),t0+(L.drop||dur));if(L.detune)s.detune.value=L.detune;s.start(t0)}
   const env=(g,peak,att,dec)=>{g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(Math.max(0.0002,peak),t0+att);g.gain.exponentialRampToValueAtTime(0.0001,t0+att+dec)};

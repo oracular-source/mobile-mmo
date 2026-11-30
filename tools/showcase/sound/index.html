@@ -29,9 +29,27 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
 <div class="band">
-<p class="tag">Sound chat · monster sounds, round 1 · v0.268 · Nov 29</p>
-<h1>Monsters: round 1</h1>
-<p>Rats, wolves and skeletons now make a sound when they <b>notice you</b> (heard even off-screen, a little quieter far away) and when they <b>die</b>. One voice per family; bigger ones play it lower. Every other monster stays silent until its family's turn.</p>
+<p class="tag">Sound chat · warning ding drafts · Nov 29</p>
+<h1>Warning ding: pick one</h1>
+<p>One sound, the same everywhere in the game, that means <b>something just noticed you and is coming</b>. It plays on top of the monster's own voice. Faint, but clear enough to catch. Four takes:</p>
+<div class="board">
+<button data-s="aware_a">A: glass ping<small>two soft notes rising</small></button>
+<button data-s="aware_b">B: shimmer bell<small>one note that wavers</small></button>
+<button data-s="aware_c">C: backwards swell<small>fades in, then cuts</small></button>
+<button data-s="aware_d">D: uh-oh<small>two notes falling</small></button>
+</div>
+<p class="note">With a monster: the ding, then the monster's voice right after.</p>
+<div class="board">
+<button data-run="ra">A + rat</button><button data-run="rb">B + rat</button><button data-run="rc">C + rat</button><button data-run="rd">D + rat</button>
+<button data-run="wa">A + wolf</button><button data-run="wb">B + wolf</button><button data-run="wc">C + wolf</button><button data-run="wd">D + wolf</button>
+</div>
+<div class="ask"><b>Questions</b>
+<ol>
+<li>Which take: A, B, C or D (or mix two, e.g. "B but rising like A")?</li>
+<li>Level: right, quieter, or louder?</li>
+</ol></div>
+<h2>Monsters: round 1 (approved, in the game since v0.268)</h2>
+<p>Rats, wolves and skeletons make a sound when they <b>notice you</b> (heard even off-screen, a little quieter far away) and when they <b>die</b>. One voice per family; bigger ones play it lower. Every other monster stays silent until its family's turn.</p>
 <h2>Noticing you</h2>
 <div class="board">
 <button data-s="notice_rat">Rat<small>two quick squeaks</small></button>
@@ -61,13 +79,7 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 <button data-s="hurt">Getting hit<small>muffled thud</small></button>
 </div>
 
-<div class="ask"><b>Questions</b>
-<ol>
-<li>Do the rat, wolf and skeleton each sound like that animal when it spots you?</li>
-<li>Are the deaths clear but not too much, given you'll hear them on every kill?</li>
-<li>Do the bigger ones (Gnawbone, Greyfang) sound big enough, or should named monsters get their own sound?</li>
-<li>Still to check from last round: blunt hit and blunt crit after the final pass, still good?</li>
-</ol></div>
+
 <p class="note">Next after your notes: the other families (beetles, boar, corpse and Weeping Bride, cultists, wisps), then loot, then spell casts, then each ability's own hit. Also fixed: other players' hits near you were silent since round 2; they now play faint again.</p>
 </div>
 <script>window.sfxNoTap=true;var settings={sound:true,sfxVol:80},player={x:0,y:0};</script>
@@ -80,6 +92,14 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
   const lit=async(b,ms)=>{b.classList.add('on');await wait(ms);b.classList.remove('on')};
   const go=async()=>{await ready;audioWake();for(let i=0;i<10&&actx.state!=='running';i++)await wait(50)};
   const runs={
+    ra:async()=>{sfx('aware_a');await wait(80);sfx('notice_rat')},
+    wa:async()=>{sfx('aware_a');await wait(80);sfx('notice_wolf')},
+    rb:async()=>{sfx('aware_b');await wait(80);sfx('notice_rat')},
+    wb:async()=>{sfx('aware_b');await wait(80);sfx('notice_wolf')},
+    rc:async()=>{sfx('aware_c');await wait(300);sfx('notice_rat')},
+    wc:async()=>{sfx('aware_c');await wait(300);sfx('notice_wolf')},
+    rd:async()=>{sfx('aware_d');await wait(80);sfx('notice_rat')},
+    wd:async()=>{sfx('aware_d');await wait(80);sfx('notice_wolf')},
     fight:async()=>{sfx('notice_rat');await wait(900);for(let i=0;i<3;i++){sfx('hit_blade');await wait(i==1?300:700);if(i==1){sfx('hurt');await wait(400)}}sfx('die_rat')},
     pack:async()=>{sfx('notice_wolf');await wait(1000);sfx('hit_blunt');await wait(700);sfx('crit_blunt');await wait(250);sfx('die_wolf')},
     

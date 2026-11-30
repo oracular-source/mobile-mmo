@@ -1,7 +1,7 @@
 # Renders every sound in js/data/sounds.js offline (headless Chrome, OfflineAudioContext) and measures it, so sounds
 # can be kept apart without listening (Claude can't hear). Rule in docs/research/sound-design.md.
 # Usage: python3 tools/sound_measure.py [name ...]   (no names = every sound)
-# Prints per sound: loudness (RMS of the first 0.25 s, dB), spectral centre (Hz), energy share per band
+# Prints per sound: loudness (RMS of the first 0.25 s, dB), peak (loudest 50 ms, dB), spectral centre (Hz), energy share per band
 # (<300 Hz, 300-1k, 1k-3k, >3k), length to -40 dB, and the closest other sound by band shape.
 import json, os, sys
 import numpy as np
@@ -27,7 +27,9 @@ def measure(x):
     f = np.fft.rfftfreq(len(x), 1 / SR)
     tot = spec.sum() + 1e-12
     bands = [spec[f < 300].sum(), spec[(f >= 300) & (f < 1000)].sum(), spec[(f >= 1000) & (f < 3000)].sum(), spec[f >= 3000].sum()]
-    return {"db": 20 * np.log10(rms), "centre": float((spec * f).sum() / tot), "bands": [b / tot for b in bands], "len": length}
+    w = int(SR * 0.05)  # loudest 50 ms: fair for sounds that swell in (a backwards swell is quiet at the start)
+    pk = max(np.sqrt(np.mean(x[i:i + w] ** 2)) for i in range(0, max(1, len(x) - w), w // 2)) + 1e-12
+    return {"db": 20 * np.log10(rms), "pk": 20 * np.log10(pk), "centre": float((spec * f).sum() / tot), "bands": [b / tot for b in bands], "len": length}
 
 
 def main():
@@ -45,13 +47,13 @@ def main():
         data = pg.evaluate(JS, allnames)
         br.close()
     m = {n: measure(data[n]) for n in allnames}
-    print(f"{'sound':14} {'dB':>6} {'centre':>7}  <300  .3-1k  1-3k  >3k   len  closest")
+    print(f"{'sound':14} {'dB':>6} {'peak':>6} {'centre':>7}  <300  .3-1k  1-3k  >3k   len  closest")
     for n in names:
         a = m[n]
         near = min((o for o in allnames if o != n), key=lambda o: np.abs(np.array(m[o]["bands"]) - a["bands"]).sum() + abs(np.log(m[o]["centre"] / a["centre"])))
         d = np.abs(np.array(m[near]["bands"]) - a["bands"]).sum()
         b = a["bands"]
-        print(f"{n:14} {a['db']:6.1f} {a['centre']:7.0f}  {b[0]:.2f}  {b[1]:.2f}  {b[2]:.2f}  {b[3]:.2f}  {a['len']:.2f}  {near} (diff {d:.2f})")
+        print(f"{n:14} {a['db']:6.1f} {a['pk']:6.1f} {a['centre']:7.0f}  {b[0]:.2f}  {b[1]:.2f}  {b[2]:.2f}  {b[3]:.2f}  {a['len']:.2f}  {near} (diff {d:.2f})")
 
 
 if __name__ == "__main__":
