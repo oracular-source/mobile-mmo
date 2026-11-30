@@ -61,3 +61,20 @@ lst = os.path.join(OUT, 'list.txt'); open(lst, 'w').write(''.join("file '%s'\n" 
 dst = '/tmp/d4/showcase-draft4.mp4'
 run(['-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', dst])
 print(dst, subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', dst], capture_output=True, text=True).stdout.strip(), 's')
+
+# Music back on (owner, Nov 29 late: "bring the music back, just the one that we have"): the teaser soundtrack from tools/teaser/music.py,
+# drum hits on the cuts and the heartbeat under the fights.
+import json, sys
+FIGHTS = {'g_gnawbone', 's_monk_wolves', 'g_greyfang', 'g_bellringer', 'g_prior'}
+t = 0.0; cuts = []; fights = []
+for p in parts:
+    d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
+    if t > 0: cuts.append(round(t, 3))
+    if any(p.endswith('_%s.mp4' % f) for f in FIGHTS): fights.append([round(t, 3), round(t + d, 3)])
+    t += d
+wav = os.path.join(OUT, 'music.wav')
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'music.py'),
+                json.dumps({'total': t, 'cuts': cuts, 'fights': fights}), wav], check=True)
+withm = '/tmp/d4/showcase-draft4-music.mp4'
+run(['-i', dst, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', withm])
+print(withm)
