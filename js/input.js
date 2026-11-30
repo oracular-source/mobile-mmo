@@ -62,7 +62,7 @@ function tapWorld(clientX,clientY,targetOnly){
   mobs.forEach(m=>{if(m.dead)return;const img=IMG[m.def.img];const d=Math.hypot(wx-m.x,wy-(m.y-img.h/2));if(d<Math.max(12,img.h*0.8)&&d<bd){bd=d;best=m}});
   // Another player (multiplayer): tapping them picks them for your heals (tap again to heal yourself). Your enemy target stays.
   {const pa=peerAt(wx,wy,11);if(pa&&pa.d<bd){allyToggle(pa.p.id);return}}
-  if(best){switchTarget(best);if(settings.tapCast&&!(best.mez>0)&&!best.ccHold)castSlot(0);return} // tapping a mob you slept or rooted only targets it
+  if(best){switchTarget(best);if(settings.tapCast&&!(best.mez>0)&&!(best.root>0&&!settings.autoRoot))castSlot(0);return} // tapping a sleeping mob (or a rooted one, with Auto on roots off) only targets it
   if(!targetOnly&&tapSummon(wx,wy))return; // the throne or bone pile, when you're standing at it
   if(targetOnly)return; // second finger missed: don't walk, the joystick is steering
   if(settings.move!=='tap')return; // only tap-to-walk walks on a ground tap

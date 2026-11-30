@@ -281,6 +281,7 @@ function renderSettings(){
     grp('Combat')+
     seg('Tap an enemy (1st hit)','tapCast',[['true','Target + cast'],['false','Target only']])+
     seg('Keep casting (Auto)','autoCast',[['true','On'],['false','Off']])+
+    seg('Auto on rooted mobs','autoRoot',[['true','Hit them'],['false','Wait']])+ // owner (Nov 29): a hit can break a root (1 in 4), so players pick; sleeping mobs always wait
     grp('Display')+
     seg('Zoom (or pinch)','zoom',[[160,'Near'],[999,'Far']])+
     seg('Minimap','minimap',[['true','On'],['false','Off']])+
