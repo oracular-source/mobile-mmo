@@ -5,6 +5,16 @@ const cv=$('c'),cx=cv.getContext('2d');
 // The world draws straight onto the screen canvas, scaled up by whole steps (v0.45). It used to draw on a small
 // low-res canvas that was then blown up, which made the camera move in whole game pixels: diagonal walking stair-stepped.
 const lx=cx;
+// Owner's Windows Firefox (Nov 29, graphics check page): off-screen canvases 256 px and up lose everything drawn on them with
+// fillRect/drawImage (they read back 0,0,0,0), only putImageData survives; WebGL is unavailable there too. That's Firefox
+// moving big canvases onto a graphics card path that fails silently, and it painted the ground, lights and minimap black.
+// Test once; if a 256 px fill doesn't stick, every canvas made from here on asks for willReadFrequently, which keeps it on the
+// plain (CPU) path. The screen canvas above is already made and stays as it was. Chrome, Edge and phones pass and change nothing.
+let softCanvas=false;
+try{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+  g.fillStyle='#3a7f1c';g.fillRect(0,0,256,256);if(g.getImageData(128,128,1,1).data[3]===0)softCanvas=true}catch(e){}
+if(softCanvas){const gc=HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext=function(t,o){if(t==='2d'&&this!==cv)o=Object.assign({willReadFrequently:true},o);return gc.call(this,t,o)}}
 // Can this browser read canvas pixels back? Firefox with fingerprinting protection (resistFingerprinting, or a canvas-blocking
 // add-on) hands back blank or scrambled pixels from getImageData, which painted the ground black (owner, Nov 29). So nothing
 // that matters may depend on reading pixels back; where something still reads them, it checks this first and has a fallback.
