@@ -6,13 +6,119 @@
    "date": "2026-11-30",
    "lane": "animation",
    "tag": "Animation: front/back views",
+   "version": "v0.304",
+   "file": "v0.302-ns-ingame.gif",
+   "title": "In the game: wolf and rat turning",
+   "note": "Live now: a blight wolf (Wolfwood) and a grave rat (graveyard) walking down then up in the real game. Every wolf, boar, rat and beetle turns like this; fights stay side-on.",
+   "ask": [
+    "Look right in the game? (try it on your phone)"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: front/back views",
+   "version": "v0.304",
+   "file": "v0.302-ns2-wolf.gif",
+   "title": "Blight wolf: slimmer front and back",
+   "note": "Your note: way thicker than he looks. Now 2 px narrower, legs closer, lean like the side view.",
+   "ask": [
+    "Lean enough now?"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: front/back views",
+   "version": "v0.304",
+   "file": "v0.302-ns2-oldscar.gif",
+   "title": "Old Scar: slimmer too",
+   "note": "Same slimmer body; blind eye, scars and notched ear moved to fit."
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: front/back views",
+   "version": "v0.304",
+   "file": "v0.302-ns2-gnawbone.gif",
+   "title": "Gnawbone: tail swings, cleaned up",
+   "note": "Your note: tail didn't move and looked messy. One clean tail curling once round one clean bone; the whole tail swings as he walks (root still, curl and bone swing most).",
+   "ask": [
+    "Tail better?"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: front/back views",
+   "version": "v0.304",
+   "file": "v0.302-ns2-bigrat.gif",
+   "title": "Big tunnel rat and Pale Rat: tail swings",
+   "note": "Their tail was stiff too: now it swings from behind, and a tail tip peeks out and sways from the front."
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: front/back views",
+   "version": "v0.304",
+   "file": "v0.302-ns2-ratturn.gif",
+   "title": "Gnawbone turning (new tail)",
+   "note": "The loop again with the swinging tail."
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: front/back views",
+   "version": "v0.304",
+   "file": "v0.302-ns2-smallrats.gif",
+   "title": "Small rats: smaller ears",
+   "note": "Your note: ears as big as Gnawbone's. Now one pink pixel each, front and back.",
+   "ask": [
+    "Ears right now?"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: front/back views",
+   "version": "v0.304",
+   "file": "v0.302-ns2-smallratturn.gif",
+   "title": "Grave rat turning (small ears)",
+   "note": "The loop again with the smaller ears."
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: front/back views",
+   "version": "v0.304",
+   "file": "v0.302-ns2-beetle.gif",
+   "title": "Mire beetle: pincers",
+   "note": "Your note: pincers didn't read. Clear mandibles hooking inward from the front; a small pincer added to the side view too."
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: front/back views",
+   "version": "v0.304",
+   "file": "v0.302-ns2-ironshell.gif",
+   "title": "Ironshell: pincers, side and front",
+   "note": "A hooked pincer now sticks out the front of his head from the side (the in-game look), and thick pale-tipped mandibles from the front.",
+   "ask": [
+    "Pincers read now?"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: front/back views",
    "version": "v0.297",
    "file": "v0.292-ns-wolf.gif",
    "title": "Blight wolf: side, front, back",
    "note": "New draft. Walking toward you: tall ears, red eyes, long muzzle with a dark nose, bared teeth. Walking away: ear tips, a darker spine, the blight patch, a dark tail swinging behind the hips. Not in the game yet.",
    "ask": [
     "From the front, keep the bared teeth under the nose?"
-   ]
+   ],
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -24,7 +130,8 @@
    "note": "Same body as the blight wolf in his browner coat. From the front: milky blind eye with a scar through it, notched ear. From behind: the long scar across his flank.",
    "ask": [
     "Is the blind eye clear enough from the front?"
-   ]
+   ],
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -36,7 +143,8 @@
    "note": "Bigger than the blight wolf. From the front: big pale ruff, ice-blue eyes in a dark mask, snarl. From behind: dark saddle running into a dark tail, the two arrows in his side.",
    "ask": [
     "Is the ruff enough to tell him apart from the front? (the arrows only show small from the front)"
-   ]
+   ],
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -49,7 +157,8 @@
    "ask": [
     "Tusks long enough from the front, or stick out past the cheeks?",
     "From behind: keep the little waist between shoulders and rump, or one smooth barrel?"
-   ]
+   ],
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -62,7 +171,8 @@
    "ask": [
     "From behind, does his head over the hump read, or look like a sack?",
     "Keep his tail curled round the bone by his hip from behind?"
-   ]
+   ],
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -74,7 +184,8 @@
    "note": "Same drawing, two coats: shaggy spikes, mangy patch, long yellow teeth from the front; round rump and bare pink tail from behind.",
    "ask": [
     "Do they read as rats both ways?"
-   ]
+   ],
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -86,7 +197,8 @@
    "note": "Your side view untouched. From the front: pink ears, red eyes, nose pointing at you. From behind: big round ears, rump, tail swinging between the back feet.",
    "ask": [
     "Front and back read as rats? Big round ears from behind OK, or smaller?"
-   ]
+   ],
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -98,7 +210,8 @@
    "note": "From the front: head, red eyes and pincers with the shell dome behind, feelers rising over the shell. From behind: the round shell with its split down the middle. Legs scuttle in sets of three.",
    "ask": [
     "Feelers rising over the shell from the front: keep?"
-   ]
+   ],
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -110,7 +223,8 @@
    "note": "Same build as the mire beetle, bigger, cracked mossy shell, grey feelers so they don't get lost in the cracks.",
    "ask": [
     "From behind only the feeler tips show, no head: OK?"
-   ]
+   ],
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -119,7 +233,8 @@
    "version": "v0.297",
    "file": "v0.292-ns-wolfturn.gif",
    "title": "Blight wolf turning",
-   "note": "Walks a loop at real speed: side-on going across, front walking down, back walking up. Switches like the horses (only on steep moves, so corners don't flicker)."
+   "note": "Walks a loop at real speed: side-on going across, front walking down, back walking up. Switches like the horses (only on steep moves, so corners don't flicker).",
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -128,7 +243,8 @@
    "version": "v0.297",
    "file": "v0.292-ns-boarturn.gif",
    "title": "Boar turning",
-   "note": "Same loop and switch rule, boar speed."
+   "note": "Same loop and switch rule, boar speed.",
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -137,7 +253,8 @@
    "version": "v0.297",
    "file": "v0.292-ns-ratturn.gif",
    "title": "Gnawbone turning",
-   "note": "Same loop and switch rule."
+   "note": "Same loop and switch rule.",
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -146,7 +263,8 @@
    "version": "v0.297",
    "file": "v0.292-ns-smallratturn.gif",
    "title": "Grave rat turning",
-   "note": "Same loop and switch rule, tiny scale."
+   "note": "Same loop and switch rule, tiny scale.",
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -155,7 +273,8 @@
    "version": "v0.297",
    "file": "v0.292-ns-beetleturn.gif",
    "title": "Ironshell turning",
-   "note": "Same loop and switch rule, slow beetle walk."
+   "note": "Same loop and switch rule, slow beetle walk.",
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -174,146 +293,8 @@
     "v0.292-ns-ratturn.gif",
     "v0.292-ns-smallratturn.gif",
     "v0.292-ns-beetleturn.gif"
-   ]
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: Skeleton King",
-   "version": "v0.291",
-   "file": "v0.291-king-deathbats.gif",
-   "title": "Skeleton King death: sword up while the bats fly home",
-   "note": "Your note: he no longer puts the sword down for the bats. Sword goes straight up the moment he dies and stays up while the bats fly in, then he crumbles (take 2 as approved).",
-   "ask": [
-    "Sword held up through the bats: right?"
    ],
    "answered": true
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: Skeleton King",
-   "version": "v0.290",
-   "file": "v0.290-king-deathbats.gif",
-   "title": "Skeleton King death take 2: sword up, crumble into his cape",
-   "note": "Your notes: no sweep, he raises the sword straight up and holds it; he crumbles and his cape slumps into a heap with his ribs and crossed bones on it; the sword falls straight down; the skull cracks and breaks up step by step, leaving the crown on bone dust.",
-   "ask": [
-    "Does the pile read as a pile of bones now?",
-    "Sword straight up, then dropping straight down: right?",
-    "Skull breaking: slow enough to see it happen?"
-   ],
-   "answered": true
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: Skeleton King",
-   "version": "v0.290",
-   "file": "v0.290-king-deathclean.gif",
-   "title": "Skeleton King death take 2, every bat killed",
-   "note": "No bats come home: sword straight up, then the crumble.",
-   "answered": true
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: Skeleton King",
-   "version": "v0.287",
-   "file": "v0.287-king-deathbats.gif",
-   "title": "Skeleton King death: flail, crumble, crown left",
-   "note": "Bats fly home, one last swing down and back up, then he crumbles: the sword lands flat beside the bones, the skull crumbles on impact and leaves his crown. Crown now has violet jewels on its points.",
-   "ask": [
-    "Does the flail read as one last swing?",
-    "Sword and crown left beside the bones: read OK?",
-    "Crown jewels: flashy enough, or more?"
-   ],
-   "answered": true
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: Skeleton King",
-   "version": "v0.287",
-   "file": "v0.287-king-deathclean.gif",
-   "title": "Skeleton King death with every bat killed",
-   "note": "No bats come home: straight into the flail and the crumble.",
-   "answered": true
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: Skeleton King",
-   "version": "v0.285",
-   "file": "v0.285-king-full.gif",
-   "title": "Skeleton King: head held a little lower",
-   "note": "K2: the held-up head sits 3 px lower, so the arm holding it is shorter. Same fight otherwise (3 bats solo).",
-   "ask": [
-    "Head height and arm length right now, or lower still?"
-   ],
-   "answered": true
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: Skeleton King",
-   "version": "v0.285",
-   "file": "v0.285-king-deathbats.gif",
-   "title": "Skeleton King dies with bats out",
-   "note": "K3: living bats fly back into his neck (kept), then he falls headless and his head drops beside the bones (no putting it back on).",
-   "ask": [
-    "Does the head dropping beside him read?"
-   ],
-   "answered": true
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: Skeleton King",
-   "version": "v0.285",
-   "file": "v0.285-king-deathclean.gif",
-   "title": "Skeleton King dies with every bat killed",
-   "note": "K3: no bats come back; he falls headless at once and the head drops beside him."
-  },
-  {
-   "file": "v0.278-king-full.gif",
-   "title": "Skeleton King: head off, bats out (real fight)",
-   "version": "v0.278",
-   "date": "2026-11-30",
-   "tag": "Animation: Skeleton King",
-   "lane": "animation",
-   "note": "The real fight now, filmed with the game's rules. He has a second arm now (hanging at his side); the sword never leaves his other hand. At half health the free hand grips his skull and rips it off, and 3 bone bats pour out of his neck (solo). He fights on headless, holding his head up high in the free hand while he keeps swinging. Each bat dies in one hit (here you pick them off one by one).",
-   "ask": [
-    "Do 3 bats solo feel right, or would you like more (or fewer) to swat?",
-    "Does his new arm (hanging at his side, then gripping and holding the head) read?"
-   ],
-   "answered": true
-  },
-  {
-   "file": "v0.278-king-group2.gif",
-   "title": "Skeleton King: bats with 2 players",
-   "version": "v0.278",
-   "date": "2026-11-30",
-   "tag": "Animation: Skeleton King",
-   "lane": "animation",
-   "note": "Same start with 2 players in the room: 4 bats (3 solo, +1 per extra player). Every boss that calls adds now scales the same way."
-  },
-  {
-   "file": "v0.278-king-deathbats.gif",
-   "title": "Skeleton King dies with bats still out",
-   "version": "v0.278",
-   "date": "2026-11-30",
-   "tag": "Animation: Skeleton King",
-   "lane": "animation",
-   "note": "The killing blow: the bats still alive fly back into his neck, his free hand sets the head back on, then he falls into his pile of bones. XP, loot and quest credit land at the blow, as before."
-  },
-  {
-   "file": "v0.278-king-deathclean.gif",
-   "title": "Skeleton King dies with every bat killed",
-   "version": "v0.278",
-   "date": "2026-11-30",
-   "tag": "Animation: Skeleton King",
-   "lane": "animation",
-   "note": "No bats left: none fly back. He puts his head back on and falls."
   }
  ]
 }

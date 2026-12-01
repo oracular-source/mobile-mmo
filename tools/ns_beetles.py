@@ -10,7 +10,7 @@ around every pixel of it), then its colours. A part in front therefore cuts a cl
 Walk: legs move in alternating triplets (front-left, middle-right, back-left vs the other three), like a real beetle.
 Frames: stand, A (triplet A reaching, B pushing back), stand, B. The feelers twitch on A and B.
 
-python3 tools/ns_beetles.py -> GIF clips in docs/media/clips/ (v0.292-ns-*.gif), after checking every frame's outline is closed
+python3 tools/ns_beetles.py -> GIF clips in docs/media/clips/ (v0.292-ns-*.gif; copied to v0.297r2-* for the pincer round), after checking every frame's outline is closed
 Import: S_FRAMES / N_FRAMES = {'beetle': {'stand','A','B'}, 'ironshell': {...}}, each a list of text rows
 (same letters as REDO_PAL, '.' empty)."""
 import json, os, sys
@@ -82,9 +82,9 @@ B_HEAD_S = [
     "eQqQqQe",
     ".qqqqq.",
 ]
-B_MAND = [
-    "Q.....Q",   # mandible roots at the head's corners
-    ".Q...Q.",   # tips curving in toward each other
+B_MAND = [   # owner (v0.297): pincers must read from the front: a root under each eye, then hooking in to pale tips
+    "Q.....Q",   # mandible roots at the head's corners, under the red eyes
+    ".Qh.hQ.",   # curving in toward each other, pale tips with a 1-px gap between
 ]
 # Legs, picture's left side, each with three hand-placed paths from the body out to the foot: 'mid' (standing), 'fwd'
 # (reaching the way it walks) and 'bck' (pushed back). The right side is the mirror (x -> w-1-x). Feet that are further
@@ -119,9 +119,8 @@ def beetle_s(pose):
     f.part(art(B_SHELL_S, 3, 1))
     f.part(L['front'])                                    # front pair, from under the head
     f.part(art(B_HEAD_S, 6, 6))
-    f.part(art(B_MAND, 6, 8), ring=False)
-    for (x, y) in ((6, 9), (12, 9), (7, 10), (11, 10)): f.put(x, y, 'k')   # mandible outline (kept thin, no ring)
-    f.put(7, 8, 'k'); f.put(11, 8, 'k')
+    f.part(art(B_MAND, 6, 8), ring=False)                 # thin, no ring: rows() closes the outline into empty space
+    f.put(7, 8, 'k'); f.put(11, 8, 'k')                   # a black line between each root and the head's chin
     # feelers: thin black stalks from the head's top corners up and out over the shell (black on the lit blue reads
     # far better than grey), a grey club at the tip that flicks a pixel on the steps
     tw = {'stand': 0, 'A': -1, 'B': 1}[pose]
@@ -181,11 +180,11 @@ I_HEAD_S = [
     "eeQqqqqqQee",
     ".qqqqqqqqq.",
 ]
-I_MAND = [
+I_MAND = [   # owner (v0.297): 2 px thick (the legs are 1 px, so they don't read as more legs), hooking in to pale tips
     "Q.........Q",
-    "QQ.......QQ",
-    ".Q.......Q.",
-    "..QQ...QQ..",
+    "Qh.......hQ",   # a pale inner edge (lit from above) so the curve stands off the dark head
+    ".Qh.....hQ.",
+    "..QhH.HhQ..",
 ]
 I_LEGS_S = {
     'back':  {'mid': [(4, 4), (3, 4), (2, 5), (2, 6)], 'fwd': [(4, 4), (3, 5), (2, 6), (2, 7)], 'bck': [(4, 4), (3, 4), (2, 4), (2, 5)]},
@@ -202,11 +201,7 @@ def ironshell_s(pose):
     f.part(art(I_SHELL_S, 5, 1))
     f.part(L['front'])
     f.part(art(I_HEAD_S, 10, 9))
-    f.part(art(I_MAND, 10, 12), ring=False)
-    # mandible outline, thin
-    for (x, y) in ((9, 12), (21, 12), (9, 13), (21, 13), (10, 14), (20, 14), (11, 15), (12, 16), (13, 16), (19, 15), (18, 16), (17, 16),
-                   (12, 14), (18, 14), (13, 15), (17, 15), (11, 13), (19, 13), (10, 15), (20, 15)):
-        if f.g[y][x] == '.': f.put(x, y, 'k')
+    f.part(art(I_MAND, 10, 12), ring=False)              # no ring (it would cut the eyes); rows() closes the outline
     tw = {'stand': 0, 'A': -1, 'B': 1}[pose]
     for sgn, x0 in ((-1, 11), (1, 19)):      # feelers: grey stalks up and out over the dome, a black edge on the outer
         t = tw * sgn                         # side so they don't sink into the shell (all-black ones read as cracks)

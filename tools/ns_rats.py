@@ -61,10 +61,10 @@ def leg(g, x, top, foot, w=2, col='d', toe='p'):
     for i in range(w): g[foot][x + i] = toe
 
 # ---------------------------------------------------------------------------------------------------------------- GNAWBONE
-# Drawn on a 27 x 25 canvas centred on column 13, then padded to 31 x 25 (centred on column 15, room for the tail and
+# Drawn on a 27 x 25 canvas centred on column 13, then padded to 37 x 25 (centred on column 18, room for the tail and
 # bone from behind); feet outline on row 24 (the side view is 48 x 23 with ~21 rows of rat).
 GW, GH = 27, 25
-PAD = 2
+PAD = 5                                  # room either side for the bone and the tail swinging
 
 def pad(g, n=PAD): return [['.'] * n + r + ['.'] * n for r in g]
 
@@ -98,6 +98,42 @@ def put(g, pts, c):
     for x, y in pts:
         if 0 <= y < len(g) and 0 <= x < len(g[0]): g[y][x] = c
 
+def line(g, pts, c):
+    """A 1-px line through the points (Bresenham, diagonal steps allowed, as the side view's tail)."""
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        dx, dy = abs(x1 - x0), -abs(y1 - y0); sx = 1 if x1 > x0 else -1; sy = 1 if y1 > y0 else -1; e = dx + dy
+        while True:
+            put(g, [(x0, y0)], c)
+            if (x0, y0) == (x1, y1): break
+            e2 = 2 * e
+            if e2 >= dy: e += dy; x0 += sx
+            if e2 <= dx: e += dx; y0 += sy
+
+def blank(g): return [['.'] * len(g[0]) for _ in g]
+
+def over(bot, top, sep=True):
+    """Lay `top` over `bot`. sep: where a top pixel touches a pixel left showing from bot, that bot pixel turns
+    outline, so the two shapes stay apart (the bone tucked behind his hip, the tail behind a leg)."""
+    H, W = len(bot), len(bot[0]); g = [r[:] for r in bot]
+    for y in range(H):
+        for x in range(W):
+            if top[y][x] != '.': g[y][x] = top[y][x]
+    if sep:
+        for y in range(H):
+            for x in range(W):
+                if top[y][x] in '.k': continue
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    X, Y = x + dx, y + dy
+                    if 0 <= X < W and 0 <= Y < H and top[Y][X] == '.' and g[Y][X] not in '.k': g[Y][X] = 'k'
+    return g
+
+def bone_v(g, bx, top, h=7):
+    """A bone standing up: shaft h px from row `top`, a two-knob end above and below, bone-shadow on the knob middles
+    and one shadow pixel low on the shaft (light from above)."""
+    put(g, [(bx, y) for y in range(top, top + h)], 'w'); put(g, [(bx, top + h - 2)], 'W')
+    for y in (top - 1, top + h):
+        put(g, [(bx - 1, y), (bx + 1, y)], 'w'); put(g, [(bx, y)], 'W')
+
 def head_fill(g, px, top, bot):
     """The head faces up toward the light: lit over the top half, base below, shade on the chin."""
     for x, y in px:
@@ -109,16 +145,12 @@ def bone_h(g, x, y):
     put(g, [(x, y - 1), (x, y + 1), (x + 4, y - 1), (x + 4, y + 1)], 'w')
     put(g, [(x, y), (x + 4, y)], 'W'); put(g, [(x + 1, y), (x + 2, y), (x + 3, y)], 'w'); put(g, [(x + 3, y)], 'W')
 
-def gnaw_s(phase):
+def gnaw_s(phase, tail=0):
     """FRONT. phase: 0 stand, 1 step A (our left front paw and his right hind lifted), 2 step B (the other pair).
     The spiky hump rising behind the head, round pink ears, the head in front with beady red eyes on the sides, the
     snout tapering down to a pink nose and the two long yellow incisors (nearest the camera, so lowest), short front
     legs under the shoulders, the hind feet further out, darker and a row higher (further away)."""
     g = [['.'] * GW for _ in range(GH)]
-    # the bone, curled in his tail, standing up behind his right hip (our left); drawn first so the body covers it
-    put(g, [(1, y) for y in range(14, 21)], 'w'); put(g, [(1, 15), (1, 19)], 'W')
-    put(g, [(0, 13), (2, 13), (0, 21), (2, 21)], 'w'); put(g, [(1, 13), (1, 21)], 'W')
-    put(g, [(0, 17), (1, 17), (2, 17), (0, 18)], 'P')
     # legs (behind the body): short, straight down, small pink feet
     lf = {1: (1, 0), 2: (0, 1)}.get(phase, (0, 0)); lh = {1: (0, 1), 2: (1, 0)}.get(phase, (0, 0))
     leg(g, 7, 19, 23 - lf[0]); leg(g, 18, 19, 23 - lf[1])
@@ -151,7 +183,15 @@ def gnaw_s(phase):
     put(g, [(10, 12), (16, 12)], 'e')                                 # beady red eyes on the sides of the head
     put(g, [(10, 11), (16, 11)], 'k')                                 # brow over each eye
     put(g, [(17, 10), (15, 9)], 'S')                                  # scar across his brow (his left)
-    return outline(pad(g))
+    g = pad(g)
+    # the bone, curled in his tail, standing up behind his right hip (our left), on its own layer under the body (padded
+    # coords, centre 18). The tail runs out from behind his hind leg and wraps once round the middle of the bone; bone
+    # and curl sway together a frame behind the hips (tail -1 / 0 / 1) while the root stays put, so the tail flexes.
+    b = blank(g); bx = 3 + tail
+    bone_v(b, bx, 13)
+    line(b, [(10, 18), (bx + 2, 17), (bx + 1, 16)], 'P')               # from under the hip to the bone
+    put(b, [(bx, 16), (bx - 1, 16), (bx - 1, 17)], 'P')               # the wrap across the front of the bone, tip tucked
+    return outline(over(outline(b), g))
 
 def gnaw_n(phase, tail):
     """BACK. tail: -1, 0, 1 = the tail's curl and the bone swung left / middle / right (they lag a frame behind the hips).
@@ -184,24 +224,24 @@ def gnaw_n(phase, tail):
     for y in (9, 12, 15): put(g, [(12, y), (14, y)], 'A')
     put(g, [(19, 12), (20, 13), (21, 13)], 'S'); put(g, [(6, 10), (7, 10)], 'S')
     g = pad(g)
-    # tail (padded coords, centre 15): out from under the rump, over his right ankle (it's nearer us), then curling up
+    # tail (padded coords, centre 18): out from under the rump, over his right ankle (it's nearer us), then curling up
     # round the bone, which stands just outside his right hip; the curl sways a frame behind the hips
-    t = tail
-    pts = [(15, 21), (16, 22), (17, 22), (18, 23), (19, 23), (20, 22), (21, 22), (22, 22), (23 + t, 22), (24 + t, 21),
-           (25 + t, 20)]
-    put(g, pts, 'P')
-    bx = 26 + t
-    put(g, [(bx, y) for y in range(16, 23)], 'w'); put(g, [(bx, 17), (bx, 21)], 'W')
-    put(g, [(bx - 1, 15), (bx + 1, 15), (bx - 1, 23), (bx + 1, 23)], 'w'); put(g, [(bx, 15), (bx, 23)], 'W')
-    put(g, [(bx, 19), (bx - 1, 19)], 'P'); put(g, [(bx + 1, 19)], 'P')   # the tail wrapped round the bone
-    return outline(g)
+    # The whole tail swings: the root under the rump stays put, the middle moves 1 px, the curl and the bone 2 px.
+    # The bone sits on its own layer (it tucks behind his hip when it swings in); the tail lies over everything.
+    t = tail; bx = 31 + 2 * t
+    b = blank(g); bone_v(b, bx, 16)
+    g = over(outline(b), g)
+    tl = blank(g)
+    line(tl, [(18, 21), (20, 23), (22, 23), (24 + t, 22), (bx - 2, 22), (bx - 1, 21)], 'P')
+    put(tl, [(bx - 1, 20), (bx - 1, 19), (bx, 19), (bx + 1, 19), (bx + 1, 18)], 'P')   # wrapped round the bone, tip up
+    return outline(over(g, tl, sep=False))
 
 # ------------------------------------------------------------------------------------------------- BIG TUNNEL RAT / PALE
-# A small Gnawbone: drawn on a 17 x 15 canvas centred on column 8, padded to 23 x 15 (centred on column 11) for the
+# A small Gnawbone: drawn on a 17 x 15 canvas centred on column 8, padded to 25 x 15 (centred on column 12) for the
 # tail from behind; feet outline on row 14 (the side view is 29 x 13).
-BW, BH, BPAD = 17, 15, 3
+BW, BH, BPAD = 17, 15, 4
 
-def brat_s(phase):
+def brat_s(phase, tail=0):
     """FRONT: shaggy spikes on the hump, round ears, red eyes, a pointed snout with a pink nose and long yellow teeth,
     a mangy bald patch on his right shoulder (our left), short legs, pink feet."""
     g = [['.'] * BW for _ in range(BH)]
@@ -227,7 +267,10 @@ def brat_s(phase):
     put(g, [(6, 12), (10, 12), (6, 13), (10, 13)], 'k'); put(g, [(7, 14), (8, 14), (9, 14)], 'k')
     put(g, [(6, 7), (10, 7)], 'e')
     put(g, [(13, 9), (14, 10)], 'S')                                  # an old scar on his left flank
-    return outline(pad(g, BPAD))
+    g = pad(g, BPAD)
+    # the bare tail peeking out behind his right hind leg (our left), its tip swaying a frame behind the hips
+    b = blank(g); line(b, [(6, 10), (3, 10), (2 + tail, 9)], 'P')
+    return outline(over(outline(b), g))
 
 def brat_n(phase, tail):
     """BACK: ears peeking over the hump, a shaggy spiky crest and spine ridge, round rump, the mangy patch on his right
@@ -247,12 +290,12 @@ def brat_n(phase, tail):
     for y in (6, 8, 10): put(g, [(8, y)], 'A')                       # light tufts down the spine
     put(g, [(13, 8), (14, 8), (13, 9), (14, 10)], 'm')                # the mangy patch
     g = pad(g, BPAD)
-    t = tail
-    pts = [(11, 12), (12, 13), (13, 13), (14, 12), (15, 12), (16, 12), (17, 12), (18 + t, 12), (19 + t, 11), (20 + t, 11)]
     # the tail drapes over his right ankle (it's nearer us than the leg, the foot still shows under it) and runs out
-    # to the side; padded coords, centre 11
-    put(g, pts, 'P')
-    return outline(g)
+    # to the side; padded coords, centre 12. Root fixed, middle swings 1 px, the tip 1 px more and lifts as it swings out
+    t = tail
+    tl = blank(g)
+    line(tl, [(12, 12), (13, 13), (14, 13), (16 + t, 12), (19 + t, 12), (20 + t + (t < 0), 11 - (t > 0))], 'P')
+    return outline(over(g, tl, sep=False))
 
 def to_img(g, pal):
     im = Image.new('RGBA', (len(g[0]), len(g)), (0, 0, 0, 0))
@@ -262,8 +305,8 @@ def to_img(g, pal):
     return im
 
 TAILS = ((1, 0), (0, 1), (2, 0), (0, -1))      # (step, tail sway) per walk frame: the tail lags a frame behind the hips
-S_FRAMES = {'gnaw': {'stand': [rows(gnaw_s(0))], 'walk': [rows(gnaw_s(p)) for p in (1, 0, 2, 0)]},
-            'brat': {'stand': [rows(brat_s(0))], 'walk': [rows(brat_s(p)) for p in (1, 0, 2, 0)]}}
+S_FRAMES = {'gnaw': {'stand': [rows(gnaw_s(0))], 'walk': [rows(gnaw_s(p, t)) for p, t in TAILS]},
+            'brat': {'stand': [rows(brat_s(0))], 'walk': [rows(brat_s(p, t)) for p, t in TAILS]}}
 N_FRAMES = {'gnaw': {'stand': [rows(gnaw_n(0, 0))], 'walk': [rows(gnaw_n(p, t)) for p, t in TAILS]},
             'brat': {'stand': [rows(brat_n(0, 0))], 'walk': [rows(brat_n(p, t)) for p, t in TAILS]}}
 

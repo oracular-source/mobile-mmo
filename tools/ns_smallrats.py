@@ -3,9 +3,9 @@ Same rat as SPR.rat / SPR.ratstep (16x8 side view, owner likes it as is) and the
 crat), seen from the front and from behind under the 3/4 top-down camera. Not in the game yet.
 
 Front (toward you): the head is nearest the camera, so it sits at the bottom: pointed snout with a pink nose on the
-bottom middle, two red eyes on the sides of the head, two round pink ears sticking out either side over the shoulders,
+bottom middle, two red eyes on the sides of the head, two small pink ears (1 px each, v0.297) either side of the head top,
 the lit back of the body above it, and the tail tip trailing out behind (up the screen) and swaying.
-Back (going away): the rounded rump is nearest, lit from above, with the head small beyond it (two round ears, no
+Back (going away): the rounded rump is nearest, lit from above, with the head small beyond it (two 1-px ears, no
 face), pink hind feet at the bottom corners and the tail trailing toward you down the middle between them, swinging a
 frame behind the hips.
 
@@ -49,9 +49,9 @@ S_FRAMES = {
         ".........",
         "...kkk...",   # the far end of the back (rump, further away)
         "..kAAAk..",   # the back, lit from above
-        ".kkaaakk.",
-        "kppkkkppk",   # two round ears, pink inside, either side of the head
-        "kppAAAppk",
+        ".kAaaaAk.",
+        ".kaaaaak.",
+        "kpkAAAkpk",   # two small ears (one pink pixel each) either side of the top of the head
         ".kkAaAkk.",   # top of the head, lit
         ".keaaaek.",   # red eyes on the sides of the head
         ".kdaaadk.",   # snout narrowing toward you
@@ -62,9 +62,9 @@ S_FRAMES = {
         ".........",
         "...kkk...",
         "..kAAAk..",
-        ".kkaaakk.",
-        "kppkkkppk",
-        "kppAAAppk",
+        ".kAaaaAk.",
+        ".kaaaaak.",
+        "kpkAAAkpk",
         ".kkAaAkk.",
         ".keaaaek.",
         ".kdaaadk.",
@@ -75,9 +75,9 @@ S_FRAMES = {
         ".........",
         "...kkk...",
         "..kAAAk..",
-        ".kkaaakk.",
-        "kppkkkppk",
-        "kppAAAppk",
+        ".kAaaaAk.",
+        ".kaaaaak.",
+        "kpkAAAkpk",
         ".kkAaAkk.",
         ".keaaaek.",
         ".kdaaadk.",
@@ -91,12 +91,12 @@ TAIL_S = {'c': [(4, 0)], 'l': [(3, 0)], 'r': [(5, 0)]}
 # NORTH (going away). Tail tip drawn separately (TAIL_N), trailing toward you between the hind legs.
 N_FRAMES = {
     'stand': [
-        ".kk...kk.",
-        "kPPk.kPPk",   # big round ears, seen from behind
-        "kPPkkkPPk",
-        ".kkAAAkk.",   # back of the head
+        ".........",
+        "..kkkkk..",
+        ".kPAAAPk.",   # back of the head, a small ear (one pixel) either side
         "..kaAak..",
         ".kAAAAAk.",   # shoulders widening into the back
+        "kAAAAAAAk",
         "kAAAAAAAk",
         "kaAAAAAak",   # the round rump, lit on top
         ".kaaaaak.",
@@ -104,12 +104,12 @@ N_FRAMES = {
         ".kp...pk.",   # pink hind feet at the corners, tail tip between them
     ],
     'a': [
-        ".kk...kk.",
-        "kPPk.kPPk",
-        "kPPkkkPPk",
-        ".kkAAAkk.",
+        ".........",
+        "..kkkkk..",
+        ".kPAAAPk.",
         "..kaAak..",
         ".kAAAAAk.",
+        "kAAAAAAAk",
         "kAAAAAAAk",
         "kaAAAAAak",
         ".kaaaaak.",
@@ -117,12 +117,12 @@ N_FRAMES = {
         "..k...pk.",
     ],   # left hind foot (screen left) tucked up
     'b': [
-        ".kk...kk.",
-        "kPPk.kPPk",
-        "kPPkkkPPk",
-        ".kkAAAkk.",
+        ".........",
+        "..kkkkk..",
+        ".kPAAAPk.",
         "..kaAak..",
         ".kAAAAAk.",
+        "kAAAAAAAk",
         "kAAAAAAAk",
         "kaAAAAAak",
         ".kaaaaak.",

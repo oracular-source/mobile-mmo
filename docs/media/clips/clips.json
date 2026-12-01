@@ -6809,7 +6809,8 @@
   "note": "New draft. Walking toward you: tall ears, red eyes, long muzzle with a dark nose, bared teeth. Walking away: ear tips, a darker spine, the blight patch, a dark tail swinging behind the hips. Not in the game yet.",
   "ask": [
    "From the front, keep the bared teeth under the nose?"
-  ]
+  ],
+  "answered": true
  },
  {
   "date": "2026-11-30",
@@ -6821,7 +6822,8 @@
   "note": "Same body as the blight wolf in his browner coat. From the front: milky blind eye with a scar through it, notched ear. From behind: the long scar across his flank.",
   "ask": [
    "Is the blind eye clear enough from the front?"
-  ]
+  ],
+  "answered": true
  },
  {
   "date": "2026-11-30",
@@ -6833,7 +6835,8 @@
   "note": "Bigger than the blight wolf. From the front: big pale ruff, ice-blue eyes in a dark mask, snarl. From behind: dark saddle running into a dark tail, the two arrows in his side.",
   "ask": [
    "Is the ruff enough to tell him apart from the front? (the arrows only show small from the front)"
-  ]
+  ],
+  "answered": true
  },
  {
   "date": "2026-11-30",
@@ -6846,7 +6849,8 @@
   "ask": [
    "Tusks long enough from the front, or stick out past the cheeks?",
    "From behind: keep the little waist between shoulders and rump, or one smooth barrel?"
-  ]
+  ],
+  "answered": true
  },
  {
   "date": "2026-11-30",
@@ -6859,7 +6863,8 @@
   "ask": [
    "From behind, does his head over the hump read, or look like a sack?",
    "Keep his tail curled round the bone by his hip from behind?"
-  ]
+  ],
+  "answered": true
  },
  {
   "date": "2026-11-30",
@@ -6871,7 +6876,8 @@
   "note": "Same drawing, two coats: shaggy spikes, mangy patch, long yellow teeth from the front; round rump and bare pink tail from behind.",
   "ask": [
    "Do they read as rats both ways?"
-  ]
+  ],
+  "answered": true
  },
  {
   "date": "2026-11-30",
@@ -6883,7 +6889,8 @@
   "note": "Your side view untouched. From the front: pink ears, red eyes, nose pointing at you. From behind: big round ears, rump, tail swinging between the back feet.",
   "ask": [
    "Front and back read as rats? Big round ears from behind OK, or smaller?"
-  ]
+  ],
+  "answered": true
  },
  {
   "date": "2026-11-30",
@@ -6895,7 +6902,8 @@
   "note": "From the front: head, red eyes and pincers with the shell dome behind, feelers rising over the shell. From behind: the round shell with its split down the middle. Legs scuttle in sets of three.",
   "ask": [
    "Feelers rising over the shell from the front: keep?"
-  ]
+  ],
+  "answered": true
  },
  {
   "date": "2026-11-30",
@@ -6907,7 +6915,8 @@
   "note": "Same build as the mire beetle, bigger, cracked mossy shell, grey feelers so they don't get lost in the cracks.",
   "ask": [
    "From behind only the feeler tips show, no head: OK?"
-  ]
+  ],
+  "answered": true
  },
  {
   "date": "2026-11-30",
@@ -6916,7 +6925,8 @@
   "version": "v0.297",
   "file": "v0.292-ns-wolfturn.gif",
   "title": "Blight wolf turning",
-  "note": "Walks a loop at real speed: side-on going across, front walking down, back walking up. Switches like the horses (only on steep moves, so corners don't flicker)."
+  "note": "Walks a loop at real speed: side-on going across, front walking down, back walking up. Switches like the horses (only on steep moves, so corners don't flicker).",
+  "answered": true
  },
  {
   "date": "2026-11-30",
@@ -6925,7 +6935,8 @@
   "version": "v0.297",
   "file": "v0.292-ns-boarturn.gif",
   "title": "Boar turning",
-  "note": "Same loop and switch rule, boar speed."
+  "note": "Same loop and switch rule, boar speed.",
+  "answered": true
  },
  {
   "date": "2026-11-30",
@@ -6934,7 +6945,8 @@
   "version": "v0.297",
   "file": "v0.292-ns-ratturn.gif",
   "title": "Gnawbone turning",
-  "note": "Same loop and switch rule."
+  "note": "Same loop and switch rule.",
+  "answered": true
  },
  {
   "date": "2026-11-30",
@@ -6943,7 +6955,8 @@
   "version": "v0.297",
   "file": "v0.292-ns-smallratturn.gif",
   "title": "Grave rat turning",
-  "note": "Same loop and switch rule, tiny scale."
+  "note": "Same loop and switch rule, tiny scale.",
+  "answered": true
  },
  {
   "date": "2026-11-30",
@@ -6952,7 +6965,8 @@
   "version": "v0.297",
   "file": "v0.292-ns-beetleturn.gif",
   "title": "Ironshell turning",
-  "note": "Same loop and switch rule, slow beetle walk."
+  "note": "Same loop and switch rule, slow beetle walk.",
+  "answered": true
  },
  {
   "date": "2026-11-30",
@@ -6971,7 +6985,8 @@
    "v0.292-ns-ratturn.gif",
    "v0.292-ns-smallratturn.gif",
    "v0.292-ns-beetleturn.gif"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.288",
@@ -7072,5 +7087,110 @@
   "file": "v0.302-horse-poof-slow.gif",
   "title": "Horse poof, smaller (half speed)",
   "note": "The same clip at half speed: check the first frames, nothing of the horse or rider shows."
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.304",
+  "file": "v0.302-ns-ingame.gif",
+  "title": "In the game: wolf and rat turning",
+  "note": "Live now: a blight wolf (Wolfwood) and a grave rat (graveyard) walking down then up in the real game. Every wolf, boar, rat and beetle turns like this; fights stay side-on.",
+  "ask": [
+   "Look right in the game? (try it on your phone)"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.304",
+  "file": "v0.302-ns2-wolf.gif",
+  "title": "Blight wolf: slimmer front and back",
+  "note": "Your note: way thicker than he looks. Now 2 px narrower, legs closer, lean like the side view.",
+  "ask": [
+   "Lean enough now?"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.304",
+  "file": "v0.302-ns2-oldscar.gif",
+  "title": "Old Scar: slimmer too",
+  "note": "Same slimmer body; blind eye, scars and notched ear moved to fit."
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.304",
+  "file": "v0.302-ns2-gnawbone.gif",
+  "title": "Gnawbone: tail swings, cleaned up",
+  "note": "Your note: tail didn't move and looked messy. One clean tail curling once round one clean bone; the whole tail swings as he walks (root still, curl and bone swing most).",
+  "ask": [
+   "Tail better?"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.304",
+  "file": "v0.302-ns2-bigrat.gif",
+  "title": "Big tunnel rat and Pale Rat: tail swings",
+  "note": "Their tail was stiff too: now it swings from behind, and a tail tip peeks out and sways from the front."
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.304",
+  "file": "v0.302-ns2-ratturn.gif",
+  "title": "Gnawbone turning (new tail)",
+  "note": "The loop again with the swinging tail."
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.304",
+  "file": "v0.302-ns2-smallrats.gif",
+  "title": "Small rats: smaller ears",
+  "note": "Your note: ears as big as Gnawbone's. Now one pink pixel each, front and back.",
+  "ask": [
+   "Ears right now?"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.304",
+  "file": "v0.302-ns2-smallratturn.gif",
+  "title": "Grave rat turning (small ears)",
+  "note": "The loop again with the smaller ears."
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.304",
+  "file": "v0.302-ns2-beetle.gif",
+  "title": "Mire beetle: pincers",
+  "note": "Your note: pincers didn't read. Clear mandibles hooking inward from the front; a small pincer added to the side view too."
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.304",
+  "file": "v0.302-ns2-ironshell.gif",
+  "title": "Ironshell: pincers, side and front",
+  "note": "A hooked pincer now sticks out the front of his head from the side (the in-game look), and thick pale-tipped mandibles from the front.",
+  "ask": [
+   "Pincers read now?"
+  ]
  }
 ]

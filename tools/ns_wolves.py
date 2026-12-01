@@ -72,7 +72,7 @@ def mark(rows, marks):
     return [''.join(r) for r in g]
 
 # =====================================================================================================================
-# BLIGHT WOLF (and Old Scar): fill 13 x 15, 15 x 17 with the outline; the side view is 27 x 14.
+# BLIGHT WOLF (and Old Scar): fill 11 x 15, 13 x 17 with the outline (narrowed from 15 x 17, Nov 30); the side view is 27 x 14.
 # Light from above. Facing right the side view shows his RIGHT flank (the blight patch, Old Scar's scars and milky eye),
 # so from the front those marks sit on our LEFT, from behind on our RIGHT.
 # =====================================================================================================================
@@ -80,63 +80,63 @@ def mark(rows, marks):
 # ridge, the long muzzle foreshortened toward us (lit ridge, its own outline) ending in the dark nose, bared teeth under
 # it, the shoulders in shade behind the head, the chest, front legs straight down, the hind legs darker and a row
 # shorter just outside them (further away), a dark belly between the front legs.
-WOLF_S_TOP = rows_of([
-    "...A.....A...",
-    "...Aa...aA...",
-    "..AdaAAAadA..",
-    ".DaAAAAAAAaD.",
-    "DdadeAAAedadD",
-    "Dbd.daAad.ddD",
-    "DBAA.aAa.AAdD",
-    "DdAA.aAa.AAdD",
-    ".dAAkNNNkAAd.",
-    ".dAAAkrkAAAd.",
-    "..daAAwAAad..",
+WOLF_S_TOP = rows_of([   # lean pass (owner, Nov 30): 2 px narrower, no shoulders past the cheeks, chest tapers
+    "..A.....A..",
+    "..Aa...aA..",
+    ".AdaAAAadA.",
+    ".aAAAAAAAa.",
+    "dadeAAAedad",
+    "dd.daAad.dd",
+    ".BA.aAa.Ad.",
+    ".bA.aAa.Ad.",
+    ".dAkNNNkAd.",
+    "..dAkrkAd..",
+    "..daAwAad..",
 ])
 WOLF_S_LEGS = {   # stand, step A (his right fore + left hind up), step B (the other pair); hind legs end a row higher
-    's': ["..D.aD.aD.D..",
-          "..D.ad.ad.D..",
-          "....ad.ad....",
-          "....aa.aa....", ],
-    'a': ["..D.aD.aD.D..",
-          "..D.ad.ad....",
-          "....aa.ad....",
-          ".......aa....", ],
-    'b': ["..D.aD.aD.D..",
-          "....ad.ad.D..",
-          "....ad.aa....",
-          "....aa.......", ],
+    's': ["..DaD.aDD..",
+          "..Dad.adD..",
+          "...ad.ad...",
+          "...aa.aa...", ],
+    'a': ["..DaD.aDD..",
+          "..Dad.ad...",
+          "...aa.ad...",
+          "......aa...", ],
+    'b': ["..DaD.aDD..",
+          "...ad.adD..",
+          "...ad.aa...",
+          "...aa......", ],
 }
 # BACK (north). Two ear tips and the back of the head beyond the body, a dark nape, the shoulders and the back lit from
 # above with the spine a shade darker, the blight patch on his right flank, the rump's two lit tops, the tail (darker,
 # its own outline, a light tip) hanging down between the thighs, the hind legs.
-WOLF_N_TOP = rows_of([
-    "...A.....A...",
-    "...AA...AA...",
-    "...aAAAAAa...",
-    "....dAAAd....",
-    "..dAAAAAAAd..",
-    ".daAAAAAAAad.",
-    ".daaaAAAaBbd.",
-    ".daaaAAAaaad.",
-    ".daAAadaAAad.",
-    ".dAAAkdkAAAd.",
+WOLF_N_TOP = rows_of([   # lean pass (owner, Nov 30): body 9 px across instead of 11, head unchanged
+    "..A.....A..",
+    "..AA...AA..",
+    "..aAAAAAa..",
+    "...dAAAd...",
+    "..dAAAAAd..",
+    ".daAAAAAad.",
+    ".daaAAABbd.",
+    ".daaAAAaad.",
+    ".daAadaAad.",
+    ".dAAkdkAAd.",
 ])
-WOLF_N_BOT = [".daaakdDkaad.",
-              ".ddad.....dd.",
-              "..ad.....da..",
-              "..ad.....da..",
-              "..aa.....aa.."]
-WOLF_TAIL = ["", ".adD", ".adD", ".dD."]   # rows 1..3 of the bottom part, starting at column 4 (+ sway)
+WOLF_N_BOT = [".daakdkaad.",
+              ".dd.....dd.",
+              ".ad.....da.",
+              ".ad.....da.",
+              ".aa.....aa."]
+WOLF_TAIL = ["", "a", "d", "D"]   # rows 1..3 of the bottom part, one pixel wide at column 5 (+ sway), so it never touches a leg
 
 def wolf_n_bottom(leg, tail):
     """leg: 's' / 'a' (our left hind lifted) / 'b' (our right hind lifted); tail: -1 / 0 / +1 column sway."""
     a = [list(r) for r in WOLF_N_BOT]
     for r in (1, 2, 3):
         for i, c in enumerate(WOLF_TAIL[r]):
-            if c != '.': a[r][4 + i + tail] = c
+            if c != '.': a[r][5 + i + tail] = c
     # the lifted hind paw: the leg ends a row higher
-    for side, (x0, x1) in (('a', (2, 3)), ('b', (9, 10))):
+    for side, (x0, x1) in (('a', (1, 2)), ('b', (8, 9))):
         if leg == side:
             a[4][x0] = a[4][x1] = '.'
             a[3][x0], a[3][x1] = 'a', 'a'
@@ -216,8 +216,8 @@ def gf_n_bottom(leg, tail):
 
 # Old Scar: the blight wolf's grids, browner (his palette), no blight; a milky blind right eye with a scar through it,
 # the right ear's tip gone (our left from the front, our right from behind), a long scar across his right flank.
-OS_S_MARKS = {(4, 4): 'G', (4, 3): 'S', (4, 5): 'S', (3, 0): '.', (1, 5): 'd', (1, 6): 'd'}
-OS_N_MARKS = {(9, 0): '.', (9, 6): 'a', (10, 6): 'd', (8, 5): 'S', (9, 6): 'S', (10, 7): 'S'}
+OS_S_MARKS = {(3, 4): 'G', (3, 3): 'S', (3, 5): 'S', (2, 0): '.', (1, 6): 'd', (1, 7): 'd'}
+OS_N_MARKS = {(8, 0): '.', (7, 6): 'a', (7, 5): 'S', (8, 6): 'S', (9, 7): 'S'}
 
 def build_views():
     S, N = {}, {}
