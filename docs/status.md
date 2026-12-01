@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.301** (Nov 30, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.302** (Nov 30, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
@@ -21,6 +21,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 
 ## Last shipped (Nov 28–30)
 - v0.300 sound: loot round 3 (plain gear silent, one sound per drop, loot timer, new item sounds) + crunch A/B
+- v0.302 Art 2: Malrec swing timing (quick lift, long hold, smack down)
 - v0.300 Art 2: Malrec swing drafts: target just gets bonked (no knock-back), lantern trails clear of the target's head
 - v0.299 Code: horse summon is a big white cartoon poof; horse price 12,000
 - v0.297 Art 1: front/back views draft for wolves, boar, every rat and the beetles (not in the game yet)
