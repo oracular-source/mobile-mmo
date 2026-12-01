@@ -38,7 +38,7 @@ function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
   const sr=m.def.float?3:Math.max(4,Math.round(img.w/2.4)); // the same shadow it had standing
   if(m.def.death==='flip'&&MOB_DEATH_IMG[m.def.img]){const k=m.def.img,vs=[k,k+'_2',k+'_3'].filter(v=>MOB_DEATH_IMG[v]),D=MOB_DEATH_IMG[vs[Math.floor(Math.random()*vs.length)]]; // cultists have 2 more deaths, picked at random (looks only, so Math.random, not the game's dice)
     if(m.def.end)fxo.push({k:'dim',x:m.x,y:m.y,t:0,life:2.6}); // Malrec: the room dims as he falls (owner, Nov 28)
-    fxo.push({k:'flip',D:D,x:m.x,y:m.y+1-(m.def.float?6:0),dir:m.dir,iw:img.w,sr:sr,sy:m.y,fl:!!m.def.float,t:0,life:deathLife(D)});return} // a family death drawn as frames (rats, beetles, boar, wisp, cultists); a floating wisp dies where it hovers
+    fxo.push({k:'flip',D:D,x:m.x,y:m.y+1-(m.def.float?6:0),dir:m.dir,iw:img.w,sr:m.def.shadow||sr,sy:m.y,fl:!!m.def.float,t:0,life:D.stay?Infinity:deathLife(D),stay:D.stay,type:m.type,z:zoneId});return} // stay: Malrec's empty robes lie there through the finale (owner, Nov 30) until you leave or he is back // a family death drawn as frames (rats, beetles, boar, wisp, cultists); a floating wisp dies where it hovers
   // The Prior and the Bellringer, killed for good in the finale: they leave the way they left at half health (sinking
   // into his water, melting into the dark) rather than the plain sink.
   const V=MOB_DEATH_IMG[m.def.img+'_vanish'];if(V){fxo.push({k:'flip',D:V,x:m.x,y:m.y+1,dir:m.dir||1,iw:img.w,sr:sr,sy:m.y,fl:true,t:0,life:deathLife(V)});return}
@@ -107,7 +107,8 @@ function animBoss(m,key){const D=MOB_DEATH_IMG[key];if(!D)return 0;const life=D.
 function wakeFx(m,x,y){if(logMute)return;fxo.push({k:'wake',m:m,x:x,y:y-1,t:0,life:WAKE.form+0.05})}
 // A wisp that reaches him: shrinks into his chest.
 function wispSink(w,L){if(logMute)return;fxo.push({k:'sink',L:L,x:w.x,y:w.y-10,t:0,life:0.22})}
-function wakeDraw(f){const p=f.t/f.life,m=f.m,sx=m.x+(m.dir<0?-9:9),sy=m.y-27;
+function wakeDraw(f){if(malrecWakeDraw(f))return;const p=f.t/f.life, // Malrec's own timing (js/malrec.js)
+  m=f.m,sx=m.x+(m.dir<0?-9:9),sy=m.y-27;
   if(p<0.5){const u0=p/0.5;for(let j=0;j<3;j++){const u=u0-j*0.12;if(u<0||u>1)continue;
     lx.fillStyle=j%2?'#fff0b0':'#ffd070';lx.fillRect(Math.round(sx+(f.x-sx)*u),Math.round(sy+(f.y-6-sy)*u-Math.sin(u*3.1)*10),1,1)}
     lx.fillStyle='#ffd070';lx.fillRect(Math.round(sx),Math.round(sy)-1,1,1)}
@@ -176,7 +177,7 @@ const EATK_T={boss1:[0.81,0.05,0.08,0.16],malrec:[0.63,0.05,0.08,0.14],prior:[0.
 // Greyfang love pass (Art, v0.270; owner: the bite looked too fast, the rear-up barely read): legs down, a coil, a gape you
 // can see coming (wind2, the last GF_TELL of the wind-up), a low lunge and the jaws held shut on your face a beat. ?gfslow
 // plays a slightly slower take of his bite only, for comparison. Looks only, like the rest of EATK_T.
-const GF_SLOW=/[?&]gfslow\b/.test(location.search)?[0.78,0.08,0.22,0.2]:null,GF_TELL=0.45;
+const GF_SLOW=/[?&]gfslow\b/.test(location.search)?[0.78,0.08,0.22,0.2]:null,GF_TELL=0.45; // a mob's own MOB_POSES tell overrides it (Malrec 0.75: quick lift, long overhead hold)
 function mobT(img){return EATKT&&(img==='greyfang'&&GF_SLOW||EATK_T[img])||MOB_POSES[img].t}
 // How long the number for a melee hit you (or your pet) just took waits: the smear's length when the swing started this
 // very tick, so it pops on the strike frame. Guests get it too (their copy plays the same swing on 'mh').
@@ -185,7 +186,7 @@ function poseFrame(m){m.pfL=0;const cf=castFrame(m);if(cf)return cf;const P=MOB_
   if(m.swT>0&&m.rendAt!=null){m.pfL=1;const R=MOB_REND_IMG[m.def.img];let e=time-m.rendAt;for(let i=0;i<R.f.length;i++){if(e<R.t[i])return R.f[i];e-=R.t[i]}return R.f[R.f.length-1]}
   if(m.swT>0){const e=(m.swDur||0)-m.swT;if(e<t[1]){m.pfL=0.5;return P.smear}if(e<t[1]+t[2]){m.pfL=1;return P.hit}m.pfL=0.35;return P.rec}
   if(m.def.charge&&m.wind>0)return P.wind; // the boar lowering its head before a charge shows its head-down frame
-  if(m.near>0&&m.atk>0&&m.atk<t[0]&&m.aimX!==undefined)return P.wind2&&m.atk<t[0]*GF_TELL?P.wind2:P.wind; // wind2: a second wind-up frame (the tell) for its last part // no gleam on physical attacks (owner, Nov 28): glow is for casters
+  if(m.near>0&&m.atk>0&&m.atk<t[0]&&m.aimX!==undefined)return P.wind2&&m.atk<t[0]*(MOB_POSES[m.def.img].tell||GF_TELL)?P.wind2:P.wind; // wind2: a second wind-up frame (the tell) for its last part // no gleam on physical attacks (owner, Nov 28): glow is for casters
   return null}
 // The lunge (Art, v0.225): enemies stand a few pixels off you (def.reach), so their attack frames slide forward def.lunge
 // pixels toward you, the hit frame landing on your body: half way on the smear, all the way on the hit, a little on the
@@ -263,6 +264,7 @@ function fxTick(dt){
   if(!logMute)whistleIdle(dt);
   for(let i=0;i<mobs.length;i++){const m=mobs[i];if(m.swT>0)m.swT-=dt;if(m.near>0)m.near-=dt;if(m.howlT>0)m.howlT-=dt}
   [pet,pet2].forEach(q=>{if(q&&q.swT>0)q.swT-=dt});peers.forEach(r=>(r.pets||[]).forEach(q=>{if(q.swT>0)q.swT-=dt}));
+  finFxTick(dt); // Malrec's finale: the souls and the watching eye (js/malrec_finale.js)
   for(let i=fxo.length-1;i>=0;i--){const f=fxo[i];f.t+=dt;
     if(f.k==='bone'){if(f.home){f.tx=player.x;f.ty=player.y-8}const p=Math.min(1,f.t/f.life),bx=f.x0+(f.tx-f.x0)*p,by=f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*14;
       if(Math.random()<0.8)parts.push({x:bx+fr(-1,1),y:by+fr(-1,1),vx:fr(-4,4),vy:fr(-6,2),t:0,life:fr(0.25,0.5),col:Math.random()<0.35?'#9a7cc8':'#cfc6ae'}); // bone dust and a thread of grave-light
@@ -274,6 +276,7 @@ function fxTick(dt){
     else if(f.k==='sbolt')boltTick(f);
     else if(f.k==='bola'&&f.t>f.fl&&(f.m.dead||!(f.m.snare>0)))f.t=f.life; // the cord falls away when the snare ends
     else if(f.k==='frag'){if(f.y<f.gy)f.ang+=f.va*dt;f.vy+=160*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.y>f.gy){f.y=f.gy;f.vy*=-0.35;f.vx*=0.5}}
+    if(f.stay&&(zoneId!==f.z||mobs.some(o=>o.type===f.type&&!o.dead)))f.t=f.life; // a body that stays goes once you leave the area or it stands again
     if(f.t>=f.life)fxo.splice(i,1)}}
 // Where the bone ends up. Hit: it cracks apart on you. Dodged: it glances off and tumbles away. Short or broken off: it
 // clatters to the ground and lies there a moment.
@@ -298,13 +301,14 @@ function fxDraw(){
     else if(f.k==='kingend')kingEndDraw(f)
     else if(f.k==='flip'){let acc=0,i=0;const D=f.D,T=D.t;for(;i<T.length-1;i++){acc+=T[i];if(f.t<acc)break} // the frame for this moment
       const last=i===T.length-1,e=f.t-acc; // on the last frame: lies there (its time + hold), then fades; old deaths without fade fade over the last frame
-      const a=!last?1:D.fade?Math.max(0,Math.min(1,1-(e-T[i]-(D.hold||0))/D.fade)):Math.max(0,1-e/T[i]);
+      const a=!last||D.stay?1:D.fade?Math.max(0,Math.min(1,1-(e-T[i]-(D.hold||0))/D.fade)):Math.max(0,1-e/T[i]);
       if(f.sr){lx.globalAlpha=f.fl?a*Math.max(0,1-f.t/f.life):a;shadow(f.x,f.sy,f.sr)} // its shadow stays under it (a wisp's goes as it does)
       lx.globalAlpha=a;drawPose(D.f[i],f.x,f.y,f.dir,f.iw);lx.globalAlpha=1}
     else if(f.k==='parc'||f.k==='pthrust')playerFxDraw(f)
-})}
+});finFxDraw()} // the finale bosses' dark shapes (js/malrec_finale.js)
 // Every frame, after the lighting (so the dark doesn't swallow it): the bone in the King's hand, in the air and in pieces.
 function fxDrawLit(){
+  finFxDrawLit(); // Malrec's finale souls and the watching eye, over the dark (js/malrec_finale.js)
   drainDraw(); // v0.198: the Prior's flood swirling down (render.js)
   // The bone raised over his head while the cast bar fills, rising and trembling as it comes to the throw, grave-light
   // gathering into it.
@@ -766,7 +770,7 @@ function boltDraw(f){if(!f.go)return;const C=f.crit?1:0,T=Math.min(2,Math.floor(
   if(e<0.4+C*0.2){lx.fillStyle='#fffbe8';lx.globalAlpha=1-e/(0.4+C*0.2);px(a.x,a.y,(T?2:1)+C)}lx.globalAlpha=1}
 // Bolts in the air light the ground under them as they fly (render.js lights).
 function boltLights(){const L=[];for(let i=0;i<fxo.length;i++){const f=fxo[i];if(f.k!=='sbolt'||!f.go||f.t>f.fl+0.08)continue;
-  const q=f.landed?{x:f.ix,y:f.iy}:boltPos(f,f.t);L.push({x:q.x,y:q.y,r:tierAt(SBOLT.light,f.tier)+(f.crit?6:0),w:0,steady:1})}return L}
+  const q=f.landed?{x:f.ix,y:f.iy}:boltPos(f,f.t);L.push({x:q.x,y:q.y,r:tierAt(SBOLT.light,f.tier)+(f.crit?6:0),w:0,steady:1})}return L.concat(finLights())} // + the finale's souls (js/malrec_finale.js)
 
 /* ---------- Player death fall (Art card A, owner Nov 29: "everyone dies the same"; numbers in js/data/sprites.js PDEATH) ----------
    One fall for all 14 classes, built from each player picture's own standing frame (gear colours, weapon and off hand

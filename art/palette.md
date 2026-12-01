@@ -34,3 +34,17 @@ outline: the deep blue is its edge.
 
 Environment: grass #242c20, road #4a3e32, water #16242e, stone wall #3a3343, mortar #15131a, tree canopy #223020 / #3a4d33, gravestone #6b6470.
 UI: health #b3302f, mana #3b6fd1, XP #c9a227, target ring #ffcc33.
+
+Malrec finale (v0.303, `MFIN_FX` in `js/data/malrec_finale_fx.js`). Demon souls reuse Malrec's reds (#3a0e0c edge, #5a1418,
+#8a1e24, #ff5a2a core, #2c1420 smoke) plus each boss's own tint colours. The watching eye adds:
+
+| Key | Hex | Use |
+| --- | --- | --- |
+| f | #3a1418 | Eye flesh rim, nerve strands |
+| F | #5a2228 | Eye flesh lit |
+| w / W | #b8ae90 / #d8d0b4 | Eye white (dirty) / lit |
+| s | #7e7262 | Eye white shade |
+| i / o | #c8301c / #5a1010 | Iris / its dark ring |
+| N | #6a2a2e | Nerve strand lit |
+| lid | #4a1a1e | Eyelid when it blinks |
+| shape | #14060a | The dark shape a soul wraps into |

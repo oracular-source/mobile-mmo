@@ -7241,5 +7241,97 @@
    "Pincers straight enough now?"
   ],
   "answered": true
+ },
+ {
+  "version": "v0.308",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.308-malrec-idle-walk.gif",
+  "title": "Malrec in game: idle and walk",
+  "note": "His new body in the real sanctum: breathing idle, then he walks at you with the whole-body bob (no feet or hem stepping, the robe bottom never changes). True speed."
+ },
+ {
+  "version": "v0.308",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.308-malrec-swing.gif",
+  "title": "Malrec in game: staff swing",
+  "note": "Quick lift, long overhead hold (his own tell: the overhead frame shows for the last 75% of his wind-up), smack down. You just get the normal hit bonk, no knock-back. True speed.",
+  "ask": [
+   "Does the long overhead hold feel right in a real fight, or should the smack come a touch sooner?"
+  ]
+ },
+ {
+  "version": "v0.308",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.308-malrec-ashbolt.gif",
+  "title": "Malrec in game: Ash Bolt",
+  "note": "2 s cast with the lantern shaking, then the snap: the bolt now leaves from the front of the lantern, not his chest."
+ },
+ {
+  "version": "v0.308",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.308-malrec-rite.gif",
+  "title": "Malrec in game: Rite of Mending",
+  "note": "The 2 s heal cast: lantern raised high, gold glow pulsing, then the flare as the heal lands."
+ },
+ {
+  "version": "v0.308",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.308-malrec-candlewake.gif",
+  "title": "Malrec in game: Candle Wake",
+  "note": "The new 0.94 s pose (eyes only, no mouth ember). Gold motes leave his lantern at the peak, arc to the candle, its flame stretches and splits as the wisp tears free (wisp now comes at 0.94 s, was 0.5 s)."
+ },
+ {
+  "version": "v0.308",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.308-malrec-death-heap.gif",
+  "title": "Malrec in game: death, robes stay",
+  "note": "He falls into the empty robes heap and it stays on the floor (no fade) while the finale starts; it goes when you leave the floor. Enlarged x3 (long clip)."
+ },
+ {
+  "file": "v0.308-malrec-entrance.gif",
+  "lane": "art2",
+  "version": "v0.308",
+  "date": "2026-11-30",
+  "title": "Malrec's entrance (in the game)",
+  "tag": "Boss: Malrec",
+  "note": "Take A built into the game. The sanctum starts dark, candles out, his lantern low; he kneels praying until you're about 3.5 tiles away, then lifts his head, his eyes light, he rises, the lantern flares and the candles relight in a ripple out toward you, then he and his deacons turn on you. Slowed a little from the draft (2.6 s; candle ripple 0.24-0.3 s per step). He can't be targeted while it plays; once per run. The prayer and rise are drawn on his new 31x31 body; in this clip he drops back to the old body once standing, until the new body lands with the rest of the Malrec pass."
+ },
+ {
+  "version": "v0.308",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "boss",
+  "file": "v0.308-malrec-finale-souls.gif",
+  "title": "Malrec's finale: the demon souls",
+  "note": "When Brother Malrec falls, two demon souls (his demon red; bronze horns and orange eyes for the Bellringer, teal horns and pale eyes for the Prior) rise out of his robes, drift out to either side and each wraps into its boss: a dark shape fills out from the middle with an ember edge, the eyes light up first, then the boss stands there. Replaces the plain coming-back animations. Slower on purpose (owner, Nov 30): about 3 s until the bosses move (was under 1 s). The eye rises from the robes behind them. True speed, x3.",
+  "ask": [
+   "Can you tell which soul becomes which boss (bronze/orange = Bellringer, teal/pale = Prior)?",
+   "Speed: about 3 s from his fall to the bosses moving. Right, slower or faster?"
+  ]
+ },
+ {
+  "version": "v0.308",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "boss",
+  "file": "v0.308-malrec-finale-eye.gif",
+  "title": "Malrec's finale: the watching eye",
+  "note": "The death's little shadow wisp is now a floating eye (11x13: a dirty-white ball with red veins, an ember iris with a slit pupil, nerve strands hanging under it). It hangs over the fight, bobbing slowly, its pupil following the nearest player (here as you walk left, then right), blinks now and then and glances at the bosses. You can't target it and it never attacks; it will talk later. When both bosses fall it stares, shudders and zips off into the dark. True speed, x3.",
+  "ask": [
+   "Is the eye weird enough (unsettling, not cute)? Bigger, smaller, more veins?",
+   "Its flee: stare, shudder, zip away. Good, or should it sink back into the robes instead?"
+  ]
  }
 ]

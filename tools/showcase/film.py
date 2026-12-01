@@ -104,10 +104,32 @@ AREA['priordrain']='dungeon1'
 SETUP['priorrise']=_boss%'prior'+"P.x=23*16;P.y=16*16+12;P.dir=-1;P.tx=null;W.focus=m;W.at=6;W.act=()=>{P.y=12*16+8};W.n=130;"
 AREA['priorrise']='dungeon1'
 for _k,_a in {'priorvanish':'dungeon1','bellvanish':'dungeon1_f2','candlewake':'dungeon1_f2','wakemelt':'dungeon1_f2','finale':'dungeon1_f2'}.items():AREA[_k]=_a
+# Malrec finale (v0.308, Art 2): two demon souls leave his robes and wrap into the Bellringer and the Prior (finalesouls);
+# the watching eye hangs over the fight, its pupil following you as you walk, then flees when both fall (finaleeye; W.pre
+# runs the souls first). The bosses are held still (root, no casts) so the clip is about the looks.
+_fin="const m=G.mobs.find(m=>m.type==='malrec'&&!m.dead);m.noLoot=1;G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+6;P.y=m.y+52;P.dir=-1;P.tx=null;W.god=1;W.focus={x:m.x,y:m.y+6};"
+_hold="finale.mobs.forEach(o=>{o.root=99;o.atk=99;o.tollCd=99;o.graspCd=99;o.bolt=99;o.state='idle'});"
+SETUP['finalesouls']=_fin+"W.acts=[[6,()=>killMob(m)],[7,()=>{finale.cd=99;%s}]];W.n=150;"%_hold
+SETUP['finaleeye']=_fin+"W.preAct=()=>{};killMob(m);finale.cd=99;W.pre=110;W.acts=[[0,()=>{%s}],[20,()=>{P.tx=P.x-50;P.ty=P.y-6}],[70,()=>{P.tx=P.x+90;P.ty=P.y}],[140,()=>finale.mobs.forEach(o=>{if(!o.dead)killMob(o)})]];W.n=230;"%_hold
+AREA['finalesouls']=AREA['finaleeye']='dungeon1_f2'
 # Malrec pass (v0.285, Art 2): the BEFORE clip: Brother Malrec standing, then two swings of his censer-staff at you close up.
 SETUP['malrecbefore']=("const m=G.mobs.find(m=>m.type==='malrec'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+14;P.y=m.y-3;P.dir=-1;P.tx=null;"
   "m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=1.4;m.bolt=99;m.healCd=99;m.tollCd=99;m.graspCd=99;W.focus={x:m.x+7,y:m.y-6};W.n=120;W.god=1;")
 AREA['malrecbefore']='dungeon1_f2'
+# Malrec's new body (v0.308, Art 2): idle then the walk bob, a swing at you, Ash Bolt from the lantern, Rite of Mending,
+# and the death: the empty robes stay on the floor while the finale starts (owner, Nov 30).
+_mal="const m=G.mobs.find(m=>m.type==='malrec'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});m.bolt=99;m.healCd=99;m.tollCd=99;m.graspCd=99;P.tx=null;P.dir=-1;W.god=1;"
+SETUP['malrecwalk']=_mal+"m.state='idle';P.x=m.x+80;P.y=m.y+4;W.focus={x:m.x+40,y:m.y-8};W.at=50;W.act=()=>{m.state='chase';m.threat={p:999,pet:0};m.atk=99};W.n=130;"
+SETUP['malrecswing']=_mal+"P.x=m.x+16;P.y=m.y-3;m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=1.0;W.focus={x:m.x+11,y:m.y-8};W.n=78;"
+SETUP['malrecbolt']=_mal+"P.x=m.x+80;P.y=m.y-2;m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=99;m.bolt=0.05;W.focus={x:m.x+40,y:m.y-10};W.n=82;"
+SETUP['malrecrite']=_mal+"P.x=m.x+60;P.y=m.y-2;m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=99;W.focus={x:m.x+20,y:m.y-10};W.at=4;W.act=()=>{m.hp=m.maxhp*0.6;m.casting={name:'Rite of Mending',t:0,dur:2,heal:1,who:m,boss:1}};W.n=80;"
+SETUP['malrecheap']=_mal+"P.x=m.x+30;P.y=m.y+40;m.state='idle';W.focus={x:m.x+6,y:m.y+8};W.at=6;W.act=()=>killMob(m);W.n=165;"
+for _k in ('malrecwalk','malrecswing','malrecbolt','malrecrite','malrecheap'):AREA[_k]='dungeon1_f2'
+# Malrec's entrance (Art 2, v0.308, take A): walk up the carpet through the dark sanctum; 3.5 tiles from him he rises, his
+# lantern flares and the candles relight out toward you, then he and his deacons turn on you.
+SETUP['malrecent']=("const m=G.mobs.find(m=>m.type==='malrec'&&!m.dead);const sq=G.mobs.filter(o=>o.sp&&o.sp.group===m.sp.group);G.mobs.forEach(o=>{if(sq.indexOf(o)<0)o.dead=true});"
+  "P.x=m.x+8;P.y=m.y+118;P.dir=1;P.tx=m.x+8;P.ty=m.y+34;W.focus={x:m.x+8,y:m.y+30};W.acts=[[150,()=>{sq.forEach(o=>{o.root=99;o.atk=99;o.bolt=99;o.healCd=99})}]];W.n=170;W.god=1;")
+AREA['malrecent']='dungeon1_f2'
 # The first horse (Code M1, v0.286): W.acts = [[frame, function], ...]; simState.film lets the horse work while the filmer
 # steps the game (the sim never sets it). horsepuff: call the horse at the stable, trot off, send it away. automount: a beetle
 # knocks you off, you kill it, 3 calm seconds later you're back on.
@@ -142,7 +164,7 @@ async def main(scene):
       return out}'''.replace("scene==='crowd'","true")
     shots=await pg.evaluate(js)
     for i,s in enumerate(shots): open(f'{OUT}/{scene}{i:03d}.png','wb').write(base64.b64decode(s.split(',')[1]))
-    print(scene,len(shots),'errors',errs); await b.close()
+    print(scene,len(shots),'errors',errs,'S',await pg.evaluate('()=>S')); await b.close()
 OUT=os.environ.get('FILM_OUT','/tmp/film')
 CLEAN=len(sys.argv)>2 and sys.argv[2]=='clean'
 asyncio.run(main(sys.argv[1]))

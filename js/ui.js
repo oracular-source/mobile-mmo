@@ -693,17 +693,18 @@ $('cbox').addEventListener('click',e=>{
 });
 
 function nextTarget(){
-  const list=mobs.filter(m=>!m.dead&&dist(m,player)<130).sort((a,b)=>dist(a,player)-dist(b,player));
+  const list=mobs.filter(m=>!m.dead&&!m.ent&&dist(m,player)<130).sort((a,b)=>dist(a,player)-dist(b,player));
   if(!list.length){log('No targets nearby.','#9aa');return}
   const i=list.indexOf(player.target);switchTarget(list[(i+1)%list.length]);
 }
 // Back is Next in reverse (v0.29.1, owner): both walk the same nearest-first list, so you can step either way and never get lost.
 function backTarget(){
-  const list=mobs.filter(m=>!m.dead&&dist(m,player)<130).sort((a,b)=>dist(a,player)-dist(b,player));
+  const list=mobs.filter(m=>!m.dead&&!m.ent&&dist(m,player)<130).sort((a,b)=>dist(a,player)-dist(b,player));
   if(!list.length){log('No targets nearby.','#9aa');return}
   const i=list.indexOf(player.target);switchTarget(list[i<0?list.length-1:(i-1+list.length)%list.length]);
 }
-function switchTarget(m){if(!m||m===player.target)return;player.target=m}
+function switchTarget(m){if(!m||m===player.target||m.ent)return; // ent: Malrec praying or rising can't be targeted
+player.target=m}
 function toggleSit(){if(player.dead)return;player.sit=!player.sit;if(player.sit){player.tx=null;player.cast=null;log('You sit down.','#9aa')}else log('You stand up.','#9aa')}
 
 /* ---------- Log panel (v0.30.1) ----------

@@ -100,7 +100,7 @@ function drawCritters(){
 function drawGlows(){
   const flame=(x,y,big)=>{const k=Math.floor(time*8)%3;lx.fillStyle='#e0611f';lx.fillRect(x-1,y-4-(k===1?1:0),3,4);if(big){lx.fillRect(x-2,y-2,5,2)}lx.fillStyle='#ffb347';lx.fillRect(x,y-3,1,2);if(k!==2){lx.fillStyle='#ffe9a8';lx.fillRect(x,y-2,1,1)}};
   lx.save();lx.translate(-camX,-camY);
-  const CA=curArea();if(CA){const A=CA;A.flames.forEach(f=>{if(f.hid)return;if(f.out&&!f.out.dead){if(Math.floor(time*3+f.x)%2){lx.fillStyle='#8a8690';lx.fillRect(f.x,f.y-3,1,1);lx.fillRect(f.x+(Math.floor(time*1.5)%2),f.y-5,1,1)}return}if(f.tiny){const k=Math.floor(time*6+f.x)%3;lx.fillStyle='#ffb347';lx.fillRect(f.x,f.y-2-(k===1?1:0),1,2);lx.fillStyle='#ffe9a8';lx.fillRect(f.x,f.y-1,1,1)}else if(f.lamp){lx.fillStyle=Math.floor(time*5)%4?'#ffd27a':'#ffb347';lx.fillRect(f.x+4,f.y-4,2,3)}else flame(f.x,f.y,f.big)});
+  const CA=curArea();if(CA){const A=CA;A.flames.forEach(f=>{if(f.hid||(f.ent&&!malEntLit(f)))return;if(f.out&&!f.out.dead){if(Math.floor(time*3+f.x)%2){lx.fillStyle='#8a8690';lx.fillRect(f.x,f.y-3,1,1);lx.fillRect(f.x+(Math.floor(time*1.5)%2),f.y-5,1,1)}return}if(f.tiny){const k=Math.floor(time*6+f.x)%3;lx.fillStyle='#ffb347';lx.fillRect(f.x,f.y-2-(k===1?1:0),1,2);lx.fillStyle='#ffe9a8';lx.fillRect(f.x,f.y-1,1,1)}else if(f.lamp){lx.fillStyle=Math.floor(time*5)%4?'#ffd27a':'#ffb347';lx.fillRect(f.x+4,f.y-4,2,3)}else flame(f.x,f.y,f.big)});
     // Cold motes drifting up out of the crypt mouth.
     A.objs.forEach(o=>{if(o.kind!=='crypt_mouth')return;const cx=o.x*T+o.w*T/2,cy=(o.y+o.h)*T-8;for(let i=0;i<4;i++){const ph=(time*0.6+i/4)%1;lx.fillStyle=i%2?'#6f8fe0':'#b9cbbf';lx.fillRect(Math.round(cx-8+i*5+Math.sin(time+i)*2),Math.round(cy-ph*22),1,1)}});
     // Dust turning in the daylight shafts (rat tunnel) and rising out of the sinkhole (crossroads).
@@ -210,7 +210,7 @@ function enterZone(id,from,at,land){ // land (v0.172): [x,y] in tiles where you 
   // and the run clock and tally start (shown on the way out).
   // v0.66: only a fresh run resets (the floors were just rebuilt above); run.home = the floor you came in by.
   if(fresh)finaleReset();else if(finale.on)finaleAbort(); // v0.79: a new run starts clean; leaving the floor mid-finale puts it back to wait
-  if(A&&A.instance&&fresh){run.t0=time;run.kills=0;run.xp=0;run.loot=[];run.chest=null;run.portal=null;run.stairs=null;run.atPortal=false;run.wakes=0;run.home=A.id}
+  if(A&&A.instance&&fresh){run.t0=time;run.kills=0;run.xp=0;run.loot=[];run.chest=null;run.portal=null;run.stairs=null;run.atPortal=false;run.wakes=0;run.home=A.id;run.malStage=0} // malStage: Malrec's entrance, once per run (js/malrec_entrance.js)
   player.held=0;player.stunT=0;player.mireT=0;player.tollT=0;
   if(pet&&pet.charm){if(pet.charm.mirror)releaseCharm(true);pet=null} // a charmed mob belongs to the zone you left (a shared one goes back to the host)
   if(pet){pet.x=player.x-10;pet.y=player.y+4;pet.target=null;}
@@ -438,10 +438,10 @@ function mobCast(m,dt){const c=m.def.cast;
   if(m.aslow>0&&m.slowCast)dt/=(m.aslowX||1.6);
   if(m.casting){m.casting.t+=dt;if(m.casting.t<m.casting.dur)return true;const foe=m.casting.foe;m.casting=null;m.bolt=c.every;castPlay(m,'bolt');
     if(foe){if(!peerHere(foe)||dist(m,foe)>c.range||!sightClear(m,foe)){if(peerHere(foe))floatText(foe.x,foe.y-20,'MISS',c.col);return false} // at another player (multiplayer)
-      beams.push({x1:m.x,y1:m.y-12,x2:foe.x,y2:foe.y-8,t:0,col:c.col});burst(foe.x,foe.y-8,c.col,8);netSpellAlly(m,foe,c.boss?(8+2*m.lv):(m.def.dmg+m.def.dmgl*m.lv)*c.x,c.name,c.col);return false}
+      {const o=mobBoltFrom(m);beams.push({x1:o.x,y1:o.y,x2:foe.x,y2:foe.y-8,t:0,col:c.col})}burst(foe.x,foe.y-8,c.col,8);netSpellAlly(m,foe,c.boss?(8+2*m.lv):(m.def.dmg+m.def.dmgl*m.lv)*c.x,c.name,c.col);return false}
     if(dist(m,player)>c.range){floatText(player.x,player.y-20,'MISS',c.col);log('The '+c.name.toLowerCase()+' falls short. You were out of range.','#9fb8e0');return false}
     if(!sightClear(m,player)){floatText(player.x,player.y-20,'MISS',c.col);log('The '+c.name.toLowerCase()+' breaks on the wall.','#9fb8e0');return false} // v0.126
-    beams.push({x1:m.x,y1:m.y-12,x2:player.x,y2:player.y-8,t:0,col:c.col});burst(player.x,player.y-8,c.col,8);
+    {const o=mobBoltFrom(m);beams.push({x1:o.x,y1:o.y,x2:player.x,y2:player.y-8,t:0,col:c.col})} // Malrec's leaves his lantern (js/malrec.js)burst(player.x,player.y-8,c.col,8);
     if(player.buffs.deflect>0){floatText(player.x,player.y-20,'DODGE','#cfd6e0');log('You dodge the '+c.name.toLowerCase()+'.','#9fb8e0');return false}
     mobSpellHit(m,c.boss?(8+2*m.lv):(m.def.dmg+m.def.dmgl*m.lv)*c.x,c.name,c.col);return false}
   m.bolt=(m.bolt===undefined?c.first:m.bolt)-dt;
@@ -668,7 +668,7 @@ function tollWave(r){const m=r.toll;if(!m||r.hit||player.dead)return;const d=flo
 // v0.194 (owner OK'd the draft): he lifts his caged flame and it turns gold (the call), gold motes cross to the candle, its
 // flame stretches and flares, and WAKE.form seconds later the wisp tears free of it. That candle stays dark (a thread of
 // smoke) until its wisp is killed or reaches him, so you can count the wisps still out by the dark candles (owner).
-const WAKE={heal:0.08,reach:12,form:0.5};
+const WAKE={heal:0.08,reach:12,form:0.94}; // form 0.94 (v0.303): the wisp tears free as his new 0.94 s Candle Wake pose ends (was 0.5)
 function candleWake(m,dt){m.wakes=m.wakes||0;
   while(m.wakes<5&&m.hp<=m.maxhp*(1-(m.wakes+1)/6)){m.wakes++;
     const A=curArea(),cs=A?A.objs.filter(o=>o.kind==='candle'&&Math.hypot(o.x*T+8-m.hx,o.y*T+8-m.hy)<10*T):[];
@@ -701,7 +701,7 @@ function killQuiet(m){m.dead=true;m.hp=0;m.sp.timer=Infinity;m.sp.mob=null;if(pl
 const VANISH={at:0.25,chest:1.5,toll:0.42}; // chest: seconds until it drops in (after the animation); toll: the slam in his animation
 const FINALE={hp:0.5,dmg:0.75,gap:4,first:2.5,pass:3,rise:60,ring:3,drag:10};
 const finale={on:false,done:false,armed:false,turn:'toll',cd:0,mobs:[],L:null,at:null,A:null}; // A = the floor it's on
-function finaleReset(){finale.on=false;finale.done=false;finale.armed=false;finale.mobs=[];finale.L=null;finale.at=null;finale.A=null}
+function finaleReset(){finFxClear();finale.body=null;finale.on=false;finale.done=false;finale.armed=false;finale.mobs=[];finale.L=null;finale.at=null;finale.A=null}
 function vanishMob(m){const prior=!!m.def.grasp;m.casting=null;m.vanished=1;
   animBoss(m,prior?'prior_vanish':'bellringer_vanish');shake(2,0.3); // a boss leaving is story: a little shake
   if(!prior)rings.push({x:m.x,y:m.y,t:-VANISH.toll,life:TOLL.slowR/TOLL.spd+0.25,toll:m,hit:false,last:1}); // his last toll, when the clapper hits the floor
@@ -727,10 +727,13 @@ function finaleTurn(kind){if(finale.cd>0)return false;const other=finale.mobs.fi
   return finale.turn===kind||!other||other.dead}
 function finaleNext(kind){finale.turn=kind==='toll'?'grasp':'toll';finale.cd=FINALE.gap}
 function startFinale(x,y,lv){const A=curArea();finale.A=A;finale.on=true;finale.armed=false;finale.at={x:x,y:y,lv:lv};finale.turn='toll';finale.cd=FINALE.first;finale.mobs=[];
+  // v0.303 (Art 2, owner Nov 30): two demon souls leave Malrec's robes (where he fell; a retry: the same robes) and wrap into the two (js/malrec_finale.js).
+  const mb=mobs.find(o=>o.def.end&&o.dead);if(mb)finale.body={x:mb.x,y:mb.y};const body=finale.body||{x:x,y:y};
   ['bellringer','prior'].forEach((t,i)=>{let bx=x+(i?44:-44),by=y+14;if(blocked(bx,by)){bx=x;by=y+14}
     const b=spawn({type:t,x:bx,y:by,timer:0,mob:null,group:'finale',lv:[lv,lv],noRespawn:true});
     b.finale=1;b.noLoot=1;b.maxhp=Math.round(b.maxhp*FINALE.hp);b.hp=b.maxhp;b.state='chase';b.threat.p=1;b.graspCd=99;b.tollCd=99;finale.mobs.push(b);
-    b.rising=animBoss(b,i?'prior_return':'bellringer_return')}); // v0.194: the Prior rises out of the water, the Bellringer's eyes open in the dark
+    b.rising=finSoul(b,i?'prior':'bell',body.x,body.y)}); // v0.303: each one's soul flies to him and wraps into him (was BOSS_FX prior_return / bellringer_return, v0.194)
+  finEyeStart(body.x,body.y); // the watching eye rises from the robes (js/malrec_finale.js)
   shake(3,0.5);log('Brother Malrec falls, and the bell tolls by itself. Out of the dark and the water they come back for him: the Bellringer and the Drowned Prior!','#d8e0ff');
   banner('They return','The Bellringer and the Drowned Prior','#9fd8c0');
   // The flood (an instance only): every open floor tile in the sanctum floods except a ring round the middle. Farthest
@@ -752,7 +755,7 @@ function finaleTick(dt){if(!finale.on&&!finale.armed)return;const A=curArea();
   const pr=finale.mobs.find(o=>o.def.grasp&&!o.dead);
   if(pr&&!player.dead&&!(player.stunT>0)&&inWater(player)&&dist(pr,player)>20)moveToward(player,pr.x,pr.y,FINALE.drag,dt); // the water drags you toward him
   if(finale.mobs.length&&finale.mobs.every(o=>o.dead))finishFinale()}
-function finishFinale(){finale.on=false;finale.done=true;const A=curArea();finaleDrainSlow(finale.A);
+function finishFinale(){finale.on=false;finale.done=true;finEyeFlee();const A=curArea();finaleDrainSlow(finale.A);
   log('The two of them break apart into water and ash, and the monastery falls quiet at last.','#ffd27a');
   if(A&&A.instance&&finale.at)dungeonCleared(finale.at.x,finale.at.y)}
 // The finale won (v0.198): its flood drains away toward the ring of stone in the middle like the Prior's room, back to the
@@ -764,7 +767,7 @@ function finaleDrainSlow(A){const L=finale.L;if(!L||!A||!L.risen||!L.risen.lengt
 // The flood sinks back (the finale won, or you died in it).
 function finaleDrain(A){const L=finale.L;if(!L||!A)return;L.rise=null;(L.risen||[]).forEach(q=>{A.rows[q.y]=A.rows[q.y].slice(0,q.x)+q.c+A.rows[q.y].slice(q.x+1);A.slow[q.y*A.w+q.x]=0});L.risen=[];finale.L=null;repaintArea(A)}
 // You died, or left the floor, mid-finale: the two go, the water goes, and it waits for you in the sanctum.
-function finaleAbort(){if(!finale.on)return;finale.mobs.forEach(o=>{if(!o.dead)killQuiet(o);const i=mobs.indexOf(o);if(i>=0)mobs.splice(i,1)});
+function finaleAbort(){if(!finale.on)return;finFxClear();finale.mobs.forEach(o=>{if(!o.dead)killQuiet(o);const i=mobs.indexOf(o);if(i>=0)mobs.splice(i,1)});
   finale.mobs=[];finaleDrain(finale.A);finale.on=false;finale.armed=true}
 // The end of the dungeon: Malrec's chest where he fell and the way out behind it (moved here from killMob in v0.79).
 function dungeonCleared(x,y){const A=curArea();if(net.role==='host'&&net.shared)netZone({t:'dc',x:Math.round(x),y:Math.round(y)}); // multiplayer: everyone gets their own chest and the stairs

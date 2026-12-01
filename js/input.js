@@ -61,7 +61,7 @@ function tapWorld(clientX,clientY,targetOnly){
   if(zoneId==='over'&&Math.hypot(wx-SIGN.x,wy-(SIGN.y-11))<11){say(SIGN,SIGN.text,true);return}
   {const A=curArea(),f=A&&A.folk&&A.folk.find(n=>Math.hypot(wx-n.x,wy-(n.y-9))<12);if(f){folkTap(f);return}} // townsfolk (v0.158): talk, then their service
   let best=null,bd=1e9;
-  mobs.forEach(m=>{if(m.dead)return;const img=IMG[m.def.img];const d=Math.hypot(wx-m.x,wy-(m.y-img.h/2));if(d<Math.max(12,img.h*0.8)&&d<bd){bd=d;best=m}});
+  mobs.forEach(m=>{if(m.dead||m.ent)return;const img=IMG[m.def.img];const d=Math.hypot(wx-m.x,wy-(m.y-img.h/2));if(d<Math.max(12,img.h*0.8)&&d<bd){bd=d;best=m}});
   // Another player (multiplayer): tapping them picks them for your heals (tap again to heal yourself). Your enemy target stays.
   {const pa=peerAt(wx,wy,11);if(pa&&pa.d<bd){allyToggle(pa.p.id);return}}
   if(best){switchTarget(best);if(settings.tapCast&&!(best.mez>0)&&!(best.root>0&&!settings.autoRoot))castSlot(0);return} // tapping a sleeping mob (or a rooted one, with Auto on roots off) only targets it

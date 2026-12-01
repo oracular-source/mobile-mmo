@@ -90,7 +90,7 @@ function engage(m,byPet,ally){ // ally: the id of another player who pulled it (
 // src 'npc' = a guard. XP only goes to the player if they did at least half the damage.
 let critShow=0; // set just before a hit that is a crit by rule (Ambush), so it reads as one; no 'CRIT!' word (owner, v0.241)
 function hitMob(m,dmg,kind,label,src){
-  if(m.dead)return;
+  if(m.dead||m.ent)return; // ent: Brother Malrec praying or rising takes no hits (js/malrec_entrance.js)
   const ally=src==='ally'||src==='allypet'; // another player's hit (multiplayer host): worked out on their phone already
   if(src!=='npc'&&!ally&&m.mark)dmg*=m.mark; // Ranger's Hunter's Mark: your (and your pet's) hits do more
   if(src!=='npc'&&!ally&&m.crack>0)dmg*=1.2; // Sunder (Warrior fork): cracked armor

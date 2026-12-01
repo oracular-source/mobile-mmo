@@ -117,6 +117,7 @@ function update(dt){
     if(m.dead)return;
     if(m.kh)kingHeadTick(m,dt); // the Skeleton King tearing his head off: the clock runs and the bats come out even while he's stunned (js/world.js)
     if(m.lord&&!m.mirror&&(m.state!=='chase'||m.lord.dead)){batGone(m);return} // a bat whose fight is over flies back into him
+    if((m.ent||m.entHold||m.def.end)&&malrecEntTick(m,dt))return; // Brother Malrec praying or rising, his deacons waiting with him (js/malrec_entrance.js)
     if(m.mirror){mirrorTick(m,dt);return} // multiplayer guest: a copy of the host's monster (js/net.js)
     if(tickDots(m,dt))return;
     if(m.climb>0){m.climb-=dt;return} // still climbing out of its wall hole (HOLE_CLIMB in js/world.js): it can be hit, but doesn't move or attack yet

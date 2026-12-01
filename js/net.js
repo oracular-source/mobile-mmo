@@ -529,7 +529,7 @@ function floorApply(d){const A=curArea();if(!netGuestMirror()||!A||d.z!==zoneId)
   if(wet||!!A.drained!==!!d.dr){A.drained=!!d.dr;const R0=A.rows0||A.rows;
     A.rows=R0.map((r,y)=>{let o='';for(let x=0;x<A.w;x++){const c=r[x];o+=want[y*A.w+x]?'z':(A.drained&&c==='z'?'Z':c)}return o});
     for(let i=0;i<want.length;i++)A.slow[i]=want[i];repaintArea(A);if(!A.slow.some(v=>v))slowArea=null}
-  if(path)pathReset();floorG.on=!!d.f;floorG.pr=d.pr||0}
+  if(path)pathReset();if(!!d.f!==floorG.on)finGuest(!!d.f,A);floorG.on=!!d.f;floorG.pr=d.pr||0} // finGuest: the watching eye over the host's finale (js/malrec_finale.js)
 // Guest, every frame: in the host's finale, the black water drags you toward the Prior too.
 function floorTick(dt){if(!floorG.on||!netGuestMirror()||player.dead||player.stunT>0)return;const pr=mirrors.get(floorG.pr);
   if(pr&&!pr.dead&&inWater(player)&&dist(pr,player)>20)moveToward(player,pr.x,pr.y,FINALE.drag,dt)}
@@ -615,6 +615,7 @@ function mirrorIn(d){if(net.role!=='guest'||d.f!=='h')return false;
   if(d.t==='wu'){const m=mirrors.get(d.i);if(!m||m.dead||!netGuestMirror())return true;m.atk=Math.max(0.01,Math.min(2,+d.a||0));m.aimX=+d.x||m.x;m.aimY=+d.y||m.y;m.wuEnd=time+m.atk+0.4;m.near=0.3;return true} // the wind-up starts: same countdown the host runs
   if(d.t==='cp'){const m=mirrors.get(d.i);if(!m||m.dead||!netGuestMirror())return true;const k=String(d.k||'');
     if(k==='charge'){m.wind=CHARGE.wind;m.dir=player.x>m.x?1:-1;floatText(m.x,m.y-18,'lowers its head','#ffd27a')} // its head-down frame (anim.js), then the rush arrives as moves
+    else if(k==='malent')malrecEntGuest(m); // Brother Malrec rises (js/malrec_entrance.js)
     else if(k==='howl'){animHowl(m);log(cap(m.def.name)+' throws back his head and howls!','#ffb37a')}
     else{castPlay(m,k);const w=TELL_SAY[k];if(w)floatText(m.x,m.y-26,w[0],w[1],k==='squeal')}return true}
   if(d.t==='sp'){const m=mirrors.get(d.i);if(!m||m.dead||player.dead)return true;const col=d.c||'#c8a0ff',base=Math.max(0,Math.min(9999,+d.b||0));
