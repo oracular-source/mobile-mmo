@@ -6,13 +6,56 @@
    "date": "2026-11-30",
    "lane": "animation",
    "tag": "Animation: front/back views",
+   "version": "v0.306",
+   "file": "v0.305-gnaw-sidetail.gif",
+   "title": "Gnawbone side walk: tail and bone swing",
+   "note": "Your note: from the side his tail tip and bone didn't swing. Left = before, right = now: the curl and bone lift a pixel on one step and drop a pixel on the other (stand, up, stand, down); the root at his rump stays put.",
+   "ask": [
+    "Swing big enough, or 2 px?"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: front/back views",
+   "version": "v0.306",
+   "file": "v0.305-oldscar-eye.gif",
+   "title": "Old Scar: good red eye facing left",
+   "note": "Facing right you see his milky blind eye; facing left you now see his good red eye (walk, bites, rend and death too). Front view unchanged."
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: front/back views",
+   "version": "v0.306",
+   "file": "v0.305-pincer-beetle.gif",
+   "title": "Mire beetle: straight pincer from the side",
+   "note": "Your note: the side pincer curled down. Now it points straight forward with a pale tip (bite recovery frame too)."
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: front/back views",
+   "version": "v0.306",
+   "file": "v0.305-pincer-ironshell.gif",
+   "title": "Ironshell: straight pincer from the side",
+   "note": "Same fix: straight forward, pale tip, no curl down.",
+   "ask": [
+    "Pincers straight enough now?"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: front/back views",
    "version": "v0.304",
    "file": "v0.302-ns-ingame.gif",
    "title": "In the game: wolf and rat turning",
    "note": "Live now: a blight wolf (Wolfwood) and a grave rat (graveyard) walking down then up in the real game. Every wolf, boar, rat and beetle turns like this; fights stay side-on.",
    "ask": [
     "Look right in the game? (try it on your phone)"
-   ]
+   ],
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -24,7 +67,8 @@
    "note": "Your note: way thicker than he looks. Now 2 px narrower, legs closer, lean like the side view.",
    "ask": [
     "Lean enough now?"
-   ]
+   ],
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -45,7 +89,8 @@
    "note": "Your note: tail didn't move and looked messy. One clean tail curling once round one clean bone; the whole tail swings as he walks (root still, curl and bone swing most).",
    "ask": [
     "Tail better?"
-   ]
+   ],
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -75,7 +120,8 @@
    "note": "Your note: ears as big as Gnawbone's. Now one pink pixel each, front and back.",
    "ask": [
     "Ears right now?"
-   ]
+   ],
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -105,7 +151,8 @@
    "note": "A hooked pincer now sticks out the front of his head from the side (the in-game look), and thick pale-tipped mandibles from the front.",
    "ask": [
     "Pincers read now?"
-   ]
+   ],
+   "answered": true
   },
   {
    "date": "2026-11-30",

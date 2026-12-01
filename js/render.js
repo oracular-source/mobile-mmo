@@ -31,14 +31,15 @@ function mk(rows,pal,scale){
   const f=document.createElement('canvas');f.width=c.width;f.height=c.height;const fg=f.getContext('2d');fg.translate(c.width,0);fg.scale(-1,1);fg.drawImage(c,0,0);
   return{c:c,f:f,w:c.width,h:c.height,px:px};
 }
-// A picture with step frames (walk cycle: stand, step, stand, step). One step frame is used for both steps.
-function mkWalk(rows,step,pal,scale){const im=mk(rows,pal,scale),st=mk(step,pal,scale);im.steps=[st,st];return im}
+// A picture with step frames (walk cycle: stand, step, stand, step). One step frame is used for both steps,
+// unless a second one is given (Old Gnawbone: his tail and bone swing up on one step, down on the other).
+function mkWalk(rows,step,pal,scale,step2){const im=mk(rows,pal,scale),st=mk(step,pal,scale);im.steps=[st,step2?mk(step2,pal,scale):st];return im}
 const IMG={druid:mk(SPR.druid,PAL),dead:mk(SPR.dead,PAL),rat:mkWalk(SPR.rat,SPR.ratstep,Object.assign({},PAL,RAT_PAL.rat)),beetle:mk(SPR.beetle,PAL),
   guard:mk(SPR.guard,PAL),warrior:mk(SPR.warrior,PAL),rogue:mk(SPR.rogue,PAL),
   necro:mk(SPR.necro,Object.assign({},PAL,{p:'#2e2338',P:'#1d1626',x:'#b8b4c4'})),
   pet:mk(SPR.dead,Object.assign({},PAL,{z:'#cfc8b2',Z:'#9a9282',r:'#2a4a28',e:'#7dffa6'})),minion:mk(SPR.dead,Object.assign({},PAL,{z:'#9a9282',Z:'#6b6470',r:'#3a1418',e:'#ff3b30'})),blade:mk(SPR.blade,PAL),
   earth:mk(SPR.elem,Object.assign({},PAL,{A:'#8a6a48',a:'#5e4630',e:'#ffd27a'})),fire:mk(SPR.elem,Object.assign({},PAL,{A:'#ff9a4a',a:'#c4471f',e:'#fff3c4'})),peddler:mk(SPR.peddler,PAL),crow:mk(SPR.crow,PAL),crowfly:mk(SPR.crowfly,PAL),frog:mk(SPR.frog,PAL),
-  gnaw:mkWalk(SPR.gnaw,SPR.gnawstep,Object.assign({},PAL,RAT_PAL.gnaw)),
+  gnaw:mkWalk(SPR.gnaw,SPR.gnawstep,Object.assign({},PAL,RAT_PAL.gnaw),1,SPR.gnawstep2),
   trat:mkWalk(SPR.rat,SPR.ratstep,Object.assign({},PAL,RAT_PAL.trat)),
   tratfront:mkWalk(SPR.ratfront,SPR.ratfrontstep,Object.assign({},PAL,RAT_PAL.trat)), // climbing out of a hole (js/anim.js)
   brat:mkWalk(SPR.brat,SPR.bratstep,Object.assign({},PAL,RAT_PAL.brat)),
@@ -619,6 +620,17 @@ function drawMountedNS(pim,moving,ns,e,cls){e=e||player;cls=cls||CLS;
 // tucking in); Old Scar's rend replaces every third bite. (Enemy big-hit gleam taken out, v0.217: physical attacks stay physical.)
 Object.keys(ROUND_FX.casts).forEach(k=>{MOB_CAST_IMG[k]=MOB_CAST_IMG[k]||{};Object.keys(ROUND_FX.casts[k]).forEach(n=>{const C=ROUND_FX.casts[k][n],f=p=>({im:mk(p.rows,C.pal),ax:p.ax,by:p.by});MOB_CAST_IMG[k][n]={h:C.h.map(f),r:C.r.map(f),rt:C.rt}})});
 const MOB_REND_IMG={};Object.keys(ROUND_FX.rend).forEach(k=>{const R=ROUND_FX.rend[k];MOB_REND_IMG[k]={t:R.t,life:R.t.reduce((a,b)=>a+b,0),f:R.f.map(p=>({im:mk(p.rows,R.pal),ax:p.ax,by:p.by}))}});
+// Old Scar is blind in his right eye (Art 1, v0.305, owner: "a red eye when he turns the other way"). His side pictures
+// face right, so we see the milky eye; facing left the game shows the mirrored copy (.f), which would put the blind eye on
+// his left too. So each mirrored copy is redrawn from the same grid with the milky colour swapped for a red eye. Matched by
+// colour, not letter, because his walk, attack, rend and death grids each use their own letters. Looks only.
+const EYE_SWAP={oldscar:{from:'#c8c4bc',to:'#ff3b30'}};
+function eyeSwapF(im,rows,pal,sw){const p={};for(const k in pal)p[k]=pal[k].toLowerCase()===sw.from?sw.to:pal[k];im.f=mk(rows,p).f}
+Object.keys(EYE_SWAP).forEach(k=>{const sw=EYE_SWAP[k],S=REDO_SPR,P=MOB_POSES[k],D=MOB_POSES._deaths[k],R=ROUND_FX.rend[k];
+  if(IMG[k]&&S[k]){eyeSwapF(IMG[k],S[k],REDO_PAL[k],sw);if(S[k+'step']&&IMG[k].steps)eyeSwapF(IMG[k].steps[0],S[k+'step'],REDO_PAL[k],sw)} // both steps share one picture
+  if(P&&MOB_POSE_IMG[k])['wind','wind2','smear','hit','rec'].forEach(s=>{if(P[s])eyeSwapF(MOB_POSE_IMG[k][s].im,P[s].rows,P.pal,sw)});
+  if(D&&MOB_DEATH_IMG[k])D.f.forEach((p,i)=>eyeSwapF(MOB_DEATH_IMG[k].f[i].im,p.rows,D.pal,sw));
+  if(R&&MOB_REND_IMG[k])R.f.forEach((p,i)=>eyeSwapF(MOB_REND_IMG[k].f[i].im,p.rows,R.pal,sw))});
 
 function drawSprite(img,x,y,dir,bob,sit){
   const im=dir<0?img.f:img.c,w=img.w,h=img.h;
