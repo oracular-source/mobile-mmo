@@ -68,6 +68,7 @@ def save(frames, out):
     pal[0].save(out, save_all=True, append_images=pal[1:], duration=round(1000 / 30), loop=0, disposal=1)
     print('->', out, len(frames), 'frames', os.path.getsize(out) // 1024, 'KB')
 # v0.322 (death order takes a/b, the walking lantern sway, the eye-first entrance): URLX=&mdeath=a for take a
+JOIN['v325'] = [('v0.325-malrec-entrance', ['malreceyeent'], 5)]
 JOIN['v324'] = [('v0.324-malrec-entrance', ['malreceyeent'], 5), ('v0.324-malrec-death', ['malreceyedeath'], 5)]
 JOIN['v322'] = [('v0.322-malrec-lantern-walk', ['malrecwalk'], 4), ('v0.322-malrec-entrance', ['malreceyeent'], 5)]
 
