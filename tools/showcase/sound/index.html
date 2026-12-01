@@ -29,48 +29,57 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
 <div class="band">
-<p class="tag">Sound chat · loot, round 3 + crunch A/B · v0.300 · Nov 30</p>
-<h1>Loot, take 3, and a crunch test</h1>
-<p>Your notes, built: <b>plain white and green gear is silent</b> (only blue and up, orbs and keys make a sound), <b>one drop is one sound</b> (a blue or pink item's ping and its bell now strike together instead of one after another), and a <b>short timer</b>: after a loot sound, another only plays within 1.5 s if it's a better drop, so fast kills don't chain sounds. Pink lost its thump, the ring/necklace is quieter, and weapon, armour, off hand and the key were redone.</p>
-<h2>Item sounds (blue and up only now)</h2>
-<div class="board">
-<button data-s="loot_metal">Weapon<small>steel slides free and rings</small></button>
-<button data-s="loot_cloth">Armour piece<small>leather flump, a faint jingle of mail</small></button>
-<button data-s="loot_wood">Off hand<small>a wooden shield set down, a tick of its rim</small></button>
-<button data-s="loot_jewel">Ring or necklace<small>one bright ding, quieter</small></button>
-<button data-s="loot_key">Summon key<small>one heavy iron key, a warm clear ring (quieter)</small></button>
-<button data-s="loot_orb">Enchant orb<small>heavenly swell, glass tink</small></button>
+<p class="tag">Sound chat · loot, round 4 · v0.305 · Nov 30</p>
+<h1>Loot, take 4: just the bell</h1>
+<p>Your notes, built: <b>blue and pink gear now play only their rarity sound</b> (no weapon or armour ping on top). Plain gear is still silent, and the short timer is kept, so fast kills don't chain sounds. <b>Light crunch is now on in the game</b>, for everything.</p>
+
+<h2>Which blue did you miss?</h2>
+<div class="pair">
+<button data-s="chime_blue">Old blue (v0.286)<small>in the game now: a quick rising tune</small></button>
+<button data-s="arc_chime_blue_bell">Silver bell (v0.293)<small>a bell struck twice</small></button>
 </div>
+<div class="ask">Which one is the old blue you meant? The rising tune is in the game now; if you meant the silver bell, I'll swap it back.</div>
+
+<h2>Rarity sounds on their own</h2>
+<div class="board">
+<button data-s="chime_blue">Blue<small>blue gear drops</small></button>
+<button data-s="chime_pink">Pink<small>pink gear: a breath in and a church bell</small></button>
+<button data-s="loot_orb">Enchant orb<small>heavenly swell, glass tink</small></button>
+<button data-s="loot_key">Summon key<small>one heavy iron key</small></button>
+<button data-s="loot_dust">Dust<small>the Wizard's Orb breaks something</small></button>
+</div>
+<div class="ask">The key still pings when it drops. Keep it, or archive it too?</div>
+
 <h2>A whole drop, as one moment</h2>
 <div class="board">
-<button data-run="blueW">Blue weapon<small>death, then steel + silver bell together</small></button>
-<button data-run="blueA">Blue armour<small>death, then armour + silver bell</small></button>
-<button data-run="pinkR">Pink ring from a boss<small>death, then ding + church bell (no thump)</small></button>
-<button data-run="fast">Fast kills with drops<small>the timer: orb, key, blue in 2 s</small></button>
+<button data-run="blueW">Blue weapon<small>a kill, then the blue sound</small></button>
+<button data-run="pinkB">Pink from a boss<small>a big kill, then the pink bell</small></button>
+<button data-run="fast">Fast kills with drops<small>the timer: orb, key, blue in 1 s</small></button>
 </div>
-<h2>Crunch A/B: RuneScape's gritty texture</h2>
-<p>Old RuneScape sounds were 8-bit at 22 kHz, which gave them a crunchy, gritty character. Pick a level, then play anything on this page (or the set below) to hear it. <b>Off</b> = today. <b>Light</b> = half crunched, half clean. <b>Full</b> = all through the 8-bit 22 kHz filter. <b>Heavy</b> = grittier (6-bit, 11 kHz), for contrast.</p>
+
+<h2>Crunch: RuneScape's gritty texture</h2>
+<p>Light crunch is now on in the game. Pick a level, then play anything on this page to compare.</p>
 <div class="board" id="crunch">
-<button data-c="off" class="on">Off<small>clean (today)</small></button>
-<button data-c="light">Light<small>half and half</small></button>
+<button data-c="off">Off<small>clean</small></button>
+<button data-c="light" class="on">Light<small>half and half (in the game now)</small></button>
 <button data-c="full">Full<small>8-bit, 22 kHz</small></button>
 <button data-c="heavy">Heavy<small>6-bit, 11 kHz</small></button>
 </div>
 <p class="note" id="cnote"></p>
 <div class="board">
-<button data-run="set">Play a set<small>hit, rat, wolf, coins, blue drop</small></button>
-<button data-run="ab">Rat: off, then full<small>same squeak twice</small></button>
-<button data-run="ab2">Blue drop: off, then full</button>
+<button data-run="set">Play a set<small>hit, rat, wolf, blue drop</small></button>
+<button data-run="ab">Rat: off, then light<small>same squeak twice</small></button>
 </div>
-<div class="ask"><b>Questions</b>
-<ol>
-<li>Weapon, armour, off hand and key: better? Does the key still sound like a skeleton?</li>
-<li>One drop = one sound: is the ping-plus-bell together clearer than one after another?</li>
-<li>The timer: is 1.5 s right, or should it be longer?</li>
-<li>Crunch: off, light, full or heavy? If you like it, should it go on everything or only on some sounds (say monsters and hits, with the bells kept clean)?</li>
-</ol></div>
+<div class="ask">Crunch is on everything for now. Keep it that way, or only on monsters and hits so the loot bells stay clean?</div>
+
+<h2>Archive</h2>
+<p>Sounds taken out of play, kept for other uses.</p>
+<div class="board" id="archive"></div>
+
+<h2>Earlier rounds</h2>
+<details><summary><b>Earlier: loot, round 3 (v0.300)</b></summary><p>Item pings for weapon, armour, off hand and ring (now in the Archive above); one drop = one sound; the 1.5 s timer (kept); crunch A/B (you picked Light).</p></details>
 <details><summary><b>Earlier: loot, round 2 (v0.294)</b></summary><p>Coins only on buy/sell (kept), heavenly orb (kept), bell chimes (kept; pink lost its thump), loot sounds one after another (replaced by one moment).</p></details>
-<details><summary><b>Earlier: loot, round 1 (v0.286)</b></summary><p>First takes: coins on every kill, sine-wave chimes, the clown-horn orb. Replaced above.</p></details>
+<details><summary><b>Earlier: loot, round 1 (v0.286)</b></summary><p>First takes: coins on every kill, sine-wave chimes, the clown-horn orb. The rising blue tune is back in the game.</p></details>
 <details><summary><b>Earlier: monsters, round 2 (v0.280, approved)</b></summary>
 <p>Every Zone 1 monster family now has three sounds: <b>noticing you</b> (its own warning, heard off-screen), <b>attacking</b> (plays when its hit lands on you, with the usual thud underneath, quieter) and <b>dying</b>. Bigger ones and bosses play their family's voice lower. New this round: all the attack sounds, and beetles, boar, the corpse, the Weeping Bride, cultists and wisps.</p>
 <h2>Rats <span class="tag">(notice + death approved)</span></h2>
@@ -141,31 +150,43 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 <button data-run="pack">Cultist fight<small>notice, trade hits, death</small></button>
 </div>
 </details>
+
+<div class="ask"><b>Questions for you</b>
+<ol>
+<li>Blue: the rising tune (in the game now) or the silver bell?</li>
+<li>Summon key: keep its ping, or archive it?</li>
+<li>Crunch: on everything, or only monsters and hits?</li>
+</ol></div>
+</div>
 <script>window.sfxNoTap=true;var settings={sound:true,sfxVol:80,mobVol:80},player={x:0,y:0};
-// stand-in items so the page can run the game's real loot code (js/audio.js sfxLoot)
-var ITEMS={o:{rar:'orb'},k:{rar:'key'},w:{rar:'rare',slot:'weapon'}};var cur='off';</script>
+// stand-in items so the page can run the game's real loot code (js/audio.js sfxLoot): an orb, a key, a blue weapon
+var ITEMS={o:{rar:'orb'},k:{rar:'key'},w:{rar:'rare',slot:'weapon'}};var cur='light';</script>
 <script>
 {
   // Load the game's own sound files: next to this page when published, from the repo folders when opened locally.
   const load=(a,b)=>new Promise(r=>{const s=document.createElement('script');s.src=a;s.onload=r;s.onerror=()=>{const t=document.createElement('script');t.src=b;t.onload=r;document.body.appendChild(t)};document.body.appendChild(s)});
-  const ready=load('js/data/sounds.js','../../../js/data/sounds.js').then(()=>load('js/audio.js','../../../js/audio.js'));
+  // Friendly names for the archive buttons
+  const ARC_NAMES={loot_metal:'Weapon ping',loot_cloth:'Armour ping',loot_wood:'Off hand ping',loot_jewel:'Ring ding',coin:'Per-kill coin',chime_pink_v286:'Old pink tune (v0.286)',chime_blue_bell:'Silver bell blue (v0.293)'};
+  const ready=load('js/data/sounds.js','../../../js/data/sounds.js')
+    .then(()=>load('js/data/sound_archive.js','../../../js/data/sound_archive.js'))
+    .then(()=>{ // archived recipes play as 'arc_'+name; build the Archive buttons
+      const box=document.getElementById('archive');
+      for(const k in SOUND_ARCHIVE){SOUNDS['arc_'+k]=SOUND_ARCHIVE[k].r;
+        const b=document.createElement('button');b.dataset.s='arc_'+k;b.textContent=ARC_NAMES[k]||k;
+        const s=document.createElement('small');s.textContent='Could suit: '+SOUND_ARCHIVE[k].for;b.appendChild(s);box.appendChild(b)}})
+    .then(()=>load('js/audio.js','../../../js/audio.js'));
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const lit=async(b,ms)=>{b.classList.add('on');await wait(ms);b.classList.remove('on')};
   const go=async()=>{await ready;audioWake();for(let i=0;i<10&&actx.state!=='running';i++)await wait(50)};
   const runs={
     fight:async()=>{sfx('notice_boar');await wait(900);sfx('hit_blade');await wait(600);sfx('attack_boar');sfx('hurt',{vol:HURT_UNDER});await wait(700);sfx('crit_blade');await wait(300);sfx('die_boar')},
-    kill:async()=>{sfx('hit_blade');await wait(250);sfx('die_rat')},
-    sell:async()=>{sfx('coins')},
-    blueW:async()=>{sfx('crit_blade');await wait(250);sfx('die_skel');await wait(LOOT_WAIT*1000);sfx('loot_metal',{vol:LOOT_UNDER});sfx('chime_blue')},
-    blueA:async()=>{sfx('hit_blunt');await wait(250);sfx('die_wolf');await wait(LOOT_WAIT*1000);sfx('loot_cloth',{vol:LOOT_UNDER});sfx('chime_blue')},
-    pinkR:async()=>{sfx('crit_blunt');await wait(250);sfx('die_rat',{pitch:0.6,vol:1.3});await wait(LOOT_WAIT*1000);sfx('loot_jewel',{vol:LOOT_UNDER});sfx('chime_pink')},
-    // the real loot code (js/audio.js sfxLoot) with stand-in items: orb, then a key 0.5 s later (skipped: not better), then a blue (plays)
+    blueW:async()=>{sfx('crit_blade');await wait(250);sfx('die_skel');await wait(LOOT_WAIT*1000);sfx('chime_blue')},
+    pinkB:async()=>{sfx('crit_blunt');await wait(250);sfx('die_rat',{pitch:0.6,vol:1.3});await wait(LOOT_WAIT*1000);sfx('chime_pink')},
+    // the real loot code (js/audio.js sfxLoot) with stand-in items: orb pings, a key 0.5 s later is skipped (not better), then a blue plays its rarity sound
     fast:async()=>{sfxLoot(['o']);await wait(500);sfxLoot(['k']);await wait(500);sfxLoot(['w'])},
-    set:async()=>{for(const n of ['hit_blade','notice_rat','notice_wolf','coins']){sfx(n);await wait(700)}sfx('loot_metal',{vol:LOOT_UNDER});sfx('chime_blue')},
-    ab:async()=>{const c=cur;setC('off');sfx('notice_rat');await wait(900);setC('full');sfx('notice_rat');await wait(700);setC(c)},
-    ab2:async()=>{const c=cur;setC('off');sfx('loot_metal',{vol:LOOT_UNDER});sfx('chime_blue');await wait(1300);setC('full');sfx('loot_metal',{vol:LOOT_UNDER});sfx('chime_blue');await wait(1300);setC(c)},
-    pack:async()=>{sfx('notice_cult');await wait(800);sfx('hit_blunt');await wait(600);sfx('attack_cult');sfx('hurt',{vol:HURT_UNDER});await wait(700);sfx('hit_blunt');await wait(500);sfx('die_cult')},
-    
+    set:async()=>{for(const n of ['hit_blade','notice_rat','notice_wolf']){sfx(n);await wait(700)}sfx('chime_blue')},
+    ab:async()=>{const c=cur;setC('off');sfx('notice_rat');await wait(900);setC('light');sfx('notice_rat');await wait(700);setC(c)},
+    pack:async()=>{sfx('notice_cult');await wait(800);sfx('hit_blunt');await wait(600);sfx('attack_cult');sfx('hurt',{vol:HURT_UNDER});await wait(700);sfx('hit_blunt');await wait(500);sfx('die_cult')}
   };
   window.setC=n=>{cur=n;sfxCrunch(n);document.querySelectorAll('#crunch button').forEach(x=>x.classList.toggle('on',x.dataset.c===n))};
   document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;await go();

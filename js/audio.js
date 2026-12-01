@@ -113,26 +113,25 @@ function sfxMob(m,what){const f=typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type];if
 // Monsters with no attack sound yet just play the thud.
 function sfxHurt(m){const f=m&&typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type];
   if(f&&SOUNDS['attack_'+f.fam]){sfxMob(m,'attack');sfx('hurt',{cat:'mob',vol:HURT_UNDER})}else sfx('hurt',{cat:'mob'})}
-// Loot (v0.286; v0.287 coins only on buy/sell; v0.300 owner Nov 30). Only drops that matter make a sound, like RuneScape
-// keeps rarity mostly visual: plain white and green gear and junk are silent; blue-or-better gear plays its type ping
-// (weapon, armour, off hand, jewellery) with its rarity bell struck at the same moment, so one drop = one sound (the
-// v0.287 ping-then-bell in a row was confusing); orbs and keys ping; dust when the Wizard's Orb breaks something.
+// Loot (v0.286; v0.287 coins only on buy/sell; v0.300 one sound per drop + timer; v0.305 rarity only, owner Nov 30). Only
+// drops that matter make a sound, like RuneScape keeps rarity mostly visual: plain white and green gear and junk are silent;
+// blue-or-better gear plays just its rarity sound (blue or pink, no per-item ping: the old pings are in
+// js/data/sound_archive.js); orbs and keys ping; dust when the Wizard's Orb breaks something.
 // A short timer (LOOT_CD) stops loot sounds from chaining when kills come fast: within it, only a better drop plays.
 const LOOT_RANK={named:6,rare:5,orb:4,key:3,uncommon:2,common:1,junk:0};
 let sfxLootAt=-9,sfxLootRank=-1;
 function sfxLootKind(id){const it=ITEMS[id];if(!it||it.rar==='junk')return null;
   if(it.slot&&typeof autoBreaks==='function'&&autoBreaks(id))return 'loot_dust';
   if(it.rar==='orb')return 'loot_orb';if(it.rar==='key')return 'loot_key';
-  if(it.rar!=='rare'&&it.rar!=='named')return null; // plain gear is silent (owner, Nov 30)
-  return LOOT_SFX[it.slot]||null}
+  if(it.rar==='named')return 'chime_pink';if(it.rar==='rare')return 'chime_blue';
+  return null} // plain gear is silent (owner, Nov 30)
 // ids = item ids; wait = seconds before the sound (LOOT_WAIT after a kill, 0 when you take something by hand).
 function sfxLoot(ids,wait){
   const best=(ids||[]).map(id=>({id:id,k:sfxLootKind(id)})).filter(o=>o.k).sort((a,b)=>(LOOT_RANK[ITEMS[b.id].rar]||0)-(LOOT_RANK[ITEMS[a.id].rar]||0))[0];
-  if(!best)return;const r=ITEMS[best.id].rar,rank=LOOT_RANK[r]||0,now=performance.now()/1000;
+  if(!best)return;const rank=LOOT_RANK[ITEMS[best.id].rar]||0,now=performance.now()/1000;
   if(now-sfxLootAt<LOOT_CD&&rank<=sfxLootRank)return; // timer: a drop no better than the last one, too soon after it
   sfxLootAt=now;sfxLootRank=rank;
-  const ch=r==='named'?'chime_pink':r==='rare'?'chime_blue':null;
-  setTimeout(()=>{sfx(best.k,ch?{vol:LOOT_UNDER}:null);if(ch)sfx(ch)},(wait||0)*1000);
+  setTimeout(()=>sfx(best.k),(wait||0)*1000);
 }
 // Crunch (v0.300 A/B, owner: try RuneScape's gritty texture): every sound passes through a "bit crusher" that holds each
 // sample a little longer (lower sample rate) and rounds it to fewer steps (lower bit depth), the way 8-bit 22 kHz OSRS

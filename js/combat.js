@@ -515,7 +515,7 @@ function rollLoot(m){
   const got=lootIds(m,zoneId,false);
   got.forEach((id,i)=>giveItem(id,1,i,m.lv)); // gear carries the dropper's level (item levels, v0.214)
   lootPillar(m.x,m.y,got); // a column of light for a blue, a pink or an orb
-  if(!logMute)sfxLoot(got,LOOT_WAIT); // sound (js/audio.js): the best item's own ping after the death cry, then a chime for blue or pink
+  if(!logMute)sfxLoot(got,LOOT_WAIT); // sound (js/audio.js): after the death cry: blue/pink gear its rarity sound, orbs and keys their ping
 }
 // Looks only: a column of light in the drop's colour where it fell (blue or pink), so a good drop reads as a moment.
 const PILLAR_RANK={named:3,rare:2,orb:1}; // the best drop sets the colour; an orb gets a shorter column of its own teal

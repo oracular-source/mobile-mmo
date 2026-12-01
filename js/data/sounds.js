@@ -208,29 +208,6 @@ const SOUNDS={
     {wave:'impulse',fix:0.11,hit:0.0015,ring:0.3,at:0.075,p:1.12,modes:[[2400,70,0.18,0.06],[4150,70,0.22,0.08],[5590,70,0.16,0.06],[9380,70,0.1,0.035]]},
     {wave:'impulse',fix:0.11,hit:0.0015,ring:0.3,at:0.12,p:0.98,modes:[[2400,70,0.18,0.05],[4150,70,0.22,0.07],[5590,70,0.16,0.05],[9380,70,0.1,0.03]]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.5,at:0.16,modes:[[3150,90,0.7,0.12],[3156,90,0.7,0.1],[8690,90,0.35,0.05]]}]},
-  // Armour piece into your bags (round 2, owner Nov 30: blue+ only, so a touch richer): a padded leather flump, a quick
-  // rustle of cloth, then a faint shake of mail rings (high, shaken noise, like many tiny rings) and one small buckle tink.
-  loot_cloth:{vol:3.5,rev:0.03,max:2,gap:0.08,jit:0.06,layers:[
-    {wave:'noise',fix:0.71,lp:700,lp1:200,fdur:0.09,dur:0.1,att:0.006,vol:0.8,drive:1.5},
-    {wave:'noise',fix:0.71,bp:1800,bp1:2800,fdur:0.1,q:0.9,dur:0.1,att:0.012,at:0.015,vol:0.18,trem:[38,0.8]},
-    {wave:'noise',fix:0.37,bp:5500,q:2.5,dur:0.13,att:0.01,at:0.04,vol:0.12,trem:[65,1]},
-    {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.06,modes:[[2750,40,0.09,0.04],[5080,40,0.05,0.02]]}]},
-  // Weapon (round 2): a steel "shing" (a bright scrape sweeping up, like a blade leaving a sheath), a short weighty
-  // touch as it's set down, and a steel ring on metal-bar partials (1, 2.76, 5.4) with a beating pair for shimmer.
-  loot_metal:{vol:0.95,rev:0.05,max:2,gap:0.08,jit:0.04,layers:[
-    {wave:'noise',fix:0.21,bp:3500,bp1:8000,fdur:0.12,q:3,dur:0.12,att:0.02,vol:0.4},
-    {wave:'impulse',fix:0.21,hit:0.004,at:0.1,modes:[[560,12,0.06,1.2],[900,14,0.04,0.55]]},
-    {wave:'impulse',fix:0.21,hit:0.002,ring:0.45,at:0.1,modes:[[1300,60,0.24,0.13],[1305,60,0.24,0.1],[3590,70,0.18,0.1],[7020,70,0.1,0.05]]}]},
-  // Off hand (round 2, owner: v0.286 "not that great"): a wooden shield set down. A soft padded mallet (long impulse, no
-  // sharp click) wakes wood-plate modes (1, 1.47, 2.09, 2.56: hollow and boxy, the high ones die first), a low body thump
-  // of filtered noise (not a drum tone), and a soft tick of the metal rim.
-  loot_wood:{vol:4.6,rev:0.05,max:2,gap:0.08,jit:0.05,layers:[
-    {wave:'impulse',fix:0.31,hit:0.006,modes:[[215,8,0.12,0.65],[316,9,0.1,0.85],[450,10,0.08,0.6],[550,10,0.06,0.45],[830,12,0.03,0.12]]},
-    {wave:'noise',fix:0.61,lp:300,lp1:140,fdur:0.06,dur:0.07,att:0.004,vol:0.45},
-    {wave:'impulse',fix:0.41,hit:0.002,ring:0.2,at:0.012,modes:[[3400,50,0.07,0.08],[5200,50,0.05,0.06]]}]},
-  // Ring or necklace: one small bright ding.
-  loot_jewel:{vol:1.1,rev:0.06,max:2,gap:0.08,jit:0.03,layers:[
-    {wave:'impulse',fix:0.41,hit:0.002,ring:0.4,modes:[[2093,80,0.35,0.1],[4186,80,0.3,0.15],[6272,80,0.18,0.08]]}]},
   // Summon key (round 2, owner: v0.286 "too much like the skeleton, a little loud"): no dry clicks. One heavy iron key
   // with a clear warm ring (metal-bar partials 1, 2.76, 5.4 on a low note, a beating pair for shimmer, high Q so there's
   // no knock), then a softer second touch as it settles. Lower and warmer than coins and the jewel ding.
@@ -256,13 +233,12 @@ const SOUNDS={
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.2,at:0.05,modes:[[3136,60,0.06,0.1]]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.2,at:0.12,modes:[[4186,60,0.06,0.08]]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.2,at:0.19,modes:[[3520,60,0.06,0.06]]}]},
-  // Blue drop (v0.287, owner: v0.286 chimes "cheesy, generic"): no tune any more. A small silver bell struck twice, the
-  // second a fifth up, with a breath of air. Real bell partials (1, 2, 2.76, 5.4) and a beating pair for shimmer. Short and
-  // light like RuneScape's drop sounds, made of a real material like Diablo 2's gem ding.
-  chime_blue:{vol:1,rev:0.1,max:1,gap:0.3,jit:0.01,layers:[
-    {wave:'noise',bp:6000,bp1:9000,fdur:0.2,q:0.8,att:0.004,dur:0.25,vol:0.06},
-    {wave:'impulse',fix:0.41,hit:0.002,ring:0.5,modes:[[1760,90,0.9,0.12],[1764,90,0.9,0.1],[3520,90,0.6,0.06],[4858,90,0.4,0.05],[9504,90,0.18,0.03]]},
-    {wave:'impulse',fix:0.41,hit:0.002,ring:0.5,at:0.11,p:1.5,modes:[[1760,90,0.9,0.072],[1764,90,0.9,0.06],[3520,90,0.6,0.036],[4858,90,0.4,0.03],[9504,90,0.18,0.018]]}]},
+  // Blue drop (v0.286 tune, back in v0.305, owner Nov 30: "the old blue" with the new pink): a quick rising C-E-G of soft
+  // sine notes, each with an octave and a high sparkle. The v0.293 silver bell is in the sound archive.
+  chime_blue:{vol:0.23,rev:0.08,max:1,gap:0.2,jit:0.01,layers:[
+    {wave:'sine',f0:523,dur:0.3,att:0.004,vol:0.3},{wave:'sine',f0:1047,dur:0.25,att:0.004,vol:0.22},{wave:'sine',f0:4186,dur:0.2,att:0.004,vol:0.36},
+    {wave:'sine',f0:659,dur:0.3,att:0.004,vol:0.3,at:0.08},{wave:'sine',f0:1319,dur:0.25,att:0.004,vol:0.22,at:0.08},{wave:'sine',f0:5274,dur:0.2,att:0.004,vol:0.36,at:0.08},
+    {wave:'sine',f0:784,dur:0.35,att:0.004,vol:0.3,at:0.16},{wave:'sine',f0:1568,dur:0.3,att:0.004,vol:0.22,at:0.16},{wave:'sine',f0:6272,dur:0.2,att:0.004,vol:0.18,at:0.16}]},
   // Pink drop, the rarest sound (v0.287; v0.300 owner: the thump sounded like an electronic drum, removed): a short breath rushing in, then a church bell (hum, prime, a
   // brighter tierce, nominal as a beating pair, quiet upper partials) left to ring out with a faint shimmer. The bell is
   // the blue's grown-up cousin: same material, lower, bigger, longer. Long is fine: you hear it a few times in a playthrough.
@@ -288,12 +264,10 @@ const MOB_SFX={rat:{fam:'rat'},trat:{fam:'rat',p:0.95},crat:{fam:'rat',p:0.93},b
 const HURT_UNDER=0.55;
 const MOB_SFX_FAR=12*16; // noticing is heard at any distance, down to half volume this far away (12 tiles)
 const SFX_LIMIT=14; // at most this many sounds at once; extras are dropped, never queued
-// Loot (v0.286): which ping each gear slot plays (js/audio.js sfxLoot). Armour slots share the cloth flump.
-const LOOT_SFX={weapon:'loot_metal',offhand:'loot_wood',ring:'loot_jewel',neck:'loot_jewel',head:'loot_cloth',chest:'loot_cloth',legs:'loot_cloth',hands:'loot_cloth',feet:'loot_cloth'};
+// Loot (v0.286; v0.305 rarity only): blue-or-better gear plays only its rarity sound (js/audio.js sfxLoot).
 const LOOT_WAIT=0.35; // s after a kill before the loot sound, so the death cry finishes first
 const LOOT_CD=1.5;     // s: after a loot sound, another only plays if it's a better drop (fast kills don't chain sounds)
-const LOOT_UNDER=0.6;  // a blue/pink item's type ping plays this quiet under its bell, at the same moment
 // Crunch A/B (v0.300): bits = steps per sample (fewer = grittier), hold = samples held (2 ≈ 22 kHz like old OSRS,
 // 4 ≈ 11 kHz), wet = how much crunched sound replaces the clean one. SFX_CRUNCH picks the level in the game.
 const CRUNCH={off:{bits:16,hold:1,wet:0},light:{bits:8,hold:2,wet:0.5},full:{bits:8,hold:2,wet:1},heavy:{bits:6,hold:4,wet:1}};
-const SFX_CRUNCH='off';
+const SFX_CRUNCH='light'; // owner, Nov 30 (v0.305): Light, half and half (Full was too crunchy)
