@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.324** (Nov 30, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.325** (Nov 30, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -20,6 +20,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Plan (owner, Nov 30):** this week he and his wife play Zone 1 through as often as they can (notes → cards via Desk); next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends. Release roadmap on the board. **Malrec's finale landed** (Art 2 v0.308/v0.313, Code v0.310–v0.314). **Waiting for his OK:** Art 2's 3 Malrec questions, Sound's spell-cast questions. **Waiting for his playtest:** two-phone jump test, timed climb, borders walk, wizard's lines. **Next for Sound:** ambience. **Back burner:** loot after the death + no boss chests; the watching eye story. |
 
 ## Last shipped (Nov 28–30)
+- v0.325 Art 2: Malrec's lantern dark while he prays, light fades up as the eye opens; next: open robe + floating staff (0e)
 - v0.324 Art 2: Malrec death take A baked in; entrance light wakes with the eye
 - v0.323 Art 2: Malrec death takes A/B (B default, ?mdeath=a), walking lantern sway, entrance eye opens before the light
 - v0.322 Code: finale water slows 50%; the returning Bellringer and Prior at 75% health and damage (was 50%/75%)
