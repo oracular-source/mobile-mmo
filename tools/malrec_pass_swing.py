@@ -18,7 +18,8 @@ through his fist at the frame's angle, with a 1-pixel black outline all round; t
 direction (so it turns with it); the lantern and its cage are copied pixel for pixel from the base picture and only moved,
 always hanging from the crook's tip on a short chain. The body is the base picture (cols 0-22) with the old fist and staff
 removed and the outline closed again; leaning moves the hood (rows 0-10) and the mantle (rows 11-17) sideways by whole
-pixels; the robe and feet never move. Draw order: staff, body, sleeve, lantern, fist.
+pixels, and the upper robe (rows 18-22) follows the mantle by up to 1 pixel so the back edge steps down smoothly (owner,
+Nov 30); the lower skirt, hem and feet never move. Draw order: staff, body, sleeve, lantern, fist.
 Outputs: tools/malrec/swing.json (MOB_POSES-style entry) and docs/media/clips/v0.288-malrec-swing-new.gif and
 v0.288-malrec-swing-target.gif (x6, nearest pixel, full colour, no dithering, true timings, idle between swings).
 Run from the repo root: python3 tools/malrec_pass_swing.py"""
@@ -44,7 +45,7 @@ def blank(): return [['.'] * GW for _ in range(GH)]
 def body_layer(rows, lean_hood=0, lean_mantle=0, flare=0):
     g = blank()
     for r in range(H0):
-        sh = lean_hood if r <= 10 else lean_mantle if r <= 17 else 0
+        sh = lean_hood if r <= 10 else lean_mantle if r <= 17 else robe_lean(lean_mantle, r)
         for c in range(0, 23):
             ch = rows[r][c]
             if ch == '.': continue
@@ -60,6 +61,16 @@ def body_layer(rows, lean_hood=0, lean_mantle=0, flare=0):
                 c0 -= 1
     close_outline(g)
     return g
+
+def robe_lean(m, r):
+    """The robe below the mantle carries the lean down and tapers it off (owner, Nov 30: the mantle moving on its own
+    left a hard step in his back edge). The upper robe (belt to mid-skirt, rows 18-22) moves with the mantle, at most
+    1 pixel and always one less than a mantle that moved 2; the lower skirt, hem and feet stay planted. Leaning forward
+    the taper ends after row 22 (the base's back edge already steps out a pixel at row 23 to 24, so it hides there);
+    drawing back it ends after row 23 instead (else row 23 pokes out as a one-pixel notch)."""
+    last = 22 if m > 0 else 23
+    if 18 <= r <= last and m: return m if abs(m) <= 1 else m - (1 if m > 0 else -1)
+    return 0
 
 def close_outline(g):
     """Any empty cell next to a coloured (non-outline) cell becomes outline, so cut edges are sealed."""

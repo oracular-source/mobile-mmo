@@ -51,7 +51,7 @@
    "tag": "Draft: Malrec pass",
    "file": "v0.288-malrec-swing-new.gif",
    "title": "Staff swing",
-   "note": "Updated after your notes: the back shoulder no longer pops out on the hit (pulled in 2 px); the rest unchanged. Long wind-up: he heaves the staff high over his hood (the tell), then brings it down hard in front of him; the lantern lags and swings on its chain, then settles. No glow or trail: the pose carries it. Same timing as today.",
+   "note": "Updated again (owner: the back edge broke as he swung in): the upper robe now leans with the mantle, tapering 1 px per step so the back reads as one robe line from hood to hem; the hem stays planted. Updated after your notes: the back shoulder no longer pops out on the hit (pulled in 2 px); the rest unchanged. Long wind-up: he heaves the staff high over his hood (the tell), then brings it down hard in front of him; the lantern lags and swings on its chain, then settles. No glow or trail: the pose carries it. Same timing as today.",
    "ask": [
     "Enough with no motion arc, or one faint plain grey arc on the strike?"
    ],
@@ -64,7 +64,7 @@
    "tag": "Draft: Malrec pass",
    "file": "v0.288-malrec-swing-target.gif",
    "title": "Staff swing with a target",
-   "note": "Updated after your notes: shoulder pulled in 2 px on the hit. Hit shows on the target: knocked down and back a pixel, a few grey grit specks.",
+   "note": "Updated again (owner: the back edge broke as he swung in): the upper robe now leans with the mantle, tapering 1 px per step so the back reads as one robe line from hood to hem; the hem stays planted. Updated after your notes: shoulder pulled in 2 px on the hit. Hit shows on the target: knocked down and back a pixel, a few grey grit specks.",
    "ask": [
     "On the hit, lean in as now, or lunge harder (robe hem stepping too) for a heavier feel?"
    ],
@@ -184,7 +184,8 @@
     "v0.288-malrec-walk-new.gif",
     "v0.288-malrec-swing-target.gif",
     "v0.288-malrec-candlewake-new.gif"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.284",
