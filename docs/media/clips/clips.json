@@ -7347,7 +7347,8 @@
   "note": "eye a bit bigger and more prominent (owner): ball 11x9 to 13x11 (13x15 with the nerve strands), a bigger cat-eye iris (hotter ember, darker ring, longer slit pupil), and more veins (owner 19:18: about a dozen thin veins branching in from the rim toward the iris, still mostly dirty white). Drips and lit strands kept as they were. Same tracking, blinks, glances and flee. True speed, x3.",
   "ask": [
    "Eye size right now?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.313",
@@ -7359,7 +7360,8 @@
   "note": "Fixed the jitter. The old hold stood the staff up beside his hood with its bottom half hanging down to his belt, so it looked like he lifted it and then let it drop back down. Now: a quick lift, then both fists over his hood with the staff laid back behind him (crook and lantern hanging behind his back), held perfectly still, then it comes over the top and smacks down. The recover now sits near upright, so going back to standing is smooth. No glow, lantern still trails up and back on the hit. One swing facing right, then one facing left. Real game, true speed, x3.",
   "ask": [
    "Does the overhead hold read now, no jitter?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.313",
@@ -7371,7 +7373,8 @@
   "note": "Candle Wake is for himself, so it now follows the self-cast rule: he lifts the staff straight up over his hood and holds it still (it used to tip out toward the candle like an attack). Same 0.94 s; the gold motes still leave the lantern flame and the candle's flame stretches into the wisp. Ash Bolt (aimed) and Rite of Mending (raised high) already followed the rules and are unchanged. Real game, true speed, x3.",
   "ask": [
    "Straight-up staff read right for Candle Wake?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.310",
