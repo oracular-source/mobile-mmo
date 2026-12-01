@@ -218,6 +218,7 @@ body.mouse #petpick .pall{align-items:flex-end;padding-right:4px}body.mouse #pet
 #paneSpells .go#barr{margin-top:0}
 .sgrp{border-bottom:1px solid #2a2531;padding-bottom:3px}
 .srow{margin-bottom:7px}
+.srow input.vol{width:100%;height:28px;accent-color:#c9a227;margin:0} /* volume sliders (v0.287): big enough for a thumb */
 .slbl{font-size:11.5px;color:#bbb;margin-bottom:3px}
 /* v0.36 Character screen: paper doll (8 gear slots around your picture), stats beside it, 16 bags in two rows of 8,
    details strip at the bottom. Plain grey squares like the spell grid; a coloured border shows rarity. */

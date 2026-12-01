@@ -8,7 +8,8 @@ let actx=null,amaster=null,anoise=null,arev=null;
 const sfxLive={},sfxLast={};let sfxTotal=0;
 const sfxCurves={};
 function sfxOn(){const s=typeof settings!=='undefined'?settings:null;return !(s&&s.sound===false)&&!(typeof simState!=='undefined'&&simState.busy)}
-function sfxVol(){const s=typeof settings!=='undefined'?settings:null;return (s&&typeof s.sfxVol==='number'?s.sfxVol:70)/100}
+// Each kind of sound has its own volume slider (v0.287): 'mob' = monsters (their voices and their hits on you), everything else = your sounds.
+function sfxVol(cat){const s=typeof settings!=='undefined'?settings:null,k=cat==='mob'?'mobVol':'sfxVol';return (s&&typeof s[k]==='number'?s[k]:70)/100}
 function sfxBuild(ctx){
   // master: everything → compressor (keeps stacked hits from clipping) → speakers
   const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.attack.value=0.003;comp.release.value=0.12;comp.connect(ctx.destination);
@@ -80,7 +81,7 @@ function sfx(name,o){
   if((sfxLive[name]||0)>=(R.max||3)||sfxTotal>=SFX_LIMIT)return; // too many at once: drop it, don't queue it
   sfxLast[name]=now;
   let pitch=(o.pitch||1)*(1+(Math.random()*2-1)*(R.jit||0));
-  const vol=SFX_BASE*sfxVol()*(R.vol||1)*(o.vol||1)*(o.other?OTHERS.vol:1)*(1+(Math.random()*2-1)*0.1);
+  const vol=SFX_BASE*sfxVol(o.cat)*(R.vol||1)*(o.vol||1)*(o.other?OTHERS.vol:1)*(1+(Math.random()*2-1)*0.1);
   const end=sfxBuildSound(actx,anoise,arev,amaster,R,now,pitch,vol,o.other?OTHERS.lp:0);
   sfxLive[name]=(sfxLive[name]||0)+1;sfxTotal++;
   setTimeout(()=>{sfxLive[name]--;sfxTotal--},(end-now)*1000+60);
@@ -99,23 +100,23 @@ function sfxOther(name,x,y){if(typeof player==='undefined')return;const d=Math.h
 // (owner: you should hear the wolf before you see it), just a little quieter far away.
 function sfxMob(m,what){const f=typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type];if(!f||typeof player==='undefined')return;
   const R=SOUNDS[what+'_'+f.fam];if(!R)return;const d=Math.hypot(player.x-m.x,player.y-m.y);
-  sfx(what+'_'+f.fam,{pitch:f.p||1,vol:(f.v||1)*(1-Math.min(1,d/MOB_SFX_FAR)*0.5)})}
+  sfx(what+'_'+f.fam,{cat:'mob',pitch:f.p||1,vol:(f.v||1)*(1-Math.min(1,d/MOB_SFX_FAR)*0.5)})}
 // A monster's hit lands on you (v0.280): its own attack sound, with the shared thud underneath, quieter (owner, Nov 30).
 // Monsters with no attack sound yet just play the thud.
 function sfxHurt(m){const f=m&&typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type];
-  if(f&&SOUNDS['attack_'+f.fam]){sfxMob(m,'attack');sfx('hurt',{vol:HURT_UNDER})}else sfx('hurt')}
-// Loot (v0.286, owner Nov 29: by item type, rarity chime on top). Coins jingle on every kill that pays (a pile for chests
-// and selling); the best thing that dropped plays its own type ping (weapon, armour, off hand, jewellery, key, orb; dust
-// when the Wizard's Orb breaks it); a blue or pink adds a rising chime on top. Junk stays silent under the coins.
-// One ping per drop however much fell, so a big drop never piles up. ids = item ids, coin = copper received.
+  if(f&&SOUNDS['attack_'+f.fam]){sfxMob(m,'attack');sfx('hurt',{cat:'mob',vol:HURT_UNDER})}else sfx('hurt',{cat:'mob'})}
+// Loot (v0.286; v0.287 owner Nov 30: coins only when buying and selling, and one sound at a time, not a pile-up).
+// After a kill the best thing that dropped plays its own type ping (weapon, armour, off hand, jewellery, key, orb; dust when
+// the Wizard's Orb breaks it), a beat after the death cry so the two don't blur. A blue or pink plays its rarity chime
+// after the ping. Junk and plain kills stay silent. One ping per drop however much fell.
 const LOOT_RANK={named:6,rare:5,orb:4,key:3,uncommon:2,common:1,junk:0};
 function sfxLootKind(id){const it=ITEMS[id];if(!it||it.rar==='junk')return null;
   if(it.slot&&typeof autoBreaks==='function'&&autoBreaks(id))return 'loot_dust';
   if(it.rar==='orb')return 'loot_orb';if(it.rar==='key')return 'loot_key';return LOOT_SFX[it.slot]||null}
-function sfxLoot(ids,coin,pile){
-  if(coin>0)sfx(pile?'coins':'coin');
+// ids = item ids; wait = seconds before the ping (LOOT_WAIT after a kill, 0 when you take something by hand).
+function sfxLoot(ids,wait){
   const best=(ids||[]).filter(id=>ITEMS[id]).sort((a,b)=>(LOOT_RANK[ITEMS[b].rar]||0)-(LOOT_RANK[ITEMS[a].rar]||0))[0];if(!best)return;
-  const k=sfxLootKind(best),r=ITEMS[best].rar,ch=r==='named'?'chime_pink':r==='rare'?'chime_blue':null,d=coin>0?LOOT_GAP:0;
+  const k=sfxLootKind(best),r=ITEMS[best].rar,ch=r==='named'?'chime_pink':r==='rare'?'chime_blue':null,d=wait||0;
   if(k)setTimeout(()=>sfx(k),d*1000);
   if(ch)setTimeout(()=>sfx(ch),(d+(k?LOOT_GAP:0))*1000);
 }

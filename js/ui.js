@@ -332,6 +332,7 @@ function renderSettings(){
   const box=$('setbox');
   // v0.35: four groups (Controls, Combat, Display, Game), short labels. Rows that only matter
   // for one choice (grid size, pad rows, drag stick) still show only when that choice is picked.
+  const vol=(label,key)=>'<div class="srow"><div class="slbl">'+label+' <b data-volv="'+key+'">'+settings[key]+'%</b></div><input type="range" class="vol" min="0" max="100" step="5" data-vol="'+key+'" value="'+settings[key]+'"></div>';
   const seg=(label,key,opts)=>'<div class="srow"><div class="slbl">'+label+'</div><div class="seg">'+opts.map(o=>'<button data-k="'+key+'" data-v="'+o[0]+'" class="'+(String(settings[key])===String(o[0])?'active':'')+'">'+o[1]+'</button>').join('')+'</div></div>';
   const grp=t=>'<h2 class="sgrp">'+t+'</h2>';
   box.innerHTML=
@@ -350,7 +351,9 @@ function renderSettings(){
     seg('Auto on rooted mobs','autoRoot',[['true','Hit them'],['false','Wait']])+ // owner (Nov 29): a hit can break a root (1 in 4), so players pick; sleeping mobs always wait
     grp('Sound')+
     seg('Sound','sound',[['true','On'],['false','Mute']])+
-    seg('Effects volume','sfxVol',[[25,'25%'],[50,'50%'],[70,'70%'],[100,'100%']])+
+    // Separate sliders (owner, Nov 30: a real slider; Desk Z1: one per kind, so a player can keep only monster sounds on, as he
+    // does in RuneScape). Ambience and music sliders join when those sounds exist.
+    vol('Your sounds (hits, spells, loot)','sfxVol')+vol('Monster sounds','mobVol')+
     grp('Display')+
     seg('Zoom (or pinch)','zoom',[[160,'Near'],[999,'Far']])+
     seg('Minimap','minimap',[['true','On'],['false','Off']])+
@@ -677,7 +680,7 @@ $('cbox').addEventListener('click',e=>{
   else if(act==='star'){const id=el.dataset.id;if(!ITEMS[id])return;if(wiz.keep[id])delete wiz.keep[id];else wiz.keep[id]=1;saveWiz();
     log(wiz.keep[id]?'★ Starred: every '+ITEMS[id].name+' is kept.':ITEMS[id].name+' unstarred.','#ffd27a')}
   else if(act==='buyorb'){if(!canBuyOrb())log('Buy orbs from the gem cutter or Marrow in Town 1.','#9aa');else if(inv.copper<LOOT.orbPrice)log('An orb costs '+LOOT.orbPrice+' copper; you have '+inv.copper+'.','#ff8a80');
-    else if(giveItem('orb1',1)){sfx('loot_orb');inv.copper-=LOOT.orbPrice;log('You buy an Enchant Orb for '+LOOT.orbPrice+' copper.','#c9a227','loot')}}
+    else if(giveItem('orb1',1)){sfx('coins');inv.copper-=LOOT.orbPrice;log('You buy an Enchant Orb for '+LOOT.orbPrice+' copper.','#c9a227','loot')}}
   else if(act==='sell'&&bi!==null&&!(ITEMS[inv.bags[bi].id].slot&&wiz.keep[inv.bags[bi].id])){const b=inv.bags[bi],it=ITEMS[b.id],c=it.value*b.n;inv.copper+=c;if(c>0)sfx('coins');inv.bags[bi]=null;charSel=null;log('Marrow pays you '+c+' copper for the '+it.name+(b.n>1?' ×'+b.n:'')+'.','#c9a227')}
   else if(act==='selljunk'){let c=0;inv.bags.forEach((b,i)=>{if(b&&ITEMS[b.id].rar==='junk'){c+=ITEMS[b.id].value*b.n;inv.bags[i]=null}});charSel=null;
     log(c?'Marrow pays you '+c+' copper for your junk.':'You have no junk to sell.','#c9a227','loot');inv.copper+=c;if(c>0)sfx('coins')}
@@ -740,3 +743,8 @@ function renderChestPick(){const c=run.chest;if(!c||!c.offer)return;
 $('plist').addEventListener('click',e=>{const b=e.target.closest('button[data-i]'),c=run.chest;if(!b||!c||!c.offer||c.taken)return;
   const id=c.offer[+b.dataset.i];if(!giveItem(id,1,0,c.lv||15,true))return;c.taken=true;lootPillar(c.x,c.y,[id]);sfxLoot([id]);saveInv();$('pickUI').style.display='none'});
 $('drespawn').addEventListener('click',()=>{if(player.dead>0)respawnPlayer()});
+// Volume sliders (v0.287): move = new level right away; let go = a sample of that kind of sound so you hear the level.
+document.addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('input[data-vol]');if(!r)return;const k=r.dataset.vol;
+  settings[k]=+r.value;const l=document.querySelector('[data-volv="'+k+'"]');if(l)l.textContent=r.value+'%'});
+document.addEventListener('change',e=>{const r=e.target.closest&&e.target.closest('input[data-vol]');if(!r)return;saveSettings();
+  if(r.dataset.vol==='mobVol')sfx('notice_wolf',{cat:'mob'});else sfx('hit_blade')});

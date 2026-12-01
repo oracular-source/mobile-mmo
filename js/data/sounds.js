@@ -198,19 +198,16 @@ const SOUNDS={
     {wave:'sine',f0:1400,f1:500,drop:0.4,dur:0.4,att:0.01,vol:0.15}]}
   ,
   // ---- Loot (v0.286)
-  // Coin: a few copper coins on every kill. Three tiny bright tinks, soft (a small clack body + high metal ring).
-  coin:{vol:0.6,rev:0.03,max:2,gap:0.06,jit:0.06,layers:[
-    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,modes:[[850,10,0.015,0.90],[2780,60,0.060,0.30],[3720,60,0.050,0.26],[4930,60,0.040,0.36]]},
-    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.045,p:1.07,modes:[[850,10,0.015,0.65],[2780,60,0.051,0.22],[3720,60,0.043,0.19],[4930,60,0.034,0.26]]},
-    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.085,p:0.95,modes:[[850,10,0.015,0.45],[2780,60,0.042,0.15],[3720,60,0.035,0.13],[4930,60,0.028,0.17]]}]},
-  // Coins: a pile of coins (vendor, chest). The same coin tinks, six of them settling.
-  coins:{vol:0.6,rev:0.04,max:1,gap:0.1,jit:0.05,layers:[
-    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,modes:[[850,10,0.015,0.90],[2780,60,0.069,0.30],[3720,60,0.057,0.26],[4930,60,0.046,0.36]]},
-    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.04,p:1.08,modes:[[850,10,0.015,0.85],[2780,60,0.060,0.28],[3720,60,0.050,0.24],[4930,60,0.040,0.34]]},
-    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.09,p:0.94,modes:[[850,10,0.015,0.78],[2780,60,0.060,0.26],[3720,60,0.050,0.22],[4930,60,0.040,0.31]]},
-    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.15,p:1.03,modes:[[850,10,0.015,0.65],[2780,60,0.054,0.22],[3720,60,0.045,0.19],[4930,60,0.036,0.26]]},
-    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.22,p:0.97,modes:[[850,10,0.015,0.50],[2780,60,0.051,0.17],[3720,60,0.043,0.14],[4930,60,0.034,0.20]]},
-    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.31,p:1.01,modes:[[850,10,0.015,0.35],[2780,60,0.060,0.12],[3720,60,0.050,0.10],[4930,60,0.040,0.14]]}]},
+  // Coins (v0.287, owner: only when buying and selling; lighter, ring-like, a "cha-ching", not bones): a short slide of coins
+  // ("cha"), four thin coin ticks on coin-plate partials (no low knock: a knock is what made them sound like bone), and a
+  // small ringing bell at the end ("ching"). After research: Diablo 2's gem ding, coin metal has almost nothing below 2 kHz.
+  coins:{vol:1,rev:0.06,max:1,gap:0.15,jit:0.04,layers:[
+    {wave:'noise',bp:7000,q:1.2,dur:0.07,att:0.003,trem:[45,0.9],vol:0.12},
+    {wave:'impulse',fix:0.11,hit:0.0015,ring:0.3,modes:[[2400,70,0.18,0.08],[4150,70,0.22,0.12],[5590,70,0.16,0.08],[9380,70,0.1,0.05]]},
+    {wave:'impulse',fix:0.11,hit:0.0015,ring:0.3,at:0.035,p:0.94,modes:[[2400,70,0.18,0.07],[4150,70,0.22,0.1],[5590,70,0.16,0.07],[9380,70,0.1,0.04]]},
+    {wave:'impulse',fix:0.11,hit:0.0015,ring:0.3,at:0.075,p:1.12,modes:[[2400,70,0.18,0.06],[4150,70,0.22,0.08],[5590,70,0.16,0.06],[9380,70,0.1,0.035]]},
+    {wave:'impulse',fix:0.11,hit:0.0015,ring:0.3,at:0.12,p:0.98,modes:[[2400,70,0.18,0.05],[4150,70,0.22,0.07],[5590,70,0.16,0.05],[9380,70,0.1,0.03]]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.5,at:0.16,modes:[[3150,90,0.7,0.12],[3156,90,0.7,0.1],[8690,90,0.35,0.05]]}]},
   // Armour into your bags: a soft cloth/leather flump and a short rustle.
   loot_cloth:{vol:6,rev:0.03,max:2,gap:0.08,jit:0.06,layers:[
     {wave:'noise',fix:0.71,lp:700,lp1:250,fdur:0.08,dur:0.1,att:0.006,vol:0.7},
@@ -232,11 +229,18 @@ const SOUNDS={
     {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.01,modes:[[1850,50,0.08,0.18],[4100,50,0.06,0.45]]},
     {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.06,p:1.1,modes:[[1850,50,0.07,0.15],[4100,50,0.05,0.36]]},
     {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.11,p:0.93,modes:[[1850,50,0.07,0.12],[4100,50,0.04,0.26]]}]},
-  // Enchant orb: a short glassy swell and a tink.
-  loot_orb:{vol:0.3,rev:0.08,max:2,gap:0.1,jit:0.03,layers:[
-    {wave:'sine',f0:659,dur:0.12,att:0.15,vol:0.3,vib:[6,15]},
-    {wave:'sine',f0:1319,dur:0.12,att:0.15,vol:0.06,vib:[6,15]},
-    {wave:'impulse',fix:0.41,hit:0.002,ring:0.8,at:0.16,modes:[[3136,80,0.25,0.3],[4186,80,0.18,0.2]]}]},
+  // Enchant orb (v0.287, owner: v0.286 "sounds like a sad clown horn"; wanted heavenly, then a tink): a soft rising pad
+  // (root, fifth and octave, each a pair a few cents apart that shimmer against each other, no wobble) whose filter
+  // opens as it swells, a breath of air, then a glass tink on wine-glass partials.
+  loot_orb:{vol:0.7,rev:0.15,max:1,gap:0.3,jit:0.02,layers:[
+    {wave:'noise',bp:2000,bp1:7000,fdur:0.4,q:1.5,att:0.4,dur:0.05,vol:0.1},
+    {wave:'sawtooth',f0:880,detune:8,lp:1200,lp1:6000,fdur:0.45,att:0.42,dur:0.12,vol:0.04},
+    {wave:'sawtooth',f0:880,detune:-8,lp:1200,lp1:6000,fdur:0.45,att:0.42,dur:0.12,vol:0.04},
+    {wave:'sawtooth',f0:1319,detune:8,lp:1200,lp1:6000,fdur:0.45,att:0.42,dur:0.12,vol:0.03},
+    {wave:'sawtooth',f0:1319,detune:-8,lp:1200,lp1:6000,fdur:0.45,att:0.42,dur:0.12,vol:0.03},
+    {wave:'sawtooth',f0:1760,detune:8,bp:1150,q:4,fdur:0.45,att:0.42,dur:0.12,vol:0.04},
+    {wave:'sawtooth',f0:1760,detune:-8,bp:2900,q:4,fdur:0.45,att:0.42,dur:0.12,vol:0.04},
+    {wave:'impulse',fix:0.41,hit:0.0015,ring:0.6,at:0.44,modes:[[2637,120,0.6,0.1],[2641,120,0.6,0.08],[6065,120,0.35,0.05],[10550,120,0.15,0.02]]}]},
   // Item crumbling into enchant dust: a soft sparkly crumble.
   loot_dust:{vol:2.5,rev:0.06,max:1,gap:0.1,jit:0.05,layers:[
     {wave:'noise',bp:1200,q:1,dur:0.2,att:0.01,vol:0.15,trem:[40,1]},
@@ -244,20 +248,22 @@ const SOUNDS={
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.2,at:0.05,modes:[[3136,60,0.06,0.1]]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.2,at:0.12,modes:[[4186,60,0.06,0.08]]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.2,at:0.19,modes:[[3520,60,0.06,0.06]]}]},
-  // Blue (rare) drop, on top of the item sound: a rising three-note chime (C E G) with a bright sparkle on each note.
-  chime_blue:{vol:0.23,rev:0.08,max:1,gap:0.2,jit:0.01,layers:[
-    {wave:'sine',f0:523,dur:0.3,att:0.004,vol:0.3},{wave:'sine',f0:1047,dur:0.25,att:0.004,vol:0.22},{wave:'sine',f0:4186,dur:0.2,att:0.004,vol:0.36},
-    {wave:'sine',f0:659,dur:0.3,att:0.004,vol:0.3,at:0.08},{wave:'sine',f0:1319,dur:0.25,att:0.004,vol:0.22,at:0.08},{wave:'sine',f0:5274,dur:0.2,att:0.004,vol:0.36,at:0.08},
-    {wave:'sine',f0:784,dur:0.35,att:0.004,vol:0.3,at:0.16},{wave:'sine',f0:1568,dur:0.3,att:0.004,vol:0.22,at:0.16},{wave:'sine',f0:6272,dur:0.2,att:0.004,vol:0.18,at:0.16}]},
-  // Pink (named/boss) drop, the rarest sound: blue grown up, a longer rising arpeggio ending on a shimmering held note.
-  chime_pink:{vol:0.33,rev:0.1,max:1,gap:0.5,jit:0.01,layers:[
-    {wave:'sine',f0:523,dur:0.35,att:0.004,vol:0.3},{wave:'sine',f0:4186,dur:0.2,att:0.004,vol:0.25},
-    {wave:'sine',f0:659,dur:0.35,att:0.004,vol:0.3,at:0.09},{wave:'sine',f0:5274,dur:0.2,att:0.004,vol:0.25,at:0.09},
-    {wave:'sine',f0:784,dur:0.35,att:0.004,vol:0.3,at:0.18},{wave:'sine',f0:6272,dur:0.2,att:0.004,vol:0.25,at:0.18},
-    {wave:'sine',f0:1047,dur:0.4,att:0.004,vol:0.25,at:0.27},{wave:'sine',f0:4186,dur:0.25,att:0.004,vol:0.25,at:0.27},
-    {wave:'sine',f0:1319,dur:0.45,att:0.004,vol:0.25,at:0.36},{wave:'sine',f0:5274,dur:0.25,att:0.004,vol:0.25,at:0.36},
-    {wave:'sine',f0:1568,dur:0.8,att:0.004,vol:0.12,at:0.45},{wave:'sine',f0:1574,dur:0.8,att:0.004,vol:0.12,at:0.45},
-    {wave:'sine',f0:784,dur:0.8,att:0.004,vol:0.25,at:0.45},{wave:'sine',f0:6272,dur:0.6,att:0.004,vol:0.14,at:0.45},{wave:'sine',f0:6280,dur:0.6,att:0.004,vol:0.14,at:0.45}]}
+  // Blue drop (v0.287, owner: v0.286 chimes "cheesy, generic"): no tune any more. A small silver bell struck twice, the
+  // second a fifth up, with a breath of air. Real bell partials (1, 2, 2.76, 5.4) and a beating pair for shimmer. Short and
+  // light like RuneScape's drop sounds, made of a real material like Diablo 2's gem ding.
+  chime_blue:{vol:1,rev:0.1,max:1,gap:0.3,jit:0.01,layers:[
+    {wave:'noise',bp:6000,bp1:9000,fdur:0.2,q:0.8,att:0.004,dur:0.25,vol:0.06},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.5,modes:[[1760,90,0.9,0.12],[1764,90,0.9,0.1],[3520,90,0.6,0.06],[4858,90,0.4,0.05],[9504,90,0.18,0.03]]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.5,at:0.11,p:1.5,modes:[[1760,90,0.9,0.072],[1764,90,0.9,0.06],[3520,90,0.6,0.036],[4858,90,0.4,0.03],[9504,90,0.18,0.018]]}]},
+  // Pink drop, the rarest sound (v0.287): a short breath rushing in, a soft thump, then a church bell (hum, prime, a
+  // brighter tierce, nominal as a beating pair, quiet upper partials) left to ring out with a faint shimmer. The bell is
+  // the blue's grown-up cousin: same material, lower, bigger, longer. Long is fine: you hear it a few times in a playthrough.
+  chime_pink:{vol:0.75,rev:0.18,max:1,gap:0.5,jit:0.01,layers:[
+    {wave:'noise',bp:800,bp1:5000,fdur:0.3,q:0.7,att:0.28,dur:0.04,vol:0.2},
+    {wave:'sine',f0:330,f1:180,drop:0.15,dur:0.2,drive:2,vol:0.25,at:0.3},
+    {wave:'noise',bp:2500,q:1,dur:0.02,vol:0.2,at:0.3},
+    {wave:'impulse',fix:0.41,hit:0.003,ring:0.5,at:0.3,modes:[[294,40,1.6,0.04],[587,80,1.2,0.1],[734,80,1,0.12],[880,80,0.6,0.04],[1174,90,1.4,0.12],[1177,90,1.4,0.1],[1761,90,0.5,0.05],[2389,90,0.3,0.04],[3130,90,0.15,0.03]]},
+    {wave:'sine',f0:2349,att:0.15,dur:0.9,vol:0.03,at:0.35},{wave:'sine',f0:2356,att:0.15,dur:0.9,vol:0.03,at:0.35}]}
 };
 // Other players' sounds (owner, Nov 29: faint when close is right): quieter, muffled, and only within range.
 const OTHERS={vol:0.25,lp:900,range:6*16};
@@ -278,4 +284,5 @@ const MOB_SFX_FAR=12*16; // noticing is heard at any distance, down to half volu
 const SFX_LIMIT=14; // at most this many sounds at once; extras are dropped, never queued
 // Loot (v0.286): which ping each gear slot plays (js/audio.js sfxLoot). Armour slots share the cloth flump.
 const LOOT_SFX={weapon:'loot_metal',offhand:'loot_wood',ring:'loot_jewel',neck:'loot_jewel',head:'loot_cloth',chest:'loot_cloth',legs:'loot_cloth',hands:'loot_cloth',feet:'loot_cloth'};
-const LOOT_GAP=0.09; // s between the coins, the item ping and the rarity chime, so each reads on its own
+const LOOT_GAP=0.25; // s between the item ping and the rarity chime, one at a time (owner, Nov 30: all at once was "sound vomit")
+const LOOT_WAIT=0.35; // s after a kill before the loot ping, so the death cry finishes first
