@@ -232,6 +232,14 @@ def build():
     out_extra['crown'] = to_rows({q: c for q, c in H.items() if q[1] <= 3})
     up = {q: c for q, c in S.items() if q[0] >= 18 and q[1] >= 10 and (c in SWORD or c in 'yYo')}
     lie = {(y, -x): c for (x, y), c in up.items()}; outline(lie, list(lie)); out_extra['swlie'] = to_rows(lie)
+    # --- death take 2 (owner, Nov 30 17:16): no sweep, he raises the sword straight up overhead and holds it; then he
+    # crumbles: the cape slumps and pools (crumble1-2) into a heap of cape with his bones on it (pile); the sword falls
+    # straight down from his raised hand; the head falls straight down and the skull breaks up on the floor (skull0-6),
+    # leaving the crown on a little heap of bone dust. (bare/swlie above are still used; on1-3 and the old swup unused.)
+    d2 = death2(S, H, king); out_extra.update({k: to_rows(v) for k, v in d2.items()})
+    sk = {}; put_head(sk, H, CARRY_DX, CARRY_DY); out_extra['sklift'] = to_rows(sk)   # the held head, standing coords
+    for n, G in (('sw', d2['swup']), ('sk', sk)):
+        xs = [x for x, y in G]; death[n] = {'cx': (min(xs) + max(xs)) / 2 - 12, 'bot': max(y for x, y in G) - 28}
     frames = {k: to_rows(v) for k, v in out.items()}
     frames.update(out_extra); frames['_death'] = death
     # attack frames keep their own ax (the lunge lines up with his normal swing); shift by the frame's own anchor
@@ -251,6 +259,109 @@ BAT_CYCLE = ['up', 'mid', 'flat', 'down', 'flat', 'mid']  # a flap loop: down-st
 BAT_T = 0.06  # seconds per flap frame (about 2.8 flaps a second, a fast flutter)
 BAT_PAL = {'k': '#0b0a0f', 'd': '#2a2034', 'm': '#4a3660', 'n': '#7a62a0', 'f': '#e8e0d0'}
 BAT_EYES = {'swarm': '#d8b8ff', 'crypt': '#d8b8ff'}  # owner, Nov 29 23:56: violet for both (crypt bats match the King's)
+
+def layer(F, pix, ol=True):
+    """Paints pix over F, each new pixel outlined in black where it meets anything that isn't part of this layer."""
+    for q, c in pix.items(): F[q] = c
+    if ol:
+        for (x, y) in pix:
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                q = (x + dx, y + dy)
+                if q not in pix: F[q] = 'k'
+
+def knob_bone(a, b):
+    """A long bone with knobbed ends (the dog-bone shape that reads as 'bone' at any size)."""
+    (x0, y0), (x1, y1) = a, b; n = max(abs(x1 - x0), abs(y1 - y0))
+    P = [(round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n)) for i in range(n + 1)]; d = {}
+    for i, q in enumerate(P): d[q] = 'W' if i % 3 else 'w'
+    hz = abs(x1 - x0) >= abs(y1 - y0)
+    for (x, y) in (P[0], P[-1]):
+        for q in (((x, y - 1), (x, y + 1)) if hz else ((x - 1, y), (x + 1, y))): d[q] = 'W'
+    return d
+
+def pile_grid(king, cloak_only=False):
+    """His remains (refs "pixel pile of bones", "video game skeleton death": a mound outline wider at the bottom, bones
+    with knobbed ends crossing each other). A heap of his purple cape, his own ribcage (his rib rows) lying on it, a thigh
+    bone leaning on the left, two long bones crossed in front on the right. 30 wide, ground row 11 (x 0-29, centre 15)."""
+    F = {}; cl = {}
+    top = [9, 8, 7, 7, 6, 6, 6, 5, 5, 6, 6, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 5, 5, 6, 6, 6, 7, 7, 8, 9]
+    for x, t in enumerate(top):
+        for y in range(t, 11):
+            cl[(x, y)] = 'q' if y >= 10 or x in (0, 29) else ('Q' if y == t or (x * 3 + y * 5) % 11 == 0 else 'p')
+    layer(F, cl)
+    if cloak_only: return F
+    rc = {}
+    for yy, y in enumerate(range(15, 22)):
+        for xx, x in enumerate(range(6, 15)):
+            if king[y][x] in 'Wwb': rc[(10 + xx, yy)] = king[y][x]
+    layer(F, rc)
+    for a, b in (((2, 8), (9, 5)), ((19, 9), (26, 6)), ((19, 6), (25, 9))): layer(F, knob_bone(a, b))
+    return F
+
+def death2(S, H, king):
+    out = {}
+    # the raise: his free arm still holds the head up high; his sword arm goes straight up, sword point to the sky
+    F = carried(S, H)
+    for (x, y), c in list(F.items()):
+        if (c in SWORD or c in 'yYo') and x >= 18 and y >= 9: del F[(x, y)]
+        elif x >= 18 and 12 <= y <= 16 and c in 'Ww': F[(x, y)] = 'k'   # his hand leaves the hilt
+    sw = {(20, y): ('l' if y <= -12 else 'G' if y % 2 else 'g') for y in range(-13, -1)}
+    sw.update({(19, -1): 'y', (20, -1): 'Y', (21, -1): 'y', (20, 0): 'o', (20, 1): 'o', (20, 2): 'Y'})
+    arm(F, [(19, 10), (22, 6), (21, 1)], [(21, 0), (19, 1)])
+    layer(F, sw); F[(21, 1)] = 'W'; F[(19, 1)] = 'W'                     # fingers closed round the grip
+    out['hraise'] = F
+    up = {}; layer(up, sw); out['swup'] = up                              # the sword alone, where it is held, to drop
+    # the cape slumping: 1) his body sinks 4 px, the cape's hem spreads on the floor; 2) the cape heap with his ribs
+    # still upright sinking into it; then the pile
+    B = {q: c for q, c in out_bare(S).items() if c != '.'}
+    c1 = {(x, y + 4): c for (x, y), c in B.items() if y + 4 <= 27}
+    for x in range(-1, 25):
+        for y in (26, 27):
+            if (x, y) not in c1 or c1[(x, y)] == 'k': c1[(x, y)] = 'q' if y == 27 else 'p'
+    layer(c1, {}); c1 = {q: c for q, c in c1.items()}
+    for x in range(-2, 26): c1[(x, 28)] = 'k'
+    c1[(0, 0)] = '.'
+    out['crumble1'] = c1
+    P = pile_grid(king, cloak_only=True); c2 = {(x - 3, y + 17): c for (x, y), c in P.items()}
+    rib = {(x, y + 7): c for (x, y), c in B.items() if 11 <= y <= 19}
+    layer(c2, {q: c for q, c in rib.items() if c != 'k'}); out['crumble2'] = c2
+    out['pile'] = {(x - 3, y + 17): c for (x, y), c in pile_grid(king).items()}
+    # the skull breaking up where it lands: whole, cracked, then it slumps into bone dust a step at a time (each grain
+    # of bone falls straight down, or slides down a side, a few grains lost to dust each step); the crown rides down on
+    # top of the heap and ends sitting on it.
+    import random
+    rr = random.Random(7)
+    crown = {q: c for q, c in H.items() if q[1] <= 3}
+    grains = {q: c for q, c in H.items() if q[1] >= 4 and c != 'k'}
+    for q, c in grains.items():
+        if c in 'eEh': grains[q] = 'b'                                      # the eye-fire goes out
+    def frame(gr, cy):
+        F = {}; layer(F, gr); layer(F, {(x, y + cy): c for (x, y), c in crown.items() if c != 'k'}); return F
+    out['skull0'] = frame(dict(grains), 0)
+    cr = dict(grains)
+    for q in [(11, 4), (11, 5), (10, 6), (11, 7), (12, 8), (8, 6), (7, 7), (14, 5), (15, 6)]:
+        if q in cr: cr[q] = 'k'                                             # cracks run through the bone
+    out['skull1'] = frame(cr, 0)
+    gr = {q: c for q, c in cr.items() if c != 'k'}; cy = 0
+    for st in range(2, 10):                                                 # 8 small steps, so the break is seen happening
+        for q in list(gr):
+            if rr.random() < 0.08: del gr[q]                                 # crumbs lost to dust
+        for _ in range(1):                                                  # grains fall and slide one pixel a step
+            for (x, y) in sorted(gr, key=lambda q: -q[1]):
+                c = gr.pop((x, y))
+                for nq in ((x, y + 1), (x - 1, y + 1), (x + 1, y + 1)):
+                    if nq[1] <= 9 and nq not in gr: gr[nq] = c; break
+                else: gr[(x, y)] = c
+        top = min([y for x, y in gr if 6 <= x <= 16] or [9])
+        cy = max(cy, min(top - 4, 7))                                       # the crown settles onto the heap
+        out['skull%d' % st] = frame(dict(gr), cy)
+    return out
+
+def out_bare(S):
+    F = dict(S); remove_head(F, keep_sword=False); stump(F, 0, 'b')
+    for (x, y), c in list(F.items()):
+        if c in SWORD or (x >= 18 and c in 'yYo'): del F[(x, y)]
+    return F
 
 def write_js(frames, kpal):
     death = frames.pop('_death')

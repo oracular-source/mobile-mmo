@@ -32,7 +32,7 @@ function petOff(e){if(!(e.swT>0))return{dx:0,dy:0};const p=1-e.swT/(e.swDur||SWI
 // (D.fade), and facing left it lines up with the standing picture (iw) instead of jumping a pixel.
 function deathLife(D){return D.t.reduce((a,b)=>a+b,0)+(D.hold||0)+(D.fade||0)}
 function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
-  if(m.kh){kingEndStart(m);return} // the headless Skeleton King: bats home, one last flail, then he crumbles (sword and crown left beside the bones) (js/kinghead.js)
+  if(m.kh){kingEndStart(m);return} // the headless Skeleton King: bats home, sword raised, then he crumbles into his cape (sword and crown left in front) (js/kinghead.js)
   if(m.def.death==='puff'){fxBits(m.x,m.y-KH_LIFT-3,['#9a6aff','#4a3660','#2a2034','#d8b8ff'],9,22,4,0.7);return} // a bone bat bursts into violet dust
   if(m.def.death==='bones'){boneCollapse(m,img);return}
   const sr=m.def.float?3:Math.max(4,Math.round(img.w/2.4)); // the same shadow it had standing
@@ -132,8 +132,7 @@ function bonesTick(f,dt){const g=320;
   f.pc.forEach(p=>{if(f.t<p.t0||p.down)return;p.vy+=g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.ang+=p.va*dt;
     if(p.y>=p.gy){p.y=p.gy;p.down=true;p.ang=p.lie}}); // lands and lies still, roughly flat (a bone standing upright reads as a stick)
   if(!f.puffed&&f.t>0.2){f.puffed=1;fxBits(f.x,f.gy-1,['#6e6458','#8a7f70','#5a5248'],8,18,4,0.9)}
-  const s=f.sk;if(f.noSk)return; // the Skeleton King's head falls on its own (js/kinghead.js)
-  if(f.t<0.24){s.y+=Math.sin(f.t*40)*0.08;return} // the skull hangs a beat while the body caves in under it
+  const s=f.sk;if(f.t<0.24){s.y+=Math.sin(f.t*40)*0.08;return} // the skull hangs a beat while the body caves in under it
   if(s.landed)return;s.vy+=g*dt;s.y+=s.vy*dt;s.x+=s.vx*dt;s.ang+=s.vx*dt*0.15;
   if(s.y>=s.rest){s.y=s.rest;if(!s.bounced){s.bounced=1;s.vy*=-0.32;s.vx*=0.5;fxBits(s.x,s.rest+2,['#8a7f70','#cfc6ae'],4,10,3,0.6)}else{s.landed=1;s.vy=0;s.ang=0}}} // settles upright: a skull left at an odd angle smears its pixels (deaths pass, Nov 28)
 function bonesDraw(f){const im=f.img,dirIm=f.dir<0?im.f:im.c,H=f.H,sc=f.sc,fade=f.t>f.life-0.5?(f.life-f.t)/0.5:1;
@@ -142,7 +141,6 @@ function bonesDraw(f){const im=f.img,dirIm=f.dir<0?im.f:im.c,H=f.H,sc=f.sc,fade=
     lx.globalAlpha=1-p*0.6;lx.drawImage(dirIm,0,top,im.w,bh,Math.round(f.x)-(im.w>>1),Math.round(f.y)-h,im.w,h);lx.globalAlpha=1}
   // The bones, falling and then lying in their pile.
   f.pc.forEach(p=>{if(f.t>=p.t0)drawBone(p.x,p.y,p.ang,p.len,fade)});
-  if(f.noSk)return; // the Skeleton King's head falls on its own (js/kinghead.js)
   // The skull, cut from the sprite itself so it's the same face (and the King keeps his crown).
   const s=f.sk,sw=Math.round(H[2]*sc),sh=Math.round(H[3]*sc),sx=f.dir<0?im.w-Math.round((H[0]+H[2])*sc):Math.round(H[0]*sc);
   lx.globalAlpha=fade;lx.save();lx.translate(Math.round(s.x),Math.round(s.y)+(sh>>1));lx.rotate(Math.round(s.ang/0.35)*0.35);

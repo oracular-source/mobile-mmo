@@ -5,7 +5,7 @@
 // Beats (KING_FX.king.t): the tell (he lets go of his sword, grips his skull, light leaks between his ribs, he shudders),
 // the rip (skull lifted, up overhead, down into his left hand), bats pour out of the open neck. Then he fights on headless,
 // holding his head up high in his left hand (owner, v0.270 review). When he dies, any bats still alive fly back into his
-// neck, he flails once, then crumbles: sword and crown left beside his bones (kingEnd*, started from animDeath in js/anim.js).
+// neck, he raises his sword, then crumbles into his cape: sword and crown left in front (kingEnd*, started from animDeath in js/anim.js).
 // ?kinghead=0: his old half-health skeleton call instead, to compare.
 const KINGHEAD_OLD=/[?&]kinghead=0\b/.test(location.search);
 let KH_IMG=null;
@@ -58,40 +58,42 @@ function kingHeadDraw(lit){if(!lit)return;const I=khImgs(),B=KING_FX.bat;
     lx.globalAlpha=0.3;lx.fillStyle='#b48cff';lx.fillRect(N.x-1,N.y-1,3,3);lx.globalAlpha=1;
     kingEndBats(f,(b,x,y,n)=>{lx.fillStyle=B.eyes.swarm;I.eyes[n].forEach(([ex,ey])=>lx.fillRect(x+ex,y+ey,1,1))})})}
 
-/* ---------- His death (owner, Nov 30): bats home, one last flail, then he crumbles ---------- */
+/* ---------- His death (owner, Nov 30, take 2): bats home, sword raised, then he crumbles ---------- */
 // back: where each living bat was when he died (js/world.js kingDeathBats). They fly back into his neck one after another,
-// speeding up (KH_BACK each, KH_STAGGER apart), with a puff as each goes in (owner: "it looks cool", kept). Then one last
-// flail with his own headless swing (raise, down, back up: KH_FLAIL), and as the sword goes back up he crumbles: the body
-// caves into the pile of bones (boneCollapse, no skull of its own), the sword drops from his raised hand and lands flat
-// beside the pile with a clink, the head drops from his other hand and lands on the other side, where the skull crumbles
-// to dust and leaves only his crown. No bats left: the flail starts at once. Looks only; the rules killed him already.
-const KH_BACK=0.45,KH_FLAIL=[['hwind',0.14],['hsmear',0.06],['hhit',0.18],['hrec',0.08],['hwind',0.12]],KH_G=320,
-  KH_SWORD_AT=12,KH_HEAD_AT=-13,KH_CROWN_DY=3,KH_HEAD_HANG=0.12,KH_LIE=3.4; // where sword and crown come to rest (px beside him, sword on his sword side), the head's beat in the air, how long the remains lie
-function kingEndStart(m){const back=(m.kh&&m.kh.back)||[],tb=back.length?KH_BACK+(back.length-1)*KH_STAGGER+0.1:0.05,
-    tc=tb+KH_FLAIL.reduce((a,b)=>a+b[1],0); // tc: the moment he crumbles
+// speeding up (KH_BACK each, KH_STAGGER apart), with a puff as each goes in (owner: "it looks cool", kept). Then he raises
+// his sword straight up over his head and holds it (hraise; no sweep, owner), and crumbles: his cape slumps and pools on
+// the floor (crumble1-2) into a heap of cape with his bones on it (pile). The sword falls straight down from his hand and
+// lies on the floor in front; the head falls straight down a beat later and the skull breaks up where it lands, cracking,
+// then slumping into bone dust a step at a time (skull0-9), until only his crown sits on a little heap of dust.
+// No bats left: he raises the sword at once. Looks only; the rules killed him already.
+const KH_BACK=0.45,KH_RAISE=0.45,KH_G=320,KH_HEAD_HANG=0.12,KH_LIE=4,KH_FRONT=3, // sword held up this long; the head's beat in the air; how long the remains lie; sword and skull rest this far in front of the pile
+  KH_SLUMP=[['crumble1',0.07],['crumble2',0.09]],KH_SKULL=[0.1,0.14,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09]; // seconds per cape step and per skull step (skull0 whole, skull1 cracked, then 8 crumbling steps)
+function kingEndStart(m){const back=(m.kh&&m.kh.back)||[],tb=back.length?KH_BACK+(back.length-1)*KH_STAGGER+0.1:0.05,tc=tb+KH_RAISE; // tc: the moment he crumbles
   fxo.push({k:'kingend',x:m.x,y:m.y,dir:m.dir||1,def:m.def,back:back.map((b,i)=>({x:b.x,y:b.y,i:i,in:0})),t:0,on0:tb,tc:tc,life:tc+KH_LIE})}
 function kingEndBats(f,fn){const N=khNeck(f),B=KING_FX.bat;
   f.back.forEach(b=>{const s=f.t-b.i*KH_STAGGER;if(s<0){draw(b.x,b.y-KH_LIFT);return}const u=Math.min(1,s/KH_BACK);if(u>=1)return;const k=u*u;
     draw(b.x+(N.x-b.x)*k+Math.sin(u*Math.PI)*(b.i%2?6:-6),(b.y-KH_LIFT)+(N.y-(b.y-KH_LIFT))*k-Math.sin(u*Math.PI)*8)});
   function draw(x,y){const n=B.cycle[Math.floor(time/B.t)%B.cycle.length],im=khImgs().bat.swarm[n];fn(null,Math.round(x)-(im.w>>1),Math.round(y)-im.h,n)}}
-// A falling piece (sword or head), from where it was in his raised swing to where it lands: p = how far through the fall
-// (0-1, or more once landed), ox/oy = offset from that start. Times from the crumble (u).
-function khFall(D,land,u){const h=Math.max(1,-D.bot),T=Math.sqrt(2*h/KH_G),p=u/T;return{p:p,ox:(land-D.cx)*Math.min(1,p),oy:Math.min(h,0.5*KH_G*u*u)}}
+// A falling piece (sword or head) dropping straight down from where he held it: landed once it has fallen its height.
+function khFall(D,u){const h=Math.max(1,-D.bot);return{down:0.5*KH_G*u*u>=h,oy:Math.min(h,0.5*KH_G*u*u)}}
 function kingEndTick(f){const N=khNeck(f),D=KING_FX.king.death;
   f.back.forEach(b=>{if(!b.in&&f.t-b.i*KH_STAGGER>=KH_BACK){b.in=1;fxBits(N.x,N.y,['#9a6aff','#2a2034','#b48cff'],4,10,2,0.5)}}); // a puff as each one goes back in
   if(f.t<f.tc)return;const u=f.t-f.tc;
-  if(!f.fell){f.fell=1;const b={def:f.def,x:f.x,y:f.y,dir:f.dir};boneCollapse(b,khImgs().k.bare.im);fxo[fxo.length-1].noSk=1} // the body caves in, as every skeleton does (his head and sword fall on their own)
-  if(!f.swDown&&khFall(D.sw,KH_SWORD_AT,u).p>=1){f.swDown=1;fxBits(f.x+KH_SWORD_AT*f.dir,f.y-1,['#c4c6cc','#f4f4f0','#9a9ca4'],5,16,6,0.5)} // a clink of steel as it hits the floor
-  if(!f.skDown&&u>KH_HEAD_HANG&&khFall(D.sk,KH_HEAD_AT,u-KH_HEAD_HANG).p>=1){f.skDown=1; // the skull hits the floor and crumbles to dust, leaving the crown
-    const x=f.x+KH_HEAD_AT*f.dir;fxBits(x,f.y,['#e4dccb','#bdb39c','#857b69','#cfc6ae'],12,20,8,0.8);fxBits(x,f.y-1,['#6e6458','#8a7f70'],5,12,3,0.7)}}
+  if(!f.fell){f.fell=1;fxBits(f.x,f.y-8,['#e4dccb','#bdb39c','#857b69'],8,24,10,0.7);fxBits(f.x,f.y,['#6e6458','#8a7f70','#3d2a63'],8,18,4,0.9)} // bone chips and dust as he caves in
+  if(!f.swDown&&khFall(D.sw,u).down){f.swDown=1;fxBits(f.x+D.sw.cx*f.dir,f.y+KH_FRONT,['#c4c6cc','#f4f4f0','#9a9ca4'],5,16,6,0.5)} // a clink of steel as it hits the floor
+  const hu=u-KH_HEAD_HANG;if(hu<0||!khFall(D.sk,hu).down)return;
+  if(f.sk0==null)f.sk0=f.t; // the skull touches the floor: from here it breaks up a step at a time, a puff of bone dust each step
+  const x=f.x+D.sk.cx*f.dir,st=khSkullStep(f.t-f.sk0);if(st>(f.skSt==null?-1:f.skSt)){f.skSt=st;
+    if(st>=1)fxBits(x,f.y+KH_FRONT-2,st===1?['#e4dccb','#bdb39c']:['#e4dccb','#bdb39c','#857b69','#cfc6ae','#6e6458'],st===1?3:5,st===1?8:12,st===1?2:4,0.6)}}
+function khSkullStep(e){let i=0;for(;i<KH_SKULL.length-1;i++){if(e<KH_SKULL[i])break;e-=KH_SKULL[i]}return i}
 function kingEndDraw(f){const F=khImgs().k,D=KING_FX.king.death,w=IMG.boss1.w;
-  if(f.t<f.tc){let im;
-    if(f.t<f.on0)im=Math.floor(time*6)%3?F.carry:F.carry2; // still holding his head up while the bats come home
-    else{let e=f.t-f.on0;im=F.hwind;for(const [n,d] of KH_FLAIL){if(e<d){im=F[n];break}e-=d}} // the flail: his own swing, once
+  if(f.t<f.tc){const im=f.t<f.on0?(Math.floor(time*6)%3?F.carry:F.carry2):F.hraise; // holding his head up while the bats come home, then the sword goes up
     shadow(f.x,f.y,Math.max(4,Math.round(w/2.4)));drawPose(im,f.x,f.y+1,f.dir,w);
     kingEndBats(f,(b,x,y,n)=>{const im=khImgs().bat.swarm[n];lx.drawImage(im.c,x,y)});return}
-  const u=f.t-f.tc,fade=f.t>f.life-0.5?Math.max(0,(f.life-f.t)/0.5):1;lx.globalAlpha=fade;
-  const lie=(im,at,dy)=>lx.drawImage(f.dir<0?im.f:im.c,Math.round(f.x+at*f.dir)-(im.w>>1),Math.round(f.y)+1+(dy||0)-im.h); // resting on the floor beside him
-  const sw=khFall(D.sw,KH_SWORD_AT,u);if(sw.p<1)drawPose(F.swup,f.x+sw.ox*f.dir,f.y+1+sw.oy,f.dir,w);else lie(F.swlie.im,KH_SWORD_AT);
-  const hu=Math.max(0,u-KH_HEAD_HANG),sk=khFall(D.sk,KH_HEAD_AT,hu);if(sk.p<1)drawPose(F.sklift,f.x+sk.ox*f.dir,f.y+1+sk.oy,f.dir,w);else lie(F.crown.im,KH_HEAD_AT,KH_CROWN_DY); // the crown a step in front of the bones so it reads on its own
+  const u=f.t-f.tc;lx.globalAlpha=f.t>f.life-0.5?Math.max(0,(f.life-f.t)/0.5):1;
+  let e=u,body=F.pile;for(const [n,d] of KH_SLUMP){if(e<d){body=F[n];break}e-=d}drawPose(body,f.x,f.y+1,f.dir,w); // the cape slumping, then the pile
+  const at=(p,cx,dy)=>{const im=p.im,X=Math.round(f.x+cx*f.dir);lx.drawImage(f.dir<0?im.f:im.c,f.dir<0?X-(im.w-1-p.ax):X-p.ax,Math.round(f.y)+1+dy-im.h)}; // a piece resting on the floor, centred on its own spot
+  const sw=khFall(D.sw,u);if(!sw.down)drawPose(F.swup,f.x,f.y+1+sw.oy,f.dir,w);else at(F.swlie,D.sw.cx,KH_FRONT);
+  const hu=Math.max(0,u-KH_HEAD_HANG),sk=khFall(D.sk,hu);if(!sk.down)drawPose(F.sklift,f.x,f.y+1+sk.oy,f.dir,w);
+  else at(F['skull'+khSkullStep(f.t-(f.sk0==null?f.t:f.sk0))],D.sk.cx,KH_FRONT);
   lx.globalAlpha=1}
