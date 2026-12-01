@@ -7519,7 +7519,8 @@
   "ask": [
    "Take A or take B?",
    "A: is the eye's burst dramatic enough, or should it hang a moment before the souls come?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.322",
@@ -7531,7 +7532,8 @@
   "note": "Your order: the empty hood floats up and back off his shoulders, showing the eye. The eye rises, and as it gets higher the robe falls to the floor. The two souls fly out of the falling robe and become the Bellringer and the Prior at about 3 s, the same as before. Real game, true speed, x5. This is the default now (?mdeath=a shows take A, ?mdeath=old the old one).",
   "ask": [
    "B: does the hood floating off read, or does it need to go higher or float away?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.322",
@@ -7543,7 +7545,8 @@
   "note": "Walking, the lantern no longer jumps with each bob frame. It hangs where it hangs when he stands and sways slowly from side to side (2 px over 2.4 s, eased) with its small float. Standing and attacks are unchanged. Real game, true speed, x4.",
   "ask": [
    "Sway eerie enough (bigger, slower, or just right)?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.322",
@@ -7555,6 +7558,28 @@
   "note": "As he lifts his head the eye snaps open in the dark (0.3 s in, was 0.74 s) and stares for about half a second with the lantern still dim. Then the lantern light comes on, and it flares as the candles start. By the time he's standing the light is fully on. Real game, true speed, x5.",
   "ask": [
    "Eye-then-light order reads?"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.324",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.324-malrec-entrance.gif",
+  "title": "Entrance: the light wakes with the eye",
+  "note": "Your note: as the eye starts to open the lantern starts brightening, and it keeps climbing smoothly (no jumps) to the flare as the candles light, as if you've woken him. Real game, true speed, x5.",
+  "ask": [
+   "Light waking with the eye feels right?"
   ]
+ },
+ {
+  "version": "v0.324",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.324-malrec-death.gif",
+  "title": "Death: take A, now the only one",
+  "note": "Take A is baked in (the A/B switch is gone): he kneels, the eye bursts out and shoots up, the souls tear out of the kneeling robes, then the robes fold. Bosses back at 3 s as before. Real game, true speed, x5."
  }
 ]

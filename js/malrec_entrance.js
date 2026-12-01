@@ -17,6 +17,9 @@ function mentImgs(){if(MENT.img)return MENT.img;const E=MALREC_ENTRANCE,f=fr=>Ob
   return MENT.img={pray:E.pray.map(f),rise:E.rise.map(f),riseT:E.rise.reduce((a,fr)=>a+fr.t,0),prayT:E.pray.reduce((a,fr)=>a+fr.t,0)}}
 // The frame for a time into a list (looped for the prayer, held on the last for the rise).
 function mentFrame(L,t,loop){const tot=L.reduce((a,f)=>a+f.t,0);if(loop)t=t%tot;let acc=0;for(const f of L){acc+=f.t;if(t<acc)return f}return L[L.length-1]}
+// His lantern's light during the rise, eased from each frame's lamp toward the next (owner, Nov 30 20:58: the light
+// starts getting brighter right as the eye opens, as if you've woken him, and keeps climbing to the flare).
+function mentLamp(L,t){let acc=0;for(let i=0;i<L.length;i++){const f=L[i];if(t<acc+f.t){const n=L[i+1];if(!n)return f.lamp;const u=(t-acc)/f.t;return Math.round(f.lamp+(n.lamp-f.lamp)*u*u*(3-2*u))}acc+=f.t}return L[L.length-1].lamp}
 // Area build (area.js, before the light bake): tag the sanctum's altar and candle lights and flames with their ripple stage.
 function malrecEntTag(A){if(A.id!=='dungeon1_f2')return;const C=MALREC_ENTRANCE.candles;
   A.objs.forEach(o=>{if(o.kind!=='candle'&&o.kind!=='altar')return;const c=C.find(q=>q[0]===o.x&&q[1]===o.y);if(!c)return;
@@ -28,7 +31,7 @@ function malEntLit(l){return (run.malStage|0)>=l.ent}
 // as he rises, then his steady glow).
 function malrecEntLights(){const A=curArea();if(!A||A.id!=='dungeon1_f2')return [];const E=MALREC_ENTRANCE,out=A.lights.filter(l=>l.ent&&malEntLit(l));
   mobs.forEach(m=>{if(m.dead||!m.def.end)return;let r=0;
-    if(m.ent){const I=mentImgs();r=(m.ent.st==='pray'?mentFrame(I.pray,m.ent.t,true):mentFrame(I.rise,m.ent.t,false)).lamp}
+    if(m.ent){const I=mentImgs();r=m.ent.st==='pray'?mentFrame(I.pray,m.ent.t,true).lamp:mentLamp(I.rise,m.ent.t)}
     else if((run.malStage|0)>=4)r=E.glow;
     if(r)out.push({x:m.lan?m.lan.x:m.x+(m.dir<0?-E.lx:E.lx),y:m.lan?m.lan.y:m.y+E.ly,r:r,w:Math.round(r*E.warm)})}); // the light sits on the floating lantern (js/malrec.js)
   return out}

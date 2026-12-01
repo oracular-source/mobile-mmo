@@ -67,26 +67,16 @@ function finSoulDraw(s){const N=MFN.soul;if(s.t<N.wrap)return;const m=s.m,S=finS
 // v0.317 (owner Nov 30): it is HIS eye. If his death is playing here, it waits for the frame his hood goes empty
 // (MALREC_AT.eyeOutT), pulls out of the hood at the eye's spot (eyeOut) as the small 7x5 eye and grows into the full eye
 // as it rises (MFN_GROW s). A retry or a guest who didn't see him fall: it rises from the robes as before.
-// v0.322 DRAFT (owner, Nov 30 20:43/20:47): two takes on his death order, ?mdeath=a | b (default b) | old.
-//  a "eye first": he kneels, the eye bursts out of the hood and shoots up (fast, a puff of dark smoke), THEN the two
-//    souls tear out of his kneeling robes, and only then do the robes fold to the floor.
-//  b "full order": the hood floats up and back off his head, showing the eye; the eye rises; as it gets higher the robe
-//    falls; as the robe falls the two souls fly out of it.
-// Both: the stagger and ember flare are quicker (eye out at 0.75 s, was 1.12) and the bosses still turn solid at 3.0 s
+// His death order (owner picked take A, Nov 30 20:58): he kneels, the eye bursts out of the hood and shoots up (fast,
+// a puff of dark smoke), THEN the two souls tear out of his kneeling robes, and only then do the robes fold to the floor.
+// The stagger and ember flare are quicker (eye out at 0.75 s, was 1.12); the bosses still turn solid at 3.0 s
 // (MFN.soul.solid unchanged, so the fight and the sim are the same); only out/fly/wrap move. Looks only.
-const MDEATH=(/[?&]mdeath=(a|b|old)\b/.exec(location.search)||[0,'b'])[1];
-const MDEATH_OPT={a:{t:[0.12,0.12,0.10,0.12,0.09,0.10,0.10,0.80,0.14,0.14,0.5],soul:{out:1.45,fly:1.72,wrap:2.35},grow:0.4,rise:0.9,pop:1},
-  b:{t:[0.12,0.12,0.10,0.12,0.09,0.10,0.10,0.15,0.15,0.20,0.14,0.14,0.5],soul:{out:1.28,fly:1.6,wrap:2.3},grow:0.8,rise:1.6,lift:[[1,0],[2,-1]]}}[MDEATH];
+// (Take B, the hood floating off then robe and souls together, was tried in v0.323 and not picked.)
+const MDEATH_OPT={t:[0.12,0.12,0.10,0.12,0.09,0.10,0.10,0.80,0.14,0.14,0.5],soul:{out:1.45,fly:1.72,wrap:2.35},grow:0.4,rise:0.9,pop:1};
 let MFN_GROW=0.8,MFN_RISE=MFN.eye.rise;
 (function mdeathWire(){const O=MDEATH_OPT;if(!O)return;const D=MOB_POSES._deaths.malrec,DI=MOB_DEATH_IMG.malrec;
   // which frame the eye left on (the old eyeOutT is the sum of the old times up to it)
   let ei=0,acc=0;while(ei<D.t.length&&Math.abs(acc-MALREC_AT.eyeOutT)>0.001){acc+=D.t[ei];ei++}
-  if(O.lift){ // b: the empty hood lifted dy rows and dx back off his shoulders (a gap of dark air under it), drawn from frame ei
-    const R=D.f[ei].rows,sh=R.findIndex(r=>/^\.{0,3}k/.test(r)&&r.indexOf('k')<=3),add=O.lift.map(([dy,dx])=>{
-      const g=R.map((r,y)=>y<sh?'.'.repeat(24)+r.slice(24):r).map(r=>r.split(''));
-      for(let y=0;y<sh;y++)for(let x=0;x<24;x++){const c=R[y][x];if(c!=='.'&&y-dy>=0&&x+dx>=0)g[y-dy][x+dx]=c}
-      const rows=g.map(r=>r.join(''));return{im:mk(rows,D.pal),ax:D.f[ei].ax,by:D.f[ei].by,pal:D.pal}});
-    DI.f.splice(ei+1,0,...add)}
   DI.t=O.t;MALREC_AT.eyeOutT=O.t.slice(0,ei).reduce((a,b)=>a+b,0);
   Object.assign(MFN.soul,O.soul);MFN_GROW=O.grow;MFN_RISE=O.rise})();
 function finEyeStart(x,y){if(logMute)return;const E=MFN.eye;

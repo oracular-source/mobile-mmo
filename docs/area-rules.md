@@ -624,5 +624,6 @@ Soul: hidden for 0.45 s while the body falls, then rises from 8 px low (inside t
 
 ### Malrec v0.322 (owner, Nov 30 20:43)
 - **Floating things sway, they don't rattle:** a floating prop on a walking creature (Malrec's lantern) holds one spot and sways on a slow eased sine (about 2 px over 2–2.5 s); never follow each walk frame's position.
-- **Reveal order on a boss rise:** the eye opens first and holds a beat in the dark, then the light comes on; the light is fully on before he stands.
+- **Reveal order on a boss rise:** the light wakes WITH the eye: as the eye opens the lantern starts to brighten and climbs smoothly (eased, no jumps) to its flare; fully on before he stands (owner, 20:58).
+- **Malrec's death (take A):** eye bursts out and shoots up first, then the souls tear out of the kneeling robes, then the robes fold; bosses solid at 3 s.
 - **Death beats one at a time:** don't stack reveals (eye, robe, souls) in the same moment; give each its own beat and keep the boss return timing the same.

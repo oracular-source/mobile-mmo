@@ -3,6 +3,27 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.324",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.324-malrec-entrance.gif",
+   "title": "Entrance: the light wakes with the eye",
+   "note": "Your note: as the eye starts to open the lantern starts brightening, and it keeps climbing smoothly (no jumps) to the flare as the candles light, as if you've woken him. Real game, true speed, x5.",
+   "ask": [
+    "Light waking with the eye feels right?"
+   ]
+  },
+  {
+   "version": "v0.324",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.324-malrec-death.gif",
+   "title": "Death: take A, now the only one",
+   "note": "Take A is baked in (the A/B switch is gone): he kneels, the eye bursts out and shoots up, the souls tear out of the kneeling robes, then the robes fold. Bosses back at 3 s as before. Real game, true speed, x5."
+  },
+  {
    "version": "v0.322",
    "date": "2026-11-30",
    "lane": "art2",
@@ -13,7 +34,8 @@
    "ask": [
     "Take A or take B?",
     "A: is the eye's burst dramatic enough, or should it hang a moment before the souls come?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.322",
@@ -25,7 +47,8 @@
    "note": "Your order: the empty hood floats up and back off his shoulders, showing the eye. The eye rises, and as it gets higher the robe falls to the floor. The two souls fly out of the falling robe and become the Bellringer and the Prior at about 3 s, the same as before. Real game, true speed, x5. This is the default now (?mdeath=a shows take A, ?mdeath=old the old one).",
    "ask": [
     "B: does the hood floating off read, or does it need to go higher or float away?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.322",
@@ -37,7 +60,8 @@
    "note": "Walking, the lantern no longer jumps with each bob frame. It hangs where it hangs when he stands and sways slowly from side to side (2 px over 2.4 s, eased) with its small float. Standing and attacks are unchanged. Real game, true speed, x4.",
    "ask": [
     "Sway eerie enough (bigger, slower, or just right)?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.322",
@@ -49,7 +73,8 @@
    "note": "As he lifts his head the eye snaps open in the dark (0.3 s in, was 0.74 s) and stares for about half a second with the lantern still dim. Then the lantern light comes on, and it flares as the candles start. By the time he's standing the light is fully on. Real game, true speed, x5.",
    "ask": [
     "Eye-then-light order reads?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.319",
@@ -276,191 +301,6 @@
    "ask": [
     "Is the eye weird enough (unsettling, not cute)? Bigger, smaller, more veins?",
     "Its flee: stare, shudder, zip away. Good, or should it sink back into the robes instead?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.288",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Draft: Malrec pass",
-   "file": "v0.288-malrec-before.gif",
-   "title": "Before: Malrec today (filmed in the game)",
-   "note": "How he looks and swings in the live game now, for comparison."
-  },
-  {
-   "version": "v0.288",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Draft: Malrec pass",
-   "file": "v0.288-malrec-size-compare.gif",
-   "title": "New body next to the old one, the King and a Warrior (true size)",
-   "note": "Updated: sigil removed from his back. Bigger: 22x30 (old 18x27, King 24x29, players 15x18). Taller hood with a gold rim around the face, ember eyes, a dim red demon glow under them; heavy shoulder mantle with a cult sigil on the back and ember gems; the crook now rises above his hood with the candle lantern hanging on a chain.",
-   "ask": [
-    "Is the demon tell (dim red glow under the eyes, two ember gems) subtle enough, or stronger (faint ember cracks on hood/hands)?",
-    "Keep the cult sigil on the back of his mantle, or plain?",
-    "Lantern hanging from the crook (now) or caged on top of the staff (old)?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.288",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Draft: Malrec pass",
-   "file": "v0.288-malrec-idle-new.gif",
-   "title": "Idle",
-   "note": "Updated after your notes: no changing pixels along the bottom of the robe; sigil off his back. Breathes (hood and shoulders rise a pixel), the candle steadies, leans and flares, the hem stirs, the demon glow stirs, eyes flash once."
-  },
-  {
-   "version": "v0.288",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Draft: Malrec pass",
-   "file": "v0.288-malrec-walk-new.gif",
-   "title": "Walk",
-   "note": "Updated after your notes: he bobs like his idle (whole body down/up a pixel, robe squashes and stretches a row); no feet, bottom of the robe stays still. Two frames like other monsters: the front of the hem lifts and a boot toe shows; the staff stays planted."
-  },
-  {
-   "version": "v0.288",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Draft: Malrec pass",
-   "file": "v0.288-malrec-swing-new.gif",
-   "title": "Staff swing",
-   "note": "Updated (owner: wind up, hold, smack down): he lifts the staff overhead fast (0.16 s), holds it up longer (0.47 s), then smacks down; same total time. Updated (owner: the lantern went through your head): on the hit and recovery the lantern now trails up and back on its chain, clear of whoever he hits. Updated again (owner: the back edge broke as he swung in): the upper robe now leans with the mantle, tapering 1 px per step so the back reads as one robe line from hood to hem; the hem stays planted. Updated after your notes: the back shoulder no longer pops out on the hit (pulled in 2 px); the rest unchanged. Long wind-up: he heaves the staff high over his hood (the tell), then brings it down hard in front of him; the lantern lags and swings on its chain, then settles. No glow or trail: the pose carries it. Same timing as today.",
-   "ask": [
-    "Enough with no motion arc, or one faint plain grey arc on the strike?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.288",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Draft: Malrec pass",
-   "file": "v0.288-malrec-swing-target.gif",
-   "title": "Staff swing with a target",
-   "note": "Updated (owner: wind up, hold, smack down): he lifts the staff overhead fast (0.16 s), holds it up longer (0.47 s), then smacks down; same total time. Updated (owner: the lantern went through your head): on the hit and recovery the lantern now trails up and back on its chain, clear of whoever he hits. Updated (owner: just a bonk): the target no longer moves or sinks on the hit; only the standard grey hit specks fly off. Updated again (owner: the back edge broke as he swung in): the upper robe now leans with the mantle, tapering 1 px per step so the back reads as one robe line from hood to hem; the hem stays planted. Updated after your notes: shoulder pulled in 2 px on the hit. Hit shows on the target: knocked down and back a pixel, a few grey grit specks.",
-   "ask": [
-    "On the hit, lean in as now, or lunge harder (robe hem stepping too) for a heavier feel?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.288",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Draft: Malrec pass",
-   "file": "v0.288-malrec-ashbolt-new.gif",
-   "title": "Ash Bolt (cast)",
-   "note": "Offensive cast rule: fast shake, hold aimed at you while the lantern builds an ember glow in three steps, shake again, then he thrusts the staff and the bolt bursts from the lantern (not his chest)."
-  },
-  {
-   "version": "v0.288",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Draft: Malrec pass",
-   "file": "v0.288-malrec-rite-new.gif",
-   "title": "Rite of Mending (cast)",
-   "note": "Defensive cast rule: staff raised high, slow sway with a gold pulse; on release the lantern flares, his gold edges light a beat and gold specks fall over him."
-  },
-  {
-   "version": "v0.288",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Draft: Malrec pass",
-   "file": "v0.288-malrec-candlewake-new.gif",
-   "title": "Candle Wake (the showpiece)",
-   "note": "Updated after your notes: no glow under the eyes at the peak (read as a mouth); just white-hot eyes. He reaches the lantern toward the candle, the demon glow climbs to its peak (eyes white-hot), gold motes arc to the candle, its flame stretches white-hot and a wisp tears free; the wisp drifts back at real speed and sinks into his chest, his gems flare as it heals him.",
-   "ask": [
-    "It now takes about 0.9 s (today 0.5 s), so the wisp breaks free half a second later. OK, or keep it quick?",
-    "At the peak, does the small ember under his eyes read as a glow, or as a mouth?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.288",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Draft: Malrec pass",
-   "file": "v0.288-malrec-entrance-new.gif",
-   "title": "Entrance, take A (side-on)",
-   "note": "New: the room starts darker (candles out, lantern a coal) and he kneels praying. When you come in range his head lifts, he rises, the lantern flares, his eyes ignite and the candles relight in a ripple from the altar toward you. About 2 s; nothing pauses."
-  },
-  {
-   "version": "v0.288",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Draft: Malrec pass",
-   "file": "v0.288-malrec-entrance-b.gif",
-   "title": "Entrance, take B (back turned)",
-   "note": "Same, but he kneels with his back to you facing the altar (fits the real room), rises and turns to face you before his eyes spark. Needs a back view of him (drawn)."
-  },
-  {
-   "version": "v0.288",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Draft: Malrec pass",
-   "file": "v0.288-malrec-death-new.gif",
-   "title": "Death",
-   "note": "He staggers, drops to his knees, the staff falls and the lantern gutters out; the demon glow and gems flare and a small horned shadow wisp with ember eyes tears out of him and flees (a hint of the Mire's demon); his hood slumps and he folds into an empty pile of robes, staff and dead lantern beside it. About 2 s, no white flash.",
-   "ask": [
-    "The wisp: right amount of hint, subtler (just two eyes in smoke), or linger longer?",
-    "Should the empty robes stay on the floor while the Prior and Bellringer come back for the finale, or fade when it starts?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.288",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Draft: Malrec pass",
-   "title": "Entrance: pick one",
-   "note": "",
-   "ask": [
-    "Take A (side-on) or take B (back turned, then turns to face you)?",
-    "OK that the room starts dark with the candles out until he rises, or keep them lit and just flare brighter?"
-   ],
-   "for": [
-    "v0.288-malrec-entrance-new.gif",
-    "v0.288-malrec-entrance-b.gif"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.288",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Draft: Malrec pass",
-   "title": "After your notes",
-   "note": "",
-   "ask": [
-    "Anything to change before I build the whole Malrec pass into the game?"
-   ],
-   "for": [
-    "v0.288-malrec-size-compare.gif",
-    "v0.288-malrec-idle-new.gif",
-    "v0.288-malrec-swing-new.gif",
-    "v0.288-malrec-candlewake-new.gif",
-    "v0.288-malrec-death-new.gif"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.288",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Draft: Malrec pass",
-   "title": "Fixed from your notes (ready to build)",
-   "note": "Walk bob, robe bottom still, sigil off, swing shoulder in 2 px, Candle Wake eyes only. Entrance take A picked; robes stay during the finale.",
-   "ask": [
-    "Anything else before I build Malrec into the game (entrance A, new body, swing, casts, Candle Wake, death)?"
-   ],
-   "for": [
-    "v0.288-malrec-walk-new.gif",
-    "v0.288-malrec-swing-target.gif",
-    "v0.288-malrec-candlewake-new.gif"
    ],
    "answered": true
   }
