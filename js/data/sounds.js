@@ -208,27 +208,35 @@ const SOUNDS={
     {wave:'impulse',fix:0.11,hit:0.0015,ring:0.3,at:0.075,p:1.12,modes:[[2400,70,0.18,0.06],[4150,70,0.22,0.08],[5590,70,0.16,0.06],[9380,70,0.1,0.035]]},
     {wave:'impulse',fix:0.11,hit:0.0015,ring:0.3,at:0.12,p:0.98,modes:[[2400,70,0.18,0.05],[4150,70,0.22,0.07],[5590,70,0.16,0.05],[9380,70,0.1,0.03]]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.5,at:0.16,modes:[[3150,90,0.7,0.12],[3156,90,0.7,0.1],[8690,90,0.35,0.05]]}]},
-  // Armour into your bags: a soft cloth/leather flump and a short rustle.
-  loot_cloth:{vol:6,rev:0.03,max:2,gap:0.08,jit:0.06,layers:[
-    {wave:'noise',fix:0.71,lp:700,lp1:250,fdur:0.08,dur:0.1,att:0.006,vol:0.7},
-    {wave:'noise',fix:0.71,bp:2600,q:0.8,dur:0.12,att:0.01,at:0.03,vol:0.12,trem:[35,0.8]}]},
-  // Weapon: a short steel "shing" and a clink.
-  loot_metal:{vol:3,rev:0.05,max:2,gap:0.08,jit:0.04,layers:[
-    {wave:'noise',bp:4500,bp1:6000,fdur:0.15,q:2,dur:0.16,att:0.01,vol:0.25},
-    {wave:'impulse',fix:0.21,hit:0.003,ring:0.25,modes:[[740,30,0.1,0.35],[3530,60,0.25,0.12],[4700,60,0.2,0.1]]}]},
-  // Off-hand (shield, totem, quiver): a hollow wooden knock with a sharp click.
-  loot_wood:{vol:8,rev:0.05,max:2,gap:0.08,jit:0.05,layers:[
-    {wave:'impulse',fix:0.31,hit:0.004,modes:[[380,10,0.1,0.5],[620,10,0.08,0.5],[1450,12,0.04,0.1]]},
-    {wave:'noise',fix:0.61,bp:3500,q:0.8,dur:0.015,vol:0.5}]},
+  // Armour piece into your bags (round 2, owner Nov 30: blue+ only, so a touch richer): a padded leather flump, a quick
+  // rustle of cloth, then a faint shake of mail rings (high, shaken noise, like many tiny rings) and one small buckle tink.
+  loot_cloth:{vol:3.5,rev:0.03,max:2,gap:0.08,jit:0.06,layers:[
+    {wave:'noise',fix:0.71,lp:700,lp1:200,fdur:0.09,dur:0.1,att:0.006,vol:0.8,drive:1.5},
+    {wave:'noise',fix:0.71,bp:1800,bp1:2800,fdur:0.1,q:0.9,dur:0.1,att:0.012,at:0.015,vol:0.18,trem:[38,0.8]},
+    {wave:'noise',fix:0.37,bp:5500,q:2.5,dur:0.13,att:0.01,at:0.04,vol:0.12,trem:[65,1]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.06,modes:[[2750,40,0.09,0.04],[5080,40,0.05,0.02]]}]},
+  // Weapon (round 2): a steel "shing" (a bright scrape sweeping up, like a blade leaving a sheath), a short weighty
+  // touch as it's set down, and a steel ring on metal-bar partials (1, 2.76, 5.4) with a beating pair for shimmer.
+  loot_metal:{vol:0.95,rev:0.05,max:2,gap:0.08,jit:0.04,layers:[
+    {wave:'noise',fix:0.21,bp:3500,bp1:8000,fdur:0.12,q:3,dur:0.12,att:0.02,vol:0.4},
+    {wave:'impulse',fix:0.21,hit:0.004,at:0.1,modes:[[560,12,0.06,1.2],[900,14,0.04,0.55]]},
+    {wave:'impulse',fix:0.21,hit:0.002,ring:0.45,at:0.1,modes:[[1300,60,0.24,0.13],[1305,60,0.24,0.1],[3590,70,0.18,0.1],[7020,70,0.1,0.05]]}]},
+  // Off hand (round 2, owner: v0.286 "not that great"): a wooden shield set down. A soft padded mallet (long impulse, no
+  // sharp click) wakes wood-plate modes (1, 1.47, 2.09, 2.56: hollow and boxy, the high ones die first), a low body thump
+  // of filtered noise (not a drum tone), and a soft tick of the metal rim.
+  loot_wood:{vol:4.6,rev:0.05,max:2,gap:0.08,jit:0.05,layers:[
+    {wave:'impulse',fix:0.31,hit:0.006,modes:[[215,8,0.12,0.65],[316,9,0.1,0.85],[450,10,0.08,0.6],[550,10,0.06,0.45],[830,12,0.03,0.12]]},
+    {wave:'noise',fix:0.61,lp:300,lp1:140,fdur:0.06,dur:0.07,att:0.004,vol:0.45},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.2,at:0.012,modes:[[3400,50,0.07,0.08],[5200,50,0.05,0.06]]}]},
   // Ring or necklace: one small bright ding.
-  loot_jewel:{vol:1.8,rev:0.06,max:2,gap:0.08,jit:0.03,layers:[
+  loot_jewel:{vol:1.1,rev:0.06,max:2,gap:0.08,jit:0.03,layers:[
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.4,modes:[[2093,80,0.35,0.1],[4186,80,0.3,0.15],[6272,80,0.18,0.08]]}]},
-  // Summon key: a little keyring jingle, lower than coins.
-  loot_key:{vol:1,rev:0.04,max:2,gap:0.08,jit:0.05,layers:[
-    {wave:'impulse',fix:0.51,hit:0.003,ring:0.2,modes:[[700,15,0.05,3],[960,15,0.04,2]]},
-    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.01,modes:[[1850,50,0.08,0.18],[4100,50,0.06,0.45]]},
-    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.06,p:1.1,modes:[[1850,50,0.07,0.15],[4100,50,0.05,0.36]]},
-    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.11,p:0.93,modes:[[1850,50,0.07,0.12],[4100,50,0.04,0.26]]}]},
+  // Summon key (round 2, owner: v0.286 "too much like the skeleton, a little loud"): no dry clicks. One heavy iron key
+  // with a clear warm ring (metal-bar partials 1, 2.76, 5.4 on a low note, a beating pair for shimmer, high Q so there's
+  // no knock), then a softer second touch as it settles. Lower and warmer than coins and the jewel ding.
+  loot_key:{vol:2.1,rev:0.06,max:2,gap:0.08,jit:0.04,layers:[
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.4,modes:[[780,70,0.3,0.1],[783,70,0.3,0.08],[2150,70,0.16,0.05],[4220,70,0.16,0.15]]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.4,at:0.075,p:0.97,modes:[[780,70,0.22,0.04],[783,70,0.22,0.03],[2150,70,0.12,0.02],[4220,70,0.1,0.05]]}]},
   // Enchant orb (v0.287, owner: v0.286 "sounds like a sad clown horn"; wanted heavenly, then a tink): a soft rising pad
   // (root, fifth and octave, each a pair a few cents apart that shimmer against each other, no wobble) whose filter
   // opens as it swells, a breath of air, then a glass tink on wine-glass partials.
@@ -255,13 +263,11 @@ const SOUNDS={
     {wave:'noise',bp:6000,bp1:9000,fdur:0.2,q:0.8,att:0.004,dur:0.25,vol:0.06},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.5,modes:[[1760,90,0.9,0.12],[1764,90,0.9,0.1],[3520,90,0.6,0.06],[4858,90,0.4,0.05],[9504,90,0.18,0.03]]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.5,at:0.11,p:1.5,modes:[[1760,90,0.9,0.072],[1764,90,0.9,0.06],[3520,90,0.6,0.036],[4858,90,0.4,0.03],[9504,90,0.18,0.018]]}]},
-  // Pink drop, the rarest sound (v0.287): a short breath rushing in, a soft thump, then a church bell (hum, prime, a
+  // Pink drop, the rarest sound (v0.287; v0.300 owner: the thump sounded like an electronic drum, removed): a short breath rushing in, then a church bell (hum, prime, a
   // brighter tierce, nominal as a beating pair, quiet upper partials) left to ring out with a faint shimmer. The bell is
   // the blue's grown-up cousin: same material, lower, bigger, longer. Long is fine: you hear it a few times in a playthrough.
   chime_pink:{vol:0.75,rev:0.18,max:1,gap:0.5,jit:0.01,layers:[
     {wave:'noise',bp:800,bp1:5000,fdur:0.3,q:0.7,att:0.28,dur:0.04,vol:0.2},
-    {wave:'sine',f0:330,f1:180,drop:0.15,dur:0.2,drive:2,vol:0.25,at:0.3},
-    {wave:'noise',bp:2500,q:1,dur:0.02,vol:0.2,at:0.3},
     {wave:'impulse',fix:0.41,hit:0.003,ring:0.5,at:0.3,modes:[[294,40,1.6,0.04],[587,80,1.2,0.1],[734,80,1,0.12],[880,80,0.6,0.04],[1174,90,1.4,0.12],[1177,90,1.4,0.1],[1761,90,0.5,0.05],[2389,90,0.3,0.04],[3130,90,0.15,0.03]]},
     {wave:'sine',f0:2349,att:0.15,dur:0.9,vol:0.03,at:0.35},{wave:'sine',f0:2356,att:0.15,dur:0.9,vol:0.03,at:0.35}]}
 };
@@ -284,5 +290,10 @@ const MOB_SFX_FAR=12*16; // noticing is heard at any distance, down to half volu
 const SFX_LIMIT=14; // at most this many sounds at once; extras are dropped, never queued
 // Loot (v0.286): which ping each gear slot plays (js/audio.js sfxLoot). Armour slots share the cloth flump.
 const LOOT_SFX={weapon:'loot_metal',offhand:'loot_wood',ring:'loot_jewel',neck:'loot_jewel',head:'loot_cloth',chest:'loot_cloth',legs:'loot_cloth',hands:'loot_cloth',feet:'loot_cloth'};
-const LOOT_GAP=0.25; // s between the item ping and the rarity chime, one at a time (owner, Nov 30: all at once was "sound vomit")
-const LOOT_WAIT=0.35; // s after a kill before the loot ping, so the death cry finishes first
+const LOOT_WAIT=0.35; // s after a kill before the loot sound, so the death cry finishes first
+const LOOT_CD=1.5;     // s: after a loot sound, another only plays if it's a better drop (fast kills don't chain sounds)
+const LOOT_UNDER=0.6;  // a blue/pink item's type ping plays this quiet under its bell, at the same moment
+// Crunch A/B (v0.300): bits = steps per sample (fewer = grittier), hold = samples held (2 ≈ 22 kHz like old OSRS,
+// 4 ≈ 11 kHz), wet = how much crunched sound replaces the clean one. SFX_CRUNCH picks the level in the game.
+const CRUNCH={off:{bits:16,hold:1,wet:0},light:{bits:8,hold:2,wet:0.5},full:{bits:8,hold:2,wet:1},heavy:{bits:6,hold:4,wet:1}};
+const SFX_CRUNCH='off';

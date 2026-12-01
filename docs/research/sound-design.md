@@ -59,3 +59,11 @@ Claude can't listen, so each sound is rendered offline (`/tmp`-style script: Off
 - **Not cheesy:** make rewards from a material in the world (bell, glass, coin metal), strike rather than play a tune (a fifth or fourth, never a major triad of pure sines), real bell partials (church bell 0.5, 1, 1.2, 1.5, 2...; bar 1, 2.76, 5.4, 8.9) with beating pairs for shimmer, layer body + ringing tail + air, short and dry for frequent sounds, long tails only for the rarest. https://www.audiokinetic.com/en/approaching-ui-audio-ui-design-perspective-2 , https://www.mcgee-flutes.com/BellPartials.htm
 - **Built in v0.287:** coins only on buy/sell (slide + plate-partial ticks + small bell, no low knock), orb = detuned saw pad opening up + glass tink, blue = silver bell struck twice a fifth apart, pink = breath in + thump + church bell; loot one sound at a time (`LOOT_WAIT`, `LOOT_GAP`).
 - **Ideas not built yet:** a light "crunch" (lower bit depth) for character; plain gear drops silent like OSRS (owner to decide).
+
+## Item sounds by material (v0.300, helper deep dive)
+- Material comes from the mode ratios: metal bar ~1, 2.756, 5.42, 8.99; wooden bar ~1, 2.57, 4.64; wood plate ~1, 1.47, 2.1, 2.56 (boxy, hollow: shields); pot lid 1, 3.2, 6.23, 6.27 (the near pair beats). https://csound.com/manual/misc/modalfreq/
+- Damping is the other half: metal/glass ring long (high Q, long decay), wood thuds short (low Q, upper modes die almost at once); higher modes always fade first. https://ccrma.stanford.edu/workshops/dsp2008/prc/modal.pdf
+- Metal = a few inharmonic tones + band-passed noise (Farnell, Designing Sound: cowbell, cymbal, bell patches); the tone set says "metal", the decay says "how big". https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/8375/designing_sound.zip/chapter14.html
+- Cloth = continuous friction noise (brighter when faster, material-coloured) + short crumple pops. https://research.cs.cornell.edu/Sound/cloth/cloth2012.pdf
+- A light strike gives clean separate modes; a hard one smears into noise (so: a gentle high-Q strike for the key, a noise scrape for the blade). https://www.soundonsound.com/techniques/analysing-metallic-percussion
+- Owner (Nov 30): plain gear silent; one drop = one sound; a loot timer; crunch to be A/B tested.

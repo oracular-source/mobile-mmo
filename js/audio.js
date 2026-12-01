@@ -13,7 +13,15 @@ function sfxVol(cat){const s=typeof settings!=='undefined'?settings:null,k=cat==
 function sfxBuild(ctx){
   // master: everything → compressor (keeps stacked hits from clipping) → speakers
   const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.attack.value=0.003;comp.release.value=0.12;comp.connect(ctx.destination);
-  const m=ctx.createGain();m.connect(comp);
+  const m=ctx.createGain();
+  // crunch path (v0.300): m → dry → compressor, and m → crusher → wet → compressor; off = all dry. Live contexts only
+  // (the offline measuring tool stays clean).
+  if(ctx instanceof (window.AudioContext||window.webkitAudioContext)&&ctx.audioWorklet&&typeof CRUNCH!=='undefined'){
+    const dry=ctx.createGain(),wet=ctx.createGain();wet.gain.value=0;m.connect(dry);dry.connect(comp);wet.connect(comp);
+    acrunch={dry:dry,wet:wet,node:null};
+    ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([CRUNCH_SRC],{type:'application/javascript'}))).then(()=>{
+      const n=new AudioWorkletNode(ctx,'crunch');m.connect(n);n.connect(wet);acrunch.node=n;sfxCrunch(SFX_CRUNCH)}).catch(()=>{acrunch=null;dry.gain.value=1})}
+  else m.connect(comp);
   // one second of white noise, reused by every noise layer (started at a random spot)
   const nb=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   // the same noise every time (a fixed-seed sequence, not the game's dice): layers with `fix` read from here, so a click
@@ -105,20 +113,34 @@ function sfxMob(m,what){const f=typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type];if
 // Monsters with no attack sound yet just play the thud.
 function sfxHurt(m){const f=m&&typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type];
   if(f&&SOUNDS['attack_'+f.fam]){sfxMob(m,'attack');sfx('hurt',{cat:'mob',vol:HURT_UNDER})}else sfx('hurt',{cat:'mob'})}
-// Loot (v0.286; v0.287 owner Nov 30: coins only when buying and selling, and one sound at a time, not a pile-up).
-// After a kill the best thing that dropped plays its own type ping (weapon, armour, off hand, jewellery, key, orb; dust when
-// the Wizard's Orb breaks it), a beat after the death cry so the two don't blur. A blue or pink plays its rarity chime
-// after the ping. Junk and plain kills stay silent. One ping per drop however much fell.
+// Loot (v0.286; v0.287 coins only on buy/sell; v0.300 owner Nov 30). Only drops that matter make a sound, like RuneScape
+// keeps rarity mostly visual: plain white and green gear and junk are silent; blue-or-better gear plays its type ping
+// (weapon, armour, off hand, jewellery) with its rarity bell struck at the same moment, so one drop = one sound (the
+// v0.287 ping-then-bell in a row was confusing); orbs and keys ping; dust when the Wizard's Orb breaks something.
+// A short timer (LOOT_CD) stops loot sounds from chaining when kills come fast: within it, only a better drop plays.
 const LOOT_RANK={named:6,rare:5,orb:4,key:3,uncommon:2,common:1,junk:0};
+let sfxLootAt=-9,sfxLootRank=-1;
 function sfxLootKind(id){const it=ITEMS[id];if(!it||it.rar==='junk')return null;
   if(it.slot&&typeof autoBreaks==='function'&&autoBreaks(id))return 'loot_dust';
-  if(it.rar==='orb')return 'loot_orb';if(it.rar==='key')return 'loot_key';return LOOT_SFX[it.slot]||null}
-// ids = item ids; wait = seconds before the ping (LOOT_WAIT after a kill, 0 when you take something by hand).
+  if(it.rar==='orb')return 'loot_orb';if(it.rar==='key')return 'loot_key';
+  if(it.rar!=='rare'&&it.rar!=='named')return null; // plain gear is silent (owner, Nov 30)
+  return LOOT_SFX[it.slot]||null}
+// ids = item ids; wait = seconds before the sound (LOOT_WAIT after a kill, 0 when you take something by hand).
 function sfxLoot(ids,wait){
-  const best=(ids||[]).filter(id=>ITEMS[id]).sort((a,b)=>(LOOT_RANK[ITEMS[b].rar]||0)-(LOOT_RANK[ITEMS[a].rar]||0))[0];if(!best)return;
-  const k=sfxLootKind(best),r=ITEMS[best].rar,ch=r==='named'?'chime_pink':r==='rare'?'chime_blue':null,d=wait||0;
-  if(k)setTimeout(()=>sfx(k),d*1000);
-  if(ch)setTimeout(()=>sfx(ch),(d+(k?LOOT_GAP:0))*1000);
+  const best=(ids||[]).map(id=>({id:id,k:sfxLootKind(id)})).filter(o=>o.k).sort((a,b)=>(LOOT_RANK[ITEMS[b.id].rar]||0)-(LOOT_RANK[ITEMS[a.id].rar]||0))[0];
+  if(!best)return;const r=ITEMS[best.id].rar,rank=LOOT_RANK[r]||0,now=performance.now()/1000;
+  if(now-sfxLootAt<LOOT_CD&&rank<=sfxLootRank)return; // timer: a drop no better than the last one, too soon after it
+  sfxLootAt=now;sfxLootRank=rank;
+  const ch=r==='named'?'chime_pink':r==='rare'?'chime_blue':null;
+  setTimeout(()=>{sfx(best.k,ch?{vol:LOOT_UNDER}:null);if(ch)sfx(ch)},(wait||0)*1000);
 }
+// Crunch (v0.300 A/B, owner: try RuneScape's gritty texture): every sound passes through a "bit crusher" that holds each
+// sample a little longer (lower sample rate) and rounds it to fewer steps (lower bit depth), the way 8-bit 22 kHz OSRS
+// sounds were. SFX_CRUNCH (js/data/sounds.js) picks the level; the Sound showcase switches it to compare.
+let acrunch=null;
+const CRUNCH_SRC="registerProcessor('crunch',class extends AudioWorkletProcessor{static get parameterDescriptors(){return[{name:'bits',defaultValue:8},{name:'hold',defaultValue:2}]}constructor(){super();this.h=[0,0];this.v=[0,0]}process(i,o,p){const a=i[0],b=o[0];if(!a||!a.length)return true;const q=Math.pow(2,p.bits[0]-1),hold=Math.max(1,Math.round(p.hold[0]));for(let c=0;c<b.length;c++){const x=a[c]||a[0],y=b[c];let h=this.h[c]||0,v=this.v[c]||0;for(let n=0;n<y.length;n++){if(h<=0){v=Math.round(x[n]*q)/q;h=hold}y[n]=v;h--}this.h[c]=h;this.v[c]=v}return true}})";
+function sfxCrunch(name){const C=CRUNCH[name]||CRUNCH.off;if(!acrunch)return;const t=actx.currentTime;
+  acrunch.dry.gain.setTargetAtTime(1-C.wet,t,0.01);acrunch.wet.gain.setTargetAtTime(C.wet,t,0.01);
+  if(acrunch.node){acrunch.node.parameters.get('bits').value=C.bits;acrunch.node.parameters.get('hold').value=C.hold}}
 // Wake on the first tap anywhere. Buttons stay silent (owner, Nov 29).
 document.addEventListener('pointerdown',()=>audioWake(),true);

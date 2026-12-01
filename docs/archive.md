@@ -31,6 +31,7 @@ Moved out of `docs/board.md` on Nov 24 to keep the board short (every chat reads
 | ~~**Settings cleanup**~~ (built v0.35, owner picked A: one Menu window with Spells and Settings tabs; Settings in four groups: Controls, Combat, Display, Game) | H | S | done |
 
 ## Older changelog
+- **v0.277** **Spell glow grows more slowly** (Code chat, owner's v0.273 note): `GLOW_GROW.k` 0.8 → 0.4, so today's level-15 look is reached at level 50 (the top for now); level 15 gets about half a step. Decision saved in Decisions + `docs/area-rules.md`. Looks only, sim unchanged.
 - **v0.276** **Horse back view, take 2** (Art 2 chat, 1 helper): space between the legs when walking away; riders' legs from behind cut down to hem, boot and stirrup. Draft only; sim unchanged.
 - **v0.274** **Horse north/south views, draft** (Art 2 chat, first round, 2 helper agents): south view (coming toward you) and north view (going away) in all three coats, standing, walking and trotting; riders seated both ways (back view made from each character's front picture); turning mock-up of the switch rule. New Art 2 lane showcase. Looks only, not in the game yet; sim unchanged.
 - **v0.273** **Spells grow with level + guest moves** (Code chat, 2 helper agents): cast glow, ground light and spell bolts sized by the spell's current mana cost (`glowLv`, smooth, capped; level 1 unchanged; other players see your level's size); guests see the boar lower its head, Greyfang's howl and every drawn monster move (`cp`); a guest's Garrote interrupts on the host (`brk`). Sim unchanged.
