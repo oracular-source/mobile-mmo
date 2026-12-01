@@ -40,6 +40,15 @@ One place for the work: what's being built now, what's next, every idea, and wha
 | 3d | Art redo: mock-ups, lock one character, write the style guide, roll it out to every class and the world | Everything follows one look | Later |
 | 4 | Polish and gate review | A friend can play from a link without help | Later |
 
+## Release roadmap (owner, Nov 30, Desk)
+**Plan for the next two weeks (owner, Nov 30):** this week the owner and his wife play Zone 1 through as many times as they can (notes → cards); **next week's compute goes to one big Zone 1 pass** (music, art, honing everything in), then **Zone 1 goes to friends next week**.
+| Step | What's in it | Gate (what decides it) |
+| --- | --- | --- |
+| 1. Friends alpha | Zone 1 (~5–6 h), phone-to-phone multiplayer, no server | Zone 1 finish list done + the big Zone 1 pass; **watch whether friends come back on their own** (day 2, day 7) |
+| 2. Closed alpha (strangers, invite-only, ~50–200, e.g. a Discord or Steam's free playtest) | Zone 1 + Zone 2 (the Mire, first demon, the horse): ~8–10 h | **The real server (multiplayer step 4):** accounts, saves kept on the server (no editing your own character), a way to handle bad behaviour in chat. Bigger than a zone: plan it early |
+| 3. Public early access | Zones 1–3, ending a story chapter (the dragon): ~15–20 h for a first character | An after-the-story loop: repeat dungeons for gear, Hunting, named camps, mounts to save for, alts (14 classes); a polished first hour |
+**Rule:** retention decides timing more than hours: if alpha players come back, release with fewer zones; if they don't, more zones won't fix it. **Alongside, not before:** lock the name (trademark search), a company once money is involved (store accounts, bank/bag-space sales), store fees and rules (Steam, Google Play, Apple); owner checks company/trademark steps with a professional.
+
 Gate review after milestone 4: 5–10 friends play, then decide whether the core is fun, web vs Godot, and whether to start phase 3 (multiplayer).
 
 ## Now

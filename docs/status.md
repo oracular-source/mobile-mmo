@@ -6,7 +6,7 @@ Each chat edits only its own row of the chats table and adds its own lines under
 
 **Live version: v0.314** (Nov 30, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
-**Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
+**Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
 ## Five chats: Code, Art 1, Art 2, Sound, Desk (owner, Nov 29; Art split in two late that night)
 Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks; never touches code). Sound split out of Code (Nov 29 night). Code, Art and Sound only build; long talks move to Desk. A feature needing code and art is done end to end by one chat. Parallel work happens inside a chat with helper agents: **as many as the job needs (owner, Nov 29), and say how many you used.** Push only with `bash tools/push.sh`.
