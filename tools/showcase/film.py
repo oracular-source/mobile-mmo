@@ -104,6 +104,10 @@ AREA['priordrain']='dungeon1'
 SETUP['priorrise']=_boss%'prior'+"P.x=23*16;P.y=16*16+12;P.dir=-1;P.tx=null;W.focus=m;W.at=6;W.act=()=>{P.y=12*16+8};W.n=130;"
 AREA['priorrise']='dungeon1'
 for _k,_a in {'priorvanish':'dungeon1','bellvanish':'dungeon1_f2','candlewake':'dungeon1_f2','wakemelt':'dungeon1_f2','finale':'dungeon1_f2'}.items():AREA[_k]=_a
+# Malrec pass (v0.285, Art 2): the BEFORE clip: Brother Malrec standing, then two swings of his censer-staff at you close up.
+SETUP['malrecbefore']=("const m=G.mobs.find(m=>m.type==='malrec'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+14;P.y=m.y-3;P.dir=-1;P.tx=null;"
+  "m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=1.4;m.bolt=99;m.healCd=99;m.tollCd=99;m.graspCd=99;W.focus={x:m.x+7,y:m.y-6};W.n=120;W.god=1;")
+AREA['malrecbefore']='dungeon1_f2'
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:
