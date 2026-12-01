@@ -53,7 +53,7 @@ function con(lv){const d=lv-player.lvl;return d<=-2?'#5fbf5f':d===-1?'#5fa8ff':d
 // Screen shake (v0.79, the Toll): looks only (Math.random in render), never touches a game roll.
 let shakeT=0,shakeA=0;function shake(a,d){if(logMute)return;if(shakeT<=0||a>shakeA)shakeA=a;shakeT=Math.max(shakeT,d)}
 let slowArea=null; // the current area if it has slow ground (set by enterZone), else null
-const WADE=0.75;   // speed in flood water: a 25% slow (owner, Nov 30; was 0.6, a 40% slow)
+const WADE=0.6;   // speed in the Prior's flood water: a 40% slow (owner, Nov 30 21:04: back to the tuned value; v0.317 had 0.75)
 // How deep someone stands in slow water, 0 (dry) to 1. Flood water fills its tiles; the crossroads creek has curved, drawn
 // banks (v0.52), so wading there follows the drawn water, not the square tile (v0.123, owner: you sank to your knees
 // while still on the bank). Used for the slowdown here and the wading look in render.js.
