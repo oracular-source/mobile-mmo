@@ -6997,10 +6997,11 @@
   "file": "v0.295-horse-wizard-sale.gif",
   "tag": "mount",
   "title": "The wizard sells your first horse",
-  "note": "The wizard's orb panel: before Malrec he won't sell; after Malrec, Buy horse for 15,000 copper and you're mounted. A typical player has about 12,000 copper when Malrec falls (climb sim) and earns about 3,000 an hour after.",
+  "note": "The wizard's orb panel: before Malrec he won't sell; after Malrec, Buy horse for 15,000 copper and you're mounted. A typical player has about 12,000 copper when Malrec falls (climb sim) and earns about 3,000 an hour after. Owner (Nov 30): 12,000, buy right away.",
   "ask": [
    "Horse price? A) 12,000: about everything a typical player has at Malrec, buy right away. B) 15,000 (built): about one more hour of play, or right away if you skipped enchants and sold spare gear. C) 18,000: about two more hours, a real long-run goal."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.295",
@@ -7009,7 +7010,7 @@
   "file": "v0.295-horse-summon.gif",
   "tag": "mount",
   "title": "Your horse comes when you call",
-  "note": "Quick summon: tap Mount and a short dust puff hides the hooves while the horse appears (no gallop in). Trot off, then send it away: the same puff."
+  "note": "Quick summon: tap Mount and a short dust puff hides the hooves while the horse appears (no gallop in). Trot off, then send it away: the same puff. Owner: redo as a big white cartoon poof in front (v0.296)."
  },
  {
   "version": "v0.295",
@@ -7028,5 +7029,26 @@
   "tag": "multiplayer",
   "title": "Teammate jump (testing)",
   "note": "JoJo falls and wakes at the Crossroads; Hal gets a line at the top, 'JoJo fell and is back at the Crossroads. Go to JoJo?', taps Go and lands beside JoJo. One way only: the one who fell gets no jump. Greyed in a fight. Testing switch in Settings."
+ },
+ {
+  "version": "v0.298",
+  "date": "2026-11-30",
+  "lane": "code",
+  "tag": "mount",
+  "file": "v0.298-horse-poof.gif",
+  "title": "Horse summon: the poof",
+  "note": "New summon (owner's note): a big white cartoon cloud pops up over horse and rider, then breaks into puffs and you're already riding. Same poof when you get off (clears to you on foot). 0.5 s, true speed. Horse price now 12,000.",
+  "ask": [
+   "Does the poof read and feel fun? Faster or slower?"
+  ]
+ },
+ {
+  "version": "v0.298",
+  "date": "2026-11-30",
+  "lane": "code",
+  "tag": "mount",
+  "file": "v0.298-horse-poof-slow.gif",
+  "title": "Horse summon: the poof (half speed)",
+  "note": "The same clip at half speed so you can see the pop, the hold and the cloud breaking up."
  }
 ]

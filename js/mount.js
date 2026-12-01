@@ -1,4 +1,4 @@
-// Your horse (Code M1): bought from the wizard after Malrec, called with a dust puff, auto-mount out of fights, a hit knocks you off.
+// Your horse (Code M1): bought from the wizard after Malrec, called with a cartoon poof, auto-mount out of fights, a hit knocks you off.
 'use strict';
 // Rules (owner, Nov 30): the first horse is bought, not given, from the wizard in Town 1 (owner, 17:36: no separate seller), and only
 // once this character has killed Brother Malrec. 1.6x speed (MOUNT_X, js/state.js). No mounted combat: casting or attacking
@@ -7,7 +7,7 @@
 // The Mount button (top right, beside DEV) calls or sends away the horse by hand; it never takes an ability slot.
 // Numbers: HORSE in js/data/items.js. Saved: horse.own per character (js/state.js, save v13).
 
-const horsePuffs=[]; // dust puffs where a horse appeared or left: {x, y, t0}
+const horsePuffs=[]; // poofs where a horse appeared or left: {x, y, t0}
 const rideT={idle:0,hold:false,hp:null,zone:null}; // idle: calm seconds so far; hold: you got off by hand, so wait for the next fight
 function horsePuff(x,y){horsePuffs.push({x:x,y:y,t0:time});if(horsePuffs.length>8)horsePuffs.shift()}
 const malrecDown=()=>!!lootMem.first.malrec; // set the first time his chest opens for this character (js/combat.js malrecChest)
@@ -40,24 +40,42 @@ function rideTick(dt){
   const calm=!fight&&!hit&&!(player.dead>0)&&!player.sit&&!(player.fd>0)&&!player.cast&&!hidden()&&canRideHere();
   rideT.idle=calm?rideT.idle+dt:0;
   if(rideT.idle>=HORSE.autoMount)horseUp('auto')}
-// The dust puff (owner: quick summon, no gallop in): a low cloud bursts out round the hooves and thins away in under half a
-// second. Pixel-crisp: whole pixels, three dust colours, and it thins by dropping pixels in a checker pattern, never by
-// blurring or see-through blending. Ellipse squashed to the 3/4 view like every ground effect.
-const PUFF_COL=['#e4d8bc','#c4b48e','#9a8a6c'];
+// The poof (owner, Nov 30: "a big white poofy cartoon cloud in front of the horse that covers it completely; as it goes you're
+// already on your horse; pretty fast, more fun"). Replaces the low dust puff round the hooves. Drawn after every body, so it
+// hides horse and rider; the riding picture swaps at once underneath, and the cloud is already big enough on its very first
+// frame to hide that, so the reveal shows you mounted (or on foot, getting off). Same poof both ways, and for other players.
+// Timing (HORSE.puff, 0.5 s): pop in 0.08 s (from 80% size, overshoot to 112%, settle), hold to 0.18 s with a wobble, then
+// the billows drift apart, shrink and thin away by dropping whole pixels (checker steps), never alpha or blur.
+// How it's drawn: a clump of round billows, each a black outline, a lilac-grey underside and a white top shifted up-left, so
+// each billow shows a shaded crescent where it meets the next (reads as separate puffs, not a blob). Little outlined puffs
+// and three white sparkles flick out. Pixel discs at game resolution; no rng (looks only, the sim never draws it).
+const PUFF_COL={k:'#0b0a0f',sh:'#9c94b4',mid:'#cfc9de',hi:'#f6f4fa'};
+// billows: [dx, dy, r] from the cloud's middle (about 14 px above the hooves); back ones first, front (lower) ones last
+const POOF_B=[[-9,-11,9],[4,-14,10],[14,-9,7],[-19,-1,8],[19,-2,8],[-8,0,11],[8,-1,11],[0,3,12],[-15,9,8],[16,8,8],[-5,11,9],[6,11,9]];
+const POOF_BITS=[[-1,-0.5],[1,-0.6],[-1,0.25],[1,0.3],[-0.35,-1],[0.4,1],[0.15,-1]]; // little puffs thrown out (direction)
+const POOF_STARS=[[-26,-24],[27,-18],[-3,-34]];
+function poofDisc(cx,cy,r,col,thin){const rr=r*r+r*0.8;lx.fillStyle=col;
+  for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){if(x*x+y*y>rr)continue;const X=cx+x,Y=cy+y;
+    if(thin===1&&(X+Y)&1)continue;if(thin===2&&(X&1||Y&1))continue;if(thin>=3&&(X%3||Y&1))continue;lx.fillRect(X,Y,1,1)}}
 function horsePuffDraw(){
-  for(let i=horsePuffs.length-1;i>=0;i--){const P=horsePuffs[i],p=(time-P.t0)/HORSE.puff;if(p>=1||p<0){horsePuffs.splice(i,1);continue}
-    const x0=Math.round(P.x),y0=Math.round(P.y),e=1-(1-p)*(1-p); // eases out: fast burst, slow settle
-    // the cloud over the legs: five round billows side by side (the middle ones higher), so it reads as a puff of dust and
-    // not a flat patch; it swells a little, lifts, and thins out from the middle of its life
-    const thin=p<0.3?0:p<0.55?1:p<0.78?2:3,lift=Math.round(3*e);
-    [[-9,3,0],[-5,4,2],[0,5,3],[5,4,2],[9,3,0]].forEach(([bx,br,by])=>{const r=br+Math.round(2*e),cx=x0+Math.round(bx*(1+0.5*e)),cy=y0-2-by-lift;
-      for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const q=(x*x+y*y)/(r*r);if(q>1)continue;const X=cx+x,Y=cy+y;
-        if(thin===1&&(X+Y)%2)continue;if(thin===2&&(X%2||Y%2))continue;if(thin===3&&(X%3||Y%2))continue;
-        lx.fillStyle=PUFF_COL[y<-r/3?0:y<r/3?1:2];lx.fillRect(X,Y,1,1)}});
-    // clumps thrown out to the sides, falling back a little as they slow
-    for(let k=0;k<8;k++){const a=k/8*6.283+0.4,r=6+16*e,cx=Math.round(x0+Math.cos(a)*r*1.1),cy=Math.round(y0-2+Math.sin(a)*r*0.4-6*e*(k%2?1:0.4)+6*p*p),
-        s=p<0.4?2:1;if(p>0.75&&k%2)continue;
-      lx.fillStyle=PUFF_COL[k%3];lx.fillRect(cx,cy,s,s)}}}
+  for(let i=horsePuffs.length-1;i>=0;i--){const P=horsePuffs[i],tt=time-P.t0,p=tt/HORSE.puff;if(p>=1||p<0){horsePuffs.splice(i,1);continue}
+    const x0=Math.round(P.x),y0=Math.round(P.y)-14;
+    // size: pop (0.08 s) 0.8 -> 1.12, settle to 1 by 0.14 s; break-up after 0.18 s: billows fly apart and shrink
+    const sc=tt<0.08?0.8+0.32*(tt/0.08):tt<0.14?1.12-0.12*((tt-0.08)/0.06):1;
+    const bt=Math.max(0,(tt-0.18)/(HORSE.puff-0.18)),be=1-(1-bt)*(1-bt); // 0..1 through the break-up, eased out
+    const thin=bt<0.35?0:bt<0.6?1:bt<0.82?2:3,wob=tt<0.18?Math.round(Math.sin(tt*60)):0;
+    const B=POOF_B.map(([dx,dy,r],k)=>{const sp=1+0.6*be,r2=Math.max(1,Math.round(r*sc*(1-0.6*be)+(k%2?wob:-wob)*(bt?0:1)));
+      return [x0+Math.round(dx*sc*sp),y0+Math.round(dy*sc*sp-8*be),r2]});
+    B.forEach(([cx,cy,r])=>poofDisc(cx,cy,r+1,PUFF_COL.k,thin)); // one black outline round the whole clump
+    B.forEach(([cx,cy,r])=>{poofDisc(cx,cy,r,PUFF_COL.sh,thin); // each billow: shade, then its lit top up-left over it
+      if(r>2)poofDisc(cx-1,cy-1,r-1,PUFF_COL.mid,thin);if(r>4)poofDisc(cx-2,cy-2,r-3,PUFF_COL.hi,thin)});
+    // little outlined puffs flicking out, 0.03-0.4 s
+    if(tt>0.03&&tt<0.4){const q=(tt-0.03)/0.37,d=26+22*(1-(1-q)*(1-q)),r=q<0.6?2:1;
+      POOF_BITS.forEach(([ux,uy],k)=>{const cx=x0+Math.round(ux*d*(1+0.1*(k%3))),cy=y0+Math.round(uy*d*0.75);
+        poofDisc(cx,cy,r+1,PUFF_COL.k,q>0.8?1:0);poofDisc(cx,cy,r,PUFF_COL.hi,q>0.8?1:0)})}
+    // three sparkles: a white plus that grows then shrinks, 0.05-0.35 s
+    if(tt>0.05&&tt<0.35){const q=(tt-0.05)/0.3,a=q<0.5?1+Math.round(q*4):Math.round((1-q)*4);lx.fillStyle=PUFF_COL.hi;
+      POOF_STARS.forEach(([sx,sy])=>{const X=x0+sx,Y=y0+sy;lx.fillRect(X,Y-a,1,2*a+1);lx.fillRect(X-a,Y,2*a+1,1)})}}}
 
 /* ---------- The wizard sells it ---------- */
 // Owner (Nov 30, 17:36): keep it simple, the wizard sells the horse ("Horses? Yes, I sell them. Don't ask why."). A card in

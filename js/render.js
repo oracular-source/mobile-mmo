@@ -946,7 +946,7 @@ function render(){
   pillars.forEach(p=>{const f=Math.min(1,p.t*4)*Math.max(0,1-p.t/p.life),x=Math.round(p.x),y=Math.round(p.y),h=44+Math.round(6*Math.sin(p.t*3));
     lx.globalAlpha=0.35*f;lx.fillStyle=p.col;lx.fillRect(x-3,y-h,7,h);lx.globalAlpha=0.9*f;lx.fillRect(x-1,y-h-4,3,h+4);lx.globalAlpha=1});
   parts.forEach(p=>{lx.fillStyle=p.col;lx.fillRect(Math.round(p.x),Math.round(p.y),1,1)});
-  horsePuffDraw(); // a horse appearing or leaving in a dust puff (js/mount.js)
+  horsePuffDraw(); // a horse appearing or leaving in a big white poof, over everyone (js/mount.js)
   fxDraw(); // slashes, sinking bodies, the Skeleton King's bone (js/anim.js)
   lx.restore();
   // v0.71: def.glow = a named that carries its own cold light (the Drowned Prior's lantern; without it he melted into his
