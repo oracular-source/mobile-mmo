@@ -12,12 +12,12 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'docs/media/clips'); FPS = 30; SCALE = 4
 # [players in the area, seconds filmed, what happens]
-CLIPS = {'full': [1, 8.0, 'full'], 'group2': [2, 4.2, 'start'], 'deathbats': [1, 3.4, 'deathbats'], 'deathclean': [1, 3.0, 'deathclean']}
+CLIPS = {'full': [1, 8.0, 'full'], 'group2': [2, 4.2, 'start'], 'deathbats': [1, 4.2, 'deathbats'], 'deathclean': [1, 3.6, 'deathclean']}
 JS = '''([party,dur,kind])=>{const G=__game,P=G.player;simState.busy=true;seedRng(7);const dt=1/30;
   const m=G.mobs.find(o=>o.type==='boss1');G.mobs.forEach(o=>{if(o!==m)o.dead=true});partyN=party;
   m.lv=P.lvl;m.hp=Math.floor(m.maxhp/2)+30;m.casting=null;m.bolt=999;
   const KX=344,KY=150;m.x=m.hx=m.wx=KX;m.y=m.hy=m.wy=KY;m.dir=1;
-  P.x=KX+20;P.y=KY+2;P.dir=-1;
+  P.x=KX+28;P.y=KY+2;P.dir=-1;
   const A=curArea();if(A){AREA_TINT[A.tint]=Object.assign({},AREA_TINT[A.tint],{amb:0.75})}
   floats.length=0;engage(m);m.atk=1.5;let out=[],box=[];
   const step=(shoot)=>{G.mobs.forEach(o=>{if(o!==m&&o.type!=='kbat')o.dead=true}); // no group extras wandering in

@@ -3,6 +3,64 @@
  "title": "Animation lane",
  "clips": [
   {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: Skeleton King",
+   "version": "v0.286",
+   "file": "v0.286-king-deathbats.gif",
+   "title": "Skeleton King death: flail, crumble, crown left",
+   "note": "Bats fly home, one last swing down and back up, then he crumbles: the sword lands flat beside the bones, the skull crumbles on impact and leaves his crown. Crown now has violet jewels on its points.",
+   "ask": [
+    "Does the flail read as one last swing?",
+    "Sword and crown left beside the bones: read OK?",
+    "Crown jewels: flashy enough, or more?"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: Skeleton King",
+   "version": "v0.286",
+   "file": "v0.286-king-deathclean.gif",
+   "title": "Skeleton King death with every bat killed",
+   "note": "No bats come home: straight into the flail and the crumble."
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: Skeleton King",
+   "version": "v0.285",
+   "file": "v0.285-king-full.gif",
+   "title": "Skeleton King: head held a little lower",
+   "note": "K2: the held-up head sits 3 px lower, so the arm holding it is shorter. Same fight otherwise (3 bats solo).",
+   "ask": [
+    "Head height and arm length right now, or lower still?"
+   ],
+   "answered": true
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: Skeleton King",
+   "version": "v0.285",
+   "file": "v0.285-king-deathbats.gif",
+   "title": "Skeleton King dies with bats out",
+   "note": "K3: living bats fly back into his neck (kept), then he falls headless and his head drops beside the bones (no putting it back on).",
+   "ask": [
+    "Does the head dropping beside him read?"
+   ],
+   "answered": true
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: Skeleton King",
+   "version": "v0.285",
+   "file": "v0.285-king-deathclean.gif",
+   "title": "Skeleton King dies with every bat killed",
+   "note": "K3: no bats come back; he falls headless at once and the head drops beside him."
+  },
+  {
    "file": "v0.278-king-full.gif",
    "title": "Skeleton King: head off, bats out (real fight)",
    "version": "v0.278",
@@ -254,140 +312,6 @@
    "ask": [
     "That smudge was the player's name. Keep the name over other players (now readable), or hide it?",
     "Little soul by the name: right size and brightness?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.267",
-   "date": "2026-11-29",
-   "lane": "animation",
-   "tag": "Animation: cast hold",
-   "file": "v0.267-magician-like-necro.gif",
-   "title": "Magician: scepter held and cast exactly like the Necromancer's staff",
-   "note": "Left before, right new. Standing: scepter straight up. Summon Earth: raised upright, slow side-to-side wave, upright lift. Elemental Lash: tipped at the target at the Necromancer's angle. Flame Shield (buff): straight up and hold. No 45° tilt anywhere."
-  },
-  {
-   "version": "v0.267",
-   "date": "2026-11-29",
-   "lane": "animation",
-   "tag": "Animation: cast hold",
-   "file": "v0.267-necro-reference.gif",
-   "title": "Necromancer for comparison (unchanged)",
-   "note": "Standing, Raise Bones (summon wave) and Lifetap, so you can check the Magician matches."
-  },
-  {
-   "version": "v0.267",
-   "date": "2026-11-29",
-   "lane": "animation",
-   "tag": "Animation",
-   "title": "Magician: does he match the Necromancer now?",
-   "note": "Answer in chat.",
-   "ask": [
-    "The Magician now stands, summons, buffs and attacks with his scepter exactly like the Necromancer's staff (no tilt). Right?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.262",
-   "date": "2026-11-29",
-   "lane": "animation",
-   "file": "v0.262-soul-mine.gif",
-   "tag": "Death soul",
-   "title": "Death soul: die, then walk back for your soul",
-   "note": "Real game, crossroads. You fall and your soul (take B, echo of you) rises where you fell with its small pale-blue ground light; you come back and touch it: it rushes into your chest, a tiny flash, motes rise, and the XP comes back. Repairs and gear wear are gone."
-  },
-  {
-   "version": "v0.262",
-   "date": "2026-11-29",
-   "lane": "animation",
-   "file": "v0.262-soul-faint.gif",
-   "tag": "Death soul",
-   "title": "Death soul: what other players see",
-   "note": "Another player's soul shows faintly (50%, a touch brighter than the draft per your note), slower bob, no ground light; when they take it the pickup plays faintly. Filmed by feeding the game's real soul messages for a stand-in second player."
-  },
-  {
-   "version": "v0.262",
-   "date": "2026-11-29",
-   "lane": "animation",
-   "file": "v0.262-eatk-rat.gif",
-   "tag": "Animation: enemy attack timing",
-   "title": "Enemy attack timing: grave rat",
-   "note": "Left today, right new: small critters barely change (+5%): a touch more wind-up, a faster bite, your number pops on the bite."
-  },
-  {
-   "version": "v0.262",
-   "date": "2026-11-29",
-   "lane": "animation",
-   "file": "v0.262-eatk-wolf.gif",
-   "tag": "Animation: enemy attack timing",
-   "title": "Enemy attack timing: blight wolf",
-   "note": "Left today, right new: mid enemies +15%, almost all wind-up (crouch 0.16 to 0.31 s), a fast lunge and a short beat; your number shows on the bite."
-  },
-  {
-   "version": "v0.262",
-   "date": "2026-11-29",
-   "lane": "animation",
-   "file": "v0.262-eatk-cskel.gif",
-   "tag": "Animation: enemy attack timing",
-   "title": "Enemy attack timing: crypt skeleton (sword)",
-   "note": "Left today, right new: heavy +22%: the sword is held back longer (0.30 to 0.48 s), snaps down fast and holds only 0.08 s."
-  },
-  {
-   "version": "v0.262",
-   "date": "2026-11-29",
-   "lane": "animation",
-   "file": "v0.262-eatk-boar.gif",
-   "tag": "Animation: enemy attack timing",
-   "title": "Enemy attack timing: thornback boar",
-   "note": "Left today, right new: heavy +22%: longer head-down wind-up, a quick gore and a short beat."
-  },
-  {
-   "version": "v0.262",
-   "date": "2026-11-29",
-   "lane": "animation",
-   "file": "v0.262-eatk-greyfang.gif",
-   "tag": "Animation: enemy attack timing",
-   "title": "Enemy attack timing: Greyfang",
-   "note": "Left today, right new: heavy +21%: he crouches almost twice as long before the lunging bite, then a short beat."
-  },
-  {
-   "version": "v0.262",
-   "date": "2026-11-29",
-   "lane": "animation",
-   "file": "v0.262-eatk-gnaw.gif",
-   "tag": "Animation: enemy attack timing",
-   "title": "Enemy attack timing: Old Gnawbone",
-   "note": "Left today, right new: heavy +22%: longer wind-up, a fast snap and a short beat."
-  },
-  {
-   "version": "v0.262",
-   "date": "2026-11-29",
-   "lane": "animation",
-   "file": "v0.262-eatk-prior.gif",
-   "tag": "Animation: enemy attack timing",
-   "title": "Enemy attack timing: the Drowned Prior",
-   "note": "Left today, right new: heavy +22%: the lantern is drawn back longer, swings fast and holds only 0.08 s."
-  },
-  {
-   "version": "v0.262",
-   "date": "2026-11-29",
-   "lane": "animation",
-   "file": "v0.262-eatk-malrec.gif",
-   "tag": "Animation: enemy attack timing",
-   "title": "Enemy attack timing: Brother Malrec",
-   "note": "Left today, right new: heavy +22%: a longer wind-up, a fast strike and a short beat."
-  },
-  {
-   "version": "v0.262",
-   "date": "2026-11-29",
-   "lane": "animation",
-   "tag": "Animation",
-   "title": "Art round v0.262: question",
-   "note": "Answer in chat. Also: Magician's summon is now upright from raise to lift (v0.260 clip below).",
-   "ask": [
-    "Magician's summon: scepter upright the whole way now, like the Necromancer. Right?",
-    "Death soul in the game: does it read the way you wanted, and is the faint one for other players right now?",
-    "Enemy attack timing: does the longer wind-up feel right on enemies too?"
    ],
    "answered": true
   }

@@ -6541,7 +6541,8 @@
   "note": "K2: the held-up head sits 3 px lower, so the arm holding it is shorter. Same fight otherwise (3 bats solo).",
   "ask": [
    "Head height and arm length right now, or lower still?"
-  ]
+  ],
+  "answered": true
  },
  {
   "date": "2026-11-30",
@@ -6553,7 +6554,8 @@
   "note": "K3: living bats fly back into his neck (kept), then he falls headless and his head drops beside the bones (no putting it back on).",
   "ask": [
    "Does the head dropping beside him read?"
-  ]
+  ],
+  "answered": true
  },
  {
   "date": "2026-11-30",
@@ -6563,5 +6565,28 @@
   "file": "v0.285-king-deathclean.gif",
   "title": "Skeleton King dies with every bat killed",
   "note": "K3: no bats come back; he falls headless at once and the head drops beside him."
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: Skeleton King",
+  "version": "v0.287",
+  "file": "v0.287-king-deathbats.gif",
+  "title": "Skeleton King death: flail, crumble, crown left",
+  "note": "Bats fly home, one last swing down and back up, then he crumbles: the sword lands flat beside the bones, the skull crumbles on impact and leaves his crown. Crown now has violet jewels on its points.",
+  "ask": [
+   "Does the flail read as one last swing?",
+   "Sword and crown left beside the bones: read OK?",
+   "Crown jewels: flashy enough, or more?"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: Skeleton King",
+  "version": "v0.287",
+  "file": "v0.287-king-deathclean.gif",
+  "title": "Skeleton King death with every bat killed",
+  "note": "No bats come home: straight into the flail and the crumble."
  }
 ]

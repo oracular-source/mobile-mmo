@@ -21,9 +21,25 @@ def load():
     pal = json.loads(re.search(r'\n  king:(\{.*?\}),?\n', s).group(1))
     i = s.index('const MOB_POSES='); j = s.index('\n', i)
     poses = json.loads(s[i + len('const MOB_POSES='):j].rstrip(';'))['boss1']
-    king = unarm_rows(king)
-    for n, oy in POSE_OY.items(): poses[n] = dict(poses[n], rows=unarm_rows(poses[n]['rows'], oy))
+    king = jewel_rows(unarm_rows(king))
+    for n, oy in POSE_OY.items(): poses[n] = dict(poses[n], rows=jewel_rows(unarm_rows(poses[n]['rows'], oy)))
+    pal = dict(pal, J=JEWEL); poses['pal'] = dict(poses['pal'], J=JEWEL)
     return king, pal, poses
+
+# Crown jewels (owner, Nov 30: "make the crown a little more flashy... purple jewels up top to match his outfit"): each of
+# the crown's three gold points gets a violet jewel on its tip (J, the row above the points, black on either side). Found
+# by the crown's own pattern, so it lands right in every picture (standing, step, all four swings). Safe to rerun.
+JEWEL = '#b48cff'
+CROWN_ROW = 'kykkkykkkyk'
+def jewel_rows(rows):
+    rows = list(rows)
+    for i, r in enumerate(rows):
+        c = r.find(CROWN_ROW)
+        if c < 0 or i == 0: continue
+        for t in (1, 5, 9):
+            for dx, ch in ((-1, 'k'), (0, 'J'), (1, 'k')): _set(rows, c + t + dx, i - 1, ch)
+        break
+    return rows
 
 # His second arm (owner, Nov 30 00:05): the King was drawn with only his sword arm; now his left arm hangs at his side in
 # every headed frame, a 1-px bone arm down the front edge of his cloak from under the collar's end to a three-finger hand
@@ -51,10 +67,13 @@ def patch_sprites():
     path = os.path.join(ROOT, 'js/data/sprites.js'); s = open(path).read()
     for k in ('king', 'kingstep'):
         m = re.search(r'\n  ' + k + r':(\[.*?\]),?\n', s); g = json.loads(m.group(1))
-        s = s[:m.start(1)] + json.dumps(arm_rows(unarm_rows(g)), separators=(',', ':')) + s[m.end(1):]
+        s = s[:m.start(1)] + json.dumps(jewel_rows(arm_rows(unarm_rows(g))), separators=(',', ':')) + s[m.end(1):]
+    m = re.search(r'\n  king:(\{.*?\}),?\n', s); kp = json.loads(m.group(1)); kp['J'] = JEWEL
+    s = s[:m.start(1)] + json.dumps(kp) + s[m.end(1):]
     i = s.index('const MOB_POSES=') + len('const MOB_POSES='); j = s.index('\n', i); body = s[i:j]; semi = body.endswith(';')
     MP = json.loads(body.rstrip(';'))
-    for n, oy in POSE_OY.items(): MP['boss1'][n]['rows'] = arm_rows(unarm_rows(MP['boss1'][n]['rows'], oy), oy)
+    for n, oy in POSE_OY.items(): MP['boss1'][n]['rows'] = jewel_rows(arm_rows(unarm_rows(MP['boss1'][n]['rows'], oy), oy))
+    MP['boss1']['pal']['J'] = JEWEL
     s = s[:i] + json.dumps(MP, separators=(',', ':')) + (';' if semi else '') + s[j:]
     open(path, 'w').write(s)
 
@@ -160,7 +179,7 @@ def carried(base, H, oy=0, eyes=None, glow='V', bob=0):
 
 def build():
     king, pal, poses = load()
-    S = grid(king); H = head_of(king)
+    S = grid(king); H = head_of(king); out_extra = {}
     FLARE = {'e': 'V', 'E': 'x'}   # eye-fire flaring (tell)
     WHITE = {'e': 'x', 'E': 'x'}   # the flash when the head goes back on
     out = {}
@@ -196,10 +215,28 @@ def build():
     F = dict(S); remove_head(F); stump(F, 0, 'x'); put_head(F, H, -2, -7); arm(F, [(3, 11), (-1, 5), (1, 0)], [(2, 0), (3, 0), (1, 1)]); out['on1'] = F
     F = dict(S); remove_head(F); put_head(F, H, 0, -2, WHITE); arm(F, [(3, 11), (0, 7), (4, 4)], [(5, 4), (5, 5)]); out['on2'] = F
     F = dict(S); remove_head(F); put_head(F, H, 0, 0, WHITE); hanging_arm(F); out['on3'] = F
+    # --- his death (owner, Nov 30): one last flail (his own swing frames, headless), then he crumbles. The pieces: ---
+    # bare = his body with no head and no sword, in the standing picture's full 24 x 29 box (the bones' cave-in cuts it);
+    F = dict(S); remove_head(F, keep_sword=False); stump(F, 0, 'b')
+    for (x, y), c in list(F.items()):
+        if c in SWORD or (x >= 18 and c in 'yYo'): del F[(x, y)]
+    F[(0, 0)] = '.'; F[(23, 28)] = '.'; out['bare'] = F
+    # swup = the sword exactly where it is in his raised swing (hwind), to drop from there; sklift = the held head there;
+    W = poses['wind']; FW = carried(grid(W['rows'], 0, -offs['wind']), H, 0)
+    sw = {q: c for q, c in FW.items() if c in SWORD or (q[0] >= 8 and c in 'yYo')}; outline(sw, list(sw)); death = {}
+    sk = {}; put_head(sk, H, CARRY_DX, CARRY_DY)
+    for n, G in (('swup', sw), ('sklift', sk)):
+        r = to_rows(G); x0 = min(x for x, y in G); x1 = max(x for x, y in G); r['ax'] = W['ax'] - x0
+        death[n[:2]] = {'cx': (x0 + x1) / 2 - W['ax'], 'bot': r['by']}; out_extra[n] = r
+    # crown = the crown alone (it's what's left when the skull crumbles); swlie = his sword lying flat, point away from him
+    out_extra['crown'] = to_rows({q: c for q, c in H.items() if q[1] <= 3})
+    up = {q: c for q, c in S.items() if q[0] >= 18 and q[1] >= 10 and (c in SWORD or c in 'yYo')}
+    lie = {(y, -x): c for (x, y), c in up.items()}; outline(lie, list(lie)); out_extra['swlie'] = to_rows(lie)
     frames = {k: to_rows(v) for k, v in out.items()}
+    frames.update(out_extra); frames['_death'] = death
     # attack frames keep their own ax (the lunge lines up with his normal swing); shift by the frame's own anchor
     for n in offs: frames['h' + n] = hpose[n]
-    kpal = dict(pal); kpal.update(poses['pal']); kpal.update({'v': '#6a3cc0', 'V': '#b48cff', 'x': '#f4ecff'})
+    kpal = dict(pal); kpal.update(poses['pal']); kpal.update({'v': '#6a3cc0', 'V': '#b48cff', 'x': '#f4ecff', 'J': JEWEL})
     return frames, kpal, poses
 
 # The bat: 9x6 front-on. d body, m wing skin, n wing bone (lighter edge), k outline, e eye (violet for the King's swarm,
@@ -216,7 +253,8 @@ BAT_PAL = {'k': '#0b0a0f', 'd': '#2a2034', 'm': '#4a3660', 'n': '#7a62a0', 'f': 
 BAT_EYES = {'swarm': '#d8b8ff', 'crypt': '#d8b8ff'}  # owner, Nov 29 23:56: violet for both (crypt bats match the King's)
 
 def write_js(frames, kpal):
-    data = {'king': {'pal': kpal, 'f': frames,
+    death = frames.pop('_death')
+    data = {'king': {'pal': kpal, 'f': frames, 'death': death,
                      'head': {'dx': 11 + CARRY_DX - 12, 'top': CARRY_DY - 28},
                      't': {'tell': [0.22, 1.1], 'rip': [0.12, 0.2, 0.14], 'out': 3.2, 'on': [0.18, 0.16, 0.34]}},
             'bat': {'pal': BAT_PAL, 'eyes': BAT_EYES, 'f': BAT, 'cycle': BAT_CYCLE, 't': BAT_T}}
