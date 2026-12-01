@@ -140,6 +140,12 @@ SETUP['automount']=("simState.film=true;settings.autoMount=true;horse.own=1;cons
   "P.x=m.x+40;P.y=m.y-2;P.dir=-1;P.tx=null;horse.on=true;rideT.hp=P.hp;m.state='idle';W.focus={x:m.x+30,y:m.y-6};"
   "W.acts=[[4,()=>{P.tx=m.x+12;P.ty=m.y-2}],[14,()=>{m.state='chase';m.threat={p:999,pet:0};m.atk=0.15}],[60,()=>killMob(m)],[170,()=>{P.tx=P.x+60;P.ty=P.y}]];W.n=200;")
 AREA['automount']='crossroads';CLASS['automount']='warrior'
+# The finale flood stays (Code F1, v0.310): Malrec dies before filming, W.pre runs the 60 s rise, then you wade (slowed),
+# the two returning bosses fall, and the water stays as the stairs out rise.
+SETUP['floodstays']=("const m=G.mobs.find(m=>m.type==='malrec'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+20;P.y=m.y+44;P.dir=-1;P.tx=null;"
+  "const fx=m.x,fy=m.y+30;killMob(m);W.focus={x:fx,y:fy};W.pre=1900;W.god=1;"
+  "W.acts=[[10,()=>{P.tx=P.x-60;P.ty=P.y}],[75,()=>finale.mobs.forEach(o=>{if(!o.dead)killMob(o)})],[120,()=>{P.tx=P.x+60;P.ty=P.y+10}]];W.n=230;")
+AREA['floodstays']='dungeon1_f2'
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:

@@ -692,7 +692,8 @@ function killQuiet(m){m.dead=true;m.hp=0;m.sp.timer=Infinity;m.sp.mob=null;if(pl
 // later). That ends his fight: XP, his drop, the lock and seal open, his chest is free. When Brother Malrec dies, both come
 // back to avenge him, toned down (FINALE.hp of their solo health, FINALE.dmg of the damage), and they take turns on one
 // clock (Toll, a gap, Grasp, a gap...), never both winding up at once. The flood rises in from the doorway, and a ring of
-// dry stone round the middle of the sanctum shrinks over FINALE.rise seconds, then holds. Water drags you toward the Prior.
+// dry stone round the middle of the sanctum shrinks over FINALE.rise seconds, then holds. Water drags you toward the Prior
+// and slows everyone wading it to WADE speed (fx.js). Won: the water stays for good (v0.310).
 // Malrec's chest and the way out come after the finale. Die in it: the water sinks back, the two go, and walking back
 // into the sanctum starts it again.
 // v0.194 (owner, Nov 28): at a quarter of his health, not half, so it feels close to a kill; a chest pops up where he
@@ -746,7 +747,8 @@ function startFinale(x,y,lv){const A=curArea();finale.A=A;finale.on=true;finale.
   const FL=finale.L={rise:list,risen:[],t0:time,painted:time,doneMsg:'The water stops rising. Only the ring of stone round the middle is still dry.'};
   FL.fx=floodFx(A,list,()=>'z','rise',()=>time-FL.t0);
   log('Black water pours in under the door!','#9fd8c0')}
-function finaleTick(dt){if(!finale.on&&!finale.armed)return;const A=curArea();
+function finaleTick(dt){const A=curArea();if(finale.done&&finale.L&&finale.L.rise&&A===finale.A){riseStep(A,finale.L);return} // won mid-rise: the last of it still comes in
+  if(!finale.on&&!finale.armed)return;
   // Died in it: walking back into the sanctum starts it again.
   if(finale.armed){const R=A&&A.finale;if(!R)return; // anyone in the group walking back into the sanctum starts it again (multiplayer)
     if([player].concat(peersHere()).some(p=>{if(p===player&&player.dead)return false;const tx=Math.floor(p.x/T),ty=Math.floor(p.y/T);return tx>=R.x0&&tx<=R.x1&&ty>=R.y0&&ty<=R.y1-2}))startFinale(finale.at.x,finale.at.y,finale.at.lv);return}
@@ -755,10 +757,13 @@ function finaleTick(dt){if(!finale.on&&!finale.armed)return;const A=curArea();
   const pr=finale.mobs.find(o=>o.def.grasp&&!o.dead);
   if(pr&&!player.dead&&!(player.stunT>0)&&inWater(player)&&dist(pr,player)>20)moveToward(player,pr.x,pr.y,FINALE.drag,dt); // the water drags you toward him
   if(finale.mobs.length&&finale.mobs.every(o=>o.dead))finishFinale()}
-function finishFinale(){finale.on=false;finale.done=true;finEyeFlee();const A=curArea();finaleDrainSlow(finale.A);
-  log('The two of them break apart into water and ash, and the monastery falls quiet at last.','#ffd27a');
+// v0.310 (owner, Nov 30): won, the water STAYS (the Prior brought it, and the stairs out climb above it). If it was still
+// rising, the rest comes in over the next few seconds. Dying in it still sinks it back (finaleAbort), so a retry starts dry.
+function finishFinale(){finale.on=false;finale.done=true;finEyeFlee();const A=curArea(),L=finale.L;
+  if(L&&L.rise&&L.rise.length){const now=time-L.t0,n=L.rise.length;L.rise.forEach((q,i)=>{q.at=Math.min(q.at,now+RISE.dur*(i+1)/n)})}
+  log('The two of them break apart into water and ash, and the monastery falls quiet at last. The black water stays.','#ffd27a');
   if(A&&A.instance&&finale.at)dungeonCleared(finale.at.x,finale.at.y)}
-// The finale won (v0.198): its flood drains away toward the ring of stone in the middle like the Prior's room, back to the
+// No longer used for a win (v0.310: the water stays); kept for reuse. The finale won (v0.198): its flood drained away toward the ring of stone in the middle like the Prior's room, back to the
 // floor it rose over. (Dying in it still sinks it back at once, finaleDrain, so the next try starts clean.)
 function finaleDrainSlow(A){const L=finale.L;if(!L||!A||!L.risen||!L.risen.length||!finale.at){finaleDrain(A);return}
   const cx=finale.at.x,cy=finale.at.y,list=L.risen.map(q=>({x:q.x,y:q.y,c:q.c,d:Math.hypot((q.x+0.5)*T-cx,(q.y+0.5)*T-cy)}));

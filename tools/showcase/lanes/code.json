@@ -3,6 +3,19 @@
  "title": "Code lane",
  "clips": [
   {
+   "version": "v0.309",
+   "date": "2026-11-30",
+   "lane": "code",
+   "tag": "boss",
+   "file": "v0.310-finale-flood-stays.gif",
+   "title": "Malrec's finale: the water stays",
+   "note": "The sanctum floods when Malrec falls (already in since v0.79: rises over 60 s, slows you, drags you toward the Prior). New: after the Bellringer and the Prior fall, the water stays while the stairs out rise. Filmed after the full rise, god mode.",
+   "ask": [
+    "The water slows you to 60% speed (a 40% slow). Keep it that hard, or soften it to about 20–25%?",
+    "A dry ring of stone stays round the middle of the room. Keep it as a safe spot, or flood wall to wall?"
+   ]
+  },
+  {
    "version": "v0.302",
    "date": "2026-11-30",
    "lane": "code",
