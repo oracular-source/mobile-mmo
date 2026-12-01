@@ -42,6 +42,7 @@ function update(dt){
         else if(a.tgt&&dist(player,t)>a.range*1.2){log('Your target moved out of range.','#ff8a80')}
         else if(a.mana&&player.mp<manaCost(a)){log('Not enough mana.','#ff8a80')}
         else{player.mp-=manaCost(a);player.cds[a.id]=cdFor(a);applyAbility(a,t)}}}
+    sfxCastTick(); // sound (js/audio.js): the wind-up follows the cast bar, faded if the cast is cut short
     player.gcd=Math.max(0,player.gcd-dt);
     tickLateHits(dt); // Rogue Stab's second dagger (js/combat.js)
     for(const k in player.cds)player.cds[k]=Math.max(0,player.cds[k]-dt);

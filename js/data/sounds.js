@@ -246,7 +246,90 @@ const SOUNDS={
   chime_pink:{vol:0.75,rev:0.18,max:1,gap:0.5,jit:0.01,layers:[
     {wave:'noise',bp:800,bp1:5000,fdur:0.3,q:0.7,att:0.28,dur:0.04,vol:0.2},
     {wave:'impulse',fix:0.41,hit:0.003,ring:0.5,at:0.3,modes:[[294,40,1.6,0.04],[587,80,1.2,0.1],[734,80,1,0.12],[880,80,0.6,0.04],[1174,90,1.4,0.12],[1177,90,1.4,0.1],[1761,90,0.5,0.05],[2389,90,0.3,0.04],[3130,90,0.15,0.03]]},
-    {wave:'sine',f0:2349,att:0.15,dur:0.9,vol:0.03,at:0.35},{wave:'sine',f0:2356,att:0.15,dur:0.9,vol:0.03,at:0.35}]}
+    {wave:'sine',f0:2349,att:0.15,dur:0.9,vol:0.03,at:0.35},{wave:'sine',f0:2356,att:0.15,dur:0.9,vol:0.03,at:0.35}]},
+  // ---- Spell casts (Z1 step 2): each school's release; rel_<school>_good for heals, buffs and summons. Played at each
+  // spell's own pitch (SPELL_SFX below). Fire, frost, arcane, holy, shadow, nature.
+  // Fire attack release: a flame whoosh-burst with a falling thump underneath and a little crackle of embers after.
+  rel_fire:{vol:1.8,rev:0.06,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:2000,bp1:600,fdur:0.2,q:0.8,dur:0.22,att:0.006,vol:0.6},
+    {wave:'noise',lp:700,dur:0.1,att:0.004,vol:0.45,drive:2},
+    {wave:'sine',f0:420,f1:210,drop:0.07,dur:0.12,att:0.003,vol:0.3,drive:2.5},
+    {wave:'noise',bp:2300,q:1.5,dur:0.24,att:0.01,vol:0.3,at:0.08,trem:[43,1]},
+    {wave:'impulse',hit:0.002,at:0.17,modes:[[1700,8,0.02,0.25]]}]},
+  // Fire helpful release: a warm flame swelling up (rising whoosh and a warm rising tone, C to G), soft crackle on top.
+  rel_fire_good:{vol:0.6,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:700,bp1:2000,fdur:0.25,q:0.9,dur:0.2,att:0.12,vol:0.5},
+    {wave:'triangle',f0:523,f1:784,drop:0.22,dur:0.25,att:0.08,vol:0.22},
+    {wave:'sine',f0:392,f1:523,drop:0.22,dur:0.22,att:0.08,vol:0.14,drive:1.5},
+    {wave:'noise',bp:2400,q:1.5,dur:0.25,att:0.06,vol:0.5,at:0.08,trem:[37,1]}]},
+  // Frost attack release: ice cracking (three quick dry cracks on uneven ice partials, low ring so it stays noisy) and a short cold hiss.
+  rel_frost:{vol:3.8,rev:0.07,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'impulse',fix:0.23,hit:0.003,modes:[[1110,9,0.045,0.5],[1870,11,0.035,0.32],[3080,12,0.025,0.15]]},
+    {wave:'impulse',fix:0.57,hit:0.002,at:0.022,p:1.19,modes:[[1110,9,0.03,0.3],[1870,11,0.025,0.2],[3080,12,0.02,0.1]]},
+    {wave:'impulse',fix:0.71,hit:0.002,at:0.05,p:0.89,modes:[[1110,9,0.03,0.22],[1870,11,0.025,0.15]]},
+    {wave:'noise',bp:750,q:1.4,dur:0.05,att:0.002,vol:0.75},
+    {wave:'noise',bp:2600,bp1:1300,fdur:0.25,q:1.2,dur:0.26,att:0.01,vol:0.17,at:0.02}]},
+  // Frost helpful release: frosty air rising (an airy breath sweeping up, a soft cold shimmer on E rising to G, a few tiny ice flecks).
+  rel_frost_good:{vol:0.75,rev:0.1,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:1800,bp1:4500,fdur:0.3,q:1.5,dur:0.18,att:0.15,vol:0.45},
+    {wave:'sine',f0:659,f1:784,drop:0.25,dur:0.28,att:0.05,vol:0.17,vib:[7,12]},
+    {wave:'sine',f0:1319,f1:1568,drop:0.25,dur:0.22,att:0.05,vol:0.05,detune:9},
+    {wave:'impulse',fix:0.57,hit:0.002,at:0.1,modes:[[2070,9,0.025,0.18],[3410,11,0.02,0.1]]},
+    {wave:'impulse',fix:0.71,hit:0.002,at:0.19,p:1.12,modes:[[2070,9,0.025,0.14],[3410,11,0.02,0.08]]}]},
+  // Arcane attack release: a bright buzzy zap sweeping down, a resonant whistle sweep, and a short humming ring that beats (wobbles) as it fades.
+  rel_arcane:{vol:3.1,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'sawtooth',f0:1500,f1:330,drop:0.12,dur:0.13,att:0.003,vol:0.32,bp:1000,q:2.5,drive:2},
+    {wave:'noise',bp:2600,bp1:700,fdur:0.14,q:6,dur:0.15,att:0.004,vol:0.5},
+    {wave:'square',f0:784,f1:392,drop:0.09,dur:0.1,att:0.003,vol:0.05,lp:1800},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.25,at:0.04,modes:[[523,30,0.28,0.08],[527,30,0.28,0.07],[1046,40,0.18,0.04]]}]},
+  // Arcane helpful release: the same humming pair swelling and rising (C to G) with a slow warble, then a soft beating ring.
+  rel_arcane_good:{vol:1.25,rev:0.1,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'sawtooth',f0:392,f1:523,drop:0.2,dur:0.22,att:0.08,vol:0.16,lp:900,lp1:2200,fdur:0.2,detune:10,vib:[6,20]},
+    {wave:'sawtooth',f0:392,f1:523,drop:0.2,dur:0.22,att:0.08,vol:0.16,lp:900,lp1:2200,fdur:0.2,detune:-10,vib:[6,20]},
+    {wave:'noise',bp:1200,bp1:3200,fdur:0.22,q:5,dur:0.12,att:0.12,vol:0.45},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.25,at:0.2,modes:[[784,30,0.3,0.06],[789,30,0.3,0.05],[1568,40,0.18,0.03]]}]},
+  // Holy attack (smite): a bright C major chord stab (G-C-E, soft triangles) that dips a touch in pitch, a quick airy
+  // burst and a faint high shimmer (two close sines beating). Short tail, no bell strike.
+  rel_holy:{vol:1.15,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'triangle',f0:840,f1:784,drop:0.04,dur:0.26,att:0.004,vol:0.24,detune:6},
+    {wave:'triangle',f0:1120,f1:1047,drop:0.04,dur:0.24,att:0.004,vol:0.22,detune:-6},
+    {wave:'triangle',f0:1410,f1:1319,drop:0.04,dur:0.22,att:0.004,vol:0.18},
+    {wave:'sine',f0:560,f1:523,drop:0.04,dur:0.2,att:0.004,vol:0.14},
+    {wave:'noise',bp:3000,bp1:1500,fdur:0.1,q:1.2,dur:0.1,att:0.003,vol:0.25},
+    {wave:'sine',f0:2093,dur:0.2,att:0.02,vol:0.04,at:0.02},{wave:'sine',f0:2100,dur:0.2,att:0.02,vol:0.04,at:0.02}]},
+  // Holy heal/buff: a warm "ahh": soft sines of a C major chord sliding up into tune, with a rising breath of air.
+  rel_holy_good:{vol:0.28,rev:0.1,max:3,gap:0.05,jit:0.02,layers:[
+    {wave:'sine',f0:622,f1:659,drop:0.18,dur:0.38,att:0.06,vol:0.24,detune:5},
+    {wave:'sine',f0:740,f1:784,drop:0.18,dur:0.38,att:0.07,vol:0.22,detune:-5},
+    {wave:'triangle',f0:988,f1:1047,drop:0.18,dur:0.36,att:0.08,vol:0.2},
+    {wave:'sine',f0:1245,f1:1319,drop:0.18,dur:0.3,att:0.1,vol:0.1,vib:[6,8]},
+    {wave:'noise',bp:1800,bp1:4000,fdur:0.3,q:1.2,dur:0.3,att:0.08,vol:0.14}]},
+  // Shadow attack: a dark "vwoom": two buzzy tones a minor third apart falling fast, darkening and slightly distorted,
+  // a low thump and a falling whoosh.
+  rel_shadow:{vol:0.75,rev:0.08,max:3,gap:0.05,jit:0.04,layers:[
+    {wave:'sawtooth',f0:440,f1:205,drop:0.3,dur:0.38,att:0.008,vol:0.3,lp:1600,lp1:450,q:2,drive:2.5},
+    {wave:'sawtooth',f0:523,f1:245,drop:0.3,dur:0.34,att:0.008,vol:0.18,lp:1400,lp1:450,detune:12},
+    {wave:'sine',f0:330,f1:200,drop:0.15,dur:0.2,att:0.004,vol:0.3,drive:2},
+    {wave:'noise',bp:1500,bp1:400,fdur:0.3,q:1.5,dur:0.32,att:0.03,vol:0.35}]},
+  // Shadow helpful (summons, lifetaps, dark buffs): a dark swell rising a fifth, filter opening, breathy fluttering noise.
+  rel_shadow_good:{vol:0.55,rev:0.1,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'sawtooth',f0:330,f1:494,drop:0.3,dur:0.32,att:0.14,vol:0.25,lp:700,lp1:1800,fdur:0.4,q:2},
+    {wave:'sawtooth',f0:392,f1:587,drop:0.3,dur:0.3,att:0.14,vol:0.16,lp:700,lp1:1800,fdur:0.4,detune:-10},
+    {wave:'noise',bp:500,bp1:1500,fdur:0.4,q:1.5,dur:0.3,att:0.14,vol:0.3,trem:[9,0.5]}]},
+  // Nature attack: a leafy swish (fluttering noise sweeping down) cracking into a wooden snap and a falling pluck.
+  rel_nature:{vol:1,rev:0.06,max:3,gap:0.05,jit:0.04,layers:[
+    {wave:'noise',bp:4200,bp1:1500,fdur:0.14,q:1.2,dur:0.14,att:0.015,vol:0.4,trem:[38,0.7]},
+    {wave:'impulse',fix:0.31,hit:0.003,at:0.07,modes:[[620,12,0.09,0.55],[1450,14,0.06,0.4]]},
+    {wave:'triangle',f0:1047,f1:523,drop:0.06,dur:0.14,att:0.003,vol:0.3,at:0.07},
+    {wave:'noise',bp:800,q:1.2,dur:0.04,vol:0.3,at:0.07}]},
+  // Nature heal/buff: a soft rising pluck run (G-B-D-G) with a small wooden tick and a leafy rustle of air.
+  rel_nature_good:{vol:0.45,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'triangle',f0:380,f1:392,drop:0.02,dur:0.2,att:0.004,vol:0.3},
+    {wave:'triangle',f0:480,f1:494,drop:0.02,dur:0.2,att:0.004,vol:0.26,at:0.06},
+    {wave:'triangle',f0:570,f1:587,drop:0.02,dur:0.22,att:0.004,vol:0.24,at:0.12},
+    {wave:'triangle',f0:760,f1:784,drop:0.02,dur:0.28,att:0.004,vol:0.2,at:0.18},
+    {wave:'impulse',fix:0.41,hit:0.002,modes:[[1900,20,0.05,0.3],[2900,22,0.04,0.2]]},
+    {wave:'noise',bp:3000,bp1:4200,fdur:0.4,q:1.5,dur:0.32,att:0.08,vol:0.4,trem:[14,0.6]}]}
 };
 // Other players' sounds (owner, Nov 29: faint when close is right): quieter, muffled, and only within range.
 const OTHERS={vol:0.25,lp:900,range:6*16};
@@ -273,3 +356,82 @@ const LOOT_CD=1.5;     // s: after a loot sound, another only plays if it's a be
 // 4 ≈ 11 kHz), wet = how much crunched sound replaces the clean one. SFX_CRUNCH picks the level in the game.
 const CRUNCH={off:{bits:16,hold:1,wet:0},soft:{bits:8,hold:2,wet:0.25},light:{bits:8,hold:2,wet:0.5},full:{bits:8,hold:2,wet:1},heavy:{bits:6,hold:4,wet:1}};
 const SFX_CRUNCH='soft'; // owner, Nov 30: between Off and Light (Light, half and half, was a little too crunchy), on everything
+// Spell wind-ups (Z1 step 2, js/audio.js sfxWind): a school's hum while the cast bar fills, swelling and rising in pitch
+// toward the release. f0 = pitch at the start, f1 = pitch when the bar is full.
+const WIND_SFX={
+  // Fire wind-up: a building flame; flickering filtered noise that opens up, a fast ember crackle, and a warm low tone rising E to B.
+  fire:{vol:0.5,rev:0.05,layers:[
+    {wave:'noise',vol:0.25,bp:600,bp1:1400,q:0.8,trem:[11,0.6]},
+    {wave:'noise',vol:0.12,bp:2100,q:2,trem:[37,1],from:0.2},
+    {wave:'triangle',f0:330,f1:494,vol:0.1,vib:[5,10]}]},
+  // Frost wind-up: a thin cold wind whistle that climbs and slowly breathes, airy hiss under it, and a faint glassy shimmer pair rising E to A.
+  frost:{vol:0.8,rev:0.1,layers:[
+    {wave:'noise',vol:0.2,bp:2400,bp1:4200,q:4,trem:[3,0.4]},
+    {wave:'noise',vol:0.08,bp:1200,bp1:2000,q:1},
+    {wave:'sine',f0:1319,f1:1760,vol:0.03,vib:[6,15],from:0.2},
+    {wave:'sine',f0:1319,f1:1760,vol:0.03,detune:14,from:0.2}]},
+  // Arcane wind-up: a humming pair of slightly out-of-tune tones rising E to C with a slow warble, over a soft buzzing drone that brightens.
+  arcane:{vol:0.55,rev:0.1,layers:[
+    {wave:'triangle',f0:330,f1:523,vol:0.12,detune:12,vib:[5,18]},
+    {wave:'triangle',f0:330,f1:523,vol:0.12,detune:-12,vib:[4,18]},
+    {wave:'sawtooth',f0:165,f1:262,vol:0.05,lp:700,lp1:1800,trem:[6,0.3]}]},
+  // Holy wind-up: a soft choir "aah" (detuned triangles, a voice-like buzz through a vowel band, airy noise) rising G to C.
+  holy:{vol:0.1,rev:0.12,layers:[
+    {wave:'triangle',f0:392,f1:523,vol:0.2,detune:6,from:0.3},
+    {wave:'triangle',f0:392,f1:523,vol:0.2,detune:-6,from:0.3},
+    {wave:'sine',f0:494,f1:659,vol:0.15,vib:[5,8],from:0.3},
+    {wave:'sawtooth',f0:262,f1:392,vol:0.08,bp:850,bp1:1100,q:2.5,vib:[5,10],from:0.25},
+    {wave:'noise',bp:2200,bp1:4000,q:0.8,vol:0.05,from:0.3}]},
+  // Shadow wind-up: a low breathy minor hum rising slowly, a whisper falling over a breath rising, slow tremolo.
+  shadow:{vol:0.3,rev:0.1,layers:[
+    {wave:'sawtooth',f0:220,f1:330,vol:0.18,lp:450,lp1:1100,q:1.5,trem:[3,0.5],from:0.4},
+    {wave:'sawtooth',f0:262,f1:392,vol:0.12,lp:450,lp1:1100,detune:10,trem:[3,0.5],from:0.4},
+    {wave:'noise',bp:1300,bp1:500,q:2,vol:0.2,trem:[4,0.6],from:0.5},
+    {wave:'noise',bp:400,bp1:1000,q:1.5,vol:0.2,trem:[2.5,0.5],from:0.25}]},
+  // Nature wind-up: a gentle fluttering leaf rustle under a soft reedy tone and a flute-like triangle rising C to G.
+  nature:{vol:0.3,rev:0.08,layers:[
+    {wave:'noise',bp:2400,bp1:3400,q:1.5,vol:0.1,trem:[13,0.6],from:0.4},
+    {wave:'noise',bp:900,bp1:1200,q:1,vol:0.08,trem:[8,0.4],from:0.4},
+    {wave:'sawtooth',f0:262,f1:392,vol:0.07,bp:800,bp1:1100,q:3,vib:[5,12],from:0.3},
+    {wave:'triangle',f0:523,f1:784,vol:0.12,vib:[5,10],from:0.3}]}
+};
+// Spell sounds (Z1 step 2): which school each spell sounds like (s), whether it's a helpful spell (good:1 = heals, buffs,
+// summons: a warmer release) and its own pitch (p, a step of C major pentatonic, so every spell sounds a little different and
+// several casters sound like a chord). Weapon moves, bow shots, songs and physical tricks have no entry (no cast sound).
+const SPELL_SFX={
+  // Druid
+  thorn:{s:'nature',p:1.25},mend:{s:'nature',good:1,p:1},snare:{s:'nature',p:1.5},rot:{s:'nature',p:0.84},
+  root:{s:'nature',p:0.75},bark:{s:'nature',good:1,p:1.125},
+  // Necromancer
+  tap:{s:'shadow',p:1.25},raise:{s:'shadow',good:1,p:0.75},plague:{s:'shadow',p:0.84},dread:{s:'shadow',p:1.125},
+  mendb:{s:'shadow',good:1,p:1},
+  // Cleric
+  mheal:{s:'holy',good:1,p:1},renew:{s:'holy',good:1,p:1.25},hlight:{s:'holy',p:1.5},turn:{s:'holy',p:1.125},
+  gheal:{s:'holy',good:1,p:0.75},aura:{s:'holy',good:1,p:1.68},
+  // Enchanter
+  mlash:{s:'arcane',p:1.5},mrot:{s:'arcane',p:1},mez:{s:'arcane',p:1.125},blade:{s:'arcane',good:1,p:0.75},
+  slow:{s:'arcane',p:0.84},clarity:{s:'arcane',good:1,p:1.25},charm:{s:'arcane',p:1.68},flash:{s:'arcane',p:0.84},
+  phantasm:{s:'arcane',p:1.25},
+  // Paladin
+  loh:{s:'holy',good:1,p:0.75},pmend:{s:'holy',good:1,p:1},smiteu:{s:'holy',p:1.25},taunt:{s:'holy',p:1.125},
+  consec:{s:'holy',p:0.84},
+  // Shadow Knight
+  siphon:{s:'shadow',p:1.25},disease:{s:'shadow',p:1},terror:{s:'shadow',p:1.5},minion:{s:'shadow',good:1,p:0.84},
+  harm:{s:'shadow',p:0.75},
+  // Wizard
+  frost:{s:'frost',p:1.25},freeze:{s:'frost',p:1},shatter:{s:'frost',p:1.68},nova:{s:'frost',p:0.84},
+  fireball:{s:'fire',p:0.75},
+  blink:{s:'arcane',p:1.5},mshield:{s:'arcane',good:1,p:1.125},gate:{s:'arcane',good:1,p:0.84},
+  // Magician
+  lash:{s:'fire',p:1.25},fire:{s:'fire',good:1,p:0.84},burnout:{s:'fire',good:1,p:1.5},detonate:{s:'fire',p:0.75},
+  fshield:{s:'fire',good:1,p:1.125},
+  earth:{s:'nature',good:1,p:0.75},
+  mende:{s:'arcane',good:1,p:1},elink:{s:'arcane',good:1,p:1.25},
+  // Ranger
+  mark:{s:'nature',p:1.5},salve:{s:'nature',good:1,p:1},
+  // Shaman
+  sicken:{s:'nature',p:0.84},sheal:{s:'nature',good:1,p:1},drowsy:{s:'nature',p:1.125},wolf:{s:'nature',good:1,p:1.5},
+  swarm:{s:'nature',p:1.25},totem:{s:'nature',p:0.75},ward:{s:'nature',good:1,p:0.84},canni:{s:'nature',good:1,p:1.68},
+  // Bard (non-song magic)
+  lullaby:{s:'arcane',p:1.25},
+};

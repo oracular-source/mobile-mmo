@@ -250,7 +250,7 @@ function netMsg(d){
 // Short keys: main attacks go out every swing.
 function netCast(a,t){if(net.state!=='on'||simState.busy||!a)return;
   const main=a===ABI[loadout[0]],phys=!!((a.melee||a.shot)&&(a.tgt||a.kind==='cleave')),tg=t&&!t.dead&&t!==player?t:null;
-  const d={t:'c',n:a.name,col:a.col,mn:main?1:0,ph:phys?1:0,ins:a.cast>0?0:1,ml:a.melee?1:0};
+  const d={t:'c',id:a.id,n:a.name,col:a.col,mn:main?1:0,ph:phys?1:0,ins:a.cast>0?0:1,ml:a.melee?1:0};
   if(!phys&&!a.melee){d.ai=castAimed(a)?1:0;d.gt=Math.round(glowLv(a)*100)/100;if(isSpellBolt(a))d.bo=1;if(castSu(a))d.su=castSu(a)} // the cast hold others see: aimed or raised high, its length, a bolt; gt: its size at your level, so they see your spells grow
   if(a.kind==='cleave')d.cr=Math.round(a.radius||16);
   if(tg){d.tx=Math.round(tg.x);d.ty=Math.round(tg.y);if(a.beam||a.shot)d.bm=a.beam||'#9fd0d0'}
@@ -261,6 +261,7 @@ function netCast(a,t){if(net.state!=='on'||simState.busy||!a)return;
   netSend(d)}
 // Another player's move, drawn on your phone (the same pose timings and looks as yours, js/anim.js).
 function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys)p.fightT=time; // a Bard's lute goes on his back while he fights (before his picture is picked)
+  if(d.id&&!phys)sfxCastOther(d.id,p.x,p.y); // sound (js/audio.js): their spell's release, faint and muffled
   const im=peerImg(p),P=im&&im.poses;
   let k=null;if(P){if(phys)k=!main&&P.skill?'skill':P.main?'main':null;else if(P.cast)k='cast';if(phys&&d.ds&&P.dbl)k='dbl';
     if(phys)k=punchPose(p,k,main,p.cls,p.oh,P,!!d.sh); // bare hands: the same punch cycle and uppercut as yours (js/anim.js), counted per player

@@ -29,8 +29,28 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
 <div class="band">
+<p class="tag">Sound chat · spell casts, round 1 · v0.312 · Nov 30</p>
+<h1>Spell casts: six schools</h1>
+<p>Every spell now sounds like its school. <b>While a cast bar fills</b>, a quiet hum swells and rises with the bar (cut short with a quick fade if you move or get interrupted). <b>When the spell goes off</b>, its school's release plays: an attack version, and a warmer, rising version for heals, buffs and summons. Each spell plays at its own pitch, so no two spells in a class sound quite the same. Instant spells skip the hum. Weapon moves, bow shots and songs have no cast sound yet (the Bard's whistle comes later). Other players' spells play just the release, faint and muffled.</p>
+
+<h2>The six schools</h2>
+<p class="note">Each button: a 1.5 s cast (the hum rising), then the release.</p>
+<div class="board" id="schools"></div>
+<div class="ask">Does each school sound like what it is (fire, frost, arcane, holy, shadow, nature)? Tell me any that feel off or too close to another.</div>
+
+<h2>Just the hum</h2>
+<p class="note">A long 3 s cast, so you can judge the hum on its own. Healers hear holy and nature a lot.</p>
+<div class="board" id="hums"></div>
+<div class="ask">Is the hum the right loudness, or does any of them get tiring (holy and nature especially, since healers cast them all the time)?</div>
+
+<h2>Every class's spells</h2>
+<p class="note">Tap a class to open its spellbook. Each spell plays with its real cast time and its own pitch. Weapon moves and songs aren't listed (no cast sound).</p>
+<div id="books"></div>
+<div class="ask">Any spell sitting in the wrong school? A few calls I made: Paladin's taunt is holy, Ranger's Hunter's Mark is nature, Magician's Summon Earth is nature (Summon Fire is fire), Bard's Lullaby is arcane.</div>
+
+<details><summary><b>Earlier: loot, round 5 (v0.309, approved)</b></summary>
 <p class="tag">Sound chat · loot, round 5 (your picks) · v0.309 · Nov 30</p>
-<h1>Loot: the silver bell, softer crunch</h1>
+<h2>Loot: the silver bell, softer crunch</h2>
 <p>Your picks, built: <b>blue is the silver bell struck twice</b> again (a small cousin of the pink church bell; the rising tune went to the Archive), <b>the key keeps its ping</b>, and <b>loot waits for the death</b>: the loot sound now plays only once that monster's death cry has finished (a longer cry or a deeper boss waits a little longer), never on top of it. Crunch has a new level between Off and Light, <b>Soft</b>, now on in the game for everything.</p>
 
 <h2>Loot sounds</h2>
@@ -63,6 +83,8 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 <button data-run="set">Play a set<small>hit, rat, wolf, blue drop</small></button>
 <button data-run="ab">Rat: off, soft, light<small>same squeak three times</small></button>
 </div>
+
+</details>
 
 <h2>Archive</h2>
 <p>Sounds taken out of play, kept for other uses.</p>
@@ -154,7 +176,7 @@ var ITEMS={o:{rar:'orb'},k:{rar:'key'},w:{rar:'rare',slot:'weapon'}};var cur='so
   const load=(a,b)=>new Promise(r=>{const s=document.createElement('script');s.src=a;s.onload=r;s.onerror=()=>{const t=document.createElement('script');t.src=b;t.onload=r;document.body.appendChild(t)};document.body.appendChild(s)});
   // Friendly names for the archive buttons
   const ARC_NAMES={loot_metal:'Weapon ping',loot_cloth:'Armour ping',loot_wood:'Off hand ping',loot_jewel:'Ring ding',coin:'Per-kill coin',chime_pink_v286:'Old pink tune (v0.286)',chime_blue_v286:'Old blue tune (v0.286)'};
-  const ready=load('js/data/sounds.js','../../../js/data/sounds.js')
+  const ready=load('js/data/classes.js','../../../js/data/classes.js').then(()=>load('js/data/sounds.js','../../../js/data/sounds.js'))
     .then(()=>load('js/data/sound_archive.js','../../../js/data/sound_archive.js'))
     .then(()=>{ // archived recipes play as 'arc_'+name; build the Archive buttons
       const box=document.getElementById('archive');
@@ -176,8 +198,21 @@ var ITEMS={o:{rar:'orb'},k:{rar:'key'},w:{rar:'rare',slot:'weapon'}};var cur='so
     ab:async()=>{const c=cur;setC('off');sfx('notice_rat');await wait(900);setC('soft');sfx('notice_rat');await wait(900);setC('light');sfx('notice_rat');await wait(700);setC(c)},
     pack:async()=>{sfx('notice_cult');await wait(800);sfx('hit_blunt');await wait(600);sfx('attack_cult');sfx('hurt',{vol:HURT_UNDER});await wait(700);sfx('hit_blunt');await wait(500);sfx('die_cult')}
   };
+
+  // Spell casts (v0.312): the hum for the cast time, then the release at the spell's pitch (the game's own sfxWind / sfxSpell).
+  const SCH={fire:'Fire',frost:'Frost',arcane:'Arcane',holy:'Holy',shadow:'Shadow',nature:'Nature'};
+  const castPlay=async(school,T,rel,p)=>{if(T>0){sfxWind(school,T);await wait(T*1000)}sfx(rel,{pitch:p||1})};
+  ready.then(()=>{const sb=document.getElementById('schools'),hb=document.getElementById('hums'),bk=document.getElementById('books');
+    const mk=(par,label,small,fn)=>{const b=document.createElement('button');b.textContent=label;const sm=document.createElement('small');sm.textContent=small;b.appendChild(sm);b.dataset.fn='1';b.onclick=async e=>{e.stopPropagation();await go();b.classList.add('on');await fn();b.classList.remove('on')};par.appendChild(b)};
+    for(const k in SCH){mk(sb,SCH[k]+' attack','cast, then release',()=>castPlay(k,1.5,'rel_'+k));mk(sb,SCH[k]+' helpful','heal, buff or summon',()=>castPlay(k,1.5,'rel_'+k+'_good'));
+      mk(hb,SCH[k]+' hum','3 s, then release',()=>castPlay(k,3,'rel_'+k))}
+    for(const c in CLASSES){const C=CLASSES[c],L=(C.abilities||[]).filter(a=>SPELL_SFX[a.id]);if(!L.length)continue;
+      const d=document.createElement('details'),su=document.createElement('summary');su.innerHTML='<b></b>';su.firstChild.textContent=C.name+' ('+L.length+')';d.appendChild(su);
+      const g=document.createElement('div');g.className='board';d.appendChild(g);
+      L.forEach(a=>{const S=SPELL_SFX[a.id],R=sfxSpell(a);mk(g,a.name,SCH[S.s]+(S.good?', helpful':'')+(a.cast>0?' · '+a.cast+' s cast':' · instant'),()=>castPlay(S.s,a.cast||0,R.n,R.p))});
+      bk.appendChild(d)}});
   window.setC=n=>{cur=n;sfxCrunch(n);document.querySelectorAll('#crunch button').forEach(x=>x.classList.toggle('on',x.dataset.c===n))};
-  document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;await go();
+  document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.dataset.fn)return;await go();
     if(b.dataset.c){for(let i=0;i<20&&!(acrunch&&acrunch.node);i++)await wait(50);
       document.getElementById('cnote').textContent=acrunch&&acrunch.node?'Crunch: '+b.dataset.c+'. Tap any sound to hear it.':'This browser can\'t run the crunch filter here.';setC(b.dataset.c);return}
     if(b.dataset.a){const f=b.dataset.a.split(','),n=f[(+b.dataset.i||0)%f.length];b.dataset.i=(+b.dataset.i||0)+1;const au=new Audio('a/'+n+'.mp3');au.volume=0.8;au.play().catch(()=>{});lit(b,300);return}
