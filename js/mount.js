@@ -9,7 +9,9 @@
 
 const horsePuffs=[]; // poofs where a horse appeared or left: {x, y, t0}
 const rideT={idle:0,hold:false,hp:null,zone:null}; // idle: calm seconds so far; hold: you got off by hand, so wait for the next fight
-function horsePuff(x,y){horsePuffs.push({x:x,y:y,t0:time});if(horsePuffs.length>8)horsePuffs.shift()}
+// size: POOF_SIZE for the horse; the first, bigger take (size 1) is saved for bigger mounts later (owner, Nov 30).
+// The poof stays where it popped (world spot), so you can ride out of it and leave it behind (owner, Nov 30).
+function horsePuff(x,y,size){horsePuffs.push({x:x,y:y,t0:time,s:size||POOF_SIZE});if(horsePuffs.length>8)horsePuffs.shift()}
 const malrecDown=()=>!!lootMem.first.malrec; // set the first time his chest opens for this character (js/combat.js malrecChest)
 const canRideHere=()=>{const A=curArea();return !(A&&A.instance)};
 function horseUp(why){if(horse.on)return;horse.on=true;player.sit=false;rideT.idle=0;horsePuff(player.x,player.y);mountBtnSync();
@@ -54,14 +56,16 @@ const PUFF_COL={k:'#0b0a0f',sh:'#9c94b4',mid:'#cfc9de',hi:'#f6f4fa'};
 const POOF_B=[[-9,-11,9],[4,-14,10],[14,-9,7],[-19,-1,8],[19,-2,8],[-8,0,11],[8,-1,11],[0,3,12],[-15,9,8],[16,8,8],[-5,11,9],[6,11,9]];
 const POOF_BITS=[[-1,-0.5],[1,-0.6],[-1,0.25],[1,0.3],[-0.35,-1],[0.4,1],[0.15,-1]]; // little puffs thrown out (direction)
 const POOF_STARS=[[-26,-24],[27,-18],[-3,-34]];
+// overall size (owner, Nov 30: "barely cover" horse and rider, right to the edges; 1 = the first, too-big take of ~56x46)
+const POOF_SIZE=0.78;
 function poofDisc(cx,cy,r,col,thin){const rr=r*r+r*0.8;lx.fillStyle=col;
   for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){if(x*x+y*y>rr)continue;const X=cx+x,Y=cy+y;
     if(thin===1&&(X+Y)&1)continue;if(thin===2&&(X&1||Y&1))continue;if(thin>=3&&(X%3||Y&1))continue;lx.fillRect(X,Y,1,1)}}
 function horsePuffDraw(){
   for(let i=horsePuffs.length-1;i>=0;i--){const P=horsePuffs[i],tt=time-P.t0,p=tt/HORSE.puff;if(p>=1||p<0){horsePuffs.splice(i,1);continue}
-    const x0=Math.round(P.x),y0=Math.round(P.y)-14;
-    // size: pop (0.08 s) 0.8 -> 1.12, settle to 1 by 0.14 s; break-up after 0.18 s: billows fly apart and shrink
-    const sc=tt<0.08?0.8+0.32*(tt/0.08):tt<0.14?1.12-0.12*((tt-0.08)/0.06):1;
+    const x0=Math.round(P.x),y0=Math.round(P.y)-13;
+    // size: pop (0.08 s) 1 -> 1.12, settle back to 1 (never smaller while covering: no sneak peeks, owner Nov 30), settle to 1 by 0.14 s; break-up after 0.18 s: billows fly apart and shrink
+    const sc=P.s*(tt<0.08?1+0.12*(tt/0.08):tt<0.14?1.12-0.12*((tt-0.08)/0.06):1);
     const bt=Math.max(0,(tt-0.18)/(HORSE.puff-0.18)),be=1-(1-bt)*(1-bt); // 0..1 through the break-up, eased out
     const thin=bt<0.35?0:bt<0.6?1:bt<0.82?2:3,wob=tt<0.18?Math.round(Math.sin(tt*60)):0;
     const B=POOF_B.map(([dx,dy,r],k)=>{const sp=1+0.6*be,r2=Math.max(1,Math.round(r*sc*(1-0.6*be)+(k%2?wob:-wob)*(bt?0:1)));
@@ -70,12 +74,12 @@ function horsePuffDraw(){
     B.forEach(([cx,cy,r])=>{poofDisc(cx,cy,r,PUFF_COL.sh,thin); // each billow: shade, then its lit top up-left over it
       if(r>2)poofDisc(cx-1,cy-1,r-1,PUFF_COL.mid,thin);if(r>4)poofDisc(cx-2,cy-2,r-3,PUFF_COL.hi,thin)});
     // little outlined puffs flicking out, 0.03-0.4 s
-    if(tt>0.03&&tt<0.4){const q=(tt-0.03)/0.37,d=26+22*(1-(1-q)*(1-q)),r=q<0.6?2:1;
+    if(tt>0.03&&tt<0.4){const q=(tt-0.03)/0.37,d=P.s*(26+22*(1-(1-q)*(1-q))),r=q<0.6?2:1;
       POOF_BITS.forEach(([ux,uy],k)=>{const cx=x0+Math.round(ux*d*(1+0.1*(k%3))),cy=y0+Math.round(uy*d*0.75);
         poofDisc(cx,cy,r+1,PUFF_COL.k,q>0.8?1:0);poofDisc(cx,cy,r,PUFF_COL.hi,q>0.8?1:0)})}
     // three sparkles: a white plus that grows then shrinks, 0.05-0.35 s
     if(tt>0.05&&tt<0.35){const q=(tt-0.05)/0.3,a=q<0.5?1+Math.round(q*4):Math.round((1-q)*4);lx.fillStyle=PUFF_COL.hi;
-      POOF_STARS.forEach(([sx,sy])=>{const X=x0+sx,Y=y0+sy;lx.fillRect(X,Y-a,1,2*a+1);lx.fillRect(X-a,Y,2*a+1,1)})}}}
+      POOF_STARS.forEach(([sx,sy])=>{const X=x0+Math.round(sx*P.s),Y=y0+Math.round(sy*P.s);lx.fillRect(X,Y-a,1,2*a+1);lx.fillRect(X-a,Y,2*a+1,1)})}}}
 
 /* ---------- The wizard sells it ---------- */
 // Owner (Nov 30, 17:36): keep it simple, the wizard sells the horse ("Horses? Yes, I sell them. Don't ask why."). A card in

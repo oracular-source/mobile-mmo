@@ -3,16 +3,38 @@
  "title": "Code lane",
  "clips": [
   {
+   "version": "v0.302",
+   "date": "2026-11-30",
+   "lane": "code",
+   "tag": "mount",
+   "file": "v0.302-horse-poof.gif",
+   "title": "Horse poof, smaller, no sneak peeks",
+   "note": "Owner's notes: the poof just covers horse and rider (78% of the first take; the big one is saved for bigger mounts), never shrinks while covering so nothing peeks on the first frame, and stays where it popped: here you ride straight out of it and leave it behind. Getting off at the end: same poof. True speed.",
+   "ask": [
+    "Size and the ride-out right?"
+   ]
+  },
+  {
+   "version": "v0.302",
+   "date": "2026-11-30",
+   "lane": "code",
+   "tag": "mount",
+   "file": "v0.302-horse-poof-slow.gif",
+   "title": "Horse poof, smaller (half speed)",
+   "note": "The same clip at half speed: check the first frames, nothing of the horse or rider shows."
+  },
+  {
    "version": "v0.298",
    "date": "2026-11-30",
    "lane": "code",
    "tag": "mount",
    "file": "v0.298-horse-poof.gif",
    "title": "Horse summon: the poof",
-   "note": "New summon (owner's note): a big white cartoon cloud pops up over horse and rider, then breaks into puffs and you're already riding. Same poof when you get off (clears to you on foot). 0.5 s, true speed. Horse price now 12,000.",
+   "note": "New summon (owner's note): a big white cartoon cloud pops up over horse and rider, then breaks into puffs and you're already riding. Same poof when you get off (clears to you on foot). 0.5 s, true speed. Horse price now 12,000. Owner: perfect, but smaller (v0.300).",
    "ask": [
     "Does the poof read and feel fun? Faster or slower?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.298",

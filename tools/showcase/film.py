@@ -112,7 +112,7 @@ AREA['malrecbefore']='dungeon1_f2'
 # steps the game (the sim never sets it). horsepuff: call the horse at the stable, trot off, send it away. automount: a beetle
 # knocks you off, you kill it, 3 calm seconds later you're back on.
 _ride="simState.film=true;horse.on=false;settings.autoMount=true;G.mobs.length=0;"
-SETUP['horsepuff']=_ride+"horse.own=1;P.x=25.6*16;P.y=29.6*16;P.dir=1;P.tx=null;W.focus={x:P.x+20,y:P.y-8};W.acts=[[12,()=>horseToggle()],[40,()=>{P.tx=P.x+44;P.ty=P.y}],[85,()=>{P.tx=P.x-30;P.ty=P.y}],[120,()=>horseToggle()]];W.n=150;"
+SETUP['horsepuff']=_ride+"horse.own=1;P.x=25.6*16;P.y=29.6*16;P.dir=1;P.tx=null;W.focus={x:P.x+20,y:P.y-8};W.acts=[[12,()=>horseToggle()],[14,()=>{P.tx=P.x+60;P.ty=P.y}],[70,()=>{P.tx=P.x-40;P.ty=P.y}],[110,()=>horseToggle()],[112,()=>{P.tx=P.x+40;P.ty=P.y}]];W.n=150;"
 AREA['horsepuff']='town'
 SETUP['automount']=("simState.film=true;settings.autoMount=true;horse.own=1;const m=G.mobs.find(m=>m.type==='beetle'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});"
   "P.x=m.x+40;P.y=m.y-2;P.dir=-1;P.tx=null;horse.on=true;rideT.hp=P.hp;m.state='idle';W.focus={x:m.x+30,y:m.y-6};"
