@@ -22,6 +22,7 @@ ap.add_argument('--lvl', type=int, default=15)
 ap.add_argument('--kit', action='store_true', help='wear a typical end-of-Zone-1 kit (best blues, 3 pinks)')
 ap.add_argument('--forks', default='', help="level 10+ choices: '' none, a, b, or 'ab' (one run with every A, one with every B)")
 ap.add_argument('--mix', default='', help="mixed level 10/12/14 picks, comma list, e.g. ABA,BAB,AAB,BBA (one run each)")
+ap.add_argument('--wade-finale', action='store_true', help="Malrec's fight wades the whole time (finale flood)")
 ap.add_argument('--jobs', type=int, default=4)
 ap.add_argument('--chrome', default='/usr/bin/google-chrome')
 ap.add_argument('--out', default=os.path.join(ROOT, 'out', 'dungeon.json'))
@@ -41,7 +42,7 @@ def one(job):
         t = time.time()
         # a 3-letter pattern (ABA) means level 10 / 12 / 14 picks; 'a' or 'b' alone picks that side everywhere
         fo = {str(l): c.lower() for l, c in zip((10, 12, 14), fk)} if fk and len(fk) == 3 else (fk or None)
-        r = pg.evaluate('o=>runDungeon(o)', {'seeds': a.seeds, 'lvl': a.lvl, 'kit': a.kit, 'forks': fo}) or {'cls': cls, 'runs': []}
+        r = pg.evaluate('o=>runDungeon(o)', {'seeds': a.seeds, 'lvl': a.lvl, 'kit': a.kit, 'forks': fo, 'wadeFinale': a.wade_finale}) or {'cls': cls, 'runs': []}
         b.close()
     r['secs'] = round(time.time() - t); r['errors'] = errs[:5]; r['pat'] = fk
 

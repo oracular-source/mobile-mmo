@@ -823,7 +823,7 @@ function runPace(opts){
 // rest after it, plus walking between them at 1.4x the straight line. A lost fight is tried once more (25 s to run back).
 // Floor 1 (catacomb, hall, the Drowned Prior), then floor 2 (the Bellringer, the wisp room, Malrec). Resolves with the
 // minutes, deaths, and how each named fight went. Target (owner, Nov 21): 10-15 minutes.
-function dungeonPace(L,seed,noWade){
+function dungeonPace(L,seed,noWade,wadeFin){ // wadeFin (v0.320): Malrec's fight wades too (his finale floods the whole sanctum)
   let t=0,deaths=0,fights=0;const named={},log=[];
   ['dungeon1','dungeon1_f2'].forEach(id=>{const A=buildArea(id),by={},order=[];let px=A.start.x,py=A.start.y;
     A.spawns.forEach(sp=>{const k=sp.group||('solo'+A.spawns.indexOf(sp));if(!by[k]){by[k]=[];order.push(k)}by[k].push(sp)});
@@ -832,7 +832,7 @@ function dungeonPace(L,seed,noWade){
       g.sort((a,b)=>(TYPES[b.type].named?1:0)-(TYPES[a.type].named?1:0));
       const types=g.map(sp=>sp.type),lvs=g.map(sp=>sp.lv[1]); // each mob at the top of its own map level
       t+=Math.hypot(g[0].x-px,g[0].y-py)*1.4/PSPEED;px=g[0].x;py=g[0].y;
-      for(let tries=0;tries<2;tries++){fights++;const r=simFight({mobs:types,lvs:lvs,wade:!noWade&&types.some(x=>TYPES[x].grasp)},L,seed*104729+fights,'');t+=r.t+(r.rest||0);
+      for(let tries=0;tries<2;tries++){fights++;const r=simFight({mobs:types,lvs:lvs,wade:!noWade&&types.some(x=>TYPES[x].grasp||(wadeFin&&TYPES[x].end))},L,seed*104729+fights,'');t+=r.t+(r.rest||0);
         const nm=types.find(x=>TYPES[x].named);if(nm)named[TYPES[nm].name]=(named[TYPES[nm].name]||'')+(r.win?'W':r.death?'D':'T')+Math.round(r.t)+'s ';
         log.push(types.join('+')+' '+(r.win?'win':'lose')+' '+Math.round(r.t)+'s rest '+Math.round(r.rest||0)+'s');
         if(r.win)break;deaths++;t+=PACE_DEATH}}
@@ -849,7 +849,7 @@ function runDungeon(opts){opts=opts||{};if(simState.busy||!BOTS[CLS])return null
   if(opts.kit){inv.equip=Object.assign({},STARTER[CLS]||{},simKit());inv.ench={};inv.lv={}} // simEnd puts the real gear back
   // opts.forks: level 10+ choices, 'a' or 'b' on every fork (or {10:'a',...}); left out, none picked (owner, Nov 28: test them too)
   const oldForks=forkPick;forkPick=opts.forks?(typeof opts.forks==='string'?Object.fromEntries(MYFORKS.map(f=>[f.lvl,opts.forks])):opts.forks):{};
-  try{for(let i=0;i<(opts.seeds||2);i++)runs.push(dungeonPace(L,1+i,opts.noWade))}finally{forkPick=oldForks}
+  try{for(let i=0;i<(opts.seeds||2);i++)runs.push(dungeonPace(L,1+i,opts.noWade,opts.wadeFinale))}finally{forkPick=oldForks}
   const kit=opts.kit?{equip:Object.assign({},inv.equip),stats:{ac:stat('ac'),sta:stat('sta'),str:stat('str'),dex:stat('dex'),int:stat('int'),wis:stat('wis')}}:null;
   simEnd(keep);applyForks();return{cls:CLS,name:C.name,lvl:L,forks:opts.forks||null,runs:runs,kit:kit}}
 
