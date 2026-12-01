@@ -602,12 +602,12 @@ const dustFor=b=>(LOOT.dust[ITEMS[b.id].rar]||1)+Math.floor((b.e||0)*LOOT.dustPe
 function addDust(n){inv.dust+=n;return true} // a counter since save v8: never needs a bag square
 // Make orb (Wizard's Orb, owner Nov 29): 40 dust into an orb anywhere, no longer only at the gem cutter.
 function makeOrb(){if(inv.dust<LOOT.dustPerOrb){log('You need '+LOOT.dustPerOrb+' dust.','#ff8a80');return}
-  if(!giveItem('orb1',1))return;inv.dust-=LOOT.dustPerOrb;burst(player.x,player.y-10,RAR.orb,12,true);saveInv()}
+  if(!giveItem('orb1',1))return;sfx('loot_orb');inv.dust-=LOOT.dustPerOrb;burst(player.x,player.y-10,RAR.orb,12,true);saveInv()}
 // The wizard's first talk (owner, Nov 29): one Enchant Orb and the Wizard's Orb, and off to the gem cutter. Older characters
 // get the same the next time they talk to him. Bags full: the Wizard's Orb still comes; the Enchant Orb waits for the next talk.
 function wizardGift(n){const first=!wiz.orb;wiz.orb=1;
   if(first){banner("Wizard's Orb",'Tap the orb at the top to open it',RAR.orb);log("The wizard gives you the Wizard's Orb. Tap the orb at the top of the screen to open it.",RAR.orb,'main')} // first, so its banner leads
-  if(giveItem('orb1',1)){wiz.gift=1;say(n,first?"Take my orb: it will call you when I need you. And this Enchant Orb: show it to the gem cutter.":"Here's that Enchant Orb. The gem cutter will show you what to do.",true)}
+  if(giveItem('orb1',1)){sfx('loot_orb');wiz.gift=1;say(n,first?"Take my orb: it will call you when I need you. And this Enchant Orb: show it to the gem cutter.":"Here's that Enchant Orb. The gem cutter will show you what to do.",true)}
   else say(n,"Take my orb: it will call you when I need you. Make room in your bags and I'll give you something else.",true);
   saveWiz();saveInv()}
 // A Journal item card: the same lines as a bag item's card (name, slot, rarity, stats, its pink trick), read-only. Gear takes
@@ -677,10 +677,10 @@ $('cbox').addEventListener('click',e=>{
   else if(act==='star'){const id=el.dataset.id;if(!ITEMS[id])return;if(wiz.keep[id])delete wiz.keep[id];else wiz.keep[id]=1;saveWiz();
     log(wiz.keep[id]?'★ Starred: every '+ITEMS[id].name+' is kept.':ITEMS[id].name+' unstarred.','#ffd27a')}
   else if(act==='buyorb'){if(!canBuyOrb())log('Buy orbs from the gem cutter or Marrow in Town 1.','#9aa');else if(inv.copper<LOOT.orbPrice)log('An orb costs '+LOOT.orbPrice+' copper; you have '+inv.copper+'.','#ff8a80');
-    else if(giveItem('orb1',1)){inv.copper-=LOOT.orbPrice;log('You buy an Enchant Orb for '+LOOT.orbPrice+' copper.','#c9a227','loot')}}
-  else if(act==='sell'&&bi!==null&&!(ITEMS[inv.bags[bi].id].slot&&wiz.keep[inv.bags[bi].id])){const b=inv.bags[bi],it=ITEMS[b.id],c=it.value*b.n;inv.copper+=c;inv.bags[bi]=null;charSel=null;log('Marrow pays you '+c+' copper for the '+it.name+(b.n>1?' ×'+b.n:'')+'.','#c9a227')}
+    else if(giveItem('orb1',1)){sfx('loot_orb');inv.copper-=LOOT.orbPrice;log('You buy an Enchant Orb for '+LOOT.orbPrice+' copper.','#c9a227','loot')}}
+  else if(act==='sell'&&bi!==null&&!(ITEMS[inv.bags[bi].id].slot&&wiz.keep[inv.bags[bi].id])){const b=inv.bags[bi],it=ITEMS[b.id],c=it.value*b.n;inv.copper+=c;if(c>0)sfx('coins');inv.bags[bi]=null;charSel=null;log('Marrow pays you '+c+' copper for the '+it.name+(b.n>1?' ×'+b.n:'')+'.','#c9a227')}
   else if(act==='selljunk'){let c=0;inv.bags.forEach((b,i)=>{if(b&&ITEMS[b.id].rar==='junk'){c+=ITEMS[b.id].value*b.n;inv.bags[i]=null}});charSel=null;
-    log(c?'Marrow pays you '+c+' copper for your junk.':'You have no junk to sell.','#c9a227','loot');inv.copper+=c}
+    log(c?'Marrow pays you '+c+' copper for your junk.':'You have no junk to sell.','#c9a227','loot');inv.copper+=c;if(c>0)sfx('coins')}
   else if(act==='destroy'&&bi!==null){log('You destroy the '+ITEMS[inv.bags[bi].id].name+'.','#9aa');inv.bags[bi]=null;charSel=null}
   player.hp=Math.min(player.hp,maxHP(player.lvl));player.mp=Math.min(player.mp,maxMP(player.lvl));
   saveInv();renderChar();
@@ -738,5 +738,5 @@ function renderChestPick(){const c=run.chest;if(!c||!c.offer)return;
     return '<button data-i="'+i+'"><b style="color:'+RAR[it.rar]+'">'+it.name+'</b><br><span class="q">'+SLOTS.find(x=>x[0]===it.slot)[1]+' · '+it.rar+'</span> · '+(itemStats(it)||'No stats')+trickLine(it)+
       '<br><span class="q">vs '+(cur?cur.name:'nothing worn')+':</span> '+(diffs.join(' · ')||'<span class="q">same</span>')+'</button>'}).join('')}
 $('plist').addEventListener('click',e=>{const b=e.target.closest('button[data-i]'),c=run.chest;if(!b||!c||!c.offer||c.taken)return;
-  const id=c.offer[+b.dataset.i];if(!giveItem(id,1,0,c.lv||15,true))return;c.taken=true;lootPillar(c.x,c.y,[id]);saveInv();$('pickUI').style.display='none'});
+  const id=c.offer[+b.dataset.i];if(!giveItem(id,1,0,c.lv||15,true))return;c.taken=true;lootPillar(c.x,c.y,[id]);sfxLoot([id]);saveInv();$('pickUI').style.display='none'});
 $('drespawn').addEventListener('click',()=>{if(player.dead>0)respawnPlayer()});

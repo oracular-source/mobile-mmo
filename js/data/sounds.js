@@ -196,6 +196,68 @@ const SOUNDS={
   die_wisp:{vol:1.462,rev:0.08,max:2,gap:0.1,jit:0.05,layers:[
     {wave:'noise',bp:2200,bp1:450,fdur:0.4,q:2,dur:0.42,att:0.01,vol:0.4},
     {wave:'sine',f0:1400,f1:500,drop:0.4,dur:0.4,att:0.01,vol:0.15}]}
+  ,
+  // ---- Loot (v0.286)
+  // Coin: a few copper coins on every kill. Three tiny bright tinks, soft (a small clack body + high metal ring).
+  coin:{vol:0.6,rev:0.03,max:2,gap:0.06,jit:0.06,layers:[
+    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,modes:[[850,10,0.015,0.90],[2780,60,0.060,0.30],[3720,60,0.050,0.26],[4930,60,0.040,0.36]]},
+    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.045,p:1.07,modes:[[850,10,0.015,0.65],[2780,60,0.051,0.22],[3720,60,0.043,0.19],[4930,60,0.034,0.26]]},
+    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.085,p:0.95,modes:[[850,10,0.015,0.45],[2780,60,0.042,0.15],[3720,60,0.035,0.13],[4930,60,0.028,0.17]]}]},
+  // Coins: a pile of coins (vendor, chest). The same coin tinks, six of them settling.
+  coins:{vol:0.6,rev:0.04,max:1,gap:0.1,jit:0.05,layers:[
+    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,modes:[[850,10,0.015,0.90],[2780,60,0.069,0.30],[3720,60,0.057,0.26],[4930,60,0.046,0.36]]},
+    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.04,p:1.08,modes:[[850,10,0.015,0.85],[2780,60,0.060,0.28],[3720,60,0.050,0.24],[4930,60,0.040,0.34]]},
+    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.09,p:0.94,modes:[[850,10,0.015,0.78],[2780,60,0.060,0.26],[3720,60,0.050,0.22],[4930,60,0.040,0.31]]},
+    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.15,p:1.03,modes:[[850,10,0.015,0.65],[2780,60,0.054,0.22],[3720,60,0.045,0.19],[4930,60,0.036,0.26]]},
+    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.22,p:0.97,modes:[[850,10,0.015,0.50],[2780,60,0.051,0.17],[3720,60,0.043,0.14],[4930,60,0.034,0.20]]},
+    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.31,p:1.01,modes:[[850,10,0.015,0.35],[2780,60,0.060,0.12],[3720,60,0.050,0.10],[4930,60,0.040,0.14]]}]},
+  // Armour into your bags: a soft cloth/leather flump and a short rustle.
+  loot_cloth:{vol:6,rev:0.03,max:2,gap:0.08,jit:0.06,layers:[
+    {wave:'noise',fix:0.71,lp:700,lp1:250,fdur:0.08,dur:0.1,att:0.006,vol:0.7},
+    {wave:'noise',fix:0.71,bp:2600,q:0.8,dur:0.12,att:0.01,at:0.03,vol:0.12,trem:[35,0.8]}]},
+  // Weapon: a short steel "shing" and a clink.
+  loot_metal:{vol:3,rev:0.05,max:2,gap:0.08,jit:0.04,layers:[
+    {wave:'noise',bp:4500,bp1:6000,fdur:0.15,q:2,dur:0.16,att:0.01,vol:0.25},
+    {wave:'impulse',fix:0.21,hit:0.003,ring:0.25,modes:[[740,30,0.1,0.35],[3530,60,0.25,0.12],[4700,60,0.2,0.1]]}]},
+  // Off-hand (shield, totem, quiver): a hollow wooden knock with a sharp click.
+  loot_wood:{vol:8,rev:0.05,max:2,gap:0.08,jit:0.05,layers:[
+    {wave:'impulse',fix:0.31,hit:0.004,modes:[[380,10,0.1,0.5],[620,10,0.08,0.5],[1450,12,0.04,0.1]]},
+    {wave:'noise',fix:0.61,bp:3500,q:0.8,dur:0.015,vol:0.5}]},
+  // Ring or necklace: one small bright ding.
+  loot_jewel:{vol:1.8,rev:0.06,max:2,gap:0.08,jit:0.03,layers:[
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.4,modes:[[2093,80,0.35,0.1],[4186,80,0.3,0.15],[6272,80,0.18,0.08]]}]},
+  // Summon key: a little keyring jingle, lower than coins.
+  loot_key:{vol:1,rev:0.04,max:2,gap:0.08,jit:0.05,layers:[
+    {wave:'impulse',fix:0.51,hit:0.003,ring:0.2,modes:[[700,15,0.05,3],[960,15,0.04,2]]},
+    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.01,modes:[[1850,50,0.08,0.18],[4100,50,0.06,0.45]]},
+    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.06,p:1.1,modes:[[1850,50,0.07,0.15],[4100,50,0.05,0.36]]},
+    {wave:'impulse',fix:0.11,hit:0.002,ring:0.3,at:0.11,p:0.93,modes:[[1850,50,0.07,0.12],[4100,50,0.04,0.26]]}]},
+  // Enchant orb: a short glassy swell and a tink.
+  loot_orb:{vol:0.3,rev:0.08,max:2,gap:0.1,jit:0.03,layers:[
+    {wave:'sine',f0:659,dur:0.12,att:0.15,vol:0.3,vib:[6,15]},
+    {wave:'sine',f0:1319,dur:0.12,att:0.15,vol:0.06,vib:[6,15]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.8,at:0.16,modes:[[3136,80,0.25,0.3],[4186,80,0.18,0.2]]}]},
+  // Item crumbling into enchant dust: a soft sparkly crumble.
+  loot_dust:{vol:2.5,rev:0.06,max:1,gap:0.1,jit:0.05,layers:[
+    {wave:'noise',bp:1200,q:1,dur:0.2,att:0.01,vol:0.15,trem:[40,1]},
+    {wave:'noise',bp:4500,q:1,dur:0.25,att:0.01,vol:0.25,trem:[33,1]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.2,at:0.05,modes:[[3136,60,0.06,0.1]]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.2,at:0.12,modes:[[4186,60,0.06,0.08]]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.2,at:0.19,modes:[[3520,60,0.06,0.06]]}]},
+  // Blue (rare) drop, on top of the item sound: a rising three-note chime (C E G) with a bright sparkle on each note.
+  chime_blue:{vol:0.23,rev:0.08,max:1,gap:0.2,jit:0.01,layers:[
+    {wave:'sine',f0:523,dur:0.3,att:0.004,vol:0.3},{wave:'sine',f0:1047,dur:0.25,att:0.004,vol:0.22},{wave:'sine',f0:4186,dur:0.2,att:0.004,vol:0.36},
+    {wave:'sine',f0:659,dur:0.3,att:0.004,vol:0.3,at:0.08},{wave:'sine',f0:1319,dur:0.25,att:0.004,vol:0.22,at:0.08},{wave:'sine',f0:5274,dur:0.2,att:0.004,vol:0.36,at:0.08},
+    {wave:'sine',f0:784,dur:0.35,att:0.004,vol:0.3,at:0.16},{wave:'sine',f0:1568,dur:0.3,att:0.004,vol:0.22,at:0.16},{wave:'sine',f0:6272,dur:0.2,att:0.004,vol:0.18,at:0.16}]},
+  // Pink (named/boss) drop, the rarest sound: blue grown up, a longer rising arpeggio ending on a shimmering held note.
+  chime_pink:{vol:0.33,rev:0.1,max:1,gap:0.5,jit:0.01,layers:[
+    {wave:'sine',f0:523,dur:0.35,att:0.004,vol:0.3},{wave:'sine',f0:4186,dur:0.2,att:0.004,vol:0.25},
+    {wave:'sine',f0:659,dur:0.35,att:0.004,vol:0.3,at:0.09},{wave:'sine',f0:5274,dur:0.2,att:0.004,vol:0.25,at:0.09},
+    {wave:'sine',f0:784,dur:0.35,att:0.004,vol:0.3,at:0.18},{wave:'sine',f0:6272,dur:0.2,att:0.004,vol:0.25,at:0.18},
+    {wave:'sine',f0:1047,dur:0.4,att:0.004,vol:0.25,at:0.27},{wave:'sine',f0:4186,dur:0.25,att:0.004,vol:0.25,at:0.27},
+    {wave:'sine',f0:1319,dur:0.45,att:0.004,vol:0.25,at:0.36},{wave:'sine',f0:5274,dur:0.25,att:0.004,vol:0.25,at:0.36},
+    {wave:'sine',f0:1568,dur:0.8,att:0.004,vol:0.12,at:0.45},{wave:'sine',f0:1574,dur:0.8,att:0.004,vol:0.12,at:0.45},
+    {wave:'sine',f0:784,dur:0.8,att:0.004,vol:0.25,at:0.45},{wave:'sine',f0:6272,dur:0.6,att:0.004,vol:0.14,at:0.45},{wave:'sine',f0:6280,dur:0.6,att:0.004,vol:0.14,at:0.45}]}
 };
 // Other players' sounds (owner, Nov 29: faint when close is right): quieter, muffled, and only within range.
 const OTHERS={vol:0.25,lp:900,range:6*16};
@@ -214,3 +276,6 @@ const MOB_SFX={rat:{fam:'rat'},trat:{fam:'rat',p:0.95},crat:{fam:'rat',p:0.93},b
 const HURT_UNDER=0.55;
 const MOB_SFX_FAR=12*16; // noticing is heard at any distance, down to half volume this far away (12 tiles)
 const SFX_LIMIT=14; // at most this many sounds at once; extras are dropped, never queued
+// Loot (v0.286): which ping each gear slot plays (js/audio.js sfxLoot). Armour slots share the cloth flump.
+const LOOT_SFX={weapon:'loot_metal',offhand:'loot_wood',ring:'loot_jewel',neck:'loot_jewel',head:'loot_cloth',chest:'loot_cloth',legs:'loot_cloth',hands:'loot_cloth',feet:'loot_cloth'};
+const LOOT_GAP=0.09; // s between the coins, the item ping and the rarity chime, so each reads on its own

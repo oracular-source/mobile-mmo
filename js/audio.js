@@ -104,5 +104,20 @@ function sfxMob(m,what){const f=typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type];if
 // Monsters with no attack sound yet just play the thud.
 function sfxHurt(m){const f=m&&typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type];
   if(f&&SOUNDS['attack_'+f.fam]){sfxMob(m,'attack');sfx('hurt',{vol:HURT_UNDER})}else sfx('hurt')}
+// Loot (v0.286, owner Nov 29: by item type, rarity chime on top). Coins jingle on every kill that pays (a pile for chests
+// and selling); the best thing that dropped plays its own type ping (weapon, armour, off hand, jewellery, key, orb; dust
+// when the Wizard's Orb breaks it); a blue or pink adds a rising chime on top. Junk stays silent under the coins.
+// One ping per drop however much fell, so a big drop never piles up. ids = item ids, coin = copper received.
+const LOOT_RANK={named:6,rare:5,orb:4,key:3,uncommon:2,common:1,junk:0};
+function sfxLootKind(id){const it=ITEMS[id];if(!it||it.rar==='junk')return null;
+  if(it.slot&&typeof autoBreaks==='function'&&autoBreaks(id))return 'loot_dust';
+  if(it.rar==='orb')return 'loot_orb';if(it.rar==='key')return 'loot_key';return LOOT_SFX[it.slot]||null}
+function sfxLoot(ids,coin,pile){
+  if(coin>0)sfx(pile?'coins':'coin');
+  const best=(ids||[]).filter(id=>ITEMS[id]).sort((a,b)=>(LOOT_RANK[ITEMS[b].rar]||0)-(LOOT_RANK[ITEMS[a].rar]||0))[0];if(!best)return;
+  const k=sfxLootKind(best),r=ITEMS[best].rar,ch=r==='named'?'chime_pink':r==='rare'?'chime_blue':null,d=coin>0?LOOT_GAP:0;
+  if(k)setTimeout(()=>sfx(k),d*1000);
+  if(ch)setTimeout(()=>sfx(ch),(d+(k?LOOT_GAP:0))*1000);
+}
 // Wake on the first tap anywhere. Buttons stay silent (owner, Nov 29).
 document.addEventListener('pointerdown',()=>audioWake(),true);

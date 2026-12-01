@@ -187,7 +187,7 @@ function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the
   if(m.def.boss&&zoneId==='crypt'&&run.cryptT0!=null){const s=Math.round(time-run.cryptT0),mm=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');banner('Crypt cleared','in '+mm);log('Crypt cleared in '+mm+'.','#ffd27a');run.cryptT0=null}
   if(m.def.noxp){if(player.target===m)player.target=null;return}
   if(credit&&simState.climb){simState.climb.push({type:m.type,lv:m.lv,def:m.def,noLoot:!!m.noLoot})} // the climb sim pays it out after the fight (noxp mobs returned above)
-  else if(credit&&!m.noLoot){const coin=Math.floor(rr(0,3)+m.lv);if(coin>0){inv.copper+=coin;log('You receive '+coin+' copper.','#c9a227','loot')}rollLoot(m);saveInv();}
+  else if(credit&&!m.noLoot){const coin=Math.floor(rr(0,3)+m.lv);if(coin>0){inv.copper+=coin;log('You receive '+coin+' copper.','#c9a227','loot')}rollLoot(m,coin);saveInv();}
   if(player.target===m)player.target=null;
   levelUps();
   save();
@@ -511,10 +511,11 @@ function lootIds(m,zone,direct){
   if(zone!=='arena'){const orb=m.type==='malrec'||(boss?rng()<LOOT.orbNamed:m.def.rare?rng()<LOOT.orbRare:m.lv>=LOOT.orbMobLv&&rng()<LOOT.orbMob);if(orb)got.push('orb1')}
   return got;
 }
-function rollLoot(m){
+function rollLoot(m,coin){
   const got=lootIds(m,zoneId,false);
   got.forEach((id,i)=>giveItem(id,1,i,m.lv)); // gear carries the dropper's level (item levels, v0.214)
   lootPillar(m.x,m.y,got); // a column of light for a blue, a pink or an orb
+  if(!logMute)sfxLoot(got,coin); // sound (js/audio.js): coins, the best item's own ping, a chime for blue or pink
 }
 // Looks only: a column of light in the drop's colour where it fell (blue or pink), so a good drop reads as a moment.
 const PILLAR_RANK={named:3,rare:2,orb:1}; // the best drop sets the colour; an orb gets a shorter column of its own teal
@@ -533,7 +534,7 @@ function giveItem(id,n,k,lv,keep){
     log('Your orb breaks the '+it.name+' into '+d+' dust.',RAR.orb,'loot');floatText(player.x,player.y-30-(k||0)*8,'+'+d+' dust',RAR.orb);return true}
   let i=it.stack?inv.bags.findIndex(b=>b&&b.id===id):-1;
   if(i>=0)inv.bags[i].n+=n;
-  else{i=inv.bags.indexOf(null);if(i<0){log('Your bags are full. The '+it.name+' is left behind.','#ff8a80');banner('Bags full',it.name+' left behind','#ff8a80');return false}inv.bags[i]={id:id,n:n};if(it.slot&&lv)inv.bags[i].l=lv}
+  else{i=inv.bags.indexOf(null);if(i<0){sfx('nope');log('Your bags are full. The '+it.name+' is left behind.','#ff8a80');banner('Bags full',it.name+' left behind','#ff8a80');return false}inv.bags[i]={id:id,n:n};if(it.slot&&lv)inv.bags[i].l=lv}
   if((zoneId==='dun'||(curArea()&&curArea().instance))&&it.rar!=='junk'&&it.rar!=='key')run.loot.push(it.name);
   // Collection log: remember the first time each named or rare item reaches your bags (never during a sim, which borrows your character).
   if((it.rar==='named'||it.rar==='rare')&&!lootMem.got[id]&&!simState.busy){lootMem.got[id]=1;saveLoot();log('Journal: '+it.name+' added to your collection.','#ff9de2')}
