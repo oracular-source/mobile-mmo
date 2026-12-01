@@ -500,12 +500,13 @@ function rideCols(pim,I){if(pim._ride)return pim._ride;const off=pim.h-(pim.by||
   const rows=[];for(let r=I.crotch+1;r<I.feet;r++)rows.push(r);
   return pim._ride={trou:pick(rows.length?rows:[I.crotch+1]),boot:pick([I.feet]),hem:pick([I.crotch,I.crotch-1])}}
 function rideBit(G){let b=null;for(let y=0;y<14;y++)for(let x=G[y].length-1;x>0;x--)if(G[y][x]==='E')b=[x,y];return b} // the bit (iron) on the bridle
-function drawMounted(pim,moving){
-  if(RIDE_VIEW.ns){drawMountedNS(pim,moving,RIDE_VIEW.ns);return} // north/south view (rideView picks it)
-  const d=player.dir,i=moving?Math.floor(time*1000/HORSE_T.trot)%6:0,st=moving?'trot':'stand',G=HORSES.ridden[st][i];
-  const x0=Math.round(player.x)-17,yH=Math.round(player.y+1)-26,bob=moving?TROT_BY[(i+5)%6]:0;
-  drawHorse('ridden',[st,i],player.x,player.y+1,d);
-  const I=rideInfo(CLS),C=rideCols(pim,I),seat=yH+9+bob,off=pim.h-(pim.by||0)-18,top=I.crotch+off;
+// e (M1): who is riding, you or another player (multiplayer: they show mounted too); cls their class.
+function drawMounted(pim,moving,e,cls){e=e||player;cls=cls||CLS;const ns=rideState(e).ns;
+  if(ns){drawMountedNS(pim,moving,ns,e,cls);return} // north/south view (rideView picks it)
+  const d=e.dir,i=moving?Math.floor(time*1000/HORSE_T.trot)%6:0,st=moving?'trot':'stand',G=HORSES.ridden[st][i];
+  const x0=Math.round(e.x)-17,yH=Math.round(e.y+1)-26,bob=moving?TROT_BY[(i+5)%6]:0;
+  drawHorse('ridden',[st,i],e.x,e.y+1,d);
+  const I=rideInfo(cls),C=rideCols(pim,I),seat=yH+9+bob,off=pim.h-(pim.by||0)-18,top=I.crotch+off;
   const X=c=>d<0?x0+34-c:x0+c,px=(c,y,col)=>{lx.fillStyle=col;lx.fillRect(X(c),y,1,1)};
   // everything above the legs sits in the saddle (your middle column over the seat)
   if(top>0)lx.drawImage(d<0?pim.f:pim.c,0,0,pim.w,top,X(15)-(pim.w>>1),seat-top+1,pim.w,top);
@@ -524,10 +525,11 @@ function drawMounted(pim,moving){
 // Which way you're going is worked out from how your position changed, smoothed over a few frames so one odd step
 // doesn't flip it; tiny moves (pushed a pixel) are ignored. Fights and casts stay side-on.
 const RIDE_VIEW={x:null,y:null,vx:0,vy:0,ns:''};
-function rideView(moving){const R=RIDE_VIEW,dx=R.x===null?0:player.x-R.x,dy=R.y===null?0:player.y-R.y;R.x=player.x;R.y=player.y;
+const rideState=e=>!e||e===player?RIDE_VIEW:(e.rv||(e.rv={x:null,y:null,vx:0,vy:0,ns:''})); // another player's view is kept on them (M1)
+function rideView(moving,e){e=e||player;const R=rideState(e),dx=R.x===null?0:e.x-R.x,dy=R.y===null?0:e.y-R.y;R.x=e.x;R.y=e.y;
   if(Math.hypot(dx,dy)>12){R.vx=R.vy=0;return R.ns} // a teleport or zone change, not a step
   R.vx=R.vx*0.6+dx*0.4;R.vy=R.vy*0.6+dy*0.4;
-  if(inCombat()||player.cast||player.pose)return R.ns=''; // attacks and casts are drawn side-on
+  if(e===player?inCombat()||player.cast||player.pose:e.cast||e.pose)return R.ns=''; // attacks and casts are drawn side-on
   if(moving&&Math.hypot(R.vx,R.vy)>0.15)R.ns=nsView(R.ns,R.vx,R.vy);
   return R.ns}
 // The rider's back for the north view, made from your own picture (gear included), the way tools/horse_north.py
@@ -536,12 +538,12 @@ function rideView(moving){const R=RIDE_VIEW,dx=R.x===null?0:player.x-R.x,dy=R.y=
 const BACK_FACE={wizard:[[214,208,190]],rogue:[[163,42,52]],necro:[[176,138,224],[34,30,27]],enchanter:[[236,230,218],[192,156,255],[154,122,192]],shadowknight:[[255,59,48]],shaman:[[176,64,46],[228,220,203]]}; // beard, mask, hood shadow; Enchanter's pale mask, SK's red eyes, Shaman's warpaint
 const BACK_FRONT={wizard:[[214,208,190]],rogue:[[163,42,52]],necro:[[228,220,203]],paladin:[[201,162,39]]}; // beard, mask, clasp, emblem
 const BACK_HAIR={wizard:[180,174,158],paladin:[154,158,172],warrior:[110,74,42],shadowknight:[78,80,96],shaman:[138,112,86]}; // grey hair under the hat; the back of the steel helm; the Warrior's brown hair (the vote picked his red bandana)
-function riderBack(pim){if(pim._back)return pim._back;const w=pim.w,h=pim.h,off=pim.h-(pim.by||0)-18,S=pim.px,cx=(w-15)>>1;
+function riderBack(pim,cls){cls=cls||CLS;if(pim._back)return pim._back;const w=pim.w,h=pim.h,off=pim.h-(pim.by||0)-18,S=pim.px,cx=(w-15)>>1;
   const P=new Uint8ClampedArray(w*h*4);if(S)for(let y=0;y<h;y++)for(let x=0;x<w;x++)for(let k=0;k<4;k++)P[(y*w+x)*4+k]=S[(y*w+w-1-x)*4+k];
   const at=(x,y)=>x>=0&&y>=0&&x<w&&y<h?(y*w+x)*4:-1,op=(x,y)=>{const o=at(x,y);return o>=0&&P[o+3]>0},
     rgb=(x,y)=>{const o=at(x,y);return P[o]+','+P[o+1]+','+P[o+2]},set=(x,y,c)=>{const o=at(x,y);P[o]=c[0];P[o+1]=c[1];P[o+2]=c[2];P[o+3]=255},
     key=c=>c.join(','),SKIN={'217,167,124':1,'240,201,154':1},KK='11,10,15',
-    extra={};(BACK_FACE[CLS]||[]).forEach(c=>extra[key(c)]=1);
+    extra={};(BACK_FACE[cls]||[]).forEach(c=>extra[key(c)]=1);
   const face={},fk=(x,y)=>x+','+y;let x0=1e9,x1=-1,y0=1e9,y1=-1,any=false;
   // the face ends a few rows under the eyes, so arms and hands lower down never count as face (the Warrior's shoulders went red)
   let eyeY=-1;for(let y=0;y<h&&eyeY<0;y++)for(let x=0;x<w;x++)if(op(x,y)&&rgb(x,y)==='26,24,32'){eyeY=y;break}
@@ -551,7 +553,7 @@ function riderBack(pim){if(pim._back)return pim._back;const w=pim.w,h=pim.h,off=
   if(any){
     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++) // the dark inside of a hood, the outline round eyes and chin, inside the face box
       if(op(x,y)&&rgb(x,y)===KK&&op(x+1,y)&&op(x-1,y)&&op(x,y+1)&&op(x,y-1))face[fk(x,y)]=[x,y];
-    let hair=BACK_HAIR[CLS];
+    let hair=BACK_HAIR[cls];
     if(!hair){const v={};let best=null,bn=0;Object.keys(face).forEach(k=>{const [x,y]=face[k];[[1,0,2],[-1,0,2],[0,-1,1]].forEach(([dx,dy,wt])=>{const q=fk(x+dx,y+dy);
         if(!face[q]&&op(x+dx,y+dy)&&rgb(x+dx,y+dy)!==KK){const c=rgb(x+dx,y+dy);v[c]=(v[c]||0)+wt;if(v[c]>bn){bn=v[c];best=c}}})});
       hair=best?best.split(',').map(Number):[60,50,44]}
@@ -559,7 +561,7 @@ function riderBack(pim){if(pim._back)return pim._back;const w=pim.w,h=pim.h,off=
     Object.keys(face).forEach(k=>set(face[k][0],face[k][1],hair));
     for(let x=x0;x<=x1;x++){let n=0,mx=-1;Object.keys(face).forEach(k=>{if(face[k][0]===x){n++;mx=Math.max(mx,face[k][1])}});if(mx===y1&&n>1)set(x,y1,dk)} // the nape in shadow
     // front-only details below the face, covered by the colour beside them (a belt stays a belt); rare chest bits too
-    const drop={};(BACK_FRONT[CLS]||[]).forEach(c=>drop[key(c)]=1);const torso=[],cnt={};
+    const drop={};(BACK_FRONT[cls]||[]).forEach(c=>drop[key(c)]=1);const torso=[],cnt={};
     for(let x=3+cx;x<=11+cx;x++)for(let y=y1+1;y-off<=14&&y<h;y++)if(op(x,y)){torso.push([x,y]);const c=rgb(x,y);cnt[c]=(cnt[c]||0)+1}
     const bad={};torso.forEach(([x,y])=>{const c=rgb(x,y);if(drop[c]||(cnt[c]<=3&&!SKIN[c]&&c!==KK))bad[fk(x,y)]=[x,y]});
     const ok=(x,y)=>op(x,y)&&rgb(x,y)!==KK&&!drop[rgb(x,y)];
@@ -584,18 +586,18 @@ function rideLegs(x0,seat,I,C){const px=(c,y,col)=>{lx.fillStyle=col;lx.fillRect
     put(3,seat+n+2,boot);put(4,seat+n+2,boot)}); // the boot
   Object.keys(P).forEach(k=>{const [c,y]=k.split(',').map(Number);[[1,0],[-1,0],[0,1],[0,-1]].forEach(o=>{const q=(c+o[0])+','+(y+o[1]);if(!P[q]&&y+o[1]>seat)px(c+o[0],y+o[1],'#0b0a0f')})});
   Object.keys(P).forEach(k=>{const [c,y]=k.split(',').map(Number);px(c,y,P[k])})}
-function drawMountedNS(pim,moving,ns){
+function drawMountedNS(pim,moving,ns,e,cls){e=e||player;cls=cls||CLS;
   const i=moving?Math.floor(time*1000/HORSE_T.trot)%6:0,st=ns+(moving?'_trot':'_stand'),G=HORSES.ridden[st][i];
-  const x0=Math.round(player.x)-10,yH=Math.round(player.y+1)-26,bob=moving?TROT_BY[(i+5)%6]:0;
-  drawHorse('ridden',[st,i],player.x,player.y+1,1);
-  const I=rideInfo(CLS),C=rideCols(pim,I),off=pim.h-(pim.by||0)-18,top=I.crotch+off+1,rx=x0+10-(pim.w>>1); // rows down to the crotch sit in the saddle
+  const x0=Math.round(e.x)-10,yH=Math.round(e.y+1)-26,bob=moving?TROT_BY[(i+5)%6]:0;
+  drawHorse('ridden',[st,i],e.x,e.y+1,1);
+  const I=rideInfo(cls),C=rideCols(pim,I),off=pim.h-(pim.by||0)-18,top=I.crotch+off+1,rx=x0+10-(pim.w>>1); // rows down to the crotch sit in the saddle
   if(ns==='s'){const seat=yH+HORSE_NS.sSeat+bob; // facing you: body in the saddle, legs both sides, then the neck and head in front
     if(top>0)lx.drawImage(pim.c,0,0,pim.w,top,rx,seat-top+1,pim.w,top);
     rideLegs(x0,seat,I,C);
-    drawHorse('ridden',['s_front_'+(moving?'trot':'stand'),i],player.x,player.y+1,1)}
+    drawHorse('ridden',['s_front_'+(moving?'trot':'stand'),i],e.x,e.y+1,1)}
   else{const seat=yH+HORSE_NS.nSeat+bob; // going away: legs down the sides, then your back over the horse's neck
     rideLegs(x0,seat,I,C);
-    if(top>0)lx.drawImage(riderBack(pim),0,0,pim.w,top,rx,seat-top+1,pim.w,top)}}
+    if(top>0)lx.drawImage(riderBack(pim,cls),0,0,pim.w,top,rx,seat-top+1,pim.w,top)}}
 // Animation round (v0.211, owner OK'd all): the named moves play as cast frames (Bride's Wail, Pale Rat's call, Ironshell
 // tucking in); Old Scar's rend replaces every third bite. (Enemy big-hit gleam taken out, v0.217: physical attacks stay physical.)
 Object.keys(ROUND_FX.casts).forEach(k=>{MOB_CAST_IMG[k]=MOB_CAST_IMG[k]||{};Object.keys(ROUND_FX.casts[k]).forEach(n=>{const C=ROUND_FX.casts[k][n],f=p=>({im:mk(p.rows,C.pal),ax:p.ax,by:p.by});MOB_CAST_IMG[k][n]={h:C.h.map(f),r:C.r.map(f),rt:C.rt}})});
@@ -823,9 +825,9 @@ function render(){
       const pp=player.sit?null:player.fd>0?(P0&&P0.fdl?playerPose(pim)||monkLie(player,P0):null):playerPose(pim),wf=walkFrame(pim,player.walk,moving&&!player.sit);
       const lo=pp&&leapOff(player)||{dx:0,dy:0}; // a Monk's leap: drawn back toward where he jumped from for its first frames
       // Shadow under the feet: the feet column measured from the standing picture, mirrored when facing left.
-      const fo=pim&&pim.fo||0;if(dev.mount&&!player.sit)shadow(player.x,player.y,rideView(moving)?9:14); /* narrower from the front or back */else shadow(Math.round(player.x)+lo.dx+(player.dir<0?-fo:fo),player.y+lo.dy,5);
+      const fo=pim&&pim.fo||0;if(riding()&&!player.sit)shadow(player.x,player.y,rideView(moving)?9:14); /* narrower from the front or back */else shadow(Math.round(player.x)+lo.dx+(player.dir<0?-fo:fo),player.y+lo.dy,5);
       if(hidden())lx.globalAlpha=0.4; // hidden Rogue draws see-through
-      if(dev.mount&&!player.sit&&!(player.fd>0)){drawMounted(pim,moving);lx.globalAlpha=1}
+      if(riding()&&!player.sit&&!(player.fd>0)){drawMounted(pim,moving);lx.globalAlpha=1}
       else if(pp)drawPose(moving&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,player.x+lo.dx,player.y+1+lo.dy,player.dir); // attack or cast pose (js/anim.js); legs keep walking
       else drawSprite(wf.im,player.x,player.y+1,player.dir,wf.bob,player.sit||player.fd>0);
       lx.globalAlpha=1;
@@ -864,6 +866,8 @@ function render(){
     // Your partner: their class's look and weapon, walking or sitting, a glow while they cast (multiplayer step 1, js/net.js).
     if(e.net&&e.dead){deathDraw(e,peerImg(e));return} // another player down: the same fall, lying until they respawn
     if(e.net){const im=peerImg(e),wf=walkFrame(im,e.walk,e.moving&&!e.sit),fo=im&&im.fo||0;
+      // On their horse (M1): the same riding pictures as yours, their class and gear; their own front/back view.
+      if(e.mt&&!e.sit&&!e.fd){shadow(e.x,e.y,rideView(e.moving,e)?9:14);if(net.quiet||e.quiet)lx.globalAlpha=0.5;drawMounted(im,e.moving,e,e.cls);lx.globalAlpha=1;e.castTip=e.atkTip=null;e.boltTip={x:Math.round(e.x)+e.dir*6,y:Math.round(e.y)-16};return}
       shadow(Math.round(e.x)+(e.dir<0?-fo:fo),e.y,5);if(net.quiet||e.quiet)lx.globalAlpha=0.5;
       const P0=im&&im.poses;if(e.fd)e.fdWas=1;else if(e.fdWas){e.fdWas=0;if(!e.dead)monkRise(e,P0,e.fdRise)} // a Monk's Feign Death: lying, then up (js/anim.js)
       const pp=e.sit?null:e.fd&&P0&&P0.fdl?peerPose(e,im)||monkLie(e,P0):peerPose(e,im),mv=e.moving&&!e.sit; // their attack or cast pose (v0.172), legs keep walking
@@ -942,6 +946,7 @@ function render(){
   pillars.forEach(p=>{const f=Math.min(1,p.t*4)*Math.max(0,1-p.t/p.life),x=Math.round(p.x),y=Math.round(p.y),h=44+Math.round(6*Math.sin(p.t*3));
     lx.globalAlpha=0.35*f;lx.fillStyle=p.col;lx.fillRect(x-3,y-h,7,h);lx.globalAlpha=0.9*f;lx.fillRect(x-1,y-h-4,3,h+4);lx.globalAlpha=1});
   parts.forEach(p=>{lx.fillStyle=p.col;lx.fillRect(Math.round(p.x),Math.round(p.y),1,1)});
+  horsePuffDraw(); // a horse appearing or leaving in a dust puff (js/mount.js)
   fxDraw(); // slashes, sinking bodies, the Skeleton King's bone (js/anim.js)
   lx.restore();
   // v0.71: def.glow = a named that carries its own cold light (the Drowned Prior's lantern; without it he melted into his
@@ -986,7 +991,7 @@ function render(){
   if(t&&!t.dead&&!FILMING&&settings.mobNames!==false){ // Settings → Display can hide it too (owner, Nov 28)
     const sx=(t.x-camX)*S,sy=(t.y-(IMG[t.def.img].h)-6-camY)*S;cx.font='600 '+Math.round(10*td)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*td;cx.strokeStyle='#000';cx.strokeText(cap(t.def.name),sx,sy);cx.fillStyle=con(t.lv);cx.fillText(cap(t.def.name),sx,sy)}
   // Your partner's name over their head, with a thin health bar and their cast bar (multiplayer step 1).
-  peersHere().forEach(r=>{const pk=player.allyId===r.id,sx=(r.x-camX)*S,sy=(r.y-24-camY)*S,w=26*td,h=3*td;
+  peersHere().forEach(r=>{const pk=player.allyId===r.id,sx=(r.x-camX)*S,sy=(r.y-(r.mt&&!r.sit?36:24)-camY)*S,w=26*td,h=3*td;
     cx.font='600 '+Math.round(10*td)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*td;cx.strokeStyle='#000';const nm=(pk?'+ ':'')+r.name;cx.strokeText(nm,sx,sy);cx.fillStyle=pk?'#ffd27a':'#9fd8ff';cx.fillText(nm,sx,sy); // gold with a + while picked for your heals
     if(r.souls&&r.souls.length)peerSoulMark(sx+cx.measureText(nm).width/2+3*td,sy,td); // they have XP waiting in a soul (js/anim.js)
     cx.fillStyle='#000';cx.fillRect(sx-w/2-td,sy+6*td-td,w+2*td,h+2*td);cx.fillStyle='#3a1418';cx.fillRect(sx-w/2,sy+6*td,w,h);cx.fillStyle='#d8433e';cx.fillRect(sx-w/2,sy+6*td,w*Math.max(0,Math.min(1,r.hp/r.mhp)),h);
@@ -1075,10 +1080,11 @@ function ui(){
   // Your partner's row (multiplayer): health, and whether your heals go to them. Tapping it picks them (js/ui.js).
   // Other players' rows (multiplayer): health, and whether your heals go to them. Tapping one picks them (js/ui.js).
   {const row=$('partyrow'),ids=net.state==='on'?[...peers.keys()]:[],key=ids.join(',');
-    if(row.dataset.k!==key){row.dataset.k=key;row.innerHTML=ids.map(id=>'<div class="prow" data-id="'+id+'"><div class="row"><span class="pnm"></span><span class="pst"></span></div><div class="bar pbar"><i style="background:#d8433e"></i></div></div>').join('');row.style.display=ids.length?'block':'none'}
+    if(row.dataset.k!==key){row.dataset.k=key;row.innerHTML=ids.map(id=>'<div class="prow" data-id="'+id+'"><div class="row"><span class="pnm"></span><span class="pst"></span></div><div class="bar pbar"><i style="background:#d8433e"></i></div><button class="pjump" data-id="'+id+'" style="display:none"></button></div>').join('');row.style.display=ids.length?'block':'none'}
     row.querySelectorAll('.prow').forEach(el=>{const r=peers.get(el.dataset.id);if(!r)return;const here=peerHere(r),pk=player.allyId===r.id,nm=r.name+(r.lv?' · Lv '+r.lv:''),fl=player.follow===r.id,st=(r.dead?'down':!here?'away':pk?'+ healing':'')+(fl?(r.dead||!here||pk?' ›':'› following'):'');
       const a=el.querySelector('.pnm'),b=el.querySelector('.pst');if(a.textContent!==nm)a.textContent=nm;if(b.textContent!==st)b.textContent=st;
-      el.querySelector('i').style.width=(r.dead?0:Math.max(0,Math.min(100,100*r.hp/(r.mhp||1))))+'%';el.classList.toggle('picked',pk)})}
+      el.querySelector('i').style.width=(r.dead?0:Math.max(0,Math.min(100,100*r.hp/(r.mhp||1))))+'%';el.classList.toggle('picked',pk);
+      const jb=el.querySelector('.pjump'),jo=!!jumpFor(r.id),jt=jo?'Go to '+r.name:'';if(jb){const ds=jo?'block':'none';if(jb.style.display!==ds)jb.style.display=ds;if(jb.textContent!==jt)jb.textContent=jt;if(jo)jb.classList.toggle('off',!!jumpWhy(r.id))}})} // teammate jump (testing, js/net.js)
   ['bpetatk','bpetback'].forEach(id=>{const b=$(id);if(b)b.style.display=pet&&!player.dead?'flex':'none'});
   petPickDraw(); // pet bar: portraits to pick one pet when two or more are out (js/ui.js)
   const bb0=$('bpetback');if(bb0)bb0.classList.toggle('held',!!petsOrdered().some(q=>q.hold));

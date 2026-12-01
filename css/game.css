@@ -430,3 +430,11 @@ ul.keys{list-style:none;padding:0;margin:4px 0 6px;font-size:12px}ul.keys li{mar
 .finfo{display:inline-block;margin-left:6px;padding:1px 6px;border:1px solid #8a8a8a;font-size:10px;color:#cfcfcf;font-weight:400;cursor:pointer}
 .fork .finfo{align-self:flex-start;margin:3px 0 0}
 .spellcard{background:#262626}
+/* Teammate jump (testing, js/net.js): a line at the top with a button; never pauses. Greyed (.off) in a fight. */
+#jumpbar{position:fixed;left:calc(env(safe-area-inset-left) + 6px);top:calc(env(safe-area-inset-top) + 162px);z-index:59;background:rgba(30,40,52,.94);border:1px solid #5f8aa8;color:#e8e2d0;font:12px ui-monospace,Menlo,monospace;padding:6px 8px;display:none;gap:8px;align-items:center;max-width:calc(100vw - 112px);box-sizing:border-box;border-radius:3px;pointer-events:auto} /* left of the minimap's column */
+#jumpbar .jtxt{line-height:15px}
+#jumpbar button{font:inherit;background:#2c3f50;color:#9fd8ff;border:1px solid #7fb4d8;padding:5px 9px;border-radius:3px;white-space:nowrap}
+#jumpbar button.jx{color:#e8e2d0;border-color:#8a8a92;background:#3a3a40}
+#jumpbar button.off,.pjump.off{color:#8a8a8a;border-color:#555;background:#2a2a2a}
+.pjump{margin-top:3px;width:100%;font:inherit;font-size:10px;background:#2c3f50;color:#9fd8ff;border:1px solid #7fb4d8;border-radius:3px;padding:2px 4px}
+.netjump{color:#9fd8ff}

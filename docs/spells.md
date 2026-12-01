@@ -190,10 +190,10 @@ Rules for every ability (from the code, not repeated below):
 | Dread | fear | 3 | 10→19 | 0 | 20→12 | 5 | 6→9.6 | — | 6.6s | 8.1s | 9.6s |
 | Feign Death | feign | 6 | 8→12 | 0 | 60→35 | — | — | — | — | — | — |
 | Mend Bones | petheal | 8 | 17→24 | 1 | 10→6 | — | — | — | — | 90–110 | 126–154 |
-| Raise Bones → **Bone Pair** | pet | 10 | 29→36 | 3 | 21→15 | — | — | — | — | 102 hp, 10–14/1.8s | 144 hp, 14–20/1.8s |
+| Raise Bones → **Bone Pair** | pet | 10 | 29→36 | 3 | 21→15 | — | — | — | — | 102 hp, 10–16/1.8s | 144 hp, 15–22/1.8s |
 | Raise Bones → **Bone Knight** | pet | 10 | 29→36 | 3 | 21→15 | — | — | — | — | 255 hp, 15–23/1.8s | 360 hp, 22–33/1.8s |
 | Siphon Plague → **Leaping Plague** | dot | 12 | 19→22 | 0 | 5 | 5 | 23.5→25 | — | — | — | 34–41/tick ×8 ≈299 |
-| Siphon Plague → **Twin Plague** | dot | 12 | 19→22 | 0 | 5 | 5 | 23.5→25 | — | — | — | 24–30/tick ×8 ≈218 |
+| Siphon Plague → **Twin Plague** | dot | 12 | 19→22 | 0 | 5 | 5 | 23.5→25 | — | — | — | 27–33/tick ×8 ≈238 |
 | Lifetap → **Bone Tap** | lifetap | 14 | 14 | 0 | — | 5 | — | — | — | — | 36–48 |
 | Lifetap → **Twin Tap** | lifetap | 14 | 14 | 0 | — | 5 | — | — | — | — | 36–48 |
 
@@ -363,7 +363,7 @@ Rules for every ability (from the code, not repeated below):
 | Taunt | taunt | 5 | 0 | 0 | 8→6 | 2.5 | — | — | — | — | — |
 | Consecrate | ground | 6 | 21→34 | 0 | 30→20 | — | 15 | — | — | 7–9/tick ×15 ≈117 (undead) + heal 8/tick | 12–15/tick ×15 ≈207 (undead) + heal 14/tick |
 | Divine Strike | cleave | 8 | 10→14 | 0 | 10→6 | — | — | — | — | 30–40 each | 42–56 each |
-| Consecrate → **Sanctuary** | ground | 10 | 27→34 | 0 | 26→20 | — | 15 | — | — | 7–9/tick ×15 ≈117 (undead) + heal 12/tick | 12–15/tick ×15 ≈207 (undead) + heal 22/tick |
+| Consecrate → **Sanctuary** | ground | 10 | 27→34 | 0 | 26→20 | — | 15 | — | — | 7–9/tick ×15 ≈117 + heal 12/tick | 12–15/tick ×15 ≈207 + heal 22/tick |
 | Consecrate → **Wide Consecrate** | ground | 10 | 27→34 | 0 | 26→20 | — | 15 | — | — | 7–8/tick ×15 ≈111 + heal 6/tick | 12–14/tick ×15 ≈194 + heal 11/tick |
 | Taunt → **Challenge** | taunt | 12 | 0 | 0 | 6.6→6 | 2.5 | — | — | — | — | — |
 | Taunt → **Rebuke** | taunt | 12 | 0 | 0 | 6.6→6 | 2.5 | — | — | — | — | — |

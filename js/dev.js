@@ -26,6 +26,9 @@ function devAct(a){
   else if(a==='wpns'){Object.keys(ITEMS).filter(id=>ITEMS[id].slot==='weapon'&&forMe(id)).sort((x,y)=>(ITEMS[x].look||0)-(ITEMS[y].look||0)).forEach((id,i)=>giveItem(id,1,i));saveInv()}
   else if(a==='rare'){giveItem(pick(RARES));saveInv()}
   else if(a==='boss'){giveItem(pick(BOSS1));saveInv()}
+  else if(a==='malrecdone'){lootMem.first.malrec=1;saveLoot();log('Dev: Malrec counts as killed: the wizard will sell you the horse.','#ff8a80')}
+  else if(a==='horsereset'){horseOff('quiet');horse.own=0;saveHorse();mountBtnSync();log('Dev: you no longer own a horse.','#ff8a80')}
+  else if(a==='copper5k'){inv.copper+=5000;saveInv();log('Dev: +5000 copper.','#ff8a80')}
   else if(a==='copper'){inv.copper+=500;saveInv();log('Dev: +500 copper.','#ff8a80')}
   else if(a==='orbs'){giveItem('orb1',5);saveInv();log('Dev: +5 Enchant Orbs.','#ff8a80')}
   else if(a==='gate'){if(zoneId!=='over')enterZone('over');player.x=3.5*T;player.y=15*T+8;if(pet){pet.x=player.x;pet.y=player.y}}
@@ -89,7 +92,7 @@ function renderDev(){
       '<p class="hint" style="margin:8px 0 4px">Spawn a test fight:</p>'+g(...SIM_FIGHTS.map(f=>b('sp-'+f.id,f.name.replace(' (armored)','').replace(' (lvl 7)',''))))+
       '<div id="simout" class="simout">'+(!BOTS[CLS]?'No playbook bot for '+C.name+' yet.':simState.lastPace&&simState.lastPace.cls===CLS&&(!simState.last||simState.lastPaceAt>simState.lastAt)?paceSummary(simState.lastPace):simState.last&&simState.last.cls===CLS?'<p><b>'+simSummary(simState.last)+'</b></p>'+simTable(simState.last,true):'Mobs spawn at your level. The sim fights each one '+SIM_SEEDS+' times at every level from 1 to 10, the Skeleton King from level 6 (a few minutes).')+'</div>')+
     sec('look','Look and galleries',g(b('old','Old look'),b('skin','Default skin'))+'<p class="hint" style="margin:8px 0 0">Classes</p><div id="skingal" class="skingal"></div><p class="hint" style="margin:8px 0 0">Monsters</p><div id="mobgal" class="skingal"></div>')+
-    sec('world','World',g(b('grp2',partyN>1?'Group of '+partyN+' (tap: '+({1:2,2:4,4:8}[partyN]||1)+')':'Group of 2'),b('gnaw','Spawn Gnawbone'),b('keys','Summon keys'),b('rarespawn','Rare here'),b('mark','Map marker'),b('unmark','Clear markers'),b('qnext','Finish quest step'),b('wipe',devAct.armed?'Tap again to wipe':'Wipe all saves')));
+    sec('world','World',g(b('grp2',partyN>1?'Group of '+partyN+' (tap: '+({1:2,2:4,4:8}[partyN]||1)+')':'Group of 2'),b('gnaw','Spawn Gnawbone'),b('keys','Summon keys'),b('rarespawn','Rare here'),b('mark','Map marker'),b('unmark','Clear markers'),b('qnext','Finish quest step'),b('malrecdone','Malrec killed (horse)'),b('horsereset','Forget my horse'),b('copper5k','+5000 copper'),b('wipe',devAct.armed?'Tap again to wipe':'Wipe all saves')));
   // Every class in rags (gear tier 0) side by side, so colours can be compared on the phone.
   $('skingal').innerHTML=Object.keys(RAGS).map(id=>{const im=mkRags(id);return '<figure><img src="'+im.c.toDataURL()+'" alt=""><figcaption>'+(CLASSES[id]?CLASSES[id].name:id[0].toUpperCase()+id.slice(1).replace('knight',' Knight'))+'</figcaption></figure>'}).join('');
   // Every monster type as it draws in the game (list and status in docs/monsters.md).
@@ -97,7 +100,6 @@ function renderDev(){
 }
 // DEV mount (v0.211, owner Nov 28): ride a horse on any class, anywhere (dungeons too), 1.6x speed. A button sits
 // beside DEV so it's one tap, no menu. Dev only: the real mount rules (earned, auto-mount, off when hit, no dungeons) come later.
-function toggleMount(){dev.mount=!dev.mount;player.sit=false;const b=$('mountbtn');if(b)b.classList.toggle('active',dev.mount);log('Dev: '+(dev.mount?'mounted.':'dismounted.'),'#ff8a80')}
-if(dev.on){const mb=$('mountbtn');if(mb){mb.style.display='block';mb.addEventListener('click',toggleMount);
-    setInterval(()=>{const db=$('devbtn');if(db)mb.style.top=getComputedStyle(db).top},300)} // keep it level with DEV (DEV moves with the safe area and layout)
+function toggleMount(){if(!dev.mount&&horse.on)horseOff('quiet');dev.mount=!dev.mount;player.sit=false;const b=$('mountbtn');if(b)b.classList.toggle('active',riding());log('Dev: '+(dev.mount?'mounted.':'dismounted.'),'#ff8a80')}
+if(dev.on){ // the Mount button beside DEV is wired in js/mount.js (your own horse once bought, else this DEV mount)
   $('devbtn').style.display='block';$('devbtn').addEventListener('click',()=>{renderDev();openModal('devUI')});$('devbox').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.sec)devOpen[d.dataset.sec]=d.open},true);$('devbox').addEventListener('click',e=>{const b=e.target.closest('button[data-dev]');if(b)devAct(b.dataset.dev)});}

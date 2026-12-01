@@ -367,7 +367,7 @@ const pd=pet.dmg*rr(ROLL.pet[0],ROLL.pet[1])*(pet.firstHit||1)*petMult();pet.fir
     pet.hp=Math.min(pet.maxhp,pet.hp+pet.maxhp*0.02*dt);}
   if(dist(pet,player)>240){pet.x=player.x;pet.y=player.y;pet.target=null;}
 }
-function respawnPlayer(){const A=curArea();if(A){player.x=A.start.x;player.y=A.start.y}else if(zoneId==='dun'){player.x=DUN.start.x;player.y=DUN.start.y}else if(zoneId==='arena'){player.x=ARENA.start.x;player.y=ARENA.start.y}else{player.x=3.5*T;player.y=15*T+8}player.hp=Math.round(maxHP(player.lvl)*0.5);player.mp=Math.round(maxMP(player.lvl)*0.5);player.dead=0;player.held=0;player.stunT=0;arriveSafe();log(A&&A.wake?A.wake:zoneId==='dun'||zoneId==='crypt'?'You wake at the foot of the crypt stairs.':zoneId==='gy'?'You wake by the graveyard gate.':zoneId==='cross'?'You wake on the road by Town 1.':zoneId==='tunnel'?'You wake under the sinkhole.':'You return to the Gate Road.','#9aa')}
+function respawnPlayer(){const A=curArea();if(A){player.x=A.start.x;player.y=A.start.y}else if(zoneId==='dun'){player.x=DUN.start.x;player.y=DUN.start.y}else if(zoneId==='arena'){player.x=ARENA.start.x;player.y=ARENA.start.y}else{player.x=3.5*T;player.y=15*T+8}player.hp=Math.round(maxHP(player.lvl)*0.5);player.mp=Math.round(maxMP(player.lvl)*0.5);player.dead=0;player.held=0;player.stunT=0;arriveSafe();netRespawned();log(A&&A.wake?A.wake:zoneId==='dun'||zoneId==='crypt'?'You wake at the foot of the crypt stairs.':zoneId==='gy'?'You wake by the graveyard gate.':zoneId==='cross'?'You wake on the road by Town 1.':zoneId==='tunnel'?'You wake under the sinkhole.':'You return to the Gate Road.','#9aa')}
 
 /* ---------- Death souls (owner, Nov 29) ----------
    Dying costs SOUL_XP (5%) of the current level's XP need, but never more than the XP you have into the level: you never
@@ -550,6 +550,7 @@ function giveItem(id,n,k,lv,keep){
 // Returns true if the spell started. "quiet" skips spam messages during hold-to-repeat.
 function cast(a,quiet){
   if(!a||player.dead)return false;
+  if(horse.on)horseOff('cast'); // no mounted combat (M1): any spell or attack gets you off your horse first
   if(player.stunT>0){if(!quiet)log('You are stunned!','#ffd27a');return false} // the Bellringer's Toll (v0.63)
   if(player.lvl<a.lvl){if(!quiet)log(a.name+' unlocks at level '+a.lvl+'.','#9aa');return false}
   // Bard: tapping a song that's playing stops it right away (no cost, no wait).

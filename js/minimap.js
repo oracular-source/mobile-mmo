@@ -150,12 +150,13 @@ const MM_ICON={
   fire:  ['..#..','.##..','.###.','#####','.###.'],   // flame: campfire
   skull: ['.###.','#####','#o#o#','.###.','.#.#.'],   // named
   chest: ['#####','#ooo#','#####','##o##','#####'],  // hidden chest
-  mark:  ['..#..','.###.','##o##','.###.','..#..']};  // marker (a quest goal later): a diamond
-const MM_ICOL={exit:'#7dffa6',town:'#e8e2d0',door:'#c8a0ff',fire:'#ffb347',skull:'#ff6b6b',chest:'#ffd27a',mark:'#ffe14d'};
+  mark:  ['..#..','.###.','##o##','.###.','..#..'],  // marker (a quest goal later): a diamond
+  soul:  ['.###.','#o#o#','#####','#####','#.#.#']};  // another player's soul (teammate jump, js/net.js jumpSoulPins): a little ghost
+const MM_ICOL={exit:'#7dffa6',town:'#e8e2d0',door:'#c8a0ff',fire:'#ffb347',skull:'#ff6b6b',chest:'#ffd27a',mark:'#ffe14d',soul:'#b0d8ff'};
 // Pin size (v0.61.1, owner): Small (default), Medium or Large, picked on the map's corner or in Settings → Display.
 const MM_PINS={S:1,M:1.5,L:2},mmPinMul=()=>MM_PINS[settings.pins]||1;
-const MM_WHAT={exit:'Way out',town:'Way out',door:'Way down',fire:'Rest spot',skull:'Named',chest:'Hidden chest',mark:'Marker'};
-function mmIconOf(p){if(p.mark)return'mark';if(p.name==='Hidden chest')return'chest';if(/^Town/.test(p.name))return'town';
+const MM_WHAT={exit:'Way out',town:'Way out',door:'Way down',fire:'Rest spot',skull:'Named',chest:'Hidden chest',mark:'Marker',soul:'Soul of a player with you'};
+function mmIconOf(p){if(p.soul)return'soul';if(p.mark)return'mark';if(p.name==='Hidden chest')return'chest';if(/^Town/.test(p.name))return'town';
   return{exit:'exit',dun:'door',camp:'fire',boss:'skull'}[p.k]||'fire'}
 function mmIcon(g,cx,cy,name,u,rot,col){ // col: optional colour (markers bring their own)
   const G=MM_ICON[name],N=G.length,on=[],hole=[];
@@ -172,7 +173,7 @@ function mmIcon(g,cx,cy,name,u,rot,col){ // col: optional colour (markers bring 
    the edge) and on the full map. Empty for now: quests will fill it later. Not saved: quests will rebuild it. */
 const mapMarks=[];
 // Markers in one area, shaped like pins so the same drawing and tap code handles them.
-const mmMarksIn=id=>mapMarks.filter(m=>m.area===id).map(m=>({x:m.x,y:m.y,name:m.label||'Marker',col:m.col,mark:true,found:true}));
+const mmMarksIn=id=>mapMarks.filter(m=>m.area===id).map(m=>({x:m.x,y:m.y,name:m.label||'Marker',col:m.col,mark:true,found:true})).concat(jumpSoulPins(id)); // + other players' souls (js/net.js)
 // Which way an exit points: toward the nearest edge of the area (exits sit on or near an edge).
 function mmExitRot(Z,p){const d=[Z.w-1-p.x,Z.h-1-p.y,p.x,p.y];return d.indexOf(Math.min(...d))}
 const mmEl=$('mm'),mmg=mmEl.getContext('2d');

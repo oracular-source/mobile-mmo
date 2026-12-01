@@ -1,5 +1,37 @@
 # Sim results
 
+## Final balance pass, round 2 (B1, Nov 30, Code helper)
+**Gnawbone's rats.** Math: his rats came out at level 4 with 120 health each (four of them = 480, more than Gnawbone's own ~345 after armor), running 42 vs your 34. A level 5 Wizard's Frost Bolt does ~20, the Druid's Thornlash ~23, the Ranger's Shoot ~21: about 6 hits a rat, ~24 for all four, roughly the Wizard's whole mana bar (115) before touching Gnawbone. Options: (1) frail rats, 0.4x health (48: two or three spells each), same speed, count and timing; (2) slower rats (36): kiting works again, so the rats stop mattering; (3) one rat per squeal instead of two; (4) later squeals (50% / 20%). **Picked (1):** you still have to turn and kill them (they outrun you and bite as hard), it just doesn't drain the bar. New add field `hpX` (js/world.js namedAdds; net.js mobScale keeps it). Group count scaling (`BOSS_ADDS`) unchanged.
+
+Gnawbone, 10 seeds (`runSim` fight `gnaw`), wins before -> after:
+
+| Class | Level 5 | Level 6 |
+| --- | --- | --- |
+| Wizard | 0 -> 6 | 3 -> 9 |
+| Druid | 0 -> 8 | 10 -> 10 |
+| Ranger | 1 -> 7 | 5 -> 10 |
+| Shaman | 7 -> 10 | 10 -> 10 |
+| Magician | 3 -> 10 | 9 -> 10 |
+| Warrior | 0 -> 3 | 10 -> 10 |
+| Rogue | n/a -> 2 | n/a -> 2 |
+| Cleric | n/a -> 0 | n/a -> 4 |
+| Bard | n/a -> 10 | n/a -> 10 |
+
+Melee still has to work for it (Warrior 3/10 at 5, Rogue 2/10, Cleric 4/10 at 6).
+
+**Wizard pace.** Geared climb side A, one seed: Wizard 3.9 h; the other classes in the same run: Rogue 3.6, Enchanter 4.1, Necro 4.1, Druid 4.2, Paladin 4.3, Shaman 4.4, Warrior 4.6, Ranger 4.7, Cleric 5.3 (median ~4.25). The Wizard sits ~8% under the median, within ~10%, and Rogue side A is faster: no change (Freeze interrupting casts is in already).
+
+**Level 10+ picks** (`tools/dungeon.py --kit --mix ...`, one seed, minutes in the monastery):
+
+| Picks (10/12/14) | Before | After |
+| --- | --- | --- |
+| Paladin AAA / AAB / ABB (Sanctuary) | 7.2 / 7.4 / 7.1 | 6.1 / 6.1 / 6.3 |
+| Paladin BBB / BAA / BAB (Wide) | 5.8 / 5.9 / 5.8 | 5.8 / 5.9 / 5.8 |
+| Necro AAA / AAB / ABB (Bone Pair) | 6.9 / 6.2 / 7.2 | 6.5 / 6.0 / 6.3 |
+| Necro BBB / BAA / BAB (Bone Knight) | 6.6 / 6.0 / 6.1 | 6.5 / 6.0 / 6.1 |
+
+Changes: Sanctuary now burns any mob in its small circle (`all:1`, base damage); in the monastery (cultists, not undead) it did no damage at all, which is why number tweaks to its heal never moved it. Bone Pair skeletons damage [1.9, 1] -> [2.1, 1.1]; Twin Plague [3.2, 1.6] -> [3.5, 1.75] a copy. Everything now within ~8%. No deaths anywhere.
+
 ## Death souls: what a death costs (Nov 29, Art chat helper)
 
 Dying now costs 5% of the current level's XP need (never below the start of the level; free through level 5), held in your

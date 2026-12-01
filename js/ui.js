@@ -365,7 +365,9 @@ function renderSettings(){
        ['Click','target an enemy, talk, use (like a tap)'],['Click and drag','steer (Movement: Joystick or Hold)'],
        ['Mouse wheel','zoom in and out'],['C','character and bags'],['M','map'],['Z','sit / stand'],['Esc','close a window, or drop your target']]
       .map(([k,v])=>'<li><b>'+k+'</b> '+v+'</li>').join('')+'</ul><p class="hint">Want to click the ground to walk? Set Movement to Tap to walk.</p>'+spellKeysHTML():'')+
+    (typeof TEST_JUMP!=='undefined'&&TEST_JUMP.on?grp('Testing')+seg('Teammate jump (testing)','teamJump',[['true','On'],['false','Off']])+'<p class="hint">When a player with you dies and wakes at the safe spot, a button lets you jump to them. Comes out before release.</p>':'')+
     grp('Game')+
+    (horse.own||dev.on?seg('Auto-mount (out of fights)','autoMount',[['true','On'],['false','Off']]):'')+ // M1: climb on your horse by yourself after a few calm seconds
     '<button class="go" id="chgcls" style="margin:2px 0 6px">Change class</button>'+
     // v0.73: copy saved crash reports to send to Claude (js/crash.js).
     '<button class="go" id="crashbtn" style="margin:2px 0 6px">Copy crash report'+(crashList().length?' ('+crashList().length+' saved)':' (none)')+'</button>'+
@@ -490,7 +492,7 @@ $('barr').addEventListener('click',()=>{$('menuUI').classList.remove('show');set
   const show=e=>{const f=e.target.closest&&e.target.closest('.fx');if(!f)return;e.stopPropagation();const r=f.getBoundingClientRect(),v=$('view').getBoundingClientRect();
     tip.textContent=f.dataset.n;tip.style.display='block';tip.style.left=Math.max(2,Math.min(v.width-tip.offsetWidth-2,r.left-v.left))+'px';tip.style.top=(r.bottom-v.top+3)+'px';clearTimeout(tt);tt=setTimeout(()=>tip.style.display='none',1500)};
   ['buffbar','tfx'].forEach(id=>{$(id).addEventListener('pointerdown',show);$(id).addEventListener('click',e=>{if(e.target.closest('.fx'))e.stopPropagation()})})}
-$('partyrow').addEventListener('click',e=>{e.stopPropagation();const el=e.target.closest('.prow'),p=el&&peers.get(el.dataset.id);if(!p)return;if(peerHere(p))allyToggle(p.id);else log(p.name+(p.dead?' is down.':' is not in this area.'),'#9aa')}); // multiplayer: pick a player for heals
+$('partyrow').addEventListener('click',e=>{e.stopPropagation();const jb=e.target.closest('.pjump');if(jb){netJump(jb.dataset.id);return}const el=e.target.closest('.prow'),p=el&&peers.get(el.dataset.id);if(!p)return;if(peerHere(p))allyToggle(p.id);else log(p.name+(p.dead?' is down.':' is not in this area.'),'#9aa')}); // multiplayer: pick a player for heals
 $('pframe').addEventListener('click',()=>{charTab='char';charSel=null;openModal('charUI')});
 let charTab='char',charSel=null,jSel=null; // charSel: {bag:i} or {slot:'head'}; jSel: the Journal item card open ({mob,id})
 const DOLL_L=['head','neck','chest','legs','feet'],DOLL_R=['ring','hands','weapon','offhand'];
@@ -587,10 +589,11 @@ function renderOrb(){
   h+='<p class="hint">Break down gear you don\'t need (tap it in your bags) to get dust. Enchanting itself happens at the gem cutter.</p>';
   h+='<h2>Auto-disenchant</h2><div class="autorow">'+AUTO_OPTS.map((o,i)=>'<button data-act="auto" data-v="'+i+'" class="'+(wiz.auto===i?'on':'')+'">'+o[0]+'</button>').join('')+'</div>';
   h+='<p class="hint">'+AUTO_OPTS[wiz.auto][1]+(wiz.auto?' Only gear as you pick it up. Never what you wear, starred (★) items, pinks or enchanted items.':'')+'</p>';
-  $('orbbox').innerHTML=questCard()+h} // the quest comes first (v0.241, js/quest.js)
+  $('orbbox').innerHTML=questCard()+horseCard()+h} // horseCard: the wizard sells your first horse (M1, js/mount.js) // the quest comes first (v0.241, js/quest.js)
 $('orbbox').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const act=el.dataset.act;
   if(act==='makeorb')makeOrb();
   else if(act==='qturn')questTurnIn(el.dataset.v);
+  else if(act==='horsebuy')horseBuy();
   else if(act==='auto'){wiz.auto=+el.dataset.v;saveWiz();log('Auto-disenchant: '+AUTO_OPTS[wiz.auto][0].toLowerCase()+'.',RAR.orb)}
   renderOrb();if($('charUI').classList.contains('show'))renderChar()});
 // Bag helpers for enchanting (v0.100).

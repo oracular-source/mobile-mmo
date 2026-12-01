@@ -25,3 +25,4 @@ Every asset in the game is listed here with its source and license.
 | PeerJS 1.5.4 (multiplayer connection library, `js/net.js` loads it from unpkg.com only when you tap Host or Join; not stored in the repo) | PeerJS contributors, https://peerjs.com | MIT licence (code, not art) |
 | Skeleton King head-off/bats-out draft frames and the bat (`js/data/king_fx.js`, drawn by `tools/king_bats_draft.py`, played by `js/kinghead.js`) (draft, v0.268) | Made for this game (Claude, Nov 29) | Original |
 | Brother Malrec pass draft frames (`tools/malrec/*.json`, drawn by `tools/malrec_pass_base.py`, `_swing`, `_casts`, `_entrance`, `_death`) and clips `docs/media/clips/v0.288-malrec-*.gif` (draft, v0.288) | Made for this game (Claude, Nov 30) | Original |
+| The horse's dust puff drawn in `js/mount.js` (Code M1, the first horse) | Original, made for this project | Owned by the project |

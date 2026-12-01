@@ -14,7 +14,9 @@ const TYPES={
   gnaw:{name:'Old Gnawbone',img:'gnaw',reach:26,lunge:2,death:'flip',lv:[6,6],hp:125,hpl:31,dmg:4.6,dmgl:1.8,spd:31,aggro:56,armor:0.1,named:1,zone:'Rat tunnel',
     // spd (owner, Nov 29): his rats run at 42, faster than you (34) and him (31), so you can't just kite him: kill them
     // (or snare, root or chill them). Song of Travel in a fight (34x1.35=46) still outruns them. Plain tunnel rats stay at 31.
-    adds:[{at:0.66,type:'trat',n:2,lv:4,spd:42},{at:0.33,type:'trat',n:2,lv:4,spd:42}]},
+    // hpX (B1, Nov 30): they come out frail, 0.4x health (48 at level 4 instead of 120): two or three spells each, so level 5-6
+    // kiting casters can swat them (Wizard 0 -> 6/10 at level 5) but still have to; they outrun you and bite as hard as before.
+    adds:[{at:0.66,type:'trat',n:2,lv:4,spd:42,hpX:0.4},{at:0.33,type:'trat',n:2,lv:4,spd:42,hpX:0.4}]},
   trat:{name:'a tunnel rat',img:'trat',reach:16,lunge:3,death:'flip',lv:[2,4],hp:48,hpl:18,dmg:2.4,dmgl:1.35,spd:31,aggro:44,armor:0},
   brat:{name:'a big tunnel rat',img:'brat',reach:23,lunge:3,death:'flip',lv:[4,5],hp:56,hpl:21,dmg:3,dmgl:1.55,spd:30,aggro:46,armor:0.05},
   crat:{name:'a crypt rat',img:'crat',reach:16,lunge:3,death:'flip',lv:[4,5],hp:50,hpl:20,dmg:2.8,dmgl:1.45,spd:31,aggro:44,armor:0},

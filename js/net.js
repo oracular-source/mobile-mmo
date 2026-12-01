@@ -153,7 +153,7 @@ function netTo(id,d){if(net.state!=='on'&&d.t!=='hi')return;d.f=net.myId;d.to=id
   if(net.role==='host'){const L=net.links.get(id);if(L)try{L.send(d)}catch(e){}}else if(net.host)try{net.host.send(d)}catch(e){}}
 // Host: to every guest standing in this area (the ones its monsters matter to).
 function netZone(d,except){if(net.role!=='host')return;d.f='h';peers.forEach(p=>{if(p.id!==except&&p.z===zoneId){const L=net.links.get(p.id);if(L)try{L.send(d)}catch(e){}}})}
-const RELAY={s:1,c:1,say:1,hi:1,pa:1,soul:1}; // player-to-player messages the host passes on to everyone else
+const RELAY={s:1,c:1,say:1,hi:1,pa:1,soul:1,rs:1}; // rs: someone woke at the safe spot (teammate jump, below) // player-to-player messages the host passes on to everyone else
 // Host: a message from a guest. Stamp who sent it, pass it on if it's for someone else, then handle it.
 function hostIn(L,d){if(!d||!d.t)return;d.f=L.id;L.heardT=nowS();const p=peers.get(L.id);if(p){p.heardT=L.heardT;if(p.quiet){p.quiet=false;netStatus()}}
   if(d.t==='bye'){hostDrop(L.id,!d.away);return} // away: their page went to sleep (they may come back)
@@ -210,6 +210,7 @@ function peerUpsert(d){const id=d.f;if(!id||id===net.myId)return null;const cls=
   p.z=d.z;p.tx=d.x;p.ty=d.y;if(zoneChanged||Math.hypot(p.x-d.x,p.y-d.y)>48){p.x=d.x;p.y=d.y} // a jump (new area, a blink): snap instead of sliding
   if(d.dead&&!p.dead&&net.role==='host')netAllyDown(id);
   if(!d.dead)p.deadT=null;else if(!p.dead)p.deadT=known&&wasHere&&!zoneChanged?time:-99; // when they fell (js/anim.js deathDraw): seen falling here, else already lying // down: monsters on them go home (unless someone else is fighting them)
+  {const mt=!!d.mt;if(known&&!zoneChanged&&d.z===zoneId&&mt!==!!p.mt)horsePuff(d.x,d.y);p.mt=mt} // on their horse (M1): drawn mounted, a dust puff when it comes or goes
   p.hid=!!d.hid;p.fd=+d.fd||0;p.fdStill=p.fd===2; // a Monk lying in Feign Death (2: Still Water, perfectly still; js/anim.js monkLie)
   p.dir=d.d<0?-1:1;p.moving=!!d.m;p.sit=!!d.sit;p.dead=!!d.dead;p.hp=d.hp;p.mhp=d.mhp||1;p.lv=d.lv;p.w=d.w&&ITEMS[d.w]?d.w:'';p.cast=d.c&&typeof d.c==='object'?d.c:null;
   if(p.cast){const t0=time-Math.max(0,+p.cast.e||0);if(p.castT0==null||Math.abs(p.castT0-t0)>0.25)p.castT0=t0}else p.castT0=null; // when their cast started (their cast hold's raise and wobble, js/anim.js)
@@ -227,7 +228,7 @@ function peerImg(r){const it=r.w&&ITEMS[r.w],wid=it&&WEAPON_LOOKS[it.wt]&&it.loo
 // What you look like right now. Short keys: this goes out 10 times a second.
 function netSendState(){const p=player,moving=p.tx!==null||joy.active||(settings.move==='hold'&&joy.id!==null)||keyMove();
   const w=inv.equip.weapon;
-  netSend({t:'s',z:zoneId,x:Math.round(p.x*10)/10,y:Math.round(p.y*10)/10,d:p.dir,m:moving&&!p.sit?1:0,sit:p.sit?1:0,dead:p.dead>0?1:0,hid:hidden()||p.fd>0?1:0,fd:p.fd>0?(p.fdStill?2:1):0,
+  netSend({t:'s',z:zoneId,x:Math.round(p.x*10)/10,y:Math.round(p.y*10)/10,d:p.dir,m:moving&&!p.sit?1:0,sit:p.sit?1:0,mt:riding()?1:0,dead:p.dead>0?1:0,hid:hidden()||p.fd>0?1:0,fd:p.fd>0?(p.fdStill?2:1):0,
     hp:Math.round(p.hp),mhp:Math.round(maxHP(p.lvl)),lv:p.lvl,cls:CLS,w:w&&ITEMS[w]?w:'',name:netName(),ch:inv.equip.chest||'',hd:inv.equip.head||'',oh:inv.equip.offhand||'',lg:inv.equip.legs||'',
     pt:[pet,pet2].filter(q=>q&&q.hp>0).map(q=>[q.img||'pet',Math.round(q.x),Math.round(q.y),q.dir<0?-1:1,Math.round(q.hp),Math.round(q.maxhp),q.charm?1:0]),
     c:p.cast&&!p.cast.a.melee?{n:p.cast.a.name,col:p.cast.a.col,p:Math.min(1,p.cast.time/p.cast.a.cast),e:Math.round(p.cast.time*100)/100,ai:castAimed(p.cast.a)?1:0,su:castSu(p.cast.a),L:p.cast.a.cast}:0})} // e, ai, su, L: seconds in, aimed (offensive) or not, su 1 summon wave, 2 buff hold (older versions ignore it), and the whole cast time, for the cast hold others see
@@ -240,6 +241,7 @@ function netMsg(d){
   const p=peers.get(d.f);if(!p)return;
   if(d.t==='c'){if(peerHere(p))peerMove(p,d);return}
   if(d.t==='soul'){soulIn(p,d);return}
+  if(d.t==='rs'){p.dead=false;p.deadT=null;jumpIn(p,d);return} // they woke (their next update says so too)
   if(d.t==='pa'){const o=p.pets&&p.pets[d.i|0];if(o&&peerHere(p)){const t={x:+d.x||0,y:+d.y||0};petLunge(o,t);burst(t.x,t.y-6,d.c||'#cfc8b2',3)}return} // their pet's swing
   if(d.t==='say'&&typeof d.text==='string'){const t=d.text.slice(0,120);if(peerHere(p))say(p,t,true);else log(p.name+' says, "'+t+'"','#d8c8ff')}}
 // Called when you cast anything (js/combat.js applyAbilityCore): the others see the move as you do (v0.172): your attack or
@@ -298,7 +300,7 @@ let netTickT=0;
 function netTick(dt){
   // Back from a frozen page (locked screen): nobody counts as silent for the time we weren't looking.
   {const t=nowS();if(t-netTickT>3){net.heardT=t;net.links.forEach(L=>{L.heardT=t});peers.forEach(p=>{p.heardT=t})}netTickT=t}
-  rejoinTick();followTick(dt);
+  rejoinTick();followTick(dt);jumpTick();
   if(net.role==='guest'&&net.state==='on'&&nowS()-net.heardT>NET.drop)netLost(); // the host went silent and the line never said so
   if(net.role==='host'&&net.state==='on'){const t=nowS();net.links.forEach(L=>{if(t-(L.heardT||t)>NET.drop)hostDrop(L.id,false)})} // silent too long: let them go (they can come back)
   {const sh=netShared();if(sh!==!!net.shared)netShareChange(sh)}
@@ -335,7 +337,8 @@ function renderGroup(){const box=$('groupbox');if(!box)return;
   }else{const rows=[];peers.forEach(p=>{const A=p.z?zoneName(p.z):null;
       const fl=player.follow===p.id;
       rows.push('<p><b>'+esc(p.name)+'</b> · '+esc(CLASSES[p.cls].name)+(p.lv?' · Lv '+p.lv:'')+(p.id==='h'?' · host':'')+(net.role==='host'&&p.route?' · '+(p.route==='relay'?'via relay':'direct'):'')+'<br><span class="hint">'+(p.quiet?'Not responding…':p.z===zoneId?'Here with you.':A?'In '+esc(A)+'.':'Somewhere else.')+'</span>'+
-        '<button class="netfol'+(fl?' on':'')+'" data-fol="'+esc(p.id)+'">'+(fl?'Stop following':'Follow')+'</button></p>')});
+        '<button class="netfol'+(fl?' on':'')+'" data-fol="'+esc(p.id)+'">'+(fl?'Stop following':'Follow')+'</button>'+
+        (jumpFor(p.id)?'<button class="netfol netjump" data-jump="'+esc(p.id)+'">Go to '+esc(p.name)+'</button>':'')+'</p>')}); // teammate jump (testing): while the offer lasts
     const n=peers.size+1;
     const rt=net.role==='guest'?net.route:null;
     h='<p>Playing together ('+n+' of '+NET.max+')</p>'+rows.join('')+(rt?'<p class="hint">Linked '+(rt==='relay'?'through the relay (works on any network; a little slower)':'directly, phone to phone')+'.</p>':'')+
@@ -346,8 +349,9 @@ function renderGroup(){const box=$('groupbox');if(!box)return;
   box.innerHTML=h}
 (function(){const box=$('groupbox');if(!box)return;
   const saveName=()=>{const i=$('netname');if(!i)return;settings.netName=i.value.trim().slice(0,14);const r=$('netrelay');if(r)settings.netRelay=r.value.trim().slice(0,300);store.set('ashfen-settings',settings)};
-  box.addEventListener('click',e=>{const id=e.target.id,fol=e.target.dataset&&e.target.dataset.fol;
+  box.addEventListener('click',e=>{const id=e.target.id,fol=e.target.dataset&&e.target.dataset.fol,jp=e.target.dataset&&e.target.dataset.jump;
     if(fol){netFollow(fol);return}
+    if(jp){netJump(jp);return}
     if(id==='nethost'){saveName();netHost()}
     else if(id==='netjoin'){saveName();netJoin(($('netcode')||{}).value)}
     else if(id==='netleave')netClose(false);
@@ -444,7 +448,7 @@ function netMob(id){for(let i=0;i<mobs.length;i++)if(mobs[i].nid===id)return mob
 // walks home (update.js calls this again then).
 function mobScale(m){if((m.gn||1)===partyN||m.dead)return;if(m.state==='chase')return;
   const base=m.def.base||m.def,def=groupDef(base,partyN),pct=m.maxhp>0?m.hp/m.maxhp:1;
-  m.def=def;m.maxhp=def.hp+def.hpl*m.lv;m.hp=Math.min(m.maxhp,Math.round(pct*m.maxhp));m.gn=partyN}
+  m.def=def;m.maxhp=Math.round((def.hp+def.hpl*m.lv)*(m.hpX||1));/* hpX: a frail boss add keeps its share */m.hp=Math.min(m.maxhp,Math.round(pct*m.maxhp));m.gn=partyN}
 // Host: the group size in your area follows who's here (you plus each guest in it), up to NET.max.
 function hostParty(){let n=1;peers.forEach(p=>{if(p.z===zoneId)n++});n=Math.min(NET.max,n);if(n===partyN)return;
   partyN=n;mobs.forEach(mobScale);log('Group: monsters here are tuned for '+n+' players.','#9fd8ff')}
@@ -722,3 +726,78 @@ function soulIn(p,d){const old=p.souls||[],ok=a=>Array.isArray(a)&&typeof a[0]==
   // Taken back: the pickup plays, faintly, if you're there to see it. (An older phone only says pk:1 with no spot.)
   const pk=ok(d.pk)?old.find(q=>same(q,d.pk)):d.pk&&old.length&&!L.length?old[old.length-1]:null;
   if(pk&&pk.z===zoneId&&peerHere(p)&&time-pk.at<SOUL_SEEN)soulPickFx(pk.x,pk.y,p,SOUL_FX.faint)}
+
+/* ---------- Teammate jump (owner, Nov 30, board card J1; testing only: TEST_JUMP in js/data/testing.js) ----------
+   When someone in the game dies and wakes at the safe spot, they tell everyone where they woke ({t:'rs', z, x, y}). Every
+   OTHER player gets a short line with a button: "<name> fell and is back at <place>. Go to <name>?". Tapping it puts you
+   beside the spot they woke at (not their body, not a revive), so you can walk back to their soul together. The same
+   button sits on their row under your health and in Menu → Group while the offer lasts (TEST_JUMP.window seconds, while
+   they stay in that area and up). ONE WAY ONLY (owner): the one who died never gets a jump back, so a run still shows
+   the honest walk back. Never pauses. Out of a fight only. Dungeons: only into your own group's run (the host's copy:
+   the host stands on that floor, or you are the host and inside the same dungeon). If you die too, your offers go (and
+   none come while you're down): everyone who fell walks back. Works per player id, up to NET.max.
+   Solo play never touches it (nothing is sent or shown unless a game is on). */
+const jumps=new Map(); // player id -> {z, x, y, at, shut: bar closed with ✕}
+const jumpOn=()=>typeof TEST_JUMP!=='undefined'&&TEST_JUMP.on&&settings.teamJump!==false;
+// Called from respawnPlayer (js/combat.js) once you're standing at the safe spot.
+function netRespawned(){if(net.state!=='on'||simState.busy||typeof TEST_JUMP==='undefined'||!TEST_JUMP.on)return; // the others' own switch decides if they see it
+  netSend({t:'rs',z:zoneId,x:Math.round(player.x),y:Math.round(player.y)})}
+// "the Crossroads", "Town 1": an area's name as it reads in a sentence.
+function placeName(z){const n=zoneName(z);if(!n)return 'the safe spot';return /\d$|^Wolfwood$/.test(n)?n:'the '+n}
+// A teammate woke up: offer the jump (unless you're already right there).
+function jumpIn(p,d){if(!jumpOn()||player.dead||typeof d.z!=='string'||!AREA_OF[d.z]||!isFinite(+d.x)||!isFinite(+d.y))return;
+  const J={z:d.z,x:Math.round(+d.x),y:Math.round(+d.y),at:time,shut:false};
+  if(d.z===zoneId&&!player.dead&&Math.hypot(player.x-J.x,player.y-J.y)<TEST_JUMP.near){jumps.delete(p.id);return}
+  jumps.set(p.id,J);log(p.name+' fell and is back at '+placeName(J.z)+'. Go to '+p.name+'?','#9fd8ff');netStatus()}
+// The offer for a player, if it still holds: within the window, they're still in that area and up.
+function jumpFor(id){const J=jumps.get(id),p=peers.get(id);if(!J)return null;
+  if(!jumpOn()||!p||net.state!=='on'||time-J.at>TEST_JUMP.window||p.z!==J.z||p.dead){jumps.delete(id);netStatus();return null}
+  if(J.z===zoneId&&!player.dead&&Math.hypot(player.x-J.x,player.y-J.y)<TEST_JUMP.near){jumps.delete(id);netStatus();return null} // you got there
+  return J}
+// Why you can't jump right now ('' = you can). Short: it shows on the button.
+function jumpWhy(id){const J=jumpFor(id);if(!J)return 'gone';
+  if(player.dead)return 'After you wake';
+  if(inCombat())return 'In a fight';
+  if(simState.busy||zoneId==='arena'||zoneId==='dun')return 'Not from here';
+  const k=AREA_OF[J.z];if(!k||!MAPS[k])return 'Not there';
+  if(MAPS[k].instance&&J.z!==zoneId){ // a dungeon: only into the group's run, which is the host's copy
+    const A=curArea(),door=x=>JSON.stringify(instanceDoor(x)),h=peers.get('h');
+    const ok=net.role==='host'?!!(A&&A.instance&&door(A.id)===door(k)):!!(h&&h.z===J.z&&!h.dead);
+    if(!ok)return 'Not your run'}
+  return ''}
+// Tap Go: land beside the spot they woke at.
+function netJump(id){const p=peers.get(id),why=jumpWhy(id);
+  if(why==='gone'){log('That jump is over.','#9aa');return}
+  if(why){const t=why==='In a fight'?"You can't jump in a fight.":why==='After you wake'?'Wake first, then jump.':why==='Not your run'?p.name+' is in a dungeon run your group isn\'t in. Walk there instead.':"You can't jump from here.";
+    log(t,'#ff8a80');floatText(player.x,player.y-24,why==='In a fight'?'Not in a fight':why,'#ff8a80');return}
+  const J=jumps.get(id);jumps.delete(id);
+  if(player.follow)netUnfollow('');
+  if(J.z!==zoneId){const A=curArea(),k=AREA_OF[J.z];enterZone(J.z,A&&A.instance&&MAPS[k].instance?A.id:undefined)} // inside the same dungeon: the same run
+  // Beside them: the first open spot around where they woke (left, right, below, above), else on the spot itself.
+  const L=TEST_JUMP.land,tries=[[-L,0],[L,0],[0,L],[0,-L],[-L,L],[L,L],[0,0]];let at=[J.x,J.y];
+  for(const q of tries)if(!blocked(J.x+q[0],J.y+q[1])){at=[J.x+q[0],J.y+q[1]];break}
+  player.x=at[0];player.y=at[1];player.tx=null;player.tapGoal=null;player.cast=null;player.queued=null;player.sit=false;player.target=null;
+  if(pet){pet.x=player.x-10;pet.y=player.y+4;pet.target=null}if(pet2){pet2.x=player.x+10;pet2.y=player.y+4;pet2.target=null}
+  player.onTile=tileAt(player.x,player.y);arriveSafe();
+  burst(player.x,player.y-8,'#9fd8ff',14,true);floatText(player.x,player.y-28,'With '+p.name,'#9fd8ff',true);
+  log('You go to '+p.name+' at '+placeName(J.z)+'.','#9fd8ff');netSendState();netStatus()}
+// Every frame (netTick): the line at the top shows the newest offer still up, greyed with the reason when you can't go.
+function jumpTick(){let el=document.getElementById('jumpbar');let best=null;
+  if(player.dead&&jumps.size){jumps.clear();netStatus()} // you fell too: you walk back like they do (one way only), so your offers go
+  if(net.state==='on'&&jumps.size)jumps.forEach((J,id)=>{if(jumpFor(id)&&!J.shut&&(!best||J.at>best.J.at))best={id:id,J:J}});
+  if(!best){if(el&&el.style.display!=='none')el.style.display='none';return}
+  if(!el){el=document.createElement('div');el.id='jumpbar';
+    el.innerHTML='<span class="jtxt"></span><button class="jgo"></button><button class="jx">✕</button>';document.body.appendChild(el);
+    el.addEventListener('click',e=>{e.stopPropagation();const id=el.dataset.id;if(e.target.classList.contains('jgo'))netJump(id);else if(e.target.classList.contains('jx')){const J=jumps.get(id);if(J)J.shut=true}});
+    ['touchstart','pointerdown','mousedown'].forEach(t=>el.addEventListener(t,e=>e.stopPropagation()))}
+  const p=peers.get(best.id),why=jumpWhy(best.id),txt=p.name+' fell and is back at '+placeName(best.J.z)+'. Go to '+p.name+'?',go=why?why:'Go';
+  el.dataset.id=best.id;const a=el.querySelector('.jtxt'),b=el.querySelector('.jgo');
+  if(a.textContent!==txt)a.textContent=txt;if(b.textContent!==go)b.textContent=go;b.classList.toggle('off',!!why);
+  // Just under the top-left HUD (your frame with the players' rows, the toggles, a target frame), however tall it is now.
+  let y=0;['pframe','toggles','tframe'].forEach(k=>{const e=document.getElementById(k);if(e&&e.offsetParent!==null&&getComputedStyle(e).visibility!=='hidden'){const r=e.getBoundingClientRect();if(r.left<innerWidth/2)y=Math.max(y,r.bottom)}});
+  const top=Math.round(y+6)+'px';if(y>0&&el.style.top!==top)el.style.top=top;
+  if(el.style.display!=='flex')el.style.display='flex'}
+// The souls of the players with you on your minimap and map (nice extra): a faint blue ghost pin per soul in that area.
+function jumpSoulPins(id){if(net.state!=='on'||typeof TEST_JUMP==='undefined'||!TEST_JUMP.on)return[];const o=[];
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  peers.forEach(p=>(p.souls||[]).forEach(q=>{if(q.z===id&&time-q.at<SOUL_SEEN)o.push({x:Math.floor(q.x/T),y:Math.floor(q.y/T),name:esc(p.name)+"'s soul",soul:true,mark:true,found:true})}));return o}

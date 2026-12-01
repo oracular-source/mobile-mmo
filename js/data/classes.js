@@ -185,11 +185,11 @@ CLASSES.druid.caster=1;
 // Level 12 and 14 forks (v0.44) are in too; they can be tried with ?level=12 / ?level=14 or the DEV panel until the cap passes 10.
 const FORKS={
   necro:[{lvl:10,ab:'raise',opts:[
-    {id:'a',name:'Bone Pair',desc:'One cast raises two skeletons, each a bit over half as strong. The second one picks up any extra mob that hits you.',set:{pet:{name:'skeleton',img:'pet',hp:[18,8.4],dmg:[1.9,1],ac:6,pair:1}}},
+    {id:'a',name:'Bone Pair',desc:'One cast raises two skeletons, each a bit over half as strong. The second one picks up any extra mob that hits you.',set:{pet:{name:'skeleton',img:'pet',hp:[18,8.4],dmg:[2.1,1.1],ac:6,pair:1}}},
     {id:'b',name:'Bone Knight',desc:'One tougher skeleton (half again the health, more armor, about the same damage). Every 8s it taunts back any mob that turned on you.',set:{pet:{name:'bone knight',img:'pet',hp:[45,21],dmg:[3.1,1.6],ac:12,taunt:8,say:'A bone knight in rusted plate claws its way out of the ground.'}}}]},
   {lvl:12,ab:'plague',opts:[
     {id:'a',name:'Leaping Plague',desc:'When the plagued mob dies, the rest of the plague jumps to the nearest mob that\'s fighting you.',set:{dmg:[4.4,2.2],leap:1}},
-    {id:'b',name:'Twin Plague',desc:'Stacks twice on one mob (each copy a bit weaker): cast it again while it\'s still on.',set:{dmg:[3.2,1.6],stack:2}}]},
+    {id:'b',name:'Twin Plague',desc:'Stacks twice on one mob (each copy a bit weaker): cast it again while it\'s still on.',set:{dmg:[3.5,1.75],stack:2}}]},
   {lvl:14,ab:'tap',opts:[
     {id:'a',name:'Bone Tap',desc:'Lifetap also heals your skeleton for half of what it heals you.',set:{petTap:0.5}},
     {id:'b',name:'Twin Tap',desc:'Lifetap also hits a second mob near your target for half.',set:{twin:0.5}}]}],
@@ -239,7 +239,7 @@ const FORKS={
     {id:'a',name:'Deep Slow',desc:'A stronger slow (mobs attack half as often), and slowed mobs take 25% more from Mind Rot.',set:{slowX:2,deepSlow:1.25}},
     {id:'b',name:'Mind Drain',desc:'The normal slow, and you get mana back while it lasts.',set:{drain:0.02}}]}],
   paladin:[{lvl:10,ab:'consec',opts:[
-    {id:'a',name:'Sanctuary',desc:'A smaller circle with a stronger heal, and you take 20% less damage inside it.',set:{radius:18,heal:[4.8,1.9],sanct:0.8}},
+    {id:'a',name:'Sanctuary',desc:'A smaller circle that burns any mob in it, with a stronger heal, and you take 20% less damage inside it.',set:{radius:18,heal:[4.8,1.9],sanct:0.8,all:1}},
     {id:'b',name:'Wide Consecrate',desc:'A bigger circle that burns any mob, not just undead. Heals a little less.',set:{radius:38,all:1,heal:[2.4,1],dmg:[3,1.1]}}]},
   {lvl:12,ab:'taunt',opts:[
     {id:'a',name:'Challenge',desc:'Taunts every mob fighting near you.',set:{aoe:40}},

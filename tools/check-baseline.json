@@ -163,10 +163,10 @@
 {
 "lvl": 5,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 0,
-"deaths": 10,
-"kill": 0,
-"dmg": 169
+"wins": 8,
+"deaths": 2,
+"kill": 65.0,
+"dmg": 81
 },
 {
 "lvl": 6,
@@ -213,8 +213,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 100.1,
-"dmg": 192
+"kill": 48.7,
+"dmg": 32
 },
 {
 "lvl": 7,
@@ -261,8 +261,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 64.7,
-"dmg": 38
+"kill": 45.5,
+"dmg": 15
 },
 {
 "lvl": 8,
@@ -309,8 +309,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 56.9,
-"dmg": 24
+"kill": 35.2,
+"dmg": 12
 },
 {
 "lvl": 9,
@@ -357,8 +357,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 46.4,
-"dmg": 14
+"kill": 34.2,
+"dmg": 18
 },
 {
 "lvl": 10,
@@ -405,8 +405,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 39.6,
-"dmg": 10
+"kill": 31.7,
+"dmg": 13
 }
 ],
 "warrior": [
@@ -573,10 +573,10 @@
 {
 "lvl": 5,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 0,
-"deaths": 10,
-"kill": 0,
-"dmg": 170
+"wins": 3,
+"deaths": 7,
+"kill": 52.2,
+"dmg": 168
 },
 {
 "lvl": 6,
@@ -623,8 +623,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 68.4,
-"dmg": 175
+"kill": 43.7,
+"dmg": 124
 },
 {
 "lvl": 7,
@@ -671,8 +671,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 61.9,
-"dmg": 154
+"kill": 39.7,
+"dmg": 111
 },
 {
 "lvl": 8,
@@ -719,8 +719,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 41.8,
-"dmg": 107
+"kill": 25.0,
+"dmg": 65
 },
 {
 "lvl": 9,
@@ -767,8 +767,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 38.5,
-"dmg": 82
+"kill": 23.6,
+"dmg": 50
 },
 {
 "lvl": 10,
@@ -815,8 +815,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 36.7,
-"dmg": 70
+"kill": 22.6,
+"dmg": 43
 }
 ],
 "rogue": [
@@ -983,10 +983,10 @@
 {
 "lvl": 5,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 1,
-"deaths": 9,
-"kill": 35.2,
-"dmg": 123
+"wins": 2,
+"deaths": 8,
+"kill": 24.7,
+"dmg": 120
 },
 {
 "lvl": 6,
@@ -1031,10 +1031,10 @@
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 0,
-"deaths": 10,
-"kill": 0,
-"dmg": 140
+"wins": 2,
+"deaths": 8,
+"kill": 35.2,
+"dmg": 137
 },
 {
 "lvl": 7,
@@ -1079,10 +1079,10 @@
 {
 "lvl": 7,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 1,
-"deaths": 9,
-"kill": 42.7,
-"dmg": 155
+"wins": 6,
+"deaths": 4,
+"kill": 33.0,
+"dmg": 144
 },
 {
 "lvl": 8,
@@ -1129,8 +1129,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 28.1,
-"dmg": 52
+"kill": 20.5,
+"dmg": 45
 },
 {
 "lvl": 9,
@@ -1177,8 +1177,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 24.7,
-"dmg": 40
+"kill": 18.1,
+"dmg": 34
 },
 {
 "lvl": 10,
@@ -1225,8 +1225,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 23.8,
-"dmg": 36
+"kill": 17.9,
+"dmg": 32
 }
 ],
 "necro": [
@@ -1393,10 +1393,10 @@
 {
 "lvl": 5,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 4,
-"deaths": 6,
-"kill": 96.2,
-"dmg": 260
+"wins": 10,
+"deaths": 0,
+"kill": 50.1,
+"dmg": 118
 },
 {
 "lvl": 6,
@@ -1443,8 +1443,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 51.6,
-"dmg": 173
+"kill": 36.6,
+"dmg": 113
 },
 {
 "lvl": 7,
@@ -1491,8 +1491,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 42.2,
-"dmg": 116
+"kill": 30.9,
+"dmg": 89
 },
 {
 "lvl": 8,
@@ -1539,8 +1539,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 41.0,
-"dmg": 102
+"kill": 29.0,
+"dmg": 71
 },
 {
 "lvl": 9,
@@ -1587,8 +1587,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 34.1,
-"dmg": 76
+"kill": 22.9,
+"dmg": 41
 },
 {
 "lvl": 10,
@@ -1635,8 +1635,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 24.7,
-"dmg": 59
+"kill": 18.4,
+"dmg": 31
 }
 ],
 "cleric": [
@@ -1853,8 +1853,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 4,
 "deaths": 6,
-"kill": 80.6,
-"dmg": 460
+"kill": 54.3,
+"dmg": 381
 },
 {
 "lvl": 7,
@@ -1901,8 +1901,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 7,
 "deaths": 3,
-"kill": 69.7,
-"dmg": 456
+"kill": 45.9,
+"dmg": 347
 },
 {
 "lvl": 8,
@@ -1949,8 +1949,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 9,
 "deaths": 1,
-"kill": 57.4,
-"dmg": 395
+"kill": 40.5,
+"dmg": 322
 },
 {
 "lvl": 9,
@@ -1997,8 +1997,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 53.1,
-"dmg": 329
+"kill": 35.6,
+"dmg": 244
 },
 {
 "lvl": 10,
@@ -2045,8 +2045,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 46.7,
-"dmg": 260
+"kill": 32.5,
+"dmg": 198
 }
 ],
 "enchanter": [
@@ -2215,8 +2215,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 75.1,
-"dmg": 7
+"kill": 54.5,
+"dmg": 4
 },
 {
 "lvl": 6,
@@ -2263,8 +2263,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 64.4,
-"dmg": 5
+"kill": 50.9,
+"dmg": 1
 },
 {
 "lvl": 7,
@@ -2311,8 +2311,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 61.5,
-"dmg": 8
+"kill": 49.4,
+"dmg": 2
 },
 {
 "lvl": 8,
@@ -2359,8 +2359,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 56.7,
-"dmg": 4
+"kill": 41.4,
+"dmg": 0
 },
 {
 "lvl": 9,
@@ -2407,8 +2407,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 50.1,
-"dmg": 2
+"kill": 38.7,
+"dmg": 1
 },
 {
 "lvl": 10,
@@ -2455,8 +2455,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 47.9,
-"dmg": 3
+"kill": 36.9,
+"dmg": 1
 }
 ],
 "paladin": [
@@ -2671,10 +2671,10 @@
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 8,
-"deaths": 2,
-"kill": 75.6,
-"dmg": 514
+"wins": 10,
+"deaths": 0,
+"kill": 49.8,
+"dmg": 385
 },
 {
 "lvl": 7,
@@ -2721,8 +2721,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 62.5,
-"dmg": 401
+"kill": 43.7,
+"dmg": 299
 },
 {
 "lvl": 8,
@@ -2769,8 +2769,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 44.3,
-"dmg": 257
+"kill": 24.0,
+"dmg": 136
 },
 {
 "lvl": 9,
@@ -2817,8 +2817,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 37.8,
-"dmg": 173
+"kill": 22.4,
+"dmg": 104
 },
 {
 "lvl": 10,
@@ -2865,8 +2865,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 34.7,
-"dmg": 152
+"kill": 23.0,
+"dmg": 103
 }
 ],
 "shadowknight": [
@@ -3036,7 +3036,7 @@
 "wins": 0,
 "deaths": 10,
 "kill": 0,
-"dmg": 166
+"dmg": 161
 },
 {
 "lvl": 6,
@@ -3081,10 +3081,10 @@
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 8,
-"deaths": 2,
-"kill": 64.6,
-"dmg": 246
+"wins": 10,
+"deaths": 0,
+"kill": 48.5,
+"dmg": 187
 },
 {
 "lvl": 7,
@@ -3131,8 +3131,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 53.2,
-"dmg": 203
+"kill": 39.5,
+"dmg": 135
 },
 {
 "lvl": 8,
@@ -3179,8 +3179,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 40.6,
-"dmg": 129
+"kill": 28.3,
+"dmg": 86
 },
 {
 "lvl": 9,
@@ -3227,8 +3227,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 33.3,
-"dmg": 91
+"kill": 25.4,
+"dmg": 72
 },
 {
 "lvl": 10,
@@ -3275,8 +3275,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 30.3,
-"dmg": 75
+"kill": 23.0,
+"dmg": 64
 }
 ],
 "wizard": [
@@ -3443,10 +3443,10 @@
 {
 "lvl": 5,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 0,
-"deaths": 10,
-"kill": 0,
-"dmg": 82
+"wins": 6,
+"deaths": 4,
+"kill": 118.9,
+"dmg": 63
 },
 {
 "lvl": 6,
@@ -3491,10 +3491,10 @@
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 3,
-"deaths": 7,
-"kill": 140.3,
-"dmg": 73
+"wins": 9,
+"deaths": 1,
+"kill": 85.9,
+"dmg": 25
 },
 {
 "lvl": 7,
@@ -3539,10 +3539,10 @@
 {
 "lvl": 7,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 4,
-"deaths": 6,
-"kill": 89.2,
-"dmg": 74
+"wins": 10,
+"deaths": 0,
+"kill": 48.7,
+"dmg": 3
 },
 {
 "lvl": 8,
@@ -3587,10 +3587,10 @@
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 9,
-"deaths": 1,
-"kill": 82.7,
-"dmg": 33
+"wins": 10,
+"deaths": 0,
+"kill": 36.7,
+"dmg": 6
 },
 {
 "lvl": 9,
@@ -3637,8 +3637,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 59.2,
-"dmg": 15
+"kill": 35.1,
+"dmg": 3
 },
 {
 "lvl": 10,
@@ -3683,10 +3683,10 @@
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 9,
-"deaths": 1,
-"kill": 61.8,
-"dmg": 25
+"wins": 10,
+"deaths": 0,
+"kill": 32.1,
+"dmg": 1
 }
 ],
 "magician": [
@@ -3853,10 +3853,10 @@
 {
 "lvl": 5,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 3,
-"deaths": 7,
-"kill": 64.4,
-"dmg": 80
+"wins": 10,
+"deaths": 0,
+"kill": 36.1,
+"dmg": 42
 },
 {
 "lvl": 6,
@@ -3901,10 +3901,10 @@
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 9,
-"deaths": 1,
-"kill": 46.0,
-"dmg": 59
+"wins": 10,
+"deaths": 0,
+"kill": 24.4,
+"dmg": 18
 },
 {
 "lvl": 7,
@@ -3951,8 +3951,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 41.1,
-"dmg": 53
+"kill": 24.4,
+"dmg": 22
 },
 {
 "lvl": 8,
@@ -3999,8 +3999,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 40.4,
-"dmg": 47
+"kill": 22.7,
+"dmg": 14
 },
 {
 "lvl": 9,
@@ -4047,8 +4047,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 34.1,
-"dmg": 34
+"kill": 20.8,
+"dmg": 17
 },
 {
 "lvl": 10,
@@ -4095,8 +4095,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 32.8,
-"dmg": 34
+"kill": 19.3,
+"dmg": 14
 }
 ],
 "ranger": [
@@ -4263,10 +4263,10 @@
 {
 "lvl": 5,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 1,
-"deaths": 9,
-"kill": 67.1,
-"dmg": 108
+"wins": 7,
+"deaths": 3,
+"kill": 46.5,
+"dmg": 85
 },
 {
 "lvl": 6,
@@ -4311,10 +4311,10 @@
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 5,
-"deaths": 5,
-"kill": 62.9,
-"dmg": 96
+"wins": 10,
+"deaths": 0,
+"kill": 43.2,
+"dmg": 61
 },
 {
 "lvl": 7,
@@ -4359,10 +4359,10 @@
 {
 "lvl": 7,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 9,
-"deaths": 1,
-"kill": 57.1,
-"dmg": 90
+"wins": 10,
+"deaths": 0,
+"kill": 38.7,
+"dmg": 14
 },
 {
 "lvl": 8,
@@ -4407,10 +4407,10 @@
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 5,
-"deaths": 5,
-"kill": 47.4,
-"dmg": 122
+"wins": 10,
+"deaths": 0,
+"kill": 34.2,
+"dmg": 53
 },
 {
 "lvl": 9,
@@ -4457,8 +4457,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 46.3,
-"dmg": 108
+"kill": 32.7,
+"dmg": 42
 },
 {
 "lvl": 10,
@@ -4505,8 +4505,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 45.5,
-"dmg": 36
+"kill": 31.1,
+"dmg": 0
 }
 ],
 "monk": [
@@ -4721,10 +4721,10 @@
 {
 "lvl": 6,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 1,
-"deaths": 8,
-"kill": 63.1,
-"dmg": 213
+"wins": 8,
+"deaths": 1,
+"kill": 43.4,
+"dmg": 201
 },
 {
 "lvl": 7,
@@ -4771,8 +4771,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 53.6,
-"dmg": 181
+"kill": 36.8,
+"dmg": 141
 },
 {
 "lvl": 8,
@@ -4819,8 +4819,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 42.0,
-"dmg": 115
+"kill": 30.1,
+"dmg": 90
 },
 {
 "lvl": 9,
@@ -4867,8 +4867,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 38.0,
-"dmg": 98
+"kill": 28.0,
+"dmg": 78
 },
 {
 "lvl": 10,
@@ -4915,8 +4915,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 35.9,
-"dmg": 76
+"kill": 26.9,
+"dmg": 61
 }
 ],
 "shaman": [
@@ -5083,10 +5083,10 @@
 {
 "lvl": 5,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 7,
-"deaths": 3,
-"kill": 69.4,
-"dmg": 82
+"wins": 10,
+"deaths": 0,
+"kill": 59.2,
+"dmg": 38
 },
 {
 "lvl": 6,
@@ -5133,8 +5133,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 59.6,
-"dmg": 48
+"kill": 48.1,
+"dmg": 31
 },
 {
 "lvl": 7,
@@ -5181,8 +5181,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 55.2,
-"dmg": 48
+"kill": 44.5,
+"dmg": 30
 },
 {
 "lvl": 8,
@@ -5229,8 +5229,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 44.1,
-"dmg": 36
+"kill": 34.5,
+"dmg": 16
 },
 {
 "lvl": 9,
@@ -5277,8 +5277,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 42.9,
-"dmg": 37
+"kill": 33.6,
+"dmg": 16
 },
 {
 "lvl": 10,
@@ -5325,8 +5325,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 40.7,
-"dmg": 30
+"kill": 31.4,
+"dmg": 14
 }
 ],
 "bard": [
@@ -5495,8 +5495,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 193.6,
-"dmg": 4
+"kill": 136.0,
+"dmg": 2
 },
 {
 "lvl": 6,
@@ -5543,23 +5543,23 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 160.5,
-"dmg": 3
+"kill": 110.8,
+"dmg": 1
 },
 {
 "lvl": 7,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-"kill": 7.0,
-"dmg": 22
+"kill": 7.3,
+"dmg": 19
 },
 {
 "lvl": 7,
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 12.2,
+"kill": 12.3,
 "dmg": 48
 },
 {
@@ -5591,15 +5591,15 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 161.6,
-"dmg": 4
+"kill": 110.1,
+"dmg": 2
 },
 {
 "lvl": 8,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-"kill": 7.3,
+"kill": 7.2,
 "dmg": 24
 },
 {
@@ -5607,23 +5607,23 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 12.5,
-"dmg": 50
+"kill": 12.3,
+"dmg": 51
 },
 {
 "lvl": 8,
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-"kill": 9.9,
-"dmg": 58
+"kill": 10.1,
+"dmg": 59
 },
 {
 "lvl": 8,
 "fight": "Two skeletons",
 "wins": 9,
 "deaths": 1,
-"kill": 27.4,
+"kill": 27.1,
 "dmg": 173
 },
 {
@@ -5631,24 +5631,24 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 166.9,
-"dmg": 26
+"kill": 166.2,
+"dmg": 28
 },
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 148.2,
-"dmg": 31
+"kill": 116.1,
+"dmg": 20
 },
 {
 "lvl": 9,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-"kill": 7.1,
-"dmg": 24
+"kill": 7.3,
+"dmg": 23
 },
 {
 "lvl": 9,
@@ -5671,24 +5671,24 @@
 "fight": "Two skeletons",
 "wins": 9,
 "deaths": 1,
-"kill": 24.8,
-"dmg": 172
+"kill": 24.4,
+"dmg": 167
 },
 {
 "lvl": 9,
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 147.6,
-"dmg": 30
+"kill": 147.1,
+"dmg": 28
 },
 {
 "lvl": 9,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 141.0,
-"dmg": 35
+"kill": 96.6,
+"dmg": 10
 },
 {
 "lvl": 10,
@@ -5735,8 +5735,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 138.6,
-"dmg": 18
+"kill": 111.3,
+"dmg": 1
 }
 ]
 }

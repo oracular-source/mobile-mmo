@@ -251,6 +251,12 @@ const ILV={lo:0.4,cap:14};
 const CHEST_REFILL=1200; // seconds; v0.154 (owner, Nov 28): 20 min. v0.146 made it an hour (was 10 min); owner wants players decked out and is fine with chest farming
 // Loot feel (v0.97, Items lane, owner Nov 27): fewer drops so each one counts. Normal mobs drop gear rarely (about 1 kill in 30),
 // blues are a highlight, pinks (named items) only come from named and bosses, about 1 in 10 kills, and creep up each kill without one.
+// The first horse (Code M1, owner Nov 30): bought from the wizard in Town 1 (his orb panel) once this character
+// has killed Brother Malrec. A big gold goal on purpose ("don't buy enchantments, save up for your mount"). price: copper
+// (math, Nov 30 climb, 6 classes: ~12,000 copper in hand at the Malrec kill even after enchanting like the bot, ~14,500 earned in
+// all, ~3,000 an hour late in the zone for a real player; options 12,000 = all of it / 15,000 = about an hour more / 18,000 = about two; one number, change it here). autoMount: seconds out of a
+// fight before you climb on by yourself. puff: seconds the dust puff lasts when the horse appears or you get off.
+const HORSE={price:15000,autoMount:3,puff:0.45};
 const LOOT={
   mobCommon:0.022,mobCommonLv:0.0005, // white: ~2.5% a kill (a little more from higher mobs)
   mobUnc:0.007,                       // green: ~0.7% a kill

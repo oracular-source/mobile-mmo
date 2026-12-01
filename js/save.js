@@ -18,7 +18,7 @@ const store={
    The whole save carries one number. When a future release changes how something is saved,
    bump SAVE_VERSION and add a step below that turns the old shape into the new one, so
    players keep their characters instead of losing them. Steps run in order, oldest first. */
-const SAVE_VERSION=12;
+const SAVE_VERSION=13;
 const SAVE_STEPS={
   // 0 → 1 (v0.14.1): saves from before version numbers. Shapes are unchanged; just clear out
   // any value that can't be read (half-written or corrupted) so it can't cause trouble later.
@@ -69,7 +69,10 @@ const SAVE_STEPS={
   // since that player has already died with a soul, the one-time "You lost your soul" line counts as seen (told: 1).
   12(){store.keys().forEach(k=>{if(k!=='ashfen-soul'&&k.indexOf('ashfen-soul-')!==0)return;const v=store.get(k,null);
     if(!v||Array.isArray(v.list))return;
-    if(typeof v.z==='string'&&isFinite(v.x)&&isFinite(v.y)&&v.xp>0)store.set(k,{list:[{z:v.z,x:+v.x,y:+v.y,xp:v.xp|0}],told:1});else store.del(k)})}
+    if(typeof v.z==='string'&&isFinite(v.x)&&isFinite(v.y)&&v.xp>0)store.set(k,{list:[{z:v.z,x:+v.x,y:+v.y,xp:v.xp|0}],told:1});else store.del(k)})},
+  // 12 → 13 (Code M1, the first horse): each character gains its own 'horse' key ({own: 1} once bought from the wizard).
+  // It starts empty: nobody owns a horse yet (the DEV mount was never saved). Nothing to move.
+  13(){}
 };
 (function upgradeSave(){
   const keys=store.keys();

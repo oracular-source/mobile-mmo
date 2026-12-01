@@ -108,6 +108,16 @@ for _k,_a in {'priorvanish':'dungeon1','bellvanish':'dungeon1_f2','candlewake':'
 SETUP['malrecbefore']=("const m=G.mobs.find(m=>m.type==='malrec'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+14;P.y=m.y-3;P.dir=-1;P.tx=null;"
   "m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=1.4;m.bolt=99;m.healCd=99;m.tollCd=99;m.graspCd=99;W.focus={x:m.x+7,y:m.y-6};W.n=120;W.god=1;")
 AREA['malrecbefore']='dungeon1_f2'
+# The first horse (Code M1, v0.286): W.acts = [[frame, function], ...]; simState.film lets the horse work while the filmer
+# steps the game (the sim never sets it). horsepuff: call the horse at the stable, trot off, send it away. automount: a beetle
+# knocks you off, you kill it, 3 calm seconds later you're back on.
+_ride="simState.film=true;horse.on=false;settings.autoMount=true;G.mobs.length=0;"
+SETUP['horsepuff']=_ride+"horse.own=1;P.x=25.6*16;P.y=29.6*16;P.dir=1;P.tx=null;W.focus={x:P.x+20,y:P.y-8};W.acts=[[12,()=>horseToggle()],[40,()=>{P.tx=P.x+44;P.ty=P.y}],[85,()=>{P.tx=P.x-30;P.ty=P.y}],[120,()=>horseToggle()]];W.n=150;"
+AREA['horsepuff']='town'
+SETUP['automount']=("simState.film=true;settings.autoMount=true;horse.own=1;const m=G.mobs.find(m=>m.type==='beetle'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});"
+  "P.x=m.x+40;P.y=m.y-2;P.dir=-1;P.tx=null;horse.on=true;rideT.hp=P.hp;m.state='idle';W.focus={x:m.x+30,y:m.y-6};"
+  "W.acts=[[4,()=>{P.tx=m.x+12;P.ty=m.y-2}],[14,()=>{m.state='chase';m.threat={p:999,pet:0};m.atk=0.15}],[60,()=>killMob(m)],[170,()=>{P.tx=P.x+60;P.ty=P.y}]];W.n=200;")
+AREA['automount']='crossroads';CLASS['automount']='warrior'
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:
@@ -128,7 +138,7 @@ async def main(scene):
       if('weapon' in W){if(W.weapon)inv.equip.weapon=W.weapon;else delete inv.equip.weapon}if('off' in W){if(W.off)inv.equip.offhand=W.off;else delete inv.equip.offhand}if(W.song)P.songNext=W.song;
       for(let i=0;i<(W.pre||0);i++){if(W.god)P.hp=P.maxhp;time+=dt;update(dt)}if(W.preAct)W.preAct();floats.length=0;
       for(let i=0;i<W.n;i++){if(W.god)P.hp=P.maxhp;if(W.hold)G.mobs.forEach(m=>{if(!m.dead)m.root=99});if(i===W.at&&W.act)W.act();
-        (W.casts||[]).forEach(([f,id,tier,crit])=>{if(f===i){P.gcd=0;P.cds[id]=0;P.mp=999;P.target=W.focus&&G.mobs.find(m=>!m.dead)||P.target;impForce=tier==null?null:{tier:tier,crit:crit};cast(ABI[id],true);impForce=null}});time+=dt;update(dt);if(W.clean)floats.length=0;render();out.push(cv.toDataURL())}
+        (W.acts||[]).forEach(([f,fn])=>{if(f===i)fn()});(W.casts||[]).forEach(([f,id,tier,crit])=>{if(f===i){P.gcd=0;P.cds[id]=0;P.mp=999;P.target=W.focus&&G.mobs.find(m=>!m.dead)||P.target;impForce=tier==null?null:{tier:tier,crit:crit};cast(ABI[id],true);impForce=null}});time+=dt;update(dt);if(W.clean)floats.length=0;render();out.push(cv.toDataURL())}
       return out}'''.replace("scene==='crowd'","true")
     shots=await pg.evaluate(js)
     for i,s in enumerate(shots): open(f'{OUT}/{scene}{i:03d}.png','wb').write(base64.b64decode(s.split(',')[1]))

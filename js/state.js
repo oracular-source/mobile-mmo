@@ -45,6 +45,12 @@ inv.dust=(function(){try{const v=store.get(KEY('inv'),null);return v&&v.dust>0?v
 // keep: item kinds you've starred, which auto-disenchant, selling and breaking down all leave alone.
 const wiz=(function(){const d={orb:0,gift:0,seen:0,gemTip:0,auto:0,keep:{}};try{const v=store.get(KEY('wiz'),null);if(v){d.orb=v.orb|0;d.gift=v.gift|0;d.seen=v.seen|0;d.gemTip=v.gemTip|0;d.auto=Math.max(0,Math.min(3,v.auto|0));d.keep=v.keep||{}}}catch(e){}return d})();
 const saveWiz=()=>store.set(KEY('wiz'),wiz);
+// Your horse (save v13, Code M1): own = this character bought the first horse from the wizard. Its own key per character,
+// 'ashfen-horse[-class]'. on (riding right now) is not saved: you start each session on foot and the horse comes when called.
+const horse=(function(){const d={own:0,on:false};try{const v=store.get(KEY('horse'),null);if(v)d.own=v.own?1:0}catch(e){}return d})();
+const saveHorse=()=>store.set(KEY('horse'),{own:horse.own});
+// Riding: your own horse, or the DEV mount (DEV only, rides anywhere). The sim never rides.
+const riding=()=>(horse.on||dev.mount)&&!(typeof simState!=='undefined'&&simState.busy&&!simState.film); // film: the showcase filmer (tools/showcase/film.py) steps the game by hand
 const ilvMul=l=>{if(!l)return 1;l=Math.max(1,Math.min(ILV.cap,l));return ILV.lo+(1-ILV.lo)*(l-1)/(ILV.cap-1)};
 // The bank (v0.158, Town 1): one shared vault for every character on this phone (alts can pass things along), opened at
 // the banker. 24 slots for now (more bank space is the one thing the game may sell later). Saved apart from the bags.
@@ -109,12 +115,12 @@ const BUFFX={bark:0.75,stance:0.5,clarity:1.5,sprint:1.5,wolf:1.3,wardAC:8,wardH
 // Rogue: Hide lets you sneak at 70% speed; Sprint is +50%.
 // Chill (Wizard's Frost Bolt) only slows mobs; nothing slows you yet.
 // Shaman's Spirit of the Wolf +30%; the Bard's Song of Travel +60% (they don't add up: the faster one counts).
-const MOUNT_X=1.6; // DEV mount speed (v0.211, owner's draft: 1.6x walking). Real mounts reuse this knob later.
-const pSpeed=()=>PSPEED*(dev.mount?MOUNT_X:1)*(player.mireT>0?MIRE_SLOW:1)*(player.tollT>0?player.tollX:1)*(player.buffs.hide>0?BUFFX.hide:1)*(player.buffs.sprint>0?BUFFX.sprint:1)*Math.max(player.buffs.wolf>0&&!inCombat()?BUFFX.wolf:1,songKind('speed')?(inCombat()?BUFFX.travelFight:BUFFX.travel):1); // Spirit of the Wolf is a travel spell: no speed while anything is fighting (owner, v0.24). Song of Travel: 1.6x out of fights, 1.35x while anything fights you (owner, v0.76: still kites, not risk-free; below about 1.33x the Bard can't get out of a boss bolt's range in time and can't solo the King at all)
+const MOUNT_X=1.6; // riding speed (v0.211, owner's draft: 1.6x walking): the DEV mount and the first horse (M1). Later mounts each a little faster.
+const pSpeed=()=>PSPEED*(riding()?MOUNT_X:1)*(player.mireT>0?MIRE_SLOW:1)*(player.tollT>0?player.tollX:1)*(player.buffs.hide>0?BUFFX.hide:1)*(player.buffs.sprint>0?BUFFX.sprint:1)*Math.max(player.buffs.wolf>0&&!inCombat()?BUFFX.wolf:1,songKind('speed')?(inCombat()?BUFFX.travelFight:BUFFX.travel):1); // Spirit of the Wolf is a travel spell: no speed while anything is fighting (owner, v0.24). Song of Travel: 1.6x out of fights, 1.35x while anything fights you (owner, v0.76: still kites, not risk-free; below about 1.33x the Bard can't get out of a boss bolt's range in time and can't solo the King at all)
 
 /* ---------- Saved progress, settings and loadout ---------- */
 // Storage itself (store.get / store.set, save version, upgrades) lives in js/save.js.
-const settings=Object.assign({scheme:'grid',left:false,gridSize:'M',padSize:'M',flick:'normal',tapCast:true,autoCast:true,autoRoot:true,move:'joy',showJoy:false,zoom:999,minimap:true,pins:'S',mobNames:true,sound:true,sfxVol:70,mobVol:70},store.get('ashfen-settings',{}));
+const settings=Object.assign({scheme:'grid',left:false,gridSize:'M',padSize:'M',flick:'normal',tapCast:true,autoCast:true,autoRoot:true,move:'joy',showJoy:false,zoom:999,minimap:true,pins:'S',mobNames:true,autoMount:true,sound:true,sfxVol:70,mobVol:70,teamJump:true},store.get('ashfen-settings',{}));
 // v0.28: everyone moves to the EverQuest-style grid once (owner pick); Settings can switch back.
 if(!settings.grid28){settings.grid28=true;settings.scheme='grid';store.set('ashfen-settings',settings)}
 // v0.29.1: Classic buttons are gone; anyone still on them moves to the grid.
