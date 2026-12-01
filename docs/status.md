@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.295** (Nov 30, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.296** (Nov 30, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
@@ -20,6 +20,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Zone 1 finish list (Nov 30):** ~~Art 1 K3 + K2~~ (v0.285, 2 questions), Art 2 Malrec pass, **Code B1 balance pass round 2** (Gnawbone's rats vs kiting casters first) and **Code M1 first horse** (bought after Malrec), then **Code J1 teammate jump** (testing-only, one way: teleport to the player who died; for the owner's two-phone play) (sent to Code by Desk, Nov 30), **Sound Z1** (owner's line: loot, spell casts, ambience, then a cue for every monster/boss move; separate volume sliders), then his playtest. **Waiting for his OK:** Art 2's 2 horse questions, Art 1's 2 King questions (v0.285, Art lane showcase), his v0.269/v0.271 test notes, showcase draft 4 notes. **Waiting for his playtest:** playthrough, timed climb, two-phone test, borders walk, wizard's lines. New backlog idea: fighting on horseback in later zones. **Art 1 next: W1 wolf family north/south views** (moved from Art 2); Necromancer skill animations wait until after the playthrough |
 
 ## Last shipped (Nov 28–30)
+- v0.296 Art 2: Malrec swing back edge tapered; finale decided (two demon souls, a watching eye, the flood slows you)
 - v0.295 Code: Gnawbone's rats frail (casters can win), Sanctuary/Bone Pair/Twin Plague tuned; the wizard sells the first horse after Malrec; teammate jump (testing)
 - v0.293 sound: loot round 2 (coins on buy/sell only, one at a time, heavenly orb, bell chimes) + volume sliders
 - v0.292 Art 2: Malrec draft fixes (walk bob, sigil off, swing shoulder in, Candle Wake eyes only); finale idea to backlog
