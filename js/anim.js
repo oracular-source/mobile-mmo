@@ -38,7 +38,7 @@ function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
   const sr=m.def.float?3:Math.max(4,Math.round(img.w/2.4)); // the same shadow it had standing
   if(m.def.death==='flip'&&MOB_DEATH_IMG[m.def.img]){const k=m.def.img,vs=[k,k+'_2',k+'_3'].filter(v=>MOB_DEATH_IMG[v]),D=MOB_DEATH_IMG[vs[Math.floor(Math.random()*vs.length)]]; // cultists have 2 more deaths, picked at random (looks only, so Math.random, not the game's dice)
     if(m.def.end)fxo.push({k:'dim',x:m.x,y:m.y,t:0,life:2.6}); // Malrec: the room dims as he falls (owner, Nov 28)
-    fxo.push({k:'flip',D:D,x:m.x,y:m.y+1-(m.def.float?6:0),dir:m.dir,iw:img.w,sr:m.def.shadow||sr,sy:m.y,fl:!!m.def.float,t:0,life:D.stay?Infinity:deathLife(D),stay:D.stay,type:m.type,z:zoneId});return} // stay: Malrec's empty robes lie there through the finale (owner, Nov 30) until you leave or he is back // a family death drawn as frames (rats, beetles, boar, wisp, cultists); a floating wisp dies where it hovers
+    fxo.push({k:'flip',D:D,x:m.x,y:m.y+1-(m.def.float?6:0),dir:m.dir,iw:img.w,sr:m.def.shadow||sr,sy:m.y,fl:!!m.def.float,t:0,life:D.stay?Infinity:deathLife(D),stay:D.stay,type:m.type,z:zoneId,lan:m.lan&&m.def.img==='malrec'?{x:m.lan.x,y:m.lan.y,tt:time}:null});return} // stay: Malrec's empty robes lie there through the finale (owner, Nov 30) until you leave or he is back // a family death drawn as frames (rats, beetles, boar, wisp, cultists); a floating wisp dies where it hovers
   // The Prior and the Bellringer, killed for good in the finale: they leave the way they left at half health (sinking
   // into his water, melting into the dark) rather than the plain sink.
   const V=MOB_DEATH_IMG[m.def.img+'_vanish'];if(V){fxo.push({k:'flip',D:V,x:m.x,y:m.y+1,dir:m.dir||1,iw:img.w,sr:sr,sy:m.y,fl:true,t:0,life:deathLife(V)});return}
@@ -303,7 +303,7 @@ function fxDraw(){
       const last=i===T.length-1,e=f.t-acc; // on the last frame: lies there (its time + hold), then fades; old deaths without fade fade over the last frame
       const a=!last||D.stay?1:D.fade?Math.max(0,Math.min(1,1-(e-T[i]-(D.hold||0))/D.fade)):Math.max(0,1-e/T[i]);
       if(f.sr){lx.globalAlpha=f.fl?a*Math.max(0,1-f.t/f.life):a;shadow(f.x,f.sy,f.sr)} // its shadow stays under it (a wisp's goes as it does)
-      lx.globalAlpha=a;drawPose(D.f[i],f.x,f.y,f.dir,f.iw);lx.globalAlpha=1}
+      lx.globalAlpha=a;drawPose(D.f[i],f.x,f.y,f.dir,f.iw);if(f.lan)malrecLanFlip(f,D.f[i]);lx.globalAlpha=1} // f.lan: Malrec's floating lantern going down with him (js/malrec.js)
     else if(f.k==='parc'||f.k==='pthrust')playerFxDraw(f)
 });finFxDraw()} // the finale bosses' dark shapes (js/malrec_finale.js)
 // Every frame, after the lighting (so the dark doesn't swallow it): the bone in the King's hand, in the air and in pieces.

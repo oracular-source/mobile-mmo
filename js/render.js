@@ -941,7 +941,9 @@ function render(){
     shadow(m.x,m.y,nim?Math.max(3,Math.round(nim.w/2.6)):m.def.shadow||Math.max(4,Math.round(img.w/2.4))); // shadow field: sized to the body when a staff widens the picture (Malrec); narrower from the front or back, like the horse
     if(m.def.rare){const pr=0.5+0.5*Math.sin(time*3),rw=Math.round(img.w/2)+2;lx.globalAlpha=0.09+0.08*pr;lx.fillStyle='#d8c8ff';lx.beginPath();lx.ellipse(Math.round(m.x),Math.round(m.y),rw,Math.max(2,Math.round(rw/3)),0,0,7);lx.fill();lx.globalAlpha=1;
       if(Math.random()<0.12)parts.push({x:m.x+(Math.random()-0.5)*img.w,y:m.y-Math.random()*img.h,vx:0,vy:-8,t:0,life:0.7,col:'#e6dcff'})} // the faint glow that says "rare" (visual only, no game rolls)
+    malrecLan(m,pf,0); // Brother Malrec's floating lantern, when it is behind him (js/malrec.js)
     if(nim)drawSprite(nim,m.x,m.y+1,1,0,false);else if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
+    malrecLan(m,pf,1); // ... and in front of him
     if(m.root>0){lx.fillStyle='#5e3e24';for(let i=-5;i<=5;i+=2)lx.fillRect(Math.round(m.x)+i,Math.round(m.y)-((i+Math.floor(time*3))%3===0?2:1),1,2);lx.fillStyle='#3f6b3a';lx.fillRect(Math.round(m.x)-4,Math.round(m.y)-3,1,1);lx.fillRect(Math.round(m.x)+4,Math.round(m.y)-2,1,1)}
     if(m.snare>0&&Math.floor(time*3)%2===0&&!fxo.some(f=>f.k==='bola'&&f.m===m)){ // the bola's wrap already shows the snare (v0.245)
       lx.fillStyle='#5f9ea0';lx.fillRect(Math.round(m.x)-3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x)+3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x),Math.round(m.y)+1,1,1)}

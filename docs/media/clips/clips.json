@@ -7413,5 +7413,95 @@
   "file": "v0.314-finale-carpet-sunk.gif",
   "title": "Malrec's finale: carpet under the water",
   "note": "Owner's note on v0.311: the red carpet now sinks under the flood (dim red seen through the water, ripples over it) instead of drawing on top. It comes back dry when a retry drains the room."
+ },
+ {
+  "version": "v0.319",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Draft: Malrec's eye",
+  "file": "v0.319-malrec-eye-draft.gif",
+  "title": "Malrec's one big eye (draft)",
+  "note": "Draft only, not in the game. Left: today's Malrec with two ember eyes. Middle, Take A: one pale eyeball in the dark of his hood (5x3 pixels, ember iris, dark slit pupil, one red vein), the same eye that floats out of him at the finale, in miniature. Right, Take B: one ember eye glowing out of the dark, with a dim red glow beside it. Both blink slowly once per loop and glance back, then forward.",
+  "ask": [
+   "Take A or B (or neither)?",
+   "Eye size inside the hood right?"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.319",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Draft: Malrec's eye",
+  "file": "v0.319-malrec-eye-draft2.gif",
+  "title": "Malrec's eye, open hood (draft 2)",
+  "note": "Draft only, not in the game. Take A again, now shown instead of hidden: the hood's face hole is opened up (back edge pulled in, top raised, gold bottom rim widened; his outline and size are unchanged) and one big staring eye fills it: bright dirty-white ball with a highlight, red veins, ember cat iris with a black slit and a wet catchlight, and a dark red rim so it pops off the black. A1: 6x4 eye, hood opened a bit. A2: 7x5 eye, hood opened more. Left: today's Malrec for comparison. Both blink slowly and glance back and forth.",
+  "ask": [
+   "A1 or A2?",
+   "Hood opened enough?"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.319",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Draft: Malrec's eye",
+  "file": "v0.319-malrec-eye-draft3.gif",
+  "title": "Malrec's white eye (draft 3)",
+  "note": "Draft only, not in the game. Draft 2's opened hood and big 7x5 eye, but now a white eyeball: bright white with a little shade at the bottom, three thin red veins, and a small dark crimson iris (3x3) with a black slit and one ember pixel, so there's lots of white staring at you. No orange glow. Dark red rim, slow blink and glances kept. Left: today's Malrec; middle: draft 1's Take A for comparison.",
+  "ask": [
+   "This one?"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.319",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.319-malrec-eye-idle.gif",
+  "title": "Brother Malrec's one white eye, standing and walking",
+  "note": "In the game now: the hood is opened and one white eye stares out of it (draft 3) in every frame where his face shows; the two ember eyes and the red glow under them are gone. Standing it blinks every 3-6 s and now and then glances (here a blink, a glance forward, then a blink as he walks). The lantern is back where it hung, a pixel lower, no chain, with a slow 1 px bob and a little lag after the staff. No hands any more: where his fist held the staff there is an empty sleeve cuff, so the staff floats in the sleeve. Real game, true speed, x4.",
+  "ask": [
+   "Eye reads in the fight?",
+   "Empty sleeve on the staff reads?"
+  ]
+ },
+ {
+  "version": "v0.319",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.319-malrec-eye-swing.gif",
+  "title": "Brother Malrec's staff bash with the eye",
+  "note": "The round-the-head lantern loop and the jump after the hit are gone: in every frame the lantern hangs where it always did (on the crook, laid back over his head in the hold), easing after the staff so it weaves a little. The eye stays wide open through the swing. One swing facing right, one facing left. Real game, true speed, x5.",
+  "ask": [
+   "Lantern back in place, floating?"
+  ]
+ },
+ {
+  "version": "v0.319",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.319-malrec-eye-entrance.gif",
+  "title": "Brother Malrec's entrance: the eye opens",
+  "note": "Praying with his head bowed the eye is shut (a dark lid with a crease); as he starts to rise it opens to a slit, then wide as he stands and the candles relight. Real game, true speed, x5 (the walk up the carpet is skipped).",
+  "ask": [
+   "Eye opening on the rise?"
+  ]
+ },
+ {
+  "version": "v0.319",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.319-malrec-eye-death.gif",
+  "title": "Brother Malrec's death: the eye leaves the hood",
+  "note": "As he collapses, on the frame his hood goes empty the small eye pulls out of it and floats up, growing into the finale's watching eye as it rises (about 0.8 s), so it reads as the same eye. The robes stay on the floor with no eye in them. Souls and the bosses' timing unchanged. Real game, true speed, x5.",
+  "ask": [
+   "Eye leaving the hood reads?"
+  ]
  }
 ]

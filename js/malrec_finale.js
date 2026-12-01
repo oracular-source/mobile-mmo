@@ -64,9 +64,21 @@ function finSoulDraw(s){const N=MFN.soul;if(s.t<N.wrap)return;const m=s.m,S=finS
 
 /* ---------- the watching eye ---------- */
 // Rises out of Malrec's robes (x,y) once the souls are away, then hangs over the fight.
+// v0.317 (owner Nov 30): it is HIS eye. If his death is playing here, it waits for the frame his hood goes empty
+// (MALREC_AT.eyeOutT), pulls out of the hood at the eye's spot (eyeOut) as the small 7x5 eye and grows into the full eye
+// as it rises (MFN_GROW s). A retry or a guest who didn't see him fall: it rises from the robes as before.
+const MFN_GROW=0.8;
 function finEyeStart(x,y){if(logMute)return;const E=MFN.eye;
-  MFIN.eye={x0:x,y0:y-6,x:x,y:y-6,hx:x,hy:y-6-E.hover,t:-E.start,z:zoneId,blinkAt:fr(E.blink[0],E.blink[1]),blinkT:0,look:{x:0,y:0},gl:null,flee:null,seen:{}};
+  const f=typeof fxo!=='undefined'&&fxo.find(q=>q.k==='flip'&&q.type==='malrec'&&q.t<0.5&&q.z===zoneId),A=MALREC_AT;
+  const x0=f?f.x+(f.dir<0?-1:1)*A.eyeOut[0]:x,y0=f?f.y+A.eyeOut[1]:y-6;
+  MFIN.eye={x0:x0,y0:y0,x:x0,y:y0,hx:x,hy:y-6-E.hover,t:f?f.t-A.eyeOutT:-E.start,grow:f?1:0,dir:f?f.dir:1,z:zoneId,blinkAt:fr(E.blink[0],E.blink[1]),blinkT:0,look:{x:0,y:0},gl:null,flee:null,seen:{}};
   finEyeCue('rise')}
+// The full eye (white and a centred iris) as one picture, for drawing it scaled while it grows out of the hood.
+function finEyeFull(){const I=finImgs();if(I.full)return I.full;const Ed=MFIN_FX.eye,B=Ed.ball,W=B[0].length,H=B.length,R=Ed.iris,c=document.createElement('canvas');
+  c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(I.ballIm.c,0,0);
+  for(let j=0;j<R.length;j++)for(let i=0;i<R[0].length;i++){const ch=R[j][i],xx=(W>>1)-(R[0].length>>1)+i,yy=(H>>1)-(R.length>>1)+j;
+    if(ch==='.'||'wWsv'.indexOf(B[yy][xx])<0)continue;g.fillStyle=Ed.irisPal[ch];g.fillRect(xx,yy,1,1)}
+  return I.full=c}
 function finEyeFlee(){const e=MFIN.eye;if(!e||e.flee)return;e.flee={t:0,dx:(Math.random()<0.5?-1:1)};finEyeCue('flee')}
 function finEyeAbort(){const e=MFIN.eye;if(e&&!e.flee)e.flee={t:0,abort:1}}
 // Who it watches: the nearest player standing (you or anyone in your group here).
@@ -75,7 +87,7 @@ function finEyeTick(dt){const e=MFIN.eye;if(!e)return;if(e.z!==zoneId){MFIN.eye=
   if(e.t<0)return;
   // Rising out of the robes, then drifting slowly to hang over the middle of the fight (between the robes and whoever it watches).
   const tg=finEyeTarget(e);
-  if(e.t<E.rise){const u=finEase(e.t/E.rise);e.x=e.x0;e.y=e.y0+(e.hy-e.y0)*u}
+  if(e.t<E.rise){const u=finEase(e.t/E.rise);e.x=e.x0+(e.hx-e.x0)*u;e.y=e.y0+(e.hy-e.y0)*u}
   else if(!e.flee){if(tg){const gx=(e.x0+tg.x)/2,gy=(e.y0+tg.y)/2-E.hover;e.hx+=(gx-e.hx)*Math.min(1,E.drift*dt);e.hy+=(gy-e.hy)*Math.min(1,E.drift*dt)}
     e.x=e.hx;e.y=e.hy+Math.sin(e.t*E.bobHz*6.283)*E.bob}
   // A boss falls: it glances at the body a moment (and later may say something).
@@ -96,7 +108,8 @@ function finEyeTick(dt){const e=MFIN.eye;if(!e)return;if(e.z!==zoneId){MFIN.eye=
       if(Math.random()<0.9)parts.push({x:e.x+fr(-1,1),y:e.y+fr(-1,1),vx:-f.dx*fr(4,12),vy:fr(2,8),t:0,life:fr(0.2,0.4),col:Math.random()<0.4?'#c8301c':'#2c1420'});
       if(u>=1)MFIN.eye=null}}}
 function finEyeDrawLit(){const e=MFIN.eye;if(!e||e.t<0)return;const E=MFN.eye,I=finImgs(),Ed=MFIN_FX.eye,B=Ed.ball,W=B[0].length,H=B.length;
-  let a=Math.min(1,e.t/0.35),shake=0,pupil=1;
+  if(e.grow&&e.t<MFN_GROW){finEyeGrow(e);return}
+  let a=e.grow?1:Math.min(1,e.t/0.35),shake=0,pupil=1;
   if(e.flee){const F=E.flee,f=e.flee;if(f.abort)a*=Math.max(0,1-f.t/E.abort);else{pupil=0;if(f.t>F.stare&&f.t<F.stare+F.shake)shake=Math.floor(f.t*40)%2?1:-1;if(f.t>F.stare+F.shake)a*=Math.max(0,1-(f.t-F.stare-F.shake)/F.zip)}}
   const X=Math.round(e.x)-(W>>1)+shake,Y=Math.round(e.y)-(H>>1);lx.globalAlpha=a;
   lx.drawImage(I.ballIm.c,X,Y);
@@ -110,6 +123,11 @@ function finEyeDrawLit(){const e=MFIN.eye;if(!e||e.t<0)return;const E=MFN.eye,I=
   if(e.blinkT>0){const q=1-Math.abs(1-2*e.blinkT/E.blinkDur),rows=Math.round(q*(H-2));
     for(let yy=1;yy<=rows&&yy<H;yy++)for(let xx=0;xx<W;xx++){if(white.indexOf(B[yy][xx])<0)continue;lx.fillStyle=yy===rows?Ed.lid.edge:Ed.lid.lid;lx.fillRect(X+xx,Y+yy,1,1)}}
   lx.globalAlpha=1}
+// Coming out of his hood: the hood's own small eye for a moment, then the full eye growing from that size to its own.
+function finEyeGrow(e){const u=e.t/MFN_GROW,X=Math.round(e.x),Y=Math.round(e.y);
+  if(u<0.2){const im=meyeImgs().open;lx.drawImage(e.dir<0?im.f:im.c,X-3,Y-2);return}
+  const c=finEyeFull(),q=finEase((u-0.2)/0.8),s=7/c.width+(1-7/c.width)*q,w=Math.max(7,Math.round(c.width*s)),h=Math.max(5,Math.round(c.height*s));
+  lx.imageSmoothingEnabled=false;lx.drawImage(c,X-(w>>1),Y-(h>>1),w,h)}
 // The hook for its lines (later: it talks to players). cue: 'rise', 'boss' (one of the two falls), 'flee'. No lines yet.
 function finEyeCue(cue){const L=MFN.lines&&MFN.lines[cue];if(!L||!L.length)return;finEyeSay(L[Math.floor(Math.random()*L.length)])}
 function finEyeSay(txt){const e=MFIN.eye;if(!e||!txt)return;floatText(e.x,e.y-14,txt,'#e4b0a0');log(txt,'#e4b0a0')}

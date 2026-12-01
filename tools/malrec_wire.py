@@ -11,7 +11,10 @@ body (base column 11, MALREC_BODY.ax), so those ax values move 4 left and the ca
 already use column 11.
 Run: python3 tools/malrec_wire.py
 """
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from malrec_lantern import strip  # v0.317: the lantern floats, drawn by js/malrec.js; frames carry lp/ln instead
+import malrec_eye  # v0.317: one white eye in the opened hood (owner picked draft 3); frames carry eb (the eye box)
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 M = os.path.join(ROOT, 'tools', 'malrec')
@@ -21,22 +24,58 @@ AX = 11            # body centre column in the 31x31 base
 SHIFT = 15 - AX    # drafts' swing/cast ax are base column 15
 
 
+def lan(o, rows, ax, by, eye='c'):
+    """Take the lantern out of a frame; keep where it was (lp) and how it looked (ln) on the frame object o.
+    Then open the hood and put the white eye in it (eye: 'c' open, 'none' = the eye has left); eb = the eye box."""
+    r2, lp, ln = strip(rows, ax, by)
+    r2, eb = malrec_eye.apply(r2, eye)
+    o['rows'] = r2
+    if lp:
+        o['lp'], o['ln'] = lp, ln
+    if eb:
+        o['eb'] = eb
+    return o
+
+
+def eyepal(p):
+    return dict(p, **malrec_eye.PAL)
+
+
 def fix(p):
-    return {'rows': p['rows'], 'ax': p['ax'] - SHIFT, 'by': p['by']}
+    return lan({'ax': p['ax'] - SHIFT, 'by': p['by']}, p['rows'], p['ax'] - SHIFT, p['by'])
 
 
 def cast(C):
-    return {'pal': C['pal'], 'h': [fix(p) for p in C['h']], 'r': [fix(p) for p in C['r']], 'rt': C['rt']}
+    return {'pal': eyepal(C['pal']), 'h': [fix(p) for p in C['h']], 'r': [fix(p) for p in C['r']], 'rt': C['rt']}
 
 
 # ---- js/data/malrec.js ----
 A = casts['anchors']
-body = {'pal': base['palette'], 'ax': AX, 'stand': base['stand'], 'step': base['step'],
-        'idle': base['idle'], 'idle_t': base['idle_t'], 'walk': base['walk'], 'walk_t': base['walk_t']}
+def lanlist(L):
+    out = [lan({}, r, AX, 0) for r in L]
+    return [o['rows'] for o in out], [[o['lp'], o['ln'], o.get('eb')] for o in out]
+
+
+idle, idle_l = lanlist(base['idle'])
+walk, walk_l = lanlist(base['walk'])
+body = {'pal': eyepal(base['palette']), 'ax': AX, 'stand': lanlist([base['stand']])[0][0], 'step': lanlist([base['step']])[0][0],
+        'idle': idle, 'idle_t': base['idle_t'], 'walk': walk, 'walk_t': base['walk_t'], 'lan': {'idle': idle_l, 'walk': walk_l}}
+# Death: the frames with the lantern still upright carry lp; the first one without shows it lying on the floor (land).
+# The eye stays in the hood until the frame his old eyes went dark; from then on the hood is empty: the eye has come out
+# and js/malrec_finale.js floats it up from there (eyeOut, eyeOutT) into the finale's watching eye.
+ei = next(i for i, p in enumerate(death['f']) if not any(c in 'eE' for r in p['rows'] for c in r))
+dfr = [lan({'ax': p['ax'], 'by': p['by']}, p['rows'], p['ax'], p['by'], 'c' if i < ei else 'none') for i, p in enumerate(death['f'])]
+lastEye = dfr[ei - 1]
+eyeOut = [lastEye['eb'][0] + 3 - lastEye['ax'], lastEye['eb'][1] + 2 - len(lastEye['rows']) + lastEye['by']]
+li = next(i for i, o in enumerate(dfr) if 'lp' not in o)
+lr = dfr[li]['rows']
+pts = [(x, y) for y, r in enumerate(lr) for x, ch in enumerate(r) if ch in 'cCuU' and x > dfr[li]['ax'] + 8]
+land = [round(sum(p[0] for p in pts) / len(pts)) - dfr[li]['ax'], round(sum(p[1] for p in pts) / len(pts)) - len(lr) + dfr[li]['by'], li]
 at = {'boltFrom': [A['bolt_from'][0] + SHIFT, A['bolt_from'][1]],
       'wakeFlame': [[x + SHIFT, y] for x, y in A['wake_flame']],
       'lantern': [A['lantern_flame_standing'][0] + SHIFT, A['lantern_flame_standing'][1]],
-      'shadow': 9}
+      'shadow': 9, 'lanLand': land,
+      'eye': malrec_eye.overlay(), 'eyePal': malrec_eye.PAL, 'eyeOut': eyeOut, 'eyeOutT': round(sum(death['t'][:ei]), 3)}
 js = ("// Brother Malrec's body (Art 2, v0.303; owner-approved v0.288 pass): numbers only, from tools/malrec_wire.py.\n"
       "// 31x31, faces right (the game mirrors for left), feet on the bottom row, ax = his body's middle column (not the\n"
       "// canvas middle: the staff and lantern hang off his right). idle = a breathing loop (idle_t seconds per frame);\n"
@@ -63,14 +102,14 @@ def edit(name, fn, ascii_):
 
 
 def poses(d):
-    P = {'t': swing['t'], 'pal': swing['pal']}
+    P = {'t': swing['t'], 'pal': eyepal(swing['pal'])}
     for k in ('wind', 'wind2', 'smear', 'hit', 'rec'):
         P[k] = fix(swing[k])
     P['tell'] = swing['tell']  # wind2 shows for this last share of HIS wind-up (others use GF_TELL, js/anim.js)
     d['malrec'] = P
     # the empty robes heap: stay = lies there (no fade) until the area is left or he is back (js/anim.js)
-    d['_deaths']['malrec'] = {'t': death['t'], 'hold': death['hold'], 'fade': 0, 'stay': 1, 'pal': death['pal'],
-                              'f': death['f']}
+    d['_deaths']['malrec'] = {'t': death['t'], 'hold': death['hold'], 'fade': 0, 'stay': 1, 'pal': eyepal(death['pal']),
+                              'f': dfr}
 
 
 def mcasts(d):

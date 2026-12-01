@@ -13,7 +13,7 @@
 //   rose and went home (the host died) sees him praying in the dark until the fight starts again (known gap).
 // - The sim fights him in the arena, not in the sanctum, so it never sees the entrance (sim numbers unchanged).
 const MENT={img:null};
-function mentImgs(){if(MENT.img)return MENT.img;const E=MALREC_ENTRANCE,f=fr=>Object.assign(mk(fr.rows,E.pal),{t:fr.t,stage:fr.stage,lamp:fr.lamp});
+function mentImgs(){if(MENT.img)return MENT.img;const E=MALREC_ENTRANCE,f=fr=>Object.assign(mk(fr.rows,E.pal),{t:fr.t,stage:fr.stage,lamp:fr.lamp,lp:fr.lp,ln:fr.ln});
   return MENT.img={pray:E.pray.map(f),rise:E.rise.map(f),riseT:E.rise.reduce((a,fr)=>a+fr.t,0),prayT:E.pray.reduce((a,fr)=>a+fr.t,0)}}
 // The frame for a time into a list (looped for the prayer, held on the last for the rise).
 function mentFrame(L,t,loop){const tot=L.reduce((a,f)=>a+f.t,0);if(loop)t=t%tot;let acc=0;for(const f of L){acc+=f.t;if(t<acc)return f}return L[L.length-1]}
@@ -30,7 +30,7 @@ function malrecEntLights(){const A=curArea();if(!A||A.id!=='dungeon1_f2')return 
   mobs.forEach(m=>{if(m.dead||!m.def.end)return;let r=0;
     if(m.ent){const I=mentImgs();r=(m.ent.st==='pray'?mentFrame(I.pray,m.ent.t,true):mentFrame(I.rise,m.ent.t,false)).lamp}
     else if((run.malStage|0)>=4)r=E.glow;
-    if(r)out.push({x:m.x+(m.dir<0?-E.lx:E.lx),y:m.y+E.ly,r:r,w:Math.round(r*E.warm)})});
+    if(r)out.push({x:m.lan?m.lan.x:m.x+(m.dir<0?-E.lx:E.lx),y:m.lan?m.lan.y:m.y+E.ly,r:r,w:Math.round(r*E.warm)})}); // the light sits on the floating lantern (js/malrec.js)
   return out}
 // The mob tick hook (update.js). True = skip the rest of its tick (he or a deacon is holding still for the entrance).
 function malrecEntTick(m,dt){
@@ -65,10 +65,13 @@ function malEntRise(m,e,dt){const I=mentImgs();e.t+=dt;const f=mentFrame(I.rise,
   mobs.forEach(o=>{if(o.entHold===m)o.entHold=null});
   if(e.by){if(peers.get(e.by))engage(m,false,e.by)}
   else if(m.state==='chase'||!(hidden()||player.fd>0))engage(m); // a hidden player who only walked close stays unseen
-  if(!m.mirror)log('Brother Malrec rises, eyes burning.','#ffb37a')}
+  if(!m.mirror)log('Brother Malrec rises, his eye burning.','#ffb37a')}
 // Host's tell on a guest (net.js 'cp' 'malent'): play the rise on the copy.
 function malrecEntGuest(m){if(!m.ent)m.ent={st:'pray',t:0};malEntStart(m,null)}
 // Draw hook (render.js): true while the prayer or the rise is drawn instead of his normal body.
 function malrecEntDraw(m){const e=m.ent;if(!e)return false;const I=mentImgs(),E=MALREC_ENTRANCE,im=e.st==='pray'?mentFrame(I.pray,e.t,true):mentFrame(I.rise,e.t,false);
   shadow(m.x,m.y,9);const R=m.dir>=0,X=Math.round(m.x),left=R?X-E.ax:X-(im.w-1-E.ax),top=Math.round(m.y)+1-im.h;
-  lx.drawImage(R?im.c:im.f,left,top);return true}
+  lx.drawImage(R?im.c:im.f,left,top);
+  if(im.lp){const d=R?1:-1,pr=e.st==='pray',L=lanStep(m,m.x+d*(im.lp[0]-(pr?4:0)),m.y+1+im.lp[1]+(pr?9:0)+LAN.down,pr?4:6); // praying: it hovers low beside him, dim; it lifts as he rises
+    L.back=false;L.sw=false;lanDraw(lanPic(im,E.pal),im.ln,L.x,L.y+Math.round(Math.sin(time*2*Math.PI/LAN.bob)*0.9),d)}
+  return true}
