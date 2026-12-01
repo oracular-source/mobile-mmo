@@ -463,6 +463,7 @@ function* paintGroundGen(A,g,groundOf){ // pauses after each row of tiles (see B
   if(!readsPixels())A.groundPx=img.data; // the minimap's colours when this browser can't read the canvas back (Firefox privacy)
   return {types:types,at:at}}
 const EDGE_STRIP=256; // game pixels of edge ground kept for the mirror past each map edge (more than the camera ever shows: about half a screen)
+let PAINT_A=null; // the area being painted, for props that look different on flooded tiles (the sunk carpet, v0.314)
 function* paintAreaGen(A){ // pauses between rows (see Build in slices)
   const W=A.w*T,H=A.h*T,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
   const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
@@ -648,7 +649,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         A.trees.push({tree:im,x:X-im.ox,y:Y+o.h*T-1,px:X-im.ox,py:Y-im.oy,b:[X-im.ox,Y-im.oy,X-im.ox+im.c.width-1,Y+o.h*T],a:1});return}
       if(o.kind==='chapel'){const im=chapelImg(o),X=o.x*T,Y=o.y*T;im.box=[0,0,im.c.width-1,im.c.height-1];
         A.trees.push({tree:im,x:X-im.ox,y:Y+o.h*T-1,px:X-im.ox,py:Y-im.oy,b:[X-im.ox,Y-im.oy+20,X-im.ox+im.c.width,Y+o.h*T],a:1});return} // sorted with characters, like a tree
-      drawObj(g,R,o)});
+      PAINT_A=A;drawObj(g,R,o);PAINT_A=null});
   yield}
   // Chests are drawn each frame in render.js (drawChests), since they open and fill again.
   return c;
@@ -669,6 +670,7 @@ const TREE_MIX_DEF=[['oak',0.5],['birch',0.25],['poplar',0.25]];
 const LEAVES={oak:['#1a2618','#223020','#3a4d33','#56704a'],birch:['#1e2a1a','#2b3a22','#4a5e36','#6e8450'],poplar:['#152119','#1d2d21','#31473a','#4b654f']};
 // Small shade shifts from tree to tree (never a rainbow): none, warmer, cooler, a yellowing crown.
 const SHADE=[[0,0,0],[6,3,-2],[-3,1,2],[11,7,-4]];
+function mixHex(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);return '#'+[16,8,0].map(k=>Math.round(((A>>k)&255)*(1-t)+((B>>k)&255)*t).toString(16).padStart(2,'0')).join('')} // a blend of two colours, t=0..1
 function shiftCol(hex,d){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map((v,i)=>Math.max(0,Math.min(255,v+d[i]+(d[i]&&v>60?Math.round(d[i]*(v-60)/120):0))));
   return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
 function pickByWeight(list,r){for(const [k,w] of list){if(r<w)return k;r-=w}return list[list.length-1][0]}
@@ -1395,12 +1397,16 @@ function drawCryptProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,r=ah(o.x,o.y,90);
   if(k==='carpet'){
     // The King's runner (love pass v0.103, owner: the throne room's floor was bare): a long red carpet from the door to the
     // dais steps, gold border, rotted through in places (the floor shows in the holes), dusty, frayed edges, a fringe at the door end.
-    const x0=X+3,w=W-6,y0=Y+1,h=H-5;
+    const x0=X+3,w=W-6,y0=Y+1,h=H-5,PA=PAINT_A;
+    const sunk=(px,py)=>{if(!PA)return false;const tx=Math.floor(px/T),ty=Math.floor(py/T),c=PA.rows[ty]&&PA.rows[ty][tx];return !!c&&AREA_TILES[c].tags.indexOf('flood')>=0};
     for(let j=0;j<h;j++)for(let i=0;i<w;i++){const n=ah(o.x*40+i,o.y*90+j,92),edge=i===0||i===w-1;
       const hole=(ah((o.x*40+i)>>2,(o.y*90+j)>>2,93)<0.07)&&n<0.8;if(hole)continue; // rotted through
       if(edge&&n<0.25)continue; // frayed edge
-      const b=i===2||i===w-3;R(x0+i,y0+j,1,1,edge?'#2e0e12':b?(n<0.15?'#4a3a1c':'#7a6230'):n<0.18?'#5a3a3a':n>0.9?'#5e1e24':'#4a161c')}
-    for(let i=0;i<w;i+=2)R(x0+i,y0+h,1,2+((i>>1)&1),'#5a3a2a'); // fringe at the door end
+      const b=i===2||i===w-3,col=edge?'#2e0e12':b?(n<0.15?'#4a3a1c':'#7a6230'):n<0.18?'#5a3a3a':n>0.9?'#5e1e24':'#4a161c';
+      if(sunk(x0+i,y0+j)){ // under the finale's flood (owner, Nov 30): the red seen through dark water, ripples over it
+        if(n>0.93)R(x0+i,y0+j,1,1,AP.floodHi);else R(x0+i,y0+j,1,1,mixHex(col,AP.flood[1],0.62))}
+      else R(x0+i,y0+j,1,1,col)}
+    for(let i=0;i<w;i+=2)R(x0+i,y0+h,1,2+((i>>1)&1),sunk(x0+i,y0+h)?mixHex('#5a3a2a',AP.flood[1],0.62):'#5a3a2a'); // fringe at the door end
     return true}
   if(k==='smashed_coffin'){
     // Grave robbers: the lid smashed, its head-end piece still on, pieces on the floor, the crowbar left wedged under it.

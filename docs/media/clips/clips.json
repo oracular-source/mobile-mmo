@@ -7394,11 +7394,21 @@
   "tag": "boss",
   "file": "v0.311-finale-full-flood.gif",
   "title": "Malrec's finale: the whole room floods",
-  "note": "Owner's notes on v0.310: no dry ring any more, the black water fills the sanctum wall to wall like the Prior's room and stays after the win. Malrec's empty robes and staff stay on the floor through it all.",
+  "note": "Owner's notes on v0.310: no dry ring any more, the black water fills the sanctum wall to wall like the Prior's room and stays after the win. Malrec's empty robes and staff stay on the floor through it all. Owner (19:24): slow and rise timing go to the balance pass; sink the carpet (v0.314).",
   "ask": [
    "The water slows you to 60% speed (a 40% slow, same as the Prior's room). Keep it, or soften it?",
    "It still takes 60 s to rise from the door to the far corners, so the middle (where you killed Malrec) floods last. Keep the slow build, or fill faster (the Prior's room fills in 3 s)?",
    "The red carpet down the middle still draws over the water, so it looks dry (it slows you like the rest). Sink it under the water too?"
-  ]
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.314",
+  "date": "2026-11-30",
+  "lane": "code",
+  "tag": "boss",
+  "file": "v0.314-finale-carpet-sunk.gif",
+  "title": "Malrec's finale: carpet under the water",
+  "note": "Owner's note on v0.311: the red carpet now sinks under the flood (dim red seen through the water, ripples over it) instead of drawing on top. It comes back dry when a retry drains the room."
  }
 ]
