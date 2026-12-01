@@ -682,6 +682,11 @@ function applyAbilityCore(a,t,fromHide){
     // frames, so number, damage and impact all land exactly on the jab and on the down stab (owner, v0.241).
     else if(a.beat){a.beat.forEach(w=>lateHits.push({t,wait:w,a,mult:mult*x}))}
     else for(let h=0;h<(a.hits||1)&&!t.dead;h++)hitMob(t,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult*x,a.shatter?'shatter':'direct',a.name);
+    // Throwing Knife bounce (owner, Nov 30: the Rogue's answer to adds like Gnawbone's rats): the knife skips on to the
+    // nearest a.bounce.n other mobs already fighting you (never pulls a pack: it's the Rogue's pull) within a.bounce.r of the target, each hit for a.bounce.x of the damage.
+    if(a.bounce){let from=t;mobs.filter(m=>m!==t&&!m.dead&&!m.vanished&&m.threat&&m.threat.p>0&&dist(m,t)<=a.bounce.r).sort((p,q)=>dist(p,t)-dist(q,t)).slice(0,a.bounce.n).forEach(m=>{
+      if(a.beam)beams.push({x1:from.x,y1:from.y-6,x2:m.x,y2:m.y-6,t:0,col:a.beam});from=m;
+      hitMob(m,abVal(a,'dmg')*a.bounce.x*rr(ROLL.hit[0],ROLL.hit[1])*(1-m.def.armor)*mult,'direct',a.name)})}
     if(a.melee)bladesong(t); // Bladesong (Bard fork): melee also nicks a mob beside the target
     if(a.weak&&!t.dead)weaken(t,a.weak,a.weakT); // Judgment (Cleric fork)
     // Living Bomb (Wizard fork): burns, then explodes onto everything near it (forkOnDeath sets it off early if the mob dies).
