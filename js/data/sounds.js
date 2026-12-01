@@ -233,12 +233,13 @@ const SOUNDS={
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.2,at:0.05,modes:[[3136,60,0.06,0.1]]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.2,at:0.12,modes:[[4186,60,0.06,0.08]]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.2,at:0.19,modes:[[3520,60,0.06,0.06]]}]},
-  // Blue drop (v0.286 tune, back in v0.305, owner Nov 30: "the old blue" with the new pink): a quick rising C-E-G of soft
-  // sine notes, each with an octave and a high sparkle. The v0.293 silver bell is in the sound archive.
-  chime_blue:{vol:0.23,rev:0.08,max:1,gap:0.2,jit:0.01,layers:[
-    {wave:'sine',f0:523,dur:0.3,att:0.004,vol:0.3},{wave:'sine',f0:1047,dur:0.25,att:0.004,vol:0.22},{wave:'sine',f0:4186,dur:0.2,att:0.004,vol:0.36},
-    {wave:'sine',f0:659,dur:0.3,att:0.004,vol:0.3,at:0.08},{wave:'sine',f0:1319,dur:0.25,att:0.004,vol:0.22,at:0.08},{wave:'sine',f0:5274,dur:0.2,att:0.004,vol:0.36,at:0.08},
-    {wave:'sine',f0:784,dur:0.35,att:0.004,vol:0.3,at:0.16},{wave:'sine',f0:1568,dur:0.3,att:0.004,vol:0.22,at:0.16},{wave:'sine',f0:6272,dur:0.2,att:0.004,vol:0.18,at:0.16}]},
+  // Blue drop (v0.293 silver bell; back in v0.309, owner Nov 30: "the silver bell struck twice", a small cousin of the pink
+  // church bell): a small silver bell struck twice, the second a fifth up, with a breath of air. Real bell partials (1, 2,
+  // 2.76, 5.4) and a beating pair for shimmer. The v0.286 rising tune is in the sound archive.
+  chime_blue:{vol:1,rev:0.1,max:1,gap:0.3,jit:0.01,layers:[
+    {wave:'noise',bp:6000,bp1:9000,fdur:0.2,q:0.8,att:0.004,dur:0.25,vol:0.06},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.5,modes:[[1760,90,0.9,0.12],[1764,90,0.9,0.1],[3520,90,0.6,0.06],[4858,90,0.4,0.05],[9504,90,0.18,0.03]]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.5,at:0.11,p:1.5,modes:[[1760,90,0.9,0.072],[1764,90,0.9,0.06],[3520,90,0.6,0.036],[4858,90,0.4,0.03],[9504,90,0.18,0.018]]}]},
   // Pink drop, the rarest sound (v0.287; v0.300 owner: the thump sounded like an electronic drum, removed): a short breath rushing in, then a church bell (hum, prime, a
   // brighter tierce, nominal as a beating pair, quiet upper partials) left to ring out with a faint shimmer. The bell is
   // the blue's grown-up cousin: same material, lower, bigger, longer. Long is fine: you hear it a few times in a playthrough.
@@ -265,9 +266,10 @@ const HURT_UNDER=0.55;
 const MOB_SFX_FAR=12*16; // noticing is heard at any distance, down to half volume this far away (12 tiles)
 const SFX_LIMIT=14; // at most this many sounds at once; extras are dropped, never queued
 // Loot (v0.286; v0.305 rarity only): blue-or-better gear plays only its rarity sound (js/audio.js sfxLoot).
-const LOOT_WAIT=0.35; // s after a kill before the loot sound, so the death cry finishes first
+const LOOT_WAIT=0.35; // s: shortest wait after a kill before the loot sound
+const LOOT_BEAT=0.08; // s of quiet between the end of the death cry and the loot sound (owner, Nov 30: loot after the death, never on top)
 const LOOT_CD=1.5;     // s: after a loot sound, another only plays if it's a better drop (fast kills don't chain sounds)
 // Crunch A/B (v0.300): bits = steps per sample (fewer = grittier), hold = samples held (2 ≈ 22 kHz like old OSRS,
 // 4 ≈ 11 kHz), wet = how much crunched sound replaces the clean one. SFX_CRUNCH picks the level in the game.
-const CRUNCH={off:{bits:16,hold:1,wet:0},light:{bits:8,hold:2,wet:0.5},full:{bits:8,hold:2,wet:1},heavy:{bits:6,hold:4,wet:1}};
-const SFX_CRUNCH='light'; // owner, Nov 30 (v0.305): Light, half and half (Full was too crunchy)
+const CRUNCH={off:{bits:16,hold:1,wet:0},soft:{bits:8,hold:2,wet:0.25},light:{bits:8,hold:2,wet:0.5},full:{bits:8,hold:2,wet:1},heavy:{bits:6,hold:4,wet:1}};
+const SFX_CRUNCH='soft'; // owner, Nov 30: between Off and Light (Light, half and half, was a little too crunchy), on everything

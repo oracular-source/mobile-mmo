@@ -125,7 +125,14 @@ function sfxLootKind(id){const it=ITEMS[id];if(!it||it.rar==='junk')return null;
   if(it.rar==='orb')return 'loot_orb';if(it.rar==='key')return 'loot_key';
   if(it.rar==='named')return 'chime_pink';if(it.rar==='rare')return 'chime_blue';
   return null} // plain gear is silent (owner, Nov 30)
-// ids = item ids; wait = seconds before the sound (LOOT_WAIT after a kill, 0 when you take something by hand).
+// How long a sound rings (s), from its recipe: the latest layer end (start + fade-in + length, or its ringing decay).
+function sfxLen(R){let e=0;(R&&R.layers||[]).forEach(L=>{const st=(L.at||0)+(L.att||0);e=Math.max(e,st+(L.dur||0.005));
+  if(L.modes)L.modes.forEach(md=>{e=Math.max(e,(L.at||0)+md[2])})});return e}
+// Loot waits for the death to finish (owner, Nov 30: loot sounds after the death sound, never on top of it): the monster's
+// own death cry length (lower-pitched bosses ring longer) plus a short beat, never less than LOOT_WAIT.
+function sfxAfterDeath(m){const f=m&&typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type],R=f&&SOUNDS['die_'+f.fam];
+  return R?Math.max(LOOT_WAIT,sfxLen(R)/(f.p||1)+LOOT_BEAT):LOOT_WAIT}
+// ids = item ids; wait = seconds before the sound (sfxAfterDeath after a kill, 0 when you take something by hand).
 function sfxLoot(ids,wait){
   const best=(ids||[]).map(id=>({id:id,k:sfxLootKind(id)})).filter(o=>o.k).sort((a,b)=>(LOOT_RANK[ITEMS[b.id].rar]||0)-(LOOT_RANK[ITEMS[a.id].rar]||0))[0];
   if(!best)return;const rank=LOOT_RANK[ITEMS[best.id].rar]||0,now=performance.now()/1000;

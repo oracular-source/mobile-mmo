@@ -35,9 +35,9 @@ const SOUND_ARCHIVE={
     {wave:'sine',f0:1319,dur:0.45,att:0.004,vol:0.25,at:0.36},{wave:'sine',f0:5274,dur:0.25,att:0.004,vol:0.25,at:0.36},
     {wave:'sine',f0:1568,dur:0.8,att:0.004,vol:0.12,at:0.45},{wave:'sine',f0:1574,dur:0.8,att:0.004,vol:0.12,at:0.45},
     {wave:'sine',f0:784,dur:0.8,att:0.004,vol:0.25,at:0.45},{wave:'sine',f0:6272,dur:0.6,att:0.004,vol:0.14,at:0.45},{wave:'sine',f0:6280,dur:0.6,att:0.004,vol:0.14,at:0.45}]}},
-  chime_blue_bell:{was:"Blue drop, v0.293 silver bell (struck twice a fifth apart). Out of play v0.305: the owner wanted the old v0.286 blue back.",for:"a shrine, a campfire rest, enchant success, the town bell",
-   r:{vol:1,rev:0.1,max:1,gap:0.3,jit:0.01,layers:[
-    {wave:'noise',bp:6000,bp1:9000,fdur:0.2,q:0.8,att:0.004,dur:0.25,vol:0.06},
-    {wave:'impulse',fix:0.41,hit:0.002,ring:0.5,modes:[[1760,90,0.9,0.12],[1764,90,0.9,0.1],[3520,90,0.6,0.06],[4858,90,0.4,0.05],[9504,90,0.18,0.03]]},
-    {wave:'impulse',fix:0.41,hit:0.002,ring:0.5,at:0.11,p:1.5,modes:[[1760,90,0.9,0.072],[1764,90,0.9,0.06],[3520,90,0.6,0.036],[4858,90,0.4,0.03],[9504,90,0.18,0.018]]}]}}
+  chime_blue_v286:{was:"Blue drop, v0.286 tune (quick rising C-E-G of soft sine notes). In play again in v0.305, out in v0.309: the owner picked the silver bell struck twice.",for:"a quest step done, a skill point ready, opening the Journal, a small fanfare",
+   r:{vol:0.23,rev:0.08,max:1,gap:0.2,jit:0.01,layers:[
+    {wave:'sine',f0:523,dur:0.3,att:0.004,vol:0.3},{wave:'sine',f0:1047,dur:0.25,att:0.004,vol:0.22},{wave:'sine',f0:4186,dur:0.2,att:0.004,vol:0.36},
+    {wave:'sine',f0:659,dur:0.3,att:0.004,vol:0.3,at:0.08},{wave:'sine',f0:1319,dur:0.25,att:0.004,vol:0.22,at:0.08},{wave:'sine',f0:5274,dur:0.2,att:0.004,vol:0.36,at:0.08},
+    {wave:'sine',f0:784,dur:0.35,att:0.004,vol:0.3,at:0.16},{wave:'sine',f0:1568,dur:0.3,att:0.004,vol:0.22,at:0.16},{wave:'sine',f0:6272,dur:0.2,att:0.004,vol:0.18,at:0.16}]}}
 };
