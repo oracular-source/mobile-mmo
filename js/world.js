@@ -757,12 +757,15 @@ function finaleTick(dt){const A=curArea();if(finale.done&&finale.L&&finale.L.ris
   finale.cd-=dt;if(finale.cd<-FINALE.pass){finale.turn=finale.turn==='toll'?'grasp':'toll';finale.cd=0} // the one whose turn it is can't reach you: pass
   const pr=finale.mobs.find(o=>o.def.grasp&&!o.dead);
   if(pr&&!player.dead&&!(player.stunT>0)&&inWater(player)&&dist(pr,player)>20)moveToward(player,pr.x,pr.y,FINALE.drag,dt); // the water drags you toward him
+  // v0.317 (owner, Nov 30: kill order matters): the Prior brought the water, so killing him while the Bellringer still
+  // stands drains it away (the old win drain, finaleDrainSlow). Kill the Bellringer first and you wade to the end.
+  if(!pr&&finale.L&&finale.mobs.some(o=>o.def.toll&&!o.dead)&&A===finale.A){finaleDrainSlow(A);log('With the Prior gone, the black water swirls away down the drains.','#9fd8c0')}
   if(finale.mobs.length&&finale.mobs.every(o=>o.dead))finishFinale()}
 // v0.310 (owner, Nov 30): won, the water STAYS (the Prior brought it, and the stairs out climb above it). If it was still
 // rising, the rest comes in over the next few seconds. Dying in it still sinks it back (finaleAbort), so a retry starts dry.
 function finishFinale(){finale.on=false;finale.done=true;finEyeFlee();const A=curArea(),L=finale.L;
   if(L&&L.rise&&L.rise.length){const now=time-L.t0,n=L.rise.length;L.rise.forEach((q,i)=>{q.at=Math.min(q.at,now+RISE.dur*(i+1)/n)})}
-  log('The two of them break apart into water and ash, and the monastery falls quiet at last. The black water stays.','#ffd27a');
+  log('The two of them break apart into water and ash, and the monastery falls quiet at last.'+(L?' The black water stays.':''),'#ffd27a');
   if(finale.pay){const P=finale.pay;finale.pay=null;P.m.paidLater=1;mobPay(P.m,P.how)} // Malrec's death counts now (owner, Nov 30): XP, loot, quest
   if(A&&A.instance&&finale.at)dungeonCleared(finale.at.x,finale.at.y)}
 // No longer used for a win (v0.310: the water stays); kept for reuse. The finale won (v0.198): its flood drained away toward the ring of stone in the middle like the Prior's room, back to the
