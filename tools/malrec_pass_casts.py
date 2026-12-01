@@ -12,8 +12,8 @@ What each cast does (formats match the game's tables, so the frames can be dropp
      step every 0.4 s) with a gold glow pulsing in time, brightest on the higher pose; it goes off with a gold flare at the
      lantern and gold light falling over him.
   3. Candle Wake (BOSS_FX.casts.malrec.wake, played once when it triggers; the showpiece). He heaves the lantern high over
-     his hood (drawing himself tall), the demon's glow under the hood flares H -> x -> X (at the peak the red blooms
-     between and under his eyes and the eyes go white-hot), the cage blazes and gold motes stream from it to a candle;
+     his hood (drawing himself tall), his eyes go white-hot (the dim glow under them stays as it is; owner, Nov 30: no
+     ember under the eyes, it read as a mouth), the cage blazes and gold motes stream from it to a candle;
      the candle's flame stretches up, flares white and a candle wisp tears free and drifts back to him. wakeheal: the
      wisp sinking into him (the clasp gem flares gold, the demon brightens).
 Glow is drawn into the frames with digit colours (1-4 ember for the bolt, 5-8 gold for the rite and the wake), only on
@@ -40,15 +40,11 @@ PAL = dict(sw.PAL, **{"1": "#a0461e", "2": "#ff9a4a", "3": "#ffd08a", "4": "#fff
 
 # ---------- body variants ----------
 def demon(rows, lvl):
-    """The demon's glow under the hood. 0 dim (H), 1 stirs (x), 2 x and white-hot eyes, 3 the Candle Wake peak:
-    X, and the red blooms a pixel round it (between and under the eyes) so it reads as a glow, not a grin."""
+    """The demon under the hood. 0 dim (H), 1 stirs (x), 2 x and white-hot eyes (base), 3 eyes only: the eyes go
+    white-hot and the glow below them stays dim (owner, Nov 30: a brighter glow under the eyes read as a mouth, so the
+    Candle Wake does just the eyes)."""
     if lvl <= 2: return base.demon(rows, lvl)
-    hs = [(c, r) for r in range(len(rows)) for c in range(22) if rows[r][c] == 'H']   # the glow cells (moves with breathe)
-    g = base.demon(rows, 2)
-    r0 = hs[0][1]; c0 = min(c for c, _ in hs); c1 = max(c for c, _ in hs)
-    pts = [(c, r, 'X') for c, r in hs]
-    pts += [(c0, r0 - 1, 'x'), (c1, r0 - 1, 'x'), (c0 - 1, r0, 'H'), (c1 + 1, r0, 'H')]   # a 2x2 ember between and under the eyes, dim falloff at the sides
-    return base.setp(g, pts)
+    return base.setp(rows, [(c, r, 'E') for r in range(len(rows)) for c in range(22) if rows[r][c] == 'e'])
 
 def body(lvl=0, up=False, gem=None, lit=None):
     rows = base.breathe(STAND, 1) if up else list(STAND)
@@ -179,11 +175,11 @@ HIGH = dict(hand=(24, 3), ang=0.32, up=True)   # held up and out toward the cand
 
 def wake_frames():
     seq = [  # (pose, demon level, lantern, halo, lantern swing, seconds)
-        (LIFT, 1, 'tall', 1, -1, 0.12),       # heaving it up; the lantern lags on its chain, the demon stirs
-        (HIGH, 2, 'tall', 2, 1, 0.14),        # high over the hood; eyes white-hot
-        (HIGH, 3, 'blaze', 3, 0, 0.22),       # the peak: the red blooms, the cage blazes, the motes leave
-        (HIGH, 2, 'tall', 2, 0, 0.22),        # held while the motes cross
-        (LIFT, 1, 'still', 1, 1, 0.14),       # lowering; the lantern swings the other way
+        (LIFT, 0, 'tall', 1, -1, 0.12),       # heaving it up; the lantern lags on its chain
+        (HIGH, 3, 'tall', 2, 1, 0.14),        # high over the hood; eyes white-hot (glow below stays dim)
+        (HIGH, 3, 'blaze', 3, 0, 0.22),       # the peak: eyes white-hot, the cage blazes, the motes leave
+        (HIGH, 3, 'tall', 2, 0, 0.22),        # held while the motes cross
+        (LIFT, 0, 'still', 1, 1, 0.14),       # lowering; the lantern swings the other way
         (RAISE, 0, 'dim', 0, -1, 0.10),       # settling (the next frame is his idle)
     ]
     r, rt = [], []
@@ -193,9 +189,9 @@ def wake_frames():
     return r, rt, seq
 
 def wakeheal_frames():
-    r = [stand_grid(lvl=1, gem='8', lant='tall', halo=2, specks=[(10, 14, '7'), (14, 13, '6'), (12, 11, '7')]),
-         stand_grid(lvl=2, gem='7', lant='tall', halo=1, specks=[(9, 16, '6'), (15, 15, '5')]),
-         stand_grid(lvl=1, gem=None, lant=None)]
+    r = [stand_grid(lvl=3, gem='8', lant='tall', halo=2, specks=[(10, 14, '7'), (14, 13, '6'), (12, 11, '7')]),
+         stand_grid(lvl=3, gem='7', lant='tall', halo=1, specks=[(9, 16, '6'), (15, 15, '5')]),
+         stand_grid(lvl=0, gem=None, lant=None)]
     return r, [0.12, 0.14, 0.16]
 
 def trim(g): return sw.trim(g, AX)
@@ -436,7 +432,7 @@ def main():
                 "(js/anim.js wakeDraw / world.js WAKE.form, code side): motes 0.26-0.62 s from wake_flame[2] to the candle, "
                 "candle flame stretches 0.56-0.94 s and splits at the end, wisp appears at 0.94 s (WAKE.form 0.5 -> 0.94; "
                 "the wisp shows up 0.44 s later than today, so the sim baseline may move).",
-        "wakeheal": "r: 0.12, 0.14, 0.16 (clasp and stole gems flare gold, demon brightens)"}
+        "wakeheal": "r: 0.12, 0.14, 0.16 (clasp and stole gems flare gold, eyes flare white-hot)"}
     json.dump(out, open(os.path.join(ROOT, 'tools', 'malrec', 'casts.json'), 'w'), indent=1)
 
     save(bolt_clip(*bolt_data), os.path.join(CLIPS, 'v0.288-malrec-ashbolt-new.gif'), 6)

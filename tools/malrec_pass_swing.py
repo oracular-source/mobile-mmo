@@ -9,7 +9,8 @@ the wind-up, like Greyfang's tell):
            crook. This is the tell: the long, readable hold before the blow.
   - smear: the staff comes down hard in front of him; the hood and mantle lean in, the lantern trails up and back.
   - hit:   the staff is out flat in front at head height, crook curled down onto the target; he is hunched into the blow,
-           the mantle's back edge flares out behind him, the lantern is flung forward past the crook.
+           the lantern is flung forward past the crook. (Owner, Nov 30: no mantle flare on the back side any more; it
+           popped his shoulder out, so his back edge only leans with him, like the strike frame.)
   - rec:   the staff lifts back toward upright, the lantern swings back the other way; the next frame (idle) has it
            hanging still again, so it settles.
 How it's drawn (the malrec_swing.py approach, no shearing): the staff is rebuilt every frame as one clean 1-pixel wood line
@@ -181,7 +182,7 @@ POSES = {
     'wind':  dict(hand=(20, 6),  ang=-0.15, lean=(-1, 0), swing=-2),          # heaving it up; lantern lags behind
     'wind2': dict(hand=(17, -3), ang=-0.40, lean=(-1, -1), swing=4, up=True), # held high over the hood; the tell
     'smear': dict(hand=(24, 7),  ang=0.75,  lean=(1, 1), swing=-3),           # coming down; lantern trails back
-    'hit':   dict(hand=(24, 14), ang=1.35,  lean=(2, 1), flare=1, swing=3),   # out flat at head height; hunched in
+    'hit':   dict(hand=(24, 14), ang=1.35,  lean=(2, 1), flare=0, swing=3),   # out flat at head height; hunched in (no back flare, owner Nov 30)
     'rec':   dict(hand=(24, 11), ang=0.62,  lean=(1, 0), swing=-2),           # easing back; lantern swings back
 }
 

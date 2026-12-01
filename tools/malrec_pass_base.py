@@ -11,7 +11,7 @@ References looked at first (owner rule): "pixel cult leader boss", "pixel dark p
 cult leader boss", and photos of monks' cowls, censers (thuribles on chains) and processional staffs. The shapes that make
 him read: the tall pointed hood with a dark face and lit eyes, the wide cape-over-bell triangle, the tall crook with a
 hanging light.
-Outputs: tools/malrec/base.json (palette, stand, step, idle frames + timings, anchors) for the other Malrec helpers, and
+Outputs: tools/malrec/base.json (palette, stand, step, idle + walk frames and timings, anchors) for the other Malrec helpers, and
 GIF clips in docs/media/clips/ (idle, walk, size compare), x6 nearest-pixel, full colour, no dithering.
 Run from the repo root: python3 tools/malrec_pass_base.py"""
 import json, os, subprocess
@@ -45,9 +45,9 @@ STAND = [
     "..kLLkBBBByyyyyBkk.....ksk.kyk.",
     ".kLLLLkBBBBBBLLLLLk....ksk..k..",
     ".kLLLBBkBBByXyBBBBBk...ksk.....",
-    ".kLoooooBBByYyBBBBBBk..ksk.....",
-    ".kLBoBoBBBByRyBBBBBBBkkwwk.....",
-    ".kLBBoBBBByRYRyBBBBBByvwwk.....",
+    ".kLBBBBBBBByYyBBBBBBk..ksk.....",
+    ".kLBBBBBBBByRyBBBBBBBkkwwk.....",
+    ".kLBBBBBBByRYRyBBBBBByvwwk.....",
     ".kbBBBBBByRRYRRyBBBbbbkkk......",
     ".kbyyyyyyRRRYRRRyyyyyykksk.....",
     "..kbBBByRRRRYRRRRyBbk..ksk.....",
@@ -71,13 +71,37 @@ def setp(rows, pts):
     for (c, r, ch) in pts: g[r][c] = ch
     return [''.join(r) for r in g]
 
-# Walk step (like mkWalk: stand + step): the front half of the hem lifts a row as he strides, a dark toe shows under it,
-# and the robe's back edge swings out a pixel. The staff stays planted (it's his walking stick).
-STEP = list(STAND)
-STEP[28] = "kbRRRRRRRRRRbbbbbbbbbbbksk....."
-STEP[29] = ".kbbbbbbbbbbkkkksSskkkkksk....."
-STEP[30] = "..kkkkkkkkkk...kkkkk....k......"
-assert all(len(r) == W for r in STEP)
+# Walk (owner, v0.288 notes): no feet and no hem shape change, just a bob like his breathing. The whole figure above
+# the robe's middle (hood, mantle, hand, staff top, lantern) drops a pixel while the bell squashes by one row, then rises
+# a pixel while the bell stretches by one row. The bottom rows (gold band, hem, outline) never change.
+CUT = 20   # the robe row that is dropped (squash) or doubled (stretch); rows 19-20 are the same shape, so it's seamless
+# The staff is his walking stick and stays planted (lantern too); only the body and the fist on the shaft bob, so the
+# fist slides a pixel on the shaft. Split the frame into a staff layer (shaft drawn through where the fist is) and a
+# body layer (cols 0-21 plus the fist's pixels in rows 15-18, cols 22-25).
+FIST = (15, 18, 22, 25)
+def layers(rows):
+    staff = [list('.' * 22 + r[22:]) for r in rows]
+    body = [list(r[:22] + '.' * (W - 22)) for r in rows]
+    for r in range(FIST[0], FIST[1] + 1):
+        shaft = ['.', 'k', 's', 'k']
+        for i, c in enumerate(range(FIST[2], FIST[3] + 1)):
+            staff[r][c] = shaft[i]
+            if rows[r][c] != shaft[i]: body[r][c] = rows[r][c]
+    return [''.join(r) for r in staff], [''.join(r) for r in body]
+
+def bob(rows, d):
+    """d = +1: the body above CUT moves down 1 (row CUT dropped). d = -1: the body up to CUT moves up 1 (row CUT doubled;
+    body row 0 is empty, so nothing is lost). Rows below CUT, the staff and the lantern never move."""
+    if d == 0: return list(rows)
+    staff, body = layers(rows)
+    if d > 0: body = ['.' * W] + body[:CUT] + body[CUT + 1:]
+    else: body = body[1:CUT + 1] + [body[CUT]] + body[CUT + 1:]
+    return [''.join(bc if bc != '.' else sc for sc, bc in zip(sr, br)) for sr, br in zip(staff, body)]
+
+WALK_DOWN = bob(STAND, +1)
+WALK_UP = bob(STAND, -1)
+STEP = WALK_DOWN   # 2-frame fallback for mkWalk (stand + step): the squash is the most different frame
+assert all(len(r) == W for r in STEP + WALK_UP) and len(STEP) == H and len(WALK_UP) == H
 
 # Idle loop pieces.
 def breathe(rows, up):
@@ -109,21 +133,21 @@ def demon(rows, lvl):
                 if rows[r][c] == 'e': pts.append((c, r, 'E'))
     return setp(rows, pts)
 
-def hem(rows, stir):
-    """The robe's hem stirs: the bottom red row ripples."""
-    if not stir: return list(rows)
-    return setp(rows, [(c, 28, 'r') for c in (4, 9, 14, 19)] + [(c, 29, 'R') for c in (6, 16)])
-
 # The loop: breathe in, hold, breathe out; candle flickers on its own beat; the demon's glow stirs once, flares once.
+# The bottom of the robe stays still (owner: no stirring pixels along the hem).
 IDLE = [
-    hem(demon(flame(STAND, 0), 0), 0),
-    hem(demon(flame(STAND, 1), 0), 1),
-    hem(demon(flame(breathe(STAND, 1), 2), 1), 1),
-    hem(demon(flame(breathe(STAND, 1), 0), 2), 0),
-    hem(demon(flame(STAND, 1), 1), 1),
-    hem(demon(flame(STAND, 2), 0), 0),
+    demon(flame(STAND, 0), 0),
+    demon(flame(STAND, 1), 0),
+    demon(flame(breathe(STAND, 1), 2), 1),
+    demon(flame(breathe(STAND, 1), 0), 2),
+    demon(flame(STAND, 1), 1),
+    demon(flame(STAND, 2), 0),
 ]
 IDLE_T = [0.32, 0.18, 0.26, 0.30, 0.18, 0.22]
+
+# Walk loop: down (squash), mid, up (stretch), mid. The candle flickers along; the demon glow stays dim while walking.
+WALK = [flame(WALK_DOWN, 0), flame(STAND, 1), flame(WALK_UP, 0), flame(STAND, 2)]
+WALK_T = [0.16, 0.12, 0.16, 0.12]
 
 ANCHORS = {
     "size": [W, H], "body_cols": [0, 21], "body_size": [22, 30],
@@ -135,6 +159,7 @@ ANCHORS = {
     "clasp_gem": [12, 13], "stole_gem": [12, 22], "stole_col": 12,
     "feet_row": 30, "hem_rows": [27, 29], "mantle_rows": [11, 18], "hood_rows": [1, 12],
     "breathe": "rows 0-12, cols 0-21 move up 1 px; row 13 stays",
+    "walk": "4-frame bob: down (rows 0-19 move down 1, row 20 dropped), stand, up (rows 1-20 move up 1, row 20 doubled), stand; rows 21-30 never move; 'step' = the down frame",
     "mirror": "faces right; the game mirrors for left",
 }
 
@@ -190,16 +215,12 @@ def game_data():
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    json.dump({"palette": PAL, "stand": STAND, "step": STEP, "idle": IDLE, "idle_t": IDLE_T, "anchors": ANCHORS},
+    json.dump({"palette": PAL, "stand": STAND, "step": STEP, "idle": IDLE, "idle_t": IDLE_T,
+               "walk": WALK, "walk_t": WALK_T, "anchors": ANCHORS},
               open(os.path.join(OUT, 'base.json'), 'w'), indent=1)
     save_gif(scene(IDLE), IDLE_T, os.path.join(CLIPS, 'v0.288-malrec-idle-new.gif'))
-    # walk: stand / step, two strides, with him drifting right one pixel per frame-pair over a scrolling-free floor
-    wf = []
-    for i in range(8):
-        rows = STAND if i % 2 == 0 else STEP
-        rows = flame(rows, (0, 1, 0, 2)[i % 4])
-        wf.append(rows)
-    save_gif(scene(wf), [0.2] * 8, os.path.join(CLIPS, 'v0.288-malrec-walk-new.gif'))
+    # walk: the 4-frame bob, twice round
+    save_gif(scene(WALK * 2), WALK_T * 2, os.path.join(CLIPS, 'v0.288-malrec-walk-new.gif'))
     # size compare: old Malrec, new Malrec, Skeleton King, a Warrior, all at true relative size, feet on one line
     d = game_data()
     cast = [(d['ms'], d['mstep'], d['mp']), (None, None, None), (d['ks'], d['kstep'], d['kp']), (d['wr'], d['wa'], d['wp'])]

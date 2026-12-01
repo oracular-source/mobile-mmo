@@ -18,12 +18,13 @@
    "tag": "Draft: Malrec pass",
    "file": "v0.288-malrec-size-compare.gif",
    "title": "New body next to the old one, the King and a Warrior (true size)",
-   "note": "Bigger: 22x30 (old 18x27, King 24x29, players 15x18). Taller hood with a gold rim around the face, ember eyes, a dim red demon glow under them; heavy shoulder mantle with a cult sigil on the back and ember gems; the crook now rises above his hood with the candle lantern hanging on a chain.",
+   "note": "Updated: sigil removed from his back. Bigger: 22x30 (old 18x27, King 24x29, players 15x18). Taller hood with a gold rim around the face, ember eyes, a dim red demon glow under them; heavy shoulder mantle with a cult sigil on the back and ember gems; the crook now rises above his hood with the candle lantern hanging on a chain.",
    "ask": [
     "Is the demon tell (dim red glow under the eyes, two ember gems) subtle enough, or stronger (faint ember cracks on hood/hands)?",
     "Keep the cult sigil on the back of his mantle, or plain?",
     "Lantern hanging from the crook (now) or caged on top of the staff (old)?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.288",
@@ -32,7 +33,7 @@
    "tag": "Draft: Malrec pass",
    "file": "v0.288-malrec-idle-new.gif",
    "title": "Idle",
-   "note": "Breathes (hood and shoulders rise a pixel), the candle steadies, leans and flares, the hem stirs, the demon glow stirs, eyes flash once."
+   "note": "Updated after your notes: no changing pixels along the bottom of the robe; sigil off his back. Breathes (hood and shoulders rise a pixel), the candle steadies, leans and flares, the hem stirs, the demon glow stirs, eyes flash once."
   },
   {
    "version": "v0.288",
@@ -41,7 +42,7 @@
    "tag": "Draft: Malrec pass",
    "file": "v0.288-malrec-walk-new.gif",
    "title": "Walk",
-   "note": "Two frames like other monsters: the front of the hem lifts and a boot toe shows; the staff stays planted."
+   "note": "Updated after your notes: he bobs like his idle (whole body down/up a pixel, robe squashes and stretches a row); no feet, bottom of the robe stays still. Two frames like other monsters: the front of the hem lifts and a boot toe shows; the staff stays planted."
   },
   {
    "version": "v0.288",
@@ -50,10 +51,11 @@
    "tag": "Draft: Malrec pass",
    "file": "v0.288-malrec-swing-new.gif",
    "title": "Staff swing",
-   "note": "Long wind-up: he heaves the staff high over his hood (the tell), then brings it down hard in front of him; the lantern lags and swings on its chain, then settles. No glow or trail: the pose carries it. Same timing as today.",
+   "note": "Updated after your notes: the back shoulder no longer pops out on the hit (pulled in 2 px); the rest unchanged. Long wind-up: he heaves the staff high over his hood (the tell), then brings it down hard in front of him; the lantern lags and swings on its chain, then settles. No glow or trail: the pose carries it. Same timing as today.",
    "ask": [
     "Enough with no motion arc, or one faint plain grey arc on the strike?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.288",
@@ -62,10 +64,11 @@
    "tag": "Draft: Malrec pass",
    "file": "v0.288-malrec-swing-target.gif",
    "title": "Staff swing with a target",
-   "note": "Hit shows on the target: knocked down and back a pixel, a few grey grit specks.",
+   "note": "Updated after your notes: shoulder pulled in 2 px on the hit. Hit shows on the target: knocked down and back a pixel, a few grey grit specks.",
    "ask": [
     "On the hit, lean in as now, or lunge harder (robe hem stepping too) for a heavier feel?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.288",
@@ -92,11 +95,12 @@
    "tag": "Draft: Malrec pass",
    "file": "v0.288-malrec-candlewake-new.gif",
    "title": "Candle Wake (the showpiece)",
-   "note": "He reaches the lantern toward the candle, the demon glow climbs to its peak (eyes white-hot), gold motes arc to the candle, its flame stretches white-hot and a wisp tears free; the wisp drifts back at real speed and sinks into his chest, his gems flare as it heals him.",
+   "note": "Updated after your notes: no glow under the eyes at the peak (read as a mouth); just white-hot eyes. He reaches the lantern toward the candle, the demon glow climbs to its peak (eyes white-hot), gold motes arc to the candle, its flame stretches white-hot and a wisp tears free; the wisp drifts back at real speed and sinks into his chest, his gems flare as it heals him.",
    "ask": [
     "It now takes about 0.9 s (today 0.5 s), so the wisp breaks free half a second later. OK, or keep it quick?",
     "At the peak, does the small ember under his eyes read as a glow, or as a mouth?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.288",
@@ -127,7 +131,8 @@
    "ask": [
     "The wisp: right amount of hint, subtler (just two eyes in smoke), or linger longer?",
     "Should the empty robes stay on the floor while the Prior and Bellringer come back for the finale, or fade when it starts?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.288",
@@ -143,7 +148,8 @@
    "for": [
     "v0.288-malrec-entrance-new.gif",
     "v0.288-malrec-entrance-b.gif"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.288",
@@ -161,6 +167,23 @@
     "v0.288-malrec-swing-new.gif",
     "v0.288-malrec-candlewake-new.gif",
     "v0.288-malrec-death-new.gif"
+   ],
+   "answered": true
+  },
+  {
+   "version": "v0.288",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Draft: Malrec pass",
+   "title": "Fixed from your notes (ready to build)",
+   "note": "Walk bob, robe bottom still, sigil off, swing shoulder in 2 px, Candle Wake eyes only. Entrance take A picked; robes stay during the finale.",
+   "ask": [
+    "Anything else before I build Malrec into the game (entrance A, new body, swing, casts, Candle Wake, death)?"
+   ],
+   "for": [
+    "v0.288-malrec-walk-new.gif",
+    "v0.288-malrec-swing-target.gif",
+    "v0.288-malrec-candlewake-new.gif"
    ]
   },
   {
