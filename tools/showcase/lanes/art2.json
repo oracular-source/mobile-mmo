@@ -3,6 +3,140 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.313",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "boss",
+   "file": "v0.313-malrec-finale-eye.gif",
+   "title": "Malrec's finale: the watching eye, bigger",
+   "note": "eye a bit bigger and more prominent (owner): ball 11x9 to 13x11 (13x15 with the nerve strands), a bigger cat-eye iris (hotter ember, darker ring, longer slit pupil), and more veins (owner 19:18: about a dozen thin veins branching in from the rim toward the iris, still mostly dirty white). Drips and lit strands kept as they were. Same tracking, blinks, glances and flee. True speed, x3.",
+   "ask": [
+    "Eye size right now?"
+   ],
+   "answered": true
+  },
+  {
+   "version": "v0.313",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.313-malrec-swing.gif",
+   "title": "Brother Malrec's staff bash: the overhead hold",
+   "note": "Fixed the jitter. The old hold stood the staff up beside his hood with its bottom half hanging down to his belt, so it looked like he lifted it and then let it drop back down. Now: a quick lift, then both fists over his hood with the staff laid back behind him (crook and lantern hanging behind his back), held perfectly still, then it comes over the top and smacks down. The recover now sits near upright, so going back to standing is smooth. No glow, lantern still trails up and back on the hit. One swing facing right, then one facing left. Real game, true speed, x3.",
+   "ask": [
+    "Does the overhead hold read now, no jitter?"
+   ],
+   "answered": true
+  },
+  {
+   "version": "v0.313",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.313-malrec-candlewake.gif",
+   "title": "Brother Malrec's Candle Wake: staff straight up",
+   "note": "Candle Wake is for himself, so it now follows the self-cast rule: he lifts the staff straight up over his hood and holds it still (it used to tip out toward the candle like an attack). Same 0.94 s; the gold motes still leave the lantern flame and the candle's flame stretches into the wisp. Ash Bolt (aimed) and Rite of Mending (raised high) already followed the rules and are unchanged. Real game, true speed, x3.",
+   "ask": [
+    "Straight-up staff read right for Candle Wake?"
+   ],
+   "answered": true
+  },
+  {
+   "version": "v0.308",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.308-malrec-idle-walk.gif",
+   "title": "Malrec in game: idle and walk",
+   "note": "His new body in the real sanctum: breathing idle, then he walks at you with the whole-body bob (no feet or hem stepping, the robe bottom never changes). True speed."
+  },
+  {
+   "version": "v0.308",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.308-malrec-swing.gif",
+   "title": "Malrec in game: staff swing",
+   "note": "Quick lift, long overhead hold (his own tell: the overhead frame shows for the last 75% of his wind-up), smack down. You just get the normal hit bonk, no knock-back. True speed.",
+   "ask": [
+    "Does the long overhead hold feel right in a real fight, or should the smack come a touch sooner?"
+   ],
+   "answered": true
+  },
+  {
+   "version": "v0.308",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.308-malrec-ashbolt.gif",
+   "title": "Malrec in game: Ash Bolt",
+   "note": "2 s cast with the lantern shaking, then the snap: the bolt now leaves from the front of the lantern, not his chest."
+  },
+  {
+   "version": "v0.308",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.308-malrec-rite.gif",
+   "title": "Malrec in game: Rite of Mending",
+   "note": "The 2 s heal cast: lantern raised high, gold glow pulsing, then the flare as the heal lands."
+  },
+  {
+   "version": "v0.308",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.308-malrec-candlewake.gif",
+   "title": "Malrec in game: Candle Wake",
+   "note": "The new 0.94 s pose (eyes only, no mouth ember). Gold motes leave his lantern at the peak, arc to the candle, its flame stretches and splits as the wisp tears free (wisp now comes at 0.94 s, was 0.5 s)."
+  },
+  {
+   "version": "v0.308",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.308-malrec-death-heap.gif",
+   "title": "Malrec in game: death, robes stay",
+   "note": "He falls into the empty robes heap and it stays on the floor (no fade) while the finale starts; it goes when you leave the floor. Enlarged x3 (long clip)."
+  },
+  {
+   "file": "v0.308-malrec-entrance.gif",
+   "lane": "art2",
+   "version": "v0.308",
+   "date": "2026-11-30",
+   "title": "Malrec's entrance (in the game)",
+   "tag": "Boss: Malrec",
+   "note": "Take A built into the game. The sanctum starts dark, candles out, his lantern low; he kneels praying until you're about 3.5 tiles away, then lifts his head, his eyes light, he rises, the lantern flares and the candles relight in a ripple out toward you, then he and his deacons turn on you. Slowed a little from the draft (2.6 s; candle ripple 0.24-0.3 s per step). He can't be targeted while it plays; once per run. The prayer and rise are drawn on his new 31x31 body; in this clip he drops back to the old body once standing, until the new body lands with the rest of the Malrec pass."
+  },
+  {
+   "version": "v0.308",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "boss",
+   "file": "v0.308-malrec-finale-souls.gif",
+   "title": "Malrec's finale: the demon souls",
+   "note": "When Brother Malrec falls, two demon souls (his demon red; bronze horns and orange eyes for the Bellringer, teal horns and pale eyes for the Prior) rise out of his robes, drift out to either side and each wraps into its boss: a dark shape fills out from the middle with an ember edge, the eyes light up first, then the boss stands there. Replaces the plain coming-back animations. Slower on purpose (owner, Nov 30): about 3 s until the bosses move (was under 1 s). The eye rises from the robes behind them. True speed, x3.",
+   "ask": [
+    "Can you tell which soul becomes which boss (bronze/orange = Bellringer, teal/pale = Prior)?",
+    "Speed: about 3 s from his fall to the bosses moving. Right, slower or faster?"
+   ],
+   "answered": true
+  },
+  {
+   "version": "v0.308",
+   "date": "2026-11-30",
+   "lane": "art2",
+   "tag": "boss",
+   "file": "v0.308-malrec-finale-eye.gif",
+   "title": "Malrec's finale: the watching eye",
+   "note": "The death's little shadow wisp is now a floating eye (11x13: a dirty-white ball with red veins, an ember iris with a slit pupil, nerve strands hanging under it). It hangs over the fight, bobbing slowly, its pupil following the nearest player (here as you walk left, then right), blinks now and then and glances at the bosses. You can't target it and it never attacks; it will talk later. When both bosses fall it stares, shudders and zips off into the dark. True speed, x3.",
+   "ask": [
+    "Is the eye weird enough (unsettling, not cute)? Bigger, smaller, more veins?",
+    "Its flee: stare, shudder, zip away. Good, or should it sink back into the robes instead?"
+   ],
+   "answered": true
+  },
+  {
    "version": "v0.288",
    "date": "2026-11-30",
    "lane": "art2",
@@ -184,228 +318,6 @@
     "v0.288-malrec-walk-new.gif",
     "v0.288-malrec-swing-target.gif",
     "v0.288-malrec-candlewake-new.gif"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.284",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Horses north/south",
-   "file": "v0.284-horse-south-ridden-ingame.gif",
-   "title": "Riding toward you: new legs (filmed in the game)",
-   "note": "Your bedtime notes: the long hanging legs were wonky and went down way too far. Now each leg comes out of the hips over the horse's back, bends at its side and hangs a short way down: as long as your own character's legs (short characters, short legs), boot at the bottom, no stirrup. Also: the horse's back legs facing you no longer have the black notch that made them look clipped.",
-   "ask": [
-    "Do the legs read as a rider straddling the horse now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.284",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Horses north/south",
-   "file": "v0.284-horse-north-ridden-ingame.gif",
-   "title": "Riding away: same legs, nothing cut off (filmed in the game)",
-   "note": "The same short legs from behind, connected to the body instead of a cut-off stub under a saddle. Monk's stray pixel and the Shaman's two white dots from behind are gone.",
-   "ask": [
-    "Anything still look cut off from behind?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.283",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Horses north/south",
-   "file": "v0.283-horse-south-coats.gif",
-   "title": "In the game: horses walking toward you",
-   "note": "Built (owner OK). Paddock horses use the front view when they walk mostly down the screen; grazing, swishing and looking at you stay side-on.",
-   "answered": true
-  },
-  {
-   "version": "v0.283",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Horses north/south",
-   "file": "v0.283-horse-north-coats.gif",
-   "title": "In the game: horses walking away",
-   "note": "Built. The grey's tail is darker now with no dapples beside it, so its outline doesn't get lost (owner).",
-   "answered": true
-  },
-  {
-   "version": "v0.283",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Horses north/south",
-   "file": "v0.283-horse-south-ridden.gif",
-   "title": "Riding toward you: no saddle, legs that read as legs",
-   "note": "Owner's notes: the saddle doesn't show from the front (it's draped over the back, the rider hides it); the legs looked like saddle flaps, so now each leg bends at the knee just outside the horse, a thin shin hangs past the belly, and a darker boot sits in the stirrup.",
-   "ask": [
-    "Do the legs read as legs now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.283",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Horses north/south",
-   "file": "v0.283-horse-north-ridden.gif",
-   "title": "Riding away: no saddle",
-   "note": "No saddle from behind either (owner). Short legs under the rider, the back of each character's head (the Warrior's back of the head was a red block from his bandana; now his brown hair, and the Enchanter, Magician, Shadow Knight and Shaman no longer show their faces from behind).",
-   "ask": [
-    "Every class's back look right? (Warrior, Enchanter, Shadow Knight, Shaman got fixes)"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.283",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Horses north/south",
-   "file": "v0.283-horse-turning-warrior.gif",
-   "title": "Turning: front, side and back",
-   "note": "Front/back only when heading steeper than 60°, side-on again under 50°; fights, attacks and casts stay side-on. Same rule in the game for your mount and the paddock horses.",
-   "answered": true
-  },
-  {
-   "version": "v0.275",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Draft: horse north/south",
-   "file": "v0.275-horse-north-coats.gif",
-   "title": "Walking away, take 2: space between the legs",
-   "note": "Your note: the back view needed a gap between the legs like the front view. The hind legs moved out, the thighs part higher up, the tail is shorter and hangs just into the top of the gap, and the far front legs are thin dark lines inside it. Open ground now shows down the middle from under the tail to the hooves.",
-   "ask": [
-    "Does the gap read now?",
-    "Bay: black tail plus black legs make the bottom half dark. Right for a bay, or lighten the tail?",
-    "Grey: are the rump dapples too busy?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.275",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Draft: horse north/south",
-   "file": "v0.275-horse-north-ridden.gif",
-   "title": "Riding away, take 2: short legs",
-   "note": "Your note: the riders' legs looked far too long from behind. Now the saddle flap hides the thigh and you only see a row of trouser (or robe hem), the boot and the stirrup, tight against the horse, the same for every class.",
-   "ask": [
-    "Does each rider's back read as the same character?",
-    "Weapons swap to the other side from behind (like real life). Keep, or keep them on the same side as the front?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.275",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Draft: horse north/south",
-   "file": "v0.275-horse-turning-druid.gif",
-   "title": "Turning loop with the new back view",
-   "note": "The same loop as before (east, straight down, shallow diagonal, steep up) with take 2 of the back view.",
-   "answered": true
-  },
-  {
-   "version": "v0.274",
-   "date": "2026-11-29",
-   "lane": "art2",
-   "tag": "Draft: horse north/south",
-   "file": "v0.274-horse-south-coats.gif",
-   "title": "Horse walking toward you (all three coats)",
-   "note": "New south view, draft (not in the game yet). Long face toward you with the ears up top, broad chest, the barrel showing a little wider behind it, front legs in front and the hind legs peeking out behind. Stands, walks (four-beat, a leg at a time), then trots (diagonal pairs). Chestnut keeps its white blaze; bay keeps its black legs.",
-   "ask": [
-    "Does it read as a horse coming toward you?",
-    "Bay: its dark mane barely shows on the dark coat. Fine, or lighten it a touch?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.274",
-   "date": "2026-11-29",
-   "lane": "art2",
-   "tag": "Draft: horse north/south",
-   "file": "v0.274-horse-north-coats.gif",
-   "title": "Horse walking away (all three coats)",
-   "note": "New north view, draft. Round rump with two haunches, the tail down the middle swaying a frame behind the hips, hind legs with the hocks toward you, front legs peeking between them, ears just showing beyond. Stands, walks, trots.",
-   "ask": [
-    "Does it read as a horse walking away?",
-    "Bay: black tail plus black legs make the bottom half dark. Right for a bay, or lighten the tail a little?",
-    "Grey: are the rump dapples too busy?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.274",
-   "date": "2026-11-29",
-   "lane": "art2",
-   "tag": "Draft: horse north/south",
-   "file": "v0.274-horse-south-ridden.gif",
-   "title": "Riding toward you (6 classes)",
-   "note": "Your mount coming toward you: your own character in the saddle facing you, a leg and boot down each side, the horse's head in front of your chest (it's closer to the camera). Reins left out: they crossed the face and cluttered it.",
-   "ask": [
-    "The horse's head covers the rider's chest. Fine, or sit the rider higher so more of the body shows?",
-    "OK without reins on this view?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.274",
-   "date": "2026-11-29",
-   "lane": "art2",
-   "tag": "Draft: horse north/south",
-   "file": "v0.274-horse-north-ridden.gif",
-   "title": "Riding away (6 classes)",
-   "note": "Your mount going away: the rider's back, made from your own picture (face swapped for the back of the head, hood or hat; beard, masks and emblems hidden). Legs down each side, saddle blanket showing past the rider.",
-   "ask": [
-    "Does each rider's back read as the same character?",
-    "Weapons swap to the other side from behind (like real life). Keep, or keep them on the same side as the front?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.274",
-   "date": "2026-11-29",
-   "lane": "art2",
-   "tag": "Draft: horse north/south",
-   "file": "v0.274-horse-turning-druid.gif",
-   "title": "How the turns will work (Druid)",
-   "note": "Mock-up of the switching rule (filmed outside the game): trot east, then straight down (front view), then a shallow diagonal (stays side-on), then steep up (back view). Only goes front/back when moving steeper than 60 degrees, and only goes back to side-on below 50, so it never flickers on diagonals. Attacks, casts and deaths stay side-on (you face your target).",
-   "ask": [
-    "Is 60 degrees the right point to switch, or should it go front/back sooner?",
-    "The switch is instant (no in-between turning frame). Fine?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.274",
-   "date": "2026-11-29",
-   "lane": "art2",
-   "tag": "Draft: horse north/south",
-   "file": "v0.274-horse-turning-wizard.gif",
-   "title": "How the turns will work (Wizard)",
-   "note": "Same loop with the Wizard, to see a tall hat from both sides.",
-   "answered": true
-  },
-  {
-   "version": "v0.274",
-   "date": "2026-11-29",
-   "lane": "art2",
-   "tag": "Draft: horse north/south",
-   "title": "After your OK",
-   "ask": [
-    "Build it into the game for your mount and the paddock horses, then move on to the wolf family (wolf, blight wolf, Greyfang, Old Scar, maybe the boar)?"
-   ],
-   "note": "",
-   "for": [
-    "v0.274-horse-south-coats.gif",
-    "v0.274-horse-north-coats.gif",
-    "v0.274-horse-south-ridden.gif",
-    "v0.274-horse-north-ridden.gif",
-    "v0.274-horse-turning-druid.gif",
-    "v0.274-horse-turning-wizard.gif"
    ],
    "answered": true
   }
