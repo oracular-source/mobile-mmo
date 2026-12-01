@@ -165,6 +165,7 @@ Whenever the owner makes a call on how things should look or feel (in any chat),
 - **One body detail per class** beyond the shared rags: torn floor-length robe (Necro), bare arms and wraps (Monk), half-cape (Shadow Knight), quiver (Ranger), tabard (Paladin), stole (Magician), bone necklace and fur mantle (Shaman), puffed sleeves and lute (Bard).
 - **Walk:** two step frames, one foot lifted a pixel each; robes can hide it until the animation pass.
 - **Both eyes show, centred on the face (owner, Nov 30, v0.329):** eyes sit the same distance from each side of the face (e.g. columns 5 and 8 inside a face of 4–9), never against the dark shaded side of a hood or helm. The Shaman's right eye touched his hood's shadow and vanished, so walking right he read as facing left.
+- **Facing reads from shading and trailing bits (owner, Nov 30, v0.330):** a character reads as facing the side that's lit, with hair, hat tips, tails and robe flow trailing behind. Our player pictures were drawn the other way round, so the stand/walk frames are now drawn mirrored (`WALK_FLIP`). New player art and poses: the front of the body is the lit side, and loose bits trail behind the way you're walking.
 - **Colours** are a few swappable slots per class (cloth ramp H/n/N/d, hood A/a/Q, accent R), which is what makes recolours cheap later.
 
 ## Player attack poses (character lane, v0.112, Nov 27; owner OK'd the draft 2 bodies for all 14 classes)

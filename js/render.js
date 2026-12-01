@@ -410,7 +410,7 @@ function walkFrame(img,walk,moving){
 // (PLAYER15 g.s, or the empty-hand frames' when unarmed), mirrored when facing left. Falls back to in front of the chest.
 function handTip(e,cls,armedNow){const d=PLAYER15[cls],g=d&&((armedNow&&d.g&&d.g.s)||(d.e&&d.e.g&&d.e.g.s)||(d.g&&d.g.s));
   if(!g||!d.s)return{x:Math.round(e.x)+e.dir*6,y:Math.round(e.y)-10};const mid=d.s[0].length>>1;
-  return{x:Math.round(e.x)+e.dir*(g[0]-mid),y:Math.round(e.y)+1-d.s.length+g[1]}}
+  return{x:Math.round(e.x)+e.dir*WALK_FLIP*(g[0]-mid),y:Math.round(e.y)+1-d.s.length+g[1]}}
 
 /* ---------- Render ---------- */
 let S=3,VW=160,VH=200,camX=0,camY=0,dpr=1;
@@ -635,6 +635,11 @@ Object.keys(EYE_SWAP).forEach(k=>{const sw=EYE_SWAP[k],S=REDO_SPR,P=MOB_POSES[k]
   if(D&&MOB_DEATH_IMG[k])D.f.forEach((p,i)=>eyeSwapF(MOB_DEATH_IMG[k].f[i].im,p.rows,D.pal,sw));
   if(R&&MOB_REND_IMG[k])R.f.forEach((p,i)=>eyeSwapF(MOB_REND_IMG[k].f[i].im,p.rows,R.pal,sw))});
 
+// Player classes' standing and walking pictures read as facing left (owner, Nov 30: lit from the top-left, so the shadowed
+// side of hoods, robes and hair sat at the front, and hair and hat tips trailed the wrong way). Option A (owner's pick): draw
+// them mirrored when standing and walking; attack and cast poses stay as drawn, since they reach toward the target.
+// Set to 1 to undo. The full fix (mirror the shading on the art itself, poses included) is a card for Art 1.
+const WALK_FLIP=-1;
 function drawSprite(img,x,y,dir,bob,sit){
   const im=dir<0?img.f:img.c,w=img.w,h=img.h;
   // Round the position first, then offset by whole pixels: with an odd width (15) Math.round(x-w/2) flipped a pixel out of step with the camera, so sprites shook while walking sideways (v0.27.4).
@@ -857,11 +862,12 @@ function render(){
       const pp=player.sit?null:player.fd>0?(P0&&P0.fdl?playerPose(pim)||monkLie(player,P0):null):playerPose(pim),wf=walkFrame(pim,player.walk,moving&&!player.sit);
       const lo=pp&&leapOff(player)||{dx:0,dy:0}; // a Monk's leap: drawn back toward where he jumped from for its first frames
       // Shadow under the feet: the feet column measured from the standing picture, mirrored when facing left.
-      const fo=pim&&pim.fo||0;if(riding()&&!player.sit)shadow(player.x,player.y,rideView(moving)?9:14); /* narrower from the front or back */else shadow(Math.round(player.x)+lo.dx+(player.dir<0?-fo:fo),player.y+lo.dy,5);
+      const sd=pp?player.dir:player.dir*WALK_FLIP; // standing/walking pictures are drawn mirrored (WALK_FLIP), poses aren't
+      const fo=pim&&pim.fo||0;if(riding()&&!player.sit)shadow(player.x,player.y,rideView(moving)?9:14); /* narrower from the front or back */else shadow(Math.round(player.x)+lo.dx+(sd<0?-fo:fo),player.y+lo.dy,5);
       if(hidden())lx.globalAlpha=0.4; // hidden Rogue draws see-through
       if(riding()&&!player.sit&&!(player.fd>0)){drawMounted(pim,moving);lx.globalAlpha=1}
       else if(pp)drawPose(moving&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,player.x+lo.dx,player.y+1+lo.dy,player.dir); // attack or cast pose (js/anim.js); legs keep walking
-      else drawSprite(wf.im,player.x,player.y+1,player.dir,wf.bob,player.sit||player.fd>0);
+      else drawSprite(wf.im,player.x,player.y+1,player.dir*WALK_FLIP,wf.bob,player.sit||player.fd>0);
       lx.globalAlpha=1;
       // Channel glow (character lane, owner Nov 27): a spell with a cast time charges at the staff tip (or the hand, or in
       // front of the body for classes with no cast pose); js/anim.js castGlowDraw draws it and the light pool grows with it.
@@ -903,7 +909,7 @@ function render(){
       shadow(Math.round(e.x)+(e.dir<0?-fo:fo),e.y,5);if(net.quiet||e.quiet)lx.globalAlpha=0.5;
       const P0=im&&im.poses;if(e.fd)e.fdWas=1;else if(e.fdWas){e.fdWas=0;if(!e.dead)monkRise(e,P0,e.fdRise)} // a Monk's Feign Death: lying, then up (js/anim.js)
       const pp=e.sit?null:e.fd&&P0&&P0.fdl?peerPose(e,im)||monkLie(e,P0):peerPose(e,im),mv=e.moving&&!e.sit; // their attack or cast pose (v0.172), legs keep walking
-      if(pp)drawPose(mv&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,e.x,e.y+1,e.dir);else drawSprite(wf.im,e.x,e.y+1,e.dir,wf.bob,e.sit);lx.globalAlpha=1;
+      if(pp)drawPose(mv&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,e.x,e.y+1,e.dir);else drawSprite(wf.im,e.x,e.y+1,e.dir*WALK_FLIP,wf.bob,e.sit);lx.globalAlpha=1;
       // The staff tip (or hand) of the pose, for their channel glow and weapon aura, worked out the same way as yours.
       const tipAt=(dx0,dy0)=>{if(pp&&pp.tip){const pim=mv&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(e.x)-(e.dir<0?pim.w-1-pp.ax:pp.ax),dy=Math.round(e.y+1)-pim.h+(pp.by||0)+(pim.by||0);
         return{x:e.dir<0?dx+pim.w-1-pp.tip[0]:dx+pp.tip[0],y:dy+pp.tip[1]}}return{x:Math.round(e.x)+e.dir*dx0,y:Math.round(e.y)-dy0}};
@@ -914,7 +920,7 @@ function render(){
       const auE=e.aura?time-e.aura.t0:9;if(auE>=AURA.t||e.cast)e.aura=null;
       e.atkTip=null;if(e.aura&&!e.sit){const q=tipAt(7,8);e.atkTip={x:q.x,y:q.y,p:auE/AURA.t,col:e.aura.col}}
       return}
-    if(e===decoy){lx.globalAlpha=0.45;drawSprite(playerImg(),e.x,e.y+1,e.dir,0,false);lx.globalAlpha=1;return}
+    if(e===decoy){lx.globalAlpha=0.45;drawSprite(playerImg(),e.x,e.y+1,e.dir*WALK_FLIP,0,false);lx.globalAlpha=1;return}
     if(e===pet||e===pet2||e.rpet){const im=IMG[e.img||'pet']||IMG.pet,lo=petOff(e),ex=e.x+lo.dx,ey=e.y+lo.dy; // rpet: another player's pet; lo: its attack lunge
       if(e.img==='blade'){shadow(e.x,e.y,2);drawSprite(im,ex,ey-4+Math.round(Math.sin(time*3)),e.dir,0,false);return} // the sword floats
       shadow(e.x,e.y,Math.max(4,Math.round(im.w/2.4)));

@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.329** (Nov 30, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.330** (Nov 30, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -20,6 +20,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Plan (owner, Nov 30):** this week he and his wife play Zone 1 through as often as they can (notes → cards via Desk); next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends. Release roadmap on the board. **Malrec's finale landed** (Art 2 v0.308/v0.313, Code v0.310–v0.314). **Waiting for his OK:** Art 2's 3 Malrec questions, Sound's spell-cast questions. **Waiting for his playtest:** two-phone jump test, timed climb, borders walk, wizard's lines. **Next for Sound:** ambience. **Back burner:** loot after the death + no boss chests; the watching eye story. |
 
 ## Last shipped (Nov 28–30)
+- v0.330 Desk (owner, option A): every class's standing/walking picture drawn mirrored (they read as facing left: shading and hair trailed the wrong way); attack/cast poses unchanged, so the weapon swaps hands when you attack. `WALK_FLIP` in js/render.js, 1 = undo
 - v0.329 Desk (owner asked for a quick fix): Shaman's eyes centred (his right eye hid in his hood's shadow, so walking right he looked like he faced left); 2 pixels, every frame incl. casts
 - v0.327 Desk (owner's call): the Prior's room flood back to a 40% slow; the finale keeps its 50%
 - v0.325 Art 2: Malrec's lantern dark while he prays, light fades up as the eye opens; next: open robe + floating staff (0e)
