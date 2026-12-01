@@ -165,6 +165,14 @@ function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the
   if(how!=='vanish'){animDeath(m);if(!logMute)sfxMob(m,'die')} // sound: its death cry (js/audio.js) // each family has its own death now; the old white spark burst is gone (owner, Nov 27)
   if(how!=='vanish')log('You have slain '+m.def.name+'!','#ffd27a');
   forkOnDeath(m);netKill(m,how); // multiplayer: the guest gets the kill too
+  // Brother Malrec (owner, Nov 30): the Bellringer and the Prior are his minions, so his death only counts once they're
+  // down too: his experience, coin, loot, journal and quest credit wait for the finale's end (finishFinale -> finalePay).
+  const instE=zoneId==='dun'||(curArea()&&curArea().instance);
+  if(m.def.end&&instE&&!m.mirror&&!finale.done&&!simState.climb){finale.pay={m:m,how:how};startFinale(m.hx,m.hy,m.lv);
+    if(player.target===m)player.target=null;save();setTimeout(()=>{const i=mobs.indexOf(m);if(i>=0)mobs.splice(i,1)},800);return}
+  mobPay(m,how)}
+// The kill's rewards (split from killMob, owner Nov 30, so Malrec's can wait for his finale).
+function mobPay(m,how){
   let xp=xpFor(m.lv,m.def,player.lvl);
   if((m.gn||1)>1)xp=Math.round(xp*(GROUP_XP[Math.min(GROUP_XP.length-1,m.gn)]||1)); // a group shares each kill (v0.191)
   const credit=m.pdmg+(m.adm||0)>=m.odmg; // your partner's damage counts as yours (adm)
@@ -176,7 +184,7 @@ function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the
   // The end of an instanced dungeon (v0.63, Brother Malrec): his chest appears where he fell, and the way out behind it.
   // The end of an instanced dungeon (v0.63, Brother Malrec). v0.79: his death starts the finale (both bosses come back,
   // world.js startFinale); the chest and the way out come after it (dungeonCleared). The sim's arena runs the finale too.
-  if(m.def.end&&inst&&!m.mirror){if(finale.done)dungeonCleared(m.hx,m.hy);else startFinale(m.hx,m.hy,m.lv)}
+  if(m.def.end&&inst&&!m.mirror&&!m.paidLater){if(finale.done)dungeonCleared(m.hx,m.hy);else startFinale(m.hx,m.hy,m.lv)}
   else if(m.def.end&&zoneId==='arena'&&simState.busy&&!finale.done&&!finale.on)startFinale(m.x,m.y,m.lv);
   if(m.def.boss&&zoneId==='dun'){floatText(player.x,player.y-40,'Dungeon 1 cleared!','#ffd27a',true);log(m.def.name+' has been defeated! A chest and a way out appear.','#ffd27a');
     run.chest={x:m.hx,y:m.hy+6,open:false};run.portal={x:m.hx,y:m.hy-22};}

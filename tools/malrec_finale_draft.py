@@ -10,7 +10,7 @@ and a few nerve strands hanging under it (that's what makes a floating eye unset
 Soul: 9x13, 4 frames (the tail sways, the edge flickers). The body is Malrec's demon red (his palette); each soul is tinted
 by its boss: the Bellringer's soul has bronze horn tips and orange-ember eyes (his bell and his eyes), the Prior's has teal
 horn tips and pale sea-glass eyes (his water and his eyes), so you can tell which becomes which.
-Eye: an 11x9 ball plus 4 rows of nerve strands (3 frames), 11x13 in all. The iris and pupil are drawn live (they track the
+Eye: a 13x11 ball plus 4 rows of nerve strands (3 frames), 13x15 in all (v0.309; was 11x13). The iris and pupil are drawn live (they track the
 nearest player) and clipped to the white, and the lid closes over it from the top when it blinks.
 Run from the repo root: python3 tools/malrec_finale_draft.py   (writes js/data/malrec_finale_fx.js and a check sheet at
 out/malrec_finale/sheet.png, x8, not committed)"""
@@ -61,31 +61,36 @@ def soul_frames():
 # n / N nerve strands (dark / lit). The iris: o dark ring, i iris, y glint, p the slit pupil.
 EYE_PAL = {"k": "#0b0a0f", "f": "#3a1418", "F": "#5a2228", "w": "#b8ae90", "W": "#d8d0b4", "s": "#7e7262", "v": "#8a1e24",
            "n": "#3a1418", "N": "#6a2a2e"}
-IRIS_PAL = {"o": "#5a1010", "i": "#c8301c", "y": "#ffb060", "p": "#0b0a0f"}
-EYE_BALL = [
-    "...kkkkk...",
-    ".kkfwWwfkk.",
-    ".kfwwWWwvfk",
-    "kfvwwwwwwsk",
-    "kfwwwwwwwsk",
-    "kfwwwwwwvsk",
-    ".kfswwwwsfk",
-    ".kkfsssfkk.",
-    "...kkkkk...",
+IRIS_PAL = {"o": "#480c0c", "i": "#dc3a1c", "y": "#ffc070", "p": "#0b0a0f"}   # v0.309: iris a touch hotter, ring darker (reads stronger)
+# v0.309 (owner, Nov 30 19:14: "a teeny bit bigger ... a little more prominent"; first piece of a huge demon): ball 11x9 -> 13x11.
+EYE_BALL = [   # v0.309 (owner 19:18: "more veins, I like the veins"): thin 1-px veins branch in from the rim toward the iris, off-symmetry
+    "....kkkkk....",
+    "..kkfwWwfkk..",
+    ".kfvwWWWwvfk.",
+    "kfvwwwwwwvwsk",
+    "kfwvvwwwwwvsk",
+    "kvwwwwwwwwwsk",
+    "kfvwwwwwwvvsk",
+    "kfsvwwwwwvsfk",
+    ".kfsvwwwssfk.",
+    "..kkfsssfkk..",
+    "....kkkkk....",
 ]
-# The iris, 3 wide x 5 tall (taller than wide: the slit pupil runs through it top to bottom), centred on the ball's
-# middle (col 5, row 4) plus where it's looking. Drawn only over the white (w W s v).
+# The iris, 5 wide x 7 tall (v0.309, was 3x5): a pointed cat-eye lens with a dark ring at its widest, a glint, the slit pupil running top to bottom,
+# centred on the ball's middle (col 6, row 5) plus where it's looking. Drawn only over the white (w W s v).
 EYE_IRIS = [
-    ".o.",
-    "ipi",
-    "ypi",
-    "ipi",
-    ".o.",
+    "..o..",
+    ".ipi.",
+    "oypio",
+    "oipio",
+    "oipio",
+    ".ipi.",
+    "..o..",
 ]
-EYE_TENDRILS = [   # hanging under the ball, 3 frames of a slow sway
-    ["...n.N.n...", "...n.n..n..", "..N..n..n..", "..n...N....", "......n...."],
-    ["...n.N.n...", "....nn..n..", "...n.n...n.", "..N..n.....", ".......n..."],
-    ["...n.N.n...", "...n.n.n...", "..n..N..n..", "...n..n....", "......n...."],
+EYE_TENDRILS = [   # hanging under the ball, 3 frames of a slow sway (row 0 overlaps the ball's bottom outline)
+    ["....n.N.n....", "....n.n..n...", "...N..n..n...", "...n...N.....", ".......n....."],
+    ["....n.N.n....", ".....nn..n...", "....n.n...n..", "...N..n......", "........n...."],
+    ["....n.N.n....", "....n.n.n....", "...n..N..n...", "....n..n.....", ".......n....."],
 ]
 EYE_LID = {"lid": "#4a1a1e", "edge": "#0b0a0f"}   # blink: the lid (flesh) comes down over the white, a dark lash line under it
 
@@ -122,7 +127,7 @@ def hexrgb(h): return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 def sheet():
     S = 8
     sf = soul_frames()
-    W, H = 9 * 4 * 2 + 11 * 4 + 20, 16
+    W, H = 9 * 4 * 2 + 13 * 4 + 20, 18
     img = Image.new("RGB", (W * S, H * S), hexrgb("#1a1620"))
     def put(rows, pal, ox, oy):
         for y, r in enumerate(rows):
@@ -137,13 +142,14 @@ def sheet():
         x += 1
     for k, look in enumerate([(0, 0), (-2, 0), (2, 1), (0, -1)]):
         rows = [list(r) for r in EYE_BALL] + [list(r) for r in EYE_TENDRILS[k % 3]]
-        cx, cy = 5 + look[0] - 1, 4 + look[1] - 2
+        BW, BH, IW, IH = len(EYE_BALL[0]), len(EYE_BALL), len(EYE_IRIS[0]), len(EYE_IRIS)
+        cx, cy = BW // 2 + look[0] - IW // 2, BH // 2 + look[1] - IH // 2
         for j, r in enumerate(EYE_IRIS):
             for i, ch in enumerate(r):
                 yy, xx = cy + j, cx + i
-                if ch != "." and 0 <= yy < 9 and 0 <= xx < 11 and rows[yy][xx] in "wWsv": rows[yy][xx] = ch
+                if ch != "." and 0 <= yy < BH and 0 <= xx < BW and rows[yy][xx] in "wWsv": rows[yy][xx] = ch
         pal = dict(EYE_PAL); pal.update(IRIS_PAL)
-        put(["".join(r) for r in rows], pal, x, 1); x += 12
+        put(["".join(r) for r in rows], pal, x, 1); x += 14
     d = os.path.join(ROOT, "out", "malrec_finale"); os.makedirs(d, exist_ok=True)
     img.save(os.path.join(d, "sheet.png")); print("sheet", os.path.join(d, "sheet.png"))
 

@@ -703,7 +703,7 @@ function killQuiet(m){m.dead=true;m.hp=0;m.sp.timer=Infinity;m.sp.mob=null;if(pl
 const VANISH={at:0.25,chest:1.5,toll:0.42}; // chest: seconds until it drops in (after the animation); toll: the slam in his animation
 const FINALE={hp:0.5,dmg:0.75,gap:4,first:2.5,pass:3,rise:60,ring:3,drag:10};
 const finale={on:false,done:false,armed:false,turn:'toll',cd:0,mobs:[],L:null,at:null,A:null}; // A = the floor it's on
-function finaleReset(){finFxClear();finale.body=null;finale.on=false;finale.done=false;finale.armed=false;finale.mobs=[];finale.L=null;finale.at=null;finale.A=null}
+function finaleReset(){finFxClear();finale.body=null;finale.pay=null;finale.on=false;finale.done=false;finale.armed=false;finale.mobs=[];finale.L=null;finale.at=null;finale.A=null}
 function vanishMob(m){const prior=!!m.def.grasp;m.casting=null;m.vanished=1;
   animBoss(m,prior?'prior_vanish':'bellringer_vanish');shake(2,0.3); // a boss leaving is story: a little shake
   if(!prior)rings.push({x:m.x,y:m.y,t:-VANISH.toll,life:TOLL.slowR/TOLL.spd+0.25,toll:m,hit:false,last:1}); // his last toll, when the clapper hits the floor
@@ -763,6 +763,7 @@ function finaleTick(dt){const A=curArea();if(finale.done&&finale.L&&finale.L.ris
 function finishFinale(){finale.on=false;finale.done=true;finEyeFlee();const A=curArea(),L=finale.L;
   if(L&&L.rise&&L.rise.length){const now=time-L.t0,n=L.rise.length;L.rise.forEach((q,i)=>{q.at=Math.min(q.at,now+RISE.dur*(i+1)/n)})}
   log('The two of them break apart into water and ash, and the monastery falls quiet at last. The black water stays.','#ffd27a');
+  if(finale.pay){const P=finale.pay;finale.pay=null;P.m.paidLater=1;mobPay(P.m,P.how)} // Malrec's death counts now (owner, Nov 30): XP, loot, quest
   if(A&&A.instance&&finale.at)dungeonCleared(finale.at.x,finale.at.y)}
 // No longer used for a win (v0.310: the water stays); kept for reuse. The finale won (v0.198): its flood drained away toward the ring of stone in the middle like the Prior's room, back to the
 // floor it rose over. (Dying in it still sinks it back at once, finaleDrain, so the next try starts clean.)

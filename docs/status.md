@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.312** (Nov 30, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.313** (Nov 30, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 28):** finish Zone 1 (maybe Zone 2) before passing the game around to friends.
 
@@ -15,11 +15,12 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | --- | --- |
 | **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | v0.311 **F1 done: the finale floods the whole room and the water stays after the win** (robes stay; rise, 40% slow and drag already in since v0.79). **Waiting on owner (Code lane showcase):** keep the 40% slow or soften it; 60 s rise or faster; sink the red carpet; plus the two-phone jump test, timed climb, borders walk. Parked: items, skill tree build, optimization, server |
 | **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | v0.306 **front/back touch-ups** (owner's in-game notes on v0.304: Gnawbone's side tail swings, Old Scar's red eye facing left, straight side pincers); front/back views live since v0.304. **Owner approved v0.297–v0.306 (Nov 30, 18:55: "everything looks really good").** **Next:** nothing queued (Malrec's finale is Art 2 0c + Code F1); later: next love pass (maybe next week): diagonals for everything + living-world pass (tree gusts, bushes jostle), both on the backlog; Greyfang rework later. |
-| **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | v0.308 **Malrec in the game** (new body, swing, casts, robes stay; dark praying entrance, candles ripple toward you at 3.5 tiles) **+ finale souls and the watching eye** (bosses active ~3 s after he falls). **Owner to check:** 5 questions on the Art 2 lane showcase. Code F1 builds the flood. **Next:** secondary motion, pet spacing, crypt bats; Malrec lantern swing pass only after Zone 1. |
+| **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | v0.313 **Malrec fixes from the owner's v0.308 notes:** swing holds the staff laid back over his head (the jitter was the old hold picture), Candle Wake straight-up staff (bosses with staves follow the player cast-hold rules), finale eye a bit bigger with more veins, and Malrec's XP/loot/quest now wait until the Bellringer and the Prior are down. **Owner to check:** 3 questions on the Art 2 lane showcase. **Next:** secondary motion, pet spacing, crypt bats; lantern swing pass and the demon ideas wait (backlog). |
 | **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | v0.312 **spell casts by school** (6 schools: rising hum with the cast bar, release per school, warmer for heals/buffs, every spell its own pitch). Loot approved (v0.309). **Waiting on owner (Sound showcase):** schools read right, hum loudness, any spell in the wrong school. **Next:** ambience for every Zone 1 area → monster/boss move cues. |
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Top priority (owner, Nov 30 18:50, low on compute): Malrec's finale, split:** ★ **Art 2 0c** Malrec into the game + two demon souls + watching eye; ★ **Code F1** the flood (rises at the finale, stays, slows you), in parallel. Then Sound Z1, then his playtest. **Answered tonight:** smaller poof OK; horses OK (Art 2's horse questions closed). **Still waiting for his OK:** Sound's 3 loot questions (Art 1's front/back all approved 18:55). **Waiting for his playtest:** two-phone jump test, timed climb, borders walk, wizard's lines. **Back burner:** loot after the death + no boss chests (backlog, owner answered the 3 questions). |
 
 ## Last shipped (Nov 28–30)
+- v0.313 Art 2: Malrec swing hold fixed, Candle Wake straight-up staff, bigger veinier eye, his death pays out after the finale
 - v0.312 sound: spell casts by school (rising hum while casting, a release per school, every spell its own pitch)
 - v0.311 Code: Malrec's finale floods the whole room (no dry ring); robes stay on the floor
 - v0.310 Code: Malrec's finale water stays after the win (rise, slow and drag already in)

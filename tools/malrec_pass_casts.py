@@ -18,8 +18,9 @@ What each cast does (formats match the game's tables, so the frames can be dropp
      wisp sinking into him (the clasp gem flares gold, the demon brightens).
 Glow is drawn into the frames with digit colours (1-4 ember for the bolt, 5-8 gold for the rite and the wake), only on
 empty cells round the cage, so it never covers his outline; every effect pixel is a whole pixel (no blending).
-Outputs: tools/malrec/casts.json and docs/media/clips/v0.288-malrec-ashbolt-new.gif, v0.288-malrec-rite-new.gif (x6),
-v0.288-malrec-candlewake-new.gif (x4, wide scene), full colour, no dithering, true timings.
+Outputs: tools/malrec/casts.json and draft clips in /tmp/malrec_casts (ashbolt.gif, rite.gif x6, candlewake.gif x4, wide
+scene), full colour, no dithering, true timings. (v0.309: Candle Wake's staff goes straight up: bosses with staves follow
+the player cast-hold rules.)
 Run from the repo root: python3 tools/malrec_pass_casts.py"""
 import json, math, os, sys
 from PIL import Image
@@ -170,16 +171,19 @@ def rite_frames():
     return h, r, [0.14, 0.16, 0.18]
 
 # ---------- 3. Candle Wake ----------
-LIFT = dict(hand=(23, 8), ang=0.1)
-HIGH = dict(hand=(24, 3), ang=0.32, up=True)   # held up and out toward the candle (the swing's tell tips back instead)
+# v0.309 (owner, Nov 30 19:09): Candle Wake is for himself, so it follows the player cast-hold rule for self/buff spells:
+# the staff goes straight up and holds still (offensive = aimed with a shake, heal = raised high, summon = side-to-side
+# wave). It used to tip 0.32 out toward the candle, which read as an attack.
+LIFT = dict(hand=(23, 8), ang=0.0)
+HIGH = dict(hand=(24, 3), ang=0.0, up=True)    # straight up over his hood, still
 
 def wake_frames():
     seq = [  # (pose, demon level, lantern, halo, lantern swing, seconds)
         (LIFT, 0, 'tall', 1, -1, 0.12),       # heaving it up; the lantern lags on its chain
-        (HIGH, 3, 'tall', 2, 1, 0.14),        # high over the hood; eyes white-hot (glow below stays dim)
+        (HIGH, 3, 'tall', 2, 0, 0.14),        # straight up over the hood; eyes white-hot (glow below stays dim)
         (HIGH, 3, 'blaze', 3, 0, 0.22),       # the peak: eyes white-hot, the cage blazes, the motes leave
         (HIGH, 3, 'tall', 2, 0, 0.22),        # held while the motes cross
-        (LIFT, 0, 'still', 1, 1, 0.14),       # lowering; the lantern swings the other way
+        (LIFT, 0, 'still', 1, 1, 0.14),       # lowering; the lantern swings a pixel the other way
         (RAISE, 0, 'dim', 0, -1, 0.10),       # settling (the next frame is his idle)
     ]
     r, rt = [], []
@@ -435,10 +439,11 @@ def main():
         "wakeheal": "r: 0.12, 0.14, 0.16 (clasp and stole gems flare gold, eyes flare white-hot)"}
     json.dump(out, open(os.path.join(ROOT, 'tools', 'malrec', 'casts.json'), 'w'), indent=1)
 
-    save(bolt_clip(*bolt_data), os.path.join(CLIPS, 'v0.288-malrec-ashbolt-new.gif'), 6)
-    save(rite_clip(h2, r2, rt2), os.path.join(CLIPS, 'v0.288-malrec-rite-new.gif'), 6)
+    os.makedirs('/tmp/malrec_casts', exist_ok=True)   # draft clips (the v0.288 clips came from older takes)
+    save(bolt_clip(*bolt_data), '/tmp/malrec_casts/ashbolt.gif', 6)
+    save(rite_clip(h2, r2, rt2), '/tmp/malrec_casts/rite.gif', 6)
     (wf, S) = wake_clip(wr, wrt, seq, hr, hrt)
-    save(wf, os.path.join(CLIPS, 'v0.288-malrec-candlewake-new.gif'), S)
+    save(wf, '/tmp/malrec_casts/candlewake.gif', S)
 
     # stills for checking (not shipped)
     os.makedirs('/tmp/malrec_casts', exist_ok=True)

@@ -88,7 +88,7 @@ function finEyeTick(dt){const e=MFIN.eye;if(!e)return;if(e.z!==zoneId){MFIN.eye=
   e.look.x=lx0;e.look.y=ly0;
   // Blinks: a quick lid down and up every few seconds, sometimes twice.
   if(e.blinkT>0)e.blinkT-=dt;else{e.blinkAt-=dt;if(e.blinkAt<=0){e.blinkT=E.blinkDur;e.blinkAt=Math.random()<E.double?E.blinkDur+0.12:fr(E.blink[0],E.blink[1])}}
-  if(Math.random()<E.smoke)parts.push({x:e.x+fr(-3,3),y:e.y+5,vx:fr(-3,3),vy:fr(2,6),t:0,life:fr(0.4,0.8),col:Math.random()<0.5?'#2c1420':'#3a1418'}); // a dark seep dripping off it
+  if(Math.random()<E.smoke)parts.push({x:e.x+fr(-4,4),y:e.y+6,vx:fr(-3,3),vy:fr(2,6),t:0,life:fr(0.4,0.8),col:Math.random()<0.5?'#2c1420':'#3a1418'}); // a dark seep dripping off it
   // Flee: it stares (pupil shrinks), shudders, then zips up and away into the dark, fading.
   if(e.flee){const F=E.flee,f=e.flee;f.t+=dt;
     if(f.abort){if(f.t>E.abort)MFIN.eye=null;return}
@@ -112,7 +112,7 @@ function finEyeDrawLit(){const e=MFIN.eye;if(!e||e.t<0)return;const E=MFN.eye,I=
   lx.globalAlpha=1}
 // The hook for its lines (later: it talks to players). cue: 'rise', 'boss' (one of the two falls), 'flee'. No lines yet.
 function finEyeCue(cue){const L=MFN.lines&&MFN.lines[cue];if(!L||!L.length)return;finEyeSay(L[Math.floor(Math.random()*L.length)])}
-function finEyeSay(txt){const e=MFIN.eye;if(!e||!txt)return;floatText(e.x,e.y-12,txt,'#e4b0a0');log(txt,'#e4b0a0')}
+function finEyeSay(txt){const e=MFIN.eye;if(!e||!txt)return;floatText(e.x,e.y-14,txt,'#e4b0a0');log(txt,'#e4b0a0')}
 
 /* ---------- hooks ---------- */
 function finFxTick(dt){for(let i=MFIN.souls.length-1;i>=0;i--){const s=MFIN.souls[i];finSoulTick(s,dt);if(s.t>=MFN.soul.end||s.z!==zoneId||s.m.dead&&s.t>MFN.soul.solid)MFIN.souls.splice(i,1)}finEyeTick(dt)}

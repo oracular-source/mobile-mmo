@@ -21,8 +21,8 @@ always hanging from the crook's tip on a short chain. The body is the base pictu
 removed and the outline closed again; leaning moves the hood (rows 0-10) and the mantle (rows 11-17) sideways by whole
 pixels, and the upper robe (rows 18-22) follows the mantle by up to 1 pixel so the back edge steps down smoothly (owner,
 Nov 30); the lower skirt, hem and feet never move. Draw order: staff, body, sleeve, lantern, fist.
-Outputs: tools/malrec/swing.json (MOB_POSES-style entry) and docs/media/clips/v0.288-malrec-swing-new.gif and
-v0.288-malrec-swing-target.gif (x6, nearest pixel, full colour, no dithering, true timings, idle between swings).
+Outputs: tools/malrec/swing.json (MOB_POSES-style entry) and draft clips in /tmp/malrec_swing (new.gif, target.gif; the v0.288
+clips came from older takes of this tool; x6, nearest pixel, full colour, no dithering, true timings, idle between swings).
 Run from the repo root: python3 tools/malrec_pass_swing.py"""
 import json, math, os, sys
 from PIL import Image
@@ -39,7 +39,7 @@ TELL = 0.75                      # owner (Nov 30, 18:15): quick lift to overhead
                                  # of the wind-up (the game's GF_TELL is 45%; the build gives Malrec his own 'tell': 0.75, saved in swing.json)
 
 # Work grid: the base picture sits at (OX, OY) so the raised staff and the far reach both fit.
-OX, OY, GW, GH = 4, 18, 62, H0 + 18
+OX, OY, GW, GH = 16, 18, 74, H0 + 18   # v0.309: 12 more columns behind him for the staff held back over his head
 
 def blank(): return [['.'] * GW for _ in range(GH)]
 
@@ -108,15 +108,17 @@ def thin(pts):
 UP, DOWN = 14, 15                # wood above the fist (to the crook) and below it (to the foot), as in the base
 CROOK = [(14, 0), (14.6, 1.1), (14.6, 2.5), (14.0, 3.5), (13.0, 4.0)]   # (along, across) from the fist; last = tip
 
-def staff(hand, ang):
+def staff(hand, ang, up=UP, down=DOWN):
     """Wood pixels (x, y, ch) for the shaft and crook, and the crook tip, in base coordinates. ang 0 = upright,
-    positive = top tipped forward (right)."""
+    positive = top tipped forward (right). up/down: wood above and below the fist (v0.309: for the overhead hold he grips
+    near the foot, so nearly all of the staff is behind him; the total length stays 29)."""
     hx, hy = hand
+    CK = [(a - UP + up, b) for a, b in CROOK]
     u = (math.sin(ang), -math.cos(ang)); v = (math.cos(ang), math.sin(ang))
     P = lambda a, b: (hx + a * u[0] + b * v[0], hy + a * u[1] + b * v[1])
-    shaft = thin(line(P(-DOWN, 0), P(UP, 0)))
+    shaft = thin(line(P(-down, 0), P(up, 0)))
     crook = []
-    for a, b in zip(CROOK, CROOK[1:]): crook += line(P(*a), P(*b))
+    for a, b in zip(CK, CK[1:]): crook += line(P(*a), P(*b))
     crook = [p for p in thin(crook) if p not in shaft]
     cells = [(x, y, 's') for x, y in shaft] + [(x, y, 'S' if i < 2 else 's') for i, (x, y) in enumerate(crook)]
     tip = crook[-1]
@@ -126,19 +128,43 @@ def staff(hand, ang):
 LANT = [(c - 28, r - 5, STAND[r][c]) for r in range(5, 13) for c in range(26, 31) if STAND[r][c] != '.']
 LANT_IDLE = {i: [(c - 28, r - 5, IDLE[i][r][c]) for r in range(5, 13) for c in range(26, 31) if IDLE[i][r][c] != '.'] for i in range(len(IDLE))}
 
-def frame(hand, ang, lean=(0, 0), flare=0, swing=0, body=None, sleeve=True, lant=None, up=False, fling=None):
+def arm(put, g, sh, hand):
+    """A sleeve from the shoulder sh to the wrist at hand: blue robe cloth, shaded underside, rim light, gold cuff, outline."""
+    sx, sy = sh; hx, hy = hand
+    path = line((sx, sy), (hx - 0.6 * math.copysign(1, hx - sx) if hx != sx else hx, hy + 0.8))
+    fill = set()
+    for x, y in path:
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                if abs(dx) + abs(dy) <= 1: fill.add((x + dx, y + dy))
+    for x, y in fill: put(x, y, 'B')
+    for x, y in path[:-1]: put(x, y + 1, 'b')                       # underside shade
+    for x, y in path[1:-2]: put(x, y - 1, 'L')                      # rim light on top, so the arm reads on the mantle
+    cuff = path[-2:] if len(path) > 2 else path
+    for x, y in cuff: put(x, y, 'y')                                # gold cuff, like the mantle's hem
+    for x, y in fill:
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            X, Y = OX + x + dx, OY + y + dy
+            if (x + dx, y + dy) not in fill and g[Y][X] in '.s':
+                g[Y][X] = 'k'
+
+def frame(hand, ang, lean=(0, 0), flare=0, swing=0, body=None, sleeve=True, lant=None, up=False, fling=None,
+          grip=(UP, DOWN), hand2=None, sleeve2=None, shoulder=None):
     rows = body or (base.breathe(STAND, 1) if up else STAND)
     g = blank()
     def put(x, y, ch, over=True):
         X, Y = OX + x, OY + y
         if 0 <= X < GW and 0 <= Y < GH and (over or g[Y][X] == '.'): g[Y][X] = ch
     # 1. staff, with its own outline
-    cells, tip, top = staff(hand, ang)
+    cells, tip, top = staff(hand, ang, *grip)
     wood = {(x, y) for x, y, _ in cells}
     for x, y, ch in cells: put(x, y, ch)
     for x, y in wood:
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             if (x + dx, y + dy) not in wood: put(x + dx, y + dy, 'k', False)
+    # 1b. the back arm (v0.309 overhead hold): a sleeve rising from behind his hood to the back fist; the hood covers its root
+    if hand2 and sleeve2:
+        arm(put, g, sleeve2, hand2)
     # 2. body over it (the lower shaft passes behind his robe)
     bl = body_layer(rows, *lean, flare=flare)
     for r in range(GH):
@@ -147,23 +173,8 @@ def frame(hand, ang, lean=(0, 0), flare=0, swing=0, body=None, sleeve=True, lant
     hx, hy = hand
     # 3. sleeve from the shoulder to the wrist, over the mantle (only when the arm is lifted out)
     if sleeve:
-        sx, sy = 16 + lean[1], 13
-        path = line((sx, sy), (hx - 0.6 * math.copysign(1, hx - sx) if hx != sx else hx, hy + 0.8))
-        fill = set()
-        for x, y in path:
-            for dx in (-1, 0, 1):
-                for dy in (-1, 0, 1):
-                    if abs(dx) + abs(dy) <= 1: fill.add((x + dx, y + dy))
-        for x, y in fill: put(x, y, 'B')
-        for x, y in path[:-1]: put(x, y + 1, 'b')                       # underside shade
-        for x, y in path[1:-2]: put(x, y - 1, 'L')                      # rim light on top, so the arm reads on the mantle
-        cuff = path[-2:] if len(path) > 2 else path
-        for x, y in cuff: put(x, y, 'y')                                # gold cuff, like the mantle's hem
-        for x, y in fill:
-            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                X, Y = OX + x + dx, OY + y + dy
-                if (x + dx, y + dy) not in fill and g[Y][X] in '.s':
-                    g[Y][X] = 'k'
+        sx, sy = shoulder or (16 + lean[1], 13)
+        arm(put, g, (sx, sy), hand)
     # 4. lantern on its chain from the crook tip: ring 3 below the tip, pushed sideways by the swing (-left, +right)
     # fling (dx, dy): on the blow and the recover the lantern's momentum carries it up and back over the crook (owner,
     # Nov 30: "the lantern goes through your head" when it was flung forward onto the target), so the chain runs taut
@@ -181,6 +192,9 @@ def frame(hand, ang, lean=(0, 0), flare=0, swing=0, body=None, sleeve=True, lant
     for dx, dy, ch in (lant or LANT): put(rx + dx, ry + dy, ch)
     # 5. fist last, closing over the shaft: two knuckles, a shaded heel, outline
     fist = [(hx - 1, hy, 'w'), (hx, hy, 'w'), (hx - 1, hy + 1, 'v'), (hx, hy + 1, 'w')]
+    if hand2:                                   # both hands on the staff (overhead hold)
+        h2x, h2y = hand2
+        fist += [(h2x - 1, h2y, 'w'), (h2x, h2y, 'w'), (h2x - 1, h2y + 1, 'v'), (h2x, h2y + 1, 'w')]
     fset = {(x, y) for x, y, _ in fist}
     for x, y, ch in fist: put(x, y, ch)
     for x, y in fset:
@@ -201,11 +215,17 @@ AX = OX + (W0 >> 1)              # his body centre in the work grid (the base is
 
 # Key poses: fist position (base coordinates) and staff angle (radians), lean (hood, mantle), mantle flare, lantern swing.
 POSES = {
-    'wind':  dict(hand=(20, 6),  ang=-0.15, lean=(-1, 0), swing=-2),          # heaving it up; lantern lags behind
-    'wind2': dict(hand=(17, -3), ang=-0.40, lean=(-1, -1), swing=4, up=True), # held high over the hood; the tell
+    # v0.309 (owner, Nov 30 19:07: "it jitters ... goes to hold it over his head and then snaps back down"): the old wind2
+    # had the staff standing up beside his hood with its lower half hanging down to his belt, so the long hold read as the
+    # staff dropping again. Now: a quick lift (wind, the staff sliding up through his fist and tipping back), then both
+    # fists over his hood with the staff laid back behind him, gripped near its foot, crook and lantern hanging behind his
+    # back: one still frame for the whole hold, then it comes over the top in the smear.
+    'wind':  dict(hand=(21, 4), ang=-0.55, lean=(-1, 0), swing=-2, grip=(20, 9)),        # quick lift; lantern lags behind
+    'wind2': dict(hand=(17, -3), ang=-1.72, lean=(-1, -1), swing=0, up=True, grip=(25, 4),
+                  hand2=(14, -2), sleeve2=(13, 5), shoulder=(18, 11)),                     # held back over his head; the tell
     'smear': dict(hand=(24, 7),  ang=0.75,  lean=(1, 1), swing=-3),           # coming down; lantern trails back
     'hit':   dict(hand=(24, 14), ang=1.35,  lean=(2, 1), flare=0, fling=(-8, -4)),  # out flat at head height; hunched in (no back flare); lantern flung up and back
-    'rec':   dict(hand=(24, 11), ang=0.62,  lean=(1, 0), fling=(-5, -2)),           # easing back; lantern still trailing up behind the crook
+    'rec':   dict(hand=(24, 13), ang=0.32,  lean=(1, 0), fling=(-3, -1)),           # easing back near upright (v0.309: closer to idle, so the hand-off back to standing is small); lantern still trailing up behind the crook
 }
 
 def build():
@@ -266,11 +286,12 @@ def main():
     pose, grids = build()
     pose['tell'] = TELL
     json.dump(pose, open(os.path.join(ROOT, 'tools', 'malrec', 'swing.json'), 'w'), indent=1)
+    os.makedirs('/tmp/malrec_swing', exist_ok=True)
     names = timeline()
     gs = [idle_grid(i) if n == 'idle' else grids[n] for n, i, _ in names]
     ts = [t for _, _, t in names]
     clips = os.path.join(ROOT, 'docs', 'media', 'clips')
-    base.save_gif(scene_frames(gs), ts, os.path.join(clips, 'v0.288-malrec-swing-new.gif'))
+    base.save_gif(scene_frames(gs), ts, '/tmp/malrec_swing/new.gif')
     # with a Warrior in reach: on the hit he just gets bonked (owner, Nov 30: no knock-back or squash, the target never moves), standard grey hit specks fly off his helm
     d = base.game_data()
     wrows, wpal = d['wr'], d['wp']
@@ -284,7 +305,7 @@ def main():
     imp = [None] * len(names)
     imp[[n for n, _, _ in names].index('hit')] = hitfx
     imp[[n for n, _, _ in names].index('rec')] = recfx
-    base.save_gif(scene_frames(gs, (wrows, wpal), imp), ts, os.path.join(clips, 'v0.288-malrec-swing-target.gif'))
+    base.save_gif(scene_frames(gs, (wrows, wpal), imp), ts, '/tmp/malrec_swing/target.gif')
     # stills for checking (not shipped)
     os.makedirs('/tmp/malrec_swing', exist_ok=True)
     fr = scene_frames(gs, (wrows, wpal), imp)

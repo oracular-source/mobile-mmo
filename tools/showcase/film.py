@@ -95,7 +95,7 @@ for _k in CLASS:
 _boss="const m=G.mobs.find(m=>m.type==='%s'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=99;m.tollCd=99;m.graspCd=99;m.bolt=99;W.god=1;"
 SETUP['priorvanish']=_boss%'prior'+"P.x=m.x+46;P.y=m.y+6;P.dir=-1;P.tx=null;W.pre=120;W.focus=m;W.at=8;W.act=()=>{m.hp=m.maxhp*0.24;vanishMob(m)};W.n=105;"
 SETUP['bellvanish']=_boss%'bellringer'+"P.x=m.x+62;P.y=m.y+8;P.dir=-1;P.tx=null;W.at=8;W.act=()=>{m.hp=m.maxhp*0.24;vanishMob(m)};W.n=110;"
-SETUP['candlewake']=_boss%'malrec'+"P.x=m.x+40;P.y=m.y+20;P.dir=-1;P.tx=null;m.healCd=99;W.at=8;W.act=()=>{m.hp=m.maxhp*0.82};W.n=120;"
+SETUP['candlewake']=_boss%'malrec'+"m.entSeen=1;m.ent=null;run.malStage=4;P.x=m.x+40;P.y=m.y+20;P.dir=-1;P.tx=null;m.healCd=99;W.at=8;W.act=()=>{m.hp=m.maxhp*0.82};W.n=120;"
 SETUP['wakemelt']=_boss%'malrec'+"P.x=m.x+40;P.y=m.y+20;P.dir=-1;P.tx=null;m.healCd=99;m.hp=m.maxhp*0.82;W.pre=165;W.n=50;"
 SETUP['finale']="const m=G.mobs.find(m=>m.type==='malrec'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+20;P.y=m.y+44;P.dir=-1;P.tx=null;W.focus={x:m.x,y:m.y+20};W.at=6;W.act=()=>killMob(m);W.n=80;W.god=1;"
 SETUP['priordrain']=_boss%'prior'+"P.x=m.x+46;P.y=m.y+6;P.dir=-1;P.tx=null;W.pre=120;W.at=4;W.act=()=>{m.hp=m.maxhp*0.24;vanishMob(m)};W.n=200;"  # v0.198: the flood drains to the middle
@@ -118,13 +118,15 @@ SETUP['malrecbefore']=("const m=G.mobs.find(m=>m.type==='malrec'&&!m.dead);G.mob
 AREA['malrecbefore']='dungeon1_f2'
 # Malrec's new body (v0.308, Art 2): idle then the walk bob, a swing at you, Ash Bolt from the lantern, Rite of Mending,
 # and the death: the empty robes stay on the floor while the finale starts (owner, Nov 30).
-_mal="const m=G.mobs.find(m=>m.type==='malrec'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});m.bolt=99;m.healCd=99;m.tollCd=99;m.graspCd=99;P.tx=null;P.dir=-1;W.god=1;"
+_mal="const m=G.mobs.find(m=>m.type==='malrec'&&!m.dead);m.entSeen=1;m.ent=null;run.malStage=4;G.mobs.forEach(o=>{if(o!==m)o.dead=true});m.bolt=99;m.healCd=99;m.tollCd=99;m.graspCd=99;P.tx=null;P.dir=-1;W.god=1;"
 SETUP['malrecwalk']=_mal+"m.state='idle';P.x=m.x+80;P.y=m.y+4;W.focus={x:m.x+40,y:m.y-8};W.at=50;W.act=()=>{m.state='chase';m.threat={p:999,pet:0};m.atk=99};W.n=130;"
 SETUP['malrecswing']=_mal+"P.x=m.x+16;P.y=m.y-3;m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=1.0;W.focus={x:m.x+11,y:m.y-8};W.n=78;"
 SETUP['malrecbolt']=_mal+"P.x=m.x+80;P.y=m.y-2;m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=99;m.bolt=0.05;W.focus={x:m.x+40,y:m.y-10};W.n=82;"
 SETUP['malrecrite']=_mal+"P.x=m.x+60;P.y=m.y-2;m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=99;W.focus={x:m.x+20,y:m.y-10};W.at=4;W.act=()=>{m.hp=m.maxhp*0.6;m.casting={name:'Rite of Mending',t:0,dur:2,heal:1,who:m,boss:1}};W.n=80;"
 SETUP['malrecheap']=_mal+"P.x=m.x+30;P.y=m.y+40;m.state='idle';W.focus={x:m.x+6,y:m.y+8};W.at=6;W.act=()=>killMob(m);W.n=165;"
-for _k in ('malrecwalk','malrecswing','malrecbolt','malrecrite','malrecheap'):AREA[_k]='dungeon1_f2'
+# v0.309: the same swing facing left (you on his left), for checking the mirrored frames
+SETUP['malrecswingl']=_mal+"P.x=m.x-16;P.y=m.y-3;P.dir=1;m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=1.0;W.focus={x:m.x-11,y:m.y-8};W.n=78;"
+for _k in ('malrecswingl','malrecwalk','malrecswing','malrecbolt','malrecrite','malrecheap'):AREA[_k]='dungeon1_f2'
 # Malrec's entrance (Art 2, v0.308, take A): walk up the carpet through the dark sanctum; 3.5 tiles from him he rises, his
 # lantern flares and the candles relight out toward you, then he and his deacons turn on you.
 SETUP['malrecent']=("const m=G.mobs.find(m=>m.type==='malrec'&&!m.dead);const sq=G.mobs.filter(o=>o.sp&&o.sp.group===m.sp.group);G.mobs.forEach(o=>{if(sq.indexOf(o)<0)o.dead=true});"

@@ -7261,7 +7261,8 @@
   "note": "Quick lift, long overhead hold (his own tell: the overhead frame shows for the last 75% of his wind-up), smack down. You just get the normal hit bonk, no knock-back. True speed.",
   "ask": [
    "Does the long overhead hold feel right in a real fight, or should the smack come a touch sooner?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.308",
@@ -7319,7 +7320,8 @@
   "ask": [
    "Can you tell which soul becomes which boss (bronze/orange = Bellringer, teal/pale = Prior)?",
    "Speed: about 3 s from his fall to the bosses moving. Right, slower or faster?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.308",
@@ -7332,6 +7334,43 @@
   "ask": [
    "Is the eye weird enough (unsettling, not cute)? Bigger, smaller, more veins?",
    "Its flee: stare, shudder, zip away. Good, or should it sink back into the robes instead?"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.313",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "boss",
+  "file": "v0.313-malrec-finale-eye.gif",
+  "title": "Malrec's finale: the watching eye, bigger",
+  "note": "eye a bit bigger and more prominent (owner): ball 11x9 to 13x11 (13x15 with the nerve strands), a bigger cat-eye iris (hotter ember, darker ring, longer slit pupil), and more veins (owner 19:18: about a dozen thin veins branching in from the rim toward the iris, still mostly dirty white). Drips and lit strands kept as they were. Same tracking, blinks, glances and flee. True speed, x3.",
+  "ask": [
+   "Eye size right now?"
+  ]
+ },
+ {
+  "version": "v0.313",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.313-malrec-swing.gif",
+  "title": "Brother Malrec's staff bash: the overhead hold",
+  "note": "Fixed the jitter. The old hold stood the staff up beside his hood with its bottom half hanging down to his belt, so it looked like he lifted it and then let it drop back down. Now: a quick lift, then both fists over his hood with the staff laid back behind him (crook and lantern hanging behind his back), held perfectly still, then it comes over the top and smacks down. The recover now sits near upright, so going back to standing is smooth. No glow, lantern still trails up and back on the hit. One swing facing right, then one facing left. Real game, true speed, x3.",
+  "ask": [
+   "Does the overhead hold read now, no jitter?"
+  ]
+ },
+ {
+  "version": "v0.313",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.313-malrec-candlewake.gif",
+  "title": "Brother Malrec's Candle Wake: staff straight up",
+  "note": "Candle Wake is for himself, so it now follows the self-cast rule: he lifts the staff straight up over his hood and holds it still (it used to tip out toward the candle like an attack). Same 0.94 s; the gold motes still leave the lantern flame and the candle's flame stretches into the wisp. Ash Bolt (aimed) and Rite of Mending (raised high) already followed the rules and are unchanged. Real game, true speed, x3.",
+  "ask": [
+   "Straight-up staff read right for Candle Wake?"
   ]
  },
  {
