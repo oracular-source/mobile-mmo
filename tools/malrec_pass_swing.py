@@ -35,7 +35,8 @@ PAL = dict(B['palette'])
 STAND, IDLE, IDLE_T = B['stand'], B['idle'], B['idle_t']
 W0, H0 = len(STAND[0]), len(STAND)
 T = [0.63, 0.05, 0.08, 0.14]     # js/anim.js EATK_T.malrec: wind-up, strike, hit hold, recover
-TELL = 0.45                      # js/anim.js GF_TELL: wind2 shows for the last 45% of the wind-up
+TELL = 0.75                      # owner (Nov 30, 18:15): quick lift to overhead, long hold, then smack down. wind2 shows for the last 75%
+                                 # of the wind-up (the game's GF_TELL is 45%; the build gives Malrec his own 'tell': 0.75, saved in swing.json)
 
 # Work grid: the base picture sits at (OX, OY) so the raised staff and the far reach both fit.
 OX, OY, GW, GH = 4, 18, 62, H0 + 18
@@ -263,6 +264,7 @@ TX = OX + 26                     # the target's left edge in the canvas (stands 
 
 def main():
     pose, grids = build()
+    pose['tell'] = TELL
     json.dump(pose, open(os.path.join(ROOT, 'tools', 'malrec', 'swing.json'), 'w'), indent=1)
     names = timeline()
     gs = [idle_grid(i) if n == 'idle' else grids[n] for n, i, _ in names]
