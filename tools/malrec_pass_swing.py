@@ -259,16 +259,16 @@ def main():
     ts = [t for _, _, t in names]
     clips = os.path.join(ROOT, 'docs', 'media', 'clips')
     base.save_gif(scene_frames(gs), ts, os.path.join(clips, 'v0.288-malrec-swing-new.gif'))
-    # with a Warrior in reach: on the hit he is knocked down a pixel and back one, grey grit flies off his helm
+    # with a Warrior in reach: on the hit he just gets bonked (owner, Nov 30: no knock-back or squash, the target never moves), standard grey hit specks fly off his helm
     d = base.game_data()
     wrows, wpal = d['wr'], d['wp']
     # contact point: where the shaft crosses the top of his helm
     cx, cy = OX + 33, OY + 12 + 2      # where the shaft comes down on his helm (base x 33, row 12), in canvas pixels
     G1, G2 = (232, 228, 220), (150, 146, 140)
-    hitfx = {'dx': 1, 'dy': 0, 'squash': True,
+    hitfx = {'dx': 0, 'dy': 0,
              'specks': [(cx - 4, cy - 1, G1), (cx - 3, cy - 2, G2), (cx + 4, cy - 1, G1), (cx + 5, cy - 2, G2),
                         (cx - 5, cy + 1, G2), (cx + 6, cy + 1, G2), (cx - 1, cy - 3, G1)]}
-    recfx = {'dx': 1, 'dy': 0, 'specks': [(cx - 6, cy - 2, G2), (cx + 7, cy - 2, G2), (cx - 2, cy - 5, G2)]}
+    recfx = {'dx': 0, 'dy': 0, 'specks': [(cx - 6, cy - 2, G2), (cx + 7, cy - 2, G2), (cx - 2, cy - 5, G2)]}
     imp = [None] * len(names)
     imp[[n for n, _, _ in names].index('hit')] = hitfx
     imp[[n for n, _, _ in names].index('rec')] = recfx

@@ -6655,7 +6655,7 @@
   "tag": "Draft: Malrec pass",
   "file": "v0.288-malrec-swing-target.gif",
   "title": "Staff swing with a target",
-  "note": "Updated again (owner: the back edge broke as he swung in): the upper robe now leans with the mantle, tapering 1 px per step so the back reads as one robe line from hood to hem; the hem stays planted. Updated after your notes: shoulder pulled in 2 px on the hit. Hit shows on the target: knocked down and back a pixel, a few grey grit specks.",
+  "note": "Updated (owner: just a bonk): the target no longer moves or sinks on the hit; only the standard grey hit specks fly off. Updated again (owner: the back edge broke as he swung in): the upper robe now leans with the mantle, tapering 1 px per step so the back reads as one robe line from hood to hem; the hem stays planted. Updated after your notes: shoulder pulled in 2 px on the hit. Hit shows on the target: knocked down and back a pixel, a few grey grit specks.",
   "ask": [
    "On the hit, lean in as now, or lunge harder (robe hem stepping too) for a heavier feel?"
   ],
