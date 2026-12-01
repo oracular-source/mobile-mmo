@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.314** (Nov 30, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.315** (Nov 30, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -16,10 +16,11 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | v0.314 **F1 done:** the finale floods the whole room, the water stays after the win, the carpet sinks under it, robes stay. Slow/rise timing + his kill-the-Prior-first-drains-it idea: balance pass (backlog). **Waiting on owner:** plus the two-phone jump test, timed climb, borders walk. Parked: items, skill tree build, optimization, server |
 | **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | v0.306 **front/back touch-ups** (owner's in-game notes on v0.304: Gnawbone's side tail swings, Old Scar's red eye facing left, straight side pincers); front/back views live since v0.304. **Owner approved v0.297–v0.306 (Nov 30, 18:55: "everything looks really good").** **Next:** nothing queued (Malrec's finale is Art 2 0c + Code F1); later: next love pass (maybe next week): diagonals for everything + living-world pass (tree gusts, bushes jostle), both on the backlog; Greyfang rework later. |
 | **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | v0.313 **Malrec fixes from the owner's v0.308 notes:** swing holds the staff laid back over his head (the jitter was the old hold picture), Candle Wake straight-up staff (bosses with staves follow the player cast-hold rules), finale eye a bit bigger with more veins, and Malrec's XP/loot/quest now wait until the Bellringer and the Prior are down. **Owner to check:** 3 questions on the Art 2 lane showcase. **Next:** secondary motion, pet spacing, crypt bats; lantern swing pass and the demon ideas wait (backlog). |
-| **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | v0.312 **spell casts by school** (6 schools: rising hum with the cast bar, release per school, warmer for heals/buffs, every spell its own pitch). Loot approved (v0.309). **Waiting on owner (Sound showcase):** schools read right, hum loudness, any spell in the wrong school. **Next:** ambience for every Zone 1 area → monster/boss move cues. |
+| **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | v0.315 **spell cast sounds OFF** (owner: wind-up "woo" too much/annoying; recipes kept). Loot approved (v0.309). **New way (owner):** test soundboards (several small options for one thing) before building. **Next:** spell-sound soundboard (subtler, in between), then ambience soundboard. Owner low on compute. |
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Plan (owner, Nov 30):** this week he and his wife play Zone 1 through as often as they can (notes → cards via Desk); next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends. Release roadmap on the board. **Malrec's finale landed** (Art 2 v0.308/v0.313, Code v0.310–v0.314). **Waiting for his OK:** Art 2's 3 Malrec questions, Sound's spell-cast questions. **Waiting for his playtest:** two-phone jump test, timed climb, borders walk, wizard's lines. **Next for Sound:** ambience. **Back burner:** loot after the death + no boss chests; the watching eye story. |
 
 ## Last shipped (Nov 28–30)
+- v0.315 sound: spell cast sounds switched off (too much); kept for a soundboard test
 - v0.314 Code: the sanctum carpet sinks under the finale water
 - v0.313 Art 2: Malrec swing hold fixed, Candle Wake straight-up staff, bigger veinier eye, his death pays out after the finale
 - v0.312 sound: spell casts by school (rising hum while casting, a release per school, every spell its own pitch)

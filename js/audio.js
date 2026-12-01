@@ -163,16 +163,16 @@ function sfxWind(school,T){const W=typeof WIND_SFX!=='undefined'&&WIND_SFX[schoo
     g.gain.exponentialRampToValueAtTime(Math.max(0.0002,v),t0+T);g.gain.exponentialRampToValueAtTime(0.0001,end);node.connect(g);g.connect(bus);s.stop(end+0.05);srcs.push(s)});
   return {stop(){const n=ctx.currentTime;bus.gain.cancelScheduledValues(n);bus.gain.setValueAtTime(bus.gain.value,n);bus.gain.linearRampToValueAtTime(0,n+0.05);srcs.forEach(x=>{try{x.stop(n+0.06)}catch(e){}})}}}
 // Called every tick (js/update.js): starts the wind-up when a cast bar begins, fades it if the cast ends any other way.
-function sfxCastTick(){const c=typeof player!=='undefined'?player.cast:null;if(c===sfxWindCast)return;
+function sfxCastTick(){const c=typeof player!=='undefined'&&typeof SPELL_SFX_ON!=='undefined'&&SPELL_SFX_ON?player.cast:null;if(c===sfxWindCast)return;
   if(sfxWindNow){sfxWindNow.stop();sfxWindNow=null}sfxWindCast=c;
   const S=c&&typeof SPELL_SFX!=='undefined'&&SPELL_SFX[c.a.id];if(S&&c.a.cast>0)sfxWindNow=sfxWind(S.s,c.a.cast)}
 // The release name and pitch for an ability or ability id (null = no cast sound).
 function sfxSpell(a){const id=typeof a==='string'?a:a&&a.id,S=id&&typeof SPELL_SFX!=='undefined'&&SPELL_SFX[id];if(!S)return null;
   const n='rel_'+S.s+(S.good?'_good':'');return {n:SOUNDS[n]?n:'rel_'+S.s,p:S.p||1}}
 // Your spell goes off (js/combat.js applyAbilityCore).
-function sfxCast(a){const R=sfxSpell(a);if(R)sfx(R.n,{pitch:R.p})}
+function sfxCast(a){if(typeof SPELL_SFX_ON!=='undefined'&&!SPELL_SFX_ON)return;const R=sfxSpell(a);if(R)sfx(R.n,{pitch:R.p})}
 // Another player's spell near you (js/net.js): only the release, faint and muffled like their other sounds.
-function sfxCastOther(id,x,y){const R=sfxSpell(id);if(!R||typeof player==='undefined')return; // by id: another class's spells aren't in your ABI
+function sfxCastOther(id,x,y){if(typeof SPELL_SFX_ON!=='undefined'&&!SPELL_SFX_ON)return;const R=sfxSpell(id);if(!R||typeof player==='undefined')return; // by id: another class's spells aren't in your ABI
   const d=Math.hypot(player.x-x,player.y-y);if(d>OTHERS.range)return;sfx(R.n,{other:true,pitch:R.p,vol:1-d/OTHERS.range*0.6})}
 // Crunch (v0.300 A/B, owner: try RuneScape's gritty texture): every sound passes through a "bit crusher" that holds each
 // sample a little longer (lower sample rate) and rounds it to fewer steps (lower bit depth), the way 8-bit 22 kHz OSRS

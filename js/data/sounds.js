@@ -356,6 +356,9 @@ const LOOT_CD=1.5;     // s: after a loot sound, another only plays if it's a be
 // 4 ≈ 11 kHz), wet = how much crunched sound replaces the clean one. SFX_CRUNCH picks the level in the game.
 const CRUNCH={off:{bits:16,hold:1,wet:0},soft:{bits:8,hold:2,wet:0.25},light:{bits:8,hold:2,wet:0.5},full:{bits:8,hold:2,wet:1},heavy:{bits:6,hold:4,wet:1}};
 const SFX_CRUNCH='soft'; // owner, Nov 30: between Off and Light (Light, half and half, was a little too crunchy), on everything
+// Spell sounds are OFF in the game (owner, Nov 30 19:30: the wind-up "woo" is too much, kind of annoying; find an
+// in-between spell sound by testing several soundboards first). Recipes kept for those tests; the showcase still plays them.
+const SPELL_SFX_ON=false;
 // Spell wind-ups (Z1 step 2, js/audio.js sfxWind): a school's hum while the cast bar fills, swelling and rising in pitch
 // toward the release. f0 = pitch at the start, f1 = pitch when the bar is full.
 const WIND_SFX={
