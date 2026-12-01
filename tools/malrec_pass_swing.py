@@ -9,9 +9,10 @@ the wind-up, like Greyfang's tell):
            crook. This is the tell: the long, readable hold before the blow.
   - smear: the staff comes down hard in front of him; the hood and mantle lean in, the lantern trails up and back.
   - hit:   the staff is out flat in front at head height, crook curled down onto the target; he is hunched into the blow,
-           the lantern is flung forward past the crook. (Owner, Nov 30: no mantle flare on the back side any more; it
+           the lantern is flung up and back over the crook on a taut chain, clear of the target's head (owner, Nov 30:
+           flung forward it went through his head). (Owner, Nov 30: no mantle flare on the back side any more; it
            popped his shoulder out, so his back edge only leans with him, like the strike frame.)
-  - rec:   the staff lifts back toward upright, the lantern swings back the other way; the next frame (idle) has it
+  - rec:   the staff lifts back toward upright, the lantern still rides up behind the crook; the next frame (idle) has it
            hanging still again, so it settles.
 How it's drawn (the malrec_swing.py approach, no shearing): the staff is rebuilt every frame as one clean 1-pixel wood line
 through his fist at the frame's angle, with a 1-pixel black outline all round; the crook is a short curve in the staff's own
@@ -118,20 +119,20 @@ def staff(hand, ang):
     crook = [p for p in thin(crook) if p not in shaft]
     cells = [(x, y, 's') for x, y in shaft] + [(x, y, 'S' if i < 2 else 's') for i, (x, y) in enumerate(crook)]
     tip = crook[-1]
-    return cells, tip, shaft[0]
+    return cells, tip, shaft[-1]
 
 # the lantern, copied as is from the base (rows 5-12, cols 26-30), hung by its top ring (28, 5)
 LANT = [(c - 28, r - 5, STAND[r][c]) for r in range(5, 13) for c in range(26, 31) if STAND[r][c] != '.']
 LANT_IDLE = {i: [(c - 28, r - 5, IDLE[i][r][c]) for r in range(5, 13) for c in range(26, 31) if IDLE[i][r][c] != '.'] for i in range(len(IDLE))}
 
-def frame(hand, ang, lean=(0, 0), flare=0, swing=0, body=None, sleeve=True, lant=None, up=False):
+def frame(hand, ang, lean=(0, 0), flare=0, swing=0, body=None, sleeve=True, lant=None, up=False, fling=None):
     rows = body or (base.breathe(STAND, 1) if up else STAND)
     g = blank()
     def put(x, y, ch, over=True):
         X, Y = OX + x, OY + y
         if 0 <= X < GW and 0 <= Y < GH and (over or g[Y][X] == '.'): g[Y][X] = ch
     # 1. staff, with its own outline
-    cells, tip, foot = staff(hand, ang)
+    cells, tip, top = staff(hand, ang)
     wood = {(x, y) for x, y, _ in cells}
     for x, y, ch in cells: put(x, y, ch)
     for x, y in wood:
@@ -163,10 +164,19 @@ def frame(hand, ang, lean=(0, 0), flare=0, swing=0, body=None, sleeve=True, lant
                 if (x + dx, y + dy) not in fill and g[Y][X] in '.s':
                     g[Y][X] = 'k'
     # 4. lantern on its chain from the crook tip: ring 3 below the tip, pushed sideways by the swing (-left, +right)
-    tx, ty = tip
-    rx, ry = tx + swing, ty + 3
-    # chain links alternate grey and black so a slanted chain still reads on a grey floor
-    for i, (x, y) in enumerate(line((tx, ty), (rx, ry))[1:-1]): put(x, y, 'm' if i % 2 == 0 else 'k')
+    # fling (dx, dy): on the blow and the recover the lantern's momentum carries it up and back over the crook (owner,
+    # Nov 30: "the lantern goes through your head" when it was flung forward onto the target), so the chain runs taut
+    # from the top of the crook's bend back toward Malrec and the lantern rides above the shaft, clear of anyone in reach.
+    # fling is where the lantern's bottom ends up from the crook top; the taut chain pulls on its underside.
+    tx, ty = top if fling else tip
+    if fling:
+        rx, ry = tx + fling[0], ty + fling[1] - 7
+        chain = line((tx, ty), (rx, ry + 8))[1:-1]
+    else:
+        rx, ry = tx + swing, ty + 3
+        chain = line((tx, ty), (rx, ry))[1:-1]
+    # chain links alternate grey and black so a slanted chain still reads on a grey floor; a taut chain never covers wood
+    for i, (x, y) in enumerate(chain): put(x, y, 'm' if i % 2 == 0 else 'k', not fling)
     for dx, dy, ch in (lant or LANT): put(rx + dx, ry + dy, ch)
     # 5. fist last, closing over the shaft: two knuckles, a shaded heel, outline
     fist = [(hx - 1, hy, 'w'), (hx, hy, 'w'), (hx - 1, hy + 1, 'v'), (hx, hy + 1, 'w')]
@@ -193,8 +203,8 @@ POSES = {
     'wind':  dict(hand=(20, 6),  ang=-0.15, lean=(-1, 0), swing=-2),          # heaving it up; lantern lags behind
     'wind2': dict(hand=(17, -3), ang=-0.40, lean=(-1, -1), swing=4, up=True), # held high over the hood; the tell
     'smear': dict(hand=(24, 7),  ang=0.75,  lean=(1, 1), swing=-3),           # coming down; lantern trails back
-    'hit':   dict(hand=(24, 14), ang=1.35,  lean=(2, 1), flare=0, swing=3),   # out flat at head height; hunched in (no back flare, owner Nov 30)
-    'rec':   dict(hand=(24, 11), ang=0.62,  lean=(1, 0), swing=-2),           # easing back; lantern swings back
+    'hit':   dict(hand=(24, 14), ang=1.35,  lean=(2, 1), flare=0, fling=(-8, -4)),  # out flat at head height; hunched in (no back flare); lantern flung up and back
+    'rec':   dict(hand=(24, 11), ang=0.62,  lean=(1, 0), fling=(-5, -2)),           # easing back; lantern still trailing up behind the crook
 }
 
 def build():
