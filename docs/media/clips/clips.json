@@ -7466,7 +7466,8 @@
   "ask": [
    "Eye reads in the fight?",
    "Empty sleeve on the staff reads?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.319",
@@ -7478,7 +7479,8 @@
   "note": "The round-the-head lantern loop and the jump after the hit are gone: in every frame the lantern hangs where it always did (on the crook, laid back over his head in the hold), easing after the staff so it weaves a little. The eye stays wide open through the swing. One swing facing right, one facing left. Real game, true speed, x5.",
   "ask": [
    "Lantern back in place, floating?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.319",
@@ -7490,7 +7492,8 @@
   "note": "Praying with his head bowed the eye is shut (a dark lid with a crease); as he starts to rise it opens to a slit, then wide as he stands and the candles relight. Real game, true speed, x5 (the walk up the carpet is skipped).",
   "ask": [
    "Eye opening on the rise?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.319",
@@ -7502,6 +7505,56 @@
   "note": "As he collapses, on the frame his hood goes empty the small eye pulls out of it and floats up, growing into the finale's watching eye as it rises (about 0.8 s), so it reads as the same eye. The robes stay on the floor with no eye in them. Souls and the bosses' timing unchanged. Real game, true speed, x5.",
   "ask": [
    "Eye leaving the hood reads?"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.322",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Malrec death draft",
+  "file": "v0.322-malrec-death-a.gif",
+  "title": "Death, take A: eye first",
+  "note": "He staggers and kneels (quicker than before). The eye bursts out of his hood with a puff of dark smoke and shoots straight up while he stays kneeling. Then the two demon souls tear out of the kneeling robes, and only after that do the robes fold to the floor. The bosses still turn solid at 3 s. Real game, true speed, x5. In game: add ?mdeath=a to the link.",
+  "ask": [
+   "Take A or take B?",
+   "A: is the eye's burst dramatic enough, or should it hang a moment before the souls come?"
+  ]
+ },
+ {
+  "version": "v0.322",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Malrec death draft",
+  "file": "v0.322-malrec-death-b.gif",
+  "title": "Death, take B: hood, eye, robe, souls",
+  "note": "Your order: the empty hood floats up and back off his shoulders, showing the eye. The eye rises, and as it gets higher the robe falls to the floor. The two souls fly out of the falling robe and become the Bellringer and the Prior at about 3 s, the same as before. Real game, true speed, x5. This is the default now (?mdeath=a shows take A, ?mdeath=old the old one).",
+  "ask": [
+   "B: does the hood floating off read, or does it need to go higher or float away?"
+  ]
+ },
+ {
+  "version": "v0.322",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.322-malrec-lantern-walk.gif",
+  "title": "Lantern sway while he walks",
+  "note": "Walking, the lantern no longer jumps with each bob frame. It hangs where it hangs when he stands and sways slowly from side to side (2 px over 2.4 s, eased) with its small float. Standing and attacks are unchanged. Real game, true speed, x4.",
+  "ask": [
+   "Sway eerie enough (bigger, slower, or just right)?"
+  ]
+ },
+ {
+  "version": "v0.322",
+  "date": "2026-11-30",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.322-malrec-entrance.gif",
+  "title": "Entrance: eye opens first, then the light",
+  "note": "As he lifts his head the eye snaps open in the dark (0.3 s in, was 0.74 s) and stares for about half a second with the lantern still dim. Then the lantern light comes on, and it flares as the candles start. By the time he's standing the light is fully on. Real game, true speed, x5.",
+  "ask": [
+   "Eye-then-light order reads?"
   ]
  }
 ]

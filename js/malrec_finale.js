@@ -67,7 +67,28 @@ function finSoulDraw(s){const N=MFN.soul;if(s.t<N.wrap)return;const m=s.m,S=finS
 // v0.317 (owner Nov 30): it is HIS eye. If his death is playing here, it waits for the frame his hood goes empty
 // (MALREC_AT.eyeOutT), pulls out of the hood at the eye's spot (eyeOut) as the small 7x5 eye and grows into the full eye
 // as it rises (MFN_GROW s). A retry or a guest who didn't see him fall: it rises from the robes as before.
-const MFN_GROW=0.8;
+// v0.322 DRAFT (owner, Nov 30 20:43/20:47): two takes on his death order, ?mdeath=a | b (default b) | old.
+//  a "eye first": he kneels, the eye bursts out of the hood and shoots up (fast, a puff of dark smoke), THEN the two
+//    souls tear out of his kneeling robes, and only then do the robes fold to the floor.
+//  b "full order": the hood floats up and back off his head, showing the eye; the eye rises; as it gets higher the robe
+//    falls; as the robe falls the two souls fly out of it.
+// Both: the stagger and ember flare are quicker (eye out at 0.75 s, was 1.12) and the bosses still turn solid at 3.0 s
+// (MFN.soul.solid unchanged, so the fight and the sim are the same); only out/fly/wrap move. Looks only.
+const MDEATH=(/[?&]mdeath=(a|b|old)\b/.exec(location.search)||[0,'b'])[1];
+const MDEATH_OPT={a:{t:[0.12,0.12,0.10,0.12,0.09,0.10,0.10,0.80,0.14,0.14,0.5],soul:{out:1.45,fly:1.72,wrap:2.35},grow:0.4,rise:0.9,pop:1},
+  b:{t:[0.12,0.12,0.10,0.12,0.09,0.10,0.10,0.15,0.15,0.20,0.14,0.14,0.5],soul:{out:1.28,fly:1.6,wrap:2.3},grow:0.8,rise:1.6,lift:[[1,0],[2,-1]]}}[MDEATH];
+let MFN_GROW=0.8,MFN_RISE=MFN.eye.rise;
+(function mdeathWire(){const O=MDEATH_OPT;if(!O)return;const D=MOB_POSES._deaths.malrec,DI=MOB_DEATH_IMG.malrec;
+  // which frame the eye left on (the old eyeOutT is the sum of the old times up to it)
+  let ei=0,acc=0;while(ei<D.t.length&&Math.abs(acc-MALREC_AT.eyeOutT)>0.001){acc+=D.t[ei];ei++}
+  if(O.lift){ // b: the empty hood lifted dy rows and dx back off his shoulders (a gap of dark air under it), drawn from frame ei
+    const R=D.f[ei].rows,sh=R.findIndex(r=>/^\.{0,3}k/.test(r)&&r.indexOf('k')<=3),add=O.lift.map(([dy,dx])=>{
+      const g=R.map((r,y)=>y<sh?'.'.repeat(24)+r.slice(24):r).map(r=>r.split(''));
+      for(let y=0;y<sh;y++)for(let x=0;x<24;x++){const c=R[y][x];if(c!=='.'&&y-dy>=0&&x+dx>=0)g[y-dy][x+dx]=c}
+      const rows=g.map(r=>r.join(''));return{im:mk(rows,D.pal),ax:D.f[ei].ax,by:D.f[ei].by,pal:D.pal}});
+    DI.f.splice(ei+1,0,...add)}
+  DI.t=O.t;MALREC_AT.eyeOutT=O.t.slice(0,ei).reduce((a,b)=>a+b,0);
+  Object.assign(MFN.soul,O.soul);MFN_GROW=O.grow;MFN_RISE=O.rise})();
 function finEyeStart(x,y){if(logMute)return;const E=MFN.eye;
   const f=typeof fxo!=='undefined'&&fxo.find(q=>q.k==='flip'&&q.type==='malrec'&&q.t<0.5&&q.z===zoneId),A=MALREC_AT;
   const x0=f?f.x+(f.dir<0?-1:1)*A.eyeOut[0]:x,y0=f?f.y+A.eyeOut[1]:y-6;
@@ -85,9 +106,10 @@ function finEyeAbort(){const e=MFIN.eye;if(e&&!e.flee)e.flee={t:0,abort:1}}
 function finEyeTarget(e){let best=null,bd=1e9;[player].concat(typeof peersHere==='function'?peersHere():[]).forEach(p=>{if(!p||p.dead)return;const d=Math.hypot(p.x-e.x,p.y-e.y);if(d<bd){bd=d;best=p}});return best}
 function finEyeTick(dt){const e=MFIN.eye;if(!e)return;if(e.z!==zoneId){MFIN.eye=null;return}const E=MFN.eye;e.t+=dt;
   if(e.t<0)return;
+  if(e.grow&&!e.popped&&MDEATH_OPT&&MDEATH_OPT.pop){e.popped=1;shake(2,0.25);for(let i=0;i<10;i++)parts.push({x:e.x0+fr(-3,3),y:e.y0+fr(-2,2),vx:fr(-14,14),vy:fr(-26,-6),t:0,life:fr(0.3,0.7),col:i%3?'#2c1420':'#c8301c'})} // a: it bursts out
   // Rising out of the robes, then drifting slowly to hang over the middle of the fight (between the robes and whoever it watches).
   const tg=finEyeTarget(e);
-  if(e.t<E.rise){const u=finEase(e.t/E.rise);e.x=e.x0+(e.hx-e.x0)*u;e.y=e.y0+(e.hy-e.y0)*u}
+  if(e.t<MFN_RISE){const u=finEase(e.t/MFN_RISE);e.x=e.x0+(e.hx-e.x0)*u;e.y=e.y0+(e.hy-e.y0)*u}
   else if(!e.flee){if(tg){const gx=(e.x0+tg.x)/2,gy=(e.y0+tg.y)/2-E.hover;e.hx+=(gx-e.hx)*Math.min(1,E.drift*dt);e.hy+=(gy-e.hy)*Math.min(1,E.drift*dt)}
     e.x=e.hx;e.y=e.hy+Math.sin(e.t*E.bobHz*6.283)*E.bob}
   // A boss falls: it glances at the body a moment (and later may say something).

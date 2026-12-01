@@ -9,7 +9,7 @@ const MALREC_IMG=(()=>{const B=MALREC_BODY,f=L=>(r,i)=>({im:mk(r,B.pal),ax:B.ax,
 function malrecLoop(F,T,e){const n=T.reduce((a,b)=>a+b,0);let x=((e%n)+n)%n;for(let i=0;i<F.length;i++){if(x<T[i])return F[i];x-=T[i]}return F[0]}
 // His standing picture this frame (render.js, after poseFrame found no swing or cast frame): the walk bob while he
 // moves (its clock is his walk counter, so it keeps pace with his steps), otherwise the breathing idle loop.
-function malrecFrame(m,moving){if(m.def.img!=='malrec')return null;const B=MALREC_BODY;m.pfL=0;
+function malrecFrame(m,moving){if(m.def.img!=='malrec')return null;const B=MALREC_BODY;m.pfL=0;m.malMv=moving;
   return moving?malrecLoop(MALREC_IMG.walk,B.walk_t,m.walk||0):malrecLoop(MALREC_IMG.idle,B.idle_t,time+(m.nid||0)*0.37)}
 // Where his Ash Bolt leaves from (world.js mobCast): the front of the lantern on the snap frame. Others: their chest.
 function mobBoltFrom(m){if(m.def.img!=='malrec')return{x:m.x,y:m.y-12};const L=m.lan,d=m.dir<0?-1:1;
@@ -34,7 +34,7 @@ function malrecWakeDraw(f){const m=f.m;if(!m||m.def.img!=='malrec')return false;
 // always hung in that frame, a pixel lower, easing after each new spot so it weaves a little behind the staff's moves,
 // with a slow 1 px bob (owner: "swing like the chain would be there"). Looks only: nothing the rules read (mobBoltFrom
 // only places a beam).
-const LAN={k:14,kCast:18,down:1,bob:1.7};
+const LAN={k:14,kCast:18,down:1,bob:1.7,sway:2,swayT:2.4,kWalk:5};
 // Each frame's lantern picture, made once (pal: the colours of the set the frame came from).
 function lanPic(o,pal){if(!o.ln)return null;if(!o.lnIm)o.lnIm=mk(o.ln.r,pal);return o.lnIm}
 (function lanWire(){ // hang lp/ln/eb on the game's frame pictures (render.js made them before this file loads)
@@ -51,6 +51,9 @@ function lanDraw(im,ln,x,y,d){if(!im)return;const X=Math.round(x),Y=Math.round(y
 // render.js, either side of his body: front=0 before it (moves the lantern), front=1 after (his eye's blink, the lantern).
 function malrecLan(m,pf,front){if(m.def.img!=='malrec'||!pf)return;const d=m.dir<0?-1:1;
   if(front)malrecEye(m,pf);if(!pf.lp)return;
+  // v0.322 (owner, Nov 30 20:43: choppy/rattly while he walks): walking, it no longer follows each bob frame's spot; it
+  // hangs where it hangs standing and sways in a slow, eased side-to-side (LAN.sway px over LAN.swayT s), easing gently.
+  if(!front&&pf.calm&&m.malMv){const s=MALREC_BODY.lan.idle[0][0];lanStep(m,m.x+d*s[0]+Math.sin(time*2*Math.PI/LAN.swayT)*LAN.sway,m.y+1+s[1]+LAN.down,LAN.kWalk);return}
   if(!front){const lg=poseLunge(m);lanStep(m,m.x+lg.dx+d*pf.lp[0],m.y+1+lg.dy+pf.lp[1]+LAN.down,m.casting||m.cpK||m.swT>0?LAN.kCast:LAN.k);return}
   const L=m.lan;if(!L)return;lanDraw(lanPic(pf,pf.pal),pf.ln,L.x,L.y+Math.round(Math.sin(time*2*Math.PI/LAN.bob+(m.nid||0))*0.9),d)}
 

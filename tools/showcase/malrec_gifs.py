@@ -43,7 +43,7 @@ async def film(scene, save=True):
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome')
         pg = await b.new_page(viewport={'width': 390, 'height': 844}, device_scale_factor=1)
         errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-        await pg.goto('file://' + ROOT + '/index.html?debug&film&level=9&area=' + AREA.get(scene, 'crypt'))
+        await pg.goto('file://' + ROOT + '/index.html?debug&film&level=9&area=' + AREA.get(scene, 'crypt') + os.environ.get('URLX', ''))
         await pg.wait_for_timeout(1500)
         try: await pg.click('text=Play', timeout=1500)
         except Exception: pass
@@ -67,6 +67,9 @@ def save(frames, out):
     pal = [f.quantize(colors=255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE) for f in frames]
     pal[0].save(out, save_all=True, append_images=pal[1:], duration=round(1000 / 30), loop=0, disposal=1)
     print('->', out, len(frames), 'frames', os.path.getsize(out) // 1024, 'KB')
+# v0.322 (death order takes a/b, the walking lantern sway, the eye-first entrance): URLX=&mdeath=a for take a
+JOIN['v322'] = [('v0.322-malrec-lantern-walk', ['malrecwalk'], 4), ('v0.322-malrec-entrance', ['malreceyeent'], 5)]
+JOIN['v322d'] = [('v0.322-malrec-death-'+os.environ.get('TAKE','b'), ['malreceyedeath'], 5)]
 args = sys.argv[1:] or list(CLIPS)
 for sc in args:
     if sc in JOIN:
