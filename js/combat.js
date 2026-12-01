@@ -639,6 +639,7 @@ function tickLateHits(dt){if(!lateHits.length)return;
   const due=lateHits.filter(h=>h.wait<=0);lateHits=lateHits.filter(h=>h.wait>0);
   for(const h of due){let t=h.t;
     if(h.list){const L=h.list.filter(o=>!o.dead&&mobs.includes(o));t=L[h.h%Math.max(1,L.length)]} // Whirling Flurry: the punches go round the mobs that are still there
+    if(h.swap&&h.t&&!h.t.dead){const o=mobs.filter(m=>m!==h.t&&!m.dead&&m.state==='chase'&&m.hp<h.t.hp&&dist(m,player)<=18+pad(m)).sort((p,q)=>dist(p,player)-dist(q,player))[0];if(o)t=o}
     if(!t||t.dead||!mobs.includes(t))continue;
     hitMob(t,abVal(h.a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*h.mult,'direct',h.a.name)}}
 function applyAbilityCore(a,t,fromHide){
@@ -680,7 +681,9 @@ function applyAbilityCore(a,t,fromHide){
     // Rogue Stab (owner, Nov 28): with a beat, each hit lands that many seconds after the press (lateHits, ticked in update),
     // each with its own damage roll, crit and number, so the two daggers read as two blows. The beats are the pose's hit
     // frames, so number, damage and impact all land exactly on the jab and on the down stab (owner, v0.241).
-    else if(a.beat){a.beat.forEach(w=>lateHits.push({t,wait:w,a,mult:mult*x}))}
+    // v0.319 (owner, Nov 30): Stab's second dagger goes to another enemy right next to you with less health left than your
+    // target (swap), so weak fast adds that rush the Rogue get stabbed; in an even fight both daggers stay on your target.
+    else if(a.beat){a.beat.forEach((w,i)=>lateHits.push({t,wait:w,a,mult:mult*x,swap:a.swap2&&i===a.beat.length-1}))}
     else for(let h=0;h<(a.hits||1)&&!t.dead;h++)hitMob(t,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult*x,a.shatter?'shatter':'direct',a.name);
     // Throwing Knife bounce (owner, Nov 30: the Rogue's answer to adds like Gnawbone's rats): the knife skips on to the
     // nearest a.bounce.n other mobs already fighting you (never pulls a pack: it's the Rogue's pull) within a.bounce.r of the target, each hit for a.bounce.x of the damage.
@@ -757,7 +760,8 @@ function applyAbilityCore(a,t,fromHide){
     critShow=amb;hitMob(t,abVal(a,'dmg')*x*rr(ROLL.soft[0],ROLL.soft[1])*(1-t.def.armor)*mult,'direct',a.name+(fromHide?' (from hiding)':''));critShow=0;}
   else if(a.kind==='stealth'){player.buffs.hide=9999;burst(player.x,player.y-6,a.col,10,true);log('You melt into the shadows. Mobs won\'t notice you; attacking or getting hit ends it.','#bdbdbd');}
   else if(a.kind==='evade'){let n=0;const d=at(a.dur,a);
-    fightingMe().forEach(m=>{m.threat.p=0;m.lost=m.def.boss?d*0.5:d;n++});
+    const fm=fightingMe();fm.forEach(m=>{m.threat.p=0;m.lost=m.def.boss?d*0.5:d;m.brawl=a.brawl&&fm.length>=2?1:0;n++});
+    // v0.319 (owner, Nov 30): Evade with two or more on you makes them lash out at each other while confused (update.js).
     // Ambush: your target is stunned 2s and the next Backstab crits. Feint: every mob around you is dazed 2s
     // (a daze is a stun, so it holds even when you hit one of them, unlike Evade's confusion).
     if(a.evStun){const tg=player.target;if(tg&&!tg.dead&&dist(tg,player)<40){tg.stun=a.evStun*(tg.def.boss?0.5:1)*durMult(tg);tg.mez=0}player.ambush=a.evCrit}

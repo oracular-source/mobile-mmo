@@ -152,7 +152,12 @@ function update(dt){
       if(pOut){m.state='return';return}
       if(m.fear>0){m.fear-=dt;if(spd>0)fearThink(m,player,spd*0.7,dt);return} // feared: zig-zags away from you and steers clear of other camps (js/path.js)
       // Evaded: stands confused, doesn't turn or attack. If you Hide meanwhile, it gives up and walks home.
-      if(m.lost>0){m.lost-=dt;if(hidden()){m.lost=0;m.state='return';m.threat.p=0;log(cap(m.def.name)+' loses track of you.','#9aa')}return}
+      if(m.lost>0){m.lost-=dt;if(hidden()){m.lost=0;m.state='return';m.threat.p=0;log(cap(m.def.name)+' loses track of you.','#9aa');return}
+        // Brawl (Rogue Evade with 2+ on him, v0.319): confused, it swings at the nearest other monster in reach instead.
+        if(m.brawl&&!m.def.boss&&!m.def.named){const o=mobs.filter(q=>q!==m&&!q.dead&&!q.def.boss&&!q.def.named&&q.state==='chase'&&dist(q,m)<=reachOf(m)+pad(q)+6).sort((p,q)=>dist(p,m)-dist(q,m))[0];
+          if(o){m.dir=o.x>m.x?1:-1;m.atk-=dt;if(m.atk<=0){m.atk=MOBX.atk;animSwing(m,o);
+            hitMob(o,(m.def.dmg+m.def.dmgl*m.lv)*rr(0.7,1.25)*weakX(m),'brawl',m.def.name,'npc');if(!o.dead)floatText(o.x,o.y-26,'confused!','#bdbdbd',0,'small')}}}
+        return}
       const v=victim(m);
       if(m.allyHad&&v===player&&m.threat.p<=0&&m.threat.pet<=0&&!topAlly(m)){m.state='return';m.allyHad=0;return} // the other player shook it off (Feign, Evade, death): it goes home
       if(v===player&&player.fd>0&&m!==player.fdKeep){m.state='idle';m.wx=m.x;m.wy=m.y;m.threat.p=0;return} // fooled by Feign Death; stays where it is, no heal
