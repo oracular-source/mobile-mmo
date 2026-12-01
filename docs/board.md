@@ -299,6 +299,7 @@ In its own file now: `docs/backlog.md` (read it only when adding an idea or pull
 
 ## Changelog
 Last 15 entries; older ones are in `docs/archive.md`.
+- **v0.329** **Shaman's eyes centred** (Desk, owner's quick fix): his right eye sat against the dark side of his hood and vanished, so walking right he read as facing left. Both eyes moved one pixel left on every frame (stand, walk, casts, attacks), like every other class. Looks only, sim unchanged.
 - **v0.325** **The Prior's room slow back to 40%** (Desk, owner's call): his flood water slows you to 60% speed again, as in every earlier pass; the finale keeps its own 50% slow. Sim unchanged.
 - **v0.324** **Malrec finished** (Art 2 chat): death take A baked in (eye first, then souls, then the robes fold), entrance light brightens as the eye opens. Looks only, sim unchanged.
 - **v0.322** **Malrec drafts** (Art 2 chat, no helpers): two death takes behind `?mdeath=a|b|old` (B default), eased walking lantern sway, entrance eye opens before the lantern light. Looks only, sim unchanged.

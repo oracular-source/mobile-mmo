@@ -244,7 +244,7 @@ C['shaman']=dict(rows=[
 "..B.AAAA.B.b.",
 "...BAaaaB..o.",
 "...AssssQ..o.",
-"...RReRRe..o.",
+"...ReRReR..o.",
 "...ssssss..o.",
 "..AAbsbsQQ.o.",
 ".AAaabbaaQQo.",
