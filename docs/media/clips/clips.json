@@ -6796,6 +6796,181 @@
   "note": "Your note: he no longer puts the sword down for the bats. Sword goes straight up the moment he dies and stays up while the bats fly in, then he crumbles (take 2 as approved).",
   "ask": [
    "Sword held up through the bats: right?"
+  ],
+  "answered": true
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.297",
+  "file": "v0.292-ns-wolf.gif",
+  "title": "Blight wolf: side, front, back",
+  "note": "New draft. Walking toward you: tall ears, red eyes, long muzzle with a dark nose, bared teeth. Walking away: ear tips, a darker spine, the blight patch, a dark tail swinging behind the hips. Not in the game yet.",
+  "ask": [
+   "From the front, keep the bared teeth under the nose?"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.297",
+  "file": "v0.292-ns-oldscar.gif",
+  "title": "Old Scar: side, front, back",
+  "note": "Same body as the blight wolf in his browner coat. From the front: milky blind eye with a scar through it, notched ear. From behind: the long scar across his flank.",
+  "ask": [
+   "Is the blind eye clear enough from the front?"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.297",
+  "file": "v0.292-ns-greyfang.gif",
+  "title": "Greyfang: side, front, back",
+  "note": "Bigger than the blight wolf. From the front: big pale ruff, ice-blue eyes in a dark mask, snarl. From behind: dark saddle running into a dark tail, the two arrows in his side.",
+  "ask": [
+   "Is the ruff enough to tell him apart from the front? (the arrows only show small from the front)"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.297",
+  "file": "v0.292-ns-boar.gif",
+  "title": "Thornback boar: side, front, back",
+  "note": "From the front: thorn ridge running down to the head, red eyes, pink snout, white tusks curving up. From behind: thorns along the back, round rump, tufted tail swinging.",
+  "ask": [
+   "Tusks long enough from the front, or stick out past the cheeks?",
+   "From behind: keep the little waist between shoulders and rump, or one smooth barrel?"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.297",
+  "file": "v0.292-ns-gnawbone.gif",
+  "title": "Old Gnawbone: side, front, back",
+  "note": "From the front: spiky hump, torn ear, red eyes, yellow incisors, his bone standing behind his hip. From behind: spiky crest, round rump, tail curled round his bone. The back is the weakest read (head over the hump).",
+  "ask": [
+   "From behind, does his head over the hump read, or look like a sack?",
+   "Keep his tail curled round the bone by his hip from behind?"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.297",
+  "file": "v0.292-ns-bigrat.gif",
+  "title": "Big tunnel rat and Pale Rat: side, front, back",
+  "note": "Same drawing, two coats: shaggy spikes, mangy patch, long yellow teeth from the front; round rump and bare pink tail from behind.",
+  "ask": [
+   "Do they read as rats both ways?"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.297",
+  "file": "v0.292-ns-smallrats.gif",
+  "title": "Small rats (grave, tunnel, crypt): side, front, back",
+  "note": "Your side view untouched. From the front: pink ears, red eyes, nose pointing at you. From behind: big round ears, rump, tail swinging between the back feet.",
+  "ask": [
+   "Front and back read as rats? Big round ears from behind OK, or smaller?"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.297",
+  "file": "v0.292-ns-beetle.gif",
+  "title": "Mire beetle: side, front, back",
+  "note": "From the front: head, red eyes and pincers with the shell dome behind, feelers rising over the shell. From behind: the round shell with its split down the middle. Legs scuttle in sets of three.",
+  "ask": [
+   "Feelers rising over the shell from the front: keep?"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.297",
+  "file": "v0.292-ns-ironshell.gif",
+  "title": "Ironshell: side, front, back",
+  "note": "Same build as the mire beetle, bigger, cracked mossy shell, grey feelers so they don't get lost in the cracks.",
+  "ask": [
+   "From behind only the feeler tips show, no head: OK?"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.297",
+  "file": "v0.292-ns-wolfturn.gif",
+  "title": "Blight wolf turning",
+  "note": "Walks a loop at real speed: side-on going across, front walking down, back walking up. Switches like the horses (only on steep moves, so corners don't flicker)."
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.297",
+  "file": "v0.292-ns-boarturn.gif",
+  "title": "Boar turning",
+  "note": "Same loop and switch rule, boar speed."
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.297",
+  "file": "v0.292-ns-ratturn.gif",
+  "title": "Gnawbone turning",
+  "note": "Same loop and switch rule."
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.297",
+  "file": "v0.292-ns-smallratturn.gif",
+  "title": "Grave rat turning",
+  "note": "Same loop and switch rule, tiny scale."
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.297",
+  "file": "v0.292-ns-beetleturn.gif",
+  "title": "Ironshell turning",
+  "note": "Same loop and switch rule, slow beetle walk."
+ },
+ {
+  "date": "2026-11-30",
+  "lane": "animation",
+  "tag": "Animation: front/back views",
+  "version": "v0.297",
+  "title": "Turning, all families",
+  "note": "One question for all five turning clips.",
+  "ask": [
+   "Do the turns look natural at real speed, same as the horses?",
+   "Paws lift only 1 px per step (like the side walk): enough, or a 2 px lift?"
+  ],
+  "for": [
+   "v0.292-ns-wolfturn.gif",
+   "v0.292-ns-boarturn.gif",
+   "v0.292-ns-ratturn.gif",
+   "v0.292-ns-smallratturn.gif",
+   "v0.292-ns-beetleturn.gif"
   ]
  },
  {

@@ -596,3 +596,11 @@ Soul: hidden for 0.45 s while the body falls, then rises from 8 px low (inside t
 - **Physical swing:** no glow, no trail; overhead tell, lantern lags on its chain and settles. Staff always one clean 1-px line with outline, lantern copied and moved, never rotated or sheared.
 - **Casts:** offensive = fast shake/hold/shake aimed, bolt leaves from the lantern; defensive = raised slow sway with a gold pulse; Candle Wake tips the lantern forward (the swing tell tips back, so they never read alike).
 - **Death:** no white flash; brightest beat is the ember flare; leaves an empty pile of robes with the staff and the dead lantern (bodies lie where they fall).
+
+## Monster front/back views (Art 1, draft v0.292, waiting on owner notes)
+- **Who:** the long four-legged and bug monsters (wolves, boar, every rat, beetles); upright monsters read fine sideways like players (backlog: every model later). Same switch rule as the horses: front or back only above 60° from horizontal, side-on again under 50°; fights stay side-on. Tools: `tools/ns_wolves.py`, `ns_boar.py`, `ns_rats.py`, `ns_smallrats.py`, `ns_beetles.py` (grids in `S_FRAMES`/`N_FRAMES`).
+- **Frames:** narrower than the side view, a little taller (foreshortened), feet on the bottom row, centred, never mirrored, same apparent scale as the side view (a horse-ratio width looked too big on the boar; cut it down). Walk = stand, step A, stand, step B at the game's 167 ms; diagonal leg pairs (beetles: alternating triplets); no body bob, like the side walks.
+- **Front:** the head is nearest the camera so it sits low, the back/hump/ridge rises behind it; eyes on the sides of the head; the signature bits face you (tusks, incisors, pincers, muzzle with a dark nose).
+- **Back:** two haunches or a round rump with lit tops, the tail hanging into the gap between the hind legs and swinging a frame behind the hips. **A back only reads once the tail is darker than the body with its own outline**, and a seen-from-above back needs a darker spine or saddle line or it reads as a cloak or box.
+- **Marks follow the flank you see:** a monster facing right shows its right side, so its marks (blight patch, scars, arrows) sit on our left from the front and our right from behind.
+- **Tiny monsters** (small rats, mire beetle): keep only the 2–3 shapes; big round ears carry a rat from behind.
