@@ -6,6 +6,29 @@
    "date": "2026-11-30",
    "lane": "animation",
    "tag": "Animation: Skeleton King",
+   "version": "v0.290",
+   "file": "v0.290-king-deathbats.gif",
+   "title": "Skeleton King death take 2: sword up, crumble into his cape",
+   "note": "Your notes: no sweep, he raises the sword straight up and holds it; he crumbles and his cape slumps into a heap with his ribs and crossed bones on it; the sword falls straight down; the skull cracks and breaks up step by step, leaving the crown on bone dust.",
+   "ask": [
+    "Does the pile read as a pile of bones now?",
+    "Sword straight up, then dropping straight down: right?",
+    "Skull breaking: slow enough to see it happen?"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: Skeleton King",
+   "version": "v0.290",
+   "file": "v0.290-king-deathclean.gif",
+   "title": "Skeleton King death take 2, every bat killed",
+   "note": "No bats come home: sword straight up, then the crumble."
+  },
+  {
+   "date": "2026-11-30",
+   "lane": "animation",
+   "tag": "Animation: Skeleton King",
    "version": "v0.287",
    "file": "v0.287-king-deathbats.gif",
    "title": "Skeleton King death: flail, crumble, crown left",
@@ -14,7 +37,8 @@
     "Does the flail read as one last swing?",
     "Sword and crown left beside the bones: read OK?",
     "Crown jewels: flashy enough, or more?"
-   ]
+   ],
+   "answered": true
   },
   {
    "date": "2026-11-30",
@@ -23,7 +47,8 @@
    "version": "v0.287",
    "file": "v0.287-king-deathclean.gif",
    "title": "Skeleton King death with every bat killed",
-   "note": "No bats come home: straight into the flail and the crumble."
+   "note": "No bats come home: straight into the flail and the crumble.",
+   "answered": true
   },
   {
    "date": "2026-11-30",

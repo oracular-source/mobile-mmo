@@ -60,8 +60,8 @@ function kingHeadDraw(lit){if(!lit)return;const I=khImgs(),B=KING_FX.bat;
 
 /* ---------- His death (owner, Nov 30, take 2): bats home, sword raised, then he crumbles ---------- */
 // back: where each living bat was when he died (js/world.js kingDeathBats). They fly back into his neck one after another,
-// speeding up (KH_BACK each, KH_STAGGER apart), with a puff as each goes in (owner: "it looks cool", kept). Then he raises
-// his sword straight up over his head and holds it (hraise; no sweep, owner), and crumbles: his cape slumps and pools on
+// speeding up (KH_BACK each, KH_STAGGER apart), with a puff as each goes in (owner: "it looks cool", kept). He raises his
+// sword straight up over his head the moment he dies and holds it while they come home (hraise; no sweep, owner), and crumbles: his cape slumps and pools on
 // the floor (crumble1-2) into a heap of cape with his bones on it (pile). The sword falls straight down from his hand and
 // lies on the floor in front; the head falls straight down a beat later and the skull breaks up where it lands, cracking,
 // then slumping into bone dust a step at a time (skull0-9), until only his crown sits on a little heap of dust.
@@ -87,7 +87,7 @@ function kingEndTick(f){const N=khNeck(f),D=KING_FX.king.death;
     if(st>=1)fxBits(x,f.y+KH_FRONT-2,st===1?['#e4dccb','#bdb39c']:['#e4dccb','#bdb39c','#857b69','#cfc6ae','#6e6458'],st===1?3:5,st===1?8:12,st===1?2:4,0.6)}}
 function khSkullStep(e){let i=0;for(;i<KH_SKULL.length-1;i++){if(e<KH_SKULL[i])break;e-=KH_SKULL[i]}return i}
 function kingEndDraw(f){const F=khImgs().k,D=KING_FX.king.death,w=IMG.boss1.w;
-  if(f.t<f.tc){const im=f.t<f.on0?(Math.floor(time*6)%3?F.carry:F.carry2):F.hraise; // holding his head up while the bats come home, then the sword goes up
+  if(f.t<f.tc){const im=F.hraise; // sword straight up from the moment he dies, held while the bats fly home (owner, Nov 30: never put down)
     shadow(f.x,f.y,Math.max(4,Math.round(w/2.4)));drawPose(im,f.x,f.y+1,f.dir,w);
     kingEndBats(f,(b,x,y,n)=>{const im=khImgs().bat.swarm[n];lx.drawImage(im.c,x,y)});return}
   const u=f.t-f.tc;lx.globalAlpha=f.t>f.life-0.5?Math.max(0,(f.life-f.t)/0.5):1;
