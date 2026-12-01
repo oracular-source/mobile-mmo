@@ -692,7 +692,8 @@ function killQuiet(m){m.dead=true;m.hp=0;m.sp.timer=Infinity;m.sp.mob=null;if(pl
 // later). That ends his fight: XP, his drop, the lock and seal open, his chest is free. When Brother Malrec dies, both come
 // back to avenge him, toned down (FINALE.hp of their solo health, FINALE.dmg of the damage), and they take turns on one
 // clock (Toll, a gap, Grasp, a gap...), never both winding up at once. The flood rises in from the doorway, and a ring of
-// dry stone round the middle of the sanctum shrinks over FINALE.rise seconds, then holds. Water drags you toward the Prior
+// dry stone round the middle of the sanctum shrinks over FINALE.rise seconds, then holds (v0.311: ring=0 on the map, so it
+// fills wall to wall). Water drags you toward the Prior
 // and slows everyone wading it to WADE speed (fx.js). Won: the water stays for good (v0.310).
 // Malrec's chest and the way out come after the finale. Die in it: the water sinks back, the two go, and walking back
 // into the sanctum starts it again.
@@ -744,7 +745,7 @@ function startFinale(x,y,lv){const A=curArea();finale.A=A;finale.on=true;finale.
     if(d<=R.ring||A.map[ty][tx]!==0||A.slow[ty*A.w+tx]||!AREA_TILES[A.rows[ty][tx]].walk)continue;list.push({x:tx,y:ty,d:d,dd:Math.hypot(tx+0.5-dx,ty+0.5-dy)})}
   const dmax=Math.max(R.ring+0.01,...list.map(q=>q.d)),ddmax=Math.max(0.01,...list.map(q=>q.dd));
   list.forEach(q=>{q.at=Math.max(0,FINALE.rise*(1-(q.d-R.ring)/(dmax-R.ring))-FINALE.rise*0.3*(1-q.dd/ddmax))});list.sort((a,b)=>a.at-b.at);
-  const FL=finale.L={rise:list,risen:[],t0:time,painted:time,doneMsg:'The water stops rising. Only the ring of stone round the middle is still dry.'};
+  const FL=finale.L={rise:list,risen:[],t0:time,painted:time,doneMsg:R.ring>0?'The water stops rising. Only the ring of stone round the middle is still dry.':'The water stops rising: knee-deep from wall to wall.'};
   FL.fx=floodFx(A,list,()=>'z','rise',()=>time-FL.t0);
   log('Black water pours in under the door!','#9fd8c0')}
 function finaleTick(dt){const A=curArea();if(finale.done&&finale.L&&finale.L.rise&&A===finale.A){riseStep(A,finale.L);return} // won mid-rise: the last of it still comes in

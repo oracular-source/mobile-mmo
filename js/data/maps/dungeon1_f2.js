@@ -113,7 +113,8 @@ spawn cult_deacon 15 13 5 group=sanctum
 spawn cult_deacon 15 20 5 group=sanctum
 # v0.79 (boss pass): when Malrec dies the Bellringer and the Drowned Prior come back (the finale); the sanctum floods
 # from the door, all but a ring of dry stone 3 tiles round the middle
-finale 8 1 25 12 ring=3
+# v0.311 (owner, Nov 30): the finale floods the whole room, wall to wall like the Prior's (ring=0: no dry ring).
+finale 8 1 25 12 ring=0
 # something alive
 critter bat 16.5 36 2
 critter moth 6.3 17 1

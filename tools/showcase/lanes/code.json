@@ -3,17 +3,32 @@
  "title": "Code lane",
  "clips": [
   {
-   "version": "v0.309",
+   "version": "v0.311",
+   "date": "2026-11-30",
+   "lane": "code",
+   "tag": "boss",
+   "file": "v0.311-finale-full-flood.gif",
+   "title": "Malrec's finale: the whole room floods",
+   "note": "Owner's notes on v0.310: no dry ring any more, the black water fills the sanctum wall to wall like the Prior's room and stays after the win. Malrec's empty robes and staff stay on the floor through it all.",
+   "ask": [
+    "The water slows you to 60% speed (a 40% slow, same as the Prior's room). Keep it, or soften it?",
+    "It still takes 60 s to rise from the door to the far corners, so the middle (where you killed Malrec) floods last. Keep the slow build, or fill faster (the Prior's room fills in 3 s)?",
+    "The red carpet down the middle still draws over the water, so it looks dry (it slows you like the rest). Sink it under the water too?"
+   ]
+  },
+  {
+   "version": "v0.310",
    "date": "2026-11-30",
    "lane": "code",
    "tag": "boss",
    "file": "v0.310-finale-flood-stays.gif",
    "title": "Malrec's finale: the water stays",
-   "note": "The sanctum floods when Malrec falls (already in since v0.79: rises over 60 s, slows you, drags you toward the Prior). New: after the Bellringer and the Prior fall, the water stays while the stairs out rise. Filmed after the full rise, god mode.",
+   "note": "The sanctum floods when Malrec falls (already in since v0.79: rises over 60 s, slows you, drags you toward the Prior). New: after the Bellringer and the Prior fall, the water stays while the stairs out rise. Filmed after the full rise, god mode. Owner (19:15): fill the full room (done in v0.311) and keep the robes on the ground.",
    "ask": [
     "The water slows you to 60% speed (a 40% slow). Keep it that hard, or soften it to about 20–25%?",
     "A dry ring of stone stays round the middle of the room. Keep it as a safe spot, or flood wall to wall?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.302",
