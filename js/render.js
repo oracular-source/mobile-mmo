@@ -485,6 +485,16 @@ function lightStamp(r,amb,kind){
 }
 // Whole pixels and the same width on both sides of x (owner, Nov 27: shadows shook, because a fractional position
 // smeared the edge pixels a little differently every frame while the body snapped to whole pixels).
+// Target marker (owner, Dec 6): a solid 1-pixel ellipse outline, flattened for the 3/4 view, with a dark line one pixel
+// under it so it reads on pale floors too. Rasterised by columns and rows so the line never has gaps (no anti-aliasing).
+// The darkness overlay would dim it to a faint line in dark rooms, so its pixels are cut out of the darkness too (ringCut,
+// used in the lighting step), except the stretch of the back arc behind the body, which would light a stripe on the legs.
+const TARGET_FOE='#ffcc33',TARGET_ALLY='#6fd3ff',ringCut=[];
+function targetRing(o,w,col){const x=Math.round(o.x),y=Math.round(o.y)+1,rx=Math.max(7,Math.round(w/2)+2),ry=Math.max(3,Math.round(rx*0.38)),pts=[];
+  for(let dx=-rx;dx<=rx;dx++){const dy=Math.round(ry*Math.sqrt(Math.max(0,1-(dx/rx)**2)));pts.push(dx,dy,dx,-dy)}
+  for(let dy=-ry;dy<=ry;dy++){const dx=Math.round(rx*Math.sqrt(Math.max(0,1-(dy/ry)**2)));pts.push(dx,dy,-dx,dy)}
+  lx.fillStyle='rgba(0,0,0,0.6)';for(let i=0;i<pts.length;i+=2)if(pts[i+1]>=0)lx.fillRect(x+pts[i],y+pts[i+1]+1,1,1); // the dark under-line (front half)
+  const hw=Math.round(w/2)-1;lx.fillStyle=col;for(let i=0;i<pts.length;i+=2){const X=x+pts[i],Y=y+pts[i+1];lx.fillRect(X,Y,1,1);if(pts[i+1]>=0||Math.abs(pts[i])>hw)ringCut.push(X,Y)}}
 function shadow(x,y,r){x=Math.round(x);y=Math.round(y);lx.fillStyle='rgba(0,0,0,0.5)';lx.fillRect(x-r,y-1,r*2+1,2);lx.fillRect(x-r+1,y+1,r*2-1,1)}
 // Mob attack frames (MOB_POSES, from tools/mob_attack_draft.py) turned into pictures once: each with its ax and by.
 const MOB_POSE_IMG={},MOB_DEATH_IMG={};Object.keys(MOB_POSES._deaths).forEach(k=>{const D=MOB_POSES._deaths[k];MOB_DEATH_IMG[k]={t:D.t,hold:D.hold||0,fade:D.fade||0,stay:D.stay||0,f:D.f.map(p=>({im:mk(p.rows,D.pal),ax:p.ax,by:p.by}))}}); // rat deaths (v0.118); hold/fade: how long the body lies there, then fades (deaths pass, Nov 28)
@@ -832,8 +842,13 @@ function render(){
   if(instNow&&run.chest){const c=run.chest,x=Math.round(c.x),y=Math.round(c.y);lx.fillStyle='#0b0a0f';lx.fillRect(x-6,y-8,12,9);lx.fillStyle=c.open?'#3b2a1d':'#6e4a2a';lx.fillRect(x-5,y-7,10,7);lx.fillStyle='#c9a227';lx.fillRect(x-5,y-5,10,1);lx.fillRect(x-1,y-6,2,3);}
   if(player.tx!==null){lx.fillStyle='#c9a227';const x=Math.round(player.tx),y=Math.round(player.ty);lx.fillRect(x-2,y,1,1);lx.fillRect(x+2,y,1,1);lx.fillRect(x,y-1,1,1);lx.fillRect(x,y+1,1,1)}
   if(rangeShow>0){lx.fillStyle='#ff8a80';for(let a=0;a<64;a+=2){const an=a/64*Math.PI*2;lx.fillRect(Math.round(player.x+Math.cos(an)*rangeR),Math.round(player.y+Math.sin(an)*rangeR*0.8),1,1)}}
-  const t=player.target;
-  if(t&&!t.dead){lx.save();lx.translate(sn(t.x)-Math.round(t.x),sn(t.y)-Math.round(t.y));for(let a=0;a<24;a++){if((a+Math.floor(time*6))%3===0)continue;const an=a/24*Math.PI*2;lx.fillStyle='#ffcc33';lx.fillRect(Math.round(t.x+Math.cos(an)*8),Math.round(t.y+Math.sin(an)*2.6),1,1)}lx.restore()}
+  const t=player.target;ringCut.length=0;
+  // Target marker (owner, Dec 6 playtest: the old dotted ring read too weakly): a solid yellow ellipse on the floor under
+  // your target, sized to its body; a charmed pet you picked, or the player you picked for your heals, gets the same ring
+  // in sky blue (an ally, never mistaken for the enemy gold). Drawn before everyone, so the sprite stands on it.
+  {const tq=t&&!t.dead&&[pet,pet2].find(q=>q&&q.charm===t); // your charmed pet is the target: the ring goes under the pet
+    if(t&&!t.dead){const im=tq?(IMG[tq.img]||IMG.pet):IMG[t.def.img];targetRing(tq||t,im?im.w:16,tq?TARGET_ALLY:TARGET_FOE)}
+    const al=net.state==='on'&&player.allyId&&peers.get(player.allyId);if(al&&peerHere(al)&&!al.dead)targetRing(al,15,TARGET_ALLY)}
   // Holy ground: a dotted gold ring on the floor that blinks out in its last 3 seconds.
   grounds.forEach(g=>{if(g.t<3&&Math.floor(time*6)%2)return;lx.fillStyle=g.col;for(let a=0;a<48;a++){if((a+Math.floor(time*4))%4===0)continue;const an=a/48*Math.PI*2;lx.fillRect(Math.round(g.x+Math.cos(an)*g.r),Math.round(g.y+Math.sin(an)*g.r*0.6),1,1)}});
   // Venom Totem: a little carved post in the middle of its ring. Spike Traps: grey spikes on the ground.
@@ -1016,6 +1031,7 @@ function render(){
   dg.globalCompositeOperation='destination-out';
   if(baked)drawLightMap(dg,AR.lmCut,ox,oy,DW,DH,0,0);
   lights.forEach(l=>dg.drawImage(lightStamp(l.r,amb,'cut'),l.x-ox-l.r-1,l.y-oy-l.r-1));
+  dg.fillStyle='#000';for(let i=0;i<ringCut.length;i+=2)dg.fillRect(ringCut[i]-ox,ringCut[i+1]-oy,1,1); // the target ring stays bright in the dark
   dg.globalCompositeOperation='source-over';
   lx.save();lx.translate(-camX,-camY);
   lx.drawImage(dark,ox,oy);
@@ -1032,7 +1048,7 @@ function render(){
   // Crisp text layer
   cx.textAlign='center';cx.textBaseline='middle'; const td=dpr*UIZ; // td: text and bar size; UIZ grows them with the desktop HUD (PC check), 1 on phones
   if(t&&!t.dead&&!FILMING&&settings.mobNames!==false){ // Settings → Display can hide it too (owner, Nov 28)
-    const sx=(t.x-camX)*S,sy=(t.y-(t._nsh||IMG[t.def.img].h)-6-camY)*S;cx.font='600 '+Math.round(10*td)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*td;cx.strokeStyle='#000';cx.strokeText(cap(t.def.name),sx,sy);cx.fillStyle=con(t.lv);cx.fillText(cap(t.def.name),sx,sy)}
+    const tp=[pet,pet2].find(q=>q&&q.charm===t)||t,sx=(tp.x-camX)*S,sy=(tp.y-(t._nsh||IMG[t.def.img].h)-6-camY)*S;cx.font='600 '+Math.round(10*td)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*td;cx.strokeStyle='#000';cx.strokeText(cap(t.def.name),sx,sy);cx.fillStyle=con(t.lv);cx.fillText(cap(t.def.name),sx,sy)}
   // Your partner's name over their head, with a thin health bar and their cast bar (multiplayer step 1).
   peersHere().forEach(r=>{const pk=player.allyId===r.id,sx=(r.x-camX)*S,sy=(r.y-(r.mt&&!r.sit?36:24)-camY)*S,w=26*td,h=3*td;
     cx.font='600 '+Math.round(10*td)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*td;cx.strokeStyle='#000';const nm=(pk?'+ ':'')+r.name;cx.strokeText(nm,sx,sy);cx.fillStyle=pk?'#ffd27a':'#9fd8ff';cx.fillText(nm,sx,sy); // gold with a + while picked for your heals
