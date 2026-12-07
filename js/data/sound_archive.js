@@ -39,5 +39,42 @@ const SOUND_ARCHIVE={
    r:{vol:0.23,rev:0.08,max:1,gap:0.2,jit:0.01,layers:[
     {wave:'sine',f0:523,dur:0.3,att:0.004,vol:0.3},{wave:'sine',f0:1047,dur:0.25,att:0.004,vol:0.22},{wave:'sine',f0:4186,dur:0.2,att:0.004,vol:0.36},
     {wave:'sine',f0:659,dur:0.3,att:0.004,vol:0.3,at:0.08},{wave:'sine',f0:1319,dur:0.25,att:0.004,vol:0.22,at:0.08},{wave:'sine',f0:5274,dur:0.2,att:0.004,vol:0.36,at:0.08},
-    {wave:'sine',f0:784,dur:0.35,att:0.004,vol:0.3,at:0.16},{wave:'sine',f0:1568,dur:0.3,att:0.004,vol:0.22,at:0.16},{wave:'sine',f0:6272,dur:0.2,att:0.004,vol:0.18,at:0.16}]}}
+    {wave:'sine',f0:784,dur:0.35,att:0.004,vol:0.3,at:0.16},{wave:'sine',f0:1568,dur:0.3,att:0.004,vol:0.22,at:0.16},{wave:'sine',f0:6272,dur:0.2,att:0.004,vol:0.18,at:0.16}]}},
+  // Spell releases taken out of play Dec 6 (spell sounds rounds 1-4; owner's picks replaced them)
+  rel_fire_v312:{was:'Fire attack v0.312 (falling whoosh, thump, ember crackle). Replaced Dec 6: owner found fire and arcane alike; the whoosh was the shared part.',for:'a torch lighting, a fire trap, a burning-building moment',
+   r:{vol:0.842,rev:0.06,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:2000,bp1:600,fdur:0.2,q:0.8,dur:0.22,att:0.006,vol:0.6},
+    {wave:'noise',lp:700,dur:0.1,att:0.004,vol:0.45,drive:2},
+    {wave:'sine',f0:420,f1:210,drop:0.07,dur:0.12,att:0.003,vol:0.3,drive:2.5},
+    {wave:'noise',bp:2300,q:1.5,dur:0.24,att:0.01,vol:0.3,at:0.08,trem:[43,1]},
+    {wave:'impulse',hit:0.002,at:0.17,modes:[[1700,8,0.02,0.25]]}]}},
+  rel_fire_good_v312:{was:'Fire helpful v0.312 (rising whoosh, warm tone). Replaced Dec 6 with a crackle-based helpful.',for:'a campfire lighting',
+   r:{vol:0.322,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:700,bp1:2000,fdur:0.25,q:0.9,dur:0.2,att:0.12,vol:0.5},
+    {wave:'triangle',f0:523,f1:784,drop:0.22,dur:0.25,att:0.08,vol:0.22},
+    {wave:'sine',f0:392,f1:523,drop:0.22,dur:0.22,att:0.08,vol:0.14,drive:1.5},
+    {wave:'noise',bp:2400,q:1.5,dur:0.25,att:0.06,vol:0.5,at:0.08,trem:[37,1]}]}},
+  rel_arcane_v312:{was:'Arcane attack v0.312 (buzzy falling zap, whistle sweep, humming ring). Replaced Dec 6 by the A1 shimmer.',for:'an electric/arcane trap, a zap from a cursed object',
+   r:{vol:1.646,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'sawtooth',f0:1500,f1:330,drop:0.12,dur:0.13,att:0.003,vol:0.32,bp:1000,q:2.5,drive:2},
+    {wave:'noise',bp:2600,bp1:700,fdur:0.14,q:6,dur:0.15,att:0.004,vol:0.5},
+    {wave:'square',f0:784,f1:392,drop:0.09,dur:0.1,att:0.003,vol:0.05,lp:1800},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.25,at:0.04,modes:[[523,30,0.28,0.08],[527,30,0.28,0.07],[1046,40,0.18,0.04]]}]}},
+  rel_arcane_good_v312:{was:'Arcane helpful v0.312 (buzzy humming pair rising). Replaced Dec 6.',for:'a portal opening',
+   r:{vol:0.728,rev:0.1,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'sawtooth',f0:392,f1:523,drop:0.2,dur:0.22,att:0.08,vol:0.16,lp:900,lp1:2200,fdur:0.2,detune:10,vib:[6,20]},
+    {wave:'sawtooth',f0:392,f1:523,drop:0.2,dur:0.22,att:0.08,vol:0.16,lp:900,lp1:2200,fdur:0.2,detune:-10,vib:[6,20]},
+    {wave:'noise',bp:1200,bp1:3200,fdur:0.22,q:5,dur:0.12,att:0.12,vol:0.45},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.25,at:0.2,modes:[[784,30,0.3,0.06],[789,30,0.3,0.05],[1568,40,0.18,0.03]]}]}},
+  rel_shadow_v312:{was:"Shadow attack v0.312 (two buzzy distorted tones falling, the 'vwoom'). Replaced Dec 6: owner found it abrasive.",for:"a demon's roar layer, a dark boss cast",
+   r:{vol:0.327,rev:0.08,max:3,gap:0.05,jit:0.04,layers:[
+    {wave:'sawtooth',f0:440,f1:205,drop:0.3,dur:0.38,att:0.008,vol:0.3,lp:1600,lp1:450,q:2,drive:2.5},
+    {wave:'sawtooth',f0:523,f1:245,drop:0.3,dur:0.34,att:0.008,vol:0.18,lp:1400,lp1:450,detune:12},
+    {wave:'sine',f0:330,f1:200,drop:0.15,dur:0.2,att:0.004,vol:0.3,drive:2},
+    {wave:'noise',bp:1500,bp1:400,fdur:0.3,q:1.5,dur:0.32,att:0.03,vol:0.35}]}},
+  rel_shadow_good_v312:{was:'Shadow helpful v0.312 (buzzy dark swell rising). Replaced Dec 6 with the hollow pulse rising.',for:'a dark ritual rising',
+   r:{vol:0.306,rev:0.1,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'sawtooth',f0:330,f1:494,drop:0.3,dur:0.32,att:0.14,vol:0.25,lp:700,lp1:1800,fdur:0.4,q:2},
+    {wave:'sawtooth',f0:392,f1:587,drop:0.3,dur:0.3,att:0.14,vol:0.16,lp:700,lp1:1800,fdur:0.4,detune:-10},
+    {wave:'noise',bp:500,bp1:1500,fdur:0.4,q:1.5,dur:0.3,att:0.14,vol:0.3,trem:[9,0.5]}]}}
 };

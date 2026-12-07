@@ -148,34 +148,37 @@ function sfxLoot(ids,wait){
 // 2. the release: when the spell goes off, its school's release sound (rel_<school>, or rel_<school>_good for heals,
 //    buffs and summons), at the spell's own pitch from SPELL_SFX so every spell sounds a little different.
 // Weapon moves, bow shots and songs have no cast sound (hits already sound; the Bard's whistle comes later).
-let sfxWindNow=null,sfxWindCast=null;
+let sfxWindNow=null,sfxWindCast=null,sfxWindDone=false;
 // Build a wind-up of length T s for a school. Returns {stop()} to fade it out early.
-// o (optional, Dec 6 soundboard): tail = s the hum fades after the bar fills (default 0.06: a quick cut), swell = level
-// reached at the end compared with the steady level (default 1), swellT = s the swell takes, p = pitch multiplier.
+// o (optional, Dec 6): tail = s the hum fades after the bar fills (default 0.06: a quick cut), swell = level reached at the
+// end compared with the steady level (default 1), swellT = s the swell takes, p = pitch multiplier, hum = level multiplier,
+// flat = steady hum (start pitch and filters held, full level from the start: the owner's pick, no rising "woo").
 function sfxWind(school,T,o){const W=typeof WIND_SFX!=='undefined'&&WIND_SFX[school];if(!W||!sfxOn())return null;audioWake();
-  if(!actx||actx.state!=='running')return null;o=o||{};const ctx=actx,t0=ctx.currentTime,end=t0+T+(o.tail||0.06),vol=SFX_BASE*sfxVol()*(W.vol||1),P=o.p||1;
+  if(!actx||actx.state!=='running')return null;o=o||{};const ctx=actx,t0=ctx.currentTime,end=t0+T+(o.tail||0.06),vol=SFX_BASE*sfxVol()*(W.vol||1)*(o.hum||1),P=o.p||1,F=o.flat;
   const bus=ctx.createGain();bus.gain.value=1;bus.connect(amaster);if(W.rev&&arev){const r=ctx.createGain();r.gain.value=W.rev;bus.connect(r);r.connect(arev)}
   const srcs=[];
   W.layers.forEach(L=>{let s;if(L.wave==='noise'){s=ctx.createBufferSource();s.buffer=anoise;s.loop=true;s.start(t0,Math.random()*0.9)}
-    else{s=ctx.createOscillator();s.type=L.wave;s.frequency.setValueAtTime(L.f0*P,t0);s.frequency.exponentialRampToValueAtTime((L.f1||L.f0)*P,t0+T);if(L.detune)s.detune.value=L.detune;s.start(t0)}
-    let node=s;const filt=(type,f,f1,q)=>{const b=ctx.createBiquadFilter();b.type=type;b.frequency.setValueAtTime(f*P,t0);if(f1)b.frequency.exponentialRampToValueAtTime(f1*P,t0+T);if(q)b.Q.value=q;node.connect(b);node=b};
+    else{s=ctx.createOscillator();s.type=L.wave;s.frequency.setValueAtTime(L.f0*P,t0);s.frequency.exponentialRampToValueAtTime((F?L.f0:(L.f1||L.f0))*P,t0+T);if(L.detune)s.detune.value=L.detune;s.start(t0)}
+    let node=s;const filt=(type,f,f1,q)=>{const b=ctx.createBiquadFilter();b.type=type;b.frequency.setValueAtTime(f*P,t0);if(f1&&!F)b.frequency.exponentialRampToValueAtTime(f1*P,t0+T);if(q)b.Q.value=q;node.connect(b);node=b};
     if(L.hp)filt('highpass',L.hp,L.hp1,L.q);if(L.bp)filt('bandpass',L.bp,L.bp1,L.q||1);if(L.lp)filt('lowpass',L.lp,L.lp1,L.q);
     if(L.trem){const tg=ctx.createGain(),[r,dp]=L.trem;tg.gain.value=1-dp/2;const o=ctx.createOscillator();o.frequency.value=r;const og=ctx.createGain();og.gain.value=dp/2;o.connect(og);og.connect(tg.gain);o.start(t0);o.stop(end+0.1);node.connect(tg);node=tg}
     if(L.vib&&L.wave!=='noise'){const o=ctx.createOscillator();o.frequency.value=L.vib[0];const og=ctx.createGain();og.gain.value=L.vib[1];o.connect(og);og.connect(s.detune);o.start(t0);o.stop(end+0.1)}
     // swell: from `from` (share of full, default 0.35) up to full as the bar fills; a soft 80 ms fade-in at the start
-    const g=ctx.createGain(),v=L.vol*vol;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(Math.max(0.0002,v*(L.from||0.35)),t0+Math.min(0.08,T/2));
+    const g=ctx.createGain(),v=L.vol*vol;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(Math.max(0.0002,v*(F?1:(L.from||0.35))),t0+Math.min(0.08,T/2));
     g.gain.exponentialRampToValueAtTime(Math.max(0.0002,v),t0+T-(o.swell?Math.min(T/2,o.swellT||0.25):0));
     if(o.swell)g.gain.exponentialRampToValueAtTime(Math.max(0.0002,v*o.swell),t0+T);g.gain.exponentialRampToValueAtTime(0.0001,end);node.connect(g);g.connect(bus);s.stop(end+0.05);srcs.push(s)});
   return {stop(){const n=ctx.currentTime;bus.gain.cancelScheduledValues(n);bus.gain.setValueAtTime(bus.gain.value,n);bus.gain.linearRampToValueAtTime(0,n+0.05);srcs.forEach(x=>{try{x.stop(n+0.06)}catch(e){}})}}}
 // Called every tick (js/update.js): starts the wind-up when a cast bar begins, fades it if the cast ends any other way.
 function sfxCastTick(){const c=typeof player!=='undefined'&&typeof SPELL_SFX_ON!=='undefined'&&SPELL_SFX_ON?player.cast:null;if(c===sfxWindCast)return;
-  if(sfxWindNow){sfxWindNow.stop();sfxWindNow=null}sfxWindCast=c;
-  const S=c&&typeof SPELL_SFX!=='undefined'&&SPELL_SFX[c.a.id];if(S&&c.a.cast>0)sfxWindNow=sfxWind(S.s,c.a.cast)}
+  // the cast went off (sfxCast marked it): let the hum fade on its own under the release; any other ending cuts it short
+  if(sfxWindNow&&!sfxWindDone)sfxWindNow.stop();sfxWindNow=null;sfxWindDone=false;sfxWindCast=c;
+  const S=c&&typeof SPELL_SFX!=='undefined'&&SPELL_SFX[c.a.id];if(S&&c.a.cast>0)sfxWindNow=sfxWind(S.s,c.a.cast,typeof SPELL_HUM!=='undefined'?SPELL_HUM:null)}
 // The release name and pitch for an ability or ability id (null = no cast sound).
 function sfxSpell(a){const id=typeof a==='string'?a:a&&a.id,S=id&&typeof SPELL_SFX!=='undefined'&&SPELL_SFX[id];if(!S)return null;
   const n='rel_'+S.s+(S.good?'_good':'');return {n:SOUNDS[n]?n:'rel_'+S.s,p:S.p||1}}
 // Your spell goes off (js/combat.js applyAbilityCore).
-function sfxCast(a){if(typeof SPELL_SFX_ON!=='undefined'&&!SPELL_SFX_ON)return;const R=sfxSpell(a);if(R)sfx(R.n,{pitch:R.p})}
+function sfxCast(a){if(typeof SPELL_SFX_ON!=='undefined'&&!SPELL_SFX_ON)return;const R=sfxSpell(a);if(!R)return;sfxWindDone=true;
+  sfx(R.n,{pitch:R.p,fade:typeof SPELL_HUM!=='undefined'?SPELL_HUM.fade:0})}
 // Another player's spell near you (js/net.js): only the release, faint and muffled like their other sounds.
 function sfxCastOther(id,x,y){if(typeof SPELL_SFX_ON!=='undefined'&&!SPELL_SFX_ON)return;const R=sfxSpell(id);if(!R||typeof player==='undefined')return; // by id: another class's spells aren't in your ABI
   const d=Math.hypot(player.x-x,player.y-y);if(d>OTHERS.range)return;sfx(R.n,{other:true,pitch:R.p,vol:1-d/OTHERS.range*0.6})}
