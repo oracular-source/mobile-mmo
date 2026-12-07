@@ -220,3 +220,13 @@ Value: H/M/L. Effort: S/M/L. Phase: when it fits.
 - **Group damage scaling vs tanks (owner, Dec 6, Code chat; later, not now).** Owner: groups of about 5 are the target; don't scale monster damage so hard that tanks can't be kept alive, and big raids (10-man) would need a system that helps healers. Today (v0.336): +10% damage per extra player, capped at 5 players (+40% max); math: at 5 players a mob lives ~0.84x as long as solo, so the tank takes ~1.2x solo damage per mob, with a healer there. Revisit with real group play; options: lower to +5% per player, or scale only health and keep damage flat. | M | S
 
 - **Bard's songs as little melodies (owner, Dec 6, Sound):** Lullaby (and maybe each song) plays a short tune instead of a spell release, on whatever instrument the Bard holds (lute, later drums/flute; whistled bare-handed, ties to the Nov 29 whistle idea). Later. | M | M | idea |
+
+**Moved from the board's Known issues (Desk cleanup, Dec 7; ideas, not bugs):**
+
+| Idea | Value | Effort | Phase |
+| --- | --- | --- | --- |
+| **Monk combos (owner, Nov 28, idea):** the Monk won't get weapon looks, so give him animation variety instead: combos and faster punch strings, and now and then an off-hand punch with the scroll hand. **Not now (owner, Nov 28): when the Spells work starts.** | M | M | idea |
+| **Character customization (owner, Nov 28, back burner):** let players pick small things like a beard or no beard (the Wizard's beard hides the collar); if necklaces ever come back, players could choose looks that show them. Lots of art per class, so later. | M | L | back burner |
+| **More instruments for the Bard (owner, Nov 28, just thinking):** drums, a flute and so on later, as other off-hand items a Bard can play songs with. Claude: a nice way to show gear on the Bard (each instrument its own look and playing pose), and it could tie to song flavour (drums for haste or war songs, a flute for healing) without new buttons. Later, after the offhand pass. | M | M | idea |
+| **Ranger's feet a little off-centre (owner, Nov 28):** several characters stand a touch off-centre (they read as running one way). Owner: keep them for now, "it's kind of cute"; maybe look later. | L | S | parked |
+| **Design shields, totems and wards (owner, Nov 28; new design chat):** shields (owner's idea for the blue upgrade: a cross emblem and a tiny bit bigger, in place of today's iron band), Shaman idols/totems, the Cleric's ward, casters' charms. Owner will start a chat for it. | M | M | owner starting a chat |
