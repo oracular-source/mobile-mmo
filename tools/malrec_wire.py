@@ -14,6 +14,7 @@ Run: python3 tools/malrec_wire.py
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from malrec_lantern import strip  # v0.317: the lantern floats, drawn by js/malrec.js; frames carry lp/ln instead
+import malrec_staff  # v0.331: the staff floats (drawn by js/malrec.js), the standing sleeve is raised, no hand
 import malrec_eye  # v0.317: one white eye in the opened hood (owner picked draft 3); frames carry eb (the eye box)
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -24,10 +25,17 @@ AX = 11            # body centre column in the 31x31 base
 SHIFT = 15 - AX    # drafts' swing/cast ax are base column 15
 
 
-def lan(o, rows, ax, by, eye='c'):
+def lan(o, rows, ax, by, eye='c', calm=False):
     """Take the lantern out of a frame; keep where it was (lp) and how it looked (ln) on the frame object o.
     Then open the hood and put the white eye in it (eye: 'c' open, 'none' = the eye has left); eb = the eye box."""
     r2, lp, ln = strip(rows, ax, by)
+    if calm or malrec_staff.hanging(r2):
+        r2 = malrec_staff.raise_arm(r2)
+    r2, st = malrec_staff.strip(r2, ax, by, calm)
+    if st:
+        o['st'] = st
+        if calm and lp:  # the lantern moves with the staff so it still hangs under the crook
+            lp = [lp[0] + st['d'][0], lp[1]]
     r2, eb = malrec_eye.apply(r2, eye)
     o['rows'] = r2
     if lp:
@@ -52,7 +60,7 @@ def cast(C):
 # ---- js/data/malrec.js ----
 A = casts['anchors']
 def lanlist(L):
-    out = [lan({}, r, AX, 0) for r in L]
+    out = [lan({}, r, AX, 0, calm=True) for r in L]
     return [o['rows'] for o in out], [[o['lp'], o['ln'], o.get('eb')] for o in out]
 
 
@@ -74,7 +82,7 @@ land = [round(sum(p[0] for p in pts) / len(pts)) - dfr[li]['ax'], round(sum(p[1]
 at = {'boltFrom': [A['bolt_from'][0] + SHIFT, A['bolt_from'][1]],
       'wakeFlame': [[x + SHIFT, y] for x, y in A['wake_flame']],
       'lantern': [A['lantern_flame_standing'][0] + SHIFT, A['lantern_flame_standing'][1]],
-      'shadow': 9, 'lanLand': land,
+      'shadow': 9, 'lanLand': land, 'staff': lan({}, base['stand'], AX, 0, calm=True)['st'],
       'eye': malrec_eye.overlay(), 'eyePal': malrec_eye.PAL, 'eyeOut': eyeOut, 'eyeOutT': round(sum(death['t'][:ei]), 3)}
 js = ("// Brother Malrec's body (Art 2, v0.303; owner-approved v0.288 pass): numbers only, from tools/malrec_wire.py.\n"
       "// 31x31, faces right (the game mirrors for left), feet on the bottom row, ax = his body's middle column (not the\n"

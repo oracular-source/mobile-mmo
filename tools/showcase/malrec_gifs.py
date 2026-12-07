@@ -72,6 +72,10 @@ JOIN['v325'] = [('v0.325-malrec-entrance', ['malreceyeent'], 5)]
 JOIN['v324'] = [('v0.324-malrec-entrance', ['malreceyeent'], 5), ('v0.324-malrec-death', ['malreceyedeath'], 5)]
 JOIN['v322'] = [('v0.322-malrec-lantern-walk', ['malrecwalk'], 4), ('v0.322-malrec-entrance', ['malreceyeent'], 5)]
 
+# v0.336 (card 0e: floating staff + raised empty sleeve, the finale eye summoning left and right, lantern on the floor while he prays)
+JOIN['v332'] = [('v0.336-malrec-staff-walk', ['malrecwalk'], 4), ('v0.336-malrec-staff-swing', ['malrecswing', 'malrecswingl'], 5),
+                ('v0.336-malrec-staff-cast', ['malrecbolt2'], 4), ('v0.336-malrec-entrance', ['malreceyeent'], 5),
+                ('v0.336-malrec-death-eye', ['malreceyedeath'], 5)]
 args = sys.argv[1:] or list(CLIPS)
 for sc in args:
     if sc in JOIN:

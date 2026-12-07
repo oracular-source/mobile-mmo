@@ -10,7 +10,7 @@ MAPS.crypt = {
     'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
     'XXXXXXXXXXXXssssssssssssssssssssXXXX______XX',
     'XXXXXXXXXXXXssssssssssssssssssssXXXX______XX',
-    'XXXXXXXXXXXXssPssssssssssssssPss_______XXXXX',
+    'XXXXXXXXXXXXssPssssssssssssssPss_______X^^XX',
     'XXXXXXXXXXXXssssssssssssssssssss_______XXXXX',
     'XXXXXXXXXXXXsssssssVVVVVVsssssssXXXXXXXXXXXX',
     'XXXXXXXXXXXXssssssssssssssssssssXXXXXXXXXXXX',
@@ -56,7 +56,7 @@ MAPS.crypt = {
   things: `
 # ways in and out
 exit stairs_up 21 43 to=graveyard lit
-exit back_tunnel 41 2 to=wolfwood at=crypt_tunnel lit
+exit back_tunnel 41 4 to=wolfwood at=crypt_tunnel lit   # M1 (owner, Dec 2: you had to hit one exact floor tile in the corner): two-wide stairs up at the tunnel's end (40-41,4), cut into the wall like the stairs up to the graveyard; either step takes you out
 obj light_shaft 39 3
 
 # LANDING (5): grey daylight falls down the stairs. Story 1, grave robbers got in first: a coffin smashed open with

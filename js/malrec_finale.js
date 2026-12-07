@@ -94,6 +94,27 @@ function finEyeFlee(){const e=MFIN.eye;if(!e||e.flee)return;e.flee={t:0,dx:(Math
 function finEyeAbort(){const e=MFIN.eye;if(e&&!e.flee)e.flee={t:0,abort:1}}
 // Who it watches: the nearest player standing (you or anyone in your group here).
 function finEyeTarget(e){let best=null,bd=1e9;[player].concat(typeof peersHere==='function'?peersHere():[]).forEach(p=>{if(!p||p.dead)return;const d=Math.hypot(p.x-e.x,p.y-e.y);if(d<bd){bd=d;best=p}});return best}
+// The summoning glance (owner, Dec 6: "as the souls fly out it should glance left and right at the Bellringer and the
+// Prior, as if it is summoning them"). Once the eye is full size, while the souls are still on their way, it looks at
+// each soul in turn (first one out first, then the other, then the first again), each look an equal share of the time
+// left until the last soul lands (at least MFIN_SUM.min s). It follows the soul as it flies (before it is out: the spot
+// it is flying to, the boss). Then it goes back to watching the nearest player. Looks only.
+// look: how far the iris moves (px; the everyday E.look is [2,1], this is bigger so it reads at real zoom); lean: the
+// whole eye tips this many px toward what it looks at; looks: how many looks (3 = left, right, left); side: px a flying
+// soul must be off to the side before the eye follows it instead of the boss.
+const MFIN_SUM={look:[3,1],lean:1,looks:3,min:0.3,side:16};
+function finEyeSummon(e,dt){const N=MFN.soul;
+  if(!e.sum){if(e.sumDone||e.flee||e.t<(e.grow?MFN_GROW:0.35))return null;e.sumDone=1;
+    const S=MFIN.souls.filter(s=>s.z===zoneId&&s.t<N.wrap&&!s.m.dead).sort((a,b)=>b.t-a.t||a.m.x-b.m.x);if(!S.length)return null;
+    const left=Math.max(...S.map(s=>N.wrap-s.t)),q=[];for(let i=0;i<MFIN_SUM.looks;i++)q.push(S[i%S.length]);
+    e.sum={q:q,i:0,t:0,hold:Math.max(MFIN_SUM.min,left/q.length)}}
+  const m=e.sum;m.t+=dt;if(m.t>=m.hold){m.t-=m.hold;m.i++}
+  if(m.i>=m.q.length||e.flee){e.sum=null;return null}
+  // It looks at the boss the soul is becoming, or at the soul itself once it's out to the side: while a soul is still
+  // rising from the robes it is right under the eye, and looking there would centre the iris and lose the left/right read.
+  const s=m.q[m.i],b=s.m,im=IMG[b.def.img]||{h:24},bp={x:b.x,y:b.y-im.h*0.45};
+  if(!b.dead&&MFIN.souls.indexOf(s)>=0&&s.t>=N.out&&s.t<N.wrap){const p=finSoulPos(s);if(Math.abs(p.x-e.x)>=MFIN_SUM.side)return p}
+  return bp}
 function finEyeTick(dt){const e=MFIN.eye;if(!e)return;if(e.z!==zoneId){MFIN.eye=null;return}const E=MFN.eye;e.t+=dt;
   if(e.t<0)return;
   if(e.grow&&!e.popped&&MDEATH_OPT&&MDEATH_OPT.pop){e.popped=1;shake(2,0.25);for(let i=0;i<10;i++)parts.push({x:e.x0+fr(-3,3),y:e.y0+fr(-2,2),vx:fr(-14,14),vy:fr(-26,-6),t:0,life:fr(0.3,0.7),col:i%3?'#2c1420':'#c8301c'})} // a: it bursts out
@@ -104,11 +125,14 @@ function finEyeTick(dt){const e=MFIN.eye;if(!e)return;if(e.z!==zoneId){MFIN.eye=
     e.x=e.hx;e.y=e.hy+Math.sin(e.t*E.bobHz*6.283)*E.bob}
   // A boss falls: it glances at the body a moment (and later may say something).
   if(typeof finale!=='undefined')finale.mobs.forEach(o=>{if(o.dead&&!e.seen[o.type]){e.seen[o.type]=1;e.gl={x:o.x,y:o.y-10,t:1};finEyeCue('boss')}});
+  const sum=finEyeSummon(e,dt);e.lean=0;
   // Now and then it glances at something else (one of the bosses) for a moment: you never quite know what it's looking at.
-  if(e.gl){e.gl.t-=dt;if(e.gl.t<=0)e.gl=null}
+  if(sum){}else if(e.gl){e.gl.t-=dt;if(e.gl.t<=0)e.gl=null}
   else if(Math.random()<E.glance*dt){const o=typeof finale!=='undefined'?finale.mobs.filter(o=>!o.dead):[];if(o.length){const q=o[Math.floor(Math.random()*o.length)];e.gl={x:q.x,y:q.y-10,t:0.6}}}
-  const at=e.gl||(tg?{x:tg.x,y:tg.y-8}:null);let lx0=0,ly0=0;
-  if(at){const dx=at.x-e.x,dy=at.y-e.y,d=Math.hypot(dx,dy)||1;lx0=Math.round(dx/d*E.look[0]*Math.min(1,d/20));ly0=Math.round(dy/d*E.look[1]*Math.min(1,d/12))}
+  const at=sum||e.gl||(tg?{x:tg.x,y:tg.y-8}:null),lk=sum?MFIN_SUM.look:E.look;let lx0=0,ly0=0;
+  if(at){const dx=at.x-e.x,dy=at.y-e.y,d=Math.hypot(dx,dy)||1;lx0=Math.round(dx/d*lk[0]*Math.min(1,d/20));ly0=Math.round(dy/d*lk[1]*Math.min(1,d/12));
+    if(sum){lx0=Math.round(Math.max(-1,Math.min(1,dx/20))*lk[0]); // summoning: the full sideways look, not shortened by how far below the boss is
+      if(Math.abs(dx)>8)e.lean=dx<0?-MFIN_SUM.lean:MFIN_SUM.lean}}
   e.look.x=lx0;e.look.y=ly0;
   // Blinks: a quick lid down and up every few seconds, sometimes twice.
   if(e.blinkT>0)e.blinkT-=dt;else{e.blinkAt-=dt;if(e.blinkAt<=0){e.blinkT=E.blinkDur;e.blinkAt=Math.random()<E.double?E.blinkDur+0.12:fr(E.blink[0],E.blink[1])}}
@@ -123,7 +147,7 @@ function finEyeDrawLit(){const e=MFIN.eye;if(!e||e.t<0)return;const E=MFN.eye,I=
   if(e.grow&&e.t<MFN_GROW){finEyeGrow(e);return}
   let a=e.grow?1:Math.min(1,e.t/0.35),shake=0,pupil=1;
   if(e.flee){const F=E.flee,f=e.flee;if(f.abort)a*=Math.max(0,1-f.t/E.abort);else{pupil=0;if(f.t>F.stare&&f.t<F.stare+F.shake)shake=Math.floor(f.t*40)%2?1:-1;if(f.t>F.stare+F.shake)a*=Math.max(0,1-(f.t-F.stare-F.shake)/F.zip)}}
-  const X=Math.round(e.x)-(W>>1)+shake,Y=Math.round(e.y)-(H>>1);lx.globalAlpha=a;
+  const X=Math.round(e.x)-(W>>1)+shake+(e.lean|0),Y=Math.round(e.y)-(H>>1);lx.globalAlpha=a;
   lx.drawImage(I.ballIm.c,X,Y);
   const tf=I.tend[Math.floor(e.t*Ed.tfps)%I.tend.length];lx.drawImage(tf.c,X,Y+H-1); // nerve strands hang from under it
   // The iris and the slit pupil, looking at whoever it watches, clipped to the white. Fleeing: the pupil shrinks to a dot.

@@ -44,7 +44,7 @@ MAPS.chapel = {
     'nFFvvn:anaaFvnnnnnnnfvnFfavnfvnnfvnnfnnvnnvnnFFF',
     'nFnfnv:fnnFannnvvnvnvnnnnnnvvnnnnnfaavFnaaFnvFFF',
     'nnnFn::ffnvnvnnvffvnnvnvnnnnnnvnnvnnnfnFnnFFFFFF',
-    'FnFFnn:fnn:fnnn:nvnn:vnfn:nnnnnnnnf::vnnnFFFFFFF',
+    'FnFFnn:fnn:fnnn:nvnn:vnfn:nnnnnnnnn::vnnnFFFFFFF',
     'FnFnnn:::::::::::::::::::::::nnnnnnnnnfvnFFFFFFF',
     'nvFnvnnfffnnnnnnnnvffnvnfnn::nnnnnnnnnffFFFFFFFF',
     'FFFvnvnnnfvnnvfnnvfnnfnfnnn::nnnnnnnnfnvFFFFFFFF',
@@ -57,13 +57,15 @@ MAPS.chapel = {
 obj chapel 24 13
 obj fallen_bell 36 6
 obj ash_circle 35 20
-obj shrine 27 33
+# M1 (owner, Dec 2: the shrine stood in the middle of the way in, right where the road from Wolfwood ends): moved off the
+# road into a little glade east of the bend, facing south, so the road ahead is clear and you see the chapel wall first.
+obj shrine 32 34
 obj well 15 16
 obj book_pyre 22 23
 # small stories: the monks' banner torn down under the cult's, a pilgrim's pack dropped by the shrine,
 # the monks' graves dug up (o tiles in the plot) with the spade left behind, the monks' books burned before the door
 obj torn_banner 22 4
-obj pack 30 33
+obj pack 34 35
 obj shovel 16 25
 # light: candles at the wall gap, the door and the ash circle (the shrine carries its own candle); censers hung from the
 # cloister's arches where the monks swung them, smoking
@@ -147,8 +149,8 @@ rare ashen_acolyte 13 10
 # secret: under the fallen bell's lip
 chest 38 7
 # something alive in every screen
-critter owl 34.5 35.2
-critter moth 28.4 32.4 3
+critter owl 39.7 31.95   # M1 (owner, Dec 2: it floated off any tree by the way in): on the lone fir's lowest branch
+critter moth 33.4 33.4 3
 critter moth 11.5 21.5 2
 critter moth 27 22.4 2
 critter moth 36.5 21 2

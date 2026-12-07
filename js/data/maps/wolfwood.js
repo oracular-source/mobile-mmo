@@ -25,7 +25,7 @@ MAPS.wolfwood = {
     'FFFFnnnnnnnnnnnnFFnnnnknkkkkkkkkkkkkkkktk::nnnnnnnnnnnnFFFnnFnFF',
     'FFFFFnnnnnnnnnnnnnnFkknkkkkkkkkkkkkkkkkkn::nnnnnnnnnnnnnFFFFFFFF',
     'FFFFFnnnnnnnnnnnnFnFkknkktkkkkkkkkkkkkktk::nnnnnvnvnnvnnFFnFFFFF',
-    'FFFFnnnnn:nnnnnnnnnnFkkkkkkkkkkkkkkkkkkkk::nknnvnnvnnnFnnnnFFFFF',
+    'FFFFnnnnnuunnnnnnnnnFkkkkkkkkkkkkkkkkkkkk::nknnvnnvnnnFnnnnFFFFF',
     'FFFFFnnnn:nnnnnFnnnnkkkkkkkkkkkkkkkkkkkkk::knnnnnvnnvFFnnnnnnFFF',
     'FFFFFFnnFv:n:FnnnnFnFkkkkkkkkkkkkkkkkkkkk::nFnnvnnFvvFFnnnnnnnFF',
     'FFFFFFnFnvvFn:vnnnFFkkktkkkkkkkkkkkkkktkk:::FnFFvFFvvnFnnnFFnFFF',

@@ -40,8 +40,8 @@ function lanPic(o,pal){if(!o.ln)return null;if(!o.lnIm)o.lnIm=mk(o.ln.r,pal);ret
 (function lanWire(){ // hang lp/ln/eb on the game's frame pictures (render.js made them before this file loads)
   const P=MOB_POSES.malrec,PI=MOB_POSE_IMG.malrec;['wind','wind2','smear','hit','rec'].forEach(k=>{if(PI[k]){PI[k].lp=P[k].lp;PI[k].ln=P[k].ln;PI[k].eb=P[k].eb;PI[k].pal=P.pal}});
   const C=Object.assign({},MOB_CASTS.malrec,BOSS_FX.casts.malrec),CI=MOB_CAST_IMG.malrec;
-  Object.keys(C).forEach(n=>{if(!CI[n])return;['h','r'].forEach(hr=>C[n][hr].forEach((p,i)=>{const q=CI[n][hr][i];q.lp=p.lp;q.ln=p.ln;q.eb=p.eb;q.pal=C[n].pal}))});
-  const D=MOB_POSES._deaths.malrec,DI=MOB_DEATH_IMG.malrec;D.f.forEach((p,i)=>{DI.f[i].lp=p.lp;DI.f[i].ln=p.ln;DI.f[i].pal=D.pal})})();
+  Object.keys(C).forEach(n=>{if(!CI[n])return;['h','r'].forEach(hr=>C[n][hr].forEach((p,i)=>{const q=CI[n][hr][i];q.lp=p.lp;q.ln=p.ln;q.eb=p.eb;q.st=p.st;q.pal=C[n].pal}))});
+  const D=MOB_POSES._deaths.malrec,DI=MOB_DEATH_IMG.malrec;D.f.forEach((p,i)=>{DI.f[i].lp=p.lp;DI.f[i].ln=p.ln;DI.f[i].st=p.st;DI.f[i].pal=D.pal})})();
 // Ease the lantern toward a world point (k: how quickly it catches up), snapping if it is far off (a teleport, a respawn).
 function lanStep(m,tx,ty,k){let L=m.lan;const dt=L?Math.min(0.1,Math.max(0,time-L.tt)):0;
   if(!L||Math.abs(L.x-tx)+Math.abs(L.y-ty)>60){L=m.lan={x:tx,y:ty,tt:time,back:false};return L}
@@ -50,7 +50,7 @@ function lanStep(m,tx,ty,k){let L=m.lan;const dt=L?Math.min(0.1,Math.max(0,time-
 function lanDraw(im,ln,x,y,d){if(!im)return;const X=Math.round(x),Y=Math.round(y),left=d<0?X-(ln.x+im.w-1):X+ln.x;lx.drawImage(d<0?im.f:im.c,left,Y+ln.y)}
 // render.js, either side of his body: front=0 before it (moves the lantern), front=1 after (his eye's blink, the lantern).
 function malrecLan(m,pf,front){if(m.def.img!=='malrec'||!pf)return;const d=m.dir<0?-1:1;
-  if(front)malrecEye(m,pf);if(!pf.lp)return;
+  if(front){malrecEye(m,pf);malrecStaff(m,pf)}if(!pf.lp)return;
   // v0.322 (owner, Nov 30 20:43: choppy/rattly while he walks): walking, it no longer follows each bob frame's spot; it
   // hangs where it hangs standing and sways in a slow, eased side-to-side (LAN.sway px over LAN.swayT s), easing gently.
   if(!front&&pf.calm&&m.malMv){const s=MALREC_BODY.lan.idle[0][0];lanStep(m,m.x+d*s[0]+Math.sin(time*2*Math.PI/LAN.swayT)*LAN.sway,m.y+1+s[1]+LAN.down,LAN.kWalk);return}
@@ -74,6 +74,25 @@ function malrecEye(m,pf){if(!pf.eb||!pf.calm)return;const s=malrecEyeState(m);if
 // His death (anim.js flip): while the frames still hold the lantern upright it drifts down after them, guttering; on the
 // frame it lies on the floor (drawn in the heap) a few embers puff out.
 function malrecLanFlip(f,fr0){const d=f.dir<0?-1:1;
+  if(fr0.st)staffDraw(stfPic(fr0.st,fr0.pal),fr0.st,f.x,f.y,d); // the staff falls with him: the force holding it lets go
   if(fr0.lp){const L=f.lan;const dt=Math.min(0.1,Math.max(0,time-(L.tt||time))),a=1-Math.exp(-dt*10);
     L.x+=(f.x+d*fr0.lp[0]-L.x)*a;L.y+=(f.y+fr0.lp[1]-L.y)*a;L.tt=time;lanDraw(lanPic(fr0,fr0.pal),fr0.ln,L.x,L.y,d);return}
   if(!f.lanPuff){f.lanPuff=1;const A=MALREC_AT.lanLand;if(!logMute)for(let i=0;i<6;i++)parts.push({x:f.x+d*A[0]+fr(-2,2),y:f.y+A[1]-1,vx:fr(-10,10),vy:fr(-18,-4),t:0,life:fr(0.3,0.6),col:['#ff8a3c','#7a7680','#ffd070'][i%3]})}}
+
+// ---------- The floating staff (Art 2, v0.331; owner Dec 6, card 0e) ----------
+// He is a hollow robe: nothing holds the staff. tools/malrec_staff.py took it out of every frame (st: the staff with a
+// fresh outline, so the crook is never cut off at the frame's edge, placed with a pixel of air between it and the
+// sleeve cuff that used to grip it). Standing and walking, his empty sleeve is raised toward it and the staff hangs in
+// the air beside him with a slow bob (owner: "like he's using the Force"); in a swing or a cast it goes exactly where the
+// move puts it, so the hit still lands on the right frame. Looks only.
+const STF={bob:2.2,amp:1,k:12};
+function stfPic(st,pal){if(!st.im)st.im=mk(st.r,pal);return st.im}
+function staffDraw(im,st,x,y,d){const X=Math.round(x),Y=Math.round(y);lx.drawImage(d<0?im.f:im.c,d<0?X-(st.x+im.w-1):X+st.x,Y+st.y)}
+function malrecStaff(m,pf){const d=m.dir<0?-1:1;let st=pf.st,tx,ty;
+  if(pf.calm){st=MALREC_AT.staff;tx=m.x;ty=m.y+1+Math.sin(time*2*Math.PI/STF.bob+(m.nid||0)*1.3)*STF.amp}
+  else{if(!st)return;const lg=poseLunge(m);tx=m.x+lg.dx;ty=m.y+1+lg.dy}
+  let S=m.stf;const dt=S?Math.min(0.1,Math.max(0,time-S.tt)):0;
+  // calm: it drifts back to its resting spot after a move; in a move it snaps to the frame (the swing must read)
+  if(!S||!pf.calm||Math.abs(S.x-tx)+Math.abs(S.y-ty)>40)S=m.stf={x:tx,y:ty,tt:time};
+  else{const a=1-Math.exp(-dt*STF.k);S.x+=(tx-S.x)*a;S.y+=(ty-S.y)*a;S.tt=time}
+  staffDraw(stfPic(st,pf.pal||MALREC_BODY.pal),st,S.x,S.y,d)}

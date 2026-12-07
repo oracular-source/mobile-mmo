@@ -13,7 +13,7 @@
 //   rose and went home (the host died) sees him praying in the dark until the fight starts again (known gap).
 // - The sim fights him in the arena, not in the sanctum, so it never sees the entrance (sim numbers unchanged).
 const MENT={img:null};
-function mentImgs(){if(MENT.img)return MENT.img;const E=MALREC_ENTRANCE,f=fr=>Object.assign(mk(fr.rows,E.pal),{t:fr.t,stage:fr.stage,lamp:fr.lamp,lp:fr.lp,ln:fr.ln});
+function mentImgs(){if(MENT.img)return MENT.img;const E=MALREC_ENTRANCE,f=fr=>Object.assign(mk(fr.rows,E.pal),{t:fr.t,stage:fr.stage,lamp:fr.lamp,lp:fr.lp,ln:fr.ln,st:fr.st});
   return MENT.img={pray:E.pray.map(f),rise:E.rise.map(f),riseT:E.rise.reduce((a,fr)=>a+fr.t,0),prayT:E.pray.reduce((a,fr)=>a+fr.t,0)}}
 // The frame for a time into a list (looped for the prayer, held on the last for the rise).
 function mentFrame(L,t,loop){const tot=L.reduce((a,f)=>a+f.t,0);if(loop)t=t%tot;let acc=0;for(const f of L){acc+=f.t;if(t<acc)return f}return L[L.length-1]}
@@ -75,6 +75,22 @@ function malrecEntGuest(m){if(!m.ent)m.ent={st:'pray',t:0};malEntStart(m,null)}
 function malrecEntDraw(m){const e=m.ent;if(!e)return false;const I=mentImgs(),E=MALREC_ENTRANCE,im=e.st==='pray'?mentFrame(I.pray,e.t,true):mentFrame(I.rise,e.t,false);
   shadow(m.x,m.y,9);const R=m.dir>=0,X=Math.round(m.x),left=R?X-E.ax:X-(im.w-1-E.ax),top=Math.round(m.y)+1-im.h;
   lx.drawImage(R?im.c:im.f,left,top);
-  if(im.lp){const d=R?1:-1,pr=e.st==='pray',L=lanStep(m,m.x+d*(im.lp[0]-(pr?4:0)),m.y+1+im.lp[1]+(pr?9:0)+LAN.down,pr?4:6); // praying: it hovers low beside him, dim; it lifts as he rises
-    L.back=false;L.sw=false;lanDraw(lanPic(im,E.pal),im.ln,L.x,L.y+Math.round(Math.sin(time*2*Math.PI/LAN.bob)*0.9),d)}
+  if(im.st){const by=m.y+1+Math.sin(time*2*Math.PI/STF.bob+(m.nid||0)*1.3)*STF.amp; // the staff floats beside him, praying too (js/malrec.js)
+    m.stf={x:m.x,y:by,tt:time};staffDraw(stfPic(im.st,E.pal),im.st,m.x,by,R?1:-1)}
+  if(im.lp){const d=R?1:-1,pr=e.st==='pray',K=MENT_LAN,ln=im.ln;
+    // Owner, Dec 6: while he prays the lantern rests on the floor beside him, dark (its bottom pixel on his floor line, just
+    // past his staff), and as he rises it floats straight up into its spot (eased over K.t0..K.t1 s of the rise, as his
+    // body comes up); it only starts its gentle bob once it's up. The light follows m.lan, so it rides up with it.
+    const upX=m.x+d*im.lp[0],upY=m.y+1+im.lp[1]+LAN.down,dnX=m.x+d*(im.lp[0]+K.dx),dnY=m.y-ln.y-ln.r.length+1;
+    const u=pr?0:mentEase((e.t-K.t0)/(K.t1-K.t0)),bob=pr?0:Math.min(1,Math.max(0,(e.t-K.t1)/K.bobIn));
+    const L=m.lan||(m.lan={});L.x=dnX+(upX-dnX)*u;L.y=dnY+(upY-dnY)*u;L.tt=time;L.back=false;L.sw=false;
+    const pic=pr?mentDarkLan():im; // praying: the unlit glass (one prayer frame has an ember flicker in it)
+    lanDraw(lanPic(pic,E.pal),pic.ln,L.x,L.y+Math.round(Math.sin(time*2*Math.PI/LAN.bob+(m.nid||0))*0.9*bob),d)} // same bob phase as js/malrec.js, so the hand-off doesn't jump
   return true}
+// The lantern on the floor and its float up: dx = px further out than its hanging spot (clears his staff by a pixel);
+// t0..t1 = when in the rise it lifts (his body comes up at ~0.83 s and stands by ~1.13 s); bobIn = s for its bob to fade in.
+const MENT_LAN={dx:1,t0:0.7,t1:1.6,bobIn:0.4};
+const mentEase=u=>u<0?0:u>1?1:u*u*(3-2*u);
+// The darkest prayer frame's lantern picture (fewest lit glass pixels), so it rests on the floor unlit.
+function mentDarkLan(){const I=mentImgs();if(I.dark)return I.dark;const lit=f=>f.ln?f.ln.r.join('').replace(/[^fFW]/g,'').length:99;
+  return I.dark=I.pray.reduce((a,f)=>lit(f)<lit(a)?f:a)}
