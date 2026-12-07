@@ -112,23 +112,23 @@ const TOUGH_RANGE=[0.5,2];
 // With the armor, two players face about 1.84x the effective health with about 2x the damage: kills ~8% faster,
 // and each player takes roughly 58% of the hits they would alone. Solo (n = 1) is unchanged.
 // Group scaling (v0.188, owner Nov 28: "more monsters > stronger monsters", loose, up to 8 for fun, tune for ~5 later).
-// Per extra player: +50% health, +8% damage (damage stops growing past 5 players: the healer covers the rest), no armor
-// step (it stacked on the health and made big groups slower than solo). Plus one extra monster per `extra` players at
-// every camp, pack and lone spawn (js/spawns.js groupExtras). Named and bosses get the health but no extra copies.
-// Boss adds scale with group size (owner, Nov 29 23:56; every boss and named that calls adds mid-fight): the solo count,
-// plus perPlayer for each extra player in the area (partyN, the same group count the spawns use). Groups are tuned for
-// about 5 players long term (cap 8 for now). Used by js/spawns.js bossAdds for the Skeleton King's bats, Old Gnawbone's
-// rats (and the Weeping Bride's dead, same code), and the Drowned Prior's risen dead. Malrec's candle wisps are a heal
-// to stop, not fighters, so they stay one per candle.
-const BOSS_ADDS={perPlayer:1};
-// The Skeleton King's bats (owner, Nov 29): how many pour out of his neck at half health when you're alone (bossAdds adds
-// one per extra player). atkX: their swoop-bite comes this many times slower than a normal mob's swing (MOBX.atk), so a
+// Group scaling, v0.335 (owner, Dec 6, after two-player runs: "more enemies didn't work, 2 players already felt
+// overwhelming; make them stronger instead, maybe 1 extra per pack"). Replaces the Nov 28 "more monsters over stronger"
+// call. Per extra player: +80% health, +10% damage (damage stops growing past 5 players: the healer covers the rest), no
+// armor step. Two players deal about twice the damage, so a 1.8x-health mob dies a little faster than solo (0.9x).
+// Extra monsters only join packs (2+ together), never a lone monster, and only from extraFrom players (3: +1, 6: +2;
+// js/spawns.js groupExtras). Named and bosses get the health but no extra copies.
+// Boss adds (bats, rats, risen dead) stay the solo count whatever the group size (perPlayer 0, owner Dec 6: "same number
+// of corpses, consistent"); like every mob they get the group health. bossAdds in js/spawns.js still reads perPlayer
+// in case a later fight wants it back. Malrec's candle wisps are a heal to stop, not fighters, so they stay one per candle.
+const BOSS_ADDS={perPlayer:0};
+// The Skeleton King's bats (owner, Nov 29): how many pour out of his neck at half health when you're alone (the same
+// count in a group). atkX: their swoop-bite comes this many times slower than a normal mob's swing (MOBX.atk), so a
 // cloud of them nips rather than mauls. A knob for the balance pass later.
 const KING_BATS={solo:3,atkX:1.4};
-const GROUP_SCALE={hp:0.5,armor:0,armorCap:0.75,dmg:0.08,dmgMax:5,extra:2};
-// Group XP (v0.191, owner Nov 28: "split XP for groups, make it scale and make sense"). Each player's share of a kill's solo
-// XP, by players in the fight's area (index = players). Worked out so a player in a group levels a bit faster than alone,
-// counting how much quicker groups kill (health +50% per player): about 1.2x solo with 2, 1.25x with 3, 1.3x with 4 to 8.
-// Share = speed-up x (1 + 0.5 per extra player) / players. Extras (more monsters) add kills on top, so real groups run a
-// little faster still; healers and no resting add more. Tune here.
-const GROUP_XP=[1,1,0.9,0.83,0.81,0.78,0.76,0.74,0.73];
+const GROUP_SCALE={hp:0.8,armor:0,armorCap:0.75,dmg:0.1,dmgMax:5,extraFrom:3,extraEvery:3};
+// Group XP (v0.191, retuned v0.335 for the new scaling). Each player's share of a kill's solo XP, by players in the
+// fight's area (index = players). Aim: a player in a group levels a bit faster than alone (~1.2x with 2, ~1.3x with 4+).
+// Kills come (players / (1 + 0.8 per extra player)) times as fast as solo, so share = aim / that speed-up: 2 players
+// 1.2 / 1.11 = 1.08. Each mob is tougher, so a share a little over its solo XP is fair. Tune here.
+const GROUP_XP=[1,1,1.08,1.08,1.1,1.1,1.1,1.1,1.1];

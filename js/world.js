@@ -324,7 +324,7 @@ function bossThink(m,dt){
 
 // The Skeleton King's head and bats (owner, Nov 29, v0.278; replaces his half-health skeleton call). At half health he
 // grips his skull (the tell, about 1.3 s, standing still), rips it off, and bats pour out of his open neck: KING_BATS.solo,
-// plus one for each extra player in the area (bossAdds, js/spawns.js). The bats are real mobs (kbat in js/data/mobs.js): fragile, low damage,
+// the same count in a group (bossAdds, js/spawns.js; perPlayer 0 since v0.335). The bats are real mobs (kbat in js/data/mobs.js): fragile, low damage,
 // swooping round whoever he's fighting. He fights on headless, holding his head up high (looks: js/kinghead.js). When he
 // dies, the living bats are gone at once (they fly back into him, looks only) and he dies as normal: XP, loot, quest.
 // m.kh: e = seconds into the move (the rules' own clock, so it runs the same in the sim), n = bats out so far, want = how
@@ -548,7 +548,7 @@ function graspLand(m,spots){let caught=false;
 // His drowned dead (v0.79): now and then, while he fights in his water, one claws up out of it beside him (two up at most).
 // Two per fight at most (they reset if he walks home). They give no loot and never come back once killed.
 function riseDead(m,dt){if(!inWater(m))return;m.riseCd=(m.riseCd===undefined?RISEN.first:m.riseCd)-dt;if(m.riseCd>0)return;m.riseCd=RISEN.every;
-  m.risen=(m.risen||[]).filter(o=>!o.dead);if(m.risen.length>=bossAdds(RISEN.max)||(m.riseN||0)>=bossAdds(RISEN.total))return; // more players, more risers (bossAdds)
+  m.risen=(m.risen||[]).filter(o=>!o.dead);if(m.risen.length>=RISEN.max||(m.riseN||0)>=RISEN.total)return; // the same 2 per fight in any group (owner, Dec 6: consistent)
   m.riseN=(m.riseN||0)+1; // count each riser so RISEN.total caps the fight (this sat inside the comment above, so the cap never worked)
   let x=m.x,y=m.y;for(let k=0;k<8;k++){const an=rng()*6.283,qx=m.x+Math.cos(an)*rr(18,34),qy=m.y+Math.sin(an)*rr(12,22);if(!blocked(qx,qy)){x=qx;y=qy;break}}
   const d=spawn({type:'dead',x:x,y:y,timer:0,mob:null,group:m.sp.group,lv:[RISEN.lv,RISEN.lv],noRespawn:true});d.noLoot=1;d.state='chase';d.threat.p=1;addAggro(d,m);m.risen.push(d);
