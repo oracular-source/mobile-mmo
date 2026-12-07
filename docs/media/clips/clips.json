@@ -7774,11 +7774,11 @@
   "answered": true
  },
  {
-  "version": "v0.343",
+  "version": "v0.346",
   "date": "2026-12-06",
   "lane": "art2",
   "tag": "Malrec in game",
-  "file": "v0.343-malrec-swing.gif",
+  "file": "v0.346-malrec-swing.gif",
   "title": "Round 3 swing: the staff swings by itself over the top",
   "note": "Found why the staff vanished in the game: the swing pictures never got their staff, so it simply wasn't drawn (the eye's up/down look was missing too). Now the floating staff does its own swing: it leans back, tips back over his head while he holds, turns over the top and brings the crook down in front of him onto you, then settles beside him. His body stays still and his eye looks up at the staff, then down as it lands. Both ways. Real game, true speed, x5.",
   "ask": [
@@ -7786,11 +7786,11 @@
   ]
  },
  {
-  "version": "v0.343",
+  "version": "v0.346",
   "date": "2026-12-06",
   "lane": "art2",
   "tag": "Malrec in game",
-  "file": "v0.343-malrec-cast.gif",
+  "file": "v0.346-malrec-cast.gif",
   "title": "Round 3 cast: a little arm movement",
   "note": "Your note: while he casts, his sleeves swell out a pixel on both sides and back, about every 0.15 s. It's a small wiggle under the robe and the robe never opens. Real game, true speed, x4.",
   "ask": [
@@ -7798,11 +7798,11 @@
   ]
  },
  {
-  "version": "v0.343",
+  "version": "v0.346",
   "date": "2026-12-06",
   "lane": "art2",
   "tag": "Malrec in game",
-  "file": "v0.343-malrec-entrance.gif",
+  "file": "v0.346-malrec-entrance.gif",
   "title": "Round 3 entrance: the staff swings up slowly with the light",
   "note": "Your note: the staff starts swinging up off the floor as the light comes on and rises slowly over about 1.4 s, one step at a time, like the lantern. It's upright as he stands, then lifts off the floor into its float. Real game, true speed, x5.",
   "ask": [
@@ -7810,11 +7810,11 @@
   ]
  },
  {
-  "version": "v0.343",
+  "version": "v0.346",
   "date": "2026-12-06",
   "lane": "art2",
   "tag": "Malrec in game",
-  "file": "v0.343-malrec-death-eye.gif",
+  "file": "v0.346-malrec-death-eye.gif",
   "title": "Round 3 finale eye: veins hanging out of it, dripping",
   "note": "Your correction: the eyeball's veins are back exactly as they were. Instead, three thin veins hang out of the bottom of the eye (different lengths, swaying a little). Every few seconds a drop of blood swells at one tip, stretches and drips off. The look order (you, Bellringer, Prior, you) is unchanged. Real game, true speed, x5.",
   "ask": [
