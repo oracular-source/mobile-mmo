@@ -542,7 +542,8 @@ function graspLand(m,spots){let caught=false;
 // His drowned dead (v0.79): now and then, while he fights in his water, one claws up out of it beside him (two up at most).
 // Two per fight at most (they reset if he walks home). They give no loot and never come back once killed.
 function riseDead(m,dt){if(!inWater(m))return;m.riseCd=(m.riseCd===undefined?RISEN.first:m.riseCd)-dt;if(m.riseCd>0)return;m.riseCd=RISEN.every;
-  m.risen=(m.risen||[]).filter(o=>!o.dead);if(m.risen.length>=bossAdds(RISEN.max)||(m.riseN||0)>=bossAdds(RISEN.total))return; // more players, more risers (bossAdds)m.riseN=(m.riseN||0)+1;
+  m.risen=(m.risen||[]).filter(o=>!o.dead);if(m.risen.length>=bossAdds(RISEN.max)||(m.riseN||0)>=bossAdds(RISEN.total))return; // more players, more risers (bossAdds)
+  m.riseN=(m.riseN||0)+1; // count each riser so RISEN.total caps the fight (this sat inside the comment above, so the cap never worked)
   let x=m.x,y=m.y;for(let k=0;k<8;k++){const an=rng()*6.283,qx=m.x+Math.cos(an)*rr(18,34),qy=m.y+Math.sin(an)*rr(12,22);if(!blocked(qx,qy)){x=qx;y=qy;break}}
   const d=spawn({type:'dead',x:x,y:y,timer:0,mob:null,group:m.sp.group,lv:[RISEN.lv,RISEN.lv],noRespawn:true});d.noLoot=1;d.state='chase';d.threat.p=1;addAggro(d,m);m.risen.push(d);
   burst(x,y-4,'#9fd8c0',12,true);floatText(x,y-20,'rises','#9fd8c0');log('The water churns, and one of the drowned dead claws its way up!','#9fd8c0')}
