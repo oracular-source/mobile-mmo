@@ -38,7 +38,7 @@ const LAN={k:14,kCast:18,down:1,bob:1.7,sway:2,swayT:2.4,kWalk:5};
 // Each frame's lantern picture, made once (pal: the colours of the set the frame came from).
 function lanPic(o,pal){if(!o.ln)return null;if(!o.lnIm)o.lnIm=mk(o.ln.r,pal);return o.lnIm}
 (function lanWire(){ // hang lp/ln/eb on the game's frame pictures (render.js made them before this file loads)
-  const P=MOB_POSES.malrec,PI=MOB_POSE_IMG.malrec;['wind','wind2','smear','hit','rec'].forEach(k=>{if(PI[k]){PI[k].lp=P[k].lp;PI[k].ln=P[k].ln;PI[k].eb=P[k].eb;PI[k].st=P[k].st;PI[k].look=P[k].look;PI[k].pal=P.pal}});
+  const P=MOB_POSES.malrec,PI=MOB_POSE_IMG.malrec;['wind','wind2','smear0','smear','hit','rec'].forEach(k=>{if(PI[k]){PI[k].lp=P[k].lp;PI[k].ln=P[k].ln;PI[k].eb=P[k].eb;PI[k].st=P[k].st;PI[k].look=P[k].look;PI[k].pal=P.pal}});
   const C=Object.assign({},MOB_CASTS.malrec,BOSS_FX.casts.malrec),CI=MOB_CAST_IMG.malrec;
   Object.keys(C).forEach(n=>{if(!CI[n])return;['h','r'].forEach(hr=>C[n][hr].forEach((p,i)=>{const q=CI[n][hr][i];q.lp=p.lp;q.ln=p.ln;q.eb=p.eb;q.st=p.st;q.pal=C[n].pal}))});
   const D=MOB_POSES._deaths.malrec,DI=MOB_DEATH_IMG.malrec;D.f.forEach((p,i)=>{DI.f[i].lp=p.lp;DI.f[i].ln=p.ln;DI.f[i].st=p.st;DI.f[i].pal=D.pal})})();
@@ -68,7 +68,7 @@ function meyeImgs(){if(!MEYE.img){const E=MALREC_AT.eye,pal=Object.assign({},MAL
 function malrecEyeState(m){let E=m.eyeS;if(!E)E=m.eyeS={at:time+fr(1,3),k:null,t0:0,end:0};
   if(time>=E.at){E.t0=time;if(Math.random()<0.7){E.k='blink';E.end=time+0.22}else{E.k=Math.random()<0.5?'l':'r';E.end=time+fr(0.5,1)}E.at=E.end+fr(3,6)}
   if(!E.k||time>=E.end)return null;if(E.k!=='blink')return E.k;const u=(time-E.t0)/(E.end-E.t0);return u<0.3||u>0.7?'half':'shut'}
-function malrecEye(m,pf){if(!pf.eb)return;const s=pf.look||(pf.calm?malrecEyeState(m):null);if(!s)return; /* look: in his swing the eye follows the floating staff up, then down (owner Dec 6) */const ov=meyeImgs()[s],im=pf.im,lg=poseLunge(m),
+function malrecEye(m,pf){if(!pf.eb)return;const s=pf.look||(pf.calm?malrecEyeState(m):null);if(!s){if(m.casting){const im=pf.im,lg=poseLunge(m);malrecCastTell(m,pf,Math.round(m.x+lg.dx)-(m.dir<0?im.w-1-pf.ax:pf.ax),Math.round(m.y+1+lg.dy)-im.h+(pf.by||0))}return} /* look: in his swing the eye follows the floating staff up, then down (owner Dec 6) */const ov=meyeImgs()[s],im=pf.im,lg=poseLunge(m),
   dx=Math.round(m.x+lg.dx)-(m.dir<0?im.w-1-pf.ax:pf.ax),dy=Math.round(m.y+1+lg.dy)-im.h+(pf.by||0);
   lx.drawImage(m.dir<0?ov.f:ov.c,m.dir<0?dx+im.w-1-(pf.eb[0]+6):dx+pf.eb[0],dy+pf.eb[1])}
 // His death (anim.js flip): while the frames still hold the lantern upright it drifts down after them, guttering; on the
@@ -96,3 +96,17 @@ function malrecStaff(m,pf){const d=m.dir<0?-1:1;let st=pf.st,tx,ty;
   if(!S||!pf.calm||Math.abs(S.x-tx)+Math.abs(S.y-ty)>40)S=m.stf={x:tx,y:ty,tt:time};
   else{const a=1-Math.exp(-dt*STF.k);S.x+=(tx-S.x)*a;S.y+=(ty-S.y)*a;S.tt=time}
   staffDraw(stfPic(st,pf.pal||MALREC_BODY.pal),st,S.x,S.y,d)}
+
+// ---------- His casting tell (Art 2, round 4; owner Dec 6: the arm wiggle "kind of reads", he wants another sign) ----------
+// Three small takes to pick from (the robe never opens): a = the eye narrows and its pupil burns, b = the gold rim of his
+// hood glows with a light running round it, c = embers rise from both sleeve ends. ?mcast=a|b|c|off to compare; the
+// default is a until the owner picks. Drawn only while a cast bar fills (m.casting). Looks only (Math.random, never rng()).
+const MCAST_OPT=(location.search.match(/[?&]mcast=(a|b|c|off)\b/)||[])[1]||'a';
+const MCAST={pupil:[[10,7],[10,8]],lid:[[8,6],[9,6],[10,6],[11,6],[12,6]],sleeves:[[1,17],[21,17]],
+  rim:(()=>{const R=MALREC_BODY.stand,o=[];for(let y=0;y<=10;y++)for(let x=0;x<R[y].length;x++)if('yY'.includes(R[y][x]))o.push([x,y]);return o})()};
+function malrecCastTell(m,pf,dx,dy){if(!m.casting||MCAST_OPT==='off'||pf.calm)return;const im=pf.im,d=m.dir<0,
+  px=(x,y,c)=>{lx.fillStyle=c;lx.fillRect(d?dx+im.w-1-x:dx+x,dy+y,1,1)},p=Math.floor(time/0.12)%2;
+  if(MCAST_OPT==='a'){MCAST.lid.forEach(([x,y])=>px(x,y,'#0e0a0c'));MCAST.pupil.forEach(([x,y],i)=>px(x,y,(i+p)%2?'#ffd070':'#ff8a3c'))}
+  else if(MCAST_OPT==='b'){const L=MCAST.rim,n=L.length,h=Math.floor(time/0.06)%n;L.forEach(([x,y],i)=>px(x,y,Math.abs(i-h)<=1||Math.abs(i-h)>=n-1?'#ffffff':(p?'#ffe890':'#f8dc78')))}
+  else if(Math.random()<0.35){const s=MCAST.sleeves[Math.floor(Math.random()*2)],X=d?dx+im.w-1-s[0]:dx+s[0];
+    parts.push({x:X+fr(-1,1),y:dy+s[1],vx:fr(-3,3),vy:fr(-16,-8),t:0,life:fr(0.35,0.7),col:Math.random()<0.5?'#ffd070':'#ff8a3c'})}}

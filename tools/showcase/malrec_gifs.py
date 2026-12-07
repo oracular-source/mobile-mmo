@@ -84,6 +84,13 @@ JOIN['v338d'] = [('v0.341-malrec-death-eye', ['malreceyedeath'], 5)]
 JOIN['r3'] = [('v0.346-malrec-swing', ['malrecswing', 'malrecswingl'], 5), ('v0.346-malrec-cast', ['malrecbolt2'], 4),
               ('v0.346-malrec-entrance', ['malreceyeent'], 5)]
 JOIN['r3d'] = [('v0.346-malrec-death-eye', ['malreceyedeath'], 5)]
+# round 4 (owner Dec 6, 21:10: slower swing that never reads upside down, casting tell takes, finale eye ends on you, vein roots).
+# The cast takes each need their own URL: URLX=&mcast=a python3 tools/showcase/malrec_gifs.py r4a (b, c likewise)
+JOIN['r4'] = [('v0.351-malrec-swing', ['malrecswing', 'malrecswingl'], 5)]
+for _t in 'abc': JOIN['r4' + _t] = [('v0.351-malrec-cast-' + _t, ['malrecbolt2', 'malrecrite'], 4)]
+SETUP['malreceyedeathlong'] = SETUP['malreceyedeath'].replace('W.n=125', 'W.n=270'); AREA['malreceyedeathlong'] = 'dungeon1_f2'
+CLIPS['malreceyedeathlong'] = ('eye-death-long', 100, 72, (0, 0))  # long enough to see the eye settle on you and hold
+JOIN['r4d'] = [('v0.351-malrec-death-eye', ['malreceyedeathlong'], 5)]
 args = sys.argv[1:] or list(CLIPS)
 for sc in args:
     if sc in JOIN:

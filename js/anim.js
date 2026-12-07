@@ -169,7 +169,7 @@ function castFrame(m){const C=MOB_CAST_IMG[m.def.img];if(!C)return null;
 // on the same tick, so damage, timing and the sim are untouched. Your hurt number waits for the strike frame (the smear's
 // length, mobHurtWait). ?eatkt=0 shows the old timing.
 const EATKT=!/[?&]eatkt=0\b/.test(location.search);
-const EATK_T={boss1:[0.81,0.05,0.08,0.16],malrec:[0.63,0.05,0.08,0.14],prior:[0.66,0.05,0.08,0.16],bellringer:[0.73,0.05,0.08,0.15],
+const EATK_T={boss1:[0.81,0.05,0.08,0.16],malrec:[0.63,0.12,0.09,0.14],prior:[0.66,0.05,0.08,0.16],bellringer:[0.73,0.05,0.08,0.15],
   gnaw:[0.54,0.05,0.08,0.12],greyfang:[0.62,0.06,0.16,0.16],oldscar:[0.33,0.05,0.08,0.11],skel:[0.48,0.05,0.08,0.11],boar:[0.37,0.05,0.08,0.12],ironshell:[0.58,0.05,0.08,0.14],bride:[0.54,0.05,0.08,0.12], // heavy
   wolf:[0.31,0.05,0.07,0.11],zealot:[0.39,0.05,0.07,0.13],ashcaller:[0.33,0.05,0.07,0.12],chanter:[0.39,0.05,0.07,0.13],deacon:[0.39,0.05,0.07,0.13],mender:[0.35,0.05,0.07,0.12],
   summoner:[0.33,0.05,0.07,0.12],acolyte:[0.39,0.05,0.07,0.13],brat:[0.51,0.05,0.07,0.12],palerat:[0.51,0.05,0.07,0.12], // mid
@@ -184,7 +184,7 @@ function mobT(img){return EATKT&&(img==='greyfang'&&GF_SLOW||EATK_T[img])||MOB_P
 function mobHurtWait(m){return m&&m.swAt===time&&m.swT>0?(m.swWait||0):0}
 function poseFrame(m){m.pfL=0;const cf=castFrame(m);if(cf)return cf;const P=MOB_POSE_IMG[m.def.img];if(!P||m.casting)return null;const t=mobT(m.def.img);
   if(m.swT>0&&m.rendAt!=null){m.pfL=1;const R=MOB_REND_IMG[m.def.img];let e=time-m.rendAt;for(let i=0;i<R.f.length;i++){if(e<R.t[i])return R.f[i];e-=R.t[i]}return R.f[R.f.length-1]}
-  if(m.swT>0){const e=(m.swDur||0)-m.swT;if(e<t[1]){m.pfL=0.5;return P.smear}if(e<t[1]+t[2]){m.pfL=1;return P.hit}m.pfL=0.35;return P.rec}
+  if(m.swT>0){const e=(m.swDur||0)-m.swT;if(e<t[1]){m.pfL=0.5;return P.smear0&&e<t[1]/2?P.smear0:P.smear} /* smear0: a first strike picture for half the smear (Malrec round 4: the strike cracked down too fast) */if(e<t[1]+t[2]){m.pfL=1;return P.hit}m.pfL=0.35;return P.rec}
   if(m.def.charge&&m.wind>0)return P.wind; // the boar lowering its head before a charge shows its head-down frame
   if(m.near>0&&m.atk>0&&m.atk<t[0]&&m.aimX!==undefined)return P.wind2&&m.atk<t[0]*(MOB_POSES[m.def.img].tell||GF_TELL)?P.wind2:P.wind; // wind2: a second wind-up frame (the tell) for its last part // no gleam on physical attacks (owner, Nov 28): glow is for casters
   return null}

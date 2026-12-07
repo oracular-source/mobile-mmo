@@ -7825,5 +7825,62 @@
    "Hanging veins with blood dripping from the tips: what you meant?"
   ],
   "answered": true
+ },
+ {
+  "version": "v0.351",
+  "date": "2026-12-06",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.351-malrec-swing.gif",
+  "title": "Round 4 swing: slower strike, never upside down",
+  "note": "Your note: it cracked down too fast and the staff looked upside down for a frame. The strike now has two in-between pictures (the staff comes up over his head, then leans forward high above it) and takes 0.12 s instead of 0.05 s, with a slightly longer beat on the hit. The hit stops at 105 degrees instead of 115, moved forward so its foot clears his hood and the crook still comes down on you. Damage timing is unchanged. Real game, true speed, x5, both sides.",
+  "ask": [
+   "Strike speed now: right, or slower still?",
+   "Does any frame still read upside down?"
+  ]
+ },
+ {
+  "version": "v0.351",
+  "date": "2026-12-06",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.351-malrec-cast-a.gif",
+  "title": "Casting tell A: the eye narrows and burns",
+  "note": "While a cast bar fills, his eye narrows (the top of it goes dark) and the pupil flickers ember gold. The arm wiggle is still there underneath. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
+  "ask": [
+   "Pick a casting tell: A (eye burns), B (hood rim glows) or C (embers from the sleeves)? Or a mix?",
+   "Keep the arm wiggle under it, or drop it?"
+  ]
+ },
+ {
+  "version": "v0.351",
+  "date": "2026-12-06",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.351-malrec-cast-b.gif",
+  "title": "Casting tell B: the hood rim glows",
+  "note": "While a cast bar fills, the gold rim of his hood brightens and pulses, with a white light running round it. Arm wiggle still underneath. Ash Bolt, then Rite of Mending. Real game, true speed, x4."
+ },
+ {
+  "version": "v0.351",
+  "date": "2026-12-06",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.351-malrec-cast-c.gif",
+  "title": "Casting tell C: embers rise from the sleeves",
+  "note": "While a cast bar fills, small gold and orange embers rise out of both sleeve ends and drift up. Arm wiggle still underneath. Ash Bolt, then Rite of Mending. Real game, true speed, x4."
+ },
+ {
+  "version": "v0.351",
+  "date": "2026-12-06",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.351-malrec-death-eye.gif",
+  "title": "Round 4 finale eye: ends on you and holds; darker vein roots",
+  "note": "Your notes: after the summon it looked left again at the Bellringer. Cause: a random glance got picked while the eye was still coming out of the hood and played right after the summon. Now it goes you, Bellringer, Prior, then straight at you and holds about 3 s before it starts glancing around again. The hanging veins now have two darker pixels each running up into the eyeball, so they blend into it. Longer clip so you can see it settle. Real game, true speed, x5.",
+  "ask": [
+   "Eye ends on you and holds: right?",
+   "Darker vein roots: blend in now?"
+  ]
  }
 ]

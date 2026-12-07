@@ -162,8 +162,8 @@ def edit(name, fn, ascii_):
 
 def poses(d):
     P = {'t': swing['t'], 'pal': eyepal(swing['pal'])}
-    for k in ('wind', 'wind2', 'smear', 'hit', 'rec'):
-        P[k] = fix(swing[k], {'wind': 'u', 'wind2': 'u', 'smear': 'd', 'hit': 'd'}.get(k))
+    for k in ('wind', 'wind2', 'smear0', 'smear', 'hit', 'rec'):  # smear0: round 4's extra strike picture
+        P[k] = fix(swing['smear' if k == 'smear0' else k], {'wind': 'u', 'wind2': 'u', 'smear0': 'u', 'smear': 'd', 'hit': 'd'}.get(k))
         # round 3 (owner Dec 6): the staff swings by itself (malrec_staff.SWING); the lantern stays where it hangs
         P[k]['st'] = malrec_staff.turn_about(STILL_ST, *malrec_staff.SWING[k])
         if STILL.get('lp'):

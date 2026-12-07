@@ -514,7 +514,7 @@ const MOB_CAST_IMG={};Object.keys(MOB_CASTS).forEach(k=>{MOB_CAST_IMG[k]={};Obje
 // frame animations where they stood; Malrec's Candle Wake poses join his cast poses.
 Object.keys(BOSS_FX.deaths).forEach(k=>{const D=BOSS_FX.deaths[k];MOB_DEATH_IMG[k]={t:D.t,hold:0,fade:0,f:D.f.map(p=>({im:mk(p.rows,D.pal),ax:p.ax,by:p.by}))}});
 Object.keys(BOSS_FX.casts).forEach(k=>{MOB_CAST_IMG[k]=MOB_CAST_IMG[k]||{};Object.keys(BOSS_FX.casts[k]).forEach(n=>{const C=BOSS_FX.casts[k][n],f=p=>({im:mk(p.rows,C.pal),ax:p.ax,by:p.by});MOB_CAST_IMG[k][n]={h:C.h.map(f),r:C.r.map(f),rt:C.rt}})});
-Object.keys(MOB_POSES).forEach(k=>{if(k==='_deaths')return;const P=MOB_POSES[k],o={t:P.t};['wind','wind2','smear','hit','rec'].forEach(s=>{if(P[s])o[s]={im:mk(P[s].rows,P.pal),ax:P[s].ax,by:P[s].by}});MOB_POSE_IMG[k]=o});
+Object.keys(MOB_POSES).forEach(k=>{if(k==='_deaths')return;const P=MOB_POSES[k],o={t:P.t};['wind','wind2','smear0','smear','hit','rec'].forEach(s=>{if(P[s])o[s]={im:mk(P[s].rows,P.pal),ax:P[s].ax,by:P[s].by}});MOB_POSE_IMG[k]=o});
 // Riding (mounts build, owner OK'd the horse drafts Nov 28; replaces v0.211's first saddle). You sit on the saddled
 // chestnut from js/data/horses.js the way tools/horse_draft.py rider_frame seats you: everything above your legs in
 // the saddle, one leg astride down the horse's near side (one thigh step forward, then straight down) as long as your
@@ -651,7 +651,7 @@ const EYE_SWAP={oldscar:{from:'#c8c4bc',to:'#ff3b30'}};
 function eyeSwapF(im,rows,pal,sw){const p={};for(const k in pal)p[k]=pal[k].toLowerCase()===sw.from?sw.to:pal[k];im.f=mk(rows,p).f}
 Object.keys(EYE_SWAP).forEach(k=>{const sw=EYE_SWAP[k],S=REDO_SPR,P=MOB_POSES[k],D=MOB_POSES._deaths[k],R=ROUND_FX.rend[k];
   if(IMG[k]&&S[k]){eyeSwapF(IMG[k],S[k],REDO_PAL[k],sw);if(S[k+'step']&&IMG[k].steps)eyeSwapF(IMG[k].steps[0],S[k+'step'],REDO_PAL[k],sw)} // both steps share one picture
-  if(P&&MOB_POSE_IMG[k])['wind','wind2','smear','hit','rec'].forEach(s=>{if(P[s])eyeSwapF(MOB_POSE_IMG[k][s].im,P[s].rows,P.pal,sw)});
+  if(P&&MOB_POSE_IMG[k])['wind','wind2','smear0','smear','hit','rec'].forEach(s=>{if(P[s])eyeSwapF(MOB_POSE_IMG[k][s].im,P[s].rows,P.pal,sw)});
   if(D&&MOB_DEATH_IMG[k])D.f.forEach((p,i)=>eyeSwapF(MOB_DEATH_IMG[k].f[i].im,p.rows,D.pal,sw));
   if(R&&MOB_REND_IMG[k])R.f.forEach((p,i)=>eyeSwapF(MOB_REND_IMG[k].f[i].im,p.rows,R.pal,sw))});
 
