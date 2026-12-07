@@ -161,6 +161,20 @@ spawn thornback_boar 11 34 8
 # by the chapel road: the hardest pack
 spawn blight_wolf 11 44 4
 spawn blight_wolf 11 45 5
+# B2 (Dec 6, owner: fill the level gaps, don't grow the wood): three more packs at the top of the band (10-11), so a
+# level 9-10 always has wolves its own level to pull. Open ground, a tile clear of trees and props, off Greyfang's loop.
+# north-east woods, past the hardest pack (11)
+spawn blight_wolf 11 54 4
+spawn blight_wolf 11 55 5
+spawn blight_wolf 11 53 5
+# the blight south of the giant tree (10-11)
+spawn blight_wolf 10-11 28 24
+spawn blight_wolf 10-11 29 25
+spawn blight_wolf 10-11 27 25
+# east of the road, mid-wood (10)
+spawn blight_wolf 10 42 29
+spawn blight_wolf 10 43 30
+spawn blight_wolf 10 42 31
 rare old_scar 59 24
 # secret: the giant tree's hollow
 chest 31 19

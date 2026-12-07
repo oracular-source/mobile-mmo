@@ -41,7 +41,7 @@ def one(job):
         b.close()
     r = r or {'cls': cls, 'runs': []}
     r['gearOn'] = gear; r['secs'] = round(time.time() - t); r['errors'] = errs[:5]
-    print('%-14s gear=%-5s %-10s %4ds  %s' % (cls, gear, json.dumps(forks) if forks else '-', r['secs'], ', '.join('%.1fh L%d malrec=%s' % (x['hours'], x['lvl'], x['malrec']) for x in r['runs'])), flush=True)
+    print('%-14s gear=%-5s %-10s %4ds  %s' % (cls, gear, json.dumps(forks) if forks else '-', r['secs'], ', '.join('%.1fh L%d malrec=%s%s' % (x['hours'], x['lvl'], x['malrec'], ' STUCK' if x.get('stuck') else '') for x in r['runs'])), flush=True)
     return r
 
 with sync_playwright() as p:

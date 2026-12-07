@@ -655,7 +655,7 @@ function allyReach(quiet){if(!allyPicked())return false;const r=allyNow();
   if(dist(player,r)>SHARE.healRange){if(!quiet){log(r.name+' is out of range. Move closer.','#ff8a80');floatText(player.x,player.y-24,'Out of range','#ff8a80')}return false}
   if(typeof sightClear==='function'&&!sightClear(player,r)){if(!quiet)log("You can't see "+r.name+' from here.','#ff8a80');return false}return true}
 function allyToggle(id){const p=peers.get(id);if(!peerHere(p)){player.allyId=null;return}player.allyId=player.allyId===id?null:id;
-  log(player.allyId?'You pick '+p.name+'. Your heals go to them. Tap them again to heal yourself.':'Your heals go to you again.','#9fd8ff')}
+  log(player.allyId?'You pick '+p.name+'. Your heals'+AB.filter(a=>a.ally).map(a=>' and '+a.name).join('')+' go to them. Tap them again to heal yourself.':'Your heals go to you again.','#9fd8ff')}
 // The player nearest a tap, if the tap is on one (js/input.js).
 function peerAt(wx,wy,maxD){let best=null,bd=maxD;peersHere().forEach(p=>{const d=Math.hypot(wx-p.x,wy-(p.y-9));if(d<bd){bd=d;best=p}});return best?{p:best,d:bd}:null}
 // Called from applyAbilityCore: true when the heal went to the picked player.
@@ -668,7 +668,14 @@ function netHotAlly(a,dur,heal){if(!allyPicked())return false;const r=allyNow();
   netTo(r.id,{t:'ho',id:a.id,n:a.name,d:dur,h:heal});burst(r.x,r.y-6,a.col,10,true);log(a.name+' is on '+r.name+' ('+Math.round(dur)+'s).','#7dffa6');return true}
 // Buffs that work as "you and everyone nearby" (EverQuest style): every player close by gets them too.
 // Only buffs that are plain numbers on the player (no pets, stances or shields that need the caster's own class code).
-const GROUP_BUFFS=['bark','clarity','wolf','ward'];
+const GROUP_BUFFS=['bark','ward'];
+// Buffs you put on the one player you picked (ability field ally:1, like a heal): Druid's Thornskin. They carry their
+// number (v: the thorns' damage per hit), worked out on the caster's phone.
+const ALLY_BUFFS=[].concat(...Object.values(CLASSES).map(c=>c.abilities.filter(a=>a.ally&&a.buff).map(a=>a.buff)));
+// Called from applyAbilityCore: true when the buff went to the picked player (or fizzled because they walked off).
+function netBuffPicked(a,dur,val){if(!allyPicked())return false;const r=allyNow();
+  if(!allyReach(true)){log(r.name+' moved out of range. '+a.name+' fizzles.','#ff8a80');return true}
+  netTo(r.id,{t:'bf',k:a.buff,d:dur,n:a.name,v:val||0});burst(r.x,r.y-6,a.col,12,true);log(a.name+' is on '+r.name+durTxt(dur)+'.','#c8b07a');return true}
 function netBuffAlly(a,dur){if(GROUP_BUFFS.indexOf(a.buff)<0)return;const got=[];
   peersHere().forEach(p=>{if(dist(player,p)>SHARE.healRange)return;netTo(p.id,{t:'bf',k:a.buff,d:dur,n:a.name});burst(p.x,p.y-6,a.col,10,true);got.push(p.name)});
   if(got.length)log(a.name+' is on '+got.join(', ')+' too.','#c8b07a')}
@@ -678,8 +685,8 @@ function partyIn(d){if(d.t!=='hl'&&d.t!=='ho'&&d.t!=='bf')return false;if(player
   if(d.t==='ho'){const id='ally_'+(d.f||'')+'_'+(d.id||'hot');player.hots=(player.hots||[]).filter(o=>o.id!==id);
     player.hots.push({id:id,name:String(d.n||'Heal').slice(0,24),t:Math.min(60,+d.d||0),next:2,heal:Math.max(0,Math.min(9999,+d.h||0)),holy:0,holyAll:0});
     log(who+"'s "+(d.n||'heal')+' is on you ('+Math.round(+d.d||0)+'s).','#7dffa6');return true}
-  if(GROUP_BUFFS.indexOf(d.k)<0)return true;const dur=Math.max(0,Math.min(99999,+d.d||0));
-  player.buffs[d.k]=Math.max(player.buffs[d.k]||0,dur);burst(player.x,player.y-6,'#c8b07a',10,true);log(who+"'s "+String(d.n||'buff')+' is on you'+(dur<100?' ('+Math.round(dur)+'s)':'')+'.','#c8b07a');return true}
+  const ally=ALLY_BUFFS.indexOf(d.k)>=0;if(GROUP_BUFFS.indexOf(d.k)<0&&!ally)return true;const dur=Math.max(0,Math.min(99999,+d.d||0));
+  player.buffs[d.k]=Math.max(player.buffs[d.k]||0,dur);if(ally){player.bval=player.bval||{};player.bval[d.k]=Math.max(0,Math.min(999,+d.v||0))}burst(player.x,player.y-6,'#c8b07a',10,true);log(who+"'s "+String(d.n||'buff')+' is on you'+(dur<100?' ('+Math.round(dur)+'s)':'')+'.','#c8b07a');return true}
 
 /* ==========================================================================================================
    CHARM ON SHARED MONSTERS (v0.200): the host hands the monster to the player who charmed it. It leaves the host's world

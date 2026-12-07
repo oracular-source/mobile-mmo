@@ -113,14 +113,14 @@ const fightRegen=L=>C.mana?1.1*(C.mana[0]+C.mana[1]*L)/(C.mana[0]+C.mana[1]):0;
 const wisRegen=()=>1+stat('wis')*STATS.wisRegen;
 const GCD=1.5, PSPEED=34;
 // What the self buffs do (shared by the fight code and the spell detail card, js/spellinfo.js). bark/stance: share of a hit
-// you still take; clarity: mana regen x; sprint/wolf: run speed x (wolf only out of fights); ward: +AC and max health x;
+// you still take; sprint: run speed x; ward: +AC and max health x;
 // hide: sneak speed x.
-const BUFFX={bark:0.75,stance:0.5,clarity:1.5,sprint:1.5,wolf:1.3,wardAC:8,wardHP:1.1,hide:0.7,travel:1.6,travelFight:1.35}; // travel: Song of Travel, out of / in a fight
+const BUFFX={bark:0.75,stance:0.5,sprint:1.5,wardAC:8,wardHP:1.1,hide:0.7,travel:1.6,travelFight:1.35}; // travel: Song of Travel, out of / in a fight
 // Rogue: Hide lets you sneak at 70% speed; Sprint is +50%.
 // Chill (Wizard's Frost Bolt) only slows mobs; nothing slows you yet.
 // Shaman's Spirit of the Wolf +30%; the Bard's Song of Travel +60% (they don't add up: the faster one counts).
 const MOUNT_X=1.6; // riding speed (v0.211, owner's draft: 1.6x walking): the DEV mount and the first horse (M1). Later mounts each a little faster.
-const pSpeed=()=>PSPEED*(riding()?MOUNT_X:1)*(player.mireT>0?MIRE_SLOW:1)*(player.tollT>0?player.tollX:1)*(player.buffs.hide>0?BUFFX.hide:1)*(player.buffs.sprint>0?BUFFX.sprint:1)*Math.max(player.buffs.wolf>0&&!inCombat()?BUFFX.wolf:1,songKind('speed')?(inCombat()?BUFFX.travelFight:BUFFX.travel):1); // Spirit of the Wolf is a travel spell: no speed while anything is fighting (owner, v0.24). Song of Travel: 1.6x out of fights, 1.35x while anything fights you (owner, v0.76: still kites, not risk-free; below about 1.33x the Bard can't get out of a boss bolt's range in time and can't solo the King at all)
+const pSpeed=()=>PSPEED*(riding()?MOUNT_X:1)*(player.mireT>0?MIRE_SLOW:1)*(player.tollT>0?player.tollX:1)*(player.buffs.hide>0?BUFFX.hide:1)*(player.buffs.sprint>0?BUFFX.sprint:1)*(songKind('speed')?(inCombat()?BUFFX.travelFight:BUFFX.travel):1); // (Spirit of the Wolf, the other speed buff here, was cut in B2, Dec 6.) Song of Travel: 1.6x out of fights, 1.35x while anything fights you (owner, v0.76: still kites, not risk-free; below about 1.33x the Bard can't get out of a boss bolt's range in time and can't solo the King at all)
 
 /* ---------- Saved progress, settings and loadout ---------- */
 // Storage itself (store.get / store.set, save version, upgrades) lives in js/save.js.

@@ -1113,6 +1113,8 @@ function drawFolk(e){const d=TOWNSFOLK[e.folk],im=folkFrames(e.folk);let t=((tim
 /* ---------- HUD ---------- */
 // Buff bar names and colours come from the abilities that give them (plus a few that aren't on every class).
 const BUFFS={sprint:{short:'Sprint',name:'Sprint',col:'#7dbbd0',icon:'speed'},laststand:{short:'Last Stand',name:'Last Stand',col:'#ffd27a',icon:'heart'}};AB.forEach(a=>{if(a.buff)BUFFS[a.buff]={short:a.short,name:a.name,col:a.col,icon:a.icon}});
+// Buffs another player's class puts on you (Barkskin, Spirit Ward, Thornskin) get their own name and icon too, not their id.
+Object.values(CLASSES).forEach(c=>c.abilities.forEach(a=>{if(a.buff&&!BUFFS[a.buff])BUFFS[a.buff]={short:a.short,name:a.name,col:a.col,icon:a.icon}}));
 // Buff and debuff icons with timers (UI breakdown 18, option B): one row of spell icons; a dark shade fills down from the top
 // as the effect runs out, a number shows only under 10s, and the edge blinks red in the last 3s. The longest time each effect
 // has had since it was last put up is its "full" time (a refresh starts it again). The row is rebuilt only when the set of

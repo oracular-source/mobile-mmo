@@ -6,94 +6,109 @@
 // every level). Owner picked half: mana matters up high, but never feels as tight as level 1. Gear's WIS isn't counted
 // in the growth, so INT/WIS gear makes the bar roomier.
 const MANA_GROW=0.5;
-// Stats pass (owner, Nov 28): every stat has one job. STA health, STR melee and bow damage, DEX crit chance, INT spell /
-// heal / pet power, WIS mana bar and in-fight mana regen, AC softens hits. Crits: every direct hit and heal you make can
-// crit for CRIT.x. Base chance by role, kept close together on purpose (owner: a big spread would be bad long term).
+// Mana by role (owner, Dec 6, card B2): seconds of nonstop casting of the main spell until empty, standing in a fight, no
+// gear: nukers (Wizard Frost Bolt, Magician Elemental Lash) ~45 s, controllers/healers ~60 s (Druid Thornlash, Enchanter
+// Mind Lash, Cleric Minor Heal + Renew, Shaman Minor Healing + Sicken: their spells all have cooldowns, so the pair they
+// use most), Necromancer Lifetap ~75 s, at levels 5, 10 and 15. Set mostly by the main spell's cost (fractional costs are
+// fine: the bar shows them rounded). Pure casters share one bar ([48,12]); the Necro's is flatter ([59,10]). Flattening
+// the others was tried and dropped: in-fight regen grows with the bar's growth, so a flatter bar lost the Druid and Wizard
+// their Malrec fights. Time still creeps up a little with level (costs grow at half the bar's pace). Hybrids untouched.
 const STATS={str:0.02,int:0.03,pet:0.03,wisMana:5,wisRegen:0.03,dex:0.005,sta:3};
 const CRIT={x:1.5,base:0.05,cls:{rogue:0.07,wizard:0.07,warrior:0.04,paladin:0.04,shadowknight:0.04}};
 // Classes. Every ability has a "kind" that says what it does; numbers are [base, per level].
 // cast: seconds standing still (0 = instant, usable while moving). cd: [start, floor, seconds shaved per level].
 // dur: [seconds, extra seconds per level after learning it]. Spells grow a little stronger every level.
 const CLASSES={
-  druid:{name:'Druid',role:'Caster',solo:'Steady',blurb:'Nature caster. Kites with snares, roots and rot.',sprite:'druid',hp:[40,12],mana:[40,10],ac:0,regen:1,desc:'Nature caster. Kites with snares, roots and rot.',
-    loadout:['thorn','mend','snare','rot','root','bark'],abilities:[
-    {id:'thorn',icon:'thorn',name:'Thornlash',short:'Thorn',lvl:1,mana:5,cast:0,cd:null,range:80,col:'#7dbb4a',tgt:1,tag:'Nuke',kind:'nuke',dmg:[8,3],beam:'#9be37a'},
-    {id:'mend',icon:'heal',name:'Mending Touch',short:'Mend',lvl:1,mana:9,cd:[8,4,0.5],cast:1.2,col:'#7dffa6',tgt:0,tag:'Heal',kind:'heal',heal:[15,6]},
-    {id:'snare',icon:'boot',name:'Tanglefoot',short:'Tangle',lvl:3,mana:6,cd:[18,10,1],cast:0,range:80,col:'#5f9ea0',tgt:1,tag:'Snare',kind:'snare',dur:[24,1]},
-    {id:'rot',icon:'drip',name:'Creeping Rot',short:'Rot',lvl:2,mana:8,cd:[12,6,0.75],cast:0,range:80,col:'#6aa84f',tgt:1,tag:'DoT',kind:'dot',dmg:[3,1.6],dur:[18,0.5]},
-    {id:'root',icon:'roots',name:'Rootgrip',short:'Root',lvl:6,mana:7,cd:[24,12,1.5],cast:0.6,range:80,col:'#9b7b3a',tgt:1,tag:'Root',kind:'root',dur:[12,0.5]},
-    {id:'bark',icon:'shield',name:'Barkskin',short:'Bark',lvl:8,mana:10,cd:[30,15,1.5],cast:0,col:'#a07850',tgt:0,tag:'Armor',kind:'buff',buff:'bark',dur:[120,0]}]},
+  druid:{name:'Druid',role:'Caster',solo:'Steady',blurb:'Nature caster. Kites with snares, roots and rot.',sprite:'druid',hp:[40,12],mana:[48,12],ac:0,regen:1,desc:'Nature caster. Kites with snares, roots and rot.',
+    loadout:['thorn','mend','snare','rot','thornskin','root','starfire','bark'],abilities:[
+    {id:'thorn',icon:'thorn',name:'Thornlash',short:'Thorn',lvl:1,mana:4.5,cast:0,cd:null,range:80,col:'#7dbb4a',tgt:1,tag:'Nuke',kind:'nuke',dmg:[8,3],beam:'#9be37a'},
+    {id:'mend',icon:'heal',name:'Mending Touch',short:'Mend',lvl:3,mana:9,cd:[8,4,0.5],cast:1.2,col:'#7dffa6',tgt:0,tag:'Heal',kind:'heal',heal:[15,6]},
+    {id:'snare',icon:'boot',name:'Tanglefoot',short:'Tangle',lvl:1,mana:6,cd:[18,10,1],cast:0,range:80,col:'#5f9ea0',tgt:1,tag:'Snare',kind:'snare',dur:[24,1]},
+    {id:'rot',icon:'drip',name:'Creeping Rot',short:'Rot',lvl:5,mana:8,cd:[12,6,0.75],cast:0,range:80,col:'#6aa84f',tgt:1,tag:'DoT',kind:'dot',dmg:[3,1.6],dur:[18,0.5]},
+    {id:'root',icon:'roots',name:'Rootgrip',short:'Root',lvl:7,mana:7,cd:[24,12,1.5],cast:0.6,range:80,col:'#9b7b3a',tgt:1,tag:'Root',kind:'root',dur:[12,0.5]},
+    {id:'bark',icon:'shield',name:'Barkskin',short:'Bark',lvl:8,mana:10,cd:[30,15,1.5],cast:0,col:'#a07850',tgt:0,tag:'Armor',kind:'buff',buff:'bark',dur:[120,0]},
+    // B2 kit (owner, Dec 6). Thornskin: a damage shield like Flame Shield, but ally:1 puts it on the player you picked in a
+    // group (like a heal). Starfire: the root-then-land-it nuke: ~2.2x a Thornlash for 2x the mana, ~1.3x its damage per
+    // second of casting, but 2.5 s standing still (a hit can push the cast off), so you root the mob first.
+    {id:'thornskin',icon:'aura',name:'Thornskin',short:'Thrnskn',lvl:11,mana:10,cast:1,cd:[6,6,0],col:'#8fbf5a',tgt:0,tag:'Damage shield (you or an ally)',kind:'buff',buff:'thornskin',dur:[120,0],val:[1.6,0.65],ally:1},
+    {id:'starfire',icon:'nova',name:'Starfire',short:'Starfr',lvl:9,mana:10,cast:2.5,cd:[8,5,0.25],range:80,col:'#bfd8ff',tgt:1,tag:'Slow big nuke',kind:'nuke',dmg:[18,6.6],beam:'#dfe8ff'}]},
   warrior:{name:'Warrior',role:'Tank',solo:'Hard',blurb:'Hardest class to kill. No mana, skills on cooldowns; best with a group.',sprite:'warrior',hp:[60,16],mana:null,ac:12,regen:1.5,holdLine:0.2,holdMax:3,lastStand:{dr:0.75,dur:5},desc:'Armored tank. No mana; skills on cooldowns. Hold the Line: takes 20% less damage for each mob on you (up to 3). Last Stand: once a fight, a killing blow leaves you at 1 HP and you can\'t die for 5s (damage cut by 75%). Hardest class to kill.',
-    loadout:['strike','bandage','bash','ham','stance','cleave'],abilities:[
+    loadout:['strike','bandage','bash','ham','wtaunt','stance','cleave','throw'],abilities:[
     {id:'strike',icon:'sword',name:'Strike',short:'Strike',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#cfd6e0',tgt:1,tag:'Melee',kind:'nuke',dmg:[7,3],melee:1},
-    {id:'bandage',icon:'heal',name:'Bandage',short:'Bandage',lvl:1,mana:0,cast:2,cd:[20,12,1],col:'#e8e2cf',tgt:0,tag:'Heal',kind:'heal',heal:[12,5],melee:1},
-    {id:'throw',icon:'rock',name:'Throw Stone',short:'Throw',lvl:1,mana:0,cast:0,cd:[6,4,0.25],range:80,col:'#8d8692',tgt:1,tag:'Pull',kind:'nuke',dmg:[3,1],melee:1,beam:'#cfc8b2'},
-    {id:'bash',icon:'star',name:'Shield Bash',short:'Bash',lvl:2,mana:0,cast:0,cd:[12,8,0.5],range:18,col:'#6a82b0',tgt:1,tag:'Stun',kind:'stun',dmg:[4,1],dur:[2,0.1],melee:1},
-    {id:'ham',icon:'boot',name:'Hamstring',short:'Hamstr',lvl:3,mana:0,cast:0,cd:[18,10,1],range:18,col:'#a3252f',tgt:1,tag:'Snare',kind:'snare',dur:[16,1],melee:1},
-    {id:'stance',icon:'shield',name:'Defensive Stance',short:'Stance',lvl:6,mana:0,cast:0,cd:[45,30,1.5],col:'#c9a227',tgt:0,tag:'Defense',kind:'buff',buff:'stance',dur:[10,0.5]},
-    {id:'cleave',icon:'arc',name:'Cleave',short:'Cleave',lvl:8,mana:0,cast:0,cd:[10,6,0.5],col:'#ffb37a',tgt:0,tag:'Area',kind:'cleave',dmg:[6,2.5],radius:24,melee:1}]},
+    {id:'bandage',icon:'heal',name:'Bandage',short:'Bandage',lvl:3,mana:0,cast:2,cd:[20,12,1],col:'#e8e2cf',tgt:0,tag:'Heal',kind:'heal',heal:[12,5],melee:1},
+    {id:'throw',icon:'rock',name:'Throw Stone',short:'Throw',lvl:8,mana:0,cast:0,cd:[6,4,0.25],range:80,col:'#8d8692',tgt:1,tag:'Pull',kind:'nuke',dmg:[3,1],melee:1,beam:'#cfc8b2'},
+    {id:'bash',icon:'star',name:'Shield Bash',short:'Bash',lvl:1,mana:0,cast:0,cd:[12,8,0.5],range:18,col:'#6a82b0',tgt:1,tag:'Stun',kind:'stun',dmg:[4,1],dur:[2,0.1],melee:1},
+    {id:'ham',icon:'boot',name:'Hamstring',short:'Hamstr',lvl:5,mana:0,cast:0,cd:[18,10,1],range:18,col:'#a3252f',tgt:1,tag:'Snare',kind:'snare',dur:[16,1],melee:1},
+    {id:'stance',icon:'shield',name:'Defensive Stance',short:'Stance',lvl:7,mana:0,cast:0,cd:[45,30,1.5],col:'#c9a227',tgt:0,tag:'Defense',kind:'buff',buff:'stance',dur:[10,0.5]},
+    {id:'cleave',icon:'arc',name:'Cleave',short:'Cleave',lvl:9,mana:0,cast:0,cd:[10,6,0.5],col:'#ffb37a',tgt:0,tag:'Area',kind:'cleave',dmg:[6,2.5],radius:24,melee:1},
+    // B2 kit (owner, Dec 6): pull a mob off an ally. The Paladin's taunt kind (threat set above everyone else's, plus 40).
+    {id:'wtaunt',icon:'taunt',name:'Taunt',short:'Taunt',lvl:11,mana:0,cast:0,cd:[8,6,0.2],range:40,col:'#ffb37a',tgt:1,tag:'Taunt',kind:'taunt',melee:1}]},
   rogue:{name:'Rogue',role:'Melee',solo:'Hard',blurb:'Huge Backstab from Hide, Evade to drop aggro. No heal: best with a tank.',sprite:'rogue',hp:[50,15],mana:null,ac:8,regen:1.2,dodge:0.25,desc:'Sneaky melee damage. Open from Hide with a huge Backstab, hit hard from behind, Evade to drop aggro. Dodges a quarter of melee hits, but has no heal: best with a tank.',
     loadout:['stab','backstab','hide','gouge','evade','rend','knife','sprint'],abilities:[
     {id:'stab',icon:'dagger',name:'Stab',short:'Stab',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#d8dde6',tgt:1,tag:'Melee',kind:'nuke',dmg:[3.5,1.4],hits:2,beat:[0.06,0.48],melee:1,swap2:1}, // two real hits at half damage each, same total (owner OK'd the v0.237 double stab, Nov 29); each rolls its own damage and crit; beat = seconds from the press to each dagger's landing, the jab and down-stab frames of poseHits('rogue','dbl') (owner, v0.241: numbers land exactly on the frames)
     {id:'backstab',icon:'backstab',name:'Backstab',short:'Backst',lvl:1,mana:0,cast:0,cd:[10,6,0.4],range:18,col:'#e05a5a',tgt:1,tag:'Backstab',kind:'backstab',dmg:[10,6],melee:1},
-    {id:'hide',icon:'hood',name:'Hide',short:'Hide',lvl:1,mana:0,cast:0,cd:[6,3,0.3],col:'#6b6f80',tgt:0,tag:'Stealth',kind:'stealth',melee:1},
-    {id:'knife',icon:'knife',name:'Throwing Knife',short:'Knife',lvl:1,mana:0,cast:0,cd:[6,4,0.25],range:80,col:'#9aa3b0',tgt:1,tag:'Pull',kind:'nuke',dmg:[3,1.2],melee:1,beam:'#d8dde6',bounce:{n:2,r:48,x:0.6}},
-    {id:'gouge',icon:'star',name:'Gouge',short:'Gouge',lvl:2,mana:0,cast:0,cd:[10,6,0.5],range:18,col:'#c9a227',tgt:1,tag:'Stun',kind:'stun',dmg:[3,1],dur:[3.5,0.1],melee:1},
-    {id:'rend',icon:'drip',name:'Rend',short:'Rend',lvl:3,mana:0,cast:0,cd:[12,6,0.6],range:18,col:'#a3252f',tgt:1,tag:'Bleed',kind:'dot',dmg:[4,2],dur:[15,0.5],melee:1},
-    {id:'evade',icon:'blur',name:'Evade',short:'Evade',lvl:5,mana:0,cast:0,cd:[30,18,1.2],col:'#8d8692',tgt:0,tag:'Drop aggro',kind:'evade',dur:[3,0.15],melee:1,brawl:1},
-    {id:'sprint',icon:'speed',name:'Sprint',short:'Sprint',lvl:7,mana:0,cast:0,cd:[40,25,1.5],col:'#7dbbd0',tgt:0,tag:'Speed',kind:'buff',buff:'sprint',dur:[8,0.3],melee:1}]},
-  necro:{name:'Necromancer',role:'Pet',solo:'Easy',blurb:'Undead pet tanks while you lifetap, plague and fear.',sprite:'necro',hp:[36,11],mana:[44,11],ac:0,regen:1,caster:1,desc:'Dark caster with an undead pet that tanks for you. Lifetaps, plague, fear and feign death.',
-    loadout:['tap','plague','dread','raise','feign','mendb'],abilities:[
-    {id:'tap',icon:'tap',name:'Lifetap',short:'Tap',lvl:1,mana:6,cast:0,cd:null,range:80,col:'#b48cff',tgt:1,tag:'Lifetap',kind:'lifetap',dmg:[6,2.4],beam:'#b48cff'},
-    {id:'raise',icon:'skull',name:'Raise Bones',short:'Raise',lvl:4,mana:15,cast:3,cd:[30,15,1.5],col:'#cfc8b2',tgt:0,tag:'Pet',kind:'pet'},
+    {id:'hide',icon:'hood',name:'Hide',short:'Hide',lvl:3,mana:0,cast:0,cd:[6,3,0.3],col:'#6b6f80',tgt:0,tag:'Stealth',kind:'stealth',melee:1},
+    {id:'knife',icon:'knife',name:'Throwing Knife',short:'Knife',lvl:5,mana:0,cast:0,cd:[6,4,0.25],range:80,col:'#9aa3b0',tgt:1,tag:'Pull',kind:'nuke',dmg:[3,1.2],melee:1,beam:'#d8dde6',bounce:{n:2,r:48,x:0.6}},
+    {id:'gouge',icon:'star',name:'Gouge',short:'Gouge',lvl:8,mana:0,cast:0,cd:[10,6,0.5],range:18,col:'#c9a227',tgt:1,tag:'Stun',kind:'stun',dmg:[3,1],dur:[3.5,0.1],melee:1},
+    {id:'rend',icon:'drip',name:'Rend',short:'Rend',lvl:9,mana:0,cast:0,cd:[12,6,0.6],range:18,col:'#a3252f',tgt:1,tag:'Bleed',kind:'dot',dmg:[4,2],dur:[15,0.5],melee:1},
+    {id:'evade',icon:'blur',name:'Evade',short:'Evade',lvl:7,mana:0,cast:0,cd:[30,18,1.2],col:'#8d8692',tgt:0,tag:'Drop aggro',kind:'evade',dur:[3,0.15],melee:1,brawl:1},
+    {id:'sprint',icon:'speed',name:'Sprint',short:'Sprint',lvl:11,mana:0,cast:0,cd:[40,25,1.5],col:'#7dbbd0',tgt:0,tag:'Speed',kind:'buff',buff:'sprint',dur:[8,0.3],melee:1}]},
+  necro:{name:'Necromancer',role:'Pet',solo:'Easy',blurb:'Undead pet tanks while you lifetap, plague and fear.',sprite:'necro',hp:[36,11],mana:[59,10],ac:0,regen:1,caster:1,desc:'Dark caster with an undead pet that tanks for you. Lifetaps, plague, fear and feign death.',
+    loadout:['tap','plague','dread','raise','cdark','feign','bones','mendb'],abilities:[
+    {id:'tap',icon:'tap',name:'Lifetap',short:'Tap',lvl:1,mana:4.25,cast:0,cd:null,range:80,col:'#b48cff',tgt:1,tag:'Lifetap',kind:'lifetap',dmg:[6,2.4],beam:'#b48cff'},
+    {id:'raise',icon:'skull',name:'Raise Bones',short:'Raise',lvl:3,mana:15,cast:3,cd:[30,15,1.5],col:'#cfc8b2',tgt:0,tag:'Pet',kind:'pet'},
     {id:'plague',icon:'drip',name:'Siphon Plague',short:'Plague',lvl:1,mana:9,cast:0,cd:[10,5,0.5],range:80,col:'#7a9a3a',tgt:1,tag:'DoT',kind:'dot',dmg:[4,2],dur:[18,0.5]},
-    {id:'dread',icon:'ghost',name:'Dread',short:'Dread',lvl:3,mana:8,cast:0,cd:[20,12,0.8],range:80,col:'#6a4fa3',tgt:1,tag:'Fear',kind:'fear',dur:[6,0.3]},
-    {id:'feign',icon:'tomb',name:'Feign Death',short:'Feign',lvl:6,mana:5,cast:0,cd:[60,35,2.5],col:'#9a9a9a',tgt:0,tag:'Escape',kind:'feign'},
-    {id:'mendb',icon:'bonemend',name:'Mend Bones',short:'MendB',lvl:8,mana:10,cast:1,cd:[10,6,0.4],col:'#e8e2cf',tgt:0,tag:'Pet heal',kind:'petheal',heal:[20,8]}]},
+    {id:'dread',icon:'ghost',name:'Dread',short:'Dread',lvl:7,mana:8,cast:0,cd:[20,12,0.8],range:80,col:'#6a4fa3',tgt:1,tag:'Fear',kind:'fear',dur:[6,0.3]},
+    {id:'feign',icon:'tomb',name:'Feign Death',short:'Feign',lvl:9,mana:5,cast:0,cd:[60,35,2.5],col:'#9a9a9a',tgt:0,tag:'Escape',kind:'feign'},
+    {id:'mendb',icon:'bonemend',name:'Mend Bones',short:'MendB',lvl:5,mana:10,cast:1,cd:[10,6,0.4],col:'#e8e2cf',tgt:0,tag:'Pet heal',kind:'petheal',heal:[20,8]},
+    // B2 kit (owner, Dec 6). Clinging Darkness: a snare that also ticks (dot: damage per tick, grows from level 0 like
+    // Plague's; lasts as long as the snare). Weaker than Plague as a DoT, but it keeps a loose mob off you.
+    // Bone Shield: soakHits hits each have up to soakEach taken off before they reach you (then the bones are gone).
+    {id:'cdark',icon:'ghost',name:'Clinging Darkness',short:'Cling',lvl:8,mana:9,cast:0,cd:[12,8,0.4],range:80,col:'#6a5aa8',tgt:1,tag:'Snare + DoT',kind:'snare',dur:[18,0.5],dot:[2.5,1.2]},
+    {id:'bones',icon:'skull',name:'Bone Shield',short:'BoneSh',lvl:11,mana:10,cast:0,cd:[20,12,0.6],col:'#e8e2cf',tgt:0,tag:'Soaks the next 3 hits',kind:'buff',buff:'bones',dur:[30,0],soakHits:3,soakEach:[10,3]}]},
   // ---- Batch 1 (v0.17). New ability fields: undead (x damage vs undead), undeadOnly, holy (share of a heal that burns
   // nearby undead), hpCost (share of your max health), chill, shatter, aslow (slows attacks too), full (full heal),
   // pet:{...} (which pet a summon makes), and area kinds that can stun, root or heal per mob hit.
   cleric:{name:'Cleric',role:'Healer',solo:'Steady',blurb:'Healer with a hammer. Slow kills, almost never dies; heals burn undead.',hp:[44,13],mana:[44,11],ac:6,regen:1,gear:['cleric'],desc:'Healer with a hammer. Slow kills, almost never dies. Every heal also burns nearby undead. Solo: slow but safe.',
     loadout:['smite','mheal','renew','hlight','daze','turn','gheal','aura'],abilities:[
     {id:'smite',icon:'hammer',name:'Smite',short:'Smite',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#e8e2cf',tgt:1,tag:'Melee',kind:'nuke',dmg:[6.5,3],melee:1},
-    {id:'mheal',icon:'heal',name:'Minor Heal',short:'Heal',lvl:1,mana:8,cast:1.5,cd:[5,2,0.4],col:'#ffe9a8',tgt:0,tag:'Heal',kind:'heal',heal:[16,7],holy:0.6},
-    {id:'renew',icon:'renew',name:'Renew',short:'Renew',lvl:2,mana:10,cast:0,cd:[14,8,0.5],col:'#fff3c4',tgt:0,tag:'Heal over time',kind:'hot',heal:[4,1.8],dur:[12,0],holy:0.6},
+    {id:'mheal',icon:'heal',name:'Minor Heal',short:'Heal',lvl:1,mana:7.5,cast:1.5,cd:[5,2,0.4],col:'#ffe9a8',tgt:0,tag:'Heal',kind:'heal',heal:[16,7],holy:0.6},
+    {id:'renew',icon:'renew',name:'Renew',short:'Renew',lvl:5,mana:9,cast:0,cd:[14,8,0.5],col:'#fff3c4',tgt:0,tag:'Heal over time',kind:'hot',heal:[4,1.8],dur:[12,0],holy:0.6},
     {id:'hlight',icon:'holy',name:'Holy Light',short:'Light',lvl:3,mana:6,cast:0,cd:[6,4,0.25],range:80,col:'#ffe9a8',tgt:1,tag:'Nuke',kind:'nuke',dmg:[6,2.4],undead:2,beam:'#ffe9a8'},
-    {id:'daze',icon:'star',name:'Daze',short:'Daze',lvl:4,mana:0,cast:0,cd:[14,9,0.5],range:18,col:'#c9a227',tgt:1,tag:'Stun',kind:'stun',dmg:[3,1],dur:[1.8,0.1],melee:1},
-    {id:'turn',icon:'ghost',name:'Turn Undead',short:'Turn',lvl:5,mana:8,cast:0,cd:[20,12,0.8],range:80,col:'#fff3c4',tgt:1,tag:'Fear',kind:'fear',dur:[6,0.3]} /* works on any mob since v0.239 (owner, Nov 29; was undead only) */,
-    {id:'gheal',icon:'bigheal',name:'Greater Heal',short:'GHeal',lvl:6,mana:22,cast:2.5,cd:[12,8,0.5],col:'#fff3c4',tgt:0,tag:'Big heal',kind:'heal',heal:[40,12],holy:0.6},
-    {id:'aura',icon:'aura',name:'Divine Aura',short:'Aura',lvl:8,mana:10,cast:0,cd:[120,90,3],col:'#ffd27a',tgt:0,tag:'Immune',kind:'buff',buff:'aura',dur:[4,0]}]},
+    {id:'daze',icon:'star',name:'Daze',short:'Daze',lvl:7,mana:0,cast:0,cd:[14,9,0.5],range:18,col:'#c9a227',tgt:1,tag:'Stun',kind:'stun',dmg:[3,1],dur:[1.8,0.1],melee:1},
+    {id:'turn',icon:'ghost',name:'Turn Undead',short:'Turn',lvl:9,mana:8,cast:0,cd:[20,12,0.8],range:80,col:'#fff3c4',tgt:1,tag:'Fear',kind:'fear',dur:[6,0.3]} /* works on any mob since v0.239 (owner, Nov 29; was undead only) */,
+    {id:'gheal',icon:'bigheal',name:'Greater Heal',short:'GHeal',lvl:8,mana:22,cast:2.5,cd:[12,8,0.5],col:'#fff3c4',tgt:0,tag:'Big heal',kind:'heal',heal:[40,12],holy:0.6},
+    {id:'aura',icon:'aura',name:'Divine Aura',short:'Aura',lvl:11,mana:10,cast:0,cd:[120,90,3],col:'#ffd27a',tgt:0,tag:'Immune',kind:'buff',buff:'aura',dur:[4,0]}]},
   enchanter:{name:'Enchanter',role:'CC',solo:'Steady',blurb:'Puts extra mobs to sleep and slows the one you fight. Keep control.',hp:[34,9],mana:[48,12],ac:0,regen:1,caster:1,desc:'Crowd control. Puts extra mobs to sleep, slows the one you fight, and lets a floating sword or a charmed mob do the hitting. Solo: fine if you keep control.',
     loadout:['mlash','mrot','mez','blade','slow','charm','flash','phantasm'],abilities:[
-    {id:'mlash',icon:'mind',name:'Mind Lash',short:'Lash',lvl:1,mana:3,cast:0,cd:null,range:80,col:'#e0c3ff',tgt:1,tag:'Nuke',kind:'nuke',dmg:[5.5,2.3],beam:'#e0c3ff'},
-    {id:'mrot',icon:'drip',name:'Mind Rot',short:'Rot',lvl:1,mana:6,cast:0,cd:[8,5,0.4],range:80,col:'#c8a0ff',tgt:1,tag:'DoT',kind:'dot',dmg:[5,2.5],dur:[12,0.5]},
+    {id:'mlash',icon:'mind',name:'Mind Lash',short:'Lash',lvl:1,mana:4.5,cast:0,cd:null,range:80,col:'#e0c3ff',tgt:1,tag:'Nuke',kind:'nuke',dmg:[5.5,2.3],beam:'#e0c3ff'},
+    {id:'mrot',icon:'drip',name:'Mind Rot',short:'Rot',lvl:7,mana:6,cast:0,cd:[8,5,0.4],range:80,col:'#c8a0ff',tgt:1,tag:'DoT',kind:'dot',dmg:[4.5,2.1],dur:[12,0.5]/* was [5,2.5]; with the sword [3.5,1.75]->[3,1.5]: after the B2 pull fix the Zone 1 climb ran 3.2 h, fastest of all (median ~4.2) */},
     {id:'mez',icon:'mez',name:'Mesmerize',short:'Mez',lvl:1,mana:8,cast:0,cd:[6,4,0.2],range:80,col:'#e0c3ff',tgt:1,tag:'Sleep',kind:'mez',dur:[18,0.3]},
-    {id:'blade',icon:'sword',name:'Animate Blade',short:'Blade',lvl:2,mana:14,cast:2,cd:[20,10,1],col:'#cfd6e0',tgt:0,tag:'Pet',kind:'pet',pet:{name:'floating sword',img:'blade',hp:[16,6],dmg:[3.5,1.75],ac:2,life:120,atk:1.5}},
-    {id:'slow',icon:'boot',name:'Slow Mind',short:'Slow',lvl:3,mana:7,cast:0,cd:[14,8,0.5],range:80,col:'#9fb8e0',tgt:1,tag:'Slow',kind:'snare',dur:[20,1],aslow:1},
-    {id:'clarity',icon:'mana',name:'Clarity',short:'Clarity',lvl:4,mana:10,cast:1,cd:[10,10,0],col:'#7dbbff',tgt:0,tag:'Mana regen',kind:'buff',buff:'clarity',dur:[99999,0]},
-    {id:'charm',icon:'heart',name:'Charm',short:'Charm',lvl:5,mana:15,cast:1,cd:[40,25,1.5],range:60,col:'#ff9de2',tgt:1,tag:'Charm',kind:'charm',dur:[24,1.5]},
-    {id:'flash',icon:'flash',name:'Color Flash',short:'Flash',lvl:7,mana:12,cast:0,cd:[30,20,1],col:'#ffffff',tgt:0,tag:'Area stun',kind:'cleave',radius:30,stun:[3,0.1]},
-    {id:'phantasm',icon:'mask',name:'Phantasm',short:'Phantm',lvl:8,mana:12,cast:0,cd:[45,30,1.5],col:'#c8a0ff',tgt:0,tag:'Decoy',kind:'decoy',dur:[5,0.2]}]},
+    {id:'blade',icon:'sword',name:'Animate Blade',short:'Blade',lvl:3,mana:14,cast:2,cd:[20,10,1],col:'#cfd6e0',tgt:0,tag:'Pet',kind:'pet',pet:{name:'floating sword',img:'blade',hp:[16,6],dmg:[3,1.5],ac:2,life:120,atk:1.5}},
+    {id:'slow',icon:'boot',name:'Slow Mind',short:'Slow',lvl:5,mana:7,cast:0,cd:[14,8,0.5],range:80,col:'#9fb8e0',tgt:1,tag:'Slow',kind:'snare',dur:[20,1],aslow:1},
+    {id:'charm',icon:'heart',name:'Charm',short:'Charm',lvl:8,mana:15,cast:1,cd:[40,25,1.5],range:60,col:'#ff9de2',tgt:1,tag:'Charm',kind:'charm',dur:[24,1.5]},
+    {id:'flash',icon:'flash',name:'Color Flash',short:'Flash',lvl:9,mana:12,cast:0,cd:[30,20,1],col:'#ffffff',tgt:0,tag:'Area stun',kind:'cleave',radius:30,stun:[3,0.1]},
+    {id:'phantasm',icon:'mask',name:'Phantasm',short:'Phantm',lvl:11,mana:12,cast:0,cd:[45,30,1.5],col:'#c8a0ff',tgt:0,tag:'Decoy',kind:'decoy',dur:[5,0.2]}]},
   paladin:{name:'Paladin',role:'Tank',solo:'Steady',blurb:'Holy tank. Heals, stuns and holy ground. Strong in the crypt.',hp:[54,15],mana:[24,6],ac:10,regen:1.3,gear:['warrior','knight'],desc:'Holy tank. Heals, stuns, and lays holy ground that heals you and burns the undead. Very strong in the crypt. Solo: steady.',
     loadout:['pstrike','pmend','hbash','loh','smiteu','taunt','consec','dstrike'],abilities:[
     {id:'pstrike',icon:'sword',name:'Strike',short:'Strike',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#cfd6e0',tgt:1,tag:'Melee',kind:'nuke',dmg:[7.5,3.1],melee:1},
     {id:'loh',icon:'hand',name:'Lay on Hands',short:'LoH',lvl:5,mana:0,cast:0,cd:[180,120,4],col:'#ffd27a',tgt:0,tag:'Full heal',kind:'heal',heal:[0,0],full:1},
-    {id:'hbash',icon:'shield',name:'Holy Bash',short:'Bash',lvl:2,mana:0,cast:0,cd:[12,8,0.5],range:18,col:'#6a82b0',tgt:1,tag:'Stun',kind:'stun',dmg:[4,1],dur:[2,0.1],melee:1},
+    {id:'hbash',icon:'shield',name:'Holy Bash',short:'Bash',lvl:3,mana:0,cast:0,cd:[12,8,0.5],range:18,col:'#6a82b0',tgt:1,tag:'Stun',kind:'stun',dmg:[4,1],dur:[2,0.1],melee:1},
     {id:'pmend',icon:'heal',name:'Mend',short:'Mend',lvl:1,mana:8,cast:2,cd:[7,4,0.4],col:'#ffe9a8',tgt:0,tag:'Heal',kind:'heal',heal:[14,6]},
-    {id:'smiteu',icon:'holy',name:'Smite Undead',short:'SmiteU',lvl:4,mana:10,cast:0,cd:[12,8,0.5],range:80,col:'#ffe9a8',tgt:1,tag:'Holy nuke',kind:'nuke',dmg:[8,3],undead:2,/* any mob since v0.239 (owner, Nov 29): half on the living, the same as before on undead */beam:'#ffe9a8'},
-    {id:'taunt',icon:'taunt',name:'Taunt',short:'Taunt',lvl:5,mana:0,cast:0,cd:[8,6,0.2],range:40,col:'#ffb37a',tgt:1,tag:'Taunt',kind:'taunt'},
-    {id:'consec',icon:'consec',name:'Consecrate',short:'Consec',lvl:6,mana:14,cast:0,cd:[30,20,1],col:'#ffd27a',tgt:0,tag:'Holy ground',kind:'ground',radius:26,dur:[15,0],heal:[3,1.2],dmg:[3,1.2]},
-    {id:'dstrike',icon:'nova',name:'Divine Strike',short:'Divine',lvl:8,mana:6,cast:0,cd:[10,6,0.5],col:'#ffe9a8',tgt:0,tag:'Area',kind:'cleave',dmg:[7,2.8],undead:1.6,radius:24,melee:1}]},
+    {id:'smiteu',icon:'holy',name:'Smite Undead',short:'SmiteU',lvl:8,mana:10,cast:0,cd:[12,8,0.5],range:80,col:'#ffe9a8',tgt:1,tag:'Holy nuke',kind:'nuke',dmg:[8,3],undead:2,/* any mob since v0.239 (owner, Nov 29): half on the living, the same as before on undead */beam:'#ffe9a8'},
+    {id:'taunt',icon:'taunt',name:'Taunt',short:'Taunt',lvl:11,mana:0,cast:0,cd:[8,6,0.2],range:40,col:'#ffb37a',tgt:1,tag:'Taunt',kind:'taunt'},
+    {id:'consec',icon:'consec',name:'Consecrate',short:'Consec',lvl:7,mana:14,cast:0,cd:[30,20,1],col:'#ffd27a',tgt:0,tag:'Holy ground',kind:'ground',radius:26,dur:[15,0],heal:[3,1.2],dmg:[3,1.2]},
+    {id:'dstrike',icon:'nova',name:'Divine Strike',short:'Divine',lvl:9,mana:6,cast:0,cd:[10,6,0.5],col:'#ffe9a8',tgt:0,tag:'Area',kind:'cleave',dmg:[7,2.8],undead:1.6,radius:24,melee:1}]},
   shadowknight:{name:'Shadow Knight',role:'Tank',solo:'Steady',blurb:'Dark tank. Lifetaps, a small skeleton, fear. Likes two mobs at once.',hp:[52,14],mana:[26,7],ac:10,regen:1.2,gear:['warrior','knight'],desc:'Dark tank. Lifetaps, a small skeleton, fear, and a Harm Touch paid for in blood. Likes two mobs at once: Dark Cleave heals per mob. Solo: good.',
     loadout:['sstrike','siphon','disease','terror','minion','dcleave','sfeign','harm'],abilities:[
     {id:'sstrike',icon:'sword',name:'Strike',short:'Strike',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#a3252f',tgt:1,tag:'Melee',kind:'nuke',dmg:[7,2.8],melee:1},
     {id:'siphon',icon:'tap',name:'Siphon',short:'Siphon',lvl:1,mana:6,cast:0,cd:[6,4,0.25],range:60,col:'#b48cff',tgt:1,tag:'Lifetap',kind:'lifetap',dmg:[5,2],beam:'#a3252f'},
-    {id:'disease',icon:'cloud',name:'Disease Cloud',short:'Cloud',lvl:2,mana:6,cast:0,cd:[10,6,0.4],range:80,col:'#7a9a3a',tgt:1,tag:'DoT',kind:'dot',dmg:[3,1.4],dur:[18,0.5]},
-    {id:'terror',icon:'ghost',name:'Terror',short:'Terror',lvl:3,mana:7,cast:0,cd:[20,12,0.8],range:80,col:'#6a4fa3',tgt:1,tag:'Fear',kind:'fear',dur:[4,0.2]},
-    {id:'minion',icon:'skull',name:'Raise Minion',short:'Minion',lvl:4,mana:14,cast:3,cd:[30,15,1.5],col:'#cfc8b2',tgt:0,tag:'Pet',kind:'pet',pet:{name:'minion',img:'minion',hp:[18,8],dmg:[2,1],ac:3}},
-    {id:'dcleave',icon:'swing',name:'Dark Cleave',short:'DCleave',lvl:5,mana:6,cast:0,cd:[10,6,0.5],col:'#a3252f',tgt:0,tag:'Area lifetap',kind:'cleave',dmg:[6,2.4],tapPer:[4,1.5],radius:24,melee:1},
-    {id:'sfeign',icon:'tomb',name:'Feign Death',short:'Feign',lvl:6,mana:5,cast:0,cd:[60,35,2.5],col:'#9a9a9a',tgt:0,tag:'Escape',kind:'feign'},
-    {id:'harm',icon:'hand',name:'Harm Touch',short:'Harm',lvl:8,mana:0,cast:0,cd:[90,60,2],range:30,col:'#a3252f',tgt:1,tag:'Big hit',kind:'nuke',dmg:[40,14],hpCost:0.2,beam:'#a3252f'}]},
+    {id:'disease',icon:'cloud',name:'Disease Cloud',short:'Cloud',lvl:3,mana:6,cast:0,cd:[10,6,0.4],range:80,col:'#7a9a3a',tgt:1,tag:'DoT',kind:'dot',dmg:[3,1.4],dur:[18,0.5]},
+    {id:'terror',icon:'ghost',name:'Terror',short:'Terror',lvl:7,mana:7,cast:0,cd:[20,12,0.8],range:80,col:'#6a4fa3',tgt:1,tag:'Fear',kind:'fear',dur:[4,0.2]},
+    {id:'minion',icon:'skull',name:'Raise Minion',short:'Minion',lvl:5,mana:14,cast:3,cd:[30,15,1.5],col:'#cfc8b2',tgt:0,tag:'Pet',kind:'pet',pet:{name:'minion',img:'minion',hp:[18,8],dmg:[2,1],ac:3}},
+    {id:'dcleave',icon:'swing',name:'Dark Cleave',short:'DCleave',lvl:8,mana:6,cast:0,cd:[10,6,0.5],col:'#a3252f',tgt:0,tag:'Area lifetap',kind:'cleave',dmg:[6,2.4],tapPer:[4,1.5],radius:24,melee:1},
+    {id:'sfeign',icon:'tomb',name:'Feign Death',short:'Feign',lvl:9,mana:5,cast:0,cd:[60,35,2.5],col:'#9a9a9a',tgt:0,tag:'Escape',kind:'feign'},
+    {id:'harm',icon:'hand',name:'Harm Touch',short:'Harm',lvl:11,mana:0,cast:0,cd:[90,60,2],range:30,col:'#a3252f',tgt:1,tag:'Big hit',kind:'nuke',dmg:[40,14],hpCost:0.2,beam:'#a3252f'}]},
   // Wizard (v0.225, balance): Frost Bolt 6 -> 5 mana and Mana Shield soaks 2 damage per mana point (soak:2; was 1). Why: a
   // naked level-15 Wizard never beat Malrec. Its long boss fights run on in-fight regen (~4 mana/s), and Frost Bolt at 15 mana
   // gave ~16 damage/s against ~3,800 health to chew through (Malrec, deacons, Rite heals, candle wisps, the finale); the shield
@@ -104,16 +119,21 @@ const CLASSES={
   // hits ~15% softer but costs 4 (same damage per mana, so long boss fights keep their sustain; quick pulls die slower);
   // Fireball, mostly the opener on a pull, about half (Pyroblast to match). Its deaths to Malrec are his bolts (the Wizard
   // has no interrupt), so Mana Shield lasts longer, comes back sooner and soaks 2.5 a mana point: safer vs bosses, not faster.
-  wizard:{name:'Wizard',role:'Caster',solo:'Steady',blurb:'Glass cannon. Freeze and Shatter, Blink away. Strong on one mob, weak on two.',hp:[32,10],mana:[50,13],ac:0,regen:1,caster:1,desc:'Glass cannon. Frost Bolt chills, Freeze holds, Shatter hits huge. Blink to get around, Gate home. Solo: strong on one mob, weak on two.',
-    loadout:['frost','blink','freeze','shatter','fireball','nova','mshield','gate'],abilities:[
-    {id:'frost',icon:'frost',name:'Frost Bolt',short:'Frost',lvl:1,mana:4,cast:0,cd:null,range:80,col:'#9fd8ff',tgt:1,tag:'Nuke + chill',kind:'nuke',dmg:[6.8,2.7],chill:1,beam:'#9fd8ff'},
-    {id:'blink',icon:'blink',name:'Blink',short:'Blink',lvl:1,mana:5,cast:0,cd:[12,6,0.6],col:'#c8e8ff',tgt:0,tag:'Teleport',kind:'blink',range:50},
-    {id:'freeze',icon:'ice',name:'Freeze',short:'Freeze',lvl:2,mana:7,cast:0,cd:[14,8,0.6],range:80,col:'#bfe6ff',tgt:1,tag:'Root',kind:'root',dur:[8,0.4],interrupt:1},
-    {id:'shatter',icon:'shatter',name:'Shatter',short:'Shattr',lvl:3,mana:10,cast:0,cd:[10,6,0.4],range:80,col:'#e6f6ff',tgt:1,tag:'Combo nuke',kind:'nuke',dmg:[26,9],shatter:1,beam:'#e6f6ff'},
-    {id:'fireball',icon:'flame',name:'Fireball',short:'Fire',lvl:4,mana:18,cast:2.5,cd:[8,5,0.3],range:80,col:'#ff9a4a',tgt:1,tag:'Big nuke',kind:'nuke',dmg:[12,4.2],beam:'#ff9a4a'},
-    {id:'nova',icon:'nova',name:'Frost Nova',short:'Nova',lvl:5,mana:14,cast:0,cd:[20,12,0.8],col:'#bfe6ff',tgt:0,tag:'Area freeze',kind:'cleave',dmg:[6,2.4],root:[3,0.2],radius:34},
-    {id:'mshield',icon:'aura',name:'Mana Shield',short:'Shield',lvl:6,mana:10,cast:0,cd:[24,15,0.6],col:'#7dbbff',tgt:0,tag:'Absorb',kind:'buff',buff:'mshield',dur:[12,0.6],soak:2.5},
-    {id:'gate',icon:'portal',name:'Gate',short:'Gate',lvl:8,mana:20,cast:6,cd:[300,200,0],col:'#c8a0ff',tgt:0,tag:'Go home',kind:'gate'}]},
+  wizard:{name:'Wizard',role:'Caster',solo:'Steady',blurb:'Glass cannon. Freeze and Shatter, Blink away. Strong on one mob, weak on two.',hp:[32,10],mana:[48,12],ac:0,regen:1,caster:1,desc:'Glass cannon. Frost Bolt chills, Freeze holds, Shatter hits huge. Blink to get around, Flame Wall to burn what chases you. Solo: strong on one mob, weak on two.',
+    loadout:['frost','freeze','blink','shatter','nova','fireball','mshield','fwall'],abilities:[
+    {id:'frost',icon:'frost',name:'Frost Bolt',short:'Frost',lvl:1,mana:5.25,cast:0,cd:null,range:80,col:'#9fd8ff',tgt:1,tag:'Nuke + chill',kind:'nuke',dmg:[6.8,2.7],chill:1,beam:'#9fd8ff'},
+    {id:'blink',icon:'blink',name:'Blink',short:'Blink',lvl:3,mana:5,cast:0,cd:[12,6,0.6],col:'#c8e8ff',tgt:0,tag:'Teleport',kind:'blink',range:50},
+    {id:'freeze',icon:'ice',name:'Freeze',short:'Freeze',lvl:1,mana:7,cast:0,cd:[14,8,0.6],range:80,col:'#bfe6ff',tgt:1,tag:'Root',kind:'root',dur:[8,0.4],interrupt:1},
+    // Shatter 10 -> 7 mana (B2 Dungeon pass, Dec 7): Frost Bolt went 4 -> 5.25 (45 s bar, owner's target) and Shatter now unlocks
+    // at 5 (2 levels less growth), so a naked level-15 Wizard ran dry and lost Malrec 3/3 and the Bellringer 2/3; cheaper Shatter
+    // (cooldown-bound, so it can't be spammed) brings back his boss fights without touching Frost Bolt.
+    {id:'shatter',icon:'shatter',name:'Shatter',short:'Shattr',lvl:5,mana:7,cast:0,cd:[10,6,0.4],range:80,col:'#e6f6ff',tgt:1,tag:'Combo nuke',kind:'nuke',dmg:[26,9],shatter:1,beam:'#e6f6ff'},
+    {id:'fireball',icon:'flame',name:'Fireball',short:'Fire',lvl:8,mana:18,cast:2.5,cd:[8,5,0.3],range:80,col:'#ff9a4a',tgt:1,tag:'Big nuke',kind:'nuke',dmg:[12,4.2],beam:'#ff9a4a'},
+    {id:'nova',icon:'nova',name:'Frost Nova',short:'Nova',lvl:7,mana:14,cast:0,cd:[20,12,0.8],col:'#bfe6ff',tgt:0,tag:'Area freeze',kind:'cleave',dmg:[6,2.4],root:[3,0.2],radius:34},
+    {id:'mshield',icon:'aura',name:'Mana Shield',short:'Shield',lvl:9,mana:10,cast:0,cd:[24,15,0.6],col:'#7dbbff',tgt:0,tag:'Absorb',kind:'buff',buff:'mshield',dur:[12,0.6],soak:2.5},
+    // Flame Wall (owner, Dec 7: replaces Gate, which went to the backlog): fire laid on the ground that burns whatever walks
+    // through it while you kite (Freeze, Blink). Different job from Frost Nova (an instant burst round you that stops mobs).
+    {id:'fwall',icon:'flame',name:'Flame Wall',short:'FWall',lvl:11,mana:18,cast:0,cd:[24,16,0.8],range:80,col:'#ff7a2a',tgt:1,tag:'Fire on the ground',kind:'ground',all:1,radius:26,dur:[8,0],tick:1,dmg:[5,2],msg:'A wall of flame roars up from the ground.'}]},
   // ---- Batch 2 (v0.18). New kinds: song (Bard: toggles on/off, pulses every 3s, two at once), crescendo, slow (attack slow only),
   // mark, trap, detonate, petbuff, canni (health for mana). New fields: dash, hits, knock, petHeal, shot, back (Disengage),
   // split (Monk's Feign Death), all/totem/tick (ground circles that hit any mob), val (a buff's strength, e.g. Flame Shield),
@@ -126,55 +146,54 @@ const CLASSES={
   // ~4.5 h median), gear gain 19% -> 16%; no gear unchanged (INT 0). Spell power at ~16 INT (level 14): x1.98 -> x1.73.
   magician:{name:'Magician',role:'Pet',solo:'Easy',blurb:'Summons an elemental for each fight, then blows it up and calls the next.',hp:[34,10],mana:[48,12],ac:0,regen:1,caster:1,desc:'Summoner. Pick an elemental for the fight (Earth tanks, Fire burns), then blow it up with Detonate and call the next. Solo: strong, like the Necro.',
     loadout:['lash','earth','fire','mende','burnout','detonate','fshield','elink'],abilities:[
-    {id:'lash',icon:'flame',name:'Elemental Lash',short:'Lash',lvl:1,mana:4,cast:0,cd:null,range:40,col:'#ff9a4a',tgt:1,tag:'Short-range hit, heals pet',kind:'nuke',dmg:[5,2],petHeal:[2,1],beam:'#ffb37a'},
+    {id:'lash',icon:'flame',name:'Elemental Lash',short:'Lash',lvl:1,mana:5.25,cast:0,cd:null,range:40,col:'#ff9a4a',tgt:1,tag:'Short-range hit, heals pet',kind:'nuke',dmg:[5,2],petHeal:[2,1],beam:'#ffb37a'},
     {id:'earth',icon:'golem',name:'Summon Earth',short:'Earth',lvl:1,mana:15,cast:3,cd:[8,5,0.3],col:'#8a6a48',tgt:0,tag:'Pet: tank, stone fist',kind:'pet',pet:{name:'earth elemental',img:'earth',hp:[34,15],dmg:[2.5,1.3],ac:10,atk:2,threat:5,boom:0.5,boomStun:2.5,bash:{cd:10,dur:0.5},say:'An earth elemental heaves itself up out of the ground.'}},
-    {id:'fire',icon:'golem',name:'Summon Fire',short:'Fire',lvl:2,mana:15,cast:3,cd:[8,5,0.3],col:'#ff9a4a',tgt:0,tag:'Pet: damage',kind:'pet',pet:{name:'fire elemental',img:'fire',hp:[18,8],dmg:[4,2],ac:2,atk:1.6,threat:2,burn:[1.5,0.7],boom:1.3,say:'A fire elemental flares into being beside you.'}},
+    {id:'fire',icon:'golem',name:'Summon Fire',short:'Fire',lvl:5,mana:15,cast:3,cd:[8,5,0.3],col:'#ff9a4a',tgt:0,tag:'Pet: damage',kind:'pet',pet:{name:'fire elemental',img:'fire',hp:[18,8],dmg:[4,2],ac:2,atk:1.6,threat:2,burn:[1.5,0.7],boom:1.3,say:'A fire elemental flares into being beside you.'}},
     {id:'mende',icon:'heal',name:'Mend Elemental',short:'MendE',lvl:3,mana:9,cast:1,cd:[8,5,0.3],col:'#7dffa6',tgt:0,tag:'Pet heal',kind:'petheal',heal:[16,7]},
-    {id:'burnout',icon:'up',name:'Burnout',short:'Burn',lvl:4,mana:8,cast:0,cd:[30,20,1],col:'#ffb37a',tgt:0,tag:'Pet attacks faster',kind:'petbuff',buff:'burnout',dur:[20,0]},
-    {id:'detonate',icon:'boom',name:'Detonate',short:'Boom',lvl:5,mana:10,cast:0,cd:[20,12,0.8],col:'#ff5a2a',tgt:0,tag:'Pet explodes',kind:'detonate',dmg:[20,8],radius:30},
-    {id:'fshield',icon:'aura',name:'Flame Shield',short:'FShield',lvl:6,mana:12,cast:1,cd:[10,10,0],col:'#ff9a4a',tgt:0,tag:'Damage shield',kind:'buff',buff:'fshield',dur:[99999,0],val:[2,0.8]},
-    {id:'elink',icon:'link',name:'Elemental Link',short:'Link',lvl:8,mana:10,cast:0,cd:[45,30,1.5],col:'#ffd27a',tgt:0,tag:'Pet takes half your damage',kind:'buff',buff:'link',dur:[10,0]}]},
+    {id:'burnout',icon:'up',name:'Burnout',short:'Burn',lvl:8,mana:8,cast:0,cd:[30,20,1],col:'#ffb37a',tgt:0,tag:'Pet attacks faster',kind:'petbuff',buff:'burnout',dur:[20,0]},
+    {id:'detonate',icon:'boom',name:'Detonate',short:'Boom',lvl:9,mana:10,cast:0,cd:[20,12,0.8],col:'#ff5a2a',tgt:0,tag:'Pet explodes',kind:'detonate',dmg:[20,8],radius:30},
+    {id:'fshield',icon:'aura',name:'Flame Shield',short:'FShield',lvl:7,mana:12,cast:1,cd:[10,10,0],col:'#ff9a4a',tgt:0,tag:'Damage shield',kind:'buff',buff:'fshield',dur:[99999,0],val:[2,0.8]},
+    {id:'elink',icon:'link',name:'Elemental Link',short:'Link',lvl:11,mana:10,cast:0,cd:[45,30,1.5],col:'#ffd27a',tgt:0,tag:'Pet takes half your damage',kind:'buff',buff:'link',dur:[10,0]}]},
   ranger:{name:'Ranger',role:'Hybrid',solo:'Steady',blurb:'Archer who shoots on the move and drags mobs through traps.',hp:[44,13],mana:[20,5],ac:6,regen:1.1,gear:['ranger'],desc:'Archer who never stops moving. Shoots while walking, lays traps, and drags mobs through them. Solo: good if you keep moving.',
     loadout:['shoot','mark','ensnare','trap','disengage','salve','volley','rapid'],abilities:[
     {id:'shoot',icon:'arrow',name:'Shoot',short:'Shoot',lvl:1,mana:0,cast:0,cd:null,range:80,col:'#e8e2cf',tgt:1,tag:'Ranged, on the move',kind:'nuke',dmg:[7,2.8],melee:1,shot:1,beam:'#e8e2cf'},
-    {id:'mark',icon:'target',name:"Hunter's Mark",short:'Mark',lvl:1,mana:4,cast:0,cd:[6,4,0.2],range:80,col:'#ffb37a',tgt:1,tag:'+20% damage on it',kind:'mark',mark:1.2},
-    {id:'ensnare',icon:'boot',name:'Ensnaring Shot',short:'Snare',lvl:2,mana:5,cast:0,cd:[14,8,0.5],range:80,col:'#5f9ea0',tgt:1,tag:'Snare',kind:'snare',dmg:[3,1.2],dur:[14,0.8],melee:1,beam:'#9fd0d0',bow:1},
-    {id:'trap',icon:'trap',name:'Spike Trap',short:'Trap',lvl:3,mana:6,cast:0,cd:[8,5,0.3],col:'#8d8692',tgt:0,tag:'Ground trap',kind:'trap',dmg:[16,6],bleed:[3,1.4],melee:1},
-    {id:'disengage',icon:'blink',name:'Disengage',short:'Diseng',lvl:4,mana:0,cast:0,cd:[12,8,0.4],col:'#7dbbd0',tgt:0,tag:'Hop back',kind:'blink',back:1,range:36,melee:1},
+    {id:'mark',icon:'target',name:"Hunter's Mark",short:'Mark',lvl:7,mana:4,cast:0,cd:[6,4,0.2],range:80,col:'#ffb37a',tgt:1,tag:'+20% damage on it',kind:'mark',mark:1.2},
+    {id:'ensnare',icon:'boot',name:'Ensnaring Shot',short:'Snare',lvl:1,mana:5,cast:0,cd:[14,8,0.5],range:80,col:'#5f9ea0',tgt:1,tag:'Snare',kind:'snare',dmg:[3,1.2],dur:[14,0.8],melee:1,beam:'#9fd0d0',bow:1},
+    {id:'trap',icon:'trap',name:'Spike Trap',short:'Trap',lvl:8,mana:6,cast:0,cd:[8,5,0.3],col:'#8d8692',tgt:0,tag:'Ground trap',kind:'trap',dmg:[16,6],bleed:[3,1.4],melee:1},
+    {id:'disengage',icon:'blink',name:'Disengage',short:'Diseng',lvl:3,mana:0,cast:0,cd:[12,8,0.4],col:'#7dbbd0',tgt:0,tag:'Hop back',kind:'blink',back:1,range:36,melee:1},
     {id:'salve',icon:'heal',name:'Salve',short:'Salve',lvl:5,mana:8,cast:1.5,cd:[8,5,0.3],col:'#7dffa6',tgt:0,tag:'Heal',kind:'heal',heal:[16,6]},
-    {id:'volley',icon:'volley',name:'Volley',short:'Volley',lvl:6,mana:10,cast:0,cd:[20,12,0.8],range:80,col:'#e8e2cf',tgt:1,tag:'Area over time',kind:'ground',all:1,radius:22,dur:[4,0],tick:1,dmg:[4,1.6],melee:1,msg:'Arrows rain down on the area.',bow:1},
-    {id:'rapid',icon:'up',name:'Rapid Fire',short:'Rapid',lvl:8,mana:0,cast:0,cd:[40,25,1.5],col:'#ffd27a',tgt:0,tag:'Shoot 2x faster',kind:'buff',buff:'rapid',dur:[6,0],melee:1}]},
+    {id:'volley',icon:'volley',name:'Volley',short:'Volley',lvl:9,mana:10,cast:0,cd:[20,12,0.8],range:80,col:'#e8e2cf',tgt:1,tag:'Area over time',kind:'ground',all:1,radius:22,dur:[4,0],tick:1,dmg:[4,1.6],melee:1,msg:'Arrows rain down on the area.',bow:1},
+    {id:'rapid',icon:'up',name:'Rapid Fire',short:'Rapid',lvl:11,mana:0,cast:0,cd:[40,25,1.5],col:'#ffd27a',tgt:0,tag:'Shoot 2x faster',kind:'buff',buff:'rapid',dur:[6,0],melee:1}]},
   monk:{name:'Monk',role:'Melee',solo:'Steady',blurb:'Fast fists, no armor. Pull a group, Feign Death, fight the one that stays.',hp:[50,14],mana:null,ac:4,regen:1.4,gear:['monk'],desc:'Fast fists, no armor. Pull a group, then Feign Death: everything walks home except your target. Solo: good, one mob at a time.',
     loadout:['palm','mmend','fkick','mfeign','sweep','flurry','deflect','dragon'],abilities:[
     {id:'palm',icon:'fist',name:'Palm Strike',short:'Palm',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#ffd27a',tgt:1,tag:'Melee',kind:'nuke',dmg:[8,3.2],melee:1},
-    {id:'mmend',icon:'heal',name:'Mend',short:'Mend',lvl:1,mana:0,cast:0,cd:[40,25,1.5],col:'#7dffa6',tgt:0,tag:'Instant heal',kind:'heal',heal:[18,7],melee:1},
-    {id:'fkick',icon:'kick',name:'Flying Kick',short:'Kick',lvl:2,mana:0,cast:0,cd:[12,8,0.4],range:60,col:'#ffb37a',tgt:1,tag:'Leap + kick',kind:'nuke',dmg:[6,2.4],dash:1,melee:1},
-    {id:'mfeign',icon:'tomb',name:'Feign Death',short:'Feign',lvl:3,mana:0,cast:0,cd:[20,12,0.6],col:'#9a9a9a',tgt:0,tag:'Split the pull',kind:'feign',split:1,melee:1},
-    {id:'sweep',icon:'star',name:'Leg Sweep',short:'Sweep',lvl:4,mana:0,cast:0,cd:[10,6,0.5],range:18,col:'#c9a227',tgt:1,tag:'Stun',kind:'stun',dmg:[3,1],dur:[2,0.1],melee:1},
-    {id:'flurry',icon:'flurry',name:'Flurry',short:'Flurry',lvl:5,mana:0,cast:0,cd:[14,9,0.5],range:18,col:'#ffe9a8',tgt:1,tag:'Five punches',kind:'nuke',dmg:[3,1.2],hits:5,beat:[0.05,0.15,0.25,0.35,0.45],melee:1}, // beat: each punch lands on its own frame of the move (tools/monk_moves.py beats('fl'); owner: shown hits are real hits, like Stab)
-    {id:'deflect',icon:'shield',name:'Deflect',short:'Deflct',lvl:6,mana:0,cast:0,cd:[40,28,1.2],col:'#cfd6e0',tgt:0,tag:'Dodge all hits',kind:'buff',buff:'deflect',dur:[3,0.1],melee:1},
-    {id:'dragon',icon:'flame',name:'Dragon Strike',short:'Dragon',lvl:8,mana:0,cast:0,cd:[16,10,0.6],range:18,col:'#ff9a4a',tgt:1,tag:'Big hit + knockback',kind:'nuke',dmg:[18,6],knock:22,melee:1}]},
-  shaman:{name:'Shaman',role:'Hybrid',solo:'Easy',blurb:'Slows the mob so it barely hurts, stacks poisons, drops a totem.',hp:[40,12],mana:[42,11],ac:4,regen:1,caster:1,gear:['shaman'],dotStack:0.1,intX:1.5,desc:'Never casts a bolt. Slows the mob so it barely hurts, stacks poisons (each one a bit stronger with the other on), drops a totem and walks away. Solo: strong and safe.',
-    loadout:['jab','sicken','sheal','drowsy','wolf','swarm','totem','canni'],abilities:[
+    {id:'mmend',icon:'heal',name:'Mend',short:'Mend',lvl:3,mana:0,cast:0,cd:[40,25,1.5],col:'#7dffa6',tgt:0,tag:'Instant heal',kind:'heal',heal:[18,7],melee:1},
+    {id:'fkick',icon:'kick',name:'Flying Kick',short:'Kick',lvl:1,mana:0,cast:0,cd:[12,8,0.4],range:60,col:'#ffb37a',tgt:1,tag:'Leap + kick',kind:'nuke',dmg:[6,2.4],dash:1,melee:1},
+    {id:'mfeign',icon:'tomb',name:'Feign Death',short:'Feign',lvl:5,mana:0,cast:0,cd:[20,12,0.6],col:'#9a9a9a',tgt:0,tag:'Split the pull',kind:'feign',split:1,melee:1},
+    {id:'sweep',icon:'star',name:'Leg Sweep',short:'Sweep',lvl:7,mana:0,cast:0,cd:[10,6,0.5],range:18,col:'#c9a227',tgt:1,tag:'Stun',kind:'stun',dmg:[3,1],dur:[2,0.1],melee:1},
+    {id:'flurry',icon:'flurry',name:'Flurry',short:'Flurry',lvl:8,mana:0,cast:0,cd:[14,9,0.5],range:18,col:'#ffe9a8',tgt:1,tag:'Five punches',kind:'nuke',dmg:[3,1.2],hits:5,beat:[0.05,0.15,0.25,0.35,0.45],melee:1}, // beat: each punch lands on its own frame of the move (tools/monk_moves.py beats('fl'); owner: shown hits are real hits, like Stab)
+    {id:'deflect',icon:'shield',name:'Deflect',short:'Deflct',lvl:9,mana:0,cast:0,cd:[40,28,1.2],col:'#cfd6e0',tgt:0,tag:'Dodge all hits',kind:'buff',buff:'deflect',dur:[3,0.1],melee:1},
+    {id:'dragon',icon:'flame',name:'Dragon Strike',short:'Dragon',lvl:11,mana:0,cast:0,cd:[16,10,0.6],range:18,col:'#ff9a4a',tgt:1,tag:'Big hit + knockback',kind:'nuke',dmg:[18,6],knock:22,melee:1}]},
+  shaman:{name:'Shaman',role:'Hybrid',solo:'Easy',blurb:'Slows the mob so it barely hurts, stacks poisons, drops a totem.',hp:[40,12],mana:[44,11],ac:4,regen:1,caster:1,gear:['shaman'],dotStack:0.1,intX:1.5,desc:'Never casts a bolt. Slows the mob so it barely hurts, stacks poisons (each one a bit stronger with the other on), drops a totem and walks away. Solo: strong and safe.',
+    loadout:['jab','sicken','sheal','drowsy','swarm','totem','ward','canni'],abilities:[
     {id:'jab',icon:'spear',name:'Spear Jab',short:'Jab',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#cfd6e0',tgt:1,tag:'Melee',kind:'nuke',dmg:[6,2.4],melee:1},
-    {id:'sicken',icon:'drip',name:'Sicken',short:'Sicken',lvl:1,mana:6,cast:0,cd:[8,5,0.4],range:80,col:'#7a9a3a',tgt:1,tag:'DoT',kind:'dot',dmg:[4,2],dur:[18,0.5]},
-    {id:'sheal',icon:'heal',name:'Minor Healing',short:'Heal',lvl:1,mana:8,cast:1.5,cd:[6,3,0.4],col:'#7dffa6',tgt:0,tag:'Heal',kind:'heal',heal:[14,6]},
-    {id:'drowsy',icon:'hourglass',name:'Drowsy',short:'Drowsy',lvl:2,mana:6,cast:0,cd:[12,8,0.4],range:80,col:'#9fb8e0',tgt:1,tag:'Attack slow',kind:'slow',dur:[24,1],aslowX:1.43},
-    {id:'wolf',icon:'paw',name:'Spirit of the Wolf',short:'Wolf',lvl:3,mana:10,cast:1,cd:[10,10,0],col:'#cfd6e0',tgt:0,tag:'Run faster (out of fights)',kind:'buff',buff:'wolf',dur:[99999,0]},
-    {id:'swarm',icon:'swarm',name:'Swarm',short:'Swarm',lvl:4,mana:8,cast:0,cd:[10,6,0.4],range:80,col:'#c9a227',tgt:1,tag:'Second DoT',kind:'dot',dmg:[4,2],dur:[15,0.5]},
-    {id:'totem',icon:'totem',name:'Venom Totem',short:'Totem',lvl:5,mana:10,cast:0,cd:[24,16,0.8],col:'#7a9a3a',tgt:0,tag:'Poison totem',kind:'ground',all:1,totem:1,radius:26,dur:[20,0],tick:2,dmg:[4,1.6],msg:'You plant a Venom Totem. Mobs that come near it are poisoned.'},
-    {id:'ward',icon:'shield',name:'Spirit Ward',short:'Ward',lvl:6,mana:14,cast:1.5,cd:[10,10,0],col:'#c9a227',tgt:0,tag:'Armor + health',kind:'buff',buff:'ward',dur:[99999,0]},
-    {id:'canni',icon:'mana',name:'Cannibalize',short:'Canni',lvl:8,mana:0,cast:0,cd:[8,5,0.3],col:'#a3252f',tgt:0,tag:'Health for mana',kind:'canni',hpCost:0.15,ratio:1.2}]},
+    {id:'sicken',icon:'drip',name:'Sicken',short:'Sicken',lvl:1,mana:7,cast:0,cd:[8,5,0.4],range:80,col:'#7a9a3a',tgt:1,tag:'DoT',kind:'dot',dmg:[4,2],dur:[18,0.5]},
+    {id:'sheal',icon:'heal',name:'Minor Healing',short:'Heal',lvl:3,mana:7.5,cast:1.5,cd:[6,3,0.4],col:'#7dffa6',tgt:0,tag:'Heal',kind:'heal',heal:[14,6]},
+    {id:'drowsy',icon:'hourglass',name:'Drowsy',short:'Drowsy',lvl:5,mana:6,cast:0,cd:[12,8,0.4],range:80,col:'#9fb8e0',tgt:1,tag:'Attack slow',kind:'slow',dur:[24,1],aslowX:1.43},
+    {id:'swarm',icon:'swarm',name:'Swarm',short:'Swarm',lvl:7,mana:8,cast:0,cd:[10,6,0.4],range:80,col:'#c9a227',tgt:1,tag:'Second DoT',kind:'dot',dmg:[4,2],dur:[15,0.5]},
+    {id:'totem',icon:'totem',name:'Venom Totem',short:'Totem',lvl:8,mana:10,cast:0,cd:[24,16,0.8],col:'#7a9a3a',tgt:0,tag:'Poison totem',kind:'ground',all:1,totem:1,radius:26,dur:[20,0],tick:2,dmg:[4,1.6],msg:'You plant a Venom Totem. Mobs that come near it are poisoned.'},
+    {id:'ward',icon:'shield',name:'Spirit Ward',short:'Ward',lvl:9,mana:14,cast:1.5,cd:[10,10,0],col:'#c9a227',tgt:0,tag:'Armor + health',kind:'buff',buff:'ward',dur:[99999,0]},
+    {id:'canni',icon:'mana',name:'Cannibalize',short:'Canni',lvl:11,mana:0,cast:0,cd:[8,5,0.3],col:'#a3252f',tgt:0,tag:'Health for mana',kind:'canni',hpCost:0.15,ratio:1.2}]},
   bard:{name:'Bard',role:'Hybrid',solo:'Steady',blurb:'Light melee. Two songs pulse on their own: heal, hurt, speed, slow.',hp:[50,14],mana:[26,6],ac:5,regen:1.2,gear:['bard'],desc:'Light melee who is always playing. Two songs pulse around you on their own: heal, hurt, run fast, swing faster, or slow the mobs. Solo: steady.',
     loadout:['slash','smend','dirge','travel','lullaby','chant','discord','crescendo'],abilities:[
     {id:'slash',icon:'sword',name:'Slash',short:'Slash',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#cfd6e0',tgt:1,tag:'Melee',kind:'nuke',dmg:[9,3.6],melee:1},
-    {id:'smend',icon:'note',name:'Song of Mending',short:'Mending',lvl:1,mana:5,cast:0,cd:[2,2,0],col:'#7dffa6',tgt:0,tag:'Song: heal',kind:'song',song:'heal',heal:[3,1.2]},
-    {id:'dirge',icon:'note',name:'Dirge',short:'Dirge',lvl:2,mana:5,cast:0,cd:[2,2,0],col:'#c8506a',tgt:0,tag:'Song: hurt mobs near you',kind:'song',song:'dmg',dmg:[6.25,3],radius:32},
-    {id:'travel',icon:'note',name:'Song of Travel',short:'Travel',lvl:3,mana:3,cast:0,cd:[2,2,0],col:'#7dbbd0',tgt:0,tag:'Song: run faster (less in a fight)',kind:'song',song:'speed'},
-    {id:'lullaby',icon:'moon',name:'Lullaby',short:'Lullaby',lvl:4,mana:8,cast:0,cd:[10,7,0.3],range:70,col:'#e0c3ff',tgt:1,tag:'Sleep: 2 mobs',kind:'mez',dur:[9,0.2],mass:2},
-    {id:'chant',icon:'note',name:'Chant of Blades',short:'Chant',lvl:5,mana:5,cast:0,cd:[2,2,0],col:'#cfd6e0',tgt:0,tag:'Song: swing faster',kind:'song',song:'haste'},
-    {id:'discord',icon:'note',name:'Discord',short:'Discord',lvl:6,mana:5,cast:0,cd:[2,2,0],col:'#8a6ad0',tgt:0,tag:'Song: mobs attack slower',kind:'song',song:'discord',radius:32},
-    {id:'crescendo',icon:'notes',name:'Crescendo',short:'Cresc',lvl:8,mana:12,cast:0,cd:[60,40,2],col:'#ffd27a',tgt:0,tag:'Big final pulse',kind:'crescendo',power:4}]}
+    {id:'smend',icon:'note',name:'Song of Mending',short:'Mending',lvl:3,mana:5,cast:0,cd:[2,2,0],col:'#7dffa6',tgt:0,tag:'Song: heal',kind:'song',song:'heal',heal:[3,1.2]},
+    {id:'dirge',icon:'note',name:'Dirge',short:'Dirge',lvl:1,mana:5,cast:0,cd:[2,2,0],col:'#c8506a',tgt:0,tag:'Song: hurt mobs near you',kind:'song',song:'dmg',dmg:[6.25,3],radius:32},
+    {id:'travel',icon:'note',name:'Song of Travel',short:'Travel',lvl:5,mana:3,cast:0,cd:[2,2,0],col:'#7dbbd0',tgt:0,tag:'Song: run faster (less in a fight)',kind:'song',song:'speed'},
+    {id:'lullaby',icon:'moon',name:'Lullaby',short:'Lullaby',lvl:7,mana:8,cast:0,cd:[10,7,0.3],range:70,col:'#e0c3ff',tgt:1,tag:'Sleep: 2 mobs',kind:'mez',dur:[9,0.2],mass:2},
+    {id:'chant',icon:'note',name:'Chant of Blades',short:'Chant',lvl:8,mana:5,cast:0,cd:[2,2,0],col:'#cfd6e0',tgt:0,tag:'Song: swing faster',kind:'song',song:'haste'},
+    {id:'discord',icon:'note',name:'Discord',short:'Discord',lvl:9,mana:5,cast:0,cd:[2,2,0],col:'#8a6ad0',tgt:0,tag:'Song: mobs attack slower',kind:'song',song:'discord',radius:32},
+    {id:'crescendo',icon:'notes',name:'Crescendo',short:'Cresc',lvl:11,mana:12,cast:0,cd:[60,40,2],col:'#ffd27a',tgt:0,tag:'Big final pulse',kind:'crescendo',power:4}]}
 };
 CLASSES.druid.caster=1;
 

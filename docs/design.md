@@ -82,6 +82,7 @@ Armored tank with no mana: every skill runs on its own cooldown. High HP (60 + 1
 | 1 | Throw Stone | Pull | Ranged poke to pull mobs; not in the default loadout |
 | 2 | Shield Bash | Stun | Small hit plus a 2s stun; 12s cooldown, down to 8s |
 | 3 | Hamstring | Snare | Slows the target; 18s cooldown, down to 10s |
+| 5 | Taunt | Taunt | Pulls a mob off an ally: its threat on you goes above everyone else's (B2, Dec 6; level is a placeholder) |
 | 6 | Defensive Stance | Defense | Half damage taken for 10s; 45s cooldown, down to 30s |
 | 8 | Cleave | Area | Hits every enemy next to you; 10s cooldown, down to 6s |
 
@@ -114,7 +115,9 @@ Dark caster with an undead pet. Low HP, mana like the Druid, and caster gear (sh
 | 1 | Raise Bones | Pet | 3s cast; summons a skeleton (HP 30 + 14 per level) that follows you, attacks your target and holds aggro |
 | 2 | Siphon Plague | DoT | Stronger DoT than the Druid's |
 | 3 | Dread | Fear | The target runs away from you for a few seconds, zig-zagging and steering clear of other camps (v0.104) |
+| 5 | Clinging Darkness | Snare + DoT | Slows the target and ticks shadow damage while the snare holds (B2, Dec 6; level is a placeholder) |
 | 6 | Feign Death | Escape | Mobs forget you and stay where they are (no heal, no reset); your pet keeps fighting |
+| 7 | Bone Shield | Buff | Bones soak the next 3 hits on you, up to a set amount each, for 30s (B2, Dec 6; level is a placeholder) |
 | 8 | Mend Bones | Pet heal | Heals your skeleton |
 
 **Threat:** every mob tracks threat from you and from your pet and attacks whoever has more. Damage adds threat; the pet's hits count triple, plus a bonus on its first hit, so it can tank.
@@ -126,7 +129,7 @@ Dark caster with an undead pet. Low HP, mana like the Druid, and caster gear (sh
 Built wide on the default skin; numbers are first drafts for the balance pass. Full ability tables (levels 1–8) and the "when X, do Y" playbooks are in `docs/playbooks.md`. Each has a signature twist so none plays like a recoloured Wizard:
 
 - **Cleric** (chain, mace and shield): every heal also sends holy damage into undead fighting within about 2.5 tiles, so in the crypt healing yourself is your damage. Renew heals every 2s for 12s (and pulses too). Turn Undead only works on undead. Divine Aura: 4s of no damage, but you can't attack.
-- **Enchanter** (caster gear): no bolts. Mind Rot (DoT), Mesmerize, a floating sword pet (2 minutes), Slow Mind (mob moves and attacks slower; a slowed boss also casts slower, v0.18.4), Clarity (+50% mana regen until you die), Charm (20–40s, then the mob breaks free and always attacks you), Color Flash (stuns everything near you), Phantasm (a see-through copy of you that nearby mobs attack for ~5s).
+- **Enchanter** (caster gear): no bolts. Mind Rot (DoT), Mesmerize, a floating sword pet (2 minutes), Slow Mind (mob moves and attacks slower; a slowed boss also casts slower, v0.18.4), Charm (20–40s, then the mob breaks free and always attacks you), Color Flash (stuns everything near you), Phantasm (a see-through copy of you that nearby mobs attack for ~5s).
 - **Paladin** (wears Warrior plate plus knight gear): Lay on Hands (full heal, ~3 min cooldown), Holy Bash, Mend, Smite Undead (undead only), Taunt, **Consecrate** (holy ground for 15s: you heal every second inside it, undead inside burn), Divine Strike (area, extra vs undead).
 - **Shadow Knight** (Warrior plate plus knight gear): Siphon (lifetap), Disease Cloud, Terror (short fear), a small skeleton minion, **Harm Touch** (huge hit that costs 20% of your max health; level 8 since v0.18.4), Feign Death, **Dark Cleave** (area hit that heals you per mob hit; level 5 since v0.18.4, was 8, so the "likes two mobs" twist shows up early).
 - **Wizard** (caster gear): Frost Bolt stacks **chill** (−12% speed per stack, up to 4, fades 8s after the last bolt); Freeze roots; **Shatter** does full damage to a frozen mob and breaks the freeze, about a third on anything else. Blink (short teleport the way you last moved), Fireball (2.5s cast), Frost Nova (hits and freezes everything near you), Mana Shield (damage comes out of mana first for 10s, 1 mana per 2 damage since v0.225), Gate (6s cast, home to the Gate Road guards; ends every fight, and leaves Dungeon 1).
@@ -138,7 +141,7 @@ Same approach as batch 1: default skin, first-draft numbers, full tables and pla
 - **Magician** (caster gear): Elemental Lash (short-range hit that also heals your pet a little). **Pick your elemental:** Summon Earth (slow, tough, holds aggro; **Stone Fist** breaks a spell the mob starts casting, once every 10s, v0.18.4) or Summon Fire (fragile, hits hard, every hit sets the mob burning). One pet at a time; summoning the other sends the first away. Mend Elemental, Burnout (pet attacks 30% faster for 20s), **Detonate** (the pet explodes: Fire hits hardest, Earth hits less but stuns), Flame Shield (mobs that hit you take fire damage back, until you die), Elemental Link (10s: the pet takes half the damage meant for you). Air and Water come past level 8.
 - **Ranger** (own gear: bows, leathers, quivers): Shoot, Hunter's Mark (your hits on it do 20% more until it dies), Ensnaring Shot (hit + snare), **Spike Trap** (set at your feet, up to two at once, each waits 60s; the first mob within about a tile takes a big hit and bleeds), Disengage (hop backward away from what's on you), Salve (the only cast that makes you stop), Volley (arrows rain on the target's area for 4s), Rapid Fire (Shoot twice as fast for 6s). Every instant ability already works while walking, and the Ranger's whole kit is instant except Salve, which is what "shoots on the move" means here.
 - **Monk** (own gear: wraps, gi): Palm Strike, Mend (instant heal, long cooldown), Flying Kick (leaps to the target), **Feign Death that splits** (level 3, 12–20s cooldown): every mob walks home except your target, and the ones sent home ignore you for 10s so you can drag the one that stayed back to your camp. With only one mob on you it drops that one too (an escape). Leg Sweep (stun), Flurry (five quick punches), Deflect (3s of dodging every melee hit), Dragon Strike (big hit, knocks the mob back).
-- **Shaman** (caster gear plus own spears and fetishes): Sicken and Swarm (two DoTs), **a small stacking bonus: each Shaman DoT ticks 10% harder for every other DoT on the same mob** (owner, Nov 17), Minor Healing, **Drowsy** (mob attacks about 40% slower but still runs at full speed), Spirit of the Wolf (+30% run speed, until you die), **Venom Totem** (a post on the ground for 20s that poisons mobs fighting you near it), Spirit Ward (+8 armor and +10% max health, until you die), Cannibalize (15% of your health for mana). **Gear (balance, Nov 28):** its own spears and armour lean INT, not WIS (Cannibalize pays its mana; same stat budget per item), and each INT point counts double for its spell power (class field `intX`), so gear matters for it about as much as for other classes; no-gear numbers unchanged.
+- **Shaman** (caster gear plus own spears and fetishes): Sicken and Swarm (two DoTs), **a small stacking bonus: each Shaman DoT ticks 10% harder for every other DoT on the same mob** (owner, Nov 17), Minor Healing, **Drowsy** (mob attacks about 40% slower but still runs at full speed), **Venom Totem** (a post on the ground for 20s that poisons mobs fighting you near it), Spirit Ward (+8 armor and +10% max health, until you die), Cannibalize (15% of your health for mana). **Gear (balance, Nov 28):** its own spears and armour lean INT, not WIS (Cannibalize pays its mana; same stat budget per item), and each INT point counts double for its spell power (class field `intX`), so gear matters for it about as much as for other classes; no-gear numbers unchanged.
 - **Bard** solos bosses by **kiting** (owner, Nov 17): Song of Travel + Dirge, drag the boss around inside Dirge's reach, run out of range when it casts. Slow (a few minutes for Boss 1) but safe. **Speed nerf (owner, v0.76):** Song of Travel is 1.6x out of fights but 1.35x while anything fights you, so dodging a bolt takes a quick reaction (below about 1.33x the kite can't get out of bolt range at all).
 - **Bard** (own gear: rapiers, lutes, doublets): Slash plus **songs**. Tap a song to start it, tap again to stop; two play at once (a third replaces the oldest). Each pulses every 3s on its own while you walk, fight or sit: Song of Mending (heals you and your pet), Dirge (hurts mobs fighting you within about 2 tiles; doubled in v0.18.4 for the boss kite), Song of Travel (+60% run speed; doesn't add to Wolf, the faster one counts), Chant of Blades (melee 25% faster), Discord (mobs near you attack 25% slower). Lullaby (a short Mesmerize). **Crescendo** ends both songs in one big pulse: 4x heal or damage, a stun from Discord, a 6s sprint from Travel, a triple-damage swing from Chant. Playing songs glow on their buttons.
 
@@ -146,7 +149,7 @@ Same approach as batch 1: default skin, first-draft numbers, full tables and pla
 
 **Undead:** shambling corpses, crypt skeletons and Boss 1 are undead (rats, beetles and Old Gnawbone aren't). The target frame says "Undead". Boss 1 can't be mesmerized or charmed.
 
-**Buffs end when you die** (since v0.17), so Clarity "until you die" means exactly that; Barkskin and the rest clear on death too.
+**Buffs end when you die** (since v0.17), so Spirit Ward "until you die" means exactly that; Barkskin and the rest clear on death too.
 
 **Gear:** Cleric has its own gear (maces, chain, shields, three Boss 1 drops). Paladin and Shadow Knight wear Warrior gear plus knight gear (two Boss 1 drops: greatsword and helm). Enchanter and Wizard share caster gear with the Druid and Necro; a new Boss 1 Circlet joins the caster drops.
 
@@ -162,9 +165,10 @@ The Druid is the prototype class because it touches every system at once: damage
 | 1 | Mending Touch | Heal | Single-target heal | Starting |
 | 2 | Creeping Rot | DoT | Nature damage over 18 seconds | Trainer |
 | 3 | Tanglefoot | Snare | Slows target movement by 50% | Trainer |
+| 5 | Thornskin | Buff | Damage shield on yourself or the player you picked: attackers take damage (B2, Dec 6; was "Thorn Aura" at 10) | Trainer |
 | 6 | Rootgrip | Crowd control | Roots target in place; can break when it takes damage | Trainer |
+| 7 | Starfire | Nuke | 2.5s cast, hard single hit: root the mob, then land it (B2, Dec 6) | Trainer |
 | 8 | Barkskin | Buff | Raises armor on self or an ally | Trainer |
-| 10 | Thorn Aura | Buff | Damage shield: attackers take damage | Trainer |
 | 12 | Wild Regrowth | Heal | Heal over time | Trainer |
 | 14 | Cleanse | Cure | Removes poison or disease | Trainer |
 | 15 | Stormcall | Nuke | Big lightning hit, long cooldown, outdoors only | Trainer |
@@ -180,6 +184,8 @@ The Druid is the prototype class because it touches every system at once: damage
 **Cooldowns:** stronger spells have their own cooldown that shrinks as you level past the spell, down to a floor: Mending Touch 8s→4s, Creeping Rot 12s→6s, Tanglefoot 18s→10s, Rootgrip 24s→12s, Barkskin 30s→15s. Thornlash only uses the global cooldown.
 
 **Rank upgrades** replace earlier versions instead of taking book space: Thornlash II at 12, Mending Touch II at 16, Rootgrip II at 24.
+
+**B2 (owner, Dec 6):** Clarity (Enchanter) and Spirit of the Wolf (Shaman) were cut outright (no passives); every class has exactly 8 abilities.
 
 **Prototype scope:** levels 1–10 in Zone 1 only need the first 7 abilities. Snare comes before root on purpose: it's the safer kiting tool, and root is the stronger upgrade. Creeping Rot comes at level 2 so armored beetles are beatable early. The full DoT, snare and nuke loop is available by level 3. Default loadout: center Thornlash, then clockwise from up: Mending Touch, Tanglefoot, Creeping Rot, Rootgrip, Barkskin.
 

@@ -145,6 +145,11 @@ spawn ash_wisp 14 22 6
 spawn cult_zealot 14 21 25
 spawn cult_ashcaller 14 23 26
 spawn cult_chanter 14 22 26
+# B2 (Dec 6, owner: fill the level gaps): one more top-of-band camp in the open yard east of the chapel, between the
+# cloister and the ash circle (14). The chapel is already the densest area, so the rest of its pace comes from AREA_XP.
+spawn cult_zealot 14 32 15
+spawn cult_ashcaller 14 34 15
+spawn cult_chanter 14 33 16
 rare ashen_acolyte 13 10
 # secret: under the fallen bell's lip
 chest 38 7

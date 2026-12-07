@@ -61,9 +61,8 @@ function update(dt){
     // Out of combat (owner, Nov 18: no potions in this game): health and mana come back fast,
     // about 5% a second standing (full in ~20s) and 12% sitting (full in ~8s); the campfire doubles it.
     // In a fight the old slow rates stay, so fight balance and the sim's fight numbers don't move.
-    const clar=player.buffs.clarity>0?BUFFX.clarity:1; // Clarity: +50% mana regen
-    if(fight)player.mp=Math.min(maxMP(L),player.mp+(player.sit?4:1)*fightRegen(L)*fire*clar*wisRegen()*dt); // grows with your mana bar, WIS speeds it (stats pass)
-    else player.mp=Math.min(maxMP(L),player.mp+maxMP(L)*(player.sit?0.12:0.05)*fire*clar*dt);
+    if(fight)player.mp=Math.min(maxMP(L),player.mp+(player.sit?4:1)*fightRegen(L)*fire*wisRegen()*dt); // grows with your mana bar, WIS speeds it (stats pass). (Clarity's x1.5 was cut in B2, Dec 6.)
+    else player.mp=Math.min(maxMP(L),player.mp+maxMP(L)*(player.sit?0.12:0.05)*fire*dt);
     // Heals over time (Cleric's Renew) tick every 2s; each tick also burns nearby undead.
     if(player.hots&&player.hots.length)for(let i=player.hots.length-1;i>=0;i--){const o=player.hots[i];o.t-=dt;o.next-=dt;
       if(o.next<=0){o.next+=HOT_TICK;const h=Math.round(o.heal*rr(ROLL.soft[0],ROLL.soft[1]));player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#7dffa6');if(o.holy)holyPulse(o.heal*o.holy,o.name,o.holyAll);}
@@ -145,11 +144,12 @@ function update(dt){
       else if(m.arrCalm&&arriveHold(m)){} // calm after your arrival: stands its ground, doesn't wander into you
       else{m.wt-=dt;if(m.wt<=0){m.wt=rr(2,6);m.wx=m.hx+rr(-20,20);m.wy=m.hy+rr(-14,14);if(blocked(m.wx,m.wy)){m.wx=m.hx;m.wy=m.hy}}
       moveToward(m,m.wx,m.wy,m.def.spd*0.35,dt);}
+      // Notice range scales gently with level (noticeRange, js/combat.js; B2 Dec 6): each player at their own level, pets 0.8x of yours.
       // Noticing needs line of sight (v0.339, owner Dec 1: mobs noticed you through walls and round corners); same wall
       // test as spells (sightClear, js/path.js). A pack still helps a packmate it can't see (engage pulls the group).
-      if(!m.aloof&&!player.dead&&!(player.fd>0)&&!hidden()&&!(m.calm>0)&&dist(m,player)<m.def.aggro&&m.lv>player.lvl-3&&!arriveHold(m)&&sightClear(m,player)){engage(m);log(cap(m.def.name)+' notices you!','#ffb37a')}
-      else if(!m.aloof&&pet&&dist(m,pet)<m.def.aggro*0.8&&m.lv>player.lvl-3&&!arriveHold(m)&&sightClear(m,pet)){engage(m,true);log(cap(m.def.name)+' notices your skeleton!','#ffb37a')}
-      else if(net.shared&&net.role==='host'&&!m.aloof&&!(m.calm>0)){const q=peersHere().find(p=>!p.hid&&dist(m,p)<m.def.aggro&&m.lv>(p.lv||1)-3&&sightClear(m,p));if(q)engage(m,false,q.id)} // multiplayer: it notices another player
+      if(!m.aloof&&!player.dead&&!(player.fd>0)&&!hidden()&&!(m.calm>0)&&dist(m,player)<noticeRange(m,player.lvl)&&m.lv>player.lvl-3&&!arriveHold(m)&&sightClear(m,player)){engage(m);log(cap(m.def.name)+' notices you!','#ffb37a')}
+      else if(!m.aloof&&pet&&dist(m,pet)<noticeRange(m,player.lvl)*0.8&&m.lv>player.lvl-3&&!arriveHold(m)&&sightClear(m,pet)){engage(m,true);log(cap(m.def.name)+' notices your skeleton!','#ffb37a')}
+      else if(net.shared&&net.role==='host'&&!m.aloof&&!(m.calm>0)){const q=peersHere().find(p=>!p.hid&&dist(m,p)<noticeRange(m,p.lv)&&m.lv>(p.lv||1)-3&&sightClear(m,p));if(q)engage(m,false,q.id)} // multiplayer: it notices another player
     }else if(m.state==='chase'){
       const pOut=player.dead&&!allyOn(m); // multiplayer: with you down, a monster on your partner keeps at them
       if(pOut){m.state='return';return}

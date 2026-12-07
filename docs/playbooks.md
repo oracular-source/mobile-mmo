@@ -2,6 +2,8 @@
 
 How each class is meant to be played solo, written as rules: **when X, do Y.** The testing-grounds sim will follow these so its balance numbers match real play. Rules are in priority order: the sim checks from the top and does the first one that fits.
 
+**Unlock levels (B2, owner Dec 6–7):** every class starts with 2 buttons and gets a new one at levels 3, 5, 7, 8, 9 and 11 (8 in all). The level column in the tables below is from before B2; the real levels are in the game data (`js/data/classes.js`) and `docs/spells.md`. Bots only use spells they've learned, so the rules still hold.
+
 **Status:** Druid, Warrior, Necromancer and Rogue are on their second draft (owner's answers in). Batch 1 (Cleric, Enchanter, Paladin, Shadow Knight, Wizard) is on its second draft (owner's answers and signature twists in), Nov 17. The sim (`js/sim.js`) plays all nine classes by these rules (batch 1 bots since v0.17). **Batch 2 (Magician, Ranger, Monk, Shaman, Bard) is built (v0.18) and the sim plays all five by these rules.** All 14 classes now have a bot.
 
 Things all classes share (from the game rules today):
@@ -14,14 +16,14 @@ Things all classes share (from the game rules today):
 - **Level 10+ choices the bots now play right (v0.198):** the bolt-dodge Blink rule never uses a hop backwards (the Ranger's Disengage); Magician with **Volatile** only blows up a pair when the pet is Fire, the pet is dying, or the blast kills two (never a healthy Earth tank in a boss fight); Paladin with **Crusader Strike** uses it on its target whenever it's ready.
 - **Bard with gear (v0.197):** at level 10+ with STR 10 or more, the Bard stands and fights named in melee like the other melee classes instead of the slow Dirge kite (the kite stays for a naked or low-level Bard).
 - **Named with guards (every class, v0.74):** when a named comes with guards (the Drowned Prior's dead, the Bellringer's pair, Malrec's deacons), kill the guards first, lowest health first and ones in reach before far ones; leave alone anything you have mezzed or charmed. Kill Malrec's candle wisps as they drift in. Once the named is under a fifth of its health, finish it. Adds a boss raises mid-fight (Gnawbone's rats) don't count: keep on the boss. **Exception: the Skeleton King's bone bats (v0.271)** die in one hit, so swat them first (nearest, lowest health), area spells welcome, then back onto him.
-- **Telegraphs on the ground (every class, v0.74):** step out of a ring marked under you (Ember Brand, a great wisp's Fire Ring, the Prior's ripples), backing away from the nearest mob. When the Bellringer heaves his clapper (Toll), stun him if you can, else step back out of reach. A heal cast (a mender's Mend, Malrec's Rite) is worth a stun, never worth running from. Named count as bosses for class rules that say "boss" (the Wizard judges Gate by the named; the Bard kites them).
+- **Telegraphs on the ground (every class, v0.74):** step out of a ring marked under you (Ember Brand, a great wisp's Fire Ring, the Prior's ripples), backing away from the nearest mob. When the Bellringer heaves his clapper (Toll), stun him if you can, else step back out of reach. A heal cast (a mender's Mend, Malrec's Rite) is worth a stun, never worth running from. Named count as bosses for class rules that say "boss" (the Bard kites them).
 
 ---
 
 ## Druid: the kiter
 **Idea:** never let the mob touch you. Slow it, rot it, and nuke it while backing away.
 
-**Before the pull (level 8+):** Barkskin up (25% less damage for 2 minutes); put it back up if it wears off mid-fight.
+**Before the pull:** Thornskin up (level 5, B2: mobs that hit you take thorn damage back, 2 minutes; in a group, pick the tank first and it goes on them instead). Level 8+: Barkskin up too (25% less damage for 2 minutes); put it back up if it wears off mid-fight.
 
 **Pull:** Creeping Rot from max range, then Tanglefoot (snare) as it comes in.
 
@@ -30,6 +32,7 @@ Things all classes share (from the game rules today):
 **Fight, level 3 and up, in order:**
 1. Health low → back off (keep kiting until the nearest free mob is well clear, not just out of reach) and cast Mending Touch once you have room (it takes 1.2s standing still).
 2. The mob is close and not snared → Tanglefoot. If Tanglefoot is on cooldown, Rootgrip (level 6) and step away.
+2b. **Starfire combo (level 7, B2):** the target is rooted (more than the 2.5s cast left) and nothing free is close enough to hit you → stand and cast Starfire. One mob, still well out, Starfire and Rootgrip both ready → Rootgrip it first, then Starfire.
 3. Rot not on the target → Creeping Rot.
 4. The mob is within melee range → walk away from it (kite) rather than stand and cast.
 5. Otherwise → Thornlash.
@@ -45,15 +48,16 @@ Things all classes share (from the game rules today):
 ## Warrior: the anvil
 **Idea:** stand in it, use cooldowns well, and pull one mob at a time. **Owner's direction (Nov 17): the Warrior is the ultimate tank,** the hardest class in the game to kill. Owner picked **Hold the Line** (less damage for each mob on you) and **Last Stand** (once a fight, a killing blow leaves you at 1 HP and you can't die for 5s). Both are passives, so no new buttons (built v0.18.2).
 
-**Pull:** Throw Stone, then wait for the mob to come to you.
+**Pull:** Throw Stone (level 8), then wait for the mob to come to you. Before level 8 (B2 moved Throw Stone there): walk up and open with Shield Bash, else Strike.
 
 **Fight, in order:**
 0. Last Stand just went off and Bandage is ready → Bandage (nothing can kill you for 5s, so this is the safest heal of the fight).
-1. Health low and Defensive Stance ready (level 6) → Defensive Stance.
+1. Health low and Defensive Stance ready (level 7) → Defensive Stance.
 2. Health low and nothing hitting you → Bandage (2s cast; a hit interrupts it).
+2b. A mob in the fight is going for someone else (a groupmate or their pet) and Taunt is ready (level 11, B2) → Taunt it back onto you. (Solo this never comes up.)
 3. The mob is trying to run (low health) → Hamstring.
 4. Shield Bash ready → Shield Bash.
-5. Two or more mobs next to you and Cleave ready (level 8) → Cleave.
+5. Two or more mobs next to you and Cleave ready (level 9) → Cleave.
 6. Otherwise → Strike.
 
 **Losing the fight:** keep fighting. In the sim a Warrior never runs; if it dies, that counts as a death in the results.
@@ -73,14 +77,16 @@ Things all classes share (from the game rules today):
 
 **Fight, in order:**
 1. Health very low and Feign Death ready (level 6) → Feign Death. Mobs forget you and the pet keeps fighting.
+1b. Something is hitting you and Bone Shield isn't up (level 7, B2) → Bone Shield (the bones soak the next 3 hits).
 2. Two or more mobs → Dread the one with the **most health** and fight the weaker one. When the Dread wears off and that mob starts walking back toward you, Dread it again.
 3. Plague not on a mob you're fighting → Siphon Plague (spread it to every mob in the fight).
+3b. A mob is coming at you and isn't snared (level 5, B2) → Clinging Darkness on it (snare + DoT, keeps it off you while the pet works). Otherwise, with mana above half, keep Clinging Darkness on the target as a second DoT.
 4. Pet below half health (level 8) → Mend Bones.
 5. Health below about 70% → Lifetap (heals you).
 6. Nothing is attacking you and the pet is tanking → **sit** for mana right away, while the plague and pet work. Stand when something turns on you.
 7. Otherwise → Lifetap.
 
-**Losing the pet mid-fight:** Dread the mob, back off, and recast Raise Bones if there's time. If not, Feign Death.
+**Losing the pet mid-fight:** Dread the mob (Dread on cooldown: Clinging Darkness to slow it), back off, and recast Raise Bones if there's time. If not, Feign Death.
 
 **Between fights:** sit until mana is about 80%.
 
@@ -89,12 +95,13 @@ Things all classes share (from the game rules today):
 ## Rogue: the ambusher
 **Idea:** open from Hide for a big Backstab, then keep the mob stunned or confused so you can Backstab again.
 
-**Pull:** Hide, sneak up, and open with Backstab (triple damage, can't miss). Throwing Knife only to split one mob off a group.
+**Pull:** Hide, sneak up, and open with Backstab (triple damage, can't miss). Throwing Knife only to split one mob off a group. **Before Hide (levels 1-2, since B2):** walk in and Stab; Backstab when it's ready and you're behind.
 
 **Fight, in order:**
-1. Something is fighting you and Evade is ready (level 5) → Evade, then Backstab right away (triple damage, can't miss). **Evade is damage, not an escape** (owner's call, Nov 17).
+1. Something is fighting you and Evade is ready (level 7 since B2) → Evade, then Backstab right away (triple damage, can't miss). **Evade is damage, not an escape** (owner's call, Nov 17).
 2. Mob stunned or Evaded and Backstab ready → Backstab (double or triple damage from any side).
 3. Gouge ready → Gouge (stun), then Backstab. Against a boss, save Gouge for when it starts casting: the stun breaks the bolt (v0.23).
+3b. Two or more mobs near the target and Throwing Knife ready (level 5) → Knife: it bounces to the others (Gnawbone's rats). Not when one of them is Blinded (the bounce would wake it).
 4. Rend not on the target → Rend.
 5. Otherwise → Stab.
 
@@ -158,21 +165,22 @@ New rules this batch needs (everything else reuses what the game already has):
 | Lvl | Ability | Kind | What it does |
 | --- | --- | --- | --- |
 | 1 | Mind Lash | nuke | Cheap instant hit, spammable (main attack, added Nov 18) |
-| 1 | Mind Rot | dot | Damage over time |
 | 1 | Mesmerize | mez | Puts a mob to sleep until it's hit, up to ~20s |
-| 2 | Animate Blade | pet | A floating sword fights for you for 2 minutes (weak, doesn't tank long) |
-| 3 | Slow Mind | snare | Mob moves **and attacks** slower |
-| 4 | Clarity | buff | Faster mana regen for you (lasts until you die). Starts in the spellbook, not on a button: swap it in to cast |
-| 5 | Charm | charm | A mob fights for you for 20–40s, then breaks free and attacks you |
-| 6 | Color Flash | stun | Stuns every mob near you (escape button) |
-| 8 | Phantasm | pet | A see-through copy of you appears; mobs attack it for a few seconds |
+| 3 | Animate Blade | pet | A floating sword fights for you for 2 minutes (weak, doesn't tank long) |
+| 5 | Slow Mind | snare | Mob moves **and attacks** slower |
+| 7 | Mind Rot | dot | Damage over time |
+| 8 | Charm | charm | A mob fights for you for 20–40s, then breaks free and attacks you |
+| 9 | Color Flash | stun | Stuns every mob near you (escape button) |
+| 11 | Phantasm | pet | A see-through copy of you appears; mobs attack it for a few seconds |
 
-**Before pulling:** Clarity if it isn't on. Animate Blade up (level 2).
-**Pull:** Mind Rot on one mob. If more than one comes, Mesmerize every extra one right away.
+(Unlock levels from B2, Dec 6.)
+
+**Before pulling:** Animate Blade up (level 3). (Clarity was cut in B2, Dec 6.)
+**Pull:** Mind Rot on one mob (levels 1–6, before Mind Rot: Mind Lash). If more than one comes, Mesmerize every extra one right away.
 **Fight, in order:**
 1. A mob not currently fought is awake and coming at you → Mesmerize it.
-2. Health low and two or more on you → Color Flash, back off, Mesmerize. Level 8: Phantasm first.
-3. Level 5+, a mob your level or lower is asleep or free and Charm ready → Charm it and send it at the target. **When the charm is about to break** (the bar runs low) → Mesmerize your pet the moment it turns, then kill it or walk away.
+2. Health low and two or more on you → Color Flash, back off, Mesmerize. Level 11: Phantasm first.
+3. Level 8+, a mob your level or lower is asleep or free and Charm ready → Charm it and send it at the target. **When the charm is about to break** (the bar runs low) → Mesmerize your pet the moment it turns, then kill it or walk away.
 4. Slow Mind not on the target → Slow Mind.
 5. Mind Rot not on the target → Mind Rot.
 6. Blade expired and nothing on you → Animate Blade.
@@ -249,11 +257,11 @@ New rules this batch needs (everything else reuses what the game already has):
 | 4 | Fireball | nuke | Big nuke, 2.5s cast, costs a lot |
 | 5 | Frost Nova | area nuke | Hits and freezes every mob around you briefly |
 | 6 | Mana Shield | buff | Damage hits your mana first for 10s (1 mana per 2 damage) |
-| 8 | Gate | move | Teleport to the Gate Road guards (safe stop / escape), long cast |
+| 11 | Flame Wall | ground | Fire on the ground for 8 s that burns every mob in it (Dec 7, replaces Gate) |
 
 **Pull:** Fireball from max range (level 4), else Frost Bolt.
 **Fight, in order:**
-1. Health low and Gate ready (level 8) and losing → Gate out (counts as an escape, not a death). Against a boss, "losing" means the boss is above 40%, not whatever skeleton you're targeting (v0.23).
+1. Two or more coming at you and Flame Wall ready (level 11) → lay it on the closest so they walk through it.
 2. Health low → Mana Shield (level 6), Blink away, Freeze.
 3. Mob frozen and Shatter ready → Shatter.
 4. Mob within melee range and Freeze ready → Freeze, step back, then Shatter.
@@ -267,7 +275,7 @@ New rules this batch needs (everything else reuses what the game already has):
 ### Settled for batch 1 (Nov 17)
 - Cleric's Divine Aura: you can't attack inside it. Fine, and a model for boss mechanics later (see the boss telegraph card on the board).
 - Enchanter charm always breaks toward you: high risk, high reward.
-- Wizard gets Gate at level 8. Teleports are fine early; mounts may come later anyway.
+- ~~Wizard gets Gate at level 8.~~ Gate cut (owner, Dec 7): Flame Wall at level 11 instead; Gate in the backlog (maybe level 30–40).
 - Shadow Knight keeps Feign Death.
 
 ---
@@ -382,13 +390,12 @@ New rules this batch needs:
 | 1 | Sicken | dot | Poison over time |
 | 1 | Minor Healing | heal | Medium heal, 1.5s cast |
 | 2 | Drowsy | slow | Mob attacks 30% slower (not a snare: it still runs at full speed) |
-| 3 | Spirit of the Wolf | buff | Faster run speed for you and anyone nearby, until you die; no speed while in a fight (v0.24) |
 | 4 | Swarm | dot | Second DoT (insects); runs alongside Sicken |
 | 5 | Venom Totem | totem | A totem on the ground poisons mobs near it for 20s |
-| 6 | Spirit Ward | buff | More armor and health for you and anyone nearby, until you die. Starts in the spellbook: swap it in to cast |
+| 6 | Spirit Ward | buff | More armor and health for you and anyone nearby, until you die (on the bar since B2) |
 | 8 | Cannibalize | health for mana | Trade 15% of your health for mana, instant |
 
-**Before pulling:** Spirit of the Wolf and Spirit Ward up (buff bar).
+**Before pulling:** Spirit Ward up (buff bar). (Spirit of the Wolf was cut in B2, Dec 6.)
 **Pull:** Sicken from max range, then Drowsy as it arrives.
 **Levels 1–3 (before Swarm):** Drowsy and Sicken on it, then stand and Spear Jab. Heal when low.
 **Fight, level 4+, in order:**

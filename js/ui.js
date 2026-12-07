@@ -58,7 +58,7 @@ function buildControls(){
       const b=document.createElement('div');b.className='gb'+(i===0?' main':'');b.dataset.slot=i;
       b.style.cssText='width:'+W+'px;height:'+H+'px;font-size:'+FS+'px;bottom:'+(MB+(3-row)*(H+G))+'px;'+side+':'+(M+fromEdge*(W+G))+'px';
       b.innerHTML=slotHTML(i,true,H-Math.ceil(FS*1.2)-3);
-      b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;castSlot(i);flash(b)});
+      b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;castSlot(i);flash(b);if(loadout[i])delete newSpells[loadout[i]];b.classList.remove('newsp')});
       ctrl.appendChild(b);
     }
     const tb=MB+4*(H+G)+TGT_GAP,tw=W,th=Math.round(H*0.72);
@@ -93,7 +93,16 @@ function buildControls(){
   // The Classic fan layout was removed in v0.29.1 (owner); it's in git history (v0.28.1, js/ui.js) if we ever want it back.
   sideBar(settings.left?'right':'left');
   ctrlEls=Array.from(ctrl.querySelectorAll('[data-slot]'));
+  markNewSpells();
 }
+// A spell you just learned glows gold on the bar (B2, owner Dec 6: teach it when it happens) until you press it or ~12 s pass.
+// Kept by id and re-marked on every rebuild, since buildControls redraws the buttons.
+const newSpells={};
+function markNewSpells(){const now=performance.now();
+  for(const id in newSpells){if(newSpells[id]<now){delete newSpells[id];continue}
+    const i=loadout.indexOf(id);if(i<0)continue;
+    ctrl.querySelectorAll('[data-slot="'+(i===0?'c':i)+'"],[data-slot="'+i+'"]').forEach(el=>el.classList.add('newsp'))}}
+function newSpell(id){newSpells[id]=performance.now()+12000;markNewSpells();setTimeout(()=>{delete newSpells[id];ctrl.querySelectorAll('.newsp').forEach(el=>{const sl=el.dataset.slot,j=sl==='c'?0:+sl;if(loadout[j]===id)el.classList.remove('newsp')})},12100)}
 // Side column, on the other edge from the spells (left for right-handed players), stacked right
 // above the chat box: slot 7, slot 8, then Sit. Shown in both joystick and tap-to-move.
 // Kept to 2 spells so the screen never shows more than 8 ability buttons (a design rule).
@@ -128,7 +137,7 @@ function sideBar(side,sitOnly){
     const b=document.createElement('div');b.className='fb side'+(loadout[i]?'':' empty');b.dataset.slot=i;
     b.style.cssText='width:'+sz+'px;height:'+sz+'px;bottom:'+(base+(2-k)*(sz+gap))+'px;'+side+':8px';
     b.innerHTML=slotHTML(i,true);
-    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;castSlot(i);flash(b)});
+    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;castSlot(i);flash(b);if(loadout[i])delete newSpells[loadout[i]];b.classList.remove('newsp')});
     ctrl.appendChild(b);
   });
 }

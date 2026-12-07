@@ -22,7 +22,7 @@ const XR={holy:40,spores:40,twin:40,mass:40,leap:90,decoy:110,feint:30,splashPet
 // Hits and heals grow from level 0 (dmg[0] + dmg[1] x your level); ground circles, traps, songs and heals over time grow
 // from the level you learn them, like every timer and extra. abVal is the one place that rule lives.
 const FROM_LEARN={hot:1,ground:1,trap:1,song:1};
-const abVal=(a,key,L)=>a[key]?lvAt(a[key],(key==='dmg'||key==='heal')&&!FROM_LEARN[a.kind]?0:a.lvl,L==null?player.lvl:L):0;
+const abVal=(a,key,L)=>a[key]?lvAt(a[key],(key==='dmg'||key==='heal'||key==='dot')&&!FROM_LEARN[a.kind]?0:a.lvl,L==null?player.lvl:L):0; // dot: a snare's ticks (Clinging Darkness) grow like a DoT's
 /* ---------- Combat ---------- */
 let pet=null; // your one pet: Necro skeleton, Shadow Knight minion, Enchanter sword, or a charmed mob
 let decoy=null; // Enchanter's Phantasm: a see-through copy of you that nearby mobs attack for a few seconds
@@ -51,6 +51,9 @@ const respawnTime=m=>(m.def.boss||m.def.named||m.def.rare||m.type==='gnaw')?300:
 // soak, 2 for the Wizard since v0.225, so the shield is worth its mana). Returns what's left to hit your health.
 function shieldDmg(dmg){
   if(player.buffs.aura>0){floatText(player.x,player.y-20,'IMMUNE','#ffd27a');return 0}
+  // Bone Shield (any buff with soakHits): each of the next few hits has up to soakEach taken off, then the bones are gone.
+  if(player.soakN>0&&dmg>0&&player.buffs[player.soakB]>0){const soak=Math.min(player.soakEach,dmg);dmg-=soak;player.soakN--;floatText(player.x+6,player.y-24,'-'+Math.round(soak)+' '+player.soakTxt,'#e8e2cf');
+    if(player.soakN<=0){player.buffs[player.soakB]=0;log('Your '+player.soakName+' shatters.','#ffb37a')}}
   if(player.vshield>0&&dmg>0){const soak=Math.min(player.vshield,dmg);player.vshield-=soak;dmg-=soak;floatText(player.x+6,player.y-24,'-'+Math.round(soak)+' shield','#a0d890')} // Verdant Touch's shield
   if(player.buffs.mshield>0&&player.mp>0){const per=(ABI.mshield&&ABI.mshield.soak)||1,soak=Math.min(player.mp*per,dmg);player.mp-=soak/per;dmg-=soak;floatText(player.x+6,player.y-24,'-'+Math.round(soak)+' mana','#7dbbff');if(player.mp<1){player.buffs.mshield=0;log('Your Mana Shield collapses.','#ffb37a')}}
   return dmg;
@@ -70,11 +73,14 @@ const fightingMe=()=>mobs.filter(m=>!m.dead&&m.state==='chase'&&victim(m)===play
 // So you can get your bearings, buff, and pick your own fight; big pulls you choose stay allowed.
 const ARRIVE={grace:3,pad:32,close:0.6}; // grace seconds; pad: counts as "within reach" this far past its notice range (covers idle wandering, ~1.5 tiles); close: wakes if you get this much nearer than you landed
 function arriveSafe(){if(zoneId==='arena'||simState.busy){arriveEnd();return}player.arriveT=time+ARRIVE.grace;player.arriving=1;
-  mobs.forEach(m=>{if(m.dead)return;const d=dist(m,player);if(d<m.def.aggro+ARRIVE.pad){m.arrCalm=1;m.arrD=d;m.wx=m.x;m.wy=m.y}})}
+  mobs.forEach(m=>{if(m.dead)return;const d=dist(m,player);if(d<noticeRange(m,player.lvl)+ARRIVE.pad){m.arrCalm=1;m.arrD=d;m.wx=m.x;m.wy=m.y}})}
 function arriveEnd(){if(!player.arriving)return;player.arriving=0;player.arriveT=0;mobs.forEach(m=>{m.arrCalm=0})}
+// How far m notices a player of level lvl (AGGRO in js/data/mobs.js): higher mobs see a bit further, lower ones a bit less.
+function noticeRange(m,lvl){const k=Math.min(AGGRO.cap,Math.max(AGGRO.floor,1+AGGRO.step*(m.lv-(lvl||1))));
+  const z=AGGRO.zone[zoneId];return m.def.aggro*k*(z==null?1:z)}
 // True while m should leave you (and your pet beside you) alone because you just arrived.
 function arriveHold(m){if(!player.arriving)return false;if(time<player.arriveT)return true;if(!m.arrCalm)return false;
-  const d=dist(m,player);if(d>m.def.aggro+ARRIVE.pad||d<Math.min(m.arrD,m.def.aggro)*ARRIVE.close){m.arrCalm=0;return false}return true}
+  const d=dist(m,player),R=noticeRange(m,player.lvl);if(d>R+ARRIVE.pad||d<Math.min(m.arrD,R)*ARRIVE.close){m.arrCalm=0;return false}return true}
 function engage(m,byPet,ally){ // ally: the id of another player who pulled it (multiplayer host)
   if(m.mirror){if(byPet)m.threat.pet+=1;else m.threat.p+=1;if(!player.target)player.target=m;return} // a copy of the host's monster: the host decides
   if(m.dead||(player.dead&&!ally)||m.def.drift)return; // a candle wisp never turns to fight (v0.63)
@@ -136,6 +142,8 @@ function toughness(def,lv){
 function xpFor(lv,def,L){const mult=Math.max(0.1,Math.min(1.6,1+0.2*(lv-L)));
   if(def.noxp)return 0;
   return Math.round(xpEven(lv)*toughness(def,lv)*mult*(def.boss||def.end?6:(def.named||def.rare)?3:1))}
+// The area's XP knob (AREA_XP in mobs.js): z is a zone id ('chapel') or a map name; the game's own zone when left out.
+function areaXP(z){if(z===undefined)z=zoneId;return AREA_XP[AREA_OF[z]||z]||1}
 // XP needed for each level, worked out from KILLS_PER_LEVEL (mobs.js): that many even-level standard kills.
 const NEED=KILLS_PER_LEVEL.map((k,L)=>Math.round(k*xpEven(L)));
 const need=L=>NEED[L]||NEED[NEED.length-1];
@@ -147,8 +155,9 @@ function levelUps(){
     log('You have reached level '+player.lvl+'!','#ffd27a');
     const learned=AB.filter(a=>a.lvl===player.lvl);
     applyForks();syncBar(); // new spells go straight onto the next empty slot of the bar (owner, Nov 29)
-    learned.forEach(a=>log('You have learned '+a.name+'! '+(loadout.indexOf(a.id)>=0?'It is on your spell bar.':'Your bar is full: it waits in Menu → Spells.'),'#7dffa6'));
-    buildControls();
+    learned.forEach(a=>{const w=(typeof spellInfo==='function'?(spellInfo(BASE_AB[a.id]||a)||{}).what:'')||'';
+      log('You have learned '+a.name+'! '+w+' '+(loadout.indexOf(a.id)>=0?'It is on your spell bar.':'Your bar is full: it waits in Menu → Spells.'),'#7dffa6')});
+    buildControls();learned.forEach(a=>newSpell(a.id)); // the new button glows until pressed (B2)
     // A new skill choice (level 10, 12, 14): never pause (v0.56), so no window; the banner says it and Menu pulses.
     const fd=forkDue()&&forkDue().lvl===player.lvl;
     const sub=(learned.length?'New: '+learned.map(a=>a.name).join(', '):'')+(fd?(learned.length?' · ':'')+'Skill choice: open Menu':'');
@@ -173,7 +182,7 @@ function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the
   mobPay(m,how)}
 // The kill's rewards (split from killMob, owner Nov 30, so Malrec's can wait for his finale).
 function mobPay(m,how){
-  let xp=xpFor(m.lv,m.def,player.lvl);
+  let xp=Math.round(xpFor(m.lv,m.def,player.lvl)*areaXP()); // the area's XP knob (B2)
   if((m.gn||1)>1)xp=Math.round(xp*(GROUP_XP[Math.min(GROUP_XP.length-1,m.gn)]||1)); // a group shares each kill (v0.191)
   const credit=m.pdmg+(m.adm||0)>=m.odmg; // your partner's damage counts as yours (adm)
   if(player.lvl>=LEVEL_CAP)xp=0;
@@ -230,6 +239,8 @@ function hurtPlayerNow(m){
   if(dmg>0){floatText(player.x,player.y-20,String(dmg),'#ff5a5a');if(floatWait>0){const w=floatWait;setTimeout(()=>sfxHurt(m),w*1000)}else sfxHurt(m)} // sound: the monster's own attack + the thud (js/audio.js)
   // Magician's Flame Shield: whatever hits you gets burned back.
   if(player.buffs.fshield>0&&player.bval&&player.bval.fshield&&!m.dead&&!(player.fsPet&&pet))hitMob(m,player.bval.fshield*rr(ROLL.soft[0],ROLL.soft[1])*(1-m.def.armor),'shield','Flame Shield');
+  // Druid's Thornskin (on you from yourself or from a Druid in your group): whatever hits you takes thorn damage back.
+  if(player.buffs.thornskin>0&&player.bval&&player.bval.thornskin&&!m.dead)hitMob(m,player.bval.thornskin*rr(ROLL.soft[0],ROLL.soft[1])*(1-m.def.armor),'shield','Thornskin');
   // Retaliation (Warrior fork): every hit taken during the stance strikes back.
   if(player.buffs.stance>0&&player.retal&&!m.dead)hitMob(m,player.retal*rr(ROLL.soft[0],ROLL.soft[1])*(1-m.def.armor),'direct','Retaliation');
   // An ash wisp's touch (v0.62) burns mana as well as health.
@@ -267,7 +278,7 @@ function playerDie(m){
   $('dkiller').textContent='Slain by '+m.def.name;$('dxp').textContent=soulDrop();
   // Death ends every fight: clear threat and lingering DoTs (a DoT tick after you respawn used to re-aggro the mob), then send mobs home.
   mobs.forEach(o=>{if(o.dead)return;const al=allyOn(o);o.threat.p=0;o.threat.pet=0;o.petHit=0;o.dots=[];if(al)return;o.root=0;o.snare=0;o.fear=0;o.stun=0;o.lost=0;if(o.state==='chase')o.state='return'}); // multiplayer: a monster your partner is fighting keeps fighting them
-  player.buffs={};player.bval={};player.lsUsed=false;player.hots=[];player.songs=[];decoy=null;grounds.length=0;traps.length=0; // buffs (Clarity, Barkskin...) and songs last until you die
+  player.buffs={};player.bval={};player.lsUsed=false;player.hots=[];player.songs=[];decoy=null;grounds.length=0;traps.length=0; // buffs (Barkskin, Thornskin, Bone Shield...) and songs last until you die
   if(pet&&pet.charm)releaseCharm(true);
   else if(pet){log('Your '+petName()+' is gone.','#9aa');pet=null;}
   pet2=null;player.ward=0;player.ambush=0;player.freeSummon=0;player.vshield=0;player.wrathT=0;player.kidney=0;player.tempo=0;player.drainM=null;
@@ -597,7 +608,7 @@ function cast(a,quiet){
   // Reaping Cleave (Shadow Knight fork) needs two or more mobs next to you; Rending Blow needs your target next to you.
   if(a.need2&&mobs.filter(m=>!m.dead&&dist(m,player)<=a.radius+pad(m)).length<2){if(!quiet)log(a.fork+' needs two or more enemies next to you.','#9aa');return false}
   if((a.single||a.needT)&&!(player.target&&!player.target.dead&&dist(player.target,player)<=a.radius)){if(!quiet)log(a.fork+' needs your target next to you.','#9aa');return false}
-  if((a.kind==='heal'||a.kind==='hot')&&allyPicked()&&!allyReach(quiet))return false; // healing your partner: in range and in sight
+  if((a.kind==='heal'||a.kind==='hot'||a.ally)&&allyPicked()&&!allyReach(quiet))return false; // healing your partner (or an ally:1 buff like Thornskin): in range and in sight
   if(a.tgt){
     t=player.target;
     // Settings "Mez: Nearest add" (Dec 6; default "My target"): Mesmerize goes on the closest awake mob coming at you that you
@@ -734,6 +745,8 @@ function applyAbilityCore(a,t,fromHide){
   else if(a.kind==='root'){t.root=at(a.dur,a)*durMult(t);burst(t.x,t.y,a.col,8);log(cap(t.def.name)+' is held by roots ('+Math.round(t.root)+'s).','#c8b07a');engage(t);}
   else if(a.kind==='snare'){if(a.dmg){if(a.beam&&!a.bow&&!(isSpellBolt(a)&&(boltNew=spellBolt(player,t,a.beam,glowLv(a)))))beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});if(a.bow&&!logMute){if(hasBow())arrowFly(t,a.beam);else bolaToss(t)}hitMob(t,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult,'direct',a.name);if(t.dead)return}
     t.snare=at(a.dur,a)*durMult(t);if(a.aslow){t.aslow=t.snare;t.aslowX=a.slowX||MOBX.aslow;t.slowCast=1;t.deepSlow=a.deepSlow||0;if(a.drain)player.drainM={m:t,x:a.drain}} /* Deep Slow, Mind Drain (Enchanter forks) */{const n0=parts.length;burst(t.x,t.y,a.col,8);if(a.bow&&!hasBow())parts.length=n0} /* the bola wraps it instead: same rolls, no teal specks (owner, v0.245) */log(cap(t.def.name)+' is slowed by your '+a.name+' ('+Math.round(t.snare)+'s).','#9fd0d0');engage(t);
+    // Clinging Darkness: the snare also ticks like a DoT for as long as it holds (its own id, so it stacks with Plague).
+    if(a.dot){t.dots=t.dots.filter(d=>d.id!==a.id);t.dots.push({id:a.id,name:a.name,t:t.snare,next:DOT_TICK,dmg:abVal(a,'dot')*mult})}
     // Thornsnare (Druid fork): thorns tick while the mob walks (update.js skips the tick while it stands and swings).
     if(a.thorns){t.dots=t.dots.filter(d=>d.id!=='thorns');t.dots.push({id:'thorns',name:'Thornsnare',t:t.snare,next:DOT_TICK,dmg:at(a.thorns,a)*mult,walk:1})}
     // Tangle Field: every other mob near the target is snared too, for a shorter time.
@@ -753,7 +766,9 @@ function applyAbilityCore(a,t,fromHide){
     if(a.splash)mobs.filter(m=>m!==t&&!m.dead&&dist(m,t)<=a.splash).forEach(m=>{m.aslow=at(a.dur,a)*durMult(m);m.aslowX=a.aslowX;burst(m.x,m.y-6,a.col,5);engage(m)});} // Drowsy Cloud
   // Ranger's Hunter's Mark: your hits on it do more until it dies.
   else if(a.kind==='mark'){t.mark=a.mark||1.2;burst(t.x,t.y-10,a.col,8);floatText(t.x,t.y-26,'MARKED','#ffb37a');log(cap(t.def.name)+' is marked. Your hits on it do '+Math.round((t.mark-1)*100)+'% more.','#ffb37a');engage(t);}
+  else if(a.kind==='buff'&&a.ally&&netBuffPicked(a,at(a.dur,a),a.val?at(a.val,a)*mult:0)){} // Thornskin with a player picked: it lands on them (js/net.js)
   else if(a.kind==='buff'){player.buffs[a.buff]=at(a.dur,a);
+    if(a.soakHits){player.soakB=a.buff;player.soakN=a.soakHits;player.soakEach=at(a.soakEach,a)*mult;player.soakName=a.name;player.soakTxt=a.name.split(' ')[0].toLowerCase()} // Bone Shield
     // Fork extras: Iron Stance / Retaliation (Warrior), Divine Shelter / Wrath (Cleric), Shared Flames (Magician).
     if(a.buff==='stance'){player.stanceX=a.stanceX||0;player.stanceHit=a.stanceHit||0;player.retal=a.retal?at(a.retal,a)*meleeMult():0}
     if(a.shelter){player.hots=(player.hots||[]).filter(o=>o.id!=='shelter');player.hots.push({id:'shelter',name:'Divine Shelter',t:at(a.dur,a),next:1,heal:at(a.shelter,a)*mult,holy:0,holyAll:0})}

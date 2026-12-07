@@ -108,6 +108,7 @@ function spellInfo(a,o){
     if(a.aslow)rules.push('Also slows its spellcasting by as much.');
     if(a.dmg){const hv=v('dmg');hitRow('Damage',hv);main=siRoll(hv,ROLL.hit)+' + '+main;}
     if(a.bow)rules.push('A bow shot (with no bow, a thrown bola: same numbers).');
+    if(a.dot){const per=v('dot'),tk=siTicks(dur,DOT_TICK,DOT_TICK);row('Damage per tick',siRoll(per,ROLL.soft));total=siN(per*tk);row('Total','≈'+total+' over the snare ('+tk+' ticks)');main+=', '+siRoll(per,ROLL.soft)+'/tick ×'+tk;rules.push('Also ticks like a DoT while the snare holds (its own DoT: stacks with your others).');}
     if(a.thorns){const tv=gp(a.thorns);rules.push('Thorns: '+siN(tv)+' every '+DOT_TICK+'s while it walks (not while it stands and swings).');}
     if(a.splash)rules.push('Also '+(a.kind==='slow'?'slows':'snares')+' every mob within '+siTiles(a.splash)+' of your target'+(a.splashX?' for '+siPct(a.splashX)+' as long':'')+'.');
     if(a.deepSlow)rules.push('Slowed mobs take '+a.deepSlow+'× from Mind Rot.');
@@ -119,17 +120,19 @@ function spellInfo(a,o){
       stance:'You take '+siPct(1-(a.stanceX||BUFFX.stance))+' less damage from every hit.'+(a.stanceHit?' Your melee hits '+siPct(1-a.stanceHit)+' softer.':''),
       aura:'Nothing can hurt you. You can\'t attack either (heals and buffs still work).',
       mshield:'Hits take your mana first: each mana point soaks '+(a.soak||1)+' damage. It collapses when your mana runs out.',
-      clarity:'Your mana comes back '+siPct(BUFFX.clarity-1)+' faster.',
       sprint:'You run '+siPct(BUFFX.sprint-1)+' faster.',
       fshield:'Whatever hits you takes damage back.',
+      thornskin:'Whatever hits the one wearing it takes thorn damage back.',
+      bones:'Bones soak the next '+(a.soakHits||3)+' hits on you, then fall apart.',
       link:'Your pet takes half of every hit on you.',
-      wolf:'You run '+siPct(BUFFX.wolf-1)+' faster, but only while nothing is fighting you.',
       ward:'+'+BUFFX.wardAC+' armor and +'+siPct(BUFFX.wardHP-1)+' max health.',
       rapid:'Shoot fires '+Math.round(1/HASTE.rapid)+'× as fast.',
       deflect:'Every melee hit on you misses.'};
     what=B[a.buff]||'A buff on you.';row('Lasts',siDur(dur));main=dur>=9999?'until death':siSec(dur);
-    if(a.val){const bv=gp(a.val);row(a.onPet?'Burn on attackers (pet)':'Burn back per hit',siRoll(bv,ROLL.soft));main=siRoll(bv,ROLL.soft)+' per hit';}
+    if(a.val){const bv=gp(a.val);row(a.onPet?'Burn on attackers (pet)':a.buff==='fshield'?'Burn back per hit':'Damage back per hit',siRoll(bv,ROLL.soft));main=siRoll(bv,ROLL.soft)+' per hit';}
     if(a.onPet)rules.push('Goes on your pet (on you when no pet is out).');
+    if(a.ally)rules.push('In a group: goes on the player you picked (tap them, like for a heal); otherwise on you.');
+    if(a.soakHits){const se=gp(a.soakEach);row('Soaks per hit','up to '+siN(se));row('Hits',String(a.soakHits));main=a.soakHits+' hits, up to '+siN(se)+' each';rules.push('Ends after '+a.soakHits+' hits or when the time runs out, whichever comes first. Works on spell bolts too.');}
     if(a.retal)rules.push('Retaliation: every hit you take strikes back for '+siN(g(a.retal)*(gear?meleeMult():1))+'.');
     if(a.shelter)rules.push('You also heal '+siN(gp(a.shelter))+' every '+HOT_TICK+'s while it lasts.');
     if(a.wrath)rules.push('When it ends, holy light hits every mob within '+siTiles(a.wrathR)+' for '+siN(gp(a.wrath))+' (1.5× on undead).');

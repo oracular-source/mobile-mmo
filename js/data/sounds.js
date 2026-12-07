@@ -473,16 +473,16 @@ const WIND_SFX={
 const SPELL_SFX={
   // Druid
   thorn:{s:'nature',p:1.25},mend:{s:'nature',good:1,p:1},snare:{s:'nature',p:1.5},rot:{s:'nature',p:0.84},
-  root:{s:'nature',p:0.75},bark:{s:'nature',good:1,p:1.125},
+  root:{s:'nature',p:0.75},bark:{s:'nature',good:1,p:1.125},thornskin:{s:'nature',good:1,p:1.5},starfire:{s:'nature',p:1.68},
   // Necromancer
   tap:{s:'shadow',p:1.25},raise:{s:'shadow',good:1,p:0.75},plague:{s:'shadow',p:0.84},dread:{s:'shadow',p:1.125},
-  mendb:{s:'shadow',good:1,p:1},
+  mendb:{s:'shadow',good:1,p:1},cdark:{s:'shadow',p:1.5},bones:{s:'shadow',good:1,p:1.68},
   // Cleric
   mheal:{s:'holy',good:1,p:1},renew:{s:'holy',good:1,p:1.25},hlight:{s:'holy',p:1.5},turn:{s:'holy',p:1.125},
   gheal:{s:'holy',good:1,p:0.75},aura:{s:'holy',good:1,p:1.68},
   // Enchanter
   mlash:{s:'arcane',p:1.5},mrot:{s:'arcane',p:1},mez:{s:'arcane',p:1.125},blade:{s:'arcane',good:1,p:0.75},
-  slow:{s:'arcane',p:0.84},clarity:{s:'arcane',good:1,p:1.25},charm:{s:'arcane',p:1.68},flash:{s:'arcane',p:0.84},
+  slow:{s:'arcane',p:0.84},charm:{s:'arcane',p:1.68},flash:{s:'arcane',p:0.84},
   phantasm:{s:'arcane',p:1.25},
   // Paladin
   loh:{s:'holy',good:1,p:0.75},pmend:{s:'holy',good:1,p:1},smiteu:{s:'holy',p:1.25},taunt:{s:'holy',p:1.125},
@@ -502,7 +502,7 @@ const SPELL_SFX={
   // Ranger
   mark:{s:'nature',p:1.5},salve:{s:'nature',good:1,p:1},
   // Shaman
-  sicken:{s:'nature',p:0.84},sheal:{s:'nature',good:1,p:1},drowsy:{s:'nature',p:1.125},wolf:{s:'nature',good:1,p:1.5},
+  sicken:{s:'nature',p:0.84},sheal:{s:'nature',good:1,p:1},drowsy:{s:'nature',p:1.125},
   swarm:{s:'nature',p:1.25},totem:{s:'nature',p:0.75},ward:{s:'nature',good:1,p:0.84},canni:{s:'nature',good:1,p:1.68},
   // Bard (non-song magic)
   lullaby:{s:'arcane',p:1.25},

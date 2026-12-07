@@ -5,6 +5,11 @@
 // HP is tuned so an even-level mob takes about 5-6 Thornlash hits (or DoTs plus a few hits).
 // reach = how far off you it stops to swing (centre to centre, px), lunge = how far its attack frames slide in; both from
 // its real pictures by tools/mob_reach.py (a 3-px gap at rest, the hit lands on you; v0.225). Rerun it after redrawing a monster.
+// Notice range by level (B2, owner Dec 6: "not super harsh, it's a phone game, space is tight"). A mob notices you from
+// its aggro range x (1 + step x (its level - your level)), never more than cap or less than floor of it, then x the zone's
+// multiplier (zone ids from AREA_OF; unlisted = 1). Mobs 3+ levels below you still ignore you (js/update.js).
+const AGGRO={step:0.10,cap:1.25,floor:0.8,
+  zone:{cross:1.0,tunnel:1.0,gy:1.0,crypt:1.0,wolf:1.0,chapel:1.0,d1:1.0,d2:1.0,town:1.0}}; // Zone 2 is bigger: e.g. 1.2 there
 const TYPES={
   rat:{name:'a grave rat',img:'rat',reach:16,lunge:3,death:'flip',lv:[1,2],hp:46,hpl:18,dmg:2.2,dmgl:1.3,spd:30,aggro:40,armor:0},
   beetle:{name:'a mire beetle',img:'beetle',reach:19,lunge:3,death:'flip',lv:[2,3],hp:41,hpl:17,dmg:3.3,dmgl:1.45,spd:24,aggro:30,armor:0.5},
@@ -100,6 +105,10 @@ const SOUL_SEEN=900;    // seconds another player's soul stays visible to you (1
 //    Named, rares and bosses skip it: they keep their flat 3x / 6x.
 const STD_MOB={hp:50,hpl:20,dmg:3.2,dmgl:1.5};
 const TOUGH_RANGE=[0.5,2];
+// 4) AREA_XP (B2, owner Dec 6): a multiplier on every kill's XP in that area (map name -> x; areas not listed pay 1x).
+//    For an area whose pace drags as a whole (the Chapel's 13-14 climb sits on the steep end of KILLS_PER_LEVEL); groups,
+//    named and rares all get it too. Never use it to tune a single mob.
+const AREA_XP={chapel:1.4};
 // 3) Spawn count lives in the map files: enough mobs that one clear takes you through most of an area's levels.
 // Check all three with DEV -> Testing grounds -> Zone 1 pace.
 // Group scaling (owner, Nov 27, a rough first pass; the real balance pass comes later). When more than one player

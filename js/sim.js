@@ -35,6 +35,7 @@ function arenaSpawn(f,L){
 const B={
   ready:id=>{const a=ABI[id];return !!a&&player.lvl>=a.lvl&&!(player.cds[id]>0)&&(!a.mana||player.mp>=manaCost(a))},
   can:id=>B.ready(id)&&player.gcd<=0&&!player.cast,
+  knows:id=>!!ABI[id]&&player.lvl>=ABI[id].lvl, // learned by this level (cooldown or not)
   use:(id,t)=>{if(t)player.target=t;return cast(ABI[id],true)},
   hp:()=>player.hp/maxHP(player.lvl),
   mp:()=>C.mana?player.mp/maxMP(player.lvl):1,
@@ -115,7 +116,10 @@ const BOTS={
   druid:{
     // Barkskin (level 8, 25% less damage, 2 min) goes up before the pull, as a player buffs before a fight. Until Nov 28 the
     // bot never cast it at all, which left naked Druids taking full Ash Bolts from Malrec.
-    prep:()=>{if(player.lvl<8||(player.buffs.bark>0&&player.gcd<=0))return true;if(B.can('bark'))B.use('bark');return player.buffs.bark>0&&player.gcd<=0}, // wait out the global cooldown too: in play you buff before walking up
+    // Thornskin (B2, level 5) goes up the same way, first; it lasts 2 min, so it's often still on from the last pull.
+    prep:()=>{if(player.cast)return false;
+      if(player.lvl>=ABI.thornskin.lvl&&!(player.buffs.thornskin>0)){if(B.can('thornskin'))B.use('thornskin');return false}
+      if(player.lvl<8||(player.buffs.bark>0&&player.gcd<=0))return true;if(B.can('bark'))B.use('bark');return player.buffs.bark>0&&player.gcd<=0}, // wait out the global cooldown too: in play you buff before walking up
     think(st){
       if(player.cast)return;
       const L=player.lvl,t=B.target();if(!t)return;
@@ -136,6 +140,11 @@ const BOTS={
       if(low){if((d>45||on.length>=2)&&B.can('mend')){B.stop();B.use('mend')}return}
       // Barkskin wore off mid-fight (long boss fights): put it back up; it's instant.
       if(L>=8&&!(player.buffs.bark>0)&&B.can('bark')){B.use('bark');return}
+      // Starfire (B2): the target is held by roots and nothing free is close enough to hit you during the 2.5 s cast: land it.
+      const safe=!th||d>=45+pad(th);
+      if(t.root>0&&t.root>2.6&&safe&&dist(player,t)<=80&&B.can('starfire')){B.stop();B.use('starfire',t);return}
+      // Starfire combo: one mob, Starfire and Rootgrip both ready, it's coming but still well out: root it first, then Starfire next tick.
+      if(B.fighting().length===1&&!(t.root>0)&&dist(player,t)>=45+pad(t)&&dist(player,t)<=80&&B.ready('starfire')&&B.can('root')){B.stop();B.use('root',t);return}
       // 2. Close and not snared: Tanglefoot, else Rootgrip.
       if(th&&d<45&&!(th.snare>0)){if(B.can('snare')){B.use('snare',th);return}if(B.can('root')){B.stop();B.use('root',th);return}}
       // Two mobs: root the extra one (level 6) and fight the first.
@@ -153,14 +162,21 @@ const BOTS={
     think(st){
       if(player.cast)return;
       const t=B.target();if(!t)return;
-      // Pull: Throw Stone, then wait for it to come.
-      if(!B.fighting().length){if(B.near(t,75)&&B.can('throw'))B.use('throw',t);return}
+      // Pull: Throw Stone, then wait for it to come. Before Throw Stone (level 8 since B2): walk up and open with Bash or Strike.
+      if(!B.fighting().length){
+        if(player.lvl>=ABI.throw.lvl){if(B.near(t,75)&&B.can('throw'))B.use('throw',t);return}
+        if(!B.near(t,14))return;
+        if(B.can('bash')){B.use('bash',t);return}
+        if(B.can('strike'))B.use('strike',t);return}
       if(t.state==='chase'&&dist(player,t)>16+pad(t)&&!(t.stun>0))B.stop();else B.near(t,14);
       const hitting=B.onMe().filter(m=>dist(m,player)<16+pad(m)&&!(m.stun>0));
       // Last Stand window: get a Bandage off while nothing can kill you.
       if(player.buffs.laststand>0&&B.can('bandage')){B.stop();B.use('bandage');return}
       if(B.hp()<0.35&&B.can('stance')){B.use('stance');return}
       if(B.hp()<0.35&&!hitting.length&&B.can('bandage')){B.stop();B.use('bandage');return}
+      // Taunt (B2): a mob in the fight going for someone else (a groupmate or their pet): pull it back onto you.
+      const off=B.fighting().find(m=>victim(m)!==player&&!(m.mez>0)&&!(m.fear>0)&&dist(m,player)<=38);
+      if(off&&B.can('wtaunt')){B.use('wtaunt',off);player.target=t;return}
       if(dist(player,t)>18+pad(t))return;
       if(t.hp/t.maxhp<0.3&&!(t.snare>0)&&B.can('ham')){B.use('ham',t);return}
       if(B.can('bash')){B.use('bash',t);return}
@@ -178,6 +194,8 @@ const BOTS={
       if(!fight.length){if(B.near(t,75)){if(B.can('plague'))B.use('plague',t);else if(B.ready('plague')||player.lvl<ABI.plague.lvl){if(B.can('tap'))B.use('tap',t)}}return}
       // 1. Health very low: Feign Death.
       if(B.hp()<0.2&&B.can('feign')){B.stop();player.sit=false;B.use('feign');return}
+      // Bone Shield (B2): something is hitting you and the bones aren't up.
+      if(on.length&&!(player.buffs.bones>0)&&B.can('bones')){B.use('bones');return}
       // Lost the pet: Dread, back off, re-raise if there's time.
       if(!pet){const th=on.sort((a,b)=>dist(a,player)-dist(b,player))[0];
         // Levels 1-3 (no pet yet): keep Plague up, Dread what gets close, back off and Lifetap.
@@ -186,6 +204,7 @@ const BOTS={
           if(!B.dot(tt,'plague')&&B.can('plague')&&dist(player,tt)<=80){B.use('plague',tt);return}
           if(B.can('tap')&&B.near(tt,75))B.use('tap',tt);return}
         if(th&&B.can('dread')){B.use('dread',th);return}
+        if(th&&!(th.snare>0)&&!(th.fear>0)&&dist(th,player)<=80&&B.can('cdark')){B.use('cdark',th);return} // Dread on cooldown: Clinging Darkness slows it
         if((!th||dist(th,player)>50)&&B.can('raise')){B.stop();B.use('raise');return}
         if(th&&dist(th,player)<30+pad(th))B.kite(th);
         if(th&&B.can('tap')&&dist(th,player)<=80)B.use('tap',th);return}
@@ -196,6 +215,10 @@ const BOTS={
       // 3. Plague on every mob in the fight.
       const bare=fight.find(m=>!B.dot(m,'plague')&&dist(player,m)<=80);
       if(bare&&B.can('plague')){B.use('plague',bare);player.target=tt;return}
+      // 3b. Clinging Darkness: on an extra mob coming at you (slows it while the pet works), else on the target as a second DoT.
+      const loose=on.find(m=>!(m.snare>0)&&!B.dot(m,'cdark')&&dist(player,m)<=80);
+      if(loose&&B.can('cdark')){B.use('cdark',loose);player.target=tt;return}
+      if(tt&&!B.dot(tt,'cdark')&&B.mp()>0.5&&dist(player,tt)<=80&&B.can('cdark')){B.use('cdark',tt);return}
       // 4. Pet below half: Mend Bones.
       if(pet.hp<pet.maxhp/2&&B.can('mendb')){B.stop();B.use('mendb');return}
       // 5. Hurt: Lifetap.
@@ -207,13 +230,14 @@ const BOTS={
     }
   },
   rogue:{
-    prep(){if(hidden())return true;if(B.can('hide'))B.use('hide');return false},
+    // (B2) Hide comes at level 3 now: before that, walk in and Stab.
+    prep(){if(hidden()||!B.knows('hide'))return true;if(B.can('hide'))B.use('hide');return false},
     think(st){
       if(player.cast)return;
       const t=B.target();if(!t)return;
       const fight=B.fighting(),on=B.onMe();
       // Escaped (version B): rest to 80% hidden, then sneak back in.
-      if(!fight.length||(hidden()&&!on.length)){
+      if((!fight.length||(hidden()&&!on.length))&&(hidden()||B.knows('hide'))){
         if(!hidden()){if(B.can('hide'))B.use('hide');return}
         if(B.hp()<0.8&&st.reset){B.stop();player.sit=true;return}
         st.reset=false;player.sit=false;
@@ -235,6 +259,10 @@ const BOTS={
       // (v0.227) With Blind, Gouge on the target while another mob is awake blinds it instead of stunning (no Backstab after): skip it.
       const blinds=ABI.gouge&&ABI.gouge.blind&&mobs.some(m=>m!==t&&!m.dead&&m.state==='chase'&&!(m.mez>0));
       if(!t.def.boss&&!blinds&&B.can('gouge')){B.use('gouge',t);return}
+      // 3b. (B2) Throwing Knife when two or more mobs are up: it bounces to the others (Gnawbone's rats).
+      // Not with a Blinded mob in bounce reach: the bounce would wake it.
+      {const nb=B.live().filter(m=>dist(m,t)<=ABI.knife.bounce.r);
+       if(B.can('knife')&&nb.length>=2&&!nb.some(m=>m.mez>0)){B.use('knife',t);return}}
       // 4. Rend.
       if(!B.dot(t,'rend')&&B.can('rend')){B.use('rend',t);return}
       // 5. Stab.
@@ -273,8 +301,7 @@ const BOTS={
   },
   enchanter:{
     prep(){if(player.cast)return false;
-      if(player.lvl>=4&&!(player.buffs.clarity>0)&&B.can('clarity')){B.use('clarity');return false}
-      if(player.lvl>=2&&!pet&&B.can('blade')){B.use('blade');return false}
+      if(player.lvl>=ABI.blade.lvl&&!pet&&B.can('blade')){B.use('blade');return false}
       return true},
     think(st){
       if(player.cast)return;
@@ -284,8 +311,9 @@ const BOTS={
       if(pet&&pet.charm&&!B.fighting().length){if(B.can('blade')){B.stop();B.use('blade')}return}
       const t=B.target();if(!t)return;
       const fight=B.fighting();
-      // Pull: Mind Rot on one mob.
-      if(!fight.length){if(B.near(t,75)&&B.can('mrot'))B.use('mrot',t);return}
+      // Pull: Mind Rot on one mob; before Mind Rot (level 7 since B2), Mind Lash. B2 moved Rot to 7 and the bot only pulled
+      // with it, so at levels 1-6 it stood waiting for mobs to wander in (Zone 1 climb 7.7 h vs ~4.2 h).
+      if(!fight.length){if(B.near(t,75)){if(B.can('mrot'))B.use('mrot',t);else if(player.lvl<ABI.mrot.lvl&&B.can('mlash'))B.use('mlash',t)}return}
       // Fight the mob that's awake; the others sleep.
       let main=player.target;if(!main||main.dead||main.mez>0||mobs.indexOf(main)<0){main=fight.find(m=>!(m.mez>0))||fight[0];player.target=main}
       const on=B.onMe();
@@ -387,7 +415,9 @@ const BOTS={
       const th=on[0],d=th?dist(th,player):999;
       // 1. Low and losing: Gate out (an escape, not a death).
       const bossM=fight.find(m=>m.def.boss||m.def.named),gl=bossM||t; // against a boss, judge by the boss, not one of its adds
-      if(B.hp()<0.35&&gl.hp/gl.maxhp>0.4&&B.can('gate')&&d>40){B.stop();B.use('gate');return}
+      /* Gate cut (owner, Dec 7) */
+      // 1b. Flame Wall (level 11, replaces Gate): two or more coming at you, lay the fire on the closest so they walk through it.
+      if(on.length>=2&&th&&d>20+pad(th)&&B.can('fwall')&&B.mp()>0.3){B.use('fwall',th);return}
       // 2. Low: Mana Shield, Blink away, Freeze.
       if(B.hp()<0.35){if(!(player.buffs.mshield>0)&&B.can('mshield')){B.use('mshield');return}
         if(th&&d<20+pad(th)&&B.can('blink')){B.faceAway(th);B.use('blink');return}
@@ -547,7 +577,6 @@ const BOTS={
   },
   shaman:{
     prep(){if(player.cast)return false;
-      if(player.lvl>=3&&!(player.buffs.wolf>0)&&B.can('wolf')){B.use('wolf');return false}
       if(player.lvl>=6&&!(player.buffs.ward>0)&&B.can('ward')){B.use('ward');return false}
       return true},
     think(st){
@@ -793,7 +822,7 @@ function paceRun(seed,goal){goal=goal||PACE_GOAL;
       for(let tries=0;tries<2;tries++){
         fights++;const r=simFight({mobs:[sp.type],lv:lv},L,seed*104729+fights,'');
         time+=r.t+(r.rest||0);
-        if(r.win){kills++;if(sp.named&&!namedAt[sp.type])namedAt[sp.type]=L;gain(xpFor(lv,TYPES[sp.type],L));return}
+        if(r.win){kills++;if(sp.named&&!namedAt[sp.type])namedAt[sp.type]=L;gain(Math.round(xpFor(lv,TYPES[sp.type],L)*areaXP(id)));return}
         if(r.death){deaths++;xp=Math.max(0,xp-Math.floor(need(L)*0.1));time+=PACE_DEATH}
       }
       if(sp.named)lost[sp.type]=L;
@@ -903,7 +932,7 @@ function climbFight(st,types,lvs,zone,wade){
   const r=simFight({mobs:types,lvs:lvs,wade:!!wade},st.L,st.seed*104729+st.fights,'');
   const killed=simState.climb;simState.climb=null;st.time+=r.t+(r.rest||0);st.fightT+=r.t;st.restT+=(r.rest||0);
   seedRng(st.seed*7919+st.fights*131+7); // loot gets its own rolls, so wearing gear can't shift the next fight's dice
-  killed.forEach(k=>{st.kills++;st.gain(xpFor(k.lv,k.def,st.L));st.copper+=Math.floor(rr(0,3)+k.lv);
+  killed.forEach(k=>{st.kills++;st.gain(Math.round(xpFor(k.lv,k.def,st.L)*areaXP(zone)));st.copper+=Math.floor(rr(0,3)+k.lv);
     if(k.noLoot||(k.type==='malrec'&&!r.win))return; // the finale's two pay nothing; Malrec's chest only opens once the finale is won
     const m={type:k.type,lv:k.lv,def:k.def};lootIds(m,zone,true).forEach(id=>{climbGive(id,k.lv);const it=ITEMS[id];
       if(it.slot||it.rar==='orb'){st.drops[it.rar]=(st.drops[it.rar]||0)+1;const so=k.def.named||k.def.boss||k.def.end||NAMED_PINKS[k.type]?'named':k.def.rare?'rare':'mob';st.src[so+' '+it.rar]=(st.src[so+' '+it.rar]||0)+1;if(it.rar==='named'||it.rar==='rare')st.good.push({min:Math.round(st.time/60),lvl:st.L,id:id,from:TYPES[k.type].name})}
@@ -960,13 +989,16 @@ function climbRun(seed,gear){
   const st={seed:seed,gear:gear!==false,L:1,xp:0,time:0,fightT:0,restT:0,deaths:0,fights:0,kills:0,copper:0,spent:0,enchants:0,chests:0,rares:0,
     drops:{},src:{},good:[],equips:[],keys:{},lost:{},lostG:{},namedSeen:{},namedAt:{},chestAt:{},areaLog:[],dungeons:[],levels:[{lvl:1,min:0}]};
   st.gain=n=>{if(st.L>=LEVEL_CAP)return;st.xp+=n;while(st.L<LEVEL_CAP&&st.xp>=need(st.L)){st.xp-=need(st.L);st.L++;st.levels.push({lvl:st.L,min:Math.round(st.time/60),kills:st.kills})}if(st.L>=LEVEL_CAP)st.xp=0};
-  let done=false,lap=0;
-  while(!done&&st.time<CLIMB_HOURS*3600){lap++;
+  let done=false,lap=0,stuck=false;
+  while(!done&&st.time<CLIMB_HOURS*3600){lap++;const f0=st.fights;
     CLIMB_AREAS.forEach(id=>{if(!done)climbArea(st,id,lap)});
-    if(st.L>=CLIMB_DUNGEON_LV)done=climbDungeon(st)}
+    if(st.L>=CLIMB_DUNGEON_LV)done=climbDungeon(st);
+    // A lap with no fight at all (every camp beat you at this level, so all are skipped) would loop forever with the clock
+    // stopped: give up and report it as stuck instead (v0.2xx: the B2 Rogue hung the climb sim this way at level 1).
+    if(!done&&st.fights===f0){stuck=true;break}}
   const worn={};Object.keys(inv.equip).forEach(sl=>worn[sl]={id:inv.equip[sl],name:ITEMS[inv.equip[sl]].name,rar:ITEMS[inv.equip[sl]].rar,ench:inv.ench[sl]||0});
   const named={};Object.keys(st.namedAt).forEach(k=>named[TYPES[k].name]=st.namedAt[k]);
-  return{seed:seed,gear:st.gear,malrec:done,laps:lap,hours:st.time/3600,fightH:st.fightT/3600,restH:st.restT/3600,lvl:st.L,deaths:st.deaths,fights:st.fights,kills:st.kills,
+  return{seed:seed,gear:st.gear,malrec:done,stuck:stuck,laps:lap,hours:st.time/3600,fightH:st.fightT/3600,restH:st.restT/3600,lvl:st.L,deaths:st.deaths,fights:st.fights,kills:st.kills,
     copper:Math.round(st.copper),spent:Math.round(st.spent),enchants:st.enchants,chests:st.chests,rares:st.rares,drops:st.drops,src:st.src,good:st.good,equips:st.equips,worn:worn,named:named,
     levels:st.levels,areas:st.areaLog,dungeons:st.dungeons,stats:{ac:stat('ac'),sta:stat('sta'),str:stat('str'),int:stat('int'),wis:stat('wis')}};
 }

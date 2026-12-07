@@ -439,3 +439,7 @@ ul.keys{list-style:none;padding:0;margin:4px 0 6px;font-size:12px}ul.keys li{mar
 #jumpbar button.off,.pjump.off{color:#8a8a8a;border-color:#555;background:#2a2a2a}
 .pjump{margin-top:3px;width:100%;font:inherit;font-size:10px;background:#2c3f50;color:#9fd8ff;border:1px solid #7fb4d8;border-radius:3px;padding:2px 4px}
 .netjump{color:#9fd8ff}
+
+/* B2: a just-learned spell glows gold on the bar until pressed */
+@keyframes newsp{0%,100%{box-shadow:0 0 0 1px rgba(255,210,122,.4)}50%{box-shadow:0 0 0 3px rgba(255,210,122,.95),0 0 12px rgba(255,210,122,.8)}}
+.pi.newsp,.fb.newsp{animation:newsp 1s ease-in-out infinite;border-color:#ffd27a}
