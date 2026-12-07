@@ -313,7 +313,7 @@ function bossThink(m,dt){
   if(m.bolt<=0&&dist(m,bf)<BOLT.range&&sightClear(m,bf)){m.casting={name:'Bone Throw',t:0,dur:BOLT.cast,bone:1};if(bf!==player)m.casting.foe=bf;floatText(m.x,m.y-34,'Bone Throw!','#e8e0c8');
     log('The Skeleton King raises a bone to throw! Stun or fear him, or get out of range.','#c8a0ff');return true}
   if(!m.added&&m.hp<m.maxhp/2){m.added=true;log('The Skeleton King calls the dead to its side!','#ffb37a'); // ?kinghead=0: the old skeleton call, to compare
-    [[-18,6],[18,6],[0,16],[-24,-6],[24,-6],[-12,18],[12,18],[0,-14]].slice(0,bossAdds(2)).forEach(o=>{const sp={type:'cskel',x:m.x+o[0],y:m.y+o[1],timer:0,mob:null,group:null,lv:[5,5],noRespawn:true};if(blocked(sp.x,sp.y)){sp.x=m.x;sp.y=m.y}const a=spawn(sp);a.state='chase';burst(a.x,a.y-6,'#b48cff',8)})}
+    [[-18,6],[18,6],[0,16],[-24,-6],[24,-6],[-12,18],[12,18],[0,-14]].slice(0,bossAdds(2)).forEach(o=>{const sp={type:'cskel',x:m.x+o[0],y:m.y+o[1],timer:0,mob:null,group:null,lv:[5,5],noRespawn:true};if(blocked(sp.x,sp.y)){sp.x=m.x;sp.y=m.y}const a=spawn(sp);a.state='chase';addAggro(a,m);burst(a.x,a.y-6,'#b48cff',8)})}
   return false;
 }
 
@@ -333,7 +333,7 @@ function kingHeadTick(m,dt){const K=m.kh;K.e+=dt;if(m.mirror)return;const T=khT(
 function kingBatOut(m,i){const n=m.kh.want,N=khNeck(m);
   const sp={type:'kbat',x:N.x,y:m.y+2,timer:0,mob:null,group:null,lv:[m.lv,m.lv],noRespawn:true};if(blocked(sp.x,sp.y)){sp.x=m.x;sp.y=m.y}
   const b=spawn(sp);b.lord=m;b.state='chase';b.atPull=1;
-  b.threat={p:m.threat.p,pet:m.threat.pet};if(m.threat.a){b.threat.a=Object.assign({},m.threat.a);b.allyHad=m.allyHad} // they go for whoever he's fighting
+  b.threat={p:m.threat.p,pet:m.threat.pet};if(m.threat.a){b.threat.a=Object.assign({},m.threat.a);b.allyHad=m.allyHad}addAggro(b,m); // they go for whoever he's fighting (addAggro: or the nearest living player, multiplayer)
   b.def=TYPES.kbat;b.maxhp=b.hp=Math.round(TYPES.kbat.hp+TYPES.kbat.hpl*b.lv); // one hit in any group: no group health (more players get more bats instead)
   b.burst=KH_BURST;b.fan=n>1?(i-(n-1)/2)/((n-1)/2):0;b.orb=i*2.4;b.ow=(i%2?1:-1)*(2.4+0.3*(i%3));b.orr=11+(i*5)%7;b.atk=1+0.25*i; // each its own swoop
   m.kh.bats.push(b)}
@@ -368,7 +368,7 @@ function namedAdds(m){
     castPlay(m,'squeal');floatText(m.x,m.y-26,a.shout||'SQUEAL!','#ffb37a',true);log(cap(m.def.name)+' '+(a.say||'squeals, and rats pour out of the walls!'),'#ffb37a');
     if(a.from==='ground')holes.length=0; // rising from the earth beside it, not out of wall holes
     for(let i=0,n=bossAdds(a.n);i<n;i++){const h=holes[i%Math.max(1,holes.length)],sp={type:a.type,x:h?h.x:m.x+(i?16:-16),y:h?h.y:m.y+6,timer:0,mob:null,group:null,lv:[a.lv,a.lv],noRespawn:true};
-      if(blocked(sp.x,sp.y)){sp.x=m.x;sp.y=m.y}const r=spawn(sp);r.state='chase';if(a.spd)r.spd=a.spd;/* adds.spd: this add runs at its own speed */if(a.hpX){r.hpX=a.hpX;r.maxhp=r.hp=Math.round(r.maxhp*a.hpX)}/* adds.hpX: a frailer add (B1: fast but quick to swat) */ // Out of a hole the rat just climbs out, no dirt (owner, v0.164); summoned beside him it still kicks up a puff.
+      if(blocked(sp.x,sp.y)){sp.x=m.x;sp.y=m.y}const r=spawn(sp);r.state='chase';addAggro(r,m);if(a.spd)r.spd=a.spd;/* adds.spd: this add runs at its own speed */if(a.hpX){r.hpX=a.hpX;r.maxhp=r.hp=Math.round(r.maxhp*a.hpX)}/* adds.hpX: a frailer add (B1: fast but quick to swat) */ // Out of a hole the rat just climbs out, no dirt (owner, v0.164); summoned beside him it still kicks up a puff.
       if(h){r.climb=HOLE_CLIMB.climb+HOLE_CLIMB.down+HOLE_CLIMB.turn;animEmerge(r,h)}else burst(r.x,r.y-4,a.col||'#5a4836',10,true)}
   }
 }
@@ -544,7 +544,7 @@ function graspLand(m,spots){let caught=false;
 function riseDead(m,dt){if(!inWater(m))return;m.riseCd=(m.riseCd===undefined?RISEN.first:m.riseCd)-dt;if(m.riseCd>0)return;m.riseCd=RISEN.every;
   m.risen=(m.risen||[]).filter(o=>!o.dead);if(m.risen.length>=bossAdds(RISEN.max)||(m.riseN||0)>=bossAdds(RISEN.total))return; // more players, more risers (bossAdds)m.riseN=(m.riseN||0)+1;
   let x=m.x,y=m.y;for(let k=0;k<8;k++){const an=rng()*6.283,qx=m.x+Math.cos(an)*rr(18,34),qy=m.y+Math.sin(an)*rr(12,22);if(!blocked(qx,qy)){x=qx;y=qy;break}}
-  const d=spawn({type:'dead',x:x,y:y,timer:0,mob:null,group:m.sp.group,lv:[RISEN.lv,RISEN.lv],noRespawn:true});d.noLoot=1;d.state='chase';d.threat.p=1;m.risen.push(d);
+  const d=spawn({type:'dead',x:x,y:y,timer:0,mob:null,group:m.sp.group,lv:[RISEN.lv,RISEN.lv],noRespawn:true});d.noLoot=1;d.state='chase';d.threat.p=1;addAggro(d,m);m.risen.push(d);
   burst(x,y-4,'#9fd8c0',12,true);floatText(x,y-20,'rises','#9fd8c0');log('The water churns, and one of the drowned dead claws its way up!','#9fd8c0')}
 // A seal that opens when a named dies (v0.66, Dungeon 1: the Drowned Prior's death drains the flood and uncovers the stairs down).
 // v0.79: the Bellringer holds the way on from his foundry the same way (an iron gate over the passage north).
@@ -733,7 +733,7 @@ function startFinale(x,y,lv){const A=curArea();finale.A=A;finale.on=true;finale.
   const mb=mobs.find(o=>o.def.end&&o.dead);if(mb)finale.body={x:mb.x,y:mb.y};const body=finale.body||{x:x,y:y};
   ['bellringer','prior'].forEach((t,i)=>{let bx=x+(i?44:-44),by=y+14;if(blocked(bx,by)){bx=x;by=y+14}
     const b=spawn({type:t,x:bx,y:by,timer:0,mob:null,group:'finale',lv:[lv,lv],noRespawn:true});
-    b.finale=1;b.noLoot=1;b.maxhp=Math.round(b.maxhp*FINALE.hp);b.hp=b.maxhp;b.state='chase';b.threat.p=1;b.graspCd=99;b.tollCd=99;finale.mobs.push(b);
+    b.finale=1;b.noLoot=1;b.maxhp=Math.round(b.maxhp*FINALE.hp);b.hp=b.maxhp;b.state='chase';b.threat.p=1;addAggro(b,null);b.graspCd=99;b.tollCd=99;finale.mobs.push(b);
     b.rising=finSoul(b,i?'prior':'bell',body.x,body.y)}); // v0.303: each one's soul flies to him and wraps into him (was BOSS_FX prior_return / bellringer_return, v0.194)
   finEyeStart(body.x,body.y); // the watching eye rises from the robes (js/malrec_finale.js)
   shake(3,0.5);log('Brother Malrec falls, and the bell tolls by itself. Out of the dark and the water they come back for him: the Bellringer and the Drowned Prior!','#d8e0ff');
@@ -809,7 +809,7 @@ function rareCall(m,dt,spd){
     floatText(m.x,m.y-20,'flees!','#ffb37a');log(cap(m.def.name)+' turns tail and runs, squeaking for help!','#ffb37a')}
   const f=m.friend;
   if(f.dead||f.state!=='idle'||Math.hypot(f.x-m.x,f.y-m.y)<20){m.called=true;
-    mobs.filter(o=>o!==m&&!o.dead&&o.state==='idle'&&Math.hypot(o.x-m.x,o.y-m.y)<48).forEach(o=>{engage(o);log(cap(o.def.name)+' answers the call!','#ffb37a')});
+    mobs.filter(o=>o!==m&&!o.dead&&o.state==='idle'&&Math.hypot(o.x-m.x,o.y-m.y)<48).forEach(o=>{engage(o);addAggro(o,m);log(cap(o.def.name)+' answers the call!','#ffb37a')});
     return false}
   if(spd>0)pathTo(m,f.x,f.y,spd,dt);return true}
 

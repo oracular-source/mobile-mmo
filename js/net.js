@@ -444,6 +444,15 @@ function netVictim(m){
   if(decoy&&dist(m,decoy)<110)return victimSolo(m);
   const t=topAlly(m);return t&&t.v>m.threat.p&&t.v>m.threat.pet?peers.get(t.id):victimSolo(m)}
 function allyEngage(m,id){m.threat.a=m.threat.a||{};m.threat.a[id]=Math.max(1,m.threat.a[id]||0);m.allyHad=1}
+// A boss's adds in a group (owner playtest, Dec 6: Gnawbone's rats all ran to the dead host while his wife fought him). A fresh
+// add has no threat, and no threat means "go for the host" (victimSolo). So it takes over the boss's threat (whoever he's
+// fighting), or else goes for the nearest living player; dead players are never picked. Host only; solo it does nothing.
+function addAggro(a,boss){if(!(net.role==='host'&&net.shared)||a.dead)return;
+  const b=boss&&!boss.dead&&boss.threat,me=player.dead?0:1;a.threat={p:0,pet:0};a.allyHad=0;
+  if(b&&((me&&(b.p>0||b.pet>0))||topAlly(boss))){if(me){a.threat.p=b.p;a.threat.pet=b.pet}
+    if(b.a){a.threat.a=Object.assign({},b.a);a.allyHad=1}if(a.threat.p>0||a.threat.pet>0||topAlly(a))return}
+  let best=null,bd=1e9;[player].concat(peersHere()).forEach(p=>{if(!p||p.dead)return;const d=Math.hypot(p.x-a.x,p.y-a.y);if(d<bd){bd=d;best=p}});
+  if(!best){a.state='return';return}if(best===player)a.threat.p=1;else allyEngage(a,best.id)}
 function netMob(id){for(let i=0;i<mobs.length;i++)if(mobs[i].nid===id)return mobs[i];return null}
 // Rescale a monster for the group size, keeping its health percentage. One already in a fight keeps its numbers until it
 // walks home (update.js calls this again then).
