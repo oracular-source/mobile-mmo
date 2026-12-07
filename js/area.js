@@ -463,7 +463,7 @@ function* paintGroundGen(A,g,groundOf){ // pauses after each row of tiles (see B
   if(!readsPixels())A.groundPx=img.data; // the minimap's colours when this browser can't read the canvas back (Firefox privacy)
   return {types:types,at:at}}
 const EDGE_STRIP=256; // game pixels of edge ground kept for the mirror past each map edge (more than the camera ever shows: about half a screen)
-let PAINT_A=null; // the area being painted, for props that look different on flooded tiles (the sunk carpet, v0.314)
+let PAINT_A=null; // the area being painted, for props that change on flooded tiles (the carpet is gone under the finale's flood, Dec 6)
 function* paintAreaGen(A){ // pauses between rows (see Build in slices)
   const W=A.w*T,H=A.h*T,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
   const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
@@ -1398,15 +1398,16 @@ function drawCryptProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,r=ah(o.x,o.y,90);
     // The King's runner (love pass v0.103, owner: the throne room's floor was bare): a long red carpet from the door to the
     // dais steps, gold border, rotted through in places (the floor shows in the holes), dusty, frayed edges, a fringe at the door end.
     const x0=X+3,w=W-6,y0=Y+1,h=H-5,PA=PAINT_A;
-    const sunk=(px,py)=>{if(!PA)return false;const tx=Math.floor(px/T),ty=Math.floor(py/T),c=PA.rows[ty]&&PA.rows[ty][tx];return !!c&&AREA_TILES[c].tags.indexOf('flood')>=0};
+    // Under the finale's flood (owner, Dec 6; was a sunk carpet seen through the water, v0.314): once the sanctum floods the
+    // carpet is simply gone, not drawn at all. Only a room that floods is touched; the King's throne room is unchanged.
+    if(PA){const flooded=(tx,ty)=>{const c=PA.rows[ty]&&PA.rows[ty][tx];return !!c&&AREA_TILES[c].tags.indexOf('flood')>=0};
+      for(let ty=Math.floor(y0/T);ty<=Math.floor((y0+h+2)/T);ty++)for(let tx=Math.floor(x0/T);tx<=Math.floor((x0+w-1)/T);tx++)if(flooded(tx,ty))return true}
     for(let j=0;j<h;j++)for(let i=0;i<w;i++){const n=ah(o.x*40+i,o.y*90+j,92),edge=i===0||i===w-1;
       const hole=(ah((o.x*40+i)>>2,(o.y*90+j)>>2,93)<0.07)&&n<0.8;if(hole)continue; // rotted through
       if(edge&&n<0.25)continue; // frayed edge
       const b=i===2||i===w-3,col=edge?'#2e0e12':b?(n<0.15?'#4a3a1c':'#7a6230'):n<0.18?'#5a3a3a':n>0.9?'#5e1e24':'#4a161c';
-      if(sunk(x0+i,y0+j)){ // under the finale's flood (owner, Nov 30): the red seen through dark water, ripples over it
-        if(n>0.93)R(x0+i,y0+j,1,1,AP.floodHi);else R(x0+i,y0+j,1,1,mixHex(col,AP.flood[1],0.62))}
-      else R(x0+i,y0+j,1,1,col)}
-    for(let i=0;i<w;i+=2)R(x0+i,y0+h,1,2+((i>>1)&1),sunk(x0+i,y0+h)?mixHex('#5a3a2a',AP.flood[1],0.62):'#5a3a2a'); // fringe at the door end
+      R(x0+i,y0+j,1,1,col)}
+    for(let i=0;i<w;i+=2)R(x0+i,y0+h,1,2+((i>>1)&1),'#5a3a2a'); // fringe at the door end
     return true}
   if(k==='smashed_coffin'){
     // Grave robbers: the lid smashed, its head-end piece still on, pieces on the floor, the crowbar left wedged under it.

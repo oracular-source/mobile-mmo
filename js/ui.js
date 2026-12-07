@@ -349,6 +349,7 @@ function renderSettings(){
     seg('Tap an enemy (1st hit)','tapCast',[['true','Target + cast'],['false','Target only']])+
     seg('Keep casting (Auto)','autoCast',[['true','On'],['false','Off']])+
     seg('Auto on rooted mobs','autoRoot',[['true','Hit them'],['false','Wait']])+ // owner (Nov 29): a hit can break a root (1 in 4), so players pick; sleeping mobs always wait
+    seg('Mez','mezPick',[['target','My target'],['near','Nearest add']])+ // owner (Dec 6): Mesmerize/Lullaby on your target by default; Nearest add sends it to the closest extra coming at you
     grp('Sound')+
     seg('Sound','sound',[['true','On'],['false','Mute']])+
     // Separate sliders (owner, Nov 30: a real slider; Desk Z1: one per kind, so a player can keep only monster sounds on, as he

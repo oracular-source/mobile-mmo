@@ -590,10 +590,10 @@ function cast(a,quiet){
   if((a.kind==='heal'||a.kind==='hot')&&allyPicked()&&!allyReach(quiet))return false; // healing your partner: in range and in sight
   if(a.tgt){
     t=player.target;
-    // Mesmerize goes on the closest awake mob coming at you that you are NOT fighting, so you can keep hitting your target.
-    // With no extra mob around, it uses your target. Your target never changes.
+    // Settings "Mez: Nearest add" (Dec 6; default "My target"): Mesmerize goes on the closest awake mob coming at you that you
+    // are NOT fighting, so you can keep hitting your target. With no extra mob around, it uses your target. Your target never changes.
     let picked=false;
-    if(a.kind==='mez'){const ex=mobs.filter(m=>!m.dead&&m.state==='chase'&&!(m.mez>0)&&m!==player.target&&!m.def.boss&&dist(m,player)<=a.range).sort((x,y)=>dist(x,player)-dist(y,player))[0];if(ex){t=ex;picked=true}}
+    if(a.kind==='mez'&&settings.mezPick==='near'){const ex=mobs.filter(m=>!m.dead&&m.state==='chase'&&!(m.mez>0)&&m!==player.target&&!m.def.boss&&dist(m,player)<=a.range).sort((x,y)=>dist(x,player)-dist(y,player))[0];if(ex){t=ex;picked=true}}
     // Smart targeting: no target means the nearest enemy, preferring one already in range.
     if(!picked&&(!t||t.dead)){t=nearestMob(a.range)||nearestMob(150);if(t)player.target=t;}
     if(!t){if(!quiet)log('No enemy nearby.','#9aa');return false}

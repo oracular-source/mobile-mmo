@@ -669,13 +669,13 @@ const simState={busy:false,last:null};
 // Keep the real character safe while a sim runs: no saving, no gear, no god mode, chat muted; simEnd puts it all back.
 function simBegin(){
   simState.busy=true; // the main loop skips its own updates while simState.busy
-  const keep={lvl:player.lvl,xp:player.xp,inv:JSON.stringify(inv),loot:JSON.stringify(lootMem),kills:JSON.stringify(kills),auto:settings.autoCast,god:dev.god,set:store.set};
-  store.set=function(){};logMute=true;settings.autoCast=false;dev.god=false;inv.equip=Object.assign({},STARTER[CLS]||{});
+  const keep={lvl:player.lvl,xp:player.xp,inv:JSON.stringify(inv),loot:JSON.stringify(lootMem),kills:JSON.stringify(kills),auto:settings.autoCast,mez:settings.mezPick,god:dev.god,set:store.set};
+  store.set=function(){};logMute=true;settings.autoCast=false;settings.mezPick='near';dev.god=false;inv.equip=Object.assign({},STARTER[CLS]||{});
   return keep;
 }
 function simEnd(keep){
   finaleReset();
-  seedRng(null);store.set=keep.set;logMute=false;settings.autoCast=keep.auto;dev.god=keep.god;pet=null;pet2=null;
+  seedRng(null);store.set=keep.set;logMute=false;settings.autoCast=keep.auto;settings.mezPick=keep.mez;dev.god=keep.god;pet=null;pet2=null;
   const iv=JSON.parse(keep.inv);inv.bags=iv.bags;inv.equip=iv.equip;inv.copper=iv.copper;inv.ench=iv.ench||{};inv.lv=iv.lv||{};{const l=JSON.parse(keep.loot);lootMem.first=l.first;lootMem.dry=l.dry}
   Object.keys(kills).forEach(k=>delete kills[k]);Object.assign(kills,JSON.parse(keep.kills));
   if(keep.forks){forkPick=keep.forks}
