@@ -98,16 +98,24 @@ Object.keys(REDO_PAL).forEach(k=>{const s=REDO_SPR[k+'step'];IMG[k]=s?mkWalk(RED
 const MOB_NS_ON=!/[?&]mobns=0\b/.test(location.search),NS_IMG={};
 if(MOB_NS_ON&&typeof MOB_NS!=='undefined')Object.keys(MOB_NS).forEach(k=>{const D=MOB_NS[k],pal=Object.assign({},PAL,D.pal);
   NS_IMG[k]={s:{stand:mk(D.s.stand,pal),walk:D.s.walk.map(r=>mk(r,pal))},n:{stand:mk(D.n.stand,pal),walk:D.n.walk.map(r=>mk(r,pal))}}});
-// Which view a mob shows ('' side-on, 's' front, 'n' back), from how it really moved since the last frame (pixels a second,
-// smoothed a little), so a guest's copy that the host's updates slide along turns too. side: anything that isn't plain
-// walking or standing (attacks, wind-ups, casts, howls, stuns, sleeping, in reach of its target) is drawn side-on, so
-// fights face the target. Standing still keeps the last view, except a mob standing in a fight turns side-on.
-function mobNsView(m,side){const V=m._nsv||(m._nsv={x:m.x,y:m.y,t:time,vx:0,vy:0,ns:''}),dt=time-V.t,dx=m.x-V.x,dy=m.y-V.y;
+// Which view a mob shows ('' side-on, 's' front, 'n' back), from how it really moved (pixels a second, smoothed over about
+// a fifth of a second so a target wiggling side to side doesn't flip it), so a guest's copy that the host's updates slide
+// along turns too. side: attack poses, wind-ups, casts, howls, stuns, sleep are drawn side-on so fights face the target.
+// Being in reach only counts while it's standing there biting: still running after you, it keeps its running view and its
+// legs keep moving (owner, Dec 6: wolves flicked side-on and slid with frozen legs when they caught up to a moving player).
+// Mostly up/down = front/back, mostly left/right = side: in at 50 degrees, out below 40 (mobNsDir), so a little sideways
+// drift never flips it. Standing still keeps the last view, except a mob standing in a fight turns side-on.
+// m._mv: is it really moving right now (drives the walk legs for every mob, not just these).
+const MOB_NS_IN=50,MOB_NS_OUT=40,MOB_MOVE_SPD=6;
+function mobNsDir(cur,vx,vy){const a=Math.atan2(Math.abs(vy),Math.abs(vx))*180/Math.PI;if(cur?a<MOB_NS_OUT:a<=MOB_NS_IN)return'';return vy>0?'s':'n'}
+function mobMoveTrack(m){const V=m._nsv||(m._nsv={x:m.x,y:m.y,t:time,vx:0,vy:0,ns:''}),dt=time-V.t,dx=m.x-V.x,dy=m.y-V.y;
   V.x=m.x;V.y=m.y;V.t=time;
-  if(Math.hypot(dx,dy)>12){V.vx=V.vy=0;return V.ns=''} // a jump (respawn, knockback snap), not a step
-  if(dt>0&&dt<0.5){V.vx=V.vx*0.6+dx/dt*0.4;V.vy=V.vy*0.6+dy/dt*0.4}
-  if(side)return V.ns='';
-  if(Math.hypot(V.vx,V.vy)>6)V.ns=nsView(V.ns,V.vx,V.vy);else if(m.state==='chase')V.ns='';
+  if(Math.hypot(dx,dy)>12){V.vx=V.vy=0;V.ns='';return m._mv=false} // a jump (respawn, knockback snap), not a step
+  if(dt>0&&dt<0.5){const k=1-Math.exp(-dt/0.2);V.vx+=(dx/dt-V.vx)*k;V.vy+=(dy/dt-V.vy)*k}
+  return m._mv=Math.hypot(V.vx,V.vy)>MOB_MOVE_SPD}
+function mobNsView(m,side){const V=m._nsv,mv=m._mv;
+  if(side||(m.near>0&&!mv))return V.ns='';
+  if(mv)V.ns=mobNsDir(V.ns,V.vx,V.vy);else if(m.state==='chase'&&!(m.near>0))V.ns='';
   return V.ns}
 IMG.wisp=mk(WISP_SPR[0],WISP_PAL);IMG.wisp2=mk(WISP_SPR[1],WISP_PAL);IMG.gwisp=mk(GWISP_SPR[0],GWISP_PAL);IMG.gwisp2=mk(GWISP_SPR[1],GWISP_PAL);
 // Candle wisp (v0.63, Malrec's Candle Wake): the ash wisp's flame in pale candle gold, so it reads as a different thing to chase.
@@ -952,12 +960,12 @@ function render(){
     if(m.def.swoop){kbatDraw(m);return} // the Skeleton King's bats fly, flapping, over their shadows (js/kinghead.js)
     if(m.def.float){const bob=Math.round(Math.sin(time*3+m.hx)*1.5),fpf=poseFrame(m);shadow(m.x,m.y,3);if(fpf){const lg=poseLunge(m);drawPose(fpf,m.x+lg.dx,m.y-5+bob+lg.dy,m.dir,img.w)}else drawSprite(Math.floor(time*8+m.hx)%2?(IMG[m.def.img+'2']||IMG.wisp2):img,m.x,m.y-5+bob,m.dir,0,false);
       if(Math.random()<0.2)parts.push({x:m.x+(Math.random()-0.5)*2,y:m.y-6+bob,vx:(Math.random()-0.5)*4,vy:-9,t:0,life:0.9,col:'#6a6670'});return}
-    const mmv=(m.state!=='idle'||Math.hypot(m.x-m.wx,m.y-m.wy)>1)&&!(m.root>0)&&!(m.near>0);
+    const mmv=mobMoveTrack(m)&&!(m.root>0); // legs move when it really moves (was: by state, so a mob still in reach slid with frozen legs)
     // v0.102 (js/anim.js): the swing lunge moves the sprite only, never the mob itself.
     const an=mobAnim(m),fim=img.steps?walkFrame(img,m.walk,mmv).im:img,fb=img.steps?0:(mmv?(Math.floor(m.walk*6)%2):0);
     const hp=howlFrame(m); // Greyfang's howl pose while he howls, running legs and all (js/anim.js)
     const pf=hp?null:kingHeadFrame(m)||poseFrame(m)||malrecFrame(m,mmv); // malrecFrame: Brother Malrec's idle loop and walk bob (js/malrec.js); // kingHeadFrame: the Skeleton King tearing his head off, then headless (js/kinghead.js); an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
-    const NV=NS_IMG[m.def.img],nv=NV?mobNsView(m,!!(hp||pf||m.casting||m.stun>0||m.mez>0||m.near>0||an.dx||an.dy||(m.wuEnd&&m.wuEnd>time))):'';
+    const NV=NS_IMG[m.def.img],nv=NV?mobNsView(m,!!(hp||pf||m.casting||m.stun>0||m.mez>0||an.dx||an.dy||(m.wuEnd&&m.wuEnd>time))):'';
     const nim=nv?(mmv?NV[nv].walk[Math.floor(m.walk*6)%4]:NV[nv].stand):null;m._nsh=nim?nim.h:0; // _nsh: the name over its head sits on the taller front/back picture
     shadow(m.x,m.y,nim?Math.max(3,Math.round(nim.w/2.6)):m.def.shadow||Math.max(4,Math.round(img.w/2.4))); // shadow field: sized to the body when a staff widens the picture (Malrec); narrower from the front or back, like the horse
     if(m.def.rare){const pr=0.5+0.5*Math.sin(time*3),rw=Math.round(img.w/2)+2;lx.globalAlpha=0.09+0.08*pr;lx.fillStyle='#d8c8ff';lx.beginPath();lx.ellipse(Math.round(m.x),Math.round(m.y),rw,Math.max(2,Math.round(rw/3)),0,0,7);lx.fill();lx.globalAlpha=1;
