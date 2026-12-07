@@ -3,6 +3,64 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.341",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.341-malrec-staff-walk.gif",
+   "title": "Round 2: arms down, staff floating beside him",
+   "note": "Your notes: the raised sleeve is gone. He's just a big hooded figure with his arms down; the old hanging cuff is cleared so the sleeve ends at his side. The staff floats beside him with its slow bob. Real game, true speed, x4.",
+   "ask": [
+    "Arms-down hooded figure with the staff floating beside him: right?"
+   ]
+  },
+  {
+   "version": "v0.341",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.341-malrec-staff-swing.gif",
+   "title": "Round 2 swing: body still, the staff swings on its own, eye follows it",
+   "note": "His body doesn't move at all now. The floating staff swings by itself (same timing, so the hit lands as before) and his eye looks up at it on the wind-up, then down as it strikes. Both ways. Real game, true speed, x5.",
+   "ask": [
+    "Does the swing read with only the staff moving and the eye looking up then down?"
+   ]
+  },
+  {
+   "version": "v0.341",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.341-malrec-staff-cast.gif",
+   "title": "Round 2 Ash Bolt: body still",
+   "note": "Same in his casts: the body stays put, and the staff and lantern lift on their own; the bolt still leaves from the lantern. Real game, true speed, x4."
+  },
+  {
+   "version": "v0.341",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.341-malrec-entrance.gif",
+   "title": "Round 2 entrance: staff lying on the floor, rises with the lantern",
+   "note": "Your notes: while he kneels at the altar, the staff lies on the floor in front of him and the lantern rests dark beside it (no raised sleeve). As he rises, the staff swings up over its foot and floats up into its spot as the lantern floats up. Real game, true speed, x5.",
+   "ask": [
+    "Staff lying on the floor, then swinging up with the lantern: right?"
+   ]
+  },
+  {
+   "version": "v0.341",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.341-malrec-death-eye.gif",
+   "title": "Round 2 finale eye: you, Bellringer, Prior, you",
+   "note": "Your notes: the eye comes out looking straight at you, turns once to the Bellringer, once to the Prior, then looks back at you (then follows you as before). The veins are a bit stronger (a darker root colour, a few more veins), and every few seconds a small drop forms at the bottom, stretches and drips away. Real game, true speed, x5.",
+   "ask": [
+    "Look order and timing right (each boss look is about half a second)?",
+    "Veins and the drip: enough, or a touch more/less?"
+   ]
+  },
+  {
    "version": "v0.336",
    "date": "2026-12-06",
    "lane": "art2",
@@ -13,7 +71,8 @@
    "ask": [
     "Raised empty sleeve reads as holding it up with the Force?",
     "Staff gap and bob: enough air to read as floating, or float it further out or bob it more?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.336",
@@ -25,7 +84,8 @@
    "note": "In the swing the staff goes where the move puts it, so the hit still lands on the right frame. It just never touches the sleeve: there's always a pixel of air. Overhead, the sleeve is raised and the staff hangs above it. Real game, true speed, x5.",
    "ask": [
     "Swing still reads with nothing touching the staff?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.336",
@@ -47,7 +107,8 @@
    "ask": [
     "Lantern on the floor, then floating up as he rises: right?",
     "Sleeve raised while he kneels in prayer: OK, or should it rest until he rises?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.336",
@@ -59,7 +120,8 @@
    "note": "Your note: as the two souls fly out, the eye looks at the Bellringer, then the Prior, then the Bellringer again, as if summoning them. Its iris goes all the way to the side and the whole eye leans a pixel each way. Once they land it goes back to watching the nearest player. The staff now falls with him when he dies (the Force lets go). Real game, true speed, x5.",
    "ask": [
     "Eye glancing at each boss as it summons: reads?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.336",
@@ -71,7 +133,8 @@
    "note": "Before (left) / after (right), the graveyard's edge on the left of each half, the crossroads on the right. The road already met, but the creek met the edge 4 rows apart and the woods didn't match. Now the graveyard's east strip matches the crossroads tile for tile: one straight road, the creek turns east into the crossroads marsh, woods on both sides. Real game, x3.",
    "ask": [
     "Border reads as one place now?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.336",
@@ -92,7 +155,8 @@
    "note": "Before / after, arriving from Wolfwood. The thing standing dead centre where the road ends is the wayside shrine (the stone post with a candle). It moved into a little glade off to the side, with the pilgrim's pack beside it. Real game, x3.",
    "ask": [
     "Was this the 'altar' you meant? If you meant something inside the chapel (the stone coffin in Dungeon 1's first room looks like one), tell me and I'll move that instead."
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.336",
@@ -122,7 +186,8 @@
    "note": "Your note: as the eye starts to open the lantern starts brightening, and it keeps climbing smoothly (no jumps) to the flare as the candles light, as if you've woken him. Real game, true speed, x5.",
    "ask": [
     "Light waking with the eye feels right?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.324",
@@ -277,45 +342,6 @@
    "note": "As he collapses, on the frame his hood goes empty the small eye pulls out of it and floats up, growing into the finale's watching eye as it rises (about 0.8 s), so it reads as the same eye. The robes stay on the floor with no eye in them. Souls and the bosses' timing unchanged. Real game, true speed, x5.",
    "ask": [
     "Eye leaving the hood reads?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.313",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "boss",
-   "file": "v0.313-malrec-finale-eye.gif",
-   "title": "Malrec's finale: the watching eye, bigger",
-   "note": "eye a bit bigger and more prominent (owner): ball 11x9 to 13x11 (13x15 with the nerve strands), a bigger cat-eye iris (hotter ember, darker ring, longer slit pupil), and more veins (owner 19:18: about a dozen thin veins branching in from the rim toward the iris, still mostly dirty white). Drips and lit strands kept as they were. Same tracking, blinks, glances and flee. True speed, x3.",
-   "ask": [
-    "Eye size right now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.313",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.313-malrec-swing.gif",
-   "title": "Brother Malrec's staff bash: the overhead hold",
-   "note": "Fixed the jitter. The old hold stood the staff up beside his hood with its bottom half hanging down to his belt, so it looked like he lifted it and then let it drop back down. Now: a quick lift, then both fists over his hood with the staff laid back behind him (crook and lantern hanging behind his back), held perfectly still, then it comes over the top and smacks down. The recover now sits near upright, so going back to standing is smooth. No glow, lantern still trails up and back on the hit. One swing facing right, then one facing left. Real game, true speed, x3.",
-   "ask": [
-    "Does the overhead hold read now, no jitter?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.313",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.313-malrec-candlewake.gif",
-   "title": "Brother Malrec's Candle Wake: staff straight up",
-   "note": "Candle Wake is for himself, so it now follows the self-cast rule: he lifts the staff straight up over his hood and holds it still (it used to tip out toward the candle like an attack). Same 0.94 s; the gold motes still leave the lantern flame and the candle's flame stretches into the wisp. Ash Bolt (aimed) and Rite of Mending (raised high) already followed the rules and are unchanged. Real game, true speed, x3.",
-   "ask": [
-    "Straight-up staff read right for Candle Wake?"
    ],
    "answered": true
   }
