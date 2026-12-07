@@ -52,8 +52,9 @@ function update(dt){
     // A spell you tapped during the cooldown goes first; auto-cast waits its turn.
     if(player.queued&&(time>player.queued.until||player.dead))player.queued=null;
     if(player.queued&&!player.cast&&player.gcd<=0){const q=player.queued.a;player.queued=null;cast(q);}
+    autoNext(); // Settings "When my target dies" (below)
     const tg=player.target;
-    if(!player.queued&&settings.autoCast&&tg&&!tg.dead&&!charmOf(tg)&&!hidden()&&!(player.fd>0)&&!(tg.lost>0)&&!(tg.mez>0)&&!(tg.root>0&&!settings.autoRoot)&&!player.cast&&player.gcd<=0&&!player.sit&&dist(player,tg)<=(ABI[loadout[0]].range||80)&&(!C.mana||player.mp>maxMP(player.lvl)*0.15))castSlot(0,true);
+    if(!player.queued&&settings.autoCast&&tg&&tg!==player.held&&!tg.dead&&!charmOf(tg)&&!hidden()&&!(player.fd>0)&&!(tg.lost>0)&&!(tg.mez>0)&&!(tg.root>0&&!settings.autoRoot)&&!player.cast&&player.gcd<=0&&!player.sit&&dist(player,tg)<=(ABI[loadout[0]].range||80)&&(!C.mana||player.mp>maxMP(player.lvl)*0.15))castSlot(0,true);
     const fight=inCombat(),L=player.lvl,fire=player.sit&&nearFire()?2:1,f=(1+L*0.1)*fire;
     if(!fight)player.lsUsed=false; // Last Stand comes back once the fight is over
     if(fire>1&&!player.warmed){player.warmed=true;log("The fire's warmth speeds your rest.",'#ffb347')}if(!player.sit)player.warmed=false;
@@ -209,3 +210,18 @@ function tickDots(m,dt){
         hitMob(m,d.dmg*sx*ds*rr(ROLL.soft[0],ROLL.soft[1]),'dot',d.name||'Creeping Rot',d.pet?'pet':undefined);if(m.dead)return true;}
       if(d.t<=0){m.dots.splice(i,1);if(d.boom){bombGo(m,d);if(m.dead)return true}log((d.name||'Creeping Rot')+' on '+m.def.name+' wears off.','#9aa')}}
   return false}
+// Settings → Combat "When my target dies" (owner, Dec 6; replaced the old "1st hit" toggle, which read as something else).
+// 'pick': select the nearest monster already fighting you, your pet or your group (a chasing one, so never a new pull), and
+// hold it: Auto doesn't swing at it (player.held) until you tap it or cast at it, so nothing in a group dungeon gets hit by
+// surprise. 'hit': select it and cast your main attack, and Auto carries on. 'off': nothing is selected, as before.
+// Sims never use it (simState.busy), so the sim baseline stays the same.
+function autoNext(){
+  const was=player.prevTgt;player.prevTgt=player.target;
+  if(player.held&&(player.held.dead||player.held!==player.target))player.held=null;
+  if(!was||!was.dead||(player.target&&!player.target.dead)||settings.nextTgt==='off'||player.dead||simState.busy)return;
+  const m=mobs.filter(x=>!x.dead&&!x.ent&&x.state==='chase'&&!(x.mez>0)&&!charmOf(x)&&dist(x,player)<160).sort((a,b)=>dist(a,player)-dist(b,player))[0];
+  if(!m)return;
+  player.target=m;player.prevTgt=m;
+  if(settings.nextTgt==='hit'){player.held=null;if(!(m.root>0&&!settings.autoRoot))castSlot(0,true)}
+  else player.held=m;
+}

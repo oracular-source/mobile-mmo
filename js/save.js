@@ -18,7 +18,7 @@ const store={
    The whole save carries one number. When a future release changes how something is saved,
    bump SAVE_VERSION and add a step below that turns the old shape into the new one, so
    players keep their characters instead of losing them. Steps run in order, oldest first. */
-const SAVE_VERSION=13;
+const SAVE_VERSION=14;
 const SAVE_STEPS={
   // 0 → 1 (v0.14.1): saves from before version numbers. Shapes are unchanged; just clear out
   // any value that can't be read (half-written or corrupted) so it can't cause trouble later.
@@ -72,7 +72,12 @@ const SAVE_STEPS={
     if(typeof v.z==='string'&&isFinite(v.x)&&isFinite(v.y)&&v.xp>0)store.set(k,{list:[{z:v.z,x:+v.x,y:+v.y,xp:v.xp|0}],told:1});else store.del(k)})},
   // 12 → 13 (Code M1, the first horse): each character gains its own 'horse' key ({own: 1} once bought from the wizard).
   // It starts empty: nobody owns a horse yet (the DEV mount was never saved). Nothing to move.
-  13(){}
+  13(){},
+  // 13 → 14 (owner, Dec 6): the "1st hit" setting (tapCast: tapping an enemy also cast your main attack) is replaced by
+  // "When my target dies" (nextTgt: 'off' | 'pick' | 'hit'). Players who had it on wanted the swing to start by itself, so
+  // they get 'hit' (select the next monster fighting you and attack it); "Target only" players get 'pick' (select, no swing).
+  14(){const v=store.get('ashfen-settings',null);if(!v||typeof v!=='object'||!('tapCast' in v))return;
+    if(v.nextTgt==null)v.nextTgt=v.tapCast===false||v.tapCast==='false'?'pick':'hit';delete v.tapCast;store.set('ashfen-settings',v)}
 };
 (function upgradeSave(){
   const keys=store.keys();

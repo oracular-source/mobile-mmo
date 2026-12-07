@@ -132,9 +132,13 @@ function sideBar(side,sitOnly){
     ctrl.appendChild(b);
   });
 }
-// Two quick toggles, top right under the target frame: "1st hit" = tapping an enemy casts your main attack once;
-// "Auto" = it keeps casting. They're set between fights, so they live out of the thumb's way.
+// Two quick toggles, top left under your portrait: "Pick next" = when your target dies, what happens next (taps cycle the same
+// three choices as Settings → Combat "When my target dies"; replaced "1st hit", Dec 6); "Auto" = your main attack keeps casting. They're set between fights, so they live out of the thumb's way.
 // Their old spot above the abilities now holds a Next target button, which IS needed mid-fight.
+const NEXT_TGT_ORDER=['off','pick','hit'];
+const NEXT_TGT_SAY={off:'do nothing',pick:'select the next monster fighting you (no attack)',hit:'select and attack the next monster fighting you'};
+const NEXT_TGT_HINT={off:'Nothing is selected for you.',pick:'Selects the nearest monster already fighting you or your group, but doesn\'t attack it (Auto waits until you tap it or cast). Good for group dungeons.',
+  hit:'Selects the nearest monster already fighting you or your group and attacks it.'};
 function autoPill(side,bottom,noNext){
   // Top left, under your portrait: the two toggles. Top right, under the target: Menu.
   const pills=document.createElement('div');pills.id='toggles';ctrl.appendChild(pills);
@@ -146,7 +150,13 @@ function autoPill(side,bottom,noNext){
       // Flip this button in place (v0.45): rebuilding every control made the row pop back to its default spot for a frame (shaky).
       b.classList.toggle('on',settings[key]);b.setAttribute('aria-pressed',settings[key]?'true':'false');log(msg+' '+(settings[key]?'on':'off')+'.','#9aa')});
     pills.appendChild(b);};
-  mk('tapCast','1st hit','Auto first attack','firstpill');
+  { // "When my target dies": one button cycling Do nothing → Select the next one → Select and attack it
+    const b=document.createElement('button');b.id='nextpill';
+    const show=()=>{const v=settings.nextTgt;b.className='hudb tog'+(v!=='off'?' on':'');b.innerHTML='<i></i>'+(v==='hit'?'Pick + hit':'Pick next');b.setAttribute('aria-pressed',v!=='off'?'true':'false')};
+    show();
+    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();settings.nextTgt=NEXT_TGT_ORDER[(NEXT_TGT_ORDER.indexOf(settings.nextTgt)+1)%3];saveSettings();show();
+      log('When your target dies: '+NEXT_TGT_SAY[settings.nextTgt]+'.','#9aa')});
+    pills.appendChild(b);}
   mk('autoCast','Auto','Auto attack','autopill');
   // While arranging, Menu reads Done so there's always a way out.
   // Top right: Log, then Menu (v0.30.1). Log sits up here, away from both thumbs, because the chat box is joystick space.
@@ -354,7 +364,8 @@ function renderSettings(){
     seg('Movement','move',[['tap','Tap to walk'],['joy','Joystick'],['hold','Hold to walk']])+
     (settings.move==='joy'?seg('Drag stick','showJoy',[['false','Hidden'],['true','Visible']]):'')+
     grp('Combat')+
-    seg('Tap an enemy (1st hit)','tapCast',[['true','Target + cast'],['false','Target only']])+
+    seg('When my target dies','nextTgt',[['off','Do nothing'],['pick','Select next'],['hit','Select + attack']])+ // owner (Dec 6): replaced "1st hit"; only monsters already fighting you or your group, never a new pull
+    '<p class="hint">'+NEXT_TGT_HINT[settings.nextTgt]+'</p>'+
     seg('Keep casting (Auto)','autoCast',[['true','On'],['false','Off']])+
     seg('Auto on rooted mobs','autoRoot',[['true','Hit them'],['false','Wait']])+ // owner (Nov 29): a hit can break a root (1 in 4), so players pick; sleeping mobs always wait
     seg('Mez','mezPick',[['target','My target'],['near','Nearest add']])+ // owner (Dec 6): Mesmerize/Lullaby on your target by default; Nearest add sends it to the closest extra coming at you

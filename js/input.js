@@ -67,7 +67,7 @@ function tapWorld(clientX,clientY,targetOnly){
   [pet,pet2].forEach(q=>{if(!q||!q.charm||q.charm.mirror)return;const img=IMG[q.img]||IMG.pet,d=Math.hypot(wx-q.x,wy-(q.y-img.h/2));if(d<Math.max(12,img.h*0.8)&&d<bd){bd=d;best=q.charm}});
   {const pa=peerAt(wx,wy,11);if(pa&&pa.d<bd){allyToggle(pa.p.id);return}}
   if(best&&charmOf(best)){switchTarget(best);return}
-  if(best){switchTarget(best);if(settings.tapCast&&!(best.mez>0)&&!(best.root>0&&!settings.autoRoot))castSlot(0);return} // tapping a sleeping mob (or a rooted one, with Auto on roots off) only targets it
+  if(best){switchTarget(best);player.held=null;return} // a tap only targets (Dec 6: "1st hit" is gone); Auto then swings if it's on, even at a target picked for you
   if(!targetOnly&&tapSummon(wx,wy))return; // the throne or bone pile, when you're standing at it
   if(targetOnly)return; // second finger missed: don't walk, the joystick is steering
   if(settings.move!=='tap')return; // only tap-to-walk walks on a ground tap

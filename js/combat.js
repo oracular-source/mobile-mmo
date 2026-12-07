@@ -632,7 +632,7 @@ function cast(a,quiet){
   player.cast={a:a,t:t,time:0};
   return true;
 }
-const castSlot=(i,quiet)=>{const a=ABI[loadout[i]];return a?cast(a,quiet):false}; // empty slots do nothing
+const castSlot=(i,quiet)=>{const a=ABI[loadout[i]];if(a&&!quiet)player.held=null;return a?cast(a,quiet):false}; // a spell you tap lets Auto go on a held target (autoNext, js/update.js) // empty slots do nothing
 // Every targeted spell can be resisted. Even-level mobs resist 5% of the time, +10% per level above you,
 // down to 2% for much lower mobs. A resist still costs the mana. There are no fizzles.
 const resistAt=d=>Math.max(0.02,Math.min(0.9,0.05+(d>0?d*0.10:d*0.015))); // d = mob level minus yours (the spell card reads it too)

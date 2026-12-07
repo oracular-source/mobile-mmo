@@ -291,7 +291,7 @@ img.ic.sp{border:none;border-radius:0;background:none;image-rendering:pixelated;
 #promptUI .prow button{flex:1;height:36px;font-size:12px;border-radius:4px;background:rgba(43,43,43,.92);border:1px solid #8a8a8a;color:#e6e6e6}
 #promptUI .prow #pyes{border-color:#c9a227;color:#ffd27a}
 /* A waiting skill choice: Menu, and the Skills tab inside it, pulse gold until you pick (v0.56). A slow breathing
-   outline, so it reads differently from the steady gold light on the 1st hit / Auto toggles. */
+   outline, so it reads differently from the steady gold light on the Pick next / Auto toggles. */
 @keyframes skpulse{0%,100%{border-color:#8a8a8a;box-shadow:none}50%{border-color:#ffd27a;box-shadow:0 0 0 2px rgba(255,210,122,.55)}}
 .hudb.due,#menuUI .tabs button.due{animation:skpulse 1.2s ease-in-out infinite;color:#ffd27a}
 
@@ -349,7 +349,7 @@ img.ic.sp{border:none;border-radius:0;background:none;image-rendering:pixelated;
 
 /* Landscape (v0.75, UI breakdown 22, owner picked A1 with centred frames): phone on its side. Spell grid, Sit and pet
    buttons keep their portrait layout (ui.js drops the grid's lift); the frames sit centred over your character,
-   1st hit / Auto in the top-left corner, Log / Menu stacked beside the minimap in the top-right corner. */
+   Pick next / Auto in the top-left corner, Log / Menu stacked beside the minimap in the top-right corner. */
 body.land #hud{left:50%;right:auto;transform:translateX(-50%);width:416px}
 body.land #toggles{top:calc(6px + env(safe-area-inset-top))}
 body.land #topbtns{top:calc(6px + env(safe-area-inset-top));right:98px;flex-direction:column}

@@ -1194,7 +1194,7 @@ function ui(){
     if(C.holdLine){const n=Math.min(C.holdMax||4,fightingMe().length);if(n)fx.push({k:'hold',icon:'shield',col:'#8a9bb5',name:'Hold the Line -'+Math.round(C.holdLine*n*100)+'%',stack:'-'+Math.round(C.holdLine*n*100)+'%'})} // Warrior: how much Hold the Line is saving you
     (player.songs||[]).forEach(id=>{const a=ABI[id];if(a)fx.push({k:'song'+id,icon:a.icon||'note',col:a.col,name:a.name})});
     fxRow(bb,fx);
-    // Keep the 1st hit / Auto toggles just under the portrait, which grows when buffs wrap to a new line.
+    // Keep the Pick next / Auto toggles just under the portrait, which grows when buffs wrap to a new line.
     const tg=$('toggles');if(tg&&!LAND){const top=Math.round(($('pframe').getBoundingClientRect().bottom-tg.parentNode.getBoundingClientRect().top)/UIZ+4);if(tg.dataset.top!==String(top)){tg.dataset.top=top;tg.style.top=top+'px'}}}
   // Songs that are playing light up their buttons.
   ctrlEls.forEach(el=>{const s=el.dataset.slot==='c'?0:+el.dataset.slot,a=ABI[loadout[s]];el.classList.toggle('playing',!!(a&&a.kind==='song'&&songOn(a.id)))});
