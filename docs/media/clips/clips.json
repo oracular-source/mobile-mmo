@@ -7882,5 +7882,103 @@
    "Eye ends on you and holds: right?",
    "Darker vein roots: blend in now?"
   ]
+ },
+ {
+  "version": "v0.351",
+  "date": "2026-12-06",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot (draft)",
+  "file": "v0.351-wp-loop-wolf.gif",
+  "title": "Blight wolf walking a loop, all 8 directions",
+  "note": "Draft, not in the game: side-on along the flats, the new diagonals on the corners, front walking down, back walking up. Turns use the game rule idea (side under 25 degrees, diagonal 25-65, front/back above).",
+  "ask": [
+   "Do the turns flow (side → diagonal → front/back), or does any direction jump out?"
+  ]
+ },
+ {
+  "version": "v0.351",
+  "date": "2026-12-06",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot (draft)",
+  "file": "v0.351-wp-compass-wolf.gif",
+  "title": "Blight wolf: 8-direction walk compass",
+  "note": "New: down-right (face three-quarter, drooping tail) and up-right (back of the head, rump nearest us); left ones are mirrors. Side, front and back are today's.",
+  "ask": [
+   "Do the two new diagonals read as the same wolf, heading down-right and up-right?"
+  ]
+ },
+ {
+  "version": "v0.351",
+  "date": "2026-12-06",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot (draft)",
+  "file": "v0.351-wp-compass-oldscar.gif",
+  "title": "Old Scar: 8-direction walk compass",
+  "note": "Same drawings in his browns: milky blind eye with the scar (down-right), notched ear, flank scar.",
+  "ask": [
+   "Is his milky eye visible enough on the down-right walk (it's small; the far red eye stands out more)?"
+  ]
+ },
+ {
+  "version": "v0.351",
+  "date": "2026-12-06",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot (draft)",
+  "file": "v0.351-wp-compass-greyfang.gif",
+  "title": "Greyfang: 8-direction walk compass",
+  "note": "New diagonals: ruff, ice-blue eyes, the two arrows and the saddle on his right flank; about 1.5 blight wolves wide.",
+  "ask": [
+   "Does he still read as Greyfang from every side (ruff, arrows, saddle), and does his size feel right as he turns?"
+  ]
+ },
+ {
+  "version": "v0.351",
+  "date": "2026-12-06",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot (draft)",
+  "file": "v0.351-wp-bites-wolf.gif",
+  "title": "Blight wolf bite: side | front | back",
+  "note": "New front bite (target below you see it come at you): head drops and coils, jaws gape red with fangs, clamp shut, settle. New back bite (target above): rump drops, head and shoulders surge up past the body, a snap at the top. Side bite is today's, for comparison. The game also slides the bite toward the target.",
+  "ask": [
+   "Front bite: does it read (coil, open jaws, clamp)? The coil frame may look a bit like a helmet.",
+   "Back bite: does the head surging up read as biting away from you?"
+  ]
+ },
+ {
+  "version": "v0.351",
+  "date": "2026-12-06",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot (draft)",
+  "file": "v0.351-wp-bites-oldscar.gif",
+  "title": "Old Scar bite: side | front | back",
+  "note": "Same as the blight wolf with his marks."
+ },
+ {
+  "version": "v0.351",
+  "date": "2026-12-06",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot (draft)",
+  "file": "v0.351-wp-bites-greyfang.gif",
+  "title": "Greyfang bite: side | front | back",
+  "note": "Your approved bite from the new angles: legs down the whole time, coils low, jaws gape wide (the tell), lunges and clamps, settles. From behind the head surges up past his shoulders.",
+  "ask": [
+   "Is the gape (his warning) as clear from the front and from behind as it is side-on?"
+  ]
+ },
+ {
+  "version": "v0.351",
+  "date": "2026-12-06",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot (draft)",
+  "title": "Wolf pilot: go on?",
+  "for": [
+   "v0.351-wp-loop-wolf.gif",
+   "v0.351-wp-compass-wolf.gif",
+   "v0.351-wp-bites-wolf.gif"
+  ],
+  "note": "Cost so far: about 45 new frames for the 3 wolves (2 diagonal walks + 2 bites each; Old Scar reuses the blight wolf's drawings with his marks).",
+  "ask": [
+   "Happy with this recipe? Next would be: these 3 into the game, then the boar, every rat and the beetles in one bulk draft the same way."
+  ]
  }
 ]
