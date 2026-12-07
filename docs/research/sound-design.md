@@ -67,3 +67,6 @@ Claude can't listen, so each sound is rendered offline (`/tmp`-style script: Off
 - Cloth = continuous friction noise (brighter when faster, material-coloured) + short crumple pops. https://research.cs.cornell.edu/Sound/cloth/cloth2012.pdf
 - A light strike gives clean separate modes; a hard one smears into noise (so: a gentle high-Q strike for the key, a noise scrape for the blade). https://www.soundonsound.com/techniques/analysing-metallic-percussion
 - Owner (Nov 30): plain gear silent; one drop = one sound; a loot timer; crunch to be A/B tested.
+
+## Spell soundboard (Dec 6)
+- Owner on v0.312: the rising wind-up hum was too much. Five takes on the Sound showcase: A release only (70%), B one quiet school-coloured breath as the cast starts then the release (OSRS-like: one short cast sound, no held loop), C the old hum at 20% held flat (the rise in pitch is the "woo"), D a release cut to half length at 60%, E the old one. Breath recipes in `js/data/spell_takes.js`, evened to about -38 dB peak (~10 dB under a hit). Instant spells play just the release in every take.

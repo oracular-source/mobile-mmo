@@ -29,24 +29,46 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
 <div class="band">
+<p class="tag">Sound chat · spell sounds soundboard · Dec 6</p>
+<h1>Spell sounds: pick a take</h1>
+<p>You pulled spell sounds on Nov 30 because the rising hum while casting (the "woo") was too much. These are <b>five takes, from nearly silent to the old one</b>. None of them is in the game yet. Pick one and I'll put it in.</p>
+<div class="board" id="takes"></div>
+<p class="note" id="takenote"></p>
+
+<h2>The six schools in this take</h2>
+<p class="note">Each button is a 1.5 s cast and then the spell going off. Tap a different take above, then tap these again to compare.</p>
+<div class="board" id="tschools"></div>
+
+<h2>Real use: the same spells over and over</h2>
+<p class="note">These use each spell's real cast time. Healers cast all the time, so this is where a sound starts to get tiring.</p>
+<div class="board" id="truns"></div>
+<div class="ask">Which take (A to E) do you want in the game? Should it be louder or quieter? Is it OK that heals and buffs sound warmer than attacks?</div>
+
+<h2>One school, all five takes in a row</h2>
+<p class="note">A, B, C, D, then E, with a short gap between each.</p>
+<div class="board" id="tall"></div>
+<div class="ask">Do any schools sound off in your pick (fire, frost, arcane, holy, shadow, nature)?</div>
+
+<details><summary><b>Earlier: spell casts, round 1 (v0.312, taken out of the game)</b></summary>
 <p class="tag">Sound chat · spell casts, round 1 · v0.312 · Nov 30</p>
-<h1>Spell casts: six schools</h1>
+<h2>Spell casts: six schools</h2>
 <p>Every spell now sounds like its school. <b>While a cast bar fills</b>, a quiet hum swells and rises with the bar (cut short with a quick fade if you move or get interrupted). <b>When the spell goes off</b>, its school's release plays: an attack version, and a warmer, rising version for heals, buffs and summons. Each spell plays at its own pitch, so no two spells in a class sound quite the same. Instant spells skip the hum. Weapon moves, bow shots and songs have no cast sound yet (the Bard's whistle comes later). Other players' spells play just the release, faint and muffled.</p>
 
 <h2>The six schools</h2>
 <p class="note">Each button: a 1.5 s cast (the hum rising), then the release.</p>
 <div class="board" id="schools"></div>
-<div class="ask">Does each school sound like what it is (fire, frost, arcane, holy, shadow, nature)? Tell me any that feel off or too close to another.</div>
+<div class="note">Does each school sound like what it is (fire, frost, arcane, holy, shadow, nature)? Tell me any that feel off or too close to another.</div>
 
 <h2>Just the hum</h2>
 <p class="note">A long 3 s cast, so you can judge the hum on its own. Healers hear holy and nature a lot.</p>
 <div class="board" id="hums"></div>
-<div class="ask">Is the hum the right loudness, or does any of them get tiring (holy and nature especially, since healers cast them all the time)?</div>
+<div class="note">Is the hum the right loudness, or does any of them get tiring (holy and nature especially, since healers cast them all the time)?</div>
 
 <h2>Every class's spells</h2>
 <p class="note">Tap a class to open its spellbook. Each spell plays with its real cast time and its own pitch. Weapon moves and songs aren't listed (no cast sound).</p>
 <div id="books"></div>
-<div class="ask">Any spell sitting in the wrong school? A few calls I made: Paladin's taunt is holy, Ranger's Hunter's Mark is nature, Magician's Summon Earth is nature (Summon Fire is fire), Bard's Lullaby is arcane.</div>
+<div class="note">Any spell sitting in the wrong school? A few calls I made: Paladin's taunt is holy, Ranger's Hunter's Mark is nature, Magician's Summon Earth is nature (Summon Fire is fire), Bard's Lullaby is arcane.</div>
+</details>
 
 <details><summary><b>Earlier: loot, round 5 (v0.309, approved)</b></summary>
 <p class="tag">Sound chat · loot, round 5 (your picks) · v0.309 · Nov 30</p>
@@ -177,6 +199,7 @@ var ITEMS={o:{rar:'orb'},k:{rar:'key'},w:{rar:'rare',slot:'weapon'}};var cur='so
   // Friendly names for the archive buttons
   const ARC_NAMES={loot_metal:'Weapon ping',loot_cloth:'Armour ping',loot_wood:'Off hand ping',loot_jewel:'Ring ding',coin:'Per-kill coin',chime_pink_v286:'Old pink tune (v0.286)',chime_blue_v286:'Old blue tune (v0.286)'};
   const ready=load('js/data/classes.js','../../../js/data/classes.js').then(()=>load('js/data/sounds.js','../../../js/data/sounds.js'))
+    .then(()=>load('js/data/spell_takes.js','../../../js/data/spell_takes.js'))
     .then(()=>load('js/data/sound_archive.js','../../../js/data/sound_archive.js'))
     .then(()=>{ // archived recipes play as 'arc_'+name; build the Archive buttons
       const box=document.getElementById('archive');
@@ -211,6 +234,42 @@ var ITEMS={o:{rar:'orb'},k:{rar:'key'},w:{rar:'rare',slot:'weapon'}};var cur='so
       const g=document.createElement('div');g.className='board';d.appendChild(g);
       L.forEach(a=>{const S=SPELL_SFX[a.id],R=sfxSpell(a);mk(g,a.name,SCH[S.s]+(S.good?', helpful':'')+(a.cast>0?' · '+a.cast+' s cast':' · instant'),()=>castPlay(S.s,a.cast||0,R.n,R.p))});
       bk.appendChild(d)}});
+
+  // Spell soundboard (Dec 6): five takes built from the v0.312 recipes plus js/data/spell_takes.js.
+  const TAKES={a:['A · Release only','no sound while casting; the spell going off, a bit quieter'],
+    b:['B · Breath, then release','one soft puff as the cast starts, then the release'],
+    c:['C · Faint steady hum','the old hum at a fifth of its level, flat (no rising "woo")'],
+    d:['D · Tiny release','no casting sound; a shorter, quieter release'],
+    e:['E · Old (v0.312)','the rising hum and full release you pulled']};
+  let take='b';
+  ready.then(()=>{
+    for(const k in SPELL_BREATH)SOUNDS['br_'+k]=SPELL_BREATH[k];
+    for(const k of Object.keys(SOUNDS).filter(n=>n.startsWith('rel_'))){const R=SOUNDS[k],T=SPELL_TAKE.tiny,n=k.slice(4);
+      SOUNDS['a_'+n]=Object.assign({},R,{vol:R.vol*SPELL_TAKE.rel});
+      SOUNDS['tiny_'+n]=Object.assign({},R,{vol:R.vol*T.vol,layers:R.layers.map(L=>Object.assign({},L,{dur:L.dur&&L.dur*T.dur,att:L.att&&L.att*T.dur,trem:undefined,
+        modes:L.modes&&L.modes.map(m=>[m[0],m[1],m[2]*T.dur,m[3]])}))})}
+    for(const k in SCH){const W=WIND_SFX[k];WIND_SFX[k+'_flat']={vol:W.vol*SPELL_TAKE.hum,rev:W.rev,layers:W.layers.map(L=>Object.assign({},L,{f1:L.f0,bp1:undefined,lp1:undefined,from:1}))}}
+    const play=async(t,school,T,good,p)=>{const n=school+(good?'_good':''),o={pitch:p||1};
+      if(t==='e'){if(T>0){sfxWind(school,T);await wait(T*1000)}sfx('rel_'+n,o);return}
+      if(t==='c'&&T>0)sfxWind(school+'_flat',T);
+      if(t==='b'&&T>0)sfx('br_'+school,o);
+      if(T>0)await wait(T*1000);sfx((t==='d'?'tiny_':'a_')+n,o)};
+    const mk=(par,label,small,fn)=>{const b=document.createElement('button');b.textContent=label;const sm=document.createElement('small');sm.textContent=small;b.appendChild(sm);b.dataset.fn='1';
+      b.onclick=async e=>{e.stopPropagation();await go();b.classList.add('on');await fn(b);b.classList.remove('on')};par.appendChild(b);return b};
+    const tb=document.getElementById('takes'),tn=document.getElementById('takenote');
+    const pick=k=>{take=k;tb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.t===k));tn.textContent='Playing take '+TAKES[k][0]+'. Tap any button below.'};
+    for(const k in TAKES){const b=mk(tb,TAKES[k][0],TAKES[k][1],async()=>{pick(k);await play(k,'holy',1.5,1)});b.dataset.t=k;b.onclick=async e=>{e.stopPropagation();await go();pick(k);await play(k,'holy',1.5,1)}}
+    pick('b');
+    const ts=document.getElementById('tschools'),tr=document.getElementById('truns'),ta=document.getElementById('tall');
+    for(const k in SCH){mk(ts,SCH[k]+' attack','1.5 s cast',()=>play(take,k,1.5,0));mk(ts,SCH[k]+' helpful','heal, buff or summon',()=>play(take,k,1.5,1))}
+    const ab=(c,id)=>(CLASSES[c].abilities||[]).find(a=>a.id===id)||{cast:1.5};
+    const seq=async L=>{for(const [c,id,gapAfter] of L){const a=ab(c,id),S=SPELL_SFX[id];await play(take,S.s,a.cast||0,S.good,S.p);await wait(gapAfter)}};
+    mk(tr,'Cleric: five heals','Minor Heal again and again',()=>seq([['cleric','mheal',250],['cleric','mheal',250],['cleric','mheal',250],['cleric','mheal',250],['cleric','mheal',0]]));
+    mk(tr,'Druid fight','thorns, snare, rot, heal, thorns',()=>seq([['druid','thorn',300],['druid','snare',300],['druid','rot',300],['druid','mend',300],['druid','thorn',0]]));
+    mk(tr,'Wizard fight','frost bolt, freeze, fireball, frost bolt',()=>seq([['wizard','frost',300],['wizard','freeze',300],['wizard','fireball',300],['wizard','frost',0]]));
+    mk(tr,'Necromancer fight','raise dead, lifetap, plague, lifetap',()=>seq([['necro','raise',300],['necro','tap',300],['necro','plague',300],['necro','tap',0]]));
+    for(const k in SCH)mk(ta,SCH[k],'A, B, C, D, E',async()=>{for(const t of 'abcde'){await play(t,k,1.2,0);await wait(700)}});
+  });
   window.setC=n=>{cur=n;sfxCrunch(n);document.querySelectorAll('#crunch button').forEach(x=>x.classList.toggle('on',x.dataset.c===n))};
   document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.dataset.fn)return;await go();
     if(b.dataset.c){for(let i=0;i<20&&!(acrunch&&acrunch.node);i++)await wait(50);
