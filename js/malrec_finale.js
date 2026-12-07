@@ -84,11 +84,12 @@ function finEyeStart(x,y){if(logMute)return;const E=MFN.eye;
   const x0=f?f.x+(f.dir<0?-1:1)*A.eyeOut[0]:x,y0=f?f.y+A.eyeOut[1]:y-6;
   MFIN.eye={x0:x0,y0:y0,x:x0,y:y0,hx:x,hy:y-6-E.hover,t:f?f.t-A.eyeOutT:-E.start,grow:f?1:0,dir:f?f.dir:1,z:zoneId,blinkAt:fr(E.blink[0],E.blink[1]),blinkT:0,look:{x:0,y:0},gl:null,flee:null,seen:{}};
   finEyeCue('rise')}
-// The full eye (white and a centred iris) as one picture, for drawing it scaled while it grows out of the hood.
-function finEyeFull(){const I=finImgs();if(I.full)return I.full;const Ed=MFIN_FX.eye,B=Ed.ball,W=B[0].length,H=B.length,R=Ed.iris,c=document.createElement('canvas');
-  c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(I.ballIm.c,0,0);
+// The full eye (white, a centred iris and its hanging veins) as one picture, for drawing it scaled while it grows out of
+// the hood. The ball is the top H rows; the veins hang below (so it's taller than the ball).
+function finEyeFull(){const I=finImgs();if(I.full)return I.full;const Ed=MFIN_FX.eye,B=Ed.ball,W=B[0].length,H=B.length,R=Ed.iris,c=document.createElement('canvas'),tv=I.tend[0].c;
+  c.width=W;c.height=H-1+tv.height;const g=c.getContext('2d');g.drawImage(I.ballIm.c,0,0);g.drawImage(tv,0,H-1);
   for(let j=0;j<R.length;j++)for(let i=0;i<R[0].length;i++){const ch=R[j][i],xx=(W>>1)-(R[0].length>>1)+i,yy=(H>>1)-(R.length>>1)+j;
-    if(ch==='.'||'wWsvV'.indexOf(B[yy][xx])<0)continue;g.fillStyle=Ed.irisPal[ch];g.fillRect(xx,yy,1,1)}
+    if(ch==='.'||'wWsv'.indexOf(B[yy][xx])<0)continue;g.fillStyle=Ed.irisPal[ch];g.fillRect(xx,yy,1,1)}
   return I.full=c}
 function finEyeFlee(){const e=MFIN.eye;if(!e||e.flee)return;e.flee={t:0,dx:(Math.random()<0.5?-1:1)};finEyeCue('flee')}
 function finEyeAbort(){const e=MFIN.eye;if(e&&!e.flee)e.flee={t:0,abort:1}}
@@ -142,10 +143,11 @@ function finEyeTick(dt){const e=MFIN.eye;if(!e)return;if(e.z!==zoneId){MFIN.eye=
   // Blinks: a quick lid down and up every few seconds, sometimes twice.
   if(e.blinkT>0)e.blinkT-=dt;else{e.blinkAt-=dt;if(e.blinkAt<=0){e.blinkT=E.blinkDur;e.blinkAt=Math.random()<E.double?E.blinkDur+0.12:fr(E.blink[0],E.blink[1])}}
   if(Math.random()<E.smoke)parts.push({x:e.x+fr(-4,4),y:e.y+6,vx:fr(-3,3),vy:fr(2,6),t:0,life:fr(0.4,0.8),col:Math.random()<0.5?'#2c1420':'#3a1418'}); // a dark seep dripping off it
-  // The drip (owner, Dec 6): every few seconds a drop forms under the bottom vein, stretches, lets go and falls, fading.
-  // e.drip.t counts up through form, stretch and fall; when it lets go it keeps the spot it fell from (it doesn't follow the eye).
-  const DR=E.drip;if(DR&&!e.flee&&!(e.grow&&e.t<MFN_GROW)){if(!e.drip){if(e.dripAt===undefined)e.dripAt=fr(DR.every[0],DR.every[1]);e.dripAt-=dt;if(e.dripAt<=0){e.drip={t:0};e.dripAt=fr(DR.every[0],DR.every[1])}}}
-  if(e.drip){const d=e.drip;d.t+=dt;if(d.t>=DR.form+DR.stretch&&d.fx===undefined){const W=MFIN_FX.eye.ball[0].length,H=MFIN_FX.eye.ball.length;d.fx=Math.round(e.x)-(W>>1)+(e.lean|0)+DR.x;d.fy=Math.round(e.y)-(H>>1)+H}
+  // The drip (owner, Dec 6: blood "dripping out of the veins"): every few seconds a drop forms at the tip of one of the
+  // veins hanging under it (picked at random), stretches, lets go and falls, fading. e.drip.t counts up through form,
+  // stretch and fall; while forming it hangs on the swaying tip; once it lets go it keeps the spot it fell from.
+  const DR=E.drip;if(DR&&!e.flee&&!(e.grow&&e.t<MFN_GROW)){if(!e.drip){if(e.dripAt===undefined)e.dripAt=fr(DR.every[0],DR.every[1]);e.dripAt-=dt;if(e.dripAt<=0){e.drip={t:0,s:Math.floor(Math.random()*MFIN_FX.eye.tips[0].length)};e.dripAt=fr(DR.every[0],DR.every[1])}}}
+  if(e.drip){const d=e.drip;d.t+=dt;if(d.t>=DR.form+DR.stretch&&d.fx===undefined){const p=finEyeTip(e,d.s);d.fx=p.x;d.fy=p.y+1}
     if(d.t>=DR.form+DR.stretch+DR.fall)e.drip=null}
   // Flee: it stares (pupil shrinks), shudders, then zips up and away into the dark, fading.
   if(e.flee){const F=E.flee,f=e.flee;f.t+=dt;
@@ -153,19 +155,22 @@ function finEyeTick(dt){const e=MFIN.eye;if(!e)return;if(e.z!==zoneId){MFIN.eye=
     if(f.t>F.stare+F.shake){const u=(f.t-F.stare-F.shake)/F.zip,q=u*u;e.x=e.hx+f.dx*F.dist*q;e.y=e.hy-F.dist*0.6*q;
       if(Math.random()<0.9)parts.push({x:e.x+fr(-1,1),y:e.y+fr(-1,1),vx:-f.dx*fr(4,12),vy:fr(2,8),t:0,life:fr(0.2,0.4),col:Math.random()<0.4?'#c8301c':'#2c1420'});
       if(u>=1)MFIN.eye=null}}}
+// The world pixel just under vein k's tip right now (it sways with the frames and leans with the eye).
+function finEyeTip(e,k){const Ed=MFIN_FX.eye,W=Ed.ball[0].length,H=Ed.ball.length,f=Math.floor(e.t*Ed.tfps)%Ed.tips.length,tp=Ed.tips[f][k];
+  return {x:Math.round(e.x)-(W>>1)+(e.lean|0)+tp[0],y:Math.round(e.y)-(H>>1)+H-1+tp[1]+1}}
 function finEyeDrawLit(){const e=MFIN.eye;if(!e||e.t<0)return;const E=MFN.eye,I=finImgs(),Ed=MFIN_FX.eye,B=Ed.ball,W=B[0].length,H=B.length;
   if(e.grow&&e.t<MFN_GROW){finEyeGrow(e);return}
   let a=e.grow?1:Math.min(1,e.t/0.35),shake=0,pupil=1;
   if(e.flee){const F=E.flee,f=e.flee;if(f.abort)a*=Math.max(0,1-f.t/E.abort);else{pupil=0;if(f.t>F.stare&&f.t<F.stare+F.shake)shake=Math.floor(f.t*40)%2?1:-1;if(f.t>F.stare+F.shake)a*=Math.max(0,1-(f.t-F.stare-F.shake)/F.zip)}}
   const X=Math.round(e.x)-(W>>1)+shake+(e.lean|0),Y=Math.round(e.y)-(H>>1);lx.globalAlpha=a;
   lx.drawImage(I.ballIm.c,X,Y);
-  const tf=I.tend[Math.floor(e.t*Ed.tfps)%I.tend.length];lx.drawImage(tf.c,X,Y+H-1); // nerve strands hang from under it
-  if(e.drip){const D=E.drip,d=e.drip; // the drip: swelling on the rim under the bottom vein, a pixel longer, then falling and fading
-    if(d.t<D.form){lx.globalAlpha=a*Math.min(1,0.3+d.t/D.form);lx.fillStyle=D.hi;lx.fillRect(X+D.x,Y+H-1,1,1);lx.globalAlpha=a}
-    else if(d.t<D.form+D.stretch){lx.fillStyle=D.hi;lx.fillRect(X+D.x,Y+H-1,1,1);lx.fillStyle=D.col;lx.fillRect(X+D.x,Y+H,1,1)}
+  const tf=I.tend[Math.floor(e.t*Ed.tfps)%I.tend.length];lx.drawImage(tf.c,X,Y+H-1); // the veins hang from under it, swaying
+  if(e.drip){const D=E.drip,d=e.drip,tp=finEyeTip(e,d.s),tx=tp.x+shake; // the drip: a bead swelling under a vein's tip, a pixel longer, then falling and fading
+    if(d.t<D.form){lx.globalAlpha=a*Math.min(1,0.3+d.t/D.form);lx.fillStyle=D.hi;lx.fillRect(tx,tp.y,1,1);lx.globalAlpha=a}
+    else if(d.t<D.form+D.stretch){lx.fillStyle=D.hi;lx.fillRect(tx,tp.y,1,1);lx.fillStyle=D.col;lx.fillRect(tx,tp.y+1,1,1)}
     else if(d.fx!==undefined){const u=(d.t-D.form-D.stretch)/D.fall;lx.globalAlpha=a*Math.max(0,1-u);lx.fillStyle=D.col;lx.fillRect(d.fx,d.fy+Math.round(D.dist*u*u),1,1);lx.globalAlpha=a}}
   // The iris and the slit pupil, looking at whoever it watches, clipped to the white. Fleeing: the pupil shrinks to a dot.
-  const cx=(W>>1)+e.look.x,cy=(H>>1)+e.look.y,R=Ed.iris,rh=R.length,rw=R[0].length,white='wWsvV';
+  const cx=(W>>1)+e.look.x,cy=(H>>1)+e.look.y,R=Ed.iris,rh=R.length,rw=R[0].length,white='wWsv';
   for(let j=0;j<rh;j++)for(let i=0;i<rw;i++){let ch=R[j][i];if(ch==='.')continue;const xx=cx-(rw>>1)+i,yy=cy-(rh>>1)+j;
     if(yy<0||yy>=H||xx<0||xx>=W||white.indexOf(B[yy][xx])<0)continue;if(ch==='p'&&!pupil&&j!==(rh>>1))ch='i';
     lx.fillStyle=Ed.irisPal[ch];lx.fillRect(X+xx,Y+yy,1,1)}
@@ -176,8 +181,9 @@ function finEyeDrawLit(){const e=MFIN.eye;if(!e||e.t<0)return;const E=MFN.eye,I=
 // Coming out of his hood: the hood's own small eye for a moment, then the full eye growing from that size to its own.
 function finEyeGrow(e){const u=e.t/MFN_GROW,X=Math.round(e.x),Y=Math.round(e.y);
   if(u<0.2){const im=meyeImgs().open;lx.drawImage(e.dir<0?im.f:im.c,X-3,Y-2);return}
-  const c=finEyeFull(),q=finEase((u-0.2)/0.8),s=7/c.width+(1-7/c.width)*q,w=Math.max(7,Math.round(c.width*s)),h=Math.max(5,Math.round(c.height*s));
-  lx.imageSmoothingEnabled=false;lx.drawImage(c,X-(w>>1),Y-(h>>1),w,h)}
+  // scaled about the ball's middle (the veins below it grow with it)
+  const c=finEyeFull(),BH=MFIN_FX.eye.ball.length,q=finEase((u-0.2)/0.8),s=7/c.width+(1-7/c.width)*q,w=Math.max(7,Math.round(c.width*s)),h=Math.max(5,Math.round(c.height*s));
+  lx.imageSmoothingEnabled=false;lx.drawImage(c,X-(w>>1),Y-Math.round((BH>>1)*h/c.height),w,h)}
 // The hook for its lines (later: it talks to players). cue: 'rise', 'boss' (one of the two falls), 'flee'. No lines yet.
 function finEyeCue(cue){const L=MFN.lines&&MFN.lines[cue];if(!L||!L.length)return;finEyeSay(L[Math.floor(Math.random()*L.length)])}
 function finEyeSay(txt){const e=MFIN.eye;if(!e||!txt)return;floatText(e.x,e.y-14,txt,'#e4b0a0');log(txt,'#e4b0a0')}

@@ -88,17 +88,19 @@ function malrecEntDraw(m){const e=m.ent;if(!e)return false;const I=mentImgs(),E=
   return true}
 // The lantern on the floor and its float up: dx = px further out than its hanging spot (clears his staff by a pixel);
 // t0..t1 = when in the rise it lifts (his body comes up at ~0.83 s and stands by ~1.13 s); bobIn = s for its bob to fade in.
-const MENT_LAN={dx:1,t0:0.7,t1:1.6,bobIn:0.4,tilt:0.12,lieY:2,hover:2};
+const MENT_LAN={dx:1,t0:0.7,t1:1.6,bobIn:0.4,lieY:2,hover:2,s0:0.15,up:0.25};
 const mentEase=u=>u<0?0:u>1?1:u*u*(3-2*u);
-// His staff (owner Dec 6, round 2): while he prays it lies on the floor in front of him (stLie, crook toward him), and
-// as the lantern floats up it swings up over its foot (stTilt, a beat) and floats up off the floor into its spot,
-// starting its slow bob once it's up. Lying and tilted pictures come from tools/malrec_staff.py (turned the upright
-// staff about its foot). K.tilt: how long the halfway picture shows.
+// His staff (owner Dec 6): while he prays it lies on the floor in front of him (stLie, crook toward him). Round 3
+// (owner: "start coming up as the light turns on, and slowly come up like the lantern"): from K.s0 (the light coming
+// on) to K.t1 it swings up over its foot one picture per 10 degrees (stTurn, from tools/malrec_staff.py), eased, then
+// floats up off the floor into its spot and starts its slow bob.
 function mentStaff(m,e,im,d){const E=MALREC_ENTRANCE,K=MENT_LAN,t=e.st==='pray'?-1:e.t;
-  if(t<K.t0){staffDraw(stfPic(E.stLie,E.pal),E.stLie,m.x,m.y+1+K.lieY,d);return}
-  if(t<K.t0+K.tilt){staffDraw(stfPic(E.stTilt,E.pal),E.stTilt,m.x,m.y+1+1,d);return}
-  const u=mentEase((t-K.t0-K.tilt)/(K.t1-K.t0-K.tilt)),bob=Math.min(1,Math.max(0,(t-K.t1)/K.bobIn)),
-    by=m.y+1+(1-u)*K.hover+Math.sin(time*2*Math.PI/STF.bob+(m.nid||0)*1.3)*STF.amp*bob;
+  const u=mentEase((t-K.s0)/(K.t1-K.s0)),n=E.stTurn.length;
+  if(u<=0){staffDraw(stfPic(E.stLie,E.pal),E.stLie,m.x,m.y+1+K.lieY,d);return}
+  const i=Math.floor(u*(n+1)); // 0..n-1 the turning pictures, n = upright
+  if(i<n){const p=E.stTurn[i];staffDraw(stfPic(p,E.pal),p,m.x,m.y+1+K.lieY*(1-(i+1)/(n+1)),d);return}
+  const v=mentEase((t-K.t1+K.up)/K.up),bob=Math.min(1,Math.max(0,(t-K.t1)/K.bobIn)),
+    by=m.y+1+(1-v)*K.hover+Math.sin(time*2*Math.PI/STF.bob+(m.nid||0)*1.3)*STF.amp*bob;
   m.stf={x:m.x,y:by,tt:time};staffDraw(stfPic(im.st,E.pal),im.st,m.x,by,d)}
 // The darkest prayer frame's lantern picture (fewest lit glass pixels), so it rests on the floor unlit.
 function mentDarkLan(){const I=mentImgs();if(I.dark)return I.dark;const lit=f=>f.ln?f.ln.r.join('').replace(/[^fFW]/g,'').length:99;

@@ -203,6 +203,37 @@ def turned(st, deg):
     return {'r': pr, 'x': st['x'] + X0, 'y': -len(pr) + 1}
 
 
+def turn_about(st, deg, piv=0.5, dx=0, dy=0):
+    """The upright staff patch st turned deg degrees clockwise (forward, for him facing right) about a point piv of the
+    way down from its crook (0.5 = its middle: a floating staff spins like a baton), then moved dx, dy. Rebuilt pixel by
+    pixel with a fresh outline; x/y relative to his feet and middle column like st."""
+    import math
+    R = st['r']
+    wood = {(x, y): c for y, r in enumerate(R) for x, c in enumerate(r) if c in WOOD}
+    ys = [y for _, y in wood]
+    py = min(ys) + (max(ys) - min(ys)) * piv
+    col = [x for x, y in wood if abs(y - py) < 1.5]
+    px = sum(col) / len(col)
+    a = math.radians(deg); ca, sa = math.cos(a), math.sin(a)
+    out = {}
+    for (x, y), c in wood.items():
+        u, v = x - px, y - py
+        out[(round(px + u * ca - v * sa), round(py + u * sa + v * ca))] = c
+    out = mend(out)
+    P = outline(out)
+    xs = [x for x, y in P]; ys2 = [y for x, y in P]
+    X0, Y0 = min(xs), min(ys2)
+    pr = [''.join(P.get((x, y), '.') for x in range(X0, max(xs) + 1)) for y in range(Y0, max(ys2) + 1)]
+    return {'r': pr, 'x': st['x'] + X0 + dx, 'y': st['y'] + Y0 + dy}
+
+
+# His swing with nothing holding the staff (owner Dec 6, round 3: the drafted arm swing threw the staff off screen):
+# the floating staff rises and leans back over his head on the wind-up, holds, then turns over the top like a baton so
+# the crook comes down in front of him on the target (passing over his hood), and settles back beside him. (degrees forward, pivot, dx, dy) per swing frame.
+SWING = {'wind': (-30, 0.5, -2, -6), 'wind2': (-60, 0.5, -6, -12), 'smear': (85, 0.5, 0, -17),
+         'hit': (115, 0.5, -2, -6), 'rec': (25, 0.5, 4, -5)}  # leans back, back over his head, over the top, crook down in front, settles
+
+
 def entrance():
     """The entrance frames in js/data/malrec_entrance.js, in place: the raised sleeve (found from his chest row), the
     staff out (st on each frame, floating clear of the whole body) and the lantern moved with it (lp)."""
@@ -226,9 +257,11 @@ def entrance():
     st0 = json.loads(re.search(r'st:(\{.*?\}),rows:', src).group(1))  # the first prayer frame's (upright) staff
     # turned back over the foot (counter-clockwise): lying on the floor in front of him, crook to the left, hook up
     lie, tilt = turned(st0, -90), turned(st0, -45)
-    src = re.sub(r'stLie:\{.*?\},stTilt:\{.*?\},', '', src)
+    turn = [turned(st0, a) for a in range(-80, 0, 10)]  # round 3: it swings up slowly, one picture per 10 degrees
+    src = re.sub(r'stLie:\{.*?\},stTilt:\{.*?\},(stTurn:\[.*?\]\],)?', '', src)
     src = src.replace('glow:24,', 'glow:24,stLie:' + json.dumps(lie, separators=(',', ':')) + ',stTilt:' +
-                      json.dumps(tilt, separators=(',', ':')) + ',', 1)
+                      json.dumps(tilt, separators=(',', ':')) + ',stTurn:[' +
+                      ','.join(json.dumps(t, separators=(',', ':')) for t in turn) + '],', 1)
     open(P, 'w').write(src)
     print('entrance: staff out of %d frames, lying/tilted staff added' % n)
 

@@ -54,6 +54,7 @@ def eyepal(p):
 # wind-up and down as it strikes (look). Body glow from the old frame (the gold hood rim lit by Rite of Mending, 'Y')
 # is copied onto the standing body.
 STILL = lan({}, base['stand'], AX, 0, calm=True)
+STILL_ST = STILL['st']
 
 
 def still_body(raw):
@@ -69,6 +70,20 @@ def still_body(raw):
     return [''.join(r) for r in rows]
 
 
+def arms_out(rows):
+    """Owner Dec 6 (round 3): while casting his arms move a little, nothing big (the robe never opens): the sleeves on
+    both sides swell out one pixel at elbow height, as if lifting under the robe. Alternated with the plain body."""
+    R = [list(r) for r in rows]
+    for y in range(13, 17):
+        r = R[y]
+        if r[1] == 'k' and r[0] == '.':
+            r[0], r[1] = 'k', 'L'
+        p = max(x for x in range(16, 24) if r[x] == 'k')
+        if p + 1 < len(r) and r[p + 1] == '.':
+            r[p], r[p + 1] = r[p - 1], 'k'
+    return [''.join(r) for r in R]
+
+
 def fix(p, look=None):
     o = lan({'ax': p['ax'] - SHIFT, 'by': p['by']}, p['rows'], p['ax'] - SHIFT, p['by'])
     o['rows'], o['ax'], o['by'] = still_body(p['rows']), AX, 0
@@ -80,7 +95,17 @@ def fix(p, look=None):
 
 
 def cast(C):
-    return {'pal': eyepal(C['pal']), 'h': [fix(p) for p in C['h']], 'r': [fix(p) for p in C['r']], 'rt': C['rt']}
+    h, r = [fix(p) for p in C['h']], [fix(p) for p in C['r']]
+    # a small wiggle: sleeves out and back about every 0.15 s (hold frames are spread over the cast bar: long casts
+    # have more of them, so they switch in pairs; release frames are 0.1-0.2 s each)
+    k = 2 if len(h) > 12 else 1
+    for i, o in enumerate(h):
+        if (i // k) % 2 == 0:
+            o['rows'] = arms_out(o['rows'])
+    for i, o in enumerate(r):
+        if i % 2 == 0:
+            o['rows'] = arms_out(o['rows'])
+    return {'pal': eyepal(C['pal']), 'h': h, 'r': r, 'rt': C['rt']}
 
 
 # ---- js/data/malrec.js ----
@@ -139,6 +164,10 @@ def poses(d):
     P = {'t': swing['t'], 'pal': eyepal(swing['pal'])}
     for k in ('wind', 'wind2', 'smear', 'hit', 'rec'):
         P[k] = fix(swing[k], {'wind': 'u', 'wind2': 'u', 'smear': 'd', 'hit': 'd'}.get(k))
+        # round 3 (owner Dec 6): the staff swings by itself (malrec_staff.SWING); the lantern stays where it hangs
+        P[k]['st'] = malrec_staff.turn_about(STILL_ST, *malrec_staff.SWING[k])
+        if STILL.get('lp'):
+            P[k]['lp'], P[k]['ln'] = STILL['lp'], STILL['ln']
     P['tell'] = swing['tell']  # wind2 shows for this last share of HIS wind-up (others use GF_TELL, js/anim.js)
     d['malrec'] = P
     # the empty robes heap: stay = lies there (no fade) until the area is left or he is back (js/anim.js)

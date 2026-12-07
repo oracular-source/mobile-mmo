@@ -38,7 +38,7 @@ const LAN={k:14,kCast:18,down:1,bob:1.7,sway:2,swayT:2.4,kWalk:5};
 // Each frame's lantern picture, made once (pal: the colours of the set the frame came from).
 function lanPic(o,pal){if(!o.ln)return null;if(!o.lnIm)o.lnIm=mk(o.ln.r,pal);return o.lnIm}
 (function lanWire(){ // hang lp/ln/eb on the game's frame pictures (render.js made them before this file loads)
-  const P=MOB_POSES.malrec,PI=MOB_POSE_IMG.malrec;['wind','wind2','smear','hit','rec'].forEach(k=>{if(PI[k]){PI[k].lp=P[k].lp;PI[k].ln=P[k].ln;PI[k].eb=P[k].eb;PI[k].pal=P.pal}});
+  const P=MOB_POSES.malrec,PI=MOB_POSE_IMG.malrec;['wind','wind2','smear','hit','rec'].forEach(k=>{if(PI[k]){PI[k].lp=P[k].lp;PI[k].ln=P[k].ln;PI[k].eb=P[k].eb;PI[k].st=P[k].st;PI[k].look=P[k].look;PI[k].pal=P.pal}});
   const C=Object.assign({},MOB_CASTS.malrec,BOSS_FX.casts.malrec),CI=MOB_CAST_IMG.malrec;
   Object.keys(C).forEach(n=>{if(!CI[n])return;['h','r'].forEach(hr=>C[n][hr].forEach((p,i)=>{const q=CI[n][hr][i];q.lp=p.lp;q.ln=p.ln;q.eb=p.eb;q.st=p.st;q.pal=C[n].pal}))});
   const D=MOB_POSES._deaths.malrec,DI=MOB_DEATH_IMG.malrec;D.f.forEach((p,i)=>{DI.f[i].lp=p.lp;DI.f[i].ln=p.ln;DI.f[i].st=p.st;DI.f[i].pal=D.pal})})();

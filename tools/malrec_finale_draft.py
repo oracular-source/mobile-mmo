@@ -57,26 +57,24 @@ def soul_frames():
     return frames
 
 # ---------- the watching eye ----------
-# k outline, f flesh rim (dark), F flesh lit, w white (dirty), W white lit, s white shade, v vein, V vein root (darker; Dec 6).
+# k outline, f flesh rim (dark), F flesh lit, w white (dirty), W white lit, s white shade, v vein.
 # n / N nerve strands (dark / lit). The iris: o dark ring, i iris, y glint, p the slit pupil.
-EYE_PAL = {"k": "#0b0a0f", "f": "#3a1418", "F": "#5a2228", "w": "#b8ae90", "W": "#d8d0b4", "s": "#7e7262", "v": "#8a1e24", "V": "#5a1014",
+EYE_PAL = {"k": "#0b0a0f", "f": "#3a1418", "F": "#5a2228", "w": "#b8ae90", "W": "#d8d0b4", "s": "#7e7262", "v": "#8a1e24",
            "n": "#3a1418", "N": "#6a2a2e"}
 IRIS_PAL = {"o": "#480c0c", "i": "#dc3a1c", "y": "#ffc070", "p": "#0b0a0f"}   # v0.309: iris a touch hotter, ring darker (reads stronger)
 # v0.309 (owner, Nov 30 19:14: "a teeny bit bigger ... a little more prominent"; first piece of a huge demon): ball 11x9 -> 13x11.
-EYE_BALL = [   # v0.309 (owner 19:18: "more veins, I like the veins"): thin 1-px veins branch in from the rim toward the iris, off-symmetry.
-    # Owner, Dec 6: "a little more pronounced ... not too much more": a few more vein pixels, and their roots at the rim are
-    # a darker red (V), so they read as reaching in from the edge; still mostly white. The one at the bottom (col 7) is
-    # where the drip forms (NUMS eye.drip.x).
+EYE_BALL = [   # v0.309 (owner 19:18: "more veins, I like the veins"): thin 1-px veins branch in from the rim toward the iris, off-symmetry
+    # (Dec 6: a darker, busier vein pass was tried and taken back -- the owner meant veins hanging OUT of the eye, see EYE_VEINS.)
     "....kkkkk....",
-    "..kkfVWwfkk..",
-    ".kfVvWWWwVfk.",
-    "kfVwwwwwwvwVk",
-    "kfVvvwwwwwvsk",
-    "kVvwwwwwwwvVk",
-    "kfVwwwwwwvVsk",
-    "kfsVvwwwwvVfk",
-    ".kfsVwwvssfk.",
-    "..kkfssVfkk..",
+    "..kkfwWwfkk..",
+    ".kfvwWWWwvfk.",
+    "kfvwwwwwwvwsk",
+    "kfwvvwwwwwvsk",
+    "kvwwwwwwwwwsk",
+    "kfvwwwwwwvvsk",
+    "kfsvwwwwwvsfk",
+    ".kfsvwwwssfk.",
+    "..kkfsssfkk..",
     "....kkkkk....",
 ]
 # The iris, 5 wide x 7 tall (v0.309, was 3x5): a pointed cat-eye lens with a dark ring at its widest, a glint, the slit pupil running top to bottom,
@@ -90,11 +88,35 @@ EYE_IRIS = [
     ".ipi.",
     "..o..",
 ]
-EYE_TENDRILS = [   # hanging under the ball, 3 frames of a slow sway (row 0 overlaps the ball's bottom outline)
-    ["....n.N.n....", "....n.n..n...", "...N..n..n...", "...n...N.....", ".......n....."],
-    ["....n.N.n....", ".....nn..n...", "....n.n...n..", "...N..n......", "........n...."],
-    ["....n.N.n....", "....n.n.n....", "...n..N..n...", "....n..n.....", ".......n....."],
+# The veins hanging out of it (owner, Dec 6: "not veins on the eyeball, but veins coming out of the eye ... maybe those are
+# dripping blood out of the veins"): a few torn 1-px strands hang from under the ball, uneven lengths, a little wavy.
+# Each strand: its root column (on the ball's bottom outline, cols 4-8), then the column of each pixel below, top to
+# bottom (its length is how many). The lower half sways a pixel left and right, each strand a beat apart (VEIN_SWAY,
+# one step per frame at tfps). a root (dark, where it tears out of the rim), b vein, c wet highlight (picked out by
+# VEIN_WET so it reads over the dark red altar cloth). The blood drips from the tips (NUMS eye.drip).
+EYE_VEINS = [
+    (5, [5, 4, 4, 4]),            # short, bends left
+    (6, [6, 6, 7, 7, 6, 6]),      # the long one in the middle
+    (8, [8, 9, 9]),               # a stub off to the right
 ]
+VEIN_WET = {(1, 2), (0, 1)}       # (strand, pixel) that get the wet highlight
+VEIN_SWAY = [0, 1, 0, -1]         # px the lower half moves, frame by frame (each strand starts a frame later)
+VEIN_PAL = {"a": "#3a0e10", "b": "#8a1e24", "c": "#c03a34"}
+def eye_veins():
+    """Sway frames (row 0 sits on the ball's bottom outline) and, per frame, each strand's tip [x, y] in the frame."""
+    W, H = len(EYE_BALL[0]), 1 + max(len(p) for _, p in EYE_VEINS)
+    frames, tips = [], []
+    for f in range(len(VEIN_SWAY)):
+        rows = [["."] * W for _ in range(H)]; tf = []
+        for k, (root, path) in enumerate(EYE_VEINS):
+            sw = VEIN_SWAY[(f + k) % len(VEIN_SWAY)]
+            rows[0][root] = "a"
+            for j, x in enumerate(path):
+                xx = x + (sw if j >= len(path) // 2 else 0)
+                rows[j + 1][xx] = "c" if (k, j) in VEIN_WET else "b"
+            tf.append([xx, len(path)])
+        frames.append(["".join(r) for r in rows]); tips.append(tf)
+    return frames, tips
 EYE_LID = {"lid": "#4a1a1e", "edge": "#0b0a0f"}   # blink: the lid (flesh) comes down over the white, a dark lash line under it
 
 # ---------- timings and colours for js/malrec_finale.js (seconds / pixels) ----------
@@ -109,18 +131,19 @@ NUMS = {
     "eye": {"start": 1.0, "rise": 2.0, "hover": 22, "drift": 0.6, "bob": 1.5, "bobHz": 0.7, "blink": [2.5, 6.0],
             "blinkDur": 0.18, "double": 0.25, "glance": 0.15, "look": [2, 1], "flee": {"stare": 0.8, "shake": 0.4, "zip": 1.2, "dist": 150},
             "abort": 0.4, "smoke": 0.12,
-            # the drip (owner, Dec 6: "maybe dripping a little bit ... don't go overboard"): now and then (every s, random in
-            # the range) one dark-red drop forms under the bottom vein (column x of the ball), swells (form s), stretches a
-            # pixel (stretch s), lets go and falls dist px, fading (fall s). col the drop, hi its wet top pixel.
-            "drip": {"every": [3.0, 6.0], "form": 0.6, "stretch": 0.35, "fall": 0.5, "dist": 6, "x": 7,
-                     "col": "#8a1e24", "hi": "#b02a2a"}},   # a shade brighter than the nerve strands so it reads over his robes
+            # the drip (owner, Dec 6: "maybe dripping a little bit ... don't go overboard"; then "dripping blood out of the
+            # veins"): now and then (every s, random in the range) a drop forms at the tip of one hanging vein (picked at
+            # random), swells (form s), stretches a pixel (stretch s), lets go and falls dist px, fading (fall s).
+            # col the drop, hi its wet top pixel.
+            "drip": {"every": [2.5, 5.0], "form": 0.6, "stretch": 0.35, "fall": 0.5, "dist": 7,
+                     "col": "#8a1e24", "hi": "#c03a34"}},
     "lines": {},   # the eye's lines (later: talks to players), by cue: 'rise', 'boss' (one of the two falls), 'flee'
 }
 
 def write_js():
     data = {"soul": {"f": soul_frames(), "base": SOUL_BASE, "tint": SOUL_TINT, "fps": 8},
-            "eye": {"ball": EYE_BALL, "pal": EYE_PAL, "iris": EYE_IRIS, "irisPal": IRIS_PAL, "tendrils": EYE_TENDRILS,
-                    "tfps": 3, "lid": EYE_LID},
+            "eye": {"ball": EYE_BALL, "pal": dict(EYE_PAL, **VEIN_PAL), "iris": EYE_IRIS, "irisPal": IRIS_PAL,
+                    "tendrils": eye_veins()[0], "tips": eye_veins()[1], "tfps": 2, "lid": EYE_LID},
             "n": NUMS}
     out = os.path.join(ROOT, "js", "data", "malrec_finale_fx.js")
     with open(out, "w") as fh:
@@ -149,14 +172,15 @@ def sheet():
         for f in sf: put(f, pal, x, 1); x += 9
         x += 1
     for k, look in enumerate([(0, 0), (-2, 0), (2, 1), (0, -1)]):
-        rows = [list(r) for r in EYE_BALL] + [list(r) for r in EYE_TENDRILS[k % 3]]
+        vf = eye_veins()[0]
+        rows = [list(r) for r in EYE_BALL] + [list(r) for r in vf[k % len(vf)][1:]]
         BW, BH, IW, IH = len(EYE_BALL[0]), len(EYE_BALL), len(EYE_IRIS[0]), len(EYE_IRIS)
         cx, cy = BW // 2 + look[0] - IW // 2, BH // 2 + look[1] - IH // 2
         for j, r in enumerate(EYE_IRIS):
             for i, ch in enumerate(r):
                 yy, xx = cy + j, cx + i
-                if ch != "." and 0 <= yy < BH and 0 <= xx < BW and rows[yy][xx] in "wWsvV": rows[yy][xx] = ch
-        pal = dict(EYE_PAL); pal.update(IRIS_PAL)
+                if ch != "." and 0 <= yy < BH and 0 <= xx < BW and rows[yy][xx] in "wWsv": rows[yy][xx] = ch
+        pal = dict(EYE_PAL); pal.update(VEIN_PAL); pal.update(IRIS_PAL)
         put(["".join(r) for r in rows], pal, x, 1); x += 14
     d = os.path.join(ROOT, "out", "malrec_finale"); os.makedirs(d, exist_ok=True)
     img.save(os.path.join(d, "sheet.png")); print("sheet", os.path.join(d, "sheet.png"))
