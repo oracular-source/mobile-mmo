@@ -8004,7 +8004,8 @@
   "note": "Your note: it wasn't hitting where it should. The old clip had you standing closer than the game really puts you (he stops 20 px off you). Checked against that real spot, the hit now ends at 110 degrees and the crook comes down on your head; on that one picture the staff passes behind his hood, so it reads as swung over his head. Filmed at the real distance, both sides. Real game, true speed, x5.",
   "ask": [
    "Does the crook land on you now, both sides?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.354",
@@ -8017,7 +8018,8 @@
   "ask": [
    "Sleeve lift: big enough, or bigger/higher still?",
    "Lantern glow while charging: right amount?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.354",
@@ -8029,7 +8031,8 @@
   "note": "Your note: the dark-to-white step at the vein roots was a bit harsh. Each root now steps dark red, then the eye's own vein red, then white. Real game, true speed, x5.",
   "ask": [
    "Vein roots softer now?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.356",
@@ -8144,6 +8147,18 @@
   ],
   "ask": [
    "If these read, next is the 3 wolves into the game, then boar, rats and beetles the same way (one artist per family, model sheet first)."
+  ]
+ },
+ {
+  "version": "v0.357",
+  "date": "2026-12-07",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.356-malrec-cast.gif",
+  "title": "Round 6 casting: sleeves raised just a bit",
+  "note": "Your note: everything else looked great, but the sleeves went too high and read as wings. Now they come up and out only to about shoulder level, cuffs open outward, with the vestment hanging under each in a drape with its gold hem. Squint and lantern glow unchanged. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
+  "ask": [
+   "Sleeve height natural now?"
   ]
  }
 ]

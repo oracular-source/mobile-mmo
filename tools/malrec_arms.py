@@ -21,10 +21,12 @@ UP = {
  # robe the Pope would wear". References: a priest's chasuble / papal vestments with the arms raised (orans): the wide
  # vestment lifts with the arms and hangs from each raised wrist in a big curved drape down to the robe's side, its gold
  # hem following the curve. lift = on the way up/down, out = held while the bar fills.
- 'lift': {'L': [(10, 3, '.kkkk'), (11, 2, 'khLLLLkk'), (12, 1, 'kbbLLLLLL'), (13, 1, 'kybbbLLk'), (14, 2, 'kyybbk'), (15, 4, 'kyyk'), (16, 5, 'kk')],
-          'R': [(10, 27, 'kkkk.'), (11, 25, 'kkBBBBhk'), (12, 25, 'BBBBBBbbk'), (13, 26, 'kBBbbbyk'), (14, 27, 'kbbyyk'), (15, 27, 'kyyk'), (16, 28, 'kk')]},
- 'out': {'L': [(3, 2, 'kkk'), (4, 1, 'kLLLk'), (5, 0, 'kLLLLLk'), (6, 0, 'kLLBBLLk'), (7, 0, 'kLBBBBLLk'), (8, 0, 'kLBBBBBLk'), (9, 0, 'kbBBBBBBk'), (10, 0, 'kbBBBBBk'), (11, 0, 'kbbBBBBBB'), (12, 0, 'kybbBBBBB'), (13, 0, '.kybbBBBB'), (14, 1, '.kybbBBB'), (15, 2, '.kyybBB'), (16, 4, '.kyyb')],
-         'R': [(3, 30, 'kkk'), (4, 29, 'kBBBk'), (5, 28, 'kBBBBBk'), (6, 27, 'kBBBBBBk'), (7, 26, 'kBBBBBBBk'), (8, 26, 'kBBBBBBBk'), (9, 26, 'kBBBBBBbk'), (10, 27, 'kBBBBBbk'), (11, 26, 'BBBBBBbbk'), (12, 26, 'BBBBBbbyk'), (13, 26, 'BBBBbbyk.'), (14, 26, 'BBBbbyk.'), (15, 26, 'BBbyyk.'), (16, 26, 'byyk.')]},
+ # Dec 7 01:17 (owner: raised too high, looked like wings): raised just a bit, the sleeves come up and out to about
+ # shoulder level with the cuffs open outward, the vestment hanging under each in a drape with its gold hem.
+ 'lift': {'L': [(11, 3, 'kkk'), (12, 2, 'khLLLL'), (13, 2, 'kbbLLL'), (14, 2, '.kybbB'), (15, 3, '.kyyb'), (16, 5, '.kk')],
+          'R': [(11, 29, 'kkk'), (12, 27, 'BBBBhk'), (13, 27, 'BBBbbk'), (14, 27, 'Bbbyk.'), (15, 27, 'byyk.'), (16, 27, 'kk.')]},
+ 'out': {'L': [(9, 2, 'kkkk'), (10, 1, 'kLLLLkk'), (11, 0, 'khLLLLLLk'), (12, 0, 'khbLLLLBB'), (13, 0, '.kybbBBBB'), (14, 1, '.kybbBBB'), (15, 2, '.kyybBB'), (16, 4, '.kyyb')],
+         'R': [(9, 29, 'kkkk'), (10, 27, 'kkBBBBk'), (11, 26, 'kBBBBBBhk'), (12, 26, 'BBBBBBbhk'), (13, 26, 'BBBBbbyk.'), (14, 26, 'BBBbbyk.'), (15, 26, 'BBbyyk.'), (16, 26, 'byyk.')]},
 }
 def arms_up(rows, k):
     R = body_only(rows)

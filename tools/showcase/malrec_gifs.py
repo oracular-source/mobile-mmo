@@ -98,6 +98,7 @@ JOIN['r5'] = [('v0.354-malrec-swing', ['malrecswing', 'malrecswingl'], 5), ('v0.
 for _k, _w in (('malrecbolt2', 140), ('malrecrite', 120)):
     SETUP[_k + 'w'], AREA[_k + 'w'] = SETUP[_k], AREA[_k]; CLIPS[_k + 'w'] = (CLIPS[_k][0] + '-wide', _w, CLIPS[_k][2] + 8, (CLIPS[_k][3][0] - 6, CLIPS[_k][3][1]))
 JOIN['r5c'] = [('v0.354-malrec-cast', ['malrecbolt2w', 'malrecritew'], 4)]
+JOIN['r6'] = [('v0.356-malrec-cast', ['malrecbolt2w', 'malrecritew'], 4)]  # Dec 7 01:17: sleeves raised only a bit
 args = sys.argv[1:] or list(CLIPS)
 for sc in args:
     if sc in JOIN:
