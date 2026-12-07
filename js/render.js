@@ -493,16 +493,18 @@ function lightStamp(r,amb,kind){
 }
 // Whole pixels and the same width on both sides of x (owner, Nov 27: shadows shook, because a fractional position
 // smeared the edge pixels a little differently every frame while the body snapped to whole pixels).
-// Target marker (owner, Dec 6): a solid 1-pixel ellipse outline, flattened for the 3/4 view, with a dark line one pixel
-// under it so it reads on pale floors too. Rasterised by columns and rows so the line never has gaps (no anti-aliasing).
-// The darkness overlay would dim it to a faint line in dark rooms, so its pixels are cut out of the darkness too (ringCut,
-// used in the lighting step), except the stretch of the back arc behind the body, which would light a stripe on the legs.
-const TARGET_FOE='#ffcc33',TARGET_ALLY='#6fd3ff',ringCut=[];
-function targetRing(o,w,col){const x=Math.round(o.x),y=Math.round(o.y)+1,rx=Math.max(7,Math.round(w/2)+2),ry=Math.max(3,Math.round(rx*0.38)),pts=[];
+// Target marker (owner, Dec 6; v0.344 softer after he saw it: "too big and too bold, I liked how before it was a little
+// faded, a mixture of both"). A solid 1-pixel ellipse outline (no gaps, no blinking, unlike the old dotted ring), flattened
+// for the 3/4 view, about the old ring's size (rx 8 on a normal mob, growing a little for big ones), drawn at RING_A
+// opacity with no dark under-line. Dark rooms dim it only half as much as the floor (ringCut, the lighting step), so it
+// stays faint but findable; the back arc behind the body is never cut (it would light a stripe on the legs).
+const TARGET_FOE='#ffcc33',TARGET_ALLY='#6fd3ff',RING_A=0.6,ringCut=[];
+function targetRing(o,w,col){const x=Math.round(o.x),y=Math.round(o.y)+1,rx=Math.max(7,Math.min(Math.round(w*0.3)+3,14)),ry=Math.max(2,Math.round(rx*0.34)),pts=[];
   for(let dx=-rx;dx<=rx;dx++){const dy=Math.round(ry*Math.sqrt(Math.max(0,1-(dx/rx)**2)));pts.push(dx,dy,dx,-dy)}
   for(let dy=-ry;dy<=ry;dy++){const dx=Math.round(rx*Math.sqrt(Math.max(0,1-(dy/ry)**2)));pts.push(dx,dy,-dx,dy)}
-  lx.fillStyle='rgba(0,0,0,0.6)';for(let i=0;i<pts.length;i+=2)if(pts[i+1]>=0)lx.fillRect(x+pts[i],y+pts[i+1]+1,1,1); // the dark under-line (front half)
-  const hw=Math.round(w/2)-1;lx.fillStyle=col;for(let i=0;i<pts.length;i+=2){const X=x+pts[i],Y=y+pts[i+1];lx.fillRect(X,Y,1,1);if(pts[i+1]>=0||Math.abs(pts[i])>hw)ringCut.push(X,Y)}}
+  const seen=new Set(),hw=Math.round(w/2)-1;lx.globalAlpha=RING_A;lx.fillStyle=col;
+  for(let i=0;i<pts.length;i+=2){const X=x+pts[i],Y=y+pts[i+1],k=X+','+Y;if(seen.has(k))continue;seen.add(k);lx.fillRect(X,Y,1,1);if(pts[i+1]>=0||Math.abs(pts[i])>hw)ringCut.push(X,Y)}
+  lx.globalAlpha=1}
 function shadow(x,y,r){x=Math.round(x);y=Math.round(y);lx.fillStyle='rgba(0,0,0,0.5)';lx.fillRect(x-r,y-1,r*2+1,2);lx.fillRect(x-r+1,y+1,r*2-1,1)}
 // Mob attack frames (MOB_POSES, from tools/mob_attack_draft.py) turned into pictures once: each with its ax and by.
 const MOB_POSE_IMG={},MOB_DEATH_IMG={};Object.keys(MOB_POSES._deaths).forEach(k=>{const D=MOB_POSES._deaths[k];MOB_DEATH_IMG[k]={t:D.t,hold:D.hold||0,fade:D.fade||0,stay:D.stay||0,f:D.f.map(p=>({im:mk(p.rows,D.pal),ax:p.ax,by:p.by}))}}); // rat deaths (v0.118); hold/fade: how long the body lies there, then fades (deaths pass, Nov 28)
@@ -1039,7 +1041,7 @@ function render(){
   dg.globalCompositeOperation='destination-out';
   if(baked)drawLightMap(dg,AR.lmCut,ox,oy,DW,DH,0,0);
   lights.forEach(l=>dg.drawImage(lightStamp(l.r,amb,'cut'),l.x-ox-l.r-1,l.y-oy-l.r-1));
-  dg.fillStyle='#000';for(let i=0;i<ringCut.length;i+=2)dg.fillRect(ringCut[i]-ox,ringCut[i+1]-oy,1,1); // the target ring stays bright in the dark
+  dg.fillStyle='rgba(0,0,0,0.5)';for(let i=0;i<ringCut.length;i+=2)dg.fillRect(ringCut[i]-ox,ringCut[i+1]-oy,1,1); // the target ring: half the darkness, faint but findable
   dg.globalCompositeOperation='source-over';
   lx.save();lx.translate(-camX,-camY);
   lx.drawImage(dark,ox,oy);
