@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.357** (Dec 7, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.358** (Dec 7, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -15,12 +15,12 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | --- | --- |
 | **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | v0.357 **B2 batched balance pass shipped** (8 helpers): owner's unlock order (2 at level 1, then 3/5/7/8/9/11), Gate cut → Wizard Flame Wall, Starfire/Thornskin/Clinging Darkness/Bone Shield/Warrior Taunt, Clarity + Spirit of the Wolf cut, mana by role, aggro by level, Wolfwood/Chapel packs + Chapel XP, new-spell Log line + glow, balance pass + new baseline. **Waiting on owner:** test B2 (new character, level up), 2-player test of v0.334/v0.336, timed climb. **Next:** P4 Bard kite bot; Art 1 needs icons for the 6 new spells (card added). |
 | **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | **W4 wolf pilot round 2 draft** (owner's notes Dec 7: "a new animal every time" → redrawn from one model sheet per wolf, side walk/bite redrawn too) after round 1 (Dec 6): blight wolf, Old Scar and Greyfang get diagonal walks (down-right/up-right, mirrored for left) and bites seen from the front and from behind; draft only, not in the game. **Owner to check:** round 2 questions on the Art lane showcase. **Next:** on his OK, the wolves into the game, then boar/rats/beetles in one bulk draft. Earlier: v0.343 monsters keep facing the way they run, v0.333 front/back views really load. |
-| **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | v0.357 **Malrec round 6 (card 0f)**: round 5 approved (crook lands on you, squint, lantern glow, eye hold, vein roots); sleeves now raised just a bit (were wing-high). **Waiting on owner:** sleeve height, then 0f is done. **Then:** secondary motion, pet spacing, crypt bats; Malrec's own named spell is on the backlog. |
+| **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | v0.358 **Malrec round 6 (card 0f)**: round 5 approved (crook lands on you, squint, lantern glow, eye hold, vein roots); sleeves now raised just a bit (were wing-high). **Waiting on owner:** sleeve height, then 0f is done. **Then:** secondary motion, pet spacing, crypt bats; Malrec's own named spell is on the backlog. |
 | **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | Round 5 in the game (spell motion by kind, frost shards, new helpful sounds). **Round 6 soundboard** on the Sound showcase: 3 fire attacks, 3 fire helpfuls (no ding), Shadow louder (Necro read quiet). **Waiting on owner:** picks, then into the game; then the ambience soundboard. |
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Dec 7: board cleanup done** (166 KB → 70 KB: finished cards, stale known issues, old changelog to `docs/archive.md`; ideas from Known issues to `docs/backlog.md`; nothing deleted). Dec 6 calls are all in Code's **B2**. **Desk next:** progression plan (levels 1–50+, tanking/threat pass), then the Zone 1 polish audit, then the Bard call after P4. **Waiting on the owner:** wolf pilot questions (Art 1), Malrec 0f picks (Art 2), fire pass (Sound); playtest: 2-player test, soul check, timed climb, two-phone jump, borders walk, wizard's lines. |
 
 ## Last shipped (Nov 28–30)
-- v0.357 Art 2: Malrec casting sleeves raised just a bit (round 5 approved otherwise)
+- v0.358 Art 2: Malrec casting sleeves raised just a bit (round 5 approved otherwise)
 - v0.357 Code: B2 batched balance pass (unlock order, Flame Wall replaces Gate, 5 new spells, 2 cuts, mana by role, aggro by level, Wolfwood/Chapel packs + Chapel XP, new-spell glow, balance pass)
 - v0.355 Art 2: Malrec round 5: crook lands on you, vestment sleeve lift + squint + lantern glow while casting, softer vein roots
 - Sound Dec 7: spell sounds round 6 soundboard (fire attack + helpful takes, louder Shadow; no game change)
