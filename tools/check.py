@@ -9,6 +9,7 @@
 
 What it checks (why: the owner tests on a phone, so a break should show up as a red X on GitHub first):
   1. Maps: tools/mapcheck.py on every map file (its errors, not its warnings).
+  1b. Scripts: every .js under js/ is in index.html (unless on NOT_LOADED).
   2. Load: the game opens with no JavaScript error, for every class.
   3. Areas: walks into every area and lets it run and draw for a moment; no error.
   4. Casting: every class, at the top test level, casts each of its abilities at a test mob; no error.
@@ -45,6 +46,23 @@ def check_maps():
     for e in errs: fail('map: ' + e)
     if r.returncode != 0 and not errs: fail('map: mapcheck.py stopped with code %d\n%s' % (r.returncode, r.stderr[-800:]))
     if r.returncode == 0: print('  ok   %d map files' % len(files), flush=True)
+
+
+# ---------- 1b. Every game file is loaded ----------
+# Why (Art 1, v0.333): js/data/mob_ns.js (the monsters' front/back pictures) shipped in v0.302 but was never added to
+# index.html, and the game skips missing data quietly, so no monster turned front/back for a week. Any .js under js/
+# must be in index.html's script list unless it's on this list of files the game deliberately doesn't load.
+NOT_LOADED = {'js/data/sound_archive.js',  # retired sounds; only the Sound showcase loads it
+              'js/data/spell_takes.js'}    # spell-sound soundboard takes; only the Sound showcase loads them
+
+
+def check_scripts():
+    print('Scripts', flush=True)
+    html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    files = sorted(os.path.relpath(f, ROOT).replace(os.sep, '/') for f in glob.glob(os.path.join(ROOT, 'js', '**', '*.js'), recursive=True))
+    missing = [f for f in files if f not in NOT_LOADED and ('src="%s?' % f) not in html and ('src="%s"' % f) not in html]
+    for f in missing: fail('script: %s is not in index.html (add it in the right spot, or to NOT_LOADED in tools/check.py)' % f)
+    if not missing: print('  ok   %d game files listed' % (len(files) - len(NOT_LOADED)), flush=True)
 
 
 # ---------- Game in a headless browser ----------
@@ -148,6 +166,7 @@ def main():
     only = args[args.index('--only') + 1].split(',') if '--only' in args else None
     t0 = time.time()
     check_maps()
+    check_scripts()
     from playwright.sync_api import sync_playwright
     srv = serve()
     url = 'http://127.0.0.1:%d/' % srv.server_address[1]
