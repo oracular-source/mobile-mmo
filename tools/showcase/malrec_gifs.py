@@ -76,6 +76,10 @@ JOIN['v322'] = [('v0.322-malrec-lantern-walk', ['malrecwalk'], 4), ('v0.322-malr
 JOIN['v332'] = [('v0.336-malrec-staff-walk', ['malrecwalk'], 4), ('v0.336-malrec-staff-swing', ['malrecswing', 'malrecswingl'], 5),
                 ('v0.336-malrec-staff-cast', ['malrecbolt2'], 4), ('v0.336-malrec-entrance', ['malreceyeent'], 5),
                 ('v0.336-malrec-death-eye', ['malreceyedeath'], 5)]
+# round 2 (owner Dec 6 night: arms down, body still in the swing/casts, eye follows the staff, staff lies on the floor while he prays)
+JOIN['v338'] = [('v0.341-malrec-staff-walk', ['malrecwalk'], 4), ('v0.341-malrec-staff-swing', ['malrecswing', 'malrecswingl'], 5),
+                ('v0.341-malrec-staff-cast', ['malrecbolt2'], 4), ('v0.341-malrec-entrance', ['malreceyeent'], 5)]
+JOIN['v338d'] = [('v0.341-malrec-death-eye', ['malreceyedeath'], 5)]
 args = sys.argv[1:] or list(CLIPS)
 for sc in args:
     if sc in JOIN:

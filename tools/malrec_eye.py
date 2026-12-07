@@ -23,6 +23,7 @@ PAL = {'P': '#fff6e4', 'G': '#e8e0cc', 'T': '#c2b89c', 'V': '#b02a28', 'I': '#8a
 BALL = ["_GPPPG_", "VPPPPPG", "GPPPPPV", "GVPPPGT", "_TTGTT_"]
 IRIS = ["IkI", "ZkI", "JkJ"]
 IX = {'c': 2, 'l': 1, 'r': 3}
+IY = {'u': -1, 'd': 1}  # owner Dec 6: in his swing the eye looks up at the floating staff, then down as it strikes
 # Draft 2's A2 hood, rows eye-4 .. eye+2, columns 0..17 of his idle frame (eye row 9, hood outline 'k' at column 4).
 HOOD = ["......kLBhhyk.....", ".....kLhhhhhyk....", ".....kLhhhhhhyk...", "....kLhhhhhhhhyk..",
         "....kLhhhhhhhhhyk.", "...kkLhhhhhhhhhyk.", "..kLLkByyyyyyyyBkk"]
@@ -45,10 +46,11 @@ def ball(state):
     b = [list(r) for r in BALL]
     h, w = len(b), len(b[0])
     ix = IX.get(state, IX['c'])
+    iy = 1 + IY.get(state, 0)
     for y, line in enumerate(IRIS):
         for x, c in enumerate(line):
-            if b[1 + y][ix + x] != '_':
-                b[1 + y][ix + x] = c
+            if b[iy + y][ix + x] != '_':
+                b[iy + y][ix + x] = c
     if state in ('half', 'shut'):  # lids: half leaves the middle two rows open, shut is all lid with a dark crease
         for y in range(h):
             for x in range(w):
@@ -113,7 +115,7 @@ def overlay():
     base = json.load(open(os.path.join(ROOT, 'tools', 'malrec', 'base.json')))['idle'][0]
     o, box = apply(base, 'c')
     out = {}
-    for s in ('l', 'r', 'half', 'shut'):
+    for s in ('l', 'r', 'u', 'd', 'half', 'shut'):
         r, _ = apply(base, s)
         out[s] = [''.join(r[box[1] + y][box[0] + x] if r[box[1] + y][box[0] + x] != o[box[1] + y][box[0] + x] else '.'
                           for x in range(7)) for y in range(5)]

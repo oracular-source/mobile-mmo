@@ -3,6 +3,107 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.336",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.336-malrec-staff-walk.gif",
+   "title": "Floating staff and raised sleeve: standing and walking",
+   "note": "Your note: no hand. His empty sleeve is raised, with a gold cuff and a dark opening, as if he's holding the staff up with the Force. The staff floats a pixel clear of it with a slow bob, and the face and hood are unchanged. The staff is 2 px longer and its crook now has an outline all the way round, so it's never cut off. The lantern moved with it. Real game, true speed, x4.",
+   "ask": [
+    "Raised empty sleeve reads as holding it up with the Force?",
+    "Staff gap and bob: enough air to read as floating, or float it further out or bob it more?"
+   ]
+  },
+  {
+   "version": "v0.336",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.336-malrec-staff-swing.gif",
+   "title": "Swing with the floating staff (both ways)",
+   "note": "In the swing the staff goes where the move puts it, so the hit still lands on the right frame. It just never touches the sleeve: there's always a pixel of air. Overhead, the sleeve is raised and the staff hangs above it. Real game, true speed, x5.",
+   "ask": [
+    "Swing still reads with nothing touching the staff?"
+   ]
+  },
+  {
+   "version": "v0.336",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.336-malrec-staff-cast.gif",
+   "title": "Ash Bolt with the floating staff",
+   "note": "Same rule in his casts: the sleeve points, the staff hangs just past it, and the bolt still leaves from the lantern. Real game, true speed, x4."
+  },
+  {
+   "version": "v0.336",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.336-malrec-entrance.gif",
+   "title": "Entrance: lantern on the floor, staff floating while he prays",
+   "note": "Your notes: while he prays, the lantern rests dark on the floor beside him. As he rises it floats straight up into its spot (the light fades up as before) and starts its little bob once it's up. The staff floats beside him the whole time, and his sleeve is raised even while he kneels. Real game, true speed, x5.",
+   "ask": [
+    "Lantern on the floor, then floating up as he rises: right?",
+    "Sleeve raised while he kneels in prayer: OK, or should it rest until he rises?"
+   ]
+  },
+  {
+   "version": "v0.336",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.336-malrec-death-eye.gif",
+   "title": "Finale: the eye looks left, right, left as it summons",
+   "note": "Your note: as the two souls fly out, the eye looks at the Bellringer, then the Prior, then the Bellringer again, as if summoning them. Its iris goes all the way to the side and the whole eye leans a pixel each way. Once they land it goes back to watching the nearest player. The staff now falls with him when he dies (the Force lets go). Real game, true speed, x5.",
+   "ask": [
+    "Eye glancing at each boss as it summons: reads?"
+   ]
+  },
+  {
+   "version": "v0.336",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Map fix",
+   "file": "v0.336-map-fix1.png",
+   "title": "Map fix: crossroads → graveyard road lines up",
+   "note": "Before (left) / after (right), the graveyard's edge on the left of each half, the crossroads on the right. The road already met, but the creek met the edge 4 rows apart and the woods didn't match. Now the graveyard's east strip matches the crossroads tile for tile: one straight road, the creek turns east into the crossroads marsh, woods on both sides. Real game, x3.",
+   "ask": [
+    "Border reads as one place now?"
+   ]
+  },
+  {
+   "version": "v0.336",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Map fix",
+   "file": "v0.336-map-fix2.png",
+   "title": "Map fix: crypt ↔ Wolfwood exit easy to walk into",
+   "note": "Before: the crypt's way out was one bare floor tile in a corner, and only one tile under the Wolfwood tunnel mouth worked. After (right two pictures): two-wide stairs cut into the crypt tunnel's end wall, and both tiles under the Wolfwood mouth work (wooden steps). Real game, x3."
+  },
+  {
+   "version": "v0.336",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Map fix",
+   "file": "v0.336-map-fix3.png",
+   "title": "Map fix: the 'altar' in the middle of the chapel grounds",
+   "note": "Before / after, arriving from Wolfwood. The thing standing dead centre where the road ends is the wayside shrine (the stone post with a candle). It moved into a little glade off to the side, with the pilgrim's pack beside it. Real game, x3.",
+   "ask": [
+    "Was this the 'altar' you meant? If you meant something inside the chapel (the stone coffin in Dungeon 1's first room looks like one), tell me and I'll move that instead."
+   ]
+  },
+  {
+   "version": "v0.336",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Map fix",
+   "file": "v0.336-map-fix4.png",
+   "title": "Map fix: the floating owl sits on a tree",
+   "note": "Before: the owl stood on open ground. After: it perches on the lowest branch of the fir nearby. Real game, x3."
+  },
+  {
    "version": "v0.325",
    "date": "2026-11-30",
    "lane": "art2",
@@ -215,101 +316,6 @@
    "note": "Candle Wake is for himself, so it now follows the self-cast rule: he lifts the staff straight up over his hood and holds it still (it used to tip out toward the candle like an attack). Same 0.94 s; the gold motes still leave the lantern flame and the candle's flame stretches into the wisp. Ash Bolt (aimed) and Rite of Mending (raised high) already followed the rules and are unchanged. Real game, true speed, x3.",
    "ask": [
     "Straight-up staff read right for Candle Wake?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.308",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.308-malrec-idle-walk.gif",
-   "title": "Malrec in game: idle and walk",
-   "note": "His new body in the real sanctum: breathing idle, then he walks at you with the whole-body bob (no feet or hem stepping, the robe bottom never changes). True speed."
-  },
-  {
-   "version": "v0.308",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.308-malrec-swing.gif",
-   "title": "Malrec in game: staff swing",
-   "note": "Quick lift, long overhead hold (his own tell: the overhead frame shows for the last 75% of his wind-up), smack down. You just get the normal hit bonk, no knock-back. True speed.",
-   "ask": [
-    "Does the long overhead hold feel right in a real fight, or should the smack come a touch sooner?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.308",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.308-malrec-ashbolt.gif",
-   "title": "Malrec in game: Ash Bolt",
-   "note": "2 s cast with the lantern shaking, then the snap: the bolt now leaves from the front of the lantern, not his chest."
-  },
-  {
-   "version": "v0.308",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.308-malrec-rite.gif",
-   "title": "Malrec in game: Rite of Mending",
-   "note": "The 2 s heal cast: lantern raised high, gold glow pulsing, then the flare as the heal lands."
-  },
-  {
-   "version": "v0.308",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.308-malrec-candlewake.gif",
-   "title": "Malrec in game: Candle Wake",
-   "note": "The new 0.94 s pose (eyes only, no mouth ember). Gold motes leave his lantern at the peak, arc to the candle, its flame stretches and splits as the wisp tears free (wisp now comes at 0.94 s, was 0.5 s)."
-  },
-  {
-   "version": "v0.308",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.308-malrec-death-heap.gif",
-   "title": "Malrec in game: death, robes stay",
-   "note": "He falls into the empty robes heap and it stays on the floor (no fade) while the finale starts; it goes when you leave the floor. Enlarged x3 (long clip)."
-  },
-  {
-   "file": "v0.308-malrec-entrance.gif",
-   "lane": "art2",
-   "version": "v0.308",
-   "date": "2026-11-30",
-   "title": "Malrec's entrance (in the game)",
-   "tag": "Boss: Malrec",
-   "note": "Take A built into the game. The sanctum starts dark, candles out, his lantern low; he kneels praying until you're about 3.5 tiles away, then lifts his head, his eyes light, he rises, the lantern flares and the candles relight in a ripple out toward you, then he and his deacons turn on you. Slowed a little from the draft (2.6 s; candle ripple 0.24-0.3 s per step). He can't be targeted while it plays; once per run. The prayer and rise are drawn on his new 31x31 body; in this clip he drops back to the old body once standing, until the new body lands with the rest of the Malrec pass."
-  },
-  {
-   "version": "v0.308",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "boss",
-   "file": "v0.308-malrec-finale-souls.gif",
-   "title": "Malrec's finale: the demon souls",
-   "note": "When Brother Malrec falls, two demon souls (his demon red; bronze horns and orange eyes for the Bellringer, teal horns and pale eyes for the Prior) rise out of his robes, drift out to either side and each wraps into its boss: a dark shape fills out from the middle with an ember edge, the eyes light up first, then the boss stands there. Replaces the plain coming-back animations. Slower on purpose (owner, Nov 30): about 3 s until the bosses move (was under 1 s). The eye rises from the robes behind them. True speed, x3.",
-   "ask": [
-    "Can you tell which soul becomes which boss (bronze/orange = Bellringer, teal/pale = Prior)?",
-    "Speed: about 3 s from his fall to the bosses moving. Right, slower or faster?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.308",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "boss",
-   "file": "v0.308-malrec-finale-eye.gif",
-   "title": "Malrec's finale: the watching eye",
-   "note": "The death's little shadow wisp is now a floating eye (11x13: a dirty-white ball with red veins, an ember iris with a slit pupil, nerve strands hanging under it). It hangs over the fight, bobbing slowly, its pupil following the nearest player (here as you walk left, then right), blinks now and then and glances at the bosses. You can't target it and it never attacks; it will talk later. When both bosses fall it stares, shudders and zips off into the dark. True speed, x3.",
-   "ask": [
-    "Is the eye weird enough (unsettling, not cute)? Bigger, smaller, more veins?",
-    "Its flee: stare, shudder, zip away. Good, or should it sink back into the robes instead?"
    ],
    "answered": true
   }

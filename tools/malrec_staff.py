@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Brother Malrec's floating staff and raised empty sleeve (Art 2, v0.331; owner Dec 6, card 0e).
+"""Brother Malrec's floating staff (Art 2, v0.336; owner Dec 6, card 0e; round 2 the same night).
 
-Owner: he is a hollow robe; nothing holds the staff. The sleeve is raised as if holding it up, no hand, and the staff
-hovers just clear of it ("like he's using the Force"), with a slow bob, longer so the crook shows whole.
+Owner: he is a hollow robe; nothing holds the staff. Round 1 raised the empty sleeve "as if holding it up" with the
+Force; round 2 (owner: it didn't read): **arms down**, just a big hooded figure, the old hanging cuff cleared so the
+sleeve ends at his side, and the staff hovers beside him with a slow bob, longer so the crook shows whole. In his swing
+and casts the body doesn't move at all: tools/malrec_wire.py keeps his standing body and only the staff moves (his eye
+looks up at it on the wind-up and down on the strike). While he prays the staff lies on the floor (lie, tilt below).
 
 strip(rows, ax, by, calm) takes the staff (wood 's'/'S') out of a frame and returns (rows, st):
   st = {'r': patch rows (the staff with a fresh outline all round, so a crook at the canvas edge is no longer cut off),
@@ -48,7 +51,7 @@ def hanging(rows):
 CHEST = 'kLLLBBkBBByXyBBBBBk'  # the stand frame's row 13 (shoulders and the top of the stole), at column 1
 
 
-def raise_arm(rows, by_chest=False):
+def raise_arm(rows, by_chest=False):  # name kept; round 2 only clears the hanging cuff (arms down)
     """Paint the raised sleeve on a calm (standing/idle/walk) frame, shifted by the frame's bob (found from the hood's
     eye row, or with by_chest from his chest row: the entrance frames, where the eye is shut or bowed)."""
     f = malrec_eye.find(rows)
@@ -59,7 +62,7 @@ def raise_arm(rows, by_chest=False):
             return rows
         ox, dy = 0, y - 13
     R = [list(r) for r in rows]
-    for y, x0, s in ARM_CLEAR + ARM:
+    for y, x0, s in ARM_CLEAR:  # owner Dec 6: arms down, the raised sleeve didn't read (ARM kept only for reference)
         for i, c in enumerate(s):
             Y, X = y + dy, x0 + i + ox
             if c != ' ' and 0 <= Y < len(R) and 0 <= X < len(R[0]) and R[Y][X] not in WOOD:
@@ -179,6 +182,27 @@ def strip(rows, ax, by, calm=False):
     return [''.join(r) for r in R], st
 
 
+def turned(st, deg):
+    """The upright staff patch st turned deg degrees clockwise about its foot (-90 = lying on the floor, crook toward
+    him), rebuilt pixel by pixel with a fresh outline; x/y keep the foot where it was, bottom on the floor line."""
+    import math
+    R = st['r']
+    wood = {(x, y): c for y, r in enumerate(R) for x, c in enumerate(r) if c in WOOD}
+    fx = sum(x for x, y in wood if y == max(yy for _, yy in wood)) / max(1, sum(1 for x, y in wood if y == max(yy for _, yy in wood)))
+    fy = max(y for _, y in wood)
+    a = math.radians(deg); ca, sa = math.cos(a), math.sin(a)
+    out = {}
+    for (x, y), c in wood.items():
+        dx, dy = x - fx, y - fy
+        out[(round(fx + dx * ca - dy * sa), round(fy + dx * sa + dy * ca))] = c
+    out = mend(out)
+    P = outline(out)
+    xs = [x for x, y in P]; ys = [y for x, y in P]
+    X0, Y0 = min(xs), min(ys)
+    pr = [''.join(P.get((x, y), '.') for x in range(X0, max(xs) + 1)) for y in range(Y0, max(ys) + 1)]
+    return {'r': pr, 'x': st['x'] + X0, 'y': -len(pr) + 1}
+
+
 def entrance():
     """The entrance frames in js/data/malrec_entrance.js, in place: the raised sleeve (found from his chest row), the
     staff out (st on each frame, floating clear of the whole body) and the lantern moved with it (lp)."""
@@ -198,8 +222,15 @@ def entrance():
             line = m.group(1) + mid + 'rows:' + json.dumps(r2) + m.group(4)
             n += 1
         out.append(line)
-    open(P, 'w').write('\n'.join(out))
-    print('entrance: staff out of %d frames' % n)
+    src = '\n'.join(out)
+    st0 = json.loads(re.search(r'st:(\{.*?\}),rows:', src).group(1))  # the first prayer frame's (upright) staff
+    # turned back over the foot (counter-clockwise): lying on the floor in front of him, crook to the left, hook up
+    lie, tilt = turned(st0, -90), turned(st0, -45)
+    src = re.sub(r'stLie:\{.*?\},stTilt:\{.*?\},', '', src)
+    src = src.replace('glow:24,', 'glow:24,stLie:' + json.dumps(lie, separators=(',', ':')) + ',stTilt:' +
+                      json.dumps(tilt, separators=(',', ':')) + ',', 1)
+    open(P, 'w').write(src)
+    print('entrance: staff out of %d frames, lying/tilted staff added' % n)
 
 
 if __name__ == '__main__':

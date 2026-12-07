@@ -29,8 +29,8 @@ def lan(o, rows, ax, by, eye='c', calm=False):
     """Take the lantern out of a frame; keep where it was (lp) and how it looked (ln) on the frame object o.
     Then open the hood and put the white eye in it (eye: 'c' open, 'none' = the eye has left); eb = the eye box."""
     r2, lp, ln = strip(rows, ax, by)
-    if calm or malrec_staff.hanging(r2):
-        r2 = malrec_staff.raise_arm(r2)
+    if calm:
+        r2 = malrec_staff.raise_arm(r2)  # arms down: clears the old hanging cuff (owner Dec 6, round 2)
     r2, st = malrec_staff.strip(r2, ax, by, calm)
     if st:
         o['st'] = st
@@ -49,8 +49,34 @@ def eyepal(p):
     return dict(p, **malrec_eye.PAL)
 
 
-def fix(p):
-    return lan({'ax': p['ax'] - SHIFT, 'by': p['by']}, p['rows'], p['ax'] - SHIFT, p['by'])
+# Owner, Dec 6 (round 2): no arm moves at all. In his swing and casts he keeps his standing body (arms down) and only
+# the floating staff (and the lantern) move as the drafted frames had them; his eye looks up at the staff on the
+# wind-up and down as it strikes (look). Body glow from the old frame (the gold hood rim lit by Rite of Mending, 'Y')
+# is copied onto the standing body.
+STILL = lan({}, base['stand'], AX, 0, calm=True)
+
+
+def still_body(raw):
+    rows = [list(r) for r in STILL['rows']]
+    f, g = malrec_eye.find(raw), malrec_eye.find(base['stand'])
+    if f and g and any('Y' in r for r in raw):
+        ox, oy = f[0] - g[0], f[1] - g[1]
+        for y, r in enumerate(rows):
+            for x, c in enumerate(r):
+                Y, X = y + oy, x + ox
+                if c == 'y' and 0 <= Y < len(raw) and 0 <= X < len(raw[0]) and raw[Y][X] == 'Y':
+                    rows[y][x] = 'Y'
+    return [''.join(r) for r in rows]
+
+
+def fix(p, look=None):
+    o = lan({'ax': p['ax'] - SHIFT, 'by': p['by']}, p['rows'], p['ax'] - SHIFT, p['by'])
+    o['rows'], o['ax'], o['by'] = still_body(p['rows']), AX, 0
+    if STILL.get('eb'):
+        o['eb'] = STILL['eb']
+    if look:
+        o['look'] = look
+    return o
 
 
 def cast(C):
@@ -112,7 +138,7 @@ def edit(name, fn, ascii_):
 def poses(d):
     P = {'t': swing['t'], 'pal': eyepal(swing['pal'])}
     for k in ('wind', 'wind2', 'smear', 'hit', 'rec'):
-        P[k] = fix(swing[k])
+        P[k] = fix(swing[k], {'wind': 'u', 'wind2': 'u', 'smear': 'd', 'hit': 'd'}.get(k))
     P['tell'] = swing['tell']  # wind2 shows for this last share of HIS wind-up (others use GF_TELL, js/anim.js)
     d['malrec'] = P
     # the empty robes heap: stay = lies there (no fade) until the area is left or he is back (js/anim.js)

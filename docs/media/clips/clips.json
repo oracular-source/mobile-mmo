@@ -7571,7 +7571,8 @@
   "note": "Your note: as the eye starts to open the lantern starts brightening, and it keeps climbing smoothly (no jumps) to the flare as the candles light, as if you've woken him. Real game, true speed, x5.",
   "ask": [
    "Light waking with the eye feels right?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.324",
@@ -7614,7 +7615,8 @@
   "ask": [
    "Raised empty sleeve reads as holding it up with the Force?",
    "Staff gap and bob: enough air to read as floating, or float it further out or bob it more?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.336",
@@ -7626,7 +7628,8 @@
   "note": "In the swing the staff goes where the move puts it, so the hit still lands on the right frame. It just never touches the sleeve: there's always a pixel of air. Overhead, the sleeve is raised and the staff hangs above it. Real game, true speed, x5.",
   "ask": [
    "Swing still reads with nothing touching the staff?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.336",
@@ -7648,7 +7651,8 @@
   "ask": [
    "Lantern on the floor, then floating up as he rises: right?",
    "Sleeve raised while he kneels in prayer: OK, or should it rest until he rises?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.336",
@@ -7660,7 +7664,8 @@
   "note": "Your note: as the two souls fly out, the eye looks at the Bellringer, then the Prior, then the Bellringer again, as if summoning them. Its iris goes all the way to the side and the whole eye leans a pixel each way. Once they land it goes back to watching the nearest player. The staff now falls with him when he dies (the Force lets go). Real game, true speed, x5.",
   "ask": [
    "Eye glancing at each boss as it summons: reads?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.336",
@@ -7672,7 +7677,8 @@
   "note": "Before (left) / after (right), the graveyard's edge on the left of each half, the crossroads on the right. The road already met, but the creek met the edge 4 rows apart and the woods didn't match. Now the graveyard's east strip matches the crossroads tile for tile: one straight road, the creek turns east into the crossroads marsh, woods on both sides. Real game, x3.",
   "ask": [
    "Border reads as one place now?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.336",
@@ -7693,7 +7699,8 @@
   "note": "Before / after, arriving from Wolfwood. The thing standing dead centre where the road ends is the wayside shrine (the stone post with a candle). It moved into a little glade off to the side, with the pilgrim's pack beside it. Real game, x3.",
   "ask": [
    "Was this the 'altar' you meant? If you meant something inside the chapel (the stone coffin in Dungeon 1's first room looks like one), tell me and I'll move that instead."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.336",
@@ -7703,5 +7710,63 @@
   "file": "v0.336-map-fix4.png",
   "title": "Map fix: the floating owl sits on a tree",
   "note": "Before: the owl stood on open ground. After: it perches on the lowest branch of the fir nearby. Real game, x3."
+ },
+ {
+  "version": "v0.341",
+  "date": "2026-12-06",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.341-malrec-staff-walk.gif",
+  "title": "Round 2: arms down, staff floating beside him",
+  "note": "Your notes: the raised sleeve is gone. He's just a big hooded figure with his arms down; the old hanging cuff is cleared so the sleeve ends at his side. The staff floats beside him with its slow bob. Real game, true speed, x4.",
+  "ask": [
+   "Arms-down hooded figure with the staff floating beside him: right?"
+  ]
+ },
+ {
+  "version": "v0.341",
+  "date": "2026-12-06",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.341-malrec-staff-swing.gif",
+  "title": "Round 2 swing: body still, the staff swings on its own, eye follows it",
+  "note": "His body doesn't move at all now. The floating staff swings by itself (same timing, so the hit lands as before) and his eye looks up at it on the wind-up, then down as it strikes. Both ways. Real game, true speed, x5.",
+  "ask": [
+   "Does the swing read with only the staff moving and the eye looking up then down?"
+  ]
+ },
+ {
+  "version": "v0.341",
+  "date": "2026-12-06",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.341-malrec-staff-cast.gif",
+  "title": "Round 2 Ash Bolt: body still",
+  "note": "Same in his casts: the body stays put, and the staff and lantern lift on their own; the bolt still leaves from the lantern. Real game, true speed, x4."
+ },
+ {
+  "version": "v0.341",
+  "date": "2026-12-06",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.341-malrec-entrance.gif",
+  "title": "Round 2 entrance: staff lying on the floor, rises with the lantern",
+  "note": "Your notes: while he kneels at the altar, the staff lies on the floor in front of him and the lantern rests dark beside it (no raised sleeve). As he rises, the staff swings up over its foot and floats up into its spot as the lantern floats up. Real game, true speed, x5.",
+  "ask": [
+   "Staff lying on the floor, then swinging up with the lantern: right?"
+  ]
+ },
+ {
+  "version": "v0.341",
+  "date": "2026-12-06",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.341-malrec-death-eye.gif",
+  "title": "Round 2 finale eye: you, Bellringer, Prior, you",
+  "note": "Your notes: the eye comes out looking straight at you, turns once to the Bellringer, once to the Prior, then looks back at you (then follows you as before). The veins are a bit stronger (a darker root colour, a few more veins), and every few seconds a small drop forms at the bottom, stretches and drips away. Real game, true speed, x5.",
+  "ask": [
+   "Look order and timing right (each boss look is about half a second)?",
+   "Veins and the drip: enough, or a touch more/less?"
+  ]
  }
 ]

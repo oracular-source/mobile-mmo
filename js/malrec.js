@@ -68,7 +68,7 @@ function meyeImgs(){if(!MEYE.img){const E=MALREC_AT.eye,pal=Object.assign({},MAL
 function malrecEyeState(m){let E=m.eyeS;if(!E)E=m.eyeS={at:time+fr(1,3),k:null,t0:0,end:0};
   if(time>=E.at){E.t0=time;if(Math.random()<0.7){E.k='blink';E.end=time+0.22}else{E.k=Math.random()<0.5?'l':'r';E.end=time+fr(0.5,1)}E.at=E.end+fr(3,6)}
   if(!E.k||time>=E.end)return null;if(E.k!=='blink')return E.k;const u=(time-E.t0)/(E.end-E.t0);return u<0.3||u>0.7?'half':'shut'}
-function malrecEye(m,pf){if(!pf.eb||!pf.calm)return;const s=malrecEyeState(m);if(!s)return;const ov=meyeImgs()[s],im=pf.im,lg=poseLunge(m),
+function malrecEye(m,pf){if(!pf.eb)return;const s=pf.look||(pf.calm?malrecEyeState(m):null);if(!s)return; /* look: in his swing the eye follows the floating staff up, then down (owner Dec 6) */const ov=meyeImgs()[s],im=pf.im,lg=poseLunge(m),
   dx=Math.round(m.x+lg.dx)-(m.dir<0?im.w-1-pf.ax:pf.ax),dy=Math.round(m.y+1+lg.dy)-im.h+(pf.by||0);
   lx.drawImage(m.dir<0?ov.f:ov.c,m.dir<0?dx+im.w-1-(pf.eb[0]+6):dx+pf.eb[0],dy+pf.eb[1])}
 // His death (anim.js flip): while the frames still hold the lantern upright it drifts down after them, guttering; on the
@@ -79,12 +79,12 @@ function malrecLanFlip(f,fr0){const d=f.dir<0?-1:1;
     L.x+=(f.x+d*fr0.lp[0]-L.x)*a;L.y+=(f.y+fr0.lp[1]-L.y)*a;L.tt=time;lanDraw(lanPic(fr0,fr0.pal),fr0.ln,L.x,L.y,d);return}
   if(!f.lanPuff){f.lanPuff=1;const A=MALREC_AT.lanLand;if(!logMute)for(let i=0;i<6;i++)parts.push({x:f.x+d*A[0]+fr(-2,2),y:f.y+A[1]-1,vx:fr(-10,10),vy:fr(-18,-4),t:0,life:fr(0.3,0.6),col:['#ff8a3c','#7a7680','#ffd070'][i%3]})}}
 
-// ---------- The floating staff (Art 2, v0.331; owner Dec 6, card 0e) ----------
+// ---------- The floating staff (Art 2, v0.336; owner Dec 6, card 0e, round 2) ----------
 // He is a hollow robe: nothing holds the staff. tools/malrec_staff.py took it out of every frame (st: the staff with a
-// fresh outline, so the crook is never cut off at the frame's edge, placed with a pixel of air between it and the
-// sleeve cuff that used to grip it). Standing and walking, his empty sleeve is raised toward it and the staff hangs in
-// the air beside him with a slow bob (owner: "like he's using the Force"); in a swing or a cast it goes exactly where the
-// move puts it, so the hit still lands on the right frame. Looks only.
+// fresh outline, so the crook is never cut off at the frame's edge). His arms stay down (round 1's raised sleeve didn't
+// read); standing and walking the staff hangs in the air beside him with a slow bob; in a swing or a cast his body
+// doesn't move at all and the staff alone goes where the move puts it (his eye follows it up and down), so the hit
+// still lands on the right frame. Looks only.
 const STF={bob:2.2,amp:1,k:12};
 function stfPic(st,pal){if(!st.im)st.im=mk(st.r,pal);return st.im}
 function staffDraw(im,st,x,y,d){const X=Math.round(x),Y=Math.round(y);lx.drawImage(d<0?im.f:im.c,d<0?X-(st.x+im.w-1):X+st.x,Y+st.y)}

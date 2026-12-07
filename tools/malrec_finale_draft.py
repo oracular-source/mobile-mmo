@@ -57,23 +57,26 @@ def soul_frames():
     return frames
 
 # ---------- the watching eye ----------
-# k outline, f flesh rim (dark), F flesh lit, w white (dirty), W white lit, s white shade, v vein.
+# k outline, f flesh rim (dark), F flesh lit, w white (dirty), W white lit, s white shade, v vein, V vein root (darker; Dec 6).
 # n / N nerve strands (dark / lit). The iris: o dark ring, i iris, y glint, p the slit pupil.
-EYE_PAL = {"k": "#0b0a0f", "f": "#3a1418", "F": "#5a2228", "w": "#b8ae90", "W": "#d8d0b4", "s": "#7e7262", "v": "#8a1e24",
+EYE_PAL = {"k": "#0b0a0f", "f": "#3a1418", "F": "#5a2228", "w": "#b8ae90", "W": "#d8d0b4", "s": "#7e7262", "v": "#8a1e24", "V": "#5a1014",
            "n": "#3a1418", "N": "#6a2a2e"}
 IRIS_PAL = {"o": "#480c0c", "i": "#dc3a1c", "y": "#ffc070", "p": "#0b0a0f"}   # v0.309: iris a touch hotter, ring darker (reads stronger)
 # v0.309 (owner, Nov 30 19:14: "a teeny bit bigger ... a little more prominent"; first piece of a huge demon): ball 11x9 -> 13x11.
-EYE_BALL = [   # v0.309 (owner 19:18: "more veins, I like the veins"): thin 1-px veins branch in from the rim toward the iris, off-symmetry
+EYE_BALL = [   # v0.309 (owner 19:18: "more veins, I like the veins"): thin 1-px veins branch in from the rim toward the iris, off-symmetry.
+    # Owner, Dec 6: "a little more pronounced ... not too much more": a few more vein pixels, and their roots at the rim are
+    # a darker red (V), so they read as reaching in from the edge; still mostly white. The one at the bottom (col 7) is
+    # where the drip forms (NUMS eye.drip.x).
     "....kkkkk....",
-    "..kkfwWwfkk..",
-    ".kfvwWWWwvfk.",
-    "kfvwwwwwwvwsk",
-    "kfwvvwwwwwvsk",
-    "kvwwwwwwwwwsk",
-    "kfvwwwwwwvvsk",
-    "kfsvwwwwwvsfk",
-    ".kfsvwwwssfk.",
-    "..kkfsssfkk..",
+    "..kkfVWwfkk..",
+    ".kfVvWWWwVfk.",
+    "kfVwwwwwwvwVk",
+    "kfVvvwwwwwvsk",
+    "kVvwwwwwwwvVk",
+    "kfVwwwwwwvVsk",
+    "kfsVvwwwwvVfk",
+    ".kfsVwwvssfk.",
+    "..kkfssVfkk..",
     "....kkkkk....",
 ]
 # The iris, 5 wide x 7 tall (v0.309, was 3x5): a pointed cat-eye lens with a dark ring at its widest, a glint, the slit pupil running top to bottom,
@@ -105,7 +108,12 @@ NUMS = {
     # the eye: rises from the robes, hangs over the fight, blinks, glances, flees
     "eye": {"start": 1.0, "rise": 2.0, "hover": 22, "drift": 0.6, "bob": 1.5, "bobHz": 0.7, "blink": [2.5, 6.0],
             "blinkDur": 0.18, "double": 0.25, "glance": 0.15, "look": [2, 1], "flee": {"stare": 0.8, "shake": 0.4, "zip": 1.2, "dist": 150},
-            "abort": 0.4, "smoke": 0.12},
+            "abort": 0.4, "smoke": 0.12,
+            # the drip (owner, Dec 6: "maybe dripping a little bit ... don't go overboard"): now and then (every s, random in
+            # the range) one dark-red drop forms under the bottom vein (column x of the ball), swells (form s), stretches a
+            # pixel (stretch s), lets go and falls dist px, fading (fall s). col the drop, hi its wet top pixel.
+            "drip": {"every": [3.0, 6.0], "form": 0.6, "stretch": 0.35, "fall": 0.5, "dist": 6, "x": 7,
+                     "col": "#8a1e24", "hi": "#b02a2a"}},   # a shade brighter than the nerve strands so it reads over his robes
     "lines": {},   # the eye's lines (later: talks to players), by cue: 'rise', 'boss' (one of the two falls), 'flee'
 }
 
@@ -147,7 +155,7 @@ def sheet():
         for j, r in enumerate(EYE_IRIS):
             for i, ch in enumerate(r):
                 yy, xx = cy + j, cx + i
-                if ch != "." and 0 <= yy < BH and 0 <= xx < BW and rows[yy][xx] in "wWsv": rows[yy][xx] = ch
+                if ch != "." and 0 <= yy < BH and 0 <= xx < BW and rows[yy][xx] in "wWsvV": rows[yy][xx] = ch
         pal = dict(EYE_PAL); pal.update(IRIS_PAL)
         put(["".join(r) for r in rows], pal, x, 1); x += 14
     d = os.path.join(ROOT, "out", "malrec_finale"); os.makedirs(d, exist_ok=True)
