@@ -76,5 +76,42 @@ const SOUND_ARCHIVE={
    r:{vol:0.306,rev:0.1,max:3,gap:0.05,jit:0.03,layers:[
     {wave:'sawtooth',f0:330,f1:494,drop:0.3,dur:0.32,att:0.14,vol:0.25,lp:700,lp1:1800,fdur:0.4,q:2},
     {wave:'sawtooth',f0:392,f1:587,drop:0.3,dur:0.3,att:0.14,vol:0.16,lp:700,lp1:1800,fdur:0.4,detune:-10},
-    {wave:'noise',bp:500,bp1:1500,fdur:0.4,q:1.5,dur:0.3,att:0.14,vol:0.3,trem:[9,0.5]}]}}
+    {wave:'noise',bp:500,bp1:1500,fdur:0.4,q:1.5,dur:0.3,att:0.14,vol:0.3,trem:[9,0.5]}]}},
+  // Spell sounds replaced Dec 7 (round 5 picks)
+  rel_frost_v312:{was:'Frost attack v0.312 (ice cracks + cold hiss). Replaced Dec 7: owner wanted more going on (shards added on top).',for:'an icicle falling, a frozen lake cracking',
+   r:{vol:1.798,rev:0.07,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'impulse',fix:0.23,hit:0.003,modes:[[1110,9,0.045,0.5],[1870,11,0.035,0.32],[3080,12,0.025,0.15]]},
+    {wave:'impulse',fix:0.57,hit:0.002,at:0.022,p:1.19,modes:[[1110,9,0.03,0.3],[1870,11,0.025,0.2],[3080,12,0.02,0.1]]},
+    {wave:'impulse',fix:0.71,hit:0.002,at:0.05,p:0.89,modes:[[1110,9,0.03,0.22],[1870,11,0.025,0.15]]},
+    {wave:'noise',bp:750,q:1.4,dur:0.05,att:0.002,vol:0.75},
+    {wave:'noise',bp:2600,bp1:1300,fdur:0.25,q:1.2,dur:0.26,att:0.01,vol:0.17,at:0.02}]}},
+  rel_frost_good_v312:{was:'Frost helpful v0.312 (airy rise + cold shimmer + flecks). Replaced Dec 7: too close to fire helpful.',for:'a frost shrine',
+   r:{vol:0.403,rev:0.1,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:1800,bp1:4500,fdur:0.3,q:1.5,dur:0.18,att:0.15,vol:0.45},
+    {wave:'sine',f0:659,f1:784,drop:0.25,dur:0.28,att:0.05,vol:0.17,vib:[7,12]},
+    {wave:'sine',f0:1319,f1:1568,drop:0.25,dur:0.22,att:0.05,vol:0.05,detune:9},
+    {wave:'impulse',fix:0.57,hit:0.002,at:0.1,modes:[[2070,9,0.025,0.18],[3410,11,0.02,0.1]]},
+    {wave:'impulse',fix:0.71,hit:0.002,at:0.19,p:1.12,modes:[[2070,9,0.025,0.14],[3410,11,0.02,0.08]]}]}},
+  rel_arcane_good_dec6:{was:'Arcane helpful, Dec 6 first take (the shimmer a third lower). Replaced Dec 7: too close to the attack.',for:'a portal',
+   r:{vol:0.36,rev:0.1,max:3,gap:0.05,jit:0.03,echo:[0.09,0.3,0.25],layers:[
+    {wave:'sine',f0:659,f1:988,drop:0.18,dur:0.26,att:0.01,vol:0.3},
+    {wave:'sine',f0:663,f1:993,drop:0.18,dur:0.26,att:0.01,vol:0.28},
+    {wave:'triangle',f0:1319,f1:1976,drop:0.18,dur:0.2,att:0.01,vol:0.06,detune:8},
+    {wave:'sine',f0:2637,dur:0.03,att:0.002,vol:0.06,at:0.05},{wave:'sine',f0:3136,dur:0.03,att:0.002,vol:0.05,at:0.11},
+    {wave:'sine',f0:2349,dur:0.03,att:0.002,vol:0.05,at:0.17},{wave:'sine',f0:3520,dur:0.03,att:0.002,vol:0.04,at:0.23}]}},
+  rel_shadow_good_dec6:{was:'Shadow helpful, Dec 6 first take (hollow pulse rising). Replaced Dec 7: sounded the same as the attack.',for:'a curse lifting',
+   r:{vol:0.19,rev:0.12,max:3,gap:0.05,jit:0.04,echo:[0.11,0.25,0.2],layers:[
+    {wave:'sine',f0:248,f1:294,drop:0.22,dur:0.12,att:0.11,vol:0.35,vib:[5,15]},
+    {wave:'sine',f0:294,f1:350,drop:0.22,dur:0.12,att:0.11,vol:0.25,vib:[6,15]},
+    {wave:'triangle',f0:248,f1:294,drop:0.22,dur:0.12,att:0.11,vol:0.1},
+    {wave:'triangle',f0:495,f1:588,drop:0.22,dur:0.12,att:0.11,vol:0.06,detune:8},
+    {wave:'noise',bp:675,bp1:375,fdur:0.24,q:3,dur:0.12,att:0.12,vol:0.2,trem:[11,0.6]}]}},
+  rel_nature_good_v312:{was:'Nature helpful v0.312 (bright pluck run + rustle). Replaced Dec 7: pleasing but a bit like an item drop.',for:'picking an herb, a quest item drop',
+   r:{vol:0.287,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'triangle',f0:380,f1:392,drop:0.02,dur:0.2,att:0.004,vol:0.3},
+    {wave:'triangle',f0:480,f1:494,drop:0.02,dur:0.2,att:0.004,vol:0.26,at:0.06},
+    {wave:'triangle',f0:570,f1:587,drop:0.02,dur:0.22,att:0.004,vol:0.24,at:0.12},
+    {wave:'triangle',f0:760,f1:784,drop:0.02,dur:0.28,att:0.004,vol:0.2,at:0.18},
+    {wave:'impulse',fix:0.41,hit:0.002,modes:[[1900,20,0.05,0.3],[2900,22,0.04,0.2]]},
+    {wave:'noise',bp:3000,bp1:4200,fdur:0.4,q:1.5,dur:0.32,att:0.08,vol:0.4,trem:[14,0.6]}]}}
 };

@@ -29,7 +29,8 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
 <div class="band">
-<p class="tag">Sound chat · spell sounds, round 5 · Dec 6</p>
+<p class="tag">Sound chat · spell sounds, round 5 · Dec 6 · <b>your picks are in the game (Dec 7)</b></p>
+<p class="note"><b>In the game now:</b> the motion on every spell, frost R2 shards, arcane helpful H2 chord, Shadow helpful H2 rise, frost helpful icy chimes, nature helpful leafier. The "today" buttons below now play these. <b>Next:</b> fire.</p>
 <h1>Spell sounds: every spell its own motion</h1>
 <p><b>Your notes:</b> spells in one school sound alike inside a class (Necro, Druid, Enchanter, Shadow Knight), Wizard's frost has less going on than fire, arcane and Shadow helpful are too close to their attacks, fire helpful is close to frost helpful, and nature helpful is a bit item-like. Cleric and Magician are fine as they are.</p>
 <p><b>The idea:</b> the school sets the <i>material</i> (fire crackles, frost cracks, Shadow is hollow), and what the spell <i>does</i> adds a small motion on top. A DoT fizzles on after the hit, a lifetap pulls back toward you, fear wobbles uneasily, a root creaks (Freeze locks with a glassy ring), a snare zips tight, a slow sinks, mez sighs downward, charm rings two sweet notes, and area spells add a wide whoosh. This works for every class by itself, and a new spell picks it up from what it does. The motion sits under the main sound, so it's felt more than heard. Nothing here is in the game yet.</p>
@@ -302,7 +303,7 @@ var ITEMS={o:{rar:'orb'},k:{rar:'key'},w:{rar:'rare',slot:'weapon'}};var cur='of
   // Load the game's own sound files: next to this page when published, from the repo folders when opened locally.
   const load=(a,b)=>new Promise(r=>{const s=document.createElement('script');s.src=a;s.onload=r;s.onerror=()=>{const t=document.createElement('script');t.src=b;t.onload=r;document.body.appendChild(t)};document.body.appendChild(s)});
   // Friendly names for the archive buttons
-  const ARC_NAMES={rel_fire_v312:'Old fire attack (v0.312)',rel_fire_good_v312:'Old fire helpful (v0.312)',rel_arcane_v312:'Old arcane attack (v0.312)',rel_arcane_good_v312:'Old arcane helpful (v0.312)',rel_shadow_v312:'Old Shadow attack (v0.312)',rel_shadow_good_v312:'Old Shadow helpful (v0.312)',loot_metal:'Weapon ping',loot_cloth:'Armour ping',loot_wood:'Off hand ping',loot_jewel:'Ring ding',coin:'Per-kill coin',chime_pink_v286:'Old pink tune (v0.286)',chime_blue_v286:'Old blue tune (v0.286)'};
+  const ARC_NAMES={rel_frost_v312:'Old frost attack (v0.312)',rel_frost_good_v312:'Old frost helpful (v0.312)',rel_nature_good_v312:'Old nature helpful (v0.312)',rel_arcane_good_dec6:'Arcane helpful, first take (Dec 6)',rel_shadow_good_dec6:'Shadow helpful, first take (Dec 6)',rel_fire_v312:'Old fire attack (v0.312)',rel_fire_good_v312:'Old fire helpful (v0.312)',rel_arcane_v312:'Old arcane attack (v0.312)',rel_arcane_good_v312:'Old arcane helpful (v0.312)',rel_shadow_v312:'Old Shadow attack (v0.312)',rel_shadow_good_v312:'Old Shadow helpful (v0.312)',loot_metal:'Weapon ping',loot_cloth:'Armour ping',loot_wood:'Off hand ping',loot_jewel:'Ring ding',coin:'Per-kill coin',chime_pink_v286:'Old pink tune (v0.286)',chime_blue_v286:'Old blue tune (v0.286)'};
   const ready=load('js/data/classes.js','../../../js/data/classes.js').then(()=>load('js/data/sounds.js','../../../js/data/sounds.js'))
     .then(()=>load('js/data/spell_takes.js','../../../js/data/spell_takes.js'))
     .then(()=>load('js/data/sound_archive.js','../../../js/data/sound_archive.js'))

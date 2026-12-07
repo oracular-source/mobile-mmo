@@ -294,20 +294,22 @@ const SOUNDS={
     {wave:'impulse',fix:0.618,hit:0.0015,at:0.243,modes:[[2718,6,0.022,0.17],[4620,9,0.009,0.09]]},
     {wave:'impulse',fix:0.655,hit:0.0015,at:0.277,modes:[[3139,8,0.011,0.15],[5336,9,0.009,0.07]]},
     {wave:'impulse',fix:0.80,hit:0.004,at:0.155,modes:[[613,4,0.03,0.3],[1042,5,0.02,0.18]]}]},
-  // Frost attack release: ice cracking (three quick dry cracks on uneven ice partials, low ring so it stays noisy) and a short cold hiss.
-  rel_frost:{vol:1.798,rev:0.07,max:3,gap:0.05,jit:0.03,layers:[
+  // Frost attack (owner's pick, Dec 7, round 5 'R2 shards'): the ice cracks and cold hiss, then a short cold whoosh and four ice shards tinkling down.
+  rel_frost:{vol:1.11,rev:0.07,max:3,gap:0.05,jit:0.03,layers:[
     {wave:'impulse',fix:0.23,hit:0.003,modes:[[1110,9,0.045,0.5],[1870,11,0.035,0.32],[3080,12,0.025,0.15]]},
     {wave:'impulse',fix:0.57,hit:0.002,at:0.022,p:1.19,modes:[[1110,9,0.03,0.3],[1870,11,0.025,0.2],[3080,12,0.02,0.1]]},
     {wave:'impulse',fix:0.71,hit:0.002,at:0.05,p:0.89,modes:[[1110,9,0.03,0.22],[1870,11,0.025,0.15]]},
     {wave:'noise',bp:750,q:1.4,dur:0.05,att:0.002,vol:0.75},
-    {wave:'noise',bp:2600,bp1:1300,fdur:0.25,q:1.2,dur:0.26,att:0.01,vol:0.17,at:0.02}]},
-  // Frost helpful release: frosty air rising (an airy breath sweeping up, a soft cold shimmer on E rising to G, a few tiny ice flecks).
-  rel_frost_good:{vol:0.403,rev:0.1,max:3,gap:0.05,jit:0.03,layers:[
-    {wave:'noise',bp:1800,bp1:4500,fdur:0.3,q:1.5,dur:0.18,att:0.15,vol:0.45},
-    {wave:'sine',f0:659,f1:784,drop:0.25,dur:0.28,att:0.05,vol:0.17,vib:[7,12]},
-    {wave:'sine',f0:1319,f1:1568,drop:0.25,dur:0.22,att:0.05,vol:0.05,detune:9},
-    {wave:'impulse',fix:0.57,hit:0.002,at:0.1,modes:[[2070,9,0.025,0.18],[3410,11,0.02,0.1]]},
-    {wave:'impulse',fix:0.71,hit:0.002,at:0.19,p:1.12,modes:[[2070,9,0.025,0.14],[3410,11,0.02,0.08]]}]},
+    {wave:'noise',bp:2600,bp1:1300,fdur:0.25,q:1.2,dur:0.26,att:0.01,vol:0.17,at:0.02},
+    {wave:'noise',bp:3200,bp1:1600,fdur:0.18,q:1.5,dur:0.18,att:0.01,vol:0.18,at:0.02},
+    {wave:'sine',f0:3136,dur:0.04,att:0.002,vol:0.05,at:0.09},{wave:'sine',f0:2637,dur:0.04,att:0.002,vol:0.05,at:0.14},
+    {wave:'sine',f0:2349,dur:0.04,att:0.002,vol:0.045,at:0.2},{wave:'sine',f0:1976,dur:0.05,att:0.002,vol:0.04,at:0.27}]},
+  // Frost helpful (owner's pick, Dec 7, 'icy chimes'): a cold breath and three glassy notes going up (no tone glide, so it doesn't sound like fire helpful).
+  rel_frost_good:{vol:1.07,rev:0.12,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:3000,bp1:4500,fdur:0.25,q:2,att:0.1,dur:0.1,vol:0.15},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.35,at:0.02,modes:[[1319,60,0.3,0.04],[1323,60,0.3,0.035]]},
+    {wave:'impulse',fix:0.57,hit:0.002,ring:0.35,at:0.1,modes:[[1568,60,0.3,0.04],[1573,60,0.3,0.035]]},
+    {wave:'impulse',fix:0.71,hit:0.002,ring:0.35,at:0.18,modes:[[1976,60,0.35,0.04],[1982,60,0.35,0.035]]}]},
   // Arcane attack (owner's pick, Dec 6 round 2: 'A1 Shimmer'): two close tones beating as they glide up a fourth, tiny high sparkles, a short echo.
   rel_arcane:{vol:0.36,rev:0.1,max:3,gap:0.05,jit:0.03,echo:[0.09,0.3,0.25],layers:[
     {wave:'sine',f0:784,f1:1047,drop:0.18,dur:0.26,att:0.01,vol:0.3},
@@ -315,13 +317,10 @@ const SOUNDS={
     {wave:'triangle',f0:1568,f1:2093,drop:0.18,dur:0.2,att:0.01,vol:0.06,detune:8},
     {wave:'sine',f0:2637,dur:0.03,att:0.002,vol:0.06,at:0.05},{wave:'sine',f0:3136,dur:0.03,att:0.002,vol:0.05,at:0.11},
     {wave:'sine',f0:2349,dur:0.03,att:0.002,vol:0.05,at:0.17},{wave:'sine',f0:3520,dur:0.03,att:0.002,vol:0.04,at:0.23}]},
-  // Arcane helpful (first take, Dec 6): the same shimmer a third lower, gliding up a fifth.
-  rel_arcane_good:{vol:0.36,rev:0.1,max:3,gap:0.05,jit:0.03,echo:[0.09,0.3,0.25],layers:[
-    {wave:'sine',f0:659,f1:988,drop:0.18,dur:0.26,att:0.01,vol:0.3},
-    {wave:'sine',f0:663,f1:993,drop:0.18,dur:0.26,att:0.01,vol:0.28},
-    {wave:'triangle',f0:1319,f1:1976,drop:0.18,dur:0.2,att:0.01,vol:0.06,detune:8},
-    {wave:'sine',f0:2637,dur:0.03,att:0.002,vol:0.06,at:0.05},{wave:'sine',f0:3136,dur:0.03,att:0.002,vol:0.05,at:0.11},
-    {wave:'sine',f0:2349,dur:0.03,att:0.002,vol:0.05,at:0.17},{wave:'sine',f0:3520,dur:0.03,att:0.002,vol:0.04,at:0.23}]},
+  // Arcane helpful (owner's pick, Dec 7, 'H2 chord'): a soft chord swelling up (the attack glides and sparkles; this one just blooms).
+  rel_arcane_good:{vol:0.457,rev:0.12,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'triangle',f0:523,att:0.14,dur:0.3,vol:0.14,detune:6},{wave:'triangle',f0:659,att:0.16,dur:0.3,vol:0.12,detune:-6},
+    {wave:'triangle',f0:784,att:0.18,dur:0.28,vol:0.1},{wave:'noise',bp:2000,q:3,att:0.15,dur:0.2,vol:0.08}]},
   // Holy attack (smite): a bright C major chord stab (G-C-E, soft triangles) that dips a touch in pitch, a quick airy
   // burst and a faint high shimmer (two close sines beating). Short tail, no bell strike.
   rel_holy:{vol:0.662,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[
@@ -346,27 +345,24 @@ const SOUNDS={
     {wave:'triangle',f0:294,f1:248,drop:0.22,dur:0.12,att:0.11,vol:0.1},
     {wave:'triangle',f0:588,f1:495,drop:0.22,dur:0.12,att:0.11,vol:0.06,detune:8},
     {wave:'noise',bp:675,bp1:375,fdur:0.24,q:3,dur:0.12,att:0.12,vol:0.2,trem:[11,0.6]}]},
-  // Shadow helpful (first take, Dec 6): the same hollow pulse rising instead of falling.
-  rel_shadow_good:{vol:0.19,rev:0.12,max:3,gap:0.05,jit:0.04,echo:[0.11,0.25,0.2],layers:[
-    {wave:'sine',f0:248,f1:294,drop:0.22,dur:0.12,att:0.11,vol:0.35,vib:[5,15]},
-    {wave:'sine',f0:294,f1:350,drop:0.22,dur:0.12,att:0.11,vol:0.25,vib:[6,15]},
-    {wave:'triangle',f0:248,f1:294,drop:0.22,dur:0.12,att:0.11,vol:0.1},
-    {wave:'triangle',f0:495,f1:588,drop:0.22,dur:0.12,att:0.11,vol:0.06,detune:8},
-    {wave:'noise',bp:675,bp1:375,fdur:0.24,q:3,dur:0.12,att:0.12,vol:0.2,trem:[11,0.6]}]},
+  // Shadow helpful (owner's pick, Dec 7, 'H2 rise'): the hollow tones swelling slowly up with a whisper under them.
+  rel_shadow_good:{vol:0.219,rev:0.12,max:3,gap:0.05,jit:0.04,layers:[
+    {wave:'sine',f0:294,f1:392,drop:0.35,att:0.25,dur:0.15,vol:0.35,vib:[5,15]},{wave:'sine',f0:350,f1:466,drop:0.35,att:0.25,dur:0.15,vol:0.25,vib:[6,15]},
+    {wave:'triangle',f0:588,f1:784,drop:0.35,att:0.25,dur:0.15,vol:0.06,detune:8},
+    {wave:'noise',bp:500,bp1:1400,fdur:0.4,q:3,att:0.25,dur:0.12,vol:0.2,trem:[11,0.6]}]},
   // Nature attack: a leafy swish (fluttering noise sweeping down) cracking into a wooden snap and a falling pluck.
   rel_nature:{vol:0.603,rev:0.06,max:3,gap:0.05,jit:0.04,layers:[
     {wave:'noise',bp:4200,bp1:1500,fdur:0.14,q:1.2,dur:0.14,att:0.015,vol:0.4,trem:[38,0.7]},
     {wave:'impulse',fix:0.31,hit:0.003,at:0.07,modes:[[620,12,0.09,0.55],[1450,14,0.06,0.4]]},
     {wave:'triangle',f0:1047,f1:523,drop:0.06,dur:0.14,att:0.003,vol:0.3,at:0.07},
     {wave:'noise',bp:800,q:1.2,dur:0.04,vol:0.3,at:0.07}]},
-  // Nature heal/buff: a soft rising pluck run (G-B-D-G) with a small wooden tick and a leafy rustle of air.
-  rel_nature_good:{vol:0.287,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[
-    {wave:'triangle',f0:380,f1:392,drop:0.02,dur:0.2,att:0.004,vol:0.3},
-    {wave:'triangle',f0:480,f1:494,drop:0.02,dur:0.2,att:0.004,vol:0.26,at:0.06},
-    {wave:'triangle',f0:570,f1:587,drop:0.02,dur:0.22,att:0.004,vol:0.24,at:0.12},
-    {wave:'triangle',f0:760,f1:784,drop:0.02,dur:0.28,att:0.004,vol:0.2,at:0.18},
-    {wave:'impulse',fix:0.41,hit:0.002,modes:[[1900,20,0.05,0.3],[2900,22,0.04,0.2]]},
-    {wave:'noise',bp:3000,bp1:4200,fdur:0.4,q:1.5,dur:0.32,att:0.08,vol:0.4,trem:[14,0.6]}]}
+  // Nature helpful (owner's pick, Dec 7, 'leafier'): soft plucks going up under a fluttering leafy rustle.
+  rel_nature_good:{vol:0.417,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'triangle',f0:380,f1:392,drop:0.02,dur:0.18,att:0.01,vol:0.2},
+    {wave:'triangle',f0:480,f1:494,drop:0.02,dur:0.2,att:0.01,vol:0.17,at:0.07},
+    {wave:'triangle',f0:570,f1:587,drop:0.02,dur:0.22,att:0.01,vol:0.15,at:0.14},
+    {wave:'noise',bp:2600,bp1:3600,fdur:0.4,q:1.2,dur:0.38,att:0.06,vol:0.5,trem:[16,0.7]},
+    {wave:'noise',bp:1200,q:1,dur:0.3,att:0.08,vol:0.2,trem:[9,0.5]}]}
 };
 // Other players' sounds (owner, Nov 29: faint when close is right): quieter, muffled, and only within range.
 const OTHERS={vol:0.25,lp:900,range:6*16};
@@ -399,6 +395,38 @@ const SFX_CRUNCH='off'; // owner, Dec 6: off everywhere. Soft (Nov 30) was nice 
 const SPELL_SFX_ON=true;
 // hum = level vs the WIND_SFX recipe; flat = hold the start pitch and level (no rise, no swell from quiet); tail = s the hum
 // fades after the spell goes off; swell = level the hum leans up to in the last swellT s; fade = s the release eases in.
+// Spell motion (owner's pick, Dec 7, round 5): the school sets the material, what the spell DOES adds a small motion on top,
+// played with the release about 6 dB under it, so spells of one school differ inside a class. Key = ability kind
+// ('root_frost' for frost roots). Heals, buffs, pets and nukes have none. js/audio.js sfxCast.
+const KIND_SFX={
+  // DoT: a slow fizzling hiss that lingers after the hit (it keeps eating at them)
+  dot:{vol:0.955,rev:0.06,max:3,gap:0.05,jit:0.04,layers:[{wave:'noise',bp:1800,bp1:1100,fdur:0.45,q:2,dur:0.42,att:0.06,vol:0.25,trem:[14,0.7],at:0.05}]},
+  // Lifetap: a backwards pull, swelling up toward you and cut off (the life coming back)
+  lifetap:{vol:0.417,rev:0.05,max:3,gap:0.05,jit:0.04,layers:[{wave:'noise',bp:600,bp1:1800,fdur:0.18,q:2,att:0.17,dur:0.02,vol:0.4,at:0.06},
+    {wave:'sine',f0:330,f1:494,drop:0.18,att:0.16,dur:0.03,vol:0.12,at:0.06}]},
+  // Fear: two uneasy tones a tritone apart, wobbling and sinking
+  fear:{vol:0.305,rev:0.1,max:3,gap:0.05,jit:0.03,layers:[{wave:'sine',f0:523,f1:392,drop:0.35,dur:0.34,att:0.03,vol:0.12,vib:[7,40],at:0.04},
+    {wave:'sine',f0:740,f1:554,drop:0.35,dur:0.32,att:0.03,vol:0.1,vib:[6,40],at:0.04}]},
+  // Root: a wooden creak as the roots grab, with a small knock
+  root:{vol:1.68,rev:0.05,max:3,gap:0.05,jit:0.04,layers:[{wave:'sawtooth',f0:420,f1:360,drop:0.25,dur:0.25,att:0.02,vol:0.12,bp:900,q:5,trem:[32,0.9],at:0.06},
+    {wave:'impulse',fix:0.31,hit:0.003,at:0.06,modes:[[520,10,0.06,0.4],[1240,12,0.04,0.2]]}]},
+  // Root, frost (Freeze): ice locking: a glassy ring instead of the creak
+  root_frost:{vol:0.861,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[{wave:'impulse',fix:0.41,hit:0.002,ring:0.4,at:0.05,modes:[[1760,60,0.35,0.05],[1766,60,0.35,0.04],[2640,60,0.25,0.03]]},
+    {wave:'noise',bp:3000,q:2,dur:0.05,att:0.003,vol:0.15,at:0.05}]},
+  // Snare (and the Enchanter's slow): a quick tightening zip ending in a tick
+  snare:{vol:0.785,rev:0.05,max:3,gap:0.05,jit:0.04,layers:[{wave:'noise',bp:1200,bp1:3400,fdur:0.1,q:3,dur:0.1,att:0.01,vol:0.4,at:0.05},
+    {wave:'impulse',fix:0.57,hit:0.002,at:0.15,modes:[[2600,12,0.03,0.3]]}]},
+  // Slow (Shaman's attack slow): a stretched tone sinking an octave
+  slow:{vol:0.367,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[{wave:'sine',f0:880,f1:440,drop:0.4,dur:0.4,att:0.02,vol:0.12,vib:[4,10],at:0.04}]},
+  // Mez / sleep: a drowsy two-note sigh drifting down with a slow wobble
+  mez:{vol:0.316,rev:0.12,max:3,gap:0.05,jit:0.03,layers:[{wave:'triangle',f0:784,f1:523,drop:0.45,dur:0.45,att:0.05,vol:0.12,vib:[3,25],at:0.04},
+    {wave:'triangle',f0:659,f1:440,drop:0.4,dur:0.4,att:0.05,vol:0.09,vib:[3,25],at:0.18}]},
+  // Charm: two soft bell notes going up (a sweet "come here")
+  charm:{vol:1.35,rev:0.1,max:3,gap:0.05,jit:0.02,layers:[{wave:'impulse',fix:0.41,hit:0.002,ring:0.4,at:0.05,modes:[[659,40,0.35,0.06]]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.4,at:0.17,modes:[[988,40,0.35,0.05]]}]},
+  // Area spells: a wide low whoosh spreading out
+  cleave:{vol:0.582,rev:0.2,max:3,gap:0.05,jit:0.03,layers:[{wave:'noise',lp:1400,lp1:450,fdur:0.3,dur:0.3,att:0.03,vol:0.35,at:0.04}]}
+};
 const SPELL_HUM={hum:0.25,flat:true,tail:0.3,swell:1.6,swellT:0.15,fade:0.012};
 // Spell wind-ups (Z1 step 2, js/audio.js sfxWind): a school's hum while the cast bar fills. With SPELL_HUM.flat (Dec 6) only
 // f0 (the start pitch) is used and the hum stays steady; f1 and the swell from `from` were v0.312's rising hum.
