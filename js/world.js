@@ -288,6 +288,10 @@ function checkPortals(){
 // An attack slow on it slows the casting too (cast bar fills slower, longer wait between bolts).
 const BOLT={first:3,every:5,cast:2,range:110}; // first cast after 3s, then 5s between casts: one bolt about every 7s
 // A stun, fear, sleep, Evade or Feign Death (or the fight ending) breaks off a boss's cast.
+// Phantasm mid-cast (owner, Dec 6): a spell already on its way at you lands on the Enchanter's decoy instead when the
+// caster is close enough to be fooled by it (the same check as victimSolo), and fizzles into it like a melee hit.
+function castOnDecoy(m,name){if(!decoy||dist(m,decoy)>=110)return false;floatText(decoy.x,decoy.y-20,'miss','#c8a0ff');
+  log(cap(m.def.name)+"'s "+name.toLowerCase()+' fizzles into your Phantasm.','#c8a0ff');return true}
 function interruptCast(m){if(!m.casting)return;const c=m.casting;m.casting=null;m.bolt=m.def.cast?m.def.cast.every:BOLT.every;if(c.heal)m.healCd=m.def.heal.every*0.6;if(c.grasp)m.graspCd=GRASP.every*0.6;if(c.toll)m.tollCd=TOLL.every*0.6;if(m.finale&&(c.toll||c.grasp))finaleNext(c.toll?'toll':'grasp');floatText(m.x,m.y-34,'Interrupted!','#9fb8e0');log(cap(m.def.name)+"'s spell is interrupted!",'#9fb8e0')}
 function bossThink(m,dt){
   // The Enchanter's Slow Mind slows its spellcasting too: longer casts, longer gaps. The Shaman's Drowsy only slows attacks (v0.24).
@@ -302,6 +306,7 @@ function bossThink(m,dt){
     const foe=m.casting.foe;m.casting=null;m.bolt=BOLT.every;
     if(foe){if(!peerHere(foe)||dist(m,foe)>BOLT.range){boneLand(m,'miss');if(peerHere(foe))floatText(foe.x,foe.y-20,'MISS','#c8a0ff');return false} // at another player (multiplayer): their phone takes the hit
       boneLand(m,'hit');burst(foe.x,foe.y-8,'#e8e0c8',8);netSpellAlly(m,foe,8+2*m.lv,'Bone Throw','#c8a0ff',true);return false}
+    if(castOnDecoy(m,'Bone Throw')){boneLand(m,'miss');return false}
     if(dist(m,player)>BOLT.range){boneLand(m,'miss');floatText(player.x,player.y-20,'MISS','#c8a0ff');log('The bone falls short. You were out of range.','#9fb8e0');return false}
     burst(player.x,player.y-8,'#e8e0c8',8); // bone shards (the same roll count as the old purple burst, so the sim is unchanged)
     if(player.buffs.deflect>0){boneLand(m,'dodge');floatText(player.x,player.y-20,'DODGE','#cfd6e0');log('You knock the bone aside.','#9fb8e0');return false}
@@ -439,6 +444,7 @@ function mobCast(m,dt){const c=m.def.cast;
   if(m.casting){m.casting.t+=dt;if(m.casting.t<m.casting.dur)return true;const foe=m.casting.foe;m.casting=null;m.bolt=c.every;castPlay(m,'bolt');
     if(foe){if(!peerHere(foe)||dist(m,foe)>c.range||!sightClear(m,foe)){if(peerHere(foe))floatText(foe.x,foe.y-20,'MISS',c.col);return false} // at another player (multiplayer)
       {const o=mobBoltFrom(m);beams.push({x1:o.x,y1:o.y,x2:foe.x,y2:foe.y-8,t:0,col:c.col})}burst(foe.x,foe.y-8,c.col,8);netSpellAlly(m,foe,c.boss?(8+2*m.lv):(m.def.dmg+m.def.dmgl*m.lv)*c.x,c.name,c.col);return false}
+    if(castOnDecoy(m,c.name))return false;
     if(dist(m,player)>c.range){floatText(player.x,player.y-20,'MISS',c.col);log('The '+c.name.toLowerCase()+' falls short. You were out of range.','#9fb8e0');return false}
     if(!sightClear(m,player)){floatText(player.x,player.y-20,'MISS',c.col);log('The '+c.name.toLowerCase()+' breaks on the wall.','#9fb8e0');return false} // v0.126
     {const o=mobBoltFrom(m);beams.push({x1:o.x,y1:o.y,x2:player.x,y2:player.y-8,t:0,col:c.col})} // Malrec's leaves his lantern (js/malrec.js)burst(player.x,player.y-8,c.col,8);

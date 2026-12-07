@@ -333,6 +333,14 @@ function releaseCharm(quiet){
   m.state='chase';m.threat={p:999,pet:0};m.atk=1;
   burst(m.x,m.y-6,'#ff4d4d',12);floatText(m.x,m.y-26,'FREE!','#ff4d4d');log(cap(m.def.name)+' breaks free of your charm and turns on YOU!','#ff4d4d');
 }
+// Breaking a charm on purpose (owner, Dec 6): the Break charm button on the charmed pet's portrait (js/ui.js), or an attack
+// on your own charmed pet (cast below). One way for both: the charm ends early exactly as if it ran out (releaseCharm):
+// it turns hostile at its current health and comes for you (a Thrall falls asleep instead). q: which pet (default: the charmed one).
+const charmOf=m=>!!m&&((pet&&pet.charm===m)||(pet2&&pet2.charm===m)); // m: the mob a pet of yours holds charmed right now
+function breakCharm(q){q=q||[pet,pet2].find(p=>p&&p.charm);if(!q||!q.charm||player.dead)return null;const m=q.charm;
+  log('You let your charm on '+m.def.name+' go.','#ff9de2');
+  if(q===pet)releaseCharm();else{const keep=pet;pet=q;pet2=null;releaseCharm();pet2=keep} // the charmed one sits in pet2: swap it in to release
+  if(petSel===q)petSel=null;return m.mirror?null:m}
 // The skeleton follows you, attacks whatever you're fighting, and holds aggro: its hits count triple for threat, plus a bonus on its first hit.
 function updatePet(dt){
   if(!pet&&pet2){pet=pet2;pet2=null} // Bone Pair: if the first skeleton falls, the second becomes your pet
@@ -350,9 +358,9 @@ function updatePetOne(dt,second){
   // (a short stun breaks the spell), then waits out its cooldown. Works like a player's stun, on its own timer.
   if(pet.bash){pet.bashT=Math.max(0,pet.bashT-dt);const bt=pet.target;
     if(bt&&!bt.dead&&bt.casting&&pet.bashT<=0&&dist(pet,bt)<=14){pet.bashT=pet.bash.cd;bt.stun=Math.max(bt.stun||0,pet.bash.dur);burst(bt.x,bt.y-8,'#8a6a48',8,true);log('Your '+petName()+' slams '+bt.def.name+' with a stone fist!','#cfc8b2')}}
-  if(pet.charm){pet.charmT-=dt;if(pet.charmT<=0){releaseCharm();return}}
+  if(pet.charm){pet.charmT-=dt;if(pet.charmT<=0){releaseCharm();return}const cm=pet.charm;cm.x=pet.x;cm.y=pet.y;cm.hp=pet.hp;cm.dir=pet.dir} // the mob under the charm follows the pet, so you can target it (breakCharm)
   if(pet.life){pet.life-=dt;if(pet.life<=0){burst(pet.x,pet.y-6,'#cfd6e0',8);log('Your '+petName()+' falls to the ground.','#9aa');pet=null;mobs.forEach(o=>{if(o.threat)o.threat.pet=0});return}}
-  if(pet.target&&(pet.target.dead||pet.target.mez>0||mobs.indexOf(pet.target)<0))pet.target=null; // never wake a sleeping mob
+  if(pet.target&&(pet.target.dead||(pet.target.mez>0&&pet.ordered!==pet.target)||mobs.indexOf(pet.target)<0))pet.target=null; // never wake a sleeping mob on its own; your Attack order may (ordered)
   // Held (Back off): picks nothing on its own until you press Attack.
   // Bone Pair's second skeleton goes for a mob that's hitting you and that the first one isn't fighting.
   if(second&&!pet.hold){const o=petOther&&petOther.target;const want=mobs.filter(m=>!m.dead&&m.state==='chase'&&!(m.mez>0)&&m!==o&&m.threat.p>=m.threat.pet&&dist(m,player)<90).sort((a,b)=>dist(a,player)-dist(b,player))[0];
@@ -441,15 +449,17 @@ const petNm=q=>{const n=q.name||'skeleton';return !q.charm&&q===pet2&&pet&&pet.n
 function petAttack(){
   if(!myPets().length||player.dead)return;const qs=petsOrdered(),t=player.target,who=qs.length>1?'pets':petNm(qs[0]);qs.forEach(q=>{q.hold=false});
   if(t&&!t.dead&&t.kind!=='pet'&&mobs.indexOf(t)>=0){
-    if(t.mez>0){log(cap(t.def.name)+' is asleep; your '+who+' leave'+(qs.length>1?'':'s')+' it be.','#9aa');return}
+    // A sleeping mob: your order is obeyed (owner, Dec 6: your call to break your own mez); the hit wakes it as normal.
+    // ordered marks it so the pet doesn't drop it for being asleep (updatePetOne). Pets never pick a sleeping mob on their own.
+    qs.forEach(q=>{q.ordered=t});
     // One pet: as before. All: every pet goes for it. A picked pet: just that one; sent pins it there, so a second
     // skeleton doesn't wander off to an extra (updatePetOne).
     if(qs.length>1||petSel)qs.forEach(q=>{q.target=t;q.follow=false;q.sent=t});else{pet.target=t;pet.follow=false}
-    log('Your '+who+' go'+(qs.length>1?'':'es')+' for '+t.def.name+'.','#cfc8b2');
+    log('Your '+who+' go'+(qs.length>1?'':'es')+' for '+t.def.name+(t.mez>0?', waking it':'')+'.','#cfc8b2');
   }else log('Your '+who+(qs.length>1?' are':' is')+' ready to fight.','#cfc8b2');
 }
 function petBackOff(){
-  if(!myPets().length||player.dead)return;const qs=petsOrdered();qs.forEach(q=>{q.hold=true;q.target=null;q.follow=true;q.sent=null});
+  if(!myPets().length||player.dead)return;const qs=petsOrdered();qs.forEach(q=>{q.hold=true;q.target=null;q.follow=true;q.sent=null;q.ordered=null});
   log('Your '+(qs.length>1?'pets back':petNm(qs[0])+' backs')+' off.','#cfc8b2');
 }
 const RAT_TYPES=['rat','crat','trat','brat','palerat','gnaw']; // Gnawed Ring's rats
@@ -603,6 +613,10 @@ function cast(a,quiet){
     if(a.undeadOnly&&!isUndead(t)){if(!quiet){log(a.name+' only works on the undead.','#ff8a80');floatText(player.x,player.y-24,'Undead only','#ff8a80')}return false}
     if((a.kind==='mez'||a.kind==='charm')&&t.def.boss){if(!quiet)log(cap(t.def.name)+' can not be '+(a.kind==='mez'?'mesmerized':'charmed')+'.','#ff8a80');return false}
     if(a.kind==='charm'&&(t.def.named||t.lv>player.lvl)){if(!quiet)log('Charm only works on ordinary mobs your level or lower.','#ff8a80');return false}
+    // Your own charmed pet as the target: attacking it breaks the charm (breakCharm), and the spell goes on at the freed mob.
+    if(charmOf(t)){if(a.kind==='charm'){if(!quiet)log(cap(t.def.name)+' is already charmed.','#9aa');return false}
+      if(quiet)return false; // auto-cast never breaks a charm on its own
+      t=breakCharm([pet,pet2].find(p=>p&&p.charm===t));if(!t||t.dead){player.target=null;return false}player.target=t}
     if(t.x!==player.x)player.dir=t.x>player.x?1:-1;
   }
   if(player.sit)player.sit=false;

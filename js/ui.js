@@ -178,10 +178,12 @@ function petPortrait(q,i,W){
   const c=document.createElement('canvas');c.width=im.w;c.height=rows;c.getContext('2d').drawImage(im.c,0,0);
   c.style.cssText='width:'+im.w*s+'px;height:'+rows*s+'px';
   b.appendChild(c);b.insertAdjacentHTML('beforeend','<span class="pn">'+(i+1)+'</span><small class="hk">'+petKeyLabel(i)+'</small><div class="hpb"><i></i></div>');
-  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;petPick(q);flash(b);petPickDraw()});
+  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;petPick(q);
+    const pp=$('petpick');if(pp&&q.charm)pp._brk=pp._brk===q?null:q; // a charmed pet's portrait also shows (or hides) Break charm
+    flash(b);petPickDraw()});
   return b}
 function petPickDraw(){
-  const pp=$('petpick');if(!pp)return;const all=myPets(),show=all.length>1&&!player.dead;
+  const pp=$('petpick');if(!pp)return;const all=myPets(),show=(all.length>1||all.some(q=>q.charm))&&!player.dead; // a charmed pet alone shows too (Break charm)
   if(!show){if(pp.style.display!=='none')pp.style.display='none';petPick(petSel);return}
   if(pp.style.display!=='flex')pp.style.display='flex';
   const W=+pp.dataset.w,H=+pp.dataset.h;
@@ -190,8 +192,14 @@ function petPickDraw(){
     const a=document.createElement('button');a.className='gb pall';a.innerHTML='All<small class="hk">'+petKeyLabel(PETKEYS_N-1)+'</small>';a.style.cssText='width:'+W+'px;height:'+Math.round(H*0.62)+'px';
     a.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;petPick(null);flash(a);petPickDraw()});
     pp.appendChild(a);all.forEach((q,i)=>pp.appendChild(petPortrait(q,i,W)));
+    // Break charm (owner, Dec 6): shown above the portraits after tapping the charmed pet's portrait. The game keeps running.
+    const k=document.createElement('button');k.className='gb pbrk';k.textContent='Break charm';k.style.cssText='width:'+W+'px;height:'+Math.round(H*0.62)+'px;display:none';
+    k.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;flash(k);breakCharm(pp._brk);pp._brk=null;petPickDraw()});
+    pp.appendChild(k);
     pp.style.maxHeight=Math.max(W*2,Math.round(innerHeight/UIZ-parseFloat(pp.style.bottom)-110))+'px'} // short screen: wrap
   petsOrdered(); // drops a pick whose pet is gone
+  if(pp._brk&&(all.indexOf(pp._brk)<0||!pp._brk.charm))pp._brk=null;const kb=pp.querySelector('.pbrk');if(kb){const v=pp._brk?'':'none';if(kb.style.display!==v)kb.style.display=v}
+  pp.firstChild.style.display=all.length>1?'':'none'; // All only means something with two or more pets
   pp.firstChild.classList.toggle('picked',!petSel);
   [...pp.querySelectorAll('.ppet')].forEach((b,i)=>{const q=pp._pets[i];b.classList.toggle('picked',petSel===q);
     const w=q.charm?100*q.charmT/q.charmMax:100*q.hp/q.maxhp,col=q.charm?(q.charmT<5?'#ff4d4d':'#ff9de2'):q.life&&q.life<5?'#ff4d4d':'#7fd1a0',bar=b.querySelector('i');
