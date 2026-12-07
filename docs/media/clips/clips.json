@@ -7599,10 +7599,11 @@
   "tag": "Animation: front/back views",
   "file": "v0.333-beetle-turns.gif",
   "title": "Fixed: monsters really turn front/back now",
-  "note": "Card W3. The front/back pictures were never actually loaded in the game (the file was left off the game's script list in v0.302), so beetles, wolves, boar and rats stayed side-on, apart from the filmed clips. Now in: a mire beetle walks down to you showing its front, you step away north and it turns and walks up showing its back, and it turns side-on to bite. Same rule for every monster with these views (picked from how it actually moves). Filmed on the testing-grounds floor, lightened so the legs read. Real game, true speed.",
+  "note": "Card W3. The front/back pictures were never actually loaded in the game (the file was left off the game's script list in v0.302), so beetles, wolves, boar and rats stayed side-on, apart from the filmed clips. Now in: a mire beetle walks down to you showing its front, you step away north and it turns and walks up showing its back, and it turns side-on to bite. Same rule for every monster with these views (picked from how it actually moves). Filmed on the testing-grounds floor, lightened so the legs read. Real game, true speed. Owner (Dec 6): looks good.",
   "ask": [
    "Do the beetles (and the wolves, boar and rats) turn right on your phone now?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.336",
