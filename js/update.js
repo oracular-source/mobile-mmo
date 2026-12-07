@@ -144,9 +144,11 @@ function update(dt){
       else if(m.arrCalm&&arriveHold(m)){} // calm after your arrival: stands its ground, doesn't wander into you
       else{m.wt-=dt;if(m.wt<=0){m.wt=rr(2,6);m.wx=m.hx+rr(-20,20);m.wy=m.hy+rr(-14,14);if(blocked(m.wx,m.wy)){m.wx=m.hx;m.wy=m.hy}}
       moveToward(m,m.wx,m.wy,m.def.spd*0.35,dt);}
-      if(!m.aloof&&!player.dead&&!(player.fd>0)&&!hidden()&&!(m.calm>0)&&dist(m,player)<m.def.aggro&&m.lv>player.lvl-3&&!arriveHold(m)){engage(m);log(cap(m.def.name)+' notices you!','#ffb37a')}
-      else if(!m.aloof&&pet&&dist(m,pet)<m.def.aggro*0.8&&m.lv>player.lvl-3&&!arriveHold(m)){engage(m,true);log(cap(m.def.name)+' notices your skeleton!','#ffb37a')}
-      else if(net.shared&&net.role==='host'&&!m.aloof&&!(m.calm>0)){const q=peersHere().find(p=>!p.hid&&dist(m,p)<m.def.aggro&&m.lv>(p.lv||1)-3);if(q)engage(m,false,q.id)} // multiplayer: it notices another player
+      // Noticing needs line of sight (v0.339, owner Dec 1: mobs noticed you through walls and round corners); same wall
+      // test as spells (sightClear, js/path.js). A pack still helps a packmate it can't see (engage pulls the group).
+      if(!m.aloof&&!player.dead&&!(player.fd>0)&&!hidden()&&!(m.calm>0)&&dist(m,player)<m.def.aggro&&m.lv>player.lvl-3&&!arriveHold(m)&&sightClear(m,player)){engage(m);log(cap(m.def.name)+' notices you!','#ffb37a')}
+      else if(!m.aloof&&pet&&dist(m,pet)<m.def.aggro*0.8&&m.lv>player.lvl-3&&!arriveHold(m)&&sightClear(m,pet)){engage(m,true);log(cap(m.def.name)+' notices your skeleton!','#ffb37a')}
+      else if(net.shared&&net.role==='host'&&!m.aloof&&!(m.calm>0)){const q=peersHere().find(p=>!p.hid&&dist(m,p)<m.def.aggro&&m.lv>(p.lv||1)-3&&sightClear(m,p));if(q)engage(m,false,q.id)} // multiplayer: it notices another player
     }else if(m.state==='chase'){
       const pOut=player.dead&&!allyOn(m); // multiplayer: with you down, a monster on your partner keeps at them
       if(pOut){m.state='return';return}
