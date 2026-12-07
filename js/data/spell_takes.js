@@ -253,35 +253,7 @@ const SPELL_SHADOW_EDGE={vol:0.19,rev:0.12,max:3,gap:0.05,jit:0.04,echo:[0.11,0.
 // nature helpful pleasing but a bit item-like). Idea: the school sets the material, the spell's KIND sets the motion: a
 // small accent on top of the release (a DoT lingers, a lifetap pulls back to you, fear wobbles, a root creaks...), so
 // every class gets variety by itself and new spells pick it up from their kind. Accents ~6 dB under the release.
-const KIND_SFX={
-  // DoT: a slow fizzling hiss that lingers after the hit (it keeps eating at them)
-  dot:{vol:0.955,rev:0.06,max:3,gap:0.05,jit:0.04,layers:[{wave:'noise',bp:1800,bp1:1100,fdur:0.45,q:2,dur:0.42,att:0.06,vol:0.25,trem:[14,0.7],at:0.05}]},
-  // Lifetap: a backwards pull, swelling up toward you and cut off (the life coming back)
-  lifetap:{vol:0.417,rev:0.05,max:3,gap:0.05,jit:0.04,layers:[{wave:'noise',bp:600,bp1:1800,fdur:0.18,q:2,att:0.17,dur:0.02,vol:0.4,at:0.06},
-    {wave:'sine',f0:330,f1:494,drop:0.18,att:0.16,dur:0.03,vol:0.12,at:0.06}]},
-  // Fear: two uneasy tones a tritone apart, wobbling and sinking
-  fear:{vol:0.305,rev:0.1,max:3,gap:0.05,jit:0.03,layers:[{wave:'sine',f0:523,f1:392,drop:0.35,dur:0.34,att:0.03,vol:0.12,vib:[7,40],at:0.04},
-    {wave:'sine',f0:740,f1:554,drop:0.35,dur:0.32,att:0.03,vol:0.1,vib:[6,40],at:0.04}]},
-  // Root: a wooden creak as the roots grab, with a small knock
-  root:{vol:1.68,rev:0.05,max:3,gap:0.05,jit:0.04,layers:[{wave:'sawtooth',f0:420,f1:360,drop:0.25,dur:0.25,att:0.02,vol:0.12,bp:900,q:5,trem:[32,0.9],at:0.06},
-    {wave:'impulse',fix:0.31,hit:0.003,at:0.06,modes:[[520,10,0.06,0.4],[1240,12,0.04,0.2]]}]},
-  // Root, frost (Freeze): ice locking: a glassy ring instead of the creak
-  root_frost:{vol:0.861,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[{wave:'impulse',fix:0.41,hit:0.002,ring:0.4,at:0.05,modes:[[1760,60,0.35,0.05],[1766,60,0.35,0.04],[2640,60,0.25,0.03]]},
-    {wave:'noise',bp:3000,q:2,dur:0.05,att:0.003,vol:0.15,at:0.05}]},
-  // Snare (and the Enchanter's slow): a quick tightening zip ending in a tick
-  snare:{vol:0.785,rev:0.05,max:3,gap:0.05,jit:0.04,layers:[{wave:'noise',bp:1200,bp1:3400,fdur:0.1,q:3,dur:0.1,att:0.01,vol:0.4,at:0.05},
-    {wave:'impulse',fix:0.57,hit:0.002,at:0.15,modes:[[2600,12,0.03,0.3]]}]},
-  // Slow (Shaman's attack slow): a stretched tone sinking an octave
-  slow:{vol:0.367,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[{wave:'sine',f0:880,f1:440,drop:0.4,dur:0.4,att:0.02,vol:0.12,vib:[4,10],at:0.04}]},
-  // Mez / sleep: a drowsy two-note sigh drifting down with a slow wobble
-  mez:{vol:0.316,rev:0.12,max:3,gap:0.05,jit:0.03,layers:[{wave:'triangle',f0:784,f1:523,drop:0.45,dur:0.45,att:0.05,vol:0.12,vib:[3,25],at:0.04},
-    {wave:'triangle',f0:659,f1:440,drop:0.4,dur:0.4,att:0.05,vol:0.09,vib:[3,25],at:0.18}]},
-  // Charm: two soft bell notes going up (a sweet "come here")
-  charm:{vol:1.35,rev:0.1,max:3,gap:0.05,jit:0.02,layers:[{wave:'impulse',fix:0.41,hit:0.002,ring:0.4,at:0.05,modes:[[659,40,0.35,0.06]]},
-    {wave:'impulse',fix:0.41,hit:0.002,ring:0.4,at:0.17,modes:[[988,40,0.35,0.05]]}]},
-  // Area spells: a wide low whoosh spreading out
-  cleave:{vol:0.582,rev:0.2,max:3,gap:0.05,jit:0.03,layers:[{wave:'noise',lp:1400,lp1:450,fdur:0.3,dur:0.3,att:0.03,vol:0.35,at:0.04}]}
-};
+// KIND_SFX moved into js/data/sounds.js when it went into the game (Dec 7).
 // Frost attack takes (owner: frost has less going on than fire). Both keep today's ice cracks.
 const SPELL_FROST={ // vol = level of today's frost release + the extra layers, all together
   // R1 cracks + glass ring: the cracks, then a cold glassy ring that beats as it fades
@@ -321,3 +293,121 @@ const SPELL_GOOD={
     {wave:'noise',bp:2600,bp1:3600,fdur:0.4,q:1.2,dur:0.38,att:0.06,vol:0.5,trem:[16,0.7]},
     {wave:'noise',bp:1200,q:1,dur:0.3,att:0.08,vol:0.2,trem:[9,0.5]}]}
 };
+
+// ---- Round 6 (Dec 7, owner: fire in general needs help: the attack crackle isn't quite there, and fire helpful is the
+// crackle plus an extra ding at the end; Necro's Shadow spells are quiet: Shadow sits 70% below 300 Hz, little above 1 kHz).
+const SPELL_FIRE6={
+  // FA flame lick: the crackles over a soft flickering flame body (the 'lapping' layer of real fire), no thump
+  lick:{vol:0.933,rev:0.06,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:650,bp1:900,fdur:0.2,q:1.4,att:0.03,dur:0.26,vol:0.45,trem:[11,0.6],drive:1.6},
+    {wave:'impulse',fix:0.100,hit:0.0015,at:0.013,modes:[[3564,6,0.017,0.54],[6058,9,0.009,0.27]]},
+    {wave:'impulse',fix:0.137,hit:0.0015,at:0.027,modes:[[3263,5,0.012,0.30],[5547,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.174,hit:0.0015,at:0.028,modes:[[2083,8,0.014,0.28],[3541,9,0.009,0.14]]},
+    {wave:'impulse',fix:0.211,hit:0.0015,at:0.055,modes:[[2781,6,0.018,0.30],[4727,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.248,hit:0.0015,at:0.091,modes:[[2599,8,0.018,0.38],[4418,9,0.009,0.19]]},
+    {wave:'impulse',fix:0.285,hit:0.0015,at:0.136,modes:[[2413,5,0.018,0.34],[4102,9,0.009,0.17]]},
+    {wave:'impulse',fix:0.322,hit:0.0015,at:0.140,modes:[[2230,7,0.010,0.26],[3791,9,0.009,0.13]]},
+    {wave:'impulse',fix:0.359,hit:0.0015,at:0.152,modes:[[2726,5,0.020,0.23],[4634,9,0.009,0.12]]},
+    {wave:'impulse',fix:0.396,hit:0.0015,at:0.154,modes:[[2373,5,0.013,0.36],[4034,9,0.009,0.18]]},
+    {wave:'impulse',fix:0.433,hit:0.0015,at:0.168,modes:[[3454,8,0.022,0.19],[5871,9,0.009,0.10]]},
+    {wave:'impulse',fix:0.470,hit:0.0015,at:0.176,modes:[[2394,6,0.019,0.18],[4069,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.507,hit:0.0015,at:0.189,modes:[[2139,7,0.010,0.17],[3636,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.544,hit:0.0015,at:0.208,modes:[[2420,6,0.013,0.27],[4114,9,0.009,0.14]]},
+    {wave:'impulse',fix:0.581,hit:0.0015,at:0.238,modes:[[1802,8,0.012,0.14],[3063,9,0.009,0.07]]},
+    {wave:'impulse',fix:0.618,hit:0.0015,at:0.243,modes:[[2718,6,0.022,0.17],[4620,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.655,hit:0.0015,at:0.277,modes:[[3139,8,0.011,0.15],[5336,9,0.009,0.07]]},
+    {wave:'impulse',fix:0.80,hit:0.004,at:0.155,modes:[[613,4,0.03,0.3],[1042,5,0.02,0.18]]}]},
+  // FB flare: the crackles riding on a flame that flares up and dies down
+  flare:{vol:0.617,rev:0.06,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:550,bp1:1000,fdur:0.14,q:1.2,att:0.09,dur:0.3,vol:0.5,trem:[9,0.5],drive:2},
+    {wave:'impulse',fix:0.100,hit:0.0015,at:0.013,modes:[[3564,6,0.017,0.54],[6058,9,0.009,0.27]]},
+    {wave:'impulse',fix:0.137,hit:0.0015,at:0.027,modes:[[3263,5,0.012,0.30],[5547,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.174,hit:0.0015,at:0.028,modes:[[2083,8,0.014,0.28],[3541,9,0.009,0.14]]},
+    {wave:'impulse',fix:0.211,hit:0.0015,at:0.055,modes:[[2781,6,0.018,0.30],[4727,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.248,hit:0.0015,at:0.091,modes:[[2599,8,0.018,0.38],[4418,9,0.009,0.19]]},
+    {wave:'impulse',fix:0.285,hit:0.0015,at:0.136,modes:[[2413,5,0.018,0.34],[4102,9,0.009,0.17]]},
+    {wave:'impulse',fix:0.322,hit:0.0015,at:0.140,modes:[[2230,7,0.010,0.26],[3791,9,0.009,0.13]]},
+    {wave:'impulse',fix:0.359,hit:0.0015,at:0.152,modes:[[2726,5,0.020,0.23],[4634,9,0.009,0.12]]},
+    {wave:'impulse',fix:0.396,hit:0.0015,at:0.154,modes:[[2373,5,0.013,0.36],[4034,9,0.009,0.18]]},
+    {wave:'impulse',fix:0.433,hit:0.0015,at:0.168,modes:[[3454,8,0.022,0.19],[5871,9,0.009,0.10]]},
+    {wave:'impulse',fix:0.470,hit:0.0015,at:0.176,modes:[[2394,6,0.019,0.18],[4069,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.507,hit:0.0015,at:0.189,modes:[[2139,7,0.010,0.17],[3636,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.544,hit:0.0015,at:0.208,modes:[[2420,6,0.013,0.27],[4114,9,0.009,0.14]]},
+    {wave:'impulse',fix:0.581,hit:0.0015,at:0.238,modes:[[1802,8,0.012,0.14],[3063,9,0.009,0.07]]},
+    {wave:'impulse',fix:0.618,hit:0.0015,at:0.243,modes:[[2718,6,0.022,0.17],[4620,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.655,hit:0.0015,at:0.277,modes:[[3139,8,0.011,0.15],[5336,9,0.009,0.07]]},
+    {wave:'impulse',fix:0.80,hit:0.004,at:0.155,modes:[[613,4,0.03,0.3],[1042,5,0.02,0.18]]}]},
+  // FC embers: the crackles with a bright ember sizzle under them
+  sizzle:{vol:0.912,rev:0.06,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:4200,q:1.2,att:0.02,dur:0.34,vol:0.18,trem:[37,0.7]},
+    {wave:'noise',bp:650,bp1:900,fdur:0.2,q:1.4,att:0.03,dur:0.26,vol:0.25,trem:[11,0.6],drive:1.6},
+    {wave:'impulse',fix:0.100,hit:0.0015,at:0.013,modes:[[3564,6,0.017,0.54],[6058,9,0.009,0.27]]},
+    {wave:'impulse',fix:0.137,hit:0.0015,at:0.027,modes:[[3263,5,0.012,0.30],[5547,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.174,hit:0.0015,at:0.028,modes:[[2083,8,0.014,0.28],[3541,9,0.009,0.14]]},
+    {wave:'impulse',fix:0.211,hit:0.0015,at:0.055,modes:[[2781,6,0.018,0.30],[4727,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.248,hit:0.0015,at:0.091,modes:[[2599,8,0.018,0.38],[4418,9,0.009,0.19]]},
+    {wave:'impulse',fix:0.285,hit:0.0015,at:0.136,modes:[[2413,5,0.018,0.34],[4102,9,0.009,0.17]]},
+    {wave:'impulse',fix:0.322,hit:0.0015,at:0.140,modes:[[2230,7,0.010,0.26],[3791,9,0.009,0.13]]},
+    {wave:'impulse',fix:0.359,hit:0.0015,at:0.152,modes:[[2726,5,0.020,0.23],[4634,9,0.009,0.12]]},
+    {wave:'impulse',fix:0.396,hit:0.0015,at:0.154,modes:[[2373,5,0.013,0.36],[4034,9,0.009,0.18]]},
+    {wave:'impulse',fix:0.433,hit:0.0015,at:0.168,modes:[[3454,8,0.022,0.19],[5871,9,0.009,0.10]]},
+    {wave:'impulse',fix:0.470,hit:0.0015,at:0.176,modes:[[2394,6,0.019,0.18],[4069,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.507,hit:0.0015,at:0.189,modes:[[2139,7,0.010,0.17],[3636,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.544,hit:0.0015,at:0.208,modes:[[2420,6,0.013,0.27],[4114,9,0.009,0.14]]},
+    {wave:'impulse',fix:0.581,hit:0.0015,at:0.238,modes:[[1802,8,0.012,0.14],[3063,9,0.009,0.07]]},
+    {wave:'impulse',fix:0.618,hit:0.0015,at:0.243,modes:[[2718,6,0.022,0.17],[4620,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.655,hit:0.0015,at:0.277,modes:[[3139,8,0.011,0.15],[5336,9,0.009,0.07]]},
+    {wave:'impulse',fix:0.80,hit:0.004,at:0.155,modes:[[613,4,0.03,0.3],[1042,5,0.02,0.18]]}]}
+};
+const SPELL_FIREGOOD6={
+  // HA warm flare: a flame catching and flaring up, a few crackles, no tone
+  flare:{vol:0.776,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:450,bp1:1100,fdur:0.3,q:1.2,att:0.18,dur:0.16,vol:0.5,trem:[9,0.5],drive:1.8},
+    {wave:'impulse',fix:0.200,hit:0.0015,at:0.105,modes:[[1864,5,0.016,0.34],[3168,9,0.009,0.17]]},
+    {wave:'impulse',fix:0.241,hit:0.0015,at:0.119,modes:[[3213,7,0.015,0.26],[5462,9,0.009,0.13]]},
+    {wave:'impulse',fix:0.282,hit:0.0015,at:0.207,modes:[[1537,6,0.014,0.31],[2612,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.323,hit:0.0015,at:0.239,modes:[[1609,7,0.014,0.30],[2735,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.364,hit:0.0015,at:0.258,modes:[[1826,7,0.014,0.20],[3104,9,0.009,0.10]]},
+    {wave:'impulse',fix:0.405,hit:0.0015,at:0.348,modes:[[2943,7,0.013,0.19],[5003,9,0.009,0.10]]},
+    {wave:'impulse',fix:0.446,hit:0.0015,at:0.357,modes:[[3351,6,0.012,0.19],[5696,9,0.009,0.10]]},
+    {wave:'impulse',fix:0.487,hit:0.0015,at:0.365,modes:[[2417,7,0.016,0.17],[4108,9,0.009,0.09]]}]},
+  // HB hearth: a low warm chord swelling like a campfire, a soft crackle bed
+  hearth:{vol:0.479,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'triangle',f0:392,att:0.16,dur:0.3,vol:0.16,detune:7},
+    {wave:'triangle',f0:587,att:0.18,dur:0.28,vol:0.12,detune:-7},
+    {wave:'noise',bp:700,q:1.3,att:0.15,dur:0.3,vol:0.25,trem:[10,0.5]},
+    {wave:'impulse',fix:0.400,hit:0.0015,at:0.064,modes:[[2473,6,0.011,0.32],[4204,9,0.009,0.16]]},
+    {wave:'impulse',fix:0.441,hit:0.0015,at:0.086,modes:[[3030,6,0.015,0.27],[5151,9,0.009,0.14]]},
+    {wave:'impulse',fix:0.482,hit:0.0015,at:0.092,modes:[[1939,5,0.017,0.20],[3296,9,0.009,0.10]]},
+    {wave:'impulse',fix:0.523,hit:0.0015,at:0.116,modes:[[2908,7,0.011,0.20],[4943,9,0.009,0.10]]},
+    {wave:'impulse',fix:0.564,hit:0.0015,at:0.117,modes:[[2767,6,0.012,0.17],[4703,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.605,hit:0.0015,at:0.122,modes:[[3157,6,0.014,0.15],[5366,9,0.009,0.07]]},
+    {wave:'impulse',fix:0.646,hit:0.0015,at:0.152,modes:[[1776,5,0.020,0.15],[3019,9,0.009,0.07]]},
+    {wave:'impulse',fix:0.687,hit:0.0015,at:0.170,modes:[[2868,7,0.019,0.19],[4875,9,0.009,0.10]]},
+    {wave:'impulse',fix:0.728,hit:0.0015,at:0.352,modes:[[2256,5,0.020,0.11],[3835,9,0.009,0.06]]}]},
+  // HC rising embers: crackles climbing in pitch and thickening, ending in a soft whoof
+  ember:{vol:0.582,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'impulse',fix:0.600,hit:0.0015,at:0.023,modes:[[1300,5,0.014,0.17],[2210,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.641,hit:0.0015,at:0.031,modes:[[1492,6,0.018,0.18],[2536,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.682,hit:0.0015,at:0.051,modes:[[1684,7,0.018,0.26],[2862,9,0.009,0.13]]},
+    {wave:'impulse',fix:0.723,hit:0.0015,at:0.058,modes:[[1876,7,0.017,0.18],[3189,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.764,hit:0.0015,at:0.059,modes:[[2069,6,0.014,0.25],[3517,9,0.009,0.12]]},
+    {wave:'impulse',fix:0.805,hit:0.0015,at:0.065,modes:[[2261,7,0.016,0.30],[3843,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.846,hit:0.0015,at:0.076,modes:[[2453,6,0.011,0.22],[4170,9,0.009,0.11]]},
+    {wave:'impulse',fix:0.887,hit:0.0015,at:0.113,modes:[[2646,6,0.020,0.32],[4498,9,0.009,0.16]]},
+    {wave:'impulse',fix:0.928,hit:0.0015,at:0.140,modes:[[2838,6,0.012,0.35],[4824,9,0.009,0.17]]},
+    {wave:'impulse',fix:0.019,hit:0.0015,at:0.159,modes:[[3030,5,0.013,0.41],[5151,9,0.009,0.20]]},
+    {wave:'impulse',fix:0.060,hit:0.0015,at:0.163,modes:[[3223,5,0.012,0.38],[5479,9,0.009,0.19]]},
+    {wave:'impulse',fix:0.101,hit:0.0015,at:0.244,modes:[[3415,6,0.018,0.38],[5805,9,0.009,0.19]]},
+    {wave:'impulse',fix:0.142,hit:0.0015,at:0.280,modes:[[3607,6,0.010,0.48],[6131,9,0.009,0.24]]},
+    {wave:'impulse',fix:0.183,hit:0.0015,at:0.285,modes:[[3800,5,0.017,0.38],[6460,9,0.009,0.19]]},
+    {wave:'noise',bp:700,bp1:1000,fdur:0.15,q:1.2,att:0.1,dur:0.18,vol:0.4,at:0.22,drive:1.6}]}
+};
+// Shadow takes: Q1 louder (today's, ~3 dB up); Q2 present: louder with its octave copy and whisper lifted into the
+// range phones and ears pick up best, so it reads as loud as the other schools without getting harsh.
+const SPELL_SHADOW6={louder:{gain:1.41},present:{vol:0.23,rev:0.12,max:3,gap:0.05,jit:0.04,echo:[0.11,0.25,0.2],layers:[
+    {wave:'sine',f0:294,f1:248,drop:0.22,dur:0.12,att:0.11,vol:0.35,vib:[5,15]},
+    {wave:'sine',f0:350,f1:294,drop:0.22,dur:0.12,att:0.11,vol:0.25,vib:[6,15]},
+    {wave:'triangle',f0:294,f1:248,drop:0.22,dur:0.12,att:0.11,vol:0.1},
+    {wave:'triangle',f0:588,f1:495,drop:0.22,dur:0.12,att:0.11,vol:0.3,detune:8},
+    {wave:'noise',bp:1300,bp1:700,fdur:0.24,q:3,dur:0.12,att:0.12,vol:0.6,trem:[11,0.6]}]}};

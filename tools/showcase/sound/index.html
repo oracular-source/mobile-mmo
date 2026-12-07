@@ -29,9 +29,30 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
 <div class="band">
+<p class="tag">Sound chat · spell sounds, round 6 · Dec 7</p>
+<h1>Fire, and louder Shadow</h1>
+<p><b>Your notes:</b> fire in general needs help. The attack crackle isn't quite there, and fire helpful is the crackle plus an extra ding. Necro's Shadow spells are quiet.</p>
+<p class="note"><b>Why Shadow sounds quiet:</b> most of its sound sits very low (under 300 Hz) with almost nothing in the middle range, where ears and phone speakers hear best. So at the same measured level it comes across quieter and duller than the others.</p>
+
+<h2>1 · Fire attack</h2>
+<p class="note">All three keep today's crackles. What's added is the flame itself, with no thump, burst or echo. "cast" = with the hum. "Wizard" = Fireball inside a short Wizard fight.</p>
+<div class="board" id="fire6" style="grid-template-columns:repeat(3,1fr)"></div>
+<div class="ask">Which fire attack: today, FA flame lick, FB flare or FC embers?</div>
+
+<h2>2 · Fire helpful</h2>
+<p class="note">No ding in any of these. Used by the Magician's Fire Shield and fire elemental.</p>
+<div class="board" id="fireg6"></div>
+<div class="ask">Which fire helpful: today, HA warm flare, HB hearth or HC rising embers?</div>
+
+<h2>3 · Shadow, louder</h2>
+<p class="note">Necro's spells with today's Shadow, Q1 (simply louder) and Q2 (louder, with more of the middle range so it carries on a phone). The motion on each spell stays.</p>
+<div class="board" id="shadow6" style="grid-template-columns:repeat(3,1fr)"></div>
+<div class="ask">Which Shadow: today, Q1 louder or Q2 present? Try Q2 on your phone.</div>
+
+<details><summary><b>Earlier: spell sounds round 5 (picks now in the game)</b></summary>
 <p class="tag">Sound chat · spell sounds, round 5 · Dec 6 · <b>your picks are in the game (Dec 7)</b></p>
 <p class="note"><b>In the game now:</b> the motion on every spell, frost R2 shards, arcane helpful H2 chord, Shadow helpful H2 rise, frost helpful icy chimes, nature helpful leafier. The "today" buttons below now play these. <b>Next:</b> fire.</p>
-<h1>Spell sounds: every spell its own motion</h1>
+<h2>Spell sounds: every spell its own motion</h2>
 <p><b>Your notes:</b> spells in one school sound alike inside a class (Necro, Druid, Enchanter, Shadow Knight), Wizard's frost has less going on than fire, arcane and Shadow helpful are too close to their attacks, fire helpful is close to frost helpful, and nature helpful is a bit item-like. Cleric and Magician are fine as they are.</p>
 <p><b>The idea:</b> the school sets the <i>material</i> (fire crackles, frost cracks, Shadow is hollow), and what the spell <i>does</i> adds a small motion on top. A DoT fizzles on after the hit, a lifetap pulls back toward you, fear wobbles uneasily, a root creaks (Freeze locks with a glassy ring), a snare zips tight, a slow sinks, mez sighs downward, charm rings two sweet notes, and area spells add a wide whoosh. This works for every class by itself, and a new spell picks it up from what it does. The motion sits under the main sound, so it's felt more than heard. Nothing here is in the game yet.</p>
 
@@ -50,6 +71,7 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 <div class="board" id="good5"></div>
 <div class="ask">Arcane helpful: H1 bell or H2 chord? Shadow helpful: H1 breath in or H2 rise? Frost helpful: today or icy chimes? Nature helpful: today or leafier?</div>
 
+</details>
 <details><summary><b>Earlier: spell sounds back in the game (v0.349)</b></summary>
 <p class="tag">Sound chat · spell sounds in the game · Dec 6</p>
 <h2>Spell sounds are back in the game</h2>
@@ -499,6 +521,28 @@ var ITEMS={o:{rar:'orb'},k:{rar:'key'},w:{rar:'rare',slot:'weapon'}};var cur='of
       ['rel_shadow_good','Shadow helpful · today','the hollow pulse rising'],['g_shadow_breath','Shadow helpful · H1 breath in','a dark breath drawn in, no tones'],['g_shadow_rise','Shadow helpful · H2 rise','a slow swell rising, whisper under it'],
       ['rel_fire_good','Fire helpful (kept)','to compare with frost'],['rel_frost_good','Frost helpful · today','airy rise + cold shimmer'],['g_frost_chimes','Frost helpful · icy chimes','three glass notes going up'],
       ['rel_nature_good','Nature helpful · today','the pluck run'],['g_nature_leafy','Nature helpful · leafier','softer plucks, more rustle']])mk(gd,l,d,one(n));
+  });
+
+  // Round 6 (Dec 7): fire attack (SPELL_FIRE6), fire helpful (SPELL_FIREGOOD6), Shadow level (SPELL_SHADOW6), with the game's hum + motion.
+  ready.then(()=>{
+    for(const k in SPELL_FIRE6)SOUNDS['f6_'+k]=SPELL_FIRE6[k];for(const k in SPELL_FIREGOOD6)SOUNDS['fg6_'+k]=SPELL_FIREGOOD6[k];
+    SOUNDS.sh6_present=SPELL_SHADOW6.present;SOUNDS.sh6_louder=Object.assign({},SOUNDS.rel_shadow,{vol:SOUNDS.rel_shadow.vol*SPELL_SHADOW6.louder.gain});
+    const kk=(a,S)=>a.kind==='root'&&S.s==='frost'?'root_frost':a.kind;
+    const play=async(school,T,rel,p,a)=>{if(T>0){sfxWind(school,T,SPELL_HUM);await wait(T*1000)}sfx(rel,{pitch:p||1,fade:SPELL_HUM.fade});
+      if(a){const S=SPELL_SFX[a.id],k=kk(a,S);if(KIND_SFX[k])sfxKind(k,SPELL_HUM.fade)}await wait(750)};
+    const mk=(par,label,small,fn)=>{const x=document.createElement('button');x.textContent=label;const sm=document.createElement('small');sm.textContent=small;x.appendChild(sm);x.dataset.fn='1';
+      x.onclick=async e=>{e.stopPropagation();await go();x.classList.add('on');await fn();x.classList.remove('on')};par.appendChild(x)};
+    const all=Object.values(CLASSES).flatMap(c=>c.abilities||[]),ab=id=>all.find(a=>a.id===id);
+    const wiz=async rel=>{for(const id of ['frost','fireball','frost']){const a=ab(id),S=SPELL_SFX[id];await play(S.s,Math.min(a.cast||0,1.5),id==='fireball'?rel:sfxSpell(a).n,S.p,a);await wait(120)}};
+    const fi=document.getElementById('fire6');
+    for(const [n,l,d] of [['rel_fire','Today','F1+ more crackle'],['f6_lick','FA · flame lick','crackles over a soft flickering flame'],['f6_flare','FB · flare','a flame flaring up and dying down'],['f6_sizzle','FC · embers','crackles over a bright ember sizzle']]){
+      mk(fi,l,d,async()=>{sfx(n);await wait(600)});mk(fi,l.split(' ·')[0]+' · cast','with the hum',()=>play('fire',1.5,n,1,null));mk(fi,l.split(' ·')[0]+' · Wizard','Frost Bolt, Fireball, Frost Bolt',()=>wiz(n))}
+    const fg=document.getElementById('fireg6');
+    for(const [n,l,d] of [['rel_fire_good','Today','crackle + a warm tone (the ding)'],['fg6_flare','HA · warm flare','a flame catching, a few crackles'],['fg6_hearth','HB · hearth','a warm chord like a campfire, soft crackles'],['fg6_ember','HC · rising embers','crackles climbing, a soft whoof']])
+      mk(fg,l,d,()=>play('fire',1.5,n,1,null));
+    const sh=document.getElementById('shadow6'),N=CLASSES.necro.abilities.filter(a=>SPELL_SFX[a.id]&&!SPELL_SFX[a.id].good);
+    for(const [n,l] of [['rel_shadow','Today'],['sh6_louder','Q1 · louder'],['sh6_present','Q2 · present']])
+      mk(sh,l,'Lifetap, Siphon Plague, Dread',async()=>{for(const a of N){const S=SPELL_SFX[a.id];await play('shadow',Math.min(a.cast||0,1.5),n,S.p,a);await wait(150)}});
   });
   window.setC=n=>{cur=n;sfxCrunch(n);document.querySelectorAll('#crunch button').forEach(x=>x.classList.toggle('on',x.dataset.c===n))};
   document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.dataset.fn)return;await go();
