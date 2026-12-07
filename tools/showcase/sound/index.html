@@ -33,6 +33,12 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 <h1>Spell sounds: more crackle, lower Shadow</h1>
 <p><b>Your notes:</b> keep F1 Crackle, just with more crackles (no punch, burst or echo). Shadow is S3 Hollow pulse, a bit lower and more ominous. Everything is at the same felt loudness. Every button with "cast" plays a 1.5 s cast with the smoothed hum first.</p>
 
+<h2>Phone check: crunch on or off</h2>
+<p class="note">Every sound in the game goes through a light "crunch" (the RuneScape-style gritty filter you picked as Soft for loot). Phone speakers make it stand out much more than headphones do. Flip it here, then play anything on this page.</p>
+<div class="board" id="crunch4"><button data-c4="soft">Crunch: Soft<small>what the game uses now</small></button><button data-c4="off">Crunch: Off<small>clean</small></button></div>
+<div class="board" id="pick4"></div>
+<div class="ask">On your phone: is it the crunch (better with Off), or is the crackle itself too harsh even with Off?</div>
+
 <h2>1 · Fire: F1 with more crackles</h2>
 <p class="note">F1 from round 2 first, then three cracklier versions. "vs A1" = that fire, then the arcane Shimmer.</p>
 <div class="board" id="fire4" style="grid-template-columns:repeat(3,1fr)"></div>
@@ -397,6 +403,20 @@ var ITEMS={o:{rar:'orb'},k:{rar:'key'},w:{rar:'rare',slot:'weapon'}};var cur='so
     const SL={s3:['S3','round 3'],low1:['L1','a little lower'],low2:['L2','lower'],low3:['L3','lowest'],edge:['L2 edge','L2 + a faint copy up high for phones']};
     for(const k in SPELL_SHADOW_LOW){const o=SPELL_SHADOW_LOW[k],n=o.n||'sh_hollow';
       mk(sh,SL[k][0],SL[k][1],async()=>{sfx(n,{pitch:o.p});await wait(700)});mk(sh,SL[k][0]+' · cast','with the hum',()=>cast('shadow',n,o.p))}
+  });
+
+  // Round 4 phone check: crunch switch + the picks so far (fire F1+ more; Shadow = S3 hum, L2 edge release)
+  ready.then(()=>{
+    document.querySelectorAll('#crunch4 button').forEach(x=>x.onclick=async e=>{e.stopPropagation();await go();for(let i=0;i<20&&!(acrunch&&acrunch.node);i++)await wait(50);
+      setC(x.dataset.c4);document.querySelectorAll('#crunch4 button').forEach(y=>y.classList.toggle('on',y===x))});
+    const B=SPELL_BLEND.all,pk=document.getElementById('pick4');
+    const mk=(label,small,fn)=>{const x=document.createElement('button');x.textContent=label;const sm=document.createElement('small');sm.textContent=small;x.appendChild(sm);x.dataset.fn='1';
+      x.onclick=async e=>{e.stopPropagation();await go();x.classList.add('on');await fn();x.classList.remove('on')};pk.appendChild(x)};
+    const cast=async(school,rel,p)=>{sfxWind(school+'_r4',1.5,{tail:B.tail,swell:B.swell,swellT:B.swellT});await wait(1500);sfx(rel,{fade:B.fade,pitch:p||1});await wait(600)};
+    mk('Your fire pick','F1+ more, with the hum',()=>cast('fire','f3_more'));
+    mk('Your Shadow pick','S3 hum, then L2 edge',()=>cast('shadow','hollow_edge',0.75));
+    mk('Your arcane pick','A1 Shimmer, with the hum',async()=>{const W=WIND_SFX.arcane;WIND_SFX.arcane_r4=WIND_SFX.arcane_r4||{vol:W.vol*B.hum,rev:W.rev,layers:W.layers.map(L=>Object.assign({},L,{f1:L.f0,bp1:undefined,lp1:undefined,from:1}))};await cast('arcane','ar_shimmer')});
+    document.querySelector('#crunch4 [data-c4="soft"]').classList.add('on');
   });
   window.setC=n=>{cur=n;sfxCrunch(n);document.querySelectorAll('#crunch button').forEach(x=>x.classList.toggle('on',x.dataset.c===n))};
   document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.dataset.fn)return;await go();
