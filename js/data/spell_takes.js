@@ -162,3 +162,87 @@ const SPELL_SHADOW={
     {wave:'triangle',f0:392,f1:330,drop:0.22,dur:0.12,att:0.11,vol:0.1},
     {wave:'noise',bp:900,bp1:500,fdur:0.24,q:3,dur:0.12,att:0.12,vol:0.2,trem:[11,0.6]}]}
 };
+
+// ---- Round 4 (Dec 6, owner on round 3: F1a/F1b felt like a cop-out (too punchy), F1c too echoey like arcane: keep F1
+// Crackle and just give it more crackles; Shadow S3 Hollow pulse, a little lower and more ominous).
+const SPELL_FIRE3={
+  // F1+ more crackles: F1 with about twice the crackles (16), the same length.
+  more:{vol:0.9,rev:0.05,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:1400,q:0.7,dur:0.06,att:0.004,vol:0.35},
+    {wave:'noise',bp:3000,bp1:2000,fdur:0.30,q:0.9,dur:0.30,att:0.01,vol:0.12},
+    {wave:'impulse',fix:0.100,hit:0.0015,at:0.013,modes:[[3564,6,0.017,0.54],[6058,9,0.009,0.27]]},
+    {wave:'impulse',fix:0.137,hit:0.0015,at:0.027,modes:[[3263,5,0.012,0.30],[5547,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.174,hit:0.0015,at:0.028,modes:[[2083,8,0.014,0.28],[3541,9,0.009,0.14]]},
+    {wave:'impulse',fix:0.211,hit:0.0015,at:0.055,modes:[[2781,6,0.018,0.30],[4727,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.248,hit:0.0015,at:0.091,modes:[[2599,8,0.018,0.38],[4418,9,0.009,0.19]]},
+    {wave:'impulse',fix:0.285,hit:0.0015,at:0.136,modes:[[2413,5,0.018,0.34],[4102,9,0.009,0.17]]},
+    {wave:'impulse',fix:0.322,hit:0.0015,at:0.140,modes:[[2230,7,0.010,0.26],[3791,9,0.009,0.13]]},
+    {wave:'impulse',fix:0.359,hit:0.0015,at:0.152,modes:[[2726,5,0.020,0.23],[4634,9,0.009,0.12]]},
+    {wave:'impulse',fix:0.396,hit:0.0015,at:0.154,modes:[[2373,5,0.013,0.36],[4034,9,0.009,0.18]]},
+    {wave:'impulse',fix:0.433,hit:0.0015,at:0.168,modes:[[3454,8,0.022,0.19],[5871,9,0.009,0.10]]},
+    {wave:'impulse',fix:0.470,hit:0.0015,at:0.176,modes:[[2394,6,0.019,0.18],[4069,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.507,hit:0.0015,at:0.189,modes:[[2139,7,0.010,0.17],[3636,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.544,hit:0.0015,at:0.208,modes:[[2420,6,0.013,0.27],[4114,9,0.009,0.14]]},
+    {wave:'impulse',fix:0.581,hit:0.0015,at:0.238,modes:[[1802,8,0.012,0.14],[3063,9,0.009,0.07]]},
+    {wave:'impulse',fix:0.618,hit:0.0015,at:0.243,modes:[[2718,6,0.022,0.17],[4620,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.655,hit:0.0015,at:0.277,modes:[[3139,8,0.011,0.15],[5336,9,0.009,0.07]]},
+    {wave:'impulse',fix:0.80,hit:0.004,at:0.155,modes:[[613,4,0.03,0.3],[1042,5,0.02,0.18]]}]},
+  // F1 clumps: 16 crackles falling in little clumps (like real burning wood), two small pops.
+  clumps:{vol:0.88,rev:0.05,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:1400,q:0.7,dur:0.06,att:0.004,vol:0.35},
+    {wave:'noise',bp:3000,bp1:2000,fdur:0.32,q:0.9,dur:0.32,att:0.01,vol:0.12},
+    {wave:'impulse',fix:0.300,hit:0.0015,at:0.005,modes:[[2821,6,0.018,0.51],[4795,9,0.009,0.26]]},
+    {wave:'impulse',fix:0.337,hit:0.0015,at:0.006,modes:[[2214,6,0.019,0.34],[3763,9,0.009,0.17]]},
+    {wave:'impulse',fix:0.374,hit:0.0015,at:0.012,modes:[[1864,6,0.018,0.42],[3168,9,0.009,0.21]]},
+    {wave:'impulse',fix:0.411,hit:0.0015,at:0.013,modes:[[2392,5,0.015,0.36],[4066,9,0.009,0.18]]},
+    {wave:'impulse',fix:0.448,hit:0.0015,at:0.093,modes:[[1738,7,0.013,0.25],[2954,9,0.009,0.12]]},
+    {wave:'impulse',fix:0.485,hit:0.0015,at:0.095,modes:[[3120,8,0.014,0.28],[5304,9,0.009,0.14]]},
+    {wave:'impulse',fix:0.522,hit:0.0015,at:0.098,modes:[[1903,5,0.012,0.36],[3235,9,0.009,0.18]]},
+    {wave:'impulse',fix:0.559,hit:0.0015,at:0.113,modes:[[2602,5,0.013,0.33],[4423,9,0.009,0.17]]},
+    {wave:'impulse',fix:0.596,hit:0.0015,at:0.187,modes:[[3609,5,0.011,0.23],[6135,9,0.009,0.12]]},
+    {wave:'impulse',fix:0.633,hit:0.0015,at:0.198,modes:[[2446,5,0.012,0.22],[4158,9,0.009,0.11]]},
+    {wave:'impulse',fix:0.670,hit:0.0015,at:0.214,modes:[[2348,6,0.011,0.26],[3991,9,0.009,0.13]]},
+    {wave:'impulse',fix:0.707,hit:0.0015,at:0.228,modes:[[1818,7,0.018,0.22],[3090,9,0.009,0.11]]},
+    {wave:'impulse',fix:0.744,hit:0.0015,at:0.275,modes:[[3089,6,0.017,0.22],[5251,9,0.009,0.11]]},
+    {wave:'impulse',fix:0.781,hit:0.0015,at:0.278,modes:[[3624,7,0.018,0.19],[6160,9,0.009,0.10]]},
+    {wave:'impulse',fix:0.818,hit:0.0015,at:0.287,modes:[[3714,5,0.016,0.13],[6313,9,0.009,0.07]]},
+    {wave:'impulse',fix:0.855,hit:0.0015,at:0.291,modes:[[3180,5,0.011,0.14],[5406,9,0.009,0.07]]},
+    {wave:'impulse',fix:0.80,hit:0.004,at:0.197,modes:[[771,4,0.03,0.3],[1310,5,0.02,0.18]]},
+    {wave:'impulse',fix:0.85,hit:0.004,at:0.293,modes:[[771,4,0.03,0.3],[1310,5,0.02,0.18]]}]},
+  // F1 long: 20 crackles trailing on a bit longer (0.4 s), dying away.
+  long:{vol:0.83,rev:0.05,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:1400,q:0.7,dur:0.06,att:0.004,vol:0.35},
+    {wave:'noise',bp:3000,bp1:2000,fdur:0.42,q:0.9,dur:0.42,att:0.01,vol:0.12},
+    {wave:'impulse',fix:0.500,hit:0.0015,at:0.034,modes:[[2254,8,0.015,0.46],[3831,9,0.009,0.23]]},
+    {wave:'impulse',fix:0.537,hit:0.0015,at:0.148,modes:[[3244,5,0.014,0.29],[5514,9,0.009,0.14]]},
+    {wave:'impulse',fix:0.574,hit:0.0015,at:0.161,modes:[[1593,5,0.016,0.26],[2708,9,0.009,0.13]]},
+    {wave:'impulse',fix:0.611,hit:0.0015,at:0.175,modes:[[2751,7,0.021,0.45],[4676,9,0.009,0.23]]},
+    {wave:'impulse',fix:0.648,hit:0.0015,at:0.241,modes:[[2209,6,0.016,0.27],[3755,9,0.009,0.14]]},
+    {wave:'impulse',fix:0.685,hit:0.0015,at:0.245,modes:[[3058,8,0.016,0.30],[5198,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.722,hit:0.0015,at:0.256,modes:[[1931,7,0.012,0.29],[3282,9,0.009,0.14]]},
+    {wave:'impulse',fix:0.759,hit:0.0015,at:0.262,modes:[[2347,6,0.021,0.35],[3989,9,0.009,0.17]]},
+    {wave:'impulse',fix:0.796,hit:0.0015,at:0.269,modes:[[2245,7,0.013,0.30],[3816,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.833,hit:0.0015,at:0.288,modes:[[1696,5,0.019,0.24],[2883,9,0.009,0.12]]},
+    {wave:'impulse',fix:0.870,hit:0.0015,at:0.296,modes:[[3490,6,0.011,0.22],[5933,9,0.009,0.11]]},
+    {wave:'impulse',fix:0.907,hit:0.0015,at:0.306,modes:[[2436,8,0.015,0.30],[4141,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.944,hit:0.0015,at:0.332,modes:[[2543,8,0.014,0.25],[4323,9,0.009,0.12]]},
+    {wave:'impulse',fix:0.031,hit:0.0015,at:0.333,modes:[[3223,5,0.018,0.18],[5479,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.068,hit:0.0015,at:0.363,modes:[[2018,5,0.018,0.18],[3430,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.105,hit:0.0015,at:0.366,modes:[[2291,7,0.013,0.15],[3894,9,0.009,0.07]]},
+    {wave:'impulse',fix:0.142,hit:0.0015,at:0.370,modes:[[1709,5,0.015,0.12],[2905,9,0.009,0.06]]},
+    {wave:'impulse',fix:0.179,hit:0.0015,at:0.378,modes:[[2785,7,0.022,0.16],[4734,9,0.009,0.08]]},
+    {wave:'impulse',fix:0.216,hit:0.0015,at:0.384,modes:[[2905,8,0.013,0.11],[4938,9,0.009,0.06]]},
+    {wave:'impulse',fix:0.253,hit:0.0015,at:0.417,modes:[[2971,5,0.012,0.14],[5050,9,0.009,0.07]]},
+    {wave:'impulse',fix:0.80,hit:0.004,at:0.151,modes:[[653,4,0.03,0.3],[1110,5,0.02,0.18]]},
+    {wave:'impulse',fix:0.85,hit:0.004,at:0.308,modes:[[706,4,0.03,0.3],[1200,5,0.02,0.18]]}]}
+};
+// Shadow S3 lower: the same Hollow pulse played lower (pitch multiplier) and a little slower to swell; p = pitch.
+const SPELL_SHADOW_LOW={s3:{p:1},low1:{p:0.85},low2:{p:0.75},low3:{p:0.67},edge:{p:0.75,n:'hollow_edge'}};
+// Phones play little below ~250 Hz, and low2/low3 sit right there, so 'edge' is low2 with a faint copy an octave up
+// that keeps it audible on a phone speaker without making it brighter on headphones.
+const SPELL_SHADOW_EDGE={vol:0.19,rev:0.12,max:3,gap:0.05,jit:0.04,echo:[0.11,0.25,0.2],layers:[
+    {wave:'sine',f0:392,f1:330,drop:0.22,dur:0.12,att:0.11,vol:0.35,vib:[5,15]},
+    {wave:'sine',f0:466,f1:392,drop:0.22,dur:0.12,att:0.11,vol:0.25,vib:[6,15]},
+    {wave:'triangle',f0:392,f1:330,drop:0.22,dur:0.12,att:0.11,vol:0.1},
+    {wave:'triangle',f0:784,f1:660,drop:0.22,dur:0.12,att:0.11,vol:0.06,detune:8},
+    {wave:'noise',bp:900,bp1:500,fdur:0.24,q:3,dur:0.12,att:0.12,vol:0.2,trem:[11,0.6]}]};

@@ -29,8 +29,23 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
 <div class="band">
+<p class="tag">Sound chat · spell sounds, round 4 · Dec 6</p>
+<h1>Spell sounds: more crackle, lower Shadow</h1>
+<p><b>Your notes:</b> keep F1 Crackle, just with more crackles (no punch, burst or echo). Shadow is S3 Hollow pulse, a bit lower and more ominous. Everything is at the same felt loudness. Every button with "cast" plays a 1.5 s cast with the smoothed hum first.</p>
+
+<h2>1 · Fire: F1 with more crackles</h2>
+<p class="note">F1 from round 2 first, then three cracklier versions. "vs A1" = that fire, then the arcane Shimmer.</p>
+<div class="board" id="fire4" style="grid-template-columns:repeat(3,1fr)"></div>
+<div class="ask">Which fire: F1+ more, F1 clumps or F1 long? Or still F1?</div>
+
+<h2>2 · Shadow: S3, lower</h2>
+<p class="note">S3 from round 3, then three steps lower. Phone speakers barely play the lowest notes, so <b>L2 edge</b> is L2 with a faint higher copy on top, to keep it audible on a phone. Try these on your phone too.</p>
+<div class="board" id="shadow4" style="grid-template-columns:repeat(2,1fr)"></div>
+<div class="ask">Which Shadow: S3, L1, L2, L3 or L2 edge? Can you still hear the low ones on your phone?</div>
+
+<details><summary><b>Earlier: spell sounds, round 3 (punch and burst out, ignite too echoey; S3 picked)</b></summary>
 <p class="tag">Sound chat · spell sounds, round 3 · Dec 6</p>
-<h1>Spell sounds: punchier fire, softer Shadow</h1>
+<h2>Spell sounds: punchier fire, softer Shadow</h2>
 <p><b>Locked in from round 2:</b> way 4 (all three) for getting from the hum to the spell, the evened-out levels, and <b>A1 Shimmer</b> for arcane. This round is only the two you wanted more from. Every take is at the same felt loudness, so the punch comes from the sound's shape, not from turning it up. Once these are picked, it all goes into the game together.</p>
 
 <h2>1 · Fire with more punch</h2>
@@ -43,6 +58,7 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 <div class="board" id="shadow3" style="grid-template-columns:repeat(2,1fr)"></div>
 <div class="ask">Which Shadow: S1, S2 or S3? Still sticking out?</div>
 
+</details>
 <details><summary><b>Earlier: spell sounds, round 2 (you picked way 4 and A1)</b></summary>
 <p class="tag">Sound chat · spell sounds, round 2 · Dec 6</p>
 <h2>Spell sounds: take C, smoothed</h2>
@@ -362,6 +378,25 @@ var ITEMS={o:{rar:'orb'},k:{rar:'key'},w:{rar:'rare',slot:'weapon'}};var cur='so
     for(const [n,l,d] of [['rel_shadow','Today\'s Shadow','two buzzy tones, evened'],['sh_smooth','S1 · Smooth vwoom','same shape, soft tones, no buzz'],
       ['sh_breath','S2 · Dark breath','a ghostly breath falling over a low hum'],['sh_hollow','S3 · Hollow pulse','two low tones swell in, whisper under']]){
       mk(sh,l,d,async()=>{sfx(n);await wait(600)});mk(sh,l.split(' ·')[0].replace("Today's Shadow",'Today')+' · cast','with the hum',()=>cast('shadow',n))}
+  });
+
+  // Round 4 (Dec 6): cracklier F1 (SPELL_FIRE3), lower S3 (SPELL_SHADOW_LOW, SPELL_SHADOW_EDGE).
+  ready.then(()=>{
+    for(const k in SPELL_FIRE3)SOUNDS['f3_'+k]=SPELL_FIRE3[k];SOUNDS.hollow_edge=SPELL_SHADOW_EDGE;SOUNDS.sh_hollow=SOUNDS.sh_hollow||SPELL_SHADOW.hollow;
+    if(!SOUNDS.f_crackle)SOUNDS.f_crackle=SPELL_FIRE.crackle;if(!SOUNDS.ar_shimmer)SOUNDS.ar_shimmer=SPELL_ARCANE.shimmer;
+    for(const k of ['fire','shadow']){const W=WIND_SFX[k];WIND_SFX[k+'_r4']={vol:W.vol*SPELL_BLEND.all.hum,rev:W.rev,layers:W.layers.map(L=>Object.assign({},L,{f1:L.f0,bp1:undefined,lp1:undefined,from:1}))}}
+    const B=SPELL_BLEND.all;
+    const cast=async(school,rel,p)=>{sfxWind(school+'_r4',1.5,{tail:B.tail,swell:B.swell,swellT:B.swellT,p:p||1});await wait(1500);sfx(rel,{fade:B.fade,pitch:p||1});await wait(600)};
+    const mk=(par,label,small,fn)=>{const x=document.createElement('button');x.textContent=label;const sm=document.createElement('small');sm.textContent=small;x.appendChild(sm);x.dataset.fn='1';
+      x.onclick=async e=>{e.stopPropagation();await go();x.classList.add('on');await fn();x.classList.remove('on')};par.appendChild(x)};
+    const fi=document.getElementById('fire4'),sh=document.getElementById('shadow4');
+    for(const [n,l,d] of [['f_crackle','F1','round 2: 9 crackles'],['f3_more','F1+ more','about twice the crackles'],
+      ['f3_clumps','F1 clumps','crackles in little clumps, like burning wood'],['f3_long','F1 long','more crackles, trailing off a bit longer']]){
+      mk(fi,l,d,async()=>{sfx(n);await wait(600)});mk(fi,l+' · cast','with the hum',()=>cast('fire',n));
+      mk(fi,l+' vs A1','fire, then arcane',async()=>{sfx(n);await wait(700);sfx('ar_shimmer');await wait(600)})}
+    const SL={s3:['S3','round 3'],low1:['L1','a little lower'],low2:['L2','lower'],low3:['L3','lowest'],edge:['L2 edge','L2 + a faint copy up high for phones']};
+    for(const k in SPELL_SHADOW_LOW){const o=SPELL_SHADOW_LOW[k],n=o.n||'sh_hollow';
+      mk(sh,SL[k][0],SL[k][1],async()=>{sfx(n,{pitch:o.p});await wait(700)});mk(sh,SL[k][0]+' · cast','with the hum',()=>cast('shadow',n,o.p))}
   });
   window.setC=n=>{cur=n;sfxCrunch(n);document.querySelectorAll('#crunch button').forEach(x=>x.classList.toggle('on',x.dataset.c===n))};
   document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.dataset.fn)return;await go();
