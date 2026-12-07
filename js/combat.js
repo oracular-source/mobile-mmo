@@ -403,7 +403,7 @@ function soulDrop(){
   player.xp-=lost;soul.list.push(s);
   const first=!soul.told;soul.told=1;saveSoul();save();
   if(first){if(tip)tip.textContent=SOUL_TIP;log(SOUL_TIP,'#b0d8ff','main')}
-  log('Your soul stays where you fell, holding '+lost+' experience. Walk back and touch it to get it back.','#b0d8ff','main');
+  log('Your soul stays where you fell, holding '+s.xp+' experience'+(s.xp>lost?' ('+lost+' from this death, '+(s.xp-lost)+' from your oldest soul)':'')+'. Walk back and touch it to get it back.','#b0d8ff','main');
   const n=soul.list.length;if(n>1)log('You have '+n+' souls waiting. Each one keeps its own experience.','#b0d8ff');
   netSoul(null,null,s);
   return 'Your soul stays where you fell (−'+lost+' XP). Touch it to get it back.'+(n>1?' Souls waiting: '+n+'.':'');

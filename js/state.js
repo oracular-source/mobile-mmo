@@ -81,6 +81,10 @@ const saveLoot=()=>store.set(KEY('loot'),lootMem);
 const soul=(function(){const d={list:[],told:0,fx:[]};try{const v=store.get(KEY('soul'),null);
   if(v&&Array.isArray(v.list)){d.told=v.told?1:0;d.list=v.list.filter(q=>q&&typeof q.z==='string'&&isFinite(q.x)&&isFinite(q.y)&&q.xp>0).map(q=>({z:q.z,x:+q.x,y:+q.y,xp:q.xp|0}))}}catch(e){}return d})();
 const saveSoul=()=>{if(soul.list.length||soul.told)store.set(KEY('soul'),{list:soul.list.map(q=>({z:q.z,x:q.x,y:q.y,xp:q.xp})),told:soul.told});else store.del(KEY('soul'))};
+// A level jump (?level=N, dev Level +/-) sets XP to 0, so souls from the old progress must go too: they hold XP sized
+// for the level they fell at. Bug (owner, Dec 6): a level-8 soul (773 XP) outlived a reload with ?level=7 and paid back
+// level-8 XP at level 7, where a soul holds ~485.
+const soulForget=()=>{if(!soul.list.length)return;soul.list=[];saveSoul()};
 const spellMult=()=>1+stat('int')*STATS.int*(C.intX||1); // INT: spell damage and healing per point (stats pass: WIS's share moved to mana regen). intX: a class whose INT counts extra (Shaman)
 const petMult=()=>1+stat('int')*STATS.pet;              // INT: +3% pet damage per point, same as spells (v0.209; was 2%)
 // Pink tricks (v0.121): the trick an item does in your hands (weapons by class, named items for everyone), and the ones you're wearing.
@@ -166,7 +170,7 @@ const player={buffs:{},bval:{},songs:[],songNext:0,cds:{},x:3.5*T,y:15*T+8,tx:nu
 const PROGKEY=CLS==='druid'?'ashfen-druid':'ashfen-prog-'+CLS;
 const prog=store.get(PROGKEY,null);if(prog&&prog.v===2&&prog.lvl){player.lvl=Math.min(TEST_MAX,prog.lvl|0);player.xp=prog.xp|0;}
 // Test shortcut: open the game with ?level=7 in the address to jump to that level (1-15; XP still stops at the cap). Prototype only.
-(function(){const m=/[?&]level=(\d+)/.exec(location.search);if(m){player.lvl=Math.max(1,Math.min(TEST_MAX,+m[1]));player.xp=0;store.set(PROGKEY,{v:2,lvl:player.lvl,xp:0});}})();
+(function(){const m=/[?&]level=(\d+)/.exec(location.search);if(m){player.lvl=Math.max(1,Math.min(TEST_MAX,+m[1]));player.xp=0;store.set(PROGKEY,{v:2,lvl:player.lvl,xp:0});soulForget();}})();
 player.hp=maxHP(player.lvl);player.mp=maxMP(player.lvl);
 const save=()=>store.set(PROGKEY,{v:2,lvl:player.lvl,xp:player.xp});
 syncBar(); // now that the level is known
