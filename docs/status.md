@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.339** (Dec 6, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.340** (Dec 6, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -13,13 +13,14 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
-| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | v0.336 **groups get tougher monsters, not more** (owner Dec 6: +80% health/+10% damage per extra player; extras only for packs from 3 players; boss adds and risen dead fixed at the solo count). v0.334 bug batch (adds chase the boss's fighter, souls on level jump, Phantasm vs casts, Mez toggle, pets on mezzed mobs, Break charm, finale carpet, risen cap). v0.339 monsters need line of sight to notice you. **Next:** small UI (P1.7, P1.8, P2.6). **Waiting on owner:** 2-player test of both, does the soul bug come back without level jumps, timed climb. |
+| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | Dec 6 run done: v0.334 bug batch, v0.336 groups get tougher monsters not more, v0.339 line of sight for aggro, v0.340 solid target ring + ally ring, "When my target dies" setting (replaces 1st hit). **Waiting on owner:** enemy health bars (none exist today: add them with a toggle?), 2-player test of v0.334/v0.336, soul bug without level jumps, timed climb. **Next when Desk sends cards:** aggro range by level, mana pass, Wolfwood/Chapel packs + XP, skill pace (decided by Desk), then P4 Bard kite bot. |
 | **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | v0.333 **W3 fixed: monsters really turn front/back now** (the pictures file was never loaded since v0.302, so nothing turned live; now loaded + a check that catches unlisted game files). **Owner to check:** 1 question on the Art lane showcase + phone. **Next:** W2 (full art mirror) only if the weapon hand-swap bugs him after playing; later love pass: diagonals for everything + living-world pass (backlog). |
 | **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | v0.336 **M1 map fixes** (road border matched, crypt↔Wolfwood exits wide, shrine off the arrival line, owl on a branch) + **Malrec 0e draft** (raised empty sleeve, floating 2-px-longer staff, eye summons left/right, lantern on the floor while he prays). **Owner to check:** 9 questions on the Art 2 lane showcase (incl. was the shrine the "altar"). **Next:** owner's notes on 0e, then secondary motion, pet spacing, crypt bats. |
 | **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | **Spell sounds round 4** on the Sound showcase. Locked: smoothed hum (way 4), evened levels, arcane A1 Shimmer, Shadow = S3 Hollow pulse. Up for picking: 3 cracklier versions of fire F1, and how low S3 goes. **Waiting on owner:** those two picks, then it all goes into the game at once; then the ambience soundboard. |
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Dec 6, owner: bugs first.** Board reordered: **Code** works bugs → tuning → small UI (order block at the top of its list; P4 Bard waits); **Art 2** takes the 4 map fixes (new card M1, first); **Art 1** starts with W3 (beetle front/back rule); **Sound** carries on (spell soundboard, then ambience). **Desk now:** skill pace (deliberating with the owner), mana pass, aggro range by level, Wolfwood/Chapel packs + Chapel XP: math first, a Code card for each once he picks. **Waiting for his playtest:** two-phone jump test, timed climb, borders walk, wizard's lines. **Back burner:** loot after the death + no boss chests; the watching eye story. |
 
 ## Last shipped (Nov 28–30)
+- v0.340 Code: solid target ring + sky-blue ally ring; "When my target dies" setting replaces 1st hit
 - v0.339 Code: monsters need line of sight to notice you (no aggro through walls)
 - Sound Dec 6: spell sounds round 4: cracklier fire, lower Shadow S3 (no game change)
 - v0.336 Art 2: Zone 1 map fixes (M1) + Malrec 0e draft: floating staff, raised empty sleeve, eye summons, lantern on the floor
