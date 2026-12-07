@@ -4,6 +4,7 @@
   python3 tools/climb.py                      every class, with gear and without, 1 run each -> out/climb.json
   python3 tools/climb.py --only druid,wizard  just these
   python3 tools/climb.py --seeds 2 --nogear-off   more runs; skip the naked comparison
+  python3 tools/climb.py --only bard --bard-kite  the Bard kites whole packs in open ground (P4; --kite-cap N mobs a pull)
 
 Why: to time Zone 1 (with items on) and size Zone 2 and the mount around it. The sim itself is runClimb in js/sim.js.
 Runs classes in parallel, one browser page each (--jobs, default 2).
@@ -21,6 +22,8 @@ ap.add_argument('--seeds', type=int, default=1)
 ap.add_argument('--jobs', type=int, default=2)
 ap.add_argument('--nogear-off', action='store_true')
 ap.add_argument('--forks', default='', help="level-10+ choices: '' none, a or b on every fork, or 'each' (each choice alone, the rest unpicked)")
+ap.add_argument('--bard-kite', action='store_true', help="P4: the Bard kites whole packs (Song of Travel + Dirge) in open ground")
+ap.add_argument('--kite-cap', type=int, default=8, help='with --bard-kite: most mobs in one pull')
 ap.add_argument('--chrome', default='/usr/bin/google-chrome')
 ap.add_argument('--out', default=os.path.join(ROOT, 'out', 'climb.json'))
 a = ap.parse_args()
@@ -37,7 +40,7 @@ def one(job):
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto(url + 'index.html?debug'); pg.wait_for_function('window.__game')
         t = time.time()
-        r = pg.evaluate('o=>__game.runClimb(o)', {'seeds': a.seeds, 'gear': gear, 'forks': forks or None})
+        r = pg.evaluate('o=>__game.runClimb(o)', {'seeds': a.seeds, 'gear': gear, 'forks': forks or None, 'bardKite': a.bard_kite, 'kiteCap': a.kite_cap})
         b.close()
     r = r or {'cls': cls, 'runs': []}
     r['gearOn'] = gear; r['secs'] = round(time.time() - t); r['errors'] = errs[:5]

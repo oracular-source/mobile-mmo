@@ -610,10 +610,12 @@ const BOTS={
   },
   bard:{
     // Before the pull: Mending + Dirge (levels 2-5), Chant of Blades + Discord (level 6+). Level 1: Mending only.
-    prep(){const want=player.lvl>=6?['chant','discord']:player.lvl>=2?['smend','dirge']:['smend'];
+    prep(){const want=simBardKite&&B.knows('travel')?['travel','dirge']:player.lvl>=6?['chant','discord']:player.lvl>=2?['smend','dirge']:['smend']; // kite mode walks in already fast
       for(const id of want){if(!songOn(id)){if(B.can(id))B.use(id);return false}}return true},
     think(st){
       if(player.cast)return;
+      // "Kite the route" (P4, opt-in: simBardKite): a pack of melee chasers gets dragged around inside Dirge instead.
+      if(simBardKite&&B.knows('travel')){const f=B.fighting();if(f.length>=2&&f.every(kiteable)){this.kite(st,f);return}}
       let t=B.target();if(!t)return;
       const fight=B.fighting(),on=B.onMe();
       // Never pick a sleeper while something is awake (Nov 28): when the target dies, the next mob in the list may be one
@@ -645,9 +647,54 @@ const BOTS={
       if(t.state==='chase'&&dist(player,t)>16+pad(t)&&!(t.stun>0)&&!(t.mez>0))B.stop();else B.near(t,14);
       if(dist(player,t)>18+pad(t))return;
       if(B.can('slash'))B.use('slash',t);
+    },
+    // Kite the route (P4, owner's tips Dec 2): Song of Travel + Dirge, the whole pack chasing. Stay just outside every
+    // chaser's reach but inside Dirge's radius; drift one way around open ground and weave in quick zig-zags so the
+    // chasers cut the corners and bunch into one clump that every pulse hits. Speed is spent on keeping them close.
+    kite(st,fight){
+      const R=(ABI.dirge&&ABI.dirge.radius)||32;
+      // Songs: Travel always; Dirge, swapped for Mending while hurt (stop Dirge first: a third song would drop Travel).
+      const hurt=B.hp()<0.45||(songOn('smend')&&B.hp()<0.85);
+      if(!songOn('travel')){if(B.can('travel'))B.use('travel')}
+      else if(hurt&&B.knows('smend')){if(songOn('dirge'))B.use('dirge');else if(!songOn('smend')&&B.can('smend'))B.use('smend')}
+      else{if(songOn('smend'))B.use('smend');else if(!songOn('dirge')&&B.can('dirge'))B.use('dirge')}
+      const chase=fight.filter(m=>!(m.mez>0)),near=chase.map(m=>({m:m,d:dist(m,player),r:reachOf(m)}));
+      if(!near.length)return;
+      near.sort((a,b)=>a.d-b.d);const c=near[0],far=near[near.length-1];
+      // Crescendo (level 11) with Travel + Dirge playing and 3+ in the Dirge: one big hit plus 6 s of sprint (Travel's finale)
+      // to cover playing both songs again.
+      if(songOn('travel')&&songOn('dirge')&&near.filter(o=>o.d<=R).length>=3&&B.hp()>0.5&&B.can('crescendo')){B.use('crescendo');return}
+      // Tag with Slash whatever stands in reach of the blade (it's in reach of you too, so only while safe-ish).
+      const tag=near.find(o=>o.d<=18+pad(o.m));if(tag&&B.hp()>0.5&&B.can('slash')){B.use('slash',tag.m)}
+      // Movement. Drift: orbit the open ground (the arena's centre here) one way; zig-zag across the drift every ~0.6 s.
+      st.kt=(st.kt||0)+SIM_DT;if(!st.kdir)st.kdir=rng()<0.5?1:-1;
+      const cx0=ARENA.w*T/2,cy0=ARENA.h*T/2;let rx=player.x-cx0,ry=player.y-cy0;const rd=Math.hypot(rx,ry)||1;rx/=rd;ry/=rd;
+      let ox=-ry*st.kdir,oy=rx*st.kdir;const orbit=Math.min(cx0,cy0)-70; // keep a lap of ground between you and the walls
+      const pull=Math.max(-0.6,Math.min(0.6,(orbit-rd)/40));ox+=rx*pull;oy+=ry*pull;
+      const zig=Math.sin(st.kt*Math.PI/0.6)>0?0.7:-0.7;let dx=ox+(-oy)*zig,dy=oy+ox*zig;
+      // Away from anyone about to be in reach (weighted by how close); the drift only bends it.
+      let ax=0,ay=0;near.forEach(o=>{const gap=o.d-(o.r+2);if(gap<3){const k=(3-gap)/3,dd=o.d||1;ax+=(player.x-o.m.x)/dd*k;ay+=(player.y-o.m.y)/dd*k}});
+      if(ax||ay){dx+=ax*2.5;dy+=ay*2.5}
+      // Too far ahead (nearest well out of reach and the back of the pack outside the Dirge): stand a moment and let them close.
+      else if(c.d>c.r+6&&far.d>R-6){player.tx=null;return}
+      const dd=Math.hypot(dx,dy)||1;dx/=dd;dy/=dd;
+      // Pick the step: of 16 headings, the one closest to the wish that has clear ground ahead and doesn't walk into a
+      // chaser's reach (pinned against a wall, the old flip-around walked straight back into the pack).
+      const clear=(ux,uy)=>{for(let k=6;k<=30;k+=6)if(blocked(player.x+ux*k,player.y+uy*k))return false;return true};
+      let best=null,bs=-1e9;
+      for(let i=0;i<16;i++){const a=i*Math.PI/8,ux=Math.cos(a),uy=Math.sin(a);if(!clear(ux,uy))continue;
+        let sc=ux*dx+uy*dy;near.forEach(o=>{const nx=player.x+ux*10,ny=player.y+uy*10,g=Math.hypot(o.m.x-nx,o.m.y-ny)-(o.r+2);if(g<3)sc-=(3-g)*0.5});
+        if(sc>bs){bs=sc;best=[ux,uy]}}
+      if(!best)best=[dx,dy];
+      if(best[0]*ox+best[1]*oy<-0.5)st.kdir=-st.kdir; // forced back the way we came: loop the other way round
+      player.sit=false;player.tx=player.x+best[0]*20;player.ty=player.y+best[1]*20;
     }
   }
 };
+// P4 kite mode: off by default (the check baseline plays the old one-at-a-time Bard). runClimb({bardKite:true}) turns it on.
+let simBardKite=false;
+// A mob the Bard can drag around: melee only, slower than him, no casts, heals, songs or blinks, not a boss or named.
+const kiteable=m=>{const d=m.def||m;return !d.boss&&!d.named&&!d.end&&!d.cast&&!d.heal&&!d.chant&&!d.blink&&!d.burn&&((m.spd||d.spd)<39)};
 
 /* ---------- One fight ---------- */
 function resetPlayer(L){
@@ -901,6 +948,10 @@ const CLIMB_AREAS=['crossroads','rat_tunnel','graveyard','crypt','wolfwood','cha
 const CLIMB_DUNGEON_LV=14;   // the monastery's mobs are 14-15
 const CLIMB_HOURS=30;        // give up here
 const CLIMB_KEY={rat_tunnel:'severed_paw',crypt:'crown_shard'};
+// P4 kite mode: where the Bard has room to loop a pack (open ground; the tunnel and crypt are corridors, the chapel's camps
+// have casters anyway), and the most mobs he gathers into one pull.
+const KITE_GROUND=['crossroads','graveyard','wolfwood','chapel'];
+let KITE_CAP=8; // runClimb({kiteCap}) changes it
 // What a sensible player would call an upgrade: the stats that matter to the class, a little extra for a pink's trick.
 function gearScore(id,l){const it=ITEMS[id];if(!it)return 0;const cas=!!C.caster;
   return ((it.ac||0)*0.5+(it.sta||0)+(it.str||0)*(cas?0.3:1.3)+(it.dex||0)*0.8+(it.int||0)*(cas?1.3:0.3)+(it.wis||0)*(C.mana?(cas?1:0.5):0))*ilvMul(l)+(it.rar==='named'?2:0)} // l: item level (v0.214)
@@ -954,6 +1005,14 @@ function climbGroups(A){const by={},order=[],named=A.named.map(n=>n.sp);
 function climbArea(st,id,lap){
   const A=buildArea(id),zone=ZONE_OF[id],named=A.named.map(n=>n.sp),t0=st.time,L0=st.L,k0=st.kills;let px=null,py=null,visited=false;
   const keyHad=CLIMB_KEY[id]?(st.keys[CLIMB_KEY[id]]||0):0;
+  const kiteOn=simBardKite&&CLS==='bard'&&KITE_GROUND.indexOf(id)>=0&&ABI.travel&&st.L>=ABI.travel.lvl,pack=[];
+  // One pull of every collected camp: all their mobs at once (two tries, as any fight); lost twice, each camp waits a level.
+  const flush=()=>{if(!pack.length)return;const types=[],lvs=[];pack.forEach(p=>p.g.forEach((sp,i)=>{types.push(sp.type);lvs.push(p.lvs[i])}));
+    st.kitePulls=(st.kitePulls||0)+1;st.kiteMobs=(st.kiteMobs||0)+types.length;
+    let won=false;for(let tries=0;tries<2&&!won;tries++)won=climbFight(st,types,lvs,zone,false).win;
+    if(won&&A.rare){seedRng(st.seed*13+st.kills);if(rng()<RARE_CHANCE*types.length){st.rares++;climbFight(st,[A.rare.sp.type],[A.rare.sp.lv[1]],zone,false)}}
+    if(!won)pack.forEach(p=>st.lostG[p.gk]=st.L);pack.length=0};
+  const f0=st.fightT,d0=st.deaths,kp0=st.kitePulls||0;
   climbGroups(A).forEach((g,gi)=>{
     seedRng(st.seed*7919+st.fights*31+st.kills*17+1);
     const lvs=g.map(sp=>sp.lv[0]+Math.floor(rng()*(sp.lv[1]-sp.lv[0]+1))),top=Math.max.apply(null,lvs),isN=g.some(sp=>named.indexOf(sp)>=0);
@@ -964,13 +1023,16 @@ function climbArea(st,id,lap){
     const gk=id+':'+gi;if(!isN&&st.lostG[gk]>=st.L)return; // v0.155: a camp that beat you twice is skipped until you level, as a player would
     if(!visited){visited=true;st.time+=PACE_HOP;climbChest(st,A)}
     if(px!==null)st.time+=Math.hypot(g[0].x-px,g[0].y-py)*1.4/PSPEED;px=g[0].x;py=g[0].y;
+    // P4 kite mode: in open ground, collect camps of kiteable mobs (none above your level + 1) into one big pull.
+    if(kiteOn&&!isN&&top<=st.L+1&&g.every(sp=>kiteable(TYPES[sp.type]))){pack.push({g:g,lvs:lvs,gk:gk});if(pack.reduce((n,p)=>n+p.g.length,0)>=KITE_CAP)flush();return}
     for(let tries=0;tries<2;tries++){const r=climbFight(st,g.map(sp=>sp.type),lvs,zone,false);
       if(r.win){if(isN){const ty=g.find(sp=>named.indexOf(sp)>=0).type;st.namedSeen[ty]=1;if(!st.namedAt[ty])st.namedAt[ty]={lvl:st.L,min:Math.round(st.time/60)}}
         // a rare: 1 spawn in 100 in an area that has one
         if(A.rare&&!isN){seedRng(st.seed*13+st.kills);if(rng()<RARE_CHANCE*g.length){st.rares++;climbFight(st,[A.rare.sp.type],[A.rare.sp.lv[1]],zone,false)}}
         return}}
     if(isN)st.lost[g.find(sp=>named.indexOf(sp)>=0).type]=st.L;else st.lostG[gk]=st.L});
-  if(visited)st.areaLog.push({lap:lap,area:A.name,from:L0,to:st.L,min:(st.time-t0)/60,kills:st.kills-k0});
+  flush();
+  if(visited)st.areaLog.push({lap:lap,area:A.name,from:L0,to:st.L,min:(st.time-t0)/60,fightMin:(st.fightT-f0)/60,kills:st.kills-k0,deaths:st.deaths-d0,kitePulls:(st.kitePulls||0)-kp0});
 }
 // One run of Dungeon 1 at your level, nearest camp next (as dungeonPace), with loot. True if Malrec fell.
 function climbDungeon(st){const t0=st.time,L0=st.L,k0=st.kills;let malrec=false;
@@ -999,15 +1061,16 @@ function climbRun(seed,gear){
   const worn={};Object.keys(inv.equip).forEach(sl=>worn[sl]={id:inv.equip[sl],name:ITEMS[inv.equip[sl]].name,rar:ITEMS[inv.equip[sl]].rar,ench:inv.ench[sl]||0});
   const named={};Object.keys(st.namedAt).forEach(k=>named[TYPES[k].name]=st.namedAt[k]);
   return{seed:seed,gear:st.gear,malrec:done,stuck:stuck,laps:lap,hours:st.time/3600,fightH:st.fightT/3600,restH:st.restT/3600,lvl:st.L,deaths:st.deaths,fights:st.fights,kills:st.kills,
-    copper:Math.round(st.copper),spent:Math.round(st.spent),enchants:st.enchants,chests:st.chests,rares:st.rares,drops:st.drops,src:st.src,good:st.good,equips:st.equips,worn:worn,named:named,
+    kitePulls:st.kitePulls||0,kiteMobs:st.kiteMobs||0,copper:Math.round(st.copper),spent:Math.round(st.spent),enchants:st.enchants,chests:st.chests,rares:st.rares,drops:st.drops,src:st.src,good:st.good,equips:st.equips,worn:worn,named:named,
     levels:st.levels,areas:st.areaLog,dungeons:st.dungeons,stats:{ac:stat('ac'),sta:stat('sta'),str:stat('str'),int:stat('int'),wis:stat('wis')}};
 }
 // Runs the climb for your class. Headless only (it takes minutes): __game.runClimb({seeds:1,gear:true}).
 // opts.forks (v0.162): which level-10+ choices the bot has picked, e.g. {10:'a',12:'b'}; 'a' or 'b' picks that side everywhere.
 // Left out, the climb uses whatever this browser has saved (none on a fresh one).
 function runClimb(opts){opts=opts||{};if(simState.busy||!BOTS[CLS])return null;const keep=simBegin(),runs=[],oldForks=forkPick;
+  simBardKite=!!opts.bardKite;KITE_CAP=opts.kiteCap||8;
   if(opts.forks){forkPick=typeof opts.forks==='string'?Object.fromEntries(MYFORKS.map(f=>[f.lvl,opts.forks])):opts.forks}
-  try{for(let i=0;i<(opts.seeds||1);i++)runs.push(climbRun((opts.seed0||1)+i,opts.gear))}finally{simState.climb=null;forkPick=oldForks;simEnd(keep);applyForks()}
+  try{for(let i=0;i<(opts.seeds||1);i++)runs.push(climbRun((opts.seed0||1)+i,opts.gear))}finally{simState.climb=null;simBardKite=false;forkPick=oldForks;simEnd(keep);applyForks()}
   return{cls:CLS,name:C.name,caster:!!C.caster,forks:opts.forks||null,runs:runs}}
 
 // Pace results for the DEV panel: level after the first lap, time to level 8, deaths, and when each named first fell.

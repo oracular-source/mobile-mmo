@@ -436,6 +436,32 @@ New rules this batch needs:
 **Getting around:** Song of Travel between fights.
 **Between fights:** sit with Song of Mending playing until health and mana are about 80%.
 
+#### Kite the route (P4, Dec 7; owner's tips Dec 2). Sim option, not the default bot
+How a good Bard actually levels: drag whole packs around in Dirge. In the sim it's `runClimb({bardKite:true})` /
+`python3 tools/climb.py --only bard --bard-kite` (`--kite-cap N`, default 8 mobs a pull). The default bot above stays
+the check baseline.
+- **When:** from level 5 (Song of Travel), in open ground (crossroads, graveyard, Wolfwood, chapel; never the rat tunnel
+  or the crypt: corridors), against **kiteable** mobs only: melee, slower than you in a fight (under 39; you run 34 x 1.35
+  = 46), no casters, healers, chanters, blinkers or fire rings, no named or bosses, none above your level + 1.
+- **Pull:** play Song of Travel + Dirge before you go; walk through the camps and gather them, up to about 8 mobs.
+- **Kite:** keep the nearest chaser just outside its reach (its reach + 2) and the back of the pack inside Dirge (32).
+  Drift one way around the open ground and weave in quick zig-zags across the drift (about every 0.6 s): the chasers cut
+  the corners and bunch into one clump. Too far ahead (nearest well out of reach, the back outside Dirge): stand a moment
+  and let them close. Spend the speed on keeping them close, not on distance. Never run toward a wall or an exit; if
+  you're pinned, take the clear heading that doesn't walk into anyone's reach and loop the other way.
+- **Tag:** Slash whatever is in blade reach while health is above half.
+- **Hurt (below 45%):** stop Dirge, play Song of Mending (keep Travel: a third song would drop the oldest); back to
+  Dirge at 85%.
+- **Level 11:** with Travel + Dirge playing and 3+ mobs in the Dirge, Crescendo (big Dirge hit + 6 s sprint from
+  Travel's finale), then play both songs again.
+- **Fall back to the normal playbook** for bosses and named, packs with a caster or anything fast, a single mob, and
+  before level 5.
+- **Sim result (Dec 7, gear on, seeds 1-2):** Malrec in 4.0 / 3.9 h vs 5.6 / 5.5 h with the default bot; 20-21 deaths vs
+  44-51, none while kiting (all in the chapel and Dungeon 1, played by the normal bot). Graveyard ~12.8 kills per fight-minute
+  (default 7.5), Wolfwood ~11 (default 7). Arena tests: 12 even-level wolves or 12 corpses die with almost no damage taken.
+  Caveat: the sim kites in the open testing arena (no trees, graves or other camps joining in), so it's a best case for
+  open ground.
+
 ### Settled for batch 2 (Nov 17)
 - Magician gets Earth (level 1) and Fire (level 2) now; Air and Water come at later levels (past 8). Burnout and Flame Shield fill levels 4 and 6.
 - Monk's Feign Death comes at level 3, so new players learn to fight first. Mend moves to level 1.
