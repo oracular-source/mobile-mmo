@@ -29,8 +29,23 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
 <div class="band">
+<p class="tag">Sound chat · spell sounds, round 3 · Dec 6</p>
+<h1>Spell sounds: punchier fire, softer Shadow</h1>
+<p><b>Locked in from round 2:</b> way 4 (all three) for getting from the hum to the spell, the evened-out levels, and <b>A1 Shimmer</b> for arcane. This round is only the two you wanted more from. Every take is at the same felt loudness, so the punch comes from the sound's shape, not from turning it up. Once these are picked, it all goes into the game together.</p>
+
+<h2>1 · Fire with more punch</h2>
+<p class="note">F1 from round 2, then three punchier versions. "Cast" = a 1.5 s cast with the smoothed hum, then the release. "vs A1" = that fire, then the arcane Shimmer, to compare.</p>
+<div class="board" id="fire3" style="grid-template-columns:repeat(3,1fr)"></div>
+<div class="ask">Which fire: F1a, F1b or F1c? Does it hold up next to A1 now?</div>
+
+<h2>2 · Shadow, less abrasive</h2>
+<p class="note">Today's Shadow is two buzzy tones with distortion: that's the abrasive part. These stay dark and falling (arcane goes up, fire crackles) but drop the buzz.</p>
+<div class="board" id="shadow3" style="grid-template-columns:repeat(2,1fr)"></div>
+<div class="ask">Which Shadow: S1, S2 or S3? Still sticking out?</div>
+
+<details><summary><b>Earlier: spell sounds, round 2 (you picked way 4 and A1)</b></summary>
 <p class="tag">Sound chat · spell sounds, round 2 · Dec 6</p>
-<h1>Spell sounds: take C, smoothed</h1>
+<h2>Spell sounds: take C, smoothed</h2>
 <p>You picked <b>take C</b> (a faint, steady hum while casting, then the spell going off). Your notes: the step from hum to release is too sudden, the releases are too loud and uneven (Shadow worst), fire should crackle, and fire and arcane sound too alike. Each section below tackles one note. Every button says exactly what it plays. Nothing here is in the game yet.</p>
 <p class="note">How the takes worked last round: A to E were five <i>ways</i> of doing spell sounds, and each one applied to every school. Tapping a take played a quick holy heal as a sample, which is why C and Holy helpful sounded the same.</p>
 
@@ -55,6 +70,7 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 <div class="board" id="vs"></div>
 <div class="ask">Which arcane: A1, A2 or A3? Now that fire crackles, are they clearly different?</div>
 
+</details>
 <details><summary><b>Earlier: spell sounds soundboard, round 1 (you picked C)</b></summary>
 <p class="tag">Sound chat · spell sounds soundboard · Dec 6</p>
 <h2>Spell sounds: pick a take</h2>
@@ -328,6 +344,24 @@ var ITEMS={o:{rar:'orb'},k:{rar:'key'},w:{rar:'rare',slot:'weapon'}};var cur='so
     mk(ar,'A2 · Glass bell','a struck glassy bell after a rising whistle',one('ar_bell'));mk(ar,'A3 · Warble','a wobbly buzz rising, echo tail',one('ar_warble'));
     for(const [f,a,l] of [['f_crackle','ar_shimmer','F1 then A1'],['f_roar','ar_bell','F2 then A2'],['f_oldcrackle','ar_warble','F3 then A3'],['rel_fire','rel_arcane','Today: fire then arcane']])
       mk(vs,l,'fire, then arcane',async()=>{sfx(f);await wait(700);sfx(a);await wait(600)});
+  });
+
+  // Round 3 (Dec 6): punchier fire (SPELL_FIRE2) and softer Shadow (SPELL_SHADOW), played with the picked blend 4.
+  ready.then(()=>{
+    for(const k in SPELL_FIRE2)SOUNDS['f2_'+k]=SPELL_FIRE2[k];for(const k in SPELL_SHADOW)SOUNDS['sh_'+k]=SPELL_SHADOW[k];
+    for(const k of ['fire','shadow']){const W=WIND_SFX[k];WIND_SFX[k+'_r3']={vol:W.vol*SPELL_BLEND.all.hum,rev:W.rev,layers:W.layers.map(L=>Object.assign({},L,{f1:L.f0,bp1:undefined,lp1:undefined,from:1}))}}
+    const B=SPELL_BLEND.all;
+    const cast=async(school,rel)=>{sfxWind(school+'_r3',1.5,{tail:B.tail,swell:B.swell,swellT:B.swellT});await wait(1500);sfx(rel,{fade:B.fade});await wait(500)};
+    const mk=(par,label,small,fn)=>{const x=document.createElement('button');x.textContent=label;const sm=document.createElement('small');sm.textContent=small;x.appendChild(sm);x.dataset.fn='1';
+      x.onclick=async e=>{e.stopPropagation();await go();x.classList.add('on');await fn();x.classList.remove('on')};par.appendChild(x)};
+    const fi=document.getElementById('fire3'),sh=document.getElementById('shadow3');
+    for(const [n,l,d] of [['f_crackle','F1 · Crackle','round 2'],['f2_punch','F1a · Crackle + punch','a low flame fwump and thump up front'],
+      ['f2_burst','F1b · Crackle burst','crackles packed tight and hit harder'],['f2_ignite','F1c · Ignite','a breath in, then it catches, short echo']]){
+      mk(fi,l,d,async()=>{sfx(n);await wait(600)});mk(fi,l.split(' ·')[0]+' · cast','with the hum',()=>cast('fire',n));
+      mk(fi,l.split(' ·')[0]+' vs A1','fire, then arcane',async()=>{sfx(n);await wait(700);sfx('ar_shimmer');await wait(600)})}
+    for(const [n,l,d] of [['rel_shadow','Today\'s Shadow','two buzzy tones, evened'],['sh_smooth','S1 · Smooth vwoom','same shape, soft tones, no buzz'],
+      ['sh_breath','S2 · Dark breath','a ghostly breath falling over a low hum'],['sh_hollow','S3 · Hollow pulse','two low tones swell in, whisper under']]){
+      mk(sh,l,d,async()=>{sfx(n);await wait(600)});mk(sh,l.split(' ·')[0].replace("Today's Shadow",'Today')+' · cast','with the hum',()=>cast('shadow',n))}
   });
   window.setC=n=>{cur=n;sfxCrunch(n);document.querySelectorAll('#crunch button').forEach(x=>x.classList.toggle('on',x.dataset.c===n))};
   document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.dataset.fn)return;await go();

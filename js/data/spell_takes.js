@@ -88,3 +88,77 @@ const SPELL_ARCANE={
     {wave:'sawtooth',f0:392,f1:587,drop:0.2,dur:0.22,att:0.01,vol:0.16,lp:900,lp1:2400,fdur:0.2,detune:-12,vib:[8,35]},
     {wave:'sine',f0:1175,f1:1760,drop:0.2,dur:0.2,att:0.02,vol:0.06}]}
 };
+
+// ---- Round 3 (Dec 6, owner on round 2: liked blend 4 "all three" and arcane A1 Shimmer; F1 Crackle is the right idea but
+// not punchy enough next to A1, "left wanting more"; Shadow still a bit abrasive: give it its own pass).
+// Fire: F1 with more punch. All evened to the other releases (~-41 LUFS) so punch comes from shape, not volume.
+const SPELL_FIRE2={
+  // F1a crackle + punch: F1 with a quick low flame "fwump" and a soft thump at the start.
+  punch:{vol:1.06,rev:0.05,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:1400,q:0.7,dur:0.06,att:0.004,vol:0.35},
+    {wave:'noise',bp:3000,bp1:2000,fdur:0.3,q:0.9,dur:0.3,att:0.01,vol:0.12},
+    {wave:'impulse',fix:0.10,hit:0.0015,at:0.012,modes:[[2467,7,0.014,0.50],[4193,9,0.009,0.25]]},
+    {wave:'impulse',fix:0.17,hit:0.0015,at:0.019,modes:[[1739,7,0.014,0.46],[2956,9,0.009,0.23]]},
+    {wave:'impulse',fix:0.24,hit:0.0015,at:0.023,modes:[[1781,7,0.014,0.42],[3027,9,0.009,0.21]]},
+    {wave:'impulse',fix:0.31,hit:0.0015,at:0.048,modes:[[2449,7,0.014,0.38],[4163,9,0.009,0.19]]},
+    {wave:'impulse',fix:0.38,hit:0.0015,at:0.104,modes:[[3253,7,0.014,0.34],[5530,9,0.009,0.17]]},
+    {wave:'impulse',fix:0.45,hit:0.0015,at:0.117,modes:[[1847,7,0.014,0.30],[3139,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.52,hit:0.0015,at:0.162,modes:[[2046,7,0.014,0.26],[3478,9,0.009,0.13]]},
+    {wave:'impulse',fix:0.59,hit:0.0015,at:0.171,modes:[[2854,7,0.014,0.22],[4851,9,0.009,0.11]]},
+    {wave:'impulse',fix:0.66,hit:0.0015,at:0.208,modes:[[3495,7,0.014,0.18],[5941,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.83,hit:0.004,at:0.14,modes:[[620,4,0.03,0.35],[1050,5,0.02,0.2]]},
+    {wave:'noise',bp:900,bp1:450,q:0.8,fdur:0.1,dur:0.09,att:0.004,vol:0.55,drive:2.5},
+    {wave:'sine',f0:440,f1:220,drop:0.06,dur:0.07,att:0.002,vol:0.3,drive:2}]},
+  // F1b crackle burst: the crackles packed into the first moment and hit harder, a brighter puff, a soft thump.
+  burst:{vol:1.15,rev:0.05,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:1600,q:0.7,dur:0.05,att:0.003,vol:0.5},
+    {wave:'noise',bp:3000,bp1:2000,fdur:0.3,q:0.9,dur:0.3,att:0.01,vol:0.12},
+    {wave:'impulse',fix:0.10,hit:0.0015,at:0.005,modes:[[2467,7,0.014,0.70],[4193,9,0.009,0.35]]},
+    {wave:'impulse',fix:0.17,hit:0.0015,at:0.009,modes:[[1739,7,0.014,0.64],[2956,9,0.009,0.32]]},
+    {wave:'impulse',fix:0.24,hit:0.0015,at:0.010,modes:[[1781,7,0.014,0.59],[3027,9,0.009,0.29]]},
+    {wave:'impulse',fix:0.31,hit:0.0015,at:0.022,modes:[[2449,7,0.014,0.53],[4163,9,0.009,0.27]]},
+    {wave:'impulse',fix:0.38,hit:0.0015,at:0.047,modes:[[3253,7,0.014,0.48],[5530,9,0.009,0.24]]},
+    {wave:'impulse',fix:0.45,hit:0.0015,at:0.053,modes:[[1847,7,0.014,0.42],[3139,9,0.009,0.21]]},
+    {wave:'impulse',fix:0.52,hit:0.0015,at:0.073,modes:[[2046,7,0.014,0.36],[3478,9,0.009,0.18]]},
+    {wave:'impulse',fix:0.59,hit:0.0015,at:0.077,modes:[[2854,7,0.014,0.31],[4851,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.66,hit:0.0015,at:0.094,modes:[[3495,7,0.014,0.25],[5941,9,0.009,0.13]]},
+    {wave:'impulse',fix:0.83,hit:0.004,at:0.14,modes:[[620,4,0.03,0.35],[1050,5,0.02,0.2]]},
+    {wave:'sine',f0:440,f1:220,drop:0.06,dur:0.07,att:0.002,vol:0.3,drive:2}]},
+  // F1c ignite: a quick breath in (the flame catching), then the fwump and F1's crackles, with a short echo like A1's.
+  ignite:{vol:0.35,rev:0.05,max:3,gap:0.05,jit:0.03,echo:[0.09,0.25,0.2],layers:[
+    {wave:'noise',bp:600,bp1:1800,fdur:0.08,q:0.8,dur:0.02,att:0.07,vol:0.35},
+    {wave:'noise',bp:900,bp1:450,q:0.8,fdur:0.1,dur:0.09,att:0.004,vol:0.55,drive:2.5,at:0.08},
+    {wave:'sine',f0:440,f1:220,drop:0.06,dur:0.07,att:0.002,vol:0.3,drive:2,at:0.08},
+    {wave:'noise',bp:1400,q:0.7,dur:0.06,att:0.004,vol:0.35,at:0.08},
+    {wave:'noise',bp:3000,bp1:2000,fdur:0.3,q:0.9,dur:0.3,att:0.01,vol:0.12,at:0.08},
+    {wave:'impulse',fix:0.10,hit:0.0015,at:0.092,modes:[[2467,7,0.014,0.50],[4193,9,0.009,0.25]]},
+    {wave:'impulse',fix:0.17,hit:0.0015,at:0.099,modes:[[1739,7,0.014,0.46],[2956,9,0.009,0.23]]},
+    {wave:'impulse',fix:0.24,hit:0.0015,at:0.103,modes:[[1781,7,0.014,0.42],[3027,9,0.009,0.21]]},
+    {wave:'impulse',fix:0.31,hit:0.0015,at:0.128,modes:[[2449,7,0.014,0.38],[4163,9,0.009,0.19]]},
+    {wave:'impulse',fix:0.38,hit:0.0015,at:0.184,modes:[[3253,7,0.014,0.34],[5530,9,0.009,0.17]]},
+    {wave:'impulse',fix:0.45,hit:0.0015,at:0.197,modes:[[1847,7,0.014,0.30],[3139,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.52,hit:0.0015,at:0.242,modes:[[2046,7,0.014,0.26],[3478,9,0.009,0.13]]},
+    {wave:'impulse',fix:0.59,hit:0.0015,at:0.251,modes:[[2854,7,0.014,0.22],[4851,9,0.009,0.11]]},
+    {wave:'impulse',fix:0.66,hit:0.0015,at:0.288,modes:[[3495,7,0.014,0.18],[5941,9,0.009,0.09]]},
+    {wave:'impulse',fix:0.83,hit:0.004,at:0.220,modes:[[620,4,0.03,0.35],[1050,5,0.02,0.2]]}]}
+};
+// Shadow: today's is two buzzy sawtooth tones with distortion (the abrasive part). These stay dark and falling (arcane
+// rises, fire crackles) but swap the buzz for softer, breathier sounds.
+const SPELL_SHADOW={
+  // S1 smooth vwoom: today's falling minor-third shape on soft triangle tones, no distortion, shorter, darker.
+  smooth:{vol:0.39,rev:0.08,max:3,gap:0.05,jit:0.04,layers:[
+    {wave:'triangle',f0:440,f1:220,drop:0.24,dur:0.28,att:0.01,vol:0.4,lp:1400,lp1:500,fdur:0.25},
+    {wave:'triangle',f0:523,f1:262,drop:0.24,dur:0.26,att:0.01,vol:0.25,lp:1400,lp1:500,fdur:0.25,detune:10},
+    {wave:'noise',bp:1200,bp1:450,fdur:0.25,q:2,dur:0.26,att:0.02,vol:0.25}]},
+  // S2 dark breath: a ghostly breath falling (whispery noise) over a soft low hum sinking; no buzz at all.
+  breath:{vol:0.46,rev:0.1,max:3,gap:0.05,jit:0.04,layers:[
+    {wave:'noise',bp:1000,bp1:380,fdur:0.3,q:3,dur:0.3,att:0.03,vol:0.5,trem:[7,0.4]},
+    {wave:'noise',bp:2200,bp1:900,fdur:0.25,q:4,dur:0.2,att:0.02,vol:0.15},
+    {wave:'sine',f0:440,f1:262,drop:0.28,dur:0.3,att:0.02,vol:0.3}]},
+  // S3 hollow pulse: two low tones a minor third apart swelling in, then cut dark, a faint whisper fluttering underneath.
+  hollow:{vol:0.19,rev:0.12,max:3,gap:0.05,jit:0.04,echo:[0.11,0.25,0.2],layers:[
+    {wave:'sine',f0:392,f1:330,drop:0.22,dur:0.12,att:0.11,vol:0.35,vib:[5,15]},
+    {wave:'sine',f0:466,f1:392,drop:0.22,dur:0.12,att:0.11,vol:0.25,vib:[6,15]},
+    {wave:'triangle',f0:392,f1:330,drop:0.22,dur:0.12,att:0.11,vol:0.1},
+    {wave:'noise',bp:900,bp1:500,fdur:0.24,q:3,dur:0.12,att:0.12,vol:0.2,trem:[11,0.6]}]}
+};
