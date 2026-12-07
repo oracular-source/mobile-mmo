@@ -29,8 +29,29 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
 <div class="band">
+<p class="tag">Sound chat · spell sounds, round 5 · Dec 6</p>
+<h1>Spell sounds: every spell its own motion</h1>
+<p><b>Your notes:</b> spells in one school sound alike inside a class (Necro, Druid, Enchanter, Shadow Knight), Wizard's frost has less going on than fire, arcane and Shadow helpful are too close to their attacks, fire helpful is close to frost helpful, and nature helpful is a bit item-like. Cleric and Magician are fine as they are.</p>
+<p><b>The idea:</b> the school sets the <i>material</i> (fire crackles, frost cracks, Shadow is hollow), and what the spell <i>does</i> adds a small motion on top. A DoT fizzles on after the hit, a lifetap pulls back toward you, fear wobbles uneasily, a root creaks (Freeze locks with a glassy ring), a snare zips tight, a slow sinks, mez sighs downward, charm rings two sweet notes, and area spells add a wide whoosh. This works for every class by itself, and a new spell picks it up from what it does. The motion sits under the main sound, so it's felt more than heard. Nothing here is in the game yet.</p>
+
+<h2>1 · Spellbooks: today vs with motion</h2>
+<p class="note">Open a class. Each spell has <b>Today</b> (what the game plays now) and <b>+ motion</b>. Heals, buffs and pets get no motion, since their helpful sound already does that job.</p>
+<div id="kindbooks"></div>
+<div class="ask">Do the spells in a class sound different enough now? Any motion that feels wrong for its spell?</div>
+
+<h2>2 · Frost with more going on</h2>
+<p class="note">All three keep today's ice cracks. "Wizard fight" = Frost Bolt, Freeze, Fireball, Frost Bolt.</p>
+<div class="board" id="frost5" style="grid-template-columns:repeat(2,1fr)"></div>
+<div class="ask">Which frost: today, R1 glass ring or R2 shards?</div>
+
+<h2>3 · Helpful versions</h2>
+<p class="note">Today's next to new takes. Fire helpful stays (you liked it) and is here to compare with frost.</p>
+<div class="board" id="good5"></div>
+<div class="ask">Arcane helpful: H1 bell or H2 chord? Shadow helpful: H1 breath in or H2 rise? Frost helpful: today or icy chimes? Nature helpful: today or leafier?</div>
+
+<details><summary><b>Earlier: spell sounds back in the game (v0.349)</b></summary>
 <p class="tag">Sound chat · spell sounds in the game · Dec 6</p>
-<h1>Spell sounds are back in the game</h1>
+<h2>Spell sounds are back in the game</h2>
 <p>Everything you picked is in: a <b>faint steady hum</b> while you cast that leans in, rings on under the spell and lets it land softly. <b>Fire</b> crackles (F1+ more), <b>arcane</b> shimmers (A1), and <b>Shadow</b> is the hollow pulse (S3's hum with the L2 edge release). Every release sits at the same felt loudness. <b>Crunch is off everywhere</b> (loot and monsters too), since it sounded harsh on a phone. Frost, holy and nature releases are the same as before, just evened out. The old versions are kept in the Archive at the bottom.</p>
 <p class="note"><b>New, first takes:</b> the helpful versions of fire, arcane and Shadow (heals, buffs, summons) didn't have a soundboard yet. They use the same sound as the attack, moving up instead of down.</p>
 
@@ -44,6 +65,7 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 <div id="gamebooks"></div>
 <div class="ask">Any spell that sounds wrong for what it does?</div>
 
+</details>
 <details><summary><b>Earlier: spell sounds, round 4 (you picked F1+ more, S3 hum + L2 edge, crunch off)</b></summary>
 <p class="tag">Sound chat · spell sounds, round 4 · Dec 6</p>
 <h2>Spell sounds: more crackle, lower Shadow</h2>
@@ -448,6 +470,34 @@ var ITEMS={o:{rar:'orb'},k:{rar:'key'},w:{rar:'rare',slot:'weapon'}};var cur='of
       const g=document.createElement('div');g.className='board';d.appendChild(g);
       L.forEach(a=>{const S=SPELL_SFX[a.id],R=sfxSpell(a);mk(g,a.name,SCH[S.s]+(S.good?', helpful':'')+(a.cast>0?' · '+a.cast+' s cast':' · instant'),()=>gp(S.s,a.cast||0,R.n,R.p))});
       gb.appendChild(d)}
+  });
+
+  // Round 5 (Dec 6): kind accents (KIND_SFX), frost takes (SPELL_FROST), helpful takes (SPELL_GOOD), with the game's hum.
+  ready.then(()=>{
+    for(const k in KIND_SFX)SOUNDS['k_'+k]=KIND_SFX[k];for(const k in SPELL_GOOD)SOUNDS['g_'+k]=SPELL_GOOD[k];
+    for(const k in SPELL_FROST)SOUNDS['fr_'+k]=Object.assign({},SOUNDS.rel_frost,{vol:SOUNDS.rel_frost.vol*SPELL_FROST[k].vol,layers:SOUNDS.rel_frost.layers.concat(SPELL_FROST[k].extra)});
+    const kindKey=(a,S)=>{const k=a.kind==='slow'?'slow':a.kind;if(k==='root'&&S.s==='frost')return 'k_root_frost';return SOUNDS['k_'+k]?'k_'+k:null};
+    const play=async(school,T,rel,p,acc)=>{if(T>0){sfxWind(school,T,SPELL_HUM);await wait(T*1000)}sfx(rel,{pitch:p||1,fade:SPELL_HUM.fade});if(acc)sfx(acc,{fade:SPELL_HUM.fade});await wait(750)};
+    const mk=(par,label,small,fn)=>{const x=document.createElement('button');x.textContent=label;const sm=document.createElement('small');sm.textContent=small;x.appendChild(sm);x.dataset.fn='1';
+      x.onclick=async e=>{e.stopPropagation();await go();x.classList.add('on');await fn();x.classList.remove('on')};par.appendChild(x)};
+    const kb=document.getElementById('kindbooks');
+    for(const c of ['necro','druid','enchanter','shadowknight','wizard','cleric','shaman','magician','paladin']){const C=CLASSES[c];if(!C)continue;const L=(C.abilities||[]).filter(a=>SPELL_SFX[a.id]);
+      const d=document.createElement('details'),su=document.createElement('summary');su.innerHTML='<b></b>';su.firstChild.textContent=C.name+' ('+L.length+')';d.appendChild(su);
+      const g=document.createElement('div');g.className='board';g.style.gridTemplateColumns='repeat(2,1fr)';d.appendChild(g);
+      L.forEach(a=>{const S=SPELL_SFX[a.id],R=sfxSpell(a),acc=kindKey(a,S),T=Math.min(a.cast||0,1.5);
+        mk(g,a.name+' · today',SCH[S.s]+(S.good?', helpful':'')+' · '+a.kind,()=>play(S.s,T,R.n,R.p,null));
+        mk(g,a.name+(acc?' + motion':' (no motion)'),acc?acc.slice(2).replace('_frost',' (ice)'):'helpful: same as today',()=>play(S.s,T,R.n,R.p,acc))});
+      kb.appendChild(d)}
+    const fr=document.getElementById('frost5'),W=CLASSES.wizard.abilities,ab=id=>W.find(a=>a.id===id)||{cast:0};
+    const wfight=async rel=>{for(const id of ['frost','freeze','fireball','frost']){const a=ab(id),S=SPELL_SFX[id],r=S.s==='frost'&&id!=='freeze'?rel:sfxSpell(a).n;
+      await play(S.s,Math.min(a.cast||0,1.5),r,S.p,id==='freeze'?'k_root_frost':null);await wait(150)}};
+    for(const [n,l,d] of [['rel_frost','Today\'s frost','ice cracks + cold hiss'],['fr_ring','R1 · glass ring','the cracks, then a cold ring that beats'],['fr_shards','R2 · shards','the cracks, a cold whoosh, shards tinkling down']]){
+      mk(fr,l,d,async()=>{sfx(n);await wait(700)});mk(fr,l.split(' ·')[0].replace("Today's frost",'Today')+' · Wizard fight','Frost Bolt, Freeze, Fireball, Frost Bolt',()=>wfight(n))}
+    const gd=document.getElementById('good5'),one=n=>async()=>{sfx(n,{fade:SPELL_HUM.fade});await wait(800)};
+    for(const [n,l,d] of [['rel_arcane_good','Arcane helpful · today','the shimmer, lower'],['g_arcane_bell','Arcane helpful · H1 bell','a rising whistle into a glassy bell'],['g_arcane_chord','Arcane helpful · H2 chord','a soft chord swelling up'],
+      ['rel_shadow_good','Shadow helpful · today','the hollow pulse rising'],['g_shadow_breath','Shadow helpful · H1 breath in','a dark breath drawn in, no tones'],['g_shadow_rise','Shadow helpful · H2 rise','a slow swell rising, whisper under it'],
+      ['rel_fire_good','Fire helpful (kept)','to compare with frost'],['rel_frost_good','Frost helpful · today','airy rise + cold shimmer'],['g_frost_chimes','Frost helpful · icy chimes','three glass notes going up'],
+      ['rel_nature_good','Nature helpful · today','the pluck run'],['g_nature_leafy','Nature helpful · leafier','softer plucks, more rustle']])mk(gd,l,d,one(n));
   });
   window.setC=n=>{cur=n;sfxCrunch(n);document.querySelectorAll('#crunch button').forEach(x=>x.classList.toggle('on',x.dataset.c===n))};
   document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.dataset.fn)return;await go();
