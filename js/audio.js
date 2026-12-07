@@ -72,15 +72,17 @@ function sfxLayer(ctx,nb,L,t0,pitch,vol,out){
   s.stop(end+0.05);return end;
 }
 // Build a whole sound (all its layers) at time `now`. Also used by the showcase to check levels offline.
-function sfxBuildSound(ctx,nb,rv,master,R,now,pitch,vol,muffle){
+function sfxBuildSound(ctx,nb,rv,master,R,now,pitch,vol,muffle,fade){
   let out=master;if(muffle){out=ctx.createBiquadFilter();out.type='lowpass';out.frequency.value=muffle;out.connect(master)}
   const bus=ctx.createGain();bus.connect(out);
+  // fade (s): the whole sound eases in instead of striking at once (Dec 6: a spell's release landing softly after its hum)
+  if(fade){bus.gain.setValueAtTime(0,now);bus.gain.linearRampToValueAtTime(1,now+fade)}
   if(R.rev&&rv){const s=ctx.createGain();s.gain.value=R.rev;bus.connect(s);s.connect(rv)}
   if(R.echo){const dl=ctx.createDelay(1);dl.delayTime.value=R.echo[0];const fb=ctx.createGain();fb.gain.value=R.echo[1];const wet=ctx.createGain();wet.gain.value=R.echo[2];
     bus.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(out)}
   let end=now;R.layers.forEach(L=>{end=Math.max(end,sfxLayer(ctx,nb,L,now+(L.at||0),pitch*(L.p||1),vol,bus))});return end;
 }
-// Play a sound by name. o (optional): {pitch, vol, other: another player's sound (quiet + muffled)}.
+// Play a sound by name. o (optional): {pitch, vol, other: another player's sound (quiet + muffled), fade: s to ease in}.
 function sfx(name,o){
   o=o||{};const R=SOUNDS[name];if(!R||!sfxOn())return;audioWake();if(!actx||actx.state!=='running')return;
   const now=actx.currentTime;
@@ -90,7 +92,7 @@ function sfx(name,o){
   sfxLast[name]=now;
   let pitch=(o.pitch||1)*(1+(Math.random()*2-1)*(R.jit||0));
   const vol=SFX_BASE*sfxVol(o.cat)*(R.vol||1)*(o.vol||1)*(o.other?OTHERS.vol:1)*(1+(Math.random()*2-1)*0.1);
-  const end=sfxBuildSound(actx,anoise,arev,amaster,R,now,pitch,vol,o.other?OTHERS.lp:0);
+  const end=sfxBuildSound(actx,anoise,arev,amaster,R,now,pitch,vol,o.other?OTHERS.lp:0,o.fade);
   sfxLive[name]=(sfxLive[name]||0)+1;sfxTotal++;
   setTimeout(()=>{sfxLive[name]--;sfxTotal--},(end-now)*1000+60);
 }
@@ -148,19 +150,22 @@ function sfxLoot(ids,wait){
 // Weapon moves, bow shots and songs have no cast sound (hits already sound; the Bard's whistle comes later).
 let sfxWindNow=null,sfxWindCast=null;
 // Build a wind-up of length T s for a school. Returns {stop()} to fade it out early.
-function sfxWind(school,T){const W=typeof WIND_SFX!=='undefined'&&WIND_SFX[school];if(!W||!sfxOn())return null;audioWake();
-  if(!actx||actx.state!=='running')return null;const ctx=actx,t0=ctx.currentTime,end=t0+T+0.06,vol=SFX_BASE*sfxVol()*(W.vol||1);
+// o (optional, Dec 6 soundboard): tail = s the hum fades after the bar fills (default 0.06: a quick cut), swell = level
+// reached at the end compared with the steady level (default 1), swellT = s the swell takes, p = pitch multiplier.
+function sfxWind(school,T,o){const W=typeof WIND_SFX!=='undefined'&&WIND_SFX[school];if(!W||!sfxOn())return null;audioWake();
+  if(!actx||actx.state!=='running')return null;o=o||{};const ctx=actx,t0=ctx.currentTime,end=t0+T+(o.tail||0.06),vol=SFX_BASE*sfxVol()*(W.vol||1),P=o.p||1;
   const bus=ctx.createGain();bus.gain.value=1;bus.connect(amaster);if(W.rev&&arev){const r=ctx.createGain();r.gain.value=W.rev;bus.connect(r);r.connect(arev)}
   const srcs=[];
   W.layers.forEach(L=>{let s;if(L.wave==='noise'){s=ctx.createBufferSource();s.buffer=anoise;s.loop=true;s.start(t0,Math.random()*0.9)}
-    else{s=ctx.createOscillator();s.type=L.wave;s.frequency.setValueAtTime(L.f0,t0);s.frequency.exponentialRampToValueAtTime(L.f1||L.f0,t0+T);if(L.detune)s.detune.value=L.detune;s.start(t0)}
-    let node=s;const filt=(type,f,f1,q)=>{const b=ctx.createBiquadFilter();b.type=type;b.frequency.setValueAtTime(f,t0);if(f1)b.frequency.exponentialRampToValueAtTime(f1,t0+T);if(q)b.Q.value=q;node.connect(b);node=b};
+    else{s=ctx.createOscillator();s.type=L.wave;s.frequency.setValueAtTime(L.f0*P,t0);s.frequency.exponentialRampToValueAtTime((L.f1||L.f0)*P,t0+T);if(L.detune)s.detune.value=L.detune;s.start(t0)}
+    let node=s;const filt=(type,f,f1,q)=>{const b=ctx.createBiquadFilter();b.type=type;b.frequency.setValueAtTime(f*P,t0);if(f1)b.frequency.exponentialRampToValueAtTime(f1*P,t0+T);if(q)b.Q.value=q;node.connect(b);node=b};
     if(L.hp)filt('highpass',L.hp,L.hp1,L.q);if(L.bp)filt('bandpass',L.bp,L.bp1,L.q||1);if(L.lp)filt('lowpass',L.lp,L.lp1,L.q);
     if(L.trem){const tg=ctx.createGain(),[r,dp]=L.trem;tg.gain.value=1-dp/2;const o=ctx.createOscillator();o.frequency.value=r;const og=ctx.createGain();og.gain.value=dp/2;o.connect(og);og.connect(tg.gain);o.start(t0);o.stop(end+0.1);node.connect(tg);node=tg}
     if(L.vib&&L.wave!=='noise'){const o=ctx.createOscillator();o.frequency.value=L.vib[0];const og=ctx.createGain();og.gain.value=L.vib[1];o.connect(og);og.connect(s.detune);o.start(t0);o.stop(end+0.1)}
     // swell: from `from` (share of full, default 0.35) up to full as the bar fills; a soft 80 ms fade-in at the start
     const g=ctx.createGain(),v=L.vol*vol;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(Math.max(0.0002,v*(L.from||0.35)),t0+Math.min(0.08,T/2));
-    g.gain.exponentialRampToValueAtTime(Math.max(0.0002,v),t0+T);g.gain.exponentialRampToValueAtTime(0.0001,end);node.connect(g);g.connect(bus);s.stop(end+0.05);srcs.push(s)});
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002,v),t0+T-(o.swell?Math.min(T/2,o.swellT||0.25):0));
+    if(o.swell)g.gain.exponentialRampToValueAtTime(Math.max(0.0002,v*o.swell),t0+T);g.gain.exponentialRampToValueAtTime(0.0001,end);node.connect(g);g.connect(bus);s.stop(end+0.05);srcs.push(s)});
   return {stop(){const n=ctx.currentTime;bus.gain.cancelScheduledValues(n);bus.gain.setValueAtTime(bus.gain.value,n);bus.gain.linearRampToValueAtTime(0,n+0.05);srcs.forEach(x=>{try{x.stop(n+0.06)}catch(e){}})}}}
 // Called every tick (js/update.js): starts the wind-up when a cast bar begins, fades it if the cast ends any other way.
 function sfxCastTick(){const c=typeof player!=='undefined'&&typeof SPELL_SFX_ON!=='undefined'&&SPELL_SFX_ON?player.cast:null;if(c===sfxWindCast)return;
