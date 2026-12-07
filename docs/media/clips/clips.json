@@ -8159,6 +8159,19 @@
   "note": "Your note: everything else looked great, but the sleeves went too high and read as wings. Now they come up and out only to about shoulder level, cuffs open outward, with the vestment hanging under each in a drape with its gold hem. Squint and lantern glow unchanged. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
   "ask": [
    "Sleeve height natural now?"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.359",
+  "date": "2026-12-07",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.359-malrec-cast.gif",
+  "title": "Round 7 casting: sleeves grow from his shoulders, gold hem moves with them",
+  "note": "Your notes: height good, but the sleeves came out of nowhere and the gold lines jumped. Cause: the old hanging sleeves stayed drawn and new ones were added on top. Now lifting takes the hanging sleeves away (the robe underneath shows, the red front's gold edges carry on down) and each sleeve is one piece growing out of its shoulder, angled down on the way up, then raised a little. The gold hem that ran along the sleeves' bottoms now goes round each open cuff. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
+  "ask": [
+   "Sleeves read as coming from his shoulders now, gold lines consistent?"
   ]
  }
 ]
