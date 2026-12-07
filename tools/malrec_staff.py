@@ -232,9 +232,10 @@ def turn_about(st, deg, piv=0.5, dx=0, dy=0):
 # the crook comes down in front of him on the target (passing over his hood), and settles back beside him. (degrees forward, pivot, dx, dy) per swing frame.
 # Round 4 (owner Dec 6, 21:10): it cracked down too fast and the 85-degree smear read upside down for a frame, so the
 # strike now has two in-between pictures (smear0 coming up over his head, smear leaning forward high above it) and the
-# hit stops at 105 degrees (was 115), moved forward so its foot clears his hood and the crook still lands on the target.
+# hit stops at 110 degrees (was 115). Dec 7 (owner: it wasn't landing where it should): checked against your real spot
+# (Malrec stops reach 20 px off you, no lunge), the crook now comes down on your head; the shaft passes behind his hood.
 SWING = {'wind': (-30, 0.5, -2, -6), 'wind2': (-60, 0.5, -6, -12), 'smear0': (-25, 0.5, -4, -18), 'smear': (35, 0.5, 2, -18),
-         'hit': (105, 0.5, 5, -9), 'rec': (25, 0.5, 4, -5)}  # leans back, up over his head, forward over the top, crook down in front, settles
+         'hit': (110, 0.5, -4, -6), 'rec': (25, 0.5, 4, -5)}  # leans back, up over his head, forward over the top, crook down in front, settles
 
 
 def entrance():

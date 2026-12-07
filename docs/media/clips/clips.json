@@ -7837,7 +7837,8 @@
   "ask": [
    "Strike speed now: right, or slower still?",
    "Does any frame still read upside down?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.351",
@@ -7850,7 +7851,8 @@
   "ask": [
    "Pick a casting tell: A (eye burns), B (hood rim glows) or C (embers from the sleeves)? Or a mix?",
    "Keep the arm wiggle under it, or drop it?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.351",
@@ -7859,7 +7861,8 @@
   "tag": "Malrec in game",
   "file": "v0.351-malrec-cast-b.gif",
   "title": "Casting tell B: the hood rim glows",
-  "note": "While a cast bar fills, the gold rim of his hood brightens and pulses, with a white light running round it. Arm wiggle still underneath. Ash Bolt, then Rite of Mending. Real game, true speed, x4."
+  "note": "While a cast bar fills, the gold rim of his hood brightens and pulses, with a white light running round it. Arm wiggle still underneath. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
+  "answered": true
  },
  {
   "version": "v0.351",
@@ -7868,7 +7871,8 @@
   "tag": "Malrec in game",
   "file": "v0.351-malrec-cast-c.gif",
   "title": "Casting tell C: embers rise from the sleeves",
-  "note": "While a cast bar fills, small gold and orange embers rise out of both sleeve ends and drift up. Arm wiggle still underneath. Ash Bolt, then Rite of Mending. Real game, true speed, x4."
+  "note": "While a cast bar fills, small gold and orange embers rise out of both sleeve ends and drift up. Arm wiggle still underneath. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
+  "answered": true
  },
  {
   "version": "v0.351",
@@ -7881,7 +7885,8 @@
   "ask": [
    "Eye ends on you and holds: right?",
    "Darker vein roots: blend in now?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.351",
@@ -7979,6 +7984,43 @@
   "note": "Cost so far: about 45 new frames for the 3 wolves (2 diagonal walks + 2 bites each; Old Scar reuses the blight wolf's drawings with his marks).",
   "ask": [
    "Happy with this recipe? Next would be: these 3 into the game, then the boar, every rat and the beetles in one bulk draft the same way."
+  ]
+ },
+ {
+  "version": "v0.354",
+  "date": "2026-12-07",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.354-malrec-swing.gif",
+  "title": "Round 5 swing: the crook lands on you",
+  "note": "Your note: it wasn't hitting where it should. The old clip had you standing closer than the game really puts you (he stops 20 px off you). Checked against that real spot, the hit now ends at 110 degrees and the crook comes down on your head; on that one picture the staff passes behind his hood, so it reads as swung over his head. Filmed at the real distance, both sides. Real game, true speed, x5.",
+  "ask": [
+   "Does the crook land on you now, both sides?"
+  ]
+ },
+ {
+  "version": "v0.354",
+  "date": "2026-12-07",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.354-malrec-cast.gif",
+  "title": "Round 5 casting: vestment sleeves lift, eye squints, lantern swells",
+  "note": "Your picks: arm wiggle gone, burning pupil gone. Like a priest raising his arms in a big chasuble (pope-style vestments as reference), his empty sleeves rise up and out and the wide cloth hangs from each raised wrist in a curved drape with the gold hem following it: one in-between picture on the way up, held while the bar fills, back down on the release. The eye squints and the lantern's glow grows as the bar fills. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
+  "ask": [
+   "Sleeve lift: big enough, or bigger/higher still?",
+   "Lantern glow while charging: right amount?"
+  ]
+ },
+ {
+  "version": "v0.354",
+  "date": "2026-12-07",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.354-malrec-death-eye.gif",
+  "title": "Round 5 finale eye: softer vein roots",
+  "note": "Your note: the dark-to-white step at the vein roots was a bit harsh. Each root now steps dark red, then the eye's own vein red, then white. Real game, true speed, x5.",
+  "ask": [
+   "Vein roots softer now?"
   ]
  }
 ]

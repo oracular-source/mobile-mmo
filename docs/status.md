@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.351** (Dec 6, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.354** (Dec 6, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -15,11 +15,12 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | --- | --- |
 | **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | Dec 6 run done: v0.334 bug batch, v0.336 groups get tougher monsters not more, v0.339 line of sight for aggro, v0.340 target ring + ally ring (softer in v0.344), "When my target dies" setting (replaces 1st hit). **Waiting on owner:** 2-player test of v0.334/v0.336, soul bug without level jumps, timed climb. **Next when Desk sends cards:** aggro range by level, mana pass, Wolfwood/Chapel packs + XP, skill pace (decided by Desk), then P4 Bard kite bot. |
 | **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | **W4 wolf pilot draft** (owner, Dec 6): blight wolf, Old Scar and Greyfang get diagonal walks (down-right/up-right, mirrored for left) and bites seen from the front and from behind; draft only, not in the game. **Owner to check:** 8 questions on the Art lane showcase. **Next:** on his OK, the wolves into the game, then boar/rats/beetles in one bulk draft. Earlier: v0.343 monsters keep facing the way they run, v0.333 front/back views really load. |
-| **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | v0.351 **Malrec round 4 (card 0f)**: slower swing that never reads upside down (two strike pictures, hit at 105°), casting tell takes A eye burns / B hood rim glows / C sleeve embers (`?mcast=`, default A), finale eye holds on you after the Prior, darker vein roots. **Waiting on owner:** pick a tell, keep the wiggle or not, strike speed (Art 2 showcase). **Then:** secondary motion, pet spacing, crypt bats. |
+| **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | v0.354 **Malrec round 5 (card 0f)**: crook lands on you at his real reach (hit behind the hood), casting = vestment sleeves lift + eye squint + lantern swells (wiggle/embers/rim dropped), softer vein roots; eye hold approved. **Waiting on owner:** round 5 check on the Art 2 showcase. **Then:** secondary motion, pet spacing, crypt bats; Malrec's own named spell is on the backlog. |
 | **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | Round 5 in the game (spell motion by kind, frost shards, new helpful sounds). **Round 6 soundboard** on the Sound showcase: 3 fire attacks, 3 fire helpfuls (no ding), Shadow louder (Necro read quiet). **Waiting on owner:** picks, then into the game; then the ambience soundboard. |
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Dec 7: board cleanup done** (166 KB → 70 KB: finished cards, stale known issues, old changelog to `docs/archive.md`; ideas from Known issues to `docs/backlog.md`; nothing deleted). Dec 6 calls are all in Code's **B2**. **Desk next:** progression plan (levels 1–50+, tanking/threat pass), then the Zone 1 polish audit, then the Bard call after P4. **Waiting on the owner:** wolf pilot questions (Art 1), Malrec 0f picks (Art 2), fire pass (Sound); playtest: 2-player test, soul check, timed climb, two-phone jump, borders walk, wizard's lines. |
 
 ## Last shipped (Nov 28–30)
+- v0.354 Art 2: Malrec round 5: crook lands on you, vestment sleeve lift + squint + lantern glow while casting, softer vein roots
 - Sound Dec 7: spell sounds round 6 soundboard (fire attack + helpful takes, louder Shadow; no game change)
 - Desk Dec 7: board cleanup (166 KB → 70 KB), nothing deleted; no game change
 - Sound Dec 7: spell motion by kind + frost shards + new helpful sounds (arcane chord, Shadow rise, frost chimes, nature leafier) in the game

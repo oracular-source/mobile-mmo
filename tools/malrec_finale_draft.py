@@ -84,7 +84,9 @@ EYE_BALL = [   # v0.309 (owner 19:18: "more veins, I like the veins"): thin 1-px
 EYE_VEIN_ROOTS = [(9, 5), (8, 4),   # strand 1 (root col 5), up-left into the left vein
                   (9, 6), (8, 7),   # strand 2 (root col 6), up-right
                   (9, 8), (8, 9)]   # strand 3 (root col 8), up-right into the right vein
-for _j, _c in EYE_VEIN_ROOTS: EYE_BALL[_j] = EYE_BALL[_j][:_c] + "a" + EYE_BALL[_j][_c + 1:]
+# Dec 7 (owner: the dark-to-white step was a little harsh): the upper root pixel (row 8) is the ball's own vein red 'v',
+# an in-between colour, so each root goes hanging strand -> dark 'a' -> vein red -> white.
+for _j, _c in EYE_VEIN_ROOTS: EYE_BALL[_j] = EYE_BALL[_j][:_c] + ("v" if _j == 8 else "a") + EYE_BALL[_j][_c + 1:]
 # The iris, 5 wide x 7 tall (v0.309, was 3x5): a pointed cat-eye lens with a dark ring at its widest, a glint, the slit pupil running top to bottom,
 # centred on the ball's middle (col 6, row 5) plus where it's looking. Drawn only over the white (w W s v).
 EYE_IRIS = [

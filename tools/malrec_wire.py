@@ -15,6 +15,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from malrec_lantern import strip  # v0.317: the lantern floats, drawn by js/malrec.js; frames carry lp/ln instead
 import malrec_staff  # v0.331: the staff floats (drawn by js/malrec.js), the standing sleeve is raised, no hand
+import malrec_arms  # Dec 7: sleeves lift while he casts (replaces the round-3 arm wiggle)
 import malrec_eye  # v0.317: one white eye in the opened hood (owner picked draft 3); frames carry eb (the eye box)
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -70,20 +71,6 @@ def still_body(raw):
     return [''.join(r) for r in rows]
 
 
-def arms_out(rows):
-    """Owner Dec 6 (round 3): while casting his arms move a little, nothing big (the robe never opens): the sleeves on
-    both sides swell out one pixel at elbow height, as if lifting under the robe. Alternated with the plain body."""
-    R = [list(r) for r in rows]
-    for y in range(13, 17):
-        r = R[y]
-        if r[1] == 'k' and r[0] == '.':
-            r[0], r[1] = 'k', 'L'
-        p = max(x for x in range(16, 24) if r[x] == 'k')
-        if p + 1 < len(r) and r[p + 1] == '.':
-            r[p], r[p + 1] = r[p - 1], 'k'
-    return [''.join(r) for r in R]
-
-
 def fix(p, look=None):
     o = lan({'ax': p['ax'] - SHIFT, 'by': p['by']}, p['rows'], p['ax'] - SHIFT, p['by'])
     o['rows'], o['ax'], o['by'] = still_body(p['rows']), AX, 0
@@ -94,17 +81,23 @@ def fix(p, look=None):
     return o
 
 
+def lifted(o, k):
+    o['rows'] = malrec_arms.arms_up(o['rows'], k)
+    o['ax'] += malrec_arms.PAD
+    if o.get('eb'):
+        o['eb'] = [o['eb'][0] + malrec_arms.PAD, o['eb'][1]]
+    return o
+
+
 def cast(C):
     h, r = [fix(p) for p in C['h']], [fix(p) for p in C['r']]
-    # a small wiggle: sleeves out and back about every 0.15 s (hold frames are spread over the cast bar: long casts
-    # have more of them, so they switch in pairs; release frames are 0.1-0.2 s each)
-    k = 2 if len(h) > 12 else 1
+    # Dec 7: the sleeves come up as the bar starts (one in-between picture), stay up while it fills, and drop back
+    # through the in-between on the release (hold frames are spread over the cast bar; release frames 0.1-0.2 s each).
     for i, o in enumerate(h):
-        if (i // k) % 2 == 0:
-            o['rows'] = arms_out(o['rows'])
-    for i, o in enumerate(r):
-        if i % 2 == 0:
-            o['rows'] = arms_out(o['rows'])
+        lifted(o, 'lift' if i < max(1, len(h) // 8) else 'out')
+    lifted(r[0], 'out')
+    if len(r) > 1:
+        lifted(r[1], 'lift')
     return {'pal': eyepal(C['pal']), 'h': h, 'r': r, 'rt': C['rt']}
 
 
@@ -168,6 +161,7 @@ def poses(d):
         P[k]['st'] = malrec_staff.turn_about(STILL_ST, *malrec_staff.SWING[k])
         if STILL.get('lp'):
             P[k]['lp'], P[k]['ln'] = STILL['lp'], STILL['ln']
+    P['hit']['st']['b'] = 1  # Dec 7: drawn behind his body, so the shaft passes behind his hood and the crook lands on you
     P['tell'] = swing['tell']  # wind2 shows for this last share of HIS wind-up (others use GF_TELL, js/anim.js)
     d['malrec'] = P
     # the empty robes heap: stay = lies there (no fade) until the area is left or he is back (js/anim.js)

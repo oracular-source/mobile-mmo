@@ -3,6 +3,63 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.351",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.351-malrec-swing.gif",
+   "title": "Round 4 swing: slower strike, never upside down",
+   "note": "Your note: it cracked down too fast and the staff looked upside down for a frame. The strike now has two in-between pictures (the staff comes up over his head, then leans forward high above it) and takes 0.12 s instead of 0.05 s, with a slightly longer beat on the hit. The hit stops at 105 degrees instead of 115, moved forward so its foot clears his hood and the crook still comes down on you. Damage timing is unchanged. Real game, true speed, x5, both sides.",
+   "ask": [
+    "Strike speed now: right, or slower still?",
+    "Does any frame still read upside down?"
+   ]
+  },
+  {
+   "version": "v0.351",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.351-malrec-cast-a.gif",
+   "title": "Casting tell A: the eye narrows and burns",
+   "note": "While a cast bar fills, his eye narrows (the top of it goes dark) and the pupil flickers ember gold. The arm wiggle is still there underneath. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
+   "ask": [
+    "Pick a casting tell: A (eye burns), B (hood rim glows) or C (embers from the sleeves)? Or a mix?",
+    "Keep the arm wiggle under it, or drop it?"
+   ]
+  },
+  {
+   "version": "v0.351",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.351-malrec-cast-b.gif",
+   "title": "Casting tell B: the hood rim glows",
+   "note": "While a cast bar fills, the gold rim of his hood brightens and pulses, with a white light running round it. Arm wiggle still underneath. Ash Bolt, then Rite of Mending. Real game, true speed, x4."
+  },
+  {
+   "version": "v0.351",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.351-malrec-cast-c.gif",
+   "title": "Casting tell C: embers rise from the sleeves",
+   "note": "While a cast bar fills, small gold and orange embers rise out of both sleeve ends and drift up. Arm wiggle still underneath. Ash Bolt, then Rite of Mending. Real game, true speed, x4."
+  },
+  {
+   "version": "v0.351",
+   "date": "2026-12-06",
+   "lane": "art2",
+   "tag": "Malrec in game",
+   "file": "v0.351-malrec-death-eye.gif",
+   "title": "Round 4 finale eye: ends on you and holds; darker vein roots",
+   "note": "Your notes: after the summon it looked left again at the Bellringer. Cause: a random glance got picked while the eye was still coming out of the hood and played right after the summon. Now it goes you, Bellringer, Prior, then straight at you and holds about 3 s before it starts glancing around again. The hanging veins now have two darker pixels each running up into the eyeball, so they blend into it. Longer clip so you can see it settle. Real game, true speed, x5.",
+   "ask": [
+    "Eye ends on you and holds: right?",
+    "Darker vein roots: blend in now?"
+   ]
+  },
+  {
    "version": "v0.346",
    "date": "2026-12-06",
    "lane": "art2",
@@ -231,81 +288,6 @@
    "file": "v0.325-malrec-entrance.gif",
    "title": "Entrance: lantern dark, light fades up with the eye",
    "note": "The lantern is fully dark while he prays. As the eye opens the light fades up from nothing, climbing smoothly to the flare as the candles light. Real game, true speed, x5."
-  },
-  {
-   "version": "v0.324",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.324-malrec-entrance.gif",
-   "title": "Entrance: the light wakes with the eye",
-   "note": "Your note: as the eye starts to open the lantern starts brightening, and it keeps climbing smoothly (no jumps) to the flare as the candles light, as if you've woken him. Real game, true speed, x5.",
-   "ask": [
-    "Light waking with the eye feels right?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.324",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.324-malrec-death.gif",
-   "title": "Death: take A, now the only one",
-   "note": "Take A is baked in (the A/B switch is gone): he kneels, the eye bursts out and shoots up, the souls tear out of the kneeling robes, then the robes fold. Bosses back at 3 s as before. Real game, true speed, x5."
-  },
-  {
-   "version": "v0.322",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Malrec death draft",
-   "file": "v0.322-malrec-death-a.gif",
-   "title": "Death, take A: eye first",
-   "note": "He staggers and kneels (quicker than before). The eye bursts out of his hood with a puff of dark smoke and shoots straight up while he stays kneeling. Then the two demon souls tear out of the kneeling robes, and only after that do the robes fold to the floor. The bosses still turn solid at 3 s. Real game, true speed, x5. In game: add ?mdeath=a to the link.",
-   "ask": [
-    "Take A or take B?",
-    "A: is the eye's burst dramatic enough, or should it hang a moment before the souls come?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.322",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Malrec death draft",
-   "file": "v0.322-malrec-death-b.gif",
-   "title": "Death, take B: hood, eye, robe, souls",
-   "note": "Your order: the empty hood floats up and back off his shoulders, showing the eye. The eye rises, and as it gets higher the robe falls to the floor. The two souls fly out of the falling robe and become the Bellringer and the Prior at about 3 s, the same as before. Real game, true speed, x5. This is the default now (?mdeath=a shows take A, ?mdeath=old the old one).",
-   "ask": [
-    "B: does the hood floating off read, or does it need to go higher or float away?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.322",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.322-malrec-lantern-walk.gif",
-   "title": "Lantern sway while he walks",
-   "note": "Walking, the lantern no longer jumps with each bob frame. It hangs where it hangs when he stands and sways slowly from side to side (2 px over 2.4 s, eased) with its small float. Standing and attacks are unchanged. Real game, true speed, x4.",
-   "ask": [
-    "Sway eerie enough (bigger, slower, or just right)?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.322",
-   "date": "2026-11-30",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.322-malrec-entrance.gif",
-   "title": "Entrance: eye opens first, then the light",
-   "note": "As he lifts his head the eye snaps open in the dark (0.3 s in, was 0.74 s) and stares for about half a second with the lantern still dim. Then the lantern light comes on, and it flares as the candles start. By the time he's standing the light is fully on. Real game, true speed, x5.",
-   "ask": [
-    "Eye-then-light order reads?"
-   ],
-   "answered": true
   }
  ]
 }

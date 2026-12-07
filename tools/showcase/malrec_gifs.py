@@ -91,6 +91,13 @@ for _t in 'abc': JOIN['r4' + _t] = [('v0.351-malrec-cast-' + _t, ['malrecbolt2',
 SETUP['malreceyedeathlong'] = SETUP['malreceyedeath'].replace('W.n=125', 'W.n=270'); AREA['malreceyedeathlong'] = 'dungeon1_f2'
 CLIPS['malreceyedeathlong'] = ('eye-death-long', 100, 72, (0, 0))  # long enough to see the eye settle on you and hold
 JOIN['r4d'] = [('v0.351-malrec-death-eye', ['malreceyedeathlong'], 5)]
+# round 5 (owner Dec 7): crook lands on you at his real reach, big vestment sleeve lift + squint + lantern glow, softer vein roots
+JOIN['r5'] = [('v0.354-malrec-swing', ['malrecswing', 'malrecswingl'], 5), ('v0.354-malrec-cast', ['malrecbolt2', 'malrecrite'], 4),
+              ('v0.354-malrec-death-eye', ['malreceyedeathlong'], 5)]
+# the lifted vestment sleeves reach further out than the old framing: wider takes of the two casts
+for _k, _w in (('malrecbolt2', 140), ('malrecrite', 120)):
+    SETUP[_k + 'w'], AREA[_k + 'w'] = SETUP[_k], AREA[_k]; CLIPS[_k + 'w'] = (CLIPS[_k][0] + '-wide', _w, CLIPS[_k][2] + 8, (CLIPS[_k][3][0] - 6, CLIPS[_k][3][1]))
+JOIN['r5c'] = [('v0.354-malrec-cast', ['malrecbolt2w', 'malrecritew'], 4)]
 args = sys.argv[1:] or list(CLIPS)
 for sc in args:
     if sc in JOIN:

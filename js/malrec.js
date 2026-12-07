@@ -50,12 +50,13 @@ function lanStep(m,tx,ty,k){let L=m.lan;const dt=L?Math.min(0.1,Math.max(0,time-
 function lanDraw(im,ln,x,y,d){if(!im)return;const X=Math.round(x),Y=Math.round(y),left=d<0?X-(ln.x+im.w-1):X+ln.x;lx.drawImage(d<0?im.f:im.c,left,Y+ln.y)}
 // render.js, either side of his body: front=0 before it (moves the lantern), front=1 after (his eye's blink, the lantern).
 function malrecLan(m,pf,front){if(m.def.img!=='malrec'||!pf)return;const d=m.dir<0?-1:1;
-  if(front){malrecEye(m,pf);malrecStaff(m,pf)}if(!pf.lp)return;
+  const sb=!!(pf.st&&pf.st.b);if(front){malrecEye(m,pf);if(!sb)malrecStaff(m,pf)}else if(sb)malrecStaff(m,pf); // st.b: the swing's hit picture passes behind his hood (Dec 7: so the crook can land on you at his real reach)
+  if(!pf.lp)return;
   // v0.322 (owner, Nov 30 20:43: choppy/rattly while he walks): walking, it no longer follows each bob frame's spot; it
   // hangs where it hangs standing and sways in a slow, eased side-to-side (LAN.sway px over LAN.swayT s), easing gently.
   if(!front&&pf.calm&&m.malMv){const s=MALREC_BODY.lan.idle[0][0];lanStep(m,m.x+d*s[0]+Math.sin(time*2*Math.PI/LAN.swayT)*LAN.sway,m.y+1+s[1]+LAN.down,LAN.kWalk);return}
   if(!front){const lg=poseLunge(m);lanStep(m,m.x+lg.dx+d*pf.lp[0],m.y+1+lg.dy+pf.lp[1]+LAN.down,m.casting||m.cpK||m.swT>0?LAN.kCast:LAN.k);return}
-  const L=m.lan;if(!L)return;lanDraw(lanPic(pf,pf.pal),pf.ln,L.x,L.y+Math.round(Math.sin(time*2*Math.PI/LAN.bob+(m.nid||0))*0.9),d)}
+  const L=m.lan;if(!L)return;lanDraw(lanPic(pf,pf.pal),pf.ln,L.x,L.y+Math.round(Math.sin(time*2*Math.PI/LAN.bob+(m.nid||0))*0.9),d);malrecCastGlow(m,pf)}
 
 // ---------- His one white eye (Art 2, v0.317; owner picked draft 3, Nov 30) ----------
 // tools/malrec_eye.py opened his hood and put the open eye in every frame where his face shows (eb = its 7x5 box in the
@@ -97,16 +98,15 @@ function malrecStaff(m,pf){const d=m.dir<0?-1:1;let st=pf.st,tx,ty;
   else{const a=1-Math.exp(-dt*STF.k);S.x+=(tx-S.x)*a;S.y+=(ty-S.y)*a;S.tt=time}
   staffDraw(stfPic(st,pf.pal||MALREC_BODY.pal),st,S.x,S.y,d)}
 
-// ---------- His casting tell (Art 2, round 4; owner Dec 6: the arm wiggle "kind of reads", he wants another sign) ----------
-// Three small takes to pick from (the robe never opens): a = the eye narrows and its pupil burns, b = the gold rim of his
-// hood glows with a light running round it, c = embers rise from both sleeve ends. ?mcast=a|b|c|off to compare; the
-// default is a until the owner picks. Drawn only while a cast bar fills (m.casting). Looks only (Math.random, never rng()).
-const MCAST_OPT=(location.search.match(/[?&]mcast=(a|b|c|off)\b/)||[])[1]||'a';
-const MCAST={pupil:[[10,7],[10,8]],lid:[[8,6],[9,6],[10,6],[11,6],[12,6]],sleeves:[[1,17],[21,17]],
-  rim:(()=>{const R=MALREC_BODY.stand,o=[];for(let y=0;y<=10;y++)for(let x=0;x<R[y].length;x++)if('yY'.includes(R[y][x]))o.push([x,y]);return o})()};
-function malrecCastTell(m,pf,dx,dy){if(!m.casting||MCAST_OPT==='off'||pf.calm)return;const im=pf.im,d=m.dir<0,
-  px=(x,y,c)=>{lx.fillStyle=c;lx.fillRect(d?dx+im.w-1-x:dx+x,dy+y,1,1)},p=Math.floor(time/0.12)%2;
-  if(MCAST_OPT==='a'){MCAST.lid.forEach(([x,y])=>px(x,y,'#0e0a0c'));MCAST.pupil.forEach(([x,y],i)=>px(x,y,(i+p)%2?'#ffd070':'#ff8a3c'))}
-  else if(MCAST_OPT==='b'){const L=MCAST.rim,n=L.length,h=Math.floor(time/0.06)%n;L.forEach(([x,y],i)=>px(x,y,Math.abs(i-h)<=1||Math.abs(i-h)>=n-1?'#ffffff':(p?'#ffe890':'#f8dc78')))}
-  else if(Math.random()<0.35){const s=MCAST.sleeves[Math.floor(Math.random()*2)],X=d?dx+im.w-1-s[0]:dx+s[0];
-    parts.push({x:X+fr(-1,1),y:dy+s[1],vx:fr(-3,3),vy:fr(-16,-8),t:0,life:fr(0.35,0.7),col:Math.random()<0.5?'#ffd070':'#ff8a3c'})}}
+// ---------- His casting tell (Art 2; owner Dec 7 picked from the round-4 takes) ----------
+// While a cast bar fills: the sleeves lift (baked into the cast pictures by tools/malrec_wire.py), the eye squints (the
+// top row of the eye goes dark) and the lantern's glow swells with the bar. The burning pupil, hood rim and sleeve
+// embers takes were dropped. Looks only.
+function malrecCastTell(m,pf,dx,dy){if(!m.casting||pf.calm)return;const im=pf.im,d=m.dir<0,e=pf.eb;
+  lx.fillStyle='#0e0a0c';for(let x=e[0]+1;x<=e[0]+5;x++)lx.fillRect(d?dx+im.w-1-x:dx+x,dy+e[1],1,1)}
+// the lantern swells as the bar fills: a warm halo, small at the start, biggest just before he lets go
+function malrecCastGlow(m,pf){const L=m.lan,c=m.casting;if(!L||!c||!pf.ln)return;const p=Math.min(1,(c.t||0)/(c.dur||1)),
+  x=Math.round(L.x),y=Math.round(L.y)+pf.ln.y+3,r=2+p*4,pulse=0.85+0.15*Math.sin(time*14);
+  lx.save();lx.globalCompositeOperation='lighter';
+  [[r+2,0.10],[r,0.18],[r*0.55,0.28]].forEach(([R,a])=>{lx.globalAlpha=a*(0.4+0.6*p)*pulse;lx.fillStyle='#ffb060';lx.beginPath();lx.arc(x,y,R,0,Math.PI*2);lx.fill()});
+  lx.restore()}
