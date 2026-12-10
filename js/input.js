@@ -106,7 +106,9 @@ function escKey(){
   if(arranging){setArranging(false);return}
   if(player.target)player.target=null;
 }
-window.addEventListener('keydown',e=>{if(typing(e)){if(e.key==='Escape')e.target.blur();return} // typing a chat line or a code isn't moving or casting (Esc leaves the box)
+window.addEventListener('keydown',e=>{if(typing(e)){if(e.key==='Escape')e.target.blur();
+    if(e.key==='Tab'&&e.target.id==='netmsg'){e.preventDefault();e.target.blur();tabTarget(e.shiftKey)} // Tab leaves the chat box and targets, like other MMOs
+    return} // typing a chat line or a code isn't moving or casting (Esc leaves the box)
   if(e.ctrlKey||e.metaKey||e.altKey)return; // browser shortcuts (Ctrl+R, Ctrl+1 for tabs) stay the browser's
   if(keyBindSlot!==null){ // Settings is waiting for a new spell key: this press is the answer, not a cast (js/ui.js)
     if($('menuUI').classList.contains('show')){e.preventDefault();if(!e.repeat)bindSpellKey(e);return}
@@ -116,7 +118,7 @@ window.addEventListener('keydown',e=>{if(typing(e)){if(e.key==='Escape')e.target
   if(e.repeat)return; // holding a key down doesn't machine-gun casts or windows
   {const si=slotForKey(e);if(si>=0&&si<NSLOTS){e.preventDefault();castSlot(si);return}}
   {const pi=petForKey(e);if(pi>=0){e.preventDefault();petKey(pi);return}} // pet keys (pet bar): pick a pet, again to send it // a bound key only casts (no browser quick-find on ' or /)
-  if(e.key==='Tab'){e.preventDefault();if(e.shiftKey)backTarget();else nextTarget()}
+  if(e.key==='Tab'){e.preventDefault();tabTarget(e.shiftKey)} // PC tab-targeting (owner, Dec 10): js/ui.js tabTarget
   const k=e.key.toLowerCase();
   if(k==='c'){if($('charUI').classList.contains('show'))escKey();else{charTab='char';charSel=null;openModal('charUI')}}
   if(k==='z'&&!e.shiftKey)toggleSit(); // owner (Nov 29): Z sits and stands, like the Sit button

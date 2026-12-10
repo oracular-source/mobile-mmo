@@ -364,7 +364,7 @@ function renderGroup(){const box=$('groupbox');if(!box)return;
     else if(id==='netjoin'){saveName();netJoin(($('netcode')||{}).value)}
     else if(id==='netleave')netClose(false);
     else if(id==='netsend'){const i=$('netmsg');netSay(i.value);i.value=''}});
-  box.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='netmsg'){netSay(e.target.value);e.target.value=''}else if(e.target.id==='netcode'){saveName();netJoin(e.target.value)}});
+  box.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='netmsg'){netSay(e.target.value);e.target.value='';e.target.blur()}else if(e.target.id==='netcode'){saveName();netJoin(e.target.value)}});
   // The page going away (tab closed, or the phone putting it to sleep): tell everyone, but as "away", so they wait for you
   // to come back instead of ending the game. Leave (the button) is the only real goodbye.
   window.addEventListener('pagehide',()=>{if(net.state==='on')netSend({t:'bye',away:1})});

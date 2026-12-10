@@ -761,3 +761,4 @@ M1. ✅ **Built v0.336 (1 helper): road border matched tile for tile, two-wide c
 - v0.305 Sound: loot round 4: blue/pink gear plays only its rarity sound, the old v0.286 blue tune is back, light crunch on in the game, sound archive (`js/data/sound_archive.js`) for sounds taken out of play
 - **v0.324** **Malrec finished** (Art 2 chat): death take A baked in (eye first, then souls, then the robes fold), entrance light brightens as the eye opens. Looks only, sim unchanged.
 - **v0.322** **Malrec drafts** (Art 2 chat, no helpers): two death takes behind `?mdeath=a|b|old` (B default), eased walking lantern sway, entrance eye opens before the lantern light. Looks only, sim unchanged.
+- **v0.325** **The Prior's room slow back to 40%** (Desk, owner's call): his flood water slows you to 60% speed again, as in every earlier pass; the finale keeps its own 50% slow. Sim unchanged.

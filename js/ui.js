@@ -732,6 +732,22 @@ function backTarget(){
   if(!list.length){log('No targets nearby.','#9aa');return}
   const i=list.indexOf(player.target);switchTarget(list[i<0?list.length-1:(i-1+list.length)%list.length]);
 }
+// Tab on a keyboard (owner, Dec 10: "make it so you can tab target on the computer"). The phone's Next/Back reach 130 px,
+// about a phone screen; a computer shows far more, so Tab reaches anything on screen you can see (line of sight). It steps to the
+// nearest mob you haven't tabbed to yet, so moving mobs can't bounce it between the same two; once you've been round them
+// all (or after a pause) it starts again from the nearest. Shift+Tab goes back to the one before.
+let tabSeen=[],tabAt=0;
+function tabTarget(back){
+  const onScreen=m=>Math.abs(m.x-player.x)<=Math.max(130,VW/2)&&Math.abs(m.y-player.y)<=Math.max(130,VH/2);
+  const list=mobs.filter(m=>!m.dead&&!m.ent&&!charmOf(m)&&onScreen(m)&&sightClear(player,m)).sort((a,b)=>dist(a,player)-dist(b,player));
+  if(!list.length){log('No targets in sight.','#9aa');return}
+  if(time-tabAt>4)tabSeen=[];tabAt=time;
+  tabSeen=tabSeen.filter(m=>list.includes(m));
+  if(player.target&&list.includes(player.target)&&!tabSeen.includes(player.target))tabSeen.push(player.target);
+  if(back){if(tabSeen.length>1){tabSeen.pop();player.target=tabSeen[tabSeen.length-1]}else backTarget();return}
+  let m=list.find(x=>!tabSeen.includes(x));
+  if(!m){tabSeen=player.target?[player.target]:[];m=list.find(x=>x!==player.target)||list[0]}
+  tabSeen.push(m);switchTarget(m)}
 function switchTarget(m){if(!m||m===player.target||m.ent)return; // ent: Malrec praying or rising can't be targeted
 player.target=m}
 function toggleSit(){if(player.dead)return;player.sit=!player.sit;if(player.sit){player.tx=null;player.cast=null;log('You sit down.','#9aa')}else log('You stand up.','#9aa')}
