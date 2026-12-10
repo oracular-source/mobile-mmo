@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.360** (Dec 7, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.361** (Dec 10, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -20,6 +20,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Dec 7: board cleanup done** (166 KB → 70 KB: finished cards, stale known issues, old changelog to `docs/archive.md`; ideas from Known issues to `docs/backlog.md`; nothing deleted). Dec 6 calls are all in Code's **B2**. **Desk next:** progression plan (levels 1–50+, tanking/threat pass), then the Zone 1 polish audit, then the Bard call after P4. **Waiting on the owner:** wolf pilot questions (Art 1), Malrec 0f picks (Art 2), fire pass (Sound); playtest: 2-player test, soul check, timed climb, two-phone jump, borders walk, wizard's lines. |
 
 ## Last shipped (Nov 28–30)
+- v0.361 Desk (owner's friend's report): teammates see your totem, ground circles, Spike Traps and Phantasm copy; new Code card MP1 (a guest's Phantasm doesn't pull host monsters; audit of what else teammates can't see)
 - v0.360 Art 2: Malrec casting sleeves grow from his shoulders, gold hem moves with the cuff
 - v0.358 Art 2: Malrec casting sleeves raised just a bit (round 5 approved otherwise)
 - v0.357 Code: B2 batched balance pass (unlock order, Flame Wall replaces Gate, 5 new spells, 2 cuts, mana by role, aggro by level, Wolfwood/Chapel packs + Chapel XP, new-spell glow, balance pass)

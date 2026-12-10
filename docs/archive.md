@@ -759,3 +759,5 @@ M1. ✅ **Built v0.336 (1 helper): road border matched tile for tile, two-wide c
 - v0.312 Sound: spell casts by school (six schools: a rising hum while the cast bar fills, a release when the spell goes off, warmer for heals and buffs, every spell its own pitch); other players' spells faint
 - v0.309 Sound: loot picks: silver bell back for blue (old tune archived), key keeps its ping, loot sound waits for the monster's death cry to finish, crunch Soft (between Off and Light) on everything
 - v0.305 Sound: loot round 4: blue/pink gear plays only its rarity sound, the old v0.286 blue tune is back, light crunch on in the game, sound archive (`js/data/sound_archive.js`) for sounds taken out of play
+- **v0.324** **Malrec finished** (Art 2 chat): death take A baked in (eye first, then souls, then the robes fold), entrance light brightens as the eye opens. Looks only, sim unchanged.
+- **v0.322** **Malrec drafts** (Art 2 chat, no helpers): two death takes behind `?mdeath=a|b|old` (B default), eased walking lantern sway, entrance eye opens before the lantern light. Looks only, sim unchanged.

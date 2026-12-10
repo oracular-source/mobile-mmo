@@ -860,10 +860,12 @@ function render(){
     if(t&&!t.dead){const im=tq?(IMG[tq.img]||IMG.pet):IMG[t.def.img];targetRing(tq||t,im?im.w:16,tq?TARGET_ALLY:TARGET_FOE)}
     const al=net.state==='on'&&player.allyId&&peers.get(player.allyId);if(al&&peerHere(al)&&!al.dead)targetRing(al,15,TARGET_ALLY)}
   // Holy ground: a dotted gold ring on the floor that blinks out in its last 3 seconds.
-  grounds.forEach(g=>{if(g.t<3&&Math.floor(time*6)%2)return;lx.fillStyle=g.col;for(let a=0;a<48;a++){if((a+Math.floor(time*4))%4===0)continue;const an=a/48*Math.PI*2;lx.fillRect(Math.round(g.x+Math.cos(an)*g.r),Math.round(g.y+Math.sin(an)*g.r*0.6),1,1)}});
+  // Other players' circles, totems and traps in your area too (owner, Dec 10: a friend couldn't see the Shaman's totem).
+  const gAll=grounds.slice(),tAll=traps.slice();if(net.state==='on')peers.forEach(p=>{if(p.z!==zoneId)return;(p.grounds||[]).forEach(g=>gAll.push(g));(p.traps||[]).forEach(q=>tAll.push(q))});
+  gAll.forEach(g=>{if(g.t<3&&Math.floor(time*6)%2)return;lx.fillStyle=g.col;for(let a=0;a<48;a++){if((a+Math.floor(time*4))%4===0)continue;const an=a/48*Math.PI*2;lx.fillRect(Math.round(g.x+Math.cos(an)*g.r),Math.round(g.y+Math.sin(an)*g.r*0.6),1,1)}});
   // Venom Totem: a little carved post in the middle of its ring. Spike Traps: grey spikes on the ground.
-  grounds.forEach(g=>{if(!g.totem)return;const x=Math.round(g.x),y=Math.round(g.y);lx.fillStyle='#0b0a0f';lx.fillRect(x-2,y-9,4,10);lx.fillStyle='#6e4a2a';lx.fillRect(x-1,y-8,2,8);lx.fillStyle=Math.floor(time*3)%2?'#7a9a3a':'#9be37a';lx.fillRect(x-1,y-9,2,2)});
-  traps.forEach(tr=>{const x=Math.round(tr.x),y=Math.round(tr.y);lx.fillStyle='#8d8692';for(let i=-3;i<=3;i+=2)lx.fillRect(x+i,y-1-((i+3)%4?0:1),1,2);lx.fillStyle='#4a3b33';lx.fillRect(x-4,y+1,9,1)});
+  gAll.forEach(g=>{if(!g.totem)return;const x=Math.round(g.x),y=Math.round(g.y);lx.fillStyle='#0b0a0f';lx.fillRect(x-2,y-9,4,10);lx.fillStyle='#6e4a2a';lx.fillRect(x-1,y-8,2,8);lx.fillStyle=Math.floor(time*3)%2?'#7a9a3a':'#9be37a';lx.fillRect(x-1,y-9,2,2)});
+  tAll.forEach(tr=>{const x=Math.round(tr.x),y=Math.round(tr.y);lx.fillStyle='#8d8692';for(let i=-3;i<=3;i+=2)lx.fillRect(x+i,y-1-((i+3)%4?0:1),1,2);lx.fillStyle='#4a3b33';lx.fillRect(x-4,y+1,9,1)});
   // Trees in view join the depth sort (v0.30): whoever stands north of a trunk is drawn first, so the crown covers them.
   // Everyone and every tree in view, in one reused list (no new arrays each frame), then sorted north to south.
   // Same order as before (mobs, NPCs, pets, decoy, you, trees) going in, and the sort keeps ties in that order.
@@ -871,7 +873,7 @@ function render(){
   for(let i=0;i<mobs.length;i++)ents.push(mobs[i]);
   if(zoneId==='over')for(let i=0;i<npcs.length;i++)ents.push(npcs[i]);
   if(A0&&A0.folk)for(let i=0;i<A0.folk.length;i++)ents.push(A0.folk[i]); // Town 1's townsfolk
-  if(pet)ents.push(pet);if(pet2)ents.push(pet2);if(decoy)ents.push(decoy);ents.push(player);peersHere().forEach(p=>{ents.push(p);(p.pets||[]).forEach(q=>ents.push(q))});if(net.state==='on')peers.forEach(p=>{if(p.dead&&p.z===zoneId)ents.push(p)}); // fallen players lie where they fell (card A) // other players and their pets (multiplayer, js/net.js)
+  if(pet)ents.push(pet);if(pet2)ents.push(pet2);if(decoy)ents.push(decoy);ents.push(player);peersHere().forEach(p=>{ents.push(p);(p.pets||[]).forEach(q=>ents.push(q))});if(net.state==='on')peers.forEach(p=>{if(p.dead&&p.z===zoneId)ents.push(p);if(p.dec&&p.z===zoneId)ents.push(p.dec)}); // fallen players lie where they fell (card A) // other players and their pets (multiplayer, js/net.js)
   if(A0){const tv=treesInView(A0);for(let i=0;i<tv.length;i++)ents.push(tv[i])}
   ents.sort(byY);
   // A tree you (or your target) are behind fades so you never lose sight of the fight.
@@ -945,6 +947,7 @@ function render(){
       const auE=e.aura?time-e.aura.t0:9;if(auE>=AURA.t||e.cast)e.aura=null;
       e.atkTip=null;if(e.aura&&!e.sit){const q=tipAt(7,8);e.atkTip={x:q.x,y:q.y,p:auE/AURA.t,col:e.aura.col}}
       return}
+    if(e.pdec){const im=peerImg(e.p);if(im){lx.globalAlpha=0.45;drawSprite(im,e.x,e.y+1,e.dir*WALK_FLIP,0,false);lx.globalAlpha=1}return} // another player's Phantasm copy
     if(e===decoy){lx.globalAlpha=0.45;drawSprite(playerImg(),e.x,e.y+1,e.dir*WALK_FLIP,0,false);lx.globalAlpha=1;return}
     if(e===pet||e===pet2||e.rpet){const im=IMG[e.img||'pet']||IMG.pet,lo=petOff(e),ex=e.x+lo.dx,ey=e.y+lo.dy; // rpet: another player's pet; lo: its attack lunge
       if(e.img==='blade'){shadow(e.x,e.y,2);drawSprite(im,ex,ey-4+Math.round(Math.sin(time*3)),e.dir,0,false);return} // the sword floats

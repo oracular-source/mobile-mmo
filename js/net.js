@@ -217,6 +217,11 @@ function peerUpsert(d){const id=d.f;if(!id||id===net.myId)return null;const cls=
   p.ch=d.ch&&ITEMS[d.ch]?d.ch:'';p.hd=d.hd&&ITEMS[d.hd]?d.hd:'';p.oh=d.oh&&ITEMS[d.oh]?d.oh:'';p.lg=d.lg&&ITEMS[d.lg]?d.lg:''; // their chest, head, legs and off-hand looks
   const pl=Array.isArray(d.pt)?d.pt.slice(0,2):[];p.pets=pl.map((q,i)=>{const o=(p.pets&&p.pets[i]&&p.pets[i].img===q[0])?p.pets[i]:{rpet:1,img:IMG[q[0]]?q[0]:'pet',x:q[1],y:q[2],walk:0};
     o.tx=q[1];o.ty=q[2];if(!(o.swT>0))o.dir=q[3]<0?-1:1;o.hp=q[4];o.maxhp=q[5]||1;o.charm=q[6]?1:0;if(zoneChanged||Math.hypot(o.x-q[1],o.y-q[2])>48){o.x=q[1];o.y=q[2]}return o});
+  // Their ground circles, totem, traps and Phantasm copy (Dec 10): drawn on your phone, looks only (the hits stay theirs).
+  const okN=v=>typeof v==='number'&&isFinite(v);
+  p.grounds=(Array.isArray(d.gr)?d.gr.slice(0,3):[]).filter(g=>Array.isArray(g)&&okN(g[0])&&okN(g[1])).map(g=>({x:g[0],y:g[1],r:Math.min(80,Math.max(4,+g[2]||16)),col:typeof g[3]==='string'?g[3].slice(0,9):'#cfc8b2',totem:!!g[4],t:+g[5]||9}));
+  p.traps=(Array.isArray(d.tr)?d.tr.slice(0,2):[]).filter(q=>Array.isArray(q)&&okN(q[0])&&okN(q[1])).map(q=>({x:q[0],y:q[1]}));
+  p.dec=Array.isArray(d.dc)&&okN(d.dc[0])&&okN(d.dc[1])?{pdec:1,p:p,x:d.dc[0],y:d.dc[1],dir:d.dc[2]<0?-1:1}:null;
   return p}
 // A player's picture: their class's rags look with their weapon and gear looks (same pictures as yours, built once and kept).
 function peerImg(r){const it=r.w&&ITEMS[r.w],wid=it&&WEAPON_LOOKS[it.wt]&&it.look&&CLASS_WEAPON[r.cls]?r.w:'',
@@ -231,6 +236,8 @@ function netSendState(){const p=player,moving=p.tx!==null||joy.active||(settings
   netSend({t:'s',z:zoneId,x:Math.round(p.x*10)/10,y:Math.round(p.y*10)/10,d:p.dir,m:moving&&!p.sit?1:0,sit:p.sit?1:0,mt:riding()?1:0,dead:p.dead>0?1:0,hid:hidden()||p.fd>0?1:0,fd:p.fd>0?(p.fdStill?2:1):0,
     hp:Math.round(p.hp),mhp:Math.round(maxHP(p.lvl)),lv:p.lvl,cls:CLS,w:w&&ITEMS[w]?w:'',name:netName(),ch:inv.equip.chest||'',hd:inv.equip.head||'',oh:inv.equip.offhand||'',lg:inv.equip.legs||'',
     pt:[pet,pet2].filter(q=>q&&q.hp>0).map(q=>[q.img||'pet',Math.round(q.x),Math.round(q.y),q.dir<0?-1:1,Math.round(q.hp),Math.round(q.maxhp),q.charm?1:0]),
+    gr:grounds.map(g=>[Math.round(g.x),Math.round(g.y),Math.round(g.r),g.col,g.totem?1:0,Math.round(g.t*10)/10]), // your ground circles and totem (owner, Dec 10: teammates couldn't see them)
+    tr:traps.map(q=>[Math.round(q.x),Math.round(q.y)]),dc:decoy?[Math.round(decoy.x),Math.round(decoy.y),decoy.dir<0?-1:1]:0, // your Spike Traps and Phantasm copy, looks only
     c:p.cast&&!p.cast.a.melee?{n:p.cast.a.name,col:p.cast.a.col,p:Math.min(1,p.cast.time/p.cast.a.cast),e:Math.round(p.cast.time*100)/100,ai:castAimed(p.cast.a)?1:0,su:castSu(p.cast.a),L:p.cast.a.cast}:0})} // e, ai, su, L: seconds in, aimed (offensive) or not, su 1 summon wave, 2 buff hold (older versions ignore it), and the whole cast time, for the cast hold others see
 function netMsg(d){
   if(d.t==='hi'){const first=!peers.get(d.f),p=peerUpsert(d);if(!p)return;
