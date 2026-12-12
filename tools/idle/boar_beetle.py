@@ -1,6 +1,7 @@
 """Card 3 (Art 2): idle loops for the thornback boar and the Ironshell beetle, made by nudging small parts of today's picture.
-Body and feet stay planted; only the belly, an ear and the snout (boar) or the feelers, a mandible tip and the shell (beetle) move.
-Run from tools/idle: python3 boar_beetle.py  -> docs/media/clips/v0.365-idle-<key>.gif and tools/idle/<key>.json"""
+Body and feet stay planted; only the back bristles, an ear and the snout (boar) or the two feelers and the shell (beetle) move.
+Round 2 (owner): belly sag removed (read wrong), breath moved to the back; mandible click removed (pincers stay still).
+Run from tools/idle: python3 boar_beetle.py  -> docs/media/clips/v0.366-idle-<key>.gif and tools/idle/<key>.json"""
 import json, os
 from clip import load_today, save_clip
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,8 +24,12 @@ def done(g):
 # ---------- Thornback boar ----------
 def boar_frame(base, breathe=False, ear=False, sniff=False):
     g = grid(base)
-    if breathe:  # belly sags 1 px between the legs on the in-breath
-        put(g, [(11, 11, 'i'), (12, 11, 'i'), (11, 12, 'k'), (12, 12, 'k')])
+    if breathe:  # out-breath: the middle of the bristled back settles 1 px (columns 9-15); today's picture is the in-breath
+        old = [r[:] for r in g]
+        for x in range(9, 16):
+            g[0][x] = '.'
+            for y in range(1, 5):
+                g[y][x] = old[y - 1][x]
     if ear:  # ear tip pricks up 1 px on top of the head
         put(g, [(21, 3, 'k'), (21, 4, 'd')])
     if sniff:  # snout tip lifts 1 px (a sniff); the tusk below stays put
@@ -36,16 +41,16 @@ def boar():
     rows, pal = load_today('boar')
     F = lambda **k: boar_frame(rows, **k)
     seq = [  # (frame, ms): slow breaths, one ear flick, one double sniff; about 3.2 s
-        (F(), 600), (F(breathe=True), 700),
-        (F(), 300), (F(ear=True), 140), (F(), 260),
-        (F(breathe=True), 700),
+        (F(), 700), (F(breathe=True), 800),
+        (F(), 300), (F(ear=True), 140), (F(), 360),
+        (F(breathe=True), 800),
         (F(), 200), (F(sniff=True), 90), (F(), 90), (F(sniff=True), 90), (F(), 200),
     ]
     return seq, pal, rows
 
 
 # ---------- Ironshell ----------
-def beetle_frame(base, lift=False, lean=False, flick=False, click=False):
+def beetle_frame(base, lift=False, lean=0, flick=False):
     g = grid(base)
     if lift:  # shell rises a hair on the breath: the shell moves up 1 px, more underside shows
         old = [r[:] for r in g]
@@ -54,30 +59,31 @@ def beetle_frame(base, lift=False, lean=False, flick=False, click=False):
                 g[y - 1][x] = old[y][x]
         for x in range(0, 25):  # the gap under the raised rim shows the dark underside
             g[11][x] = old[12][x]
-    if lean:  # long feeler's top leans forward 1 px
+    if lean:  # long feeler's top leans 1 px forward (lean=1) or back (lean=-1); its base stays put
         for y, (x0, x1) in {0: (28, 28), 1: (27, 29), 2: (26, 28)}.items():
             seg = g[y][x0:x1 + 1]
             for x in range(x0, x1 + 1):
                 g[y][x] = '.'
             for i, ch in enumerate(seg):
                 if ch != '.':
-                    g[y][x0 + 1 + i] = ch
-        g[2][26] = '.'; g[2][27] = 'k'
+                    g[y][x0 + lean + i] = ch
+        if lean > 0:
+            g[2][26] = '.'; g[2][27] = 'k'
+        else:
+            g[2][28] = 'k'
     if flick:  # short feeler's tip flicks up 1 px
         put(g, [(32, 0, 'k'), (32, 1, 'a'), (31, 1, 'k'), (33, 1, 'k')])
-    if click:  # mandible tip pinches down 1 px
-        put(g, [(32, 9, 'k'), (32, 10, 'g'), (33, 10, 'k'), (32, 11, 'k'), (31, 10, 'a')])
     return done(g)
 
 
 def beetle():
     rows, pal = load_today('ironshell')
     F = lambda **k: beetle_frame(rows, **k)
-    seq = [  # shell breathes slowly; feelers move on their own beats; one mandible click; about 3.3 s
-        (F(), 500), (F(lean=True), 400), (F(lift=True, lean=True), 600),
-        (F(lift=True), 300), (F(lift=True, flick=True), 120), (F(lift=True), 200),
-        (F(), 400), (F(click=True), 110), (F(), 110), (F(click=True), 110),
-        (F(), 300), (F(flick=True), 120), (F(), 200),
+    seq = [  # shell breathes slowly; feelers move on their own beats; both twitch often; about 3.3 s
+        (F(), 400), (F(lean=1), 250), (F(lift=True, lean=1), 500),
+        (F(lift=True, flick=True), 150), (F(lift=True), 350), (F(lift=True, lean=-1), 250),
+        (F(lean=-1, flick=True), 120), (F(lean=-1), 300), (F(), 300),
+        (F(flick=True), 120), (F(), 150), (F(flick=True), 120), (F(), 300),
     ]
     return seq, pal, rows
 
@@ -89,7 +95,7 @@ def main(sheet=None):
         frames = [f for f, _ in seq]; ms = [m for _, m in seq]
         for f in frames:
             assert len(f) == len(rows) and all(len(r) == len(rows[0]) for r in f), key
-        print(save_clip('v0.365-idle-' + key, frames, pal, ms, scale=4, today=rows, today_pal=pal))
+        print(save_clip('v0.366-idle-' + key, frames, pal, ms, scale=4, today=rows, today_pal=pal))
         json.dump({'frames': frames, 'ms': ms, 'pal': pal}, open(os.path.join(HERE, key + '.json'), 'w'), indent=1)
         out[key] = (frames, pal)
     return out

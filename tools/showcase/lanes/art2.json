@@ -3,6 +3,111 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.366-idle-gnaw.gif",
+   "title": "Old Gnawbone idle, round 2",
+   "note": "Your notes: ear flick and chew gone. Breathing kept, a double nose sniff, and his tail redrawn clean (pink tail down to the ground, a small rusty jaw trap clamped on it) swinging slowly. His walk frames would get the same clean tail once you OK it. Draft round 2, not in the game yet. Left: today. Right: the new idle loop. True speed, x4.",
+   "ask": [
+    "New tail read right? It's short: make the picture wider for a longer tail?"
+   ]
+  },
+  {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.366-idle-boar.gif",
+   "title": "Thornback boar idle, round 2",
+   "note": "Belly breath gone. Breathing is on his back now (the bristled back sinks a pixel and comes back), plus the ear prick and snout sniff. Draft round 2, not in the game yet. Left: today. Right: the new idle loop. True speed, x4.",
+   "ask": [
+    "Does the back breath read as breathing? If the boar still isn't working, skip him?"
+   ]
+  },
+  {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.366-idle-ironshell.gif",
+   "title": "Ironshell idle, round 2",
+   "note": "Shell breath kept, pincers still; both feelers move on their own beats. Draft round 2, not in the game yet. Left: today. Right: the new idle loop. True speed, x4.",
+   "ask": [
+    "Good to go in?"
+   ]
+  },
+  {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.366-idle-bellringer.gif",
+   "title": "Bellringer idle, round 2",
+   "note": "Breath only, plus his ember eyes blink twice. Bell and eye dimming gone. Draft round 2, not in the game yet. Left: today. Right: the new idle loop. True speed, x4.",
+   "ask": [
+    "Good to go in?"
+   ]
+  },
+  {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.366-idle-prior.gif",
+   "title": "Drowned Prior idle, round 2",
+   "note": "Jaw fixed (the whole chin drops and stays joined to the face), lantern swings a little on its chain, eyes glance left and right. Weed drift and hem drip kept, faint. Draft round 2, not in the game yet. Left: today. Right: the new idle loop. True speed, x4.",
+   "ask": [
+    "Lantern swing enough as is?",
+    "Keep the weed drift and drip, or cut them?"
+   ]
+  },
+  {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.366-idle-boss1-a.gif",
+   "title": "Skeleton King idle, take A: head scratch",
+   "note": "Stands still, then his free arm comes up and scratches his skull three times and drops. Eye flicker, cloak and jaw gone. Draft round 2, not in the game yet. Left: today. Right: the new idle loop. True speed, x4."
+  },
+  {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.366-idle-boss1-b.gif",
+   "title": "Skeleton King idle, take B: head pop",
+   "note": "Stands still, then his free arm lifts his head off his neck for half a second (violet light from the open neck) and sets it back. Draft round 2, not in the game yet. Left: today. Right: the new idle loop. True speed, x4."
+  },
+  {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.366-idle-bride.gif",
+   "title": "Weeping Bride idle, round 2",
+   "note": "Only the hem tatters (her floating legs) and the tear. Veil ripple and sob gone. Draft round 2, not in the game yet. Left: today. Right: the new idle loop. True speed, x4.",
+   "ask": [
+    "Good to go in?"
+   ]
+  },
+  {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "title": "Skeleton King: pick a take",
+   "ask": [
+    "Head scratch (A) or head pop (B)? Arm reads OK as a bone arm?"
+   ],
+   "for": [
+    "v0.366-idle-boss1-a.gif",
+    "v0.366-idle-boss1-b.gif"
+   ]
+  },
+  {
    "version": "v0.365",
    "date": "2026-12-11",
    "lane": "art2",
@@ -26,7 +131,8 @@
    "ask": [
     "Breath calm enough as a flat 1 px rise across his back?",
     "Give the trap tail a tiny twitch where it meets the body?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.365",
@@ -38,7 +144,8 @@
    "note": "Tail tip lifts then dips, quick double sniff, one ear flick. No breathing: the spikes already touch the top of the picture. Draft only, not in the game yet. Left: today's still picture. Right: the new idle loop (plays only while it stands still). True speed, x4.",
    "ask": [
     "Should the small rats breathe too? (makes their picture 1 px taller)"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.365",
@@ -61,7 +168,8 @@
     "The ear prick adds a 1 px ear tip that isn't normally there: OK?",
     "Belly breath too faint at real size?",
     "Want a tail flick too?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.365",
@@ -73,7 +181,8 @@
    "note": "Long feeler leans, shell lifts 1 px on a slow breath, short feeler flicks, mandible clicks twice. Legs and head stay put. Draft only, not in the game yet. Left: today's still picture. Right: the new idle loop (plays only while it stands still). True speed, x4.",
    "ask": [
     "Does the shell lift read as breathing, not bobbing?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.365",
@@ -85,7 +194,8 @@
    "note": "Heavy slow breathing (hump and shoulder rise 1 px), ember eyes dim twice, the handbell on his belt tips with each breath. Draft only, not in the game yet. Left: today's still picture. Right: the new idle loop (plays only while it stands still). True speed, x4.",
    "ask": [
     "Handbell swing on every breath, or only every few breaths?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.365",
@@ -98,7 +208,8 @@
    "ask": [
     "Keep the jaw sag (makes the mouth look longer)?",
     "Lantern dimming barely shows: make it stronger?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.365",
@@ -110,7 +221,8 @@
    "note": "Undead, so no breathing: violet eye fire flickers with a lick of flame, one cloak tatter lifts and settles, jaw clacks once. Draft only, not in the game yet. Left: today's still picture. Right: the new idle loop (plays only while it stands still). True speed, x4.",
    "ask": [
     "Add the free arm swaying a pixel as a 4th motion?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.365",
@@ -123,7 +235,8 @@
    "ask": [
     "Veil ripple is faint: OK, or swing it out more?",
     "Should her head dip a pixel when she sobs?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.365",
@@ -145,7 +258,8 @@
     "v0.365-idle-prior.gif",
     "v0.365-idle-boss1.gif",
     "v0.365-idle-bride.gif"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.359",
@@ -272,58 +386,6 @@
    "ask": [
     "Eye ends on you and holds: right?",
     "Darker vein roots: blend in now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.346",
-   "date": "2026-12-06",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.346-malrec-swing.gif",
-   "title": "Round 3 swing: the staff swings by itself over the top",
-   "note": "Found why the staff vanished in the game: the swing pictures never got their staff, so it simply wasn't drawn (the eye's up/down look was missing too). Now the floating staff does its own swing: it leans back, tips back over his head while he holds, turns over the top and brings the crook down in front of him onto you, then settles beside him. His body stays still and his eye looks up at the staff, then down as it lands. Both ways. Real game, true speed, x5.",
-   "ask": [
-    "Does the floating staff's over-the-top swing read now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.346",
-   "date": "2026-12-06",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.346-malrec-cast.gif",
-   "title": "Round 3 cast: a little arm movement",
-   "note": "Your note: while he casts, his sleeves swell out a pixel on both sides and back, about every 0.15 s. It's a small wiggle under the robe and the robe never opens. Real game, true speed, x4.",
-   "ask": [
-    "Arm wiggle while casting: right size?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.346",
-   "date": "2026-12-06",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.346-malrec-entrance.gif",
-   "title": "Round 3 entrance: the staff swings up slowly with the light",
-   "note": "Your note: the staff starts swinging up off the floor as the light comes on and rises slowly over about 1.4 s, one step at a time, like the lantern. It's upright as he stands, then lifts off the floor into its float. Real game, true speed, x5.",
-   "ask": [
-    "Staff rising slowly with the light: right speed?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.346",
-   "date": "2026-12-06",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.346-malrec-death-eye.gif",
-   "title": "Round 3 finale eye: veins hanging out of it, dripping",
-   "note": "Your correction: the eyeball's veins are back exactly as they were. Instead, three thin veins hang out of the bottom of the eye (different lengths, swaying a little). Every few seconds a drop of blood swells at one tip, stretches and drips off. The look order (you, Bellringer, Prior, you) is unchanged. Real game, true speed, x5.",
-   "ask": [
-    "Hanging veins with blood dripping from the tips: what you meant?"
    ],
    "answered": true
   }

@@ -1,5 +1,5 @@
 """Card 3 (Art 2): idle loops for the two Dungeon 1 bosses (Bellringer, Drowned Prior), drawn by editing today's still.
-Run from tools/idle: python3 bosses_a.py  -> docs/media/clips/v0.365-idle-<key>.gif and tools/idle/<key>.json"""
+Run from tools/idle: python3 bosses_a.py  -> docs/media/clips/v0.366-idle-<key>.gif and tools/idle/<key>.json"""
 import json, os
 from clip import load_today, save_clip
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -13,58 +13,57 @@ def flat(g):
     return [''.join(r) for r in g]
 
 
-# ---------- Bellringer: heavy breathing (back hump rises 1 px), ember eyes flicker, belt handbell sways ----------
+# ---------- Bellringer (round 2, owner): breath only, plus a quick eye blink ----------
 def bellringer():
     base, pal = load_today('bellringer')
-    pal = dict(pal); pal['N'] = '#c4501e'   # dimmer ember for the flicker (same hue, no glow added)
 
-    def make(up=False, dim=False, bell=0):
+    def make(up=False, blink=False):
         g = grid(base)
-        if up:   # the hump of his back (cols 0-5) lifts one pixel; head, fists and feet stay put
+        if up:   # the hump of his back (cols 0-5) lifts one pixel; head, maul and feet stay put
             for y in range(5, 12):
                 for x in range(0, 6):
                     g[y][x] = base[y + 1][x]
-        if dim:
-            for x, y in ((10, 11), (14, 11)):
-                g[y][x] = 'N'
-        if bell:  # handle (row 19-20) stays; the bell body (rows 21-23) tips one pixel
-            body = {(x, y): base[y][x] for y in (21, 22, 23) for x in (8, 9)}
-            for (x, y) in body:
-                g[y][x] = 'q'
-            for (x, y), c in body.items():
-                g[y][x + bell] = c
+        if blink:  # ember eyes shut: same dark as the face under the hood
+            g[11][10] = g[11][14] = 'j'
         return flat(g)
 
-    frames = [make(), make(up=True, bell=1), make(up=True), make(up=True, dim=True), make(up=True),
-              make(bell=-1), make(), make(dim=True)]
-    ms = [600, 450, 500, 110, 290, 450, 450, 110]
+    frames = [make(), make(up=True), make(up=True, blink=True), make(up=True), make(), make(blink=True), make()]
+    ms = [800, 550, 110, 550, 700, 110, 300]
     return 'bellringer', frames, ms, pal, base
 
 
-# ---------- Drowned Prior: water drips from the hem, weed strands drift, slack jaw drops, lantern breathes ----------
+# ---------- Drowned Prior (round 2): jaw sags (kept connected), lantern swings, eyes glance, weed drift, hem drip ----------
 def prior():
     base, pal = load_today('prior')
-    pal = dict(pal); pal['U'] = '#d8a850'; pal['V'] = '#f0d890'   # lantern a shade dimmer
 
-    def make(dim=False, weed=False, jaw=False, drop=0):
+    def make(eyes=0, lamp=0, weed=False, jaw=False, drop=0):
         g = grid(base)
-        if dim:
-            for y in range(19, 22):
-                g[y][22] = {'u': 'U', 'v': 'V', 'w': 'w'}[base[y][22]]
+        if eyes == -1:   # glance left: both pale eyes one pixel back in their sockets
+            g[6][7], g[6][8], g[6][11], g[6][12] = 'f', 'd', 'f', 'd'
+        elif eyes == 1:  # glance right: right eye slides to the socket's far side (left eye is already there)
+            g[6][12], g[6][13] = 'd', 'f'
+        if lamp:  # lantern swings on its chain: -1 = bottom swings in, +1 = top tips in (bottom out)
+            rows = (21, 22) if lamp == -1 else (18, 19)
+            for y in rows:
+                g[y][19:24] = list(base[y][20:25]); g[y][24] = '.'
+            if lamp == -1:
+                g[23][20:24] = list(base[23][21:24]) + ['.']; g[24][21] = 'k'; g[24][22] = '.'
         if weed:   # lower tips of the two hanging strands drift one pixel with the water
             g[23][4] = g[24][4] = 'r'; g[23][5] = g[24][5] = 'j'; g[25][3] = 'r'; g[25][4] = 'h'
             g[23][16] = g[24][16] = 'r'; g[23][17] = g[24][17] = 'j'; g[25][17] = 'r'; g[25][18] = 'h'
-        if jaw:    # slack jaw sags: mouth opens a pixel, chin drops into the hood shadow
-            g[10][9] = g[10][10] = 'd'; g[11][9] = 'e'; g[11][10] = 'e'
+        if jaw:    # slack jaw: mouth opens a pixel, the whole chin (3 px) drops with skin down both cheeks
+            g[10][8] = 'e'; g[10][9] = g[10][10] = 'd'; g[10][11] = 'e'
+            g[11][8] = 'd'; g[11][9] = g[11][10] = 'e'; g[11][11] = 'i'; g[11][12] = 'd'
         if drop == 1:   # drop lets go of the hem
             g[27][7] = 'k'; g[28][7] = 'x'
         elif drop == 2:  # gone; hem empty for a beat before it swells again
             g[27][7] = 'k'; g[28][7] = '.'
         return flat(g)
 
-    frames = [make(), make(dim=True), make(dim=True, weed=True), make(dim=True, weed=True, jaw=True),
-              make(weed=True, jaw=True, drop=1), make(weed=True, jaw=True, drop=2), make(jaw=True, drop=2), make()]
-    ms = [450, 450, 500, 350, 140, 300, 300, 450]
+    frames = [make(), make(eyes=-1, lamp=-1), make(eyes=-1, weed=True), make(weed=True, jaw=True),
+              make(eyes=1, lamp=1, weed=True, jaw=True, drop=1), make(eyes=1, lamp=1, weed=True, jaw=True, drop=2),
+              make(eyes=1, drop=2), make()]
+    ms = [500, 500, 450, 450, 150, 350, 450, 450]
     return 'prior', frames, ms, pal, base
 
 
@@ -73,5 +72,5 @@ if __name__ == '__main__':
         key, frames, ms, pal, base = fn()
         assert all(len(f) == len(base) and all(len(r) == len(base[0]) for r in f) for f in frames)
         _, tpal = load_today(key)
-        print(save_clip('v0.365-idle-' + key, frames, pal, ms, scale=4, today=base, today_pal=tpal))
+        print(save_clip('v0.366-idle-' + key, frames, pal, ms, scale=4, today=base, today_pal=tpal))
         json.dump({'frames': frames, 'ms': ms, 'pal': pal}, open(os.path.join(HERE, key + '.json'), 'w'), indent=1)
