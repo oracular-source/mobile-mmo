@@ -3,6 +3,15 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.371",
+   "date": "2026-12-11",
+   "lane": "art2",
+   "tag": "Idle motion",
+   "file": "v0.370-idle-prior.gif",
+   "title": "Drowned Prior idle: eyes fixed (in the game)",
+   "note": "Your note: the whole eye was sliding on the right glance. Now the dark eye sockets never move; only the pale glow inside each socket shifts a pixel left, then right. Left: today. Right: in the game. True speed, x4."
+  },
+  {
    "version": "v0.370",
    "date": "2026-12-11",
    "lane": "art2",
