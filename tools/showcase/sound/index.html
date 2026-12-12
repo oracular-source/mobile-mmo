@@ -29,7 +29,8 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
 <div class="band">
-<p class="tag">Sound chat · spell sounds, round 6 · Dec 7</p>
+<p class="tag">Sound chat · spell sounds, round 6 · Dec 7 · <b>your picks are in the game (Dec 11)</b></p>
+<p class="note"><b>In the game now:</b> fire attack FA flame lick, fire helpful HA warm flare, Shadow Q2 present. The "Today" buttons below now play these. <b>Next:</b> the ambience soundboard.</p>
 <h1>Fire, and louder Shadow</h1>
 <p><b>Your notes:</b> fire in general needs help. The attack crackle isn't quite there, and fire helpful is the crackle plus an extra ding. Necro's Shadow spells are quiet.</p>
 <p class="note"><b>Why Shadow sounds quiet:</b> most of its sound sits very low (under 300 Hz) with almost nothing in the middle range, where ears and phone speakers hear best. So at the same measured level it comes across quieter and duller than the others.</p>
@@ -325,7 +326,7 @@ var ITEMS={o:{rar:'orb'},k:{rar:'key'},w:{rar:'rare',slot:'weapon'}};var cur='of
   // Load the game's own sound files: next to this page when published, from the repo folders when opened locally.
   const load=(a,b)=>new Promise(r=>{const s=document.createElement('script');s.src=a;s.onload=r;s.onerror=()=>{const t=document.createElement('script');t.src=b;t.onload=r;document.body.appendChild(t)};document.body.appendChild(s)});
   // Friendly names for the archive buttons
-  const ARC_NAMES={rel_frost_v312:'Old frost attack (v0.312)',rel_frost_good_v312:'Old frost helpful (v0.312)',rel_nature_good_v312:'Old nature helpful (v0.312)',rel_arcane_good_dec6:'Arcane helpful, first take (Dec 6)',rel_shadow_good_dec6:'Shadow helpful, first take (Dec 6)',rel_fire_v312:'Old fire attack (v0.312)',rel_fire_good_v312:'Old fire helpful (v0.312)',rel_arcane_v312:'Old arcane attack (v0.312)',rel_arcane_good_v312:'Old arcane helpful (v0.312)',rel_shadow_v312:'Old Shadow attack (v0.312)',rel_shadow_good_v312:'Old Shadow helpful (v0.312)',loot_metal:'Weapon ping',loot_cloth:'Armour ping',loot_wood:'Off hand ping',loot_jewel:'Ring ding',coin:'Per-kill coin',chime_pink_v286:'Old pink tune (v0.286)',chime_blue_v286:'Old blue tune (v0.286)'};
+  const ARC_NAMES={rel_fire_dec6:'Fire attack F1+ more (Dec 6)',rel_fire_good_dec6:'Fire helpful with the warm tone (Dec 6)',rel_shadow_dec6:'Shadow attack S3 / L2 edge (Dec 6)',rel_frost_v312:'Old frost attack (v0.312)',rel_frost_good_v312:'Old frost helpful (v0.312)',rel_nature_good_v312:'Old nature helpful (v0.312)',rel_arcane_good_dec6:'Arcane helpful, first take (Dec 6)',rel_shadow_good_dec6:'Shadow helpful, first take (Dec 6)',rel_fire_v312:'Old fire attack (v0.312)',rel_fire_good_v312:'Old fire helpful (v0.312)',rel_arcane_v312:'Old arcane attack (v0.312)',rel_arcane_good_v312:'Old arcane helpful (v0.312)',rel_shadow_v312:'Old Shadow attack (v0.312)',rel_shadow_good_v312:'Old Shadow helpful (v0.312)',loot_metal:'Weapon ping',loot_cloth:'Armour ping',loot_wood:'Off hand ping',loot_jewel:'Ring ding',coin:'Per-kill coin',chime_pink_v286:'Old pink tune (v0.286)',chime_blue_v286:'Old blue tune (v0.286)'};
   const ready=load('js/data/classes.js','../../../js/data/classes.js').then(()=>load('js/data/sounds.js','../../../js/data/sounds.js'))
     .then(()=>load('js/data/spell_takes.js','../../../js/data/spell_takes.js'))
     .then(()=>load('js/data/sound_archive.js','../../../js/data/sound_archive.js'))

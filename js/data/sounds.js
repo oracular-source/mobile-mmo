@@ -251,10 +251,9 @@ const SOUNDS={
   // feels, tools/sound_measure.py), ~6 dB under a hit; Shadow 1.5 dB lower again (long and low, it still read loudest).
   // ---- Spell casts (Z1 step 2): each school's release; rel_<school>_good for heals, buffs and summons. Played at each
   // spell's own pitch (SPELL_SFX below). Fire, frost, arcane, holy, shadow, nature.
-  // Fire attack (owner's pick, Dec 6 round 4: 'F1+ more'): a puff, a little hiss and about 16 crackles with a low pop; no whoosh, so it can't be mistaken for arcane.
-  rel_fire:{vol:0.9,rev:0.05,max:3,gap:0.05,jit:0.03,layers:[
-    {wave:'noise',bp:1400,q:0.7,dur:0.06,att:0.004,vol:0.35},
-    {wave:'noise',bp:3000,bp1:2000,fdur:0.30,q:0.9,dur:0.30,att:0.01,vol:0.12},
+  // Fire attack (owner's pick, Dec 11, round 6 'FA flame lick'): the crackles (F1+ more) over a soft flickering flame body, the 'lapping' layer of real fire; no thump, burst or echo.
+  rel_fire:{vol:0.933,rev:0.06,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:650,bp1:900,fdur:0.2,q:1.4,att:0.03,dur:0.26,vol:0.45,trem:[11,0.6],drive:1.6},
     {wave:'impulse',fix:0.100,hit:0.0015,at:0.013,modes:[[3564,6,0.017,0.54],[6058,9,0.009,0.27]]},
     {wave:'impulse',fix:0.137,hit:0.0015,at:0.027,modes:[[3263,5,0.012,0.30],[5547,9,0.009,0.15]]},
     {wave:'impulse',fix:0.174,hit:0.0015,at:0.028,modes:[[2083,8,0.014,0.28],[3541,9,0.009,0.14]]},
@@ -272,28 +271,17 @@ const SOUNDS={
     {wave:'impulse',fix:0.618,hit:0.0015,at:0.243,modes:[[2718,6,0.022,0.17],[4620,9,0.009,0.09]]},
     {wave:'impulse',fix:0.655,hit:0.0015,at:0.277,modes:[[3139,8,0.011,0.15],[5336,9,0.009,0.07]]},
     {wave:'impulse',fix:0.80,hit:0.004,at:0.155,modes:[[613,4,0.03,0.3],[1042,5,0.02,0.18]]}]},
-  // Fire helpful (first take, Dec 6): the same crackle with a softer swelling puff and a warm tone rising C to G.
-  rel_fire_good:{vol:0.645,rev:0.05,max:3,gap:0.05,jit:0.03,layers:[
-    {wave:'noise',bp:1000,bp1:1600,fdur:0.12,q:0.7,dur:0.08,att:0.04,vol:0.3},
-    {wave:'triangle',f0:523,f1:784,drop:0.22,dur:0.24,att:0.06,vol:0.14},
-    {wave:'noise',bp:3000,bp1:2000,fdur:0.30,q:0.9,dur:0.30,att:0.01,vol:0.12},
-    {wave:'impulse',fix:0.100,hit:0.0015,at:0.013,modes:[[3564,6,0.017,0.54],[6058,9,0.009,0.27]]},
-    {wave:'impulse',fix:0.137,hit:0.0015,at:0.027,modes:[[3263,5,0.012,0.30],[5547,9,0.009,0.15]]},
-    {wave:'impulse',fix:0.174,hit:0.0015,at:0.028,modes:[[2083,8,0.014,0.28],[3541,9,0.009,0.14]]},
-    {wave:'impulse',fix:0.211,hit:0.0015,at:0.055,modes:[[2781,6,0.018,0.30],[4727,9,0.009,0.15]]},
-    {wave:'impulse',fix:0.248,hit:0.0015,at:0.091,modes:[[2599,8,0.018,0.38],[4418,9,0.009,0.19]]},
-    {wave:'impulse',fix:0.285,hit:0.0015,at:0.136,modes:[[2413,5,0.018,0.34],[4102,9,0.009,0.17]]},
-    {wave:'impulse',fix:0.322,hit:0.0015,at:0.140,modes:[[2230,7,0.010,0.26],[3791,9,0.009,0.13]]},
-    {wave:'impulse',fix:0.359,hit:0.0015,at:0.152,modes:[[2726,5,0.020,0.23],[4634,9,0.009,0.12]]},
-    {wave:'impulse',fix:0.396,hit:0.0015,at:0.154,modes:[[2373,5,0.013,0.36],[4034,9,0.009,0.18]]},
-    {wave:'impulse',fix:0.433,hit:0.0015,at:0.168,modes:[[3454,8,0.022,0.19],[5871,9,0.009,0.10]]},
-    {wave:'impulse',fix:0.470,hit:0.0015,at:0.176,modes:[[2394,6,0.019,0.18],[4069,9,0.009,0.09]]},
-    {wave:'impulse',fix:0.507,hit:0.0015,at:0.189,modes:[[2139,7,0.010,0.17],[3636,9,0.009,0.09]]},
-    {wave:'impulse',fix:0.544,hit:0.0015,at:0.208,modes:[[2420,6,0.013,0.27],[4114,9,0.009,0.14]]},
-    {wave:'impulse',fix:0.581,hit:0.0015,at:0.238,modes:[[1802,8,0.012,0.14],[3063,9,0.009,0.07]]},
-    {wave:'impulse',fix:0.618,hit:0.0015,at:0.243,modes:[[2718,6,0.022,0.17],[4620,9,0.009,0.09]]},
-    {wave:'impulse',fix:0.655,hit:0.0015,at:0.277,modes:[[3139,8,0.011,0.15],[5336,9,0.009,0.07]]},
-    {wave:'impulse',fix:0.80,hit:0.004,at:0.155,modes:[[613,4,0.03,0.3],[1042,5,0.02,0.18]]}]},
+  // Fire helpful (owner's pick, Dec 11, round 6 'HA warm flare'): a flame catching and flaring up with a few crackles; no tone (the old one's warm tone read as an extra ding).
+  rel_fire_good:{vol:0.776,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[
+    {wave:'noise',bp:450,bp1:1100,fdur:0.3,q:1.2,att:0.18,dur:0.16,vol:0.5,trem:[9,0.5],drive:1.8},
+    {wave:'impulse',fix:0.200,hit:0.0015,at:0.105,modes:[[1864,5,0.016,0.34],[3168,9,0.009,0.17]]},
+    {wave:'impulse',fix:0.241,hit:0.0015,at:0.119,modes:[[3213,7,0.015,0.26],[5462,9,0.009,0.13]]},
+    {wave:'impulse',fix:0.282,hit:0.0015,at:0.207,modes:[[1537,6,0.014,0.31],[2612,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.323,hit:0.0015,at:0.239,modes:[[1609,7,0.014,0.30],[2735,9,0.009,0.15]]},
+    {wave:'impulse',fix:0.364,hit:0.0015,at:0.258,modes:[[1826,7,0.014,0.20],[3104,9,0.009,0.10]]},
+    {wave:'impulse',fix:0.405,hit:0.0015,at:0.348,modes:[[2943,7,0.013,0.19],[5003,9,0.009,0.10]]},
+    {wave:'impulse',fix:0.446,hit:0.0015,at:0.357,modes:[[3351,6,0.012,0.19],[5696,9,0.009,0.10]]},
+    {wave:'impulse',fix:0.487,hit:0.0015,at:0.365,modes:[[2417,7,0.016,0.17],[4108,9,0.009,0.09]]}]},
   // Frost attack (owner's pick, Dec 7, round 5 'R2 shards'): the ice cracks and cold hiss, then a short cold whoosh and four ice shards tinkling down.
   rel_frost:{vol:1.11,rev:0.07,max:3,gap:0.05,jit:0.03,layers:[
     {wave:'impulse',fix:0.23,hit:0.003,modes:[[1110,9,0.045,0.5],[1870,11,0.035,0.32],[3080,12,0.025,0.15]]},
@@ -338,13 +326,13 @@ const SOUNDS={
     {wave:'sine',f0:1245,f1:1319,drop:0.18,dur:0.3,att:0.1,vol:0.1,vib:[6,8]},
     {wave:'noise',bp:1800,bp1:4000,fdur:0.3,q:1.2,dur:0.3,att:0.08,vol:0.14}]},
   // Shadow attack: a dark "vwoom": two buzzy tones a minor third apart falling fast, darkening and slightly distorted,
-  // Shadow attack (owner's pick, Dec 6 round 4: S3 'Hollow pulse' at 'L2 edge'): two low tones a minor third apart swelling in and falling, a faint copy an octave up so phones hear it, a fluttering whisper. Built a quarter lower than the hum (owner: S3's hum, L2 edge release).
-  rel_shadow:{vol:0.19,rev:0.12,max:3,gap:0.05,jit:0.04,echo:[0.11,0.25,0.2],layers:[
+  // Shadow attack (owner's pick, Dec 11, round 6 'Q2 present'): the hollow pulse (S3 hum, L2 edge release) about 3 dB louder, with its octave copy and whisper lifted into the middle range so it carries on a phone (owner: Necro's spells read quiet; it was 70% below 300 Hz).
+  rel_shadow:{vol:0.23,rev:0.12,max:3,gap:0.05,jit:0.04,echo:[0.11,0.25,0.2],layers:[
     {wave:'sine',f0:294,f1:248,drop:0.22,dur:0.12,att:0.11,vol:0.35,vib:[5,15]},
     {wave:'sine',f0:350,f1:294,drop:0.22,dur:0.12,att:0.11,vol:0.25,vib:[6,15]},
     {wave:'triangle',f0:294,f1:248,drop:0.22,dur:0.12,att:0.11,vol:0.1},
-    {wave:'triangle',f0:588,f1:495,drop:0.22,dur:0.12,att:0.11,vol:0.06,detune:8},
-    {wave:'noise',bp:675,bp1:375,fdur:0.24,q:3,dur:0.12,att:0.12,vol:0.2,trem:[11,0.6]}]},
+    {wave:'triangle',f0:588,f1:495,drop:0.22,dur:0.12,att:0.11,vol:0.3,detune:8},
+    {wave:'noise',bp:1300,bp1:700,fdur:0.24,q:3,dur:0.12,att:0.12,vol:0.6,trem:[11,0.6]}]},
   // Shadow helpful (owner's pick, Dec 7, 'H2 rise'): the hollow tones swelling slowly up with a whisper under them.
   rel_shadow_good:{vol:0.219,rev:0.12,max:3,gap:0.05,jit:0.04,layers:[
     {wave:'sine',f0:294,f1:392,drop:0.35,att:0.25,dur:0.15,vol:0.35,vib:[5,15]},{wave:'sine',f0:350,f1:466,drop:0.35,att:0.25,dur:0.15,vol:0.25,vib:[6,15]},
