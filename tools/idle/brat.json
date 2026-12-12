@@ -50,9 +50,9 @@
    "...........kkkkakakak.kk.....",
    ".........kkababababaakcck....",
    ".......kkabbbbbbbbbbbbadck...",
-   "......kabaaaaaaeeaaaabbaaakk.",
-   ".....kaaaaafaaaeeaaaaaaaagack",
-   ".kkkkaaaaaaafaaaaaaaaaaaaaak.",
+   "......kabaaaaaaeeaaaabbaaak..",
+   ".....kaaaaafaaaeeaaaaaaaagakk",
+   ".kkkkaaaaaaafaaaaaaaaaaaaaalk",
    "kddddhaaaaaaaaaaaaaaaaaaaiik.",
    ".kkkkhhaaaaaaaaaaaaaaaaaakik.",
    ".....khhhhhhhhhhhhhhhhkkk.k..",
@@ -80,9 +80,9 @@
    "...........kkkkakakak.kk.....",
    ".........kkababababaakcck....",
    ".......kkabbbbbbbbbbbbadck...",
-   "......kabaaaaaaeeaaaabbaaakk.",
-   ".....kaaaaafaaaeeaaaaaaaagack",
-   ".kkkkaaaaaaafaaaaaaaaaaaaaak.",
+   "......kabaaaaaaeeaaaabbaaak..",
+   ".....kaaaaafaaaeeaaaaaaaagakk",
+   ".kkkkaaaaaaafaaaaaaaaaaaaaalk",
    "kddddhaaaaaaaaaaaaaaaaaaaiik.",
    ".kkkkhhaaaaaaaaaaaaaaaaaakik.",
    ".....khhhhhhhhhhhhhhhhkkk.k..",
@@ -189,6 +189,7 @@
   "f": "#a88880",
   "g": "#ff3b30",
   "h": "#3a302a",
-  "i": "#e0c070"
+  "i": "#e0c070",
+  "l": "#e8b0aa"
  }
 }

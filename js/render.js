@@ -95,6 +95,13 @@ Object.keys(REDO_PAL).forEach(k=>{const s=REDO_SPR[k+'step'];IMG[k]=s?mkWalk(RED
 // Front and back walk views (owner OK'd the drafts Nov 30; tools/ns_*.py, written into js/data/mob_ns.js by tools/ns_export.py):
 // wolves, the boar, rats and beetles walking steeply down or up the screen show their front ('s') or back ('n'), the same
 // rule as the horse (nsView in world.js). Keyed by the mob's image (def.img); never mirrored. ?mobns=0 = the old side-only look.
+// Idle loops (Art 2 card 3, owner Dec 11): while a monster stands still, side-on and not attacking or casting, it plays
+// its idle loop (js/data/mob_idle.js) instead of one frozen picture. Each monster starts the loop at its own point (from its
+// spawn spot) so a pack never breathes in step. Taller frames (the King lifting his head) sit on the same feet row.
+const MOB_IDLE_IMG={};if(typeof MOB_IDLE!=='undefined')Object.keys(MOB_IDLE).forEach(k=>{const D=MOB_IDLE[k];let t=0;
+  MOB_IDLE_IMG[k]={f:D.f.map(r=>mk(r,D.pal)),end:D.ms.map(ms=>(t+=ms/1000)),len:D.ms.reduce((a,b)=>a+b,0)/1000}});
+function mobIdleFrame(m){const I=MOB_IDLE_IMG[m.def.img];if(!I)return null;const ph=((m.hx||0)*0.37+(m.hy||0)*0.61)%I.len,t=(time+ph)%I.len;
+  for(let i=0;i<I.end.length;i++)if(t<I.end[i])return I.f[i];return I.f[0]}
 const MOB_NS_ON=!/[?&]mobns=0\b/.test(location.search),NS_IMG={};
 if(MOB_NS_ON&&typeof MOB_NS!=='undefined')Object.keys(MOB_NS).forEach(k=>{const D=MOB_NS[k],pal=Object.assign({},PAL,D.pal);
   NS_IMG[k]={s:{stand:mk(D.s.stand,pal),walk:D.s.walk.map(r=>mk(r,pal))},n:{stand:mk(D.n.stand,pal),walk:D.n.walk.map(r=>mk(r,pal))}}});
@@ -967,7 +974,7 @@ function render(){
       if(Math.random()<0.2)parts.push({x:m.x+(Math.random()-0.5)*2,y:m.y-6+bob,vx:(Math.random()-0.5)*4,vy:-9,t:0,life:0.9,col:'#6a6670'});return}
     const mmv=mobMoveTrack(m)&&!(m.root>0); // legs move when it really moves (was: by state, so a mob still in reach slid with frozen legs)
     // v0.102 (js/anim.js): the swing lunge moves the sprite only, never the mob itself.
-    const an=mobAnim(m),fim=img.steps?walkFrame(img,m.walk,mmv).im:img,fb=img.steps?0:(mmv?(Math.floor(m.walk*6)%2):0);
+    const an=mobAnim(m),fim=img.steps?(mmv?walkFrame(img,m.walk,mmv).im:(!an.dx&&!an.dy&&!(m.stun>0)&&mobIdleFrame(m))||img):(!mmv&&!an.dx&&!an.dy&&!(m.stun>0)&&mobIdleFrame(m))||img,fb=img.steps?0:(mmv?(Math.floor(m.walk*6)%2):0);
     const hp=howlFrame(m); // Greyfang's howl pose while he howls, running legs and all (js/anim.js)
     const pf=hp?null:kingHeadFrame(m)||poseFrame(m)||malrecFrame(m,mmv); // malrecFrame: Brother Malrec's idle loop and walk bob (js/malrec.js); // kingHeadFrame: the Skeleton King tearing his head off, then headless (js/kinghead.js); an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
     const NV=NS_IMG[m.def.img],nv=NV?mobNsView(m,!!(hp||pf||m.casting||m.stun>0||m.mez>0||an.dx||an.dy||(m.wuEnd&&m.wuEnd>time))):'';

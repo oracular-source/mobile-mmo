@@ -1,7 +1,8 @@
 """Card 3 (Art 2): idle loops for the thornback boar and the Ironshell beetle, made by nudging small parts of today's picture.
 Body and feet stay planted; only the back bristles, an ear and the snout (boar) or the two feelers and the shell (beetle) move.
 Round 2 (owner): belly sag removed (read wrong), breath moved to the back; mandible click removed (pincers stay still).
-Run from tools/idle: python3 boar_beetle.py  -> docs/media/clips/v0.366-idle-<key>.gif and tools/idle/<key>.json"""
+Round 3 (owner): boar back breath and sniff made subtler; boar saved as v0.367, the Ironshell clip is left as it was (v0.366).
+Run from tools/idle: python3 boar_beetle.py  -> docs/media/clips/v0.367-idle-boar.gif (round 3) and tools/idle/<key>.json"""
 import json, os
 from clip import load_today, save_clip
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,16 +25,13 @@ def done(g):
 # ---------- Thornback boar ----------
 def boar_frame(base, breathe=False, ear=False, sniff=False):
     g = grid(base)
-    if breathe:  # out-breath: the middle of the bristled back settles 1 px (columns 9-15); today's picture is the in-breath
-        old = [r[:] for r in g]
-        for x in range(9, 16):
-            g[0][x] = '.'
-            for y in range(1, 5):
-                g[y][x] = old[y - 1][x]
+    if breathe:  # out-breath (round 3, owner: the drop was too much): no shape change, bristles stay put;
+        for x in range(10, 14):  # the lit strip under the bristles dims over 4 columns as the back settles
+            g[3][x] = 'e'
     if ear:  # ear tip pricks up 1 px on top of the head
         put(g, [(21, 3, 'k'), (21, 4, 'd')])
-    if sniff:  # snout tip lifts 1 px (a sniff); the tusk below stays put
-        put(g, [(25, 5, 'k'), (26, 5, 'k'), (25, 6, 'g'), (26, 6, 'h'), (27, 6, 'k'), (25, 7, 'e'), (26, 7, 'g'), (27, 7, 'k')])
+    if sniff:  # round 3 (owner: too much): only the snout's pale tip twitches up 1 px
+        put(g, [(26, 5, 'k'), (26, 6, 'h'), (27, 6, 'k'), (26, 7, 'g')])
     return done(g)
 
 
@@ -95,7 +93,8 @@ def main(sheet=None):
         frames = [f for f, _ in seq]; ms = [m for _, m in seq]
         for f in frames:
             assert len(f) == len(rows) and all(len(r) == len(rows[0]) for r in f), key
-        print(save_clip('v0.366-idle-' + key, frames, pal, ms, scale=4, today=rows, today_pal=pal))
+        if key == 'boar':  # only the boar changed in round 3; never overwrite an older round's clip
+            print(save_clip('v0.367-idle-' + key, frames, pal, ms, scale=4, today=rows, today_pal=pal))
         json.dump({'frames': frames, 'ms': ms, 'pal': pal}, open(os.path.join(HERE, key + '.json'), 'w'), indent=1)
         out[key] = (frames, pal)
     return out

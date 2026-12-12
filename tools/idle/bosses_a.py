@@ -41,7 +41,7 @@ def prior():
         if eyes == -1:   # glance left: both pale eyes one pixel back in their sockets
             g[6][7], g[6][8], g[6][11], g[6][12] = 'f', 'd', 'f', 'd'
         elif eyes == 1:  # glance right: right eye slides to the socket's far side (left eye is already there)
-            g[6][12], g[6][13] = 'd', 'f'
+            g[6][11], g[6][12], g[6][13] = 'e', 'd', 'f'  # inner dark pixel turns to skin so only one dark sits beside the eye (owner round 2)
         if lamp:  # lantern swings on its chain: -1 = bottom swings in, +1 = top tips in (bottom out)
             rows = (21, 22) if lamp == -1 else (18, 19)
             for y in rows:
@@ -72,5 +72,5 @@ if __name__ == '__main__':
         key, frames, ms, pal, base = fn()
         assert all(len(f) == len(base) and all(len(r) == len(base[0]) for r in f) for f in frames)
         _, tpal = load_today(key)
-        print(save_clip('v0.366-idle-' + key, frames, pal, ms, scale=4, today=base, today_pal=tpal))
+        print(save_clip(('v0.367-idle-' if key == 'prior' else 'v0.366-idle-') + key, frames, pal, ms, scale=4, today=base, today_pal=tpal))
         json.dump({'frames': frames, 'ms': ms, 'pal': pal}, open(os.path.join(HERE, key + '.json'), 'w'), indent=1)
