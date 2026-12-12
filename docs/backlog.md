@@ -234,3 +234,15 @@ Value: H/M/L. Effort: S/M/L. Phase: when it fits.
 | **More instruments for the Bard (owner, Nov 28, just thinking):** drums, a flute and so on later, as other off-hand items a Bard can play songs with. Claude: a nice way to show gear on the Bard (each instrument its own look and playing pose), and it could tie to song flavour (drums for haste or war songs, a flute for healing) without new buttons. Later, after the offhand pass. | M | M | idea |
 | **Ranger's feet a little off-centre (owner, Nov 28):** several characters stand a touch off-centre (they read as running one way). Owner: keep them for now, "it's kind of cute"; maybe look later. | L | S | parked |
 | **Design shields, totems and wards (owner, Nov 28; new design chat):** shields (owner's idea for the blue upgrade: a cross emblem and a tiny bit bigger, in place of today's iron band), Shaman idols/totems, the Cleric's ward, casters' charms. Owner will start a chat for it. | M | M | owner starting a chat |
+
+**From the owner's Q&A (Desk, Dec 11):**
+
+| Idea | Value | Effort | Phase |
+| --- | --- | --- | --- |
+| **Inspect a player's gear:** tap another player to see what they're wearing (item cards). Owner: "I do want to be able to click on a player to see their gear." | H | S | idea |
+| **Dyes / colour palettes:** players recolour their gear; palettes unlocked with gold (a gold sink, ties to the Nov 29 dye idea) and maybe other ways (rare drops, achievements). Gear's identity is its **shape**; colour is the player's. **Open:** do pinks keep their boss colours (Nov 27 signature look) or can those be dyed too (maybe boss palettes become unlockable dyes)? | H | M | idea, owner to settle the pink question |
+| **Prestige cosmetics:** rare cosmetic mounts (and palettes) as the thing few players own, the sign someone has ground a lot. Ties to the mount collection idea (Nov 30). | M | M | idea |
+| **Scaled dungeons, the treadmill (core endgame):** old dungeons get harder tiers for veterans (maybe bigger), early-zone items stay useful at higher tiers (a harder tier's version can upgrade its look, Nov 27 rule). Desk suggests prototyping a Tier 2 Dungeon 1 after the Elijah playtest, before Zone 2. | H | M–L | idea, core |
+| **Hunting superiors:** Slayer-style rare superior monsters that pop during Hunting tasks, with unique drops (like OSRS's imbued heart); hunters may send you into dungeons too. | M | M | idea |
+| **Looking-for-group button** that gathers the group and takes them to the dungeon. | H | M | idea, after the real server |
+
