@@ -100,6 +100,7 @@ for _k, _w in (('malrecbolt2', 140), ('malrecrite', 120)):
 JOIN['r5c'] = [('v0.354-malrec-cast', ['malrecbolt2w', 'malrecritew'], 4)]
 JOIN['r6'] = [('v0.356-malrec-cast', ['malrecbolt2w', 'malrecritew'], 4)]  # Dec 7 01:17: sleeves raised only a bit
 JOIN['r7'] = [('v0.359-malrec-cast', ['malrecbolt2w', 'malrecritew'], 4)]  # Dec 7 01:34: sleeves grow from the shoulders, gold hem moves with the cuff
+JOIN['r8'] = [('v0.364-malrec-cast', ['malrecbolt2w', 'malrecritew'], 4)]  # Dec 11: sleeves 3 px shorter
 args = sys.argv[1:] or list(CLIPS)
 for sc in args:
     if sc in JOIN:

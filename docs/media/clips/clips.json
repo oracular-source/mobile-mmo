@@ -8182,6 +8182,19 @@
   "note": "Your notes: height good, but the sleeves came out of nowhere and the gold lines jumped. Cause: the old hanging sleeves stayed drawn and new ones were added on top. Now lifting takes the hanging sleeves away (the robe underneath shows, the red front's gold edges carry on down) and each sleeve is one piece growing out of its shoulder, angled down on the way up, then raised a little. The gold hem that ran along the sleeves' bottoms now goes round each open cuff. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
   "ask": [
    "Sleeves read as coming from his shoulders now, gold lines consistent?"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.365",
+  "date": "2026-12-11",
+  "lane": "art2",
+  "tag": "Malrec in game",
+  "file": "v0.364-malrec-cast.gif",
+  "title": "Round 8 casting: shorter sleeves",
+  "note": "Your note: same idea, but the sleeves were too long for the arms we see. Both the in-between and the raised sleeves are now 3 px shorter, about as long as his hanging sleeves, cuffs and gold hems unchanged. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
+  "ask": [
+   "Sleeve length right now?"
   ]
  }
 ]

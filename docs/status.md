@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.362** (Dec 10, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.365** (Dec 10, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -15,11 +15,12 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | --- | --- |
 | **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | v0.357 B2 shipped (unlock order, Flame Wall, new spells, mana, aggro by level, packs, balance). **P4 Bard:** kite-the-route sim bot built (climb ~4.0 h vs 5.6 h; opt-in, no game change) + options write-up. **Waiting on owner:** Bard pick (Dirge cap 3 / speed burst / kite-breaker mobs), test B2, 2-player test, timed climb. |
 | **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | **W4 wolf pilot round 3 is next (new Art 1 chat):** owner's round 2 notes (Dec 11) are on the board W4: blight wolf/Old Scar bottom-diagonal faces still don't read, diagonals a bit skinny/janky, side a little thicker; Greyfang's face too skinny/long ("husky mixed with a duck"), tails except the back view, and his bites rebuilt from the approved blight wolf/Old Scar bites, bigger. Approved: blight wolf/Old Scar bites, NE/NW heads, legs. Drafts in `tools/dir_wolf2.py`, `tools/dir_greyfang2.py`. |
-| **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | v0.360 **Malrec round 7 (card 0f)**: casting sleeves now grow from his shoulders (hanging ones taken away, gold hem moves to the cuff); rest of round 5 approved. **Waiting on owner:** that check, then 0f is done. **Then:** secondary motion, pet spacing, crypt bats; Malrec's own named spell is on the backlog. |
+| **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | v0.365 **Malrec round 8 (card 0f)**: casting sleeves 3 px shorter (owner: too long); shoulder-grown sleeves and gold cuffs approved. **Waiting on owner:** length check, then 0f is done. **Then:** secondary motion, pet spacing, crypt bats; Malrec's own named spell is on the backlog. |
 | **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | **Spell sounds done for Zone 1** (Dec 11): last picks in (fire flame lick, fire helpful warm flare, louder Shadow). **Next:** the ambience soundboard (Zone 1 sound step 3). |
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Dec 7: board cleanup done** (166 KB → 70 KB: finished cards, stale known issues, old changelog to `docs/archive.md`; ideas from Known issues to `docs/backlog.md`; nothing deleted). Dec 6 calls are all in Code's **B2**. **Desk next:** progression plan (levels 1–50+, tanking/threat pass), then the Zone 1 polish audit, then the Bard call after P4. **Waiting on the owner:** wolf pilot questions (Art 1), Malrec 0f picks (Art 2), fire pass (Sound); playtest: 2-player test, soul check, timed climb, two-phone jump, borders walk, wizard's lines. |
 
 ## Last shipped (Nov 28–30)
+- v0.365 Art 2: Malrec casting sleeves 3 px shorter
 - Sound Dec 11: spell sounds round 6 picks in the game (fire flame lick, fire helpful warm flare, louder Shadow); spell sounds done for Zone 1
 - v0.362 Desk (owner asked): PC tab-targeting: Tab reaches every monster on screen in sight, no bouncing, Shift+Tab back, Tab/Enter leave the chat box
 - Desk Dec 10: Fireball card FB1 for Code (owner picked the quicker cast: 2.0 s, more damage, a bit cheaper; the long double hit becomes the level 14 skill tree branch); no game change

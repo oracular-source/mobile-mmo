@@ -41,9 +41,10 @@ def body_only(rows):
 # Left sleeve (light 'L' cloth, 'b' its shaded underside, 'y' the gold hem round the open cuff); the right one is its
 # mirror in the darker 'B'. Rows 11-13 join the shoulder; the underside meets the robe's side at row 14.
 LEFT = {
-    'lift': [(12, 5, 'kkLLLLL'), (13, 4, 'kyLLLLLLk'), (14, 3, 'kyLLLLLbk'), (15, 3, 'kybbbbk'), (16, 3, 'kyyk')],
-    'out': [(9, 2, 'kkk'), (10, 1, 'kyLLkk'), (11, 0, 'kyLLLLLLLLLL'), (12, 0, 'kyLLLLLLLLLL'), (13, 0, 'kybbLLLLLLk'),
-            (14, 1, 'kybbbbbbk'), (15, 2, 'kkk')],
+    # Dec 11 (owner: same idea, but too long for the arms we see): both 3 px shorter, about the hanging sleeves' length
+    'lift': [(12, 7, 'kkLLL'), (13, 6, 'kyLLLLk'), (14, 5, 'kyLLLbk'), (15, 5, 'kybbk'), (16, 5, 'kyyk')],
+    'out': [(9, 5, 'kkk'), (10, 4, 'kyLLkk'), (11, 3, 'kyLLLLLLL'), (12, 3, 'kyLLLLLLL'), (13, 3, 'kybbLLLk'),
+            (14, 4, 'kybbbk'), (15, 5, 'kkk')],
 }
 
 
