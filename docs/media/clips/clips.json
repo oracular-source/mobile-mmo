@@ -8529,7 +8529,8 @@
   "ask": [
    "Side face: does he look like a big wolf now?",
    "Up diagonals: same length as the bottom ones now?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.366",
@@ -8541,7 +8542,8 @@
   "note": "Tails swing up / level / down from a fixed root in the side and diagonal walks; legs start inside the chest so they always connect.",
   "ask": [
    "Tails: better?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.366",
@@ -8554,7 +8556,8 @@
   "ask": [
    "Side and front bites: do they read like the blight wolf's now?",
    "The clamped teeth look a bit like piano keys (the blight wolf's too). Fix that on all three, or leave it?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.366",
@@ -8653,7 +8656,8 @@
   "note": "Same slim face; milky eye and scar still on his right.",
   "ask": [
    "Old Scar's face: still reads with his milky eye?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.368",
@@ -8663,5 +8667,17 @@
   "file": "v0.368-wp3b-loop-oldscar.gif",
   "title": "Round 3b: Old Scar walking a loop",
   "note": "Same slimmer face in the walk."
+ },
+ {
+  "version": "v0.370",
+  "date": "2026-12-11",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 3 (draft)",
+  "file": "v0.370-wp3c-bites-greyfang.gif",
+  "title": "Round 3c: Greyfang bite, front leg pounces forward",
+  "note": "Owner (Dec 11): Greyfang looks fantastic, locked in, except the bite's front leg looked like a kick. Now the near foreleg comes from the chest and reaches out under his head on the lunge, then plants braced forward on the clamp, like the blight wolf and Old Scar; the far foreleg steps forward a column behind it.",
+  "ask": [
+   "Does his bite read as a pounce now?"
+  ]
  }
 ]
