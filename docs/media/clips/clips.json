@@ -8195,6 +8195,139 @@
   "note": "Your note: same idea, but the sleeves were too long for the arms we see. Both the in-between and the raised sleeves are now 3 px shorter, about as long as his hanging sleeves, cuffs and gold hems unchanged. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
   "ask": [
    "Sleeve length right now?"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.365",
+  "date": "2026-12-11",
+  "lane": "art2",
+  "tag": "Draft: idle motion",
+  "file": "v0.365-idle-gnaw.gif",
+  "title": "Old Gnawbone idle",
+  "note": "Slow breathing (back and spikes rise 1 px), chews his bone twice at the top of the breath, quick double ear flick. Tail and trap stay still (a heavy trap swinging looked wrong). Draft only, not in the game yet. Left: today's still picture. Right: the new idle loop (plays only while it stands still). True speed, x4.",
+  "ask": [
+   "Breath calm enough as a flat 1 px rise across his back?",
+   "Give the trap tail a tiny twitch where it meets the body?"
+  ]
+ },
+ {
+  "version": "v0.365",
+  "date": "2026-12-11",
+  "lane": "art2",
+  "tag": "Draft: idle motion",
+  "file": "v0.365-idle-brat.gif",
+  "title": "Big tunnel rat idle",
+  "note": "Tail tip lifts then dips, quick double sniff, one ear flick. No breathing: the spikes already touch the top of the picture. Draft only, not in the game yet. Left: today's still picture. Right: the new idle loop (plays only while it stands still). True speed, x4.",
+  "ask": [
+   "Should the small rats breathe too? (makes their picture 1 px taller)"
+  ]
+ },
+ {
+  "version": "v0.365",
+  "date": "2026-12-11",
+  "lane": "art2",
+  "tag": "Draft: idle motion",
+  "file": "v0.365-idle-palerat.gif",
+  "title": "Pale Rat idle",
+  "note": "Same loop as the tunnel rat in her white colours. Draft only, not in the game yet. Left: today's still picture. Right: the new idle loop (plays only while it stands still). True speed, x4."
+ },
+ {
+  "version": "v0.365",
+  "date": "2026-12-11",
+  "lane": "art2",
+  "tag": "Draft: idle motion",
+  "file": "v0.365-idle-boar.gif",
+  "title": "Thornback boar idle",
+  "note": "Two slow breaths (belly sags 1 px between the legs), a quick ear prick, a double sniff with the snout. Draft only, not in the game yet. Left: today's still picture. Right: the new idle loop (plays only while it stands still). True speed, x4.",
+  "ask": [
+   "The ear prick adds a 1 px ear tip that isn't normally there: OK?",
+   "Belly breath too faint at real size?",
+   "Want a tail flick too?"
+  ]
+ },
+ {
+  "version": "v0.365",
+  "date": "2026-12-11",
+  "lane": "art2",
+  "tag": "Draft: idle motion",
+  "file": "v0.365-idle-ironshell.gif",
+  "title": "Ironshell idle",
+  "note": "Long feeler leans, shell lifts 1 px on a slow breath, short feeler flicks, mandible clicks twice. Legs and head stay put. Draft only, not in the game yet. Left: today's still picture. Right: the new idle loop (plays only while it stands still). True speed, x4.",
+  "ask": [
+   "Does the shell lift read as breathing, not bobbing?"
+  ]
+ },
+ {
+  "version": "v0.365",
+  "date": "2026-12-11",
+  "lane": "art2",
+  "tag": "Draft: idle motion",
+  "file": "v0.365-idle-bellringer.gif",
+  "title": "Bellringer idle",
+  "note": "Heavy slow breathing (hump and shoulder rise 1 px), ember eyes dim twice, the handbell on his belt tips with each breath. Draft only, not in the game yet. Left: today's still picture. Right: the new idle loop (plays only while it stands still). True speed, x4.",
+  "ask": [
+   "Handbell swing on every breath, or only every few breaths?"
+  ]
+ },
+ {
+  "version": "v0.365",
+  "date": "2026-12-11",
+  "lane": "art2",
+  "tag": "Draft: idle motion",
+  "file": "v0.365-idle-prior.gif",
+  "title": "Drowned Prior idle",
+  "note": "A drop falls from his hem, weed strands drift like they're underwater, slack jaw sags open a moment, lantern dims a shade. Draft only, not in the game yet. Left: today's still picture. Right: the new idle loop (plays only while it stands still). True speed, x4.",
+  "ask": [
+   "Keep the jaw sag (makes the mouth look longer)?",
+   "Lantern dimming barely shows: make it stronger?"
+  ]
+ },
+ {
+  "version": "v0.365",
+  "date": "2026-12-11",
+  "lane": "art2",
+  "tag": "Draft: idle motion",
+  "file": "v0.365-idle-boss1.gif",
+  "title": "Skeleton King idle",
+  "note": "Undead, so no breathing: violet eye fire flickers with a lick of flame, one cloak tatter lifts and settles, jaw clacks once. Draft only, not in the game yet. Left: today's still picture. Right: the new idle loop (plays only while it stands still). True speed, x4.",
+  "ask": [
+   "Add the free arm swaying a pixel as a 4th motion?"
+  ]
+ },
+ {
+  "version": "v0.365",
+  "date": "2026-12-11",
+  "lane": "art2",
+  "tag": "Draft: idle motion",
+  "file": "v0.365-idle-bride.gif",
+  "title": "Weeping Bride idle",
+  "note": "Shoulders hitch in a sob, then a tear runs down her cheek; a slow ripple down the veil; hem tatters sway. Draft only, not in the game yet. Left: today's still picture. Right: the new idle loop (plays only while it stands still). True speed, x4.",
+  "ask": [
+   "Veil ripple is faint: OK, or swing it out more?",
+   "Should her head dip a pixel when she sobs?"
+  ]
+ },
+ {
+  "version": "v0.365",
+  "date": "2026-12-11",
+  "lane": "art2",
+  "tag": "Draft: idle motion",
+  "title": "Idle motion: the big call",
+  "ask": [
+   "Overall: go ahead and put these in the game (each monster's loop offset so a pack never breathes in sync)?",
+   "Wolves wait for Art 1's wolf pilot model sheets: OK?"
+  ],
+  "for": [
+   "v0.365-idle-gnaw.gif",
+   "v0.365-idle-brat.gif",
+   "v0.365-idle-palerat.gif",
+   "v0.365-idle-boar.gif",
+   "v0.365-idle-ironshell.gif",
+   "v0.365-idle-bellringer.gif",
+   "v0.365-idle-prior.gif",
+   "v0.365-idle-boss1.gif",
+   "v0.365-idle-bride.gif"
   ]
  }
 ]
