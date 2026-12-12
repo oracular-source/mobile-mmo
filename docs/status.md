@@ -25,6 +25,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 - v0.373 Art 2: Old Gnawbone idles; his bone is gone from every picture
 - v0.370 Code: Feign Death per class (Necro Grave Shroud, Shadow Knight Blood Draw; Monk keeps true Feign, Paladin keeps Lay on Hands)
 - v0.369 Art 2: idle motion in the game for 7 monsters (rats, Ironshell, Bellringer, Prior, Skeleton King head pop, Bride); Gnawbone and boar round 3 drafts
+- Art 1 Dec 11: round 3b approved; 3d: blight wolf/Old Scar longer side face (no game change)
 - Art 1 Dec 11: Greyfang locked in (owner); round 3c: his bite's front leg pounces forward (no game change)
 - Art 1 Dec 11: wolf pilot round 3b (slimmer down-diagonal faces for the blight wolf and Old Scar; no game change)
 - Art 1 Dec 11: wolf pilot round 3 draft (blight wolf, Old Scar, Greyfang; 2 helpers; Art lane showcase, no game change)

@@ -131,15 +131,17 @@ E_BODY = _w([   # round 3: one row deeper (chest and waist) by raising the back 
     "......daad.....daaaad......",   # thigh | tucked waist | deep chest
     "......ddd......ddaaa.......",
 ])
-E_HEAD_CLOSED = _w([
-    ".....dA....",   # ear tips (far ear dark behind the near one)
-    "....dAAa...",
-    "....dAdA...",   # near ear, dark inside
-    "...dAAAAA..",   # skull
-    "..daAAAeAAA",   # eye, the lit top of the muzzle
-    ".daaaaaaaaN",   # muzzle, black nose
-    ".ddaaaddd..",   # closed jaw (dark underside)
-    "..ddd......",   # throat
+E_HEAD_CLOSED = _w([   # round 3d (owner, Dec 11): a longer, bigger, more defined side face (matches the bite heads'
+    # 13-px length and Greyfang's vibe): longer lit muzzle, brow shadow before the eye, a lip line, deeper jaw.
+    ".....dA......",   # ear tips (far ear dark behind the near one)
+    "....dAAa.....",
+    "....dAdA.....",   # near ear, dark inside
+    "...dAAAAAA...",   # skull and forehead
+    "..daAAdeAAAA.",   # brow shadow, eye, the long lit top of the muzzle
+    ".daaaaaaaaaaN",   # muzzle, black nose at the tip
+    ".ddaaaakkkkN.",   # lip line running back from the nose (mouth closed)
+    "..ddaaddddd..",   # jaw, a row deeper
+    "...ddd.......",   # throat
 ])
 E_HX, E_HY = 16, 0
 E_TAILS = {   # round 3, anchored at (0, 0). The root, (4,4) (5,4) 'a' over (4,5) 'd' against the rump, is the same in
@@ -151,7 +153,7 @@ E_TAILS = {   # round 3, anchored at (0, 0). The root, (4,4) (5,4) 'a' over (4,5
 E_LEGS = [('fh', 6, 'D', 10, 14), ('ff', 15, 'D', 10, 14), ('nh', 8, 'aD', 10, 14), ('nf', 17, 'aD', 10, 14)]
 
 def side(lift=(), tail=0, head=None, extra=None):
-    return compose(27, 15, E_BODY, (E_HX, E_HY, head or E_HEAD_CLOSED), E_LEGS, lift, (0, 0, E_TAILS[tail]), extra)
+    return compose(29, 15, E_BODY, (E_HX, E_HY, head or E_HEAD_CLOSED), E_LEGS, lift, (0, 0, E_TAILS[tail]), extra)
 
 # =====================================================================================================================
 # DOWN-RIGHT ('se'): fill 24 x 15. The side view turned toward us: rump up-left (further away, higher), chest and head
@@ -365,15 +367,16 @@ def loop(mob, path, scale=6):
 # the ground. rec: head 1 px forward, mouth closed, ears back up, the near fore stepping back under him.
 # =====================================================================================================================
 BW = 31
-E_HEAD_PINNED = _w([
-    "...........",
-    "...........",
-    "...ddAa....",   # ears laid flat back along the skull
-    "..dAAAAA...",
-    "..daAAAeAAA",
-    ".daaaaaaaaN",
-    ".ddaaaddd..",   # mouth closed
-    "..ddd......",
+E_HEAD_PINNED = _w([   # round 3d: the longer side face with the ears laid back
+    ".............",
+    ".............",
+    "...ddAa......",   # ears laid flat back along the skull
+    "..dAAAAAA....",
+    "..daAAdeAAAA.",
+    ".daaaaaaaaaaN",
+    ".ddaaaakkkkN.",   # mouth closed
+    "..ddaaddddd..",
+    "...ddd.......",
 ])
 E_HEAD_OPEN = _w([
     ".............",
