@@ -248,4 +248,4 @@ Value: H/M/L. Effort: S/M/L. Phase: when it fits.
 | **Stat potions (Realm of the Mad God style), back burner:** rare permanent stat boosts that every class can use, tradable like orbs; a long-run gold sink and treadmill reward. Desk note: cap them per stat (RotMG has max stats) so they can't break class balance. | M | M | back burner |
 | **Player moderators (RuneScape-style):** trusted players can mute (not ban); muted players still play. Needs the real server and chat logs. | M | S | after the real server |
 | **Monetization (undecided, owner Dec 11):** free at launch, "no pay-to-win" promised; maybe a cheap premium (~$2/month: space and extras) later; no ads; a cash shop of convenience/cosmetics likely. Decide after retention data. | H | M | open |
-
+| **Level ranges on the map (owner's playthrough, Dec 11 night):** show each area's level range on the minimap and full map (e.g. "Wolfwood 9–11") so players get a feel for where to go next, without arrows or telling them they must go. Uses the area level bands already in `design.md`. | H | S | idea |
