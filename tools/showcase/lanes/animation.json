@@ -3,6 +3,124 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "animation",
+   "tag": "Animation: wolf pilot round 3 (draft)",
+   "file": "v0.366-wp3-compass-wolf.gif",
+   "title": "Round 3: blight wolf compass",
+   "note": "Down-left/right face redrawn from the approved front face turned 3/4: two eyes, taller near ear, lighter near cheek, muzzle stepping out down-right to a black nose. Diagonals tidied: fewer black pixels where legs meet the belly, heavier paws, longer hind legs (not wider). Side body 1 row deeper. Up-left/right heads unchanged.",
+   "ask": [
+    "Bottom diagonals: does the face read as a face now?",
+    "Diagonals: still skinny or janky, or better?",
+    "Side: is 1 row thicker enough?"
+   ]
+  },
+  {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "animation",
+   "tag": "Animation: wolf pilot round 3 (draft)",
+   "file": "v0.366-wp3-loop-wolf.gif",
+   "title": "Round 3: blight wolf walking a loop",
+   "note": "Tails in the side and diagonal walks now swing up / level / down from a fixed root, the tip rising 2 to 4 rows above the back on the up beat; the side tail never breaks off.",
+   "ask": [
+    "Do the tails swing up enough now, and does the side tail stay attached?"
+   ]
+  },
+  {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "animation",
+   "tag": "Animation: wolf pilot round 3 (draft)",
+   "file": "v0.366-wp3-bites-wolf.gif",
+   "title": "Round 3: blight wolf bite (side | front | back)",
+   "note": "Approved bites, only change: the side body is 1 row deeper to match the walk."
+  },
+  {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "animation",
+   "tag": "Animation: wolf pilot round 3 (draft)",
+   "file": "v0.366-wp3-compass-oldscar.gif",
+   "title": "Round 3: Old Scar compass",
+   "note": "Every blight wolf fix, in his browns with his marks.",
+   "ask": [
+    "Old Scar: same fixes read for him?"
+   ]
+  },
+  {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "animation",
+   "tag": "Animation: wolf pilot round 3 (draft)",
+   "file": "v0.366-wp3-loop-oldscar.gif",
+   "title": "Round 3: Old Scar walking a loop",
+   "note": "Same new tails and thicker side."
+  },
+  {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "animation",
+   "tag": "Animation: wolf pilot round 3 (draft)",
+   "file": "v0.366-wp3-bites-oldscar.gif",
+   "title": "Round 3: Old Scar bite",
+   "note": "Approved bites with the 1-row deeper side body."
+  },
+  {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "animation",
+   "tag": "Animation: wolf pilot round 3 (draft)",
+   "file": "v0.366-wp3-compass-greyfang.gif",
+   "title": "Round 3: Greyfang compass",
+   "note": "New side face: muzzle shortened to about the skull's length, deeper muzzle and thick jaw, solid black nose, cheek edge so the head separates from the neck (no more husky-duck). Up-left/right shortened so they're the same length as the bottom diagonals. Body, front and back walks kept.",
+   "ask": [
+    "Side face: does he look like a big wolf now?",
+    "Up diagonals: same length as the bottom ones now?"
+   ]
+  },
+  {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "animation",
+   "tag": "Animation: wolf pilot round 3 (draft)",
+   "file": "v0.366-wp3-loop-greyfang.gif",
+   "title": "Round 3: Greyfang walking a loop",
+   "note": "Tails swing up / level / down from a fixed root in the side and diagonal walks; legs start inside the chest so they always connect.",
+   "ask": [
+    "Tails: better?"
+   ]
+  },
+  {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "animation",
+   "tag": "Animation: wolf pilot round 3 (draft)",
+   "file": "v0.366-wp3-bites-greyfang.gif",
+   "title": "Round 3: Greyfang bite (side | front | back)",
+   "note": "Rebuilt from the approved blight wolf bites, just bigger and in his look: same 4 frames and same timing (no longer slower), jaw opens as a V from under the eye (no frog mouth), forelegs connected every frame, tail stays on the rump. Front: tall gape, 3 fangs top and bottom.",
+   "ask": [
+    "Side and front bites: do they read like the blight wolf's now?",
+    "The clamped teeth look a bit like piano keys (the blight wolf's too). Fix that on all three, or leave it?"
+   ]
+  },
+  {
+   "version": "v0.366",
+   "date": "2026-12-11",
+   "lane": "animation",
+   "tag": "Animation: wolf pilot round 3 (draft)",
+   "title": "Round 3: what next?",
+   "for": [
+    "v0.366-wp3-loop-wolf.gif",
+    "v0.366-wp3-loop-greyfang.gif"
+   ],
+   "ask": [
+    "If these read: put the three wolves into the game first so you can see them in play, or draft the boar, rats and beetles the same way before anything goes in?",
+    "Each family has taken 3 rounds so far. Is that a fair price for every monster, or should later families get one round and a quick fix?"
+   ]
+  },
+  {
    "version": "v0.356",
    "date": "2026-12-07",
    "lane": "animation",
@@ -230,173 +348,6 @@
    "note": "Cost so far: about 45 new frames for the 3 wolves (2 diagonal walks + 2 bites each; Old Scar reuses the blight wolf's drawings with his marks).",
    "ask": [
     "Happy with this recipe? Next would be: these 3 into the game, then the boar, every rat and the beetles in one bulk draft the same way."
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.333",
-   "date": "2026-12-06",
-   "lane": "animation",
-   "tag": "Animation: front/back views",
-   "file": "v0.333-beetle-turns.gif",
-   "title": "Fixed: monsters really turn front/back now",
-   "note": "Card W3. The front/back pictures were never actually loaded in the game (the file was left off the game's script list in v0.302), so beetles, wolves, boar and rats stayed side-on, apart from the filmed clips. Now in: a mire beetle walks down to you showing its front, you step away north and it turns and walks up showing its back, and it turns side-on to bite. Same rule for every monster with these views (picked from how it actually moves). Filmed on the testing-grounds floor, lightened so the legs read. Real game, true speed. Owner (Dec 6): looks good.",
-   "ask": [
-    "Do the beetles (and the wolves, boar and rats) turn right on your phone now?"
-   ],
-   "answered": true
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: front/back views",
-   "version": "v0.306",
-   "file": "v0.305-gnaw-sidetail.gif",
-   "title": "Gnawbone side walk: tail and bone swing",
-   "note": "Your note: from the side his tail tip and bone didn't swing. Left = before, right = now: the curl and bone lift a pixel on one step and drop a pixel on the other (stand, up, stand, down); the root at his rump stays put.",
-   "ask": [
-    "Swing big enough, or 2 px?"
-   ],
-   "answered": true
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: front/back views",
-   "version": "v0.306",
-   "file": "v0.305-oldscar-eye.gif",
-   "title": "Old Scar: good red eye facing left",
-   "note": "Facing right you see his milky blind eye; facing left you now see his good red eye (walk, bites, rend and death too). Front view unchanged."
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: front/back views",
-   "version": "v0.306",
-   "file": "v0.305-pincer-beetle.gif",
-   "title": "Mire beetle: straight pincer from the side",
-   "note": "Your note: the side pincer curled down. Now it points straight forward with a pale tip (bite recovery frame too)."
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: front/back views",
-   "version": "v0.306",
-   "file": "v0.305-pincer-ironshell.gif",
-   "title": "Ironshell: straight pincer from the side",
-   "note": "Same fix: straight forward, pale tip, no curl down.",
-   "ask": [
-    "Pincers straight enough now?"
-   ],
-   "answered": true
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: front/back views",
-   "version": "v0.304",
-   "file": "v0.302-ns-ingame.gif",
-   "title": "In the game: wolf and rat turning",
-   "note": "Live now: a blight wolf (Wolfwood) and a grave rat (graveyard) walking down then up in the real game. Every wolf, boar, rat and beetle turns like this; fights stay side-on.",
-   "ask": [
-    "Look right in the game? (try it on your phone)"
-   ],
-   "answered": true
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: front/back views",
-   "version": "v0.304",
-   "file": "v0.302-ns2-wolf.gif",
-   "title": "Blight wolf: slimmer front and back",
-   "note": "Your note: way thicker than he looks. Now 2 px narrower, legs closer, lean like the side view.",
-   "ask": [
-    "Lean enough now?"
-   ],
-   "answered": true
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: front/back views",
-   "version": "v0.304",
-   "file": "v0.302-ns2-oldscar.gif",
-   "title": "Old Scar: slimmer too",
-   "note": "Same slimmer body; blind eye, scars and notched ear moved to fit."
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: front/back views",
-   "version": "v0.304",
-   "file": "v0.302-ns2-gnawbone.gif",
-   "title": "Gnawbone: tail swings, cleaned up",
-   "note": "Your note: tail didn't move and looked messy. One clean tail curling once round one clean bone; the whole tail swings as he walks (root still, curl and bone swing most).",
-   "ask": [
-    "Tail better?"
-   ],
-   "answered": true
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: front/back views",
-   "version": "v0.304",
-   "file": "v0.302-ns2-bigrat.gif",
-   "title": "Big tunnel rat and Pale Rat: tail swings",
-   "note": "Their tail was stiff too: now it swings from behind, and a tail tip peeks out and sways from the front."
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: front/back views",
-   "version": "v0.304",
-   "file": "v0.302-ns2-ratturn.gif",
-   "title": "Gnawbone turning (new tail)",
-   "note": "The loop again with the swinging tail."
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: front/back views",
-   "version": "v0.304",
-   "file": "v0.302-ns2-smallrats.gif",
-   "title": "Small rats: smaller ears",
-   "note": "Your note: ears as big as Gnawbone's. Now one pink pixel each, front and back.",
-   "ask": [
-    "Ears right now?"
-   ],
-   "answered": true
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: front/back views",
-   "version": "v0.304",
-   "file": "v0.302-ns2-smallratturn.gif",
-   "title": "Grave rat turning (small ears)",
-   "note": "The loop again with the smaller ears."
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: front/back views",
-   "version": "v0.304",
-   "file": "v0.302-ns2-beetle.gif",
-   "title": "Mire beetle: pincers",
-   "note": "Your note: pincers didn't read. Clear mandibles hooking inward from the front; a small pincer added to the side view too."
-  },
-  {
-   "date": "2026-11-30",
-   "lane": "animation",
-   "tag": "Animation: front/back views",
-   "version": "v0.304",
-   "file": "v0.302-ns2-ironshell.gif",
-   "title": "Ironshell: pincers, side and front",
-   "note": "A hooked pincer now sticks out the front of his head from the side (the in-game look), and thick pale-tipped mandibles from the front.",
-   "ask": [
-    "Pincers read now?"
    ],
    "answered": true
   }

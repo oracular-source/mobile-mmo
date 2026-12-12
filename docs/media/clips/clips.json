@@ -8443,5 +8443,123 @@
    "v0.366-idle-boss1-a.gif",
    "v0.366-idle-boss1-b.gif"
   ]
+ },
+ {
+  "version": "v0.366",
+  "date": "2026-12-11",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 3 (draft)",
+  "file": "v0.366-wp3-compass-wolf.gif",
+  "title": "Round 3: blight wolf compass",
+  "note": "Down-left/right face redrawn from the approved front face turned 3/4: two eyes, taller near ear, lighter near cheek, muzzle stepping out down-right to a black nose. Diagonals tidied: fewer black pixels where legs meet the belly, heavier paws, longer hind legs (not wider). Side body 1 row deeper. Up-left/right heads unchanged.",
+  "ask": [
+   "Bottom diagonals: does the face read as a face now?",
+   "Diagonals: still skinny or janky, or better?",
+   "Side: is 1 row thicker enough?"
+  ]
+ },
+ {
+  "version": "v0.366",
+  "date": "2026-12-11",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 3 (draft)",
+  "file": "v0.366-wp3-loop-wolf.gif",
+  "title": "Round 3: blight wolf walking a loop",
+  "note": "Tails in the side and diagonal walks now swing up / level / down from a fixed root, the tip rising 2 to 4 rows above the back on the up beat; the side tail never breaks off.",
+  "ask": [
+   "Do the tails swing up enough now, and does the side tail stay attached?"
+  ]
+ },
+ {
+  "version": "v0.366",
+  "date": "2026-12-11",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 3 (draft)",
+  "file": "v0.366-wp3-bites-wolf.gif",
+  "title": "Round 3: blight wolf bite (side | front | back)",
+  "note": "Approved bites, only change: the side body is 1 row deeper to match the walk."
+ },
+ {
+  "version": "v0.366",
+  "date": "2026-12-11",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 3 (draft)",
+  "file": "v0.366-wp3-compass-oldscar.gif",
+  "title": "Round 3: Old Scar compass",
+  "note": "Every blight wolf fix, in his browns with his marks.",
+  "ask": [
+   "Old Scar: same fixes read for him?"
+  ]
+ },
+ {
+  "version": "v0.366",
+  "date": "2026-12-11",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 3 (draft)",
+  "file": "v0.366-wp3-loop-oldscar.gif",
+  "title": "Round 3: Old Scar walking a loop",
+  "note": "Same new tails and thicker side."
+ },
+ {
+  "version": "v0.366",
+  "date": "2026-12-11",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 3 (draft)",
+  "file": "v0.366-wp3-bites-oldscar.gif",
+  "title": "Round 3: Old Scar bite",
+  "note": "Approved bites with the 1-row deeper side body."
+ },
+ {
+  "version": "v0.366",
+  "date": "2026-12-11",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 3 (draft)",
+  "file": "v0.366-wp3-compass-greyfang.gif",
+  "title": "Round 3: Greyfang compass",
+  "note": "New side face: muzzle shortened to about the skull's length, deeper muzzle and thick jaw, solid black nose, cheek edge so the head separates from the neck (no more husky-duck). Up-left/right shortened so they're the same length as the bottom diagonals. Body, front and back walks kept.",
+  "ask": [
+   "Side face: does he look like a big wolf now?",
+   "Up diagonals: same length as the bottom ones now?"
+  ]
+ },
+ {
+  "version": "v0.366",
+  "date": "2026-12-11",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 3 (draft)",
+  "file": "v0.366-wp3-loop-greyfang.gif",
+  "title": "Round 3: Greyfang walking a loop",
+  "note": "Tails swing up / level / down from a fixed root in the side and diagonal walks; legs start inside the chest so they always connect.",
+  "ask": [
+   "Tails: better?"
+  ]
+ },
+ {
+  "version": "v0.366",
+  "date": "2026-12-11",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 3 (draft)",
+  "file": "v0.366-wp3-bites-greyfang.gif",
+  "title": "Round 3: Greyfang bite (side | front | back)",
+  "note": "Rebuilt from the approved blight wolf bites, just bigger and in his look: same 4 frames and same timing (no longer slower), jaw opens as a V from under the eye (no frog mouth), forelegs connected every frame, tail stays on the rump. Front: tall gape, 3 fangs top and bottom.",
+  "ask": [
+   "Side and front bites: do they read like the blight wolf's now?",
+   "The clamped teeth look a bit like piano keys (the blight wolf's too). Fix that on all three, or leave it?"
+  ]
+ },
+ {
+  "version": "v0.366",
+  "date": "2026-12-11",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 3 (draft)",
+  "title": "Round 3: what next?",
+  "for": [
+   "v0.366-wp3-loop-wolf.gif",
+   "v0.366-wp3-loop-greyfang.gif"
+  ],
+  "ask": [
+   "If these read: put the three wolves into the game first so you can see them in play, or draft the boar, rats and beetles the same way before anything goes in?",
+   "Each family has taken 3 rounds so far. Is that a fair price for every monster, or should later families get one round and a quick fix?"
+  ]
  }
 ]
