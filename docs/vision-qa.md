@@ -1,6 +1,6 @@
 # Owner Q&A: the big picture
 
-Desk question sessions with the owner (started Dec 11). His answers in his words where it matters; the working-backwards page builds on these. Newest round at the bottom.
+Desk question sessions with the owner (started Dec 11). His answers in his words where it matters; the working-backwards page builds on these. Newest round at the bottom. **Working-backwards page (launch announcement, player FAQ, hard questions, roadmap with gates, next few weeks):** the Docs artifact "Oren's Heart: working backwards" (https://claude.ai/artifact/HpjsJaMEPGYZFe7jCcDVxq), Dec 11.
 
 ## Round 1: big picture (Dec 11)
 1. **First real player:** late 20s to late 30s. **Built for phone, playable on desktop at launch** ("a phone game that desktop players can play"). Desktop players may find it's the game they've wanted; the late game may get tough enough that PC's extra control helps, but phone players must never be shut out.
