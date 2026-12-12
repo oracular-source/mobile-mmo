@@ -173,17 +173,17 @@ SE_BODY = _w([   # round 2b (main chat): the back is one low smooth curve, no po
     "............daaaa.......",
     "............ddaad.......",
 ])
-SE_HEAD_CLOSED = _w([   # round 3: a face turned 3/4 toward us (the approved front face, turned)
-    "..A..........",   # near ear (his right, our left): a row taller than the far one
-    ".dAa...A.....",
-    ".dDaAAdAa....",   # near ear dark inside; far ear behind
-    ".aAAAAAAAa...",   # brow
-    "dAdeAAAedA...",   # both eyes, dark sockets on the outer sides
-    "dAAAAAAAa....",   # the skull ends here: a step (the stop) in the outline above the muzzle
-    ".dAAAAAaAAa..",   # near cheek light | the muzzle comes out below the far eye...
-    "..dAAAAAaAAAa",
-    "...dAAAddaaNN",   # ...and points down-right to a 2 px black nose
-    "....ddd..ddd.",   # chin under the near cheek, closed jaw under the muzzle
+SE_HEAD_CLOSED = _w([   # round 3b (owner, Dec 11: "slim out" the face, keep the profile): 2 columns out of the middle
+    "..A........",   # near ear (his right, our left): a row taller than the far one
+    ".dAa.A.....",
+    ".dDadAa....",   # near ear dark inside; far ear behind
+    ".aAAAAAa...",   # brow
+    "dAdeAedA...",   # both eyes, one pixel apart, dark sockets on the outer sides
+    "dAAAAAa....",   # the skull ends here: the step (the stop) in the outline above the muzzle, kept
+    ".dAAAaAAa..",   # near cheek light | the muzzle comes out below the far eye...
+    "..dAAAaAAAa",
+    "...dAddaaNN",   # ...and points down-right to a 2 px black nose
+    "....d..ddd.",   # chin under the near cheek, closed jaw under the muzzle
 ])
 SE_HX, SE_HY = 11, 0
 # Tails, painted on empty pixels, anchored at (0, 2): the root (3,6) 'a' over (3,7) 'd' against the rump is the same

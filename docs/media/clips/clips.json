@@ -8458,12 +8458,13 @@
   "tag": "Animation: wolf pilot round 3 (draft)",
   "file": "v0.366-wp3-compass-wolf.gif",
   "title": "Round 3: blight wolf compass",
-  "note": "Down-left/right face redrawn from the approved front face turned 3/4: two eyes, taller near ear, lighter near cheek, muzzle stepping out down-right to a black nose. Diagonals tidied: fewer black pixels where legs meet the belly, heavier paws, longer hind legs (not wider). Side body 1 row deeper. Up-left/right heads unchanged.",
+  "note": "Down-left/right face redrawn from the approved front face turned 3/4: two eyes, taller near ear, lighter near cheek, muzzle stepping out down-right to a black nose. Diagonals tidied: fewer black pixels where legs meet the belly, heavier paws, longer hind legs (not wider). Side body 1 row deeper. Up-left/right heads unchanged. Owner (Dec 11): so close; slim the down-diagonal faces, keep the profile (round 3b).",
   "ask": [
    "Bottom diagonals: does the face read as a face now?",
    "Diagonals: still skinny or janky, or better?",
    "Side: is 1 row thicker enough?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.366",
@@ -8493,10 +8494,11 @@
   "tag": "Animation: wolf pilot round 3 (draft)",
   "file": "v0.366-wp3-compass-oldscar.gif",
   "title": "Round 3: Old Scar compass",
-  "note": "Every blight wolf fix, in his browns with his marks.",
+  "note": "Every blight wolf fix, in his browns with his marks. Owner (Dec 11): so close; slim the down-diagonal faces, keep the profile (round 3b).",
   "ask": [
    "Old Scar: same fixes read for him?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.366",
@@ -8619,5 +8621,47 @@
   "file": "v0.367-idle-prior.gif",
   "title": "Drowned Prior idle, round 3 (in the game)",
   "note": "The extra black pixel on the right glance is gone. Draft round 3. Left: today. Right: the new idle loop. True speed, x4."
+ },
+ {
+  "version": "v0.368",
+  "date": "2026-12-11",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 3 (draft)",
+  "file": "v0.368-wp3b-compass-wolf.gif",
+  "title": "Round 3b: blight wolf compass, slimmer down-diagonal face",
+  "note": "Two columns taken out of the middle of the down-left/right face (eyes one pixel apart, narrower brow, cheek and chin); the outline, the step above the muzzle, the ears and the nose kept.",
+  "ask": [
+   "Down-left/right face: slim enough now, or one more column?"
+  ]
+ },
+ {
+  "version": "v0.368",
+  "date": "2026-12-11",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 3 (draft)",
+  "file": "v0.368-wp3b-loop-wolf.gif",
+  "title": "Round 3b: blight wolf walking a loop",
+  "note": "Same slimmer face in the walk."
+ },
+ {
+  "version": "v0.368",
+  "date": "2026-12-11",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 3 (draft)",
+  "file": "v0.368-wp3b-compass-oldscar.gif",
+  "title": "Round 3b: Old Scar compass, slimmer face",
+  "note": "Same slim face; milky eye and scar still on his right.",
+  "ask": [
+   "Old Scar's face: still reads with his milky eye?"
+  ]
+ },
+ {
+  "version": "v0.368",
+  "date": "2026-12-11",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 3 (draft)",
+  "file": "v0.368-wp3b-loop-oldscar.gif",
+  "title": "Round 3b: Old Scar walking a loop",
+  "note": "Same slimmer face in the walk."
  }
 ]

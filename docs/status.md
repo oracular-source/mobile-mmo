@@ -21,6 +21,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 
 ## Last shipped (Nov 28–30)
 - v0.369 Art 2: idle motion in the game for 7 monsters (rats, Ironshell, Bellringer, Prior, Skeleton King head pop, Bride); Gnawbone and boar round 3 drafts
+- Art 1 Dec 11: wolf pilot round 3b (slimmer down-diagonal faces for the blight wolf and Old Scar; no game change)
 - Art 1 Dec 11: wolf pilot round 3 draft (blight wolf, Old Scar, Greyfang; 2 helpers; Art lane showcase, no game change)
 - Art 2 Dec 11: idle motion round 2 (Gnawbone clean tail + sniff, boar back breath, Ironshell feelers, Bellringer blink, Prior lantern/eyes/jaw fix, Skeleton King head scratch vs head pop, Bride tatters + tear); no game change
 - Art 2 Dec 11: Malrec done (owner approved); idle motion draft for 9 big creatures on the Art 2 showcase (no game change)
