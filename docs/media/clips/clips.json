@@ -8584,7 +8584,8 @@
   "note": "Tail back to exactly today's (still). Bone redrawn as a clear cartoon bone across his mouth. Breathing kept, sniff now the same small one as the rats. Draft round 3. Left: today. Right: the new idle loop. True speed, x4.",
   "ask": [
    "Bone reads now? Good to go in (and the new bone on his walk too)?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.369",
@@ -8679,5 +8680,14 @@
   "ask": [
    "Does his bite read as a pounce now?"
   ]
+ },
+ {
+  "version": "v0.370",
+  "date": "2026-12-11",
+  "lane": "art2",
+  "tag": "Idle motion",
+  "file": "v0.369-idle-gnaw.gif",
+  "title": "Old Gnawbone idle (in the game)",
+  "note": "Your call: bone out of his mouth, keep the rest. Breathing and the small sniff, today's tail. The bone is gone from every picture of him (walk, front/back, bite, death). Left: before. Right: in the game now. True speed, x4."
  }
 ]

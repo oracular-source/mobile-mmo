@@ -56,7 +56,27 @@ def build():
             for f in [d[v]['stand']] + d[v]['walk']:
                 bad = {c for r in f for c in r if c != '.' and c not in d['pal']}
                 assert not bad, '%s %s: no colour for %s' % (k, v, sorted(bad))
+    debone(M['gnaw'])  # owner, Dec 11: Old Gnawbone no longer carries a bone in his mouth (every view)
     return M
+
+
+def debone(V):
+    """Takes the bone (its pale yellow) out of every front/back frame and drops the outline pixels that only edged it."""
+    bone = [k for k, c in V['pal'].items() if c.lower() == '#ecd890']
+    def one(rows):
+        g = [list(r) for r in rows]; H, W = len(g), len(g[0])
+        for y in range(H):
+            for x in range(W):
+                if g[y][x] in bone: g[y][x] = '.'
+        for _ in range(2):
+            for y in range(H):
+                for x in range(W):
+                    if g[y][x] == 'k':
+                        nb = [g[a][b] for a, b in ((y-1, x), (y+1, x), (y, x-1), (y, x+1), (y-1, x-1), (y-1, x+1), (y+1, x-1), (y+1, x+1)) if 0 <= a < H and 0 <= b < W]
+                        if not any(c not in '.k' for c in nb): g[y][x] = '.'
+        return [''.join(r) for r in g]
+    for v in ('s', 'n'):
+        V[v]['stand'] = one(V[v]['stand']); V[v]['walk'] = [one(f) for f in V[v]['walk']]
 
 
 def main():

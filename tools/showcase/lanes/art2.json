@@ -3,6 +3,67 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.370",
+   "date": "2026-12-11",
+   "lane": "art2",
+   "tag": "Idle motion",
+   "file": "v0.369-idle-gnaw.gif",
+   "title": "Old Gnawbone idle (in the game)",
+   "note": "Your call: bone out of his mouth, keep the rest. Breathing and the small sniff, today's tail. The bone is gone from every picture of him (walk, front/back, bite, death). Left: before. Right: in the game now. True speed, x4."
+  },
+  {
+   "version": "v0.369",
+   "date": "2026-12-11",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.367-idle-gnaw.gif",
+   "title": "Old Gnawbone idle, round 3",
+   "note": "Tail back to exactly today's (still). Bone redrawn as a clear cartoon bone across his mouth. Breathing kept, sniff now the same small one as the rats. Draft round 3. Left: today. Right: the new idle loop. True speed, x4.",
+   "ask": [
+    "Bone reads now? Good to go in (and the new bone on his walk too)?"
+   ],
+   "answered": true
+  },
+  {
+   "version": "v0.369",
+   "date": "2026-12-11",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.367-idle-boar.gif",
+   "title": "Thornback boar idle, round 3",
+   "note": "Much subtler: the back no longer moves, just the strip under the bristles darkens as he breathes out; snout tip twitches 1 px; ear prick kept. Draft round 3. Left: today. Right: the new idle loop. True speed, x4.",
+   "ask": [
+    "Breath visible enough to keep, or skip the boar?"
+   ]
+  },
+  {
+   "version": "v0.369",
+   "date": "2026-12-11",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.367-idle-brat.gif",
+   "title": "Tunnel rat idle, round 3 (in the game)",
+   "note": "Smaller sniff: the nose tip just brightens a moment instead of lifting. Draft round 3. Left: today. Right: the new idle loop. True speed, x4."
+  },
+  {
+   "version": "v0.369",
+   "date": "2026-12-11",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.367-idle-palerat.gif",
+   "title": "Pale Rat idle, round 3 (in the game)",
+   "note": "Same small sniff in her colours. Draft round 3. Left: today. Right: the new idle loop. True speed, x4."
+  },
+  {
+   "version": "v0.369",
+   "date": "2026-12-11",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.367-idle-prior.gif",
+   "title": "Drowned Prior idle, round 3 (in the game)",
+   "note": "The extra black pixel on the right glance is gone. Draft round 3. Left: today. Right: the new idle loop. True speed, x4."
+  },
+  {
    "version": "v0.366",
    "date": "2026-12-11",
    "lane": "art2",
@@ -12,7 +73,8 @@
    "note": "Your notes: ear flick and chew gone. Breathing kept, a double nose sniff, and his tail redrawn clean (pink tail down to the ground, a small rusty jaw trap clamped on it) swinging slowly. His walk frames would get the same clean tail once you OK it. Draft round 2, not in the game yet. Left: today. Right: the new idle loop. True speed, x4.",
    "ask": [
     "New tail read right? It's short: make the picture wider for a longer tail?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.366",
@@ -24,7 +86,8 @@
    "note": "Belly breath gone. Breathing is on his back now (the bristled back sinks a pixel and comes back), plus the ear prick and snout sniff. Draft round 2, not in the game yet. Left: today. Right: the new idle loop. True speed, x4.",
    "ask": [
     "Does the back breath read as breathing? If the boar still isn't working, skip him?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.366",
@@ -36,7 +99,8 @@
    "note": "Shell breath kept, pincers still; both feelers move on their own beats. Draft round 2, not in the game yet. Left: today. Right: the new idle loop. True speed, x4.",
    "ask": [
     "Good to go in?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.366",
@@ -48,7 +112,8 @@
    "note": "Breath only, plus his ember eyes blink twice. Bell and eye dimming gone. Draft round 2, not in the game yet. Left: today. Right: the new idle loop. True speed, x4.",
    "ask": [
     "Good to go in?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.366",
@@ -61,7 +126,8 @@
    "ask": [
     "Lantern swing enough as is?",
     "Keep the weed drift and drip, or cut them?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.366",
@@ -91,7 +157,8 @@
    "note": "Only the hem tatters (her floating legs) and the tear. Veil ripple and sob gone. Draft round 2, not in the game yet. Left: today. Right: the new idle loop. True speed, x4.",
    "ask": [
     "Good to go in?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.366",
@@ -105,7 +172,8 @@
    "for": [
     "v0.366-idle-boss1-a.gif",
     "v0.366-idle-boss1-b.gif"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.365",
@@ -258,134 +326,6 @@
     "v0.365-idle-prior.gif",
     "v0.365-idle-boss1.gif",
     "v0.365-idle-bride.gif"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.359",
-   "date": "2026-12-07",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.359-malrec-cast.gif",
-   "title": "Round 7 casting: sleeves grow from his shoulders, gold hem moves with them",
-   "note": "Your notes: height good, but the sleeves came out of nowhere and the gold lines jumped. Cause: the old hanging sleeves stayed drawn and new ones were added on top. Now lifting takes the hanging sleeves away (the robe underneath shows, the red front's gold edges carry on down) and each sleeve is one piece growing out of its shoulder, angled down on the way up, then raised a little. The gold hem that ran along the sleeves' bottoms now goes round each open cuff. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
-   "ask": [
-    "Sleeves read as coming from his shoulders now, gold lines consistent?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.357",
-   "date": "2026-12-07",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.356-malrec-cast.gif",
-   "title": "Round 6 casting: sleeves raised just a bit",
-   "note": "Your note: everything else looked great, but the sleeves went too high and read as wings. Now they come up and out only to about shoulder level, cuffs open outward, with the vestment hanging under each in a drape with its gold hem. Squint and lantern glow unchanged. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
-   "ask": [
-    "Sleeve height natural now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.354",
-   "date": "2026-12-07",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.354-malrec-swing.gif",
-   "title": "Round 5 swing: the crook lands on you",
-   "note": "Your note: it wasn't hitting where it should. The old clip had you standing closer than the game really puts you (he stops 20 px off you). Checked against that real spot, the hit now ends at 110 degrees and the crook comes down on your head; on that one picture the staff passes behind his hood, so it reads as swung over his head. Filmed at the real distance, both sides. Real game, true speed, x5.",
-   "ask": [
-    "Does the crook land on you now, both sides?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.354",
-   "date": "2026-12-07",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.354-malrec-cast.gif",
-   "title": "Round 5 casting: vestment sleeves lift, eye squints, lantern swells",
-   "note": "Your picks: arm wiggle gone, burning pupil gone. Like a priest raising his arms in a big chasuble (pope-style vestments as reference), his empty sleeves rise up and out and the wide cloth hangs from each raised wrist in a curved drape with the gold hem following it: one in-between picture on the way up, held while the bar fills, back down on the release. The eye squints and the lantern's glow grows as the bar fills. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
-   "ask": [
-    "Sleeve lift: big enough, or bigger/higher still?",
-    "Lantern glow while charging: right amount?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.354",
-   "date": "2026-12-07",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.354-malrec-death-eye.gif",
-   "title": "Round 5 finale eye: softer vein roots",
-   "note": "Your note: the dark-to-white step at the vein roots was a bit harsh. Each root now steps dark red, then the eye's own vein red, then white. Real game, true speed, x5.",
-   "ask": [
-    "Vein roots softer now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.351",
-   "date": "2026-12-06",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.351-malrec-swing.gif",
-   "title": "Round 4 swing: slower strike, never upside down",
-   "note": "Your note: it cracked down too fast and the staff looked upside down for a frame. The strike now has two in-between pictures (the staff comes up over his head, then leans forward high above it) and takes 0.12 s instead of 0.05 s, with a slightly longer beat on the hit. The hit stops at 105 degrees instead of 115, moved forward so its foot clears his hood and the crook still comes down on you. Damage timing is unchanged. Real game, true speed, x5, both sides.",
-   "ask": [
-    "Strike speed now: right, or slower still?",
-    "Does any frame still read upside down?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.351",
-   "date": "2026-12-06",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.351-malrec-cast-a.gif",
-   "title": "Casting tell A: the eye narrows and burns",
-   "note": "While a cast bar fills, his eye narrows (the top of it goes dark) and the pupil flickers ember gold. The arm wiggle is still there underneath. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
-   "ask": [
-    "Pick a casting tell: A (eye burns), B (hood rim glows) or C (embers from the sleeves)? Or a mix?",
-    "Keep the arm wiggle under it, or drop it?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.351",
-   "date": "2026-12-06",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.351-malrec-cast-b.gif",
-   "title": "Casting tell B: the hood rim glows",
-   "note": "While a cast bar fills, the gold rim of his hood brightens and pulses, with a white light running round it. Arm wiggle still underneath. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
-   "answered": true
-  },
-  {
-   "version": "v0.351",
-   "date": "2026-12-06",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.351-malrec-cast-c.gif",
-   "title": "Casting tell C: embers rise from the sleeves",
-   "note": "While a cast bar fills, small gold and orange embers rise out of both sleeve ends and drift up. Arm wiggle still underneath. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
-   "answered": true
-  },
-  {
-   "version": "v0.351",
-   "date": "2026-12-06",
-   "lane": "art2",
-   "tag": "Malrec in game",
-   "file": "v0.351-malrec-death-eye.gif",
-   "title": "Round 4 finale eye: ends on you and holds; darker vein roots",
-   "note": "Your notes: after the summon it looked left again at the Bellringer. Cause: a random glance got picked while the eye was still coming out of the hood and played right after the summon. Now it goes you, Bellringer, Prior, then straight at you and holds about 3 s before it starts glancing around again. The hanging veins now have two darker pixels each running up into the eyeball, so they blend into it. Longer clip so you can see it settle. Real game, true speed, x5.",
-   "ask": [
-    "Eye ends on you and holds: right?",
-    "Darker vein roots: blend in now?"
    ],
    "answered": true
   }

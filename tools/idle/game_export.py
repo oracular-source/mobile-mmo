@@ -5,8 +5,8 @@ import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'js', 'data', 'mob_idle.js')
 # game image key (def.img) -> draft file. Owner OKs: Dec 11 (rats, Bellringer, Bride, King head pop; Prior after the eye fix;
-# Ironshell done to his note: feelers move, pincers still).
-APPROVED = {'brat': 'brat', 'palerat': 'palerat', 'bellringer': 'bellringer', 'prior': 'prior', 'boss1': 'boss1_b',
+# Ironshell done to his note: feelers move, pincers still; Old Gnawbone with no bone, Dec 11 23:25).
+APPROVED = {'gnaw': 'gnaw', 'brat': 'brat', 'palerat': 'palerat', 'bellringer': 'bellringer', 'prior': 'prior', 'boss1': 'boss1_b',
             'bride': 'bride', 'ironshell': 'ironshell'}
 
 
