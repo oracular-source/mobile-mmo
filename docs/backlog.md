@@ -245,4 +245,7 @@ Value: H/M/L. Effort: S/M/L. Phase: when it fits.
 | **Scaled dungeons, the treadmill (core endgame):** old dungeons get harder tiers for veterans (maybe bigger), early-zone items stay useful at higher tiers (a harder tier's version can upgrade its look, Nov 27 rule). Desk suggests prototyping a Tier 2 Dungeon 1 after the Elijah playtest, before Zone 2. | H | M–L | idea, core |
 | **Hunting superiors:** Slayer-style rare superior monsters that pop during Hunting tasks, with unique drops (like OSRS's imbued heart); hunters may send you into dungeons too. | M | M | idea |
 | **Looking-for-group button** that gathers the group and takes them to the dungeon. | H | M | idea, after the real server |
+| **Stat potions (Realm of the Mad God style), back burner:** rare permanent stat boosts that every class can use, tradable like orbs; a long-run gold sink and treadmill reward. Desk note: cap them per stat (RotMG has max stats) so they can't break class balance. | M | M | back burner |
+| **Player moderators (RuneScape-style):** trusted players can mute (not ban); muted players still play. Needs the real server and chat logs. | M | S | after the real server |
+| **Monetization (undecided, owner Dec 11):** free at launch, "no pay-to-win" promised; maybe a cheap premium (~$2/month: space and extras) later; no ads; a cash shop of convenience/cosmetics likely. Decide after retention data. | H | M | open |
 
