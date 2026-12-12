@@ -76,7 +76,7 @@ Things all classes share (from the game rules today):
 **Pull:** Siphon Plague on the target, so the pet picks it up.
 
 **Fight, in order:**
-1. Health very low and Feign Death ready (level 6) → Feign Death. Mobs forget you and the pet keeps fighting.
+1. Something is hitting you, health below about 45%, pet up, and Grave Shroud ready (level 9) → Grave Shroud. You lie down for 8s and everything on you turns to the pet; they don't forget you and come back when it ends, so lie still the full 8s (casting gets you up early). Once up, Mend Bones if the pet is low. (Was Feign Death until Dec 11.)
 1b. Something is hitting you and Bone Shield isn't up (level 7, B2) → Bone Shield (the bones soak the next 3 hits).
 2. Two or more mobs → Dread the one with the **most health** and fight the weaker one. When the Dread wears off and that mob starts walking back toward you, Dread it again.
 3. Plague not on a mob you're fighting → Siphon Plague (spread it to every mob in the fight).
@@ -86,7 +86,7 @@ Things all classes share (from the game rules today):
 6. Nothing is attacking you and the pet is tanking → **sit** for mana right away, while the plague and pet work. Stand when something turns on you.
 7. Otherwise → Lifetap.
 
-**Losing the pet mid-fight:** Dread the mob (Dread on cooldown: Clinging Darkness to slow it), back off, and recast Raise Bones if there's time. If not, Feign Death.
+**Losing the pet mid-fight:** Dread the mob (Dread on cooldown: Clinging Darkness to slow it), back off, and recast Raise Bones if there's time. (Grave Shroud does nothing without a pet.)
 
 **Between fights:** sit until mana is about 80%.
 
@@ -229,13 +229,13 @@ New rules this batch needs (everything else reuses what the game already has):
 | 3 | Terror | fear | Mob runs away (shorter than the Necro's Dread) |
 | 4 | Raise Minion | pet | Small skeleton: low HP, doesn't tank long |
 | 5 | Dark Cleave | cleave | Hits all mobs in front of you and heals a bit per mob (level 5 since v0.18.4, was 8) |
-| 6 | Feign Death | feign | Same as the Necro's |
+| 9 | Blood Draw | cleave (drain) | Replaced Feign Death (owner, Dec 11). Hurts every mob around you and heals 30% of max health with one mob, +15% per extra, up to 60% at 3+. Costs about half your mana, 90s cooldown |
 | 8 | Harm Touch | nuke | Huge hit, costs 20% of your own health, long cooldown (level 8 since v0.18.4, was 5) |
 
 **Before pulling:** minion up (level 4).
 **Pull:** Disease Cloud, then wait.
 **Fight, in order:**
-1. Health very low and Feign Death ready (level 6) → Feign Death.
+1. Blood Draw ready (level 9) and a mob next to you: below about 40% health with two or more mobs close, or below about 30% with one → Blood Draw.
 2. Three or more mobs → Terror the one with the most health. Two mobs are fine: keep both on you for Dark Cleave.
 3. Mob above half health, your health above half, and Harm Touch ready → Harm Touch.
 4. Health below about 70% → Siphon.
@@ -276,7 +276,7 @@ New rules this batch needs (everything else reuses what the game already has):
 - Cleric's Divine Aura: you can't attack inside it. Fine, and a model for boss mechanics later (see the boss telegraph card on the board).
 - Enchanter charm always breaks toward you: high risk, high reward.
 - ~~Wizard gets Gate at level 8.~~ Gate cut (owner, Dec 7): Flame Wall at level 11 instead; Gate in the backlog (maybe level 30–40).
-- Shadow Knight keeps Feign Death.
+- ~~Shadow Knight keeps Feign Death.~~ Replaced by Blood Draw (owner, Dec 11): a tank's "oh no" self-heal instead of an escape.
 
 ---
 

@@ -18,7 +18,7 @@ const store={
    The whole save carries one number. When a future release changes how something is saved,
    bump SAVE_VERSION and add a step below that turns the old shape into the new one, so
    players keep their characters instead of losing them. Steps run in order, oldest first. */
-const SAVE_VERSION=14;
+const SAVE_VERSION=15;
 const SAVE_STEPS={
   // 0 → 1 (v0.14.1): saves from before version numbers. Shapes are unchanged; just clear out
   // any value that can't be read (half-written or corrupted) so it can't cause trouble later.
@@ -77,7 +77,12 @@ const SAVE_STEPS={
   // "When my target dies" (nextTgt: 'off' | 'pick' | 'hit'). Players who had it on wanted the swing to start by itself, so
   // they get 'hit' (select the next monster fighting you and attack it); "Target only" players get 'pick' (select, no swing).
   14(){const v=store.get('ashfen-settings',null);if(!v||typeof v!=='object'||!('tapCast' in v))return;
-    if(v.nextTgt==null)v.nextTgt=v.tapCast===false||v.tapCast==='false'?'pick':'hit';delete v.tapCast;store.set('ashfen-settings',v)}
+    if(v.nextTgt==null)v.nextTgt=v.tapCast===false||v.tapCast==='false'?'pick':'hit';delete v.tapCast;store.set('ashfen-settings',v)},
+  // 14 → 15 (owner, Dec 11): the Necromancer's Feign Death (id 'feign') became Grave Shroud (id 'shroud'). Put it back in the
+  // same bar slot so his bar doesn't shuffle (no other class used the id 'feign').
+  15(){const v=store.get('ashfen-loadout-necro',null);if(Array.isArray(v)){const i=v.indexOf('feign');if(i>=0){v[i]='shroud';store.set('ashfen-loadout-necro',v)}}
+    // same push: the Shadow Knight's Feign Death ('sfeign') became Blood Draw ('bdraw')
+    const k=store.get('ashfen-loadout-shadowknight',null);if(Array.isArray(k)){const j=k.indexOf('sfeign');if(j>=0){k[j]='bdraw';store.set('ashfen-loadout-shadowknight',k)}}}
 };
 (function upgradeSave(){
   const keys=store.keys();

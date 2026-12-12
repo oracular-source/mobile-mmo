@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.369** (Dec 11, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.370** (Dec 11, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -13,13 +13,14 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
-| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | v0.357 B2 shipped (unlock order, Flame Wall, new spells, mana, aggro by level, packs, balance). **P4 Bard:** kite-the-route sim bot built (climb ~4.0 h vs 5.6 h; opt-in, no game change) + options write-up. **Waiting on owner:** Bard pick (Dirge cap 3 / speed burst / kite-breaker mobs), test B2, 2-player test, timed climb. |
+| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | **Feign Death per class shipped** (owner Dec 11): Necro Grave Shroud, Shadow Knight Blood Draw, Monk keeps true Feign, Paladin keeps Lay on Hands. Earlier: v0.357 B2; P4 Bard kite bot done, owner: **no Bard change** (Dirge falloff parked in backlog as far-future tuning). **Waiting on owner:** test the new feigns + B2, 2-player test, timed climb. **Next:** whatever the board sends (FB1 Fireball quicker cast, then MP1 what teammates can't see (Desk cards)). |
 | **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | **W4 wolf pilot round 3 drafted (Dec 11, 2 helpers):** 9 clips + questions on the Art lane showcase (wolf/Old Scar SE face, tidier diagonals, thicker side, tails; Greyfang shorter face, shorter NE, bites rebuilt from the wolf's). **Waiting on owner:** round 3 notes, then wolves into the game or the next family. Drafts in `tools/dir_wolf3.py`, `tools/dir_greyfang3.py`. |
 | **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | **v0.369 idle motion in the game** (card 3): tunnel rat, Pale Rat, Ironshell, Bellringer, Drowned Prior, Skeleton King head pop, Weeping Bride play a small loop while standing still. **Waiting on owner:** Gnawbone (new bone) and boar round 3 on the Art 2 showcase. **Then:** pet spacing, crypt bats. |
 | **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | **Spell sounds done for Zone 1** (Dec 11): last picks in (fire flame lick, fire helpful warm flare, louder Shadow). **Next:** the ambience soundboard (Zone 1 sound step 3). |
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Dec 7: board cleanup done** (166 KB → 70 KB: finished cards, stale known issues, old changelog to `docs/archive.md`; ideas from Known issues to `docs/backlog.md`; nothing deleted). Dec 6 calls are all in Code's **B2**. **Desk next:** progression plan (levels 1–50+, tanking/threat pass), then the Zone 1 polish audit, then the Bard call after P4. **Waiting on the owner:** wolf pilot questions (Art 1), Malrec 0f picks (Art 2), fire pass (Sound); playtest: 2-player test, soul check, timed climb, two-phone jump, borders walk, wizard's lines. |
 
 ## Last shipped (Nov 28–30)
+- v0.370 Code: Feign Death per class (Necro Grave Shroud, Shadow Knight Blood Draw; Monk keeps true Feign, Paladin keeps Lay on Hands)
 - v0.369 Art 2: idle motion in the game for 7 monsters (rats, Ironshell, Bellringer, Prior, Skeleton King head pop, Bride); Gnawbone and boar round 3 drafts
 - Art 1 Dec 11: Greyfang locked in (owner); round 3c: his bite's front leg pounces forward (no game change)
 - Art 1 Dec 11: wolf pilot round 3b (slimmer down-diagonal faces for the blight wolf and Old Scar; no game change)

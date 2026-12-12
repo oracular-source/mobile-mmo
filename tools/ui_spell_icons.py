@@ -169,7 +169,7 @@ out=subprocess.run(['node','-e',"eval(require('fs').readFileSync('js/data/classe
 AB=json.loads(out.stdout)
 # Option B: shape by kind, damage spells by what hits you (weapon or element)
 SHAPE_B={'thorn':'thorn','mend':'heal','snare':'boot','rot':'drip','root':'roots','bark':'shield',
- 'tap':'tap','raise':'skull','plague':'drip','dread':'ghost','feign':'tomb','mendb':'bonemend',
+ 'tap':'tap','raise':'skull','plague':'drip','dread':'ghost','shroud':'tomb','mendb':'bonemend',
  'strike':'sword','bandage':'heal','throw':'rock','bash':'star','ham':'boot','stance':'shield','cleave':'arc'}
 NAMES={'druid':'Druid','necro':'Necromancer','warrior':'Warrior'}
 

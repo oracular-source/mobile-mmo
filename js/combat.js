@@ -278,7 +278,7 @@ function playerDie(m){
   $('dkiller').textContent='Slain by '+m.def.name;$('dxp').textContent=soulDrop();
   // Death ends every fight: clear threat and lingering DoTs (a DoT tick after you respawn used to re-aggro the mob), then send mobs home.
   mobs.forEach(o=>{if(o.dead)return;const al=allyOn(o);o.threat.p=0;o.threat.pet=0;o.petHit=0;o.dots=[];if(al)return;o.root=0;o.snare=0;o.fear=0;o.stun=0;o.lost=0;if(o.state==='chase')o.state='return'}); // multiplayer: a monster your partner is fighting keeps fighting them
-  player.buffs={};player.bval={};player.lsUsed=false;player.hots=[];player.songs=[];decoy=null;grounds.length=0;traps.length=0; // buffs (Barkskin, Thornskin, Bone Shield...) and songs last until you die
+  shroudEnd('dead');  player.buffs={};player.bval={};player.lsUsed=false;player.hots=[];player.songs=[];decoy=null;grounds.length=0;traps.length=0; // buffs (Barkskin, Thornskin, Bone Shield...) and songs last until you die
   if(pet&&pet.charm)releaseCharm(true);
   else if(pet){log('Your '+petName()+' is gone.','#9aa');pet=null;}
   pet2=null;player.ward=0;player.ambush=0;player.freeSummon=0;player.vshield=0;player.wrathT=0;player.kidney=0;player.tempo=0;player.drainM=null;
@@ -575,6 +575,27 @@ function giveItem(id,n,k,lv,keep){
   return true;
 }
 
+/* ---------- Grave Shroud (the Necromancer's feign, owner Dec 11) ---------- */
+// Weaker than a true Feign Death on purpose: he lies down for a fixed time and every mob fighting him turns on his pet,
+// but nothing forgets him. Each of those mobs keeps his hate in m.shr; while he lies there, any hate he picks up (a DoT
+// ticking) goes into m.shr too, and the pet holds his hate plus its own, so the total a mob has stays the same (the host
+// in multiplayer sees no drop). When it ends (time's up, he moves, casts, or the pet dies) they get their old hate back and
+// whatever the pet earned meanwhile is dropped: they come straight back to him.
+function shroudStart(a){player.cast=null;player.tx=null;player.sit=false;player.fd=a.shroud;player.shroud=1;player.fdKeep=null;player.fdStand=0;player.fdStill=0;
+  const on=fightingMe();
+  on.forEach(m=>{m.shr={p:m.threat.p,pet:m.threat.pet};m.threat.pet+=m.threat.p+1;m.threat.p=0;if(!m.petT)m.petT=pet||pet2;floatText(m.x,m.y-26,'→ '+petName(),'#8fa384',0,'small')});
+  burst(player.x,player.y-4,a.col,12,true);
+  log('You sink into a '+a.name+'.'+(on.length?' Your foes turn on your '+petName()+' for '+a.shroud+'s.':''),'#8fa384');}
+// Every tick while it's on (js/update.js): ends it when he gets up or the pet is gone, else keeps his new hate parked.
+function shroudTick(){if(!player.shroud)return;
+  if(player.dead>0||!(player.fd>0)||!(pet||pet2)){shroudEnd(player.dead>0?'dead':!(pet||pet2)?'pet':'up');return}
+  mobs.forEach(m=>{const s=m.shr;if(!s||m.dead||!m.threat||!(m.threat.p>0))return;s.p+=m.threat.p;m.threat.pet+=m.threat.p;m.threat.p=0})}
+function shroudEnd(why){if(!player.shroud)return;player.shroud=0;if(player.fd>0)player.fd=0;let n=0;
+  mobs.forEach(m=>{const s=m.shr;if(!s)return;m.shr=null;if(m.dead||!m.threat||why==='dead')return;
+    m.threat.p+=s.p;m.threat.pet=(pet||pet2)?s.pet:0;if(m.state==='chase')n++});
+  if(why==='dead')return;
+  log((why==='pet'?'Your '+petName()+' is gone. ':'')+'The shroud lifts.'+(n?' Your foes turn back to you.':''),'#8fa384');}
+
 /* ---------- Casting ---------- */
 // Returns true if the spell started. "quiet" skips spam messages during hold-to-repeat.
 function cast(a,quiet){
@@ -592,13 +613,15 @@ function cast(a,quiet){
   if(player.cast||player.gcd>0){if(!quiet){player.queued={a:a,until:time+2};}return false}
   if(a.mana&&player.mp<manaCost(a)&&!free){if(!quiet){sfx('nope');log('Not enough mana for '+a.name+'.','#ff8a80')}return false}
   let t=null;
-  if(player.fd>0&&a.kind!=='feign'){if(!quiet)log('You are playing dead. Move to get up.','#9aa');return false}
+  // Lying in Grave Shroud: any spell or attack gets you up (and ends it); lying in a real Feign Death you have to move.
+  if(player.fd>0&&a.kind!=='feign'){if(player.shroud)shroudEnd('cast');else{if(!quiet)log('You are playing dead. Move to get up.','#9aa');return false}}
   // Rogue: attacking from Hide with your main attack opens with Backstab when it's ready.
   if(hidden()&&a===ABI[loadout[0]]&&ABI.backstab&&a.melee&&!(player.cds.backstab>0)&&player.lvl>=ABI.backstab.lvl)a=ABI.backstab;
   if(a.kind==='stealth'&&hidden()){if(!quiet)log('You are already hidden.','#9aa');return false}
   if(a.kind==='stealth'&&fightingMe().length){if(!quiet)log("You can't hide while something is fighting you. Try Evade first.",'#9aa');return false}
   if(a.kind==='evade'&&!fightingMe().length){if(!quiet)log('Nothing is fighting you.','#9aa');return false}
   if(a.kind==='petheal'&&(!pet||pet.charm||pet.img==='blade')){if(!quiet)log('You have no pet to mend.','#9aa');return false}
+  if(a.shroud&&!(pet||pet2)){if(!quiet)log('You need a pet out for '+a.name+'.','#9aa');return false} // nothing to hand them to: no cost, no cooldown
   if((a.kind==='detonate'||a.kind==='petbuff')&&(!pet||pet.charm)){if(!quiet)log('You need a pet out for '+a.name+'.','#9aa');return false}
   if(a.kind==='crescendo'&&!(player.songs&&player.songs.length)){if(!quiet)log('Play a song first.','#9aa');return false}
   // Divine Aura: nothing can hurt you, but you can't attack either (heals and buffs still work).
@@ -844,6 +867,7 @@ function applyAbilityCore(a,t,fromHide){
   else if(a.kind==='fear'){t.fear=at(a.dur,a)*durMult(t);t.fearT=0;t.fearTo=null;t.fearCower=false;burst(t.x,t.y-6,a.col,10,true);log(cap(t.def.name)+' flees in terror ('+Math.round(t.fear)+'s).','#c8a0ff');engage(t);}
   // Feign Death. The Monk's version ("split") sends every mob home except your target, which keeps coming:
   // a pack becomes a single. With only one mob on you, it drops that one too (an escape).
+  else if(a.kind==='feign'&&a.shroud)shroudStart(a);
   else if(a.kind==='feign'){player.cast=null;player.tx=null;let n=0;
     const fight=mobs.filter(m=>!m.dead&&m.state==='chase'),tg=player.target;
     const keep=a.split&&tg&&!tg.dead&&fight.length>1&&fight.indexOf(tg)>=0?tg:null;
@@ -851,7 +875,7 @@ function applyAbilityCore(a,t,fromHide){
     fight.forEach(m=>{if(m===keep)return;m.threat.p=0;if(a.split){m.state='return';m.threat.pet=0;m.calm=FEIGN.calm}n++}); // calm: won't notice you or rejoin for 10s
     log(keep?'You drop to the ground. Everything but '+keep.def.name+' loses interest and walks home.':'You fall to the ground, feigning death.'+(n?' Your foes lose interest in you.':''),'#bdbdbd');}
   // Area: hits every mob around you. Depending on the ability it also stuns (Color Flash), freezes (Frost Nova),
-  // hits undead harder (Divine Strike) or heals you per mob hit (Dark Cleave).
+  // hits undead harder (Divine Strike), heals you per mob hit (Dark Cleave) or heals a share of your max health (Blood Draw).
   else if(a.kind==='cleave'){const hits=a.single?[player.target]:mobs.filter(m=>!m.dead&&dist(m,player)<=a.radius+pad(m)); /* Rending Blow: target only */burst(player.x,player.y-6,a.col,14);let healed=0,dealt=0;
     hits.forEach(m=>{if(rng()<resistChance(m)){floatText(m.x,m.y-18,a.melee?'MISS':'RESIST','#cfd6e0');engage(m);return}
       // Sunder (Warrior fork): heavy on your target, light on the rest.
@@ -867,6 +891,7 @@ function applyAbilityCore(a,t,fromHide){
     if(a.stun&&hits.length)log('A flash of color stuns '+hits.length+(hits.length===1?' enemy.':' enemies.'),'#e8e2cf');
     if(a.root&&hits.length)log(hits.length+(hits.length===1?' enemy is':' enemies are')+' frozen in place.','#bfe6ff');
     if(a.healPct)healed+=dealt*a.healPct; // Crusader Strike (Paladin fork)
+    if(a.drain&&hits.length)healed+=maxHP(L)*Math.min(a.drain[2],a.drain[0]+a.drain[1]*(hits.length-1)); // Blood Draw: a share of max health, more per mob near you (resisted mobs still count)
     if(healed>0){const h=Math.round(healed);player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#b48cff')}}
 }
 

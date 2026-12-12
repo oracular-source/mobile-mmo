@@ -573,7 +573,7 @@ SHAPE={
  'smite':'hammer','mheal':'heal','renew':'renew','hlight':'holy','daze':'star','turn':'ghost','gheal':'bigheal','aura':'aura',
  'mlash':'mind','mrot':'drip','mez':'mez','blade':'sword','slow':'boot','clarity':'mana','charm':'heart','flash':'flash','phantasm':'mask',
  'pstrike':'sword','loh':'hand','hbash':'shield','pmend':'heal','smiteu':'holy','taunt':'taunt','consec':'consec','dstrike':'nova',
- 'sstrike':'sword','siphon':'tap','disease':'cloud','terror':'ghost','minion':'skull','dcleave':'swing','sfeign':'tomb','harm':'hand',
+ 'sstrike':'sword','siphon':'tap','disease':'cloud','terror':'ghost','minion':'skull','dcleave':'swing','bdraw':'tap','harm':'hand',
  'frost':'frost','blink':'blink','freeze':'ice','shatter':'shatter','fireball':'flame','nova':'nova','mshield':'aura','gate':'portal',
  'lash':'flame','earth':'golem','fire':'golem','mende':'heal','burnout':'up','detonate':'boom','fshield':'aura','elink':'link',
  'shoot':'arrow','mark':'target','ensnare':'boot','trap':'trap','disengage':'blink','salve':'heal','volley':'volley','rapid':'up',

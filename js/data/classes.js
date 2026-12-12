@@ -18,6 +18,7 @@ const CRIT={x:1.5,base:0.05,cls:{rogue:0.07,wizard:0.07,warrior:0.04,paladin:0.0
 // Classes. Every ability has a "kind" that says what it does; numbers are [base, per level].
 // cast: seconds standing still (0 = instant, usable while moving). cd: [start, floor, seconds shaved per level].
 // dur: [seconds, extra seconds per level after learning it]. Spells grow a little stronger every level.
+// feign + shroud:N (Necro's Grave Shroud, Dec 11): lie down N seconds while mobs on you turn to your pet; they keep your hate.
 const CLASSES={
   druid:{name:'Druid',role:'Caster',solo:'Steady',blurb:'Nature caster. Kites with snares, roots and rot.',sprite:'druid',hp:[40,12],mana:[48,12],ac:0,regen:1,desc:'Nature caster. Kites with snares, roots and rot.',
     loadout:['thorn','mend','snare','rot','thornskin','root','starfire','bark'],abilities:[
@@ -53,13 +54,15 @@ const CLASSES={
     {id:'rend',icon:'drip',name:'Rend',short:'Rend',lvl:9,mana:0,cast:0,cd:[12,6,0.6],range:18,col:'#a3252f',tgt:1,tag:'Bleed',kind:'dot',dmg:[4,2],dur:[15,0.5],melee:1},
     {id:'evade',icon:'blur',name:'Evade',short:'Evade',lvl:7,mana:0,cast:0,cd:[30,18,1.2],col:'#8d8692',tgt:0,tag:'Drop aggro',kind:'evade',dur:[3,0.15],melee:1,brawl:1},
     {id:'sprint',icon:'speed',name:'Sprint',short:'Sprint',lvl:11,mana:0,cast:0,cd:[40,25,1.5],col:'#7dbbd0',tgt:0,tag:'Speed',kind:'buff',buff:'sprint',dur:[8,0.3],melee:1}]},
-  necro:{name:'Necromancer',role:'Pet',solo:'Easy',blurb:'Undead pet tanks while you lifetap, plague and fear.',sprite:'necro',hp:[36,11],mana:[59,10],ac:0,regen:1,caster:1,desc:'Dark caster with an undead pet that tanks for you. Lifetaps, plague, fear and feign death.',
-    loadout:['tap','plague','dread','raise','cdark','feign','bones','mendb'],abilities:[
+  necro:{name:'Necromancer',role:'Pet',solo:'Easy',blurb:'Undead pet tanks while you lifetap, plague and fear.',sprite:'necro',hp:[36,11],mana:[59,10],ac:0,regen:1,caster:1,desc:'Dark caster with an undead pet that tanks for you. Lifetaps, plague, fear, and a shroud that hands your foes to the pet.',
+    loadout:['tap','plague','dread','raise','cdark','shroud','bones','mendb'],abilities:[
     {id:'tap',icon:'tap',name:'Lifetap',short:'Tap',lvl:1,mana:4.25,cast:0,cd:null,range:80,col:'#b48cff',tgt:1,tag:'Lifetap',kind:'lifetap',dmg:[6,2.4],beam:'#b48cff'},
     {id:'raise',icon:'skull',name:'Raise Bones',short:'Raise',lvl:3,mana:15,cast:3,cd:[30,15,1.5],col:'#cfc8b2',tgt:0,tag:'Pet',kind:'pet'},
     {id:'plague',icon:'drip',name:'Siphon Plague',short:'Plague',lvl:1,mana:9,cast:0,cd:[10,5,0.5],range:80,col:'#7a9a3a',tgt:1,tag:'DoT',kind:'dot',dmg:[4,2],dur:[18,0.5]},
     {id:'dread',icon:'ghost',name:'Dread',short:'Dread',lvl:7,mana:8,cast:0,cd:[20,12,0.8],range:80,col:'#6a4fa3',tgt:1,tag:'Fear',kind:'fear',dur:[6,0.3]},
-    {id:'feign',icon:'tomb',name:'Feign Death',short:'Feign',lvl:9,mana:5,cast:0,cd:[60,35,2.5],col:'#9a9a9a',tgt:0,tag:'Escape',kind:'feign'},
+    // Grave Shroud (owner, Dec 11): the Necro's weaker, pet-flavoured Feign Death. shroud: seconds he lies there while every
+    // mob on him turns to his pet; they don't forget him and come back with their old hate when it ends (js/combat.js shroudStart).
+    {id:'shroud',icon:'tomb',name:'Grave Shroud',short:'Shroud',lvl:9,mana:5,cast:0,cd:[60,35,2.5],col:'#8fa384',tgt:0,tag:'Pet tank',kind:'feign',shroud:8},
     {id:'mendb',icon:'bonemend',name:'Mend Bones',short:'MendB',lvl:5,mana:10,cast:1,cd:[10,6,0.4],col:'#e8e2cf',tgt:0,tag:'Pet heal',kind:'petheal',heal:[20,8]},
     // B2 kit (owner, Dec 6). Clinging Darkness: a snare that also ticks (dot: damage per tick, grows from level 0 like
     // Plague's; lasts as long as the snare). Weaker than Plague as a DoT, but it keeps a loose mob off you.
@@ -69,6 +72,8 @@ const CLASSES={
   // ---- Batch 1 (v0.17). New ability fields: undead (x damage vs undead), undeadOnly, holy (share of a heal that burns
   // nearby undead), hpCost (share of your max health), chill, shatter, aslow (slows attacks too), full (full heal),
   // pet:{...} (which pet a summon makes), and area kinds that can stun, root or heal per mob hit.
+  // drain:[first,extra,cap] on cleave (Shadow Knight's Blood Draw, Dec 11): heals that share of your max health for one mob
+  // in the circle, plus `extra` per further mob, never more than `cap`.
   cleric:{name:'Cleric',role:'Healer',solo:'Steady',blurb:'Healer with a hammer. Slow kills, almost never dies; heals burn undead.',hp:[44,13],mana:[44,11],ac:6,regen:1,gear:['cleric'],desc:'Healer with a hammer. Slow kills, almost never dies. Every heal also burns nearby undead. Solo: slow but safe.',
     loadout:['smite','mheal','renew','hlight','daze','turn','gheal','aura'],abilities:[
     {id:'smite',icon:'hammer',name:'Smite',short:'Smite',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#e8e2cf',tgt:1,tag:'Melee',kind:'nuke',dmg:[6.5,3],melee:1},
@@ -99,15 +104,18 @@ const CLASSES={
     {id:'taunt',icon:'taunt',name:'Taunt',short:'Taunt',lvl:11,mana:0,cast:0,cd:[8,6,0.2],range:40,col:'#ffb37a',tgt:1,tag:'Taunt',kind:'taunt'},
     {id:'consec',icon:'consec',name:'Consecrate',short:'Consec',lvl:7,mana:14,cast:0,cd:[30,20,1],col:'#ffd27a',tgt:0,tag:'Holy ground',kind:'ground',radius:26,dur:[15,0],heal:[3,1.2],dmg:[3,1.2]},
     {id:'dstrike',icon:'nova',name:'Divine Strike',short:'Divine',lvl:9,mana:6,cast:0,cd:[10,6,0.5],col:'#ffe9a8',tgt:0,tag:'Area',kind:'cleave',dmg:[7,2.8],undead:1.6,radius:24,melee:1}]},
-  shadowknight:{name:'Shadow Knight',role:'Tank',solo:'Steady',blurb:'Dark tank. Lifetaps, a small skeleton, fear. Likes two mobs at once.',hp:[52,14],mana:[26,7],ac:10,regen:1.2,gear:['warrior','knight'],desc:'Dark tank. Lifetaps, a small skeleton, fear, and a Harm Touch paid for in blood. Likes two mobs at once: Dark Cleave heals per mob. Solo: good.',
-    loadout:['sstrike','siphon','disease','terror','minion','dcleave','sfeign','harm'],abilities:[
+  shadowknight:{name:'Shadow Knight',role:'Tank',solo:'Steady',blurb:'Dark tank. Lifetaps, a small skeleton, fear. Likes two mobs at once.',hp:[52,14],mana:[26,7],ac:10,regen:1.2,gear:['warrior','knight'],desc:'Dark tank. Lifetaps, a small skeleton, fear, a Blood Draw that heals more the more mobs are on him, and a Harm Touch paid for in blood. Likes two mobs at once: Dark Cleave heals per mob. Solo: good.',
+    loadout:['sstrike','siphon','disease','terror','minion','dcleave','bdraw','harm'],abilities:[
     {id:'sstrike',icon:'sword',name:'Strike',short:'Strike',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#a3252f',tgt:1,tag:'Melee',kind:'nuke',dmg:[7,2.8],melee:1},
     {id:'siphon',icon:'tap',name:'Siphon',short:'Siphon',lvl:1,mana:6,cast:0,cd:[6,4,0.25],range:60,col:'#b48cff',tgt:1,tag:'Lifetap',kind:'lifetap',dmg:[5,2],beam:'#a3252f'},
     {id:'disease',icon:'cloud',name:'Disease Cloud',short:'Cloud',lvl:3,mana:6,cast:0,cd:[10,6,0.4],range:80,col:'#7a9a3a',tgt:1,tag:'DoT',kind:'dot',dmg:[3,1.4],dur:[18,0.5]},
     {id:'terror',icon:'ghost',name:'Terror',short:'Terror',lvl:7,mana:7,cast:0,cd:[20,12,0.8],range:80,col:'#6a4fa3',tgt:1,tag:'Fear',kind:'fear',dur:[4,0.2]},
     {id:'minion',icon:'skull',name:'Raise Minion',short:'Minion',lvl:5,mana:14,cast:3,cd:[30,15,1.5],col:'#cfc8b2',tgt:0,tag:'Pet',kind:'pet',pet:{name:'minion',img:'minion',hp:[18,8],dmg:[2,1],ac:3}},
     {id:'dcleave',icon:'swing',name:'Dark Cleave',short:'DCleave',lvl:8,mana:6,cast:0,cd:[10,6,0.5],col:'#a3252f',tgt:0,tag:'Area lifetap',kind:'cleave',dmg:[6,2.4],tapPer:[4,1.5],radius:24,melee:1},
-    {id:'sfeign',icon:'tomb',name:'Feign Death',short:'Feign',lvl:9,mana:5,cast:0,cd:[60,35,2.5],col:'#9a9a9a',tgt:0,tag:'Escape',kind:'feign'},
+    // Blood Draw (owner, Dec 11; replaces Feign Death): his "oh no" button. An area drain: hurts every mob around him and heals
+    // him a share of his max health, more with more mobs (drain:[first mob, each extra mob, cap], here 30% / +15% / 60% at 3+).
+    // 22 mana is ~46% of his bar at level 9 (~42% at 15) and a 90s cooldown, so it's one save per hard pull, not a sustain tool.
+    {id:'bdraw',icon:'tap',name:'Blood Draw',short:'BDraw',lvl:9,mana:22,cast:0,cd:[90,60,2],col:'#7a0f1c',tgt:0,tag:'Area drain heal',kind:'cleave',dmg:[5,2],drain:[0.3,0.15,0.6],radius:28},
     {id:'harm',icon:'hand',name:'Harm Touch',short:'Harm',lvl:11,mana:0,cast:0,cd:[90,60,2],range:30,col:'#a3252f',tgt:1,tag:'Big hit',kind:'nuke',dmg:[40,14],hpCost:0.2,beam:'#a3252f'}]},
   // Wizard (v0.225, balance): Frost Bolt 6 -> 5 mana and Mana Shield soaks 2 damage per mana point (soak:2; was 1). Why: a
   // naked level-15 Wizard never beat Malrec. Its long boss fights run on in-fight regen (~4 mana/s), and Frost Bolt at 15 mana

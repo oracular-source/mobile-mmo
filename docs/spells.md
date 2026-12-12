@@ -188,7 +188,7 @@ Rules for every ability (from the code, not repeated below):
 
 ## Necromancer
 
-*Pet.* Dark caster with an undead pet that tanks for you. Lifetaps, plague, fear and feign death.
+*Pet.* Dark caster with an undead pet that tanks for you. Lifetaps, plague, fear, and a shroud that hands your foes to the pet.
 
 | Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -196,7 +196,7 @@ Rules for every ability (from the code, not repeated below):
 | Raise Bones | pet | 3 | 17→30 | 3 | 30→15 | — | — | — | 100 hp, 9–13/1.8s | 170 hp, 15–23/1.8s | 240 hp, 22–32/1.8s |
 | Siphon Plague | dot | 1 | 9→18 | 0 | 10→5 | 5 | 18→25 | 5–7/tick ×6 ≈36 | 13–15/tick ×6 ≈84 | 22–26/tick ×7 ≈168 | 31–37/tick ×8 ≈272 |
 | Dread | fear | 7 | 11→16 | 0 | 20→12 | 5 | 6→8.4 | — | — | 6.9s | 8.4s |
-| Feign Death | feign | 9 | 8→10 | 0 | 60→35 | — | — | — | — | — | — |
+| Grave Shroud | feign | 9 | 8→10 | 0 | 60→35 | — | — | — | — | 8s on the pet | 8s on the pet |
 | Mend Bones | petheal | 5 | 13→20 | 1 | 10→6 | — | — | — | 54–66 | 90–110 | 126–154 |
 | Clinging Darkness | snare | 8 | 14→18 | 0 | 12→8 | 5 | 18→21.5 | — | — | 19s snare, 13–16/tick ×6 | 21.5s snare, 18–23/tick ×7 |
 | Bone Shield | buff | 11 | 17→20 | 0 | 20→12 | — | 30 | — | — | — | 3 hits, up to 22 each |
@@ -217,8 +217,9 @@ Rules for every ability (from the code, not repeated below):
   - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
 - **Dread** (Fear). Your target runs away in terror. Stacking: Recast sets it again.
   - Damage doesn't break it. Stops a mob's spell. Lasts longer on lower-level mobs.
-- **Feign Death** (Escape). Fall down and play dead: mobs fighting you lose interest.
-  - Moving gets you up.
+- **Grave Shroud** (Pet tank). Lie down in a shroud of grave dust: every mob fighting you turns on your pet. They don't forget you.
+  - Needs a pet out (no pet: no mana or cooldown spent).
+  - Ends when the time's up, you move, you cast or attack, or the pet dies. Then they come back to you with all their old hate.
 - **Mend Bones** (Pet heal). Heals your pet.
   - Needs a summoned pet out. With two skeletons it mends the more hurt one.
 - **Clinging Darkness** (Snare + DoT). Slows your target's walking to 50% speed. Stacking: Recast sets it again (no stacking).
@@ -421,7 +422,7 @@ Rules for every ability (from the code, not repeated below):
 
 ## Shadow Knight
 
-*Tank.* Dark tank. Lifetaps, a small skeleton, fear, and a Harm Touch paid for in blood. Likes two mobs at once: Dark Cleave heals per mob. Solo: good.
+*Tank.* Dark tank. Lifetaps, a small skeleton, fear, a Blood Draw that heals more the more mobs are on him, and a Harm Touch paid for in blood. Likes two mobs at once: Dark Cleave heals per mob. Solo: good.
 
 | Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -431,7 +432,7 @@ Rules for every ability (from the code, not repeated below):
 | Terror | fear | 7 | 11→17 | 0 | 20→12 | 5 | 4→5.6 | — | — | 4.6s | 5.6s |
 | Raise Minion | pet | 5 | 20→35 | 3 | 30→15 | — | — | — | 58 hp, 6–8/1.8s | 98 hp, 10–14/1.8s | 138 hp, 14–20/1.8s |
 | Dark Cleave | cleave | 8 | 10→15 | 0 | 10→6 | — | — | — | — | 26–35 each | 36–48 each |
-| Feign Death | feign | 9 | 9→12 | 0 | 60→35 | — | — | — | — | — | — |
+| Blood Draw | cleave | 9 | 41→55 | 0 | 90→60 | — | — | — | — | 21–29 each, heal 30%–60% | 30–40 each, heal 30%–60% |
 | Harm Touch | nuke | 11 | 0 | 0 | 90→60 | 1.9 | — | — | — | — | 213–288 |
 | Dark Cleave → **Reaping Cleave** | cleave | 10 | 12→15 | 0 | 9→6 | — | — | — | — | 26–35 each | 36–48 each |
 | Dark Cleave → **Rending Blow** | cleave | 10 | 12→15 | 0 | 9→6 | — | — | — | — | 46–62 | 64–87 |
@@ -453,8 +454,9 @@ Rules for every ability (from the code, not repeated below):
   - Its hits count 3× for threat, so mobs turn to it.
 - **Dark Cleave** (Area lifetap). Hits every mob around you. Area: Every mob within 1.5 tiles of you (plus its reach).
   - Each mob rolls its own resist.
-- **Feign Death** (Escape). Fall down and play dead: mobs fighting you lose interest.
-  - Moving gets you up.
+- **Blood Draw** (Area drain heal). Hits every mob around you. Area: Every mob within 1.8 tiles of you.
+  - Resisted mobs still count toward the heal.
+  - Each mob rolls its own resist.
 - **Harm Touch** (Big hit). Hits your target.
   - Costs 20% of your max health (52 now). Needs more health than that to use.
 - **Dark Cleave → Reaping Cleave (lv 10 choice for Dark Cleave)** (Area lifetap). Hits every mob around you. Area: Every mob within 1.5 tiles of you (plus its reach).

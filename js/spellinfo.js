@@ -185,6 +185,10 @@ function spellInfo(a,o){
     rules.push('Needs a pet out.');break;}
   case 'fear':what='Your target runs away in terror.';row('Fear',siSec(dur));main=siSec(dur);stack='Recast sets it again.';rules.push('Damage doesn\'t break it. Stops a mob\'s spell. Lasts longer on lower-level mobs.');break;
   case 'feign':{
+    // Grave Shroud (Necro, owner Dec 11; shroud: seconds): weaker than a true Feign Death, the mobs only turn to the pet.
+    if(a.shroud){what='Lie down in a shroud of grave dust: every mob fighting you turns on your pet. They don\'t forget you.';row('Lie down',siSec(a.shroud));main=siSec(a.shroud)+' on the pet';
+      rules.push('Needs a pet out (no pet: no mana or cooldown spent).');
+      rules.push('Ends when the time\'s up, you move, you cast or attack, or the pet dies. Then they come back to you with all their old hate.');break;}
     const fd=a.still?FEIGN.still:FEIGN.dur;
     if(a.split){what='Drop to the ground: every mob fighting you walks home except your target. Alone with one mob: it drops that one too.';row('Lie down',siSec(FEIGN.split)+' with a mob kept, else '+siSec(fd));rules.push('Mobs sent home stay calm for '+FEIGN.calm+'s.');}
     else{what='Fall down and play dead: mobs fighting you lose interest.';row('Lie down',siSec(fd));}
@@ -250,6 +254,7 @@ function spellInfo(a,o){
     if(a.stun){row('Stun',siSec(g(a.stun)));main=(a.dmg?main+', ':'')+'stun '+siSec(g(a.stun));}
     if(a.root){row('Freeze (root)',siSec(g(a.root)));main+=', root '+siSec(g(a.root));}
     if(a.tapPer)row('Heals you',siN(gp(a.tapPer))+' per mob hit');
+    if(a.drain){const d=a.drain,n=Math.round((d[2]-d[0])/d[1])+1;row('Heals you',siPct(d[0])+' of your max health with one mob near you, +'+siPct(d[1])+' per extra mob, up to '+siPct(d[2])+' ('+n+'+ mobs)');main=(main?main+', ':'')+'heal '+siPct(d[0])+'–'+siPct(d[2]);rules.push('Resisted mobs still count toward the heal.');}
     if(!a.single)area='Every mob within '+siTiles(a.radius)+' of you'+(a.melee?' (plus its reach)':'');
     if(a.need2)rules.push('Needs two or more mobs next to you.');
     if(a.single||a.needT)rules.push('Needs your target next to you.');

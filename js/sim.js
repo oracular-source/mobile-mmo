@@ -192,8 +192,8 @@ const BOTS={
       const fight=B.fighting(),on=B.onMe();
       // Pull: plague the target so the pet picks it up.
       if(!fight.length){if(B.near(t,75)){if(B.can('plague'))B.use('plague',t);else if(B.ready('plague')||player.lvl<ABI.plague.lvl){if(B.can('tap'))B.use('tap',t)}}return}
-      // 1. Health very low: Feign Death.
-      if(B.hp()<0.2&&B.can('feign')){B.stop();player.sit=false;B.use('feign');return}
+      // 1. Taking hits, under 45% health, pet up: Grave Shroud hands everything on you to the pet for 8s (they come back after).
+      if(on.length&&B.hp()<0.45&&(pet||pet2)&&B.can('shroud')){B.stop();player.sit=false;B.use('shroud');return}
       // Bone Shield (B2): something is hitting you and the bones aren't up.
       if(on.length&&!(player.buffs.bones>0)&&B.can('bones')){B.use('bones');return}
       // Lost the pet: Dread, back off, re-raise if there's time.
@@ -386,8 +386,8 @@ const BOTS={
       // Pull: Disease Cloud (level 2), then wait.
       if(!fight.length){if(B.can('disease')){if(B.near(t,75))B.use('disease',t);return}if(B.near(t,14)&&B.can('sstrike'))B.use('sstrike',t);return}
       if(t.state==='chase'&&dist(player,t)>16+pad(t)&&!(t.stun>0)&&!(t.fear>0))B.stop();else B.near(t,14);
-      // 1. Very low: Feign Death.
-      if(B.hp()<0.2&&B.can('sfeign')){B.stop();B.use('sfeign');return}
+      // 1. Low: Blood Draw (heals more with more mobs next to you). Under 40% with two or more close, or under 30% with one.
+      if(B.can('bdraw')){const r=ABI.bdraw.radius,n=B.live().filter(m=>dist(m,player)<=r+pad(m)).length;if(n&&(B.hp()<0.3||(B.hp()<0.4&&n>=2))){B.use('bdraw');return}}
       // 2. Three or more: Terror the one with the most health. Two is fine (Dark Cleave).
       if(fight.length>=3){const big=fight.slice().sort((a,b)=>b.hp-a.hp)[0];if(!(big.fear>0)&&B.can('terror')){B.use('terror',big);player.target=fight.find(m=>m!==big)||t;return}}
       // 3. Harm Touch while the mob is healthy and you can afford the blood.
@@ -700,7 +700,7 @@ const kiteable=m=>{const d=m.def||m;return !d.boss&&!d.named&&!d.end&&!d.cast&&!
 function resetPlayer(L){
   player.lvl=L;player.xp=-1e9; // no level-ups mid-sim
   player.hp=maxHP(L);player.mp=maxMP(L);player.buffs={};player.cds={};player.gcd=0;player.cast=null;player.queued=null;
-  player.sit=false;player.fd=0;player.dead=0;player.target=null;player.tx=null;player.hots=[];player.songs=[];player.bval={};player.fdKeep=null;decoy=null;grounds.length=0;traps.length=0;
+  player.sit=false;player.fd=0;player.shroud=0;player.dead=0;player.target=null;player.tx=null;player.hots=[];player.songs=[];player.bval={};player.fdKeep=null;decoy=null;grounds.length=0;traps.length=0;
   player.ward=0;player.ambush=0;player.freeSummon=0;player.fdStand=0;player.fdStill=0;
   applyForks(); // forks follow the sim's level (a level-10 fork only counts from 10)
 }
