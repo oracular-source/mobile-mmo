@@ -242,9 +242,9 @@ for _t in SIDE_TAILS.values():
 HOCK = [0, 0, -1, -1, -1]
 SIDE_LEGS = [  # name, x, top row, foot row, colours, fwd, bend, wide  (far legs first: darker, drawn behind)
     ('fh', 11, 14, 18, ('D', 'D', 'D'), 1, HOCK, 2),
-    ('ff', 23, 14, 18, ('D', 'D', 'D'), 1, None, 2),
-    ('nh', 7, 14, 18, ('a', 'd', 'a'), 1, HOCK, 2),
-    ('nf', 19, 14, 18, ('a', 'd', 'a'), 1, None, 2),
+    ('ff', 19, 14, 18, ('D', 'D', 'D'), 1, None, 2),   # round 4b (owner, Dec 13): near fore IN FRONT of the far
+    ('nh', 7, 14, 18, ('a', 'd', 'a'), 1, HOCK, 2),     # fore, like the blight wolf and Old Scar (was swapped)
+    ('nf', 23, 14, 18, ('a', 'd', 'a'), 1, None, 2),
 ]
 
 def _shift_legs(legs, dx):
@@ -457,12 +457,11 @@ def side_bites():
     # under the head), not a kick from mid-body; the far fore steps forward a column behind it.
     def legs(nf_pts, ff_x=23):
         L_ = _side_legs(nf_pts); L_[1] = ('ff', ff_x, 14, 18, FAR, 1, None, 2); return L_
-    # Round 4 (owner, Dec 13): his lunge read as the BACK foot stepping forward; like the blight wolf, the near fore
-    # now comes from the front of the chest and reaches well out under the head (paw off the ground), the far fore
-    # planted at the chest behind it.
-    reach = legs([(26, 13), (27, 14), (28, 15), (29, 16), (30, 16), (31, 17)], 24)  # out under the head, paw up
-    brace = legs([(26, 13), (27, 14), (28, 15), (29, 16), (29, 17), (30, 18)], 24)  # planted forward, braced
-    step = legs([(23, 14), (24, 15), (24, 16), (25, 17), (25, 18)])                 # settling back under him
+    # Round 4b (owner, Dec 13): not a big reach, "just a step forward": the near fore stands in front of the far fore
+    # (as in his walk now and the blight wolf's bite) and steps a little further forward on the lunge.
+    reach = legs([(23, 14), (24, 15), (25, 16), (26, 17)], 19)            # one step out, paw just off the ground
+    brace = legs([(23, 14), (24, 15), (24, 16), (25, 17), (25, 18)], 19)  # planted a step forward
+    step = legs([(23, 14), (23, 15), (23, 16), (23, 17), (23, 18)], 19)   # back under him
     return {
         'wind': o(side_compose(HEAD_PINNED, 0, 0, drop=1, tail='level', w=BW)),
         'smear': o(side_compose(HEAD_OPEN, 3, 0, legs=reach, tail='stream', w=BW)),

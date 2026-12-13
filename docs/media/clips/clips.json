@@ -8779,9 +8779,43 @@
   "tag": "Animation: wolf pilot round 4 (draft)",
   "file": "v0.380-wp4-bites-greyfang.gif",
   "title": "Round 4: Greyfang bite, front foot steps forward",
-  "note": "Owner (Dec 13): his lunge read as the back foot going forward. Now, like the blight wolf and Old Scar, the near front leg comes from the front of his chest and reaches well out under his head on the lunge, then plants braced forward on the clamp; the far front leg stays planted behind it.",
+  "note": "Owner (Dec 13): his lunge read as the back foot going forward. Now, like the blight wolf and Old Scar, the near front leg comes from the front of his chest and reaches well out under his head on the lunge, then plants braced forward on the clamp; the far front leg stays planted behind it. Owner (Dec 13): legs go out too much; just a step, near front leg in front of the far one (4b).",
   "ask": [
    "Does the lunge read like the blight wolf's now (front foot forward)?"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.380",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 4 (draft)",
+  "file": "v0.380-wp4b-bites-greyfang.gif",
+  "title": "Round 4b: Greyfang bite, near front leg a step forward",
+  "note": "Owner (Dec 13): his front legs were the wrong way round from the side (near front leg behind the far one) and the lunge reached out too far. Now, like the blight wolf and Old Scar, his near front leg stands in front of the far one and only takes a small step forward on the lunge, then plants.",
+  "ask": [
+   "Does the bite read like the blight wolf's now: just a step forward?"
   ]
+ },
+ {
+  "version": "v0.380",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 4 (draft)",
+  "file": "v0.380-wp4b-loop-greyfang.gif",
+  "title": "Round 4b: Greyfang walking a loop",
+  "note": "Side walk with the near front leg in front of the far one (it was swapped), as the blight wolf and Old Scar.",
+  "ask": [
+   "Side walk: does it still look right with the legs swapped?"
+  ]
+ },
+ {
+  "version": "v0.380",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 4 (draft)",
+  "file": "v0.380-wp4b-compass-greyfang.gif",
+  "title": "Round 4b: Greyfang compass",
+  "note": "Same leg order in the side views; other directions unchanged."
  }
 ]

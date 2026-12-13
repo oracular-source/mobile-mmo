@@ -31,10 +31,44 @@
    "tag": "Animation: wolf pilot round 4 (draft)",
    "file": "v0.380-wp4-bites-greyfang.gif",
    "title": "Round 4: Greyfang bite, front foot steps forward",
-   "note": "Owner (Dec 13): his lunge read as the back foot going forward. Now, like the blight wolf and Old Scar, the near front leg comes from the front of his chest and reaches well out under his head on the lunge, then plants braced forward on the clamp; the far front leg stays planted behind it.",
+   "note": "Owner (Dec 13): his lunge read as the back foot going forward. Now, like the blight wolf and Old Scar, the near front leg comes from the front of his chest and reaches well out under his head on the lunge, then plants braced forward on the clamp; the far front leg stays planted behind it. Owner (Dec 13): legs go out too much; just a step, near front leg in front of the far one (4b).",
    "ask": [
     "Does the lunge read like the blight wolf's now (front foot forward)?"
+   ],
+   "answered": true
+  },
+  {
+   "version": "v0.380",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: wolf pilot round 4 (draft)",
+   "file": "v0.380-wp4b-bites-greyfang.gif",
+   "title": "Round 4b: Greyfang bite, near front leg a step forward",
+   "note": "Owner (Dec 13): his front legs were the wrong way round from the side (near front leg behind the far one) and the lunge reached out too far. Now, like the blight wolf and Old Scar, his near front leg stands in front of the far one and only takes a small step forward on the lunge, then plants.",
+   "ask": [
+    "Does the bite read like the blight wolf's now: just a step forward?"
    ]
+  },
+  {
+   "version": "v0.380",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: wolf pilot round 4 (draft)",
+   "file": "v0.380-wp4b-loop-greyfang.gif",
+   "title": "Round 4b: Greyfang walking a loop",
+   "note": "Side walk with the near front leg in front of the far one (it was swapped), as the blight wolf and Old Scar.",
+   "ask": [
+    "Side walk: does it still look right with the legs swapped?"
+   ]
+  },
+  {
+   "version": "v0.380",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: wolf pilot round 4 (draft)",
+   "file": "v0.380-wp4b-compass-greyfang.gif",
+   "title": "Round 4b: Greyfang compass",
+   "note": "Same leg order in the side views; other directions unchanged."
   },
   {
    "version": "v0.371",
@@ -262,131 +296,6 @@
    "ask": [
     "If these read: put the three wolves into the game first so you can see them in play, or draft the boar, rats and beetles the same way before anything goes in?",
     "Each family has taken 3 rounds so far. Is that a fair price for every monster, or should later families get one round and a quick fix?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.356",
-   "date": "2026-12-07",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 2 (draft)",
-   "file": "v0.356-wp2-loop-wolf.gif",
-   "title": "Round 2: blight wolf walking a loop",
-   "note": "Redrawn from one model sheet so every direction is the same wolf (same height, legs, head, colours; diagonals only get shorter). Mouth closed while walking, paws planted on one row, tail swings in every direction. Side walk redrawn too (tail moves, body stays the same thickness). Front and back walks kept.",
-   "ask": [
-    "Does he read as one wolf turning now?",
-    "Side walk: do the legs and the swinging tail read better?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.356",
-   "date": "2026-12-07",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 2 (draft)",
-   "file": "v0.356-wp2-compass-wolf.gif",
-   "title": "Round 2: blight wolf compass",
-   "note": "Down-right: face between the side and front heads, both eyes, long muzzle, closed mouth, smooth back down to a low tail. Up-right: a real tail brush hanging off the rump, no extra-foot look.",
-   "ask": [
-    "Down-right: does the face read as a wolf now? Up-right: does the tail read?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.356",
-   "date": "2026-12-07",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 2 (draft)",
-   "file": "v0.356-wp2-bites-wolf.gif",
-   "title": "Round 2: blight wolf bite (side | front | back)",
-   "note": "Side: mouth closed in the coil, opens wide on the lunge, fangs clamp; paws stay planted so it no longer jumps back; normal body (not skinny). Front: no red pixel (black nose), 3 fangs top and bottom, the clamp stays wide with interlocking fangs (no small human-mouth close). Back: unchanged.",
-   "ask": [
-    "Side bite: does it read now (closed, open, clamp, no jump back)?",
-    "Front bite: enough fangs, and no more person-mouth?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.356",
-   "date": "2026-12-07",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 2 (draft)",
-   "file": "v0.356-wp2-loop-oldscar.gif",
-   "title": "Round 2: Old Scar walking a loop",
-   "note": "The blight wolf's round 2 drawings in his browns: milky blind right eye with the scar, notched ear, flank scar, all on his right side.",
-   "answered": true
-  },
-  {
-   "version": "v0.356",
-   "date": "2026-12-07",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 2 (draft)",
-   "file": "v0.356-wp2-compass-oldscar.gif",
-   "title": "Round 2: Old Scar compass",
-   "note": "Same new feet on the up-right diagonal (no \"growing a foot\").",
-   "ask": [
-    "Old Scar: same notes fixed for him?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.356",
-   "date": "2026-12-07",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 2 (draft)",
-   "file": "v0.356-wp2-bites-oldscar.gif",
-   "title": "Round 2: Old Scar bite",
-   "note": "Same bites as the blight wolf with his marks.",
-   "answered": true
-  },
-  {
-   "version": "v0.356",
-   "date": "2026-12-07",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 2 (draft)",
-   "file": "v0.356-wp2-loop-greyfang.gif",
-   "title": "Round 2: Greyfang walking a loop",
-   "note": "One model sheet: same head, ruff, saddle and size in every view; mouth closed while walking; side walk redrawn (4-beat, tail swings, paws level); diagonals redrawn.",
-   "ask": [
-    "Does Greyfang read as one animal turning now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.356",
-   "date": "2026-12-07",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 2 (draft)",
-   "file": "v0.356-wp2-compass-greyfang.gif",
-   "title": "Round 2: Greyfang compass",
-   "note": "Down-right head = his front head turned: both ice-blue eyes, long muzzle down-right. Up-right: saddle like the back view, tail hanging between the hind legs.",
-   "answered": true
-  },
-  {
-   "version": "v0.356",
-   "date": "2026-12-07",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 2 (draft)",
-   "file": "v0.356-wp2-bites-greyfang.gif",
-   "title": "Round 2: Greyfang bite (side | front | back)",
-   "note": "Jaw rebuilt like a wolf: side opens as a V from a hinge under the eye (upper fang behind the nose, lower jaw drops); front opens tall, not wide: nose on top, fangs hanging at the corners, dark throat, lower jaw with fangs below; the clamp shows interlocking fangs. Legs down the whole time, coil low, gape is the tell.",
-   "ask": [
-    "Does his mouth open like a wolf now (no person-mouth), from the side and the front?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.356",
-   "date": "2026-12-07",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 2 (draft)",
-   "title": "Round 2: go on?",
-   "for": [
-    "v0.356-wp2-loop-wolf.gif",
-    "v0.356-wp2-loop-greyfang.gif"
-   ],
-   "ask": [
-    "If these read, next is the 3 wolves into the game, then boar, rats and beetles the same way (one artist per family, model sheet first)."
    ],
    "answered": true
   }
