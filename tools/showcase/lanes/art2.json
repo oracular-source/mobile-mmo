@@ -3,6 +3,27 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.378",
+   "date": "2026-12-13",
+   "lane": "art2",
+   "tag": "Idle motion",
+   "file": "v0.377-idle-prior.gif",
+   "title": "Drowned Prior idle: one look and back (in the game)",
+   "note": "Your note: the third glance (only one eye moved) is gone. He looks one way and back, then his jaw sags. Left: today. Right: in the game. True speed, x4."
+  },
+  {
+   "version": "v0.378",
+   "date": "2026-12-13",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.377-idle-boar.gif",
+   "title": "Thornback boar idle, round 4: sniffs the ground",
+   "note": "Your idea: breathing and snout twitch gone. He rests, lowers his head in two steps until the tusk tip touches the ground by his front hooves, snuffles three times, then lifts it back up. Body and legs stay put. Draft, not in the game yet. True speed, x4.",
+   "ask": [
+    "Does it read as sniffing the ground? Good to go in?"
+   ]
+  },
+  {
    "version": "v0.371",
    "date": "2026-12-11",
    "lane": "art2",
@@ -43,7 +64,8 @@
    "note": "Much subtler: the back no longer moves, just the strip under the bristles darkens as he breathes out; snout tip twitches 1 px; ear prick kept. Draft round 3. Left: today. Right: the new idle loop. True speed, x4.",
    "ask": [
     "Breath visible enough to keep, or skip the boar?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.369",

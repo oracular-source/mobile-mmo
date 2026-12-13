@@ -2,7 +2,7 @@
 Body and feet stay planted; only the back bristles, an ear and the snout (boar) or the two feelers and the shell (beetle) move.
 Round 2 (owner): belly sag removed (read wrong), breath moved to the back; mandible click removed (pincers stay still).
 Round 3 (owner): boar back breath and sniff made subtler; boar saved as v0.367, the Ironshell clip is left as it was (v0.366).
-Run from tools/idle: python3 boar_beetle.py  -> docs/media/clips/v0.367-idle-boar.gif (round 3) and tools/idle/<key>.json"""
+Run from tools/idle: python3 boar_beetle.py  -> docs/media/clips/v0.377-idle-boar.gif (round 4) and tools/idle/<key>.json"""
 import json, os
 from clip import load_today, save_clip
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,26 +23,55 @@ def done(g):
 
 
 # ---------- Thornback boar ----------
-def boar_frame(base, breathe=False, ear=False, sniff=False):
-    g = grid(base)
-    if breathe:  # out-breath (round 3, owner: the drop was too much): no shape change, bristles stay put;
-        for x in range(10, 14):  # the lit strip under the bristles dims over 4 columns as the back settles
-            g[3][x] = 'e'
-    if ear:  # ear tip pricks up 1 px on top of the head
+# Round 4 (owner, Dec 13): breath and snout twitch removed (didn't read); new idle = he lowers his head, snuffles the
+# ground by his front feet and lifts it again. The head (columns 22-27) moves as one block so the eye, snout and tusk
+# keep today's exact shape; only the neck in front of the shoulder is redrawn. Body, back, legs and feet never move.
+NECK = {  # (x, y, letter) drawn after the head is lowered by dy rows: outline from the shoulder down to the head's top
+    2: [(22, 5, 'k')],
+    3: [(22, 5, 'k'), (22, 6, 'd'), (23, 6, 'k'), (22, 7, 'd'), (23, 7, 'k'), (23, 8, 'd'), (21, 9, 'e')],
+    4: [(22, 5, 'k'), (22, 6, 'd'), (23, 6, 'k'), (22, 7, 'd'), (23, 7, 'k'), (22, 8, 'e'), (23, 8, 'd'), (24, 8, 'k'),
+        (23, 9, 'd'), (21, 9, 'e')],  # (21, 9): today's dark throat pixel is now mid-neck, so it takes the body colour
+}
+
+
+def outline_gaps(g):
+    """Safety net: any empty pixel touching a coloured one becomes outline (no-op on today's picture)."""
+    H, W = len(g), len(g[0]); add = []
+    for y in range(H):
+        for x in range(W):
+            if g[y][x] == '.' and any(0 <= x + dx < W and 0 <= y + dy < H and g[y + dy][x + dx] not in '.k'
+                                      for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                add.append((x, y))
+    for x, y in add:
+        g[y][x] = 'k'
+    return add
+
+
+def boar_frame(base, dy=0, ear=False):
+    g = grid(base); old = grid(base)
+    if dy:
+        for y in range(4, 11):  # lift the head out (it sits in rows 4-10, columns 22-27)...
+            for x in range(22, 28):
+                g[y][x] = '.'
+        for y in range(4, 11):  # ...and set it back dy rows lower (dy 4 puts the tusk tip on the ground line)
+            for x in range(22, 28):
+                if old[y][x] != '.':
+                    g[y + dy][x] = old[y][x]
+        put(g, NECK[dy])
+    if ear:  # ear tip pricks up 1 px on top of the head (head up only)
         put(g, [(21, 3, 'k'), (21, 4, 'd')])
-    if sniff:  # round 3 (owner: too much): only the snout's pale tip twitches up 1 px
-        put(g, [(26, 5, 'k'), (26, 6, 'h'), (27, 6, 'k'), (26, 7, 'g')])
+    assert not outline_gaps(g), ('outline gap', dy)
     return done(g)
 
 
 def boar():
     rows, pal = load_today('boar')
     F = lambda **k: boar_frame(rows, **k)
-    seq = [  # (frame, ms): slow breaths, one ear flick, one double sniff; about 3.2 s
-        (F(), 700), (F(breathe=True), 800),
-        (F(), 300), (F(ear=True), 140), (F(), 360),
-        (F(breathe=True), 800),
-        (F(), 200), (F(sniff=True), 90), (F(), 90), (F(sniff=True), 90), (F(), 200),
+    seq = [  # head up ~1.8 s (one ear prick), down in 2 steps, 3 quick snuffles (head rocks 1 px), hold, up in 2 steps
+        (F(), 900), (F(ear=True), 140), (F(), 800),
+        (F(dy=2), 120), (F(dy=4), 180),
+        (F(dy=3), 90), (F(dy=4), 110), (F(dy=3), 90), (F(dy=4), 110), (F(dy=3), 90), (F(dy=4), 500),
+        (F(dy=2), 130),
     ]
     return seq, pal, rows
 
@@ -88,13 +117,13 @@ def beetle():
 
 def main(sheet=None):
     out = {}
-    for key, make in (('boar', boar), ('ironshell', beetle)):
+    for key, make in (('boar', boar),):  # round 4 redoes only the boar; the Ironshell (v0.366) is final for now
         seq, pal, rows = make()
         frames = [f for f, _ in seq]; ms = [m for _, m in seq]
         for f in frames:
             assert len(f) == len(rows) and all(len(r) == len(rows[0]) for r in f), key
-        if key == 'boar':  # only the boar changed in round 3; never overwrite an older round's clip
-            print(save_clip('v0.367-idle-' + key, frames, pal, ms, scale=4, today=rows, today_pal=pal))
+        if key == 'boar':  # never overwrite an older round's clip
+            print(save_clip('v0.377-idle-' + key, frames, pal, ms, scale=4, today=rows, today_pal=pal))
         json.dump({'frames': frames, 'ms': ms, 'pal': pal}, open(os.path.join(HERE, key + '.json'), 'w'), indent=1)
         out[key] = (frames, pal)
     return out
