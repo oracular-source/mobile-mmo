@@ -457,9 +457,12 @@ def side_bites():
     # under the head), not a kick from mid-body; the far fore steps forward a column behind it.
     def legs(nf_pts, ff_x=23):
         L_ = _side_legs(nf_pts); L_[1] = ('ff', ff_x, 14, 18, FAR, 1, None, 2); return L_
-    reach = legs([(22, 13), (23, 14), (24, 15), (25, 16), (26, 17)], 24)          # out under the head, paw off the ground
-    brace = legs([(22, 13), (23, 14), (24, 15), (24, 16), (25, 17), (25, 18)], 24)  # planted forward, braced
-    step = legs([(21, 14), (22, 15), (22, 16), (23, 17), (23, 18)])                 # settling back under him
+    # Round 4 (owner, Dec 13): his lunge read as the BACK foot stepping forward; like the blight wolf, the near fore
+    # now comes from the front of the chest and reaches well out under the head (paw off the ground), the far fore
+    # planted at the chest behind it.
+    reach = legs([(26, 13), (27, 14), (28, 15), (29, 16), (30, 16), (31, 17)], 24)  # out under the head, paw up
+    brace = legs([(26, 13), (27, 14), (28, 15), (29, 16), (29, 17), (30, 18)], 24)  # planted forward, braced
+    step = legs([(23, 14), (24, 15), (24, 16), (25, 17), (25, 18)])                 # settling back under him
     return {
         'wind': o(side_compose(HEAD_PINNED, 0, 0, drop=1, tail='level', w=BW)),
         'smear': o(side_compose(HEAD_OPEN, 3, 0, legs=reach, tail='stream', w=BW)),

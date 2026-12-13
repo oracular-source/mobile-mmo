@@ -276,6 +276,17 @@ OS_MARKS = {
 def _os(rows):
     return [''.join(NO_BLIGHT.get(c, c) for c in r) for r in rows]
 
+# Round 4 (owner, Dec 13): his blind eye stays HIS RIGHT eye in every direction. A plain mirror of the right-facing
+# pictures would put the milky eye (and the notch and scars) on his left, so facing left he gets his own drawings:
+# the same fill marked on the side that is really his right, then mirrored. W: we see his left side (good red eye,
+# no scars), only the far ear's tip is gone. SW: his right eye is the FAR eye (our left once mirrored). NW: his right
+# ear is the far one. (fill x, y, before the mirror)
+OS_MARKS_MIRROR = {
+    'w': {(21, 0): '.'},                                                             # far ear = his right ear
+    'sw': {(16, 4): 'G', (16, 3): 'S', (17, 5): 'S', (16, 1): '.'},                  # far eye/ear = his right
+    'nw': {(14, 0): '.'},                                                            # far ear = his right ear
+}
+
 def walk_views(mob):
     os_ = mob == 'oldscar'
     def fin(rows, view):
@@ -288,6 +299,16 @@ def walk_views(mob):
     v['se'] = {'stand': st, 'walk': [st, fin(se(A_LIFT, -1), 'se'), st, fin(se(B_LIFT, 1), 'se')]}
     st = fin(ne(), 'ne')
     v['ne'] = {'stand': st, 'walk': [fin(ne((), 0), 'ne'), fin(ne(A_LIFT, -1), 'ne'), st, fin(ne(B_LIFT, 1), 'ne')]}
+    if os_:   # his own left-facing drawings (see OS_MARKS_MIRROR)
+        def finm(rows, view):
+            out = W.outline([r[::-1] for r in W.mark(_os(rows), OS_MARKS_MIRROR[view])])
+            return tidy(out) if view in ('sw', 'nw') else out
+        st = finm(side(), 'w')
+        v['w'] = {'stand': st, 'walk': [st, finm(side(A_LIFT, -1), 'w'), st, finm(side(B_LIFT, 1), 'w')]}
+        st = finm(se(), 'sw')
+        v['sw'] = {'stand': st, 'walk': [st, finm(se(A_LIFT, -1), 'sw'), st, finm(se(B_LIFT, 1), 'sw')]}
+        st = finm(ne(), 'nw')
+        v['nw'] = {'stand': st, 'walk': [finm(ne((), 0), 'nw'), finm(ne(A_LIFT, -1), 'nw'), st, finm(ne(B_LIFT, 1), 'nw')]}
     fm = W.OS_S_MARKS if os_ else None
     fs = {k: W.outline(front(k, fm)) for k in 'sab'}
     v['s'] = {'stand': fs['s'], 'walk': [fs['s'], fs['a'], fs['s'], fs['b']]}
@@ -311,7 +332,9 @@ def _img(w, h):
 def turntable(mob, path):
     """The 8 standing frames in a row (E, SE, S, SW, W, NW, N, NE) at x4, and the same row at x1 under it."""
     from PIL import Image
-    fr = [(VIEWS[mob][d]['stand'], f) for d, f in ORDER]
+    MIR = {'e': 'w', 'se': 'sw', 'ne': 'nw'}
+    fr = [((VIEWS[mob][MIR[d]]['stand'], False) if f and MIR.get(d) in VIEWS[mob] else (VIEWS[mob][d]['stand'], f))
+          for d, f in ORDER]
     gap = 6
     Wd = gap + sum(len(r[0]) + gap for r, _ in fr); H = max(len(r) for r, _ in fr) + 5; base = H - 3
     im = _img(Wd, H); x = gap
@@ -331,7 +354,7 @@ def compass(mob, path, scale=6):
     for i in range(4):
         im = _img(cw * 3, ch * 3)
         for d, (gx, gy) in cells.items():
-            v, fl = src.get(d, (d, False))
+            v, fl = (d, False) if d in VIEWS[mob] else src.get(d, (d, False))
             g = VIEWS[mob][v]['walk'][i]; w, h = len(g[0]), len(g)
             cx, base = gx * cw + cw // 2, gy * ch + ch - 3
             W.shadow(im, cx, base, max(4, w // 3)); W.paste(im, g, W.PALS[mob], cx - w // 2, base - h + 1, fl)
@@ -351,6 +374,8 @@ def loop(mob, path, scale=6):
         if a < 22: v = 'e'
         elif a < 68: v = 'se' if dy > 0 else 'ne'
         else: v, flip = ('s' if dy > 0 else 'n'), False
+        if flip and {'e': 'w', 'se': 'sw', 'ne': 'nw'}.get(v) in VIEWS[mob]:
+            v, flip = {'e': 'w', 'se': 'sw', 'ne': 'nw'}[v], False
         g = VIEWS[mob][v]['walk'][beat]
         im = _img(Wd, H); w, h = len(g[0]), len(g); X, Y = int(round(x)), int(round(y))
         W.shadow(im, X, Y, max(4, w // 3)); W.paste(im, g, W.PALS[mob], X - w // 2, Y - h + 1, flip)

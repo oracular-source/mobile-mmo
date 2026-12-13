@@ -8572,7 +8572,8 @@
   "ask": [
    "If these read: put the three wolves into the game first so you can see them in play, or draft the boar, rats and beetles the same way before anything goes in?",
    "Each family has taken 3 rounds so far. Is that a fair price for every monster, or should later families get one round and a quick fix?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.369",
@@ -8682,7 +8683,8 @@
   "note": "Owner (Dec 11): Greyfang looks fantastic, locked in, except the bite's front leg looked like a kick. Now the near foreleg comes from the chest and reaches out under his head on the lunge, then plants braced forward on the clamp, like the blight wolf and Old Scar; the far foreleg steps forward a column behind it.",
   "ask": [
    "Does his bite read as a pounce now?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.370",
@@ -8712,7 +8714,8 @@
   "note": "Side (east/west) face 2 px longer and a row deeper: longer lit muzzle, a brow shadow before the eye, a dark lip line back from the nose, deeper jaw. Same length as the bite heads, closer to Greyfang's vibe. The coil frame of the bite gets the same head.",
   "ask": [
    "Side face: long and defined enough now, or longer still?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.371",
@@ -8721,7 +8724,8 @@
   "tag": "Animation: wolf pilot round 3 (draft)",
   "file": "v0.371-wp3d-bites-wolf.gif",
   "title": "Round 3d: blight wolf bite with the longer face",
-  "note": "Bites unchanged except the coil and settle frames now use the longer face, so the head no longer grows when the jaws open."
+  "note": "Bites unchanged except the coil and settle frames now use the longer face, so the head no longer grows when the jaws open.",
+  "answered": true
  },
  {
   "version": "v0.371",
@@ -8733,7 +8737,8 @@
   "note": "Same longer face with his milky eye and scar.",
   "ask": [
    "Old Scar: does the longer face work with his marks?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.371",
@@ -8742,6 +8747,41 @@
   "tag": "Animation: wolf pilot round 3 (draft)",
   "file": "v0.371-wp3d-bites-oldscar.gif",
   "title": "Round 3d: Old Scar bite with the longer face",
-  "note": "Same as the blight wolf."
+  "note": "Same as the blight wolf.",
+  "answered": true
+ },
+ {
+  "version": "v0.380",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 4 (draft)",
+  "file": "v0.380-wp4-compass-oldscar.gif",
+  "title": "Round 4: Old Scar compass, blind eye always his right",
+  "note": "Owner (Dec 13): the longer side face is great; Old Scar's red eye was missing on one side. His milky eye is now always HIS RIGHT eye: facing right you see the milky eye, facing left you see his good red eye (no scars on that side, only his torn right ear in the back); in every front-facing view (down, down-left, down-right) the milky eye sits on your left. Up-left only shows his torn right ear.",
+  "ask": [
+   "Facing left: does the red eye read, and is it right that his scars only show from his right side?",
+   "Down-left/down-right/front: milky eye always on the same side now?"
+  ]
+ },
+ {
+  "version": "v0.380",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 4 (draft)",
+  "file": "v0.380-wp4-loop-oldscar.gif",
+  "title": "Round 4: Old Scar walking a loop",
+  "note": "Same fix while he turns: the milky eye never jumps sides."
+ },
+ {
+  "version": "v0.380",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: wolf pilot round 4 (draft)",
+  "file": "v0.380-wp4-bites-greyfang.gif",
+  "title": "Round 4: Greyfang bite, front foot steps forward",
+  "note": "Owner (Dec 13): his lunge read as the back foot going forward. Now, like the blight wolf and Old Scar, the near front leg comes from the front of his chest and reaches well out under his head on the lunge, then plants braced forward on the clamp; the far front leg stays planted behind it.",
+  "ask": [
+   "Does the lunge read like the blight wolf's now (front foot forward)?"
+  ]
  }
 ]
