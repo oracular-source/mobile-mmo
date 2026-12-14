@@ -28,6 +28,8 @@ Owner, Dec 13 (Desk): **everything moves into Zone 1, the love pass included.** 
 
 - **Boar cave in Wolfwood (owner, Dec 14):** a cave with a pack or two of boars and a boar boss; designed in Desk once Phase A's balance and bug passes are done (backlog card).
 
+- **The world adds up geographically (owner, Dec 14 16:21: "a problem we need to take care of early in Zone 1").** Seen stitched together, the areas don't connect: rivers, roads and ground should carry across borders and make sense (e.g. where does the graveyard's water come from?). One Zone 1 pass when it makes sense, with Art 2's edges card (ED1); the rules it finds go into `docs/area-rules.md` so Zone 2 is laid out right from the start.
+
 ## Phase D: the final walk (everyone)
 - Desk's Zone 1 polish audit: walk every area, screenshot, one page of rough spots.
 - Dungeon 1 route review with the owner (done Dec 14: the cistern, 2 drowned-dead packs on floor 2, Art 2 PT4(2)), then more packs between the Drowned Prior and the Bellringer; Gnawbone's nest from any side; the crypt coffin candle.
