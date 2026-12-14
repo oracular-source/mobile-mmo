@@ -716,3 +716,57 @@ Object.assign(AMB_SOUNDS,{
   d1drip_b:{vol:0.17,rev:0.14,layers:[{wave:'sine',f0:420,f1:820,drop:0.04,dur:0.08,att:0.003,vol:0.5,lp:1300},{wave:'noise',bp:700,q:2,dur:0.03,att:0.003,vol:0.2,at:0.01},{wave:'sine',f0:900,f1:1400,drop:0.02,dur:0.03,att:0.002,vol:0.15,at:0.09}]},
   d1drip_c:{vol:0.15,rev:0.12,layers:[{wave:'noise',bp:2200,q:2,dur:0.008,att:0.001,vol:0.12},{wave:'sine',f0:700,f1:1300,drop:0.025,dur:0.05,att:0.002,vol:0.45,at:0.004,lp:2000}]},
 });
+
+// ---- Reach levels (owner, Dec 14 15:12: "I want these sounds to be dynamic, not one flat rate from far away"; the fire
+// carried too far, the orb should only be heard right beside it). Every placed sound belongs to one of five levels by
+// its size in the world. A level = how far it carries (range, tiles), how close you must be for full volume (ref, tiles)
+// and how fast it drops after that (roll: bigger = steeper). Volume at a distance = ambFall in js/ambience.js (inverse
+// curve, tapered to silence at the range). Rough share of full volume at 1 / 2 / 4 / 8 tiles:
+//   whisper   33% / 14% /  0  /  0    orb hum, moths, the banker's coin, crickets, the cave fish
+//   close     71% / 33% / 16% /  0    drips, dirt, frogs, rabbits, the brook, splashes
+//   near     100% / 50% / 25% / 12%   campfire crackle and sparks, birds, hooves, crows, twigs, rattles, bats, whispers
+//   far      100% / 83% / 50% / 28%   the anvil, the dog's bark, snorts, owls, the fallen bell, the bouncing pebble
+//   distant  100% / 100% / 99% / 53%, carries across the area (the graveyard bell; the far wolf howl and far bells stay unplaced)
+const AMB_REACH={
+  whisper:{range:3,ref:0.5,roll:2},
+  close:{range:5,ref:0.75,roll:1.2},
+  near:{range:9,ref:1,roll:1},
+  far:{range:16,ref:1.5,roll:0.6},
+  distant:{range:45,ref:4,roll:0.9}};
+const AMB_TIER={
+  bed_orbhum:'whisper',orb_twinkle:'whisper',crit_buzz:'whisper',coin_flip:'whisper',coin_catch:'whisper',crit_cricket:'whisper',fish_swirl:'whisper',
+  amb_rt_drip:'close',amb_d1_drip:'close',amb_gy_lap:'close',amb_d1_lap:'close',amb_rt_trickle:'close',amb_rt_clod:'close',crit_frog:'close',crit_plop:'close',
+  crit_rustle:'close',amb_brook:'close',splash_in:'close',amb_ch_plop:'close',
+  amb_tw_crackle:'near',spark_pop:'near',amb_d2_ember:'near',amb_d2_tick:'near',amb_chirp:'near',amb_ch_finch:'near',crit_hoof:'near',crit_clop:'near',
+  crit_caw:'near',amb_ww_twig:'near',tree_rustle:'near',amb_rt_scurry:'near',amb_cy_bones:'near',crit_bat:'near',amb_d2_whisper:'near',king_pop:'near',
+  king_seat:'near',dog_huff:'near',amb_d2_hiss:'near',
+  amb_tw_anvil:'far',dog_bark:'far',amb_tw_horse:'far',amb_ww_owl:'far',amb_ch_bell:'far',amb_cy_pebble:'far',
+  amb_gy_bell:'distant'};
+
+// Owner's picks (Dec 14 15:12). Splash = take B, "not as bubbly, more splashy": the low bloop as the water closes, a wet
+// slap, a spray of droplets (bright noise) and a short patter as they fall back, only two small bubbles left.
+Object.assign(AMB_SOUNDS,{
+  splash_in:{vol:0.3,rev:0.08,layers:[
+    {wave:'sine',f0:190,f1:420,drop:0.1,dur:0.12,att:0.006,vol:0.42},
+    {wave:'noise',lp:1500,dur:0.09,att:0.004,vol:0.45},
+    {wave:'noise',hp:2400,lp:7000,dur:0.13,att:0.006,vol:0.26,at:0.01},
+    {wave:'noise',bp:1800,q:1.2,dur:0.16,att:0.02,vol:0.14,at:0.12,trem:[38,0.8]},
+    {wave:'sine',f0:1100,f1:1600,drop:0.02,dur:0.03,att:0.002,vol:0.1,at:0.15},
+    {wave:'sine',f0:1400,f1:2000,drop:0.02,dur:0.025,att:0.002,vol:0.07,at:0.23}]},
+  // Dungeon 1 drip = take C (owner: a smaller room, a little higher); every drop's size varies (drip_vault pitch/vol)
+  amb_d1_drip:AMB_SOUNDS.d1drip_c,
+  // the deer reaching the trees: brush rustling, lower and bigger than a rabbit's
+  crit_brush:{vol:0.3,rev:0.04,layers:[
+    {wave:'noise',bp:1300,bp1:900,fdur:0.35,q:0.8,dur:0.35,att:0.02,vol:0.5,trem:[22,0.6]}]},
+  // the wizard's orb, a very light hum you only hear standing beside it (a loop, whisper reach): two soft tones a fifth
+  // apart breathing slowly, a faint shimmer on top
+});
+Object.assign(AMB_BEDS,{
+  bed_orbhum:{layers:[
+    {wave:'sine',f0:330,vol:0.02,gust:[0.6,1,2.5]},
+    {wave:'sine',f0:495,detune:6,vol:0.012,gust:[0.4,1,1.8]},
+    {wave:'sine',f0:990,vol:0.004,gust:[0,1,0.7]}]}});
+AMB_CRITTER.drip_vault={s:['amb_d1_drip'],range:10,max:3,vol:[0.45,1],pitch:[0.8,1.25]}; // big and small drops
+AMB_CRITTER.deer_cover={s:['crit_brush','amb_ww_twig'],at:[0,0.07],p:[1,0.75],range:12,pitch:[0.85,1]}; // into the trees: rustle + a branch snap
+AMBIENCE.town1.loops=(AMBIENCE.town1.loops||[]).concat([{bed:'bed_orbhum',at:'obj:orb_stand',keep:1}]); // keep: plays even with zone loops off
+Object.assign(AMB_LABEL,{crit_brush:'deer into the brush',bed_orbhum:'wizard orb hum'});

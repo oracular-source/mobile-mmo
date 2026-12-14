@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Sound: small things are only heard up close now and big things carry: moths and the wizard\'s orb (a new faint hum) only right beside them, campfires fade sooner, bells still carry. Splashing into water sounds splashier, Dungeon 1\'s drips vary in size, and deer crash into the brush as they reach the trees.',
     'Dungeon 1: a new room on the lower floor, the cistern, between the stairs and the bell foundry: a flooded chamber where the Drowned Prior\'s dead washed down, two packs round a shallow pool, and some of the dead lie face down in the water and get up as you come close.',
     'Wolfwood: startled deer now bound off into the trees (like the rabbits) with soft hoof thuds on each bound; the wizard\'s horses lift their heads when they snort.',
     'Old Gnawbone sniffs with a little nose lift now (no white flash), and the thornback boar blinks and twirls his tail when idle.',

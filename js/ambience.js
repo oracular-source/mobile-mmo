@@ -86,17 +86,21 @@ function sndSpace(x,y,range,ref,roll){if(typeof player==='undefined')return {k:1
 // Critters of the listed kinds ('crit:moth'): the moths buzzing round a lantern hum from the lantern they circle.
 // Dec 14: reads the area's own critters (A.crit); it used to read the old gate camp's list, so the moths never buzzed.
 function ambCrits(at){const A=typeof curArea==='function'?curArea():null;if(!A||!A.crit)return [];const ks=at.slice(5).split(',');return A.crit.filter(c=>ks.indexOf(c.kind)>=0).map(c=>({x:c.hx,y:c.hy-6}))}
+// How far a sound carries (owner, Dec 14): its reach level by sound name (AMB_TIER → AMB_REACH in js/data/ambience.js),
+// else the range/ref/roll written on the spot, critter or loop itself. Tiles.
+function ambReach(name,o){const t=typeof AMB_TIER!=='undefined'&&AMB_TIER[name];if(t&&AMB_REACH[t])return AMB_REACH[t];
+  return {range:(o&&o.range)||12,ref:o&&o.ref,roll:o&&o.roll}}
 function ambRR(a,d){return a?a[0]+(a[1]-a[0])*Math.random():d}
 // Play one spot sound (with its burst) from where it comes from. Live game: from a real source within range of you.
 // Soundboard (no map): from a random spot at a random distance.
-function ambFire(S,A,lx,ly,t,vol){const ctx=actx,bus=ambBus(),R=(S.range||12)*ambT();let x,y,far=false;
+function ambFire(S,A,lx,ly,t,vol){const ctx=actx,bus=ambBus(),RC=ambReach(S.s,S),R=RC.range*ambT();let x,y,far=false;
   if(S.at==='far'){far=true;x=lx+(Math.random()*2-1)*R;y=ly}
   else{const src=ambSources(A,S.at);
     const live=A&&S.at.indexOf('mob:')===0?ambMobs(S.at):A&&S.at.indexOf('crit:')===0?ambCrits(S.at):null;
     if(live||src){const near=(live||src).filter(p=>Math.abs(p.x-lx)<R&&Math.abs(p.y-ly)<R&&Math.hypot(p.x-lx,p.y-ly)<R&&(S.offscreen||ambOnScreen(p)));if(!near.length)return;
       const p=S.nearest?near.reduce((b,q)=>Math.hypot(q.x-lx,q.y-ly)<Math.hypot(b.x-lx,b.y-ly)?q:b):near[Math.floor(Math.random()*near.length)];x=p.x;y=p.y}
     else{const a=Math.random()*6.283,r=(S.at==='room'?ambRR([2,6]):ambRR([1,R/T*0.8]))*ambT();x=lx+Math.cos(a)*r;y=ly+Math.sin(a)*r}}
-  const d=Math.hypot(x-lx,y-ly),k=far?1:ambFall(d,R,S.ref,S.roll);if(k<0.01)return;
+  const d=Math.hypot(x-lx,y-ly),k=far?1:ambFall(d,R,RC.ref,RC.roll);if(k<0.01)return;
   // Voice cap (like Unity's/Wwise's voice limits): with many sounds already ringing, skip the quiet far ones first.
   ambVoices=ambVoices.filter(e=>e>ctx.currentTime);if(ambVoices.length>=AMB_DIST.voices&&k<0.5)return;
   if(!far)far=d/R; // placed: muffle and echo grow smoothly with distance
@@ -109,7 +113,7 @@ function ambStart(key,take){ambStop();const A0=typeof AMBIENCE!=='undefined'&&AM
   const Tk=take?AMB_TAKES[take]:AMB_GAME,ctx=actx,t0=ctx.currentTime+0.05,vol=SFX_BASE*AMB_LEVEL,bus=ambBus(),
     map=take?null:(typeof curArea==='function'?curArea():null);
   const bed=A0.bed&&Tk.bed>0&&AMB_BEDS[A0.bed]?ambBedBuild(ctx,anoise,AMB_BEDS[A0.bed],bus,t0,vol*Tk.bed*(A0.bedVol||1)):null;
-  const loops=(Tk.loops===0?[]:(A0.loops||[])).map(Z=>{const src=ambSources(map,Z.at);if(!AMB_BEDS[Z.bed]||(map&&!(src&&src.length)))return null;
+  const loops=(A0.loops||[]).filter(Z=>Tk.loops!==0||Z.keep).map(Z=>{const src=ambSources(map,Z.at);if(!AMB_BEDS[Z.bed]||(map&&!(src&&src.length)))return null;
     const pan=ctx.createStereoPanner?ctx.createStereoPanner():null,g=ctx.createGain();g.gain.value=take?0.35:0.0001;if(pan){g.connect(pan);pan.connect(bus)}else g.connect(bus);
     return {Z:Z,src:src,g:g,pan:pan,b:ambBedBuild(ctx,anoise,AMB_BEDS[Z.bed],g,t0,vol*(Z.vol||1),0.5)}}).filter(Boolean);
   ambNow={key:key,A0:A0,map:map,take:take,Tk:Tk,bed:bed,loops:loops,next:{},vol:vol*(A0.spotVol||1),t:0};
@@ -120,8 +124,8 @@ function ambStep(lx,ly){const N=ambNow;if(!N||N.wait||!actx)return;const ctx=act
   if(ambBusN)ambBusN.gain.setTargetAtTime(ambVolume(),now,0.1);
   if(N.bed&&N.bed.until<ahead)ambBedDrift(N.bed,Math.max(N.bed.until,now),ahead+2);
   N.loops.forEach(L=>{if(L.b.until<ahead)ambBedDrift(L.b,Math.max(L.b.until,now),ahead+2);if(!L.src)return;
-    const R=(L.Z.range||6)*ambT();let bd=1e9,bx=0;L.src.forEach(p=>{if(Math.abs(p.x-lx)>R||Math.abs(p.y-ly)>R)return;const d=Math.hypot(p.x-lx,p.y-ly);if(d<bd){bd=d;bx=p.x-lx}});
-    L.g.gain.setTargetAtTime(Math.max(0.0001,ambFall(bd,R)),now,0.4);if(L.pan)L.pan.pan.setTargetAtTime(Math.max(-0.7,Math.min(0.7,bx/(R*0.8))),now,0.4)});
+    const RC=ambReach(L.Z.bed,L.Z.range?L.Z:{range:6}),R=RC.range*ambT();let bd=1e9,bx=0;L.src.forEach(p=>{if(Math.abs(p.x-lx)>R||Math.abs(p.y-ly)>R)return;const d=Math.hypot(p.x-lx,p.y-ly);if(d<bd){bd=d;bx=p.x-lx}});
+    L.g.gain.setTargetAtTime(Math.max(0.0001,ambFall(bd,R,RC.ref,RC.roll)),now,0.4);if(L.pan)L.pan.pan.setTargetAtTime(Math.max(-0.7,Math.min(0.7,bx/(R*0.8))),now,0.4)});
   const spots=N.A0.spots||[];spots.forEach((S,i)=>{if(S.lively&&!N.Tk.lively)return;const ev=S.every.map(x=>x/N.Tk.rate);
     if(N.next[i]==null)N.next[i]=now+ev[0]*Math.random()+(S.first||0);
     if(now>=N.next[i]){N.next[i]=now+ambRR(ev);ambFire(S,N.map,lx,ly,now+0.02,N.vol)}})}
@@ -136,7 +140,7 @@ function ambFolk(){if(typeof AMB_FOLK==='undefined'||typeof curArea!=='function'
   A.folk.forEach(e=>{const ev=AMB_FOLK[e.folk],d=TOWNSFOLK[e.folk];if(!ev||!d)return;
     if(!d.total)d.total=d.seq.reduce((a,b)=>a+b[1],0);const t=((time+e.ph*7)*1000)%d.total,last=e.ambT;e.ambT=t;if(last==null)return;
     ev.forEach(E=>{const hit=last<=t?(E.at>last&&E.at<=t):(E.at>last||E.at<=t);if(!hit||(E.p&&Math.random()>E.p))return;
-      const R=(E.range||12)*ambT(),dd=Math.hypot(e.x-player.x,e.y-player.y),k=ambFall(dd,R);if(k<0.01)return;
+      const RC=ambReach(E.s,E),R=RC.range*ambT(),dd=Math.hypot(e.x-player.x,e.y-player.y),k=ambFall(dd,R,RC.ref,RC.roll);if(k<0.01)return;
       ambPlay(actx,anoise,arev,ambBus(),E.s,actx.currentTime+0.01,SFX_BASE*AMB_LEVEL*k*(E.vol||1),ambPan(e.x-player.x,dd),dd/R,0.97+Math.random()*0.06)})})}
 // A critter did something (js/world.js): play its sound from where it is. Crows taking off together each caw a moment
 // apart (a murder of crows), capped so a big flock doesn't become noise.
@@ -144,7 +148,7 @@ const ambCritLast={};
 function ambCritter(kind,x,y){const C=AMB_CRITTER[kind];if(!C||!sfxOn()||!actx||actx.state!=='running'||typeof player==='undefined')return;
   if(ambBus())ambBusN.gain.value=ambVolume();
   const now=actx.currentTime,L=ambCritLast[kind]=(ambCritLast[kind]||[]).filter(t=>now-t<(C.win||1));if(L.length>=(C.max||2))return;L.push(now);
-  const R=(C.range||12)*ambT(),d=Math.hypot(x-player.x,y-player.y),k=ambFall(d,R);if(k<0.01)return;
+  const RC=ambReach(C.s[0],C),R=RC.range*ambT(),d=Math.hypot(x-player.x,y-player.y),k=ambFall(d,R,RC.ref,RC.roll);if(k<0.01)return;
   const W=ambBlocked(x,y,player.x,player.y),t=now+0.02+ambRR(C.delay,0),pan=ambPan(x-player.x,d),v=SFX_BASE*AMB_LEVEL*k*(W?AMB_DIST.wallVol:1),far=W?Math.max(0.85,d/R):d/R;
   C.s.forEach((n,i)=>{if(C.p&&Math.random()>C.p[i])return;ambPlay(actx,anoise,arev,ambBus(),n,t+(C.at?C.at[i]:0),v*ambRR(C.vol,1),pan,far,ambRR(C.pitch,1))})}
 // One spot sound on its own (soundboard buttons).
@@ -167,5 +171,5 @@ function ambPlan(A,take,t0,t1,next){const Tk=AMB_TAKES[take],out=[];(A.spots||[]
 function ambIdle(m,t){if(typeof AMB_IDLE==='undefined'||!actx||actx.state!=='running'||!sfxOn()||typeof player==='undefined')return;const ev=AMB_IDLE[m.def.img];if(!ev)return;
   const last=m._idT,was=m._idC;m._idT=t;m._idC=time;if(last==null||time-was>0.25)return;
   ev.forEach(E=>{const hit=last<=t?(E.at>last&&E.at<=t):(E.at>last||E.at<=t);if(!hit)return;
-    const R=(E.range||12)*ambT(),d=Math.hypot(m.x-player.x,m.y-player.y),k=ambFall(d,R);if(k<0.01)return;const W=ambBlocked(m.x,m.y,player.x,player.y);
+    const RC=ambReach(E.s,E),R=RC.range*ambT(),d=Math.hypot(m.x-player.x,m.y-player.y),k=ambFall(d,R,RC.ref,RC.roll);if(k<0.01)return;const W=ambBlocked(m.x,m.y,player.x,player.y);
     ambPlay(actx,anoise,arev,ambBus(),E.s,actx.currentTime+0.01,SFX_BASE*AMB_LEVEL*k*(E.vol||1)*(W?AMB_DIST.wallVol:1),ambPan(m.x-player.x,d),W?Math.max(0.85,d/R):d/R,0.96+Math.random()*0.08)})}

@@ -933,6 +933,7 @@ function updateAreaCritters(A,dt){
       else if(c.st==='run'){const nx=c.x+c.vx*dt,ny=c.y+c.vy*dt;c.jump=Math.abs(Math.sin(c.t*9))*4;
         const bn=Math.floor(c.t*9/Math.PI);if(bn>(c.bn||0)){c.bn=bn;ambCrit('deer_hoof',c)} // a hoof each time a bound lands (owner, Dec 14)
         const inCover=c.cov&&c.t>0.4&&Math.hypot(c.cov.x-c.x,c.cov.y-c.y)<8;
+        if(inCover)ambCrit('deer_cover',c); // (Dec 14, owner) a rustle and a branch snap as she crashes into the trees
         if(inCover||(!c.cov&&blocked(nx,ny))||c.t>(c.cov?2.5:1.6)){c.st='gone';c.t=0;c.jump=0}else{c.x=nx;c.y=ny}}
       else if(c.t>14&&home>170){c.st='sit';c.x=c.hx;c.y=c.hy;c.t=0}}
     else if(c.kind==='horse'){

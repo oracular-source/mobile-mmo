@@ -31,6 +31,51 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(max-width:600px){.pair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
+<div class="band" id="reach">
+<p class="tag">Sound chat · how far sounds carry · Dec 14 afternoon · <b>in the game now (v0.444)</b></p>
+<h1>Five reach levels</h1>
+<p>Your idea, made into a system: every sound in the world belongs to one of five levels by how big it is, so a moth or the wizard's orb is only heard right beside it and a bell carries across the graveyard. <b>Drag the distance, then tap a sound</b> to hear it from that far away (it also gets duller as it gets farther, like in the game). One tile is about your character's width.</p>
+<div id="reachrows"></div>
+<h2>The wizard's orb hum</h2>
+<p>A very light hum that plays the whole time, at the whisper level: almost nothing until you're beside it, still faint up close. Tap to start it, then drag.</p>
+<div class="area"><button class="big" id="humbtn">Orb hum<small>tap to start / stop</small></button>
+<p>Distance: <b id="humd">1</b> tile(s) · volume <b id="humv"></b></p><input type="range" id="hums" min="0" max="4" step="0.25" value="1" style="width:100%"></div>
+<h2>New from your picks</h2>
+<div class="clips">
+<figure class="clip"><video src="docs/media/clips/v0.444-snd-splash-solo.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>Splash (take B, splashier)</b> the low plunge, a slap, a spray of droplets and a short patter; only two small bubbles left.</figcaption></figure>
+<figure class="clip"><video src="docs/media/clips/v0.444-snd-flood-solo.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>Dungeon 1 drip (take C)</b> each drop a different size now: bigger ones lower, small ones higher.</figcaption></figure>
+<figure class="clip"><video src="docs/media/clips/v0.444-snd-deer-solo.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>Deer into the trees</b> thuds on the bounds, then a rustle and a branch snap as she crashes into the trees.</figcaption></figure>
+</div>
+<div class="ask"><b>Questions</b><ol>
+<li>Do the five levels feel right? Any sound in the wrong level (lists under each)?</li>
+<li>Orb hum: faint enough, or should it be lower or higher in pitch?</li>
+<li>Campfire now on "near": still too loud from far away?</li>
+</ol></div>
+</div>
+<script>
+{const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const ready=async()=>{for(let i=0;i<80&&(typeof ambPlay!=='function'||typeof AMB_REACH==='undefined');i++)await wait(50);audioWake();for(let i=0;i<10&&actx.state!=='running';i++)await wait(50)};
+ const EX={whisper:['orb_twinkle','crit_buzz','coin_flip'],close:['amb_d1_drip','splash_in','crit_frog'],near:['amb_tw_crackle','spark_pop','crit_hoof'],far:['amb_tw_anvil','dog_bark','amb_ww_owl'],distant:['amb_gy_bell']};
+ const SAY={whisper:'right beside it only: the orb, moths, the banker\'s coin, crickets, the cave fish',close:'a few steps: drips, falling dirt, frogs, rabbits, the brook, splashes',
+   near:'the screen around you: campfires and sparks, birds, hooves, crows, twigs, rattles, bats, whispers',far:'well past the screen edge: the anvil, the dog, snorts, owls, the fallen bell',distant:'across the area: the graveyard bell'};
+ const fall=(d,R)=>{const r=R.ref,inv=r/(r+R.roll*(Math.max(d,r)-r)),q=d/R.range;return d>=R.range?0:Math.min(inv,1-q*q)};
+ const box=document.getElementById('reachrows');
+ const init=()=>{if(typeof AMB_REACH==='undefined')return setTimeout(init,100);
+  for(const k in AMB_REACH){const R=AMB_REACH[k],c=document.createElement('div');c.className='area';
+   c.innerHTML='<h3>'+k[0].toUpperCase()+k.slice(1)+'</h3><p class="note">'+SAY[k]+' · silent past '+R.range+' tiles</p><p>Distance: <b class="dd">1</b> tile(s) · volume <b class="vv"></b></p><input type="range" min="0" max="'+R.range+'" step="0.25" value="1" style="width:100%"><div class="board"></div>';
+   const sl=c.querySelector('input'),dd=c.querySelector('.dd'),vv=c.querySelector('.vv'),bd=c.querySelector('.board');
+   const upd=()=>{dd.textContent=sl.value;vv.textContent=Math.round(fall(+sl.value,R)*100)+'%'};sl.oninput=upd;upd();
+   EX[k].forEach(n=>{const b=document.createElement('button');b.innerHTML=((typeof AMB_LABEL!=='undefined'&&AMB_LABEL[n])||n)+'<small>play at this distance</small>';
+     b.onclick=async()=>{await ready();const d=+sl.value,kk=fall(d,R);b.classList.add('on');if(kk>0.005)ambPlay(actx,anoise,arev,ambBus(),n,actx.currentTime+0.02,SFX_BASE*AMB_LEVEL*kk,0,d/R.range,1);setTimeout(()=>b.classList.remove('on'),900)};bd.appendChild(b)});
+   box.appendChild(c)}
+  let hum=null;const hs=document.getElementById('hums'),hd=document.getElementById('humd'),hv=document.getElementById('humv'),R=AMB_REACH.whisper;
+  const set=()=>{const k=fall(+hs.value,R);hd.textContent=hs.value;hv.textContent=Math.round(k*100)+'%';if(hum)hum.g.gain.setTargetAtTime(Math.max(0.0001,k),actx.currentTime,0.2)};hs.oninput=set;set();
+  document.getElementById('humbtn').onclick=async e=>{const b=e.currentTarget;await ready();
+   if(hum){ambBedStop(hum.b,actx.currentTime);hum=null;b.classList.remove('on');return}
+   const g=actx.createGain();g.gain.value=0.0001;g.connect(ambBus());const t0=actx.currentTime+0.05,bb=ambBedBuild(actx,anoise,AMB_BEDS.bed_orbhum,g,t0,SFX_BASE*AMB_LEVEL,0.6);ambBedDrift(bb,t0,t0+300);
+   hum={g:g,b:bb};b.classList.add('on');set()}};
+ init()}
+</script>
 <div class="band" id="lp2">
 <p class="tag">Sound chat · love pass 1, round 2 · Dec 14 afternoon</p>
 <h1>One sound at a time</h1>
