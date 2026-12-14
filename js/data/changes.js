@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Wolfwood: startled deer now bound off into the trees (like the rabbits) with soft hoof thuds on each bound; the wizard\'s horses lift their heads when they snort.',
     'Thornskin (Druid) has its own icon. The big tunnel rat and the Pale Rat now sniff with a little snout bob (no more nose flash), and the thornback boar just flicks his tail when idle.',
     'New spell icons: Starfire (Druid), Flame Wall (Wizard), Taunt (Warrior, a war horn), Clinging Darkness and Grave Shroud (Necromancer) and Blood Draw (Shadow Knight) each have their own picture now.',
     'You no longer walk on top of roofs: step behind a house, the stable, the forge, the wizard tower, the bell tower, the mausoleums or the graveyard shack and the building fades so you can see yourself, the same as walking behind a tree.',

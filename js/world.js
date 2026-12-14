@@ -876,9 +876,9 @@ function nearWater(A,x,y){let best=null,bd=1e9;const tx=Math.floor(x/T),ty=Math.
 // A critter's sound from where it is (js/ambience.js; Dec 13, owner: sounds come from what you see).
 function ambCrit(kind,c){if(typeof ambCritter==='function')ambCritter(kind,c.x,c.y)}
 // Where a startled rabbit runs (Dec 13): the nearest tree tile within ~6 tiles that's away from the player, or null.
-function rabbitCover(A,c){const r=6,cx=Math.floor(c.x/T),cy=Math.floor(c.y/T),ax=c.x-player.x,ay=c.y-player.y;let best=null,bd=1e9;
+function rabbitCover(A,c,minD){const r=6,mn=(minD||0)*(minD||0),cx=Math.floor(c.x/T),cy=Math.floor(c.y/T),ax=c.x-player.x,ay=c.y-player.y;let best=null,bd=1e9;
   for(let y=Math.max(0,cy-r);y<=Math.min(A.h-1,cy+r);y++){const row=A.rows[y];for(let x=Math.max(0,cx-r);x<=Math.min(A.w-1,cx+r);x++){
-    if('TFt'.indexOf(row[x])<0)continue;const tx=x*T+T/2,ty=y*T+T/2,dx=tx-c.x,dy=ty-c.y;if(dx*ax+dy*ay<0)continue;const dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best={x:tx,y:ty}}}}
+    if('TFt'.indexOf(row[x])<0)continue;const tx=x*T+T/2,ty=y*T+T/2,dx=tx-c.x,dy=ty-c.y;if(dx*ax+dy*ay<0)continue;const dd=dx*dx+dy*dy;if(dd>=mn&&dd<bd){bd=dd;best={x:tx,y:ty}}}}
   return best}
 function updateAreaCritters(A,dt){
   const wet=A.tint==='earth'||A.tint==='vault'; // underground: rings on the water come from drops off the roof
@@ -916,17 +916,21 @@ function updateAreaCritters(A,dt){
       // watches you; closer still and she bounds off into the trees and is gone until you've left.
       if(c.st==='sit'){c.hop-=dt;if(c.hop<=0){c.hop=vr(2,6);c.up=Math.random()<0.35?vr(1,2.5):0;if(Math.random()<0.3){const nx=c.hx+vr(-10,10),ny=c.hy+vr(-5,5);if(!blocked(nx,ny)){c.dir=nx>c.x?1:-1;c.x=nx;c.y=ny}}}
         if(c.up>0)c.up-=dt;c.alert=d<96&&player.dead<=0;if(c.alert)c.dir=player.x>c.x?1:-1;
-        if(d<56&&player.dead<=0){const a=Math.atan2(c.y-player.y,c.x-player.x)+vr(-0.4,0.4);c.vx=Math.cos(a)*92;c.vy=Math.sin(a)*92;c.dir=c.vx>0?1:-1;c.st='run';c.t=0;c.bn=0;ambCrit('deer',c)}}
+        if(d<56&&player.dead<=0){let a=Math.atan2(c.y-player.y,c.x-player.x)+vr(-0.4,0.4);
+          // (Dec 14, owner) she bounds off into the nearest trees away from you, like the rabbits, and is gone there
+          const tr=rabbitCover(A,c,96);c.cov=tr;if(tr)a=Math.atan2(tr.y-c.y,tr.x-c.x);c.vx=Math.cos(a)*92;c.vy=Math.sin(a)*92;c.dir=c.vx>0?1:-1;c.st='run';c.t=0;c.bn=0}}
       else if(c.st==='run'){const nx=c.x+c.vx*dt,ny=c.y+c.vy*dt;c.jump=Math.abs(Math.sin(c.t*9))*4;
         const bn=Math.floor(c.t*9/Math.PI);if(bn>(c.bn||0)){c.bn=bn;ambCrit('deer_hoof',c)} // a hoof each time a bound lands (owner, Dec 14)
-        if(blocked(nx,ny)||c.t>1.6){c.st='gone';c.t=0;c.jump=0}else{c.x=nx;c.y=ny}}
+        const inCover=c.cov&&c.t>0.4&&Math.hypot(c.cov.x-c.x,c.cov.y-c.y)<8;
+        if(inCover||(!c.cov&&blocked(nx,ny))||c.t>(c.cov?2.5:1.6)){c.st='gone';c.t=0;c.jump=0}else{c.x=nx;c.y=ny}}
       else if(c.t>14&&home>170){c.st='sit';c.x=c.hx;c.y=c.hy;c.t=0}}
     else if(c.kind==='horse'){
       // (Town 1 draft 2) the wizard's horses in their paddock: graze, lift the head, swish the tail, now and then amble a
       // few steps (a horse tied at the rail stays put). They're tame: come close and they lift their heads and turn to look at you, they never bolt.
       if(c.coat===undefined){c.coat=(A.crit.filter(q=>q.kind==='horse').indexOf(c))%3;c.pose='graze';c.hop=vr(1,4)}
       c.hop-=dt;if(c.walk>0){c.walk-=dt;const nx=c.x+c.vx*dt,ny=c.y+c.vy*dt;if(blocked(nx+c.dir*16,ny)||blocked(nx-c.dir*16,ny)||blocked(nx,ny)||Math.hypot(nx-c.hx,ny-c.hy)>14||A.crit.some(q=>q!==c&&q.kind==='horse'&&Math.abs(q.x-nx)<36&&Math.abs(q.y-ny)<20)) /* v0.223: the bigger horses (35 long) keep their own room */c.walk=0; /* v0.190: never walk into another horse */else{c.x=nx;c.y=ny}}
-      if(d<150&&player.dead<=0){c.snort=(c.snort==null?vr(2,8):c.snort)-dt;if(c.snort<=0){c.snort=vr(4,10);ambCrit('horse',c)}} // snorts now and then (Dec 13)
+      if(d<150&&player.dead<=0){c.snort=(c.snort==null?vr(2,8):c.snort)-dt;if(c.snort<=0){c.snort=vr(4,10);if(!(c.walk>0)){c.snortT=0.7;ambCrit('horse',c)}}} // (Dec 14, owner) it lifts its head as it snorts
+      if(c.snortT>0)c.snortT-=dt; // snorts now and then (Dec 13)
       const near=d<52&&player.dead<=0;
       c.look=near;if(near){c.pose='stand';c.dir=player.x>c.x?1:-1;c.walk=0}
       else if(c.hop<=0){c.hop=vr(2,6);const r=Math.random();
@@ -1070,6 +1074,7 @@ function horseState(c){const ms=time*1000+c.ph*997;
   if(c.ns)return[c.ns+'_stand',0]; // stopped while walking north or south: stands in that view
   if(c.pose==='graze')return['graze',Math.floor(ms/HORSE_T.graze)];
   if(c.swish)return['swish',Math.floor(ms/HORSE_T.swish)];
+  if(c.snortT>0&&!c.ns)return['alert',0]; // head up for the snort (Dec 14)
   if(c.look)return['alert',Math.floor(ms/1400)%4===3?1:0];
   return['stand',0]}
 function critGrid(G,x,y,dir){const w=G[0].length,x0=Math.round(x)-(w>>1),y0=Math.round(y)-G.length;

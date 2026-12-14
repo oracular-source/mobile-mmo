@@ -592,7 +592,7 @@ const AMB_CRITTER={
   frog_plop:{s:['crit_plop'],range:9,pitch:[0.85,1.15],vol:[0.6,1]}, // the frog lands in the water (owner, Dec 13 23:27)
   frog:{s:['crit_frog'],range:9,max:2,win:1,pitch:[0.9,1.12],vol:[0.6,1]},
   rabbit:{s:['crit_rustle','amb_ww_twig'],at:[0,0.08],p:[1,0.5],range:10,pitch:[0.9,1.1]},
-  deer:{s:['crit_deer_go'],range:12,pitch:[0.95,1.05]}, // leaves as she bolts; each bound lands its own hoof (deer_hoof)
+  // deer: no leaf rustle when she bolts (owner, Dec 14: it read as fire crackle); only her hooves (deer_hoof)
   deer_hoof:{s:['crit_hoof'],range:12,max:8,win:1,vol:[0.6,1],pitch:[0.9,1.1]},
   horse_clop:{s:['crit_clop'],range:10,max:8,win:1,vol:[0.5,0.9],pitch:[0.9,1.1]}, // a hoof down on the walk's frames
   drip_earth:{s:['amb_rt_drip'],range:9,max:3,vol:[0.6,1],pitch:[0.9,1.12]},   // a drop you saw fall lands (Rat Tunnel)
@@ -641,9 +641,10 @@ const AMB_LABEL={amb_chirp:'songbird',amb_crow:'crow',amb_creak:'signpost creak'
 // rest of the ambience (about -52 to -46 LUFS beside the source); the wizard's orb and the moths well under that.
 Object.assign(AMB_SOUNDS,{
   // one hoof landing as a deer bounds: a short falling knock on earth with a little dirt (one bound of the old three)
-  crit_hoof:{vol:0.1,rev:0.05,layers:[
-    {wave:'sine',f0:540,f1:286,drop:0.05,dur:0.08,att:0.004,vol:0.5},
-    {wave:'noise',hp:300,lp:1200,dur:0.05,att:0.003,vol:0.3}]},
+  // Dec 14 14:52 (owner: too crackly): a dull thud on soft ground, no bright noise on top
+  crit_hoof:{vol:0.12,rev:0.04,layers:[
+    {wave:'sine',f0:300,f1:140,drop:0.06,dur:0.09,att:0.004,vol:0.55},
+    {wave:'noise',lp:450,dur:0.04,att:0.003,vol:0.25}]},
   // the deer bolting: just the leaves she brushes through (her hooves are crit_hoof, one per bound)
   crit_deer_go:{vol:0.107,rev:0.05,layers:[
     {wave:'noise',bp:1700,q:0.7,dur:0.5,att:0.12,vol:0.12,trem:[20,0.6]}]},
@@ -700,3 +701,18 @@ Object.assign(AMB_LABEL,{crit_hoof:'deer hoof',crit_clop:'horse hoof',spark_pop:
 // Monster idle moments (by picture, s into the idle loop; js/data/mob_idle.js ms): the King's skull leaves his neck at
 // 2.53 s (after the 2.4 s rest and the 0.13 s grip) and is back on at 3.39 s.
 const AMB_IDLE={boss1:[{at:2.53,s:'king_pop',range:12},{at:3.39,s:'king_seat',range:12}]};
+
+// Takes (owner, Dec 14 14:52; soundboard, not in the game until he picks). Water research: water's sound is mostly tiny air
+// bubbles ringing as they form (Minnaert), each a short tone whose pitch RISES as it nears the surface; a splash is a soft
+// impact plus a cluster of those, smaller bubbles higher. Our first splash was mostly filtered noise, which reads as a burst.
+// Splash takes: A a step in (soft wet slap + 6 bubbles), B a plunge (a low "bloop" as the hole closes + 4 bubbles), C light
+// (4 small bubbles, barely a slap). Dungeon 1 drip takes, no long echo (owner: it's a room): A the Rat Tunnel's drip (he
+// likes it) with a short room tail, B a bigger drop (lower bubble + a tiny second one), C a clear plink.
+Object.assign(AMB_SOUNDS,{
+  splash_a:{vol:0.3,rev:0.08,layers:[{wave:'noise',lp:900,dur:0.07,att:0.004,vol:0.45},{wave:'sine',f0:520,f1:832,drop:0.040,dur:0.050,att:0.002,vol:0.45,at:0.010},{wave:'sine',f0:900,f1:1350,drop:0.030,dur:0.040,att:0.002,vol:0.35,at:0.050},{wave:'sine',f0:700,f1:1050,drop:0.035,dur:0.045,att:0.002,vol:0.30,at:0.090},{wave:'sine',f0:1300,f1:1950,drop:0.025,dur:0.035,att:0.002,vol:0.22,at:0.120},{wave:'sine',f0:1000,f1:1500,drop:0.030,dur:0.040,att:0.002,vol:0.18,at:0.170},{wave:'sine',f0:1600,f1:2400,drop:0.020,dur:0.030,att:0.002,vol:0.12,at:0.220}]},
+  splash_b:{vol:0.3,rev:0.08,layers:[{wave:'sine',f0:190,f1:420,drop:0.1,dur:0.12,att:0.006,vol:0.55},{wave:'noise',lp:1500,dur:0.09,att:0.004,vol:0.35},{wave:'sine',f0:800,f1:1200,drop:0.030,dur:0.040,att:0.002,vol:0.30,at:0.080},{wave:'sine',f0:1200,f1:1800,drop:0.025,dur:0.035,att:0.002,vol:0.22,at:0.130},{wave:'sine',f0:650,f1:975,drop:0.040,dur:0.050,att:0.002,vol:0.20,at:0.180},{wave:'sine',f0:1500,f1:2250,drop:0.020,dur:0.030,att:0.002,vol:0.12,at:0.240}]},
+  splash_c:{vol:0.3,rev:0.06,layers:[{wave:'noise',lp:700,dur:0.05,att:0.004,vol:0.3},{wave:'sine',f0:950,f1:1425,drop:0.025,dur:0.035,att:0.002,vol:0.30,at:0.020},{wave:'sine',f0:1300,f1:1950,drop:0.020,dur:0.030,att:0.002,vol:0.20,at:0.070},{wave:'sine',f0:800,f1:1200,drop:0.030,dur:0.040,att:0.002,vol:0.18,at:0.120},{wave:'sine',f0:1600,f1:2400,drop:0.020,dur:0.030,att:0.002,vol:0.10,at:0.160}]},
+  d1drip_a:{vol:0.17,rev:0.14,layers:[{wave:'sine',f0:520,f1:950,drop:0.03,dur:0.07,att:0.003,vol:0.5,lp:1400},{wave:'noise',bp:650,q:2,dur:0.04,att:0.004,vol:0.25,at:0.015}]},
+  d1drip_b:{vol:0.17,rev:0.14,layers:[{wave:'sine',f0:420,f1:820,drop:0.04,dur:0.08,att:0.003,vol:0.5,lp:1300},{wave:'noise',bp:700,q:2,dur:0.03,att:0.003,vol:0.2,at:0.01},{wave:'sine',f0:900,f1:1400,drop:0.02,dur:0.03,att:0.002,vol:0.15,at:0.09}]},
+  d1drip_c:{vol:0.15,rev:0.12,layers:[{wave:'noise',bp:2200,q:2,dur:0.008,att:0.001,vol:0.12},{wave:'sine',f0:700,f1:1300,drop:0.025,dur:0.05,att:0.002,vol:0.45,at:0.004,lp:2000}]},
+});

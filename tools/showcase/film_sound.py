@@ -21,7 +21,7 @@ SC={
 'flood':('d1',180,(96,60),'''G.mobs.forEach(o=>o.dead=true);const sp=A.waterSpots;const w=sp[Math.floor(sp.length/2)];P.x=w.x;P.y=w.y+34;W.focus={x:w.x,y:w.y+6};W.step=i=>{if(i%45===8)A.ripT=0};'''),
 'sparks':('town',150,(72,52),'''const o=A.objs.find(o=>o.kind==='campfire');const fx=o.x*T+o.w*T/2;P.x=fx+28;P.y=o.y*T+26;W.focus={x:fx,y:o.y*T+2};
   W.step=i=>{if(i===15||i===95||i===150)A.flames.forEach(f=>{if(f.camp)f.spT=0})};'''),
-'deer':('wolf',75,(110,70),'''G.mobs.forEach(o=>o.dead=true);const c=A.crit.find(c=>c.kind==='deer');c.st='sit';c.x=c.hx;c.y=c.hy;P.x=c.x-62;P.y=c.y+2;W.focus={x:c.x-16,y:c.y-6};
+'deer':('wolf',75,(150,90),'''G.mobs.forEach(o=>o.dead=true);const c=A.crit.find(c=>c.kind==='deer');c.st='sit';c.x=c.hx;c.y=c.hy;P.x=c.x-62;P.y=c.y+2;W.focus={x:c.x+20,y:c.y-24};
   W.step=i=>{if(i===15){P.x=c.x-48}};'''),
 'horses':('town',80,(90,56),'''const c=A.crit.filter(c=>c.kind==='horse')[0];P.x=c.x;P.y=c.y+70;W.focus={x:c.x,y:c.y-8};
   W.step=i=>{if(i===5){c.pose='stand';c.ns='';c.vx=-9;c.vy=0;c.dir=-1;c.walk=2.6;c.hop=99}};'''),
@@ -31,6 +31,12 @@ SC={
   P.x=best.x-50;P.y=best.y;W.focus={x:best.x-14,y:best.y-6};W.step=i=>{if(i>=10&&i<60){P.x+=0.9;P.dir=1;P.moving=1}};'''),
 'orb':('town',75,(64,52),'''const e=A.folk.find(e=>e.folk==='wizard');AMB_FOLK.wizard[0].p=1;P.x=e.x+26;P.y=e.y+6;W.focus={x:e.x,y:e.y-14};'''),
 }
+# Owner (Dec 14 14:52): with every sound in the area mixed in he couldn't tell which one to judge. So each clip is also
+# rendered with ONLY its own sound(s) ("solo"), and the takes swap one sound for another on the same pictures.
+KEEP={'dendrip':['amb_rt_drip'],'dirt':['amb_rt_trickle','amb_rt_clod'],'flood':['amb_d1_drip'],'sparks':['spark_pop'],'deer':['crit_hoof'],
+  'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle']}
+TAKES={'flood':{'a':{'amb_d1_drip':'d1drip_a'},'b':{'amb_d1_drip':'d1drip_b'},'c':{'amb_d1_drip':'d1drip_c'}},
+  'splash':{'a':{'splash_in':'splash_a'},'b':{'splash_in':'splash_b'},'c':{'splash_in':'splash_c'}}}
 async def film(pg,scene):
   zone,n,box,setup=SC[scene]
   await pg.evaluate("z=>{__game.enterZone(z)}",zone);await pg.wait_for_timeout(1200)
@@ -45,23 +51,29 @@ async def film(pg,scene):
       const sx=Math.round((W.focus.x-bw/2-camX)*S),sy=Math.round((W.focus.y-bh/2-camY)*S);tmp.width=bw*S;tmp.height=bh*S;
       const g=tmp.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(cv,sx,sy,bw*S,bh*S,0,0,bw*S,bh*S);out.push(tmp.toDataURL())}
     ambPlay=real;delete actx.currentTime;
-    const dur='''+str(n)+'''/30+1.2,oc=new OfflineAudioContext(2,Math.ceil(44100*dur),44100),b=sfxBuild(oc);
-    LOG.forEach(e=>real(oc,b.nb,b.rv,b.m,e.name,0.05+e.f/30+e.d,e.vol,e.pan,e.far,e.pitch));
-    const buf=await oc.startRendering(),k=(typeof SFX_MASTER!=='undefined'?SFX_MASTER:1)*0.7; // the live boost and the Ambience slider's default
-    const L=buf.getChannelData(0),R=buf.getChannelData(1),pcm=new Int16Array(L.length*2);
-    for(let i=0;i<L.length;i++){const l=Math.tanh(L[i]*k),r=Math.tanh(R[i]*k);pcm[2*i]=l*32767;pcm[2*i+1]=r*32767} // tanh ~ the live limiter
-    let s='';const u=new Uint8Array(pcm.buffer);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));
-    return {dbg:JSON.stringify({k:ambNow&&ambNow.key,w:ambNow&&ambNow.wait,st:actx.state,nx:ambNow&&ambNow.next,ct:actx.currentTime}),frames:out,pcm:btoa(s),S:S,log:LOG.map(e=>e.f+':'+e.name)}}'''
+    const variants=VARS,outs={};
+    for(const [tag,keep,swap] of variants){
+      const dur='''+str(n)+'''/30+1.2,oc=new OfflineAudioContext(2,Math.ceil(44100*dur),44100),b=sfxBuild(oc);
+      LOG.forEach(e=>{if(keep&&keep.indexOf(e.name)<0)return;const nm=swap&&swap[e.name]||e.name;real(oc,b.nb,b.rv,b.m,nm,0.05+e.f/30+e.d,e.vol,e.pan,e.far,e.pitch)});
+      const buf=await oc.startRendering(),k=(typeof SFX_MASTER!=='undefined'?SFX_MASTER:1)*0.7;
+      const L=buf.getChannelData(0),R=buf.getChannelData(1),pcm=new Int16Array(L.length*2);
+      for(let i=0;i<L.length;i++){const l=Math.tanh(L[i]*k),r=Math.tanh(R[i]*k);pcm[2*i]=l*32767;pcm[2*i+1]=r*32767}
+      let s='';const u=new Uint8Array(pcm.buffer);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));outs[tag]=btoa(s)}
+    return {pcms:outs,dbg:JSON.stringify({k:ambNow&&ambNow.key,w:ambNow&&ambNow.wait,st:actx.state,nx:ambNow&&ambNow.next,ct:actx.currentTime}),frames:out,S:S,log:LOG.map(e=>e.f+':'+e.name)}}'''
+  import json
+  vars_=[['full',None,None],['solo',KEEP.get(scene),None]]+[[t,KEEP.get(scene),sw] for t,sw in TAKES.get(scene,{}).items()]
+  js=js.replace('VARS',json.dumps(vars_))
   r=await pg.evaluate(js)
   d='/tmp/fs_'+scene;os.makedirs(d,exist_ok=True)
   m=max(1,round(4/r['S']))
   for i,f in enumerate(r['frames']):
     im=Image.open(io.BytesIO(base64.b64decode(f.split(',')[1]))).convert('RGB');im=im.resize((im.width*m,im.height*m),Image.NEAREST);im.save(f'{d}/{i:04d}.png')
-  with wave.open(d+'/a.wav','wb') as w:
-    w.setnchannels(2);w.setsampwidth(2);w.setframerate(44100);w.writeframes(base64.b64decode(r['pcm']))
-  dst=f'{OUT}/v{VER}-snd-{scene}.mp4'
-  subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate','30','-i',d+'/%04d.png','-i',d+'/a.wav','-c:v','libx264','-preset','veryfast','-crf','16',
-    '-pix_fmt','yuv420p','-vf','pad=ceil(iw/2)*2:ceil(ih/2)*2','-c:a','aac','-b:a','128k','-shortest','-movflags','+faststart',dst],check=True)
+  for tag,pcm in r['pcms'].items():
+    with wave.open(d+'/a.wav','wb') as w:
+      w.setnchannels(2);w.setsampwidth(2);w.setframerate(44100);w.writeframes(base64.b64decode(pcm))
+    dst=f'{OUT}/v{VER}-snd-{scene}'+('' if tag=='full' else '-'+tag)+'.mp4'
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate','30','-i',d+'/%04d.png','-i',d+'/a.wav','-c:v','libx264','-preset','veryfast','-crf','16',
+      '-pix_fmt','yuv420p','-vf','pad=ceil(iw/2)*2:ceil(ih/2)*2','-c:a','aac','-b:a','128k','-shortest','-movflags','+faststart',dst],check=True)
   print(scene,len(r['frames']),'frames; sounds:',' '.join(r['log'])[:400])
 async def main(scenes):
   async with async_playwright() as p:
