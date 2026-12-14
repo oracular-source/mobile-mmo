@@ -18,13 +18,20 @@ REFERENCES (Dec 13) and what was taken from them
   wedge, forehead flat, the snout ends in a flat pink-grey disc; the lower tusks curve UP and back out of the mouth
   beside the snout (the near one is the brightest pixel of the head); the ears are small, pointed, set high and back;
   the eye is small and sits high, halfway from ear to snout; the near cheek is a broad dark jowl.
+- Round 3 research (Dec 13, up-diagonal on its third pass; searched "pixel art boar sprite sheet 8 directions",
+  "pixel pig walking up diagonal back view": Sanctum Pixel / Elthen / pixelmotion / Anokolisa boar packs, OpenGameArt
+  "pigs rework"; the sheets themselves could not be downloaded here, so this leans on their pages and the usual
+  rear-3/4 quadruped convention): (1) from behind at 3/4 the legs stay SHORT and tucked under a body that is most of
+  the sprite; spacing comes from small dark gaps, not from spreading the legs to the corners (that reads as a table);
+  (2) the near legs are the heavy, lit ones and the far legs are thin dark stubs peeking out between them; (3) the
+  back is the big lit mass, the spine ridge running up toward the mane hump, which stays the highest point.
 
 MODEL SHEET (fill pixels, before the outline; the outline adds 1 px all round)
 - Height, thorn tip to hoof: 15 rows in every view (side, diagonals, front, back), the same as the approved front /
   back walks (tools/ns_boar.py, 15 x 17 with the outline), so he never grows or shrinks when he turns.
 - Legs: 3 rows from the belly to the ground in every view: 2 rows of leg + the hoof row. Near legs 2 px ('d' lit
   front column, 'D' shade) with a 2 px hoof 'hh' (diagonals: + a dark toe 'D' in front, heavier); far legs 'D',
-  behind the body, hoof 'h'. All hooves of a standing boar on the same ground row (diagonals: far ones a row up).
+  behind the body, hoof 'h'. All hooves of a standing boar on the same ground row (round 3: diagonals too).
   A lifted hoof: 1 row up, its lower row one column forward.
 - Body (side): 9 rows deep at the shoulder, 7 at the rump, the back sloping down from the withers (row 2) to the rump
   (row 4); 20 px from rump to chest. Diagonals: 13 px across, 4 rows climbing toward the far end. Side view is one
@@ -197,7 +204,7 @@ def se(lift=(), tail=0, extra=None):
 # UP-RIGHT ('ne'): fill 24 x 15. The back view turned: rump nearest (down-left, lit haunch top), the spine and thorn
 # ridge running up-right to the mane; the head mostly behind the mane: ear tips and a sliver of snout past the right
 # cheek, no face. His right flank faces down-right toward us. Feet: near hind lowest (14), far hind 13, near fore 13,
-# far fore 12. Tail: a thin stalk with a tuft off the rump's back end, swaying.
+# far fore 12 (round 3: all on row 14). Tail: a thin stalk with a tuft off the rump's back end, swaying.
 # =====================================================================================================================
 NE_BODY = _w([
     "...............h..h......",   # ear tips beyond the mane
@@ -206,21 +213,23 @@ NE_BODY = _w([
     "........tTtThAhAAaaaAp...",   # back of the head, a sliver of snout past the right cheek
     "......hAtTtAAhAaaaaad....",   # the thorn ridge running down the spine toward us
     "....hAAAhtAAaaaaaaad.....",   # a dip between the hump and the rump: two masses, as the back view
-    "...hAAAAAhaaaaaaaaad.....",
-    "..hAAAAAAAdaaaaaaaad.....",   # the near haunch, round and lit on top, a short crease in front of it
-    "..AAAaaaaaadaaaaaaaaad...",
-    "..daaaaaaaaddddddddd.....",   # round 2: the chest ends level here, over the fore pair...
-    "...dddddddd..............",   # ...and the rump a row lower, over the hind pair: ground shows between them
-    "...ddd...................",   # the near haunch rounding down into the near hind leg
+    "...hAAAAAhaaaaaaaad......",
+    "..hAAAAAAAdaaaaaad.......",   # the near haunch, round and lit on top, a short crease in front of it
+    "..AAAaaaaaadaaaaddd......",
+    "..daaaaaaaadaaaaddd......",   # round 3: round 1's body, the chest one row deeper over the fore pair...
+    "...ddaaaaadddddddd.......",   # ...so every leg is round 1's length (2 rows + hoof below the belly)
+    ".....dddddd..............",   # the near haunch rounding down into the near hind leg
 ])
 NE_TAILS = {   # anchored at (0, 7); root (1, 8) against the rump's back end, the same every frame
     -1: ["h..", ".h.", "...", "...", "..."],
     0: ["...", ".h.", ".h.", "hh.", "..."],
     1: ["...", ".h.", ".h.", ".h.", ".hh"],
 }
-# Round 2 (owner, Dec 13: legs "too close together"): every hoof on the ground row (14); 3 clear columns between the
-# near and far leg of each pair and between the hind pair and the fore pair, so a pixel of ground shows through each.
-NE_LEGS = [('ff', 19, 'D', 10, 14), ('fh', 9, 'D', 11, 14), ('nf', 14, 'dD', 10, 14), ('nh', 3, 'dD', 11, 14)]
+# Round 1 (legs "too close together") -> round 2 spread them far apart ("table legs", owner Dec 13: "a step in the
+# wrong direction") -> round 3, between the two: round 1's compact body and leg spots, every hoof on the ground row
+# (14), legs not stretched; near legs 2 px with a dark toe, far legs a single darker 'D' column, so one pixel of
+# ground shows between near and far hind, hind and fore pair, and near and far fore.
+NE_LEGS = [('ff', 17, 'D', 11, 14), ('fh', 8, 'D', 11, 14), ('nf', 12, 'dD', 10, 14), ('nh', 3, 'dD', 11, 14)]
 
 def ne(lift=(), tail=0, extra=None):
     return compose(25, 15, NE_BODY, None, NE_LEGS, lift, (0, 7, NE_TAILS[tail]), extra, toe=True)

@@ -30,6 +30,18 @@ BUCK-TEETH FIX (Dec 13, owner: the side teeth of all three wolves read as a rode
 clamp's canines moved one column BACK from the nose tip (under the muzzle's middle), the upper one hanging over the
 lower lip, the lower one rising behind it; the snout's front is dark lip. Front and back bites unchanged (approved).
 
+MORE-TEETH FIX (Dec 13, owner: one canine top and bottom reads like a rodent; "more teeth"). Research: wolf skull and
+dentition (a-z-animals "wolf teeth", Animal Diversity Web carnivore teeth / carnassial side views, the wolf mandible
+diagram), snarling-wolf profile photos (stock close-ups, how2drawanimals "wolf growling"), pixel wolves (OpenGameArt
+LPC wolf / pixel wolf / fenrir sprite, pixie.haus snarling wolves). Learned: a wolf has 42 teeth; in profile, front to
+back: small incisors, a gap, the big curved-back canine (the longest, upper and lower; the lower one sits IN FRONT of
+the upper), then a row of smaller pointed premolars (the carnassial a long blade); the rows meet like scissors, so a
+shut mouth is a zig-zag. Small pixel wolves show this as 1 px points alternating top and bottom with dark gaps (gums),
+the canines 2 px at the root and a row longer. Applied ONLY to the teeth: the side gape and clamp keep their exact head
+and mouth outline (owner: don't change the design); inside it the upper row hangs from a dark gum (premolar, canine,
+small incisor), the lower row rises (premolar, lower canine in front), the clamp interlocks as a zig-zag with the
+upper canine running down over the lower lip. Front and back bites unchanged.
+
 ROUND 2 REFERENCES (Dec 7) and the rules taken from them
 - Real wolf proportions (dimensions.com gray wolf; Creative Bloq "how to draw a wolf"): body about 3 heads long, the
   legs about as long as the chest is deep (long thin legs, elbow at mid height), a deep narrow chest and a tucked
@@ -411,28 +423,28 @@ E_HEAD_PINNED = _w([   # round 3d: the longer side face with the ears laid back
     "..ddaaddddd..",
     "...ddd.......",
 ])
-E_HEAD_OPEN = _w([
+E_HEAD_OPEN = _w([   # more-teeth fix (Dec 13): same head and mouth outline, a ROW of teeth along each jaw (docstring)
     ".............",
     ".............",
     "...ddAa......",
     "..dAAAAAA....",
     "..daAAAeAAAA.",   # upper jaw raised and reaching
     ".daaaaaaaaaaN",
-    ".ddaaakkkwdN.",   # buck-teeth fix (Dec 13): the upper canine (col 9) set BACK from the nose, 2 rows long...
-    "..ddaadrrwk..",   # ...hanging into the red open mouth; the snout's front is dark lip, no tooth at the tip
-    "...dddkwNNk..",   # the lower canine (col 7) rising behind it, the gums dark
-    "....dddwddd..",   # lower jaw dropped, the canine's root
+    ".ddakwkwwkwN.",   # upper row from the dark gum: a premolar (5), the canine's 2 px root (7-8), a small incisor (10)
+    "..ddrrrwrrk..",   # the red mouth; the upper canine's point (7) hangs into it, the longest tooth
+    "...dwrwrwrk..",   # lower row rising: premolars (4, 6) and the lower canine's point (8), in front of the upper one
+    "....dddwwdd..",   # the dropped lower jaw, the lower canine's 2 px root (7-8)
 ])
-E_HEAD_CLAMP = _w([
+E_HEAD_CLAMP = _w([   # more-teeth fix (Dec 13): same outline, the two rows interlocking as a zig-zag
     ".............",
     ".............",
     "...ddAa......",
     "..dAAAAAA....",
     "..daAAAeAAAA.",
     ".daaaaaaaaaaN",
-    ".ddaaakkkwdN.",   # buck-teeth fix (Dec 13): ONE upper canine (col 9) set back under the muzzle's middle...
-    "..dddkkwNwdk.",   # ...hanging over the lower lip, ONE lower canine (col 7) up behind it, the gap dark;
-    "...ddddwdd...",   # nothing at the snout's tip (a tooth there read as a rodent's buck teeth)
+    ".ddakwkwwkwN.",   # upper row down: a premolar (5), the canine's 2 px root (7-8); the lower canine's point (10) up
+    "..ddwkkwkwwk.",   # lower row up between them: a premolar (4), the lower canine's 2 px root (9-10); gums dark
+    "...ddddwdd...",   # the upper canine (7) runs on down over the lower lip: the longest tooth
 ])
 E_TAIL_LEVEL = ["...aaA.", "..aad..", "aad....", "dD.....", ".......", "......."]
 E_TAIL_STREAM = ["..aaaA.", "aaadd..", "dD.....", ".......", ".......", "......."]

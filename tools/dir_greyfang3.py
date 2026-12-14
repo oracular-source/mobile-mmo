@@ -33,6 +33,18 @@ BUCK-TEETH FIX (Dec 13, owner: "kinda has buck teeth, almost like a rodent looki
   clamp's canines moved BACK from the nose tip to under the eye-to-nose middle (as the blight wolf's in dir_wolf3), the
   upper one hanging over the lower lip, the lower one rising behind it; the front of the snout is dark lip, no tooth.
 
+MORE-TEETH FIX (Dec 13, owner: one canine top and bottom reads like a rodent; "more teeth"). Research: wolf skull and
+dentition (a-z-animals "wolf teeth", Animal Diversity Web carnivore teeth / carnassial side views, the wolf mandible
+diagram), snarling-wolf profile photos (stock close-ups, how2drawanimals "wolf growling"), pixel wolves (OpenGameArt
+LPC wolf / pixel wolf / fenrir sprite, pixie.haus snarling wolves). Learned: a wolf has 42 teeth; in profile, front to
+back: small incisors, a gap, the big curved-back canine (the longest, upper and lower; the lower one sits IN FRONT of
+the upper), then a row of smaller pointed premolars (the carnassial a long blade); the rows meet like scissors, so a
+shut mouth is a zig-zag. Small pixel wolves show this as 1 px points alternating top and bottom with dark gaps (gums),
+the canines 2 px at the root and a row longer. Applied ONLY to the teeth: the side gape and clamp keep their exact head
+and mouth outline (owner: don't change the design); inside it the upper row hangs from a dark gum (premolar, canine,
+small incisor), the lower row rises (premolar, lower canine in front), the clamp interlocks as a zig-zag with the
+upper canine running down over the lower lip. Front and back bites unchanged.
+
 REFERENCES (round 3 quick check, Dec 11): searched "pixel wolf side view sprite" (LPC wolf, Elthen's and
 finalbossblues' wolf packs, sanctumpixel), "video game wolf bite animation" (LPC wolf, zivatar / pigrider wolf
 sheets), and grey wolf head-in-profile photos (worldatlas / PBS gray wolf pages, stock profile portraits). Taken:
@@ -170,21 +182,21 @@ HEAD_PINNED = [          # wind: ears laid flat back along the skull, mouth shut
     "AAAAddddd......",
 ]
 HEAD_OPEN = [            # smear: the jaws open as a V from the hinge under the eye; the upper jaw (nose, upper fangs)
-    "................",  # stays, the lower jaw drops; dark throat, tongue at the hinge, canines top and bottom
-    ".AA.AA..........",
+    "................",  # stays, the lower jaw drops; dark throat. More-teeth fix (Dec 13): same outline, a ROW of
+    ".AA.AA..........",  # teeth along each jaw (see the docstring)
     ".AddAdAA........",
     "wAAAAAAAAAA.....",
     "wwAAAAdmdAAAA...",
     "AAAAAAaddaAAAANN",
     "AAAAaaaaaaaaaaNN",
-    "AAAaAadNNNNwNNd.",  # buck-teeth fix (Dec 13): the upper canine (col 11) sits BACK under the eye-to-nose middle,
-    "AAAaAaaddrrwNNN.",  # 2 rows long; the jaw's tips are dark lip, no tooth at the front of the snout (= rodent)
-    "AAAaaaaaawdrNNN.",  # the lower canine (col 9) rising behind it off the lower lip line (the V), a dark gap between
-    "AAAAaaaaaaaddNd.",  # the lower jaw's tip: dark lip, no tooth
+    "AAAaAadwNwwNNwd.",  # upper row from the dark gum: a premolar (7), the canine's 2 px root (9-10), a small incisor (13)
+    "AAAaAaaddwrrrrN.",  # the upper canine's point (9), the longest tooth, into the red mouth
+    "AAAaaaaaawrwrNN.",  # lower row rising along the V: a premolar (9), the lower canine's point (11)
+    "AAAAaaaaaaawwNd.",  # the lower canine's 2 px root (11-12); the jaw's tip dark lip
     ".AAAaaaaaaaaaaa.",  # the dropped lower jaw
     "....ddddddddddd.",  # its dark underside
 ]
-HEAD_CLAMP = [           # hit: clamped shut on the face: the upper fangs down, the lower fangs up between them
+HEAD_CLAMP = [           # hit: clamped shut on the face. More-teeth fix (Dec 13): same outline, the rows interlocking
     "................",
     ".AA.AA..........",
     ".AddAdAA........",
@@ -192,9 +204,9 @@ HEAD_CLAMP = [           # hit: clamped shut on the face: the upper fangs down, 
     "wwAAAAdmdAdAA...",
     "AAAAAAaddaAAANN.",
     "AAAAaaaaaaaaaNN.",
-    "AAAaAaddddwddN..",  # buck-teeth fix (Dec 13): ONE upper canine (col 10) set back under the eye-to-nose middle...
-    "AAAAAaadwNwaak..",  # ...curving down over the lower lip, ONE lower canine (col 8) up behind it, the gap dark;
-    "AAAAaaaawaaaa...",  # the snout's front is lip and fur, no tooth at the tip (that read as a rodent)
+    "AAAaAadwNwwNwN..",  # upper row down: a premolar (7), the canine's 2 px root (9-10); the lower canine's point (12) up
+    "AAAAAawNNwNwwk..",  # lower row up between them: a premolar (6), the lower canine's root (11-12); gums dark
+    "AAAAaaaaawaaa...",  # the upper canine (9) runs on down over the lower lip: the longest tooth
     "AAAAddddddd.....",
 ]
 

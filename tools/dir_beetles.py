@@ -30,6 +30,23 @@ MODEL SHEET (fill pixels; outline from each part's own ring, stamped back to fro
 ROUND 2 (owner, Dec 13): NE/NW redrawn for both: the back of the head and the two pincers stick out past the far
 (up-right) end of the dome, steady in the walk (no feelers there: their twitch read as the pincers jittering);
 Ironshell NE loses its far-front leg spike (the 'spiky fringe' on top). Everything else as round 1.
+ROUND 3 (owner, Dec 13: "looks a lot better, looking sick"; OK'd changing the approved back walk/attack for this):
+- N (walking away): a little of the head (beetle 1 row, Ironshell 2) and the two jaws now show past the far end of the
+  dome (back_raw: the approved back legs and dome, unchanged, plus HEAD_N / JAW_N; no feeler tips any more). The back
+  pincer-snap reads on the jaws themselves: wind open, smear widest + lunge, hit snapped shut in one bar, rec closed.
+- NE/NW: jaws shorter (3 px; Ironshell 7 px, 2 thick at the root tapering to a pale tip) and rounder (up off the
+  head's front corner, then hooking in, a pixel of ground between the tips), the near jaw made as the far one
+  mirrored across the walk line (refl), the head a diamond centred on that line; one red eye on the head's near
+  (lower-right) corner beside the near jaw's root. Ironshell head wider (_diamond 2.2 x 4.2 steps).
+REFERENCES round 3 (owner rule: research before a 3rd pass; techniques only, our design kept): searched "stag beetle
+pixel art sprite top down", "pixel beetle sprite walking up back view" (OpenGameArt LPC beetle and 3/4 view beetle,
+itch.io top-down stag beetle; the pages' images could not be opened from here, so these are the common top-down sprite
+conventions those sheets follow): (1) seen from above-behind, the head and both mandibles stay visible past the
+shell, just foreshortened (shorter), never hidden; (2) the mandibles are one shape and its exact mirror about the
+body's axis, and on a diagonal the whole head + jaws unit is turned as one so it stays mirrored about the diagonal
+axis (not two separately drawn jaws); (3) on a diagonal only the near eye shows, at the head's near side next to the
+near jaw's base. At this size the 45-deg jaws must be solid staircases with a gap of ground between the tips: 1-px
+checkered or pale-edged rings read as a 'grid' or a handle (tried and dropped).
 Kept as they are: the side stand (REDO_SPR, v0.306 straight pincers) and the approved front/back walks (tools/ns_beetles.py
 S_FRAMES / N_FRAMES; the front/back attacks are rebuilt from the same parts and assert-equal to them at rest). New: the
 side walk's two steps (the live single 'step' replaced by A / B triplet steps on the stand's body), both diagonals,
@@ -37,8 +54,9 @@ every attack. Ironshell's idle (js/data/mob_idle.js, Art 2) is the same side dra
 still fits: same shell, head, feelers and legs.
 Anchors: side attack frames are E_EXTRA columns wider than the stand, anchored on the left like the stand; front
 attack frames have FRONT_PAD empty-ish rows under the stand's ground row (for the pincers in the lunge): anchor them
-FRONT_PAD rows lower; back attack frames have N_PAD rows on top (the lunge away + the pincer tips), feet on the bottom
-row as the stand. Diagonals are drawn on their own canvases (beetle SE 23 x 13 / NE 27 x 13, Ironshell SE 34 x 20 / NE 38 x 19, padded),
+FRONT_PAD rows lower; back frames (walk and attack) are taller than the old back walk (head and jaws on top), feet
+on the bottom row: anchor them by the feet; the back attack frames are 1 row taller than the back walk (lunge + open
+jaws). Diagonals are drawn on their own canvases (beetle SE 23 x 13 / NE 25 x 13, Ironshell SE 34 x 20 / NE 36 x 19, padded),
 feet on the bottom rows.
 Walk loop [stand, A, stand, B], 170 ms a beat; A and B = the two leg triplets. Attacks: wind (pincers open wide,
 head up), smear (lunge forward 1 px, pincers at their widest), hit (pincers clamped, tips crossed, head down into
@@ -168,21 +186,23 @@ B_NE_LEGS = [
     ('nb', [(8, 8), (8, 9), (7, 10)], [(8, 8), (9, 9), (9, 10)], [(8, 8), (7, 9), (6, 10)]),
 ]
 
-B_NE_HEAD = [   # the back of the head, behind the dome's front end (its lower-left part is covered by the dome)
-    "..QQ.",
-    ".QQqQ",
-    "qqQqq",
-    ".qqq.",
-]
-B_NE_PINCERS = (   # far one (upper-left jaw) and near one (lower-right jaw), tips 'h' pointing at each other
-    {(20, 2): 'Q', (21, 1): 'Q', (22, 1): 'h'},
-    {(20, 5): 'Q', (21, 4): 'Q', (22, 4): 'Q', (23, 3): 'h'},
-)
+def refl(px, s):
+    """Mirror pixels across the diagonal walk line x + y = s (the NE axis): (x, y) -> (s - y, s - x). Round 3: each
+    near jaw is the far jaw mirrored this way, so the two always match."""
+    return {(s - y, s - x): c for (x, y), c in px.items()}
+
+# Round 3 (owner, Dec 13: "too long", not symmetrical, wants an eye): the head is a small diamond centred ON the walk
+# line, the jaws are one short rounded hook mirrored across that line (tips meeting on it), the one red eye on the
+# head's near (lower-right) corner beside the near jaw's root. Local coords, walk line x + y = 8, placed by B_NE_AT.
+B_NE_HEAD3 = {(3, 3): 'Q', (2, 4): 'Q', (3, 4): 'Q', (4, 4): 'q', (1, 5): 'Q', (2, 5): 'q', (3, 5): 'q', (4, 5): 'q',
+              (5, 5): 'e', (2, 6): 'q', (3, 6): 'q', (4, 6): 'q', (3, 7): 'q'}
+B_NE_JAW = {(4, 3): 'Q', (4, 2): 'Q', (5, 1): 'h'}           # far jaw: up off the head's front, hooking in to the tip
+B_NE_AT = (14, -1)
 
 def beetle_ne(pose):
-    f = Frame(25, 13)
-    for pin in B_NE_PINCERS: f.part(pin, ring=False)
-    f.part(art(B_NE_HEAD, 15, 2))
+    f = Frame(23, 13); ox, oy = B_NE_AT
+    for pin in (B_NE_JAW, refl(B_NE_JAW, 8)): f.part(_sh(pin, ox, oy), ring=False)
+    f.part(_sh(B_NE_HEAD3, ox, oy))
     legs(f, [(n, *[[(x, y + 1) for x, y in path] for path in ps]) for n, *ps in B_NE_LEGS], pose)
     f.part(art(B_NE_SHELL, 2, 2))
     return f.rows()
@@ -244,27 +264,32 @@ I_NE_LEGS = [   # round 2: no far-front leg (it stuck up over the dome as a spik
      [(19, 12), (20, 13), (21, 14), (21, 15), (21, 16)], 1),
     ('nb', [(14, 14), (15, 15), (16, 16), (16, 17)], [(14, 14), (15, 15), (16, 15), (17, 16)], [(14, 14), (15, 15), (15, 16), (15, 17)], 1),
 ]
-I_NE_HEAD = [   # the back/top of the head, its lower-left part behind the dome's front end; lit along the top edge
-    "...QQQ..",
-    "..QQqqQ.",
-    ".QqqqqqQ",
-    "qqqqqqqq",
-    ".qqqqqq.",
-    "..qqqq..",
-]
-I_NE_PINCERS = (   # out of the head's front toward the up-right, open like a stag beetle's: grey outer edge, pale
-    # inner edge, the far jaw rising and the near jaw reaching out, both tips curling in toward each other
-    {(28, 4): 'Q', (29, 4): 'h', (29, 3): 'Q', (30, 3): 'h', (30, 2): 'Q', (31, 2): 'Q', (32, 1): 'H'},    # far jaw
-    {(30, 7): 'Q', (31, 7): 'Q', (31, 6): 'h', (32, 6): 'Q', (32, 5): 'h', (33, 5): 'Q', (33, 4): 'Q',
-     (33, 3): 'H'},                                                                                          # near jaw
-)
+def _diamond(cx, cy, A, B):
+    """A head seen turned 45 deg: an oval A steps along the walk line, B across it, centred on (cx, cy)."""
+    px = {}
+    for y in range(cy - 7, cy + 8):
+        for x in range(cx - 7, cx + 8):
+            u, v = (x - cx) - (y - cy), (x - cx) + (y - cy)
+            if (u / (2 * A)) ** 2 + (v / (2 * B)) ** 2 <= 1: px[(x, y)] = 'q'
+    return px
+
+# Round 3 (owner, Dec 13: head a little wider; jaws shorter, rounder, symmetrical; an eye): local coords, walk line
+# x + y = 12. The head is wider across the walk line than before (9 px vs 8), lit on its upper-left edge; the eye a
+# 2 px red mark on the near (lower-right) side right behind the near jaw's root; the jaws a 2 px thick rounded hook
+# (grey outside, pale inside, pale tip), the near one the far one mirrored.
+I_NE_HEAD3 = _diamond(6, 6, 2.2, 4.2)
+for (x, y) in list(I_NE_HEAD3):
+    if (x - 6) + (y - 6) <= -4 or (x, y) in ((4, 3), (5, 3), (3, 4), (4, 4)): I_NE_HEAD3[(x, y)] = 'Q'
+I_NE_HEAD3[(9, 6)] = 'e'; I_NE_HEAD3[(9, 7)] = 'e'
+I_NE_JAW = {(6, 2): 'Q', (7, 2): 'Q', (7, 1): 'Q', (8, 1): 'h', (8, 0): 'Q', (9, 0): 'Q', (9, 1): 'H'}
+I_NE_AT = (19, 1)
 
 def ironshell_ne(pose):
-    """Round 2 (owner, Dec 13): head and pincers out past the far end, steady in the walk; no feelers (they twitched
-    right next to the pincer tips and read as the pincers jittering)."""
-    f = Frame(36, 19)
-    f.part(art(I_NE_HEAD, 22, 4))
-    for pin in I_NE_PINCERS: f.part(pin, ring=False)
+    """Round 2: head and pincers out past the far end, steady in the walk; no feelers (they twitched right next to
+    the pincer tips and read as the pincers jittering). Round 3: wider head, short mirrored jaws, near eye."""
+    f = Frame(34, 19); ox, oy = I_NE_AT
+    f.part(_sh(I_NE_HEAD3, ox, oy))
+    for pin in (I_NE_JAW, refl(I_NE_JAW, 12)): f.part(_sh(pin, ox, oy), ring=False)
     legs(f, I_NE_LEGS, pose, foot2=True)
     f.part(art(I_NE_SHELL, 2, 3))
     return f.rows()
@@ -409,40 +434,59 @@ def front_frame(k, dy=0, mand='closed'):
             for (x, y) in stalk + tip: f.put(x, y + dy, 'Q')
     return f.rows()
 
-N_PAD = 2
-TIPS_N = {   # pincer tips poking past the front (top) of the dome from behind, left half (x, y, letter) in body
-    # coordinates (y may be negative: above the dome), mirrored about the beetle's middle
-    'beetle': {'closed': [], 'open': [(5, 1, 'Q'), (4, 0, 't')], 'wide': [(5, 1, 'Q'), (4, 0, 'Q'), (3, -1, 't')],
-               'clamp': [(7, 0, 'Q'), (8, -1, 'Q'), (9, -1, 't')]},
-    'ironshell': {'closed': [], 'open': [(9, 1, 'Q'), (8, 0, 'Q'), (8, -1, 't')],
-                  'wide': [(9, 1, 'Q'), (8, 0, 'Q'), (7, 0, 'Q'), (6, -1, 't')],
-                  'clamp': [(12, 0, 'Q'), (13, -1, 'Q'), (14, -1, 'Q'), (15, -1, 't')]},
+# BACK ('n'), round 3 (owner, Dec 13: "it doesn't make sense for the head to disappear from that angle"): the approved
+# back walk's legs and dome (ns_beetles B/I_LEGS_N, B/I_SHELL_N) with a little of the head showing past the far (top)
+# end of the dome and the two jaws past it, mirrored left/right about the body's middle. No feeler tips any more (the
+# head and jaws replace them; feelers twitching beside the jaws read as jitter, as on the diagonals). Head and jaws are
+# steady in the walk. Coordinates are body coords: y 0 = the dome's top row, so the head and jaws have negative y; the
+# frame is padded on top and trimmed to the common empty rows of its group (walk, or attack), feet on the bottom row.
+HEAD_N = {   # the head's top rows, behind the dome's far edge (its last row sits under the dome's outline): only
+    # a little shows (beetle 1 row, Ironshell 2), the jaws just past it
+    'beetle': (7, ["qQQQq", "qqqqq"]),
+    'ironshell': (11, [".QQQQQQQ.", "QqQQQQQqQ", "qqqqqqqqq"]),
 }
+JAW_N = {   # left jaw (x, y, letter), y up from the dome top; the right one is its mirror. 't' = the pale tip.
+    # closed: off the head's corner hooking in, tips a pixel apart; open/wide: swung out; clamp: snapped shut in a bar
+    'beetle': {'closed': [(7, -3, 'Q'), (8, -4, 't')],
+               'open': [(7, -3, 'Q'), (6, -4, 't')],
+               'wide': [(7, -3, 'Q'), (6, -3, 'Q'), (5, -4, 't')],
+               'clamp': [(7, -3, 'Q'), (8, -3, 'Q'), (9, -3, 't')]},
+    'ironshell': {'closed': [(11, -4, 'Q'), (12, -4, 'h'), (12, -5, 'Q'), (13, -5, 'Q'), (14, -5, 't')],
+                  'open': [(11, -4, 'Q'), (12, -4, 'h'), (10, -5, 'Q'), (11, -5, 't')],
+                  'wide': [(11, -4, 'Q'), (10, -4, 'Q'), (9, -5, 'Q'), (10, -5, 'h'), (9, -6, 't')],
+                  'clamp': [(11, -4, 'Q'), (12, -4, 'Q'), (13, -4, 'Q'), (14, -4, 'Q'), (15, -4, 't')]},
+}
+TOP_N = 9   # spare rows on top while building (trimmed after)
 
-def back_frame(k, up=0, tips='closed'):
-    P = N_PAD; by = P - up                       # the body's row offset; legs stay at P (planted)
-    if k == 'beetle':
-        W, H = NB.BW, NB.BH; f = Frame(W, H + P)
-        L = NB._legs(NB.B_LEGS_N, W, 'stand')
-        tp = _mand(TIPS_N[k][tips], 0, by, W - 1, 'h')
-        f.part(tp, ring=False)
-        f.part(_sh(L['front'], 0, P)); f.part(_sh(L['mid'], 0, P))
-        f.part(art(NB.B_SHELL_N, 3, 1 + by))
-        f.part(_sh(L['back'], 0, P))
-        if tips in ('closed', 'open'): f.put(5, by, 'Q'); f.put(13, by, 'Q')
-    else:
-        W, H = NB.IW, NB.IH; f = Frame(W, H + P)
-        L = NB._legs(NB.I_LEGS_N, W, 'stand', foot2=True)
-        f.part(_mand(TIPS_N[k][tips], 0, by, W - 1, 'H'), ring=False)
-        f.part(_sh(L['front'], 0, P)); f.part(_sh(L['mid'], 0, P))
-        f.part(art(NB.I_SHELL_N, 5, 1 + by))
-        f.part(_sh(L['back'], 0, P))
-        if tips in ('closed', 'open'):
-            for sgn, x in ((-1, 8), (1, 22)):
-                for q in ((x, by), (x + sgn, 1 + by), (x - sgn, 1 + by)):
-                    if f.g[q[1]][q[0]] == '.': f.put(q[0], q[1], 'k')
-                f.put(x, 1 + by, 'Q')
+def back_raw(k, pose='stand', up=0, jaw='closed'):
+    """One back frame before trimming: legs as the approved walk's pose (planted), the body (head, jaws, dome) moved
+    `up` rows for the lunge."""
+    big = k == 'ironshell'
+    W, H = (NB.IW, NB.IH) if big else (NB.BW, NB.BH)
+    legset, shell, sx = (NB.I_LEGS_N, NB.I_SHELL_N, 5) if big else (NB.B_LEGS_N, NB.B_SHELL_N, 3)
+    f = Frame(W, H + TOP_N); P = TOP_N; top = 1 + P - up          # top = the dome's top row in the frame
+    L = NB._legs(legset, W, pose, foot2=big)
+    hx, hrows = HEAD_N[k]
+    f.part(art(hrows, hx, top - len(hrows)))            # its last row under the dome's outline
+    f.part(_mand([(x, y, c) for x, y, c in JAW_N[k][jaw]], 0, top, W - 1, 'H' if big else 'h'), ring=False)
+    f.part(_sh(L['front'], 0, P)); f.part(_sh(L['mid'], 0, P))
+    f.part(art(shell, sx, top))
+    f.part(_sh(L['back'], 0, P))
     return f.rows()
+
+def trimmed(frames):
+    """Drop the empty rows on top that every frame of the group shares (so they keep one anchor: feet at the bottom)."""
+    n = min(next(i for i, r in enumerate(g) if set(r) != {'.'}) for g in frames)
+    return [g[n:] for g in frames]
+
+def back_walk(k):
+    st, a, b = trimmed([back_raw(k, p) for p in ('stand', 'A', 'B')])
+    return {'stand': st, 'A': a, 'B': b}
+
+def back_bites(k):
+    fr = trimmed([back_raw(k, 'stand', 0, 'open'), back_raw(k, 'stand', 1, 'wide'), back_raw(k, 'stand', 1, 'clamp'),
+                  back_raw(k, 'stand', 1, 'closed')])
+    return dict(zip(('wind', 'smear', 'hit', 'rec'), fr))
 
 # =====================================================================================================================
 # VIEWS and BITES
@@ -465,7 +509,7 @@ def walk_views(k):
     v['e'] = {'stand': st, 'walk': [st, side_frame(k, 'A'), st, side_frame(k, 'B')]}
     for d, fn in (('se', se_), ('ne', ne_)):
         st = fn('stand'); v[d] = {'stand': st, 'walk': [st, fn('A'), st, fn('B')]}
-    for d, fr in (('s', NB.S_FRAMES[k]), ('n', NB.N_FRAMES[k])):
+    for d, fr in (('s', NB.S_FRAMES[k]), ('n', back_walk(k))):
         v[d] = {'stand': fr['stand'], 'walk': [fr['stand'], fr['A'], fr['stand'], fr['B']]}
     return v
 
@@ -477,8 +521,7 @@ BITES = {k: {
           'hit': side_frame(k, 'push', 2, 'clamp', E_EXTRA), 'rec': side_frame(k, 'stand', 1, 'closed', E_EXTRA)},
     's': {'wind': front_frame(k, 0, 'open'), 'smear': front_frame(k, 1, 'wide'), 'hit': front_frame(k, 1, 'clamp'),
           'rec': front_frame(k, 1, 'closed')},
-    'n': {'wind': back_frame(k, 0, 'open'), 'smear': back_frame(k, 1, 'wide'), 'hit': back_frame(k, 1, 'clamp'),
-          'rec': back_frame(k, 1, 'closed')},
+    'n': back_bites(k),
 } for k in MOBS}
 
 def _mob_t(k):
