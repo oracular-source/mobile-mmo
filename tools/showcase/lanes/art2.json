@@ -39,6 +39,75 @@
    "answered": true
   },
   {
+   "version": "v0.459",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Draft: Town 1 layout",
+   "file": "v0.459-tb1-audit.png",
+   "title": "TB1: every Zone 1 building today",
+   "note": "Crops from the real game. Sheds / wrong size (orange): the bank (3x2 stone box), the wizard tower (small plain cone), the stable (horses spill out of the stalls), the well (as big as a house). Reading fine: forge, townhouse, gem stall, Marrow's wagon, gatehouse, graveyard bell tower, tombs and shack (the chapel is a ruin on purpose).",
+   "ask": [
+    "Agree with the list? Anything else you think reads as a shed?"
+   ]
+  },
+  {
+   "version": "v0.459",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Draft: Town 1 layout",
+   "file": "v0.459-tb1-sizes.png",
+   "title": "TB1: new sizes vs today, next to a hero",
+   "note": "Grey = today, orange = target, real pixels x3. Bank 48x50 -> 80x72 (columns, steps, gold sign). Tower 36x80 -> 40x128: still narrow and round, twice as tall, balcony and banners for grandeur; solid only at its round base so you walk far behind it. Stable 80 -> 112 wide: 3 stalls sized to the 35 px horses, heads out over the doors facing south. Well 30 -> 16 wide. Forge +1 tile for an anvil yard.",
+   "ask": [
+    "Sizes OK, or the bank/tower even bigger?",
+    "Stable horses with heads out over the stall doors, facing you: yes?"
+   ]
+  },
+  {
+   "version": "v0.459",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Draft: Town 1 layout",
+   "file": "v0.459-tb1-take-a.png",
+   "title": "Take A: same ring, right sizes",
+   "note": "Least change: today's wall and spots, every building resized where it stands. Tight: the bigger bank and stable squeeze the paddock and the square."
+  },
+  {
+   "version": "v0.459",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Draft: Town 1 layout",
+   "file": "v0.459-tb1-take-b.png",
+   "title": "Take B: main street",
+   "note": "Taller town. The gate opens onto a street down to the square: gem stall and smith on the left, bank on the right, the tower at the far end in its own garden, stable beside it, paddock across."
+  },
+  {
+   "version": "v0.459",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Draft: Town 1 layout",
+   "file": "v0.459-tb1-take-c.png",
+   "title": "Take C: bigger town, two quarters",
+   "note": "Wall pushed out about 4 tiles. North: a bigger market square (bank on it, two houses so it feels lived in). An inner hedge with an arch leads to the wizard's grounds: tower in a walled garden, orb at the arch, stable and paddock beside. Longest walk grows from ~14 s to ~18 s."
+  },
+  {
+   "version": "v0.459",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Draft: Town 1 layout",
+   "title": "Layout pick",
+   "for": [
+    "v0.459-tb1-take-a.png",
+    "v0.459-tb1-take-b.png",
+    "v0.459-tb1-take-c.png"
+   ],
+   "ask": [
+    "Which take: A, B, C, or a mix? (My lean: C. A bank that looks important and a tower with grandeur need room the ring doesn't have; the extra 4 s of walking is small for a town you pass through.)",
+    "In any take, move Marrow's wagon beside the bank so the tour is a clean loop (west: gems, smith; east: bank, Marrow; south: tower, stable) instead of crossing the square twice?",
+    "Want more houses or yards (washing line, chickens, a garden plot) so it feels like people live here, or keep it to the shops?"
+   ]
+  },
+  {
    "version": "v0.452",
    "date": "2026-12-14",
    "lane": "art2",
@@ -241,120 +310,6 @@
    "note": "Before: the live flame floated above the hearth's opening, on the bare stonework. After: an arched firebox you look into (soot at the back, glow on the inside, a bed of coals), the flame down on the coals, a lit stone sill in front. Enlarged x2.",
    "ask": [
     "Forge fire reads as inside the hearth now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.404",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Draft: app icon 3",
-   "file": "draft-icon-R3a.png",
-   "title": "Icon R3a: full hood, eye inside",
-   "note": "Your A3 eye inside Malrec's whole hood (pointed gold tip, gold-trimmed edges, folds in the fabric), no lantern; hood only, gold collar line at the bottom.",
-   "answered": true,
-   "ask": null
-  },
-  {
-   "version": "v0.404",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Draft: app icon 3",
-   "file": "draft-icon-R3b.png",
-   "title": "Icon R3b: hood + collar + robe",
-   "note": "Same hood and eye, pulled back a little to show his gold collar and the top of the crimson robe with the ember clasp.",
-   "answered": true,
-   "ask": null
-  },
-  {
-   "version": "v0.404",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Draft: app icon 3",
-   "file": "draft-icon-R3c.png",
-   "title": "Icon R3c: hood tilted, eye glaring down",
-   "note": "The hood tips a little and the eye glares down at you.",
-   "answered": true,
-   "ask": null
-  },
-  {
-   "version": "v0.404",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Draft: app icon 3",
-   "file": "draft-icon-r3-48px.png",
-   "title": "R3a, R3b, R3c at real phone size (48 px)",
-   "note": "Left to right: R3a, R3b, R3c. Honest note: hood-only framings (R3a, R3c) start to look like the 'eye in a triangle' symbol; R3b's robe keeps it reading as a person.",
-   "ask": [
-    "Which one: R3a, R3b or R3c?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.403",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Playthrough fixes",
-   "file": "v0.403-coffin-nocandle.png",
-   "title": "Crypt coffin: candle gone (before | after)",
-   "note": "Your call: candle off. The coffin by the dead robber (bottom left) is now wooden with its lid pried ajar: he died opening it.",
-   "answered": null,
-   "ask": null
-  },
-  {
-   "version": "v0.403",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Draft: app icon 2",
-   "file": "draft-icon-A1.png",
-   "title": "Icon A1: take A, veinier",
-   "note": "Your pick A with thicker, branching red veins creeping in from the edges and a bloodshot rim; red iris kept.",
-   "answered": true,
-   "ask": null
-  },
-  {
-   "version": "v0.403",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Draft: app icon 2",
-   "file": "draft-icon-A2.png",
-   "title": "Icon A2: Malrec as he is in the game",
-   "note": "His real in-game look (hood, the one eye, gold trim, crimson front) with the floating lantern beside him; veiny red eye.",
-   "answered": true,
-   "ask": null
-  },
-  {
-   "version": "v0.403",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Draft: app icon 2",
-   "file": "draft-icon-A3.png",
-   "title": "Icon A3: the eye up close",
-   "note": "Just the veiny eye filling the icon, the hood's gold edge framing it from above. Biggest and clearest at small size.",
-   "answered": true,
-   "ask": null
-  },
-  {
-   "version": "v0.403",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Draft: app icon 2",
-   "file": "draft-icon-A4.png",
-   "title": "Icon A4: the eye leaving the hood",
-   "note": "The finale moment: the eye floats up out of the hood with veins trailing down into it.",
-   "answered": true,
-   "ask": null
-  },
-  {
-   "version": "v0.403",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Draft: app icon 2",
-   "file": "draft-icon-r2-48px.png",
-   "title": "A1–A4 at real phone size (48 px)",
-   "note": "Left to right: A1, A2, A3, A4.",
-   "ask": [
-    "Which one: A1, A2, A3 or A4 (or mix: e.g. A3's eye in A1's hood)?"
    ],
    "answered": true
   }

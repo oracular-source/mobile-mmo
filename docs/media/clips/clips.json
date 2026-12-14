@@ -12954,5 +12954,74 @@
   "note": "Owner's notes on v0.457: glade bigger and more open, pond about twice the size with jumping fish, frogs and fireflies; wide gaps in the tree line; the big beetles cut to four with open grass to roam. Real game screenshot, monsters hidden.",
   "answered": null,
   "ask": null
+ },
+ {
+  "version": "v0.459",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Draft: Town 1 layout",
+  "file": "v0.459-tb1-audit.png",
+  "title": "TB1: every Zone 1 building today",
+  "note": "Crops from the real game. Sheds / wrong size (orange): the bank (3x2 stone box), the wizard tower (small plain cone), the stable (horses spill out of the stalls), the well (as big as a house). Reading fine: forge, townhouse, gem stall, Marrow's wagon, gatehouse, graveyard bell tower, tombs and shack (the chapel is a ruin on purpose).",
+  "ask": [
+   "Agree with the list? Anything else you think reads as a shed?"
+  ]
+ },
+ {
+  "version": "v0.459",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Draft: Town 1 layout",
+  "file": "v0.459-tb1-sizes.png",
+  "title": "TB1: new sizes vs today, next to a hero",
+  "note": "Grey = today, orange = target, real pixels x3. Bank 48x50 -> 80x72 (columns, steps, gold sign). Tower 36x80 -> 40x128: still narrow and round, twice as tall, balcony and banners for grandeur; solid only at its round base so you walk far behind it. Stable 80 -> 112 wide: 3 stalls sized to the 35 px horses, heads out over the doors facing south. Well 30 -> 16 wide. Forge +1 tile for an anvil yard.",
+  "ask": [
+   "Sizes OK, or the bank/tower even bigger?",
+   "Stable horses with heads out over the stall doors, facing you: yes?"
+  ]
+ },
+ {
+  "version": "v0.459",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Draft: Town 1 layout",
+  "file": "v0.459-tb1-take-a.png",
+  "title": "Take A: same ring, right sizes",
+  "note": "Least change: today's wall and spots, every building resized where it stands. Tight: the bigger bank and stable squeeze the paddock and the square."
+ },
+ {
+  "version": "v0.459",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Draft: Town 1 layout",
+  "file": "v0.459-tb1-take-b.png",
+  "title": "Take B: main street",
+  "note": "Taller town. The gate opens onto a street down to the square: gem stall and smith on the left, bank on the right, the tower at the far end in its own garden, stable beside it, paddock across."
+ },
+ {
+  "version": "v0.459",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Draft: Town 1 layout",
+  "file": "v0.459-tb1-take-c.png",
+  "title": "Take C: bigger town, two quarters",
+  "note": "Wall pushed out about 4 tiles. North: a bigger market square (bank on it, two houses so it feels lived in). An inner hedge with an arch leads to the wizard's grounds: tower in a walled garden, orb at the arch, stable and paddock beside. Longest walk grows from ~14 s to ~18 s."
+ },
+ {
+  "version": "v0.459",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Draft: Town 1 layout",
+  "title": "Layout pick",
+  "for": [
+   "v0.459-tb1-take-a.png",
+   "v0.459-tb1-take-b.png",
+   "v0.459-tb1-take-c.png"
+  ],
+  "ask": [
+   "Which take: A, B, C, or a mix? (My lean: C. A bank that looks important and a tower with grandeur need room the ring doesn't have; the extra 4 s of walking is small for a town you pass through.)",
+   "In any take, move Marrow's wagon beside the bank so the tour is a clean loop (west: gems, smith; east: bank, Marrow; south: tower, stable) instead of crossing the square twice?",
+   "Want more houses or yards (washing line, chickens, a garden plot) so it feels like people live here, or keep it to the shops?"
+  ]
  }
 ]
