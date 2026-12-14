@@ -1,0 +1,80 @@
+"""Films a scene from the real game WITH its real sounds, for the Sound lane showcase (owner, Dec 14: "makes it so much
+easier for me rather than running around"). Run from the repo root: python3 tools/showcase/film_sound.py <scene> [<scene>...]
+or `all`. Writes docs/media/clips/v<ver>-snd-<scene>.mp4 (H.264 + AAC, plays with sound on a phone).
+How: the game loop is paused and stepped by hand at 30 fps (like film.py), every ambience sound the game plays is logged
+with the frame it happened on (ambPlay is swapped for a logger), and afterwards the same sounds are rendered offline at
+those moments with the same levels, pans and distance muffling, plus the game's own master boost and the Ambience slider
+at its default (70). So what you hear is what the game plays, in sync with what you see."""
+import asyncio,base64,sys,os,re,subprocess,struct,wave,io
+from playwright.async_api import async_playwright
+from PIL import Image
+ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+VER=re.search(r'Prototype v(0\.\d+)',open(ROOT+'/index.html').read()).group(1)
+OUT=ROOT+'/docs/media/clips'
+# zone, frames, box (game px w,h), setup JS (G=__game, P=player, A=curArea(), W: focus {x,y}, step(i) per frame)
+SC={
+'dendrip':('tunnel',180,(84,56),'''G.mobs.forEach(o=>o.dead=true);const sp=A.waterSpots;const w=sp.reduce((b,q)=>q.x>b.x?q:b,sp[0]);let lx=w.x+12;while(blocked(lx,w.y+4)||A.slow[Math.floor((w.y+4)/T)*A.w+Math.floor(lx/T)])lx+=4;P.x=lx+10;P.y=w.y+6;W.focus={x:w.x+4,y:w.y-4};
+  W.step=i=>{if(i===10||i===70||i===125){A.ripT=0}};'''),
+'dirt':('tunnel',120,(70,48),'''let best=null;for(let ty=2;ty<A.h-2;ty++)for(let tx=2;tx<A.w-2;tx++){const x=tx*T+8,y=ty*T+4;if(!blocked(x,y)&&A.rows[ty-1][tx]==='E'&&!blocked(x,y+T)&&!blocked(x+T,y)&&!blocked(x-T,y)&&!blocked(x+30,y+22)){const d=Math.hypot(x-P.x,y-P.y);if(!best||d<best.d)best={x,y,d}}}
+  G.mobs.forEach(o=>o.dead=true);P.x=best.x+22;P.y=best.y+22;W.focus={x:best.x+6,y:best.y-4};A.ripT=99;
+  W.step=i=>{if(i===12||i===70){A.dirt.push({x:best.x+(i>20?6:-4),y:best.y,t:-0.45,big:i>20})}A.dirtT=99;A.ripT=99};'''),
+'flood':('d1',180,(96,60),'''G.mobs.forEach(o=>o.dead=true);const sp=A.waterSpots;const w=sp[Math.floor(sp.length/2)];P.x=w.x;P.y=w.y+34;W.focus={x:w.x,y:w.y+6};W.step=i=>{if(i%45===8)A.ripT=0};'''),
+'sparks':('town',150,(72,52),'''const o=A.objs.find(o=>o.kind==='campfire');const fx=o.x*T+o.w*T/2;P.x=fx+28;P.y=o.y*T+26;W.focus={x:fx,y:o.y*T+2};
+  W.step=i=>{if(i===15||i===95||i===150)A.flames.forEach(f=>{if(f.camp)f.spT=0})};'''),
+'deer':('wolf',75,(110,70),'''G.mobs.forEach(o=>o.dead=true);const c=A.crit.find(c=>c.kind==='deer');c.st='sit';c.x=c.hx;c.y=c.hy;P.x=c.x-62;P.y=c.y+2;W.focus={x:c.x-16,y:c.y-6};
+  W.step=i=>{if(i===15){P.x=c.x-48}};'''),
+'horses':('town',80,(90,56),'''const c=A.crit.filter(c=>c.kind==='horse')[0];P.x=c.x;P.y=c.y+70;W.focus={x:c.x,y:c.y-8};
+  W.step=i=>{if(i===5){c.pose='stand';c.ns='';c.vx=-9;c.vy=0;c.dir=-1;c.walk=2.6;c.hop=99}};'''),
+'king':('crypt',120,(80,56),'''const m=G.mobs.find(m=>m.def.boss&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});m.state='idle';P.x=m.x+46;P.y=m.y+20;W.focus={x:m.x+14,y:m.y-12};W.king=m;
+  const I=MOB_IDLE_IMG[m.def.img],ph=((m.hx||0)*0.37+(m.hy||0)*0.61)%I.len;time+=((1.2-(time+ph)%I.len)+I.len*2)%I.len; // start just before the head comes off'''),
+'splash':('cross',90,(100,64),'''let best=null;for(let ty=2;ty<A.h-2&&!best;ty++)for(let tx=2;tx<A.w-2;tx++){if(A.rows[ty][tx]==='~'&&A.rows[ty][tx-1]==='~'&&A.rows[ty][tx-4]!=='~'&&!blocked(tx*T-56,ty*T+8)){best={x:tx*T,y:ty*T+8};break}}
+  P.x=best.x-50;P.y=best.y;W.focus={x:best.x-14,y:best.y-6};W.step=i=>{if(i>=10&&i<60){P.x+=0.9;P.dir=1;P.moving=1}};'''),
+'orb':('town',75,(64,52),'''const e=A.folk.find(e=>e.folk==='wizard');AMB_FOLK.wizard[0].p=1;P.x=e.x+26;P.y=e.y+6;W.focus={x:e.x,y:e.y-14};'''),
+}
+async def film(pg,scene):
+  zone,n,box,setup=SC[scene]
+  await pg.evaluate("z=>{__game.enterZone(z)}",zone);await pg.wait_for_timeout(1200)
+  js='''async()=>{const G=__game,P=G.player,A=curArea(),W={};areaCritters(A);simState.busy=true;sfxOn=()=>true;audioWake();
+    for(const k in AMB_CRITTER)AMB_CRITTER[k].max=99; // the live caps count real seconds; filming steps faster than that
+    '''+setup+'''
+    const LOG=[];let FR=0;const real=ambPlay;const T0=actx.currentTime+1;Object.defineProperty(actx,'currentTime',{configurable:true,get:()=>T0+FR/30}); // scenery sounds keep game time, not real time
+    ambPlay=function(ctx,nb,rv,out,name,t,vol,pan,far,pitch){if(ctx===actx){LOG.push({f:FR,d:Math.max(0,t-ctx.currentTime),name,vol,pan,far,pitch});return 0.5}return real.apply(this,arguments)};
+    const cv=document.querySelector('canvas'),[bw,bh]=['''+str(box[0])+''','''+str(box[1])+'''],tmp=document.createElement('canvas'),out=[],dt=1/30;
+    for(let j=0;j<8;j++){FR=-1;time+=dt;update(dt)}LOG.length=0;
+    for(let i=0;i<'''+str(n)+''';i++){FR=i;P.hp=P.maxhp;if(W.step)W.step(i);if(W.king){W.king.state='idle';W.king.threat=null}time+=dt;update(dt);render();
+      const sx=Math.round((W.focus.x-bw/2-camX)*S),sy=Math.round((W.focus.y-bh/2-camY)*S);tmp.width=bw*S;tmp.height=bh*S;
+      const g=tmp.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(cv,sx,sy,bw*S,bh*S,0,0,bw*S,bh*S);out.push(tmp.toDataURL())}
+    ambPlay=real;delete actx.currentTime;
+    const dur='''+str(n)+'''/30+1.2,oc=new OfflineAudioContext(2,Math.ceil(44100*dur),44100),b=sfxBuild(oc);
+    LOG.forEach(e=>real(oc,b.nb,b.rv,b.m,e.name,0.05+e.f/30+e.d,e.vol,e.pan,e.far,e.pitch));
+    const buf=await oc.startRendering(),k=(typeof SFX_MASTER!=='undefined'?SFX_MASTER:1)*0.7; // the live boost and the Ambience slider's default
+    const L=buf.getChannelData(0),R=buf.getChannelData(1),pcm=new Int16Array(L.length*2);
+    for(let i=0;i<L.length;i++){const l=Math.tanh(L[i]*k),r=Math.tanh(R[i]*k);pcm[2*i]=l*32767;pcm[2*i+1]=r*32767} // tanh ~ the live limiter
+    let s='';const u=new Uint8Array(pcm.buffer);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));
+    return {dbg:JSON.stringify({k:ambNow&&ambNow.key,w:ambNow&&ambNow.wait,st:actx.state,nx:ambNow&&ambNow.next,ct:actx.currentTime}),frames:out,pcm:btoa(s),S:S,log:LOG.map(e=>e.f+':'+e.name)}}'''
+  r=await pg.evaluate(js)
+  d='/tmp/fs_'+scene;os.makedirs(d,exist_ok=True)
+  m=max(1,round(4/r['S']))
+  for i,f in enumerate(r['frames']):
+    im=Image.open(io.BytesIO(base64.b64decode(f.split(',')[1]))).convert('RGB');im=im.resize((im.width*m,im.height*m),Image.NEAREST);im.save(f'{d}/{i:04d}.png')
+  with wave.open(d+'/a.wav','wb') as w:
+    w.setnchannels(2);w.setsampwidth(2);w.setframerate(44100);w.writeframes(base64.b64decode(r['pcm']))
+  dst=f'{OUT}/v{VER}-snd-{scene}.mp4'
+  subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate','30','-i',d+'/%04d.png','-i',d+'/a.wav','-c:v','libx264','-preset','veryfast','-crf','16',
+    '-pix_fmt','yuv420p','-vf','pad=ceil(iw/2)*2:ceil(ih/2)*2','-c:a','aac','-b:a','128k','-shortest','-movflags','+faststart',dst],check=True)
+  print(scene,len(r['frames']),'frames; sounds:',' '.join(r['log'])[:400])
+async def main(scenes):
+  async with async_playwright() as p:
+    b=await p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+    pg=await b.new_page(viewport={'width':390,'height':844})
+    errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    await pg.goto('file://'+ROOT+'/index.html?debug&film&level=20')
+    await pg.wait_for_timeout(1500)
+    try: await pg.click('text=Play',timeout=2000)
+    except Exception: pass
+    await pg.wait_for_timeout(1500)
+    for s in scenes:
+      try: await film(pg,s)
+      except Exception as e: print('FAIL',s,str(e)[:300])
+    print('errors',errs[:5]);await b.close()
+asyncio.run(main(list(SC) if sys.argv[1:]==['all'] else sys.argv[1:]))

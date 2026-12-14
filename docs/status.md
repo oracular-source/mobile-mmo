@@ -22,6 +22,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 ## Last shipped (Nov 28–30)
 - v0.433 Art 1: idles back on the 8-direction animals, idles carry over strolls (King keeps his head up), Gnawbone bite eye (ID1, W5b)
 - v0.432 Art 2: roofs you pass behind (19 building/prop kinds sorted with characters, fade when you're behind) (RF1)
+- v0.433 Sound: love pass 1 clips with real sound on the Sound showcase (tools/showcase/film_sound.py); cave fish swirl at most every 5 s; wall dirt easier to see
 - v0.430 Sound: love pass 1, every sound on what you see (drips land with the drops, wall dirt, campfire sparks, deer/horse hooves, splashes, King's head pop, moths everywhere, whispers from cultists; cut random owl, woodpecker, raven, crypt drips, wolf eyes; ghostly fallen bell)
 - Desk Dec 14: Dungeon 1 route decided (the cistern: 2 drowned-dead packs between the Prior and the Bellringer) → Art 2 PT4(2); no game change
 - v0.428 Art 1: boar, rats, Gnawbone, beetles in 8 directions; Old Scar's rend faces you (W5)

@@ -31,6 +31,29 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(max-width:600px){.pair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
+<div class="band" id="lp1">
+<p class="tag">Sound chat · love pass 1 · Dec 14 · <b>in the game now (v0.430)</b></p>
+<h1>Sounds on what you see</h1>
+<p>Real game clips with the real sounds, in sync: each sound plays the moment you see it happen, from where it happens, louder when you're closer. <b>Tap play, sound on.</b> Levels are the game's (Ambience slider at its default), so quiet ones are meant to be quiet.</p>
+<div class="clips"><figure class="clip"><video src="docs/media/clips/v0.430-snd-dendrip.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>Drips land with the drops</b> Gnawbone's den pool, Rat Tunnel. Watch for a drop falling from the roof: the drip lands with its ring.</figcaption></figure><figure class="clip"><video src="docs/media/clips/v0.430-snd-flood.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>Dungeon 1 flood drips</b> The flood now gets drops and rings too, each with its drip. Laps come from the water you're near.</figcaption></figure><figure class="clip"><video src="docs/media/clips/v0.430-snd-dirt.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>Dirt off the tunnel wall</b> A trickle of crumbs off the wall face (first), then a clod (second), each heard as it lands.</figcaption></figure><figure class="clip"><video src="docs/media/clips/v0.430-snd-sparks.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>Campfire sparks</b> Sparks jump up with the big pop; the steady crackle stays underneath. The smith's anvil and the banker's coin in the background.</figcaption></figure><figure class="clip"><video src="docs/media/clips/v0.430-snd-deer.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>Deer hooves</b> Walk up and she bolts: leaves as she goes, a hoof on each bound until she's in the trees.</figcaption></figure><figure class="clip"><video src="docs/media/clips/v0.430-snd-horses.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>Horse clops</b> One of the wizard's horses ambles; a soft clop on its steps.</figcaption></figure><figure class="clip"><video src="docs/media/clips/v0.430-snd-king.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>Skeleton King's head</b> He lifts his skull off (bony knock), holds it, sets it back (clack).</figcaption></figure><figure class="clip"><video src="docs/media/clips/v0.430-snd-splash.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>Stepping into water</b> Walk into the crossroads creek: one splash as you step in (no sloshing after, as you asked).</figcaption></figure><figure class="clip"><video src="docs/media/clips/v0.430-snd-orb.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>Wizard's orb (very faint)</b> Turn the volume up a bit: a tiny twinkle as a spark leaves the orb. In the game it plays on about a third of the sparks.</figcaption></figure></div>
+<h2>Sound only (nothing to film)</h2>
+<div class="board" id="lp1b"><button data-snd="amb_ch_bell">Chapel fallen bell<small>ghostly hum, nothing strikes it</small></button><button data-snd="tree_rustle">Wolfwood leaves<small>rustle in the trees</small></button><button data-snd="amb_chirp">Wolfwood birds<small>tweets from the trees</small></button><button data-snd="crit_buzz">Moth<small>faint buzz, now everywhere</small></button><button data-snd="amb_d2_whisper">Cult whispers<small>from the nearest cultist</small></button><button data-snd="fish_swirl">Cave fish<small>swirl when it darts (once per 5 s per fish)</small></button><button data-snd="crit_plop">Frog lands<small>a little splash, not a bloop</small></button><button data-snd="crit_hoof">One deer hoof<small></small></button></div>
+<div class="ask"><b>Questions</b><ol>
+<li>Drips, dirt, sparks: does each one feel tied to what you see?</li>
+<li>Splash: right weight for stepping in, or too big or small?</li>
+<li>King's head: do the knock and clack fit a skull?</li>
+<li>Fallen bell: ghostly enough, too faint, or too much?</li>
+<li>Crypt: keep the bouncing pebble (no visible source) or cut it?</li>
+</ol></div>
+</div>
+<style>.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:14px 0}
+.clip{margin:0;background:var(--panel);border:2px solid var(--edge);border-radius:6px;padding:8px}
+.clip video{width:100%;image-rendering:pixelated;display:block;border-radius:3px;background:#000}
+.clip figcaption{font-size:14px;color:var(--dim);margin-top:6px}.clip figcaption b{display:block;color:var(--ink);font-family:'Pixelify Sans',Inter,sans-serif;font-size:17px}</style>
+<script>document.addEventListener('click',async e=>{const b=e.target.closest('#lp1b button');if(!b)return;
+  for(let i=0;i<60&&typeof ambOne!=='function';i++)await new Promise(r=>setTimeout(r,50));if(typeof ambOne!=='function')return;
+  audioWake();for(let i=0;i<10&&actx.state!=='running';i++)await new Promise(r=>setTimeout(r,50));
+  b.classList.add('on');ambOne(b.dataset.snd);setTimeout(()=>b.classList.remove('on'),1500)});</script>
 <div class="band" id="amb">
 <p class="tag">Sound chat · ambience round 3 · Dec 13 night · <b>in the game now</b></p>
 <p><b>Your notes, done:</b> all sound louder (about twice as loud, with a limiter so nothing distorts); fire rebuilt so it crackles like a real campfire; bats squeakier; the chapel's fallen bell is now a dull cracked toll; fish jump out of the chapel pond with the splash; the dog redrawn bigger and golden, lying down, head rising when it wakes. Cut: signpost creak, branch groan, soil shifting, ash-circle embers, the chapel cult chant.</p>

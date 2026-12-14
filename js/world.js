@@ -946,7 +946,7 @@ function updateAreaCritters(A,dt){
       else if(c.st==='slink'){c.x+=c.away*22*dt;c.y-=10*dt;if(c.t>0.9){c.st='gone';c.t=0}}
       else if(c.st==='gone'&&c.t>14&&home>140){c.st='sit';c.x=c.hx;c.y=c.hy;c.t=0}}
     else if(c.kind==='cavefish'){if(c.a===undefined){c.a=Math.random()*6.28;c.rx=vr(16,30);c.ry=vr(5,9);c.sp=vr(0.25,0.4)*(Math.random()<0.5?1:-1);c.dart=0}
-      if(c.dart>0)c.dart-=dt;else if(d<30&&player.dead<=0&&Math.random()<dt*3){c.dart=0.6;ambCrit('fish_swirl',c)}
+      if(c.dart>0)c.dart-=dt;else if(d<30&&player.dead<=0&&Math.random()<dt*3){c.dart=0.6;if(time-(c.swT||-99)>5){c.swT=time;ambCrit('fish_swirl',c)}} // the swirl at most every 5 s a fish, or standing by the pool it never stops
       c.a+=c.sp*dt*(c.dart>0?5:1);const nx=c.hx+Math.cos(c.a)*c.rx,ny=c.hy+Math.sin(c.a)*c.ry;
       if(!A.wetV||A.wetV(nx,ny)>0.12){c.x=nx;c.y=ny}else c.sp=-c.sp} // turn back before the bank
     else if(c.kind==='bat'){if(d<130&&player.dead<=0){c.sq=(c.sq==null?vr(1,6):c.sq)-dt;if(c.sq<=0){c.sq=vr(3,9);ambCrit('bat',{x:c.hx,y:c.hy})}}} // bats chitter round their belfry (Dec 13)
@@ -985,7 +985,7 @@ function updateAreaCritters(A,dt){
   // Dirt off the tunnel walls (owner, Dec 14: trickles and clods come from something you see): now and then a few crumbs, or
   // a clod, drop off a wall face in view and land in a little puff, with its sound as it lands.
   if(A.tint==='earth'){A.dirtT-=dt;if(A.dirtT<=0){A.dirtT=vr(9,22);const c0=Math.floor(camX/T),r0=Math.floor(camY/T),opts=[];
-      for(let ty=r0+1;ty<=r0+Math.ceil(VH/T);ty++)for(let tx=c0;tx<=c0+Math.ceil(VW/T);tx++){const x=tx*T+8,y=ty*T+4;if(!blocked(x,y)&&blocked(x,y-T))opts.push({x:x+vr(-5,5),y:y})}
+      for(let ty=r0+1;ty<=r0+Math.ceil(VH/T);ty++)for(let tx=c0;tx<=c0+Math.ceil(VW/T);tx++){const x=tx*T+8,y=ty*T+4,up=A.rows[ty-1]&&A.rows[ty-1][tx];if(!blocked(x,y)&&(up==='E'||up==='h'))opts.push({x:x+vr(-5,5),y:y})}
       if(opts.length){const o=opts[Math.floor(Math.random()*opts.length)];A.dirt.push({x:o.x,y:o.y,t:-0.45,big:Math.random()<0.3})}}
     A.dirt.forEach(q=>{const was=q.t;q.t+=dt;if(was<0&&q.t>=0)ambCrit(q.big?'dirt_clod':'dirt_trickle',q)});A.dirt=A.dirt.filter(q=>q.t<0.5)}
   // Campfire sparks (owner, Dec 14): every few seconds the fire throws a few sparks up, and the big pop is heard with them.
@@ -1022,8 +1022,8 @@ function drawAreaCritters(A,layer){
       f(x-1,y,3,1,'#120e16');if(up){f(x-3,y-1,2,1,'#120e16');f(x+2,y-1,2,1,'#120e16')}else{f(x-3,y+1,2,1,'#120e16');f(x+2,y+1,2,1,'#120e16')}}});
   A.smoke.forEach(p=>{lx.globalAlpha=0.55*(1-p.t/3.2);f(p.x,p.y,p.t>1.2?3:2,2,'#8a8590');lx.globalAlpha=1});
   // Dirt off the tunnel wall (Dec 14): crumbs (or one clod) falling from the wall face, then a small puff where they land.
-  (A.dirt||[]).forEach(q=>{if(q.t<0){const h=-q.t*60;if(q.big)f(q.x-1,q.y+12-h,2,2,'#9a8262');else for(let i=0;i<3;i++)f(q.x+i-1,q.y+12-h-i*3,1,1,i%2?'#a89070':'#8a7458')}
-    else{const k=q.t/0.5;lx.globalAlpha=0.6*(1-k);f(q.x-2-k*3,q.y+11,1,1,'#7a6a56');f(q.x+1+k*3,q.y+11,1,1,'#7a6a56');if(q.big)f(q.x,q.y+10-k*2,1,1,'#8a7a64');lx.globalAlpha=1}});
+  (A.dirt||[]).forEach(q=>{if(q.t<0){const h=-q.t*60;if(q.big){f(q.x-1,q.y+11-h,3,2,'#b09878');f(q.x,q.y+13-h,1,1,'#8a7458')}else for(let i=0;i<5;i++){const yy=q.y+12-h-i*4;if(yy<q.y+12)f(q.x+(i%2),yy,1,i%3?1:2,i%2?'#c0a884':'#a08a68')}}
+    else{const k=q.t/0.5,w=q.big?5:3;lx.globalAlpha=0.7*(1-k);for(let i=-w;i<=w;i+=2)f(q.x+i*(1+k),q.y+12-Math.abs(i)*0.3-k*3,1,1,'#9a8a74');lx.globalAlpha=1}});
 }
 // Critter pictures as little grids (bottom-middle on x,y; drawn facing right, mirrored for dir<0). A lighter back and
 // pale eyes so a frog shows up against the marsh, and a lighter wing edge so a crow reads against dark ground.
