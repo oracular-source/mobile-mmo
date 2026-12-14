@@ -68,7 +68,7 @@ const CLASSES={
     // Plague's; lasts as long as the snare). Weaker than Plague as a DoT, but it keeps a loose mob off you.
     // Bone Shield: soakHits hits each have up to soakEach taken off before they reach you (then the bones are gone).
     {id:'cdark',icon:'cling',name:'Clinging Darkness',short:'Cling',lvl:8,mana:9,cast:0,cd:[12,8,0.4],range:80,col:'#6a5aa8',tgt:1,tag:'Snare + DoT',kind:'snare',dur:[18,0.5],dot:[2.5,1.2]},
-    {id:'bones',icon:'skull',name:'Bone Shield',short:'BoneSh',lvl:11,mana:10,cast:0,cd:[20,12,0.6],col:'#e8e2cf',tgt:0,tag:'Soaks the next 3 hits',kind:'buff',buff:'bones',dur:[30,0],soakHits:3,soakEach:[10,3]}]},
+    {id:'bones',icon:'ribcage',name:'Bone Shield',short:'BoneSh',lvl:11,mana:10,cast:0,cd:[20,12,0.6],col:'#e8e2cf',tgt:0,tag:'Soaks the next 3 hits',kind:'buff',buff:'bones',dur:[30,0],soakHits:3,soakEach:[10,3]}]},
   // ---- Batch 1 (v0.17). New ability fields: undead (x damage vs undead), undeadOnly, holy (share of a heal that burns
   // nearby undead), hpCost (share of your max health), chill, shatter, aslow (slows attacks too), full (full heal),
   // pet:{...} (which pet a summon makes), and area kinds that can stun, root or heal per mob hit.

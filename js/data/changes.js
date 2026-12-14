@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Ironshell\'s feelers now sway back from where they meet his head while he idles, instead of just twitching at the tips. Bone Shield (Necromancer) has its own icon, a ribcage.',
     'Sound: stepping into water sounds wetter and softer, the wizard\'s orb hums more quietly, campfires are heard only up close, and moths give a faint steady buzz.',
     'Sound: small things are only heard up close now and big things carry: moths and the wizard\'s orb (a new faint hum) only right beside them, campfires fade sooner, bells still carry. Splashing into water sounds splashier, Dungeon 1\'s drips vary in size, and deer crash into the brush as they reach the trees.',
     'Dungeon 1: a new room on the lower floor, the cistern, between the stairs and the bell foundry: a flooded chamber where the Drowned Prior\'s dead washed down, a shallow pool, and the room looks empty until you walk in: then all six dead rise at once (corpses claw up out of the water and the floor, heaps of bones fly back together into skeletons) and come for you.',

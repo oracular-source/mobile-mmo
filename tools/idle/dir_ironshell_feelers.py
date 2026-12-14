@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from clip import save_clip
 
-OLD = json.load(open(os.path.join(HERE, 'ironshell_d8.json')))
+OLD = json.load(open(os.path.join(HERE, 'ironshell_d8_id1.json')))  # the ID1 loop (tip-only feelers) this was built from
 BODY = {0: OLD['frames'][0], 1: OLD['frames'][4]}   # 0 = rest, 1 = shell breath up (old loop frame 4: shell only)
 H, W = len(BODY[0]), len(BODY[0][0])
 A = [(26, 5), (26, 4), (27, 3), (27, 2), (28, 1)]     # front feeler centre line, base to tip
