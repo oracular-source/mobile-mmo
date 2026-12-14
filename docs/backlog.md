@@ -6,6 +6,8 @@ Value: H/M/L. Effort: S/M/L. Phase: when it fits.
 
 | Idea | Value | Effort | Phase |
 | --- | --- | --- | --- |
+| **What are campfires for? (owner, Dec 13, Desk):** resting by them is close to pointless now (mana barely matters between fights), so today they're mostly where you change skills at level 10+. Give them a reason to stop by (social spot was already on the back burner) or fold them into fewer, meaningful spots. | M | S–M | Zone 1 love pass / progression plan |
+| **Gold from gems, not coin (owner, Dec 13, Desk):** monsters don't drop coin (maybe later, e.g. skeletons, undecided); rare **gems** are the gold drop, sold to the gem cutter, so players head back to town. Goes with the loot rarity pass. | H | S | with Code's loot rarity item |
 | **A grave whose soil shifts (owner, Dec 13, Sound; back burner, flavour):** instead of a random "soil shifting" sound (cut), one grave in the Sunken Graveyard visibly heaves now and then (soil bulges, clods roll) with a crumbly sound, as if something underneath is stirring. | L | S | flavour pass |
 | **Visible garden birds (owner, Dec 13, Sound; ask first):** the chapel's garden-bird song (owner likes it) plays from the trees; maybe add small songbirds you can see (hop, flit off like the crows) so the song has a visible source. Owner unsure: "or just keep it crows". | L | S | flavour pass |
 | **Ground click with a target (owner, Dec 13, Desk; parked, revisit later):** when you tap the ground while you have a target, should Auto pause and keep the target, or drop the target? Owner wants more context before deciding; came from his duo playthrough (Code PT3 item 17a). | M | S | after Zone 1 polish |
