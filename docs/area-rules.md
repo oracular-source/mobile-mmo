@@ -664,3 +664,7 @@ Soul: hidden for 0.45 s while the body falls, then rises from 8 px low (inside t
 
 ## Stuck after 2–3 passes: research (owner, Dec 13)
 When a look has taken 2–3 review rounds and still isn't working (e.g. the big rats' diagonals, Gnawbone, the boar from behind, the wolves' side teeth), the next pass starts with research: real pixel art of the same animal or object from similar top-down games (itch.io, OpenGameArt, The Spriters Resource), images looked at where they can be fetched, and the 2–3 concrete things taken from them written in the draft tool's docstring and the showcase note. Research is for technique, not design: keep our designs and never copy; study how others handle symmetry, positioning and keeping a model natural in every direction.
+
+
+## Model sheet first (owner, Dec 13)
+Any creature drawn in several directions starts from one measured model sheet taken off its approved view (body length/height, head size, ear stamp, leg length/width, foot size, tail); every direction reuses those numbers, and an all-views turntable at one scale with guide lines (ear top, back, belly, feet) is checked before review. First used on the big tunnel rat (round 4, `tools/dir_bigrats.py`, `modelsheet-brat.png`), which fixed "a different animal every pass".
