@@ -7,7 +7,7 @@ Owner, Dec 13 (Desk): **everything moves into Zone 1, the love pass included.** 
 **Order: four phases, so it never feels endless.** Each phase ends in something the owner can play and feel. Friends keep playing the live game the whole time (every change goes in What's new).
 
 ## Phase A: fix and tune (Code, now)
-- Duo notes (board Code PT3 3–16): group difficulty (decided: +90% health, +30% damage per extra player), Necro retune, named +50% health, mana pass, fewer blues/pinks, severed paws, quest tracker, spell text + whole numbers, item level on gear, teammates on the minimap, teammate jump, pet keys, bot-watch clips.
+- Duo notes (board Code PT3): ✅ shipped v0.389/v0.394: loot never lost, group regen fix, named +50% health, fewer paws, quest side-task marker, spell text, whole numbers, item level on gear, teammates on the map, teammate jump. **Left:** group difficulty (decided: +90% health, +30% damage per extra player), Necro retune, mana pass, fewer blues/pinks, pet keys, bot-watch clips (teaching the systems moved into TU1).
 - PT1: one "Pick next" setting, Auto on a monster a teammate pulled, pet tanking in multiplayer.
 - MP1: a guest's Phantasm pulls the host's monsters; audit what teammates still can't see.
 - Bard call (Desk + owner) once the numbers settle.
