@@ -478,9 +478,9 @@ const LIFETAP_HEAL=0.85; // Lifetap returns this share of its damage as healing 
 
 /* ---------- Loot ---------- */
 // v0.97 (Items lane, owner Nov 27): gear should feel sparse. Normal mobs drop gear rarely; rares one item; named and bosses one item,
-// with their own pink only now and then (bad-luck protection), first kill of each named always blue or better. Numbers in LOOT.
+// with their own pink only now and then (bad-luck protection), first kill of each named blue or better only if LOOT.firstBlue (off since PT3.7). Numbers in LOOT.
 const blueOrGreen=()=>RARES.length?pick(RARES):pick(UNCOMMONS); // some classes have no blue yet: a green stands in
-// A named's offer: n items for its pinks list. Rolls the pink chance once per item; the first item of a first kill is blue or better.
+// A named's offer: n items for its pinks list. Rolls the pink chance once per item; the first item of a first kill is blue or better when LOOT.firstBlue is on.
 // Any pink offered resets the dry count, otherwise it grows. n = 3 for Malrec's chest (pick one), 1 for everyone else.
 // Blue cooldown (v0.217, owner Nov 28: keep blues down now that rares come back every 5 minutes): once a named or rare has
 // dropped a blue, it can't drop another for LOOT.blueCD minutes; its blue roll gives a green instead. Same rng() calls as
@@ -494,7 +494,7 @@ function namedOffer(type,pinks,n){
     for(let tries=0;tries<6&&(!id||out.indexOf(id)>=0);tries++){
       const left=pinks.filter(x=>!owned(x)&&out.indexOf(x)<0); // pinks you already have never drop again: you get a normal roll instead
       if(left.length&&rng()<p){id=pick(left)}
-      else id=(first&&i===0)||rng()<LOOT.namedBlue&&blueReady(type)?blueOrGreen():pick(UNCOMMONS.length?UNCOMMONS:COMMONS)}
+      else id=(LOOT.firstBlue&&first&&i===0)||rng()<LOOT.namedBlue&&blueReady(type)?blueOrGreen():pick(UNCOMMONS.length?UNCOMMONS:COMMONS)}
     if(ITEMS[id].rar==='named')pink=true;if(ITEMS[id].rar==='rare')blueTaken(type);out.push(id)}
   lootMem.first[type]=1;lootMem.dry[type]=pink?0:(lootMem.dry[type]||0)+1;saveLoot();return out}
 // Brother Malrec's chest (v0.131, owner Nov 27): no choosing. It holds one of his two pinks for your class (weapon or chest piece,
@@ -521,7 +521,7 @@ function lootIds(m,zone,direct){
   const got=[];
   // Beetles (and Ironshell) always drop their shell: tough to kill, so a sure payout. The roll still happens so every
   // later rng() call stays in the same order (sim numbers don't move).
-  {const jr=rng();if(jr<0.6||JUNK[m.type]==='shell')got.push(JUNK[m.type]);}
+  {const jr=rng();if(jr<LOOT.junk||JUNK[m.type]==='shell')got.push(JUNK[m.type]);}
   if(m.type==='dead'&&rng()<0.3)got.push('rag');
   const cave=zone==='crypt'||zone==='tunnel'?LOOT.caveX:1,boss=m.def.named||m.type==='boss1'||NAMED_PINKS[m.type]||m.type==='malrec';
   if(!boss&&!m.def.rare){const r=rng(),pc=LOOT.mobCommon+LOOT.mobCommonLv*m.lv,pu=LOOT.mobUnc*cave;

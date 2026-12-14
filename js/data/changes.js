@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 13',items:[
+    'Loot: blue items and named pinks drop less often (about 3 blues an hour), and more white gear and junk to sell drops instead. A named no longer always drops a blue the first time you kill it.',
     'Sound: every area now has its own sounds coming from things around you: campfires crackle, the creek and ponds lap, birds and owls in the trees, drips in the caves, bells from the towers. Turn it up or down in Settings → Sound → Ambience.',
     'Sound: critters react: crows caw as they take off, frogs croak when you\'re near, rabbits skitter off into the trees, deer bound away, horses snort.',
     'Town: the smith\'s anvil rings as his hammer lands, the banker\'s coin flip clinks, and a dog now naps by the forge (walk up and it wakes and barks).',

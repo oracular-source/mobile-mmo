@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.410** (Dec 13, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.413** (Dec 13, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -13,7 +13,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
-| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | **v0.408 Necro retune** (Lifetap heals 60%, skeletons a bit softer; PT3.4). Also today: targeting kept as is (PT1.1/PT1.2 closed), multiplayer fixes, group difficulty. **Waiting on owner:** a duo run (judges groups, tests the v0.404 fixes); Necro over-level pulls in play. **Next:** PT3.7 loot rarity, MP1.2 audit, PT3.6 mana (after the duo run), 16 bot-watch clips. |
+| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | **v0.413 loot rarity** (PT3.7) and **v0.408 Necro retune** (PT3.4). Also today: targeting kept as is (PT1.1/PT1.2 closed), multiplayer fixes, group difficulty. **Waiting on owner:** a duo run (judges groups, tests the v0.404 fixes); Necro over-level pulls in play. **Next:** MP1.2 audit, 16 bot-watch clips; PT3.6 mana after the owner's next run. |
 | **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | **v0.409:** SM1 forge fire inside its hearth (owner approved, icon too). v0.407: new icon + name **Oren's Eye**. **Next (new chat):** pet spacing by monster size, crypt bats as normal mobs; PT4(2) Dungeon 1 packs after Desk's route review. |
 | **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | v0.382 wolves in 8 directions in the game. **W5 round 6 drafted (Dec 13):** boar approved; Gnawbone slimmer face, big rat/Pale Rat bites like Gnawbone's, beetle/Ironshell diagonal heads + Ironshell eye on the Art lane showcase; wolf teeth (round 4) still await notes. **Next (new chat):** owner's notes, then W5 into the game. |
 | **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | **Ambience round 3 + level pass** (Dec 13 night, 1 helper): background beds off (RuneScape-like flavour), rabbits dart into trees, smith anvil + banker coin on their animation, fish in Ironshell's pond, dungeon clanks cut, drips redone; every sound evened (measuring tool fixed) and +6 dB overall. **Waiting on owner:** another walk on his phone. **Next:** Z1 step 4, starting with the demon's signature chant. |
@@ -28,6 +28,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 - v0.407 Art 2: new app icon (Malrec's eye in his hood) and name Oren's Eye (working name)
 - Art 1 Dec 13: 8-direction pass round 5 draft (Gnawbone, big rat bites, small rat ears, beetles; 3 helpers; no game change)
 - Desk Dec 13: owner note → Art 2 card SM1 (smith's forge fire reads as flames on bare stone); no game change
+- v0.413 Code: loot rarity pass (fewer blues/pinks, ~2–3 blues an hour; more whites and junk)
 - v0.408 Code: Necro retune (Lifetap heals less, skeletons a bit softer)
 - Code Dec 13: owner keeps targeting settings as they are (PT1.1 closed); no game change
 - v0.404 Code: multiplayer: a guest's Phantasm pulls host monsters; monsters chase a guest's pet that holds them
