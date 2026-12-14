@@ -192,7 +192,12 @@ def _grab(key):
     i = _SRC.index(key) + len(key); return _DEC.raw_decode(_SRC[i:])[0]
 _REDO = _grab('const REDO_SPR=')
 _POSES = _grab('const MOB_POSES=')
-def _spr(key): return json.loads(re.search(r'\n  %s:(\[.*?\]),\n' % key, _SRC).group(1))
+# Gnawbone's side pictures in the game were replaced by this tool's own output in v0.428 (W5), so his drafts build from
+# the frozen v0.421 copy (tools/data/gnaw_side_v0421.json); everything else still reads the live sprites.js.
+_GNAW_OLD = json.load(open(os.path.join(ROOT, 'tools', 'data', 'gnaw_side_v0421.json')))
+def _spr(key):
+    if key in _GNAW_OLD: return _GNAW_OLD[key]
+    return json.loads(re.search(r'\n  %s:(\[.*?\]),\n' % key, _SRC).group(1))
 
 def brat_side_tail(rows, t):
     """The brat's side tail (row 7, x 1-4, outlined) with its tip swung: t -1 up, 0 level (today), 1 down. The root
