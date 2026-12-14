@@ -3,6 +3,101 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.404",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 6 (draft)",
+   "file": "v0.404-pp6-compass-gnaw.gif",
+   "title": "Old Gnawbone: face a touch slimmer",
+   "note": "Side views: the chin row under the buck teeth is gone, so the jaw ends level with the teeth. SE/SW: one cheek row under the eyes removed. Teeth, eyes, scar, torn ear and the bite motion unchanged; N/S/NE/NW untouched.",
+   "ask": [
+    "Slim enough, or taper the snout one more pixel?"
+   ]
+  },
+  {
+   "version": "v0.404",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 6 (draft)",
+   "file": "v0.404-pp6-loop-gnaw.gif",
+   "title": "Old Gnawbone: walking a loop",
+   "note": ""
+  },
+  {
+   "version": "v0.404",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 6 (draft)",
+   "file": "v0.404-pp6-bites-gnaw.gif",
+   "title": "Old Gnawbone: bite (closed poses use the slimmer head)",
+   "note": "Open-mouth poses unchanged, so the jaw now drops one row further than the closed head."
+  },
+  {
+   "version": "v0.404",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 6 (draft)",
+   "file": "v0.404-pp6-bites-brat.gif",
+   "title": "Big tunnel rat: bite rebuilt like Gnawbone's",
+   "note": "No lunge or red bar under the nose any more. Side: head lifts with the jaw dropped, snaps down shut, back to walk. Front: crouch, rise with paws braced, teeth over a V mouth, snap shut. Back: dip, head thrusts up, shuts, settles. Walk head size in every frame.",
+   "ask": [
+    "Reads as a bite now (no spitting)?",
+    "Small rats: keep their approved bite, or give them this one too?"
+   ]
+  },
+  {
+   "version": "v0.404",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 6 (draft)",
+   "file": "v0.404-pp6-bites-palerat.gif",
+   "title": "Pale Rat: same new bite",
+   "note": "Same drawings in the Pale Rat's white."
+  },
+  {
+   "version": "v0.404",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 6 (draft)",
+   "file": "v0.404-pp6-compass-beetle.gif",
+   "title": "Mire beetle: head turned to face the diagonal",
+   "note": "Up-diagonals: head and pincers now point up-right/up-left along the walk line, the two pincers mirrored across that line, head tucked a touch low. Down-diagonals already read diagonal, left as is.",
+   "ask": [
+    "Facing the way it walks now?",
+    "Pincers read a bit rounder at this angle: OK?"
+   ]
+  },
+  {
+   "version": "v0.404",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 6 (draft)",
+   "file": "v0.404-pp6-loop-beetle.gif",
+   "title": "Mire beetle: walking a loop",
+   "note": ""
+  },
+  {
+   "version": "v0.404",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 6 (draft)",
+   "file": "v0.404-pp6-compass-ironshell.gif",
+   "title": "Ironshell: diagonal head + eye moved up",
+   "note": "Same head turn on the up-diagonals (smaller head kept). Eye moved up a row there and on the down-diagonals.",
+   "ask": [
+    "Eye in the right spot now?"
+   ]
+  },
+  {
+   "version": "v0.404",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 6 (draft)",
+   "file": "v0.404-pp6-loop-ironshell.gif",
+   "title": "Ironshell: walking a loop",
+   "note": ""
+  },
+  {
    "version": "v0.402",
    "date": "2026-12-13",
    "lane": "animation",
@@ -13,7 +108,8 @@
    "ask": [
     "Side legs: clean now?",
     "Side tail matches the other views?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.402",
@@ -43,7 +139,8 @@
    "note": "Owner's idea: the head arches up and back (like the boar's wind-up), then the mouth opens showing just the two big front teeth with a small red mouth under them, then settles. Same head as the walk in every frame (no size jump); ears stay pink.",
    "ask": [
     "Bite reads now?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.402",
@@ -64,7 +161,8 @@
    "note": "Pinned ears stay pink (no black blob); nothing else changed.",
    "ask": [
     "Ears OK? Should the small rats also get the arch-back bite?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.402",
@@ -76,7 +174,8 @@
    "note": "Up-diagonals: round 3's short rounded pincers back; head back where it attaches to the dome, tilted down (its top edge steps down toward the front). To keep the two jaws exact mirror images they point straight ahead (flat); an in-between angle would make them slightly uneven.",
    "ask": [
     "Does flat read as tilted down, or do you want the in-between angle even if the jaws come out a little uneven?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.402",
@@ -97,7 +196,8 @@
    "note": "Round 4's smaller head with round 3-style pincers sized to it, mirrored, same downward tilt; head raised a row so the near front leg no longer runs through it.",
    "ask": [
     "Pincers read and even now?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.402",
