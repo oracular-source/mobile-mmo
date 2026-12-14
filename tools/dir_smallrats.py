@@ -176,8 +176,8 @@ VIEWS = {m: _V for m in MOBS}      # one drawing, three palettes (PALS[mob])
 # =====================================================================================================================
 E_WIND = _w([
     "................",
-    "......kkkkkkk...",
-    ".....kAAAAAAApk.",   # ear laid back flat on the skull
+    "......kkkkkkkk..",
+    ".....kAAAAAAppk.",   # ear laid back flat on the skull: 2 px of pink, outline only at its edge (owner, Dec 13: never black)
     "....kAaaaaaaAAAk",
     "P...kaaaaaaaAeAk",   # head down a row, mouth shut
     ".PPpkdaaaaaadaAp",
@@ -186,8 +186,8 @@ E_WIND = _w([
 ])
 E_SMEAR = _w([   # head and shoulders 2 px forward, ear pinned flat; V jaw: nose, upper incisor, red mouth, lower jaw + incisor; near fore reaching forward
     "..................",
-    "......kkkkkkkkpk..",
-    ".....kAAAAAAAAAAk.",
+    "......kkkkkkkkkk..",
+    ".....kAAAAAAAppAk.",   # ear pinned flat: pink, outline only at the edge
     "....kAaaaaaaaaAeAk",
     "....kaaaaaaaaaaaAp",
     "PPPpkdaaaaaaaaddrw",
@@ -196,8 +196,8 @@ E_SMEAR = _w([   # head and shoulders 2 px forward, ear pinned flat; V jaw: nose
 ])
 E_HIT = _w([   # head 2 px forward and a row down into the target; jaws shut: the two incisors meet under the nose; near fore braced forward
     "..................",
-    "......kkkkkkkk....",
-    ".....kAAAAAAAApk..",
+    "......kkkkkkkkk...",
+    ".....kAAAAAAAppk..",   # ear pinned flat: pink, outline only at the edge
     "....kAaaaaaaaaAAk.",
     "....kaaaaaaaaaAeAk",
     "PPPpkdaaaaaaaaaaAp",
@@ -221,13 +221,13 @@ def _pad(rows, w):
 SIDE_BITES = {k: _pad(v, 18) for k, v in (('wind', E_WIND), ('smear', E_SMEAR), ('hit', E_HIT), ('rec', E_REC))}
 
 # Front ('s'): 11 wide (1 spare column each side for the paws), feet on row 10 like the walk; a lunge adds rows below.
-S_WIND = _w([   # head drawn in a row, ears pinned flat out to the sides, mouth shut
+S_WIND = _w([   # head drawn in a row, ears pinned flat out to the sides (pink against the skull, never black), mouth shut
     "...........",
     "...........",
     "....kkk....",
     "...kAAAk...",
     "..kAaaaAk..",
-    ".kpkAAAkpk.",
+    ".kppAAAppk.",
     "..kkAaAkk..",
     "..keaaaek..",
     "..kdaaadk..",
@@ -241,7 +241,7 @@ S_SMEAR = _w([  # head lunges a row toward you; jaw drops open: nose, upper inci
     "..kAaaaAk..",
     "..kaaaaak..",
     "..kaaaaak..",
-    ".kpkAAAkpk.",
+    ".kppAAAppk.",
     "..kkAaAkk..",
     "..keaaaek..",
     "..kdapadk..",
@@ -256,7 +256,7 @@ S_HIT = _w([    # jaws clamped: the two incisors meet, a 2 px tooth under the no
     "..kAaaaAk..",
     "..kaaaaak..",
     "..kaaaaak..",
-    ".kpkAAAkpk.",
+    ".kppAAAppk.",
     "..kkAaAkk..",
     "..keaaaek..",
     "..kdapadk..",

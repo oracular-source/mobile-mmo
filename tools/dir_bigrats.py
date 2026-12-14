@@ -34,6 +34,11 @@ REFERENCES (Dec 13) and what was taken from them
   Taken: (1) ONE model sheet measured off the approved side drawing, every view built from those numbers (below);
   (2) limbs identical everywhere: 1 px legs, 1 leg row + 1 foot row, every foot 1 px on one ground row; (3) the 8-view
   model sheet with guide lines (ear top, back, belly, feet) checked before finishing.
+- Round 5 (owner, Dec 13), no new research: Gnawbone side walk studied frame by frame at 10x (stand, A, stand, B):
+  legs rebuilt as his diagonal views' legs (near 2 px 'd' + 'pp' foot, far 1 px 'D' + 'P' foot, solid from body to
+  foot), his side tail redrawn as his other views' upright bone with the tail wrapped round it, swinging with the walk;
+  only his two buck teeth kept. Big rat / Pale Rat bites rebuilt on the walk's own drawings (BRAT_SIDE_BITE,
+  brat_front5, brat_back): head arched back on the wind, two big teeth and a small red mouth on smear / hit.
 Round 1-3 notes: diagonals keep the side view's colours, spikes, scars and leg length; the head is a cone pointing down-right
 (SE) with both eyes on a line across the cone, a lit ridge, the pink nose at the tip and (brat) the yellow teeth under
 it; from up-right (NE) only the back of the skull, both ears and a pink nose tip past the cheek (no face).
@@ -67,6 +72,9 @@ tail tip now swinging up / down; Gnawbone: stand, step, stand, step2 as today). 
 S_FRAMES / N_FRAMES unchanged (Gnawbone deboned as js/data/mob_ns.js). Brat diagonals (round 4): as the
 side walk: [stand, step, stand, step], each leg pair spread a pixel apart on the step, the tail tip swinging.
 Gnawbone diagonals: [stand, A, stand, B], A = near fore + far hind lifted a row, B = the other pair.
+Bites, round 5 (big rat / Pale Rat): see BRAT_SIDE_BITE (the walk's body and model-sheet head in every frame; wind =
+head arched up and back, smear / hit = the two big teeth bared over a small red mouth, rec = settling; side frames
+34 x 15, all on the walk's ground row, 'by' 0). Gnawbone, and the older notes:
 Bites (MOB_POSES t for both rats: wind 0.32 s, smear 0.06, hit 0.15, rec 0.12): side = today's MOB_POSES side bites
 (owner-approved: head reared back with the mouth open, then the lunge) with Gnawbone's two incisors added to the open
 mouth; front = crouch with ears pinned (wind), body up a row, front paws braced out and the jaws open in a V with
@@ -188,23 +196,24 @@ GNAW_E_HEAD = [
     ".aaaaAAAAAAAASAAAAp",
     "aaaaaaaAAAAAaSAAApp",
     # Round 4 (owner, Dec 13): teeth showing ALL the time, walking and standing too: two big amber buck teeth under
-    # the nose (3 rows, a dark amber line 'j' between them, so they read as a pair, not stripes) and sharp teeth along the
-    # shut mouth: upper teeth hanging over the black mouth line, lower teeth under it, offset so they interlock. Amber 'i', a tooth colour, never the bone's pale yellow.
-    "aaaaaaaaaididikiji.",
-    "aaaaaaaaakkkkkkiji.",
-    "aaaaaaaaadididkiji.",
+    # the nose (3 rows, a dark amber line 'j' between them, so they read as a pair, not stripes). Amber 'i', a tooth
+    # colour, never the bone's pale yellow. Round 5 (owner, Dec 13): ONLY the two buck teeth; round 4's row of sharp
+    # teeth along the mouth is gone (a short black mouth line behind the buck teeth stays).
+    "aaaaaaaaadddddkiji.",
+    "aaaaaaaaaddkkkkiji.",
+    "aaaaaaaaadddddkiji.",
     "aaaaaaaaaddddd.....",
 ]
 # Bite heads. Round 4 (owner, Dec 13): the angry eyebrows are gone (round 3's GNAW_MEAN brow); the eye stays as the
-# walk's. Open (wind / smear): the gape is level, the two buck teeth hang from the upper jaw, small sharp teeth on the
-# upper and lower jaw inside the red mouth, the lower jaw dropped with its incisor at the tip. Closed (hit / rec): the
-# walk's shut mouth with every tooth showing.
+# walk's. Open (wind / smear): the gape is level, the two buck teeth hang from the upper jaw over the red mouth, the
+# lower jaw dropped (round 5: no other teeth, not even the lower incisor: only the two buck teeth). Closed (hit /
+# rec): the walk's shut mouth with the buck teeth showing.
 GNAW_E_HEAD_OPEN = [r.ljust(19, '.') for r in GNAW_E_HEAD[:10]] + [
     "aaaaaaaaaaaaaddiji.",
-    "aaaaaaaaaaaaairiji.",
+    "aaaaaaaaaaaaarriji.",
     "aaaaaaaaaaaarrrikk.",
-    "aaaaaaaaaaadirik...",
-    "aaaaaaaaaadddddi...",
+    "aaaaaaaaaaadrrrk...",
+    "aaaaaaaaaadddddk...",
 ]
 GNAW_E_HEAD_BITE = list(GNAW_E_HEAD)
 def _gnaw_w_head(h):
@@ -244,32 +253,55 @@ def swap_head(rows, head, top=0, wide=48):
             if c != '.': g[y0 + j][x0 + i] = c
     return reoutline(S(g), 30)
 
-# Gnawbone's side walk. Round 3 slid only the feet along the ground row under legs that stayed put, so a foot
-# ended up 1-2 px off its leg (poking out on its own) and the hind feet ran into each other and into the bone's
-# outline. Round 4 (owner, Dec 13: "his feet clip during the walk"): each leg moves as one piece (the leg pixel and its
-# foot in the same column, joined to the body above), and the diagonal pairs take turns: step A the near hind and far
-# fore step a pixel forward, step B the far hind and near fore; the stand is today's. No pair ever crosses: feet stay
-# at least 4 px apart (no two outlines touch) and the hind foot never goes back toward the bone and tail.
-GNAW_SIDE_LEGS = (11, 16, 28, 33)            # the stand's four feet (near hind, far hind, near fore, far fore), row 21
-GNAW_SIDE_STEP = {'A': (1, 0, 0, 1), 'B': (0, 1, 1, 0)}
+# Gnawbone's side walk. Round 3 slid only the feet along the ground row under legs that stayed put; round 4 moved
+# whole 1 px legs but kept today's leg tops in the belly row (forked stubs at the front: "his front two legs still
+# clip weirdly"). Round 5 (owner, Dec 13), studied frame by frame at 10x: the belly row under the body is cleared and
+# every leg is redrawn as ONE solid piece as his diagonal views' legs: near legs 2 px wide ('dd' x 2 rows, 'pp' foot),
+# far legs 1 px and darker ('D' x 2 rows, 'P' foot), straight down from the body (row 18) to one ground row (21).
+# Diagonal pairs: step A the near hind and far fore reach a pixel forward while the far hind and near fore push a pixel
+# back; step B the other way round. In each pair the near and far leg never swap order, so feet never meet or pass
+# (always at least one outline column between them), and the hind pair stays clear of the bone and tail.
+GNAW_SIDE_LEGS = {'nh': (11, 2), 'fh': (17, 1), 'ff': (25, 1), 'nf': (30, 2)}   # stand: left column, width
+GNAW_SIDE_STEP = {None: {}, 'A': {'nh': 1, 'ff': 1, 'fh': -1, 'nf': -1}, 'B': {'nh': -1, 'ff': -1, 'fh': 1, 'nf': 1}}
 
-def gnaw_side_step(stand, step):
-    g = G(stand)
-    for y in (20, 21, 22):                    # take the four legs off (the bone and tail end at x 8)
-        for x in range(9, 38):
-            if g[y][x] != '.': g[y][x] = '.'
-    for c, o in zip(GNAW_SIDE_LEGS, GNAW_SIDE_STEP[step]):
-        x = c + o
-        if g[19][x] in '.k': g[19][x] = 'd'   # joined to the body (row 18 is fur in all these columns)
-        g[20][x] = 'd'; g[21][x] = 'p'
-    return reoutline(S(g), 9)
+def gnaw_side_tail(g, tail=0, top=12):
+    """Round 5 (owner, Dec 13: the side tail "isn't animated and looks different" from his other views' tail, which he
+    loves): the same bone and tail as the diagonal / front views (ns_rats.bone_v standing up, the 1 px pink tail line
+    from the base of the rump wrapping round it), behind his rump, swinging a pixel back / forward with the walk
+    (tail -1 on step A, +1 on step B, as gnaw_se). Drawn on its own layer under the body (the body's outline stays)."""
+    b = R.blank(g); bx = 3 + tail
+    R.bone_v(b, bx, top)
+    R.line(b, [(10, top + 5), (bx + 2, top + 4), (bx + 1, top + 3)], 'P')
+    R.put(b, [(bx, top + 3), (bx - 1, top + 3), (bx - 1, top + 4)], 'P')
+    return R.over(R.outline(b), g)
+
+def gnaw_side(stand, step=None, tail=0, legs=True):
+    """One side frame: today's body and the round 2 head, the old tail / bone (and, with legs, the legs) taken off,
+    then the round 5 legs and the bone tail. legs=False keeps the frame's own legs (the lunging bite poses)."""
+    g = G(stand); H = len(g)
+    for y in range(11, H):
+        for x in range(0, 10):
+            if x <= 8 or y >= 18 or g[y][x] in 'PWwCck': g[y][x] = '.'
+    if legs:
+        for y in range(19, H):
+            for x in range(9, 41): g[y][x] = '.'
+        off = GNAW_SIDE_STEP[step]
+        for name in ('fh', 'ff', 'nh', 'nf'):          # far legs first, near legs over them
+            x0, w = GNAW_SIDE_LEGS[name]; x0 += off.get(name, 0)
+            col, toe = ('d', 'p') if w == 2 else ('D', 'P')
+            for i in range(w):
+                g[19][x0 + i] = col; g[20][x0 + i] = col; g[21][x0 + i] = toe
+    g = G(reoutline(S(g), 0))
+    return S(gnaw_side_tail(g, tail))
+
+def gnaw_side_step(stand, step): return gnaw_side(stand, step, {'A': -1, 'B': 1}[step])
 
 def side_views(mob):
     if BODY_OF[mob] == 'brat':
         st, sp = brat_side(_REDO['brat']), brat_side(_REDO['bratstep'])
         return {'stand': st, 'walk': [st, brat_side_tail(sp, -1), st, brat_side_tail(sp, 1)]}
-    st = swap_head(_spr('gnaw'), GNAW_E_HEAD)
-    return {'stand': st, 'walk': [st, gnaw_side_step(st, 'A'), st, gnaw_side_step(st, 'B')]}
+    h = swap_head(_spr('gnaw'), GNAW_E_HEAD); st = gnaw_side(h)
+    return {'stand': st, 'walk': [st, gnaw_side_step(h, 'A'), st, gnaw_side_step(h, 'B')]}
 
 # The brat's open side bite (wind / smear, as MOB_POSES: head reared back): round 1's teeth sat over an unoutlined red
 # block and read as floating. Now: the upper jaw ends in the nose, the two yellow incisors hang from its front right
@@ -288,21 +320,21 @@ def side_bites(mob):
     out = {k: list(P[k]['rows']) for k in ('wind', 'smear', 'hit', 'rec')}
     if mob == 'gnaw':   # the bigger head on every pose: open (incisors hanging from the upper jaw) when reared back
         for k in out:
-            out[k] = swap_head(out[k], GNAW_E_HEAD_OPEN if k in ('wind', 'smear') else GNAW_E_HEAD_BITE, top=2)
-    else:
-        for k in ('wind', 'smear'):
-            out[k] = [r + '..' for r in mark(out[k], BRAT_OPEN_MOUTH)]
-        # round 4: the closed-mouth poses get the model-sheet head (the reared open-mouth poses keep theirs for now)
-        out['hit'] = brat_side(out['hit'], 1); out['rec'] = brat_side(out['rec'])
+            out[k] = gnaw_side(swap_head(out[k], GNAW_E_HEAD_OPEN if k in ('wind', 'smear') else GNAW_E_HEAD_BITE, top=2),
+                               legs=k in ('wind', 'rec'))
+    else:   # round 5: every pose built on the walk's own body and 9 x 8 model-sheet head (brat_side_bite)
+        out = {k: brat_side_bite(BRAT_SIDE_BITE[k]) for k in out}
     return out
 
 def gnaw_w_bites():
     """His own left-facing side bites (W): his left side's head, then mirrored."""
     P = _POSES['gnaw']
-    return {k: flip(swap_head(list(P[k]['rows']), GNAW_W_HEAD_OPEN if k in ('wind', 'smear') else GNAW_W_HEAD_BITE, top=2))
+    return {k: flip(gnaw_side(swap_head(list(P[k]['rows']), GNAW_W_HEAD_OPEN if k in ('wind', 'smear') else GNAW_W_HEAD_BITE, top=2),
+                              legs=k in ('wind', 'rec')))
             for k in ('wind', 'smear', 'hit', 'rec')}
 
 SIDE_BY = {m: {k: _POSES[BODY_OF[m]][k]['by'] for k in ('wind', 'smear', 'hit', 'rec')} for m in MOBS}
+for _m in ('brat', 'palerat'): SIDE_BY[_m] = {k: 0 for k in SIDE_BY[_m]}   # round 5: feet stay on the walk's ground row
 
 # =====================================================================================================================
 # BIG TUNNEL RAT, ROUND 4: ONE MODEL SHEET (owner, Dec 13: "it looks like a different animal in every single pass").
@@ -459,9 +491,9 @@ GNAW_SE_HEAD = _pad([
     "aaaaaSAAAAAAAAA",
     "daaaaaAAAAAAAAp",
     ".ddaaaaaaaaAApp",
-    "...ddidididkiji",     # round 4: sharp teeth over and under the shut mouth, the two buck teeth under the nose
-    ".....kkkkkkkiji",
-    ".....didididiji",
+    "...ddddddddkiji",     # round 5: only the two buck teeth under the nose (round 4's sharp teeth gone)
+    ".....ddkkkkkiji",
+    ".....ddddddkiji",
 ])
 GNAW_SE_HX, GNAW_SE_HY = 25, 9
 # Round 3 (owner, Dec 13: "make the feet more even"): all four feet planted on one ground row (22), evenly spaced
@@ -584,9 +616,9 @@ _gnaw_n_big.__globals__['_TORN'] = _torn
 
 def _front_teeth(g, x, n):
     """Round 4 (owner, Dec 13: teeth visible all the time): under the nose (its left pixel at (x, n)) the two big buck
-    teeth, 3 rows, a dark line between, and a row of sharp teeth along the mouth either side (tooth, gap, tooth)."""
-    R.put(g, [(x - 4, n + 1), (x - 2, n + 1), (x + 4, n + 1), (x + 6, n + 1)], 'i')       # sharp teeth on the jowls
-    R.put(g, [(x - 3, n + 1), (x + 5, n + 1)], 'd'); R.put(g, [(x - 1, n + 1), (x + 3, n + 1)], 'k')
+    teeth, 3 rows, a dark line between. Round 5: only those two (round 4's sharp jowl teeth are fur again)."""
+    R.put(g, [(x - 4, n + 1), (x - 3, n + 1), (x - 2, n + 1), (x + 4, n + 1), (x + 5, n + 1), (x + 6, n + 1)], 'd')
+    R.put(g, [(x - 1, n + 1), (x + 3, n + 1)], 'k')
     for y in (n + 1, n + 2, n + 3):                                                        # the buck teeth
         R.put(g, [(x, y), (x + 2, y)], 'i'); R.put(g, [(x + 1, y)], 'j')
         if y > n + 1: R.put(g, [(x - 1, y), (x + 3, y)], 'k')
@@ -626,9 +658,9 @@ GNAW_SW_HEAD = _pad([   # his right eye = the FAR eye (scar above and below it),
     "aaaaAAAAAAAAAAA",
     "daaaaaAAAAAAAAp",
     ".ddaaaaaaaaAApp",
-    "...ddidididkiji",     # round 4: sharp teeth over and under the shut mouth, the two buck teeth under the nose
-    ".....kkkkkkkiji",
-    ".....didididiji",
+    "...ddddddddkiji",     # round 5: only the two buck teeth under the nose (round 4's sharp teeth gone)
+    ".....ddkkkkkiji",
+    ".....ddddddkiji",
 ])
 
 def walk_views(mob):
@@ -647,8 +679,8 @@ def walk_views(mob):
     st = fin(gnaw_ne())
     v['ne'] = {'stand': st, 'walk': [st, fin(gnaw_ne(A_LIFT, -1)), st, fin(gnaw_ne(B_LIFT, 1))]}
     # his own left-facing pictures
-    st = swap_head(_spr('gnaw'), GNAW_W_HEAD)
-    sw = [flip(st), flip(gnaw_side_step(st, 'A')), flip(gnaw_side_step(st, 'B'))]
+    h = swap_head(_spr('gnaw'), GNAW_W_HEAD)
+    sw = [flip(gnaw_side(h)), flip(gnaw_side_step(h, 'A')), flip(gnaw_side_step(h, 'B'))]
     v['w'] = {'stand': sw[0], 'walk': [sw[0], sw[1], sw[0], sw[2]]}
     st = flip(fin(gnaw_se(head=GNAW_SW_HEAD)))
     v['sw'] = {'stand': st, 'walk': [st, flip(fin(gnaw_se(A_LIFT, -1, GNAW_SW_HEAD))), st,
@@ -722,8 +754,12 @@ def brat_back(hd=0, bd=0, jaw=None, flat=False, T=3):
         e = R.ell(ex, ey, 1.7, ry, BW, BH); R.put(g, e, 'P'); R.put(g, R.ell(ex, ey - .3, .9, max(.5, ry - .8), BW, BH), 'p'); R.ring(g, e)
     head = R.ell(8.5, 3.6 + T + hd, 3.6, 2.4, BW, BH); R.head_fill(g, head, 1 + T + hd, 6 + T + hd)
     top = min(y for x, y in head)
-    if jaw == 'open':
-        # the snout tip (nose) past the skull, the two incisors right under it (attached), red mouth either side
+    if jaw == 'up':      # round 5 wind: head reared up and back, the nose tip pointing up over the skull
+        R.put(g, [(8, top - 1)], 'p')
+    elif jaw in ('open', 'snap'):   # round 5: the two big front teeth over the skull, a small red mouth under them
+        R.put(g, [(8, top - 3)], 'p'); R.put(g, [(7, top - 2), (9, top - 2)], 'y'); R.put(g, [(8, top - 2)], 'k')
+        R.put(g, [(7, top - 1), (9, top - 1)], 'y'); R.put(g, [(8, top - 1)], 'r' if jaw == 'open' else 'k')
+    elif jaw == 'open_old':
         R.put(g, [(7, top - 2), (8, top - 2), (9, top - 2)], 'p'); R.put(g, [(7, top - 1), (9, top - 1)], 'y')
         R.put(g, [(8, top - 1), (6, top - 1), (10, top - 1)], 'r')
     elif jaw == 'shut':
@@ -742,6 +778,133 @@ def brat_back(hd=0, bd=0, jaw=None, flat=False, T=3):
     tl = R.blank(g)
     R.line(tl, [(12, 12 + T), (13, 13 + T), (14, 13 + T), (16, 12 + T), (19, 12 + T), (20, 11 + T)], 'P')
     return S(R.outline(R.over(g, tl, sep=False)))
+
+# =====================================================================================================================
+# BIG TUNNEL RAT / PALE RAT BITES, ROUND 5 (owner, Dec 13: "the bites don't read"). Every frame is the walk's own
+# drawing (same body, the same 9 x 8 model-sheet head, so the head never jumps in size), only the head moves:
+#   wind  = the head arched up and BACK (as the boar's wind-up), mouth shut, nose tipped up
+#   smear = the lunge: the head forward, the mouth open with the TWO big front teeth bared (the big thing, 2 x 3 from
+#           the side, 2 px each from the front) and a small red mouth under them; no other teeth
+#   hit   = the snap: the two teeth over a smaller mouth (side: the head a row lower)
+#   rec   = settling back to the walk's head.
+# Ears are always the walk's ear stamp in ear colours (round 4's pinned ears went to black blobs); feet never move.
+# Side head blocks: columns x 21-31 of the side frame, canvas rows 0-11 (2 spare rows on top for the reared head;
+# the walk's head sits on rows 2-10 here). '.' clears; fill only, the outline is drawn after.
+BRAT_SIDE_BITE = {
+    'wind': [            # reared up and back: the head 3 rows up and a column back, the nose tipped above the eye
+        "............",
+        ".pp.........",
+        ".PpAAa......",
+        "AAAAAAAp....",
+        "aaaAeAyy....",
+        "aaaaadyy....",
+        "aaaaad......",
+        "aaaaa.......",
+        "aaaaa.......",
+        "aaaaa.......",
+        "aaaad.......",
+        "d...........",
+    ],
+    'smear': [           # the lunge: the head 2 columns forward, the two big teeth bared under the nose, a small red
+        "............",  # mouth under them and the lower jaw dropped below it
+        "............",
+        "............",
+        "....pp......",
+        "....Pp......",
+        "AAAAAAAa....",
+        "AAAAAAAAa...",
+        "aaaaaAAeAa..",
+        "aaaaaaaAAAAp",
+        "aaaaaaaaadyy",
+        "aaaaaaaaadyy",
+        "d...aaaaddyy",
+        ".....dddrr..",
+    ],
+    'hit': [             # the snap: a row lower, the teeth closing on a 1 px mouth
+        "............",
+        "............",
+        "............",
+        "............",
+        "....pp......",
+        "....Pp......",
+        "AAAAAAAa....",
+        "AAAAAAAAa...",
+        "aaaaaAAeAa..",
+        "aaaaaaaAAAAp",
+        "aaaaaaaaadyy",
+        "d...aaaddryy",
+        ".....dddd...",
+    ],
+    'rec': [             # settling: the walk's head, a column forward
+        "............",
+        "............",
+        "............",
+        "...pp.......",
+        "...Pp.......",
+        "AAAAAAa.....",
+        "AAAAAAAa....",
+        "aaaaAAeAa...",
+        "aaaaaaAAAp..",
+        "aaaaaaayy...",
+        "aaaaad.yy...",
+        "d...........",
+    ],
+}
+
+def brat_side_bite(block, T=2):
+    g = G(['.' * 34] * T + [r.ljust(34, '.') for r in _strip(brat_side(_REDO['brat']))])
+    for j, r in enumerate(block):            # rows 0-11 clear the old head; lower rows only add (the jaw)
+        for i, c in enumerate(r):
+            if j < 12 or c != '.': g[j][21 + i] = c
+    return _outline_inplace(S(g))
+
+def brat_front5(dy=0, hd=0, mouth='closed', short=False):
+    """FRONT bite frame, drawn exactly as the front walk (ns_rats.brat_s: the same body, ears, head and snout) with the
+    body dy rows up / down (legs stretch, feet stay on their row) and the head (ears with it) hd rows more.
+    short: the snout a row shorter (the head reared back, nose tipped up toward us)."""
+    BW, BH = R.BW, R.BH
+    g = [['.'] * BW for _ in range(BH)]
+    R.leg(g, 4, 11 + dy, 13, 1); R.leg(g, 12, 11 + dy, 13, 1)
+    R.leg(g, 2, 10 + dy, 12, 1, 'D', 'P'); R.leg(g, 14, 10 + dy, 12, 1, 'D', 'P')
+    body = R.ell(8.5, 8.0 + dy, 7.2, 4.5, BW, BH)
+    R.fill(g, body, 4 + dy, 12 + dy)
+    for x in (3, 5, 7, 9, 11, 13):
+        t = min(y for X, y in body if X == x); R.put(g, [(x, t - 1)], 'a')
+    R.put(g, [(2, 7 + dy), (3, 7 + dy), (3, 8 + dy), (2, 9 + dy)], 'm')
+    h = dy + hd
+    for cx in (5.0, 12.0):       # the walk's ears, always (never pinned flat: that drew black blobs)
+        e = R.ell(cx, 5.4 + h, 1.8, 1.8, BW, BH); R.put(g, e, 'P'); R.put(g, R.ell(cx, 5.6 + h, 1.0, 1.0, BW, BH), 'p'); R.ring(g, e)
+    head = R.ell(8.5, 7.8 + h, 3.6, 2.6, BW, BH)
+    rows_ = ((6, 10), (7, 9)) if short else ((6, 10), (7, 9), (7, 9))
+    snout = {(x, y + h) for y, (a, b) in zip(range(9, 12), rows_) for x in range(a, b + 1)}
+    hs = head | snout
+    R.head_fill(g, hs, 5 + h, 12 + h)
+    R.put(g, [(8, y + h) for y in range(7, 11 - short)], 'A')
+    R.ring(g, hs, 'D')
+    tip = 10 - short + h
+    R.put(g, [(x, y) for x, y in hs if y >= tip and any((x + d, y) not in hs for d in (-1, 1))], 'k')
+    n = 11 - short + h
+    R.put(g, [(7, n), (8, n), (9, n)], 'p'); R.put(g, [(7, n), (9, n)], 'P')
+    if mouth == 'closed':      # the walk's two teeth, two rows
+        R.put(g, [(7, n + 1), (9, n + 1), (7, n + 2), (9, n + 2)], 'y'); R.put(g, [(8, n + 1), (8, n + 2)], 'k')
+        R.put(g, [(6, n + 1), (10, n + 1), (6, n + 2), (10, n + 2)], 'k'); R.put(g, [(7, n + 3), (8, n + 3), (9, n + 3)], 'k')
+    elif mouth == 'tips':      # head reared back: just the tips of the two teeth under the nose
+        R.put(g, [(7, n + 1), (9, n + 1)], 'y'); R.put(g, [(8, n + 1), (6, n + 1), (10, n + 1)], 'k')
+        R.put(g, [(7, n + 2), (8, n + 2), (9, n + 2)], 'k')
+    else:                      # open / snap: the TWO big front teeth bared (2 px wide each, 2 rows), a small red
+        # mouth under them (open: 3 px, snap: 1 px), the lower lip under that
+        R.put(g, [(6, n + 1), (7, n + 1), (9, n + 1), (10, n + 1), (6, n + 2), (7, n + 2), (9, n + 2), (10, n + 2)], 'y')
+        R.put(g, [(8, n + 1), (8, n + 2), (5, n + 1), (11, n + 1), (5, n + 2), (11, n + 2)], 'k')
+        R.put(g, [(6, n + 3), (7, n + 3), (8, n + 3), (9, n + 3), (10, n + 3)], 'k')
+        R.put(g, [(7, n + 3), (8, n + 3), (9, n + 3)] if mouth == 'open' else [(8, n + 3)], 'r')
+        R.put(g, [(7, n + 4), (8, n + 4), (9, n + 4)], 'k')
+    eyes = [(6, 7 + h), (10, 7 + h)]
+    R.put(g, eyes, 'e')
+    R.put(g, [(13, 9 + dy), (14, 10 + dy)], 'S')
+    g = [r[:BW] for r in g[:BH]]
+    g = R.pad(g, R.BPAD)
+    b = R.blank(g); R.line(b, [(6, 10), (3, 10), (2, 9)], 'P')
+    return S(R.outline(R.over(R.outline(b), g)))
 
 def _notch(g, ear, side):
     """His torn ear: the outer two pixels of the ear's top row bitten out (the final outline closes the edge)."""
@@ -782,10 +945,10 @@ def gnaw_front(dy=0, mouth='closed', brace=False, flat=False):
         R.put(g, [(11, n + 1), (15, n + 1), (11, n + 2), (15, n + 2), (11, n + 3), (15, n + 3), (12, n + 4), (14, n + 4),
                   (13, n + 5)], 'k')
         R.put(g, [(12, n + 1), (14, n + 1), (12, n + 2), (14, n + 2)], 'i')
-        R.put(g, [(13, n + 1), (13, n + 2), (12, n + 3), (13, n + 3), (14, n + 3)], 'r'); R.put(g, [(13, n + 4)], 'i')
-    elif mouth == 'clamp':
-        R.put(g, [(12, n + 1), (13, n + 1), (14, n + 1), (10, n + 1), (16, n + 1)], 'i'); R.put(g, [(11, n + 1), (15, n + 1)], 'k')
-        R.put(g, [(12, n + 2), (13, n + 2), (14, n + 2)], 'k')
+        R.put(g, [(13, n + 1), (13, n + 2), (12, n + 3), (13, n + 3), (14, n + 3)], 'r'); R.put(g, [(13, n + 4)], 'd')
+    elif mouth == 'clamp':     # round 5: only the two buck teeth, clamped short (2 rows) over the shut jaw
+        R.put(g, [(12, n + 1), (14, n + 1), (12, n + 2), (14, n + 2)], 'i'); R.put(g, [(13, n + 1), (13, n + 2)], 'j')
+        R.put(g, [(11, n + 1), (15, n + 1), (11, n + 2), (15, n + 2)], 'k'); R.put(g, [(12, n + 3), (13, n + 3), (14, n + 3)], 'k')
     eyes = [(10, 12 + dy), (16, 12 + dy)]
     R.put(g, eyes, 'e'); R.put(g, [(x, y - 1) for x, y in eyes], 'D' if flat else 'k')
     R.put(g, [(9, 10 + dy), (11, 9 + dy)], 'S')   # the brow scar on his right (our left)
@@ -834,10 +997,10 @@ def gnaw_back(hd=0, bd=0, jaw=None, flat=False, T=4):
 
 def front_back_bites(mob):
     if BODY_OF[mob] == 'brat':
-        s = {'wind': brat_front(1, 'tuck', False, True), 'smear': brat_front(-1, 'open', True, True),
-             'hit': brat_front(0, 'clamp', True, False), 'rec': brat_front(0, 'closed', False, False)}
-        n = {'wind': brat_back(1, 1, None, True), 'smear': brat_back(-2, 0, 'open', True),
-             'hit': brat_back(-2, 0, 'shut', False), 'rec': brat_back(-1, 0, None, False)}
+        s = {'wind': brat_front5(0, -1, 'tips', True), 'smear': brat_front5(-1, 0, 'open'),
+             'hit': brat_front5(-1, 0, 'snap'), 'rec': brat_front5(0, 0, 'closed')}
+        n = {'wind': brat_back(-1, 0, 'up'), 'smear': brat_back(-3, 0, 'open'),
+             'hit': brat_back(-2, 0, 'snap'), 'rec': brat_back(0, 0, None)}
     else:
         s = {'wind': gnaw_front(1, 'closed', False, True), 'smear': gnaw_front(-1, 'open', True, True),
              'hit': gnaw_front(0, 'clamp', True, False), 'rec': gnaw_front(0, 'closed', False, False)}

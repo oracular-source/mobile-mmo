@@ -55,7 +55,16 @@ mirrored below, so the pair closes straight ahead of the head. Head low and in l
 end, centred on its end (not perched above it), jaws pointing right = forward-down for a beetle walking up-right
 (owner: the mire beetle "looks like it's holding its head up"). Ironshell head 2 columns and a row smaller than the
 SE head (8 x 4, its back 2 columns behind the dome) to sit in proportion with the dome. The round-3 NE parts
-(B_NE_HEAD3 / I_NE_HEAD3 / *_NE_JAW) are left in the file unused. Canvases: beetle NE 27 x 13, Ironshell NE 38 x 19.
+(Round 4 is in git; replaced by round 5.)
+ROUND 5 (owner, Dec 13, NE/NW only, every other view kept): (1) round 4's pincers "looked better before": back to
+round 3's jaws (short, rounded: root, out, forward, hooking in to a pale tip; Ironshell 2 thick with a pale inner
+edge), both jaws one shape and its exact mirror (flip_y about the walk line), a little ring of ground between them so
+they read as an open pair at 1x. (2) He never meant "move the head down" (round 4's looked detached, about to break
+off): the head is back where round 3 had it, on the dome's far upper-right end and overlapping it, but TILTED down:
+its lit top edge steps down toward the front and the jaws point straight ahead (right) instead of up-right, so it
+reads as nosing toward the ground. (3) Ironshell keeps round 4's smaller head (8 x 5, its back behind the dome), with
+the same tilt and the round-3-style mirrored jaws scaled to it; head raised a row so the near front leg stays clear.
+Canvases: beetle NE 24 x 13, Ironshell NE 37 x 19 (before the 1-column padding).
 Kept as they are: the side stand (REDO_SPR, v0.306 straight pincers) and the approved front/back walks (tools/ns_beetles.py
 S_FRAMES / N_FRAMES; the front/back attacks are rebuilt from the same parts and assert-equal to them at rest). New: the
 side walk's two steps (the live single 'step' replaced by A / B triplet steps on the stand's body), both diagonals,
@@ -65,7 +74,7 @@ Anchors: side attack frames are E_EXTRA columns wider than the stand, anchored o
 attack frames have FRONT_PAD empty-ish rows under the stand's ground row (for the pincers in the lunge): anchor them
 FRONT_PAD rows lower; back frames (walk and attack) are taller than the old back walk (head and jaws on top), feet
 on the bottom row: anchor them by the feet; the back attack frames are 1 row taller than the back walk (lunge + open
-jaws). Diagonals are drawn on their own canvases (beetle SE 23 x 13 / NE 25 x 13, Ironshell SE 34 x 20 / NE 36 x 19, padded),
+jaws). Diagonals are drawn on their own canvases (beetle SE 23 x 13 / NE 26 x 13, Ironshell SE 34 x 20 / NE 39 x 19, padded),
 feet on the bottom rows.
 Walk loop [stand, A, stand, B], 170 ms a beat; A and B = the two leg triplets. Attacks: wind (pincers open wide,
 head up), smear (lunge forward 1 px, pincers at their widest), hit (pincers clamped, tips crossed, head down into
@@ -199,54 +208,31 @@ B_NE_LEGS = [
     ('nb', [(8, 8), (8, 9), (7, 10)], [(8, 8), (9, 9), (9, 10)], [(8, 8), (7, 9), (6, 10)]),
 ]
 
-def flip_front(head, pincers):
-    """Round 4 (owner, Dec 13: "can't you just almost copy-paste the other diagonal"): the SE head + pincers (which he
-    likes) flipped top to bottom so they face up-right, same size and curl. Returns (head, pincers) in local coords
-    (top-left of the group = 0, 0). Seen from behind, so the eyes go (the near one is put back by the caller) and
-    the head is relit for the top-left light: each column's top head pixel lit 'Q', the rest dark 'q'."""
-    allp = dict(head)
-    for pin in pincers: allp.update(pin)
-    x0 = min(x for x, y in allp); y0 = min(y for x, y in allp); y1 = max(y for x, y in allp)
-    fl = lambda px: {(x - x0, y1 - y): c for (x, y), c in px.items()}
-    h = fl(head)
-    for (x, y) in h:
-        h[(x, y)] = 'Q' if (x, y - 1) not in h else 'q'
-    return h, [fl(pin) for pin in pincers]
-
-def refl(px, s):
-    """Mirror pixels across the diagonal walk line x + y = s (the NE axis): (x, y) -> (s - y, s - x). Round 3: each
-    near jaw is the far jaw mirrored this way, so the two always match."""
-    return {(s - y, s - x): c for (x, y), c in px.items()}
-
-# Round 3 (owner, Dec 13: "too long", not symmetrical, wants an eye): the head is a small diamond centred ON the walk
-# line, the jaws are one short rounded hook mirrored across that line (tips meeting on it), the one red eye on the
-# head's near (lower-right) corner beside the near jaw's root. Local coords, walk line x + y = 8, placed by B_NE_AT.
-B_NE_HEAD3 = {(3, 3): 'Q', (2, 4): 'Q', (3, 4): 'Q', (4, 4): 'q', (1, 5): 'Q', (2, 5): 'q', (3, 5): 'q', (4, 5): 'q',
-              (5, 5): 'e', (2, 6): 'q', (3, 6): 'q', (4, 6): 'q', (3, 7): 'q'}
-B_NE_JAW = {(4, 3): 'Q', (4, 2): 'Q', (5, 1): 'h'}           # far jaw: up off the head's front, hooking in to the tip
-B_NE_AT = (14, -1)
+def flip_y(px, s):
+    """Mirror pixels top to bottom across the row line y = s / 2: (x, y) -> (x, s - y). Round 5: the near jaw is the
+    far jaw mirrored this way, so the pair always matches."""
+    return {(x, s - y): c for (x, y), c in px.items()}
 
 def beetle_ne(pose):
-    """Round 4: the SE head + pincers flipped (flip_front), tucked behind the dome's far end, low and in line with it
-    (head centred on the dome's end, not above it), the pincers pointing on along the walk line; one red eye on the
-    head's near (lower-right) side beside the near pincer's root."""
-    f = Frame(25, 13); ox, oy = B_NE4_AT
-    jaws = [_sh(pin, ox + B_NE4_JAW[0], oy + B_NE4_JAW[1]) for pin in B_NE4_PIN]
-    if not B_NE4_JAW_FRONT:
-        for pin in jaws: f.part(pin, ring=False)
-    f.part(_sh(B_NE4_HEAD, ox, oy))
-    if B_NE4_JAW_FRONT:
-        for pin in jaws: f.part(pin, ring=False)
+    """Round 5: the head back where round 3 had it (on the dome's far, upper-right end, attached), tilted down: its
+    top edge steps down toward the front and the jaws point straight ahead (right) instead of up-right. The jaws are
+    round 3's short round hook (out, forward, in to a pale tip) turned to that line, the near one the far one
+    mirrored (flip_y), ground between the tips; one red eye at the head's near (lower) side by the near
+    jaw's root."""
+    f = Frame(24, 13)
+    f.part(B_NE5_HEAD)
+    for pin in (B_NE5_JAW, flip_y(B_NE5_JAW, B_NE5_FLIP)): f.part(pin, ring=False)
     legs(f, [(n, *[[(x, y + 1) for x, y in path] for path in ps]) for n, *ps in B_NE_LEGS], pose)
     f.part(art(B_NE_SHELL, 2, 2))
     return f.rows()
 
-B_NE4_HEAD, _ = flip_front(art(B_SE_HEAD, *B_SE_HEAD_AT), [B_SE_NEAR, B_SE_FAR])   # head in rows 2-5
-B_NE4_HEAD[(4, 4)] = 'e'
-B_NE4_UP = {(4, 2): 'Q', (5, 2): 'Q', (6, 3): 'h'}   # the SE far jaw's curl (out, then down to the pale tip)
-B_NE4_PIN = [B_NE4_UP, {(x, 7 - y): c for (x, y), c in B_NE4_UP.items()}]   # and its mirror: tips meet ahead
-B_NE4_AT = (16, 2)
-B_NE4_JAW = (0, 0); B_NE4_JAW_FRONT = True   # stamped over the head (behind it, the head's outline ate their roots)
+B_NE5_HEAD = art(["QQQ.",       # top edge lit, stepping down toward the front (the tilt)
+                  "qqqQ",
+                  "qqqq",
+                  "qqeq"], 16, 3)    # near eye low, by the near jaw's root
+B_NE5_FLIP = 10                      # flip_y line: the walk line through the head's front, row 5
+B_NE5_JAW = {(20, 4): 'Q', (21, 3): 'Q', (22, 3): 'Q', (23, 4): 'h'}   # far jaw: root, out, forward, in to the pale
+# tip; with its mirror it rings two pixels of ground (open pincers, as round 3's had one)
 
 # =====================================================================================================================
 # IRONSHELL diagonals: the same layout about 2x, the dome built by shell() from row spans so SE and NE are the same
@@ -305,36 +291,14 @@ I_NE_LEGS = [   # round 2: no far-front leg (it stuck up over the dome as a spik
      [(19, 12), (20, 13), (21, 14), (21, 15), (21, 16)], 1),
     ('nb', [(14, 14), (15, 15), (16, 16), (16, 17)], [(14, 14), (15, 15), (16, 15), (17, 16)], [(14, 14), (15, 15), (15, 16), (15, 17)], 1),
 ]
-def _diamond(cx, cy, A, B):
-    """A head seen turned 45 deg: an oval A steps along the walk line, B across it, centred on (cx, cy)."""
-    px = {}
-    for y in range(cy - 7, cy + 8):
-        for x in range(cx - 7, cx + 8):
-            u, v = (x - cx) - (y - cy), (x - cx) + (y - cy)
-            if (u / (2 * A)) ** 2 + (v / (2 * B)) ** 2 <= 1: px[(x, y)] = 'q'
-    return px
-
-# Round 3 (owner, Dec 13: head a little wider; jaws shorter, rounder, symmetrical; an eye): local coords, walk line
-# x + y = 12. The head is wider across the walk line than before (9 px vs 8), lit on its upper-left edge; the eye a
-# 2 px red mark on the near (lower-right) side right behind the near jaw's root; the jaws a 2 px thick rounded hook
-# (grey outside, pale inside, pale tip), the near one the far one mirrored.
-I_NE_HEAD3 = _diamond(6, 6, 2.2, 4.2)
-for (x, y) in list(I_NE_HEAD3):
-    if (x - 6) + (y - 6) <= -4 or (x, y) in ((4, 3), (5, 3), (3, 4), (4, 4)): I_NE_HEAD3[(x, y)] = 'Q'
-I_NE_HEAD3[(9, 6)] = 'e'; I_NE_HEAD3[(9, 7)] = 'e'
-I_NE_JAW = {(6, 2): 'Q', (7, 2): 'Q', (7, 1): 'Q', (8, 1): 'h', (8, 0): 'Q', (9, 0): 'Q', (9, 1): 'H'}
-I_NE_AT = (19, 1)
-
 def ironshell_ne(pose):
-    """Round 2: head and pincers out past the far end, steady in the walk; no feelers. Round 4: the SE head + pincers
-    flipped (flip_front), the head trimmed to sit in proportion with the dome, low and in line with it."""
-    f = Frame(36, 19); ox, oy = I_NE4_AT
-    jaws = [_sh(pin, ox + I_NE4_JAW[0], oy + I_NE4_JAW[1]) for pin in I_NE4_PIN]
-    if not I_NE4_JAW_FRONT:
-        for pin in jaws: f.part(pin, ring=False)
-    f.part(_sh(I_NE4_HEAD, ox, oy))
-    if I_NE4_JAW_FRONT:
-        for pin in jaws: f.part(pin, ring=False)
+    """Round 2: head and pincers out past the far end, steady in the walk; no feelers. Round 4: head trimmed to sit in
+    proportion with the dome. Round 5: that smaller head kept, tilted down like the mire beetle's (top edge stepping
+    down toward the front), the jaws round 3's 2-thick rounded hook (grey outside, pale inner edge, pale tip) turned
+    to point straight ahead, the near one the far one mirrored (flip_y), ground between the tips."""
+    f = Frame(37, 19)
+    f.part(I_NE5_HEAD)
+    for pin in (I_NE5_JAW, flip_y(I_NE5_JAW, I_NE5_FLIP)): f.part(pin, ring=False)
     legs(f, I_NE_LEGS, pose, foot2=True)
     f.part(art(I_NE_SHELL, 2, 3))
     return f.rows()
@@ -342,11 +306,14 @@ def ironshell_ne(pose):
 I_SE_HOOK = ["QQ.....", "QQh....", ".QQQh..", "..QQQQh"]
 I_SE_NEAR = art(I_SE_HOOK, 19, 15)
 I_SE_FAR = art(["Q..", "QQ.", ".QQ", ".hQ", "h.."], 27, 12)
-I_NE4_HEAD = art([".QQQQQ..", "QqqqqqQ.", ".qqqqqqe", "..qqqqe."], 0, 4)   # flip_front(SE head), 2 columns and a row smaller
-I_NE4_UP = art(I_SE_HOOK[1:], 5, 3)            # the SE near jaw's hook (its root row dropped), curling down to its tip
-I_NE4_PIN = [I_NE4_UP, {(x, 11 - y): c for (x, y), c in I_NE4_UP.items()}]   # and that hook mirrored below
-I_NE4_AT = (22, 2)
-I_NE4_JAW = (0, 0); I_NE4_JAW_FRONT = False   # behind the head: only the hooks show past its front
+I_NE5_HEAD = art(["QQQQQQQ.",      # round 4's head size, top edge stepping down toward the front (the tilt)
+                  "qqqqqqqQ",
+                  "qqqqqqqq",
+                  "qqqqqqqq",
+                  "qqqqqee."], 22, 5)   # near eye low, by the near jaw's root
+I_NE5_FLIP = 14   # flip_y line: the walk line, row 7
+I_NE5_JAW = {(30, 6): 'Q', (30, 5): 'Q', (31, 4): 'Q', (32, 4): 'Q', (33, 5): 'Q', (31, 5): 'h', (32, 5): 'H',
+             (34, 6): 'h'}   # far jaw: 2 thick at the root, grey outside, pale inner edge, hooking in to the pale tip
 
 # =====================================================================================================================
 # SIDE ('e'): the stand is the live drawing (REDO_SPR, kept as it is). The walk steps are new: the body rows of the
