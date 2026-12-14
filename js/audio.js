@@ -9,7 +9,7 @@ const sfxLive={},sfxLast={};let sfxTotal=0;
 const sfxCurves={};
 function sfxOn(){const s=typeof settings!=='undefined'?settings:null;return !(s&&s.sound===false)&&!(typeof simState!=='undefined'&&simState.busy)}
 // Each kind of sound has its own volume slider (v0.287): 'mob' = monsters (their voices and their hits on you), everything else = your sounds.
-function sfxVol(cat){const s=typeof settings!=='undefined'?settings:null,k=cat==='mob'?'mobVol':'sfxVol';return (s&&typeof s[k]==='number'?s[k]:70)/100}
+function sfxVol(cat){const s=typeof settings!=='undefined'?settings:null,k=cat==='mob'?'mobVol':cat==='other'?'othVol':'sfxVol';return (s&&typeof s[k]==='number'?s[k]:70)/100}
 function sfxBuild(ctx){
   // master: everything → compressor (keeps stacked hits from clipping) → speakers
   const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.attack.value=0.003;comp.release.value=0.12;
@@ -94,10 +94,15 @@ function sfx(name,o){
   if(R.cd&&now-(sfxLast[name]||-9)<R.cd)return;              // never spam (the "can't do that" sound)
   if(now-(sfxLast[name]||-9)<(R.gap||0))return;               // a burst of the same sound in one moment plays once
   if((sfxLive[name]||0)>=(R.max||3)||sfxTotal>=SFX_LIMIT)return; // too many at once: drop it, don't queue it
+  // Placed sounds (o.x, o.y: a monster, another player): the same distance curve, panning, treble and walls as the
+  // scenery (sndSpace, js/ambience.js; owner Dec 13 23:44: one system for everything).
+  let master=amaster,muffle=o.other&&o.x==null?OTHERS.lp:0,posK=1;
+  if(o.x!=null&&typeof sndSpace==='function'){const P=sndSpace(o.x,o.y,o.range||12*16,o.ref,o.roll);if(P.k<0.01)return;posK=P.k;muffle=P.lp;
+    if(actx.createStereoPanner&&P.pan){const pn=actx.createStereoPanner();pn.pan.value=Math.max(-0.85,Math.min(0.85,P.pan));pn.connect(amaster);master=pn}}
   sfxLast[name]=now;
   let pitch=(o.pitch||1)*(1+(Math.random()*2-1)*(R.jit||0));
-  const vol=SFX_BASE*sfxVol(o.cat)*(R.vol||1)*(o.vol||1)*(o.other?OTHERS.vol:1)*(1+(Math.random()*2-1)*0.1);
-  const end=sfxBuildSound(actx,anoise,arev,amaster,R,now,pitch,vol,o.other?OTHERS.lp:0,o.fade);
+  const vol=SFX_BASE*sfxVol(o.other?'other':o.cat)*(R.vol||1)*(o.vol||1)*(o.other?OTHERS.vol:1)*posK*(1+(Math.random()*2-1)*0.1);
+  const end=sfxBuildSound(actx,anoise,arev,master,R,now,pitch,vol,muffle,o.fade);
   sfxLive[name]=(sfxLive[name]||0)+1;sfxTotal++;
   setTimeout(()=>{sfxLive[name]--;sfxTotal--},(end-now)*1000+60);
 }
@@ -109,13 +114,14 @@ function sfxMelee(){const s=typeof player!=='undefined'&&player.swing;return !!(
 // What you hit with, from the weapon move's kind (js/anim.js swingKind): fists punch; staffs, scepters, crooks, maces are blunt.
 function sfxWeaponKind(){const k=player.swing&&player.swing.wk;return k==='fist'?'fist':/^(staff|scepter|crook|mace)$/.test(k)?'blunt':'blade'}
 // Another player's sound near you: faint and muffled, silent beyond OTHERS.range (owner, Nov 29: "faint when close").
-function sfxOther(name,x,y){if(typeof player==='undefined')return;const d=Math.hypot(player.x-x,player.y-y);if(d>OTHERS.range)return;sfx(name,{other:true,vol:1-d/OTHERS.range*0.6})}
+function sfxOther(name,x,y){if(typeof player==='undefined')return;sfx(name,{other:true,x:x,y:y,range:OTHERS.range})}
 // A monster's voice (v0.268): what = 'notice' (it spots you and comes at you), 'attack' (v0.280: its hit lands on you) or 'die'. MOB_SFX (js/data/sounds.js) gives
 // its family and a pitch (bigger = lower). Families without a sound yet stay silent. Noticing is heard even off-screen
 // (owner: you should hear the wolf before you see it), just a little quieter far away.
 function sfxMob(m,what){const f=typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type];if(!f||typeof player==='undefined')return;
-  const R=SOUNDS[what+'_'+f.fam];if(!R)return;const d=Math.hypot(player.x-m.x,player.y-m.y);
-  sfx(what+'_'+f.fam,{cat:'mob',pitch:f.p||1,vol:(f.v||1)*(1-Math.min(1,d/MOB_SFX_FAR)*0.5)})}
+  const R=SOUNDS[what+'_'+f.fam];if(!R)return;
+  // Dec 13 23:44: on the shared distance curve; a wide reach and gentle fall so a notice is still heard well off screen.
+  sfx(what+'_'+f.fam,{cat:'mob',pitch:f.p||1,vol:f.v||1,x:m.x,y:m.y,range:MOB_SFX_FAR*2,ref:3,roll:0.4})}
 // A monster's hit lands on you (v0.280): its own attack sound, with the shared thud underneath, quieter (owner, Nov 30).
 // Monsters with no attack sound yet just play the thud.
 function sfxHurt(m){const f=m&&typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type];
@@ -190,7 +196,7 @@ function sfxCast(a){if(typeof SPELL_SFX_ON!=='undefined'&&!SPELL_SFX_ON)return;c
 function sfxKind(k,fade){const R=KIND_SFX[k];if(!R)return;SOUNDS['kind_'+k]=SOUNDS['kind_'+k]||R;sfx('kind_'+k,{fade})}
 // Another player's spell near you (js/net.js): only the release, faint and muffled like their other sounds.
 function sfxCastOther(id,x,y){if(typeof SPELL_SFX_ON!=='undefined'&&!SPELL_SFX_ON)return;const R=sfxSpell(id);if(!R||typeof player==='undefined')return; // by id: another class's spells aren't in your ABI
-  const d=Math.hypot(player.x-x,player.y-y);if(d>OTHERS.range)return;sfx(R.n,{other:true,pitch:R.p,vol:1-d/OTHERS.range*0.6})}
+  sfx(R.n,{other:true,pitch:R.p,x:x,y:y,range:OTHERS.range})}
 // Crunch (v0.300 A/B, owner: try RuneScape's gritty texture): every sound passes through a "bit crusher" that holds each
 // sample a little longer (lower sample rate) and rounds it to fewer steps (lower bit depth), the way 8-bit 22 kHz OSRS
 // sounds were. SFX_CRUNCH (js/data/sounds.js) picks the level; the Sound showcase switches it to compare.

@@ -354,7 +354,7 @@ const SOUNDS={
     {wave:'noise',bp:1200,q:1,dur:0.3,att:0.08,vol:0.2,trem:[9,0.5]}]}
 };
 // Other players' sounds (owner, Nov 29: faint when close is right): quieter, muffled, and only within range.
-const OTHERS={vol:0.25,lp:900,range:6*16};
+const OTHERS={vol:0.25,lp:900,range:10*16}; // Dec 13 23:44: placed on the shared distance curve (lp only for unplaced ones); reach 6 → 10 tiles so it fades instead of stopping
 // Which monsters use which voice (v0.268 round 1: rats, wolves, skeletons; v0.280 round 2: every Zone 1 family). p = pitch (bigger = lower), v = level.
 // Monsters not listed are silent until their family gets a sound. Rule (owner, Nov 30): a family shares one voice and
 // each kind in it gets its own tone (pitch), so you hear "a cultist" and also which one; steps of ~7%+ so the

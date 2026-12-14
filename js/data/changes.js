@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 13',items:[
+    'Sound: monsters and other players now sound like they are where they are: left or right, nearer or farther, and muffled behind walls (the same for campfires, water and critters). New slider: Settings → Sound → Other players.',
     'Sound: sounds now fade smoothly as you walk toward or away from them (and get duller far off). Campfires crackle without the hiss, the creek babbles softly, moths buzz round the lanterns, frogs bloop into the water, and crickets chirp by the graveyard pond.',
     'Sound: campfires crackle steadily and the creek and ponds babble, getting louder as you walk up. Sounds now come only from things you can see: bones rattle from the nearest skeleton, bone bats chitter as they fly, and at most one faint sound per area comes from out of sight.',
     'Crossroads: there are now two gaps through the line of trees between the creek and Ironshell\'s pond, so you can walk into his glade from the creek bank.',

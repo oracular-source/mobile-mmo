@@ -72,6 +72,17 @@ function ambOnScreen(p){if(typeof camX==='undefined'||typeof VW==='undefined')re
   return p.x>camX-m&&p.x<camX+VW+m&&p.y>camY-m&&p.y<camY+VH+m}
 // Live monsters of the listed types ('mob:cskel,boss1'): bones rattle from a real skeleton, bats chitter from a real bat.
 function ambMobs(at){if(typeof mobs==='undefined')return [];const ks=at.slice(4).split(',');return mobs.filter(m=>m&&!m.dead&&ks.indexOf(m.type)>=0)}
+// Walls (owner, Dec 13 23:44): a wall between you and a sound muffles it and halves it, like occlusion in bigger games.
+// Uses the spell line-of-sight check (sightClear, js/path.js). The source point is nudged a little toward you first so
+// a sound sitting on its own wall tile (a bone wall, a brazier in a niche) isn't blocked by itself.
+function ambBlocked(x,y,lx,ly){if(typeof sightClear!=='function')return false;const d=Math.hypot(lx-x,ly-y),n=ambT()*0.8;if(d<ambT()*1.5)return false;
+  return !sightClear({x:x+(lx-x)/d*n,y:y+(ly-y)/d*n},{x:lx,y:ly})}
+// One place for "where is this sound from you" (scenery, critters, monsters, other players all use it): volume by the
+// distance curve, pan by direction, treble by distance, and walls.
+function sndSpace(x,y,range,ref,roll){if(typeof player==='undefined')return {k:1,pan:0,lp:0};const dx=x-player.x,d=Math.hypot(dx,y-player.y);
+  let k=ambFall(d,range,ref,roll),f=d/range,lp=f>0.1?Math.round(AMB_DIST.lpNear*Math.pow(AMB_DIST.lpFar/AMB_DIST.lpNear,Math.min(1,f))):0;
+  if(k>0.01&&ambBlocked(x,y,player.x,player.y)){k*=AMB_DIST.wallVol;lp=Math.min(lp||AMB_DIST.lpNear,AMB_DIST.wallLp)}
+  return {k:k,pan:ambPan(dx,d),lp:lp}}
 // Critters of the listed kinds ('crit:moth'): the moths buzzing round a lantern hum from the lantern they circle.
 function ambCrits(at){if(typeof critters==='undefined')return [];const ks=at.slice(5).split(',');return critters.filter(c=>ks.indexOf(c.kind)>=0).map(c=>({x:c.hx,y:c.hy-6}))}
 function ambRR(a,d){return a?a[0]+(a[1]-a[0])*Math.random():d}
@@ -88,7 +99,8 @@ function ambFire(S,A,lx,ly,t,vol){const ctx=actx,bus=ambBus(),R=(S.range||12)*am
   // Voice cap (like Unity's/Wwise's voice limits): with many sounds already ringing, skip the quiet far ones first.
   ambVoices=ambVoices.filter(e=>e>ctx.currentTime);if(ambVoices.length>=AMB_DIST.voices&&k<0.5)return;
   if(!far)far=d/R; // placed: muffle and echo grow smoothly with distance
-  const pan=far===true?(x-lx)/(R*0.6):ambPan(x-lx,d),v=vol*(S.v?ambRR(S.v):ambRR(S.vol,1))*k,n=S.burst?Math.round(ambRR(S.burst)):1;let tt=t;
+  let kk=k;if(far!==true&&S.at!=='room'&&ambBlocked(x,y,lx,ly)){kk=k*AMB_DIST.wallVol;far=Math.max(far,0.85)} // behind a wall
+  const pan=far===true?(x-lx)/(R*0.6):ambPan(x-lx,d),v=vol*(S.v?ambRR(S.v):ambRR(S.vol,1))*kk,n=S.burst?Math.round(ambRR(S.burst)):1;let tt=t;
   for(let i=0;i<n;i++){const L=ambPlay(ctx,anoise,arev,bus,S.s,tt,v,pan,far,ambRR(S.pitch,1));ambVoices.push(tt+(L||0.5));tt+=ambRR(S.burstGap,0.3)}}
 // Start an area. key = the map name (AMBIENCE key). In the game this runs from ambTick when you change area; the
 // soundboard calls it with a take.
@@ -132,7 +144,7 @@ function ambCritter(kind,x,y){const C=AMB_CRITTER[kind];if(!C||!sfxOn()||!actx||
   if(ambBus())ambBusN.gain.value=ambVolume();
   const now=actx.currentTime,L=ambCritLast[kind]=(ambCritLast[kind]||[]).filter(t=>now-t<(C.win||1));if(L.length>=(C.max||2))return;L.push(now);
   const R=(C.range||12)*ambT(),d=Math.hypot(x-player.x,y-player.y),k=ambFall(d,R);if(k<0.01)return;
-  const t=now+0.02+ambRR(C.delay,0),pan=ambPan(x-player.x,d),v=SFX_BASE*AMB_LEVEL*k,far=d/R;
+  const W=ambBlocked(x,y,player.x,player.y),t=now+0.02+ambRR(C.delay,0),pan=ambPan(x-player.x,d),v=SFX_BASE*AMB_LEVEL*k*(W?AMB_DIST.wallVol:1),far=W?Math.max(0.85,d/R):d/R;
   C.s.forEach((n,i)=>{if(C.p&&Math.random()>C.p[i])return;ambPlay(actx,anoise,arev,ambBus(),n,t+(C.at?C.at[i]:0),v*ambRR(C.vol,1),pan,far,ambRR(C.pitch,1))})}
 // One spot sound on its own (soundboard buttons).
 function ambOne(name,far){if(!sfxOn())return;audioWake();if(!actx)return;ambPlay(actx,anoise,arev,ambBus(),name,actx.currentTime+0.02,SFX_BASE*AMB_LEVEL*AMB_SOLO,0,far)}

@@ -34,6 +34,9 @@ good system now so we don't have to change it later. Researched Dec 13 (Unreal, 
 - **Voice cap:** at most 14 scenery sounds ringing; past that only the closer half still plays.
 - Same curve for critters (crows, frogs, bats, moths) and townsfolk (anvil, coin).
 
+## Done Dec 13 23:44 (owner picked 1, 2, 4; said no to 3: scenery stays the same in fights, "feels more real")
+Monster and other-player sounds on the same curve; walls muffle; Other players slider (your/monster/ambience already existed).
+
 ## Worth doing early (before the world fills up)
 1. **Every positional sound on this one curve:** monster notices, monster hits, other players' sounds and spells still
    use their own older rules (`sfxOther`, `OTHERS.range`). Moving them onto `ambFall`/`ambPan` makes the whole game

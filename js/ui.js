@@ -381,8 +381,8 @@ function renderSettings(){
     grp('Sound')+
     seg('Sound','sound',[['true','On'],['false','Mute']])+
     // Separate sliders (owner, Nov 30: a real slider; Desk Z1: one per kind, so a player can keep only monster sounds on, as he
-    // does in RuneScape). Ambience and music sliders join when those sounds exist.
-    vol('Your sounds (hits, spells, loot)','sfxVol')+vol('Monster sounds','mobVol')+vol('Ambience (wind, water, critters)','ambVol')+
+    // does in RuneScape). Other players got their own (Dec 13 23:44); music joins when it exists.
+    vol('Your sounds (hits, spells, loot)','sfxVol')+vol('Monster sounds','mobVol')+vol('Other players','othVol')+vol('Ambience (water, fire, critters)','ambVol')+
     grp('Display')+
     seg('Zoom (or pinch)','zoom',[[160,'Near'],[999,'Far']])+
     seg('Minimap','minimap',[['true','On'],['false','Off']])+
@@ -798,4 +798,4 @@ $('drespawn').addEventListener('click',()=>{if(player.dead>0)respawnPlayer()});
 document.addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('input[data-vol]');if(!r)return;const k=r.dataset.vol;
   settings[k]=+r.value;const l=document.querySelector('[data-volv="'+k+'"]');if(l)l.textContent=r.value+'%'});
 document.addEventListener('change',e=>{const r=e.target.closest&&e.target.closest('input[data-vol]');if(!r)return;saveSettings();
-  if(r.dataset.vol==='mobVol')sfx('notice_wolf',{cat:'mob'});else if(r.dataset.vol==='ambVol'){if(typeof ambCritter==='function')ambCritter('crow',player.x+20,player.y)}else sfx('hit_blade')});
+  if(r.dataset.vol==='othVol')sfx('hit_blade',{other:true});else if(r.dataset.vol==='mobVol')sfx('notice_wolf',{cat:'mob'});else if(r.dataset.vol==='ambVol'){if(typeof ambCritter==='function')ambCritter('crow',player.x+20,player.y)}else sfx('hit_blade')});

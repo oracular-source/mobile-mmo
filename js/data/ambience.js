@@ -10,7 +10,7 @@ const AMB_FAR={vol:0.4,lp:1100,rev:0.25};
 // roll = how fast it falls after that (inverse curve, tapered to silence at the spot's range); lpNear/lpFar = the
 // treble (Hz) heard right beside it / at the edge of its range (smooth in between); pan = how hard a sound beside you
 // leans left/right; edge = tiles past the screen edge a source can still be heard from (so a fire fades out, not cuts).
-const AMB_DIST={ref:1.5,roll:0.6,lpNear:14000,lpFar:1600,pan:0.8,edge:2,voices:14}; // voices: most scenery sounds ringing at once // a spot heard far away: quieter, duller, more echo
+const AMB_DIST={ref:1.5,roll:0.6,lpNear:14000,lpFar:1600,pan:0.8,edge:2,voices:14,wallVol:0.5,wallLp:900}; // wallVol/wallLp: behind a wall, half as loud and muffled // voices: most scenery sounds ringing at once // a spot heard far away: quieter, duller, more echo
 // Takes for the soundboard. bed = bed level (0 = no bed), rate = how often spots fire (x), lively = also play `lively` spots.
 const AMB_TAKES={
   a:{name:'A · Sparse',note:'no background; a sound from the scenery every so often (RuneScape-like)',bed:0,rate:0.7,lively:0},
