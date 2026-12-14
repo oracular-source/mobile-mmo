@@ -3,6 +3,63 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.403",
+   "date": "2026-12-13",
+   "lane": "art2",
+   "tag": "Playthrough fixes",
+   "file": "v0.403-coffin-nocandle.png",
+   "title": "Crypt coffin: candle gone (before | after)",
+   "note": "Your call: candle off. The coffin by the dead robber (bottom left) is now wooden with its lid pried ajar: he died opening it."
+  },
+  {
+   "version": "v0.403",
+   "date": "2026-12-13",
+   "lane": "art2",
+   "tag": "Draft: app icon 2",
+   "file": "draft-icon-A1.png",
+   "title": "Icon A1: take A, veinier",
+   "note": "Your pick A with thicker, branching red veins creeping in from the edges and a bloodshot rim; red iris kept."
+  },
+  {
+   "version": "v0.403",
+   "date": "2026-12-13",
+   "lane": "art2",
+   "tag": "Draft: app icon 2",
+   "file": "draft-icon-A2.png",
+   "title": "Icon A2: Malrec as he is in the game",
+   "note": "His real in-game look (hood, the one eye, gold trim, crimson front) with the floating lantern beside him; veiny red eye."
+  },
+  {
+   "version": "v0.403",
+   "date": "2026-12-13",
+   "lane": "art2",
+   "tag": "Draft: app icon 2",
+   "file": "draft-icon-A3.png",
+   "title": "Icon A3: the eye up close",
+   "note": "Just the veiny eye filling the icon, the hood's gold edge framing it from above. Biggest and clearest at small size."
+  },
+  {
+   "version": "v0.403",
+   "date": "2026-12-13",
+   "lane": "art2",
+   "tag": "Draft: app icon 2",
+   "file": "draft-icon-A4.png",
+   "title": "Icon A4: the eye leaving the hood",
+   "note": "The finale moment: the eye floats up out of the hood with veins trailing down into it."
+  },
+  {
+   "version": "v0.403",
+   "date": "2026-12-13",
+   "lane": "art2",
+   "tag": "Draft: app icon 2",
+   "file": "draft-icon-r2-48px.png",
+   "title": "A1–A4 at real phone size (48 px)",
+   "note": "Left to right: A1, A2, A3, A4.",
+   "ask": [
+    "Which one: A1, A2, A3 or A4 (or mix: e.g. A3's eye in A1's hood)?"
+   ]
+  },
+  {
    "version": "v0.400",
    "date": "2026-12-13",
    "lane": "art2",
@@ -12,7 +69,8 @@
    "note": "Before: the bone pile hugged the den's north wall, so you could only come at it from the front. After: it sits out in the middle of the den with floor all round; bones heap round it on every side, the drag trail from the west still leads in, glow caps beside it. Tested: the summon offer fires walking in from all 8 directions.",
    "ask": [
     "Nest spot in the middle of the den: right?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.400",
@@ -24,7 +82,8 @@
    "note": "Before: a flat stub inside a dark outline, which read as a candle inside the coffin. After: an upright stub on a wax puddle, its shadow on the lid, the flame on its wick (bottom-left coffin).",
    "ask": [
     "Reads as sitting on the lid now?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.400",
@@ -36,7 +95,8 @@
    "note": "Malrec's pointed hood with gold trim, one big white eye filling it (drawn at icon size, his real eye is too small to read at 48 px), crimson robe below. Shown at real home-screen size.",
    "ask": [
     "Take A: the eye has a red iris and veins here; you picked a plain big white eye for the game. Keep the red, or make it plain white like in the game?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.400",
@@ -45,7 +105,8 @@
    "tag": "Draft: app icon",
    "file": "draft-icon-B.png",
    "title": "Icon take B: the Necromancer",
-   "note": "His real in-game casting frame, pixel for pixel, in his best Zone 1 gear (Cowl of Quiet Graves, Malrec's robe and staff), on a cold green glow."
+   "note": "His real in-game casting frame, pixel for pixel, in his best Zone 1 gear (Cowl of Quiet Graves, Malrec's robe and staff), on a cold green glow.",
+   "answered": true
   },
   {
    "version": "v0.400",
@@ -54,7 +115,8 @@
    "tag": "Draft: app icon",
    "file": "draft-icon-C.png",
    "title": "Icon take C: Oren's Heart",
-   "note": "A dark crimson heart with an ember burning inside it and soul smoke rising: ties to the name, least tied to the game's art."
+   "note": "A dark crimson heart with an ember burning inside it and soul smoke rising: ties to the name, least tied to the game's art.",
+   "answered": true
   },
   {
    "version": "v0.400",
@@ -65,7 +127,6 @@
    "title": "All three at real phone size (48 px)",
    "note": "A, B, C side by side at true size.",
    "ask": [
-    "Which icon: A, B or C?",
     "Name on the home screen: \"Oren's Heart\" OK to use for now (working name, trademark search later)?"
    ]
   },
@@ -213,68 +274,6 @@
    "file": "v0.370-idle-prior.gif",
    "title": "Drowned Prior idle: eyes fixed (in the game)",
    "note": "Your note: the whole eye was sliding on the right glance. Now the dark eye sockets never move; only the pale glow inside each socket shifts a pixel left, then right. Left: today. Right: in the game. True speed, x4."
-  },
-  {
-   "version": "v0.370",
-   "date": "2026-12-11",
-   "lane": "art2",
-   "tag": "Idle motion",
-   "file": "v0.369-idle-gnaw.gif",
-   "title": "Old Gnawbone idle (in the game)",
-   "note": "Your call: bone out of his mouth, keep the rest. Breathing and the small sniff, today's tail. The bone is gone from every picture of him (walk, front/back, bite, death). Left: before. Right: in the game now. True speed, x4."
-  },
-  {
-   "version": "v0.369",
-   "date": "2026-12-11",
-   "lane": "art2",
-   "tag": "Draft: idle motion",
-   "file": "v0.367-idle-gnaw.gif",
-   "title": "Old Gnawbone idle, round 3",
-   "note": "Tail back to exactly today's (still). Bone redrawn as a clear cartoon bone across his mouth. Breathing kept, sniff now the same small one as the rats. Draft round 3. Left: today. Right: the new idle loop. True speed, x4.",
-   "ask": [
-    "Bone reads now? Good to go in (and the new bone on his walk too)?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.369",
-   "date": "2026-12-11",
-   "lane": "art2",
-   "tag": "Draft: idle motion",
-   "file": "v0.367-idle-boar.gif",
-   "title": "Thornback boar idle, round 3",
-   "note": "Much subtler: the back no longer moves, just the strip under the bristles darkens as he breathes out; snout tip twitches 1 px; ear prick kept. Draft round 3. Left: today. Right: the new idle loop. True speed, x4.",
-   "ask": [
-    "Breath visible enough to keep, or skip the boar?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.369",
-   "date": "2026-12-11",
-   "lane": "art2",
-   "tag": "Draft: idle motion",
-   "file": "v0.367-idle-brat.gif",
-   "title": "Tunnel rat idle, round 3 (in the game)",
-   "note": "Smaller sniff: the nose tip just brightens a moment instead of lifting. Draft round 3. Left: today. Right: the new idle loop. True speed, x4."
-  },
-  {
-   "version": "v0.369",
-   "date": "2026-12-11",
-   "lane": "art2",
-   "tag": "Draft: idle motion",
-   "file": "v0.367-idle-palerat.gif",
-   "title": "Pale Rat idle, round 3 (in the game)",
-   "note": "Same small sniff in her colours. Draft round 3. Left: today. Right: the new idle loop. True speed, x4."
-  },
-  {
-   "version": "v0.369",
-   "date": "2026-12-11",
-   "lane": "art2",
-   "tag": "Draft: idle motion",
-   "file": "v0.367-idle-prior.gif",
-   "title": "Drowned Prior idle, round 3 (in the game)",
-   "note": "The extra black pixel on the right glance is gone. Draft round 3. Left: today. Right: the new idle loop. True speed, x4."
   }
  ]
 }

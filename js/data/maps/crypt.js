@@ -120,8 +120,8 @@ spawn skeleton 5-6 39 30
 # four corners of the dead off a cross of aisles (door to door, and the north door down the middle). The rich in stone tombs
 # with their effigies (a knight north-west, his neighbour's lid shoved open north-east, a plain one south-east), the
 # poor in wooden coffins, a child's coffin with dried flowers. Story 2, the dead got up: the two open coffins in the middle,
-# a wooden lid caved in. Story 1 ends here: a robber who didn't get out, face down by the coffin he'd stuck his candle on
-# (it still burns). Low cold fog.
+# a wooden lid caved in. Story 1 ends here: a robber who didn't get out, face down by the coffin he'd been prying open
+# (lid ajar, shroud showing; owner, Dec 13: the candle on its lid is gone, it read as inside the coffin). Low cold fog.
 obj open_coffin 21 24
 obj open_coffin 21 30
 obj sarcophagus 12 23 knight
@@ -131,7 +131,7 @@ obj coffin 25 24 cracked
 obj coffin 27 23 wood_broken
 obj sarcophagus 30 23 cracked
 obj robber_remains 14 28
-obj coffin 17 27 candle
+obj coffin 17 27 wood_ajar
 obj coffin 12 30 wood
 obj coffin 16 30 small
 obj coffin 19 30 ajar
