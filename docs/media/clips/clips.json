@@ -12489,7 +12489,8 @@
   "note": "C: take B cleaned up: the figure with the vine X, thorns now mid-green spikes that stick out past the body (round 1's dark thorn tips blended into the outline). D: bolder thorn pairs all round like spiky armour (helper: the head blends into the body a bit more). Helper's pick: C.",
   "ask": [
    "Thornskin: C, D, or keep B?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.438",
@@ -12513,7 +12514,8 @@
   "note": "Your note: the sniff didn't read (Gnawbone's nose just flashed white). Take A: no colour flash; the last 2 px of the snout bob up 1 px and back, twice. Ear and tail unchanged. Helper's pick.",
   "ask": [
    "Sniff: A (snout bobs up) or B (nose twitches in and out)? Or cut the sniff?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.438",
@@ -12522,7 +12524,8 @@
   "tag": "Animation: idles round 2 (draft)",
   "file": "v0.437-id2-sniff-a-brat-full.gif",
   "title": "Rat sniff take A at real size",
-  "note": "Still stand on the left, loop on the right."
+  "note": "Still stand on the left, loop on the right.",
+  "answered": true
  },
  {
   "version": "v0.438",
@@ -12531,7 +12534,8 @@
   "tag": "Animation: idles round 2 (draft)",
   "file": "v0.437-id2-sniff-b-brat.gif",
   "title": "Rat sniff take B: nose twitches in and out (close-up)",
-  "note": "No colour flash; the nose tip pulls back 1 px into the snout and out again, twice (it can't poke forward: the nose already touches the picture edge)."
+  "note": "No colour flash; the nose tip pulls back 1 px into the snout and out again, twice (it can't poke forward: the nose already touches the picture edge).",
+  "answered": true
  },
  {
   "version": "v0.438",
@@ -12540,7 +12544,8 @@
   "tag": "Animation: idles round 2 (draft)",
   "file": "v0.437-id2-sniff-b-brat-full.gif",
   "title": "Rat sniff take B at real size",
-  "note": "Still stand on the left, loop on the right."
+  "note": "Still stand on the left, loop on the right.",
+  "answered": true
  },
  {
   "version": "v0.438",
@@ -12549,7 +12554,8 @@
   "tag": "Animation: idles round 2 (draft)",
   "file": "v0.437-id2-sniff-a-gnaw.gif",
   "title": "Gnawbone sniff take A (both sides, close-up)",
-  "note": "Same snout bob on Old Gnawbone, his right and left heads side by side; breathing unchanged."
+  "note": "Same snout bob on Old Gnawbone, his right and left heads side by side; breathing unchanged.",
+  "answered": true
  },
  {
   "version": "v0.438",
@@ -12558,7 +12564,8 @@
   "tag": "Animation: idles round 2 (draft)",
   "file": "v0.437-id2-sniff-b-gnaw.gif",
   "title": "Gnawbone sniff take B (both sides, close-up)",
-  "note": "Nose twitches in and out on both his sides."
+  "note": "Nose twitches in and out on both his sides.",
+  "answered": true
  },
  {
   "version": "v0.438",
@@ -12570,7 +12577,8 @@
   "note": "Your note: the boar's ear didn't read. A: the whole ear swings back over the last bristle, then springs up into a tall flap, in its dark colour against the light bristles. Tail unchanged. Helper's pick if the ear should carry life.",
   "ask": [
    "Boar: A (bold ear flick) or B (no ear, tail only)?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.438",
@@ -12579,7 +12587,8 @@
   "tag": "Animation: idles round 2 (draft)",
   "file": "v0.437-id2-boarear-a.gif",
   "title": "Boar ear take A (close-up)",
-  "note": "Head close-up of the flick."
+  "note": "Head close-up of the flick.",
+  "answered": true
  },
  {
   "version": "v0.438",
@@ -12588,6 +12597,7 @@
   "tag": "Animation: idles round 2 (draft)",
   "file": "v0.437-id2-boarear-b-full.gif",
   "title": "Boar ear take B: tail only (real size)",
-  "note": "No ear motion at all; only the tail flicks."
+  "note": "No ear motion at all; only the tail flicks.",
+  "answered": true
  }
 ]
