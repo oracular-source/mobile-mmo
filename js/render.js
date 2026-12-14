@@ -763,32 +763,35 @@ Object.keys(EYE_SWAP).forEach(k=>{const sw=EYE_SWAP[k],S=REDO_SPR,P=MOB_POSES[k]
 // them mirrored when standing and walking; attack and cast poses stay as drawn, since they reach toward the target.
 // Set to 1 to undo. The full fix (mirror the shading on the art itself, poses included) is a card for Art 1.
 const WALK_FLIP=-1;
-// Dead that wait for you (Dec 14, Dungeon 1's cistern; js/world.js lieUp). Owner (Dec 14 15:25): no new lying-down art,
-// "do it with what we already have": a skeleton waits as a heap of bones and rises by playing its death backwards (the
-// bones fly up out of the pile, the skull lifts onto them and the body grows up from its feet: anim.js boneCollapse in
-// reverse); a corpse waits under the water (only a bubble now and then gives it away) and claws up out of the water line
-// like the Prior's drowned dead. Same timing on a guest's copy (LIE.up). Returns false for anything else (it just stands).
-function liePile(m){if(m._pile)return m._pile;const n=7,pc=[];let h=Math.abs(Math.sin(m.x*12.9898+m.y*78.233))*1e4;const r=()=>{h=(h*9301+49297)%233280;return h/233280};
-  for(let i=0;i<n;i++){const ox=(r()*12-6),oy=(r()*3-1.5);pc.push({ox:ox,oy:oy,ang:(r()-0.5)*0.9+(r()<0.5?0:Math.PI),len:3+r()*3,bx:(r()*8-4),by:-(4+r()*9),t0:r()*0.25})}
-  return m._pile=pc}
+// Dead that wait for you (Dec 14, Dungeon 1's cistern; js/world.js lieUp). Owner (Dec 14): no new lying-down art, "do it
+// with what we already have". A skeleton is its real death played backwards (owner 15:53: "animate it one way, then do it
+// backwards", like the Skeleton King): the first time it's drawn, anim.js boneCollapse runs its fall to a pile once, off
+// screen, and every step is kept (lieCollapse); it waits as the last step (the heap, skull on top) and rises by playing
+// the steps in reverse, so the bones go back up exactly the way they came down and the body grows back from its feet.
+// A corpse waits under the water (a bubble now and then) and claws up out of the water line like the Prior's drowned
+// dead; on dry stone the floor cracks open into a dark hole and it climbs out of that, the hole closing behind it.
+// Same timing on a guest's copy (LIE.up). Returns false for anything else (it just stands).
+const LIE_FALL=0.7,LIE_STEP=1/60;
+function lieCollapse(m,img){if(m._fall)return m._fall;const n0=fxo.length,np=parts.length;boneCollapse(m,img);const f=fxo.splice(n0,1)[0];
+  const snap=()=>({pc:f.pc.map(q=>[q.x,q.y,q.ang]),sk:[f.sk.x,f.sk.y,f.sk.ang]}),st=[];f.puffed=1;
+  for(let t=0;t<=LIE_FALL+1e-6;t+=LIE_STEP){f.t=t;st.push(snap());bonesTick(f,LIE_STEP)}
+  parts.length=np; // the dust and chips of the practice fall never show
+  f.life=99;return m._fall={f:f,st:st}}
 function lieDraw(m){const img=IMG[m.def.img];if(!img)return false;const skel=m.def.img==='skel'||m.def.death==='bones',x=Math.round(m.x),y=Math.round(m.y);
   const SA=slowArea,tx=Math.floor(m.x/T),ty=Math.floor(m.y/T),wet=!!(SA&&tx>=0&&ty>=0&&tx<SA.w&&ty<SA.h&&SA.slow[ty*SA.w+tx]);
   const p=m.lying?0:Math.min(1,1-Math.max(0,m.getUp||0)/LIE.up); // 0 waiting .. 1 up
-  if(skel){const H=m.def.deathHead||[3,0,9,7,16],sc=img.w/H[4],pc=liePile(m),dirIm=m.dir<0?img.f:img.c,sw=Math.round(H[2]*sc),sh=Math.round(H[3]*sc),
-      sx=m.dir<0?img.w-Math.round((H[0]+H[2])*sc):Math.round(H[0]*sc),headX=x+(H[0]+H[2]/2-H[4]/2)*sc*(m.dir||1),headY=y+1-img.h+H[1]*sc+(sh>>1);
-    m._nsh=p<0.6?6:img.h;
-    // the body growing back up from its feet (the cave-in, backwards), last 40%
-    if(p>0.6){const q=(p-0.6)/0.4,top=Math.round((H[1]+H[3])*sc),bh=img.h-top,hh=Math.max(1,Math.round(bh*(0.2+0.8*q)));
-      lx.globalAlpha=0.4+0.6*q;lx.drawImage(dirIm,0,top,img.w,bh,x-(img.w>>1),y+1-hh,img.w,hh);lx.globalAlpha=1}
-    // the bones: lying in their heap, then flying up into the body and gone once it's whole
-    pc.forEach(b=>{const u=Math.max(0,Math.min(1,(p-b.t0)/0.55));if(u>=1)return;const e=u*u*(3-2*u),
-      X=x+b.ox+(b.bx-b.ox)*e,Y=y+b.oy+(b.by-b.oy)*e-Math.sin(e*3.1)*4,A=b.ang*(1-e)+(Math.PI/2)*e;drawBone(X,Y,A,b.len,1)});
-    // the skull: on top of the heap, lifting up to where the head goes
-    const v=Math.max(0,Math.min(1,(p-0.25)/0.6)),ve=v*v*(3-2*v),SX=Math.round(x+1+(headX-x-1)*ve),SY=Math.round(y-3+(headY-(y-3))*ve);
-    lx.drawImage(dirIm,sx,Math.round(H[1]*sc),sw,sh,SX-(sw>>1),SY-(sh>>1),sw,sh);
-    return true}
-  // a corpse: under the water (or the floor) until it claws its way up out of it
+  if(skel){const F=lieCollapse(m,img),f=F.f,tr=(1-p)*LIE_FALL,k=Math.min(F.st.length-1,Math.round(tr/LIE_STEP)),S=F.st[k];
+    f.t=tr;f.x=m.x;f.y=m.y+1;f.pc.forEach((q,i)=>{q.x=S.pc[i][0];q.y=S.pc[i][1];q.ang=S.pc[i][2]});f.sk.x=S.sk[0];f.sk.y=S.sk[1];f.sk.ang=S.sk[2];
+    if(tr<0.14){m._nsh=img.h} else m._nsh=6;
+    if(tr<=0.001){drawSprite(img,x,y+1,m.dir,0,false);return true}
+    bonesDraw(f);return true}
+  // a corpse: under the water, or under the floor, until it claws its way up out of it
   if(p<=0){m._nsh=4;if(wet){const k=(time*0.7+x*0.37)%3;if(k<0.6){lx.globalAlpha=0.5*(1-k/0.6);lx.fillStyle=AP.floodHi;lx.fillRect(x-2+Math.round(Math.sin(x)*2),y-1-Math.round(k*3),1,1);lx.globalAlpha=1}}return true}
+  if(!wet){ // the hole: cracks open (first 20%), stays while it climbs, closes over the last 15%
+    const o=p<0.2?p/0.2:p>0.85?(1-p)/0.15:1,hw=Math.max(1,Math.round(8*o)),hh=Math.max(1,Math.round(3*o));
+    lx.fillStyle='#3a342c';lx.fillRect(x-hw-1,y-hh,hw*2+2,hh*2+1); // broken rim of the flagstones
+    lx.fillStyle='#060508';lx.fillRect(x-hw,y-hh+1,hw*2,hh*2-1);lx.fillRect(x-hw+1,y-hh,hw*2-2,hh*2+1);
+    lx.fillStyle='#5a5248';for(let i=0;i<4;i++)lx.fillRect(x-hw-2+((i*7+x)%(hw*2+4)),y+hh+(i%2),1,1)} // chips thrown out round it
   const rise=Math.round(img.h*(1-p)*0.9);m._nsh=img.h-rise;const sh=p<0.25?(Math.floor(time*30)%2?1:-1):0;
   lx.save();lx.beginPath();lx.rect(x-img.w,y+2-img.h-2,img.w*2,img.h+2);lx.clip();drawSprite(img,x+sh,y+1+rise,m.dir,0,false);lx.restore();
   if(wet&&p<1){lx.globalAlpha=0.6;lx.fillStyle=AP.floodHi;lx.fillRect(x-(img.w>>1)-1+(Math.floor(time*12)%2),y,img.w+2,1);lx.globalAlpha=1} // water breaking round it

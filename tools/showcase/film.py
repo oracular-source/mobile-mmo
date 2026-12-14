@@ -33,6 +33,8 @@ AREA={'beetlens':'crossroads','stairs':'dungeon1_f2','howl':'wolfwood','bite':'w
 SETUP['cistern']="P.x=16.5*16;P.y=55*16;P.dir=1;P.tx=16.5*16;P.ty=50.2*16;W.focus={x:16.5*16,y:47.5*16};W.n=150;W.god=1;"
 SETUP['cisbones']="P.x=11.5*16;P.y=49.5*16;P.dir=-1;W.focus={x:11*16+8,y:45*16};W.n=85;W.god=1;"
 AREA['cisbones']='dungeon1_f2'
+SETUP['cishole']="P.x=14.5*16;P.y=49.8*16;P.dir=-1;W.focus={x:11*16+8,y:48*16};W.n=80;W.god=1;"
+AREA['cishole']='dungeon1_f2'
 AREA['cistern']='dungeon1_f2'
 # Family animations (v0.134): one attack, then the death. type, how far you stand, which area.
 for _k,(_t,_g,_a) in {'beetlebite':('beetle',12,'crossroads'),'ironbite':('ironshell',20,'crossroads'),'boarbite':('boar',16,'wolfwood'),

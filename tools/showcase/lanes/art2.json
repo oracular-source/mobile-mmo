@@ -3,6 +3,39 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.459",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Dungeon 1",
+   "file": "v0.459-cistern-bones.gif",
+   "title": "Skeleton: its real death, played backwards",
+   "note": "Your note: the skeleton now runs its actual death (the same fall into a bone heap) once, off screen, and rises by playing it in reverse: each bone flies back up the path it fell along, the skull lifts off the heap and the body grows back from its feet. 3x.",
+   "ask": [
+    "Does the reverse read now?"
+   ]
+  },
+  {
+   "version": "v0.459",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Dungeon 1",
+   "file": "v0.459-cistern-hole.gif",
+   "title": "Corpse on the stone: a hole opens and it climbs out",
+   "note": "On dry flagstone the floor cracks open into a dark hole (broken rim, chips thrown out), the corpse claws up out of it and the hole closes behind it. In the water they still come up out of the water line. 2x.",
+   "ask": [
+    "Hole size and how it closes OK?"
+   ]
+  },
+  {
+   "version": "v0.459",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Dungeon 1",
+   "file": "v0.459-cistern-ambush.gif",
+   "title": "The whole ambush with the new rises",
+   "note": "Walk in, all six rise (you liked all six at once)."
+  },
+  {
    "version": "v0.452",
    "date": "2026-12-14",
    "lane": "art2",
@@ -12,7 +45,8 @@
    "note": "Your call: the room looks empty (two bone heaps, still water); step in through either door and all six rise at once (corpses claw up out of the water or the floor, the skeletons fly back together from their heaps) and come at you. One group now, so they all come together: extra trash XP to kite.",
    "ask": [
     "Does the ambush feel right (all six at once, from either door)?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.452",
@@ -24,7 +58,8 @@
    "note": "The skeleton's death played backwards: bones fly up out of the heap, the skull lifts onto them and the body grows up from its feet. Shown at 2x.",
    "ask": [
     "Does the bone heap read before it rises, and does the reassembly read?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.449",
