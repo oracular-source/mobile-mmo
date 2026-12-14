@@ -12099,7 +12099,8 @@
    "Weakest ones by the helpers' own squint test: Rat Whisker, Wolf Pelt (looks like a bat/beetle), Hide mantle, Scepter (gold trident?), Staff (plain stick). Redo any of these?",
    "Robe is the one purple piece of clothing (casters). Keep the colour, or undyed grey like the rest?",
    "Any picture you can't name without the label?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.420",
@@ -12111,6 +12112,22 @@
   "note": "The same pictures at the size they'd be in your bag on a phone (3x), with the rarity borders: white, green, blue, pink. Bottom row is junk and keys (no border).",
   "ask": [
    "Rarity as the square's border colour: enough, or also a small coloured corner/dot?"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.421",
+  "date": "2026-12-13",
+  "lane": "art2",
+  "tag": "Draft: item pictures 2",
+  "file": "draft-ic1-r2-items.png",
+  "title": "Item pictures round 2: every item its own picture (all 148)",
+  "note": "Your round 1 notes: each item now has its own picture taken from how it looks on the character (weapon look tiers and boss colours, class gear colours, off-hand looks). White/green plain, blue in the class's Zone 1 colours, pink in the boss's colours (Skeleton King bone and violet, Malrec ash and ember, Drowned Prior sea green). Rings plain bands, pinks a gold band with a small stone; necklaces plain chains/cords. Redone: scepter (round head, no prongs), hide mantle (fur-collared cape), wolf pelt (rolled and tied). Border = rarity. Shown at 4x, grouped by slot.",
+  "ask": [
+   "Do the tiers step up the way you'd expect (e.g. Rusty Sword → Grave-iron → Gravewarden → Malrec's)?",
+   "Scepter, hide mantle and wolf pelt read now?",
+   "Cloaks are drawn from the back (a front view read as a coat): OK?",
+   "Any item whose picture doesn't match how you picture it?"
   ]
  }
 ]
