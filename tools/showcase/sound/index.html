@@ -32,13 +32,16 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
 <div class="band" id="amb">
-<p class="tag">Sound chat · ambience round 2 · Dec 13 · <b>in the game now</b> (take C, Settings → Sound → Ambience slider)</p>
+<p class="tag">Sound chat · ambience round 3 · Dec 13 night · <b>in the game now</b></p>
+<p><b>Your notes, done:</b> all sound louder (about twice as loud, with a limiter so nothing distorts); fire rebuilt so it crackles like a real campfire; bats squeakier; the chapel's fallen bell is now a dull cracked toll; fish jump out of the chapel pond with the splash; the dog redrawn bigger and golden, lying down, head rising when it wakes. Cut: signpost creak, branch groan, soil shifting, ash-circle embers, the chapel cult chant.</p>
 <h1>Ambience: sounds come from what you see</h1>
 <p><b>New (your Dec 13 notes):</b> in the game every nearby sound now comes from something on the map and gets louder as you walk up to it: the campfire crackles where it burns, the creek rushes as you reach the water, the anvil rings from the forge, birds and owls sit in the trees, drips come from the water. Critters make noise when they react: crows caw as they take off (a group goes caw-caw-caw), frogs croak when you're near (silent when they jump), rabbits rustle and snap a twig as they bolt, deer thump off, horses snort, bats chitter, owls hoot from their branch. Only the far wolf howl, the cult chant and the far bells stay unplaced, faint in the background. Cut: the door and the well chain. <b>New dog</b> by the smith: asleep, lifts its head with a huff when you come close, barks if you walk right up.</p>
 <p class="note"><b>Best test is the game itself</b> (below). These buttons are the old soundboard: here sounds come from random sides, since there's no map.</p>
 <div class="board" id="ambcrit"></div>
-<img src="docs/media/clips/v0.381-town-dog.gif" alt="the dog by the forge: asleep, head up, barking" style="max-width:100%;image-rendering:pixelated;border:2px solid var(--edge);border-radius:6px;margin:8px 0">
-<div class="ask"><b>Dog questions</b><ol><li>Does the dog read as a dog while asleep? (Up close and barking it reads; asleep it's a small brown curl.)</li><li>Right spot by the forge, and right amount of barking?</li></ol></div>
+<img src="docs/media/clips/v0.390-town-dog-2.gif" alt="the redrawn dog by the forge" style="max-width:100%;image-rendering:pixelated;border:2px solid var(--edge);border-radius:6px;margin:8px 0">
+<img src="docs/media/clips/v0.390-chapel-fish.gif" alt="a fish jumping in the chapel pond" style="max-width:100%;image-rendering:pixelated;border:2px solid var(--edge);border-radius:6px;margin:8px 0">
+<img hidden src="docs/media/clips/v0.381-town-dog.gif" alt="the dog by the forge: asleep, head up, barking" style="max-width:100%;image-rendering:pixelated;border:2px solid var(--edge);border-radius:6px;margin:8px 0">
+<div class="ask"><b>Dog questions</b><ol><li>New dog: does it read as a dog now, asleep and with its head up?</li><li>Fish: high and often enough, or should it jump higher / more often?</li><li>Fire: does the campfire sound like fire now?</li></ol></div>
 <h2>The soundboard (Dec 11 takes)</h2>
 <p>Each area gets its own background: a faint <b>bed</b> (wind, a damp hum) and <b>scenery sounds</b> that come now and then from different sides, sometimes far away (quieter, duller). Every sound is made in code and nothing repeats exactly. Three ways to do it:</p>
 <div class="board" id="ambtakes" style="grid-template-columns:repeat(3,1fr)"></div>
@@ -606,7 +609,7 @@ var ITEMS={o:{rar:'orb'},k:{rar:'key'},w:{rar:'rare',slot:'weapon'}};var cur='of
       for(const [k,n] of AREAS){if(tour!==my)return;if(!AMBIENCE[k])continue;tn.textContent='Walk: '+n+' (take '+AMB_TAKES[take].name+')';ambStart(k,take);await wait(20000)}
       if(tour===my){ambStop();b.classList.remove('on');tn.textContent='Walk done.'}},'big');
     mk(tr,'■ Stop','silence',()=>{stopAll();tn.textContent='Stopped.'},'big');
-    const cb=document.getElementById('ambcrit');const CN={crow:'crows take off',frog:'frog croak',rabbit:'rabbit bolts',deer:'deer bounds off',owl:'owl',horse:'horse snort',bat:'bats',dog_bark:'dog barks',dog_huff:'dog wakes'};
+    const cb=document.getElementById('ambcrit');const CN={fish:'fish splash',crow:'crows take off',frog:'frog croak',rabbit:'rabbit bolts',deer:'deer bounds off',owl:'owl',horse:'horse snort',bat:'bats',dog_bark:'dog barks',dog_huff:'dog wakes'};
     if(typeof AMB_CRITTER!=='undefined')for(const k in AMB_CRITTER)mk(cb,CN[k]||k,'critter',async b=>{b.classList.add('on');const C=AMB_CRITTER[k],n=k==='crow'?3:1;
       for(let j=0;j<n;j++){const d=j?Math.random()*0.35:0;C.s.forEach((nm,i)=>{if(C.p&&Math.random()>C.p[i])return;ambPlay(actx,anoise,arev,ambBus(),nm,actx.currentTime+0.02+d+(C.at?C.at[i]:0),SFX_BASE*AMB_LEVEL,(Math.random()*2-1)*0.5,false,ambRR(C.pitch,1))})}
       await wait(1200);b.classList.remove('on')});

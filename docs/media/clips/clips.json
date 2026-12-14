@@ -9514,5 +9514,29 @@
   "file": "v0.385-pp2-attacks-ironshell.gif",
   "title": "Ironshell: pincer snap (approved)",
   "note": "Unchanged."
+ },
+ {
+  "version": "v0.390",
+  "date": "2026-12-13",
+  "lane": "sound",
+  "tag": "Sound: town dog",
+  "file": "v0.390-town-dog-2.gif",
+  "title": "The dog by the forge, redrawn",
+  "note": "Bigger golden dog lying in a sphinx pose; head rises when you come close, barks lying down.",
+  "ask": [
+   "Does it read as a dog now, asleep and with its head up?"
+  ]
+ },
+ {
+  "version": "v0.390",
+  "date": "2026-12-13",
+  "lane": "sound",
+  "tag": "Sound: chapel pond fish",
+  "file": "v0.390-chapel-fish.gif",
+  "title": "Fish jumping in the chapel pond",
+  "note": "A silver fish leaps out now and then with a splash; the splash sound plays as it lands.",
+  "ask": [
+   "High and often enough?"
+  ]
  }
 ]
