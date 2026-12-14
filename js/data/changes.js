@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'The mire and creek beetles now idle too: their feelers sway back and taste the air while they stand around.',
     'Sound: the wizard\'s orb hum now fades away gently instead of stopping short.',
     'Rogue: Backstab now works from the front too, for half the hit it does from behind, so it\'s useful from level 1. From behind, from Hide or on a stunned target it hits as hard as before.',
     'Moves that hit more than once (Stab, Flurry, Hundred Fists, Crane Kick) now roll each hit on its own: one blow can miss while the others land, instead of the whole move missing.',

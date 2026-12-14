@@ -11,7 +11,7 @@ APPROVED = {'gnaw': 'gnaw', 'brat': 'brat', 'palerat': 'palerat', 'bellringer': 
 # ID1 (Art 1, Dec 14): the 8-direction animals (W5) stand in their new side picture, so their loops are redrawn on it
 # (tools/idle/dir_*_idle.py -> <key>_d8.json). Marked 'd8' so the game checks them against MOB_DIRS[k].v.e.stand; an
 # optional 'w' list is a monster's own left-facing frames (Gnawbone). A d8 draft replaces the old one for that key.
-D8 = {'boar': 'boar_d8', 'brat': 'brat_d8', 'palerat': 'palerat_d8', 'gnaw': 'gnaw_d8', 'ironshell': 'ironshell_d8'}
+D8 = {'beetle': 'beetle_d8', 'boar': 'boar_d8', 'brat': 'brat_d8', 'palerat': 'palerat_d8', 'gnaw': 'gnaw_d8', 'ironshell': 'ironshell_d8'}
 
 
 def build():
