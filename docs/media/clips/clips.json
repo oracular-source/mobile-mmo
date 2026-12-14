@@ -10337,7 +10337,8 @@
   "note": "Side views: the chin row under the buck teeth is gone, so the jaw ends level with the teeth. SE/SW: one cheek row under the eyes removed. Teeth, eyes, scar, torn ear and the bite motion unchanged; N/S/NE/NW untouched.",
   "ask": [
    "Slim enough, or taper the snout one more pixel?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.404",
@@ -10390,7 +10391,8 @@
   "ask": [
    "Facing the way it walks now?",
    "Pincers read a bit rounder at this angle: OK?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.404",
@@ -10411,7 +10413,8 @@
   "note": "Same head turn on the up-diagonals (smaller head kept). Eye moved up a row there and on the down-diagonals.",
   "ask": [
    "Eye in the right spot now?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.404",
@@ -10459,5 +10462,105 @@
    "Keep the roof, or go back to bare posts?",
    "Anything else on the well?"
   ]
+ },
+ {
+  "version": "v0.412",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 7 (draft)",
+  "file": "v0.412-pp7-gnaw-heads.png",
+  "title": "Old Gnawbone: head measured against his skinny views",
+  "note": "Top = round 6, bottom = round 7. Lines: blue ear top, red eye, yellow jaw. His side head was 7 rows ear-to-eye and 5 eye-to-jaw with the jaw running straight into the chest; now 6 and 4 with the snout tapering to the nose and a little cut under the chin, so it matches his S/SE head."
+ },
+ {
+  "version": "v0.412",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 7 (draft)",
+  "file": "v0.412-pp7-compass-gnaw.gif",
+  "title": "Old Gnawbone: slimmer side head",
+  "note": "Left/right only (walk, stand and every side bite frame). Teeth, eye, scar, torn ear, body and bite motion unchanged; S/SE/SW/N/NE/NW untouched.",
+  "ask": [
+   "Side head slim enough now (it's a touch skinnier than SE, on purpose)?"
+  ]
+ },
+ {
+  "version": "v0.412",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 7 (draft)",
+  "file": "v0.412-pp7-loop-gnaw.gif",
+  "title": "Old Gnawbone: walking a loop",
+  "note": ""
+ },
+ {
+  "version": "v0.412",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 7 (draft)",
+  "file": "v0.412-pp7-bites-gnaw.gif",
+  "title": "Old Gnawbone: bite with the slimmer side head",
+  "note": "Same motion; the open-mouth heads were rebuilt on the new rows so nothing jumps."
+ },
+ {
+  "version": "v0.412",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 7 (draft)",
+  "file": "v0.412-pp7-modelsheet-beetle.png",
+  "title": "Mire beetle: model sheet with guide lines",
+  "note": "Every view at one scale, feet on one line; boxes = pincers, yellow = gap between the pincer roots, red = gap between the tips, numbers under each view. Before: the up-diagonal pincers stuck out 4.2 px, straight and parallel, roots 2.8 apart. Now: 2.8 px out, roots 4.2 apart (the approved SE view is 4.5), each hooks in at the tip."
+ },
+ {
+  "version": "v0.412",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 7 (draft)",
+  "file": "v0.412-pp7-compass-beetle.gif",
+  "title": "Mire beetle: shorter, wider, hooked up-diagonal pincers",
+  "note": "Up-diagonals only; head from round 6 kept.",
+  "ask": [
+   "Pincers wide and short enough now?"
+  ]
+ },
+ {
+  "version": "v0.412",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 7 (draft)",
+  "file": "v0.412-pp7-loop-beetle.gif",
+  "title": "Mire beetle: walking a loop",
+  "note": ""
+ },
+ {
+  "version": "v0.412",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 7 (draft)",
+  "file": "v0.412-pp7-modelsheet-ironshell.png",
+  "title": "Ironshell: model sheet with guide lines",
+  "note": "Same sheet. Up-diagonal pincers now sized to the Ironshell's own front view: roots 7.1 apart (was 4.2; its SE is 8.5), 8.5 across at the widest, 5.4 px long (SE 6.7), curve matches SE."
+ },
+ {
+  "version": "v0.412",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 7 (draft)",
+  "file": "v0.412-pp7-compass-ironshell.gif",
+  "title": "Ironshell: wider, shorter, hooked up-diagonal pincers",
+  "note": "Solid grey with pale tips: the pale inner edge the front view has looked like holes at this angle, so it's left off here.",
+  "ask": [
+   "Pincers wide enough and reading as pincers?",
+   "OK without the pale inner edge on the up-diagonals?"
+  ]
+ },
+ {
+  "version": "v0.412",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 7 (draft)",
+  "file": "v0.412-pp7-loop-ironshell.gif",
+  "title": "Ironshell: walking a loop",
+  "note": ""
  }
 ]

@@ -50,6 +50,16 @@ REFERENCES (Dec 13) and what was taken from them
   and rump drop (wind), head thrust up 2 rows with the nose over the teeth and red mouth (smear), shut (hit), settling
   (rec). Walk head size, pink ears and yellow incisors every frame; frame sizes unchanged (side 34 x 15, front 25 x 15,
   back 25 x 18). Small rats (dir_smallrats.py) unchanged.
+- Round 7 (owner, Dec 13 22:51: "a little slimmer on the left and right ... make the head a little bit less fat ...
+  southeast, southwest and south ... pretty skinny"), no new research: his side head measured against SE (fill rows,
+  ear top -> eye 6, eye -> jaw bottom 5, nose 2 rows under the eye, snout top stepping down 1 row per column). E / W
+  were ear -> eye 7, eye -> jaw 5 with the jaw running straight into the chest. Now GNAW_E_HEAD (and so his W head,
+  walk, stand, closed and open bite heads, BITES['gnaw']['w'] too): one skull row out (ear -> eye 6, GNAW_HEAD_DY 7 -> 6),
+  the cheek row under the eye merged into the nose row (eye -> jaw 4, the nose the lowest, most forward point of a
+  snout that narrows 1 px per row), and a cut under the jaw (',' in a head grid clears pixels in swap_head) so the chin
+  ends short behind the buck teeth with outline between jaw and throat. Open heads (wind / smear) built on the same
+  rows. Teeth, eye, scar through his right eye, torn left ear, ear size, body, legs, tail, bite motion and
+  S / SE / SW / N / NE / NW unchanged. Before / after: /tmp/wp/r7/gnaw-heads.png.
 Round 1-3 notes: diagonals keep the side view's colours, spikes, scars and leg length; the head is a cone pointing down-right
 (SE) with both eyes on a line across the cone, a lit ridge, the pink nose at the tip and (brat) the yellow teeth under
 it; from up-right (NE) only the back of the skull, both ears and a pink nose tip past the cheek (no face).
@@ -200,34 +210,22 @@ GNAW_E_HEAD = [
     "...pPkPp..ppp......",
     "...pPPPp.pPPPp.....",
     "....pPp..pPPPp.....",
-    ".....aAAAApPpAA....",
-    "....aAAAAAAAAAAA...",
+    "....aAAAAApPpAAA...",
     "...aAAAAAAAASAAAA..",
     "..aaAAAAAAAAAeAAAA.",
-    ".aaaaAAAAAAAASAAAAp",
     "aaaaaaaAAAAAaSAAApp",
-    # Round 4 (owner, Dec 13): teeth showing ALL the time, walking and standing too: two big amber buck teeth under
-    # the nose (3 rows, a dark amber line 'j' between them, so they read as a pair, not stripes). Amber 'i', a tooth
-    # colour, never the bone's pale yellow. Round 5 (owner, Dec 13): ONLY the two buck teeth; round 4's row of sharp
-    # teeth along the mouth is gone (a short black mouth line behind the buck teeth stays).
     "aaaaaaaaadddddkiji.",
     "aaaaaaaaaddkkkkiji.",
-    "aaaaaaaaadddddkiji.",
-    # Round 6 (owner, Dec 13 22:29: "a little bit fat ... slim it a teeny bit"): the chin row that hung under the
-    # teeth ("aaaaaaaaaddddd") is gone, so the jaw ends level with the bottom of the buck teeth: the face is a row
-    # less deep from the eye down. Only the neck's own pixels stay on that row.
-    "aaaaaaaaad.........",
+    "aaaaaaaa,,,dddkiji.",
+    "aaaaaaa,,,,,,,,,,,,",
 ]
-# Bite heads. Round 4 (owner, Dec 13): the angry eyebrows are gone (round 3's GNAW_MEAN brow); the eye stays as the
-# walk's. Open (wind / smear): the gape is level, the two buck teeth hang from the upper jaw over the red mouth, the
-# lower jaw dropped (round 5: no other teeth, not even the lower incisor: only the two buck teeth). Closed (hit /
-# rec): the walk's shut mouth with the buck teeth showing.
-GNAW_E_HEAD_OPEN = [r.ljust(19, '.') for r in GNAW_E_HEAD[:10]] + [
+GNAW_E_HEAD_OPEN = [r.ljust(19, '.') for r in GNAW_E_HEAD[:8]] + [
     "aaaaaaaaaaaaaddiji.",
     "aaaaaaaaaaaaarriji.",
     "aaaaaaaaaaaarrrikk.",
     "aaaaaaaaaaadrrrk...",
-    "aaaaaaaaaadddddk...",
+    "aaaaaaaaaddddk.....",
+    "aaaaaaaa,,,,,,.....",
 ]
 GNAW_E_HEAD_BITE = list(GNAW_E_HEAD)
 def _gnaw_w_head(h):
@@ -240,7 +238,7 @@ def _gnaw_w_head(h):
     g[1][5] = 'P'; g[2][11] = 'k'
     return S(g)
 GNAW_W_HEAD, GNAW_W_HEAD_OPEN, GNAW_W_HEAD_BITE = (_gnaw_w_head(h) for h in (GNAW_E_HEAD, GNAW_E_HEAD_OPEN, GNAW_E_HEAD_BITE))
-GNAW_HEAD_DX, GNAW_HEAD_DY = 13, 7   # the eye inside the head grids
+GNAW_HEAD_DX, GNAW_HEAD_DY = 13, 6   # the eye inside the head grids (round 7: a skull row less, was 13, 7)
 
 def reoutline(rows, x0):
     """From column x0 rightwards: outline every empty pixel touching fill, drop outline pixels touching none."""
@@ -264,7 +262,8 @@ def swap_head(rows, head, top=0, wide=48):
     x0, y0 = ex + 4 - GNAW_HEAD_DX, ey - 1 - GNAW_HEAD_DY
     for j, r in enumerate(head):
         for i, c in enumerate(r):
-            if c != '.': g[y0 + j][x0 + i] = c
+            if c == ',': g[y0 + j][x0 + i] = '.'     # round 7: ',' clears (the cut under his jaw)
+            elif c != '.': g[y0 + j][x0 + i] = c
     return reoutline(S(g), 30)
 
 # Gnawbone's side walk. Round 3 slid only the feet along the ground row under legs that stayed put; round 4 moved

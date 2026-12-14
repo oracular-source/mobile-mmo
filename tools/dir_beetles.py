@@ -77,6 +77,24 @@ mirrored across the line (flip_diag), tips 2 px apart with ground between. One r
 edge; Ironshell's NE eye now on the head's 3rd row (round 5's sat on the bottom edge) and its SE eyes a row higher too
 (outline unchanged). SE/SW heads already face down-right: kept. Bites (side/front/back) untouched. Canvases: beetle NE
 23 x 16 (25 x 16 padded), Ironshell NE 32 x 22 (34 x 22 padded) (3 spare rows on top for the jaws, feet on the bottom row).
+ROUND 7 (owner, Dec 13 22:51: "do the little line thing ... on NE/NW the pincers could be a little wider, and they're
+a little bit too long and straight"): new modelsheet(k) (modelsheet-<mob>.png): all 8 standing views side by side at
+one scale, feet on one line, guide lines from the approved SE at shell top, pincer tip, belly and feet, each view's
+pincers boxed with a yellow root-to-root line and a red tip-to-tip line and its numbers under it (pincer_numbers:
+reach = straight root-to-tip px, bend = how far the prong bows off that line, spread = root to root, gap = tip to tip).
+Measured before (round 6) -> after (round 7), the SE as the target:
+  mire beetle  SE: reach 3.0/1.4, bend 1.0/0.7, spread 4.5, gap 2.2
+               NE: reach 4.2 -> 3.6, bend 0.7 -> 0.6 (+ a hooked tip), spread 2.8 -> 4.2, gap 2.8; 5 px -> 4 px a jaw,
+               4.2 -> 2.8 px past the head's front corner
+  Ironshell    SE: reach 6.7/4.0, bend 1.8/2.0, spread 8.5, gap 2.8
+               NE: reach 4.2 -> 3.6, bend 0.7 -> 1.1, root spread 2.8 -> 4.2 (5.7 across at the widest), gap 2.8;
+               4.2 -> 2.8 px past the head's front corner
+NE/NW jaws only (head, eye and position from round 6 kept; every other view and the attacks untouched): each jaw now
+leaves the head's side edge 2 px back from the front corner (not the corner itself), runs forward along the diagonal
+and hooks in to the pale tip, the near jaw still the far one mirrored across the walk diagonal (flip_diag), a pixel of
+ground between the tips. Ironshell's stays 2 thick but solid grey with only the pale tip (a pale inner edge on a
+45-deg staircase read as holes, as round 3 found). One less spare row on top (beetle NE 25 x 15, Ironshell NE 34 x 21
+padded; feet still on the bottom row).
 Kept as they are: the side stand (REDO_SPR, v0.306 straight pincers) and the approved front/back walks (tools/ns_beetles.py
 S_FRAMES / N_FRAMES; the front/back attacks are rebuilt from the same parts and assert-equal to them at rest). New: the
 side walk's two steps (the live single 'step' replaced by A / B triplet steps on the stand's body), both diagonals,
@@ -244,15 +262,17 @@ def beetle_ne(pose):
     f.part(art(B_NE_SHELL, 2, 2 + B_NE6_T))
     return f.rows()
 
-B_NE6_T = 3                       # spare rows on top for the jaws (the old canvas shifted down; feet stay on the bottom row)
+B_NE6_T = 2                       # spare rows on top for the jaws (round 7: 2, the shorter jaws need one less; feet on the bottom row)
 B_NE6_W = 23                      # canvas width (was 24: the jaws no longer reach as far right)
 B_NE6_FRONT = (17, 2 + B_NE6_T)   # the head's front corner; its walk line x + y = 19 runs through the dome's far end
 B_NE6_HEAD = {(x - 3, y): c for y, r in enumerate([".QQQ",    # lit top edge
                                                     "Qqqq",
                                                     "qqqe",    # near eye on the near (lower-right) edge
                                                     "qqq."]) for x, c in enumerate(r) if c != '.'}
-B_NE6_JAW = {(-1, -1): 'Q', (-1, -2): 'Q', (0, -3): 'Q', (1, -4): 'Q', (2, -4): 'h'}   # far jaw: root off the head's
-# top edge, out (up), forward (up-right), in to the pale tip; tips 2 px apart with ground between (an open pair)
+B_NE6_JAW = {(-2, -1): 'Q', (-1, -2): 'Q', (0, -3): 'Q', (1, -3): 'h'}   # round 7 far jaw: root off the head's
+# upper-left side (not its front corner), forward along the diagonal, then hooking in (right) to the pale tip: roots
+# 4.2 px apart (the SE's are 4.5), tips 2.8 apart with a pixel of ground between, 4 px long (round 6: 5 px, roots 2.8
+# apart, two parallel rods)
 
 # =====================================================================================================================
 # IRONSHELL diagonals: the same layout about 2x, the dome built by shell() from row spans so SE and NE are the same
@@ -325,7 +345,7 @@ def ironshell_ne(pose):
     f.part(art(I_NE_SHELL, 2, 3 + I_NE6_T))
     return f.rows()
 
-I_NE6_T = 3                       # spare rows on top for the jaws
+I_NE6_T = 2                       # spare rows on top for the jaws (round 7: 2)
 I_NE6_W = 32                      # canvas width (was 37)
 I_NE6_FRONT = (26, 2 + I_NE6_T)   # the head's front corner; walk line x + y = 28 through the dome's far end
 I_NE6_HEAD = {(x - 5, y): c for y, r in enumerate(["..QQQQ",    # lit top edge
@@ -334,8 +354,12 @@ I_NE6_HEAD = {(x - 5, y): c for y, r in enumerate(["..QQQQ",    # lit top edge
                                                     "qqqqqq",
                                                     "qqqqq.",
                                                     "qqqq.."]) for x, c in enumerate(r) if c != '.'}
-I_NE6_JAW = {(-1, -1): 'Q', (0, -1): 'Q', (-1, -2): 'Q', (0, -2): 'h', (0, -3): 'Q', (1, -3): 'h', (1, -4): 'Q',
-             (2, -4): 'H'}   # far jaw: 2 thick at the root, grey outside, pale inner edge, hooking in to the pale tip
+I_NE6_JAW = {(-5, 0): 'Q', (-4, 0): 'Q', (-5, -1): 'Q', (-4, -1): 'Q', (-4, -2): 'Q', (-3, -2): 'Q', (-3, -3): 'Q',
+             (-2, -3): 'Q', (-1, -3): 'Q', (0, -2): 'H'}
+# round 7b (coordinator: scale to the Ironshell's own sheet, not the mire beetle's): far jaw rooted 2 thick on the
+# head's upper-left side, flaring out and forward as a solid 2-thick staircase, then hooking down-in to the pale tip
+# (no pale inner edge: at 45 deg it read as holes); the near jaw its mirror (flip_diag). Root spread 7.1 (round 6:
+# 2.8), 8.5 across at the widest, reach 5.4 (SE 6.7), tips 2.8 apart with ground between.
 
 I_SE_HOOK = ["QQ.....", "QQh....", ".QQQh..", "..QQQQh"]
 I_SE_NEAR = art(I_SE_HOOK, 19, 15)
@@ -686,10 +710,103 @@ def _checks():
             if b: bad.append((k, d, key, b[:4]))
     return bad
 
+# =====================================================================================================================
+# MODEL SHEET (round 7, owner Dec 13 22:51: "do the little line thing ... like for the rats"): every standing view side
+# by side at one scale, feet on one ground line, guide lines across all of them at the approved SE view's shell top,
+# pincer tip, belly and feet rows, and on each view its two pincers measured: root-to-root (yellow, how far apart they
+# start), tip-to-tip (red, the gap they close on), and under the view the length / spread / tip gap / bend numbers.
+# =====================================================================================================================
+def _pale(c): return c in 'hHt'
+
+def pincer_px(k, d):
+    """The standing view's pincers as prongs [(pixels in frame coords, root, tip)], before any mirroring."""
+    big = k == 'ironshell'
+    def prong(px, root):
+        tips = [p for p, c in px.items() if _pale(c)]
+        tip = max(tips or list(px), key=lambda p: (p[0] - root[0]) ** 2 + (p[1] - root[1]) ** 2)
+        return (set(px), root, tip)
+    sh = lambda px: {(x + 1, y): c for (x, y), c in px.items()}          # the diagonals' 1-column padding
+    if d == 'se':
+        near, far = (I_SE_NEAR, I_SE_FAR) if big else (B_SE_NEAR, B_SE_FAR)
+        return [prong(sh(near), min(sh(near))), prong(sh(far), min(sh(far), key=lambda p: (p[1], p[0])))]
+    if d == 'ne':
+        (fx, fy), rel = (I_NE6_FRONT, I_NE6_JAW) if big else (B_NE6_FRONT, B_NE6_JAW)
+        jaw = sh(at(rel, fx, fy)); other = flip_diag(at(rel, fx, fy), fx + fy); other = sh(other)
+        # root = the jaw pixel furthest back along the walk (lowest x - y), i.e. where it leaves the head
+        rt = lambda px: min(px, key=lambda p: (p[0] - p[1], -p[1]))
+        return [prong(jaw, rt(jaw)), prong(other, rt(other))]
+    if d == 'e':
+        S = SIDE[k]; px = {(S['ax'] + x, S['ay'] + y): c for x, y, c in PINCERS_E[k]['closed']}
+        return [prong(px, (S['ax'], S['ay']))]
+    if d == 's':
+        (x0, y0, mw) = (10, 12, 10) if big else (6, 8, 6)
+        half = MAND_S[k]['closed']
+        L = {(x0 + x, y0 + y): c for x, y, c in half}; R = {(x0 + mw - x, y0 + y): c for x, y, c in half}
+        return [prong(L, (x0, y0)), prong(R, (x0 + mw, y0))]
+    if d == 'n':
+        raw = back_raw(k); cut = len(raw) - len(VIEWS[k]['n']['stand']); top = 1 + TOP_N - cut
+        Wd = len(raw[0]); half = JAW_N[k]['closed']
+        L = {(x, top + y): c for x, y, c in half}; R = {(Wd - 1 - x, top + y): c for x, y, c in half}
+        return [prong(L, (half[0][0], top + half[0][1])), prong(R, (Wd - 1 - half[0][0], top + half[0][1]))]
+
+def pincer_numbers(k, d):
+    """Length (straight root -> tip distance), spread (root to root) and tip gap (tip to tip)
+    in px, bend = how far the prong bows off the straight root->tip line (0 = a straight rod)."""
+    pr = pincer_px(k, d)
+    def bend(px, a, b):
+        (x0, y0), (x1, y1) = a, b; L = math.hypot(x1 - x0, y1 - y0) or 1
+        return max(abs((x1 - x0) * (y0 - y) - (x0 - x) * (y1 - y0)) / L for x, y in px)
+    lens = [round(math.hypot(t[0] - r[0], t[1] - r[1]), 1) for _, r, t in pr]
+    out = {'len': lens, 'bend': [round(bend(*p), 1) for p in pr]}
+    if len(pr) == 2:
+        (_, r1, t1), (_, r2, t2) = pr
+        out['spread'] = round(math.hypot(r1[0] - r2[0], r1[1] - r2[1]), 1)
+        out['gap'] = round(math.hypot(t1[0] - t2[0], t1[1] - t2[1]), 1)
+    return out
+
+def modelsheet(k, path, scale=6):
+    from PIL import Image, ImageDraw
+    W = _W(); fr = [(d, VIEWS[k][d]['stand'], fl) for d, fl in ORDER]
+    gap = 7; Wd = gap + sum(len(r[0]) + gap for _, r, _ in fr); H = max(len(r) for _, r, _ in fr) + 4; base = H - 2
+    im = _img(Wd, H); x = gap; spots = []
+    for d, rows, fl in fr:
+        y0 = base - len(rows) + 1; W.paste(im, rows, PALS[k], x, y0, fl); spots.append((d, rows, fl, x, y0)); x += len(rows[0]) + gap
+    lab = 30; big = im.resize((Wd * scale, H * scale), Image.NEAREST)
+    sheet = Image.new('RGB', (big.width + 70, big.height + lab), W.GROUND)   # 70 px on the right for the line names
+    sheet.paste(big, (0, 0)); dr = ImageDraw.Draw(sheet)
+    c = lambda X, Y: (X * scale + scale // 2, Y * scale + scale // 2)
+    # guide lines from the approved SE view: shell top, pincer tip, belly (lowest dome row), feet
+    _, rows, fl, sx, sy = next(s for s in spots if s[0] == 'se' and not s[2])
+    dome = [y for y, r in enumerate(rows) if 'C' in r]
+    tipy = max(t[1] for _, _, t in pincer_px(k, 'se'))
+    for name, Y, col in (('shell top', sy + dome[0], (60, 90, 150)), ('pincer tip', sy + tipy, (170, 60, 60)),
+                         ('belly', sy + dome[-1], (90, 110, 80)), ('feet', base, (70, 80, 60))):
+        yy = Y * scale + scale // 2; dr.line([(0, yy), (sheet.width, yy)], fill=col, width=1)
+        dr.text((sheet.width - 62, yy - 11 if name != 'feet' else yy + 1), name, fill=col)   # labels at the right end
+    for d, rows, fl, x0, y0 in spots:
+        w = len(rows[0]); m = (lambda X: w - 1 - X) if fl else (lambda X: X)
+        pr = pincer_px(k, d)
+        for px, r, t in pr:   # outline each prong's pixels thinly so the shape reads apart from the head
+            for (X, Y) in px:
+                a = ((x0 + m(X)) * scale, (y0 + Y) * scale); dr.rectangle([a, (a[0] + scale - 1, a[1] + scale - 1)], outline=(230, 200, 90))
+        if len(pr) == 2:
+            (_, r1, t1), (_, r2, t2) = pr
+            dr.line([c(x0 + m(r1[0]), y0 + r1[1]), c(x0 + m(r2[0]), y0 + r2[1])], fill=(250, 220, 60), width=2)
+            dr.line([c(x0 + m(t1[0]), y0 + t1[1]), c(x0 + m(t2[0]), y0 + t2[1])], fill=(230, 40, 60), width=2)
+        n = pincer_numbers(k, d); name = {'e': 'E', 'se': 'SE', 's': 'S', 'ne': 'NE', 'n': 'N'}[d]
+        name = {'SE': 'SW', 'E': 'W', 'NE': 'NW'}[name] if fl else name
+        txt = '%s reach %s bend %s' % (name, '/'.join(map(str, n['len'])), '/'.join(map(str, n['bend'])))
+        txt2 = ('spread %.1f  gap %.1f' % (n['spread'], n['gap'])) if 'spread' in n else 'one pincer side-on'
+        dr.text((x0 * scale, big.height + 2), txt, fill=(20, 24, 18)); dr.text((x0 * scale, big.height + 15), txt2, fill=(20, 24, 18))
+    out = Image.new('RGB', (sheet.width, sheet.height + H + 4), W.GROUND)
+    out.paste(sheet, (0, 0)); out.paste(im, (0, sheet.height + 2)); out.save(path)
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for b in _checks(): print('open outline', b)
     for k in MOBS:
+        modelsheet(k, os.path.join(OUT, 'modelsheet-%s.png' % k))
+        print(k, 'pincers', {d: pincer_numbers(k, d) for d in ('e', 'se', 's', 'ne', 'n')})
         turntable(k, os.path.join(OUT, 'turntable-%s.png' % k))
         compass(k, os.path.join(OUT, 'compass-%s.gif' % k))
         loop(k, os.path.join(OUT, 'loop-%s.gif' % k))
