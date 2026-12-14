@@ -3,17 +3,43 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.445",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Dungeon 1",
+   "file": "v0.445-cistern.gif",
+   "title": "The cistern: walk in, the face-down dead get up",
+   "note": "New room on floor 2 between the stairs and the bell foundry (your route pick). Shallow pool you can wade (slows you), two pillars, two packs of the Prior's drowned dead, three lying face down at the pool's edge that splash up as you come close. Run (bots): 6.8–11 min, was 5.7–9.6.",
+   "ask": [
+    "Does the cistern feel like it fits between the Prior and the Bellringer (enough to do, not too much)?",
+    "Pool size and pillars OK, or more/less water?"
+   ]
+  },
+  {
+   "version": "v0.445",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Dungeon 1",
+   "file": "v0.445-cistern-lying.png",
+   "title": "Face-down dead, close up (first take)",
+   "note": "Lying corpse and skeleton pictures, half in the water. First take.",
+   "ask": [
+    "Do the lying bodies read as dead lying face down, or do they look too stiff/flat (like planks)?"
+   ]
+  },
+  {
    "version": "v0.432",
    "date": "2026-12-14",
    "lane": "art2",
    "tag": "Roofs",
    "file": "v0.432-roofs-town.png",
    "title": "Town 1: behind the townhouse",
-   "note": "Left: before, you stood on the townhouse roof. Right: now you walk behind it and the house fades so you can see yourself (same trick as trees, the chapel and the town gate). Same for the bank, forge, wizard tower, stable and well.",
+   "note": "Left: before, you stood on the townhouse roof. Right: now you walk behind it and the house fades so you can see yourself (same trick as trees, the chapel and the town gate). Same for the bank, forge, wizard tower, stable and well. Owner (Dec 14 14:54): fade on every building, same strength as trees; you should only get behind the roof, stopped where the back wall would be (checked: every footprint already reaches it, see RF1).",
    "ask": [
     "Does walking behind buildings (they fade) feel right, or would you rather some of them just block you like a wall?",
     "Is the fade strength OK (same as trees), or should buildings fade less?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.432",

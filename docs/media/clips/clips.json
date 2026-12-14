@@ -12685,5 +12685,30 @@
   "file": "v0.439-id4-boar-final.gif",
   "title": "Boar idle, final (close-up)",
   "note": "Whole boar at scale 10."
+ },
+ {
+  "version": "v0.445",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Dungeon 1",
+  "file": "v0.445-cistern.gif",
+  "title": "The cistern: walk in, the face-down dead get up",
+  "note": "New room on floor 2 between the stairs and the bell foundry (your route pick). Shallow pool you can wade (slows you), two pillars, two packs of the Prior's drowned dead, three lying face down at the pool's edge that splash up as you come close. Run (bots): 6.8–11 min, was 5.7–9.6.",
+  "ask": [
+   "Does the cistern feel like it fits between the Prior and the Bellringer (enough to do, not too much)?",
+   "Pool size and pillars OK, or more/less water?"
+  ]
+ },
+ {
+  "version": "v0.445",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Dungeon 1",
+  "file": "v0.445-cistern-lying.png",
+  "title": "Face-down dead, close up (first take)",
+  "note": "Lying corpse and skeleton pictures, half in the water. First take.",
+  "ask": [
+   "Do the lying bodies read as dead lying face down, or do they look too stiff/flat (like planks)?"
+  ]
  }
 ]

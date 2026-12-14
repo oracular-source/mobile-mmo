@@ -29,6 +29,9 @@ SETUP={
 # Front/back in the game (v0.333, card W3): a mire beetle walks down to you, you step away north and it turns and walks up.
 SETUP['beetlens']="G.enterZone('arena');G.mobs.forEach(o=>o.dead=true);const ax=ARENA.start.x+40,ay=ARENA.start.y-40;const m=arenaMob('beetle',3,ax,ay);P.x=ax+2;P.y=ay+70;m.state='chase';m.threat={p:999,pet:0};W.focus={x:ax,y:ay+30};W.at=66;W.act=()=>{P.x=m.x+2;P.y=m.y-80};W.n=150;W.god=1;"
 AREA={'beetlens':'crossroads','stairs':'dungeon1_f2','howl':'wolfwood','bite':'wolfwood','greyfangbite':'wolfwood','scarbite':'wolfwood','ratbite':'graveyard','bratbite':'rat_tunnel','palebite':'rat_tunnel','gnawbite':'rat_tunnel'}  # scenes outside the crypt
+# The cistern (Art 2, PT4(2)): you step in from the stairs, the face-down dead by the pool stand up as you come close.
+SETUP['cistern']="const ly=G.mobs.filter(m=>m.lying&&!m.dead);P.x=16.5*16;P.y=51*16;P.dir=1;W.focus={x:16.5*16,y:46.5*16};W.at=30;W.act=()=>{P.x=14.5*16;P.y=48.8*16};W.n=110;W.god=1;"
+AREA['cistern']='dungeon1_f2'
 # Family animations (v0.134): one attack, then the death. type, how far you stand, which area.
 for _k,(_t,_g,_a) in {'beetlebite':('beetle',12,'crossroads'),'ironbite':('ironshell',20,'crossroads'),'boarbite':('boar',16,'wolfwood'),
     'wispbite':('wisp',10,'chapel'),'zealotbite':('zealot',12,'chapel'),'ashbite':('ashcaller',12,'chapel'),'chantbite':('chanter',12,'chapel')}.items():

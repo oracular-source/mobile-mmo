@@ -31,6 +31,7 @@ Moved out of `docs/board.md` on Nov 24 to keep the board short (every chat reads
 | ~~**Settings cleanup**~~ (built v0.35, owner picked A: one Menu window with Spells and Settings tabs; Settings in four groups: Controls, Combat, Display, Game) | H | S | done |
 
 ## Older changelog
+- **v0.399** **Group difficulty** (Code chat, owner/Desk Dec 13): per extra player monsters get +90% health (was 80%) and +30% damage (was 10%); group XP shares raised to keep groups levelling ~1.2x solo. Solo unchanged.
 - **v0.398** **Named monsters hit 20% harder** (Code chat, owner): Ironshell, Pale Rat, Weeping Bride, Old Scar, Greyfang, Ashen Acolyte (on top of +50% health). Backlog: monster X's on the minimap.
 - **v0.396** **Idle motion done** (Art 2 chat): the boar twitches its ears and flicks its tail (head still), the Drowned Prior's lantern sways evenly; a guard skips any idle loop whose monster picture has since been redrawn. Looks only, sim unchanged.
 - **v0.390** **Ambience round 2 + louder sound** (Sound chat, 2 helpers, owner's notes): every sound about twice as loud (boost + limiter); campfires crackle like real fire; bats squeak; the chapel's fallen bell tolls dull and cracked; fish jump out of the chapel pond with a splash; the town dog redrawn (golden, lying down, head rises as it wakes); cut the signpost creak, branch groan, soil shifting, ash-circle embers and the chapel chant. Sim unchanged.
