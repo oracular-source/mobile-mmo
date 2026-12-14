@@ -86,7 +86,6 @@ function mkRobed(id){const S=ROBED[id],W=S.w,H=S.h,cx=(W-1)/2,rx=W*0.29,ry=H*0.2
 // Image keys stay the same (dead, skel, pet, minion, boss1, malrec), so mobs, pets and the DEV gallery pick them up as before.
 [['dead','corpse'],['skel','skel'],['pet','pet'],['minion','minion'],['boss1','king']].forEach(([k,s])=>{IMG[k]=mkWalk(UNDEAD_SPR[s],UNDEAD_SPR[s+'step'],UNDEAD_PAL[s])});
 // Face-down dead (Dec 14, Dungeon 1's cistern): the lying pictures, keyed by the standing picture they belong to (lieDraw).
-const LIE_IMG={dead:mk(LIE_SPR.corpse,UNDEAD_PAL.corpse),skel:mk(LIE_SPR.skel,UNDEAD_PAL.skel)};
 // Brother Malrec's new body (Art 2, v0.303): 31x31 from js/data/malrec.js (the old UNDEAD_SPR.malrec stays only for old draft tools).
 // In a fight js/malrec.js draws his idle loop and walk bob centred on his body; IMG.malrec (stand + bob) is for the DEV gallery and sizes.
 IMG.malrec=mkWalk(MALREC_BODY.stand,MALREC_BODY.step,MALREC_BODY.pal);
@@ -764,24 +763,36 @@ Object.keys(EYE_SWAP).forEach(k=>{const sw=EYE_SWAP[k],S=REDO_SPR,P=MOB_POSES[k]
 // them mirrored when standing and walking; attack and cast poses stay as drawn, since they reach toward the target.
 // Set to 1 to undo. The full fix (mirror the shading on the art itself, poses included) is a card for Art 1.
 const WALK_FLIP=-1;
-// Face-down dead (Dec 14, Dungeon 1's cistern; js/world.js lieUp). Lying: the flat picture (LIE_SPR), with the water lapping
-// over its lower rows when it lies in the pool (a moving highlight line, a faint ripple), so it reads as a body face down in
-// shallow water. Getting up (LIE.up s, same timing on a guest's copy): for the first 30% the body shudders where it lies, then
-// the standing picture comes up out of the water line (drawn clipped at its feet), the ordinary wading look over its legs.
-// Returns false for a monster with no lying picture (it just stands).
-function lieDraw(m){const L=LIE_IMG[m.def.img],img=IMG[m.def.img];if(!L||!img)return false;
-  const x=Math.round(m.x),y=Math.round(m.y),SA=slowArea,tx=Math.floor(m.x/T),ty=Math.floor(m.y/T),wet=!!(SA&&tx>=0&&ty>=0&&tx<SA.w&&ty<SA.h&&SA.slow[ty*SA.w+tx]);
-  const p=m.lying?0:1-Math.max(0,m.getUp||0)/LIE.up;
-  if(p<0.3){const sh=m.lying?0:(Math.floor(time*30)%2?1:-1),by=y+3;m._nsh=L.h+4; // sh: the shudder as it starts to move
-    if(!wet)shadow(x,y,Math.round(L.w/2.4));
-    drawSprite(L,x+sh,by,m.dir,0,false);
-    if(wet){const ph=Math.floor(time*3+x)%4,w=L.w+2,l=x-(L.w>>1)-1; // the water over its lower rows, light catching the lapping edge
-      lx.globalAlpha=0.85;lx.fillStyle=AP.flood[1];lx.fillRect(l,by-3,w,3);lx.globalAlpha=1;lx.fillStyle=AP.floodHi;lx.fillRect(l+(ph%2),by-3,w-1,1);
-      const rt=(time*0.5+x*0.013)%1;lx.globalAlpha=0.35*(1-rt);lx.fillStyle=AP.floodHi;lx.fillRect(l-2-Math.round(rt*4),by-2,2,1);lx.fillRect(l+w+Math.round(rt*4),by-2,2,1);lx.globalAlpha=1}
+// Dead that wait for you (Dec 14, Dungeon 1's cistern; js/world.js lieUp). Owner (Dec 14 15:25): no new lying-down art,
+// "do it with what we already have": a skeleton waits as a heap of bones and rises by playing its death backwards (the
+// bones fly up out of the pile, the skull lifts onto them and the body grows up from its feet: anim.js boneCollapse in
+// reverse); a corpse waits under the water (only a bubble now and then gives it away) and claws up out of the water line
+// like the Prior's drowned dead. Same timing on a guest's copy (LIE.up). Returns false for anything else (it just stands).
+function liePile(m){if(m._pile)return m._pile;const n=7,pc=[];let h=Math.abs(Math.sin(m.x*12.9898+m.y*78.233))*1e4;const r=()=>{h=(h*9301+49297)%233280;return h/233280};
+  for(let i=0;i<n;i++){const ox=(r()*12-6),oy=(r()*3-1.5);pc.push({ox:ox,oy:oy,ang:(r()-0.5)*0.9+(r()<0.5?0:Math.PI),len:3+r()*3,bx:(r()*8-4),by:-(4+r()*9),t0:r()*0.25})}
+  return m._pile=pc}
+function lieDraw(m){const img=IMG[m.def.img];if(!img)return false;const skel=m.def.img==='skel'||m.def.death==='bones',x=Math.round(m.x),y=Math.round(m.y);
+  const SA=slowArea,tx=Math.floor(m.x/T),ty=Math.floor(m.y/T),wet=!!(SA&&tx>=0&&ty>=0&&tx<SA.w&&ty<SA.h&&SA.slow[ty*SA.w+tx]);
+  const p=m.lying?0:Math.min(1,1-Math.max(0,m.getUp||0)/LIE.up); // 0 waiting .. 1 up
+  if(skel){const H=m.def.deathHead||[3,0,9,7,16],sc=img.w/H[4],pc=liePile(m),dirIm=m.dir<0?img.f:img.c,sw=Math.round(H[2]*sc),sh=Math.round(H[3]*sc),
+      sx=m.dir<0?img.w-Math.round((H[0]+H[2])*sc):Math.round(H[0]*sc),headX=x+(H[0]+H[2]/2-H[4]/2)*sc*(m.dir||1),headY=y+1-img.h+H[1]*sc+(sh>>1);
+    m._nsh=p<0.6?6:img.h;
+    // the body growing back up from its feet (the cave-in, backwards), last 40%
+    if(p>0.6){const q=(p-0.6)/0.4,top=Math.round((H[1]+H[3])*sc),bh=img.h-top,hh=Math.max(1,Math.round(bh*(0.2+0.8*q)));
+      lx.globalAlpha=0.4+0.6*q;lx.drawImage(dirIm,0,top,img.w,bh,x-(img.w>>1),y+1-hh,img.w,hh);lx.globalAlpha=1}
+    // the bones: lying in their heap, then flying up into the body and gone once it's whole
+    pc.forEach(b=>{const u=Math.max(0,Math.min(1,(p-b.t0)/0.55));if(u>=1)return;const e=u*u*(3-2*u),
+      X=x+b.ox+(b.bx-b.ox)*e,Y=y+b.oy+(b.by-b.oy)*e-Math.sin(e*3.1)*4,A=b.ang*(1-e)+(Math.PI/2)*e;drawBone(X,Y,A,b.len,1)});
+    // the skull: on top of the heap, lifting up to where the head goes
+    const v=Math.max(0,Math.min(1,(p-0.25)/0.6)),ve=v*v*(3-2*v),SX=Math.round(x+1+(headX-x-1)*ve),SY=Math.round(y-3+(headY-(y-3))*ve);
+    lx.drawImage(dirIm,sx,Math.round(H[1]*sc),sw,sh,SX-(sw>>1),SY-(sh>>1),sw,sh);
     return true}
-  const q=(p-0.3)/0.7,rise=Math.round(img.h*(1-q)*0.8);m._nsh=img.h; // rises out of the water/floor line at its feet
-  lx.save();lx.beginPath();lx.rect(x-img.w,y+2-img.h-2,img.w*2,img.h+2);lx.clip();
-  drawSprite(img,x,y+1+rise,m.dir,0,false);lx.restore();return true}
+  // a corpse: under the water (or the floor) until it claws its way up out of it
+  if(p<=0){m._nsh=4;if(wet){const k=(time*0.7+x*0.37)%3;if(k<0.6){lx.globalAlpha=0.5*(1-k/0.6);lx.fillStyle=AP.floodHi;lx.fillRect(x-2+Math.round(Math.sin(x)*2),y-1-Math.round(k*3),1,1);lx.globalAlpha=1}}return true}
+  const rise=Math.round(img.h*(1-p)*0.9);m._nsh=img.h-rise;const sh=p<0.25?(Math.floor(time*30)%2?1:-1):0;
+  lx.save();lx.beginPath();lx.rect(x-img.w,y+2-img.h-2,img.w*2,img.h+2);lx.clip();drawSprite(img,x+sh,y+1+rise,m.dir,0,false);lx.restore();
+  if(wet&&p<1){lx.globalAlpha=0.6;lx.fillStyle=AP.floodHi;lx.fillRect(x-(img.w>>1)-1+(Math.floor(time*12)%2),y,img.w+2,1);lx.globalAlpha=1} // water breaking round it
+  return true}
 function drawSprite(img,x,y,dir,bob,sit){
   const im=dir<0?img.f:img.c,w=img.w,h=img.h;
   // Round the position first, then offset by whole pixels: with an odd width (15) Math.round(x-w/2) flipped a pixel out of step with the camera, so sprites shook while walking sideways (v0.27.4).

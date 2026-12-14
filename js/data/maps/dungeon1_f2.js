@@ -77,8 +77,10 @@ MAPS.dungeon1_f2 = {
 # Prior; this is the one stretch that had no packs). The old monastery cistern the Prior's flood drained into: his drowned
 # dead washed down with it. Stone-lined, 14x8 inside (rows 43-50), a shallow pool in the middle (z: wade it and you're
 # slowed) with two pillars of the vault standing in it, dry flagstone all the way round. Two tight packs of the drowned
-# dead, one each side of the pool, no shouting between them. Three of them lie face down at the pool's edge (lying=1, or lying=L: head to the left) and
-# stand up when someone comes within ~3.5 tiles, or when they or a packmate are hit or pulled (js/world.js lieThink).
+# dead, one each side of the pool, no shouting between them. Three of them wait at the pool's edge (lying=1; owner Dec 14:
+# made from what we have: corpses under the water claw up out of it, the skeleton waits as a heap of bones that flies back
+# together) and rise when someone comes within ~3.5 tiles, or when they or a packmate are hit or pulled (js/world.js lieUp).
+# Placeholder look: shambling corpses + crypt skeletons; their own drowned-victim sprites and names are on the backlog.
 # No chest here (floor 2 keeps its one chest by the Bellringer).
 # Rows 40+ were pushed south 14 rows for it: the stairs up were rows 40-42 (exit at 16,42), now rows 54-56 (exit at 16,56).
 exit up 16 56 to=dungeon1 at=down lit
@@ -94,8 +96,8 @@ spawn corpse 15 11 48 group=cis_w
 spawn corpse 15 13 46 group=cis_w lying=1
 # east pack: a corpse on the dry stone, a corpse and a skeleton face down in the water
 spawn corpse 15 22 46 group=cis_e
-spawn skeleton 15 20 45 group=cis_e lying=L
-spawn corpse 15 20 47 group=cis_e lying=L
+spawn skeleton 15 20 45 group=cis_e lying=1
+spawn corpse 15 20 47 group=cis_e lying=1
 # what the water brought down with it: a coffin from the catacomb smashed against the wall, bones and a skull pile in the
 # corners where the water left them, damp-loving glow caps, cobwebs where the walls meet
 obj smashed_coffin 10 50

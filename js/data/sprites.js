@@ -193,13 +193,6 @@ const UNDEAD_PAL={
   corpse:{"k": "#0b0a0f", "h": "#1c1418", "S": "#9cae86", "s": "#748a62", "d": "#4f6243", "e": "#ffd23a", "c": "#857a60", "C": "#a39478", "q": "#5a4e3c", "x": "#d8cfb8", "m": "#6a1c1c", "t": "#3e3a48", "T": "#2a2732", "W": "#d8cfb8"},
   king:{"k": "#0b0a0f", "h": "#1c1418", "W": "#e4dccb", "w": "#bdb39c", "b": "#857b69", "e": "#9a6aff", "E": "#e8d8ff", "Y": "#f0d070", "y": "#c9a227", "o": "#7a5a1a", "R": "#d0283a", "F": "#ece6dc", "f": "#1c1418", "q": "#2a1a44", "p": "#3d2a63", "Q": "#5a3f8a", "g": "#9a9ca4", "G": "#c4c6cc", "l": "#6a6c74", "a": "#5a3a24", "J": "#b48cff"},
   malrec:{"k": "#0b0a0f", "h": "#0e0a0c", "B": "#2a1d22", "b": "#160e12", "R": "#8a1e24", "r": "#5a1418", "Y": "#f0d070", "y": "#c9a227", "o": "#7a5a1a", "e": "#ffb060", "E": "#fff0c0", "s": "#5a3a24", "c": "#6a6470", "f": "#ff8a3c", "F": "#ffd070", "m": "#6a6670", "w": "#cfc0b0", "v": "#8a7a70", "g": "#9a948c", "G": "#6a645e"}};
-// Face-down dead (Dec 14, Dungeon 1's cistern; drawn pixel by pixel at this size, 3/4 view from above): a shambling corpse
-// and a crypt skeleton lying face down, head to the right, arms reaching past the head (legs, rag back with a tear, back of the
-// skull; the skeleton's rusty sword dropped beside it). Same palettes as UNDEAD_PAL corpse / skel. render.js lieDraw draws them
-// (mirrored when facing left) with the water lapping over the lower rows.
-const LIE_SPR={
-  corpse:[".........kkkkkkkkkkkkk.", ".kkkkkkkkCCCCCdsssssSSk", "kddtttttcccsScckkkkkkdk", "kdTTTTTTccccscckkSSk.k.", ".kkkkkkkcqqqqqcdshssk..", "kddtttttcccccccdhshsk..", "kdTTTTTTqqmqqmqkkddkk..", ".kkkkkkkkqqqqqqkkkkkdk.", ".........kkkkkddddddsk.", "..............kkkkkkk.."],
-  skel:[".........kkkkkkkkkkkkk.", ".kkkkkkkkWhWhWwwwwwwwWk", "kwWWbWWwkWhWhWhkkkkkkk.", "kbkkkkkwWWhWhWhkkwWk...", ".k....kwwbbbbbbbWWWWk..", ".kkkkkkwwwhwhwhkwwbwk..", "kwwwbwwwkwhwhwhkkwwk...", "kbkkkkkkkwhwhwhkkkkkk..", ".k.......kkkkkwwwwwwWk.", "......kkkkkkkkkkkkkkk..", ".....kyrggggggggGk....."]};
 // Dungeon 1's Drowned Prior and Bellringer (character chat, owner OK Nov 21; drawn in tools/monastery_named.py). Outlined grids, face right.
 // Same hooded family as the cult, own models: prior = soaked slumped hood, drowned face, silver chain, weed, dripping hem, glowing dead lantern;
 // bellringer = hunched hulk, ear rags, foundry apron, handbell, bare fists, the great bell's clapper as a maul. *step = walk frame.
