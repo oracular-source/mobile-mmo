@@ -1,0 +1,34 @@
+# Zone 1 finish line
+
+Owner, Dec 13 (Desk): **everything moves into Zone 1, the love pass included.** Zone 1 is the template: we design every kind of polish once here (animations, sounds, onboarding, UI, world detail), so Zone 2 starts fresh with no loose ends and a known recipe for "all the love we can give a zone". Ideas can still be drafted as we go; they land in the phase they fit.
+
+**Zone 1 is done when:** a new friend can go crossroads → Malrec without help (the wizard walks them through the loop one thing at a time); no known bugs; every monster and boss move has a look and a sound; every model reads from every direction; the world feels lived in; the owner's timed climb lands ~5–6 h; Elijah's notes are cleared. Then the end-of-Zone-1 showcase, then the progression plan, then Zone 2.
+
+**Order: four phases, so it never feels endless.** Each phase ends in something the owner can play and feel. Friends keep playing the live game the whole time (every change goes in What's new).
+
+## Phase A: fix and tune (Code, now)
+- Duo notes (board Code PT3 3–16): group difficulty (decided: +90% health, +30% damage per extra player), Necro retune, named +50% health, mana pass, fewer blues/pinks, severed paws, quest tracker, spell text + whole numbers, item level on gear, teammates on the minimap, teammate jump, pet keys, bot-watch clips.
+- PT1: one "Pick next" setting, Auto on a monster a teammate pulled, pet tanking in multiplayer.
+- MP1: a guest's Phantasm pulls the host's monsters; audit what teammates still can't see.
+- Bard call (Desk + owner) once the numbers settle.
+
+## Phase B: the first hour (Desk designs, then Code + Art + Sound)
+- **Wizard tutorial, one thing at a time (owner, Dec 13):** see card TU1 on the board. You start at the crossroads with the wizard; he hands you the orb outside, leads you to enchanting, gives a small class ring (+1) and two orbs so you enchant it twice, then sends you to kill rats for coin. Each system shows up when it first matters (bags full → Marrow buys junk; first orb drop; first pink).
+- **Dialogue that feels natural:** the wizard's chat box looks unnatural today; NPC talk gets its own look (speech panel or bubbles, never a pausing window).
+- **Modern UI pass:** EverQuest feel, comfort features from newer games (gear compare, item cards, quest tracking, loot handling, hints); the wizard's panel shows one thing at a time (owner's sister, Dec 13).
+
+## Phase C: the love pass (Art 1, Art 2, Sound)
+- **Every model in 8 directions:** walks and attacks (wolves done; boar, rats, beetles drafted; then skeletons, cultists, bosses, townsfolk, player pets).
+- **Skill animations for every class:** physical moves get their own body animation, spells their own effect and cast tell (Necro first, then the rest); new spell icons for every placeholder.
+- **Living world:** idles for every monster (8 done), wind through tree tops, bushes that jostle when hit, critters, lived-in props only where they'd really be (fences along roads, flowers), the natural planting system (shrubs/flowers by rule, not by hand).
+- **Bosses:** Malrec's lantern swing pass and his own named spell; crypt bats as a mob family; pet spacing by monster size.
+- **Sound:** a cue for every monster and boss move; separate sliders (your sounds, monsters, ambience, music); music (OSRS meets Diablo 2, one quiet long loop per place); footsteps (judge on the phone); the Bard's Lullaby melody.
+- **Home-screen icon + the Oren's Heart name.**
+
+## Phase D: the final walk (everyone)
+- Desk's Zone 1 polish audit: walk every area, screenshot, one page of rough spots.
+- Dungeon 1 route review with the owner, then more packs between the Drowned Prior and the Bellringer; Gnawbone's nest from any side; the crypt coffin candle.
+- Owner: timed climb to Malrec, duo run, ambience run-through; Elijah's notes.
+- End-of-Zone-1 showcase.
+
+**In parallel (Desk, design only):** the progression plan (levels 1–50, tanking/threat, subclasses) so Zone 2 starts with it settled.
