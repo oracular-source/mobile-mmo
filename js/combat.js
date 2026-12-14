@@ -528,7 +528,7 @@ function lootIds(m,zone,direct){
     if(r<pc)got.push(pick(COMMONS));else if(r<pc+pu)got.push(pick(UNCOMMONS));
     if(m.lv>=LOOT.mobRareLv&&rng()<LOOT.mobRare*cave&&RARES.length)got.push(pick(RARES))}
   // Summon keys: only from that area's mobs, in that area (the zone check comes first, so the arena sim rolls nothing extra).
-  const key=KEY_DROPS[zone]&&KEY_DROPS[zone][m.type];if(key&&rng()<KEY_CHANCE)got.push(key);
+  const key=KEY_DROPS[zone]&&KEY_DROPS[zone][m.type];if(key&&rng()<KEY_CHANCE[key])got.push(key);
   if(m.def.rare){const own=OWN_ITEM[m.type];const b=rng()<LOOT.rareMobBlue&&blueReady(m.type);if(b)blueTaken(m.type);got.push(b?(own&&!owned(own)?own:blueOrGreen()):pick(UNCOMMONS))} // a rare always pays one item: green, sometimes its own blue
   if(NAMED_PINKS[m.type])got.push(namedOffer(m.type,NAMED_PINKS[m.type](),1)[0]);
   // The Skeleton King's item waits in his chest; so does Brother Malrec's: one of his two pinks plus a blue (v0.131).
@@ -834,7 +834,7 @@ function applyAbilityCore(a,t,fromHide){
   else if(a.kind==='pet'){raisePet(a.pet);}
   else if(a.kind==='mez'){t.mez=at(a.dur,a)*durMult(t);t.stun=0;t.mezDeep=a.deep?1:0;if(pet&&pet.target===t)pet.target=null;
     // Mass Mez (Enchanter fork): up to 2 more awake mobs near the first one fall asleep too (never your target or a boss).
-    if(a.mass){mobs.filter(m=>m!==t&&m!==player.target&&!m.dead&&!m.def.boss&&!(m.mez>0)&&dist(m,t)<=40).slice(0,a.mass-1).forEach(m=>{m.mez=at(a.dur,a)*durMult(m);m.stun=0;m.mezDeep=0;if(pet&&pet.target===m)pet.target=null;floatText(m.x,m.y-26,'Zz','#e0c3ff');engage(m)})}burst(t.x,t.y-10,a.col,10,true);floatText(t.x,t.y-26,'Zz','#e0c3ff');log(cap(t.def.name)+' falls asleep ('+Math.round(t.mez)+'s). Anything that hits it wakes it.','#e0c3ff');}
+    if(a.mass){mobs.filter(m=>m!==t&&m!==player.target&&!m.dead&&!m.def.boss&&!(m.mez>0)&&dist(m,t)<=40).slice(0,a.mass-1).forEach(m=>{m.mez=at(a.dur,a)*durMult(m);m.stun=0;m.mezDeep=0;if(pet&&pet.target===m)pet.target=null;floatText(m.x,m.y-26,'Zz','#e0c3ff');engage(m)})}burst(t.x,t.y-10,a.col,10,true);floatText(t.x,t.y-26,'Zz','#e0c3ff');log(cap(t.def.name)+' falls asleep ('+Math.round(t.mez)+'s). '+(a.deep?'The first hit only stirs it; the second wakes it.':'Anything that hits it wakes it.'),'#e0c3ff');}
   else if(a.kind==='charm'){charmMob(t,at(a.dur,a),a.thrall);}
   else if(a.kind==='taunt'){
     // Challenge (Paladin fork): every mob fighting near you. Rebuke: the one mob also hits softer.

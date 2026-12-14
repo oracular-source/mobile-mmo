@@ -778,7 +778,9 @@ function jumpIn(p,d){if(!jumpOn()||player.dead||typeof d.z!=='string'||!AREA_OF[
 // The offer for a player, if it still holds: within the window, they're still in that area and up.
 function jumpFor(id){const J=jumps.get(id),p=peers.get(id);if(!J)return null;
   if(!jumpOn()||!p||net.state!=='on'||time-J.at>TEST_JUMP.window||p.z!==J.z||p.dead){jumps.delete(id);netStatus();return null}
-  if(J.z===zoneId&&!player.dead&&Math.hypot(player.x-J.x,player.y-J.y)<TEST_JUMP.near){jumps.delete(id);netStatus();return null} // you got there
+  // PT3.14 (owner, Dec 13): the offer ends once you're together, wherever they've walked since (it used to check only the
+  // spot they woke at, so it stayed up long after you'd regrouped).
+  if(J.z===zoneId&&!player.dead&&(Math.hypot(player.x-J.x,player.y-J.y)<TEST_JUMP.near||Math.hypot(player.x-p.x,player.y-p.y)<TEST_JUMP.near)){jumps.delete(id);netStatus();return null}
   return J}
 // Why you can't jump right now ('' = you can). Short: it shows on the button.
 function jumpWhy(id){const J=jumpFor(id);if(!J)return 'gone';
@@ -799,9 +801,11 @@ function netJump(id){const p=peers.get(id),why=jumpWhy(id);
   const J=jumps.get(id);jumps.delete(id);
   if(player.follow)netUnfollow('');
   if(J.z!==zoneId){const A=curArea(),k=AREA_OF[J.z];enterZone(J.z,A&&A.instance&&MAPS[k].instance?A.id:undefined)} // inside the same dungeon: the same run
-  // Beside them: the first open spot around where they woke (left, right, below, above), else on the spot itself.
-  const L=TEST_JUMP.land,tries=[[-L,0],[L,0],[0,L],[0,-L],[-L,L],[L,L],[0,0]];let at=[J.x,J.y];
-  for(const q of tries)if(!blocked(J.x+q[0],J.y+q[1])){at=[J.x+q[0],J.y+q[1]];break}
+  // Beside them (PT3.14, owner Dec 13: it landed at the area's start, where they woke, after they'd walked on): where they
+  // stand now if they're still in that area, else where they woke. First open spot left, right, below, above, else on it.
+  const tx=isFinite(p.x)&&p.z===J.z?Math.round(p.x):J.x,ty=isFinite(p.y)&&p.z===J.z?Math.round(p.y):J.y;
+  const L=TEST_JUMP.land,tries=[[-L,0],[L,0],[0,L],[0,-L],[-L,L],[L,L],[0,0]];let at=[tx,ty];
+  for(const q of tries)if(!blocked(tx+q[0],ty+q[1])){at=[tx+q[0],ty+q[1]];break}
   player.x=at[0];player.y=at[1];player.tx=null;player.tapGoal=null;player.cast=null;player.queued=null;player.sit=false;player.target=null;
   if(pet){pet.x=player.x-10;pet.y=player.y+4;pet.target=null}if(pet2){pet2.x=player.x+10;pet2.y=player.y+4;pet2.target=null}
   player.onTile=tileAt(player.x,player.y);arriveSafe();

@@ -197,6 +197,7 @@ function drawMinimap(){
     if(p.k!=='exit'&&p.k!=='dun'&&!p.mark)return; // only ways out and markers point from the rim
     mmRim(mmg,cxp,cyp,cxp-pad,cyp-pad,x,y,3*dpr,p.col||MM_ICOL[ic]);
   });
+  mmPeers(mmg,p=>[cxp+(p.x/T-ptx)*s,cyp+(p.y/T-pty)*s],pu,(x,y)=>x>pad&&y>pad&&x<mmEl.width-pad&&y<bot-pad);
   mmYou(mmg,cxp,cyp,pu);
   // Name strip.
   mmg.fillStyle='rgba(43,43,43,.95)';mmg.fillRect(0,bot,mmEl.width,strip);mmg.fillStyle='#8a8a8a';mmg.fillRect(0,bot,mmEl.width,dpr);
@@ -206,6 +207,12 @@ function drawMinimap(){
 // You (v0.61.3, owner: "smaller, like a mouse pointer, less chunky"): a slim white pointer with a thin black edge,
 // like a map app's navigation arrow, turned to the exact way you're heading. Drawn as a clean shape, not blocky
 // pixels: at this size 8-way pixel arrows came out lumpy on the diagonals. u = the pins' pixel size (follows S / M / L).
+// Teammates (PT3.13, owner Dec 13): a sky-blue dot per other player in your area (the ally ring's colour), minimap and
+// full map; off the edge they're left out (only ways out point from the rim). Nothing in solo play.
+function mmPeers(g,at,u,inView){if(typeof peersHere!=='function')return;
+  peersHere().forEach(p=>{const [x,y]=at(p);if(!inView(x,y))return;const r=Math.max(2,1.8*u);
+    g.beginPath();g.arc(Math.round(x),Math.round(y),r,0,Math.PI*2);g.fillStyle='#000';g.fill();
+    g.beginPath();g.arc(Math.round(x),Math.round(y),r-Math.max(1,u*0.5),0,Math.PI*2);g.fillStyle='#7fd0ff';g.fill()})}
 function mmYou(g,x,y,u){
   const fa=Math.atan2(player.fy||0,player.fx||(player.fy?0:1)),L=3.6*u,W=2.6*u;
   g.save();g.translate(Math.round(x),Math.round(y));g.rotate(fa);
@@ -292,7 +299,7 @@ function renderMapScreen(){
     mmIcon(g,px,py,ic,u,ic==='exit'?mmExitRot(Z,p):0,p.col)});
   mapV.pins=pins;
   // You, only on your own area (the same marker as the minimap, at the pins' size, on top); off screen, a white rim arrow.
-  if(here){const x=ox+player.x/T*S,y=oy+player.y/T*S;if(inView(x,y))mmYou(g,x,y,u);else mmRim(g,W/2,H/2,W/2-pad,H/2-pad,x,y,4*dpr,'#fff')}
+  if(here){mmPeers(g,p=>[ox+p.x/T*S,oy+p.y/T*S],u,inView);const x=ox+player.x/T*S,y=oy+player.y/T*S;if(inView(x,y))mmYou(g,x,y,u);else mmRim(g,W/2,H/2,W/2-pad,H/2-pad,x,y,4*dpr,'#fff')}
   $('mapzl').textContent=MAPZ+'x';
   const leg=$('maplegend');
   if(!mapSel){leg.innerHTML='<div class="mtip">'+(here?'':'You are not in this area. Tap Here to go back. ')+(pins.length?'Tap a pin to see what it is. '+pins.length+' place'+(pins.length>1?'s':'')+' found.':'No places found yet. Walk around to fill in the map.')+'</div>';return}

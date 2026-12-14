@@ -1185,7 +1185,7 @@ function ui(){
   mmReveal();drawMinimap();
   $('plv').textContent='Lv '+L;
   // Your frame (v0.33.1): numbers on the left, percent on the right, same as the target frame.
-  const mh=maxHP(L),mm=maxMP(L),hpN=Math.max(0,Math.ceil(player.hp)),mpN=Math.max(0,Math.floor(player.mp));
+  const mh=Math.round(maxHP(L)),mm=Math.round(maxMP(L)),/* whole numbers on the bars (PT3.11) */hpN=Math.max(0,Math.ceil(player.hp)),mpN=Math.max(0,Math.floor(player.mp));
   $('php').style.width=(100*player.hp/mh)+'%';$('phpn').textContent=hpN+'/'+mh;$('phpp').textContent=Math.max(0,Math.ceil(100*player.hp/mh))+'%';
   if(mm){$('pmp').style.width=(100*player.mp/mm)+'%';$('pmpn').textContent=mpN+'/'+mm;$('pmpp').textContent=Math.max(0,Math.floor(100*player.mp/mm))+'%';}
   // Pet bar: health, except a charmed mob shows how long the charm has left (pink), so you can see it about to break.
@@ -1213,7 +1213,7 @@ function ui(){
   const t=player.target,tf=$('tframe');
   if(t&&!t.dead){tf.style.visibility='visible';$('tname').textContent=cap(t.def.name);$('tname').style.color=con(t.lv);
     const hp=Math.max(0,Math.ceil(t.hp)),pc=Math.max(0,Math.ceil(100*t.hp/t.maxhp));
-    $('thp').style.width=(100*t.hp/t.maxhp)+'%';$('thpn').textContent=hp+'/'+t.maxhp;$('thpp').textContent=pc+'%';
+    $('thp').style.width=(100*t.hp/t.maxhp)+'%';$('thpn').textContent=hp+'/'+Math.round(t.maxhp);$('thpp').textContent=pc+'%';
     // Effects on the target as icons with timers (v0.58, UI breakdown 18 B); traits that never run out sit after the level.
     const st=FXM_T.get(t)||{};FXM_T.set(t,st);const fx=[],add=(k,icon,col,name,v,stack)=>fx.push({k,icon,col,name,t:v||0,max:v>0?fxFull(st,k,v):0,stack});
     if(t.mez>0)add('mez','mez','#e0c3ff','Asleep',t.mez);if(t.stun>0)add('stun','star','#ffe08a','Stunned',t.stun);if(t.fear>0)add('fear','ghost','#d9a0ff','Afraid',t.fear);

@@ -161,7 +161,7 @@ const CLASSES={
     {id:'burnout',icon:'up',name:'Burnout',short:'Burn',lvl:8,mana:8,cast:0,cd:[30,20,1],col:'#ffb37a',tgt:0,tag:'Pet attacks faster',kind:'petbuff',buff:'burnout',dur:[20,0]},
     {id:'detonate',icon:'boom',name:'Detonate',short:'Boom',lvl:9,mana:10,cast:0,cd:[20,12,0.8],col:'#ff5a2a',tgt:0,tag:'Pet explodes',kind:'detonate',dmg:[20,8],radius:30},
     {id:'fshield',icon:'aura',name:'Flame Shield',short:'FShield',lvl:7,mana:12,cast:1,cd:[10,10,0],col:'#ff9a4a',tgt:0,tag:'Damage shield',kind:'buff',buff:'fshield',dur:[99999,0],val:[2,0.8]},
-    {id:'elink',icon:'link',name:'Elemental Link',short:'Link',lvl:11,mana:10,cast:0,cd:[45,30,1.5],col:'#ffd27a',tgt:0,tag:'Pet takes half your damage',kind:'buff',buff:'link',dur:[10,0]}]},
+    {id:'elink',icon:'link',name:'Elemental Link',short:'Link',lvl:11,mana:10,cast:0,cd:[45,30,1.5],col:'#ffd27a',tgt:0,tag:'Pet takes half of melee hits',kind:'buff',buff:'link',dur:[10,0]}]},
   ranger:{name:'Ranger',role:'Hybrid',solo:'Steady',blurb:'Archer who shoots on the move and drags mobs through traps.',hp:[44,13],mana:[20,5],ac:6,regen:1.1,gear:['ranger'],desc:'Archer who never stops moving. Shoots while walking, lays traps, and drags mobs through them. Solo: good if you keep moving.',
     loadout:['shoot','mark','ensnare','trap','disengage','salve','volley','rapid'],abilities:[
     {id:'shoot',icon:'arrow',name:'Shoot',short:'Shoot',lvl:1,mana:0,cast:0,cd:null,range:80,col:'#e8e2cf',tgt:1,tag:'Ranged, on the move',kind:'nuke',dmg:[7,2.8],melee:1,shot:1,beam:'#e8e2cf'},
@@ -180,7 +180,7 @@ const CLASSES={
     {id:'mfeign',icon:'tomb',name:'Feign Death',short:'Feign',lvl:5,mana:0,cast:0,cd:[20,12,0.6],col:'#9a9a9a',tgt:0,tag:'Split the pull',kind:'feign',split:1,melee:1},
     {id:'sweep',icon:'star',name:'Leg Sweep',short:'Sweep',lvl:7,mana:0,cast:0,cd:[10,6,0.5],range:18,col:'#c9a227',tgt:1,tag:'Stun',kind:'stun',dmg:[3,1],dur:[2,0.1],melee:1},
     {id:'flurry',icon:'flurry',name:'Flurry',short:'Flurry',lvl:8,mana:0,cast:0,cd:[14,9,0.5],range:18,col:'#ffe9a8',tgt:1,tag:'Five punches',kind:'nuke',dmg:[3,1.2],hits:5,beat:[0.05,0.15,0.25,0.35,0.45],melee:1}, // beat: each punch lands on its own frame of the move (tools/monk_moves.py beats('fl'); owner: shown hits are real hits, like Stab)
-    {id:'deflect',icon:'shield',name:'Deflect',short:'Deflct',lvl:9,mana:0,cast:0,cd:[40,28,1.2],col:'#cfd6e0',tgt:0,tag:'Dodge all hits',kind:'buff',buff:'deflect',dur:[3,0.1],melee:1},
+    {id:'deflect',icon:'shield',name:'Deflect',short:'Deflct',lvl:9,mana:0,cast:0,cd:[40,28,1.2],col:'#cfd6e0',tgt:0,tag:'Dodge melee hits',kind:'buff',buff:'deflect',dur:[3,0.1],melee:1},
     {id:'dragon',icon:'flame',name:'Dragon Strike',short:'Dragon',lvl:11,mana:0,cast:0,cd:[16,10,0.6],range:18,col:'#ff9a4a',tgt:1,tag:'Big hit + knockback',kind:'nuke',dmg:[18,6],knock:22,melee:1}]},
   shaman:{name:'Shaman',role:'Hybrid',solo:'Easy',blurb:'Slows the mob so it barely hurts, stacks poisons, drops a totem.',hp:[40,12],mana:[44,11],ac:4,regen:1,caster:1,gear:['shaman'],dotStack:0.1,intX:1.5,desc:'Never casts a bolt. Slows the mob so it barely hurts, stacks poisons (each one a bit stronger with the other on), drops a totem and walks away. Solo: strong and safe.',
     loadout:['jab','sicken','sheal','drowsy','swarm','totem','ward','canni'],abilities:[
@@ -258,7 +258,7 @@ const FORKS={
     {id:'b',name:'Divine Wrath',desc:'When the aura ends, holy light blasts every mob near you, and the aura comes back much sooner.',set:{cd:[50,35,1],wrath:[14,5.5],wrathR:40}}]}],
   enchanter:[{lvl:10,ab:'mez',opts:[
     {id:'a',name:'Deep Sleep',desc:'One mob sleeps much longer, and the first hit doesn\'t wake it.',set:{dur:[36,0.6],deep:1}},
-    {id:'b',name:'Mass Mez',desc:'Up to 3 mobs near the first one fall asleep, for a shorter time.',set:{mass:3,dur:[12,0.2]}}]},
+    {id:'b',name:'Mass Mez',desc:'Your target and up to 2 mobs near it fall asleep, for a shorter time.',set:{mass:3,dur:[12,0.2]}}]},
   {lvl:12,ab:'charm',opts:[
     {id:'a',name:'Lasting Charm',desc:'The charm lasts much longer.',set:{dur:[40,2.5]}},
     {id:'b',name:'Thrall',desc:'Normal length, but when it ends the mob falls asleep for 6s and then walks home instead of turning on you.',set:{thrall:6}}]},
@@ -276,7 +276,7 @@ const FORKS={
     {id:'b',name:'Divine Storm',desc:'A wider circle all around you, lighter hits.',set:{radius:36,dmg:[5.6,2.25]}}]}],
   shadowknight:[{lvl:10,ab:'dcleave',opts:[
     {id:'a',name:'Reaping Cleave',desc:'Heals much more per mob hit, but needs two or more mobs next to you.',set:{tapPer:[6.4,2.4],need2:1}},
-    {id:'b',name:'Rending Blow',desc:'One big hit on your target with a solid heal.',set:{single:1,dmg:[11,4.3],tapPer:[6,2.2]}}]},
+    {id:'b',name:'Rending Blow',desc:'One big hit on your target with a solid heal.',set:{single:1,dmg:[11,4.3],tapPer:[6,2.2],tag:'Lifetap strike'}}]},
   {lvl:12,ab:'disease',opts:[
     {id:'a',name:'Plague Cloud',desc:'Also spreads to up to 3 mobs near your target, at 70% strength.',set:{spores:3,sporeX:0.7}},
     {id:'b',name:'Withering Cloud',desc:'One mob: it hits 15% softer, and your Siphon heals half again as much off it.',set:{dmg:[3.3,1.5],weak:0.85,wither:1.5}}]},
@@ -291,7 +291,7 @@ const FORKS={
     {id:'b',name:'Nova Blast',desc:'More damage and knocks mobs back, with a short freeze.',set:{dmg:[9,3.6],knock:20,root:[1.5,0.1]}}]},
   {lvl:14,ab:'fireball',opts:[
     {id:'a',name:'Pyroblast',desc:'Stand still a bit longer for a hit about twice as hard.',set:{cast:3,mana:28,dmg:[38,13.4]}},
-    {id:'b',name:'Living Bomb',desc:'A fast cast that burns over 9s, then explodes onto every mob near the target.',set:{cast:1,dmg:[13,4.8],bombDot:[5,1.75],bombBoom:[19,7.2],bombR:36}/* FB1: x1.6 with the new Fireball so it stays an upgrade */}]}],
+    {id:'b',name:'Living Bomb',desc:'A fast cast that burns over 9s, then explodes onto every mob near the target.',set:{cast:1,dmg:[13,4.8],bombDot:[5,1.75],bombBoom:[19,7.2],bombR:36,tag:'Burn, then explode'}/* FB1: x1.6 with the new Fireball so it stays an upgrade */}]}],
   magician:[{lvl:10,ab:'detonate',opts:[
     {id:'a',name:'Volatile',desc:'A much bigger blast over a wider area.',set:{dmg:[34,13.5],radius:42}},
     {id:'b',name:'Rebirth',desc:'A slightly smaller blast, but the elemental re-forms out of it at once and the mobs it hit turn back on it.',set:{dmg:[18,7.2],rebirth:1}}]},
@@ -314,10 +314,10 @@ const FORKS={
   // hit shown is a real hit with its own roll (owner's rule, like Stab). Crane Kick's move is two kicks: two hits at half damage, same total.
   monk:[{lvl:10,ab:'mfeign',opts:[
     {id:'a',name:'Perfect Split',desc:'When you stand up, the mob you kept is stunned for 2s.',set:{standStun:2}},
-    {id:'b',name:'Still Water',desc:'You get health and mana back fast while you lie there: a rest in the middle of a fight.',set:{still:0.08}}]},
+    {id:'b',name:'Still Water',desc:'You get health back fast while you lie there: a rest in the middle of a fight.',set:{still:0.08}}]},
   {lvl:12,ab:'flurry',opts:[
-    {id:'a',name:'Hundred Fists',desc:'More punches on one mob.',set:{hits:7,dmg:[2.4,1],beat:[0.05,0.1,0.15,0.2,0.25,0.3,0.35]}},
-    {id:'b',name:'Whirling Flurry',desc:'Six punches spread across every mob around you.',set:{hits:6,spread:24,beat:[0.04,0.15,0.26,0.37,0.48,0.59]}}]},
+    {id:'a',name:'Hundred Fists',desc:'More punches on one mob.',set:{hits:7,dmg:[2.4,1],beat:[0.05,0.1,0.15,0.2,0.25,0.3,0.35],tag:'Seven punches'}},
+    {id:'b',name:'Whirling Flurry',desc:'Six punches spread across every mob around you.',set:{hits:6,spread:24,beat:[0.04,0.15,0.26,0.37,0.48,0.59],tag:'Six punches around you'}}]},
   {lvl:14,ab:'fkick',opts:[
     {id:'a',name:'Tiger Leap',desc:'If the mob you leap at dies within 3s, Flying Kick is ready again.',set:{dmg:[6.6,2.6],tiger:3}},
     {id:'b',name:'Crane Kick',desc:'Landing stuns every mob near you for 1.5s.',set:{crane:1.5,craneR:24,hits:2,beat:[0.13,0.33],dmg:[3,1.2]}}]}],
@@ -329,7 +329,7 @@ const FORKS={
     {id:'b',name:'Stinging Swarm',desc:'A bit stronger, and it counts as two DoTs for your stacking bonus.',set:{dmg:[4.4,2.2],cnt:2}}]},
   {lvl:14,ab:'totem',opts:[
     {id:'a',name:'Toxic Totem',desc:'A stronger poison on every mob near it.',set:{dmg:[5.2,2.1]}},
-    {id:'b',name:'Mending Totem',desc:'Heals you while you stand near it, and poisons one mob.',set:{heal:[3,1.2],one:1}}]}],
+    {id:'b',name:'Mending Totem',desc:'Heals you while you stand near it, and poisons one mob.',set:{heal:[3,1.2],one:1,tag:'Healing totem'}}]}],
   bard:[{lvl:10,ab:'crescendo',opts:[
     {id:'a',name:'Finale',desc:'A bigger final pulse. Your songs end.',set:{power:5.5}},
     {id:'b',name:'Encore',desc:'A smaller pulse, and your songs keep playing.',set:{power:2.6,keep:1}}]},

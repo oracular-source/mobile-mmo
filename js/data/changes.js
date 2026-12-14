@@ -4,6 +4,14 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 13',items:[
+    'Named monsters (Ironshell, the Pale Rat, the Weeping Bride, Old Scar, Greyfang, the Ashen Acolyte) have 50% more health: longer fights for their better drops.',
+    'Severed Paws drop much less often in the rat tunnel: about one or two a trip.',
+    'Quests: once the boss is done, the map points to the unfinished side task (with your count) until you finish it.',
+    'Gear shows its item level in the corner of its square, and the "vs" line shows the level of what you wear.',
+    'Health and mana bars show whole numbers.',
+    'Multiplayer: teammates show as blue dots on the minimap and the full map.',
+    'Multiplayer: "Go to" puts you beside your teammate where they are now, and the offer goes away once you are together.',
+    'Spell descriptions fixed across every class (Mez, Throwing Knife, Stab, heals on teammates, Flame Wall, Monk, Magician and more).',
     'Loot is never lost to full bags any more: it waits (your bags show how many) and drops in as soon as you free a square.',
     'Groups: hitting a monster that is on a teammate now counts as being in a fight, so no more out-of-fight health and mana regen mid-fight.',
     'Wizard: Fireball casts faster (2 seconds), costs less mana and hits about 60% harder.',

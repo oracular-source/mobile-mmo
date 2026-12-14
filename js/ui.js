@@ -535,10 +535,12 @@ const atBank=()=>nearFolk('bank');
 const shortName=n=>{const w=n.replace(/^the /i,'').split(' ');return w[w.length-1]};
 // Longer words get smaller text so "Leggings" fits a bag square instead of being cut off.
 const fitPx=w=>w.length<=5?9.5:w.length<=7?8.5:7.5;
+// Item level in the square's top-left corner (PT3.12, owner Dec 13): readable at a glance, not only in the item card.
+const ilvCorner=l=>l?'<i class="ilv">'+Math.min(ILV.cap,l)+'</i>':'';
 $('ctabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;charTab=b.dataset.tab;charSel=null;jSel=null;renderChar()});
 function slotCell(sl){const id=inv.equip[sl],it=id&&ITEMS[id],nm=SLOTS.find(x=>x[0]===sl)[1],sel=charSel&&charSel.slot===sl;
   return '<div class="dslot'+(sel?' sel':'')+'" data-act="pickslot" data-slot="'+sl+'"'+(it?' style="border-color:'+RAR[it.rar]+'"':'')+'>'+
-    (it?'<span class="'+enchCls(inv.ench[sl])+'" style="color:'+RAR[it.rar]+'">'+(inv.ench[sl]?'+'+inv.ench[sl]+' ':'')+shortName(it.name)+'</span>':'<span class="q">'+nm+'</span>')+'</div>'}
+    (it?ilvCorner(inv.lv[sl])+'<span class="'+enchCls(inv.ench[sl])+'" style="color:'+RAR[it.rar]+'">'+(inv.ench[sl]?'+'+inv.ench[sl]+' ':'')+shortName(it.name)+'</span>':'<span class="q">'+nm+'</span>')+'</div>'}
 // Tapping a townsperson (v0.158): walk up if they're far, then they say a line and open what they do.
 function folkTap(n){if(Math.hypot(player.x-n.x,player.y-n.y)<FOLK_REACH){folkOpen(n);return}
   const g=walkGoal(player,n.x,n.y+10);player.tx=g.x;player.ty=g.y;player.tapGoal=g;player.stuckT=0;player.sit=false;player.folkGoal={n:n,area:curArea()}}
@@ -578,7 +580,7 @@ function renderChar(){
     h+='<div class="bag8">';
     inv.bags.forEach((b,i)=>{const it=b&&ITEMS[b.id],sel=charSel&&charSel.bag===i;
       h+='<div class="bc8'+(sel?' sel':'')+'" data-act="pick" data-i="'+i+'"'+(it?' style="border-color:'+RAR[it.rar]+'"':'')+'>'+
-        (it?(it.slot&&wiz.keep[b.id]?'<i class="star">★</i>':'')+'<span style="color:'+RAR[it.rar]+';font-size:'+fitPx(shortName(it.name))+'px">'+shortName(it.name)+'</span>'+(b.n>1?'<small>×'+b.n+'</small>':b.e?'<small class="'+enchCls(b.e)+'" style="color:'+RAR.orb+'">+'+b.e+'</small>':''):'')+'</div>'});
+        (it?(it.slot&&wiz.keep[b.id]?'<i class="star">★</i>':'')+(it.slot?ilvCorner(b.l):'')+'<span style="color:'+RAR[it.rar]+';font-size:'+fitPx(shortName(it.name))+'px">'+shortName(it.name)+'</span>'+(b.n>1?'<small>×'+b.n+'</small>':b.e?'<small class="'+enchCls(b.e)+'" style="color:'+RAR.orb+'">+'+b.e+'</small>':''):'')+'</div>'});
     h+='</div>';
     h+='<div class="idet">'+detailStrip(near)+'</div>';
   }else{
@@ -672,7 +674,7 @@ function detailStrip(near){
   let move='';
   if(it.slot){h+='<br>'+(itemStats(it,be,b.l)||'No stats')+trickLine(it);const cur=inv.equip[it.slot]&&ITEMS[inv.equip[it.slot]],ce=inv.ench[it.slot]||0,cl=inv.lv[it.slot];
     const diffs=STAT_KEYS.map(k=>{const d=r1((it[k[0]]||0)*enchMul(be)*ilvMul(b.l)-(cur&&cur[k[0]]||0)*enchMul(ce)*ilvMul(cl));return d?'<span class="'+(d>0?'up':'down')+'">'+k[1]+' '+(d>0?'+':'')+d+'</span>':''}).filter(Boolean);
-    h+='<br><span class="q">vs '+(cur?enchName(cur,ce):'nothing worn')+':</span> '+(diffs.join(' · ')||'<span class="q">same</span>');
+    h+='<br><span class="q">vs '+(cur?enchName(cur,ce)+lvTag(cl):'nothing worn')+':</span> '+(diffs.join(' · ')||'<span class="q">same</span>');
     // Moving an enchant (v0.100): so a new drop never feels like losing your +4. The worn item's steps go onto this one as you equip it.
     if(cur&&ce>be&&canEnchant())move='<button data-act="moveench">Equip with +'+ce+' · '+LOOT.moveFee*(ce-be)+'c</button>';
     else if(cur&&ce>be)h+='<br><span class="q">At the gem cutter you can move your +'+ce+' onto this.</span>'}

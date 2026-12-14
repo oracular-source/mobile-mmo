@@ -239,7 +239,9 @@ const TRICKS={
 const WPN_OF={wizard:'staff',necro:'staff',magician:'scepter',enchanter:'scepter',druid:'crook',shaman:'spear',warrior:'sword',
   shadowknight:'sword',cleric:'mace',paladin:'mace',bard:'rapier',rogue:'dagger',ranger:'bow',monk:'wraps'};
 const KEY_DROPS={tunnel:{trat:'severed_paw',brat:'severed_paw'},crypt:{cskel:'crown_shard'}};
-const KEY_CHANCE=0.1;
+// Per key (PT3.8, owner Dec 13): a tunnel pass gave 6-7 paws at 10%; ~65 rats a pass x 2.3% = about 1.5 paws, still farmable
+// by grinding. Crown shards unchanged.
+const KEY_CHANCE={severed_paw:0.023,crown_shard:0.1};
 // Hidden chests (v0.32): each opening rolls one piece of gear your class can use. Chance of uncommon and rare by area (the rest is common), plus copper.
 // Deeper areas pay better. An opened chest fills again after CHEST_REFILL seconds.
 // lv (v0.214): the item level of what a chest gives, about the area's mob level.

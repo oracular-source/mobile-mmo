@@ -455,3 +455,5 @@ ul.keys{list-style:none;padding:0;margin:4px 0 6px;font-size:12px}ul.keys li{mar
 #wnlist li{margin-bottom:4px;color:#ddd}
 #wnlist .wnall{margin:8px 0 0}
 #wnlist .wnall a{color:#ffd27a}
+/* Item level in a gear square's top-left corner (PT3.12) */
+.dslot .ilv,.bc8 .ilv{position:absolute;top:0;left:2px;font-style:normal;font-size:8px;color:#9aa3ad}

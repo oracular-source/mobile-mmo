@@ -19,7 +19,7 @@ function questKill(m){const q=questCur();if(!q||simState.busy)return;let hit=nul
   if(!hit)return;saveQuest();
   const p=q[hit],n=hit==='boss'?quest.b:quest.s;
   if(n>=p.n){banner('Quest complete',p.text+': turn it in at the orb',RAR.orb);log(p.text+': done! Open the Wizard\'s Orb to turn it in.',RAR.orb,'main');questMark()}
-  else if(p.n>1)log(p.text+': '+n+'/'+p.n,'#c9b6ff')}
+  else if(p.n>1){log(p.text+': '+n+'/'+p.n,'#c9b6ff');if(hit==='side'&&questDone(q,'boss'))questMark()}}
 // Turning a part in pays its XP; with both parts in, the step closes and the next one starts.
 function questTurnIn(part){const q=questCur();if(!q||!questDone(q,part)||(part==='boss'?quest.bIn:quest.sIn))return;
   const xp=questXP(q,part);if(part==='boss')quest.bIn=1;else quest.sIn=1;
@@ -30,7 +30,11 @@ function questTurnIn(part){const q=questCur();if(!q||!questDone(q,part)||(part==
 // The current boss on the minimap and map (mapMarks is rebuilt from the save, never stored itself).
 function questMark(){if(typeof mapMarks==='undefined')return;
   for(let i=mapMarks.length-1;i>=0;i--)if(mapMarks[i].quest)mapMarks.splice(i,1);
-  const q=questCur();if(q&&!questDone(q,'boss'))mapMarks.push(Object.assign({label:q.boss.text,col:'#c9b6ff',quest:1},q.boss.mark))}
+  const q=questCur();if(!q)return;
+  if(!questDone(q,'boss'))mapMarks.push(Object.assign({label:q.boss.text,col:'#c9b6ff',quest:1},q.boss.mark));
+  // PT3.9 (owner's duo run, Dec 13): with the boss done, the open side task keeps a marker in its own area, so the map never
+  // leaves you pointed nowhere (or onward) while part of the step is still open.
+  else if(q.side&&!questDone(q,'side')&&q.side.mark)mapMarks.push(Object.assign({label:q.side.text+' ('+Math.min(quest.s,q.side.n)+'/'+q.side.n+')',col:'#c9b6ff',quest:1},q.side.mark))}
 setTimeout(questMark,0); // after every script has loaded (mapMarks lives in minimap.js)
 // The Quest card in the orb panel.
 function questCard(){const q=questCur();
@@ -41,4 +45,4 @@ function questCard(){const q=questCur();
     return '<div class="qrow'+(inn?' qin':'')+'"><span>'+(inn?'✓ ':'')+p.text+(p.n>1?' '+n+'/'+p.n:'')+'</span>'+
       (inn?'<span class="qxp">turned in</span>':ok?'<button data-act="qturn" data-v="'+part+'">Turn in · '+questXP(q,part)+' xp</button>':'<span class="qxp">'+questXP(q,part)+' xp</span>')+'</div>'};
   return '<h2>Quest: '+q.name+'</h2><p class="qsay">"'+q.intro+'"</p>'+row('boss')+row('side')+
-    '<p class="hint">Both parts count at the same time; turn each in here as soon as it\'s done.'+(questDone(q,'boss')?'':' The map marks where to go.')+'</p>'}
+    '<p class="hint">Both parts count at the same time; turn each in here as soon as it\'s done.'+(questDone(q,'boss')&&(!q.side||questDone(q,'side'))?'':' The map marks where to go.')+'</p>'}

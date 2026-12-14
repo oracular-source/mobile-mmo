@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.393** (Dec 13, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.394** (Dec 13, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -13,7 +13,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
-| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | **v0.389 PT3 items 1–2:** loot never lost to full bags (waits, then drops in; DEV Give item), group mid-fight regen fixed. v0.386 Fireball quicker cast. **Waiting on owner:** test both; a duo run to re-judge group difficulty. **Next:** PT3 item 3 group difficulty (monster damage per extra player), 4 Necro retune, 5 named +50% HP, then 6–16, then MP1. |
+| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | **v0.394 PT3 part 2:** named +50% HP, fewer paws, quest side-task marker, 26 spell-text fixes, whole-number bars, item level on gear, teammates on the map, teammate jump fixed. v0.389 loot never lost + group regen fix. **Waiting on owner:** a duo run (then items 3 group difficulty, 4 Necro, 6 mana, 7 loot rarity with Desk). **Next without him:** 10 teaching the systems, 15 pet keys rebindable, 16 bot-watch clips, then MP1. |
 | **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | v0.382 wolves in 8 directions in the game. **W5 round 1 drafted (Dec 13, 5 helpers):** boar, small rats, big rats + Gnawbone, beetles + Ironshell in 8 directions with attacks; Old Scar's rend per direction; wolf teeth fixed. 25 clips on the Art lane showcase. **Waiting on owner:** notes, then the next round or into the game. |
 | **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | **v0.373 idle motion in the game** (card 3) for 8 monsters: Old Gnawbone (bone out of his mouth everywhere), tunnel rat, Pale Rat, Ironshell, Bellringer, Drowned Prior, Skeleton King head pop, Weeping Bride. **Waiting on owner:** Prior lantern swing round 8 + boar nose-up round 8 (drafts). **Next:** NM1 home-screen icon + Oren's Heart name, then pet spacing, crypt bats. |
 | **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | v0.382 wolves in 8 directions in the game. **W5 round 2 drafted (Dec 13, 4 helpers):** small rats and rend approved; boar, big rats, Gnawbone, beetles fixes + wolf side teeth on the Art lane showcase. **Waiting on owner:** round 2 notes, then into the game. |
@@ -22,6 +22,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Dec 13:** player changelog on the start screen ("What's new", every chat adds a line per game change, rule in CLAUDE.md); PT3 item 17 settled (8 buttons stay, ground-click parked). **Desk next:** modern UI research, progression plan (incl. tanking/subclasses), Zone 1 finish line, Dungeon 1 route review. **Waiting on the owner:** coworker's notes, Elijah playtest date. |
 
 ## Last shipped (Nov 28–30)
+- v0.394 Code: PT3 part 2 (named +50% HP, fewer paws, quest side marker, spell text, item level, teammates on the map, jump fix)
 - Art 1 Dec 13: 8-direction pass round 2 draft (wolf side teeth, boar, big rats, Gnawbone, beetles; 4 helpers; no game change)
 - v0.389 Code: loot never lost to full bags (waits for a free square; DEV Give item by name); group mid-fight regen fixed
 - Art 2 Dec 13: drafts: Drowned Prior slow floating lantern swing, boar ear wiggle + small dip (no game change)

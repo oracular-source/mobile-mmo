@@ -38,7 +38,9 @@ function spellInfo(a,o){
   switch(a.kind){
   case 'nuke':case 'stun':{
     const n=a.hits||1,hv=v('dmg');
-    what=a.kind==='stun'?'Hits your target and stuns it: it can\'t move, attack or cast.':a.shatter?'A big hit that is made for a frozen (rooted) target.':n>1?'Several quick hits on your target, each with its own roll and crit.':a.dash?'Leap to your target and kick it.':'Hits your target.';
+    what=a.kind==='stun'?'Hits your target and stuns it: it can\'t move, attack or cast.':a.shatter?'A big hit that is made for a frozen (rooted) target.':n===2&&a.swap2?'Two quick stabs, each with its own roll and crit.':n>1?'Several quick hits on your target, each with its own roll and crit.':a.dash?'Leap to your target and kick it.':a.bounce?'Throws a knife at your target that skips on to other mobs fighting you.':'Hits your target.';
+    if(n===2&&a.swap2)rules.push('The second dagger goes to a weaker mob right next to you if one has less health left than your target.');
+    if(a.bounce)rules.push('Bounces to up to '+a.bounce.n+' other mobs already fighting you within '+siTiles(a.bounce.r)+' of the target, for '+siPct(a.bounce.x)+' ('+siRoll(hv*a.bounce.x,ROLL.hit)+') each. Never pulls mobs that aren\'t fighting you.');
     if(hv>0&&!a.shatter){hitRow(n>1?'Damage per hit':'Damage',hv,ROLL.hit,n);}if(hv>0){main=siRoll(hv,ROLL.hit)+(n>1?' ×'+n:'');}
     if(a.shatter){row('On a frozen target',siRoll(hv,ROLL.hit));row('On anything else',siRoll(hv*0.35,ROLL.hit)+' (35%)');rules.push('A frozen (rooted) target takes the full hit and the freeze breaks.');}
     if(a.kind==='stun'){const sd=a.blind?g(BASE_AB[a.id]?BASE_AB[a.id].dur:a.dur):dur;row('Stun',siSec(sd));main+=', stun '+siSec(sd);stack='Recast sets the stun again (no stacking).';rules.push('A stun stops a mob\'s spell (interrupt).');}
@@ -62,14 +64,14 @@ function spellInfo(a,o){
     if(n>1&&a.beat)rules.push('Each hit lands on its own frame of the move.');
     break;}
   case 'heal':{
-    if(a.full){what='Heals you to full health.';row('Healing','Full ('+hpMax+')');main='full';rules.push('Can\'t crit.');}
+    if(a.full){what='Heals you (or the player you picked in a group) to full health.';row('Healing','Full ('+hpMax+')');main='full';rules.push('Can\'t crit.');}
     else{const hv=v('heal');what='Heals you (or the player you picked in a group).';row('Healing',siRoll(hv,ROLL.soft));row('Crit heal',siRoll(hv*CRIT.x,ROLL.soft)+' ('+siPct(crit)+' chance)');main=siRoll(hv,ROLL.soft);}
     if(a.holy)rules.push('Holy: '+siPct(a.holy)+' of the heal ('+siN(v('heal')*a.holy)+') burns every undead fighting within '+siTiles(XR.holy)+' of you.');
     if(a.overShield)rules.push('Healing past full becomes a shield for 8s.');
     break;}
   case 'hot':{
     const per=v('heal'),tk=siTicks(dur,HOT_TICK,HOT_TICK);
-    what='Heals you a little every '+HOT_TICK+'s.';
+    what='Heals you (or the player you picked in a group) a little every '+HOT_TICK+'s.';
     row('Healing per tick',siRoll(per,ROLL.soft));total=siN(per*tk);row('Total','≈'+total+' over '+siSec(dur)+' ('+tk+' ticks)');
     main=siRoll(per,ROLL.soft)+'/tick, '+tk+' ticks ≈'+total;stack='Recast restarts it (one at a time).';
     if(a.holy)rules.push('Holy: each tick burns undead fighting within '+siTiles(XR.holy)+' for '+siN(per*a.holy)+'.');
@@ -98,7 +100,7 @@ function spellInfo(a,o){
     what='Holds your target in place: it can\'t walk, but it can still swing and cast.';row('Hold',siSec(dur));main=siSec(dur)+' hold';
     stack='Recast sets it again.';
     rules.push('Each direct hit on it has a 1 in '+Math.round(1/ROOT_BREAK)+' chance to break it. DoT ticks never do.');
-    if(AB.some(b=>b.shatter))rules.push('Shatter does its full hit on a frozen target (and breaks it).');
+    if(AB.some(b=>b.shatter&&b.lvl<=L))rules.push('Shatter does its full hit on a frozen target (and breaks it).');
     break;}
   case 'snare':case 'slow':{
     if(a.kind==='snare'){what='Slows your target\'s walking to '+siPct(MOBX.snare)+' speed.'+(a.aslow?' It also attacks and casts slower.':'');row('Slow',siSec(dur));main=siSec(dur)+' snare';}
@@ -121,16 +123,17 @@ function spellInfo(a,o){
       aura:'Nothing can hurt you. You can\'t attack either (heals and buffs still work).',
       mshield:'Hits take your mana first: each mana point soaks '+(a.soak||1)+' damage. It collapses when your mana runs out.',
       sprint:'You run '+siPct(BUFFX.sprint-1)+' faster.',
-      fshield:'Whatever hits you takes damage back.',
+      fshield:'Every mob that hits you in melee takes damage back.',
       thornskin:'Whatever hits the one wearing it takes thorn damage back.',
       bones:'Bones soak the next '+(a.soakHits||3)+' hits on you, then fall apart.',
-      link:'Your pet takes half of every hit on you.',
+      link:'Your pet takes half of every melee hit on you (needs a pet out).',
       ward:'+'+BUFFX.wardAC+' armor and +'+siPct(BUFFX.wardHP-1)+' max health.',
       rapid:'Shoot fires '+Math.round(1/HASTE.rapid)+'× as fast.',
       deflect:'Every melee hit on you misses.'};
     what=B[a.buff]||'A buff on you.';row('Lasts',siDur(dur));main=dur>=9999?'until death':siSec(dur);
     if(a.val){const bv=gp(a.val);row(a.onPet?'Burn on attackers (pet)':a.buff==='fshield'?'Burn back per hit':'Damage back per hit',siRoll(bv,ROLL.soft));main=siRoll(bv,ROLL.soft)+' per hit';}
     if(a.onPet)rules.push('Goes on your pet (on you when no pet is out).');
+    if(typeof GROUP_BUFFS!=='undefined'&&GROUP_BUFFS.indexOf(a.buff)>=0)rules.push('In a group: also lands on players near you.');
     if(a.ally)rules.push('In a group: goes on the player you picked (tap them, like for a heal); otherwise on you.');
     if(a.soakHits){const se=gp(a.soakEach);row('Soaks per hit','up to '+siN(se));row('Hits',String(a.soakHits));main=a.soakHits+' hits, up to '+siN(se)+' each';rules.push('Ends after '+a.soakHits+' hits or when the time runs out, whichever comes first. Works on spell bolts too.');}
     if(a.retal)rules.push('Retaliation: every hit you take strikes back for '+siN(g(a.retal)*(gear?meleeMult():1))+'.');
@@ -160,7 +163,7 @@ function spellInfo(a,o){
     if(a.evDaze)rules.push('Feint: every mob within '+siTiles(XR.feint)+' is dazed (stunned) for '+a.evDaze+'s.');break;
   case 'pet':{
     const def=a.pet||SKELETON,ps=petStats(def,L),hit=ps.dmg*PP;
-    what=def.pair?'Raises two skeletons that fight for you.':'Summons a '+def.name+' that fights for you and holds mobs on itself.';
+    what=def.pair?'Raises two skeletons that fight for you.':'Summons '+(/^[aeiou]/i.test(def.name)?'an ':'a ')+def.name+' that fights for you and holds mobs on itself.';
     row('Pet health',String(ps.hp)+(def.pair?' each':''));row('Pet hit',siRoll(hit,ROLL.pet)+' every '+siSec(ps.rate)+' (≈'+(Math.round(hit/ps.rate*10)/10)+'/s)');
     row('Pet armor',String(ps.ac));main=ps.hp+' hp, '+siRoll(hit,ROLL.pet)+'/'+siSec(ps.rate);
     if(def.life)row('Lasts',siSec(def.life));
@@ -168,12 +171,12 @@ function spellInfo(a,o){
     rules.push('Its hits count '+(def.threat||3)+'× for threat, so mobs turn to it.');
     if(ps.burn){const tk=siTicks(PET_BURN.t,PET_BURN.first,DOT_TICK);rules.push('Each hit sets the mob burning: '+siN(ps.burn)+' a tick, '+tk+' ticks over '+PET_BURN.t+'s (refreshed by each hit).');}
     if(def.bash)rules.push('Stone Fist: when its mob starts a spell, it stuns it '+def.bash.dur+'s (every '+def.bash.cd+'s).');
-    if(def.boom&&AB.some(b=>b.kind==='detonate'))rules.push('Detonate does '+def.boom+'× with this pet'+(def.boomStun?' and stuns '+def.boomStun+'s':'')+'.');
+    if(def.boom&&AB.some(b=>b.kind==='detonate'&&b.lvl<=L))rules.push('Detonate does '+def.boom+'× with this pet'+(def.boomStun?' and stuns '+def.boomStun+'s':'')+'.');
     if(def.taunt)rules.push('Every '+def.taunt+'s it taunts back a mob that turned on you.');
     if(def.tap)rules.push('Its hits heal you for '+siPct(def.tap)+' of their damage.');
     if(def.pair)rules.push('The second one picks up any extra mob that hits you.');
     break;}
-  case 'petheal':{const hv=v('heal');what='Heals your pet.';row('Healing',siRoll(hv,ROLL.soft));main=siRoll(hv,ROLL.soft);rules.push('Needs a summoned pet out. With two skeletons it mends the more hurt one.');break;}
+  case 'petheal':{const hv=v('heal');what='Heals your pet.';row('Healing',siRoll(hv,ROLL.soft));main=siRoll(hv,ROLL.soft);rules.push('Needs a summoned pet out.'+((FORKS[CLS]||[]).some(f=>f.opts.some(o=>o.set.pet&&o.set.pet.pair))?' With two skeletons it mends the more hurt one.':''));break;}
   case 'detonate':{
     const hv=v('dmg');what='Your pet explodes, hitting every mob near it. The pet is gone.';
     const ps=AB.filter(b=>b.kind==='pet'&&b.pet&&b.pet.boom);
@@ -193,14 +196,16 @@ function spellInfo(a,o){
     if(a.split){what='Drop to the ground: every mob fighting you walks home except your target. Alone with one mob: it drops that one too.';row('Lie down',siSec(FEIGN.split)+' with a mob kept, else '+siSec(fd));rules.push('Mobs sent home stay calm for '+FEIGN.calm+'s.');}
     else{what='Fall down and play dead: mobs fighting you lose interest.';row('Lie down',siSec(fd));}
     if(a.standStun)rules.push('When you stand up, the mob you kept is stunned '+a.standStun+'s.');
-    if(a.still)rules.push('Still Water: you get '+siPct(a.still)+' of your health and mana back each second while you lie there.');
+    if(a.still)rules.push('Still Water: you get '+siPct(a.still)+' of your health'+(C.mana?' and mana':'')+' back each second while you lie there.');
     rules.push('Moving gets you up.');break;}
   case 'mez':{
-    what='Puts a mob to sleep. It picks the closest awake mob coming at you that isn\'t your target; with none, your target.';
+    // Settings → Mez (owner, Dec 6): 'target' (default) sleeps your target; 'near' sends it to the closest extra coming at you (combat.js).
+    what=settings.mezPick==='near'?'Puts a mob to sleep: the closest awake mob coming at you that isn\'t your target (with none, your target).':'Puts your target to sleep.';
     row('Sleep',siSec(dur));main=siSec(dur);stack='Recast sets it again.';
     rules.push(a.deep?'Deep Sleep: the first hit only stirs it; the second wakes it.':'Any hit wakes it.');
-    if(a.mass)area='Up to '+a.mass+' mobs (the extra ones within '+siTiles(XR.mass)+' of the first)';
-    rules.push('Not on bosses. Stops a mob\'s spell.');break;}
+    if(a.mass)area='The first mob and up to '+(a.mass-1)+' more within '+siTiles(XR.mass)+' of it';
+    rules.push('Not on bosses. Stops a mob\'s spell.');
+    rules.push(settings.mezPick==='near'?'Settings → Mez: "My target" puts your target to sleep instead.':'Settings → Mez: "Nearest add" sends it to the closest extra mob coming at you instead.');break;}
   case 'charm':what='Turns an ordinary mob into your pet for a while. When it breaks free it comes for YOU.';row('Charm',siSec(dur));main=siSec(dur);
     rules.push('Only ordinary mobs your level or lower (not named or bosses). It hits '+siPct(CHARM_X-1)+' harder for you than it did.');
     if(a.thrall)rules.push('Thrall: when it ends the mob sleeps '+a.thrall+'s, then walks home instead of attacking you.');break;
@@ -210,7 +215,7 @@ function spellInfo(a,o){
   case 'decoy':what='A see-through copy of you appears. Mobs within '+siTiles(XR.decoy)+' attack it instead.';row('Lasts',siSec(dur));main=siSec(dur);break;
   case 'ground':{
     const per=v('dmg'),every=a.tick||1,tk=siTicks(dur,every,every);
-    what=a.tgt?'Rains down on the area around your target.':a.totem?'A totem at your feet poisons mobs that come near.':'A circle on the ground at your feet.';
+    what=a.bow?'Rains down on the area around your target.':a.tgt?'Fire burns the ground around your target; mobs fighting you that stand in it burn.':a.totem?(a.heal?'A totem at your feet heals you while you stand near it and poisons the nearest mob.':'A totem at your feet poisons mobs that come near.'):'A circle on the ground at your feet.';
     if(a.dmg){row('Damage per tick',siRoll(per,ROLL.soft)+(a.all?'':' (undead only)'));total=siN(per*tk);row('Total per mob','≈'+total+' over '+siSec(dur)+' ('+tk+' ticks, every '+siSec(every)+')');main=siRoll(per,ROLL.soft)+'/tick ×'+tk+' ≈'+total+(a.all?'':' (undead)');}
     if(a.heal){const hv=v('heal');row('Heals you',siN(hv)+' per tick while you stand in it');main=(a.dmg?main+' + ':'')+'heal '+siN(hv)+'/tick';}
     area=(a.one?'The nearest mob in a ':'Every mob fighting you in a ')+siTiles(a.radius)+' radius circle';
@@ -226,7 +231,7 @@ function spellInfo(a,o){
     stack='Two traps at most (a third replaces the oldest). Each waits 60s.';
     if(a.blast)area='Every mob within '+siTiles(a.blast)+' of the trap'+(a.knock?', knocked back '+siTiles(a.knock):'');
     break;}
-  case 'mark':what='Marks your target: your hits (and your pet\'s) on it do '+siPct((a.mark||1.2)-1)+' more until it dies.';main='+'+siPct((a.mark||1.2)-1);break;
+  case 'mark':what='Marks your target: your hits (and your pet\'s) on it do '+siPct((a.mark||1.2)-1)+' more until it dies or walks home.';main='+'+siPct((a.mark||1.2)-1);break;
   case 'canni':{const c=Math.round(hpMax*a.hpCost),gmp=Math.round(hpMax*a.hpCost*(a.ratio||1.2));what='Trade health for mana.';row('Costs',c+' health ('+siPct(a.hpCost)+' of max)');row('Gives',gmp+' mana');main=c+' hp → '+gmp+' mana';break;}
   case 'song':{
     what='A song that plays on its own, pulsing every '+SONG_EVERY+'s. Two songs at once; a third replaces the oldest. Tap again to stop.';
@@ -248,7 +253,7 @@ function spellInfo(a,o){
     if(a.charges)rules.push('Two hops stored.');break;
   case 'gate':what='Teleport home to Town 1. Every fight ends. In a dungeon this leaves the run.';break;
   case 'cleave':{
-    const hv=v('dmg');what=a.single?'One heavy hit on the target next to you.':'Hits every mob around you.';
+    const hv=v('dmg');what=!a.single&&!a.dmg&&a.stun?'Stuns every mob around you (it can wake and pull mobs that weren\'t fighting).':(a.single?'One heavy hit on the target next to you':'Hits every mob around you')+(a.drain?' and heals you a share of your health, more with more mobs.':a.tapPer?(a.single?' and heals you.':' and heals you for each mob hit.'):a.root?' and freezes them in place.':a.stun?' and stuns them.':'.');
     if(a.dmg){hitRow('Damage per mob',hv);main=siRoll(hv,ROLL.hit)+(a.single?'':' each');}
     if(a.mainX){row('On your target',siRoll(hv*a.mainX,ROLL.hit));row('On the others',siRoll(hv*a.sideX,ROLL.hit));}
     if(a.stun){row('Stun',siSec(g(a.stun)));main=(a.dmg?main+', ':'')+'stun '+siSec(g(a.stun));}
@@ -278,7 +283,7 @@ function spellInfo(a,o){
   if(stack)crow.push(['Stacking',stack]);
   rows.unshift.apply(rows,crow);
   // Hits that roll damage can crit (songs and heal ticks can't; heals show their own crit row).
-  const canCrit=/^(nuke|stun|dot|lifetap|backstab|cleave|detonate|trap)$/.test(a.kind)||(a.kind==='snare'&&a.dmg)||(a.kind==='ground'&&a.dmg);
+  const canCrit=/^(nuke|stun|dot|lifetap|backstab|detonate|trap)$/.test(a.kind)||(a.kind==='cleave'&&a.dmg)||(a.kind==='snare'&&a.dmg)||(a.kind==='ground'&&a.dmg);
   if(canCrit&&a.kind!=='heal')rows.push(['Crit',siPct(crit)+' chance for '+CRIT.x+'×']);
   if(powered||a.kind==='pet'){const pw=a.kind==='pet'?PP:P;rows.push(['Power',(a.kind==='pet'?'INT (pet damage)':phys?'STR':'INT'+(C.intX&&C.intX!==1?' (counts '+C.intX+'× for you)':''))+(gear&&pw!==1?' · ×'+(Math.round(pw*100)/100)+' from your gear':'')]);}
   // Rules every ability of its sort shares (docs/spells.md lists these once at the top instead of under every spell).
@@ -287,7 +292,7 @@ function spellInfo(a,o){
   if(a.noGcd)rules.push('Doesn\'t cost you a swing (no '+GCD+'s global wait).');
   else common.push('Starts the '+GCD+'s global wait between abilities.');
   if(a.cast>0)common.push('Moving cancels the cast; each hit you take has a '+siPct(CAST_PUSH)+' chance to interrupt it.');
-  if(/^(nuke|stun|cleave|backstab|lifetap|detonate|trap)$/.test(a.kind)||(a.kind==='snare'&&a.dmg))common.push('Damage shown is before the mob\'s armor.');
+  if(/^(nuke|stun|backstab|lifetap|detonate|trap)$/.test(a.kind)||(a.kind==='cleave'&&a.dmg)||(a.kind==='snare'&&a.dmg))common.push('Damage shown is before the mob\'s armor.');
   return {id:a.id,name:a.name,fork:a.fork||'',tag:a.tag,kind:a.kind,lvl:a.lvl,what:what,rows:rows,rules:rules,common:common,main:main,total:total,
     doc:{kind:a.kind,mana:mana,cast:a.cast||0,cd:a.cd?Math.round(cd*10)/10:0,range:a.tgt?Math.round(a.range/T*10)/10:0,dur:a.dur?(dur>=9999?'until death':Math.round(dur*10)/10):'',stack:stack,area:area,rules:rules.slice(),what:what}};
 }
