@@ -76,7 +76,8 @@ function arriveSafe(){if(zoneId==='arena'||simState.busy){arriveEnd();return}pla
   mobs.forEach(m=>{if(m.dead)return;const d=dist(m,player);if(d<noticeRange(m,player.lvl)+ARRIVE.pad){m.arrCalm=1;m.arrD=d;m.wx=m.x;m.wy=m.y}})}
 function arriveEnd(){if(!player.arriving)return;player.arriving=0;player.arriveT=0;mobs.forEach(m=>{m.arrCalm=0})}
 // How far m notices a player of level lvl (AGGRO in js/data/mobs.js): higher mobs see a bit further, lower ones a bit less.
-function noticeRange(m,lvl){const k=Math.min(AGGRO.cap,Math.max(AGGRO.floor,1+AGGRO.step*(m.lv-(lvl||1))));
+function noticeRange(m,lvl){if(m.lying)return LIE.r; // face down in the cistern: only stirs when someone comes right up (js/world.js)
+  const k=Math.min(AGGRO.cap,Math.max(AGGRO.floor,1+AGGRO.step*(m.lv-(lvl||1))));
   const z=AGGRO.zone[zoneId];return m.def.aggro*k*(z==null?1:z)}
 // True while m should leave you (and your pet beside you) alone because you just arrived.
 function arriveHold(m){if(!player.arriving)return false;if(time<player.arriveT)return true;if(!m.arrCalm)return false;
@@ -321,7 +322,7 @@ function charmMob(m,dur,thrall){
   // (the sword) moves to the second pet slot and fights next to the charmed mob, instead of vanishing. A new sword cast
   // still ends a charm (raisePet), which is how you let a charmed mob go early.
   const keep=pet&&!pet.charm?pet:pet2&&!pet2.charm?pet2:null;
-  if(pet&&pet.charm)releaseCharm();pet2=keep;
+  if(pet&&pet.charm)releaseCharm();pet2=keep;m.lying=0; // a face-down corpse charmed where it lies just gets up as your pet (no rise later)
   const i=mobs.indexOf(m);if(i>=0)mobs.splice(i,1);
   if(m.mirror)netCharmTake(m); // multiplayer (v0.200): the host hands the shared monster over to you while the charm lasts
   mobs.forEach(o=>{if(o.threat)o.threat.pet=0});

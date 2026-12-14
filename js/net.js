@@ -499,7 +499,7 @@ function authSendMobs(dt){authMobT-=dt;authRosterT-=dt;if(authMobT>0)return;auth
       l.push([m.nid,m.type,m.lv,m.gn||1,nr1(m.x),nr1(m.y),Math.ceil(m.hp),Math.round(m.maxhp),ST_CODE[m.state]||0,m.dir<0?-1:1,m.state==='chase'?targetId(victim(m)):0,m.near>0?1:0,
         nr1(m.root),nr1(m.snare),nr1(m.stun),nr1(m.mez),nr1(m.fear),nr1(m.aslow),m.chill||0,nr1(m.mark),
         m.casting&&m.casting.dur?[String(m.casting.name||'').slice(0,20),nr1(m.casting.t),nr1(m.casting.dur)]:0,
-        m.kh?Math.max(0.1,nr1(m.kh.e)):0])}); // the Skeleton King's head-off clock (js/world.js kingHeadStart): 0 = head on
+        m.kh?Math.max(0.1,nr1(m.kh.e)):0,m.lying?1:0])}); // the Skeleton King's head-off clock (js/world.js kingHeadStart): 0 = head on; lying: face down in the cistern (js/world.js lieUp)
     if(l.length)netTo(p.id,{t:'m',l:l});if(roster)netTo(p.id,{t:'mr',l:live.map(m=>m.nid)})})}
 // Called from killMob (combat.js): everyone in the area gets the kill (their own XP and loot).
 function netKill(m,how){if(m.vanSent)return; // a vanish was sent the moment it started (world.js vanishMob)
@@ -597,11 +597,13 @@ function mirrorApply(e){if(!netGuestMirror()||charmIds.has(e[0]))return;let m=mi
   for(const k in H){m._h[k]=H[k];if(!(time-(m._mine[k]||-9)<SHARE.keep))m[k]=H[k];m._last[k]=m[k]||0}
   const cs=e[20];m.casting=Array.isArray(cs)?{name:String(cs[0]),t:+cs[1]||0,dur:+cs[2]||1,shown:1}:null; // the host's cast bar (display only here)
   if(m.casting&&m._gspots&&m.casting.name==='Grasp of the Deep'){m.casting.spots=m._gspots;m.casting.grasp=1}
-  const kh=+e[21]||0;if(kh>0){if(!m.kh)m.kh={e:kh,bats:[]};else if(Math.abs(m.kh.e-kh)>0.5)m.kh.e=kh}else if(m.kh)m.kh=null} // the Skeleton King's head: the host's clock (your copy runs it between updates) // the ripples on the ground
+  const kh=+e[21]||0;if(kh>0){if(!m.kh)m.kh={e:kh,bats:[]};else if(Math.abs(m.kh.e-kh)>0.5)m.kh.e=kh}else if(m.kh)m.kh=null;
+  if(e[22]===1){if(!m.lying&&!m._lyS)m.lying=1}else if(m.lying){m.lying=0;lieRiseFx(m)} // face down until the host says it got up: your copy rises the same way
+  m._lyS=1} // the Skeleton King's head: the host's clock (your copy runs it between updates) // the ripples on the ground
 // Every guest frame (update.js): the mirror slides to where the host says, your own DoTs on it tick, timers run down.
 function mirrorTick(m,dt){
   if(tickDots(m,dt))return;
-  ['root','snare','aslow','discord','stun','mez','fear','lost','crack','near'].forEach(k=>{if(m[k]>0)m[k]=Math.max(0,m[k]-dt)});
+  ['root','snare','aslow','discord','stun','mez','fear','lost','crack','near','getUp'].forEach(k=>{if(m[k]>0)m[k]=Math.max(0,m[k]-dt)});
   if(m.casting&&m.casting.shown){m.casting.t+=dt;if(m.casting.t>m.casting.dur+0.3)m.casting=null}
   if(m.wind>0){m.wind=m.stun>0||m.mez>0||m.fear>0||m.root>0?0:m.wind-dt} // the host's charge wind-up ('cp' charge): a stun or root wastes it there too
   if(m.wuEnd){if(time>m.wuEnd||m.stun>0||m.mez>0||m.fear>0){m.wuEnd=0;m.atk=1}else m.atk=Math.max(0.01,m.atk-dt)} // the host's wind-up ('wu'): held until the strike arrives, or dropped if it never does

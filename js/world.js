@@ -555,11 +555,22 @@ function riseDead(m,dt){if(!inWater(m))return;m.riseCd=(m.riseCd===undefined?RIS
   let x=m.x,y=m.y;for(let k=0;k<8;k++){const an=rng()*6.283,qx=m.x+Math.cos(an)*rr(18,34),qy=m.y+Math.sin(an)*rr(12,22);if(!blocked(qx,qy)){x=qx;y=qy;break}}
   const d=spawn({type:'dead',x:x,y:y,timer:0,mob:null,group:m.sp.group,lv:[RISEN.lv,RISEN.lv],noRespawn:true});d.noLoot=1;d.state='chase';d.threat.p=1;addAggro(d,m);m.risen.push(d);
   burst(x,y-4,'#9fd8c0',12,true);floatText(x,y-20,'rises','#9fd8c0');log('The water churns, and one of the drowned dead claws its way up!','#9fd8c0')}
+// Face-down dead (Dec 14, Dungeon 1's cistern, owner: "some of the dead lie face down in the water and stand up as you
+// come close"). A spawn line with lying=1 (js/area.js) makes a mob that lies flat (render.js lieDraw) and doesn't wander or
+// notice anything farther than LIE.r (noticeRange in combat.js returns it: about 3.5 tiles, any player or pet, line of
+// sight as usual). Coming that close, or hitting or pulling it or a packmate, puts it in the fight; update.js then calls
+// lieUp: the same churn of water, 'rises' and log line as the Prior's drowned dead clawing up (riseDead above), and it
+// spends LIE.up seconds getting to its feet (can be hit, doesn't move or swing) before it fights like any other.
+// Multiplayer: the host decides; guests get 'lying' in the monster update (js/net.js) and play the same rise on their copy.
+const LIE={r:56,up:0.7};
+function lieUp(m){if(!m.lying)return;m.lying=0;m.getUp=LIE.up;lieRiseFx(m)}
+function lieRiseFx(m){m.getUp0=time;m.getUp=LIE.up;burst(m.x,m.y-4,'#9fd8c0',12,true);floatText(m.x,m.y-20,'rises','#9fd8c0');
+  log('The water churns, and '+m.def.name+' lying face down in it heaves itself up!','#9fd8c0')}
 // A seal that opens when a named dies (v0.66, Dungeon 1: the Drowned Prior's death drains the flood and uncovers the stairs down).
 // v0.79: the Bellringer holds the way on from his foundry the same way (an iron gate over the passage north).
 function namedSeal(m){const A=curArea();if(!A)return;A.seals.forEach(sl=>{if(sl.open||!sl.named||sl.named.sp!==m.sp)return;
   sl.open=true;sl.openT=time;for(let y=sl.y0;y<=sl.y1;y++)for(let x=sl.x0;x<=sl.x1;x++)A.map[y][x]=0;pathReset();
-  const drained=drainFlood(A),cx=(sl.x0+sl.x1+1)*T/2,cy=sl.y0*T+12;burst(cx,cy,drained?'#9fd8c0':'#8a8690',18,true);floatText(cx,cy-16,'The way on','#f0c890',true);
+  const drained=m.def.grasp?drainFlood(A):false,cx=(sl.x0+sl.x1+1)*T/2,cy=sl.y0*T+12;burst(cx,cy,drained?'#9fd8c0':'#8a8690',18,true);floatText(cx,cy-16,'The way on','#f0c890',true);
   if(drained){log('The water starts to drain, swirling down into the middle of the floor. At the north wall, steps rise out of the silt.','#f0c890');banner('The flood drains','Steps lead down at the north wall','#9fd8c0')}
   else{log('With a groan of iron, the gate at the north end of the foundry swings open.','#f0c890');banner('The gate opens','The way north is clear','#f0c890')}})}
 // The flood goes: its water becomes wet stone (tile Z), nothing wades any more, and the floor is painted again.

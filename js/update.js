@@ -123,6 +123,8 @@ function update(dt){
     if((m.ent||m.entHold||m.def.end)&&malrecEntTick(m,dt))return; // Brother Malrec praying or rising, his deacons waiting with him (js/malrec_entrance.js)
     if(m.mirror){mirrorTick(m,dt);return} // multiplayer guest: a copy of the host's monster (js/net.js)
     if(tickDots(m,dt))return;
+    if(m.lying&&m.state!=='idle')lieUp(m); // a face-down dead pulled, hit or called by its pack: it gets up first (js/world.js)
+    if(m.getUp>0){m.getUp-=dt;return} // still getting to its feet: it can be hit, but doesn't move or attack yet
     if(m.climb>0){m.climb-=dt;return} // still climbing out of its wall hole (HOLE_CLIMB in js/world.js): it can be hit, but doesn't move or attack yet
     if(m.root>0){m.root-=dt;if(m.root<=0)log('The root on '+m.def.name+' wears off.','#ffb37a')}
     if(m.snare>0){m.snare-=dt;if(m.snare<=0)log('The snare on '+m.def.name+' wears off.','#9aa')}
@@ -141,7 +143,8 @@ function update(dt){
     const spd=(m.spd||m.def.spd)*(m.snare>0?MOBX.snare:1)*(m.root>0?0:1)*(1-MOBX.chill*(m.chill||0)); // each chill stack: -12% speed
     if(m.state==='drift'){wispDrift(m,dt,spd);return} // a candle wisp drifting to Brother Malrec (v0.63)
     if(m.state==='idle'){
-      if(m.sp.route)walkRoute(m,dt); // Greyfang walks his loop
+      if(m.lying){} // face down in the water: doesn't stir until someone comes within LIE.r (noticeRange) or it's pulled
+      else if(m.sp.route)walkRoute(m,dt); // Greyfang walks his loop
       else if(m.sp.follow&&m.sp.follow.mob&&!m.sp.follow.mob.dead){const L=m.sp.follow.mob;m.wx=L.x+m.sp.fo.x;m.wy=L.y+m.sp.fo.y;pathTo(m,m.wx,m.wy,m.def.spd*0.5,dt);m.hx=m.x;m.hy=m.y} // pack wolves keep at his side
       else if(m.arrCalm&&arriveHold(m)){} // calm after your arrival: stands its ground, doesn't wander into you
       else{m.wt-=dt;if(m.wt<=0){m.wt=rr(2,6);m.wx=m.hx+rr(-20,20);m.wy=m.hy+rr(-14,14);if(blocked(m.wx,m.wy)){m.wx=m.hx;m.wy=m.hy}}

@@ -85,6 +85,8 @@ function mkRobed(id){const S=ROBED[id],W=S.w,H=S.h,cx=(W-1)/2,rx=W*0.29,ry=H*0.2
 // Undead and Brother Malrec redrawn (v0.65, character pass): each with its own body and a step frame (UNDEAD_SPR in sprites.js).
 // Image keys stay the same (dead, skel, pet, minion, boss1, malrec), so mobs, pets and the DEV gallery pick them up as before.
 [['dead','corpse'],['skel','skel'],['pet','pet'],['minion','minion'],['boss1','king']].forEach(([k,s])=>{IMG[k]=mkWalk(UNDEAD_SPR[s],UNDEAD_SPR[s+'step'],UNDEAD_PAL[s])});
+// Face-down dead (Dec 14, Dungeon 1's cistern): the lying pictures, keyed by the standing picture they belong to (lieDraw).
+const LIE_IMG={dead:mk(LIE_SPR.corpse,UNDEAD_PAL.corpse),skel:mk(LIE_SPR.skel,UNDEAD_PAL.skel)};
 // Brother Malrec's new body (Art 2, v0.303): 31x31 from js/data/malrec.js (the old UNDEAD_SPR.malrec stays only for old draft tools).
 // In a fight js/malrec.js draws his idle loop and walk bob centred on his body; IMG.malrec (stand + bob) is for the DEV gallery and sizes.
 IMG.malrec=mkWalk(MALREC_BODY.stand,MALREC_BODY.step,MALREC_BODY.pal);
@@ -762,6 +764,24 @@ Object.keys(EYE_SWAP).forEach(k=>{const sw=EYE_SWAP[k],S=REDO_SPR,P=MOB_POSES[k]
 // them mirrored when standing and walking; attack and cast poses stay as drawn, since they reach toward the target.
 // Set to 1 to undo. The full fix (mirror the shading on the art itself, poses included) is a card for Art 1.
 const WALK_FLIP=-1;
+// Face-down dead (Dec 14, Dungeon 1's cistern; js/world.js lieUp). Lying: the flat picture (LIE_SPR), with the water lapping
+// over its lower rows when it lies in the pool (a moving highlight line, a faint ripple), so it reads as a body face down in
+// shallow water. Getting up (LIE.up s, same timing on a guest's copy): for the first 30% the body shudders where it lies, then
+// the standing picture comes up out of the water line (drawn clipped at its feet), the ordinary wading look over its legs.
+// Returns false for a monster with no lying picture (it just stands).
+function lieDraw(m){const L=LIE_IMG[m.def.img],img=IMG[m.def.img];if(!L||!img)return false;
+  const x=Math.round(m.x),y=Math.round(m.y),SA=slowArea,tx=Math.floor(m.x/T),ty=Math.floor(m.y/T),wet=!!(SA&&tx>=0&&ty>=0&&tx<SA.w&&ty<SA.h&&SA.slow[ty*SA.w+tx]);
+  const p=m.lying?0:1-Math.max(0,m.getUp||0)/LIE.up;
+  if(p<0.3){const sh=m.lying?0:(Math.floor(time*30)%2?1:-1),by=y+3;m._nsh=L.h+4; // sh: the shudder as it starts to move
+    if(!wet)shadow(x,y,Math.round(L.w/2.4));
+    drawSprite(L,x+sh,by,m.dir,0,false);
+    if(wet){const ph=Math.floor(time*3+x)%4,w=L.w+2,l=x-(L.w>>1)-1; // the water over its lower rows, light catching the lapping edge
+      lx.globalAlpha=0.85;lx.fillStyle=AP.flood[1];lx.fillRect(l,by-3,w,3);lx.globalAlpha=1;lx.fillStyle=AP.floodHi;lx.fillRect(l+(ph%2),by-3,w-1,1);
+      const rt=(time*0.5+x*0.013)%1;lx.globalAlpha=0.35*(1-rt);lx.fillStyle=AP.floodHi;lx.fillRect(l-2-Math.round(rt*4),by-2,2,1);lx.fillRect(l+w+Math.round(rt*4),by-2,2,1);lx.globalAlpha=1}
+    return true}
+  const q=(p-0.3)/0.7,rise=Math.round(img.h*(1-q)*0.8);m._nsh=img.h; // rises out of the water/floor line at its feet
+  lx.save();lx.beginPath();lx.rect(x-img.w,y+2-img.h-2,img.w*2,img.h+2);lx.clip();
+  drawSprite(img,x,y+1+rise,m.dir,0,false);lx.restore();return true}
 function drawSprite(img,x,y,dir,bob,sit){
   const im=dir<0?img.f:img.c,w=img.w,h=img.h;
   // Round the position first, then offset by whole pixels: with an odd width (15) Math.round(x-w/2) flipped a pixel out of step with the camera, so sprites shook while walking sideways (v0.27.4).
@@ -1062,6 +1082,7 @@ function render(){
     if(e.kind){shadow(e.x,e.y,5);const mv=e.target||Math.hypot(e.x-e.hx,e.y-e.hy)>2;drawSprite(IMG[e.kind],e.x,e.y+1,e.dir,mv?(Math.floor(e.walk*6)%2):0,false);return}
     const m=e;if(m.dead||m.rising>0)return; // rising: still coming up out of the water or the dark (its animation draws it)
     if(m.ent&&malrecEntDraw(m))return; // Brother Malrec kneeling in prayer or rising (js/malrec_entrance.js)
+    if((m.lying||m.getUp>0)&&lieDraw(m))return; // face down in the cistern, or getting up out of the water (js/world.js lieUp)
     const img=IMG[m.def.img];
     // Ash wisps (v0.62) hover: a small shadow, a slow bob, the flame flickering between two frames, a thread of smoke.
     if(m.def.swoop){kbatDraw(m);return} // the Skeleton King's bats fly, flapping, over their shadows (js/kinghead.js)
@@ -1104,7 +1125,7 @@ function render(){
     const em=e.emerge?emergeDraw(e):0;if(em===2){drawEnt(e);lx.restore()}else if(em!==1)drawEnt(e); // a rat climbing out of its hole (js/anim.js)
     // Wading (v0.64): in slow water (Dungeon 1's flood, the crossroads creek) the water covers your feet and shins, with a
     // ripple ring that moves, so you can see why you're slow. Floating things (wisps, the sword) skim over.
-    if(slowArea&&!e.dead&&!(e.def&&(e.def.float||e.def.swoop))&&e.img!=='blade'&&e!==decoy&&!(e===player&&player.dead>0)){const SA=slowArea,tx=Math.floor(e.x/T),ty=Math.floor(e.y/T);
+    if(slowArea&&!e.dead&&!e.lying&&!(e.def&&(e.def.float||e.def.swoop))&&e.img!=='blade'&&e!==decoy&&!(e===player&&player.dead>0)){const SA=slowArea,tx=Math.floor(e.x/T),ty=Math.floor(e.y/T);
       const dep=tx>=0&&ty>=0&&tx<SA.w&&ty<SA.h&&SA.slow[ty*SA.w+tx]?wadeDepth(e.x,e.y):0;
       // v0.123 (owner): the wading look starts only once you're really in the water and gets deeper as you go in; a splash
       // when you step in, and a ring of ripples spreading from your legs while you're in it.

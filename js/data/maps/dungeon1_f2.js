@@ -1,11 +1,12 @@
 // Dungeon 1, floor 2: Brother Malrec's monastery, level 15. DRAFT 3 (owner, Nov 21). North is deeper.
+// cistern (Dec 14, owner: the Prior's flood drained down here, his drowned dead with it; two packs round a shallow pool) ->
 // bell foundry (the Bellringer and two cultists; owner, Nov 21: Bellringer, wisp, Malrec) -> wisp room (old ritual hall round the ember pit: two packs, each a summoner
 // with its big wisp already out; a wisp outlives its summoner) -> Malrec's sanctum (Malrec + two deacons, as built).
 // Built in v0.66. Format: docs/map-format.md
 'use strict';
 MAPS.dungeon1_f2 = {
   name: 'Dungeon 1', zone: [27, -60], tint: 'vault', start: 'up', rules: '', instance: 1, wake: 'You wake at the foot of the stairs, under the flooded chamber.',
-  enter: 'Water still drips from the steps behind you. Ahead, a cracked bell hangs in the heat of a casting pit.',
+  enter: 'Water still drips from the steps behind you and runs on ahead, down into an old cistern. Something lies face down in it.',
   tiles: [
     'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
     'XXXXXXXXXXWWWssssssssWWWXXXXXXXXXX',
@@ -47,18 +48,65 @@ MAPS.dungeon1_f2 = {
     'XXXXXXXXX________________XXXXXXXXX',
     'XXXXXXXXXX______________XXXXXXXXXX',
     'XXXXXXXXXXXB__________BXXXXXXXXXXX',
-    'XXXXXXXXXXXXXXXXVVXXXXXXXXXXXXXXXX',
+    'XXXXXXXXXXXXXXXX__XXXXXXXXXXXXXXXX',
+    'XXXXXXXXXXXXXXXX__XXXXXXXXXXXXXXXX',
+    'XXXXXXXXXWWWWWWWssWWWWWWWXXXXXXXXX',
+    'XXXXXXXXXWssssssssssssssWXXXXXXXXX',
+    'XXXXXXXXXWssssssssssssssWXXXXXXXXX',
+    'XXXXXXXXXWsssszzzzzzzsssWXXXXXXXXX',
+    'XXXXXXXXXWssszzPzzPzzsssWXXXXXXXXX',
+    'XXXXXXXXXWssszzzzzzzzsssWXXXXXXXXX',
+    'XXXXXXXXXWssssszzzzzssssWXXXXXXXXX',
+    'XXXXXXXXXWssssssssssssssWXXXXXXXXX',
+    'XXXXXXXXXWssssssssssssssWXXXXXXXXX',
+    'XXXXXXXXXWWWWWWWssWWWWWWWXXXXXXXXX',
+    'XXXXXXXXXXXXXXXX__XXXXXXXXXXXXXXXX',
+    'XXXXXXXXXXXXXXXX__XXXXXXXXXXXXXXXX',
+    'XXXXXXXXXXXXXXX_VV_XXXXXXXXXXXXXXX',
     'XXXXXXXXXXXXXXXXVVXXXXXXXXXXXXXXXX',
     'XXXXXXXXXXXXXXXXVVXXXXXXXXXXXXXXXX',
     'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
   ],
   things: `
-# Floor 2: the Bellringer (+2), 2 packs (4 mobs + 2 big wisps), then Malrec and his two deacons.
+# Floor 2: the cistern (2 packs of the drowned dead, 6 mobs), the Bellringer (+2), 2 packs (4 mobs + 2 big wisps), then Malrec and his two deacons.
 # 4. BELL FOUNDRY (named, 15): the cult's brute swinging the broken clapper, a half-cast bell in its mould, two
 # cultists with him (one pull). Toll (v0.79): 1.5 s wind-up, then stunned close in (longer the closer), slowed further out.
 # At half health he wails and vanishes; the gate north opens.
 # He stands at the far end, so you get a breather off the stairs. His chest won't open while he stands.
-exit up 16 42 to=dungeon1 at=down lit
+# 3b. CISTERN (owner, Dec 14 route review: the stairs used to drop you ~10 tiles from the Bellringer, straight after the
+# Prior; this is the one stretch that had no packs). The old monastery cistern the Prior's flood drained into: his drowned
+# dead washed down with it. Stone-lined, 14x8 inside (rows 43-50), a shallow pool in the middle (z: wade it and you're
+# slowed) with two pillars of the vault standing in it, dry flagstone all the way round. Two tight packs of the drowned
+# dead, one each side of the pool, no shouting between them. Three of them lie face down at the pool's edge (lying=1, or lying=L: head to the left) and
+# stand up when someone comes within ~3.5 tiles, or when they or a packmate are hit or pulled (js/world.js lieThink).
+# No chest here (floor 2 keeps its one chest by the Bellringer).
+# Rows 40+ were pushed south 14 rows for it: the stairs up were rows 40-42 (exit at 16,42), now rows 54-56 (exit at 16,56).
+exit up 16 56 to=dungeon1 at=down lit
+# a candle left burning either side of the top step (the way back up is marked)
+obj candle 15 54
+obj candle 18 54
+# two wall torches on the north wall, either side of the door on to the foundry
+obj sconce 12 42
+obj sconce 21 42
+# west pack: a skeleton and a corpse on the dry stone, one corpse face down in the water at the pool's edge
+spawn skeleton 15 11 45 group=cis_w
+spawn corpse 15 11 48 group=cis_w
+spawn corpse 15 13 46 group=cis_w lying=1
+# east pack: a corpse on the dry stone, a corpse and a skeleton face down in the water
+spawn corpse 15 22 46 group=cis_e
+spawn skeleton 15 20 45 group=cis_e lying=L
+spawn corpse 15 20 47 group=cis_e lying=L
+# what the water brought down with it: a coffin from the catacomb smashed against the wall, bones and a skull pile in the
+# corners where the water left them, damp-loving glow caps, cobwebs where the walls meet
+obj smashed_coffin 10 50
+obj skull_pile 23 50
+obj gnawed_bones 12 50
+obj gnawed_bones 22 43
+obj urn 23 43
+obj glow_caps 10 47
+obj glow_caps 21 50
+obj cobweb 10 43
+fog 12 44 10 6
 obj brazier 13 38
 obj brazier 20 38
 obj bell_mold 10 34
@@ -123,6 +171,7 @@ critter moth 12.3 3 2
 critter moth 21.3 9 2
 fog 13 19 8 6
 fog 9 2 16 8
+label 16 47 3b. Cistern (drowned dead)
 label 16 31 4. Bell foundry: Bellringer
 label 16 29 5. Wisp room (ember pit)
 label 16 12 6. Malrec's sanctum
