@@ -76,7 +76,7 @@ function arriveSafe(){if(zoneId==='arena'||simState.busy){arriveEnd();return}pla
   mobs.forEach(m=>{if(m.dead)return;const d=dist(m,player);if(d<noticeRange(m,player.lvl)+ARRIVE.pad){m.arrCalm=1;m.arrD=d;m.wx=m.x;m.wy=m.y}})}
 function arriveEnd(){if(!player.arriving)return;player.arriving=0;player.arriveT=0;mobs.forEach(m=>{m.arrCalm=0})}
 // How far m notices a player of level lvl (AGGRO in js/data/mobs.js): higher mobs see a bit further, lower ones a bit less.
-function noticeRange(m,lvl){if(m.lying)return LIE.r; // face down in the cistern: only stirs when someone comes right up (js/world.js)
+function noticeRange(m,lvl){if(m.lying)return m.lying>1?m.lying*T:LIE.r; // face down in the cistern: only stirs when someone comes right up (js/world.js)
   const k=Math.min(AGGRO.cap,Math.max(AGGRO.floor,1+AGGRO.step*(m.lv-(lvl||1))));
   const z=AGGRO.zone[zoneId];return m.def.aggro*k*(z==null?1:z)}
 // True while m should leave you (and your pet beside you) alone because you just arrived.

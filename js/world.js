@@ -565,8 +565,8 @@ function riseDead(m,dt){if(!inWater(m))return;m.riseCd=(m.riseCd===undefined?RIS
 const LIE={r:56,up:0.9}; // owner Dec 14 15:25: waiting dead rise out of what we already have (render.js lieDraw)
 function lieUp(m){if(!m.lying)return;m.lying=0;m.getUp=LIE.up;lieRiseFx(m)}
 function lieRiseFx(m){m.getUp0=time;m.getUp=LIE.up;const skel=m.def.img==='skel'||m.def.death==='bones';
-  burst(m.x,m.y-4,skel?'#cfc6ae':'#9fd8c0',12,true);floatText(m.x,m.y-20,'rises','#9fd8c0');
-  log(skel?'The bones rattle and fly together: '+m.def.name+' pulls itself back up!':'The water churns, and '+m.def.name+' claws its way up out of it!','#9fd8c0')}
+  const tx=Math.floor(m.x/T),ty=Math.floor(m.y/T),A=curArea(),wet=!!(A&&A.slow&&A.slow[ty*A.w+tx]);burst(m.x,m.y-4,skel?'#cfc6ae':wet?'#9fd8c0':'#6e6458',12,true);floatText(m.x,m.y-20,'rises','#9fd8c0');
+  log(skel?'The bones rattle and fly together: '+m.def.name+' pulls itself back up!':(wet?'The water churns, and '+m.def.name+' claws its way up out of it!':m.def.name.replace(/^a /,'A ')+' claws its way up out of the floor!'),'#9fd8c0')}
 // A seal that opens when a named dies (v0.66, Dungeon 1: the Drowned Prior's death drains the flood and uncovers the stairs down).
 // v0.79: the Bellringer holds the way on from his foundry the same way (an iron gate over the passage north).
 function namedSeal(m){const A=curArea();if(!A)return;A.seals.forEach(sl=>{if(sl.open||!sl.named||sl.named.sp!==m.sp)return;

@@ -12771,6 +12771,31 @@
   "note": "Your call: no lying-down art. The corpses wait under the water (a bubble now and then) and claw up out of it like the Prior's drowned dead; the skeleton waits as a heap of bones with its skull on top and flies back together (its death played backwards). The whole pack comes at once. Placeholder looks; drowned-victim sprites on the backlog.",
   "ask": [
    "Does the ambush read: corpses clawing up out of the water, the bone heap flying back together into a skeleton?"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.452",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Dungeon 1",
+  "file": "v0.452-cistern-ambush.gif",
+  "title": "The cistern ambush: walk in, everything rises",
+  "note": "Your call: the room looks empty (two bone heaps, still water); step in through either door and all six rise at once (corpses claw up out of the water or the floor, the skeletons fly back together from their heaps) and come at you. One group now, so they all come together: extra trash XP to kite.",
+  "ask": [
+   "Does the ambush feel right (all six at once, from either door)?"
+  ]
+ },
+ {
+  "version": "v0.452",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Dungeon 1",
+  "file": "v0.452-cistern-bones.gif",
+  "title": "Close up: a skeleton flies back together",
+  "note": "The skeleton's death played backwards: bones fly up out of the heap, the skull lifts onto them and the body grows up from its feet. Shown at 2x.",
+  "ask": [
+   "Does the bone heap read before it rises, and does the reassembly read?"
   ]
  }
 ]

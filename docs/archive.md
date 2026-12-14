@@ -31,6 +31,7 @@ Moved out of `docs/board.md` on Nov 24 to keep the board short (every chat reads
 | ~~**Settings cleanup**~~ (built v0.35, owner picked A: one Menu window with Spells and Settings tabs; Settings in four groups: Controls, Combat, Display, Game) | H | S | done |
 
 ## Older changelog
+- **v0.401** **Alt key combos** (Code chat, PT3 item 15): spell and pet keys can be bound to Alt+key in Settings → Keyboard & mouse (owner wanted Ctrl+1/2 for pets; Ctrl belongs to browser tabs).
 - **v0.400** **Playthrough fixes** (Art 2 chat): Gnawbone's bone pile moved out to the middle of his den so you can walk up to it from any side (bones re-ringed round it); the crypt robber's candle now stands on the coffin lid (wax puddle, shadow, flame on the wick). Looks and map only, sim unchanged.
 - **v0.399** **Group difficulty** (Code chat, owner/Desk Dec 13): per extra player monsters get +90% health (was 80%) and +30% damage (was 10%); group XP shares raised to keep groups levelling ~1.2x solo. Solo unchanged.
 - **v0.398** **Named monsters hit 20% harder** (Code chat, owner): Ironshell, Pale Rat, Weeping Bride, Old Scar, Greyfang, Ashen Acolyte (on top of +50% health). Backlog: monster X's on the minimap.

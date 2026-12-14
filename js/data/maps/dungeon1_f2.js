@@ -76,8 +76,8 @@ MAPS.dungeon1_f2 = {
 # 3b. CISTERN (owner, Dec 14 route review: the stairs used to drop you ~10 tiles from the Bellringer, straight after the
 # Prior; this is the one stretch that had no packs). The old monastery cistern the Prior's flood drained into: his drowned
 # dead washed down with it. Stone-lined, 14x8 inside (rows 43-50), a shallow pool in the middle (z: wade it and you're
-# slowed) with two pillars of the vault standing in it, dry flagstone all the way round. Two tight packs of the drowned
-# dead, one each side of the pool, no shouting between them. Three of them wait at the pool's edge (lying=1; owner Dec 14:
+# slowed) with two pillars of the vault standing in it, dry flagstone all the way round. Six drowned dead round the pool
+# (were two packs; one ambush since Dec 14 15:41, below). Three of them wait at the pool's edge (lying=1; owner Dec 14:
 # made from what we have: corpses under the water claw up out of it, the skeleton waits as a heap of bones that flies back
 # together) and rise when someone comes within ~3.5 tiles, or when they or a packmate are hit or pulled (js/world.js lieUp).
 # Placeholder look: shambling corpses + crypt skeletons; their own drowned-victim sprites and names are on the backlog.
@@ -90,14 +90,16 @@ obj candle 18 54
 # two wall torches on the north wall, either side of the door on to the foundry
 obj sconce 12 42
 obj sconce 21 42
-# west pack: a skeleton and a corpse on the dry stone, one corpse face down in the water at the pool's edge
-spawn skeleton 15 11 45 group=cis_w
-spawn corpse 15 11 48 group=cis_w
-spawn corpse 15 13 46 group=cis_w lying=1
-# east pack: a corpse on the dry stone, a corpse and a skeleton face down in the water
-spawn corpse 15 22 46 group=cis_e
-spawn skeleton 15 20 45 group=cis_e lying=1
-spawn corpse 15 20 47 group=cis_e lying=1
+# The ambush (owner, Dec 14 15:41: "when they walk in, all of the enemies spawn and go towards them... extra trash XP"):
+# the room looks empty (two bone heaps, still water). All six are one group and wait (lying=7: anyone within 7 tiles,
+# i.e. stepping through either door); the moment one wakes they all rise: corpses claw up out of the water or the floor,
+# the skeletons fly back together from their bone heaps, and the lot come at you. Kite them.
+spawn skeleton 15 11 45 group=cis lying=7
+spawn corpse 15 11 48 group=cis lying=7
+spawn corpse 15 13 46 group=cis lying=7
+spawn corpse 15 22 46 group=cis lying=7
+spawn skeleton 15 20 45 group=cis lying=7
+spawn corpse 15 20 47 group=cis lying=7
 # what the water brought down with it: a coffin from the catacomb smashed against the wall, bones and a skull pile in the
 # corners where the water left them, damp-loving glow caps, cobwebs where the walls meet
 obj smashed_coffin 10 50
