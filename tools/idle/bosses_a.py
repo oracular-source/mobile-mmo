@@ -67,10 +67,72 @@ def prior():
     return 'prior', frames, ms, pal, base
 
 
+# ---------- Drowned Prior, Dec 13 (owner): the lantern swings again, slow and airy on a ghostly current ----------
+# Takes the owner-approved loop in prior.json (one eye glance and back, jaw sag, weed drift; no drip, no seal), widens
+# every frame by PADX empty columns on BOTH sides (the game centres the picture, so the body and feet stay put), then
+# lifts the lantern and its chain off and hangs them again each ~110 ms on a pendulum: one full swing per loop, out
+# 2 px / in 1 px, rising 1 px at each end (an arc), so sin() itself gives the long eased holds at the ends.
+import math
+PADX = 2
+
+
+def prior_swing(src):
+    F, ms0, pal = src['frames'], src['ms'], src['pal']
+    pad = lambda f: ['.' * PADX + r + '.' * PADX for r in f]
+    base = [list(r) for r in pad(F[0])]
+    X = lambda x: x + PADX                          # original column -> padded column
+    lamp = {(x, y): base[y][X(x)] for y in range(18, 25) for x in range(20, 25) if base[y][X(x)] != '.'}
+    lamp = {p: c for p, c in lamp.items() if not (p[0] == 20 and p[1] >= 23)}   # x20 below the lantern is his robe's edge
+
+    def hang(f, dx, dy):
+        g = [list(r) for r in pad(f)]
+        for y in range(14, 25):                     # lift the old chain + lantern off (keep robe edge x20, hand x19-21)
+            for x in range(21 if y >= 18 else 22, 25):
+                g[y][X(x)] = '.'
+        g[16][X(21)] = g[17][X(21)] = 'k'           # robe's own outline under the hand
+        for (x, y), c in lamp.items():
+            if c != 'k' or g[y + dy][X(x + dx)] in '.k' or x != 20:
+                g[y + dy][X(x + dx)] = c
+            else:
+                g[y + dy][X(x + dx)] = 'k'
+        top, cap = 14, 18 + dy                      # chain from the hand (x22, row 14) to the lantern cap
+        chain = []
+        for y in range(top, cap):
+            t = (y - top) / (cap - top - 1)        # first link stays at the hand
+            chain.append((22 + int(math.floor(dx * t + 0.5)), y))
+        for (x, y) in chain:
+            g[y][X(x)] = 'm'
+        for (x, y) in chain:                        # outline the chain where it meets empty ground
+            for ox in ((1,) if y == top else (-1, 1)):
+                if g[y][X(x + ox)] == '.':
+                    g[y][X(x + ox)] = 'k'
+        if g[13][X(22)] == '.':
+            g[13][X(22)] = 'k'
+        return [''.join(r) for r in g]
+
+    T = sum(ms0); step = 110; n = round(T / step); step = T / n
+    starts = [sum(ms0[:i]) for i in range(len(ms0))]
+    out, oms = [], []
+    for i in range(n):
+        t = i * step
+        bi = max(j for j in range(len(F)) if starts[j] <= t)
+        s = math.sin(2 * math.pi * t / T)
+        dx = int(math.floor(0.5 + (2 * s if s > 0 else 1.2 * s)))   # rest 0, out to +2, in to -1
+        dy = -1 if abs(s) > 0.82 else 0            # rises a pixel at each end of the swing
+        fr = hang(F[bi], dx, dy)
+        if out and fr == out[-1]:
+            oms[-1] += step
+        else:
+            out.append(fr); oms.append(step)
+    oms = [int(round(m)) for m in oms]
+    return out, oms, pal, pad(F[0])
+
+
 if __name__ == '__main__':
-    for fn in (bellringer, prior):
-        key, frames, ms, pal, base = fn()
-        assert all(len(f) == len(base) and all(len(r) == len(base[0]) for r in f) for f in frames)
-        _, tpal = load_today(key)
-        print(save_clip(('v0.367-idle-' if key == 'prior' else 'v0.366-idle-') + key, frames, pal, ms, scale=4, today=base, today_pal=tpal))
-        json.dump({'frames': frames, 'ms': ms, 'pal': pal}, open(os.path.join(HERE, key + '.json'), 'w'), indent=1)
+    # Bellringer only (owner-approved v0.366). The Prior's live loop is prior.json (owner rounds through v0.383 were
+    # edited there); the Dec 13 lantern swing was made once from that loop with prior_swing() into v0.384. Don't re-run
+    # prior_swing on the saved prior.json: it is already widened and would pad it again.
+    key, frames, ms, pal, base = bellringer()
+    _, tpal = load_today(key)
+    print(save_clip('v0.366-idle-' + key, frames, pal, ms, scale=4, today=base, today_pal=tpal))
+    json.dump({'frames': frames, 'ms': ms, 'pal': pal}, open(os.path.join(HERE, key + '.json'), 'w'), indent=1)

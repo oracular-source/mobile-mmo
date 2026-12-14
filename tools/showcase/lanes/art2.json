@@ -3,6 +3,31 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.384",
+   "date": "2026-12-13",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.384-idle-prior.gif",
+   "title": "Drowned Prior idle: slow floating lantern swing",
+   "note": "Your note: the lantern swings again, slower and airier, like it drifts on a ghostly current: it eases out from his hand, rises a pixel at each end of the swing (an arc), holds there, and drifts back in front of his robe. Glance, jaw sag and weed unchanged; no drip, no seal. Draft, not in the game yet. True speed, x4.",
+   "ask": [
+    "Does the swing read now? It goes 2 px out but only 1 px in (his robe is in the way): OK?"
+   ]
+  },
+  {
+   "version": "v0.384",
+   "date": "2026-12-13",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.384-idle-boar.gif",
+   "title": "Thornback boar idle, round 6: ear wiggle + small dip",
+   "note": "Your note: no more anteater. His head keeps today's short shape and only dips its snout 1-2 px with one snuffle; the tusk tip stays turned up; his ear pricks and flops twice. References: boar idle packs had no head-down pose; real boars hold ears up, shoulders highest, tusks curve up from the lower jaw. Draft. True speed, x4.",
+   "ask": [
+    "Reads as a boar now? Good to go in?",
+    "Draw the ear a pixel bigger so the wiggle shows more?"
+   ]
+  },
+  {
    "version": "v0.383",
    "date": "2026-12-13",
    "lane": "art2",
@@ -22,7 +47,8 @@
    "ask": [
     "Does it read as nose in the dirt now? Good to go in?",
     "One in-between frame on the way down: smooth enough, or does it snap?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.379",
