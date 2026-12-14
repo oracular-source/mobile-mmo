@@ -10,7 +10,7 @@ cols 5-6 / 8-9 and feet on row 16 in every view (model sheet: tools/player_dirs_
 Weapons stay overlays (not drawn here); each view gets a grip point later.
 Round 2 (owner, Dec 14 16:39): unarmed = arm hanging (the game's empty-hand set), and all 8 views drawn so the shield
 never swaps arms: sw/nw = se/ne with the head turned (turn_head), w = its own side view (sword arm near, shield rim behind).
-Run: python3 tools/player_dirs_pilot.py -> docs/media/clips/v0.465-p8r2-warrior-*.gif + model sheet png"""
+Run: python3 tools/player_dirs_pilot.py -> docs/media/clips/v0.468-p8r3-warrior-*.gif + model sheet png"""
 import json, os, subprocess, sys
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -46,12 +46,18 @@ HEAD_N = [".....kkkkk.....",
           "....khhhhhk....",
           ".....kxsxk.....",
           "...kkkkskkkk..."]
-TORSO_N = ["..ksHnnnnNoook.",
-           "..ksHnnnnNiOoOk",
-           "..kxHnnnnNiOyOk",
-           "..kSyyyyyyiOoOk",
-           "...kHnnnnNoook.",
-           "...kHnNnNdkk..."]
+TORSO_N = ["..ksHnnnnNkkk..",   # round 3: shield back as a small oval (2-3-3-2 px): his shield arm points east, the
+           "..ksHnnnnNkOOk.",   # shield turned partly away (full broad back is north-west, a sliver is north-east)
+           "..kxHnnnnNkOyOk",
+           "..kSyyyyyykOOOk",
+           "...kHnnnnNkOOk.",
+           "...kHnNnNdkkk.."]
+TORSO_SW = ["..kkkHnnNNsk...",  # round 3: facing south-west his shield arm points back-left: a 2-px sliver of its face
+            ".koOkHnnNNsk...",  # (rim, wood, a glint of the boss) at his left side (round 2 just turned the head, so the
+            ".koIkHnnNNxk...",  # shield never moved)
+            ".koOkHyyyySk...",
+            "..kkkHnnnNdk...",
+            "..kkHnNnNdk...."]
 HEAD_NE = ["......kkkk.....",
            ".....khhhhkk...",
            "....kRRRRRRRk..",
@@ -87,14 +93,14 @@ def mirror(rows):
     return [r[::-1] for r in rows]
 
 
-def ne_torso(se):
-    """Back three-quarter torso: today's torso mirrored (shield to the viewer's right), the shield turned round (dark wood,
+def ne_torso(rows, back=True):
+    """Back three-quarter torso: a front torso mirrored (shield to the viewer's right), the shield turned round (dark wood,
     strap for the iron boss) and the shading flipped back so the lit side stays top-left."""
     out = []
-    for r in mirror(se[7:13]):
+    for r in mirror(rows):
         t = ''
         for x, c in enumerate(r):
-            if x >= 9 and c in 'oI': c = {'o': 'O', 'I': 'y'}[c]
+            if back and x >= 9 and c in 'oI': c = {'o': 'O', 'I': 'y'}[c]
             elif c == 'N': c = 'n'
             elif c == 'd': c = 'H' if x < 7 else 'd'
             elif c == 'H': c = 'd'
@@ -124,13 +130,17 @@ def views(w):
     walk = lambda body: {'s': body + legs, 'a': body + E0['a'][13:], 'b': body + E0['b'][13:]}
     V['s'] = walk(HEAD_S + TORSO_S)
     V['n'] = walk(HEAD_N + TORSO_N)
-    V['ne'] = walk(HEAD_NE + ne_torso(se))
+    # Round 3 (owner, Dec 14 16:51: the shield didn't turn in 2 of the frames): where the shield faces, round the clock
+    # (it rides his right arm, held a little forward): s front-on at his left, se full front, e full front over his body,
+    # ne edge-on at his right (mirror of sw), n back turned partly away (2 px), nw full back, w rim behind, sw edge-on.
+    V['ne'] = walk(HEAD_NE + ne_torso(TORSO_SW, back=False))   # sliver of the shield's face (it's edge-on, lit)
+    broad_back = walk(HEAD_NE + ne_torso(se[7:13]))
     body = HEAD_E + TORSO_E
     V['e'] = {'s': body + LEGS_E, 'a': body + LEGS_E_STRIDE, 'b': body + LEGS_E_STRIDE2}
     bw = mirror(HEAD_E) + TORSO_W
     V['w'] = {'s': bw + mirror(LEGS_E), 'a': bw + mirror(LEGS_E_STRIDE), 'b': bw + mirror(LEGS_E_STRIDE2)}
-    V['sw'] = {f: turn_head(g, 13) for f, g in V['se'].items()}
-    V['nw'] = {f: turn_head(g, 15) for f, g in V['ne'].items()}
+    V['sw'] = {f: turn_head(g, 13) for f, g in walk(se[:7] + TORSO_SW).items()}
+    V['nw'] = {f: turn_head(g, 15) for f, g in broad_back.items()}
     for k, v in V.items():
         for f, g in v.items():
             assert len(g) == 18 and all(len(r) == 15 for r in g), (k, f, [len(r) for r in g])
@@ -191,10 +201,10 @@ def sheet(V, pal):
 
 def main():
     w = load(); pal = w['c']; V = views(w)
-    print(save('v0.465-p8r2-warrior-turntable.gif', turntable(V, pal), 450, 8))
+    print(save('v0.468-p8r3-warrior-turntable.gif', turntable(V, pal), 450, 8))
     walk = [strip(V, pal, f) for f in ('a', 's', 'b', 's')]
-    print(save('v0.465-p8r2-warrior-walk8.gif', walk, 180, 5))
-    p = os.path.join(OUT, 'v0.465-p8r2-warrior-modelsheet.png'); sheet(V, pal).save(p); print(p)
+    print(save('v0.468-p8r3-warrior-walk8.gif', walk, 180, 5))
+    p = os.path.join(OUT, 'v0.468-p8r3-warrior-modelsheet.png'); sheet(V, pal).save(p); print(p)
     json.dump({k: v for k, v in V.items()}, open(os.path.join(HERE, 'player_dirs_warrior.json'), 'w'), indent=1)
 
 

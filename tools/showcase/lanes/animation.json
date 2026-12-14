@@ -3,6 +3,36 @@
  "title": "Animation lane",
  "clips": [
   {
+   "file": "v0.468-p8r3-warrior-turntable.gif",
+   "title": "Warrior pilot round 3: the shield turns with him",
+   "version": "v0.469",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot (draft)",
+   "lane": "animation",
+   "note": "Your note: the shield didn't move in 2 frames (round 2 only turned his head in the left three-quarter views). Now the shield is worked out round the clock on his right arm: front-on at his left (south), full face (south-east), full face over his body (east), a thin sliver of its face (north-east), a small oval of its back (north), its full back (north-west), its rim behind him (west), a thin sliver at his left (south-west).",
+   "ask": [
+    "Does the shield read as turning all the way round now?"
+   ]
+  },
+  {
+   "file": "v0.468-p8r3-warrior-walk8.gif",
+   "title": "Warrior pilot round 3: walking in all 8 directions",
+   "version": "v0.469",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot (draft)",
+   "lane": "animation",
+   "note": "Order: north, north-east, east, south-east, south, south-west, west, north-west."
+  },
+  {
+   "file": "v0.468-p8r3-warrior-modelsheet.png",
+   "title": "Warrior pilot round 3: model sheet (8 views)",
+   "version": "v0.469",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot (draft)",
+   "lane": "animation",
+   "note": "Order: south, south-east, east, north-east, north, north-west, west, south-west."
+  },
+  {
    "file": "v0.465-p8r2-warrior-turntable.gif",
    "title": "Warrior pilot round 2: all 8 directions drawn",
    "version": "v0.466",
@@ -13,7 +43,8 @@
    "ask": [
     "Do the left-facing views read right now (shield still on his right arm)?",
     "OK to start wiring him into the game next (he faces the way he walks), then the sword in each view?"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.465-p8r2-warrior-walk8.gif",
@@ -22,7 +53,8 @@
    "date": "2026-12-14",
    "tag": "Character: 8-direction pilot (draft)",
    "lane": "animation",
-   "note": "Order: north, north-east, east, south-east, south, south-west, west, north-west."
+   "note": "Order: north, north-east, east, south-east, south, south-west, west, north-west.",
+   "answered": true
   },
   {
    "file": "v0.465-p8r2-warrior-modelsheet.png",
@@ -31,7 +63,8 @@
    "date": "2026-12-14",
    "tag": "Character: 8-direction pilot (draft)",
    "lane": "animation",
-   "note": "Order: south, south-east, east, north-east, north, north-west, west, south-west. Guide lines at the band, chin, belt and feet."
+   "note": "Order: south, south-east, east, north-east, north, north-west, west, south-west. Guide lines at the band, chin, belt and feet.",
+   "answered": true
   },
   {
    "file": "v0.461-p8-warrior-turntable.gif",
