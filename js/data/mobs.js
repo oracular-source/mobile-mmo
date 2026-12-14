@@ -29,10 +29,10 @@ const TYPES={
   // Named rares (v0.32, map chat): about 1 in 100 spawns in an area brings out that area's rare at its own spot on the map.
   // rare:1 = 3x XP, a sure uncommon for your class (and a rare chance), a faint glow. shell = direct hits mostly glance off (DoTs work best).
   // callAt = at that share of health it runs to the nearest idle mob and brings it (and its neighbours) back. Adds from:'ground' = they rise beside it.
-  ironshell:{name:'Ironshell',img:'ironshell',reach:25,lunge:3,death:'flip',lv:[3,3],hp:120,hpl:36,dmg:3.8,dmgl:1.6,spd:22,aggro:34,armor:0.6,named:1,shell:1,zone:'Crossroads'},
-  // Named +50% health, same damage (PT3.5, owner Dec 13): longer, more exciting fights for their better drops.
-  palerat:{name:'the Pale Rat',img:'palerat',reach:23,lunge:3,death:'flip',lv:[5,5],hp:135,hpl:42,dmg:3.4,dmgl:1.6,spd:37,aggro:52,armor:0.05,rare:1,callAt:0.3,zone:'Rat tunnel'},
-  bride:{name:'the Weeping Bride',img:'bride',reach:16,death:'flip',lv:[8,8],hp:165,hpl:51,dmg:5.2,dmgl:2,spd:25,aggro:50,undead:1,armor:0,rare:1,zone:'Sunken Graveyard',
+  ironshell:{name:'Ironshell',img:'ironshell',reach:25,lunge:3,death:'flip',lv:[3,3],hp:120,hpl:36,dmg:4.56,dmgl:1.92,spd:22,aggro:34,armor:0.6,named:1,shell:1,zone:'Crossroads'},
+  // Named +50% health (PT3.5, owner Dec 13) and +20% damage (owner, Dec 13 later: "make them harder"): longer, more dangerous fights for their better drops.
+  palerat:{name:'the Pale Rat',img:'palerat',reach:23,lunge:3,death:'flip',lv:[5,5],hp:135,hpl:42,dmg:4.08,dmgl:1.92,spd:37,aggro:52,armor:0.05,rare:1,callAt:0.3,zone:'Rat tunnel'},
+  bride:{name:'the Weeping Bride',img:'bride',reach:16,death:'flip',lv:[8,8],hp:165,hpl:51,dmg:6.24,dmgl:2.4,spd:25,aggro:50,undead:1,armor:0,rare:1,zone:'Sunken Graveyard',
     adds:[{at:0.5,type:'dead',n:2,lv:6,from:'ground',shout:'WAIL!',say:'lets out a long wail, and the dead claw their way out of the ground!',col:'#3a3727'}]},
   // Wolfwood (v0.40, levels 8-11). pack = spawns of this type close together on the map fight as one pack.
   // flee = at that share of health it turns tail for a few seconds (snare or root it to stop that); anything idle it runs past joins in.
@@ -41,9 +41,9 @@ const TYPES={
   boar:{name:'a thornback boar',img:'boar',reach:22,lunge:2,death:'flip',lv:[8,11],hp:56,hpl:23,dmg:3.5,dmgl:1.65,spd:27,aggro:44,armor:0.15,charge:1},
   // Greyfang (named, 11): walks a loop round the middle of the wood with two pack wolves (route on the map). howl = when it's pulled,
   // its whole pack comes from much farther off. Never flees. No summon key: it comes back on its own timer.
-  greyfang:{name:'Greyfang',img:'greyfang',reach:29,death:'flip',lv:[11,11],hp:207,hpl:51,dmg:4.9,dmgl:1.95,spd:34,bite:1,aggro:60,armor:0.1,named:1,howl:1,zone:'Wolfwood'},
+  greyfang:{name:'Greyfang',img:'greyfang',reach:29,death:'flip',lv:[11,11],hp:207,hpl:51,dmg:5.88,dmgl:2.34,spd:34,bite:1,aggro:60,armor:0.1,named:1,howl:1,zone:'Wolfwood'},
   // Old Scar (rare, 11): an old one-eyed wolf, alone, hits hard.
-  oldscar:{name:'Old Scar',img:'oldscar',reach:22,lunge:2,death:'flip',lv:[11,11],hp:168,hpl:48,dmg:5.6,dmgl:2.1,spd:36,bite:1,aggro:56,armor:0.05,rare:1,zone:'Wolfwood'},
+  oldscar:{name:'Old Scar',img:'oldscar',reach:22,lunge:2,death:'flip',lv:[11,11],hp:168,hpl:48,dmg:6.72,dmgl:2.52,spd:36,bite:1,aggro:56,armor:0.05,rare:1,zone:'Wolfwood'},
   // Ruined Chapel grounds (v0.62, levels 10-14). camp = fen cultists standing within 3 tiles of one another fight as one camp, and
   // the first one pulled shouts for the nearest other camp if it's close (CAMP_CALL in world.js). cast = a spell with a cast bar over
   // its head (stun, fear or step out of range to stop it): name, first/every seconds, cast time, range, x = damage vs one melee hit.
@@ -56,7 +56,7 @@ const TYPES={
   wisp:{name:'an ash wisp',img:'wisp',reach:13,lunge:2,death:'flip',lv:[10,14],hp:36,hpl:15,dmg:2.8,dmgl:1.3,spd:30,aggro:46,armor:0,drain:1,blink:1,float:1},
   // The Ashen Acolyte (rare, 14, herb garden): a telegraphed shadow bolt like the King's, and Ember Brand: a ring of embers
   // flares under you (1.5 s to step out, then a big burn). No flee-to-heal (owner, Nov 20: unfair to classes without a snare).
-  acolyte:{name:'the Ashen Acolyte',img:'acolyte',reach:18,death:'flip',lv:[14,14],hp:180,hpl:48,dmg:4.6,dmgl:1.9,spd:28,aggro:56,armor:0.05,rare:1,brand:1,zone:'Ruined Chapel',
+  acolyte:{name:'the Ashen Acolyte',img:'acolyte',reach:18,death:'flip',lv:[14,14],hp:180,hpl:48,dmg:5.52,dmgl:2.28,spd:28,aggro:56,armor:0.05,rare:1,brand:1,zone:'Ruined Chapel',
     cast:{name:'Shadow Bolt',first:3,every:6,dur:2,range:110,boss:1,col:'#b48cff'}},
   // Dungeon 1, Brother Malrec's chapel (v0.63, levels 14-15, instanced). heal = a cast with a bar over its head that heals the
   // most hurt of its group (not itself) by x of their health; stun, fear or sleep it to stop it. grasp = Grasp of the Deep:
