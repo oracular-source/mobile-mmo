@@ -3,6 +3,46 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.432",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Roofs",
+   "file": "v0.432-roofs-town.png",
+   "title": "Town 1: behind the townhouse",
+   "note": "Left: before, you stood on the townhouse roof. Right: now you walk behind it and the house fades so you can see yourself (same trick as trees, the chapel and the town gate). Same for the bank, forge, wizard tower, stable and well.",
+   "ask": [
+    "Does walking behind buildings (they fade) feel right, or would you rather some of them just block you like a wall?",
+    "Is the fade strength OK (same as trees), or should buildings fade less?"
+   ]
+  },
+  {
+   "version": "v0.432",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Roofs",
+   "file": "v0.432-roofs-stable.png",
+   "title": "Town 1: behind the stable",
+   "note": "Before: standing on the thatch. Now: behind it, the stable fades."
+  },
+  {
+   "version": "v0.432",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Roofs",
+   "file": "v0.432-roofs-bell.png",
+   "title": "Sunken Graveyard: behind the bell tower",
+   "note": "Before: standing on top of the tower. Now: behind it, faded. Same for the mausoleums, the crypt front and the shack."
+  },
+  {
+   "version": "v0.432",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Roofs",
+   "file": "v0.432-roofs-shack.png",
+   "title": "Sunken Graveyard: behind the shack",
+   "note": "Before: standing on the shingles. Now: behind them, faded."
+  },
+  {
    "version": "v0.421",
    "date": "2026-12-13",
    "lane": "art2",
@@ -288,17 +328,6 @@
     "Name on the home screen: \"Oren's Heart\" OK to use for now (working name, trademark search later)?"
    ],
    "answered": true
-  },
-  {
-   "version": "v0.394",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Idle motion",
-   "file": "v0.393-idle-boar.gif",
-   "title": "Thornback boar idle (in the game)",
-   "note": "Your call: the head stays still; only the ear wiggle and the tail flicks. The Prior's even lantern swing (v0.390 clip) went in too. True speed, x4.",
-   "answered": null,
-   "ask": null
   }
  ]
 }

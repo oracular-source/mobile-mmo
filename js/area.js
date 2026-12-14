@@ -649,6 +649,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         A.trees.push({tree:im,x:X-im.ox,y:Y+o.h*T-1,px:X-im.ox,py:Y-im.oy,b:[X-im.ox,Y-im.oy,X-im.ox+im.c.width-1,Y+o.h*T],a:1});return}
       if(o.kind==='chapel'){const im=chapelImg(o),X=o.x*T,Y=o.y*T;im.box=[0,0,im.c.width-1,im.c.height-1];
         A.trees.push({tree:im,x:X-im.ox,y:Y+o.h*T-1,px:X-im.ox,py:Y-im.oy,b:[X-im.ox,Y-im.oy+20,X-im.ox+im.c.width,Y+o.h*T],a:1});return} // sorted with characters, like a tree
+      if(SORTED_OBJS.has(o.kind)){const im=objImg(A,o);if(im){A.trees.push({tree:im,x:im.px,y:o.y*T+o.h*T-1,px:im.px,py:im.py,b:[im.px,im.py,im.px+im.c.width-1,o.y*T+o.h*T],a:1});return}}
       PAINT_A=A;drawObj(g,R,o);PAINT_A=null});
   yield}
   // Chests are drawn each frame in render.js (drawChests), since they open and fill again.
@@ -714,6 +715,21 @@ function treeImg(kind,sp,size,shade,v){
     for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
   return TREE_IMGS[key]={c:c,ox:ox,oy:oy,box:[x0,y0,x1,y1],sh:sh,shx:shx};
 }
+// Roofs you pass behind (Zone 1 finish line, owner Dec 13: "you can walk onto many roofs, which doesn't feel natural").
+// Buildings and tall props used to be painted into the ground, so their roofs and tops lay over open tiles behind them
+// and you walked across them. Now they get their own picture, sorted with characters like the chapel and the town gate:
+// stand north of the front wall and you're behind the building, and it fades so you can still see yourself.
+// Floor things (carpets, the ash circle) stay painted into the ground.
+const SORTED_OBJS=new Set(['bank','townhouse','forge','wizard_tower','stable','well','bell_tower','mausoleum','crypt_mouth','shack',
+  'wolf_den','hill_face','shrine','statue','signpost','drying_rack','game_rack','throne','altar']);
+// Draw one object on its own picture (same drawObj as the ground, same seeded detail), cropped to what it draws.
+function objImg(A,o){const X=o.x*T+(o.ox||0),Y=o.y*T,P=96,W=o.w*T+P*2,H=o.h*T+P*2,c=document.createElement('canvas');c.width=W;c.height=H;
+  const g=c.getContext('2d');g.translate(P-X,P-Y);const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+  PAINT_A=A;drawObj(g,R,o);PAINT_A=null;g.setTransform(1,0,0,1,0,0);
+  const d=g.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=-1,y1=-1;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<0)return null;const k=document.createElement('canvas');k.width=x1-x0+1;k.height=y1-y0+1;k.getContext('2d').drawImage(c,-x0,-y0);
+  return{c:k,px:X-P+x0,py:Y-P+y0,box:[0,0,k.width-1,k.height-1]}}
 function treeAt(im,bx,by,sy){const x=bx-im.ox,y=by-im.oy;return{tree:im,x:x,y:sy,px:x,py:y,b:[x+im.box[0],y+im.box[1],x+im.box[2],y+im.box[3]],a:1}}
 // A leafy crown from overlapping round clumps. Each pixel takes the front-most clump over it and is lit from the upper left,
 // both across the whole crown and on each clump, so the crown reads as bunches of leaves rather than one ball.
