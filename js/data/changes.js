@@ -3,6 +3,11 @@
 // Full history: the start screen shows the newest 4 days, changelog.html (linked from there) shows every day.
 // Never delete old days; add new ones at the top.
 const CHANGES=[
+  {date:'Dec 14',items:[
+    'The thornback boar, every rat (grave, tunnel, crypt, the big tunnel rat, the Pale Rat), Old Gnawbone, the mire beetle and Ironshell now walk in 8 directions and turn to bite you from the side, front or back, like the wolves.',
+    'Old Scar\'s clamp-and-shake bite now faces you whichever side you stand on, and the wolves\' teeth look like fangs from the side.',
+    'For now the boar, the big rats, Old Gnawbone and Ironshell stand still when idle (their idle moves are being redrawn on the new art).',
+  ]},
   {date:'Dec 13',items:[
     'Greyfang\'s Tooth is now a necklace instead of a ring (if you were wearing it, it moves to your neck slot, or into your bags if you already wear a necklace).',
     'Sound: monsters and other players now sound like they are where they are: left or right, nearer or farther, and muffled behind walls (the same for campfires, water and critters). New slider: Settings → Sound → Other players.',

@@ -9802,7 +9802,7 @@
   "ask": [
    "Do the tails swing up enough now, and does the side tail stay attached?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.366",
@@ -11229,7 +11229,7 @@
   "ask": [
    "Teeth right now?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.397",
@@ -11264,7 +11264,7 @@
   "ask": [
    "Up-diagonal head reads now?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.397",
@@ -11288,7 +11288,7 @@
   "ask": [
    "Front gore fixed?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.397",
@@ -11301,7 +11301,7 @@
   "ask": [
    "Does it read as ONE animal now?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.397",
@@ -11820,7 +11820,7 @@
   "ask": [
    "Small rats: keep their approved bite, or give them this one too?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.404",
@@ -12130,5 +12130,71 @@
    "Any item whose picture doesn't match how you picture it?"
   ],
   "answered": true
+ },
+ {
+  "version": "v0.428",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: 8 directions (in the game)",
+  "file": "v0.428-w5-game-boar.gif",
+  "title": "Thornback boar in 8 directions (in the game)",
+  "note": "The approved round 5 boar: walks in 8 directions and gores toward you. In the game, true speed. You stand right of it, then left, above and below (its bite turns to face you), then walk off so it chases you through the diagonals, front and back.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "version": "v0.428",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: 8 directions (in the game)",
+  "file": "v0.428-w5-game-smallrats.gif",
+  "title": "Grave, tunnel and crypt rats in 8 directions (in the game)",
+  "note": "The approved small rats, their own bite kept. In the game, true speed. You stand right of it, then left, above and below (its bite turns to face you), then walk off so it chases you through the diagonals, front and back.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "version": "v0.428",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: 8 directions (in the game)",
+  "file": "v0.428-w5-game-bigrats.gif",
+  "title": "Big tunnel rat and the Pale Rat in 8 directions (in the game)",
+  "note": "One model sheet, bites built like Gnawbone's. In the game, true speed. You stand right of it, then left, above and below (its bite turns to face you), then walk off so it chases you through the diagonals, front and back.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "version": "v0.428",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: 8 directions (in the game)",
+  "file": "v0.428-w5-game-gnaw.gif",
+  "title": "Old Gnawbone in 8 directions (in the game)",
+  "note": "Round 8 (chin joined), buck teeth only; his own left-facing drawings and bites so his scars stay on his side. His side step pictures no longer draw 8 feet. In the game, true speed. You stand right of it, then left, above and below (its bite turns to face you), then walk off so it chases you through the diagonals, front and back.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "version": "v0.428",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: 8 directions (in the game)",
+  "file": "v0.428-w5-game-beetles.gif",
+  "title": "Mire beetle and Ironshell in 8 directions (in the game)",
+  "note": "Diagonal heads and pincers along the way they walk. In the game, true speed. You stand right of it, then left, above and below (its bite turns to face you), then walk off so it chases you through the diagonals, front and back.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "version": "v0.428",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: 8 directions (in the game)",
+  "file": "v0.428-w5-game-rend-oldscar.gif",
+  "title": "Old Scar's rend toward you, and the wolves' new teeth (in the game)",
+  "note": "Every third bite he clamps on and shakes, now facing you from the side, front or back (his own left drawings keep his good eye). The three wolves' side teeth (shorter middle tooth) are in too. In the game, true speed. You stand right of it, then left, above and below (its bite turns to face you), then walk off so it chases you through the diagonals, front and back.",
+  "ask": null,
+  "answered": null
  }
 ]

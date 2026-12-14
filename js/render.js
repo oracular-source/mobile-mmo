@@ -131,8 +131,8 @@ function mobNsView(m,side){const V=m._nsv,mv=m._mv;
   if(side||(m.near>0&&!mv))return V.ns='';
   if(mv)V.ns=mobNsDir(V.ns,V.vx,V.vy);else if(m.state==='chase'&&!(m.near>0))V.ns='';
   return V.ns}
-// Eight directions for the wolves (wolf pilot round 4, owner OK'd Dec 13; js/data/mob_dirs.js from tools/wolf_export.py):
-// the blight wolf, Old Scar and Greyfang walk in 8 directions and bite toward where you are. Same smoothed velocity as
+// Eight directions (wolf pilot round 4, owner OK'd Dec 13; W5 the same day: boar, small and big rats, Gnawbone, beetles,
+// Ironshell; js/data/mob_dirs.js from tools/wolf_export.py): they walk in 8 directions and bite toward where you are. Same smoothed velocity as
 // above: within 22.5 degrees of flat = side, past 67.5 = front or back, the diagonals between; it only changes band once
 // it's 6 degrees past the line, so it never flickers. Facing left is the right view mirrored, except Old Scar, who has his
 // own left views (his blind eye is always his right eye). ?mobns=0 turns it off with the front/back views (today's look).
@@ -140,7 +140,8 @@ const DIR_IMG={};
 if(MOB_NS_ON&&typeof MOB_DIRS!=='undefined')Object.keys(MOB_DIRS).forEach(k=>{const D=MOB_DIRS[k],pal=Object.assign({},PAL,D.pal),v={},b={};
   Object.keys(D.v).forEach(d=>{v[d]={stand:mk(D.v[d].stand,pal),walk:D.v[d].walk.map(r=>mk(r,pal))}});
   Object.keys(D.b).forEach(d=>{b[d]={};Object.keys(D.b[d]).forEach(s=>{const F=D.b[d][s];b[d][s]={im:mk(F.rows,pal),rows:F.rows,ox:F.ox,by:F.by}})});
-  DIR_IMG[k]={v:v,b:b,pal:pal}});
+  const r={};if(D.r)Object.keys(D.r).forEach(d=>{r[d]=D.r[d].map(F=>({im:mk(F.rows,pal),ox:F.ox,by:F.by}))}); // Old Scar's rend per direction (W5)
+  DIR_IMG[k]={v:v,b:b,pal:pal,r:D.r?r:null,rt:D.rt}});
 const DIR8_EDGE=[22.5,67.5],DIR8_HYS=6;
 function mobDir8(cur,vx,vy){const a=Math.atan2(Math.abs(vy),Math.abs(vx))*180/Math.PI;let band=a<DIR8_EDGE[0]?0:a<DIR8_EDGE[1]?1:2;
   const cb=!cur?-1:cur==='e'||cur==='w'?0:cur.length===2?1:2;
@@ -164,8 +165,14 @@ function drawDirFrame(im,sw,ox,by,x,y,flip){const L=Math.round(x)-(sw>>1),dx=fli
 function dirBite(m,D,pf){const P=MOB_POSE_IMG[m.def.img];if(!pf||!P)return null;
   const s=pf===P.wind||pf===P.wind2?'wind':pf===P.smear||pf===P.smear0?'smear':pf===P.hit?'hit':pf===P.rec?'rec':null;if(!s)return null;
   const sw=m.swT>0&&m.swx!==undefined,dx=sw?m.swx:(m.aimX!==undefined?m.aimX-m.x:m.dir),dy=sw?m.swy:(m.aimY!==undefined?m.aimY-m.y:0);
-  const f=mobFaceDir(dx,dy,m.dir),d=f==='w'?'e':f,flip=f==='w';
+  const f=mobFaceDir(dx,dy,m.dir);
+  if(f==='w'&&D.b.w)return{f:D.b.w[s],sw:D.v.w.stand.w,flip:false,view:f}; // Gnawbone's own left bites (his marks stay on his side)
+  const d=f==='w'?'e':f,flip=f==='w';
   return{f:D.b[d][s],sw:D.v[d].stand.w,flip:flip,view:f}}
+// Old Scar's rend toward his target (W5): the same clock as the side rend in js/anim.js, his own left drawings facing left.
+function dirRend(m,D){if(!D.r||m.rendAt==null||!(m.swT>0))return null;let e=time-m.rendAt,i=0;for(;i<D.rt.length-1;i++){if(e<D.rt[i])break;e-=D.rt[i]}
+  const sw=m.swx!==undefined,f=mobFaceDir(sw?m.swx:m.dir,sw?m.swy:0,m.dir);
+  return{f:D.r[f][i],sw:D.v[f]?D.v[f].stand.w:D.v.e.stand.w,flip:false,view:f}}
 IMG.wisp=mk(WISP_SPR[0],WISP_PAL);IMG.wisp2=mk(WISP_SPR[1],WISP_PAL);IMG.gwisp=mk(GWISP_SPR[0],GWISP_PAL);IMG.gwisp2=mk(GWISP_SPR[1],GWISP_PAL);
 // Candle wisp (v0.63, Malrec's Candle Wake): the ash wisp's flame in pale candle gold, so it reads as a different thing to chase.
 IMG.cwisp=mk(WISP_SPR[0],Object.assign({},WISP_PAL,{k:'#4a3a10',y:'#ffd070',Y:'#fff0b0',s:'#a89a70'}));IMG.cwisp2=mk(WISP_SPR[1],Object.assign({},WISP_PAL,{k:'#4a3a10',y:'#ffd070',Y:'#fff0b0',s:'#a89a70'}));
@@ -1020,9 +1027,9 @@ function render(){
     const an=mobAnim(m),fim=img.steps?(mmv?walkFrame(img,m.walk,mmv).im:(!an.dx&&!an.dy&&!(m.stun>0)&&mobIdleFrame(m))||img):(!mmv&&!an.dx&&!an.dy&&!(m.stun>0)&&mobIdleFrame(m))||img,fb=img.steps?0:(mmv?(Math.floor(m.walk*6)%2):0);
     const hp=howlFrame(m); // Greyfang's howl pose while he howls, running legs and all (js/anim.js)
     const pf=hp?null:kingHeadFrame(m)||poseFrame(m)||malrecFrame(m,mmv); // malrecFrame: Brother Malrec's idle loop and walk bob (js/malrec.js); // kingHeadFrame: the Skeleton King tearing his head off, then headless (js/kinghead.js); an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
-    // The wolves' 8 directions (DIR_IMG): a bite frame toward the target, or the walk / stand view; stuns, sleep, casts,
-    // howls and Old Scar's rend keep the side pictures below.
-    const DV=DIR_IMG[m.def.img],dsd=DV&&(hp||m.casting||m.stun>0||m.mez>0),db=DV&&!dsd?dirBite(m,DV,pf):null; // dirBite: null for a cast or rend frame
+    // 8 directions (DIR_IMG): a bite (or Old Scar's rend) toward the target, or the walk / stand view; stuns, sleep, casts
+    // and howls keep the side pictures below.
+    const DV=DIR_IMG[m.def.img],dsd=DV&&(hp||m.casting||m.stun>0||m.mez>0),db=DV&&!dsd?dirRend(m,DV)||dirBite(m,DV,pf):null; // dirBite: null for a cast or rend frame
     let dwf=null;if(DV&&!dsd&&!db&&!pf){const d=mobDirView(m),p=dirPick(DV,d);dwf={im:mmv?p.v.walk[Math.floor(m.walk*6)%4]:p.v.stand,sw:p.v.stand.w,flip:p.flip}}
     const NV=DV?null:NS_IMG[m.def.img],nv=NV?mobNsView(m,!!(hp||pf||m.casting||m.stun>0||m.mez>0||an.dx||an.dy||(m.wuEnd&&m.wuEnd>time))):'';
     const nim=nv?(mmv?NV[nv].walk[Math.floor(m.walk*6)%4]:NV[nv].stand):null;m._nsh=nim?nim.h:dwf?dwf.im.h:db?db.f.im.h:0; // _nsh: the name over its head sits on the taller front/back picture

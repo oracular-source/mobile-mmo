@@ -3,13 +3,81 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.428",
+   "date": "2026-12-14",
+   "lane": "animation",
+   "tag": "Animation: 8 directions (in the game)",
+   "file": "v0.428-w5-game-boar.gif",
+   "title": "Thornback boar in 8 directions (in the game)",
+   "note": "The approved round 5 boar: walks in 8 directions and gores toward you. In the game, true speed. You stand right of it, then left, above and below (its bite turns to face you), then walk off so it chases you through the diagonals, front and back.",
+   "ask": null,
+   "answered": null
+  },
+  {
+   "version": "v0.428",
+   "date": "2026-12-14",
+   "lane": "animation",
+   "tag": "Animation: 8 directions (in the game)",
+   "file": "v0.428-w5-game-smallrats.gif",
+   "title": "Grave, tunnel and crypt rats in 8 directions (in the game)",
+   "note": "The approved small rats, their own bite kept. In the game, true speed. You stand right of it, then left, above and below (its bite turns to face you), then walk off so it chases you through the diagonals, front and back.",
+   "ask": null,
+   "answered": null
+  },
+  {
+   "version": "v0.428",
+   "date": "2026-12-14",
+   "lane": "animation",
+   "tag": "Animation: 8 directions (in the game)",
+   "file": "v0.428-w5-game-bigrats.gif",
+   "title": "Big tunnel rat and the Pale Rat in 8 directions (in the game)",
+   "note": "One model sheet, bites built like Gnawbone's. In the game, true speed. You stand right of it, then left, above and below (its bite turns to face you), then walk off so it chases you through the diagonals, front and back.",
+   "ask": null,
+   "answered": null
+  },
+  {
+   "version": "v0.428",
+   "date": "2026-12-14",
+   "lane": "animation",
+   "tag": "Animation: 8 directions (in the game)",
+   "file": "v0.428-w5-game-gnaw.gif",
+   "title": "Old Gnawbone in 8 directions (in the game)",
+   "note": "Round 8 (chin joined), buck teeth only; his own left-facing drawings and bites so his scars stay on his side. His side step pictures no longer draw 8 feet. In the game, true speed. You stand right of it, then left, above and below (its bite turns to face you), then walk off so it chases you through the diagonals, front and back.",
+   "ask": null,
+   "answered": null
+  },
+  {
+   "version": "v0.428",
+   "date": "2026-12-14",
+   "lane": "animation",
+   "tag": "Animation: 8 directions (in the game)",
+   "file": "v0.428-w5-game-beetles.gif",
+   "title": "Mire beetle and Ironshell in 8 directions (in the game)",
+   "note": "Diagonal heads and pincers along the way they walk. In the game, true speed. You stand right of it, then left, above and below (its bite turns to face you), then walk off so it chases you through the diagonals, front and back.",
+   "ask": null,
+   "answered": null
+  },
+  {
+   "version": "v0.428",
+   "date": "2026-12-14",
+   "lane": "animation",
+   "tag": "Animation: 8 directions (in the game)",
+   "file": "v0.428-w5-game-rend-oldscar.gif",
+   "title": "Old Scar's rend toward you, and the wolves' new teeth (in the game)",
+   "note": "Every third bite he clamps on and shakes, now facing you from the side, front or back (his own left drawings keep his good eye). The three wolves' side teeth (shorter middle tooth) are in too. In the game, true speed. You stand right of it, then left, above and below (its bite turns to face you), then walk off so it chases you through the diagonals, front and back.",
+   "ask": null,
+   "answered": null
+  },
+  {
    "version": "v0.417",
    "date": "2026-12-13",
    "lane": "animation",
    "tag": "Animation: 8-direction pass round 8 (draft)",
    "file": "v0.417-pp8-gnaw-chin.png",
    "title": "Old Gnawbone: chin joined (before/after)",
-   "note": "Top = round 7, bottom = round 8. The cut under the jaw that read as a second mouth is filled: the underside of the jaw is one line from behind the buck teeth into his chest, like his SE head. Slimmer head from round 7 kept."
+   "note": "Top = round 7, bottom = round 8. The cut under the jaw that read as a second mouth is filled: the underside of the jaw is one line from behind the buck teeth into his chest, like his SE head. Slimmer head from round 7 kept.",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.417",
@@ -21,7 +89,8 @@
    "note": "Left/right only; nothing else changed.",
    "ask": [
     "Chin reads right now (no second mouth)? If yes, Gnawbone is done."
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.417",
@@ -30,7 +99,9 @@
    "tag": "Animation: 8-direction pass round 8 (draft)",
    "file": "v0.417-pp8-loop-gnaw.gif",
    "title": "Old Gnawbone: walking a loop",
-   "note": ""
+   "note": "",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.417",
@@ -39,7 +110,9 @@
    "tag": "Animation: 8-direction pass round 8 (draft)",
    "file": "v0.417-pp8-bites-gnaw.gif",
    "title": "Old Gnawbone: bite",
-   "note": "Closed bite poses carry the joined chin."
+   "note": "Closed bite poses carry the joined chin.",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.412",
@@ -48,7 +121,9 @@
    "tag": "Animation: 8-direction pass round 7 (draft)",
    "file": "v0.412-pp7-gnaw-heads.png",
    "title": "Old Gnawbone: head measured against his skinny views",
-   "note": "Top = round 6, bottom = round 7. Lines: blue ear top, red eye, yellow jaw. His side head was 7 rows ear-to-eye and 5 eye-to-jaw with the jaw running straight into the chest; now 6 and 4 with the snout tapering to the nose and a little cut under the chin, so it matches his S/SE head."
+   "note": "Top = round 6, bottom = round 7. Lines: blue ear top, red eye, yellow jaw. His side head was 7 rows ear-to-eye and 5 eye-to-jaw with the jaw running straight into the chest; now 6 and 4 with the snout tapering to the nose and a little cut under the chin, so it matches his S/SE head.",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.412",
@@ -70,7 +145,9 @@
    "tag": "Animation: 8-direction pass round 7 (draft)",
    "file": "v0.412-pp7-loop-gnaw.gif",
    "title": "Old Gnawbone: walking a loop",
-   "note": ""
+   "note": "",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.412",
@@ -79,7 +156,9 @@
    "tag": "Animation: 8-direction pass round 7 (draft)",
    "file": "v0.412-pp7-bites-gnaw.gif",
    "title": "Old Gnawbone: bite with the slimmer side head",
-   "note": "Same motion; the open-mouth heads were rebuilt on the new rows so nothing jumps."
+   "note": "Same motion; the open-mouth heads were rebuilt on the new rows so nothing jumps.",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.412",
@@ -88,7 +167,9 @@
    "tag": "Animation: 8-direction pass round 7 (draft)",
    "file": "v0.412-pp7-modelsheet-beetle.png",
    "title": "Mire beetle: model sheet with guide lines",
-   "note": "Every view at one scale, feet on one line; boxes = pincers, yellow = gap between the pincer roots, red = gap between the tips, numbers under each view. Before: the up-diagonal pincers stuck out 4.2 px, straight and parallel, roots 2.8 apart. Now: 2.8 px out, roots 4.2 apart (the approved SE view is 4.5), each hooks in at the tip."
+   "note": "Every view at one scale, feet on one line; boxes = pincers, yellow = gap between the pincer roots, red = gap between the tips, numbers under each view. Before: the up-diagonal pincers stuck out 4.2 px, straight and parallel, roots 2.8 apart. Now: 2.8 px out, roots 4.2 apart (the approved SE view is 4.5), each hooks in at the tip.",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.412",
@@ -110,7 +191,9 @@
    "tag": "Animation: 8-direction pass round 7 (draft)",
    "file": "v0.412-pp7-loop-beetle.gif",
    "title": "Mire beetle: walking a loop",
-   "note": ""
+   "note": "",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.412",
@@ -119,7 +202,9 @@
    "tag": "Animation: 8-direction pass round 7 (draft)",
    "file": "v0.412-pp7-modelsheet-ironshell.png",
    "title": "Ironshell: model sheet with guide lines",
-   "note": "Same sheet. Up-diagonal pincers now sized to the Ironshell's own front view: roots 7.1 apart (was 4.2; its SE is 8.5), 8.5 across at the widest, 5.4 px long (SE 6.7), curve matches SE."
+   "note": "Same sheet. Up-diagonal pincers now sized to the Ironshell's own front view: roots 7.1 apart (was 4.2; its SE is 8.5), 8.5 across at the widest, 5.4 px long (SE 6.7), curve matches SE.",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.412",
@@ -142,7 +227,9 @@
    "tag": "Animation: 8-direction pass round 7 (draft)",
    "file": "v0.412-pp7-loop-ironshell.gif",
    "title": "Ironshell: walking a loop",
-   "note": ""
+   "note": "",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.404",
@@ -164,7 +251,9 @@
    "tag": "Animation: 8-direction pass round 6 (draft)",
    "file": "v0.404-pp6-loop-gnaw.gif",
    "title": "Old Gnawbone: walking a loop",
-   "note": ""
+   "note": "",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.404",
@@ -173,7 +262,9 @@
    "tag": "Animation: 8-direction pass round 6 (draft)",
    "file": "v0.404-pp6-bites-gnaw.gif",
    "title": "Old Gnawbone: bite (closed poses use the slimmer head)",
-   "note": "Open-mouth poses unchanged, so the jaw now drops one row further than the closed head."
+   "note": "Open-mouth poses unchanged, so the jaw now drops one row further than the closed head.",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.404",
@@ -185,7 +276,8 @@
    "note": "No lunge or red bar under the nose any more. Side: head lifts with the jaw dropped, snaps down shut, back to walk. Front: crouch, rise with paws braced, teeth over a V mouth, snap shut. Back: dip, head thrusts up, shuts, settles. Walk head size in every frame.",
    "ask": [
     "Small rats: keep their approved bite, or give them this one too?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.404",
@@ -194,7 +286,9 @@
    "tag": "Animation: 8-direction pass round 6 (draft)",
    "file": "v0.404-pp6-bites-palerat.gif",
    "title": "Pale Rat: same new bite",
-   "note": "Same drawings in the Pale Rat's white."
+   "note": "Same drawings in the Pale Rat's white.",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.404",
@@ -217,7 +311,9 @@
    "tag": "Animation: 8-direction pass round 6 (draft)",
    "file": "v0.404-pp6-loop-beetle.gif",
    "title": "Mire beetle: walking a loop",
-   "note": ""
+   "note": "",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.404",
@@ -239,118 +335,9 @@
    "tag": "Animation: 8-direction pass round 6 (draft)",
    "file": "v0.404-pp6-loop-ironshell.gif",
    "title": "Ironshell: walking a loop",
-   "note": ""
-  },
-  {
-   "version": "v0.402",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: 8-direction pass round 5 (draft)",
-   "file": "v0.402-pp5-compass-gnaw.gif",
-   "title": "Old Gnawbone: buck teeth only, side legs and tail redone",
-   "note": "Only the two big buck teeth now (the sharp teeth are gone, incl. the small lower tooth in the open bite). Side walk: the old leg stubs in his belly made the front legs look forked; all four legs redrawn as solid pieces, feet on one row, never crossing. Side tail redrawn like his other views (bone upright with the pink tail wrapped round it) and swinging the same way.",
-   "ask": [
-    "Side legs: clean now?",
-    "Side tail matches the other views?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.402",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: 8-direction pass round 5 (draft)",
-   "file": "v0.402-pp5-loop-gnaw.gif",
-   "title": "Old Gnawbone: walking a loop",
-   "note": ""
-  },
-  {
-   "version": "v0.402",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: 8-direction pass round 5 (draft)",
-   "file": "v0.402-pp5-bites-gnaw.gif",
-   "title": "Old Gnawbone: bite",
-   "note": "Buck teeth only; the side bite frames get the new tail and legs so nothing jumps."
-  },
-  {
-   "version": "v0.402",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: 8-direction pass round 5 (draft)",
-   "file": "v0.402-pp5-bites-brat.gif",
-   "title": "Big tunnel rat: new bite",
-   "note": "Owner's idea: the head arches up and back (like the boar's wind-up), then the mouth opens showing just the two big front teeth with a small red mouth under them, then settles. Same head as the walk in every frame (no size jump); ears stay pink.",
-   "ask": [
-    "Bite reads now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.402",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: 8-direction pass round 5 (draft)",
-   "file": "v0.402-pp5-bites-palerat.gif",
-   "title": "Pale Rat: new bite",
-   "note": "Same."
-  },
-  {
-   "version": "v0.402",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: 8-direction pass round 5 (draft)",
-   "file": "v0.402-pp5-bites-smallrats.gif",
-   "title": "Small rats: bite ears fixed",
-   "note": "Pinned ears stay pink (no black blob); nothing else changed.",
-   "ask": [
-    "Ears OK? Should the small rats also get the arch-back bite?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.402",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: 8-direction pass round 5 (draft)",
-   "file": "v0.402-pp5-compass-beetle.gif",
-   "title": "Mire beetle: round 3 pincers back, head tilted down",
-   "note": "Up-diagonals: round 3's short rounded pincers back; head back where it attaches to the dome, tilted down (its top edge steps down toward the front). To keep the two jaws exact mirror images they point straight ahead (flat); an in-between angle would make them slightly uneven.",
-   "ask": [
-    "Does flat read as tilted down, or do you want the in-between angle even if the jaws come out a little uneven?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.402",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: 8-direction pass round 5 (draft)",
-   "file": "v0.402-pp5-loop-beetle.gif",
-   "title": "Mire beetle: walking a loop",
-   "note": ""
-  },
-  {
-   "version": "v0.402",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: 8-direction pass round 5 (draft)",
-   "file": "v0.402-pp5-compass-ironshell.gif",
-   "title": "Ironshell: smaller head kept, round 3 pincers",
-   "note": "Round 4's smaller head with round 3-style pincers sized to it, mirrored, same downward tilt; head raised a row so the near front leg no longer runs through it.",
-   "ask": [
-    "Pincers read and even now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.402",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: 8-direction pass round 5 (draft)",
-   "file": "v0.402-pp5-loop-ironshell.gif",
-   "title": "Ironshell: walking a loop",
-   "note": ""
+   "note": "",
+   "answered": null,
+   "ask": null
   }
  ]
 }

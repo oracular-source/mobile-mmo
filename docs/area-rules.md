@@ -662,6 +662,14 @@ Soul: hidden for 0.45 s while the body falls, then rises from 8 px low (inside t
 - **Kept as side pictures:** Old Scar's rend (every third bite), Greyfang's howl, casts, stuns, sleep and deaths.
 
 
+
+## Every animal in 8 directions (Art 1, W5, owner OK'd Dec 13 "everything looks good", in the game v0.428)
+- **Who:** boar, grave/tunnel/crypt rat (one drawing, three palettes), big tunnel rat + Pale Rat (one drawing), Old Gnawbone, mire beetle, Ironshell, plus Old Scar's rend in 4 directions. Same rules as the wolves above.
+- **Recipe:** model sheet first (one measured sheet off the approved side view; every direction built from its numbers; a turntable with guide lines checked before review), then the draft tool (`tools/dir_<family>.py`, same VIEWS/BITES API), then `python3 tools/wolf_export.py` writes `js/data/mob_dirs.js`. Each tool's preview anchoring becomes the game's ox/by: side bites share the stand's left edge (own left bites: the right edge), front/back bites are centred, `by` = rows that hang under the feet (boar front dust `BITE_GROUND`, rat `FOOT`, beetle front pincers `FRONT_PAD`, Gnawbone's side hit 1).
+- **Own left drawings** when marks must stay on the body's own side: Old Scar (blind eye) and Gnawbone (scarred right eye, torn left ear: own left views AND left bites `b.w`).
+- **Old Scar's rend** (`r`/`rt` in MOB_DIRS, `dirRend` in js/render.js): the same 7 beats and timings as before, toward the target; facing left uses his own drawings.
+- **Idles:** standing still uses the 8-direction stand, so idle loops drawn on the old side pictures don't play. New idles are drawn on the new side stand (`MOB_DIRS[k].v.e.stand`).
+- **Lesson (W5, 8 rounds a family):** small but finished beats perfect: once a family reads in every direction, ship it; love passes come later.
 ## Stuck after 2–3 passes: research (owner, Dec 13)
 When a look has taken 2–3 review rounds and still isn't working (e.g. the big rats' diagonals, Gnawbone, the boar from behind, the wolves' side teeth), the next pass starts with research: real pixel art of the same animal or object from similar top-down games (itch.io, OpenGameArt, The Spriters Resource), images looked at where they can be fetched, and the 2–3 concrete things taken from them written in the draft tool's docstring and the showcase note. Research is for technique, not design: keep our designs and never copy; study how others handle symmetry, positioning and keeping a model natural in every direction.
 

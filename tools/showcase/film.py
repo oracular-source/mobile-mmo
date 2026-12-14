@@ -164,6 +164,11 @@ SETUP['wolf8']=_ar+"const F=[arenaMob('wolf',9,ax,ay,'pk'),arenaMob('wolf',9,ax-
 SETUP['scar8']=_ar+"const m=arenaMob('oldscar',11,ax,ay),F=[m];"+_d8
 SETUP['grey8']=_ar+"const m=arenaMob('greyfang',11,ax,ay),F=[m];"+_d8
 AREA['wolf8']=AREA['scar8']=AREA['grey8']='wolfwood'
+# W5 in the game (Dec 13): the same walk-around for the boar, the small rats, the big rats, Gnawbone and the beetles.
+for _k,_f in {'boar8':"[arenaMob('boar',9,ax,ay)]",'rat8':"[arenaMob('trat',3,ax,ay,'pk'),arenaMob('rat',3,ax-26,ay-20,'pk'),arenaMob('crat',3,ax-28,ay+22,'pk')]",
+    'brat8':"[arenaMob('brat',5,ax,ay,'pk'),arenaMob('palerat',5,ax-34,ay+22,'pk')]",'gnaw8':"[arenaMob('gnaw',6,ax,ay)]",
+    'beetle8':"[arenaMob('beetle',3,ax,ay,'pk'),arenaMob('ironshell',3,ax-40,ay+26,'pk')]"}.items():
+  SETUP[_k]=_ar+"const F="+_f+",m=F[0];"+_d8;AREA[_k]='wolfwood'
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:
