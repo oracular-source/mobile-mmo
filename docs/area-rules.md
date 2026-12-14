@@ -9,6 +9,9 @@ The baseline for every new area (owner, Nov 18, 2026). Add to it as we build. Ma
 4. **Owner notes**, then fixes. New rules that come out of the notes go into this file.
 5. **Build it in the game**, then play-test on the phone.
 
+## How full an area is (XP1, owner Dec 14)
+- One sweep of an area (every spawn killed once) should give about 0.6–1.0 of a level at its middle level, with a step-up spot of monsters 2–3 levels higher inside it; monsters by the start or a road at most 1–2 levels above a player who'd be there; don't cram. Measure with `python3 tools/sweep.py`; the full system is `docs/pace.md`.
+
 ## Every area feels like its own place
 - **Own look:** its own light tint, fog, ground, plants, props, critters and sounds. You should know where you are from a single screenshot.
 - **Dead areas are dead all the way, inside their border.** A graveyard gets dead trees, dead grass and bare branches behind its gate; the forest outside can stay green right up to it. Plants, trees and ground always match the area you're standing in.
