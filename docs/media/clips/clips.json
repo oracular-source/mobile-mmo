@@ -12236,5 +12236,111 @@
   "file": "v0.432-roofs-shack.png",
   "title": "Sunken Graveyard: behind the shack",
   "note": "Before: standing on the shingles. Now: behind them, faded."
+ },
+ {
+  "version": "v0.433",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles (in the game)",
+  "file": "v0.432-id1-idle8.gif",
+  "title": "Idles back on the new 8-direction art (in the game)",
+  "note": "Top row facing right, bottom row facing left: thornback boar (ears + tail), big tunnel rat and Pale Rat (tail, ear flick, double sniff), Old Gnawbone (breathing + sniff, his own left drawing on the bottom right), Ironshell (shell breath, feelers; pincers still). Same moves and timings you approved on the old pictures. Then the boar and both Gnawbones stroll off (out of a fight): the parts the steps don't touch keep moving. True speed.",
+  "ask": [
+   "Do the idles read on the new art? Anything to cut or bring back?",
+   "Big tunnel rat: its sniff is now a darker nose flash (its new colours have no light pink). Want the old light pink flash back? (the Pale Rat keeps its pink)",
+   "Boar: the ear prick sits right next to his last bristle, so it may read as a bristle twitch. OK, or drop the ear prick and keep only the flop + tail?"
+  ]
+ },
+ {
+  "version": "v0.433",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles (in the game)",
+  "file": "v0.432-id1-kingstroll.gif",
+  "title": "Skeleton King strolling with his head held up (in the game)",
+  "note": "Your note: he pulled his head off while idling, then snapped it straight back on when he started walking. Now his idle keeps playing while he strolls (out of a fight): he walks on holding his head up, legs stepping as usual, and puts it back when the loop ends. A fight starting puts it straight back (his fight look takes over). True speed.",
+  "ask": [
+   "Right look? Note his loop keeps running while he walks, so he can also start a head pop mid-stroll. Keep that, or only finish a pop he started standing still?"
+  ]
+ },
+ {
+  "version": "v0.433",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: 8 directions (in the game)",
+  "file": "v0.432-w5b-gnaw-eye.gif",
+  "title": "Gnawbone's eye in his side bite (before | after, 3x slower)",
+  "note": "Every bite frame did have his eye, but the red sat right next to his brow scar (about as bright) while his head jumps on the hit, so it blended in. Now one dark socket pixel sits behind the eye on every bite frame. Also fixed in code: standing a little above him could flip his bite between the side and back view (no eye) as you moved; it now only switches when you are clearly above or beside him.",
+  "ask": [
+   "If you still see him go eyeless, were you standing a bit above him? (that was the other cause, now fixed)"
+  ]
+ },
+ {
+  "version": "v0.433",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles (close-up)",
+  "file": "v0.432-id1-boar.gif",
+  "title": "Thornback boar idle, close-up (new stand | loop)",
+  "note": "Close-up of the loop on the new side picture, true speed. Frame 0 is the new stand exactly."
+ },
+ {
+  "version": "v0.433",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles (close-up)",
+  "file": "v0.432-id1-brat.gif",
+  "title": "Big tunnel rat idle, close-up (new stand | loop)",
+  "note": "Close-up of the loop on the new side picture, true speed. Frame 0 is the new stand exactly."
+ },
+ {
+  "version": "v0.433",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles (close-up)",
+  "file": "v0.432-id1-palerat.gif",
+  "title": "Pale Rat idle, close-up (new stand | loop)",
+  "note": "Close-up of the loop on the new side picture, true speed. Frame 0 is the new stand exactly."
+ },
+ {
+  "version": "v0.433",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles (close-up)",
+  "file": "v0.432-id1-gnaw-e.gif",
+  "title": "Old Gnawbone (facing right) idle, close-up (new stand | loop)",
+  "note": "Close-up of the loop on the new side picture, true speed. Frame 0 is the new stand exactly."
+ },
+ {
+  "version": "v0.433",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles (close-up)",
+  "file": "v0.432-id1-gnaw-w.gif",
+  "title": "Old Gnawbone (his own left) idle, close-up (new stand | loop)",
+  "note": "Close-up of the loop on the new side picture, true speed. Frame 0 is the new stand exactly."
+ },
+ {
+  "version": "v0.433",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles (close-up)",
+  "file": "v0.432-id1-ironshell.gif",
+  "title": "Ironshell idle, close-up (new stand | loop)",
+  "note": "Close-up of the loop on the new side picture, true speed. Frame 0 is the new stand exactly."
+ },
+ {
+  "version": "v0.433",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: 8 directions (in the game)",
+  "title": "Two W5 leftovers (defaults kept for now)",
+  "ask": [
+   "Small rats: keep their approved bite, or give them the big rats' new bite (head arches back like Gnawbone's)? Default: keep.",
+   "Blight wolf / Old Scar side teeth after the shortened middle tooth: good now? Default: keep."
+  ],
+  "for": [
+   "v0.432-id1-idle8.gif"
+  ]
  }
 ]
