@@ -79,11 +79,9 @@ spawn rat 1-2 13 31
 spawn rat 3-4 6 29   # XP1 (owner, Dec 14): a level check by the graveyard road, it gets more dangerous that way
 # The Marsh is beetle country (PN1, owner Dec 14): small beetles (2-4) on its road side, the 5-6 beetles deeper in at the
 # far north-west (moved from the north-east creek), and Ironshell's glade behind the trees past them.
+# Owner (Dec 14 16:48): too many beetles, a third cut (11 -> 7): 3 small by the road, the 4 big ones deeper in.
 spawn beetle 3-4 13 10
 spawn beetle 3-4 16 11
-spawn beetle 3-4 12 13
-spawn beetle 3-4 15 16
-spawn beetle 2-3 20 11
 spawn beetle 5-6 3 10   # owner (Dec 14 16:12): four big beetles, room to roam
 spawn beetle 5-6 8 10
 spawn beetle 5-6 4 13
@@ -105,7 +103,6 @@ spawn rat 1-2 33 35
 spawn rat 1-2 31 37
 spawn rat 2-3 44 21   # v0.212: moved out of Ironshell's glade
 # XP1 (owner, Dec 14): more spots to train (the 5-6 beetles moved to the Marsh with Ironshell, PN1)
-spawn beetle 2-3 19 14
 # small stories and wear (heart pass, v0.59)
 obj town_gate 23 38   # v0.168: a stone gatehouse in a stone wall (matches Town 1's wall), gate open; v0.172: 6 x 4 footprint, the same gatehouse as in Town 1, walk through the arch
 obj wagon 11 32
