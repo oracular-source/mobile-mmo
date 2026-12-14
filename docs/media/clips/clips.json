@@ -10319,6 +10319,7 @@
   "note": "Before: the live flame floated above the hearth's opening, on the bare stonework. After: an arched firebox you look into (soot at the back, glow on the inside, a bed of coals), the flame down on the coals, a lit stone sill in front. Enlarged x2.",
   "ask": [
    "Forge fire reads as inside the hearth now?"
-  ]
+  ],
+  "answered": true
  }
 ]
