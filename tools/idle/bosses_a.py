@@ -71,12 +71,12 @@ def prior():
 # Takes the owner-approved loop in prior.json (one eye glance and back, jaw sag, weed drift; no drip, no seal), widens
 # every frame by PADX empty columns on BOTH sides (the game centres the picture, so the body and feet stay put), then
 # lifts the lantern and its chain off and hangs them again each ~110 ms on a pendulum: one full swing per loop, out
-# 2 px / in 1 px, rising 1 px at each end (an arc), so sin() itself gives the long eased holds at the ends.
+# 1 px / in 1 px around a rest point 1 px out from today's (v0.387; v0.384 was 2 out / 1 in), rising 1 px at each end (an arc), so sin() itself gives the long eased holds at the ends.
 import math
 PADX = 2
 
 
-def prior_swing(src):
+def prior_swing(src, rest=1):
     F, ms0, pal = src['frames'], src['ms'], src['pal']
     pad = lambda f: ['.' * PADX + r + '.' * PADX for r in f]
     base = [list(r) for r in pad(F[0])]
@@ -117,7 +117,7 @@ def prior_swing(src):
         t = i * step
         bi = max(j for j in range(len(F)) if starts[j] <= t)
         s = math.sin(2 * math.pi * t / T)
-        dx = int(math.floor(0.5 + (2 * s if s > 0 else 1.2 * s)))   # rest 0, out to +2, in to -1
+        dx = rest + int(math.floor(0.5 + s))      # Dec 13 owner: even swing, +-1 px around a rest moved 1 px out of the robe
         dy = -1 if abs(s) > 0.82 else 0            # rises a pixel at each end of the swing
         fr = hang(F[bi], dx, dy)
         if out and fr == out[-1]:

@@ -2,7 +2,7 @@
 Body and feet stay planted; only the back bristles, an ear and the snout (boar) or the two feelers and the shell (beetle) move.
 Round 2 (owner): belly sag removed (read wrong), breath moved to the back; mandible click removed (pincers stay still).
 Round 3 (owner): boar back breath and sniff made subtler; boar saved as v0.367, the Ironshell clip is left as it was (v0.366).
-Run from tools/idle: python3 boar_beetle.py  -> docs/media/clips/v0.384-idle-boar.gif (round 6) and tools/idle/<key>.json"""
+Run from tools/idle: python3 boar_beetle.py  -> docs/media/clips/v0.387-idle-boar.gif (round 7) and tools/idle/<key>.json"""
 import json, os
 from clip import load_today, save_clip
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,16 +23,15 @@ def done(g):
 
 
 # ---------- Thornback boar ----------
-# Round 6 (owner, Dec 13): the nose-down head read as an anteater with a beak-like tusk. Now: today's short head only
-# TILTS a little (snout dips 1-2 px, the head stays chunky, the tusk keeps curving up at the snout tip) and an EAR WIGGLE
-# is the main life (the ear tip pricks up, then flops forward, 1 px each). Body, back, bristles, legs and feet never move.
-# References (boar idle sprites, wild boar anatomy): ears held up and twitching, shoulders the highest point, short blunt
-# snout, lower tusks curving up out of the mouth.
-TILT = {1: {25: 1, 26: 1, 27: 1}, 2: {23: 1, 24: 1, 25: 2, 26: 2, 27: 2}}  # column: rows it drops (pivot at the ear)
+# Round 7 (owner, Dec 13): motion liked; the tusk must stay whole and straight in every frame, so the dip now moves the
+# whole head (columns 22-27: eye, snout and tusk) down 1-2 px as one rigid piece instead of bending it. Ear wiggle kept
+# (head up only). New: a quick tail flick at the rump (up, then down), offset from the ear wiggle.
+# Body, back, bristles, legs and feet never move.
+TAIL = {'up': [(0, 6, 'k'), (0, 5, 'k')], 'down': [(0, 9, 'k'), (0, 10, 'k')]}
 
 
 def outline_gaps(g):
-    """Any empty pixel touching a coloured one becomes outline (fills the sliver a tilt opens; no-op on today)."""
+    """Any empty pixel touching a coloured one becomes outline (closes the neck a dip opens; no-op on today)."""
     H, W = len(g), len(g[0]); add = []
     for y in range(H):
         for x in range(W):
@@ -44,20 +43,22 @@ def outline_gaps(g):
     return add
 
 
-def boar_frame(base, tilt=0, ear=None):
+def boar_frame(base, tilt=0, ear=None, tail=None):
     g = grid(base); old = grid(base)
-    for x, s in TILT.get(tilt, {}).items():  # each snout column slides down a little: the head pivots, nothing redrawn
+    if tilt:  # the head (rows 4-10, columns 22-27) dips as one rigid block, so the tusk keeps today's exact shape
         for y in range(4, 11):
-            g[y][x] = '.'
+            for x in range(22, 28):
+                g[y][x] = '.'
         for y in range(4, 11):
-            if old[y][x] != '.':
-                g[y + s][x] = old[y][x]
-    if tilt == 2:  # the jaw's back pixel would be left floating above the dipped tusk; it becomes cheek
-        g[8][22] = 'e'
+            for x in range(22, 28):
+                if old[y][x] != '.':
+                    g[y + tilt][x] = old[y][x]
     if ear == 'up':  # ear tip pricks up 1 px
         put(g, [(21, 3, 'k'), (21, 4, 'd')])
     if ear == 'fwd':  # ear tip flops forward 1 px
         put(g, [(22, 3, 'k'), (22, 4, 'd'), (23, 4, 'k')])
+    if tail:  # short dark tail flicks up, then down
+        put(g, TAIL[tail])
     outline_gaps(g)
     return done(g)
 
@@ -65,11 +66,19 @@ def boar_frame(base, tilt=0, ear=None):
 def boar():
     rows, pal = load_today('boar')
     F = lambda **k: boar_frame(rows, **k)
-    seq = [  # ear wiggle, a small head dip with one 1-px snuffle, ear wiggle again; about 3.5 s
-        (F(), 700), (F(ear='up'), 120), (F(), 100), (F(ear='fwd'), 130), (F(), 550),
-        (F(tilt=1), 120), (F(tilt=2), 420), (F(tilt=1), 100), (F(tilt=2), 320), (F(tilt=1), 120),
+    seq = [  # ear wiggle, tail flick, small head dip with a 1-px snuffle and a second tail flick, ear wiggle; ~3.6 s
+        (F(), 700), (F(ear='up'), 120), (F(), 100), (F(ear='fwd'), 130), (F(), 250),
+        (F(tail='up'), 90), (F(tail='down'), 90), (F(), 120),
+        (F(tilt=1), 120), (F(tilt=2), 200), (F(tilt=2, tail='up'), 90), (F(tilt=2, tail='down'), 90), (F(tilt=2), 40),
+        (F(tilt=1), 100), (F(tilt=2), 320), (F(tilt=1), 120),
         (F(), 450), (F(ear='up'), 110), (F(ear='fwd'), 130), (F(), 250),
     ]
+    tusk = lambda f: sorted((x, y) for y, r in enumerate(f) for x, ch in enumerate(r) if ch == 'h')
+    t0 = tusk(rows)
+    for f, _ in seq:  # the tusk must be today's exact shape in every frame, only shifted as a whole
+        t = tusk(f); dy = t[0][1] - t0[0][1]
+        assert t == [(x, y + dy) for x, y in t0], ('tusk changed', t)
+    print('tusk check: %d cream pixels, same shape in all %d frames' % (len(t0), len(seq)))
     return seq, pal, rows
 
 
@@ -114,13 +123,13 @@ def beetle():
 
 def main(sheet=None):
     out = {}
-    for key, make in (('boar', boar),):  # rounds 4-6 redo only the boar; the Ironshell (v0.366) is final for now
+    for key, make in (('boar', boar),):  # rounds 4-7 redo only the boar; the Ironshell (v0.366) is final for now
         seq, pal, rows = make()
         frames = [f for f, _ in seq]; ms = [m for _, m in seq]
         for f in frames:
             assert len(f) == len(rows) and all(len(r) == len(rows[0]) for r in f), key
         if key == 'boar':  # never overwrite an older round's clip
-            print(save_clip('v0.384-idle-' + key, frames, pal, ms, scale=4, today=rows, today_pal=pal))
+            print(save_clip('v0.387-idle-' + key, frames, pal, ms, scale=4, today=rows, today_pal=pal))
         json.dump({'frames': frames, 'ms': ms, 'pal': pal}, open(os.path.join(HERE, key + '.json'), 'w'), indent=1)
         out[key] = (frames, pal)
     return out

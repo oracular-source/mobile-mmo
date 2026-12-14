@@ -3,6 +3,31 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.387",
+   "date": "2026-12-13",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.387-idle-prior.gif",
+   "title": "Drowned Prior idle: even lantern swing",
+   "note": "Your note: the lantern now swings the same distance each way (1 px out, 1 px in around a resting point moved a pixel out from his robe), same speed, same slow holds and arc lift at both ends. Draft, not in the game yet. True speed, x4.",
+   "ask": [
+    "Even enough now? Good to go in?"
+   ]
+  },
+  {
+   "version": "v0.387",
+   "date": "2026-12-13",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.387-idle-boar.gif",
+   "title": "Thornback boar idle, round 7: whole tusk + tail flick",
+   "note": "Your notes: the tusk stays whole and straight in every frame (checked in code); to keep it rigid the dip is now a small nod of the whole head. Ear wiggle kept; a short tail flicks up and down twice at the rump. Draft. True speed, x4.",
+   "ask": [
+    "Good to go in?",
+    "His standing picture has no tail, so it pops in on the flick: draw a small tail on him all the time?"
+   ]
+  },
+  {
    "version": "v0.384",
    "date": "2026-12-13",
    "lane": "art2",
@@ -12,7 +37,8 @@
    "note": "Your note: the lantern swings again, slower and airier, like it drifts on a ghostly current: it eases out from his hand, rises a pixel at each end of the swing (an arc), holds there, and drifts back in front of his robe. Glance, jaw sag and weed unchanged; no drip, no seal. Draft, not in the game yet. True speed, x4.",
    "ask": [
     "Does the swing read now? It goes 2 px out but only 1 px in (his robe is in the way): OK?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.384",
@@ -25,7 +51,8 @@
    "ask": [
     "Reads as a boar now? Good to go in?",
     "Draw the ear a pixel bigger so the wiggle shows more?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.383",
