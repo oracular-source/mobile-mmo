@@ -3,6 +3,39 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.438",
+   "date": "2026-12-14",
+   "lane": "animation",
+   "tag": "Spell icons: in the game",
+   "file": "v0.438-b2-icons-ingame.png",
+   "title": "New spell icons in the game (real spell bars, level 15)",
+   "note": "Your picks from round 1, straight from the game: Starfire B, Flame Wall B, Taunt B (war horn; the Paladin keeps the old taunt), Clinging Darkness B, Grave Shroud B, Blood Draw B. Thornskin and Bone Shield still use their stand-ins until you pick from round 2 below."
+  },
+  {
+   "version": "v0.438",
+   "date": "2026-12-14",
+   "lane": "animation",
+   "tag": "Spell icons: new (draft)",
+   "file": "v0.438-b2r2-icon-thornskin.png",
+   "title": "Thornskin round 2: takes C and D (from your pick B)",
+   "note": "C: take B cleaned up: the figure with the vine X, thorns now mid-green spikes that stick out past the body (round 1's dark thorn tips blended into the outline). D: bolder thorn pairs all round like spiky armour (helper: the head blends into the body a bit more). Helper's pick: C.",
+   "ask": [
+    "Thornskin: C, D, or keep B?"
+   ]
+  },
+  {
+   "version": "v0.438",
+   "date": "2026-12-14",
+   "lane": "animation",
+   "tag": "Spell icons: new (draft)",
+   "file": "v0.438-b2r2-icon-bones.png",
+   "title": "Bone Shield round 2: a ribcage, takes C and D",
+   "note": "C: a front ribcage: spine down the middle, five pairs of curved ribs, collarbones, gaps between the ribs. D: the same ribcage a little narrower with a faint ( ) ring on each side to hint it protects (can read as a barrel at the smallest size). Helper's pick: C.",
+   "ask": [
+    "Bone Shield: C or D?"
+   ]
+  },
+  {
    "version": "v0.434",
    "date": "2026-12-14",
    "lane": "animation",
@@ -12,7 +45,8 @@
    "note": "Big, and sitting in the class's real 8-spell bar at real size (x3), next to today's icons. A: a beam of starlight falling onto a spot. B: a shooting star with a broken trail (helper's pick).",
    "ask": [
     "Starfire: A or B? (or neither: say what it should show)"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.434",
@@ -24,7 +58,8 @@
    "note": "Big, and sitting in the class's real 8-spell bar at real size (x3), next to today's icons. A: a twisted bramble wreath with hooked thorns (helper's pick). B: a figure with thorny vines crossed over the chest (weakest of the 16).",
    "ask": [
     "Thornskin: A or B? (or neither: say what it should show)"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.434",
@@ -36,7 +71,8 @@
    "note": "Big, and sitting in the class's real 8-spell bar at real size (x3), next to today's icons. A: three flames joined on one ground strip (helper's pick). B: the wall at an angle, flames climbing to the back.",
    "ask": [
     "Flame Wall: A or B? (or neither: say what it should show)"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.434",
@@ -48,7 +84,8 @@
    "note": "Big, and sitting in the class's real 8-spell bar at real size (x3), next to today's icons. A: a yelling face (helper's pick). B: a war horn blasting. Today the Warrior shares the Paladin's taunt icon; the Paladin keeps the old one.",
    "ask": [
     "Taunt: A or B? (or neither: say what it should show)"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.434",
@@ -60,7 +97,8 @@
    "note": "Big, and sitting in the class's real 8-spell bar at real size (x3), next to today's icons. A: two shadow tendrils curling up out of a pool (helper's pick). B: a clawed shadow hand reaching up out of a pool.",
    "ask": [
     "Clinging Darkness: A or B? (or neither: say what it should show)"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.434",
@@ -72,7 +110,8 @@
    "note": "Big, and sitting in the class's real 8-spell bar at real size (x3), next to today's icons. A: a shield made of ribs. B: three bones circling (helper's pick).",
    "ask": [
     "Bone Shield: A or B? (or neither: say what it should show)"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.434",
@@ -84,7 +123,8 @@
    "note": "Big, and sitting in the class's real 8-spell bar at real size (x3), next to today's icons. A: a wrapped body lying on a slant (reads a bit like a bottle). B: an upright wrapped body with burial bands (helper's pick).",
    "ask": [
     "Grave Shroud: A or B? (or neither: say what it should show)"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.434",
@@ -96,7 +136,8 @@
    "note": "Big, and sitting in the class's real 8-spell bar at real size (x3), next to today's icons. A: a blood drop with streaks pulled in from the corners. B: a heart with drops flying in from the corners (helper's pick).",
    "ask": [
     "Blood Draw: A or B? (or neither: say what it should show)"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.434",
@@ -117,7 +158,8 @@
     "v0.434-b2-icon-bones.png",
     "v0.434-b2-icon-shroud.png",
     "v0.434-b2-icon-bdraw.png"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.433",
@@ -290,52 +332,6 @@
    "note": "Every third bite he clamps on and shakes, now facing you from the side, front or back (his own left drawings keep his good eye). The three wolves' side teeth (shorter middle tooth) are in too. In the game, true speed. You stand right of it, then left, above and below (its bite turns to face you), then walk off so it chases you through the diagonals, front and back.",
    "ask": null,
    "answered": null
-  },
-  {
-   "version": "v0.417",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: 8-direction pass round 8 (draft)",
-   "file": "v0.417-pp8-gnaw-chin.png",
-   "title": "Old Gnawbone: chin joined (before/after)",
-   "note": "Top = round 7, bottom = round 8. The cut under the jaw that read as a second mouth is filled: the underside of the jaw is one line from behind the buck teeth into his chest, like his SE head. Slimmer head from round 7 kept.",
-   "answered": null,
-   "ask": null
-  },
-  {
-   "version": "v0.417",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: 8-direction pass round 8 (draft)",
-   "file": "v0.417-pp8-compass-gnaw.gif",
-   "title": "Old Gnawbone: chin joined",
-   "note": "Left/right only; nothing else changed.",
-   "ask": [
-    "Chin reads right now (no second mouth)? If yes, Gnawbone is done."
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.417",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: 8-direction pass round 8 (draft)",
-   "file": "v0.417-pp8-loop-gnaw.gif",
-   "title": "Old Gnawbone: walking a loop",
-   "note": "",
-   "answered": null,
-   "ask": null
-  },
-  {
-   "version": "v0.417",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: 8-direction pass round 8 (draft)",
-   "file": "v0.417-pp8-bites-gnaw.gif",
-   "title": "Old Gnawbone: bite",
-   "note": "Closed bite poses carry the joined chin.",
-   "answered": null,
-   "ask": null
   }
  ]
 }

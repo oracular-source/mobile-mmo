@@ -32,7 +32,7 @@ const CLASSES={
     // group (like a heal). Starfire: the root-then-land-it nuke: ~2.2x a Thornlash for 2x the mana, ~1.3x its damage per
     // second of casting, but 2.5 s standing still (a hit can push the cast off), so you root the mob first.
     {id:'thornskin',icon:'aura',name:'Thornskin',short:'Thrnskn',lvl:11,mana:10,cast:1,cd:[6,6,0],col:'#8fbf5a',tgt:0,tag:'Damage shield (you or an ally)',kind:'buff',buff:'thornskin',dur:[120,0],val:[1.6,0.65],ally:1},
-    {id:'starfire',icon:'nova',name:'Starfire',short:'Starfr',lvl:9,mana:10,cast:2.5,cd:[8,5,0.25],range:80,col:'#bfd8ff',tgt:1,tag:'Slow big nuke',kind:'nuke',dmg:[18,6.6],beam:'#dfe8ff'}]},
+    {id:'starfire',icon:'starfire',name:'Starfire',short:'Starfr',lvl:9,mana:10,cast:2.5,cd:[8,5,0.25],range:80,col:'#bfd8ff',tgt:1,tag:'Slow big nuke',kind:'nuke',dmg:[18,6.6],beam:'#dfe8ff'}]},
   warrior:{name:'Warrior',role:'Tank',solo:'Hard',blurb:'Hardest class to kill. No mana, skills on cooldowns; best with a group.',sprite:'warrior',hp:[60,16],mana:null,ac:12,regen:1.5,holdLine:0.2,holdMax:3,lastStand:{dr:0.75,dur:5},desc:'Armored tank. No mana; skills on cooldowns. Hold the Line: takes 20% less damage for each mob on you (up to 3). Last Stand: once a fight, a killing blow leaves you at 1 HP and you can\'t die for 5s (damage cut by 75%). Hardest class to kill.',
     loadout:['strike','bandage','bash','ham','wtaunt','stance','cleave','throw'],abilities:[
     {id:'strike',icon:'sword',name:'Strike',short:'Strike',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#cfd6e0',tgt:1,tag:'Melee',kind:'nuke',dmg:[7,3],melee:1},
@@ -43,7 +43,7 @@ const CLASSES={
     {id:'stance',icon:'shield',name:'Defensive Stance',short:'Stance',lvl:7,mana:0,cast:0,cd:[45,30,1.5],col:'#c9a227',tgt:0,tag:'Defense',kind:'buff',buff:'stance',dur:[10,0.5]},
     {id:'cleave',icon:'arc',name:'Cleave',short:'Cleave',lvl:9,mana:0,cast:0,cd:[10,6,0.5],col:'#ffb37a',tgt:0,tag:'Area',kind:'cleave',dmg:[6,2.5],radius:24,melee:1},
     // B2 kit (owner, Dec 6): pull a mob off an ally. The Paladin's taunt kind (threat set above everyone else's, plus 40).
-    {id:'wtaunt',icon:'taunt',name:'Taunt',short:'Taunt',lvl:11,mana:0,cast:0,cd:[8,6,0.2],range:40,col:'#ffb37a',tgt:1,tag:'Taunt',kind:'taunt',melee:1}]},
+    {id:'wtaunt',icon:'shout',name:'Taunt',short:'Taunt',lvl:11,mana:0,cast:0,cd:[8,6,0.2],range:40,col:'#ffb37a',tgt:1,tag:'Taunt',kind:'taunt',melee:1}]},
   rogue:{name:'Rogue',role:'Melee',solo:'Hard',blurb:'Huge Backstab from Hide, Evade to drop aggro. No heal: best with a tank.',sprite:'rogue',hp:[50,15],mana:null,ac:8,regen:1.2,dodge:0.25,desc:'Sneaky melee damage. Open from Hide with a huge Backstab, hit hard from behind, Evade to drop aggro. Dodges a quarter of melee hits, but has no heal: best with a tank.',
     loadout:['stab','backstab','hide','gouge','evade','rend','knife','sprint'],abilities:[
     {id:'stab',icon:'dagger',name:'Stab',short:'Stab',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#d8dde6',tgt:1,tag:'Melee',kind:'nuke',dmg:[3.5,1.4],hits:2,beat:[0.06,0.48],melee:1,swap2:1}, // two real hits at half damage each, same total (owner OK'd the v0.237 double stab, Nov 29); each rolls its own damage and crit; beat = seconds from the press to each dagger's landing, the jab and down-stab frames of poseHits('rogue','dbl') (owner, v0.241: numbers land exactly on the frames)
@@ -62,12 +62,12 @@ const CLASSES={
     {id:'dread',icon:'ghost',name:'Dread',short:'Dread',lvl:7,mana:8,cast:0,cd:[20,12,0.8],range:80,col:'#6a4fa3',tgt:1,tag:'Fear',kind:'fear',dur:[6,0.3]},
     // Grave Shroud (owner, Dec 11): the Necro's weaker, pet-flavoured Feign Death. shroud: seconds he lies there while every
     // mob on him turns to his pet; they don't forget him and come back with their old hate when it ends (js/combat.js shroudStart).
-    {id:'shroud',icon:'tomb',name:'Grave Shroud',short:'Shroud',lvl:9,mana:5,cast:0,cd:[60,35,2.5],col:'#8fa384',tgt:0,tag:'Pet tank',kind:'feign',shroud:8},
+    {id:'shroud',icon:'shroud',name:'Grave Shroud',short:'Shroud',lvl:9,mana:5,cast:0,cd:[60,35,2.5],col:'#8fa384',tgt:0,tag:'Pet tank',kind:'feign',shroud:8},
     {id:'mendb',icon:'bonemend',name:'Mend Bones',short:'MendB',lvl:5,mana:10,cast:1,cd:[10,6,0.4],col:'#e8e2cf',tgt:0,tag:'Pet heal',kind:'petheal',heal:[20,8]},
     // B2 kit (owner, Dec 6). Clinging Darkness: a snare that also ticks (dot: damage per tick, grows from level 0 like
     // Plague's; lasts as long as the snare). Weaker than Plague as a DoT, but it keeps a loose mob off you.
     // Bone Shield: soakHits hits each have up to soakEach taken off before they reach you (then the bones are gone).
-    {id:'cdark',icon:'ghost',name:'Clinging Darkness',short:'Cling',lvl:8,mana:9,cast:0,cd:[12,8,0.4],range:80,col:'#6a5aa8',tgt:1,tag:'Snare + DoT',kind:'snare',dur:[18,0.5],dot:[2.5,1.2]},
+    {id:'cdark',icon:'cling',name:'Clinging Darkness',short:'Cling',lvl:8,mana:9,cast:0,cd:[12,8,0.4],range:80,col:'#6a5aa8',tgt:1,tag:'Snare + DoT',kind:'snare',dur:[18,0.5],dot:[2.5,1.2]},
     {id:'bones',icon:'skull',name:'Bone Shield',short:'BoneSh',lvl:11,mana:10,cast:0,cd:[20,12,0.6],col:'#e8e2cf',tgt:0,tag:'Soaks the next 3 hits',kind:'buff',buff:'bones',dur:[30,0],soakHits:3,soakEach:[10,3]}]},
   // ---- Batch 1 (v0.17). New ability fields: undead (x damage vs undead), undeadOnly, holy (share of a heal that burns
   // nearby undead), hpCost (share of your max health), chill, shatter, aslow (slows attacks too), full (full heal),
@@ -115,7 +115,7 @@ const CLASSES={
     // Blood Draw (owner, Dec 11; replaces Feign Death): his "oh no" button. An area drain: hurts every mob around him and heals
     // him a share of his max health, more with more mobs (drain:[first mob, each extra mob, cap], here 30% / +15% / 60% at 3+).
     // 22 mana is ~46% of his bar at level 9 (~42% at 15) and a 90s cooldown, so it's one save per hard pull, not a sustain tool.
-    {id:'bdraw',icon:'tap',name:'Blood Draw',short:'BDraw',lvl:9,mana:22,cast:0,cd:[90,60,2],col:'#7a0f1c',tgt:0,tag:'Area drain heal',kind:'cleave',dmg:[5,2],drain:[0.3,0.15,0.6],radius:28},
+    {id:'bdraw',icon:'blooddraw',name:'Blood Draw',short:'BDraw',lvl:9,mana:22,cast:0,cd:[90,60,2],col:'#7a0f1c',tgt:0,tag:'Area drain heal',kind:'cleave',dmg:[5,2],drain:[0.3,0.15,0.6],radius:28},
     {id:'harm',icon:'hand',name:'Harm Touch',short:'Harm',lvl:11,mana:0,cast:0,cd:[90,60,2],range:30,col:'#a3252f',tgt:1,tag:'Big hit',kind:'nuke',dmg:[40,14],hpCost:0.2,beam:'#a3252f'}]},
   // Wizard (v0.225, balance): Frost Bolt 6 -> 5 mana and Mana Shield soaks 2 damage per mana point (soak:2; was 1). Why: a
   // naked level-15 Wizard never beat Malrec. Its long boss fights run on in-fight regen (~4 mana/s), and Frost Bolt at 15 mana
@@ -141,7 +141,7 @@ const CLASSES={
     {id:'mshield',icon:'aura',name:'Mana Shield',short:'Shield',lvl:9,mana:10,cast:0,cd:[24,15,0.6],col:'#7dbbff',tgt:0,tag:'Absorb',kind:'buff',buff:'mshield',dur:[12,0.6],soak:2.5},
     // Flame Wall (owner, Dec 7: replaces Gate, which went to the backlog): fire laid on the ground that burns whatever walks
     // through it while you kite (Freeze, Blink). Different job from Frost Nova (an instant burst round you that stops mobs).
-    {id:'fwall',icon:'flame',name:'Flame Wall',short:'FWall',lvl:11,mana:18,cast:0,cd:[24,16,0.8],range:80,col:'#ff7a2a',tgt:1,tag:'Fire on the ground',kind:'ground',all:1,radius:26,dur:[8,0],tick:1,dmg:[5,2],msg:'A wall of flame roars up from the ground.'}]},
+    {id:'fwall',icon:'flamewall',name:'Flame Wall',short:'FWall',lvl:11,mana:18,cast:0,cd:[24,16,0.8],range:80,col:'#ff7a2a',tgt:1,tag:'Fire on the ground',kind:'ground',all:1,radius:26,dur:[8,0],tick:1,dmg:[5,2],msg:'A wall of flame roars up from the ground.'}]},
   // ---- Batch 2 (v0.18). New kinds: song (Bard: toggles on/off, pulses every 3s, two at once), crescendo, slow (attack slow only),
   // mark, trap, detonate, petbuff, canni (health for mana). New fields: dash, hits, knock, petHeal, shot, back (Disengage),
   // split (Monk's Feign Death), all/totem/tick (ground circles that hit any mob), val (a buff's strength, e.g. Flame Shield),

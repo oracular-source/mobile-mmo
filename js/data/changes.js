@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'New spell icons: Starfire (Druid), Flame Wall (Wizard), Taunt (Warrior, a war horn), Clinging Darkness and Grave Shroud (Necromancer) and Blood Draw (Shadow Knight) each have their own picture now.',
     'You no longer walk on top of roofs: step behind a house, the stable, the forge, the wizard tower, the bell tower, the mausoleums or the graveyard shack and the building fades so you can see yourself, the same as walking behind a tree.',
     'Sound: drips in the Rat Tunnel (Old Gnawbone\'s den too) and in Dungeon 1\'s flood now play right as each drop you see lands; Dungeon 1\'s flood now has drops and ripples too.',
     'Sound: campfires throw up sparks with a loud crackle, you splash when you step into water, deer hooves land on each bound, the wizard\'s horses clop as they walk, frogs splash in, and the Skeleton King\'s head clacks as he pulls it off.',
