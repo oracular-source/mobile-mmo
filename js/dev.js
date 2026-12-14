@@ -30,6 +30,10 @@ function devAct(a){
   else if(a==='horsereset'){horseOff('quiet');horse.own=0;saveHorse();mountBtnSync();log('Dev: you no longer own a horse.','#ff8a80')}
   else if(a==='copper5k'){inv.copper+=5000;saveInv();log('Dev: +5000 copper.','#ff8a80')}
   else if(a==='copper'){inv.copper+=500;saveInv();log('Dev: +500 copper.','#ff8a80')}
+  // Give item by name (PT3.1, owner Dec 13): restore a lost drop. Exact id or name first, then the first partial name match.
+  else if(a==='give'){const q=(($('devgive')||{}).value||'').trim().toLowerCase();const ids=Object.keys(ITEMS);
+    const id=q&&(ids.find(k=>k.toLowerCase()===q||ITEMS[k].name.toLowerCase()===q)||ids.find(k=>ITEMS[k].name.toLowerCase().indexOf(q)>=0));
+    if(id){giveItem(id,1,0,0,true);saveInv();log('Dev: gave '+ITEMS[id].name+'.','#ff8a80')}else log('Dev: no item matches "'+q+'".','#ff8a80')}
   else if(a==='orbs'){giveItem('orb1',5);saveInv();log('Dev: +5 Enchant Orbs.','#ff8a80')}
   else if(a==='gate'){if(zoneId!=='over')enterZone('over');player.x=3.5*T;player.y=15*T+8;if(pet){pet.x=player.x;pet.y=player.y}}
   else if(a==='door'){if(zoneId!=='over')enterZone('over');player.x=DOOR.x;player.y=DOOR.y+26;player.onTile=tileAt(player.x,player.y);if(pet){pet.x=player.x;pet.y=player.y}}
@@ -83,7 +87,7 @@ function renderDev(){
   const g=(...btns)=>'<div class="dgrid">'+btns.join('')+'</div>';
   $('devbox').innerHTML=
     sec('char','Character',g(b('lvldn','Level −'),b('lvlup','Level +'),b('heal','Full heal'),b('cds','Reset cooldowns'),b('god','God mode'),b('mount','Mount'),b('kill','Kill target'),b('die','Die here (soul test)'),b('soultip','Soul tip again')))+
-    sec('loot','Loot',g(b('white','White'),b('gear','Green'),b('rare','Blue'),b('pink','Pink'),b('boss','Skeleton King item'),b('wpns','All my weapons'),b('copper','+500 copper'),b('orbs','+5 orbs')))+
+    sec('loot','Loot',g(b('white','White'),b('gear','Green'),b('rare','Blue'),b('pink','Pink'),b('boss','Skeleton King item'),b('wpns','All my weapons'),b('copper','+500 copper'),b('orbs','+5 orbs')))+'<div class="dgrid"><input id="devgive" placeholder="Item name or id" style="grid-column:span 2">'+b('give','Give item')+'</div>'+
     sec('tp','Teleport',g(b('town','Town 1'),b('cross','Crossroads'),b('tunnel','Rat tunnel'),b('den','Gnawbone den'),b('gy','Graveyard'),b('crypt','Crypt'),b('wolf','Wolfwood'),b('chapel','Chapel'),b('d1','Dungeon 1'),b('prior','Drowned Prior'),b('bell','Bellringer'),b('malrec','Malrec')))+
     // Old Zone (owner, Nov 27): the first build (Gate Road, guards, the first crypt), kept only to compare then and now.
     // Frozen: not part of the game, nobody works on it.

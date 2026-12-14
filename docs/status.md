@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.387** (Dec 13, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.389** (Dec 13, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -13,13 +13,14 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
-| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | **v0.386 Fireball quicker cast (FB1)**: 2 s cast, 16 mana, ~60% more damage; Pyroblast is the long hit at L14. **Waiting on owner:** test Fireball, the feigns + B2, 2-player test, timed climb. **Next:** PT3 duo playthrough list top to bottom (bags-full loot loss, group regen bug, group difficulty, Necro retune...), then MP1. |
+| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | **v0.389 PT3 items 1–2:** loot never lost to full bags (waits, then drops in; DEV Give item), group mid-fight regen fixed. v0.386 Fireball quicker cast. **Waiting on owner:** test both; a duo run to re-judge group difficulty. **Next:** PT3 item 3 group difficulty (monster damage per extra player), 4 Necro retune, 5 named +50% HP, then 6–16, then MP1. |
 | **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | v0.382 wolves in 8 directions in the game. **W5 round 1 drafted (Dec 13, 5 helpers):** boar, small rats, big rats + Gnawbone, beetles + Ironshell in 8 directions with attacks; Old Scar's rend per direction; wolf teeth fixed. 25 clips on the Art lane showcase. **Waiting on owner:** notes, then the next round or into the game. |
 | **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | **v0.373 idle motion in the game** (card 3) for 8 monsters: Old Gnawbone (bone out of his mouth everywhere), tunnel rat, Pale Rat, Ironshell, Bellringer, Drowned Prior, Skeleton King head pop, Weeping Bride. **Waiting on owner:** Prior lantern swing draft + boar round 6 draft. **Next:** NM1 home-screen icon + Oren's Heart name, then pet spacing, crypt bats. |
 | **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | **Ambience in the game** (Dec 13, 2 helpers): sounds placed on the map (creek, fires, forge, trees, water), critters react with sounds, a dog by the smith, Ambience slider. **Waiting on owner:** phone run-through. **Then:** a cue for every monster/boss move. |
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Dec 13:** player changelog on the start screen ("What's new", every chat adds a line per game change, rule in CLAUDE.md); PT3 item 17 settled (8 buttons stay, ground-click parked). **Desk next:** modern UI research, progression plan (incl. tanking/subclasses), Zone 1 finish line, Dungeon 1 route review. **Waiting on the owner:** coworker's notes, Elijah playtest date. |
 
 ## Last shipped (Nov 28–30)
+- v0.389 Code: loot never lost to full bags (waits for a free square; DEV Give item by name); group mid-fight regen fixed
 - Art 2 Dec 13: drafts: Drowned Prior slow floating lantern swing, boar ear wiggle + small dip (no game change)
 - v0.386 Code: Fireball 2 s cast, 16 mana, ~60% more damage; Pyroblast is the long double-strength hit at 14, Living Bomb scaled to match
 - Desk Dec 13 (owner asked): "What's new" changelog on the start screen (last 4 update days, plain player words)

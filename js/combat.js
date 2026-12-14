@@ -554,7 +554,8 @@ function lootPillar(x,y,ids){const best=ids.map(id=>ITEMS[id]).filter(it=>it&&PI
 // Never pinks, never a kind you've starred, never during a sim. Worn and enchanted items never come through here.
 const autoBreaks=id=>{const it=ITEMS[id],need=LOOT.autoRar[it.rar];return !!(it.slot&&need&&wiz.orb&&wiz.auto>=need&&!wiz.keep[id]&&!simState.busy)};
 // keep: a pick the player made on purpose (Brother Malrec's chest) is never auto-broken.
-function giveItem(id,n,k,lv,keep){
+// strict: buying (and the wizard's gift) refuses when bags are full; everything else (loot, picks, chests) waits in inv.over.
+function giveItem(id,n,k,lv,keep,strict){
   const it=ITEMS[id];n=n||1;
   if(id==='dust'){inv.dust+=n;return true} // dust is a counter now (save v8), never a bag square
   if(!keep&&autoBreaks(id)){
@@ -563,7 +564,11 @@ function giveItem(id,n,k,lv,keep){
     log('Your orb breaks the '+it.name+' into '+d+' dust.',RAR.orb,'loot');floatText(player.x,player.y-30-(k||0)*8,'+'+d+' dust',RAR.orb);return true}
   let i=it.stack?inv.bags.findIndex(b=>b&&b.id===id):-1;
   if(i>=0)inv.bags[i].n+=n;
-  else{i=inv.bags.indexOf(null);if(i<0){sfx('nope');log('Your bags are full. The '+it.name+' is left behind.','#ff8a80');banner('Bags full',it.name+' left behind','#ff8a80');return false}inv.bags[i]={id:id,n:n};if(it.slot&&lv)inv.bags[i].l=lv}
+  else{i=inv.bags.indexOf(null);if(i<0){sfx('nope');
+    if(strict){log('Your bags are full.','#ff8a80');return false}
+    const o={id:id,n:n};if(it.slot&&lv)o.l=lv;inv.over.push(o);
+    const w=inv.over.length;log('Your bags are full. The '+it.name+' waits for a free square ('+w+' waiting).','#ff8a80');
+    banner('Bags full',w+' item'+(w>1?'s':'')+' waiting',RAR[it.rar]||'#ff8a80');floatText(player.x,player.y-30-(k||0)*8,it.name,RAR[it.rar]);return true}inv.bags[i]={id:id,n:n};if(it.slot&&lv)inv.bags[i].l=lv}
   if((zoneId==='dun'||(curArea()&&curArea().instance))&&it.rar!=='junk'&&it.rar!=='key')run.loot.push(it.name);
   // Collection log: remember the first time each named or rare item reaches your bags (never during a sim, which borrows your character).
   if((it.rar==='named'||it.rar==='rare')&&!lootMem.got[id]&&!simState.busy){lootMem.got[id]=1;saveLoot();log('Journal: '+it.name+' added to your collection.','#ff9de2')}
@@ -574,6 +579,12 @@ function giveItem(id,n,k,lv,keep){
   floatText(player.x,player.y-30-(k||0)*8,it.name,RAR[it.rar]);
   return true;
 }
+
+// Move waiting loot into free bag squares (called on every inventory save). Same path as a fresh pickup, minus auto-disenchant
+// (it already passed that check when it dropped).
+function drainOver(){while(inv.over.length){const o=inv.over[0],it=ITEMS[o.id];
+  const st=it.stack&&inv.bags.findIndex(b=>b&&b.id===o.id)>=0;if(!st&&inv.bags.indexOf(null)<0)break;
+  inv.over.shift();giveItem(o.id,o.n,0,o.l,true)}}
 
 /* ---------- Grave Shroud (the Necromancer's feign, owner Dec 11) ---------- */
 // Weaker than a true Feign Death on purpose: he lies down for a fixed time and every mob fighting him turns on his pet,

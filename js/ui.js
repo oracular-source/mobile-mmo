@@ -573,7 +573,7 @@ function renderChar(){
     if(orbs||dust||fire||wiz.orb)h+='<div class="bhead"><span style="color:'+RAR.orb+';white-space:nowrap">Orbs '+orbs+' · Dust '+dust+'/'+LOOT.dustPerOrb+'</span>'+(ench?'':'<span class="q">enchant at the gem cutter</span>')+'</div>';
     if(fire||dust>=LOOT.dustPerOrb)h+='<div class="orbrow">'+(dust>=LOOT.dustPerOrb?'<button data-act="makeorb" class="sellall">Make orb · '+LOOT.dustPerOrb+' dust</button>':'')+(canBuyOrb()?'<button data-act="buyorb" class="sellall">Buy orb · '+LOOT.orbPrice+' copper</button>':'')+'</div>';
     const used=inv.bags.filter(Boolean).length;
-    h+='<div class="bhead"><span>Bags '+used+'/'+inv.bags.length+'</span>'+(near?'<span class="q">Marrow is buying</span>':'')+'</div>'; // v0.60: no sell note where there's no merchant
+    h+='<div class="bhead"><span>Bags '+used+'/'+inv.bags.length+'</span>'+(inv.over.length?'<span class="q" style="color:#ff8a80">'+inv.over.length+' waiting: free a square</span>':'')+(near?'<span class="q">Marrow is buying</span>':'')+'</div>'; // v0.60: no sell note where there's no merchant
     if(near)h+='<button data-act="selljunk" class="sellall">Sell all junk</button>';
     h+='<div class="bag8">';
     inv.bags.forEach((b,i)=>{const it=b&&ITEMS[b.id],sel=charSel&&charSel.bag===i;
@@ -637,12 +637,12 @@ const dustFor=b=>(LOOT.dust[ITEMS[b.id].rar]||1)+Math.floor((b.e||0)*LOOT.dustPe
 function addDust(n){inv.dust+=n;return true} // a counter since save v8: never needs a bag square
 // Make orb (Wizard's Orb, owner Nov 29): 40 dust into an orb anywhere, no longer only at the gem cutter.
 function makeOrb(){if(inv.dust<LOOT.dustPerOrb){log('You need '+LOOT.dustPerOrb+' dust.','#ff8a80');return}
-  if(!giveItem('orb1',1))return;sfx('loot_orb');inv.dust-=LOOT.dustPerOrb;burst(player.x,player.y-10,RAR.orb,12,true);saveInv()}
+  if(!giveItem('orb1',1,0,0,false,true))return;sfx('loot_orb');inv.dust-=LOOT.dustPerOrb;burst(player.x,player.y-10,RAR.orb,12,true);saveInv()}
 // The wizard's first talk (owner, Nov 29): one Enchant Orb and the Wizard's Orb, and off to the gem cutter. Older characters
 // get the same the next time they talk to him. Bags full: the Wizard's Orb still comes; the Enchant Orb waits for the next talk.
 function wizardGift(n){const first=!wiz.orb;wiz.orb=1;
   if(first){banner("Wizard's Orb",'Tap the orb at the top to open it',RAR.orb);log("The wizard gives you the Wizard's Orb. Tap the orb at the top of the screen to open it.",RAR.orb,'main')} // first, so its banner leads
-  if(giveItem('orb1',1)){sfx('loot_orb');wiz.gift=1;say(n,first?"Take my orb: it will call you when I need you. And this Enchant Orb: show it to the gem cutter.":"Here's that Enchant Orb. The gem cutter will show you what to do.",true)}
+  if(giveItem('orb1',1,0,0,false,true)){sfx('loot_orb');wiz.gift=1;say(n,first?"Take my orb: it will call you when I need you. And this Enchant Orb: show it to the gem cutter.":"Here's that Enchant Orb. The gem cutter will show you what to do.",true)}
   else say(n,"Take my orb: it will call you when I need you. Make room in your bags and I'll give you something else.",true);
   saveWiz();saveInv()}
 // A Journal item card: the same lines as a bag item's card (name, slot, rarity, stats, its pink trick), read-only. Gear takes
@@ -712,7 +712,7 @@ $('cbox').addEventListener('click',e=>{
   else if(act==='star'){const id=el.dataset.id;if(!ITEMS[id])return;if(wiz.keep[id])delete wiz.keep[id];else wiz.keep[id]=1;saveWiz();
     log(wiz.keep[id]?'★ Starred: every '+ITEMS[id].name+' is kept.':ITEMS[id].name+' unstarred.','#ffd27a')}
   else if(act==='buyorb'){if(!canBuyOrb())log('Buy orbs from the gem cutter or Marrow in Town 1.','#9aa');else if(inv.copper<LOOT.orbPrice)log('An orb costs '+LOOT.orbPrice+' copper; you have '+inv.copper+'.','#ff8a80');
-    else if(giveItem('orb1',1)){sfx('coins');inv.copper-=LOOT.orbPrice;log('You buy an Enchant Orb for '+LOOT.orbPrice+' copper.','#c9a227','loot')}}
+    else if(giveItem('orb1',1,0,0,false,true)){sfx('coins');inv.copper-=LOOT.orbPrice;log('You buy an Enchant Orb for '+LOOT.orbPrice+' copper.','#c9a227','loot')}}
   else if(act==='sell'&&bi!==null&&!(ITEMS[inv.bags[bi].id].slot&&wiz.keep[inv.bags[bi].id])){const b=inv.bags[bi],it=ITEMS[b.id],c=it.value*b.n;inv.copper+=c;if(c>0)sfx('coins');inv.bags[bi]=null;charSel=null;log('Marrow pays you '+c+' copper for the '+it.name+(b.n>1?' ×'+b.n:'')+'.','#c9a227')}
   else if(act==='selljunk'){let c=0;inv.bags.forEach((b,i)=>{if(b&&ITEMS[b.id].rar==='junk'){c+=ITEMS[b.id].value*b.n;inv.bags[i]=null}});charSel=null;
     log(c?'Marrow pays you '+c+' copper for your junk.':'You have no junk to sell.','#c9a227','loot');inv.copper+=c;if(c>0)sfx('coins')}

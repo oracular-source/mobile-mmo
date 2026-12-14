@@ -3,6 +3,8 @@
 // Keep about the last 6 update days; older days drop off the bottom.
 const CHANGES=[
   {date:'Dec 13',items:[
+    'Loot is never lost to full bags any more: it waits (your bags show how many) and drops in as soon as you free a square.',
+    'Groups: hitting a monster that is on a teammate now counts as being in a fight, so no more out-of-fight health and mana regen mid-fight.',
     'Wizard: Fireball casts faster (2 seconds), costs less mana and hits about 60% harder.',
     'Wizard: Pyroblast (level 14 choice) is now the slow, stand-still fire hit that does about double a Fireball. Living Bomb hits harder to match.',
     'Wolves now walk in 8 directions and bite from the front, back or side, depending on where you stand.',
