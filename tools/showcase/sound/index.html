@@ -31,8 +31,45 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(max-width:600px){.pair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
+<div class="band" id="chant">
+<p class="tag">Sound chat · demon chant, round 1 + your orb and moth notes · Dec 14 evening</p>
+<p><b>Your notes (15:52), done in the game:</b> splash locked in. The wizard's orb no longer hums non-stop: it swells up slowly, holds a moment, fades, then goes quiet for about 3 seconds, every time a little different, and it's half as loud again. Moths half as loud. Both stay on the whisper level (only heard right beside them).</p>
+<div class="board" id="orbmoth"><button class="big" id="orb2">Orb hum, new<small>tap to start / stop · as if you stand 1 tile away</small></button><button class="big" data-snd="crit_buzz" id="moth2">One moth buzz, new level<small>as if you stand 1 tile away</small></button></div>
+<h1>The demon's chant</h1>
+<p>The sound of the watching demon, for the moment the eye leaves Malrec and rises. Louder than the room so it lands as a moment, and it can come back with every new piece of the demon in later dungeons. <b>Four takes, same clip, only the chant plays</b> (it starts as the eye begins to rise). Not in the game yet: pick one.</p>
+<div class="clips">
+<figure class="clip"><video src="docs/media/clips/v0.452-snd-eye-a.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>A · Choir of the deep</b> a low wordless choir on "ah" swelling up with the eye, a faint glassy clash high above so it never sounds settled. <a href="docs/media/clips/v0.452-snd-eye.mp4" style="color:var(--amb)">With the room</a></figcaption></figure>
+<figure class="clip"><video src="docs/media/clips/v0.452-snd-eye-b.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>B · Three-word chant</b> three sung notes stepping down ("oh, oh, oh"), then one long low note: the demon answering. The most like a ritual.</figcaption></figure>
+<figure class="clip"><video src="docs/media/clips/v0.452-snd-eye-c.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>C · Whispered rite</b> many voices muttering under their breath over a low growl. Less singing, more "something is praying in the dark".</figcaption></figure>
+<figure class="clip"><video src="docs/media/clips/v0.452-snd-eye-d.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>D · Wail into the deep</b> a high cry sliding down into the low choir. The most dramatic, a "what is that?" moment.</figcaption></figure>
+</div>
+<p class="note">Just the sound (full volume, no distance):</p>
+<div class="board" id="chantbtn"></div>
+<div class="ask"><b>Questions</b><ol>
+<li>Orb hum: does coming and going feel better? Quiet enough now?</li>
+<li>Moths: quiet enough now?</li>
+<li>Demon chant: A, B, C or D? Or mix two (e.g. B's three notes into D's wail)?</li>
+<li>Loudness of the chant: right for a big moment, or too much / too little over the fight?</li>
+<li>Should the same chant come back (changed a little) with each new piece of the demon in later dungeons, or does each piece get its own?</li>
+</ol></div>
+</div>
+<script>
+{const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const ready=async()=>{for(let i=0;i<100&&(typeof ambPlay!=='function'||typeof CHANT_TAKES==='undefined');i++)await wait(50);audioWake();for(let i=0;i<10&&actx.state!=='running';i++)await wait(50)};
+ const fall=(d,R)=>{const r=R.ref,inv=r/(r+R.roll*(Math.max(d,r)-r)),q=d/R.range;return d>=R.range?0:Math.min(inv,1-q*q)};
+ const init=()=>{if(typeof CHANT_TAKES==='undefined'||typeof AMB_REACH==='undefined')return setTimeout(init,100);
+  const box=document.getElementById('chantbtn');
+  for(const k in CHANT_TAKES){AMB_SOUNDS[k]=CHANT_TAKES[k];const b=document.createElement('button');b.innerHTML=CHANT_LABEL[k][0]+'<small>'+CHANT_LABEL[k][1]+'</small>';
+   b.onclick=async()=>{await ready();b.classList.add('on');ambPlay(actx,anoise,arev,ambBus(),k,actx.currentTime+0.02,SFX_BASE*0.8,0,0,1);setTimeout(()=>b.classList.remove('on'),4000)};box.appendChild(b)}
+  const k1=fall(1,AMB_REACH.whisper);
+  document.getElementById('moth2').onclick=async e=>{const b=e.currentTarget;await ready();b.classList.add('on');ambPlay(actx,anoise,arev,ambBus(),'crit_buzz',actx.currentTime+0.02,SFX_BASE*AMB_LEVEL*k1*MOTHS.vol[1],0,1/AMB_REACH.whisper.range,1);setTimeout(()=>b.classList.remove('on'),1400)};
+  let hum=null;document.getElementById('orb2').onclick=async e=>{const b=e.currentTarget;await ready();
+   if(hum){ambBedStop(hum,actx.currentTime);hum=null;b.classList.remove('on');return}
+   const g=actx.createGain();g.gain.value=k1;g.connect(ambBus());const t0=actx.currentTime+0.05;hum=ambBedBuild(actx,anoise,AMB_BEDS.bed_orbhum,g,t0,SFX_BASE*AMB_LEVEL,0.6);hum.pt=t0;ambBedDrift(hum,t0,t0+300);b.classList.add('on')}};
+ init()}
+</script>
 <div class="band" id="reach">
-<p class="tag">Sound chat · how far sounds carry · Dec 14 afternoon · <b>in the game now (v0.450)</b></p>
+<p class="tag">Sound chat · how far sounds carry · Dec 14 afternoon · <b>in the game now</b> · answered 15:52</p>
 <p><b>Your notes (15:38), done:</b> splash wetter and softer (a mix of the two B takes, no drum snap, bubbles back), orb hum half as loud (it comes from the orb he stands by), campfires moved to <b>close</b>, moths a faint steady buzz. New splash clip below.</p>
 <h1>Five reach levels</h1>
 <p>Your idea, made into a system: every sound in the world belongs to one of five levels by how big it is, so a moth or the wizard's orb is only heard right beside it and a bell carries across the graveyard. <b>Drag the distance, then tap a sound</b> to hear it from that far away (it also gets duller as it gets farther, like in the game). One tile is about your character's width.</p>
@@ -679,7 +716,7 @@ var ITEMS={o:{rar:'orb'},k:{rar:'key'},w:{rar:'rare',slot:'weapon'}};var cur='of
   const load=(a,b)=>new Promise(r=>{const s=document.createElement('script');s.src=a;s.onload=r;s.onerror=()=>{const t=document.createElement('script');t.src=b;t.onload=r;document.body.appendChild(t)};document.body.appendChild(s)});
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const ok=new Promise(r=>{const f=()=>typeof audioWake==='function'?r():setTimeout(f,50);f()})
-    .then(()=>load('js/data/ambience.js','../../../js/data/ambience.js')).then(()=>load('js/ambience.js','../../../js/ambience.js'));
+    .then(()=>load('js/data/ambience.js','../../../js/data/ambience.js')).then(()=>load('js/ambience.js','../../../js/ambience.js')).then(()=>load('js/data/chant_takes.js','../../../js/data/chant_takes.js'));
   const AREAS=[['town1','Town 1','cozy square at dusk, the campfire, the forge'],['crossroads','Crossroads','open road hub: wind, birds, the signpost'],
     ['rat_tunnel','Rat Tunnel','damp earth burrows'],['graveyard','Sunken Graveyard','moonlit, wet, sunken graves'],['crypt','Crypt','stone halls under the graveyard'],
     ['wolfwood','Wolfwood','old forest going sick, tall firs'],['chapel','Ruined Chapel','the cult-held monastery grounds'],

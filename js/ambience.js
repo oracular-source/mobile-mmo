@@ -25,17 +25,22 @@ function ambDrift(p,lo,hi,step,t0,t1,from){let t=t0,v=from!=null?from:lo+(hi-lo)
 // Build a bed (or a zone loop) into `out` from t0. Layer fields: wave ('noise' or an oscillator type), f0 (Hz, tones),
 // detune, hp/bp/lp, q, vol, gust [lo, hi, step s] (level drifts between lo and hi times vol), sweep [lo Hz, hi Hz, step s]
 // (the band/low-pass filter drifts), trem [rate, depth] (a steady flutter). The drift is scheduled ahead by ambBedDrift.
+// pulse {on:[lo,hi] s, off:[lo,hi] s, rise, fall} (owner, Dec 14 15:52, the wizard's orb): a hum that is never constant.
+// It swells up slowly, holds a moment, fades, then rests in silence, each length a little different every time.
 function ambBedBuild(ctx,nb,bed,out,t0,vol,fadeIn){const bus=ctx.createGain();bus.gain.setValueAtTime(0.0001,t0);bus.gain.exponentialRampToValueAtTime(1,t0+(fadeIn||2));bus.connect(out);
-  const parts=[];
+  const parts=[];let sink=bus,pg=null;if(bed.pulse){pg=ctx.createGain();pg.gain.setValueAtTime(0.0001,t0);pg.connect(bus);sink=pg}
   bed.layers.forEach(L=>{let s;if(L.wave==='noise'){s=ctx.createBufferSource();s.buffer=nb;s.loop=true;s.start(t0,Math.random()*0.9)}
     else{s=ctx.createOscillator();s.type=L.wave;s.frequency.value=L.f0;if(L.detune)s.detune.value=L.detune;s.start(t0)}
     let node=s,sw=null;const filt=(type,f,q)=>{const b=ctx.createBiquadFilter();b.type=type;b.frequency.value=f;if(q)b.Q.value=q;node.connect(b);node=b;return b};
     if(L.hp)filt('highpass',L.hp);if(L.bp)sw=filt('bandpass',L.bp,L.q||1);if(L.lp){const b=filt('lowpass',L.lp,L.bp?0:L.q);if(!sw)sw=b}
     if(L.trem){const tg=ctx.createGain(),[r,dp]=L.trem;tg.gain.value=1-dp/2;const o=ctx.createOscillator();o.frequency.value=r;const og=ctx.createGain();og.gain.value=dp/2;o.connect(og);og.connect(tg.gain);o.start(t0);node.connect(tg);node=tg;parts.push({stop:t=>o.stop(t)})}
-    const g=ctx.createGain();g.gain.value=L.vol*vol;node.connect(g);g.connect(bus);
+    const g=ctx.createGain();g.gain.value=L.vol*vol;node.connect(g);g.connect(sink);
     parts.push({src:s,g:g,L:L,sw:sw,vol:L.vol*vol,gv:null,sv:null,stop:t=>s.stop(t)})});
-  return {bus:bus,parts:parts,until:t0}}
-function ambBedDrift(b,t0,t1){b.parts.forEach(P=>{const L=P.L;if(!L)return;
+  return {bus:bus,parts:parts,until:t0,pg:pg,P:bed.pulse,pt:pg?t0+ambRR(bed.pulse.off)*0.5:0}}
+function ambBedDrift(b,t0,t1){
+  if(b.pg){const P=b.P,g=b.pg.gain;while(b.pt<t1){const on=ambRR(P.on),t=b.pt;
+    g.setValueAtTime(0.0001,t);g.linearRampToValueAtTime(1,t+P.rise);g.setValueAtTime(1,t+Math.max(P.rise,on-P.fall));g.linearRampToValueAtTime(0.0001,t+on);
+    b.pt=t+on+ambRR(P.off)}}b.parts.forEach(P=>{const L=P.L;if(!L)return;
   if(L.gust)P.gv=ambDrift(P.g.gain,L.gust[0]*P.vol,L.gust[1]*P.vol,L.gust[2],t0,t1,P.gv);
   if(L.sweep&&P.sw)P.sv=ambDrift(P.sw.frequency,L.sweep[0],L.sweep[1],L.sweep[2],t0,t1,P.sv)});b.until=t1}
 function ambBedStop(b,t){if(!b)return;b.bus.gain.cancelScheduledValues(t);b.bus.gain.setValueAtTime(b.bus.gain.value,t);b.bus.gain.linearRampToValueAtTime(0,t+0.8);

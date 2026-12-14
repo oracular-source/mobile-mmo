@@ -29,14 +29,19 @@ SC={
   const I=MOB_IDLE_IMG[m.def.img],ph=((m.hx||0)*0.37+(m.hy||0)*0.61)%I.len;time+=((1.2-(time+ph)%I.len)+I.len*2)%I.len; // start just before the head comes off'''),
 'splash':('cross',90,(100,64),'''let best=null;for(let ty=2;ty<A.h-2&&!best;ty++)for(let tx=2;tx<A.w-2;tx++){if(A.rows[ty][tx]==='~'&&A.rows[ty][tx-1]==='~'&&A.rows[ty][tx-4]!=='~'&&!blocked(tx*T-56,ty*T+8)){best={x:tx*T,y:ty*T+8};break}}
   P.x=best.x-50;P.y=best.y;W.focus={x:best.x-14,y:best.y-6};W.step=i=>{if(i>=10&&i<60){P.x+=0.9;P.dir=1;P.moving=1}};'''),
+# The demon chant takes (Dec 14): the watching eye rises out of the robes in Malrec's room (no fight, just the eye); the
+# chant starts as it begins to rise. Played as a monster sound would be (Monsters slider at its default).
+'eye':('d2',165,(96,72),'''const m=G.mobs.find(o=>o.def.end);G.mobs.forEach(o=>o.dead=true);Object.assign(AMB_SOUNDS,CHANT_TAKES);P.x=m.x+40;P.y=m.y+30;W.focus={x:m.x+8,y:m.y-20};
+  W.step=i=>{if(i===8)finEyeStart(m.x,m.y);if(i===26)ambPlay(actx,anoise,arev,ambBus(),'chant_a',actx.currentTime,SFX_BASE*0.8/0.7,0.1,0,1)};'''),
 'orb':('town',75,(64,52),'''const e=A.folk.find(e=>e.folk==='wizard');AMB_FOLK.wizard[0].p=1;P.x=e.x+26;P.y=e.y+6;W.focus={x:e.x,y:e.y-14};'''),
 }
 # Owner (Dec 14 14:52): with every sound in the area mixed in he couldn't tell which one to judge. So each clip is also
 # rendered with ONLY its own sound(s) ("solo"), and the takes swap one sound for another on the same pictures.
 KEEP={'dendrip':['amb_rt_drip'],'dirt':['amb_rt_trickle','amb_rt_clod'],'flood':['amb_d1_drip'],'sparks':['spark_pop'],'deer':['crit_hoof','crit_brush','amb_ww_twig'],
-  'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle']}
+  'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle'],'eye':['chant_a']}
 TAKES={'flood':{'a':{'amb_d1_drip':'d1drip_a'},'b':{'amb_d1_drip':'d1drip_b'},'c':{'amb_d1_drip':'d1drip_c'}},
-  'splash':{'a':{'splash_in':'splash_a'},'b':{'splash_in':'splash_b'},'c':{'splash_in':'splash_c'}}}
+  'splash':{'a':{'splash_in':'splash_a'},'b':{'splash_in':'splash_b'},'c':{'splash_in':'splash_c'}},
+  'eye':{'a':{},'b':{'chant_a':'chant_b'},'c':{'chant_a':'chant_c'},'d':{'chant_a':'chant_d'}}}
 async def film(pg,scene):
   zone,n,box,setup=SC[scene]
   await pg.evaluate("z=>{__game.enterZone(z)}",zone);await pg.wait_for_timeout(1200)
@@ -82,6 +87,7 @@ async def main(scenes):
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.goto('file://'+ROOT+'/index.html?debug&film&level=20')
     await pg.wait_for_timeout(1500)
+    await pg.add_script_tag(path=ROOT+'/js/data/chant_takes.js') # showcase-only takes (not loaded by the game)
     try: await pg.click('text=Play',timeout=2000)
     except Exception: pass
     await pg.wait_for_timeout(1500)

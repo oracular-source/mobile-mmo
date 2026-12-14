@@ -54,6 +54,7 @@ def check_maps():
 # must be in index.html's script list unless it's on this list of files the game deliberately doesn't load.
 NOT_LOADED = {'js/data/sound_archive.js',  # retired sounds; only the Sound showcase loads it
               'js/data/spell_takes.js',    # spell-sound soundboard takes; only the Sound showcase loads them
+              'js/data/chant_takes.js',    # demon chant takes (Dec 14); only the Sound showcase and film_sound.py load them
               'js/data/item_icons.js'}     # item pictures (IC1, approved Dec 13); the UI pass build adds it to index.html
 
 

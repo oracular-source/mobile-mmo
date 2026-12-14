@@ -796,3 +796,11 @@ AMB_BEDS.bed_orbhum.layers.forEach(L=>L.vol*=0.5);
 AMB_TIER.amb_tw_crackle='close';AMB_TIER.spark_pop='close';
 // moths buzz steadily, like the fire but faint: long buzzes back to back so they overlap into one hum
 MOTHS.every=[0.8,1.4];MOTHS.vol=[0.6,1];
+
+// Owner's notes (Dec 14 15:52). Orb hum: "almost kind of annoying" constantly on, and still too loud right beside it. Now
+// it comes and goes: a slow swell (~1.2 s up), a short hold, a fade, about 3 s in all, then ~3 s of silence, every
+// length varied a little (pulse, see ambBedBuild). Another half as loud. Moths: still heard too much, half as loud.
+// Both stay on the whisper level.
+AMB_BEDS.bed_orbhum.pulse={on:[2.6,3.4],off:[2.5,4],rise:1.2,fall:1.1};
+AMB_BEDS.bed_orbhum.layers.forEach(L=>L.vol*=0.5);
+MOTHS.vol=[0.3,0.5];
