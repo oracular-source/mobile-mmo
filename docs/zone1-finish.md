@@ -28,7 +28,7 @@ Owner, Dec 13 (Desk): **everything moves into Zone 1, the love pass included.** 
 
 ## Phase D: the final walk (everyone)
 - Desk's Zone 1 polish audit: walk every area, screenshot, one page of rough spots.
-- Dungeon 1 route review with the owner, then more packs between the Drowned Prior and the Bellringer; Gnawbone's nest from any side; the crypt coffin candle.
+- Dungeon 1 route review with the owner (done Dec 14: the cistern, 3 drowned-dead packs on floor 2, Art 2 PT4(2)), then more packs between the Drowned Prior and the Bellringer; Gnawbone's nest from any side; the crypt coffin candle.
 - Owner: timed climb to Malrec, duo run, ambience run-through; Elijah's notes.
 - End-of-Zone-1 showcase.
 
