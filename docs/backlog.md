@@ -256,4 +256,4 @@ Value: H/M/L. Effort: S/M/L. Phase: when it fits.
 | **Damage breakdown (Dec 12):** a meter after a fight: damage per spell, per second, crits, the pet's share. After spell text is accurate. | M | M | idea |
 | **Modern UI pass (Dec 12):** keep the EverQuest feel, borrow comfort features from newer games (OSRS mobile, Albion, WoW, Diablo IV): gear comparisons, item cards, quest tracking, loot handling, hints. Desk researches first, owner picks. | H | M | Desk research next |
 | **Necro: pet AoE taunt / subclasses (Dec 12):** a skeleton that pulls adds off the tank; subclasses as the level 20/30 major choices (e.g. a "Bone Warden" whose pets sub-tank). Goes into the progression plan and the tanking/threat pass. | M | M | progression plan |
-
+| **The wizard's panel is overwhelming (owner's sister, Dec 13):** when the wizard's orb panel first popped up (quests, enchanting, the horse in one window) it felt like too much. Part of the modern UI pass: show a new player one thing at a time (the quest first, enchanting once they have an orb). Back burner, with the UI pass. | H | M | UI pass |
