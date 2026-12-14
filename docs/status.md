@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.398** (Dec 13, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.399** (Dec 13, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -13,13 +13,14 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
-| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | **v0.398 named +20% damage.** **v0.394 PT3 part 2:** named +50% HP, fewer paws, quest side-task marker, 26 spell-text fixes, whole-number bars, item level on gear, teammates on the map, teammate jump fixed. v0.389 loot never lost + group regen fix. **Waiting on owner:** a duo run (then items 3 group difficulty, 4 Necro, 6 mana, 7 loot rarity with Desk). **Next without him:** 10 teaching the systems, 15 pet keys rebindable, 16 bot-watch clips, then MP1. |
+| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | **v0.399 group difficulty** (+90% health, +30% damage per extra player, XP shares retuned). Earlier today: named +50% HP/+20% damage, PT3 fixes, loot never lost, Fireball. **Waiting on owner:** a duo run (judges groups; then 4 Necro retune, 6 mana, 7 loot rarity). **Next without him:** 15 pet keys rebindable, 16 bot-watch clips, MP1, PT1 leftovers (Pick next, pet tanking in multiplayer). |
 | **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | **Card 3 idle motion done (v0.396)** for 9 monsters (boar ears + tail, Prior even lantern swing last). Note for Art 1: W5's new boar side and Gnawbone side head will switch their idles off until redone on the new art. **Next (new chat):** NM1 home-screen icon + Oren's Heart, PT2 Gnawbone's nest from any side, PT4 crypt coffin candle + Dungeon 1 packs, then pet spacing, crypt bats. |
 | **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | v0.382 wolves in 8 directions in the game. **W5 round 3 drafted (Dec 13, 4 helpers, research first):** wolf side teeth row, boar NE/NW, big rats + Gnawbone, beetles + Ironshell on the Art lane showcase. Small rats, rend, boar (else) approved. **Waiting on owner:** round 3 notes, then into the game. |
 | **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | **Ambience round 2** (Dec 13 night, 2 helpers): all sound louder (+6 dB + limiter), new fire crackle, squeakier bats, fallen-bell nod, fish jumping in the chapel pond, dog redrawn; cuts per owner. **Waiting on owner:** listen on his phone. **Next:** Z1 step 4, starting with the demon's signature chant when the eye leaves Malrec. |
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Dec 13:** Zone 1 finish line written (`docs/zone1-finish.md`: everything incl. the love pass is Zone 1, phases A fix/tune → B first hour → C love pass → D final walk); TU1 wizard tutorial card; changelog page; group difficulty decided. **Desk next:** TU1 design with the owner, modern UI research, Zone 1 polish audit, Dungeon 1 route review, progression plan alongside. **Waiting on the owner:** TU1 questions, coworker's notes, Elijah's notes. |
 
 ## Last shipped (Nov 28–30)
+- v0.399 Code: group difficulty (+90% health, +30% damage per extra player; XP shares retuned)
 - v0.398 Code: named monsters hit 20% harder (on top of +50% health)
 - Desk Dec 13: Zone 1 finish line (everything into Zone 1, 4 phases; `docs/zone1-finish.md`) + TU1 wizard tutorial card; no game change
 - Art 1 Dec 13: 8-direction pass round 3 draft (wolf teeth, boar, big rats, Gnawbone, beetles; 4 helpers; no game change); rule: research pixel art after 2-3 failed passes (technique, not design)

@@ -136,9 +136,12 @@ const BOSS_ADDS={perPlayer:0};
 // count in a group). atkX: their swoop-bite comes this many times slower than a normal mob's swing (MOBX.atk), so a
 // cloud of them nips rather than mauls. A knob for the balance pass later.
 const KING_BATS={solo:3,atkX:1.4};
-const GROUP_SCALE={hp:0.8,armor:0,armorCap:0.75,dmg:0.1,dmgMax:5,extraFrom:3,extraEvery:3};
+// Dec 13 (owner, Desk): +90% health and +30% damage per extra player (was +80% / +10%): groups should be faster because
+// they pull more and use area spells, not because each monster melts. One monster in a duo dies in ~0.95x the solo time.
+const GROUP_SCALE={hp:0.9,armor:0,armorCap:0.75,dmg:0.3,dmgMax:5,extraFrom:3,extraEvery:3};
 // Group XP (v0.191, retuned v0.335 for the new scaling). Each player's share of a kill's solo XP, by players in the
 // fight's area (index = players). Aim: a player in a group levels a bit faster than alone (~1.2x with 2, ~1.3x with 4+).
 // Kills come (players / (1 + 0.8 per extra player)) times as fast as solo, so share = aim / that speed-up: 2 players
 // 1.2 / 1.11 = 1.08. Each mob is tougher, so a share a little over its solo XP is fair. Tune here.
-const GROUP_XP=[1,1,1.08,1.08,1.1,1.1,1.1,1.1,1.1];
+// Dec 13 retune for hp 0.9: speed-ups 2: 1.053, 3: 1.071, 4: 1.081, 5+: ~1.09, so shares 1.2/1.053, 1.25/1.071, 1.3/1.08...
+const GROUP_XP=[1,1,1.14,1.17,1.2,1.2,1.19,1.19,1.19];
