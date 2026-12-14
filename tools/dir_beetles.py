@@ -47,6 +47,15 @@ body's axis, and on a diagonal the whole head + jaws unit is turned as one so it
 axis (not two separately drawn jaws); (3) on a diagonal only the near eye shows, at the head's near side next to the
 near jaw's base. At this size the 45-deg jaws must be solid staircases with a gap of ground between the tips: 1-px
 checkered or pale-edged rings read as a 'grid' or a handle (tried and dropped).
+ROUND 4 (owner, Dec 13): "can't you just almost copy-paste the other diagonal": NE/NW head and jaws rebuilt from the
+SE's (which he likes): the head is the SE head flipped top to bottom (flip_front), relit from the top-left, eyes gone
+but the one near (lower-right) eye beside the near jaw's root; the jaws are the SE's own curl (beetle: the far jaw's
+'out, then down to the pale tip'; Ironshell: the near jaw's 2-thick hook, its root row dropped) and that same piece
+mirrored below, so the pair closes straight ahead of the head. Head low and in line: tucked behind the dome's far
+end, centred on its end (not perched above it), jaws pointing right = forward-down for a beetle walking up-right
+(owner: the mire beetle "looks like it's holding its head up"). Ironshell head 2 columns and a row smaller than the
+SE head (8 x 4, its back 2 columns behind the dome) to sit in proportion with the dome. The round-3 NE parts
+(B_NE_HEAD3 / I_NE_HEAD3 / *_NE_JAW) are left in the file unused. Canvases: beetle NE 27 x 13, Ironshell NE 38 x 19.
 Kept as they are: the side stand (REDO_SPR, v0.306 straight pincers) and the approved front/back walks (tools/ns_beetles.py
 S_FRAMES / N_FRAMES; the front/back attacks are rebuilt from the same parts and assert-equal to them at rest). New: the
 side walk's two steps (the live single 'step' replaced by A / B triplet steps on the stand's body), both diagonals,
@@ -146,13 +155,17 @@ B_SE_LEGS = [
     ('ff', [(14, 6), (15, 6), (16, 6)], [(14, 6), (15, 6), (16, 5)], [(14, 6), (15, 7), (15, 8)]),
 ]
 
+B_SE_HEAD_AT = (12, 6)
+B_SE_NEAR = {(13, 10): 'Q', (14, 11): 'Q', (15, 11): 'Q', (16, 10): 'h'}
+B_SE_FAR = {(17, 8): 'Q', (18, 8): 'Q', (18, 9): 'h'}
+
 def beetle_se(pose):
     f = Frame(21, 13)
     legs(f, B_SE_LEGS, pose)
     f.part(art(B_SE_SHELL, 1, 1))
-    f.part(art(B_SE_HEAD, 12, 6))
-    f.part({(13, 10): 'Q', (14, 11): 'Q', (15, 11): 'Q', (16, 10): 'h'}, ring=False)   # near pincer, curling up
-    f.part({(17, 8): 'Q', (18, 8): 'Q', (18, 9): 'h'}, ring=False)                     # far pincer, curling down
+    f.part(art(B_SE_HEAD, *B_SE_HEAD_AT))
+    f.part(B_SE_NEAR, ring=False)   # near pincer, curling up
+    f.part(B_SE_FAR, ring=False)    # far pincer, curling down
     t = feelers_tw(pose)
     for p in ((15, 5), (16, 4)): f.put(p[0], p[1], 'k')
     f.put(17, 3 + (t > 0), 'Q')
@@ -186,6 +199,20 @@ B_NE_LEGS = [
     ('nb', [(8, 8), (8, 9), (7, 10)], [(8, 8), (9, 9), (9, 10)], [(8, 8), (7, 9), (6, 10)]),
 ]
 
+def flip_front(head, pincers):
+    """Round 4 (owner, Dec 13: "can't you just almost copy-paste the other diagonal"): the SE head + pincers (which he
+    likes) flipped top to bottom so they face up-right, same size and curl. Returns (head, pincers) in local coords
+    (top-left of the group = 0, 0). Seen from behind, so the eyes go (the near one is put back by the caller) and
+    the head is relit for the top-left light: each column's top head pixel lit 'Q', the rest dark 'q'."""
+    allp = dict(head)
+    for pin in pincers: allp.update(pin)
+    x0 = min(x for x, y in allp); y0 = min(y for x, y in allp); y1 = max(y for x, y in allp)
+    fl = lambda px: {(x - x0, y1 - y): c for (x, y), c in px.items()}
+    h = fl(head)
+    for (x, y) in h:
+        h[(x, y)] = 'Q' if (x, y - 1) not in h else 'q'
+    return h, [fl(pin) for pin in pincers]
+
 def refl(px, s):
     """Mirror pixels across the diagonal walk line x + y = s (the NE axis): (x, y) -> (s - y, s - x). Round 3: each
     near jaw is the far jaw mirrored this way, so the two always match."""
@@ -200,12 +227,26 @@ B_NE_JAW = {(4, 3): 'Q', (4, 2): 'Q', (5, 1): 'h'}           # far jaw: up off t
 B_NE_AT = (14, -1)
 
 def beetle_ne(pose):
-    f = Frame(23, 13); ox, oy = B_NE_AT
-    for pin in (B_NE_JAW, refl(B_NE_JAW, 8)): f.part(_sh(pin, ox, oy), ring=False)
-    f.part(_sh(B_NE_HEAD3, ox, oy))
+    """Round 4: the SE head + pincers flipped (flip_front), tucked behind the dome's far end, low and in line with it
+    (head centred on the dome's end, not above it), the pincers pointing on along the walk line; one red eye on the
+    head's near (lower-right) side beside the near pincer's root."""
+    f = Frame(25, 13); ox, oy = B_NE4_AT
+    jaws = [_sh(pin, ox + B_NE4_JAW[0], oy + B_NE4_JAW[1]) for pin in B_NE4_PIN]
+    if not B_NE4_JAW_FRONT:
+        for pin in jaws: f.part(pin, ring=False)
+    f.part(_sh(B_NE4_HEAD, ox, oy))
+    if B_NE4_JAW_FRONT:
+        for pin in jaws: f.part(pin, ring=False)
     legs(f, [(n, *[[(x, y + 1) for x, y in path] for path in ps]) for n, *ps in B_NE_LEGS], pose)
     f.part(art(B_NE_SHELL, 2, 2))
     return f.rows()
+
+B_NE4_HEAD, _ = flip_front(art(B_SE_HEAD, *B_SE_HEAD_AT), [B_SE_NEAR, B_SE_FAR])   # head in rows 2-5
+B_NE4_HEAD[(4, 4)] = 'e'
+B_NE4_UP = {(4, 2): 'Q', (5, 2): 'Q', (6, 3): 'h'}   # the SE far jaw's curl (out, then down to the pale tip)
+B_NE4_PIN = [B_NE4_UP, {(x, 7 - y): c for (x, y), c in B_NE4_UP.items()}]   # and its mirror: tips meet ahead
+B_NE4_AT = (16, 2)
+B_NE4_JAW = (0, 0); B_NE4_JAW_FRONT = True   # stamped over the head (behind it, the head's outline ate their roots)
 
 # =====================================================================================================================
 # IRONSHELL diagonals: the same layout about 2x, the dome built by shell() from row spans so SE and NE are the same
@@ -247,8 +288,8 @@ def ironshell_se(pose):
     f.part(art(I_SE_SHELL, 1, 2))
     f.part(art(I_SE_HEAD, 19, 10))
     # pincers 2 px thick with a pale inner edge, the near one long and low, the far one curling down to meet it
-    f.part(art(["QQ.....", "QQh....", ".QQQh..", "..QQQQh"], 19, 15), ring=False)
-    f.part(art(["Q..", "QQ.", ".QQ", ".hQ", "h.."], 27, 12), ring=False)
+    f.part(I_SE_NEAR, ring=False)
+    f.part(I_SE_FAR, ring=False)
     t = feelers_tw(pose)
     for (x, y) in ((24, 9), (25, 8), (26, 7), (27, 6)): f.put(x + 1, y, 'k'); f.put(x, y, 'Q')
     f.put(27 + (t > 0), 5 - (t < 0), 'Q')
@@ -285,14 +326,27 @@ I_NE_JAW = {(6, 2): 'Q', (7, 2): 'Q', (7, 1): 'Q', (8, 1): 'h', (8, 0): 'Q', (9,
 I_NE_AT = (19, 1)
 
 def ironshell_ne(pose):
-    """Round 2: head and pincers out past the far end, steady in the walk; no feelers (they twitched right next to
-    the pincer tips and read as the pincers jittering). Round 3: wider head, short mirrored jaws, near eye."""
-    f = Frame(34, 19); ox, oy = I_NE_AT
-    f.part(_sh(I_NE_HEAD3, ox, oy))
-    for pin in (I_NE_JAW, refl(I_NE_JAW, 12)): f.part(_sh(pin, ox, oy), ring=False)
+    """Round 2: head and pincers out past the far end, steady in the walk; no feelers. Round 4: the SE head + pincers
+    flipped (flip_front), the head trimmed to sit in proportion with the dome, low and in line with it."""
+    f = Frame(36, 19); ox, oy = I_NE4_AT
+    jaws = [_sh(pin, ox + I_NE4_JAW[0], oy + I_NE4_JAW[1]) for pin in I_NE4_PIN]
+    if not I_NE4_JAW_FRONT:
+        for pin in jaws: f.part(pin, ring=False)
+    f.part(_sh(I_NE4_HEAD, ox, oy))
+    if I_NE4_JAW_FRONT:
+        for pin in jaws: f.part(pin, ring=False)
     legs(f, I_NE_LEGS, pose, foot2=True)
     f.part(art(I_NE_SHELL, 2, 3))
     return f.rows()
+
+I_SE_HOOK = ["QQ.....", "QQh....", ".QQQh..", "..QQQQh"]
+I_SE_NEAR = art(I_SE_HOOK, 19, 15)
+I_SE_FAR = art(["Q..", "QQ.", ".QQ", ".hQ", "h.."], 27, 12)
+I_NE4_HEAD = art([".QQQQQ..", "QqqqqqQ.", ".qqqqqqe", "..qqqqe."], 0, 4)   # flip_front(SE head), 2 columns and a row smaller
+I_NE4_UP = art(I_SE_HOOK[1:], 5, 3)            # the SE near jaw's hook (its root row dropped), curling down to its tip
+I_NE4_PIN = [I_NE4_UP, {(x, 11 - y): c for (x, y), c in I_NE4_UP.items()}]   # and that hook mirrored below
+I_NE4_AT = (22, 2)
+I_NE4_JAW = (0, 0); I_NE4_JAW_FRONT = False   # behind the head: only the hooks show past its front
 
 # =====================================================================================================================
 # SIDE ('e'): the stand is the live drawing (REDO_SPR, kept as it is). The walk steps are new: the body rows of the

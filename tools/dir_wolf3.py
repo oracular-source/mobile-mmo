@@ -41,6 +41,12 @@ the canines 2 px at the root and a row longer. Applied ONLY to the teeth: the si
 and mouth outline (owner: don't change the design); inside it the upper row hangs from a dark gum (premolar, canine,
 small incisor), the lower row rises (premolar, lower canine in front), the clamp interlocks as a zig-zag with the
 upper canine running down over the lower lip. Front and back bites unchanged.
+SHORTER-TEETH FIX (Dec 13, owner: "much better", but one really long tooth in the middle read as top and bottom
+teeth joined). Kept the rows (Greyfang's proportions as the guide) with three rules: no tooth spans jaw to jaw; the
+canines only 1 row longer than the others; no column more than 2 px of white. Open: upper row (premolar, canine,
+incisor) on the gum, only the canine's tip in the red; lower row (premolar, canine in front) set in the gaps so the red
+mouth stays clear between. Clamp: the rows interlock in the gaps; the upper canine stops above the lip, the lower
+canine's root sits in the lip.
 
 ROUND 2 REFERENCES (Dec 7) and the rules taken from them
 - Real wolf proportions (dimensions.com gray wolf; Creative Bloq "how to draw a wolf"): body about 3 heads long, the
@@ -423,28 +429,28 @@ E_HEAD_PINNED = _w([   # round 3d: the longer side face with the ears laid back
     "..ddaaddddd..",
     "...ddd.......",
 ])
-E_HEAD_OPEN = _w([   # more-teeth fix (Dec 13): same head and mouth outline, a ROW of teeth along each jaw (docstring)
+E_HEAD_OPEN = _w([   # shorter-teeth fix (Dec 13): same outline; each row stays on its own jaw, the red mouth between
     ".............",
     ".............",
     "...ddAa......",
     "..dAAAAAA....",
     "..daAAAeAAAA.",   # upper jaw raised and reaching
     ".daaaaaaaaaaN",
-    ".ddakwkwwkwN.",   # upper row from the dark gum: a premolar (5), the canine's 2 px root (7-8), a small incisor (10)
-    "..ddrrrwrrk..",   # the red mouth; the upper canine's point (7) hangs into it, the longest tooth
-    "...dwrwrwrk..",   # lower row rising: premolars (4, 6) and the lower canine's point (8), in front of the upper one
-    "....dddwwdd..",   # the dropped lower jaw, the lower canine's 2 px root (7-8)
+    ".ddakwkwkkwN.",   # upper row from the dark gum: a premolar (5), the canine (7), a small incisor (10)
+    "..ddrrrwrrk..",   # the red mouth; only the upper canine's tip (7) hangs into it: 1 row longer than the others
+    "...dwrrrrwk..",   # lower row rising, clear of the upper teeth: a premolar (4), the lower canine (9) in front
+    "....dddddwd..",   # the dropped lower jaw; the lower canine's root (9): 1 row longer than the premolar
 ])
-E_HEAD_CLAMP = _w([   # more-teeth fix (Dec 13): same outline, the two rows interlocking as a zig-zag
+E_HEAD_CLAMP = _w([   # shorter-teeth fix (Dec 13): same outline, the rows interlocking; no column over 2 px white
     ".............",
     ".............",
     "...ddAa......",
     "..dAAAAAA....",
     "..daAAAeAAAA.",
     ".daaaaaaaaaaN",
-    ".ddakwkwwkwN.",   # upper row down: a premolar (5), the canine's 2 px root (7-8); the lower canine's point (10) up
-    "..ddwkkwkwwk.",   # lower row up between them: a premolar (4), the lower canine's 2 px root (9-10); gums dark
-    "...ddddwdd...",   # the upper canine (7) runs on down over the lower lip: the longest tooth
+    ".ddakwkwkkwN.",   # upper row down: a premolar (5), the canine (7), a small incisor (10)
+    "..ddwkkwkwkk.",   # lower row up in the gaps: a premolar (4), the lower canine (9); the upper canine's tip (7)
+    "...ddddddw...",   # the lower canine's root (9) in the lower lip; the upper canine stops above the lip
 ])
 E_TAIL_LEVEL = ["...aaA.", "..aad..", "aad....", "dD.....", ".......", "......."]
 E_TAIL_STREAM = ["..aaaA.", "aaadd..", "dD.....", ".......", ".......", "......."]

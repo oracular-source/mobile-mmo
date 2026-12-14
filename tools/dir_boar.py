@@ -25,6 +25,10 @@ REFERENCES (Dec 13) and what was taken from them
   the sprite; spacing comes from small dark gaps, not from spreading the legs to the corners (that reads as a table);
   (2) the near legs are the heavy, lit ones and the far legs are thin dark stubs peeking out between them; (3) the
   back is the big lit mass, the spine ridge running up toward the mane hump, which stays the highest point.
+- Round 4 (owner, Dec 13): feet kept. Up-diagonal head end: from behind at 3/4 you still see the near tusk, so a
+  2 px white hook curls up just past a dark near jowl, under a short snout tip; the jowl slopes back into the neck.
+  Front gore 'hit': the dark throat box under the chin read as an open mouth; now the head just tosses up (disc and
+  tusks raised) over a solid lit chest.
 
 MODEL SHEET (fill pixels, before the outline; the outline adds 1 px all round)
 - Height, thorn tip to hoof: 15 rows in every view (side, diagonals, front, back), the same as the approved front /
@@ -209,11 +213,11 @@ def se(lift=(), tail=0, extra=None):
 NE_BODY = _w([
     "...............h..h......",   # ear tips beyond the mane
     "...........T..hAhhAh.....",
-    ".........T.tThAAhAAAa....",   # the hump of the mane: thorn tips, dark bristle streaks
-    "........tTtThAhAAaaaAp...",   # back of the head, a sliver of snout past the right cheek
-    "......hAtTtAAhAaaaaad....",   # the thorn ridge running down the spine toward us
-    "....hAAAhtAAaaaaaaad.....",   # a dip between the hump and the rump: two masses, as the back view
-    "...hAAAAAhaaaaaaaad......",
+    ".........T.tThAAhAAAAa...",   # the hump of the mane: thorn tips, dark bristle streaks; the back of the head
+    "........tTtThAhAAaaaaap..",   # round 4: the head rounds off into a short snout tip pointing up-right...
+    "......hAtTtAAhAaaaaaddw..",   # ...the near cheek a dark jowl, the near tusk's tip hooking up just past it
+    "....hAAAhtAAaaaaaaaddw...",   # the tusk's root under the jowl; a dip between the hump and the rump
+    "...hAAAAAhaaaaaaaadd.....",   # round 4: the jowl sloping back into the neck under the tusk
     "..hAAAAAAAdaaaaaad.......",   # the near haunch, round and lit on top, a short crease in front of it
     "..AAAaaaaaadaaaaddd......",
     "..daaaaaaaadaaaaddd......",   # round 3: round 1's body, the chest one row deeper over the fore pair...
@@ -380,10 +384,12 @@ S_HIT = _w([
     ".dw.aeaAaea.wd.",
     ".d.w.ppppp.w.d.",   # the disc raised, pointing up at the target
     ".da..phphp..ad.",
-    ".dd..ddddd..dd.",   # the chin and jaw seen from below
-    ".d..daaaaad..d.",   # throat and chest showing under the head
-    ".D..daaaaad..D.",
-    ".D...ddddd...D.",
+    # round 4 (owner, Dec 13: "looks like he opens his mouth"): no dark throat box under the chin; the head simply
+    # tossed up, and below it the broad chest filling in solid between the shoulders, lit like the body.
+    ".ddaa.ddd.aadd.",   # a short chin under the disc, the chest closing in beside it
+    ".daaaaaaaaaaad.",   # the chest, one solid mass between the shoulders
+    ".DdaaaaaaaaadD.",
+    ".D.ddddddddd.D.",
     "..dD.......Dd..",
     ".dD........hh..",   # the step planted a row nearer
     ".hh.........u..",
