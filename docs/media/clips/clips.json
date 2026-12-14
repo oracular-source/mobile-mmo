@@ -12062,7 +12062,7 @@
   "ask": [
    "Chin reads right now (no second mouth)? If yes, Gnawbone is done."
   ],
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.417",
