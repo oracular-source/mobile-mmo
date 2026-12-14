@@ -3,6 +3,33 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.420",
+   "date": "2026-12-13",
+   "lane": "art2",
+   "tag": "Draft: item pictures 1",
+   "file": "draft-ic1-r1-sheet.png",
+   "title": "Item pictures round 1: all 54",
+   "note": "One small picture per item type (148 items share 49 of them; 5 more are ready for things coming: pendulum, scroll, two gems, the Seeing Stone). 16x16 pixels, black outline, lit from the top-left, long items on the diagonal. Rarity isn't painted in: the square's border shows it. Shown at 6x on the Grave-iron square.",
+   "ask": [
+    "Overall: does the set read as one family and fit the Grave-iron look?",
+    "Weakest ones by the helpers' own squint test: Rat Whisker, Wolf Pelt (looks like a bat/beetle), Hide mantle, Scepter (gold trident?), Staff (plain stick). Redo any of these?",
+    "Robe is the one purple piece of clothing (casters). Keep the colour, or undyed grey like the rest?",
+    "Any picture you can't name without the label?"
+   ]
+  },
+  {
+   "version": "v0.420",
+   "date": "2026-12-13",
+   "lane": "art2",
+   "tag": "Draft: item pictures 1",
+   "file": "draft-ic1-r1-bag.png",
+   "title": "Item pictures round 1: in a bag at phone size",
+   "note": "The same pictures at the size they'd be in your bag on a phone (3x), with the rarity borders: white, green, blue, pink. Bottom row is junk and keys (no border).",
+   "ask": [
+    "Rarity as the square's border colour: enough, or also a small coloured corner/dot?"
+   ]
+  },
+  {
    "version": "v0.415",
    "date": "2026-12-13",
    "lane": "art2",
@@ -64,7 +91,8 @@
    "file": "draft-icon-R3a.png",
    "title": "Icon R3a: full hood, eye inside",
    "note": "Your A3 eye inside Malrec's whole hood (pointed gold tip, gold-trimmed edges, folds in the fabric), no lantern; hood only, gold collar line at the bottom.",
-   "answered": true
+   "answered": true,
+   "ask": null
   },
   {
    "version": "v0.404",
@@ -74,7 +102,8 @@
    "file": "draft-icon-R3b.png",
    "title": "Icon R3b: hood + collar + robe",
    "note": "Same hood and eye, pulled back a little to show his gold collar and the top of the crimson robe with the ember clasp.",
-   "answered": true
+   "answered": true,
+   "ask": null
   },
   {
    "version": "v0.404",
@@ -84,7 +113,8 @@
    "file": "draft-icon-R3c.png",
    "title": "Icon R3c: hood tilted, eye glaring down",
    "note": "The hood tips a little and the eye glares down at you.",
-   "answered": true
+   "answered": true,
+   "ask": null
   },
   {
    "version": "v0.404",
@@ -106,7 +136,9 @@
    "tag": "Playthrough fixes",
    "file": "v0.403-coffin-nocandle.png",
    "title": "Crypt coffin: candle gone (before | after)",
-   "note": "Your call: candle off. The coffin by the dead robber (bottom left) is now wooden with its lid pried ajar: he died opening it."
+   "note": "Your call: candle off. The coffin by the dead robber (bottom left) is now wooden with its lid pried ajar: he died opening it.",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.403",
@@ -116,7 +148,8 @@
    "file": "draft-icon-A1.png",
    "title": "Icon A1: take A, veinier",
    "note": "Your pick A with thicker, branching red veins creeping in from the edges and a bloodshot rim; red iris kept.",
-   "answered": true
+   "answered": true,
+   "ask": null
   },
   {
    "version": "v0.403",
@@ -126,7 +159,8 @@
    "file": "draft-icon-A2.png",
    "title": "Icon A2: Malrec as he is in the game",
    "note": "His real in-game look (hood, the one eye, gold trim, crimson front) with the floating lantern beside him; veiny red eye.",
-   "answered": true
+   "answered": true,
+   "ask": null
   },
   {
    "version": "v0.403",
@@ -136,7 +170,8 @@
    "file": "draft-icon-A3.png",
    "title": "Icon A3: the eye up close",
    "note": "Just the veiny eye filling the icon, the hood's gold edge framing it from above. Biggest and clearest at small size.",
-   "answered": true
+   "answered": true,
+   "ask": null
   },
   {
    "version": "v0.403",
@@ -146,7 +181,8 @@
    "file": "draft-icon-A4.png",
    "title": "Icon A4: the eye leaving the hood",
    "note": "The finale moment: the eye floats up out of the hood with veins trailing down into it.",
-   "answered": true
+   "answered": true,
+   "ask": null
   },
   {
    "version": "v0.403",
@@ -208,7 +244,8 @@
    "file": "draft-icon-B.png",
    "title": "Icon take B: the Necromancer",
    "note": "His real in-game casting frame, pixel for pixel, in his best Zone 1 gear (Cowl of Quiet Graves, Malrec's robe and staff), on a cold green glow.",
-   "answered": true
+   "answered": true,
+   "ask": null
   },
   {
    "version": "v0.400",
@@ -218,7 +255,8 @@
    "file": "draft-icon-C.png",
    "title": "Icon take C: Oren's Heart",
    "note": "A dark crimson heart with an ember burning inside it and soul smoke rising: ties to the name, least tied to the game's art.",
-   "answered": true
+   "answered": true,
+   "ask": null
   },
   {
    "version": "v0.400",
@@ -240,7 +278,9 @@
    "tag": "Idle motion",
    "file": "v0.393-idle-boar.gif",
    "title": "Thornback boar idle (in the game)",
-   "note": "Your call: the head stays still; only the ear wiggle and the tail flicks. The Prior's even lantern swing (v0.390 clip) went in too. True speed, x4."
+   "note": "Your call: the head stays still; only the ear wiggle and the tail flicks. The Prior's even lantern swing (v0.390 clip) went in too. True speed, x4.",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.390",
@@ -267,33 +307,6 @@
    "ask": [
     "Reads as nose in the air? Good to go in?",
     "Lift a pixel higher (3 px)?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.387",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Draft: idle motion",
-   "file": "v0.387-idle-prior.gif",
-   "title": "Drowned Prior idle: even lantern swing",
-   "note": "Your note: the lantern now swings the same distance each way (1 px out, 1 px in around a resting point moved a pixel out from his robe), same speed, same slow holds and arc lift at both ends. Draft, not in the game yet. True speed, x4.",
-   "ask": [
-    "Even enough now? Good to go in?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.387",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Draft: idle motion",
-   "file": "v0.387-idle-boar.gif",
-   "title": "Thornback boar idle, round 7: whole tusk + tail flick",
-   "note": "Your notes: the tusk stays whole and straight in every frame (checked in code); to keep it rigid the dip is now a small nod of the whole head. Ear wiggle kept; a short tail flicks up and down twice at the rump. Draft. True speed, x4.",
-   "ask": [
-    "Good to go in?",
-    "His standing picture has no tail, so it pops in on the flick: draw a small tail on him all the time?"
    ],
    "answered": true
   }
