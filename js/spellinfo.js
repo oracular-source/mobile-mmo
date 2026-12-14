@@ -148,7 +148,7 @@ function spellInfo(a,o){
     rules.push('Needs a pet out.');break;}
   case 'lifetap':{
     const hv=v('dmg');what='Hits your target and heals you for part of the damage.';hitRow('Damage',hv);
-    row('Heals you',siPct(LIFETAP_HEAL)+' of the damage dealt ('+siRoll(hv*LIFETAP_HEAL,ROLL.hit)+')');main=siRoll(hv,ROLL.hit);
+    row('Heals you',siPct(a.tapHeal||LIFETAP_HEAL)+' of the damage dealt ('+siRoll(hv*(a.tapHeal||LIFETAP_HEAL),ROLL.hit)+')');main=siRoll(hv,ROLL.hit);
     if(a.petTap)rules.push('Your skeleton(s) heal for '+siPct(a.petTap)+' of what it heals you.');
     if(a.twin)rules.push('A second mob within '+siTiles(XR.twin)+' of the target takes '+siPct(a.twin)+'.');
     break;}

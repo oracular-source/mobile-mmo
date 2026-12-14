@@ -302,7 +302,7 @@ function damagePet(dmg){
 }
 // A summon's numbers come from its ability's pet:{} data (no data = the Necro's skeleton). One pet at a time.
 // The Necro's skeleton (Raise Bones has no pet:{} data), and a summon's numbers at level L (the spell card shows these).
-const SKELETON={name:'skeleton',img:'pet',hp:[30,14],dmg:[3,1.6],ac:6};
+const SKELETON={name:'skeleton',img:'pet',hp:[26,12],dmg:[3,1.6],ac:4}; // PT3.4 (owner, Dec 13): was hp [30,14], ac 6; tanked packs 3-4 levels up for free
 const petStats=(def,L)=>({hp:Math.round(def.hp[0]+def.hp[1]*L),dmg:def.dmg[0]+def.dmg[1]*L,ac:def.ac+L,rate:def.atk||1.8,burn:def.burn?def.burn[0]+def.burn[1]*L:0});
 function raisePet(def){
   const L=player.lvl;def=def||SKELETON;const ps=petStats(def,L);
@@ -811,7 +811,7 @@ function applyAbilityCore(a,t,fromHide){
   else if(a.kind==='lifetap'){
     if(boltNew=spellBolt(player,t,a.beam,glowLv(a)))boltNew.tap=1;else beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});burst(t.x,t.y-6,a.beam,6);
     const dmg=Math.max(1,Math.round(abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult));hitMob(t,dmg,'direct',a.name);
-    const h=Math.max(1,Math.round(dmg*LIFETAP_HEAL*(t.dots.reduce((x,d)=>d.wither?Math.max(x,d.wither):x,1))));player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#b48cff'); // Withering Cloud (SK fork): Siphon heals more off it
+    const h=Math.max(1,Math.round(dmg*(a.tapHeal||LIFETAP_HEAL)*(t.dots.reduce((x,d)=>d.wither?Math.max(x,d.wither):x,1))));player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#b48cff'); // Withering Cloud (SK fork): Siphon heals more off it
     // Bone Tap (Necro fork): your skeleton(s) heal too. Twin Tap: a second mob near the target takes half.
     if(a.petTap)[pet,pet2].forEach(p=>{if(p&&!p.charm){const ph=Math.round(h*a.petTap);p.hp=Math.min(p.maxhp,p.hp+ph);floatText(p.x,p.y-20,'+'+ph,'#b48cff')}});
     if(a.twin){const o=mobs.filter(m=>m!==t&&!m.dead&&dist(m,t)<=40).sort((x,y)=>dist(x,t)-dist(y,t))[0];if(o){beams.push({x1:t.x,y1:t.y-6,x2:o.x,y2:o.y-6,t:0,col:a.beam});hitMob(o,dmg*a.twin,'direct',a.name)}}}

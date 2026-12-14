@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 13',items:[
+    'Necromancer: Lifetap heals you a bit less and the skeleton is a little less tough, so pulling big packs of higher-level monsters is risky again. Still the easiest, safest class to play alone.',
     'New name and icon: the game is now called Oren\'s Eye (working name), with Malrec\'s eye as the app icon.',
     'Multiplayer: a teammate\'s Phantasm copy now draws monsters away for real, not just in looks.',
     'Multiplayer: when a teammate\'s pet holds a monster, the monster now chases and fights the pet instead of running at its owner.',
