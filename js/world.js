@@ -844,7 +844,8 @@ function openChest(A,ch){
 // crow (perches, flies off when you come close, comes back once you've gone), frog (sits by the water, plops in when you
 // come close), moth (n of them circling a light), owl (sits on a branch, blinks, turns its head to watch you), bat
 // (flutters round a belfry), firefly (drifts and blinks over a marsh, v0.59), rabbit (nibbles in a meadow, bolts
-// for the trees when you come close, v0.59). Ripples on open water and smoke from a shack's chimney come with any area that has them.
+// for the trees when you come close, v0.59), dog (Town 1: lies by the forge, lifts its head and barks when you come close),
+// fishjump (Dec 13: a fish leaps out of a pond now and then). Ripples on open water and smoke from a shack's chimney come with any area that has them.
 // Looks only: these use Math.random, never rng(), so they can't shift any game roll or sim result.
 const vr=(a,b)=>a+Math.random()*(b-a);
 function areaCritters(A){
@@ -935,17 +936,32 @@ function updateAreaCritters(A,dt){
     else if(c.kind==='owl'){if(d<230&&player.dead<=0){c.hoo=(c.hoo==null?vr(3,12):c.hoo)-dt;if(c.hoo<=0){c.hoo=vr(12,26);ambCrit('owl',c)}} // hoots from its branch (Dec 13)
       c.blink-=dt;if(c.blink<-0.15)c.blink=vr(2,6);const dx=player.x-c.x;c.look=Math.abs(dx)<20?0:dx<0?-1:1}
     else if(c.kind==='dog'){
-      // (Town 1, by the smith's forge) a scruffy village dog. Sleeps (slow breathing); come within 4 tiles and it lifts its
-      // head with a huff and watches you, wagging now and then; within about 2 tiles it barks 1-3 times, then rests a few
-      // seconds before it may bark again. A few seconds past 5-6 tiles and it settles back to sleep. It never leaves its spot.
-      if(c.bark===undefined){c.bark=0;c.barks=0;c.rest=0;c.away=0;c.wag=0;c.st='sleep'}
+      // (Town 1, by the smith's forge; redrawn Dec 13, owner: "looks like a muddy pool") a golden farm dog lying in the warmth.
+      // Asleep: head on its paws, breathing. Come within 4 tiles and its head comes up over about 0.3 s (two in-between
+      // frames, never a snap) with a huff, and it watches you, still lying down, wagging now and then; within about 2 tiles it
+      // barks 1-3 times, then rests a few seconds before it may bark again. A few seconds past 5-6 tiles and the head goes
+      // back down (the rise played in reverse). It never gets up or leaves its spot.
+      if(c.bark===undefined){c.bark=0;c.barks=0;c.rest=0;c.away=0;c.wag=0;c.st='sleep';c.rise=0}
       const alive=player.dead<=0;if(c.bark>0)c.bark-=dt;if(c.wag>0)c.wag-=dt;
-      if(c.st==='sleep'){if(alive&&d<64){c.st='up';c.rest=vr(0.6,1.2);c.away=0;c.dir=player.x>c.x?1:-1;if(typeof ambCritter==='function')ambCritter('dog_huff',c.x,c.y)}}
+      if(c.st==='sleep'){if(alive&&d<64){c.st='rise';c.rise=0;c.rest=vr(0.6,1.2);c.away=0;c.dir=player.x>c.x?1:-1;if(typeof ambCritter==='function')ambCritter('dog_huff',c.x,c.y)}}
+      else if(c.st==='rise'){c.rise+=dt;if(c.rise>=0.3)c.st='up'}
+      else if(c.st==='settle'){c.rise-=dt;if(alive&&d<64){c.st='rise'}else if(c.rise<=0){c.st='sleep';c.rise=0}}
       else{if(alive)c.dir=player.x>c.x?1:-1;
-        c.away=d>90||!alive?c.away+dt:0;if(c.away>3){c.st='sleep';c.barks=0;c.bark=0}
-        if(c.barks>0){c.gap-=dt;if(c.gap<=0){c.barks--;c.bark=0.12;c.gap=0.35;if(typeof ambCritter==='function')ambCritter('dog_bark',c.x,c.y);if(!c.barks)c.rest=vr(3,6)}}
+        c.away=d>90||!alive?c.away+dt:0;if(c.away>3){c.st='settle';c.rise=0.3;c.barks=0;c.bark=0;c.wag=0}
+        if(c.barks>0){c.gap-=dt;if(c.gap<=0){c.barks--;c.bark=0.16;c.gap=0.38;if(typeof ambCritter==='function')ambCritter('dog_bark',c.x,c.y);if(!c.barks)c.rest=vr(3,6)}}
         else{if(c.rest>0)c.rest-=dt;if(alive&&d<36&&c.rest<=0){c.barks=1+Math.floor(Math.random()*3);c.gap=0}
           if(c.wag<=0&&Math.random()<dt*0.5)c.wag=vr(0.6,1.4)}}}
+    else if(c.kind==='fishjump'){
+      // (Ruined Chapel pond, Dec 13, owner: "fish jumping out of the pond") every 18-35 s a small silver fish leaps out in a
+      // short arc, tilting along it, with a splash ring where it leaves and where it lands (the plop sound on landing).
+      // Only while you're within about 12 tiles, so a far pond costs nothing.
+      if(c.next===undefined){c.next=vr(4,12);c.jt=-1;c.spl=[]}
+      c.spl.forEach(r=>r.t+=dt);c.spl=c.spl.filter(r=>r.t<0.6);
+      if(c.jt>=0){c.jt+=dt;if(c.jt>=0.5){c.jt=-1;c.x=c.ex;c.y=c.ey;c.spl.push({x:c.ex,y:c.ey,t:0});if(typeof ambCritter==='function')ambCritter('fish',c.x,c.y)}}
+      else if(d<200&&player.dead<=0){c.next-=dt;if(c.next<=0){c.next=vr(18,35);
+        const wet=(x,y)=>{const tx=Math.floor(x/T),ty=Math.floor(y/T);return ty>=0&&ty<A.h&&tx>=0&&tx<A.w&&A.rows[ty][tx]==='~'&&(!A.wetV||A.wetV(x,y)>0.15)};
+        for(let i=0;i<8;i++){const sx=c.hx+vr(-10,10),sy=c.hy+vr(-5,5),dr=Math.random()<0.5?1:-1,ex=sx+dr*vr(4,6);
+          if(wet(sx,sy)&&wet(ex,sy)){c.sx=sx;c.sy=sy;c.ex=ex;c.ey=sy;c.hgt=vr(5,7);c.dir=dr;c.jt=0;c.spl.push({x:sx,y:sy,t:0});break}}}}}
   });
   if(A.waterSpots.length){A.ripT-=dt;if(A.ripT<=0){A.ripT=vr(0.5,1.4);const v=A.waterSpots.filter(w=>inView(w.x,w.y));if(v.length){const w=v[Math.floor(Math.random()*v.length)];A.rip.push({x:w.x+vr(-6,6),y:w.y+vr(-5,5),t:A.tint==='earth'?-0.4:0,drip:A.tint==='earth'})}if(A.tint==='earth')A.ripT+=vr(0.8,2)}} // in a cave the rings come from drips off the roof: a drop falls first, and less often
   A.rip.forEach(r=>r.t+=dt);A.rip=A.rip.filter(r=>r.t<1.6);
@@ -965,7 +981,7 @@ function drawAreaCritters(A,layer){
       if(c.kind==='rabbit')critGrid(c.jump>0.5?RABBIT_HOP:c.nib>0&&Math.floor(time*8)%2?RABBIT_NIB:RABBIT,c.x,c.y-c.jump,c.dir);
       if(c.kind==='cavefish'){const dx=Math.cos(c.a),dy=Math.sin(c.a)*0.5,dir=dx>=0?1:-1,wig=Math.floor(time*(c.dart>0?16:5)+c.ph)%2;lx.globalAlpha=0.42;
         f(c.x-dir*2,c.y,4,1,'#c8d8d4');f(c.x+dir*2,c.y,1,1,'#e8f0ec');f(c.x-dir*3,c.y+(wig?-1:1)*0.6,1,1,'#a8bcb8');lx.globalAlpha=1} // pale cave fish under the water
-      if(c.kind==='dog')critGrid(c.st==='sleep'?(Math.floor((time+c.ph)/1.2)%2?DOG_SLEEP2:DOG_SLEEP):c.bark>0?DOG_BARK:c.wag>0&&Math.floor(time*8)%2?DOG_WAG:DOG_UP,c.x,c.y,c.dir);
+      if(c.kind==='dog')critGrid(dogFrame(c),c.x,c.y,c.dir);
       if(c.kind==='horse')drawHorse(HORSE_COATS[c.coat||0],horseState(c),c.x,c.y,c.dir);
       if(c.kind==='deer')critGrid(c.st==='run'?(c.jump>2?DEER_RUN:DEER):c.alert||c.up>0?DEER:DEER_GRAZE,c.x,c.y-(c.jump||0),c.dir)});
     return}
@@ -974,6 +990,7 @@ function drawAreaCritters(A,layer){
     else if(c.kind==='eyes'&&c.st!=='gone'){const x=Math.round(c.x),y=Math.round(c.y),a=c.st==='slink'?Math.max(0,1-c.t/0.9):1;lx.globalAlpha=0.85*a;lx.fillStyle='#050607';
       lx.fillRect(x-5,y-3,11,6);lx.fillRect(x-4,y-5,2,2);lx.fillRect(x+3,y-5,2,2);lx.fillRect(x-7,y+2,15,4);lx.fillRect(x-3,y+3,7,2);lx.globalAlpha=1} // ears, head, shoulders
     else if(c.kind==='owl')drawOwl(c);
+    else if(c.kind==='fishjump')drawFishJump(c,f);
     else if(c.kind==='bat'){const x=c.hx+Math.cos(time*c.sp+c.ph)*c.r*1.4,y=c.hy+Math.sin(time*c.sp*2+c.ph)*c.r*0.5,up=Math.floor(time*12+c.ph)%2;
       f(x-1,y,3,1,'#120e16');if(up){f(x-3,y-1,2,1,'#120e16');f(x+2,y-1,2,1,'#120e16')}else{f(x-3,y+1,2,1,'#120e16');f(x+2,y+1,2,1,'#120e16')}}});
   A.smoke.forEach(p=>{lx.globalAlpha=0.55*(1-p.t/3.2);f(p.x,p.y,p.t>1.2?3:2,2,'#8a8590');lx.globalAlpha=1});
@@ -989,15 +1006,22 @@ const RABBIT=['.....kk.','....kRk.','.kkkkRRk','kwRRRRkk','krrrrrrk','.kk..kk.']
 const DEER=['...........kk.','..........kLLk','..........kLkk','..k.......kLk.','.kwkkkkkkkLLk.','.kLLLLLLLLLk..','.kDDDDDDDDDk..','..kDDDDDDDk...','..kk.k..k.kk..','..k..k..k..k..'];
 const DEER_GRAZE=['..............','..............','..............','..k...........','.kwkkkkkkkkk..','.kLLLLLLLLLLk.','.kDDDDDDDDDLLk','..kDDDDDDDkLLk','..kk.k..k.kkk.','..k..k..k..k..'];
 const DEER_RUN=['...........kk.','..........kLLk','..........kLkk','..........kLk.','.kkkkkkkkkLLk.','kwLLLLLLLLLk..','.kDDDDDDDDDk..','..kDDDDDDDk...','.k...kk....k..','k.....kk....k.'];
-// Dog (Town 1, by the forge), 12 x 8 facing right: a brown village dog with a tan back, a dark ear flap and pale muzzle
-// and paws. Asleep it lies curled, nose on its paws, ear and closed eye showing, tail tip round the front, its back rising a pixel as it breathes; awake it lifts its head (ear
-// up, dark eye, muzzle, black nose), its tan tail (a 1 px line, tan so it shows on dark grass) flicks up to wag, and barking throws the head back with the mouth open.
-const DOG_UP=['......kk....','.C...kcck...','.C...kcCCkk.','..C..kCkCmmk','..kkkkCCmmk.','.kCCCCCcck..','kcccccccccck','.kkmkkkkmmk.'];
-const DOG_WAG=['......kk....','C....kcck...','.CC..kcCCkk.','...C.kCkCmmk','..kkkkCCmmk.','.kCCCCCcck..','kcccccccccck','.kkmkkkkmmk.'];
-const DOG_BARK=['.....kk.....','.C..kcck..k.','.C..kcCCkkmk','..C.kCkCCnk.','..kkkCCmmmk.','.kCCCCCcck..','kcccccccccck','.kkmkkkkmmk.'];
-const DOG_SLEEP=['............','..kkkk......','.kCCCCk.kk..','kCCCCCCkcck.','kccccccCCCkk','kccccccCkmmk','kmmmcccmmmmk','.kkkkkkkkkk.'];
-const DOG_SLEEP2=['............','............','..kkkkk.kk..','.kCCCCCkcck.','kccccccCCCkk','kccccccCkmmk','kmmmcccmmmmk','.kkkkkkkkkk.'];
-const CRIT_PAL={D:'#6e4e34',L:'#9a7452',k:'#0b0a0f',e:'#d8e070',g:'#4d7034',G:'#7aa04a',b:'#2a2733',h:'#4a4560',y:'#8d8692',r:'#6a5848',R:'#9a8670',w:'#e8e2d4',c:'#6e4a2a',C:'#a8804e',m:'#d0b088',n:'#8a2a2a'};
+// Dog (Town 1, by the forge; redrawn Dec 13), 25 x 12 facing right, lying down the whole time (sphinx pose): a golden farm
+// dog (light gold back, gold body, dark gold ear and haunch line) with a white muzzle, chest, front paws and tail tip, so it
+// stands out on the dark dusk ground. Shapes that make it read: a raised head with a pointed ear ON TOP and a white muzzle
+// sticking forward with a black nose; front legs stretched out in front of the chest; a long low back with the folded hind leg
+// at the rear; and the tail lying on the ground off the rump. Asleep the head rests on the paws (closed eye, ear folded
+// back, the back rises a pixel as it breathes); RISE1/RISE2 lift the head; WAG flicks the tail up; BARK2 then BARK throw the
+// head back with the mouth open. Drafted with an auto 1 px outline (tools: fill-only grids, outline added round the shape).
+const DOG_SLEEP=['........kkkk.............','.......kOOOOkkkkk.kk.....','......kOOOOOOOOOOkuukk...','.....kOoooooooooOkOOOOkk.','.kkkkoouuuoooooooOkOuOwwk','kwwOokuwwuooooooowwwwwwkk','.kkkk.kkkkkkkkkkkkkkkkkk.'];
+const DOG_SLEEP2=['........kkkkkkkk.........','.......kOOOOOOOOk.kk.....','......kOOOOOOOOOOkuukk...','.....kOoooooooooOkOOOOkk.','.kkkkoouuuoooooooOkOuOwwk','kwwOokuwwuooooooowwwwwwkk','.kkkk.kkkkkkkkkkkkkkkkkk.'];
+const DOG_RISE1=['..................k......','........kkkk.....kuk.....','.......kOOOOkkkkkuOuk....','......kOOOOOOOOOoOOOOkk..','.....kOoooooooooooOuOwwk.','.kkkkoouuuooooooooOOwwwkk','kwwOokuwwuooooooouwwwwwwk','.kkkk.kkkkkkkkkkkkkkkkkk.'];
+const DOG_RISE2=['................k........','...............kuk.......','........kkkk..kuOuk......','.......kOOOOkkoOOOOkkk...','......kOOOOOOOOoOOkOwwk..','.....kOoooooooooOOOwwwkk.','.kkkkoouuuooooooooOwwkkk.','kwwOokuwwuooooooouwwwwwwk','.kkkk.kkkkkkkkkkkkkkkkkk.'];
+const DOG_UP=['.................k.......','................kuk......','...............kuOuk.....','..............koOOOOkk...','..............koOOkOwwk..','........kkkk..kooOOwwwkk.','.......kOOOOkkkooOwwwkk..','......kOOOOOOOOooOwwk....','.....kOoooooooooooOwwk...','.kkkkoouuuooooooooOwwkkk.','kwwOokuwwuooooooouwwwwwwk','.kkkk.kkkkkkkkkkkkkkkkkk.'];
+const DOG_WAG=['.................k.......','................kuk......','...............kuOuk.....','..............koOOOOkk...','..............koOOkOwwk..','........kkkk..kooOOwwwkk.','..k....kOOOOkkkooOwwwkk..','.kwk..kOOOOOOOOooOwwk....','..kOkkOoooooooooooOwwk...','...kooouuuooooooooOwwkkk.','....kkuwwuooooooouwwwwwwk','......kkkkkkkkkkkkkkkkkk.'];
+const DOG_BARK=['................k........','...............kuk.......','..............kuOuk......','.............koOOOOkkk...','.............koOOkOwwkk..','........kkkk.kooOOnnnk...','.......kOOOOkkoooOwwwk...','......kOOOOOOOOooOwwk....','.....kOoooooooooooOwwk...','.kkkkoouuuooooooooOwwkkk.','kwwOokuwwuooooooouwwwwwwk','.kkkk.kkkkkkkkkkkkkkkkkk.'];
+const DOG_BARK2=['...............k.........','..............kuk........','.............kuOukkkk....','............koOOOOwwkk...','............koOkOOnnk....','........kkkk.koOOwnwwk...','.......kOOOOkkoooOwwwk...','......kOOOOOOOOooOwwk....','.....kOoooooooooooOwwk...','.kkkkoouuuooooooooOwwkkk.','kwwOokuwwuooooooouwwwwwwk','.kkkk.kkkkkkkkkkkkkkkkkk.'];
+const CRIT_PAL={S:'#f4f8f8',s:'#c4d0d6',t:'#9aaab2',d:'#6a7a84',x:'#101418',O:'#e6b86a',o:'#c48a3c',u:'#7e5024',D:'#6e4e34',L:'#9a7452',k:'#0b0a0f',e:'#d8e070',g:'#4d7034',G:'#7aa04a',b:'#2a2733',h:'#4a4560',y:'#8d8692',r:'#6a5848',R:'#9a8670',w:'#e8e2d4',c:'#6e4a2a',C:'#a8804e',m:'#d0b088',n:'#8a2a2a'};
 // The wizard's horses (mounts build, Nov 28): the approved 35 x 26 frames from js/data/horses.js, made into pictures once.
 const HORSE_COATS=['chestnut','bay','grey'],HORSE_IMG={};
 function horseImg(set,st,i){const S=HORSE_IMG[set]||(HORSE_IMG[set]={});if(!S[st])S[st]=HORSES[set][st].map(g=>mk(g,HORSE_PAL));const F=S[st];return F[i%F.length]}
@@ -1020,6 +1044,31 @@ function horseState(c){const ms=time*1000+c.ph*997;
   return['stand',0]}
 function critGrid(G,x,y,dir){const w=G[0].length,x0=Math.round(x)-(w>>1),y0=Math.round(y)-G.length;
   G.forEach((row,j)=>{for(let i=0;i<w;i++){const ch=row[dir<0?w-1-i:i];if(ch==='.')continue;lx.fillStyle=CRIT_PAL[ch];lx.fillRect(x0+i,y0+j,1,1)}})}
+// Which picture the dog shows: asleep (breathing), the head coming up or going down (rise runs 0 to 0.3 s), barking, wagging, or watching.
+function dogFrame(c){
+  if(c.st==='sleep')return Math.floor((time+c.ph)/1.2)%2?DOG_SLEEP2:DOG_SLEEP;
+  if(c.st==='rise'||c.st==='settle')return c.rise<0.1?DOG_RISE1:c.rise<0.2?DOG_RISE2:DOG_UP;
+  if(c.bark>0)return c.bark>0.08?DOG_BARK2:DOG_BARK;
+  return c.wag>0&&Math.floor(time*8)%2?DOG_WAG:DOG_UP}
+// The pond fish mid-leap: a 5 px silver body (forked tail, dark eye at the head) tilted along its arc, a dark line under it
+// so it reads against the water; and the splash rings (light water colour, growing and fading over 0.6 s) with a few drops.
+// Drawn up high (layer 1, after the target ring is reset) and every pixel it lights is added to ringCut, the lighting step's
+// "half the darkness" list: the chapel pond lies in the dark, and fully darkened a 4 px fish was a grey smudge (moonlight
+// catching a wet fish is what makes it read).
+function drawFishJump(c,f0){const cut=typeof ringCut!=='undefined'?ringCut:null;
+  const f=(x,y,w,h,col)=>{f0(x,y,w,h,col);if(cut)cut.push(Math.round(x),Math.round(y))};
+  c.spl.forEach(r=>{const k=r.t/0.6,rad=1+k*6;lx.globalAlpha=1-k;
+    for(let a=0;a<12;a++){const an=a/12*6.283;f(r.x+Math.cos(an)*rad,r.y+Math.sin(an)*rad*0.45,1,1,k<0.35?'#e8f4f4':AP.waterHi)}
+    if(k<0.5){const h=Math.sin(k*2*Math.PI)*4;f(r.x-2,r.y-1-h,1,1,'#e8f4f4');f(r.x+2,r.y-1-h*0.8,1,1,'#e8f4f4');f(r.x,r.y-2-h*1.2,1,1,'#ffffff')}
+    lx.globalAlpha=1});
+  if(c.jt<0)return;
+  // three hand-drawn tilts (nose up rising, level at the top, nose down falling); a whole-pixel picture reads better than a
+  // rotated line of dots at this size
+  const k=c.jt/0.5,x=c.sx+(c.ex-c.sx)*k,y=c.sy-Math.sin(k*Math.PI)*c.hgt;
+  const G=k<0.36?FISH_UP:k<0.64?FISH_LEVEL:FISH_DOWN,w=G[0].length,x0=Math.round(x)-(w>>1),y0=Math.round(y)-(G.length>>1);
+  G.forEach((row,j)=>{for(let i=0;i<w;i++){const ch=row[c.dir<0?w-1-i:i];if(ch!=='.')f(x0+i,y0+j,1,1,CRIT_PAL[ch])}})}
+// Pond fish (Dec 13), facing right: bright silver back (S), lighter flank (s), grey belly (d), forked tail (t), dark eye (x).
+const FISH_UP=['...Sx','..Ss.','t.d..','.t...'],FISH_LEVEL=['t.SS.','.tsSx','t.dd.'],FISH_DOWN=['.t...','t.S..','..sS.','...dx'];
 function drawOwl(c){
   // A little barn-brown owl, 7 x 9: ear tufts, a pale face with two big eyes, a light chest, talons on the branch.
   // Its head (the top five rows) turns a pixel toward you when you walk past.

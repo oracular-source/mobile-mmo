@@ -164,6 +164,7 @@ critter crow 30.5 2.9 1 high
 critter crow 36.6 6.1 1 high
 critter crow 44.1 21 1 high
 critter crow 10.1 26 1 high
+critter fishjump 18.9 11.2   # Dec 13 (owner: fish jumping out of the pond): a silver fish leaps out of the herb-garden pond now and then
 critter bat 27.5 12.2 2
 critter frog 17.6 9.7
 critter frog 20.8 12.1
