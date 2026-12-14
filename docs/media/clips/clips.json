@@ -12891,10 +12891,11 @@
   "tag": "Dungeon 1",
   "file": "v0.459-cistern-bones.gif",
   "title": "Skeleton: its real death, played backwards",
-  "note": "Your note: the skeleton now runs its actual death (the same fall into a bone heap) once, off screen, and rises by playing it in reverse: each bone flies back up the path it fell along, the skull lifts off the heap and the body grows back from its feet. 3x.",
+  "note": "Your note: the skeleton now runs its actual death (the same fall into a bone heap) once, off screen, and rises by playing it in reverse: each bone flies back up the path it fell along, the skull lifts off the heap and the body grows back from its feet. 3x. Owner (Dec 14 16:14): fine as a placeholder; reads as crumbs then the body rising, so a later pass builds it from a death like the Skeleton King's (backlog).",
   "ask": [
    "Does the reverse read now?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.459",
@@ -12906,7 +12907,8 @@
   "note": "On dry flagstone the floor cracks open into a dark hole (broken rim, chips thrown out), the corpse claws up out of it and the hole closes behind it. In the water they still come up out of the water line. 2x.",
   "ask": [
    "Hole size and how it closes OK?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.459",
@@ -12915,7 +12917,8 @@
   "tag": "Dungeon 1",
   "file": "v0.459-cistern-ambush.gif",
   "title": "The whole ambush with the new rises",
-  "note": "Walk in, all six rise (you liked all six at once)."
+  "note": "Walk in, all six rise (you liked all six at once).",
+  "answered": true
  },
  {
   "file": "v0.456-snd-eye-ac1.mp4",
