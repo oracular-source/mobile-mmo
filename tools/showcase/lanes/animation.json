@@ -3,6 +3,37 @@
  "title": "Animation lane",
  "clips": [
   {
+   "file": "v0.465-p8r2-warrior-turntable.gif",
+   "title": "Warrior pilot round 2: all 8 directions drawn",
+   "version": "v0.466",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot (draft)",
+   "lane": "animation",
+   "note": "Your notes: no hand poking out (round 1 used the holding-a-weapon stance with no weapon drawn; with no weapon the game already lowers that arm, so every view now has it hanging at his side), and all 8 views drawn so the shield stays on the same arm. Left three-quarter views turn his head the other way; the left side profile shows the sword arm near and the shield rim behind his back.",
+   "ask": [
+    "Do the left-facing views read right now (shield still on his right arm)?",
+    "OK to start wiring him into the game next (he faces the way he walks), then the sword in each view?"
+   ]
+  },
+  {
+   "file": "v0.465-p8r2-warrior-walk8.gif",
+   "title": "Warrior pilot round 2: walking in all 8 directions",
+   "version": "v0.466",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot (draft)",
+   "lane": "animation",
+   "note": "Order: north, north-east, east, south-east, south, south-west, west, north-west."
+  },
+  {
+   "file": "v0.465-p8r2-warrior-modelsheet.png",
+   "title": "Warrior pilot round 2: model sheet (8 views)",
+   "version": "v0.466",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot (draft)",
+   "lane": "animation",
+   "note": "Order: south, south-east, east, north-east, north, north-west, west, south-west. Guide lines at the band, chin, belt and feet."
+  },
+  {
    "file": "v0.461-p8-warrior-turntable.gif",
    "title": "Warrior pilot: turning through all 8 directions",
    "version": "v0.462",
@@ -13,7 +44,8 @@
    "ask": [
     "Does each direction read as the same Warrior, turned?",
     "Back views: is the headband knot / ear on the back three-quarter OK, or plain hair?"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.461-p8-warrior-walk8.gif",
@@ -25,7 +57,8 @@
    "note": "Order: north, north-east, east, south-east (today), south, south-west, west, north-west. Front/back walks are today's foot lift; the side profile gets a real stride.",
    "ask": [
     "Mirroring the left side means the shield swaps arms when he turns around (same as today's walk). OK, or draw the 3 left views too (8 drawings, no swap)?"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.461-p8-warrior-modelsheet.png",
@@ -34,7 +67,8 @@
    "date": "2026-12-14",
    "tag": "Character: 8-direction pilot (draft)",
    "lane": "animation",
-   "note": "The 5 drawn views at one scale with guide lines at the band, chin, belt and feet. Every class gets one of these before its views are drawn."
+   "note": "The 5 drawn views at one scale with guide lines at the band, chin, belt and feet. Every class gets one of these before its views are drawn.",
+   "answered": true
   },
   {
    "file": "v0.454-id4-beetle-feelers.gif",

@@ -8,7 +8,9 @@ side in the profile (e: the shield faces you over the body, the sword fist pokes
 back views (n, ne: we see the shield's back, dark wood and its strap). Same head (9 wide, band row 2), same 1-px legs on
 cols 5-6 / 8-9 and feet on row 16 in every view (model sheet: tools/player_dirs_pilot.py --sheet draws the guide lines).
 Weapons stay overlays (not drawn here); each view gets a grip point later.
-Run: python3 tools/player_dirs_pilot.py -> docs/media/clips/v0.461-p8-warrior-*.gif + model sheet png"""
+Round 2 (owner, Dec 14 16:39): unarmed = arm hanging (the game's empty-hand set), and all 8 views drawn so the shield
+never swaps arms: sw/nw = se/ne with the head turned (turn_head), w = its own side view (sword arm near, shield rim behind).
+Run: python3 tools/player_dirs_pilot.py -> docs/media/clips/v0.465-p8r2-warrior-*.gif + model sheet png"""
 import json, os, subprocess, sys
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,9 +34,9 @@ HEAD_S = [".....kkkkk.....",
           ".....ksssk.....",
           "...kkkkskkkk..."]
 TORSO_S = [".kooonnnnNNsk..",
-           "koOooinnnnNsSk.",
+           "koOooinnnnNsk..",
            "koOIoinnnnNxk..",
-           "koOooiyyyyyk...",
+           "koOooiyyyyySk..",
            ".kooonnnnNdk...",
            "..kkHnnNnNdk..."]
 HEAD_N = [".....kkkkk.....",
@@ -45,9 +47,9 @@ HEAD_N = [".....kkkkk.....",
           ".....kxsxk.....",
           "...kkkkskkkk..."]
 TORSO_N = ["..ksHnnnnNoook.",
-           ".kSsHnnnnNiOoOk",
+           "..ksHnnnnNiOoOk",
            "..kxHnnnnNiOyOk",
-           "...kyyyyyyiOoOk",
+           "..kSyyyyyyiOoOk",
            "...kHnnnnNoook.",
            "...kHnNnNdkk..."]
 HEAD_NE = ["......kkkk.....",
@@ -65,11 +67,17 @@ HEAD_E = ["......kkkk.....",
           ".....kssssk....",
           ".....kkssk....."]
 TORSO_E = ["....kHnooonk...",
-           "...kHnoOoOosSk.",
-           "...kHnoOIOokk..",
+           "...kHnoOoOok...",
+           "...kHnoOIOok...",
            "...kHyoOoOok...",
            "....kHnooonk...",
            "....kHnnNdk...."]
+TORSO_W = ["...kHnsnnNkk...",   # facing left: the sword arm is the near one (hangs at his side), the shield is on the far
+           "...kHnsnnNkok..",   # arm, only its edge showing behind his back (a thin tall rim, light wood on dark: a
+           "...kHnxnnNkok..",   # wider dark block read as a lump)
+           "...kyySyyykok..",
+           "...kHnnnnNkok..",
+           "....kHnNdk....."]
 LEGS_E = [".....kwwwk.....", ".....kwwwk.....", ".....kwwwk.....", ".....kOOOOk....", "......kkkk....."]
 LEGS_E_STRIDE = [".....kwwwk.....", "....kwk.kwk....", "....kwk.kwk....", "...kOOk.kOOk...", "....kk...kk...."]
 LEGS_E_STRIDE2 = [".....kwwwk.....", "....kdk.kwk....", "....kdk.kwk....", "...kOOk.kOOk...", "....kk...kk...."]
@@ -95,15 +103,34 @@ def ne_torso(se):
     return out
 
 
+def turn_head(rows, c):
+    """The head (rows 0-5) turned the other way about column c (the neck's middle), body untouched: a 3/4 view looking
+    left instead of right, with the shield and sword still on the same arms (owner, Dec 14 16:39: 8 drawings, no swap)."""
+    out = []
+    for y, r in enumerate(rows):
+        if y > 5: out.append(r); continue
+        t = ['.'] * len(r)
+        for x, ch in enumerate(r):
+            X = c - x
+            if ch != '.': assert 0 <= X < len(r), ('head off the picture', y, x); t[X] = ch
+        out.append(''.join(t))
+    return out
+
+
 def views(w):
-    se = w['s']; legs = se[13:]
-    V = {'se': {'s': se, 'a': w['a'], 'b': w['b']}}
-    walk = lambda body: {'s': body + legs, 'a': body + w['a'][13:], 'b': body + w['b'][13:]}
+    E0 = w['e']                         # the game's empty-hand set: arm hanging at the side (round 2, owner Dec 14)
+    se = E0['s']; legs = se[13:]
+    V = {'se': {'s': se, 'a': E0['a'], 'b': E0['b']}}
+    walk = lambda body: {'s': body + legs, 'a': body + E0['a'][13:], 'b': body + E0['b'][13:]}
     V['s'] = walk(HEAD_S + TORSO_S)
     V['n'] = walk(HEAD_N + TORSO_N)
     V['ne'] = walk(HEAD_NE + ne_torso(se))
     body = HEAD_E + TORSO_E
     V['e'] = {'s': body + LEGS_E, 'a': body + LEGS_E_STRIDE, 'b': body + LEGS_E_STRIDE2}
+    bw = mirror(HEAD_E) + TORSO_W
+    V['w'] = {'s': bw + mirror(LEGS_E), 'a': bw + mirror(LEGS_E_STRIDE), 'b': bw + mirror(LEGS_E_STRIDE2)}
+    V['sw'] = {f: turn_head(g, 13) for f, g in V['se'].items()}
+    V['nw'] = {f: turn_head(g, 15) for f, g in V['ne'].items()}
     for k, v in V.items():
         for f, g in v.items():
             assert len(g) == 18 and all(len(r) == 15 for r in g), (k, f, [len(r) for r in g])
@@ -121,7 +148,7 @@ def paint(im, g, pal, ox, oy, flip=False):
 
 
 # compass order round the screen; (view, mirrored?)
-EIGHT = [('n', 'n', 0), ('ne', 'ne', 0), ('e', 'e', 0), ('se', 'se', 0), ('s', 's', 0), ('sw', 'se', 1), ('w', 'e', 1), ('nw', 'ne', 1)]
+EIGHT = [(d, d, 0) for d in ('n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw')]  # round 2: every view drawn, none mirrored
 
 
 def save(name, frames, ms, S):
@@ -154,20 +181,20 @@ def turntable(V, pal):
 def sheet(V, pal):
     """Model sheet: the 5 drawn views side by side, guide lines at band, chin, belt and feet rows."""
     W, H, pad = 15, 18, 4
-    im = Image.new('RGB', ((W + pad) * 5 + pad, H + pad * 2), (200, 200, 196))
+    im = Image.new('RGB', ((W + pad) * 8 + pad, H + pad * 2), (200, 200, 196))
     for y in (2, 5, 10, 16):
         for x in range(im.width): im.putpixel((x, pad + y), (230, 120, 120))
-    for i, k in enumerate(['s', 'se', 'e', 'ne', 'n']):
+    for i, k in enumerate(['s', 'se', 'e', 'ne', 'n', 'nw', 'w', 'sw']):
         paint(im, V[k]['s'], pal, pad + i * (W + pad), pad)
     return im.resize((im.width * 8, im.height * 8), Image.NEAREST)
 
 
 def main():
     w = load(); pal = w['c']; V = views(w)
-    print(save('v0.461-p8-warrior-turntable.gif', turntable(V, pal), 450, 8))
+    print(save('v0.465-p8r2-warrior-turntable.gif', turntable(V, pal), 450, 8))
     walk = [strip(V, pal, f) for f in ('a', 's', 'b', 's')]
-    print(save('v0.461-p8-warrior-walk8.gif', walk, 180, 5))
-    p = os.path.join(OUT, 'v0.461-p8-warrior-modelsheet.png'); sheet(V, pal).save(p); print(p)
+    print(save('v0.465-p8r2-warrior-walk8.gif', walk, 180, 5))
+    p = os.path.join(OUT, 'v0.465-p8r2-warrior-modelsheet.png'); sheet(V, pal).save(p); print(p)
     json.dump({k: v for k, v in V.items()}, open(os.path.join(HERE, 'player_dirs_warrior.json'), 'w'), indent=1)
 
 
