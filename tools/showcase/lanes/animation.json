@@ -3,6 +3,39 @@
  "title": "Animation lane",
  "clips": [
   {
+   "file": "v0.442-id3-ironshell-today.gif",
+   "title": "Ironshell idle today",
+   "version": "v0.443",
+   "date": "2026-12-14",
+   "tag": "Animation: idles round 3 (draft)",
+   "lane": "animation",
+   "note": "For comparison: the loop in the game now. Only the top 1-3 pixels of each feeler move (the tip wiggle you flagged)."
+  },
+  {
+   "file": "v0.442-id3-ironshell-takea.gif",
+   "title": "Feelers take A: sway together",
+   "version": "v0.443",
+   "date": "2026-12-14",
+   "tag": "Animation: idles round 3 (draft)",
+   "lane": "animation",
+   "note": "Each whole feeler now turns from where it meets the head: base barely moves, tip moves most. Both lean back slowly on the shell breath, the back one a beat behind, then it tastes the air twice.",
+   "ask": [
+    "Take A (sway together) or take B (one at a time)?"
+   ]
+  },
+  {
+   "file": "v0.442-id3-ironshell-takeb.gif",
+   "title": "Feelers take B: one at a time",
+   "version": "v0.443",
+   "date": "2026-12-14",
+   "tag": "Animation: idles round 3 (draft)",
+   "lane": "animation",
+   "note": "Same whole-feeler turn. Front feeler sweeps back and returns, then the back one, then both dip together on the breath.",
+   "ask": [
+    "Is the lean big enough, or should it swing further?"
+   ]
+  },
+  {
    "version": "v0.441",
    "date": "2026-12-14",
    "lane": "animation",
