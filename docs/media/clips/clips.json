@@ -12204,11 +12204,12 @@
   "tag": "Roofs",
   "file": "v0.432-roofs-town.png",
   "title": "Town 1: behind the townhouse",
-  "note": "Left: before, you stood on the townhouse roof. Right: now you walk behind it and the house fades so you can see yourself (same trick as trees, the chapel and the town gate). Same for the bank, forge, wizard tower, stable and well.",
+  "note": "Left: before, you stood on the townhouse roof. Right: now you walk behind it and the house fades so you can see yourself (same trick as trees, the chapel and the town gate). Same for the bank, forge, wizard tower, stable and well. Owner (Dec 14 14:54): fade on every building, same strength as trees; you should only get behind the roof, stopped where the back wall would be (checked: every footprint already reaches it, see RF1).",
   "ask": [
    "Does walking behind buildings (they fade) feel right, or would you rather some of them just block you like a wall?",
    "Is the fade strength OK (same as trees), or should buildings fade less?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.432",
