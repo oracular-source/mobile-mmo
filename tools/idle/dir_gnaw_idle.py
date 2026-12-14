@@ -9,6 +9,8 @@ his own side). Same beats and ms as the old loop; frame 0 == the stand pixel for
 West uses the same edits at mirrored columns (x -> 47 - x) on his own left drawing.
 Card ID2 (Dec 14): SNIFF 'a' (snout tip lifts 1 px) / 'b' (nose twitches 1 px back), no colour flash;
   cd tools/idle && python3 dir_gnaw_idle.py --sniff-takes -> tools/idle/sniff_a|sniff_b/gnaw_d8.json
+Card ID3 (Dec 14): SNIFF 'a2' (whole 2-px nose + outline lift 1 px) / 'a3' (1-px nose at the tip lifts 1 px);
+  cd tools/idle && python3 dir_gnaw_idle.py --sniff-takes3 -> tools/idle/sniff_a2|sniff_a3/gnaw_d8.json
   cd tools/idle && python3 dir_gnaw_idle.py  -> tools/idle/gnaw_d8.json + docs/media/clips/v0.428-id1-gnaw-{e,w}.gif"""
 import json, os, subprocess, sys
 from clip import save_clip
@@ -26,6 +28,9 @@ def load_dirs():
 
 
 SNIFF = 'flash'  # 'flash' (v0.428 look), 'a' (snout tip lifts 1 px), 'b' (nose twitches 1 px back); card ID2
+# card ID3 (owner Dec 14: take A is approved for the big rats, but on Gnawbone the inner nose pixel stays behind):
+#   'a2' the whole 2-px nose (both pink pixels) and its outline lift 1 px together;
+#   'a3' the nose shrinks to one pink pixel at the very tip and that pixel lifts 1 px (inner pixel becomes snout fur).
 
 
 def frame(base, breath=0, sniff=0, west=False, mode=None):
@@ -43,6 +48,14 @@ def frame(base, breath=0, sniff=0, west=False, mode=None):
             g[y][X(x)] = c
     if sniff and mode == 'b':  # ID2 take B: the 2-px nose slides 1 px back into the snout (stand already at the edge)
         for x, y, c in ((44, 10, 'p'), (46, 10, 'k'), (47, 10, '.')):
+            g[y][X(x)] = c
+    if sniff and mode == 'a2':  # ID3 take A2: nose (45,10)+(46,10) -> (45,9)+(46,9); outline follows above and below
+        for x, y, c in ((45, 9, 'p'), (46, 9, 'p'), (46, 8, 'k'), (47, 9, 'k'),
+                        (45, 10, 'A'), (46, 10, 'k'), (47, 10, '.')):
+            g[y][X(x)] = c
+    if sniff and mode == 'a3':  # ID3 take A3: one pink pixel at the tip (46,10) -> (46,9); (45,10) turns to snout fur
+        for x, y, c in ((46, 9, 'p'), (46, 8, 'k'), (47, 9, 'k'),
+                        (45, 10, 'A'), (46, 10, 'k'), (47, 10, '.')):
             g[y][X(x)] = c
     return out(g)
 
@@ -62,10 +75,10 @@ def check(fr, st, pal):
                         assert not (0 <= X < W and 0 <= Y < H) or f[Y][X] != '.', ('open outline', x, y)
 
 
-def sniff_takes():
-    """Card ID2: tools/idle/sniff_<a|b>/gnaw_d8.json (breath, tail unchanged; only the sniff beats differ)."""
+def sniff_takes(modes=('a', 'b')):
+    """Card ID2/ID3: tools/idle/sniff_<mode>/gnaw_d8.json (breath, tail unchanged; only the sniff beats differ)."""
     d = load_dirs(); pal = d['pal']; ms = [m for *_, m in SEQ]; res = {}
-    for mode in ('a', 'b'):
+    for mode in modes:
         fe = [frame(d['e'], b, s, mode=mode) for b, s, _ in SEQ]
         fw = [frame(d['w'], b, s, west=True, mode=mode) for b, s, _ in SEQ]
         check(fe, d['e'], pal); check(fw, d['w'], pal)
@@ -79,7 +92,9 @@ def sniff_takes():
 # rest, breath in, sniff, -, sniff, hold, breath out (identical to the old loop in rats.py)
 SEQ = [(0, 0, 700), (1, 0, 600), (1, 1, 90), (1, 0, 90), (1, 1, 90), (1, 0, 400), (0, 0, 700)]
 
-if __name__ == '__main__' and '--sniff-takes' in sys.argv:
+if __name__ == '__main__' and '--sniff-takes3' in sys.argv:  # card ID3: sniff_a2/ and sniff_a3/gnaw_d8.json
+    sniff_takes(('a2', 'a3')); print('ok sniff takes a2 a3')
+elif __name__ == '__main__' and '--sniff-takes' in sys.argv:
     sniff_takes(); print('ok sniff takes')
 elif __name__ == '__main__':
     d = load_dirs(); pal = d['pal']
