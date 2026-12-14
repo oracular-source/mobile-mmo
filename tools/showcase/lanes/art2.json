@@ -3,11 +3,11 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.414",
+   "version": "v0.415",
    "date": "2026-12-13",
    "lane": "art2",
    "tag": "Sound-walk notes",
-   "file": "v0.414-glade-gaps.png",
+   "file": "v0.415-glade-gaps.png",
    "title": "Ironshell's glade: two ways in from the creek (before | after)",
    "note": "Before: a solid line of trees between the creek bank (top) and his pond. After: two worn gaps, one left of the big fir and one right of it. In the game, x4.",
    "ask": [
@@ -15,11 +15,11 @@
    ]
   },
   {
-   "version": "v0.414",
+   "version": "v0.415",
    "date": "2026-12-13",
    "lane": "art2",
    "tag": "Sound-walk notes",
-   "file": "v0.414-old-shell.png",
+   "file": "v0.415-old-shell.png",
    "title": "Ironshell's old shell (before | after)",
    "note": "Before: a dark mossy dome with a hole, read as a rock. After: it lies on its back: pale ribbed belly, six empty leg husks bent up, the head casing split where he climbed out, one feeler; the fish bones beside it (the frog that sat on them moved). In the game, x6.",
    "ask": [
@@ -28,11 +28,11 @@
    ]
   },
   {
-   "version": "v0.414",
+   "version": "v0.415",
    "date": "2026-12-13",
    "lane": "art2",
    "tag": "Sound-walk notes",
-   "file": "v0.414-town-well.png",
+   "file": "v0.415-town-well.png",
    "title": "Town 1 well love pass (before | after)",
    "note": "Before: a smooth grey ring, thin posts, a bucket on a string. After: 12 cut stones lit from the top-left, a near face in two staggered courses with moss, a little shake roof like the townhouse's, a log roller with the rope wound on it and an iron crank, the bucket just drawn up and sitting wet on the rim. In the game, x5.",
    "ask": [
