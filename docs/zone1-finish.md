@@ -26,6 +26,8 @@ Owner, Dec 13 (Desk): **everything moves into Zone 1, the love pass included.** 
 - **Sound:** a cue for every monster and boss move; separate sliders (your sounds, monsters, ambience, music); music (OSRS meets Diablo 2, one quiet long loop per place); footsteps (judge on the phone); the Bard's Lullaby melody.
 - **Home-screen icon + the Oren's Heart name.**
 
+- **Boar cave in Wolfwood (owner, Dec 14):** a cave with a pack or two of boars and a boar boss; designed in Desk once Phase A's balance and bug passes are done (backlog card).
+
 ## Phase D: the final walk (everyone)
 - Desk's Zone 1 polish audit: walk every area, screenshot, one page of rough spots.
 - Dungeon 1 route review with the owner (done Dec 14: the cistern, 2 drowned-dead packs on floor 2, Art 2 PT4(2)), then more packs between the Drowned Prior and the Bellringer; Gnawbone's nest from any side; the crypt coffin candle.

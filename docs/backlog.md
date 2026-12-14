@@ -6,7 +6,7 @@ Value: H/M/L. Effort: S/M/L. Phase: when it fits.
 
 | Idea | Value | Effort | Phase |
 | --- | --- | --- | --- |
-| **Boar cave boss in Wolfwood (owner, play notes Dec 14, Desk):** a cave in Wolfwood you go into, fight a pack or two of boars, then a boar boss at the end. New content: decide whether it joins Zone 1 (the finish line puts everything in Zone 1) or waits; owner to say. | H | M | Zone 1? (ask) |
+| **Boar cave boss in Wolfwood (owner, play notes Dec 14, Desk):** a cave in Wolfwood you go into, fight a pack or two of boars, then a boar boss at the end. New content: decide whether it joins Zone 1 (the finish line puts everything in Zone 1) or waits; **Owner (Dec 14 14:38): yes, in Zone 1, but later**: design it after more balance/bug passes (Phase A done). | H | M | Zone 1, after Phase A |
 | **Moving water drags you (owner, play notes Dec 14; for when the crossroads creek gets its flow animation):** wading in moving water pushes you slightly downstream: a teaser for a current mechanic later (rapids, boat travel, puzzles). | M | S | with the creek animation |
 | **Living-world critters, more and less samey (owner, Dec 14 00:10, Sound; love pass):** more deer, rabbits and owls so places feel lively (nothing crazy). Later maybe a system that places critters by each area's own rules (what lives where, how many, herds of deer, packs) so they interact and it doesn't feel samey; owls stay on real perches (no floating). | M | M–L | Zone 1 love pass |
 | **The creek's sound (owner, Dec 14, Sound):** the crossroads creek still needs a proper look at its sound; maybe alongside an art pass on the creek (animated flow, see the S9 love pass note). | M | S–M | love pass |
