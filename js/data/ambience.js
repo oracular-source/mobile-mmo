@@ -1,5 +1,5 @@
 // Ambience numbers (Zone 1 sound step 3, Dec 11 soundboard): each area's bed and spot sounds, played by js/ambience.js.
-// Not loaded by the game yet: only the Sound showcase loads it until the owner picks a take.
+// In the game since Dec 13 (owner picked take C and asked for sounds tied to what you see).
 // Levels (measured with tools/amb_measure.py, since Claude can't listen): spot sounds about -52 to -46 LUFS (well under
 // a spell's ~-41 and a hit's ~-35, so fights always read over them); beds about -60 to -55 LUFS (felt more than heard).
 // Phone speakers: keep energy 300 Hz–3 kHz; nothing important below 250 Hz (phones can't play it).
@@ -34,17 +34,6 @@ const AMB_SOUNDS={
   // a gust through leaves: a short rush of bright noise
   amb_leaves:{vol:0.056,rev:0.05,layers:[
     {wave:'noise',hp:1500,bp:3000,bp1:2200,fdur:1.2,q:0.7,dur:1.2,att:0.4,vol:0.4,trem:[14,0.5]}]},
-};
-// Per area: bed (an AMB_BEDS name), bedVol, spotVol, spots: [{s: AMB_SOUNDS name, every: [min, max] s between plays,
-// vol/pitch: [min, max] random range, pan: how far left/right (0–1), far: chance it's heard far away, burst/burstGap:
-// several plays in a row, first: extra s before the first play, lively: 1 = only in the lively take}].
-const AMBIENCE={
-  // Crossroads (dusk, open road hub): wind, songbirds in the few trees, a crow, the signpost creaking.
-  crossroads:{bed:'wind_open',spots:[
-    {s:'amb_chirp',every:[6,14],pitch:[0.9,1.15],vol:[0.6,1],burst:[1,3],burstGap:[0.25,0.6],far:0.3},
-    {s:'amb_crow',every:[18,35],pitch:[0.95,1.05],far:0.7},
-    {s:'amb_creak',every:[20,40],pitch:[0.9,1.1],pan:0.3},
-    {s:'amb_leaves',every:[10,20],vol:[0.5,1],lively:1}]},
 };
 
 // Town 1 and Wolfwood (helper draft, Dec 11)
@@ -122,24 +111,6 @@ Object.assign(AMB_SOUNDS,{
     {wave:'sawtooth',f0:330,f1:280,drop:0.3,dur:0.3,att:0.025,vol:0.3,bp:800,q:3,trem:[55,0.7],drive:2},
     {wave:'noise',bp:900,q:2.5,dur:0.28,att:0.02,vol:0.2,trem:[55,0.8]}]},
 });
-Object.assign(AMBIENCE,{
-  // Town 1 (cozy round square at dusk): the hearth crackling, the stable, a door, the smithy and a dog far off.
-  town1:{bed:'bed_tw_hearth',spots:[
-    {s:'amb_tw_crackle',every:[7,14],vol:[0.5,1],pitch:[0.9,1.15],burst:[1,4],burstGap:[0.06,0.3],pan:0.3},
-    {s:'amb_tw_horse',every:[25,50],pitch:[0.92,1.08],far:0.6,pan:0.6},
-    {s:'amb_tw_anvil',every:[18,35],pitch:[0.98,1.02],burst:[2,3],burstGap:[0.55,0.75],far:0.9},
-    {s:'amb_tw_door',every:[30,60],pitch:[0.9,1.1],far:0.4},
-    {s:'amb_tw_dog',every:[22,45],pitch:[0.92,1.08],burst:[1,3],burstGap:[0.28,0.45],far:0.9},
-    {s:'amb_tw_well',every:[30,60],pitch:[0.95,1.05],far:0.3,lively:1}]},
-  // Wolfwood (old dark forest going sick, dusk hush): wind in the firs, owls, a far howl, creaks, twigs, a woodpecker.
-  wolfwood:{bed:'bed_ww_firs',spots:[
-    {s:'amb_ww_owl',every:[12,25],pitch:[0.94,1.06],far:0.5},
-    {s:'amb_ww_howl',every:[45,80],pitch:[0.95,1.05],far:0.7,first:15},
-    {s:'amb_ww_branch',every:[15,30],pitch:[0.85,1.1],pan:0.5},
-    {s:'amb_ww_twig',every:[18,40],pitch:[0.9,1.15],far:0.4},
-    {s:'amb_ww_peck',every:[25,50],pitch:[0.95,1.05],far:0.85},
-    {s:'amb_ww_raven',every:[25,45],pitch:[0.92,1.05],far:0.6,lively:1}]},
-});
 
 // Sunken Graveyard and Ruined Chapel (helper draft, Dec 11)
 // Ambience for the Sunken Graveyard (surface) and the Ruined Chapel grounds. Loaded after js/data/ambience.js.
@@ -208,24 +179,6 @@ Object.assign(AMB_SOUNDS,{
     {wave:'triangle',f0:330,att:0.8,dur:1.4,vol:0.2,lp:700,vib:[5,10]},
     {wave:'triangle',f0:494,att:0.9,dur:1.3,vol:0.13,lp:1000,vib:[4.5,12],detune:6},
     {wave:'noise',bp:600,q:4,att:0.8,dur:1.3,vol:0.08}]},
-});
-Object.assign(AMBIENCE,{
-  // Sunken Graveyard (moonlit, wet, undead): cold low wind, drips and lapping water, a raven, the gate, a far chapel toll.
-  graveyard:{bed:'bed_gy_wind',bedVol:1,spots:[
-    {s:'amb_gy_drip',every:[6,12],pitch:[0.85,1.2],vol:[0.6,1],burst:[1,3],burstGap:[0.4,1.2],far:0.3},
-    {s:'amb_gy_lap',every:[9,16],pitch:[0.9,1.1],vol:[0.6,1],pan:0.5},
-    {s:'amb_gy_raven',every:[20,40],pitch:[0.92,1.06],burst:[1,2],burstGap:[0.5,0.9],far:0.6},
-    {s:'amb_gy_gate',every:[30,55],pitch:[0.9,1.1],pan:0.4,far:0.3},
-    {s:'amb_gy_bell',every:[45,80],pitch:[0.98,1.02],pan:0.3,first:10,burst:[1,2],burstGap:[3.5,4.5],far:0.5},
-    {s:'amb_gy_soil',every:[20,40],pitch:[0.85,1.15],vol:[0.6,1],lively:1}]},
-  // Ruined Chapel (fen cult in a forest monastery): roof wind, embers, garden birds, a fish, the fallen bell, a far chant.
-  chapel:{bed:'bed_ch_wind',bedVol:1,spots:[
-    {s:'amb_ch_ember',every:[6,12],pitch:[0.85,1.2],vol:[0.5,1],burst:[1,2],burstGap:[0.3,0.8],pan:0.5},
-    {s:'amb_ch_finch',every:[9,16],pitch:[0.9,1.12],vol:[0.6,1],far:0.4},
-    {s:'amb_ch_plop',every:[18,35],pitch:[0.85,1.15],pan:0.6,far:0.3},
-    {s:'amb_ch_bell',every:[25,50],pitch:[0.97,1.03],pan:0.4,far:0.4},
-    {s:'amb_ch_chant',every:[50,90],pitch:[0.97,1.03],pan:0.3,first:15,far:0.8},
-    {s:'amb_leaves',every:[12,22],vol:[0.5,1],lively:1}]},
 });
 
 // Underground: Rat Tunnel, crypt, Dungeon 1 floors 1 and 2 (helper draft, Dec 11)
@@ -364,42 +317,185 @@ Object.assign(AMB_SOUNDS,{
     {wave:'sine',f0:495,dur:1.9,att:1.6,vol:0.3,vib:[4.4,10]},
     {wave:'triangle',f0:660,dur:1.8,att:1.7,vol:0.15,vib:[3.7,10],lp:900}]},
 });
-Object.assign(AMBIENCE,{
-  // Rat Tunnel (damp earth burrows): muddy drips, soil trickling, claws skittering far off, a rare tiny squeak.
-  rat_tunnel:{bed:'bed_ug_damp',spots:[
-    {s:'amb_rt_drip',every:[6,14],pitch:[0.9,1.12],vol:[0.6,1],burst:[1,2],burstGap:[0.7,1.6],far:0.3},
-    {s:'amb_rt_trickle',every:[16,32],pitch:[0.9,1.1],vol:[0.6,1],far:0.4},
-    {s:'amb_rt_scurry',every:[20,45],pitch:[0.9,1.1],far:0.7},
-    {s:'amb_rt_clod',every:[30,60],pitch:[0.9,1.1],far:0.3},
-    {s:'amb_rt_squeak',every:[25,50],pitch:[0.9,1.15],far:0.8,lively:1}]},
-  // Crypt (stone, bones, the Skeleton King's throne room): clear echoing drips, bones settling, a cold draught, stone grinding.
-  crypt:{bed:'bed_ug_crypt',spots:[
-    {s:'amb_cy_drip',every:[7,15],pitch:[0.92,1.1],vol:[0.6,1],burst:[1,2],burstGap:[0.8,1.8],far:0.3},
-    {s:'amb_cy_bones',every:[25,50],pitch:[0.9,1.1],far:0.6},
-    {s:'amb_cy_draught',every:[20,40],pitch:[0.9,1.1],vol:[0.6,1],pan:0.9},
-    {s:'amb_cy_grind',every:[40,70],pitch:[0.9,1.05],far:0.5},
-    {s:'amb_cy_pebble',every:[25,45],pitch:[0.9,1.15],far:0.4,lively:1}]},
-  // Dungeon 1 floor 1 (catacomb, refectory hall, flooded chamber): drips into water, lapping, a chain, a far bell, faint chant.
-  dungeon1:{bed:'bed_ug_vault',spots:[
-    {s:'amb_d1_drip',every:[6,13],pitch:[0.9,1.12],vol:[0.6,1],burst:[1,2],burstGap:[0.9,2],far:0.3},
-    {s:'amb_d1_lap',every:[12,22],pitch:[0.9,1.1],vol:[0.6,1],far:0.4},
-    {s:'amb_d1_chain',every:[25,45],pitch:[0.95,1.05],far:0.5},
-    {s:'amb_d1_bell',every:[45,80],pitch:[0.98,1.02],far:0.5,pan:0.3,first:10},
-    {s:'amb_d1_chant',every:[50,90],pitch:[0.98,1.02],pan:0.4,first:15,lively:1}]},
-  // Dungeon 1 floor 2 (bell foundry, ritual hall round the ember pit, Malrec's sanctum): cooling metal ticks, a far hammer,
-  // embers crackling and hissing, faint whispers, the ritual hum swelling.
-  dungeon1_f2:{bed:'bed_ug_forge',spots:[
-    {s:'amb_d2_tick',every:[6,14],pitch:[0.85,1.15],vol:[0.5,1],burst:[1,3],burstGap:[0.4,1.5]},
-    {s:'amb_d2_ember',every:[9,18],pitch:[0.9,1.1],vol:[0.6,1],pan:0.5},
-    {s:'amb_d2_hiss',every:[25,45],pitch:[0.9,1.1],pan:0.5},
-    {s:'amb_d2_hammer',every:[30,60],pitch:[0.97,1.03],far:0.8,burst:[2,3],burstGap:[1,1.3],first:8},
-    {s:'amb_d2_whisper',every:[30,55],pitch:[0.9,1.1],far:0.6,pan:0.9},
-    {s:'amb_d2_swell',every:[40,70],pitch:[1,1],pan:0.2,first:10,lively:1}]},
+
+// Critter and zone sounds (helper, Dec 13): crow take-off, frog, rabbit, deer, bat, the dog; creek, pool, fire, brazier loops.
+// Sound zones and critter reactions (helper draft, Dec 13): loops that fade in near water and fire, and one-shots
+// played where a critter reacts (crows taking off, a frog, a rabbit bolting, a deer, a bat, the town dog).
+// Loaded after js/data/ambience.js; same formats (beds: js/ambience.js ambBedBuild, spots: js/audio.js sfxLayer).
+// Bed levels are for standing right next to the source (the engine fades them with distance): about -50 to -47 LUFS.
+Object.assign(AMB_BEDS,{
+  // a small creek over stones: a steady water rush that flutters fast (babble), two narrow "bubbling" bands that hop
+  // around quickly (the gurgle that tells water from wind), and a slow swell underneath
+  bed_creek:{layers:[
+    {wave:'noise',bp:1300,q:0.6,vol:0.03,gust:[0.45,1,0.12]},
+    {wave:'noise',bp:1000,q:5,vol:0.03,gust:[0.1,1,0.09],sweep:[600,2000,0.07]},
+    {wave:'noise',bp:1600,q:6,vol:0.021,gust:[0.1,1,0.11],sweep:[900,2600,0.06]},
+    {wave:'noise',hp:300,lp:900,vol:0.018,gust:[0.4,1,3]}]},
+  // still water lapping at an edge: soft dull swells every second or so, a slow low gurgle, no rush
+  bed_pool:{layers:[
+    {wave:'noise',hp:250,lp:750,vol:0.085,gust:[0.1,1,1.1],sweep:[500,900,1.4]},
+    {wave:'noise',bp:600,q:4,vol:0.055,gust:[0,1,0.5],sweep:[380,950,0.35]}]},
+  // a campfire: a warm breathing flame body that wavers, a soft upper roar, and a faint fast crackle grain on top
+  // (real pops come from the crackle spot sounds)
+  bed_fire:{layers:[
+    {wave:'noise',hp:280,lp:900,vol:0.06,gust:[0.4,1,0.45],sweep:[650,1200,0.8]},
+    {wave:'noise',bp:700,q:1,vol:0.02,gust:[0.3,1,1.5]},
+    {wave:'noise',bp:2000,q:1.2,vol:0.012,gust:[0,1,0.03]}]},
+  // a brazier indoors: a smaller, higher, quieter flame (about 4 dB under the campfire)
+  bed_brazier:{layers:[
+    {wave:'noise',hp:400,lp:1300,vol:0.028,gust:[0.4,1,0.35],sweep:[900,1600,0.6]},
+    {wave:'noise',bp:2200,q:1.4,vol:0.01,gust:[0,1,0.025]}]},
 });
+Object.assign(AMB_SOUNDS,{
+  // a crow taking off right nearby: a rough nasal "caah" (buzzy throat through two nasal formants, slightly falling);
+  // soft attack so several overlapping crows blend into a flock
+  crit_caw:{vol:0.34,rev:0.08,layers:[
+    {wave:'sawtooth',f0:720,f1:560,drop:0.25,dur:0.24,att:0.025,vol:0.3,bp:1150,q:2.5,trem:[42,0.55],drive:2,vib:[6,25]},
+    {wave:'sawtooth',f0:722,f1:562,drop:0.25,dur:0.2,att:0.03,vol:0.12,bp:2300,q:3},
+    {wave:'noise',bp:1400,q:1.8,dur:0.2,att:0.03,vol:0.2}]},
+  // a crow's wings beating as it lifts off: four soft feathery whooshes, each a little weaker
+  crit_wings:{vol:0.36,rev:0.04,layers:[
+    {wave:'noise',bp:750,bp1:460,fdur:0.08,q:0.9,dur:0.08,att:0.025,vol:0.5},
+    {wave:'noise',bp:780,bp1:480,fdur:0.08,q:0.9,dur:0.08,att:0.025,vol:0.42,at:0.1},
+    {wave:'noise',bp:820,bp1:500,fdur:0.08,q:0.9,dur:0.08,att:0.025,vol:0.32,at:0.2},
+    {wave:'noise',bp:860,bp1:520,fdur:0.08,q:0.9,dur:0.08,att:0.025,vol:0.22,at:0.3}]},
+  // a frog: a low creaky "rib-bit", a pulsing buzz through a throaty vowel band, the second pulse a bit higher
+  crit_frog:{vol:0.5,rev:0.06,layers:[
+    {wave:'sawtooth',f0:170,f1:155,drop:0.1,dur:0.1,att:0.015,vol:0.5,bp:550,q:4,trem:[65,0.9],drive:1.5},
+    {wave:'sawtooth',f0:190,f1:165,drop:0.13,dur:0.13,att:0.015,vol:0.5,bp:750,q:4,trem:[70,0.9],drive:1.5,at:0.15}]},
+  // a rabbit bolting through grass: a quick dry rustle, grainy, fading fast
+  crit_rustle:{vol:0.28,rev:0.03,layers:[
+    {wave:'noise',bp:1800,bp1:1300,fdur:0.25,q:0.8,lp:3000,dur:0.25,att:0.02,vol:0.5,trem:[32,0.7]},
+    {wave:'noise',bp:1200,q:1,dur:0.15,att:0.01,vol:0.3,at:0.1,trem:[26,0.6]}]},
+  // a deer bounding away: three soft hoof thumps on earth (a quick falling knock gives weight) with leaves rustling
+  crit_deer:{vol:0.107,rev:0.05,layers:[
+    {wave:'sine',f0:540,f1:286,drop:0.05,dur:0.08,att:0.004,vol:0.5},
+    {wave:'noise',hp:300,lp:1200,dur:0.05,att:0.003,vol:0.3},
+    {wave:'sine',f0:522,f1:275,drop:0.05,dur:0.08,att:0.004,vol:0.42,at:0.2},
+    {wave:'noise',hp:300,lp:1200,dur:0.05,att:0.003,vol:0.25,at:0.2},
+    {wave:'sine',f0:504,f1:264,drop:0.05,dur:0.08,att:0.004,vol:0.32,at:0.4},
+    {wave:'noise',hp:300,lp:1200,dur:0.05,att:0.003,vol:0.2,at:0.4},
+    {wave:'noise',bp:1700,q:0.7,dur:0.5,att:0.12,vol:0.12,trem:[20,0.6]}]},
+  // a bat: three tiny squeaks, quick and soft, slightly wobbly
+  crit_bat:{vol:0.096,rev:0.1,layers:[
+    {wave:'triangle',f0:2800,f1:2300,drop:0.025,dur:0.025,att:0.004,vol:0.5,bp:2500,q:2,vib:[40,50]},
+    {wave:'triangle',f0:2650,f1:2200,drop:0.025,dur:0.025,att:0.004,vol:0.4,bp:2400,q:2,at:0.06},
+    {wave:'triangle',f0:2900,f1:2400,drop:0.025,dur:0.025,att:0.004,vol:0.35,bp:2600,q:2,at:0.13}]},
+  // the village dog barking close: one rough "ruff!" (a buzzy throat through a vowel band, a fast drop in pitch,
+  // breathy noise on top, a quick attack)
+  dog_bark:{vol:0.39,rev:0.06,layers:[
+    {wave:'sawtooth',f0:330,f1:230,drop:0.14,dur:0.17,att:0.01,vol:0.4,bp:800,q:2,drive:2.5,trem:[50,0.5],vib:[8,30]},
+    {wave:'sawtooth',f0:331,f1:231,drop:0.14,dur:0.13,att:0.01,vol:0.15,bp:1500,q:3},
+    {wave:'noise',bp:1000,q:1.5,dur:0.12,att:0.008,vol:0.3}]},
+  // the dog waking up: a short nasal huff through the nose, with a soft low "mrrf" under it
+  dog_huff:{vol:0.44,rev:0.04,layers:[
+    {wave:'noise',bp:950,bp1:560,fdur:0.25,q:2,dur:0.25,att:0.03,vol:0.5,trem:[28,0.6]},
+    {wave:'triangle',f0:210,f1:170,drop:0.2,dur:0.2,att:0.04,vol:0.25,bp:600,q:3,trem:[30,0.6],at:0.05}]},
+});
+// Test areas for tools/amb_measure.py only (not real areas): every new spot, and each loop.
+
+// Per area (owner, Dec 13: take C's level; nearby sounds come from things you can see). bed: the area's quiet layer
+// (AMB_BEDS name), bedVol, spotVol. loops: zones that fade in near their source [{bed, at, range (tiles), vol}].
+// spots: [{s: AMB_SOUNDS name, at: where from ('obj:a,b' map objects, 'tile:~F' map tiles, 'room' anywhere close,
+// 'far' unplaced faint background), range: heard up to this many tiles from the source, every: [min, max] s (halved in
+// the game: take C), vol/pitch: [min, max] random range, burst/burstGap: several plays in a row, first: wait before the
+// first play, lively: 1 = only in take C (always on in the game)}]. The door, the well chain, the random crow, the
+// graveyard gate and the horse/dog spot sounds were cut (owner: only what you can see; critters now make their own).
+const AMBIENCE={
+  // Town 1: the campfire crackles where it burns, the anvil rings from the forge, birds in the trees. The horses and the
+  // dog by the smith make their own sounds (AMB_CRITTER).
+  town1:{bed:'wind_open',bedVol:0.7,loops:[{bed:'bed_fire',at:'obj:campfire',range:6}],spots:[
+    {s:'amb_tw_crackle',at:'obj:campfire',range:8,every:[6,12],vol:[0.5,1],pitch:[0.9,1.15],burst:[1,4],burstGap:[0.06,0.3]},
+    {s:'amb_tw_anvil',at:'obj:forge',range:24,every:[18,35],pitch:[0.98,1.02],burst:[2,3],burstGap:[0.55,0.75]},
+    {s:'amb_chirp',at:'tile:T',range:10,every:[10,20],pitch:[0.9,1.15],vol:[0.6,1],burst:[1,3],burstGap:[0.25,0.6],lively:1}]},
+  // Crossroads: wind, the creek rushing as you walk up to it, songbirds and leaf gusts in the trees, the signpost creak,
+  // the campfire.
+  crossroads:{bed:'wind_open',loops:[{bed:'bed_creek',at:'tile:~',range:7},{bed:'bed_fire',at:'obj:campfire',range:5}],spots:[
+    {s:'amb_chirp',at:'tile:T',range:10,every:[6,14],pitch:[0.9,1.15],vol:[0.6,1],burst:[1,3],burstGap:[0.25,0.6]},
+    {s:'amb_creak',at:'obj:signpost',range:9,every:[20,40],pitch:[0.9,1.1]},
+    {s:'amb_tw_crackle',at:'obj:campfire',range:7,every:[6,12],vol:[0.5,1],pitch:[0.9,1.15],burst:[1,4],burstGap:[0.06,0.3]},
+    {s:'amb_leaves',at:'tile:T',range:8,every:[10,20],vol:[0.5,1],lively:1}]},
+  // Wolfwood: wind in the firs; branches, twigs, a woodpecker, owls and a raven in the trees; the wolf howl from the den's
+  // direction, far off; the hunters' campfire.
+  wolfwood:{bed:'bed_ww_firs',loops:[{bed:'bed_fire',at:'obj:campfire',range:5}],spots:[
+    {s:'amb_ww_owl',at:'tile:F,T',range:14,every:[12,25],pitch:[0.94,1.06]},
+    {s:'amb_ww_howl',at:'far',every:[45,80],pitch:[0.95,1.05],first:15},
+    {s:'amb_ww_branch',at:'tile:F,T',range:10,every:[15,30],pitch:[0.85,1.1]},
+    {s:'amb_ww_twig',at:'tile:F,T',range:9,every:[18,40],pitch:[0.9,1.15]},
+    {s:'amb_ww_peck',at:'tile:F,T',range:16,every:[25,50],pitch:[0.95,1.05]},
+    {s:'amb_tw_crackle',at:'obj:campfire',range:7,every:[6,12],vol:[0.5,1],pitch:[0.9,1.15],burst:[1,4],burstGap:[0.06,0.3]},
+    {s:'amb_ww_raven',at:'tile:F,T,t',range:14,every:[25,45],pitch:[0.92,1.05],lively:1}]},
+  // Sunken Graveyard: cold wind; the pool laps and drips; a raven in the dead oak; the bell tower tolls; soil shifts on
+  // fresh graves.
+  graveyard:{bed:'bed_gy_wind',loops:[{bed:'bed_pool',at:'tile:~',range:6}],spots:[
+    {s:'amb_gy_drip',at:'tile:~',range:8,every:[6,12],pitch:[0.85,1.2],vol:[0.6,1],burst:[1,3],burstGap:[0.4,1.2]},
+    {s:'amb_gy_lap',at:'tile:~',range:7,every:[9,16],pitch:[0.9,1.1],vol:[0.6,1]},
+    {s:'amb_gy_raven',at:'obj:dead_oak tile:t',range:14,every:[20,40],pitch:[0.92,1.06],burst:[1,2],burstGap:[0.5,0.9]},
+    {s:'amb_gy_bell',at:'obj:bell_tower',range:45,every:[45,80],pitch:[0.98,1.02],first:10,burst:[1,2],burstGap:[3.5,4.5]},
+    {s:'amb_gy_soil',at:'obj:fresh_dig,barrow,pine_box',range:7,every:[20,40],pitch:[0.85,1.15],vol:[0.6,1],lively:1}]},
+  // Ruined Chapel: wind through the broken roof; embers in the ash circle, the book pyre and the censers; birds in the
+  // trees; a fish in the pond; the fallen bell when the wind catches it; the cult chanting far off.
+  chapel:{bed:'bed_ch_wind',loops:[{bed:'bed_fire',at:'obj:ash_circle,book_pyre',range:4,vol:0.7},{bed:'bed_pool',at:'tile:~',range:4,vol:0.8}],spots:[
+    {s:'amb_ch_ember',at:'obj:ash_circle,book_pyre,hung_censer',range:7,every:[6,12],pitch:[0.85,1.2],vol:[0.5,1],burst:[1,2],burstGap:[0.3,0.8]},
+    {s:'amb_ch_finch',at:'tile:T,F',range:10,every:[9,16],pitch:[0.9,1.12],vol:[0.6,1]},
+    {s:'amb_ch_plop',at:'tile:~',range:7,every:[18,35],pitch:[0.85,1.15]},
+    {s:'amb_ch_bell',at:'obj:fallen_bell',range:14,every:[25,50],pitch:[0.97,1.03]},
+    {s:'amb_ch_chant',at:'far',every:[50,90],pitch:[0.97,1.03],first:15},
+    {s:'amb_leaves',at:'tile:T,F',range:8,every:[12,22],vol:[0.5,1],lively:1}]},
+  // Rat Tunnel: damp air; drips from the roof and into the puddles; earth trickling and clods falling close by; claws
+  // skittering somewhere in the burrows.
+  rat_tunnel:{bed:'bed_ug_damp',loops:[{bed:'bed_pool',at:'tile:~',range:5,vol:0.6}],spots:[
+    {s:'amb_rt_drip',at:'room',range:8,every:[6,14],pitch:[0.9,1.12],vol:[0.6,1],burst:[1,2],burstGap:[0.7,1.6]},
+    {s:'amb_rt_trickle',at:'room',range:8,every:[16,32],pitch:[0.9,1.1],vol:[0.6,1]},
+    {s:'amb_rt_scurry',at:'room',range:10,every:[20,45],pitch:[0.9,1.1]},
+    {s:'amb_rt_clod',at:'room',range:8,every:[30,60],pitch:[0.9,1.1]},
+    {s:'amb_rt_squeak',at:'far',every:[25,50],pitch:[0.9,1.15],lively:1}]},
+  // Crypt: hushed cold air; drips from the vault; bones settling in the walls and coffins; a draught; stone grinding on
+  // the sarcophagi; the braziers burning.
+  crypt:{bed:'bed_ug_crypt',loops:[{bed:'bed_brazier',at:'obj:brazier',range:4}],spots:[
+    {s:'amb_cy_drip',at:'room',range:8,every:[7,15],pitch:[0.92,1.1],vol:[0.6,1],burst:[1,2],burstGap:[0.8,1.8]},
+    {s:'amb_cy_bones',at:'obj:bone_wall,coffin,sarcophagus,smashed_coffin,open_coffin',range:10,every:[25,50],pitch:[0.9,1.1]},
+    {s:'amb_cy_draught',at:'room',range:8,every:[20,40],pitch:[0.9,1.1],vol:[0.6,1]},
+    {s:'amb_cy_grind',at:'obj:sarcophagus,coffin',range:9,every:[40,70],pitch:[0.9,1.05]},
+    {s:'amb_cy_pebble',at:'room',range:8,every:[25,45],pitch:[0.9,1.15],lively:1}]},
+  // Dungeon 1 floor 1: the vault hum; drips and lapping in the flooded chamber; the cage's chain; the braziers; a bell and
+  // the chant far above.
+  dungeon1:{bed:'bed_ug_vault',loops:[{bed:'bed_brazier',at:'obj:brazier',range:4},{bed:'bed_pool',at:'tile:z',range:6}],spots:[
+    {s:'amb_d1_drip',at:'room',range:8,every:[6,13],pitch:[0.9,1.12],vol:[0.6,1],burst:[1,2],burstGap:[0.9,2]},
+    {s:'amb_d1_lap',at:'tile:z',range:7,every:[12,22],pitch:[0.9,1.1],vol:[0.6,1]},
+    {s:'amb_d1_chain',at:'obj:cage',range:10,every:[25,45],pitch:[0.95,1.05]},
+    {s:'amb_d1_bell',at:'far',every:[45,80],pitch:[0.98,1.02],first:10},
+    {s:'amb_d1_chant',at:'far',every:[50,90],pitch:[0.98,1.02],first:15,lively:1}]},
+  // Dungeon 1 floor 2: the ritual hum; metal cooling and the hammer at the bell mold; the ember pit crackling and hissing;
+  // braziers; whispers close by; the ritual swelling.
+  dungeon1_f2:{bed:'bed_ug_forge',loops:[{bed:'bed_fire',at:'tile:K',range:5,vol:0.8},{bed:'bed_brazier',at:'obj:brazier',range:4}],spots:[
+    {s:'amb_d2_tick',at:'obj:bell_mold',range:10,every:[6,14],pitch:[0.85,1.15],vol:[0.5,1],burst:[1,3],burstGap:[0.4,1.5]},
+    {s:'amb_d2_ember',at:'tile:K obj:brazier',range:7,every:[9,18],pitch:[0.9,1.1],vol:[0.6,1]},
+    {s:'amb_d2_hiss',at:'tile:K',range:8,every:[25,45],pitch:[0.9,1.1]},
+    {s:'amb_d2_hammer',at:'obj:bell_mold',range:30,every:[30,60],pitch:[0.97,1.03],burst:[2,3],burstGap:[1,1.3],first:8},
+    {s:'amb_d2_whisper',at:'room',range:8,every:[30,55],pitch:[0.9,1.1]},
+    {s:'amb_d2_swell',at:'far',every:[40,70],pitch:[1,1],first:10,lively:1}]},
+};
+// Critters (called from js/world.js as they react). s: sounds played together, at: their offsets (s), p: chance each
+// plays, delay: random wait (crows taking off together caw a moment apart), range: tiles, max per win s (a flock is
+// capped so it never turns to noise), vol/pitch ranges.
+const AMB_CRITTER={
+  crow:{s:['crit_caw','crit_wings'],at:[0,0.05],p:[1,0.8],delay:[0,0.35],range:14,max:4,win:0.8,pitch:[0.92,1.08]},
+  frog:{s:['crit_frog'],range:9,max:2,win:1,pitch:[0.9,1.12],vol:[0.6,1]},
+  rabbit:{s:['crit_rustle','amb_ww_twig'],at:[0,0.08],p:[1,0.5],range:10,pitch:[0.9,1.1]},
+  deer:{s:['crit_deer'],range:12,pitch:[0.95,1.05]},
+  owl:{s:['amb_ww_owl'],range:16,pitch:[0.95,1.05]},
+  horse:{s:['amb_tw_horse'],range:12,pitch:[0.92,1.08]},
+  bat:{s:['crit_bat'],range:9,max:2,pitch:[0.9,1.15],vol:[0.5,1]},
+  dog_bark:{s:['dog_bark'],range:16,max:3,win:1,pitch:[0.96,1.04]},
+  dog_huff:{s:['dog_huff'],range:8,pitch:[0.95,1.05]},
+};
+// The game plays take C (owner, Dec 13): bed ×1.4, spots twice as often, the lively extras on.
+const AMB_GAME={bed:1.4,rate:2,lively:1};
 
 // Button names on the Sound showcase.
 const AMB_LABEL={amb_chirp:'songbird',amb_crow:'crow',amb_creak:'signpost creak',amb_leaves:'gust in the leaves',
-  amb_tw_crackle:'hearth crackle',amb_tw_anvil:'far anvil',amb_tw_dog:'dog barking',amb_tw_horse:'horse snort',amb_tw_door:'door opening',amb_tw_well:'well chain + bucket',
+  amb_tw_crackle:'hearth crackle',amb_tw_anvil:'far anvil',amb_tw_dog:'dog barking',amb_tw_horse:'horse snort',
   amb_ww_owl:'owl',amb_ww_branch:'branch groan',amb_ww_twig:'twig snap',amb_ww_peck:'woodpecker',amb_ww_howl:'far wolf howl',amb_ww_raven:'raven',
   amb_gy_drip:'drip in the pool',amb_gy_lap:'water lapping',amb_gy_raven:'raven',amb_gy_gate:'iron gate',amb_gy_bell:'far chapel bell',amb_gy_soil:'soil shifting',
   amb_ch_ember:'ash-circle embers',amb_ch_finch:'garden bird',amb_ch_plop:'fish in the pond',amb_ch_bell:'fallen bell in the wind',amb_ch_chant:'far cult chant',

@@ -868,16 +868,19 @@ function nearWater(A,x,y){let best=null,bd=1e9;const tx=Math.floor(x/T),ty=Math.
     let px=Math.max(a*T+4,Math.min(a*T+12,x)),py=Math.max(b*T+4,Math.min(b*T+12,y));if(A.wetV&&A.wetV(px,py)<0.05){px=a*T+8;py=b*T+8} // banks curve (v0.52): land in the drawn water, never on a bit of bank
     const d=Math.hypot(px-x,py-y);if(d<bd){bd=d;best={x:px,y:py}}}
   return best}
+// A critter's sound from where it is (js/ambience.js; Dec 13, owner: sounds come from what you see).
+function ambCrit(kind,c){if(typeof ambCritter==='function')ambCritter(kind,c.x,c.y)}
 function updateAreaCritters(A,dt){
   const cr=areaCritters(A),inView=(x,y)=>x>camX-16&&x<camX+VW+16&&y>camY-16&&y<camY+VH+16;
   cr.forEach(c=>{const d=Math.hypot(c.x-player.x,c.y-player.y),home=Math.hypot(c.hx-player.x,c.hy-player.y);c.t+=dt;
     if(c.kind==='crow'){
       if(c.st==='sit'){c.pk-=dt;if(c.pk<=0){c.pk=vr(0.8,3);if(Math.random()<0.5)c.dir*=-1;else c.peck=0.25}if(c.peck>0)c.peck-=dt;
-        if(d<(c.ground?34:26)&&player.dead<=0){c.st='fly';c.t=0;c.vx=(c.x>player.x?1:-1)*vr(30,46);c.vy=-vr(22,36);c.dir=c.vx>0?1:-1}}
+        if(d<(c.ground?34:26)&&player.dead<=0){c.st='fly';c.t=0;ambCrit('crow',c);c.vx=(c.x>player.x?1:-1)*vr(30,46);c.vy=-vr(22,36);c.dir=c.vx>0?1:-1}}
       else if(c.st==='fly'){c.x+=c.vx*dt;c.y+=c.vy*dt;c.vy-=6*dt;if(c.t>3){c.st='gone';c.t=0}}
       else if(c.t>12&&home>150){c.st='sit';c.x=c.hx;c.y=c.hy;c.t=0}} // back on its perch once you're well away
     else if(c.kind==='frog'){
       if(c.st==='sit'){c.hop-=dt;if(c.hop<=0){c.hop=vr(2,6);const nx=c.hx+vr(-6,6),ny=c.hy+vr(-4,4);if(!blocked(nx,ny)){c.dir=nx>c.x?1:-1;c.x=nx;c.y=ny;c.jump=0.2}}if(c.jump>0)c.jump-=dt;
+        if(d<90&&d>=28&&player.dead<=0){c.croak=(c.croak==null?vr(0.5,3):c.croak)-dt;if(c.croak<=0){c.croak=vr(2.5,7);ambCrit('frog',c)}} // croaks when you're near (owner, Dec 13), silent when it jumps
         if(d<28&&player.dead<=0){const w=nearWater(A,c.x,c.y);
           // Leap for the nearest water and plop in where it lands (v0.49.1, owner: they used to splash on dry ground).
           // A frog with no water within reach just hides in the reeds.
@@ -889,7 +892,7 @@ function updateAreaCritters(A,dt){
       // (v0.59) sits and nibbles, now and then hops a step; gets close and it bolts away from you and is gone in the trees.
       if(c.st==='sit'){c.hop-=dt;if(c.hop<=0){c.hop=vr(1.5,5);if(Math.random()<0.4){const nx=c.hx+vr(-8,8),ny=c.hy+vr(-5,5);if(!blocked(nx,ny)){c.dir=nx>c.x?1:-1;c.x=nx;c.y=ny;c.jump=0.18}}else c.nib=0.6}
         if(c.jump>0)c.jump-=dt;if(c.nib>0)c.nib-=dt;
-        if(d<40&&player.dead<=0){const a=Math.atan2(c.y-player.y,c.x-player.x)+vr(-0.5,0.5);c.vx=Math.cos(a)*78;c.vy=Math.sin(a)*78;c.dir=c.vx>0?1:-1;c.st='run';c.t=0}}
+        if(d<40&&player.dead<=0){const a=Math.atan2(c.y-player.y,c.x-player.x)+vr(-0.5,0.5);c.vx=Math.cos(a)*78;c.vy=Math.sin(a)*78;c.dir=c.vx>0?1:-1;c.st='run';c.t=0;ambCrit('rabbit',c)}}
       else if(c.st==='run'){const nx=c.x+c.vx*dt,ny=c.y+c.vy*dt;c.jump=Math.abs(Math.sin(c.t*14))*3;
         if(blocked(nx,ny)||c.t>1.1){c.st='gone';c.t=0;c.jump=0}else{c.x=nx;c.y=ny}} // into the undergrowth
       else if(c.t>10&&home>130){c.st='sit';c.x=c.hx;c.y=c.hy;c.t=0}}
@@ -898,7 +901,7 @@ function updateAreaCritters(A,dt){
       // watches you; closer still and she bounds off into the trees and is gone until you've left.
       if(c.st==='sit'){c.hop-=dt;if(c.hop<=0){c.hop=vr(2,6);c.up=Math.random()<0.35?vr(1,2.5):0;if(Math.random()<0.3){const nx=c.hx+vr(-10,10),ny=c.hy+vr(-5,5);if(!blocked(nx,ny)){c.dir=nx>c.x?1:-1;c.x=nx;c.y=ny}}}
         if(c.up>0)c.up-=dt;c.alert=d<96&&player.dead<=0;if(c.alert)c.dir=player.x>c.x?1:-1;
-        if(d<56&&player.dead<=0){const a=Math.atan2(c.y-player.y,c.x-player.x)+vr(-0.4,0.4);c.vx=Math.cos(a)*92;c.vy=Math.sin(a)*92;c.dir=c.vx>0?1:-1;c.st='run';c.t=0}}
+        if(d<56&&player.dead<=0){const a=Math.atan2(c.y-player.y,c.x-player.x)+vr(-0.4,0.4);c.vx=Math.cos(a)*92;c.vy=Math.sin(a)*92;c.dir=c.vx>0?1:-1;c.st='run';c.t=0;ambCrit('deer',c)}}
       else if(c.st==='run'){const nx=c.x+c.vx*dt,ny=c.y+c.vy*dt;c.jump=Math.abs(Math.sin(c.t*9))*4;
         if(blocked(nx,ny)||c.t>1.6){c.st='gone';c.t=0;c.jump=0}else{c.x=nx;c.y=ny}}
       else if(c.t>14&&home>170){c.st='sit';c.x=c.hx;c.y=c.hy;c.t=0}}
@@ -907,6 +910,7 @@ function updateAreaCritters(A,dt){
       // few steps (a horse tied at the rail stays put). They're tame: come close and they lift their heads and turn to look at you, they never bolt.
       if(c.coat===undefined){c.coat=(A.crit.filter(q=>q.kind==='horse').indexOf(c))%3;c.pose='graze';c.hop=vr(1,4)}
       c.hop-=dt;if(c.walk>0){c.walk-=dt;const nx=c.x+c.vx*dt,ny=c.y+c.vy*dt;if(blocked(nx+c.dir*16,ny)||blocked(nx-c.dir*16,ny)||blocked(nx,ny)||Math.hypot(nx-c.hx,ny-c.hy)>14||A.crit.some(q=>q!==c&&q.kind==='horse'&&Math.abs(q.x-nx)<36&&Math.abs(q.y-ny)<20)) /* v0.223: the bigger horses (35 long) keep their own room */c.walk=0; /* v0.190: never walk into another horse */else{c.x=nx;c.y=ny}}
+      if(d<150&&player.dead<=0){c.snort=(c.snort==null?vr(2,8):c.snort)-dt;if(c.snort<=0){c.snort=vr(9,22);ambCrit('horse',c)}} // snorts now and then (Dec 13)
       const near=d<52&&player.dead<=0;
       c.look=near;if(near){c.pose='stand';c.dir=player.x>c.x?1:-1;c.walk=0}
       else if(c.hop<=0){c.hop=vr(2,6);const r=Math.random();
@@ -927,7 +931,9 @@ function updateAreaCritters(A,dt){
       if(c.dart>0)c.dart-=dt;else if(d<30&&player.dead<=0&&Math.random()<dt*3)c.dart=0.6;
       c.a+=c.sp*dt*(c.dart>0?5:1);const nx=c.hx+Math.cos(c.a)*c.rx,ny=c.hy+Math.sin(c.a)*c.ry;
       if(!A.wetV||A.wetV(nx,ny)>0.12){c.x=nx;c.y=ny}else c.sp=-c.sp} // turn back before the bank
-    else if(c.kind==='owl'){c.blink-=dt;if(c.blink<-0.15)c.blink=vr(2,6);const dx=player.x-c.x;c.look=Math.abs(dx)<20?0:dx<0?-1:1}
+    else if(c.kind==='bat'){if(d<130&&player.dead<=0){c.sq=(c.sq==null?vr(1,6):c.sq)-dt;if(c.sq<=0){c.sq=vr(3,9);ambCrit('bat',{x:c.hx,y:c.hy})}}} // bats chitter round their belfry (Dec 13)
+    else if(c.kind==='owl'){if(d<230&&player.dead<=0){c.hoo=(c.hoo==null?vr(3,12):c.hoo)-dt;if(c.hoo<=0){c.hoo=vr(12,26);ambCrit('owl',c)}} // hoots from its branch (Dec 13)
+      c.blink-=dt;if(c.blink<-0.15)c.blink=vr(2,6);const dx=player.x-c.x;c.look=Math.abs(dx)<20?0:dx<0?-1:1}
   });
   if(A.waterSpots.length){A.ripT-=dt;if(A.ripT<=0){A.ripT=vr(0.5,1.4);const v=A.waterSpots.filter(w=>inView(w.x,w.y));if(v.length){const w=v[Math.floor(Math.random()*v.length)];A.rip.push({x:w.x+vr(-6,6),y:w.y+vr(-5,5),t:A.tint==='earth'?-0.4:0,drip:A.tint==='earth'})}if(A.tint==='earth')A.ripT+=vr(0.8,2)}} // in a cave the rings come from drips off the roof: a drop falls first, and less often
   A.rip.forEach(r=>r.t+=dt);A.rip=A.rip.filter(r=>r.t<1.6);

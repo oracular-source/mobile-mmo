@@ -80,3 +80,8 @@ Claude can't listen, so each sound is rendered offline (`/tmp`-style script: Off
 - Takes: A sparse (no bed, spots ×0.7), B bed + spots, C lively (bed ×1.4, spots ×2, `lively` extras).
 - Levels (`tools/amb_measure.py`): spots -50 to -46 LUFS, rare big ones (bells, the far wolf howl) to -46, beds ~-58 median; dungeons sparser and a little quieter than outside. Measuring note: render a spot starting 0.3 s in; at 0 s a sharp attack measured 2–13 dB too quiet.
 - Kept apart from monster voices on purpose: the far wolf howl is a long smooth rise and fall (the wolf's notice is a short buzzy growl), tunnel squeaks are single soft "eeps" far off, crypt bones are slow hollow knocks (the skeleton rattle is fast bright clicks), chants are wordless and swell in with no sharp start.
+
+## Ambience in the game (Dec 13, owner's notes on the soundboard)
+- Owner: take C's level, a little louder is fine, plus a slider; **a nearby sound plays only if you can see what makes it** (doors that never open and the well chain were cut); only the far wolf howl, the cult chant and far bells stay as faint unplaced background ("adds to the ambiance").
+- Built: spots come from map objects/tiles within range (smoothstep falloff, far end of the range muffled, panned by side), zones (creek, pools, fires) fade in near their nearest source, critters sound when they react (crows staggered into a ragged flock, frogs croak when you're near but not on the jump, rabbits rustle + twig, deer, horses, owls, bats, the new town dog). One Ambience bus with its own slider.
+- Still to judge by playing on a phone: overall level vs monster cues in a fight (owner plays by ear), whether anything repeats too often.

@@ -1,21 +1,30 @@
-// Ambience engine (Zone 1 sound step 3, Dec 11 soundboard): each area's quiet background. Not loaded by the game yet:
-// only the Sound showcase loads it until the owner picks a take. Needs js/audio.js (sfxBuild, sfxBuildSound) and
-// js/data/ambience.js (AMB_BEDS, AMB_SOUNDS, AMBIENCE, AMB_TAKES).
-// Two parts, after docs/research/sound-design.md (OSRS area sounds, Minecraft's silence):
-// 1. the bed: a very quiet, never-ending layer (wind in the open, a damp hum underground). Looped noise or tones through
-//    filters, with the level and filter drifting slowly at random ("gusts") so it never sounds like a stuck loop.
-// 2. spots: short one-off sounds (a bird, a drip, a far bell) that fire now and then at random times, at random spots
-//    left and right, sometimes far away (quieter, duller, more echo). Their recipes use the same layer format as SOUNDS.
-// Uses Math.random only (never the game's rng()), so the sim never changes.
-let ambNow=null;
+// Ambience (Zone 1 sound step 3): each area's background, played in the game since Dec 13. Needs js/audio.js and
+// js/data/ambience.js. Owner (Dec 13): take C's level, and every nearby sound comes from something you can see: a fire
+// crackles where the fire is, drips come from the water, crows caw as they take off, frogs croak when you're near.
+// Only a few far-off sounds (the wolf howl, the cult chant, the far bell) stay unplaced, faint in the background.
+// Four parts:
+// 1. the bed: a very quiet, never-ending layer for the whole area (wind in the open, a damp hum underground), its level
+//    and filter drifting at random so it never sounds like a stuck loop.
+// 2. zones (`loops`): the same kind of layer tied to things on the map (water, fires); it fades in as you walk up to the
+//    nearest one and moves left/right with where it is.
+// 3. spots: short sounds that fire now and then from a random source of their kind within hearing range (a drip from a
+//    water tile, a crackle from a campfire), louder the closer it is, duller far away. `at` says where they come from:
+//    'obj:campfire,brazier' (map objects), 'tile:~' (map tiles), 'room' (anywhere close by: drips in a cave) or 'far'
+//    (not placed: faint background).
+// 4. critters: js/world.js calls ambCritter(kind, x, y) when a crow takes off, a frog croaks, a rabbit bolts...
+// Uses Math.random only (never the game's rng()), so the sim never changes. Everything goes through one bus with its own
+// slider (Settings → Sound → Ambience).
+let ambNow=null,ambBusN=null,ambClock=0;
+function ambT(){return typeof T!=='undefined'?T:16} // tile size (the soundboard page has no game loaded)
+function ambVolume(){const s=typeof settings!=='undefined'?settings:null;return (s&&typeof s.ambVol==='number'?s.ambVol:70)/100}
+function ambBus(){if(!actx)return null;if(!ambBusN){ambBusN=actx.createGain();ambBusN.connect(amaster)}return ambBusN}
 // Drift a parameter to random values between lo and hi, one step every `step` s (±40%), from t0 to t1, smoothly.
 function ambDrift(p,lo,hi,step,t0,t1,from){let t=t0,v=from!=null?from:lo+(hi-lo)*Math.random();p.setValueAtTime(v,t0);
   while(t<t1){t+=step*(0.6+Math.random()*0.8);v=lo+(hi-lo)*Math.random();p.linearRampToValueAtTime(v,t)}return v}
-// Build a bed into `out` from t0 to t1 (for live play the drift is scheduled ahead in chunks by ambTick; offline it's
-// all scheduled at once). Bed layer fields: wave ('noise' or an oscillator type), f0 (Hz, tones), detune, hp/bp/lp, q,
-// vol, gust [lo, hi, step s] (level drifts between lo and hi times vol), sweep [lo Hz, hi Hz, step s] (the band/low-pass
-// filter drifts: wind rising and falling), trem [rate, depth] (a steady flutter, e.g. leaves).
-function ambBedBuild(ctx,nb,bed,out,t0,vol){const bus=ctx.createGain();bus.gain.setValueAtTime(0.0001,t0);bus.gain.exponentialRampToValueAtTime(1,t0+2);bus.connect(out);
+// Build a bed (or a zone loop) into `out` from t0. Layer fields: wave ('noise' or an oscillator type), f0 (Hz, tones),
+// detune, hp/bp/lp, q, vol, gust [lo, hi, step s] (level drifts between lo and hi times vol), sweep [lo Hz, hi Hz, step s]
+// (the band/low-pass filter drifts), trem [rate, depth] (a steady flutter). The drift is scheduled ahead by ambBedDrift.
+function ambBedBuild(ctx,nb,bed,out,t0,vol,fadeIn){const bus=ctx.createGain();bus.gain.setValueAtTime(0.0001,t0);bus.gain.exponentialRampToValueAtTime(1,t0+(fadeIn||2));bus.connect(out);
   const parts=[];
   bed.layers.forEach(L=>{let s;if(L.wave==='noise'){s=ctx.createBufferSource();s.buffer=nb;s.loop=true;s.start(t0,Math.random()*0.9)}
     else{s=ctx.createOscillator();s.type=L.wave;s.frequency.value=L.f0;if(L.detune)s.detune.value=L.detune;s.start(t0)}
@@ -24,43 +33,84 @@ function ambBedBuild(ctx,nb,bed,out,t0,vol){const bus=ctx.createGain();bus.gain.
     if(L.trem){const tg=ctx.createGain(),[r,dp]=L.trem;tg.gain.value=1-dp/2;const o=ctx.createOscillator();o.frequency.value=r;const og=ctx.createGain();og.gain.value=dp/2;o.connect(og);og.connect(tg.gain);o.start(t0);node.connect(tg);node=tg;parts.push({stop:t=>o.stop(t)})}
     const g=ctx.createGain();g.gain.value=L.vol*vol;node.connect(g);g.connect(bus);
     parts.push({src:s,g:g,L:L,sw:sw,vol:L.vol*vol,gv:null,sv:null,stop:t=>s.stop(t)})});
-  return {bus:bus,parts:parts}}
-// Schedule each layer's gusts and sweeps from t0 to t1.
+  return {bus:bus,parts:parts,until:t0}}
 function ambBedDrift(b,t0,t1){b.parts.forEach(P=>{const L=P.L;if(!L)return;
   if(L.gust)P.gv=ambDrift(P.g.gain,L.gust[0]*P.vol,L.gust[1]*P.vol,L.gust[2],t0,t1,P.gv);
-  if(L.sweep&&P.sw)P.sv=ambDrift(P.sw.frequency,L.sweep[0],L.sweep[1],L.sweep[2],t0,t1,P.sv)})}
-// One spot sound: its recipe from AMB_SOUNDS, a random pitch and level inside the spot's range, a random side, and
-// sometimes far away. Returns the length it rings (s).
-function ambSpot(ctx,nb,rv,master,S,t,vol,far){const R=AMB_SOUNDS[S.s];if(!R)return 0;const rr=(a,d)=>a?a[0]+(a[1]-a[0])*Math.random():d;
-  const pan=ctx.createStereoPanner?ctx.createStereoPanner():null,v=vol*(R.vol||1)*rr(S.vol,1)*(far?AMB_FAR.vol:1);
-  let out=master;if(pan){pan.pan.value=(Math.random()*2-1)*(S.pan!=null?S.pan:0.7);pan.connect(master);out=pan}
+  if(L.sweep&&P.sw)P.sv=ambDrift(P.sw.frequency,L.sweep[0],L.sweep[1],L.sweep[2],t0,t1,P.sv)});b.until=t1}
+function ambBedStop(b,t){if(!b)return;b.bus.gain.cancelScheduledValues(t);b.bus.gain.setValueAtTime(b.bus.gain.value,t);b.bus.gain.linearRampToValueAtTime(0,t+0.8);
+  b.parts.forEach(P=>{try{P.stop(t+0.9)}catch(e){}});setTimeout(()=>{try{b.bus.disconnect()}catch(e){}},1100)}
+// One sound from AMB_SOUNDS at a level, a side (-1 left .. 1 right) and optionally far (duller, more echo).
+function ambPlay(ctx,nb,rv,out,name,t,vol,pan,far,pitch){const R=AMB_SOUNDS[name];if(!R)return 0;
+  let o=out;if(ctx.createStereoPanner){const p=ctx.createStereoPanner();p.pan.value=Math.max(-0.9,Math.min(0.9,pan||0));p.connect(out);o=p}
   const R2=far?Object.assign({},R,{rev:(R.rev||0)+AMB_FAR.rev}):R;
-  const end=sfxBuildSound(ctx,nb,rv,out,R2,t,rr(S.pitch,1),v,far?AMB_FAR.lp:0);return end-t}
-// Plan the spots for one stretch: each spot fires every `every` [min, max] s (divided by the take's rate), optionally in a
-// little burst (`burst` [min, max] plays, `burstGap` [min, max] s apart: a bird's two chirps, drips in a row).
-function ambPlan(A,take,t0,t1,next){const T=AMB_TAKES[take],out=[];(A.spots||[]).forEach((S,i)=>{
-  if(S.lively&&!T.lively)return;const ev=S.every.map(x=>x/T.rate);
-  let t=next[i]!=null?next[i]:t0+ev[0]*Math.random()+ (S.first||0);
-  while(t<t1){const far=Math.random()<(S.far||0),n=S.burst?Math.round(S.burst[0]+(S.burst[1]-S.burst[0])*Math.random()):1;
-    let tt=t;for(let k=0;k<n;k++){out.push({t:tt,S:S,far:far});tt+=S.burstGap?S.burstGap[0]+(S.burstGap[1]-S.burstGap[0])*Math.random():0.3}
-    t+=ev[0]+(ev[1]-ev[0])*Math.random()}
-  next[i]=t});return out}
-// Live: start an area's ambience with a take ('a' sparse, 'b' bed + spots, 'c' lively). Replaces whatever was playing.
-function ambStart(area,take){ambStop();const A=typeof AMBIENCE!=='undefined'&&AMBIENCE[area];if(!A||!sfxOn())return;audioWake();if(!actx)return;
-  const T=AMB_TAKES[take||'b'],ctx=actx,t0=ctx.currentTime+0.05,vol=SFX_BASE*(typeof sfxVol==='function'?sfxVol('amb'):1)*AMB_LEVEL;
-  const bus=ctx.createGain();bus.connect(amaster);
-  const bed=A.bed&&T.bed>0&&AMB_BEDS[A.bed]?ambBedBuild(ctx,anoise,AMB_BEDS[A.bed],bus,t0,vol*T.bed*(A.bedVol||1)):null;
-  ambNow={area:area,take:take,bus:bus,bed:bed,next:{},until:t0,timer:null,vol:vol};
-  const tick=()=>{if(!ambNow)return;const now=ctx.currentTime,t1=now+3;if(t1<=ambNow.until)return;
-    if(ambNow.bed)ambBedDrift(ambNow.bed,ambNow.until,t1);
-    ambPlan(A,take||'b',ambNow.until,t1,ambNow.next).forEach(p=>ambSpot(ctx,anoise,arev,bus,p.S,Math.max(p.t,now+0.01),vol*(A.spotVol||1),p.far));
-    ambNow.until=t1};
-  tick();ambNow.timer=setInterval(tick,1000)}
-function ambStop(){if(!ambNow)return;clearInterval(ambNow.timer);const n=actx.currentTime,b=ambNow.bus;b.gain.setValueAtTime(b.gain.value,n);b.gain.linearRampToValueAtTime(0,n+0.6);
-  const bed=ambNow.bed;if(bed)bed.parts.forEach(P=>{try{P.stop(n+0.7)}catch(e){}});setTimeout(()=>{try{b.disconnect()}catch(e){}},900);ambNow=null}
+  return sfxBuildSound(ctx,nb,rv,o,R2,t,pitch||1,vol*(R.vol||1)*(far?AMB_FAR.vol:1),far?AMB_FAR.lp:0)-t}
+// How loud a sound d px away is, heard up to `range` px: full close by, fading smoothly to nothing at the edge.
+function ambFall(d,range){const k=Math.max(0,1-d/range);return k*k*(3-2*k)}
+// Where a spot or zone can come from in this area (pixel centres), cached per area. null = not placed.
+function ambSources(A,at){if(!A||!at||at==='far'||at==='room')return null;A.ambSrc=A.ambSrc||{};if(A.ambSrc[at])return A.ambSrc[at];
+  const out=[];
+  at.split(' ').forEach(part=>{const [kind,list]=part.split(':'),ks=(list||'').split(',');
+    if(kind==='obj')(A.objs||[]).forEach(o=>{if(ks.indexOf(o.kind)>=0)out.push({x:(o.x+(o.w||1)/2)*ambT(),y:(o.y+(o.h||1)/2)*ambT()})});
+    if(kind==='tile')for(let y=0;y<A.h;y++){const r=A.rows[y];for(let x=0;x<A.w;x++)if(ks.indexOf(r[x])>=0)out.push({x:x*T+ambT()/2,y:y*T+ambT()/2})}});
+  return A.ambSrc[at]=out}
+function ambRR(a,d){return a?a[0]+(a[1]-a[0])*Math.random():d}
+// Play one spot sound (with its burst) from where it comes from. Live game: from a real source within range of you.
+// Soundboard (no map): from a random spot at a random distance.
+function ambFire(S,A,lx,ly,t,vol){const ctx=actx,bus=ambBus(),R=(S.range||12)*ambT();let x,y,far=false;
+  if(S.at==='far'){far=true;x=lx+(Math.random()*2-1)*R;y=ly}
+  else{const src=ambSources(A,S.at);
+    if(src){const near=src.filter(p=>Math.abs(p.x-lx)<R&&Math.abs(p.y-ly)<R&&Math.hypot(p.x-lx,p.y-ly)<R);if(!near.length)return;const p=near[Math.floor(Math.random()*near.length)];x=p.x;y=p.y}
+    else{const a=Math.random()*6.283,r=(S.at==='room'?ambRR([2,6]):ambRR([1,R/T*0.8]))*ambT();x=lx+Math.cos(a)*r;y=ly+Math.sin(a)*r}}
+  const d=Math.hypot(x-lx,y-ly),k=far?1:ambFall(d,R);if(k<0.02)return;
+  if(!far&&d>R*0.6)far=true; // the far end of the range sounds far: duller, more echo
+  const pan=(x-lx)/(R*0.6),v=vol*(S.v?ambRR(S.v):ambRR(S.vol,1))*k,n=S.burst?Math.round(ambRR(S.burst)):1;let tt=t;
+  for(let i=0;i<n;i++){ambPlay(ctx,anoise,arev,bus,S.s,tt,v,pan,far,ambRR(S.pitch,1));tt+=ambRR(S.burstGap,0.3)}}
+// Start an area. key = the map name (AMBIENCE key). In the game this runs from ambTick when you change area; the
+// soundboard calls it with a take.
+function ambStart(key,take){ambStop();const A0=typeof AMBIENCE!=='undefined'&&AMBIENCE[key];if(!A0||!sfxOn())return;audioWake();if(!actx||actx.state!=='running'){ambNow={key:key,wait:1};return}
+  const Tk=take?AMB_TAKES[take]:AMB_GAME,ctx=actx,t0=ctx.currentTime+0.05,vol=SFX_BASE*AMB_LEVEL,bus=ambBus(),
+    map=take?null:(typeof curArea==='function'?curArea():null);
+  const bed=A0.bed&&Tk.bed>0&&AMB_BEDS[A0.bed]?ambBedBuild(ctx,anoise,AMB_BEDS[A0.bed],bus,t0,vol*Tk.bed*(A0.bedVol||1)):null;
+  const loops=(A0.loops||[]).map(Z=>{const src=ambSources(map,Z.at);if(!AMB_BEDS[Z.bed]||(map&&!(src&&src.length)))return null;
+    const pan=ctx.createStereoPanner?ctx.createStereoPanner():null,g=ctx.createGain();g.gain.value=take?0.35:0.0001;if(pan){g.connect(pan);pan.connect(bus)}else g.connect(bus);
+    return {Z:Z,src:src,g:g,pan:pan,b:ambBedBuild(ctx,anoise,AMB_BEDS[Z.bed],g,t0,vol*(Z.vol||1),0.5)}}).filter(Boolean);
+  ambNow={key:key,A0:A0,map:map,take:take,Tk:Tk,bed:bed,loops:loops,next:{},vol:vol*(A0.spotVol||1),t:0};
+  if(take)ambNow.timer=setInterval(()=>ambStep(0,0),250)}
+function ambStop(){if(!ambNow)return;if(ambNow.timer)clearInterval(ambNow.timer);if(actx){const n=actx.currentTime;ambBedStop(ambNow.bed,n);(ambNow.loops||[]).forEach(L=>ambBedStop(L.b,n))}ambNow=null}
+// One step (every 0.25 s): keep the drift scheduled, set each zone's level from how close you are, fire spots that are due.
+function ambStep(lx,ly){const N=ambNow;if(!N||N.wait||!actx)return;const ctx=actx,now=ctx.currentTime,ahead=now+3;
+  if(ambBusN)ambBusN.gain.setTargetAtTime(ambVolume(),now,0.1);
+  if(N.bed&&N.bed.until<ahead)ambBedDrift(N.bed,Math.max(N.bed.until,now),ahead+2);
+  N.loops.forEach(L=>{if(L.b.until<ahead)ambBedDrift(L.b,Math.max(L.b.until,now),ahead+2);if(!L.src)return;
+    const R=(L.Z.range||6)*ambT();let bd=1e9,bx=0;L.src.forEach(p=>{if(Math.abs(p.x-lx)>R||Math.abs(p.y-ly)>R)return;const d=Math.hypot(p.x-lx,p.y-ly);if(d<bd){bd=d;bx=p.x-lx}});
+    L.g.gain.setTargetAtTime(Math.max(0.0001,ambFall(bd,R)),now,0.4);if(L.pan)L.pan.pan.setTargetAtTime(Math.max(-0.7,Math.min(0.7,bx/(R*0.8))),now,0.4)});
+  const spots=N.A0.spots||[];spots.forEach((S,i)=>{if(S.lively&&!N.Tk.lively)return;const ev=S.every.map(x=>x/N.Tk.rate);
+    if(N.next[i]==null)N.next[i]=now+ev[0]*Math.random()+(S.first||0);
+    if(now>=N.next[i]){N.next[i]=now+ambRR(ev);ambFire(S,N.map,lx,ly,now+0.02,N.vol)}})}
+// Called every game tick from js/update.js: follows the area you're in and where you stand.
+function ambTick(dt){if(!sfxOn()||ambVolume()<=0){if(ambNow&&!ambNow.take)ambStop();return}
+  const key=typeof AREA_OF!=='undefined'?AREA_OF[zoneId]:null;
+  if(!ambNow||ambNow.take||ambNow.key!==key||(ambNow.wait&&actx&&actx.state==='running')){if(ambNow&&ambNow.take)return;if(key&&AMBIENCE[key])ambStart(key);else ambStop()}
+  ambClock+=dt;if(ambClock<0.25)return;ambClock=0;if(typeof player!=='undefined')ambStep(player.x,player.y)}
+// A critter did something (js/world.js): play its sound from where it is. Crows taking off together each caw a moment
+// apart (a murder of crows), capped so a big flock doesn't become noise.
+const ambCritLast={};
+function ambCritter(kind,x,y){const C=AMB_CRITTER[kind];if(!C||!sfxOn()||!actx||actx.state!=='running'||typeof player==='undefined')return;
+  if(ambBus())ambBusN.gain.value=ambVolume();
+  const now=actx.currentTime,L=ambCritLast[kind]=(ambCritLast[kind]||[]).filter(t=>now-t<(C.win||1));if(L.length>=(C.max||2))return;L.push(now);
+  const R=(C.range||12)*ambT(),d=Math.hypot(x-player.x,y-player.y),k=ambFall(d,R);if(k<0.02)return;
+  const t=now+0.02+ambRR(C.delay,0),pan=(x-player.x)/(R*0.6),v=SFX_BASE*AMB_LEVEL*k,far=d>R*0.6;
+  C.s.forEach((n,i)=>{if(C.p&&Math.random()>C.p[i])return;ambPlay(actx,anoise,arev,ambBus(),n,t+(C.at?C.at[i]:0),v*ambRR(C.vol,1),pan,far,ambRR(C.pitch,1))})}
 // One spot sound on its own (soundboard buttons).
-function ambOne(name,far){if(!sfxOn())return;audioWake();if(!actx)return;ambSpot(actx,anoise,arev,amaster,{s:name},actx.currentTime+0.02,SFX_BASE*AMB_LEVEL*AMB_SOLO,far)}
-// Offline render of T s of an area in a take, for measuring levels without listening (tools/amb_measure.py).
+function ambOne(name,far){if(!sfxOn())return;audioWake();if(!actx)return;ambPlay(actx,anoise,arev,ambBus(),name,actx.currentTime+0.02,SFX_BASE*AMB_LEVEL*AMB_SOLO,0,far)}
+// Offline render of T s of an area in a take, for measuring levels without listening (tools/amb_measure.py). Spots come
+// from random spots at random distances (no map), zones at a middle level.
 function ambRender(ctx,area,take,T){const A=AMBIENCE[area],Tk=AMB_TAKES[take],b=sfxBuild(ctx),vol=SFX_BASE*AMB_LEVEL;
   if(A.bed&&Tk.bed>0){const bed=ambBedBuild(ctx,b.nb,AMB_BEDS[A.bed],b.m,0,vol*Tk.bed*(A.bedVol||1));ambBedDrift(bed,0,T)}
-  ambPlan(A,take,0,T,{}).forEach(p=>ambSpot(ctx,b.nb,b.rv,b.m,p.S,p.t,vol*(A.spotVol||1),p.far))}
+  (A.loops||[]).forEach(Z=>{if(!AMB_BEDS[Z.bed])return;const g=ctx.createGain();g.gain.value=0.35;g.connect(b.m);ambBedDrift(ambBedBuild(ctx,b.nb,AMB_BEDS[Z.bed],g,0,vol*(Z.vol||1),0.5),0,T)});
+  ambPlan(A,take,0,T,{}).forEach(p=>ambPlay(ctx,b.nb,b.rv,b.m,p.S.s,p.t,vol*(A.spotVol||1)*ambRR(p.S.vol,1)*(p.S.at==='far'?1:0.55),Math.random()*1.4-0.7,p.S.at==='far'||Math.random()<0.3,ambRR(p.S.pitch,1)))}
+// Plan the spots of a stretch (measuring tool): each fires every `every` [min, max] s divided by the take's rate.
+function ambPlan(A,take,t0,t1,next){const Tk=AMB_TAKES[take],out=[];(A.spots||[]).forEach((S,i)=>{
+  if(S.lively&&!Tk.lively)return;const ev=S.every.map(x=>x/Tk.rate);let t=next[i]!=null?next[i]:t0+ev[0]*Math.random()+(S.first||0);
+  while(t<t1){const n=S.burst?Math.round(ambRR(S.burst)):1;let tt=t;for(let k=0;k<n;k++){out.push({t:tt,S:S});tt+=ambRR(S.burstGap,0.3)}t+=ambRR(ev)}
+  next[i]=t});return out}

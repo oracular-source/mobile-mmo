@@ -8839,5 +8839,18 @@
   "ask": [
    "Does it read as sniffing the ground? Good to go in?"
   ]
+ },
+ {
+  "version": "v0.381",
+  "date": "2026-12-13",
+  "lane": "sound",
+  "tag": "Sound: town dog",
+  "file": "v0.381-town-dog.gif",
+  "title": "The dog by the forge",
+  "note": "New critter in Town 1: sleeps, lifts its head with a huff when you come close, barks if you walk right up (sounds from the ambience).",
+  "ask": [
+   "Does the dog read as a dog while asleep?",
+   "Right spot and right amount of barking?"
+  ]
  }
 ]
