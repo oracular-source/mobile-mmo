@@ -2,7 +2,7 @@
 Body and feet stay planted; only the back bristles, an ear and the snout (boar) or the two feelers and the shell (beetle) move.
 Round 2 (owner): belly sag removed (read wrong), breath moved to the back; mandible click removed (pincers stay still).
 Round 3 (owner): boar back breath and sniff made subtler; boar saved as v0.367, the Ironshell clip is left as it was (v0.366).
-Run from tools/idle: python3 boar_beetle.py  -> docs/media/clips/v0.387-idle-boar.gif (round 7) and tools/idle/<key>.json"""
+Run from tools/idle: python3 boar_beetle.py  -> docs/media/clips/v0.390-idle-boar.gif (round 8) and tools/idle/<key>.json"""
 import json, os
 from clip import load_today, save_clip
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,6 +23,8 @@ def done(g):
 
 
 # ---------- Thornback boar ----------
+# Round 8 (owner): going down didn't work; he now RAISES his nose instead: the head lifts 1 px, then 2 px into the
+# headroom above it (rigid, tusk untouched), sniffs the air with quick 1-px rocks, and settles. Tail flicks 4x per loop.
 # Round 7 (owner, Dec 13): motion liked; the tusk must stay whole and straight in every frame, so the dip now moves the
 # whole head (columns 22-27: eye, snout and tusk) down 1-2 px as one rigid piece instead of bending it. Ear wiggle kept
 # (head up only). New: a quick tail flick at the rump (up, then down), offset from the ear wiggle.
@@ -45,7 +47,7 @@ def outline_gaps(g):
 
 def boar_frame(base, tilt=0, ear=None, tail=None):
     g = grid(base); old = grid(base)
-    if tilt:  # the head (rows 4-10, columns 22-27) dips as one rigid block, so the tusk keeps today's exact shape
+    if tilt:  # the head (rows 4-10, columns 22-27) moves as one rigid block (negative = raised), so the tusk keeps today's exact shape
         for y in range(4, 11):
             for x in range(22, 28):
                 g[y][x] = '.'
@@ -53,6 +55,8 @@ def boar_frame(base, tilt=0, ear=None, tail=None):
             for x in range(22, 28):
                 if old[y][x] != '.':
                     g[y + tilt][x] = old[y][x]
+        if tilt < 0:  # raised: today's shoulder-to-head outline pixel would now cut across the neck; it becomes back colour
+            g[4][21] = 'd'
     if ear == 'up':  # ear tip pricks up 1 px
         put(g, [(21, 3, 'k'), (21, 4, 'd')])
     if ear == 'fwd':  # ear tip flops forward 1 px
@@ -66,12 +70,13 @@ def boar_frame(base, tilt=0, ear=None, tail=None):
 def boar():
     rows, pal = load_today('boar')
     F = lambda **k: boar_frame(rows, **k)
-    seq = [  # ear wiggle, tail flick, small head dip with a 1-px snuffle and a second tail flick, ear wiggle; ~3.6 s
-        (F(), 700), (F(ear='up'), 120), (F(), 100), (F(ear='fwd'), 130), (F(), 250),
-        (F(tail='up'), 90), (F(tail='down'), 90), (F(), 120),
-        (F(tilt=1), 120), (F(tilt=2), 200), (F(tilt=2, tail='up'), 90), (F(tilt=2, tail='down'), 90), (F(tilt=2), 40),
-        (F(tilt=1), 100), (F(tilt=2), 320), (F(tilt=1), 120),
-        (F(), 450), (F(ear='up'), 110), (F(ear='fwd'), 130), (F(), 250),
+    seq = [  # tail flick, ear wiggle, nose up + 3 sniffs (1-px rocks) with a tail flick, two more tail flicks; ~3.7 s
+        (F(), 400), (F(tail='up'), 80), (F(tail='down'), 80), (F(), 300),
+        (F(ear='up'), 120), (F(), 100), (F(ear='fwd'), 130), (F(), 300),
+        (F(tilt=-1), 120), (F(tilt=-2), 250), (F(tilt=-1), 80), (F(tilt=-2), 110), (F(tilt=-1), 80), (F(tilt=-2), 110),
+        (F(tilt=-2, tail='up'), 80), (F(tilt=-2, tail='down'), 80), (F(tilt=-2), 150), (F(tilt=-1), 120),
+        (F(), 300), (F(tail='up'), 80), (F(tail='down'), 80), (F(), 200),
+        (F(tail='up'), 80), (F(tail='down'), 80), (F(), 250),
     ]
     tusk = lambda f: sorted((x, y) for y, r in enumerate(f) for x, ch in enumerate(r) if ch == 'h')
     t0 = tusk(rows)
@@ -123,13 +128,13 @@ def beetle():
 
 def main(sheet=None):
     out = {}
-    for key, make in (('boar', boar),):  # rounds 4-7 redo only the boar; the Ironshell (v0.366) is final for now
+    for key, make in (('boar', boar),):  # rounds 4-8 redo only the boar; the Ironshell (v0.366) is final for now
         seq, pal, rows = make()
         frames = [f for f, _ in seq]; ms = [m for _, m in seq]
         for f in frames:
             assert len(f) == len(rows) and all(len(r) == len(rows[0]) for r in f), key
         if key == 'boar':  # never overwrite an older round's clip
-            print(save_clip('v0.387-idle-' + key, frames, pal, ms, scale=4, today=rows, today_pal=pal))
+            print(save_clip('v0.390-idle-' + key, frames, pal, ms, scale=4, today=rows, today_pal=pal))
         json.dump({'frames': frames, 'ms': ms, 'pal': pal}, open(os.path.join(HERE, key + '.json'), 'w'), indent=1)
         out[key] = (frames, pal)
     return out

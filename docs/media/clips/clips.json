@@ -9247,7 +9247,8 @@
   "note": "Your note: the lantern now swings the same distance each way (1 px out, 1 px in around a resting point moved a pixel out from his robe), same speed, same slow holds and arc lift at both ends. Draft, not in the game yet. True speed, x4.",
   "ask": [
    "Even enough now? Good to go in?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.387",
@@ -9260,6 +9261,33 @@
   "ask": [
    "Good to go in?",
    "His standing picture has no tail, so it pops in on the flick: draw a small tail on him all the time?"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.390",
+  "date": "2026-12-13",
+  "lane": "art2",
+  "tag": "Draft: idle motion",
+  "file": "v0.390-idle-prior.gif",
+  "title": "Drowned Prior idle: lantern swings both ways",
+  "note": "Your note: the lantern now swings around where it hangs today, 1 px left (in front of his robe) and 1 px right, same speed and slow holds. Draft, not in the game yet. True speed, x4.",
+  "ask": [
+   "Even both ways now? Good to go in?",
+   "The left swing is a bit softer (dark lantern on his dark robe): push both sides to 2 px?"
+  ]
+ },
+ {
+  "version": "v0.390",
+  "date": "2026-12-13",
+  "lane": "art2",
+  "tag": "Draft: idle motion",
+  "file": "v0.390-idle-boar.gif",
+  "title": "Thornback boar idle, round 8: nose in the air",
+  "note": "Your idea: no more dip. He lifts his head (tusk whole, checked in code) 1 then 2 px, sniffs three times, settles back; ear wiggle kept; tail flicks 4 times a loop. Draft. True speed, x4.",
+  "ask": [
+   "Reads as nose in the air? Good to go in?",
+   "Lift a pixel higher (3 px)?"
   ]
  },
  {
