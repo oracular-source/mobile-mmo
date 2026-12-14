@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Sound: the wizard\'s orb now hums softly now and then instead of all the time, and moths are quieter.',
     'Ironshell\'s feelers now sway back from where they meet his head while he idles, instead of just twitching at the tips. Bone Shield (Necromancer) has its own icon, a ribcage.',
     'Sound: stepping into water sounds wetter and softer, the wizard\'s orb hums more quietly, campfires are heard only up close, and moths give a faint steady buzz.',
     'Sound: small things are only heard up close now and big things carry: moths and the wizard\'s orb (a new faint hum) only right beside them, campfires fade sooner, bells still carry. Splashing into water sounds splashier, Dungeon 1\'s drips vary in size, and deer crash into the brush as they reach the trees.',

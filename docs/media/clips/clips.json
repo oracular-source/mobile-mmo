@@ -12810,5 +12810,62 @@
   "ask": [
    "Does the beetle sway read at this size? OK to put it in the game?"
   ]
+  },
+  {
+  "file": "v0.455-snd-eye-a.mp4",
+  "title": "Demon chant A: choir of the deep",
+  "version": "v0.455",
+  "date": "2026-12-14",
+  "tag": "Sound: demon chant",
+  "lane": "sound",
+  "note": "Low wordless choir swelling with the eye. Clip: the eye rising in Malrec's room; only the chant plays.",
+  "ask": [
+   "A, B, C or D (or a mix)?"
+  ],
+  "answered": null
+ },
+ {
+  "file": "v0.455-snd-eye-b.mp4",
+  "title": "Demon chant B: three-word chant",
+  "version": "v0.455",
+  "date": "2026-12-14",
+  "tag": "Sound: demon chant",
+  "lane": "sound",
+  "note": "Three sung notes stepping down, then the demon answers. Clip: the eye rising in Malrec's room; only the chant plays.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "file": "v0.455-snd-eye-c.mp4",
+  "title": "Demon chant C: whispered rite",
+  "version": "v0.455",
+  "date": "2026-12-14",
+  "tag": "Sound: demon chant",
+  "lane": "sound",
+  "note": "Muttering voices over a growling drone. Clip: the eye rising in Malrec's room; only the chant plays.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "file": "v0.455-snd-eye-d.mp4",
+  "title": "Demon chant D: wail into the deep",
+  "version": "v0.455",
+  "date": "2026-12-14",
+  "tag": "Sound: demon chant",
+  "lane": "sound",
+  "note": "A high cry sliding down into the low choir. Clip: the eye rising in Malrec's room; only the chant plays.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "file": "v0.455-snd-eye.mp4",
+  "title": "Demon chant A with the room",
+  "version": "v0.455",
+  "date": "2026-12-14",
+  "tag": "Sound: demon chant",
+  "lane": "sound",
+  "note": "Take A with the room ambience of Dungeon 1 floor 2. Clip: the eye rising in Malrec's room; only the chant plays.",
+  "ask": null,
+  "answered": null
  }
 ]
