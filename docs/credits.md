@@ -28,3 +28,4 @@ Every asset in the game is listed here with its source and license.
 | Malrec finale demon souls and watching eye (`js/data/malrec_finale_fx.js`, drawn by `tools/malrec_finale_draft.py`; code `js/malrec_finale.js`) and clips `docs/media/clips/v0.303-malrec-finale-*.gif` (v0.303) | Made for this game (Claude, Nov 30) | Original |
 | The horse's summon poof (white cartoon cloud) drawn in `js/mount.js` (Code M1, redrawn v0.298) | Original, made for this project | Owned by the project |
 | Wolf pilot round 4: 8-direction walks and bites for the blight wolf, Old Scar and Greyfang (`js/data/mob_dirs.js`, written by `tools/wolf_export.py` from `tools/dir_wolf3.py` and `tools/dir_greyfang3.py`) | Made for this game (Claude, Dec 13) | Original |
+| tools/icon/takes/*.png (app icon drafts A/B/C) | Made by us (Claude, Art 2 chat, Dec 13), from the game's own sprites and palette | Original |

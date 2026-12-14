@@ -177,7 +177,7 @@ function* buildAreaGen(id){
     if(o.kind==='feast_table'){const C=feastCandles(o);C.forEach(c=>{if(c.lit)A.flames.push({x:c.x,y:c.top-2,big:0,tiny:1})});
       const lit=C.filter(c=>c.lit);if(lit.length)A.lights.push({x:lit.reduce((a,c)=>a+c.x,0)/lit.length,y:o.y*T+2,r:34,w:22})}
     // A robber's candle stuck on a coffin lid (love pass v0.103: candles off the floor).
-    if(o.kind==='coffin'&&o.opt==='candle'){A.lights.push({x:o.x*T+5,y:o.y*T+18,r:28,w:20});A.flames.push({x:o.x*T+5,y:o.y*T+14,big:0,tiny:1})}
+    if(o.kind==='coffin'&&o.opt==='candle'){A.lights.push({x:o.x*T+5,y:o.y*T+16,r:28,w:20});A.flames.push({x:o.x*T+5,y:o.y*T+11,big:0,tiny:1})} // flame on the standing stub's wick (PT4)
     // Rat tunnel love pass (Nov 27): pale glow caps on damp ground give the pool cavern and Gnawbone's den a faint cold light with a reason.
     if(o.kind==='glow_caps'){A.lights.push({x:cx,y:o.y*T+10,r:26,w:0,c:24});(A.caps=A.caps||[]).push({x:o.x*T,y:o.y*T,spots:glowCapSpots(o),ph:ah(o.x,o.y,65)*6.3})}
     if(o.kind==='light_shaft'){A.lights.push({x:cx,y:o.y*T+8,r:54,w:0,c:30});A.motes=(A.motes||[]).concat([{x:cx,y:o.y*T+12}])} // cold daylight from a crack above
@@ -1002,7 +1002,12 @@ function drawCoffin(R,bx,by,r,ver){ // two tiles tall (map: a C with another C u
     R(cx-3,top+9,2,2,'#6a4a52');R(cx+1,top+8,2,2,'#7a5a4a');R(cx-1,top+10,2,1,'#5a4a3a');R(cx-3,top+9,1,1,'#8a6a5a');return}
   R(cx,top+3+ajar,1,17,AP.stoneDk2);R(cx-3,top+7+ajar,7,1,AP.stoneDk2); // the carved cross
   if(v===1){R(cx+2,top+10+ajar,1,2,AP.out);R(cx+3,top+12+ajar,1,2,AP.out);R(cx+2,top+14+ajar,1,2,AP.out);R(cx+3,top+16+ajar,1,1,AP.out)} // a crack across the lid
-  if(v===2){R(cx-4,top+13+ajar,3,5,AP.out);R(cx-3,top+14+ajar,1,3,'#e8e0c8');R(cx-4,top+18+ajar,3,1,'#d8d0b8')} // a candle stub, wax run down
+  if(v===2){const py=top+17+ajar; // the robber's candle STANDING on the lid (PT4, Dec 13: the old flat stub read as a slot inside the coffin):
+    // a wax puddle spread on the lid, an upright stub rising out of it with a lit side and a wick, and its shadow cast on the lid
+    R(cx-7,py-1,8,3,AP.out);R(cx-6,py,6,1,'#d8d0b8');R(cx-5,py+1,4,1,'#b8b098'); // wax puddle, outlined against the stone
+    R(cx-1,py-5,3,5,C.dk);R(cx+2,py-3,1,3,C.dk); // shadow falling right across the lid
+    R(cx-5,py-8,4,9,AP.out);R(cx-4,py-7,2,7,'#e8e0c8');R(cx-4,py-7,1,7,'#fff6dc'); // the stub, standing up off the lid
+    R(cx-3,py-10,1,2,AP.out);R(cx-4,py-5,1,2,'#d8d0b8')} // the wick (its flame is live: A.flames); a wax run down its side
   if(r>0.6&&r<0.7)R(cx+2,top+19+ajar,2,1,AP.moss)}
 // Rat tunnel walls with natural edges (v0.74, Zone 1 pass step 3): the earth walls used to follow the tile steps, so every
 // cave edge was a staircase. Now they're one shape, like water (v0.52): a smoothed wall field plus two layers of wobble picks,

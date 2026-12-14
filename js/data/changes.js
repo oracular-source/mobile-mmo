@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 13',items:[
+    'Rat tunnel: Old Gnawbone\'s bone pile now sits out in the middle of his den, so you can walk up to it from any side.',
+    'Crypt: the robber\'s candle in the coffin hall now clearly stands on the coffin lid, burning.',
     'Groups: monsters get tougher and hit harder for each extra player (more health, noticeably more damage), and each player\'s XP share rises to match. Groups go faster by pulling more, not because monsters melt.',
     'Monsters come alive while they stand around: rats flick their tails and sniff, the boar twitches its ears and tail, Ironshell breathes, the Bellringer blinks, the Drowned Prior\'s lantern sways, the Skeleton King pops his head off, the Weeping Bride weeps.',
     'The Drowned Prior no longer wears a seal on his chest; Old Gnawbone no longer carries a bone in his mouth.',

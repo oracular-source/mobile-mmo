@@ -48,7 +48,7 @@ MAPS.rat_tunnel = {
 obj light_shaft 8 4
 obj light_shaft 6 5
 obj cart 10 6
-obj gnaw_pile 36 27
+obj gnaw_pile 34 29   # PT2 (Dec 13): out in the middle of the den so you can walk up to it from every side (it hugged the north wall)
 # one way in and out: the sinkhole (owner, Nov 20: it's a rat tunnel; the old back hole is gone)
 exit mouth 7 2 to=crossroads at=sinkhole lit
 # sinkhole floor: small tunnel rats
@@ -74,7 +74,7 @@ spawn tunnel_rat 4 29 20
 spawn tunnel_rat 3-4 26 12
 spawn big_rat 4 9 23
 spawn big_rat 4-5 16 25
-named old_gnawbone 6 34 29 summon=gnaw_pile key=severed_paw
+named old_gnawbone 6 37 30 summon=gnaw_pile key=severed_paw
 # secrets: the side burrow with a dead adventurer, and the Pale Rat
 chest 32 4
 rare pale_rat 29 6
@@ -88,20 +88,21 @@ obj rat_tracks 12 21 s
 critter cavefish 13.5 23.6 2
 # Gnawbone's den (love pass, Nov 27): bones heaped round his nest and thinning out, a drag trail in from the west,
 # glow caps feeding on the rot by the pile (the den's only light)
-obj gnawed_bones 35 28 heap
+obj gnawed_bones 33 30 heap
+obj gnawed_bones 36 30 heap
+obj gnawed_bones 35 31 heap
 obj gnawed_bones 38 27 heap
-obj gnawed_bones 36 29 heap
-obj gnawed_bones 34 28 few
-obj gnawed_bones 37 29 few
-obj gnawed_bones 38 29 few
-obj gnawed_bones 35 30 few
-obj gnawed_bones 39 28 few
-obj gnawed_bones 33 29 one
-obj gnawed_bones 31 28 one
+obj gnawed_bones 33 29 few
+obj gnawed_bones 36 29 few
+obj gnawed_bones 34 31 few
+obj gnawed_bones 37 31 few
+obj gnawed_bones 32 30 few
+obj gnawed_bones 31 29 one
 obj gnawed_bones 29 29 one
 obj gnawed_bones 27 28 one
-obj glow_caps 39 29
-obj glow_caps 32 27
+obj gnawed_bones 38 32 one
+obj glow_caps 36 28
+obj glow_caps 32 31
 # damp mist over the pool and the den floor (x y w h)
 fog 8 19 14 8
 fog 25 26 16 9
