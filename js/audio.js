@@ -12,7 +12,12 @@ function sfxOn(){const s=typeof settings!=='undefined'?settings:null;return !(s&
 function sfxVol(cat){const s=typeof settings!=='undefined'?settings:null,k=cat==='mob'?'mobVol':'sfxVol';return (s&&typeof s[k]==='number'?s[k]:70)/100}
 function sfxBuild(ctx){
   // master: everything → compressor (keeps stacked hits from clipping) → speakers
-  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.attack.value=0.003;comp.release.value=0.12;comp.connect(ctx.destination);
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.attack.value=0.003;comp.release.value=0.12;
+  // live only (owner, Dec 13: too quiet): compressor → boost (SFX_MASTER) → limiter so peaks never clip → speakers.
+  // The offline measuring tools skip it, so their numbers stay comparable with older rounds.
+  if(ctx instanceof (window.AudioContext||window.webkitAudioContext)&&typeof SFX_MASTER!=='undefined'){const up=ctx.createGain();up.gain.value=SFX_MASTER;
+    const lim=ctx.createDynamicsCompressor();lim.threshold.value=-2;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=0.001;lim.release.value=0.08;
+    comp.connect(up);up.connect(lim);lim.connect(ctx.destination)}else comp.connect(ctx.destination);
   const m=ctx.createGain();
   // crunch path (v0.300): m → dry → compressor, and m → crusher → wet → compressor; off = all dry. Live contexts only
   // (the offline measuring tool stays clean).

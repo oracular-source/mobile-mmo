@@ -6,6 +6,8 @@ Value: H/M/L. Effort: S/M/L. Phase: when it fits.
 
 | Idea | Value | Effort | Phase |
 | --- | --- | --- | --- |
+| **A grave whose soil shifts (owner, Dec 13, Sound; back burner, flavour):** instead of a random "soil shifting" sound (cut), one grave in the Sunken Graveyard visibly heaves now and then (soil bulges, clods roll) with a crumbly sound, as if something underneath is stirring. | L | S | flavour pass |
+| **Visible garden birds (owner, Dec 13, Sound; ask first):** the chapel's garden-bird song (owner likes it) plays from the trees; maybe add small songbirds you can see (hop, flit off like the crows) so the song has a visible source. Owner unsure: "or just keep it crows". | L | S | flavour pass |
 | **Ground click with a target (owner, Dec 13, Desk; parked, revisit later):** when you tap the ground while you have a target, should Auto pause and keep the target, or drop the target? Owner wants more context before deciding; came from his duo playthrough (Code PT3 item 17a). | M | S | after Zone 1 polish |
 | **Auto attack off the button bar (owner, Dec 13, Desk; parked):** owner decided the bar stays at 8 skill buttons as today, auto attack stays how it is. Kept here in case we revisit (was Code PT3 item 17b: 7 skills + auto vs 8 + auto). | L | M | later |
 | **Malrec's own named spell with its own animation (owner, Dec 7 00:42, Art 2; idea, not to build yet):** give Malrec a unique signature spell: its own name (not a generic Ash Bolt / Rite of Mending) and its own animation, built on his casting look (the vestment sleeves lift, the eye squints, the lantern swells). Desk to work out what it does and fits the fight; Art 2 draws it. | M | M | Malrec polish (after round 5 is approved) |

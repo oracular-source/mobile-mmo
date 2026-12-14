@@ -5,6 +5,7 @@
 // feedback, wet], max copies at once, gap (min s between plays), jit (random pitch ±), cd (longer anti-spam cooldown).
 // Phone speakers: keep the energy 200 Hz–3 kHz; "weight" comes from a fast pitch drop + distortion, not deep bass.
 const SFX_BASE=0.5;                 // overall level before the player's volume setting
+const SFX_MASTER=2;                 // live boost after the compressor (owner, Dec 13: everything too quiet at 100% on his PC; +6 dB, then a limiter)
 const SFX_MODE=2;                   // ringing filters let little through, so their gain is scaled by Q times this
 const SFX_ROOM={len:0.25,lp:2500};  // the shared room echo: length in s, darkened above lp Hz (v0.260: shorter, owner found 0.4 too chamber-like)
 const SOUNDS={
