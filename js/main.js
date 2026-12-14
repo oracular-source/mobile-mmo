@@ -73,6 +73,9 @@ function startGame(){$('intro').classList.remove('show');running=true;if(started
 (function(){
   $('pcls').textContent=C.name+' ▸';$('ctitle').textContent=C.name+' · Lv '+player.lvl;
   renderPick();
+  // What's new (owner, Dec 13): the player changelog from js/data/changes.js, newest day first
+  if(typeof CHANGES!=='undefined'){const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+    $('wnlist').innerHTML=CHANGES.map(d=>'<h3>'+esc(d.date)+'</h3><ul>'+d.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>').join('')}
   $('clspick').addEventListener('click',e=>{const b=e.target.closest('button[data-cls]');if(!b)return;pickCls=b.dataset.cls;renderPick()});
   $('introx').addEventListener('click',()=>{$('intro').classList.remove('show');running=true});
   if(!C.mana)document.querySelector('.bar.mp').style.display='none';
