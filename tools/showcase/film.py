@@ -150,6 +150,20 @@ SETUP['floodstays']=("const m=G.mobs.find(m=>m.type==='malrec'&&!m.dead);G.mobs.
   "const fx=m.x,fy=m.y+30;killMob(m);W.focus={x:fx,y:fy};W.pre=1900;W.god=1;"
   "W.acts=[[10,()=>{P.tx=P.x-60;P.ty=P.y}],[75,()=>finale.mobs.forEach(o=>{if(!o.dead)killMob(o)})],[120,()=>{P.tx=P.x+60;P.ty=P.y+10}]];W.n=230;")
 AREA['floodstays']='dungeon1_f2'
+# Wolf pilot round 4 in the game (v0.379): the three wolves in 8 directions. You stand right of the wolf, then left, then
+# above, then below (its bite turns to face you each time), then walk off down-right, up-left and straight up so it chases
+# you through the diagonals, front and back. wolf8 = a blight wolf pack, scar8 = Old Scar, grey8 = Greyfang.
+_d8=("const _A=curArea();if(_A){_A.tint=_A.tint||'film';AREA_TINT[_A.tint]=Object.assign({col:'0,0,0'},AREA_TINT[_A.tint],{amb:0.86})}"  # lit up so the looks read
+  "P.x=m.x+40;P.y=m.y-2;P.dir=-1;P.tx=null;m.state='chase';m.threat={p:999,pet:0};m.atk=0.6;W.god=1;"
+  "F.forEach(o=>{o.hp=o.maxhp=9999;o.howled=true;o.state='chase';o.threat={p:999,pet:0};o.atk=0.3+F.indexOf(o)*0.45});"
+  "const T=(x,y)=>()=>{P.x=x();P.y=y();P.tx=null};"
+  "W.acts=[[48,T(()=>m.x-28,()=>m.y-2)],[100,T(()=>m.x,()=>m.y-30)],[152,T(()=>m.x,()=>m.y+28)],"
+  "[204,()=>{P.tx=P.x+60;P.ty=P.y+42}],[262,()=>{P.tx=P.x-70;P.ty=P.y-50}],[330,()=>{P.tx=P.x;P.ty=P.y-50}],[380,()=>{P.tx=P.x+60;P.ty=P.y}]];W.n=420;")
+_ar="G.mobs.forEach(o=>o.dead=true);const ax=724,ay=488;"  # Wolfwood's one open clearing (no trees in 160 x 120 px)
+SETUP['wolf8']=_ar+"const F=[arenaMob('wolf',9,ax,ay,'pk'),arenaMob('wolf',9,ax-30,ay-24,'pk'),arenaMob('wolf',9,ax-34,ay+26,'pk')],m=F[0];"+_d8
+SETUP['scar8']=_ar+"const m=arenaMob('oldscar',11,ax,ay),F=[m];"+_d8
+SETUP['grey8']=_ar+"const m=arenaMob('greyfang',11,ax,ay),F=[m];"+_d8
+AREA['wolf8']=AREA['scar8']=AREA['grey8']='wolfwood'
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:
