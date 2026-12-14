@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI round 11: top frames</title>
+<meta name="claude:search" content="Round 11 cleanup. Design review page for a pixel-art phone MMO's top-of-screen health frames, round 11. Three takes (slim iron, bars only, and a mix) show real health numbers for the player, percent for the enemy, a readable enemy attack name and two rows of small buffs, on a cave or forest background you can switch.">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0e11;--ink:#e8e4da;--dim:#a19d93;--iron:#4c4c53;--acc:#c94a3a;--card:#18181d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Work Sans',system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 10px}h2{font-size:22px;margin:0 0 4px;line-height:1.2}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top p{max-width:70ch;color:var(--dim);margin:0 0 8px}.top b{color:var(--ink)}
+.pick{background:#1d1a17;border:1px solid #5a3a30;border-radius:8px;padding:12px 16px;max-width:76ch;margin:10px 0}
+.pick b{color:#f0c49a}
+.row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 14px}
+.take{flex:0 0 min(392px,92vw);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.take h2 small{font-size:14px;color:var(--dim);font-weight:400;display:block}
+.nav{display:flex;gap:8px;margin:6px 0;flex-wrap:wrap}.nav button{min-height:44px;padding:0 16px;background:var(--card);color:var(--ink);border:1px solid var(--iron);border-radius:6px;font:600 15px 'Work Sans',sans-serif}
+.nav button:focus-visible{outline:2px solid var(--acc)}.nav button[aria-pressed=true]{border-color:#c9a640;color:#f0d68a}
+.q{background:var(--card);border:1px solid #2c2c33;border-radius:8px;padding:10px 14px;font-size:15px}.q ol{margin:4px 0 0;padding-left:20px}.q li{margin:4px 0}
+.why{font-size:14px;color:var(--dim);margin:0}
+</style>
+<div class="wrap top">
+<h1>Top frames, round 11: A2 cleaned up</h1>
+<p>A2 is the pick. This round is cleanup only, from your notes:</p>
+<ul class="chg">
+<li><b>Percent beside the bars</b> for you (health and mana), small, on the right; bars a little shorter. No raw numbers.</li>
+<li><b>Same layout both sides:</b> the rat's portrait moved to the left, next to its name, like yours.</li>
+<li><b>Portraits a touch smaller</b> (36 → 32 px) and frames narrower, so there's a clear <b>18 px gap</b> between you and the target, and each buff block lines up under its own frame.</li>
+<li><b>Buff icons re-cut so each picture sits centred</b> in its box, with even 4 px spacing (9 to a row).</li>
+<li>Default view is a <b>normal fight</b> (a handful of effects). Tap <b>Busy fight</b> to see two full rows.</li>
+</ul>
+<div class="nav"><button id="bgc" aria-pressed="true">Cave</button><button id="bgf" aria-pressed="false">Forest</button><button id="fn" aria-pressed="true">Normal fight</button><button id="fb" aria-pressed="false">Busy fight</button></div>
+</div>
+<style>.chg{max-width:72ch;color:var(--dim);margin:0 0 10px;padding-left:20px}.chg li{margin:3px 0}.chg b{color:var(--ink)}
+.duo{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}.zoom{width:min(780px,100%);aspect-ratio:390/120;position:relative;overflow:hidden;border-radius:12px;border:2px solid #2a2a30}
+.zoom .ph{position:absolute;inset:0 auto auto 0;width:100%;aspect-ratio:390/844;border:0;border-radius:0}
+.ic{width:16px;height:16px}</style>
+<style>
+.ph{position:relative;width:390px;max-width:100%;aspect-ratio:390/844;overflow:hidden;border-radius:18px;border:2px solid #2a2a30;background:#000 url(%%bg%%) 0 0/100% auto no-repeat;font-family:'Work Sans',sans-serif}
+body.forest .ph{background-image:url(%%bgx%%)}
+.ph .s{position:absolute;inset:0;width:390px;transform-origin:0 0;transform:scale(var(--k,1))}
+.cut{position:absolute;image-rendering:pixelated}
+body.forest .cut.lg{display:none}
+.qline{position:absolute;left:10px;font-size:13px;color:#e8e4da;text-shadow:0 1px 2px #000,0 0 3px #000;display:flex;gap:6px;align-items:center}
+.qline i{width:12px;height:12px;background:#e8e4da;border-radius:3px 3px 5px 5px;display:inline-block}
+.fr{position:absolute;background:rgba(17,17,21,.9);border:2px solid #45454c;box-shadow:inset 0 0 0 1px #24242a,0 2px 6px #0009;border-radius:3px}
+.fr::before,.fr::after{content:'';position:absolute;top:-2px;width:3px;height:3px;background:#8b8b92}.fr::before{left:-2px}.fr::after{right:-2px}
+.bar{position:relative;background:#09090c;border:1px solid #2e2e35;overflow:hidden}.bar i{position:absolute;left:0;top:0;bottom:0;transition:width .25s}
+.hp i{background:linear-gradient(#d24a40,#a82c26)}.mp i{background:linear-gradient(#4f86e0,#2f5cb4)}.xp i{background:#c9a640}.cb i{background:linear-gradient(#ee8a3a,#c4621e)}
+.nm{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 1px #000,0 0 2px #000}
+.lv{font-size:11px;color:#a19d93}
+.num{font-size:12px;font-weight:700;text-shadow:0 1px 1px #000,0 0 2px #000;text-align:right;font-variant-numeric:tabular-nums;line-height:1}
+.num.h{color:#f3c9c4}.num.m{color:#c6d8f6}
+.pct{font-size:12px;font-weight:700;text-shadow:0 1px 1px #000,0 0 2px #000}
+.icons{position:absolute;display:flex;gap:2px;flex-wrap:wrap}
+.ic{position:relative;width:16px;height:16px;background:#111 center/100% no-repeat;border:1px solid #6a6a72;image-rendering:pixelated}
+.ic b{position:absolute;right:-2px;bottom:-3px;font-size:8px;font-weight:700;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 2px #000;line-height:1}
+.ic.deb{border-color:#d0463a;box-shadow:0 0 0 1px #3a0d0a}.ic.oth{opacity:.55}
+.por{background:#16161b center/cover no-repeat;border:1px solid #3e3e45;image-rendering:pixelated}
+.low{color:#ff6b5b!important}
+/* cast bar with the attack name inside (A2) */
+.cbig{position:absolute;opacity:0;transition:opacity .12s}.cbig.on{opacity:1}
+.cbig .bar{height:12px}.cbig span{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;font-weight:700;letter-spacing:.3px;color:#fff;text-shadow:0 1px 1px #000,0 0 2px #000;line-height:1}
+/* cast takes over the name line (B2, M) */
+.nline{position:relative;height:16px}
+.nline .cl{position:absolute;inset:0 0 0 0;display:flex;align-items:center;opacity:0;transition:opacity .12s;border:1px solid #7a4a22;background:#1a0f08;overflow:hidden}
+.nline .cl i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#c96a2a,#8e4314)}
+.nline .cl span{position:relative;padding:0 5px;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 1px #000}
+.nline.on .cl{opacity:1}.nline.on .nn{opacity:0}
+.nline .nn{display:flex;justify-content:space-between;align-items:center;height:16px;transition:opacity .12s}
+</style>
+
+<style>.pc{position:absolute;right:4px;width:28px;text-align:right;font-size:11px;font-weight:700;color:#f0e6dc;text-shadow:0 1px 1px #000;line-height:1;font-variant-numeric:tabular-nums}.pc.m{font-size:10px;color:#c6d8f6}.icons{gap:4px}.ic b{font-size:8px;right:-1px;bottom:-2px}</style>
+<div class="wrap"><div class="duo">
+<div style="flex:0 0 min(392px,100%)"><h2>On the phone</h2>
+<div class="ph" id="main"><div class="s">
+ <div class="fr" style="left:6px;top:6px;width:180px;height:44px">
+  <div class="por" style="position:absolute;left:4px;top:4px;width:32px;height:32px;background-image:url(%%por_p%%)"></div>
+  <span class="nm" style="position:absolute;left:42px;top:2px">Ashwyn <span class="lv">7</span></span>
+  <div class="bar hp" style="position:absolute;left:42px;right:34px;top:19px;height:8px"><i data-w="php"></i></div><span class="pc" style="top:16px" data-t="php%">82%</span>
+  <div class="bar mp" style="position:absolute;left:42px;right:34px;top:29px;height:5px"><i data-w="pmp"></i></div><span class="pc m" style="top:26px" data-t="pmp%">64%</span>
+  <div class="bar xp" style="position:absolute;left:42px;right:34px;top:36px;height:2px;border:0"><i style="width:44%"></i></div>
+ </div>
+ <div class="icons" style="left:7px;top:54px;width:180px" data-me></div>
+ <div class="fr" style="left:204px;top:6px;width:180px;height:44px">
+  <div class="por" style="position:absolute;left:4px;top:4px;width:32px;height:32px;background-image:url(%%por_t%%)"></div>
+  <span class="nm" style="position:absolute;left:42px;top:2px;color:#e8c84a">Tunnel rat</span>
+  <div class="bar hp" style="position:absolute;left:42px;right:34px;top:19px;height:8px"><i data-w="thp"></i></div><span class="pc" style="top:16px" data-t="thp%">60%</span>
+  <div class="cbig" style="left:42px;right:6px;top:29px"><div class="bar cb" style="height:11px"><i data-w="tcast"></i></div><span>Gnaw</span></div>
+ </div>
+ <div class="icons" style="left:205px;top:54px;width:180px" data-tg></div>
+ <div class="qline" style="top:98px"><i></i>Kill 5 tunnel rats 2/5</div>
+ <img class="cut" src="%%mm%%" style="left:270px;top:96px;width:120px">
+ <img class="cut" src="%%pad%%" style="left:257.5px;top:580px;width:132.5px">
+ <img class="cut lg" src="%%log%%" style="left:0;top:746.5px;width:257.5px">
+</div></div></div>
+<div style="flex:1 1 400px"><h2>Close up (2×)</h2>
+<div class="zoom"><div class="ph"><div class="s">
+ <div class="fr" style="left:6px;top:6px;width:180px;height:44px">
+  <div class="por" style="position:absolute;left:4px;top:4px;width:32px;height:32px;background-image:url(%%por_p%%)"></div>
+  <span class="nm" style="position:absolute;left:42px;top:2px">Ashwyn <span class="lv">7</span></span>
+  <div class="bar hp" style="position:absolute;left:42px;right:34px;top:19px;height:8px"><i data-w="php"></i></div><span class="pc" style="top:16px" data-t="php%">82%</span>
+  <div class="bar mp" style="position:absolute;left:42px;right:34px;top:29px;height:5px"><i data-w="pmp"></i></div><span class="pc m" style="top:26px" data-t="pmp%">64%</span>
+  <div class="bar xp" style="position:absolute;left:42px;right:34px;top:36px;height:2px;border:0"><i style="width:44%"></i></div>
+ </div>
+ <div class="icons" style="left:7px;top:54px;width:180px" data-me></div>
+ <div class="fr" style="left:204px;top:6px;width:180px;height:44px">
+  <div class="por" style="position:absolute;left:4px;top:4px;width:32px;height:32px;background-image:url(%%por_t%%)"></div>
+  <span class="nm" style="position:absolute;left:42px;top:2px;color:#e8c84a">Tunnel rat</span>
+  <div class="bar hp" style="position:absolute;left:42px;right:34px;top:19px;height:8px"><i data-w="thp"></i></div><span class="pc" style="top:16px" data-t="thp%">60%</span>
+  <div class="cbig" style="left:42px;right:6px;top:29px"><div class="bar cb" style="height:11px"><i data-w="tcast"></i></div><span>Gnaw</span></div>
+ </div>
+ <div class="icons" style="left:205px;top:54px;width:180px" data-tg></div>
+ <div class="qline" style="top:98px"><i></i>Kill 5 tunnel rats 2/5</div>
+ <img class="cut" src="%%mm%%" style="left:270px;top:96px;width:120px">
+ <img class="cut" src="%%pad%%" style="left:257.5px;top:580px;width:132.5px">
+ <img class="cut lg" src="%%log%%" style="left:0;top:746.5px;width:257.5px">
+</div></div></div>
+<div class="q" style="margin-top:14px"><b>Questions</b><ol>
+<li>Mana percent beside the mana bar: keep it, or show only health % (mana bar alone)?</li>
+<li>Gap between the two frames and their buff blocks: even enough now?</li>
+<li>Timers sit on the bottom-right corner of each icon. OK, or under the icon (costs a little height)?</li>
+<li>Other players' debuffs on the target are dimmed (Busy fight shows them). Keep the dimming?</li>
+<li>Con colour: the rat's name is yellow (a bit above you) and there's no level number. OK, or add "Lv 8"?</li>
+<li>Bosses and named: their own wide bar across the top, or this same frame?</li>
+</ol></div>
+<p class="why" style="margin-top:12px">Mock-up only, nothing in the game changed. Numbers and timers are demo values.</p>
+</div></div></div>
+<script>
+{
+const IC={thorn:'%%thorn%%',mend:'%%mend%%',bark:'%%bark%%',sting:'%%sting%%',root:'%%root%%',gate:'%%gate%%'};
+// [icon, seconds, kind] kind: d = debuff, o = another player's debuff, b = buff
+const ME=[['sting',8,'d'],['root',3,'d'],['bark',240,'b'],['mend',9,'b'],['thorn',300,'b'],['gate',120,'b'],['bark',95,'b'],['mend',40,'b'],['thorn',600,'b'],['gate',75,'b'],['bark',30,'b'],['mend',18,'b'],['thorn',50,'b'],['gate',20,'b']];
+const TG=[['sting',9,'d'],['thorn',14,'d'],['root',6,'o'],['sting',4,'o'],['bark',20,'b']];
+let busy=false;let me=[],tg=[];const pickSet=()=>{me=busy?ME:[ME[0],ME[2],ME[3],ME[4],ME[5]];tg=busy?TG:[TG[0],TG[1]]};pickSet();
+const st={php:82,pmp:64,thp:60,tcast:0,casting:false,t:0};
+const fmt=s=>s>=60?Math.ceil(s/60)+'m':Math.ceil(s)+'s';
+const ico=([k,t,c])=>`<div class="ic ${c=='d'?'deb':c=='o'?'deb oth':''}" style="background-image:url(${IC[k]})"><b>${fmt(t)}</b></div>`;
+function icons(){
+ for(const el of document.querySelectorAll('[data-me]'))el.innerHTML=me.map(ico).join('');
+ for(const el of document.querySelectorAll('[data-tg]'))el.innerHTML=tg.map(ico).join('');
+}
+function draw(){
+ for(const el of document.querySelectorAll('[data-w]'))el.style.width=st[el.dataset.w]+'%';
+ const T={'thp%':Math.round(st.thp)+'%','php%':Math.round(st.php)+'%','pmp%':Math.round(st.pmp)+'%'};
+ for(const el of document.querySelectorAll('[data-t]')){el.textContent=T[el.dataset.t];el.classList.toggle('low',el.dataset.t=='php%'&&st.php<35)}
+ for(const el of document.querySelectorAll('.cbig'))el.classList.toggle('on',st.casting);
+}
+icons();draw();
+const fit=()=>{for(const p of document.querySelectorAll('.ph'))p.style.setProperty('--k',p.clientWidth/390)};
+const ro=new ResizeObserver(fit);document.querySelectorAll('.ph').forEach(p=>ro.observe(p));fit();
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!still)setInterval(()=>{
+ st.t+=.25;
+ st.thp-=1.1;if(st.thp<=0)st.thp=100;
+ const c=st.t%6;st.casting=c>3.5&&c<5.5;st.tcast=st.casting?(c-3.5)/2*100:0;
+ if(Math.abs(c-5.5)<.13)st.php-=9;
+ st.php=Math.min(100,st.php+.35);if(st.php<20)st.php=95;
+ st.pmp-=.4;if(st.pmp<15)st.pmp=90;
+ for(const l of [ME,TG])l.forEach(b=>{b[1]-=.25;if(b[1]<=0)b[1]=b[2]=='b'?45:10});
+ if(Math.round(st.t*4)%4==0)icons();
+ draw();
+},250);
+if(!still)setInterval(()=>{st.php=28},15000);
+const bc=document.getElementById('bgc'),bf=document.getElementById('bgf');
+const setbg=f=>{document.body.classList.toggle('forest',f);bc.setAttribute('aria-pressed',!f);bf.setAttribute('aria-pressed',f)};
+bc.onclick=()=>setbg(false);bf.onclick=()=>setbg(true);
+const fn=document.getElementById('fn'),fb=document.getElementById('fb');const setb=b=>{busy=b;pickSet();icons();fn.setAttribute('aria-pressed',!b);fb.setAttribute('aria-pressed',b)};fn.onclick=()=>setb(false);fb.onclick=()=>setb(true);
+}
+</script>
+</body></html>
