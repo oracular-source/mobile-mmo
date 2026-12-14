@@ -20,7 +20,7 @@ Owner, Dec 13 (Desk): **everything moves into Zone 1, the love pass included.** 
 ## Phase C: the love pass (Art 1, Art 2, Sound)
 - **Every model in 8 directions:** walks and attacks (wolves done; boar, rats, beetles drafted; then skeletons, cultists, bosses, townsfolk, player pets).
 - **Skill animations for every class:** physical moves get their own body animation, spells their own effect and cast tell (Necro first, then the rest); new spell icons for every placeholder.
-- **Roofs (owner, Dec 13):** in Town 1 (and anywhere else) you can walk onto many roofs, which doesn't feel natural. A roof should be something you pass behind: walk under or behind it and it fades/phases with the same see-through shadow trick we use behind trees, or it blocks you where it's really a wall. Check every building in Zone 1.
+- **Roofs (owner, Dec 13):** in Town 1 (and anywhere else) you can walk onto many roofs, which doesn't feel natural. A roof should be something you pass behind: walk under or behind it and it fades/phases with the same see-through shadow trick we use behind trees, or it blocks you where it's really a wall. Check every building in Zone 1. **Same for everything that phases (owner, Dec 14):** fires, lights and glows drawn over the player's body, and you walking through things; the polish audit lists every case, the love pass fixes them.
 - **Living world:** idles for every monster (8 done), wind through tree tops, bushes that jostle when hit, critters, lived-in props only where they'd really be (fences along roads, flowers), the natural planting system (shrubs/flowers by rule, not by hand).
 - **Bosses:** Malrec's lantern swing pass and his own named spell; crypt bats as a mob family; pet spacing by monster size.
 - **Sound:** a cue for every monster and boss move; separate sliders (your sounds, monsters, ambience, music); music (OSRS meets Diablo 2, one quiet long loop per place); footsteps (judge on the phone); the Bard's Lullaby melody.
@@ -28,7 +28,7 @@ Owner, Dec 13 (Desk): **everything moves into Zone 1, the love pass included.** 
 
 ## Phase D: the final walk (everyone)
 - Desk's Zone 1 polish audit: walk every area, screenshot, one page of rough spots.
-- Dungeon 1 route review with the owner (done Dec 14: the cistern, 3 drowned-dead packs on floor 2, Art 2 PT4(2)), then more packs between the Drowned Prior and the Bellringer; Gnawbone's nest from any side; the crypt coffin candle.
+- Dungeon 1 route review with the owner (done Dec 14: the cistern, 2 drowned-dead packs on floor 2, Art 2 PT4(2)), then more packs between the Drowned Prior and the Bellringer; Gnawbone's nest from any side; the crypt coffin candle.
 - Owner: timed climb to Malrec, duo run, ambience run-through; Elijah's notes.
 - End-of-Zone-1 showcase.
 
