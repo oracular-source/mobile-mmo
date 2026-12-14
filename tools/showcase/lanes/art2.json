@@ -3,6 +3,51 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.467",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Draft: Town 1 layout",
+   "file": "v0.467-tb1-b-ingame.png",
+   "title": "Take B built in the real game: main street",
+   "note": "The whole town from above with the real ground, walls, trees and buildings at your approved sizes (bank 5 wide, 3-stall stable, taller tower). The street runs from the gate to the square: gem stall and smith on the left, townhouse and bank on the right with Marrow's wagon beside the bank, the tower in its herb garden at the far end, the stable beside it and the paddock off the square. Draft only: buildings are today's art stretched to the new sizes; the real redraw comes after the pick.",
+   "ask": [
+    "Keep the one townhouse, or cut it for a pure Diablo-style town (only places you use)?",
+    "The tower's door faces away from the square here: turn it to face the square (north) in the redraw?"
+   ]
+  },
+  {
+   "version": "v0.467",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Draft: Town 1 layout",
+   "file": "v0.467-tb1-b-phone.png",
+   "title": "Take B at phone zoom: gate, square, wizard's garden",
+   "note": "What you'd see walking in: the gate and street, the square round the hearth, then the garden at the end. (The loose horse in the middle shot is a draft hiccup: it wandered out of the paddock.)"
+  },
+  {
+   "version": "v0.467",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Draft: Town 1 layout",
+   "file": "v0.467-tb1-c-ingame.png",
+   "title": "Take C built in the real game: two quarters",
+   "note": "Same buildings and sizes. Built out, the inner wall cuts the town in two and leaves big empty lawns in both halves."
+  },
+  {
+   "version": "v0.467",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Draft: Town 1 layout",
+   "title": "B or C",
+   "for": [
+    "v0.467-tb1-b-ingame.png",
+    "v0.467-tb1-c-ingame.png"
+   ],
+   "ask": [
+    "Go with B? (Seeing them built, I've switched to B.)"
+   ]
+  },
+  {
    "version": "v0.459",
    "date": "2026-12-14",
    "lane": "art2",
@@ -48,7 +93,8 @@
    "note": "Crops from the real game. Sheds / wrong size (orange): the bank (3x2 stone box), the wizard tower (small plain cone), the stable (horses spill out of the stalls), the well (as big as a house). Reading fine: forge, townhouse, gem stall, Marrow's wagon, gatehouse, graveyard bell tower, tombs and shack (the chapel is a ruin on purpose).",
    "ask": [
     "Agree with the list? Anything else you think reads as a shed?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.459",
@@ -61,7 +107,8 @@
    "ask": [
     "Sizes OK, or the bank/tower even bigger?",
     "Stable horses with heads out over the stall doors, facing you: yes?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.459",
@@ -70,7 +117,8 @@
    "tag": "Draft: Town 1 layout",
    "file": "v0.459-tb1-take-a.png",
    "title": "Take A: same ring, right sizes",
-   "note": "Least change: today's wall and spots, every building resized where it stands. Tight: the bigger bank and stable squeeze the paddock and the square."
+   "note": "Least change: today's wall and spots, every building resized where it stands. Tight: the bigger bank and stable squeeze the paddock and the square.",
+   "answered": true
   },
   {
    "version": "v0.459",
@@ -79,7 +127,8 @@
    "tag": "Draft: Town 1 layout",
    "file": "v0.459-tb1-take-b.png",
    "title": "Take B: main street",
-   "note": "Taller town. The gate opens onto a street down to the square: gem stall and smith on the left, bank on the right, the tower at the far end in its own garden, stable beside it, paddock across."
+   "note": "Taller town. The gate opens onto a street down to the square: gem stall and smith on the left, bank on the right, the tower at the far end in its own garden, stable beside it, paddock across.",
+   "answered": true
   },
   {
    "version": "v0.459",
@@ -88,7 +137,8 @@
    "tag": "Draft: Town 1 layout",
    "file": "v0.459-tb1-take-c.png",
    "title": "Take C: bigger town, two quarters",
-   "note": "Wall pushed out about 4 tiles. North: a bigger market square (bank on it, two houses so it feels lived in). An inner hedge with an arch leads to the wizard's grounds: tower in a walled garden, orb at the arch, stable and paddock beside. Longest walk grows from ~14 s to ~18 s."
+   "note": "Wall pushed out about 4 tiles. North: a bigger market square (bank on it, two houses so it feels lived in). An inner hedge with an arch leads to the wizard's grounds: tower in a walled garden, orb at the arch, stable and paddock beside. Longest walk grows from ~14 s to ~18 s.",
+   "answered": true
   },
   {
    "version": "v0.459",
@@ -105,7 +155,8 @@
     "Which take: A, B, C, or a mix? (My lean: C. A bank that looks important and a tower with grandeur need room the ring doesn't have; the extra 4 s of walking is small for a town you pass through.)",
     "In any take, move Marrow's wagon beside the bank so the tour is a clean loop (west: gems, smith; east: bank, Marrow; south: tower, stable) instead of crossing the square twice?",
     "Want more houses or yards (washing line, chickens, a garden plot) so it feels like people live here, or keep it to the shops?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.452",
@@ -297,19 +348,6 @@
    "ask": [
     "Keep the roof, or go back to bare posts?",
     "Anything else on the well?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.409",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Playthrough fixes",
-   "file": "v0.409-forge-fire.png",
-   "title": "Smith's forge: fire inside the hearth (before | after)",
-   "note": "Before: the live flame floated above the hearth's opening, on the bare stonework. After: an arched firebox you look into (soot at the back, glow on the inside, a bed of coals), the flame down on the coals, a lit stone sill in front. Enlarged x2.",
-   "ask": [
-    "Forge fire reads as inside the hearth now?"
    ],
    "answered": true
   }
