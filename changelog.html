@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- Full player changelog (owner, Dec 13): every update day from js/data/changes.js, the same list the start screen's
+     "What's new" shows the newest 4 days of. Linked from the start screen. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ashfen Hollow: all updates</title>
+<style>
+body{margin:0;background:#141416;color:#ddd;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:20px;color:#ffd27a;margin:0 0 4px}
+.sub{color:#9aa;margin:0 0 14px}
+.sub a{color:#ffd27a}
+section{border:1px solid #55555c;background:#222225;padding:4px 14px 10px;margin-bottom:10px}
+h2{font-size:14px;color:#c9a227;margin:8px 0 4px}
+ul{margin:0;padding-left:18px}
+li{margin-bottom:5px}
+</style></head><body><main>
+<h1>All updates</h1>
+<p class="sub">Newest first. <a href="./">Back to the game</a></p>
+<div id="list"></div>
+</main>
+<script>
+// Load the list fresh every time (this page has no version tag, so a cached copy would show old updates)
+const sc=document.createElement('script');sc.src='js/data/changes.js?t='+Date.now();sc.onload=show;document.body.appendChild(sc);
+function show(){
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+document.getElementById('list').innerHTML=CHANGES.map(d=>'<section><h2>'+esc(d.date)+'</h2><ul>'+d.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul></section>').join('')}
+</script>
+</body></html>

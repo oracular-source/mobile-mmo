@@ -24,6 +24,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 - v0.389 Code: loot never lost to full bags (waits for a free square; DEV Give item by name); group mid-fight regen fixed
 - Art 2 Dec 13: drafts: Drowned Prior slow floating lantern swing, boar ear wiggle + small dip (no game change)
 - v0.386 Code: Fireball 2 s cast, 16 mana, ~60% more damage; Pyroblast is the long double-strength hit at 14, Living Bomb scaled to match
+- Desk Dec 13: full changelog page (`changelog.html`, back to Nov 28) linked from "What's new" as "All updates"
 - Desk Dec 13 (owner asked): "What's new" changelog on the start screen (last 4 update days, plain player words)
 - Art 1 Dec 13: 8-direction pass round 1 draft (boar, rats, Gnawbone, beetles, Ironshell, Old Scar rend, wolf teeth; 5 helpers; no game change)
 - Art 2 Dec 13: boar idle round 5 draft (head tilts nose-down to sniff; no game change)

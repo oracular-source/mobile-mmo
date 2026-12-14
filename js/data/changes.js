@@ -1,6 +1,7 @@
 // Player changelog shown on the start screen under "What's new" (owner, Dec 13: a tester asked for one).
 // Newest first. Plain player words: what changed and where you'd notice it. No dev talk, no file names.
-// Keep about the last 6 update days; older days drop off the bottom.
+// Full history: the start screen shows the newest 4 days, changelog.html (linked from there) shows every day.
+// Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 13',items:[
     'Loot is never lost to full bags any more: it waits (your bags show how many) and drops in as soon as you free a square.',
@@ -30,4 +31,44 @@ const CHANGES=[
     'Monsters above your level notice you from a bit further away, lower ones from a bit closer.',
     'Wolfwood and the Ruined Chapel have more monsters near your level, and the Chapel gives more XP.',
     'Spell cast sounds are back, each school with its own sound.']},
+  {date:'Dec 6',items:[
+    'Groups now face tougher monsters instead of more of them. Packs only get an extra monster with 3 or more players.',
+    'Monsters can no longer notice you through walls or around corners.',
+    'Monsters turn to face you from the front and back, and keep facing the way they run.',
+    'A solid yellow ring now sits under your target, and a blue ring under the ally you picked.',
+    'New setting "When my target dies": do nothing, pick the next monster, or pick and attack it. Tapping an enemy now only targets it.',
+    'Bug fixes: boss helpers in groups, losing your soul on a level jump, Phantasm vs spell casts, pets on mezzed monsters, breaking charm.',
+    'Brother Malrec reworked: a hollow robe with a floating staff and lantern, and one big eye in his hood.']},
+  {date:'Nov 30',items:[
+    'Brother Malrec\'s new fight: he kneels in the dark until you get close. When he falls, the Bellringer and the Drowned Prior come back as demon souls, a floating eye watches, and the whole room floods and slows you. Kill the Prior first and the water drains.',
+    'Your first horse: buy it from the wizard for 12,000 gold once you have beaten Malrec.',
+    'The Skeleton King rips his own head off, bats pour out of his body, and he keeps fighting headless.',
+    'Loot sounds: blue and pink gear rings a bell, plain gear is silent, coins only clink when you buy or sell.',
+    'Every Zone 1 monster family now makes sounds when it notices you, attacks and dies.',
+    'Spells glow brighter as you level, slowly, until level 50.',
+    'Bard\'s damage song is 25% stronger. Rogue\'s Throwing Knife bounces to 2 nearby monsters, Stab\'s second dagger can hit a monster beside you, and Evade with 2+ attackers makes them hit each other.',
+    'Old Gnawbone\'s rats are weaker, so casters can win the fight.',
+    'Characters now face the way they walk.']},
+  {date:'Nov 29',items:[
+    'Dying from level 6 on leaves your soul where you fell, holding some of your XP. Walk back and touch it to get it back. Gear repairs are gone.',
+    'The Wizard\'s Orb: learn enchanting from the wizard in town, break gear into dust, and make orbs anywhere.',
+    'The wizard\'s quest line: 5 steps, each a boss plus a side task, with a marker on the map.',
+    'Journal: a collection log of every drop you have found.',
+    'The map can be dragged and pinch-zoomed.',
+    'Each character comes back where you left off.',
+    'Spells you have not learned yet are hidden and go onto your bar by themselves. A spell card shows exact numbers.',
+    'Wizard: Freeze interrupts monster spell casts. Rogue: Stab hits twice.',
+    'Ranger starts bare-handed: he throws rocks until he finds a bow, and his snare is a thrown bola.',
+    'First combat sounds: hits by weapon type, crits and getting hit (Settings → Sound).',
+    'PC: mouse wheel zoom, spell keys, Esc / C / M, Z to sit, and a pet control bar with pet hotkeys.',
+    'Fixed the black ground in Firefox.']},
+  {date:'Nov 28',items:[
+    'Multiplayer: up to 8 players, works on the same Wi-Fi, and you see each other\'s attacks and spells. XP from shared kills is split.',
+    'Item levels: gear is stronger the higher the monster that dropped it.',
+    'Every stat has a job: DEX gives crits (everyone can crit now), WIS gives mana, INT powers spells, heals and pets.',
+    'Spells cost more mana as you level, so mana matters at every level.',
+    'Off hands show on every class (shields, quivers, the Bard\'s lute) and leg armour shows.',
+    'Smoother walks between areas: the ground, trees and light blend at every border. New stone gate for Town 1.',
+    'Ironshell has his own glade by a pond.',
+    'New setting to hide enemy names over their heads (Settings → Display).']},
 ];
