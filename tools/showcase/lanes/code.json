@@ -3,13 +3,29 @@
  "title": "Code lane",
  "clips": [
   {
+   "version": "v0.457",
+   "date": "2026-12-14",
+   "lane": "code",
+   "tag": "map",
+   "file": "v0.457-ironshell-marsh-glade.gif",
+   "title": "Ironshell's new home in the Marsh",
+   "note": "PN1 item 3 (Desk's 15:45 layout): a pond glade in the far north-west trees, two worn gaps in the tree line from the Marsh. The six level 5-6 beetles moved here from the north-east creek and sit in front of the gaps; small beetles (2-4) stay on the road side. The old north-east pond is plain scenery now. Real game screenshot, monsters hidden.",
+   "answered": null,
+   "ask": [
+    "Does the glade read as Ironshell's place, or should it be bigger / more open?",
+    "Six level 5-6 beetles in front of him: right amount, or trim to four?"
+   ]
+  },
+  {
    "version": "v0.314",
    "date": "2026-11-30",
    "lane": "code",
    "tag": "boss",
    "file": "v0.314-finale-carpet-sunk.gif",
    "title": "Malrec's finale: carpet under the water",
-   "note": "Owner's note on v0.311: the red carpet now sinks under the flood (dim red seen through the water, ripples over it) instead of drawing on top. It comes back dry when a retry drains the room."
+   "note": "Owner's note on v0.311: the red carpet now sinks under the flood (dim red seen through the water, ripples over it) instead of drawing on top. It comes back dry when a retry drains the room.",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.311",
@@ -50,7 +66,8 @@
    "note": "Owner's notes: the poof just covers horse and rider (78% of the first take; the big one is saved for bigger mounts), never shrinks while covering so nothing peeks on the first frame, and stays where it popped: here you ride straight out of it and leave it behind. Getting off at the end: same poof. True speed.",
    "ask": [
     "Size and the ride-out right?"
-   ]
+   ],
+   "answered": null
   },
   {
    "version": "v0.302",
@@ -59,7 +76,9 @@
    "tag": "mount",
    "file": "v0.302-horse-poof-slow.gif",
    "title": "Horse poof, smaller (half speed)",
-   "note": "The same clip at half speed: check the first frames, nothing of the horse or rider shows."
+   "note": "The same clip at half speed: check the first frames, nothing of the horse or rider shows.",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.298",
@@ -81,7 +100,9 @@
    "tag": "mount",
    "file": "v0.298-horse-poof-slow.gif",
    "title": "Horse summon: the poof (half speed)",
-   "note": "The same clip at half speed so you can see the pop, the hold and the cloud breaking up."
+   "note": "The same clip at half speed so you can see the pop, the hold and the cloud breaking up.",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.295",
@@ -103,7 +124,9 @@
    "file": "v0.295-horse-summon.gif",
    "tag": "mount",
    "title": "Your horse comes when you call",
-   "note": "Quick summon: tap Mount and a short dust puff hides the hooves while the horse appears (no gallop in). Trot off, then send it away: the same puff. Owner: redo as a big white cartoon poof in front (v0.296)."
+   "note": "Quick summon: tap Mount and a short dust puff hides the hooves while the horse appears (no gallop in). Trot off, then send it away: the same puff. Owner: redo as a big white cartoon poof in front (v0.296).",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.295",
@@ -112,7 +135,9 @@
    "file": "v0.295-horse-automount.gif",
    "tag": "mount",
    "title": "Knocked off, then back on by itself",
-   "note": "Riding into a beetle: its first hit knocks you off. Kill it, stay out of fights for 3 seconds and you climb back on by yourself (Settings → Game → Auto-mount turns it off)."
+   "note": "Riding into a beetle: its first hit knocks you off. Kill it, stay out of fights for 3 seconds and you climb back on by yourself (Settings → Game → Auto-mount turns it off).",
+   "answered": null,
+   "ask": null
   },
   {
    "version": "v0.295",
@@ -121,7 +146,9 @@
    "file": "v0.295-teammate-jump.gif",
    "tag": "multiplayer",
    "title": "Teammate jump (testing)",
-   "note": "JoJo falls and wakes at the Crossroads; Hal gets a line at the top, 'JoJo fell and is back at the Crossroads. Go to JoJo?', taps Go and lands beside JoJo. One way only: the one who fell gets no jump. Greyed in a fight. Testing switch in Settings."
+   "note": "JoJo falls and wakes at the Crossroads; Hal gets a line at the top, 'JoJo fell and is back at the Crossroads. Go to JoJo?', taps Go and lands beside JoJo. One way only: the one who fell gets no jump. Greyed in a fight. Testing switch in Settings.",
+   "answered": null,
+   "ask": null
   },
   {
    "file": "v0.272-cast-glow-l4.gif",
@@ -130,7 +157,9 @@
    "date": "2026-11-29",
    "lane": "code",
    "tag": "Spells",
-   "note": "Before: the cast looks at a low level. Spells now grow with you (card 0d): the staff glow, the bolt and the light they throw are sized by what the spell costs at your level, not its level-1 cost. At level 4 it looks almost exactly as before. Crits switched off for filming so the two clips match."
+   "note": "Before: the cast looks at a low level. Spells now grow with you (card 0d): the staff glow, the bolt and the light they throw are sized by what the spell costs at your level, not its level-1 cost. At level 4 it looks almost exactly as before. Crits switched off for filming so the two clips match.",
+   "answered": null,
+   "ask": null
   },
   {
    "file": "v0.272-cast-glow-l15.gif",
@@ -139,7 +168,9 @@
    "date": "2026-11-29",
    "lane": "code",
    "tag": "Spells",
-   "note": "After: the same Wizard at level 15. Mana costs are about 2.4x their level-1 cost by now, and each spell's look climbs about one size step: Frost Bolt's glow and bolt grow from small to medium, Fireball from medium to big (the white cross at the staff head and a thicker bolt). Only looks changed: damage and mana numbers are the same."
+   "note": "After: the same Wizard at level 15. Mana costs are about 2.4x their level-1 cost by now, and each spell's look climbs about one size step: Frost Bolt's glow and bolt grow from small to medium, Fireball from medium to big (the white cross at the staff head and a thicker bolt). Only looks changed: damage and mana numbers are the same.",
+   "answered": null,
+   "ask": null
   },
   {
    "title": "Spells growing with level: enough?",
@@ -160,7 +191,9 @@
    "date": "2026-11-29",
    "tag": "Animation",
    "lane": "code",
-   "note": "Owner's note: so effects don't pile up on a mob (roots still have to read), the bola is now two weights on one cord in the air, and on the hit one rope across the body with a weight on each side, a little above the middle (feet left free for roots). Not real physics on purpose; it reads."
+   "note": "Owner's note: so effects don't pile up on a mob (roots still have to read), the bola is now two weights on one cord in the air, and on the hit one rope across the body with a weight on each side, a little above the middle (feet left free for roots). Not real physics on purpose; it reads.",
+   "answered": null,
+   "ask": null
   },
   {
    "file": "v0.246-ranger-shoot-rock.gif",
@@ -169,7 +202,9 @@
    "version": "v0.246",
    "date": "2026-11-29",
    "tag": "Animation",
-   "lane": "code"
+   "lane": "code",
+   "answered": null,
+   "ask": null
   },
   {
    "file": "v0.246-ranger-volley-rocks.gif",
@@ -178,7 +213,9 @@
    "version": "v0.246",
    "date": "2026-11-29",
    "tag": "Animation",
-   "lane": "code"
+   "lane": "code",
+   "answered": null,
+   "ask": null
   },
   {
    "file": "v0.246-ranger-ensnare-bola.gif",
@@ -187,7 +224,9 @@
    "version": "v0.246",
    "date": "2026-11-29",
    "tag": "Animation",
-   "lane": "code"
+   "lane": "code",
+   "answered": null,
+   "ask": null
   },
   {
    "file": "v0.244-ranger-shoot-rock.gif",
@@ -196,7 +235,9 @@
    "date": "2026-11-29",
    "tag": "Animation",
    "lane": "code",
-   "note": "Rangers now start with no bow, like everyone. Shoot without a bow is the thrown rock (as before): same damage, same timing."
+   "note": "Rangers now start with no bow, like everyone. Shoot without a bow is the thrown rock (as before): same damage, same timing.",
+   "answered": null,
+   "ask": null
   },
   {
    "file": "v0.244-ranger-volley-rocks.gif",
@@ -205,7 +246,9 @@
    "date": "2026-11-29",
    "tag": "Animation",
    "lane": "code",
-   "note": "New: without a bow, Volley throws five small stones a beat apart that arc high and land spread across the area, each with a puff of dust. Same numbers as the arrow Volley (looks only); it no longer needs a bow."
+   "note": "New: without a bow, Volley throws five small stones a beat apart that arc high and land spread across the area, each with a puff of dust. Same numbers as the arrow Volley (looks only); it no longer needs a bow.",
+   "answered": null,
+   "ask": null
   },
   {
    "file": "v0.244-ranger-ensnare-bola.gif",
@@ -214,7 +257,9 @@
    "date": "2026-11-29",
    "tag": "Animation",
    "lane": "code",
-   "note": "New: without a bow, Ensnaring Shot throws a bola: three weights on tan cords spinning through the air. On the hit they whip round the target and the cord stays wrapped across it while the snare lasts. Same numbers; it no longer needs a bow."
+   "note": "New: without a bow, Ensnaring Shot throws a bola: three weights on tan cords spinning through the air. On the hit they whip round the target and the cord stays wrapped across it while the snare lasts. Same numbers; it no longer needs a bow.",
+   "answered": null,
+   "ask": null
   },
   {
    "file": "v0.244-ranger-volley-bow.gif",
@@ -223,7 +268,9 @@
    "date": "2026-11-29",
    "tag": "Animation",
    "lane": "code",
-   "note": "Unchanged: with a bow equipped he draws and shoots as before. His first bow switches every skill back to arrows."
+   "note": "Unchanged: with a bow equipped he draws and shoots as before. His first bow switches every skill back to arrows.",
+   "answered": null,
+   "ask": null
   },
   {
    "title": "Ranger starts bare v0.244: questions",
