@@ -8843,7 +8843,8 @@
   "note": "Your idea: breathing and snout twitch gone. He rests, lowers his head in two steps until the tusk tip touches the ground by his front hooves, snuffles three times, then lifts it back up. Body and legs stay put. Draft, not in the game yet. True speed, x4.",
   "ask": [
    "Does it read as sniffing the ground? Good to go in?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.381",
@@ -8890,5 +8891,14 @@
   "ask": [
    "Does his wind-up still give you enough warning before the bite?"
   ]
+ },
+ {
+  "version": "v0.383",
+  "date": "2026-12-13",
+  "lane": "art2",
+  "tag": "Idle motion",
+  "file": "v0.382-idle-prior.gif",
+  "title": "Drowned Prior: no seal, still lantern, no drip (in the game)",
+  "note": "Your notes: the seal on his chest is gone (robe colour, in every picture of him: standing, walking, attacking, casting), the lantern no longer swings and the hem drip is gone. He keeps the one look and back, the jaw sag and the weed drift. Left: before. Right: in the game. True speed, x4."
  }
 ]

@@ -20,6 +20,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Dec 11–13:** owner Q&A (`docs/vision-qa.md`) + the working-backwards page (Docs artifact); his duo playthrough with his sister filed as **Code PT1 + PT3** (bags-full loot loss, group regen bug, group difficulty, Necro retune, named HP, mana, loot rarity, paws, quest tracker, teaching systems, spell text, item level, minimap players, teammate jump, pet keys, bot clips), **Art 2 PT2 + PT4**, backlog (boar cave, L-tiers, orb cost, player menu, damage meter, UI research). **Desk next:** modern UI research, progression plan (incl. tanking/subclasses), Zone 1 finish line, Dungeon 1 route review. **Waiting on the owner:** coworker's notes, Elijah playtest date, the 2 calls in PT3 item 17. |
 
 ## Last shipped (Nov 28–30)
+- v0.383 Art 2: Drowned Prior's chest seal gone (every picture), idle lantern swing and drip cut
 - Desk Dec 13: duo playthrough notes → Code PT3 (17 items, ordered), Art 2 PT4, 7 backlog ideas; no game change
 - v0.382 Art 1: wolves (blight wolf, Old Scar, Greyfang) run in 8 directions and bite side/front/back by where you are
 - v0.381 Sound: ambience in the game (placed sounds and zones, critter sounds, a dog by the smith, Ambience slider)
