@@ -11,6 +11,9 @@ const CHANGES=[
     'The thornback boar, every rat (grave, tunnel, crypt, the big tunnel rat, the Pale Rat), Old Gnawbone, the mire beetle and Ironshell now walk in 8 directions and turn to bite you from the side, front or back, like the wolves.',
     'Old Scar\'s clamp-and-shake bite now faces you whichever side you stand on, and the wolves\' teeth look like fangs from the side.',
     'For now the boar, the big rats, Old Gnawbone and Ironshell stand still when idle (their idle moves are being redrawn on the new art).',
+    'Levelling is more even: the early levels take longer (you no longer blow through levels 2 to 6) and levels 10 to 14 go much quicker, so the Chapel climb to Malrec no longer drags.',
+    'Crossroads: Ironshell is now level 7, tougher than Old Gnawbone: one to come back for. The beetles by the creek near him are levels 5 to 6, and a few more beetles live in the marsh.',
+    'More monsters to train on: a few more rats in the rat tunnel, and a pack of tougher grave rats (levels 5 to 7) by the road into the Sunken Graveyard and along its south path.',
   ]},
   {date:'Dec 13',items:[
     'Greyfang\'s Tooth is now a necklace instead of a ring (if you were wearing it, it moves to your neck slot, or into your bags if you already wear a necklace).',

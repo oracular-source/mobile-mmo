@@ -1,4 +1,4 @@
-// Crossroads (outside Town 1's gate), levels 1-3: the hub of Zone 1. Roads to the graveyard (west), Wolfwood (north),
+// Crossroads (outside Town 1's gate), levels 1-3 (creek beetles 5-6 and Ironshell 7 to come back for, XP1): the hub of Zone 1. Roads to the graveyard (west), Wolfwood (north),
 // the rat tunnel's sinkhole (east), Town 1 (south), and a steep path north-east up to the Ruined Chapel's east gate. Format: docs/map-format.md. Check: python3 tools/mapcheck.py js/data/maps/*.js
 'use strict';
 MAPS.crossroads = {
@@ -78,15 +78,15 @@ spawn rat 1 19 31
 spawn rat 1-2 13 31
 spawn rat 2 6 29
 # marsh meadow by the creek: beetles
-spawn beetle 2-3 9 13
+spawn beetle 3-4 9 13
 spawn beetle 2-3 13 12
-spawn beetle 2-3 6 14
+spawn beetle 3-4 6 14
 # east of the crossing, toward the sinkhole
 spawn rat 2 31 27
 spawn rat 2-3 34 24
 # along the creek and the north road
-spawn beetle 3 33 7
-spawn beetle 3 37 7
+spawn beetle 5-6 33 7
+spawn beetle 5-6 37 7
 spawn beetle 2-3 22 8
 # round the sinkhole
 spawn rat 2-3 41 26
@@ -99,9 +99,14 @@ spawn rat 2 3 33
 spawn rat 1-2 33 35
 spawn rat 1-2 31 37
 spawn rat 2-3 44 21   # v0.212: moved out of Ironshell's glade
-spawn beetle 3 45 8   # v0.212: beetles stay on the creek side, out of Ironshell's glade
-spawn beetle 2 6 10
-spawn beetle 3 36 6
+spawn beetle 5-6 45 8   # v0.212: beetles stay on the creek side, out of Ironshell's glade
+spawn beetle 3-4 6 10
+spawn beetle 5-6 36 6
+# XP1 (owner, Dec 14): more spots to train; marsh beetles 3-4, creek beetles by Ironshell 5-6 (come back after the tunnel)
+spawn beetle 2-3 19 14
+spawn beetle 3-4 3 12
+spawn beetle 5-6 41 9
+spawn beetle 5-6 31 7
 # small stories and wear (heart pass, v0.59)
 obj town_gate 23 38   # v0.168: a stone gatehouse in a stone wall (matches Town 1's wall), gate open; v0.172: 6 x 4 footprint, the same gatehouse as in Town 1, walk through the arch
 obj wagon 11 32
@@ -138,7 +143,7 @@ chest 5 38
 # v0.212 (owner, Nov 28: the pond read as a puddle by the creek): a real glade behind a line of trees,
 # Dec 13 (owner: the tree line walled the glade off from the creek bank): two worn gaps through it, at x 39-40 and 43-44, a bigger pond set
 # back from the creek, his mossy bed on the east bank (Dec 13, owner: the shed shell came out, too much for what it adds), the sinkhole path fading in at the south edge.
-named ironshell 3 44 15
+named ironshell 7 44 15   # XP1 (owner, Dec 14): harder than Gnawbone, a level 7 named to come back for
 critter fishjump 39.5 14.6   # Dec 13 (owner): fish jump in Ironshell's pond too
 critter frog 43.6 14.7   # Dec 13: moved off the fish bones by his shell
 critter frog 36.6 15.4

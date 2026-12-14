@@ -945,6 +945,8 @@ function runDungeon(opts){opts=opts||{};if(simState.busy||!BOTS[CLS])return null
 //  - named: up the first time you reach them; after that the rat tunnel's and the crypt's need their summon key, which must
 //    drop from that area's mobs on that lap (the others are assumed up again by the next lap).
 const CLIMB_AREAS=['crossroads','rat_tunnel','graveyard','crypt','wolfwood','chapel'];
+const CLIMB_STAY={crossroads:3,rat_tunnel:6,graveyard:7,crypt:7,wolfwood:10}; // XP1: the level a player moves on from each area
+const CLIMB_SWEEPS=4;
 const CLIMB_DUNGEON_LV=14;   // the monastery's mobs are 14-15
 const CLIMB_HOURS=30;        // give up here
 const CLIMB_KEY={rat_tunnel:'severed_paw',crypt:'crown_shard'};
@@ -1053,7 +1055,9 @@ function climbRun(seed,gear){
   st.gain=n=>{if(st.L>=LEVEL_CAP)return;st.xp+=n;while(st.L<LEVEL_CAP&&st.xp>=need(st.L)){st.xp-=need(st.L);st.L++;st.levels.push({lvl:st.L,min:Math.round(st.time/60),kills:st.kills})}if(st.L>=LEVEL_CAP)st.xp=0};
   let done=false,lap=0,stuck=false;
   while(!done&&st.time<CLIMB_HOURS*3600){lap++;const f0=st.fights;
-    CLIMB_AREAS.forEach(id=>{if(!done)climbArea(st,id,lap)});
+    // XP1 (Dec 14): like a player, stay and clear an area again (its monsters are back by then, 2 min respawns) until you
+    // reach its leave level or a sweep finds nothing to fight; at most CLIMB_SWEEPS sweeps a lap.
+    CLIMB_AREAS.forEach(id=>{for(let n=0;n<CLIMB_SWEEPS&&!done;n++){const f=st.fights;climbArea(st,id,lap);if(st.fights===f||st.L>=(CLIMB_STAY[id]||0))break}});
     if(st.L>=CLIMB_DUNGEON_LV)done=climbDungeon(st);
     // A lap with no fight at all (every camp beat you at this level, so all are skipped) would loop forever with the clock
     // stopped: give up and report it as stuck instead (v0.2xx: the B2 Rogue hung the climb sim this way at level 1).

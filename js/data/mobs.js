@@ -89,7 +89,7 @@ const TYPES={
 // XP has three knobs (v0.34.1, owner Nov 19); tune these, never single mobs' XP or the XP-needed numbers:
 // 1) KILLS_PER_LEVEL: how many even-level, standard-toughness kills each level takes (index = level). The XP needed for
 //    each level is worked out from it in combat.js. A smooth ~+25% a level; to slow or speed the whole climb, change this row.
-const KILLS_PER_LEVEL=[0,8,12,17,22,29,38,48,59,73,91,114,142,178,222,278]; // v0.34.1 first try was 6,9,12,16,21,27,34,42,52; owner: a bit slower (x1.4). 10-15 added v0.44/v0.46: the same ~+25% a level
+const KILLS_PER_LEVEL=[0,8,41,56,63,64,65,66,67,68,69,76,81,82,83,84]; // XP1 (owner, Dec 14, draft r15): evened out, early levels ~16 min, late ~21 (was 3-8 early, ~35 late) // v0.34.1 first try was 6,9,12,16,21,27,34,42,52; owner: a bit slower (x1.4). 10-15 added v0.44/v0.46: the same ~+25% a level
 // Level cap: experience stops here (owner, Nov 19: 16, ahead of the level 16 and 18 forks; was 10).
 // TEST_MAX is how high ?level= and the DEV panel can go, so forks past the cap can be tried before the world has mobs for them.
 const LEVEL_CAP=16;
