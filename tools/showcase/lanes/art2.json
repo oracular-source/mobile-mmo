@@ -3,11 +3,11 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.399",
+   "version": "v0.400",
    "date": "2026-12-13",
    "lane": "art2",
    "tag": "Playthrough fixes",
-   "file": "v0.399-gnaw-nest.png",
+   "file": "v0.400-gnaw-nest.png",
    "title": "Gnawbone's nest: walk up from any side (before | after)",
    "note": "Before: the bone pile hugged the den's north wall, so you could only come at it from the front. After: it sits out in the middle of the den with floor all round; bones heap round it on every side, the drag trail from the west still leads in, glow caps beside it. Tested: the summon offer fires walking in from all 8 directions.",
    "ask": [
@@ -15,11 +15,11 @@
    ]
   },
   {
-   "version": "v0.399",
+   "version": "v0.400",
    "date": "2026-12-13",
    "lane": "art2",
    "tag": "Playthrough fixes",
-   "file": "v0.399-coffin-candle.png",
+   "file": "v0.400-coffin-candle.png",
    "title": "Crypt coffin candle: stands on the lid (before | after)",
    "note": "Before: a flat stub inside a dark outline, which read as a candle inside the coffin. After: an upright stub on a wax puddle, its shadow on the lid, the flame on its wick (bottom-left coffin).",
    "ask": [
@@ -27,7 +27,7 @@
    ]
   },
   {
-   "version": "v0.399",
+   "version": "v0.400",
    "date": "2026-12-13",
    "lane": "art2",
    "tag": "Draft: app icon",
@@ -39,7 +39,7 @@
    ]
   },
   {
-   "version": "v0.399",
+   "version": "v0.400",
    "date": "2026-12-13",
    "lane": "art2",
    "tag": "Draft: app icon",
@@ -48,7 +48,7 @@
    "note": "His real in-game casting frame, pixel for pixel, in his best Zone 1 gear (Cowl of Quiet Graves, Malrec's robe and staff), on a cold green glow."
   },
   {
-   "version": "v0.399",
+   "version": "v0.400",
    "date": "2026-12-13",
    "lane": "art2",
    "tag": "Draft: app icon",
@@ -57,7 +57,7 @@
    "note": "A dark crimson heart with an ember burning inside it and soul smoke rising: ties to the name, least tied to the game's art."
   },
   {
-   "version": "v0.399",
+   "version": "v0.400",
    "date": "2026-12-13",
    "lane": "art2",
    "tag": "Draft: app icon",
