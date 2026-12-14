@@ -10145,6 +10145,46 @@
   "note": "Left to right: A1, A2, A3, A4.",
   "ask": [
    "Which one: A1, A2, A3 or A4 (or mix: e.g. A3's eye in A1's hood)?"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.404",
+  "date": "2026-12-13",
+  "lane": "art2",
+  "tag": "Draft: app icon 3",
+  "file": "draft-icon-R3a.png",
+  "title": "Icon R3a: full hood, eye inside",
+  "note": "Your A3 eye inside Malrec's whole hood (pointed gold tip, gold-trimmed edges, folds in the fabric), no lantern; hood only, gold collar line at the bottom."
+ },
+ {
+  "version": "v0.404",
+  "date": "2026-12-13",
+  "lane": "art2",
+  "tag": "Draft: app icon 3",
+  "file": "draft-icon-R3b.png",
+  "title": "Icon R3b: hood + collar + robe",
+  "note": "Same hood and eye, pulled back a little to show his gold collar and the top of the crimson robe with the ember clasp."
+ },
+ {
+  "version": "v0.404",
+  "date": "2026-12-13",
+  "lane": "art2",
+  "tag": "Draft: app icon 3",
+  "file": "draft-icon-R3c.png",
+  "title": "Icon R3c: hood tilted, eye glaring down",
+  "note": "The hood tips a little and the eye glares down at you."
+ },
+ {
+  "version": "v0.404",
+  "date": "2026-12-13",
+  "lane": "art2",
+  "tag": "Draft: app icon 3",
+  "file": "draft-icon-r3-48px.png",
+  "title": "R3a, R3b, R3c at real phone size (48 px)",
+  "note": "Left to right: R3a, R3b, R3c. Honest note: hood-only framings (R3a, R3c) start to look like the 'eye in a triangle' symbol; R3b's robe keeps it reading as a person.",
+  "ask": [
+   "Which one: R3a, R3b or R3c?"
   ]
  }
 ]
