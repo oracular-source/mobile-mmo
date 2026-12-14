@@ -3,13 +3,26 @@
  "title": "Animation lane",
  "clips": [
   {
+   "file": "v0.446-id3r2-ironshell-takea.gif",
+   "title": "Feelers take A, round 2: steady base",
+   "version": "v0.446",
+   "date": "2026-12-14",
+   "tag": "Animation: idles round 3 (draft)",
+   "lane": "animation",
+   "note": "Your pick (A, sway together). The left feeler kinked near its base at full lean; now its bottom pixel stays put and only the 4 above it lean back, in a clean line. Right feeler and timing unchanged.",
+   "ask": [
+    "Does the left feeler read now? OK to put take A in the game?"
+   ]
+  },
+  {
    "file": "v0.442-id3-ironshell-today.gif",
    "title": "Ironshell idle today",
    "version": "v0.443",
    "date": "2026-12-14",
    "tag": "Animation: idles round 3 (draft)",
    "lane": "animation",
-   "note": "For comparison: the loop in the game now. Only the top 1-3 pixels of each feeler move (the tip wiggle you flagged)."
+   "note": "For comparison: the loop in the game now. Only the top 1-3 pixels of each feeler move (the tip wiggle you flagged).",
+   "answered": true
   },
   {
    "file": "v0.442-id3-ironshell-takea.gif",
@@ -21,7 +34,8 @@
    "note": "Each whole feeler now turns from where it meets the head: base barely moves, tip moves most. Both lean back slowly on the shell breath, the back one a beat behind, then it tastes the air twice.",
    "ask": [
     "Take A (sway together) or take B (one at a time)?"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.442-id3-ironshell-takeb.gif",
@@ -33,7 +47,8 @@
    "note": "Same whole-feeler turn. Front feeler sweeps back and returns, then the back one, then both dip together on the breath.",
    "ask": [
     "Is the lean big enough, or should it swing further?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.441",
@@ -248,132 +263,6 @@
    "file": "v0.437-id2-boarear-b-full.gif",
    "title": "Boar ear take B: tail only (real size)",
    "note": "No ear motion at all; only the tail flicks.",
-   "answered": true
-  },
-  {
-   "version": "v0.434",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Spell icons: new (draft)",
-   "file": "v0.434-b2-icon-starfire.png",
-   "title": "Starfire (Druid): new spell icon, takes A and B",
-   "note": "Big, and sitting in the class's real 8-spell bar at real size (x3), next to today's icons. A: a beam of starlight falling onto a spot. B: a shooting star with a broken trail (helper's pick).",
-   "ask": [
-    "Starfire: A or B? (or neither: say what it should show)"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.434",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Spell icons: new (draft)",
-   "file": "v0.434-b2-icon-thornskin.png",
-   "title": "Thornskin (Druid): new spell icon, takes A and B",
-   "note": "Big, and sitting in the class's real 8-spell bar at real size (x3), next to today's icons. A: a twisted bramble wreath with hooked thorns (helper's pick). B: a figure with thorny vines crossed over the chest (weakest of the 16).",
-   "ask": [
-    "Thornskin: A or B? (or neither: say what it should show)"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.434",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Spell icons: new (draft)",
-   "file": "v0.434-b2-icon-fwall.png",
-   "title": "Flame Wall (Wizard): new spell icon, takes A and B",
-   "note": "Big, and sitting in the class's real 8-spell bar at real size (x3), next to today's icons. A: three flames joined on one ground strip (helper's pick). B: the wall at an angle, flames climbing to the back.",
-   "ask": [
-    "Flame Wall: A or B? (or neither: say what it should show)"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.434",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Spell icons: new (draft)",
-   "file": "v0.434-b2-icon-wtaunt.png",
-   "title": "Taunt (Warrior): new spell icon, takes A and B",
-   "note": "Big, and sitting in the class's real 8-spell bar at real size (x3), next to today's icons. A: a yelling face (helper's pick). B: a war horn blasting. Today the Warrior shares the Paladin's taunt icon; the Paladin keeps the old one.",
-   "ask": [
-    "Taunt: A or B? (or neither: say what it should show)"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.434",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Spell icons: new (draft)",
-   "file": "v0.434-b2-icon-cdark.png",
-   "title": "Clinging Darkness (Necromancer): new spell icon, takes A and B",
-   "note": "Big, and sitting in the class's real 8-spell bar at real size (x3), next to today's icons. A: two shadow tendrils curling up out of a pool (helper's pick). B: a clawed shadow hand reaching up out of a pool.",
-   "ask": [
-    "Clinging Darkness: A or B? (or neither: say what it should show)"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.434",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Spell icons: new (draft)",
-   "file": "v0.434-b2-icon-bones.png",
-   "title": "Bone Shield (Necromancer): new spell icon, takes A and B",
-   "note": "Big, and sitting in the class's real 8-spell bar at real size (x3), next to today's icons. A: a shield made of ribs. B: three bones circling (helper's pick).",
-   "ask": [
-    "Bone Shield: A or B? (or neither: say what it should show)"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.434",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Spell icons: new (draft)",
-   "file": "v0.434-b2-icon-shroud.png",
-   "title": "Grave Shroud (Necromancer): new spell icon, takes A and B",
-   "note": "Big, and sitting in the class's real 8-spell bar at real size (x3), next to today's icons. A: a wrapped body lying on a slant (reads a bit like a bottle). B: an upright wrapped body with burial bands (helper's pick).",
-   "ask": [
-    "Grave Shroud: A or B? (or neither: say what it should show)"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.434",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Spell icons: new (draft)",
-   "file": "v0.434-b2-icon-bdraw.png",
-   "title": "Blood Draw (Shadow Knight): new spell icon, takes A and B",
-   "note": "Big, and sitting in the class's real 8-spell bar at real size (x3), next to today's icons. A: a blood drop with streaks pulled in from the corners. B: a heart with drops flying in from the corners (helper's pick).",
-   "ask": [
-    "Blood Draw: A or B? (or neither: say what it should show)"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.434",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Spell icons: new (draft)",
-   "title": "New spell icons: all 8 at once",
-   "ask": [
-    "Anything about the set as a whole: too busy, too plain, colours?",
-    "Should these spells also get their own cast looks next (today they borrow other spells' looks), or are icons enough for now?"
-   ],
-   "for": [
-    "v0.434-b2-icon-starfire.png",
-    "v0.434-b2-icon-thornskin.png",
-    "v0.434-b2-icon-fwall.png",
-    "v0.434-b2-icon-wtaunt.png",
-    "v0.434-b2-icon-cdark.png",
-    "v0.434-b2-icon-bones.png",
-    "v0.434-b2-icon-shroud.png",
-    "v0.434-b2-icon-bdraw.png"
-   ],
    "answered": true
   }
  ]

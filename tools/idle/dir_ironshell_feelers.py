@@ -5,6 +5,7 @@ base barely moves and the tip moves most. Negative angles lean back (the picture
 The shell breath is the old loop's (tools/idle/ironshell_d8.json, frame 4); pincers and the short front feeler stay still.
 Two takes: a = both sway back together, B a beat behind, then B tastes twice; b = one feeler at a time, then both dip on
 the breath. Checks: frame 0 = the stand, the two feelers never touch, nothing leaves the picture.
+Round 2: front feeler uses hand-set poses (A_POSE): base pixel still, top 4 lean.
 Run: python3 tools/idle/dir_ironshell_feelers.py -> tools/idle/feelers_<a|b>/ironshell_d8.json + clips v0.442-id3-*"""
 import json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,8 +39,18 @@ def rot(pts, piv, deg):
             for x, y in pts]
 
 
+# Round 2 (owner, Dec 14: take A picked, but the front feeler's rotation kinked near its base at full lean): the front
+# feeler's bottom pixel (26,5) stays still and only the 4 above it lean, set by hand so the line never zigzags.
+# x for rows 5,4,3,2,1 at each lean (take A's angles map onto these).
+A_POSE = {0: (26, 26, 27, 27, 28), -6: (26, 26, 26, 27, 27), -12: (26, 26, 26, 26, 26), -16: (26, 26, 25, 25, 24)}
+
+
 def feeler(key, deg):
-    pts = [ROOT[key]] + rot(A if key == 'A' else B, PIV[key], deg); cl = []
+    if key == 'A' and deg in A_POSE:
+        pts = [ROOT['A']] + [(x, 5 - i) for i, x in enumerate(A_POSE[deg])]
+    else:
+        pts = [ROOT[key]] + rot(A if key == 'A' else B, PIV[key], deg)
+    cl = []
     for i in range(len(pts) - 1):
         seg = line(pts[i], pts[i + 1]); cl += seg if not cl else seg[1:]
     return [(x, y) for x, y in cl if y < 6]   # row 6+ is the head: the base pixels stay as drawn
@@ -63,6 +74,7 @@ def frame(shell, a, b):
     return [''.join(r) for r in g]
 
 
+CLIP = 'v0.446-id3r2-ironshell-take'  # round 1 clips were v0.442-id3-ironshell-take<a|b>
 TAKES = {  # (shell up?, front feeler deg, back feeler deg, ms)
     'a': [(0, 0, 0, 400), (0, -6, 0, 140), (0, -12, -6, 140), (1, -16, -12, 450), (1, -12, -14, 220), (1, -6, -10, 150),
           (1, 0, -4, 150), (0, 0, 0, 350), (0, 0, -10, 90), (0, 0, 0, 90), (0, 0, -10, 90), (0, 0, 0, 450)],
@@ -80,7 +92,7 @@ def main():
         os.makedirs(os.path.join(HERE, 'feelers_' + k), exist_ok=True)
         json.dump({'frames': fr, 'ms': ms, 'pal': pal, 'd8': 1},
                   open(os.path.join(HERE, 'feelers_' + k, 'ironshell_d8.json'), 'w'), indent=1)
-        print(save_clip('v0.442-id3-ironshell-take' + k, fr, pal, ms, scale=6))
+        print(save_clip(CLIP + k, fr, pal, ms, scale=6))
 
 
 if __name__ == '__main__':

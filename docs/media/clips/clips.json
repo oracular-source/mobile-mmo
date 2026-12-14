@@ -12720,7 +12720,8 @@
   "date": "2026-12-14",
   "tag": "Animation: idles round 3 (draft)",
   "lane": "animation",
-  "note": "For comparison: the loop in the game now. Only the top 1-3 pixels of each feeler move (the tip wiggle you flagged)."
+  "note": "For comparison: the loop in the game now. Only the top 1-3 pixels of each feeler move (the tip wiggle you flagged).",
+  "answered": true
  },
  {
   "file": "v0.442-id3-ironshell-takea.gif",
@@ -12732,7 +12733,8 @@
   "note": "Each whole feeler now turns from where it meets the head: base barely moves, tip moves most. Both lean back slowly on the shell breath, the back one a beat behind, then it tastes the air twice.",
   "ask": [
    "Take A (sway together) or take B (one at a time)?"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.442-id3-ironshell-takeb.gif",
@@ -12744,6 +12746,19 @@
   "note": "Same whole-feeler turn. Front feeler sweeps back and returns, then the back one, then both dip together on the breath.",
   "ask": [
    "Is the lean big enough, or should it swing further?"
+  ],
+  "answered": true
+ },
+ {
+  "file": "v0.446-id3r2-ironshell-takea.gif",
+  "title": "Feelers take A, round 2: steady base",
+  "version": "v0.446",
+  "date": "2026-12-14",
+  "tag": "Animation: idles round 3 (draft)",
+  "lane": "animation",
+  "note": "Your pick (A, sway together). The left feeler kinked near its base at full lean; now its bottom pixel stays put and only the 4 above it lean back, in a clean line. Right feeler and timing unchanged.",
+  "ask": [
+   "Does the left feeler read now? OK to put take A in the game?"
   ]
  },
  {
