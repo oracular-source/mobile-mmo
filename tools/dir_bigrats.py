@@ -60,6 +60,14 @@ REFERENCES (Dec 13) and what was taken from them
   ends short behind the buck teeth with outline between jaw and throat. Open heads (wind / smear) built on the same
   rows. Teeth, eye, scar through his right eye, torn left ear, ear size, body, legs, tail, bite motion and
   S / SE / SW / N / NE / NW unchanged. Before / after: /tmp/wp/r7/gnaw-heads.png.
+- Round 8 (owner, Dec 13 23:14: "you gotta connect his chin ... it looks like a second mouth almost"), no new
+  research: round 7's cut under the jaw (',' clearing the throat under the chin) left the chin as a small lower-lip
+  island with black outline behind and under it, a second mouth under the real one. GNAW_E_HEAD's last rows now: the
+  mouth line 3 px (was 4) running into the teeth, the chin row filled back to the throat, and the clear row starting
+  one column behind it, so the underside is one outline from behind the buck teeth sloping down into the chest, as
+  his S / SE chin. Every E / W frame takes it (walk, stand, closed bites, BITES['gnaw']['w']); the open heads were
+  already continuous. Round 7's slimmer head (ear -> eye 6, eye -> jaw 4, tapered snout), teeth, eye, scar, torn ear,
+  body, legs, tail and bite motion unchanged. Before / after: /tmp/wp/r8/gnaw-chin.png.
 Round 1-3 notes: diagonals keep the side view's colours, spikes, scars and leg length; the head is a cone pointing down-right
 (SE) with both eyes on a line across the cone, a lit ridge, the pink nose at the tip and (brat) the yellow teeth under
 it; from up-right (NE) only the back of the skull, both ears and a pink nose tip past the cheek (no face).
@@ -215,9 +223,9 @@ GNAW_E_HEAD = [
     "..aaAAAAAAAAAeAAAA.",
     "aaaaaaaAAAAAaSAAApp",
     "aaaaaaaaadddddkiji.",
-    "aaaaaaaaaddkkkkiji.",
-    "aaaaaaaa,,,dddkiji.",
-    "aaaaaaa,,,,,,,,,,,,",
+    "aaaaaaaaadddkkkiji.",
+    "aaaaaaaaaaddddkiji.",
+    "aaaaaaaaaa,,,,,,,,,",
 ]
 GNAW_E_HEAD_OPEN = [r.ljust(19, '.') for r in GNAW_E_HEAD[:8]] + [
     "aaaaaaaaaaaaaddiji.",

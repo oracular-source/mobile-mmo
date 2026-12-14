@@ -3,6 +3,45 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.417",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 8 (draft)",
+   "file": "v0.417-pp8-gnaw-chin.png",
+   "title": "Old Gnawbone: chin joined (before/after)",
+   "note": "Top = round 7, bottom = round 8. The cut under the jaw that read as a second mouth is filled: the underside of the jaw is one line from behind the buck teeth into his chest, like his SE head. Slimmer head from round 7 kept."
+  },
+  {
+   "version": "v0.417",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 8 (draft)",
+   "file": "v0.417-pp8-compass-gnaw.gif",
+   "title": "Old Gnawbone: chin joined",
+   "note": "Left/right only; nothing else changed.",
+   "ask": [
+    "Chin reads right now (no second mouth)? If yes, Gnawbone is done."
+   ]
+  },
+  {
+   "version": "v0.417",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 8 (draft)",
+   "file": "v0.417-pp8-loop-gnaw.gif",
+   "title": "Old Gnawbone: walking a loop",
+   "note": ""
+  },
+  {
+   "version": "v0.417",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 8 (draft)",
+   "file": "v0.417-pp8-bites-gnaw.gif",
+   "title": "Old Gnawbone: bite",
+   "note": "Closed bite poses carry the joined chin."
+  },
+  {
    "version": "v0.412",
    "date": "2026-12-13",
    "lane": "animation",
@@ -21,7 +60,8 @@
    "note": "Left/right only (walk, stand and every side bite frame). Teeth, eye, scar, torn ear, body and bite motion unchanged; S/SE/SW/N/NE/NW untouched.",
    "ask": [
     "Side head slim enough now (it's a touch skinnier than SE, on purpose)?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.412",
@@ -60,7 +100,8 @@
    "note": "Up-diagonals only; head from round 6 kept.",
    "ask": [
     "Pincers wide and short enough now?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.412",
@@ -91,7 +132,8 @@
    "ask": [
     "Pincers wide enough and reading as pincers?",
     "OK without the pale inner edge on the up-diagonals?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.412",
@@ -142,7 +184,6 @@
    "title": "Big tunnel rat: bite rebuilt like Gnawbone's",
    "note": "No lunge or red bar under the nose any more. Side: head lifts with the jaw dropped, snaps down shut, back to walk. Front: crouch, rise with paws braced, teeth over a V mouth, snap shut. Back: dip, head thrusts up, shuts, settles. Walk head size in every frame.",
    "ask": [
-    "Reads as a bite now (no spitting)?",
     "Small rats: keep their approved bite, or give them this one too?"
    ]
   },
