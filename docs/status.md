@@ -20,7 +20,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Dec 13:** Zone 1 finish line written (`docs/zone1-finish.md`: everything incl. the love pass is Zone 1, phases A fix/tune → B first hour → C love pass → D final walk); TU1 wizard tutorial card; changelog page; group difficulty decided. **Desk next:** TU1 design with the owner, modern UI research, Zone 1 polish audit, Dungeon 1 route review, progression plan alongside. **TU1 round 2 answered (Dec 13 22:34):** Seeing Stone, town tour, junk to Marrow, skip gives an enchanted ring, level 10 chime-in, mutters + voice blip on tap. **Owner (Dec 13): no playtests for a while, wants a batch of work in first** (lanes: don't wait on a duo run). **Waiting on the owner:** coworker's notes, Elijah's notes. |
 
 ## Last shipped (Nov 28–30)
-- v0.408 Art 2: smith's forge fire burns on coals inside its hearth (SM1)
+- v0.409 Art 2: smith's forge fire burns on coals inside its hearth (SM1)
 - Desk Dec 13: TU1 round 2 answers (Seeing Stone, town tour, skip, level 10 chime-in, mutters, voice blip); campfire + gem ideas to backlog; playtests paused (owner); no game change
 - v0.407 Art 2: new app icon (Malrec's eye in his hood) and name Oren's Eye (working name)
 - Art 1 Dec 13: 8-direction pass round 5 draft (Gnawbone, big rat bites, small rat ears, beetles; 3 helpers; no game change)
