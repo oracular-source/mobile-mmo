@@ -229,11 +229,6 @@ Object.assign(AMB_SOUNDS,{
     {wave:'impulse',fix:0.31,hit:0.002,at:0.09,modes:[[750,5,0.025,0.25]]},
     {wave:'impulse',fix:0.31,hit:0.002,at:0.16,p:1.3,modes:[[750,5,0.02,0.18]]}]},
 
-  // ---- Crypt ----
-  // a clear drip in a stone room: a quick rising "plink" with a short ring, echoing off the walls
-  amb_cy_drip:{vol:0.16,rev:0.25,echo:[0.19,0.35,0.35],layers:[
-    {wave:'sine',f0:950,f1:1650,drop:0.02,dur:0.05,att:0.002,vol:0.5},
-    {wave:'impulse',fix:0.31,hit:0.001,ring:0.06,at:0.01,modes:[[1650,30,0.14,0.06]]}]},
   // bones settling somewhere off: a few hollow, dull knocks, slow and uneven (the skeleton's rattle is fast, bright clicks)
   amb_cy_bones:{vol:0.56,rev:0.15,layers:[
     {wave:'impulse',fix:0.31,hit:0.003,lp:1800,modes:[[720,8,0.05,0.4],[1200,10,0.04,0.25]]},
@@ -256,11 +251,6 @@ Object.assign(AMB_SOUNDS,{
     {wave:'impulse',fix:0.31,hit:0.001,at:0.34,p:1.1,modes:[[1350,14,0.02,0.15]]},
     {wave:'impulse',fix:0.31,hit:0.001,at:0.385,p:1.12,modes:[[1350,14,0.02,0.1]]}]},
 
-  // ---- Dungeon 1, floor 1 ----
-  // a drip into standing water: a plink then a softer low "bloop", with a long hall echo
-  amb_d1_drip:{vol:0.16,rev:0.3,echo:[0.27,0.35,0.3],layers:[
-    {wave:'sine',f0:820,f1:1450,drop:0.02,dur:0.05,att:0.002,vol:0.5},
-    {wave:'sine',f0:480,f1:760,drop:0.05,dur:0.07,att:0.006,vol:0.15,at:0.025}]},
   // water lapping against stone: two soft wet swells
   amb_d1_lap:{vol:0.4,rev:0.2,layers:[
     {wave:'noise',bp:550,bp1:900,fdur:0.4,q:1.5,dur:0.35,att:0.15,vol:0.4},
@@ -445,6 +435,41 @@ Object.assign(AMB_SOUNDS,{
 });
 // Test areas for tools/amb_measure.py only.
 
+// Round 3 (owner's walk, Dec 13 night; helper): the banker's coin flip and catch; dungeon/crypt drips redone as low plops
+// (the old rising plinks read as birds).
+// Sound chat helper draft (Dec 13), round 6: the banker's coin (flick and catch) and the dungeon drips redone as water.
+// Loaded after js/data/ambience.js; amb_d1_drip / amb_cy_drip keep their names, so these replace the old recipes.
+Object.assign(AMB_SOUNDS,{
+  // the banker flicks a coin up with his thumb: a faint nail flick, then a small coin's thin metal ring (three
+  // inharmonic partials, ~2.7 / 4.1 / 5 kHz, like a small plate, not a bell), each fluttering at its own fast rate so
+  // the ring shimmers like a coin turning over in the air; gone in about a quarter second
+  coin_flip:{vol:0.098,rev:0.08,layers:[
+    {wave:'noise',hp:2200,lp:6000,dur:0.008,att:0.001,vol:0.35},
+    {wave:'sine',f0:2740,dur:0.26,att:0.002,vol:0.3,trem:[26,0.65],at:0.004},
+    {wave:'sine',f0:4110,dur:0.2,att:0.002,vol:0.14,trem:[33,0.7],at:0.004},
+    {wave:'sine',f0:4970,dur:0.13,att:0.002,vol:0.07,trem:[21,0.7],at:0.004}]},
+  // he catches it in his palm: a soft dull slap of skin (low, muffled noise and a small thump) and the coin's clink
+  // damped dead against the hand (the same coin pitch, but stopped after a few ms and darkened)
+  coin_catch:{vol:0.6,rev:0.05,layers:[
+    {wave:'noise',hp:280,bp:850,q:1.1,lp:1600,dur:0.05,att:0.002,vol:0.45},
+    {wave:'sine',f0:240,f1:160,drop:0.04,dur:0.05,att:0.002,vol:0.1},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.006,lp:3200,modes:[[2740,10,0.03,0.08],[4110,12,0.02,0.04]]}]},
+  // Dungeon 1 (flooded): a drop falling into standing water. Owner: the old rising "plink" read as birds. Now: a tiny
+  // tick of the drop meeting water, a round "blop" whose pitch FALLS (~620 → 430 Hz) with a damped water resonance
+  // under it, a second smaller bubble a moment later (also falling), and a long stone-room echo. No upward sweep.
+  amb_d1_drip:{vol:0.182,rev:0.35,echo:[0.23,0.3,0.28],layers:[
+    {wave:'noise',bp:1400,q:1.5,dur:0.012,att:0.001,vol:0.15},
+    {wave:'sine',f0:620,f1:430,drop:0.05,dur:0.06,att:0.003,vol:0.45,at:0.004},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.004,lp:1500,modes:[[520,14,0.07,0.25]]},
+    {wave:'sine',f0:780,f1:600,drop:0.03,dur:0.035,att:0.002,vol:0.14,at:0.06}]},
+  // the crypt: a drop landing on wet stone, a short flat "tup" (a damped ~800 Hz knock with a little wet splash
+  // noise) and a smaller dull blip that falls, then the crypt's tighter echo. No rising pitch, no ringing tone.
+  amb_cy_drip:{vol:0.326,rev:0.3,echo:[0.17,0.3,0.3],layers:[
+    {wave:'noise',bp:1700,q:1.2,dur:0.015,att:0.001,vol:0.2},
+    {wave:'impulse',fix:0.31,hit:0.002,lp:1800,modes:[[820,12,0.045,0.3],[1240,14,0.03,0.12]]},
+    {wave:'sine',f0:700,f1:540,drop:0.03,dur:0.04,att:0.002,vol:0.3,at:0.003}]}
+});
+
 // Per area (owner, Dec 13: take C's level; nearby sounds come from things you can see). bed: the area's quiet layer
 // (AMB_BEDS name), bedVol, spotVol. loops: zones that fade in near their source [{bed, at, range (tiles), vol}].
 // spots: [{s: AMB_SOUNDS name, at: where from ('obj:a,b' map objects, 'tile:~F' map tiles, 'room' anywhere close,
@@ -458,7 +483,6 @@ const AMBIENCE={
   // dog by the smith make their own sounds (AMB_CRITTER).
   town1:{bed:'wind_open',bedVol:0.7,loops:[{bed:'bed_fire',at:'obj:campfire',range:6}],spots:[
     {s:'amb_tw_crackle',at:'obj:campfire',range:8,every:[4,8],vol:[0.6,1],pitch:[0.9,1.1]},
-    {s:'amb_tw_anvil',at:'obj:forge',range:24,every:[18,35],pitch:[0.98,1.02],burst:[2,3],burstGap:[0.55,0.75]},
     {s:'amb_chirp',at:'tile:T',range:10,every:[10,20],pitch:[0.9,1.15],vol:[0.6,1],burst:[1,3],burstGap:[0.25,0.6],lively:1}]},
   // Crossroads: wind, the creek rushing as you walk up to it, songbirds and leaf gusts in the trees, the signpost creak,
   // the campfire.
@@ -509,16 +533,14 @@ const AMBIENCE={
   dungeon1:{bed:'bed_ug_vault',loops:[{bed:'bed_brazier',at:'obj:brazier',range:4},{bed:'bed_pool',at:'tile:z',range:6}],spots:[
     {s:'amb_d1_drip',at:'room',range:8,every:[6,13],pitch:[0.9,1.12],vol:[0.6,1],burst:[1,2],burstGap:[0.9,2]},
     {s:'amb_d1_lap',at:'tile:z',range:7,every:[12,22],pitch:[0.9,1.1],vol:[0.6,1]},
-    {s:'amb_d1_chain',at:'obj:cage',range:10,every:[25,45],pitch:[0.95,1.05]},
     {s:'amb_d1_bell',at:'far',every:[45,80],pitch:[0.98,1.02],first:10},
     {s:'amb_d1_chant',at:'far',every:[50,90],pitch:[0.98,1.02],first:15,lively:1}]},
   // Dungeon 1 floor 2: the ritual hum; metal cooling and the hammer at the bell mold; the ember pit crackling and hissing;
   // braziers; whispers close by; the ritual swelling.
   dungeon1_f2:{bed:'bed_ug_forge',loops:[{bed:'bed_fire',at:'tile:K',range:5,vol:0.8},{bed:'bed_brazier',at:'obj:brazier',range:4}],spots:[
-    {s:'amb_d2_tick',at:'obj:bell_mold',range:10,every:[6,14],pitch:[0.85,1.15],vol:[0.5,1],burst:[1,3],burstGap:[0.4,1.5]},
+    {s:'amb_d2_tick',at:'obj:bell_mold',range:6,every:[12,24],pitch:[0.85,1.15],vol:[0.5,1],burst:[1,3],burstGap:[0.4,1.5]},
     {s:'amb_d2_ember',at:'tile:K obj:brazier',range:7,every:[9,18],pitch:[0.9,1.1],vol:[0.6,1]},
     {s:'amb_d2_hiss',at:'tile:K',range:8,every:[25,45],pitch:[0.9,1.1]},
-    {s:'amb_d2_hammer',at:'obj:bell_mold',range:30,every:[30,60],pitch:[0.97,1.03],burst:[2,3],burstGap:[1,1.3],first:8},
     {s:'amb_d2_whisper',at:'room',range:8,every:[30,55],pitch:[0.9,1.1]},
     {s:'amb_d2_swell',at:'far',every:[40,70],pitch:[1,1],first:10,lively:1}]},
 };
@@ -531,14 +553,24 @@ const AMB_CRITTER={
   rabbit:{s:['crit_rustle','amb_ww_twig'],at:[0,0.08],p:[1,0.5],range:10,pitch:[0.9,1.1]},
   deer:{s:['crit_deer'],range:12,pitch:[0.95,1.05]},
   owl:{s:['amb_ww_owl'],range:16,pitch:[0.95,1.05]},
-  horse:{s:['amb_tw_horse'],range:12,pitch:[0.92,1.08]},
+  horse:{s:['amb_tw_horse'],range:12,pitch:[0.88,1.12]},
+  rabbit_hop:{s:['crit_rustle'],range:8,max:6,win:1,vol:[0.3,0.5],pitch:[1.05,1.3]}, // each hop as it darts off (owner, Dec 13)
   bat:{s:['crit_bat'],range:9,max:2,pitch:[0.9,1.15],vol:[0.5,1]},
   dog_bark:{s:['dog_bark'],range:16,max:3,win:1,pitch:[0.96,1.04]},
   dog_huff:{s:['dog_huff'],range:8,pitch:[0.95,1.05]},
   fish:{s:['amb_ch_plop'],range:10,pitch:[0.85,1.15]}, // a fish jumping in the chapel pond lands back in the water
 };
 // The game plays take C (owner, Dec 13): bed ×1.4, spots twice as often, the lively extras on.
-const AMB_GAME={bed:1.4,rate:2,lively:1};
+// Dec 13 night (owner, playing): the always-on beds (wind/hum "whooshing and whirring") were annoying and repetitive, so
+// they're off; scenery sounds play at the plain rate (not doubled): RuneScape-like flavour, not a wall of ambience.
+// Zones near water and fires stay.
+const AMB_GAME={bed:0,rate:1,lively:1};
+// Townsfolk sounds timed to their idle animation (owner: the anvil should ring when the smith's hammer lands; the banker's
+// coin flip). at = ms into the townsperson's idle loop (TOWNSFOLK seq), heard up to range tiles away.
+const AMB_FOLK={
+  smith:[{at:1150,s:'amb_tw_anvil',range:14,vol:0.8},{at:1910,s:'amb_tw_anvil',range:14,vol:0.8}],
+  bank:[{at:1080,s:'coin_flip',range:8},{at:1800,s:'coin_catch',range:8}],
+};
 
 // Button names on the Sound showcase.
 const AMB_LABEL={amb_chirp:'songbird',amb_crow:'crow',amb_creak:'signpost creak',amb_leaves:'gust in the leaves',
@@ -547,6 +579,6 @@ const AMB_LABEL={amb_chirp:'songbird',amb_crow:'crow',amb_creak:'signpost creak'
   amb_gy_drip:'drip in the pool',amb_gy_lap:'water lapping',amb_gy_raven:'raven',amb_gy_gate:'iron gate',amb_gy_bell:'far chapel bell',amb_gy_soil:'soil shifting',
   amb_ch_ember:'ash-circle embers',amb_ch_finch:'garden bird',amb_ch_plop:'fish in the pond',amb_ch_bell:'fallen bell in the wind',amb_ch_chant:'far cult chant',
   amb_rt_drip:'muddy drip',amb_rt_trickle:'earth trickling',amb_rt_scurry:'claws skittering',amb_rt_clod:'clod falling',amb_rt_squeak:'tiny far squeak',
-  amb_cy_drip:'stone drip',amb_cy_bones:'bones settling',amb_cy_draught:'cold draught',amb_cy_grind:'stone grind',amb_cy_pebble:'pebble bouncing',
+  amb_cy_drip:'stone drip',coin_flip:'coin flip',coin_catch:'coin catch',amb_cy_bones:'bones settling',amb_cy_draught:'cold draught',amb_cy_grind:'stone grind',amb_cy_pebble:'pebble bouncing',
   amb_d1_drip:'drip into water',amb_d1_lap:'water lapping',amb_d1_chain:'chain stirring',amb_d1_bell:'far muffled bell',amb_d1_chant:'far chant',
   amb_d2_tick:'metal cooling',amb_d2_ember:'ember pit',amb_d2_hiss:'pit hiss',amb_d2_hammer:'far hammer',amb_d2_whisper:'airy whispers',amb_d2_swell:'ritual swell'};

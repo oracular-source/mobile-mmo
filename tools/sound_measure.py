@@ -3,6 +3,8 @@
 # Usage: python3 tools/sound_measure.py [name ...]   (no names = every sound)
 # Prints per sound: LUFS (how loud it feels, K-weighted, loudest 400 ms), loudness (RMS of the first 0.25 s, dB), peak (loudest 50 ms, dB), spectral centre (Hz), energy share per band
 # (<300 Hz, 300-1k, 1k-3k, >3k), length to -40 dB, and the closest other sound by band shape.
+# Dec 13: each sound starts 0.3 s into the render (then that lead-in is cut): started at 0 s, sharp attacks read 6-10 dB
+# too quiet, which let hits and monster attacks drift far louder than spells.
 import json, os, sys
 import numpy as np
 from scipy.signal import lfilter
@@ -12,9 +14,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SR = 44100
 PAGE = """<!DOCTYPE html><html><body><script>var settings={sound:true,sfxVol:100},player={x:0,y:0};</script>
 <script src="js/data/sounds.js"></script><script src="js/audio.js"></script></body></html>"""
-JS = """async (names)=>{const out={};for(const n of names){const R=SOUNDS[n];const ctx=new OfflineAudioContext(1,44100*1.5,44100);
- const b=sfxBuild(ctx);sfxBuildSound(ctx,b.nb,b.rv,b.m,R,0,1,SFX_BASE*(R.vol||1),0);const buf=await ctx.startRendering();
- out[n]=Array.from(buf.getChannelData(0))}return out}"""
+JS = """async (names)=>{const out={};for(const n of names){const R=SOUNDS[n];const ctx=new OfflineAudioContext(1,44100*1.8,44100);
+ const b=sfxBuild(ctx);sfxBuildSound(ctx,b.nb,b.rv,b.m,R,0.3,1,SFX_BASE*(R.vol||1),0);const buf=await ctx.startRendering();
+ out[n]=Array.from(buf.getChannelData(0).subarray(13230))}return out}"""
 
 
 def kweight(x, sr=SR):

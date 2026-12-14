@@ -139,6 +139,7 @@ chest 5 38
 # back from the creek, his mossy bed and shed shell on the east bank, the sinkhole path fading in at the south edge.
 named ironshell 3 44 15
 obj old_shell 42 13   # his shed shell and the fish he ate, on the bank between the pond and his bed
+critter fishjump 39.5 14.6   # Dec 13 (owner): fish jump in Ironshell's pond too
 critter frog 42.4 13.6
 critter frog 36.6 15.4
 critter frog 41.4 17.3

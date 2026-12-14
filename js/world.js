@@ -871,6 +871,11 @@ function nearWater(A,x,y){let best=null,bd=1e9;const tx=Math.floor(x/T),ty=Math.
   return best}
 // A critter's sound from where it is (js/ambience.js; Dec 13, owner: sounds come from what you see).
 function ambCrit(kind,c){if(typeof ambCritter==='function')ambCritter(kind,c.x,c.y)}
+// Where a startled rabbit runs (Dec 13): the nearest tree tile within ~6 tiles that's away from the player, or null.
+function rabbitCover(A,c){const r=6,cx=Math.floor(c.x/T),cy=Math.floor(c.y/T),ax=c.x-player.x,ay=c.y-player.y;let best=null,bd=1e9;
+  for(let y=Math.max(0,cy-r);y<=Math.min(A.h-1,cy+r);y++){const row=A.rows[y];for(let x=Math.max(0,cx-r);x<=Math.min(A.w-1,cx+r);x++){
+    if('TFt'.indexOf(row[x])<0)continue;const tx=x*T+T/2,ty=y*T+T/2,dx=tx-c.x,dy=ty-c.y;if(dx*ax+dy*ay<0)continue;const dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best={x:tx,y:ty}}}}
+  return best}
 function updateAreaCritters(A,dt){
   const cr=areaCritters(A),inView=(x,y)=>x>camX-16&&x<camX+VW+16&&y>camY-16&&y<camY+VH+16;
   cr.forEach(c=>{const d=Math.hypot(c.x-player.x,c.y-player.y),home=Math.hypot(c.hx-player.x,c.hy-player.y);c.t+=dt;
@@ -893,9 +898,13 @@ function updateAreaCritters(A,dt){
       // (v0.59) sits and nibbles, now and then hops a step; gets close and it bolts away from you and is gone in the trees.
       if(c.st==='sit'){c.hop-=dt;if(c.hop<=0){c.hop=vr(1.5,5);if(Math.random()<0.4){const nx=c.hx+vr(-8,8),ny=c.hy+vr(-5,5);if(!blocked(nx,ny)){c.dir=nx>c.x?1:-1;c.x=nx;c.y=ny;c.jump=0.18}}else c.nib=0.6}
         if(c.jump>0)c.jump-=dt;if(c.nib>0)c.nib-=dt;
-        if(d<40&&player.dead<=0){const a=Math.atan2(c.y-player.y,c.x-player.x)+vr(-0.5,0.5);c.vx=Math.cos(a)*78;c.vy=Math.sin(a)*78;c.dir=c.vx>0?1:-1;c.st='run';c.t=0;ambCrit('rabbit',c)}}
+        if(d<40&&player.dead<=0){let a=Math.atan2(c.y-player.y,c.x-player.x)+vr(-0.5,0.5);
+          // (Dec 13, owner) dart for the nearest trees away from you and vanish into them, not into open ground
+          const tr=rabbitCover(A,c);if(tr)a=Math.atan2(tr.y-c.y,tr.x-c.x);
+          c.vx=Math.cos(a)*78;c.vy=Math.sin(a)*78;c.dir=c.vx>0?1:-1;c.st='run';c.t=0;c.hopN=0;ambCrit('rabbit',c)}}
       else if(c.st==='run'){const nx=c.x+c.vx*dt,ny=c.y+c.vy*dt;c.jump=Math.abs(Math.sin(c.t*14))*3;
-        if(blocked(nx,ny)||c.t>1.1){c.st='gone';c.t=0;c.jump=0}else{c.x=nx;c.y=ny}} // into the undergrowth
+        const hn=Math.floor(c.t*14/Math.PI);if(hn>(c.hopN||0)){c.hopN=hn;ambCrit('rabbit_hop',c)} // a soft skitter each time it lands
+        if(blocked(nx,ny)||c.t>2){c.st='gone';c.t=0;c.jump=0}else{c.x=nx;c.y=ny}} // into the undergrowth
       else if(c.t>10&&home>130){c.st='sit';c.x=c.hx;c.y=c.hy;c.t=0}}
     else if(c.kind==='deer'){
       // (v0.81, Wolfwood) a doe grazing by the trail: head down, now and then up to listen. Come closer and she freezes and
@@ -911,7 +920,7 @@ function updateAreaCritters(A,dt){
       // few steps (a horse tied at the rail stays put). They're tame: come close and they lift their heads and turn to look at you, they never bolt.
       if(c.coat===undefined){c.coat=(A.crit.filter(q=>q.kind==='horse').indexOf(c))%3;c.pose='graze';c.hop=vr(1,4)}
       c.hop-=dt;if(c.walk>0){c.walk-=dt;const nx=c.x+c.vx*dt,ny=c.y+c.vy*dt;if(blocked(nx+c.dir*16,ny)||blocked(nx-c.dir*16,ny)||blocked(nx,ny)||Math.hypot(nx-c.hx,ny-c.hy)>14||A.crit.some(q=>q!==c&&q.kind==='horse'&&Math.abs(q.x-nx)<36&&Math.abs(q.y-ny)<20)) /* v0.223: the bigger horses (35 long) keep their own room */c.walk=0; /* v0.190: never walk into another horse */else{c.x=nx;c.y=ny}}
-      if(d<150&&player.dead<=0){c.snort=(c.snort==null?vr(2,8):c.snort)-dt;if(c.snort<=0){c.snort=vr(9,22);ambCrit('horse',c)}} // snorts now and then (Dec 13)
+      if(d<150&&player.dead<=0){c.snort=(c.snort==null?vr(2,8):c.snort)-dt;if(c.snort<=0){c.snort=vr(4,10);ambCrit('horse',c)}} // snorts now and then (Dec 13)
       const near=d<52&&player.dead<=0;
       c.look=near;if(near){c.pose='stand';c.dir=player.x>c.x?1:-1;c.walk=0}
       else if(c.hop<=0){c.hop=vr(2,6);const r=Math.random();

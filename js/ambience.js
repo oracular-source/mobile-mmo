@@ -91,7 +91,15 @@ function ambStep(lx,ly){const N=ambNow;if(!N||N.wait||!actx)return;const ctx=act
 function ambTick(dt){if(!sfxOn()||ambVolume()<=0){if(ambNow&&!ambNow.take)ambStop();return}
   const key=typeof AREA_OF!=='undefined'?AREA_OF[zoneId]:null;
   if(!ambNow||ambNow.take||ambNow.key!==key||(ambNow.wait&&actx&&actx.state==='running')){if(ambNow&&ambNow.take)return;if(key&&AMBIENCE[key])ambStart(key);else ambStop()}
-  ambClock+=dt;if(ambClock<0.25)return;ambClock=0;if(typeof player!=='undefined')ambStep(player.x,player.y)}
+  ambFolk();ambClock+=dt;if(ambClock<0.25)return;ambClock=0;if(typeof player!=='undefined')ambStep(player.x,player.y)}
+// Townsfolk sounds on the frame they happen (AMB_FOLK): each tick, see which event times their idle loop passed since the
+// last tick (the same clock drawFolk uses), and play those from where they stand.
+function ambFolk(){if(typeof AMB_FOLK==='undefined'||typeof curArea!=='function'||!actx||actx.state!=='running')return;const A=curArea();if(!A||!A.folk)return;
+  A.folk.forEach(e=>{const ev=AMB_FOLK[e.folk],d=TOWNSFOLK[e.folk];if(!ev||!d)return;
+    if(!d.total)d.total=d.seq.reduce((a,b)=>a+b[1],0);const t=((time+e.ph*7)*1000)%d.total,last=e.ambT;e.ambT=t;if(last==null)return;
+    ev.forEach(E=>{const hit=last<=t?(E.at>last&&E.at<=t):(E.at>last||E.at<=t);if(!hit)return;
+      const R=(E.range||12)*ambT(),dd=Math.hypot(e.x-player.x,e.y-player.y),k=ambFall(dd,R);if(k<0.02)return;
+      ambPlay(actx,anoise,arev,ambBus(),E.s,actx.currentTime+0.01,SFX_BASE*AMB_LEVEL*k*(E.vol||1),(e.x-player.x)/(R*0.6),dd>R*0.6,0.97+Math.random()*0.06)})})}
 // A critter did something (js/world.js): play its sound from where it is. Crows taking off together each caw a moment
 // apart (a murder of crows), capped so a big flock doesn't become noise.
 const ambCritLast={};

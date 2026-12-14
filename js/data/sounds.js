@@ -4,7 +4,7 @@
 // Layer fields are described in js/audio.js (sfxLayer). Per sound: vol (level), rev (room echo send), echo [delay s,
 // feedback, wet], max copies at once, gap (min s between plays), jit (random pitch ±), cd (longer anti-spam cooldown).
 // Phone speakers: keep the energy 200 Hz–3 kHz; "weight" comes from a fast pitch drop + distortion, not deep bass.
-const SFX_BASE=0.5;                 // overall level before the player's volume setting
+const SFX_BASE=1;                   // overall level before the player's volume setting (Dec 13: 0.5 → 1 after the level pass evened every sound down to the spells' level)
 const SFX_MASTER=2;                 // live boost after the compressor (owner, Dec 13: everything too quiet at 100% on his PC; +6 dB, then a limiter)
 const SFX_MODE=2;                   // ringing filters let little through, so their gain is scaled by Q times this
 const SFX_ROOM={len:0.25,lp:2500};  // the shared room echo: length in s, darkened above lp Hz (v0.260: shorter, owner found 0.4 too chamber-like)
@@ -14,29 +14,29 @@ const SOUNDS={
   // against each other, "back and forth") instead of echoing.
   // Blade (sword, dagger, axe), v0.262 (owner: "too much like a stick breaking"): no crackly tick; a smooth slicing
   // swish that falls in pitch, a soft cut-into-flesh thud, and a faint high metal shimmer.
-  hit_blade:{vol:4.1,rev:0.05,max:3,gap:0.04,jit:0.05,layers:[
+  hit_blade:{vol:1.17,rev:0.05,max:3,gap:0.04,jit:0.05,layers:[
     {wave:'noise',bp:2600,bp1:1300,fdur:0.11,q:1.2,dur:0.12,att:0.008,vol:0.55},
     {wave:'noise',lp:500,dur:0.05,att:0.004,vol:0.45},
     {wave:'sine',f0:3300,dur:0.09,att:0.004,vol:0.04},{wave:'sine',f0:3311,dur:0.09,att:0.004,vol:0.04}]},
   // Blunt (mace, staff, club), v0.262 (owner: "too deep compared to the blade"): higher, lighter thump, same wooden knock.
-  hit_blunt:{vol:4.1,rev:0.05,max:3,gap:0.04,jit:0.05,layers:[
+  hit_blunt:{vol:1.63,rev:0.05,max:3,gap:0.04,jit:0.05,layers:[
     {wave:'sine',f0:340,f1:170,drop:0.04,dur:0.08,vol:0.14,drive:2},
     {wave:'impulse',hit:0.005,modes:[[420,10,0.09,0.6],[760,12,0.07,0.5],[1180,14,0.05,0.35]]},
     {wave:'noise',bp:700,q:1,dur:0.04,vol:0.45}]},
   // Fist (Monk, bare hands): a skin slap, short and dry, a soft padded body; no knock, no ring.
-  hit_fist:{vol:7,rev:0.03,max:3,gap:0.04,jit:0.06,layers:[
+  hit_fist:{vol:2.48,rev:0.03,max:3,gap:0.04,jit:0.06,layers:[
     {wave:'noise',bp:2600,q:0.7,dur:0.01,vol:0.55},
     {wave:'noise',bp:900,q:1.2,dur:0.03,vol:0.4},
     {wave:'noise',lp:300,dur:0.06,vol:0.5,drive:2}]},
   // Crits, v0.262 (owner: the blade ring sounded like the blade bouncing off; blunt ring liked but too much; fist crit
   // sounded blunt). Blade: a bigger, longer slice that lands twice, deeper cut, no ring. Blunt: heavy, with a short,
   // quiet shimmering ring behind it. Fist: a bigger double slap, bright, no deep thump.
-  crit_blade:{vol:3.2,rev:0.06,max:2,gap:0.05,jit:0.03,layers:[
+  crit_blade:{vol:0.871,rev:0.06,max:2,gap:0.05,jit:0.03,layers:[
     {wave:'noise',bp:2400,bp1:1000,fdur:0.15,q:1.2,dur:0.16,att:0.006,vol:0.6},
     {wave:'noise',bp:2000,bp1:900,fdur:0.1,q:1.5,dur:0.1,att:0.004,vol:0.45,at:0.03},
     {wave:'noise',lp:450,dur:0.08,att:0.004,vol:0.6,drive:2.5},
     {wave:'sine',f0:200,f1:90,drop:0.05,dur:0.09,vol:0.3,drive:2}]},
-  crit_blunt:{vol:5.6,rev:0.06,max:2,gap:0.05,jit:0.03,layers:[
+  crit_blunt:{vol:1.54,rev:0.06,max:2,gap:0.05,jit:0.03,layers:[
     {wave:'sine',f0:300,f1:150,drop:0.05,dur:0.11,vol:0.16,drive:3},
     {wave:'impulse',hit:0.005,at:0.035,modes:[[380,10,0.08,0.45],[720,12,0.06,0.35]]},
     {wave:'impulse',hit:0.006,modes:[[360,10,0.12,0.65],[680,12,0.09,0.55],[1080,14,0.06,0.4]]},
@@ -44,14 +44,14 @@ const SOUNDS={
     {wave:'noise',bp:650,q:1,dur:0.05,vol:0.5},{wave:'noise',bp:650,q:1,dur:0.035,vol:0.4,at:0.03}]},
   // Fist crit, v0.265 (owner: didn't like it; liked how the blade crit is "similar to the blade"): the normal fist slap,
   // bigger and a touch lower, landing twice.
-  crit_fist:{vol:10,rev:0.04,max:2,gap:0.05,jit:0.04,layers:[
+  crit_fist:{vol:2.51,rev:0.04,max:2,gap:0.05,jit:0.04,layers:[
     {wave:'noise',bp:2300,q:0.7,dur:0.012,vol:0.6},
     {wave:'noise',bp:800,q:1.2,dur:0.04,vol:0.45},
     {wave:'noise',lp:280,dur:0.08,vol:0.55,drive:2},
     {wave:'noise',bp:2100,q:0.7,dur:0.01,vol:0.45,at:0.03},
     {wave:'noise',bp:750,q:1.2,dur:0.035,vol:0.35,at:0.03}]},
   // Something hits you: a muffled thud (nothing above ~2 kHz) with a faint breathy "oof", so it reads as "on you".
-  hurt:{vol:2.45,rev:0.05,max:2,gap:0.08,jit:0.06,layers:[
+  hurt:{vol:0.594,rev:0.05,max:2,gap:0.08,jit:0.06,layers:[
     {wave:'noise',lp:1200,lp1:300,fdur:0.08,dur:0.15,vol:0.6},
     {wave:'sine',f0:190,f1:110,drop:0.05,dur:0.11,vol:0.28,drive:2},
     {wave:'noise',bp:500,q:6,dur:0.1,vol:0.3},{wave:'noise',bp:1100,q:6,dur:0.1,vol:0.22}]},
@@ -64,31 +64,31 @@ const SOUNDS={
   // ---- Monsters, round 1 (v0.268): rats, wolves, skeletons; noticing you and dying. One family, one voice; bigger
   // members play it lower (MOB_SFX pitch). Kept in the 300 Hz–3 kHz phone band; checked apart from the hits offline.
   // Rat noticing you: two quick nasal squeaks, the second higher (an alarmed "eek-eek").
-  notice_rat:{vol:0.85,rev:0.04,max:2,gap:0.3,jit:0.06,layers:[
+  notice_rat:{vol:0.376,rev:0.04,max:2,gap:0.3,jit:0.06,layers:[
     {wave:'triangle',f0:1700,f1:2500,drop:0.035,dur:0.05,att:0.004,vol:0.5,vib:[38,60]},
     {wave:'triangle',f0:2500,f1:1600,drop:0.05,dur:0.06,att:0.002,vol:0.45,at:0.045},
     {wave:'sawtooth',f0:1700,f1:2400,drop:0.04,dur:0.09,att:0.004,vol:0.05,bp:2000,q:3},
     {wave:'triangle',f0:1900,f1:2800,drop:0.035,dur:0.05,att:0.004,vol:0.45,at:0.15,vib:[38,60]},
     {wave:'triangle',f0:2800,f1:1800,drop:0.06,dur:0.07,att:0.002,vol:0.4,at:0.195}]},
   // Rat dying: one long squeal falling away, wobbling, then a soft flop.
-  die_rat:{vol:1.2,rev:0.05,max:2,gap:0.1,jit:0.06,layers:[
+  die_rat:{vol:0.257,rev:0.05,max:2,gap:0.1,jit:0.06,layers:[
     {wave:'triangle',f0:2600,f1:900,drop:0.22,dur:0.24,att:0.006,vol:0.5,vib:[22,90]},
     {wave:'sawtooth',f0:2600,f1:900,drop:0.22,dur:0.22,att:0.006,vol:0.05,bp:1600,q:2},
     {wave:'noise',bp:500,q:1.2,dur:0.05,vol:0.35,at:0.2}]},
   // Wolf noticing you: a rough snarl rising into a growl (the roughness is a fast flutter on a buzzy tone).
-  notice_wolf:{vol:1.3,rev:0.06,max:2,gap:0.4,jit:0.05,layers:[
+  notice_wolf:{vol:1.033,rev:0.06,max:2,gap:0.4,jit:0.05,layers:[
     {wave:'sawtooth',f0:95,f1:135,drop:0.4,dur:0.5,att:0.06,vol:0.5,bp:520,q:1.4,drive:3,trem:[27,0.8]},
     {wave:'noise',bp:420,q:2.5,dur:0.48,att:0.05,vol:0.45,trem:[27,0.9]},
     {wave:'noise',bp:1300,q:2,dur:0.35,att:0.08,vol:0.12,at:0.08,trem:[31,0.9]}]},
   // Wolf dying: a sharp yelp that breaks into a falling whimper.
-  die_wolf:{vol:0.45,rev:0.06,max:2,gap:0.1,jit:0.05,layers:[
+  die_wolf:{vol:0.308,rev:0.06,max:2,gap:0.1,jit:0.05,layers:[
     {wave:'triangle',f0:560,f1:980,drop:0.04,dur:0.06,att:0.004,vol:0.5},
     {wave:'triangle',f0:980,f1:400,drop:0.34,dur:0.36,att:0.004,vol:0.45,at:0.05,vib:[9,70]},
     {wave:'sawtooth',f0:980,f1:400,drop:0.34,dur:0.3,att:0.01,vol:0.07,at:0.05,bp:800,q:2},
     {wave:'noise',bp:700,q:2,dur:0.3,att:0.02,vol:0.12,at:0.05},
     {wave:'noise',bp:450,q:1.2,dur:0.06,vol:0.35,at:0.36}]},
   // Skeleton noticing you: a quick dry bone rattle and a jaw clack.
-  notice_skel:{vol:2.6,rev:0.05,max:2,gap:0.3,jit:0.04,layers:[
+  notice_skel:{vol:1.023,rev:0.05,max:2,gap:0.3,jit:0.04,layers:[
     {wave:'impulse',hit:0.002,modes:[[1500,16,0.03,0.4],[2400,18,0.025,0.3]]},
     {wave:'impulse',hit:0.002,at:0.035,p:1.12,modes:[[1500,16,0.03,0.35],[2400,18,0.025,0.25]]},
     {wave:'impulse',hit:0.002,at:0.06,p:0.92,modes:[[1500,16,0.03,0.4],[2400,18,0.025,0.3]]},
@@ -99,7 +99,7 @@ const SOUNDS={
     {wave:'impulse',hit:0.003,at:0.26,modes:[[850,14,0.05,0.6],[1700,16,0.035,0.4]]},
     {wave:'impulse',hit:0.003,at:0.31,p:1.1,modes:[[850,14,0.05,0.5],[1700,16,0.035,0.35]]}]},
   // Skeleton dying: the bones clatter down, spreading out and slowing, ending lower as they land.
-  die_skel:{vol:2.3,rev:0.06,max:2,gap:0.1,jit:0.04,layers:[
+  die_skel:{vol:0.789,rev:0.06,max:2,gap:0.1,jit:0.04,layers:[
     {wave:'impulse',hit:0.002,modes:[[1300,15,0.04,0.45],[2200,17,0.03,0.3]]},
     {wave:'impulse',hit:0.002,at:0.05,p:1.15,modes:[[1300,15,0.04,0.4],[2200,17,0.03,0.3]]},
     {wave:'impulse',hit:0.002,at:0.09,p:0.9,modes:[[1300,15,0.04,0.45],[2200,17,0.03,0.3]]},
@@ -114,28 +114,28 @@ const SOUNDS={
   // warning ding was dropped because each notice sound is its own warning). attack_* plays when that monster's hit
   // lands on you, with the shared "hurt" thud kept underneath, quieter, so "it hit me" reads the same everywhere.
   // Rat bite: a tiny chirp and a click of teeth.
-  attack_rat:{vol:3.389,rev:0.03,max:2,gap:0.08,jit:0.08,layers:[
+  attack_rat:{vol:0.484,rev:0.03,max:2,gap:0.08,jit:0.08,layers:[
     {wave:'triangle',f0:2200,f1:1700,drop:0.04,dur:0.05,att:0.002,vol:0.35},
     {wave:'impulse',fix:0.31,hit:0.002,at:0.01,modes:[[2600,18,0.02,0.4],[3400,20,0.015,0.25]]},
     {wave:'impulse',fix:0.31,hit:0.002,at:0.04,p:0.9,modes:[[2600,18,0.02,0.3],[3400,20,0.015,0.2]]}]},
   // Wolf snap: the jaws clack shut with a short snarl.
-  attack_wolf:{vol:2.239,rev:0.04,max:2,gap:0.08,jit:0.06,layers:[
+  attack_wolf:{vol:0.638,rev:0.04,max:2,gap:0.08,jit:0.06,layers:[
     {wave:'sawtooth',f0:130,f1:105,drop:0.12,dur:0.14,att:0.01,vol:0.45,bp:560,q:1.4,drive:3,trem:[30,0.8]},
     {wave:'impulse',fix:0.31,hit:0.003,at:0.07,modes:[[950,12,0.04,0.6],[1700,14,0.03,0.4]]},
     {wave:'noise',bp:450,q:2,dur:0.12,vol:0.25,trem:[30,0.9]}]},
   // Skeleton sword: a dry bony swish and a clack.
-  attack_skel:{vol:2.213,rev:0.04,max:2,gap:0.08,jit:0.05,layers:[
+  attack_skel:{vol:0.923,rev:0.04,max:2,gap:0.08,jit:0.05,layers:[
     {wave:'noise',bp:1900,bp1:900,fdur:0.09,q:1.5,dur:0.1,att:0.01,vol:0.4},
     {wave:'impulse',fix:0.31,hit:0.002,at:0.08,modes:[[1500,16,0.035,0.5],[2500,18,0.025,0.35]]},
     {wave:'impulse',fix:0.31,hit:0.002,at:0.105,p:1.15,modes:[[1500,16,0.03,0.3],[2500,18,0.02,0.2]]}]},
   // Beetles: a dry chitter (fast clicks), a pincer snap, and a shell crunch.
-  notice_beetle:{vol:4.786,rev:0.04,max:2,gap:0.3,jit:0.05,layers:[
+  notice_beetle:{vol:2.291,rev:0.04,max:2,gap:0.3,jit:0.05,layers:[
     {wave:'noise',bp:2300,q:3,dur:0.28,att:0.02,vol:0.5,trem:[42,1]},
     {wave:'noise',bp:1400,q:3,dur:0.22,att:0.02,vol:0.25,at:0.05,trem:[37,1]}]},
-  attack_beetle:{vol:2.85,rev:0.03,max:2,gap:0.08,jit:0.06,layers:[
+  attack_beetle:{vol:1.108,rev:0.03,max:2,gap:0.08,jit:0.06,layers:[
     {wave:'impulse',fix:0.31,hit:0.002,modes:[[1500,12,0.035,0.5],[1050,10,0.035,0.4]]},
     {wave:'impulse',fix:0.31,hit:0.002,at:0.05,p:0.85,modes:[[1500,12,0.045,0.55],[1050,10,0.04,0.45]]}]},
-  die_beetle:{vol:6.237,rev:0.05,max:2,gap:0.1,jit:0.05,layers:[
+  die_beetle:{vol:1.679,rev:0.05,max:2,gap:0.1,jit:0.05,layers:[
     {wave:'noise',bp:1800,q:1.5,dur:0.08,vol:0.5,trem:[60,1]},
     {wave:'noise',bp:900,q:1.2,dur:0.12,vol:0.35,at:0.04,trem:[45,1]},
     {wave:'noise',bp:2200,q:3,dur:0.25,att:0.01,vol:0.18,at:0.12,trem:[25,1]},
@@ -145,56 +145,56 @@ const SOUNDS={
     {wave:'noise',lp:900,lp1:400,fdur:0.08,dur:0.08,att:0.01,vol:0.5},
     {wave:'noise',lp:900,lp1:400,fdur:0.08,dur:0.08,att:0.01,vol:0.5,at:0.12},
     {wave:'sawtooth',f0:150,f1:120,drop:0.2,dur:0.22,att:0.02,vol:0.5,at:0.24,bp:650,q:1.3,drive:3,trem:[18,0.7]}]},
-  attack_boar:{vol:2.138,rev:0.04,max:2,gap:0.08,jit:0.05,layers:[
+  attack_boar:{vol:0.653,rev:0.04,max:2,gap:0.08,jit:0.05,layers:[
     {wave:'sawtooth',f0:170,f1:120,drop:0.1,dur:0.12,att:0.01,vol:0.5,bp:700,q:1.3,drive:3,trem:[20,0.6]},
     {wave:'noise',bp:600,q:1,dur:0.05,vol:0.35,at:0.06}]},
-  die_boar:{vol:0.977,rev:0.05,max:2,gap:0.1,jit:0.05,layers:[
+  die_boar:{vol:0.367,rev:0.05,max:2,gap:0.1,jit:0.05,layers:[
     {wave:'sawtooth',f0:1250,f1:520,drop:0.35,dur:0.36,att:0.01,vol:0.3,bp:1000,q:1.5,drive:2.5,vib:[14,60]},
     {wave:'sawtooth',f0:140,f1:95,drop:0.2,dur:0.22,att:0.02,vol:0.45,at:0.36,bp:600,q:1.3,drive:3,trem:[16,0.7]}]},
   // Shambling corpse: a low throaty groan; a wet slap; a long groan sinking away and a slump.
-  notice_dead:{vol:0.944,rev:0.06,max:2,gap:0.5,jit:0.05,layers:[
+  notice_dead:{vol:0.881,rev:0.06,max:2,gap:0.5,jit:0.05,layers:[
     {wave:'sawtooth',f0:105,f1:125,drop:0.5,dur:0.55,att:0.12,vol:0.5,bp:480,q:2,drive:2,vib:[5,40],trem:[7,0.4]},
     {wave:'noise',bp:700,q:3,dur:0.5,att:0.12,vol:0.18,trem:[7,0.5]}]},
-  attack_dead:{vol:3.758,rev:0.04,max:2,gap:0.08,jit:0.06,layers:[
+  attack_dead:{vol:0.977,rev:0.04,max:2,gap:0.08,jit:0.06,layers:[
     {wave:'noise',bp:800,q:1,dur:0.06,att:0.003,vol:0.5},{wave:'noise',lp:400,dur:0.08,vol:0.4,drive:2},
     {wave:'sawtooth',f0:115,f1:95,drop:0.12,dur:0.13,att:0.02,vol:0.3,bp:500,q:2}]},
-  die_dead:{vol:0.794,rev:0.06,max:2,gap:0.1,jit:0.05,layers:[
+  die_dead:{vol:0.582,rev:0.06,max:2,gap:0.1,jit:0.05,layers:[
     {wave:'sawtooth',f0:120,f1:70,drop:0.7,dur:0.75,att:0.05,vol:0.5,bp:450,q:2,drive:2,vib:[4,50],trem:[6,0.5]},
     {wave:'noise',bp:500,q:1.2,dur:0.08,vol:0.35,at:0.7}]},
   // The Weeping Bride: a ghostly wail rising; a sharp shriek; the wail falling away.
-  notice_bride:{vol:0.269,rev:0.12,max:1,gap:0.6,jit:0.03,layers:[
+  notice_bride:{vol:0.221,rev:0.12,max:1,gap:0.6,jit:0.03,layers:[
     {wave:'sine',f0:620,f1:930,drop:0.6,dur:0.7,att:0.15,vol:0.45,vib:[5,45]},
     {wave:'sine',f0:1240,f1:1860,drop:0.6,dur:0.6,att:0.15,vol:0.08,vib:[5,45]},
     {wave:'noise',bp:1600,q:2,dur:0.6,att:0.15,vol:0.12}]},
-  attack_bride:{vol:1.288,rev:0.1,max:1,gap:0.08,jit:0.04,layers:[
+  attack_bride:{vol:0.298,rev:0.1,max:1,gap:0.08,jit:0.04,layers:[
     {wave:'triangle',f0:1300,f1:950,drop:0.15,dur:0.16,att:0.005,vol:0.4,vib:[9,60]},
     {wave:'noise',bp:2400,q:2,dur:0.12,att:0.005,vol:0.2}]},
-  die_bride:{vol:0.324,rev:0.15,max:1,gap:0.1,jit:0.03,layers:[
+  die_bride:{vol:0.148,rev:0.15,max:1,gap:0.1,jit:0.03,layers:[
     {wave:'sine',f0:930,f1:300,drop:1,dur:1.05,att:0.03,vol:0.45,vib:[5,60]},
     {wave:'sine',f0:1860,f1:600,drop:1,dur:0.9,att:0.03,vol:0.07,vib:[5,60]},
     {wave:'noise',bp:1400,bp1:500,fdur:1,q:2,dur:1,att:0.03,vol:0.1}]},
   // Cultists (people): a shouted "hah!", an effort grunt with a swish, a falling "ahh". Two vowel bands (~700 and
   // ~1150 Hz) on a buzzy tone make it read as a voice; bosses play it lower (MOB_SFX).
-  notice_cult:{vol:2.265,rev:0.06,max:2,gap:0.4,jit:0.05,layers:[
+  notice_cult:{vol:1.216,rev:0.06,max:2,gap:0.4,jit:0.05,layers:[
     {wave:'sawtooth',f0:150,f1:195,drop:0.08,dur:0.22,att:0.015,vol:0.55,bp:720,q:3,drive:1.5},
     {wave:'sawtooth',f0:150,f1:195,drop:0.08,dur:0.22,att:0.015,vol:0.35,bp:1150,q:4},
     {wave:'noise',bp:1800,q:2,dur:0.05,att:0.005,vol:0.15}]},
-  attack_cult:{vol:3.055,rev:0.04,max:2,gap:0.08,jit:0.06,layers:[
+  attack_cult:{vol:0.944,rev:0.04,max:2,gap:0.08,jit:0.06,layers:[
     {wave:'sawtooth',f0:140,f1:115,drop:0.1,dur:0.11,att:0.01,vol:0.5,bp:650,q:3,drive:1.5},
     {wave:'sawtooth',f0:140,f1:115,drop:0.1,dur:0.11,att:0.01,vol:0.3,bp:1050,q:4},
     {wave:'noise',bp:1500,bp1:700,fdur:0.1,q:1.5,dur:0.1,att:0.01,vol:0.25,at:0.04}]},
-  die_cult:{vol:1.216,rev:0.06,max:2,gap:0.1,jit:0.05,layers:[
+  die_cult:{vol:0.653,rev:0.06,max:2,gap:0.1,jit:0.05,layers:[
     {wave:'sawtooth',f0:175,f1:95,drop:0.5,dur:0.55,att:0.02,vol:0.5,bp:700,bp1:500,fdur:0.5,q:3,drive:1.5},
     {wave:'sawtooth',f0:175,f1:95,drop:0.5,dur:0.5,att:0.02,vol:0.3,bp:1100,bp1:800,fdur:0.5,q:4},
     {wave:'noise',bp:500,q:1.2,dur:0.06,vol:0.3,at:0.52}]},
   // Wisps: an airy flare rising; a crackle of embers; a puff going out.
-  notice_wisp:{vol:0.676,rev:0.08,max:2,gap:0.4,jit:0.05,layers:[
+  notice_wisp:{vol:0.602,rev:0.08,max:2,gap:0.4,jit:0.05,layers:[
     {wave:'noise',bp:900,bp1:2800,fdur:0.3,q:2,dur:0.08,att:0.25,vol:0.45},
     {wave:'sine',f0:880,f1:1400,drop:0.3,dur:0.1,att:0.25,vol:0.2}]},
-  attack_wisp:{vol:6.384,rev:0.05,max:2,gap:0.08,jit:0.08,layers:[
+  attack_wisp:{vol:1.06,rev:0.05,max:2,gap:0.08,jit:0.08,layers:[
     {wave:'noise',bp:2400,q:1.2,dur:0.08,att:0.003,vol:0.4,trem:[55,1]},
     {wave:'impulse',fix:0.31,hit:0.002,at:0.02,modes:[[2200,10,0.015,0.4]]},{wave:'impulse',fix:0.31,hit:0.002,at:0.06,p:0.8,modes:[[2200,10,0.015,0.3]]}]},
-  die_wisp:{vol:1.462,rev:0.08,max:2,gap:0.1,jit:0.05,layers:[
+  die_wisp:{vol:0.589,rev:0.08,max:2,gap:0.1,jit:0.05,layers:[
     {wave:'noise',bp:2200,bp1:450,fdur:0.4,q:2,dur:0.42,att:0.01,vol:0.4},
     {wave:'sine',f0:1400,f1:500,drop:0.4,dur:0.4,att:0.01,vol:0.15}]}
   ,
@@ -253,7 +253,7 @@ const SOUNDS={
   // ---- Spell casts (Z1 step 2): each school's release; rel_<school>_good for heals, buffs and summons. Played at each
   // spell's own pitch (SPELL_SFX below). Fire, frost, arcane, holy, shadow, nature.
   // Fire attack (owner's pick, Dec 11, round 6 'FA flame lick'): the crackles (F1+ more) over a soft flickering flame body, the 'lapping' layer of real fire; no thump, burst or echo.
-  rel_fire:{vol:0.933,rev:0.06,max:3,gap:0.05,jit:0.03,layers:[
+  rel_fire:{vol:0.776,rev:0.06,max:3,gap:0.05,jit:0.03,layers:[
     {wave:'noise',bp:650,bp1:900,fdur:0.2,q:1.4,att:0.03,dur:0.26,vol:0.45,trem:[11,0.6],drive:1.6},
     {wave:'impulse',fix:0.100,hit:0.0015,at:0.013,modes:[[3564,6,0.017,0.54],[6058,9,0.009,0.27]]},
     {wave:'impulse',fix:0.137,hit:0.0015,at:0.027,modes:[[3263,5,0.012,0.30],[5547,9,0.009,0.15]]},
@@ -284,7 +284,7 @@ const SOUNDS={
     {wave:'impulse',fix:0.446,hit:0.0015,at:0.357,modes:[[3351,6,0.012,0.19],[5696,9,0.009,0.10]]},
     {wave:'impulse',fix:0.487,hit:0.0015,at:0.365,modes:[[2417,7,0.016,0.17],[4108,9,0.009,0.09]]}]},
   // Frost attack (owner's pick, Dec 7, round 5 'R2 shards'): the ice cracks and cold hiss, then a short cold whoosh and four ice shards tinkling down.
-  rel_frost:{vol:1.11,rev:0.07,max:3,gap:0.05,jit:0.03,layers:[
+  rel_frost:{vol:0.882,rev:0.07,max:3,gap:0.05,jit:0.03,layers:[
     {wave:'impulse',fix:0.23,hit:0.003,modes:[[1110,9,0.045,0.5],[1870,11,0.035,0.32],[3080,12,0.025,0.15]]},
     {wave:'impulse',fix:0.57,hit:0.002,at:0.022,p:1.19,modes:[[1110,9,0.03,0.3],[1870,11,0.025,0.2],[3080,12,0.02,0.1]]},
     {wave:'impulse',fix:0.71,hit:0.002,at:0.05,p:0.89,modes:[[1110,9,0.03,0.22],[1870,11,0.025,0.15]]},
@@ -300,7 +300,7 @@ const SOUNDS={
     {wave:'impulse',fix:0.57,hit:0.002,ring:0.35,at:0.1,modes:[[1568,60,0.3,0.04],[1573,60,0.3,0.035]]},
     {wave:'impulse',fix:0.71,hit:0.002,ring:0.35,at:0.18,modes:[[1976,60,0.35,0.04],[1982,60,0.35,0.035]]}]},
   // Arcane attack (owner's pick, Dec 6 round 2: 'A1 Shimmer'): two close tones beating as they glide up a fourth, tiny high sparkles, a short echo.
-  rel_arcane:{vol:0.36,rev:0.1,max:3,gap:0.05,jit:0.03,echo:[0.09,0.3,0.25],layers:[
+  rel_arcane:{vol:0.238,rev:0.1,max:3,gap:0.05,jit:0.03,echo:[0.09,0.3,0.25],layers:[
     {wave:'sine',f0:784,f1:1047,drop:0.18,dur:0.26,att:0.01,vol:0.3},
     {wave:'sine',f0:788,f1:1052,drop:0.18,dur:0.26,att:0.01,vol:0.28},
     {wave:'triangle',f0:1568,f1:2093,drop:0.18,dur:0.2,att:0.01,vol:0.06,detune:8},
@@ -312,7 +312,7 @@ const SOUNDS={
     {wave:'triangle',f0:784,att:0.18,dur:0.28,vol:0.1},{wave:'noise',bp:2000,q:3,att:0.15,dur:0.2,vol:0.08}]},
   // Holy attack (smite): a bright C major chord stab (G-C-E, soft triangles) that dips a touch in pitch, a quick airy
   // burst and a faint high shimmer (two close sines beating). Short tail, no bell strike.
-  rel_holy:{vol:0.662,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[
+  rel_holy:{vol:0.381,rev:0.08,max:3,gap:0.05,jit:0.03,layers:[
     {wave:'triangle',f0:840,f1:784,drop:0.04,dur:0.26,att:0.004,vol:0.24,detune:6},
     {wave:'triangle',f0:1120,f1:1047,drop:0.04,dur:0.24,att:0.004,vol:0.22,detune:-6},
     {wave:'triangle',f0:1410,f1:1319,drop:0.04,dur:0.22,att:0.004,vol:0.18},
@@ -328,7 +328,7 @@ const SOUNDS={
     {wave:'noise',bp:1800,bp1:4000,fdur:0.3,q:1.2,dur:0.3,att:0.08,vol:0.14}]},
   // Shadow attack: a dark "vwoom": two buzzy tones a minor third apart falling fast, darkening and slightly distorted,
   // Shadow attack (owner's pick, Dec 11, round 6 'Q2 present'): the hollow pulse (S3 hum, L2 edge release) about 3 dB louder, with its octave copy and whisper lifted into the middle range so it carries on a phone (owner: Necro's spells read quiet; it was 70% below 300 Hz).
-  rel_shadow:{vol:0.23,rev:0.12,max:3,gap:0.05,jit:0.04,echo:[0.11,0.25,0.2],layers:[
+  rel_shadow:{vol:0.258,rev:0.12,max:3,gap:0.05,jit:0.04,echo:[0.11,0.25,0.2],layers:[
     {wave:'sine',f0:294,f1:248,drop:0.22,dur:0.12,att:0.11,vol:0.35,vib:[5,15]},
     {wave:'sine',f0:350,f1:294,drop:0.22,dur:0.12,att:0.11,vol:0.25,vib:[6,15]},
     {wave:'triangle',f0:294,f1:248,drop:0.22,dur:0.12,att:0.11,vol:0.1},
@@ -340,7 +340,7 @@ const SOUNDS={
     {wave:'triangle',f0:588,f1:784,drop:0.35,att:0.25,dur:0.15,vol:0.06,detune:8},
     {wave:'noise',bp:500,bp1:1400,fdur:0.4,q:3,att:0.25,dur:0.12,vol:0.2,trem:[11,0.6]}]},
   // Nature attack: a leafy swish (fluttering noise sweeping down) cracking into a wooden snap and a falling pluck.
-  rel_nature:{vol:0.603,rev:0.06,max:3,gap:0.05,jit:0.04,layers:[
+  rel_nature:{vol:0.654,rev:0.06,max:3,gap:0.05,jit:0.04,layers:[
     {wave:'noise',bp:4200,bp1:1500,fdur:0.14,q:1.2,dur:0.14,att:0.015,vol:0.4,trem:[38,0.7]},
     {wave:'impulse',fix:0.31,hit:0.003,at:0.07,modes:[[620,12,0.09,0.55],[1450,14,0.06,0.4]]},
     {wave:'triangle',f0:1047,f1:523,drop:0.06,dur:0.14,att:0.003,vol:0.3,at:0.07},

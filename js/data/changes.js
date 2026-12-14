@@ -4,6 +4,11 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 13',items:[
+    'Sound: every area now has its own sounds coming from things around you: campfires crackle, the creek and ponds lap, birds and owls in the trees, drips in the caves, bells from the towers. Turn it up or down in Settings → Sound → Ambience.',
+    'Sound: critters react: crows caw as they take off, frogs croak when you\'re near, rabbits skitter off into the trees, deer bound away, horses snort.',
+    'Town: the smith\'s anvil rings as his hammer lands, the banker\'s coin flip clinks, and a dog now naps by the forge (walk up and it wakes and barks).',
+    'Fish jump in the chapel pond and in Ironshell\'s pond.',
+    'Sound levels evened out: getting hit and monster sounds no longer drown out your spells, and everything is a bit louder overall.',
     'Town: the smith\'s forge fire now burns on a bed of coals inside its hearth, not on the bare stone.',
     'Necromancer: Lifetap heals you a bit less and the skeleton is a little less tough, so pulling big packs of higher-level monsters is risky again. Still the easiest, safest class to play alone.',
     'New name and icon: the game is now called Oren\'s Eye (working name), with Malrec\'s eye as the app icon.',
