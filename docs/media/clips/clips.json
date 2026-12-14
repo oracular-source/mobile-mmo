@@ -12085,5 +12085,32 @@
   "note": "Closed bite poses carry the joined chin.",
   "answered": null,
   "ask": null
+ },
+ {
+  "version": "v0.420",
+  "date": "2026-12-13",
+  "lane": "art2",
+  "tag": "Draft: item pictures 1",
+  "file": "draft-ic1-r1-sheet.png",
+  "title": "Item pictures round 1: all 54",
+  "note": "One small picture per item type (148 items share 49 of them; 5 more are ready for things coming: pendulum, scroll, two gems, the Seeing Stone). 16x16 pixels, black outline, lit from the top-left, long items on the diagonal. Rarity isn't painted in: the square's border shows it. Shown at 6x on the Grave-iron square.",
+  "ask": [
+   "Overall: does the set read as one family and fit the Grave-iron look?",
+   "Weakest ones by the helpers' own squint test: Rat Whisker, Wolf Pelt (looks like a bat/beetle), Hide mantle, Scepter (gold trident?), Staff (plain stick). Redo any of these?",
+   "Robe is the one purple piece of clothing (casters). Keep the colour, or undyed grey like the rest?",
+   "Any picture you can't name without the label?"
+  ]
+ },
+ {
+  "version": "v0.420",
+  "date": "2026-12-13",
+  "lane": "art2",
+  "tag": "Draft: item pictures 1",
+  "file": "draft-ic1-r1-bag.png",
+  "title": "Item pictures round 1: in a bag at phone size",
+  "note": "The same pictures at the size they'd be in your bag on a phone (3x), with the rarity borders: white, green, blue, pink. Bottom row is junk and keys (no border).",
+  "ask": [
+   "Rarity as the square's border colour: enough, or also a small coloured corner/dot?"
+  ]
  }
 ]
