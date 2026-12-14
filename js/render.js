@@ -100,16 +100,47 @@ Object.keys(REDO_PAL).forEach(k=>{const s=REDO_SPR[k+'step'];IMG[k]=s?mkWalk(RED
 // spawn spot) so a pack never breathes in step. Taller frames (the King lifting his head) sit on the same feet row.
 // Safety (Dec 13): idle loops are drawn from a monster's picture as it was. If its standing picture is later redrawn (e.g.
 // Art 1's 8-direction pass), the loop's first frame no longer matches and the loop is skipped, so old art never flashes.
-function idleMatches(k,fi){const b=IMG[k],f0=fi&&(fi.c||fi);if(!b||!f0)return false;const bc=b.c||b;try{const W=bc.width,H=bc.height,w=f0.width,h=f0.height,
+function idleMatches(k,fi,base){const b=base||IMG[k],f0=fi&&(fi.c||fi);if(!b||!f0)return false;const bc=b.c||b;try{const W=bc.width,H=bc.height,w=f0.width,h=f0.height,
   ox=(w>>1)-(W>>1),oy=h-H;if(ox<0||oy<0)return false;const A=bc.getContext('2d').getImageData(0,0,W,H).data,B=f0.getContext('2d').getImageData(0,0,w,h).data;
   let bad=0,n=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,j=((y+oy)*w+x+ox)*4;if(A[i+3]>127||B[j+3]>127){n++;
   if(A[i+3]>127!==B[j+3]>127||Math.abs(A[i]-B[j])+Math.abs(A[i+1]-B[j+1])+Math.abs(A[i+2]-B[j+2])>24)bad++}}return bad<=n*0.04}catch(e){return true}}
-const MOB_IDLE_IMG={};if(typeof MOB_IDLE!=='undefined')Object.keys(MOB_IDLE).forEach(k=>{const D=MOB_IDLE[k];let t=0;const f=D.f.map(r=>mk(r,D.pal));
+// 8-direction animals (ID1, Art 1 Dec 14): their loops are drawn on the new side stand ('d8') and built after DIR_IMG below.
+const MOB_IDLE_IMG={};if(typeof MOB_IDLE!=='undefined')Object.keys(MOB_IDLE).forEach(k=>{const D=MOB_IDLE[k];if(D.d8)return;let t=0;const f=D.f.map(r=>mk(r,D.pal));
   if(!idleMatches(k,f[0])){console.warn('idle loop skipped (picture changed):',k);return}
   MOB_IDLE_IMG[k]={f,end:D.ms.map(ms=>(t+=ms/1000)),len:D.ms.reduce((a,b)=>a+b,0)/1000}});
-function mobIdleFrame(m){const I=MOB_IDLE_IMG[m.def.img];if(!I)return null;const ph=((m.hx||0)*0.37+(m.hy||0)*0.61)%I.len,t=(time+ph)%I.len;
-  if(typeof ambIdle==='function')ambIdle(m,t); // its sound on the frame it happens (the King's head pop, Dec 14)
-  for(let i=0;i<I.end.length;i++)if(t<I.end[i])return I.f[i];return I.f[0]}
+function mobIdleIdx(m,I){const ph=((m.hx||0)*0.37+(m.hy||0)*0.61)%I.len,t=(time+ph)%I.len;
+  if(typeof ambIdle==='function')ambIdle(m,t); // its sound on the frame it happens (the King's head pop, Dec 14; also mid-walk)
+  for(let i=0;i<I.end.length;i++)if(t<I.end[i])return i;return 0}
+function mobIdleFrame(m){const I=MOB_IDLE_IMG[m.def.img];if(!I||I.d8)return null;return I.f[mobIdleIdx(m,I)]}
+// Idles while walking (ID1, owner Dec 14: "idles should keep playing while they walk, where it makes sense"). Each part
+// of a loop that moves (a head lifted off, an ear, a tail tip) is kept over the walk only if no walk frame ever touches
+// that part (or only a small edge of it, where the walking legs win); anything the steps move (feet, a bobbing back) stops
+// while it walks. So the Skeleton King walks on with his head held off until his loop puts it back, legs stepping as usual.
+// Only out of a fight (state 'idle'): a chase or a walk home shows the plain walk.
+// F: the loop's frames, S: the stand they were drawn on, Ws: the walk frames (same size as S). Returns (i,j) -> picture
+// (loop frame i over walk frame j), or null if no part can carry over.
+function pxPic(px,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(px),w,h),0,0);
+  const f=document.createElement('canvas');f.width=w;f.height=h;const g=f.getContext('2d');g.translate(w,0);g.scale(-1,1);g.drawImage(c,0,0);return{c:c,f:f,w:w,h:h,px:px}}
+function idleCarry(F,S,Ws){const w=F[0].w,h=F[0].h,ox=(w>>1)-(S.w>>1),oy=h-S.h,N=w*h;if(ox<0||oy<0||!S.px)return null;
+  const pxAt=(o,x,y)=>{const X=x-ox,Y=y-oy;return X<0||Y<0||X>=o.w||Y>=o.h?-1:(Y*o.w+X)*4}; // o placed in the loop's box, feet on its bottom row
+  const same=(a,i,b,j)=>{const A=i<0?0:a[i+3],B=j<0?0:b[j+3];if((A>127)!==(B>127))return false;if(A<=127)return true;
+    return Math.abs(a[i]-b[j])+Math.abs(a[i+1]-b[j+1])+Math.abs(a[i+2]-b[j+2])<=24};
+  const M=new Uint8Array(N);F.forEach(fr=>{for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(!same(fr.px,(y*w+x)*4,S.px,pxAt(S,x,y)))M[y*w+x]=1});
+  const G=new Uint8Array(N);for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(M[y*w+x])for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const X=x+a,Y=y+b;if(X>=0&&Y>=0&&X<w&&Y<h)G[Y*w+X]=1}
+  const A=new Uint8Array(N),seen=new Uint8Array(N);let any=false;
+  for(let p0=0;p0<N;p0++){if(!G[p0]||seen[p0])continue;const comp=[p0];seen[p0]=1; // one moving part (8-connected, with its 1 px ring)
+    for(let q=0;q<comp.length;q++){const x=comp[q]%w,y=(comp[q]/w)|0;for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const X=x+a,Y=y+b,r=Y*w+X;if(X>=0&&Y>=0&&X<w&&Y<h&&G[r]&&!seen[r]){seen[r]=1;comp.push(r)}}}
+    // carries if the steps touch at most a small edge of it (the King's cape hem by his legs); there the walk wins
+    const ok=Ws.every(W=>W.px&&comp.filter(r=>!same(W.px,pxAt(W,r%w,(r/w)|0),S.px,pxAt(S,r%w,(r/w)|0))).length<=comp.length*0.15);
+    if(ok)comp.forEach(r=>{if(M[r]){A[r]=1;any=true}})}
+  if(!any)return null;const C={};
+  return(i,j)=>{const key=i*64+j;if(C[key])return C[key];const W=Ws[j],px=new Uint8ClampedArray(N*4);
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const o=(y*w+x)*4,s=pxAt(W,x,y);if(A[y*w+x]&&(!W.px||same(W.px,s,S.px,pxAt(S,x,y)))){for(let c=0;c<4;c++)px[o+c]=F[i].px[o+c]}else if(s>=0)for(let c=0;c<4;c++)px[o+c]=W.px[s+c]}
+    return C[key]=pxPic(px,w,h)}}
+// The King and anything else on a plain stand + step walk (mkWalk): its loop frame over this moment's walk frame, or null.
+function idleWalkFrame(m,img){const I=MOB_IDLE_IMG[m.def.img];if(!I||I.d8||!img.steps||m.state!=='idle')return null;
+  if(I.cw===undefined)I.cw=idleCarry(I.f,img,[img,img.steps[0],img.steps[1]]);if(!I.cw)return null;
+  const f=Math.floor(m.walk*6)%4;return I.cw(mobIdleIdx(m,I),f===1?1:f===3?2:0)}
 const MOB_NS_ON=!/[?&]mobns=0\b/.test(location.search),NS_IMG={};
 if(MOB_NS_ON&&typeof MOB_NS!=='undefined')Object.keys(MOB_NS).forEach(k=>{const D=MOB_NS[k],pal=Object.assign({},PAL,D.pal);
   NS_IMG[k]={s:{stand:mk(D.s.stand,pal),walk:D.s.walk.map(r=>mk(r,pal))},n:{stand:mk(D.n.stand,pal),walk:D.n.walk.map(r=>mk(r,pal))}}});
@@ -143,6 +174,16 @@ if(MOB_NS_ON&&typeof MOB_DIRS!=='undefined')Object.keys(MOB_DIRS).forEach(k=>{co
   Object.keys(D.b).forEach(d=>{b[d]={};Object.keys(D.b[d]).forEach(s=>{const F=D.b[d][s];b[d][s]={im:mk(F.rows,pal),rows:F.rows,ox:F.ox,by:F.by}})});
   const r={};if(D.r)Object.keys(D.r).forEach(d=>{r[d]=D.r[d].map(F=>({im:mk(F.rows,pal),ox:F.ox,by:F.by}))}); // Old Scar's rend per direction (W5)
   DIR_IMG[k]={v:v,b:b,pal:pal,r:D.r?r:null,rt:D.rt}});
+// Idle loops drawn on the 8-direction side stand (ID1): built here, once DIR_IMG exists. 'w': a monster's own left frames.
+if(typeof MOB_IDLE!=='undefined')Object.keys(MOB_IDLE).forEach(k=>{const D=MOB_IDLE[k];if(!D.d8||!DIR_IMG[k])return;const pal=Object.assign({},PAL,D.pal);
+  const f=D.f.map(r=>mk(r,pal)),V=DIR_IMG[k].v;if(!idleMatches(k,f[0],V.e.stand)){console.warn('idle loop skipped (picture changed):',k);return}
+  let t=0;const I={f,d8:1,end:D.ms.map(ms=>(t+=ms/1000)),len:D.ms.reduce((a,b)=>a+b,0)/1000};
+  if(D.w&&V.w){I.w=D.w.map(r=>mk(r,pal));if(!idleMatches(k,I.w[0],V.w.stand)){console.warn('idle loop (left) skipped:',k);I.w=null}}
+  I.ce=idleCarry(I.f,V.e.stand,V.e.walk);I.cw=I.w?idleCarry(I.w,V.w.stand,V.w.walk):null;MOB_IDLE_IMG[k]=I});
+// The idle picture for an 8-direction animal standing (or strolling, out of a fight) side-on, or null. d: its view, p: dirPick.
+function dirIdle(m,d,p,mmv){const I=MOB_IDLE_IMG[m.def.img];if(!I||!I.d8||(d!=='e'&&d!=='w'))return null;
+  const own=d==='w'&&!p.flip,fr=own?I.w:I.f;if(!fr)return null;const i=mobIdleIdx(m,I);if(!mmv)return fr[i];
+  const c=own?I.cw:I.ce;return c&&m.state==='idle'?c(i,Math.floor(m.walk*6)%4):null}
 const DIR8_EDGE=[22.5,67.5],DIR8_HYS=6;
 function mobDir8(cur,vx,vy){const a=Math.atan2(Math.abs(vy),Math.abs(vx))*180/Math.PI;let band=a<DIR8_EDGE[0]?0:a<DIR8_EDGE[1]?1:2;
   const cb=!cur?-1:cur==='e'||cur==='w'?0:cur.length===2?1:2;
@@ -166,7 +207,10 @@ function drawDirFrame(im,sw,ox,by,x,y,flip){const L=Math.round(x)-(sw>>1),dx=fli
 function dirBite(m,D,pf){const P=MOB_POSE_IMG[m.def.img];if(!pf||!P)return null;
   const s=pf===P.wind||pf===P.wind2?'wind':pf===P.smear||pf===P.smear0?'smear':pf===P.hit?'hit':pf===P.rec?'rec':null;if(!s)return null;
   const sw=m.swT>0&&m.swx!==undefined,dx=sw?m.swx:(m.aimX!==undefined?m.aimX-m.x:m.dir),dy=sw?m.swy:(m.aimY!==undefined?m.aimY-m.y:0);
-  const f=mobFaceDir(dx,dy,m.dir);
+  let f=mobFaceDir(dx,dy,m.dir);const pv=m._bf; // W5b (owner Dec 14: Gnawbone "had no eye" for a moment mid-bite): near the ~50 degree line
+  // the bite flipped between side and back (no eye) as you moved; now it only crosses side <-> front/back when clearly past it
+  if(pv&&pv!==f){const vt=f==='s'||f==='n',wv=pv==='s'||pv==='n',ax=Math.abs(dx),ay=Math.abs(dy);if(vt!==wv&&(vt?ay<ax*1.5:ay>ax*0.95))f=pv}
+  m._bf=f;
   if(f==='w'&&D.b.w)return{f:D.b.w[s],sw:D.v.w.stand.w,flip:false,view:f}; // Gnawbone's own left bites (his marks stay on his side)
   const d=f==='w'?'e':f,flip=f==='w';
   return{f:D.b[d][s],sw:D.v[d].stand.w,flip:flip,view:f}}
@@ -1025,13 +1069,14 @@ function render(){
       if(Math.random()<0.2)parts.push({x:m.x+(Math.random()-0.5)*2,y:m.y-6+bob,vx:(Math.random()-0.5)*4,vy:-9,t:0,life:0.9,col:'#6a6670'});return}
     const mmv=mobMoveTrack(m)&&!(m.root>0); // legs move when it really moves (was: by state, so a mob still in reach slid with frozen legs)
     // v0.102 (js/anim.js): the swing lunge moves the sprite only, never the mob itself.
-    const an=mobAnim(m),fim=img.steps?(mmv?walkFrame(img,m.walk,mmv).im:(!an.dx&&!an.dy&&!(m.stun>0)&&mobIdleFrame(m))||img):(!mmv&&!an.dx&&!an.dy&&!(m.stun>0)&&mobIdleFrame(m))||img,fb=img.steps?0:(mmv?(Math.floor(m.walk*6)%2):0);
+    const an=mobAnim(m),fim=img.steps?(mmv?(!an.dx&&!an.dy&&idleWalkFrame(m,img))||walkFrame(img,m.walk,mmv).im:(!an.dx&&!an.dy&&!(m.stun>0)&&mobIdleFrame(m))||img):(!mmv&&!an.dx&&!an.dy&&!(m.stun>0)&&mobIdleFrame(m))||img,fb=img.steps?0:(mmv?(Math.floor(m.walk*6)%2):0);
     const hp=howlFrame(m); // Greyfang's howl pose while he howls, running legs and all (js/anim.js)
     const pf=hp?null:kingHeadFrame(m)||poseFrame(m)||malrecFrame(m,mmv); // malrecFrame: Brother Malrec's idle loop and walk bob (js/malrec.js); // kingHeadFrame: the Skeleton King tearing his head off, then headless (js/kinghead.js); an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
     // 8 directions (DIR_IMG): a bite (or Old Scar's rend) toward the target, or the walk / stand view; stuns, sleep, casts
     // and howls keep the side pictures below.
     const DV=DIR_IMG[m.def.img],dsd=DV&&(hp||m.casting||m.stun>0||m.mez>0),db=DV&&!dsd?dirRend(m,DV)||dirBite(m,DV,pf):null; // dirBite: null for a cast or rend frame
-    let dwf=null;if(DV&&!dsd&&!db&&!pf){const d=mobDirView(m),p=dirPick(DV,d);dwf={im:mmv?p.v.walk[Math.floor(m.walk*6)%4]:p.v.stand,sw:p.v.stand.w,flip:p.flip}}
+    let dwf=null;if(DV&&!dsd&&!db&&!pf){const d=mobDirView(m),p=dirPick(DV,d),di=!an.dx&&!an.dy&&!(m.stun>0)?dirIdle(m,d,p,mmv):null; // di: its idle loop side-on (ID1)
+      dwf={im:di||(mmv?p.v.walk[Math.floor(m.walk*6)%4]:p.v.stand),sw:p.v.stand.w,flip:p.flip}}
     const NV=DV?null:NS_IMG[m.def.img],nv=NV?mobNsView(m,!!(hp||pf||m.casting||m.stun>0||m.mez>0||an.dx||an.dy||(m.wuEnd&&m.wuEnd>time))):'';
     const nim=nv?(mmv?NV[nv].walk[Math.floor(m.walk*6)%4]:NV[nv].stand):null;m._nsh=nim?nim.h:dwf?dwf.im.h:db?db.f.im.h:0; // _nsh: the name over its head sits on the taller front/back picture
     shadow(m.x,m.y,nim?Math.max(3,Math.round(nim.w/2.6)):dwf||db?Math.max(3,Math.round((dwf?dwf.sw:db.sw)/2.6)):m.def.shadow||Math.max(4,Math.round(img.w/2.4))); // shadow field: sized to the body when a staff widens the picture (Malrec); narrower from the front or back, like the horse

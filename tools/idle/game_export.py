@@ -8,6 +8,10 @@ OUT = os.path.join(HERE, '..', '..', 'js', 'data', 'mob_idle.js')
 # Ironshell done to his note: feelers move, pincers still; Old Gnawbone with no bone, Dec 11 23:25; Dec 13: Prior's even lantern swing, boar ears + tail only).
 APPROVED = {'gnaw': 'gnaw', 'brat': 'brat', 'palerat': 'palerat', 'bellringer': 'bellringer', 'prior': 'prior', 'boss1': 'boss1_b',
             'bride': 'bride', 'ironshell': 'ironshell', 'boar': 'boar'}
+# ID1 (Art 1, Dec 14): the 8-direction animals (W5) stand in their new side picture, so their loops are redrawn on it
+# (tools/idle/dir_*_idle.py -> <key>_d8.json). Marked 'd8' so the game checks them against MOB_DIRS[k].v.e.stand; an
+# optional 'w' list is a monster's own left-facing frames (Gnawbone). A d8 draft replaces the old one for that key.
+D8 = {'boar': 'boar_d8', 'brat': 'brat_d8', 'palerat': 'palerat_d8', 'gnaw': 'gnaw_d8', 'ironshell': 'ironshell_d8'}
 
 
 def build():
@@ -19,6 +23,19 @@ def build():
             assert all(len(r) == len(g[0]) for r in g), (k, 'ragged frame')
         assert len(fr) == len(d['ms']), (k, 'frames vs ms')
         M[k] = {'f': fr, 'ms': d['ms'], 'pal': d['pal']}
+    for k, f in D8.items():
+        p = os.path.join(HERE, f + '.json')
+        if not os.path.exists(p):
+            print('no d8 draft yet for', k, '(old loop kept, the game skips it)'); continue
+        d = json.load(open(p))
+        e = {'f': [list(g) for g in d['frames']], 'ms': d['ms'], 'pal': d['pal'], 'd8': 1}
+        if d.get('w'):
+            e['w'] = [list(g) for g in d['w']]
+            assert len(e['w']) == len(e['f']), (k, 'w frames vs e frames')
+        for g in e['f'] + e.get('w', []):
+            assert all(len(r) == len(g[0]) for r in g), (k, 'ragged frame')
+        assert len(e['f']) == len(e['ms']), (k, 'frames vs ms')
+        M[k] = e
     js = ('// Idle loops while a monster stands still (Art 2 card 3, owner-approved Dec 11): breathing, sniffs, blinks, the\n'
           '// Skeleton King popping his head off. Numbers only; drawn by js/render.js (mobIdleFrame). Written by tools/idle/game_export.py.\n'
           'const MOB_IDLE=' + json.dumps(M, separators=(',', ':')) + ';\n')

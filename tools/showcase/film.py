@@ -169,6 +169,16 @@ for _k,_f in {'boar8':"[arenaMob('boar',9,ax,ay)]",'rat8':"[arenaMob('trat',3,ax
     'brat8':"[arenaMob('brat',5,ax,ay,'pk'),arenaMob('palerat',5,ax-34,ay+22,'pk')]",'gnaw8':"[arenaMob('gnaw',6,ax,ay)]",
     'beetle8':"[arenaMob('beetle',3,ax,ay,'pk'),arenaMob('ironshell',3,ax-40,ay+26,'pk')]"}.items():
   SETUP[_k]=_ar+"const F="+_f+",m=F[0];"+_d8;AREA[_k]='wolfwood'
+# ID1 in the game (Dec 14): idles on the 8-direction side stands. idle8 = boar, big rat, Pale Rat, Gnawbone, Ironshell standing
+# side-on (top row facing right, bottom row facing left), then the boar and Gnawbone stroll off (out of a fight) with the
+# loop carrying on over the walk where the steps don't move it. kingstroll = the Skeleton King strolling, head held off.
+_lit="const _A=curArea();if(_A){_A.tint=_A.tint||'film';AREA_TINT[_A.tint]=Object.assign({col:'0,0,0'},AREA_TINT[_A.tint],{amb:0.86})}"
+SETUP['idle8']=_ar+_lit+("const F=[['boar',ax-50,ay-30,1],['brat',ax+10,ay-30,1],['gnaw',ax+60,ay-30,1],['palerat',ax-50,ay+20,-1],['ironshell',ax+5,ay+20,-1],['gnaw',ax+62,ay+20,-1]]"
+  ".map(([t,x,y,d])=>{const o=arenaMob(t,9,x,y);o.aloof=true;o.dir=d;o.state='idle';o.wx=o.x;o.wy=o.y;o.wt=999;o.hx=x+(d>0?3:7);o.hy=y;return o});"
+  "P.x=ax;P.y=ay+70;P.tx=null;W.god=1;W.acts=[[120,()=>{F[0].wx=F[0].x+46;F[2].wx=F[2].x-60;F[5].wx=F[5].x-60}]];W.n=230;")
+AREA['idle8']='wolfwood'
+SETUP['kingstroll']=_lit+("const m=G.mobs.find(m=>m.def.boss);G.mobs.forEach(o=>{if(o!==m)o.dead=true});m.aloof=true;m.state='idle';m.wt=999;m.wx=m.x;m.wy=m.y;"
+  "P.x=m.x-10;P.y=m.y+50;P.tx=null;const x0=m.x;W.god=1;W.acts=[[20,()=>{m.wx=x0+40}],[95,()=>{m.wx=x0-10}],[170,()=>{m.wx=x0+40}]];W.n=240;")
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:

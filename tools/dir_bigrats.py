@@ -241,6 +241,15 @@ GNAW_E_HEAD_OPEN = [r.ljust(19, '.') for r in GNAW_E_HEAD[:8]] + [
     "aaaaaaaa,,,,,,.....",
 ]
 GNAW_E_HEAD_BITE = list(GNAW_E_HEAD)
+# W5b (owner, Dec 14: facing east, biting, "for a moment he looked like he had no eye"). The red eye 'e' (#ff2a20) is
+# about as bright as the mid-brown 'A' round it and the pink brow scar 'S' above / below it, so once the head rears,
+# drops 3 px on the hit and lunges, the lone red pixel smears into the scar line in the tunnel's dark. Every bite head
+# gets a dark socket pixel ('d') just behind the eye (head (12, 6)), so it reads as an eye on every beat; the scar and
+# everything else are unchanged. His own left bites (W) take it too through _gnaw_w_head. Stand / walk unchanged.
+def _eye_socket(h):
+    h = list(h); r = h[6]; assert r[13] == 'e' and r[12] == 'A'
+    h[6] = r[:12] + 'd' + r[13:]; return h
+GNAW_E_HEAD_OPEN, GNAW_E_HEAD_BITE = _eye_socket(GNAW_E_HEAD_OPEN), _eye_socket(GNAW_E_HEAD_BITE)
 def _gnaw_w_head(h):
     """His LEFT side (drawn facing right, then mirrored): no eye scar, the near ear (his left) has the hole, the far
     ear (his right) is whole."""
