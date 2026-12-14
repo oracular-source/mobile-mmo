@@ -350,7 +350,7 @@ function batSwoop(m,v,d,dt,spd){
   if(spd>0){const ox=m.x;moveToward(m,gx,gy,spd,dt);m.walk+=dt;if(Math.abs(m.x-ox)>0.01)m.dir=m.x>ox?1:-1}
   m.atk-=dt;if(m.atk<=0&&d<=reachOf(m)+10){m.atk=MOBX.atk*KING_BATS.atkX*(m.aslow>0?(m.aslowX||MOBX.aslow):1)*(m.discord>0?MOBX.discord:1);
     m.aimX=v.x;m.aimY=v.y;animSwing(m,v);if(net.state==='on')netSwing(m,v);
-    if(v===decoy){floatText(decoy.x,decoy.y-20,'miss','#c8a0ff')}else if(v&&v.net){}else if(v===pet||v===pet2)hurtPet(m,v);else hurtPlayer(m)}}
+    if(v===decoy||(v&&v.pdec)){floatText(v.x,v.y-20,'miss','#c8a0ff')}else if(v&&(v.net||v.rpet)){}else if(v===pet||v===pet2)hurtPet(m,v);else hurtPlayer(m)}}
 // Gone without a kill: no XP, no loot, no log line, off the guest's list too.
 function batGone(o){o.dead=true;o.hp=0;if(o.sp){o.sp.timer=Infinity;o.sp.mob=null}if(player.target===o)player.target=null;
   if(o.mirror&&typeof mirrors!=='undefined')mirrors.delete(o.nid);setTimeout(()=>{const i=mobs.indexOf(o);if(i>=0)mobs.splice(i,1)},0)} // later, not mid-loop

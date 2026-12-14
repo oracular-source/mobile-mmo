@@ -216,7 +216,7 @@ function peerUpsert(d){const id=d.f;if(!id||id===net.myId)return null;const cls=
   if(p.cast){const t0=time-Math.max(0,+p.cast.e||0);if(p.castT0==null||Math.abs(p.castT0-t0)>0.25)p.castT0=t0}else p.castT0=null; // when their cast started (their cast hold's raise and wobble, js/anim.js)
   p.ch=d.ch&&ITEMS[d.ch]?d.ch:'';p.hd=d.hd&&ITEMS[d.hd]?d.hd:'';p.oh=d.oh&&ITEMS[d.oh]?d.oh:'';p.lg=d.lg&&ITEMS[d.lg]?d.lg:''; // their chest, head, legs and off-hand looks
   const pl=Array.isArray(d.pt)?d.pt.slice(0,2):[];p.pets=pl.map((q,i)=>{const o=(p.pets&&p.pets[i]&&p.pets[i].img===q[0])?p.pets[i]:{rpet:1,img:IMG[q[0]]?q[0]:'pet',x:q[1],y:q[2],walk:0};
-    o.tx=q[1];o.ty=q[2];if(!(o.swT>0))o.dir=q[3]<0?-1:1;o.hp=q[4];o.maxhp=q[5]||1;o.charm=q[6]?1:0;if(zoneChanged||Math.hypot(o.x-q[1],o.y-q[2])>48){o.x=q[1];o.y=q[2]}return o});
+    o.tx=q[1];o.ty=q[2];if(!(o.swT>0))o.dir=q[3]<0?-1:1;o.hp=q[4];o.maxhp=q[5]||1;o.charm=q[6]?1:0;o.pid=p.id;if(zoneChanged||Math.hypot(o.x-q[1],o.y-q[2])>48){o.x=q[1];o.y=q[2]}return o});
   // Their ground circles, totem, traps and Phantasm copy (Dec 10): drawn on your phone, looks only (the hits stay theirs).
   const okN=v=>typeof v==='number'&&isFinite(v);
   p.grounds=(Array.isArray(d.gr)?d.gr.slice(0,3):[]).filter(g=>Array.isArray(g)&&okN(g[0])&&okN(g[1])).map(g=>({x:g[0],y:g[1],r:Math.min(80,Math.max(4,+g[2]||16)),col:typeof g[3]==='string'?g[3].slice(0,9):'#cfc8b2',totem:!!g[4],t:+g[5]||9}));
@@ -449,7 +449,13 @@ function mobOnAlly(m){if(m.mirror)return m.tg!==net.myId;const t=net.role==='hos
 function netVictim(m){
   if(m.mirror){if(m.tg===net.myId)return pet&&m.threat.pet>m.threat.p?pet:player;const p=peers.get(m.tg);return peerHere(p)?p:player}
   if(decoy&&dist(m,decoy)<110)return victimSolo(m);
-  const t=topAlly(m);return t&&t.v>m.threat.p&&t.v>m.threat.pet?peers.get(t.id):victimSolo(m)}
+  const t=topAlly(m);if(!(t&&t.v>m.threat.p&&t.v>m.threat.pet))return victimSolo(m);
+  // PT1.3 (owner, Dec 11): a guest's pet holding the monster: chase and swing at the pet, not its owner (the guest's phone
+  // applies the hit to its pet as before).
+  const p=peers.get(t.id),pp=p&&m.apet&&m.apet[t.id]&&p.pets&&p.pets.find(o=>o&&o.hp>0);return pp||p}
+// MP1.1 (owner's friend, Dec 10): another player's Phantasm copy draws nearby monsters on the host too (it already showed).
+function peerDecoyNear(m){if(net.role!=='host'||!net.shared||m.mirror)return null;
+  for(const p of peers.values())if(p.dec&&p.z===zoneId&&!p.dead&&dist(m,p.dec)<XR.decoy)return p.dec;return null}
 function allyEngage(m,id){m.threat.a=m.threat.a||{};m.threat.a[id]=Math.max(1,m.threat.a[id]||0);m.allyHad=1}
 // A boss's adds in a group (owner playtest, Dec 6: Gnawbone's rats all ran to the dead host while his wife fought him). A fresh
 // add has no threat, and no threat means "go for the host" (victimSolo). So it takes over the boss's threat (whoever he's
@@ -484,7 +490,7 @@ function netShareChange(on){net.shared=on;
 /* Host → guests */
 const ST_CODE={idle:0,chase:1,return:2,drift:3},ST_NAME=['idle','chase','return','drift'];
 const nr1=v=>Math.round((v||0)*10)/10;
-const targetId=v=>!v?0:v.net?v.id:'h'; // a monster's target as an id: a player, or 'h' for the host and the host's pets
+const targetId=v=>!v?0:v.net?v.id:(v.rpet||v.pdec)?(v.pid||(v.p&&v.p.id)||'h'):'h'; // a guest's pet or Phantasm copy counts as that guest // a monster's target as an id: a player, or 'h' for the host and the host's pets
 // Each guest in your area gets its own snapshot: monsters near them or fighting, 10 a second; the rest once a second.
 function authSendMobs(dt){authMobT-=dt;authRosterT-=dt;if(authMobT>0)return;authMobT=SHARE.fast;const roster=authRosterT<=0;if(roster)authRosterT=SHARE.roster;
   const live=mobs.filter(m=>!m.dead&&m.nid!=null);
@@ -500,7 +506,8 @@ function netKill(m,how){if(m.vanSent)return; // a vanish was sent the moment it 
   if(net.role==='host'&&net.shared&&m.nid!=null)netZone({t:'k',i:m.nid,v:how==='vanish'?1:0})}
 // A monster swings: the player it hit takes it on their phone ('mh'); the rest just see the swing ('sw').
 function netSwing(m,v){if(net.role!=='host'||!net.shared||m.nid==null)return;const g=targetId(v);
-  if(v&&v.net)netTo(v.id,{t:'mh',i:m.nid});netZone({t:'sw',i:m.nid,g:g},v&&v.net?v.id:null)}
+  const to=v&&(v.net?v.id:v.rpet?v.pid:null); // a guest's pet: its owner's phone takes the hit (on the pet)
+  if(to)netTo(to,{t:'mh',i:m.nid});netZone({t:'sw',i:m.nid,g:g},to)}
 // A monster starts its wind-up (v0.262 enemy attack timing): guests near it get the countdown so their copy shows the
 // wind-up frame before the strike ('sw'/'mh'). Sent once per swing, the tick the countdown drops into the wind-up.
 function windLead(m){const P=typeof MOB_POSES!=='undefined'&&MOB_POSES[m.def.img];return P?mobT(m.def.img)[0]:0.3} // drawn frames: their wind-up; others lean back for 0.3 s (anim.js mobAnim)
@@ -560,7 +567,7 @@ function authIn(d){if(net.role!=='host'||!net.shared)return false;const id=d.f,p
     if(m.state!=='chase'&&k!=='mez')engage(m,false,id)});return true}
   if(d.t==='th'){(d.l||[]).forEach(f=>{const m=netMob(f[0]);if(!m||m.dead)return;const v=Math.max(0,+f[1]||0);
     if(v===0){if(m.threat.a)delete m.threat.a[id];if(m.ab)delete m.ab[id];if(m.state==='chase'&&m.threat.p<=0&&m.threat.pet<=0&&!topAlly(m)&&!(m.lost>0))m.state='return';return}
-    m.threat.a=m.threat.a||{};m.threat.a[id]=v+((m.ab&&m.ab[id])||0);m.allyHad=1;if(m.state!=='chase')engage(m,false,id)});return true}
+    m.threat.a=m.threat.a||{};m.threat.a[id]=v+((m.ab&&m.ab[id])||0);m.apet=m.apet||{};m.apet[id]=f[2]?1:0;m.allyHad=1;if(m.state!=='chase')engage(m,false,id)});return true}
   if(d.t==='kb'){const m=netMob(d.i),x=+d.x,y=+d.y;if(!m||m.dead||m.def.boss||!p||p.z!==zoneId||!isFinite(x)||!isFinite(y))return true;
     if(Math.hypot(m.x-x,m.y-y)<=80&&!blocked(x,y)){m.x=x;m.y=y;m._ns={};burst(x,y-6,'#ffd27a',6)}return true} // a guest's knockback lands here too
   if(d.t==='cm'){charmTaken(d.i,id);return true}
@@ -613,7 +620,7 @@ function mirrorSync(dt){const fx=[];
   mirrors.forEach(m=>{if(m.dead)return;SHARE.fx.forEach(k=>{const v=m[k]||0;if(v>(m._last[k]||0)+0.3){fx.push([m.nid,k,nr1(v)]);if(k==='aslow')fx.push([m.nid,'aslowX',m.aslowX||1.6]);m._mine[k]=time}m._last[k]=v})});
   if(fx.length)netSend({t:'fx',l:fx});
   mirrorThreatT-=dt;if(mirrorThreatT>0)return;mirrorThreatT=SHARE.threat;const th=[];
-  mirrors.forEach(m=>{if(m.dead)return;const v=Math.round(m.threat.p+m.threat.pet);if(v!==m._ts&&(v===0||Math.abs(v-m._ts)>=1)){m._ts=v;th.push([m.nid,v])}});
+  mirrors.forEach(m=>{if(m.dead)return;const v=Math.round(m.threat.p+m.threat.pet),pt=(pet||pet2)&&m.threat.pet>m.threat.p?1:0;if(v!==m._ts||pt!==(m._tp|0)){if(v===m._ts||v===0||Math.abs(v-m._ts)>=1||pt!==(m._tp|0)){m._ts=v;m._tp=pt;th.push([m.nid,v,pt])}}}); // pt: your pet holds it (PT1.3)
   if(th.length)netSend({t:'th',l:th})}
 // Knockbacks (combat.js knockBack, v0.200): you pushed a host monster. Hold your copy where it landed for a moment and
 // tell the host, so the next update doesn't drag it back to where it stood before.

@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.403** (Dec 13, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.404** (Dec 13, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -13,13 +13,14 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
-| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | **v0.399 group difficulty** (+90% health, +30% damage per extra player, XP shares retuned). Earlier today: named +50% HP/+20% damage, PT3 fixes, loot never lost, Fireball. **Waiting on owner:** a duo run (judges groups; then 4 Necro retune, 6 mana, 7 loot rarity). **v0.401 Alt key combos.** **Next without him:** 16 bot-watch clips, MP1, PT1 leftovers (Pick next, pet tanking in multiplayer). |
+| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | **v0.404 multiplayer fixes** (guest Phantasm pulls host monsters; monsters chase a guest pet that holds them). Today also: group difficulty, Alt keys, named harder, PT3 fixes. **Waiting on owner:** a duo run (judges groups, tests both fixes); his call on Pick next (PT1.1). **Next:** 16 bot-watch clips, MP1.2 audit, then the duo-run items (4 Necro, 6 mana, 7 loot rarity). |
 | **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | **v0.403:** coffin candle removed (that coffin now pried ajar); nest spot OK'd. **Waiting on owner:** NM1 icon pick A1–A4 (Malrec's eye) + Oren's Heart name OK, then swap the icon. **Next:** PT4(2) Dungeon 1 packs (after Desk's route review), pet spacing, crypt bats. |
 | **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | v0.382 wolves in 8 directions in the game. **W5 round 4 drafted (Dec 13, 4 helpers):** wolf teeth, boar, big rats from one model sheet, Gnawbone teeth + feet, beetle up-diagonals on the Art lane showcase. Approved so far: small rats, rend, Greyfang bite, boar (except notes). **Waiting on owner:** round 4 notes, then into the game (new chat: "Connect to GitHub. Art 1 chat."). |
 | **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | **Ambience round 2** (Dec 13 night, 2 helpers): all sound louder (+6 dB + limiter), new fire crackle, squeakier bats, fallen-bell nod, fish jumping in the chapel pond, dog redrawn; cuts per owner. **Waiting on owner:** listen on his phone. **Next:** Z1 step 4, starting with the demon's signature chant when the eye leaves Malrec. |
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Dec 13:** Zone 1 finish line written (`docs/zone1-finish.md`: everything incl. the love pass is Zone 1, phases A fix/tune → B first hour → C love pass → D final walk); TU1 wizard tutorial card; changelog page; group difficulty decided. **Desk next:** TU1 design with the owner, modern UI research, Zone 1 polish audit, Dungeon 1 route review, progression plan alongside. **Waiting on the owner:** TU1 questions, coworker's notes, Elijah's notes. |
 
 ## Last shipped (Nov 28–30)
+- v0.404 Code: multiplayer: a guest's Phantasm pulls host monsters; monsters chase a guest's pet that holds them
 - v0.403 Art 2: crypt coffin candle removed (owner); icon round 2 drafts A1–A4 on the Art 2 showcase
 - Art 1 Dec 13: 8-direction pass round 4 draft (wolf teeth, boar, big rats model sheet, Gnawbone teeth, beetles; 4 helpers; no game change)
 - v0.401 Code: Alt combos for spell and pet keys (PC)

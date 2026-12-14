@@ -34,7 +34,7 @@ let pet2=null; // v0.38: the Necro's second skeleton (Bone Pair fork). It runs t
 // host's monster goes for whoever the host says (tg 2 = you). Solo never gets past the first check.
 // Multiplayer: once another player is involved (a mirror on a guest, or threat from another player on the host), js/net.js
 // netVictim picks by threat across every player. Solo never gets past the first check.
-const victim=m=>(m.mirror||m.threat.a)&&net.state==='on'?netVictim(m):victimSolo(m);
+const victim=m=>{if(net.state==='on'&&!(decoy&&dist(m,decoy)<110)){const d=peerDecoyNear(m);if(d)return d}return (m.mirror||m.threat.a)&&net.state==='on'?netVictim(m):victimSolo(m)};
 const victimSolo=m=>(decoy&&dist(m,decoy)<110)?decoy:((pet||pet2)&&m.threat.pet>m.threat.p)?(pet2&&m.petT===pet2?pet2:(pet||pet2)):player;
 // Runs fn with the second skeleton standing in as "pet", then puts both back (pet2 becomes null if it died meanwhile).
 function withPet2(fn){if(!pet2)return;const keep=pet;pet=pet2;try{fn()}finally{pet2=pet;pet=keep}}
