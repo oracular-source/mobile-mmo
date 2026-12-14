@@ -3,6 +3,40 @@
  "title": "Animation lane",
  "clips": [
   {
+   "file": "v0.461-p8-warrior-turntable.gif",
+   "title": "Warrior pilot: turning through all 8 directions",
+   "version": "v0.462",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot (draft)",
+   "lane": "animation",
+   "note": "Pilot for the 14 classes. Today the Warrior has one drawing (front three-quarter, face showing), mirrored for left/right. New: straight front, side profile, back three-quarter and straight back, all built on one model sheet (same head, band, belt and feet rows). The 3 left-facing views are mirrors. Shield arm stays the same arm: in front of you in front views, facing you in profile, from behind (dark wood, strap) in back views. No weapon drawn yet.",
+   "ask": [
+    "Does each direction read as the same Warrior, turned?",
+    "Back views: is the headband knot / ear on the back three-quarter OK, or plain hair?"
+   ]
+  },
+  {
+   "file": "v0.461-p8-warrior-walk8.gif",
+   "title": "Warrior pilot: walking in all 8 directions",
+   "version": "v0.462",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot (draft)",
+   "lane": "animation",
+   "note": "Order: north, north-east, east, south-east (today), south, south-west, west, north-west. Front/back walks are today's foot lift; the side profile gets a real stride.",
+   "ask": [
+    "Mirroring the left side means the shield swaps arms when he turns around (same as today's walk). OK, or draw the 3 left views too (8 drawings, no swap)?"
+   ]
+  },
+  {
+   "file": "v0.461-p8-warrior-modelsheet.png",
+   "title": "Warrior pilot: model sheet",
+   "version": "v0.462",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot (draft)",
+   "lane": "animation",
+   "note": "The 5 drawn views at one scale with guide lines at the band, chin, belt and feet. Every class gets one of these before its views are drawn."
+  },
+  {
    "file": "v0.454-id4-beetle-feelers.gif",
    "title": "Plain beetle: feeler sway (Ironshell take A)",
    "version": "v0.455",
@@ -12,7 +46,8 @@
    "note": "The mire and creek beetles had no idle at all. Now they get the feeler sway you OK'd on Ironshell: both long feelers lean back from a still base pixel, the back one a beat behind, then it tastes the air twice. Their feelers are only 3 px tall, so each pose is set by hand (no kinks).",
    "ask": [
     "Does the beetle sway read at this size? OK to put it in the game?"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.446-id3r2-ironshell-takea.gif",
