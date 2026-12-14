@@ -150,7 +150,7 @@ function* buildAreaGen(id){
     if(o.kind==='hill_face'){A.lights.push({x:o.x*T+72,y:o.y*T+o.h*T-10,r:30,w:0,c:26})}
     if(o.kind==='foxfire'){A.lights.push({x:cx,y:o.y*T+10,r:22,w:0,c:26});(A.fox=A.fox||[]).push({x:o.x*T,y:o.y*T,ph:ah(o.x,o.y,64)*6.3})}
     // Town 1 (v0.143, owner Nov 27: a small hub round one square): the forge's open hearth, lit windows, the gem cutter's lamp, the wizard's orb.
-    if(o.kind==='forge'){A.lights.push({x:o.x*T+14,y:o.y*T+20,r:48,w:40});A.flames.push({x:o.x*T+14,y:o.y*T+18,big:1})}
+    if(o.kind==='forge'){A.lights.push({x:o.x*T+14,y:o.y*T+24,r:48,w:40});A.flames.push({x:o.x*T+14,y:o.y*T+26,big:0})} // SM1: flame down on the coals inside the firebox
     if(o.kind==='townhouse'||o.kind==='bank')A.lights.push({x:o.x*T+(o.kind==='bank'?24:20),y:(o.y+o.h)*T-8,r:28,w:22});
     if(o.kind==='wizard_tower')A.lights.push({x:o.x*T+(o.ox||0)+24,y:(o.y+o.h)*T-28,r:30,w:0,c:30});
     if(o.kind==='gem_table'){A.lights.push({x:o.x*T+16,y:o.y*T,r:30,w:24});A.flames.push({x:o.x*T+27,y:o.y*T-6,big:0,lamp:1})}
@@ -1554,7 +1554,14 @@ function drawTownProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,B=Y+H;
     shadow(X-1,B-2,W+4,4);
     [X+1,X+W-4].forEach(px=>{R(px,Y,4,H,AP.out);R(px+1,Y,2,H-1,'#4a3424');R(px+1,Y,1,H-1,'#6a4c36')}); // posts
     const hx=X+5,hy=B-18;R(hx-1,hy-1,20,19,AP.out);for(let y=0;y<17;y+=3)for(let x=(y/3)%2?0:2;x<18;x+=5)R(hx+x,hy+y,4,2,ah(x,y,93)<0.5?AP.stone:AP.stoneDk);
-    R(hx+4,hy+6,10,7,'#1a0c06');R(hx+5,hy+8,8,5,'#e0602a');R(hx+6,hy+9,6,3,'#ffb840');R(hx+7,hy+10,4,1,'#fff0b0'); // the hearth's glowing mouth
+    // SM1 (Dec 13, owner: the fire read as burning on bare stone): an arched firebox you look INTO. Dark recess with a soot-black
+    // back wall, a lit arch of voussoir stones over it, a bed of coals on its floor (the live flame sits on the coals, A.flames),
+    // glow licking the inside of the arch, and a stone sill in front catching the light.
+    R(hx+3,hy+4,12,10,AP.out);R(hx+4,hy+5,10,9,'#120806');R(hx+5,hy+4,8,1,AP.out); // recess (arched top: corners stay stone)
+    R(hx+3,hy+3,3,1,AP.stoneHi);R(hx+6,hy+2,6,1,AP.stoneHi);R(hx+12,hy+3,3,1,AP.stoneHi);R(hx+5,hy+3,1,1,AP.stoneDk);R(hx+12,hy+3,1,1,AP.stoneDk); // arch stones, lit
+    R(hx+5,hy+6,8,2,'#2a0e06');R(hx+4,hy+8,10,2,'#5a1e0a'); // soot at the back, warm glow lower down the inside
+    R(hx+4,hy+10,10,3,'#7a2a0c');[[5,10],[8,11],[11,10],[6,12],[10,12],[13,11]].forEach(([x,y])=>R(hx+x,hy+y,2,1,'#e0602a'));R(hx+7,hy+11,2,1,'#ffb840');R(hx+10,hy+11,1,1,'#ffb840'); // bed of coals
+    R(hx+3,hy+13,12,2,AP.out);R(hx+3,hy+13,12,1,AP.stoneHi);R(hx+5,hy+13,8,1,'#b07a50'); // stone sill, lit by the fire
     R(hx+6,Y-22,8,26,AP.out);R(hx+7,Y-21,6,25,AP.stoneDk);for(let y=Y-20;y<Y+3;y+=4)R(hx+7,y,6,1,AP.stone); // chimney
     townRoof(R,X-3,X+W+3,Y-8,Y+6,'#4a4a52','#6a6a74','#36363e');
     // (v0.163) the anvil moved off the forge: the smith works his own anvil in front of him (owner: natural, not two anvils)

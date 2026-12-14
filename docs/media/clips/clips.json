@@ -10308,5 +10308,17 @@
   "file": "v0.402-pp5-loop-ironshell.gif",
   "title": "Ironshell: walking a loop",
   "note": ""
+ },
+ {
+  "version": "v0.409",
+  "date": "2026-12-13",
+  "lane": "art2",
+  "tag": "Playthrough fixes",
+  "file": "v0.409-forge-fire.png",
+  "title": "Smith's forge: fire inside the hearth (before | after)",
+  "note": "Before: the live flame floated above the hearth's opening, on the bare stonework. After: an arched firebox you look into (soot at the back, glow on the inside, a bed of coals), the flame down on the coals, a lit stone sill in front. Enlarged x2.",
+  "ask": [
+   "Forge fire reads as inside the hearth now?"
+  ]
  }
 ]

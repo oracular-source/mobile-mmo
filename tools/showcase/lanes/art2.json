@@ -3,13 +3,26 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.409",
+   "date": "2026-12-13",
+   "lane": "art2",
+   "tag": "Playthrough fixes",
+   "file": "v0.409-forge-fire.png",
+   "title": "Smith's forge: fire inside the hearth (before | after)",
+   "note": "Before: the live flame floated above the hearth's opening, on the bare stonework. After: an arched firebox you look into (soot at the back, glow on the inside, a bed of coals), the flame down on the coals, a lit stone sill in front. Enlarged x2.",
+   "ask": [
+    "Forge fire reads as inside the hearth now?"
+   ]
+  },
+  {
    "version": "v0.404",
    "date": "2026-12-13",
    "lane": "art2",
    "tag": "Draft: app icon 3",
    "file": "draft-icon-R3a.png",
    "title": "Icon R3a: full hood, eye inside",
-   "note": "Your A3 eye inside Malrec's whole hood (pointed gold tip, gold-trimmed edges, folds in the fabric), no lantern; hood only, gold collar line at the bottom."
+   "note": "Your A3 eye inside Malrec's whole hood (pointed gold tip, gold-trimmed edges, folds in the fabric), no lantern; hood only, gold collar line at the bottom.",
+   "answered": true
   },
   {
    "version": "v0.404",
@@ -18,7 +31,8 @@
    "tag": "Draft: app icon 3",
    "file": "draft-icon-R3b.png",
    "title": "Icon R3b: hood + collar + robe",
-   "note": "Same hood and eye, pulled back a little to show his gold collar and the top of the crimson robe with the ember clasp."
+   "note": "Same hood and eye, pulled back a little to show his gold collar and the top of the crimson robe with the ember clasp.",
+   "answered": true
   },
   {
    "version": "v0.404",
@@ -27,7 +41,8 @@
    "tag": "Draft: app icon 3",
    "file": "draft-icon-R3c.png",
    "title": "Icon R3c: hood tilted, eye glaring down",
-   "note": "The hood tips a little and the eye glares down at you."
+   "note": "The hood tips a little and the eye glares down at you.",
+   "answered": true
   },
   {
    "version": "v0.404",
@@ -39,7 +54,8 @@
    "note": "Left to right: R3a, R3b, R3c. Honest note: hood-only framings (R3a, R3c) start to look like the 'eye in a triangle' symbol; R3b's robe keeps it reading as a person.",
    "ask": [
     "Which one: R3a, R3b or R3c?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.403",
@@ -57,7 +73,8 @@
    "tag": "Draft: app icon 2",
    "file": "draft-icon-A1.png",
    "title": "Icon A1: take A, veinier",
-   "note": "Your pick A with thicker, branching red veins creeping in from the edges and a bloodshot rim; red iris kept."
+   "note": "Your pick A with thicker, branching red veins creeping in from the edges and a bloodshot rim; red iris kept.",
+   "answered": true
   },
   {
    "version": "v0.403",
@@ -66,7 +83,8 @@
    "tag": "Draft: app icon 2",
    "file": "draft-icon-A2.png",
    "title": "Icon A2: Malrec as he is in the game",
-   "note": "His real in-game look (hood, the one eye, gold trim, crimson front) with the floating lantern beside him; veiny red eye."
+   "note": "His real in-game look (hood, the one eye, gold trim, crimson front) with the floating lantern beside him; veiny red eye.",
+   "answered": true
   },
   {
    "version": "v0.403",
@@ -75,7 +93,8 @@
    "tag": "Draft: app icon 2",
    "file": "draft-icon-A3.png",
    "title": "Icon A3: the eye up close",
-   "note": "Just the veiny eye filling the icon, the hood's gold edge framing it from above. Biggest and clearest at small size."
+   "note": "Just the veiny eye filling the icon, the hood's gold edge framing it from above. Biggest and clearest at small size.",
+   "answered": true
   },
   {
    "version": "v0.403",
@@ -84,7 +103,8 @@
    "tag": "Draft: app icon 2",
    "file": "draft-icon-A4.png",
    "title": "Icon A4: the eye leaving the hood",
-   "note": "The finale moment: the eye floats up out of the hood with veins trailing down into it."
+   "note": "The finale moment: the eye floats up out of the hood with veins trailing down into it.",
+   "answered": true
   },
   {
    "version": "v0.403",
@@ -168,7 +188,8 @@
    "note": "A, B, C side by side at true size.",
    "ask": [
     "Name on the home screen: \"Oren's Heart\" OK to use for now (working name, trademark search later)?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.394",
@@ -258,29 +279,6 @@
    "ask": [
     "Reads as a boar now? Good to go in?",
     "Draw the ear a pixel bigger so the wiggle shows more?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.383",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Idle motion",
-   "file": "v0.382-idle-prior.gif",
-   "title": "Drowned Prior: no seal, still lantern, no drip (in the game)",
-   "note": "Your notes: the seal on his chest is gone (robe colour, in every picture of him: standing, walking, attacking, casting), the lantern no longer swings and the hem drip is gone. He keeps the one look and back, the jaw sag and the weed drift. Left: before. Right: in the game. True speed, x4."
-  },
-  {
-   "version": "v0.383",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Draft: idle motion",
-   "file": "v0.382-idle-boar.gif",
-   "title": "Thornback boar idle, round 5: nose down in the dirt",
-   "note": "Your note: the head now tilts so the snout and tusk point down at the ground (one half-tilt on the way), snuffles three times, then comes back up. Body and legs stay put. Draft, not in the game yet. True speed, x4.",
-   "ask": [
-    "Does it read as nose in the dirt now? Good to go in?",
-    "One in-between frame on the way down: smooth enough, or does it snap?"
    ],
    "answered": true
   }
