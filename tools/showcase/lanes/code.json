@@ -3,6 +3,17 @@
  "title": "Code lane",
  "clips": [
   {
+   "version": "v0.461",
+   "date": "2026-12-14",
+   "lane": "code",
+   "tag": "map",
+   "file": "v0.461-ironshell-marsh-glade-bigger.gif",
+   "title": "Ironshell's glade, bigger and livelier",
+   "note": "Owner's notes on v0.457: glade bigger and more open, pond about twice the size with jumping fish, frogs and fireflies; wide gaps in the tree line; the big beetles cut to four with open grass to roam. Real game screenshot, monsters hidden.",
+   "answered": null,
+   "ask": null
+  },
+  {
    "version": "v0.457",
    "date": "2026-12-14",
    "lane": "code",
@@ -10,7 +21,7 @@
    "file": "v0.457-ironshell-marsh-glade.gif",
    "title": "Ironshell's new home in the Marsh",
    "note": "PN1 item 3 (Desk's 15:45 layout): a pond glade in the far north-west trees, two worn gaps in the tree line from the Marsh. The six level 5-6 beetles moved here from the north-east creek and sit in front of the gaps; small beetles (2-4) stay on the road side. The old north-east pond is plain scenery now. Real game screenshot, monsters hidden.",
-   "answered": null,
+   "answered": true,
    "ask": [
     "Does the glade read as Ironshell's place, or should it be bigger / more open?",
     "Six level 5-6 beetles in front of him: right amount, or trim to four?"

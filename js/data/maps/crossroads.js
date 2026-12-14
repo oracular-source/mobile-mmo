@@ -8,18 +8,18 @@ MAPS.crossroads = {
   enter: 'You stand at the crossroads outside Town 1. Roads run off in every direction.',
   tiles: [
     'TT,TTTTTTTTTFFFFb,FFFFF,,==,,,,FFFFFF,FFTFFTTTTT',
-    ',TTT,T,TTTTTFT,FFFFTFFF,,==,,,,F,FFFFFFFF,FFTTTT',
-    'TTTTTT,TTTTT,TTFF,F,TTF,,==,,,,TFFTFFFTT,FTFTTTT',
-    'TTTFf,,vTTT,T,TTTTT,TTF,T==,,,,TTTFFTFTFFF,TT,,,',
-    'TTF,,~~,,TTTFFTTFT,TTTT,,==,,,bFTTTTF,FFF,,T,T,,',
-    'TTv,~~~~,fTTTTFTTTTTTTT,,==,,,,FT,,T,T,,,,,,,,~~',
-    'TT,,~~~,,,TTTT,,TTT,TTT,,==,,,,,,,T,,,T,,,~~~~~~',
-    'TTf,,v,,,TTTTTTTTT,TTTT,,==,,,,,,,,,,,,~~~~~~~,,',
-    'TTT,,TT,,TTTTTTTTTTTTT,,,==,,,b,,,,~~~~~~~,,,,,,',
-    'TTT,,,,,b,,,,,T,,TT,,,,,,==,,,~~~~~~~~~,,,,,,,,,',
-    'T,TT,,,,,,,,,,,,,,ww,,,,,HH~~~~~~~~,,,,,b,T,,,TT',
-    ',TT,,,,,,,,,,,w,,,,w,~~~~HH~~~,,,,,,,TT,fTF,fTTT',
-    'TTT,,,,,,,w,w,wwww~~~~~~~==,,,,,,b,,ff,,,,,,ffTT',
+    'TTTTTf,,,,vTTFT,FFFTFFF,,==,,,,F,FFFFFFFF,FFTTTT',
+    'TTTv,,,,,,,,fTTFF,F,TTF,,==,,,,TFFTFFFTT,FTFTTTT',
+    'TTf,,,~~~~,,,vTTTTT,TTF,T==,,,,TTTFFTFTFFF,TT,,,',
+    'TT,,~~~~~~~,,,TTFT,TTTT,,==,,,bFTTTTF,FFF,,T,T,,',
+    'Tv,,~~~~~~~~,,fTTTTTTTT,,==,,,,FT,,T,T,,,,,,,,~~',
+    'TT,,,~~~~~~,,,TTTTT,TTT,,==,,,,,,,T,,,T,,,~~~~~~',
+    'TTf,,,,,v,,,,,TTTT,TTTT,,==,,,,,,,,,,,,~~~~~~~,,',
+    'TTTT,,,TTTT,,,TTTTTTTT,,,==,,,b,,,,~~~~~~~,,,,,,',
+    'TT,,,,,,b,,,,,T,,TT,,,,,,==,,,~~~~~~~~~,,,,,,,,,',
+    'T,,,,,,,,,,,,,,,,,ww,,,,,HH~~~~~~~~,,,,,b,T,,,TT',
+    ',T,,,,,,,,,,,,w,,,,w,~~~~HH~~~,,,,,,,TT,fTF,fTTT',
+    'TT,,,,,,,,w,w,wwww~~~~~~~==,,,,,,b,,ff,,,,,,ffTT',
     'TT,,w,w,w,,www~~~~~~~,T,,==,,T,T,TTT,,~~~~w,,OTT',
     'wwww,,www~~~~~~~~~,,,,,,,==,,,,TTTTTw~~~~~~vv,TT',
     'T,,w~~~~~~~~~~wwww,,,,,,,==,,,TTT,TT,~~~~~wv,vTT',
@@ -84,12 +84,10 @@ spawn beetle 3-4 16 11
 spawn beetle 3-4 12 13
 spawn beetle 3-4 15 16
 spawn beetle 2-3 20 11
-spawn beetle 5-6 4 10
-spawn beetle 5-6 7 9
-spawn beetle 5-6 3 12
-spawn beetle 5-6 7 12
-spawn beetle 5-6 5 14
-spawn beetle 5-6 10 11
+spawn beetle 5-6 3 10   # owner (Dec 14 16:12): four big beetles, room to roam
+spawn beetle 5-6 8 10
+spawn beetle 5-6 4 13
+spawn beetle 5-6 8 13
 # east of the crossing, toward the sinkhole
 spawn rat 2 31 27
 spawn rat 2-3 34 24
@@ -141,17 +139,22 @@ critter rabbit 37.5 18.4
 chest 5 38
 # Ironshell (v0.132, owner, Nov 27): the big mossy beetle, always home (a named, not a rare).
 # PN1 (owner, Dec 14 15:45): his old glade by the north-east creek sat right by Gnawbone's sinkhole and that side was crowded,
-# so he lives in the Marsh now: a pond glade in the far north-west, behind a tree line with two worn gaps (x 3-4 and 7-8),
-# past the 5-6 beetles. The north-east pond stays as plain scenery (fish, frogs, fireflies).
-named ironshell 7 8 5   # XP1: harder than Gnawbone, a level 7 named to come back for
+# so he lives in the Marsh now: a big open pond glade in the far north-west (Dec 14 16:12, owner: bigger, more open, pond
+# full of life), behind a tree line with two wide worn gaps (x 4-6 and 11-13), past four 5-6 beetles with room to roam. The north-east pond stays as plain scenery (fish, frogs, fireflies).
+named ironshell 7 12 4   # XP1: harder than Gnawbone, a level 7 named to come back for
 critter fishjump 39.5 14.6   # the north-east pond: fish still jump
 critter frog 43.6 14.7
 critter frog 36.6 15.4
 critter frog 41.4 17.3
 critter firefly 40 14 3
-critter frog 3.5 5.6   # Ironshell's pond in the Marsh
-critter frog 7.4 6.6
-critter firefly 5 5 3
+# Ironshell's pond in the Marsh (owner, Dec 14 16:12: bigger and full of life, like the old one)
+critter fishjump 6.5 4.6
+critter fishjump 9.2 5.4
+critter frog 3.5 4.6
+critter frog 12.5 5.6
+critter frog 5.4 7.2
+critter frog 9.6 2.6
+critter firefly 7 4 6
 label 24 24 Crossroads
 label 40 19 Sinkhole
 label 25 9 Old bridge

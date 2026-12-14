@@ -104,6 +104,6 @@ function renderDev(){
 }
 // DEV mount (v0.211, owner Nov 28): ride a horse on any class, anywhere (dungeons too), 1.6x speed. A button sits
 // beside DEV so it's one tap, no menu. Dev only: the real mount rules (earned, auto-mount, off when hit, no dungeons) come later.
-function toggleMount(){if(!dev.mount&&horse.on)horseOff('quiet');dev.mount=!dev.mount;player.sit=false;const b=$('mountbtn');if(b)b.classList.toggle('active',riding());log('Dev: '+(dev.mount?'mounted.':'dismounted.'),'#ff8a80')}
+function toggleMount(){if(!dev.mount&&horse.on)horseOff('quiet');dev.mount=!dev.mount;player.sit=false;horsePuff(player.x,player.y); /* the same summon poof as a bought horse (owner, Dec 14: the DEV mount skipped it) */const b=$('mountbtn');if(b)b.classList.toggle('active',riding());log('Dev: '+(dev.mount?'mounted.':'dismounted.'),'#ff8a80')}
 if(dev.on){ // the Mount button beside DEV is wired in js/mount.js (your own horse once bought, else this DEV mount)
   $('devbtn').style.display='block';$('devbtn').addEventListener('click',()=>{renderDev();openModal('devUI')});$('devbox').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.sec)devOpen[d.dataset.sec]=d.open},true);$('devbox').addEventListener('click',e=>{const b=e.target.closest('button[data-dev]');if(b)devAct(b.dataset.dev)});}
