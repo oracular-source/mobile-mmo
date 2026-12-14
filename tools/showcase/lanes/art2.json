@@ -3,6 +3,60 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.470",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Draft: Town 1 layout",
+   "file": "v0.470-tb1-mix-ingame.png",
+   "title": "In-between: today's cozy ring with B's street",
+   "note": "Same wall and size as today. The gate opens onto a short flagstone street. The tower moved up beside the gate with its door facing the square: a worn path runs from his door to the stone, where the orb and the wizard stand, and his herb garden runs beside the tower, not around it. Bank on the right with Marrow's wagon beside it, paddock where it is, smith and forge moved to the south-west, the gem stall stays west, the stable south-east. The townhouse is cut (Diablo-style: only places you use). Buildings are today's art stretched to the approved sizes.",
+   "ask": [
+    "Is this the cozy you remember, with enough nooks?",
+    "The south end is now just the well and the forge yard. Leave it quiet, or move something there?"
+   ]
+  },
+  {
+   "version": "v0.470",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Draft: Town 1 layout",
+   "file": "v0.470-tb1-mix-phone.png",
+   "title": "In-between at phone zoom: the gate, then the square",
+   "note": "Walking in, the tower and the bank frame the street; at the square the wizard and his orb are right on the stone."
+  },
+  {
+   "version": "v0.470",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Draft: Town 1 layout",
+   "file": "v0.470-tb1-today-ingame.png",
+   "title": "Today's layout with the new buildings",
+   "note": "Nothing moved except to fit: the bank, stable, forge and taller tower at the approved sizes. It fits, but only just. The stable is pressed against the tower, the taller tower looms right over the orb and the wizard, and its door still faces the back wall. The paddock lost a row."
+  },
+  {
+   "version": "v0.470",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Draft: Town 1 layout",
+   "file": "v0.470-tb1-today-phone.png",
+   "title": "Today's layout with new buildings at phone zoom",
+   "note": "The square and the south end, where it gets tight."
+  },
+  {
+   "version": "v0.470",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Draft: Town 1 layout",
+   "title": "Which one",
+   "for": [
+    "v0.470-tb1-mix-ingame.png",
+    "v0.470-tb1-today-ingame.png"
+   ],
+   "ask": [
+    "In-between or today's layout with the new buildings? (My pick: the in-between.)"
+   ]
+  },
+  {
    "version": "v0.467",
    "date": "2026-12-14",
    "lane": "art2",
@@ -13,7 +67,8 @@
    "ask": [
     "Keep the one townhouse, or cut it for a pure Diablo-style town (only places you use)?",
     "The tower's door faces away from the square here: turn it to face the square (north) in the redraw?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.467",
@@ -22,7 +77,8 @@
    "tag": "Draft: Town 1 layout",
    "file": "v0.467-tb1-b-phone.png",
    "title": "Take B at phone zoom: gate, square, wizard's garden",
-   "note": "What you'd see walking in: the gate and street, the square round the hearth, then the garden at the end. (The loose horse in the middle shot is a draft hiccup: it wandered out of the paddock.)"
+   "note": "What you'd see walking in: the gate and street, the square round the hearth, then the garden at the end. (The loose horse in the middle shot is a draft hiccup: it wandered out of the paddock.)",
+   "answered": true
   },
   {
    "version": "v0.467",
@@ -31,7 +87,8 @@
    "tag": "Draft: Town 1 layout",
    "file": "v0.467-tb1-c-ingame.png",
    "title": "Take C built in the real game: two quarters",
-   "note": "Same buildings and sizes. Built out, the inner wall cuts the town in two and leaves big empty lawns in both halves."
+   "note": "Same buildings and sizes. Built out, the inner wall cuts the town in two and leaves big empty lawns in both halves.",
+   "answered": true
   },
   {
    "version": "v0.467",
@@ -45,7 +102,8 @@
    ],
    "ask": [
     "Go with B? (Seeing them built, I've switched to B.)"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.459",
@@ -264,92 +322,6 @@
    "file": "v0.432-roofs-shack.png",
    "title": "Sunken Graveyard: behind the shack",
    "note": "Before: standing on the shingles. Now: behind them, faded."
-  },
-  {
-   "version": "v0.421",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Draft: item pictures 2",
-   "file": "draft-ic1-r2-items.png",
-   "title": "Item pictures round 2: every item its own picture (all 148)",
-   "note": "Your round 1 notes: each item now has its own picture taken from how it looks on the character (weapon look tiers and boss colours, class gear colours, off-hand looks). White/green plain, blue in the class's Zone 1 colours, pink in the boss's colours (Skeleton King bone and violet, Malrec ash and ember, Drowned Prior sea green). Rings plain bands, pinks a gold band with a small stone; necklaces plain chains/cords. Redone: scepter (round head, no prongs), hide mantle (fur-collared cape), wolf pelt (rolled and tied). Border = rarity. Shown at 4x, grouped by slot. Owner (Dec 13 23:53): approved (\"this all looks good\"); Greyfang's Tooth made a pink necklace with a bigger tooth (was a ring); tiers kept low on purpose.",
-   "ask": [
-    "Do the tiers step up the way you'd expect (e.g. Rusty Sword → Grave-iron → Gravewarden → Malrec's)?",
-    "Scepter, hide mantle and wolf pelt read now?",
-    "Cloaks are drawn from the back (a front view read as a coat): OK?",
-    "Any item whose picture doesn't match how you picture it?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.420",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Draft: item pictures 1",
-   "file": "draft-ic1-r1-sheet.png",
-   "title": "Item pictures round 1: all 54",
-   "note": "One small picture per item type (148 items share 49 of them; 5 more are ready for things coming: pendulum, scroll, two gems, the Seeing Stone). 16x16 pixels, black outline, lit from the top-left, long items on the diagonal. Rarity isn't painted in: the square's border shows it. Shown at 6x on the Grave-iron square.",
-   "ask": [
-    "Overall: does the set read as one family and fit the Grave-iron look?",
-    "Weakest ones by the helpers' own squint test: Rat Whisker, Wolf Pelt (looks like a bat/beetle), Hide mantle, Scepter (gold trident?), Staff (plain stick). Redo any of these?",
-    "Robe is the one purple piece of clothing (casters). Keep the colour, or undyed grey like the rest?",
-    "Any picture you can't name without the label?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.420",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Draft: item pictures 1",
-   "file": "draft-ic1-r1-bag.png",
-   "title": "Item pictures round 1: in a bag at phone size",
-   "note": "The same pictures at the size they'd be in your bag on a phone (3x), with the rarity borders: white, green, blue, pink. Bottom row is junk and keys (no border).",
-   "ask": [
-    "Rarity as the square's border colour: enough, or also a small coloured corner/dot?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.415",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Sound-walk notes",
-   "file": "v0.415-glade-gaps.png",
-   "title": "Ironshell's glade: two ways in from the creek (before | after)",
-   "note": "Before: a solid line of trees between the creek bank (top) and his pond. After: two worn gaps, one left of the big fir and one right of it. In the game, x4.",
-   "ask": [
-    "Gaps read as a way into the glade?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.415",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Sound-walk notes",
-   "file": "v0.415-old-shell.png",
-   "title": "Ironshell's old shell (before | after)",
-   "note": "Before: a dark mossy dome with a hole, read as a rock. After: it lies on its back: pale ribbed belly, six empty leg husks bent up, the head casing split where he climbed out, one feeler; the fish bones beside it (the frog that sat on them moved). In the game, x6. Owner (Dec 13): too much work for what it adds; removed in v0.419.",
-   "ask": [
-    "Reads as his shed shell now?",
-    "Too pale, or right for an old bleached shell?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.415",
-   "date": "2026-12-13",
-   "lane": "art2",
-   "tag": "Sound-walk notes",
-   "file": "v0.415-town-well.png",
-   "title": "Town 1 well love pass (before | after)",
-   "note": "Before: a smooth grey ring, thin posts, a bucket on a string. After: 12 cut stones lit from the top-left, a near face in two staggered courses with moss, a little shake roof like the townhouse's, a log roller with the rope wound on it and an iron crank, the bucket just drawn up and sitting wet on the rim. In the game, x5. Owner (Dec 13): looks a lot better, keep it.",
-   "ask": [
-    "Keep the roof, or go back to bare posts?",
-    "Anything else on the well?"
-   ],
-   "answered": true
   }
  ]
 }

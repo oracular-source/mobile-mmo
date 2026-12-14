@@ -13127,7 +13127,8 @@
   "ask": [
    "Keep the one townhouse, or cut it for a pure Diablo-style town (only places you use)?",
    "The tower's door faces away from the square here: turn it to face the square (north) in the redraw?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.467",
@@ -13136,7 +13137,8 @@
   "tag": "Draft: Town 1 layout",
   "file": "v0.467-tb1-b-phone.png",
   "title": "Take B at phone zoom: gate, square, wizard's garden",
-  "note": "What you'd see walking in: the gate and street, the square round the hearth, then the garden at the end. (The loose horse in the middle shot is a draft hiccup: it wandered out of the paddock.)"
+  "note": "What you'd see walking in: the gate and street, the square round the hearth, then the garden at the end. (The loose horse in the middle shot is a draft hiccup: it wandered out of the paddock.)",
+  "answered": true
  },
  {
   "version": "v0.467",
@@ -13145,7 +13147,8 @@
   "tag": "Draft: Town 1 layout",
   "file": "v0.467-tb1-c-ingame.png",
   "title": "Take C built in the real game: two quarters",
-  "note": "Same buildings and sizes. Built out, the inner wall cuts the town in two and leaves big empty lawns in both halves."
+  "note": "Same buildings and sizes. Built out, the inner wall cuts the town in two and leaves big empty lawns in both halves.",
+  "answered": true
  },
  {
   "version": "v0.467",
@@ -13159,6 +13162,61 @@
   ],
   "ask": [
    "Go with B? (Seeing them built, I've switched to B.)"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.470",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Draft: Town 1 layout",
+  "file": "v0.470-tb1-mix-ingame.png",
+  "title": "In-between: today's cozy ring with B's street",
+  "note": "Same wall and size as today. The gate opens onto a short flagstone street. The tower moved up beside the gate with its door facing the square: a worn path runs from his door to the stone, where the orb and the wizard stand, and his herb garden runs beside the tower, not around it. Bank on the right with Marrow's wagon beside it, paddock where it is, smith and forge moved to the south-west, the gem stall stays west, the stable south-east. The townhouse is cut (Diablo-style: only places you use). Buildings are today's art stretched to the approved sizes.",
+  "ask": [
+   "Is this the cozy you remember, with enough nooks?",
+   "The south end is now just the well and the forge yard. Leave it quiet, or move something there?"
+  ]
+ },
+ {
+  "version": "v0.470",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Draft: Town 1 layout",
+  "file": "v0.470-tb1-mix-phone.png",
+  "title": "In-between at phone zoom: the gate, then the square",
+  "note": "Walking in, the tower and the bank frame the street; at the square the wizard and his orb are right on the stone."
+ },
+ {
+  "version": "v0.470",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Draft: Town 1 layout",
+  "file": "v0.470-tb1-today-ingame.png",
+  "title": "Today's layout with the new buildings",
+  "note": "Nothing moved except to fit: the bank, stable, forge and taller tower at the approved sizes. It fits, but only just. The stable is pressed against the tower, the taller tower looms right over the orb and the wizard, and its door still faces the back wall. The paddock lost a row."
+ },
+ {
+  "version": "v0.470",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Draft: Town 1 layout",
+  "file": "v0.470-tb1-today-phone.png",
+  "title": "Today's layout with new buildings at phone zoom",
+  "note": "The square and the south end, where it gets tight."
+ },
+ {
+  "version": "v0.470",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Draft: Town 1 layout",
+  "title": "Which one",
+  "for": [
+   "v0.470-tb1-mix-ingame.png",
+   "v0.470-tb1-today-ingame.png"
+  ],
+  "ask": [
+   "In-between or today's layout with the new buildings? (My pick: the in-between.)"
   ]
  },
  {
