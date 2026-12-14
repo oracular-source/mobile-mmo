@@ -12249,7 +12249,8 @@
    "Do the idles read on the new art? Anything to cut or bring back?",
    "Big tunnel rat: its sniff is now a darker nose flash (its new colours have no light pink). Want the old light pink flash back? (the Pale Rat keeps its pink)",
    "Boar: the ear prick sits right next to his last bristle, so it may read as a bristle twitch. OK, or drop the ear prick and keep only the flop + tail?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.433",
@@ -12501,5 +12502,92 @@
   "ask": [
    "Bone Shield: C or D?"
   ]
+ },
+ {
+  "version": "v0.438",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles round 2 (draft)",
+  "file": "v0.437-id2-sniff-a-brat.gif",
+  "title": "Rat sniff take A: snout tip lifts (close-up)",
+  "note": "Your note: the sniff didn't read (Gnawbone's nose just flashed white). Take A: no colour flash; the last 2 px of the snout bob up 1 px and back, twice. Ear and tail unchanged. Helper's pick.",
+  "ask": [
+   "Sniff: A (snout bobs up) or B (nose twitches in and out)? Or cut the sniff?"
+  ]
+ },
+ {
+  "version": "v0.438",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles round 2 (draft)",
+  "file": "v0.437-id2-sniff-a-brat-full.gif",
+  "title": "Rat sniff take A at real size",
+  "note": "Still stand on the left, loop on the right."
+ },
+ {
+  "version": "v0.438",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles round 2 (draft)",
+  "file": "v0.437-id2-sniff-b-brat.gif",
+  "title": "Rat sniff take B: nose twitches in and out (close-up)",
+  "note": "No colour flash; the nose tip pulls back 1 px into the snout and out again, twice (it can't poke forward: the nose already touches the picture edge)."
+ },
+ {
+  "version": "v0.438",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles round 2 (draft)",
+  "file": "v0.437-id2-sniff-b-brat-full.gif",
+  "title": "Rat sniff take B at real size",
+  "note": "Still stand on the left, loop on the right."
+ },
+ {
+  "version": "v0.438",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles round 2 (draft)",
+  "file": "v0.437-id2-sniff-a-gnaw.gif",
+  "title": "Gnawbone sniff take A (both sides, close-up)",
+  "note": "Same snout bob on Old Gnawbone, his right and left heads side by side; breathing unchanged."
+ },
+ {
+  "version": "v0.438",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles round 2 (draft)",
+  "file": "v0.437-id2-sniff-b-gnaw.gif",
+  "title": "Gnawbone sniff take B (both sides, close-up)",
+  "note": "Nose twitches in and out on both his sides."
+ },
+ {
+  "version": "v0.438",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles round 2 (draft)",
+  "file": "v0.437-id2-boarear-a-full.gif",
+  "title": "Boar ear take A: one bold flick (real size)",
+  "note": "Your note: the boar's ear didn't read. A: the whole ear swings back over the last bristle, then springs up into a tall flap, in its dark colour against the light bristles. Tail unchanged. Helper's pick if the ear should carry life.",
+  "ask": [
+   "Boar: A (bold ear flick) or B (no ear, tail only)?"
+  ]
+ },
+ {
+  "version": "v0.438",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles round 2 (draft)",
+  "file": "v0.437-id2-boarear-a.gif",
+  "title": "Boar ear take A (close-up)",
+  "note": "Head close-up of the flick."
+ },
+ {
+  "version": "v0.438",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles round 2 (draft)",
+  "file": "v0.437-id2-boarear-b-full.gif",
+  "title": "Boar ear take B: tail only (real size)",
+  "note": "No ear motion at all; only the tail flicks."
  }
 ]
