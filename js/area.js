@@ -1713,14 +1713,47 @@ function drawChapelProp(g,R,o,X,Y,W,H,shadow){
     shadow(X+1,Y+12,14,2);R(X+1,Y+6,14,7,AP.out);R(X+2,Y+7,12,5,'#5a4a3c');R(X+2,Y+7,12,1,'#6e5c4a');R(X+5,Y+7,1,5,'#3e3228');R(X+10,Y+7,1,5,'#3e3228');
     R(X+11,Y+4,5,5,AP.out);R(X+12,Y+5,3,3,'#7a6a52');return true}
   if(k==='well'){
-    // The courtyard well: a round ring of stones (seen from above at an angle), dark water deep inside, two posts and a
-    // crossbar with the rope and a bucket.
-    const cx=X+16,cy=Y+20;ell(cx+1,cy+8,15,4,'rgba(0,0,0,0.35)');ell(cx,cy,14,9,AP.out);ell(cx,cy,13,8,AP.cst);
-    for(let a=0;a<20;a++){const an=a/20*6.283;R(Math.round(cx+Math.cos(an)*11),Math.round(cy+Math.sin(an)*6.5),1,1,AP.cstMor)}
-    ell(cx,cy-1,8,4.5,AP.out);ell(cx,cy-1,7,3.5,'#0e1a22');R(cx-3,cy-2,3,1,'#22404e');
-    R(cx-12,cy+3,24,4,AP.cstDk);R(cx-12,cy+3,24,1,AP.cstHi);for(let x=cx-11;x<cx+12;x+=5)R(x,cy+4,1,3,AP.cstMor); // the ring's front face
-    [cx-13,cx+11].forEach(px=>{R(px,cy-22,3,26,AP.out);R(px+1,cy-21,1,24,AP.woodHi)});R(cx-13,cy-23,27,3,AP.out);R(cx-12,cy-22,25,1,AP.wood);
-    R(cx,cy-20,1,14,'#8a7f70');R(cx-2,cy-7,5,4,AP.out);R(cx-1,cy-6,3,2,AP.wood);R(X+3,Y+2,4,2,AP.moss);return true}
+    // The courtyard well (love pass, Dec 13, owner: "doesn't look great"): drawn pixel by pixel. A ring of separate cut
+    // stones seen from above at an angle (lit top-left, mortar between them), the near face in two staggered courses with
+    // moss at the foot; inside, the far wall in shadow and dark water with a glint. Over it a little shake roof like the
+    // townhouse's on two posts, a log roller with the rope wound on it and an iron crank; the bucket was just drawn up and
+    // sits on the rim, wet, the rope running to it. A damp patch of ground round the foot.
+    const cx=X+16,cy=Y+19,RX=13,RY=7,IX=7.5,IY=3,FACE=6,ST=[AP.cst,'#64646e',AP.cst,'#52525c'];
+    ell(cx+1,cy+FACE+3,16,4,'rgba(0,0,0,0.35)');ell(cx-1,cy+FACE+2,15,3,'rgba(18,24,16,0.35)'); // shadow and damp ground
+    const rim=(dx,dy)=>(dx*dx)/(RX*RX)+(dy*dy)/(RY*RY)<=1,hole=(dx,dy)=>(dx*dx)/(IX*IX)+((dy+1)*(dy+1))/(IY*IY)<=1;
+    // the near face: two courses of staggered blocks under the rim's front edge, darker to the right, outlined
+    for(let dx=-RX;dx<=RX;dx++){const yb=Math.round(RY*Math.sqrt(Math.max(0,1-(dx*dx)/(RX*RX))));
+      for(let j=0;j<=FACE;j++){const yy=cy+yb+j,course=j<3?0:1,bx=Math.floor((dx+RX+(course?3:0))/6),edge=(dx+RX+(course?3:0))%6===0;
+        let col=j===FACE||Math.abs(dx)===RX?AP.out:j===3||edge?AP.cstMor:j===0||j===4?AP.cstHi:ST[(bx+course)%4];
+        if(col!==AP.out&&col!==AP.cstMor&&dx>5)col=j===0||j===4?AP.cst:AP.cstDk;R(cx+dx,yy,1,1,col)}}
+    [[-12,4],[-10,5],[-8,6],[-11,6],[9,6],[-4,6]].forEach(([dx,j])=>R(cx+dx,cy+Math.round(RY*Math.sqrt(1-(dx*dx)/(RX*RX)))+j-1,2,1,AP.moss)); // moss at the foot
+    // the rim: cut stones round the ring (12 of them), mortar lines between, outline, lit edge top-left
+    for(let dy=-7;dy<=7;dy++)for(let dx=-RX-1;dx<=RX+1;dx++){if(!rim(dx,dy)||hole(dx,dy))continue;
+      const out=!rim(dx-1,dy)||!rim(dx+1,dy)||!rim(dx,dy-1)||!rim(dx,dy+1),inner=hole(dx-1,dy)||hole(dx+1,dy)||hole(dx,dy-1)||hole(dx,dy+1);
+      const an=Math.atan2(dy/RY,dx/RX),seg=Math.floor((an+Math.PI)/(Math.PI*2)*12+0.5)%12,f=((an+Math.PI)/(Math.PI*2)*12+0.5)%1;
+      let col=out||inner?AP.out:f<0.14?AP.cstMor:ST[seg%4];
+      if(!out&&!inner&&f>=0.12&&(dy<-2||dx<-8))col=f<0.4?AP.cstHi:col;if(!out&&!inner&&f>=0.12&&dx>6&&dy>-1)col=AP.cstDk;R(cx+dx,cy+dy,1,1,col)}
+    // inside: the far wall in shadow (two rows of dark stone), then deep water, a glint, the rope's ripple
+    for(let dy=-6;dy<=3;dy++)for(let dx=-9;dx<=9;dx++){if(!hole(dx,dy))continue;
+      const top=!hole(dx,dy-1)||!hole(dx,dy-2);R(cx+dx,cy+dy,1,1,top?((dx+20)%4===0?AP.cstMor:'#3a3a44'):!hole(dx,dy+1)?'#0c1a22':'#15303e')}
+    R(cx-5,cy,3,1,'#3e6a7c');R(cx-4,cy,1,1,'#7aaabc');R(cx+1,cy+1,2,1,'#244656');
+    // two posts up from the rim, the roller between them with the rope wound round its middle, the crank on the right
+    [cx-13,cx+11].forEach((px,i)=>{R(px,cy-21,4,24,AP.out);R(px+1,cy-21,2,23,AP.wood);R(px+1,cy-21,1,23,i?AP.wood:AP.woodHi);R(px+2,cy-21,1,23,AP.woodDk);R(px,cy+1,4,2,AP.moss)});
+    R(cx-10,cy-16,21,5,AP.out);R(cx-9,cy-15,19,3,AP.wood);R(cx-9,cy-15,19,1,AP.woodHi);R(cx-9,cy-13,19,1,AP.woodDk);
+    for(let x=cx-4;x<cx+4;x+=2){R(x,cy-15,1,3,'#a89060');R(x+1,cy-15,1,3,'#7a6844')} // rope turns on the roller
+    R(cx+15,cy-15,3,3,AP.out);R(cx+17,cy-15,3,8,AP.out);R(cx+15,cy-14,3,1,AP.iron);R(cx+18,cy-14,1,6,AP.ironHi);R(cx+17,cy-9,3,2,AP.woodDk); // crank
+    // the rope off the roller down to the bucket on the rim (front right), the bucket wet and full
+    treeLine(R,cx+3,cy-12,cx+7,cy-2,1,'#a89060');
+    const bx=cx+5,by=cy-2;R(bx-1,by,8,8,AP.out);R(bx,by+1,6,6,AP.plank);R(bx,by+1,2,6,AP.plankHi);R(bx+5,by+1,1,6,AP.plankDk);
+    R(bx,by+2,6,1,AP.iron);R(bx,by+5,6,1,AP.iron);R(bx+1,by+1,4,1,'#2c4a58');R(bx+2,by+1,1,1,'#5a8aa0');R(bx+1,by-2,1,2,AP.iron);R(bx+4,by-2,1,2,AP.iron);R(bx+1,by-3,4,1,AP.iron);
+    R(bx+7,by+7,2,1,'#2c4a58'); // a drip on the stone
+    // the little roof: shakes in rows like the townhouse's, ridge cap on top, dark fascia and a shadow under the eave
+    const rx0=cx-17,rx1=cx+18,rt=cy-29,re=cy-22;R(rx0-1,rt-1,rx1-rx0+2,re-rt+3,AP.out);
+    for(let row=0,y=rt+1;y<re;row++,y+=3){for(let x=rx0+(row%2?2:0),i=0;x<rx1;i++){const w=4+Math.floor(ah(i,row,91)*3),c=['#4a2e1a','#3b2616','#5a3a22','#45291a'][Math.floor(ah(i,row,92)*4)];
+        R(x,y,Math.min(w-1,rx1-x),3,c);R(x,y,Math.min(w-1,rx1-x),1,'#6e4a2c');if(x+w-1<rx1)R(x+w-1,y,1,3,'#24160c');x+=w}R(rx0,y+2,rx1-rx0,1,'#1e120a')}
+    R(rx0-2,rt-3,rx1-rx0+4,4,AP.out);R(rx0-1,rt-2,rx1-rx0+2,2,'#2e1c10');R(rx0-1,rt-2,rx1-rx0+2,1,'#4a2e1a');
+    R(rx0,re,rx1-rx0,2,'#24160c');R(rx0+2,re+2,rx1-rx0-4,2,'rgba(0,0,0,0.35)');
+    R(rx0+2,re-3,6,2,AP.moss);R(rx0+3,re-3,3,1,'#5f7a4a');R(rx1-9,rt+1,4,1,AP.moss);return true}
   if(k==='book_pyre'){
     // The monks' books, burned before the chapel door: a low heap of charred books, a few pale pages, a small flame (it
     // smoulders; the flame and smoke are drawn live).
@@ -2281,23 +2314,28 @@ function drawObj(g,R,o){
     R(X+2,Y+3,9,7,AP.out);R(X+3,Y+4,7,5,'#24222a');R(X+3,Y+4,7,1,'#3e3a46');R(X+5,Y+2,3,1,AP.out); // pot and its handle
     [[11,10,0],[13,12,1]].forEach(([x,y,full])=>{R(X+x-1,Y+y-1,4,4,AP.out);R(X+x,Y+y,2,2,'#8d8692');R(X+x,Y+y,2,1,full?'#3a2a1e':'#b8b2bc')});return}
   if(k==='old_shell'){
-    // Ironshell's corner (v0.212): an old shell he grew out of, lying empty on the bank: an oval dome with his centre seam,
-    // the two wing covers split apart at the back so the dark hollow shows, furred with moss. Beside it (pond side), three
-    // fish picked clean: he eats from the pond. Shell colours match his sprite (RARE_PAL.ironshell).
-    const c='#454b40',C='#7d8670',m='#55733d',B=AP.bone,D=AP.boneDk,x0=X+11;
-    shadow(x0,Y+12,20,3);
-    // oval dome: row widths top to bottom
-    const w=[8,14,18,20,20,20,18,14];
-    w.forEach((n,i)=>{const l=x0+10-n/2;R(l-1,Y+3+i,n+2,1,AP.out)});R(x0+6,Y+2,8,1,AP.out);R(x0+3,Y+11,14,1,AP.out);
-    w.forEach((n,i)=>{const l=x0+10-n/2;R(l,Y+3+i,n,1,i<2?C:c)});
-    R(x0+4,Y+4,4,2,C);R(x0+13,Y+4,3,1,C);                                     // light on the shoulders of the dome
-    // the seam, parted into a V toward the back (bottom): dark hollow between the two covers
-    R(x0+9,Y+3,2,2,AP.out);R(x0+8,Y+5,4,2,'#15131a');R(x0+7,Y+7,6,3,'#15131a');R(x0+6,Y+10,8,1,'#15131a');
-    R(x0+7,Y+5,1,5,AP.out);R(x0+12,Y+5,1,5,AP.out);
-    R(x0+3,Y+8,1,1,AP.out);R(x0+16,Y+6,1,2,AP.out);                            // old cracks
-    R(x0+14,Y+3,3,2,m);R(x0+2,Y+6,3,1,m);R(x0+15,Y+8,2,1,m);R(x0+4,Y+3,2,1,m);R(x0+15,Y+3,1,1,AP.mossHi);
-    // three fish skeletons on the pond side: head, spine with ribs, forked tail
-    [[1,4],[3,9],[0,12]].forEach(([x,y],i)=>{const fx=X+x;R(fx+1,Y+y,6,1,i===1?D:B);R(fx,Y+y-1,2,3,B);R(fx,Y+y,1,1,AP.out);
+    // Ironshell's corner: the shell he grew out of, lying empty on the bank beside two fish he picked clean.
+    // Dec 13 redraw (owner: the v0.212 dome "looks like a rock with bones beside it"): it lies on its back so what you see is
+    // what only a bug has: a pale, bleached belly in ribbed segments, six empty leg husks bent up in the air, the head
+    // casing at the east end split open where he climbed out, one feeler. Only a sliver of his mossy back shows under it.
+    const x0=X+10,y0=Y+3,Bl='#a8a48a',Bh='#cac6aa',Bd='#7c7864',L='#b4b096',c='#454b40',m='#55733d',B=AP.bone,D=AP.boneDk;
+    shadow(x0+1,Y+13,21,3);
+    // the back rocking on the ground: a dark mossy sliver under the belly
+    R(x0+2,y0+8,17,3,AP.out);R(x0+3,y0+9,15,1,c);R(x0+5,y0+9,4,1,m);R(x0+12,y0+9,3,1,m);
+    // the belly: an oval of plates, lit top-left, ribbed segments across the abdomen (west), a plain thorax plate (east)
+    const w=[10,16,18,18,16,12];
+    w.forEach((n,i)=>{const l=x0+10-n/2;R(l-1,y0+2+i,n+2,1,AP.out)});R(x0+5,y0+1,10,1,AP.out);R(x0+4,y0+8,12,1,AP.out);
+    w.forEach((n,i)=>{const l=x0+10-n/2;R(l,y0+2+i,n,1,i<1?Bh:i>3?Bd:Bl)});
+    for(let x=x0+3;x<x0+12;x+=3)R(x,y0+3,1,4,'#5e5a4a');R(x0+3,y0+3,2,1,Bh);R(x0+6,y0+3,2,1,Bh);           // abdomen segments
+    R(x0+12,y0+3,1,4,AP.out);R(x0+14,y0+3,3,1,Bh);R(x0+10,y0+5,1,1,Bd);                              // thorax plate
+    // the head casing, split open: a dark gap where he pulled out, a small hooked jaw on each side
+    R(x0+18,y0+2,4,6,AP.out);R(x0+19,y0+3,2,4,Bd);R(x0+19,y0+4,2,2,'#15131a');R(x0+22,y0+2,1,1,L);R(x0+22,y0+7,1,1,L);
+    treeLine(R,x0+21,y0+2,x0+24,y0-2,1,L);R(x0+25,y0-3,1,1,L);                                            // one feeler
+    // six empty leg husks, bent up in the air at the knee (far ones a shade darker)
+    [[7,-1,1],[12,-1,1],[16,1,1],[5,-1,0],[10,1,0],[14,1,0]].forEach(([lx,lean,far])=>{const x=x0+lx,col=far?Bd:L,h=far?1:0;
+      R(x,y0-1+h,1,3-h,col);R(x+lean,y0-3+h,1,2,col);R(x+lean*2,y0-4+h,1,1,col)});
+    // two fish picked clean on the pond side: head, spine with ribs, forked tail
+    [[0,5],[2,10]].forEach(([x,y],i)=>{const fx=X+x;R(fx+1,Y+y,6,1,i?D:B);R(fx,Y+y-1,2,3,B);R(fx,Y+y,1,1,AP.out);
       R(fx+7,Y+y-1,1,1,B);R(fx+7,Y+y+1,1,1,B);for(let r=2;r<7;r+=2){R(fx+r,Y+y-1,1,1,D);R(fx+r,Y+y+1,1,1,D)}});
     return}
   if(k==='toadstools'){

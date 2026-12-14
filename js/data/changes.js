@@ -4,6 +4,9 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 13',items:[
+    'Crossroads: there are now two gaps through the line of trees between the creek and Ironshell\'s pond, so you can walk into his glade from the creek bank.',
+    'Crossroads: Ironshell\'s old shell by his pond now lies on its back with its empty legs in the air, so it reads as a shell, not a rock.',
+    'Town: the well got a love pass: cut stones, a little shingled roof, a rope roller with a crank, and a wet bucket just drawn up on the rim.',
     'Loot: blue items and named pinks drop less often (about 3 blues an hour), and more white gear and junk to sell drops instead. A named no longer always drops a blue the first time you kill it.',
     'Sound: the rushing, wind-like hum near water, fires and in the open is gone; you now hear only small sounds from things around you (crackles, drips, birds, critters).',
     'Sound: every area now has its own sounds coming from things around you: campfires crackle, the creek and ponds lap, birds and owls in the trees, drips in the caves, bells from the towers. Turn it up or down in Settings → Sound → Ambience.',

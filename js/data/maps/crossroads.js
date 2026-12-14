@@ -18,7 +18,7 @@ MAPS.crossroads = {
     'TTTTTTTTTTTbTTTTTTTTTT,,,==,,,b,,,,~~~~~~~,,,,,,',
     'TTTTTT,,b,,,,,T,,TT,,,,,,==,,,~~~~~~~~~,,,,,,,,,',
     'T,TT,,,,,,,,,,,,,,ww,,,,,HH~~~~~~~~,,,,,b,T,,,TT',
-    ',TT,,,,,,,,,,,w,,,,w,~~~~HH~~~,,,,,,,TTbTTFbTTTT',
+    ',TT,,,,,,,,,,,w,,,,w,~~~~HH~~~,,,,,,,TT,fTF,fTTT',
     'TTT,,,,,,,w,w,wwww~~~~~~~==,,,,,,b,,ff,,,,,,ffTT',
     'TT,,w,w,w,,www~~~~~~~,T,,==,,T,T,TTT,,~~~~w,,OTT',
     'wwww,,www~~~~~~~~~,,,,,,,==,,,,TTTTTw~~~~~~vv,TT',
@@ -135,12 +135,13 @@ critter rabbit 37.5 18.4
 chest 5 38
 # Ironshell (v0.132, owner, Nov 27): the big mossy beetle lives on his own in the far north-east corner, where the old path
 # up to the chapel used to go; the path now ends in a little glade with a pond. Always home (a named, not a rare).
-# v0.212 (owner, Nov 28: the pond read as a puddle by the creek): a real glade behind a line of trees, a bigger pond set
+# v0.212 (owner, Nov 28: the pond read as a puddle by the creek): a real glade behind a line of trees,
+# Dec 13 (owner: the tree line walled the glade off from the creek bank): two worn gaps through it, at x 39-40 and 43-44, a bigger pond set
 # back from the creek, his mossy bed and shed shell on the east bank, the sinkhole path fading in at the south edge.
 named ironshell 3 44 15
 obj old_shell 42 13   # his shed shell and the fish he ate, on the bank between the pond and his bed
 critter fishjump 39.5 14.6   # Dec 13 (owner): fish jump in Ironshell's pond too
-critter frog 42.4 13.6
+critter frog 43.6 14.7   # Dec 13: moved off the fish bones by his shell
 critter frog 36.6 15.4
 critter frog 41.4 17.3
 critter firefly 40 14 3

@@ -674,3 +674,12 @@ Any creature drawn in several directions starts from one measured model sheet ta
 
 ## Fires burn inside something (v0.409, owner: the forge's fire read as flames on bare stone)
 A live flame (`A.flames`) must sit **on its fuel inside its container**, never on a wall face. A hearth/forge is drawn as an **arched firebox you look into**: dark recess with soot at the back, an arch of lit stones over it, glow licking the lower inside, a **bed of coals** (dark red with orange/yellow specks) on its floor, a lit stone sill in front; the flame's anchor goes down on the coals and its light just above. Check any fire prop by asking: what is burning, and what holds it?
+
+## A shed shell reads by what only a bug has (Dec 13, owner: Ironshell's old shell "looks like a rock with bones beside it")
+A dark mossy dome is a rock at game zoom. A creature's leftover shell is drawn **on its back**, showing the parts no rock has: a **pale, bleached belly** (lighter than the live creature, lit top-left) in ribbed segments, **six thin leg husks bent up in the air** at the knee (far legs a shade darker and shorter), the head casing split open with a dark gap where he climbed out, one feeler; only a sliver of his own mossy back colour shows under it. Leave a clear tile of ground between it and any critter (a frog sat on the fish bones and hid them).
+
+## The town well (Dec 13 love pass, owner: "doesn't look great")
+Drawn pixel by pixel (no smooth canvas ellipses): a ring of **12 separate cut stones** with mortar between, lit top-left, outlined; a near face in **two staggered courses** with moss at the foot; inside, the far inner wall in shadow above dark water with a glint. A **little shake roof like the townhouse's** (same four shake browns, lit top edges, ridge cap, dark fascia, shadow under the eave, a patch of moss) on two posts, a **log roller with the rope wound on it** and an iron crank. Tell a small story: the bucket was just drawn up and sits wet on the rim, rope running to it, a drip on the stone. Keep the roof a clear few pixels below anything behind it (the townhouse wall).
+
+## Tree lines need ways through (Dec 13, owner: Ironshell's glade felt walled off from the creek)
+A line of trees between two places players want to walk between gets **one or two worn gaps** (1–2 tiles, fern or grass), not a solid wall; the glade's line (crossroads row 11) has gaps at x 39–40 and 43–44. Check with the phone crop that a gap reads as a way through and isn't hidden under a neighbour's canopy.
