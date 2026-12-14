@@ -12610,7 +12610,8 @@
   "note": "Your note: his 2-px nose left the inner pixel behind. a2: both nose pixels and the outline lift 1 px as one piece, twice; nose stays its size. Helper's pick.",
   "ask": [
    "Gnawbone: a2 (whole nose lifts) or a3 (a 1-px nose that bobs)?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.439",
@@ -12619,7 +12620,8 @@
   "tag": "Animation: idles round 3 (draft)",
   "file": "v0.438-id3-gnaw-a3.gif",
   "title": "Gnawbone sniff a3: a 1-px nose bobs (both sides, close-up)",
-  "note": "On the sniff beats the nose shrinks to one pixel at the tip and lifts 1 px; cleaner but the nose looks smaller for a moment."
+  "note": "On the sniff beats the nose shrinks to one pixel at the tip and lifts 1 px; cleaner but the nose looks smaller for a moment.",
+  "answered": true
  },
  {
   "version": "v0.439",
@@ -12631,7 +12633,8 @@
   "note": "No ear; tail flicks unchanged. The nose disc dips 1 px toward the dirt and back, twice. Helper's pick (keeps the top of his head smooth).",
   "ask": [
    "Boar: s1 (snout flips up), s2 (snuffles down), or tail only?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.439",
@@ -12640,7 +12643,8 @@
   "tag": "Animation: idles round 3 (draft)",
   "file": "v0.438-id3-boar-s2.gif",
   "title": "Boar snout s2 (close-up)",
-  "note": "Head close-up."
+  "note": "Head close-up.",
+  "answered": true
  },
  {
   "version": "v0.439",
@@ -12649,7 +12653,8 @@
   "tag": "Animation: idles round 3 (draft)",
   "file": "v0.438-id3-boar-s1-full.gif",
   "title": "Boar snout s1: snout flips up (real size)",
-  "note": "The nose disc lifts 1 px and back, twice, like the rat; puts a small bump on the snout's top line."
+  "note": "The nose disc lifts 1 px and back, twice, like the rat; puts a small bump on the snout's top line.",
+  "answered": true
  },
  {
   "version": "v0.439",
@@ -12658,6 +12663,25 @@
   "tag": "Animation: idles round 3 (draft)",
   "file": "v0.438-id3-boar-s1.gif",
   "title": "Boar snout s1 (close-up)",
-  "note": "Head close-up."
+  "note": "Head close-up.",
+  "answered": true
+ },
+ {
+  "version": "v0.441",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles (in the game)",
+  "file": "v0.439-id4-boar-final-full.gif",
+  "title": "Boar idle, final: blink + tail twirl (in the game v0.441)",
+  "note": "Your call: the snout didn't read, so he blinks (once, then a double blink later) and his tail twirls round twice (down, back, up, forward). Head, ears and snout still. Gnawbone's a2 nose (whole nose lifts) is in too."
+ },
+ {
+  "version": "v0.441",
+  "date": "2026-12-14",
+  "lane": "animation",
+  "tag": "Animation: idles (in the game)",
+  "file": "v0.439-id4-boar-final.gif",
+  "title": "Boar idle, final (close-up)",
+  "note": "Whole boar at scale 10."
  }
 ]

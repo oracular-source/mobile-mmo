@@ -25,6 +25,14 @@ rows 8 and 12) and its outline column 31; head, tusks, eye, body never move.
   s1: the nose disc and its outline lift 1 px (snout tip tips up, like the rat's take A) -> tools/idle/boar_snout_s1/
   s2: the nose disc and its outline push 1 px down toward the ground (snuffling)       -> tools/idle/boar_snout_s2/
 
+Card ID2 final (Dec 14, owner 15:03: the snout motion doesn't read; "maybe just make it blink and spin its tail and
+just call it good"): `--final` drops the snout and ear, keeps the body still and plays its own beat list (FINAL):
+  blink   : the one red eye pixel (23,8) closes to a dark 'd' lid line for one short beat, then opens.
+  twirl   : the curled tail tip goes round like a pig's tail, 4 quick beats: hangs down (1,9) -> flicks straight back
+            (tip folds away, (1,8) closes to outline) -> flips up (1,6) -> curls forward over the rump (2,6) -> rests
+            curled down again at (1,8). All inside x 0-2, rows 5-10; legs, feet and head never move (eye aside).
+  -> tools/idle/boar_final/boar_d8.json and docs/media/clips/v0.439-id4-boar-final(-full).gif
+
 Run from the repo root: python3 tools/idle/dir_boar_idle.py
   -> tools/idle/boar_d8.json and docs/media/clips/v0.428-id1-boar.gif"""
 import json, os, subprocess, sys
@@ -58,7 +66,15 @@ NEW_MOVES = {  # same motions on the new stand: (x, y): (expected today, new)
                  (31, 8): ('.', 'k'), (31, 11): ('k', '.')},
     'snout_down': {(30, 8): ('k', '.'), (30, 9): ('p', 'k'), (30, 12): ('k', 'p'), (30, 13): ('.', 'k'),
                    (31, 9): ('k', '.'), (31, 12): ('.', 'k')},
+    # Card ID2 final: tail twirl extras and the blink.
+    'tw_back': {(1, 8): ('h', 'k'), (0, 8): ('k', '.'), (1, 9): ('k', '.')},
+    'tw_fwd': {(2, 6): ('k', 'h'), (2, 5): ('.', 'k'),
+               (1, 8): ('h', 'k'), (0, 8): ('k', '.'), (1, 9): ('k', '.')},
+    'blink': {(23, 8): ('e', 'd')},
 }
+TWIRL = [('tail_down', 90), ('tw_back', 90), ('tail_up', 90), ('tw_fwd', 90)]
+FINAL = ([(None, 500)] + TWIRL + [(None, 600), ('blink', 120), (None, 700)]
+         + [(m, 80) for m, _ in TWIRL] + [(None, 450), ('blink', 100), (None, 90), ('blink', 100), (None, 500)])
 SNOUT = {'s1': 'snout_up', 's2': 'snout_down'}
 SNOUT_BEATS = (4, 6)  # the old ear slots: twitch 120 ms, rest 100 ms, twitch 130 ms
 # EAR: None = approved v0.428 loop; 'a' = bold flick (back 2 px, then up/forward); 'b' = no ear motion (tail only)
@@ -94,10 +110,13 @@ def frame(stand, move):
     return [''.join(r) for r in g]
 
 
-def main(ear=None, outdir=None, snout=None):
+def main(ear=None, outdir=None, snout=None, final=False):
     stand, pal = load_stand()
     old = json.load(open(os.path.join(HERE, 'boar.json')))
     moves = [classify(old['frames'][0], f) for f in old['frames']]
+    ms = list(old['ms'])
+    if final:
+        moves = [m for m, _ in FINAL]; ms = [t for _, t in FINAL]
     if ear == 'a':
         moves = [EAR_A.get(i, m) for i, m in enumerate(moves)]
     if ear == 'b':
@@ -106,7 +125,6 @@ def main(ear=None, outdir=None, snout=None):
         moves = [None if m and m.startswith('ear') else m for m in moves]
         moves = [SNOUT[snout] if i in SNOUT_BEATS else m for i, m in enumerate(moves)]
     frames = [frame(stand, m) for m in moves]
-    ms = list(old['ms'])
     assert frames[0] == stand
     for f in frames:
         assert len(f) == len(stand) and all(len(r) == len(stand[0]) for r in f)
@@ -114,6 +132,8 @@ def main(ear=None, outdir=None, snout=None):
         for y in range(11, len(stand)):  # legs and feet never move (snout tip columns 30-31 aside)
             assert f[y][:30] == stand[y][:30] and (snout or f[y] == stand[y])
         for y in range(len(stand)):  # head (x>=25) never moves; a snout take may move only its 2 tip columns
+            if final:  # only the tail (x 0-4) and the eye pixel (23,8) may ever change
+                assert all(f[y][x] == stand[y][x] for x in range(5, len(stand[0])) if (x, y) != (23, 8)), ('moved', y)
             assert f[y][25:30] == stand[y][25:30] if snout else f[y][25:] == stand[y][25:]
         assert f[14:] == stand[14:], 'feet moved'
         for y in range(len(stand)):  # outline never breaks: no coloured pixel touches empty space
@@ -133,7 +153,12 @@ def main(ear=None, outdir=None, snout=None):
 
 
 if __name__ == '__main__':
-    if '--snout-takes' in sys.argv:  # card ID3: tools/idle/boar_snout_s1/ and boar_snout_s2/boar_d8.json
+    if '--final' in sys.argv:  # card ID2 final: blink + tail twirl -> tools/idle/boar_final/boar_d8.json
+        frames, ms, stand, pal = main(outdir='boar_final', final=True)
+        print(ms, sum(ms))
+        print('clip:', save_clip('v0.439-id4-boar-final-full', frames, pal, ms, scale=6, today=stand, today_pal=pal))
+        print('clip:', save_clip('v0.439-id4-boar-final', frames, pal, ms, scale=10))
+    elif '--snout-takes' in sys.argv:  # card ID3: tools/idle/boar_snout_s1/ and boar_snout_s2/boar_d8.json
         main(None, 'boar_snout_s1', 's1'); main(None, 'boar_snout_s2', 's2'); print('ok snout takes')
     elif '--ear-takes' in sys.argv:  # card ID2: tools/idle/boar_ear_a/ and boar_ear_b/boar_d8.json
         main('a', 'boar_ear_a'); main('b', 'boar_ear_b'); print('ok ear takes')
