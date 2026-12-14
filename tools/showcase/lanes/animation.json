@@ -3,6 +3,39 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: wolves in the game (8 directions)",
+   "file": "v0.379-blightwolf-pack-8dir.gif",
+   "title": "In the game: blight wolf pack, 8 directions + bites",
+   "note": "Filmed in the real game (Wolfwood, lit up a bit for filming). The player stands right, left, above and below the wolf (side, mirrored side, back and front bites), then walks down-right, up-left, up and right so it chases through every direction. Packs bunch onto the same spot when they bite (how monsters already stand, not new)."
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: wolves in the game (8 directions)",
+   "file": "v0.379-oldscar-8dir.gif",
+   "title": "In the game: Old Scar, 8 directions + bites",
+   "note": "Filmed in the real game (Wolfwood, lit up a bit for filming). The player stands right, left, above and below the wolf (side, mirrored side, back and front bites), then walks down-right, up-left, up and right so it chases through every direction. His blind eye stays his right eye every way he faces. His rend (every third bite) still uses today's side picture.",
+   "ask": [
+    "Old Scar's rend shows side-on between his front/back bites: redraw it per direction later, or fine?"
+   ]
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: wolves in the game (8 directions)",
+   "file": "v0.379-greyfang-8dir.gif",
+   "title": "In the game: Greyfang, 8 directions + bites",
+   "note": "Filmed in the real game (Wolfwood, lit up a bit for filming). The player stands right, left, above and below the wolf (side, mirrored side, back and front bites), then walks down-right, up-left, up and right so it chases through every direction. His wind-up is now one held coil (the old extra tell frame is gone); his howl keeps today's picture.",
+   "ask": [
+    "Does his wind-up still give you enough warning before the bite?"
+   ]
+  },
+  {
    "version": "v0.380",
    "date": "2026-12-13",
    "lane": "animation",
@@ -13,7 +46,8 @@
    "ask": [
     "Facing left: does the red eye read, and is it right that his scars only show from his right side?",
     "Down-left/down-right/front: milky eye always on the same side now?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.380",
@@ -22,7 +56,8 @@
    "tag": "Animation: wolf pilot round 4 (draft)",
    "file": "v0.380-wp4-loop-oldscar.gif",
    "title": "Round 4: Old Scar walking a loop",
-   "note": "Same fix while he turns: the milky eye never jumps sides."
+   "note": "Same fix while he turns: the milky eye never jumps sides.",
+   "answered": true
   },
   {
    "version": "v0.380",
@@ -47,7 +82,8 @@
    "note": "Owner (Dec 13): his front legs were the wrong way round from the side (near front leg behind the far one) and the lunge reached out too far. Now, like the blight wolf and Old Scar, his near front leg stands in front of the far one and only takes a small step forward on the lunge, then plants.",
    "ask": [
     "Does the bite read like the blight wolf's now: just a step forward?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.380",
@@ -59,7 +95,8 @@
    "note": "Side walk with the near front leg in front of the far one (it was swapped), as the blight wolf and Old Scar.",
    "ask": [
     "Side walk: does it still look right with the legs swapped?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.380",
@@ -68,7 +105,8 @@
    "tag": "Animation: wolf pilot round 4 (draft)",
    "file": "v0.380-wp4b-compass-greyfang.gif",
    "title": "Round 4b: Greyfang compass",
-   "note": "Same leg order in the side views; other directions unchanged."
+   "note": "Same leg order in the side views; other directions unchanged.",
+   "answered": true
   },
   {
    "version": "v0.371",

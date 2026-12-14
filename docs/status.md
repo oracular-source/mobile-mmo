@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.381** (Dec 13, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.382** (Dec 13, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -14,12 +14,13 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
 | **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | **Feign Death per class shipped** (owner Dec 11): Necro Grave Shroud, Shadow Knight Blood Draw, Monk keeps true Feign, Paladin keeps Lay on Hands. Earlier: v0.357 B2; P4 Bard kite bot done, owner: **no Bard change** (Dirge falloff parked in backlog as far-future tuning). **Waiting on owner:** test the new feigns + B2, 2-player test, timed climb. **Next:** whatever the board sends (FB1 Fireball quicker cast, then MP1 what teammates can't see (Desk cards)). |
-| **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | **W4 wolf pilot round 4 (Dec 13):** owner approved the 3d side face; round 4 on the Art lane showcase: Old Scar's blind eye always his right (own left-facing drawings), Greyfang's lunge front foot forward. **Waiting on owner:** round 4 notes; then the wolves go in the game (Old Scar with his own left-facing frames). Drafts in `tools/dir_wolf3.py`, `tools/dir_greyfang3.py`. |
+| **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | **v0.382 wolves in 8 directions in the game** (W4 done). **Waiting on owner:** test on the phone; next pick (boar/rats/beetles same treatment, new spell icons, W2 facing). |
 | **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | **v0.373 idle motion in the game** (card 3) for 8 monsters: Old Gnawbone (bone out of his mouth everywhere), tunnel rat, Pale Rat, Ironshell, Bellringer, Drowned Prior, Skeleton King head pop, Weeping Bride. **Waiting on owner:** boar round 4 (sniffs the ground). **Next:** NM1 home-screen icon + Oren's Heart name, then pet spacing, crypt bats. |
 | **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | **Ambience in the game** (Dec 13, 2 helpers): sounds placed on the map (creek, fires, forge, trees, water), critters react with sounds, a dog by the smith, Ambience slider. **Waiting on owner:** phone run-through. **Then:** a cue for every monster/boss move. |
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Dec 7: board cleanup done** (166 KB → 70 KB: finished cards, stale known issues, old changelog to `docs/archive.md`; ideas from Known issues to `docs/backlog.md`; nothing deleted). Dec 6 calls are all in Code's **B2**. **Desk next:** progression plan (levels 1–50+, tanking/threat pass), then the Zone 1 polish audit, then the Bard call after P4. **Waiting on the owner:** wolf pilot questions (Art 1), Malrec 0f picks (Art 2), fire pass (Sound); playtest: 2-player test, soul check, timed climb, two-phone jump, borders walk, wizard's lines. |
 
 ## Last shipped (Nov 28–30)
+- v0.382 Art 1: wolves (blight wolf, Old Scar, Greyfang) run in 8 directions and bite side/front/back by where you are
 - v0.381 Sound: ambience in the game (placed sounds and zones, critter sounds, a dog by the smith, Ambience slider)
 - v0.379 Art 2: Drowned Prior's idle looks one way and back (one-eyed glance cut); boar idle round 4 draft (head down, sniffs the ground)
 - Art 1 Dec 13: round 4b: Greyfang's near front leg in front of the far one, small step on the lunge (no game change)
