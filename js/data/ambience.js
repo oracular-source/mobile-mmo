@@ -488,8 +488,7 @@ const AMBIENCE={
   // the campfire.
   crossroads:{bed:'wind_open',loops:[{bed:'bed_creek',at:'tile:~',range:7},{bed:'bed_fire',at:'obj:campfire',range:5}],spots:[
     {s:'amb_chirp',at:'tile:T',range:10,every:[6,14],pitch:[0.9,1.15],vol:[0.6,1],burst:[1,3],burstGap:[0.25,0.6]},
-    {s:'amb_tw_crackle',at:'obj:campfire',range:7,every:[4,8],vol:[0.6,1],pitch:[0.9,1.1]},
-    {s:'amb_leaves',at:'tile:T',range:8,every:[10,20],vol:[0.5,1],lively:1}]},
+    {s:'amb_tw_crackle',at:'obj:campfire',range:7,every:[4,8],vol:[0.6,1],pitch:[0.9,1.1]}]},
   // Wolfwood: wind in the firs; branches, twigs, a woodpecker, owls and a raven in the trees; the wolf howl from the den's
   // direction, far off; the hunters' campfire.
   wolfwood:{bed:'bed_ww_firs',loops:[{bed:'bed_fire',at:'obj:campfire',range:5}],spots:[
@@ -510,8 +509,7 @@ const AMBIENCE={
   // Cut (owner, Dec 13): ash-circle embers (it doesn't burn) and the cult chant (didn't read as a chant).
   chapel:{bed:'bed_ch_wind',loops:[{bed:'bed_brazier',at:'obj:book_pyre',range:4},{bed:'bed_pool',at:'tile:~',range:4,vol:0.8}],spots:[
     {s:'amb_ch_finch',at:'tile:T,F',range:10,every:[9,16],pitch:[0.9,1.12],vol:[0.6,1]},
-    {s:'amb_ch_bell',at:'obj:fallen_bell',range:14,every:[25,50],pitch:[0.97,1.03]},
-    {s:'amb_leaves',at:'tile:T,F',range:8,every:[12,22],vol:[0.5,1],lively:1}]},
+    {s:'amb_ch_bell',at:'obj:fallen_bell',range:14,every:[25,50],pitch:[0.97,1.03]}]},
   // Rat Tunnel: damp air; drips from the roof and into the puddles; earth trickling and clods falling close by; claws
   // skittering somewhere in the burrows.
   rat_tunnel:{bed:'bed_ug_damp',loops:[{bed:'bed_pool',at:'tile:~',range:5,vol:0.6}],spots:[
@@ -525,7 +523,6 @@ const AMBIENCE={
   crypt:{bed:'bed_ug_crypt',loops:[{bed:'bed_brazier',at:'obj:brazier',range:4}],spots:[
     {s:'amb_cy_drip',at:'room',range:8,every:[7,15],pitch:[0.92,1.1],vol:[0.6,1],burst:[1,2],burstGap:[0.8,1.8]},
     {s:'amb_cy_bones',at:'obj:bone_wall,coffin,sarcophagus,smashed_coffin,open_coffin',range:10,every:[25,50],pitch:[0.9,1.1]},
-    {s:'amb_cy_draught',at:'room',range:8,every:[20,40],pitch:[0.9,1.1],vol:[0.6,1]},
     {s:'amb_cy_grind',at:'obj:sarcophagus,coffin',range:9,every:[40,70],pitch:[0.9,1.05]},
     {s:'amb_cy_pebble',at:'room',range:8,every:[25,45],pitch:[0.9,1.15],lively:1}]},
   // Dungeon 1 floor 1: the vault hum; drips and lapping in the flooded chamber; the cage's chain; the braziers; a bell and
@@ -563,8 +560,9 @@ const AMB_CRITTER={
 // The game plays take C (owner, Dec 13): bed ×1.4, spots twice as often, the lively extras on.
 // Dec 13 night (owner, playing): the always-on beds (wind/hum "whooshing and whirring") were annoying and repetitive, so
 // they're off; scenery sounds play at the plain rate (not doubled): RuneScape-like flavour, not a wall of ambience.
-// Zones near water and fires stay.
-const AMB_GAME={bed:0,rate:1,lively:1};
+// Dec 13 22:47 (owner): the water/fire zones still read as the same whoosh fading in out of nowhere, so zones are off
+// too (loops:0) and the wind-like spots (leaf gusts, crypt draught) are cut: only small flavour sounds from things you see.
+const AMB_GAME={bed:0,rate:1,lively:1,loops:0};
 // Townsfolk sounds timed to their idle animation (owner: the anvil should ring when the smith's hammer lands; the banker's
 // coin flip). at = ms into the townsperson's idle loop (TOWNSFOLK seq), heard up to range tiles away.
 const AMB_FOLK={

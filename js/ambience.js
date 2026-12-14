@@ -71,7 +71,7 @@ function ambStart(key,take){ambStop();const A0=typeof AMBIENCE!=='undefined'&&AM
   const Tk=take?AMB_TAKES[take]:AMB_GAME,ctx=actx,t0=ctx.currentTime+0.05,vol=SFX_BASE*AMB_LEVEL,bus=ambBus(),
     map=take?null:(typeof curArea==='function'?curArea():null);
   const bed=A0.bed&&Tk.bed>0&&AMB_BEDS[A0.bed]?ambBedBuild(ctx,anoise,AMB_BEDS[A0.bed],bus,t0,vol*Tk.bed*(A0.bedVol||1)):null;
-  const loops=(A0.loops||[]).map(Z=>{const src=ambSources(map,Z.at);if(!AMB_BEDS[Z.bed]||(map&&!(src&&src.length)))return null;
+  const loops=(Tk.loops===0?[]:(A0.loops||[])).map(Z=>{const src=ambSources(map,Z.at);if(!AMB_BEDS[Z.bed]||(map&&!(src&&src.length)))return null;
     const pan=ctx.createStereoPanner?ctx.createStereoPanner():null,g=ctx.createGain();g.gain.value=take?0.35:0.0001;if(pan){g.connect(pan);pan.connect(bus)}else g.connect(bus);
     return {Z:Z,src:src,g:g,pan:pan,b:ambBedBuild(ctx,anoise,AMB_BEDS[Z.bed],g,t0,vol*(Z.vol||1),0.5)}}).filter(Boolean);
   ambNow={key:key,A0:A0,map:map,take:take,Tk:Tk,bed:bed,loops:loops,next:{},vol:vol*(A0.spotVol||1),t:0};
