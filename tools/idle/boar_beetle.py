@@ -2,7 +2,7 @@
 Body and feet stay planted; only the back bristles, an ear and the snout (boar) or the two feelers and the shell (beetle) move.
 Round 2 (owner): belly sag removed (read wrong), breath moved to the back; mandible click removed (pincers stay still).
 Round 3 (owner): boar back breath and sniff made subtler; boar saved as v0.367, the Ironshell clip is left as it was (v0.366).
-Run from tools/idle: python3 boar_beetle.py  -> docs/media/clips/v0.377-idle-boar.gif (round 4) and tools/idle/<key>.json"""
+Run from tools/idle: python3 boar_beetle.py  -> docs/media/clips/v0.382-idle-boar.gif (round 5) and tools/idle/<key>.json"""
 import json, os
 from clip import load_today, save_clip
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,19 +23,44 @@ def done(g):
 
 
 # ---------- Thornback boar ----------
-# Round 4 (owner, Dec 13): breath and snout twitch removed (didn't read); new idle = he lowers his head, snuffles the
-# ground by his front feet and lifts it again. The head (columns 22-27) moves as one block so the eye, snout and tusk
-# keep today's exact shape; only the neck in front of the shoulder is redrawn. Body, back, legs and feet never move.
-NECK = {  # (x, y, letter) drawn after the head is lowered by dy rows: outline from the shoulder down to the head's top
-    2: [(22, 5, 'k')],
-    3: [(22, 5, 'k'), (22, 6, 'd'), (23, 6, 'k'), (22, 7, 'd'), (23, 7, 'k'), (23, 8, 'd'), (21, 9, 'e')],
-    4: [(22, 5, 'k'), (22, 6, 'd'), (23, 6, 'k'), (22, 7, 'd'), (23, 7, 'k'), (22, 8, 'e'), (23, 8, 'd'), (24, 8, 'k'),
-        (23, 9, 'd'), (21, 9, 'e')],  # (21, 9): today's dark throat pixel is now mid-neck, so it takes the body colour
+# Round 5 (owner, Dec 13): round 4's level drop didn't read, so the head now TILTS nose-down like a rooting pig (as in
+# farm-animal "eat" sprites): the brow becomes the top of the head, the snout points at the ground in front of the front
+# hooves and the tusk runs down along the snout. Columns 19-27 are redrawn for the half-tilt and the down pose; the
+# body, back, bristles, legs and feet are today's picture and never move. Ear prick only while the head is up.
+HEAD = {  # rows 3-14, columns 19-27 ('.' = empty); legs in columns 19-21 rows 11-14 are copied from today unchanged
+    'half': [
+        "kk.......",
+        "ddkk.....",
+        "edddkk...",
+        "eeeddekk.",
+        "eeeefdeek",
+        "eeeeeeegk",
+        "eeeeeeehk",
+        "iiihhhhhk",
+        "jikikhkk.",
+        "ijkk.k...",
+        "cck......",
+        "kk.......",
+    ],
+    'down': [
+        "kk.......",
+        "ddkk.....",
+        "edddkk...",
+        "eeedddk..",
+        "eeeefddk.",  # eye sits a pixel behind the brow's front so the forehead reads
+        "eeeeeeek.",
+        "eeeeeeek.",
+        "iiieeehk.",
+        "jikkeehk.",
+        "ijk.kehhk",
+        "cck.kggk.",
+        "kk...kk..",
+    ],
 }
 
 
 def outline_gaps(g):
-    """Safety net: any empty pixel touching a coloured one becomes outline (no-op on today's picture)."""
+    """Safety net: any empty pixel touching a coloured one would be a hole in the outline."""
     H, W = len(g), len(g[0]); add = []
     for y in range(H):
         for x in range(W):
@@ -47,31 +72,35 @@ def outline_gaps(g):
     return add
 
 
-def boar_frame(base, dy=0, ear=False):
-    g = grid(base); old = grid(base)
-    if dy:
-        for y in range(4, 11):  # lift the head out (it sits in rows 4-10, columns 22-27)...
-            for x in range(22, 28):
-                g[y][x] = '.'
-        for y in range(4, 11):  # ...and set it back dy rows lower (dy 4 puts the tusk tip on the ground line)
-            for x in range(22, 28):
-                if old[y][x] != '.':
-                    g[y + dy][x] = old[y][x]
-        put(g, NECK[dy])
-    if ear:  # ear tip pricks up 1 px on top of the head (head up only)
+def boar_frame(base, head=None, poke=False, ear=False):
+    g = grid(base)
+    if head:
+        for i, r in enumerate(HEAD[head]):
+            for j, ch in enumerate(r):
+                g[3 + i][19 + j] = ch
+    if poke:  # snuffle: the snout (columns 23-27, below the eye) lifts 1 px off the dirt, tusk and all
+        old = [r[:] for r in g]
+        for y in range(9, 15):
+            for x in range(23, 28):
+                g[y - 1][x] = old[y][x]
+        for x in range(23, 28):
+            g[14][x] = '.'
+    if ear:  # ear tip pricks up 1 px on top of the head
         put(g, [(21, 3, 'k'), (21, 4, 'd')])
-    assert not outline_gaps(g), ('outline gap', dy)
+    gaps = outline_gaps(g)
+    assert not gaps, ('outline gap', head, poke, gaps)
     return done(g)
 
 
 def boar():
     rows, pal = load_today('boar')
     F = lambda **k: boar_frame(rows, **k)
-    seq = [  # head up ~1.8 s (one ear prick), down in 2 steps, 3 quick snuffles (head rocks 1 px), hold, up in 2 steps
+    seq = [  # head up ~1.8 s (one ear prick), half tilt, nose down, 3 snuffles, hold, half tilt, back up
         (F(), 900), (F(ear=True), 140), (F(), 800),
-        (F(dy=2), 120), (F(dy=4), 180),
-        (F(dy=3), 90), (F(dy=4), 110), (F(dy=3), 90), (F(dy=4), 110), (F(dy=3), 90), (F(dy=4), 500),
-        (F(dy=2), 130),
+        (F(head='half'), 130), (F(head='down'), 220),
+        (F(head='down', poke=True), 90), (F(head='down'), 120), (F(head='down', poke=True), 90), (F(head='down'), 120),
+        (F(head='down', poke=True), 90), (F(head='down'), 500),
+        (F(head='half'), 140),
     ]
     return seq, pal, rows
 
@@ -117,13 +146,13 @@ def beetle():
 
 def main(sheet=None):
     out = {}
-    for key, make in (('boar', boar),):  # round 4 redoes only the boar; the Ironshell (v0.366) is final for now
+    for key, make in (('boar', boar),):  # rounds 4-5 redo only the boar; the Ironshell (v0.366) is final for now
         seq, pal, rows = make()
         frames = [f for f, _ in seq]; ms = [m for _, m in seq]
         for f in frames:
             assert len(f) == len(rows) and all(len(r) == len(rows[0]) for r in f), key
         if key == 'boar':  # never overwrite an older round's clip
-            print(save_clip('v0.377-idle-' + key, frames, pal, ms, scale=4, today=rows, today_pal=pal))
+            print(save_clip('v0.382-idle-' + key, frames, pal, ms, scale=4, today=rows, today_pal=pal))
         json.dump({'frames': frames, 'ms': ms, 'pal': pal}, open(os.path.join(HERE, key + '.json'), 'w'), indent=1)
         out[key] = (frames, pal)
     return out

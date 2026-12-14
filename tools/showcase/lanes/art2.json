@@ -12,6 +12,19 @@
    "note": "Your notes: the seal on his chest is gone (robe colour, in every picture of him: standing, walking, attacking, casting), the lantern no longer swings and the hem drip is gone. He keeps the one look and back, the jaw sag and the weed drift. Left: before. Right: in the game. True speed, x4."
   },
   {
+   "version": "v0.383",
+   "date": "2026-12-13",
+   "lane": "art2",
+   "tag": "Draft: idle motion",
+   "file": "v0.382-idle-boar.gif",
+   "title": "Thornback boar idle, round 5: nose down in the dirt",
+   "note": "Your note: the head now tilts so the snout and tusk point down at the ground (one half-tilt on the way), snuffles three times, then comes back up. Body and legs stay put. Draft, not in the game yet. True speed, x4.",
+   "ask": [
+    "Does it read as nose in the dirt now? Good to go in?",
+    "One in-between frame on the way down: smooth enough, or does it snap?"
+   ]
+  },
+  {
    "version": "v0.379",
    "date": "2026-12-13",
    "lane": "art2",
