@@ -804,3 +804,6 @@ MOTHS.every=[0.8,1.4];MOTHS.vol=[0.6,1];
 AMB_BEDS.bed_orbhum.pulse={on:[2.6,3.4],off:[2.5,4],rise:1.2,fall:1.1};
 AMB_BEDS.bed_orbhum.layers.forEach(L=>L.vol*=0.5);
 MOTHS.vol=[0.3,0.5];
+// Owner (Dec 14 16:08): the orb hum sounds better coming and going, but its end cut off too quickly: a longer, curved
+// tail (fall 1.1 -> 2.4 s, trailing on into the gap), the swell a touch longer to fit it.
+AMB_BEDS.bed_orbhum.pulse={on:[3.6,4.4],off:[2.5,4],rise:1.2,fall:2.4};

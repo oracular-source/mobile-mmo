@@ -12824,7 +12824,7 @@
   "ask": [
    "A, B, C or D (or a mix)?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "file": "v0.455-snd-eye-b.mp4",
@@ -12916,5 +12916,29 @@
   "file": "v0.459-cistern-ambush.gif",
   "title": "The whole ambush with the new rises",
   "note": "Walk in, all six rise (you liked all six at once)."
+  },
+  {
+  "file": "v0.456-snd-eye-ac1.mp4",
+  "title": "Demon chant A+C mix 1: mutter into the choir",
+  "version": "v0.459",
+  "date": "2026-12-14",
+  "tag": "Sound: demon chant",
+  "lane": "sound",
+  "note": "Muttering swells as the eye rises, then the low choir lands as it comes fully out. Only the chant plays.",
+  "ask": [
+   "Mix 1 or mix 2? Loudness right?"
+  ],
+  "answered": null
+ },
+ {
+  "file": "v0.456-snd-eye-ac2.mp4",
+  "title": "Demon chant A+C mix 2: choir over the mutter",
+  "version": "v0.459",
+  "date": "2026-12-14",
+  "tag": "Sound: demon chant",
+  "lane": "sound",
+  "note": "Both together, the choir rising over the muttering; darker. Only the chant plays.",
+  "ask": null,
+  "answered": null
  }
 ]

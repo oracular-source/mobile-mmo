@@ -31,8 +31,48 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(max-width:600px){.pair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
+<div class="band" id="chant2">
+<p class="tag">Sound chat · demon chant, round 2 · Dec 14 evening</p>
+<p><b>Your notes (16:08), done:</b> orb hum fades out on a long curved tail now (it drops, then trails away slowly into the quiet, about 2.5 s instead of cutting off). The chant is now <b>A and C mixed</b>, shorter (about 2.3 s), a little quieter, and timed to the eye: it starts the moment the eye shows and the choir lands as the eye comes fully out.</p>
+<h1>A + C: chanting into something ominous</h1>
+<div class="clips">
+<figure class="clip"><video src="docs/media/clips/v0.456-snd-eye-ac1.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>Mix 1 · Mutter into the choir</b> the muttering voices swell up as the eye rises, then hand over to the low choir with the high glassy clash as it comes fully out.</figcaption></figure>
+<figure class="clip"><video src="docs/media/clips/v0.456-snd-eye-ac2.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>Mix 2 · Choir over the mutter</b> both together from the start, the choir rising over the muttering; darker, no high clash.</figcaption></figure>
+</div>
+<div class="board" id="chantbtn2"></div>
+<h2>Moths, steady like in the game</h2>
+<p>A lantern with moths buzzes the whole time you stand by it. Tap to start, then drag how far away you stand (silent past 3 tiles).</p>
+<div class="area"><button class="big" id="mothloop">Moths at a lantern<small>tap to start / stop</small></button>
+<p>Distance: <b id="mothd">1</b> tile(s) · volume <b id="mothv"></b></p><input type="range" id="moths" min="0" max="3" step="0.25" value="1" style="width:100%"></div>
+<div class="area"><button class="big" id="orb3">Orb hum, longer tail<small>tap to start / stop · 1 tile away</small></button></div>
+<div class="ask"><b>Questions</b><ol>
+<li>Chant: mix 1 or mix 2?</li>
+<li>Loudness: right now, or still too loud?</li>
+<li>Moths left running: quiet enough, or still too present?</li>
+<li>Orb hum tail: long enough now?</li>
+</ol></div>
+</div>
+<script>
+{const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const ready=async()=>{for(let i=0;i<100&&(typeof ambPlay!=='function'||typeof CHANT_TAKES==='undefined');i++)await wait(50);audioWake();for(let i=0;i<10&&actx.state!=='running';i++)await wait(50)};
+ const fall=(d,R)=>{const r=R.ref,inv=r/(r+R.roll*(Math.max(d,r)-r)),q=d/R.range;return d>=R.range?0:Math.min(inv,1-q*q)};
+ const rr=a=>a[0]+(a[1]-a[0])*Math.random();
+ const init=()=>{if(typeof CHANT_TAKES==='undefined'||typeof AMB_REACH==='undefined'||!CHANT_TAKES.chant_ac1)return setTimeout(init,100);
+  const box=document.getElementById('chantbtn2');
+  ['chant_ac1','chant_ac2'].forEach(k=>{AMB_SOUNDS[k]=CHANT_TAKES[k];const b=document.createElement('button');b.innerHTML=CHANT_LABEL[k][0]+'<small>sound only</small>';
+   b.onclick=async()=>{await ready();b.classList.add('on');ambPlay(actx,anoise,arev,ambBus(),k,actx.currentTime+0.02,SFX_BASE*0.8,0,0,1);setTimeout(()=>b.classList.remove('on'),2500)};box.appendChild(b)});
+  const R=AMB_REACH.whisper,ms=document.getElementById('moths'),md=document.getElementById('mothd'),mv=document.getElementById('mothv');
+  const upd=()=>{md.textContent=ms.value;mv.textContent=Math.round(fall(+ms.value,R)*100)+'%'};ms.oninput=upd;upd();
+  let mloop=0;document.getElementById('mothloop').onclick=async e=>{const b=e.currentTarget;await ready();
+   if(mloop){mloop=0;b.classList.remove('on');return}const my=mloop=Date.now();b.classList.add('on');
+   while(mloop===my){const d=+ms.value,k=fall(d,R);if(k>0.005)ambPlay(actx,anoise,arev,ambBus(),'crit_buzz',actx.currentTime+0.02,SFX_BASE*AMB_LEVEL*k*rr(MOTHS.vol),(Math.random()-0.5)*0.4,d/R.range,rr(MOTHS.pitch));await wait(rr(MOTHS.every)*1000)}};
+  let hum=null;document.getElementById('orb3').onclick=async e=>{const b=e.currentTarget;await ready();
+   if(hum){ambBedStop(hum,actx.currentTime);hum=null;b.classList.remove('on');return}
+   const g=actx.createGain();g.gain.value=fall(1,R);g.connect(ambBus());const t0=actx.currentTime+0.05;hum=ambBedBuild(actx,anoise,AMB_BEDS.bed_orbhum,g,t0,SFX_BASE*AMB_LEVEL,0.6);hum.pt=t0;ambBedDrift(hum,t0,t0+300);b.classList.add('on')}};
+ init()}
+</script>
 <div class="band" id="chant">
-<p class="tag">Sound chat · demon chant, round 1 + your orb and moth notes · Dec 14 evening</p>
+<p class="tag">Sound chat · demon chant, round 1 + your orb and moth notes · Dec 14 evening · answered 16:08 (A + C mixed)</p>
 <p><b>Your notes (15:52), done in the game:</b> splash locked in. The wizard's orb no longer hums non-stop: it swells up slowly, holds a moment, fades, then goes quiet for about 3 seconds, every time a little different, and it's half as loud again. Moths half as loud. Both stay on the whisper level (only heard right beside them).</p>
 <div class="board" id="orbmoth"><button class="big" id="orb2">Orb hum, new<small>tap to start / stop · as if you stand 1 tile away</small></button><button class="big" data-snd="crit_buzz" id="moth2">One moth buzz, new level<small>as if you stand 1 tile away</small></button></div>
 <h1>The demon's chant</h1>
@@ -94,7 +134,7 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 {const wait=ms=>new Promise(r=>setTimeout(r,ms));
  const ready=async()=>{for(let i=0;i<80&&(typeof ambPlay!=='function'||typeof AMB_REACH==='undefined');i++)await wait(50);audioWake();for(let i=0;i<10&&actx.state!=='running';i++)await wait(50)};
  const EX={whisper:['orb_twinkle','crit_buzz','coin_flip'],close:['amb_tw_crackle','spark_pop','splash_in'],near:['amb_chirp','crit_hoof','amb_ww_twig'],far:['amb_tw_anvil','dog_bark','amb_ww_owl'],distant:['amb_gy_bell']};
- const SAY={whisper:'right beside it only: the wizard\\'s orb, moths (a steady faint buzz), the banker\'s coin, crickets, the cave fish',close:'a few steps: drips, falling dirt, frogs, rabbits, the brook, splashes, campfires',
+ const SAY={whisper:'right beside it only: the wizard\'s orb, moths (a steady faint buzz), the banker\'s coin, crickets, the cave fish',close:'a few steps: drips, falling dirt, frogs, rabbits, the brook, splashes, campfires',
    near:'the screen around you: birds, hooves, crows, twigs, rattles, bats, whispers',far:'well past the screen edge: the anvil, the dog, snorts, owls, the fallen bell',distant:'across the area: the graveyard bell'};
  const fall=(d,R)=>{const r=R.ref,inv=r/(r+R.roll*(Math.max(d,r)-r)),q=d/R.range;return d>=R.range?0:Math.min(inv,1-q*q)};
  const box=document.getElementById('reachrows');

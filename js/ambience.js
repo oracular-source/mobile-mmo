@@ -39,7 +39,9 @@ function ambBedBuild(ctx,nb,bed,out,t0,vol,fadeIn){const bus=ctx.createGain();bu
   return {bus:bus,parts:parts,until:t0,pg:pg,P:bed.pulse,pt:pg?t0+ambRR(bed.pulse.off)*0.5:0}}
 function ambBedDrift(b,t0,t1){
   if(b.pg){const P=b.P,g=b.pg.gain;while(b.pt<t1){const on=ambRR(P.on),t=b.pt;
-    g.setValueAtTime(0.0001,t);g.linearRampToValueAtTime(1,t+P.rise);g.setValueAtTime(1,t+Math.max(P.rise,on-P.fall));g.linearRampToValueAtTime(0.0001,t+on);
+    // fade out on a curve (owner, Dec 14 16:08: it cut off too quickly): it drops fast at first, then trails away
+    // slowly into the quiet gap, like a ringing bowl, instead of a straight line to nothing.
+    g.setValueAtTime(0.0001,t);g.linearRampToValueAtTime(1,t+P.rise);g.setValueAtTime(1,t+Math.max(P.rise,on-P.fall));g.setTargetAtTime(0.0001,t+Math.max(P.rise,on-P.fall),P.fall/3);
     b.pt=t+on+ambRR(P.off)}}b.parts.forEach(P=>{const L=P.L;if(!L)return;
   if(L.gust)P.gv=ambDrift(P.g.gain,L.gust[0]*P.vol,L.gust[1]*P.vol,L.gust[2],t0,t1,P.gv);
   if(L.sweep&&P.sw)P.sv=ambDrift(P.sw.frequency,L.sweep[0],L.sweep[1],L.sweep[2],t0,t1,P.sv)});b.until=t1}

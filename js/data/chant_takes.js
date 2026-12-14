@@ -48,3 +48,33 @@ const CHANT_TAKES={
 };
 const CHANT_LABEL={chant_a:['A · Choir of the deep','a low wordless choir swelling with the eye'],chant_b:['B · Three-word chant','three sung notes stepping down, then the demon answers'],
   chant_c:['C · Whispered rite','many voices muttering over a growling drone'],chant_d:['D · Wail into the deep','a high cry sliding down into the low choir']};
+
+// Round 2 (owner, Dec 14 16:08): "A and C, kind of the chanting into this ominous thing", not too long overall, a little
+// quieter (evened to ~-32 LUFS, was -30), and timed to the eye: the muttering starts as the eye begins to rise and the
+// choir lands as it comes fully out (~2 s rise).
+Object.assign(CHANT_TAKES,{
+  // AC1 · Mutter into the choir: the muttering voices swell in, then hand over to the low choir (the growl rides under
+  // both, the glassy clash on top as the choir lands just as the eye is fully out). ~2.4 s.
+  chant_ac1:{vol:0.66,rev:0.3,echo:[0.29,0.25,0.16],layers:[
+    {wave:'noise',bp:700,q:6,dur:0.9,att:0.35,vol:0.22,trem:[3.6,0.9]},
+    {wave:'noise',bp:1150,q:7,dur:0.9,att:0.35,vol:0.16,trem:[4.3,0.9]},
+    {wave:'noise',bp:450,q:6,dur:0.85,att:0.4,vol:0.18,trem:[2.9,0.85]},
+    {wave:'sawtooth',f0:55,f1:49,drop:2.2,dur:1.9,att:0.6,vol:0.32,bp:420,q:3,drive:2,trem:[7,0.3]},
+    {wave:'sawtooth',f0:73.4,dur:1.6,att:0.5,vol:0.42,bp:700,q:4,vib:[4.6,10],at:0.55},
+    {wave:'sawtooth',f0:73.4,detune:14,dur:1.6,att:0.55,vol:0.28,bp:1150,q:5,vib:[5.1,12],at:0.55},
+    {wave:'sawtooth',f0:110,detune:-9,dur:1.5,att:0.5,vol:0.3,bp:720,q:4,vib:[5.3,10],at:0.6},
+    {wave:'sawtooth',f0:146.8,detune:7,dur:1.4,att:0.45,vol:0.22,bp:760,q:4,vib:[4.9,9],at:0.65},
+    {wave:'sine',f0:1174.7,dur:1.3,att:0.6,vol:0.03,at:0.7},
+    {wave:'sine',f0:1661.2,detune:9,dur:1.2,att:0.7,vol:0.022,at:0.7}]},
+  // AC2 · Choir over the mutter: both at once, the muttering underneath the whole time and the choir rising over it,
+  // a bit shorter and darker (no high clash). ~2.6 s.
+  chant_ac2:{vol:0.60,rev:0.3,echo:[0.27,0.22,0.15],layers:[
+    {wave:'noise',bp:700,q:6,dur:2.0,att:0.4,vol:0.17,trem:[3.6,0.9]},
+    {wave:'noise',bp:1150,q:7,dur:1.9,att:0.45,vol:0.12,trem:[4.3,0.9]},
+    {wave:'noise',bp:450,q:6,dur:1.9,att:0.5,vol:0.14,trem:[2.9,0.85]},
+    {wave:'sawtooth',f0:55,f1:49,drop:2.4,dur:2.1,att:1.0,vol:0.3,bp:420,q:3,drive:2,trem:[7,0.3]},
+    {wave:'sawtooth',f0:73.4,dur:1.7,att:0.85,vol:0.4,bp:700,q:4,vib:[4.6,10],at:0.2},
+    {wave:'sawtooth',f0:73.4,detune:14,dur:1.7,att:0.9,vol:0.26,bp:1150,q:5,vib:[5.1,12],at:0.2},
+    {wave:'sawtooth',f0:103.8,detune:-8,dur:1.6,att:0.85,vol:0.28,bp:720,q:4,vib:[5.3,10],at:0.25}]},
+});
+Object.assign(CHANT_LABEL,{chant_ac1:['A+C 1 · Mutter into the choir','the muttering swells, then the low choir takes over'],chant_ac2:['A+C 2 · Choir over the mutter','both together, the choir rising over the muttering']});
