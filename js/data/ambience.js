@@ -506,6 +506,9 @@ Object.assign(AMB_SOUNDS,{
 // first play, lively: 1 = only in take C (always on in the game)}]. The door, the well chain, the random crow, the
 // graveyard gate and the horse/dog spot sounds were cut;
 // Dec 13 round 2 cut: the signpost creak (sounded like an animal), the branch groan, soil shifting, ash-circle embers (owner: only what you can see; critters now make their own).
+// Dec 14 (owner): every moth buzzes, faintly; cult whispers come from a real cultist near you, not from the air.
+const MOTHS={s:'crit_buzz',at:'crit:moth',range:4,every:[2,5],pitch:[0.9,1.15],vol:[0.25,0.5]};
+const WHISPER={s:'amb_d2_whisper',at:'mob:zealot,ashcaller,chanter,acolyte,mender,deacon,summoner',nearest:1,range:8,every:[25,50],pitch:[0.9,1.1],vol:[0.6,1]};
 const AMBIENCE={
   // Dec 13 23:05 (owner): every sound comes from something on screen, louder the closer you are; fires and water sound
   // steadily as you walk up (the hums are gone, so their small sounds play often); at most ONE sound per area from off
@@ -513,65 +516,70 @@ const AMBIENCE={
   // Town 1: the campfire crackles all the time, louder as you walk up; birds in the trees.
   town1:{bed:'wind_open',bedVol:0.7,loops:[{bed:'bed_fire',at:'obj:campfire',range:6}],spots:[
     {s:'amb_tw_crackle',at:'obj:campfire',range:8,every:[0.35,1],vol:[0.35,0.9],pitch:[0.9,1.15]},
-    {s:'amb_chirp',at:'tile:T',range:10,every:[8,16],pitch:[0.9,1.15],vol:[0.6,1],burst:[1,3],burstGap:[0.25,0.6]}]},
+    {s:'amb_chirp',at:'tile:T',range:10,every:[8,16],pitch:[0.9,1.15],vol:[0.6,1],burst:[1,3],burstGap:[0.25,0.6]},
+    MOTHS]},
   // Crossroads: the creek babbles as you walk up to it; the campfire crackles; birds and a woodpecker in the trees.
   crossroads:{bed:'wind_open',loops:[{bed:'bed_creek',at:'tile:~',range:7},{bed:'bed_fire',at:'obj:campfire',range:5}],spots:[
     {s:'amb_chirp',at:'tile:T',range:10,every:[6,14],pitch:[0.9,1.15],vol:[0.6,1],burst:[1,3],burstGap:[0.25,0.6]},
     {s:'amb_tw_crackle',at:'obj:campfire',range:8,every:[0.35,1],vol:[0.35,0.9],pitch:[0.9,1.15]},
     {s:'amb_brook',at:'tile:~',range:7,every:[0.35,0.9],pitch:[0.8,1.3],vol:[0.4,1]},
-    {s:'crit_buzz',at:'crit:moth',range:4,every:[2,5],pitch:[0.9,1.15],vol:[0.5,1]},
-    {s:'amb_ww_peck',at:'tile:T',range:12,every:[30,60],pitch:[0.95,1.05]}]},
+    MOTHS]}, // woodpecker cut (owner, Dec 14)
   // Wolfwood: owls, twigs, a woodpecker and a raven in the trees you can see; the campfire crackles; the wolf howl is
   // the one sound from off screen.
   wolfwood:{bed:'bed_ww_firs',loops:[{bed:'bed_fire',at:'obj:campfire',range:5}],spots:[
-    {s:'amb_ww_owl',at:'tile:F,T',range:14,every:[12,25],pitch:[0.94,1.06]},
+    // Dec 14 (owner): the owl only hoots where the owl is (its critter), no woodpecker or raven; birds tweet from the trees
+    // (you don't need to see them); twigs snap and leaves rustle in the trees (the wolf eyes that didn't read are gone).
     {s:'amb_ww_howl',at:'far',every:[45,80],pitch:[0.95,1.05],first:15},
+    {s:'amb_chirp',at:'tile:F,T',range:10,every:[10,20],pitch:[0.85,1.05],vol:[0.4,0.8],burst:[1,3],burstGap:[0.25,0.6]},
     {s:'amb_ww_twig',at:'tile:F,T',range:9,every:[18,40],pitch:[0.9,1.15]},
-    {s:'amb_ww_peck',at:'tile:F,T',range:16,every:[25,50],pitch:[0.95,1.05]},
+    {s:'tree_rustle',at:'tile:F,T',range:9,every:[8,18],pitch:[0.85,1.15],vol:[0.5,1]},
     {s:'amb_tw_crackle',at:'obj:campfire',range:8,every:[0.35,1],vol:[0.35,0.9],pitch:[0.9,1.15]},
-    {s:'amb_ww_raven',at:'tile:F,T,t',range:14,every:[25,45],pitch:[0.92,1.05]}]},
+    MOTHS]},
   // Sunken Graveyard: the pool drips and laps steadily as you get close; a raven in the dead oak; the bell tower's toll is
   // the one sound allowed from off screen (offscreen:1).
   graveyard:{bed:'bed_gy_wind',loops:[{bed:'bed_pool',at:'tile:~',range:6}],spots:[
     {s:'crit_cricket',at:'tile:~',range:7,every:[1.5,4],pitch:[0.95,1.08],vol:[0.5,1],burst:[2,4],burstGap:[0.3,0.45]},
     {s:'amb_gy_lap',at:'tile:~',range:7,every:[2,5],pitch:[0.9,1.1],vol:[0.6,1]},
     {s:'amb_gy_raven',at:'obj:dead_oak tile:t',range:14,every:[20,40],pitch:[0.92,1.06],burst:[1,2],burstGap:[0.5,0.9]},
-    {s:'amb_gy_bell',at:'obj:bell_tower',range:45,offscreen:1,ref:4,roll:0.9,every:[45,80],pitch:[0.98,1.02],first:10,burst:[1,2],burstGap:[3.5,4.5]}]},
+    {s:'amb_gy_bell',at:'obj:bell_tower',range:45,offscreen:1,ref:4,roll:0.9,every:[45,80],pitch:[0.98,1.02],first:10,burst:[1,2],burstGap:[3.5,4.5]},
+    MOTHS]},
   // Ruined Chapel: the book pyre crackles; the pond laps; birds in the trees; the fallen bell. Fish make their own splash.
   chapel:{bed:'bed_ch_wind',loops:[{bed:'bed_brazier',at:'obj:book_pyre',range:4},{bed:'bed_pool',at:'tile:~',range:4,vol:0.8}],spots:[
     {s:'amb_ch_finch',at:'tile:T,F',range:10,every:[9,16],pitch:[0.9,1.12],vol:[0.6,1]},
-    {s:'amb_ch_bell',at:'obj:fallen_bell',range:14,every:[25,50],pitch:[0.97,1.03]},
+    {s:'amb_ch_bell',at:'obj:fallen_bell',range:12,every:[35,70],pitch:[0.97,1.03]}, // a faint ghostly hum (owner, Dec 14)
     {s:'amb_tw_crackle',at:'obj:book_pyre',range:6,every:[0.5,1.3],vol:[0.25,0.6],pitch:[1,1.25]},
-    {s:'amb_gy_lap',at:'tile:~',range:5,every:[3,7],pitch:[1,1.2],vol:[0.4,0.8]}]},
+    {s:'amb_gy_lap',at:'tile:~',range:5,every:[3,7],pitch:[1,1.2],vol:[0.4,0.8]},
+    MOTHS]},
   // Rat Tunnel: drips, trickling earth, claws and clods close by; one tiny squeak from somewhere in the burrows.
   rat_tunnel:{bed:'bed_ug_damp',loops:[{bed:'bed_pool',at:'tile:~',range:5,vol:0.6}],spots:[
-    {s:'amb_rt_drip',at:'room',range:8,every:[3,8],pitch:[0.9,1.12],vol:[0.6,1],burst:[1,2],burstGap:[0.7,1.6]},
-    {s:'amb_rt_trickle',at:'room',range:8,every:[16,32],pitch:[0.9,1.1],vol:[0.6,1]},
-    {s:'amb_rt_scurry',at:'room',range:10,every:[20,45],pitch:[0.9,1.1]},
-    {s:'amb_rt_clod',at:'room',range:8,every:[30,60],pitch:[0.9,1.1]},
+    // Dec 14 (owner): drips play as each drop you see lands, trickles and clods as dirt you see falls (js/world.js,
+    // AMB_CRITTER drip_earth / dirt_*); claws skitter from a real rat near you.
+    {s:'amb_rt_scurry',at:'mob:trat,brat,palerat,gnaw',nearest:1,range:9,every:[12,28],pitch:[0.9,1.1]},
     {s:'amb_rt_squeak',at:'far',every:[25,50],pitch:[0.9,1.15]}]},
   // Crypt (owner liked it): drips; bones rattle from the skeleton nearest you (mob:); bone bats chitter as they flit;
   // stone grinding on the sarcophagi; the braziers crackle.
   crypt:{bed:'bed_ug_crypt',loops:[{bed:'bed_brazier',at:'obj:brazier',range:4}],spots:[
-    {s:'amb_cy_drip',at:'room',range:8,every:[5,12],pitch:[0.92,1.1],vol:[0.6,1],burst:[1,2],burstGap:[0.8,1.8]},
+    // drips cut (owner, Dec 14: there's no water in the crypt)
     {s:'amb_cy_bones',at:'mob:cskel,boss1',nearest:1,range:9,every:[6,14],pitch:[0.9,1.1]},
     {s:'crit_bat',at:'mob:kbat',nearest:1,range:8,every:[1.5,3.5],pitch:[0.9,1.15],vol:[0.5,1]},
     {s:'amb_tw_crackle',at:'obj:brazier',range:5,every:[0.6,1.5],vol:[0.25,0.5],pitch:[1.05,1.3]},
-    {s:'amb_cy_pebble',at:'room',range:8,every:[25,45],pitch:[0.9,1.15]}]},
+    {s:'amb_cy_pebble',at:'room',range:8,every:[25,45],pitch:[0.9,1.15]},
+    MOTHS]},
   // Dungeon 1 floor 1: drips; the flooded chamber laps as you get close; braziers crackle; the muffled bell is the one
   // sound from off screen (the far chant was cut: only one).
   dungeon1:{bed:'bed_ug_vault',loops:[{bed:'bed_brazier',at:'obj:brazier',range:4},{bed:'bed_pool',at:'tile:z',range:6}],spots:[
-    {s:'amb_d1_drip',at:'room',range:8,every:[4,10],pitch:[0.9,1.12],vol:[0.6,1],burst:[1,2],burstGap:[0.9,2]},
+    // drips play as each drop you see lands in the flood (owner, Dec 14; js/world.js, AMB_CRITTER drip_vault)
     {s:'amb_d1_lap',at:'tile:z',range:7,every:[3,7],pitch:[0.9,1.1],vol:[0.6,1]},
     {s:'amb_tw_crackle',at:'obj:brazier',range:5,every:[0.6,1.5],vol:[0.25,0.5],pitch:[1.05,1.3]},
-    {s:'amb_d1_bell',at:'far',every:[45,80],pitch:[0.98,1.02],first:10}]},
+    {s:'amb_d1_bell',at:'far',every:[45,80],pitch:[0.98,1.02],first:10},
+    WHISPER,MOTHS]},
   // Dungeon 1 floor 2: metal cooling at the bell mold; the ember pit and braziers crackle and hiss steadily; whispers
   // close by; the ritual swell is the one sound from off screen.
   dungeon1_f2:{bed:'bed_ug_forge',loops:[{bed:'bed_fire',at:'tile:K',range:5,vol:0.8},{bed:'bed_brazier',at:'obj:brazier',range:4}],spots:[
     {s:'amb_d2_tick',at:'obj:bell_mold',range:6,every:[12,24],pitch:[0.85,1.15],vol:[0.5,1],burst:[1,3],burstGap:[0.4,1.5]},
     {s:'amb_d2_ember',at:'tile:K obj:brazier',range:7,every:[1,3],pitch:[0.9,1.1],vol:[0.5,1]},
     {s:'amb_d2_hiss',at:'tile:K',range:8,every:[25,45],pitch:[0.9,1.1]},
-    {s:'amb_d2_whisper',at:'room',range:8,every:[30,55],pitch:[0.9,1.1]},
+    WHISPER,MOTHS,
     {s:'amb_d2_swell',at:'far',every:[40,70],pitch:[1,1],first:10}]},
 };
 // Dec 13 23:27: crossroads water = brook bubbles; graveyard pond drips out, crickets in; crypt stone grind cut; the
@@ -584,7 +592,16 @@ const AMB_CRITTER={
   frog_plop:{s:['crit_plop'],range:9,pitch:[0.85,1.15],vol:[0.6,1]}, // the frog lands in the water (owner, Dec 13 23:27)
   frog:{s:['crit_frog'],range:9,max:2,win:1,pitch:[0.9,1.12],vol:[0.6,1]},
   rabbit:{s:['crit_rustle','amb_ww_twig'],at:[0,0.08],p:[1,0.5],range:10,pitch:[0.9,1.1]},
-  deer:{s:['crit_deer'],range:12,pitch:[0.95,1.05]},
+  deer:{s:['crit_deer_go'],range:12,pitch:[0.95,1.05]}, // leaves as she bolts; each bound lands its own hoof (deer_hoof)
+  deer_hoof:{s:['crit_hoof'],range:12,max:8,win:1,vol:[0.6,1],pitch:[0.9,1.1]},
+  horse_clop:{s:['crit_clop'],range:10,max:8,win:1,vol:[0.5,0.9],pitch:[0.9,1.1]}, // a hoof down on the walk's frames
+  drip_earth:{s:['amb_rt_drip'],range:9,max:3,vol:[0.6,1],pitch:[0.9,1.12]},   // a drop you saw fall lands (Rat Tunnel)
+  drip_vault:{s:['amb_d1_drip'],range:10,max:3,vol:[0.6,1],pitch:[0.9,1.12]},  // ... into Dungeon 1's flood
+  dirt_trickle:{s:['amb_rt_trickle'],range:9,vol:[0.6,1],pitch:[0.9,1.1]},     // dirt you saw falling off the wall lands
+  dirt_clod:{s:['amb_rt_clod'],range:9,pitch:[0.9,1.1]},
+  spark:{s:['spark_pop'],range:8,max:4,win:1,vol:[0.6,1],pitch:[0.9,1.15]},     // a campfire throws up sparks
+  fish_swirl:{s:['fish_swirl'],range:7,max:2,pitch:[0.9,1.1]},                  // a cave fish darts
+  splash:{s:['splash_in'],range:12,max:4,win:0.6,vol:[0.7,1],pitch:[0.9,1.1]},  // anyone stepping into water
   owl:{s:['amb_ww_owl'],range:16,pitch:[0.95,1.05]},
   horse:{s:['amb_tw_horse'],range:12,pitch:[0.88,1.12]},
   rabbit_hop:{s:['crit_rustle'],range:8,max:6,win:1,vol:[0.3,0.5],pitch:[1.05,1.3]}, // each hop as it darts off (owner, Dec 13)
@@ -604,6 +621,8 @@ const AMB_GAME={bed:0,rate:1,lively:1,loops:0};
 const AMB_FOLK={
   smith:[{at:1150,s:'amb_tw_anvil',range:14,vol:0.8},{at:1910,s:'amb_tw_anvil',range:14,vol:0.8}],
   bank:[{at:1080,s:'coin_flip',range:8},{at:1800,s:'coin_catch',range:8}],
+  // the wizard's orb sends a spark up (owner, Dec 14: really faint); p = chance it plays on a loop, so it isn't a metronome
+  wizard:[{at:0,s:'orb_twinkle',range:6,p:0.35}],
 };
 
 // Button names on the Sound showcase.
@@ -616,3 +635,68 @@ const AMB_LABEL={amb_chirp:'songbird',amb_crow:'crow',amb_creak:'signpost creak'
   amb_cy_drip:'stone drip',coin_flip:'coin flip',coin_catch:'coin catch',amb_cy_bones:'bones settling',amb_cy_draught:'cold draught',amb_cy_grind:'stone grind',amb_cy_pebble:'pebble bouncing',
   amb_d1_drip:'drip into water',amb_d1_lap:'water lapping',amb_d1_chain:'chain stirring',amb_d1_bell:'far muffled bell',amb_d1_chant:'far chant',
   amb_d2_tick:'metal cooling',amb_d2_ember:'ember pit',amb_d2_hiss:'pit hiss',amb_d2_hammer:'far hammer',amb_d2_whisper:'airy whispers',amb_d2_swell:'ritual swell'};
+
+// Sound love pass 1 (owner, Dec 14): sounds play when the thing you see happens, from where it happens, never on a
+// timer of their own (a drop landing, a deer's hoof coming down, a spark leaping off the fire). Levels kept with the
+// rest of the ambience (about -52 to -46 LUFS beside the source); the wizard's orb and the moths well under that.
+Object.assign(AMB_SOUNDS,{
+  // one hoof landing as a deer bounds: a short falling knock on earth with a little dirt (one bound of the old three)
+  crit_hoof:{vol:0.1,rev:0.05,layers:[
+    {wave:'sine',f0:540,f1:286,drop:0.05,dur:0.08,att:0.004,vol:0.5},
+    {wave:'noise',hp:300,lp:1200,dur:0.05,att:0.003,vol:0.3}]},
+  // the deer bolting: just the leaves she brushes through (her hooves are crit_hoof, one per bound)
+  crit_deer_go:{vol:0.107,rev:0.05,layers:[
+    {wave:'noise',bp:1700,q:0.7,dur:0.5,att:0.12,vol:0.12,trem:[20,0.6]}]},
+  // a horse's hoof set down on packed dirt at a walk: a soft low knock and a dull scuff, lighter than the deer's bound
+  crit_clop:{vol:0.11,rev:0.05,layers:[
+    {wave:'sine',f0:430,f1:240,drop:0.04,dur:0.06,att:0.003,vol:0.45},
+    {wave:'impulse',fix:0.31,hit:0.002,lp:1400,modes:[[620,7,0.03,0.35],[980,8,0.02,0.15]]},
+    {wave:'noise',hp:250,lp:1000,dur:0.04,att:0.004,vol:0.2,at:0.01}]},
+  // a big sap pop off the campfire as sparks leap up: one sharp crack with a small woody knock, two tiny ticks after
+  spark_pop:{vol:0.55,rev:0.05,layers:[
+    {wave:'impulse',hit:0.003,att:0.0005,bp:2132,q:0.9,vol:0.9},
+    {wave:'impulse',fix:0.31,hit:0.002,lp:1600,modes:[[460,6,0.03,0.4],[820,7,0.02,0.2]]},
+    {wave:'impulse',hit:0.0012,att:0.0005,bp:3100,q:0.9,vol:0.2,at:0.06},
+    {wave:'impulse',hit:0.0012,att:0.0005,bp:2600,q:0.9,vol:0.14,at:0.13}]},
+  // stepping into water: a short wet slap of noise falling in pitch, a little spray on top, two droplets falling back
+  splash_in:{vol:0.32,rev:0.08,layers:[
+    {wave:'noise',bp:1300,bp1:650,fdur:0.18,q:0.8,att:0.005,dur:0.18,vol:0.55},
+    {wave:'noise',hp:2600,dur:0.06,att:0.003,vol:0.18},
+    {wave:'sine',f0:1300,f1:1700,drop:0.02,dur:0.02,att:0.002,vol:0.12,at:0.13},
+    {wave:'sine',f0:1100,f1:1500,drop:0.02,dur:0.02,att:0.002,vol:0.08,at:0.22}]},
+  // a frog landing in the water (owner, Dec 14: a little splash, not a bloop): a tiny wet slap and one droplet
+  crit_plop:{vol:0.2,rev:0.08,layers:[
+    {wave:'noise',bp:1600,bp1:900,fdur:0.1,q:0.9,att:0.003,dur:0.1,vol:0.5},
+    {wave:'sine',f0:1400,f1:1800,drop:0.02,dur:0.02,att:0.002,vol:0.14,at:0.07}]},
+  // a cave fish darting: a small quick swirl of water, low and soft
+  fish_swirl:{vol:0.1,rev:0.06,layers:[
+    {wave:'noise',bp:620,bp1:400,fdur:0.25,q:1.5,att:0.05,dur:0.25,vol:0.4,trem:[14,0.5]}]},
+  // leaves stirring in a tree: a soft airy rustle that rises and falls (Wolfwood, owner Dec 14)
+  tree_rustle:{vol:0.05,rev:0.04,layers:[
+    {wave:'noise',bp:1800,bp1:1300,fdur:0.7,q:0.7,att:0.2,dur:0.6,vol:0.5,trem:[17,0.6]}]},
+  // the wizard's orb sends up a spark: a really faint glassy twinkle, two high notes shimmering (owner: really quiet)
+  orb_twinkle:{vol:0.022,rev:0.15,layers:[
+    {wave:'sine',f0:2640,dur:0.22,att:0.01,vol:0.5,vib:[9,15]},
+    {wave:'sine',f0:3960,dur:0.16,att:0.01,vol:0.3,at:0.05,vib:[11,15]}]},
+  // the Skeleton King lifts his head off: a dry bony knock as the skull leaves the neck, a hollow little "tok" after
+  king_pop:{vol:0.42,rev:0.08,layers:[
+    {wave:'impulse',fix:0.31,hit:0.002,lp:2400,modes:[[880,10,0.04,0.45],[1480,12,0.03,0.25]]},
+    {wave:'sine',f0:340,f1:520,drop:0.04,dur:0.05,att:0.004,vol:0.25,at:0.02}]},
+  // ... and sets it back: two quick bony clacks, skull on neck bone
+  king_seat:{vol:0.45,rev:0.08,layers:[
+    {wave:'impulse',fix:0.31,hit:0.002,lp:2200,modes:[[720,10,0.05,0.5],[1250,12,0.04,0.3]]},
+    {wave:'impulse',fix:0.31,hit:0.002,lp:2200,at:0.045,p:1.08,modes:[[720,10,0.04,0.3],[1250,12,0.03,0.18]]}]},
+  // the chapel's fallen bell (owner, Dec 14: faint and ghostly, a nod to the Bellringer): nothing strikes it; the bell's
+  // own low notes swell up out of nowhere, beating slowly against each other, and fade off into a long echo
+  amb_ch_bell:{vol:0.07,rev:0.45,echo:[0.37,0.35,0.3],layers:[
+    {wave:'sine',f0:165,dur:1.6,att:0.45,vol:0.35,vib:[0.7,4]},
+    {wave:'sine',f0:327,dur:1.5,att:0.4,vol:0.4},
+    {wave:'sine',f0:331,dur:1.5,att:0.4,vol:0.35},
+    {wave:'sine',f0:392,dur:1.2,att:0.5,vol:0.22,trem:[3,0.5]},
+    {wave:'sine',f0:655,dur:0.9,att:0.5,vol:0.08}]},
+});
+Object.assign(AMB_LABEL,{crit_hoof:'deer hoof',crit_clop:'horse hoof',spark_pop:'campfire spark',splash_in:'stepping into water',
+  crit_plop:'frog splash',fish_swirl:'cave fish',tree_rustle:'leaves rustling',orb_twinkle:"wizard's orb",king_pop:'King lifts his head',king_seat:'King sets it back'});
+// Monster idle moments (by picture, s into the idle loop; js/data/mob_idle.js ms): the King's skull leaves his neck at
+// 2.53 s (after the 2.4 s rest and the 0.13 s grip) and is back on at 3.39 s.
+const AMB_IDLE={boss1:[{at:2.53,s:'king_pop',range:12},{at:3.39,s:'king_seat',range:12}]};

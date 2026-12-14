@@ -4,6 +4,10 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Sound: drips in the Rat Tunnel (Old Gnawbone\'s den too) and in Dungeon 1\'s flood now play right as each drop you see lands; Dungeon 1\'s flood now has drops and ripples too.',
+    'Sound: campfires throw up sparks with a loud crackle, you splash when you step into water, deer hooves land on each bound, the wizard\'s horses clop as they walk, frogs splash in, and the Skeleton King\'s head clacks as he pulls it off.',
+    'Rat Tunnel: dirt now crumbles off the walls now and then, and the rats\' claws skitter from the rats themselves. Moths buzz softly everywhere, and the cult whispers come from the cultists.',
+    'Wolfwood: the watching wolf eyes are gone; birds sing and leaves rustle in the trees. The owl only hoots where you can find it, and the woodpecker, raven and crypt drips are gone. The chapel\'s fallen bell hums faintly like a ghost.',
     'The thornback boar, every rat (grave, tunnel, crypt, the big tunnel rat, the Pale Rat), Old Gnawbone, the mire beetle and Ironshell now walk in 8 directions and turn to bite you from the side, front or back, like the wolves.',
     'Old Scar\'s clamp-and-shake bite now faces you whichever side you stand on, and the wolves\' teeth look like fangs from the side.',
     'For now the boar, the big rats, Old Gnawbone and Ironshell stand still when idle (their idle moves are being redrawn on the new art).',

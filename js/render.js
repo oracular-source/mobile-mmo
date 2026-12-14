@@ -108,6 +108,7 @@ const MOB_IDLE_IMG={};if(typeof MOB_IDLE!=='undefined')Object.keys(MOB_IDLE).for
   if(!idleMatches(k,f[0])){console.warn('idle loop skipped (picture changed):',k);return}
   MOB_IDLE_IMG[k]={f,end:D.ms.map(ms=>(t+=ms/1000)),len:D.ms.reduce((a,b)=>a+b,0)/1000}});
 function mobIdleFrame(m){const I=MOB_IDLE_IMG[m.def.img];if(!I)return null;const ph=((m.hx||0)*0.37+(m.hy||0)*0.61)%I.len,t=(time+ph)%I.len;
+  if(typeof ambIdle==='function')ambIdle(m,t); // its sound on the frame it happens (the King's head pop, Dec 14)
   for(let i=0;i<I.end.length;i++)if(t<I.end[i])return I.f[i];return I.f[0]}
 const MOB_NS_ON=!/[?&]mobns=0\b/.test(location.search),NS_IMG={};
 if(MOB_NS_ON&&typeof MOB_NS!=='undefined')Object.keys(MOB_NS).forEach(k=>{const D=MOB_NS[k],pal=Object.assign({},PAL,D.pal);
@@ -1062,7 +1063,7 @@ function render(){
       const dep=tx>=0&&ty>=0&&tx<SA.w&&ty<SA.h&&SA.slow[ty*SA.w+tx]?wadeDepth(e.x,e.y):0;
       // v0.123 (owner): the wading look starts only once you're really in the water and gets deeper as you go in; a splash
       // when you step in, and a ring of ripples spreading from your legs while you're in it.
-      if(dep>0&&!e._wd)e._spl=time;e._wd=dep;
+      if(dep>0&&!e._wd){e._spl=time;if(typeof ambCritter==='function')ambCritter('splash',e.x,e.y)}e._wd=dep; // and you hear it (owner, Dec 14)
       if(dep>0){const x=Math.round(e.x),y=Math.round(e.y),fl=SA.rows[ty][tx]==='z',w=e===player?16:Math.min(26,Math.max(12,Math.round(((IMG[e.img]||{}).w||14)*0.9))),ph=Math.floor(time*5+x)%4,hh=2+Math.round(3*dep);
         lx.fillStyle=fl?AP.flood[1]:AP.water;lx.fillRect(x-w/2,y+2-hh,w,hh);lx.fillStyle=fl?AP.floodHi:AP.waterHi;lx.fillRect(x-w/2-1+ph%2,y+2-hh,w+2,1);
         lx.fillStyle=AP.glint;lx.globalAlpha=0.5;lx.fillRect(x-w/2-2-ph,y-1,2,1);lx.fillRect(x+w/2+ph,y-1,2,1);

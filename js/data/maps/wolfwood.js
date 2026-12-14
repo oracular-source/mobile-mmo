@@ -96,7 +96,7 @@ obj game_rack 51 27
 obj chop_block 50 23
 obj toadstools 10 26
 # Life: crows on the dead giant's branches and one at the deer bones, an owl on the giant, moths at every light,
-# rabbits at the crossroads end, fireflies on the road and in the glade, deer in the glade, a wolf watching from the treeline (eyes).
+# rabbits at the crossroads end, fireflies on the road and in the glade, deer in the glade. Dec 14 (owner): the wolf eyes in the treeline didn't read, so they're gone (leaves rustle in the trees instead).
 critter crow 28.9 11.0 1 high
 critter crow 33.9 11.95 1 high
 critter crow 25.7 17.9
@@ -112,9 +112,6 @@ critter firefly 60 24.5 3
 critter firefly 15.5 24.5 2
 critter deer 58.5 22.8
 critter deer 60.2 26.6
-critter eyes 7.5 6.5
-critter eyes 54.5 2.6
-critter eyes 21.5 13.5
 # ways in and out
 exit south 56 47 to=crossroads at=north
 exit graveyard 12 47 to=graveyard at=north

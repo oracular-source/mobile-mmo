@@ -84,7 +84,8 @@ function sndSpace(x,y,range,ref,roll){if(typeof player==='undefined')return {k:1
   if(k>0.01&&ambBlocked(x,y,player.x,player.y)){k*=AMB_DIST.wallVol;lp=Math.min(lp||AMB_DIST.lpNear,AMB_DIST.wallLp)}
   return {k:k,pan:ambPan(dx,d),lp:lp}}
 // Critters of the listed kinds ('crit:moth'): the moths buzzing round a lantern hum from the lantern they circle.
-function ambCrits(at){if(typeof critters==='undefined')return [];const ks=at.slice(5).split(',');return critters.filter(c=>ks.indexOf(c.kind)>=0).map(c=>({x:c.hx,y:c.hy-6}))}
+// Dec 14: reads the area's own critters (A.crit); it used to read the old gate camp's list, so the moths never buzzed.
+function ambCrits(at){const A=typeof curArea==='function'?curArea():null;if(!A||!A.crit)return [];const ks=at.slice(5).split(',');return A.crit.filter(c=>ks.indexOf(c.kind)>=0).map(c=>({x:c.hx,y:c.hy-6}))}
 function ambRR(a,d){return a?a[0]+(a[1]-a[0])*Math.random():d}
 // Play one spot sound (with its burst) from where it comes from. Live game: from a real source within range of you.
 // Soundboard (no map): from a random spot at a random distance.
@@ -134,7 +135,7 @@ function ambTick(dt){if(!sfxOn()||ambVolume()<=0){if(ambNow&&!ambNow.take)ambSto
 function ambFolk(){if(typeof AMB_FOLK==='undefined'||typeof curArea!=='function'||!actx||actx.state!=='running')return;const A=curArea();if(!A||!A.folk)return;
   A.folk.forEach(e=>{const ev=AMB_FOLK[e.folk],d=TOWNSFOLK[e.folk];if(!ev||!d)return;
     if(!d.total)d.total=d.seq.reduce((a,b)=>a+b[1],0);const t=((time+e.ph*7)*1000)%d.total,last=e.ambT;e.ambT=t;if(last==null)return;
-    ev.forEach(E=>{const hit=last<=t?(E.at>last&&E.at<=t):(E.at>last||E.at<=t);if(!hit)return;
+    ev.forEach(E=>{const hit=last<=t?(E.at>last&&E.at<=t):(E.at>last||E.at<=t);if(!hit||(E.p&&Math.random()>E.p))return;
       const R=(E.range||12)*ambT(),dd=Math.hypot(e.x-player.x,e.y-player.y),k=ambFall(dd,R);if(k<0.01)return;
       ambPlay(actx,anoise,arev,ambBus(),E.s,actx.currentTime+0.01,SFX_BASE*AMB_LEVEL*k*(E.vol||1),ambPan(e.x-player.x,dd),dd/R,0.97+Math.random()*0.06)})})}
 // A critter did something (js/world.js): play its sound from where it is. Crows taking off together each caw a moment
@@ -159,3 +160,12 @@ function ambPlan(A,take,t0,t1,next){const Tk=AMB_TAKES[take],out=[];(A.spots||[]
   if(S.lively&&!Tk.lively)return;const ev=S.every.map(x=>x/Tk.rate);let t=next[i]!=null?next[i]:t0+ev[0]*Math.random()+(S.first||0);
   while(t<t1){const n=S.burst?Math.round(ambRR(S.burst)):1;let tt=t;for(let k=0;k<n;k++){out.push({t:tt,S:S});tt+=ambRR(S.burstGap,0.3)}t+=ambRR(ev)}
   next[i]=t});return out}
+
+// A monster's idle animation makes its sound on the frame it happens (owner, Dec 14: the Skeleton King's head pops off with
+// a bony clack). js/render.js calls this from mobIdleFrame with the time t into the idle loop; AMB_IDLE (by picture) gives
+// the moments. Only while the idle is really showing: if it stopped (the monster moved) the clock starts over quietly.
+function ambIdle(m,t){if(typeof AMB_IDLE==='undefined'||!actx||actx.state!=='running'||!sfxOn()||typeof player==='undefined')return;const ev=AMB_IDLE[m.def.img];if(!ev)return;
+  const last=m._idT,was=m._idC;m._idT=t;m._idC=time;if(last==null||time-was>0.25)return;
+  ev.forEach(E=>{const hit=last<=t?(E.at>last&&E.at<=t):(E.at>last||E.at<=t);if(!hit)return;
+    const R=(E.range||12)*ambT(),d=Math.hypot(m.x-player.x,m.y-player.y),k=ambFall(d,R);if(k<0.01)return;const W=ambBlocked(m.x,m.y,player.x,player.y);
+    ambPlay(actx,anoise,arev,ambBus(),E.s,actx.currentTime+0.01,SFX_BASE*AMB_LEVEL*k*(E.vol||1)*(W?AMB_DIST.wallVol:1),ambPan(m.x-player.x,d),W?Math.max(0.85,d/R):d/R,0.96+Math.random()*0.08)})}

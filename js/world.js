@@ -101,6 +101,8 @@ function drawGlows(){
   const flame=(x,y,big)=>{const k=Math.floor(time*8)%3;lx.fillStyle='#e0611f';lx.fillRect(x-1,y-4-(k===1?1:0),3,4);if(big){lx.fillRect(x-2,y-2,5,2)}lx.fillStyle='#ffb347';lx.fillRect(x,y-3,1,2);if(k!==2){lx.fillStyle='#ffe9a8';lx.fillRect(x,y-2,1,1)}};
   lx.save();lx.translate(-camX,-camY);
   const CA=curArea();if(CA){const A=CA;A.flames.forEach(f=>{if(f.hid||(f.ent&&!malEntLit(f)))return;if(f.out&&!f.out.dead){if(Math.floor(time*3+f.x)%2){lx.fillStyle='#8a8690';lx.fillRect(f.x,f.y-3,1,1);lx.fillRect(f.x+(Math.floor(time*1.5)%2),f.y-5,1,1)}return}if(f.tiny){const k=Math.floor(time*6+f.x)%3;lx.fillStyle='#ffb347';lx.fillRect(f.x,f.y-2-(k===1?1:0),1,2);lx.fillStyle='#ffe9a8';lx.fillRect(f.x,f.y-1,1,1)}else if(f.lamp){lx.fillStyle=Math.floor(time*5)%4?'#ffd27a':'#ffb347';lx.fillRect(f.x+4,f.y-4,2,3)}else flame(f.x,f.y,f.big)});
+    // Campfire sparks (Dec 14): pale gold when they leave the fire, cooling to orange as they rise and fade.
+    (A.sparks||[]).forEach(p=>{const k=p.t/p.life;lx.globalAlpha=1-k*k;lx.fillStyle=k<0.4?'#ffe9a8':'#ff8a3c';lx.fillRect(Math.round(p.x),Math.round(p.y),1,1);lx.globalAlpha=1});
     // Cold motes drifting up out of the crypt mouth.
     A.objs.forEach(o=>{if(o.kind!=='crypt_mouth')return;const cx=o.x*T+o.w*T/2,cy=(o.y+o.h)*T-8;for(let i=0;i<4;i++){const ph=(time*0.6+i/4)%1;lx.fillStyle=i%2?'#6f8fe0':'#b9cbbf';lx.fillRect(Math.round(cx-8+i*5+Math.sin(time+i)*2),Math.round(cy-ph*22),1,1)}});
     // Dust turning in the daylight shafts (rat tunnel) and rising out of the sinkhole (crossroads).
@@ -850,14 +852,16 @@ function openChest(A,ch){
 const vr=(a,b)=>a+Math.random()*(b-a);
 function areaCritters(A){
   if(A.crit)return A.crit;
-  A.crit=[];A.rip=[];A.smoke=[];A.ripT=0;A.smokeT=0;
+  A.crit=[];A.rip=[];A.smoke=[];A.ripT=0;A.smokeT=0;A.dirt=[];A.dirtT=vr(3,8);A.sparks=[];
   (A.critDefs||[]).forEach(d=>{for(let i=0;i<d.n;i++){const c={kind:d.kind,tied:d.tied,hx:d.x,hy:d.y,x:d.x,y:d.y,ph:Math.random()*6.28,dir:Math.random()<0.5?1:-1,t:0,st:'sit',pk:vr(1,4),hop:vr(1,5),blink:vr(2,6),look:0};
     if(d.kind==='moth'){c.r=vr(5,9)+i*2;c.sp=vr(0.8,1.6)}if(d.kind==='bat'){c.r=vr(13,19)+i*4;c.sp=vr(0.9,1.4)}if(d.kind==='firefly'){c.r=vr(10,26);c.sp=vr(0.15,0.35);c.hx+=vr(-12,12);c.hy+=vr(-8,8)} // bats swing out past the tower's sides so they show against the sky and walls
     // a crow standing where you could walk is on the ground; anywhere else it's perched up on something
     if(d.kind==='crow')c.ground=!d.high;
     A.crit.push(c)}});
   // Open water for ripples: water tiles with water all round them, so rings never cross the shore.
-  A.waterSpots=[];for(let y=1;y<A.h-1;y++)for(let x=1;x<A.w-1;x++){const w=(a,b)=>A.rows[b][a]==='~';if(w(x,y)&&w(x-1,y)&&w(x+1,y)&&w(x,y-1)&&w(x,y+1))A.waterSpots.push({x:x*T+8,y:y*T+8})}
+  // Dec 14 (owner): Dungeon 1's flood ('z') gets the same drops from the roof as the Rat Tunnel's pools, so its drips have a source.
+  const wch=A.tint==='vault'?'z':'~';
+  A.waterSpots=[];for(let y=1;y<A.h-1;y++)for(let x=1;x<A.w-1;x++){const w=(a,b)=>A.rows[b][a]===wch;if(w(x,y)&&w(x-1,y)&&w(x+1,y)&&w(x,y-1)&&w(x,y+1))A.waterSpots.push({x:x*T+8,y:y*T+8})}
   A.chimneys=A.objs.filter(o=>o.kind==='shack').map(o=>({x:o.x*T+o.w*T-4,y:o.y*T-11}))
     .concat(A.objs.filter(o=>o.kind==='townhouse').map(o=>({x:o.x*T+o.w*T-10,y:o.y*T-23})),A.objs.filter(o=>o.kind==='forge').map(o=>({x:o.x*T+15,y:o.y*T-23}))) // Town 1 (draft 2): the houses and the smith's chimney smoke
     .concat(A.objs.filter(o=>o.kind==='censer').map(o=>({x:o.x*T+13,y:o.y*T-9})),A.objs.filter(o=>o.kind==='book_pyre').map(o=>({x:o.x*T+8,y:o.y*T+4}))); // chapel censers and the smouldering books (v0.62)
@@ -877,6 +881,7 @@ function rabbitCover(A,c){const r=6,cx=Math.floor(c.x/T),cy=Math.floor(c.y/T),ax
     if('TFt'.indexOf(row[x])<0)continue;const tx=x*T+T/2,ty=y*T+T/2,dx=tx-c.x,dy=ty-c.y;if(dx*ax+dy*ay<0)continue;const dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best={x:tx,y:ty}}}}
   return best}
 function updateAreaCritters(A,dt){
+  const wet=A.tint==='earth'||A.tint==='vault'; // underground: rings on the water come from drops off the roof
   const cr=areaCritters(A),inView=(x,y)=>x>camX-16&&x<camX+VW+16&&y>camY-16&&y<camY+VH+16;
   cr.forEach(c=>{const d=Math.hypot(c.x-player.x,c.y-player.y),home=Math.hypot(c.hx-player.x,c.hy-player.y);c.t+=dt;
     if(c.kind==='crow'){
@@ -911,8 +916,9 @@ function updateAreaCritters(A,dt){
       // watches you; closer still and she bounds off into the trees and is gone until you've left.
       if(c.st==='sit'){c.hop-=dt;if(c.hop<=0){c.hop=vr(2,6);c.up=Math.random()<0.35?vr(1,2.5):0;if(Math.random()<0.3){const nx=c.hx+vr(-10,10),ny=c.hy+vr(-5,5);if(!blocked(nx,ny)){c.dir=nx>c.x?1:-1;c.x=nx;c.y=ny}}}
         if(c.up>0)c.up-=dt;c.alert=d<96&&player.dead<=0;if(c.alert)c.dir=player.x>c.x?1:-1;
-        if(d<56&&player.dead<=0){const a=Math.atan2(c.y-player.y,c.x-player.x)+vr(-0.4,0.4);c.vx=Math.cos(a)*92;c.vy=Math.sin(a)*92;c.dir=c.vx>0?1:-1;c.st='run';c.t=0;ambCrit('deer',c)}}
+        if(d<56&&player.dead<=0){const a=Math.atan2(c.y-player.y,c.x-player.x)+vr(-0.4,0.4);c.vx=Math.cos(a)*92;c.vy=Math.sin(a)*92;c.dir=c.vx>0?1:-1;c.st='run';c.t=0;c.bn=0;ambCrit('deer',c)}}
       else if(c.st==='run'){const nx=c.x+c.vx*dt,ny=c.y+c.vy*dt;c.jump=Math.abs(Math.sin(c.t*9))*4;
+        const bn=Math.floor(c.t*9/Math.PI);if(bn>(c.bn||0)){c.bn=bn;ambCrit('deer_hoof',c)} // a hoof each time a bound lands (owner, Dec 14)
         if(blocked(nx,ny)||c.t>1.6){c.st='gone';c.t=0;c.jump=0}else{c.x=nx;c.y=ny}}
       else if(c.t>14&&home>170){c.st='sit';c.x=c.hx;c.y=c.hy;c.t=0}}
     else if(c.kind==='horse'){
@@ -926,6 +932,8 @@ function updateAreaCritters(A,dt){
       else if(c.hop<=0){c.hop=vr(2,6);const r=Math.random();
         if(r<0.45)c.pose='graze';else if(r<0.75)c.pose='stand';else if(c.tied)c.pose='stand';else{const a=Math.random()*6.28;c.vx=Math.cos(a)*9;c.vy=Math.sin(a)*5;c.dir=c.vx>0?1:-1;c.walk=vr(1,2.2);c.pose='stand'}}
       c.swish=Math.sin(time*1.7+c.ph*3)>0.92;
+      // a hoof set down on every other frame of the 8-frame walk (owner, Dec 14: sounds on the frames you see)
+      if(c.walk>0){const wf=Math.floor((time*1000+c.ph*997)/HORSE_T.walk);if(wf!==c.wf&&wf%2===0)ambCrit('horse_clop',c);c.wf=wf}else c.wf=null;
       // North/south views (owner OK'd, Nov 30): walking steeply up or down the screen shows the horse from behind or the
       // front; it keeps that view standing still, and grazing, swishing or looking at you turn it side-on again.
       if(c.walk>0)c.ns=nsView(c.ns,c.vx,c.vy);else if(c.pose==='graze'||c.swish||c.look)c.ns=''}
@@ -938,7 +946,7 @@ function updateAreaCritters(A,dt){
       else if(c.st==='slink'){c.x+=c.away*22*dt;c.y-=10*dt;if(c.t>0.9){c.st='gone';c.t=0}}
       else if(c.st==='gone'&&c.t>14&&home>140){c.st='sit';c.x=c.hx;c.y=c.hy;c.t=0}}
     else if(c.kind==='cavefish'){if(c.a===undefined){c.a=Math.random()*6.28;c.rx=vr(16,30);c.ry=vr(5,9);c.sp=vr(0.25,0.4)*(Math.random()<0.5?1:-1);c.dart=0}
-      if(c.dart>0)c.dart-=dt;else if(d<30&&player.dead<=0&&Math.random()<dt*3)c.dart=0.6;
+      if(c.dart>0)c.dart-=dt;else if(d<30&&player.dead<=0&&Math.random()<dt*3){c.dart=0.6;ambCrit('fish_swirl',c)}
       c.a+=c.sp*dt*(c.dart>0?5:1);const nx=c.hx+Math.cos(c.a)*c.rx,ny=c.hy+Math.sin(c.a)*c.ry;
       if(!A.wetV||A.wetV(nx,ny)>0.12){c.x=nx;c.y=ny}else c.sp=-c.sp} // turn back before the bank
     else if(c.kind==='bat'){if(d<130&&player.dead<=0){c.sq=(c.sq==null?vr(1,6):c.sq)-dt;if(c.sq<=0){c.sq=vr(3,9);ambCrit('bat',{x:c.hx,y:c.hy})}}} // bats chitter round their belfry (Dec 13)
@@ -972,8 +980,18 @@ function updateAreaCritters(A,dt){
         for(let i=0;i<8;i++){const sx=c.hx+vr(-10,10),sy=c.hy+vr(-5,5),dr=Math.random()<0.5?1:-1,ex=sx+dr*vr(4,6);
           if(wet(sx,sy)&&wet(ex,sy)){c.sx=sx;c.sy=sy;c.ex=ex;c.ey=sy;c.hgt=vr(5,7);c.dir=dr;c.jt=0;c.spl.push({x:sx,y:sy,t:0});break}}}}}
   });
-  if(A.waterSpots.length){A.ripT-=dt;if(A.ripT<=0){A.ripT=vr(0.5,1.4);const v=A.waterSpots.filter(w=>inView(w.x,w.y));if(v.length){const w=v[Math.floor(Math.random()*v.length)];A.rip.push({x:w.x+vr(-6,6),y:w.y+vr(-5,5),t:A.tint==='earth'?-0.4:0,drip:A.tint==='earth'})}if(A.tint==='earth')A.ripT+=vr(0.8,2)}} // in a cave the rings come from drips off the roof: a drop falls first, and less often
-  A.rip.forEach(r=>r.t+=dt);A.rip=A.rip.filter(r=>r.t<1.6);
+  if(A.waterSpots.length){A.ripT-=dt;if(A.ripT<=0){A.ripT=vr(0.5,1.4);const v=A.waterSpots.filter(w=>inView(w.x,w.y));if(v.length){const w=v[Math.floor(Math.random()*v.length)];A.rip.push({x:w.x+vr(-6,6),y:w.y+vr(-5,5),t:wet?-0.4:0,drip:wet})}if(wet)A.ripT+=vr(0.8,2)}} // in a cave the rings come from drips off the roof: a drop falls first, and less often
+  A.rip.forEach(r=>{const was=r.t;r.t+=dt;if(r.drip&&was<0&&r.t>=0)ambCrit(A.tint==='earth'?'drip_earth':'drip_vault',r)});A.rip=A.rip.filter(r=>r.t<1.6); // the drip sounds as the drop you saw lands (owner, Dec 14)
+  // Dirt off the tunnel walls (owner, Dec 14: trickles and clods come from something you see): now and then a few crumbs, or
+  // a clod, drop off a wall face in view and land in a little puff, with its sound as it lands.
+  if(A.tint==='earth'){A.dirtT-=dt;if(A.dirtT<=0){A.dirtT=vr(9,22);const c0=Math.floor(camX/T),r0=Math.floor(camY/T),opts=[];
+      for(let ty=r0+1;ty<=r0+Math.ceil(VH/T);ty++)for(let tx=c0;tx<=c0+Math.ceil(VW/T);tx++){const x=tx*T+8,y=ty*T+4;if(!blocked(x,y)&&blocked(x,y-T))opts.push({x:x+vr(-5,5),y:y})}
+      if(opts.length){const o=opts[Math.floor(Math.random()*opts.length)];A.dirt.push({x:o.x,y:o.y,t:-0.45,big:Math.random()<0.3})}}
+    A.dirt.forEach(q=>{const was=q.t;q.t+=dt;if(was<0&&q.t>=0)ambCrit(q.big?'dirt_clod':'dirt_trickle',q)});A.dirt=A.dirt.filter(q=>q.t<0.5)}
+  // Campfire sparks (owner, Dec 14): every few seconds the fire throws a few sparks up, and the big pop is heard with them.
+  A.flames.forEach(f=>{if(!f.camp||f.hid||!inView(f.x,f.y))return;f.spT=(f.spT==null?vr(1,3):f.spT)-dt;if(f.spT>0)return;f.spT=vr(2,5);
+    const n=1+Math.floor(Math.random()*3);for(let i=0;i<n;i++)A.sparks.push({x:f.x+vr(-2,2),y:f.y-4,vx:vr(-10,10),vy:-vr(26,44),t:0,life:vr(0.5,0.95)});ambCrit('spark',f)});
+  A.sparks.forEach(p=>{p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=22*dt;p.vx*=0.98});A.sparks=A.sparks.filter(p=>p.t<p.life);
   if(A.chimneys.length){A.smokeT-=dt;if(A.smokeT<=0){A.smokeT=0.4;A.chimneys.forEach(ch=>{if(inView(ch.x,ch.y))A.smoke.push({x:ch.x+vr(-1,1),y:ch.y,t:0})})}}
   A.smoke.forEach(p=>{p.t+=dt;p.y-=7*dt;p.x+=(3+Math.sin(p.t*2))*dt});A.smoke=A.smoke.filter(p=>p.t<3.2);
 }
@@ -1003,6 +1021,9 @@ function drawAreaCritters(A,layer){
     else if(c.kind==='bat'){const x=c.hx+Math.cos(time*c.sp+c.ph)*c.r*1.4,y=c.hy+Math.sin(time*c.sp*2+c.ph)*c.r*0.5,up=Math.floor(time*12+c.ph)%2;
       f(x-1,y,3,1,'#120e16');if(up){f(x-3,y-1,2,1,'#120e16');f(x+2,y-1,2,1,'#120e16')}else{f(x-3,y+1,2,1,'#120e16');f(x+2,y+1,2,1,'#120e16')}}});
   A.smoke.forEach(p=>{lx.globalAlpha=0.55*(1-p.t/3.2);f(p.x,p.y,p.t>1.2?3:2,2,'#8a8590');lx.globalAlpha=1});
+  // Dirt off the tunnel wall (Dec 14): crumbs (or one clod) falling from the wall face, then a small puff where they land.
+  (A.dirt||[]).forEach(q=>{if(q.t<0){const h=-q.t*60;if(q.big)f(q.x-1,q.y+12-h,2,2,'#9a8262');else for(let i=0;i<3;i++)f(q.x+i-1,q.y+12-h-i*3,1,1,i%2?'#a89070':'#8a7458')}
+    else{const k=q.t/0.5;lx.globalAlpha=0.6*(1-k);f(q.x-2-k*3,q.y+11,1,1,'#7a6a56');f(q.x+1+k*3,q.y+11,1,1,'#7a6a56');if(q.big)f(q.x,q.y+10-k*2,1,1,'#8a7a64');lx.globalAlpha=1}});
 }
 // Critter pictures as little grids (bottom-middle on x,y; drawn facing right, mirrored for dir<0). A lighter back and
 // pale eyes so a frog shows up against the marsh, and a lighter wing edge so a crow reads against dark ground.
