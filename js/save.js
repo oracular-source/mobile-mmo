@@ -18,7 +18,7 @@ const store={
    The whole save carries one number. When a future release changes how something is saved,
    bump SAVE_VERSION and add a step below that turns the old shape into the new one, so
    players keep their characters instead of losing them. Steps run in order, oldest first. */
-const SAVE_VERSION=15;
+const SAVE_VERSION=16;
 const SAVE_STEPS={
   // 0 → 1 (v0.14.1): saves from before version numbers. Shapes are unchanged; just clear out
   // any value that can't be read (half-written or corrupted) so it can't cause trouble later.
@@ -82,7 +82,14 @@ const SAVE_STEPS={
   // same bar slot so his bar doesn't shuffle (no other class used the id 'feign').
   15(){const v=store.get('ashfen-loadout-necro',null);if(Array.isArray(v)){const i=v.indexOf('feign');if(i>=0){v[i]='shroud';store.set('ashfen-loadout-necro',v)}}
     // same push: the Shadow Knight's Feign Death ('sfeign') became Blood Draw ('bdraw')
-    const k=store.get('ashfen-loadout-shadowknight',null);if(Array.isArray(k)){const j=k.indexOf('sfeign');if(j>=0){k[j]='bdraw';store.set('ashfen-loadout-shadowknight',k)}}}
+    const k=store.get('ashfen-loadout-shadowknight',null);if(Array.isArray(k)){const j=k.indexOf('sfeign');if(j>=0){k[j]='bdraw';store.set('ashfen-loadout-shadowknight',k)}}},
+  // 15 → 16 (owner, Dec 13): Greyfang's Tooth is a necklace now, not a ring. A worn one moves to the neck slot (with its
+  // enchant and item level); if a necklace is already worn there, it goes into the first free bag square instead.
+  16(){store.keys().filter(k=>/^ashfen-inv(-|$)/.test(k)).forEach(k=>{const v=store.get(k,null);if(!v||!v.equip||v.equip.ring!=='fangring')return;
+    const ench=v.ench||{},lv=v.lv||{};delete v.equip.ring;
+    if(!v.equip.neck){v.equip.neck='fangring';if(ench.ring!=null)ench.neck=ench.ring;if(lv.ring!=null)lv.neck=lv.ring}
+    else{const b=v.bags||[];let i=b.findIndex(x=>!x);const o={id:'fangring',n:1};if(lv.ring)o.l=lv.ring;if(i<0){v.over=v.over||[];v.over.push(o)}else b[i]=o}
+    delete ench.ring;delete lv.ring;store.set(k,v)})}
 };
 (function upgradeSave(){
   const keys=store.keys();

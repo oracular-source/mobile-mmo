@@ -365,7 +365,7 @@ def stone(c1, c2):
 add('gnawring', {'R': '#ff6a5a', 'r': '#e02a20', 'q': '#7a1410'},
     band(stone('R', 'r'), [(12, 6, '.'), (11, 9, '.'), (12, 9, '.')]))
 # Greyfang's Tooth (pink, Greyfang): gold band carrying a small wolf tooth.
-add('fangring', {}, band([(2, 7, 'B'), (3, 7, 'B'), (3, 8, 'b'), (4, 7, 'b'), (4, 8, 'b'), (4, 6, 'g'), (4, 9, 'g'), (1, 7, '.')]))
+# (Greyfang's Tooth moved to the necklaces, owner Dec 13: too many pink rings, no pink necklace)
 # Bellringer's Band (pink, the Bellringer): gold band, a small furnace-orange stone (his eyes).
 add('bellband', {'E': '#ffc070', 'e': '#ff6a30', 'a': '#a8321a'}, band(stone('E', 'e')))
 
@@ -408,6 +408,10 @@ add('neckbead', fam('c', '#8a6a48', '#5e4430', '#3a2a1e'),
 # Wolf-fang Necklace (green, melee): leather cord with one curved fang.
 add('neckfang', fam('c', '#b07a50', '#7a5034', '#4a301f'),
     neck('c', [(10, 6, 'B'), (10, 7, 'B'), (10, 8, 'b'), (11, 6, 'B'), (11, 7, 'b'), (11, 8, 'b'), (12, 7, 'b'), (12, 8, 'n'), (13, 8, 'n')]))
+# Greyfang's Tooth (pink, owner Dec 13: was a ring; now the only pink necklace): gold chain, a big curved fang in a gold cap.
+add('fangring', {},
+    neck('g', [(9, 6, 'g'), (9, 9, 'g'), (10, 6, 'B'), (10, 7, 'B'), (10, 8, 'b'), (10, 9, 'b'), (11, 6, 'B'), (11, 7, 'B'), (11, 8, 'b'), (11, 9, 'n'),
+               (12, 7, 'B'), (12, 8, 'b'), (12, 9, 'n'), (13, 8, 'b'), (13, 9, 'n'), (7, 5, 'G'), (7, 10, 'G')]))
 # Gravewarden's Torc (blue, melee): a solid iron neck ring, open at the front, bronze knob ends.
 add('necktorc', P(fam('i', '#c8ccd4', '#8a8e98', '#4e525c'), fam('g', '#e0b070', '#b07a3a', '#6a4420')), [
  '................',

@@ -34,7 +34,7 @@ const ITEMS={
   boots:{name:'Bog-walker Boots',slot:'feet',rar:'uncommon',ac:2,sta:1,value:22},
   shroud:{name:"Mourner's Shroud",slot:'chest',rar:'rare',ac:4,sta:2,wis:3,int:2,value:90,cls:'caster'},
   gravemail:{name:'Gravewarden Mail',slot:'chest',rar:'rare',ac:7,sta:3,str:2,value:90,cls:'warrior'},
-  fangring:{name:"Greyfang's Tooth",slot:'ring',rar:'named',dex:1,sta:2,str:1,wis:1,value:75},
+  fangring:{name:"Greyfang's Tooth",slot:'neck',rar:'named',dex:1,sta:2,str:1,wis:1,value:75},
   gnawring:{name:'Gnawed Ring',slot:'ring',rar:'named',dex:1,sta:2,wis:1,value:60},
   b1staff:{name:"Skeleton King's Staff",slot:'weapon',rar:'named',dex:1,value:120,cls:'caster',wt:'staff',look:3,int:6,wis:2,sta:1},
   b1robe:{name:"Skeleton King's Robe",slot:'chest',rar:'named',dex:1,ac:5,sta:3,wis:3,value:120,cls:'caster',retired:1},

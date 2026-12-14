@@ -53,7 +53,8 @@ def check_maps():
 # index.html, and the game skips missing data quietly, so no monster turned front/back for a week. Any .js under js/
 # must be in index.html's script list unless it's on this list of files the game deliberately doesn't load.
 NOT_LOADED = {'js/data/sound_archive.js',  # retired sounds; only the Sound showcase loads it
-              'js/data/spell_takes.js'}    # spell-sound soundboard takes; only the Sound showcase loads them
+              'js/data/spell_takes.js',    # spell-sound soundboard takes; only the Sound showcase loads them
+              'js/data/item_icons.js'}     # item pictures (IC1, approved Dec 13); the UI pass build adds it to index.html
 
 
 def check_scripts():
