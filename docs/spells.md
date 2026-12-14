@@ -491,7 +491,7 @@ Rules for every ability (from the code, not repeated below):
 | Blink | blink | 3 | 6→12 | 0 | 12→6 | — | — | — | — | — | — |
 | Freeze | root | 1 | 7→17 | 0 | 14→8 | 5 | 8→13.6 | 8s hold | 9.6s hold | 11.6s hold | 13.6s hold |
 | Shatter | nuke | 5 | 10→17 | 0 | 10→6 | 5 | — | — | 60–82 | 99–133 | 137–185 |
-| Fireball | nuke | 8 | 31→43 | 2.5 | 8→5 | 5 | — | — | — | 46–62 | 64–86 |
+| Fireball | nuke | 8 | 27→38 | 2 | 8→5 | 5 | — | — | — | 73–99 | 102–137 |
 | Frost Nova | cleave | 7 | 22→34 | 0 | 20→12 | — | — | — | — | 26–35 each, root 3.6s | 36–48 each, root 4.6s |
 | Mana Shield | buff | 9 | 18→24 | 0 | 24→15 | — | 12→15.6 | — | — | 12.6s | 15.6s |
 | Flame Wall | ground | 11 | 36→43 | 0 | 24→16 | 5 | 8 | — | — | — | 12–14/tick ×8 ≈104 |
@@ -499,8 +499,8 @@ Rules for every ability (from the code, not repeated below):
 | Shatter → **Shatter Burst** | nuke | 10 | 13→17 | 0 | 8→6 | 5 | — | — | — | 99–133 | 137–185 |
 | Frost Nova → **Deep Freeze** | cleave | 12 | 29→34 | 0 | 16→12 | — | — | — | — | — | 36–48 each, root 9.2s |
 | Frost Nova → **Nova Blast** | cleave | 12 | 29→34 | 0 | 16→12 | — | — | — | — | — | 54–72 each, root 2.3s |
-| Fireball → **Pyroblast** | nuke | 14 | 55→58 | 3 | 6.2→5 | 5 | — | — | — | — | 137–185 |
-| Fireball → **Living Bomb** | nuke | 14 | 41→43 | 1 | 6.2→5 | 5 | — | — | — | — | 45–61 |
+| Fireball → **Pyroblast** | nuke | 14 | 64→67 | 3 | 6.2→5 | 5 | — | — | — | — | 203–275 |
+| Fireball → **Living Bomb** | nuke | 14 | 37→38 | 1 | 6.2→5 | 5 | — | — | — | — | 72–98 |
 
 ### Wizard: rules
 
@@ -531,7 +531,7 @@ Rules for every ability (from the code, not repeated below):
   - Each mob rolls its own resist.
 - **Fireball → Pyroblast (lv 14 choice for Fireball)** (Big nuke). Hits your target.
 - **Fireball → Living Bomb (lv 14 choice for Fireball)** (Big nuke). Hits your target.
-  - Then burns 11 every 3s for 9s (3 ticks, 32), then explodes for 44 on every mob within 2.3 tiles (early if the mob dies).
+  - Then burns 17 every 3s for 9s (3 ticks, 52), then explodes for 69 on every mob within 2.3 tiles (early if the mob dies).
 
 ## Magician
 

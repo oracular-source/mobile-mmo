@@ -136,7 +136,7 @@ const CLASSES={
     // at 5 (2 levels less growth), so a naked level-15 Wizard ran dry and lost Malrec 3/3 and the Bellringer 2/3; cheaper Shatter
     // (cooldown-bound, so it can't be spammed) brings back his boss fights without touching Frost Bolt.
     {id:'shatter',icon:'shatter',name:'Shatter',short:'Shattr',lvl:5,mana:7,cast:0,cd:[10,6,0.4],range:80,col:'#e6f6ff',tgt:1,tag:'Combo nuke',kind:'nuke',dmg:[26,9],shatter:1,beam:'#e6f6ff'},
-    {id:'fireball',icon:'flame',name:'Fireball',short:'Fire',lvl:8,mana:18,cast:2.5,cd:[8,5,0.3],range:80,col:'#ff9a4a',tgt:1,tag:'Big nuke',kind:'nuke',dmg:[12,4.2],beam:'#ff9a4a'},
+    {id:'fireball',icon:'flame',name:'Fireball',short:'Fire',lvl:8,mana:16,cast:2,cd:[8,5,0.3],range:80,col:'#ff9a4a',tgt:1,tag:'Big nuke',kind:'nuke',dmg:[19,6.7],/* FB1 (owner, Dec 10): quicker cast, more damage; the long stand-still hit is the L14 Pyroblast branch */beam:'#ff9a4a'},
     {id:'nova',icon:'nova',name:'Frost Nova',short:'Nova',lvl:7,mana:14,cast:0,cd:[20,12,0.8],col:'#bfe6ff',tgt:0,tag:'Area freeze',kind:'cleave',dmg:[6,2.4],root:[3,0.2],radius:34},
     {id:'mshield',icon:'aura',name:'Mana Shield',short:'Shield',lvl:9,mana:10,cast:0,cd:[24,15,0.6],col:'#7dbbff',tgt:0,tag:'Absorb',kind:'buff',buff:'mshield',dur:[12,0.6],soak:2.5},
     // Flame Wall (owner, Dec 7: replaces Gate, which went to the backlog): fire laid on the ground that burns whatever walks
@@ -290,8 +290,8 @@ const FORKS={
     {id:'a',name:'Deep Freeze',desc:'Freezes twice as long: sets up a kite.',set:{root:[6,0.4],dmg:[6,2.4]}},
     {id:'b',name:'Nova Blast',desc:'More damage and knocks mobs back, with a short freeze.',set:{dmg:[9,3.6],knock:20,root:[1.5,0.1]}}]},
   {lvl:14,ab:'fireball',opts:[
-    {id:'a',name:'Pyroblast',desc:'A longer cast and a huge hit.',set:{cast:3,mana:24,dmg:[26,9]}},
-    {id:'b',name:'Living Bomb',desc:'A fast cast that burns over 9s, then explodes onto every mob near the target.',set:{cast:1,dmg:[8,3],bombDot:[3,1.1],bombBoom:[12,4.5],bombR:36}}]}],
+    {id:'a',name:'Pyroblast',desc:'Stand still a bit longer for a hit about twice as hard.',set:{cast:3,mana:28,dmg:[38,13.4]}},
+    {id:'b',name:'Living Bomb',desc:'A fast cast that burns over 9s, then explodes onto every mob near the target.',set:{cast:1,dmg:[13,4.8],bombDot:[5,1.75],bombBoom:[19,7.2],bombR:36}/* FB1: x1.6 with the new Fireball so it stays an upgrade */}]}],
   magician:[{lvl:10,ab:'detonate',opts:[
     {id:'a',name:'Volatile',desc:'A much bigger blast over a wider area.',set:{dmg:[34,13.5],radius:42}},
     {id:'b',name:'Rebirth',desc:'A slightly smaller blast, but the elemental re-forms out of it at once and the mobs it hit turn back on it.',set:{dmg:[18,7.2],rebirth:1}}]},

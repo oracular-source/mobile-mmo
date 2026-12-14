@@ -3549,7 +3549,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-"kill": 7.7,
+"kill": 7.0,
 "dmg": 0
 },
 {
@@ -3557,7 +3557,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 16.8,
+"kill": 14.5,
 "dmg": 0
 },
 {
@@ -3565,7 +3565,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-"kill": 12.8,
+"kill": 10.4,
 "dmg": 0
 },
 {
@@ -3573,23 +3573,23 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 25.8,
+"kill": 24.3,
 "dmg": 0
 },
 {
 "lvl": 8,
 "fight": "Skeleton King (lvl 7)",
-"wins": 9,
-"deaths": 1,
-"kill": 43.0,
-"dmg": 63
+"wins": 10,
+"deaths": 0,
+"kill": 42.7,
+"dmg": 61
 },
 {
 "lvl": 8,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 45.9,
+"kill": 42.7,
 "dmg": 4
 },
 {
@@ -3597,7 +3597,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-"kill": 7.7,
+"kill": 7.0,
 "dmg": 0
 },
 {
@@ -3605,7 +3605,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 16.8,
+"kill": 14.8,
 "dmg": 0
 },
 {
@@ -3613,7 +3613,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-"kill": 12.8,
+"kill": 10.4,
 "dmg": 0
 },
 {
@@ -3621,7 +3621,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 27.6,
+"kill": 25.2,
 "dmg": 0
 },
 {
@@ -3629,23 +3629,23 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 47.4,
-"dmg": 25
+"kill": 43.5,
+"dmg": 15
 },
 {
 "lvl": 9,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 43.9,
-"dmg": 2
+"kill": 39.8,
+"dmg": 6
 },
 {
 "lvl": 10,
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-"kill": 7.7,
+"kill": 7.0,
 "dmg": 0
 },
 {
@@ -3653,7 +3653,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 16.2,
+"kill": 14.8,
 "dmg": 0
 },
 {
@@ -3661,7 +3661,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-"kill": 13.1,
+"kill": 10.6,
 "dmg": 0
 },
 {
@@ -3669,7 +3669,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 28.8,
+"kill": 25.2,
 "dmg": 0
 },
 {
@@ -3677,16 +3677,16 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 47.4,
-"dmg": 5
+"kill": 41.7,
+"dmg": 3
 },
 {
 "lvl": 10,
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 41.7,
-"dmg": 7
+"kill": 35.2,
+"dmg": 6
 }
 ],
 "magician": [

@@ -254,7 +254,7 @@ New rules this batch needs (everything else reuses what the game already has):
 | 1 | Blink | move | Short teleport forward: escape, or just get around faster |
 | 2 | Freeze | root | Freezes the mob in place; interrupts a cast (Nov 29) |
 | 3 | Shatter | nuke | Huge hit on a frozen mob, breaks the freeze; weak on anything else |
-| 4 | Fireball | nuke | Big nuke, 2.5s cast, costs a lot |
+| 4 | Fireball | nuke | Big nuke, 2s cast (FB1, Dec 10) |
 | 5 | Frost Nova | area nuke | Hits and freezes every mob around you briefly |
 | 6 | Mana Shield | buff | Damage hits your mana first for 10s (1 mana per 2 damage) |
 | 11 | Flame Wall | ground | Fire on the ground for 8 s that burns every mob in it (Dec 7, replaces Gate) |
