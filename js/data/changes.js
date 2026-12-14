@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 13',items:[
+    'Monsters come alive while they stand around: rats flick their tails and sniff, the boar twitches its ears and tail, Ironshell breathes, the Bellringer blinks, the Drowned Prior\'s lantern sways, the Skeleton King pops his head off, the Weeping Bride weeps.',
+    'The Drowned Prior no longer wears a seal on his chest; Old Gnawbone no longer carries a bone in his mouth.',
     'Named monsters (Ironshell, the Pale Rat, the Weeping Bride, Old Scar, Greyfang, the Ashen Acolyte) have 50% more health: longer fights for their better drops.',
     'Severed Paws drop much less often in the rat tunnel: about one or two a trip.',
     'Quests: once the boss is done, the map points to the unfinished side task (with your count) until you finish it.',

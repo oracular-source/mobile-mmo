@@ -98,8 +98,15 @@ Object.keys(REDO_PAL).forEach(k=>{const s=REDO_SPR[k+'step'];IMG[k]=s?mkWalk(RED
 // Idle loops (Art 2 card 3, owner Dec 11): while a monster stands still, side-on and not attacking or casting, it plays
 // its idle loop (js/data/mob_idle.js) instead of one frozen picture. Each monster starts the loop at its own point (from its
 // spawn spot) so a pack never breathes in step. Taller frames (the King lifting his head) sit on the same feet row.
-const MOB_IDLE_IMG={};if(typeof MOB_IDLE!=='undefined')Object.keys(MOB_IDLE).forEach(k=>{const D=MOB_IDLE[k];let t=0;
-  MOB_IDLE_IMG[k]={f:D.f.map(r=>mk(r,D.pal)),end:D.ms.map(ms=>(t+=ms/1000)),len:D.ms.reduce((a,b)=>a+b,0)/1000}});
+// Safety (Dec 13): idle loops are drawn from a monster's picture as it was. If its standing picture is later redrawn (e.g.
+// Art 1's 8-direction pass), the loop's first frame no longer matches and the loop is skipped, so old art never flashes.
+function idleMatches(k,fi){const b=IMG[k],f0=fi&&(fi.c||fi);if(!b||!f0)return false;const bc=b.c||b;try{const W=bc.width,H=bc.height,w=f0.width,h=f0.height,
+  ox=(w>>1)-(W>>1),oy=h-H;if(ox<0||oy<0)return false;const A=bc.getContext('2d').getImageData(0,0,W,H).data,B=f0.getContext('2d').getImageData(0,0,w,h).data;
+  let bad=0,n=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,j=((y+oy)*w+x+ox)*4;if(A[i+3]>127||B[j+3]>127){n++;
+  if(A[i+3]>127!==B[j+3]>127||Math.abs(A[i]-B[j])+Math.abs(A[i+1]-B[j+1])+Math.abs(A[i+2]-B[j+2])>24)bad++}}return bad<=n*0.04}catch(e){return true}}
+const MOB_IDLE_IMG={};if(typeof MOB_IDLE!=='undefined')Object.keys(MOB_IDLE).forEach(k=>{const D=MOB_IDLE[k];let t=0;const f=D.f.map(r=>mk(r,D.pal));
+  if(!idleMatches(k,f[0])){console.warn('idle loop skipped (picture changed):',k);return}
+  MOB_IDLE_IMG[k]={f,end:D.ms.map(ms=>(t+=ms/1000)),len:D.ms.reduce((a,b)=>a+b,0)/1000}});
 function mobIdleFrame(m){const I=MOB_IDLE_IMG[m.def.img];if(!I)return null;const ph=((m.hx||0)*0.37+(m.hy||0)*0.61)%I.len,t=(time+ph)%I.len;
   for(let i=0;i<I.end.length;i++)if(t<I.end[i])return I.f[i];return I.f[0]}
 const MOB_NS_ON=!/[?&]mobns=0\b/.test(location.search),NS_IMG={};

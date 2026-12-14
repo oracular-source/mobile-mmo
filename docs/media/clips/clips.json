@@ -9275,7 +9275,8 @@
   "ask": [
    "Even both ways now? Good to go in?",
    "The left swing is a bit softer (dark lantern on his dark robe): push both sides to 2 px?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.390",
@@ -9288,7 +9289,8 @@
   "ask": [
    "Reads as nose in the air? Good to go in?",
    "Lift a pixel higher (3 px)?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.385",
@@ -9538,5 +9540,14 @@
   "ask": [
    "High and often enough?"
   ]
+ },
+ {
+  "version": "v0.394",
+  "date": "2026-12-13",
+  "lane": "art2",
+  "tag": "Idle motion",
+  "file": "v0.393-idle-boar.gif",
+  "title": "Thornback boar idle (in the game)",
+  "note": "Your call: the head stays still; only the ear wiggle and the tail flicks. The Prior's even lantern swing (v0.390 clip) went in too. True speed, x4."
  }
 ]
