@@ -21,6 +21,11 @@ ROUND 3 changes (owner notes on round 2)
 4. Tails: side, SE and NE tails swing up / level / down with a fixed root pixel; the up beat puts the tip 2-4 rows
    above the back. NE canvas 2 columns wider on the left (fill 23, 25 with the outline) to make room for it.
 Kept: NE heads, front and back walks, the gait, all bites (apart from the deeper side body), Old Scar's marks.
+TEETH FIX (Dec 13, owner: the clamped teeth read as a row of white "piano keys"): references "pixel wolf bite sprite",
+"video game wolf attack animation" and snarling-wolf photos (notes in tools/dir_rend.py): what reads in a snarl is the
+two big canines top and bottom, dark gums and lip line, the small front teeth barely show. So the clamp (side, front)
+and the side gape now show one upper and one lower canine (front: two of each, the lower ones inside the upper ones)
+with the gap and the lip dark; everything else unchanged. The front gape keeps its 3 + 3 fangs (owner asked for them).
 
 ROUND 2 REFERENCES (Dec 7) and the rules taken from them
 - Real wolf proportions (dimensions.com gray wolf; Creative Bloq "how to draw a wolf"): body about 3 heads long, the
@@ -410,10 +415,10 @@ E_HEAD_OPEN = _w([
     "..dAAAAAA....",
     "..daAAAeAAAA.",   # upper jaw raised and reaching
     ".daaaaaaaaaaN",
-    ".ddaaadwNwNw.",   # upper fangs
-    "..ddaadrrrr..",   # the open mouth
-    "...dddawNwN..",   # lower fangs
-    "....ddddddd..",   # lower jaw dropped
+    ".ddaaakkkkwN.",   # teeth fix (Dec 13): dark gum line, the upper canine (col 10) 2 rows long...
+    "..ddaadrrrw..",   # ...hanging into the red open mouth
+    "...dddkNwNk..",   # the lower canine (col 8) rising, the gums dark
+    "....ddddwdd..",   # lower jaw dropped, the canine's root
 ])
 E_HEAD_CLAMP = _w([
     ".............",
@@ -422,9 +427,9 @@ E_HEAD_CLAMP = _w([
     "..dAAAAAA....",
     "..daAAAeAAAA.",
     ".daaaaaaaaaaN",
-    ".ddaaadwNwNw.",   # upper fangs down...
-    "..ddddNwNwN..",   # ...lower fangs up between them: clamped
-    "...ddddddd...",
+    ".ddaaakkkkwN.",   # teeth fix (Dec 13): dark lip line, ONE upper canine (col 10) coming down...
+    "..dddkkkwNwk.",   # ...past the ONE lower canine (col 8) coming up, the gap between them dark: clamped fangs
+    "...dddddwd...",   # the lower canine's root in the jaw
 ])
 E_TAIL_LEVEL = ["...aaA.", "..aad..", "aad....", "dD.....", ".......", "......."]
 E_TAIL_STREAM = ["..aaaA.", "aaadd..", "dD.....", ".......", ".......", "......."]
@@ -519,9 +524,9 @@ S_HIT = _w([
     "dadeAAAAAedad",
     "dd.daAAAad.dd",
     ".dA.kNNNk.Ad.",
-    ".dAkwNwNwkAd.",   # upper fangs down...
-    ".dAkNwNwNkAd.",   # ...lower fangs up between them: the jaws clamped, as wide as the gape
-    "..dkkkkkkkd..",
+    ".dAkwdddwkAd.",   # teeth fix (Dec 13): a dark upper lip under the nose, the two upper canines at its corners...
+    ".dAkwwNwwkAd.",   # ...the two lower canines coming up inside them, crossing (one dark gap in the middle)...
+    "..dkkwkwkkd..",   # ...their roots in the dark lower lip: clamped fangs, not a row of white keys
     "..DdaAAAadD..",
     "..Dad...daD..",
     "..ad.....da..",

@@ -21,7 +21,8 @@
    "note": "Filmed in the real game (Wolfwood, lit up a bit for filming). The player stands right, left, above and below the wolf (side, mirrored side, back and front bites), then walks down-right, up-left, up and right so it chases through every direction. His blind eye stays his right eye every way he faces. His rend (every third bite) still uses today's side picture.",
    "ask": [
     "Old Scar's rend shows side-on between his front/back bites: redraw it per direction later, or fine?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.382",
@@ -33,309 +34,276 @@
    "note": "Filmed in the real game (Wolfwood, lit up a bit for filming). The player stands right, left, above and below the wolf (side, mirrored side, back and front bites), then walks down-right, up-left, up and right so it chases through every direction. His wind-up is now one held coil (the old extra tell frame is gone); his howl keeps today's picture.",
    "ask": [
     "Does his wind-up still give you enough warning before the bite?"
+   ],
+   "answered": true
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: wolves follow-up (draft)",
+   "file": "v0.382-pp1-rend-oldscar.gif",
+   "title": "Old Scar's rend: side | left | front | back",
+   "note": "Owner (Dec 13): his rend flipped side-on between the new front/back bites. Today's rend is a bite-and-shake (jaws clamp, he yanks his head, blood drips), not a claw swipe, so it's redrawn beat for beat on his approved bite model in every direction; facing left keeps his good red eye (his own drawings). Front: blood runs down his chest; back: drops fly off the side of his muzzle.",
+   "ask": [
+    "Rend in every direction: reads? It's a bite-and-shake today (not a claw rake): keep it that way?"
    ]
   },
   {
-   "version": "v0.380",
+   "version": "v0.382",
    "date": "2026-12-13",
    "lane": "animation",
-   "tag": "Animation: wolf pilot round 4 (draft)",
-   "file": "v0.380-wp4-compass-oldscar.gif",
-   "title": "Round 4: Old Scar compass, blind eye always his right",
-   "note": "Owner (Dec 13): the longer side face is great; Old Scar's red eye was missing on one side. His milky eye is now always HIS RIGHT eye: facing right you see the milky eye, facing left you see his good red eye (no scars on that side, only his torn right ear in the back); in every front-facing view (down, down-left, down-right) the milky eye sits on your left. Up-left only shows his torn right ear.",
+   "tag": "Animation: wolves follow-up (draft)",
+   "file": "v0.382-pp1-teeth-wolf.gif",
+   "title": "Blight wolf bites: no more piano teeth",
+   "note": "Clamp: one upper and one lower canine, staggered, gap and lip dark; open side jaw shows one fang top and bottom. Front open jaw keeps the 3+3 fangs you asked for.",
    "ask": [
-    "Facing left: does the red eye read, and is it right that his scars only show from his right side?",
-    "Down-left/down-right/front: milky eye always on the same side now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.380",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 4 (draft)",
-   "file": "v0.380-wp4-loop-oldscar.gif",
-   "title": "Round 4: Old Scar walking a loop",
-   "note": "Same fix while he turns: the milky eye never jumps sides.",
-   "answered": true
-  },
-  {
-   "version": "v0.380",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 4 (draft)",
-   "file": "v0.380-wp4-bites-greyfang.gif",
-   "title": "Round 4: Greyfang bite, front foot steps forward",
-   "note": "Owner (Dec 13): his lunge read as the back foot going forward. Now, like the blight wolf and Old Scar, the near front leg comes from the front of his chest and reaches well out under his head on the lunge, then plants braced forward on the clamp; the far front leg stays planted behind it. Owner (Dec 13): legs go out too much; just a step, near front leg in front of the far one (4b).",
-   "ask": [
-    "Does the lunge read like the blight wolf's now (front foot forward)?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.380",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 4 (draft)",
-   "file": "v0.380-wp4b-bites-greyfang.gif",
-   "title": "Round 4b: Greyfang bite, near front leg a step forward",
-   "note": "Owner (Dec 13): his front legs were the wrong way round from the side (near front leg behind the far one) and the lunge reached out too far. Now, like the blight wolf and Old Scar, his near front leg stands in front of the far one and only takes a small step forward on the lunge, then plants.",
-   "ask": [
-    "Does the bite read like the blight wolf's now: just a step forward?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.380",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 4 (draft)",
-   "file": "v0.380-wp4b-loop-greyfang.gif",
-   "title": "Round 4b: Greyfang walking a loop",
-   "note": "Side walk with the near front leg in front of the far one (it was swapped), as the blight wolf and Old Scar.",
-   "ask": [
-    "Side walk: does it still look right with the legs swapped?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.380",
-   "date": "2026-12-13",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 4 (draft)",
-   "file": "v0.380-wp4b-compass-greyfang.gif",
-   "title": "Round 4b: Greyfang compass",
-   "note": "Same leg order in the side views; other directions unchanged.",
-   "answered": true
-  },
-  {
-   "version": "v0.371",
-   "date": "2026-12-11",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "file": "v0.371-wp3d-loop-wolf.gif",
-   "title": "Round 3d: blight wolf, longer side face",
-   "note": "Side (east/west) face 2 px longer and a row deeper: longer lit muzzle, a brow shadow before the eye, a dark lip line back from the nose, deeper jaw. Same length as the bite heads, closer to Greyfang's vibe. The coil frame of the bite gets the same head.",
-   "ask": [
-    "Side face: long and defined enough now, or longer still?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.371",
-   "date": "2026-12-11",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "file": "v0.371-wp3d-bites-wolf.gif",
-   "title": "Round 3d: blight wolf bite with the longer face",
-   "note": "Bites unchanged except the coil and settle frames now use the longer face, so the head no longer grows when the jaws open.",
-   "answered": true
-  },
-  {
-   "version": "v0.371",
-   "date": "2026-12-11",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "file": "v0.371-wp3d-loop-oldscar.gif",
-   "title": "Round 3d: Old Scar, longer side face",
-   "note": "Same longer face with his milky eye and scar.",
-   "ask": [
-    "Old Scar: does the longer face work with his marks?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.371",
-   "date": "2026-12-11",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "file": "v0.371-wp3d-bites-oldscar.gif",
-   "title": "Round 3d: Old Scar bite with the longer face",
-   "note": "Same as the blight wolf.",
-   "answered": true
-  },
-  {
-   "version": "v0.370",
-   "date": "2026-12-11",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "file": "v0.370-wp3c-bites-greyfang.gif",
-   "title": "Round 3c: Greyfang bite, front leg pounces forward",
-   "note": "Owner (Dec 11): Greyfang looks fantastic, locked in, except the bite's front leg looked like a kick. Now the near foreleg comes from the chest and reaches out under his head on the lunge, then plants braced forward on the clamp, like the blight wolf and Old Scar; the far foreleg steps forward a column behind it.",
-   "ask": [
-    "Does his bite read as a pounce now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.368",
-   "date": "2026-12-11",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "file": "v0.368-wp3b-compass-wolf.gif",
-   "title": "Round 3b: blight wolf compass, slimmer down-diagonal face",
-   "note": "Two columns taken out of the middle of the down-left/right face (eyes one pixel apart, narrower brow, cheek and chin); the outline, the step above the muzzle, the ears and the nose kept. Owner (Dec 11): 3b looks better, approved.",
-   "ask": [
-    "Down-left/right face: slim enough now, or one more column?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.368",
-   "date": "2026-12-11",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "file": "v0.368-wp3b-loop-wolf.gif",
-   "title": "Round 3b: blight wolf walking a loop",
-   "note": "Same slimmer face in the walk.",
-   "answered": true
-  },
-  {
-   "version": "v0.368",
-   "date": "2026-12-11",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "file": "v0.368-wp3b-compass-oldscar.gif",
-   "title": "Round 3b: Old Scar compass, slimmer face",
-   "note": "Same slim face; milky eye and scar still on his right.",
-   "ask": [
-    "Old Scar's face: still reads with his milky eye?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.368",
-   "date": "2026-12-11",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "file": "v0.368-wp3b-loop-oldscar.gif",
-   "title": "Round 3b: Old Scar walking a loop",
-   "note": "Same slimmer face in the walk.",
-   "answered": true
-  },
-  {
-   "version": "v0.366",
-   "date": "2026-12-11",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "file": "v0.366-wp3-compass-wolf.gif",
-   "title": "Round 3: blight wolf compass",
-   "note": "Down-left/right face redrawn from the approved front face turned 3/4: two eyes, taller near ear, lighter near cheek, muzzle stepping out down-right to a black nose. Diagonals tidied: fewer black pixels where legs meet the belly, heavier paws, longer hind legs (not wider). Side body 1 row deeper. Up-left/right heads unchanged. Owner (Dec 11): so close; slim the down-diagonal faces, keep the profile (round 3b).",
-   "ask": [
-    "Bottom diagonals: does the face read as a face now?",
-    "Diagonals: still skinny or janky, or better?",
-    "Side: is 1 row thicker enough?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.366",
-   "date": "2026-12-11",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "file": "v0.366-wp3-loop-wolf.gif",
-   "title": "Round 3: blight wolf walking a loop",
-   "note": "Tails in the side and diagonal walks now swing up / level / down from a fixed root, the tip rising 2 to 4 rows above the back on the up beat; the side tail never breaks off.",
-   "ask": [
-    "Do the tails swing up enough now, and does the side tail stay attached?"
+    "Teeth: fangs now, not keys?"
    ]
   },
   {
-   "version": "v0.366",
-   "date": "2026-12-11",
+   "version": "v0.382",
+   "date": "2026-12-13",
    "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "file": "v0.366-wp3-bites-wolf.gif",
-   "title": "Round 3: blight wolf bite (side | front | back)",
-   "note": "Approved bites, only change: the side body is 1 row deeper to match the walk."
+   "tag": "Animation: wolves follow-up (draft)",
+   "file": "v0.382-pp1-teeth-oldscar.gif",
+   "title": "Old Scar bites: no more piano teeth",
+   "note": "Same fix."
   },
   {
-   "version": "v0.366",
-   "date": "2026-12-11",
+   "version": "v0.382",
+   "date": "2026-12-13",
    "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "file": "v0.366-wp3-compass-oldscar.gif",
-   "title": "Round 3: Old Scar compass",
-   "note": "Every blight wolf fix, in his browns with his marks. Owner (Dec 11): so close; slim the down-diagonal faces, keep the profile (round 3b).",
+   "tag": "Animation: wolves follow-up (draft)",
+   "file": "v0.382-pp1-teeth-greyfang.gif",
+   "title": "Greyfang bites: no more piano teeth",
+   "note": "Same fix; his side clamp is now a dark lip with two small fangs.",
    "ask": [
-    "Old Scar: same fixes read for him?"
-   ],
-   "answered": true
+    "Greyfang's side clamp: too quiet now?"
+   ]
   },
   {
-   "version": "v0.366",
-   "date": "2026-12-11",
+   "version": "v0.382",
+   "date": "2026-12-13",
    "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "file": "v0.366-wp3-loop-oldscar.gif",
-   "title": "Round 3: Old Scar walking a loop",
-   "note": "Same new tails and thicker side."
-  },
-  {
-   "version": "v0.366",
-   "date": "2026-12-11",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "file": "v0.366-wp3-bites-oldscar.gif",
-   "title": "Round 3: Old Scar bite",
-   "note": "Approved bites with the 1-row deeper side body."
-  },
-  {
-   "version": "v0.366",
-   "date": "2026-12-11",
-   "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "file": "v0.366-wp3-compass-greyfang.gif",
-   "title": "Round 3: Greyfang compass",
-   "note": "New side face: muzzle shortened to about the skull's length, deeper muzzle and thick jaw, solid black nose, cheek edge so the head separates from the neck (no more husky-duck). Up-left/right shortened so they're the same length as the bottom diagonals. Body, front and back walks kept.",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-compass-boar.gif",
+   "title": "Boar: 8 directions",
+   "note": "One model sheet: your approved front/back walks kept; new side drawing 2 rows deeper with a thin tufted tail on a fixed root; down-diagonals = the front face turned 3/4 with both eyes, near tusk in front; up-diagonals from behind (haunch + mane hump).",
    "ask": [
-    "Side face: does he look like a big wolf now?",
-    "Up diagonals: same length as the bottom ones now?"
-   ],
-   "answered": true
+    "Side boar is long (30 px) next to his 13 px front: OK?",
+    "Up-diagonals: does the thorn ridge read, or do the front legs merge?"
+   ]
   },
   {
-   "version": "v0.366",
-   "date": "2026-12-11",
+   "version": "v0.382",
+   "date": "2026-12-13",
    "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "file": "v0.366-wp3-loop-greyfang.gif",
-   "title": "Round 3: Greyfang walking a loop",
-   "note": "Tails swing up / level / down from a fixed root in the side and diagonal walks; legs start inside the chest so they always connect.",
-   "ask": [
-    "Tails: better?"
-   ],
-   "answered": true
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-loop-boar.gif",
+   "title": "Boar: walking a loop",
+   "note": "Switching views as he turns."
   },
   {
-   "version": "v0.366",
-   "date": "2026-12-11",
+   "version": "v0.382",
+   "date": "2026-12-13",
    "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "file": "v0.366-wp3-bites-greyfang.gif",
-   "title": "Round 3: Greyfang bite (side | front | back)",
-   "note": "Rebuilt from the approved blight wolf bites, just bigger and in his look: same 4 frames and same timing (no longer slower), jaw opens as a V from under the eye (no frog mouth), forelegs connected every frame, tail stays on the rump. Front: tall gape, 3 fangs top and bottom.",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-gores-boar.gif",
+   "title": "Boar: gore side | front | back",
+   "note": "Crouch with head down and ear pinned, the near front leg steps forward as he drives in, then hooks his head up with the tusks (no open mouth). His charge still uses the walk (no run frames yet).",
    "ask": [
-    "Side and front bites: do they read like the blight wolf's now?",
-    "The clamped teeth look a bit like piano keys (the blight wolf's too). Fix that on all three, or leave it?"
-   ],
-   "answered": true
+    "Back gore: do the tusk tips over his mane read as tusks, not horns?",
+    "Want a real charging run pose later?"
+   ]
   },
   {
-   "version": "v0.366",
-   "date": "2026-12-11",
+   "version": "v0.382",
+   "date": "2026-12-13",
    "lane": "animation",
-   "tag": "Animation: wolf pilot round 3 (draft)",
-   "title": "Round 3: what next?",
-   "for": [
-    "v0.366-wp3-loop-wolf.gif",
-    "v0.366-wp3-loop-greyfang.gif"
-   ],
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-compass-smallrats.gif",
+   "title": "Small rats (grave, tunnel, crypt): 8 directions",
+   "note": "One drawing in all three colours; side rat and front/back kept. Down-diagonal = front face turned (two ears, near eye on the cheek, pink nose lowest); up-diagonal = round lit hips, small head beyond; three legs on the diagonals so they don't become a row of black lines; thin tail on a fixed root.",
    "ask": [
-    "If these read: put the three wolves into the game first so you can see them in play, or draft the boar, rats and beetles the same way before anything goes in?",
-    "Each family has taken 3 rounds so far. Is that a fair price for every monster, or should later families get one round and a quick fix?"
-   ],
-   "answered": true
+    "Down-diagonal face: reads as a rat at real size?"
+   ]
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-loop-smallrats.gif",
+   "title": "Small rats: walking a loop",
+   "note": "At the game's rat speed."
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-bites-smallrats.gif",
+   "title": "Small rats: bite side | front | back",
+   "note": "Crouch with ear flat, 2-pixel lunge with the front foot forward, jaw opens as a V (tooth, red, tooth), clamps on the long incisor. Back: head ducks onto you (no teeth from behind).",
+   "ask": [
+    "Back bite: the stretched neck looks a bit like a bottle: OK or redo?"
+   ]
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-compass-brat.gif",
+   "title": "Big tunnel rat: 8 directions",
+   "note": "Side and front/back kept; new hand-drawn diagonals (teardrop body, cone head, round pink ears, near legs 2 px, far legs 1 px darker); the side tail tip now swings."
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-loop-brat.gif",
+   "title": "Big tunnel rat: walking a loop",
+   "note": ""
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-bites-brat.gif",
+   "title": "Big tunnel rat: bite side | front | back",
+   "note": "Front: crouch, body rises, paws braced, V jaws with incisors, clamp. Back: head thrusts up with jaw tips showing. Side bite is today's approved one.",
+   "ask": [
+    "Side bite: redo it with the wolves' rule (near front foot steps forward)?"
+   ]
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-compass-palerat.gif",
+   "title": "Pale Rat: 8 directions",
+   "note": "Same drawings as the big tunnel rat in the white colours (facing left is a plain mirror: his mangy patch flips, barely visible)."
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-loop-palerat.gif",
+   "title": "Pale Rat: walking a loop",
+   "note": ""
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-bites-palerat.gif",
+   "title": "Pale Rat: bite side | front | back",
+   "note": ""
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-compass-gnaw.gif",
+   "title": "Old Gnawbone: 8 directions",
+   "note": "No bone in his mouth anywhere. His marks stay on his own body's side every way he faces (right eye scarred, left ear torn): his own left-facing drawings. Note: his brow scar sat on the wrong side in the approved front view (it disagreed with his side view), so 4 pixels moved. The bone that sits in his tail curl is kept as in the game today (upright on the diagonals like front/back, sideways from the side).",
+   "ask": [
+    "Up-diagonals: he reads a bit like a potato from behind: OK for now?",
+    "The bone in his tail: keep it, or take it out too?"
+   ]
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-loop-gnaw.gif",
+   "title": "Old Gnawbone: walking a loop",
+   "note": ""
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-bites-gnaw.gif",
+   "title": "Old Gnawbone: bite side | front | back",
+   "note": "Open-mouth frames get two small amber incisors (darker than the old bone yellow).",
+   "ask": [
+    "Amber incisors OK, or red mouth only?"
+   ]
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-compass-beetle.gif",
+   "title": "Mire beetle: 8 directions",
+   "note": "Side stand and front/back kept. Side walk now alternates three legs at a time (two step frames instead of one). Down-diagonals: head with both red eyes and both pincers curling to meet; up-diagonals: head under the dome, only pincer tips and a feeler show.",
+   "ask": [
+    "Side walk with alternating legs: OK to replace today's single step frame?",
+    "Up-diagonals: enough to tell which way it faces?"
+   ]
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-loop-beetle.gif",
+   "title": "Mire beetle: walking a loop",
+   "note": ""
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-attacks-beetle.gif",
+   "title": "Mire beetle: pincer snap side | front | back",
+   "note": "Pincers open, 1 px lunge forward at their widest, clamp (crossed tips from the side), recover; legs planted.",
+   "ask": [
+    "Side snap: the open pincer runs into the feelers: busy or fine?"
+   ]
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-compass-ironshell.gif",
+   "title": "Ironshell: 8 directions",
+   "note": "Same as the beetle; moss and cracks placed the same way on every view.",
+   "ask": [
+    "From up-right, do the far legs and pincer tips look like a spiky fringe?"
+   ]
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-loop-ironshell.gif",
+   "title": "Ironshell: walking a loop",
+   "note": ""
+  },
+  {
+   "version": "v0.382",
+   "date": "2026-12-13",
+   "lane": "animation",
+   "tag": "Animation: 8-direction pass round 1 (draft)",
+   "file": "v0.382-pp1-attacks-ironshell.gif",
+   "title": "Ironshell: pincer snap side | front | back",
+   "note": ""
   }
  ]
 }

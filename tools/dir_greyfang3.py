@@ -25,6 +25,10 @@ ROUND 3 (owner's notes on round 2):
      the foreleg stepping back. Every leg is painted from inside the chest down (two root rows), so the forelegs stay
      joined to the body in every frame; the tail is drawn from the same root every frame.
   Kept: front (s) and back (n) walks, the body, the legs.
+TEETH FIX (Dec 13, owner: clamped teeth read as "piano keys"; references in tools/dir_rend.py): the side clamp shows
+  one upper and one lower canine, staggered, the gap dark, the lip line as the closed mouth's; the front clamp a dark
+  upper lip under the nose, the two upper canines at its corners and the two lower ones inside them. The side gape
+  already showed canines only; the front gape keeps its 3 + 3 fangs. Everything else unchanged.
 
 REFERENCES (round 3 quick check, Dec 11): searched "pixel wolf side view sprite" (LPC wolf, Elthen's and
 finalbossblues' wolf packs, sanctumpixel), "video game wolf bite animation" (LPC wolf, zivatar / pigrider wolf
@@ -185,9 +189,9 @@ HEAD_CLAMP = [           # hit: clamped shut on the face: the upper fangs down, 
     "wwAAAAdmdAdAA...",
     "AAAAAAaddaAAANN.",
     "AAAAaaaaaaaaaNN.",
-    "AAAaAadwNwNwNw..",  # upper teeth, lips pulled back
-    "AAAAAaadNwNwNw..",  # lower teeth up between: the zigzag
-    "AAAAaaaaaaaaa...",  # lower jaw
+    "AAAaAadddddNwN..",  # teeth fix (Dec 13): the lip line (as the closed mouth), ONE upper canine (col 12) down...
+    "AAAAAaadddwNwk..",  # ...past ONE lower canine (col 10) coming up, the gap dark: clamped fangs
+    "AAAAaaaaaawaa...",  # lower jaw, the lower canine's root
     "AAAAddddddd.....",
 ]
 
@@ -518,9 +522,9 @@ S_HIT = _p(_c([
     ".aADddd.aAa.dddDAa.",
     ".wAaaDd.aAa.dDaaAw.",
     "..AAaadkNNNkdaaAA..",
-    ".wAaAakwNwNwkaAaAw.",   # upper fangs down ...
-    "..wAaAkNwNwNkAaAw..",   # ... lower fangs up between them: clamped, as wide as the gape
-    "...wAakkkkkkkaAw...",
+    ".wAaAakwdddwkaAaAw.",   # teeth fix (Dec 13): a dark upper lip under the nose, the two upper canines at its corners ...
+    "..wAaAkwwNwwkAaAw..",   # ... the two lower canines coming up inside them, crossing (one dark gap) ...
+    "...wAakkwkwkkaAw...",   # ... their roots in the dark lower lip: clamped fangs, not a row of white keys
     "....aAaAaAaAaAa....",
     "....D.aD...aD.D....",
     "...D.ad.....ad.D...",
