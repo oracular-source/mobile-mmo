@@ -47,7 +47,7 @@ const CLASSES={
   rogue:{name:'Rogue',role:'Melee',solo:'Hard',blurb:'Huge Backstab from Hide, Evade to drop aggro. No heal: best with a tank.',sprite:'rogue',hp:[50,15],mana:null,ac:8,regen:1.2,dodge:0.25,desc:'Sneaky melee damage. Open from Hide with a huge Backstab, hit hard from behind, Evade to drop aggro. Dodges a quarter of melee hits, but has no heal: best with a tank.',
     loadout:['stab','backstab','hide','gouge','evade','rend','knife','sprint'],abilities:[
     {id:'stab',icon:'dagger',name:'Stab',short:'Stab',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#d8dde6',tgt:1,tag:'Melee',kind:'nuke',dmg:[3.5,1.4],hits:2,beat:[0.06,0.48],melee:1,swap2:1}, // two real hits at half damage each, same total (owner OK'd the v0.237 double stab, Nov 29); each rolls its own damage and crit; beat = seconds from the press to each dagger's landing, the jab and down-stab frames of poseHits('rogue','dbl') (owner, v0.241: numbers land exactly on the frames)
-    {id:'backstab',icon:'backstab',name:'Backstab',short:'Backst',lvl:1,mana:0,cast:0,cd:[10,6,0.4],range:18,col:'#e05a5a',tgt:1,tag:'Backstab',kind:'backstab',dmg:[10,6],melee:1},
+    {id:'backstab',icon:'backstab',name:'Backstab',short:'Backst',lvl:1,mana:0,cast:0,cd:[10,6,0.4],range:18,col:'#e05a5a',tgt:1,tag:'Backstab',kind:'backstab',dmg:[10,6],melee:1,front:1}, // front:1 = from the front at half the from-behind hit (PN1, owner Dec 14)
     {id:'hide',icon:'hood',name:'Hide',short:'Hide',lvl:3,mana:0,cast:0,cd:[6,3,0.3],col:'#6b6f80',tgt:0,tag:'Stealth',kind:'stealth',melee:1},
     {id:'knife',icon:'knife',name:'Throwing Knife',short:'Knife',lvl:5,mana:0,cast:0,cd:[6,4,0.25],range:80,col:'#9aa3b0',tgt:1,tag:'Pull',kind:'nuke',dmg:[3,1.2],melee:1,beam:'#d8dde6',bounce:{n:2,r:48,x:0.6}},
     {id:'gouge',icon:'star',name:'Gouge',short:'Gouge',lvl:8,mana:0,cast:0,cd:[10,6,0.5],range:18,col:'#c9a227',tgt:1,tag:'Stun',kind:'stun',dmg:[3,1],dur:[3.5,0.1],melee:1},
@@ -243,7 +243,7 @@ const FORKS={
     {id:'b',name:'Feint',desc:'Evade also dazes every mob around you for 2s, so you can handle two.',set:{evDaze:2}}]},
   {lvl:12,ab:'gouge',opts:[
     {id:'a',name:'Blind',desc:'With another mob on you, a long sleep that any damage breaks: park it out of the fight. Alone or on a boss, the usual stun.',set:{dur:[12,0.3],cd:[8,5,0.4],blind:1}},
-    {id:'b',name:'Kidney Shot',desc:'A shorter stun on a shorter cooldown, and your next 2 Backstabs work from any side.',set:{dur:[2.5,0.08],cd:[7,4,0.4],kidney:2}}]},
+    {id:'b',name:'Kidney Shot',desc:'A shorter stun on a shorter cooldown, and your next 2 Backstabs hit full from any side.',set:{dur:[2.5,0.08],cd:[7,4,0.4],kidney:2}}]},
   {lvl:14,ab:'rend',opts:[
     {id:'a',name:'Garrote',desc:'From Hide: stops a caster\'s spell, delays its next one, and bleeds double.',set:{dmg:[4.4,2.2],garrote:2}},
     {id:'b',name:'Lacerate',desc:'Stacks up to 3 times on one mob (each a bit weaker), for long fights.',set:{dmg:[3,1.5],stack:3}}]}],

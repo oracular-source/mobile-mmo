@@ -4,6 +4,9 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Rogue: Backstab now works from the front too, for half the hit it does from behind, so it\'s useful from level 1. From behind, from Hide or on a stunned target it hits as hard as before.',
+    'Moves that hit more than once (Stab, Flurry, Hundred Fists, Crane Kick) now roll each hit on its own: one blow can miss while the others land, instead of the whole move missing.',
+    'Crossroads: Ironshell has moved to the Marsh. The Marsh is beetle country now: small beetles by the road, the big ones deeper in to the north-west, and Ironshell\'s pond glade behind the trees past them. Old Wick knows the way.',
     'Sound: the wizard\'s orb now hums softly now and then instead of all the time, and moths are quieter.',
     'Ironshell\'s feelers now sway back from where they meet his head while he idles, instead of just twitching at the tips. Bone Shield (Necromancer) has its own icon, a ribcage.',
     'Sound: stepping into water sounds wetter and softer, the wizard\'s orb hums more quietly, campfires are heard only up close, and moths give a faint steady buzz.',

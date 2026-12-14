@@ -96,6 +96,7 @@ Owner: make the world feel alive and dynamic, down to the smallest details. Ever
 - Every object has a footprint (the space it takes up); buildings and paths keep about a tile of space around them.
 - Things sit where they'd really be: graves in rows on open ground, rubble at the foot of what it fell from, paths worn where people walk, puddles in low spots.
 - Buildings have believable openings: doors at ground level, windows only where a building would have them.
+- **A named's home stands apart from other bosses' doors, inside its own kind's country (owner, Dec 14, PN1).** Ironshell's glade sat beside Gnawbone's sinkhole on a crowded side; he moved to the Marsh so it reads as beetle country: small beetles on the road side, bigger ones deeper in, the named's pond glade behind a tree line with two worn gaps past them. Never on the doorstep of another fight.
 - Every mock-up gets checked for overlaps before the owner sees it (`tools/mapcheck.py` does this for map files). When a new rule can be checked by a script, add it to the checker too.
 
 ## Natural shapes: nothing looks like the tile grid (owner, Nov 20)

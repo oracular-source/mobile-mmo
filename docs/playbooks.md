@@ -95,7 +95,7 @@ Things all classes share (from the game rules today):
 ## Rogue: the ambusher
 **Idea:** open from Hide for a big Backstab, then keep the mob stunned or confused so you can Backstab again.
 
-**Pull:** Hide, sneak up, and open with Backstab (triple damage, can't miss). Throwing Knife only to split one mob off a group. **Before Hide (levels 1-2, since B2):** walk in and Stab; Backstab when it's ready and you're behind.
+**Pull:** Hide, sneak up, and open with Backstab (triple damage, can't miss). Throwing Knife only to split one mob off a group. **Before Hide (levels 1-2, since B2):** walk in and Stab; Backstab whenever it's ready (from the front it hits for half the from-behind hit, since PN1, Dec 14).
 
 **Fight, in order:**
 1. Something is fighting you and Evade is ready (level 7 since B2) → Evade, then Backstab right away (triple damage, can't miss). **Evade is damage, not an escape** (owner's call, Nov 17).
@@ -103,6 +103,7 @@ Things all classes share (from the game rules today):
 3. Gouge ready → Gouge (stun), then Backstab. Against a boss, save Gouge for when it starts casting: the stun breaks the bolt (v0.23).
 3b. Two or more mobs near the target and Throwing Knife ready (level 5) → Knife: it bounces to the others (Gnawbone's rats). Not when one of them is Blinded (the bounce would wake it).
 4. Rend not on the target → Rend.
+4b. Backstab ready and no Gouge coming within 4 s (or a boss) → Backstab from the front (half the from-behind hit, PN1).
 5. Otherwise → Stab.
 
 **Early-levels pass (Nov 18):** Stab hits like the other melee starters now, and Backstab from Hide one-shots mobs about two levels below you, not even ones (it did both before, so level-1 kills took 5s).

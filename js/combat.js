@@ -655,7 +655,7 @@ function cast(a,quiet){
     if(!t){if(!quiet)log('No enemy nearby.','#9aa');return false}
     if(dist(player,t)>a.range+(a.melee?pad(t):0)){if(!quiet){log('Out of range. Move closer.','#ff8a80');floatText(player.x,player.y-24,'Out of range','#ff8a80')}rangeShow=0.8;rangeR=a.range;return false}
     if(!sightClear(player,t)){if(!quiet){log("You can't see your target from here.",'#ff8a80');floatText(player.x,player.y-24,'Not in sight','#ff8a80')}return false} // v0.126: no casting through walls
-    if(a.kind==='backstab'&&!hidden()&&!behind(t)&&!openTo(t)&&!(player.kidney>0)){if(!quiet){log('Backstab needs you hidden, behind the target, or the target stunned or Evaded.','#ff8a80');floatText(player.x,player.y-24,'Get behind it','#ff8a80')}return false}
+    // PN1 (owner, Dec 14): Backstab works from the front too, at a.front of the damage (see applyAbilityCore), so a level 1 Rogue can use it.
     if(a.undeadOnly&&!isUndead(t)){if(!quiet){log(a.name+' only works on the undead.','#ff8a80');floatText(player.x,player.y-24,'Undead only','#ff8a80')}return false}
     if((a.kind==='mez'||a.kind==='charm')&&t.def.boss){if(!quiet)log(cap(t.def.name)+' can not be '+(a.kind==='mez'?'mesmerized':'charmed')+'.','#ff8a80');return false}
     if(a.kind==='charm'&&(t.def.named||t.lv>player.lvl)){if(!quiet)log('Charm only works on ordinary mobs your level or lower.','#ff8a80');return false}
@@ -692,6 +692,10 @@ function applyAbility(a,t,fromHide){
   if(r==='miss')return;
   pinkTricks(a,t,before);
 }
+// One hit of a multi-hit move: does it land? A miss shows on that hit alone (PN1). Single-hit moves roll once in applyAbilityCore.
+function hitLands(m,a){if(a.sure||!((a.hits||1)>1)||rng()>=resistChance(m))return true;
+  floatText(m.x,m.y-18,a.melee?'MISS':'RESIST',a.melee?'#cfd6e0':'#c8a0ff');
+  log(a.melee?'You miss '+m.def.name+' with '+a.name+'.':cap(m.def.name)+' resists your '+a.name+'!',a.melee?'#9aa':'#c8a0ff',a.melee?'fight':'main');engage(m);return false}
 // Follow-up hits waiting to land (Rogue Stab's second dagger). Skipped if the mob died or left (zone change).
 let lateHits=[];
 function tickLateHits(dt){if(!lateHits.length)return;
@@ -700,7 +704,7 @@ function tickLateHits(dt){if(!lateHits.length)return;
   for(const h of due){let t=h.t;
     if(h.list){const L=h.list.filter(o=>!o.dead&&mobs.includes(o));t=L[h.h%Math.max(1,L.length)]} // Whirling Flurry: the punches go round the mobs that are still there
     if(h.swap&&h.t&&!h.t.dead){const o=mobs.filter(m=>m!==h.t&&!m.dead&&m.state==='chase'&&m.hp<h.t.hp&&dist(m,player)<=18+pad(m)).sort((p,q)=>dist(p,player)-dist(q,player))[0];if(o)t=o}
-    if(!t||t.dead||!mobs.includes(t))continue;
+    if(!t||t.dead||!mobs.includes(t)||!hitLands(t,h.a))continue;
     hitMob(t,abVal(h.a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*h.mult,'direct',h.a.name)}}
 function applyAbilityCore(a,t,fromHide){
   animPlayer(a,t); // looks only (js/anim.js): the body's attack or cast pose
@@ -711,7 +715,9 @@ function applyAbilityCore(a,t,fromHide){
   // A Backstab from Hide never misses: they didn't see you coming.
   // An Evaded mob counts as an ambush too: Evade, then Backstab.
   if(a.kind==='backstab'&&t&&t.lost>0)fromHide=true;
-  if(a.tgt&&a.kind!=='taunt'&&!a.sure&&!(a.kind==='backstab'&&fromHide)&&rng()<resistChance(t)){
+  // PN1 (owner, Dec 14): a move with several hits (Stab, Flurry, Hundred Fists, Crane Kick) rolls each hit on its own
+  // (hitLands, above) instead of one roll for all of them: same average damage, no all-or-nothing swings.
+  if(a.tgt&&a.kind!=='taunt'&&!a.sure&&!(a.kind==='backstab'&&fromHide)&&!((a.hits||1)>1)&&rng()<resistChance(t)){
     floatText(t.x,t.y-18,a.melee?'MISS':'RESIST',a.melee?'#cfd6e0':'#c8a0ff');
     log(a.melee?'You miss '+t.def.name+' with '+a.name+'.':cap(t.def.name)+' resists your '+a.name+'!',a.melee?'#9aa':'#c8a0ff',a.melee?'fight':'main');engage(t);return 'miss';}
   // Ability field interrupt:1 (Wizard's Freeze, owner Nov 29): landing it breaks off the target's cast, like a stun does.
@@ -737,14 +743,14 @@ function applyAbilityCore(a,t,fromHide){
       const list=[t].concat(mobs.filter(m=>m!==t&&!m.dead&&dist(m,player)<=a.spread));
       // v0.245 (owner: every punch shown must really land): with a beat, each punch lands on its own frame, picking its mob then
       if(a.beat)a.beat.forEach((w,h)=>lateHits.push({t,wait:w,a,mult,list,h}));
-      else for(let h=0;h<a.hits;h++){const m=list.filter(o=>!o.dead)[h%Math.max(1,list.filter(o=>!o.dead).length)];if(!m)break;hitMob(m,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-m.def.armor)*mult,'direct',a.name)}}
+      else for(let h=0;h<a.hits;h++){const m=list.filter(o=>!o.dead)[h%Math.max(1,list.filter(o=>!o.dead).length)];if(!m)break;if(hitLands(m,a))hitMob(m,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-m.def.armor)*mult,'direct',a.name)}}
     // Rogue Stab (owner, Nov 28): with a beat, each hit lands that many seconds after the press (lateHits, ticked in update),
     // each with its own damage roll, crit and number, so the two daggers read as two blows. The beats are the pose's hit
     // frames, so number, damage and impact all land exactly on the jab and on the down stab (owner, v0.241).
     // v0.319 (owner, Nov 30): Stab's second dagger goes to another enemy right next to you with less health left than your
     // target (swap), so weak fast adds that rush the Rogue get stabbed; in an even fight both daggers stay on your target.
     else if(a.beat){a.beat.forEach((w,i)=>lateHits.push({t,wait:w,a,mult:mult*x,swap:a.swap2&&i===a.beat.length-1}))}
-    else for(let h=0;h<(a.hits||1)&&!t.dead;h++)hitMob(t,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult*x,a.shatter?'shatter':'direct',a.name);
+    else for(let h=0;h<(a.hits||1)&&!t.dead;h++)if(hitLands(t,a))hitMob(t,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult*x,a.shatter?'shatter':'direct',a.name);
     // Throwing Knife bounce (owner, Nov 30: the Rogue's answer to adds like Gnawbone's rats): the knife skips on to the
     // nearest a.bounce.n other mobs already fighting you (never pulls a pack: it's the Rogue's pull) within a.bounce.r of the target, each hit for a.bounce.x of the damage.
     if(a.bounce){let from=t;mobs.filter(m=>m!==t&&!m.dead&&!m.vanished&&m.threat&&m.threat.p>0&&dist(m,t)<=a.bounce.r).sort((p,q)=>dist(p,t)-dist(q,t)).slice(0,a.bounce.n).forEach(m=>{
@@ -817,9 +823,11 @@ function applyAbilityCore(a,t,fromHide){
     if(a.petTap)[pet,pet2].forEach(p=>{if(p&&!p.charm){const ph=Math.round(h*a.petTap);p.hp=Math.min(p.maxhp,p.hp+ph);floatText(p.x,p.y-20,'+'+ph,'#b48cff')}});
     if(a.twin){const o=mobs.filter(m=>m!==t&&!m.dead&&dist(m,t)<=40).sort((x,y)=>dist(x,t)-dist(y,t))[0];if(o){beams.push({x1:t.x,y1:t.y-6,x2:o.x,y2:o.y-6,t:0,col:a.beam});hitMob(o,dmg*a.twin,'direct',a.name)}}}
   else if(a.kind==='backstab'){
-    // x3 damage from Hide, x2 from behind.
-    if(player.kidney>0&&!fromHide&&!behind(t)&&!openTo(t))player.kidney--; // Kidney Shot charge used
-    let x=fromHide?3:2,amb=0;if(player.ambush){x*=player.ambush;player.ambush=0;amb=1}hitBurst(t.x,t.y-6,a.col,fromHide?14:9,true); // Ambush (Rogue fork): next Backstab crits
+    // x3 damage from Hide, x2 from behind (or the target stunned/Evaded, or a Kidney Shot charge), a.front from the front
+    // (PN1, owner Dec 14: a level 1 Rogue can't get behind his monster solo, so the button must still do something).
+    let open=fromHide||behind(t)||openTo(t);
+    if(player.kidney>0&&!open){player.kidney--;open=true} // Kidney Shot charge used
+    let x=fromHide?3:open?2:(a.front||1),amb=0;if(player.ambush){x*=player.ambush;player.ambush=0;amb=1}hitBurst(t.x,t.y-6,a.col,fromHide?14:9,true); // Ambush (Rogue fork): next Backstab crits
     if(fromHide){floatText(t.x,t.y-28,'AMBUSH!','#ffd27a')}
     critShow=amb;hitMob(t,abVal(a,'dmg')*x*rr(ROLL.soft[0],ROLL.soft[1])*(1-t.def.armor)*mult,'direct',a.name+(fromHide?' (from hiding)':''));critShow=0;}
   else if(a.kind==='stealth'){player.buffs.hide=9999;burst(player.x,player.y-6,a.col,10,true);log('You melt into the shadows. Mobs won\'t notice you; attacking or getting hit ends it.','#bdbdbd');}

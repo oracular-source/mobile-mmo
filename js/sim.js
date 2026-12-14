@@ -265,6 +265,8 @@ const BOTS={
        if(B.can('knife')&&nb.length>=2&&!nb.some(m=>m.mez>0)){B.use('knife',t);return}}
       // 4. Rend.
       if(!B.dot(t,'rend')&&B.can('rend')){B.use('rend',t);return}
+      // 4b. (PN1) Backstab from the front when it's ready and no Gouge is coming soon to open the target up for the full hit.
+      if(B.can('backstab')&&!(B.knows('gouge')&&!t.def.boss&&!(player.cds.gouge>4))){B.use('backstab',t);return}
       // 5. Stab.
       if(B.can('stab'))B.use('stab',t);
     }

@@ -1,4 +1,4 @@
-// Crossroads (outside Town 1's gate), levels 1-3 (creek beetles 5-6 and Ironshell 7 to come back for, XP1): the hub of Zone 1. Roads to the graveyard (west), Wolfwood (north),
+// Crossroads (outside Town 1's gate), levels 1-3 (the Marsh's 5-6 beetles and Ironshell 7 to come back for, XP1/PN1): the hub of Zone 1. Roads to the graveyard (west), Wolfwood (north),
 // the rat tunnel's sinkhole (east), Town 1 (south), and a steep path north-east up to the Ruined Chapel's east gate. Format: docs/map-format.md. Check: python3 tools/mapcheck.py js/data/maps/*.js
 'use strict';
 MAPS.crossroads = {
@@ -10,13 +10,13 @@ MAPS.crossroads = {
     'TT,TTTTTTTTTFFFFb,FFFFF,,==,,,,FFFFFF,FFTFFTTTTT',
     ',TTT,T,TTTTTFT,FFFFTFFF,,==,,,,F,FFFFFFFF,FFTTTT',
     'TTTTTT,TTTTT,TTFF,F,TTF,,==,,,,TFFTFFFTT,FTFTTTT',
-    'TTTT,TTTTTT,T,TTTTT,TTF,T==,,,,TTTFFTFTFFF,TT,,,',
-    'TTTTTTTTTTT,FFTTFT,TTTT,,==,,,bFTTTTF,FFF,,T,T,,',
-    ',TTTTTTTTTTTTTFTTTTTTTT,,==,,,,FT,,T,T,,,,,,,,~~',
-    'TTTT,TTTTTTTTT,,TTT,TTT,,==,,,,,,,T,,,T,,,~~~~~~',
-    'TTTTTTTTTT,TTTTTTT,TTTT,,==,,,,,,,,,,,,~~~~~~~,,',
-    'TTTTTTTTTTTbTTTTTTTTTT,,,==,,,b,,,,~~~~~~~,,,,,,',
-    'TTTTTT,,b,,,,,T,,TT,,,,,,==,,,~~~~~~~~~,,,,,,,,,',
+    'TTTFf,,vTTT,T,TTTTT,TTF,T==,,,,TTTFFTFTFFF,TT,,,',
+    'TTF,,~~,,TTTFFTTFT,TTTT,,==,,,bFTTTTF,FFF,,T,T,,',
+    'TTv,~~~~,fTTTTFTTTTTTTT,,==,,,,FT,,T,T,,,,,,,,~~',
+    'TT,,~~~,,,TTTT,,TTT,TTT,,==,,,,,,,T,,,T,,,~~~~~~',
+    'TTf,,v,,,TTTTTTTTT,TTTT,,==,,,,,,,,,,,,~~~~~~~,,',
+    'TTT,,TT,,TTTTTTTTTTTTT,,,==,,,b,,,,~~~~~~~,,,,,,',
+    'TTT,,,,,b,,,,,T,,TT,,,,,,==,,,~~~~~~~~~,,,,,,,,,',
     'T,TT,,,,,,,,,,,,,,ww,,,,,HH~~~~~~~~,,,,,b,T,,,TT',
     ',TT,,,,,,,,,,,w,,,,w,~~~~HH~~~,,,,,,,TT,fTF,fTTT',
     'TTT,,,,,,,w,w,wwww~~~~~~~==,,,,,,b,,ff,,,,,,ffTT',
@@ -54,7 +54,7 @@ MAPS.crossroads = {
   ],
   things: `
 # v0.190 (owner: no rod standing up on its own): Old Wick fishes the creek from its north bank, water to his right and in
-# front; tap him and he talks (one of his lines points to Ironshell's pond in the north-east corner).
+# front; tap him and he talks (one of his lines points to Ironshell's pond, out past the Marsh in the north-west).
 npc fisher 34.8 8.85
 obj fisher_kit 33 8   # v0.193: his bucket (a fish poking out) and a closed tackle box beside him
 # v0.183 seamless border with the graveyard (owner: one or two staggered hints, not a forest of them): two dead trees by the
@@ -77,16 +77,23 @@ spawn rat 1 19 31
 # west road toward the graveyard
 spawn rat 1-2 13 31
 spawn rat 3-4 6 29   # XP1 (owner, Dec 14): a level check by the graveyard road, it gets more dangerous that way
-# marsh meadow by the creek: beetles
-spawn beetle 3-4 9 13
-spawn beetle 2-3 13 12
-spawn beetle 3-4 6 14
+# The Marsh is beetle country (PN1, owner Dec 14): small beetles (2-4) on its road side, the 5-6 beetles deeper in at the
+# far north-west (moved from the north-east creek), and Ironshell's glade behind the trees past them.
+spawn beetle 3-4 13 10
+spawn beetle 3-4 16 11
+spawn beetle 3-4 12 13
+spawn beetle 3-4 15 16
+spawn beetle 2-3 20 11
+spawn beetle 5-6 4 10
+spawn beetle 5-6 7 9
+spawn beetle 5-6 3 12
+spawn beetle 5-6 7 12
+spawn beetle 5-6 5 14
+spawn beetle 5-6 10 11
 # east of the crossing, toward the sinkhole
 spawn rat 2 31 27
 spawn rat 2-3 34 24
 # along the creek and the north road
-spawn beetle 5-6 33 7
-spawn beetle 5-6 37 7
 spawn beetle 2-3 22 8
 # round the sinkhole
 spawn rat 2-3 41 26
@@ -99,14 +106,8 @@ spawn rat 3-4 3 33   # XP1 level check
 spawn rat 1-2 33 35
 spawn rat 1-2 31 37
 spawn rat 2-3 44 21   # v0.212: moved out of Ironshell's glade
-spawn beetle 5-6 45 8   # v0.212: beetles stay on the creek side, out of Ironshell's glade
-spawn beetle 3-4 6 10
-spawn beetle 5-6 36 6
-# XP1 (owner, Dec 14): more spots to train; marsh beetles 3-4, creek beetles by Ironshell 5-6 (come back after the tunnel)
+# XP1 (owner, Dec 14): more spots to train (the 5-6 beetles moved to the Marsh with Ironshell, PN1)
 spawn beetle 2-3 19 14
-spawn beetle 3-4 3 12
-spawn beetle 5-6 41 9
-spawn beetle 5-6 31 7
 # small stories and wear (heart pass, v0.59)
 obj town_gate 23 38   # v0.168: a stone gatehouse in a stone wall (matches Town 1's wall), gate open; v0.172: 6 x 4 footprint, the same gatehouse as in Town 1, walk through the arch
 obj wagon 11 32
@@ -138,17 +139,19 @@ critter rabbit 14 36.5
 critter rabbit 37.5 18.4
 # secret: a chest at the end of a deer trail in the south-west woods
 chest 5 38
-# Ironshell (v0.132, owner, Nov 27): the big mossy beetle lives on his own in the far north-east corner, where the old path
-# up to the chapel used to go; the path now ends in a little glade with a pond. Always home (a named, not a rare).
-# v0.212 (owner, Nov 28: the pond read as a puddle by the creek): a real glade behind a line of trees,
-# Dec 13 (owner: the tree line walled the glade off from the creek bank): two worn gaps through it, at x 39-40 and 43-44, a bigger pond set
-# back from the creek, his mossy bed on the east bank (Dec 13, owner: the shed shell came out, too much for what it adds), the sinkhole path fading in at the south edge.
-named ironshell 7 44 15   # XP1 (owner, Dec 14): harder than Gnawbone, a level 7 named to come back for
-critter fishjump 39.5 14.6   # Dec 13 (owner): fish jump in Ironshell's pond too
-critter frog 43.6 14.7   # Dec 13: moved off the fish bones by his shell
+# Ironshell (v0.132, owner, Nov 27): the big mossy beetle, always home (a named, not a rare).
+# PN1 (owner, Dec 14 15:45): his old glade by the north-east creek sat right by Gnawbone's sinkhole and that side was crowded,
+# so he lives in the Marsh now: a pond glade in the far north-west, behind a tree line with two worn gaps (x 3-4 and 7-8),
+# past the 5-6 beetles. The north-east pond stays as plain scenery (fish, frogs, fireflies).
+named ironshell 7 8 5   # XP1: harder than Gnawbone, a level 7 named to come back for
+critter fishjump 39.5 14.6   # the north-east pond: fish still jump
+critter frog 43.6 14.7
 critter frog 36.6 15.4
 critter frog 41.4 17.3
 critter firefly 40 14 3
+critter frog 3.5 5.6   # Ironshell's pond in the Marsh
+critter frog 7.4 6.6
+critter firefly 5 5 3
 label 24 24 Crossroads
 label 40 19 Sinkhole
 label 25 9 Old bridge
