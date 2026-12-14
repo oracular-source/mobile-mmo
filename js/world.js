@@ -892,7 +892,7 @@ function updateAreaCritters(A,dt){
           // A frog with no water within reach just hides in the reeds.
           if(w){c.st='leap';c.t=0;c.fx=c.x;c.fy=c.y;c.tx=w.x;c.ty=w.y;c.dir=w.x>c.x?1:-1}else{c.st='gone';c.t=0}}}
       else if(c.st==='leap'){const k=Math.min(1,c.t/0.35);c.x=c.fx+(c.tx-c.fx)*k;c.y=c.fy+(c.ty-c.fy)*k;c.jump=Math.sin(k*Math.PI)*6;
-        if(k>=1){c.st='gone';c.t=0;c.jump=0;A.rip.push({x:c.tx,y:c.ty,t:0,big:1})}}
+        if(k>=1){c.st='gone';c.t=0;c.jump=0;A.rip.push({x:c.tx,y:c.ty,t:0,big:1});ambCrit('frog_plop',{x:c.tx,y:c.ty})}}
       else if(c.t>8&&home>110){c.st='sit';c.x=c.hx;c.y=c.hy;c.t=0}}
     else if(c.kind==='rabbit'){
       // (v0.59) sits and nibbles, now and then hops a step; gets close and it bolts away from you and is gone in the trees.

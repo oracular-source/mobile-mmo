@@ -5,7 +5,12 @@
 // Phone speakers: keep energy 300 Hz–3 kHz; nothing important below 250 Hz (phones can't play it).
 const AMB_LEVEL=1;    // overall ambience level (later its own slider in Settings → Sound)
 const AMB_SOLO=1;     // level of a spot sound played on its own (soundboard buttons)
-const AMB_FAR={vol:0.4,lp:1100,rev:0.25}; // a spot heard far away: quieter, duller, more echo
+const AMB_FAR={vol:0.4,lp:1100,rev:0.25};
+// Distance (owner, Dec 13 23:27: dynamic, not "full volume or nothing"): ref = tiles of full volume round a source;
+// roll = how fast it falls after that (inverse curve, tapered to silence at the spot's range); lpNear/lpFar = the
+// treble (Hz) heard right beside it / at the edge of its range (smooth in between); pan = how hard a sound beside you
+// leans left/right; edge = tiles past the screen edge a source can still be heard from (so a fire fades out, not cuts).
+const AMB_DIST={ref:1.5,roll:0.6,lpNear:14000,lpFar:1600,pan:0.8,edge:2,voices:14}; // voices: most scenery sounds ringing at once // a spot heard far away: quieter, duller, more echo
 // Takes for the soundboard. bed = bed level (0 = no bed), rate = how often spots fire (x), lively = also play `lively` spots.
 const AMB_TAKES={
   a:{name:'A · Sparse',note:'no background; a sound from the scenery every so often (RuneScape-like)',bed:0,rate:0.7,lively:0},
@@ -383,8 +388,8 @@ Object.assign(AMB_BEDS,{
 Object.assign(AMB_SOUNDS,{
   // a stretch of campfire crackling (~1.7 s): two dozen tiny 1-7 ms ticks of bright noise in uneven little clusters,
   // most faint and a few sharp, two louder sap pops with a small woody knock, over a soft hiss that swells and fades
+  // Dec 13 23:27 (owner): the hissy body layer under the pops read as a maraca shake; cut, only the crackle pops stay.
   amb_tw_crackle:{vol:0.6,rev:0.04,layers:[
-    {wave:'noise',hp:1000,lp:3200,att:0.3,dur:1.4,vol:0.05,trem:[5,0.6]},
     {wave:'impulse',hit:0.001,att:0.0005,bp:1999,q:0.9,vol:0.16,at:0.009},
     {wave:'impulse',hit:0.0021,att:0.0005,bp:2263,q:0.9,vol:0.12,at:0.018},
     {wave:'impulse',hit:0.0021,att:0.0005,bp:3343,q:0.9,vol:0.12,at:0.039},
@@ -470,6 +475,29 @@ Object.assign(AMB_SOUNDS,{
     {wave:'sine',f0:700,f1:540,drop:0.03,dur:0.04,att:0.002,vol:0.3,at:0.003}]}
 });
 
+// Dec 13 23:27 (owner's walk): small, light sounds with a source you can see.
+Object.assign(AMB_SOUNDS,{
+  // a light babbling brook: a handful of tiny water bubbles (quick rising blips), no hiss (the old laps read as whooshing)
+  amb_brook:{vol:0.08,rev:0.12,layers:[
+    {wave:'sine',f0:520,f1:980,drop:0.03,dur:0.045,att:0.002,vol:0.5},
+    {wave:'sine',f0:700,f1:1250,drop:0.025,dur:0.04,att:0.002,vol:0.35,at:0.07},
+    {wave:'sine',f0:430,f1:820,drop:0.035,dur:0.05,att:0.002,vol:0.45,at:0.16},
+    {wave:'sine',f0:820,f1:1400,drop:0.02,dur:0.035,att:0.002,vol:0.25,at:0.21},
+    {wave:'sine',f0:600,f1:1050,drop:0.03,dur:0.045,att:0.002,vol:0.3,at:0.3}]},
+  // a frog landing in the water: one round "bloop" (a low blip gliding up) and a tiny drop
+  crit_plop:{vol:0.3,rev:0.1,layers:[
+    {wave:'sine',f0:260,f1:780,drop:0.05,dur:0.09,att:0.003,vol:0.6},
+    {wave:'sine',f0:900,f1:1500,drop:0.02,dur:0.03,att:0.002,vol:0.2,at:0.09}]},
+  // a cricket: three quick high pulses, soft (owner: background, never annoying, under the frogs)
+  crit_cricket:{vol:0.05,rev:0.08,layers:[
+    {wave:'sine',f0:4300,dur:0.035,att:0.004,vol:0.5},
+    {wave:'sine',f0:4300,dur:0.035,att:0.004,vol:0.45,at:0.05},
+    {wave:'sine',f0:4300,dur:0.035,att:0.004,vol:0.4,at:0.1}]},
+  // moths round a lantern: a faint wing buzz that swells and fades
+  crit_buzz:{vol:0.12,rev:0.04,layers:[
+    {wave:'sawtooth',f0:185,f1:200,drop:0.6,dur:0.7,att:0.25,vol:0.4,bp:700,q:2,trem:[38,0.5]}]}
+});
+
 // Per area (owner, Dec 13: take C's level; nearby sounds come from things you can see). bed: the area's quiet layer
 // (AMB_BEDS name), bedVol, spotVol. loops: zones that fade in near their source [{bed, at, range (tiles), vol}].
 // spots: [{s: AMB_SOUNDS name, at: where from ('obj:a,b' map objects, 'tile:~F' map tiles, 'room' anywhere close,
@@ -490,8 +518,8 @@ const AMBIENCE={
   crossroads:{bed:'wind_open',loops:[{bed:'bed_creek',at:'tile:~',range:7},{bed:'bed_fire',at:'obj:campfire',range:5}],spots:[
     {s:'amb_chirp',at:'tile:T',range:10,every:[6,14],pitch:[0.9,1.15],vol:[0.6,1],burst:[1,3],burstGap:[0.25,0.6]},
     {s:'amb_tw_crackle',at:'obj:campfire',range:8,every:[0.35,1],vol:[0.35,0.9],pitch:[0.9,1.15]},
-    {s:'amb_gy_lap',at:'tile:~',range:7,every:[1,2.4],pitch:[1.05,1.3],vol:[0.5,1]},
-    {s:'amb_gy_drip',at:'tile:~',range:6,every:[1.5,4],pitch:[1.1,1.4],vol:[0.4,0.8],burst:[1,2],burstGap:[0.15,0.4]},
+    {s:'amb_brook',at:'tile:~',range:7,every:[0.35,0.9],pitch:[0.8,1.3],vol:[0.4,1]},
+    {s:'crit_buzz',at:'crit:moth',range:4,every:[2,5],pitch:[0.9,1.15],vol:[0.5,1]},
     {s:'amb_ww_peck',at:'tile:T',range:12,every:[30,60],pitch:[0.95,1.05]}]},
   // Wolfwood: owls, twigs, a woodpecker and a raven in the trees you can see; the campfire crackles; the wolf howl is
   // the one sound from off screen.
@@ -505,10 +533,10 @@ const AMBIENCE={
   // Sunken Graveyard: the pool drips and laps steadily as you get close; a raven in the dead oak; the bell tower's toll is
   // the one sound allowed from off screen (offscreen:1).
   graveyard:{bed:'bed_gy_wind',loops:[{bed:'bed_pool',at:'tile:~',range:6}],spots:[
-    {s:'amb_gy_drip',at:'tile:~',range:8,every:[1.5,4],pitch:[0.85,1.2],vol:[0.6,1],burst:[1,3],burstGap:[0.4,1.2]},
+    {s:'crit_cricket',at:'tile:~',range:7,every:[1.5,4],pitch:[0.95,1.08],vol:[0.5,1],burst:[2,4],burstGap:[0.3,0.45]},
     {s:'amb_gy_lap',at:'tile:~',range:7,every:[2,5],pitch:[0.9,1.1],vol:[0.6,1]},
     {s:'amb_gy_raven',at:'obj:dead_oak tile:t',range:14,every:[20,40],pitch:[0.92,1.06],burst:[1,2],burstGap:[0.5,0.9]},
-    {s:'amb_gy_bell',at:'obj:bell_tower',range:45,offscreen:1,every:[45,80],pitch:[0.98,1.02],first:10,burst:[1,2],burstGap:[3.5,4.5]}]},
+    {s:'amb_gy_bell',at:'obj:bell_tower',range:45,offscreen:1,ref:4,roll:0.9,every:[45,80],pitch:[0.98,1.02],first:10,burst:[1,2],burstGap:[3.5,4.5]}]},
   // Ruined Chapel: the book pyre crackles; the pond laps; birds in the trees; the fallen bell. Fish make their own splash.
   chapel:{bed:'bed_ch_wind',loops:[{bed:'bed_brazier',at:'obj:book_pyre',range:4},{bed:'bed_pool',at:'tile:~',range:4,vol:0.8}],spots:[
     {s:'amb_ch_finch',at:'tile:T,F',range:10,every:[9,16],pitch:[0.9,1.12],vol:[0.6,1]},
@@ -528,7 +556,6 @@ const AMBIENCE={
     {s:'amb_cy_drip',at:'room',range:8,every:[5,12],pitch:[0.92,1.1],vol:[0.6,1],burst:[1,2],burstGap:[0.8,1.8]},
     {s:'amb_cy_bones',at:'mob:cskel,boss1',nearest:1,range:9,every:[6,14],pitch:[0.9,1.1]},
     {s:'crit_bat',at:'mob:kbat',nearest:1,range:8,every:[1.5,3.5],pitch:[0.9,1.15],vol:[0.5,1]},
-    {s:'amb_cy_grind',at:'obj:sarcophagus,coffin',range:9,every:[40,70],pitch:[0.9,1.05]},
     {s:'amb_tw_crackle',at:'obj:brazier',range:5,every:[0.6,1.5],vol:[0.25,0.5],pitch:[1.05,1.3]},
     {s:'amb_cy_pebble',at:'room',range:8,every:[25,45],pitch:[0.9,1.15]}]},
   // Dungeon 1 floor 1: drips; the flooded chamber laps as you get close; braziers crackle; the muffled bell is the one
@@ -547,11 +574,14 @@ const AMBIENCE={
     {s:'amb_d2_whisper',at:'room',range:8,every:[30,55],pitch:[0.9,1.1]},
     {s:'amb_d2_swell',at:'far',every:[40,70],pitch:[1,1],first:10}]},
 };
+// Dec 13 23:27: crossroads water = brook bubbles; graveyard pond drips out, crickets in; crypt stone grind cut; the
+// graveyard bell falls off more with distance (ref 4, roll 0.9): quiet far off, full beside the tower.
 // Critters (called from js/world.js as they react). s: sounds played together, at: their offsets (s), p: chance each
 // plays, delay: random wait (crows taking off together caw a moment apart), range: tiles, max per win s (a flock is
 // capped so it never turns to noise), vol/pitch ranges.
 const AMB_CRITTER={
   crow:{s:['crit_caw','crit_wings'],at:[0,0.05],p:[1,0.8],delay:[0,0.35],range:14,max:4,win:0.8,pitch:[0.92,1.08]},
+  frog_plop:{s:['crit_plop'],range:9,pitch:[0.85,1.15],vol:[0.6,1]}, // the frog lands in the water (owner, Dec 13 23:27)
   frog:{s:['crit_frog'],range:9,max:2,win:1,pitch:[0.9,1.12],vol:[0.6,1]},
   rabbit:{s:['crit_rustle','amb_ww_twig'],at:[0,0.08],p:[1,0.5],range:10,pitch:[0.9,1.1]},
   deer:{s:['crit_deer'],range:12,pitch:[0.95,1.05]},

@@ -15,7 +15,7 @@
 // 4. critters: js/world.js calls ambCritter(kind, x, y) when a crow takes off, a frog croaks, a rabbit bolts...
 // Uses Math.random only (never the game's rng()), so the sim never changes. Everything goes through one bus with its own
 // slider (Settings → Sound → Ambience).
-let ambNow=null,ambBusN=null,ambClock=0;
+let ambNow=null,ambBusN=null,ambClock=0,ambVoices=[];
 function ambT(){return typeof T!=='undefined'?T:16} // tile size (the soundboard page has no game loaded)
 function ambVolume(){const s=typeof settings!=='undefined'?settings:null;return (s&&typeof s.ambVol==='number'?s.ambVol:70)/100}
 function ambBus(){if(!actx)return null;if(!ambBusN){ambBusN=actx.createGain();ambBusN.connect(amaster)}return ambBusN}
@@ -41,14 +41,26 @@ function ambBedDrift(b,t0,t1){b.parts.forEach(P=>{const L=P.L;if(!L)return;
 function ambBedStop(b,t){if(!b)return;b.bus.gain.cancelScheduledValues(t);b.bus.gain.setValueAtTime(b.bus.gain.value,t);b.bus.gain.linearRampToValueAtTime(0,t+0.8);
   b.parts.forEach(P=>{try{P.stop(t+0.9)}catch(e){}});setTimeout(()=>{try{b.bus.disconnect()}catch(e){}},1100)}
 // One sound from AMB_SOUNDS at a level, a side (-1 left .. 1 right) and optionally far (duller, more echo).
+// far: true = an unplaced far-off sound (quiet, dull, echoey); a number 0..1 = how far across its range a placed sound
+// is (Dec 13 23:27, owner: no cliffs): the treble fades and the echo grows smoothly with distance, like air absorption
+// in game engines, instead of switching to "far" at one line.
 function ambPlay(ctx,nb,rv,out,name,t,vol,pan,far,pitch){const R=AMB_SOUNDS[name];if(!R)return 0;
-  let o=out;if(ctx.createStereoPanner){const p=ctx.createStereoPanner();p.pan.value=Math.max(-0.9,Math.min(0.9,pan||0));p.connect(out);o=p}
-  const R2=far?Object.assign({},R,{rev:(R.rev||0)+AMB_FAR.rev}):R;
-  return sfxBuildSound(ctx,nb,rv,o,R2,t,pitch||1,vol*(R.vol||1)*(far?AMB_FAR.vol:1),far?AMB_FAR.lp:0)-t}
+  let o=out;if(ctx.createStereoPanner){const p=ctx.createStereoPanner();p.pan.value=Math.max(-0.85,Math.min(0.85,pan||0));p.connect(out);o=p}
+  const f=far===true?1:(typeof far==='number'?Math.max(0,Math.min(1,far)):0),R2=f>0?Object.assign({},R,{rev:(R.rev||0)+AMB_FAR.rev*f}):R;
+  const lp=far===true?AMB_FAR.lp:(f>0.1?Math.round(AMB_DIST.lpNear*Math.pow(AMB_DIST.lpFar/AMB_DIST.lpNear,f)):0);
+  return sfxBuildSound(ctx,nb,rv,o,R2,t,pitch||1,vol*(R.vol||1)*(far===true?AMB_FAR.vol:1),lp)-t}
 // How loud a sound d px away is, heard up to `range` px: full close by, fading smoothly to nothing at the edge.
-function ambFall(d,range){const k=Math.max(0,1-d/range);return k*k*(3-2*k)}
+// Owner (Dec 13 23:27): volume should change smoothly with distance, not "full or nothing". Game engines use an inverse
+// curve: full inside a small inner radius (ref), then falling off quickly at first and slowly after (Web Audio's
+// "inverse" model, Unreal's/Unity's logarithmic one). Roblox's "inverse tapered" takes the lower of that and a curve
+// that reaches silence at the max range; we do the same so a sound still ends cleanly at its range.
+function ambFall(d,range,ref,roll){ref=(ref||AMB_DIST.ref)*ambT();roll=roll==null?AMB_DIST.roll:roll;if(d>=range)return 0;
+  const inv=ref/(ref+roll*(Math.max(d,ref)-ref)),q=d/range,taper=1-q*q;return Math.min(inv,taper)}
+// Where a sound sits left/right: the direction to it (not the raw distance), so something right beside you pans hard and
+// something far off in the same direction still leans that way; ~equal-power panning by the StereoPanner.
+function ambPan(dx,d){return dx/Math.max(d,AMB_DIST.ref*ambT())*AMB_DIST.pan}
 // Where a spot or zone can come from in this area (pixel centres), cached per area. null = not placed.
-function ambSources(A,at){if(!A||!at||at==='far'||at==='room'||at.indexOf('mob:')===0)return null;A.ambSrc=A.ambSrc||{};if(A.ambSrc[at])return A.ambSrc[at];
+function ambSources(A,at){if(!A||!at||at==='far'||at==='room'||at.indexOf('mob:')===0||at.indexOf('crit:')===0)return null;A.ambSrc=A.ambSrc||{};if(A.ambSrc[at])return A.ambSrc[at];
   const out=[];
   at.split(' ').forEach(part=>{const [kind,list]=part.split(':'),ks=(list||'').split(',');
     if(kind==='obj')(A.objs||[]).forEach(o=>{if(ks.indexOf(o.kind)>=0)out.push({x:(o.x+(o.w||1)/2)*ambT(),y:(o.y+(o.h||1)/2)*ambT()})});
@@ -56,24 +68,28 @@ function ambSources(A,at){if(!A||!at||at==='far'||at==='room'||at.indexOf('mob:'
   return A.ambSrc[at]=out}
 // Owner (Dec 13 23:05): a sound needs something you can see making it, so placed sounds only come from sources on
 // screen (a tile of slack at the edges); only a spot marked offscreen:1 (or 'far') may come from out of view.
-function ambOnScreen(p){if(typeof camX==='undefined'||typeof VW==='undefined')return true;const m=ambT();
+function ambOnScreen(p){if(typeof camX==='undefined'||typeof VW==='undefined')return true;const m=ambT()*AMB_DIST.edge;
   return p.x>camX-m&&p.x<camX+VW+m&&p.y>camY-m&&p.y<camY+VH+m}
 // Live monsters of the listed types ('mob:cskel,boss1'): bones rattle from a real skeleton, bats chitter from a real bat.
 function ambMobs(at){if(typeof mobs==='undefined')return [];const ks=at.slice(4).split(',');return mobs.filter(m=>m&&!m.dead&&ks.indexOf(m.type)>=0)}
+// Critters of the listed kinds ('crit:moth'): the moths buzzing round a lantern hum from the lantern they circle.
+function ambCrits(at){if(typeof critters==='undefined')return [];const ks=at.slice(5).split(',');return critters.filter(c=>ks.indexOf(c.kind)>=0).map(c=>({x:c.hx,y:c.hy-6}))}
 function ambRR(a,d){return a?a[0]+(a[1]-a[0])*Math.random():d}
 // Play one spot sound (with its burst) from where it comes from. Live game: from a real source within range of you.
 // Soundboard (no map): from a random spot at a random distance.
 function ambFire(S,A,lx,ly,t,vol){const ctx=actx,bus=ambBus(),R=(S.range||12)*ambT();let x,y,far=false;
   if(S.at==='far'){far=true;x=lx+(Math.random()*2-1)*R;y=ly}
   else{const src=ambSources(A,S.at);
-    const live=A&&S.at.indexOf('mob:')===0?ambMobs(S.at):null;
+    const live=A&&S.at.indexOf('mob:')===0?ambMobs(S.at):A&&S.at.indexOf('crit:')===0?ambCrits(S.at):null;
     if(live||src){const near=(live||src).filter(p=>Math.abs(p.x-lx)<R&&Math.abs(p.y-ly)<R&&Math.hypot(p.x-lx,p.y-ly)<R&&(S.offscreen||ambOnScreen(p)));if(!near.length)return;
       const p=S.nearest?near.reduce((b,q)=>Math.hypot(q.x-lx,q.y-ly)<Math.hypot(b.x-lx,b.y-ly)?q:b):near[Math.floor(Math.random()*near.length)];x=p.x;y=p.y}
     else{const a=Math.random()*6.283,r=(S.at==='room'?ambRR([2,6]):ambRR([1,R/T*0.8]))*ambT();x=lx+Math.cos(a)*r;y=ly+Math.sin(a)*r}}
-  const d=Math.hypot(x-lx,y-ly),k=far?1:ambFall(d,R);if(k<0.02)return;
-  if(!far&&d>R*0.6)far=true; // the far end of the range sounds far: duller, more echo
-  const pan=(x-lx)/(R*0.6),v=vol*(S.v?ambRR(S.v):ambRR(S.vol,1))*k,n=S.burst?Math.round(ambRR(S.burst)):1;let tt=t;
-  for(let i=0;i<n;i++){ambPlay(ctx,anoise,arev,bus,S.s,tt,v,pan,far,ambRR(S.pitch,1));tt+=ambRR(S.burstGap,0.3)}}
+  const d=Math.hypot(x-lx,y-ly),k=far?1:ambFall(d,R,S.ref,S.roll);if(k<0.01)return;
+  // Voice cap (like Unity's/Wwise's voice limits): with many sounds already ringing, skip the quiet far ones first.
+  ambVoices=ambVoices.filter(e=>e>ctx.currentTime);if(ambVoices.length>=AMB_DIST.voices&&k<0.5)return;
+  if(!far)far=d/R; // placed: muffle and echo grow smoothly with distance
+  const pan=far===true?(x-lx)/(R*0.6):ambPan(x-lx,d),v=vol*(S.v?ambRR(S.v):ambRR(S.vol,1))*k,n=S.burst?Math.round(ambRR(S.burst)):1;let tt=t;
+  for(let i=0;i<n;i++){const L=ambPlay(ctx,anoise,arev,bus,S.s,tt,v,pan,far,ambRR(S.pitch,1));ambVoices.push(tt+(L||0.5));tt+=ambRR(S.burstGap,0.3)}}
 // Start an area. key = the map name (AMBIENCE key). In the game this runs from ambTick when you change area; the
 // soundboard calls it with a take.
 function ambStart(key,take){ambStop();const A0=typeof AMBIENCE!=='undefined'&&AMBIENCE[key];if(!A0||!sfxOn())return;audioWake();if(!actx||actx.state!=='running'){ambNow={key:key,wait:1};return}
@@ -107,16 +123,16 @@ function ambFolk(){if(typeof AMB_FOLK==='undefined'||typeof curArea!=='function'
   A.folk.forEach(e=>{const ev=AMB_FOLK[e.folk],d=TOWNSFOLK[e.folk];if(!ev||!d)return;
     if(!d.total)d.total=d.seq.reduce((a,b)=>a+b[1],0);const t=((time+e.ph*7)*1000)%d.total,last=e.ambT;e.ambT=t;if(last==null)return;
     ev.forEach(E=>{const hit=last<=t?(E.at>last&&E.at<=t):(E.at>last||E.at<=t);if(!hit)return;
-      const R=(E.range||12)*ambT(),dd=Math.hypot(e.x-player.x,e.y-player.y),k=ambFall(dd,R);if(k<0.02)return;
-      ambPlay(actx,anoise,arev,ambBus(),E.s,actx.currentTime+0.01,SFX_BASE*AMB_LEVEL*k*(E.vol||1),(e.x-player.x)/(R*0.6),dd>R*0.6,0.97+Math.random()*0.06)})})}
+      const R=(E.range||12)*ambT(),dd=Math.hypot(e.x-player.x,e.y-player.y),k=ambFall(dd,R);if(k<0.01)return;
+      ambPlay(actx,anoise,arev,ambBus(),E.s,actx.currentTime+0.01,SFX_BASE*AMB_LEVEL*k*(E.vol||1),ambPan(e.x-player.x,dd),dd/R,0.97+Math.random()*0.06)})})}
 // A critter did something (js/world.js): play its sound from where it is. Crows taking off together each caw a moment
 // apart (a murder of crows), capped so a big flock doesn't become noise.
 const ambCritLast={};
 function ambCritter(kind,x,y){const C=AMB_CRITTER[kind];if(!C||!sfxOn()||!actx||actx.state!=='running'||typeof player==='undefined')return;
   if(ambBus())ambBusN.gain.value=ambVolume();
   const now=actx.currentTime,L=ambCritLast[kind]=(ambCritLast[kind]||[]).filter(t=>now-t<(C.win||1));if(L.length>=(C.max||2))return;L.push(now);
-  const R=(C.range||12)*ambT(),d=Math.hypot(x-player.x,y-player.y),k=ambFall(d,R);if(k<0.02)return;
-  const t=now+0.02+ambRR(C.delay,0),pan=(x-player.x)/(R*0.6),v=SFX_BASE*AMB_LEVEL*k,far=d>R*0.6;
+  const R=(C.range||12)*ambT(),d=Math.hypot(x-player.x,y-player.y),k=ambFall(d,R);if(k<0.01)return;
+  const t=now+0.02+ambRR(C.delay,0),pan=ambPan(x-player.x,d),v=SFX_BASE*AMB_LEVEL*k,far=d/R;
   C.s.forEach((n,i)=>{if(C.p&&Math.random()>C.p[i])return;ambPlay(actx,anoise,arev,ambBus(),n,t+(C.at?C.at[i]:0),v*ambRR(C.vol,1),pan,far,ambRR(C.pitch,1))})}
 // One spot sound on its own (soundboard buttons).
 function ambOne(name,far){if(!sfxOn())return;audioWake();if(!actx)return;ambPlay(actx,anoise,arev,ambBus(),name,actx.currentTime+0.02,SFX_BASE*AMB_LEVEL*AMB_SOLO,0,far)}
