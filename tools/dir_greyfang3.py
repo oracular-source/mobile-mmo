@@ -29,6 +29,9 @@ TEETH FIX (Dec 13, owner: clamped teeth read as "piano keys"; references in tool
   one upper and one lower canine, staggered, the gap dark, the lip line as the closed mouth's; the front clamp a dark
   upper lip under the nose, the two upper canines at its corners and the two lower ones inside them. The side gape
   already showed canines only; the front gape keeps its 3 + 3 fangs. Everything else unchanged.
+BUCK-TEETH FIX (Dec 13, owner: "kinda has buck teeth, almost like a rodent looking from the side"): the side gape's and
+  clamp's canines moved BACK from the nose tip to under the eye-to-nose middle (as the blight wolf's in dir_wolf3), the
+  upper one hanging over the lower lip, the lower one rising behind it; the front of the snout is dark lip, no tooth.
 
 REFERENCES (round 3 quick check, Dec 11): searched "pixel wolf side view sprite" (LPC wolf, Elthen's and
 finalbossblues' wolf packs, sanctumpixel), "video game wolf bite animation" (LPC wolf, zivatar / pigrider wolf
@@ -174,10 +177,10 @@ HEAD_OPEN = [            # smear: the jaws open as a V from the hinge under the 
     "wwAAAAdmdAAAA...",
     "AAAAAAaddaAAAANN",
     "AAAAaaaaaaaaaaNN",
-    "AAAaAadNNNNNNNw.",  # the upper jaw's edge; the open mouth; the upper canine under the nose
-    "AAAaAaaddrrNNNw.",  # the canine 2 rows long; the lower lip line runs down from the hinge: a V
-    "AAAaaaaaaddrNNN.",  # open right to the front between the canines
-    "AAAAaaaaaaaddNw.",  # the lower canine rising at the jaw's tip
+    "AAAaAadNNNNwNNd.",  # buck-teeth fix (Dec 13): the upper canine (col 11) sits BACK under the eye-to-nose middle,
+    "AAAaAaaddrrwNNN.",  # 2 rows long; the jaw's tips are dark lip, no tooth at the front of the snout (= rodent)
+    "AAAaaaaaawdrNNN.",  # the lower canine (col 9) rising behind it off the lower lip line (the V), a dark gap between
+    "AAAAaaaaaaaddNd.",  # the lower jaw's tip: dark lip, no tooth
     ".AAAaaaaaaaaaaa.",  # the dropped lower jaw
     "....ddddddddddd.",  # its dark underside
 ]
@@ -189,9 +192,9 @@ HEAD_CLAMP = [           # hit: clamped shut on the face: the upper fangs down, 
     "wwAAAAdmdAdAA...",
     "AAAAAAaddaAAANN.",
     "AAAAaaaaaaaaaNN.",
-    "AAAaAadddddNwN..",  # teeth fix (Dec 13): the lip line (as the closed mouth), ONE upper canine (col 12) down...
-    "AAAAAaadddwNwk..",  # ...past ONE lower canine (col 10) coming up, the gap dark: clamped fangs
-    "AAAAaaaaaawaa...",  # lower jaw, the lower canine's root
+    "AAAaAaddddwddN..",  # buck-teeth fix (Dec 13): ONE upper canine (col 10) set back under the eye-to-nose middle...
+    "AAAAAaadwNwaak..",  # ...curving down over the lower lip, ONE lower canine (col 8) up behind it, the gap dark;
+    "AAAAaaaawaaaa...",  # the snout's front is lip and fur, no tooth at the tip (that read as a rodent)
     "AAAAddddddd.....",
 ]
 

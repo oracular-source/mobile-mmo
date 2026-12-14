@@ -27,6 +27,9 @@ MODEL SHEET (fill pixels; outline from each part's own ring, stamped back to fro
   a pale inner edge; feet 2 px.
 - Colours: light from the top-left: dome 'C', sheen 'H'/'h' top-left, edges 'c', underside 'D'; legs and head
   'q'/'Q'; eyes 'e'.
+ROUND 2 (owner, Dec 13): NE/NW redrawn for both: the back of the head and the two pincers stick out past the far
+(up-right) end of the dome, steady in the walk (no feelers there: their twitch read as the pincers jittering);
+Ironshell NE loses its far-front leg spike (the 'spiky fringe' on top). Everything else as round 1.
 Kept as they are: the side stand (REDO_SPR, v0.306 straight pincers) and the approved front/back walks (tools/ns_beetles.py
 S_FRAMES / N_FRAMES; the front/back attacks are rebuilt from the same parts and assert-equal to them at rest). New: the
 side walk's two steps (the live single 'step' replaced by A / B triplet steps on the stand's body), both diagonals,
@@ -35,7 +38,7 @@ still fits: same shell, head, feelers and legs.
 Anchors: side attack frames are E_EXTRA columns wider than the stand, anchored on the left like the stand; front
 attack frames have FRONT_PAD empty-ish rows under the stand's ground row (for the pincers in the lunge): anchor them
 FRONT_PAD rows lower; back attack frames have N_PAD rows on top (the lunge away + the pincer tips), feet on the bottom
-row as the stand. Diagonals are drawn on their own canvases (beetle 23 x 13 / 23 x 12, Ironshell 34 x 20 / 33 x 19),
+row as the stand. Diagonals are drawn on their own canvases (beetle SE 23 x 13 / NE 27 x 13, Ironshell SE 34 x 20 / NE 38 x 19, padded),
 feet on the bottom rows.
 Walk loop [stand, A, stand, B], 170 ms a beat; A and B = the two leg triplets. Attacks: wind (pincers open wide,
 head up), smear (lunge forward 1 px, pincers at their widest), hit (pincers clamped, tips crossed, head down into
@@ -140,8 +143,12 @@ def beetle_se(pose):
     return f.rows()
 
 # NE (up-right): the same dome turned the other way: rear down-left (nearer, lower, the dark underside of the rear
-# showing), the head hidden under the far end; only the two pincer tips and the feeler clubs poke out up-right.
-# Near legs (his right side) out of the lower-right flank, far legs as stubs past the upper-left edge.
+# showing). Round 2 (owner, Dec 13: "the head is long enough that it would show"): the back/top of the head pokes out
+# past the far (up-right) end of the dome as a dark block lit on its top edge (no eyes: it faces away), and both
+# pincers stick out beyond it toward the up-right, curving in so the pale tips nearly meet on the walk line. No
+# feelers here (at 1x they were the "something weird moving on the pincers"); the head and pincers never move in the
+# walk, only the legs tick. Near legs (his right side) out of the lower-right flank, far legs as stubs past the
+# upper-left edge.
 B_NE_SHELL = [   # B_SE_SHELL's outline mirrored (the same oval turned), lit from the top-left, the rear's dark
     ".......ccCCc..",   # underside at the lower left, the seam running from the rear tip up-right to the head
     ".....cChHCCCc.",
@@ -161,14 +168,23 @@ B_NE_LEGS = [
     ('nb', [(8, 8), (8, 9), (7, 10)], [(8, 8), (9, 9), (9, 10)], [(8, 8), (7, 9), (6, 10)]),
 ]
 
+B_NE_HEAD = [   # the back of the head, behind the dome's front end (its lower-left part is covered by the dome)
+    "..QQ.",
+    ".QQqQ",
+    "qqQqq",
+    ".qqq.",
+]
+B_NE_PINCERS = (   # far one (upper-left jaw) and near one (lower-right jaw), tips 'h' pointing at each other
+    {(20, 2): 'Q', (21, 1): 'Q', (22, 1): 'h'},
+    {(20, 5): 'Q', (21, 4): 'Q', (22, 4): 'Q', (23, 3): 'h'},
+)
+
 def beetle_ne(pose):
-    f = Frame(21, 12)
-    t = feelers_tw(pose)
-    f.part({(15, 1): 'Q', (16, 0): 'h'}, ring=False)          # far pincer tip
-    f.part({(17, 3): 'Q', (18, 2): 'h'}, ring=False)          # near pincer tip
-    f.put(19, 4, 'k'); f.put(20, 3 + (t > 0), 'Q')            # near feeler club
-    legs(f, B_NE_LEGS, pose)
-    f.part(art(B_NE_SHELL, 2, 1))
+    f = Frame(25, 13)
+    for pin in B_NE_PINCERS: f.part(pin, ring=False)
+    f.part(art(B_NE_HEAD, 15, 2))
+    legs(f, [(n, *[[(x, y + 1) for x, y in path] for path in ps]) for n, *ps in B_NE_LEGS], pose)
+    f.part(art(B_NE_SHELL, 2, 2))
     return f.rows()
 
 # =====================================================================================================================
@@ -218,8 +234,8 @@ def ironshell_se(pose):
     f.put(27 + (t > 0), 5 - (t < 0), 'Q')
     return f.rows()
 
-I_NE_LEGS = [
-    ('ff', [(16, 3), (15, 2), (15, 1), (14, 0)], [(16, 3), (16, 2), (16, 1), (15, 0)], [(16, 3), (15, 2), (14, 1), (13, 1)], -1),
+I_NE_LEGS = [   # round 2: no far-front leg (it stuck up over the dome as a spike: the "spiky fringe" on top); the
+    # other far legs come out of the upper-LEFT edge, well away from the head and pincers
     ('fm', [(9, 5), (8, 4), (7, 3), (6, 3)], [(9, 5), (8, 4), (8, 3), (7, 2)], [(9, 5), (8, 5), (7, 4), (6, 4)], -1),
     ('fb', [(3, 8), (2, 7), (1, 6), (0, 6)], [(3, 8), (2, 7), (1, 6), (1, 5)], [(3, 8), (2, 8), (1, 8), (0, 8)], 1),
     ('nf', [(22, 9), (23, 9), (24, 10), (25, 11), (25, 12)], [(22, 9), (23, 9), (24, 9), (25, 10), (26, 11)],
@@ -228,16 +244,27 @@ I_NE_LEGS = [
      [(19, 12), (20, 13), (21, 14), (21, 15), (21, 16)], 1),
     ('nb', [(14, 14), (15, 15), (16, 16), (16, 17)], [(14, 14), (15, 15), (16, 15), (17, 16)], [(14, 14), (15, 15), (15, 16), (15, 17)], 1),
 ]
+I_NE_HEAD = [   # the back/top of the head, its lower-left part behind the dome's front end; lit along the top edge
+    "...QQQ..",
+    "..QQqqQ.",
+    ".QqqqqqQ",
+    "qqqqqqqq",
+    ".qqqqqq.",
+    "..qqqq..",
+]
+I_NE_PINCERS = (   # out of the head's front toward the up-right, open like a stag beetle's: grey outer edge, pale
+    # inner edge, the far jaw rising and the near jaw reaching out, both tips curling in toward each other
+    {(28, 4): 'Q', (29, 4): 'h', (29, 3): 'Q', (30, 3): 'h', (30, 2): 'Q', (31, 2): 'Q', (32, 1): 'H'},    # far jaw
+    {(30, 7): 'Q', (31, 7): 'Q', (31, 6): 'h', (32, 6): 'Q', (32, 5): 'h', (33, 5): 'Q', (33, 4): 'Q',
+     (33, 3): 'H'},                                                                                          # near jaw
+)
 
 def ironshell_ne(pose):
-    f = Frame(31, 19)
-    t = feelers_tw(pose)
-    f.part({(20, 3): 'Q', (21, 3): 'Q', (21, 2): 'Q', (22, 2): 'Q', (23, 1): 'h'}, ring=False)   # far pincer
-    f.part({(23, 5): 'Q', (24, 5): 'Q', (24, 4): 'Q', (25, 4): 'Q', (25, 3): 'h'}, ring=False)   # near pincer
-    for p in ((19, 2), (18, 1)): f.put(p[0], p[1], 'k')
-    f.put(18 - (t > 0), 0, 'Q')
-    for p in ((26, 5), (27, 4)): f.put(p[0], p[1], 'k')
-    f.put(28, 3 + (t < 0), 'Q')
+    """Round 2 (owner, Dec 13): head and pincers out past the far end, steady in the walk; no feelers (they twitched
+    right next to the pincer tips and read as the pincers jittering)."""
+    f = Frame(36, 19)
+    f.part(art(I_NE_HEAD, 22, 4))
+    for pin in I_NE_PINCERS: f.part(pin, ring=False)
     legs(f, I_NE_LEGS, pose, foot2=True)
     f.part(art(I_NE_SHELL, 2, 3))
     return f.rows()

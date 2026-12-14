@@ -26,6 +26,9 @@ TEETH FIX (Dec 13, owner: the clamped teeth read as a row of white "piano keys")
 two big canines top and bottom, dark gums and lip line, the small front teeth barely show. So the clamp (side, front)
 and the side gape now show one upper and one lower canine (front: two of each, the lower ones inside the upper ones)
 with the gap and the lip dark; everything else unchanged. The front gape keeps its 3 + 3 fangs (owner asked for them).
+BUCK-TEETH FIX (Dec 13, owner: the side teeth of all three wolves read as a rodent's buck teeth): the side gape's and
+clamp's canines moved one column BACK from the nose tip (under the muzzle's middle), the upper one hanging over the
+lower lip, the lower one rising behind it; the snout's front is dark lip. Front and back bites unchanged (approved).
 
 ROUND 2 REFERENCES (Dec 7) and the rules taken from them
 - Real wolf proportions (dimensions.com gray wolf; Creative Bloq "how to draw a wolf"): body about 3 heads long, the
@@ -415,10 +418,10 @@ E_HEAD_OPEN = _w([
     "..dAAAAAA....",
     "..daAAAeAAAA.",   # upper jaw raised and reaching
     ".daaaaaaaaaaN",
-    ".ddaaakkkkwN.",   # teeth fix (Dec 13): dark gum line, the upper canine (col 10) 2 rows long...
-    "..ddaadrrrw..",   # ...hanging into the red open mouth
-    "...dddkNwNk..",   # the lower canine (col 8) rising, the gums dark
-    "....ddddwdd..",   # lower jaw dropped, the canine's root
+    ".ddaaakkkwdN.",   # buck-teeth fix (Dec 13): the upper canine (col 9) set BACK from the nose, 2 rows long...
+    "..ddaadrrwk..",   # ...hanging into the red open mouth; the snout's front is dark lip, no tooth at the tip
+    "...dddkwNNk..",   # the lower canine (col 7) rising behind it, the gums dark
+    "....dddwddd..",   # lower jaw dropped, the canine's root
 ])
 E_HEAD_CLAMP = _w([
     ".............",
@@ -427,9 +430,9 @@ E_HEAD_CLAMP = _w([
     "..dAAAAAA....",
     "..daAAAeAAAA.",
     ".daaaaaaaaaaN",
-    ".ddaaakkkkwN.",   # teeth fix (Dec 13): dark lip line, ONE upper canine (col 10) coming down...
-    "..dddkkkwNwk.",   # ...past the ONE lower canine (col 8) coming up, the gap between them dark: clamped fangs
-    "...dddddwd...",   # the lower canine's root in the jaw
+    ".ddaaakkkwdN.",   # buck-teeth fix (Dec 13): ONE upper canine (col 9) set back under the muzzle's middle...
+    "..dddkkwNwdk.",   # ...hanging over the lower lip, ONE lower canine (col 7) up behind it, the gap dark;
+    "...ddddwdd...",   # nothing at the snout's tip (a tooth there read as a rodent's buck teeth)
 ])
 E_TAIL_LEVEL = ["...aaA.", "..aad..", "aad....", "dD.....", ".......", "......."]
 E_TAIL_STREAM = ["..aaaA.", "aaadd..", "dD.....", ".......", ".......", "......."]

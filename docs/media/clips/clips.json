@@ -8927,7 +8927,8 @@
   "note": "Owner (Dec 13): his rend flipped side-on between the new front/back bites. Today's rend is a bite-and-shake (jaws clamp, he yanks his head, blood drips), not a claw swipe, so it's redrawn beat for beat on his approved bite model in every direction; facing left keeps his good red eye (his own drawings). Front: blood runs down his chest; back: drops fly off the side of his muzzle.",
   "ask": [
    "Rend in every direction: reads? It's a bite-and-shake today (not a claw rake): keep it that way?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -8939,7 +8940,8 @@
   "note": "Clamp: one upper and one lower canine, staggered, gap and lip dark; open side jaw shows one fang top and bottom. Front open jaw keeps the 3+3 fangs you asked for.",
   "ask": [
    "Teeth: fangs now, not keys?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -8948,7 +8950,8 @@
   "tag": "Animation: wolves follow-up (draft)",
   "file": "v0.382-pp1-teeth-oldscar.gif",
   "title": "Old Scar bites: no more piano teeth",
-  "note": "Same fix."
+  "note": "Same fix.",
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -8960,7 +8963,8 @@
   "note": "Same fix; his side clamp is now a dark lip with two small fangs.",
   "ask": [
    "Greyfang's side clamp: too quiet now?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -8973,7 +8977,8 @@
   "ask": [
    "Side boar is long (30 px) next to his 13 px front: OK?",
    "Up-diagonals: does the thorn ridge read, or do the front legs merge?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -8982,7 +8987,8 @@
   "tag": "Animation: 8-direction pass round 1 (draft)",
   "file": "v0.382-pp1-loop-boar.gif",
   "title": "Boar: walking a loop",
-  "note": "Switching views as he turns."
+  "note": "Switching views as he turns.",
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -8995,7 +9001,8 @@
   "ask": [
    "Back gore: do the tusk tips over his mane read as tusks, not horns?",
    "Want a real charging run pose later?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -9004,10 +9011,11 @@
   "tag": "Animation: 8-direction pass round 1 (draft)",
   "file": "v0.382-pp1-compass-smallrats.gif",
   "title": "Small rats (grave, tunnel, crypt): 8 directions",
-  "note": "One drawing in all three colours; side rat and front/back kept. Down-diagonal = front face turned (two ears, near eye on the cheek, pink nose lowest); up-diagonal = round lit hips, small head beyond; three legs on the diagonals so they don't become a row of black lines; thin tail on a fixed root.",
+  "note": "One drawing in all three colours; side rat and front/back kept. Down-diagonal = front face turned (two ears, near eye on the cheek, pink nose lowest); up-diagonal = round lit hips, small head beyond; three legs on the diagonals so they don't become a row of black lines; thin tail on a fixed root. Owner (Dec 13): \"look fantastic\", approved.",
   "ask": [
    "Down-diagonal face: reads as a rat at real size?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -9016,7 +9024,8 @@
   "tag": "Animation: 8-direction pass round 1 (draft)",
   "file": "v0.382-pp1-loop-smallrats.gif",
   "title": "Small rats: walking a loop",
-  "note": "At the game's rat speed."
+  "note": "At the game's rat speed. Owner (Dec 13): \"look fantastic\", approved.",
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -9025,10 +9034,11 @@
   "tag": "Animation: 8-direction pass round 1 (draft)",
   "file": "v0.382-pp1-bites-smallrats.gif",
   "title": "Small rats: bite side | front | back",
-  "note": "Crouch with ear flat, 2-pixel lunge with the front foot forward, jaw opens as a V (tooth, red, tooth), clamps on the long incisor. Back: head ducks onto you (no teeth from behind).",
+  "note": "Crouch with ear flat, 2-pixel lunge with the front foot forward, jaw opens as a V (tooth, red, tooth), clamps on the long incisor. Back: head ducks onto you (no teeth from behind). Owner (Dec 13): \"look fantastic\", approved.",
   "ask": [
    "Back bite: the stretched neck looks a bit like a bottle: OK or redo?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -9037,7 +9047,8 @@
   "tag": "Animation: 8-direction pass round 1 (draft)",
   "file": "v0.382-pp1-compass-brat.gif",
   "title": "Big tunnel rat: 8 directions",
-  "note": "Side and front/back kept; new hand-drawn diagonals (teardrop body, cone head, round pink ears, near legs 2 px, far legs 1 px darker); the side tail tip now swings."
+  "note": "Side and front/back kept; new hand-drawn diagonals (teardrop body, cone head, round pink ears, near legs 2 px, far legs 1 px darker); the side tail tip now swings.",
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -9046,7 +9057,8 @@
   "tag": "Animation: 8-direction pass round 1 (draft)",
   "file": "v0.382-pp1-loop-brat.gif",
   "title": "Big tunnel rat: walking a loop",
-  "note": ""
+  "note": "",
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -9058,7 +9070,8 @@
   "note": "Front: crouch, body rises, paws braced, V jaws with incisors, clamp. Back: head thrusts up with jaw tips showing. Side bite is today's approved one.",
   "ask": [
    "Side bite: redo it with the wolves' rule (near front foot steps forward)?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -9067,7 +9080,8 @@
   "tag": "Animation: 8-direction pass round 1 (draft)",
   "file": "v0.382-pp1-compass-palerat.gif",
   "title": "Pale Rat: 8 directions",
-  "note": "Same drawings as the big tunnel rat in the white colours (facing left is a plain mirror: his mangy patch flips, barely visible)."
+  "note": "Same drawings as the big tunnel rat in the white colours (facing left is a plain mirror: his mangy patch flips, barely visible).",
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -9076,7 +9090,8 @@
   "tag": "Animation: 8-direction pass round 1 (draft)",
   "file": "v0.382-pp1-loop-palerat.gif",
   "title": "Pale Rat: walking a loop",
-  "note": ""
+  "note": "",
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -9085,7 +9100,8 @@
   "tag": "Animation: 8-direction pass round 1 (draft)",
   "file": "v0.382-pp1-bites-palerat.gif",
   "title": "Pale Rat: bite side | front | back",
-  "note": ""
+  "note": "",
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -9098,7 +9114,8 @@
   "ask": [
    "Up-diagonals: he reads a bit like a potato from behind: OK for now?",
    "The bone in his tail: keep it, or take it out too?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -9107,7 +9124,8 @@
   "tag": "Animation: 8-direction pass round 1 (draft)",
   "file": "v0.382-pp1-loop-gnaw.gif",
   "title": "Old Gnawbone: walking a loop",
-  "note": ""
+  "note": "",
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -9119,7 +9137,8 @@
   "note": "Open-mouth frames get two small amber incisors (darker than the old bone yellow).",
   "ask": [
    "Amber incisors OK, or red mouth only?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -9132,7 +9151,8 @@
   "ask": [
    "Side walk with alternating legs: OK to replace today's single step frame?",
    "Up-diagonals: enough to tell which way it faces?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -9141,7 +9161,8 @@
   "tag": "Animation: 8-direction pass round 1 (draft)",
   "file": "v0.382-pp1-loop-beetle.gif",
   "title": "Mire beetle: walking a loop",
-  "note": ""
+  "note": "",
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -9153,7 +9174,8 @@
   "note": "Pincers open, 1 px lunge forward at their widest, clamp (crossed tips from the side), recover; legs planted.",
   "ask": [
    "Side snap: the open pincer runs into the feelers: busy or fine?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -9165,7 +9187,8 @@
   "note": "Same as the beetle; moss and cracks placed the same way on every view.",
   "ask": [
    "From up-right, do the far legs and pincer tips look like a spiky fringe?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -9174,7 +9197,8 @@
   "tag": "Animation: 8-direction pass round 1 (draft)",
   "file": "v0.382-pp1-loop-ironshell.gif",
   "title": "Ironshell: walking a loop",
-  "note": ""
+  "note": "",
+  "answered": true
  },
  {
   "version": "v0.382",
@@ -9183,7 +9207,8 @@
   "tag": "Animation: 8-direction pass round 1 (draft)",
   "file": "v0.382-pp1-attacks-ironshell.gif",
   "title": "Ironshell: pincer snap side | front | back",
-  "note": ""
+  "note": "",
+  "answered": true
  },
  {
   "version": "v0.384",
@@ -9236,5 +9261,230 @@
    "Good to go in?",
    "His standing picture has no tail, so it pops in on the flick: draw a small tail on him all the time?"
   ]
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-teeth-wolf.gif",
+  "title": "Blight wolf bites: side teeth moved back",
+  "note": "Owner: the side teeth read like buck teeth. The fangs now sit back from the nose tip (upper fang over the lower lip, lower fang behind it, dark gap); nothing at the front of the snout. Front/back bites unchanged.",
+  "ask": [
+   "Side teeth: wolf now, not rodent?"
+  ]
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-teeth-oldscar.gif",
+  "title": "Old Scar bites: side teeth moved back",
+  "note": "Same fix."
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-teeth-greyfang.gif",
+  "title": "Greyfang bites: side teeth moved back",
+  "note": "Same fix; his fangs sit under the middle of the muzzle.",
+  "ask": [
+   "Greyfang: buck teeth gone?"
+  ]
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-rend-oldscar.gif",
+  "title": "Old Scar's rend with the new side teeth",
+  "note": "Rend approved; it now uses the moved-back side teeth."
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-compass-boar.gif",
+  "title": "Boar: down-diagonal tusk, up-diagonal legs",
+  "note": "Down-diagonals: the near tusk is a clear white hook curving up beside the snout, the far tusk a peek. Up-diagonals: front and hind pairs spread apart, ground showing between every leg, hooves on one row.",
+  "ask": [
+   "Down-diagonal tusk reads now?",
+   "Up-diagonal legs: better, or too stiff like table legs?"
+  ]
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-loop-boar.gif",
+  "title": "Boar: walking a loop",
+  "note": ""
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-gores-boar.gif",
+  "title": "Boar: gore without the back-end mess",
+  "note": "The thing behind his rump is gone; his tail flicks up during the charge and only a small dirt puff kicks up at the front hoof.",
+  "ask": [
+   "Gore: fixed?"
+  ]
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-compass-brat.gif",
+  "title": "Big tunnel rat: diagonals redone",
+  "note": "Built like the small rats you liked, scaled up: teardrop body (no giant rump), face turned 3/4 with the incisors under the nose, three clear legs with the near front leg under the chest (no more leg-that-looks-like-a-tooth); up-diagonals compact with a small head and two round ears.",
+  "ask": [
+   "Diagonals read now?"
+  ]
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-loop-brat.gif",
+  "title": "Big tunnel rat: walking a loop",
+  "note": ""
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-bites-brat.gif",
+  "title": "Big tunnel rat: bite, top teeth stay attached",
+  "note": "The two upper incisors hang from the front of the upper jaw in every open frame (side, front, back).",
+  "ask": [
+   "Top teeth attached now?"
+  ]
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-compass-palerat.gif",
+  "title": "Pale Rat: same fixes",
+  "note": "Same drawings as the big tunnel rat."
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-loop-palerat.gif",
+  "title": "Pale Rat: walking a loop",
+  "note": ""
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-bites-palerat.gif",
+  "title": "Pale Rat: bite, teeth attached",
+  "note": ""
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-compass-gnaw.gif",
+  "title": "Old Gnawbone: new down-diagonals, bigger side head",
+  "note": "Down-diagonals redone with a smaller face (like the small rats'); side view: bigger head and slightly bigger ears with the hole in the torn one; up-diagonals keep the big ears and the hole. Marks stay on his own side.",
+  "ask": [
+   "Down-diagonals OK now?",
+   "Side head size and ears: right?"
+  ]
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-loop-gnaw.gif",
+  "title": "Old Gnawbone: walking a loop",
+  "note": ""
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-bites-gnaw.gif",
+  "title": "Old Gnawbone: bites with his new head",
+  "note": "Top teeth stay attached when he opens; he now has his own left-facing side bites."
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-compass-beetle.gif",
+  "title": "Mire beetle: up-diagonals show head and pincers",
+  "note": "Facing away up-right, the back of the head and both pincers now poke out past the shell; the feelers that twitched next to the pincers are gone from that view. Straight up (back view) is still the approved plain dome.",
+  "ask": [
+   "Up-diagonals read as facing away now?",
+   "Should the straight-up back view also show a bit of head (changes the approved back walk)?"
+  ]
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-loop-beetle.gif",
+  "title": "Mire beetle: walking a loop",
+  "note": ""
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-attacks-beetle.gif",
+  "title": "Mire beetle: pincer snap (approved)",
+  "note": "Unchanged."
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-compass-ironshell.gif",
+  "title": "Ironshell: up-diagonals show head and jaws",
+  "note": "Same fix at his size: head block and open jaws out past the shell; the spike-like far leg and feelers along the top removed."
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-loop-ironshell.gif",
+  "title": "Ironshell: walking a loop",
+  "note": ""
+ },
+ {
+  "version": "v0.385",
+  "date": "2026-12-13",
+  "lane": "animation",
+  "tag": "Animation: 8-direction pass round 2 (draft)",
+  "file": "v0.385-pp2-attacks-ironshell.gif",
+  "title": "Ironshell: pincer snap (approved)",
+  "note": "Unchanged."
  }
 ]

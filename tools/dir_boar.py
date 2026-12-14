@@ -169,16 +169,18 @@ SE_BODY = _w([
     ".......ddaaaaaad........",   # the near flank's lower edge coming toward us
     ".........ddddd..........",
 ])
-SE_HEAD = _w([   # 12 x 9 at (11, 4): below the mane's hump
-    ".h......h...",   # ears: near (our left), far
-    "hhA....hAh..",
-    "hAAAAAAAAA..",   # brow
-    "daeAAAAeA...",   # near eye | far eye at the snout's root
-    "daaaaaaaaAA.",   # the skull ends: a step, the snout comes out down-right
-    "ddaaaaaaaaAp",
-    ".dwaaaaaaapp",   # the near tusk's tip curving up beside the snout | the disc, pointing down-right
-    "..dwddddddph",   # tusk root in the jaw | nostril
-    "...dddd.....",
+SE_HEAD = _w([   # 13 x 9 at (11, 4): below the mane's hump. Round 2 (owner, Dec 13: "the tusk isn't reading"): the
+    # near tusk is a 3 px white hook rising out of the jaw right beside the disc, with a dark line drawn round it inside
+    # the face ('k') so it stands off the dark muzzle; the far tusk is one pixel peeking past the disc's right edge.
+    ".h......h....",   # ears: near (our left), far
+    "hhA....hAh...",
+    "hAAAAAAAAA...",   # brow
+    "daeAAAAeA....",   # near eye | far eye at the snout's root
+    "daaaaaaakAA..",   # the skull ends: a step, the snout comes out down-right; the tusk's dark rim above its tip
+    "ddaaaaakwkAp.",   # the near tusk's tip, hooked up and in toward the disc
+    ".daaaakwkpppw",   # the tusk rising beside the disc | the disc, pointing down-right | the far tusk peeking
+    "..dddddwdpph.",   # the tusk's root in the jaw | nostril
+    "...dddd......",
 ])
 SE_HX, SE_HY = 11, 4
 SE_TAILS = {   # anchored at (0, 3); the root (1, 4) against the top of the rump, the same every frame
@@ -189,7 +191,7 @@ SE_TAILS = {   # anchored at (0, 3); the root (1, 4) against the top of the rump
 SE_LEGS = [('fh', 5, 'DD', 11, 12), ('ff', 16, 'DD', 12, 13), ('nh', 2, 'dD', 11, 13), ('nf', 9, 'dD', 12, 14)]
 
 def se(lift=(), tail=0, extra=None):
-    return compose(24, 15, SE_BODY, (SE_HX, SE_HY, SE_HEAD), SE_LEGS, lift, (0, 3, SE_TAILS[tail]), extra, toe=True)
+    return compose(25, 15, SE_BODY, (SE_HX, SE_HY, SE_HEAD), SE_LEGS, lift, (0, 3, SE_TAILS[tail]), extra, toe=True)
 
 # =====================================================================================================================
 # UP-RIGHT ('ne'): fill 24 x 15. The back view turned: rump nearest (down-left, lit haunch top), the spine and thorn
@@ -204,19 +206,21 @@ NE_BODY = _w([
     "........tTtThAhAAaaaAp...",   # back of the head, a sliver of snout past the right cheek
     "......hAtTtAAhAaaaaad....",   # the thorn ridge running down the spine toward us
     "....hAAAhtAAaaaaaaad.....",   # a dip between the hump and the rump: two masses, as the back view
-    "...hAAAAAhaaaaaaaad......",
-    "..hAAAAAAAdaaaaaad.......",   # the near haunch, round and lit on top, a short crease in front of it
-    "..AAAaaaaaadaaaaddd......",
-    "..daaaaaaaadadd..........",   # the belly lifts toward the far fore: ground shows between the fore legs
-    "...ddaaaaadddd...........",
-    ".....dddddd..............",
+    "...hAAAAAhaaaaaaaaad.....",
+    "..hAAAAAAAdaaaaaaaad.....",   # the near haunch, round and lit on top, a short crease in front of it
+    "..AAAaaaaaadaaaaaaaaad...",
+    "..daaaaaaaaddddddddd.....",   # round 2: the chest ends level here, over the fore pair...
+    "...dddddddd..............",   # ...and the rump a row lower, over the hind pair: ground shows between them
+    "...ddd...................",   # the near haunch rounding down into the near hind leg
 ])
 NE_TAILS = {   # anchored at (0, 7); root (1, 8) against the rump's back end, the same every frame
     -1: ["h..", ".h.", "...", "...", "..."],
     0: ["...", ".h.", ".h.", "hh.", "..."],
     1: ["...", ".h.", ".h.", ".h.", ".hh"],
 }
-NE_LEGS = [('ff', 17, 'DD', 9, 12), ('fh', 8, 'DD', 11, 13), ('nf', 12, 'dD', 10, 13), ('nh', 3, 'dD', 11, 14)]
+# Round 2 (owner, Dec 13: legs "too close together"): every hoof on the ground row (14); 3 clear columns between the
+# near and far leg of each pair and between the hind pair and the fore pair, so a pixel of ground shows through each.
+NE_LEGS = [('ff', 19, 'D', 10, 14), ('fh', 9, 'D', 11, 14), ('nf', 14, 'dD', 10, 14), ('nh', 3, 'dD', 11, 14)]
 
 def ne(lift=(), tail=0, extra=None):
     return compose(25, 15, NE_BODY, None, NE_LEGS, lift, (0, 7, NE_TAILS[tail]), extra, toe=True)
@@ -245,7 +249,7 @@ VIEWS = {'boar': walk_views()}
 # GORES. Side ('e'): fill 33 x 15, the body at the same columns as the side stand (frames anchored on the left edge,
 # as the stand), spare columns on the right for the head going forward. Hooves stay planted except the near fore's one
 # step; the body never moves back. wind: crouched a row, head dropped, ear laid back, tusk low (also his charge tell);
-# smear: the near fore steps forward off the ground, head driving forward and down, dust kicked up behind; hit: the
+# smear: the near fore steps forward off the ground, head driving forward and down, a small dirt puff at the front hoof (round 2: nothing behind the rump); hit: the
 # head hooked UP at the end of the stroke, snout and tusk high, the near fore planted ahead; rec: head back down a px
 # ahead of the stand, the near fore stepping back under him.
 # =====================================================================================================================
@@ -272,7 +276,6 @@ E_HEAD_UP = _w([   # the head hooked up: the snout swung up-right, the disc on t
     ".ddddddd..",
     "..ddd.....",
 ])
-E_TAIL_STREAM = ["...", "hh.", "..h", "...", "...", "..."]   # streaming out behind him (same root pixel (2, 6))
 
 def _col(x, top, foot): return [(x, y) for y in range(top, foot + 1)]
 
@@ -303,12 +306,14 @@ def side_bites():
     step = FAR + [('dD', _col(7, 12, 14)), ('dD', [(17, 12), (18, 12), (19, 13)])]       # near fore forward, off the ground
     plant = FAR + [('dD', _col(7, 12, 14)), ('dD', [(17, 12), (18, 13), (19, 14)])]      # planted ahead, braced
     back = FAR + [('dD', _col(7, 12, 14)), ('dD', [(17, 12), (17, 13), (18, 14)])]       # stepping back under him
-    dust = [(1, 14, 'u'), (2, 13, 'U'), (3, 14, 'u'), (0, 12, 'U')]
-    dust2 = [(0, 14, 'U'), (1, 13, 'u'), (0, 11, 'u')]
+    # Round 2 (owner, Dec 13: something came out of his back end): no dust behind the rump; a small puff of dirt on
+    # the ground at the front hoof as it digs in, fading on the next frame.
+    dust = [(21, 14, 'U'), (22, 14, 'u')]
+    dust2 = [(22, 14, 'u')]
     return {
         'wind': side_bite(1, E_HEAD_LOW, 19, 6, crouch, E_TAILS[0]),
-        'smear': side_bite(0, E_HEAD, 21, 5, step, E_TAIL_STREAM, dust),
-        'hit': side_bite(0, E_HEAD_UP, 21, 3, plant, E_TAIL_STREAM, dust2),
+        'smear': side_bite(0, E_HEAD, 21, 5, step, E_TAILS[-1], dust),
+        'hit': side_bite(0, E_HEAD_UP, 21, 3, plant, E_TAILS[-1], dust2),
         'rec': side_bite(0, E_HEAD, 20, 4, back, E_TAILS[0]),
     }
 
