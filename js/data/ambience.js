@@ -723,8 +723,8 @@ Object.assign(AMB_SOUNDS,{
 // and how fast it drops after that (roll: bigger = steeper). Volume at a distance = ambFall in js/ambience.js (inverse
 // curve, tapered to silence at the range). Rough share of full volume at 1 / 2 / 4 / 8 tiles:
 //   whisper   33% / 14% /  0  /  0    orb hum, moths, the banker's coin, crickets, the cave fish
-//   close     71% / 33% / 16% /  0    drips, dirt, frogs, rabbits, the brook, splashes
-//   near     100% / 50% / 25% / 12%   campfire crackle and sparks, birds, hooves, crows, twigs, rattles, bats, whispers
+//   close     71% / 33% / 16% /  0    drips, dirt, frogs, rabbits, the brook, splashes, campfires
+//   near     100% / 50% / 25% / 12%   birds, hooves, crows, twigs, rattles, bats, whispers
 //   far      100% / 83% / 50% / 28%   the anvil, the dog's bark, snorts, owls, the fallen bell, the bouncing pebble
 //   distant  100% / 100% / 99% / 53%, carries across the area (the graveyard bell; the far wolf howl and far bells stay unplaced)
 const AMB_REACH={
@@ -737,7 +737,7 @@ const AMB_TIER={
   bed_orbhum:'whisper',orb_twinkle:'whisper',crit_buzz:'whisper',coin_flip:'whisper',coin_catch:'whisper',crit_cricket:'whisper',fish_swirl:'whisper',
   amb_rt_drip:'close',amb_d1_drip:'close',amb_gy_lap:'close',amb_d1_lap:'close',amb_rt_trickle:'close',amb_rt_clod:'close',crit_frog:'close',crit_plop:'close',
   crit_rustle:'close',amb_brook:'close',splash_in:'close',amb_ch_plop:'close',
-  amb_tw_crackle:'near',spark_pop:'near',amb_d2_ember:'near',amb_d2_tick:'near',amb_chirp:'near',amb_ch_finch:'near',crit_hoof:'near',crit_clop:'near',
+  amb_d2_ember:'near',amb_d2_tick:'near',amb_chirp:'near',amb_ch_finch:'near',crit_hoof:'near',crit_clop:'near',
   crit_caw:'near',amb_ww_twig:'near',tree_rustle:'near',amb_rt_scurry:'near',amb_cy_bones:'near',crit_bat:'near',amb_d2_whisper:'near',king_pop:'near',
   king_seat:'near',dog_huff:'near',amb_d2_hiss:'near',
   amb_tw_anvil:'far',dog_bark:'far',amb_tw_horse:'far',amb_ww_owl:'far',amb_ch_bell:'far',amb_cy_pebble:'far',
@@ -770,3 +770,29 @@ AMB_CRITTER.drip_vault={s:['amb_d1_drip'],range:10,max:3,vol:[0.45,1],pitch:[0.8
 AMB_CRITTER.deer_cover={s:['crit_brush','amb_ww_twig'],at:[0,0.07],p:[1,0.75],range:12,pitch:[0.85,1]}; // into the trees: rustle + a branch snap
 AMBIENCE.town1.loops=(AMBIENCE.town1.loops||[]).concat([{bed:'bed_orbhum',at:'obj:orb_stand',keep:1}]); // keep: plays even with zone loops off
 Object.assign(AMB_LABEL,{crit_brush:'deer into the brush',bed_orbhum:'wizard orb hum'});
+
+// Owner's notes (Dec 14 15:38).
+// Splash: take B still hit "like a drum". A mix of the round-2 take B and the splashy one, made wet instead of snappy:
+// no sharp attack anywhere (every layer eases in over 12-25 ms), the slap is low and soft, the spray is a gentle wash
+// rather than a crack, and the bubbles come back (fewer than take A) so it sounds like water closing over.
+Object.assign(AMB_SOUNDS,{
+  splash_in:{vol:0.3,rev:0.1,layers:[
+    {wave:'sine',f0:180,f1:400,drop:0.12,dur:0.14,att:0.015,vol:0.45},
+    {wave:'noise',lp:900,lp1:500,fdur:0.2,dur:0.2,att:0.02,vol:0.4},
+    {wave:'noise',bp:1600,bp1:1100,fdur:0.25,q:0.9,dur:0.25,att:0.025,vol:0.16,at:0.02},
+    {wave:'noise',bp:1400,q:1.5,dur:0.2,att:0.03,vol:0.09,at:0.16,trem:[30,0.7]},
+    {wave:'sine',f0:800,f1:1200,drop:0.03,dur:0.04,att:0.004,vol:0.18,at:0.09},
+    {wave:'sine',f0:1150,f1:1600,drop:0.025,dur:0.03,att:0.003,vol:0.12,at:0.16},
+    {wave:'sine',f0:650,f1:950,drop:0.035,dur:0.045,att:0.004,vol:0.1,at:0.24}]},
+  // moths: a faint, steady wing buzz ("zzz"): a buzzy tone around 200 Hz with the wingbeat flutter, long and soft at
+  // both ends so overlapping ones blend into a constant hum near a lantern
+  crit_buzz:{vol:0.09,rev:0.03,layers:[
+    {wave:'sawtooth',f0:200,f1:212,drop:1.2,dur:1.3,att:0.45,vol:0.4,bp:600,q:1.5,trem:[42,0.45]},
+    {wave:'square',f0:400,detune:12,dur:1.3,att:0.5,vol:0.08,bp:1300,q:2,trem:[42,0.5]}]},
+});
+// the orb hum at half (owner: "way too loud when you're close")
+AMB_BEDS.bed_orbhum.layers.forEach(L=>L.vol*=0.5);
+// campfires carry less far (owner: still a little too far): crackle and sparks on the close level
+AMB_TIER.amb_tw_crackle='close';AMB_TIER.spark_pop='close';
+// moths buzz steadily, like the fire but faint: long buzzes back to back so they overlap into one hum
+MOTHS.every=[0.8,1.4];MOTHS.vol=[0.6,1];
