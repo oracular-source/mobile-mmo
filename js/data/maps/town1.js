@@ -99,6 +99,8 @@ critter crow 25.2 24.6 1 high
 critter crow 15.3 22.4 1 high
 critter moth 14.5 19 2
 critter moth 22.5 4 2
+# the smith's dog sleeps in the warmth beside the forge, a tile clear of it and off the path to the door
+critter dog 12.6 15.9
 label 22 21 Hearth
 label 15 13 Smith
 label 26 13 Bank
