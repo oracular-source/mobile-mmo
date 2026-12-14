@@ -10435,7 +10435,8 @@
   "note": "Before: a solid line of trees between the creek bank (top) and his pond. After: two worn gaps, one left of the big fir and one right of it. In the game, x4.",
   "ask": [
    "Gaps read as a way into the glade?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.415",
@@ -10444,11 +10445,12 @@
   "tag": "Sound-walk notes",
   "file": "v0.415-old-shell.png",
   "title": "Ironshell's old shell (before | after)",
-  "note": "Before: a dark mossy dome with a hole, read as a rock. After: it lies on its back: pale ribbed belly, six empty leg husks bent up, the head casing split where he climbed out, one feeler; the fish bones beside it (the frog that sat on them moved). In the game, x6.",
+  "note": "Before: a dark mossy dome with a hole, read as a rock. After: it lies on its back: pale ribbed belly, six empty leg husks bent up, the head casing split where he climbed out, one feeler; the fish bones beside it (the frog that sat on them moved). In the game, x6. Owner (Dec 13): too much work for what it adds; removed in v0.419.",
   "ask": [
    "Reads as his shed shell now?",
    "Too pale, or right for an old bleached shell?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.415",
@@ -10457,11 +10459,12 @@
   "tag": "Sound-walk notes",
   "file": "v0.415-town-well.png",
   "title": "Town 1 well love pass (before | after)",
-  "note": "Before: a smooth grey ring, thin posts, a bucket on a string. After: 12 cut stones lit from the top-left, a near face in two staggered courses with moss, a little shake roof like the townhouse's, a log roller with the rope wound on it and an iron crank, the bucket just drawn up and sitting wet on the rim. In the game, x5.",
+  "note": "Before: a smooth grey ring, thin posts, a bucket on a string. After: 12 cut stones lit from the top-left, a near face in two staggered courses with moss, a little shake roof like the townhouse's, a log roller with the rope wound on it and an iron crank, the bucket just drawn up and sitting wet on the rim. In the game, x5. Owner (Dec 13): looks a lot better, keep it.",
   "ask": [
    "Keep the roof, or go back to bare posts?",
    "Anything else on the well?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.412",

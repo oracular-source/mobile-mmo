@@ -2313,31 +2313,6 @@ function drawObj(g,R,o){
     R(X+1,Y+9,4,3,AP.out);R(X+2,Y+9,2,2,AP.bouldHi);R(X+8,Y+9,4,3,AP.out);R(X+9,Y+9,2,2,AP.bould);
     R(X+2,Y+3,9,7,AP.out);R(X+3,Y+4,7,5,'#24222a');R(X+3,Y+4,7,1,'#3e3a46');R(X+5,Y+2,3,1,AP.out); // pot and its handle
     [[11,10,0],[13,12,1]].forEach(([x,y,full])=>{R(X+x-1,Y+y-1,4,4,AP.out);R(X+x,Y+y,2,2,'#8d8692');R(X+x,Y+y,2,1,full?'#3a2a1e':'#b8b2bc')});return}
-  if(k==='old_shell'){
-    // Ironshell's corner: the shell he grew out of, lying empty on the bank beside two fish he picked clean.
-    // Dec 13 redraw (owner: the v0.212 dome "looks like a rock with bones beside it"): it lies on its back so what you see is
-    // what only a bug has: a pale, bleached belly in ribbed segments, six empty leg husks bent up in the air, the head
-    // casing at the east end split open where he climbed out, one feeler. Only a sliver of his mossy back shows under it.
-    const x0=X+10,y0=Y+3,Bl='#a8a48a',Bh='#cac6aa',Bd='#7c7864',L='#b4b096',c='#454b40',m='#55733d',B=AP.bone,D=AP.boneDk;
-    shadow(x0+1,Y+13,21,3);
-    // the back rocking on the ground: a dark mossy sliver under the belly
-    R(x0+2,y0+8,17,3,AP.out);R(x0+3,y0+9,15,1,c);R(x0+5,y0+9,4,1,m);R(x0+12,y0+9,3,1,m);
-    // the belly: an oval of plates, lit top-left, ribbed segments across the abdomen (west), a plain thorax plate (east)
-    const w=[10,16,18,18,16,12];
-    w.forEach((n,i)=>{const l=x0+10-n/2;R(l-1,y0+2+i,n+2,1,AP.out)});R(x0+5,y0+1,10,1,AP.out);R(x0+4,y0+8,12,1,AP.out);
-    w.forEach((n,i)=>{const l=x0+10-n/2;R(l,y0+2+i,n,1,i<1?Bh:i>3?Bd:Bl)});
-    for(let x=x0+3;x<x0+12;x+=3)R(x,y0+3,1,4,'#5e5a4a');R(x0+3,y0+3,2,1,Bh);R(x0+6,y0+3,2,1,Bh);           // abdomen segments
-    R(x0+12,y0+3,1,4,AP.out);R(x0+14,y0+3,3,1,Bh);R(x0+10,y0+5,1,1,Bd);                              // thorax plate
-    // the head casing, split open: a dark gap where he pulled out, a small hooked jaw on each side
-    R(x0+18,y0+2,4,6,AP.out);R(x0+19,y0+3,2,4,Bd);R(x0+19,y0+4,2,2,'#15131a');R(x0+22,y0+2,1,1,L);R(x0+22,y0+7,1,1,L);
-    treeLine(R,x0+21,y0+2,x0+24,y0-2,1,L);R(x0+25,y0-3,1,1,L);                                            // one feeler
-    // six empty leg husks, bent up in the air at the knee (far ones a shade darker)
-    [[7,-1,1],[12,-1,1],[16,1,1],[5,-1,0],[10,1,0],[14,1,0]].forEach(([lx,lean,far])=>{const x=x0+lx,col=far?Bd:L,h=far?1:0;
-      R(x,y0-1+h,1,3-h,col);R(x+lean,y0-3+h,1,2,col);R(x+lean*2,y0-4+h,1,1,col)});
-    // two fish picked clean on the pond side: head, spine with ribs, forked tail
-    [[0,5],[2,10]].forEach(([x,y],i)=>{const fx=X+x;R(fx+1,Y+y,6,1,i?D:B);R(fx,Y+y-1,2,3,B);R(fx,Y+y,1,1,AP.out);
-      R(fx+7,Y+y-1,1,1,B);R(fx+7,Y+y+1,1,1,B);for(let r=2;r<7;r+=2){R(fx+r,Y+y-1,1,1,D);R(fx+r,Y+y+1,1,1,D)}});
-    return}
   if(k==='toadstools'){
     // A ring of pale toadstools where something rots under the needles.
     [[3,10],[6,7],[10,6],[13,9],[11,12],[5,13]].forEach(([x,y],i)=>{R(X+x,Y+y,1,2,'#d8d0b8');R(X+x-2,Y+y-2,5,2,AP.out);R(X+x-1,Y+y-2,3,1,i%3?AP.fungus:'#d8b890');R(X+x-1,Y+y-1,3,1,AP.fungusDk)});return}

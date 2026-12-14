@@ -137,9 +137,8 @@ chest 5 38
 # up to the chapel used to go; the path now ends in a little glade with a pond. Always home (a named, not a rare).
 # v0.212 (owner, Nov 28: the pond read as a puddle by the creek): a real glade behind a line of trees,
 # Dec 13 (owner: the tree line walled the glade off from the creek bank): two worn gaps through it, at x 39-40 and 43-44, a bigger pond set
-# back from the creek, his mossy bed and shed shell on the east bank, the sinkhole path fading in at the south edge.
+# back from the creek, his mossy bed on the east bank (Dec 13, owner: the shed shell came out, too much for what it adds), the sinkhole path fading in at the south edge.
 named ironshell 3 44 15
-obj old_shell 42 13   # his shed shell and the fish he ate, on the bank between the pond and his bed
 critter fishjump 39.5 14.6   # Dec 13 (owner): fish jump in Ironshell's pond too
 critter frog 43.6 14.7   # Dec 13: moved off the fish bones by his shell
 critter frog 36.6 15.4
