@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 13',items:[
+    'Sound: campfires crackle steadily and the creek and ponds babble, getting louder as you walk up. Sounds now come only from things you can see: bones rattle from the nearest skeleton, bone bats chitter as they fly, and at most one faint sound per area comes from out of sight.',
     'Crossroads: there are now two gaps through the line of trees between the creek and Ironshell\'s pond, so you can walk into his glade from the creek bank.',
     'Crossroads: Ironshell\'s old shell by his pond now lies on its back with its empty legs in the air, so it reads as a shell, not a rock.',
     'Town: the well got a love pass: cut stones, a little shingled roof, a rope roller with a crank, and a wet bucket just drawn up on the rim.',

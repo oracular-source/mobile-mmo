@@ -9,8 +9,9 @@
 //    nearest one and moves left/right with where it is.
 // 3. spots: short sounds that fire now and then from a random source of their kind within hearing range (a drip from a
 //    water tile, a crackle from a campfire), louder the closer it is, duller far away. `at` says where they come from:
-//    'obj:campfire,brazier' (map objects), 'tile:~' (map tiles), 'room' (anywhere close by: drips in a cave) or 'far'
-//    (not placed: faint background).
+//    'obj:campfire,brazier' (map objects), 'tile:~' (map tiles), 'mob:cskel' (live monsters; nearest:1 = the closest one),
+//    'room' (anywhere close by: drips in a cave) or 'far' (not placed: faint background, at most one per area).
+//    Placed sounds only come from sources on screen (owner, Dec 13), unless the spot says offscreen:1.
 // 4. critters: js/world.js calls ambCritter(kind, x, y) when a crow takes off, a frog croaks, a rabbit bolts...
 // Uses Math.random only (never the game's rng()), so the sim never changes. Everything goes through one bus with its own
 // slider (Settings → Sound → Ambience).
@@ -47,19 +48,27 @@ function ambPlay(ctx,nb,rv,out,name,t,vol,pan,far,pitch){const R=AMB_SOUNDS[name
 // How loud a sound d px away is, heard up to `range` px: full close by, fading smoothly to nothing at the edge.
 function ambFall(d,range){const k=Math.max(0,1-d/range);return k*k*(3-2*k)}
 // Where a spot or zone can come from in this area (pixel centres), cached per area. null = not placed.
-function ambSources(A,at){if(!A||!at||at==='far'||at==='room')return null;A.ambSrc=A.ambSrc||{};if(A.ambSrc[at])return A.ambSrc[at];
+function ambSources(A,at){if(!A||!at||at==='far'||at==='room'||at.indexOf('mob:')===0)return null;A.ambSrc=A.ambSrc||{};if(A.ambSrc[at])return A.ambSrc[at];
   const out=[];
   at.split(' ').forEach(part=>{const [kind,list]=part.split(':'),ks=(list||'').split(',');
     if(kind==='obj')(A.objs||[]).forEach(o=>{if(ks.indexOf(o.kind)>=0)out.push({x:(o.x+(o.w||1)/2)*ambT(),y:(o.y+(o.h||1)/2)*ambT()})});
     if(kind==='tile')for(let y=0;y<A.h;y++){const r=A.rows[y];for(let x=0;x<A.w;x++)if(ks.indexOf(r[x])>=0)out.push({x:x*T+ambT()/2,y:y*T+ambT()/2})}});
   return A.ambSrc[at]=out}
+// Owner (Dec 13 23:05): a sound needs something you can see making it, so placed sounds only come from sources on
+// screen (a tile of slack at the edges); only a spot marked offscreen:1 (or 'far') may come from out of view.
+function ambOnScreen(p){if(typeof camX==='undefined'||typeof VW==='undefined')return true;const m=ambT();
+  return p.x>camX-m&&p.x<camX+VW+m&&p.y>camY-m&&p.y<camY+VH+m}
+// Live monsters of the listed types ('mob:cskel,boss1'): bones rattle from a real skeleton, bats chitter from a real bat.
+function ambMobs(at){if(typeof mobs==='undefined')return [];const ks=at.slice(4).split(',');return mobs.filter(m=>m&&!m.dead&&ks.indexOf(m.type)>=0)}
 function ambRR(a,d){return a?a[0]+(a[1]-a[0])*Math.random():d}
 // Play one spot sound (with its burst) from where it comes from. Live game: from a real source within range of you.
 // Soundboard (no map): from a random spot at a random distance.
 function ambFire(S,A,lx,ly,t,vol){const ctx=actx,bus=ambBus(),R=(S.range||12)*ambT();let x,y,far=false;
   if(S.at==='far'){far=true;x=lx+(Math.random()*2-1)*R;y=ly}
   else{const src=ambSources(A,S.at);
-    if(src){const near=src.filter(p=>Math.abs(p.x-lx)<R&&Math.abs(p.y-ly)<R&&Math.hypot(p.x-lx,p.y-ly)<R);if(!near.length)return;const p=near[Math.floor(Math.random()*near.length)];x=p.x;y=p.y}
+    const live=A&&S.at.indexOf('mob:')===0?ambMobs(S.at):null;
+    if(live||src){const near=(live||src).filter(p=>Math.abs(p.x-lx)<R&&Math.abs(p.y-ly)<R&&Math.hypot(p.x-lx,p.y-ly)<R&&(S.offscreen||ambOnScreen(p)));if(!near.length)return;
+      const p=S.nearest?near.reduce((b,q)=>Math.hypot(q.x-lx,q.y-ly)<Math.hypot(b.x-lx,b.y-ly)?q:b):near[Math.floor(Math.random()*near.length)];x=p.x;y=p.y}
     else{const a=Math.random()*6.283,r=(S.at==='room'?ambRR([2,6]):ambRR([1,R/T*0.8]))*ambT();x=lx+Math.cos(a)*r;y=ly+Math.sin(a)*r}}
   const d=Math.hypot(x-lx,y-ly),k=far?1:ambFall(d,R);if(k<0.02)return;
   if(!far&&d>R*0.6)far=true; // the far end of the range sounds far: duller, more echo
