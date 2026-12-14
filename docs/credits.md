@@ -29,3 +29,4 @@ Every asset in the game is listed here with its source and license.
 | The horse's summon poof (white cartoon cloud) drawn in `js/mount.js` (Code M1, redrawn v0.298) | Original, made for this project | Owned by the project |
 | Wolf pilot round 4: 8-direction walks and bites for the blight wolf, Old Scar and Greyfang (`js/data/mob_dirs.js`, written by `tools/wolf_export.py` from `tools/dir_wolf3.py` and `tools/dir_greyfang3.py`) | Made for this game (Claude, Dec 13) | Original |
 | tools/icon/takes/*.png (app icon drafts A/B/C) | Made by us (Claude, Art 2 chat, Dec 13), from the game's own sprites and palette | Original |
+| `icon-180.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (Oren's Eye app icon, Malrec's eye in his hood; `tools/icon/icons_r3.py`) | Made by us (Claude, Art 2 chat, Dec 13) | Original |

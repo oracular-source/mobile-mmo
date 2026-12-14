@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 13',items:[
+    'New name and icon: the game is now called Oren\'s Eye (working name), with Malrec\'s eye as the app icon.',
     'Multiplayer: a teammate\'s Phantasm copy now draws monsters away for real, not just in looks.',
     'Multiplayer: when a teammate\'s pet holds a monster, the monster now chases and fights the pet instead of running at its owner.',
     'PC: spell and pet keys can now use Alt combos (Settings → Keyboard & mouse: hold Alt while picking the key, e.g. Alt+1 for your first pet).',

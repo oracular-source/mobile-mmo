@@ -48,3 +48,7 @@ Malrec finale (v0.303, `MFIN_FX` in `js/data/malrec_finale_fx.js`). Demon souls 
 | N | #6a2a2e | Nerve strand lit |
 | lid | #4a1a1e | Eyelid when it blinks |
 | shape | #14060a | The dark shape a soul wraps into |
+
+## App icon extras (Dec 13, Oren's Eye icon R3b)
+- `#d8a090` dirty pink: the bloodshot rim of Malrec's eye on the icon
+- `#7a1a1c` dark vein red: the 2 px vein roots on the icon's eye

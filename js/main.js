@@ -66,7 +66,7 @@ function resumeSpot(){const s=store.get(SPOTKEY,null);if(!s||typeof s.z!=='strin
       if(pet){pet.x=player.x-10;pet.y=player.y+4}if(pet2){pet2.x=player.x+10;pet2.y=player.y+4}arriveSafe()}} // nothing jumps you here either
   log('You pick up where you left off.','#9aa');return true}
 function startGame(){$('intro').classList.remove('show');running=true;if(started)return; // Change class → same class just resumes where you were
-  started=true;log('Welcome to Ashfen Hollow, '+C.name+'.','#7dffa6');if(player.lvl>1)log('Progress restored: level '+player.lvl+'.','#9aa');
+  started=true;log('Welcome, '+C.name+'.','#7dffa6');if(player.lvl>1)log('Progress restored: level '+player.lvl+'.','#9aa');
   const q=location.search,ua=/[?&]area=/.test(q);
   if(ua||/[?&](level=|film\b)/.test(q)||!resumeSpot())enterZone(ZONE_OF[(q.match(/[?&]area=(\w+)/)||[])[1]]||'town'); // URL flags win; no saved spot: Town 1 by the hearth (v0.168)
   spotZ=zoneId;spotT=0;saveSpot()} // a waiting skill choice shows as a pulsing Menu (pauseWatch), never a window
