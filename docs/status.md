@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.395** (Dec 13, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.396** (Dec 13, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -15,14 +15,14 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | --- | --- |
 | **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | **v0.394 PT3 part 2:** named +50% HP, fewer paws, quest side-task marker, 26 spell-text fixes, whole-number bars, item level on gear, teammates on the map, teammate jump fixed. v0.389 loot never lost + group regen fix. **Waiting on owner:** a duo run (then items 3 group difficulty, 4 Necro, 6 mana, 7 loot rarity with Desk). **Next without him:** 10 teaching the systems, 15 pet keys rebindable, 16 bot-watch clips, then MP1. |
 | **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | v0.382 wolves in 8 directions in the game. **W5 round 1 drafted (Dec 13, 5 helpers):** boar, small rats, big rats + Gnawbone, beetles + Ironshell in 8 directions with attacks; Old Scar's rend per direction; wolf teeth fixed. 25 clips on the Art lane showcase. **Waiting on owner:** notes, then the next round or into the game. |
-| **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | **Card 3 idle motion done (v0.394)** for 9 monsters (boar ears + tail, Prior even lantern swing last). Note for Art 1: W5's new boar side and Gnawbone side head will switch their idles off until redone on the new art. **Next (new chat):** NM1 home-screen icon + Oren's Heart, PT2 Gnawbone's nest from any side, PT4 crypt coffin candle + Dungeon 1 packs, then pet spacing, crypt bats. |
+| **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | **Card 3 idle motion done (v0.396)** for 9 monsters (boar ears + tail, Prior even lantern swing last). Note for Art 1: W5's new boar side and Gnawbone side head will switch their idles off until redone on the new art. **Next (new chat):** NM1 home-screen icon + Oren's Heart, PT2 Gnawbone's nest from any side, PT4 crypt coffin candle + Dungeon 1 packs, then pet spacing, crypt bats. |
 | **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | v0.382 wolves in 8 directions in the game. **W5 round 2 drafted (Dec 13, 4 helpers):** small rats and rend approved; boar, big rats, Gnawbone, beetles fixes + wolf side teeth on the Art lane showcase. **Waiting on owner:** round 2 notes, then into the game. |
 | **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | **v0.373 idle motion in the game** (card 3) for 8 monsters: Old Gnawbone (bone out of his mouth everywhere), tunnel rat, Pale Rat, Ironshell, Bellringer, Drowned Prior, Skeleton King head pop, Weeping Bride. **Waiting on owner:** Prior even lantern swing + boar round 7 (drafts). **Next:** NM1 home-screen icon + Oren's Heart name, then pet spacing, crypt bats. |
 | **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | **Ambience round 2** (Dec 13 night, 2 helpers): all sound louder (+6 dB + limiter), new fire crackle, squeakier bats, fallen-bell nod, fish jumping in the chapel pond, dog redrawn; cuts per owner. **Waiting on owner:** listen on his phone. **Next:** Z1 step 4, starting with the demon's signature chant when the eye leaves Malrec. |
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Dec 13:** player changelog on the start screen ("What's new", every chat adds a line per game change, rule in CLAUDE.md); PT3 item 17 settled (8 buttons stay, ground-click parked). **Desk next:** modern UI research, progression plan (incl. tanking/subclasses), Zone 1 finish line, Dungeon 1 route review. **Waiting on the owner:** coworker's notes, Elijah playtest date. |
 
 ## Last shipped (Nov 28–30)
-- v0.394 Art 2: idle motion done: boar ears + tail, Prior's even lantern swing; idle loops switch off by themselves if a monster's picture is redrawn
+- v0.396 Art 2: idle motion done: boar ears + tail, Prior's even lantern swing; idle loops switch off by themselves if a monster's picture is redrawn
 - v0.395 Sound: ambience round 2 (all sound louder, real fire crackle, squeakier bats, chapel pond fish, dog redrawn; cuts per owner)
 - v0.394 Code: PT3 part 2 (named +50% HP, fewer paws, quest side marker, spell text, item level, teammates on the map, jump fix)
 - Art 1 Dec 13: 8-direction pass round 2 draft (wolf side teeth, boar, big rats, Gnawbone, beetles; 4 helpers; no game change)
