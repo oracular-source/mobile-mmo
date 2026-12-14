@@ -13,6 +13,11 @@ Motions (all 1 px):
   tail up  : the curled tip flips up above the tail line -> tip (1,6), outline (1,5),(0,6); old tip spot (1,8) closes to outline
   tail down: the curled tip hangs 1 px lower -> tip (1,9), outline (0,9),(1,10)
 
+Card ID2 (Dec 14, owner: the ear motion doesn't read; tail is good): `--ear-takes` writes take A (bold ear flick:
+whole ear swings 2 px back over the last bristle (100 ms), then springs up 3 px tall, tip 1 px forward (130 ms), dark ear
+colour against the light bristles) to
+tools/idle/boar_ear_a/boar_d8.json and take B (no ear motion, tail only) to tools/idle/boar_ear_b/boar_d8.json.
+
 Run from the repo root: python3 tools/idle/dir_boar_idle.py
   -> tools/idle/boar_d8.json and docs/media/clips/v0.428-id1-boar.gif"""
 import json, os, subprocess, sys
@@ -33,7 +38,17 @@ NEW_MOVES = {  # same motions on the new stand: (x, y): (expected today, new)
     'tail_up': {(1, 6): ('k', 'h'), (1, 5): ('.', 'k'), (0, 6): ('.', 'k'),
                 (1, 8): ('h', 'k'), (0, 8): ('k', '.'), (1, 9): ('k', '.')},
     'tail_down': {(1, 9): ('k', 'h'), (0, 9): ('.', 'k'), (1, 10): ('.', 'k')},
+    # Card ID2 take A (owner Dec 14: the 1 px ear moves didn't read): a bold flick of the whole ear in dark 'h'.
+    # ear_back: tip swings 2 px back (and 1 up), laid over the last bristle: dark ear against the light bristle.
+    'ear_back': {(21, 3): ('h', 'h'), (20, 3): ('T', 'h'), (20, 2): ('T', 'h'), (19, 2): ('k', 'h'),
+                 (19, 1): ('.', 'k'), (20, 1): ('k', 'k'), (21, 2): ('k', 'k'), (18, 1): ('k', 'k')},
+    # ear_upfwd: the ear springs up as a tall 2-px-wide flap (dark 'h' back edge, brown 'a' inside), tip 1 px forward at
+    # (22,1), clear of the bristles, so the head's outline changes (a silhouette change is what reads at real size).
+    'ear_upfwd': {(21, 3): ('h', 'h'), (22, 3): ('k', 'a'), (21, 2): ('k', 'h'), (22, 2): ('.', 'a'), (22, 1): ('.', 'h'),
+                  (22, 0): ('.', 'k'), (21, 1): ('.', 'k'), (23, 1): ('.', 'k'), (23, 2): ('.', 'k'), (23, 3): ('.', 'k')},
 }
+# EAR: None = approved v0.428 loop; 'a' = bold flick (back 2 px, then up/forward); 'b' = no ear motion (tail only)
+EAR_A = {4: None, 5: 'ear_back', 6: 'ear_upfwd'}  # beat index -> move: rest 120, ear back 100, ear up/forward 130
 
 
 def load_stand():
@@ -65,10 +80,14 @@ def frame(stand, move):
     return [''.join(r) for r in g]
 
 
-def main():
+def main(ear=None, outdir=None):
     stand, pal = load_stand()
     old = json.load(open(os.path.join(HERE, 'boar.json')))
     moves = [classify(old['frames'][0], f) for f in old['frames']]
+    if ear == 'a':
+        moves = [EAR_A.get(i, m) for i, m in enumerate(moves)]
+    if ear == 'b':
+        moves = [None if m and m.startswith('ear') else m for m in moves]
     frames = [frame(stand, m) for m in moves]
     ms = list(old['ms'])
     assert frames[0] == stand
@@ -79,6 +98,16 @@ def main():
             assert f[y] == stand[y]
         for y in range(len(stand)):  # head (x>=25) never moves
             assert f[y][25:] == stand[y][25:]
+        for y in range(len(stand)):  # outline never breaks: no coloured pixel touches empty space
+            for x in range(len(stand[0])):
+                if f[y][x] not in '.k':
+                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        X, Y = x + dx, y + dy
+                        assert not (0 <= X < len(stand[0]) and 0 <= Y < len(stand)) or f[Y][X] != '.', ('open', x, y)
+    if outdir:
+        os.makedirs(os.path.join(HERE, outdir), exist_ok=True)
+        json.dump({'frames': frames, 'ms': ms, 'pal': pal}, open(os.path.join(HERE, outdir, 'boar_d8.json'), 'w'))
+        return frames, ms, stand, pal
     json.dump({'frames': frames, 'ms': ms, 'pal': pal}, open(os.path.join(HERE, 'boar_d8.json'), 'w'))
     for i, (m, t) in enumerate(zip(moves, ms)):
         print(i, t, m or '-')
@@ -86,4 +115,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if '--ear-takes' in sys.argv:  # card ID2: tools/idle/boar_ear_a/ and boar_ear_b/boar_d8.json
+        main('a', 'boar_ear_a'); main('b', 'boar_ear_b'); print('ok ear takes')
+    else:
+        main()

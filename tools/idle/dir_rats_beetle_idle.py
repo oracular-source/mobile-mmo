@@ -7,6 +7,8 @@ new 8-direction side stand MOB_DIRS[k].v.e.stand (js/data/mob_dirs.js). Same mot
   the palette's own S (Pale Rat: a lighter pink, as before) / P (big tunnel rat: no lighter pink in its palette).
   Ironshell (34x17): the new drawing is the old one with new letters (exact 1:1 letter map in frame 0), so every old frame
   is carried over through that map: shell breath (shell up 1 px), long feeler leans, short feeler flicks; pincers still.
+Card ID2 (Dec 14, owner: the colour-flash sniff doesn't read): SNIFF switch, 'a' = snout tip lifts 1 px, 'b' = snout tip
+  twitches 1 px back; `--sniff-takes` writes tools/idle/sniff_a|sniff_b/{brat,palerat}_d8.json (ear, tail unchanged).
 Run: python3 tools/idle/dir_rats_beetle_idle.py  -> tools/idle/<key>_d8.json and docs/media/clips/v0.428-id1-<key>.gif"""
 import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,7 +42,11 @@ def put(g, pts):
 # ---------- big tunnel rat / Pale Rat (31x13) ----------
 # Parts on the new stand: tail tip cols 0-1 rows 6-8 (same place and shape as the old picture, tail colour P);
 # nose tip (29,6) 'p' with its outline (30,6); ear rows 0-2 cols 21-26 (tip 'kk' at (23,0),(24,0)).
-def brat_frame(base, tail=0, ear=0, sniff=0, nose='S'):
+SNIFF = 'flash'  # 'flash' (approved v0.428 look), 'a' (snout tip lifts 1 px), 'b' (snout tip pulls back 1 px); card ID2
+
+
+def brat_frame(base, tail=0, ear=0, sniff=0, nose='S', mode=None):
+    mode = mode or SNIFF
     g = grid(base)
     if tail == 1:   # tail tip lifts 1 px (old: same pixels, old 'd' -> new 'P')
         put(g, [(1, 5, 'k'), (0, 6, 'k'), (1, 6, 'P'), (0, 7, '.'), (1, 7, 'k'), (1, 8, '.')])
@@ -49,8 +55,13 @@ def brat_frame(base, tail=0, ear=0, sniff=0, nose='S'):
     if ear:         # ear's top leans 1 px forward (quick flick); the ear's base row stays put
         put(g, [(23, 0, '.'), (25, 0, 'k'),
                 (22, 1, '.'), (23, 1, 'k'), (24, 1, 'p'), (25, 1, 'p'), (26, 1, 'k')])
-    if sniff:       # small sniff: nose tip changes colour and its outline nudges 1 px (up-forward), as on the old picture
+    if sniff and mode == 'flash':  # small sniff: nose tip changes colour and its outline nudges 1 px (up-forward)
         put(g, [(29, 6, nose), (30, 5, 'k')])
+    if sniff and mode == 'a':  # ID2 take A: the last 2 columns of the snout (nose + outline) lift 1 px; no colour change
+        put(g, [(29, 4, 'k'), (29, 5, 'p'), (30, 5, 'k'), (29, 6, 'k'), (30, 6, '.')])
+    if sniff and mode == 'b':  # ID2 take B: the nose tip twitches 1 px back into the snout (the stand's nose already
+        # touches the picture's right edge, so it can't poke further forward; back-and-out reads as the same twitch)
+        put(g, [(28, 6, 'p'), (29, 6, 'k'), (30, 6, '.')])
     return done(g)
 
 
@@ -90,6 +101,22 @@ def check(key, frames, ms, stand, pal):
         assert f[-3:] == stand[-3:], (key, 'feet moved')
 
 
+def sniff_takes():
+    """Card ID2: write tools/idle/sniff_<a|b>/{brat,palerat}_d8.json (same loop, only the sniff beats differ)."""
+    D = load_dirs(); res = {}
+    for mode in ('a', 'b'):
+        os.makedirs(os.path.join(HERE, 'sniff_' + mode), exist_ok=True)
+        for key in ('brat', 'palerat'):
+            st, pal = D[key]['stand'], D[key]['pal']
+            frames = [brat_frame(st, t, e, s, NOSE[key], mode) for t, e, s, _ in BRAT_SEQ]
+            ms = [m for *_, m in BRAT_SEQ]
+            check(key, frames, ms, st, pal)
+            json.dump({'frames': frames, 'ms': ms, 'pal': dict(pal)},
+                      open(os.path.join(HERE, 'sniff_' + mode, key + '_d8.json'), 'w'), indent=1)
+            res[(mode, key)] = (frames, ms, st, pal)
+    return res
+
+
 def main():
     D = load_dirs()
     out = {}
@@ -108,4 +135,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if '--sniff-takes' in sys.argv:
+        sniff_takes(); print('ok sniff takes')
+    else:
+        main()

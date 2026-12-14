@@ -7,8 +7,10 @@ his own side). Same beats and ms as the old loop; frame 0 == the stand pixel for
   - sniff: the nose tip lightens for one beat (old 'l' pink is not in the new palette, so the palette's light 'w')
     and the outline nudges 1 px up-forward of the tip.
 West uses the same edits at mirrored columns (x -> 47 - x) on his own left drawing.
+Card ID2 (Dec 14): SNIFF 'a' (snout tip lifts 1 px) / 'b' (nose twitches 1 px back), no colour flash;
+  cd tools/idle && python3 dir_gnaw_idle.py --sniff-takes -> tools/idle/sniff_a|sniff_b/gnaw_d8.json
   cd tools/idle && python3 dir_gnaw_idle.py  -> tools/idle/gnaw_d8.json + docs/media/clips/v0.428-id1-gnaw-{e,w}.gif"""
-import json, os, subprocess
+import json, os, subprocess, sys
 from clip import save_clip
 from rats import grid, out, lift, reoutline
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,22 +25,63 @@ def load_dirs():
     return json.loads(subprocess.check_output(['node', '-e', src, js]))
 
 
-def frame(base, breath=0, sniff=0, west=False):
+SNIFF = 'flash'  # 'flash' (v0.428 look), 'a' (snout tip lifts 1 px), 'b' (nose twitches 1 px back); card ID2
+
+
+def frame(base, breath=0, sniff=0, west=False, mode=None):
+    mode = mode or SNIFF
     g = grid(base); W = len(g[0])
     X = (lambda x: W - 1 - x) if west else (lambda x: x)
     if breath:  # same as rats.gnaw_frame: columns 15..25, rows 1..9 rise 1 px, then re-outline the edited box
         lift(g, [X(x) for x in range(15, 26)], 1, 9)
         x0, x1 = sorted((X(13), X(28)))
         reoutline(g, x0, x1, 0, 9)
-    if sniff:  # nose tip (46,10) lightens; outline nudges at (47,9), up-forward of the tip
+    if sniff and mode == 'flash':  # nose tip (46,10) lightens; outline nudges at (47,9), up-forward of the tip
         g[10][X(46)] = 'w'; g[9][X(47)] = 'k'
+    if sniff and mode == 'a':  # ID2 take A: last 2 columns of the snout (front nose pixel + outline) lift 1 px, no flash
+        for x, y, c in ((46, 8, 'k'), (46, 9, 'p'), (47, 9, 'k'), (46, 10, 'k'), (47, 10, '.')):
+            g[y][X(x)] = c
+    if sniff and mode == 'b':  # ID2 take B: the 2-px nose slides 1 px back into the snout (stand already at the edge)
+        for x, y, c in ((44, 10, 'p'), (46, 10, 'k'), (47, 10, '.')):
+            g[y][X(x)] = c
     return out(g)
+
+
+def check(fr, st, pal):
+    H, W = len(st), len(st[0])
+    assert fr[0] == st
+    for f in fr:
+        assert len(f) == H and all(len(r) == W for r in f)
+        assert set(''.join(f)) <= set(pal) | {'.'}
+        assert f[-4:] == st[-4:], 'feet moved'
+        for y in range(H):
+            for x in range(W):
+                if f[y][x] not in '.k':
+                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        X, Y = x + dx, y + dy
+                        assert not (0 <= X < W and 0 <= Y < H) or f[Y][X] != '.', ('open outline', x, y)
+
+
+def sniff_takes():
+    """Card ID2: tools/idle/sniff_<a|b>/gnaw_d8.json (breath, tail unchanged; only the sniff beats differ)."""
+    d = load_dirs(); pal = d['pal']; ms = [m for *_, m in SEQ]; res = {}
+    for mode in ('a', 'b'):
+        fe = [frame(d['e'], b, s, mode=mode) for b, s, _ in SEQ]
+        fw = [frame(d['w'], b, s, west=True, mode=mode) for b, s, _ in SEQ]
+        check(fe, d['e'], pal); check(fw, d['w'], pal)
+        os.makedirs(os.path.join(HERE, 'sniff_' + mode), exist_ok=True)
+        json.dump({'frames': fe, 'w': fw, 'ms': ms, 'pal': pal},
+                  open(os.path.join(HERE, 'sniff_' + mode, 'gnaw_d8.json'), 'w'), indent=1)
+        res[mode] = (fe, fw, ms, d, pal)
+    return res
 
 
 # rest, breath in, sniff, -, sniff, hold, breath out (identical to the old loop in rats.py)
 SEQ = [(0, 0, 700), (1, 0, 600), (1, 1, 90), (1, 0, 90), (1, 1, 90), (1, 0, 400), (0, 0, 700)]
 
-if __name__ == '__main__':
+if __name__ == '__main__' and '--sniff-takes' in sys.argv:
+    sniff_takes(); print('ok sniff takes')
+elif __name__ == '__main__':
     d = load_dirs(); pal = d['pal']
     fe = [frame(d['e'], b, s) for b, s, _ in SEQ]
     fw = [frame(d['w'], b, s, west=True) for b, s, _ in SEQ]
