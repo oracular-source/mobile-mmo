@@ -12932,7 +12932,7 @@
   "ask": [
    "Mix 1 or mix 2? Loudness right?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "file": "v0.456-snd-eye-ac2.mp4",
@@ -13058,5 +13058,20 @@
   "tag": "Character: 8-direction pilot (draft)",
   "lane": "animation",
   "note": "The 5 drawn views at one scale with guide lines at the band, chin, belt and feet. Every class gets one of these before its views are drawn."
+  },
+  {
+  },
+  {
+  "file": "v0.462-snd-eye-lead.mp4",
+  "title": "Demon chant: deep choir lead-in, then mix 1",
+  "version": "v0.463",
+  "date": "2026-12-14",
+  "tag": "Sound: demon chant",
+  "lane": "sound",
+  "note": "In the game. A deep choir leads in before the eye floats up, then the mutter and the low choir. Only the chant plays.",
+  "ask": [
+   "Lead-in right (length, depth)?"
+  ],
+  "answered": null
  }
 ]

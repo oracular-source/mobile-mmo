@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Sound: when the eye leaves Brother Malrec, a deep choir rises into an eerie chant. Moths are quieter, and the banker just flips his coin.',
     'Crossroads: Ironshell\'s glade in the Marsh is bigger and more open, with a bigger pond full of jumping fish, frogs and fireflies. Fewer big beetles guard it now (four), with more room to roam.',
     'The horse poof now plays every time you get on or off a horse, the testing mount included.',
     'The mire and creek beetles now idle too: their feelers sway back and taste the air while they stand around.',

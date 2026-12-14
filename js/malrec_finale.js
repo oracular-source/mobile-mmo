@@ -83,7 +83,7 @@ function finEyeStart(x,y){if(logMute)return;const E=MFN.eye;
   const f=typeof fxo!=='undefined'&&fxo.find(q=>q.k==='flip'&&q.type==='malrec'&&q.t<0.5&&q.z===zoneId),A=MALREC_AT;
   const x0=f?f.x+(f.dir<0?-1:1)*A.eyeOut[0]:x,y0=f?f.y+A.eyeOut[1]:y-6;
   MFIN.eye={x0:x0,y0:y0,x:x0,y:y0,hx:x,hy:y-6-E.hover,t:f?f.t-A.eyeOutT:-E.start,grow:f?1:0,dir:f?f.dir:1,z:zoneId,blinkAt:fr(E.blink[0],E.blink[1]),blinkT:0,look:{x:0,y:0},gl:null,flee:null,seen:{}};
-  finEyeCue('rise')}
+  finEyeCue('rise');if(typeof sfxDemonChant==='function')sfxDemonChant(MFIN.eye)} // the demon's chant (Sound chat)
 // The full eye (white, a centred iris and its hanging veins) as one picture, for drawing it scaled while it grows out of
 // the hood. The ball is the top H rows; the veins hang below (so it's taller than the ball).
 function finEyeFull(){const I=finImgs();if(I.full)return I.full;const Ed=MFIN_FX.eye,B=Ed.ball,W=B[0].length,H=B.length,R=Ed.iris,c=document.createElement('canvas'),tv=I.tend[0].c;

@@ -31,8 +31,24 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(max-width:600px){.pair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
+<div class="band" id="chant3">
+<p class="tag">Sound chat · demon chant, round 3 · Dec 14 evening · <b>in the game now (v0.463)</b></p>
+<p><b>Your notes (16:23), done:</b> moths a bit quieter again (about 4 dB down). The banker's coin is the flip only, no catch at the end. The chant is <b>mix 1</b> (mutter into the choir), drawn out a little longer, with a <b>deep choir leading it in</b> for about two-thirds of a second before the eye floats up: low men's voices on "oh", slow and close, like deep prayers. Then the mutter swells as the eye shows and the choir lands as it's fully out.</p>
+<h1>The demon's chant</h1>
+<div class="clips"><figure class="clip"><video src="docs/media/clips/v0.462-snd-eye-lead.mp4#t=0.1" controls playsinline preload="metadata"></video><figcaption><b>Deep choir → mutter → choir</b> the real game moment in Malrec's room, only the chant playing. About 3.3 s in all.</figcaption></figure></div>
+<div class="board"><button id="chantlead">Just the chant<small>full volume, no distance</small></button></div>
+<div class="ask"><b>Questions</b><ol>
+<li>Does the deep choir lead-in feel right (length, how deep)?</li>
+<li>Moths and the coin flip in the game: good now?</li>
+</ol></div>
+</div>
+<script>
+{const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const go=async()=>{for(let i=0;i<100&&(typeof ambPlay!=='function'||typeof CHANT_TAKES==='undefined'||!CHANT_TAKES.chant_ac1l);i++)await wait(50);audioWake();for(let i=0;i<10&&actx.state!=='running';i++)await wait(50)};
+ document.getElementById('chantlead').onclick=async e=>{const b=e.currentTarget;await go();AMB_SOUNDS.chant_ac1l=CHANT_TAKES.chant_ac1l;b.classList.add('on');ambPlay(actx,anoise,arev,ambBus(),'chant_ac1l',actx.currentTime+0.02,SFX_BASE*0.8,0,0,1);setTimeout(()=>b.classList.remove('on'),3400)}}
+</script>
 <div class="band" id="chant2">
-<p class="tag">Sound chat · demon chant, round 2 · Dec 14 evening</p>
+<p class="tag">Sound chat · demon chant, round 2 · Dec 14 evening · answered 16:23 (mix 1 + a deep choir lead-in)</p>
 <p><b>Your notes (16:08), done:</b> orb hum fades out on a long curved tail now (it drops, then trails away slowly into the quiet, about 2.5 s instead of cutting off). The chant is now <b>A and C mixed</b>, shorter (about 2.3 s), a little quieter, and timed to the eye: it starts the moment the eye shows and the choir lands as the eye comes fully out.</p>
 <h1>A + C: chanting into something ominous</h1>
 <div class="clips">

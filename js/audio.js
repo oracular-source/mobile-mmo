@@ -207,3 +207,11 @@ function sfxCrunch(name){const C=CRUNCH[name]||CRUNCH.off;if(!acrunch)return;con
   if(acrunch.node){acrunch.node.parameters.get('bits').value=C.bits;acrunch.node.parameters.get('hold').value=C.hold}}
 // Wake on the first tap anywhere. Buttons stay silent (owner, Nov 29).
 document.addEventListener('pointerdown',()=>audioWake(),true);
+// The watching demon's chant (owner, Dec 14): plays as the eye leaves Malrec's hood (js/malrec_finale.js finEyeStart).
+// The deep choir leads in CHANT_LEAD s before the eye shows (e.t reaches 0), then the mutter and the low choir as it
+// rises. Placed where the eye comes out, on the monster distance curve (heard across the sanctum, louder close).
+// It returns with every later piece of the demon (backlog: the mouth laughs over it).
+function sfxDemonChant(e){if(!e||typeof SOUNDS==='undefined'||!SOUNDS.demon_chant)return;
+  const wait=Math.max(0,-(e.t||0)-(typeof CHANT_LEAD!=='undefined'?CHANT_LEAD:0.65)),x=e.x0,y=e.y0;
+  const go=()=>sfx('demon_chant',{cat:'mob',x:x,y:y,range:MOB_SFX_FAR*2,ref:3,roll:0.4});
+  if(wait>0&&typeof soon!=='undefined')soon.push({t:wait,f:go});else go()}

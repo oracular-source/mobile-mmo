@@ -1,5 +1,5 @@
 // Demon chant takes (Sound chat, Dec 14): the watching demon's own sound, played when the eye leaves Malrec's hood.
-// Showcase-only until the owner picks one (not loaded by the game; check.py NOT_LOADED). Same recipe format as SOUNDS.
+// Loaded by the game since the owner's pick (Dec 14 16:23): SOUNDS.demon_chant below. Same recipe format as SOUNDS.
 // A voice = a sawtooth through one or two band-pass "formants" (the resonances that make a vowel: "ah" ~700 + 1150 Hz,
 // "oh" ~450 + 800 Hz), slightly detuned copies for a choir, a slow vibrato so it breathes. Eerie = a tritone (D against
 // G#) and pitches that slide down. Long attacks so it swells out of nothing, like the eye rising (~2 s).
@@ -78,3 +78,19 @@ Object.assign(CHANT_TAKES,{
     {wave:'sawtooth',f0:103.8,detune:-8,dur:1.6,att:0.85,vol:0.28,bp:720,q:4,vib:[5.3,10],at:0.25}]},
 });
 Object.assign(CHANT_LABEL,{chant_ac1:['A+C 1 · Mutter into the choir','the muttering swells, then the low choir takes over'],chant_ac2:['A+C 2 · Choir over the mutter','both together, the choir rising over the muttering']});
+
+// Round 3 (owner, Dec 14 16:23): picked A+C mix 1, "a teeny bit longer, draw it out a tad", and a deep, scary choir that
+// leads it in for half a second or so before the eye floats up (deep prayers), then the mutter and the choir as before.
+// The lead-in: low men's voices on "oh" (A1 and E2, a fifth, with a darker minor third creeping in), slow and close.
+// Mix 1 shifted 0.65 s later, every part ~20% longer. This is the game's sound (SOUNDS.demon_chant in js/data/sounds.js).
+const CHANT_LEAD=0.65;
+CHANT_TAKES.chant_ac1l=(()=>{const A=CHANT_TAKES.chant_ac1;const L=A.layers.map(l=>Object.assign({},l,{at:(l.at||0)*1.2+CHANT_LEAD,dur:l.dur*1.2,att:l.att*1.1}));
+  return {vol:A.vol,rev:0.32,echo:[0.31,0.26,0.17],layers:[
+    {wave:'sawtooth',f0:55,dur:1.0,att:0.35,vol:0.45,bp:450,q:4,vib:[4.2,8]},
+    {wave:'sawtooth',f0:55,detune:12,dur:1.0,att:0.38,vol:0.3,bp:800,q:5,vib:[4.7,10]},
+    {wave:'sawtooth',f0:82.4,detune:-7,dur:0.95,att:0.4,vol:0.32,bp:480,q:4,vib:[5,9]},
+    {wave:'sawtooth',f0:65.4,detune:5,dur:0.8,att:0.5,vol:0.2,bp:460,q:4,vib:[4.4,9],at:0.15},
+    {wave:'noise',bp:500,q:3,dur:0.9,att:0.4,vol:0.04}].concat(L)}})();
+CHANT_LABEL.chant_ac1l=['Mix 1 with the deep choir lead-in','a deep choir leads in, then the mutter and the choir as the eye rises'];
+// The game's demon chant (owner's pick, Dec 14 16:23), played by sfxDemonChant (js/audio.js) when the eye leaves Malrec.
+if(typeof SOUNDS!=='undefined')SOUNDS.demon_chant=Object.assign({max:1,gap:3},CHANT_TAKES.chant_ac1l);

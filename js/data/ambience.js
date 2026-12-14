@@ -807,3 +807,7 @@ MOTHS.vol=[0.3,0.5];
 // Owner (Dec 14 16:08): the orb hum sounds better coming and going, but its end cut off too quickly: a longer, curved
 // tail (fall 1.1 -> 2.4 s, trailing on into the gap), the swell a touch longer to fit it.
 AMB_BEDS.bed_orbhum.pulse={on:[3.6,4.4],off:[2.5,4],rise:1.2,fall:2.4};
+// Owner (Dec 14 16:23): moths still a little loud (another ~4 dB down); the banker's coin is the flip only, no catch
+// (the little snare at the end).
+MOTHS.vol=[0.19,0.32];
+AMB_FOLK.bank=AMB_FOLK.bank.filter(e=>e.s!=='coin_catch');

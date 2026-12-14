@@ -808,3 +808,6 @@ M1. ✅ **Built v0.336 (1 helper): road border matched tile for tile, two-wide c
 - **v0.409** **Forge fire in its hearth** (Art 2 chat, SM1): the smith's fire burns on coals inside an arched firebox instead of floating on the stone. Looks only.
 - **v0.408** **Necro retune** (Code chat, PT3 item 4, owner Dec 13): Lifetap heals 60% (was 85%), skeletons ~14% less health and a bit less armor (forks too). Still beats Malrec, same climb time. New sim baseline.
 - **v0.407** **New icon and name** (Art 2 chat, owner's pick): Malrec's eye in his hood is the app icon; the game is called **Oren's Eye** (working name) on the home screen, title and start screen. Saves untouched.
+- **v0.415** **Sound-walk notes** (Art 2 chat, PT5): two gaps into Ironshell's glade from the creek, his old shell on its back (legs up, pale belly), Town 1 well love pass (stones, roof, roller, bucket). Looks and map only, sim unchanged.
+- **v0.413** **Loot rarity pass** (Code chat, PT3 item 7, owner Dec 13): fewer blues and pinks (~2–3 blues an hour), more whites and junk, no sure blue on a named's first kill. New sim baseline.
+- **Dec 13 night** **One sound system** (Sound chat): monsters and other players placed by distance and direction like the scenery; walls muffle sounds; Other players slider.
