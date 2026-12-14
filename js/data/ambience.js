@@ -522,7 +522,9 @@ const AMBIENCE={
   crossroads:{bed:'wind_open',loops:[{bed:'bed_creek',at:'tile:~',range:7},{bed:'bed_fire',at:'obj:campfire',range:5}],spots:[
     {s:'amb_chirp',at:'tile:T',range:10,every:[6,14],pitch:[0.9,1.15],vol:[0.6,1],burst:[1,3],burstGap:[0.25,0.6]},
     {s:'amb_tw_crackle',at:'obj:campfire',range:8,every:[0.35,1],vol:[0.35,0.9],pitch:[0.9,1.15]},
-    {s:'amb_brook',at:'tile:~',range:7,every:[0.35,0.9],pitch:[0.8,1.3],vol:[0.4,1]},
+    // Owner (Dec 14 16:49): too much bubbling up by the Marsh. The brook babbles only from the running creek now, not the
+    // two still ponds (the Marsh pond and the north-east pond, where fish and frogs make their own sounds), and a bit less often.
+    {s:'amb_brook',at:'tile:~',skip:[[2,2,12,7],[36,12,44,17]],range:7,every:[0.6,1.4],pitch:[0.8,1.3],vol:[0.4,1]},
     MOTHS]}, // woodpecker cut (owner, Dec 14)
   // Wolfwood: owls, twigs, a woodpecker and a raven in the trees you can see; the campfire crackles; the wolf howl is
   // the one sound from off screen.

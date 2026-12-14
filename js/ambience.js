@@ -67,12 +67,16 @@ function ambFall(d,range,ref,roll){ref=(ref||AMB_DIST.ref)*ambT();roll=roll==nul
 // something far off in the same direction still leans that way; ~equal-power panning by the StereoPanner.
 function ambPan(dx,d){return dx/Math.max(d,AMB_DIST.ref*ambT())*AMB_DIST.pan}
 // Where a spot or zone can come from in this area (pixel centres), cached per area. null = not placed.
-function ambSources(A,at){if(!A||!at||at==='far'||at==='room'||at.indexOf('mob:')===0||at.indexOf('crit:')===0)return null;A.ambSrc=A.ambSrc||{};if(A.ambSrc[at])return A.ambSrc[at];
+// skip: tile boxes [[x0,y0,x1,y1],...] whose sources are left out (owner, Dec 14 16:49: the brook babbled from the Marsh
+// pond, which is still water, not a creek).
+function ambSources(A,at,skip){if(!A||!at||at==='far'||at==='room'||at.indexOf('mob:')===0||at.indexOf('crit:')===0)return null;A.ambSrc=A.ambSrc||{};
+  const key=skip?at+'|'+JSON.stringify(skip):at;if(A.ambSrc[key])return A.ambSrc[key];
   const out=[];
   at.split(' ').forEach(part=>{const [kind,list]=part.split(':'),ks=(list||'').split(',');
     if(kind==='obj')(A.objs||[]).forEach(o=>{if(ks.indexOf(o.kind)>=0)out.push({x:(o.x+(o.w||1)/2)*ambT(),y:(o.y+(o.h||1)/2)*ambT()})});
     if(kind==='tile')for(let y=0;y<A.h;y++){const r=A.rows[y];for(let x=0;x<A.w;x++)if(ks.indexOf(r[x])>=0)out.push({x:x*T+ambT()/2,y:y*T+ambT()/2})}});
-  return A.ambSrc[at]=out}
+  const keep=skip?out.filter(p=>!skip.some(b=>{const tx=p.x/ambT(),ty=p.y/ambT();return tx>=b[0]&&tx<=b[2]+1&&ty>=b[1]&&ty<=b[3]+1})):out;
+  return A.ambSrc[key]=keep}
 // Owner (Dec 13 23:05): a sound needs something you can see making it, so placed sounds only come from sources on
 // screen (a tile of slack at the edges); only a spot marked offscreen:1 (or 'far') may come from out of view.
 function ambOnScreen(p){if(typeof camX==='undefined'||typeof VW==='undefined')return true;const m=ambT()*AMB_DIST.edge;
@@ -102,7 +106,7 @@ function ambRR(a,d){return a?a[0]+(a[1]-a[0])*Math.random():d}
 // Soundboard (no map): from a random spot at a random distance.
 function ambFire(S,A,lx,ly,t,vol){const ctx=actx,bus=ambBus(),RC=ambReach(S.s,S),R=RC.range*ambT();let x,y,far=false;
   if(S.at==='far'){far=true;x=lx+(Math.random()*2-1)*R;y=ly}
-  else{const src=ambSources(A,S.at);
+  else{const src=ambSources(A,S.at,S.skip);
     const live=A&&S.at.indexOf('mob:')===0?ambMobs(S.at):A&&S.at.indexOf('crit:')===0?ambCrits(S.at):null;
     if(live||src){const near=(live||src).filter(p=>Math.abs(p.x-lx)<R&&Math.abs(p.y-ly)<R&&Math.hypot(p.x-lx,p.y-ly)<R&&(S.offscreen||ambOnScreen(p)));if(!near.length)return;
       const p=S.nearest?near.reduce((b,q)=>Math.hypot(q.x-lx,q.y-ly)<Math.hypot(b.x-lx,b.y-ly)?q:b):near[Math.floor(Math.random()*near.length)];x=p.x;y=p.y}
