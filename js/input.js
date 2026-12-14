@@ -88,16 +88,18 @@ const KEY_NAMES={Space:'Space',Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'['
   Comma:',',Period:'.',Slash:'/',Enter:'Enter',Backspace:'Bksp',Delete:'Del',Insert:'Ins',Home:'Home',End:'End',PageUp:'PgUp',PageDown:'PgDn'};
 const keyName=c=>KEY_NAMES[c]||c.replace(/^(Key|Digit)/,'').replace(/^Numpad/,'Num').slice(0,5);
 // The label on a spell button (short: ⇧Q) and in the Settings list (long: Shift+Q).
-function slotKeyLabel(i,long){const b=settings.spellKeys[i];if(!b)return '';return (b.shift?(long?'Shift+':'⇧'):'')+keyName(b.code)}
-function petKeyLabel(i,long){const b=settings.petKeys[i];if(!b)return '';return (b.shift?(long?'Shift+':'⇧'):'')+keyName(b.code)}
-const petForKey=e=>settings.petKeys.findIndex(b=>b&&b.code===keyCode(e.code)&&!!b.shift===e.shiftKey);
+// Alt combos (PT3.15, owner Dec 13: wanted Ctrl+1/2 for pets; browsers keep Ctrl+1-8 for tabs, so Alt is offered instead).
+const modLabel=(b,long)=>(b.alt?(long?'Alt+':'⌥'):'')+(b.shift?(long?'Shift+':'⇧'):'');
+function slotKeyLabel(i,long){const b=settings.spellKeys[i];if(!b)return '';return modLabel(b,long)+keyName(b.code)}
+function petKeyLabel(i,long){const b=settings.petKeys[i];if(!b)return '';return modLabel(b,long)+keyName(b.code)}
+const petForKey=e=>settings.petKeys.findIndex(b=>b&&b.code===keyCode(e.code)&&!!b.shift===e.shiftKey&&!!b.alt===e.altKey);
 // A pet key (pet bar): the first press picks that pet (or All), like tapping its portrait; pressing it again while it's
 // already picked sends Attack at your target. With one pet out there's nothing to pick, so Pet 1 or All attacks at once.
 function petKey(i){const all=myPets();if(!all.length||player.dead)return;
   const want=i===PETKEYS_N-1?null:all[i];if(i<PETKEYS_N-1&&!want)return; // no pet in that place
   const now=all.length>1?petSel:want; // one pet: it's always the picked one
   if(now===want)petAttack();else{petPick(want);petPickDraw()}}
-const slotForKey=e=>settings.spellKeys.findIndex(b=>b&&b.code===keyCode(e.code)&&!!b.shift===e.shiftKey);
+const slotForKey=e=>settings.spellKeys.findIndex(b=>b&&b.code===keyCode(e.code)&&!!b.shift===e.shiftKey&&!!b.alt===e.altKey);
 const typing=e=>{const t=e.target;return t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable)};
 function escKey(){
   const open=[...document.querySelectorAll('.modal.show')].filter(m=>m.id!=='intro'||$('introx').style.display!=='none');
@@ -109,7 +111,8 @@ function escKey(){
 window.addEventListener('keydown',e=>{if(typing(e)){if(e.key==='Escape')e.target.blur();
     if(e.key==='Tab'&&e.target.id==='netmsg'){e.preventDefault();e.target.blur();tabTarget(e.shiftKey)} // Tab leaves the chat box and targets, like other MMOs
     return} // typing a chat line or a code isn't moving or casting (Esc leaves the box)
-  if(e.ctrlKey||e.metaKey||e.altKey)return; // browser shortcuts (Ctrl+R, Ctrl+1 for tabs) stay the browser's
+  if(e.ctrlKey||e.metaKey)return; // browser shortcuts (Ctrl+R, Ctrl+1 for tabs) stay the browser's
+  if(e.altKey&&keyBindSlot===null&&slotForKey(e)<0&&petForKey(e)<0)return; // Alt only for keys bound with Alt; other Alt combos stay the browser's
   if(keyBindSlot!==null){ // Settings is waiting for a new spell key: this press is the answer, not a cast (js/ui.js)
     if($('menuUI').classList.contains('show')){e.preventDefault();if(!e.repeat)bindSpellKey(e);return}
     keyBindSlot=null;} // the menu closed while waiting: back to normal

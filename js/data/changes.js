@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 13',items:[
+    'PC: spell and pet keys can now use Alt combos (Settings → Keyboard & mouse: hold Alt while picking the key, e.g. Alt+1 for your first pet).',
     'Rat tunnel: Old Gnawbone\'s bone pile now sits out in the middle of his den, so you can walk up to it from any side.',
     'Crypt: the robber\'s candle in the coffin hall now clearly stands on the coffin lid, burning.',
     'Groups: monsters get tougher and hit harder for each extra player (more health, noticeably more damage), and each player\'s XP share rises to match. Groups go faster by pulling more, not because monsters melt.',

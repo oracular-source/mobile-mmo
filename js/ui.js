@@ -348,7 +348,7 @@ function bindSpellKey(e){
   const code=keyCode(e.code),why=KEY_RESERVED[code];
   if(why){keyBindMsg=keyName(code)+' is used for '+why+'. Pick another key (Esc to cancel).';renderSettings();return}
   // Spell and pet rows share one pool of keys: whichever row already had this key gets this row's old key (a swap).
-  const me=keyRow(i),nb={code,shift:e.shiftKey},old=me.list[me.i],same=b=>b&&b.code===code&&!!b.shift===nb.shift;
+  const me=keyRow(i),nb={code,shift:e.shiftKey},old=me.list[me.i],same=b=>b&&b.code===code&&!!b.shift===nb.shift&&!!b.alt===!!nb.alt;if(e.altKey)nb.alt=true;
   let other=null;[...Array(NSLOTS).keys(),...Array.from({length:PETKEYS_N},(_,j)=>'p'+j)].forEach(id=>{if(id===i||other)return;const r=keyRow(id);if(same(r.list[r.i]))other=r});
   me.list[me.i]=nb;const nm=r=>r.name(r.i).replace(/^./,c=>c.toUpperCase());
   if(other){other.list[other.i]=old;keyBindMsg='Swapped: '+nm(me)+' is now '+me.lbl(me.i,true)+', '+other.name(other.i)+' is now '+other.lbl(other.i,true)+'.'}
@@ -408,9 +408,9 @@ $('setbox').addEventListener('click',e=>{
   if(e.target.id==='chgcls'){$('menuUI').classList.remove('show');openIntro();return}
   if(e.target.id==='crashbtn'){crashCopy();return}
   {const r=e.target.closest('button[data-sk]');if(r){const i=+r.dataset.sk;keyBindSlot=keyBindSlot===i?null:i;
-    keyBindMsg=keyBindSlot===null?'No change.':'Press a key for slot '+(i+1)+' (hold Shift for a Shift combo). Esc cancels.';renderSettings();return}}
+    keyBindMsg=keyBindSlot===null?'No change.':'Press a key for slot '+(i+1)+' (hold Shift or Alt for a combo). Esc cancels.';renderSettings();return}}
   {const r=e.target.closest('button[data-pk]');if(r){const id='p'+r.dataset.pk,i=+r.dataset.pk;keyBindSlot=keyBindSlot===id?null:id;
-    keyBindMsg=keyBindSlot===null?'No change.':'Press a key for '+(i<PETKEYS_N-1?'pet '+(i+1):'All pets')+' (hold Shift for a Shift combo). Esc cancels.';renderSettings();return}}
+    keyBindMsg=keyBindSlot===null?'No change.':'Press a key for '+(i<PETKEYS_N-1?'pet '+(i+1):'All pets')+' (hold Shift or Alt for a combo). Esc cancels.';renderSettings();return}}
   if(e.target.id==='pkreset'){settings.petKeys=DEF_PETKEYS();settings.spellKeys.forEach((b,j)=>{if(b&&b.shift&&/^Digit[1-6]$/.test(b.code)){const d=DEF_SPELLKEYS()[j];settings.spellKeys[j]=settings.spellKeys.some(o=>o&&o.code===d.code&&!o.shift)?null:d}}); /* a spell on Shift+1-6 goes back to its own default key (or none if that's taken) */keyBindSlot=null;keyBindMsg='Pet keys are back to Shift+1 – Shift+6.';saveSettings();renderSettings();buildControls();return}
   if(e.target.id==='skreset'){settings.spellKeys=DEF_SPELLKEYS();settings.petKeys.forEach((b,j)=>{if(b&&!b.shift&&/^Digit[1-8]$/.test(b.code))settings.petKeys[j]=DEF_PETKEYS()[j]}); /* a pet key on a plain 1-8 goes back to its Shift default */keyBindSlot=null;keyBindMsg='Spell keys are back to 1 – 8.';saveSettings();renderSettings();buildControls();return}
   const b=e.target.closest('button[data-k]');if(!b)return;
