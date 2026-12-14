@@ -16,7 +16,7 @@ const CHANGES=[
     'Old Gnawbone\'s eye reads better while he bites, and he no longer flickers to his back view mid-bite when you stand a little above him.',
     'Levelling is more even: the early levels take longer (you no longer blow through levels 2 to 6) and levels 10 to 14 go much quicker, so the Chapel climb to Malrec no longer drags.',
     'Crossroads: Ironshell is now level 7, tougher than Old Gnawbone: one to come back for. The beetles by the creek near him are levels 5 to 6, and a few more beetles live in the marsh.',
-    'More monsters to train on: a few more rats in the rat tunnel, and a pack of tougher grave rats (levels 5 to 7) by the road into the Sunken Graveyard and along its south path.',
+    'More monsters to train on: a few more rats in the rat tunnel. The rats on the Crossroads road toward the Sunken Graveyard are now levels 3 to 4, a warning that it gets more dangerous that way.',
   ]},
   {date:'Dec 13',items:[
     'Greyfang\'s Tooth is now a necklace instead of a ring (if you were wearing it, it moves to your neck slot, or into your bags if you already wear a necklace).',

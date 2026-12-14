@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table and adds its own lines under Last shipped; push.sh merges status.md clashes on its own.
 
-**Live version: v0.434** (Dec 14, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.435** (Dec 14, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -13,7 +13,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
-| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | **v0.431 XP1 (Dec 14):** even levelling (early ~16 min a level, late ~22; was 6 vs 35), Ironshell 7, creek beetles 5–6, more tunnel rats, grave rat pack; pace system `docs/pace.md` for Zone 2. **Owner to feel it in play.** Next: UI1–UI3 (Desk's UI pass cards). Before: **v0.413 loot rarity** (PT3.7) and **v0.408 Necro retune** (PT3.4). Also today: targeting kept as is (PT1.1/PT1.2 closed), multiplayer fixes, group difficulty. **Waiting on owner:** a duo run (judges groups, tests the v0.404 fixes); Necro over-level pulls in play. **Next:** MP1.2 audit, 16 bot-watch clips; PT3.6 mana after the owner's next run. |
+| **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | **v0.431/v0.435 XP1 (Dec 14):** even levelling (early ~16 min a level, late ~22; was 6 vs 35), Ironshell 7, creek beetles 5–6, more tunnel rats, level 3–4 rats on the graveyard road (grave rat pack removed, owner); pace system `docs/pace.md` for Zone 2. **Owner to feel it in play.** Next: UI1–UI3 (Desk's UI pass cards). Before: **v0.413 loot rarity** (PT3.7) and **v0.408 Necro retune** (PT3.4). Also today: targeting kept as is (PT1.1/PT1.2 closed), multiplayer fixes, group difficulty. **Waiting on owner:** a duo run (judges groups, tests the v0.404 fixes); Necro over-level pulls in play. **Next:** MP1.2 audit, 16 bot-watch clips; PT3.6 mana after the owner's next run. |
 | **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | **v0.432 RF1 roofs (Dec 14):** you walk behind buildings and tall props (they fade) instead of on their roofs: 19 kinds across Zone 1 (town, graveyard, Wolfwood, chapel, crypt). **Waiting on owner:** fade everywhere OK, or some block like a wall? Before: v0.427 Greyfang's Tooth necklace, IC1 item pictures approved (for Code's UI pass). **Next:** PT4(2) the cistern on Dungeon 1 floor 2 (Desk route decided Dec 14, unblocked), living world (wind in tree tops, bushes jostle, planting system), pet spacing, crypt bats. |
 | **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | **v0.433 ID1 + W5b (Dec 14):** idles back on the 8-direction boar, big rats, Gnawbone (both sides), Ironshell; idles carry on while monsters stroll (the Skeleton King walks holding his head up); Gnawbone's bite eye reads, no flip to his eyeless back view mid-bite. **Waiting on owner:** 5 questions on the Art lane showcase. **Next:** new spell icons (B2) in bulk; owner picks the next 8-direction family (undead / cult / bosses / players). |
 | **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | **S11 love pass 1 in the game (v0.430, clips v0.434):** sounds on what you see (drips on the drops, falling dirt, campfire sparks, hooves, splashes, King's head pop, moths, cult whispers); 9 clips with real sound on the Sound showcase. **Waiting on owner:** the clips' 5 questions. Then Z1 step 4 (a cue for every monster/boss move, demon chant first). |
@@ -26,6 +26,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 - v0.430 Sound: love pass 1, every sound on what you see (drips land with the drops, wall dirt, campfire sparks, deer/horse hooves, splashes, King's head pop, moths everywhere, whispers from cultists; cut random owl, woodpecker, raven, crypt drips, wolf eyes; ghostly fallen bell)
 - Desk Dec 14: Dungeon 1 route decided (the cistern: 2 drowned-dead packs between the Prior and the Bellringer) → Art 2 PT4(2); no game change
 - v0.428 Art 1: boar, rats, Gnawbone, beetles in 8 directions; Old Scar's rend faces you (W5)
+- v0.435 Code: grave rats removed, level 3–4 rats on the Crossroads' graveyard road (owner)
 - v0.431 Code: even levelling (XP1: new level curve, more early packs, Ironshell 7, creek beetles 5–6)
 - Code Dec 14: XP1 round 2, 3 evened-out level curves simmed (no game change)
 - v0.427 Art 2: Greyfang's Tooth is a necklace (save step 16); item pictures approved + exported (IC1)

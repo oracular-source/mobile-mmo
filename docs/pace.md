@@ -15,6 +15,7 @@ The owner's calls and the numbers behind them, so Zone 2 starts from a system in
 - At an area's middle level, **one sweep ≈ 0.6–1.0 of a level** (Zone 1 after XP1: tunnel 0.8, graveyard 0.6, crypt 0.5–0.9, Wolfwood 0.7–1.0, Chapel 0.7–1.0).
 - Well over 1 (the old Crossroads gave ~4 levels a sweep): players blow through it. Under ~0.5: players loop the same packs too often, so add a pack or raise some monsters' levels (spots to come back to, e.g. Ironshell 7 and the creek beetles 5–6 in the level 1–3 Crossroads).
 - Spawns come back after 2 min, so nobody truly runs out; the sweep number is about variety and walking, not supply.
+- Step-up monsters must make sense where they stand (owner, Dec 14: a level 5–7 grave rat pack outside the graveyard felt silly and was removed). A **level check** on the road into a harder area works well instead: a few monsters there a level or two higher, so players feel it gets more dangerous that way (Crossroads rats on the graveyard road, levels 3–4).
 - Each area also needs a **step-up spot** inside it (a few monsters 2–3 levels above the area) so there is somewhere to go next without leaving.
 - New monsters next to the start or the road should be at most 1–2 levels above a player who'd be there (sim: level 3 marsh beetles near the road killed level 1 bots; kept 2–3 near the road, 3–4 deeper).
 

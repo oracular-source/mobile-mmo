@@ -76,7 +76,7 @@ spawn rat 1 28 33
 spawn rat 1 19 31
 # west road toward the graveyard
 spawn rat 1-2 13 31
-spawn rat 2 6 29
+spawn rat 3-4 6 29   # XP1 (owner, Dec 14): a level check by the graveyard road, it gets more dangerous that way
 # marsh meadow by the creek: beetles
 spawn beetle 3-4 9 13
 spawn beetle 2-3 13 12
@@ -92,10 +92,10 @@ spawn beetle 2-3 22 8
 spawn rat 2-3 41 26
 spawn rat 2-3 43 19
 # Owner (Nov 20): more mobs in the little pockets in the trees, a bit of danger for new players without overrunning them.
-spawn rat 2 9 22
+spawn rat 3 9 22   # XP1 level check
 spawn rat 1-2 11 24
 spawn rat 1-2 15 34
-spawn rat 2 3 33
+spawn rat 3-4 3 33   # XP1 level check
 spawn rat 1-2 33 35
 spawn rat 1-2 31 37
 spawn rat 2-3 44 21   # v0.212: moved out of Ironshell's glade

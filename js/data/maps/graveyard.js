@@ -89,13 +89,6 @@ exit north 30 0 to=wolfwood
 exit crypt 13 18 to=crypt lit
 # front graves, just inside the gate: easy
 spawn rat 3 37 29
-# XP1 (owner, Dec 14): grave rats in the woods outside the east fence and along the south path, higher level: something to kill after Gnawbone
-spawn rat 5-6 43 38
-spawn rat 6 44 39
-spawn rat 5-6 46 39
-spawn rat 6-7 35 40
-spawn rat 6-7 37 41
-spawn rat 7 39 40
 spawn corpse 4 25 35
 spawn corpse 4 31 35
 spawn corpse 4 36 35
