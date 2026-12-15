@@ -5,8 +5,8 @@ Portraits are the real townsfolk pictures from js/data/townsfolk.js. Run: python
 import json, re, html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
-W, G, S, B, M, Y, F, D = 'wizard', 'gems', 'smith', 'bank', 'marrow', 'you', 'fisher', 'digger'
-NAMES = {W: 'The wizard', G: 'Gem cutter', S: 'Smith', B: 'Banker', M: 'Marrow the Peddler', Y: 'You', F: 'Old Wick', D: 'The gravedigger'}
+W, G, S, B, M, Y, F, D, H = 'wizard', 'gems', 'smith', 'bank', 'marrow', 'you', 'fisher', 'digger', 'stable'
+NAMES = {W: 'The wizard', G: 'Gem cutter', S: 'Smith', B: 'Banker', M: 'Marrow the Peddler', Y: 'You', F: 'Old Wick', D: 'The gravedigger', H: 'The stable master'}
 
 # Each scene: title, when (what triggers it), lines [(speaker, text, stage note or '')], questions.
 SCENES = [
@@ -79,11 +79,12 @@ SCENES = [
    (M, "Come back with full bags! Or don't. I'll be here. I'm always here.", ''),
   ],
   ask=[]),
- dict(id='tower', title="8. The wizard's tower and stable, then off to the rats",
+ dict(id='tower', title="8. The wizard's tower and the stable master, then off to the rats",
   when='Last stop. After the final line he goes back to his spot; the quest marker shows on the map.',
   lines=[
    (W, "That's my tower. Lovely inside, I'm told. I mostly sit out here.", 'A wink at buildings you can\'t enter (owner: no interiors).'),
-   (W, "And those are my horses. Save up enough coin and one of these fine steeds could be yours.", ''),
+   (W, "And that's the stable master. Want a horse someday? That's who you see.", 'New NPC (owner, Dec 14 19:05): stands with the horses out in the paddock, not inside the stable. He sells the first horse now, not the wizard.'),
+   (H, "Save up enough coin and one of these fine steeds could be yours.", ''),
    (W, "Now, rats. The crossroads is crawling with them. Their junk goes to Marrow.", ''),
    (W, "I'll speak through the stone when I need you. Go on. Everyone starts with rats.", 'Quest step 1 starts (tunnel rats + Old Gnawbone).'),
   ],
@@ -99,7 +100,7 @@ SCENES = [
 
 # Tap lines after the tutorial: one picked at random each time you tap them. NEW = new tonight; the rest are in the game today.
 TAPS = {
- W: [("Mind the stone. It bites.", 'changed'), ("Fine steeds, those horses. Not cheap. Worth every coin.", 'changed'),
+ W: [("Mind the stone. It bites.", 'changed'), ("Horses? Ask the stable master. I just keep him in business.", 'changed'),
      ("Another one fell out of the sky this morning. You lot are multiplying.", 'new'),
      ("Don't stand in the fire. People always stand in the fire.", 'new')],
  G: [("An orb, a steady hand and a good eye. That's all enchanting is.", ''),
@@ -117,6 +118,8 @@ TAPS = {
      ("Twenty years on this creek. Caught a boot once. Good boot.", '')],
  D: [("Folk keep on about some floating eye. Never seen it. Seen plenty of the dead get up, though.", 'new'),
      ("Dig 'em down, they climb back up. Job for life.", 'new')],
+ H: [("Fine steeds, every one. Not cheap. Worth every coin.", 'new'),
+     ("Mind the back end of that one. She kicks.", 'new')],
  M: [("Rat whiskers, beetle shells, old bones... bring them to me, I buy it all.", ''),
      ("They say Old Gnawbone ate a whole cart once. Wheels and all.", ''),
      ("Orbs? I've a few. Not cheap, mind.", ''),

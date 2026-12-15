@@ -63,11 +63,12 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 - **The wizard:** Your bags are on your portrait. When new loot comes in, it'll tell you.  _(The bag mark on your portrait flashes once here so you see where it is.)_
 - **Marrow the Peddler:** Come back with full bags! Or don't. I'll be here. I'm always here.
 
-## 8. The wizard's tower and stable, then off to the rats
+## 8. The wizard's tower and the stable master, then off to the rats
 *When:* Last stop. After the final line he goes back to his spot; the quest marker shows on the map.
 
 - **The wizard:** That's my tower. Lovely inside, I'm told. I mostly sit out here.  _(A wink at buildings you can't enter (owner: no interiors).)_
-- **The wizard:** And those are my horses. Save up enough coin and one of these fine steeds could be yours.
+- **The wizard:** And that's the stable master. Want a horse someday? That's who you see.  _(New NPC (owner, Dec 14 19:05): stands with the horses out in the paddock, not inside the stable. He sells the first horse now, not the wizard.)_
+- **The stable master:** Save up enough coin and one of these fine steeds could be yours.
 - **The wizard:** Now, rats. The crossroads is crawling with them. Their junk goes to Marrow.
 - **The wizard:** I'll speak through the stone when I need you. Go on. Everyone starts with rats.  _(Quest step 1 starts (tunnel rats + Old Gnawbone).)_
 
@@ -79,7 +80,7 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 
 ## Tap lines after the tutorial (one at random per tap)
 
-**The wizard:** "Mind the stone. It bites." (changed) / "Fine steeds, those horses. Not cheap. Worth every coin." (changed) / "Another one fell out of the sky this morning. You lot are multiplying." (new) / "Don't stand in the fire. People always stand in the fire." (new)
+**The wizard:** "Mind the stone. It bites." (changed) / "Horses? Ask the stable master. I just keep him in business." (changed) / "Another one fell out of the sky this morning. You lot are multiplying." (new) / "Don't stand in the fire. People always stand in the fire." (new)
 
 **Gem cutter:** "An orb, a steady hand and a good eye. That's all enchanting is." / "Plus five is as far as any steel will take it. I've tried." / "Hold still, the light's just right." / "Found a gem? Let me see. Don't breathe on it." (new)
 
@@ -90,5 +91,7 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 **Old Wick:** "Shh. You'll scare the fish." / "Twenty years on this creek. Caught a boot once. Good boot."
 
 **The gravedigger:** "Folk keep on about some floating eye. Never seen it. Seen plenty of the dead get up, though." (new) / "Dig 'em down, they climb back up. Job for life." (new)
+
+**The stable master:** "Fine steeds, every one. Not cheap. Worth every coin." (new) / "Mind the back end of that one. She kicks." (new)
 
 **Marrow the Peddler:** "Rat whiskers, beetle shells, old bones... bring them to me, I buy it all." / "They say Old Gnawbone ate a whole cart once. Wheels and all." / "Orbs? I've a few. Not cheap, mind." / "One person's junk is another person's... also junk. But I'll buy it." (new)
