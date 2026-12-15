@@ -72,13 +72,13 @@ obj bank 22 13
 # Marrow the Peddler's wagon tucked in the corner between the tower and the gems (sell junk, buy orbs)
 obj gem_table 14 20
 obj wagon 11 16
-obj lantern 16 20
+obj lantern 13 20
 # south: the well (paths from the square and on to the herb garden, a nook to meet at); townhouse cut (owner)
 obj well 19 27
 # north-west, beside the gate: the wizard's tower, taller, its door facing the square; he stands on the worn dirt
 # below his door with his scrying orb beside him (main quest)
 obj wizard_tower 15 13
-obj orb_stand 18 17 half
+obj orb_stand 19 15
 # south-east: the wizard's stable (7x3, three stalls, heads out over the doors), his paddock east against the wall (your first mount comes from here)
 obj stable 22 24
 obj hay_bale 28 18
@@ -91,15 +91,15 @@ obj trough 30 21
 critter horse 30.6 19.7
 critter horse 28.6 20.9
 # townsfolk (v0.158): each stands at their station; tap one for their service
-npc smith 15.0 25.8
-npc gems 16.5 21.9
-npc bank 24.3 16.9
+npc smith 14.3 25.3
+npc gems 13.5 21.7
+npc bank 23.5 16.3
 npc marrow 12.6 18.6
-npc wizard 17.0 17.7   # v0.172 (owner): beside his orb on its left, feet on the same line (behind it read as standing on it)
+npc wizard 18.4 16.0   # v0.172 (owner): beside his orb on its left, feet on the same line (behind it read as standing on it)
 # life
 critter crow 25.2 24.6 1 high
 critter crow 15.3 22.4 1 high
-critter moth 16.5 20 2
+critter moth 13.5 20 2
 critter moth 22.5 4 2
 # the smith's dog sleeps in the warmth beside the forge, a tile clear of it and off the path to the door
 critter dog 12.4 24.6
