@@ -2511,7 +2511,7 @@ function buildHits(A){
     else if(c===3||c===2)fill(x*T,y*T,x*T+T,y*T+T)}
   // Colonnades (the chapel cloister): columns one above the other, touching or one tile apart, are drawn as one unbroken
   // stone line (each shaft reaches up over the tile above), so the line is solid from column to column, gap tile included.
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const r=TILE_HIT[ch(x,y)];if(!r||!r.col||A.map[y][x]!==3)continue;const k=ch(x,y),X=x*T;
+  if(!HB2_AREAS.has(A.id))for(let y=0;y<h;y++)for(let x=0;x<w;x++){const r=TILE_HIT[ch(x,y)];if(!r||!r.col||A.map[y][x]!==3)continue; const k=ch(x,y),X=x*T; // HB2 (owner 18:13): columns stand apart, walk between them
     const gap=ch(x,y+2)===k&&A.map[y+1][x]===0&&A.map[y+2][x]===3;if(ch(x,y+1)!==k&&!gap)continue;
     if(gap)A.map[y+1][x]=3;fill(X+r.col[0],y*T,X+r.col[1],(y+(gap?2:1))*T+r.base[3])}
   // Curved edges (HB1, owner: "cave walls and the rat-tunnel pool follow the drawn curve"). The rat tunnel's earth walls and
@@ -2549,10 +2549,20 @@ function buildHits(A){
 // the cot, bush clumps) block their whole shape, taller ones only a band at their foot (8 px, or about a fifth of their
 // height, at most 34 px: a column's foot, the tripod's feet, the dead tree's flared roots). New art gets this for free.
 // Kept as before (HB1): tree trunks, rails, walls, water, cave walls, and buildings in HB_KEEP (their wall rule).
-// Pilot area first (owner 18:21: "one pass through an area that's more complicated ... before doing everything").
-const HB2_AREAS=new Set(['wolfwood']);
-const HB_KEEP=new Set(['bank','townhouse','forge','wizard_tower','stable','bell_tower','mausoleum','crypt_mouth','shack','chapel','town_gate','hill_face','wolf_den']);
-const hbBand=h=>h<=16?h:Math.min(34,Math.max(8,Math.round(h*0.22)));
+// Piloted in Wolfwood (v0.503), then every area (owner 18:56: "most of it's really good"; roll it out). Bushes block only
+// their lower half, so you can walk behind their tops like a woodpile (owner 18:56).
+const HB2_AREAS={has:id=>!HB2_OFF.has(id)},HB2_OFF=new Set(); // an area id in HB2_OFF keeps HB1's 4 px boxes
+const HB_KEEP=new Set(['bank','townhouse','forge','wizard_tower','stable','bell_tower','mausoleum','crypt_mouth','shack','chapel','town_gate','hill_face','wolf_den',
+  'sinkhole','bone_wall','sconce','banner']); // + its HB1 curve (sinkhole, owner loved it) and things hung on or built into walls
+// Wall lines keep their whole HB1 shape: read from the drawing, a wall would only block a band at each tile's foot and you
+// could walk through the line (the reach check found it at the graveyard fence, the chapel wall and Town 1's ring).
+const HB_WALLS=new Set(['stone_wall','iron_fence','fence','fence_grate','broken_fence','palisade','rail_fence','rail_gate','gate','rock','bone_niche','earth_wall','rat_hole']);
+const hbBand=(h,half)=>half?Math.ceil(h/2):h<=16?h:Math.min(34,Math.max(8,Math.round(h*0.22)));
+// Things that lie flat on the ground are drawn taller than 16 px in this view but have no "up" to walk behind: they block
+// their whole shape (helpers' review: coffins, open graves, fallen bells). Tables, benches and counters block their whole
+// footprint, legs and the space between them, so you can't stand under one.
+const HB_FLAT=new Set(['coffin','open_coffin','smashed_coffin','sarcophagus','pine_box','dug_grave','fresh_dig','barrow','fallen_bell','bell_mold','slab','bedroll','cot','carpet','throne','fallen_log','saw_log','log_stack','robber_remains','hunter_remains','deer_bones','skull_pile','gnaw_pile']),
+  HB_TABLE=new Set(['table','feast_table','gem_table','bench','pew','chop_block','orb_stand','altar','stall','market_stall']);
 function hb2Refine(A){
   if(!HB2_AREAS.has(A.id)||!A.hbRec)return;
   const M=A.map,C0=HIT_CELL,W=A.w*T,H=A.h*T,oh=M.hit,ow=M.wet,oW=M.hitW,hit=new Uint8Array(W*H),wet=new Uint8Array(W*H);
@@ -2567,15 +2577,15 @@ function hb2Refine(A){
   A.objs.forEach(o=>{if(!o.blocks)return;const m=OBJECT_SOLID[o.kind];for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)if(!m||m[y-o.y][x-o.x]==='#')solidObj[y*A.w+x]=1});
   // scenery tiles that border open ground (inner tiles of a thick stand stay solid, as in HB1)
   for(let ty=0;ty<A.h;ty++)for(let tx=0;tx<A.w;tx++){const r=A.hbRec['t'+tx+','+ty],k=A.rows[ty][tx],th=TILE_HIT[k];
-    if(!r||!r.length||M[ty][tx]!==3||solidObj[ty*A.w+tx]||(th&&(th.trunk||th==='rail')))continue;
-    const n=tileName(tx,ty);if(n==='tree'||n==='dead_tree'||n==='fir')continue;
+    const n=tileName(tx,ty),bush=n==='bush'||n==='dead_bush'; // a bush tile reads its own drawing (lower half), not a trunk box
+    if(!r||!r.length||M[ty][tx]!==3||solidObj[ty*A.w+tx]||(th&&!bush&&(th.trunk||th==='rail')))continue;if(n==='tree'||n==='dead_tree'||n==='fir'||HB_WALLS.has(n))continue;
     if(![[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>open(tx+dx,ty+dy)))continue;
-    clear(tx*T,ty*T,tx*T+T,ty*T+T);feet.push(fromRects(r))}
+    clear(tx*T,ty*T,tx*T+T,ty*T+T);const fp=fromRects(r);fp.half=n==='bush'||n==='dead_bush';fp.flat=HB_FLAT.has(n);fp.table=HB_TABLE.has(n);feet.push(fp)}
   // props: drawn on the ground (their recorded rects) or on their own picture (sorted props, big trees)
   A.objs.forEach((o,i)=>{if(!o.blocks||HB_KEEP.has(o.kind))return;
     const t=A.trees.find(e=>e.obj===o),r=A.hbRec['o'+i];let p=null;
     if(t){const c=t.tree.c||t.tree;if(c&&c.width)p=fromImg(c,t.px,t.py)}else if(r&&r.length)p=fromRects(r);
-    if(!p||!p.length)return;
+    if(!p||!p.length)return;p.flat=HB_FLAT.has(o.kind);p.table=HB_TABLE.has(o.kind);
     const X=o.x*T+(o.ox||0),Y=o.y*T,B=OBJECT_HIT[o.kind],m=OBJECT_SOLID[o.kind];
     if(Array.isArray(B))B.forEach(b=>clear(X+b[0],Y+b[1],X+b[2],Y+b[3]));
     for(let y=0;y<o.h;y++)for(let x=0;x<o.w;x++)if(!m||m[y][x]==='#')clear(X+x*T,Y+y*T,X+x*T+T,Y+y*T+T);
@@ -2584,7 +2594,17 @@ function hb2Refine(A){
   // blocks too, on top of the trunk
   A.trees.forEach(e=>{if(!e.hbTile)return;const[tx,ty,kind]=e.hbTile,c=e.tree.c||e.tree;if(!c||!c.width)return;
     if(kind===2&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>open(tx+dx,ty+dy)))clear(tx*T,ty*T,tx*T+T,ty*T+T);
-    feet.push(fromImg(c,e.px,e.py))});
+    const fp=fromImg(c,e.px,e.py);fp.half=1;feet.push(fp)});
   feet.forEach(p=>{let y0=1e9,y1=-1;for(let i=1;i<p.length;i+=2){if(p[i]<y0)y0=p[i];if(p[i]>y1)y1=p[i]}
-    const top=y1-hbBand(y1-y0+1)+1;for(let i=0;i<p.length;i+=2){const x=p[i],y=p[i+1];if(y>=top&&x>=0&&y>=0&&x<W&&y<H)hit[y*W+x]=1}});
+    const top=p.flat?y0:y1-hbBand(y1-y0+1,p.half)+1;
+    if(p.table){const lo={},hi={};for(let i=0;i<p.length;i+=2){const x=p[i],y=p[i+1];if(lo[y]===undefined||x<lo[y])lo[y]=x;if(hi[y]===undefined||x>hi[y])hi[y]=x}
+      // a table's footprint: from its top edge down to its feet, as wide as the top at each row (fills between the legs)
+      let L=1e9,R=-1;for(const y in lo){if(lo[y]<L)L=lo[y];if(hi[y]>R)R=hi[y]}const tb=Math.max(y0,y1-hbBand(y1-y0+1)+1);
+      for(let y=tb;y<=y1;y++){const a=lo[y]!==undefined?lo[y]:L,b=hi[y]!==undefined?hi[y]:R;for(let x=a;x<=b;x++)if(x>=0&&y>=0&&x<W&&y<H)hit[y*W+x]=1}return}
+    for(let i=0;i<p.length;i+=2){const x=p[i],y=p[i+1];if(y>=top&&x>=0&&y>=0&&x<W&&y<H)hit[y*W+x]=1}});
+  // the smith's dog (owner 18:20): lies in one spot, so it gets a fixed hitbox, the lower half of its sleeping shape:
+  // walk behind it, never over it
+  (A.critDefs||[]).forEach(d=>{if(d.kind!=='dog')return;let G=null;try{G=dogFrame({kind:'dog',st:'sleep',t:0,dir:1,rise:0,bark:0})}catch(e){}
+    if(!G||!G.length)G=Array.from({length:12},()=>'#'.repeat(25));const w=G[0].length,x0=Math.round(d.x)-(w>>1),y0=Math.round(d.y)-G.length;
+    for(let j=G.length>>1;j<G.length;j++)for(let i=0;i<w;i++){const x=x0+i,y=y0+j;if(G[j][i]!=='.'&&x>=0&&y>=0&&x<W&&y<H)hit[y*W+x]=1}});
   M.hit=hit;M.wet=wet;M.hitW=W;M.hitCell=1}

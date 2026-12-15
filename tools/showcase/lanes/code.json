@@ -3,6 +3,57 @@
  "title": "Code lane",
  "clips": [
   {
+   "file": "v0.509-hb2-chapel-cloister.png",
+   "title": "HB2 everywhere: Chapel cloister",
+   "version": "v0.509",
+   "date": "2026-12-14",
+   "tag": "hitboxes",
+   "lane": "code",
+   "note": "Top: before. Bottom: now. Red = what stops you. Columns stand apart now: each blocks only its foot, so you can walk between them (you asked). The outer walls stay solid."
+  },
+  {
+   "file": "v0.509-hb2-crypt-hall.png",
+   "title": "HB2 everywhere: Crypt hall",
+   "version": "v0.509",
+   "date": "2026-12-14",
+   "tag": "hitboxes",
+   "lane": "code",
+   "note": "Top: before. Bottom: now. Red = what stops you. Coffins, sarcophagi and open coffins block their whole shape (they lie flat, nothing to walk behind); throne-room tables block between their legs."
+  },
+  {
+   "file": "v0.509-hb2-town-square.png",
+   "title": "HB2 everywhere: Town 1 square",
+   "version": "v0.509",
+   "date": "2026-12-14",
+   "tag": "hitboxes",
+   "lane": "code",
+   "note": "Top: before. Bottom: now. Red = what stops you. Benches and the stall block their whole footprint, the garden shrubs their lower half, the cart and well at their feet; the smith's dog has a small hitbox. Walls unchanged."
+  },
+  {
+   "file": "v0.509-hb2-graveyard-rows.png",
+   "title": "HB2 everywhere: Graveyard",
+   "version": "v0.509",
+   "date": "2026-12-14",
+   "tag": "hitboxes",
+   "lane": "code",
+   "note": "Top: before. Bottom: now. Red = what stops you. Headstones at their foot, open graves and coffins their whole shape, bushes their lower half; the iron fence stays solid all round."
+  },
+  {
+   "title": "HB2 everywhere: anything off?",
+   "lane": "code",
+   "version": "v0.509",
+   "date": "2026-12-14",
+   "for": [
+    "v0.509-hb2-chapel-cloister.png",
+    "v0.509-hb2-crypt-hall.png",
+    "v0.509-hb2-town-square.png",
+    "v0.509-hb2-graveyard-rows.png"
+   ],
+   "ask": [
+    "Walk round Zone 1: anything you can walk over that you shouldn't, or that stops you too early? Mark it on Code pixel notes or just tell me where."
+   ]
+  },
+  {
    "file": "v0.503-hb2-wolfwood-camp.png",
    "title": "HB2 pilot: Wolfwood, hunter's camp and rubble",
    "version": "v0.503",
@@ -53,7 +104,8 @@
     "Does the \"bottom of the outline, a little way up\" feel right when you walk round the camp props and the dead tree?",
     "Bushes now block their whole shape. Too much, or right?",
     "Anything still blocking where nothing is drawn, or letting you walk over something? Mark it on Code pixel notes."
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.470",
@@ -264,76 +316,6 @@
    "file": "v0.302-horse-poof-slow.gif",
    "title": "Horse poof, smaller (half speed)",
    "note": "The same clip at half speed: check the first frames, nothing of the horse or rider shows.",
-   "answered": null,
-   "ask": null
-  },
-  {
-   "version": "v0.298",
-   "date": "2026-11-30",
-   "lane": "code",
-   "tag": "mount",
-   "file": "v0.298-horse-poof.gif",
-   "title": "Horse summon: the poof",
-   "note": "New summon (owner's note): a big white cartoon cloud pops up over horse and rider, then breaks into puffs and you're already riding. Same poof when you get off (clears to you on foot). 0.5 s, true speed. Horse price now 12,000. Owner: perfect, but smaller (v0.300).",
-   "ask": [
-    "Does the poof read and feel fun? Faster or slower?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.298",
-   "date": "2026-11-30",
-   "lane": "code",
-   "tag": "mount",
-   "file": "v0.298-horse-poof-slow.gif",
-   "title": "Horse summon: the poof (half speed)",
-   "note": "The same clip at half speed so you can see the pop, the hold and the cloud breaking up.",
-   "answered": null,
-   "ask": null
-  },
-  {
-   "version": "v0.295",
-   "date": "2026-11-30",
-   "lane": "code",
-   "file": "v0.295-horse-wizard-sale.gif",
-   "tag": "mount",
-   "title": "The wizard sells your first horse",
-   "note": "The wizard's orb panel: before Malrec he won't sell; after Malrec, Buy horse for 15,000 copper and you're mounted. A typical player has about 12,000 copper when Malrec falls (climb sim) and earns about 3,000 an hour after. Owner (Nov 30): 12,000, buy right away.",
-   "ask": [
-    "Horse price? A) 12,000: about everything a typical player has at Malrec, buy right away. B) 15,000 (built): about one more hour of play, or right away if you skipped enchants and sold spare gear. C) 18,000: about two more hours, a real long-run goal."
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.295",
-   "date": "2026-11-30",
-   "lane": "code",
-   "file": "v0.295-horse-summon.gif",
-   "tag": "mount",
-   "title": "Your horse comes when you call",
-   "note": "Quick summon: tap Mount and a short dust puff hides the hooves while the horse appears (no gallop in). Trot off, then send it away: the same puff. Owner: redo as a big white cartoon poof in front (v0.296).",
-   "answered": null,
-   "ask": null
-  },
-  {
-   "version": "v0.295",
-   "date": "2026-11-30",
-   "lane": "code",
-   "file": "v0.295-horse-automount.gif",
-   "tag": "mount",
-   "title": "Knocked off, then back on by itself",
-   "note": "Riding into a beetle: its first hit knocks you off. Kill it, stay out of fights for 3 seconds and you climb back on by yourself (Settings → Game → Auto-mount turns it off).",
-   "answered": null,
-   "ask": null
-  },
-  {
-   "version": "v0.295",
-   "date": "2026-11-30",
-   "lane": "code",
-   "file": "v0.295-teammate-jump.gif",
-   "tag": "multiplayer",
-   "title": "Teammate jump (testing)",
-   "note": "JoJo falls and wakes at the Crossroads; Hal gets a line at the top, 'JoJo fell and is back at the Crossroads. Go to JoJo?', taps Go and lands beside JoJo. One way only: the one who fell gets no jump. Greyed in a fight. Testing switch in Settings.",
    "answered": null,
    "ask": null
   }
