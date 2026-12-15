@@ -20,39 +20,58 @@ function joinTheirs(j,x,y){const v=j.ns?y:x,u=j.ns?x:y;return u>=j.a&&u<j.b&&(j.
 const joinSpot=t=>[t.tree&&t.tree.ox!==undefined?t.px+t.tree.ox+8:(t.b[0]+t.b[2])/2,t.y]; // where a tree or prop stands
 const joinsTo=(A,id)=>(A.joins||[]).some(j=>j.to===id)?1:0;
 // An area was just finished: link it to every joined neighbour that's ready.
-function joinLink(A){(A.joins||[]).forEach(j=>{const B=AREAS[j.to],k=B&&B.joins&&B.joins.find(q=>q.to===A.id);if(!k)return;j.on=k.on=true;joinFill(A);joinFill(B)})}
+function joinLink(A){let n=0;(A.joins||[]).forEach(j=>{const B=AREAS[j.to],k=B&&B.joins&&B.joins.find(q=>q.to===A.id);if(!k)return;j.on=k.on=true;n++});
+  if(n)for(const id in AREAS)if((AREAS[id].joins||[]).some(j=>j.on))joinFill(AREAS[id])} // all of them: a third area can show in the corner of the second
+// Corners (the graveyard, crossroads and Wolfwood meet in one): past the line you see the neighbour as it looks from inside it,
+// so past ITS other joined borders the third area shows. joinPast lists those borders of B, seen from A.
+const joinPast=(A,B)=>B.joins.filter(k=>k.on&&k.to!==A.id);
 function joinFill(A){
   if(!A.trees0){A.trees0=A.trees;A.flames0=A.flames;A.lights0=A.lights}
   const own=A.trees0.filter(t=>{const [x,y]=joinSpot(t);return !A.joins.some(j=>j.on&&joinTheirs(j,x,y))}),before=[],after=[];
-  A.flames=A.flames0.slice();A.lights=A.lights0.slice();A.folkPast=[];
+  A.flames=A.flames0.slice();A.lights=A.lights0.slice();A.folkPast=[];A.chestPast=[];
   A.joins.forEach(j=>{if(!j.on)return;const B=AREAS[j.to],dx=j.dx*T,dy=j.dy*T,far=JOIN_FAR*T;
     const mine=(x,y)=>joinTheirs(j,x,y)&&Math.abs((j.ns?y:x)-j.line)<far;
     const out=j.near?after:before; // the upper (left) map's trees first on both maps, so ties in the depth sort fall the same way
-    (B.trees0||B.trees).forEach(t=>{const [x,y]=joinSpot(t);if(!mine(x-dx,y-dy))return;
+    const past=joinPast(A,B),take=(list,dx,dy,ok)=>list.forEach(t=>{const [x,y]=joinSpot(t);if(!mine(x-dx,y-dy)||!ok(x,y))return;
       out.push(Object.assign({},t,{x:t.x-dx,y:t.y-dy,px:t.px-dx,py:t.py-dy,b:[t.b[0]-dx,t.b[1]-dy,t.b[2]-dx,t.b[3]-dy],src:t}))});
+    past.forEach(k=>{const C=AREAS[k.to],kx=k.dx*T,ky=k.dy*T;take(C.trees0||C.trees,dx+kx,dy+ky,(x,y)=>joinTheirs(k,x-kx,y-ky)&&Math.abs((k.ns?y-ky:x-kx)-k.line)<far)});
+    take(B.trees0||B.trees,dx,dy,(x,y)=>!past.some(k=>joinTheirs(k,x,y)));
     // Lanterns past the line burn too (looks only: a campfire over there doesn't rest you).
     const near=l=>mine(l.x-dx,l.y-dy);
     A.flames=A.flames.concat((B.flames0||B.flames).filter(near).map(f=>Object.assign({},f,{x:f.x-dx,y:f.y-dy,by:f.by==null?f.by:f.by-dy,camp:0})));
     A.lights=A.lights.concat((B.lights0||B.lights).filter(near).map(l=>Object.assign({},l,{x:l.x-dx,y:l.y-dy})));
-    A.folkPast=A.folkPast.concat((B.folk||[]).filter(n=>mine(n.x-dx,n.y-dy)).map(n=>Object.assign({},n,{x:n.x-dx,y:n.y-dy})))});
+    A.folkPast=A.folkPast.concat((B.folk||[]).filter(n=>mine(n.x-dx,n.y-dy)).map(n=>Object.assign({},n,{x:n.x-dx,y:n.y-dy})));
+    A.chestPast=A.chestPast.concat(B.chests.filter(c=>mine(c.x-dx,c.y-dy)).map(c=>({kind:'chest!',x:c.x-dx,y:c.y-dy,ch:Object.create(c,{x:{value:c.x-dx},y:{value:c.y-dy}})})))}); // looks only; open or shut is read from the real chest
   A.trees=before.concat(own,after);flameHide(A)}
 // The neighbour's ground past the line, over this map's own edge woods (render.js).
-function joinGround(A){(A.joins||[]).forEach(j=>{if(!j.on)return;
-  let x0=Math.floor(camX),y0=Math.floor(camY),x1=x0+VW+2,y1=y0+VH+2;
+function joinGround(A){const x=Math.floor(camX),y=Math.floor(camY);(A.joins||[]).forEach(j=>{if(j.on)joinGroundOf(A,j,x,y,x+VW+2,y+VH+2,camX,camY,1)})}
+// One border: x0..y1 = the part of A in view, cX,cY = the camera, all on A's grid; deep = also look round B's corner.
+function joinGroundOf(A,j,x0,y0,x1,y1,cX,cY,deep){
   if(j.ns){x0=Math.max(x0,j.a);x1=Math.min(x1,j.b);if(j.near)y0=Math.max(y0,j.line);else y1=Math.min(y1,j.line)}
   else{y0=Math.max(y0,j.a);y1=Math.min(y1,j.b);if(j.near)x0=Math.max(x0,j.line);else x1=Math.min(x1,j.line)}
   if(x1<=x0||y1<=y0)return;
   lx.save();lx.beginPath();lx.rect(x0,y0,x1-x0,y1-y0);lx.clip();lx.translate(-j.dx*T,-j.dy*T);
-  drawGround(AREAS[j.to].world,camX+j.dx*T,camY+j.dy*T);lx.restore()})}
+  const B=AREAS[j.to],dx=j.dx*T,dy=j.dy*T;drawGround(B.world,cX+dx,cY+dy);
+  if(deep)joinPast(A,B).forEach(k=>joinGroundOf(B,k,x0+dx,y0+dy,x1+dx,y1+dy,cX+dx,cY+dy,0));lx.restore()}
 // Mist lying past the line, or reaching over it.
 function joinFog(A){(A.joins||[]).forEach(j=>{if(!j.on)return;const c=j.ns?camY:camX,v=j.ns?VH:VW;if(c>j.line+6*T||c+v<j.line-6*T)return;
   lx.save();lx.translate(-j.dx*T,-j.dy*T);drawAreaFog(AREAS[j.to]);lx.restore()})}
 // The neighbour's baked light reaches over the line (key: lmCut or lmGlow).
 function joinLight(A,key,ctx,ox,oy,w,h,dx,dy){(A.joins||[]).forEach(j=>{if(!j.on)return;const im=AREAS[j.to][key];if(im)drawLightMap(ctx,im,ox+j.dx*T,oy+j.dy*T,w,h,dx,dy)})}
 
+// The neighbour's small living things that keep to one spot, so they don't pop up or vanish as you cross (looks only: they hold
+// still until you're over there). part 0 = on the ground, 1 = perched, over the trees, 2 = the glowing ones, after the light.
+function joinCritters(A,part){(A.joins||[]).forEach(j=>{if(!j.on)return;const B=AREAS[j.to],v=j.ns?camY:camX,w=j.ns?VH:VW;if(j.near?v+w<j.line:v>j.line)return;
+  areaCritters(B);lx.save();lx.translate(-j.dx*T,-j.dy*T);
+  if(part===2)drawCritterGlows(B);
+  else B.crit.forEach(c=>{if(c.st!=='sit')return;if(c.kind==='frog'){if(part===(c.rock?1:0))drawFrog(c)}else if(part===1){if(c.kind==='crow')drawCrow(c);else if(c.kind==='owl')drawOwl(c)}});
+  lx.restore()})}
+
 /* ---------- Walking across ---------- */
 const joinHit=(e,x,y)=>{const [u,v,m]=e.join.ns?[x,y,e.ty]:[y,x,e.tx];return v===m&&u>=e.gap[0]&&u<=e.gap[1]};
 const joinBeyond=(e,x,y)=>{const [ox,oy]=JOIN_OUT[e.join.side],u=e.join.ns?x:y;return (x-e.tx)*ox+(y-e.ty)*oy>=0&&u*T>=e.join.a&&u*T<e.join.b}; // a tap past the edge means "go there"
+// Two ways over the same border (road and creek): the gap nearest to the tap.
+const joinNearest=(L,x,y)=>L.filter(e=>e.join).map(e=>{const u=e.join.ns?x:y;return [Math.max(e.gap[0]-u,u-e.gap[1],0),e]}).sort((a,b)=>a[0]-b[0])[0][1];
 const joinClamp=(e,tx,ty)=>{const c=v=>Math.max(e.gap[0]*T+8,Math.min(e.gap[1]*T+8,v));return e.join.ns?[c(tx),e.ty*T+8]:[e.tx*T+8,c(ty)]}; // the nearest bit of the gap
 // Cross over: you, your pets, your walk and any half-faded trees carry on in exactly the same place on the shared grid.
 function joinCross(A,e){const j=e.join,dx=j.dx*T,dy=j.dy*T,g=player.tapGoal,tx=player.tx,ty=player.ty,raw=g&&g.raw,pets=[pet,pet2].map(q=>q&&{q,x:q.x+dx,y:q.y+dy});

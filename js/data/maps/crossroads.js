@@ -3,12 +3,13 @@
 'use strict';
 MAPS.crossroads = {
   // v0.177 seamless borders: the light fades toward the graveyard's moonlight near the west edge
-  blend: [['west','moonlit',12],['north','wood',12]],
+  blend: [['north','wood',12],['west','moonlit',12]],
   levels: [1, 3], // shown on the map when you tap a way in (js/minimap.js)
   name: 'Crossroads', zone: [50, 69], tint: 'dusk', start: 'south', rules: '', wade: 1, startAt: [25, 37], // the creek: walk in, but slowly (v0.64)
   enter: 'You stand at the crossroads outside Town 1. Roads run off in every direction.',
-  // ED1: Wolfwood one for one past the north edge: my tile x,y = their x+31,y+45 (docs/map-format.md, js/join.js)
-  join: [['north','wolfwood',31,45]],
+  // ED1: Wolfwood one for one past the north edge (my tile x,y = their x+31,y+45) and the graveyard past the west edge (their
+  // x+45,y+5; my first 3 columns are its last 3). The north one starts at 0: the corner is graveyard (docs/map-format.md, js/join.js)
+  join: [['west','graveyard',45,5],['north','wolfwood',31,45,0]],
   // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)
   edge: [['north',24,26,'road',[[0,0],[4,0],[14,-9]]],['south',25,26,'road',null,5],['west',30,31,'road'],['west',16,18,'water',[[0,0],[5,0],[14,-5]]],['east',5,6,'water',[[0,0],[4,0],[14,3]]]],
   tiles: [
@@ -27,10 +28,10 @@ MAPS.crossroads = {
     'TT,,,,,,,,w,w,wwww~~~~~~~==,,,,,,b,,ff,,,,,,ffTT',
     'TT,,w,w,w,,www~~~~~~~,T,,==,,T,T,TTT,,~~~~w,,OTT',
     'wwww,,www~~~~~~~~~,,,,,,,==,,,,TTTTTw~~~~~~vv,TT',
-    'T,,w~~~~~~~~~~wwww,,,,,,,==,,,TTT,TT,~~~~~wv,vTT',
+    ',,,w~~~~~~~~~~wwww,,,,,,,==,,,TTT,TT,~~~~~wv,vTT',
     '~~~~~~~~~w,,ww,,,,,,Tb,T,==,,,TTTTTT,w~~~w,vv,TT',
     '~~~~wwwww,,,,,,,,TTTTT,T,==,,,TTTTTTf,,f,,:,,OTT',
-    'wwb,,,,,,TT,,TTTTTTTTT,,,==,,,TT,TTTb,,,,,:,bbTT',
+    'wwwb,,,,,TT,,TTTTTTTTT,,,==,,,TT,TTTb,,,,,:,bbTT',
     ',,,,,TTTTTTT,TTTTT,TTT,,,==,,,T,TTT,T,,,,:,,TTTT',
     'TTTTTTTTT,,,TTTTTTTTTT,,,==,,,TTTT,T,,,,:,,,bTTT',
     'T,TTT,T,,,,,TTTTTTTTTT,,,==,,,TT,,,bT,,:,,,,,,TT',
@@ -45,8 +46,8 @@ MAPS.crossroads = {
     '=====================,,,,==,,,,T,TTT,,TTTTTT,TTT',
     '===============,,,,,,,,,,==,,TTTTTTTTTT,TTTTTTTT',
     ',,,,,,,,,:,,,,,,,,,,T,,,,==,,T,T,TTT,TTTTTTTTTTT',
-    ',,T,,,,,:,,,,,,,,,TTT,,,,==,,TTTT,,TTT,TTTTTTTTT',
-    ',,,,T,,,:,,,,,,,,,TT,,,,,==,,,T,,,,,TT,TTTTTTTTT',
+    ',,,,,,,,:,,,,,,,,,TTT,,,,==,,TTTT,,TTT,TTTTTTTTT',
+    ',,T,T,,,:,,,,,,,,,TT,,,,,==,,,T,,,,,TT,TTTTTTTTT',
     'TTTTTt,:,,,,,,,,,b,T,,,,,==,,T,,,,,,,TTTTTTTTTTT',
     ',TTT,,:,,,T,,,,,,,b,,,,,,==,,,,,,,,,,TTTTTTTTTTT',
     'TTTT,,:,,,TT,,,,,,,TT,,,,==,,,,,,,,,,TTTTTTTTTTT',
@@ -68,11 +69,12 @@ obj campfire 20 25
 obj signpost 27 29
 obj sinkhole 39 22
 obj lantern 37 24   # v0.64: moved to the path side (it boxed you in north of the sinkhole)
-obj lantern 2 28   # v0.123 (love pass X1): a lantern on a post marks the road west to the graveyard (was a lone torch)
+obj lantern 4 28   # v0.123 (love pass X1): a lantern on a post marks the road west to the graveyard (was a lone torch; ED1: 2 tiles further in, so its glow isn't cut at the border)
 # ways in and out
 exit south 25 40 to=town1 land=21,10.6 lit   # v0.172: inside the gatehouse's passage (both road tiles); you step out just inside Town 1's gate
 exit south2 26 40 to=town1 land=21,10.6
 exit west 0 30 to=graveyard
+exit west_creek 0 18 to=graveyard   # ED1: you can wade across too, the picture carries on there (js/join.js)
 # ED1 entrance pass (Dec 14): the last rows share Wolfwood's trees and floor; the road wears to dirt on its west side so it's as
 # wide as Wolfwood's where they meet, and you step out on the same line. A wolf's tracks come up from the creek onto the
 # road (the same tracks leave it again in Wolfwood, by the bones of a deer).
@@ -122,7 +124,7 @@ critter moth 20.5 25.4 3
 critter moth 37.6 24.0 2
 critter moth 23.6 40.2 2
 critter moth 28.4 40.2 2
-critter moth 2.5 28.3 2
+critter moth 4.5 28.3 2
 critter crow 27.6 28.0 1 high
 critter crow 12.6 31.9 1 high
 critter crow 15.5 29.6

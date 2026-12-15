@@ -842,6 +842,12 @@ Every live flame and glow (fires, candles, torches, braziers, censers, lamps, th
 - *What you leave carries on too:* fights are dropped, a chaser walks home and heals, kills stay dead and come back on their usual clock. A gate, dying or Gate still resets an area as before.
 - *When placing monsters near a joined border:* players see them from the other side, so keep them out of the 3 shared rows and treat them as part of the entrance (a pack at the tree line is a good warning).
 
+- **East/west joins (crossroads and the graveyard, the first one):** the same recipe turned on its side: 3 shared columns, `join: [['west','graveyard',45,5],...]` and `[['east','crossroads',-45,-5]]`, and the right-hand map draws them. A phone view is tall, so match the columns over the whole height the maps share, not just by the road.
+  - *Anywhere the picture carries on and you can stand, you can cross:* a creek you can wade needs its own `exit` line on that stretch (on a dry or marsh tile, the checker counts water as closed) and a way to walk there on the other side. Two exits over one border share one arrow on the map, and a tap goes through the nearest one.
+  - *Corners where a third area shows:* limit one of the two joins so they don't both claim the corner (the crossroads' north join starts at column 0), and list the west (or north) one first so the trees overlap the same way on both maps. The third area's real trees show there by themselves.
+  - *Light round a corner:* two fades that meet are laid over each other by strength, never cut off in a line. List the joined side last in `blend`.
+  - *Chests, frogs, perched crows and owls, moths and fireflies past the line show too* (looks only, they hold still until you're there), so nothing pops up as you cross. Rabbits, deer and bats still don't.
+
 ## Deer and rabbits (CR1, v0.570)
 - **Hiding is real:** cover counts only if every pixel of the animal is under a solid pixel of a tree, bush or prop drawn in front of it. It stays there, so it can't vanish; look behind the tree and it bolts again. No cover in reach: it runs off the screen. It comes back out of the same cover.
 - *Rabbit bound* (0.22 s, 4 px high): bunched landing, kick with the body tipped up, long stretch with ears back. Calm hop: the same frames, 9 px long, 2 px high; sniffing, up on its haunches. *Deer bound* (0.35 s, 6 px high): feet gathered under an arched back, kick, full stretch, front feet down, white tail up. Walk: 4 frames, one every 3 px. The shadow stays on the ground.

@@ -98,7 +98,7 @@ function exitTrigger(A,e,x,y){
 const exitNear=(A,e,x,y)=>(e.join&&joinBeyond(e,x,y))||(Math.abs(e.tx-x)<=1&&Math.abs(e.ty-y)<=1&&(e.tx===x||e.ty===y))||
   (!exitEdge(A,e)&&!okIn(pathFree,x,y)&&Math.max(Math.abs(e.tx-x),Math.abs(e.ty-y))<=2);
 function walkGrid(gx,gy){pathSync();
-  const A=curArea(),ex=A&&A.exits||[],open=ex.find(e=>exitNear(A,e,gx,gy)),k=open?ex.indexOf(open):-1;
+  const A=curArea(),ex=A&&A.exits||[],near=ex.filter(e=>exitNear(A,e,gx,gy)),k=near.length?ex.indexOf(near.length>1&&near[0].join?joinNearest(near,gx,gy):near[0]):-1,open=ex[k];
   let W=walkGrids.get(k);if(W)return W;
   const G=pathFree.slice();
   for(const e of ex){if(e===open)continue;

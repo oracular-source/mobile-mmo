@@ -163,7 +163,7 @@ function drawGlows(){
     // Steam off the hunter's stew pot (v0.87): a few pale wisps rising and drifting.
     A.objs.forEach(o=>{if(o.kind!=='campfire'||o.opt!=='pot')return;const px=o.x*T+8,py=o.y*T-7;
       for(let i=0;i<4;i++){const ph=(time*0.45+i/4)%1;lx.globalAlpha=0.5*Math.sin(ph*Math.PI);lx.fillStyle='#d8d8d0';lx.fillRect(Math.round(px-2+i*1.5+Math.sin(time*1.3+i*2)*2),Math.round(py-ph*14),1+(i%2),1)}lx.globalAlpha=1});
-    drawCritterGlows(A);
+    drawCritterGlows(A);joinCritters(A,2);
     A.objs.forEach(o=>{if(o.kind!=='sinkhole')return;const cx=o.x*T+o.w*T/2,cy=o.y*T+o.h*T/2;for(let i=0;i<6;i++){const ph=(time*0.35+i/6)%1;lx.fillStyle=i%2?'#8a7a62':'#6a5c4a';lx.fillRect(Math.round(cx-14+i*5+Math.sin(time*0.8+i)*3),Math.round(cy+2-ph*30),1,1)}});
     lx.restore();return}
   if(zoneId!=='over'){(zoneId==='arena'?ARENA:DUN).braziers.forEach(b=>flame(b.x,b.y-1,true));lx.restore();return}
@@ -919,7 +919,7 @@ function areaCritters(A){
   (A.critDefs||[]).forEach(d=>{for(let i=0;i<d.n;i++){const c={kind:d.kind,tied:d.tied,rock:d.rock,hx:d.x,hy:d.y,x:d.x,y:d.y,ph:Math.random()*6.28,dir:Math.random()<0.5?1:-1,t:0,st:'sit',pk:vr(1,4),hop:vr(1,5),blink:vr(2,6),look:0};
     if(d.kind==='moth'){c.r=vr(5,9)+i*2;c.sp=vr(0.8,1.6)}if(d.kind==='bat'){c.r=vr(13,19)+i*4;c.sp=vr(0.9,1.4)}if(d.kind==='firefly'){c.r=vr(10,26);c.sp=vr(0.15,0.35);c.hx+=vr(-12,12);c.hy+=vr(-8,8)} // bats swing out past the tower's sides so they show against the sky and walls
     // a crow standing where you could walk is on the ground; anywhere else it's perched up on something
-    if(d.kind==='crow')c.ground=!d.high;if(d.kind==='bubbles')c.bub=[];
+    if(d.kind==='crow')c.ground=!d.high;if(d.kind==='bubbles')c.bub=[];if(d.kind==='fishjump'){c.next=vr(4,12);c.jt=-1;c.spl=[]} // ready to draw at once: an area next door shows its critters before its first tick (js/join.js)
     if(d.kind==='frog')c.croak=vr(0.5,3);if(c.rock){c.hy=c.y=d.y+FROG_UP;c.up=FROG_UP} // the map gives the seat on top; its feet line is the rock's foot, so it sorts in front of the rock
     A.crit.push(c)}});
   // Open water for ripples: water tiles with water all round them, so rings never cross the shore.

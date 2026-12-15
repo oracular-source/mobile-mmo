@@ -1093,7 +1093,7 @@ function treesInView(A){
 // the stretch of that edge it covers, from and to in tiles, when one edge leads to two places).
 const tintRGBA=(t,k)=>{const a=AREA_TINT[t]||{amb:0.38,col:'0,0,0'};return [...a.col.split(',').map(Number),1-a.amb]};
 function blendEdges(A,AT,ox,oy,DW,DH){if(!AT)return;const own=tintRGBA(A.tint);
-  A.blend.forEach(([side,to,depth,r0,r1])=>{ /* r0..r1 (optional): only this stretch of the edge, in tiles (an edge with two neighbours) */ const nb=tintRGBA(to),mid=own.map((v,i)=>(v+nb[i])/2),css=c=>'rgba('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+','+c[3].toFixed(3)+')';
+  A.blend.forEach(([side,to,depth,r0,r1],bi)=>{ /* r0..r1 (optional): only this stretch of the edge, in tiles (an edge with two neighbours) */ const nb=tintRGBA(to),mid=own.map((v,i)=>(v+nb[i])/2),css=c=>'rgba('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+','+c[3].toFixed(3)+')';
     const W=A.w*T,H=A.h*T,D=depth*T;let x0,y0,x1,y1,gx0,gy0,gx1,gy1; // band in world pixels, gradient from the edge (mid) inward (own)
     if(side==='west'){x0=-9999;x1=D;y0=-9999;y1=H+9999;gx0=0;gy0=0;gx1=D;gy1=0}
     else if(side==='east'){x0=W-D;x1=W+9999;y0=-9999;y1=H+9999;gx0=W;gy0=0;gx1=W-D;gy1=0}
@@ -1104,6 +1104,11 @@ function blendEdges(A,AT,ox,oy,DW,DH){if(!AT)return;const own=tintRGBA(A.tint);
     if(r0!==undefined){if(side==='west'||side==='east'){y0=Math.max(y0,r0*T);y1=Math.min(y1,r1*T)}else{x0=Math.max(x0,r0*T);x1=Math.min(x1,r1*T)}
       if(r0===0){if(side==='west'||side==='east')y0=-9999;else x0=-9999}if(side==='west'||side==='east'?r1*T>=A.h*T:r1*T>=A.w*T){if(side==='west'||side==='east')y1=A.h*T+9999;else x1=A.w*T+9999}}
     const bx0=Math.max(0,x0-ox),by0=Math.max(0,y0-oy),bx1=Math.min(DW,x1-ox),by1=Math.min(DH,y1-oy);if(bx1<=bx0||by1<=by0)return;
+    // Where a fade meets one already drawn round the corner, it's laid over it by how strong it is (nothing cut off in a line).
+    const ns=side==='north'||side==='south';
+    if(A.blend.some((q,i)=>i<bi&&(q[0]==='north'||q[0]==='south')!==ns)){const w=J?1:0.5,lay=(op,c,a)=>{const g=dg.createLinearGradient(gx0-ox,gy0-oy,gx1-ox,gy1-oy);
+      g.addColorStop(0,'rgba('+c+','+a+')');g.addColorStop(1,'rgba('+c+',0)');dg.globalCompositeOperation=op;dg.fillStyle=g;dg.fillRect(bx0,by0,bx1-bx0,by1-by0)};
+      lay('destination-out','0,0,0',w);lay('lighter',nb.slice(0,3).join(','),nb[3]*w);dg.globalCompositeOperation='source-over';return}
     const gr=dg.createLinearGradient(gx0-ox,gy0-oy,gx1-ox,gy1-oy);gr.addColorStop(0,css(J?nb:mid));gr.addColorStop(1,css(own));
     dg.clearRect(bx0,by0,bx1-bx0,by1-by0);dg.fillStyle=gr;dg.fillRect(bx0,by0,bx1-bx0,by1-by0)})}
 // An area's ground and its carried-on edges, seen from camera cX,cY on that area's own grid.
@@ -1203,7 +1208,7 @@ function render(){
   drawGround(world,camX,camY);
   if(curArea())joinGround(curArea()); // ED1: past a joined border, the neighbour's own ground (js/join.js)
   if(curArea())floodDraw(curArea()); // water rising or draining, drawn in smoothly between floor paints
-  if(curArea())drawAreaCritters(curArea(),0); // frogs, ripples, crows on the ground (v0.49)
+  if(curArea()){drawAreaCritters(curArea(),0);joinCritters(curArea(),0)} // frogs, ripples, crows on the ground (v0.49)
   if(curArea()){drawAreaFog(curArea());joinFog(curArea())}
   if(zoneId==='over'){drawCamp();drawCritters();}
   if(zoneId==='dun'&&run.portal){const p=run.portal;lx.fillStyle='#7dffa6';for(let a=0;a<24;a++){if((a+Math.floor(time*8))%3===0)continue;const an=a/24*Math.PI*2;lx.fillRect(Math.round(p.x+Math.cos(an)*7),Math.round(p.y+Math.sin(an)*4),1,1)}lx.fillRect(Math.round(p.x)-1,Math.round(p.y)-1,2,2)}
@@ -1279,6 +1284,7 @@ function render(){
   if(zoneId==='over')for(let i=0;i<npcs.length;i++)ents.push(npcs[i]);
   if(A0&&A0.folk)for(let i=0;i<A0.folk.length;i++)ents.push(A0.folk[i]); // Town 1's townsfolk
   if(A0&&A0.folkPast)for(const n of A0.folkPast)ents.push(n); // ED1: someone standing past a joined border (looks only)
+  if(A0&&A0.chestPast)for(const c of A0.chestPast)ents.push(c);
   if(pet)ents.push(pet);if(pet2)ents.push(pet2);if(decoy)ents.push(decoy);ents.push(player);peersHere().forEach(p=>{ents.push(p);(p.pets||[]).forEach(q=>ents.push(q))});if(net.state==='on')peers.forEach(p=>{if(p.dead&&p.z===zoneId)ents.push(p);if(p.dec&&p.z===zoneId)ents.push(p.dec)}); // fallen players lie where they fell (card A) // other players and their pets (multiplayer, js/net.js)
   if(A0){const tv=treesInView(A0);for(let i=0;i<tv.length;i++)ents.push(tv[i]);
     if(HB3_AREAS.has(A0.id))A0.chests.forEach(ch=>ents.push(ch._e||(ch._e={kind:'chest!',ch:ch,get x(){return ch.x},get y(){return ch.y}})));
@@ -1439,7 +1445,7 @@ function render(){
           for(let k=0;k<6;k++){const dx=(k-2.5)*3.2*(1+st*3),dy=-8*st*(1+k%2)+22*st*st;lx.fillRect(Math.round(x+dx),Math.round(y-2+dy),1,1+(k%2))}}
         lx.globalAlpha=1}}
     lx.translate(-ox,-oy);lx.globalAlpha=1}));
-  if(A0)drawAreaCritters(A0,1); // perched crows, owl, bats, chimney smoke (v0.49)
+  if(A0){drawAreaCritters(A0,1);joinCritters(A0,1)} // perched crows, owl, bats, chimney smoke (v0.49)
   beams.forEach(b=>line(b.x1,b.y1,b.x2,b.y2,b.col));
   // Loot pillars (v0.97): a soft column of light rising from a good drop, bright core, wider faint edge, fading out.
   pillars.forEach(p=>{const f=Math.min(1,p.t*4)*Math.max(0,1-p.t/p.life),x=Math.round(p.x),y=Math.round(p.y),h=44+Math.round(6*Math.sin(p.t*3));

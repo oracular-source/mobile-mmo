@@ -277,12 +277,12 @@ def check_joins(m):
                 if lo <= (x if ns else y) <= hi and 0 <= y + dy < len(h) and 0 <= x + dx < len(h[0]):
                     shared.append((x, y))
                     if g[y][x] != h[y + dy][x + dx]: E.append(f"join {side}: tile {x},{y} is {g[y][x]!r} here but {h[y + dy][x + dx]!r} in {to}")
-        rows = len({p[1] if ns else p[0] for p in shared})
-        if rows != 3: E.append(f'join {side}: the maps share {rows} rows, they need 3 (you step out 2 tiles clear of the way back)')
+        rows, word = len({p[1] if ns else p[0] for p in shared}), 'rows' if ns else 'columns'
+        if rows != 3: E.append(f'join {side}: the maps share {rows} {word}, they need 3 (you step out 2 tiles clear of the way back)')
         if side in ('south', 'east'):
             for o in m.get('placed', []):
                 if any((x, y) in shared for x in range(o['x'], o['x'] + o['w']) for y in range(o['y'], o['y'] + o['h'])):
-                    E.append(f"{o['kind']} at {o['x']},{o['y']} stands in the rows {to} draws: put it in {to}'s map")
+                    E.append(f"{o['kind']} at {o['x']},{o['y']} stands in the {word} {to} draws: put it in {to}'s map")
     return E
 
 # ---------- drawing ----------
