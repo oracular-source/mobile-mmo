@@ -1602,3 +1602,12 @@ GY1. **Wade into the Sunken Graveyard pond (owner, Dec 14):** make its `~` wadea
 - v0.228 Stab back to one hit (held for Art) · v0.227 Rogue Stab hits twice, Rogue bot fixes, sim kite fix · v0.226 Art round (enemy gap + lunge, melee reach counts monster size: fixes Gnawbone unreachable by melee; weapons lean not bend; Rogue double stab; deaths pass)
 - v0.224 enemy attacks fixed (big enemies stop by size, Malrec staff swing, left-facing twitch) · v0.223 mounts build (new horses in the paddock, stable and DEV mount; every class rides with its approved seat) · v0.222 Shadow Knight hacks down · v0.221 Ironshell's glade · v0.220 Magician's staff clears his hat · v0.219 named rares + 30-min blue cooldown · v0.218 item levels · v0.217 gear looks (off hands, legs) · v0.216 DEV mount stirrup · v0.215 enemy animation round
 - Docs (Nov 28): board slimmed (351 KB → 56 KB): idea backlog moved to `docs/backlog.md`, history to `docs/archive.md`; `tools/push.sh` safe push.
+
+
+## Moved Dec 14 (Code, v0.527)
+- **v0.435** **Grave rats out, level check rats in** (Code chat, XP1 owner notes): the grave rat pack at the graveyard is gone; the Crossroads rats on the graveyard road are levels 3–4.
+- **v0.432** **Roofs you pass behind** (Art 2 chat, RF1): 19 kinds of building and tall prop across Zone 1 are sorted with characters, so you walk behind them (they fade) instead of on top of their roofs. Looks only, sim unchanged.
+- Desk Dec 14: TU1 script approved (new opener, gravedigger carries the eye line); no game change
+- Sound: the creek rolls again, low notes only, whisper reach (S16c)
+- Desk Dec 14: TU1 script round 3 (banker, Old Wick's eye line); script approved but the opener; no game change
+- Code Dec 14 19:15: owner reviewed HB2 ("a lot better"); next Code chat: HB2b (coffin lids walk-over, Town 1 small stone block walk-behind), then HB3 (walk-behind/draw order audit); no game change

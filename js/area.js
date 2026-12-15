@@ -790,7 +790,7 @@ function treeImg(kind,sp,size,shade,v){
 // stand north of the front wall and you're behind the building, and it fades so you can still see yourself.
 // Floor things (carpets, the ash circle) stay painted into the ground.
 const SORTED_OBJS=new Set(['bank','townhouse','forge','wizard_tower','stable','well','bell_tower','mausoleum','crypt_mouth','shack',
-  'wolf_den','hill_face','shrine','statue','signpost','drying_rack','game_rack','throne','altar']);
+  'wolf_den','hill_face','shrine','statue','drying_rack','game_rack','throne','altar']);
 // Draw one object on its own picture (same drawObj as the ground, same seeded detail), cropped to what it draws.
 function objImg(A,o){const X=o.x*T+(o.ox||0),Y=o.y*T,P=96,W=o.w*T+P*2,H=o.h*T+P*2,c=document.createElement('canvas');c.width=W;c.height=H;
   const g=c.getContext('2d');g.translate(P-X,P-Y);const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
@@ -2679,8 +2679,9 @@ const HB_FLAT=new Set(['coffin','open_coffin','smashed_coffin','sarcophagus','pi
 // uses) gets its own picture, sorted with characters like a tree: stand north of its foot and it covers you. The rest stays
 // painted in the ground. It works by itself for new art. Shadows always stay in the ground.
 // HB_STAND: upright things you can walk through or past that never block (a spade, a torn banner); sorted at their foot.
-// Pilot first (owner's rule, Dec 14): live in these areas only until he OKs it, then make has() always true.
-const HB3_AREAS=new Set(['town1']);
+const HB3_OFF=new Set(),HB3_AREAS={has:id=>!HB3_OFF.has(id)}; // every area since the owner OK'd Town 1 (Dec 14 20:32); an id in HB3_OFF opts out
+// Posts only ever cut in front of you, never fade (owner, Dec 14 20:32: "something as small as a lamp post").
+const HB_POST=new Set(['lantern','torch','signpost','censer','stalagmite','orb_stand']);
 const HB_STAND=new Set(['shovel','torn_banner','fishing_rod','fisher_kit','ground_lantern','camp_kit','candle','pack','loot_sack','flowers','toadstools','glow_caps']);
 const HB_OVER=new Set(['cobweb','hung_censer']); // hang above your head: always drawn over you
 const HB_FADE=[11,20]; // a picture at least this wide with this much to hide behind fades like a tree, so you never lose yourself
@@ -2695,8 +2696,9 @@ function propSorter(A,g0,use){
       const th=TILE_HIT[A.rows[ty][tx]];if(AREA_TILES[A.rows[ty][tx]].walk||th==='none')return false;
       const wall=HB_WALLS.has(n)||th==='rail';if(wall&&!openAt(tx,ty-1))return false; // only a wall's north side can be walked behind
       return begin(tx*T,ty*T,T,T,{wall:wall?ty*T+(th==='rail'?4:0):null,flat:HB_FLAT.has(n),half:n==='bush',edge:wall})},
-    obj(o){if(!HB3_AREAS.has(A.id))return false;const st=HB_STAND.has(o.kind)?1:HB_OVER.has(o.kind)?2:0;if(!o.blocks&&!st)return false;if(o.kind==='sconce'||o.kind==='banner'||o.kind==='bone_wall'||o.kind==='sinkhole')return false;
-      return begin(o.x*T+(o.ox||0),o.y*T,o.w*T,o.h*T,{big:1,still:o.kind==='open_coffin',stand:st,flat:HB_FLAT.has(o.kind)&&!(o.kind==='open_coffin'&&(o.x*7+o.y*3)%4===3),half:HB_HALF.has(o.kind),wall:HB_KEEP.has(o.kind)?o.y*T:null})},
+    obj(o){if(!HB3_AREAS.has(A.id))return false;const st=HB_STAND.has(o.kind)?1:HB_OVER.has(o.kind)?2:0;if(!o.blocks&&!st)return false;
+      if(st===1){const r=A.rows[o.y+o.h],t=r&&AREA_TILES[r[o.x]];if(t&&HB_WALLS.has(t.name))return false} // right behind a wall: the wall's top covers its foot, so it stays in the groundif(o.kind==='sconce'||o.kind==='banner'||o.kind==='bone_wall'||o.kind==='sinkhole')return false;
+      return begin(o.x*T+(o.ox||0),o.y*T,o.w*T,o.h*T,{big:1,still:o.kind==='open_coffin'||HB_POST.has(o.kind),stand:st,flat:HB_FLAT.has(o.kind)&&!(o.kind==='open_coffin'&&(o.x*7+o.y*3)%4===3),half:HB_HALF.has(o.kind),wall:HB_KEEP.has(o.kind)?o.y*T:null})},
     done(){const k=cur,w=cv.width,h=cv.height;cur=null;use(g0);let y0=1e9,y1=-1,x0=1e9,x1=-1;
       const im=q.getImageData(0,0,w,h),d=im.data;
       for(let y=0,i=3;y<h;y++)for(let x=0;x<w;x++,i+=4)if(d[i]>=200){if(y<y0)y0=y;if(y>y1)y1=y;if(x<x0)x0=x;if(x>x1)x1=x}

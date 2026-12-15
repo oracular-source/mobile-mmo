@@ -31,21 +31,21 @@
   },
   {
    "file": "v0.521-cloister-column.gif",
-   "title": "Preview, not in the game yet: chapel column",
+   "title": "Chapel column",
    "version": "v0.521",
    "date": "2026-12-14",
-   "tag": "draft",
+   "tag": "draw order",
    "lane": "code",
-   "note": "What the other areas would get: a column covers you and fades. Waiting on your OK of Town 1."
+   "note": "In the game since v0.527, in every area. Left: before. Right: now."
   },
   {
    "file": "v0.521-crypt-table.gif",
-   "title": "Preview, not in the game yet: crypt table",
+   "title": "Crypt table",
    "version": "v0.521",
    "date": "2026-12-14",
-   "tag": "draft",
+   "tag": "draw order",
    "lane": "code",
-   "note": "What the other areas would get: the table top covers your boots. Waiting on your OK of Town 1."
+   "note": "In the game since v0.527, in every area. Left: before. Right: now."
   },
   {
    "file": "v0.521-graveyard-wade.gif",
@@ -89,7 +89,8 @@
    "ask": [
     "Walk round Town 1: is walking behind things right, and can I switch it on in every other area?",
     "Big things (stall, wagon, columns) fade while you are behind them; small ones (fence, barrels, lantern) just cover you. Is that the right split?"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.509-hb2-chapel-cloister.png",

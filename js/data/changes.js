@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Everywhere in Zone 1: whatever you walk behind (columns, carts, tables, boulders, the cage, chests) now covers you instead of you standing on top of it. Big things fade so you can still see yourself; lamp posts and other posts just pass in front.',
+    'Minimap: the map opens when you let go, so the same tap can\'t close it again.',
     'Ruined Chapel: the woods around it are properly closed now. No more paths that look walkable past the edge, and the road to Wolfwood bends away between the trees.',
     'Rare monsters no longer have a glowing circle under them, just their shadow and a few drifting motes.',
     'Playing together: Old Gnawbone and the Skeleton King now show up for everyone in the area, whoever used the paw or the crown shard. If he\'s already there, you keep the key.',

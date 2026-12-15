@@ -373,5 +373,14 @@ function mapTap(mx,my){let best=null,bd=22;(mapV.pins||[]).forEach(p=>{if(p.sx==
 let mapLiveT=0;
 function mapLive(){if(!$('mapUI').classList.contains('show')||mapPtr.pts.size)return;if(++mapLiveT%3)return;renderMapScreen()}
 function openMapScreen(){mapSel=null;mapV.id=zoneId;mapV.centre=true;openModal('mapUI');renderMapScreen()} // opens on your area, centred on you (also the M key)
-mmEl.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;openMapScreen()});
+// MAP1 (owner, Dec 14): it used to open on the press, so letting go landed on the map's X (it sits right over the minimap)
+// and closed it again. Now it opens when you let go, and the X ignores the first 0.4 s in case that same tap still reaches it.
+let mmPress=null,mapOpenT=-1e9;
+mmEl.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!arranging)mmPress=e.pointerId});
+mmEl.addEventListener('pointerup',e=>{e.preventDefault();e.stopPropagation();if(mmPress!==e.pointerId)return;mmPress=null;
+  const r=mmEl.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return; // slid off: changed your mind
+  mapOpenT=performance.now();openMapScreen()});
+mmEl.addEventListener('pointercancel',()=>{mmPress=null});
+mmEl.addEventListener('contextmenu',e=>e.preventDefault()); // a long press must not open the browser's menu instead
+$('mapUI').addEventListener('click',e=>{if(performance.now()-mapOpenT<400){e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&MM.dirty)mmSave()}); // save the map when the app goes to the background
