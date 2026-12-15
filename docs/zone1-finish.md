@@ -36,7 +36,7 @@ Owner, Dec 13 (Desk): **everything moves into Zone 1, the love pass included.** 
 - **C, love pass:** done: hitboxes, walk-behind, flames, closed edges, Town 1 and the bank, the animals in 8 directions, ambience and spell sounds. Started: player classes (the Warrior walks; 13 to go), living world. Not started: skill animations, undead/cult/bosses in 8 directions, music.
 - **D, final walk:** not started.
 
-**Proposed must-have line for the love pass (waiting on the owner), so it has an end:**
+**The love pass finish line (owner agreed, Dec 14 21:51: "a good game plan"). New love pass ideas go to the second list unless the owner moves them up:**
 - *Before friends get it:* every class walks and does its main attack in 8 directions; one signature skill animated per class; undead, cult and bosses face you; every monster and boss move has a sound; one music loop in the main places; critters and wind you can see.
 - *After friends have it:* every other skill animation, horse redraw, drowned dead's own look, the rest of the flavour ideas.
 

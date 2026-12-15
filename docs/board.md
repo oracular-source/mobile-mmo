@@ -109,7 +109,7 @@ EL2. **Parked:** Elijah's tree rustle at a campfire (likely fixed since); reopen
 Finished Desk cards (TU1 design, GEO1, FROG1, UI rounds 9–11, the polish audit, Feign Death, board cleanups) are in `docs/archive.md`.
 **★ Zone 1 finish line (owner, Dec 13):** everything goes into Zone 1, love pass included; order in `docs/zone1-finish.md`: **A** fix and tune → **B** the first hour (TU1, UI) → **C** love pass (8 directions, skill animations, living world, every-move sounds, music) → **D** final walk (audit, timed climb, Elijah's notes, showcase). Cards for these phases are ★.
 PLAY1. **Playthrough watch list: parked until the owner says he's starting one.** XP1 pace per area; Ironshell in the Marsh; the cistern ambush; roof fades, back walls and HB2 hitboxes; sounds (reach levels, orb hum, chant); group play with Elijah (paw-summoned Gnawbone seen by both, Auto on a teammate's pull, pet tanking, Phantasm); which classes feel bad after B2; monster spacing; time to Malrec.
-1. **Watch the queues (Dec 14 21:50):** split done (owner OK'd): Code = screens, then the tutorial's steps; Art 1 = player classes; Art 2 = talk panel, living world, then monsters in 8 directions; Sound = boss and monster moves, voice blips, then music. **Biggest job left: Art 1's 14 classes.** Asked the owner to agree a must-have line for the love pass (proposal in `docs/zone1-finish.md`).
+1. **Watch the queues (Dec 14 21:50):** split done (owner OK'd): Code = screens, then the tutorial's steps; Art 1 = player classes; Art 2 = talk panel, living world, then monsters in 8 directions; Sound = boss and monster moves, voice blips, then music. **Biggest job left: Art 1's 14 classes.** The love pass has an agreed finish line (`docs/zone1-finish.md`): hold new ideas to it.
 2. **Progression plan 1–50+:** back burner (`docs/backlog.md`).
 3. **Showcase video:** draft 4 (v0.266) waiting on the owner's notes; a new public showcase at the end of Zone 1 (Gnawbone's rats from the walls, gear looks beyond weapons).
 - **Open design threads** (`docs/backlog.md`): name "Oren's Eye" (trademark search before final); the rift; Oren the maker; Hunter trophies.
@@ -121,6 +121,7 @@ PLAY1. **Playthrough watch list: parked until the owner says he's starting one.*
 
 ## Decisions
 Current rules, one line each; the full wording and older or superseded calls are in `docs/archive.md` (Desk trim, Dec 14).
+- **Love pass finish line (Dec 14):** before friends play: every class walks and does its main attack in 8 directions plus one signature skill each; undead, cult and bosses face you; a sound for every monster and boss move; music in the main places; critters and wind you can see. Everything else comes after friends have it.
 - **Zone 1 first:** finish Zone 1 (love pass included) before Zone 2; Zone 1 is the template (Dec 2, Dec 13).
 - **Every player character is right-handed** (Dec 14); delivered by Art 1's P8.
 - **Pilot first, then fan out; backed-up lanes run 2–3 cards at once** (Dec 14).
