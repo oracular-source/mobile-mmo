@@ -57,21 +57,36 @@ SC={
   W.step=i=>{m.root=99;m.atk=99;if(i===25)m.hp=m.maxhp*0.6;if(i>90)G.mobs.forEach(r=>{if(r!==m){r.root=99;r.atk=99}})};'''),
 # The frog's croak (owner, Dec 14 22:04): the sound's two beats on the mouth's two openings, up close on the rock frog.
 'croak':('cross',120,(40,30),'''G.mobs.forEach(o=>o.dead=true);const g=A.crit.find(c=>c.rock);A.crit.forEach(c=>{if(c.kind==='bubbles'||c.kind==='fishjump')c.next=99;if(c.kind==='frog'&&c!==g)c.croak=99});g.st='sit';g.croak=9;g.puff=0;g.dir=1;P.x=g.hx+30;P.y=g.hy+22;W.focus={x:g.hx,y:g.hy-9};W.step=i=>{A.crit.forEach(c=>{if(c.kind==='frog')c.croak=99});if([12,52,90].includes(i))g.croak=0};'''),
+# Round 3 (Dec 14 22:17): the Skeleton King and the Weeping Bride. The moves' takes are not wired in the game yet, so the
+# game's own functions for each moment are wrapped to log a sound; takes pick which logged sounds they keep.
+'kbone':('crypt',110,(130,90),'''const m=G.mobs.find(o=>o.type==='boss1');G.mobs.forEach(o=>{if(o!==m)o.dead=true});LOGMOVES();Object.assign(AMB_SOUNDS,MOVE_TAKES);P.x=m.x+58;P.y=m.y+14;m.state='chase';m.threat={p:999,pet:0};m.dir=1;m.root=99;m.atk=99;m.bolt=0.2;W.focus={x:m.x+30,y:m.y-12};
+  const bl=boneLaunch,bd=boneLand;boneLaunch=q=>{bl(q);sfxMove('bone_fly_b',q)};boneLand=(q,o)=>{bd(q,o);if(o!=='miss')['bone_hit_a','bone_hit_b'].forEach(n=>sfxMove(n,P))};W.undo=()=>{boneLaunch=bl;boneLand=bd};W.step=i=>{m.root=99;m.atk=99;if(i>80)m.bolt=99};'''),
+'krip':('crypt',120,(130,100),'''const m=G.mobs.find(o=>o.type==='boss1');G.mobs.forEach(o=>{if(o!==m)o.dead=true});LOGMOVES();Object.assign(AMB_SOUNDS,MOVE_TAKES);P.x=m.x+52;P.y=m.y+18;m.state='chase';m.threat={p:999,pet:0};m.dir=1;m.root=99;m.atk=99;m.bolt=99;W.focus={x:m.x+18,y:m.y-18};
+  const kt=kingHeadTick;kingHeadTick=(q,dt)=>{const T=khT(),a=q.kh.e;kt(q,dt);const b=q.kh.e;if(a<T.rip&&b>=T.rip)['rip_a','rip_b'].forEach(n=>sfxMove(n,q));if(a<T.born&&b>=T.born)['bats_a','bats_b'].forEach(n=>sfxMove(n,q))};W.undo=()=>{kingHeadTick=kt};
+  W.step=i=>{m.root=99;m.atk=99;m.bolt=99;if(i===10)m.hp=m.maxhp*0.45;G.mobs.forEach(o=>{if(o!==m)o.atk=9})};'''),
+# in the game: crumble, sword, crown, from kingEndTick itself
+'kdeath':('crypt',165,(110,90),'''const m=G.mobs.find(o=>o.type==='boss1');G.mobs.forEach(o=>{if(o!==m)o.dead=true});LOGMOVES();Object.assign(AMB_SOUNDS,MOVE_TAKES);P.x=m.x+46;P.y=m.y+22;m.state='chase';m.threat={p:999,pet:0};m.dir=1;m.root=99;m.atk=99;m.bolt=99;m.hp=m.maxhp*0.45;W.focus={x:m.x+10,y:m.y-14};for(let j=0;j<75;j++){m.root=99;m.bolt=99;time+=1/30;update(1/30)}
+  W.step=i=>{G.mobs.forEach(o=>{o.atk=9});if(!m.dead){m.root=99;m.atk=99;m.bolt=99}if(i===15)killMob(m)};'''),
+'wail':('gy',100,(130,90),'''let m=G.mobs.find(o=>o.type==='bride');if(!m){const sp={type:'bride',x:33*T,y:22*T,timer:0,mob:null,group:null,lv:[8,8],noRespawn:true};m=spawn(sp)}G.mobs.forEach(o=>{if(o!==m)o.dead=true});LOGMOVES();Object.assign(AMB_SOUNDS,MOVE_TAKES);
+  P.x=m.x+46;P.y=m.y+14;m.state='chase';m.threat={p:999,pet:0};m.dir=1;m.root=99;m.atk=99;W.focus={x:m.x+16,y:m.y-10};const cp=castPlay;castPlay=(q,k)=>{cp(q,k);if(q===m&&k==='squeal')['wail_a','wail_b','dead_rise'].forEach(n=>sfxMove(n,q))};W.undo=()=>{castPlay=cp};
+  W.step=i=>{m.root=99;m.atk=99;if(i===18)m.hp=m.maxhp*0.45;G.mobs.forEach(o=>{if(o!==m){o.root=99;o.atk=99}})};'''),
 'orb':('town',75,(64,52),'''const e=A.folk.find(e=>e.folk==='wizard');AMB_FOLK.wizard[0].p=1;P.x=e.x+26;P.y=e.y+6;W.focus={x:e.x,y:e.y-14};'''),
 }
 # Owner (Dec 14 14:52): with every sound in the area mixed in he couldn't tell which one to judge. So each clip is also
 # rendered with ONLY its own sound(s) ("solo"), and the takes swap one sound for another on the same pictures.
 KEEP={'croak':['crit_frog'],'dendrip':['amb_rt_drip'],'dirt':['amb_rt_trickle','amb_rt_clod'],'flood':['amb_d1_drip'],'sparks':['spark_pop'],'deer':['crit_hoof','crit_brush','amb_ww_twig'],
-  'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle'],'eye':['chant_a'],'marsh':['crit_bubble'],'marshwalk':['crit_bubble'],'creek':['brook_d'],'fish':['fish_out','amb_ch_plop'],'toll':['boss_toll'],'howl':['gf_howl'],'boar':['boar_hoof','boar_ram'],'gnaw':['gnaw_squeal']}  # takes swap chant_a for the round's takes
-TAKES={'flood':{'a':{'amb_d1_drip':'d1drip_a'},'b':{'amb_d1_drip':'d1drip_b'},'c':{'amb_d1_drip':'d1drip_c'}},
+  'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle'],'eye':['chant_a'],'marsh':['crit_bubble'],'marshwalk':['crit_bubble'],'creek':['brook_d'],'fish':['fish_out','amb_ch_plop'],'toll':['boss_toll'],'howl':['gf_howl'],'boar':['boar_hoof','boar_ram'],'gnaw':['gnaw_squeal'],'kbone':['bone_hit_a'],'krip':['rip_a'],'kdeath':['king_crumble','king_sword','king_crown'],'wail':['wail_a']}  # takes swap chant_a for the round's takes
+# a list instead of a swap = keep only these sounds
+TAKES={'kbone':{'b':['bone_fly_b','bone_hit_b']},'krip':{'b':['rip_b'],'batsa':['bats_a'],'batsb':['bats_b'],'both':['rip_a','bats_a']},'wail':{'b':['wail_b'],'rise':['wail_a','dead_rise']},
+  'flood':{'a':{'amb_d1_drip':'d1drip_a'},'b':{'amb_d1_drip':'d1drip_b'},'c':{'amb_d1_drip':'d1drip_c'}},
   'splash':{'a':{'splash_in':'splash_a'},'b':{'splash_in':'splash_b'},'c':{'splash_in':'splash_c'}},
   'eye':{'lead':{'chant_a':'chant_ac1l'}}}
 # the most open ground near the middle of the area: fewest blocked spots and tall things around a strip x-60..x+170
-CLEAR='''const LOGMOVES=()=>{['gf_howl','boar_hoof','boar_ram','gnaw_squeal'].forEach(n=>AMB_SOUNDS[n]=SOUNDS[n]);sfxMove=(n,m,p)=>{const D=sndSpace(m.x,m.y,MOB_SFX_FAR*2,3,0.4);ambPlay(actx,anoise,arev,ambBus(),n,actx.currentTime,SFX_BASE*0.8/0.7*D.k,D.pan||0,0,p||1)}};
+CLEAR='''const LOGMOVES=()=>{['gf_howl','boar_hoof','boar_ram','gnaw_squeal','king_crumble','king_sword','king_crown'].forEach(n=>AMB_SOUNDS[n]=SOUNDS[n]);sfxMove=(n,m,p)=>{const D=sndSpace(m.x,m.y,MOB_SFX_FAR*2,3,0.4);ambPlay(actx,anoise,arev,ambBus(),n,actx.currentTime,SFX_BASE*0.8/0.7*D.k,D.pan||0,0,p||1)}};
 const clearSpot=(A)=>{let b=null;for(let ty=6;ty<A.h-8;ty++)for(let tx=6;tx<A.w-12;tx++){const x=tx*T,y=ty*T;if(blocked(x,y))continue;let n=0;for(let k=-56;k<=150;k+=8)for(let q=-36;q<=72;q+=8)if(blocked(x+k,y+q))n+=q>-14&&q<14&&k>-10&&k<116?20:1;
   for(const o of A.objs||[])if(o.x*T<x+150&&(o.x+(o.w||1))*T>x-56&&o.y*T<y+60&&(o.y+(o.h||1))*T>y-50)n+=3;if(!b||n<b.n)b={n,x,y}}return b};'''
 async def film(pg,scene):
-  await pg.set_viewport_size({'width':640 if scene in('howl','boar','gnaw') else 390,'height':844})
+  await pg.set_viewport_size({'width':640 if scene in('howl','boar','gnaw','kbone','krip','kdeath','wail') else 390,'height':844})
   zone,n,box,setup=SC[scene]
   await pg.evaluate("z=>{__game.enterZone(z)}",zone);await pg.wait_for_timeout(1200)
   js='''async()=>{const G=__game,P=G.player,A=curArea(),W={};areaCritters(A);simState.busy=true;sfxOn=()=>true;audioWake();
@@ -84,7 +99,7 @@ async def film(pg,scene):
     for(let i=0;i<'''+str(n)+''';i++){FR=i;P.hp=P.maxhp;if(W.step)W.step(i);if(W.king){W.king.state='idle';W.king.threat=null}time+=dt;update(dt);render();
       const sx=Math.round((W.focus.x-bw/2-camX)*S),sy=Math.round((W.focus.y-bh/2-camY)*S);tmp.width=bw*S;tmp.height=bh*S;
       const g=tmp.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(cv,sx,sy,bw*S,bh*S,0,0,bw*S,bh*S);out.push(tmp.toDataURL())}
-    ambPlay=real;delete actx.currentTime;
+    if(W.undo)W.undo();ambPlay=real;delete actx.currentTime;
     const variants=VARS,outs={};
     for(const [tag,keep,swap] of variants){
       const dur='''+str(n)+'''/30+1.2,oc=new OfflineAudioContext(2,Math.ceil(44100*dur),44100),b=sfxBuild(oc);
@@ -95,7 +110,7 @@ async def film(pg,scene):
       let s='';const u=new Uint8Array(pcm.buffer);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));outs[tag]=btoa(s)}
     return {pcms:outs,dbg:JSON.stringify({k:ambNow&&ambNow.key,w:ambNow&&ambNow.wait,st:actx.state,nx:ambNow&&ambNow.next,ct:actx.currentTime}),frames:out,S:S,log:LOG.map(e=>e.f+':'+e.name)}}'''
   import json
-  vars_=[['full',None,None],['solo',KEEP.get(scene),None]]+[[t,KEEP.get(scene),sw] for t,sw in TAKES.get(scene,{}).items()]
+  vars_=[['full',None,None],['solo',KEEP.get(scene),None]]+[[t,sw,None] if isinstance(sw,list) else [t,KEEP.get(scene),sw] for t,sw in TAKES.get(scene,{}).items()]
   js=js.replace('VARS',json.dumps(vars_))
   r=await pg.evaluate(js)
   d='/tmp/fs_'+scene;os.makedirs(d,exist_ok=True)
@@ -116,6 +131,7 @@ async def main(scenes):
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.goto('file://'+ROOT+'/index.html?debug&film&level=20')
     await pg.wait_for_timeout(1500)
+    await pg.add_script_tag(path=ROOT+'/js/data/move_takes.js') # takes not in the game yet
     try: await pg.click('text=Play',timeout=2000)
     except Exception: pass
     await pg.wait_for_timeout(1500)

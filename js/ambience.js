@@ -179,7 +179,8 @@ function ambPlan(A,take,t0,t1,next){const Tk=AMB_TAKES[take],out=[];(A.spots||[]
 // A monster's idle animation makes its sound on the frame it happens (owner, Dec 14: the Skeleton King's head pops off with
 // a bony clack). js/render.js calls this from mobIdleFrame with the time t into the idle loop; AMB_IDLE (by picture) gives
 // the moments. Only while the idle is really showing: if it stopped (the monster moved) the clock starts over quietly.
-function ambIdle(m,t){if(typeof AMB_IDLE==='undefined'||!actx||actx.state!=='running'||!sfxOn()||typeof player==='undefined')return;const ev=AMB_IDLE[m.def.img];if(!ev)return;
+function ambIdle(m,t){if(m.kh)return; // the King has torn his head off: his idle head pop isn't showing, so it makes no sound
+  if(typeof AMB_IDLE==='undefined'||!actx||actx.state!=='running'||!sfxOn()||typeof player==='undefined')return;const ev=AMB_IDLE[m.def.img];if(!ev)return;
   const last=m._idT,was=m._idC;m._idT=t;m._idC=time;if(last==null||time-was>0.25)return;
   ev.forEach(E=>{const hit=last<=t?(E.at>last&&E.at<=t):(E.at>last||E.at<=t);if(!hit)return;
     const RC=ambReach(E.s,E),R=RC.range*ambT(),d=Math.hypot(m.x-player.x,m.y-player.y),k=ambFall(d,R,RC.ref,RC.roll);if(k<0.01)return;const W=ambBlocked(m.x,m.y,player.x,player.y);

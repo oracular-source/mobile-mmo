@@ -77,7 +77,8 @@ const SOUNDS={
     {wave:'noise',bp:500,q:1.2,dur:0.05,vol:0.35,at:0.2}]},
   // Wolf noticing you: a rough snarl rising into a growl (the roughness is a fast flutter on a buzzy tone).
   // 1.033 -> 0.82 (owner, Dec 14 21:54: a little lower than the other cries; its attack and death are unchanged)
-  notice_wolf:{vol:0.82,rev:0.06,max:2,gap:0.4,jit:0.05,layers:[
+  // 0.82 -> 0.58 (owner, Dec 14 22:16, asked twice: snarl still loud)
+  notice_wolf:{vol:0.58,rev:0.06,max:2,gap:0.4,jit:0.05,layers:[
     {wave:'sawtooth',f0:95,f1:135,drop:0.4,dur:0.5,att:0.06,vol:0.5,bp:520,q:1.4,drive:3,trem:[27,0.8]},
     {wave:'noise',bp:420,q:2.5,dur:0.48,att:0.05,vol:0.45,trem:[27,0.9]},
     {wave:'noise',bp:1300,q:2,dur:0.35,att:0.08,vol:0.12,at:0.08,trem:[31,0.9]}]},
@@ -263,6 +264,28 @@ const SOUNDS={
   gnaw_squeal:{vol:0.166,max:1,gap:0.5,jit:0.03,rev:0.14,layers:[
     {wave:'triangle',f0:900,f1:1650,drop:0.16,dur:0.25,att:0.03,vol:0.5,vib:[24,70]},{wave:'triangle',f0:1650,f1:820,drop:0.5,dur:0.5,att:0.04,vol:0.5,at:0.14,vib:[19,90]},
     {wave:'sawtooth',f0:1650,f1:820,drop:0.5,dur:0.45,att:0.04,vol:0.14,at:0.14,bp:1400,q:2,vib:[19,90]},{wave:'noise',bp:1800,q:2,dur:0.4,att:0.06,vol:0.12,at:0.1,trem:[30,0.7]}]},
+  // The Skeleton King's death (owner, Dec 14 22:17): a crumbling sound as he caves in, a clank as the sword lands, then the
+  // crown a little after. Three sounds, each played by kingEndTick (js/kinghead.js) on the frame you see it.
+  king_crumble:{vol:1.629,rev:0.08,max:1,gap:0.5,jit:0.03,layers:[
+    {wave:'noise',bp:620,bp1:380,fdur:0.9,q:1,dur:0.95,att:0.03,vol:0.3,trem:[19,0.9]},
+    {wave:'noise',bp:1500,bp1:900,fdur:1,q:1.6,dur:1.05,att:0.06,vol:0.16,trem:[31,1]},
+    {wave:'impulse',fix:0.31,hit:0.004,modes:[[620,10,0.07,0.5],[1150,12,0.05,0.3]]},
+    {wave:'impulse',fix:0.31,hit:0.003,at:0.07,p:1.1,modes:[[820,12,0.05,0.4],[1400,14,0.04,0.25]]},
+    {wave:'impulse',fix:0.31,hit:0.003,at:0.17,p:0.9,modes:[[820,12,0.05,0.4],[1400,14,0.04,0.25]]},
+    {wave:'impulse',fix:0.31,hit:0.003,at:0.3,modes:[[760,12,0.05,0.32],[1300,14,0.04,0.2]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.46,p:1.15,modes:[[760,12,0.04,0.24],[1300,14,0.03,0.15]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.68,p:0.95,modes:[[760,12,0.04,0.16],[1300,14,0.03,0.1]]}]},
+  // heavy old iron on stone: a hard knock, a short sour ring, one small bounce
+  king_sword:{vol:0.993,rev:0.14,max:1,gap:0.3,jit:0.02,layers:[
+    {wave:'noise',bp:700,q:0.8,dur:0.04,vol:0.5,drive:2},
+    {wave:'impulse',fix:0.41,hit:0.003,ring:0.35,modes:[[540,24,0.22,0.3],[1130,34,0.34,0.3],[1710,36,0.26,0.2],[2480,36,0.16,0.1]]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.15,modes:[[560,24,0.1,0.12],[1170,34,0.16,0.14],[1760,36,0.12,0.09]]}]},
+  // the crown: smaller, lighter and higher than the sword, with a quick little rattle as it settles
+  king_crown:{vol:0.799,rev:0.14,max:1,gap:0.3,jit:0.02,layers:[
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.35,modes:[[1480,30,0.16,0.28],[2230,36,0.2,0.22],[3150,36,0.1,0.08]]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.11,modes:[[1540,30,0.1,0.16],[2310,36,0.12,0.13]]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.18,modes:[[1500,30,0.08,0.1],[2260,36,0.09,0.08]]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.23,modes:[[1520,30,0.06,0.06],[2280,36,0.07,0.05]]}]},
   // Pink drop, the rarest sound (v0.287; v0.300 owner: the thump sounded like an electronic drum, removed): a short breath rushing in, then a church bell (hum, prime, a
   // brighter tierce, nominal as a beating pair, quiet upper partials) left to ring out with a faint shimmer. The bell is
   // the blue's grown-up cousin: same material, lower, bigger, longer. Long is fine: you hear it a few times in a playthrough.

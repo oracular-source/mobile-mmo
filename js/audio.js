@@ -143,7 +143,10 @@ function sfxLen(R){let e=0;(R&&R.layers||[]).forEach(L=>{const st=(L.at||0)+(L.a
   if(L.modes)L.modes.forEach(md=>{e=Math.max(e,(L.at||0)+md[2])})});return e}
 // Loot waits for the death to finish (owner, Nov 30: loot sounds after the death sound, never on top of it): the monster's
 // own death cry length (lower-pitched bosses ring longer) plus a short beat, never less than LOOT_WAIT.
-function sfxAfterDeath(m){const f=m&&typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type],R=f&&SOUNDS['die_'+f.fam];
+function sfxAfterDeath(m){
+  // the Skeleton King dies in beats (bats home, sword up, crumble, sword and crown landing): loot waits for the crown to settle
+  const K=m&&m.kh&&typeof fxo!=='undefined'&&fxo.filter(f=>f.k==='kingend').pop();if(K)return K.tc+KH_CROWN+LOOT_BEAT;
+  const f=m&&typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type],R=f&&SOUNDS['die_'+f.fam];
   return R?Math.max(LOOT_WAIT,sfxLen(R)/(f.p||1)+LOOT_BEAT):LOOT_WAIT}
 // ids = item ids; wait = seconds before the sound (sfxAfterDeath after a kill, 0 when you take something by hand).
 function sfxLoot(ids,wait){

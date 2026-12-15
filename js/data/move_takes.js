@@ -61,4 +61,34 @@ const MOVE_TAKES={
   claw_eek:{vol:0.822,rev:0.1,layers:[{wave:'noise',bp:2300,bp1:1600,fdur:0.05,q:2.5,dur:0.045,att:0.004,vol:0.4,trem:[70,0.8]},{wave:'impulse',fix:0.31,hit:0.002,modes:[[1900,14,0.02,0.3]]},
     {wave:'triangle',f0:1900,f1:2500,drop:0.03,dur:0.05,att:0.004,vol:0.09,at:0.02,vib:[38,60]}]},
   rat_land:{vol:0.473,rev:0.06,layers:[{wave:'noise',lp:900,dur:0.05,vol:0.4},{wave:'sine',f0:320,f1:170,drop:0.05,dur:0.06,vol:0.3},{wave:'impulse',fix:0.31,hit:0.002,at:0.05,modes:[[1900,14,0.02,0.25]]},{wave:'impulse',fix:0.31,hit:0.002,at:0.1,p:1.1,modes:[[1900,14,0.02,0.2]]}]},
+  // ---- Round 3 (Dec 14 22:17): the Skeleton King's Bone Throw, head rip and bats, the Weeping Bride's wail. Two takes each.
+  // Bone Throw. A · silent in the air, one hard bony knock on you
+  bone_hit_a:{vol:1.039,rev:0.06,layers:[{wave:'noise',bp:520,q:0.9,dur:0.05,vol:0.6,drive:2},{wave:'sine',f0:300,f1:150,drop:0.06,dur:0.08,vol:0.35},
+    {wave:'impulse',fix:0.31,hit:0.004,modes:[[640,9,0.09,0.6],[1080,12,0.06,0.4],[1900,14,0.03,0.15]]}]},
+  // B · you hear it tumble end over end (three quick flutters), then it cracks and the splinters skitter
+  bone_fly_b:{vol:2.030,rev:0.04,layers:[{wave:'noise',bp:480,q:2.2,dur:0.045,att:0.02,vol:0.4},{wave:'noise',bp:560,q:2.2,dur:0.045,att:0.02,vol:0.5,at:0.1},{wave:'noise',bp:640,q:2.2,dur:0.045,att:0.02,vol:0.6,at:0.2}]},
+  bone_hit_b:{vol:1.461,rev:0.08,layers:[{wave:'noise',bp:1200,q:0.8,dur:0.03,vol:0.6,drive:2},{wave:'impulse',fix:0.31,hit:0.003,modes:[[900,9,0.07,0.6],[1700,12,0.05,0.45]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.07,p:1.1,modes:[[1500,14,0.03,0.3],[2300,16,0.02,0.2]]},{wave:'impulse',fix:0.31,hit:0.002,at:0.13,p:0.9,modes:[[1500,14,0.03,0.22],[2300,16,0.02,0.14]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.21,p:1.2,modes:[[1500,14,0.03,0.14],[2300,16,0.02,0.09]]}]},
+  // Head rip, as the skull comes off (0.46 s of rip). A · gruesome: the neck cracks, something tears, a last snap as it comes free
+  rip_a:{vol:1.184,rev:0.1,layers:[{wave:'impulse',fix:0.31,hit:0.005,modes:[[430,8,0.1,0.6],[900,10,0.07,0.5],[1600,12,0.04,0.25]]},{wave:'noise',lp:500,dur:0.06,vol:0.5,drive:2.5},
+    {wave:'impulse',fix:0.31,hit:0.003,at:0.06,p:1.2,modes:[[900,10,0.05,0.4],[1600,12,0.03,0.2]]},
+    {wave:'noise',bp:520,bp1:1300,fdur:0.28,q:1.6,dur:0.24,att:0.06,vol:0.6,at:0.08,drive:2,trem:[44,1]},{wave:'sawtooth',f0:70,f1:120,drop:0.28,dur:0.22,att:0.06,vol:0.25,at:0.08,bp:600,q:1.5,drive:3,trem:[37,0.9]},
+    {wave:'impulse',fix:0.31,hit:0.005,at:0.36,modes:[[520,8,0.1,0.6],[1100,10,0.06,0.45]]},{wave:'noise',bp:800,q:0.8,dur:0.04,vol:0.4,at:0.36}]},
+  // B · funny: a short dry twist, then a fat cork pop and a hollow wobble, the big brother of his idle pop
+  rip_b:{vol:0.572,rev:0.08,layers:[{wave:'impulse',fix:0.31,hit:0.002,modes:[[720,10,0.04,0.2],[1250,12,0.03,0.12]]},{wave:'impulse',fix:0.31,hit:0.002,at:0.05,p:1.1,modes:[[720,10,0.04,0.22],[1250,12,0.03,0.14]]},
+    {wave:'impulse',fix:0.31,hit:0.003,at:0.12,modes:[[600,8,0.06,0.5],[1100,10,0.04,0.3]]},{wave:'sine',f0:240,f1:880,drop:0.06,dur:0.08,att:0.003,vol:0.7,at:0.12},{wave:'noise',bp:900,q:1,dur:0.02,vol:0.35,at:0.12},
+    {wave:'sine',f0:420,f1:350,drop:0.25,dur:0.28,att:0.01,vol:0.22,at:0.2,vib:[13,110]}]},
+  // Bats out of the neck. A · a burst of leathery wings, thinning as they spread · B · the same wings with thin shrieks on top
+  bats_a:{vol:1.187,rev:0.1,layers:[{wave:'noise',bp:700,q:1.3,dur:0.8,att:0.04,vol:0.5,trem:[17,1]},{wave:'noise',bp:900,q:1.3,dur:0.7,att:0.05,vol:0.4,at:0.05,trem:[21,1]},{wave:'noise',bp:560,q:1.4,dur:0.6,att:0.05,vol:0.4,at:0.1,trem:[14,1]}]},
+  bats_b:{vol:0.790,rev:0.12,layers:[{wave:'noise',bp:700,q:1.3,dur:0.75,att:0.04,vol:0.45,trem:[17,1]},{wave:'noise',bp:900,q:1.3,dur:0.65,att:0.05,vol:0.35,at:0.05,trem:[21,1]},
+    {wave:'triangle',f0:2100,f1:2700,drop:0.05,dur:0.08,att:0.008,vol:0.14,at:0.06,vib:[34,80]},{wave:'triangle',f0:2500,f1:1900,drop:0.09,dur:0.1,att:0.008,vol:0.14,at:0.2,vib:[30,90]},{wave:'triangle',f0:1800,f1:2400,drop:0.06,dur:0.09,att:0.008,vol:0.11,at:0.36,vib:[34,80]},{wave:'triangle',f0:2300,f1:1700,drop:0.1,dur:0.11,att:0.008,vol:0.08,at:0.55,vib:[30,90]}]},
+  // The Weeping Bride's Wail (half health). A · mournful: one long voice climbs, holds and sinks away, a breath under it
+  wail_a:{vol:0.213,rev:0.3,layers:[{wave:'sine',f0:420,f1:760,drop:0.35,dur:0.45,att:0.18,vol:0.4,vib:[5,30]},{wave:'sine',f0:760,f1:800,drop:0.4,dur:0.6,att:0.2,vol:0.45,at:0.28,vib:[5.5,45]},{wave:'triangle',f0:800,f1:390,drop:0.95,dur:0.9,att:0.2,vol:0.34,at:0.75,vib:[5,60]},
+    {wave:'sine',f0:1520,f1:1600,drop:0.4,dur:0.6,att:0.2,vol:0.07,at:0.28,vib:[5.5,45]},{wave:'noise',bp:1000,q:3,dur:1.2,att:0.3,vol:0.08}]},
+  // B · a scream: it breaks upward fast, two sour voices rubbing together, rough at the edge, and cracks as it falls
+  wail_b:{vol:0.292,rev:0.24,layers:[{wave:'triangle',f0:520,f1:1180,drop:0.16,dur:0.22,att:0.05,vol:0.4,vib:[7,40]},{wave:'triangle',f0:1180,f1:1120,drop:0.5,dur:0.55,att:0.08,vol:0.36,at:0.14,vib:[7,55]},{wave:'triangle',f0:1245,f1:1170,drop:0.5,dur:0.55,att:0.08,vol:0.26,at:0.16,vib:[6,60]},
+    {wave:'sawtooth',f0:1180,f1:1120,drop:0.5,dur:0.5,att:0.08,vol:0.16,at:0.14,bp:1300,q:1.6,trem:[33,0.7]},{wave:'triangle',f0:1120,f1:470,drop:0.55,dur:0.55,att:0.06,vol:0.32,at:0.68,vib:[9,120]}]},
+  // Optional, under the wail: the ground breaking open as the two dead come up
+  dead_rise:{vol:0.321,rev:0.06,layers:[{wave:'noise',lp:700,lp1:350,fdur:0.5,dur:0.55,att:0.05,vol:0.6,drive:2,trem:[13,0.9]},{wave:'noise',bp:900,q:1.2,dur:0.4,att:0.04,vol:0.2,at:0.08,trem:[23,1]},{wave:'sine',f0:150,f1:85,drop:0.2,dur:0.3,att:0.02,vol:0.4}]}
 };

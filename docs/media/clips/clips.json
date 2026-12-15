@@ -15119,5 +15119,149 @@
   "note": "In the game. Press play with your sound on. Red eyes, three croaks.",
   "ask": null,
   "answered": null
+ },
+ {
+  "version": "v0.545",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: King and Bride",
+  "answered": null,
+  "file": "v0.545-snd-kdeath-solo.mp4",
+  "title": "The Skeleton King's death",
+  "note": "In the game: he crumbles, the sword clanks as it lands, the crown clinks just after.",
+  "ask": [
+   "Does the death sound right?"
+  ]
+ },
+ {
+  "version": "v0.545",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: King and Bride",
+  "answered": null,
+  "file": "v0.545-snd-kdeath.mp4",
+  "title": "The Skeleton King's death with the room",
+  "note": "In the game, with the crypt sounds.",
+  "ask": null
+ },
+ {
+  "version": "v0.545",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: King and Bride",
+  "answered": null,
+  "file": "v0.545-snd-kbone-solo.mp4",
+  "title": "Bone Throw, take A",
+  "note": "One hard bony knock as it hits.",
+  "ask": [
+   "Bone Throw: A or B?"
+  ]
+ },
+ {
+  "version": "v0.545",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: King and Bride",
+  "answered": null,
+  "file": "v0.545-snd-kbone-b.mp4",
+  "title": "Bone Throw, take B",
+  "note": "It tumbles through the air, then cracks and splinters.",
+  "ask": null
+ },
+ {
+  "version": "v0.545",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: King and Bride",
+  "answered": null,
+  "file": "v0.545-snd-krip-solo.mp4",
+  "title": "Head rip, take A (gruesome)",
+  "note": "Crack, tear, snap.",
+  "ask": [
+   "Head rip: A or B?"
+  ]
+ },
+ {
+  "version": "v0.545",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: King and Bride",
+  "answered": null,
+  "file": "v0.545-snd-krip-b.mp4",
+  "title": "Head rip, take B (funny)",
+  "note": "A dry twist and a fat cork pop.",
+  "ask": null
+ },
+ {
+  "version": "v0.545",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: King and Bride",
+  "answered": null,
+  "file": "v0.545-snd-krip-batsa.mp4",
+  "title": "Bats, take A",
+  "note": "Just leathery wings.",
+  "ask": [
+   "Bats: A or B?"
+  ]
+ },
+ {
+  "version": "v0.545",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: King and Bride",
+  "answered": null,
+  "file": "v0.545-snd-krip-batsb.mp4",
+  "title": "Bats, take B",
+  "note": "Wings with thin shrieks.",
+  "ask": null
+ },
+ {
+  "version": "v0.545",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: King and Bride",
+  "answered": null,
+  "file": "v0.545-snd-krip-both.mp4",
+  "title": "Head rip A and bats A together",
+  "note": "How the two sit together.",
+  "ask": null
+ },
+ {
+  "version": "v0.545",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: King and Bride",
+  "answered": null,
+  "file": "v0.545-snd-wail-solo.mp4",
+  "title": "Weeping Bride's Wail, take A",
+  "note": "One long, mournful voice.",
+  "ask": [
+   "Wail: A or B?"
+  ]
+ },
+ {
+  "version": "v0.545",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: King and Bride",
+  "answered": null,
+  "file": "v0.545-snd-wail-b.mp4",
+  "title": "Weeping Bride's Wail, take B",
+  "note": "A scream that breaks and cracks.",
+  "ask": null
+ },
+ {
+  "version": "v0.545",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: King and Bride",
+  "answered": null,
+  "file": "v0.545-snd-wail-rise.mp4",
+  "title": "Wail A with the ground breaking",
+  "note": "The dead coming up under the wail.",
+  "ask": [
+   "Keep the ground sound, or just the wail?"
+  ]
  }
 ]
