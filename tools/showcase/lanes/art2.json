@@ -3,6 +3,15 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.488",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Town 1",
+   "file": "v0.488-tb1-live.png",
+   "title": "Town 1's new layout, live in the game",
+   "note": "Your picked layout is the real Town 1 now: the round-3 draft as is. Buildings are today's art at the new sizes (bank 5 wide, 3-stall stable, taller tower) until the redraw."
+  },
+  {
    "version": "v0.477",
    "date": "2026-12-14",
    "lane": "art2",
@@ -12,7 +21,8 @@
    "note": "Wizard up by his tower on the trodden dirt from his door, orb beside him. Gem stall moved down with a trodden patch where customers walk up; the gem cutter stands under the lamppost on its right. Marrow's wagon a row lower. The bank's square dirt strip is now a short worn trail from his door to the square. A dirt path from the square to the well, and on from the well to the garden. Smith unchanged.",
    "ask": [
     "Anything left for the last pass, or is this the layout?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.477",
@@ -21,7 +31,8 @@
    "tag": "Draft: Town 1 layout",
    "file": "v0.477-tb1-mix3-phone.png",
    "title": "Round 3 at phone zoom",
-   "note": "Left: wizard by his tower, Marrow, the gem stall and its lamp. Right: the well path and the garden."
+   "note": "Left: wizard by his tower, Marrow, the gem stall and its lamp. Right: the well path and the garden.",
+   "answered": true
   },
   {
    "version": "v0.473",
@@ -33,8 +44,7 @@
    "note": "The lamppost now stands right beside the gem stall (its moths buzz there, so you hear him before you see him) and the stall moved in toward the square. Marrow's wagon has its own spot in the corner between the tower and the gems. The smith works on a packed-dirt yard. The herb garden moved down beside the well as its own nook. The bank side is clear. Buildings still today's art stretched to the new sizes.",
    "ask": [
     "Anything else to move before I start redrawing the buildings for this layout?"
-   ],
-   "answered": true
+   ]
   },
   {
    "version": "v0.473",
@@ -43,8 +53,7 @@
    "tag": "Draft: Town 1 layout",
    "file": "v0.473-tb1-mix2-phone.png",
    "title": "Round 2 at phone zoom: gems and Marrow, smith and garden",
-   "note": "Left: tower, Marrow's corner, the gem stall under its lamp. Right: the smith's dirt yard, the garden by the well.",
-   "answered": true
+   "note": "Left: tower, Marrow's corner, the gem stall under its lamp. Right: the smith's dirt yard, the garden by the well."
   },
   {
    "version": "v0.470",
