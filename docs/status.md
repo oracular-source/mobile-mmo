@@ -24,6 +24,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 - Desk Dec 14: TU1 script round 2 (owner's notes; smith blue/pink job + "the rift" to backlog); no game change
 - Sound Dec 14: creek running-water takes A/B/C on the Sound showcase (S16 round 1, no game change)
 - Code Dec 14: own "Code pixel notes" page (hitbox scenes, brush); owner OK'd HB2 (columns walkable, block along each thing's bottom outline); tool only, no game change
+- v0.500 Code: HB2 pilot in Wolfwood: hitboxes read from the drawing at 1 px (cot outline, tripod feet, cauldron base, bushes, dead tree roots); rest of Zone 1 after owner's notes
 - v0.487 Sound: softer, less harsh wading splash (S15d)
 - Desk Dec 14: Pixel notes card PXN1 (Art 2 owns the page; notes routed per chat incl. Code; top of mind only); rule in CLAUDE.md; no game change
 - v0.486 Sound: bubbles knob, a couple of quick bubbles as you walk up to the Marsh pond (S15c)

@@ -3,6 +3,59 @@
  "title": "Code lane",
  "clips": [
   {
+   "file": "v0.503-hb2-wolfwood-camp.png",
+   "title": "HB2 pilot: Wolfwood, hunter's camp and rubble",
+   "version": "v0.503",
+   "date": "2026-12-14",
+   "tag": "hitboxes",
+   "lane": "code",
+   "note": "Top: before. Bottom: now. Red = what stops you. The cot blocks its own outline, the tripod only its feet, the cauldron its base, crates and woodpile their shape (were 4 px boxes and whole tiles). Pilot: Wolfwood only, the rest of Zone 1 after your notes."
+  },
+  {
+   "file": "v0.503-hb2-wolfwood-tree.png",
+   "title": "HB2 pilot: Wolfwood, dead tree clearing",
+   "version": "v0.503",
+   "date": "2026-12-14",
+   "tag": "hitboxes",
+   "lane": "code",
+   "note": "Top: before. Bottom: now. Red = what stops you. The dead tree blocks its flared roots, traced like your example; stumps block their shape. Tree trunks unchanged. Pilot: Wolfwood only, the rest of Zone 1 after your notes."
+  },
+  {
+   "file": "v0.503-hb2-wolfwood-west.png",
+   "title": "HB2 pilot: Wolfwood, west edge, bushes and the cave",
+   "version": "v0.503",
+   "date": "2026-12-14",
+   "tag": "hitboxes",
+   "lane": "code",
+   "note": "Top: before. Bottom: now. Red = what stops you. Bush clumps along the woods' edge block their drawn shape instead of a tree-trunk box. Pilot: Wolfwood only, the rest of Zone 1 after your notes."
+  },
+  {
+   "file": "v0.503-hb2-wolfwood-south.png",
+   "title": "HB2 pilot: Wolfwood, south bushes and paths",
+   "version": "v0.503",
+   "date": "2026-12-14",
+   "tag": "hitboxes",
+   "lane": "code",
+   "note": "Top: before. Bottom: now. Red = what stops you. Bushes in front of trees block too, so you can't walk over them. Pilot: Wolfwood only, the rest of Zone 1 after your notes."
+  },
+  {
+   "title": "HB2 pilot questions",
+   "lane": "code",
+   "version": "v0.503",
+   "date": "2026-12-14",
+   "for": [
+    "v0.503-hb2-wolfwood-camp.png",
+    "v0.503-hb2-wolfwood-tree.png",
+    "v0.503-hb2-wolfwood-west.png",
+    "v0.503-hb2-wolfwood-south.png"
+   ],
+   "ask": [
+    "Does the \"bottom of the outline, a little way up\" feel right when you walk round the camp props and the dead tree?",
+    "Bushes now block their whole shape. Too much, or right?",
+    "Anything still blocking where nothing is drawn, or letting you walk over something? Mark it on Code pixel notes."
+   ]
+  },
+  {
    "version": "v0.470",
    "date": "2026-12-14",
    "lane": "code",
@@ -283,40 +336,6 @@
    "note": "JoJo falls and wakes at the Crossroads; Hal gets a line at the top, 'JoJo fell and is back at the Crossroads. Go to JoJo?', taps Go and lands beside JoJo. One way only: the one who fell gets no jump. Greyed in a fight. Testing switch in Settings.",
    "answered": null,
    "ask": null
-  },
-  {
-   "file": "v0.272-cast-glow-l4.gif",
-   "title": "Wizard at level 4: Frost Bolt, Fireball, Frost Bolt",
-   "version": "v0.272",
-   "date": "2026-11-29",
-   "lane": "code",
-   "tag": "Spells",
-   "note": "Before: the cast looks at a low level. Spells now grow with you (card 0d): the staff glow, the bolt and the light they throw are sized by what the spell costs at your level, not its level-1 cost. At level 4 it looks almost exactly as before. Crits switched off for filming so the two clips match.",
-   "answered": null,
-   "ask": null
-  },
-  {
-   "file": "v0.272-cast-glow-l15.gif",
-   "title": "Wizard at level 15: the same three casts",
-   "version": "v0.272",
-   "date": "2026-11-29",
-   "lane": "code",
-   "tag": "Spells",
-   "note": "After: the same Wizard at level 15. Mana costs are about 2.4x their level-1 cost by now, and each spell's look climbs about one size step: Frost Bolt's glow and bolt grow from small to medium, Fireball from medium to big (the white cross at the staff head and a thicker bolt). Only looks changed: damage and mana numbers are the same.",
-   "answered": null,
-   "ask": null
-  },
-  {
-   "title": "Spells growing with level: enough?",
-   "version": "v0.272",
-   "date": "2026-11-29",
-   "lane": "code",
-   "tag": "Spells",
-   "note": "Answer in chat.",
-   "ask": [
-    "Does the glow grow enough from level 4 to 15, or should it grow more/less?"
-   ],
-   "answered": true
   }
  ]
 }

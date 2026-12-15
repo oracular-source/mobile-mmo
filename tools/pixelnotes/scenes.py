@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 # name: (area id, title, x0, y0, x1, y1 in tiles)
 SCENES = json.load(open(os.path.join(HERE, 'scene_crops.json')))
 
-JS = '''([id,crop])=>{const A=buildArea(id),M=A.map,C=T/HIT_CELL;
+JS = '''([id,crop])=>{const A=buildArea(id),M=A.map,HC=M.hitCell||HIT_CELL,C=T/HC;
  let [x0,y0,x1,y1]=crop?crop:[0,0,A.w,A.h];const W=(x1-x0)*T,H=(y1-y0)*T;
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.imageSmoothingEnabled=false;
  g.drawImage(A.world,x0*T,y0*T,W,H,0,0,W,H);
@@ -23,7 +23,7 @@ JS = '''([id,crop])=>{const A=buildArea(id),M=A.map,C=T/HIT_CELL;
  const hv=document.createElement('canvas');hv.width=W;hv.height=H;const h=hv.getContext('2d');h.fillStyle='rgba(40,140,255,0.55)';
  for(let y=y0*C;y<y1*C;y++)for(let x=x0*C;x<x1*C;x++){const tx=Math.floor(x/C),ty=Math.floor(y/C),t=M[ty][tx];
    const solid=M.orig&&M.orig[ty*A.w+tx]===t?M.hit[y*M.hitW+x]:(t===2||t===3||t===5)?1:0;
-   if(solid)h.fillRect((x-x0*C)*HIT_CELL,(y-y0*C)*HIT_CELL,HIT_CELL,HIT_CELL)}
+   if(solid)h.fillRect((x-x0*C)*HC,(y-y0*C)*HC,HC,HC)}
  return [cv.toDataURL(),hv.toDataURL(),A.w,A.h]}'''
 
 def save(d, fn): open(fn, 'wb').write(base64.b64decode(d.split(',')[1]))

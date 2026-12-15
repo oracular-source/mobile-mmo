@@ -174,5 +174,37 @@
   "hit": "scenes/chapel-cloister-hit.png",
   "w": 208,
   "h": 160
+ },
+ {
+  "id": "scene/wolfwood-west",
+  "group": "Hitboxes",
+  "title": "Wolfwood: west edge, bushes and the cave",
+  "area": "wolfwood",
+  "crop": [
+   3,
+   6,
+   20,
+   22
+  ],
+  "img": "scenes/wolfwood-west.png",
+  "hit": "scenes/wolfwood-west-hit.png",
+  "w": 272,
+  "h": 256
+ },
+ {
+  "id": "scene/wolfwood-south",
+  "group": "Hitboxes",
+  "title": "Wolfwood: south bushes and paths",
+  "area": "wolfwood",
+  "crop": [
+   6,
+   28,
+   26,
+   40
+  ],
+  "img": "scenes/wolfwood-south.png",
+  "hit": "scenes/wolfwood-south-hit.png",
+  "w": 320,
+  "h": 192
  }
 ]

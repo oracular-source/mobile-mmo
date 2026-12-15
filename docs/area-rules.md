@@ -727,3 +727,8 @@ One 16x16 picture **per item**, drawn from how that item looks on the character 
 - Gravestones, posts, lanterns, braziers, pillars: a small spot at the foot. Fences: the rails. Tables, cages, moulds: legs or base. Flat decals (small bone piles, dead-bush tufts): walk-over.
 - Buildings: the whole ground footprint (walls) is solid; only the roof drawn above is walk-behind. Boxes follow a half-tile shift (`half`), so they always sit under the drawing.
 - Curved walls and water (cave walls, ponds you can't wade, pits) block along the painter's own curve, not the tile square.
+
+## Hitboxes read from the drawing (HB2, owner Dec 14)
+- Everything blocks along **the bottom of its own drawn shape, a little way up** ("the outline of the item, but up a little bit"): low things (up to 16 px tall: rocks, crates, cots, bush clumps, slabs) block their whole shape; taller things only a band at their foot (8 px, or about a fifth of their height, at most 34 px): a column's foot, a tripod's feet, a big tree's flared roots. Columns stand apart, so you can walk between them.
+- **How:** in an area listed in `HB2_AREAS` (js/area.js) the game notes every solid pixel each prop or scenery tile paints (shadows skipped) and builds a 1 px hitbox from it, so new art is right the first time with no hand boxes. Trunks, rails, water, cave walls and buildings (their back-wall rule) keep their HB1 shapes.
+- Check with `tools/pixelnotes/scenes.py` (blue = blocks) and show the owner on Code pixel notes.

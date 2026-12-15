@@ -13775,5 +13775,58 @@
   "file": "v0.498-p8a3-warrior-turntable.gif",
   "title": "Round 3 turning in place",
   "note": "Standing, one view at a time round the clock."
+ },
+ {
+  "file": "v0.503-hb2-wolfwood-camp.png",
+  "title": "HB2 pilot: Wolfwood, hunter's camp and rubble",
+  "version": "v0.503",
+  "date": "2026-12-14",
+  "tag": "hitboxes",
+  "lane": "code",
+  "note": "Top: before. Bottom: now. Red = what stops you. The cot blocks its own outline, the tripod only its feet, the cauldron its base, crates and woodpile their shape (were 4 px boxes and whole tiles). Pilot: Wolfwood only, the rest of Zone 1 after your notes."
+ },
+ {
+  "file": "v0.503-hb2-wolfwood-tree.png",
+  "title": "HB2 pilot: Wolfwood, dead tree clearing",
+  "version": "v0.503",
+  "date": "2026-12-14",
+  "tag": "hitboxes",
+  "lane": "code",
+  "note": "Top: before. Bottom: now. Red = what stops you. The dead tree blocks its flared roots, traced like your example; stumps block their shape. Tree trunks unchanged. Pilot: Wolfwood only, the rest of Zone 1 after your notes."
+ },
+ {
+  "file": "v0.503-hb2-wolfwood-west.png",
+  "title": "HB2 pilot: Wolfwood, west edge, bushes and the cave",
+  "version": "v0.503",
+  "date": "2026-12-14",
+  "tag": "hitboxes",
+  "lane": "code",
+  "note": "Top: before. Bottom: now. Red = what stops you. Bush clumps along the woods' edge block their drawn shape instead of a tree-trunk box. Pilot: Wolfwood only, the rest of Zone 1 after your notes."
+ },
+ {
+  "file": "v0.503-hb2-wolfwood-south.png",
+  "title": "HB2 pilot: Wolfwood, south bushes and paths",
+  "version": "v0.503",
+  "date": "2026-12-14",
+  "tag": "hitboxes",
+  "lane": "code",
+  "note": "Top: before. Bottom: now. Red = what stops you. Bushes in front of trees block too, so you can't walk over them. Pilot: Wolfwood only, the rest of Zone 1 after your notes."
+ },
+ {
+  "title": "HB2 pilot questions",
+  "lane": "code",
+  "version": "v0.503",
+  "date": "2026-12-14",
+  "for": [
+   "v0.503-hb2-wolfwood-camp.png",
+   "v0.503-hb2-wolfwood-tree.png",
+   "v0.503-hb2-wolfwood-west.png",
+   "v0.503-hb2-wolfwood-south.png"
+  ],
+  "ask": [
+   "Does the \"bottom of the outline, a little way up\" feel right when you walk round the camp props and the dead tree?",
+   "Bushes now block their whole shape. Too much, or right?",
+   "Anything still blocking where nothing is drawn, or letting you walk over something? Mark it on Code pixel notes."
+  ]
  }
 ]

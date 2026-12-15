@@ -192,7 +192,7 @@ function* buildAreaGen(id){
   if(!A.start)A.start={x:st.tx*T+8,y:st.ty*T+8};
   if(M.startAt)A.start={x:M.startAt[0]*T+8,y:M.startAt[1]*T+8}; // v0.64: where you start and wake when the way in is a closed gate
   yield; // after reading the map file
-  A.trees=[];A.world=yield* paintAreaGen(A);yield* edgeWoodsGen(A);
+  A.trees=[];A.world=yield* paintAreaGen(A);yield* edgeWoodsGen(A);hb2Refine(A);
   // A flame behind a tree crown (v0.64, owner: a lantern flickering through a tree at the crossroads): flames draw after the
   // lighting, over everything, so one under a crown in front showed through the leaves. Those stay unlit-looking now.
   A.flames.forEach(f=>{f.hid=A.trees.some(t=>t.tree&&!t.tree.chapel&&!t.tree.shrub&&f.x>=t.b[0]+6&&f.x<=t.b[2]-6&&f.y>=t.b[1]+6&&f.y<=t.y-4&&t.y>f.y+6)});
@@ -302,7 +302,7 @@ function* edgeWoodsGen(A){ // pauses after each row of edge trees
       if(!n)continue;if(n==='tree'&&ah(i,k,164+si*7)<0.05)n='dead_tree'; // now and then a dead snag
       const [tx,ty]=S.at(i,k),bx=tx*T,by=ty*T,im=pickTree(A,n,tx,ty);
       if(ty>=0&&ty<H||si<2){const [sx,sy]=S.shp(bx+8+im.shx,by+14);sh(S.cv,sx,sy,im.sh)} // corner shadows fall outside the strips
-      A.trees.push(treeAt(im,bx,by,by+13));yield}}}
+      A.trees.push(treeAt(im,bx,by,by+13));HB_CUR=null;yield}}}
 }
 // Shut every seal again (a fresh instance visit) and block its tiles.
 function sealArea(A){A.seals.forEach(sl=>{sl.open=false;for(let y=sl.y0;y<=sl.y1;y++)for(let x=sl.x0;x<=sl.x1;x++)A.map[y][x]=5})}
@@ -483,9 +483,13 @@ function areaGroundOf(A){
     return 'dead_grass'};
   const groundOf=(x,y)=>{x=Math.max(0,Math.min(A.w-1,x));y=Math.max(0,Math.min(A.h-1,y));const t=AREA_TILES[tile(x,y)];return t.name==='bridge'?'water':t.walk||t.name==='water'?t.name:under(x,y)};
   return groundOf}
+// HB2 (owner, Dec 14): while an HB2 area paints, every solid rect a scenery tile or prop draws is noted against it (HB_CUR),
+// so its hitbox can be read off its own drawing afterwards (hb2Refine). See-through colours (shadows) are skipped.
+let HB_CUR=null;
 function* paintAreaGen(A){ // pauses between rows (see Build in slices)
   const W=A.w*T,H=A.h*T,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
-  const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+  const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h);if(HB_CUR&&col[0]!=='r')HB_CUR.push(x,y,w,h)};
+  const hbOn=HB2_AREAS.has(A.id);if(hbOn)A.hbRec={};
   const tile=(x,y)=>(x<0||y<0||x>=A.w||y>=A.h)?null:A.rows[y][x];
   const name=(x,y)=>{const t=tile(x,y);return t?AREA_TILES[t].name:''};
   const tags=(x,y)=>{const t=tile(x,y);return t?AREA_TILES[t].tags:[]};
@@ -598,7 +602,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
   const objsByRow={};A.objs.forEach(o=>{const r=o.y+o.h-1;(objsByRow[r]=objsByRow[r]||[]).push(o)});
   for(let ty=0;ty<A.h;ty++){
     for(let tx=0;tx<A.w;tx++){
-      const n=name(tx,ty),bx=tx*T,by=ty*T;
+      const n=name(tx,ty),bx=tx*T,by=ty*T;HB_CUR=hbOn?(A.hbRec['t'+tx+','+ty]=[]):null;
       if(n==='tree'||n==='dead_tree'||n==='fir'){
         // Wolfwood bushes (v0.90): on a tree tile at the edge of the woods (open ground beside it), one in seven is a
         // bush clump in a gap of the treeline and about one in three has a small bush at its foot. Still solid either way.
@@ -609,11 +613,11 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
             si=shrubImg(sk,sz,Math.floor(ah(tx,ty,143)*4),Math.floor(ah(tx,ty,144)*3)),sx=bx+Math.round((ah(tx,ty,145)-0.5)*4),e=treeAt(si,sx,by,by+15);
           // never on top of a prop (natural placement: nothing overlaps something it shouldn't); then the tree stays
           if(A.objs.some(o=>e.b[0]<o.x*T+o.w*T+2&&e.b[2]>o.x*T-2&&e.b[1]<o.y*T+o.h*T+2&&e.b[3]>o.y*T-2))shrub=0;
-          else{g.fillStyle='rgba(0,0,0,0.3)';g.beginPath();g.ellipse(sx+8,by+15,5+sz*2,2,0,0,7);g.fill();A.trees.push(e)}}
+          else{g.fillStyle='rgba(0,0,0,0.3)';g.beginPath();g.ellipse(sx+8,by+15,5+sz*2,2,0,0,7);g.fill();e.hbTile=[tx,ty,shrub];A.trees.push(e)}}
         if(shrub===2)continue; // a gap in the treeline filled by the bush
         const im=pickTree(A,n,tx,ty); // v0.50: kinds, sizes and shades per area (tree variety)
         g.fillStyle='rgba(0,0,0,0.35)';g.beginPath();g.ellipse(bx+8+im.shx,by+14,im.sh,Math.max(2,Math.round(im.sh/3)),0,0,7);g.fill();
-        A.trees.push(treeAt(im,bx,by,by+13));yield} // a pause per tree: the first of each kind and size draws its picture (pickTree)
+        A.trees.push(treeAt(im,bx,by,by+13));HB_CUR=null;yield} // a pause per tree: the first of each kind and size draws its picture (pickTree)
       else if(n==='boulder')drawBoulder(R,bx,by,name(tx,ty-1)!=='boulder',ah(tx,ty,16));
       else if(n==='bush'||n==='dead_bush')drawBush(R,bx,by,n==='dead_bush',ah(tx,ty,5));
       else if(n==='grave')drawGrave(R,bx,by,ah(tx,ty,6),tx,ty);
@@ -651,16 +655,16 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
     }
     (objsByRow[ty]||[]).forEach(o=>{
       if(o.kind==='dead_oak'){const X=o.x*T,Y=o.y*T,base=Y+o.h*T-1;g.fillStyle='rgba(0,0,0,0.35)';g.beginPath();g.ellipse(X+T+2,base,20,6,0,0,7);g.fill();
-        A.trees.push(treeAt(treeImg('oak',0),X+T/2,Y+(o.h-1)*T,base-2));return}
+        A.trees.push(Object.assign(treeAt(treeImg('oak',0),X+T/2,Y+(o.h-1)*T,base-2),{obj:o}));return}
       if(o.kind==='giant_tree'){const X=o.x*T,Y=o.y*T,base=Y+o.h*T-1;g.fillStyle='rgba(0,0,0,0.4)';g.beginPath();g.ellipse(X+o.w*T/2,base-2,40,9,0,0,7);g.fill();
-        A.trees.push(treeAt(treeImg('giant',0),X,Y+(o.h-1)*T,base-2));return}
+        A.trees.push(Object.assign(treeAt(treeImg('giant',0),X,Y+(o.h-1)*T,base-2),{obj:o}));return}
       if(o.kind==='town_gate'){const im=gateImg(o),X=o.x*T,Y=o.y*T; // v0.172: sorted with characters, so you walk through the arch (and the gate fades while you're behind it), never over it
         A.trees.push({tree:im,x:X-im.ox,y:Y+o.h*T-1,px:X-im.ox,py:Y-im.oy,b:[X-im.ox,Y-im.oy,X-im.ox+im.c.width-1,Y+o.h*T],a:1});return}
       if(o.kind==='chapel'){const im=chapelImg(o),X=o.x*T,Y=o.y*T;im.box=[0,0,im.c.width-1,im.c.height-1];
         A.trees.push({tree:im,x:X-im.ox,y:Y+o.h*T-1,px:X-im.ox,py:Y-im.oy,b:[X-im.ox,Y-im.oy+20,X-im.ox+im.c.width,Y+o.h*T],a:1});return} // sorted with characters, like a tree
-      if(SORTED_OBJS.has(o.kind)){const im=objImg(A,o);if(im){A.trees.push({tree:im,x:im.px,y:o.y*T+o.h*T-1,px:im.px,py:im.py,b:[im.px,im.py,im.px+im.c.width-1,o.y*T+o.h*T],a:1});return}}
-      PAINT_A=A;drawObj(g,R,o);PAINT_A=null});
-  yield}
+      if(SORTED_OBJS.has(o.kind)){const im=objImg(A,o);if(im){A.trees.push({tree:im,x:im.px,y:o.y*T+o.h*T-1,px:im.px,py:im.py,b:[im.px,im.py,im.px+im.c.width-1,o.y*T+o.h*T],a:1,obj:o});return}}
+      HB_CUR=hbOn?(A.hbRec['o'+A.objs.indexOf(o)]=[]):null;PAINT_A=A;drawObj(g,R,o);PAINT_A=null;HB_CUR=null});
+  HB_CUR=null;yield}
   // Chests are drawn each frame in render.js (drawChests), since they open and fill again.
   return c;
 }
@@ -2537,3 +2541,49 @@ function buildHits(A){
         if(c===2){hit[k]=water?1:0;wet[k]=water?1:0}else if(water){hit[k]=1;wet[k]=1}}}}
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)orig[y*w+x]=A.map[y][x];
   A.map.hit=hit;A.map.hitW=HW;A.map.orig=orig;A.map.wet=wet}
+
+// HB2 (owner, Dec 14 17:37-18:21: "do it more like that", from his Pixel notes examples): hitboxes read from the drawing.
+// In an HB2 area the grid becomes 1 px, and every prop, rock, bush, crate, rubble pile or big tree blocks along the bottom
+// of its own drawn shape, "the outline of the item, but up a little bit": low things (up to 16 px tall: rocks, crates,
+// the cot, bush clumps) block their whole shape, taller ones only a band at their foot (8 px, or about a fifth of their
+// height, at most 34 px: a column's foot, the tripod's feet, the dead tree's flared roots). New art gets this for free.
+// Kept as before (HB1): tree trunks, rails, walls, water, cave walls, and buildings in HB_KEEP (their wall rule).
+// Pilot area first (owner 18:21: "one pass through an area that's more complicated ... before doing everything").
+const HB2_AREAS=new Set(['wolfwood']);
+const HB_KEEP=new Set(['bank','townhouse','forge','wizard_tower','stable','bell_tower','mausoleum','crypt_mouth','shack','chapel','town_gate','hill_face','wolf_den']);
+const hbBand=h=>h<=16?h:Math.min(34,Math.max(8,Math.round(h*0.22)));
+function hb2Refine(A){
+  if(!HB2_AREAS.has(A.id)||!A.hbRec)return;
+  const M=A.map,C0=HIT_CELL,W=A.w*T,H=A.h*T,oh=M.hit,ow=M.wet,oW=M.hitW,hit=new Uint8Array(W*H),wet=new Uint8Array(W*H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=Math.floor(y/C0)*oW+Math.floor(x/C0);hit[y*W+x]=oh[k];wet[y*W+x]=ow[k]}
+  const clear=(x0,y0,x1,y1)=>{for(let y=Math.max(0,y0);y<Math.min(H,y1);y++)for(let x=Math.max(0,x0);x<Math.min(W,x1);x++)hit[y*W+x]=0};
+  const feet=[]; // each thing's drawn pixels, as a flat list x,y,x,y...
+  const fromRects=r=>{const p=[];for(let i=0;i<r.length;i+=4)for(let y=r[i+1];y<r[i+1]+r[i+3];y++)for(let x=r[i];x<r[i]+r[i+2];x++)p.push(x,y);return p};
+  const fromImg=(c,ox,oy)=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,p=[];
+    for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>=200)p.push(ox+x,oy+y);return p};
+  const open=(x,y)=>x>=0&&y>=0&&x<A.w&&y<A.h&&M[y][x]===0;
+  const tileName=(x,y)=>AREA_TILES[A.rows[y][x]].name,solidObj=new Uint8Array(A.w*A.h);
+  A.objs.forEach(o=>{if(!o.blocks)return;const m=OBJECT_SOLID[o.kind];for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)if(!m||m[y-o.y][x-o.x]==='#')solidObj[y*A.w+x]=1});
+  // scenery tiles that border open ground (inner tiles of a thick stand stay solid, as in HB1)
+  for(let ty=0;ty<A.h;ty++)for(let tx=0;tx<A.w;tx++){const r=A.hbRec['t'+tx+','+ty],k=A.rows[ty][tx],th=TILE_HIT[k];
+    if(!r||!r.length||M[ty][tx]!==3||solidObj[ty*A.w+tx]||(th&&(th.trunk||th==='rail')))continue;
+    const n=tileName(tx,ty);if(n==='tree'||n==='dead_tree'||n==='fir')continue;
+    if(![[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>open(tx+dx,ty+dy)))continue;
+    clear(tx*T,ty*T,tx*T+T,ty*T+T);feet.push(fromRects(r))}
+  // props: drawn on the ground (their recorded rects) or on their own picture (sorted props, big trees)
+  A.objs.forEach((o,i)=>{if(!o.blocks||HB_KEEP.has(o.kind))return;
+    const t=A.trees.find(e=>e.obj===o),r=A.hbRec['o'+i];let p=null;
+    if(t){const c=t.tree.c||t.tree;if(c&&c.width)p=fromImg(c,t.px,t.py)}else if(r&&r.length)p=fromRects(r);
+    if(!p||!p.length)return;
+    const X=o.x*T+(o.ox||0),Y=o.y*T,B=OBJECT_HIT[o.kind],m=OBJECT_SOLID[o.kind];
+    if(Array.isArray(B))B.forEach(b=>clear(X+b[0],Y+b[1],X+b[2],Y+b[3]));
+    for(let y=0;y<o.h;y++)for(let x=0;x<o.w;x++)if(!m||m[y][x]==='#')clear(X+x*T,Y+y*T,X+x*T+T,Y+y*T+T);
+    feet.push(p)});
+  // Wolfwood bushes: a clump filling a gap in the treeline blocks its own shape (not a trunk); a small bush at a tree's foot
+  // blocks too, on top of the trunk
+  A.trees.forEach(e=>{if(!e.hbTile)return;const[tx,ty,kind]=e.hbTile,c=e.tree.c||e.tree;if(!c||!c.width)return;
+    if(kind===2&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>open(tx+dx,ty+dy)))clear(tx*T,ty*T,tx*T+T,ty*T+T);
+    feet.push(fromImg(c,e.px,e.py))});
+  feet.forEach(p=>{let y0=1e9,y1=-1;for(let i=1;i<p.length;i+=2){if(p[i]<y0)y0=p[i];if(p[i]>y1)y1=p[i]}
+    const top=y1-hbBand(y1-y0+1)+1;for(let i=0;i<p.length;i+=2){const x=p[i],y=p[i+1];if(y>=top&&x>=0&&y>=0&&x<W&&y<H)hit[y*W+x]=1}});
+  M.hit=hit;M.wet=wet;M.hitW=W;M.hitCell=1}

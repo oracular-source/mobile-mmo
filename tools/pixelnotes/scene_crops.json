@@ -1,13 +1,106 @@
 {
- "sinkhole": ["crossroads", "Gnawbone's sinkhole (crossroads)", 36, 19, 47, 27],
- "crossroads-westwood": ["crossroads", "Crossroads: west wood, bushes and rocks", 10, 16, 24, 27],
- "crossroads-southeast": ["crossroads", "Crossroads: south-east trees and bushes", 28, 26, 40, 36],
- "tunnel-pool": ["rat_tunnel", "Rat tunnel: walls and pool", 7, 17, 22, 29],
- "tunnel-den": ["rat_tunnel", "Rat tunnel: Gnawbone's den", 28, 24, 42, 34],
- "graveyard-graves": ["graveyard", "Graveyard: graves, crypt door, rubble", 10, 18, 25, 28],
- "graveyard-pond": ["graveyard", "Graveyard: pond and stream edge", 28, 8, 44, 18],
- "wolfwood-tree": ["wolfwood", "Wolfwood: dead tree clearing", 26, 9, 42, 20],
- "wolfwood-camp": ["wolfwood", "Wolfwood: hunter's camp and rubble", 44, 11, 60, 30],
- "chapel-church": ["chapel", "Ruined Chapel: church, well and graves", 14, 11, 32, 26],
- "chapel-cloister": ["chapel", "Ruined Chapel: cloister columns", 32, 3, 45, 13]
+ "sinkhole": [
+  "crossroads",
+  "Gnawbone's sinkhole (crossroads)",
+  36,
+  19,
+  47,
+  27
+ ],
+ "crossroads-westwood": [
+  "crossroads",
+  "Crossroads: west wood, bushes and rocks",
+  10,
+  16,
+  24,
+  27
+ ],
+ "crossroads-southeast": [
+  "crossroads",
+  "Crossroads: south-east trees and bushes",
+  28,
+  26,
+  40,
+  36
+ ],
+ "tunnel-pool": [
+  "rat_tunnel",
+  "Rat tunnel: walls and pool",
+  7,
+  17,
+  22,
+  29
+ ],
+ "tunnel-den": [
+  "rat_tunnel",
+  "Rat tunnel: Gnawbone's den",
+  28,
+  24,
+  42,
+  34
+ ],
+ "graveyard-graves": [
+  "graveyard",
+  "Graveyard: graves, crypt door, rubble",
+  10,
+  18,
+  25,
+  28
+ ],
+ "graveyard-pond": [
+  "graveyard",
+  "Graveyard: pond and stream edge",
+  28,
+  8,
+  44,
+  18
+ ],
+ "wolfwood-tree": [
+  "wolfwood",
+  "Wolfwood: dead tree clearing",
+  26,
+  9,
+  42,
+  20
+ ],
+ "wolfwood-camp": [
+  "wolfwood",
+  "Wolfwood: hunter's camp and rubble",
+  44,
+  11,
+  60,
+  30
+ ],
+ "chapel-church": [
+  "chapel",
+  "Ruined Chapel: church, well and graves",
+  14,
+  11,
+  32,
+  26
+ ],
+ "chapel-cloister": [
+  "chapel",
+  "Ruined Chapel: cloister columns",
+  32,
+  3,
+  45,
+  13
+ ],
+ "wolfwood-west": [
+  "wolfwood",
+  "Wolfwood: west edge, bushes and the cave",
+  3,
+  6,
+  20,
+  22
+ ],
+ "wolfwood-south": [
+  "wolfwood",
+  "Wolfwood: south bushes and paths",
+  6,
+  28,
+  26,
+  40
+ ]
 }
