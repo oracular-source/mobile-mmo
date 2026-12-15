@@ -16585,5 +16585,41 @@
   "file": "v0.564-snd-bgone.mp4",
   "title": "The Bellringer vanishes with the area",
   "note": "In the game."
+ },
+ {
+  "version": "v0.581",
+  "date": "2026-12-15",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: town music",
+  "ask": [
+   "Which take feels like our town, or which parts of which?",
+   "Does the town need to be darker, or homier?"
+  ],
+  "file": "v0.581-mus-town-a.mp4",
+  "title": "Town music A: Hearth",
+  "note": "Lute and a wooden flute, gently swaying, with a low fiddle in the darker middle. The homiest and the closest to RuneScape."
+ },
+ {
+  "version": "v0.581",
+  "date": "2026-12-15",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: town music",
+  "ask": null,
+  "file": "v0.581-mus-town-b.mp4",
+  "title": "Town music B: Lantern Light",
+  "note": "A running harp. The tune starts on a lute, moves to a flute, then strings lift it. Sad and mysterious, with a warm last chord. The most even mix of the two games."
+ },
+ {
+  "version": "v0.581",
+  "date": "2026-12-15",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: town music",
+  "ask": null,
+  "file": "v0.581-mus-town-c.mp4",
+  "title": "Town music C: Old Bells",
+  "note": "A music box over a far-off choir, with low strings creeping down. A lute and flute bring the warmth in the middle, then it goes strange again. The darkest."
  }
 ]
