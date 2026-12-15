@@ -326,6 +326,9 @@ function offAll(im,O){if(!O)return im;const o=withOff(im,O,0);o.ax=im.ax;o.fo=im
     return{im:a,ax:p.ax+dx,tip:sh(p.tip),head:sh(p.head),legs:p.legs.map((l,j)=>withOff(l,O,[0,1,3][j]))}})});
   return o}
 function mkRags(id,wid,lk,off,ol){
+  // Nobody said what's in the off hand: it's empty, as on a brand-new character (SH1). The base drawings still have the old
+  // painted-on shield, dagger or quiver, which the class-pick screen used to show.
+  if(off===undefined){off=offKey(id,'',false);if(ol===undefined)ol=''}
   // v0.68: the hand-drawn 15x18 look when there is one (all 14 classes); the 20x24 shrink below stays as a fallback.
   // Nov 27 (character lane): the approved draft 2 body with attack poses, built by tools/player_frames.py.
   // Owner (Nov 28): with no weapon, the empty-hand frames (e: arm hanging at the side, fists on strikes) replace the cut ones.

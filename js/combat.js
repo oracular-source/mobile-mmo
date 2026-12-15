@@ -554,6 +554,9 @@ function lootPillar(x,y,ids){const best=ids.map(id=>ITEMS[id]).filter(it=>it&&PI
 // Wizard's Orb auto-disenchant (owner, Nov 29): gear at or under the chosen rarity breaks into dust as it's picked up.
 // Never pinks, never a kind you've starred, never during a sim. Worn and enchanted items never come through here.
 const autoBreaks=id=>{const it=ITEMS[id],need=LOOT.autoRar[it.rar];return !!(it.slot&&need&&wiz.orb&&wiz.auto>=need&&!wiz.keep[id]&&!simState.busy)};
+// Settings, Pick up (owner, Dec 13): leave junk, or junk and white gear, on the ground. Never anything better, never a kind
+// you've starred, never during a sim. The orb's auto-disenchant comes first, so whites it would turn to dust still do.
+const leftBehind=id=>{const r=ITEMS[id].rar,v=settings.pickUp;return !simState.busy&&!wiz.keep[id]&&(r==='junk'&&(v==='nojunk'||v==='nowhite')||r==='common'&&!!ITEMS[id].slot&&v==='nowhite')};
 // keep: a pick the player made on purpose (Brother Malrec's chest) is never auto-broken.
 // strict: buying (and the wizard's gift) refuses when bags are full; everything else (loot, picks, chests) waits in inv.over.
 let newLoot=false;
@@ -564,6 +567,7 @@ function giveItem(id,n,k,lv,keep,strict){
     if((it.rar==='named'||it.rar==='rare')&&!lootMem.got[id]){lootMem.got[id]=1;saveLoot();log('Journal: '+it.name+' added to your collection.','#ff9de2')}
     const d=dustFor({id:id})*n;inv.dust+=d;
     log('Your orb breaks the '+it.name+' into '+d+' dust.',RAR.orb,'loot');floatText(player.x,player.y-30-(k||0)*8,'+'+d+' dust',RAR.orb);return true}
+  if(!keep&&!strict&&leftBehind(id)){log('You leave the '+it.name+'.','#8d8a83','loot');return true}
   let i=it.stack?inv.bags.findIndex(b=>b&&b.id===id):-1;
   if(i>=0)inv.bags[i].n+=n;
   else{i=inv.bags.indexOf(null);if(i<0){sfx('nope');

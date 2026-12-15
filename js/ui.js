@@ -415,6 +415,7 @@ function renderSettings(){
     '<p class="hint">'+NEXT_TGT_HINT[settings.nextTgt]+'</p>'+
     seg('Auto on rooted mobs','autoRoot',[['true','Hit them'],['false','Wait']])+ // owner (Nov 29): a hit can break a root (1 in 4), so players pick; sleeping mobs always wait
     seg('Mez','mezPick',[['target','My target'],['near','Nearest add']])+ // owner (Dec 6): Mesmerize/Lullaby on your target by default; Nearest add sends it to the closest extra coming at you
+    seg('Pick up','pickUp',[['all','Everything'],['nojunk','No junk'],['nowhite','No junk or whites']])+
     grp('Sound')+
     // Separate sliders (owner, Nov 30: a real slider; Desk Z1: one per kind, so a player can keep only monster sounds on, as he
     // does in RuneScape). Other players got their own (Dec 13 23:44); music joins when it exists.

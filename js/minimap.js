@@ -178,7 +178,9 @@ function mmIcon(g,cx,cy,name,u,rot,col){ // col: optional colour (markers bring 
    the edge) and on the full map. Empty for now: quests will fill it later. Not saved: quests will rebuild it. */
 const mapMarks=[];
 // Markers in one area, shaped like pins so the same drawing and tap code handles them.
-const mmMarksIn=id=>mapMarks.filter(m=>m.area===id).map(m=>({x:m.x,y:m.y,name:m.label||'Marker',col:m.col,mark:true,found:true})).concat(jumpSoulPins(id)); // + other players' souls (js/net.js)
+const mmMarksIn=id=>mapMarks.filter(m=>m.area===id).map(m=>({x:m.x,y:m.y,name:m.label||'Marker',col:m.col,mark:true,found:true})).concat(jumpSoulPins(id),mySoulPins(id)); // + other players' souls (js/net.js), then your own on top
+// Your own souls (owner's UI picks, Dec 13): where you fell, so you can walk back for the XP. Off the minimap's edge, an arrow points there.
+const mySoulPins=id=>soul.list.filter(s=>s.z===id).map(s=>({x:Math.floor(s.x/T),y:Math.floor(s.y/T),name:'Your soul',soul:true,mine:true,mark:true,found:true,col:'#f2fbff'}))
 // Which way an exit points: toward the nearest edge of the area (exits sit on or near an edge).
 function mmExitRot(Z,p){const d=[Z.w-1-p.x,Z.h-1-p.y,p.x,p.y];return d.indexOf(Math.min(...d))}
 const mmEl=$('mm'),mmg=mmEl.getContext('2d');
@@ -309,7 +311,7 @@ function renderMapScreen(){
   $('mapzl').textContent=MAPZ.toFixed(1)+'x';
   const leg=$('maplegend');
   if(!mapSel){mapHTML(leg,'<div class="mtip">'+(here?'':'You are not in this area. Tap Here to go back. ')+(pins.length?'Tap a pin to see what it is. '+pins.filter(p=>p.found).length+' found.':'No places found yet. Walk around to fill in the map.')+'</div>');return}
-  const p=mapSel,ic=mmIconOf(p);let sub=MM_WHAT[ic];
+  const p=mapSel,ic=mmIconOf(p);let sub=p.mine?'Walk here to take your XP back':MM_WHAT[ic];
   if(here){const dx=p.x+.5-player.x/T,dy=p.y+.5-player.y/T,dist=Math.round(Math.hypot(dx,dy));
     const dir=['east','south-east','south','south-west','west','north-west','north','north-east'][(Math.round(Math.atan2(dy,dx)/(Math.PI/4))+8)%8];
     sub+=' · '+(dist<2?'right here':dist+' tiles '+dir)}else sub+=' · '+(ic==='exit'?MM_WAY[mmExitRot(Z,p)]+' side of ':'in ')+Z.name;

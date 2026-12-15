@@ -4,6 +4,10 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 15',items:[
+    'Your soul shows on the minimap and the map after you die, so you can find your way back to it.',
+    'New choice under Menu, Settings, More settings: pick up everything, leave junk, or leave junk and white gear. Anything better, and anything you have starred, is always picked up.',
+    'The map, the start screen and the small pop-ups have the new look.',
+    'Picking a class: the picture shows what you really start with, with no shield, dagger or quiver you do not have yet.',
     'Your gear and bags are one full window now: your character in the middle, what you wear around it, and your bags right below. Tap your portrait to open it.',
     'Sword button: the choices that are on are highlighted inside, and the gold dot on the button is gone.',
     'The crossroads and Wolfwood join up for real: you can see the next area coming, and walking across no longer changes the trees, the road or the light around you.',

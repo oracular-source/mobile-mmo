@@ -91,3 +91,19 @@ body:not(.mouse) #menuUI .hk{display:none} /* keys only with a mouse */
 #menuUI #groupbox .go{margin-top:8px}
 #menuUI #groupbox input{background:var(--well);border-color:var(--iron);border-radius:2px}
 #menuUI #groupbox .netcode,#menuUI #groupbox .netadv summary{color:var(--ink)}
+
+/* The map, the start screen and the small panels (death, chest pick, yes or no, loot banner) in the same iron look (UI2 3). */
+:is(#mapUI,#intro)>.card,#deathUI,#pickUI,#promptUI,#banner{font-family:system-ui,-apple-system,Roboto,'Segoe UI',sans-serif;color:#e8e4da;background:rgba(17,17,21,.96);border:2px solid #45454c;border-radius:3px;text-shadow:none;box-shadow:inset 0 0 0 1px #24242a,0 4px 18px rgba(0,0,0,.6)}
+:is(#mapUI,#intro)>.card.hurt{border-color:#e24b4a;box-shadow:0 0 0 2px #e24b4a}
+:is(#mapUI,#intro) :is(h1,h2,b),#promptUI #ptitle{font-weight:400;letter-spacing:0;text-shadow:none;color:#e8e4da}
+:is(#mapUI,#intro) h2{font-size:13px;color:#a19d93}#mapUI h1{font-size:17px}
+#mapUI .mhead,#intro h1{border-bottom:1px solid #33333a}
+#mapUI .mhead{align-items:center;margin-bottom:8px;padding-bottom:4px}#mapUI .mhead h1{padding:0}#mapUI .mhead .mx{width:44px;height:44px;font-size:16px;margin:0}#mapUI .mhead .mback.out{margin:0 8px 0 0}
+:is(#mapUI,#intro,#deathUI,#pickUI,#promptUI) button{font-family:inherit;font-weight:400;letter-spacing:0;color:#e8e4da;background:#1b1b20;border:1px solid #45454c;border-radius:2px;text-shadow:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+:is(#mapUI,#intro,#deathUI,#pickUI,#promptUI) button:active{background:#2a2a31}
+#mapUI .maplayers button{color:#a19d93;font-size:13px}#mapUI .maplayers button.on{background:#303037;border-color:#a8a296;color:#fff}#mapUI .maplayers button.mhere:not(.on){color:#e8e4da;border-color:#6a665c}
+#mapbox{border-color:#33333a}#mapUI #maplegend .msel{background:#1b1b20;border-color:#45454c;border-radius:2px}#mapUI #maplegend .mselsub,#mapUI #maplegend .mtip,#mapUI .mpct{color:#a19d93}
+#promptUI .prow button{height:44px;font-size:14px}#promptUI .prow #pyes,#deathUI button{background:#3a3a42;border-color:#a8a296;color:#fff}
+#intro #start{background:#3a3a42;border-color:#a8a296;color:#fff;font-size:16px}
+#intro #clspick button.active{border-color:#a8a296;background:#303037}#intro #whatsnew,#intro #clsinfo{background:#1b1b20;border-color:#33333a;border-radius:2px}#intro #whatsnew summary{color:#e8e4da}
+#bantitle,#dtitle,#pktitle{font-weight:400}#dtitle{font-size:16px}
