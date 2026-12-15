@@ -11,7 +11,7 @@ function porDraw(id,im,x,y,n){n=n||POR;const c=$(id),k=x+','+y+','+n;if(c._im===
 function setText(id,s){const e=$(id);if(e.textContent!==s)e.textContent=s}
 // Your portrait wears your armour but leaves out the weapon and shield, which would cover the face.
 function myFace(){if(dev.skin||dev.old)return playerImg();const lk=gearLk(inv.equip),k='face_'+CLS+'|'+lk.chest+lk.head+lk.legs;
-  return IMG[k]||(IMG[k]=mkRags(CLS,'',lk,'','')||IMG.druid)}
+  return IMG[k]||(IMG[k]=mkRags(CLS,'',lk,offKey(CLS,'',false),'')||IMG.druid)}
 function myFrame(){const im=myFace();
   // The body is always in the middle of its picture, 18 tall from the feet up.
   const b=CLASS_PORTRAITS[CLS]||[0,1,POR];porDraw('ppor',im,((im.w-POR)>>1)+b[0],Math.max(0,im.h-18)+b[1],b[2]);
