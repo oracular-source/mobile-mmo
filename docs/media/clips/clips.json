@@ -1,5 +1,74 @@
 [
  {
+  "version": "v0.585",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.585-skel-ingame.mp4",
+  "title": "DRAFT: the crypt skeleton turns to face you",
+  "note": "The real game, lit up so you can see. He swings at you from all four sides, then follows you around. You jump from side to side on purpose. Not in your game yet.",
+  "ask": [
+   "Happy with him? Then the rest of the undead get the same: the shambling corpse, the Skeleton King and the Weeping Bride."
+  ]
+ },
+ {
+  "version": "v0.585",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.585-skel-walk.gif",
+  "title": "DRAFT: walking, all eight ways",
+  "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Bottom right is the picture you approved, unchanged when he stands.",
+  "ask": [
+   "He holds his sword in his left hand, as in today's picture. Keep him left-handed, or right-handed like the players?"
+  ]
+ },
+ {
+  "version": "v0.585",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.585-skel-swing.gif",
+  "title": "DRAFT: the swing, four ways",
+  "note": "Once at game speed, then once with the strike slowed down. Top row: away from you, then right. Bottom row: left, then toward you.",
+  "ask": [
+   "Does the swing away from you (top left) read as a hit?"
+  ]
+ },
+ {
+  "version": "v0.585",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "1 for 1 borders",
+  "file": "v0.585-graveyard-in.mp4",
+  "title": "LIVE: crossroads into the graveyard, 1 for 1",
+  "note": "The fence, torches and graves are there ahead of you, and nothing moves as you cross. Monsters are kept calm for the film.",
+  "ask": [
+   "Does this one feel like one place too?"
+  ]
+ },
+ {
+  "version": "v0.585",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "1 for 1 borders",
+  "file": "v0.585-graveyard-back.mp4",
+  "title": "LIVE: and back to the crossroads",
+  "note": "The road, the trees and the lantern are in view before you cross. You can also wade over along the creek."
+ },
+ {
+  "version": "v0.585",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "The bell tower",
+  "file": "v0.585-bell-toll.mp4",
+  "title": "LIVE: the bell swings when it tolls",
+  "note": "Play it with your sound on. It winds up, strikes at the end of each swing, then settles. In the game it tolls about once a minute; the wait is cut short here.",
+  "ask": [
+   "Big enough a swing, or wilder?"
+  ]
+ },
+ {
   "version": "v0.582",
   "date": "2026-12-15",
   "tag": "Character: 8 directions, robes",
@@ -297,7 +366,8 @@
   "note": "They are in their real spots, with no names and nothing to tap, and they are the very same wolves once you are over. Filmed at the crossroads.",
   "ask": [
    "Is it clear enough that you cannot fight them until you cross?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.578",
@@ -318,7 +388,8 @@
   "note": "The road, trees and lantern stay put as you cross, and the wolves show from the chapel side.",
   "ask": [
    "Does it feel like one place, like the crossroads one?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.578",
@@ -352,7 +423,8 @@
   "note": "A new quest, then turning both parts in: he says how it went and what is next. From the orb, away from town, the same words come as a voice from afar.",
   "ask": [
    "The \"Hear the wizard again\" button repeats the quest story. Keep it?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.578",

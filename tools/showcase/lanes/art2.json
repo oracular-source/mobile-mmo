@@ -3,6 +3,154 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.585",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.585-skel-ingame.mp4",
+   "title": "DRAFT: the crypt skeleton turns to face you",
+   "note": "The real game, lit up so you can see. He swings at you from all four sides, then follows you around. You jump from side to side on purpose. Not in your game yet.",
+   "ask": [
+    "Happy with him? Then the rest of the undead get the same: the shambling corpse, the Skeleton King and the Weeping Bride."
+   ]
+  },
+  {
+   "version": "v0.585",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.585-skel-walk.gif",
+   "title": "DRAFT: walking, all eight ways",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Bottom right is the picture you approved, unchanged when he stands.",
+   "ask": [
+    "He holds his sword in his left hand, as in today's picture. Keep him left-handed, or right-handed like the players?"
+   ]
+  },
+  {
+   "version": "v0.585",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.585-skel-swing.gif",
+   "title": "DRAFT: the swing, four ways",
+   "note": "Once at game speed, then once with the strike slowed down. Top row: away from you, then right. Bottom row: left, then toward you.",
+   "ask": [
+    "Does the swing away from you (top left) read as a hit?"
+   ]
+  },
+  {
+   "version": "v0.585",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "1 for 1 borders",
+   "file": "v0.585-graveyard-in.mp4",
+   "title": "LIVE: crossroads into the graveyard, 1 for 1",
+   "note": "The fence, torches and graves are there ahead of you, and nothing moves as you cross. Monsters are kept calm for the film.",
+   "ask": [
+    "Does this one feel like one place too?"
+   ]
+  },
+  {
+   "version": "v0.585",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "1 for 1 borders",
+   "file": "v0.585-graveyard-back.mp4",
+   "title": "LIVE: and back to the crossroads",
+   "note": "The road, the trees and the lantern are in view before you cross. You can also wade over along the creek."
+  },
+  {
+   "version": "v0.585",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "The bell tower",
+   "file": "v0.585-bell-toll.mp4",
+   "title": "LIVE: the bell swings when it tolls",
+   "note": "Play it with your sound on. It winds up, strikes at the end of each swing, then settles. In the game it tolls about once a minute; the wait is cut short here.",
+   "ask": [
+    "Big enough a swing, or wilder?"
+   ]
+  },
+  {
+   "version": "v0.578",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "1 for 1 borders",
+   "file": "v0.578-border-mobs.gif",
+   "title": "LIVE: you see the wolves before you cross",
+   "note": "They are in their real spots, with no names and nothing to tap, and they are the very same wolves once you are over. Filmed at the crossroads.",
+   "ask": [
+    "Is it clear enough that you cannot fight them until you cross?"
+   ],
+   "answered": true
+  },
+  {
+   "version": "v0.578",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "1 for 1 borders",
+   "file": "v0.578-border-mobs-chase.gif",
+   "title": "LIVE: a wolf chases you out",
+   "note": "You cross back and it turns round and walks home to its pack. Before, it vanished."
+  },
+  {
+   "version": "v0.578",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "1 for 1 borders",
+   "file": "v0.578-chapel-border.mp4",
+   "title": "LIVE: Wolfwood into the chapel and back, 1 for 1",
+   "note": "The road, trees and lantern stay put as you cross, and the wolves show from the chapel side.",
+   "ask": [
+    "Does it feel like one place, like the crossroads one?"
+   ],
+   "answered": true
+  },
+  {
+   "version": "v0.578",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Town windows",
+   "file": "v0.578-mount-button.png",
+   "title": "LIVE: the Mount button, placeholder",
+   "note": "Slim, under the sword and Menu, only once you own a horse. Left: on foot. Middle: riding, with a light edge. Right: phone held sideways."
+  },
+  {
+   "version": "v0.578",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Town windows",
+   "file": "v0.578-stable-window.gif",
+   "title": "LIVE: the stable master, one voice",
+   "note": "He only talks in the panel. His window keeps the price, what you have and what is missing. Second half: Malrec is dead and you buy the horse.",
+   "ask": [
+    "Does his window match the rest now?"
+   ],
+   "answered": true
+  },
+  {
+   "version": "v0.578",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Town windows",
+   "file": "v0.578-wizard-window.gif",
+   "title": "LIVE: the wizard, the same way",
+   "note": "A new quest, then turning both parts in: he says how it went and what is next. From the orb, away from town, the same words come as a voice from afar.",
+   "ask": [
+    "The \"Hear the wizard again\" button repeats the quest story. Keep it?"
+   ],
+   "answered": true
+  },
+  {
+   "version": "v0.578",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "The wizard's walk",
+   "file": "v0.578-wizwalk-views.gif",
+   "title": "His old walk is back",
+   "note": "Feet and limp exactly as they were before the change."
+  },
+  {
    "version": "v0.570",
    "date": "2026-12-15",
    "lane": "art2",
@@ -13,7 +161,8 @@
    "ask": [
     "Is this what you meant? Then Wolfwood to the chapel is next.",
     "Wolves still appear about 5 steps ahead the moment you cross. Should you see them before you get there?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.570",
@@ -34,7 +183,8 @@
    "note": "The smith only talks; the gem cutter and the wizard also open their window with the same tap. Filmed just before the new bags and menus went in; the panel now sits on top of those too.",
    "ask": [
     "The stable master talks in the panel and also has a quote inside his window. Take out the quote in the window?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.570",
@@ -55,7 +205,8 @@
    "note": "The glade by the hunter's camp in Wolfwood. Filmed brighter than the game; time away shortened.",
    "ask": [
     "In the real game at night: should deer and rabbits be a touch lighter?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.570",
@@ -67,7 +218,8 @@
    "note": "Toward us, then away. Both shoes stay even; the limp is in his body now.",
    "ask": [
     "Is the limp strong enough going up and down the screen?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.570",
@@ -187,116 +339,6 @@
    "file": "v0.559-entrance-back.gif",
    "title": "LIVE: and walking back",
    "note": "Same road, same trees, the other way."
-  },
-  {
-   "version": "v0.543",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Zone 1: small places",
-   "file": "v0.543-croak-sound.mp4",
-   "title": "The ribbit, sound and mouth together",
-   "note": "In the game. Press play with your sound on. Red eyes, three croaks.",
-   "ask": null,
-   "answered": null
-  },
-  {
-   "version": "v0.541",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Zone 1: small places",
-   "file": "v0.540-croak-eyes.gif",
-   "title": "The croak up close, three eye colors",
-   "note": "Left, amber: in the game now. Middle, red. Right, pale blue. The mouth opens on his face in two beats.",
-   "ask": [
-    "Amber, red or pale blue eyes?",
-    "Is the mouth in the right spot now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.537",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Zone 1: small places",
-   "file": "v0.535-lockbox-reward.gif",
-   "title": "The lockbox by the graves, your reward for the two corpses",
-   "note": "In the game. It stays shut until both are down.",
-   "ask": null,
-   "answered": true
-  },
-  {
-   "version": "v0.537",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Zone 1: small places",
-   "file": "v0.535-bank-frog.gif",
-   "title": "Every frog climbs back out now",
-   "note": "In the game, all 20 frogs in Zone 1. The croak is smaller too.",
-   "ask": [
-    "Is the croak small enough now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.537",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Zone 1: small places",
-   "file": "v0.535-gravedigger.gif",
-   "title": "The gravedigger's shovel with a full handle",
-   "note": "In the game. The handle crosses both sides of the shaft.",
-   "ask": null,
-   "answered": true
-  },
-  {
-   "version": "v0.533",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Zone 1: small places",
-   "file": "v0.533-open-grave.gif",
-   "title": "The second corpse climbs out of an open grave",
-   "note": "In the game. Up the path past his shed. The grave looks empty until you come level with it, and you can't target him before he rises.",
-   "ask": [
-    "Does the scare land, or should he wait until you're a step closer?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.533",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Zone 1: small places",
-   "file": "v0.533-gravedigger.gif",
-   "title": "The gravedigger by his shed",
-   "note": "In the game. He leans on his spade, digs, and has two lines when you tap him.",
-   "ask": [
-    "Does he read as a gravedigger at a glance?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.533",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Zone 1: small places",
-   "file": "v0.533-lockbox.gif",
-   "title": "His buried lockbox, behind the shed",
-   "note": "In the game. 30 to 60 copper and a 1 in 4 chance of an Enchant Orb. No gear.",
-   "ask": null,
-   "answered": true
-  },
-  {
-   "version": "v0.533",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Zone 1: small places",
-   "file": "v0.533-frog-rock.gif",
-   "title": "The frog's rock in the Marsh pond",
-   "note": "In the game. The frog jumps in when you come close and climbs back out once you back off.",
-   "ask": [
-    "Is the rock the right size, and does the climb back out look natural? If yes, every frog gets it."
-   ],
-   "answered": true
   }
  ]
 }
