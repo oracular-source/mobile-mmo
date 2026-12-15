@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Portraits in the top frames are framed better for every class, monster and boss, and your own shows your face and armour without your weapon in the way.',
     'Top frames: a little bigger and easier to read, with portraits zoomed in on the face.',
     'Monsters only show an orange bar over their head for attacks that can reach you from a distance: spells, throws and a boar\'s charge. Everything else they wind up shows in your target\'s frame.',
     'Crypt: the Skeleton King crumbles with a proper crash of bones now, and you hear his sword and then his crown hit the floor.',

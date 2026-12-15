@@ -1665,3 +1665,19 @@ HR1. **Horse love pass (eventually):** janky bowed legs, a stray lump on the bod
 - v0.519 Art 2: flames hide behind you when you stand in front (FL1), horses snort and toss their heads (HS1), stable master sells the horse (SB1); 3 helpers
 - v0.517 Sound: fish sound as they leap out, not only landing; spells quieter and evened; Bellringer's Toll takes on the Sound showcase (S17)
 - Art 1 Dec 14: P8 armed round 6: east sword in the near hand, lowered (draft)
+
+- **v0.525** **The Bellringer's bell** (Sound chat, S17, owner picked B): a cracked bell on his Toll; spells and the wading splash a little softer.
+- **v0.517** **Fish leap, quieter spells** (Sound chat, S17/S17b, owner): a splash as fish leap out, not only the landing; spells about a third quieter and evened; Bellringer's Toll takes on the Sound showcase.
+- **v0.482** **Hitboxes that match what you see** (Code chat, HB1, 2 helpers): 4 px collision grid; trunks, feet of posts and stones, rails, curved cave walls/pool/sinkhole, colonnade solid, tower/orb/hearth lined up. New baseline.
+- v0.531 Art 2: rare spawns lit the way they were, without the glowing shadow; rim removed (RS1)
+- v0.530 Art 2: closed edges in every outdoor area, following the geography pass; dark rock past the rat tunnel; rares glow without lighting the ground (ED1, RS1)
+- v0.529 Code: all Zone 1 water is wadeable (rat tunnel pool, chapel herb pond) (GY1b, owner)
+- v0.528 Art 1: the armed Warrior faces 8 directions, for you and teammates; main swing draft (P8)
+- v0.527 Code: whatever you walk behind covers you, in every area; posts never fade; the map opens on release (HB3, MAP1 step 0)
+- v0.526 Art 2: pilot of closed area edges in the Ruined Chapel (ED1), no glowing circle under rare spawns (RS1)
+- v0.525 Sound: the Bellringer's Toll has its cracked bell; spells and the wading splash a little softer (S17)
+- v0.522 Art 2: horses' head toss without the breath puff (owner); all 69 Zone 1 flames checked hidden behind you
+- v0.521 Code: summoned bosses show for everyone, spell bars fill in order, graveyard wading, loose coffin lids walk-over, draw-order pilot in Town 1 (EL1, HB2b, GY1, HB3 pilot)
+- v0.519 Art 2: flames hide behind you when you stand in front (FL1), horses snort and toss their heads (HS1), stable master sells the horse (SB1); 3 helpers
+- v0.517 Sound: fish sound as they leap out, not only landing; spells quieter and evened; Bellringer's Toll takes on the Sound showcase (S17)
+- Art 1 Dec 14: P8 armed round 6: east sword in the near hand, lowered (draft)

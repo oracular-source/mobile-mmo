@@ -1,16 +1,20 @@
 // The two top frames (UI1, Grave-iron look, owner Dec 14): portraits, badge, cast bar, effect icons and the quest line.
 // js/render.js ui() fills the bars; everything here only draws, it changes no game rules.
 'use strict';
-const POR=12; // game pixels across a portrait, shown at 3x
+const POR=12; // game pixels across a close portrait, shown at 3x (a wider one is 18 at 2x: js/data/portraits.js)
 // The standing picture a monster's portrait is cut from: its 8-direction side stand if it has one, else its own picture.
 function porImg(m){const D=DIR_IMG[m.def.img];return D&&D.v.e?D.v.e.stand:IMG[m.def.img]}
 function porBox(img,im){const P=PORTRAITS[img];if(P)return P;
   return im.w>im.h*1.15?[im.w-POR,im.h<POR?-Math.floor((POR-im.h)/2):0]:[Math.round((im.w-POR)/2),0]}
-function porDraw(id,im,x,y){const c=$(id);if(c._im===im)return;c._im=im;const g=c.getContext('2d');g.clearRect(0,0,POR,POR);if(im)g.drawImage(im.c,-x,-y)}
+function porDraw(id,im,x,y,n){n=n||POR;const c=$(id),k=x+','+y+','+n;if(c._im===im&&c._k===k)return;c._im=im;c._k=k;
+  c.width=c.height=n;if(im)c.getContext('2d').drawImage(im.c,-x,-y)} // setting the size also clears it
 function setText(id,s){const e=$(id);if(e.textContent!==s)e.textContent=s}
-function myFrame(){const im=playerImg();
-  // Your head: the body is always in the middle of its picture, whatever you hold; row 1 is the top of the hair.
-  porDraw('ppor',im,(im.w-POR)>>1,Math.max(0,im.h-18)+1);
+// Your portrait wears your armour but leaves out the weapon and shield, which would cover the face.
+function myFace(){if(dev.skin||dev.old)return playerImg();const lk=gearLk(inv.equip),k='face_'+CLS+'|'+lk.chest+lk.head+lk.legs;
+  return IMG[k]||(IMG[k]=mkRags(CLS,'',lk,'','')||IMG.druid)}
+function myFrame(){const im=myFace();
+  // The body is always in the middle of its picture, 18 tall from the feet up.
+  const b=CLASS_PORTRAITS[CLS]||[0,1,POR];porDraw('ppor',im,((im.w-POR)>>1)+b[0],Math.max(0,im.h-18)+b[1],b[2]);
   setText('pcls',(settings.netName||'').trim()||C.name);
   const d=newLoot?'block':'none';if($('pbag').style.display!==d)$('pbag').style.display=d;
   const m=maxMP(player.lvl)?'':'none';if($('pmpp').style.display!==m){$('pmpp').style.display=m;$('pmp').parentNode.style.display=m}}
@@ -27,7 +31,7 @@ const castOf=m=>m.casting&&m.casting.dur?m.casting:m.wind>0?{name:'Charge',t:CHA
 // A heal doesn't; it still fills the bar in the target frame. (A guest's copy has no heal flag, so its name is checked too.)
 const castFar=m=>{const c=castOf(m);return c&&!c.heal&&!(m.def.heal&&m.def.heal.name===c.name)?c:null};
 function foeFrame(t){const d=t.def,im=porImg(t);
-  if(im){const b=porBox(d.img,im);porDraw('tpor',im,b[0],b[1])}
+  if(im){const b=porBox(d.img,im);porDraw('tpor',im,b[0],b[1],b[2])}
   const k=isBoss(d)?'skull':d.named||d.rare?'star':'',c=$('tbadge');
   if(c.dataset.k!==k){c.dataset.k=k;c.style.display=k?'block':'none';const g=c.getContext('2d');g.clearRect(0,0,9,9);
     if(k)BADGES[k].forEach((r,y)=>{for(let x=0;x<9;x++){if(r[x]==='.')continue;g.fillStyle=r[x]==='k'?'#0b0a0f':r[x]==='w'?'#f4f1e8':'#d8433e';g.fillRect(x,y,1,1)}})}
