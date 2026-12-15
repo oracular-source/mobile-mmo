@@ -81,7 +81,7 @@ def check(m, tiles, objs):
         if k == 'obj':
             kind, x, y = t[1], int(t[2]), int(t[3])
             if kind not in objs: E.append(f'unknown object {kind}'); continue
-            o = dict(objs[kind], kind=kind, x=x, y=y)
+            o = dict(objs[kind], kind=kind, x=x, y=y, against='against' in t[4:])  # against: set right beside a building on purpose (owner, e.g. the wizard's own orb)
             placed.append(o)
         elif k == 'spawn': markers.append(dict(k=k, type=t[1], lv=lv_range(t[2]), x=int(t[3]), y=int(t[4]), aloof='aloof' in t[5:]))  # aloof: seen but out of reach on purpose (v0.126)
         elif k == 'named': markers.append(dict(k=k, type=t[1], lv=lv_range(t[2]), x=int(t[3]), y=int(t[4]), extra=t[5:]))
@@ -146,7 +146,7 @@ def check(m, tiles, objs):
         for yy in range(o['y'] - c, o['y'] + o['h'] + c):
             for xx in range(o['x'] - c, o['x'] + o['w'] + c):
                 if not inb(xx, yy) or (xx, yy) in foot and foot[(xx, yy)] == i: continue
-                if (xx, yy) in foot and placed[foot[(xx, yy)]]['blocks']:
+                if (xx, yy) in foot and placed[foot[(xx, yy)]]['blocks'] and not placed[foot[(xx, yy)]].get('against'):
                     E.append(f'{name}: {placed[foot[(xx,yy)]]["kind"]} too close at {xx},{yy} (keep {c} tile clear)'); continue
                 tg = T(xx, yy)['tags']
                 if c and not T(xx, yy)['walk'] and 'rubble' not in tg:

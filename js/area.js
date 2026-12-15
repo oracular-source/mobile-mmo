@@ -69,6 +69,7 @@ function* buildAreaGen(id){
       // 'half' (love pass, v0.103): drawn half a tile to the right, to sit on a room's middle line when its width doesn't
       // match (the Skeleton King's throne, the ossuary shrine). It still blocks its own tiles.
       if(o.opt==='half'||p[5]==='half'){o.ox=8;if(o.opt==='half')o.opt=''}
+      if(o.opt==='against')o.opt=''; // 'against': placed right beside a building on purpose (only the map checker reads it)
       A.objs.push(o)}
     const opt=n=>(p.find(s=>s.indexOf(n+'=')===0)||'').slice(n.length+1); // name=value extras on a line
     if(k==='spawn'||k==='named'){const lv=p[2].split('-').map(Number),sp={type:AREA_MOBS[p[1]]||'dead',x:px(+p[3]),y:py(+p[4]),timer:0,mob:null,group:null,lv:[lv[0],lv[lv.length-1]]};A.spawns.push(sp);

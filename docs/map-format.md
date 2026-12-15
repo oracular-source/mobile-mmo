@@ -17,6 +17,7 @@ MAPS.graveyard = {
   ],
   things: `
 obj bell_tower 22 7            # an object from OBJECTS, top-left corner at x y
+obj orb_stand 18 15 against    # 'against': set right beside a building on purpose (the checker skips its clear ring)
 spawn corpse 4-5 12 27         # mob type, level or level range, x y
 named skeleton_king 7 31 6 summon=throne key=crown_shard
 rare weeping_bride 33 22

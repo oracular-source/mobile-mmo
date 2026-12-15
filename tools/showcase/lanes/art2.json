@@ -3,6 +3,31 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.500",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Town 1",
+   "file": "v0.500-tb1-townsfolk2.png",
+   "title": "Townsfolk round 2 (your 18:29 notes)",
+   "note": "Gem cutter and his lamp a step up, the lamp now over the stall's corner. The wizard stands by his door and the orb sits right against his tower, so it reads as his.",
+   "ask": [
+    "Spots right now?"
+   ]
+  },
+  {
+   "version": "v0.493",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Town 1",
+   "file": "v0.493-tb1-townsfolk.png",
+   "title": "Townsfolk moved (your 18:16 notes)",
+   "note": "Gem cutter on the left of his stall under the lamp, banker beside his door, wizard and his orb on the grass beside the tower, smith right by his fire.",
+   "ask": [
+    "Do the townsfolk spots feel right now?"
+   ],
+   "answered": true
+  },
+  {
    "version": "v0.488",
    "date": "2026-12-14",
    "lane": "art2",
@@ -314,46 +339,6 @@
    "note": "The skeleton's death played backwards: bones fly up out of the heap, the skull lifts onto them and the body grows up from its feet. Shown at 2x.",
    "ask": [
     "Does the bone heap read before it rises, and does the reassembly read?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.449",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Dungeon 1",
-   "file": "v0.449-cistern-rise.gif",
-   "title": "The cistern ambush: the dead rise from what we already have",
-   "note": "Your call: no lying-down art. The corpses wait under the water (a bubble now and then) and claw up out of it like the Prior's drowned dead; the skeleton waits as a heap of bones with its skull on top and flies back together (its death played backwards). The whole pack comes at once. Placeholder looks; drowned-victim sprites on the backlog.",
-   "ask": [
-    "Does the ambush read: corpses clawing up out of the water, the bone heap flying back together into a skeleton?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.445",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Dungeon 1",
-   "file": "v0.445-cistern.gif",
-   "title": "The cistern: walk in, the face-down dead get up",
-   "note": "New room on floor 2 between the stairs and the bell foundry (your route pick). Shallow pool you can wade (slows you), two pillars, two packs of the Prior's drowned dead, three lying face down at the pool's edge that splash up as you come close. Run (bots): 6.8–11 min, was 5.7–9.6.",
-   "ask": [
-    "Does the cistern feel like it fits between the Prior and the Bellringer (enough to do, not too much)?",
-    "Pool size and pillars OK, or more/less water?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.445",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Dungeon 1",
-   "file": "v0.445-cistern-lying.png",
-   "title": "Face-down dead, close up (first take)",
-   "note": "Lying corpse and skeleton pictures, half in the water. First take. Owner (Dec 14 15:25): cut, too hard to animate well; rise from what we have instead (next clip). Own drowned-victim look on the backlog.",
-   "ask": [
-    "Do the lying bodies read as dead lying face down, or do they look too stiff/flat (like planks)?"
    ],
    "answered": true
   }
