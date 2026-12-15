@@ -189,7 +189,7 @@ def build(D, O):
         mv[k] = {'T': [0.2, 0.08, 0.08], 'arm': 'n', 'v': m}
     sv = {}
     for v in ORDER:
-        fist, f, h = SHEATH[v]; q = {'a': line(RSH[v], fist), 'd': HIP[v][3], 'f': f, 's': [0, 0], 'l': 0, 'hip': HIP[v]}
+        fist, f, h = SHEATH[v]; q = {'a': line(RSH[v], fist), 'd': HIP[v][3], 'f': f, 's': [0, 0], 'l': 0}
         if h: q['h'] = 1
         sv[v] = {'top': T['top'][v], 'b': [q]}
     mv['sheath'] = {'T': [0.1], 'arm': 'n', 'v': sv}
@@ -215,8 +215,8 @@ def build(D, O):
     return out
 
 
-# the sheathed rapier on his left hip while he plays: [x, y, in front, angle of the scabbard]; and the one quick beat that puts
-# it away or pulls it out: his right hand over at that hip, the blade half in (fist, in front, arm hidden behind him)
+# the bare rapier at his left hip while he plays: [x, y, in front, angle] (no scabbard, owner); and the one quick beat that puts
+# it away or pulls it out: his right hand over at that hip (fist, in front, arm hidden behind him)
 HIP = {'s': [11, 12, 1, 117], 'se': [11, 12, 1, 117], 'sw': [10, 12, 1, 117], 'e': [7, 12, 0, 243], 'w': [8, 12, 1, 117], 'n': [3, 12, 1, 243], 'ne': [4, 12, 1, 243], 'nw': [3, 12, 1, 243]}
 SHEATH = {'s': ((7, 10), 1, 0), 'se': ((7, 10), 1, 0), 'sw': ((6, 10), 1, 0), 'e': ((11, 10), 0, 0), 'w': ((4, 10), 1, 0), 'n': ((7, 10), 0, 1), 'ne': ((8, 10), 0, 1), 'nw': ((7, 10), 0, 1)}
 # strumming hand: from its place at the strings' top edge down to the lower edge
