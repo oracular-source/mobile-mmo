@@ -826,6 +826,12 @@ Every live flame and glow (fires, candles, torches, braziers, censers, lamps, th
 - Menu always opens on four big picture buttons plus a slim Group row; a waiting skill choice opens straight onto it. Settings: everyday rows first, then Help and Change class, then More settings.
 - Bags: item pictures (`js/data/item_icons.js`), border colour = rarity, arrow top right = better / worse / same by the game's own gear score for your class, level top left, star bottom left, count or +N bottom right. The card compares only stats that change; Break down sits apart in dark red.
 
+## Two-legged monsters in 8 directions (M8 pilot: the crypt skeleton, draft Dec 15, waiting on the owner)
+- **Recipe (`tools/dir_skel.py`):** the approved picture of a two-legged monster is usually a three-quarter view, so it becomes the down-right view untouched, and its numbers (skull 9 wide, spine on col 7, shoulders row 8, hips row 13, feet row 19) build the rest. Body, legs, sword, arm and shield are separate pieces stacked per direction, so a piece never changes size as he turns.
+- **Hands stay put:** the sword is in the same hand in every direction (the skeleton's left, as in his approved picture): viewer's right from the front, viewer's left from behind. So left-facing views are their own drawings, never a mirror.
+- **What tells the directions apart at game size:** two red eyes = toward you, one eye and a jaw = side, bare skull and a bright spine = away; the shield's painted face from the front, its planks and strap from behind.
+- Walk: 4 beats, one foot always planted on the ground row, the trunk drops 1 px as a foot lands. Swing: wind, smear, hit, recover toward the side, front or back, at the game's own timing (`EATK_T`); the sweep is a solid two-tone crescent that ends at the blade.
+
 ## Joined borders: 1 for 1 (ED1, owner Dec 14 23:23; first one crossroads and Wolfwood, v0.570)
 - **Rule (owner): when you walk into the next area, the picture round you doesn't change.** The same trees, road, ground and light in the same places, before and after; "you meet them in the middle". Every open border gets this; a gate that is one building on both maps already does it.
 - **How (`js/join.js`):** the two maps share one grid with an offset and 3 rows in common. Past the line each map shows the other's finished picture (ground, trees, props, light, flames, townsfolk), so the sides can't disagree. Until the other map is built (a second or two) the old edge woods show.

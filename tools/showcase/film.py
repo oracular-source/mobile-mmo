@@ -262,6 +262,16 @@ SETUP['rabbit']=_fur.replace('%s','rabbit').replace('%d','3')+"P.x=fc.hx+62;P.y=
 SETUP['deer']=_fur.replace('%s','deer').replace('%d','0')+"P.x=fc.hx-56;P.y=fc.hy+78;P.dir=1;fc.hop=9;W.crop=[230,166];W.focus={x:fc.hx+2,y:fc.hy+18};W.acts=[[25,()=>{P.tx=fc.hx-14;P.ty=fc.hy+40}],[150,()=>{P.tx=fc.hx-90;P.ty=fc.hy+80}]];W.n=600;"
 VIEW={'rabbit':(1100,780,1),'deer':(1300,840,1)}  # a wide screen, so the whole dash and the way back fit in one still frame
 AREA['rabbit']='crossroads';AREA['deer']='wolfwood';CLASS['rabbit']=CLASS['deer']='druid'
+# M8 pilot (Art 2, Dec 15): the crypt skeleton in 8 directions, a draft that is not in the game files: its pictures go in by hand here
+# (tools/dir_skel.py export). He fights you on all four sides, then follows you round the crypt's biggest open floor.
+def _skel8():
+  sys.path.insert(0,os.path.join(ROOT,'tools'));import json,dir_skel
+  return ("const D="+json.dumps(dir_skel.export())+",pal=D.pal,v={},b={};Object.keys(D.v).forEach(d=>{v[d]={stand:mk(D.v[d].stand,pal),walk:D.v[d].walk.map(r=>mk(r,pal))}});"
+    "Object.keys(D.b).forEach(d=>{b[d]={};Object.keys(D.b[d]).forEach(s=>{const F=D.b[d][s];b[d][s]={im:mk(F.rows,pal),rows:F.rows,ox:F.ox,by:F.by}})});DIR_IMG.skel={v,b,pal,r:null};"
+    "G.mobs.forEach(o=>o.dead=true);let best=[0,0,0];const Z=curArea();for(let y=80;y<Z.h*16-80;y+=8)for(let x=80;x<Z.w*16-80;x+=8){let r=0;"
+    "while(r<96&&[0,1,2,3,4,5,6,7].every(i=>!blocked(x+Math.cos(i*0.785)*(r+8),y+Math.sin(i*0.785)*(r+8))))r+=8;if(r>best[0])best=[r,x,y]}"
+    "const ax=best[1],ay=best[2];W.room=best;const m=arenaMob('cskel',5,ax,ay),F=[m];"+_d8+"W.focus={get x(){return (m.x+P.x)/2},get y(){return (m.y+P.y)/2-8}};W.crop=[150,130];")
+if 'skel8' in sys.argv:SETUP['skel8']=_skel8();AREA['skel8']='crypt'
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:
