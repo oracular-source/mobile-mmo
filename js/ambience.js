@@ -73,7 +73,7 @@ function ambSources(A,at,skip){if(!A||!at||at==='far'||at==='room'||at.indexOf('
   const key=skip?at+'|'+JSON.stringify(skip):at;if(A.ambSrc[key])return A.ambSrc[key];
   const out=[];
   at.split(' ').forEach(part=>{const [kind,list]=part.split(':'),ks=(list||'').split(',');
-    if(kind==='obj')(A.objs||[]).forEach(o=>{if(ks.indexOf(o.kind)>=0)out.push({x:(o.x+(o.w||1)/2)*ambT(),y:(o.y+(o.h||1)/2)*ambT()})});
+    if(kind==='obj')(A.objs||[]).forEach(o=>{if(ks.indexOf(o.kind)>=0)out.push({x:(o.x+(o.w||1)/2)*ambT(),y:(o.y+(o.h||1)/2)*ambT(),o:o})});
     if(kind==='tile')for(let y=0;y<A.h;y++){const r=A.rows[y];for(let x=0;x<A.w;x++)if(ks.indexOf(r[x])>=0)out.push({x:x*T+ambT()/2,y:y*T+ambT()/2})}});
   const keep=skip?out.filter(p=>!skip.some(b=>{const tx=p.x/ambT(),ty=p.y/ambT();return tx>=b[0]&&tx<=b[2]+1&&ty>=b[1]&&ty<=b[3]+1})):out;
   return A.ambSrc[key]=keep}
@@ -104,20 +104,21 @@ function ambReach(name,o){const t=typeof AMB_TIER!=='undefined'&&AMB_TIER[name];
 function ambRR(a,d){return a?a[0]+(a[1]-a[0])*Math.random():d}
 // Play one spot sound (with its burst) from where it comes from. Live game: from a real source within range of you.
 // Soundboard (no map): from a random spot at a random distance.
-function ambFire(S,A,lx,ly,t,vol){const ctx=actx,bus=ambBus(),RC=ambReach(S.s,S),R=RC.range*ambT();let x,y,far=false;
+function ambFire(S,A,lx,ly,t,vol){const ctx=actx,bus=ambBus(),RC=ambReach(S.s,S),R=RC.range*ambT();let x,y,far=false,from=null;
   if(S.at==='far'){far=true;x=lx+(Math.random()*2-1)*R;y=ly}
   else{const src=ambSources(A,S.at,S.skip);
     const live=A&&S.at.indexOf('mob:')===0?ambMobs(S.at):A&&S.at.indexOf('crit:')===0?ambCrits(S.at):null;
     if(live||src){const near=(live||src).filter(p=>Math.abs(p.x-lx)<R&&Math.abs(p.y-ly)<R&&Math.hypot(p.x-lx,p.y-ly)<R&&(S.offscreen||ambOnScreen(p)));if(!near.length)return;
-      const p=S.nearest?near.reduce((b,q)=>Math.hypot(q.x-lx,q.y-ly)<Math.hypot(b.x-lx,b.y-ly)?q:b):near[Math.floor(Math.random()*near.length)];x=p.x;y=p.y}
+      const p=S.nearest?near.reduce((b,q)=>Math.hypot(q.x-lx,q.y-ly)<Math.hypot(b.x-lx,b.y-ly)?q:b):near[Math.floor(Math.random()*near.length)];x=p.x;y=p.y;from=p.o}
     else{const a=Math.random()*6.283,r=(S.at==='room'?ambRR([2,6]):ambRR([1,R/T*0.8]))*ambT();x=lx+Math.cos(a)*r;y=ly+Math.sin(a)*r}}
   const d=Math.hypot(x-lx,y-ly),k=far?1:ambFall(d,R,RC.ref,RC.roll);if(k<0.01)return;
   // Voice cap (like Unity's/Wwise's voice limits): with many sounds already ringing, skip the quiet far ones first.
   ambVoices=ambVoices.filter(e=>e>ctx.currentTime);if(ambVoices.length>=AMB_DIST.voices&&k<0.5)return;
   if(!far)far=d/R; // placed: muffle and echo grow smoothly with distance
   let kk=k;if(far!==true&&S.at!=='room'&&ambBlocked(x,y,lx,ly)){kk=k*AMB_DIST.wallVol;far=Math.max(far,0.85)} // behind a wall
-  const pan=far===true?(x-lx)/(R*0.6):ambPan(x-lx,d),v=vol*(S.v?ambRR(S.v):ambRR(S.vol,1))*kk,n=S.burst?Math.round(ambRR(S.burst)):1;let tt=t;
-  for(let i=0;i<n;i++){const L=ambPlay(ctx,anoise,arev,bus,S.s,tt,v,pan,far,ambRR(S.pitch,1));ambVoices.push(tt+(L||0.5));tt+=ambRR(S.burstGap,0.3)}}
+  const pan=far===true?(x-lx)/(R*0.6):ambPan(x-lx,d),v=vol*(S.v?ambRR(S.v):ambRR(S.vol,1))*kk,n=S.burst?Math.round(ambRR(S.burst)):1,at=[];let tt=t;
+  for(let i=0;i<n;i++){at.push(tt);const L=ambPlay(ctx,anoise,arev,bus,S.s,tt,v,pan,far,ambRR(S.pitch,1));ambVoices.push(tt+(L||0.5));tt+=ambRR(S.burstGap,0.3)}
+  if(S.lead&&from&&from.kind==='bell_tower')bellToll(from,at,ctx.currentTime)} // the bell you hear is the bell you see swing (js/area.js)
 // Start an area. key = the map name (AMBIENCE key). In the game this runs from ambTick when you change area; the
 // soundboard calls it with a take.
 function ambStart(key,take){ambStop();const A0=typeof AMBIENCE!=='undefined'&&AMBIENCE[key];if(!A0||!sfxOn())return;audioWake();if(!actx||actx.state!=='running'){ambNow={key:key,wait:1};return}
@@ -139,7 +140,8 @@ function ambStep(lx,ly){const N=ambNow;if(!N||N.wait||!actx)return;const ctx=act
     L.g.gain.setTargetAtTime(Math.max(0.0001,ambFall(bd,R,RC.ref,RC.roll)),now,0.4);if(L.pan)L.pan.pan.setTargetAtTime(Math.max(-0.7,Math.min(0.7,bx/(R*0.8))),now,0.4)});
   const spots=N.A0.spots||[];spots.forEach((S,i)=>{if(S.lively&&!N.Tk.lively)return;const ev=S.every.map(x=>x/N.Tk.rate);
     if(N.next[i]==null)N.next[i]=now+ev[0]*Math.random()+(S.first||0);
-    if(now>=N.next[i]){N.next[i]=now+ambRR(ev);ambFire(S,N.map,lx,ly,now+0.02,N.vol)}})}
+    const at=now+(S.lead||0); // lead: booked this early, so what makes the sound can start moving first; it's heard when it was due
+    if(at>=N.next[i]){N.next[i]=at+ambRR(ev);ambFire(S,N.map,lx,ly,at+0.02,N.vol)}})}
 // Called every game tick from js/update.js: follows the area you're in and where you stand.
 function ambTick(dt){if(!sfxOn()||ambVolume()<=0){if(ambNow&&!ambNow.take)ambStop();return}
   const key=typeof AREA_OF!=='undefined'?AREA_OF[zoneId]:null;

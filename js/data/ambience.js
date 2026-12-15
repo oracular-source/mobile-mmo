@@ -547,7 +547,7 @@ const AMBIENCE={
     {s:'crit_cricket',at:'tile:~',range:7,every:[1.5,4],pitch:[0.95,1.08],vol:[0.5,1],burst:[2,4],burstGap:[0.3,0.45]},
     {s:'amb_gy_lap',at:'tile:~',range:7,every:[2,5],pitch:[0.9,1.1],vol:[0.6,1]},
     {s:'amb_gy_raven',at:'obj:dead_oak tile:t',range:14,every:[20,40],pitch:[0.92,1.06],burst:[1,2],burstGap:[0.5,0.9]},
-    {s:'amb_gy_bell',at:'obj:bell_tower',range:45,offscreen:1,ref:4,roll:0.9,every:[45,80],pitch:[0.98,1.02],first:10,burst:[1,2],burstGap:[3.5,4.5]},
+    {s:'amb_gy_bell',at:'obj:bell_tower',range:45,offscreen:1,ref:4,roll:0.9,every:[45,80],pitch:[0.98,1.02],first:10,burst:[1,2],burstGap:[3.5,4.5],lead:1.4}, // lead: the bell starts to swing this long before it strikes
     MOTHS]},
   // Ruined Chapel: the book pyre crackles; the pond laps; birds in the trees; the fallen bell. Fish make their own splash.
   chapel:{bed:'bed_ch_wind',loops:[{bed:'bed_brazier',at:'obj:book_pyre',range:4},{bed:'bed_pool',at:'tile:~',range:4,vol:0.8}],spots:[

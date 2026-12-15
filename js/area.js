@@ -1999,6 +1999,38 @@ function stableStallsInit(A,o){const X=o.x*T+(o.ox||0),W=o.w*T,wt=(o.y+o.h)*T-30
 function drawStallHeads(A,e){if(!A.stalls)return;const R=(x,y,w,h,c)=>{lx.fillStyle=c;lx.fillRect(x,y,w,h)};lx.globalAlpha=e.a;
   A.stalls.forEach(s=>{if(s.obj!==e.obj||s.toss==null)return;R(s.sx,s.wt+6,18,10,'#160f0a');stallHead(R,s.sx,s.wt,s.coat,s.dir,HORSES[s.coat].toss[tossFrame(s)])});
   lx.globalAlpha=1}
+// The bell tower's bell swings when it tolls (CR1, Dec 15). The tower is one picture (objImg); while the bell moves, the same
+// picture with the bell redrawn tilted takes its place (bellPic, from the depth sort in render.js), so the order, the fade when
+// you're behind it and everything round the bell stay as they are. Still bell = the tower's own picture, untouched.
+// Hand-drawn tilts, 14 x 10 px, the inside of the arch under the beam (the crown always hangs from the beam's middle). Keys are
+// how far it has swung: - left, + right, 3 = the end of a full swing, where it strikes. The raised side shows the dark inside
+// of the lip (u); the clapper (k) hangs straight down, so it peeks out on the low side.
+const BELL_INK={h:AP.bellHi,b:AP.bell,d:'#5a4810',l:'#6e5814',g:'#4f7a5a',c:'#2a2008',u:'#42340f',k:'#5a4810'};
+const BELL_TILT={
+  '-3':['.....hhhd.....','...hhhbbd.....','..hhhbbbd.....','.hhhbbbbd.....','hhhbbbbgd.....','lhbggbbbcd....','ullbbbbbcd....','.uullbbbgd....','...uukklbd....','.....kk.......'],
+  '-2':['.....hhhd.....','....hhbbd.....','...hhbbbd.....','..hhbbbbd.....','.hhbbbbgd.....','.hhggbbbcd....','lhbbbbbbcd....','uulllbbbgd....','...uulllld....','......kk......'],
+  '-1':['.....hhhd.....','....hhbbbd....','...hhbbbbd....','...hhbbbgd....','..hhbbbcbd....','..hhggbbcd....','.lhbbbbbcgd...','.uullllllll...','.........ll...','......kk......'],
+  '1':['.....hhhd.....','....hhbbbd....','....hhbbbbd...','....hhbbbgd...','....hhbbbcbd..','....hhggbbcd..','...hhbbbbbcgl.','...bbbllllluu.','...ll.........','......kk......'],
+  '2':['.....hhhd.....','.....hhbbd....','.....hhbbbd...','.....hhbbbgd..','.....hhbbbcbd.','....hhggbbbcd.','....hhbbbbbcgl','....hhbbbllluu','....bblluu....','......kk......'],
+  '3':['.....hhhd.....','.....hhbbbd...','.....hhbbbbd..','.....hhbbbbgd.','.....hhbbbbcbd','....hhggbbbbcl','....hhbbbbbllu','....hhbbblluu.','....bblkkuu...','.......kk.....']};
+const BELL_HALF=0.7; // seconds for one swing from side to side
+// js/ambience.js calls this as it books the strokes: ts = when each one sounds, now = when the bell starts to move (audio clock).
+// It makes the list of turning points [time, how far]: pulled back, then over to the right for the first stroke. Between two
+// strokes it swings lower (the clapper doesn't reach) and is pulled up again to land its end on the next; then it dies down.
+function bellToll(o,ts,now){const K=[[now,0],[(now+ts[0])/2,-2],[ts[0],3]];let side=1;
+  for(let i=1;i<ts.length;i++){const gap=ts[i]-ts[i-1],n=Math.max(1,Math.round(gap/BELL_HALF));
+    for(let j=1;j<=n;j++){side=-side;K.push([ts[i-1]+gap*j/n,side*(j===n?3:Math.max(2.3*Math.pow(0.8,j-1),2.3-0.6*(n-1-j)))])}}
+  let t=ts[ts.length-1];for(let a=2.3;a>0.5;a*=0.8){side=-side;t+=BELL_HALF;K.push([t,side*a])}
+  K.push([t+BELL_HALF,0]);o.swing=K}
+// Which tilt shows now: slow at each end, fast through the middle.
+function bellTilt(o){const K=o.swing;if(!K||!actx)return 0;const t=actx.currentTime;if(t>=K[K.length-1][0]){o.swing=null;return 0}
+  let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const [t0,a]=K[i],[t1,b]=K[i+1],k=Math.max(0,(t-t0)/(t1-t0));
+  return Math.round(a+(b-a)*(1-Math.cos(Math.PI*k))/2)}
+function bellPic(e){const n=bellTilt(e.obj);if(!n)return e.tree.c;const P=e.tree.bells=e.tree.bells||{};if(P[n])return P[n];
+  const c=document.createElement('canvas'),g=c.getContext('2d'),x0=e.obj.x*T+(e.obj.ox||0)+17-e.tree.px,y0=e.obj.y*T-34+23-e.tree.py,G=BELL_TILT[n]; // the arch's inside, in the picture
+  c.width=e.tree.c.width;c.height=e.tree.c.height;g.drawImage(e.tree.c,0,0);const R=(x,y,col)=>{g.fillStyle=col;g.fillRect(x0+x,y0+y,1,1)},ink=(x,y)=>G[y]&&G[y][x]&&G[y][x]!=='.';
+  for(let y=0;y<10;y++)for(let x=0;x<14;x++)R(x,y,ink(x,y)?BELL_INK[G[y][x]]:ink(x-1,y)||ink(x+1,y)||ink(x,y-1)||ink(x,y+1)?AP.out:'#120f16');
+  return P[n]=c}
 function drawObj(g,R,o){
   const X=o.x*T+(o.ox||0),Y=o.y*T,W=o.w*T,H=o.h*T,k=o.kind;
   const shadow=(x,y,w,h)=>{g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(x,y,w,h)};

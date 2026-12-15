@@ -1419,7 +1419,7 @@ function render(){
     if(e.kind==='chest!'){drawChest(e.ch);return}
     if(e.crSort){drawCrit(e);return}
     if(e.tree){const goal=(player.dead>0?false:behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*0.2;if(Math.abs(goal-e.a)<0.02)e.a=goal;
-      lx.globalAlpha=e.a;lx.drawImage(e.tree.c,e.px,e.py);lx.globalAlpha=1;if(e.obj&&e.obj.kind==='stable')drawStallHeads(curArea(),e);return} // HS1: stall horses mid-toss, live
+      lx.globalAlpha=e.a;lx.drawImage(e.obj&&e.obj.swing?bellPic(e):e.tree.c,e.px,e.py);lx.globalAlpha=1;if(e.obj&&e.obj.kind==='stable')drawStallHeads(curArea(),e);return} // HS1: stall horses mid-toss, live
     // Nudge there and back instead of save()/restore() per sprite (restore was ~8% of the frame); the alpha is reset after.
     const ox=sn(e.x)-Math.round(e.x),oy=sn(e.y)-Math.round(e.y);lx.translate(ox,oy);
     const em=e.emerge?emergeDraw(e):0;if(em===2){drawEnt(e);lx.restore()}else if(em!==1)drawEnt(e); // a rat climbing out of its hole (js/anim.js)
