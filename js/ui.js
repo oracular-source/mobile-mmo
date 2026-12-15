@@ -419,7 +419,7 @@ function renderSettings(){
     grp('Sound')+
     // Separate sliders (owner, Nov 30: a real slider; Desk Z1: one per kind, so a player can keep only monster sounds on, as he
     // does in RuneScape). Other players got their own (Dec 13 23:44); music joins when it exists.
-    vol('All sounds','allVol')+vol('Your sounds (hits, spells, loot)','sfxVol')+vol('Monster sounds','mobVol')+vol('Other players','othVol')+vol('Ambience (water, fire, critters)','ambVol')+vol('Town voices','talkVol')+
+    vol('Your sounds (hits, spells, loot)','sfxVol')+vol('Monster sounds','mobVol')+vol('Other players','othVol')+vol('Ambience (water, fire, critters)','ambVol')+vol('Town voices','talkVol')+
     grp('Display')+
     seg('Minimap','minimap',[['true','On'],['false','Off']])+
     seg('Map pins','pins',[['S','Small'],['M','Medium'],['L','Large']])+
@@ -438,7 +438,7 @@ function renderSettings(){
     // v0.73: copy saved crash reports to send to Claude (js/crash.js).
     '<button class="go" id="crashbtn">Copy crash report'+(crashList().length?' ('+crashList().length+' saved)':' (none)')+'</button>';
   box.innerHTML=
-    seg('Sound','sound',[['true','On'],['false','Mute']])+
+    seg('Sound','sound',[['true','On'],['false','Mute']])+vol('Master volume','allVol')+ // owner, Dec 15: one slider for everything; each kind has its own under More settings
     seg('Zoom (or pinch)','zoom',[[160,'Near'],[999,'Far']])+
     seg('Hand','left',[['false','Right'],['true','Left']])+
     seg('Button size','gridSize',[['S','Small'],['M','Medium'],['L','Large']])+

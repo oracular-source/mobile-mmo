@@ -8,7 +8,7 @@ const CHANGES=[
     'New choice under Menu, Settings, More settings: pick up everything, leave junk, or leave junk and white gear. Anything better, and anything you have starred, is always picked up.',
     'The map, the start screen and the small pop-ups have the new look.',
     'Picking a class: the picture shows what you really start with, with no shield, dagger or quiver you do not have yet.',
-    'Every sound in the game is louder, all by the same amount. Settings, More settings, Sound has two new sliders: All sounds, and Town voices for the townsfolk\'s mumbling.',
+    'Every sound in the game is a little louder, and Settings has a Master volume slider at the top that turns everything up or down together. Town voices have their own slider under More settings.',
     'Your gear and bags are one full window now: your character in the middle, what you wear around it, and your bags right below. Tap your portrait to open it.',
     'Sword button: the choices that are on are highlighted inside, and the gold dot on the button is gone.',
     'The crossroads and Wolfwood join up for real: you can see the next area coming, and walking across no longer changes the trees, the road or the light around you.',

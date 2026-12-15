@@ -11,7 +11,7 @@ function sfxOn(){const s=typeof settings!=='undefined'?settings:null;return !(s&
 // Each kind of sound has its own volume slider (v0.287): 'mob' = monsters (their voices and their hits on you), 'other' = other
 // players, 'talk' = townsfolk's voices (MASTER1), everything else = your sounds.
 function sfxVol(cat){const s=typeof settings!=='undefined'?settings:null,k=cat==='mob'?'mobVol':cat==='other'?'othVol':cat==='talk'?'talkVol':'sfxVol';return (s&&typeof s[k]==='number'?s[k]:70)/100}
-// The All sounds slider (MASTER1): turns the live boost itself, so ambience and every kind move together. 70 (where every
+// The Master volume slider (MASTER1): turns the live boost itself, so ambience and every kind move together. 70 (where every
 // slider starts) = SFX_MASTER exactly; 100 = a bit over it.
 function sfxBoost(){const s=typeof settings!=='undefined'?settings:null;return SFX_MASTER*(s&&typeof s.allVol==='number'?s.allVol:70)/70}
 function sfxBoostSet(){if(aboost)aboost.gain.setTargetAtTime(sfxBoost(),actx.currentTime,0.03)}
