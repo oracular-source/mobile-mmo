@@ -3,6 +3,24 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.564",
+   "date": "2026-12-14",
+   "tag": "Character: 8 directions, light fighters",
+   "lane": "animation",
+   "file": "v0.563-bard-sheath-slow.gif",
+   "title": "LIVE: the Bard sheathes and draws, slowed",
+   "note": "Calm with the lute and the rapier at his hip, draws and lunges, sheathes it to play a song in the fight, draws again, then puts it away once it is quiet. Compass layout, brightened."
+  },
+  {
+   "version": "v0.564",
+   "date": "2026-12-14",
+   "tag": "Character: 8 directions, light fighters",
+   "lane": "animation",
+   "file": "v0.563-bard-sheath.gif",
+   "title": "LIVE: the Bard sheathes and draws, true speed",
+   "note": "Same clip at game speed."
+  },
+  {
    "version": "v0.556",
    "date": "2026-12-14",
    "tag": "Character: 8 directions, light fighters",
@@ -255,68 +273,6 @@
    "file": "v0.545-p8g1-cleric-attack.gif",
    "title": "Cleric: sideways mace swat, true speed",
    "note": "Same clip at game speed."
-  },
-  {
-   "version": "v0.536",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.536-swing-me-cskel-front-slow.gif",
-   "title": "LIVE: his main swing, front four, slowed",
-   "note": "In the game now. Top: west, south-west. Bottom: south, south-east. Steel trail (B) and the follow-through in every direction.",
-   "ask": [
-    "Anything off in a real fight? (west, south-west, south, south-east)"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.536",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.536-swing-me-cskel-back-slow.gif",
-   "title": "LIVE: his main swing, back four, slowed",
-   "note": "Top: north-west, north. Bottom: north-east, east.",
-   "ask": [
-    "Anything off in a real fight? (north-west, north, north-east, east)"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.536",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.536-swing-me-cskel-front.gif",
-   "title": "Front four, true game speed",
-   "note": "Top: west, south-west. Bottom: south, south-east."
-  },
-  {
-   "version": "v0.536",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.536-swing-me-cskel-back.gif",
-   "title": "Back four, true game speed",
-   "note": "Top: north-west, north. Bottom: north-east, east."
-  },
-  {
-   "version": "v0.536",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.536-swing-mate-cskel-front.gif",
-   "title": "What a teammate sees, front four",
-   "note": "Another player's Warrior on your screen, true speed."
-  },
-  {
-   "version": "v0.536",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.536-swing-mate-cskel-back.gif",
-   "title": "What a teammate sees, back four",
-   "note": "Another player's Warrior on your screen, true speed."
   }
  ]
 }

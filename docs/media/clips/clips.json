@@ -1,5 +1,23 @@
 [
  {
+  "version": "v0.564",
+  "date": "2026-12-14",
+  "tag": "Character: 8 directions, light fighters",
+  "lane": "animation",
+  "file": "v0.563-bard-sheath-slow.gif",
+  "title": "LIVE: the Bard sheathes and draws, slowed",
+  "note": "Calm with the lute and the rapier at his hip, draws and lunges, sheathes it to play a song in the fight, draws again, then puts it away once it is quiet. Compass layout, brightened."
+ },
+ {
+  "version": "v0.564",
+  "date": "2026-12-14",
+  "tag": "Character: 8 directions, light fighters",
+  "lane": "animation",
+  "file": "v0.563-bard-sheath.gif",
+  "title": "LIVE: the Bard sheathes and draws, true speed",
+  "note": "Same clip at game speed."
+ },
+ {
   "version": "v0.556",
   "date": "2026-12-14",
   "tag": "Character: 8 directions, light fighters",

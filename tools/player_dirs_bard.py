@@ -187,6 +187,12 @@ def build(D, O):
                 if v == 'w': r = one
                 m[v]['top2'] = HEAD[v] + r[:5]
         mv[k] = {'T': [0.2, 0.08, 0.08], 'arm': 'n', 'v': m}
+    sv = {}
+    for v in ORDER:
+        fist, f, h = SHEATH[v]; q = {'a': line(RSH[v], fist), 'd': HIP[v][3], 'f': f, 's': [0, 0], 'l': 0, 'hip': HIP[v]}
+        if h: q['h'] = 1
+        sv[v] = {'top': T['top'][v], 'b': [q]}
+    mv['sheath'] = {'T': [0.1], 'arm': 'n', 'v': sv}
     g = {v: lute_back(v) for v in ORDER}
     looks = [{'g': g['n'], 'p': dict(o=a, Q=b, t=c)} for a, b, c in WOOD]
     off = {v: ['face' if v == 'n' else 'b_' + v, 7, 9, 1 if v in BACK else 0, 0] for v in ORDER}
@@ -197,7 +203,7 @@ def build(D, O):
         if v in STRUM:
             for x, y, c in STRUM[v]: down[y] = down[y][:x] + c + down[y][x + 1:]
         st[v] = {'top': up, 'b': [{'tp': down, 'l': 0}, {'l': 0}, {'tp': down, 'l': 0}, {'l': 0}]}
-    out['L']['arm'] = {'mv': {'strum': {'T': [0.13, 0.12, 0.13, 0.12], 'v': st}}}
+    out['L']['arm'] = {'hip': HIP, 'mv': {'strum': {'T': [0.13, 0.12, 0.13, 0.12], 'v': st}}}
     out['arm'] = {'V': views(head, {v: TORSO[v]['bare'] for v in ORDER}), 'w': GRIP, 'o': off, 'off': {'looks': looks},
                   'sh': {'b_' + v: [g[v]] * 4 for v in ORDER if v != 'n'}, 'sw': {'T': [0.2, 0.08, 0.12], 'arm': 'n', 'v': sw}, 'mv': mv}
     for V in (out, out['arm']['V'], out['L']):
@@ -209,6 +215,10 @@ def build(D, O):
     return out
 
 
+# the sheathed rapier on his left hip while he plays: [x, y, in front, angle of the scabbard]; and the one quick beat that puts
+# it away or pulls it out: his right hand over at that hip, the blade half in (fist, in front, arm hidden behind him)
+HIP = {'s': [11, 12, 1, 117], 'se': [11, 12, 1, 117], 'sw': [10, 12, 1, 117], 'e': [7, 12, 0, 243], 'w': [8, 12, 1, 117], 'n': [3, 12, 1, 243], 'ne': [4, 12, 1, 243], 'nw': [3, 12, 1, 243]}
+SHEATH = {'s': ((7, 10), 1, 0), 'se': ((7, 10), 1, 0), 'sw': ((6, 10), 1, 0), 'e': ((11, 10), 0, 0), 'w': ((4, 10), 1, 0), 'n': ((7, 10), 0, 1), 'ne': ((8, 10), 0, 1), 'nw': ((7, 10), 0, 1)}
 # strumming hand: from its place at the strings' top edge down to the lower edge
 STRUM = {'se': [(5, 11, 'o'), (5, 12, 'S')], 's': [(5, 11, 'o'), (5, 12, 'S')], 'sw': [(4, 11, 'o'), (4, 12, 'S')],
          'e': [(8, 11, 'o'), (8, 12, 'S'), (7, 12, 's')], 'w': [(6, 11, 'o'), (6, 12, 'S')], 'n': [], 'ne': [], 'nw': []}

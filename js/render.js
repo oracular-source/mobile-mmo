@@ -378,24 +378,32 @@ function p8Face(e,moving){
   else if(!moving&&P8_SIDE[e.p8v]&&e.dir&&P8_SIDE[e.p8v]!==e.dir)e.p8v=P8_SWAP[e.p8v];
   return e.p8v}
 // Who wears what: you (no e), or another player (e, from js/net.js).
-function p8Gear(e){if(!P8_ON||(!e&&(dev.skin||dev.old))||typeof PLAYER_DIRS==='undefined')return null;
+function p8Gear(e,fight){if(!P8_ON||(!e&&(dev.skin||dev.old))||typeof PLAYER_DIRS==='undefined')return null;
   const cls=e?e.cls:CLS,D=PLAYER_DIRS[cls];if(!D)return null;
   const eq=e?{chest:e.ch,head:e.hd,legs:e.lg}:inv.equip,w=e?e.w:eq.weapon,it=w&&ITEMS[w],wid=it&&WEAPON_LOOKS[it.wt]&&it.look&&CLASS_WEAPON[cls]?w:'',
     oid=e?e.oh:eq.offhand,ol=offLook(cls,oid),A=D.arm,o=e||player;
-  // A Bard with a lute plays it while calm (his D.L views, rapier put away) and slings it on his back to fight (offKey).
-  if(D.L&&offKey(cls,oid,time-(o.fightT==null?-99:o.fightT)<4&&!(!e&&player.strumT>time))==='L')return{cls:cls,set:'L',D:D.L,A:D.L.arm||null,wid:'',oid:'',ol:'',lute:ol,lk:gearLk(eq)};
+  // A Bard with a lute plays it while calm (his D.L views, rapier sheathed at his hip) and slings it on his back to fight
+  // (offKey). fight: his fighting set whatever he is doing.
+  if(!fight&&D.L&&offKey(cls,oid,time-(o.fightT==null?-99:o.fightT)<4&&!(!e&&player.strumT>time))==='L')return{cls:cls,set:'L',D:D.L,A:D.L.arm||null,wid:'',oid:'',ol:'',lute:ol,hip:wid,lk:gearLk(eq)};
   return{cls:cls,set:'',D:D,A:A,wid:wid,oid:oid,ol:ol,lk:gearLk(eq)}}
 // The colours of the lute in his hands, by its look (js/data/offhands.js).
 function p8Lute(G){const l=G.lute;return!l?{}:l[0]==='p'?OFFHAND_LUTE_PINK:OFFHAND_LUTE[+l]||OFFHAND_LUTE[1]}
+// The rapier sheathed at his left hip (D.L.arm.hip[view] = [x, y, 1 in front, angle]; owner, Dec 14: "he sheaths it and still
+// has it on him"): its own hilt, and a short leather scabbard with a tip in the hilt's metal. bare 1 = the scabbard alone.
+const P8_SCAB=6;
+function p8Hip(H,cls,wid,bare){const t=ITEMS[wid],T=WEAPON_LOOKS[t.wt],L=T[t.look]||T[Math.min(4,t.look)],hy=L[1],
+    top=L[0].findIndex(r=>/[^.l]/.test(r)),from=Math.max(0,top-P8_SCAB),rows=L[0].slice(from).map((r,y)=>y<top-from?r.replace('l',y?'c':'C'):r),
+    w=weaponPal(cls,wid),pts=p8Turn(t.wt,[rows,hy-from],H[3]);if(!bare)pts.push([0,0,'o']);
+  return{pts:bare?pts.filter(q=>q[2]==='c'||q[2]==='C'):pts,p:Object.assign({},w,{c:'#5a3a24',C:w.y}),x:H[0],y:H[1],f:H[2]}}
 // The off-hand looks of a class: js/data/offhands.js, or its own (arm.off, the Bard's lute on his back).
 function p8Off(cls,A){return OFFHAND_LOOKS[cls]||(A&&A.off)||null}
 function p8Img(view,e){
   const G=p8Gear(e);if(!G||!G.D[view])return null;const{cls,D,A,wid,oid,ol,lk}=G;
   if((wid||oid)&&(!A||(ol&&!p8Off(cls,A))))return null; // a class without its armed views yet: today's picture
-  const k='p8|'+cls+G.set+(G.lute||'')+'|'+view+'|'+lk.chest+lk.head+lk.legs+'|'+wid+'|'+ol;
+  const k='p8|'+cls+G.set+(G.lute||'')+'|'+view+'|'+lk.chest+lk.head+lk.legs+'|'+wid+'|'+ol+'|'+(G.hip||'');
   if(!IMG[k]){const V=(wid?A.V:D)[view],pal=Object.assign({},RAG15_COMMON,PLAYER15[cls].c,p8Lute(G),dressPal(cls,lk)),mid=V.s[0].length>>1,
     // a shield with no sword keeps the empty-handed body (the armed one holds its fist out for the grip)
-    d=r=>{const q=dress(r,cls,lk);return wid||ol?p8Arm(q,pal,view,A,cls,wid,ol):mkH(q,pal,mid)},im=d(V.s);
+    d=r=>{const q=dress(r,cls,lk);return wid||ol||G.hip?p8Arm(q,pal,view,A,cls,wid,ol,G.hip):mkH(q,pal,mid)},im=d(V.s);
     im.steps=[d(V.a),d(V.b)];im.fo=feetX(V.s)-mid;IMG[k]=im}
   return IMG[k]}
 // The armed views (Art 1, owner approved round 7, Dec 14): the sword upright in his right hand and the shield on his left
@@ -414,7 +422,7 @@ function p8Turn(wt,L,deg){const R=tiltRows(L[0],L[1],deg,!!P8_BLADE[wt]),gl=R.ro
 function p8Held(L,deg){const g=(Array.isArray(L.g[0])?L.g[0]:L.g),y=g.findIndex(r=>r.indexOf('H')>=0);
   return p8Turn('sword',[g.map(r=>r.replace(/[oOIi]/g,c=>({o:'\u0001',O:'\u0002',I:'\u0003',i:'\u0004'})[c]).replace('H','o')),y],deg||0).map(t=>[t[0],t[1],({'\u0001':'o','\u0002':'O','\u0003':'I','\u0004':'i'})[t[2]]||t[2]])}
 function p8Hand(L){const r=L.g.find(r=>r.indexOf('H')>=0);return L.p.q||L.p[r[r.indexOf('H')-1]]||L.p.p||L.p.t}
-function p8Arm(rows,pal,view,A,cls,wid,ol){
+function p8Arm(rows,pal,view,A,cls,wid,ol,hip){
   const P=new Map(),key=(x,y)=>(x+64)*256+y+64,INK='#0b0a0f',items=[];
   rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.'&&pal[r[x]])P.set(key(x,y),pal[r[x]])});
   if(wid){const t=ITEMS[wid],T=WEAPON_LOOKS[t.wt],L=T[t.look]||T[Math.min(4,t.look)],g=A.w[view];items.push({pts:p8Turn(t.wt,L,g[3]||0),p:weaponPal(cls,wid),x:g[0],y:g[1],f:g[2],fist:1})}
@@ -424,6 +432,7 @@ function p8Arm(rows,pal,view,A,cls,wid,ol){
     const hx=g[hy].indexOf('H'),p=pink?(A.off?Object.assign({},L.p,OFFHAND_LUTE_PINK):pinkPal(L.p,OFFHAND_PINK[ol.slice(1)]||OFFHAND_PINK.mal)):L.p,q=[];
     g.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')q.push([x-hx,y-hy,r[x]])});
     items.push({pts:q,p:Object.assign({},p,{H:p8Hand({g:L.g,p:p})}),x:s[1],y:s[2]+s[4],f:s[3]})}
+  if(hip&&A.hip)items.push(p8Hip(A.hip[view],cls,hip));
   items.sort((a,b)=>a.f-b.f).forEach(q=>{const pts=new Map(),grip=q.fist?key(q.x,q.y):-1;
     q.pts.forEach(t=>pts.set(key(q.x+t[0],q.y+t[1]),q.p[t[2]]||INK));
     const had=new Set(P.keys());
@@ -441,15 +450,29 @@ function p8Arm(rows,pal,view,A,cls,wid,ol){
 // Where a shot leaves from when the class turns in 8 directions: out from his chest toward the target. Null = the old side spot.
 function p8Muzzle(t){if(!p8Gear(null)||riding())return null;const dx=t.x-player.x,dy=t.y-player.y,n=Math.hypot(dx,dy)||1;return[player.x+dx/n*8,player.y-9+dy/n*7]}
 function p8Dir(dx,dy){return P8_KEYS[((Math.round(Math.atan2(dy,dx)/(Math.PI/4))%8)+8)%8]}
+// One quick motion when a Bard puts his rapier away or pulls it out (arm.mv.sheath: one beat, hand at his hip, the blade half
+// in its scabbard; owner, Dec 14: "one frame very quickly"). Looks only: an attack's own timing runs on underneath, so the
+// hit lands when it always did. o._p8set: the set he was drawn in last; a gap (riding, another area) doesn't count as a change.
+const P8_SHEATH=0.1;
+function p8Sheath(o,e,moving){const D=PLAYER_DIRS[e?e.cls:CLS];if(!D||!D.L)return null;const G=p8Gear(e);if(!G)return null;
+  if(o._p8set!=null&&o._p8set!==G.set&&time-o._p8st<0.5)o._p8sh=time;o._p8set=G.set;o._p8st=time;
+  if(!(time-o._p8sh<P8_SHEATH)||time<o._p8sh)return null;
+  const F=p8Gear(e,1),W=F.wid&&F.A.mv.sheath;if(!W)return null;if(o.pose)p8Aim(o,e);
+  const v=o.p8v||(o.dir<0?'sw':'se'),f=Math.floor((o.walk||0)*6)%4,leg=moving?(f===1?1:f===3?2:0):0,lk=F.lk,
+    k='p8h|'+F.cls+'|'+v+leg+'|'+lk.chest+lk.head+lk.legs+'|'+F.wid+'|'+F.ol,P=IMG[k]||(IMG[k]=p8Swing(F,W,v,0,leg));
+  return{p8:1,im:P.im,ax:P.ax,blade:P.blade,beat:0,tip:o.dir<0?P.headL:P.head,head:o.dir<0?P.headL:P.head}}
+// Which way a move goes: toward its target, picked once, at the wind-up.
+function p8Aim(o,e){const q=o.pose;if(q.v)return;const at=e?q.at:player.target&&!player.target.dead&&[player.target.x,player.target.y];
+  q.v=at&&(at[0]!==o.x||at[1]!==o.y)?p8Dir(at[0]-o.x,at[1]-o.y):o.p8v||(o.dir<0?'sw':'se');o.p8v=q.v}
 // The swing's picture for this moment ({im, ax, head, blade, beat...}, like a pose frame), or null when he isn't swinging.
 // e: another player, or nothing for you.
-function p8Pose(e,moving){const o=e||player,q=o.pose;if(!q||o.cast||o.sit)return null;
+function p8Pose(e,moving){const o=e||player,q=o.pose;if(typeof PLAYER_DIRS==='undefined'||!P8_ON||o.sit)return null;
+  const sh=!o.cast&&p8Sheath(o,e,moving);if(sh)return sh;if(!q||o.cast)return null;
   const G=p8Gear(e),A=G&&G.A,W=A&&(q.k==='main'&&G.wid?A.sw:A.mv&&A.mv[q.k]);if(!W)return null;let t=time-q.t0,i=0;if(t<0)return null;
   while(i<W.T.length&&t>=W.T[i])t-=W.T[i++];if(i>=W.T.length)return null;
-  if(!q.v){const at=e?q.at:player.target&&!player.target.dead&&[player.target.x,player.target.y]; // picked once, at the wind-up
-    q.v=at&&(at[0]!==o.x||at[1]!==o.y)?p8Dir(at[0]-o.x,at[1]-o.y):o.p8v||(o.dir<0?'sw':'se');o.p8v=q.v}
+  p8Aim(o,e);
   const f=Math.floor((o.walk||0)*6)%4,leg=moving?(f===1?1:f===3?2:0):W.v[q.v].b[i].l,lk=G.lk,
-    k='p8s|'+G.cls+G.set+(G.lute||'')+'|'+q.k+'|'+q.v+i+leg+'|'+lk.chest+lk.head+lk.legs+'|'+G.wid+'|'+G.ol,P=IMG[k]||(IMG[k]=p8Swing(G,W,q.v,i,leg));
+    k='p8s|'+G.cls+G.set+(G.lute||'')+'|'+q.k+'|'+q.v+i+leg+'|'+lk.chest+lk.head+lk.legs+'|'+G.wid+'|'+G.ol+'|'+(G.hip||''),P=IMG[k]||(IMG[k]=p8Swing(G,W,q.v,i,leg));
   return{p8:1,im:P.im,ax:P.ax,blade:P.blade,beat:i,tip:o.dir<0?P.headL:P.head,head:o.dir<0?P.headL:P.head}}
 // One layer onto the picture: an outline on empty pixels only, then the item (over the body, or only where it's empty).
 function p8Lay(P,pts,front){const had=new Set(P.keys());
@@ -485,9 +508,12 @@ function p8Swing(G,W,view,beat,leg){
     else{const g=s[0]==='face'?K.g:A.sh[s[0]][n],hy=g.findIndex(r=>r.indexOf('H')>=0),hx=g[hy].indexOf('H');
       g.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')sh.set(key(s[1]+x-hx+sx,s[2]+s[4]+y-hy+sy),r[x]==='H'?p8Hand({g:K.g,p:sp}):sp[r[x]]||INK)})}}
   if(sh&&!shF)p8Lay(P,sh,false);
+  const worn=w=>{const M=new Map();w.pts.forEach(t=>M.set(key(w.x+t[0],w.y+t[1]),w.p[t[2]]||INK));p8Lay(P,M,!!w.f)};
+  if(G.hip&&A.hip)worn(p8Hip(A.hip[view],cls,G.hip)); // sheathed while he plays
   if(sh&&shF&&b.f===2){p8Lay(P,sh,true);sh=null} // the sword passes in front of his shield
   if(arm2){if(b.f2){if(two)p8Lay(P,two,true);p8Lay(P,arm2,true)}else{p8Lay(P,arm2,!b.h2);if(two)p8Lay(P,two,false)}}
   if(arm){if(b.f){p8Lay(P,sword,true);p8Lay(P,arm,true)}else{p8Lay(P,arm,!b.h);p8Lay(P,sword,false)}}
+  if(b.hip&&wid)worn(p8Hip(b.hip,cls,wid,1)); // the blade slides into (or out of) its scabbard
   if(sh&&shF)p8Lay(P,sh,true);
   trail.forEach((c,k)=>{if(b.f||!P.has(k))P.set(k,c)});
   if(b.x)b.x.forEach(t=>{const k=key(t[0],t[1]);if(!b.xb||!P.has(k))P.set(k,t[2])});
