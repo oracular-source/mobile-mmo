@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Sunken Graveyard: the gravedigger is home. Find him by his shed on the far west side, tap him for a word, and watch yourself on the path up past the graves.',
+    'Crossroads: the Marsh pond has a frog\'s rock. Walk up and its frog jumps in; back off and it climbs out again.',
     'Every outdoor area: the woods round the edges are properly closed now. No more paths that look walkable past the edge, and roads and streams carry on the way they do next door.',
     'Rat tunnel: solid dark rock past Gnawbone\'s den instead of a second, upside-down cave.',
     'Rare monsters are still lit up, but their shadow no longer glows.',
