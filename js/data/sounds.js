@@ -241,6 +241,12 @@ const SOUNDS={
     {wave:'noise',bp:6000,bp1:9000,fdur:0.2,q:0.8,att:0.004,dur:0.25,vol:0.06},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.5,modes:[[1760,90,0.9,0.12],[1764,90,0.9,0.1],[3520,90,0.6,0.06],[4858,90,0.4,0.05],[9504,90,0.18,0.03]]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.5,at:0.11,p:1.5,modes:[[1760,90,0.9,0.072],[1764,90,0.9,0.06],[3520,90,0.6,0.036],[4858,90,0.4,0.03],[9504,90,0.18,0.018]]}]},
+  // ---- Boss and monster moves (Z1 step 4). The Bellringer's Toll (owner's pick B, Dec 14 19:53): a cracked bell as the
+  // clapper hits the floor: sour partials, a fast beat, a metal buzz that dies quickly. No sound on the wind-up (owner).
+  boss_toll:{vol:0.48,max:2,gap:0.3,jit:0.02,rev:0.22,layers:[
+    {wave:'noise',lp:600,dur:0.09,vol:0.55},{wave:'sine',f0:155,f1:85,drop:0.12,dur:0.18,vol:0.25},
+    {wave:'impulse',fix:0.41,hit:0.004,ring:0.5,modes:[[104,30,1.8,0.06],[208,40,2,0.13],[217,40,1.9,0.12],[311,40,1.9,0.18],[392,50,1.8,0.2],[401,50,1.8,0.18],[557,50,1.2,0.14],[790,50,0.7,0.09],[1130,50,0.35,0.05]]},
+    {wave:'sawtooth',f0:104,dur:0.7,att:0.004,vol:0.16,bp:760,q:2.2,drive:2.5,trem:[31,0.9]}]},
   // Pink drop, the rarest sound (v0.287; v0.300 owner: the thump sounded like an electronic drum, removed): a short breath rushing in, then a church bell (hum, prime, a
   // brighter tierce, nominal as a beating pair, quiet upper partials) left to ring out with a faint shimmer. The bell is
   // the blue's grown-up cousin: same material, lower, bigger, longer. Long is fine: you hear it a few times in a playthrough.
@@ -417,10 +423,10 @@ const KIND_SFX={
   cleave:{vol:0.582,rev:0.2,max:3,gap:0.05,jit:0.03,layers:[{wave:'noise',lp:1400,lp1:450,fdur:0.3,dur:0.3,att:0.03,vol:0.35,at:0.04}]}
 };
 // SPELL_LEVEL (owner, Dec 14 19:25: "the spell noises were a bit loud... even out just a bit"): one knob for your own
-// spells' releases and motions. The Dec 13 level pass had left them only ~2 dB under a weapon hit; now ~5 dB under
-// (attack spells ~-36 LUFS, helpful ~-37.5, hits ~-30.6). A spell that still stuck out has its own trim, v, in SPELL_SFX.
-const SPELL_LEVEL=0.68;
-const SPELL_HUM={hum:0.17,flat:true,tail:0.3,swell:1.6,swellT:0.15,fade:0.012};
+// spells' releases and motions. The Dec 13 level pass had left them only ~2 dB under a weapon hit; now ~7 dB under
+// (attack spells ~-37.5 LUFS, helpful ~-39, hits ~-30.6); 0.68 -> 0.55 at 19:53 ("just a tad bit softer"). A spell that still stuck out has its own trim, v, in SPELL_SFX.
+const SPELL_LEVEL=0.55;
+const SPELL_HUM={hum:0.14,flat:true,tail:0.3,swell:1.6,swellT:0.15,fade:0.012};
 // Spell wind-ups (Z1 step 2, js/audio.js sfxWind): a school's hum while the cast bar fills. With SPELL_HUM.flat (Dec 6) only
 // f0 (the start pitch) is used and the hum stays steady; f1 and the swell from `from` were v0.312's rising hum.
 const WIND_SFX={

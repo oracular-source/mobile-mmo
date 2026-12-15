@@ -14219,7 +14219,7 @@
    "Which slam: A, B or C (or a mix)?",
    "Do the four climbing clanks help you feel the slam coming?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.517",
@@ -14265,7 +14265,7 @@
   "ask": [
    "Is the leap loud enough next to the plop?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.517",
@@ -14382,5 +14382,40 @@
   "title": "His horse panel",
   "note": "Tap him: one of his lines, then his panel. Before Malrec he says to save up; after Malrec there is a Buy button (12,000, same as before). The wizard no longer sells horses.",
   "answered": true
+ },
+ {
+  "version": "v0.523",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: boss moves",
+  "file": "v0.523-snd-toll-solo.mp4",
+  "title": "The Bellringer's Toll, the cracked bell",
+  "note": "In the game. Only the slam, no sound on the wind-up.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "version": "v0.523",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: boss moves",
+  "file": "v0.523-snd-toll.mp4",
+  "title": "The Bellringer's Toll with the room",
+  "note": "In the game, with the foundry sounds.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "version": "v0.523",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: splash",
+  "file": "v0.523-snd-splash-solo.mp4",
+  "title": "Stepping into water, a smidge quieter",
+  "note": "In the game. About 3 dB down, level with the other ambience.",
+  "ask": [
+   "Does the splash sit right with the rest now?"
+  ],
+  "answered": null
  }
 ]

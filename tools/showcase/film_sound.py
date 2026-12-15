@@ -46,19 +46,17 @@ SC={
 # Fish jumping (owner, Dec 14 19:24): a small noise as it leaps out, the plop as it lands, on the frames you see. Marsh pond.
 'fish':('cross',210,(96,64),'''G.mobs.forEach(o=>o.dead=true);A.crit.filter(c=>c.kind!=='fishjump'&&c.kind!=='frog').forEach(c=>{if(c.kind==='bubbles')c.next=99});const F=A.crit.filter(c=>c.kind==='fishjump'&&c.hx<12*T);F.forEach(c=>{c.next=99;c.jt=-1;c.spl=[]});
   P.x=8*T;P.y=7.8*T;W.focus={x:7.8*T,y:5.6*T};W.step=i=>{const k=[20,80,140].indexOf(i);if(k>=0)F[k%F.length].next=0};'''),
-# The Bellringer's Toll takes (Z1 step 4, Dec 14): four clanks as he heaves the clapper up, the slam as it hits, the ring out.
-'toll':('d2',135,(150,90),'''const m=G.mobs.find(o=>o.type==='bellringer');G.mobs.forEach(o=>{if(o!==m)o.dead=true});Object.assign(AMB_SOUNDS,MOVE_TAKES);P.x=m.x+64;P.y=m.y+10;m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=99;m.tollCd=0.3;W.focus={x:m.x+34,y:m.y-8};W.n=0;
-  const say=(n,p)=>ambPlay(actx,anoise,arev,ambBus(),n,actx.currentTime,SFX_BASE*0.8/0.7,-0.15,0,p),tr=tollRing;tollRing=x=>{tr(x);say('toll_a',1)};
-  W.step=()=>{const c=m.casting;if(c&&c.toll){const k=Math.min(3,Math.floor(c.t/c.dur*4));if(k>=W.n){say('toll_step',TOLL_STEPS[W.n]);W.n++}}};'''),
+# The Bellringer's Toll (in the game, Dec 14): the cracked bell as the ring starts. The game's own call, logged.
+'toll':('d2',135,(150,90),'''const m=G.mobs.find(o=>o.type==='bellringer');G.mobs.forEach(o=>{if(o!==m)o.dead=true});AMB_SOUNDS.boss_toll=SOUNDS.boss_toll;P.x=m.x+64;P.y=m.y+10;m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=99;m.tollCd=0.3;W.focus={x:m.x+34,y:m.y-8};
+  sfxToll=()=>ambPlay(actx,anoise,arev,ambBus(),'boss_toll',actx.currentTime,SFX_BASE*0.8/0.7,-0.15,0,1);'''),
 'orb':('town',75,(64,52),'''const e=A.folk.find(e=>e.folk==='wizard');AMB_FOLK.wizard[0].p=1;P.x=e.x+26;P.y=e.y+6;W.focus={x:e.x,y:e.y-14};'''),
 }
 # Owner (Dec 14 14:52): with every sound in the area mixed in he couldn't tell which one to judge. So each clip is also
 # rendered with ONLY its own sound(s) ("solo"), and the takes swap one sound for another on the same pictures.
 KEEP={'dendrip':['amb_rt_drip'],'dirt':['amb_rt_trickle','amb_rt_clod'],'flood':['amb_d1_drip'],'sparks':['spark_pop'],'deer':['crit_hoof','crit_brush','amb_ww_twig'],
-  'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle'],'eye':['chant_a'],'marsh':['crit_bubble'],'marshwalk':['crit_bubble'],'creek':['brook_d'],'fish':['fish_out','amb_ch_plop'],'toll':['toll_step','toll_a']}  # takes swap chant_a for the round's takes
+  'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle'],'eye':['chant_a'],'marsh':['crit_bubble'],'marshwalk':['crit_bubble'],'creek':['brook_d'],'fish':['fish_out','amb_ch_plop'],'toll':['boss_toll']}  # takes swap chant_a for the round's takes
 TAKES={'flood':{'a':{'amb_d1_drip':'d1drip_a'},'b':{'amb_d1_drip':'d1drip_b'},'c':{'amb_d1_drip':'d1drip_c'}},
   'splash':{'a':{'splash_in':'splash_a'},'b':{'splash_in':'splash_b'},'c':{'splash_in':'splash_c'}},
-  'toll':{'b':{'toll_a':'toll_b'},'c':{'toll_a':'toll_c'}},
   'eye':{'lead':{'chant_a':'chant_ac1l'}}}
 async def film(pg,scene):
   zone,n,box,setup=SC[scene]
@@ -105,7 +103,6 @@ async def main(scenes):
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.goto('file://'+ROOT+'/index.html?debug&film&level=20')
     await pg.wait_for_timeout(1500)
-    await pg.add_script_tag(path=ROOT+'/js/data/move_takes.js') # takes not in the game yet
     try: await pg.click('text=Play',timeout=2000)
     except Exception: pass
     await pg.wait_for_timeout(1500)

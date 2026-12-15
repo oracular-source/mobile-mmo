@@ -694,7 +694,8 @@ function tollRing(m){
   // The bell's ring knocks the hands back down (finale: the safe spot is mid range, slowed but not stunned).
   for(let i=hands.length-1;i>=0;i--)hands.splice(i,1);player.mireT=0}
 // Each tick: has the ring's line reached you yet? Each phone checks its own player (multiplayer), once per wave.
-function tollWave(r){const m=r.toll;if(!m||r.hit||player.dead)return;const d=floorDist(r,player),rad=Math.min(TOLL.slowR,r.t*TOLL.spd),was=r.rad||0;r.rad=rad;
+function tollWave(r){if(!r.rung&&r.t>=0){r.rung=1;sfxToll(r)} // sound: the bell, as the clapper hits (his last toll too, on every phone)
+  const m=r.toll;if(!m||r.hit||player.dead)return;const d=floorDist(r,player),rad=Math.min(TOLL.slowR,r.t*TOLL.spd),was=r.rad||0;r.rad=rad;
   if(d<was-3){r.hit=true;log('You slip past the toll\'s shockwave.','#9fb8e0');return} // you got inside the ring without it crossing you (a blink, a hop)
   if(rad<d&&rad<TOLL.slowR)return;r.hit=true;
   if(d>TOLL.slowR){log('The toll rolls past. You were far enough away.','#9fb8e0');return}

@@ -5,6 +5,7 @@
 // slam. One clank per step, not one long sound, so a stun that breaks the wind-up also stops the sound.
 // Kept lower and rougher than the graveyard bell and the pink drop's bell; no noise sweeps (they read as whooshing).
 // Levels: slams evened to ~-27 LUFS (a cultist noticing you is ~-31), the steps ~-37, so the slam is the loud moment.
+// Picked Dec 14 19:53: B, now SOUNDS.boss_toll. The wind-up clanks were turned down (owner: no sound indicator there).
 const TOLL_STEPS=[1,1.12,1.26,1.42];
 const MOVE_TAKES={
   // the wind-up step: a heavy iron clank with a short strained creak of the haft

@@ -801,7 +801,8 @@ Object.assign(AMB_SOUNDS,{
   // Dec 14 17:24 (owner): a touch quieter (0.3 → 0.24, about 2 dB down); the sound itself is approved.
   // Dec 14 17:52 (owner, wading the creek: "a tad softer, a little abrasive"): 0.24 → 0.2 and the bright parts eased off
   // most (the spray band lower and quieter, the patter and the highest bubble halved); the low body is untouched.
-  splash_in:{vol:0.2,rev:0.1,layers:[
+  // 0.2 -> 0.14 (owner, Dec 14 19:53: still loud next to the rest of the ambience; it was the loudest of it, -38.5 LUFS)
+  splash_in:{vol:0.14,rev:0.1,layers:[
     {wave:'sine',f0:180,f1:400,drop:0.12,dur:0.14,att:0.015,vol:0.45},
     {wave:'noise',lp:900,lp1:500,fdur:0.2,dur:0.2,att:0.02,vol:0.4},
     {wave:'noise',bp:1300,bp1:950,fdur:0.25,q:0.9,dur:0.25,att:0.03,vol:0.1,at:0.02},

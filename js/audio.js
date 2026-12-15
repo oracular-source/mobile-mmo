@@ -215,3 +215,5 @@ function sfxDemonChant(e){if(!e||typeof SOUNDS==='undefined'||!SOUNDS.demon_chan
   const wait=Math.max(0,-(e.t||0)-(typeof CHANT_LEAD!=='undefined'?CHANT_LEAD:0.65)),x=e.x0,y=e.y0;
   const go=()=>sfx('demon_chant',{cat:'mob',x:x,y:y,range:MOB_SFX_FAR*2,ref:3,roll:0.4});
   if(wait>0&&typeof soon!=='undefined')soon.push({t:wait,f:go});else go()}
+// The Bellringer's Toll landing (js/world.js tollWave, the tick his ring starts): heard across his room, louder close.
+function sfxToll(r){sfx('boss_toll',{cat:'mob',x:r.x,y:r.y,range:MOB_SFX_FAR*2,ref:3,roll:0.4})}
