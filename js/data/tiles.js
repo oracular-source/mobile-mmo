@@ -148,13 +148,13 @@ gnawed_bones 1 1 0      floor  0     -    0
 glow_caps    1 1 0      floor  0     -    1
 rat_tracks   1 1 0      floor  0     -    0
 stalagmite   1 1 1      floor  0     -    0
-forge        3 2 1      ground 1     -    3
-bank         3 2 1      ground 1     -    1
+forge        4 2 1      ground 1     -    3
+bank         5 3 1      ground 1     -    1
 townhouse    4 3 1      ground 1     -    1
 wizard_tower 3 3 1      ground 1     -    0
 orb_stand    1 1 1      ground 0     -    2
 gem_table    2 1 1      ground 0     -    2
-stable       5 3 1      ground 1     S    2
+stable       7 3 1      ground 1     S    2
 hay_bale     1 1 1      ground 0     -    0
 trough       2 1 1      ground 0     -    0
 fisher_kit   1 1 0      ground 0     -    0

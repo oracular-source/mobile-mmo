@@ -13522,7 +13522,8 @@
   "note": "Wizard up by his tower on the trodden dirt from his door, orb beside him. Gem stall moved down with a trodden patch where customers walk up; the gem cutter stands under the lamppost on its right. Marrow's wagon a row lower. The bank's square dirt strip is now a short worn trail from his door to the square. A dirt path from the square to the well, and on from the well to the garden. Smith unchanged.",
   "ask": [
    "Anything left for the last pass, or is this the layout?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.477",
@@ -13531,7 +13532,8 @@
   "tag": "Draft: Town 1 layout",
   "file": "v0.477-tb1-mix3-phone.png",
   "title": "Round 3 at phone zoom",
-  "note": "Left: wizard by his tower, Marrow, the gem stall and its lamp. Right: the well path and the garden."
+  "note": "Left: wizard by his tower, Marrow, the gem stall and its lamp. Right: the well path and the garden.",
+  "answered": true
  },
  {
   "version": "v0.485",
@@ -13592,5 +13594,14 @@
   "note": "In the game, with the frogs and Marsh pops nearby.",
   "ask": null,
   "answered": null
+ },
+ {
+  "version": "v0.488",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Town 1",
+  "file": "v0.488-tb1-live.png",
+  "title": "Town 1's new layout, live in the game",
+  "note": "Your picked layout is the real Town 1 now: the round-3 draft as is. Buildings are today's art at the new sizes (bank 5 wide, 3-stall stable, taller tower) until the redraw."
  }
 ]

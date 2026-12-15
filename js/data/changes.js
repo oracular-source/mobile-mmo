@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Town 1 has a new layout: a short street from the gate to the square, the wizard\'s tower right by the gate with the wizard and his orb at his door, the bank and stable bigger, the gem cutter under his lamp, Marrow\'s wagon in its own corner, the smith on a dirt work yard and a garden by the well.',
     'Sound: wading into water makes a softer, gentler splash.',
     'Marsh pond: walk up to it and a couple of bubbles come up right away, then they settle down.',
     'Things now stop you where they\'re drawn: trees only at the trunk (walk up behind the crown), gravestones, posts and lanterns at their foot, fences at the rails, tables at their legs, and Gnawbone\'s sinkhole and the rat tunnel\'s walls and pool along their curves. Thick woods are still a wall one trunk deep.',

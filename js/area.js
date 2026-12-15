@@ -1607,10 +1607,10 @@ function drawTownProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,B=Y+H;
     townRoof(R,X-2,X+W+2,Y-10,wt-6,'#3e4a5e','#5a6a82','#2e3848');
     R(X+W/2-5,wt-16,10,10,AP.out);R(X+W/2-4,wt-15,8,8,'#c9a227');R(X+W/2-3,wt-14,6,6,'#e8c850');R(X+W/2-1,wt-13,2,4,'#8a6a10');return true} // gold coin sign
   if(k==='wizard_tower'){
-    shadow(X,B-2,W+2,4);const tx=X+6,tw=W-12,wt=B-44;
-    R(tx,wt,tw,44,AP.out);for(let y=wt+1,r=0;y<B-1;y+=4,r++)for(let x=tx+1+(r%2?0:3);x<tx+tw-1;x+=6)R(x,y,Math.min(5,tx+tw-1-x),3,ah(x,y,95)<0.5?'#6e6a7a':'#5e5a6a');
-    R(tx+1,wt+1,4,42,'rgba(255,255,255,0.08)');R(tx+tw-6,wt+1,5,42,'rgba(0,0,0,0.3)'); // round: lit left, shaded right
-    [[tw/2-2,wt+8],[tw/2-2,wt+22]].forEach(([wx,wy])=>{R(tx+wx-1,wy,6,9,AP.out);R(tx+wx,wy+1,4,7,'#7ad0ff');R(tx+wx,wy+1,4,2,'#c8f0ff')}); // glowing windows
+    shadow(X,B-2,W+2,4);const tx=X+6,tw=W-12,wt=B-74;
+    R(tx,wt,tw,74,AP.out);for(let y=wt+1,r=0;y<B-1;y+=4,r++)for(let x=tx+1+(r%2?0:3);x<tx+tw-1;x+=6)R(x,y,Math.min(5,tx+tw-1-x),3,ah(x,y,95)<0.5?'#6e6a7a':'#5e5a6a');
+    R(tx+1,wt+1,4,72,'rgba(255,255,255,0.08)');R(tx+tw-6,wt+1,5,72,'rgba(0,0,0,0.3)'); // round: lit left, shaded right
+    R(tx-3,wt+34,tw+6,3,AP.out);R(tx-2,wt+34,tw+4,1,'#9a96a6');[[tw/2-2,wt+8],[tw/2-2,wt+22],[tw/2-2,wt+44]].forEach(([wx,wy])=>{R(tx+wx-1,wy,6,9,AP.out);R(tx+wx,wy+1,4,7,'#7ad0ff');R(tx+wx,wy+1,4,2,'#c8f0ff')}); // glowing windows
     const dx=tx+tw/2-6;R(dx,B-18,12,16,AP.out);for(let y=0;y<15;y++){const a=y<3?[4,2,1][y]:0;R(dx+1+a,B-17+y,10-2*a,1,'#3a2a5a')}R(dx+8,B-10,1,1,AP.bellHi);
     for(let y=0;y<34;y++){const hw=Math.round((tw/2+4)*y/33);R(tx+tw/2-hw-1,wt-34+y,hw*2+2,1,AP.out);if(y>0)R(tx+tw/2-hw,wt-34+y,hw*2,1,y%4===0?'#2a2a6a':'#3a3a8a');if(y>2)R(tx+tw/2-hw,wt-34+y,Math.max(1,hw-3),1,'#5050b0')} // tall pointed roof
     R(tx+tw/2-2,wt-41,4,5,AP.out);R(tx+tw/2-1,wt-40,2,3,'#e8c850');R(tx+tw/2-3,wt-39,6,1,'#e8c850'); // gold star
@@ -1631,7 +1631,7 @@ function drawTownProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,B=Y+H;
     shadow(X-1,B-2,W+4,4);const wt=B-30;
     R(X,wt,W,30,AP.out);for(let x=X+1;x<X+W-1;x+=4){R(x,wt+1,4,28,ah(x,1,96)<0.5?'#6a4a30':'#5e422a');R(x,wt+1,1,28,'#4a3220')} // vertical planks
     R(X+1,B-5,W-2,4,AP.stoneDk);R(X+1,B-5,W-2,1,AP.stone); // stone footing
-    [1,25,51,W-4].forEach(x=>{R(X+x,wt+1,3,25,'#3a2a1c')});R(X+1,wt+1,W-2,2,'#3a2a1c'); // frame posts and the wall plate
+    [1,25,53,W-26,W-4].forEach(x=>{R(X+x,wt+1,3,25,'#3a2a1c')});R(X+1,wt+1,W-2,2,'#3a2a1c'); // frame posts and the wall plate
     R(X+23,wt+4,5,8,AP.out);R(X+24,wt+5,3,6,'#ffb860');R(X+24,wt+5,3,1,'#ffe0a0'); // lantern on the post by the door
     const stall=(sx,horse)=>{R(sx-1,wt+5,20,22,AP.out);R(sx,wt+6,18,10,'#160f0a');R(sx,wt+16,18,10,AP.plank);R(sx,wt+16,18,1,AP.plankHi);
       for(let i=0;i<18;i++){R(sx+i,wt+17+Math.round(i*8/17),1,1,AP.plankDk);R(sx+i,wt+25-Math.round(i*8/17),1,1,AP.plankDk)} // half door with its brace
@@ -1639,7 +1639,7 @@ function drawTownProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,B=Y+H;
       // approved 35 x 26 frames, looking up), cut off by the door; facing in toward the big door
       if(horse){const G=HORSES[horse.coat].alert[0];for(let j=0;j<10;j++)for(let i=0;i<15;i++){const ch=G[j][20+i];if(ch==='.')continue;
         R(horse.dir<0?sx+17-i:sx+1+i,wt+6+j,1,1,HORSE_PAL[ch])}}};
-    stall(X+5,{coat:'chestnut',dir:1});stall(X+57,{coat:'grey',dir:-1});
+    stall(X+5,{coat:'chestnut',dir:1});stall(X+56,{coat:'chestnut',dir:-1});stall(X+W-23,{coat:'grey',dir:-1});
     const dx=X+29;R(dx-1,wt+3,24,25,AP.out);[0,11].forEach(o2=>{R(dx+o2,wt+4,10,23,AP.plank);R(dx+o2,wt+4,10,1,AP.plankHi);
       for(let i=0;i<10;i++){R(dx+o2+i,wt+5+Math.round(i*21/9),1,1,AP.plankDk);R(dx+o2+i,wt+26-Math.round(i*21/9),1,1,AP.plankDk)}; // X brace
       R(dx+o2,wt+4,1,23,AP.plankDk);R(dx+o2+9,wt+4,1,23,AP.plankDk)});R(dx+9,wt+13,1,3,AP.ironHi);R(dx+12,wt+13,1,3,AP.ironHi); // handles
@@ -1650,7 +1650,7 @@ function drawTownProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,B=Y+H;
     const lx=X+W/2-6;R(lx-1,Y-12,14,11,AP.out);R(lx,Y-11,12,9,'#1a120c');R(lx,Y-11,12,1,AP.plankDk); // hay loft hatch in the thatch
     for(let i=0;i<12;i++){const t=Math.floor(ah(i,3,99)*3);R(lx+i,Y-6-t,1,6+t,i%2?'#c8a850':'#e0c870');if(ah(i,5,99)<0.45)R(lx+i,Y-2,1,2+Math.floor(ah(i,6,99)*3),'#c8a850')} // the loft's hay piled in the hatch, stalks hanging over the sill
     // the sign on an iron bracket by the big door: a gold horseshoe under a little purple star
-    const sx2=X+53,sy=wt+5;R(sx2-2,sy-2,10,2,AP.out);R(sx2-1,sy-2,8,1,AP.ironHi);R(sx2,sy,1,3,AP.out);R(sx2+6,sy,1,3,AP.out);
+    const sx2=X+79,sy=wt+5;R(sx2-2,sy-2,10,2,AP.out);R(sx2-1,sy-2,8,1,AP.ironHi);R(sx2,sy,1,3,AP.out);R(sx2+6,sy,1,3,AP.out);
     R(sx2-2,sy+3,11,10,AP.out);R(sx2-1,sy+4,9,8,'#6a4c36');R(sx2-1,sy+4,9,1,'#8a6a4e');
     R(sx2+1,sy+6,1,5,'#e8c850');R(sx2+5,sy+6,1,5,'#e8c850');R(sx2+2,sy+10,3,1,'#e8c850'); // horseshoe
     R(sx2+3,sy+5,1,1,'#b070ff');R(sx2+2,sy+6,3,1,'#9050e0');R(sx2+3,sy+7,1,1,'#b070ff'); // star
