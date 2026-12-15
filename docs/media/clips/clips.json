@@ -13309,7 +13309,7 @@
    "How often: about right, more, or fewer?",
    "Can you see the bubbles, or should they be bigger?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "file": "v0.474-snd-marsh.mp4",
@@ -13322,7 +13322,7 @@
   "ask": [
    "Homey like the old glade now?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.473",
@@ -13344,5 +13344,27 @@
   "file": "v0.473-tb1-mix2-phone.png",
   "title": "Round 2 at phone zoom: gems and Marrow, smith and garden",
   "note": "Left: tower, Marrow's corner, the gem stall under its lamp. Right: the smith's dirt yard, the garden by the well."
+ },
+ {
+  "file": "v0.480-snd-marsh-solo.mp4",
+  "title": "Marsh bubbles round 2: just the pops",
+  "version": "v0.480",
+  "date": "2026-12-14",
+  "tag": "Sound: marsh",
+  "lane": "sound",
+  "note": "In the game. Half as many bubbles, and they only rise within about 4 tiles of you, so every pop you see has its sound. No silent ripple rings in the Marsh pond any more. Only the pops play.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "file": "v0.480-snd-marsh.mp4",
+  "title": "Marsh pond round 2, everything together",
+  "version": "v0.480",
+  "date": "2026-12-14",
+  "tag": "Sound: marsh",
+  "lane": "sound",
+  "note": "In the game. Frogs, fewer bubbles (each with its pop), a fish, birds.",
+  "ask": null,
+  "answered": null
  }
 ]

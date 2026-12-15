@@ -874,6 +874,8 @@ function areaCritters(A){
   // Dec 14 (owner): Dungeon 1's flood ('z') gets the same drops from the roof as the Rat Tunnel's pools, so its drips have a source.
   const wch=A.tint==='vault'?'z':'~';
   A.waterSpots=[];for(let y=1;y<A.h-1;y++)for(let x=1;x<A.w-1;x++){const w=(a,b)=>A.rows[b][a]===wch;if(w(x,y)&&w(x-1,y)&&w(x+1,y)&&w(x,y-1)&&w(x,y+1))A.waterSpots.push({x:x*T+8,y:y*T+8})}
+  // Owner (Dec 14 17:22): in a bubbling pond the only rings are bubble pops (each with its sound), so no silent random ripples there.
+  (A.critDefs||[]).filter(d=>d.kind==='bubbles').forEach(d=>{A.waterSpots=A.waterSpots.filter(w=>Math.abs(w.x-d.x)>64||Math.abs(w.y-d.y)>36)});
   A.chimneys=A.objs.filter(o=>o.kind==='shack').map(o=>({x:o.x*T+o.w*T-4,y:o.y*T-11}))
     .concat(A.objs.filter(o=>o.kind==='townhouse').map(o=>({x:o.x*T+o.w*T-10,y:o.y*T-23})),A.objs.filter(o=>o.kind==='forge').map(o=>({x:o.x*T+15,y:o.y*T-23}))) // Town 1 (draft 2): the houses and the smith's chimney smoke
     .concat(A.objs.filter(o=>o.kind==='censer').map(o=>({x:o.x*T+13,y:o.y*T-9})),A.objs.filter(o=>o.kind==='book_pyre').map(o=>({x:o.x*T+8,y:o.y*T+4}))); // chapel censers and the smouldering books (v0.62)
@@ -992,11 +994,13 @@ function updateAreaCritters(A,dt){
       if(c.next===undefined){c.next=vr(1,6);c.bub=[]}
       c.bub.forEach(b=>{const was=b.t;b.t+=dt;if(was<b.life&&b.t>=b.life){A.rip.push({x:b.x,y:b.y,t:0.4});ambCrit('bubble_pop',b)}});
       c.bub=c.bub.filter(b=>b.t<b.life);
-      if(d<160&&player.dead<=0){c.next-=dt;if(c.next<=0){c.next=vr(4,9);
+      // Owner (Dec 14 17:22): fewer, and every pop you see is one you hear: bubbles only rise within ~4.5 tiles of you
+      // (the pop's sound carries 5), so a silent pop far across the pond never happens.
+      if(d<160&&player.dead<=0){c.next-=dt;if(c.next<=0){c.next=vr(7,14);
         const wet=(x,y)=>{const tx=Math.floor(x/T),ty=Math.floor(y/T);return ty>=0&&ty<A.h&&tx>=0&&tx<A.w&&A.rows[ty][tx]==='~'&&(!A.wetV||A.wetV(x,y)>0.2)};
-        for(let i=0;i<20;i++){const x=c.hx+vr(-44,44),y=c.hy+vr(-20,20);if(!wet(x,y))continue;
+        for(let i=0;i<24;i++){const x=c.hx+vr(-44,44),y=c.hy+vr(-20,20);if(!wet(x,y)||Math.hypot(x-player.x,y-player.y)>72)continue;
           c.bub.push({x,y,t:0,life:vr(0.5,0.9)});
-          if(Math.random()<0.35){const x2=x+vr(-6,6),y2=y+vr(-3,3);if(wet(x2,y2))c.bub.push({x:x2,y:y2,t:-vr(0.25,0.6),life:vr(0.4,0.7)})}break}}}}
+          if(Math.random()<0.2){const x2=x+vr(-6,6),y2=y+vr(-3,3);if(wet(x2,y2))c.bub.push({x:x2,y:y2,t:-vr(0.25,0.6),life:vr(0.4,0.7)})}break}}}}
     else if(c.kind==='fishjump'){
       // (Ruined Chapel pond, Dec 13, owner: "fish jumping out of the pond") every 18-35 s a small silver fish leaps out in a
       // short arc, tilting along it, with a splash ring where it leaves and where it lands (the plop sound on landing).

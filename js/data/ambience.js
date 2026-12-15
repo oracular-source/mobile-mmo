@@ -783,7 +783,8 @@ Object.assign(AMB_LABEL,{crit_brush:'deer into the brush',bed_orbhum:'wizard orb
 // no sharp attack anywhere (every layer eases in over 12-25 ms), the slap is low and soft, the spray is a gentle wash
 // rather than a crack, and the bubbles come back (fewer than take A) so it sounds like water closing over.
 Object.assign(AMB_SOUNDS,{
-  splash_in:{vol:0.3,rev:0.1,layers:[
+  // Dec 14 17:24 (owner): a touch quieter (0.3 → 0.24, about 2 dB down); the sound itself is approved.
+  splash_in:{vol:0.24,rev:0.1,layers:[
     {wave:'sine',f0:180,f1:400,drop:0.12,dur:0.14,att:0.015,vol:0.45},
     {wave:'noise',lp:900,lp1:500,fdur:0.2,dur:0.2,att:0.02,vol:0.4},
     {wave:'noise',bp:1600,bp1:1100,fdur:0.25,q:0.9,dur:0.25,att:0.025,vol:0.16,at:0.02},
