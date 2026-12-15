@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code pixel notes</title>
+<meta name="claude:search" content="A tool for pointing at exact pixels in the game's sprites. Pick a character or monster picture, tap pixels to mark them in red, write a note and save it so Claude can read it. Dark pixel-art editor style, like a markup tool for sprite feedback.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efece6,#17151a);--ink:light-dark(#1d1b20,#ece6dc);--mute:light-dark(#6b6570,#9d96a3);--line:light-dark(#d6d0c6,#2e2a33);--card:light-dark(#fff,#211e25);--acc:#e0453a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:32px;line-height:1.05;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+.stage{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;justify-content:center;overflow:auto;max-height:78vh}
+.stage.wide{justify-content:flex-start}.stage.wide canvas{max-width:none;flex:none}
+#tools button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}#tools[hidden]{display:none}
+canvas{touch-action:manipulation;image-rendering:pixelated;max-width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+textarea{width:100%;min-height:72px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);margin:8px 0}
+.info{color:var(--mute);font-size:14px}
+#msg{font-size:14px;min-height:20px}
+details{margin:6px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 10px}
+summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.sub2{color:var(--mute);font-size:13px;margin:6px 0 2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;padding:4px 0 8px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 4px;min-height:auto;border-radius:8px;border:2px solid transparent;background:var(--bg);font-size:12px;line-height:1.2;color:var(--mute)}
+.tile canvas{display:block}
+.tile.on{border-color:var(--acc);color:var(--ink)}
+.tile .dot{color:var(--acc);font-weight:700}
+#editor{scroll-margin-top:8px;margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.head{justify-content:space-between}#curname{font-weight:600}
+</style>
+<main>
+  <h1>Code pixel notes</h1>
+  <p class="sub">The Code lane's page: hitboxes and other code things. Tap a picture, paint where things should block, save. The Code chat reads your notes straight from here.</p>
+  <div id="tiles"></div>
+  <div id="editor">
+  <div class="row head"><span id="curname"></span><button id="back">All pictures</button></div>
+  <div class="stage"><canvas id="cv"></canvas></div>
+  <div class="row" id="tools" hidden><button id="hitb" class="on">Hitbox: shown</button><button id="b1" class="on">Brush 1</button><button id="b2">Brush 2</button><button id="b4">Brush 4</button><button id="erase">Erase</button><button id="pan">Scroll mode</button></div>
+  <p class="info" id="hint" hidden>Blue = what stops you today. Paint red where things should really block (drag to draw lines), and write anything else in the note. Scroll mode lets you move around without painting.</p>
+  <div class="row"><span class="info" id="count">No pixels marked</span><button id="clear">Clear marks</button><button id="zoom">Bigger</button></div>
+  <textarea id="note" placeholder="What's off here? e.g. these pixels stick out past his shoulder"></textarea>
+  <div class="row"><button class="go" id="save">Save note</button><span id="msg"></span></div>
+  </div>
+</main>
+
+<style>
+#saved{max-width:720px;margin:0 auto;padding:0 16px 40px}
+h2{font-size:22px;margin:18px 0 8px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+.item canvas{background:var(--bg);border-radius:6px}
+.item p{margin:2px 0}
+.item .who{color:var(--mute);font-size:13px}
+.item .done{color:#3a9a5a;font-size:13px}
+.item button{min-height:36px;margin-top:6px;font-size:14px}
+</style>
+<section id="saved"><h2>Saved notes</h2><div id="list" class="info">Loading saved notes…</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let PICS=[],cur=null,marks=new Set(),scale=0,big=false,db=null,showHit=true,brush=1,erase=false,pan=false;
+// Scenes (Code, Dec 14): area crops as real images (img) with today's hitbox overlay (hit); marks are game pixels of the crop.
+const PW=p=>p.img?p.w:p.rows[0].length,PH=p=>p.img?p.h:p.rows.length;
+const cv=$('cv'),cx=cv.getContext('2d');
+
+function fit(p){const w=PW(p),h=PH(p),avail=Math.min(680,document.documentElement.clientWidth-56);
+  if(p.img){const s=Math.max(2,Math.floor(avail/w));return big?Math.max(s*3,8):s}
+  return Math.max(6,Math.floor((big?avail*1.6:avail)/w),Math.min(28,Math.floor(420/h)))}
+function drawPic(c,p,s,mk,hit){const g=c.getContext('2d'),w=PW(p),h=PH(p);c.width=Math.round(w*s);c.height=Math.round(h*s);
+  if(p.img){g.imageSmoothingEnabled=false;if(p.im)g.drawImage(p.im,0,0,c.width,c.height);if(hit&&p.hm)g.drawImage(p.hm,0,0,c.width,c.height);
+    if(s>=8){g.strokeStyle='rgba(0,0,0,.15)';g.lineWidth=1;for(let x=0;x<=w;x+=1){g.beginPath();g.moveTo(x*s+.5,0);g.lineTo(x*s+.5,h*s);g.stroke()}for(let y=0;y<=h;y++){g.beginPath();g.moveTo(0,y*s+.5);g.lineTo(w*s,y*s+.5);g.stroke()}}
+    g.fillStyle='rgba(255,30,20,.85)';(mk||[]).forEach(k=>{const[x,y]=k.split(',').map(Number);g.fillRect(x*s,y*s,Math.max(1,s),Math.max(1,s))});return}
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const ch=p.rows[y][x];
+    g.fillStyle=ch==='.'||!p.pal[ch]?((x+y)%2?'#8f9a7c':'#7d886c'):p.pal[ch];g.fillRect(x*s,y*s,s,s)}
+  if(s>=8){g.strokeStyle='rgba(0,0,0,.12)';g.lineWidth=1;for(let x=0;x<=w;x++){g.beginPath();g.moveTo(x*s+.5,0);g.lineTo(x*s+.5,h*s);g.stroke()}
+    for(let y=0;y<=h;y++){g.beginPath();g.moveTo(0,y*s+.5);g.lineTo(w*s,y*s+.5);g.stroke()}}
+  g.lineWidth=Math.max(2,s/5);g.strokeStyle='#ff2a1a';(mk||[]).forEach(k=>{const[x,y]=k.split(',').map(Number);g.strokeRect(x*s+g.lineWidth/2,y*s+g.lineWidth/2,s-g.lineWidth,s-g.lineWidth)})}
+function redraw(){if(!cur)return;scale=fit(cur);drawPic(cv,cur,scale,[...marks],showHit);$('editor').querySelector('.stage').classList.toggle('wide',!!cur.img&&big);
+  cv.style.touchAction=cur.img&&!pan?'none':'manipulation';
+  $('count').textContent=marks.size?marks.size+' pixel'+(marks.size>1?'s':'')+' marked':'No pixels marked'}
+// Tap toggles a pixel (sprites); on scenes, press and drag paints with the brush (or erases).
+let painting=null;
+function at(e){const r=cv.getBoundingClientRect(),k=cv.width/r.width;return[Math.floor((e.clientX-r.left)*k/scale),Math.floor((e.clientY-r.top)*k/scale)]}
+function paint(x,y,add){const b=cur.img?brush:1,o=Math.floor((b-1)/2);for(let j=0;j<b;j++)for(let i=0;i<b;i++){const X=x-o+i,Y=y-o+j;
+  if(X<0||Y<0||X>=PW(cur)||Y>=PH(cur))continue;const key=X+','+Y;add?marks.add(key):marks.delete(key)}}
+cv.addEventListener('pointerdown',e=>{if(!cur||(cur.img&&pan))return;const[x,y]=at(e);if(x<0||y<0||x>=PW(cur)||y>=PH(cur))return;
+  const add=cur.img?!erase:!marks.has(x+','+y);painting={add,x,y};paint(x,y,add);redraw();if(cur.img){try{cv.setPointerCapture(e.pointerId)}catch(_){}}e.preventDefault()});
+cv.addEventListener('pointermove',e=>{if(!painting||!cur.img)return;const[x,y]=at(e);
+  // fill the line from the last point so a fast drag leaves no gaps
+  const n=Math.max(Math.abs(x-painting.x),Math.abs(y-painting.y));for(let i=1;i<=n;i++)paint(Math.round(painting.x+(x-painting.x)*i/n),Math.round(painting.y+(y-painting.y)*i/n),painting.add);
+  painting.x=x;painting.y=y;redraw()});
+['pointerup','pointercancel','pointerleave'].forEach(n=>cv.addEventListener(n,()=>{painting=null}));
+const setOn=(id,on)=>$(id).classList.toggle('on',on);
+$('hitb').onclick=()=>{showHit=!showHit;$('hitb').textContent=showHit?'Hitbox: shown':'Hitbox: hidden';setOn('hitb',showHit);redraw()};
+[1,2,4].forEach(n=>$('b'+n).onclick=()=>{brush=n;[1,2,4].forEach(m=>setOn('b'+m,m===n))});
+$('erase').onclick=()=>{erase=!erase;setOn('erase',erase)};
+$('pan').onclick=()=>{pan=!pan;setOn('pan',pan);redraw()};
+$('clear').onclick=()=>{marks.clear();redraw()};
+$('zoom').onclick=()=>{big=!big;$('zoom').textContent=big?'Smaller':'Bigger';redraw()};
+function pick(id,jump){cur=PICS.find(p=>p.id===id);marks.clear();$('tools').hidden=$('hint').hidden=!cur.img;redraw();$('curname').textContent=label(id);
+  document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('on',t.dataset.id===id));
+  try{localStorage.setItem('pn-pic',id)}catch(e){}if(jump)$('editor').scrollIntoView({behavior:'smooth'})}
+$('back').onclick=()=>{const t=document.querySelector('.tile.on');(t||$('tiles')).scrollIntoView({behavior:'smooth',block:'center'})};
+window.addEventListener('resize',redraw);
+
+const DN={n:'N',ne:'NE',e:'E',se:'SE',s:'S',sw:'SW',w:'W',nw:'NW'},DL={n:'north (up)',ne:'north-east',e:'east (right)',se:'south-east',s:'south (down)',sw:'south-west',w:'west (left)',nw:'north-west',today:'today'},
+  ORD=['n','ne','e','se','s','sw','w','nw'],FR={stand:'standing',step1:'step 1',step2:'step 2'},
+  MN={wolf:'Blight wolf',oldscar:'Old Scar',greyfang:'Greyfang',boar:'Thornback boar',rat:'Grave rat',trat:'Tunnel rat',crat:'Crypt rat',brat:'Big tunnel rat',palerat:'Pale Rat',gnaw:'Old Gnawbone',beetle:'Mire beetle',ironshell:'Ironshell'};
+const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
+function who(id){if(id.startsWith('scene/')){const p=PICS.find(q=>q.id===id);return p?p.title:id}const[k,w]=id.split('/');return k==='monster'?(MN[w]||w):cap(w)}
+function label(id){if(id.startsWith('scene/'))return who(id);const[k,w,dir,fr]=id.split('/');return who(id)+' · '+(DL[dir]||dir)+' · '+(FR[fr]||fr)}
+// Tiles (owner, Dec 14 17:39: "just show me what they all look like ... let me choose the frame"): every picture as a
+// small tile, grouped; tap one to mark it.
+function tile(p,txt){const b=document.createElement('button');b.className='tile';b.dataset.id=p.id;b.title=label(p.id);
+  const c=document.createElement('canvas');drawPic(c,p,p.img?72/Math.max(p.w,p.h):Math.max(2,Math.floor(56/Math.max(p.rows[0].length,p.rows.length))),[],true);
+  const t=document.createElement('span');t.textContent=txt;b.append(c,t);b.onclick=()=>pick(p.id,true);return b}
+function section(title,open,parts){const d=document.createElement('details');if(open)d.open=true;const s=document.createElement('summary');s.textContent=title;d.appendChild(s);
+  parts.forEach(([sub,items])=>{if(sub){const h=document.createElement('div');h.className='sub2';h.textContent=sub;d.appendChild(h)}
+    const g=document.createElement('div');g.className='grid';items.forEach(([p,t])=>g.appendChild(tile(p,t)));d.appendChild(g)});$('tiles').appendChild(d)}
+function buildTiles(list){const sc=list.filter(p=>p.img);if(sc.length)section('Hitboxes (blue = blocks today)',true,[[null,sc.map(p=>[p,p.title.replace(/ \(.*\)$/,'')])]]);list=list.filter(p=>!p.img);const by={};list.forEach(p=>{const[k,w]=p.id.split('/');(by[k+'/'+w]=by[k+'/'+w]||[]).push(p)});
+  const dirSort=(a,b)=>ORD.indexOf(a.id.split('/')[2])-ORD.indexOf(b.id.split('/')[2]);
+  Object.keys(by).filter(k=>k.startsWith('player/')).forEach((k,i)=>{const ps=by[k].filter(p=>p.id.split('/')[2]!=='today');if(!ps.length)return;
+    section(cap(k.split('/')[1])+' in 8 directions',i===0,['stand','step1','step2'].map(f=>[cap(FR[f]),ps.filter(p=>p.id.endsWith('/'+f)).sort(dirSort).map(p=>[p,DN[p.id.split('/')[2]]])]))});
+  const today=list.filter(p=>p.id.split('/')[2]==='today');
+  if(today.length)section('Every class today',false,[[null,today.map(p=>[p,cap(p.id.split('/')[1])])]]);
+  const mons=Object.keys(by).filter(k=>k.startsWith('monster/'));
+  if(mons.length)section('Monsters',false,mons.map(k=>[MN[k.split('/')[1]]||k,by[k].sort(dirSort).map(p=>[p,DN[p.id.split('/')[2]]||p.id.split('/')[2]])]))}
+const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+fetch('pictures.json').then(r=>r.json()).then(async list=>{PICS=list;await Promise.all(list.filter(p=>p.img).map(async p=>{p.im=await load(p.img);p.hm=await load(p.hit)}));buildTiles(list);
+  let last=null;try{last=localStorage.getItem('pn-pic')}catch(e){}
+  pick(list.some(p=>p.id===last)?last:list[0].id,false);renderList(lastDocs)});
+
+// Saving: notes go to the artifact's database (collection "marks"), where Claude reads them.
+let lastDocs=null;
+function renderList(docs){const L=$('list');if(docs==null)return;if(!PICS.length)return;L.textContent='';
+  if(!docs.length){L.textContent='No saved notes yet.';return}
+  docs.forEach(d=>{const v=d.data(),p=PICS.find(q=>q.id===v.pic),it=document.createElement('div');it.className='item';
+    const c=document.createElement('canvas');if(p)drawPic(c,p,p.img?Math.min(1,160/p.w):Math.max(3,Math.floor(96/p.rows[0].length)),v.px||[],!!p.img);it.appendChild(c);
+    const tx=document.createElement('div');const a=document.createElement('p');a.className='who';a.textContent=label(v.pic)+' · '+(v.px||[]).length+' pixels · '+new Date(v.at).toLocaleString();
+    const b=document.createElement('p');b.textContent=v.note||'(no note)';tx.append(a,b);
+    if(v.status==='done'){const s=document.createElement('p');s.className='done';s.textContent='Fixed by Claude'+(v.reply?': '+v.reply:'');tx.appendChild(s)}
+    const del=document.createElement('button');del.textContent='Delete';del.onclick=()=>db.doc('marks/'+d.id).delete().catch(()=>{});tx.appendChild(del);
+    it.appendChild(tx);L.appendChild(it)})}
+$('save').onclick=async()=>{const m=$('msg');if(!cur){return}
+  if(!marks.size&&!$('note').value.trim()){m.textContent='Mark a pixel or write a note first.';return}
+  if(!db){m.textContent='Saving isn\'t available here; copy this into the chat instead: '+cur.id+' '+[...marks].join(' ')+' '+$('note').value;return}
+  const id=String(Date.now());m.textContent='Saving…';
+  try{await db.doc('marks/'+id).set({pic:cur.id,px:[...marks],note:$('note').value.trim(),at:Date.now(),status:'open'});
+    m.textContent='Saved. Claude can read it now.';$('note').value='';marks.clear();redraw()}catch(e){m.textContent='Could not save: '+(e&&e.message||e)}};
+(async()=>{const t=setTimeout(()=>{if(lastDocs==null)$('list').textContent='Saved notes are not available right now.'},10000);
+  try{db=await claude.use('db')}catch(e){db=null}
+  if(!db){clearTimeout(t);$('list').textContent='Saved notes are not available here (open it on claude.ai, signed in).';return}
+  db.collection('marks').orderBy('at','desc').onSnapshot(s=>{clearTimeout(t);lastDocs=s.docs;renderList(lastDocs)},e=>{clearTimeout(t);$('list').textContent='Could not load saved notes.'})})();
+}
+</script>
+</body>
+</html>
