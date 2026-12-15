@@ -46,6 +46,27 @@ check_markers() {
   fi
 }
 
+# Archived text coming back (Desk, Dec 14: an Art 1 merge kept "both sides" and put 18 KB of
+# archived cards back on the board, twice). Any long line this push adds to the board or
+# status that already sits word for word in docs/archive.md on main is an undone cleanup.
+check_readded() {
+  python3 - <<'PY' || exit 1
+import subprocess, sys
+def show(ref, path):
+    return subprocess.run(['git', 'show', f'{ref}:{path}'], capture_output=True, text=True).stdout
+arch = set(show('origin/main', 'docs/archive.md').split('\n'))
+bad = []
+for f in ('docs/board.md', 'docs/status.md'):
+    old = set(show('origin/main', f).split('\n'))
+    bad += [(f, l) for l in show('HEAD', f).split('\n') if len(l) > 150 and l not in old and l in arch]
+if bad:
+    print(f'STOP: this push puts {len(bad)} archived line(s) back (a merge undid a cleanup). Delete them, commit, run again:')
+    for f, l in bad[:20]:
+        print(f'  {f}: {l[:90]}...')
+    sys.exit(1)
+PY
+}
+
 # Version clash (Nov 29, hit 4 times): two chats both bump to the same number and git
 # merges that silently. If this push changes game files and its version isn't above
 # main's, take main's + 0.001 for every ?v= tag and the start-screen text in index.html.
@@ -72,6 +93,7 @@ fix_version() {
 git fetch -q --depth=50 origin main || { echo "STOP: fetch failed"; exit 1; }
 rebase_on_main || { echo "$CLASH"; exit 1; }
 check_markers
+check_readded
 fix_version
 
 # Docs-only fast path (owner, Nov 29): notes can't break the game, so a push that only
@@ -86,6 +108,7 @@ if ! git diff --name-only origin/main HEAD | grep -qv '\.md$'; then
     fi
     rebase_on_main || { echo "$CLASH"; exit 1; }
     check_markers
+    check_readded
   done
   echo "STOP: push did not land after 6 tries. Run this again."; exit 1
 fi
@@ -108,6 +131,7 @@ for try in 1 2 3 4 5 6; do
   echo "Another chat landed first; putting this on top and trying again ($try/6)."
   rebase_on_main || { echo "$CLASH"; exit 1; }
   check_markers
+  check_readded
   fix_version   # the commits that just landed may have taken our number too
   if git diff --name-only "$checked" origin/main | grep -qv '\.md$'; then
     if ! python3 tools/check.py --quick $CHROME >/tmp/check.txt 2>&1; then

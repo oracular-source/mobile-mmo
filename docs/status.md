@@ -6,7 +6,7 @@ Each chat edits only its own row of the chats table (**keep it to Last / Next / 
 
 **Live version: v0.535** (Dec 14, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
-**Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
+**Goal (owner, Dec 13):** finish Zone 1 with everything in it, love pass included (`docs/zone1-finish.md`: fix and tune → tutorial and UI → love pass → final walk). When it goes to more friends is the owner's open call. Release roadmap on the board.
 
 ## Five chats: Code, Art 1, Art 2, Sound, Desk (owner, Nov 29; Art split in two late that night)
 Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks; never touches code). Sound split out of Code (Nov 29 night). Code, Art and Sound only build; long talks move to Desk. A feature needing code and art is done end to end by one chat. Parallel work happens inside a chat with helper agents: **as many as the job needs (owner, Nov 29), and say how many you used.** Push only with `bash tools/push.sh`.
@@ -17,10 +17,11 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | **Last:** v0.528 armed Warrior (sword + shield) walks and stands in 8 directions, teammates too; main swing drafted in 8 directions. **Next:** swing into the game once OK'd, then his skill thrust and bare punches, then the other 13 classes. **Waiting on owner:** north and south redrawn as slashes, A plain or B trail (Art lane showcase, v0.533 round). |
 | **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | **Last:** v0.519 batch (3 helpers): FL1 flames hide behind you when you stand in front + light shaft beams, HS1 horses snort and toss their heads (paddock + stable), SB1 stable master sells the horse; v0.514 new bank (temple front). v0.522: breath puff off the horse toss (owner). v0.519 round OK'd. v0.530: ED1 closed edges in every outdoor area following GEO1, dark rock past the rat tunnel; rares lit as before without the glowing shadow (RS1, v0.531). v0.533 (1 helper): GD1 the gravedigger's corner, FROG1 the frog's rock. **Waiting on owner:** a look at both; a run through the cistern. **Next:** ED1's entrance love pass (pilot crossroads → Wolfwood), CR1 critters (crows pilot). |
 | **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | **Last:** v0.525 the Bellringer's Toll sounds (cracked bell, no wind-up sound); spells and wading splash a little softer; fish leap approved. **Next:** S17, the other silent monster and boss moves; then one master volume raise (MASTER1). **Waiting on owner:** spell and splash level in play. |
-| **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Dec 14 evening:** TU1 wizard tutorial script approved (`docs/tutorial-script.md`, review page "Wizard tutorial script"; ready for Code after Phase A); new rules (backed-up lanes run 2–3 cards at once; big changes pilot on one example first); cards SB1 stable master, FROG1, critter rule in CR1, PXN1 Pixel notes routing; backlog: Oren the maker, the rift, smith takes blues/pinks, wading at edges, Ironshell shell-hide. **Now:** status and board trimmed (board 195 → 35 KB, old text in `docs/archive.md`). **Waiting on owner:** Elijah's and coworker's notes; PLAY1 watch list when he plays. |
+| **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Last:** Dec 14 21:30 check of every lane: board cleaned again (old Art 1 text had come back in a merge), finished Art 2 cards archived, push.sh now stops archived text from returning. **Next:** PLAY1 watch list when he plays. **Waiting on owner:** when Zone 1 goes to friends; Art 2 taking TU1's talk panel; Elijah's and coworker's notes. |
 
 ## Last shipped (newest first; last 15, older lines in `docs/archive.md`)
 - v0.534 Code: new top frames with portraits, effect timers and a quest line (UI1 pilot); ways out always on the map (MAP1)
+- Desk Dec 14: lane check; board cleaned again, push.sh stops archived board text from coming back; no game change
 - v0.533 Art 2: the gravedigger's corner (GD1) and the frog's rock (FROG1); waiting corpses can't be targeted before they rise; 1 helper
 - v0.531 Art 2: rare spawns lit the way they were, without the glowing shadow; rim removed (RS1)
 - v0.530 Art 2: closed edges in every outdoor area, following the geography pass; dark rock past the rat tunnel; rares glow without lighting the ground (ED1, RS1)
@@ -42,8 +43,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 - Working showcase = full archive ("Ashfen Hollow working showcase"); public showcase = curated reel ("Ashfen Hollow"). Showcase video draft 1 waits for owner notes.
 
 ## Open owner decisions
-- Decided Nov 29 (Desk): no casting while moving; pet control bar built now (Code 0b); death = soul you walk back to, no repairs (Art 1c). Still open: new spells auto-fill the bar; spellbook drag-and-drop in the UI pass. Quest line built (v0.241): tune `QUEST_XP` after the timed run.
+- Decided Nov 29 (Desk): no casting while moving; pet control bar built now (Code 0b); death = soul you walk back to, no repairs (Art 1c). New spells fill the bar in order (v0.521); putting spells on the bar is in UI2. Quest line built (v0.241): tune `QUEST_XP` after the timed run.
 - Name: **Oren's Eye** (working name since v0.406; trademark search before final). Story: "Oren the maker" on the backlog. Hunter: no orb, prove kills with task-only trophy drops.
-- Boss pass idea (backlog): Gnawbone's rats run faster; Skeleton King rips off his head and bats pour out of his body (replaces his skeleton adds); owner thinking it over.
 - Zone 2: levels 15–18 or 15–22; basic mount around level 10; faster climb / level cap; zones from a kit.
 - Notes from the playthrough decide what Items and Balance do next.
