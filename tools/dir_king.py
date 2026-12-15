@@ -149,10 +149,12 @@ S_ARM = mir(_sbody(_hb)); S_BARE = mir(_sbody(_hl))                          # w
 
 # ---- trunks seen from the other sides: ribs and hips only, rows 13-22; the cape and collar are laid round them ----
 RIB_SE = ["FFWWWbWWFk", "kkWWWbWWkk", "kkkkkkbkkk", "kWWWWWbWWk", "kkkkkkbkkk", "kkWWWbWWkk", ".kkkkkbkk.", "kwWWWWWwkk", "kwWWWbWWwk", "kbkkkkkkbk"]   # x 9
-RIB_E = ["FFFWWWWk.", "kkbWWWWk.", "kkkkkkbk.", "kkbWWWWWk", "kkkkkkkbk", "kkbWWWWk.", "kkkbkkk..", "kkwWWWwk.", "kkwbWWwk.", ".kkbkbkk."]             # x 9
-COLLAR = {'se': (["...kkkk.....kkkk..", ".kFFFfFFFFFFFfFFk.", "kFFfFFFFfFFFFFFfFk"], 3), 'e': (["...kkkk....kkk..", ".kFFfFFFFfFFFFk.", "kFFFFFfFFFFfFFFk"], 5),
+# side on (round 2, owner: the chest faced us): one narrow ribcage, spine at the back, ribs running to a short front edge, like dir_skel's E
+RIB_E = [".kwWWWk", "kbkkkwk", "kbWWWWk", "kbkkkwk", "kbWWWWk", ".kbkkk.", ".kbWWk.", ".kkbkk.", ".kwWWwk", ".kkbkbk"]             # x 10
+COLLAR = {'se': (["...kkkk.....kkkk..", ".kFFFfFFFFFFFfFFk.", "kFFfFFFFfFFFFFFfFk"], 3), 'e': (["..kkkkkk..", ".kFFfFFFk.", "kFFFFFfFFk", "kFfFFkkkk."], 7),
           'n': (["..kkkkk.....kkkkk..", ".kFFfFFFFfFFFFfFFk.", "kFFFFFfFFFFfFFFFFFk", ".kFfFFFFFFFFFFFfFk.", "..kkFFFfFFFFFFFkk.."], 3),
-          'ne': (["..kkkkk....kkkkk..", ".kFFfFFFFfFFFfFFk.", "kFFFFFfFFFFfFFFFFk", "kFfFFFFFFFFFFfFFk.", ".kkFFFfFFFFFFkkk.."], 3)}
+          # three-quarter from behind: the collar slants, far shoulder high and small, near shoulder low and round
+          'ne': (["..kkkkkkk......", ".kFFfFFFFkkkk..", "kFFFFFfFFFFFFk.", "kFfFFFFFFfFFFFk", ".kkFFFfFFFFFFfk", "...kkkFFFFfFFFk", "......kkkkkkkk."], 5)}
 # ---- legs from the hips down. Each: rows (the last one is row 28) and its left col ----
 L_S = {'st': ["kwk....kwk", "kWk....kWk", "kwk....kwk", "kwk....kwk", "wwwk..kwww", "kkk....kkk"],
        'a': ["kwk....kwk", "kWk....kWk", "kwk....kbk", "kwk...kbwk", "kwk...kwwk", "kwwwk..kk.", ".kkk......"]}
@@ -169,10 +171,10 @@ LEGS = {'s': ([L_S['a'], L_S['st'], mir(L_S['a']), L_S['st']], L_S['st'], 8), 's
         'e': ([L_E['a'], L_E['p'], L_E['b'], L_E['q']], L_E['st'], 10), 'n': ([L_N['a'], L_N['st'], mir(L_N['a']), L_N['st']], L_N['st'], 7),
         'ne': ([L_N['a'], L_N['st'], mir(L_N['a']), L_N['st']], L_N['st'], 8)}
 SWORD = ["..k..", ".kYk.", ".kok.", ".kwW.", ".kWwk", "kyyyk"] + [".kgk.", ".kGk."] * 4 + [".kgk.", ".kGk.", ".klk.", ".klk.", "..k.."]   # planted, rows 10-28, blade on col 2
-GRIP = {'s': (1, 0), 'se': (1, 0), 'sw': (-1, 1), 'e': (19, 0), 'w': (1, 1), 'n': (22, 1), 'ne': (19, 0), 'nw': (23, 1)}   # sword's left col, under his body?
+GRIP = {'s': (1, 0), 'se': (1, 0), 'sw': (-1, 1), 'e': (19, 0), 'w': (1, 1), 'n': (22, 1), 'ne': (19, 0), 'nw': (22, 1)}   # sword's left col, under his body?
 # the skull held up: left col and top row of the skull, shoulder, elbow, behind him?
 UP = {'s': (18, -9, (20, 10), (22, 6), 0), 'se': (17, -11, (18, 11), (21, 5), 1), 'sw': (18, -8, (19, 11), (22, 7), 0),
-      'e': (-6, -10, (7, 11), (3, 5), 1), 'w': (18, -9, (17, 12), (21, 6), 0), 'n': (-7, -9, (4, 11), (1, 6), 0), 'ne': (-5, -11, (6, 11), (3, 5), 1), 'nw': (-6, -8, (5, 12), (2, 7), 0)}
+      'e': (-5, -10, (9, 11), (4, 5), 1), 'w': (17, -9, (14, 12), (19, 7), 0), 'n': (-7, -9, (4, 11), (1, 6), 0), 'ne': (-5, -11, (6, 11), (3, 5), 1), 'nw': (-6, -8, (6, 13), (3, 8), 0)}
 BASE = {'s': 's', 'n': 'n', 'se': 'se', 'sw': 'se', 'e': 'e', 'w': 'e', 'ne': 'ne', 'nw': 'ne'}; FLIP = ('sw', 'w', 'nw')
 HEM, HEM2 = (0, 0, 1, 0, 2, 1, 0, 1), (1, 0, 0, 1, 0, 0, 2)
 
@@ -196,13 +198,12 @@ def body(v, headless=False, beat=None, dy=0, lean=0, pop=0, arm=True, jig=0, hea
     else:
         if b in ('se', 'e'):
             if b == 'se': lay(c, F(v, cape(13 + dy, 26, (15 + L, 16), (18 + L, 20), 'pQpq', HEM2, sway)))     # the strip of cape on his far side
-            putf(c, v, legs, lx, legy); putf(c, v, RIB_SE if b == 'se' else RIB_E, 9 + L, 13 + dy)
+            putf(c, v, legs, lx, legy); putf(c, v, RIB_SE if b == 'se' else RIB_E, 9 + L + (b == 'e'), 13 + dy)
             if b == 'se': lay(c, F(v, cape(13 + dy, 27, (5 + L, 2), (8 + L, 8), 'qppQpqpQQpq', HEM, sway)))
-            else: lay(c, F(v, cape(13 + dy, 27, (6 + L, 0), (10 + L, 9), 'qppQpqppQpqpQQpq', HEM, 1.5 * sway - (beat is not None))))   # side: it trails behind him
+            else: lay(c, F(v, cape(13 + dy, 27, (7 + L, 1), (10 + L, 10), 'qppQpqppQpqpQQpq', HEM, 1.5 * sway - (beat is not None))))   # side: it trails behind him
         else:
-            if b == 'ne': putf(c, v, ["kWWk", "kwk.", "kkbk", "kWWk", "kkbk", "kWWk", "kkk.", "kwWk", "kwWk", "kbkk", "kwk.", "kwk."], 17 + L, 13 + dy)   # a sliver of his ribs past the cape
             putf(c, v, legs, lx, legy)
-            a, z = ((5 + L, 2), (19 + L, 22)) if b == 'n' else ((5 + L, 1), (17 + L, 18))
+            a, z = ((5 + L, 2), (19 + L, 22)) if b == 'n' else ((6 + L, 2), (17 + L, 18))
             side = -sway if v == 'nw' else sway                                                         # drags less toward the sword, so the blade always shows
             lay(c, F(v, cape(13 + dy, 26, a, z, 'qpQQpqppQQpqqpQQppqpQQpq' if b == 'n' else 'qppQQpqpQQppqpQQpqpQpq', HEM, (0.5 if side > 0 else 1.6) * sway)))
         rows, x = COLLAR['n' if b == 'n' else b]
@@ -217,7 +218,7 @@ def body(v, headless=False, beat=None, dy=0, lean=0, pop=0, arm=True, jig=0, hea
         put(c, NECK, 11 + L, 7 + dy)
         return c
     if arm and not pop:
-        if v == 'w': lay(c, bone((15 + L, 13 + dy), (17 + L, 17 + dy), (16 + L, 22 + dy)))      # near side: his free arm hangs down over the cape
+        if v == 'w': lay(c, bone((13 + L, 13 + dy), (15 + L, 17 + dy), (14 + L, 22 + dy)))      # near side: his free arm hangs down over the cape
         if v == 'sw': lay(c, bone((20 + L, 13 + dy), (21 + L, 17 + dy), (20 + L, 22 + dy)))
         if v == 'se': lay(c, bone((19 + L, 14 + dy), (20 + L, 17 + dy), (20 + L, 21 + dy)))
     if not head: return c
@@ -229,22 +230,30 @@ def body(v, headless=False, beat=None, dy=0, lean=0, pop=0, arm=True, jig=0, hea
     hand = blank()
     if pop:                                                                                        # his hand on the side of his skull, elbow out
         side = {'s': 1, 'se': 1, 'sw': 1, 'w': 1, 'e': -1, 'n': -1, 'ne': -1, 'nw': -1}[v]; X = lambda q: 12 + L + side * q
-        lay(hand, bone((X(8), 12 + dy), (X(11), 9 + dy), (X(10), 6 + top), (X(7), 5 + top)))
+        lay(hand, bone((X({'e': 4, 'w': 2}.get(v, 8 if v != 'ne' else 6)), 12 + dy), (X(11), 9 + dy), (X(10), 6 + top), (X(7), 5 + top)))
     if v in ('e', 'se', 'ne'): put(c, ["".join(r[OX:OX + 30]) for r in hand[OY:OY + 20]], 0, 0, True); put(c, H, hx, top)
     else:
         put(c, H, hx, top); paint(c, {(x - OX, y - OY): ch for y, r in enumerate(hand) for x, ch in enumerate(r) if ch != '.'})
     return c
 
 
-def hold(c, v, dy=0, lift=0, dx=0):
-    """The planted sword in his right hand."""
-    x, under = GRIP[v]; y = 10 - lift; x += dx
-    if v == 'w': lay(c, bone((7, 15), (3, 14)), True)
-    if v == 'e': lay(c, bone((10, 14), (14, 17), (20 + dx, 14 - lift)))
-    if v == 'ne': lay(c, bone((17, 13), (19, 16), (21 + dx, 14 - lift)))
-    put(c, SWORD, x, y, under)
-    if v in ('n', 'nw'): paint(c, {(x + 1, y + 3): 'w', (x + 1, y + 4): 'W', (x, y + 4): 'k'})   # his fingers round the grip
-    return c
+ARM = {'e': ((13, 13), (17, 15), (21, 14)), 'w': ((10, 14), (7, 15), (3, 14)), 'ne': ((17, 14), (19, 16), (21, 14)),
+       'n': ((17, 13), (21, 15), (24, 14)), 'nw': ((17, 13), (21, 15), (24, 14)), 'sw': ((6, 13), (3, 15), (1, 14))}   # sword arm: shoulder, elbow, hand (w, n, nw, sw: the far arm, coming out from behind him)
+CARRY = 2                                                                    # walking, he carries the sword this far up
+
+
+def sword_arm(v, up=0):
+    """Shoulder, arm, hand and sword as ONE piece, measured from his trunk. up: hand, elbow and sword raised together."""
+    g = blank(); x, under = GRIP[v]
+    if v in ARM: a, e, h = ARM[v]; lay(g, bone(a, (e[0], e[1] - up), (h[0], h[1] - up)))
+    put(g, SWORD, x, 10 - up)
+    if v in ('n', 'nw'): paint(g, {(x + 1, 13 - up): 'w', (x + 1, 14 - up): 'W', (x, 14 - up): 'k'})   # his fingers round the grip
+    return g
+
+
+def hold(c, v, dy=0, up=0):
+    """Puts that one piece on him. It only ever moves with the trunk's own bob (dy), so the arm can't stretch or bounce."""
+    return put(c, [''.join(r) for r in sword_arm(v, up)], -OX, dy - OY, GRIP[v][1])
 
 
 def approved(rows, left, below=0):
@@ -257,7 +266,7 @@ def stand(v, hl=False, jig=0):
     return hold(body(v, hl, jig=jig), v)
 
 
-def walk(v, hl=False): return [hold(body(v, hl, i, dy), v, dy, 1 - dy) for i, dy in enumerate((1, 0, 1, 0))]
+def walk(v, hl=False): return [hold(body(v, hl, i, dy), v, dy, CARRY) for i, dy in enumerate((1, 0, 1, 0))]
 
 
 def idle(v):
@@ -279,10 +288,10 @@ def swing(v, hl=False):
     f = {}; st = lambda dy=0, lean=0, beat=None, look=v: body(look, hl, beat, dy, lean, arm=True)
     if v in 'ew':
         m = (lambda p: p) if v == 'e' else (lambda p: {(24 - x, y): ch for (x, y), ch in p.items()}); s = 1 if v == 'e' else -1; u = v == 'w'
-        f['wind'] = lay(lay(st(0, -s), m(blade(18, -3, 135)), True), m(bone((11 - 1, 14) if not u else (15, 12), (21, 6), (18, -3))), u)
-        f['smear'] = lay(paint(st(0, s, 2), m(SMEAR_E), u), m(bone((12, 14) if not u else (16, 13), (20, 9))), u)
-        f['hit'] = lay(paint(st(1, s, 2), m(HIT_E), u), m(bone((17, 13), (20, 13), (23, 16))), u)
-        f['rec'] = lay(paint(st(), m(REC_E), u), m(bone((10, 14) if not u else (16, 14), (16, 16), (21, 14))), u)
+        f['wind'] = lay(lay(st(0, -s), m(blade(18, -3, 135)), True), m(bone((12, 13), (20, 6), (18, -3))), u)
+        f['smear'] = lay(paint(st(0, s, 2), m(SMEAR_E), u), m(bone((13, 13), (20, 9))), u)
+        f['hit'] = lay(paint(st(1, s, 2), m(HIT_E), u), m(bone((14, 13), (20, 13), (23, 16))), u)
+        f['rec'] = lay(paint(st(), m(REC_E), u), m(bone((13, 13), (17, 15), (21, 14))), u)
     elif v == 's':
         f['wind'] = approved((FX['f']['hwind'] if hl else POSES['wind'])['rows'], -7 if hl else 0)
         c = paint(st(1, 0, 0), sweep(13, 12, 11.5, 19.5, 128, 258)); f['smear'] = lay(lay(c, blade(9, 17, 270, 12)), bone((5, 13), (5, 16), (9, 17)))
@@ -402,6 +411,15 @@ def clips(out):
     for i, c in enumerate((rows_px(KING), VIEWS['se']['stand'], old, HL_VIEWS['se']['stand'])):
         x, y = (i % 2) * 58, (i // 2) * 52; shadow(im, x + 33, y + 48); im.alpha_composite(img(c).crop((2, 0, 60, 50)), (x, y))
     im.resize((im.width * 6, im.height * 6), Image.NEAREST).save(out + '/king-today.png')
+
+
+def check_arms():
+    """Proof for round 2: in all four walking beats the arm + hand + sword are the same pixels, at the same spot on the trunk."""
+    for n, D in (('head on', VIEWS), ('headless', HL_VIEWS)):
+        for v in ORDER:
+            g = sword_arm(v, CARRY); px = [(x, y, ch) for y, r in enumerate(g) for x, ch in enumerate(r) if ch != '.']; hid = []
+            for c, dy in zip(D[v]['walk'], (1, 0, 1, 0)): hid.append(sum(c[y + dy][x] != ch for x, y, ch in px))
+            print('%-9s %-2s %3d px, covered by his body per beat: %s' % (n, v, len(px), hid))
 
 
 if __name__ == '__main__':

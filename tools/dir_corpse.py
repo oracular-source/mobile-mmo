@@ -16,6 +16,7 @@ ATTACK: the game has no drawn attack for him today (a 6 px slide and a floating 
 slides them 0.5 / 1 / 0.35 of lunge 6 on smear / hit / recover, so the pictures keep the feet put and only the trunk leans.
 REFERENCES (technique only, CC0 zombie sheets on OpenGameArt): from the front the face is the biggest thing and the arms frame the
 chest; from the side the jaw juts past the brow; from behind the skull is one clean pale shape with nothing on it.
+ROUND 2 (owner: north arms too long, no shoulders): back(), ARM_MAX, and shoulder caps on N / NE / NW.
   python3 tools/dir_corpse.py <out folder>   -> turntable.png, walk.png, attack.png, the owner's GIFs"""
 import math, os, sys
 from PIL import Image
@@ -44,8 +45,11 @@ HEAD = {
  'e': ([".......kkkkk...", "......kdsSSsk..", ".....kdsSSSSsk.", ".....kdssSShSk.", ".....kddsSSSSk.", "......kddsshk..", "......kkdsWhk..", "........kdssk..", ".........kkk..."], 1)}
 TRUNK = {
  's': (["...kkkkkkkkk...", "...kqcCCCcqk...", "...kqCCCCCqk...", "...kqCCxCCqk...", "...kqcxhxCqk...", "...kqCCmCcqk...", "...kqkcmckqk..."], 7),
- 'n': (["....kkkkkkk....", "...kqcCCCcqk...", "...kqcCCCCqk...", "...kqCCcCCqk...", "...kqcCcCCqk...", "...kqcCcCcqk...", "...kqcCCcCqk...", "...kqkcCckqk..."], 6),
- 'ne': (["....kkkkkk.....", "...kqcCCCck....", "...kqcCCCCck...", "...kqcCcCCck...", "...kqcCcCCqk...", "...kqcCCcCqk...", "...kqcCCcCqk...", "...kqkcCckqk..."], 6),
+ # Round 2 (owner: from the north the arms were too long and he had no shoulders). The back now has bare shoulder caps on the front
+ # view's shoulder row and width (cols 0-14), and the upper arms hang from them, elbows out. The forearms go away from us, so
+ # they are in front of him: the shoulders and elbows show, never the hands.
+ 'n': (["....kkkkkkk....", "..kkqcCCCcqkk..", ".kdsqCCCCCqsSk.", "kdskqCCcCCqksSk", "kdskqcCcCCqksSk", "kddkqcCcCcqkssk", ".kkkqcCCcCqkkk.", "...kqkcCckqk..."], 6),
+ 'ne': (["....kkkkkk.....", "..kkqcCCCCkk...", ".kdsqcCCCCsSk..", ".kdkqcCcCCsSk..", ".kkkqcCcCCqk...", "...kqcCCcCqk...", "...kqcCCcCqk...", "...kqkcCckqk..."], 6),
  'e': (["....kkkk.......", "...kqcCck......", "...kqcCCck.....", "...kqcCCCck....", "...kqcCCCck....", "...kqcCCxck....", "...kqcCxhqk....", "...kqcCCmqk....", "....kqcmqk....."], 5)}
 
 # ---- legs, rows 14-19. Right leg: tT and a dark foot. Left leg: tt and a bare pale foot, the one he drags. ----
@@ -124,6 +128,9 @@ def arm(pts, hand, lit=True):
     return px
 
 
+HAND_N = {(12, 5): 's', (13, 5): 'S', (12, 6): 's', (13, 6): 'S'}
+
+
 def flip(px): return {(BW - 1 - x, y): ch for (x, y), ch in px.items()}
 def move(px, dx, dy): return {(x + dx, y + dy): ch for (x, y), ch in px.items()}
 
@@ -140,11 +147,12 @@ def arms(c, v, dy, lean, sag=0, right=True, left=True, part=None):
         if right: put(c, CLAW_S, lean, 7 + dy + sag)
         if left: put(c, [r.replace('S', 'z').replace('s', 'd').replace('z', 's') if i < 3 else r for i, r in enumerate(mir(CLAW_S, 5))], 10 + lean, 8 + dy + sag)
     if v == 'n' and part == 'under':
-        if right: lay(c, move(arm([(11, 9), (14, 9), (15, 6)], [(0, -1), (1, -1), (2, 0), (2, -1), (1, -2)]), lean, dy + sag))
-        if left: lay(c, move(arm([(2, 10), (-1, 10), (-2, 7)], [(0, -1), (1, -1), (-1, 0), (-1, -1), (0, -2)], False), lean, dy + sag))
-    if v in ('ne', 'nw'):
+        return   # his hands reach away from us, so his own shoulders hide them (the fingertips read as lumps on the shoulders)
+        if right: lay(c, move(HAND_N, lean, dy + sag))
+        if left: lay(c, move({(14 - x, y + 1): {'S': 's', 's': 'd'}[ch] for (x, y), ch in HAND_N.items()}, lean, dy + sag))
+    if v in ('ne', 'nw'):     # the far arm is behind his head and the near one: only its fingertips show
         f = (lambda p: p) if v == 'ne' else flip
-        near, far = arm([(10, 9), (16, 7)], REACH), arm([(11, 7), (16, 4)], REACH, False)
+        near, far = arm([(11, 8), (13, 9), (15, 8)], REACH), {(14, 7): 'd', (15, 7): 's', (15, 6): 'd', (16, 6): 's'}
         rn = v == 'ne'    # facing up-right his near arm is the right one, facing up-left the left one
         if part == 'under' and (left if rn else right): lay(c, move(f(far), lean, dy + sag))
         if part == 'over' and (right if rn else left): lay(c, move(f(near), lean, dy + sag))
@@ -228,6 +236,33 @@ OPEN_L = [(-1, -1), (-1, 0), (-1, 1), (-2, -1), (-2, 1), (-1, 2), (-3, 2), (-3, 
 OPEN_DN = [(-1, 1), (0, 1), (1, 1), (2, 1), (-1, 2), (1, 2), (3, 2)]
 
 
+CLAW_UP = [(-1, -1), (0, -1), (1, -1), (2, -1), (-2, -2), (0, -2), (2, -2)]
+ARM_MAX = 10     # shoulder to fingertip, measured along the side view's arm (cols 8-16, hand drooping 2)
+
+
+def back(legs, dy, lean, pts, hand, up=0, rake=None):
+    """The back view with his right arm thrown: the trunk twists (up: the right shoulder rises and the left one drops), the arm
+    grows out of the shoulder cap, the head stays in front of it, the left arm hangs low and tucked."""
+    n = sum(max(abs(b[0] - a[0]), abs(b[1] - a[1])) for a, b in zip(pts, pts[1:])) + max(max(abs(x), abs(y)) for x, y in hand)
+    assert n <= ARM_MAX, n
+    c = blank()
+    if rake: paint(c, rake)
+    put(c, legs, 0, 14)
+    T = [list(r) for r in TRUNK['n'][0]]
+    for j in range(3, 7):                                     # the right upper arm is in the air: only the side of the shirt there
+        T[j][11] = 'k'
+        for i in range(12, 15): T[j][i] = '.'
+    T[3][12] = 'k'
+    if up:
+        L = [r[:4] for r in T]; blk = list('....')
+        for j in range(len(T)): T[j][:3] = (L[j - 1] if 2 <= j else blk)[:3]
+        T[1][2:4] = list('.k'); T[2][2:4] = list('kk'); T[3][3] = 's'; T[7][:3] = list('.kk')
+    put(c, [''.join(r) for r in T], lean, 6 + dy)
+    lay(c, move(arm(pts, hand), lean, 0))
+    put(c, HEAD['n'][0][:6], lean, dy)
+    return c
+
+
 def claw(v):
     """wind (right arm cocked, trunk back), smear (the rake), hit (trunk thrown forward, arm down on you), rec."""
     st, step = LEGS[v][0], LEGS[v][1][0]; f = {}
@@ -245,11 +280,11 @@ def claw(v):
         f['hit'] = lay(body(v, step, 2, 0, 0, False), arm([(2, 10), (5, 14), (9, 16)], OPEN_DN))
         f['rec'] = lay(body(v, st, 1, 0, 1, False), arm([(2, 9), (1, 12), (2, 14)], DN))
     else:
-        f['wind'] = lay(body(v, st, 1, -1, 0, False), arm([(10, 8), (14, 5), (14, 0)], OPEN_UP), True)
-        c = body(v, step, 0, 0, 0, False); paint(c, sweep(8, 4, 5, 11.5, -5, 105), True)
-        f['smear'] = lay(c, arm([(11, 7), (12, 1), (6, -5)], OPEN_L), True)
-        f['hit'] = lay(body(v, step, 0, -1, 0, False), arm([(11, 7), (12, 0), (5, -3)], OPEN_L), True)
-        f['rec'] = lay(body(v, st, 0, 0, 1, False), arm([(11, 8), (13, 4), (12, 1)], UP), True)
+        # Every arm starts in the shoulder cap and is at most ARM_MAX long, shoulder to fingertip, as in the approved view.
+        f['wind'] = back(st, 1, 0, [(12, 9), (14, 6), (13, 3)], [(0, -1), (1, -1), (2, -1), (0, -2), (2, -2)])
+        f['smear'] = back(step, 0, 0, [(12, 7), (13, 3), (12, -1)], CLAW_UP, up=1, rake=sweep(9, 6, 5, 12, -25, 72))
+        f['hit'] = back(step, 1, -1, [(12, 7), (12, 3), (10, -1)], CLAW_UP, up=1)
+        f['rec'] = back(st, 1, 0, [(12, 9), (14, 8), (13, 5)], [(0, -1), (1, -1)])
     return f
 
 

@@ -3,7 +3,119 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.592",
+   "version": "v0.597",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.597-king-walk.gif",
+   "title": "ROUND 2: the Skeleton King, walking",
+   "note": "Your note: the sword arm bounced. Arm, hand and sword are now one piece that moves with his body, in all eight ways. Left and right are true side views: narrow ribs, spine at the back, one shoulder. The two back corners turn away more.",
+   "ask": [
+    "Does the sword arm stay put now, and is his chest turned far enough?"
+   ]
+  },
+  {
+   "version": "v0.597",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.597-king-headless-walk.gif",
+   "title": "ROUND 2: the Skeleton King, headless, walking",
+   "note": "The same fixes with his head off.",
+   "ask": [
+    "When he walks away from you, should the head look forward (as drawn) or back at you?"
+   ]
+  },
+  {
+   "version": "v0.597",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.597-king-stand.gif",
+   "title": "ROUND 2: the Skeleton King, standing",
+   "note": "The same new shoulders and chest."
+  },
+  {
+   "version": "v0.597",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.597-king-attack.gif",
+   "title": "ROUND 2: the Skeleton King, swinging",
+   "note": "You liked the swing, so it moves the same. Only his side-on body changed, to match the walk."
+  },
+  {
+   "version": "v0.597",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.597-king-headless-attack.gif",
+   "title": "ROUND 2: the Skeleton King, headless swing",
+   "note": "Same.",
+   "ask": [
+    "He would turn to face you to rip his head off and to die, since those are only drawn from the front. Fine?"
+   ]
+  },
+  {
+   "version": "v0.597",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.597-king-headless-stand.gif",
+   "title": "ROUND 2: the Skeleton King, headless, standing",
+   "note": "All eight ways."
+  },
+  {
+   "version": "v0.597",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.597-corpse-walk.gif",
+   "title": "ROUND 2: the shambling corpse, walking",
+   "note": "Your note: long arms and no shoulders from the north. He has rounded shoulders now, and his arms reach away from you, so you only see the elbows. The two back corners have shorter arms too.",
+   "ask": [
+    "Do the shoulders fix him walking away from you?"
+   ]
+  },
+  {
+   "version": "v0.597",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.597-corpse-attack.gif",
+   "title": "ROUND 2: the shambling corpse, clawing",
+   "note": "Away from you (top left): a shorter arm that starts at the shoulder, goes up beside his head and claws past it.",
+   "ask": [
+    "One-armed claw, or should he grab with both arms?"
+   ]
+  },
+  {
+   "version": "v0.597",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.597-corpse-stand.gif",
+   "title": "ROUND 2: the shambling corpse, standing",
+   "note": "He sags and his head lolls; today he stands completely still.",
+   "ask": [
+    "Keep the sag and head loll?"
+   ]
+  },
+  {
+   "version": "v0.597",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.597-bride-attack.gif",
+   "title": "ROUND 2: the Weeping Bride, clawing",
+   "note": "Smaller, thinner hands with separate fingers and pointed nails. Same movement and timing.",
+   "ask": [
+    "Dainty enough, and do the claws show?",
+    "From behind she is a plain veil. Leave it, or add a ribbon or dead roses?"
+   ]
+  },
+  {
+   "version": "v0.597",
    "date": "2026-12-15",
    "lane": "art2",
    "tag": "Borders, 1 for 1",
@@ -15,7 +127,7 @@
    ]
   },
   {
-   "version": "v0.592",
+   "version": "v0.597",
    "date": "2026-12-15",
    "lane": "art2",
    "tag": "Borders, 1 for 1",
@@ -42,7 +154,8 @@
    "note": "New: today he only slides at you. Now his right arm winds up and claws, in four directions.",
    "ask": [
     "One-armed claw, or should he grab with both arms?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.592",
@@ -54,7 +167,8 @@
    "note": "New: today he stands completely still. Here he sags and his head lolls.",
    "ask": [
     "Keep the sag and head loll, or should he stand still?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.592",
@@ -84,7 +198,8 @@
    "note": "Second half of the fight: he keeps his head up in his left hand while he walks.",
    "ask": [
     "When he walks away from you, should the head look forward (as drawn) or back at you?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.592",
@@ -96,7 +211,8 @@
    "note": "Same swing, with his head held clear of it.",
    "ask": [
     "He would turn to face you to rip his head off and to die, since those are only drawn from the front. Fine?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.592",
@@ -117,7 +233,8 @@
    "note": "She glides, her train dragging behind. Facing you is today's picture, unchanged.",
    "ask": [
     "From behind she is a plain veil. Leave it, or add something like a ribbon or dead roses?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.592",
@@ -145,146 +262,6 @@
    "file": "v0.587-bell-live.mp4",
    "title": "LIVE: your bell, between middle and slow",
    "note": "Four rings, one every swing, 1.65 seconds apart. Sound on; it is louder here than in the game."
-  },
-  {
-   "version": "v0.586",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "The bell tower",
-   "file": "v0.586-bell-quick.mp4",
-   "title": "DRAFT 1, quick: 7 short rings",
-   "note": "One ring every swing, 0.8 seconds apart. This is the one you leaned toward. Sound on; all three are louder here than in the game."
-  },
-  {
-   "version": "v0.586",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "The bell tower",
-   "file": "v0.586-bell-middle.mp4",
-   "title": "DRAFT 2, middle: 5 rings",
-   "note": "One ring every swing, 1.2 seconds apart. Each ring lasts a bit longer."
-  },
-  {
-   "version": "v0.586",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "The bell tower",
-   "file": "v0.586-bell-slow.mp4",
-   "title": "DRAFT 3, slow: 3 long rings",
-   "note": "One ring every swing, 2.1 seconds apart. The long ring you know; the bell swings slowly to match it."
-  },
-  {
-   "version": "v0.586",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "The bell tower",
-   "title": "Which bell?",
-   "note": "In all three, each ring starts right as the bell reaches the end of its swing. The bell now in the game still has silent swings between its rings.",
-   "ask": [
-    "Quick, middle or slow?"
-   ],
-   "for": [
-    "v0.586-bell-quick.mp4",
-    "v0.586-bell-middle.mp4",
-    "v0.586-bell-slow.mp4"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.586",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "Monsters in 8 directions",
-   "file": "v0.586-skel-swing.gif",
-   "title": "LIVE: the swing, second pass",
-   "note": "Top left is new: away from you, he cocks the sword over his head and slashes right across the top. The bent sword tip is fixed in every direction. Once at game speed, then with the strike slowed down.",
-   "ask": [
-    "Does the swing away from you (top left) read now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.586",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "Monsters in 8 directions",
-   "file": "v0.586-skel-ingame.mp4",
-   "title": "LIVE: the crypt skeleton in the game",
-   "note": "He walks all eight ways and swings up, down, left or right. You jump from side to side on purpose."
-  },
-  {
-   "version": "v0.585",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "Monsters in 8 directions",
-   "file": "v0.585-skel-ingame.mp4",
-   "title": "DRAFT: the crypt skeleton turns to face you",
-   "note": "The real game, lit up so you can see. He swings at you from all four sides, then follows you around. You jump from side to side on purpose. Not in your game yet.",
-   "ask": [
-    "Happy with him? Then the rest of the undead get the same: the shambling corpse, the Skeleton King and the Weeping Bride."
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.585",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "Monsters in 8 directions",
-   "file": "v0.585-skel-walk.gif",
-   "title": "DRAFT: walking, all eight ways",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Bottom right is the picture you approved, unchanged when he stands.",
-   "ask": [
-    "He holds his sword in his left hand, as in today's picture. Keep him left-handed, or right-handed like the players?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.585",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "Monsters in 8 directions",
-   "file": "v0.585-skel-swing.gif",
-   "title": "DRAFT: the swing, four ways",
-   "note": "Once at game speed, then once with the strike slowed down. Top row: away from you, then right. Bottom row: left, then toward you.",
-   "ask": [
-    "Does the swing away from you (top left) read as a hit?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.585",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "1 for 1 borders",
-   "file": "v0.585-graveyard-in.mp4",
-   "title": "LIVE: crossroads into the graveyard, 1 for 1",
-   "note": "The fence, torches and graves are there ahead of you, and nothing moves as you cross. Monsters are kept calm for the film.",
-   "ask": [
-    "Does this one feel like one place too?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.585",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "1 for 1 borders",
-   "file": "v0.585-graveyard-back.mp4",
-   "title": "LIVE: and back to the crossroads",
-   "note": "The road, the trees and the lantern are in view before you cross. You can also wade over along the creek."
-  },
-  {
-   "version": "v0.585",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "The bell tower",
-   "file": "v0.585-bell-toll.mp4",
-   "title": "LIVE: the bell swings when it tolls",
-   "note": "Play it with your sound on. It winds up, strikes at the end of each swing, then settles. In the game it tolls about once a minute; the wait is cut short here.",
-   "ask": [
-    "Big enough a swing, or wilder?"
-   ],
-   "answered": true
   }
  ]
 }

@@ -1,5 +1,117 @@
 [
  {
+  "version": "v0.597",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.597-king-walk.gif",
+  "title": "ROUND 2: the Skeleton King, walking",
+  "note": "Your note: the sword arm bounced. Arm, hand and sword are now one piece that moves with his body, in all eight ways. Left and right are true side views: narrow ribs, spine at the back, one shoulder. The two back corners turn away more.",
+  "ask": [
+   "Does the sword arm stay put now, and is his chest turned far enough?"
+  ]
+ },
+ {
+  "version": "v0.597",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.597-king-headless-walk.gif",
+  "title": "ROUND 2: the Skeleton King, headless, walking",
+  "note": "The same fixes with his head off.",
+  "ask": [
+   "When he walks away from you, should the head look forward (as drawn) or back at you?"
+  ]
+ },
+ {
+  "version": "v0.597",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.597-king-stand.gif",
+  "title": "ROUND 2: the Skeleton King, standing",
+  "note": "The same new shoulders and chest."
+ },
+ {
+  "version": "v0.597",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.597-king-attack.gif",
+  "title": "ROUND 2: the Skeleton King, swinging",
+  "note": "You liked the swing, so it moves the same. Only his side-on body changed, to match the walk."
+ },
+ {
+  "version": "v0.597",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.597-king-headless-attack.gif",
+  "title": "ROUND 2: the Skeleton King, headless swing",
+  "note": "Same.",
+  "ask": [
+   "He would turn to face you to rip his head off and to die, since those are only drawn from the front. Fine?"
+  ]
+ },
+ {
+  "version": "v0.597",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.597-king-headless-stand.gif",
+  "title": "ROUND 2: the Skeleton King, headless, standing",
+  "note": "All eight ways."
+ },
+ {
+  "version": "v0.597",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.597-corpse-walk.gif",
+  "title": "ROUND 2: the shambling corpse, walking",
+  "note": "Your note: long arms and no shoulders from the north. He has rounded shoulders now, and his arms reach away from you, so you only see the elbows. The two back corners have shorter arms too.",
+  "ask": [
+   "Do the shoulders fix him walking away from you?"
+  ]
+ },
+ {
+  "version": "v0.597",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.597-corpse-attack.gif",
+  "title": "ROUND 2: the shambling corpse, clawing",
+  "note": "Away from you (top left): a shorter arm that starts at the shoulder, goes up beside his head and claws past it.",
+  "ask": [
+   "One-armed claw, or should he grab with both arms?"
+  ]
+ },
+ {
+  "version": "v0.597",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.597-corpse-stand.gif",
+  "title": "ROUND 2: the shambling corpse, standing",
+  "note": "He sags and his head lolls; today he stands completely still.",
+  "ask": [
+   "Keep the sag and head loll?"
+  ]
+ },
+ {
+  "version": "v0.597",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.597-bride-attack.gif",
+  "title": "ROUND 2: the Weeping Bride, clawing",
+  "note": "Smaller, thinner hands with separate fingers and pointed nails. Same movement and timing.",
+  "ask": [
+   "Dainty enough, and do the claws show?",
+   "From behind she is a plain veil. Leave it, or add a ribbon or dead roses?"
+  ]
+ },
+ {
   "version": "v0.592",
   "date": "2026-12-15",
   "tag": "Character: 8 directions, robes",
@@ -21,7 +133,7 @@
   "note": "Same clip at game speed."
  },
  {
-  "version": "v0.592",
+  "version": "v0.597",
   "date": "2026-12-15",
   "lane": "art2",
   "tag": "Borders, 1 for 1",
@@ -33,7 +145,7 @@
   ]
  },
  {
-  "version": "v0.592",
+  "version": "v0.597",
   "date": "2026-12-15",
   "lane": "art2",
   "tag": "Borders, 1 for 1",
@@ -60,7 +172,8 @@
   "note": "New: today he only slides at you. Now his right arm winds up and claws, in four directions.",
   "ask": [
    "One-armed claw, or should he grab with both arms?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.592",
@@ -72,7 +185,8 @@
   "note": "New: today he stands completely still. Here he sags and his head lolls.",
   "ask": [
    "Keep the sag and head loll, or should he stand still?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.592",
@@ -102,7 +216,8 @@
   "note": "Second half of the fight: he keeps his head up in his left hand while he walks.",
   "ask": [
    "When he walks away from you, should the head look forward (as drawn) or back at you?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.592",
@@ -114,7 +229,8 @@
   "note": "Same swing, with his head held clear of it.",
   "ask": [
    "He would turn to face you to rip his head off and to die, since those are only drawn from the front. Fine?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.592",
@@ -135,7 +251,8 @@
   "note": "She glides, her train dragging behind. Facing you is today's picture, unchanged.",
   "ask": [
    "From behind she is a plain veil. Leave it, or add something like a ribbon or dead roses?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.592",

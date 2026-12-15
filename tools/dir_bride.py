@@ -190,77 +190,90 @@ def line(a, b):
     return [(round(a[0] + (b[0] - a[0]) * i / n + 1e-6), round(a[1] + (b[1] - a[1]) * i / n + 1e-6)) for i in range(n + 1)]
 
 
-def paint(c, px, under=False, outline=True):
-    out = dict(px)
-    if outline:
-        for x, y in px:
-            for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)): out.setdefault(q, 'k')
-    for (x, y), ch in out.items():
+def paint(c, px, under=False):
+    for (x, y), ch in px.items():
         X, Y = OX + x, OY + y
         if 0 <= X < CW and 0 <= Y < CH and not (under and c[Y][X] != '.'): c[Y][X] = ch
     return c
 
 
-def arm(pts, aim):
-    """A veiled arm through pts, 1 px of grey sleeve like the approved one, and her white hand: a palm with two fingers toward aim."""
-    px = {}
+# Rounds 2-3 (owner, Dec 15: "more dainty hands and some claws for the clawing"; the motion stays). One small hand, the same everywhere:
+# at most 5 px across with its outline (narrower than her face), a 1 px wrist, three short fingers ending in a grey-green nail ('f'; darker ones sank into grass and dark ground).
+# Grey, never black, between the fingers, and no outline round the nails, so they stay sharp. Round 2's 7-9 px hands read as big bones.
+# Cells are (out along the hand, sideways toward where the claw is going): skin, the grey between, nails.
+HAND = {'spread': ([(0, 0), (1, -1), (1, 0), (1, 1), (2, 0)], [(2, -1), (2, 1)], [(2, -2), (3, 0), (2, 2)]),      # wide open: wind-up and mid-swipe
+        'slant': ([(0, 0), (1, 0), (0, 1), (1, 1)], [(2, 1), (1, 2)], [(2, 0), (2, 2), (0, 2)]),                  # open, pointing cornerwise
+        'hook': ([(0, 0), (1, -1), (1, 0), (1, 1), (2, -1)], [(2, 0)], [(3, 0), (2, 1), (1, 2)])}                # bent: the hit, and drawing back
+
+
+def arm(pts, aim, pose, to, wide=False):
+    """A veiled arm through pts, 1 px of grey sleeve (wide: 2 px, for arms held out toward you, thin again at the wrist), then her hand
+    pointing along aim, its claws curling toward to. Gives the pixels and the three nail tips."""
+    px = {}; pts = [tuple(q) for q in pts]
     for a, b in zip(pts, pts[1:]):
         for q in line(a, b): px[q] = 'v'
-    (x, y), (dx, dy) = pts[-1], aim
-    for q in ((x, y), (x + dx, y + dy), (x - dy, y + dx), (x - dy + dx, y + dx + dy)): px[q] = 'V'
-    return px
+    (x, y), (ax, ay), (tx, ty) = pts[-1], aim, to
+    if wide:
+        for y0 in range(pts[0][1], y - 2): px[(x + 1, y0)] = 'G'
+    at = lambda q: (x + ax * q[0] + tx * q[1], y + ay * q[0] + ty * q[1]); skin, gap, nails = HAND[pose]
+    for q in skin: px[at(q)] = 'V'
+    edge = [(a + i, b + j) for a, b in px for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))]          # the outline goes round sleeve and skin only
+    for q in gap: px[at(q)] = 'G'
+    for q in nails: px[at(q)] = 'f'
+    for q in edge: px.setdefault(q, 'k')
+    return px, [at(q) for q in nails]
 
 
-def reach(x, y0, y1):
-    """An arm held out toward you: sleeve from y0 to the wrist at y1, then an open hand with a thumb and two fingers."""
-    px = {(x + i, y): 'vG'[i] for y in range(y0, y1 + 1) for i in (0, 1)}
-    t = 3 if x < MID else -2                                   # her thumb, on the inner side
-    for q in ((-1, 1), (0, 1), (1, 1), (2, 1), (t, 1), (-1, 2), (0, 2), (1, 2), (2, 2), (0 if t < 0 else -1, 3), (2 if t < 0 else 1, 3)): px[(x + q[0], y1 + q[1])] = 'V'
-    return px
-
-
-def rake(cx, cy, radii, a0, a1, sq=1.0):
-    """The claw marks: thin broken pale arcs (the approved smear's dotted streaks), one per finger, fading at the start."""
+def rake(cx, cy, tips, a0, a1):
+    """The claw marks: one thin broken pale arc per finger, each on its own nail's path, over the same sweep (a0 to a1) as round 1."""
     px = {}
-    for i, r in enumerate(radii):
+    R = sorted((math.hypot(x - cx, y - cy) for x, y in tips), reverse=True)
+    for i in (1, 2): R[i] = min(R[i], R[i - 1] - 2)          # never so close that the three lines run together
+    for i, r in enumerate(R[::-1]):
         n = int(abs(a1 - a0) / 180 * math.pi * r * 1.4)
         for k in range(n + 1):
             f = k / n
             if f < 0.12 * i or (f < 0.45 and k % 3 == 2): continue
             a = math.radians(a0 + (a1 - a0) * f)
-            px[(round(cx + r * math.cos(a)), round(cy - r * math.sin(a) * sq))] = 'V' if f > 0.6 else 'g'
+            px[(round(cx + r * math.cos(a)), round(cy - r * math.sin(a)))] = 'V' if f > 0.6 else 'g'
     return px
+
+
+UP, DOWN, LEFT, RIGHT = (0, -1), (0, 1), (-1, 0), (1, 0)
 
 
 def attack(v):
     r = BODY[v]; f = {}
     if v in 'ew':
-        s = 1 if v == 'e' else -1; X = lambda x: x if s > 0 else 2 * MID - x
+        s = 1 if v == 'e' else -1; X = lambda x: x if s > 0 else 2 * MID - x; out = (s, 0)
         P = lambda *q: [(X(x), y) for x, y in q]
         # near / far arm: going right her right arm is the near one, going left it is the far one. The right arm always leads.
-        def arms(c, lead, low, aim):
-            (near, na), (far, fa) = ((lead, aim[0]), (low, aim[1])) if s > 0 else ((low, aim[1]), (lead, aim[0]))
-            paint(c, arm(P(*far), (fa[0] * s, fa[1])), True); return paint(c, arm(P(*near), (na[0] * s, na[1])))
-        f['wind'] = arms(canvas(r, -s), [(13, 10), (19, 7), (20, 0)], [(13, 12), (21, 11), (24, 6)], ((1, 0), (1, 0)))
-        c = paint(canvas(dip(r), s), rake(X(11), 9, (12, 14, 16), 62 if s > 0 else 118, -28 if s > 0 else 208), True, False)
-        f['smear'] = arms(c, [(13, 10), (18, 9), (22, 9)], [(13, 13), (20, 13)], ((1, 0), (1, 0)))
-        f['hit'] = arms(canvas(dip(r), s), [(14, 10), (23, 10)], [(13, 14), (21, 14)], ((1, 0), (1, 0)))
-        f['rec'] = arms(canvas(r), [(14, 10), (20, 11), (21, 13)], [(13, 14), (18, 15)], ((0, 1), (0, 1)))
+        def arms(c, lead, low, aim, pose, to, marks=False):
+            A, B = arm(P(*lead), aim, pose, to), arm(P(*low), aim, pose, to)
+            near, far = (A, B) if s > 0 else (B, A)
+            paint(c, near[0]); paint(c, far[0], True)
+            if marks: paint(c, rake(X(10), 9, A[1], 62 if s > 0 else 118, -28 if s > 0 else 208), True)     # last and behind, so the claws stay clear
+            return c
+        f['wind'] = arms(canvas(r, -s), [(13, 10), (19, 7), (20, 1)], [(13, 12), (21, 11), (25, 8)], UP, 'spread', out)
+        f['smear'] = arms(canvas(dip(r), s), [(13, 10), (19, 6), (24, 6)], [(13, 13), (20, 13)], DOWN, 'spread', out, True)
+        f['hit'] = arms(canvas(dip(r), s), [(14, 9), (21, 9)], [(13, 15), (19, 16)], out, 'hook', DOWN)
+        f['rec'] = arms(canvas(r), [(14, 10), (19, 10)], [(13, 15), (19, 17)], out, 'hook', DOWN)
     elif v == 's':
         # her right hand is on the viewer's left
-        c = canvas(r); paint(c, arm([(6, 9), (3, 5), (2, -1)], (0, -1)), True); f['wind'] = paint(c, arm([(17, 9), (20, 6), (20, 2)], (0, -1)), True)
-        # coming at you the sleeves are closer, so 2 px wide, and they hang over the gown either side of the roses with open hands below
-        c = canvas(dip(r)); paint(c, rake(10, 11, (11, 13, 15), 165, 300), False, False)
-        paint(c, reach(15, 11, 15)); f['smear'] = paint(c, reach(5, 11, 17))
-        c = canvas(dip(r)); paint(c, reach(15, 11, 17)); f['hit'] = paint(c, reach(8, 11, 21))
-        c = canvas(r); paint(c, reach(16, 11, 13)); f['rec'] = paint(c, reach(5, 11, 14))
+        c = canvas(r); paint(c, arm([(6, 9), (3, 5), (2, 0)], UP, 'spread', RIGHT)[0], True); f['wind'] = paint(c, arm([(17, 9), (20, 6), (20, 3)], UP, 'spread', RIGHT)[0], True)
+        # coming at you the sleeves are closer, so 2 px wide, and they hang over the gown either side of the roses with the claws below
+        A, tips = arm([(5, 11), (4, 18)], DOWN, 'slant', RIGHT, True)
+        c = canvas(dip(r)); paint(c, arm([(17, 11), (17, 14)], DOWN, 'slant', LEFT, True)[0]); f['smear'] = paint(paint(c, A), rake(14, 10, tips, 165, 300), True)
+        c = canvas(dip(r)); paint(c, arm([(16, 11), (16, 16)], DOWN, 'hook', LEFT, True)[0]); f['hit'] = paint(c, arm([(8, 11), (8, 20)], DOWN, 'hook', RIGHT, True)[0])
+        c = canvas(r); paint(c, arm([(16, 11), (16, 14)], DOWN, 'hook', LEFT, True)[0]); f['rec'] = paint(c, arm([(5, 11), (5, 15)], DOWN, 'hook', RIGHT, True)[0])
     else:
         # away: both arms go up past her veil on either side, her right hand on the viewer's right; the rake crosses above her head
-        c = canvas(r); paint(c, arm([(17, 10), (21, 8), (23, 3)], (0, -1)), True); f['wind'] = paint(c, arm([(5, 10), (2, 9), (0, 6)], (0, -1)), True)
-        c = paint(canvas(r), rake(11, 7, (11, 13, 15), -5, 125), True, False)
-        paint(c, arm([(17, 9), (19, 4), (17, -2)], (0, -1)), True); f['smear'] = paint(c, arm([(5, 9), (3, 5), (4, 1)], (0, -1)), True)
-        c = canvas(r); paint(c, arm([(17, 9), (18, 3), (15, -5)], (0, -1)), True); f['hit'] = paint(c, arm([(5, 9), (4, 3), (6, -2)], (0, -1)), True)
-        c = canvas(r); paint(c, arm([(17, 10), (20, 7), (20, 4)], (0, -1)), True); f['rec'] = paint(c, arm([(5, 10), (2, 8), (2, 6)], (0, -1)), True)
+        up = lambda c, right, left, pose, aim=UP: (paint(c, arm(right, aim, pose, LEFT if aim == UP else UP)[0], True), paint(c, arm(left, aim, pose, RIGHT if aim == UP else UP)[0], True))[0]
+        f['wind'] = up(canvas(r), [(17, 10), (21, 8), (23, 4)], [(5, 10), (2, 9), (0, 7)], 'spread')
+        R = [(17, 9), (20, 2), (18, -4)]
+        f['smear'] = paint(up(canvas(r), R, [(5, 9), (3, 5), (3, 2)], 'spread', LEFT), rake(11, 7, arm(R, LEFT, 'spread', UP)[1], -5, 125), True)
+        f['hit'] = up(canvas(r), [(17, 9), (18, 3), (16, -3)], [(5, 9), (4, 3), (5, 0)], 'hook')
+        f['rec'] = up(canvas(r), [(17, 10), (20, 7), (20, 5)], [(5, 10), (2, 8), (2, 7)], 'hook')
     return f
 
 
