@@ -93,7 +93,7 @@ def check(m, tiles, objs):
         elif k in ('seal', 'lockin', 'finale', 'outstairs'): pass   # outstairs (v0.140): the way out that rises after the last fight   # finale (v0.79): the sanctum that floods when Malrec's finale starts   # lockin (v0.71): door tiles that shut behind you in a room until a named dies
         elif k == 'seal': pass   # tiles shut by a slab until you touch the named object (the game opens them)
         elif k == 'label': pass
-        elif k == 'critter': critters.append(dict(kind=t[1], x=float(t[2]), y=float(t[3])))
+        elif k == 'critter': critters.append(dict(kind=t[1], x=float(t[2]), y=float(t[3]), rock='rock' in t[4:]))
         elif k == 'npc':   # townsfolk (v0.158): a known kind standing on open ground
             if t[1] not in ('smith', 'gems', 'bank', 'marrow', 'wizard', 'fisher', 'stable', 'digger'): E.append(f'unknown townsperson: {t[1]}')
             npcs.append((t[1], float(t[2]), float(t[3])))
@@ -103,7 +103,9 @@ def check(m, tiles, objs):
         cx, cy = int(c['x']), int(c['y'])
         if c['kind'] not in ('crow', 'frog', 'moth', 'owl', 'bat', 'firefly', 'rabbit', 'deer', 'eyes', 'cavefish', 'horse', 'dog', 'fishjump', 'bubbles'): E.append(f"unknown critter {c['kind']}"); continue
         if not (0 <= cx < Wd and 0 <= cy < H): E.append(f"critter {c['kind']} at {c['x']},{c['y']} is off the map"); continue
-        if c['kind'] == 'frog':
+        if c['kind'] == 'frog' and c.get('rock'):
+            if not any(o['kind'] == 'frog_rock' and abs(o['x'] + .5 - c['x']) < 1 and abs(o['y'] - c['y']) < 1 for o in placed): E.append(f"rock frog at {c['x']},{c['y']} has no frog_rock under it")
+        elif c['kind'] == 'frog':
             if not tiles[g[cy][cx]]['walk']: E.append(f"frog at {c['x']},{c['y']} sits in scenery or water")
             if not any(0 <= cy+dy < H and 0 <= cx+dx < Wd and g[cy+dy][cx+dx] == '~' for dy in range(-2, 3) for dx in range(-2, 3)): W.append(f"frog at {c['x']},{c['y']} has no water near it")
         if c['kind'] == 'bubbles' and g[cy][cx] != '~': E.append(f"bubbles at {c['x']},{c['y']} isn't on a water tile")
@@ -273,7 +275,7 @@ OBJ_COL = {'bell_tower': '#5d5668', 'crypt_mouth': '#4a4560', 'shack': '#5a4030'
            'giant_tree': '#b8b2a6', 'tunnel_mouth': '#4a4a48', 'hill_face': '#5a5a55', 'lean_to': '#6a5034', 'firepit': '#3a3430',
            'drying_rack': '#7a5a3a', 'trap': '#8a8a90', 'wolf_den': '#3e3c3a', 'fallen_log': '#5a4430', 'stump': '#6a5038',
            'chapel': '#6a6672', 'fallen_bell': '#a08a50', 'ash_circle': '#2a2624', 'shrine': '#7a7480', 'censer': '#ffb060', 'hung_censer': '#ffb060',
-           'banner': '#3a1418', 'bedroll': '#6a5a48', 'cot': '#8a6a48', 'wagon': '#8a7254', 'fishing_rod': '#7a5a42', 'town_gate': '#5a4030', 'forge': '#7a3a20', 'bank': '#6a6a80', 'townhouse': '#5a4a3a', 'wizard_tower': '#4a3a7a', 'orb_stand': '#9fd8ff', 'gem_table': '#3a8a8a', 'stable': '#7a5034', 'hay_bale': '#c8a850', 'trough': '#3a6a8a', 'barrels': '#6a4a2a', 'bench': '#7a5a3a', 'hitching_post': '#6a4a30',
+           'banner': '#3a1418', 'frog_rock': '#7c7b73', 'bedroll': '#6a5a48', 'cot': '#8a6a48', 'wagon': '#8a7254', 'fishing_rod': '#7a5a42', 'town_gate': '#5a4030', 'forge': '#7a3a20', 'bank': '#6a6a80', 'townhouse': '#5a4a3a', 'wizard_tower': '#4a3a7a', 'orb_stand': '#9fd8ff', 'gem_table': '#3a8a8a', 'stable': '#7a5034', 'hay_bale': '#c8a850', 'trough': '#3a6a8a', 'barrels': '#6a4a2a', 'bench': '#7a5a3a', 'hitching_post': '#6a4a30',
            'well': '#6a6672', 'book_pyre': '#ff8a3c', 'torn_banner': '#c8c0b0', 'pack': '#7a5a3a', 'altar': '#8a8494',
            'window': '#ffcf6a', 'table': '#5a4230', 'cage': '#4a4652', 'bell_mold': '#6a5a40'}
 

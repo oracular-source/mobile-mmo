@@ -1104,7 +1104,7 @@ function render(){
   if(pet)ents.push(pet);if(pet2)ents.push(pet2);if(decoy)ents.push(decoy);ents.push(player);peersHere().forEach(p=>{ents.push(p);(p.pets||[]).forEach(q=>ents.push(q))});if(net.state==='on')peers.forEach(p=>{if(p.dead&&p.z===zoneId)ents.push(p);if(p.dec&&p.z===zoneId)ents.push(p.dec)}); // fallen players lie where they fell (card A) // other players and their pets (multiplayer, js/net.js)
   if(A0){const tv=treesInView(A0);for(let i=0;i<tv.length;i++)ents.push(tv[i]);
     if(HB3_AREAS.has(A0.id))A0.chests.forEach(ch=>ents.push(ch._e||(ch._e={kind:'chest!',ch:ch,get x(){return ch.x},get y(){return ch.y}})));
-    if(A0.crit&&HB3_AREAS.has(A0.id))A0.crit.forEach(c=>{if(c.st!=='gone'&&CRIT_SORT[c.kind]){c.crSort=1;ents.push(c)}})}
+    if(A0.crit&&HB3_AREAS.has(A0.id))A0.crit.forEach(c=>{if(c.st!=='gone'&&(CRIT_SORT[c.kind]||c.rock)){c.crSort=1;ents.push(c)}})}
   ents.sort(byY);
   flmMarkers(A0); // FL1: the flames on screen join the sort (flmDraw below)
   // A tree you (or your target) are behind fades so you never lose sight of the fight.

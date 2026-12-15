@@ -1,6 +1,7 @@
 """Films a scene from the real game frame by frame at 30 fps, for the showcase (docs/media/clips, owner Nov 27).
 Run from the repo root: python3 tools/showcase/film.py skel [clean]   (clean = no floating numbers, for the public showcase; scenes: skel, king, throw, crowd, howl; add new ones to SETUP)
 Frames land in /tmp/film/<scene>NNN.png (FILM_OUT=<folder> to use another); crop and join them into a GIF with Pillow (see the showcase notes in docs/board.md).
+W.crop=[w,h] in a scene saves only that many game pixels round W.focus, one image pixel per game pixel (long scenes film in seconds).
 The game loop is paused (simState.busy) and stepped by hand, so every clip plays at true speed however slow the machine is."""
 import asyncio,base64,sys
 from playwright.async_api import async_playwright
@@ -216,6 +217,11 @@ SETUP['idle8']=_ar+_lit+("const F=[['boar',ax-50,ay-30,1],['brat',ax+10,ay-30,1]
 AREA['idle8']='wolfwood'
 SETUP['kingstroll']=_lit+("const m=G.mobs.find(m=>m.def.boss);G.mobs.forEach(o=>{if(o!==m)o.dead=true});m.aloof=true;m.state='idle';m.wt=999;m.wx=m.x;m.wy=m.y;"
   "P.x=m.x-10;P.y=m.y+50;P.tx=null;const x0=m.x;W.god=1;W.acts=[[20,()=>{m.wx=x0+40}],[95,()=>{m.wx=x0-10}],[170,()=>{m.wx=x0+40}]];W.n=240;")
+# FROG1 (Art 2, Dec 14): the frog on its rock in the Marsh pond. You walk up, it croaks, jumps in; you back off and it
+# swims home and crawls out onto the rock. True speed, croak and waits inside the game's own ranges.
+SETUP['frogrock']=("G.mobs.forEach(o=>o.dead=true);const F=areaCritters(curArea()).find(c=>c.rock);F.croak=0.9;P.x=206;P.y=140;P.dir=-1;P.tx=null;W.god=1;"
+  "W.focus={x:172,y:98};W.acts=[[60,()=>{P.tx=192;P.ty=72}],[150,()=>{P.tx=207;P.ty=144}]];W.crop=[124,108];W.n=430;")
+AREA['frogrock']='crossroads'
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:
@@ -236,7 +242,10 @@ async def main(scene):
       if('weapon' in W){if(W.weapon)inv.equip.weapon=W.weapon;else delete inv.equip.weapon}if('off' in W){if(W.off)inv.equip.offhand=W.off;else delete inv.equip.offhand}if(W.song)P.songNext=W.song;
       for(let i=0;i<(W.pre||0);i++){if(W.god)P.hp=P.maxhp;time+=dt;update(dt)}if(W.preAct)W.preAct();floats.length=0;
       for(let i=0;i<W.n;i++){if(W.god)P.hp=P.maxhp;if(W.hold)G.mobs.forEach(m=>{if(!m.dead)m.root=99});if(i===W.at&&W.act)W.act();
-        (W.acts||[]).forEach(([f,fn])=>{if(f===i)fn()});(W.casts||[]).forEach(([f,id,tier,crit])=>{if(f===i){P.gcd=0;P.cds[id]=0;P.mp=999;P.target=W.focus&&G.mobs.find(m=>!m.dead)||P.target;impForce=tier==null?null:{tier:tier,crit:crit};cast(ABI[id],true);impForce=null}});time+=dt;update(dt);if(W.clean)floats.length=0;render();out.push(cv.toDataURL())}
+        (W.acts||[]).forEach(([f,fn])=>{if(f===i)fn()});(W.casts||[]).forEach(([f,id,tier,crit])=>{if(f===i){P.gcd=0;P.cds[id]=0;P.mp=999;P.target=W.focus&&G.mobs.find(m=>!m.dead)||P.target;impForce=tier==null?null:{tier:tier,crit:crit};cast(ABI[id],true);impForce=null}});time+=dt;update(dt);if(W.clean)floats.length=0;render();
+        if(W.crop){const k=W.k||(W.k=document.createElement('canvas')),g=(k.width=W.crop[0],k.height=W.crop[1],k.getContext('2d'));g.imageSmoothingEnabled=false;
+          g.drawImage(cv,Math.round((W.focus.x-W.crop[0]/2-camX)*S),Math.round((W.focus.y-W.crop[1]/2-camY)*S),W.crop[0]*S,W.crop[1]*S,0,0,W.crop[0],W.crop[1]);out.push(k.toDataURL())}
+        else out.push(cv.toDataURL())}
       return out}'''.replace("scene==='crowd'","true")
     shots=await pg.evaluate(js)
     for i,s in enumerate(shots): open(f'{OUT}/{scene}{i:03d}.png','wb').write(base64.b64decode(s.split(',')[1]))

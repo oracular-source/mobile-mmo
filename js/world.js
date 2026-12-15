@@ -893,10 +893,11 @@ const vr=(a,b)=>a+Math.random()*(b-a);
 function areaCritters(A){
   if(A.crit)return A.crit;
   A.crit=[];A.rip=[];A.smoke=[];A.ripT=0;A.smokeT=0;A.dirt=[];A.dirtT=vr(3,8);A.sparks=[];
-  (A.critDefs||[]).forEach(d=>{for(let i=0;i<d.n;i++){const c={kind:d.kind,tied:d.tied,hx:d.x,hy:d.y,x:d.x,y:d.y,ph:Math.random()*6.28,dir:Math.random()<0.5?1:-1,t:0,st:'sit',pk:vr(1,4),hop:vr(1,5),blink:vr(2,6),look:0};
+  (A.critDefs||[]).forEach(d=>{for(let i=0;i<d.n;i++){const c={kind:d.kind,tied:d.tied,rock:d.rock,hx:d.x,hy:d.y,x:d.x,y:d.y,ph:Math.random()*6.28,dir:Math.random()<0.5?1:-1,t:0,st:'sit',pk:vr(1,4),hop:vr(1,5),blink:vr(2,6),look:0};
     if(d.kind==='moth'){c.r=vr(5,9)+i*2;c.sp=vr(0.8,1.6)}if(d.kind==='bat'){c.r=vr(13,19)+i*4;c.sp=vr(0.9,1.4)}if(d.kind==='firefly'){c.r=vr(10,26);c.sp=vr(0.15,0.35);c.hx+=vr(-12,12);c.hy+=vr(-8,8)} // bats swing out past the tower's sides so they show against the sky and walls
     // a crow standing where you could walk is on the ground; anywhere else it's perched up on something
     if(d.kind==='crow')c.ground=!d.high;if(d.kind==='bubbles')c.bub=[];
+    if(c.rock){c.hy=c.y=d.y+FROG_UP;c.up=FROG_UP;c.croak=vr(0.5,2)} // the map gives the seat on top; its feet line is the rock's foot, so it sorts in front of the rock
     A.crit.push(c)}});
   // Open water for ripples: water tiles with water all round them, so rings never cross the shore.
   // Dec 14 (owner): Dungeon 1's flood ('z') gets the same drops from the roof as the Rat Tunnel's pools, so its drips have a source.
@@ -931,6 +932,27 @@ function horseToss(o,dt,ready){
   o.snort=(o.snort==null?vr(1,12):o.snort)-dt;if(o.snort>0)return;
   if(!ready){o.snort=vr(1,3);return}o.snort=vr(8,15);o.toss=0}
 function tossFrame(o){let ms=o.toss*1000;for(let i=0;i<HORSE_TOSS.length;i++){ms-=HORSE_TOSS[i];if(ms<0)return i}return HORSE_TOSS.length-1}
+// The frog on its rock (FROG1, owner Dec 14): sit > leap > wet (afloat, eyes out) > swim > crawl > sit. It never appears or
+// vanishes in view. d = how far you are from it, home = from its seat. up = how high it sits above the ground line.
+// frogCrawl works for a frog on a plain bank too (up 0): give it hx, hy and call it from the water.
+const FROG_UP=9;
+// The wettest spot on a ring round its seat (r px out), leaning away from the player when it's fleeing; null if none is water.
+function frogWater(A,c,r,flee){let best=null,bs=0.06;for(let i=0;i<16;i++){const a=i/16*6.283,x=c.hx+Math.cos(a)*r,y=c.hy+Math.sin(a)*r*0.6,v=A.wetV?A.wetV(x,y):-1;if(v<0.06)continue;
+  const s=v+(flee?Math.hypot(x-player.x,y-player.y)/r*0.12:0);if(s>bs){bs=s;best={x:x,y:y}}}return best||nearWater(A,c.hx,c.hy)}
+function frogLeap(A,c){const w=frogWater(A,c,24,true);if(!w)return;c.st='leap';c.t=0;c.puff=0;c.fx=c.x;c.fy=c.y;c.fu=c.up||0;c.tx=w.x;c.ty=w.y;c.dir=w.x>c.x?1:-1}
+function frogCrawl(c){c.st='crawl';c.t=0;c.fx=c.x;c.fy=c.y;c.dir=c.hx>c.x?1:-1}
+function rockFrog(A,c,dt,d,home){
+  if(c.puff>0)c.puff-=dt;if(c.drip>0)c.drip-=dt;
+  if(c.st==='sit'){if(d<90&&d>=28){c.croak-=dt;if(c.croak<=0){c.croak=vr(2.5,6);c.puff=0.5;ambCrit('frog',c)}}
+    if(d<28)frogLeap(A,c)}
+  else if(c.st==='leap'){const k=Math.min(1,c.t/0.42);c.x=c.fx+(c.tx-c.fx)*k;c.y=c.fy+(c.ty-c.fy)*k;c.up=c.fu*(1-k)+Math.sin(k*Math.PI)*7;
+    if(k>=1){c.st='wet';c.t=0;c.up=0;A.rip.push({x:c.tx,y:c.ty,t:0,big:1});ambCrit('frog_plop',c)}}
+  else if(c.st==='wet'){if(c.t>5&&home>72){const w=frogWater(A,c,12,false);if(w){c.st='swim';c.t=0;c.tx=w.x;c.ty=w.y;c.dir=c.tx>c.x?1:-1}}} // you've backed off: home
+  else if(c.st==='swim'){if(home<48){c.st='wet';c.t=2;return} // you're back: stay in the water
+    const dx=c.tx-c.x,dy=c.ty-c.y,q=Math.hypot(dx,dy),v=9*dt;if(q<=v){c.x=c.tx;c.y=c.ty;frogCrawl(c)}else{c.x+=dx/q*v;c.y+=dy/q*v}}
+  else if(c.st==='crawl'){if(d<28){frogLeap(A,c);return}
+    const k=Math.min(1,Math.floor(c.t/0.28)/5);c.x=c.fx+(c.hx-c.fx)*k;c.y=c.fy+(c.hy-c.fy)*k;c.up=(c.rock?FROG_UP:0)*k; // five heaves, not a glide
+    if(k>=1){c.st='sit';c.t=0;c.drip=4;c.croak=vr(2,4)}}}
 function updateAreaCritters(A,dt){
   if(A.stalls)A.stalls.forEach(s=>horseToss(s,dt,Math.hypot(s.x-player.x,s.y-player.y)<150&&player.dead<=0)); // the stable's horses (HS1)
   const wet=A.tint==='earth'||A.tint==='vault'; // underground: rings on the water come from drops off the roof
@@ -941,6 +963,7 @@ function updateAreaCritters(A,dt){
         if(d<(c.ground?34:26)&&player.dead<=0){c.st='fly';c.t=0;ambCrit('crow',c);c.vx=(c.x>player.x?1:-1)*vr(30,46);c.vy=-vr(22,36);c.dir=c.vx>0?1:-1}}
       else if(c.st==='fly'){c.x+=c.vx*dt;c.y+=c.vy*dt;c.vy-=6*dt;if(c.t>3){c.st='gone';c.t=0}}
       else if(c.t>12&&home>150){c.st='sit';c.x=c.hx;c.y=c.hy;c.t=0}} // back on its perch once you're well away
+    else if(c.kind==='frog'&&c.rock)rockFrog(A,c,dt,player.dead<=0?d:1e9,player.dead<=0?home:1e9);
     else if(c.kind==='frog'){
       if(c.st==='sit'){c.hop-=dt;if(c.hop<=0){c.hop=vr(2,6);const nx=c.hx+vr(-6,6),ny=c.hy+vr(-4,4);if(!blocked(nx,ny)){c.dir=nx>c.x?1:-1;c.x=nx;c.y=ny;c.jump=0.2}}if(c.jump>0)c.jump-=dt;
         if(d<90&&d>=28&&player.dead<=0){c.croak=(c.croak==null?vr(0.5,3):c.croak)-dt;if(c.croak<=0){c.croak=vr(2.5,7);ambCrit('frog',c)}} // croaks when you're near (owner, Dec 13), silent when it jumps
@@ -1079,7 +1102,21 @@ function updateAreaCritters(A,dt){
 // Critters with a body on the ground are sorted with characters (HB3, js/render.js), so you pass behind the dog and the horses
 // instead of over them. Frogs, fish and ripples stay on the water under everyone; birds in the air are drawn over.
 const CRIT_SORT={crow:1,rabbit:1,dog:1,horse:1,deer:1};
+// A rock frog in each state: wet (dark eyes-and-brow bump with a ring), swimming (a wake behind it), climbing (paws reaching in turn,
+// its lower half still under at first), sitting (its pale throat swells as it croaks; wet glints for a while after a swim).
+function drawRockFrog(c){const f=(x,y,w,h,col)=>{lx.fillStyle=col;lx.fillRect(Math.round(x),Math.round(y),w,h)},x=Math.round(c.x),y=Math.round(c.y-(c.up||0));
+  if(c.st==='wet'||c.st==='swim'){if(c.st==='wet'&&c.t<0.9)return; // under for a moment after the plop (its ring shows where)
+    const rise=c.st==='swim'||c.t>1.15?3:1,bob=c.st==='wet'&&Math.floor(c.t*1.2)%4===3?1:0;
+    lx.globalAlpha=0.6;if(c.st==='swim'){const b=-c.dir;for(let i=1;i<4;i++){f(x+b*(3+i*2),y-1-i%2,2,1,AP.waterHi);f(x+b*(3+i*2),y+i,2,1,'#7fa4a8')}}
+    else{f(x-5,y,2,1,'#7fa4a8');f(x+4,y,2,1,'#7fa4a8');f(x-3,y+1,7,1,AP.waterHi)}lx.globalAlpha=1;
+    critGrid(FROG.slice(0,rise),c.x,y+bob,c.dir);return}
+  if(c.st==='crawl'){const n=Math.floor(c.t/0.28),G=n%2?FROG_CLIMB2:FROG_CLIMB,show=n===0?3:n===1?4:5;
+    critGrid(G.slice(0,show),c.x,y,c.dir);f(x-1,y-show+2,2,1,'#b9cbbf');if(n<2){lx.globalAlpha=0.6;f(x-5,y,10,1,'#7fa4a8');lx.globalAlpha=1}else f(x-2*c.dir,y+n%2,1,1,'#7fa4a8');return}
+  critGrid(c.st==='leap'?FROG_JUMP:FROG,c.x,y,c.dir);
+  if(c.puff>0&&Math.floor(c.puff*8)%2===0){f(x-2,y-2,5,2,'#c8d48a');f(x-1,y,3,1,'#c8d48a')}
+  if(c.drip>0){f(x-1,y-3,1,1,'#b9cbbf');f(x+1,y-2,1,1,'#b9cbbf')}}
 function drawCrit(c){
+  if(c.rock){drawRockFrog(c);return}
   if(c.kind==='crow'){if(c.ground&&c.st==='sit')critGrid(c.peck>0?CROW_PECK:CROW,c.x,c.y,c.dir)}
   else if(c.kind==='rabbit')critGrid(c.jump>0.5?RABBIT_HOP:c.nib>0&&Math.floor(time*8)%2?RABBIT_NIB:RABBIT,c.x,c.y-c.jump,c.dir);
   else if(c.kind==='dog')critGrid(dogFrame(c),c.x,c.y,c.dir);
@@ -1090,7 +1127,7 @@ function drawAreaCritters(A,layer){
   if(layer===0){
     A.rip.forEach(r=>{if(r.t<0){const h=-r.t*70;lx.globalAlpha=0.8;f(r.x,r.y-h-2,1,2,'#9ab8c0');lx.globalAlpha=1;return} // the falling drop
       const k=r.t/1.6,rad=1+k*(r.big?8:5);lx.globalAlpha=1-k;for(let a=0;a<14;a++){const an=a/14*6.283;f(r.x+Math.cos(an)*rad,r.y+Math.sin(an)*rad*0.45,1,1,k<0.4?AP.glint:AP.waterHi)}lx.globalAlpha=1});
-    A.crit.forEach(c=>{if(c.st==='gone')return;if(CRIT_SORT[c.kind]&&!HB3_AREAS.has(A.id)){drawCrit(c);return}
+    A.crit.forEach(c=>{if(c.st==='gone'||c.rock)return;if(CRIT_SORT[c.kind]&&!HB3_AREAS.has(A.id)){drawCrit(c);return}
       if(c.kind==='frog')critGrid(c.jump>0?FROG_JUMP:FROG,c.x,c.y-(c.st==='leap'?c.jump:c.jump>0?2:0),c.dir);
       if(c.kind==='cavefish'){const dx=Math.cos(c.a),dy=Math.sin(c.a)*0.5,dir=dx>=0?1:-1,wig=Math.floor(time*(c.dart>0?16:5)+c.ph)%2;lx.globalAlpha=0.42;
         f(c.x-dir*2,c.y,4,1,'#c8d8d4');f(c.x+dir*2,c.y,1,1,'#e8f0ec');f(c.x-dir*3,c.y+(wig?-1:1)*0.6,1,1,'#a8bcb8');lx.globalAlpha=1} // pale cave fish under the water
@@ -1114,7 +1151,8 @@ function drawAreaCritters(A,layer){
 }
 // Critter pictures as little grids (bottom-middle on x,y; drawn facing right, mirrored for dir<0). A lighter back and
 // pale eyes so a frog shows up against the marsh, and a lighter wing edge so a crow reads against dark ground.
-const FROG=['.k...k.','kek.kek','kgGGGgk','kgGGGgk','kk.k.kk'],FROG_JUMP=['.k...k.','kek.kek','kgGGGgk','k.k.k.k'];
+const FROG=['.k...k.','kek.kek','kgGGGgk','kgGGGgk','kk.k.kk'],FROG_JUMP=['.k...k.','kek.kek','kgGGGgk','k.k.k.k'],
+  FROG_CLIMB=['.k...k.k','kek.kekg','kgGGGgkk','kgGGGgk.','kk..k...'],FROG_CLIMB2=['.k...k..','kek.kek.','kgGGGgk.','kgGGGgkg','.kk..k.k'];
 const CROW=['..kkk..','.kbbbky','kbhhbk.','kbbbbk.','.k.k...'],CROW_PECK=['.......','..kkk..','kbbbbk.','kbhhbky','.k.k...'];
 const CROW_FLY=['k.....k','hk.k.kh','.kbbbky','..kbk..'],CROW_FLY2=['.......','.kkkkk.','hhbbbhy','..kbk..'];
 // Rabbit (v0.59), 8 x 6 facing right: long ears, a brown body with a lighter back, the white tail at the rear.

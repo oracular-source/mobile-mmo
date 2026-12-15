@@ -91,7 +91,7 @@ function* buildAreaGen(id){
           sp.group=mate?(mate.group=mate.group||'cp'+A.spawns.indexOf(mate)):null}}
     else if(k==='exit')A.exits.push({name:p[1],tx:+p[2],ty:+p[3],to:(p.find(s=>s.indexOf('to=')===0)||'to=?').slice(3),at:(p.find(s=>s.indexOf('at=')===0)||'at=').slice(3),land:(p.find(s=>s.indexOf('land=')===0)||'').slice(5).split(',').filter(Boolean).map(Number)}); // land=x,y (tiles, v0.172): exactly where you step out on the other side when you leave by this exit (a gate's far side) // at = the exit you arrive by on the other side
     else if(k==='npc'&&TOWNSFOLK[p[1]])(A.folk=A.folk||[]).push({folk:p[1],name:TOWNSFOLK[p[1]].name,x:+p[2]*T,y:+p[3]*T,ph:(A.folk||[]).length*0.37}); // townsfolk (v0.158, Town 1): stand at their station, tap for their service
-    else if(k==='critter')(A.critDefs=A.critDefs||[]).push({kind:p[1],x:+p[2]*T,y:+p[3]*T,n:+p[4]||1,high:p.indexOf('high')>0,tied:p.indexOf('tied')>0}); // small living things (v0.49, world.js)
+    else if(k==='critter')(A.critDefs=A.critDefs||[]).push({kind:p[1],x:+p[2]*T,y:+p[3]*T,n:+p[4]||1,high:p.indexOf('high')>0,tied:p.indexOf('tied')>0,rock:p.indexOf('rock')>0}); // small living things (v0.49, world.js)
     // A barred gate (v0.62, the chapel's east gate): closed until you lift the bar from the inside (the side named, W = west).
     // Once opened it stays open for every character (saved under ashfen-gates).
     else if(k==='bar')(A.bars=A.bars||[]).push({tx:+p[1],ty:+p[2],id:p[3],from:p[4]||'W'});
@@ -1012,6 +1012,35 @@ function drawBoulder(R,bx,by,top,r){
     R(cx+x,cy+y-3,1,1,c)}
   if(top){R(cx-4,cy-11,5,2,AP.mossHi);R(cx-2,cy-12,3,1,AP.moss)}
   if(r<0.4)R(cx+2,cy-1,2,1,AP.bouldDk);
+}
+// The frog's rock (FROG1, owner Dec 14): half in a pond, between a mossy stone and a boulder in size. Three things make it
+// read: a pale dry flat top (the frog's seat), dark wet stone along the waterline, and a broken ring where it meets the water.
+// Where it's wet comes from the drawn water under each pixel (A.wetV), so it fits any bank it's put on.
+const FROG_ROCK=[
+  '......kkkkkk.......',
+  '....kkhhhhhhkkk....',
+  '..kkhhhhhhhhhhhkk..',
+  '.kMMhhhhhhhhhhhhbk.',
+  '.kMmMhhhhhhhhhHbbdk',
+  'kMmMmhhhhhhhHHbbbdk',
+  'kmMmmHHHHHHHbbdbddk',
+  'kmmMbbbHbbbbbdbbddk',
+  'kbmmbbbbbbbbddbmddk',
+  'kbmHHbbbbbbbdbbdddk',
+  '.kbbbbbbdbbbbbbddk.',
+  '.kdbbbbddbbbbdddkk.',
+  '..kkddbbbbdddkkk...',
+  '....kkkkkkkkk......'];
+function drawFrogRock(R,X,Y){
+  const x0=X-2,y0=Y-8,wet=(x,y)=>!!(PAINT_A&&PAINT_A.wetV&&PAINT_A.wetV(x,y)>0.03),at=(i,j)=>!!FROG_ROCK[j]&&(FROG_ROCK[j][i]||'.')!=='.';
+  const C={k:AP.out,h:'#97968a',H:AP.bouldHi,b:AP.bould,d:AP.bouldDk,m:AP.moss,M:'#6a8a4e'},W={h:'#97968a',H:'#4a4d4a',b:'#33393a',d:'#23292b',m:'#33432a',M:'#3e5434',k:'#0a1218'};
+  // its dark reflection, then the ring: see-through, so both stay in the ground and never count as rock (hitbox)
+  for(let i=1;i<18;i++){let b=FROG_ROCK.length-1;while(b>0&&!at(i,b))b--;const x=x0+i,y=y0+b;
+    if(wet(x,y+1)){R(x,y+1,1,2,'rgba(6,12,18,0.55)');if(i%5!==2)R(x,y+3,1,1,'rgba(120,160,168,0.5)')}else R(x,y+1,1,1,'rgba(0,0,0,0.35)')}
+  [[-1,9],[-1,10],[0,11],[-2,7],[18,10],[19,9],[19,8]].forEach(([i,j])=>{if(!at(i,j)&&wet(x0+i,y0+j))R(x0+i,y0+j,1,1,'rgba(120,160,168,0.5)')});
+  // wet stone: the bottom rows of every column that stands in water (a wobbly line, not a ruler's edge)
+  FROG_ROCK.forEach((row,j)=>{for(let i=0;i<row.length;i++){const c=row[i];if(c==='.')continue;let b=FROG_ROCK.length-1;while(!at(i,b))b--;
+    const soak=wet(x0+i,y0+b+1)&&j>b-5-(ah(X+(i>>1),Y,24)<0.4?1:0);R(x0+i,y0+j,1,1,(soak?W:C)[c])}});
 }
 function drawBush(R,bx,by,dead,r){
   if(dead){const c=AP.twig;[[3,12,7,6],[8,12,6,5],[12,12,14,7],[8,12,9,4]].forEach(([x0,y0,x1,y1])=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let i=0;i<=n;i++)R(bx+Math.round(x0+(x1-x0)*i/n),by+Math.round(y0+(y1-y0)*i/n),1,1,i<2?AP.trunk:c)});return}
@@ -1969,6 +1998,7 @@ function drawObj(g,R,o){
   const X=o.x*T+(o.ox||0),Y=o.y*T,W=o.w*T,H=o.h*T,k=o.kind;
   const shadow=(x,y,w,h)=>{g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(x,y,w,h)};
   const bricks=(x,y,w,h,base,hi)=>{R(x,y,w,h,base);for(let yy=0;yy<h;yy+=4){R(x,y+yy,w,1,AP.mortar);const off=(yy/4)%2?4:0;for(let xx=off;xx<w;xx+=8)R(x+xx,y+yy,1,4,AP.mortar);if(hi)for(let xx=off+1;xx<w;xx+=8)R(x+xx,y+yy+1,3,1,hi)}};
+  if(k==='frog_rock'){drawFrogRock(R,X,Y);return}
   if(drawTownProp(g,R,o,X,Y,W,H,shadow))return;
   if(drawChapelProp(g,R,o,X,Y,W,H,shadow))return;
   if(drawDungeonProp(g,R,o,X,Y,W,H,shadow))return;
@@ -2676,7 +2706,7 @@ const HB_KEEP=new Set(['bank','townhouse','forge','wizard_tower','stable','bell_
 // could walk through the line (the reach check found it at the graveyard fence, the chapel wall and Town 1's ring).
 const HB_WALLS=new Set(['stone_wall','iron_fence','fence','fence_grate','broken_fence','palisade','rail_fence','rail_gate','gate','rock','bone_niche','earth_wall','rat_hole']);
 // Low piles that are still worth walking behind block their lower half, like a bush (owner, HB2b: the smith's barrels).
-const HB_HALF=new Set(['barrels']);
+const HB_HALF=new Set(['barrels','frog_rock']);
 const hbBand=(h,half)=>half?Math.ceil(h/2):h<=16?h:Math.min(34,Math.max(8,Math.round(h*0.22)));
 // The first row that blocks, for a thing drawn from row y0 to row y1 (the hitbox and the draw order both use this).
 const hbTop=(y0,y1,flat,half)=>flat?y0:y1-hbBand(y1-y0+1,half)+1;

@@ -152,7 +152,10 @@ critter fishjump 9.2 5.4
 critter frog 3.5 4.6
 critter frog 12.5 5.6
 critter frog 5.4 7.2
-critter frog 9.6 2.6
+# FROG1 (owner, Dec 14): the pond's north-east bank frog sits on its own rock, half in the water: it jumps in when you come
+# close and crawls back out once you've gone. Still six frogs round the pond (17:24: ten was too lively).
+obj frog_rock 10 4
+critter frog 10.45 3.94 1 rock
 critter firefly 7 4 6
 # Owner (Dec 14 17:02): more frogs, homey like his old glade by the creek (17:24: ten was too lively, six round the banks), and marsh gas
 # bubbling up and popping in the pond (the only bubbling sound in the crossroads now).
