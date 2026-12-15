@@ -712,3 +712,8 @@ One 16x16 picture **per item**, drawn from how that item looks on the character 
 - **Recipe:** 12x12 shape in `js/data/icons.js` ('#' spell colour, '+' light, 'o' dark), one bold idea that fills most of the square, light on the upper left, no loose single pixels; the game adds the black outline and tints it. Draft 2 takes, judge them big and in the class's real 8-button bar (`tools/icon_sheet.py`, `tools/icon_b2_review.py`), never just alone. Every spell has its own icon (no sharing between classes: the Warrior's Taunt got its own war horn).
 - Thorns/spikes read only when they stick out past the silhouette in a mid colour (dark tips vanish into the outline). Very dark colours (Blood Draw) need lots of '+'. Bones read as separate bars with empty rows between them.
 - **No new cast looks (owner, Dec 14):** casting is one shared system (cast time, staff/wand glow, movement by who you target); what happens after the cast is what makes each spell unique.
+
+## Geography across borders (owner, Dec 14, GEO1)
+- Before laying out a new zone, sketch it as one piece of land: where roads, water and forest types run across every border. Both sides of a border match (trees, ground, water, road row).
+- Water needs a believable path but not a full source: it may come from or run off out of bounds (a lake, a stream off the edge) and be built around later. Don't overthink it.
+- Zone 1's story (take B): the Marsh is a spring-fed bog, the creek runs east out of the zone, the Marsh seeps into the Sunken Graveyard's flooded corner, Wolfwood is dry (the blight).
