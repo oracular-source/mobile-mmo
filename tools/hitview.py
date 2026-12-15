@@ -12,7 +12,7 @@ JS = '''([id,crop])=>{const A=buildArea(id),M=A.map,HC=M.hitCell||HIT_CELL,C=T/H
  let [x0,y0,x1,y1]=crop?crop.split(',').map(Number):[0,0,A.w,A.h];
  const cv=document.createElement('canvas');cv.width=(x1-x0)*T*s;cv.height=(y1-y0)*T*s;const g=cv.getContext('2d');g.imageSmoothingEnabled=false;
  g.drawImage(A.world,x0*T,y0*T,(x1-x0)*T,(y1-y0)*T,0,0,cv.width,cv.height);
- (A.trees||[]).forEach(t=>{const im=t.tree&&(t.tree.c||t.tree);if(!im||!im.width)return;g.globalAlpha=0.55;g.drawImage(im,(t.px-x0*T)*s,(t.py-y0*T)*s,im.width*s,im.height*s);g.globalAlpha=1});
+ (A.trees||[]).forEach(t=>{if(t.prop){g.globalAlpha=0.55;g.drawImage(t.tree.c,t.sx,t.sy,t.w,t.h,(t.px-x0*T)*s,(t.py-y0*T)*s,t.w*s,t.h*s);g.globalAlpha=1;return}const im=t.tree&&(t.tree.c||t.tree);if(!im||!im.width)return;g.globalAlpha=0.55;g.drawImage(im,(t.px-x0*T)*s,(t.py-y0*T)*s,im.width*s,im.height*s);g.globalAlpha=1});
  g.fillStyle='rgba(255,30,30,0.5)';
  for(let y=y0*C;y<y1*C;y++)for(let x=x0*C;x<x1*C;x++){const tx=Math.floor(x/C),ty=Math.floor(y/C),t=M[ty][tx];
    const solid=M.orig&&M.orig[ty*A.w+tx]===t?M.hit[y*M.hitW+x]:(t===2||t===3||t===5)?1:0;

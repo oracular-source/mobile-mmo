@@ -929,7 +929,7 @@ function flmMarkers(A){FLM.length=0;if(!A||!A.flames)return;
   (A.fox||[]).forEach(f=>add(f.by,f.x-1,f.y-8,f.x+17,f.y+14))}
 // Draw one sorted entry; if it stands in front of a flame and overlaps it, draw it via the spare canvas and keep its pixels as cover.
 function flmDraw(e,draw){if(!FLM.length){draw();return}
-  const tr=!!e.tree,y=tr?e.y:sortY(e),bx0=tr?e.b[0]:Math.floor(e.x)-48,by0=tr?e.b[1]:Math.floor(e.y)-96,bx1=tr?e.b[2]+1:Math.floor(e.x)+48,by1=tr?e.b[3]+1:Math.floor(e.y)+16;
+  const tr=!!e.tree,y=e.prop?e.y-5:tr?e.y:sortY(e),/* a sorted prop (HB3) never hides the flame it carries */bx0=tr?e.b[0]:Math.floor(e.x)-48,by0=tr?e.b[1]:Math.floor(e.y)-96,bx1=tr?e.b[2]+1:Math.floor(e.x)+48,by1=tr?e.b[3]+1:Math.floor(e.y)+16;
   flmHits.length=0;for(let i=0;i<FLM.length;i++){const m=FLM[i];if(y>m.by&&m.x1>bx0&&m.x0<bx1&&m.y1>by0&&m.y0<by1)flmHits.push(m)}
   if(!flmHits.length){draw();return}
   const sx0=Math.round((bx0-camX)*S),sy0=Math.round((by0-camY)*S),w=(bx1-bx0)*S,h=(by1-by0)*S,main=lx,M=main.getTransform();
@@ -947,6 +947,12 @@ function flmCover(){for(let i=0;i<FLM.length;i++){const m=FLM[i];if(!m.hit)conti
 function flmUncover(){let any=0;for(let i=0;i<FLM.length;i++)if(FLM[i].hit){any=1;break}if(!any)return;
   cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
   for(let i=0;i<FLM.length;i++){const m=FLM[i];if(m.hit)cx.drawImage(m.sn,m.sx,m.sy)}cx.restore()}
+// v0.194: a chest that pops up where a boss vanished drops in from a little above, lands with a bump of dust. Sorted with
+// characters since HB3 (you used to stand on the lid when you were behind it).
+function drawChest(ch){if(ch.popAt&&time<ch.popAt)return;const pp=ch.popAt?Math.min(1,(time-ch.popAt)/0.22):1,x=Math.round(ch.x),y=Math.round(ch.y-(1-pp*pp)*14),f=(X,Y,w,h,c)=>{lx.fillStyle=c;lx.fillRect(X,Y,w,h)};
+    if(ch.popAt&&pp>=1&&!ch.landed){ch.landed=1;fxBits(ch.x,ch.y,['#6e6458','#8a7f70','#5a5248'],10,18,4,0.9)}
+    if(ch.open){f(x-7,y-12,14,14,AP.out);f(x-6,y-11,12,3,AP.woodHi);f(x-6,y-8,12,1,AP.woodDk);f(x-6,y-7,12,8,AP.wood);f(x-5,y-7,10,3,'#120d0a');f(x-6,y-3,12,1,AP.bell)} // lid up, empty inside
+    else{f(x-7,y-8,14,10,AP.out);f(x-6,y-7,12,8,AP.wood);f(x-6,y-7,12,2,AP.woodHi);f(x-6,y-4,12,1,AP.bell);f(x-1,y-5,2,3,AP.bellHi)}}
 let time=0;
 function render(){
   // Smooth camera (v0.45, optimization lane): the camera and every moving sprite snap to a SCREEN pixel (1/S of a game pixel),
@@ -1002,11 +1008,7 @@ function render(){
   // Ember Brand (v0.62): a ring of embers on the ground under where you stood, filling in as it comes to a head; step out.
   hazards.forEach(h=>{const p=h.t/h.dur;for(let a=0;a<56;a++){if((a+Math.floor(time*10))%6===0)continue;const an=a/56*6.283;lx.fillStyle=a%2?'#ff8a3c':'#ffe9a8';lx.fillRect(Math.round(h.x+Math.cos(an)*h.r),Math.round(h.y+Math.sin(an)*h.r*0.6)-1,2,2)}
     lx.globalAlpha=0.18+0.32*p;lx.fillStyle=p>0.8&&Math.floor(time*12)%2?'#ffb060':'#c4471f';lx.beginPath();lx.ellipse(Math.round(h.x),Math.round(h.y),h.r*p,h.r*0.6*p,0,0,7);lx.fill();lx.globalAlpha=1});
-  // v0.194: a chest that pops up where a boss vanished drops in from a little above, lands with a bump of dust.
-  const CHA=curArea();if(CHA)CHA.chests.forEach(ch=>{if(ch.popAt&&time<ch.popAt)return;const pp=ch.popAt?Math.min(1,(time-ch.popAt)/0.22):1,x=Math.round(ch.x),y=Math.round(ch.y-(1-pp*pp)*14),f=(X,Y,w,h,c)=>{lx.fillStyle=c;lx.fillRect(X,Y,w,h)};
-    if(ch.popAt&&pp>=1&&!ch.landed){ch.landed=1;fxBits(ch.x,ch.y,['#6e6458','#8a7f70','#5a5248'],10,18,4,0.9)}
-    if(ch.open){f(x-7,y-12,14,14,AP.out);f(x-6,y-11,12,3,AP.woodHi);f(x-6,y-8,12,1,AP.woodDk);f(x-6,y-7,12,8,AP.wood);f(x-5,y-7,10,3,'#120d0a');f(x-6,y-3,12,1,AP.bell)} // lid up, empty inside
-    else{f(x-7,y-8,14,10,AP.out);f(x-6,y-7,12,8,AP.wood);f(x-6,y-7,12,2,AP.woodHi);f(x-6,y-4,12,1,AP.bell);f(x-1,y-5,2,3,AP.bellHi)}});
+    const CHA=curArea();if(CHA&&!HB3_AREAS.has(CHA.id))CHA.chests.forEach(drawChest); // HB3 areas sort them with characters instead (below)
   // Dungeon 1 (v0.63): the slab over the stairs until you touch the altar; Grasp of the Deep's hands; the Toll's ring of sound.
   if(CHA)CHA.seals.forEach(sl=>{const x=sl.x0*T,y=sl.y0*T,w=(sl.x1-sl.x0+1)*T,f=(X,Y,ww,h,c)=>{lx.fillStyle=c;lx.fillRect(X,Y,ww,h)};
     // v0.79: a seal held by a named that isn't the Prior (the Bellringer's foundry) is an iron gate: rusty bars, two crossbars
@@ -1069,7 +1071,9 @@ function render(){
   if(zoneId==='over')for(let i=0;i<npcs.length;i++)ents.push(npcs[i]);
   if(A0&&A0.folk)for(let i=0;i<A0.folk.length;i++)ents.push(A0.folk[i]); // Town 1's townsfolk
   if(pet)ents.push(pet);if(pet2)ents.push(pet2);if(decoy)ents.push(decoy);ents.push(player);peersHere().forEach(p=>{ents.push(p);(p.pets||[]).forEach(q=>ents.push(q))});if(net.state==='on')peers.forEach(p=>{if(p.dead&&p.z===zoneId)ents.push(p);if(p.dec&&p.z===zoneId)ents.push(p.dec)}); // fallen players lie where they fell (card A) // other players and their pets (multiplayer, js/net.js)
-  if(A0){const tv=treesInView(A0);for(let i=0;i<tv.length;i++)ents.push(tv[i])}
+  if(A0){const tv=treesInView(A0);for(let i=0;i<tv.length;i++)ents.push(tv[i]);
+    if(HB3_AREAS.has(A0.id))A0.chests.forEach(ch=>ents.push(ch._e||(ch._e={kind:'chest!',ch:ch,get x(){return ch.x},get y(){return ch.y}})));
+    if(A0.crit&&HB3_AREAS.has(A0.id))A0.crit.forEach(c=>{if(c.st!=='gone'&&CRIT_SORT[c.kind]){c.crSort=1;ents.push(c)}})}
   ents.sort(byY);
   flmMarkers(A0); // FL1: the flames on screen join the sort (flmDraw below)
   // A tree you (or your target) are behind fades so you never lose sight of the fight.
@@ -1194,6 +1198,10 @@ function render(){
   // Each sprite and its little overlays (roots, marks, buff sparkles) are drawn at whole game pixels, then the lot is
   // nudged by the leftover fraction so it moves as smoothly as the camera and the overlays stay stuck to it.
   ents.forEach(e=>flmDraw(e,()=>{
+    if(e.prop){if(!e.still){const goal=(!(player.dead>0)&&behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*0.2;if(Math.abs(goal-e.a)<0.02)e.a=goal;lx.globalAlpha=e.a} // HB3: a prop on the area's sheet
+      lx.drawImage(e.tree.c,e.sx,e.sy,e.w,e.h,e.px,e.py,e.w,e.h);lx.globalAlpha=1;return}
+    if(e.kind==='chest!'){drawChest(e.ch);return}
+    if(e.crSort){drawCrit(e);return}
     if(e.tree){const goal=(player.dead>0?false:behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*0.2;if(Math.abs(goal-e.a)<0.02)e.a=goal;
       lx.globalAlpha=e.a;lx.drawImage(e.tree.c,e.px,e.py);lx.globalAlpha=1;if(e.obj&&e.obj.kind==='stable')drawStallHeads(curArea(),e);return} // HS1: stall horses mid-toss, live
     // Nudge there and back instead of save()/restore() per sprite (restore was ~8% of the frame); the alpha is reset after.

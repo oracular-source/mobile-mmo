@@ -162,8 +162,9 @@ function syncBar(){
   return changed;
 }
 let loadout=store.get(KEY('loadout'),null);
-// New characters start from the class's default order (only the learned spells end up on it, see syncBar).
-if(!Array.isArray(loadout)||!ABI[loadout[0]])loadout=C.loadout.slice();
+// New characters start with just their main attack; syncBar() then fills slots 2, 3, 4... in the order spells are learned, so
+// the bar never has a gap (EL1, owner Dec 14: one class started on buttons 1 and 3).
+if(!Array.isArray(loadout)||!ABI[loadout[0]])loadout=[C.loadout[0]];
 // Developer tools: open the game once with ?dev in the address to turn them on (?dev=0 turns them off).
 const dev={on:(function(){const m=/[?&]dev(=(\d))?/.exec(location.search);if(m)store.set('ashfen-dev',m[2]!=='0');return !!store.get('ashfen-dev',false)})(),god:false,skin:false,old:false,mount:false}; // mount: DEV horse (v0.211), not saved // skin / old: DEV previews of the default skin and the pre-rags sprites (not saved)
 const kills=store.get('ashfen-kills',{});

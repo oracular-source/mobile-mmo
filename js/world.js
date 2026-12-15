@@ -246,19 +246,26 @@ function keyCount(id){return inv.bags.reduce((n,b)=>n+(b&&b.id===id?b.n:0),0)}
 function useKey(id){const i=inv.bags.findIndex(b=>b&&b.id===id);if(i<0)return false;if(--inv.bags[i].n<=0)inv.bags[i]=null;saveInv();return true}
 // Standing in the ring of floor around the object (one tile out from its footprint).
 function summonAt(A,tx,ty){return A.named.find(n=>n.obj&&n.key&&tx>=n.obj.x-1&&tx<=n.obj.x+n.obj.w&&ty>=n.obj.y-1&&ty<=n.obj.y+n.obj.h)}
+// Is this named up already? A guest looks among the host's monsters (its own spawns are asleep while the area is shared).
+const summonUp=n=>netGuestMirror()?mobs.some(m=>!m.dead&&m.type===n.sp.type):!!(n.sp.mob&&!n.sp.mob.dead);
 function offerSummon(n){
   const def=TYPES[n.sp.type],key=ITEMS[n.key],txt=SUMMON_TEXT[n.summon]||{},have=keyCount(n.key);
-  if(n.sp.mob&&!n.sp.mob.dead){log(def.name+' is already here.','#9aa');return}
+  if(summonUp(n)){log(def.name+' is already here.','#9aa');return}
   if(!have){log(txt.hint||('You need a '+key.name.toLowerCase()+' to summon '+def.name+'.'),'#c8b89a');return}
   prompt('Summon '+def.name+'?','Uses one '+key.name+' (you have '+have+'). It comes out fighting.','Summon',()=>doSummon(n));
 }
 function doSummon(n){
-  if((n.sp.mob&&!n.sp.mob.dead)||!useKey(n.key))return;
+  if(summonUp(n)||!useKey(n.key))return;
   log((SUMMON_TEXT[n.summon]||{}).act||'You use the '+ITEMS[n.key].name+'.','#e8c060');
-  const m=spawn(n.sp);n.sp.timer=0;
-  burst(m.x,m.y-8,'#e8c060',18,true);floatText(m.x,m.y-34,m.def.name,'#ff9de2',true);
-  log(m.def.name+' appears!','#ff8a80');
+  // EL1 (owner, Dec 14): a guest's summon used to make the boss on their phone only. The host runs this area's monsters, so
+  // the guest asks the host to call it; it then reaches everyone here like any other monster ('sm' in js/net.js).
+  if(netGuestMirror()){netTo('h',{t:'sm',k:n.sp.type});return}
+  summonNamed(n);
 }
+// The named comes out (solo, or on the host for whoever paid the key), and everyone in the area sees the burst and the line.
+function summonNamed(n){const m=spawn(n.sp);n.sp.timer=0;summonShow(n.sp.type,m.x,m.y);netZone({t:'sa',k:n.sp.type,x:Math.round(m.x),y:Math.round(m.y)})}
+function summonShow(type,x,y){const def=TYPES[type];if(!def)return;
+  burst(x,y-8,'#e8c060',18,true);floatText(x,y-34,def.name,'#ff9de2',true);log(def.name+' appears!','#ff8a80')}
 // Walking up to the object offers the summon once per approach; tapping it while you stand there offers it again.
 function checkSummon(A){const n=summonAt(A,Math.floor(player.x/T),Math.floor(player.y/T))||null;
   if(n!==player.atSummon){player.atSummon=n;if(n)offerSummon(n)}}
@@ -1061,24 +1068,28 @@ function updateAreaCritters(A,dt){
 }
 // layer 0: on the ground, under everyone (frogs, crows on the ground, ripples). layer 1: up high, over everyone
 // (perched and flying crows, the owl, bats, chimney smoke). Both before the lighting, so the night darkens them.
+// Critters with a body on the ground are sorted with characters (HB3, js/render.js), so you pass behind the dog and the horses
+// instead of over them. Frogs, fish and ripples stay on the water under everyone; birds in the air are drawn over.
+const CRIT_SORT={crow:1,rabbit:1,dog:1,horse:1,deer:1};
+function drawCrit(c){
+  if(c.kind==='crow'){if(c.ground&&c.st==='sit')critGrid(c.peck>0?CROW_PECK:CROW,c.x,c.y,c.dir)}
+  else if(c.kind==='rabbit')critGrid(c.jump>0.5?RABBIT_HOP:c.nib>0&&Math.floor(time*8)%2?RABBIT_NIB:RABBIT,c.x,c.y-c.jump,c.dir);
+  else if(c.kind==='dog')critGrid(dogFrame(c),c.x,c.y,c.dir);
+  else if(c.kind==='horse')drawHorse(HORSE_COATS[c.coat||0],horseState(c),c.x,c.y,c.dir);
+  else if(c.kind==='deer')critGrid(c.st==='run'?(c.jump>2?DEER_RUN:DEER):c.alert||c.up>0?DEER:DEER_GRAZE,c.x,c.y-(c.jump||0),c.dir)}
 function drawAreaCritters(A,layer){
   if(!A.crit)return;const f=(x,y,w,h,col)=>{lx.fillStyle=col;lx.fillRect(Math.round(x),Math.round(y),w,h)};
   if(layer===0){
     A.rip.forEach(r=>{if(r.t<0){const h=-r.t*70;lx.globalAlpha=0.8;f(r.x,r.y-h-2,1,2,'#9ab8c0');lx.globalAlpha=1;return} // the falling drop
       const k=r.t/1.6,rad=1+k*(r.big?8:5);lx.globalAlpha=1-k;for(let a=0;a<14;a++){const an=a/14*6.283;f(r.x+Math.cos(an)*rad,r.y+Math.sin(an)*rad*0.45,1,1,k<0.4?AP.glint:AP.waterHi)}lx.globalAlpha=1});
-    A.crit.forEach(c=>{if(c.st==='gone')return;
+    A.crit.forEach(c=>{if(c.st==='gone')return;if(CRIT_SORT[c.kind]&&!HB3_AREAS.has(A.id)){drawCrit(c);return}
       if(c.kind==='frog')critGrid(c.jump>0?FROG_JUMP:FROG,c.x,c.y-(c.st==='leap'?c.jump:c.jump>0?2:0),c.dir);
-      if(c.kind==='crow'&&c.ground&&c.st==='sit')critGrid(c.peck>0?CROW_PECK:CROW,c.x,c.y,c.dir);
-      if(c.kind==='rabbit')critGrid(c.jump>0.5?RABBIT_HOP:c.nib>0&&Math.floor(time*8)%2?RABBIT_NIB:RABBIT,c.x,c.y-c.jump,c.dir);
       if(c.kind==='cavefish'){const dx=Math.cos(c.a),dy=Math.sin(c.a)*0.5,dir=dx>=0?1:-1,wig=Math.floor(time*(c.dart>0?16:5)+c.ph)%2;lx.globalAlpha=0.42;
         f(c.x-dir*2,c.y,4,1,'#c8d8d4');f(c.x+dir*2,c.y,1,1,'#e8f0ec');f(c.x-dir*3,c.y+(wig?-1:1)*0.6,1,1,'#a8bcb8');lx.globalAlpha=1} // pale cave fish under the water
       if(c.kind==='bubbles')c.bub.forEach(b=>{if(b.t<0)return;const k=b.t/b.life; // a dark speck, then a pale dome swelling on the water
         if(k<0.35){lx.globalAlpha=0.6;f(b.x,b.y,1,1,AP.waterHi);lx.globalAlpha=1;return}
         lx.globalAlpha=0.85;f(b.x-1,b.y,3,1,AP.waterHi);f(b.x-1,b.y-1,1,1,'#7fa4a8');f(b.x+1,b.y-1,1,1,'#7fa4a8');f(b.x,b.y-1,1,1,AP.glint);
-        if(k>0.7){f(b.x,b.y-2,1,1,'#7fa4a8');f(b.x-1,b.y-1,1,1,AP.glint)}lx.globalAlpha=1});
-      if(c.kind==='dog')critGrid(dogFrame(c),c.x,c.y,c.dir);
-      if(c.kind==='horse')drawHorse(HORSE_COATS[c.coat||0],horseState(c),c.x,c.y,c.dir);
-      if(c.kind==='deer')critGrid(c.st==='run'?(c.jump>2?DEER_RUN:DEER):c.alert||c.up>0?DEER:DEER_GRAZE,c.x,c.y-(c.jump||0),c.dir)});
+        if(k>0.7){f(b.x,b.y-2,1,1,'#7fa4a8');f(b.x-1,b.y-1,1,1,AP.glint)}lx.globalAlpha=1})});
     return}
   A.crit.forEach(c=>{
     if(c.kind==='crow'&&(c.st==='fly'||(!c.ground&&c.st==='sit'))){const flap=c.st==='fly'&&Math.floor(time*10)%2;critGrid(c.st==='fly'?(flap?CROW_FLY2:CROW_FLY):c.peck>0?CROW_PECK:CROW,c.x,c.y,c.dir)}

@@ -4,6 +4,11 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Playing together: Old Gnawbone and the Skeleton King now show up for everyone in the area, whoever used the paw or the crown shard. If he\'s already there, you keep the key.',
+    'Spell bar: spells always fill your buttons in order as you learn them, with no gaps. Bars that already had gaps have been closed up.',
+    'Sunken Graveyard: you can wade into the water now, slowly and with a splash. Mind the old headstones.',
+    'Town 1: walk behind the gem stall, the wagon, the paddock fence, the barrels, the lantern and the smith\'s dog, and they cover you instead of you standing on top of them.',
+    'Crypt and Dungeon 1: coffin lids lying on the floor no longer stop you.',
     'Town 1: a stable master now stands by the paddock horses, coiling his lead rope. Tap him to buy your first horse once Brother Malrec is beaten (same price; the wizard doesn\'t sell horses any more).',
     'Town 1: the horses, in the paddock and looking out of the stable, now snort now and then, tossing their heads up with a little puff of breath.',
     'Everywhere in Zone 1: fires, candles, torches, braziers, lamps and glowing mushrooms no longer burn on top of you when you stand in front of them; they stay behind you (and over you when you stand behind them). Dungeon 1\'s cracks of daylight now shine down as a soft beam with dust in it.',

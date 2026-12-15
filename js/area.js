@@ -200,7 +200,7 @@ function* buildAreaGen(id){
   A.trees=[];A.world=yield* paintAreaGen(A);yield* edgeWoodsGen(A);hb2Refine(A);
   // A flame behind a tree crown (v0.64, owner: a lantern flickering through a tree at the crossroads): flames draw after the
   // lighting, over everything, so one under a crown in front showed through the leaves. Those stay unlit-looking now.
-  A.flames.forEach(f=>{f.hid=A.trees.some(t=>t.tree&&!t.tree.chapel&&!t.tree.shrub&&f.x>=t.b[0]+6&&f.x<=t.b[2]-6&&f.y>=t.b[1]+6&&f.y<=t.y-4&&t.y>f.y+6)});
+  A.flames.forEach(f=>{f.hid=A.trees.some(t=>t.tree&&!t.prop&&!t.tree.chapel&&!t.tree.shrub&&f.x>=t.b[0]+6&&f.x<=t.b[2]-6&&f.y>=t.b[1]+6&&f.y<=t.y-4&&t.y>f.y+6)});
   malrecEntTag(A); // the sanctum's candles start dark: kept out of the bake, lit live (js/malrec_entrance.js)
   yield* bakeLightGen(A);
   return A;
@@ -492,8 +492,9 @@ function areaGroundOf(A){
 // so its hitbox can be read off its own drawing afterwards (hb2Refine). See-through colours (shadows) are skipped.
 let HB_CUR=null;
 function* paintAreaGen(A){ // pauses between rows (see Build in slices)
-  const W=A.w*T,H=A.h*T,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
-  const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h);if(HB_CUR&&col[0]!=='r')HB_CUR.push(x,y,w,h)};
+  const W=A.w*T,H=A.h*T,c=document.createElement('canvas');c.width=W;c.height=H;const g0=c.getContext('2d');let g=g0;
+  const sorter=propSorter(A,g0,G=>{g=G}); // HB3: props you can walk behind get their own picture instead of the ground
+  const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h);if(HB_CUR&&!LOOSE&&col[0]!=='r')HB_CUR.push(x,y,w,h)};
   const hbOn=HB2_AREAS.has(A.id);if(hbOn)A.hbRec={};
   const tile=(x,y)=>(x<0||y<0||x>=A.w||y>=A.h)?null:A.rows[y][x];
   const name=(x,y)=>{const t=tile(x,y);return t?AREA_TILES[t].name:''};
@@ -581,10 +582,11 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
     // Only in water with no living grass nearby, so none turn up in the creek outside the fence.
     if(gname==='water'&&A.tint==='moonlit'&&ah(tx,ty,95)<0.12&&A.wetV(bx+3,by+12)>0.08&&A.wetV(bx+13,by+12)>0.08&&A.wetV(bx+8,by+4)>0.08&&!(()=>{for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++)if(name(tx+dx,ty+dy)==='grass'||name(tx+dx,ty+dy)==='tree')return 1})()){
       const lean=ah(tx,ty,96)<0.5?-1:1,X=bx+4,Y=by+3,cross=ah(tx,ty,97)<0.3;
+      if(hbOn){HB_CUR=A.hbRec['s'+tx+','+ty]=[];sorter.tile('sunk',tx,ty)} // GY1: you can wade here now, so they stand up out of the water and block at their foot
       const S=(x,y,w,h,col)=>{for(let j=0;j<h;j++)R(X+x+(y+j<3?lean:0),Y+y+j,w,1,col)};
       if(cross){S(3,0,4,9,AP.out);S(1,2,8,3,AP.out);S(4,1,2,7,AP.stoneDk);S(2,3,6,1,AP.stoneDk);S(4,1,1,7,AP.stone)}
       else{S(1,1,8,8,AP.out);S(2,0,6,1,AP.out);S(2,1,6,7,AP.stoneDk);S(2,1,2,7,AP.stone);if(ah(tx,ty,98)<0.6)S(3,1,3,1,AP.moss)}
-      R(bx+2,Y+8,12,1,AP.waterHi);R(bx+4,Y+9,8,1,'#0d1a22');R(bx+3,Y+10,4,1,'#1b3442')}
+      R(bx+2,Y+8,12,1,AP.waterHi);if(hbOn){HB_CUR=null;sorter.done()}R(bx+4,Y+9,8,1,'#0d1a22');R(bx+3,Y+10,4,1,'#1b3442')}
   }
 
   // 1c) Rat tunnel earth walls with natural edges (v0.74), before the edge copies so the earth carries on past the map edge.
@@ -623,7 +625,8 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         const im=pickTree(A,n,tx,ty); // v0.50: kinds, sizes and shades per area (tree variety)
         g.fillStyle='rgba(0,0,0,0.35)';g.beginPath();g.ellipse(bx+8+im.shx,by+14,im.sh,Math.max(2,Math.round(im.sh/3)),0,0,7);g.fill();
         A.trees.push(treeAt(im,bx,by,by+13));HB_CUR=null;yield} // a pause per tree: the first of each kind and size draws its picture (pickTree)
-      else if(n==='boulder')drawBoulder(R,bx,by,name(tx,ty-1)!=='boulder',ah(tx,ty,16));
+      else{const own=hbOn&&sorter.tile(n,tx,ty);
+      if(n==='boulder')drawBoulder(R,bx,by,name(tx,ty-1)!=='boulder',ah(tx,ty,16));
       else if(n==='bush'||n==='dead_bush')drawBush(R,bx,by,n==='dead_bush',ah(tx,ty,5));
       else if(n==='grave')drawGrave(R,bx,by,ah(tx,ty,6),tx,ty);
       else if(n==='dug_grave')drawDug(R,bx,by,ah(tx,ty,7));
@@ -657,6 +660,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         const hz=isI(tx-1,ty)||isI(tx+1,ty)||isB(tx-1,ty)||isB(tx+1,ty),first=hz?!isB(tx-1,ty):!isB(tx,ty-1),solo=hz?!isB(tx-1,ty)&&!isB(tx+1,ty):!isB(tx,ty-1)&&!isB(tx,ty+1);
         const g0=first?ah(tx,ty,80):(hz?ah(tx-1,ty,80):ah(tx,ty-1,80)),panel=solo||(first?g0<0.5:g0>=0.5);
         drawBrokenFence(R,bx,by,isI(tx-1,ty),isI(tx+1,ty),isI(tx,ty-1),isI(tx,ty+1),hz,panel)}
+      if(own)sorter.done()}
     }
     (objsByRow[ty]||[]).forEach(o=>{
       if(o.kind==='dead_oak'){const X=o.x*T,Y=o.y*T,base=Y+o.h*T-1;g.fillStyle='rgba(0,0,0,0.35)';g.beginPath();g.ellipse(X+T+2,base,20,6,0,0,7);g.fill();
@@ -668,8 +672,9 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       if(o.kind==='chapel'){const im=chapelImg(o),X=o.x*T,Y=o.y*T;im.box=[0,0,im.c.width-1,im.c.height-1];
         A.trees.push({tree:im,x:X-im.ox,y:Y+o.h*T-1,px:X-im.ox,py:Y-im.oy,b:[X-im.ox,Y-im.oy+20,X-im.ox+im.c.width,Y+o.h*T],a:1});return} // sorted with characters, like a tree
       if(SORTED_OBJS.has(o.kind)){const im=objImg(A,o);if(im){A.trees.push({tree:im,x:im.px,y:o.y*T+o.h*T-1,px:im.px,py:im.py,b:[im.px,im.py,im.px+im.c.width-1,o.y*T+o.h*T],a:1,obj:o});return}}
-      HB_CUR=hbOn?(A.hbRec['o'+A.objs.indexOf(o)]=[]):null;PAINT_A=A;drawObj(g,R,o);PAINT_A=null;HB_CUR=null});
+      HB_CUR=hbOn?(A.hbRec['o'+A.objs.indexOf(o)]=[]):null;const own=hbOn&&sorter.obj(o);PAINT_A=A;drawObj(g,R,o);PAINT_A=null;if(own)sorter.done();HB_CUR=null});
   HB_CUR=null;yield}
+  sorter.pack();
   // Chests are drawn each frame in render.js (drawChests), since they open and fill again.
   return c;
 }
@@ -1392,6 +1397,9 @@ function cryptBox(R,X,Y,shadow,inside){ // the open box: 28 px long, head at X+2
     R(x,cy+h+1,1,3,AP.stoneDk2);R(x,cy+h+1,1,1,AP.stoneDk)}); // the front face
   if(inside===1){cryptSkull(R,x0+4,cy-1,true);cryptBone(R,x0+11,cy+1,9);cryptBone(R,x0+14,cy-1,6)}
   if(inside===2){R(x0+6,cy,14,2,'#8e8a82');R(x0+6,cy,14,1,'#a8a49a');R(x0+19,cy+2,2,2,'#8e8a82');R(x0+10,cy+1,1,1,'#6e6a64')}}
+// Anything drawn between LOOSE=true and LOOSE=false is lying on the floor beside its prop (a fallen coffin lid, splinters): it
+// shows but never blocks (owner, HB2b: "coffin lids lying on the ground are walk-over").
+let LOOSE=false;const loose=f=>{LOOSE=true;try{f()}finally{LOOSE=false}};
 function coffinLid(R,x0,cy,L,shear,skip,k){ // the lid lying flat, the same tapered shape; shear tilts it so it sits askew
   const dy=t=>Math.round(t*shear);
   coffinCols(L,(t,h)=>{if(skip&&skip(t))return;R(x0+t-1,cy+dy(t)-h-1,3,h*2+5,AP.out)},k);
@@ -1458,25 +1466,25 @@ function drawCryptProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,r=ah(o.x,o.y,90);
   if(k==='smashed_coffin'){
     // Grave robbers: the lid smashed, its head-end piece still on, pieces on the floor, the crowbar left wedged under it.
     cryptBox(R,X,Y,shadow,1);coffinLid(R,X+1,Y+6,11,0.05,t=>t>8+(t&1),0.9);
-    [[22,14],[27,15],[17,15]].forEach(([dx,dy],i)=>{R(X+dx-1,Y+dy-1,5-i,3,AP.out);R(X+dx,Y+dy-1,3-i,1,'#a8a8b2');R(X+dx,Y+dy,3-i,1,AP.cstHi)}); // lid pieces
+    loose(()=>[[22,14],[27,15],[17,15]].forEach(([dx,dy],i)=>{R(X+dx-1,Y+dy-1,5-i,3,AP.out);R(X+dx,Y+dy-1,3-i,1,'#a8a8b2');R(X+dx,Y+dy,3-i,1,AP.cstHi)})); // lid pieces
     treeLine(R,X+12,Y+8,X+20,Y-4,3,AP.out);treeLine(R,X+12,Y+8,X+20,Y-4,1,AP.ironTip);R(X+19,Y-6,4,2,AP.out);R(X+20,Y-5,2,1,AP.ironTip);R(X+22,Y-4,1,2,AP.ironTip); // crowbar
     return true}
   if(k==='open_coffin'){
     // The dead got up: four ways the lid ended up (see cryptBox above). Picked from the spot so neighbours differ.
     const v=(o.x*7+o.y*3)%4;
     if(v===3){ // lid stood on end against the head: a tall tapered slab, cross upright, its foot on the floor
-      const lx=X-3;for(let t=0;t<20;t++){const h=Math.round(coffinHW(t,20)*0.75),y=Y-12+t,sx=lx+Math.round((19-t)*0.15);R(sx-h-1,y-1,h*2+3,3,AP.out)}
+      const lx=X-3;LOOSE=true;for(let t=0;t<20;t++){const h=Math.round(coffinHW(t,20)*0.75),y=Y-12+t,sx=lx+Math.round((19-t)*0.15);R(sx-h-1,y-1,h*2+3,3,AP.out)}
       for(let t=0;t<20;t++){const h=Math.round(coffinHW(t,20)*0.75),y=Y-12+t,sx=lx+Math.round((19-t)*0.15);R(sx-h,y,h*2+1,1,AP.cstHi);R(sx-h,y,1,1,'#a8a8b2');R(sx+h,y,1,1,AP.stoneDk2)}
-      R(lx+2,Y-9,1,13,AP.stoneDk);R(lx,Y-6,5,1,AP.stoneDk); // the cross
+      R(lx+2,Y-9,1,13,AP.stoneDk);R(lx,Y-6,5,1,AP.stoneDk);LOOSE=false; // the cross
       cryptBox(R,X+4,Y,shadow,2);return true}
     if(v===2){ // shoved half off toward the back: the lid sits high on the far rim, the front half open, a bony hand over the edge
       cryptBox(R,X,Y,shadow,0);coffinLid(R,X+5,Y-3,27,0.05,null,0.7);
       R(X+12,Y+10,5,3,AP.out);R(X+13,Y+11,3,1,AP.bone);R(X+12,Y+12,1,2,AP.bone);R(X+14,Y+12,1,2,AP.bone);R(X+16,Y+12,1,2,AP.bone);return true}
     if(v===1){ // fell off in front onto the floor, lying flat and askew with a crack right across it
-      cryptBox(R,X,Y,shadow,1);shadow(X+4,Y+21,30,3);coffinLid(R,X+3,Y+18,27,-0.06,null,0.7);
-      R(X+18,Y+14,1,2,AP.out);R(X+17,Y+16,1,2,AP.out);R(X+18,Y+18,1,2,AP.out);R(X+17,Y+20,1,1,AP.out);R(X+21,Y+19,2,1,AP.cstHi);return true} // the crack, a chip off it
+      cryptBox(R,X,Y,shadow,1);shadow(X+4,Y+21,30,3);LOOSE=true;coffinLid(R,X+3,Y+18,27,-0.06,null,0.7);
+      R(X+18,Y+14,1,2,AP.out);R(X+17,Y+16,1,2,AP.out);R(X+18,Y+18,1,2,AP.out);R(X+17,Y+20,1,1,AP.out);R(X+21,Y+19,2,1,AP.cstHi);LOOSE=false;return true} // the crack, a chip off it
     // v0: slid off the foot end, tilted, its far end down on the floor
-    cryptBox(R,X,Y,shadow,2);coffinLid(R,X+14,Y+6,24,0.2,null,0.85);
+    cryptBox(R,X,Y,shadow,2);loose(()=>coffinLid(R,X+14,Y+6,24,0.2,null,0.85));
     [[4,9],[7,10]].forEach(([dx,dy])=>{R(X+14+dx,Y+dy,1,1,AP.stoneDk2);R(X+15+dx,Y+dy+1,1,1,AP.stoneDk2)}); // scratches on it
     return true}
   if(k==='loot_sack'){
@@ -2610,12 +2618,57 @@ const HB_KEEP=new Set(['bank','townhouse','forge','wizard_tower','stable','bell_
 // Wall lines keep their whole HB1 shape: read from the drawing, a wall would only block a band at each tile's foot and you
 // could walk through the line (the reach check found it at the graveyard fence, the chapel wall and Town 1's ring).
 const HB_WALLS=new Set(['stone_wall','iron_fence','fence','fence_grate','broken_fence','palisade','rail_fence','rail_gate','gate','rock','bone_niche','earth_wall','rat_hole']);
+// Low piles that are still worth walking behind block their lower half, like a bush (owner, HB2b: the smith's barrels).
+const HB_HALF=new Set(['barrels']);
 const hbBand=(h,half)=>half?Math.ceil(h/2):h<=16?h:Math.min(34,Math.max(8,Math.round(h*0.22)));
+// The first row that blocks, for a thing drawn from row y0 to row y1 (the hitbox and the draw order both use this).
+const hbTop=(y0,y1,flat,half)=>flat?y0:y1-hbBand(y1-y0+1,half)+1;
 // Things that lie flat on the ground are drawn taller than 16 px in this view but have no "up" to walk behind: they block
 // their whole shape (helpers' review: coffins, open graves, fallen bells). Tables, benches and counters block their whole
 // footprint, legs and the space between them, so you can't stand under one.
 const HB_FLAT=new Set(['coffin','open_coffin','smashed_coffin','sarcophagus','pine_box','dug_grave','fresh_dig','barrow','fallen_bell','bell_mold','slab','bedroll','cot','carpet','throne','fallen_log','saw_log','log_stack','robber_remains','hunter_remains','deer_bones','skull_pile','gnaw_pile']),
   HB_TABLE=new Set(['table','feast_table','gem_table','bench','pew','chop_block','orb_stand','altar','stall','market_stall']);
+// HB3 (owner, Dec 14): "anywhere you can walk behind something, it draws in front of you, and you never look like you're
+// standing on top of something". Anything whose picture rises above the ground it blocks (hbTop, the same line the hitbox
+// uses) gets its own picture, sorted with characters like a tree: stand north of its foot and it covers you. The rest stays
+// painted in the ground. It works by itself for new art. Shadows always stay in the ground.
+// HB_STAND: upright things you can walk through or past that never block (a spade, a torn banner); sorted at their foot.
+// Pilot first (owner's rule, Dec 14): live in these areas only until he OKs it, then make has() always true.
+const HB3_AREAS=new Set(['town1']);
+const HB_STAND=new Set(['shovel','torn_banner','fishing_rod','fisher_kit','ground_lantern','camp_kit','candle','pack','loot_sack','flowers','toadstools','glow_caps']);
+const HB_OVER=new Set(['cobweb','hung_censer']); // hang above your head: always drawn over you
+const HB_FADE=[11,20]; // a picture at least this wide with this much to hide behind fades like a tree, so you never lose yourself
+function propSorter(A,g0,use){
+  const P=48,cv=document.createElement('canvas'),q=cv.getContext('2d',{willReadFrequently:true}),list=[];let cur=null;
+  const begin=(x,y,w,h,k)=>{const pad=k.big?96:P;cv.width=w+pad*2;cv.height=h+pad*2; // setting the size clears it
+    q.setTransform(1,0,0,1,pad-x,pad-y);k.x=x-pad;k.y=y-pad;cur=k;use(q);return true};
+  const openAt=(x,y)=>x>=0&&y>=0&&x<A.w&&y<A.h&&A.map[y][x]===0;
+  return{
+    tile(n,tx,ty){if(n!=='sunk'&&!HB3_AREAS.has(A.id))return false; // the sunken stones are part of GY1, not the pilot
+      if(n==='gate'||n==='sunk')return begin(tx*T,ty*T,T,T,{stand:1}); // gate posts; headstones in the flooded graveyard
+      const th=TILE_HIT[A.rows[ty][tx]];if(AREA_TILES[A.rows[ty][tx]].walk||th==='none')return false;
+      const wall=HB_WALLS.has(n)||th==='rail';if(wall&&!openAt(tx,ty-1))return false; // only a wall's north side can be walked behind
+      return begin(tx*T,ty*T,T,T,{wall:wall?ty*T+(th==='rail'?4:0):null,flat:HB_FLAT.has(n),half:n==='bush',edge:wall})},
+    obj(o){if(!HB3_AREAS.has(A.id))return false;const st=HB_STAND.has(o.kind)?1:HB_OVER.has(o.kind)?2:0;if(!o.blocks&&!st)return false;if(o.kind==='sconce'||o.kind==='banner'||o.kind==='bone_wall'||o.kind==='sinkhole')return false;
+      return begin(o.x*T+(o.ox||0),o.y*T,o.w*T,o.h*T,{big:1,still:o.kind==='open_coffin',stand:st,flat:HB_FLAT.has(o.kind)&&!(o.kind==='open_coffin'&&(o.x*7+o.y*3)%4===3),half:HB_HALF.has(o.kind),wall:HB_KEEP.has(o.kind)?o.y*T:null})},
+    done(){const k=cur,w=cv.width,h=cv.height;cur=null;use(g0);let y0=1e9,y1=-1,x0=1e9,x1=-1;
+      const im=q.getImageData(0,0,w,h),d=im.data;
+      for(let y=0,i=3;y<h;y++)for(let x=0;x<w;x++,i+=4)if(d[i]>=200){if(y<y0)y0=y;if(y>y1)y1=y;if(x<x0)x0=x;if(x>x1)x1=x}
+      const flat=()=>g0.drawImage(cv,k.x,k.y);
+      if(y1<0){flat();return}
+      const Y0=k.y+y0,Y1=k.y+y1,top=k.stand?Y1:k.wall!==null?k.wall:hbTop(Y0,Y1,k.flat,k.half),rise=top-Y0;
+      if(rise<3){flat();return} // nothing to walk behind: it stays in the ground
+      const pw=x1-x0+1,ph=y1-y0+1,pic=document.createElement('canvas');pic.width=pw;pic.height=ph;const pg=pic.getContext('2d'),pd=pg.createImageData(pw,ph),e=pd.data;
+      for(let y=0;y<ph;y++)for(let x=0;x<pw;x++){const s=((y+y0)*w+x+x0)*4,t=(y*pw+x)*4;if(d[s+3]<200)continue;e[t]=d[s];e[t+1]=d[s+1];e[t+2]=d[s+2];e[t+3]=255;d[s+3]=0}
+      pg.putImageData(pd,0,0);q.setTransform(1,0,0,1,0,0);q.putImageData(im,0,0);flat(); // what's left (its shadow) goes in the ground
+      const px=k.x+x0,foot=k.stand===2?Y1+T*2:k.edge?k.wall+8:Math.max(top+1,Y1-3);
+      const r={tree:pic,prop:1,x:px,y:foot,px:px,py:Y0,w:pw,h:ph,sx:0,sy:0,b:[px,Y0,px+pw-1,Y1],a:1,still:k.still||k.stand===2||pw<HB_FADE[0]||rise<HB_FADE[1]};
+      list.push(r);A.trees.push(r)},
+    // One sheet for all of them, so an area with hundreds of gravestones and fence posts doesn't keep hundreds of canvases.
+    pack(){if(!list.length)return;const W=512;let x=0,y=0,rh=0;const at=[];
+      list.forEach(r=>{if(x+r.w>W){x=0;y+=rh+1;rh=0}at.push([x,y]);x+=r.w+1;rh=Math.max(rh,r.h)});
+      const s=document.createElement('canvas');s.width=W;s.height=y+rh;const g=s.getContext('2d');
+      list.forEach((r,i)=>{g.drawImage(r.tree,at[i][0],at[i][1]);r.sx=at[i][0];r.sy=at[i][1]});const t={c:s};list.forEach(r=>{r.tree=t})}}}
 function hb2Refine(A){
   if(!HB2_AREAS.has(A.id)||!A.hbRec)return;
   const M=A.map,C0=HIT_CELL,W=A.w*T,H=A.h*T,oh=M.hit,ow=M.wet,oW=M.hitW,hit=new Uint8Array(W*H),wet=new Uint8Array(W*H);
@@ -2634,11 +2687,12 @@ function hb2Refine(A){
     if(!r||!r.length||M[ty][tx]!==3||solidObj[ty*A.w+tx]||(th&&!bush&&(th.trunk||th==='rail')))continue;if(n==='tree'||n==='dead_tree'||n==='fir'||HB_WALLS.has(n))continue;
     if(![[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>open(tx+dx,ty+dy)))continue;
     clear(tx*T,ty*T,tx*T+T,ty*T+T);const fp=fromRects(r);fp.half=n==='bush'||n==='dead_bush';fp.flat=HB_FLAT.has(n);fp.table=HB_TABLE.has(n);feet.push(fp)}
+  for(const k in A.hbRec)if(k[0]==='s'&&A.hbRec[k].length){const fp=fromRects(A.hbRec[k]);fp.half=1;feet.push(fp)} // headstones standing in water you can wade
   // props: drawn on the ground (their recorded rects) or on their own picture (sorted props, big trees)
   A.objs.forEach((o,i)=>{if(!o.blocks||HB_KEEP.has(o.kind))return;
     const t=A.trees.find(e=>e.obj===o),r=A.hbRec['o'+i];let p=null;
     if(t){const c=t.tree.c||t.tree;if(c&&c.width)p=fromImg(c,t.px,t.py)}else if(r&&r.length)p=fromRects(r);
-    if(!p||!p.length)return;p.flat=HB_FLAT.has(o.kind);p.table=HB_TABLE.has(o.kind);
+    if(!p||!p.length)return;p.flat=HB_FLAT.has(o.kind);p.table=HB_TABLE.has(o.kind);p.half=HB_HALF.has(o.kind);
     const X=o.x*T+(o.ox||0),Y=o.y*T,B=OBJECT_HIT[o.kind],m=OBJECT_SOLID[o.kind];
     if(Array.isArray(B))B.forEach(b=>clear(X+b[0],Y+b[1],X+b[2],Y+b[3]));
     for(let y=0;y<o.h;y++)for(let x=0;x<o.w;x++)if(!m||m[y][x]==='#')clear(X+x*T,Y+y*T,X+x*T+T,Y+y*T+T);
@@ -2649,7 +2703,7 @@ function hb2Refine(A){
     if(kind===2&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>open(tx+dx,ty+dy)))clear(tx*T,ty*T,tx*T+T,ty*T+T);
     const fp=fromImg(c,e.px,e.py);fp.half=1;feet.push(fp)});
   feet.forEach(p=>{let y0=1e9,y1=-1;for(let i=1;i<p.length;i+=2){if(p[i]<y0)y0=p[i];if(p[i]>y1)y1=p[i]}
-    const top=p.flat?y0:y1-hbBand(y1-y0+1,p.half)+1;
+    const top=hbTop(y0,y1,p.flat,p.half);
     if(p.table){const lo={},hi={};for(let i=0;i<p.length;i+=2){const x=p[i],y=p[i+1];if(lo[y]===undefined||x<lo[y])lo[y]=x;if(hi[y]===undefined||x>hi[y])hi[y]=x}
       // a table's footprint: from its top edge down to its feet, as wide as the top at each row (fills between the legs)
       let L=1e9,R=-1;for(const y in lo){if(lo[y]<L)L=lo[y];if(hi[y]>R)R=hi[y]}const tb=Math.max(y0,y1-hbBand(y1-y0+1)+1);

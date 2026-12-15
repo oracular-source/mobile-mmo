@@ -4,7 +4,7 @@
 MAPS.graveyard = {
   // v0.177 seamless borders: the light warms toward the crossroads' dusk near the east edge
   blend: [['east','dusk',12],['north','wood',10]],
-  name: 'Sunken Graveyard', zone: [2, 64], tint: 'moonlit', start: 'east', rules: 'dead-inside',
+  name: 'Sunken Graveyard', zone: [2, 64], tint: 'moonlit', start: 'east', rules: 'dead-inside', wade: 1, // GY1 (owner, Dec 14): step into the water, slowed, like the crossroads creek
   tiles: [
     'TT,TTTTT,,TTT,TT,,TTTTTTTFTTT,::,,TFTTTTTTTTTTTT',
     ',T,,,,,,,,,,,,,,,,,,,,,,,,,,,,::,FTTTTTTTTTTTTTT',

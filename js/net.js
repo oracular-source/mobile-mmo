@@ -570,6 +570,8 @@ function authIn(d){if(net.role!=='host'||!net.shared)return false;const id=d.f,p
     m.threat.a=m.threat.a||{};m.threat.a[id]=v+((m.ab&&m.ab[id])||0);m.apet=m.apet||{};m.apet[id]=f[2]?1:0;m.allyHad=1;if(m.state!=='chase')engage(m,false,id)});return true}
   if(d.t==='kb'){const m=netMob(d.i),x=+d.x,y=+d.y;if(!m||m.dead||m.def.boss||!p||p.z!==zoneId||!isFinite(x)||!isFinite(y))return true;
     if(Math.hypot(m.x-x,m.y-y)<=80&&!blocked(x,y)){m.x=x;m.y=y;m._ns={};burst(x,y-6,'#ffd27a',6)}return true} // a guest's knockback lands here too
+  if(d.t==='sm'){const A=curArea(),n=A&&p&&p.z===zoneId&&A.named.find(o=>o.key&&o.sp.type===d.k); // a guest laid a paw or a crown shard (js/world.js doSummon)
+    if(n&&!summonUp(n))summonNamed(n);else netTo(id,{t:'sx',k:d.k});return true} // already up (or they've left): they get the key back
   if(d.t==='cm'){charmTaken(d.i,id);return true}
   if(d.t==='cx'){charmBack(d,id);return true}
   if(d.t==='cd'){const c=hostCharmed.get(d.i);if(c&&c.by===id){hostCharmed.delete(d.i);const m=c.m;m.dead=true;if(m.sp){m.sp.mob=null;m.sp.timer=m.sp.noRespawn?Infinity:respawnTime(m)}}return true} // their charmed pet was slain: it respawns as usual
@@ -651,6 +653,8 @@ function mirrorIn(d){if(net.role!=='guest'||d.f!=='h')return false;
     if(d.k){let dmg=Math.max(1,Math.round(tankMods(base*rr(0.85,1.15))));if(dev.god)dmg=0;dmg=Math.round(shieldDmg(dmg));player.hp-=dmg; // the Skeleton King's bone: no level gap, like solo
       if(dmg>0)floatText(player.x,player.y-20,String(dmg),col);log(cap(m.def.name)+' hurls a bone at YOU for '+dmg+'.',col);if(player.hp<=0&&!lastStand())playerDie(m);return true}
     mobSpellHit(m,base,String(d.n||'spell'),col);return true}
+  if(d.t==='sa'){if(netGuestMirror())summonShow(d.k,+d.x||0,+d.y||0);return true} // someone called a named: it arrives with the next update
+  if(d.t==='sx'){const A=curArea(),n=A&&A.named.find(o=>o.key&&o.sp.type===d.k);if(n){giveItem(n.key,1);saveInv();log(TYPES[d.k].name+' is already here. You keep the '+ITEMS[n.key].name.toLowerCase()+'.','#9aa')}return true}
   if(d.t==='fs'){floorApply(d);return true}
   if(d.t==='tl'){const m=mirrors.get(d.i);if(m&&!m.dead)tollRing(m);return true} // the Bellringer's toll: your phone works out how hard it hits you
   if(d.t==='gs'){const m=mirrors.get(d.i);if(m)m._gspots=(d.s||[]).map(q=>({x:+q[0]||0,y:+q[1]||0}));return true} // the Prior's ripples, so you can step off them
