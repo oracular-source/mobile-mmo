@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Paladin, Shadow Knight and Cleric now face all 8 directions when they walk, stand and swing, with the weapon always in the right hand. The Shadow Knight has his own heavy chop, and the Cleric swats with the mace from the side.',
     'Casting: if an enemy moves past you while you\'re casting at it, you turn with it instead of casting the spell backwards. Other players see it too.',
     'Portraits in the top frames are framed better for every class, monster and boss, and your own shows your face and armour without your weapon in the way.',
     'Top frames: a little bigger and easier to read, with portraits zoomed in on the face.',

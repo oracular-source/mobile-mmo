@@ -6,10 +6,11 @@
   "lane": "animation",
   "file": "v0.545-p8g1-paladin-walk.gif",
   "title": "Paladin: walking, 8 directions",
-  "note": "Laid out like a compass: top is walking away from you, bottom is toward you. The Warrior's finished body with the Paladin's own helmet: gold band, face from the front, steel from behind. Mace in the right hand, shield on the left. Not in the game yet.",
+  "note": "Laid out like a compass: top is walking away from you, bottom is toward you. The Warrior's finished body with the Paladin's own helmet: gold band, face from the front, steel from behind. Mace in the right hand, shield on the left. In the game since v0.552.",
   "ask": [
    "Facing east he holds the mace slanted out ahead of him, because straight up it covered his face. Good?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.545",
@@ -21,7 +22,8 @@
   "note": "The Warrior's swing with a mace. Filmed in the real game, brightened so you can judge it.",
   "ask": [
    "OK for him to share the Warrior's swing, or should he get his own?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.545",
@@ -39,10 +41,11 @@
   "lane": "animation",
   "file": "v0.545-p8g1-shadowknight-walk.gif",
   "title": "Shadow Knight: walking, 8 directions",
-  "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Red eyes show from the front and sides, plain dark helm from behind. Not in the game yet.",
+  "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Red eyes show from the front and sides, plain dark helm from behind. In the game since v0.552.",
   "ask": [
    "From behind he is a plain dark helm with no red. Keep it plain?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.545",
@@ -54,7 +57,8 @@
   "note": "Sword high, then a heavy chop that comes down at a slant across the enemy and stays low for a moment. Brightened so you can judge it.",
   "ask": [
    "Does this read as a heavy hack, or should he take the Warrior's slash?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.545",
@@ -72,10 +76,11 @@
   "lane": "animation",
   "file": "v0.545-p8g1-cleric-walk.gif",
   "title": "Cleric: walking, 8 directions",
-  "note": "Laid out like a compass: top is walking away from you, bottom is toward you. The robe and hood are drawn new for every direction. Not in the game yet.",
+  "note": "Laid out like a compass: top is walking away from you, bottom is toward you. The robe and hood are drawn new for every direction. In the game since v0.552.",
   "ask": [
    "Does the robe read right from behind and from the side?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.545",
@@ -87,7 +92,8 @@
   "note": "The mace starts out at his right side and sweeps level across the front. Brightened so you can judge it.",
   "ask": [
    "Does it read as a sideways swat in every direction?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.545",
