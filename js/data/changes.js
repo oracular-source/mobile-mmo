@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Sound: your spells are a bit quieter and more even with each other, and the Enchanter\'s and Magician\'s casting hum is much softer.',
+    'Ponds: jumping fish make a small splash as they leap out, then plop back in.',
     'Town 1: the bank is now a grand temple-fronted building: wide steps, four white columns, a big gold coin over the door and bronze doors.',
     'Everywhere in Zone 1, things stop you right at the bottom of how they\'re drawn: walk between the chapel cloister\'s columns, behind the tops of bushes, close round rocks, carts and graves; coffins, tables and benches block their whole shape, and the smith\'s dog can\'t be walked over.',
     'Crossroads: the creek softly rolls again when you stand right at its bank.',

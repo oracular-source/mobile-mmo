@@ -416,12 +416,16 @@ const KIND_SFX={
   // Area spells: a wide low whoosh spreading out
   cleave:{vol:0.582,rev:0.2,max:3,gap:0.05,jit:0.03,layers:[{wave:'noise',lp:1400,lp1:450,fdur:0.3,dur:0.3,att:0.03,vol:0.35,at:0.04}]}
 };
-const SPELL_HUM={hum:0.25,flat:true,tail:0.3,swell:1.6,swellT:0.15,fade:0.012};
+// SPELL_LEVEL (owner, Dec 14 19:25: "the spell noises were a bit loud... even out just a bit"): one knob for your own
+// spells' releases and motions. The Dec 13 level pass had left them only ~2 dB under a weapon hit; now ~5 dB under
+// (attack spells ~-36 LUFS, helpful ~-37.5, hits ~-30.6). A spell that still stuck out has its own trim, v, in SPELL_SFX.
+const SPELL_LEVEL=0.68;
+const SPELL_HUM={hum:0.17,flat:true,tail:0.3,swell:1.6,swellT:0.15,fade:0.012};
 // Spell wind-ups (Z1 step 2, js/audio.js sfxWind): a school's hum while the cast bar fills. With SPELL_HUM.flat (Dec 6) only
 // f0 (the start pitch) is used and the hum stays steady; f1 and the swell from `from` were v0.312's rising hum.
 const WIND_SFX={
   // Fire wind-up: a building flame; flickering filtered noise that opens up, a fast ember crackle, and a warm low tone rising E to B.
-  fire:{vol:0.5,rev:0.05,layers:[
+  fire:{vol:0.35,rev:0.05,layers:[
     {wave:'noise',vol:0.25,bp:600,bp1:1400,q:0.8,trem:[11,0.6]},
     {wave:'noise',vol:0.12,bp:2100,q:2,trem:[37,1],from:0.2},
     {wave:'triangle',f0:330,f1:494,vol:0.1,vib:[5,10]}]},
@@ -432,7 +436,8 @@ const WIND_SFX={
     {wave:'sine',f0:1319,f1:1760,vol:0.03,vib:[6,15],from:0.2},
     {wave:'sine',f0:1319,f1:1760,vol:0.03,detune:14,from:0.2}]},
   // Arcane wind-up: a humming pair of slightly out-of-tune tones rising E to C with a slow warble, over a soft buzzing drone that brightens.
-  arcane:{vol:0.55,rev:0.1,layers:[
+  // level (Dec 14): evened to the other schools' hums, it was ~8 dB louder than them
+  arcane:{vol:0.21,rev:0.1,layers:[
     {wave:'triangle',f0:330,f1:523,vol:0.12,detune:12,vib:[5,18]},
     {wave:'triangle',f0:330,f1:523,vol:0.12,detune:-12,vib:[4,18]},
     {wave:'sawtooth',f0:165,f1:262,vol:0.05,lp:700,lp1:1800,trem:[6,0.3]}]},
@@ -461,8 +466,8 @@ const WIND_SFX={
 // several casters sound like a chord). Weapon moves, bow shots, songs and physical tricks have no entry (no cast sound).
 const SPELL_SFX={
   // Druid
-  thorn:{s:'nature',p:1.25},mend:{s:'nature',good:1,p:1},snare:{s:'nature',p:1.5},rot:{s:'nature',p:0.84},
-  root:{s:'nature',p:0.75},bark:{s:'nature',good:1,p:1.125},thornskin:{s:'nature',good:1,p:1.5},starfire:{s:'nature',p:1.68},
+  thorn:{s:'nature',p:1.25},mend:{s:'nature',good:1,p:1},snare:{s:'nature',p:1.5,v:0.85},rot:{s:'nature',p:0.84},
+  root:{s:'nature',p:0.75},bark:{s:'nature',good:1,p:1.125},thornskin:{s:'nature',good:1,p:1.5},starfire:{s:'nature',p:1.68,v:0.83},
   // Necromancer
   tap:{s:'shadow',p:1.25},raise:{s:'shadow',good:1,p:0.75},plague:{s:'shadow',p:0.84},dread:{s:'shadow',p:1.125},
   mendb:{s:'shadow',good:1,p:1},cdark:{s:'shadow',p:1.5},bones:{s:'shadow',good:1,p:1.68},
@@ -471,7 +476,7 @@ const SPELL_SFX={
   gheal:{s:'holy',good:1,p:0.75},aura:{s:'holy',good:1,p:1.68},
   // Enchanter
   mlash:{s:'arcane',p:1.5},mrot:{s:'arcane',p:1},mez:{s:'arcane',p:1.125},blade:{s:'arcane',good:1,p:0.75},
-  slow:{s:'arcane',p:0.84},charm:{s:'arcane',p:1.68},flash:{s:'arcane',p:0.84},
+  slow:{s:'arcane',p:0.84},charm:{s:'arcane',p:1.68,v:0.92},flash:{s:'arcane',p:0.84},
   phantasm:{s:'arcane',p:1.25},
   // Paladin
   loh:{s:'holy',good:1,p:0.75},pmend:{s:'holy',good:1,p:1},smiteu:{s:'holy',p:1.25},taunt:{s:'holy',p:1.125},
@@ -480,19 +485,19 @@ const SPELL_SFX={
   siphon:{s:'shadow',p:1.25},disease:{s:'shadow',p:1},terror:{s:'shadow',p:1.5},minion:{s:'shadow',good:1,p:0.84},
   harm:{s:'shadow',p:0.75},
   // Wizard
-  frost:{s:'frost',p:1.25},freeze:{s:'frost',p:1},shatter:{s:'frost',p:1.68},nova:{s:'frost',p:0.84},
+  frost:{s:'frost',p:1.25,v:0.94},freeze:{s:'frost',p:1},shatter:{s:'frost',p:1.68,v:0.83},nova:{s:'frost',p:0.84},
   fireball:{s:'fire',p:0.75},
   blink:{s:'arcane',p:1.5},mshield:{s:'arcane',good:1,p:1.125},gate:{s:'arcane',good:1,p:0.84},
   // Magician
-  lash:{s:'fire',p:1.25},fire:{s:'fire',good:1,p:0.84},burnout:{s:'fire',good:1,p:1.5},detonate:{s:'fire',p:0.75},
+  lash:{s:'fire',p:1.25,v:0.88},fire:{s:'fire',good:1,p:0.84},burnout:{s:'fire',good:1,p:1.5},detonate:{s:'fire',p:0.75},
   fshield:{s:'fire',good:1,p:1.125},
   earth:{s:'nature',good:1,p:0.75},
   mende:{s:'arcane',good:1,p:1},elink:{s:'arcane',good:1,p:1.25},
   // Ranger
-  mark:{s:'nature',p:1.5},salve:{s:'nature',good:1,p:1},
+  mark:{s:'nature',p:1.5,v:0.88},salve:{s:'nature',good:1,p:1},
   // Shaman
-  sicken:{s:'nature',p:0.84},sheal:{s:'nature',good:1,p:1},drowsy:{s:'nature',p:1.125},
-  swarm:{s:'nature',p:1.25},totem:{s:'nature',p:0.75},ward:{s:'nature',good:1,p:0.84},canni:{s:'nature',good:1,p:1.68},
+  sicken:{s:'nature',p:0.84},sheal:{s:'nature',good:1,p:1},drowsy:{s:'nature',p:1.125,v:0.95},
+  swarm:{s:'nature',p:1.25,v:0.95},totem:{s:'nature',p:0.75},ward:{s:'nature',good:1,p:0.84},canni:{s:'nature',good:1,p:1.68},
   // Bard (non-song magic)
   lullaby:{s:'arcane',p:1.25},
 };

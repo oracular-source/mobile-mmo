@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table (**keep it to Last / Next / Waiting on owner, one line each**) and adds its own lines under Last shipped (**keep 15; move older lines to `docs/archive.md`**); push.sh merges status.md clashes on its own.
 
-**Live version: v0.516** (Dec 14, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.517** (Dec 14, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -16,10 +16,11 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | **Last:** v0.509 HB2, hitboxes read from the drawing in every area (owner: "a lot better"). **Next:** EL1 bugs (item-summoned boss seen by everyone, spells fill the bar in order), HB2b (coffin lids walk-over, Town 1 small stone block), HB3 (walk-behind audit), GY1, then UI1–UI3 and MAP1 with TU1 (Phase B). **Waiting on owner:** feel XP1 pacing and PN1 (Rogue Backstab, Ironshell in the Marsh) in play; a duo run (groups, Necro pulls). |
 | **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | **Last:** v0.489 Greyfang's side head (forehead, slimmer snout); P8 Warrior unarmed in 8 directions in the game (v0.478/0.481); armed Warrior (sword + shield per direction) round 6 drafted, right-handed, facing east the sword is in the near hand. **Next:** armed set into the game, attacks one-for-one, then the other 13 classes. **Waiting on owner:** armed round 6 (east view). |
 | **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | **Last:** v0.514 new bank (temple front, owner picked A); v0.488 Town 1 layout in the game (owner: town done). **Next (parallel batch, pilot first):** HS1 horse head toss, FL1 flames in depth order, ED1 edges from GEO1; then SB1 stable master, GD1 gravedigger's corner, FROG1 frog's rock, CR1 critters (crows pilot), RF2, RS1. **Waiting on owner:** a run through the cistern. |
-| **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | **Last:** S16d the creek rolls a little faster (low notes, whisper reach); Marsh sound approved. **Next:** Z1 step 4, a cue for every monster/boss move. **Waiting on owner:** creek pace. |
+| **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | **Last:** v0.517 fish sound as they leap out too, spells quieter and evened; Bellringer's Toll takes A/B/C on the Sound showcase (S17, pilot for boss-move sounds); creek approved. **Next:** wire the Toll pick, then the other silent monster/boss moves (list on the board). **Waiting on owner:** Toll pick, spell level in game. |
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Dec 14 evening:** TU1 wizard tutorial script approved (`docs/tutorial-script.md`, review page "Wizard tutorial script"; ready for Code after Phase A); new rules (backed-up lanes run 2–3 cards at once; big changes pilot on one example first); cards SB1 stable master, FROG1, critter rule in CR1, PXN1 Pixel notes routing; backlog: Oren the maker, the rift, smith takes blues/pinks, wading at edges, Ironshell shell-hide. **Now:** status and board trimmed (board 195 → 35 KB, old text in `docs/archive.md`). **Waiting on owner:** Elijah's and coworker's notes; PLAY1 watch list when he plays. |
 
 ## Last shipped (newest first; last 15, older lines in `docs/archive.md`)
+- v0.517 Sound: fish sound as they leap out, not only landing; spells quieter and evened; Bellringer's Toll takes on the Sound showcase (S17)
 - Art 1 Dec 14: P8 armed round 6: east sword in the near hand, lowered (draft)
 - v0.514 Art 2: Town 1's bank redrawn as a temple front (steps, four columns, gold coin pediment, bronze doors) (TB1, owner picked A of 3)
 - Desk Dec 14: trimmed status (44 → 7 KB) and the whole board (195 → 35 KB); everything moved to docs/archive.md, nothing deleted

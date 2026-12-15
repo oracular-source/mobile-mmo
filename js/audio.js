@@ -186,14 +186,14 @@ function sfxCastTick(){const c=typeof player!=='undefined'&&typeof SPELL_SFX_ON!
   const S=c&&typeof SPELL_SFX!=='undefined'&&SPELL_SFX[c.a.id];if(S&&c.a.cast>0)sfxWindNow=sfxWind(S.s,c.a.cast,typeof SPELL_HUM!=='undefined'?SPELL_HUM:null)}
 // The release name and pitch for an ability or ability id (null = no cast sound).
 function sfxSpell(a){const id=typeof a==='string'?a:a&&a.id,S=id&&typeof SPELL_SFX!=='undefined'&&SPELL_SFX[id];if(!S)return null;
-  const n='rel_'+S.s+(S.good?'_good':'');return {n:SOUNDS[n]?n:'rel_'+S.s,p:S.p||1}}
+  const n='rel_'+S.s+(S.good?'_good':'');return {n:SOUNDS[n]?n:'rel_'+S.s,p:S.p||1,v:S.v||1}}
 // Your spell goes off (js/combat.js applyAbilityCore).
 function sfxCast(a){if(typeof SPELL_SFX_ON!=='undefined'&&!SPELL_SFX_ON)return;const R=sfxSpell(a);if(!R)return;sfxWindDone=true;
-  const fade=typeof SPELL_HUM!=='undefined'?SPELL_HUM.fade:0;sfx(R.n,{pitch:R.p,fade});
+  const fade=typeof SPELL_HUM!=='undefined'?SPELL_HUM.fade:0;const lv=typeof SPELL_LEVEL!=='undefined'?SPELL_LEVEL:1;sfx(R.n,{pitch:R.p,fade,vol:lv*R.v});
   // the spell's motion on top (KIND_SFX, Dec 7): DoTs linger, lifetaps pull back, fear wobbles, roots creak...
-  const S=SPELL_SFX[a.id],kk=a.kind==='root'&&S&&S.s==='frost'?'root_frost':a.kind;if(typeof KIND_SFX!=='undefined'&&KIND_SFX[kk])sfxKind(kk,fade)}
+  const S=SPELL_SFX[a.id],kk=a.kind==='root'&&S&&S.s==='frost'?'root_frost':a.kind;if(typeof KIND_SFX!=='undefined'&&KIND_SFX[kk])sfxKind(kk,fade,lv*R.v)}
 // motion accents play from KIND_SFX (kept out of SOUNDS so they never collide with a sound of the same name)
-function sfxKind(k,fade){const R=KIND_SFX[k];if(!R)return;SOUNDS['kind_'+k]=SOUNDS['kind_'+k]||R;sfx('kind_'+k,{fade})}
+function sfxKind(k,fade,vol){const R=KIND_SFX[k];if(!R)return;SOUNDS['kind_'+k]=SOUNDS['kind_'+k]||R;sfx('kind_'+k,{fade,vol})}
 // Another player's spell near you (js/net.js): only the release, faint and muffled like their other sounds.
 function sfxCastOther(id,x,y){if(typeof SPELL_SFX_ON!=='undefined'&&!SPELL_SFX_ON)return;const R=sfxSpell(id);if(!R||typeof player==='undefined')return; // by id: another class's spells aren't in your ABI
   sfx(R.n,{other:true,pitch:R.p,x:x,y:y,range:OTHERS.range})}

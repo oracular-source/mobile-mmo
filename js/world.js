@@ -1011,7 +1011,7 @@ function updateAreaCritters(A,dt){
         if(c.greet)c.next=0.5}}} // a greeting bubble waits until you're close enough to see and hear it
     else if(c.kind==='fishjump'){
       // (Ruined Chapel pond, Dec 13, owner: "fish jumping out of the pond") every 18-35 s a small silver fish leaps out in a
-      // short arc, tilting along it, with a splash ring where it leaves and where it lands (the plop sound on landing).
+      // short arc, tilting along it, with a splash ring where it leaves and where it lands (a wet flick as it leaps, the plop as it lands).
       // Only while you're within about 12 tiles, so a far pond costs nothing.
       if(c.next===undefined){c.next=vr(4,12);c.jt=-1;c.spl=[]}
       c.spl.forEach(r=>r.t+=dt);c.spl=c.spl.filter(r=>r.t<0.6);
@@ -1019,7 +1019,7 @@ function updateAreaCritters(A,dt){
       else if(d<200&&player.dead<=0){c.next-=dt;if(c.next<=0){c.next=vr(18,35);
         const wet=(x,y)=>{const tx=Math.floor(x/T),ty=Math.floor(y/T);return ty>=0&&ty<A.h&&tx>=0&&tx<A.w&&A.rows[ty][tx]==='~'&&(!A.wetV||A.wetV(x,y)>0.15)};
         for(let i=0;i<8;i++){const sx=c.hx+vr(-10,10),sy=c.hy+vr(-5,5),dr=Math.random()<0.5?1:-1,ex=sx+dr*vr(4,6);
-          if(wet(sx,sy)&&wet(ex,sy)){c.sx=sx;c.sy=sy;c.ex=ex;c.ey=sy;c.hgt=vr(5,7);c.dir=dr;c.jt=0;c.spl.push({x:sx,y:sy,t:0});break}}}}}
+          if(wet(sx,sy)&&wet(ex,sy)){c.sx=sx;c.sy=sy;c.ex=ex;c.ey=sy;c.hgt=vr(5,7);c.dir=dr;c.jt=0;c.spl.push({x:sx,y:sy,t:0});if(typeof ambCritter==='function')ambCritter('fish_out',sx,sy);break}}}}}
   });
   if(A.waterSpots.length){A.ripT-=dt;if(A.ripT<=0){A.ripT=vr(0.5,1.4);const v=A.waterSpots.filter(w=>inView(w.x,w.y));if(v.length){const w=v[Math.floor(Math.random()*v.length)];A.rip.push({x:w.x+vr(-6,6),y:w.y+vr(-5,5),t:wet?-0.4:0,drip:wet})}if(wet)A.ripT+=vr(0.8,2)}} // in a cave the rings come from drips off the roof: a drop falls first, and less often
   A.rip.forEach(r=>{const was=r.t;r.t+=dt;if(r.drip&&was<0&&r.t>=0)ambCrit(A.tint==='earth'?'drip_earth':'drip_vault',r)});A.rip=A.rip.filter(r=>r.t<1.6); // the drip sounds as the drop you saw lands (owner, Dec 14)

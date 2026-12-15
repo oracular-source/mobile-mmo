@@ -618,7 +618,8 @@ const AMB_CRITTER={
   bat:{s:['crit_bat'],range:9,max:2,pitch:[0.9,1.15],vol:[0.5,1]},
   dog_bark:{s:['dog_bark'],range:16,max:3,win:1,pitch:[0.96,1.04]},
   dog_huff:{s:['dog_huff'],range:8,pitch:[0.95,1.05]},
-  fish:{s:['amb_ch_plop'],range:10,pitch:[0.85,1.15]}, // a fish jumping in the chapel pond lands back in the water
+  fish_out:{s:['fish_out'],range:10,pitch:[0.9,1.15]}, // a fish leaps out of any pond (js/world.js fishjump)
+  fish:{s:['amb_ch_plop'],range:10,pitch:[0.85,1.15]}, // ... and lands back in, half a second later
 };
 // The game plays take C (owner, Dec 13): bed ×1.4, spots twice as often, the lively extras on.
 // Dec 13 night (owner, playing): the always-on beds (wind/hum "whooshing and whirring") were annoying and repetitive, so
@@ -684,6 +685,12 @@ Object.assign(AMB_SOUNDS,{
   crit_bubble:{vol:0.14,rev:0.06,layers:[
     {wave:'sine',f0:340,f1:620,drop:0.03,dur:0.05,att:0.002,vol:0.6},
     {wave:'noise',bp:2400,q:1.2,att:0.001,dur:0.012,vol:0.18}]},
+  // a fish breaking the surface as it leaps (owner, Dec 14 19:24: a small noise out, then the plop back in): a tiny quick wet
+  // flick and one droplet, lighter and higher than the landing plop so the pair reads as out, then in
+  fish_out:{vol:0.21,rev:0.08,layers:[
+    {wave:'noise',bp:1500,bp1:2300,fdur:0.06,q:1,att:0.003,dur:0.06,vol:0.5},
+    {wave:'sine',f0:700,f1:1150,drop:0.025,dur:0.03,att:0.002,vol:0.22},
+    {wave:'sine',f0:1500,f1:1900,drop:0.02,dur:0.02,att:0.002,vol:0.1,at:0.1}]},
   // a cave fish darting: a small quick swirl of water, low and soft
   fish_swirl:{vol:0.1,rev:0.06,layers:[
     {wave:'noise',bp:620,bp1:400,fdur:0.25,q:1.5,att:0.05,dur:0.25,vol:0.4,trem:[14,0.5]}]},
@@ -712,7 +719,7 @@ Object.assign(AMB_SOUNDS,{
     {wave:'sine',f0:655,dur:0.9,att:0.5,vol:0.08}]},
 });
 Object.assign(AMB_LABEL,{crit_hoof:'deer hoof',crit_clop:'horse hoof',spark_pop:'campfire spark',splash_in:'stepping into water',
-  crit_plop:'frog splash',crit_bubble:'marsh bubble pop',fish_swirl:'cave fish',tree_rustle:'leaves rustling',orb_twinkle:"wizard's orb",king_pop:'King lifts his head',king_seat:'King sets it back'});
+  crit_plop:'frog splash',crit_bubble:'marsh bubble pop',fish_swirl:'cave fish',fish_out:'fish leaping out',tree_rustle:'leaves rustling',orb_twinkle:"wizard's orb",king_pop:'King lifts his head',king_seat:'King sets it back'});
 // Monster idle moments (by picture, s into the idle loop; js/data/mob_idle.js ms): the King's skull leaves his neck at
 // 2.53 s (after the 2.4 s rest and the 0.13 s grip) and is back on at 3.39 s.
 const AMB_IDLE={boss1:[{at:2.53,s:'king_pop',range:12},{at:3.39,s:'king_seat',range:12}]};
@@ -751,7 +758,7 @@ const AMB_REACH={
 const AMB_TIER={
   bed_orbhum:'whisper',orb_twinkle:'whisper',crit_buzz:'whisper',coin_flip:'whisper',coin_catch:'whisper',crit_cricket:'whisper',fish_swirl:'whisper',
   amb_rt_drip:'close',amb_d1_drip:'close',amb_gy_lap:'close',amb_d1_lap:'close',amb_rt_trickle:'close',amb_rt_clod:'close',crit_frog:'close',crit_plop:'close',crit_bubble:'close',
-  crit_rustle:'close',amb_brook:'close',brook_d:'whisper',splash_in:'close',amb_ch_plop:'close',
+  crit_rustle:'close',amb_brook:'close',brook_d:'whisper',splash_in:'close',amb_ch_plop:'close',fish_out:'close',
   amb_d2_ember:'near',amb_d2_tick:'near',amb_chirp:'near',amb_ch_finch:'near',crit_hoof:'near',crit_clop:'near',
   crit_caw:'near',amb_ww_twig:'near',tree_rustle:'near',amb_rt_scurry:'near',amb_cy_bones:'near',crit_bat:'near',amb_d2_whisper:'near',king_pop:'near',
   king_seat:'near',dog_huff:'near',amb_d2_hiss:'near',
