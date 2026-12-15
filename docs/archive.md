@@ -811,3 +811,277 @@ M1. ✅ **Built v0.336 (1 helper): road border matched tile for tile, two-wide c
 - **v0.415** **Sound-walk notes** (Art 2 chat, PT5): two gaps into Ironshell's glade from the creek, his old shell on its back (legs up, pale belly), Town 1 well love pass (stones, roof, roller, bucket). Looks and map only, sim unchanged.
 - **v0.413** **Loot rarity pass** (Code chat, PT3 item 7, owner Dec 13): fewer blues and pinks (~2–3 blues an hour), more whites and junk, no sure blue on a named's first kill. New sim baseline.
 - **Dec 13 night** **One sound system** (Sound chat): monsters and other players placed by distance and direction like the scenery; walls muffle sounds; Other players slider.
+
+
+## Status: Last shipped lines moved Dec 14 (Desk trim)
+- v0.503 Code: HB2 pilot in Wolfwood: hitboxes read from the drawing at 1 px (cot outline, tripod feet, cauldron base, bushes, dead tree roots); rest of Zone 1 after owner's notes
+- v0.487 Sound: softer, less harsh wading splash (S15d)
+- Desk Dec 14: Pixel notes card PXN1 (Art 2 owns the page; notes routed per chat incl. Code; top of mind only); rule in CLAUDE.md; no game change
+- v0.486 Sound: bubbles knob, a couple of quick bubbles as you walk up to the Marsh pond (S15c)
+- Desk Dec 14: wizard tutorial script drafted (TU1, every line + tap lines, 9 questions); no game change
+- Code Dec 14: Pixel notes gets a Hitboxes section (area crops with today's hitbox in blue, paint brush) so the owner can mark HB2's targets (tool only, no game change)
+- v0.482 Code: HB1 hitboxes that match the drawing (trunks, feet, rails, curved walls, colonnade; 2 helpers)
+- v0.480 Sound: Marsh bubbles rarer, each one heard, no silent ripples there; six Marsh frogs; quieter water splash (S15b)
+- v0.474 Sound: creek babble off; bubbles pop in the Marsh pond; ten frogs round it (S15)
+- Art 1 Dec 14: P8 armed round 5: right-handed (owner's call; W2 folded into P8) (draft)
+- Art 1 Dec 14: P8 armed round 4 from the owner's pixel marks (draft)
+- Art 1 Dec 14: P8 armed round 3 (rim from behind) + Art 1 pixel notes page (draft, no game change)
+- Art 1 Dec 14: P8 armed round 2: shield held ahead, hidden from behind (draft)
+- Art 1 Dec 14: P8 Warrior armed in 8 directions, sword + shield draft round 1 (no game change)
+- v0.489 Art 1: Greyfang's side view and side bites: forehead, slimmer snout, no second tail (GF5 take A)
+- Art 1 Dec 14: Greyfang side head (forehead, thinner snout) + rump takes A/B from Pixel notes (draft, no game change)
+- Art 1 Dec 14: Pixel notes picks pictures from tiles, not names (tool only, no game change)
+- v0.481 Art 1: P8 north-east/west heads fixed (no stray shoulder pixels); Pixel notes tool
+- v0.478 Art 1: P8 the Warrior faces the way he walks, 8 directions (no weapon/shield)
+- Art 1 Dec 14: P8 pilot round 3: shield turns with him (draft)
+- v0.469 Code: Marsh beetles cut a third (11 → 7) (owner)
+- v0.471 Sound: no more creek bubbling from the Marsh and north-east ponds; brook a bit less often (S14)
+- Art 1 Dec 14: P8 pilot round 2: 8 drawn views, arm down unarmed (draft)
+- v0.466 Sound: the demon chant in the game (deep choir lead-in, mutter into choir as the eye rises); quieter moths; coin flip without the catch (S13c)
+- v0.462 Code: Marsh glade bigger and livelier, 4 big beetles; DEV mount plays the horse poof
+- Art 1 Dec 14: P8 pilot: Warrior in 8 directions, stand + walk (draft, no game change)
+- v0.461 Art 1: ID4 plain beetles sway their feelers (idle)
+- v0.459 Art 2: cistern rises redone (skeleton death backwards, corpses out of a hole in the stone) (owner)
+- v0.457 Code: PN1 1–3: Rogue Backstab from the front (half hit), multi-hit moves roll each hit, Ironshell and the 5–6 beetles moved to the Marsh
+- v0.452 Art 2: cistern ambush: walk in and all six dead rise together (owner)
+- v0.460 Sound: orb hum fades on a long tail; demon chant A+C mixes on the Sound showcase (S13b)
+- v0.456 Sound: orb hum comes and goes, quieter orb and moths; demon chant takes on the Sound showcase (S13)
+- v0.452 Sound: wetter splash, orb hum halved, campfires on close, moths a faint steady buzz (S12b)
+- v0.449 Art 2: cistern ambush from existing pieces (corpses claw up out of the pool, skeleton reassembles from bones); lying art cut (owner)
+- Art 1 Dec 14: ID4 plain beetle feeler sway draft (no game change)
+- v0.454 Art 1: Ironshell's feelers sway from the base (ID3 take A); Bone Shield icon D (ribcage)
+- Art 1 Dec 14: ID3 round 2 (take A, left feeler's base steady; no game change)
+- v0.448 Sound: 5 reach levels for every placed sound, wizard's orb hum, splash B, Dungeon 1 drip C, deer crash into the brush (S12)
+- Desk Dec 14: top frames decided after UI rounds 9–11 (1 research helper) → Code UI1 spec; no game change
+- v0.445 Art 2: the cistern on Dungeon 1 floor 2 (pool, 2 drowned-dead packs, face-down dead that rise) (PT4(2))
+- Art 1 Dec 14: ID3 Ironshell whole-feeler idle draft (takes A/B; no game change)
+- v0.442 Art 1: Gnawbone sniff = nose lift (no flash); boar idle = blink + tail twirl (ID2 done)
+- v0.441 Sound: one-sound-at-a-time clips, splash + Dungeon 1 drip takes on the Sound showcase; deer bound into the trees (soft thuds), horses lift their heads to snort (S11b)
+- Desk Dec 14: UI round 9 top-frame takes A/B/C on a review page (1 research helper); no game change
+- v0.439 Art 1: Thornskin icon; big rat/Pale Rat sniff = snout bob (no flash); boar idle tail only (ID2)
+- v0.438 Art 1: 6 new spell icons (Starfire, Flame Wall, Warrior Taunt, Clinging Darkness, Grave Shroud, Blood Draw); Thornskin/Bone Shield round 2 drafts
+- Art 1 Dec 14: new spell icons round 1 draft (8 spells, 2 takes each; 2 helpers; no game change)
+- Desk Dec 14: Zone 1 polish audit (4 helpers): 83 rough spots, 3 causes (flames, flat props, whole-tile collision), review page; no game change
+- v0.433 Art 1: idles back on the 8-direction animals, idles carry over strolls (King keeps his head up), Gnawbone bite eye (ID1, W5b)
+- v0.432 Art 2: roofs you pass behind (19 building/prop kinds sorted with characters, fade when you're behind) (RF1)
+- v0.434 Sound: love pass 1 clips with real sound on the Sound showcase (tools/showcase/film_sound.py); cave fish swirl at most every 5 s; wall dirt easier to see
+- v0.430 Sound: love pass 1, every sound on what you see (drips land with the drops, wall dirt, campfire sparks, deer/horse hooves, splashes, King's head pop, moths everywhere, whispers from cultists; cut random owl, woodpecker, raven, crypt drips, wolf eyes; ghostly fallen bell)
+- Desk Dec 14: Dungeon 1 route decided (the cistern: 2 drowned-dead packs between the Prior and the Bellringer) → Art 2 PT4(2); no game change
+- v0.428 Art 1: boar, rats, Gnawbone, beetles in 8 directions; Old Scar's rend faces you (W5)
+- v0.435 Code: grave rats removed, level 3–4 rats on the Crossroads' graveyard road (owner)
+- v0.431 Code: even levelling (XP1: new level curve, more early packs, Ironshell 7, creek beetles 5–6)
+- Code Dec 14: XP1 round 2, 3 evened-out level curves simmed (no game change)
+- v0.427 Art 2: Greyfang's Tooth is a necklace (save step 16); item pictures approved + exported (IC1)
+- Desk Dec 13: UI pass approved after 8 rounds; Code cards UI1 (HUD + frames), UI2 (menus, bags, loot, comforts), UI3 (PC); mock-ups in docs/research/ui-mockups; Code card XP1 (XP pace check); no game change
+- Code Dec 13 night: XP1 pace math + 3 curve options simmed (no game change)
+- Art 1 Dec 13: 8-direction pass round 8 draft (Gnawbone chin; 1 helper; no game change)
+- v0.419 Art 2: Ironshell's shed shell removed (owner)
+- Art 1 Dec 13: 8-direction pass round 7 draft (Gnawbone side head, beetle model sheets + up-diagonal pincers; 2 helpers; no game change)
+- v0.415 Art 2: two gaps into Ironshell's glade, his old shell on its back, Town 1 well love pass (PT5)
+- Desk Dec 13: owner's UI picks (take C in greys, 12 answers) saved; Art card IC1 item pictures; no game change
+- v0.414 Art 2: two gaps into Ironshell's glade, his old shell on its back, Town 1 well love pass (PT5)
+- Desk Dec 13: UI pass research (screen audit, how other games do it, 3 look takes; 3 helpers) on a review page; no game change
+- Art 1 Dec 13: 8-direction pass round 6 draft (Gnawbone face, big rat bites, beetle diagonal heads; 2 helpers; no game change)
+- Sound Dec 13 night: ambience round 3 + level pass (beds off, rabbits into the trees, smith/banker timed sounds, levels evened, louder overall)
+- Desk Dec 13: TU1 round 3 (tour order, talk only when tapped, campfires on the minimap), campfire and gem calls on the backlog; no game change
+- v0.409 Art 2: smith's forge fire burns on coals inside its hearth (SM1)
+- Desk Dec 13: TU1 round 2 answers (Seeing Stone, town tour, skip, level 10 chime-in, mutters, voice blip); campfire + gem ideas to backlog; playtests paused (owner); no game change
+- v0.407 Art 2: new app icon (Malrec's eye in his hood) and name Oren's Eye (working name)
+- Art 1 Dec 13: 8-direction pass round 5 draft (Gnawbone, big rat bites, small rat ears, beetles; 3 helpers; no game change)
+- Desk Dec 13: owner note → Art 2 card SM1 (smith's forge fire reads as flames on bare stone); no game change
+- v0.413 Code: loot rarity pass (fewer blues/pinks, ~2–3 blues an hour; more whites and junk)
+- v0.408 Code: Necro retune (Lifetap heals less, skeletons a bit softer)
+- Code Dec 13: owner keeps targeting settings as they are (PT1.1 closed); no game change
+- v0.404 Code: multiplayer: a guest's Phantasm pulls host monsters; monsters chase a guest's pet that holds them
+- v0.403 Art 2: crypt coffin candle removed (owner); icon round 2 drafts A1–A4 on the Art 2 showcase
+- Art 1 Dec 13: 8-direction pass round 4 draft (wolf teeth, boar, big rats model sheet, Gnawbone teeth, beetles; 4 helpers; no game change)
+- v0.401 Code: Alt combos for spell and pet keys (PC)
+- v0.400 Art 2: Gnawbone's nest out in the middle of his den (reach it from any side); crypt robber's candle stands on the coffin lid
+- v0.399 Code: group difficulty (+90% health, +30% damage per extra player; XP shares retuned)
+- v0.398 Code: named monsters hit 20% harder (on top of +50% health)
+- Desk Dec 13: Zone 1 finish line (everything into Zone 1, 4 phases; `docs/zone1-finish.md`) + TU1 wizard tutorial card; no game change
+- Art 1 Dec 13: 8-direction pass round 3 draft (wolf teeth, boar, big rats, Gnawbone, beetles; 4 helpers; no game change); rule: research pixel art after 2-3 failed passes (technique, not design)
+- v0.396 Art 2: idle motion done: boar ears + tail, Prior's even lantern swing; idle loops switch off by themselves if a monster's picture is redrawn
+- v0.395 Sound: ambience round 2 (all sound louder, real fire crackle, squeakier bats, chapel pond fish, dog redrawn; cuts per owner)
+- v0.394 Code: PT3 part 2 (named +50% HP, fewer paws, quest side marker, spell text, item level, teammates on the map, jump fix)
+- Art 1 Dec 13: 8-direction pass round 2 draft (wolf side teeth, boar, big rats, Gnawbone, beetles; 4 helpers; no game change)
+- v0.389 Code: loot never lost to full bags (waits for a free square; DEV Give item by name); group mid-fight regen fixed
+- Art 2 Dec 13: drafts: Drowned Prior slow floating lantern swing, boar ear wiggle + small dip (no game change)
+- v0.386 Code: Fireball 2 s cast, 16 mana, ~60% more damage; Pyroblast is the long double-strength hit at 14, Living Bomb scaled to match
+- Desk Dec 13: full changelog page (`changelog.html`, back to Nov 28) linked from "What's new" as "All updates"
+- Desk Dec 13 (owner asked): "What's new" changelog on the start screen (last 4 update days, plain player words)
+- Art 1 Dec 13: 8-direction pass round 1 draft (boar, rats, Gnawbone, beetles, Ironshell, Old Scar rend, wolf teeth; 5 helpers; no game change)
+- Art 2 Dec 13: boar idle round 5 draft (head tilts nose-down to sniff; no game change)
+- v0.383 Art 2: Drowned Prior's chest seal gone (every picture), idle lantern swing and drip cut
+- Desk Dec 13: duo playthrough notes → Code PT3 (17 items, ordered), Art 2 PT4, 7 backlog ideas; no game change
+- v0.382 Art 1: wolves (blight wolf, Old Scar, Greyfang) run in 8 directions and bite side/front/back by where you are
+- v0.381 Sound: ambience in the game (placed sounds and zones, critter sounds, a dog by the smith, Ambience slider)
+- v0.379 Art 2: Drowned Prior's idle looks one way and back (one-eyed glance cut); boar idle round 4 draft (head down, sniffs the ground)
+- Art 1 Dec 13: round 4b: Greyfang's near front leg in front of the far one, small step on the lunge (no game change)
+- Art 1 Dec 13: wolf pilot round 4 (Old Scar blind eye always his right, Greyfang lunge front foot forward; no game change)
+- Sound Dec 11: ambience soundboard (all 9 Zone 1 areas, three takes; no game change)
+- v0.373 Art 2: Drowned Prior's eye glance fixed (sockets stay, only the glow moves)
+- v0.373 Art 2: Old Gnawbone idles; his bone is gone from every picture
+- v0.370 Code: Feign Death per class (Necro Grave Shroud, Shadow Knight Blood Draw; Monk keeps true Feign, Paladin keeps Lay on Hands)
+- v0.369 Art 2: idle motion in the game for 7 monsters (rats, Ironshell, Bellringer, Prior, Skeleton King head pop, Bride); Gnawbone and boar round 3 drafts
+- Art 1 Dec 11: round 3b approved; 3d: blight wolf/Old Scar longer side face (no game change)
+- Art 1 Dec 11: Greyfang locked in (owner); round 3c: his bite's front leg pounces forward (no game change)
+- Art 1 Dec 11: wolf pilot round 3b (slimmer down-diagonal faces for the blight wolf and Old Scar; no game change)
+- Art 1 Dec 11: wolf pilot round 3 draft (blight wolf, Old Scar, Greyfang; 2 helpers; Art lane showcase, no game change)
+- Art 2 Dec 11: idle motion round 2 (Gnawbone clean tail + sniff, boar back breath, Ironshell feelers, Bellringer blink, Prior lantern/eyes/jaw fix, Skeleton King head scratch vs head pop, Bride tatters + tear); no game change
+- Art 2 Dec 11: Malrec done (owner approved); idle motion draft for 9 big creatures on the Art 2 showcase (no game change)
+- v0.365 Art 2: Malrec casting sleeves 3 px shorter
+- Sound Dec 11: spell sounds round 6 picks in the game (fire flame lick, fire helpful warm flare, louder Shadow); spell sounds done for Zone 1
+- v0.362 Desk (owner asked): PC tab-targeting: Tab reaches every monster on screen in sight, no bouncing, Shift+Tab back, Tab/Enter leave the chat box
+- Desk Dec 10: Fireball card FB1 for Code (owner picked the quicker cast: 2.0 s, more damage, a bit cheaper; the long double hit becomes the level 14 skill tree branch); no game change
+- v0.361 Desk (owner's friend's report): teammates see your totem, ground circles, Spike Traps and Phantasm copy; new Code card MP1 (a guest's Phantasm doesn't pull host monsters; audit of what else teammates can't see)
+- v0.360 Art 2: Malrec casting sleeves grow from his shoulders, gold hem moves with the cuff
+- v0.358 Art 2: Malrec casting sleeves raised just a bit (round 5 approved otherwise)
+- v0.357 Code: B2 batched balance pass (unlock order, Flame Wall replaces Gate, 5 new spells, 2 cuts, mana by role, aggro by level, Wolfwood/Chapel packs + Chapel XP, new-spell glow, balance pass)
+- v0.355 Art 2: Malrec round 5: crook lands on you, vestment sleeve lift + squint + lantern glow while casting, softer vein roots
+- Sound Dec 7: spell sounds round 6 soundboard (fire attack + helpful takes, louder Shadow; no game change)
+- Desk Dec 7: board cleanup (166 KB → 70 KB), nothing deleted; no game change
+- Sound Dec 7: spell motion by kind + frost shards + new helpful sounds (arcane chord, Shadow rise, frost chimes, nature leafier) in the game
+- Art 1 Dec 6: wolf pilot draft (diagonal walks + front/back bites for the 3 wolves, 3 helper agents; Art lane showcase, no game change)
+- v0.351 Art 2: Malrec round 4: slower swing that never flips, 3 casting tell takes (?mcast=a|b|c), finale eye ends on you and holds, darker vein roots
+- Sound Dec 6: spell sounds round 5 soundboard (per-kind motion, frost takes, helpful takes; no game change)
+- Sound: spell sounds back in the game (faint steady hum, fire crackle, arcane shimmer, Shadow hollow pulse, even levels); crunch off everywhere
+- v0.346 Art 2: Malrec round 3: staff shows in the swing and swings over the top by itself, cast arm wiggle, staff rises slowly with the light, finale eye veins hang and drip
+- v0.344 Code: softer target ring (old size, solid, 60% opacity)
+- v0.343 Art 1: monsters keep facing the way they run (no side-on slide with frozen legs when catching up; up/down vs sideways more forgiving)
+- v0.341 Art 2: Malrec round 2: arms down, staff floats and swings on its own, eye follows it; staff on the floor while he prays; finale eye looks you/Bellringer/Prior/you, veins + drip
+- v0.340 Code: solid target ring + sky-blue ally ring; "When my target dies" setting replaces 1st hit
+- v0.339 Code: monsters need line of sight to notice you (no aggro through walls)
+- Sound Dec 6: spell sounds round 4: cracklier fire, lower Shadow S3 (no game change)
+- v0.336 Art 2: Zone 1 map fixes (M1) + Malrec 0e draft: floating staff, raised empty sleeve, eye summons, lantern on the floor
+- v0.336 Code: groups get tougher monsters, not more (health/damage per player, pack-only extras from 3 players, boss adds fixed)
+- Sound Dec 6: spell sounds round 3 (owner locked way 4 + A1): punchier fire and softer Shadow takes (no game change)
+- v0.334 Code: bug batch (boss adds in groups, soul on level jump, Phantasm vs casts, Mez toggle, pet orders on mezzed mobs, Break charm, finale carpet, risen-dead cap)
+- v0.333 Art 1: monsters turn front/back in the real game (pictures file was never loaded since v0.302); check.py catches unlisted game files
+- Sound Dec 6: spell sounds round 2 (owner picked C): smoothing, even levels, fire crackle and arcane takes on the Sound showcase (no game change)
+- Sound Dec 6: spell-sound soundboard, 5 takes on the Sound showcase (no game change)
+- Desk Dec 6 (later): skill pace, kit changes, mana by role, aggro by level decided → Code card B2; mounted combat note to backlog
+- Desk Dec 6: board reordered, bugs first (Code order block, map fixes to Art 2 M1, Art 1 starts W3); no game change
+- Desk Dec 2: owner's Enchanter run notes → Code P2, P3, backlog (no game change)
+- Desk Dec 1: owner's first two-player run notes → Code P1, Art 1 W3 (no game change)
+- v0.330 Desk (owner, option A): every class's standing/walking picture drawn mirrored (they read as facing left: shading and hair trailed the wrong way); attack/cast poses unchanged, so the weapon swaps hands when you attack. `WALK_FLIP` in js/render.js, 1 = undo
+- v0.329 Desk (owner asked for a quick fix): Shaman's eyes centred (his right eye hid in his hood's shadow, so walking right he looked like he faced left); 2 pixels, every frame incl. casts
+- v0.327 Desk (owner's call): the Prior's room flood back to a 40% slow; the finale keeps its 50%
+- v0.325 Art 2: Malrec's lantern dark while he prays, light fades up as the eye opens; next: open robe + floating staff (0e)
+- v0.324 Art 2: Malrec death take A baked in; entrance light wakes with the eye
+- v0.323 Art 2: Malrec death takes A/B (B default, ?mdeath=a), walking lantern sway, entrance eye opens before the light
+- v0.322 Code: finale water slows 50%; the returning Bellringer and Prior at 75% health and damage (was 50%/75%)
+- v0.319 Art 2: Malrec's one white eye (opens on the rise, leaves at death), hollow sleeves, floating lantern (no chain)
+- v0.320 Code: the finale water fills the whole sanctum at once (3 s pour, was a 60 s rise); sim switch --wade-finale
+- v0.319 Code: Rogue vs adds: Stab's second dagger hits a weaker enemy beside you; Evade with 2+ on you makes them brawl
+- v0.318 Code: Bard's damage song +25% (King ~2.5 min instead of 3+); Throwing Knife bounces to 2 nearby fighting mobs
+- v0.317 Code: flood water slows 25% (was 40%); kill the Prior first and the finale water drains
+- v0.315 sound: spell cast sounds switched off (too much); kept for a soundboard test
+- v0.314 Code: the sanctum carpet sinks under the finale water
+- v0.313 Art 2: Malrec swing hold fixed, Candle Wake straight-up staff, bigger veinier eye, his death pays out after the finale
+- v0.312 sound: spell casts by school (rising hum while casting, a release per school, every spell its own pitch)
+- v0.311 Code: Malrec's finale floods the whole room (no dry ring); robes stay on the floor
+- v0.310 Code: Malrec's finale water stays after the win (rise, slow and drag already in)
+- v0.309 sound: loot picks (silver bell blue, loot after the death cry, crunch Soft)
+- v0.308 Art 2: Malrec in the game (new body, dark praying entrance, robes stay) + finale demon souls and the watching eye
+- v0.306 Art 1: Gnawbone's side tail swings, Old Scar's good red eye facing left, straight beetle pincers from the side
+- v0.305 sound: loot round 4 (rarity sound only for blue/pink gear, old blue tune back, light crunch on, sound archive)
+- v0.304 Art 1: front/back views in the game for wolves, boar, every rat and the beetles (owner's draft notes fixed)
+- v0.303 Code: horse poof smaller, no sneak peeks, stays put so you ride out of it
+- v0.300 sound: loot round 3 (plain gear silent, one sound per drop, loot timer, new item sounds) + crunch A/B
+- v0.302 Art 2: Malrec swing timing (quick lift, long hold, smack down)
+- v0.300 Art 2: Malrec swing drafts: target just gets bonked (no knock-back), lantern trails clear of the target's head
+- v0.299 Code: horse summon is a big white cartoon poof; horse price 12,000
+- v0.297 Art 1: front/back views draft for wolves, boar, every rat and the beetles (not in the game yet)
+- v0.296 Art 2: Malrec swing back edge tapered; finale decided (two demon souls, a watching eye, the flood slows you)
+- v0.295 Code: Gnawbone's rats frail (casters can win), Sanctuary/Bone Pair/Twin Plague tuned; the wizard sells the first horse after Malrec; teammate jump (testing)
+- v0.293 sound: loot round 2 (coins on buy/sell only, one at a time, heavenly orb, bell chimes) + volume sliders
+- v0.292 Art 2: Malrec draft fixes (walk bob, sigil off, swing shoulder in, Candle Wake eyes only); finale idea to backlog
+- v0.291 Art 1: Skeleton King keeps his sword up while the bats fly home (death take 2 approved)
+- v0.290 Art 1: Skeleton King's death take 2 (sword up, crumbles into his cape, skull breaks up step by step, crown left)
+- v0.288 Art 2: Malrec pass draft (bigger body, swing, casts, Candle Wake, entrance takes, death); 14 questions on the Art 2 showcase
+- v0.287 Art 1: Skeleton King's death: one last flail, then he crumbles (sword and crown left beside the bones); crown jewels
+- v0.286 sound: loot sounds (coins, a ping per item type, blue and pink chimes)
+- v0.285 Art 1: Skeleton King head held lower; death: bats fly back, then he falls headless with the head dropping beside him
+- v0.284 Art 2: horse front/back touch-ups (riders' legs short and connected, back legs facing you, Monk/Shaman backs)
+- v0.283 Art 2: horse north/south views in the game (mount + paddock), no saddle front/back, riders' backs from your picture
+- v0.282 sound: each kind of cultist (and the chapel bosses) has its own tone of the cultist voice
+- v0.280 sound: monster sounds round 2 (every Zone 1 family: notice, attack, death; bosses lower)
+- v0.279 Art 1: Skeleton King's real fight (head off, bats by group size, head held high, death sequence); boss adds scale with group size
+- v0.277 Code: spell glow grows more slowly (brightest at level 50, room for more later)
+- v0.276 Art 2: horse back view take 2 (space between the legs, short rider legs from behind)
+- v0.275 sound: warning ding dropped (owner: each monster's notice sound is its warning); next: each monster family's own attack sound
+- v0.274 Art 2 round 1: horse north/south views draft (front/back, all coats, riders both ways, turning mock-up); Art 2 lane showcase opened
+- v0.273 Code: spells grow with level (cast glow/bolts by current mana cost); guests see boar charge, Greyfang howl, monster moves; guest Garrote interrupts
+- v0.272 sound: warning ding drafts (4 takes on the Sound showcase, not in the game yet); slow fade-ins no longer cut short
+- v0.270 Art round: Skeleton King head/bats draft, one death fall for everyone (soul rises from the body), Greyfang bites in place, every soul kept + first-soul line + soul by names, showcase questions under clips
+- v0.268 sound: monster sounds round 1 (rats, wolves, skeletons notice you and die); other players' hits audible again
+- v0.269 Code night batch: spell detail card + docs/spells.md, spells hidden until learned / auto-placed on the bar, Freeze interrupts casts, faster Gnawbone rats, guest wind-ups, Firefox looks, push.sh version + status.md clash fixes
+- v0.266 sound: hits done (last pass: blunt into phone range); next monster sounds
+- v0.265 sound round 5: fist crit rebuilt, blunt crit ring faint, climbing hits removed
+- v0.264 sound round 4: blade slice, lighter blunt, crits reworked
+- v0.263 Firefox black ground, real fix: big off-screen canvases kept on the CPU when Firefox's graphics card path fails
+- v0.261 sound round 3: take B picked; blade/blunt/fist distinct, less echo, shimmering crit ring
+- v0.259 sound round 2: hits rebuilt in code (blade/blunt/fist), taps silent; showcase take A (recorded CC0) vs B
+- v0.258 Firefox black ground fixed: drawing falls back when the browser drops written pixels
+- v0.256 starter sounds (Sound chat): hit, crit, getting hit, can't-do-that, tap; Settings → Sound
+- v0.255 phone: spell grid and Sit both halfway down (120 px), still lined up; game pushes retry instead of losing the race
+- v0.252 spell grid's bottom row lines up with the bottom of Sit (phone and PC)
+- v0.251 pet control bar (tap a pet's portrait to order just that pet, All button), PC pet hotkeys Shift+1–6, Enchanter's sword fights beside a charmed mob
+- v0.250 Z key sits and stands on PC
+- v0.248 Firefox ground fix (canvas privacy protection made the ground black), PC spell keys (Settings → Keyboard & mouse → Spell keys), bola with one rope
+- v0.249 summons (Raise Bones, elementals, Animate Blade, Phantasm) raised with a quick up-and-down shake, no longer like a buff
+- v0.247 Art round: Greyfang rears and springs in (short neck); casts: offensive fast shake–hold–shake, defensive raised slow shake + glow pulse, area spells aimed; casting off hand one pixel on the sleeve; crook glow on the hook tip; robed classes punch with sleeves; Monk moves live (Feign Death breathes, Still Water still, Crane Kick two kicks), real multi-hits for Flurry/Hundred Fists/Whirling Flurry/Crane Kick
+- v0.246 Ranger throws (owner's notes): rock hit marker that grows with the hit, Volley 4 rocks, bola without flicker wrapping the whole body
+- v0.245 resume where you left off (each character comes back where it was; dungeons → the door outside); PC pass: HUD scales on big screens, mouse wheel zoom, arrows walk properly, Esc/C/M, Settings → Keyboard & mouse
+- v0.244 Ranger starts bare (bare Volley throws rocks, Ensnaring Shot a bola); final balance pass round 1: Wizard evened out (4.1 h), Shaman INT 1.5, mixed level 10+ picks tested (all win), Cleric/SK/Necro pick tweaks, bots restack DoTs
+- v0.243 Art round: Greyfang bites your whole head; casts hold by spell type (aim + wobble, raised + shake); open palm on an empty off hand; Magician scepter straight at 45°; Druid crook hook forward; one shared bare-hand punch set (Rogue uppercut, Monk scroll cross); Monk moves draft
+- v0.242 Art round: Greyfang bites your face, Stab numbers land on the blows, Cleric/Shaman boots step 2 px, no CRIT! word; drafts `?cast` (cast hold) and `?punch` (Rogue one-two, Monk combo)
+- v0.241 the wizard's quest line: 5 steps (boss + side task), turned in at the orb, map marker
+- v0.240 Settings → Auto on rooted mobs (Hit them / Wait); Auto waits on sleeping mobs and resumes when they wake
+- v0.240 Art round: Rogue lift with no spin + impact on the second Stab hit, shared melee stance in for real and wider (Warrior/SK planted), Greyfang bites from in front, bold crits with no "!", corpse hands in the game with a near-black pit
+- v0.239 Auto waits after you sleep/root a mob (press an attack to resume); Smite Undead and Turn Undead work on any mob
+- v0.238 Rogue Stab hits twice (half damage each, same total)
+- v0.237 Art round: Rogue main dagger forward + diagonal down stab, Paladin legs planted, Greyfang hind feet down, numbers wait for the bolt (crit bolts bigger); drafts `?stance`, corpse hands at real size
+- v0.236 Art round: Cleric swat real, Paladin smash level, Rogue hands swapped, Greyfang neck bite, boar/blight wolf deaths, Prior's warm upright lantern, spell bolts from the staff; corpse hands draft (`?hands`)
+- v0.235 the Wizard's Orb: learn enchanting from the wizard, top-bar orb with auto-disenchant and Make orb, dust counter, +3% enchant steps
+- v0.234 Journal: drops by name, tap for the item card; Next line removed
+- v0.233 map: drag, pinch-zoom, layers, marker hook 
+- v0.232 Journal collection log, next-unlock preview, smooth flood
+- v0.231 beetle shells pay more (sell for 8, always drop)
+- v0.230 Drowned Prior swings his lantern overhead onto you
+- v0.229 Art round 2 (owner's v0.226 notes: skeleton swords, Greyfang bite, Old Scar, Prior's arm; weapons tilt as straight lines; Rogue reverse-grip stab, slower; deaths: Gnawbone head, wolves whole, jaws and eyes shut, corpse sinks)
+- v0.228 Stab back to one hit (held for Art) · v0.227 Rogue Stab hits twice, Rogue bot fixes, sim kite fix · v0.226 Art round (enemy gap + lunge, melee reach counts monster size: fixes Gnawbone unreachable by melee; weapons lean not bend; Rogue double stab; deaths pass)
+- v0.224 enemy attacks fixed (big enemies stop by size, Malrec staff swing, left-facing twitch) · v0.223 mounts build (new horses in the paddock, stable and DEV mount; every class rides with its approved seat) · v0.222 Shadow Knight hacks down · v0.221 Ironshell's glade · v0.220 Magician's staff clears his hat · v0.219 named rares + 30-min blue cooldown · v0.218 item levels · v0.217 gear looks (off hands, legs) · v0.216 DEV mount stirrup · v0.215 enemy animation round
+- Docs (Nov 28): board slimmed (351 KB → 56 KB): idea backlog moved to `docs/backlog.md`, history to `docs/archive.md`; `tools/push.sh` safe push.
+
+## Art 1 board section moved Dec 14 (Desk trim; open work kept on the board as P8)
+### Art 1 chat: player characters (top to bottom)
+- **New spell icons (from Code, Dec 7, B2):** Starfire, Thornskin (Druid), Clinging Darkness, Bone Shield (Necro), Taunt (Warrior, `wtaunt`), Flame Wall (Wizard, `fwall`) use placeholder icons (nova, aura, ghost, skull, taunt, flame) and no cast looks of their own; Flame Wall draws as a round fire patch for now (a real line of fire is a nice later look). Draft in bulk on the Art showcase. **Round 1 (Dec 14, 2 helpers) → owner's picks in the game v0.438:** Starfire B (`starfire`), Flame Wall B (`flamewall`), Warrior Taunt B war horn (`shout`; Paladin keeps `taunt`), Clinging Darkness B (`cling`), Grave Shroud B (`shroud`), Blood Draw B (`blooddraw`) in `js/data/icons.js`. **Thornskin B in the game v0.439** (`thornwrap`; owner kept B over round 2's C/D). **Bone Shield: owner picked D (Dec 14 15:13)** (ribcage with the faint ( ) ring): **next Art 1 chat puts it in** — add `bones_d` rows from `tools/icons_b2_r2.json` to `js/data/icons.js` as `ribcage`, point `{id:'bones'` at it, changelog line, push. Then the beetles' whole-feeler idle. **No new cast looks (owner, Dec 14):** casting stays the shared system (cast time, staff/wand glow, movement by target type); what happens after the cast is what makes each spell unique (the skill animations card in the love pass).
+**Start here (Desk cleanup, Dec 7): W4** (wolf pilot draft, waits on the owner's 8 questions on the Art lane showcase); W2 only if the weapon hand-swap bugs him. Finished cards (W1, W3, the Skeleton King K–K6, death fall, souls, Greyfang, attack timing…) are in `docs/archive.md`.
+**Art 1 = the old Art chat, now player characters only (owner, Nov 29 late; start phrase "Connect to GitHub. Art chat." or "Art 1 chat.").** It finishes its v0.270 drafts (Skeleton King, Greyfang, souls) through your notes, then keeps player bodies, poses, attacks, casts, deaths and gear looks; new monster/world cards go to **Art 2**. Keeps the Art lane showcase.
+
+W4. ✅ **Wolf pilot in the game (v0.382, Dec 13, owner approved round 4: "everything looks good").** Blight wolf, Old Scar and Greyfang walk in 8 directions and bite from the side, front or back by where the target is (`js/data/mob_dirs.js` from `tools/wolf_export.py`, drafts `tools/dir_wolf3.py`/`dir_greyfang3.py`; recipe in `docs/area-rules.md` "Wolves in 8 directions"). Old Scar has his own left-facing drawings (blind eye always his right). Left as today's side pictures: Old Scar's rend, Greyfang's howl, stuns, sleep, deaths. Greyfang's old wind2 tell frame is gone (one held coil). **Owner (Dec 13): rounds per family case by case, as many as needed.** Next families for the same treatment (boar, rats, beetles) when he picks; wolves' idles can now come from these model sheets (Art 2). History of the pilot rounds in the changelog/archive.
+W5. ✅ **8-direction pass in the game (v0.428, Dec 14; owner Dec 13 23:38: "everything looks good ... move on"; small rats keep their approved bite).** Boar, rat/trat/crat, brat/palerat, Gnawbone (own left views + left bites `b.w`), beetle, Ironshell, Old Scar's rend in 4 directions (`r`/`rt`, `dirRend` in js/render.js) and the wolves' teeth fix: all from `tools/wolf_export.py` (now every family; each draft tool's preview anchoring turned into ox/by). Gnawbone's side pictures in `SPR` (gnaw, gnawstep, gnawstep2) replaced by the W5 side walk (8-feet bug gone; buck-teeth colours added to RAT_PAL.gnaw). In-game clips on the Art lane showcase (`film.py` scenes boar8, rat8, brat8, gnaw8, beetle8). **Side effect:** standing still now uses the 8-direction stand, so the idle loops of the boar, brat, Pale Rat, Gnawbone and Ironshell (Art 2, drawn on the old side pictures) don't play: card ID1 below. History: round 1 drafted (owner, Dec 13: "next we should do boar, rats and beetles"; also Old Scar's rend per direction + fix the piano teeth; 5 helpers; draft only).** Tools (same API as `dir_wolf3`: VIEWS/BITES): `tools/dir_boar.py` (`BITE_GROUND` per frame), `tools/dir_smallrats.py` (rat/trat/crat; `FOOT` per bite frame), `tools/dir_bigrats.py` (brat/palerat/gnaw; Gnawbone's own w/sw/nw; brow scar moved to his right in the front view), `tools/dir_beetles.py` (beetle/ironshell; `FRONT_PAD`/`N_PAD` attack canvases; new 2-step side walk), `tools/dir_rend.py` (`RENDS['oldscar']` e/w/s/n, 7 frames, needs palette letter `R` #8f2630). Teeth fixed in `dir_wolf3`/`dir_greyfang3` (bites; not in the game yet). 25 clips + questions on the Art lane showcase (v0.382-pp1-*). **Waiting on owner's notes**, then rounds as needed, then into the game (extend `tools/wolf_export.py`/`mob_dirs.js` + `DIR_IMG` to these keys). Helpers flag: NE views weakest (boar ridge/legs, Gnawbone potato, beetle facing), small-rat back bite "bottle", boar back gore tusks read as horns, beetle side snap busy, brat/palerat side bites not redone. **Owner's round 1 notes (Dec 13):** small rats approved ("fantastic"); rend approved; wolf teeth better but the side profile read as buck teeth (all three wolves). **Round 2 drafted (4 helpers):** side teeth moved back (dir_wolf3/dir_greyfang3; rend follows), boar SE tusk hook + NE legs spread + gore without the rump mess, big rat/Pale Rat diagonals rebuilt like the small rats + top incisors attached in open bites, Gnawbone new SE/SW (smaller face) + bigger side head/ears with the ear hole (own left side bites `BITES['gnaw']['w']`, side bite frames now 48 wide), beetle/Ironshell NE/NW show head + pincers. Open: Gnawbone's tail bone (owner undecided), beetle straight-up view head? **Owner's round 2 notes (Dec 13):** boar else approved ("this is the move") but NE/NW spread legs a step the wrong way; wolf side needs more teeth; big rat SE/SW redo, NE/NW 4 legs + even ears; Gnawbone bigger N/S ears, SE/SW eyes + even feet, E/W feet broken, meaner bite with buck teeth; beetle N show head+pincers, NE/NW rounder shorter mirrored pincers + an eye, Ironshell wider head. **Round 3 drafted (4 helpers, research first per the new rule):** all of the above. **Found:** Gnawbone's side step pictures in the game (`gnawstep`/`gnawstep2`, js/data/sprites.js) draw 8 feet; fixed in the draft, goes into the game with this pass. Note: itch.io/OpenGameArt images are blocked from this environment, so research is page text + practice. **Owner's round 3 notes (Dec 13 21:48):** Greyfang's teeth/bite approved; blight wolf/Old Scar side teeth: one tooth too long in the middle, shorten; boar NE/NW feet OK, show a bit of tusk at the head end; boar FRONT gore looks like it opens its mouth: just lift the head, no exaggerated neck underside; big tunnel rat + Pale Rat still not reading ("a different animal every pass"): one model sheet from the side view, even feet NE/NW and SE/SW, smaller diagonal head, side head a bit bigger (in-between); Gnawbone better: fix E/W feet clipping, add big buck teeth + sharp teeth visible all the time (walking too), no angry brows on the bite, nothing else; beetle NE/NW: build head/pincers from the SE ones, mire beetle head angled down (not held up), Ironshell head a bit smaller. **Round 4 drafted (4 helpers):** wolf teeth shortened, boar NE tusk tip + front gore no mouth, big rat/Pale Rat rebuilt from ONE model sheet (side head 9x8 everywhere, 2x2 ears, 1px legs/feet on one row; open-mouth bite frames still the old head), Gnawbone teeth everywhere + side feet + no brows, beetle NE from the SE head, Ironshell head smaller. **Owner's round 4 notes (Dec 13 22:11, part 1):** Gnawbone: keep ONLY the buck teeth (drop the sharp teeth all round); his front two legs still clip on E/W, one hard pass on the legs; his E/W tail isn't animated and looks different from every other view: copy the other views' tail ("looks fantastic" there). Beetles NE/NW: round 4 pincers worse, go back to round 3's pincers; mire beetle: he meant ANGLE the head downward (tilt), not move it down (now looks detached); Ironshell: round 4 head size better, but the pincers don't read and aren't even (round 3 style, even/mirrored). **Owner (22:12):** small rats' bite ears too black; big rat/Pale Rat bite doesn't read: arch the head back like the boar, open the mouth with just the two big teeth and a small mouth under. **Round 5 drafted (3 helpers):** Gnawbone buck teeth only + side legs solid (old belly leg stubs removed) + side tail like the other views (bites updated to match); brat/palerat bites rebuilt (walk head every frame, arch back, two teeth + small mouth; side bite frames 34x15, by 0 when exported); small rats' pinned ears pink; beetle/Ironshell NE: round 3 pincers back, head attached and tilted down (jaws flat to stay mirrored), Ironshell smaller head kept. Open: small rats arch-back bite too?; beetle jaw angle flat vs in-between. **Owner's round 5 notes (Dec 13 22:29):** boar attack approved ("doesn't look like a mouth anymore"); Gnawbone teeth + bite approved, but slim his face a teeny bit in E/W and SE/SW (a little fat); big rat/Pale Rat bite reads as spitting: redo it the way Gnawbone's bite works; beetle "super close": NE/NW head faces E/W, turn it to face along the diagonal it walks, pincers even about that line (Ironshell too); Ironshell eye up a bit. **Round 6 drafted (2 helpers):** Gnawbone chin row (side) / cheek row (SE/SW) removed, open-bite heads unchanged; brat/palerat bites rebuilt on Gnawbone's motion (no lunge, no red bar; side 34x15, front 25x15, back 25x18); beetle/Ironshell NE/NW head + pincers turned along the diagonal (mirrored about it; canvases 3 rows taller), Ironshell eye up a row (diagonals). Open: small rats get the new bite too?; Gnawbone slim enough?; beetle pincers rounder at 45°. **Owner's round 6 notes (Dec 13 22:51):** "all looks good": big rat/Pale Rat bites, beetle diagonal heads, Ironshell eye, Gnawbone SE/SW approved; Gnawbone E/W head still a bit fat next to his skinny S/SE/SW: one more pass; beetle/Ironshell NE/NW pincers too long and straight, want them wider: do a model sheet with guide lines (like the big rat's) and fix from it. **Round 7 drafted (2 helpers):** Gnawbone E/W head 6 rows ear-to-eye + 4 eye-to-jaw (was 7+5), snout tapers, chin cut (`swap_head` treats ',' as clear); `modelsheet()` + `pincer_numbers()` in dir_beetles.py; beetle NE/NW pincers 2.8 px out, roots 4.2 apart, hooked; Ironshell NE/NW roots 7.1 apart, reach 5.4, solid grey + pale tips (no pale inner edge). Open: small rats new bite?; Ironshell pale edge. **Owner's round 7 notes (Dec 13 23:14):** mire beetle approved ("that's what I'm talking about"); Ironshell: "just leave it" (approved as is); big rat/Pale Rat bites confirmed ("biting, not spitting"); Gnawbone E/W: round 7's chin cut reads as a second mouth, connect the chin, then he's done. **Round 8 drafted (1 helper):** Gnawbone E/W chin joined to the throat (one jaw line, no notch). **Owner (Dec 13 23:36): "looks good": every W5 draft approved.** Next (new Art 1 chat): W5 into the game (extend `tools/wolf_export.py`/`mob_dirs.js` + `DIR_IMG` to boar, rats, Gnawbone, beetles, Old Scar's rend, wolf teeth), then redo the boar's and Gnawbone's idles on the new side pictures. Still unanswered: small rats keep their bite or get the big rats' new one (ask; default keep), wolf side teeth after round 4 (ask).
+W2. **Folded into P8 (owner, Dec 14 19:12: right-handed everywhere; each class's P8 views and per-direction attacks make it right-handed, no separate mirror pass).** Was: **Facing fix, the real way (owner, Nov 30 21:40, Desk; waits on his playtest).** Every player class read as facing left when walking right: the art is lit from the top-left, so the shadowed side of hoods, robes and hair sat at the front, and hair and hat tips trailed backwards (Shaman worst: his right eye hid in the shadow, eyes centred in v0.329). **v0.330 quick fix (option A, owner's pick):** stand/walk pictures drawn mirrored (`WALK_FLIP` in `js/render.js`), poses unchanged, so the weapon swaps hands when an attack starts. **If the hand swap bugs him after playing:** option B: mirror the art itself (stand, walk, every attack/cast/death pose and gear look) so the front is the lit side and loose bits trail behind, then set `WALK_FLIP` back to 1. Owner: "we have a good base, we know what we're working with"; do it as a 1-for-1 mirror with math (flip each frame and its anchor/tip columns), not a redraw. Ranger read closest to right.
+- **Necromancer skill animations: later (owner, Nov 30, 17:18).** Not now: spells wait until after the owner's playthrough, so his notes get fixed first with the compute he has. The plan stays in the backlog card "Skill animations" (start with the Necromancer: Lifetap thread, Raise Bones climbing out, Siphon Plague motes, Dread shadow, Feign Death collapse, Mend Bones knitting).
+- **Ranger throws: all 3 questions OK'd by the owner (Nov 29 late).** **Ranger throws in the animation pass (owner, Nov 29):** the Code chat fixed his notes in v0.246 (rock hit marker, 4-rock volley, bola wraps the whole body, no flicker), but the owner wants the Ranger's volley looked at again when Art does the pass over every animation.
+4. **Then owner's pick:** spells (big spells as a setting), secondary motion for big creatures, pet spacing by monster size, Cleric/Rogue weapon tilt.
+ID1. ✅ **Idles on the 8-direction animals, and idles while walking (v0.433, Dec 14; 3 helpers).** Boar (ears + tail), big tunnel rat / Pale Rat (tail, ear, double sniff), Gnawbone (breath + sniff, on his own left drawing too) and Ironshell (shell breath, feelers) redrawn on the new side stands, same beats and timings (`tools/idle/dir_boar_idle.py`, `dir_gnaw_idle.py`, `dir_rats_beetle_idle.py` -> `<key>_d8.json`; `tools/idle/game_export.py` marks them `d8`). They play side-on facing either way (`dirIdle` in js/render.js). **Idles while walking:** out of a fight (state idle), each moving part of a loop carries over the walk if the steps touch at most a small edge of it, the legs winning there (`idleCarry`); the Skeleton King strolls holding his head up and puts it back when his loop ends or a fight starts. In-game clips `film.py idle8`, `kingstroll`. **Owner to answer (Art lane showcase):** idles read?; big rat's sniff darker now (bring back the light pink?); boar ear prick vs bristle; King popping his head mid-stroll OK?; two W5 leftovers (small rats' bite, wolf side teeth; defaults kept).
+ID2. ✅ **Idles round 2 done (owner, Dec 14).** v0.439: big tunnel rat + Pale Rat sniff A (snout bobs, no flash); boar ear dropped. **v0.442:** Gnawbone sniff a2 (whole 2-px nose + outline lift together, both sides; owner: "that nose is perfect"); boar's snout takes didn't read, so his final idle = **blink + tail twirl** (`tools/idle/dir_boar_idle.py --final` -> `boar_final/`; eye is the red pixel at 23,8; tail twirl 4 beats down/back/up/forward, twice). Small rats keep their bite; wolf teeth fine. **Next idle note (Desk):** beetles' feelers move only at the tip and look unnatural: move the whole feeler.
+ID3. ✅ **Ironshell feelers move as a whole (v0.454, owner OK'd round 2 take A, Dec 14 15:43; Bone Shield icon D `ribcage` in the same push).** Only Ironshell has a feeler idle (plain beetles have no idle). New `tools/idle/dir_ironshell_feelers.py`: each long feeler turns round its base (base still, tip moves most; redraws today exactly at rest), shell breath kept. Take A sway together (back feeler a beat behind, then two tastes), take B one at a time then both dip. Art lane showcase. **Owner picked A (Dec 14 15:27); round 2: left feeler kinked near its base at full lean, now its bottom pixel stays still and only the top 4 lean (hand-set `A_POSE`). Owner to OK round 2;** then copy `tools/idle/feelers_a/ironshell_d8.json` over `ironshell_d8.json`, run `game_export.py`, film `idle8`.
+W5b. ✅ **Gnawbone's eye in his bite (v0.433).** Every bite frame had the eye; it blended into his brow scar while his head jumps on the hit. One dark socket pixel behind it on every bite frame (`_eye_socket` in tools/dir_bigrats.py, both sides). Also: standing near the ~50° line above him flipped the bite between side and back (no eye) as you moved; `dirBite` now only switches side <-> front/back when clearly past it (`m._bf`).
+- **Idle notes (owner, Dec 13 night play, sent Dec 14):** Gnawbone's sniff just flashes his nose white; the rats' noses don't read well: a quick pass on both. The beetles' antennae motion looks unnatural: move the whole feeler (or more of it), not just the tip. **All idles like the Skeleton King's:** if it makes sense to do it while walking, they should (v0.433's `idleCarry` may already cover this; owner may have played an older build: check each monster and fill gaps).
+ID4. ✅ **Plain beetle feeler sway in the game (owner OK'd Dec 14 16:02: "looks fantastic")** (owner, Dec 14 15:43: "add it to the other beetles as well"). The beetle had no idle; `tools/idle/dir_beetle_feelers.py` -> `tools/idle/beetle_d8.json`, hand-set poses (3-px feelers), Ironshell take A's beats, no breath. On the Art lane showcase. **When OK'd:** add `'beetle': 'beetle_d8'` to `D8` in `tools/idle/game_export.py` (and an APPROVED entry if the export needs one), run it, check, changelog line.
+P8. **The 14 player classes in more directions (owner picked, Dec 14 16:02).** Deliberating with the owner first. Facts: every class has ONE drawing direction today, a front three-quarter view (both eyes, face showing), mirrored for left/right (`WALK_FLIP`); 169 frames across the 14 (stand, 2 walk, attack/cast poses; Monk 78). Walking up the screen shows the face. Gear: head/chest looks are colour swaps (carry over to new views if the letters match); weapons, off hands and legs are overlays that need back placements. Open: how many new views (back 3/4 only, mirrored / + straight front & back / full 5 like monsters), attacks in new directions now or later, pilot classes.
+**Owner (Dec 14 16:26):** start with ONE class showing all the views; attacks/casts reuse today's poses one-for-one as the base (front views almost as is, back views redrawn on the same motion); weapon behind the body decided class by class. **Pilot drafted (Art 1, no helpers):** Warrior rags in 5 views (s, se = today, e, ne, n), stand + 2 walk frames, `tools/player_dirs_pilot.py` -> `tools/player_dirs_warrior.json`, model sheet + turntable + 8-way walk on the Art lane showcase. **Waiting on owner:** reads as the same Warrior?; mirror the left 3 views (shield swaps arms, like today) or draw them too; back-view knot. **Then:** weapon grip per view, in-game wiring (facing by walk direction), then attacks/casts one-for-one, then the other 13.
+**Round 2 (owner, Dec 14 16:39):** 8 drawings, no shield swap; the held-out hand looked like a nub: round 1 used the armed stance with no weapon drawn, the game already hangs the arm with no weapon (empty-hand set `e`, Nov 28; Rogue/Monk/Bard always) — 11 classes hold the hand out only for the weapon overlay. Round 2 drafted: unarmed views from `e`, sw/nw = head turned (`turn_head`), w its own side (sword arm near, shield rim behind). **Waiting on owner:** round 2 OK, then wire into the game.
+**Round 3 (owner, Dec 14 16:51: shield didn't turn in 2 frames; "1 or 2 more passes"):** shield worked out round the clock (front-on s, full face se, over the body e, face sliver ne, small back oval n, full back nw, rim w, face sliver sw); `TORSO_SW`, `ne_torso(back=False)`. **Waiting on owner:** shield turn reads?
+**In the game v0.478 (owner, Dec 14 17:04: "ship it, I want to see it in game"):** the game's Warrior body has no shield (PLAYER15 `n`/`ne`; the shield is an off-hand overlay only when equipped), so the shipped set is shieldless, both arms hanging (`bare_views` in `tools/player_dirs_pilot.py` -> `js/data/player_dirs.js`). `p8Face`/`p8Img` in js/render.js: faces the smoothed walk direction (8-way), standing keeps it (flipped if an attack faced the other side); only on foot, no weapon, no off-hand item, not sitting; poses/casts/riding unchanged; `?p8=0` = old picture. Film: `film.py p8walk`. **Open:** owner's feel; SE vs SW reads only by the head turn (owner's worry for other classes: body turn too?); next: off-hand shield per view (from rounds 1-3), weapon grip per view, attacks one-for-one, other players (peers still old picture), then 13 classes.
+**Owner (Dec 14 17:31): "feels really good".** Fix v0.481: north-east/north-west heads redrawn centred on the body (`HEAD_NE2`), no knot/ear/shoulder pixels past the body line. **New tool: Pixel notes** (artifact `54f58327-358d-4dfd-8d3a-0d0ab870d390`, `tools/pixelnotes/`): the owner marks exact pixels; Art chats read `marks` with db_list (rule in CLAUDE.md). **Picker as tiles (owner, Dec 14 17:39):** every picture shown as a small tile (Warrior by frame in compass order, every class today, monsters by family); tap one to mark it.
+GF5. ✅ **Greyfang side head + rump in the game (v0.489, owner picked take A Dec 14 18:09: "you look so much better").** Side walk + side bites (HEAD_CLOSED/PINNED/OPEN/CLAMP skull top, SIDE_BODY rump) in `tools/dir_greyfang3.py`, exported with `tools/wolf_export.py`; recipe in area-rules (Wolves). Blight wolf/Old Scar untouched. **Next (owner: "in all of the directions"):** same forehead/stop + slim snout on his SE/NE diagonals and front (s) view, draft on the Art lane showcase first, model sheet check.
+**Owner (Dec 14 18:23): the head turn is enough for south-east vs south-west (no body turn); Greyfang stays as is after GF5 (side views only).** **Armed draft round 1 (Art 1, no helpers):** `tools/player_dirs_armed.py` (sword Zone 1 blue look 3 upright, round shield look 0; per-view grip + layer `GRIP`, shield side + anchor `SHIELD`: face s/se, over the body e, lit sliver ne/sw, dark back with strap n small / nw full, rim w) -> `tools/player_dirs_warrior_armed.json`, clips v0.495-p8a-* on the Art lane showcase. **Round 2 (owner 18:27: shield came in too soon, lost from behind; research pixel art):** shield held ahead toward the facing, hidden behind him facing away (n, nw none; ne a sliver), edge/half face peeking ahead facing w/sw; `ROUND` in the tool; clips v0.497-p8a2-*. **Round 3 (owner 18:32: never gone, one line of shield from behind):** n/nw a 1-px rim past his side (`RIM` at 12,10, behind); clips v0.498-p8a3-*. **New: Art 1 pixel notes** page (slug `82a01d12-5efb-47f3-97c8-88162ff57176`, `tools/art1notes/`, pictures from `player_dirs_armed.py --notes`). **Round 4 (owner's 7 marks, 18:46):** shield covers the hand (no grip hole), hangs lower (hand in its middle; rims/edges straight down beside the hand), east over the near hand, west behind him (rim); clips v0.501-p8a4-*; notes page shows round 4. **Round 5 (owner 19:12: right-handed):** rounds 1-4 were left-handed (copied the v0.330 mirrored walk pictures); round 5 = round 4 mirrored as a set and re-lit (H/d swap), `ROUND 5` in the tool; clips v0.509-p8a5-*. **Decision (owner, Dec 14 19:12): every player character is right-handed.** P8 delivers it: each class's 8 drawn views replace its mirrored walk pictures, and P8's attacks step draws attacks per direction, so W2's separate mirror pass isn't needed. Until a class gets its P8 views, it keeps today's pictures (weapon jumps hands on a swing). **Waiting on owner:** round 5. **Then:** game wiring (p8Img builds the armed set when a weapon/shield is equipped, grips per view in `PLAYER_DIRS`), attacks one-for-one, other players, the other 13.
+**Art 1 next:** read Pixel notes (only notes marked for Art 1; Art 2 owns page changes until PXN1 ships, see Art 2); then P8 next steps (body turn cue SE/SW, shield + weapon per view, attacks one-for-one, other players, then the other 13 classes).
+- **Next 8-direction families (owner, Dec 14 23:43: "we will have to do it eventually"):** undead (skeletons, Skeleton King, Weeping Bride, risen dead), the chapel cult (zealot, ashcaller, chanter, acolyte, mender, deacon, summoner: one shared body), bosses (Prior, Bellringer, Malrec), then the 14 player classes (every gear look turns with them). Owner to pick where to start; one model sheet per family.
+
+
