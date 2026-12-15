@@ -3,6 +3,15 @@
  "title": "Animation lane",
  "clips": [
   {
+   "file": "v0.489-gf5-greyfang-ingame.gif",
+   "title": "Greyfang in the game with take A",
+   "version": "v0.489",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction",
+   "lane": "animation",
+   "note": "Your pick (take A) in the real game, Wolfwood: he bites you from the right, then the left. New forehead and slimmer snout on his side views and side bites, rump tidied. His diagonals, front and back are next."
+  },
+  {
    "version": "v0.485",
    "date": "2026-12-14",
    "tag": "Draft: Greyfang side head",
@@ -12,7 +21,8 @@
    "note": "From your Pixel notes 2-4. Today the top of his head runs in one straight slope from the ears to the nose (the triangle). Take A: the skull stops over the eye, a one-pixel step down (the stop), then a flat snout to the nose; jaw and chin a pixel shorter. Take B: the same with a rounder forehead and a slimmer jaw and chin still.",
    "ask": [
     "Take A or take B for the head (or neither: what's still off)?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.485",
@@ -24,7 +34,8 @@
    "note": "From your Pixel note 1 (\"looks like a second tail\"). The dark hook hanging under the rump, beside the hind leg, is gone: the rump runs straight down into the thigh. Same fix in both takes.",
    "ask": [
     "Does the second tail read as gone?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.485",
@@ -36,7 +47,8 @@
    "note": "Real size x5, facing right on top and left below (left is the mirror, as in the game). Only the side views change; his diagonal, front and back views come after you pick. Blight wolf and Old Scar untouched.",
    "ask": [
     "Once picked, carry the same forehead to his diagonals, front and bites?"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.472-p8r4-warrior-ingame.gif",

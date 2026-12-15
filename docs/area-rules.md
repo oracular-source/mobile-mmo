@@ -671,6 +671,8 @@ Soul: hidden for 0.45 s while the body falls, then rises from 8 px low (inside t
 
 
 
+**Wolf head in profile (GF5, owner Dec 14 18:09, from his Pixel notes):** never one straight slope from the ears to the nose (reads as a triangle). Skull top ends over the eye, a 1-px step down (the stop) past the brow, then a flat muzzle top to the nose; keep the jaw/chin short so the snout stays slim. The rump's underside runs straight into the hind thigh: no dark pixels hanging below the rump beside the leg (they read as a second tail).
+
 ## Every animal in 8 directions (Art 1, W5, owner OK'd Dec 13 "everything looks good", in the game v0.428)
 - **Who:** boar, grave/tunnel/crypt rat (one drawing, three palettes), big tunnel rat + Pale Rat (one drawing), Old Gnawbone, mire beetle, Ironshell, plus Old Scar's rend in 4 directions. Same rules as the wolves above.
 - **Recipe:** model sheet first (one measured sheet off the approved side view; every direction built from its numbers; a turntable with guide lines checked before review), then the draft tool (`tools/dir_<family>.py`, same VIEWS/BITES API), then `python3 tools/wolf_export.py` writes `js/data/mob_dirs.js`. Each tool's preview anchoring becomes the game's ox/by: side bites share the stand's left edge (own left bites: the right edge), front/back bites are centred, `by` = rows that hang under the feet (boar front dust `BITE_GROUND`, rat `FOOT`, beetle front pincers `FRONT_PAD`, Gnawbone's side hit 1).

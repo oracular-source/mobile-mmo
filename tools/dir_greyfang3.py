@@ -150,31 +150,31 @@ SIDE_BODY = grid([
     row(SW_, (3, 'Aaaaaa'), (9, 'Saaaaaaaaa'), (19, 'wAAA')),                                  # 9
     row(SW_, (3, 'Aaaaaaa'), (10, 'Saaaaaaa'), (18, 'wAAAAAAdd')),                             # 10 chest ruff
     row(SW_, (3, 'Aaddaaaaaaaaaaa'), (18, 'wAAAAAAd')),                                        # 11
-    row(SW_, (3, 'Aad'), (7, 'dddddddddd'), (17, 'w'), (19, 'A'), (21, 'A'), (23, 'A')),         # 12 belly, fur tufts
-    row(SW_, (4, 'd'), (6, 'd'), (8, 'd'), (10, 'd'), (12, 'd'), (14, 'ddd'), (18, 'd')),         # 13 belly fringe
+    row(SW_, (5, 'ad'), (7, 'dddddddddd'), (17, 'w'), (19, 'A'), (21, 'A'), (23, 'A')),         # 12 belly; GF5: no hook
+    row(SW_, (8, 'd'), (10, 'd'), (12, 'd'), (14, 'ddd'), (18, 'd')),         # 13 belly fringe (GF5: rump runs into the thigh)
 ], SW_)
 HX0 = 23        # the head grids' column 0 in the body's (unpadded) columns
 # The head (columns 23..38, rows 0..9). Skull x24-31 (eye at x30 in the dark mask), muzzle x32-37: as long as the
 # skull, 5 rows from its lit top to the chin; the 2x2 black nose; the lip line (row 7) starts under the eye (hinge)
 # and stops short of the nose; a thick lower jaw (row 8) and the dark underside of the chin (row 9).
-HEAD_CLOSED = [
-    "...A..A........",   # 0 ear tips
-    "...Ad.Ad.......",   # 1
+HEAD_CLOSED = [          # GF5 take A (owner, Dec 14 18:09, from his Pixel notes): forehead over the eye, a one-pixel
+    "...A..A........",   # 0 ear tips   stop past it, flat snout to the nose, jaw and chin a pixel shorter (was one
+    "...Ad.Ad.......",   # 1            straight slope ear to nose: "a triangle")
     "..AAdAAdA......",   # 2 ears, dark inside
-    "wAAAAAAAAAA....",   # 3 skull top, ruff behind the ears
-    "wwAAAAdmdAAAA..",   # 4 eye in the dark mask, the muzzle's lit top
-    "AAAAAAaddaAAANN",   # 5 nose (2x2)
+    "wAAAAAAAAA.....",   # 3 skull top ends over the eye
+    "wwAAAAdmdA.....",   # 4 eye in the dark mask under the brow, then the stop
+    "AAAAAAaddaAAANN",   # 5 flat muzzle top, nose (2x2)
     "AAAAaaaaaaaaaNN",   # 6 muzzle side; the cheek's edge (a) behind it
     "AAAaAaddddddd..",   # 7 lip line from the hinge under the eye
-    "AAAaaaaaaaaa...",   # 8 thick lower jaw
-    "AAAAddddd......",   # 9 chin underside / throat
+    "AAAaaaaaaa.....",   # 8 lower jaw
+    "AAAAddd........",   # 9 chin underside / throat
 ]
 HEAD_PINNED = [          # wind: ears laid flat back along the skull, mouth shut, a snarl wrinkle on the muzzle
     "...............",
     ".AA.AA.........",
     ".AddAdAA.......",
-    "wAAAAAAAAAA....",
-    "wwAAAAdmdAdAA..",
+    "wAAAAAAAAA.....",   # GF5: forehead + stop as HEAD_CLOSED
+    "wwAAAAdmdA.....",
     "AAAAAAaddaAAANN",
     "AAAAaaaaaaaaaNN",
     "AAAaAaddddddd..",
@@ -185,8 +185,8 @@ HEAD_OPEN = [            # smear: the jaws open as a V from the hinge under the 
     "................",  # stays, the lower jaw drops; dark throat. More-teeth fix (Dec 13): same outline, a ROW of
     ".AA.AA..........",  # teeth along each jaw (see the docstring)
     ".AddAdAA........",
-    "wAAAAAAAAAA.....",
-    "wwAAAAdmdAAAA...",
+    "wAAAAAAAAA......",  # GF5: forehead + stop
+    "wwAAAAdmdA......",
     "AAAAAAaddaAAAANN",
     "AAAAaaaaaaaaaaNN",
     "AAAaAadwNwwNNwd.",  # upper row from the dark gum: a premolar (7), the canine's 2 px root (9-10), a small incisor (13)
@@ -200,8 +200,8 @@ HEAD_CLAMP = [           # hit: clamped shut on the face. More-teeth fix (Dec 13
     "................",
     ".AA.AA..........",
     ".AddAdAA........",
-    "wAAAAAAAAAA.....",
-    "wwAAAAdmdAdAA...",
+    "wAAAAAAAAA......",  # GF5: forehead + stop
+    "wwAAAAdmdA......",
     "AAAAAAaddaAAANN.",
     "AAAAaaaaaaaaaNN.",
     "AAAaAadwNwwNwN..",  # upper row down: a premolar (7), the canine's 2 px root (9-10); the lower canine's point (12) up
