@@ -13720,7 +13720,7 @@
    "Which take: A, B or C (or a mix)?",
    "Loud enough by the bank, or softer?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.491",
@@ -13841,5 +13841,65 @@
   "ask": [
    "Spots right now?"
   ]
+ },
+ {
+  "version": "v0.499",
+  "date": "2026-12-14",
+  "tag": "Sound: creek",
+  "lane": "sound",
+  "file": "v0.499-snd-creek-solo.mp4",
+  "title": "Creek round 2, take D: light rolling water",
+  "note": "Showcase take. No hiss: a dense swarm of tiny water rings that blur into a gurgle; whisper reach.",
+  "ask": [
+   "D or E, or park running water for now?",
+   "Quiet enough to be a whisper?"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.499",
+  "date": "2026-12-14",
+  "tag": "Sound: creek",
+  "lane": "sound",
+  "file": "v0.499-snd-creek-e.mp4",
+  "title": "Creek round 2, take E: deeper rolling water",
+  "note": "Showcase take. Denser and lower, a faint low roll under it.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "version": "v0.499",
+  "date": "2026-12-14",
+  "tag": "Sound: creek",
+  "lane": "sound",
+  "file": "v0.499-snd-creek.mp4",
+  "title": "Creek take D with everything",
+  "note": "Take D with the frogs, birds and owl.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "version": "v0.504",
+  "date": "2026-12-14",
+  "tag": "Sound: creek",
+  "lane": "sound",
+  "file": "v0.504-snd-creek-solo.mp4",
+  "title": "The creek in the game: take D, low notes only",
+  "note": "In the game. Take D with the high pinging rings cut: only the low bubbly notes, whisper reach.",
+  "ask": [
+   "Right now, or any pinging left?"
+  ],
+  "answered": null
+ },
+ {
+  "version": "v0.504",
+  "date": "2026-12-14",
+  "tag": "Sound: creek",
+  "lane": "sound",
+  "file": "v0.504-snd-creek.mp4",
+  "title": "The creek with everything",
+  "note": "In the game, with the frogs, birds and owl.",
+  "ask": null,
+  "answered": null
  }
 ]
