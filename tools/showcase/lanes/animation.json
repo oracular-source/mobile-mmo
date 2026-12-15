@@ -3,6 +3,147 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.556",
+   "date": "2026-12-14",
+   "tag": "Character: 8 directions, light fighters",
+   "lane": "animation",
+   "file": "v0.556-p8g2-rogue-walk.gif",
+   "title": "Rogue: walking, 8 directions",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Not in the game yet. Main dagger in the right hand, second dagger in the left. Plain hood from behind, red mask from the front.",
+   "ask": [
+    "He carries both daggers low with the tips down. Good, or should he hold them up, ready to strike?"
+   ]
+  },
+  {
+   "version": "v0.556",
+   "date": "2026-12-14",
+   "tag": "Character: 8 directions, light fighters",
+   "lane": "animation",
+   "file": "v0.556-p8g2-rogue-attack-slow.gif",
+   "title": "Rogue: Stab, slowed",
+   "note": "Right dagger straight in, then the left one. Both really hit, same as today.",
+   "ask": [
+    "Do you see two separate stabs in every direction?"
+   ]
+  },
+  {
+   "version": "v0.556",
+   "date": "2026-12-14",
+   "tag": "Character: 8 directions, light fighters",
+   "lane": "animation",
+   "file": "v0.556-p8g2-rogue-attack.gif",
+   "title": "Rogue: Stab, true speed",
+   "note": "Same clip at game speed."
+  },
+  {
+   "version": "v0.556",
+   "date": "2026-12-14",
+   "tag": "Character: 8 directions, light fighters",
+   "lane": "animation",
+   "file": "v0.556-p8g2-monk-walk.gif",
+   "title": "Monk: walking, 8 directions",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Not in the game yet. From behind, his headband ends in a long piece of cloth down to his shoulders.",
+   "ask": [
+    "From behind, does the cloth read as a headband, not a face?"
+   ]
+  },
+  {
+   "version": "v0.556",
+   "date": "2026-12-14",
+   "tag": "Character: 8 directions, light fighters",
+   "lane": "animation",
+   "file": "v0.556-p8g2-monk-attack-slow.gif",
+   "title": "Monk: his three punches, slowed",
+   "note": "Right straight, low body shot, then a left cross, one after the other.",
+   "ask": [
+    "Do the punches read when he faces straight up or straight down?"
+   ]
+  },
+  {
+   "version": "v0.556",
+   "date": "2026-12-14",
+   "tag": "Character: 8 directions, light fighters",
+   "lane": "animation",
+   "file": "v0.556-p8g2-monk-attack.gif",
+   "title": "Monk: his three punches, true speed",
+   "note": "Same clip at game speed."
+  },
+  {
+   "version": "v0.556",
+   "date": "2026-12-14",
+   "tag": "Character: 8 directions, light fighters",
+   "lane": "animation",
+   "file": "v0.556-p8g2-ranger-walk.gif",
+   "title": "Ranger: walking, 8 directions",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Not in the game yet. Archers hold the bow in the left hand and draw with the right, so his bow is the one exception to the right-hand rule. The quiver shows on his back.",
+   "ask": [
+    "Is the bow OK in his left hand, at a slant beside him?"
+   ]
+  },
+  {
+   "version": "v0.556",
+   "date": "2026-12-14",
+   "tag": "Character: 8 directions, light fighters",
+   "lane": "animation",
+   "file": "v0.556-p8g2-ranger-attack-slow.gif",
+   "title": "Ranger: a shot, slowed",
+   "note": "He draws, the arrow leaves from the bow toward the enemy, he lowers it. Filmed from further back so you can see the arrow.",
+   "ask": [
+    "Does the draw read in every direction?"
+   ]
+  },
+  {
+   "version": "v0.556",
+   "date": "2026-12-14",
+   "tag": "Character: 8 directions, light fighters",
+   "lane": "animation",
+   "file": "v0.556-p8g2-ranger-attack.gif",
+   "title": "Ranger: a shot, true speed",
+   "note": "Same clip at game speed."
+  },
+  {
+   "version": "v0.556",
+   "date": "2026-12-14",
+   "tag": "Character: 8 directions, light fighters",
+   "lane": "animation",
+   "file": "v0.556-p8g2-bard-walk.gif",
+   "title": "Bard: ready to fight, 8 directions",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Not in the game yet. Rapier low in the right hand, lute slung on his back."
+  },
+  {
+   "version": "v0.556",
+   "date": "2026-12-14",
+   "tag": "Character: 8 directions, light fighters",
+   "lane": "animation",
+   "file": "v0.556-p8g2-bard-calm.gif",
+   "title": "Bard: calm, playing his lute",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Not in the game yet. When nothing is fighting him he holds the lute in both hands and the rapier is put away. Today the rapier still shows at his hip.",
+   "ask": [
+    "Rapier gone while he plays the lute: keep it like this, or leave it at his hip?"
+   ]
+  },
+  {
+   "version": "v0.556",
+   "date": "2026-12-14",
+   "tag": "Character: 8 directions, light fighters",
+   "lane": "animation",
+   "file": "v0.556-p8g2-bard-attack-slow.gif",
+   "title": "Bard: rapier lunge, slowed",
+   "note": "A long thrust with a small flick at the end. Today's attack is a thrust too.",
+   "ask": [
+    "Does the lunge feel right for him?"
+   ]
+  },
+  {
+   "version": "v0.556",
+   "date": "2026-12-14",
+   "tag": "Character: 8 directions, light fighters",
+   "lane": "animation",
+   "file": "v0.556-p8g2-bard-attack.gif",
+   "title": "Bard: rapier lunge, true speed",
+   "note": "Same clip at game speed."
+  },
+  {
    "version": "v0.545",
    "date": "2026-12-14",
    "tag": "Character: 8 directions, round 1",
@@ -168,141 +309,6 @@
    "file": "v0.536-swing-mate-cskel-back.gif",
    "title": "What a teammate sees, back four",
    "note": "Another player's Warrior on your screen, true speed."
-  },
-  {
-   "version": "v0.533",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.533-p8s3-swing-cskel-ns-slow.gif",
-   "title": "DRAFT north and south redrawn as slashes, slowed",
-   "note": "Top: north. Bottom: south. Left = A, plain. Right = B, with a thin steel trail behind the blade. Up over the right shoulder, a diagonal cut across the skeleton, then through to his other side.",
-   "ask": [
-    "Does it slash now, north and south?",
-    "A (plain) or B (steel trail)? If B, every direction gets the trail."
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.533",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.533-p8s3-swing-cskel-ns.gif",
-   "title": "Same, true game speed",
-   "note": "Top: north. Bottom: south. Left A, right B. The new follow-through adds 0.12 seconds after the hit."
-  },
-  {
-   "version": "v0.533",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.533-p8s3-swing-wolf-ns-slow.gif",
-   "title": "On a wolf, slowed",
-   "note": "Top: north. Bottom: south. Left A, right B."
-  },
-  {
-   "version": "v0.533",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.533-p8s3-swing-wolf-ns.gif",
-   "title": "On a wolf, true game speed",
-   "note": "Top: north. Bottom: south. Left A, right B."
-  },
-  {
-   "version": "v0.532",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.532-p8s2b-swing-cskel-front-slow.gif",
-   "title": "DRAFT on a skeleton, front four, slowed",
-   "note": "Top: west, south-west. Bottom: south, south-east. Filmed in the real game at real fighting distance, with the real hit marks and damage. The blade is drawn over an enemy standing in front of him, so you see it land. Owner: south bonks instead of slashing; redrawn in the next round.",
-   "ask": [
-    "Do west, south-west and south-east look right?",
-    "Sword drawn over the enemy on the hit: keep it?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.532",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.532-p8s2b-swing-cskel-back-slow.gif",
-   "title": "DRAFT on a skeleton, back four, slowed",
-   "note": "Top: north-west, north. Bottom: north-east, east. Owner: north bonks instead of slashing; redrawn in the next round.",
-   "ask": [
-    "Does each hit look like it lands? North is the hardest to see: his head covers part of the swing."
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.532",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.532-p8s2b-swing-cskel-front.gif",
-   "title": "Same front four, true game speed",
-   "note": "This is how fast it plays in a fight: 0.2 seconds up, 0.08 seconds on the hit.",
-   "ask": [
-    "At true speed, can you catch the hit, or should he hold the strike a touch longer?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.532",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.532-p8s2b-swing-cskel-back.gif",
-   "title": "Same back four, true game speed",
-   "note": "Top: north-west, north. Bottom: north-east, east."
-  },
-  {
-   "version": "v0.532",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.532-p8s2b-swing-wolf-front-slow.gif",
-   "title": "DRAFT on a wolf, front four, slowed",
-   "note": "A low, long enemy that stands further off. Top: west, south-west. Bottom: south, south-east."
-  },
-  {
-   "version": "v0.532",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.532-p8s2b-swing-wolf-back-slow.gif",
-   "title": "DRAFT on a wolf, back four, slowed",
-   "note": "Top: north-west, north. Bottom: north-east, east."
-  },
-  {
-   "version": "v0.532",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.532-p8s2b-swing-wolf-front.gif",
-   "title": "Wolf, front four, true game speed",
-   "note": "Top: west, south-west. Bottom: south, south-east."
-  },
-  {
-   "version": "v0.532",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.532-p8s2b-swing-wolf-back.gif",
-   "title": "Wolf, back four, true game speed",
-   "note": "Top: north-west, north. Bottom: north-east, east."
-  },
-  {
-   "version": "v0.532",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.532-p8s2a-swing-cskel-front-slow.gif",
-   "title": "For comparison: without the blade fix",
-   "note": "The normal drawing order: in the three south directions the skeleton hides the sword right as it hits."
   }
  ]
 }

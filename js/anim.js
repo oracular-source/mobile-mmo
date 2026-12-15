@@ -633,7 +633,8 @@ function playerFxDraw(f){const p=f.t/f.life;
 let rockPend=null; // the rock in the air whose size the next hit on its target decides (looks only)
 const ROCK_LIFE=[0.3,0.38,0.48];
 function rockToss(t){const img=IMG[t.def&&t.def.img],h=Math.min(22,(img&&img.h)||14),w=Math.min(10,((img&&img.w)||12)>>1);
-  rockPend={k:'rock',m:t,x0:player.x+player.dir*7,y0:player.y-12,ox:(t.x<player.x?1:-1)*Math.max(0,w-3),oy:-Math.round(h*0.5),t:0,fl:0.16,tier:0,sd:Math.random()*6,dir:t.x<player.x?-1:1}; // ox: it cracks on the near side of the body
+  const z=p8Muzzle(t)||[player.x+player.dir*7,player.y-12];
+  rockPend={k:'rock',m:t,x0:z[0],y0:z[1],ox:(t.x<player.x?1:-1)*Math.max(0,w-3),oy:-Math.round(h*0.5),t:0,fl:0.16,tier:0,sd:Math.random()*6,dir:t.x<player.x?-1:1}; // ox: it cracks on the near side of the body
   rockPend.life=rockPend.fl+ROCK_LIFE[2];fxo.push(rockPend)}
 function rockTier(m,dmg,crit){if(!rockPend||rockPend.m!==m)return;let T=hitTier(m,dmg);if(impForce){T=impForce.tier;crit=!!impForce.crit}
   if(crit)T=Math.min(2,T+1);rockPend.tier=T;rockPend.life=rockPend.fl+ROCK_LIFE[T];rockPend=null}
@@ -715,7 +716,7 @@ function noteDraw(f){if(f.t<0)return;const p=f.t/f.life,x=Math.round(f.x+f.dir*p
 // A Ranger's arrow (owner, Nov 28): leaves the bow at the release (after the draw) and flies straight and fast to the
 // target: a 4-pixel shaft with a steel head (tinted for a special shot, e.g. Ensnaring Shot's teal), then it's gone.
 const ARROW_T=0.12; // seconds the arrow is in the air
-function arrowFly(t,tint){fxo.push({k:'arrow',x0:player.x+player.dir*8,y0:player.y-11,tx:t.x,ty:t.y-6,t:-RSHOT[0],life:ARROW_T,col:tint||'#d8dde4'})}
+function arrowFly(t,tint){const m=p8Muzzle(t)||[player.x+player.dir*8,player.y-11];fxo.push({k:'arrow',x0:m[0],y0:m[1],tx:t.x,ty:t.y-6,t:-RSHOT[0],life:ARROW_T,col:tint||'#d8dde4'})}
 function arrowDraw(f){if(f.t<0)return;const p=Math.min(1,f.t/f.life),dx=f.tx-f.x0,dy=f.ty-f.y0,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,
   x=f.x0+dx*p,y=f.y0+dy*p;lx.fillStyle='#9a7448';for(let i=1;i<4;i++)lx.fillRect(Math.round(x-ux*i),Math.round(y-uy*i),1,1);
   lx.fillStyle=f.col;lx.fillRect(Math.round(x),Math.round(y),1,1);lx.fillStyle='#e8e2cf';lx.fillRect(Math.round(x-ux*4),Math.round(y-uy*4),1,1)}

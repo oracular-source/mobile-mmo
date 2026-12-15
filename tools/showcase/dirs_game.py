@@ -6,23 +6,33 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); CLS, WID, OH, TAG = sys.argv[1:5]; WID, OH = WID.strip('-'), OH.strip('-')
 DRAFT = sys.argv[5] if len(sys.argv) > 5 and sys.argv[5] != '-' else None; MOB = sys.argv[6] if len(sys.argv) > 6 else 'cskel'
-W, H, S, N = 76, 68, 3, 34; w, h, s = 36, 36, 6
+FAR, CASTS = int(os.environ.get('FAR', 0)), int(os.environ.get('CASTS', 1)); CALM = int(os.environ.get('CALM', 0))   # FAR: enemy this many px away (archers); CASTS: attacks in a row (combos); CALM: the Bard's lute walk only
+W, H, S, N = (110, 112, 2, 34) if FAR else (76, 68, 3, 6 + 28 * CASTS); w, h, s = 36, 36, 6
 WALK = """([cls,wid,oh,W,H])=>{const out={},c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
- for(const v of P8_KEYS){const im=p8Img(v,{cls:cls,w:wid,oh:oh,ch:'',hd:'',lg:'',fightT:time});out[v]=[im.steps[0],im,im.steps[1],im].map(q=>{g.fillStyle='#7a8a5c';g.fillRect(0,0,W,H);
+ for(const v of P8_KEYS){const im=p8Img(v,{cls:cls,w:wid,oh:oh,ch:'',hd:'',lg:'',fightT:window.CALM?null:time});out[v]=[im.steps[0],im,im.steps[1],im].map(q=>{g.fillStyle='#7a8a5c';g.fillRect(0,0,W,H);
   const x=W>>1,y=H-7;g.fillStyle='#5c6a44';g.fillRect(x-4,y-1,9,1);g.drawImage(q.c,x-(q.w>>1),y-q.h+(q.by||0)+1);return c.toDataURL()})}return out}"""
-FIGHT = """([mob,wid,oh,W,H,N])=>{const G=__game,P=G.player;simState.busy=true;const out={};
+FIGHT = """([mob,wid,oh,W,H,N,FAR])=>{const G=__game,P=G.player;simState.busy=true;const out={};
  const D={nw:[-1,-1],n:[0,-1],ne:[1,-1],w:[-1,0],e:[1,0],sw:[-1,1],s:[0,1],se:[1,1]};
- inv.equip={weapon:wid||null,offhand:oh||null};P.fightT=time;const cv=document.getElementById('cv')||document.querySelector('canvas');
+ inv.equip={};if(wid)inv.equip.weapon=wid;if(oh)inv.equip.offhand=oh;P.fightT=time;const cv=document.getElementById('cv')||document.querySelector('canvas');
  for(const v in D){const[dx,dy]=D[v],n=Math.hypot(dx,dy);mobs.length=0;parts.length=0;floats.length=0;
   P.x=372;P.y=330;P.tx=null;P.pose=null;P.cds={};P.gcd=0;P.dead=0;P.p8v=v;P._p8x=null;P.target=null;P.mana=999;
-  const m=G.arenaMob(mob,7,0,0),r=reachOf(m)-0.5;m.hx=m.x=P.x+dx/n*r;m.hy=m.y=P.y+dy/n*r;m.maxhp=m.hp=9999;m.state='chase';m.dir=dx>0?-1:1;m.threat={p:999,pet:0};P.target=m;
+  const m=G.arenaMob(mob,7,0,0),r=FAR||reachOf(m)-0.5;m.hx=m.x=P.x+dx/n*r;m.hy=m.y=P.y+dy/n*r;m.maxhp=m.hp=9999;m.state='chase';m.dir=dx>0?-1:1;m.threat={p:999,pet:0};P.target=m;
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;out[v]=[];const seen=[];
   const tick=()=>{m.atk=99;P.hp=maxHP(P.lvl);time+=1/30;update(1/30);m.x=P.x+dx/n*r;m.y=P.y+dy/n*r;render()};
   for(let i=0;i<10;i++){P.gcd=9;tick()}floats.length=0;
-  for(let i=0;i<N;i++){if(i===6){P.gcd=0;P.cds={};cast(ABI[loadout[0]],true)}tick();const q=p8Pose(null,false);if(i>=6)seen.push(q?q.beat:'-');
+  for(let i=0;i<N;i++){if(i>=6&&(i-6)%28===0){P.gcd=0;P.cds={};cast(ABI[loadout[0]],true)}tick();const q=p8Pose(null,false);if(i>=6)seen.push(q?q.beat:'-');
    g.drawImage(cv,Math.round((Math.round(P.x)-(W>>1)-camX)*S),Math.round((Math.round(P.y)-8-(H>>1)-camY)*S),W*S,H*S,0,0,W,H);out[v].push(c.toDataURL())}
   out[v+'_d']=seen.join('')+' '+P.p8v+' hit '+Math.round(m.maxhp-m.hp)}
  return out}"""
+def gif(fr, path, ms):
+    # every clip colour kept, small bright ones too (a red mask went brown with the default palette)
+    # one palette for the whole clip, so only what moves is stored (5 MB clips became a tenth of that)
+    k = fr[::max(1, len(fr) // 8)]; t = Image.new('RGB', (fr[0].width, fr[0].height * len(k)))
+    for i, f in enumerate(k): t.paste(f, (0, i * f.height))
+    pal = t.quantize(255, method=Image.Quantize.MAXCOVERAGE, dither=Image.Dither.NONE); q = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in fr]
+    q[0].save(path, save_all=True, append_images=q[1:], duration=ms, loop=0)
+
+
 GRID = [['nw', 'n', 'ne'], ['w', None, 'e'], ['sw', 's', 'se']]
 
 
@@ -43,12 +53,13 @@ with sync_playwright() as p:
     try: pg.click('text=Play', timeout=1500)
     except Exception: pass
     pg.wait_for_timeout(800); pg.evaluate("()=>__game.enterZone('town')"); pg.wait_for_timeout(4000)
-    a = pg.evaluate(WALK, [CLS, WID, OH, w, h]); r = pg.evaluate(FIGHT, [MOB, WID, OH, W, H, N]); b.close()
+    pg.evaluate('c=>{window.CALM=c}', CALM); a = pg.evaluate(WALK, [CLS, WID, OH, w, h]); r = pg.evaluate(FIGHT, [MOB, WID, OH, W, H, N, FAR]); b.close()
 print(CLS, {k: v for k, v in r.items() if k.endswith('_d')}, errs)
 im = lambda d: {v: [Image.open(io.BytesIO(base64.b64decode(f.split(',')[1]))).convert('RGB') for f in d[v]] for v in d if not v.endswith('_d')}
 a, r = im(a), im(r)
 lut = [min(255, round(255 * (i / 255) ** 0.62)) for i in range(256)] * 3                    # the room is dark: lifted so dark classes can be judged
 r = {v: [f.point(lut) for f in q] for v, q in r.items()}; out = lambda n: os.path.join(R, 'docs/media/clips', '%s-%s-%s.gif' % (TAG, CLS, n))
-fr = [compass(a, i, w, h, s, (122, 138, 92)) for i in range(4)]; fr[0].save(out('walk'), save_all=True, append_images=fr[1:], duration=180, loop=0)
+fr = [compass(a, i, w, h, s, (122, 138, 92)) for i in range(4)]; gif(fr, out('calm' if CALM else 'walk'), 180)
+if CALM: sys.exit()
 fr = [compass(r, i, W, H, S, (11, 10, 15)) for i in range(N)]
-for nm, ms in (('attack', 33), ('attack-slow', 110)): fr[0].save(out(nm), save_all=True, append_images=fr[1:], duration=ms, loop=0)
+for nm, ms in (('attack', 33), ('attack-slow', 110)): gif(fr, out(nm), ms)
