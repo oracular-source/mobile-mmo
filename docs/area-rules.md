@@ -715,5 +715,5 @@ One 16x16 picture **per item**, drawn from how that item looks on the character 
 
 ## Geography across borders (owner, Dec 14, GEO1)
 - Before laying out a new zone, sketch it as one piece of land: where roads, water and forest types run across every border. Both sides of a border match (trees, ground, water, road row).
-- Water needs a believable path but not a full source: it may come from or run off out of bounds (a lake, a stream off the edge) and be built around later. Don't overthink it.
+- Water needs a believable path: give it real thought, but it may come from or run off out of bounds (a lake, a stream off the edge) and be built around later.
 - Zone 1's story (take B): the Marsh is a spring-fed bog, the creek runs east out of the zone, the Marsh seeps into the Sunken Graveyard's flooded corner, Wolfwood is dry (the blight).
