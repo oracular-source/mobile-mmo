@@ -13864,7 +13864,8 @@
   "note": "Gem cutter and his lamp a step up, the lamp now over the stall's corner. The wizard stands by his door and the orb sits right against his tower, so it reads as his.",
   "ask": [
    "Spots right now?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.499",
@@ -13976,5 +13977,45 @@
   "ask": [
    "Walk round Zone 1: anything you can walk over that you shouldn't, or that stops you too early? Mark it on Code pixel notes or just tell me where."
   ]
+ },
+ {
+  "version": "v0.508",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Draft: bank",
+  "file": "v0.508-tb1-bank-lineup.png",
+  "title": "Bank redraw: today, A, B, C (close-up, in the game)",
+  "note": "Left to right: today's bank, A Temple front, B Merchant guild hall, C Counting house with a vault tower. All drawn in the real game at the same 5x3 footprint, so nothing else in town moves.",
+  "ask": [
+   "Which bank: A, B or C (or mix parts, e.g. B's copper roof on A)?",
+   "Anything on your pick you'd change before it goes in the game?"
+  ]
+ },
+ {
+  "version": "v0.508",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Draft: bank",
+  "file": "v0.508-tb1-bank-a.png",
+  "title": "Take A: Temple front",
+  "note": "Three wide steps, four white columns, a peaked front with a big gold coin, bronze doors with gold studs, barred lit windows, slate roof with a gold ridge."
+ },
+ {
+  "version": "v0.508",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Draft: bank",
+  "file": "v0.508-tb1-bank-b.png",
+  "title": "Take B: Merchant guild hall",
+  "note": "Pale dressed stone, a grand arched door up two steps, barred arched windows, lanterns under burgundy coin banners, green copper roof with a coin dormer and gold finials."
+ },
+ {
+  "version": "v0.508",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Draft: bank",
+  "file": "v0.508-tb1-bank-c.png",
+  "title": "Take C: Counting house with a vault tower",
+  "note": "Heavy stone front, a round vault door in a deep arch, small barred windows, a tower with a gold dome and coin weathervane, a coin sign on an iron bracket."
  }
 ]
