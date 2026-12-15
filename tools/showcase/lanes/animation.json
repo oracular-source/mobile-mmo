@@ -3,6 +3,27 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.509",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.509-p8a5-warrior-both-walk8.gif",
+   "title": "Armed Warrior round 5: right-handed",
+   "note": "Your call: right-handed. Rounds 1-4 copied the walking pictures, which were flipped in v0.330 so they'd face the right way, and that made him left-handed while walking. Now: from the front the sword is on the left of the picture and the shield on the right; facing west the shield is over his near hand and the sword in his far hand (your note); from behind the shield's rim shows on his shield side. Light still comes from the top-left. Round 4's fixes kept.",
+   "ask": [
+    "Does he read right-handed all the way round now?"
+   ]
+  },
+  {
+   "version": "v0.509",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.509-p8a5-warrior-turntable.gif",
+   "title": "Round 5 turning in place",
+   "note": "Standing, one view at a time round the clock."
+  },
+  {
    "version": "v0.501",
    "date": "2026-12-14",
    "tag": "Character: 8-direction pilot",
@@ -12,7 +33,8 @@
    "note": "From your marks on the Art 1 pixel notes page: the shield always covers his hand (no hand pixel showing through it), hangs lower with the hand in its middle, from behind its rim runs straight down beside his hand (not up by his head), facing east it sits over his near hand, facing west it's behind him (sword and shield no longer on the same side).",
    "ask": [
     "Better? Anything left to mark on the Art 1 pixel notes page (it now shows round 4)?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.501",
@@ -21,7 +43,8 @@
    "lane": "animation",
    "file": "v0.501-p8a4-warrior-turntable.gif",
    "title": "Round 4 turning in place",
-   "note": "Standing, one view at a time round the clock."
+   "note": "Standing, one view at a time round the clock.",
+   "answered": true
   },
   {
    "version": "v0.498",
@@ -261,43 +284,6 @@
    "tag": "Character: 8-direction pilot (draft)",
    "lane": "animation",
    "note": "Order: south, south-east, east, north-east, north, north-west, west, south-west. Guide lines at the band, chin, belt and feet.",
-   "answered": true
-  },
-  {
-   "file": "v0.461-p8-warrior-turntable.gif",
-   "title": "Warrior pilot: turning through all 8 directions",
-   "version": "v0.462",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot (draft)",
-   "lane": "animation",
-   "note": "Pilot for the 14 classes. Today the Warrior has one drawing (front three-quarter, face showing), mirrored for left/right. New: straight front, side profile, back three-quarter and straight back, all built on one model sheet (same head, band, belt and feet rows). The 3 left-facing views are mirrors. Shield arm stays the same arm: in front of you in front views, facing you in profile, from behind (dark wood, strap) in back views. No weapon drawn yet.",
-   "ask": [
-    "Does each direction read as the same Warrior, turned?",
-    "Back views: is the headband knot / ear on the back three-quarter OK, or plain hair?"
-   ],
-   "answered": true
-  },
-  {
-   "file": "v0.461-p8-warrior-walk8.gif",
-   "title": "Warrior pilot: walking in all 8 directions",
-   "version": "v0.462",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot (draft)",
-   "lane": "animation",
-   "note": "Order: north, north-east, east, south-east (today), south, south-west, west, north-west. Front/back walks are today's foot lift; the side profile gets a real stride.",
-   "ask": [
-    "Mirroring the left side means the shield swaps arms when he turns around (same as today's walk). OK, or draw the 3 left views too (8 drawings, no swap)?"
-   ],
-   "answered": true
-  },
-  {
-   "file": "v0.461-p8-warrior-modelsheet.png",
-   "title": "Warrior pilot: model sheet",
-   "version": "v0.462",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot (draft)",
-   "lane": "animation",
-   "note": "The 5 drawn views at one scale with guide lines at the band, chin, belt and feet. Every class gets one of these before its views are drawn.",
    "answered": true
   }
  ]

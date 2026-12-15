@@ -27,7 +27,13 @@ shows through it: no dark grip pixel inside the shield); it hangs lower so the h
 lower than round 3; edges and rims 3 lower, straight down beside the hand, not up by the head); facing east it sits over
 the near hand (not out ahead of it); facing west sword and shield were on the same side: the shield is behind him now,
 one line of rim at his back.
-Run: python3 tools/player_dirs_armed.py [1|2|3|4] -> docs/media/clips/v0.495-p8a-*.gif (round 1), v0.497-p8a2-*.gif (round 2)"""
+ROUND 5 (owner, Dec 14 19:11-19:12: right-handed): rounds 1-4 copied the walking pictures, which v0.330 mirrored
+(WALK_FLIP) so they'd face the right way, making every class left-handed while walking (attack poses weren't mirrored,
+so the weapon jumped hands when a swing started; card W2). Owner picked right-handed. Round 5 is round 4 mirrored as a
+whole set (each view from its mirror view: east from west, south-east from south-west, ...), then re-lit so the light
+still comes from the top-left (lit H and dark d swap after the flip). Right-handed: from the front the sword is on the
+viewer's left and the shield on the right; facing west the shield is in his near hand, the sword in the far one.
+Run: python3 tools/player_dirs_armed.py [1|2|3|4|5] -> docs/media/clips/v0.495-p8a-*.gif (round 1), v0.497-p8a2-*.gif (round 2)"""
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
@@ -135,6 +141,15 @@ def views(w):
     if ROUND >= 4:
         SHIELD['e'] = (FACE, (7, 10), 'front')            # over the near hand
         SHIELD['w'] = (RIM, (11, 10), 'back')             # behind him, one line of rim at his back
+    if ROUND >= 5:                                        # right-handed: the whole set mirrored, re-lit
+        MIR = {'n': 'n', 's': 's', 'e': 'w', 'w': 'e', 'ne': 'nw', 'nw': 'ne', 'se': 'sw', 'sw': 'se'}
+        W = len(V['s']['s'][0])
+        relit = lambda rows: [''.join({'H': 'd', 'd': 'H'}.get(c, c) for c in r[::-1]) for r in rows]
+        V = {d: {f: relit(g) for f, g in V[MIR[d]].items()} for d in V}
+        GRIP = {d: ((W - 1 - GRIP[MIR[d]][0][0], GRIP[MIR[d]][0][1]), GRIP[MIR[d]][1]) for d in GRIP}
+        SHIELD = {d: (None if not SHIELD[MIR[d]] else
+                      ([r[::-1] for r in SHIELD[MIR[d]][0]], (W - 1 - SHIELD[MIR[d]][1][0], SHIELD[MIR[d]][1][1]),
+                       SHIELD[MIR[d]][2])) for d in SHIELD}
     return V, GRIP, SHIELD
 
 
@@ -150,7 +165,7 @@ def compose(rows, pal, view, GRIP, SHIELD, wpn, shd):
         (gx, gy), lay = GRIP[view]; items.append((srows, spal, (gx, gy), lay == 'front', 0))
     if shd and SHIELD[view]:
         g, a, lay = SHIELD[view]
-        oy = -1 if ROUND < 4 else (1 if g in (FACE, BACK_FULL, BACK_SMALL) else 2)
+        oy = -1 if ROUND < 4 else (1 if len(g[0]) >= 4 else 2)   # full shapes hang 1 lower, edges/rims 2
         items.append((g, SH_PAL, a, lay == 'front', oy))
     for it, ip, a, fr, oy in sorted(items, key=lambda t: t[3]):     # behind-layer items first
         cur = stack(cur, it, ip, a, fr, oy, hole=(ip is not SH_PAL or ROUND < 4))
@@ -186,8 +201,8 @@ def stack(cur, item, ipal, anchor, front, oy, pad=6, hole=True):
 def hexc(c): return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 
 
-ROUND = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 4
-TAG = {1: 'v0.495-p8a-', 2: 'v0.497-p8a2-', 3: 'v0.498-p8a3-', 4: 'v0.501-p8a4-'}
+ROUND = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 5
+TAG = {1: 'v0.495-p8a-', 2: 'v0.497-p8a2-', 3: 'v0.498-p8a3-', 4: 'v0.501-p8a4-', 5: 'v0.509-p8a5-'}
 ORDER = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw']
 
 
