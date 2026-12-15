@@ -18,27 +18,38 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-app
 main{max-width:720px;margin:0 auto;padding:16px}
 h1{font-size:32px;line-height:1.05;margin:8px 0 4px}
 .sub{color:var(--mute);margin:0 0 14px;font-size:15px}
-select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
-select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);min-height:44px}
+textarea,button{font:inherit;font-size:16px;color:var(--ink)}
 .stage{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;justify-content:center}
 canvas{touch-action:manipulation;image-rendering:pixelated;max-width:100%}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
 button.go{background:var(--acc);border-color:var(--acc);color:#fff}
-button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 textarea{width:100%;min-height:72px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);margin:8px 0}
 .info{color:var(--mute);font-size:14px}
 #msg{font-size:14px;min-height:20px}
+details{margin:6px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 10px}
+summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.sub2{color:var(--mute);font-size:13px;margin:6px 0 2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;padding:4px 0 8px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 4px;min-height:auto;border-radius:8px;border:2px solid transparent;background:var(--bg);font-size:12px;line-height:1.2;color:var(--mute)}
+.tile canvas{display:block}
+.tile.on{border-color:var(--acc);color:var(--ink)}
+.tile .dot{color:var(--acc);font-weight:700}
+#editor{scroll-margin-top:8px;margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.head{justify-content:space-between}#curname{font-weight:600}
 </style>
 <main>
   <h1>Pixel notes</h1>
-  <p class="sub">Pick a picture, tap the pixels you mean (they turn red), say what's wrong, save. Claude reads your saved notes straight from here.</p>
-  <label class="info" for="pic">Picture</label>
-  <select id="pic"></select>
+  <p class="sub">Tap a picture, tap the pixels you mean (they turn red), say what's wrong, save. Claude reads your saved notes straight from here.</p>
+  <div id="tiles"></div>
+  <div id="editor">
+  <div class="row head"><span id="curname"></span><button id="back">All pictures</button></div>
   <div class="stage"><canvas id="cv"></canvas></div>
   <div class="row"><span class="info" id="count">No pixels marked</span><button id="clear">Clear marks</button><button id="zoom">Bigger</button></div>
   <textarea id="note" placeholder="What's off here? e.g. these pixels stick out past his shoulder"></textarea>
   <div class="row"><button class="go" id="save">Save note</button><span id="msg"></span></div>
+  </div>
 </main>
 
 <style>
@@ -57,7 +68,7 @@ h2{font-size:22px;margin:18px 0 8px}
 {
 const $=id=>document.getElementById(id);
 let PICS=[],cur=null,marks=new Set(),scale=0,big=false,db=null;
-const sel=$('pic'),cv=$('cv'),cx=cv.getContext('2d');
+const cv=$('cv'),cx=cv.getContext('2d');
 
 function fit(p){const w=p.rows[0].length,h=p.rows.length,avail=Math.min(680,document.documentElement.clientWidth-56);
   return Math.max(6,Math.floor((big?avail*1.6:avail)/w),Math.min(28,Math.floor(420/h)))}
@@ -74,15 +85,37 @@ cv.addEventListener('click',e=>{if(!cur)return;const r=cv.getBoundingClientRect(
   if(x<0||y<0||y>=cur.rows.length||x>=cur.rows[0].length)return;marks.has(key)?marks.delete(key):marks.add(key);redraw()});
 $('clear').onclick=()=>{marks.clear();redraw()};
 $('zoom').onclick=()=>{big=!big;$('zoom').textContent=big?'Smaller':'Bigger';redraw()};
-sel.onchange=()=>{cur=PICS.find(p=>p.id===sel.value);marks.clear();redraw();try{localStorage.setItem('pn-pic',sel.value)}catch(e){}};
+function pick(id,jump){cur=PICS.find(p=>p.id===id);marks.clear();redraw();$('curname').textContent=label(id);
+  document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('on',t.dataset.id===id));
+  try{localStorage.setItem('pn-pic',id)}catch(e){}if(jump)$('editor').scrollIntoView({behavior:'smooth'})}
+$('back').onclick=()=>{const t=document.querySelector('.tile.on');(t||$('tiles')).scrollIntoView({behavior:'smooth',block:'center'})};
 window.addEventListener('resize',redraw);
 
-function label(id){const[k,who,dir,fr]=id.split('/');const D={n:'north (up)',ne:'north-east',e:'east (right)',se:'south-east',s:'south (down)',sw:'south-west',w:'west (left)',nw:'north-west',today:'today'};
-  return who+' · '+(D[dir]||dir)+' · '+fr}
-fetch('pictures.json').then(r=>r.json()).then(list=>{PICS=list;const groups={};list.forEach(p=>(groups[p.group]=groups[p.group]||[]).push(p));
-  Object.keys(groups).forEach(gn=>{const og=document.createElement('optgroup');og.label=gn;groups[gn].forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=label(p.id);og.appendChild(o)});sel.appendChild(og)});
+const DN={n:'N',ne:'NE',e:'E',se:'SE',s:'S',sw:'SW',w:'W',nw:'NW'},DL={n:'north (up)',ne:'north-east',e:'east (right)',se:'south-east',s:'south (down)',sw:'south-west',w:'west (left)',nw:'north-west',today:'today'},
+  ORD=['n','ne','e','se','s','sw','w','nw'],FR={stand:'standing',step1:'step 1',step2:'step 2'},
+  MN={wolf:'Blight wolf',oldscar:'Old Scar',greyfang:'Greyfang',boar:'Thornback boar',rat:'Grave rat',trat:'Tunnel rat',crat:'Crypt rat',brat:'Big tunnel rat',palerat:'Pale Rat',gnaw:'Old Gnawbone',beetle:'Mire beetle',ironshell:'Ironshell'};
+const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
+function who(id){const[k,w]=id.split('/');return k==='monster'?(MN[w]||w):cap(w)}
+function label(id){const[k,w,dir,fr]=id.split('/');return who(id)+' · '+(DL[dir]||dir)+' · '+(FR[fr]||fr)}
+// Tiles (owner, Dec 14 17:39: "just show me what they all look like ... let me choose the frame"): every picture as a
+// small tile, grouped; tap one to mark it.
+function tile(p,txt){const b=document.createElement('button');b.className='tile';b.dataset.id=p.id;b.title=label(p.id);
+  const c=document.createElement('canvas');drawPic(c,p,Math.max(2,Math.floor(56/Math.max(p.rows[0].length,p.rows.length))),[]);
+  const t=document.createElement('span');t.textContent=txt;b.append(c,t);b.onclick=()=>pick(p.id,true);return b}
+function section(title,open,parts){const d=document.createElement('details');if(open)d.open=true;const s=document.createElement('summary');s.textContent=title;d.appendChild(s);
+  parts.forEach(([sub,items])=>{if(sub){const h=document.createElement('div');h.className='sub2';h.textContent=sub;d.appendChild(h)}
+    const g=document.createElement('div');g.className='grid';items.forEach(([p,t])=>g.appendChild(tile(p,t)));d.appendChild(g)});$('tiles').appendChild(d)}
+function buildTiles(list){const by={};list.forEach(p=>{const[k,w]=p.id.split('/');(by[k+'/'+w]=by[k+'/'+w]||[]).push(p)});
+  const dirSort=(a,b)=>ORD.indexOf(a.id.split('/')[2])-ORD.indexOf(b.id.split('/')[2]);
+  Object.keys(by).filter(k=>k.startsWith('player/')).forEach((k,i)=>{const ps=by[k].filter(p=>p.id.split('/')[2]!=='today');if(!ps.length)return;
+    section(cap(k.split('/')[1])+' in 8 directions',i===0,['stand','step1','step2'].map(f=>[cap(FR[f]),ps.filter(p=>p.id.endsWith('/'+f)).sort(dirSort).map(p=>[p,DN[p.id.split('/')[2]]])]))});
+  const today=list.filter(p=>p.id.split('/')[2]==='today');
+  if(today.length)section('Every class today',false,[[null,today.map(p=>[p,cap(p.id.split('/')[1])])]]);
+  const mons=Object.keys(by).filter(k=>k.startsWith('monster/'));
+  if(mons.length)section('Monsters',false,mons.map(k=>[MN[k.split('/')[1]]||k,by[k].sort(dirSort).map(p=>[p,DN[p.id.split('/')[2]]||p.id.split('/')[2]])]))}
+fetch('pictures.json').then(r=>r.json()).then(list=>{PICS=list;buildTiles(list);
   let last=null;try{last=localStorage.getItem('pn-pic')}catch(e){}
-  sel.value=list.some(p=>p.id===last)?last:list[0].id;sel.onchange();renderList(lastDocs)});
+  pick(list.some(p=>p.id===last)?last:list[0].id,false);renderList(lastDocs)});
 
 // Saving: notes go to the artifact's database (collection "marks"), where Claude reads them.
 let lastDocs=null;
