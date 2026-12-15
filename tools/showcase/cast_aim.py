@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); CLS, WID, OH, AB, TAG = sys.argv[1:6]; WID, OH = WID.strip('-'), OH.strip('-')
 DRAFT = sys.argv[6] if len(sys.argv) > 6 else None; W, H, S = 130, 120, 4
 JS = """([wid,oh,ab,W,H,S])=>{const G=__game,P=G.player;simState.busy=true;inv.equip={};if(wid)inv.equip.weapon=wid;if(oh)inv.equip.offhand=oh;const cv=document.getElementById('cv')||document.querySelector('canvas');
- mobs.length=0;parts.length=0;floats.length=0;P.x=372;P.y=330;P.tx=null;P.pose=null;P.cds={};P.gcd=0;P.dead=0;P.p8v='e';P._p8x=null;P.mana=999;
+ mobs.length=0;parts.length=0;floats.length=0;P.x=312;P.y=146;P.tx=null;P.pose=null;P.cds={};P.gcd=0;P.dead=0;P.p8v='e';P._p8x=null;P.mana=999;
  const m=G.arenaMob('cskel',7,0,0);m.maxhp=m.hp=99999;m.state='chase';m.threat={p:999,pet:0};P.target=m;let an=0;const out=[],seen=[],place=()=>{const ox=m.x;m.x=m.hx=P.x+Math.cos(an)*44;m.y=m.hy=P.y+Math.sin(an)*36;m.dir=m.x>P.x?-1:1};place();
  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
  const N=Math.round(30*9);for(let i=0;i<N;i++){an=i/N*Math.PI*2;place();m.atk=99;P.hp=maxHP(P.lvl);P.mp=999;if(!P.cast&&P.gcd<0.05){P.gcd=0}if(!P.cast&&P.gcd<=0){P.cds={};cast(ABI[ab],true)}

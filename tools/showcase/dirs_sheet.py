@@ -9,7 +9,7 @@ WID, OH = WID.strip('-'), OH.strip('-'); D = open(sys.argv[5] if len(sys.argv) >
 JS = """([cls,wid,oh])=>{const V=['n','ne','e','se','s','sw','w','nw'],CW=46,CH=46,E=(w,o)=>({id:'x',cls:cls,w:w,oh:o,ch:'',hd:'',lg:'',x:0,y:0,dir:1,walk:0,fightT:time});
  const G=p8Gear(E(wid,oh)),rows=[v=>p8Img(v,E('','')),v=>p8Img(v,E(wid,oh)),v=>p8Img(v,E(wid,oh)).steps[0]],nm=['bare','equipped','step'];
  const add=(n,W,g)=>{if(W)W.T.forEach((t,k)=>{nm.push(n+k);rows.push(v=>p8Swing(g,W,v,k,W.v[v].b[k].l||0).im)})};
- if(wid)add('main',G.A&&G.A.sw,G);const CX=G.A&&(!wid&&G.A.cxe||G.A.cx);if(CX)CX.v.n.b.forEach((b,k)=>{if([0,2,3,5].includes(k)){nm.push('cast'+k);rows.push(v=>p8Swing(G,CX,v,k,0).im)}});const g2=p8Gear(E(cls==='monk'?'':wid,oh));for(const k in (G.A&&G.A.mv)||{})add(k,G.A.mv[k],/^p\\d|main/.test(k)?p8Gear(E('',oh)):g2);
+ if(wid)add('main',G.A&&G.A.sw,G);const CX=G.A&&(!wid&&G.A.cxe||G.A.cx);if(CX)CX.v.n.b.forEach((b,k)=>{if([0,2,3,5].includes(k)){nm.push('cast'+k);rows.push(v=>p8Swing(G,CX,v,k,0).im)}});const g2=p8Gear(E(cls==='monk'?'':wid,oh));for(const k in (G.A&&G.A.sk)||{})add(k,G.A.sk[k],G);for(const k in (G.A&&G.A.mv)||{})add(k,G.A.mv[k],/^p\\d|main/.test(k)?p8Gear(E('',oh)):g2);
  if(G.D&&PLAYER_DIRS[cls].L){const L=E(wid,oh);L.fightT=null;nm.push('calm','calmstep');rows.push(v=>p8Img(v,L),v=>p8Img(v,L).steps[0])}
  const c=document.createElement('canvas');c.width=CW*8;c.height=CH*rows.length;const g=c.getContext('2d');g.fillStyle='#7a8a5c';g.fillRect(0,0,c.width,c.height);
  rows.forEach((f,r)=>V.forEach((v,i)=>{const im=f(v);if(!im){nm[r]+=' MISSING '+v;return}const x=i*CW+(CW>>1),y=r*CH+34;g.fillStyle='#5c6a44';g.fillRect(x-4,y-1,9,1);g.drawImage(im.c,x-(im.w>>1),y-im.h+(im.by||0)+1)}));

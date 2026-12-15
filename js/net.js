@@ -274,14 +274,15 @@ function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys)p.fightT=time; // a
     if(phys)k=punchPose(p,k,main,p.cls,p.oh,P,!!d.sh); // bare hands: the same punch cycle and uppercut as yours (js/anim.js), counted per player
     if(d.mm&&P[d.mm]){k=d.mm;if(k==='fd')p.fdRise=!!d.fr}} // a Monk's own move (js/anim.js monkMove)
   if(k==='cast'&&P.cx)p.pose=castHoldPose(null,!!d.ins,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0); // their cast hold (js/anim.js)
-  else if(k)p.pose={k:k,t0:time};
+  else if(k)p.pose={k:k,t0:time,ab:phys&&d.id||''}; // ab: their skill's own 8-direction move
   const tx=+d.tx,ty=+d.ty,hasT=isFinite(tx)&&isFinite(ty)&&d.tx!=null;
   if(hasT&&(k!=='cast'||Math.abs(tx-p.x)>CAST_SLACK)){p.dir=tx<p.x?-1:1;if(p.pose)p.pose.at=[tx,ty]} // face what they hit (at: the 8-direction swing turns toward it, js/render.js p8Pose)
   if(main&&phys){if(WEAPON_GLOW&&d.au&&p.cls!=='bard'){const cw=CLASS_WEAPON[p.cls];p.aura={t0:time,col:cw&&cw[1]||'#ffd27a'}}return} // basic attack: pose and aura only, no words
   if(d.bm&&hasT){ // a spell flies as a bolt from their staff head to the monster nearest where it was aimed (js/anim.js spellBolt)
     const near=!phys&&!d.ml?mobs.filter(m=>!m.dead&&Math.abs(m.x-tx)<12&&Math.abs(m.y-ty)<12).sort((a,b)=>Math.hypot(a.x-tx,a.y-ty)-Math.hypot(b.x-tx,b.y-ty))[0]:null;
     if(!phys&&!d.ml&&(boltNew=spellBolt(p,near||{x:tx,y:ty},d.bm,d.gt!=null?+d.gt||0:1)))burst(tx,ty-6,d.bm,6);else{beams.push({x1:p.x,y1:p.y-8,x2:tx,y2:ty-6,t:0,col:d.bm});burst(tx,ty-6,d.bm,6)}boltHold()}
-  if(d.ml&&d.cr){fxo.push({k:'parc',x:p.x,y:p.y-7,dir:p.dir,r:Math.min(13,d.cr*0.6),t:0,life:0.2})}
+  if(phys&&p8Own(p.cls,d.id)){} // a skill with its own drawing: no stock arc or thrust
+  else if(d.ml&&d.cr){fxo.push({k:'parc',x:p.x,y:p.y-7,dir:p.dir,r:Math.min(13,d.cr*0.6),t:0,life:0.2})}
   else if(d.ml&&hasT){const dx=tx-p.x,dy=ty-p.y,q=Math.hypot(dx,dy)||1;fxo.push({k:'pthrust',x:p.x+dx/q*6,y:p.y-8+dy/q*2,ux:dx/q,uy:dy/q,t:0,life:0.16})} // no hit sparks (owner, Nov 28)
   if(!phys&&k==='cast'&&d.ins&&!P.cx)p.flash={t0:time,col:d.col||'#cfc8b2'}; // robe casters glow through their cast hold instead (render.js)
   if(!d.ml&&!d.bm)burst(p.x,p.y-10,d.col||'#cfc8b2',6,true);

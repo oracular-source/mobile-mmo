@@ -402,7 +402,7 @@ function animPlayer(a,t){if(logMute||!a)return;
   const face=a.tgt&&t&&!t.dead&&Math.abs(t.x-player.x)>(k==='cast'?CAST_SLACK:0)?(t.x>player.x?1:-1):0;
   if(k==='cast'&&!a.melee&&castPose(a,P)){if(player.pose){player.pose.face=face;if(a.tgt&&t&&t!==player)player.pose.at=[t.x,t.y]}return} // cast hold: raise, hold, release by spell type (looks only)
   player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:poseT(CLS,k)};
-  player.pose.face=face;
+  player.pose.face=face;if(phys)player.pose.ab=a.id; // ab: which skill, for classes whose skills each have their own 8-direction move (js/render.js p8Pose)
   if(phys){const nt=atkT(CLS,k);if(nt)player.pose.T=nt} // ?atkt draft: the new attack timing (above)
   if(mm){if(a.dash&&t)player.pose.from={x:player.x,y:player.y}; // a leap: where he jumps from (the dash moves him right after this)
     if(mm==='fd')player.fdRise=!!a.standStun} // Perfect Split springs up into the palm
@@ -413,6 +413,7 @@ function animPlayer(a,t){if(logMute||!a)return;
     if(k==='pdblb')player.swing.wk2='fist';else if(k==='dbl')player.swing.wk2=offLook(CLS,inv.equip.offhand)?'dagger':'fist'} // the down stab is the near hand: its off-hand dagger nicks, an empty fist puffs (Art v0.238)
   if(k==='cast'&&!(a.cast>0)&&!a.melee)player.flash={a:a,t0:time}; // instant spell: a short glow at the staff tip, sized by its mana
   if(main||!a.melee||bareHanded())return; // plain main attack; spells keep their own looks; bare-handed punches stay plain (owner, Nov 28)
+  if(p8Own(CLS,a.id))return; // it has its own drawing: no stock arc or thrust on top
   // Ability flair, small for now.
   if(a.kind==='cleave'){fxo.push({k:'parc',x:player.x,y:player.y-7,dir:player.dir,r:Math.min(13,(a.radius||16)*0.6),t:0,life:0.2});return}
   if(t&&!t.dead){const dx=t.x-player.x,dy=t.y-player.y,d=Math.hypot(dx,dy)||1;

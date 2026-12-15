@@ -492,6 +492,7 @@ function p8Cast(e,moving){const o=e||player,c=o.cast,q=o.pose,G=(c||(q&&q.fi))&&
   const f=Math.floor((o.walk||0)*6)%4,leg=moving?(f===1?1:f===3?2:0):0,lk=G.lk,
     k='p8c|'+G.cls+'|'+v+i+leg+'|'+lk.chest+lk.head+lk.legs+'|'+G.wid+'|'+G.ol,P=IMG[k]||(IMG[k]=p8Swing(G,W,v,i,leg));
   return{p8:1,im:P.im,ax:P.ax,blade:P.blade,beat:i,tip:o.dir<0?P.headL:P.head,head:o.dir<0?P.headL:P.head}}
+function p8Own(cls,id){const D=P8_ON&&typeof PLAYER_DIRS!=='undefined'&&PLAYER_DIRS[cls];return !!(D&&D.arm.sk&&D.arm.sk[id])}
 function p8Pose(e,moving){const o=e||player,q=o.pose;if(typeof PLAYER_DIRS==='undefined'||!P8_ON||o.sit)return null;
   const cp=p8Cast(e,moving);if(cp)return cp;if(!o.cast)o._p8cx=0;
   const sh=!o.cast&&p8Sheath(o,e,moving);if(sh)return sh;if(!q||o.cast)return null;
@@ -558,7 +559,8 @@ function p8Swing(G,W,view,beat,leg){
   // hit shows. The weapon and what the other hand strikes with; bare-handed, the arms.
   // A weapon held behind him shows only its striking end there, or its back end would cross his face (Dec 15).
   if(!b.f&&fist&&b.d!=null){const r=b.d*Math.PI/180;[...sword.keys()].forEach(k=>{if(((k>>8)-64-fist[0])*Math.sin(r)-((k&255)-64-fist[1])*Math.cos(r)<0)sword.delete(k)})}
-  const B=new Map();if(sword.size)p8Lay(B,sword,true);if(two&&b.f2)p8Lay(B,two,true);if(!sword.size&&!two){if(arm&&b.f)p8Lay(B,arm,true);if(arm2&&b.f2)p8Lay(B,arm2,true)}
+  const B=new Map();if(b.o&&b.o[3]&&sh){sword.clear();p8Lay(B,sh,true)} // a bash: the shield is what lands
+  if(sword.size)p8Lay(B,sword,true);if(two&&b.f2)p8Lay(B,two,true);if(!sword.size&&!two&&!b.o){if(arm&&b.f)p8Lay(B,arm,true);if(arm2&&b.f2)p8Lay(B,arm2,true)}
   trail.forEach((c,k)=>{if(!B.has(k))B.set(k,c)});
   const pad=14,pic=M=>{const o=[],cp={},ch={};let n=0;for(let y=-14;y<=26;y++){let r='';for(let x=-pad;x<15+pad;x++){const c=M.get(key(x,y));
       if(!c){r+='.';continue}if(!ch[c]){ch[c]=String.fromCharCode(0x100+n++);cp[ch[c]]=c}r+=ch[c]}o.push(r)}
