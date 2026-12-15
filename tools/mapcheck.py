@@ -101,11 +101,12 @@ def check(m, tiles, objs):
     # critters (v0.49): known kinds, on the map; frogs on open ground by water, moths near a light
     for c in critters:
         cx, cy = int(c['x']), int(c['y'])
-        if c['kind'] not in ('crow', 'frog', 'moth', 'owl', 'bat', 'firefly', 'rabbit', 'deer', 'eyes', 'cavefish', 'horse', 'dog', 'fishjump'): E.append(f"unknown critter {c['kind']}"); continue
+        if c['kind'] not in ('crow', 'frog', 'moth', 'owl', 'bat', 'firefly', 'rabbit', 'deer', 'eyes', 'cavefish', 'horse', 'dog', 'fishjump', 'bubbles'): E.append(f"unknown critter {c['kind']}"); continue
         if not (0 <= cx < Wd and 0 <= cy < H): E.append(f"critter {c['kind']} at {c['x']},{c['y']} is off the map"); continue
         if c['kind'] == 'frog':
             if not tiles[g[cy][cx]]['walk']: E.append(f"frog at {c['x']},{c['y']} sits in scenery or water")
             if not any(0 <= cy+dy < H and 0 <= cx+dx < Wd and g[cy+dy][cx+dx] == '~' for dy in range(-2, 3) for dx in range(-2, 3)): W.append(f"frog at {c['x']},{c['y']} has no water near it")
+        if c['kind'] == 'bubbles' and g[cy][cx] != '~': E.append(f"bubbles at {c['x']},{c['y']} isn't on a water tile")
         if c['kind'] == 'fishjump' and g[cy][cx] != '~': E.append(f"fishjump at {c['x']},{c['y']} isn't on a water tile")
         if c['kind'] == 'moth' and not any(o.get('light', 0) and abs(o['x'] + o['w']/2 - c['x']) < 3 and abs(o['y'] - c['y']) < 3 for o in placed): W.append(f"moth at {c['x']},{c['y']} has no light near it")
     # cobwebs hang in corners (love pass v0.103, owner: a web on a flat wall reads wrong): two walls must meet at its tile

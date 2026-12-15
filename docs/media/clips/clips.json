@@ -13080,7 +13080,7 @@
   "ask": [
    "Lead-in right (length, depth)?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "file": "v0.465-p8r2-warrior-turntable.gif",
@@ -13265,5 +13265,33 @@
   "tag": "Character: 8-direction pilot (draft)",
   "lane": "animation",
   "note": "Order: south, south-east, east, north-east, north, north-west, west, south-west."
+ },
+ {
+  "file": "v0.474-snd-marsh-solo.mp4",
+  "title": "Marsh bubbles: just the pops",
+  "version": "v0.474",
+  "date": "2026-12-14",
+  "tag": "Sound: marsh",
+  "lane": "sound",
+  "note": "In the game. Marsh gas bubbles swell on the pond and pop with one soft little pop, about one every 2 seconds, sometimes two close together. Only the pops play; you hear the ones within about 5 tiles.",
+  "ask": [
+   "Pop sound right (soft enough, not bubbly)?",
+   "How often: about right, more, or fewer?",
+   "Can you see the bubbles, or should they be bigger?"
+  ],
+  "answered": null
+ },
+ {
+  "file": "v0.474-snd-marsh.mp4",
+  "title": "The Marsh pond, everything together",
+  "version": "v0.474",
+  "date": "2026-12-14",
+  "tag": "Sound: marsh",
+  "lane": "sound",
+  "note": "In the game. The pond as you'd hear it on its bank: ten frogs round the banks croaking (was four), the bubbles, a fish jumping, birds. The creek's babble is gone everywhere; running water gets its own pass next.",
+  "ask": [
+   "Homey like the old glade now?"
+  ],
+  "answered": null
  }
 ]

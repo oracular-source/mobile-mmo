@@ -859,7 +859,7 @@ function openChest(A,ch){
 // come close), moth (n of them circling a light), owl (sits on a branch, blinks, turns its head to watch you), bat
 // (flutters round a belfry), firefly (drifts and blinks over a marsh, v0.59), rabbit (nibbles in a meadow, bolts
 // for the trees when you come close, v0.59), dog (Town 1: lies by the forge, lifts its head and barks when you come close),
-// fishjump (Dec 13: a fish leaps out of a pond now and then). Ripples on open water and smoke from a shack's chimney come with any area that has them.
+// fishjump (Dec 13: a fish leaps out of a pond now and then), bubbles (Dec 14: marsh gas rising and popping in a pond). Ripples on open water and smoke from a shack's chimney come with any area that has them.
 // Looks only: these use Math.random, never rng(), so they can't shift any game roll or sim result.
 const vr=(a,b)=>a+Math.random()*(b-a);
 function areaCritters(A){
@@ -868,7 +868,7 @@ function areaCritters(A){
   (A.critDefs||[]).forEach(d=>{for(let i=0;i<d.n;i++){const c={kind:d.kind,tied:d.tied,hx:d.x,hy:d.y,x:d.x,y:d.y,ph:Math.random()*6.28,dir:Math.random()<0.5?1:-1,t:0,st:'sit',pk:vr(1,4),hop:vr(1,5),blink:vr(2,6),look:0};
     if(d.kind==='moth'){c.r=vr(5,9)+i*2;c.sp=vr(0.8,1.6)}if(d.kind==='bat'){c.r=vr(13,19)+i*4;c.sp=vr(0.9,1.4)}if(d.kind==='firefly'){c.r=vr(10,26);c.sp=vr(0.15,0.35);c.hx+=vr(-12,12);c.hy+=vr(-8,8)} // bats swing out past the tower's sides so they show against the sky and walls
     // a crow standing where you could walk is on the ground; anywhere else it's perched up on something
-    if(d.kind==='crow')c.ground=!d.high;
+    if(d.kind==='crow')c.ground=!d.high;if(d.kind==='bubbles')c.bub=[];
     A.crit.push(c)}});
   // Open water for ripples: water tiles with water all round them, so rings never cross the shore.
   // Dec 14 (owner): Dungeon 1's flood ('z') gets the same drops from the roof as the Rat Tunnel's pools, so its drips have a source.
@@ -985,6 +985,18 @@ function updateAreaCritters(A,dt){
         if(c.barks>0){c.gap-=dt;if(c.gap<=0){c.barks--;c.bark=0.16;c.gap=0.38;if(typeof ambCritter==='function')ambCritter('dog_bark',c.x,c.y);if(!c.barks)c.rest=vr(3,6)}}
         else{if(c.rest>0)c.rest-=dt;if(alive&&d<36&&c.rest<=0){c.barks=1+Math.floor(Math.random()*3);c.gap=0}
           if(c.wag<=0&&Math.random()<dt*0.5)c.wag=vr(0.6,1.4)}}}
+    else if(c.kind==='bubbles'){
+      // (Marsh pond, owner Dec 14 17:02: "the marsh bubbling itself... when a bubble pops, it does a little pop") now and then a
+      // bubble of marsh gas swells on the water for a moment and pops: a tiny ring and the pop sound, timed to the pop you see.
+      // Sometimes a second one follows close by. Only while you're within about 10 tiles.
+      if(c.next===undefined){c.next=vr(1,6);c.bub=[]}
+      c.bub.forEach(b=>{const was=b.t;b.t+=dt;if(was<b.life&&b.t>=b.life){A.rip.push({x:b.x,y:b.y,t:0.4});ambCrit('bubble_pop',b)}});
+      c.bub=c.bub.filter(b=>b.t<b.life);
+      if(d<160&&player.dead<=0){c.next-=dt;if(c.next<=0){c.next=vr(4,9);
+        const wet=(x,y)=>{const tx=Math.floor(x/T),ty=Math.floor(y/T);return ty>=0&&ty<A.h&&tx>=0&&tx<A.w&&A.rows[ty][tx]==='~'&&(!A.wetV||A.wetV(x,y)>0.2)};
+        for(let i=0;i<20;i++){const x=c.hx+vr(-44,44),y=c.hy+vr(-20,20);if(!wet(x,y))continue;
+          c.bub.push({x,y,t:0,life:vr(0.5,0.9)});
+          if(Math.random()<0.35){const x2=x+vr(-6,6),y2=y+vr(-3,3);if(wet(x2,y2))c.bub.push({x:x2,y:y2,t:-vr(0.25,0.6),life:vr(0.4,0.7)})}break}}}}
     else if(c.kind==='fishjump'){
       // (Ruined Chapel pond, Dec 13, owner: "fish jumping out of the pond") every 18-35 s a small silver fish leaps out in a
       // short arc, tilting along it, with a splash ring where it leaves and where it lands (the plop sound on landing).
@@ -1025,6 +1037,10 @@ function drawAreaCritters(A,layer){
       if(c.kind==='rabbit')critGrid(c.jump>0.5?RABBIT_HOP:c.nib>0&&Math.floor(time*8)%2?RABBIT_NIB:RABBIT,c.x,c.y-c.jump,c.dir);
       if(c.kind==='cavefish'){const dx=Math.cos(c.a),dy=Math.sin(c.a)*0.5,dir=dx>=0?1:-1,wig=Math.floor(time*(c.dart>0?16:5)+c.ph)%2;lx.globalAlpha=0.42;
         f(c.x-dir*2,c.y,4,1,'#c8d8d4');f(c.x+dir*2,c.y,1,1,'#e8f0ec');f(c.x-dir*3,c.y+(wig?-1:1)*0.6,1,1,'#a8bcb8');lx.globalAlpha=1} // pale cave fish under the water
+      if(c.kind==='bubbles')c.bub.forEach(b=>{if(b.t<0)return;const k=b.t/b.life; // a dark speck, then a pale dome swelling on the water
+        if(k<0.35){lx.globalAlpha=0.6;f(b.x,b.y,1,1,AP.waterHi);lx.globalAlpha=1;return}
+        lx.globalAlpha=0.85;f(b.x-1,b.y,3,1,AP.waterHi);f(b.x-1,b.y-1,1,1,'#7fa4a8');f(b.x+1,b.y-1,1,1,'#7fa4a8');f(b.x,b.y-1,1,1,AP.glint);
+        if(k>0.7){f(b.x,b.y-2,1,1,'#7fa4a8');f(b.x-1,b.y-1,1,1,AP.glint)}lx.globalAlpha=1});
       if(c.kind==='dog')critGrid(dogFrame(c),c.x,c.y,c.dir);
       if(c.kind==='horse')drawHorse(HORSE_COATS[c.coat||0],horseState(c),c.x,c.y,c.dir);
       if(c.kind==='deer')critGrid(c.st==='run'?(c.jump>2?DEER_RUN:DEER):c.alert||c.up>0?DEER:DEER_GRAZE,c.x,c.y-(c.jump||0),c.dir)});

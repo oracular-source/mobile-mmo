@@ -152,6 +152,15 @@ critter frog 12.5 5.6
 critter frog 5.4 7.2
 critter frog 9.6 2.6
 critter firefly 7 4 6
+# Owner (Dec 14 17:02): more frogs, homey like his old glade by the creek (a ring of them round the banks), and marsh gas
+# bubbling up and popping in the pond (the only bubbling sound in the crossroads now).
+critter frog 4.6 3.4
+critter frog 11.4 3.2
+critter frog 11.5 6.6
+critter frog 2.6 5.8
+critter frog 7.5 7.4
+critter frog 7.2 2.5
+critter bubbles 7.5 4.8 3
 label 24 24 Crossroads
 label 40 19 Sinkhole
 label 25 9 Old bridge

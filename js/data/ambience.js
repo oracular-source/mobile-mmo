@@ -522,9 +522,8 @@ const AMBIENCE={
   crossroads:{bed:'wind_open',loops:[{bed:'bed_creek',at:'tile:~',range:7},{bed:'bed_fire',at:'obj:campfire',range:5}],spots:[
     {s:'amb_chirp',at:'tile:T',range:10,every:[6,14],pitch:[0.9,1.15],vol:[0.6,1],burst:[1,3],burstGap:[0.25,0.6]},
     {s:'amb_tw_crackle',at:'obj:campfire',range:8,every:[0.35,1],vol:[0.35,0.9],pitch:[0.9,1.15]},
-    // Owner (Dec 14 16:49): too much bubbling up by the Marsh. The brook babbles only from the running creek now, not the
-    // two still ponds (the Marsh pond and the north-east pond, where fish and frogs make their own sounds), and a bit less often.
-    {s:'amb_brook',at:'tile:~',skip:[[2,2,12,7],[36,12,44,17]],range:7,every:[0.6,1.4],pitch:[0.8,1.3],vol:[0.4,1]},
+    // Owner (Dec 14 17:02): the brook read as bubbling, so it's off; running water gets its own sound pass later (S15 in the
+    // board's Sound list). Bubbles belong to the Marsh pond now, as marsh gas you can see pop (critter 'bubbles').
     MOTHS]}, // woodpecker cut (owner, Dec 14)
   // Wolfwood: owls, twigs, a woodpecker and a raven in the trees you can see; the campfire crackles; the wolf howl is
   // the one sound from off screen.
@@ -590,6 +589,7 @@ const AMBIENCE={
 // plays, delay: random wait (crows taking off together caw a moment apart), range: tiles, max per win s (a flock is
 // capped so it never turns to noise), vol/pitch ranges.
 const AMB_CRITTER={
+  bubble_pop:{s:['crit_bubble'],range:7,max:3,win:1,pitch:[0.8,1.25],vol:[0.6,1]}, // marsh gas bubble pops (owner, Dec 14 17:02)
   crow:{s:['crit_caw','crit_wings'],at:[0,0.05],p:[1,0.8],delay:[0,0.35],range:14,max:4,win:0.8,pitch:[0.92,1.08]},
   frog_plop:{s:['crit_plop'],range:9,pitch:[0.85,1.15],vol:[0.6,1]}, // the frog lands in the water (owner, Dec 13 23:27)
   frog:{s:['crit_frog'],range:9,max:2,win:1,pitch:[0.9,1.12],vol:[0.6,1]},
@@ -671,6 +671,11 @@ Object.assign(AMB_SOUNDS,{
   crit_plop:{vol:0.2,rev:0.08,layers:[
     {wave:'noise',bp:1600,bp1:900,fdur:0.1,q:0.9,att:0.003,dur:0.1,vol:0.5},
     {wave:'sine',f0:1400,f1:1800,drop:0.02,dur:0.02,att:0.002,vol:0.14,at:0.07}]},
+  // marsh gas (owner, Dec 14 17:02: "when a bubble pops, it does a little pop"): ONE soft round pop, a short low blip
+  // gliding up (a bubble's ring) with a tiny wet tick on top, no cluster, so it never runs into a babble.
+  crit_bubble:{vol:0.14,rev:0.06,layers:[
+    {wave:'sine',f0:340,f1:620,drop:0.03,dur:0.05,att:0.002,vol:0.6},
+    {wave:'noise',bp:2400,q:1.2,att:0.001,dur:0.012,vol:0.18}]},
   // a cave fish darting: a small quick swirl of water, low and soft
   fish_swirl:{vol:0.1,rev:0.06,layers:[
     {wave:'noise',bp:620,bp1:400,fdur:0.25,q:1.5,att:0.05,dur:0.25,vol:0.4,trem:[14,0.5]}]},
@@ -699,7 +704,7 @@ Object.assign(AMB_SOUNDS,{
     {wave:'sine',f0:655,dur:0.9,att:0.5,vol:0.08}]},
 });
 Object.assign(AMB_LABEL,{crit_hoof:'deer hoof',crit_clop:'horse hoof',spark_pop:'campfire spark',splash_in:'stepping into water',
-  crit_plop:'frog splash',fish_swirl:'cave fish',tree_rustle:'leaves rustling',orb_twinkle:"wizard's orb",king_pop:'King lifts his head',king_seat:'King sets it back'});
+  crit_plop:'frog splash',crit_bubble:'marsh bubble pop',fish_swirl:'cave fish',tree_rustle:'leaves rustling',orb_twinkle:"wizard's orb",king_pop:'King lifts his head',king_seat:'King sets it back'});
 // Monster idle moments (by picture, s into the idle loop; js/data/mob_idle.js ms): the King's skull leaves his neck at
 // 2.53 s (after the 2.4 s rest and the 0.13 s grip) and is back on at 3.39 s.
 const AMB_IDLE={boss1:[{at:2.53,s:'king_pop',range:12},{at:3.39,s:'king_seat',range:12}]};
@@ -737,7 +742,7 @@ const AMB_REACH={
   distant:{range:45,ref:4,roll:0.9}};
 const AMB_TIER={
   bed_orbhum:'whisper',orb_twinkle:'whisper',crit_buzz:'whisper',coin_flip:'whisper',coin_catch:'whisper',crit_cricket:'whisper',fish_swirl:'whisper',
-  amb_rt_drip:'close',amb_d1_drip:'close',amb_gy_lap:'close',amb_d1_lap:'close',amb_rt_trickle:'close',amb_rt_clod:'close',crit_frog:'close',crit_plop:'close',
+  amb_rt_drip:'close',amb_d1_drip:'close',amb_gy_lap:'close',amb_d1_lap:'close',amb_rt_trickle:'close',amb_rt_clod:'close',crit_frog:'close',crit_plop:'close',crit_bubble:'close',
   crit_rustle:'close',amb_brook:'close',splash_in:'close',amb_ch_plop:'close',
   amb_d2_ember:'near',amb_d2_tick:'near',amb_chirp:'near',amb_ch_finch:'near',crit_hoof:'near',crit_clop:'near',
   crit_caw:'near',amb_ww_twig:'near',tree_rustle:'near',amb_rt_scurry:'near',amb_cy_bones:'near',crit_bat:'near',amb_d2_whisper:'near',king_pop:'near',

@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Sound: the creek no longer babbles (a better running-water sound is coming). Instead, marsh gas bubbles up and pops in the Marsh pond, and the pond has more frogs round its banks.',
     'Crossroads: fewer beetles in the Marsh (about a third gone), so it feels less crowded.',
     'Sound: the Marsh is quieter. The ponds no longer bubble like a creek; only the running creek babbles, and a little less often.',
     'Sound: when the eye leaves Brother Malrec, a deep choir rises into an eerie chant. Moths are quieter, and the banker just flips his coin.',
