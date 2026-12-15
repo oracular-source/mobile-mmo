@@ -1,5 +1,56 @@
 [
  {
+  "version": "v0.528",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.528-p8armed-ingame.gif",
+  "title": "In the game: armed Warrior walks in 8 directions",
+  "note": "Filmed in Town 1. Left is you, right is a teammate with a different sword and shield: both turn the way they walk. This is live."
+ },
+ {
+  "version": "v0.528",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.528-p8s1-warrior-swing-front.gif",
+  "title": "DRAFT: main swing, west to south-east",
+  "note": "Full game speed: sword up and back, then down toward where he faces. Left to right: west, south-west, south, south-east. Always in his right hand.",
+  "ask": [
+   "Does the swing read in each of these four? Name any that don't (west, south-west, south, south-east)."
+  ]
+ },
+ {
+  "version": "v0.528",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.528-p8s1-warrior-swing-back.gif",
+  "title": "DRAFT: main swing, north-west to east",
+  "note": "Full game speed. Left to right: north-west, north, north-east, east.",
+  "ask": [
+   "Does the swing read in each of these four? North is the one to look at: he lifts the blade off his shoulder and chops away from you."
+  ]
+ },
+ {
+  "version": "v0.528",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.528-p8s1-warrior-swing-slow-front.gif",
+  "title": "DRAFT: same front swings, slowed down",
+  "note": "Slowed so you can see the wind-up and the strike."
+ },
+ {
+  "version": "v0.528",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.528-p8s1-warrior-swing-slow-back.gif",
+  "title": "DRAFT: same back swings, slowed down",
+  "note": "Slowed so you can see the wind-up and the strike."
+ },
+ {
   "version": "v0.526",
   "date": "2026-12-14",
   "lane": "art2",

@@ -13,7 +13,7 @@ from PIL import Image
 src = open(os.path.join(P.HERE, 'player_dirs_armed.py')).read().replace("if __name__ == '__main__'", 'if False')
 A = {'__name__': 'armed', '__file__': os.path.join(P.HERE, 'player_dirs_armed.py')}
 exec(compile(src, 'player_dirs_armed.py', 'exec'), A)
-TAG = 'v0.527-p8s1-'
+TAG = 'v0.528-p8s1-'
 ORDER = A['ORDER']; INK = '#0b0a0f'
 PAD = 12; CW = 15 + PAD * 2; CH = 18 + PAD + 6
 

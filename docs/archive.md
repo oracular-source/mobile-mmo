@@ -1611,3 +1611,7 @@ GY1. **Wade into the Sunken Graveyard pond (owner, Dec 14):** make its `~` wadea
 - Sound: the creek rolls again, low notes only, whisper reach (S16c)
 - Desk Dec 14: TU1 script round 3 (banker, Old Wick's eye line); script approved but the opener; no game change
 - Code Dec 14 19:15: owner reviewed HB2 ("a lot better"); next Code chat: HB2b (coffin lids walk-over, Town 1 small stone block walk-behind), then HB3 (walk-behind/draw order audit); no game change
+
+## Trimmed by Art 1, Dec 14 (v0.528)
+- **v0.445** **The cistern** (Art 2 chat, PT4(2), 1 helper): new room on Dungeon 1 floor 2 between the stairs and the foundry, pool + 2 packs of the drowned dead, face-down dead that rise as you near (new `lying=` spawn option). 30 → 36 monsters; baseline unchanged.
+- Desk Dec 14: TU1 opener "another one"; stable master card SB1 for Art 2 (sells the horse instead of the wizard); no game change

@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table (**keep it to Last / Next / Waiting on owner, one line each**) and adds its own lines under Last shipped (**keep 15; move older lines to `docs/archive.md`**); push.sh merges status.md clashes on its own.
 
-**Live version: v0.527** (Dec 14, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.528** (Dec 14, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Nov 30):** this week the owner and his wife play Zone 1 through as often as they can; next week one big Zone 1 pass (music, art, honing), then Zone 1 to friends next week. Release roadmap (friends → closed alpha with a real server → public early access) on the board.
 
@@ -14,12 +14,13 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | Chat (start phrase) | Next up (top to bottom) |
 | --- | --- |
 | **Code** ("Connect to GitHub. Code chat.") — bugs, balance, multiplayer, map, items, mounts code | **Last:** v0.527 HB3 in every area (props cover you when you're behind them; posts never fade), minimap opens on release; v0.521 EL1 bugs, graveyard wading. **Next:** UI1 (pilot: the top frames), the rest of MAP1 (exit arrows), TU1. **Waiting on owner:** minimap tap on his phone; GY1b (wade in the rat tunnel and chapel pools?); a duo run (summon a boss as the guest, groups, Necro pulls); XP1 pacing and PN1 in play. |
-| **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | **Last:** v0.489 Greyfang's side head (forehead, slimmer snout); P8 Warrior unarmed in 8 directions in the game (v0.478/0.481); armed Warrior (sword + shield per direction) round 7 drafted, right-handed; facing east the sword is held up in the near hand with a 4-pixel shield edge. **Next:** armed set into the game (approved), attacks one-for-one, then the other 13 classes. **Waiting on owner:** nothing; round 7 approved 19:57, next chat wires it into the game. |
+| **Art 1** ("Connect to GitHub. Art chat." / "Art 1 chat.") — player characters | **Last:** v0.528 armed Warrior (sword + shield) walks and stands in 8 directions, teammates too; main swing drafted in 8 directions. **Next:** swing into the game once OK'd, then his skill thrust and bare punches, then the other 13 classes. **Waiting on owner:** the 8 swings on the Art lane showcase. |
 | **Art 2** ("Connect to GitHub. Art 2 chat.") — monsters, bosses, mounts, world | **Last:** v0.519 batch (3 helpers): FL1 flames hide behind you when you stand in front + light shaft beams, HS1 horses snort and toss their heads (paddock + stable), SB1 stable master sells the horse; v0.514 new bank (temple front). v0.522: breath puff off the horse toss (owner). v0.519 round OK'd. v0.526: ED1 pilot, closed wood round the Ruined Chapel; rare spawns lose their glowing circle (RS1). **Waiting on owner:** the chapel edges, the Weeping Bride's light, a run through the cistern. **Next:** GD1 gravedigger's corner, FROG1 frog's rock, ED1 in the other areas once OK'd; then CR1 critters (crows pilot), RF2. |
 | **Sound** ("Connect to GitHub. Sound chat.") — sound effects, music, ambience | **Last:** v0.525 the Bellringer's Toll sounds (cracked bell, no wind-up sound); spells and wading splash a little softer; fish leap approved. **Next:** S17, the other silent monster and boss moves; then one master volume raise (MASTER1). **Waiting on owner:** spell and splash level in play. |
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Dec 14 evening:** TU1 wizard tutorial script approved (`docs/tutorial-script.md`, review page "Wizard tutorial script"; ready for Code after Phase A); new rules (backed-up lanes run 2–3 cards at once; big changes pilot on one example first); cards SB1 stable master, FROG1, critter rule in CR1, PXN1 Pixel notes routing; backlog: Oren the maker, the rift, smith takes blues/pinks, wading at edges, Ironshell shell-hide. **Now:** status and board trimmed (board 195 → 35 KB, old text in `docs/archive.md`). **Waiting on owner:** Elijah's and coworker's notes; PLAY1 watch list when he plays. |
 
 ## Last shipped (newest first; last 15, older lines in `docs/archive.md`)
+- v0.528 Art 1: the armed Warrior faces 8 directions, for you and teammates; main swing draft (P8)
 - v0.527 Code: whatever you walk behind covers you, in every area; posts never fade; the map opens on release (HB3, MAP1 step 0)
 - v0.526 Art 2: pilot of closed area edges in the Ruined Chapel (ED1), no glowing circle under rare spawns (RS1)
 - v0.525 Sound: the Bellringer's Toll has its cracked bell; spells and the wading splash a little softer (S17)
@@ -34,7 +35,6 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 - Sound: the creek rolls a little faster, same sound (S16d)
 - Desk Dec 14: rule: pilot first (one example, owner confirms), then fan out with helpers (CLAUDE.md, board); no game change
 - Desk Dec 14: rule: backed-up lanes run 2–3 cards at once with helpers, batch reviews (CLAUDE.md, board); no game change
-- Desk Dec 14: TU1 opener "another one"; stable master card SB1 for Art 2 (sells the horse instead of the wizard); no game change
 
 ## Showcases
 - Each area of work keeps its own showcase page (`tools/showcase/lane.py <lane>`, slugs in `tools/showcase/lanes.json`; Character, Mounts and Animation have one; Mounts' v0.223 round approved, others get one on their next clip). Send the owner that page's link.
