@@ -174,7 +174,7 @@ if(MOB_NS_ON&&typeof MOB_DIRS!=='undefined')Object.keys(MOB_DIRS).forEach(k=>{co
   Object.keys(D.v).forEach(d=>{v[d]={stand:mk(D.v[d].stand,pal),walk:D.v[d].walk.map(r=>mk(r,pal))}});
   Object.keys(D.b).forEach(d=>{b[d]={};Object.keys(D.b[d]).forEach(s=>{const F=D.b[d][s];b[d][s]={im:mk(F.rows,pal),rows:F.rows,ox:F.ox,by:F.by}})});
   const r={};if(D.r)Object.keys(D.r).forEach(d=>{r[d]=D.r[d].map(F=>({im:mk(F.rows,pal),ox:F.ox,by:F.by}))}); // Old Scar's rend per direction (W5)
-  DIR_IMG[k]={v:v,b:b,pal:pal,r:D.r?r:null,rt:D.rt}});
+  DIR_IMG[k]={v:v,b:b,pal:pal,r:D.r?r:null,rt:D.rt,por:D.por}});
 // Idle loops drawn on the 8-direction side stand (ID1): built here, once DIR_IMG exists. 'w': a monster's own left frames.
 if(typeof MOB_IDLE!=='undefined')Object.keys(MOB_IDLE).forEach(k=>{const D=MOB_IDLE[k];if(!D.d8||!DIR_IMG[k])return;const pal=Object.assign({},PAL,D.pal);
   const f=D.f.map(r=>mk(r,pal)),V=DIR_IMG[k].v;if(!idleMatches(k,f[0],V.e.stand)){console.warn('idle loop skipped (picture changed):',k);return}

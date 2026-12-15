@@ -2004,24 +2004,28 @@ function drawStallHeads(A,e){if(!A.stalls)return;const R=(x,y,w,h,c)=>{lx.fillSt
 // you're behind it and everything round the bell stay as they are. Still bell = the tower's own picture, untouched.
 // Hand-drawn tilts, 14 x 10 px, the inside of the arch under the beam (the crown always hangs from the beam's middle). Keys are
 // how far it has swung: - left, + right, 3 = the end of a full swing, where it strikes. The raised side shows the dark inside
-// of the lip (u); the clapper (k) hangs straight down, so it peeks out on the low side.
+// of the lip (u); the clapper (k) hangs straight down; at the end of a full swing it rests on the raised lip it has just hit.
 const BELL_INK={h:AP.bellHi,b:AP.bell,d:'#5a4810',l:'#6e5814',g:'#4f7a5a',c:'#2a2008',u:'#42340f',k:'#5a4810'};
 const BELL_TILT={
-  '-3':['.....hhhd.....','...hhhbbd.....','..hhhbbbd.....','.hhhbbbbd.....','hhhbbbbgd.....','lhbggbbbcd....','ullbbbbbcd....','.uullbbbgd....','...uukklbd....','.....kk.......'],
+  '-3':['.....hhhd.....','...hhhbbd.....','..hhhbbbd.....','.hhhbbbbd.....','hhhbbbbgd.....','lhbggbbbcd....','ullbbbbbcd....','.uullbbbgd....','.bb.uullbd....','..b...........'],
   '-2':['.....hhhd.....','....hhbbd.....','...hhbbbd.....','..hhbbbbd.....','.hhbbbbgd.....','.hhggbbbcd....','lhbbbbbbcd....','uulllbbbgd....','...uulllld....','......kk......'],
   '-1':['.....hhhd.....','....hhbbbd....','...hhbbbbd....','...hhbbbgd....','..hhbbbcbd....','..hhggbbcd....','.lhbbbbbcgd...','.uullllllll...','.........ll...','......kk......'],
   '1':['.....hhhd.....','....hhbbbd....','....hhbbbbd...','....hhbbbgd...','....hhbbbcbd..','....hhggbbcd..','...hhbbbbbcgl.','...bbbllllluu.','...ll.........','......kk......'],
   '2':['.....hhhd.....','.....hhbbd....','.....hhbbbd...','.....hhbbbgd..','.....hhbbbcbd.','....hhggbbbcd.','....hhbbbbbcgl','....hhbbbllluu','....bblluu....','......kk......'],
-  '3':['.....hhhd.....','.....hhbbbd...','.....hhbbbbd..','.....hhbbbbgd.','.....hhbbbbcbd','....hhggbbbbcl','....hhbbbbbllu','....hhbbblluu.','....bblkkuu...','.......kk.....']};
+  '3':['.....hhhd.....','.....hhbbbd...','.....hhbbbbd..','.....hhbbbbgd.','.....hhbbbbcbd','....hhggbbbbcl','....hhbbbbbllu','....hhbbblluu.','....bblluu.bb.','...........b..']};
 const BELL_HALF=0.7; // seconds for one swing from side to side
 // js/ambience.js calls this as it books the strokes: ts = when each one sounds, now = when the bell starts to move (audio clock).
-// It makes the list of turning points [time, how far]: pulled back, then over to the right for the first stroke. Between two
-// strokes it swings lower (the clapper doesn't reach) and is pulled up again to land its end on the next; then it dies down.
-function bellToll(o,ts,now){const K=[[now,0],[(now+ts[0])/2,-2],[ts[0],3]];let side=1;
-  for(let i=1;i<ts.length;i++){const gap=ts[i]-ts[i-1],n=Math.max(1,Math.round(gap/BELL_HALF));
-    for(let j=1;j<=n;j++){side=-side;K.push([ts[i-1]+gap*j/n,side*(j===n?3:Math.max(2.3*Math.pow(0.8,j-1),2.3-0.6*(n-1-j)))])}}
-  let t=ts[ts.length-1];for(let a=2.3;a>0.5;a*=0.8){side=-side;t+=BELL_HALF;K.push([t,side*a])}
-  K.push([t+BELL_HALF,0]);o.swing=K}
+// It makes the list of turning points [time, how far]. A real bell sounds once a swing, just as it reaches the end on its way up,
+// so each stroke lands the moment the widest tilt first shows: BELL_HIT of the way through that swing, not at its very end.
+// Strokes close together: one swing each, as long as the gap between them (the bell and the sound can't drift apart). Far apart
+// (over BELL_ONE seconds): lower, silent swings fill the wait. Afterwards it dies down.
+const BELL_HIT=0.81,BELL_ONE=2.6;
+function bellToll(o,ts,now){const g=ts.length>1?ts[1]-ts[0]:BELL_HALF,one=g<=BELL_ONE,H=one?g:BELL_HALF,late=H*(1-BELL_HIT);
+  const K=[[now,0],[Math.max(now+0.3,ts[0]-H*BELL_HIT),-2],[ts[0]+late,3]];let side=1;
+  for(let i=1;i<ts.length;i++){const gap=ts[i]-ts[i-1],n=one?1:Math.max(1,Math.round(gap/BELL_HALF));
+    for(let j=1;j<=n;j++){side=-side;K.push([ts[i-1]+late+gap*j/n,side*(j===n?3:Math.max(2.3*Math.pow(0.8,j-1),2.3-0.6*(n-1-j)))])}}
+  let t=ts[ts.length-1]+late;for(const a of one?[2,1.4,0.9]:[2.3,1.84,1.47,1.18,0.94,0.75,0.6]){side=-side;t+=H;K.push([t,side*a])}
+  K.push([t+H,0]);o.swing=K}
 // Which tilt shows now: slow at each end, fast through the middle.
 function bellTilt(o){const K=o.swing;if(!K||!actx)return 0;const t=actx.currentTime;if(t>=K[K.length-1][0]){o.swing=null;return 0}
   let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const [t0,a]=K[i],[t1,b]=K[i+1],k=Math.max(0,(t-t0)/(t1-t0));

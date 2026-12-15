@@ -17,7 +17,7 @@ from PIL import Image
 PAL = {"k": "#0b0a0f", "h": "#1c1418", "W": "#e4dccb", "w": "#bdb39c", "b": "#857b69", "e": "#ff3b30", "g": "#9a9ca4", "G": "#c4c6cc",
        "r": "#8a5232", "y": "#b08a3a", "o": "#5a3a24", "s": "#7a5a3a", "S": "#5a4028", "i": "#8a8a90"}
 BW, GROUND = 15, 19          # body grid: 15 wide, spine col 7, feet's last row 19
-CW, CH, OX, OY = 47, 33, 16, 10   # work canvas (room for the swings) and where the body grid sits on it
+CW, CH, OX, OY = 47, 37, 16, 14   # work canvas (room for the swings) and where the body grid sits on it
 
 
 def mir(rows): return [r[::-1] for r in rows]
@@ -113,45 +113,113 @@ def walk(v): return [body(v, l, dy) for l, dy in zip(LEGS[v]['walk'], (1, 0, 1, 
 
 
 # ---- the swing (wind, smear, hit, rec), to the side, front and back. Side: the approved arm and sword on the new side body ----
-WIND_E = ["k........", "Gk.......", "gk.......", "kGk......", ".kGk.k...", "..kgkyk..", "...kkyk..", "...kykok.", "....kwkWk", "......kwk", "......kwk", "......kwk", ".....kwk.", "....kwk..", "....kk..."]
 SMEAR_E = ["........GGGGGGG............", ".....GGGGGGGGGGGGG.........", ".....GGGGGGGGGGGGGGG.......", ".....GGGGWWWWWWGGGGGG......", "......WWWWWWWWWWWGGGGG.....",
            ".......WWWWWWWWWWWGGGGG....", ".......WW.....WWWWWGGGG....", "................WWWWGGGG...", ".................WWWWGGG...", "..................WWWGGG...",
            "..................WWWWGGGG.", "..................kkkkkkkk.", "...............kkkygGGgGgGk", ".............kkwkoykkkkkkk.", "...........kkwwkkkyk.......", "..........kwwkk...k........", "...........kk.............."]
 HIT_E = ["kkkk...........", "kwwwkkk........", "kkkkwwWk.k.....", "...kkkkokyk....", ".......kyk.....", "......kykgk....", ".......k.kGk...", "..........kGk..", "...........kgk.", "............kGk", ".............k."]
-REC_E = [".......k.", "......kGk", "......kGk", "......kgk", ".....kGk.", "..kk.kGk.", "kkwwkkgk.", "kwwkkyyyk", ".kkWWkokk", "...kkkkk."]
 # toward you: up over the sword shoulder, a crescent down across him, the blade out in front low, back up
-WIND_S = ["......k.", ".....kGk", ".....kGk", "....kGk.", "....kgk.", "...krk..", "...kgk..", "..kgk...", "..kyyk..", "..kWok..", "..kwk...", "..kwk...", "..kwk...", ".kwk....", ".kk....."]
 SMEAR_S = ["..............GGG..", "...............GGG.", "...............GGGG", "...............WGGG", "...............WGGG", "...............WWGG", "..............WWGGG", ".............WWWGG.",
            "...........WWWWGGG.", ".kwwkk...WWWWWGGG..", "..kkwykWWWWWWGGG...", "...kkgGkWWWGGGG....", "....kgGkWGGGG......", "....kgGkGGG........", "....kgGk...........", ".....kk............"]
 HIT_S = ["......kkk", "...kkwwwk", "..kWwkkk.", ".kyyyk...", "..krk....", "..kGk....", "..kgk....", "..kGk....", "..krk....", "..kGk....", "..kgk....", "..kGk....", "...k....."]
 REC_S = ["..........", ".kkkwk....", ".kwwk.....", "kWkkkkkkk.", "koygrgGgGk", ".kykkkkkk.", "..k......."]
-WIND_N = mir(["..........", ".kkkwk....", ".kwwk.....", "kWkkkkkkk.", "koygrgGgGk", ".kykkkkkk.", "..k......."])
-SMEAR_N = ["......GGGGGk..", "....GGGGGGkGk.", "...GGGGWWWkgk.", "..GGGGWWWWkGk.", "..GGGWWWWkrk..", ".GGGWWWW.kGk..", ".GGGWWW..kgk..", "GGGWWW..kyyyk.", "GGGWWW...kWk..", "GGGWW...kwwk..",
-           "GGGWW..kwwk...", "GGGWW.kwwk....", ".GGWW.kwk.....", ".GGWW.kwk.....", "..GW..kk......"]
-HIT_N = ["....k..", "...kGk.", "...kgk.", "...kGk.", "...krk.", "...kGk.", "...kgk.", "...kGk.", "..kyyyk", "...kWk.", "..kwwk.", ".kwwk..", "kwwk...", "kwk....", "kwk....", "kk....."]
-REC_N = ["kk........", "kGk.......", "kgGk......", ".kgGk.....", "..krk.....", "...kgk....", "...kyyk...", "....kWk...", "....kwk...", "....kwk...", ".....k...."]
+
+# Round 2 (owner, Dec 15 15:01: the swing away from you "does not read the best"; the tip of the sword on the left swing "goes curved").
+# Cause of the bent tip: the hand-typed wind-up had lost its last blade pixels. So every raised blade is now one straight full-length
+# piece laid at an angle (blade()), and the arm is drawn from shoulder to elbow to hand (bone()), never typed by hand.
+import math
+
+
+def line(a, b):
+    n = max(abs(b[0] - a[0]), abs(b[1] - a[1]), 1)
+    return [(round(a[0] + (b[0] - a[0]) * i / n + 1e-6), round(a[1] + (b[1] - a[1]) * i / n + 1e-6)) for i in range(n + 1)]
+
+
+def lay(c, px, under=False):
+    """px {(x, y): letter} on the body grid, with a black outline round it."""
+    out = dict(px)
+    for x, y in px:
+        for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)): out.setdefault(q, 'k')
+    for (x, y), ch in out.items():
+        X, Y = OX + x, OY + y
+        if not (under and c[Y][X] != '.'): c[Y][X] = ch
+    return c
+
+
+def blade(hx, hy, deg, n=9):
+    """Straight sword from the hand at (hx, hy), pointing deg (0 right, 90 up): pommel, grip, guard across, then the blade."""
+    dx, dy = math.cos(math.radians(deg)), -math.sin(math.radians(deg)); m = max(abs(dx), abs(dy)); ux, uy = dx / m, dy / m
+    k = max(6, round(n * m)); at = lambda t: (round(hx + ux * t), round(hy + uy * t)); px = {}
+    for t in range(2, k + 2): px[at(t)] = 'G' if t in (2, k + 1, k) else 'r' if t in (4, 7) else 'g' if t % 2 else 'G'
+    gx, gy = at(1); ox, oy = (0, 1) if abs(dx) > 0.9 else (1, 0) if abs(dy) > 0.9 else (1, 1 if dx * dy < 0 else -1)
+    for q in (-1, 0, 1): px[(gx + ox * q, gy + oy * q)] = 'y'
+    px[at(-1)] = 'y'; px[(hx, hy)] = 'W'
+    return px
+
+
+def bone(*pts):
+    px = {}
+    for a, b in zip(pts, pts[1:]):
+        for q in line(a, b): px[q] = 'w'
+    px[pts[-1]] = 'W'
+    return px
+
+
+def sweep(cx, cy, r0, r1, a0, a1):
+    """The slash: a solid crescent from angle a0 to a1 (it thickens toward a1, where the blade is), pale inside, steel outside."""
+    px = {}
+    for y in range(-14, 24):
+        for x in range(-15, 30):
+            d = math.hypot(x - cx, y - cy); a = math.degrees(math.atan2(cy - y, x - cx)) % 360
+            lo, hi = min(a0, a1), max(a0, a1)
+            if a < lo - 1e-6: a += 360
+            if not lo <= a <= hi: continue
+            f = (a - a0) / (a1 - a0); w = (r1 - r0) * (0.25 + 0.75 * min(1, f * 1.5))
+            if r1 - w <= d <= r1: px[(x, y)] = 'W' if d < r1 - w * 0.5 else 'G'
+    return px
+
+
+def paint(c, px, under=False):
+    for (x, y), ch in px.items():
+        if not (under and c[OY + y][OX + x] != '.'): c[OY + y][OX + x] = ch
+    return c
+
+
+def trunk(view, legs, look, dy=0, lean=0):
+    """A body whose trunk twists toward another view (look) while the feet stay put."""
+    keep = BODY[view]; BODY[view] = BODY[look]; c = body(view, legs, dy, False, lean); BODY[view] = keep
+    return c
+
+
+def swing_n():
+    """Away from you: the sword cocked over his head, then a wide slash across the top from right to left, as wide as the side swings,
+    so his own body never hides it. His trunk twists with it and one foot lifts. (A chop up over the shoulder was tried and dropped:
+    the blade ends behind his skull.)"""
+    st, step = LEGS['n']['st'], LEGS['n']['walk'][0]; f = {}
+    f['wind'] = lay(lay(trunk('n', st, 'ne', 1), blade(4, -2, 27), True), bone((2, 9), (0, 4), (4, -2)), True)
+    c = trunk('n', step, 'n', 0); paint(c, sweep(7, 6, 8, 14.6, 12, 138), True)
+    f['smear'] = lay(lay(c, blade(0, 0, 135), True), bone((2, 9), (0, 5), (0, 0)), True)
+    f['hit'] = lay(lay(trunk('n', step, 'nw', 0, -1), blade(-3, 4, 135)), bone((1, 9), (-1, 7), (-3, 4)))
+    f['rec'] = lay(lay(trunk('n', st, 'n', 0), blade(-2, 7, 90)), bone((2, 9), (0, 10), (-2, 7)))
+    return f
 
 
 def swing(v):
     st = LEGS[v]['st']; f = {}
     if v in 'ew':
-        m = (lambda r: r) if v == 'e' else mir
+        s = 1 if v == 'e' else -1; m = (lambda r: r) if v == 'e' else mir
+        F = lambda px: px if v == 'e' else {(BW - 1 - x, y): ch for (x, y), ch in px.items()}
         step = LEGS[v]['walk'][2]
-        for k, art, x, y, lean, legs in (('wind', WIND_E, 8, -6, -1, st), ('smear', SMEAR_E, 0, -7, 1, step), ('hit', HIT_E, 10, 7, 1, step), ('rec', REC_E, 9, 1, 0, st)):
-            s = 1 if v == 'e' else -1
-            c = body(v, legs, 0, False, lean * s)
-            X = x + lean if v == 'e' else BW - (x + lean) - len(art[0])
-            f[k] = over(c, m(art), X, y)
+        f['wind'] = lay(lay(body(v, st, 0, False, -s), F(blade(13, 1, 135))), F(bone((10, 9), (14, 6), (13, 1))))
+        for k, art, x, y in (('smear', SMEAR_E, 0, -7), ('hit', HIT_E, 10, 7)):
+            c = body(v, step, 0, False, s)
+            f[k] = over(c, m(art), x + 1 if v == 'e' else BW - (x + 1) - len(art[0]), y)
+        f['rec'] = lay(lay(body(v, st, 0, False), F(blade(15, 8, 90))), F(bone((10, 9), (12, 10), (15, 8))))
     elif v == 's':
-        f['wind'] = over(body(v, st, 0, False), WIND_S, 10, -5)
+        f['wind'] = lay(lay(body(v, st, 0, False), blade(14, 3, 63)), bone((12, 9), (14, 7), (14, 3)))
         f['smear'] = over(body(v, st, 1, False), SMEAR_S, 3, 0)
         f['hit'] = over(body(v, st, 1, False), HIT_S, 4, 10)
         f['rec'] = over(body(v, st, 0, False), REC_S, 9, 9)
-    else:
-        f['wind'] = over(body(v, st, 1, False), WIND_N, -5, 7)
-        f['smear'] = over(body(v, st, 0, False), SMEAR_N, -5, -7, True)
-        f['hit'] = over(body(v, st, 0, False), HIT_N, 1, -8, True)
-        f['rec'] = over(body(v, st, 0, False), REC_N, -2, 0, True)
+    else: f = swing_n()
     return f
 
 
@@ -175,7 +243,7 @@ def export():
         for n, c in F.items():
             xs = [x for q in c for x, ch in enumerate(q) if ch != '.']; ys = [y for y, q in enumerate(c) if set(q) != {'.'}]
             b[k][n] = {'rows': crop(c, min(xs), max(xs) + 1), 'ox': min(xs) - L, 'by': max(ys) - g}
-    return {'pal': PAL, 't': [0.48, 0.05, 0.08, 0.11], 'v': v, 'b': b}
+    return {'por': 1, 'pal': PAL, 't': [0.48, 0.05, 0.08, 0.11], 'v': v, 'b': b}
 
 
 def img(c, k=1, bg=None):

@@ -2,8 +2,9 @@
 // js/render.js ui() fills the bars; everything here only draws, it changes no game rules.
 'use strict';
 const POR=12; // game pixels across a close portrait, shown at 3x (a wider one is 18 at 2x: js/data/portraits.js)
-// The standing picture a monster's portrait is cut from: its 8-direction side stand if it has one, else its own picture.
-function porImg(m){const D=DIR_IMG[m.def.img];return D&&D.v.e?D.v.e.stand:IMG[m.def.img]}
+// The standing picture a monster's portrait is cut from: its 8-direction side stand if it has one, else its own picture
+// (por: a two-legged monster keeps its three-quarter face, the one the owner cropped).
+function porImg(m){const D=DIR_IMG[m.def.img];return D&&D.v.e&&!D.por?D.v.e.stand:IMG[m.def.img]}
 function porBox(img,im){const P=PORTRAITS[img];if(P)return P;
   return im.w>im.h*1.15?[im.w-POR,im.h<POR?-Math.floor((POR-im.h)/2):0]:[Math.round((im.w-POR)/2),0]}
 function porDraw(id,im,x,y,n){n=n||POR;const c=$(id),k=x+','+y+','+n;if(c._im===im&&c._k===k)return;c._im=im;c._k=k;

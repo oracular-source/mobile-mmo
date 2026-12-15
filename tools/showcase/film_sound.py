@@ -52,6 +52,9 @@ SC={
 # The graveyard's bell tower (CR1, Dec 15): the bell swings as it tolls, two strokes. The toll itself is the game's own; only its wait is cut short.
 'belltoll':('gy',385,(72,112),'''G.mobs.forEach(o=>o.dead=true);const o=A.objs.find(o=>o.kind==='bell_tower');P.x=(o.x+1)*T+2;P.y=(o.y+4)*T+2;P.dir=1;P.tx=null;W.focus={x:(o.x+1.5)*T,y:o.y*T+16};
   W.step=i=>{if(i)return;const k=ambNow.A0.spots.findIndex(s=>s.s==='amb_gy_bell');ambNow.A0.spots[k].burst=[2,2];ambNow.next[k]=actx.currentTime+2.1};'''),
+# The bell, three drafts (owner, Dec 15): one ring per swing, quick / middle / slow (BELL_TAKES, js/data/move_takes.js).
+**{'bell'+k:('gy',n,(72,112),"""G.mobs.forEach(o=>o.dead=true);const o=A.objs.find(o=>o.kind==='bell_tower'),B=BELL_TAKES.%s;AMB_SOUNDS.amb_gy_bell=B.snd;P.x=(o.x+1)*T+2;P.y=(o.y+4)*T+2;P.dir=1;P.tx=null;W.focus={x:(o.x+1.5)*T,y:o.y*T+16};
+  W.step=i=>{if(i)return;const k=ambNow.A0.spots.findIndex(s=>s.s==='amb_gy_bell'),Q=ambNow.A0.spots[k];Q.burst=[B.n,B.n];Q.burstGap=[B.gap,B.gap];Q.pitch=[1,1];Q.lead=B.lead;ambNow.next[k]=actx.currentTime+B.lead+0.4};"""%k) for k,n in (('quick',320),('middle',390),('slow',480))},
 # Monster moves (owner's picks, Dec 14 21:54): the game's own calls (sfxMove), logged at the Monsters slider's default.
 'howl':('wolf',105,(130,84),'''const m=G.mobs.find(o=>o.type==='greyfang');G.mobs.forEach(o=>{if(o!==m)o.dead=true});LOGMOVES();const c0=clearSpot(A);m.x=c0.x+20;m.y=c0.y;m.hx=m.x;m.hy=m.y;m.state='idle';P.x=m.x+62;P.y=m.y+8;m.dir=1;m.root=99;m.atk=99;W.focus={x:m.x+28,y:m.y-12};W.step=i=>{m.atk=99;m.root=99;m.x=c0.x+20;m.y=c0.y;m.dir=1;if(i<25){m.state='idle';m.threat={p:0,pet:0}}P.x=m.x+62;P.y=m.y+8;if(i===25){m.howled=false;m.state='idle';W.go=1}if(i===25)engage(m)};'''),
 'boar':('wolf',110,(124,84),'''const m=G.mobs.find(o=>o.type==='boar');G.mobs.forEach(o=>{if(o!==m)o.dead=true});LOGMOVES();const c0=clearSpot(A),bx=[c0.x,c0.y];m.x=bx[0];m.y=bx[1];m.hx=m.x;m.hy=m.y;P.x=m.x+108;P.y=m.y;m.state='chase';m.threat={p:999,pet:0};m.atk=99;m.chargeCd=0.4;W.focus={x:m.x+66,y:m.y-10};let was=false;W.step=i=>{if(was&&!m.rush){m.chargeCd=99;m.root=99}was=m.rush};'''),
@@ -102,7 +105,7 @@ SC={
 }
 # Owner (Dec 14 14:52): with every sound in the area mixed in he couldn't tell which one to judge. So each clip is also
 # rendered with ONLY its own sound(s) ("solo"), and the takes swap one sound for another on the same pictures.
-KEEP={'croak':['crit_frog'],'belltoll':['amb_gy_bell'],'dendrip':['amb_rt_drip'],'dirt':['amb_rt_trickle','amb_rt_clod'],'flood':['amb_d1_drip'],'sparks':['spark_pop'],'deer':['crit_hoof','crit_brush','amb_ww_twig'],
+KEEP={'croak':['crit_frog'],'belltoll':['amb_gy_bell'],'bellquick':['amb_gy_bell'],'bellmiddle':['amb_gy_bell'],'bellslow':['amb_gy_bell'],'dendrip':['amb_rt_drip'],'dirt':['amb_rt_trickle','amb_rt_clod'],'flood':['amb_d1_drip'],'sparks':['spark_pop'],'deer':['crit_hoof','crit_brush','amb_ww_twig'],
   'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle'],'eye':['chant_a'],'marsh':['crit_bubble'],'marshwalk':['crit_bubble'],'creek':['brook_d'],'fish':['fish_out','amb_ch_plop'],'toll':['boss_toll'],'howl':['gf_howl'],'boar':['boar_hoof','boar_ram'],'gnaw':['gnaw_squeal'],'kbone':['bone_fly','bone_hit'],'krip':['king_rip','king_bats'],'kdeath':['king_crumble','king_sword'],'wail':['bride_wail','dead_rise'],'kvoice':['notice_king','attack_king','hurt'],'grasp':['prior_grasp'],'wake':['candle_wake'],'ash':['ash_bolt'],'shade':['shadow_bolt'],'mend':['mob_mend'],'brand':['brand_lit','brand_burst'],'ring':['brand_lit','ring_burst'],'pgone':['prior_gone'],'bgone':['bell_gone','boss_toll']}  # takes swap chant_a for the round's takes
 # a list instead of a swap = keep only these sounds
 TAKES={'flood':{'a':{'amb_d1_drip':'d1drip_a'},'b':{'amb_d1_drip':'d1drip_b'},'c':{'amb_d1_drip':'d1drip_c'}},
@@ -130,7 +133,7 @@ async def film(pg,scene):
     const variants=VARS,outs={};
     for(const [tag,keep,swap] of variants){
       const dur='''+str(n)+'''/30+1.2,oc=new OfflineAudioContext(2,Math.ceil(44100*dur),44100),b=sfxBuild(oc);
-      LOG.forEach(e=>{if(keep&&keep.indexOf(e.name)<0)return;const nm=swap&&swap[e.name]||e.name;real(oc,b.nb,b.rv,b.m,nm,0.05+e.f/30+e.d,e.vol,e.pan,e.far,e.pitch)});
+      LOG.forEach(e=>{if(keep&&keep.indexOf(e.name)<0)return;const nm=swap&&swap[e.name]||e.name;real(oc,b.nb,b.rv,b.m,nm,e.f/30+e.d,e.vol,e.pan,e.far,e.pitch)});
       const buf=await oc.startRendering(),k=(typeof SFX_MASTER!=='undefined'?SFX_MASTER:1)*0.7;
       const L=buf.getChannelData(0),R=buf.getChannelData(1),pcm=new Int16Array(L.length*2);
       for(let i=0;i<L.length;i++){const l=Math.tanh(L[i]*k),r=Math.tanh(R[i]*k);pcm[2*i]=l*32767;pcm[2*i+1]=r*32767}

@@ -1,5 +1,69 @@
 [
  {
+  "version": "v0.586",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "The bell tower",
+  "file": "v0.586-bell-quick.mp4",
+  "title": "DRAFT 1, quick: 7 short rings",
+  "note": "One ring every swing, 0.8 seconds apart. This is the one you leaned toward. Sound on; all three are louder here than in the game."
+ },
+ {
+  "version": "v0.586",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "The bell tower",
+  "file": "v0.586-bell-middle.mp4",
+  "title": "DRAFT 2, middle: 5 rings",
+  "note": "One ring every swing, 1.2 seconds apart. Each ring lasts a bit longer."
+ },
+ {
+  "version": "v0.586",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "The bell tower",
+  "file": "v0.586-bell-slow.mp4",
+  "title": "DRAFT 3, slow: 3 long rings",
+  "note": "One ring every swing, 2.1 seconds apart. The long ring you know; the bell swings slowly to match it."
+ },
+ {
+  "version": "v0.586",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "The bell tower",
+  "title": "Which bell?",
+  "note": "In all three, each ring starts right as the bell reaches the end of its swing. The bell now in the game still has silent swings between its rings.",
+  "ask": [
+   "Quick, middle or slow?"
+  ],
+  "for": [
+   "v0.586-bell-quick.mp4",
+   "v0.586-bell-middle.mp4",
+   "v0.586-bell-slow.mp4"
+  ]
+ },
+ {
+  "version": "v0.586",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.586-skel-swing.gif",
+  "title": "LIVE: the swing, second pass",
+  "note": "Top left is new: away from you, he cocks the sword over his head and slashes right across the top. The bent sword tip is fixed in every direction. Once at game speed, then with the strike slowed down.",
+  "ask": [
+   "Does the swing away from you (top left) read now?"
+  ]
+ },
+ {
+  "version": "v0.586",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.586-skel-ingame.mp4",
+  "title": "LIVE: the crypt skeleton in the game",
+  "note": "He walks all eight ways and swings up, down, left or right. You jump from side to side on purpose."
+ },
+ {
   "version": "v0.585",
   "date": "2026-12-15",
   "lane": "art2",
@@ -9,7 +73,8 @@
   "note": "The real game, lit up so you can see. He swings at you from all four sides, then follows you around. You jump from side to side on purpose. Not in your game yet.",
   "ask": [
    "Happy with him? Then the rest of the undead get the same: the shambling corpse, the Skeleton King and the Weeping Bride."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.585",
@@ -21,7 +86,8 @@
   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Bottom right is the picture you approved, unchanged when he stands.",
   "ask": [
    "He holds his sword in his left hand, as in today's picture. Keep him left-handed, or right-handed like the players?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.585",
@@ -33,7 +99,8 @@
   "note": "Once at game speed, then once with the strike slowed down. Top row: away from you, then right. Bottom row: left, then toward you.",
   "ask": [
    "Does the swing away from you (top left) read as a hit?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.585",
@@ -45,7 +112,8 @@
   "note": "The fence, torches and graves are there ahead of you, and nothing moves as you cross. Monsters are kept calm for the film.",
   "ask": [
    "Does this one feel like one place too?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.585",
@@ -66,7 +134,8 @@
   "note": "Play it with your sound on. It winds up, strikes at the end of each swing, then settles. In the game it tolls about once a minute; the wait is cut short here.",
   "ask": [
    "Big enough a swing, or wilder?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.582",

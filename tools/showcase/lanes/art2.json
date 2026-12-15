@@ -3,6 +3,70 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.586",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "The bell tower",
+   "file": "v0.586-bell-quick.mp4",
+   "title": "DRAFT 1, quick: 7 short rings",
+   "note": "One ring every swing, 0.8 seconds apart. This is the one you leaned toward. Sound on; all three are louder here than in the game."
+  },
+  {
+   "version": "v0.586",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "The bell tower",
+   "file": "v0.586-bell-middle.mp4",
+   "title": "DRAFT 2, middle: 5 rings",
+   "note": "One ring every swing, 1.2 seconds apart. Each ring lasts a bit longer."
+  },
+  {
+   "version": "v0.586",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "The bell tower",
+   "file": "v0.586-bell-slow.mp4",
+   "title": "DRAFT 3, slow: 3 long rings",
+   "note": "One ring every swing, 2.1 seconds apart. The long ring you know; the bell swings slowly to match it."
+  },
+  {
+   "version": "v0.586",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "The bell tower",
+   "title": "Which bell?",
+   "note": "In all three, each ring starts right as the bell reaches the end of its swing. The bell now in the game still has silent swings between its rings.",
+   "ask": [
+    "Quick, middle or slow?"
+   ],
+   "for": [
+    "v0.586-bell-quick.mp4",
+    "v0.586-bell-middle.mp4",
+    "v0.586-bell-slow.mp4"
+   ]
+  },
+  {
+   "version": "v0.586",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.586-skel-swing.gif",
+   "title": "LIVE: the swing, second pass",
+   "note": "Top left is new: away from you, he cocks the sword over his head and slashes right across the top. The bent sword tip is fixed in every direction. Once at game speed, then with the strike slowed down.",
+   "ask": [
+    "Does the swing away from you (top left) read now?"
+   ]
+  },
+  {
+   "version": "v0.586",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.586-skel-ingame.mp4",
+   "title": "LIVE: the crypt skeleton in the game",
+   "note": "He walks all eight ways and swings up, down, left or right. You jump from side to side on purpose."
+  },
+  {
    "version": "v0.585",
    "date": "2026-12-15",
    "lane": "art2",
@@ -12,7 +76,8 @@
    "note": "The real game, lit up so you can see. He swings at you from all four sides, then follows you around. You jump from side to side on purpose. Not in your game yet.",
    "ask": [
     "Happy with him? Then the rest of the undead get the same: the shambling corpse, the Skeleton King and the Weeping Bride."
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.585",
@@ -24,7 +89,8 @@
    "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Bottom right is the picture you approved, unchanged when he stands.",
    "ask": [
     "He holds his sword in his left hand, as in today's picture. Keep him left-handed, or right-handed like the players?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.585",
@@ -36,7 +102,8 @@
    "note": "Once at game speed, then once with the strike slowed down. Top row: away from you, then right. Bottom row: left, then toward you.",
    "ask": [
     "Does the swing away from you (top left) read as a hit?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.585",
@@ -48,7 +115,8 @@
    "note": "The fence, torches and graves are there ahead of you, and nothing moves as you cross. Monsters are kept calm for the film.",
    "ask": [
     "Does this one feel like one place too?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.585",
@@ -69,7 +137,8 @@
    "note": "Play it with your sound on. It winds up, strikes at the end of each swing, then settles. In the game it tolls about once a minute; the wait is cut short here.",
    "ask": [
     "Big enough a swing, or wilder?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.578",
@@ -229,116 +298,6 @@
    "file": "v0.570-wizwalk-views.gif",
    "title": "All four ways together",
    "note": "East and west have not changed."
-  },
-  {
-   "version": "v0.559",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Talk panel",
-   "file": "v0.559-talk-panel.gif",
-   "title": "LIVE: the gravedigger talks in the new panel",
-   "note": "Tap him, the panel opens, walk on while it is open, tap to close. The white ring marks the taps. Filmed just before your size B frames went in; the panel grows with them by itself.",
-   "ask": [
-    "His lines also stay in the chat log, as today. Keep that, or panel only?",
-    "Happy with it? Then everyone else in town gets the same panel."
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.559",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "The wizard's walk",
-   "file": "v0.559-wizwalk-views.gif",
-   "title": "The wizard walks: all four ways",
-   "note": "Standing, toward us, away, east, west. The specks on the ground slide at true speed.",
-   "ask": [
-    "Does his walk look right, so Code can build the tutorial on it?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.559",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "The wizard's walk",
-   "file": "v0.559-wizwalk-town.gif",
-   "title": "The wizard leading you into town",
-   "note": "Real game, true speed. He only does this when the tutorial calls him; today he stays at his orb.",
-   "ask": [
-    "When he stops he always turns to face you. Fine?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.559",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Crows",
-   "file": "v0.559-crow-perch.gif",
-   "title": "LIVE: crows leave and come back",
-   "note": "The gravedigger's corner. They fly right off the screen, then fly back in and land. Only the time away is shortened for the clip.",
-   "ask": [
-    "Do the crows show up well enough in the dark graveyard?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.559",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Crows",
-   "file": "v0.559-crow-ground.gif",
-   "title": "LIVE: a crow on the ground",
-   "note": "Crossroads. Its shadow stays on the ground as it climbs. Time away shortened."
-  },
-  {
-   "version": "v0.559",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Crows",
-   "file": "v0.559-crow-wings.gif",
-   "title": "The new wing pictures, enlarged",
-   "note": "Sitting, take-off, flaps, glide, landing.",
-   "ask": [
-    "The sitting crow is the old picture. Redraw it to match the new flying ones?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.559",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Greyfang",
-   "file": "v0.559-greyfang-prints.gif",
-   "title": "LIVE: Greyfang's paw prints on his loop",
-   "note": "Your note: here and there along the circle he roams, six spots, pointing the way he walks. Real game, true speed.",
-   "ask": [
-    "Clear enough, or a touch darker?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.559",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Zone entrances",
-   "file": "v0.559-entrance-in.gif",
-   "title": "LIVE: crossroads into Wolfwood",
-   "note": "The trees, ground and road now match on both sides. The paw prints came off this road (your call). Wolves kept calm for the film.",
-   "ask": [
-    "Does it feel like one place now, so the other entrances get the same treatment?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.559",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Zone entrances",
-   "file": "v0.559-entrance-back.gif",
-   "title": "LIVE: and walking back",
-   "note": "Same road, same trees, the other way."
   }
  ]
 }

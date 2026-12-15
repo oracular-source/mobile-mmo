@@ -3,7 +3,7 @@ exactly what was reviewed. Wolves (pilot round 4 + the W5 teeth fix): tools/dir_
 Old Scar 'oldscar', plus his rend in 4 directions from tools/dir_rend.py) and tools/dir_greyfang3.py ('greyfang');
 W5 (owner approved Dec 13, round 8): tools/dir_boar.py ('boar'), tools/dir_smallrats.py ('rat', 'trat', 'crat'),
 tools/dir_bigrats.py ('brat', 'palerat', 'gnaw'; Gnawbone has his own left views AND left side bites 'w'),
-tools/dir_beetles.py ('beetle', 'ironshell'). Each tool's own preview anchoring is turned into the game's ox / by.
+tools/dir_beetles.py ('beetle', 'ironshell'); M8: tools/dir_skel.py ('skel', the crypt skeleton). Each tool's own preview anchoring is turned into the game's ox / by.
 Re-run after changing any of those tools: python3 tools/wolf_export.py
 
 Output per game image key (the mob's def.img):
@@ -24,6 +24,7 @@ sys.path.insert(0, HERE)
 import ns_wolves as W  # noqa: E402
 import dir_wolf3 as DW  # noqa: E402
 import dir_greyfang3 as DG  # noqa: E402
+import dir_skel as DSk  # noqa: E402
 import dir_boar as DBo, dir_smallrats as DSr, dir_bigrats as DBr, dir_beetles as DBe, dir_rend as DR  # noqa: E402
 
 OUT = os.path.join(HERE, '..', 'js', 'data', 'mob_dirs.js')
@@ -93,6 +94,12 @@ def build():
             base = 0 if d == 'e' else sw - len(f[0]) if d == 'w' else (max(sw, len(f[0])) - len(f[0])) // 2 - (max(sw, len(f[0])) - sw) // 2
             R[d].append({'rows': f, 'ox': base + F['ox'], 'by': F['by']})
     M['oldscar']['r'] = R; M['oldscar']['rt'] = list(DR.REND_T)
+    # Two-legged monsters (M8, Dec 15): their tool already gives ox / by, and they have their own left views and swings (sword hand)
+    M['skel'] = DSk.export()
+    for d, v in M['skel']['v'].items():
+        for f in [v['stand']] + v['walk']: check(f, 'skel ' + d); check_pal([f], M['skel']['pal'], 'skel ' + d); assert (len(f[0]), len(f)) == (len(v['stand'][0]), len(v['stand'])) or f is not v['stand']
+    for d, fr in M['skel']['b'].items():
+        for k in KEYS: check(fr[k]['rows'], 'skel swing %s %s' % (d, k)); check_pal([fr[k]['rows']], M['skel']['pal'], 'skel swing ' + d)
     return M
 
 

@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 15',items:[
+    'Crypt skeletons now turn to face you: they walk in all 8 directions and swing their swords up, down, left or right at you.',
     'The crossroads and the Sunken Graveyard now join up: you see the graveyard ahead before you get there, and nothing jumps when you cross. You can wade across along the creek too.',
     'The bell in the graveyard tower swings when it tolls.',
     'The Wizard\'s Orb has a new name: the Seeing Stone. It does everything it did before.',
