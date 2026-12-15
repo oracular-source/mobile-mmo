@@ -10,7 +10,16 @@ The shield rides the other arm and turns with it: full face front-on (s, se), ov
 of its face edge-on (ne, sw), its dark back (n small, nw full), only its rim behind him facing west.
 Arms: with a sword the hand comes out from the body as today's armed picture does (fist one pixel off the body, the
 sword upright from it); the off hand hangs where the shield hangs today (lowest skin pixel on its side).
-Run: python3 tools/player_dirs_armed.py -> docs/media/clips/v0.495-p8a-*.gif"""
+ROUND 2 (owner, Dec 14 18:27: "looks good until he turns all the way around and then it gets lost in the sauce ...
+you're introducing the shield a little too soon. It doesn't always have to be seen ... it can be in front of him ... hidden",
+look at pixel art of a sword-and-shield character turning, same size). Research (technique only; images on itch.io /
+OpenGameArt are blocked from here, so page text + the classic 16x24 games): small 8-direction knight sheets (16x16-24,
+e.g. itch.io 8-direction knight packs, A Link to the Past) carry the shield OUT IN FRONT, toward the way they walk, not
+hung on the side; turned away, the body hides it (a sliver of rim at most, often nothing); only the front views show
+its full face. Taken: (1) shield in front toward the facing; (2) north / north-west / north-east: hidden behind his body
+(north-east keeps one sliver at his far side as he turns); (3) west / south-west: it peeks out ahead of him, partly
+hidden. Kept: the sword (upright, as owner OK'd up to the turn), the bodies, colours.
+Run: python3 tools/player_dirs_armed.py [1|2] -> docs/media/clips/v0.495-p8a-*.gif (round 1), v0.497-p8a2-*.gif (round 2)"""
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
@@ -105,6 +114,13 @@ def views(w):
     for k, v in V.items():
         for f, g in v.items():
             assert len(g) == 18 and all(len(r) == 15 for r in g), (k, f, [len(r) for r in g])
+    if ROUND == 2:
+        SHIELD = {'s': (FACE, (4, 10), 'front'), 'se': (FACE, (4, 10), 'front'),
+                  'e': (FACE, (10, 10), 'front'),        # held out ahead of his chest, toward where he walks
+                  'ne': (SLIVER_R, (12, 10), 'back'),    # turning away: only a sliver peeks past his far side
+                  'n': None, 'nw': None,                 # his back to you: the body hides it
+                  'w': (SLIVER_L, (2, 10), 'back'),      # far arm, held ahead: its edge peeks out in front of him
+                  'sw': (FACE, (3, 10), 'back')}         # far arm, ahead and to his side: half its face behind him
     return V, GRIP, SHIELD
 
 
@@ -118,7 +134,7 @@ def compose(rows, pal, view, GRIP, SHIELD, wpn, shd):
     items = []
     if wpn:
         (gx, gy), lay = GRIP[view]; items.append((srows, spal, (gx, gy), lay == 'front', 0))
-    if shd:
+    if shd and SHIELD[view]:
         g, a, lay = SHIELD[view]; items.append((g, SH_PAL, a, lay == 'front', -1))
     for it, ip, a, fr, oy in sorted(items, key=lambda t: t[3]):     # behind-layer items first
         cur = stack(cur, it, ip, a, fr, oy)
@@ -151,6 +167,7 @@ def stack(cur, item, ipal, anchor, front, oy, pad=6):
 def hexc(c): return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 
 
+ROUND = int(sys.argv[1]) if len(sys.argv) > 1 else 2
 ORDER = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw']
 
 
@@ -175,7 +192,7 @@ def main():
     V, GRIP, SHIELD = views(w)
     for name, wpn, shd in (('both', 1, 1), ('sword', 1, 0), ('shield', 0, 1)):
         fr = [strip(V, pal, GRIP, SHIELD, f, wpn, shd) for f in ('a', 's', 'b', 's')]
-        P.save('v0.495-p8a-warrior-%s-walk8.gif' % name, fr, 180, 5)
+        P.save(('v0.495-p8a-' if ROUND == 1 else 'v0.497-p8a2-') + 'warrior-%s-walk8.gif' % name, fr, 180, 5)
     tt = []
     for v in ORDER + ORDER:
         pts = compose(V[v]['s'], pal, v, GRIP, SHIELD, 1, 1)
@@ -184,8 +201,8 @@ def main():
         for (x, y), c in pts.items():
             if 0 <= x < 27 and 0 <= y < 30: im.putpixel((x, y), hexc(c))
         tt.append(im)
-    P.save('v0.495-p8a-warrior-turntable.gif', tt, 450, 8)
-    json.dump({'V': V, 'GRIP': GRIP, 'SHIELD': {k: [v[0], v[1], v[2]] for k, v in SHIELD.items()}},
+    P.save(('v0.495-p8a-' if ROUND == 1 else 'v0.497-p8a2-') + 'warrior-turntable.gif', tt, 450, 8)
+    json.dump({'V': V, 'GRIP': GRIP, 'SHIELD': {k: (list(v) if v else None) for k, v in SHIELD.items()}},
               open(os.path.join(P.HERE, 'player_dirs_warrior_armed.json'), 'w'), indent=1)
 
 

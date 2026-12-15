@@ -13640,7 +13640,8 @@
    "Does he read as the same armed Warrior all the way round?",
    "Sword held upright in every direction (like today), or lowered and pointing forward when he faces east and west?",
    "Shield from behind (north, north-west): does the dark back with the strap read, or show the wood face instead?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.495",
@@ -13649,7 +13650,8 @@
   "lane": "animation",
   "file": "v0.495-p8a-warrior-turntable.gif",
   "title": "Armed Warrior turning in place",
-  "note": "Same draft, standing, one view at a time round the clock."
+  "note": "Same draft, standing, one view at a time round the clock.",
+  "answered": true
  },
  {
   "version": "v0.495",
@@ -13658,7 +13660,8 @@
   "lane": "animation",
   "file": "v0.495-p8a-warrior-sword-walk8.gif",
   "title": "Sword only (no shield equipped)",
-  "note": "What he looks like with a sword and an empty off hand."
+  "note": "What he looks like with a sword and an empty off hand.",
+  "answered": true
  },
  {
   "version": "v0.495",
@@ -13667,6 +13670,38 @@
   "lane": "animation",
   "file": "v0.495-p8a-warrior-shield-walk8.gif",
   "title": "Shield only (no weapon)",
-  "note": "What he looks like with just the shield, arm hanging."
+  "note": "What he looks like with just the shield, arm hanging.",
+  "answered": true
+ },
+ {
+  "version": "v0.497",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.497-p8a2-warrior-both-walk8.gif",
+  "title": "Armed Warrior round 2: shield held ahead, hidden from behind",
+  "note": "Your notes: the shield came in too soon and got lost once he turned round. Research (small 8-direction knight sprites at our size, the classic Zelda-style way): the shield is carried out in front, toward where he walks, and his body hides it when he faces away. So now: north and north-west no shield at all, north-east one sliver peeking at his far side, east held ahead of his chest, west and south-west its edge peeking out ahead of him, full face only from the front. Order: north, north-east, east, south-east, south, south-west, west, north-west.",
+  "ask": [
+   "Does the turn read naturally now?",
+   "Facing east: is the shield ahead of his chest too big, or right?"
+  ]
+ },
+ {
+  "version": "v0.497",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.497-p8a2-warrior-turntable.gif",
+  "title": "Round 2 turning in place",
+  "note": "Standing, one view at a time round the clock."
+ },
+ {
+  "version": "v0.497",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.497-p8a2-warrior-shield-walk8.gif",
+  "title": "Round 2, shield only (no weapon)",
+  "note": "Just the shield, arm hanging, same rules."
  }
 ]
