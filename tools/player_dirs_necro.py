@@ -64,8 +64,13 @@ def casts():
     return clear_face(cx)
 
 
+# the skull faces where he faces: its eyes show only in the three front views (owner, Dec 15); bare bone in the others
+SEEN = {v: 'back' for v in ('n', 'ne', 'nw', 'e', 'w')}
+PICS = {'back': [["bb", "bB", ".H"], ["bbb", "bbB", "BBB", ".H."], ["bbb", "bbB", "BBB", ".H."], ["bgb", "bbb", "bbB", "BBB", "b.b", ".H."]]}
+
+
 def build(D, O):
-    cx = casts(); d = dict(views('bare'), arm={'V': views('arm'), 'w': GRIP, 'o': OFF, 'sh': {}, 'cx': cx, 'cxe': clear_face(bare_casts(cx))})
+    cx = casts(); d = dict(views('bare'), arm={'V': views('arm'), 'w': GRIP, 'o': OFF, 'ov': SEEN, 'og': PICS, 'sh': {}, 'cx': cx, 'cxe': clear_face(bare_casts(cx))})
     for V in (d, d['arm']['V']):
         for v in ORDER:
             for f in 'sab':

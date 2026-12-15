@@ -1,5 +1,59 @@
 [
  {
+  "version": "v0.589",
+  "date": "2026-12-15",
+  "tag": "Character: 8 directions, robes",
+  "lane": "animation",
+  "file": "v0.589-necro-walk.gif",
+  "title": "LIVE: Necromancer walking, with your fix",
+  "note": "The skull's eyes show only when he faces you (bottom row)."
+ },
+ {
+  "version": "v0.589",
+  "date": "2026-12-15",
+  "tag": "Character: 8 directions, robes",
+  "lane": "animation",
+  "file": "v0.589-necro-attack-slow.gif",
+  "title": "LIVE: Necromancer, Lifetap, slowed, with your fix",
+  "note": "The skull's eyes show only when he faces you (bottom row)."
+ },
+ {
+  "version": "v0.589",
+  "date": "2026-12-15",
+  "tag": "Character: 8 directions, robes",
+  "lane": "animation",
+  "file": "v0.589-magician-walk.gif",
+  "title": "LIVE: Magician walking, with your fix",
+  "note": "From behind, the book is tucked upright against his side with his hand under it, not held out like a plate."
+ },
+ {
+  "version": "v0.589",
+  "date": "2026-12-15",
+  "tag": "Character: 8 directions, robes",
+  "lane": "animation",
+  "file": "v0.589-magician-attack-slow.gif",
+  "title": "LIVE: Magician, Elemental Lash, slowed, with your fix",
+  "note": "From behind, the book is tucked upright against his side with his hand under it, not held out like a plate."
+ },
+ {
+  "version": "v0.589",
+  "date": "2026-12-15",
+  "tag": "Character: 8 directions, robes",
+  "lane": "animation",
+  "file": "v0.589-shaman-walk.gif",
+  "title": "LIVE: Shaman walking, with your fix",
+  "note": "The totem is a flat board: its carved face shows only when he faces you. From the side it is a plain straight piece of wood, from behind its plain back. Facing east the spear moved out a pixel so the wood shows."
+ },
+ {
+  "version": "v0.589",
+  "date": "2026-12-15",
+  "tag": "Character: 8 directions, robes",
+  "lane": "animation",
+  "file": "v0.589-shaman-attack-slow.gif",
+  "title": "LIVE: Shaman, Spear Jab, slowed, with your fix",
+  "note": "The totem is a flat board: its carved face shows only when he faces you. From the side it is a plain straight piece of wood, from behind its plain back. Facing east the spear moved out a pixel so the wood shows."
+ },
+ {
   "version": "v0.587",
   "date": "2026-12-15",
   "lane": "art2",
@@ -158,7 +212,8 @@
   "note": "Your note: the arm was too long south-east and south-west. It reaches about 2 pixels less now; the other directions are the same.",
   "ask": [
    "Arm length right now?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.582",
@@ -175,11 +230,12 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-necro-walk.gif",
-  "title": "DRAFT: Necromancer walking, 8 directions",
+  "title": "LIVE: Necromancer walking, 8 directions",
   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Staff and skull. The hood point stays on the same side of him as he turns; from behind it is a plain hood.",
   "ask": [
    "From the back corners you see a dark sliver of the hood opening. Keep it?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.582",
@@ -187,7 +243,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-necro-attack-slow.gif",
-  "title": "DRAFT: Necromancer, Lifetap, slowed",
+  "title": "LIVE: Necromancer, Lifetap, slowed",
   "note": "Same casting as the Wizard: raise, point at the enemy, and the spell leaves from the tip."
  },
  {
@@ -196,7 +252,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-necro-attack.gif",
-  "title": "DRAFT: Necromancer, Lifetap, true speed",
+  "title": "LIVE: Necromancer, Lifetap, true speed",
   "note": "Same clip at game speed."
  },
  {
@@ -205,7 +261,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-bare-necro-walk.gif",
-  "title": "DRAFT: Necromancer with nothing in hand",
+  "title": "LIVE: Necromancer with nothing in hand",
   "note": "Laid out like a compass: top is walking away from you, bottom is toward you."
  },
  {
@@ -214,7 +270,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-bare-necro-attack-slow.gif",
-  "title": "DRAFT: Necromancer bare-handed, slowed",
+  "title": "LIVE: Necromancer bare-handed, slowed",
   "note": "Open hand at the enemy, with the shorter arms."
  },
  {
@@ -223,11 +279,12 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-enchanter-walk.gif",
-  "title": "DRAFT: Enchanter walking, 8 directions",
+  "title": "LIVE: Enchanter walking, 8 directions",
   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Scepter and pendulum; the pendulum swings as you walk. The white mask shows from the front and side, with a thin edge of it from the back corners.",
   "ask": [
    "Is the mask still right when the Enchanter faces you straight on?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.582",
@@ -235,7 +292,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-enchanter-attack-slow.gif",
-  "title": "DRAFT: Enchanter, Mind Lash, slowed",
+  "title": "LIVE: Enchanter, Mind Lash, slowed",
   "note": "Same casting as the Wizard: raise, point at the enemy, and the spell leaves from the tip."
  },
  {
@@ -244,7 +301,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-enchanter-attack.gif",
-  "title": "DRAFT: Enchanter, Mind Lash, true speed",
+  "title": "LIVE: Enchanter, Mind Lash, true speed",
   "note": "Same clip at game speed."
  },
  {
@@ -253,7 +310,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-bare-enchanter-walk.gif",
-  "title": "DRAFT: Enchanter with nothing in hand",
+  "title": "LIVE: Enchanter with nothing in hand",
   "note": "Laid out like a compass: top is walking away from you, bottom is toward you."
  },
  {
@@ -262,7 +319,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-bare-enchanter-attack-slow.gif",
-  "title": "DRAFT: Enchanter bare-handed, slowed",
+  "title": "LIVE: Enchanter bare-handed, slowed",
   "note": "Open hand at the enemy, with the shorter arms."
  },
  {
@@ -271,11 +328,12 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-magician-walk.gif",
-  "title": "DRAFT: Magician walking, 8 directions",
+  "title": "LIVE: Magician walking, 8 directions",
   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Short scepter and spellbook. The book stays at his side while he casts. From behind you see only the red flame hood.",
   "ask": [
    "Is the book a good size from behind, or too much sticking out?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.582",
@@ -283,7 +341,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-magician-attack-slow.gif",
-  "title": "DRAFT: Magician, Elemental Lash, slowed",
+  "title": "LIVE: Magician, Elemental Lash, slowed",
   "note": "Same casting as the Wizard: raise, point at the enemy, and the spell leaves from the tip."
  },
  {
@@ -292,7 +350,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-magician-attack.gif",
-  "title": "DRAFT: Magician, Elemental Lash, true speed",
+  "title": "LIVE: Magician, Elemental Lash, true speed",
   "note": "Same clip at game speed."
  },
  {
@@ -301,7 +359,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-bare-magician-walk.gif",
-  "title": "DRAFT: Magician with nothing in hand",
+  "title": "LIVE: Magician with nothing in hand",
   "note": "Laid out like a compass: top is walking away from you, bottom is toward you."
  },
  {
@@ -310,7 +368,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-bare-magician-attack-slow.gif",
-  "title": "DRAFT: Magician bare-handed, slowed",
+  "title": "LIVE: Magician bare-handed, slowed",
   "note": "Open hand at the enemy, with the shorter arms."
  },
  {
@@ -319,11 +377,12 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-druid-walk.gif",
-  "title": "DRAFT: Druid walking, 8 directions",
+  "title": "LIVE: Druid walking, 8 directions",
   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Crook and berry sprig, leaf crown all the way round.",
   "ask": [
    "The crook leans outward a little, or its hook hides behind the head. Good?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.582",
@@ -331,7 +390,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-druid-attack-slow.gif",
-  "title": "DRAFT: Druid, Thornlash, slowed",
+  "title": "LIVE: Druid, Thornlash, slowed",
   "note": "Same casting as the Wizard: raise, point at the enemy, and the spell leaves from the tip."
  },
  {
@@ -340,7 +399,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-druid-attack.gif",
-  "title": "DRAFT: Druid, Thornlash, true speed",
+  "title": "LIVE: Druid, Thornlash, true speed",
   "note": "Same clip at game speed."
  },
  {
@@ -349,7 +408,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-druid-aim.gif",
-  "title": "DRAFT: Druid charging Starfire while the enemy circles, true speed",
+  "title": "LIVE: Druid charging Starfire while the enemy circles, true speed",
   "note": "Keeps turning with it, like the Wizard. The glow sits on the end of the hook."
  },
  {
@@ -358,7 +417,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-bare-druid-walk.gif",
-  "title": "DRAFT: Druid with nothing in hand",
+  "title": "LIVE: Druid with nothing in hand",
   "note": "Laid out like a compass: top is walking away from you, bottom is toward you."
  },
  {
@@ -367,7 +426,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-bare-druid-attack-slow.gif",
-  "title": "DRAFT: Druid bare-handed, slowed",
+  "title": "LIVE: Druid bare-handed, slowed",
   "note": "Open hand at the enemy, with the shorter arms."
  },
  {
@@ -376,11 +435,12 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-shaman-walk.gif",
-  "title": "DRAFT: Shaman walking, 8 directions",
+  "title": "LIVE: Shaman walking, 8 directions",
   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Spear and totem, bone horns. From the side, one horn sweeps back.",
   "ask": [
    "From behind, the fur cap reads a bit like long hair. Fine, or make the cap stand out?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.582",
@@ -388,7 +448,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-shaman-attack-slow.gif",
-  "title": "DRAFT: Shaman, Spear Jab, slowed",
+  "title": "LIVE: Shaman, Spear Jab, slowed",
   "note": "A straight thrust at the enemy: spear level, then out fast."
  },
  {
@@ -397,7 +457,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-shaman-attack.gif",
-  "title": "DRAFT: Shaman, Spear Jab, true speed",
+  "title": "LIVE: Shaman, Spear Jab, true speed",
   "note": "Same clip at game speed."
  },
  {
@@ -406,7 +466,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-cast-shaman-attack-slow.gif",
-  "title": "DRAFT: Shaman, Sicken, slowed",
+  "title": "LIVE: Shaman, Sicken, slowed",
   "note": "His spells point the spear the way the Wizard points his staff."
  },
  {
@@ -415,7 +475,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-bare-shaman-walk.gif",
-  "title": "DRAFT: Shaman with nothing in hand",
+  "title": "LIVE: Shaman with nothing in hand",
   "note": "Laid out like a compass: top is walking away from you, bottom is toward you."
  },
  {
@@ -424,7 +484,7 @@
   "tag": "Character: 8 directions, robes",
   "lane": "animation",
   "file": "v0.582-bare-shaman-attack-slow.gif",
-  "title": "DRAFT: Shaman bare-handed, slowed",
+  "title": "LIVE: Shaman bare-handed, slowed",
   "note": "Three punches: straight, low, left cross."
  },
  {

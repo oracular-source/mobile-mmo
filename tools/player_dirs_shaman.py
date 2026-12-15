@@ -156,10 +156,23 @@ def casts():
     return {'arm': 'n', 'v': o}
 
 
+# the totem is a flat carved board facing the way he faces: side-on only its plain wooden edge shows, from behind its plain
+# back; the carved face only in the three front views (owner, Dec 15)
+SEEN = {'e': 'side', 'w': 'near', 'n': 'back', 'ne': 'back', 'nw': 'back'}
+PICS = {'side': [["b", "o", "o", "H", "o"], ["c", "c", "o", "o", "H", "o"], ["c", "c", "c", "o", "o", "H", "o"], ["c", "c", "c", "c", "o", "o", "H", "o"]],
+        'back': [[".b.", "bob", ".o.", ".H.", ".o."], ["ccc", "ccc", ".o.", ".o.", ".H.", ".o."], ["f..", "ccc", "ccc", ".o.", ".o.", ".H.", ".o."],
+                 ["b.b", "ccc", "ccc", "ccc", ".o.", ".o.", ".H.", ".o."]]}
+PICS['near'] = [['k' + r + 'k' for r in g] for g in PICS['side']]   # in front of his body it needs its own black edges (k)
+GRIP['e'] = [14, 9, 1, 0]   # the spear a pixel further out, so the totem's edge stands clear between it and his face
+OFF['e'] = ['held', 12, 9, 1, 0, 0]; OFF['w'] = ['held', 8, 11, 1, 0, 0]
+
+
 def build(D, O):
     cx = casts(); p1 = punch(0)
-    d = dict(views('bare'), arm={'V': views('arm'), 'w': GRIP, 'o': OFF, 'sh': {}, 'sw': jab(), 'mv': {'p1': p1, 'p2': punch(0, 1), 'p3': punch(1), 'main': p1},
+    d = dict(views('bare'), arm={'V': views('arm'), 'w': GRIP, 'o': OFF, 'ov': SEEN, 'og': PICS, 'sh': {}, 'sw': jab(), 'mv': {'p1': p1, 'p2': punch(0, 1), 'p3': punch(1), 'main': p1},
                                  'cx': cx, 'cxe': bare_casts(cx)})
+    for g in d['arm']['V']['e'].values():
+        assert g[9].endswith('nSk'); g[9] = g[9][:-2] + 'nS'
     for V in (d, d['arm']['V']):
         for v in ORDER:
             for f in 'sab':

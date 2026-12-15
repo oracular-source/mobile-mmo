@@ -94,8 +94,14 @@ def bare_casts(cx):
     o['v']['s']['b'][5]['tp'] = cx['v']['s']['b'][5]['tp']; return o
 
 
+# from behind the book is tucked upright against his side, spine out, his hand under it (owner, Dec 15: it stuck out like a plate)
+SEEN = {v: 'back' for v in ('n', 'ne', 'nw')}
+PICS = {'back': [["pp", "cc", "cc", "Hc"], ["pp", "cc", "sc", "cc", "Hc"], ["pp", "yy", "cc", "sc", "Hc"], ["pp", "yy", "cg", "cg", "yy", "Hc"]]}
+for _v in SEEN: OFF[_v] = ['held', 1, 13, 1, 0, 0]
+
+
 def build(D, O):
-    cx = casts(); d = dict(views('bare'), arm={'V': views('arm'), 'w': GRIP, 'o': OFF, 'sh': {}, 'cx': cx, 'cxe': bare_casts(cx)})
+    cx = casts(); d = dict(views('bare'), arm={'V': views('arm'), 'w': GRIP, 'o': OFF, 'ov': SEEN, 'og': PICS, 'sh': {}, 'cx': cx, 'cxe': bare_casts(cx)})
     for V in (d, d['arm']['V']):
         for v in ORDER:
             for f in 'sab':

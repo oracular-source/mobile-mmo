@@ -424,6 +424,9 @@ function p8Tip(wid,deg){const t=ITEMS[wid],W=typeof WEAPON_TIP!=='undefined'&&WE
 // Something held in the off hand (a second dagger, a scroll, an orb), turned to an angle round the fist: its drawing in
 // js/data/offhands.js marks the grip with H. deg 0 = as drawn there.
 // fi: which swing picture, for things that hang (the Enchanter's pendulum swings as you walk).
+// A held item with a front (a skull's eyes, a totem's face, a book) is drawn from the side or the back in the other views:
+// arm.ov = view -> picture name, arm.og = name -> its rows for each look (owner, Dec 15). Same colours as the front.
+function p8From(L,A,view,n){const g=A.ov&&A.og[A.ov[view]];return g?Object.assign({},L,{g:g[n]||g[1]}):L}
 function p8Held(L,deg,fi){const g=(Array.isArray(L.g[0])?L.g[(fi||0)%L.g.length]:L.g),y=g.findIndex(r=>r.indexOf('H')>=0);
   return p8Turn('sword',[g.map(r=>r.replace(/[oOIi]/g,c=>({o:'\u0001',O:'\u0002',I:'\u0003',i:'\u0004'})[c]).replace('H','o')),y],deg||0).map(t=>[t[0],t[1],({'\u0001':'o','\u0002':'O','\u0003':'I','\u0004':'i'})[t[2]]||t[2]])}
 function p8Hand(L){const r=L.g.find(r=>r.indexOf('H')>=0);return L.p.q||L.p[r[r.indexOf('H')-1]]||L.p.p||L.p.t}
@@ -431,7 +434,7 @@ function p8Arm(rows,pal,view,A,cls,wid,ol,hip,fi){
   const P=new Map(),key=(x,y)=>(x+64)*256+y+64,INK='#0b0a0f',items=[];
   rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.'&&pal[r[x]])P.set(key(x,y),pal[r[x]])});
   if(wid){const t=ITEMS[wid],T=WEAPON_LOOKS[t.wt],L=T[t.look]||T[Math.min(4,t.look)],g=A.w[view];items.push({pts:p8Turn(t.wt,L,g[3]||0),p:weaponPal(cls,wid),x:g[0],y:g[1],f:g[2],fist:1})}
-  if(ol&&A.o[view][0]==='held'){const O=p8Off(cls,A),pink=ol[0]==='p',L=O.looks[pink?1:+ol]||O.looks[1],s=A.o[view];
+  if(ol&&A.o[view][0]==='held'){const O=p8Off(cls,A),pink=ol[0]==='p',L=p8From(O.looks[pink?1:+ol]||O.looks[1],A,view,pink?1:+ol),s=A.o[view];
     items.push({pts:p8Held(L,s[5],fi),p:pink?pinkPal(L.p,OFFHAND_PINK[ol.slice(1)]||OFFHAND_PINK.mal):L.p,x:s[1],y:s[2]+s[4],f:s[3],fist:1})}
   else if(ol){const O=p8Off(cls,A),pink=ol[0]==='p',n=pink?1:+ol,L=O.looks[n]||O.looks[1],s=A.o[view],g=s[0]==='face'?L.g:A.sh[s[0]][n],hy=g.findIndex(r=>r.indexOf('H')>=0);
     const hx=g[hy].indexOf('H'),p=pink?(A.off?Object.assign({},L.p,OFFHAND_LUTE_PINK):pinkPal(L.p,OFFHAND_PINK[ol.slice(1)]||OFFHAND_PINK.mal)):L.p,q=[];
@@ -529,7 +532,7 @@ function p8Swing(G,W,view,beat,leg){
   let sh=null,shF=0,two=null;if(ol){const O=p8Off(cls,A),pink=ol[0]==='p',n=pink?1:+ol,K=O.looks[n]||O.looks[1],s=A.o[view],
     sp=pink?(A.off?Object.assign({},K.p,OFFHAND_LUTE_PINK):pinkPal(K.p,OFFHAND_PINK[ol.slice(1)]||OFFHAND_PINK.mal)):K.p;sh=new Map();shF=s[3];
     if(s[0]==='held'){const f2=b.a2&&b.a2[b.a2.length-1],m=f2||[s[1]+sx,s[2]+s[4]+sy]; // held: it goes where that hand goes
-      p8Held(K,f2?b.d2||0:s[5],[0,1,3][leg]).forEach(t=>sh.set(key(m[0]+t[0],m[1]+t[1]),sp[t[2]]||INK));if(f2){two=sh;sh=null}}
+      p8Held(p8From(K,A,view,n),f2?b.d2||0:s[5],[0,1,3][leg]).forEach(t=>sh.set(key(m[0]+t[0],m[1]+t[1]),sp[t[2]]||INK));if(f2){two=sh;sh=null}}
     else{const g=s[0]==='face'?K.g:A.sh[s[0]][n],hy=g.findIndex(r=>r.indexOf('H')>=0),hx=g[hy].indexOf('H');
       g.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')sh.set(key(s[1]+x-hx+sx,s[2]+s[4]+y-hy+sy),r[x]==='H'?p8Hand({g:K.g,p:sp}):sp[r[x]]||INK)})}}
   if(sh&&!shF)p8Lay(P,sh,false);
