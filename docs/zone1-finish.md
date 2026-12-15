@@ -30,6 +30,16 @@ Owner, Dec 13 (Desk): **everything moves into Zone 1, the love pass included.** 
 
 - **The world adds up geographically (owner, Dec 14 16:21: "a problem we need to take care of early in Zone 1").** Seen stitched together, the areas don't connect: rivers, roads and ground should carry across borders and make sense (e.g. where does the graveyard's water come from?). One Zone 1 pass when it makes sense, with Art 2's edges card (ED1); the rules it finds go into `docs/area-rules.md` so Zone 2 is laid out right from the start.
 
+## Where it stands (Desk, Dec 14 21:50)
+- **A, fix and tune:** nearly done. Left: mana pass, what teammates can't see (MP1), a duo run.
+- **B, the first hour:** tutorial script approved, not built; UI: first pilot of three cards in the game.
+- **C, love pass:** done: hitboxes, walk-behind, flames, closed edges, Town 1 and the bank, the animals in 8 directions, ambience and spell sounds. Started: player classes (the Warrior walks; 13 to go), living world. Not started: skill animations, undead/cult/bosses in 8 directions, music.
+- **D, final walk:** not started.
+
+**Proposed must-have line for the love pass (waiting on the owner), so it has an end:**
+- *Before friends get it:* every class walks and does its main attack in 8 directions; one signature skill animated per class; undead, cult and bosses face you; every monster and boss move has a sound; one music loop in the main places; critters and wind you can see.
+- *After friends have it:* every other skill animation, horse redraw, drowned dead's own look, the rest of the flavour ideas.
+
 ## Phase D: the final walk (everyone)
 - Desk's Zone 1 polish audit: walk every area, screenshot, one page of rough spots.
 - Dungeon 1 route review with the owner (done Dec 14: the cistern, 2 drowned-dead packs on floor 2, Art 2 PT4(2)), then more packs between the Drowned Prior and the Bellringer; Gnawbone's nest from any side; the crypt coffin candle.
