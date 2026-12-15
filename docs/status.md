@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table (**keep it to Last / Next / Waiting on owner, one line each**) and adds its own lines under Last shipped (**keep 15; move older lines to `docs/archive.md`**); push.sh merges status.md clashes on its own.
 
-**Live version: v0.535** (Dec 14, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.536** (Dec 14, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Dec 13):** finish Zone 1 with everything in it, love pass included (`docs/zone1-finish.md`: fix and tune → tutorial and UI → love pass → final walk). When it goes to more friends is the owner's open call. Release roadmap on the board.
 
