@@ -146,6 +146,7 @@ function sfxLen(R){let e=0;(R&&R.layers||[]).forEach(L=>{const st=(L.at||0)+(L.a
 function sfxAfterDeath(m){
   // the Skeleton King dies in beats (bats home, sword up, crumble, sword landing): loot waits for that to finish
   const K=m&&m.kh&&typeof fxo!=='undefined'&&fxo.filter(f=>f.k==='kingend').pop();if(K)return K.tc+KH_SETTLE+LOOT_BEAT;
+  if(m&&m.type==='boss1')return sfxLen(SOUNDS.king_crumble)+LOOT_BEAT; // killed before he tore his head off: he just crumbles
   const f=m&&typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type],R=f&&SOUNDS['die_'+f.fam];
   return R?Math.max(LOOT_WAIT,sfxLen(R)/(f.p||1)+LOOT_BEAT):LOOT_WAIT}
 // ids = item ids; wait = seconds before the sound (sfxAfterDeath after a kill, 0 when you take something by hand).

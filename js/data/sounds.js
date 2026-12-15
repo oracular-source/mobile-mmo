@@ -295,6 +295,17 @@ const SOUNDS={
   bride_wail:{max:2,gap:0.2,jit:0.03,vol:0.292,rev:0.24,layers:[{wave:'triangle',f0:520,f1:1180,drop:0.16,dur:0.22,att:0.05,vol:0.4,vib:[7,40]},{wave:'triangle',f0:1180,f1:1120,drop:0.5,dur:0.55,att:0.08,vol:0.36,at:0.14,vib:[7,55]},{wave:'triangle',f0:1245,f1:1170,drop:0.5,dur:0.55,att:0.08,vol:0.26,at:0.16,vib:[6,60]},
     {wave:'sawtooth',f0:1180,f1:1120,drop:0.5,dur:0.5,att:0.08,vol:0.16,at:0.14,bp:1300,q:1.6,trem:[33,0.7]},{wave:'triangle',f0:1120,f1:470,drop:0.55,dur:0.55,att:0.06,vol:0.32,at:0.68,vib:[9,120]}]},
   dead_rise:{max:2,gap:0.2,jit:0.03,vol:0.321,rev:0.06,layers:[{wave:'noise',lp:700,lp1:350,fdur:0.5,dur:0.55,att:0.05,vol:0.6,drive:2,trem:[13,0.9]},{wave:'noise',bp:900,q:1.2,dur:0.4,att:0.04,vol:0.2,at:0.08,trem:[23,1]},{wave:'sine',f0:150,f1:85,drop:0.2,dur:0.3,att:0.02,vol:0.4}]},
+  // The Skeleton King's own voice (owner, Dec 14 22:52: the skeleton sounds, lower and heavier, with boss flair). Spotting
+  // you: his sword drags off the stone, big bones rattle up and a hollow growl rolls out of the empty ribs. His hit: a
+  // heavy iron chop with a bony knock (the shared thud plays under it like every monster's).
+  notice_king:{vol:0.878,rev:0.16,max:1,gap:1,jit:0.02,layers:[
+    {wave:'noise',bp:1500,bp1:2300,fdur:0.3,q:5,dur:0.2,att:0.12,vol:0.22,trem:[47,0.9]},{wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.3,modes:[[1130,34,0.25,0.12],[1710,36,0.2,0.08]]},
+    {wave:'impulse',fix:0.31,hit:0.003,at:0.16,modes:[[700,12,0.06,0.45],[1250,14,0.04,0.28]]},{wave:'impulse',fix:0.31,hit:0.003,at:0.24,p:1.12,modes:[[700,12,0.06,0.4],[1250,14,0.04,0.25]]},
+    {wave:'impulse',fix:0.31,hit:0.003,at:0.31,p:0.9,modes:[[700,12,0.06,0.45],[1250,14,0.04,0.28]]},{wave:'impulse',fix:0.31,hit:0.003,at:0.41,p:1.05,modes:[[700,12,0.06,0.35],[1250,14,0.04,0.2]]},
+    {wave:'sawtooth',f0:92,f1:68,drop:0.75,dur:0.65,att:0.16,vol:0.5,at:0.24,bp:430,bp1:300,fdur:0.8,q:2.4,drive:2.5,trem:[23,0.7]},{wave:'sawtooth',f0:93.5,f1:69,drop:0.75,dur:0.6,att:0.18,vol:0.25,at:0.26,bp:820,q:4,trem:[23,0.6]}]},
+  attack_king:{vol:1.010,rev:0.07,max:2,gap:0.08,jit:0.04,layers:[
+    {wave:'noise',bp:900,bp1:420,fdur:0.1,q:1.2,dur:0.1,att:0.012,vol:0.45},{wave:'impulse',fix:0.41,hit:0.003,ring:0.3,at:0.07,modes:[[620,24,0.12,0.3],[1180,30,0.16,0.2]]},
+    {wave:'impulse',fix:0.31,hit:0.004,at:0.08,modes:[[560,10,0.08,0.55],[1000,12,0.05,0.35]]},{wave:'noise',bp:420,q:0.8,dur:0.06,vol:0.5,at:0.07,drive:2}]},
   // Pink drop, the rarest sound (v0.287; v0.300 owner: the thump sounded like an electronic drum, removed): a short breath rushing in, then a church bell (hum, prime, a
   // brighter tierce, nominal as a beating pair, quiet upper partials) left to ring out with a faint shimmer. The bell is
   // the blue's grown-up cousin: same material, lower, bigger, longer. Long is fine: you hear it a few times in a playthrough.
@@ -419,7 +430,7 @@ const MOB_SFX={rat:{fam:'rat'},trat:{fam:'rat',p:0.95},crat:{fam:'rat',p:0.93},b
   beetle:{fam:'beetle'},ironshell:{fam:'beetle',p:0.75,v:1.25},boar:{fam:'boar'},dead:{fam:'dead'},bride:{fam:'bride',v:1.1},
   zealot:{fam:'cult'},ashcaller:{fam:'cult',p:1.07},chanter:{fam:'cult',p:1.15},summoner:{fam:'cult',p:0.93},mender:{fam:'cult',p:1.23},
   deacon:{fam:'cult',p:0.86},acolyte:{fam:'cult',p:0.8,v:1.15},prior:{fam:'cult',p:0.68,v:1.25},bellringer:{fam:'cult',p:0.62,v:1.25},
-  malrec:{fam:'cult',p:0.74,v:1.3},wisp:{fam:'wisp'},gwisp:{fam:'wisp',p:0.8,v:1.2},cwisp:{fam:'wisp',p:1.2,v:0.8}};
+  malrec:{fam:'cult',p:0.74,v:1.3},boss1:{fam:'king'},wisp:{fam:'wisp'},gwisp:{fam:'wisp',p:0.8,v:1.2},cwisp:{fam:'wisp',p:1.2,v:0.8}};
 // Under a monster's own attack sound the shared "hurt" thud plays at this level (owner, Nov 30: keep both)
 const HURT_UNDER=0.55;
 // Sound check (owner, Dec 14 21:28): every monster's notice and death cry at one level (notice ~-36.5 LUFS, death ~-38.5), about

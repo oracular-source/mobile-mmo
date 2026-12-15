@@ -99,4 +99,29 @@ const MOVE_TAKES={
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.11,modes:[[1540,30,0.1,0.16],[2310,36,0.12,0.13]]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.18,modes:[[1500,30,0.08,0.1],[2260,36,0.09,0.08]]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.23,modes:[[1520,30,0.06,0.06],[2280,36,0.07,0.05]]}]},
+  // ---- Round 4 (Dec 14 22:52): the Drowned Prior's hands, Malrec's Candle Wake, the cult's Ash Bolt and the Acolyte's Shadow Bolt.
+  // Grasp of the Deep, as the hands come up. A · the water bursts open in three places, then sucks back down
+  grasp_a:{vol:0.533,rev:0.14,layers:[{wave:'noise',bp:700,bp1:1300,fdur:0.1,q:0.9,dur:0.2,att:0.01,vol:0.6},{wave:'sine',f0:190,f1:420,drop:0.1,dur:0.12,att:0.01,vol:0.35},
+    {wave:'noise',bp:900,bp1:1600,fdur:0.1,q:1,dur:0.16,att:0.01,vol:0.45,at:0.09},{wave:'sine',f0:240,f1:520,drop:0.09,dur:0.1,att:0.01,vol:0.25,at:0.1},{wave:'noise',bp:780,bp1:1400,fdur:0.1,q:1,dur:0.18,att:0.01,vol:0.4,at:0.2},
+    {wave:'sine',f0:420,f1:130,drop:0.4,dur:0.35,att:0.06,vol:0.28,at:0.34,vib:[9,120]},{wave:'noise',bp:800,bp1:260,fdur:0.45,q:2,dur:0.4,att:0.08,vol:0.3,at:0.34}]},
+  // B · the drowned: the same burst, smaller, under a groan of several drowned voices that drags down
+  grasp_b:{vol:0.896,rev:0.24,layers:[{wave:'noise',bp:760,bp1:1400,fdur:0.1,q:1,dur:0.18,att:0.01,vol:0.5},{wave:'sine',f0:200,f1:440,drop:0.1,dur:0.1,att:0.01,vol:0.25},
+    {wave:'sawtooth',f0:128,f1:96,drop:0.9,dur:0.8,att:0.16,vol:0.35,bp:480,q:3,at:0.05,vib:[4,60]},{wave:'sawtooth',f0:152,f1:108,drop:0.9,dur:0.8,att:0.2,vol:0.28,bp:560,q:3.5,at:0.1,vib:[5,70]},{wave:'sawtooth',f0:191,f1:137,drop:0.9,dur:0.7,att:0.22,vol:0.2,bp:780,q:4,at:0.14,vib:[4.4,80]},
+    {wave:'noise',bp:520,q:3,dur:0.7,att:0.2,vol:0.16,at:0.1,trem:[11,0.9]}]},
+  // Candle Wake, on his pose: sparks cross 0.26-0.62 s, the flame stretches 0.56 s, the wisp tears free 0.94 s.
+  // A · tiny ember chimes cross the room, then the candle flares with a warm puff and a snap as the wisp tears off
+  wake_a:{vol:0.490,rev:0.2,layers:[{wave:'triangle',f0:1180,dur:0.14,att:0.004,vol:0.16,at:0.27},{wave:'triangle',f0:1400,dur:0.14,att:0.004,vol:0.16,at:0.38},{wave:'triangle',f0:1570,dur:0.16,att:0.004,vol:0.16,at:0.49},
+    {wave:'noise',bp:520,bp1:1100,fdur:0.35,q:1.3,dur:0.22,att:0.26,vol:0.4,at:0.57,trem:[26,0.5]},{wave:'sine',f0:196,f1:294,drop:0.35,dur:0.25,att:0.25,vol:0.22,at:0.57},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.93,modes:[[1300,10,0.04,0.4],[2300,12,0.03,0.3]]},{wave:'noise',bp:1400,q:1,dur:0.08,att:0.004,vol:0.3,at:0.93},{wave:'impulse',fix:0.5,hit:0.002,at:1.01,modes:[[2100,10,0.02,0.2]]}]},
+  // B · a low whispered prayer calls it, the wick spits and catches, and the wisp lets out a thin little cry
+  wake_b:{vol:0.652,rev:0.26,layers:[{wave:'sawtooth',f0:98,f1:92,drop:0.6,dur:0.4,att:0.1,vol:0.32,bp:520,bp1:760,fdur:0.4,q:4,at:0.1,trem:[7,0.8]},{wave:'noise',bp:1700,bp1:1100,fdur:0.4,q:3,dur:0.35,att:0.08,vol:0.18,at:0.12,trem:[8,1]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.58,modes:[[1700,9,0.02,0.35]]},{wave:'impulse',fix:0.47,hit:0.002,at:0.66,p:0.8,modes:[[1700,9,0.02,0.35]]},{wave:'impulse',fix:0.6,hit:0.002,at:0.71,p:1.2,modes:[[1700,9,0.02,0.3]]},{wave:'impulse',fix:0.22,hit:0.003,at:0.8,p:0.7,modes:[[1700,9,0.03,0.4]]},
+    {wave:'sine',f0:720,f1:1250,drop:0.16,dur:0.28,att:0.05,vol:0.2,at:0.92,vib:[8,50]},{wave:'noise',bp:1300,q:2,dur:0.2,att:0.03,vol:0.14,at:0.92}]},
+  // Ash Bolt, as it fires. A · a hot spit: a sharp crack and sparks · B · a heavy ember: a dull thump with grit raining off it
+  ash_a:{vol:1.084,rev:0.06,layers:[{wave:'noise',bp:1900,bp1:900,fdur:0.1,q:1,dur:0.1,att:0.003,vol:0.6},{wave:'impulse',fix:0.31,hit:0.003,modes:[[1100,8,0.05,0.5],[2000,10,0.03,0.35]]},
+    {wave:'impulse',fix:0.45,hit:0.002,at:0.07,modes:[[2100,9,0.02,0.3]]},{wave:'impulse',fix:0.6,hit:0.002,at:0.12,p:0.8,modes:[[2100,9,0.02,0.25]]},{wave:'impulse',fix:0.2,hit:0.002,at:0.19,p:1.2,modes:[[2100,9,0.02,0.16]]}]},
+  ash_b:{vol:0.504,rev:0.08,layers:[{wave:'noise',bp:430,q:0.8,dur:0.12,att:0.004,vol:0.7,drive:2},{wave:'sine',f0:260,f1:120,drop:0.09,dur:0.14,att:0.004,vol:0.45},{wave:'noise',bp:1200,bp1:700,fdur:0.3,q:1.4,dur:0.3,att:0.02,vol:0.28,at:0.05,trem:[38,1]}]},
+  // Shadow Bolt. A · a hollow pulse that drops away under you · B · a whisper torn open: breathy, sour, quick
+  shade_a:{vol:0.264,rev:0.2,layers:[{wave:'sine',f0:330,f1:120,drop:0.28,dur:0.34,att:0.008,vol:0.55},{wave:'triangle',f0:349,f1:127,drop:0.28,dur:0.3,att:0.008,vol:0.3},{wave:'noise',bp:420,q:1.4,dur:0.14,att:0.005,vol:0.35}]},
+  shade_b:{vol:1.866,rev:0.22,layers:[{wave:'noise',bp:1500,bp1:600,fdur:0.22,q:2.6,dur:0.22,att:0.012,vol:0.5,trem:[29,0.8]},{wave:'sawtooth',f0:208,f1:139,drop:0.25,dur:0.26,att:0.01,vol:0.3,bp:700,q:2.5,trem:[31,0.6]},{wave:'sawtooth',f0:220,f1:147,drop:0.25,dur:0.26,att:0.01,vol:0.26,bp:980,q:3}]}
 };

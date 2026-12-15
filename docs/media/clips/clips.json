@@ -15458,5 +15458,125 @@
   "file": "v0.548-snd-wail.mp4",
   "title": "The Bride's scream with the graveyard",
   "note": "In the game."
+ },
+ {
+  "version": "v0.554",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: bosses and cult",
+  "answered": null,
+  "file": "v0.554-snd-kvoice-solo.mp4",
+  "title": "The Skeleton King's voice",
+  "note": "In the game: sword dragging, bones rattling up and a hollow growl when he spots you; a heavy iron chop when he hits.",
+  "ask": [
+   "Does he sound like a boss?"
+  ]
+ },
+ {
+  "version": "v0.554",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: bosses and cult",
+  "answered": null,
+  "file": "v0.554-snd-kvoice.mp4",
+  "title": "The King's voice with the room",
+  "note": "In the game.",
+  "ask": null
+ },
+ {
+  "version": "v0.554",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: bosses and cult",
+  "answered": null,
+  "file": "v0.554-snd-grasp-solo.mp4",
+  "title": "The Prior's hands, take A",
+  "note": "The water bursts open in three places, then sucks down.",
+  "ask": [
+   "Prior's hands: A or B?"
+  ]
+ },
+ {
+  "version": "v0.554",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: bosses and cult",
+  "answered": null,
+  "file": "v0.554-snd-grasp-b.mp4",
+  "title": "The Prior's hands, take B",
+  "note": "A smaller burst under drowned voices groaning.",
+  "ask": null
+ },
+ {
+  "version": "v0.554",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: bosses and cult",
+  "answered": null,
+  "file": "v0.554-snd-wake-solo.mp4",
+  "title": "Candle Wake, take A",
+  "note": "Ember chimes cross the room, the candle flares, a snap as the wisp tears off. Filmed with the wisp bug fixed.",
+  "ask": [
+   "Candle Wake: A or B?"
+  ]
+ },
+ {
+  "version": "v0.554",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: bosses and cult",
+  "answered": null,
+  "file": "v0.554-snd-wake-b.mp4",
+  "title": "Candle Wake, take B",
+  "note": "A whispered prayer, the wick spits, a thin cry from the wisp.",
+  "ask": null
+ },
+ {
+  "version": "v0.554",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: bosses and cult",
+  "answered": null,
+  "file": "v0.554-snd-ash-solo.mp4",
+  "title": "Ash Bolt, take A",
+  "note": "A hot spit: sharp crack and sparks.",
+  "ask": [
+   "Ash Bolt: A or B?"
+  ]
+ },
+ {
+  "version": "v0.554",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: bosses and cult",
+  "answered": null,
+  "file": "v0.554-snd-ash-b.mp4",
+  "title": "Ash Bolt, take B",
+  "note": "A heavy ember: a dull thump with grit.",
+  "ask": null
+ },
+ {
+  "version": "v0.554",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: bosses and cult",
+  "answered": null,
+  "file": "v0.554-snd-shade-solo.mp4",
+  "title": "Shadow Bolt, take A",
+  "note": "A hollow pulse dropping away.",
+  "ask": [
+   "Shadow Bolt: A or B?"
+  ]
+ },
+ {
+  "version": "v0.554",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: bosses and cult",
+  "answered": null,
+  "file": "v0.554-snd-shade-b.mp4",
+  "title": "Shadow Bolt, take B",
+  "note": "A whisper torn open.",
+  "ask": null
  }
 ]

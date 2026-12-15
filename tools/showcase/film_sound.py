@@ -68,14 +68,31 @@ SC={
 'wail':('gy',100,(130,90),'''let m=G.mobs.find(o=>o.type==='bride');if(!m){const sp={type:'bride',x:33*T,y:22*T,timer:0,mob:null,group:null,lv:[8,8],noRespawn:true};m=spawn(sp)}G.mobs.forEach(o=>{if(o!==m)o.dead=true});LOGMOVES();Object.assign(AMB_SOUNDS,MOVE_TAKES);
   P.x=m.x+46;P.y=m.y+14;m.state='chase';m.threat={p:999,pet:0};m.dir=1;m.root=99;m.atk=99;W.focus={x:m.x+16,y:m.y-10};
   W.step=i=>{m.root=99;m.atk=99;if(i===18)m.hp=m.maxhp*0.45;G.mobs.forEach(o=>{if(o!==m){o.root=99;o.atk=99}})};'''),
+# The King's own voice (owner, Dec 14 22:52): notice and hit, through the game's own sfxMob / sfxHurt. A hit's sound waits
+# for the strike with setTimeout (real time), so that wait is counted in filmed frames here.
+'kvoice':('crypt',150,(110,90),'''const m=G.mobs.find(o=>o.type==='boss1');G.mobs.forEach(o=>{if(o!==m)o.dead=true});['notice_king','attack_king','hurt'].forEach(n=>AMB_SOUNDS[n]=SOUNDS[n]);
+  P.x=m.x+17;P.y=m.y+5;m.dir=1;m.state='idle';W.focus={x:m.x+10,y:m.y-14};const sx=sfx,so=window.setTimeout,Q=[];sfx=(n,o)=>{if(AMB_SOUNDS[n]&&/king|hurt/.test(n))ambPlay(actx,anoise,arev,ambBus(),n,actx.currentTime,SFX_BASE*0.8/0.7*((o&&o.vol)||1),-0.1,0,(o&&o.pitch)||1)};
+  window.setTimeout=(f,ms)=>{Q.push([f,FR+Math.round((ms||0)*0.03)]);return 0};W.undo=()=>{sfx=sx;window.setTimeout=so};
+  W.step=i=>{for(let k=Q.length-1;k>=0;k--)if(Q[k][1]<=i)Q.splice(k,1)[0][0]();m.bolt=99;m.hp=m.maxhp;P.x=m.x+17;P.y=m.y+5;P.target=null;if(i<15){m.state='idle';m.threat={p:0,pet:0}}if(i===15){m.state='idle';engage(m);m.atk=1.6}m.root=i>15?99:0};'''),
+# Round 4 takes (Dec 14 22:52), not wired yet: the game's own functions for each moment are wrapped to log the takes.
+'grasp':('d1',120,(130,90),'''const m=G.mobs.find(o=>o.type==='prior');G.mobs.forEach(o=>{if(o!==m)o.dead=true});LOGMOVES();Object.assign(AMB_SOUNDS,MOVE_TAKES);P.x=m.x+56;P.y=m.y+10;P.fx=0;P.fy=0;m.dir=1;m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=99;m.graspCd=0.2;m.riseCd=99;W.focus={x:m.x+36,y:m.y-8};
+  const gl=graspLand;graspLand=(q,sp)=>{gl(q,sp);['grasp_a','grasp_b'].forEach(n=>sfxMove(n,sp[0]))};W.undo=()=>{graspLand=gl};W.step=i=>{m.root=99;m.atk=99;m.riseCd=99;if(i>20)m.graspCd=99};'''),
+# MALWISP1 (board): since v0.277 the live game deletes Malrec's wisps as they appear; the update below films it as designed.
+'wake':('d2',150,(170,120),'''const up=update;if(update.toString().indexOf('if(m.lord&&!m.mirror')>=0)update=eval('('+update.toString().replace('if(m.lord&&!m.mirror','if(m.def.swoop&&m.lord&&!m.mirror')+')');run.malStage=4;const m=G.mobs.find(o=>o.def.end);G.mobs.forEach(o=>{if(o!==m)o.dead=true});m.ent=null;m.entSeen=1;LOGMOVES();Object.assign(AMB_SOUNDS,MOVE_TAKES);P.x=m.x+40;P.y=m.y+34;m.dir=1;m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=99;m.bolt=99;W.focus={x:m.x,y:m.y+4};
+  const wf=wakeFx;wakeFx=(q,x,y)=>{wf(q,x,y);W.focus={x:(q.x+x)/2,y:(q.y+y)/2-8};['wake_a','wake_b'].forEach(n=>sfxMove(n,{x,y}))};W.undo=()=>{wakeFx=wf;update=up};W.step=i=>{m.root=99;m.atk=99;m.bolt=99;P.target=null;if(i===0)m.hp=m.maxhp;if(i===12)m.hp=m.maxhp*0.8};'''),
+'ash':('chapel',100,(130,84),'''const m=G.mobs.find(o=>o.type==='ashcaller');G.mobs.forEach(o=>{if(o!==m)o.dead=true});LOGMOVES();Object.assign(AMB_SOUNDS,MOVE_TAKES);const c0=clearSpot(A);m.x=c0.x;m.y=c0.y;P.x=m.x+58;P.y=m.y+8;m.dir=1;m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=99;m.bolt=0.3;W.focus={x:m.x+30,y:m.y-12};
+  const cp=castPlay;castPlay=(q,k)=>{cp(q,k);if(q===m&&k==='bolt')['ash_a','ash_b'].forEach(n=>sfxMove(n,q))};W.undo=()=>{castPlay=cp};W.step=i=>{m.root=99;m.atk=99;if(i===50)m.bolt=0.1;m.x=c0.x;m.y=c0.y};'''),
+'shade':('chapel',110,(130,84),'''const m=spawn({type:'acolyte',x:P.x,y:P.y,timer:0,mob:null,group:null,lv:[14,14],noRespawn:true});G.mobs.forEach(o=>{if(o!==m)o.dead=true});LOGMOVES();Object.assign(AMB_SOUNDS,MOVE_TAKES);const c0=clearSpot(A);m.x=c0.x;m.y=c0.y;P.x=m.x+58;P.y=m.y+8;m.dir=1;m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=99;m.bolt=0.2;m.brandCd=99;W.focus={x:m.x+30,y:m.y-12};
+  const cp=castPlay;castPlay=(q,k)=>{cp(q,k);if(q===m&&k==='bolt')['shade_a','shade_b'].forEach(n=>sfxMove(n,q))};W.undo=()=>{castPlay=cp};W.step=i=>{m.root=99;m.atk=99;m.brandCd=99;m.x=c0.x;m.y=c0.y};'''),
 'orb':('town',75,(64,52),'''const e=A.folk.find(e=>e.folk==='wizard');AMB_FOLK.wizard[0].p=1;P.x=e.x+26;P.y=e.y+6;W.focus={x:e.x,y:e.y-14};'''),
 }
 # Owner (Dec 14 14:52): with every sound in the area mixed in he couldn't tell which one to judge. So each clip is also
 # rendered with ONLY its own sound(s) ("solo"), and the takes swap one sound for another on the same pictures.
 KEEP={'croak':['crit_frog'],'dendrip':['amb_rt_drip'],'dirt':['amb_rt_trickle','amb_rt_clod'],'flood':['amb_d1_drip'],'sparks':['spark_pop'],'deer':['crit_hoof','crit_brush','amb_ww_twig'],
-  'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle'],'eye':['chant_a'],'marsh':['crit_bubble'],'marshwalk':['crit_bubble'],'creek':['brook_d'],'fish':['fish_out','amb_ch_plop'],'toll':['boss_toll'],'howl':['gf_howl'],'boar':['boar_hoof','boar_ram'],'gnaw':['gnaw_squeal'],'kbone':['bone_fly','bone_hit'],'krip':['king_rip','king_bats'],'kdeath':['king_crumble','king_sword'],'wail':['bride_wail','dead_rise']}  # takes swap chant_a for the round's takes
+  'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle'],'eye':['chant_a'],'marsh':['crit_bubble'],'marshwalk':['crit_bubble'],'creek':['brook_d'],'fish':['fish_out','amb_ch_plop'],'toll':['boss_toll'],'howl':['gf_howl'],'boar':['boar_hoof','boar_ram'],'gnaw':['gnaw_squeal'],'kbone':['bone_fly','bone_hit'],'krip':['king_rip','king_bats'],'kdeath':['king_crumble','king_sword'],'wail':['bride_wail','dead_rise'],'kvoice':['notice_king','attack_king','hurt'],'grasp':['grasp_a'],'wake':['wake_a'],'ash':['ash_a'],'shade':['shade_a']}  # takes swap chant_a for the round's takes
 # a list instead of a swap = keep only these sounds
-TAKES={'flood':{'a':{'amb_d1_drip':'d1drip_a'},'b':{'amb_d1_drip':'d1drip_b'},'c':{'amb_d1_drip':'d1drip_c'}},
+TAKES={'grasp':{'b':['grasp_b']},'wake':{'b':['wake_b']},'ash':{'b':['ash_b']},'shade':{'b':['shade_b']},
+  'flood':{'a':{'amb_d1_drip':'d1drip_a'},'b':{'amb_d1_drip':'d1drip_b'},'c':{'amb_d1_drip':'d1drip_c'}},
   'splash':{'a':{'splash_in':'splash_a'},'b':{'splash_in':'splash_b'},'c':{'splash_in':'splash_c'}},
   'eye':{'lead':{'chant_a':'chant_ac1l'}}}
 # the most open ground near the middle of the area: fewest blocked spots and tall things around a strip x-60..x+170
@@ -83,7 +100,7 @@ CLEAR='''const LOGMOVES=()=>{['gf_howl','boar_hoof','boar_ram','gnaw_squeal','ki
 const clearSpot=(A)=>{let b=null;for(let ty=6;ty<A.h-8;ty++)for(let tx=6;tx<A.w-12;tx++){const x=tx*T,y=ty*T;if(blocked(x,y))continue;let n=0;for(let k=-56;k<=150;k+=8)for(let q=-36;q<=72;q+=8)if(blocked(x+k,y+q))n+=q>-14&&q<14&&k>-10&&k<116?20:1;
   for(const o of A.objs||[])if(o.x*T<x+150&&(o.x+(o.w||1))*T>x-56&&o.y*T<y+60&&(o.y+(o.h||1))*T>y-50)n+=3;if(!b||n<b.n)b={n,x,y}}return b};'''
 async def film(pg,scene):
-  await pg.set_viewport_size({'width':640 if scene in('howl','boar','gnaw','kbone','krip','kdeath','wail') else 390,'height':844})
+  await pg.set_viewport_size({'width':640 if scene in('howl','boar','gnaw','kbone','krip','kdeath','wail','kvoice','grasp','wake','ash','shade') else 390,'height':844})
   zone,n,box,setup=SC[scene]
   await pg.evaluate("z=>{__game.enterZone(z)}",zone);await pg.wait_for_timeout(1200)
   js='''async()=>{const G=__game,P=G.player,A=curArea(),W={};areaCritters(A);simState.busy=true;sfxOn=()=>true;audioWake();
