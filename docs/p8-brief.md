@@ -27,5 +27,10 @@ Goal: one player class standing, walking (2 steps) and doing its main attack in 
 ## Report back
 The draft tool's path, what equipment you filmed, the clip tag, anything you decided that the owner should be asked (short, plain words, max 2 questions), and anything you know is still weak.
 
-## Robes (from the Wizard pilot, Dec 15)
-Copy `tools/player_dirs_wizard.py`: their main attack is a spell, so instead of `sw` draw `arm.cx`, one beat per cast-hold frame (0 raise, 1/2 held high, 3/4 aimed, 5 snap, 6/7 summon wave, 8/9 summon lift and raise; its docstring says which is which). `dirs_sheet.py` shows the casts too; film with `FAR=40 dirs_game.py` and `tools/showcase/cast_aim.py`.
+## Robes (the Wizard is in the game: owner, Dec 15: "good enough to ship to every other class")
+Read `tools/player_dirs_wizard.py` first and import its helpers (`casts`, `bare_casts`, `views`-style assembly, `GRIP`, `OFF`, `relit`); give your class its own tables only where its head, weapon or off hand needs it (set them on a copy or pass them in, never edit the Wizard's file).
+- **Their main attack is a spell**, so no `sw`: draw `arm.cx` (weapon in hand) and `arm.cxe` (bare, an open 2x2 hand reaching past the robe), one beat per cast-hold frame: 0 raise, 1/2 held high, 3/4 aimed (1-px shake), 5 snap, 6/7 summon wave, 8/9 summon lift and raise. The Shaman's main attack is a spear jab: he also needs `sw` and the bare punches in `mv`.
+- The weapon is carried upright, its foot near the ground (short scepters: held up at the chest). Aimed frames point the head along the line to the enemy; facing straight down it is lowered in front of the feet. It never crosses the face; if its back end would, put the weapon behind the body (`f` 0).
+- Anything bent or lopsided on the head stays on the same side of the BODY as he turns. The off-hand item shows at least a pixel from behind.
+- Robe hem, legs and belt rows are shared with the Wizard (`W_HEM`, `EHEM`, `LEGS`, `ELEGS`): same size, same wobble-free turn. Keep your class's own robe marks.
+- Check: `dirs_sheet.py` (it shows the cast beats) with the lowest weapon, a blue one, a pink one, and nothing equipped. Film: `FAR=40 dirs_game.py` armed and bare, `cast_aim.py` for one spell with a cast bar.

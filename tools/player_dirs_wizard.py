@@ -8,7 +8,7 @@ Staff in the right hand, held like a walking staff (its foot by the ground); orb
 arm.cx = the cast hold in 8 directions (js/render.js p8Cast), one beat per cast frame of js/anim.js CX_HOLD:
   0 raise, 1 / 2 held high (heals: up and down, buffs: 2), 3 / 4 aimed at the enemy (1 px shake), 5 snap, 6 / 7 the summon
   wave, 8 / 9 a summon's lift and raise. Aimed frames point the staff where the enemy is; its tip is where the glow sits and
-  the bolt leaves.
+  the bolt leaves. arm.cxe = the same beats with no staff: an open hand (2x2), held out toward the enemy.
 Run: python3 tools/player_dirs_wizard.py <out.js>   (no path = the game's own file, after the owner's OK)"""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -90,8 +90,32 @@ def casts():
     return {'arm': 'n', 'v': o}
 
 
+# no staff: the same beats with an open hand, reaching further out so it shows past his robe. (hand's top-left pixel)
+PALM_HIGH = {'s': (0, 4), 'se': (0, 4), 'sw': (0, 4), 'e': (13, 4), 'w': (0, 4), 'n': (13, 4), 'ne': (13, 4), 'nw': (13, 4)}
+PALM = {'e': (14, 7), 'se': (9, 11), 's': (4, 12), 'sw': (-2, 11), 'w': (-1, 7), 'nw': (0, 3), 'n': (12, 1), 'ne': (15, 4)}
+PUSH = {'e': (1, 0), 'se': (1, 1), 's': (0, 1), 'sw': (-1, 1), 'w': (-1, 0), 'nw': (-1, -1), 'n': (0, -1), 'ne': (1, -1)}
+
+
+def bare_casts(cx):
+    o = {}
+    for v in ORDER:
+        S = SHOULDER[v]; f = 1 if v in ('e', 'se', 's', 'sw', 'ne') else 0
+
+        def beat(q, s=(0, 0), front=f):
+            x, y = q[0] + s[0], q[1] + s[1]; sx, sy = S[0] + s[0], S[1] + s[1]
+            near = min(((x + i, y + j) for i in (0, 1) for j in (0, 1)), key=lambda t: (t[0] - sx) ** 2 + (t[1] - sy) ** 2)   # the wrist joins the closest corner
+            b = {'a': line((sx, sy), near), 'f': front, 's': list(s), 'l': 0, 'p': [[x, y, 'S'], [x + 1, y, 'S'], [x, y + 1, 's'], [x + 1, y + 1, 's']]}
+            if not front: b['h'] = 1 if v in ('w', 'nw') else 0
+            return b
+        h, a, p = PALM_HIGH[v], PALM[v], PUSH[v]; up = lambda dx, dy: beat((h[0] + dx, h[1] + dy), front=0 if v == 'w' else 1)
+        shake = (0, 1) if v in 'ew' else (1, 0); out = 1 if h[0] > 7 else -1
+        o[v] = {'top': cx['v'][v]['top'], 'b': [up(0, 2), up(0, 0), up(0, -1), beat(a), beat((a[0] + shake[0], a[1] + shake[1])), beat(a, p),
+                                               up(out, 0), up(0, 0), up(0, -1), up(0, 2)]}
+    return {'arm': cx['arm'], 'v': o}
+
+
 def build(D, O):
-    d = dict(views('bare'), arm={'V': views('arm'), 'w': GRIP, 'o': OFF, 'sh': {}, 'cx': casts()})
+    cx = casts(); d = dict(views('bare'), arm={'V': views('arm'), 'w': GRIP, 'o': OFF, 'sh': {}, 'cx': cx, 'cxe': bare_casts(cx)})
     for V in (d, d['arm']['V']):
         for v in ORDER:
             for f in 'sab':

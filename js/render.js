@@ -468,10 +468,10 @@ function p8Aim(o,e){const q=o.pose;if(q.v)return;const at=e?q.at:player.target&&
 // e: another player, or nothing for you.
 // A cast in 8 directions (CF1 step 2; arm.cx, one beat per cast-hold frame, tools/player_dirs_wizard.py): a spell at an enemy
 // points the staff where that enemy is and keeps turning with it for the whole cast; the glow sits on the staff's tip and the
-// bolt leaves from there. Heals, buffs and summons keep the way he faces. With no staff his bare fist does the same. Which
+// bolt leaves from there. Heals, buffs and summons keep the way he faces. With no weapon his open hand does the same (arm.cxe). Which
 // frame plays when is js/anim.js (castHoldFrame, cxIdx), the same as every other caster. Looks only.
 const P8_TURN=0.12; // how far past the line between two directions (radians) the enemy goes before he turns, so he never flickers
-function p8Cast(e,moving){const o=e||player,c=o.cast,q=o.pose,G=(c||(q&&q.fi))&&p8Gear(e),W=G&&G.A&&G.A.cx;if(!W||(G.ol&&!p8Off(G.cls,G.A)))return null;
+function p8Cast(e,moving){const o=e||player,c=o.cast,q=o.pose,G=(c||(q&&q.fi))&&p8Gear(e),W=G&&G.A&&(!G.wid&&G.A.cxe||G.A.cx);if(!W||(G.ol&&!p8Off(G.cls,G.A)))return null;
   let i,aimed,at=null;
   if(c){const a=c.a;if(!e&&a.melee)return null;aimed=e?!!c.ai:castAimed(a);
     i=e?castHoldFrame(time-(o.castT0==null?time:o.castT0),+c.L||(+c.p>0.05?(+c.e||0)/c.p:2),aimed,+c.su||0):castHoldFrame(c.time,a.cast,aimed,castSu(a));
@@ -502,6 +502,7 @@ function p8Lay(P,pts,front){const had=new Set(P.keys());
 //   a  right arm, pixels from shoulder to fist     d  weapon angle (none = no weapon drawn)   f  1 in front of him, 2 in
 //   front of his off hand too, 0 behind            h  1 = that arm passes behind him           t  angle the trail runs back to
 //   a2 left arm the same way (uses top2)           d2 angle of what that hand holds, f2 / h2 its layers
+//   p  the rest of an open right hand [[x, y, letter], ...], drawn with that arm (a bare-handed cast)
 //   s  [x, y] lean of the upper body               l  legs (0 stand, 1 / 2 steps)
 //   tp rows 0-12 drawn just for this beat          lg rows 13-17 drawn just for this beat
 //   ns 1 = leave out a bow's straight string (it's drawn bent in x)
@@ -514,7 +515,7 @@ function p8Swing(G,W,view,beat,leg){
   if(sy<0)for(let x=0;x<rows[12].length;x++){const c=pal[rows[12][x]];if(c&&!P.has(key(x,12)))P.set(key(x,12),c)} // leaning away: close the gap at his belt
   // an arm: bare skin, or a sleeve (W.arm = its letter) in whatever colours his chest piece has; the last pixel is the fist
   const slv=W.arm?dress(['H'+W.arm],cls,lk)[0][1]:'s',limb=q=>new Map(q.map((t,i)=>[key(t[0],t[1]),pal[i===q.length-1?(W.fist||'S'):slv]])),
-    arm=b.a?limb(b.a):null,arm2=b.a2?limb(b.a2):null,fist=b.a&&b.a[b.a.length-1],sword=new Map(),trail=new Map();let len=0;
+    arm=b.a?(m=>{(b.p||[]).forEach(t=>m.set(key(t[0],t[1]),pal[t[2]]));return m})(limb(b.a)):null,arm2=b.a2?limb(b.a2):null,fist=b.a&&b.a[b.a.length-1],sword=new Map(),trail=new Map();let len=0;
   if(wid&&fist&&b.d!=null){const it=ITEMS[wid],T=WEAPON_LOOKS[it.wt],L=T[it.look]||T[Math.min(4,it.look)],wp=weaponPal(cls,wid);len=L[1];
     p8Turn(it.wt,L,b.d).forEach(t=>(b.ns&&t[2]==='s')||sword.set(key(fist[0]+t[0],fist[1]+t[1]),wp[t[2]]||INK));
     if(b.t!=null)for(let i=0;i<=40;i++){const u=i/40,a=(b.d+(b.t-b.d)*(0.16+0.84*u))*Math.PI/180,x=fist[0]+Math.round(Math.sin(a)*len),y=fist[1]-Math.round(Math.cos(a)*len);
