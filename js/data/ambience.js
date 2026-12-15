@@ -335,10 +335,12 @@ Object.assign(AMB_SOUNDS,{
     {wave:'noise',bp:780,bp1:480,fdur:0.08,q:0.9,dur:0.08,att:0.025,vol:0.42,at:0.1},
     {wave:'noise',bp:820,bp1:500,fdur:0.08,q:0.9,dur:0.08,att:0.025,vol:0.32,at:0.2},
     {wave:'noise',bp:860,bp1:520,fdur:0.08,q:0.9,dur:0.08,att:0.025,vol:0.22,at:0.3}]},
-  // a frog: a low creaky "rib-bit", a pulsing buzz through a throaty vowel band, the second pulse a bit higher
+  // a frog: a low creaky "rib-bit", a pulsing buzz through a throaty vowel band, the second pulse a bit higher.
+  // Owner (Dec 14 22:04): matched to the mouth (drawFrog in js/world.js): it opens wide at 0.05-0.19 s and 0.29-0.43 s, and
+  // every placed sound starts 0.02 s late, so "rib" is at 0.03 and "bit" at 0.27. Change both together.
   crit_frog:{vol:0.5,rev:0.06,layers:[
-    {wave:'sawtooth',f0:170,f1:155,drop:0.1,dur:0.1,att:0.015,vol:0.5,bp:550,q:4,trem:[65,0.9],drive:1.5},
-    {wave:'sawtooth',f0:190,f1:165,drop:0.13,dur:0.13,att:0.015,vol:0.5,bp:750,q:4,trem:[70,0.9],drive:1.5,at:0.15}]},
+    {wave:'sawtooth',f0:170,f1:155,drop:0.12,dur:0.13,att:0.015,vol:0.5,bp:550,q:4,trem:[65,0.9],drive:1.5,at:0.03},
+    {wave:'sawtooth',f0:190,f1:165,drop:0.13,dur:0.13,att:0.015,vol:0.5,bp:750,q:4,trem:[70,0.9],drive:1.5,at:0.27}]},
   // a rabbit bolting through grass: a quick dry rustle, grainy, fading fast
   crit_rustle:{vol:0.28,rev:0.03,layers:[
     {wave:'noise',bp:1800,bp1:1300,fdur:0.25,q:0.8,lp:3000,dur:0.25,att:0.02,vol:0.5,trem:[32,0.7]},

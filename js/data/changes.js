@@ -5,7 +5,7 @@
 const CHANGES=[
   {date:'Dec 14',items:[
     'Monster spells fill an orange bar right over the caster\'s head, with the spell\'s name in it. Bosses get a bigger one that stays at the edge of the screen if they\'re out of view. It replaces the big purple bar in the middle of the screen.',
-    'Frogs have amber eyes, and you can see their mouths open when they croak.',
+    'Frogs have red eyes, and their mouths open in time with the croak.',
     'Warrior: his main sword attack is a proper slash now, with a steel trail, and he swings toward the enemy in all 8 directions. Other players see it too.',
     'Wolfwood: Greyfang really howls when you pull him, and you can hear a boar\'s hooves as it charges. Wolves snarl a little more quietly.',
     'Rat tunnel: Old Gnawbone lets out a long shriek when he calls his rats.',

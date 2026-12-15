@@ -55,11 +55,13 @@ SC={
 'gnaw':('tunnel',150,(140,110),'''const A2=curArea();let m=G.mobs.find(o=>o.type==='gnaw');if(!m){const sp={type:'gnaw',x:37*T,y:30*T,timer:0,mob:null,group:null,lv:[6,6],noRespawn:true};m=spawn(sp)}G.mobs.forEach(o=>{if(o!==m)o.dead=true});LOGMOVES();
   const hs=A2.holes.map(h=>[h,Math.hypot(h.x-m.x,h.y-m.y)]).sort((a,b)=>a[1]-b[1]);m.dead=false;P.x=m.x+46;P.y=m.y+14;m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=99;W.focus={x:(m.x*2+hs[0][0].x+hs[1][0].x)/4+8,y:(m.y*2+hs[0][0].y+hs[1][0].y)/4-6};
   W.step=i=>{m.root=99;m.atk=99;if(i===25)m.hp=m.maxhp*0.6;if(i>90)G.mobs.forEach(r=>{if(r!==m){r.root=99;r.atk=99}})};'''),
+# The frog's croak (owner, Dec 14 22:04): the sound's two beats on the mouth's two openings, up close on the rock frog.
+'croak':('cross',120,(40,30),'''G.mobs.forEach(o=>o.dead=true);const g=A.crit.find(c=>c.rock);A.crit.forEach(c=>{if(c.kind==='bubbles'||c.kind==='fishjump')c.next=99;if(c.kind==='frog'&&c!==g)c.croak=99});g.st='sit';g.croak=9;g.puff=0;g.dir=1;P.x=g.hx+30;P.y=g.hy+22;W.focus={x:g.hx,y:g.hy-9};W.step=i=>{A.crit.forEach(c=>{if(c.kind==='frog')c.croak=99});if([12,52,90].includes(i))g.croak=0};'''),
 'orb':('town',75,(64,52),'''const e=A.folk.find(e=>e.folk==='wizard');AMB_FOLK.wizard[0].p=1;P.x=e.x+26;P.y=e.y+6;W.focus={x:e.x,y:e.y-14};'''),
 }
 # Owner (Dec 14 14:52): with every sound in the area mixed in he couldn't tell which one to judge. So each clip is also
 # rendered with ONLY its own sound(s) ("solo"), and the takes swap one sound for another on the same pictures.
-KEEP={'dendrip':['amb_rt_drip'],'dirt':['amb_rt_trickle','amb_rt_clod'],'flood':['amb_d1_drip'],'sparks':['spark_pop'],'deer':['crit_hoof','crit_brush','amb_ww_twig'],
+KEEP={'croak':['crit_frog'],'dendrip':['amb_rt_drip'],'dirt':['amb_rt_trickle','amb_rt_clod'],'flood':['amb_d1_drip'],'sparks':['spark_pop'],'deer':['crit_hoof','crit_brush','amb_ww_twig'],
   'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle'],'eye':['chant_a'],'marsh':['crit_bubble'],'marshwalk':['crit_bubble'],'creek':['brook_d'],'fish':['fish_out','amb_ch_plop'],'toll':['boss_toll'],'howl':['gf_howl'],'boar':['boar_hoof','boar_ram'],'gnaw':['gnaw_squeal']}  # takes swap chant_a for the round's takes
 TAKES={'flood':{'a':{'amb_d1_drip':'d1drip_a'},'b':{'amb_d1_drip':'d1drip_b'},'c':{'amb_d1_drip':'d1drip_c'}},
   'splash':{'a':{'splash_in':'splash_a'},'b':{'splash_in':'splash_b'},'c':{'splash_in':'splash_c'}},

@@ -15041,7 +15041,7 @@
    "Amber, red or pale blue eyes?",
    "Is the mouth in the right spot now?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.539",
@@ -15108,5 +15108,16 @@
   "file": "v0.539-snd-gnaw.mp4",
   "title": "Gnawbone's squeal with the area",
   "note": "In the game, with the area sounds."
+ },
+ {
+  "version": "v0.543",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Zone 1: small places",
+  "file": "v0.543-croak-sound.mp4",
+  "title": "The ribbit, sound and mouth together",
+  "note": "In the game. Press play with your sound on. Red eyes, three croaks.",
+  "ask": null,
+  "answered": null
  }
 ]
