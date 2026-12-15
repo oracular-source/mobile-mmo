@@ -78,7 +78,8 @@ BACK_FULL = [".qqq.", "qqqqq", "qbbbq", "qqqqq", "qqHqq", ".qqq."]
 BACK_SMALL = [".qq.", "qqqq", "qbbq", "qqHq", ".qq."]
 SLIVER_R = ["p.", "qp", "qp", "pq", "qH", "p."]    # lit face sliver, on the viewer's right of his arm (ne)
 SLIVER_L = [".p", "pq", "pq", "qp", "Hq", ".p"]    # on the viewer's left (sw)
-RIM = ["q", "p", "p", "p", "H", "q"]          # round 4: one even line (it read as dotted/slanted)
+RIM = ["q", "p", "p", "p", "H", "q"]
+EDGE3 = ["p", "p", "H"]                           # round 7 east: the shield edge, 3 pixels and it stops          # round 4: one even line (it read as dotted/slanted)
 SH_PAL = dict(SH['p'], b='#3a3236')
 
 
@@ -159,8 +160,8 @@ def views(w):
     if ROUND >= 6:                                        # east: sword in the near hand, shield edge ahead
         V['e'] = {'s': P.HEAD_E + P.BARE_E + P.LEGS_E, 'a': P.HEAD_E + P.BARE_E + P.LEGS_E_STRIDE,
                   'b': P.HEAD_E + P.BARE_E + P.LEGS_E_STRIDE2}
-        GRIP['e'] = ((7, 10), 'front', 'diag')
-        SHIELD['e'] = (SLIVER_R, (11, 10), 'back')
+        GRIP['e'] = ((7, 10), 'front')                    # sword held up like every other view (owner 19:37: not lowered)
+        SHIELD['e'] = (EDGE3, (11, 10), 'back')           # just a 1-wide, 3-tall edge of the shield ahead of his chest
     return V, GRIP, SHIELD
 
 
@@ -229,8 +230,8 @@ def stack(cur, item, ipal, anchor, front, oy, pad=6, hole=True):
 def hexc(c): return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 
 
-ROUND = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 6
-TAG = {1: 'v0.495-p8a-', 2: 'v0.497-p8a2-', 3: 'v0.498-p8a3-', 4: 'v0.501-p8a4-', 5: 'v0.509-p8a5-', 6: 'v0.514-p8a6-'}
+ROUND = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 7
+TAG = {1: 'v0.495-p8a-', 2: 'v0.497-p8a2-', 3: 'v0.498-p8a3-', 4: 'v0.501-p8a4-', 5: 'v0.509-p8a5-', 6:'v0.514-p8a6-', 7:'v0.517-p8a7-'}
 ORDER = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw']
 
 

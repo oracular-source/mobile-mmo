@@ -14081,7 +14081,8 @@
   "note": "Your mark on east: facing east his right hand is the one on our side, so the sword is there now, carried lowered with the tip forward and down (an upright blade crossed his face). The shield is on his far arm with just its edge peeking ahead of his chest; nothing on his back. Every other direction as round 5.",
   "ask": [
    "Does east read right now?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.514",
@@ -14090,6 +14091,28 @@
   "lane": "animation",
   "file": "v0.514-p8a6-warrior-turntable.gif",
   "title": "Round 6 turning in place",
+  "note": "Standing, one view at a time round the clock.",
+  "answered": true
+ },
+ {
+  "version": "v0.517",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.517-p8a7-warrior-both-walk8.gif",
+  "title": "Armed Warrior round 7: east sword held up",
+  "note": "Facing east the sword is in his near hand and held straight up like every other view (round 6 had it lowered). The shield is just a 3-pixel edge peeking ahead of his chest, then it stops. Other views unchanged.",
+  "ask": [
+   "Does east read right now, sword up in front and the 3-pixel shield edge?"
+  ]
+ },
+ {
+  "version": "v0.517",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.517-p8a7-warrior-turntable.gif",
+  "title": "Round 7 turning in place",
   "note": "Standing, one view at a time round the clock."
  },
  {
