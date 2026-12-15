@@ -742,7 +742,7 @@ const zoomWant=()=>{const [lo,hi]=zoomSteps();return settings.zoom>=900?zoomNorm
 // stretched the rest of the way (zoomK, CSS on the canvas), so the pixels never tear and nothing is redrawn at odd sizes. It
 // always comes to rest on a whole step, where zoomK is 1 and every pixel is crisp.
 let zoomK=1,zoomEase=null;
-function zoomLive(z){const [lo,hi]=zoomSteps();z=Math.max(lo,Math.min(hi*1.06,z));
+function zoomLive(z){const [lo,hi]=zoomSteps();z=Math.max(lo,Math.min(hi,z)); // both ends are a hard stop, no stretch past them (owner, Dec 15)
   const n=Math.min(hi,Math.floor(z+1e-6)),k=z/n;
   if(n!==S||!VW){S=n;VW=Math.ceil(cv.width/S);VH=Math.ceil(cv.height/S)}
   zoomK=Math.abs(k-1)<1e-4?1:k;cv.style.transform=zoomK===1?'':'scale('+zoomK+')';return z}
@@ -1179,7 +1179,7 @@ function render(){
   // and woods carry on past every edge (drawn below), so there's never a black box. CAM_LIFT: your middle, not your feet,
   // sits at the screen's middle (sprites are 18 tall).
   const CAM_LIFT=9;
-  camX=sn(pxr-VW/2);camY=sn(pyr-CAM_LIFT-VH/2);
+  camX=sn(pxr-cv.width/S/2);camY=sn(pyr-CAM_LIFT-cv.height/S/2); // the real middle, not VW/2 (rounded up): no nudge when the zoom passes a step
   // Safety net from v0.55 (never under the bars): the middle is clear of the top frames and the spell grid on any normal
   // phone, but ui() still measures what sits over you and nudges the view if a very short screen ever puts you under one.
   if(camSafe.ready){const now=performance.now(),k=Math.min(1,(now-(camSafe.t||now))/90);camSafe.t=now;
