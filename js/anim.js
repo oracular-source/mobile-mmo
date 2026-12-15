@@ -392,8 +392,12 @@ function animPlayer(a,t){if(logMute||!a)return;
   if(phys)k=punchPose(player,k,main,CLS,inv.equip.offhand,P,!!a.shot); // bare hands: the shared punch cycle and the Rogue's uppercut
   const mm=monkMove(a,P);if(mm)k=mm; // the Monk's own move for each ability (above)
   if(!k)return;
-  if(k==='cast'&&!a.melee&&castPose(a,P))return; // cast hold: raise, hold, release by spell type (looks only)
+  // face: which side the target was on when this move started. The picture keeps facing it even if you're already running
+  // the other way (owner, Dec 14: "I'll swing while I'm looking away"); the 8-direction swing picks its own view (p8Pose).
+  const face=a.tgt&&t&&!t.dead&&t.x!==player.x?(t.x>player.x?1:-1):0;
+  if(k==='cast'&&!a.melee&&castPose(a,P)){if(player.pose)player.pose.face=face;return} // cast hold: raise, hold, release by spell type (looks only)
   player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:poseT(CLS,k)};
+  player.pose.face=face;
   if(phys){const nt=atkT(CLS,k);if(nt)player.pose.T=nt} // ?atkt draft: the new attack timing (above)
   if(mm){if(a.dash&&t)player.pose.from={x:player.x,y:player.y}; // a leap: where he jumps from (the dash moves him right after this)
     if(mm==='fd')player.fdRise=!!a.standStun} // Perfect Split springs up into the palm

@@ -1179,6 +1179,7 @@ function render(){
       const pim=playerImg(),P0=pim&&pim.poses;
       if(player.fd>0)player.fdWas=1;else if(player.fdWas){player.fdWas=0;if(!(player.dead>0))monkRise(player,P0,player.fdRise)}
       const pp=player.sit?null:player.fd>0?(P0&&P0.fdl?playerPose(pim)||monkLie(player,P0):null):!riding()&&p8Pose(null,moving)||playerPose(pim),wf=walkFrame(pim,player.walk,moving&&!player.sit);
+      const dir0=player.dir;if(pp&&!pp.p8&&!player.cast&&player.pose&&player.pose.face)player.dir=player.pose.face; // an attack faces what it hits while you run the other way (put back below)
       const lo=pp&&leapOff(player)||{dx:0,dy:0}; // a Monk's leap: drawn back toward where he jumped from for its first frames
       // Shadow under the feet: the feet column measured from the standing picture, mirrored when facing left.
       const sd=pp?player.dir:player.dir*WALK_FLIP; // standing/walking pictures are drawn mirrored (WALK_FLIP), poses aren't
@@ -1220,6 +1221,7 @@ function render(){
       if(player.buffs.aura>0){lx.fillStyle='#ffd27a';for(let a=0;a<16;a++){if((a+Math.floor(time*8))%2)continue;const an=a/16*Math.PI*2;lx.fillRect(Math.round(player.x+Math.cos(an)*8),Math.round(player.y-7+Math.sin(an)*10),1,1)}}
       if(player.buffs.mshield>0&&Math.floor(time*4)%2===0){lx.fillStyle='#7dbbff';lx.fillRect(Math.round(player.x)-7,Math.round(player.y)-8,1,2);lx.fillRect(Math.round(player.x)+7,Math.round(player.y)-8,1,2)}
       if(player.cast&&player.cast.a.melee){lx.fillStyle=player.cast.a.col;const k=Math.floor(time*10)%4;lx.fillRect(Math.round(player.x)+5,Math.round(player.y)-15-k,1,1);lx.fillRect(Math.round(player.x)-5,Math.round(player.y)-13+k,1,1)}
+      player.dir=dir0;
       return;
     }
     // Your partner: their class's look and weapon, walking or sitting, a glow while they cast (multiplayer step 1, js/net.js).
@@ -1231,6 +1233,7 @@ function render(){
       shadow(Math.round(e.x)+(i8?i8.fo:e.dir<0?-fo:fo),e.y,5);if(net.quiet||e.quiet)lx.globalAlpha=0.5;
       const P0=im&&im.poses;if(e.fd)e.fdWas=1;else if(e.fdWas){e.fdWas=0;if(!e.dead)monkRise(e,P0,e.fdRise)} // a Monk's Feign Death: lying, then up (js/anim.js)
       const pp=e.sit?null:e.fd&&P0&&P0.fdl?peerPose(e,im)||monkLie(e,P0):p8Pose(e,e.moving)||peerPose(e,im),mv=e.moving&&!e.sit; // their attack or cast pose (v0.172), legs keep walking
+      const dir0=e.dir,at=pp&&!pp.p8&&!e.cast&&e.pose&&e.pose.at;if(at&&at[0]!==e.x)e.dir=at[0]>e.x?1:-1; // same for a teammate: their attack faces what it hits
       if(pp)drawPose(mv&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,e.x,e.y+1,e.dir);else if(i8){const w8=walkFrame(i8,e.walk,mv);drawSprite(w8.im,e.x,e.y+1,1,0,false)}else drawSprite(wf.im,e.x,e.y+1,e.dir*WALK_FLIP,wf.bob,e.sit);lx.globalAlpha=1;
       // The staff tip (or hand) of the pose, for their channel glow and weapon aura, worked out the same way as yours.
       const tipAt=(dx0,dy0)=>{if(pp&&pp.tip){const pim=mv&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(e.x)-(e.dir<0?pim.w-1-pp.ax:pp.ax),dy=Math.round(e.y+1)-pim.h+(pp.by||0)+(pim.by||0);
@@ -1241,7 +1244,7 @@ function render(){
       e.castTip=null;if((e.cast||e.flash||cd)&&!e.sit){const q=tipAt(6,10);e.castTip={x:q.x,y:q.y,p:e.cast?Math.max(0,Math.min(1,e.cast.p||0)):cd?cdg:1-flE/FLASH_T,col:(cd||e.cast||e.flash).col||'#cfc8b2',tier:cd?cd.tier:1,pu:e.cast&&!e.cast.ai&&!e.cast.su&&e.castT0!=null?castPulse(time-e.castT0):1,soft:!!(im&&im.soft)}}
       const auE=e.aura?time-e.aura.t0:9;if(auE>=AURA.t||e.cast)e.aura=null;
       e.atkTip=null;if(e.aura&&!e.sit){const q=tipAt(7,8);e.atkTip={x:q.x,y:q.y,p:auE/AURA.t,col:e.aura.col}}
-      return}
+      e.dir=dir0;return}
     if(e.pdec){const im=peerImg(e.p);if(im){lx.globalAlpha=0.45;drawSprite(im,e.x,e.y+1,e.dir*WALK_FLIP,0,false);lx.globalAlpha=1}return} // another player's Phantasm copy
     if(e===decoy){lx.globalAlpha=0.45;drawSprite(playerImg(),e.x,e.y+1,e.dir*WALK_FLIP,0,false);lx.globalAlpha=1;return}
     if(e===pet||e===pet2||e.rpet){const im=IMG[e.img||'pet']||IMG.pet,lo=petOff(e),ex=e.x+lo.dx,ey=e.y+lo.dy; // rpet: another player's pet; lo: its attack lunge

@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Every class: if you attack while running away, you now face the enemy you\'re hitting instead of swinging at the air.',
     'Monster spells fill an orange bar right over the caster\'s head, with the spell\'s name in it. Bosses get a bigger one that stays at the edge of the screen if they\'re out of view. It replaces the big purple bar in the middle of the screen.',
     'Frogs have red eyes, and their mouths open in time with the croak.',
     'Warrior: his main sword attack is a proper slash now, with a steel trail, and he swings toward the enemy in all 8 directions. Other players see it too.',
