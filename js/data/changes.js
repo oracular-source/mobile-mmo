@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 15',items:[
+    'Your gear and bags are one full window now: your character in the middle, what you wear around it, and your bags right below. Tap your portrait to open it.',
+    'Sword button: the choices that are on are highlighted inside, and the gold dot on the button is gone.',
     'The crossroads and Wolfwood join up for real: you can see the next area coming, and walking across no longer changes the trees, the road or the light around you.',
     'Everyone in town talks in a small panel with their picture and name, and a few have new things to say. Their shop, bank or quest window still opens with the same tap.',
     'Deer and rabbits run and hide behind real trees and bushes when you startle them, and wander back out once you back off. A few rabbits that sat hidden under trees are out in the open now.',
@@ -16,11 +18,10 @@ const CHANGES=[
     'Settings shows the few things you change often first. Everything else is under More settings, including a new choice to show two rows of buffs and debuffs.',
     'Putting spells on your bar is easier: Menu, Spells, tap a spell, then tap a slot.',
     'Bags show a picture of every item. A green arrow means it beats what you wear, red means it is worse, and tapping an item shows only the stats that change.',
-    'Your bags and gear open in the bottom half of the screen, so you can still see your character.',
     'Burning rings on the ground: small sparks crackle as the ring appears, so you can hear it and step out before it bursts. The Ashen Acolyte\'s sears like a branding iron; the great ash wisp cries out.',
     'Dungeon 1: you can hear the cult\'s healers finish a heal, and the Drowned Prior and the Bellringer have their own sounds when they vanish.',
     'Everyone in town, the gravedigger and Old Wick mumble in their own voice when you talk to them.',
-    'The minimap is bigger. Under it are two buttons: a sword and the Menu (three lines). Tap the sword for Pick next, Auto and the chat log; a small gold light on it means one of them is on.',
+    'The minimap is bigger. Under it are two buttons: a sword and the Menu (three lines). Tap the sword for Pick next, Auto and the chat log.',
     'Chat log: it holds still while you scroll up to read, with a button that jumps back down to new messages. It no longer covers your spells.',
     'The chat in the corner is plainer and easier to read, and shows up to five lines.',
     'Rogue, Monk, Ranger and Bard now face all 8 directions when they walk, stand and do their main attack. The Ranger\'s arrows leave his bow toward the enemy, and the Bard tucks his rapier at his hip to play his lute, then pulls it out in one quick motion to fight.',

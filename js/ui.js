@@ -169,8 +169,6 @@ const hudIcon=n=>{const g=HUD_ICONS[n],w=g[0].length;return '<svg class="hi" wid
 let swordOpen=false;
 function toggleSword(open){swordOpen=open===undefined?!swordOpen:open;if(swordOpen&&logPanelOpen)toggleLogPanel(false);
   const t=$('toggles'),b=$('bsword');if(t)t.style.display=swordOpen?'block':'none';if(b){b.classList.toggle('open',swordOpen);b.setAttribute('aria-expanded',swordOpen?'true':'false')}}
-// The sword has a small gold light while Pick next or Auto is on, so you can tell without opening it.
-function swordLit(){const b=$('bsword');if(b)b.classList.toggle('lit',!!settings.autoCast||settings.nextTgt!=='off')}
 // A tap anywhere else folds the panel away; the tap still does its own job (walk, target, cast).
 document.addEventListener('pointerdown',e=>{if(swordOpen&&!e.target.closest('#toggles,#bsword'))toggleSword(false)},true);
 function autoPill(side,bottom,noNext){
@@ -187,12 +185,12 @@ function autoPill(side,bottom,noNext){
   const row=(id,label,val,fn)=>{const b=document.createElement('button');b.id=id;pills.appendChild(b);
     const show=()=>{const v=val?val():null;b.className='swrow'+(v&&v!=='Off'?' on':'');b.innerHTML=label+(v?'<b>'+v+'</b>':'');if(v)b.setAttribute('aria-pressed',v!=='Off'?'true':'false')};show();
     // On release, not on press: the panel opens under the thumb that tapped the sword, so a press could fall through to a row.
-    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation()});b.addEventListener('click',e=>{e.stopPropagation();fn();show();swordLit()})};
+    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation()});b.addEventListener('click',e=>{e.stopPropagation();fn();show()})};
   row('nextpill','Pick next',()=>({off:'Off',pick:'On',hit:'On, and attack'})[settings.nextTgt]||'Off',()=>{
     settings.nextTgt=NEXT_TGT_ORDER[(NEXT_TGT_ORDER.indexOf(settings.nextTgt)+1)%3];saveSettings();log('When your target dies: '+NEXT_TGT_SAY[settings.nextTgt]+'.','#9aa')});
   row('autopill','Auto',()=>settings.autoCast?'On':'Off',()=>{settings.autoCast=!settings.autoCast;saveSettings();log('Auto attack '+(settings.autoCast?'on':'off')+'.','#9aa')});
   row('blog',hudIcon('chat')+'Chat log',null,()=>{toggleSword(false);toggleLogPanel(true)});
-  toggleSword(swordOpen);swordLit();
+  toggleSword(swordOpen);
   if(noNext)return;
   // Next target: thumb-reachable, just above the spells. (Tab on a keyboard does the same.)
   const t=document.createElement('button');t.id='nexttgt';t.textContent='Next ⟳';
@@ -592,8 +590,8 @@ document.querySelectorAll('#sptabs button').forEach(b=>b.addEventListener('click
 $('mback').addEventListener('click',()=>setMenuTab(MENU_PAGES[menuTab][1]));
 $('barr').addEventListener('click',()=>{$('menuUI').classList.remove('show');setArranging(true)});
 
-/* ---------- Bags, Gear, Bank and Journal (UI2 item 5, owner Dec 13; was the v0.36 character screen) ----------
-   One half-height sheet at the bottom (a panel on the right on a wide screen), so you still see your character. Styles: css/bags.css.
+/* ---------- Gear & bags, Bank and Journal (UI2 item 5; one window like EverQuest, owner Dec 15) ----------
+   Fills the screen under the top frames, so your health stays in sight (the game never pauses). Styles: css/bags.css.
    Tap a bag square or a worn slot to select it; its card opens at the foot of the sheet with the comparison and the actions.
    Nothing happens on the first tap, so a stray thumb never strips your weapon. */
 // Tap a buff or debuff icon to see its name for a moment (never pauses; doesn't open the character screen).
@@ -603,7 +601,7 @@ $('barr').addEventListener('click',()=>{$('menuUI').classList.remove('show');set
   ['buffbar','tfx'].forEach(id=>{$(id).addEventListener('pointerdown',show);$(id).addEventListener('click',e=>{if(e.target.closest('.fx'))e.stopPropagation()})})}
 $('partyrow').addEventListener('click',e=>{e.stopPropagation();const jb=e.target.closest('.pjump');if(jb){netJump(jb.dataset.id);return}const el=e.target.closest('.prow'),p=el&&peers.get(el.dataset.id);if(!p)return;if(peerHere(p))allyToggle(p.id);else log(p.name+(p.dead?' is down.':' is not in this area.'),'#9aa')}); // multiplayer: pick a player for heals
 $('pframe').addEventListener('click',()=>{charTab='char';charSel=null;openModal('charUI')});
-let charTab='char',charSel=null,jSel=null; // charTab: 'char' is Bags, then 'gear', 'bank', 'journal'. charSel: {bag:i} or {slot:'head'}; jSel: the Journal item card open ({mob,id})
+let charTab='char',charSel=null,jSel=null; // charTab: 'char' is Gear & bags, then 'bank', 'journal'. charSel: {bag:i} or {slot:'head'}; jSel: the Journal item card open ({mob,id})
 const DOLL_L=['head','neck','chest','hands','legs','feet'],DOLL_R=['weapon','offhand','ring']; // armour two wide left of your picture, what you hold on its right
 const nearMerchant=()=>{if(nearFolk('marrow'))return true;const m=npcs.find(n=>n.kind==='peddler');return m&&dist(m,player)<52};
 // Who does what (v0.158, Town 1): each service works only at the right townsperson since the gate opened (v0.168).
@@ -649,11 +647,11 @@ function folkOpen(n){const d=TOWNSFOLK[n.folk];player.dir=n.x>player.x?1:-1;
   // tap, the line sitting above it. wizard: the quest line in his orb (v0.241). stable: your first horse (SB1, js/mount.js).
   // The smith, Old Wick and the gravedigger only talk.
   const win={wizard:'orbUI',stable:'stableUI',bank:'charUI',gems:'charUI',marrow:'charUI'}[n.folk];
-  if(win){if(win==='charUI'){charTab=n.folk==='bank'?'bank':n.folk==='gems'?'gear':'char';charSel=null}openModal(win)}
+  if(win){if(win==='charUI'){charTab=n.folk==='bank'?'bank':'char';charSel=null}openModal(win)}
   // The gem cutter walks you through your first enchant (the hint on the character screen does the rest).
   talkOpen(n,n.folk==='gems'&&wiz.orb&&!wiz.gemTip?"The wizard sent you? Tap a piece you're wearing and I'll show you.":pick(d.lines),{win:win})}
 function renderChar(){
-  document.querySelectorAll('#ctabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===charTab));
+  $('charUI').dataset.tab=charTab;document.querySelectorAll('#ctabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===charTab));
   // On a big desktop screen the window is enlarged by a fraction, so the pictures take the nearest size that is still whole pixels.
   $('charUI').style.setProperty('--pic',Math.round(2*UIZ)/UIZ);
   const L=player.lvl,near=nearMerchant();let h='';
@@ -666,20 +664,19 @@ function renderChar(){
     h+='<div class="bhead"><span>Your bags</span></div><div class="bag8">'+inv.bags.map((b,i)=>itemCell(b,here&&b&&'bankin',i)).join('')+'</div>';
   }
   else if(charTab==='char'){
-    h+='<div class="bag8">'+inv.bags.map((b,i)=>itemCell(b,'pick',i,charSel&&charSel.bag===i,true)).join('')+'</div>';
-    if(inv.over.length)h+='<div class="bwait">'+inv.over.length+' more waiting: free a square</div>';
-    h+='<div class="bfoot"><span>Bags '+inv.bags.filter(Boolean).length+'/'+inv.bags.length+'</span>'+purse()+'</div>';
-    // Marrow buys all junk in one tap (junk rarity only; keys, orbs and gear never count).
-    if(near){const c=junkWorth();h+='<button data-act="selljunk" class="sellall"'+(c?'':' disabled')+'>'+(c?'Sell all junk · <span class="cop">'+c+' copper</span>':'No junk to sell')+'</button>'}
-    h+=orbRow();
-  }
-  else if(charTab==='gear'){
+    // Gear and bags in one window, like EverQuest (owner, Dec 15): what you look like in the middle with your gear around it,
+    // your numbers under that, then your bags. Sideways and on a computer the two halves sit side by side (css/bags.css).
+    const row=(n,v)=>'<div><span>'+n+'</span><span>'+v+'</span></div>';
+    h+='<div class="gearcol"><div class="doll"><div class="dcol two">'+DOLL_L.map(slotCell).join('')+'</div><div class="dfig"><canvas id="dollcv" width="15" height="18"></canvas><span>'+C.name+' · Lv '+L+'</span></div><div class="dcol">'+DOLL_R.map(slotCell).join('')+'</div></div>';
+    h+='<div class="dstats">'+row('HP',maxHP(L))+(C.mana?row('Mana',maxMP(L)):'')+STAT_KEYS.map(k=>row(k[1],r1(stat(k[0])))).join('')+row('Crit',r1(critChance()*100)+'%')+'</div></div><div class="bagcol">';
     // Gem cutter's first-enchant walk-through (owner, Nov 29): shown at the gem cutter until your first enchant or "Got it".
     if(canEnchant()&&wiz.orb&&!wiz.gemTip)h+='<div class="gemtip">Your first enchant<br>1. Tap a piece of gear you are wearing (the squares around your picture).<br>2. Tap Enchant to +1 below. It costs 1 Enchant Orb and '+LOOT.enchFee[0]+' copper, and it never fails.<br>Each step makes the item '+Math.round(LOOT.enchStep*100)+'% stronger, up to +'+LOOT.enchMax+'.<button data-act="gemtip">Got it</button></div>';
-    h+='<div class="doll"><div class="dcol two">'+DOLL_L.map(slotCell).join('')+'</div><div class="dfig"><canvas id="dollcv" width="15" height="18"></canvas><span>'+C.name+'<br>Lv '+L+'</span></div><div class="dcol">'+DOLL_R.map(slotCell).join('')+'</div>';
-    const row=(n,v)=>'<div><span>'+n+'</span><span>'+v+'</span></div>';
-    h+='<div class="dstats">'+row('HP',maxHP(L))+(C.mana?row('Mana',maxMP(L)):'')+STAT_KEYS.map(k=>row(k[1],r1(stat(k[0])))).join('')+row('Crit',r1(critChance()*100)+'%')+'</div></div>';
-    h+='<div class="bfoot">'+purse()+(canEnchant()||!bagCount('orb1')?'':'<span class="q">Enchant at the gem cutter</span>')+'</div>'+orbRow();
+    h+='<div class="bag8">'+inv.bags.map((b,i)=>itemCell(b,'pick',i,charSel&&charSel.bag===i,true)).join('')+'</div>';
+    if(inv.over.length)h+='<div class="bwait">'+inv.over.length+' more waiting: free a square</div>';
+    h+='<div class="bfoot"><span>Bags '+inv.bags.filter(Boolean).length+'/'+inv.bags.length+'</span>'+purse()+(canEnchant()||!bagCount('orb1')?'':'<span class="q">Enchant at the gem cutter</span>')+'</div>';
+    // Marrow buys all junk in one tap (junk rarity only; keys, orbs and gear never count).
+    if(near){const c=junkWorth();h+='<button data-act="selljunk" class="sellall"'+(c?'':' disabled')+'>'+(c?'Sell all junk · <span class="cop">'+c+' copper</span>':'No junk to sell')+'</button>'}
+    h+=orbRow()+'</div>';
   }else{
     // Collection log (owner backlog, like OSRS): named, bosses and rares grouped by area, each with every item it can drop for
     // your class by its real name (owner, Nov 29: so you can hunt a boss for a drop), slain or not. Found ones are in their
@@ -701,9 +698,9 @@ function renderChar(){
     rest.forEach(n=>{h+='<div class="jrow"><span>'+cap(n.replace(/^an? /,''))+'</span><span class="q">×'+kills[n].count+'</span></div>'});
   }
   $('cbox').innerHTML=h;
-  const d=(charTab==='char'||charTab==='gear')?detailStrip(near):'';$('cdet').innerHTML=d;$('cdet').style.display=d?'':'none';
-  if(d){const s=$('cbox').querySelector('.sel');if(s)s.scrollIntoView({block:'nearest'})} // the card takes room: keep the tapped square in sight
-  const cv=$('dollcv');if(cv){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;const im=playerImg();cv.width=im.w;cv.height=im.h;x.drawImage(im.c,0,0);const k=Math.max(1,Math.floor(Math.min(66/im.w,100/im.h)*UIZ))/UIZ;cv.style.width=im.w*k+'px';cv.style.height=im.h*k+'px'} // drawn at 1x, shown at a whole number of screen pixels
+  const d=charTab==='char'?detailStrip(near):'';$('cdet').innerHTML=d;$('cdet').style.display=d?'':'none';
+  if(d){const s=$('cbox').querySelector('.bag8 .sel');if(s)s.scrollIntoView({block:'nearest'})} // the card takes room: keep the tapped square in sight
+  const cv=$('dollcv');if(cv){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;const im=playerImg();cv.width=im.w;cv.height=im.h;x.drawImage(im.c,0,0);const k=Math.max(1,Math.floor(Math.min((cv.parentNode.clientWidth-10)/im.w,(cv.parentNode.clientHeight-34)/im.h)*UIZ))/UIZ;cv.style.width=im.w*k+'px';cv.style.height=im.h*k+'px'} // drawn at 1x, shown at a whole number of screen pixels
 }
 /* ---------- The Wizard's Orb (owner, Nov 29) ----------
    The wizard's gift, carried like a key (no bag square). Tapping it in the top bar opens this panel over the running game:

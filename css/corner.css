@@ -4,11 +4,12 @@
 #topbtns{top:calc(204px + env(safe-area-inset-top));right:6px;width:116px;gap:6px;z-index:3}
 #topbtns .hudb{position:relative;flex:1 1 0;min-width:0;height:var(--btn,36px);padding:0;justify-content:center;background:rgba(17,17,21,.92);border:2px solid #45454c;border-radius:3px;box-shadow:inset 0 0 0 1px #24242a,0 0 0 1px #0b0a0f,0 2px 6px rgba(0,0,0,.6);color:#e8e4da;font:13px system-ui,-apple-system,Roboto,'Segoe UI',sans-serif}
 #topbtns .hudb:active{background:#2c2c32}#topbtns .hudb.open{background:#26262b;border-color:#a8a296}#topbtns .hudb.on{border-color:#c9a227;color:#ffd27a}
-#bsword.lit::after{content:'';position:absolute;right:3px;top:3px;width:6px;height:6px;background:#ffd27a;border:1px solid #0b0a0f}
 .hi{display:block;flex:none}
 #toggles{display:none;left:auto;right:6px;top:calc(254px + env(safe-area-inset-top));width:196px;padding:4px;z-index:6;background:rgba(17,17,21,.96);border:2px solid #45454c;border-radius:3px;box-shadow:inset 0 0 0 1px #24242a,0 2px 8px rgba(0,0,0,.7)}
 .swrow{display:flex;align-items:center;gap:10px;width:100%;height:46px;padding:0 10px;background:none;border:0;border-radius:2px;color:#e8e4da;font:15px system-ui,-apple-system,Roboto,'Segoe UI',sans-serif;text-align:left}
-.swrow b{margin-left:auto;font-weight:400;font-size:13px;color:#a19d93}.swrow.on b{color:#ffd27a}.swrow:active{background:#2c2c32}
+.swrow b{margin-left:auto;font-weight:400;font-size:13px;color:inherit}.swrow:active{background:#2c2c32}
+/* What's on is highlighted, the same way as a picked tab (owner, Dec 15; replaced the gold square on the sword). */
+#nextpill,#autopill{border:1px solid transparent;color:#8d8a83;margin-bottom:4px}#nextpill.on,#autopill.on{background:#33333a;border-color:#a8a296;color:#f2eee4}
 #blog{border-top:1px solid #35353b;border-radius:0;margin-top:2px}
 /* The chat on the game: no box, outlined text, and never in the way of a thumb (pointer-events stays none). */
 #log{max-height:88px;font:12px/1.4 system-ui,-apple-system,Roboto,'Segoe UI',sans-serif;text-shadow:0 1px 1px #000,0 0 2px #000,0 0 3px #000,0 0 4px #000}
