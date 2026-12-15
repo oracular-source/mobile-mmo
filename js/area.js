@@ -2013,19 +2013,15 @@ const BELL_TILT={
   '1':['.....hhhd.....','....hhbbbd....','....hhbbbbd...','....hhbbbgd...','....hhbbbcbd..','....hhggbbcd..','...hhbbbbbcgl.','...bbbllllluu.','...ll.........','......kk......'],
   '2':['.....hhhd.....','.....hhbbd....','.....hhbbbd...','.....hhbbbgd..','.....hhbbbcbd.','....hhggbbbcd.','....hhbbbbbcgl','....hhbbbllluu','....bblluu....','......kk......'],
   '3':['.....hhhd.....','.....hhbbbd...','.....hhbbbbd..','.....hhbbbbgd.','.....hhbbbbcbd','....hhggbbbbcl','....hhbbbbbllu','....hhbbblluu.','....bblluu.bb.','...........b..']};
-const BELL_HALF=0.7; // seconds for one swing from side to side
 // js/ambience.js calls this as it books the strokes: ts = when each one sounds, now = when the bell starts to move (audio clock).
 // It makes the list of turning points [time, how far]. A real bell sounds once a swing, just as it reaches the end on its way up,
 // so each stroke lands the moment the widest tilt first shows: BELL_HIT of the way through that swing, not at its very end.
-// Strokes close together: one swing each, as long as the gap between them (the bell and the sound can't drift apart). Far apart
-// (over BELL_ONE seconds): lower, silent swings fill the wait. Afterwards it dies down.
-const BELL_HIT=0.81,BELL_ONE=2.6;
-function bellToll(o,ts,now){const g=ts.length>1?ts[1]-ts[0]:BELL_HALF,one=g<=BELL_ONE,H=one?g:BELL_HALF,late=H*(1-BELL_HIT);
-  const K=[[now,0],[Math.max(now+0.3,ts[0]-H*BELL_HIT),-2],[ts[0]+late,3]];let side=1;
-  for(let i=1;i<ts.length;i++){const gap=ts[i]-ts[i-1],n=one?1:Math.max(1,Math.round(gap/BELL_HALF));
-    for(let j=1;j<=n;j++){side=-side;K.push([ts[i-1]+late+gap*j/n,side*(j===n?3:Math.max(2.3*Math.pow(0.8,j-1),2.3-0.6*(n-1-j)))])}}
-  let t=ts[ts.length-1]+late;for(const a of one?[2,1.4,0.9]:[2.3,1.84,1.47,1.18,0.94,0.75,0.6]){side=-side;t+=H;K.push([t,side*a])}
-  K.push([t+H,0]);o.swing=K}
+// One swing per stroke, as long as the gap between them, so the bell and the sound can't drift apart. Afterwards it dies down.
+const BELL_HIT=0.81;
+function bellToll(o,ts,now){const H=ts.length>1?ts[1]-ts[0]:1.65,late=H*(1-BELL_HIT);
+  const K=[[now,0],[Math.max(now+0.3,ts[0]-H*BELL_HIT),-2]];let side=-1,t=0;
+  ts.forEach(s=>{side=-side;t=s+late;K.push([t,side*3])});
+  [2,1.4,0.9].forEach(a=>{side=-side;t+=H;K.push([t,side*a])});K.push([t+H,0]);o.swing=K}
 // Which tilt shows now: slow at each end, fast through the middle.
 function bellTilt(o){const K=o.swing;if(!K||!actx)return 0;const t=actx.currentTime;if(t>=K[K.length-1][0]){o.swing=null;return 0}
   let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const [t0,a]=K[i],[t1,b]=K[i+1],k=Math.max(0,(t-t0)/(t1-t0));

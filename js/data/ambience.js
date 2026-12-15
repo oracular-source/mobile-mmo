@@ -144,10 +144,11 @@ Object.assign(AMB_SOUNDS,{
   amb_gy_gate:{vol:1.4,rev:0.12,layers:[
     {wave:'triangle',f0:560,f1:690,drop:0.8,dur:0.8,att:0.2,vol:0.25,bp:1150,q:7,trem:[17,0.8],vib:[4,25]},
     {wave:'impulse',fix:0.2,hit:0.004,at:0.95,modes:[[410,25,0.35,0.05],[830,35,0.3,0.06],[1370,40,0.2,0.04],[2050,40,0.12,0.02]]}]},
-  // the chapel bell, far off over the marsh: a single low, dull toll (bell partials, no bright top), long fade
-  amb_gy_bell:{vol:0.1638,rev:0.35,layers:[
-    {wave:'noise',lp:700,att:0.01,dur:0.05,vol:0.06},
-    {wave:'impulse',fix:0.41,hit:0.003,ring:0.5,lp:1400,modes:[[196,40,3,0.05],[392,70,2.6,0.12],[394,70,2.6,0.08],[467,70,2,0.1],[588,70,1.6,0.05],[784,80,2.2,0.09],[1040,80,0.9,0.03]]}]},
+  // the graveyard tower's bell: a low, dull ring (bell partials, no bright top), four to a toll, one per swing. A little shorter than
+  // the old single far toll so the rings stay apart (owner's pick, Dec 15 15:26: between the middle and slow drafts)
+  amb_gy_bell:{vol:0.1638,rev:0.29,layers:[
+    {wave:'noise',lp:1100,att:0.004,dur:0.05,vol:0.07},
+    {wave:'impulse',fix:0.41,hit:0.003,ring:0.5,lp:1500,modes:[[196,40,2.4,0.05],[392,70,2.08,0.12],[394,70,2.08,0.08],[467,70,1.6,0.1],[588,70,1.28,0.05],[784,80,1.76,0.09],[1040,80,0.72,0.03]]}]},
   // soil shifting on a grave: a dry crumbly trickle, small clods ticking
   amb_gy_soil:{vol:0.33,rev:0.05,layers:[
     {wave:'noise',bp:700,bp1:450,fdur:0.7,q:1,att:0.08,dur:0.7,vol:0.4,trem:[23,0.8]},
@@ -547,7 +548,7 @@ const AMBIENCE={
     {s:'crit_cricket',at:'tile:~',range:7,every:[1.5,4],pitch:[0.95,1.08],vol:[0.5,1],burst:[2,4],burstGap:[0.3,0.45]},
     {s:'amb_gy_lap',at:'tile:~',range:7,every:[2,5],pitch:[0.9,1.1],vol:[0.6,1]},
     {s:'amb_gy_raven',at:'obj:dead_oak tile:t',range:14,every:[20,40],pitch:[0.92,1.06],burst:[1,2],burstGap:[0.5,0.9]},
-    {s:'amb_gy_bell',at:'obj:bell_tower',range:45,offscreen:1,ref:4,roll:0.9,every:[45,80],pitch:[0.98,1.02],first:10,burst:[1,2],burstGap:[3.5,4.5],lead:1.4}, // lead: the bell starts to swing this long before it strikes
+    {s:'amb_gy_bell',at:'obj:bell_tower',range:45,offscreen:1,ref:4,roll:0.9,every:[45,80],first:10,burst:[4,4],burstGap:[1.65,1.65],lead:2.1}, // four rings, one per swing (js/area.js bellToll swings as long as the gap); lead: the bell starts to swing this long before the first
     MOTHS]},
   // Ruined Chapel: the book pyre crackles; the pond laps; birds in the trees; the fallen bell. Fish make their own splash.
   chapel:{bed:'bed_ch_wind',loops:[{bed:'bed_brazier',at:'obj:book_pyre',range:4},{bed:'bed_pool',at:'tile:~',range:4,vol:0.8}],spots:[

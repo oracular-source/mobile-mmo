@@ -3,6 +3,15 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.587",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "The bell tower",
+   "file": "v0.587-bell-live.mp4",
+   "title": "LIVE: your bell, between middle and slow",
+   "note": "Four rings, one every swing, 1.65 seconds apart. Sound on; it is louder here than in the game."
+  },
+  {
    "version": "v0.586",
    "date": "2026-12-15",
    "lane": "art2",
@@ -43,7 +52,8 @@
     "v0.586-bell-quick.mp4",
     "v0.586-bell-middle.mp4",
     "v0.586-bell-slow.mp4"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.586",
@@ -55,7 +65,8 @@
    "note": "Top left is new: away from you, he cocks the sword over his head and slashes right across the top. The bent sword tip is fixed in every direction. Once at game speed, then with the strike slowed down.",
    "ask": [
     "Does the swing away from you (top left) read now?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.586",

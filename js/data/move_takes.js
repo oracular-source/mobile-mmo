@@ -168,8 +168,3 @@ const MOVE_TAKES={
 };
 // [seconds from the start, pitch]: two short "words" and a last one that sinks
 const TALK_MUMBLE=[[0,1],[0.12,1.14],[0.23,0.94],[0.42,1.08],[0.54,1.2],[0.66,0.98],[0.79,0.84]];
-// The graveyard tower's bell, drafts (owner, Dec 15 15:01: the sound must line up with the swing; leaning to more rings, shorter).
-// Same note as the live toll (amb_gy_bell); what changes is how long each ring lasts and how many there are. gap = one swing.
-const BELL_TAKES=(()=>{const ring=(k,lp,hit)=>({vol:0.1638,rev:0.12+0.07*k*3,layers:[{wave:'noise',lp:1100,att:0.004,dur:0.05,vol:hit},
-  {wave:'impulse',fix:0.41,hit:0.003,ring:0.5,lp:lp,modes:[[196,40,3*k,0.05],[392,70,2.6*k,0.12],[394,70,2.6*k,0.08],[467,70,2*k,0.1],[588,70,1.6*k,0.05],[784,80,2.2*k,0.09],[1040,80,0.9*k,0.03]]}]});
-  return{quick:{n:7,gap:0.8,lead:1.3,snd:ring(0.35,1900,0.1)},middle:{n:5,gap:1.2,lead:1.7,snd:ring(0.6,1600,0.08)},slow:{n:3,gap:2.1,lead:2.5,snd:ring(1,1400,0.06)}}})();

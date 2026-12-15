@@ -6,7 +6,7 @@ const CHANGES=[
   {date:'Dec 15',items:[
     'Crypt skeletons now turn to face you: they walk in all 8 directions and swing their swords up, down, left or right at you.',
     'The crossroads and the Sunken Graveyard now join up: you see the graveyard ahead before you get there, and nothing jumps when you cross. You can wade across along the creek too.',
-    'The bell in the graveyard tower swings when it tolls.',
+    'The bell in the graveyard tower swings as it tolls: four rings, one with every swing.',
     'The Wizard\'s Orb has a new name: the Seeing Stone. It does everything it did before.',
     'Loot sounds (blue and pink drops, orbs, keys, orb dust) are softer, so they no longer jump out over everything else.',
     'The Wizard now faces all 8 directions when he walks and stands. When he casts he points his staff (or his open hand) right at the enemy, keeps turning if it moves, and the spell leaves from the tip. The other robe classes are next.',

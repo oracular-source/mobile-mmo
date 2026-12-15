@@ -274,13 +274,13 @@ SETUP['skel8']=("G.mobs.forEach(o=>o.dead=true);let best=[0,0,0];const Z=curArea
     "while(r<96&&[0,1,2,3,4,5,6,7].every(i=>!blocked(x+Math.cos(i*0.785)*(r+8),y+Math.sin(i*0.785)*(r+8))))r+=8;if(r>best[0])best=[r,x,y]}"
     "const ax=best[1],ay=best[2];W.room=best;const m=arenaMob('cskel',5,ax,ay),F=[m];"+_d8+"W.focus={get x(){return (m.x+P.x)/2},get y(){return (m.y+P.y)/2-8}};W.crop=[150,130];")
 AREA['skel8']='crypt'
-# CR1 (Art 2, Dec 15): the graveyard tower's bell swings as it tolls twice; you walk behind the tower as it dies down. The audio
+# CR1 (Art 2, Dec 15): the graveyard tower's bell swings as it tolls; you walk behind the tower as it dies down. The audio
 # clock follows the film's, and the toll's wait is cut short. With its sound: film_sound.py belltoll.
 SETUP['belltoll']=("G.mobs.forEach(o=>o.dead=true);const o=curArea().objs.find(o=>o.kind==='bell_tower');P.x=(o.x+1)*16+2;P.y=(o.y+4)*16+2;P.dir=1;P.tx=null;W.god=1;"
   "W.focus={x:(o.x+1.5)*16,y:o.y*16+16};W.crop=[80,120];sfxOn=()=>true;audioWake();const a0=actx.currentTime,t0=time;"
   "Object.defineProperty(actx,'currentTime',{get:()=>a0+time-t0});Object.defineProperty(actx,'state',{get:()=>'running'});ambStart('graveyard');"
-  "const k=ambNow.A0.spots.findIndex(s=>s.s==='amb_gy_bell');ambNow.A0.spots[k].burst=[2,2];ambNow.next[k]=actx.currentTime+2.1;"
-  "W.acts=[[200,()=>{P.x=(o.x+1.4)*16;P.y=o.y*16-6}]];W.n=385;")
+  "const k=ambNow.A0.spots.findIndex(s=>s.s==='amb_gy_bell');ambNow.next[k]=actx.currentTime+2.5;"
+  "W.acts=[[260,()=>{P.x=(o.x+1.4)*16;P.y=o.y*16-6}]];W.n=450;")
 AREA['belltoll']='graveyard';CLASS['belltoll']='druid'
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
