@@ -220,14 +220,15 @@ function enterZone(id,from,at,land){ // land (v0.172): [x,y] in tiles where you 
   const tgt=AREA_OF[id],fresh=!!(tgt&&MAPS[tgt].instance&&!(from&&MAPS[from]&&MAPS[from].instance));
   // v0.92: only floors you've already walked are thrown away; one built ahead of time (prebuildNext) is still untouched.
   if(fresh)Object.keys(MAPS).forEach(k=>{if(MAPS[k].instance&&AREAS[k]&&AREAS[k].used)delete AREAS[k]});
+  herdLeave(AREAS[AREA_OF[zoneId]]||null,AREA_OF[id]); // ED1: what you leave over a joined border carries on (js/past.js)
   zoneId=id;const A=curArea();if(A)A.used=1;
   if(id==='dun'){map=DUN.map;MW=DUN.w;MH=DUN.h;world=DUN.world;spawns=dunSpawns();}
   else if(id==='arena'){map=ARENA.map;MW=ARENA.w;MH=ARENA.h;world=ARENA.world;spawns=[];}
   else if(A){map=A.map;MW=A.w;MH=A.h;world=A.world;spawns=A.spawns;}
   else{map=overMap;MW=40;MH=30;world=overWorld;spawns=overSpawns;}
   WW=MW*T;WH=MH*T;
-  mobs.length=0;spawns.forEach(sp=>{sp.mob=null;if(sp.gone){sp.timer=Infinity;return}sp.timer=0;spawn(sp)}); // gone = killed earlier this dungeon run
-  if(A&&A.rare){A.rare.sp.mob=null;if(A.rare.sp.up)spawn(A.rare.sp)} // a rare still out there waits for you (no reroll by walking in and out)
+  mobs.length=0;const same=herdTake(A);if(!same)spawns.forEach(sp=>{sp.mob=null;if(sp.gone){sp.timer=Infinity;return}sp.timer=0;spawn(sp)}); // gone = killed earlier this dungeon run
+  if(!same&&A&&A.rare){A.rare.sp.mob=null;if(A.rare.sp.up)spawn(A.rare.sp)} // a rare still out there waits for you (no reroll by walking in and out)
   player.target=null;player.tx=null;player.cast=null;player.queued=null;bubbles.length=0;parts.length=0;floats.length=0;
   if(id==='dun'){run.t0=time;run.kills=0;run.xp=0;run.loot=[];run.chest=null;run.portal=null;run.stairs=null;player.x=DUN.start.x;player.y=DUN.start.y;log('Old Zone: the first crypt (frozen, kept to compare).','#c8a0ff');floatText(player.x,player.y-30,'Old crypt','#c8a0ff',true)}
   else if(id==='arena'){player.x=ARENA.start.x;player.y=ARENA.start.y;log('Testing grounds. Spawn mobs from the DEV panel.','#ff8a80')}

@@ -821,7 +821,12 @@ M1. ✅ **Built v0.336 (1 helper): road border matched tile for tile, two-wide c
 
 
 ## Status: Last shipped lines moved Dec 14 (Desk trim)
-- v0.503 Code: HB2 pilot in Wolfwood: hitboxes read from the drawing at 1 px (cot outline, tripod feet, cauldron base, bushes, dead tree roots); rest of Zone 1 after owner's notes
+- v0.553 Code: the quest orb: the orb starts the quest line, no orb button; effects on one row (UI1, owner)
+- v0.555 Sound: the Skeleton King growls when he spots you and his hits land heavy; takes for the Prior, Malrec and the cult (S17)
+- v0.551 Sound: the Skeleton King's moves and the Weeping Bride's scream have their sounds; no crown clink (S17)
+- v0.549 Art 1: while you cast at an enemy that moves, you turn with it, every class (CF1 step 1, owner)
+- v0.548 Code: portraits cropped by the owner; yours shows your armour without the weapon (UI1)
+- Desk Dec 14 23:20: PF1 (pets and monsters stick beside gravestones, real game bug) on Code's list; human-like bots, bot watching and group sims on the back burner (owner); no game change- v0.503 Code: HB2 pilot in Wolfwood: hitboxes read from the drawing at 1 px (cot outline, tripod feet, cauldron base, bushes, dead tree roots); rest of Zone 1 after owner's notes
 - v0.487 Sound: softer, less harsh wading splash (S15d)
 - Desk Dec 14: Pixel notes card PXN1 (Art 2 owns the page; notes routed per chat incl. Code; top of mind only); rule in CLAUDE.md; no game change
 - v0.486 Sound: bubbles knob, a couple of quick bubbles as you walk up to the Marsh pond (S15c)

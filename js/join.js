@@ -57,7 +57,8 @@ const joinClamp=(e,tx,ty)=>{const c=v=>Math.max(e.gap[0]*T+8,Math.min(e.gap[1]*T
 // Cross over: you, your pets, your walk and any half-faded trees carry on in exactly the same place on the shared grid.
 function joinCross(A,e){const j=e.join,dx=j.dx*T,dy=j.dy*T,g=player.tapGoal,tx=player.tx,ty=player.ty,raw=g&&g.raw,pets=[pet,pet2].map(q=>q&&{q,x:q.x+dx,y:q.y+dy});
   let nx=player.x+dx,ny=player.y+dy;const B=buildArea(j.to);A.trees.forEach(t=>{if(t.src)t.src.a=t.a});
-  enterZone(ZONE_OF[j.to],A.id,e.at,[nx/T,ny/T]);
+  joinWalk=true;try{enterZone(ZONE_OF[j.to],A.id,e.at,[nx/T,ny/T])}finally{joinWalk=false}
+  netShareCheck(); // multiplayer: whose monsters these are, settled before the next tick
   if(blocked(player.x,player.y)&&e.land.length===2){player.x=e.land[0]*T;player.y=e.land[1]*T} // the maps disagree here: the safe fixed spot
   B.trees.forEach(t=>{if(t.src)t.a=t.src.a});
   pets.forEach(p=>{if(p&&(p.q===pet||p.q===pet2)&&Math.hypot(p.x-player.x,p.y-player.y)<8*T&&p.x>0&&p.y>0&&p.x<WW&&p.y<WH&&!blocked(p.x,p.y)){p.q.x=p.x;p.q.y=p.y}});

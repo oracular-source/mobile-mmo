@@ -311,8 +311,9 @@ function netTick(dt){
   rejoinTick();followTick(dt);jumpTick();
   if(net.role==='guest'&&net.state==='on'&&nowS()-net.heardT>NET.drop)netLost(); // the host went silent and the line never said so
   if(net.role==='host'&&net.state==='on'){const t=nowS();net.links.forEach(L=>{if(t-(L.heardT||t)>NET.drop)hostDrop(L.id,false)})} // silent too long: let them go (they can come back)
-  {const sh=netShared();if(sh!==!!net.shared)netShareChange(sh)}
+  netShareCheck();
   if(net.role==='host'&&net.shared)hostParty();
+  if(net.role==='host'&&net.state==='on'&&running&&!document.hidden)pastSend(dt); // guests next door, past a joined border (js/past.js)
   if(player.allyId&&!peerHere(peers.get(player.allyId)))player.allyId=null;
   if(net.state==='on'&&net.shared&&running&&!document.hidden){if(net.role==='host'){authSendMobs(dt);authSendFloor(dt)}else{mirrorSync(dt);floorTick(dt)}}
   // Host down while others fight on: once nobody's left standing in the finale or a locked room, it resets for the next try.
@@ -475,6 +476,7 @@ function mobScale(m){if((m.gn||1)===partyN||m.dead)return;if(m.state==='chase')r
 // Host: the group size in your area follows who's here (you plus each guest in it), up to NET.max.
 function hostParty(){let n=1;peers.forEach(p=>{if(p.z===zoneId)n++});n=Math.min(NET.max,n);if(n===partyN)return;
   partyN=n;mobs.forEach(mobScale);log('Group: monsters here are tuned for '+n+' players.','#9fd8ff')}
+function netShareCheck(){const sh=netShared();if(sh!==!!net.shared)netShareChange(sh)}
 function netShareChange(on){net.shared=on;
   if(net.role==='host'){if(on){authMobT=0;authRosterT=0;hostParty()}
     else{charmFreeAll(null);partyN=1;mobs.forEach(mobScale);mobs.forEach(m=>{if(m.dead||!m.threat)return;m.threat.a=null;m.ab=null;if(m.state==='chase'&&m.threat.p<=0&&m.threat.pet<=0)m.state='return'});
@@ -482,24 +484,28 @@ function netShareChange(on){net.shared=on;
   // Guest: swap your own monsters for the host's (or back).
   const h=peers.get('h'),who=h?h.name:'the host';
   if(pet&&pet.charm&&pet.charm.mirror)releaseCharm(true);charmIds.clear(); // a charmed shared monster goes back to the host
-  mobs.length=0;mirrors.clear();player.target=null;if(pet)pet.target=null;if(pet2)pet2.target=null;grounds.length=0;traps.length=0;
+  // ED1 (js/past.js): walked over a joined border, the monsters you saw from the other side are already here: the host's copies, or your own.
+  const kept=mobs.filter(m=>!m.dead&&(on?m.mirror&&mirrors.get(m.nid)===m:!m.mirror)),own=!on&&kept.length>0&&kept.length===mobs.filter(m=>!m.dead).length;
+  mobs.length=0;mirrors.clear();if(on)kept.forEach(m=>{mirrors.set(m.nid,m);mobs.push(m)});player.target=null;if(pet)pet.target=null;if(pet2)pet2.target=null;grounds.length=0;traps.length=0;
   if(on){spawns.forEach(sp=>{sp.mob=null});floorG.on=false;log('Group: you fight '+who+"'s monsters here now.",'#9fd8ff')}
   else if(curArea()&&curArea().instance){partyN=1;floorG.on=false;if(net.state==='on')log('Group: '+who+' left this floor. Follow them, or walk out.','#9fd8ff')} // a dungeon run is the host's: no fresh monsters for you
-  else{partyN=1;spawns.forEach(sp=>{sp.mob=null;if(sp.gone){sp.timer=Infinity;return}sp.timer=0;spawn(sp)});const A=curArea();if(A&&A.rare){A.rare.sp.mob=null;if(A.rare.sp.up)spawn(A.rare.sp)}
+  else{partyN=1;if(own)kept.forEach(m=>{mobs.push(m);mobScale(m)});else spawns.forEach(sp=>{sp.mob=null;if(sp.gone){sp.timer=Infinity;return}sp.timer=0;spawn(sp)});const A=curArea();if(!own&&A&&A.rare){A.rare.sp.mob=null;if(A.rare.sp.up)spawn(A.rare.sp)}
     arriveSafe();if(net.state==='on')log('Group: '+who+' is not in this area. You have your own monsters again.','#9fd8ff')}}
 /* Host → guests */
 const ST_CODE={idle:0,chase:1,return:2,drift:3},ST_NAME=['idle','chase','return','drift'];
 const nr1=v=>Math.round((v||0)*10)/10;
 const targetId=v=>!v?0:v.net?v.id:(v.rpet||v.pdec)?(v.pid||(v.p&&v.p.id)||'h'):'h'; // a guest's pet or Phantasm copy counts as that guest // a monster's target as an id: a player, or 'h' for the host and the host's pets
+// One monster as sent to guests (mirrorApply reads it). Last two: the Skeleton King's head-off clock (js/world.js kingHeadStart): 0 = head on; lying: face down in the cistern (js/world.js lieUp)
+const authEntry=m=>[m.nid,m.type,m.lv,m.gn||1,nr1(m.x),nr1(m.y),Math.ceil(m.hp),Math.round(m.maxhp),ST_CODE[m.state]||0,m.dir<0?-1:1,m.state==='chase'?targetId(victim(m)):0,m.near>0?1:0,
+        nr1(m.root),nr1(m.snare),nr1(m.stun),nr1(m.mez),nr1(m.fear),nr1(m.aslow),m.chill||0,nr1(m.mark),
+        m.casting&&m.casting.dur?[String(m.casting.name||'').slice(0,20),nr1(m.casting.t),nr1(m.casting.dur)]:0,
+        m.kh?Math.max(0.1,nr1(m.kh.e)):0,m.lying?1:0];
 // Each guest in your area gets its own snapshot: monsters near them or fighting, 10 a second; the rest once a second.
 function authSendMobs(dt){authMobT-=dt;authRosterT-=dt;if(authMobT>0)return;authMobT=SHARE.fast;const roster=authRosterT<=0;if(roster)authRosterT=SHARE.roster;
   const live=mobs.filter(m=>!m.dead&&m.nid!=null);
   peers.forEach(p=>{if(p.z!==zoneId||!net.links.get(p.id))return;const l=[];
     live.forEach(m=>{const ns=m._ns||(m._ns={}),near=m.state==='chase'||dist(m,p)<SHARE.near;if(time-(ns[p.id]||-9)<(near?SHARE.fast:SHARE.slow)-0.01)return;ns[p.id]=time;
-      l.push([m.nid,m.type,m.lv,m.gn||1,nr1(m.x),nr1(m.y),Math.ceil(m.hp),Math.round(m.maxhp),ST_CODE[m.state]||0,m.dir<0?-1:1,m.state==='chase'?targetId(victim(m)):0,m.near>0?1:0,
-        nr1(m.root),nr1(m.snare),nr1(m.stun),nr1(m.mez),nr1(m.fear),nr1(m.aslow),m.chill||0,nr1(m.mark),
-        m.casting&&m.casting.dur?[String(m.casting.name||'').slice(0,20),nr1(m.casting.t),nr1(m.casting.dur)]:0,
-        m.kh?Math.max(0.1,nr1(m.kh.e)):0,m.lying?1:0])}); // the Skeleton King's head-off clock (js/world.js kingHeadStart): 0 = head on; lying: face down in the cistern (js/world.js lieUp)
+      l.push(authEntry(m))});
     if(l.length)netTo(p.id,{t:'m',l:l});if(roster)netTo(p.id,{t:'mr',l:live.map(m=>m.nid)})})}
 // Called from killMob (combat.js): everyone in the area gets the kill (their own XP and loot).
 function netKill(m,how){if(m.vanSent)return; // a vanish was sent the moment it started (world.js vanishMob)
@@ -583,10 +589,10 @@ function authIn(d){if(net.role!=='host'||!net.shared)return false;const id=d.f,p
 /* ==========================================================================================================
    MIRROR: a guest shows the host's monsters and sends what its player did to them.
    ========================================================================================================== */
-function mirrorMake(e){const T0=TYPES[e[1]];if(!T0)return null;const def=groupDef(T0,e[3]);
+function mirrorObj(e){const T0=TYPES[e[1]];if(!T0)return null;const def=groupDef(T0,e[3]);
   const m={nid:e[0],mirror:1,sp:{},type:e[1],def:def,gn:e[3],lv:e[2],maxhp:e[7],hp:e[6],x:e[4],y:e[5],hx:e[4],hy:e[5],tx:e[4],ty:e[5],wx:e[4],wy:e[5],
-    state:'idle',dots:[],atk:1,dir:e[9],dead:false,walk:0,pdmg:0,odmg:0,threat:{p:0,pet:0},root:0,snare:0,_h:{},_last:{},_mine:{},_ts:0,_hitT:-9};
-  mirrors.set(m.nid,m);mobs.push(m);return m}
+    state:'idle',dots:[],atk:1,dir:e[9],dead:false,walk:0,pdmg:0,odmg:0,threat:{p:0,pet:0},root:0,snare:0,_h:{},_last:{},_mine:{},_ts:0,_hitT:-9};return m}
+function mirrorMake(e){const m=mirrorObj(e);if(m){mirrors.set(m.nid,m);mobs.push(m)}return m}
 function mirrorApply(e){if(!netGuestMirror()||charmIds.has(e[0]))return;let m=mirrors.get(e[0]);if(m&&m.dead)return;
   if(!m){m=mirrorMake(e);if(!m)return}
   if(m.gn!==e[3]){m.gn=e[3];m.def=groupDef(TYPES[m.type],e[3])}
@@ -634,6 +640,7 @@ function netTaunt(m){if(m&&m.mirror)netSend({t:'tn',i:m.nid})}
 /* Host → this guest: what its monsters did */
 function mirrorIn(d){if(net.role!=='guest'||d.f!=='h')return false;
   if(d.t==='m'){(d.l||[]).forEach(mirrorApply);return true}
+  if(d.t==='mp'){pastIn(d);return true}
   if(d.t==='mr'){if(!netGuestMirror())return true;const keep=new Set(d.l||[]);
     mirrors.forEach((m,id)=>{if(!keep.has(id)&&!m.dead){mirrors.delete(id);const i=mobs.indexOf(m);if(i>=0)mobs.splice(i,1);if(player.target===m)player.target=null}});return true}
   if(d.t==='k'){const m=mirrors.get(d.i);if(!m||m.dead||!netGuestMirror())return true;m.hp=0;if(d.v)vanishMob(m);else killMob(m);mirrors.delete(d.i);return true} // v: wails and vanishes (the Prior, the Bellringer)

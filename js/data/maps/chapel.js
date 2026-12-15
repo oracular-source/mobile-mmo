@@ -11,6 +11,8 @@ MAPS.chapel = {
   levels: [10, 14], // shown on the map when you tap a way in (js/minimap.js)
   name: 'Ruined Chapel', zone: [32, -24], tint: 'chapel', start: 'south', rules: '', wade: 1,
   enter: 'The firs open onto a low stone wall. Candles burn on it, and smoke hangs over the grass.',
+  // ED1: Wolfwood one for one past the south edge: my tile x,y = their x+12,y-37; my last 3 rows are its first 3 (js/join.js)
+  join: [['south','wolfwood',12,-37]],
   // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)
   edge: [['south',27,28,'road',[[0,0],[6,0],[14,1.5]]]],
   tiles: [
@@ -51,9 +53,9 @@ MAPS.chapel = {
     'FnFnnn:::::::::::::::::::::::nnnnnnnnnfvnFFFFFFF',
     'nvFnvnnfffnnnnnnnnvffnvnfnn::nnnnnnnnnffFFFFFFFF',
     'FFFvnvnnnfvnnvfnnvfnnfnfnnn::nnnnnnnnfnvFFFFFFFF',
-    'FFFFFFFFFfnFFFFFnnvfnnnvnnv::nnnnnnnnnfnFFFFFFFF',
-    'FFFFFFnfvfFFFFFFnnnnnnFFnvn::nnnnnnnnvnnFFFFFFFF',
-    'FFFFFFfFFnFFFFFnvFFFnFFFnFn::FFFFnvnnnffFFFFFFFF',
+    'FFFFFFFFFFFFFFFFFFFnfnFnnvn::nnnnfFnFFFFFFFFFFFF',
+    'FFFFFFFFFFFFFnFFFFFFFFfnnFn::nnnFFFFFFnfnFFFFFFF',
+    'FFFFFFnFFFFFOnnFnnFOFFfFnnF::nnFFFFFFFFFnFnFFFFF',
   ],
   things: `
 # landmarks and props
@@ -92,8 +94,7 @@ obj bedroll 41 14
 obj bedroll 29 9
 obj fallen_log 22 31
 obj stump 12 36
-# a pilgrim's lantern on a post where the road leaves the woods (lights the way in)
-obj lantern 26 38
+# the pilgrim's lantern that stood by the road in is a few steps south now, in js/data/maps/wolfwood.js
 # ways in and out
 exit south 28 39 to=wolfwood at=north
 exit dungeon 27 22 to=dungeon1 at=out lit

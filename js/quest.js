@@ -24,9 +24,21 @@ function questKill(m){const q=questCur();if(!q||simState.busy)return;let hit=nul
 function questTurnIn(part){const q=questCur();if(!q||!questDone(q,part)||(part==='boss'?quest.bIn:quest.sIn))return;
   const xp=questXP(q,part);if(part==='boss')quest.bIn=1;else quest.sIn=1;
   if(xp>0){player.xp+=xp;floatText(player.x,player.y-30,'+'+xp+' xp','#c9a227',true);log('Quest turned in: '+q[part].text+'. You gain '+xp+' experience!','#c9a227','main')}
-  if(quest.bIn&&(quest.sIn||!q.side)){log('The wizard: "'+q.done+'"',RAR.orb,'main');banner('Quest line',q.name+': done',RAR.orb);
-    quest.step++;quest.b=quest.s=quest.bIn=quest.sIn=quest.seen=0;}
+  if(quest.bIn&&(quest.sIn||!q.side)){banner('Quest line',q.name+': done',RAR.orb);
+    quest.step++;quest.b=quest.s=quest.bIn=quest.sIn=quest.seen=0;
+    const nx=questCur();talkOpen(wizWho(),nx?[q.done,nx.intro]:q.done,{win:'orbUI'})} // how it went, then what's next
+  else talkClose(); // "turn it in" is answered
   saveQuest();levelUps();save();questMark()}
+// The wizard's side of it goes in the talk panel (js/talk.js), never in the window (owner, Dec 15: nobody says two things at
+// once). From the orb, away from him, the same words come as a voice from afar.
+const wizWho=()=>nearFolk('wizard')?curArea().folk.find(n=>n.folk==='wizard'):{folk:'wizard',name:TOWNSFOLK.wizard.name};
+// What he has to tell you right now: a step you haven't heard yet, or a part waiting to be turned in. Otherwise null.
+function questNews(){const q=questCur();if(!q)return null;if(!quest.seen)return q.intro;
+  if(!questReady())return null;
+  const left=(!quest.bIn&&!questDone(q,'boss'))||(q.side&&!quest.sIn&&!questDone(q,'side'));
+  return left?"Good, that's part of it. Turn it in, then see to the rest.":"It's done, then? Turn it in and I'll tell you what I know."}
+// Opens the orb. Ask for the news first: drawing the window marks the step as heard.
+function orbOpen(){const say=questNews();openModal('orbUI');if(say)talkOpen(wizWho(),say,{win:'orbUI'})}
 // The current boss on the minimap and map (mapMarks is rebuilt from the save, never stored itself).
 function questMark(){if(typeof mapMarks==='undefined')return;
   for(let i=mapMarks.length-1;i>=0;i--)if(mapMarks[i].quest)mapMarks.splice(i,1);
@@ -44,5 +56,5 @@ function questCard(){const q=questCur();
   const row=part=>{const p=q[part];if(!p)return '';const n=Math.min(part==='boss'?quest.b:quest.s,p.n),inn=part==='boss'?quest.bIn:quest.sIn,ok=n>=p.n;
     return '<div class="qrow'+(inn?' qin':'')+'"><span>'+(inn?'✓ ':'')+p.text+(p.n>1?' '+n+'/'+p.n:'')+'</span>'+
       (inn?'<span class="qxp">turned in</span>':ok?'<button data-act="qturn" data-v="'+part+'">Turn in · '+questXP(q,part)+' xp</button>':'<span class="qxp">'+questXP(q,part)+' xp</span>')+'</div>'};
-  return '<h2>Quest: '+q.name+'</h2><p class="qsay">"'+q.intro+'"</p>'+row('boss')+row('side')+
-    '<p class="hint">Both parts count at the same time; turn each in here as soon as it\'s done.'+(questDone(q,'boss')&&(!q.side||questDone(q,'side'))?'':' The map marks where to go.')+'</p>'}
+  return '<h2>Quest: '+q.name+'</h2>'+row('boss')+row('side')+
+    '<p class="hint">Both parts count at the same time; turn each in here as soon as it\'s done.'+(questDone(q,'boss')&&(!q.side||questDone(q,'side'))?'':' The map marks where to go.')+'</p><button data-act="qsay" class="sellall">Hear the wizard again</button>'}

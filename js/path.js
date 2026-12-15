@@ -8,7 +8,7 @@
 // the map only takes over when something is in the way.
 const PATH_FAR=0xffff,PATH_CACHE=24,PATH_LOOK=4; // PATH_LOOK: how many tiles ahead a mob looks to cut corners smoothly
 const PATH_DIRS=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
-let pathMapRef=null,pathFree=null;const pathFields=new Map(),walkGrids=new Map(); // 'x,y' -> Uint16Array, least recently used first
+let pathMapRef=null,pathFree=null,pathFields=new Map(),walkGrids=new Map(); // 'x,y' -> Uint16Array, least recently used first
 
 // Rebuilt once per area: which tiles can be walked on (same rule as blocked()).
 function pathReset(){pathMapRef=map;pathFields.clear();walkGrids.clear();pathFree=new Uint8Array(MW*MH);
@@ -19,6 +19,9 @@ const pathOk=(x,y)=>okIn(pathFree,x,y);
 // A diagonal step needs both side tiles open, so nothing cuts through the corner of a wall or a tree trunk.
 const pathStep=(x,y,dx,dy)=>stepIn(pathFree,x,y,dx,dy);
 
+// A second area's walking maps (js/past.js: monsters past a border): swap a set in, get the old set back.
+const pathNew=()=>({ref:null,free:null,fields:new Map(),grids:new Map()});
+function pathSwap(P){const o={ref:pathMapRef,free:pathFree,fields:pathFields,grids:walkGrids};pathMapRef=P.ref;pathFree=P.free;pathFields=P.fields;walkGrids=P.grids;return o}
 // Every entry point calls this first, so the walk grid always matches the area you're in.
 function pathSync(){if(pathMapRef!==map||!pathFree||pathFree.length!==MW*MH)pathReset()}
 function pathField(gx,gy){pathSync();return fieldIn(pathFree,pathFields,gx,gy)}

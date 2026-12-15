@@ -1,5 +1,81 @@
 [
  {
+  "version": "v0.578",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "1 for 1 borders",
+  "file": "v0.578-border-mobs.gif",
+  "title": "LIVE: you see the wolves before you cross",
+  "note": "They are in their real spots, with no names and nothing to tap, and they are the very same wolves once you are over. Filmed at the crossroads.",
+  "ask": [
+   "Is it clear enough that you cannot fight them until you cross?"
+  ]
+ },
+ {
+  "version": "v0.578",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "1 for 1 borders",
+  "file": "v0.578-border-mobs-chase.gif",
+  "title": "LIVE: a wolf chases you out",
+  "note": "You cross back and it turns round and walks home to its pack. Before, it vanished."
+ },
+ {
+  "version": "v0.578",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "1 for 1 borders",
+  "file": "v0.578-chapel-border.mp4",
+  "title": "LIVE: Wolfwood into the chapel and back, 1 for 1",
+  "note": "The road, trees and lantern stay put as you cross, and the wolves show from the chapel side.",
+  "ask": [
+   "Does it feel like one place, like the crossroads one?"
+  ]
+ },
+ {
+  "version": "v0.578",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Town windows",
+  "file": "v0.578-mount-button.png",
+  "title": "LIVE: the Mount button, placeholder",
+  "note": "Slim, under the sword and Menu, only once you own a horse. Left: on foot. Middle: riding, with a light edge. Right: phone held sideways."
+ },
+ {
+  "version": "v0.578",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Town windows",
+  "file": "v0.578-stable-window.gif",
+  "title": "LIVE: the stable master, one voice",
+  "note": "He only talks in the panel. His window keeps the price, what you have and what is missing. Second half: Malrec is dead and you buy the horse.",
+  "ask": [
+   "Does his window match the rest now?"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.578",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Town windows",
+  "file": "v0.578-wizard-window.gif",
+  "title": "LIVE: the wizard, the same way",
+  "note": "A new quest, then turning both parts in: he says how it went and what is next. From the orb, away from town, the same words come as a voice from afar.",
+  "ask": [
+   "The \"Hear the wizard again\" button repeats the quest story. Keep it?"
+  ]
+ },
+ {
+  "version": "v0.578",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "The wizard's walk",
+  "file": "v0.578-wizwalk-views.gif",
+  "title": "His old walk is back",
+  "note": "Feet and limp exactly as they were before the change."
+ },
+ {
   "version": "v0.573",
   "date": "2026-12-15",
   "tag": "Character: 8 directions, robes",
@@ -55,7 +131,8 @@
   "ask": [
    "Is this what you meant? Then Wolfwood to the chapel is next.",
    "Wolves still appear about 5 steps ahead the moment you cross. Should you see them before you get there?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.570",
@@ -76,7 +153,8 @@
   "note": "The smith only talks; the gem cutter and the wizard also open their window with the same tap. Filmed just before the new bags and menus went in; the panel now sits on top of those too.",
   "ask": [
    "The stable master talks in the panel and also has a quote inside his window. Take out the quote in the window?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.570",
@@ -97,7 +175,8 @@
   "note": "The glade by the hunter's camp in Wolfwood. Filmed brighter than the game; time away shortened.",
   "ask": [
    "In the real game at night: should deer and rabbits be a touch lighter?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.570",
@@ -109,7 +188,8 @@
   "note": "Toward us, then away. Both shoes stay even; the limp is in his body now.",
   "ask": [
    "Is the limp strong enough going up and down the screen?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.570",

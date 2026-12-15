@@ -348,7 +348,6 @@ body.land #banner{top:auto;bottom:10px}
 .orbline{margin-bottom:4px}
 #orbbox .sellall:disabled,#stablebox .sellall:disabled{opacity:.45}
 .questph{border:1px dashed #4a4252;padding:10px;color:#8a8494;text-align:center;font-style:italic}
-.qsay{color:#c9b6ff;font-style:italic;margin:4px 0 8px}
 .qrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #2e2a34}
 .qrow.qin{color:#7a7484}
 .qrow .qxp{color:#c9a227;font-size:.9em;white-space:nowrap}
@@ -362,7 +361,7 @@ body.land #banner{top:auto;bottom:10px}
    own size because its drag and zoom maths work in plain screen pixels. Phones never get "pcz". */
 body.pcz #hud,body.pcz #controls,body.pcz #toggles,body.pcz #topbtns,body.pcz #mm,body.pcz #log,body.pcz #logpanel,
 body.pcz #castbar,body.pcz #qchip,body.pcz #banner,body.pcz #deathUI,body.pcz #pickUI,body.pcz #promptUI,
-body.pcz #devbtn,body.pcz #mountbtn,body.pcz .modal:not(#mapUI)>.card{zoom:var(--uiz)}
+body.pcz #devbtn,body.pcz .modal:not(#mapUI)>.card{zoom:var(--uiz)}
 /* The keyboard key on each spell button, only on a computer with a mouse (body.mouse, js/render.js). */
 .hk{display:none}
 body.mouse .hk{display:block;position:absolute;left:3px;top:1px;font-size:10px;color:#cfc8b2;opacity:.8;pointer-events:none}

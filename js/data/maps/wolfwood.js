@@ -9,13 +9,14 @@ MAPS.wolfwood = {
   levels: [8, 11], // shown on the map when you tap a way in (js/minimap.js)
   name: 'Wolfwood', zone: [20, 16], tint: 'wood', start: 'south', rules: '',
   enter: 'The road runs north under the trees. Somewhere ahead, a wolf howls.',
-  // ED1: the crossroads one for one past the south-east edge; its first 3 rows are my last 3 (docs/map-format.md, js/join.js)
-  join: [['south','crossroads',-31,-45,35]],
+  // ED1: the crossroads one for one past the south-east edge; its first 3 rows are my last 3; my first 3 are
+  // the chapel's last 3 past the north edge (docs/map-format.md, js/join.js)
+  join: [['south','crossroads',-31,-45,35],['north','chapel',-12,37]],
   // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)
   edge: [['north',39,40,'road',[[0,0],[5,0],[14,-7]]],['south',12,12,'road'],['south',55,57,'road']],
   tiles: [
-    'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF::nFFFFFFFFFFFFFFFFFFFFFF',
-    'FFFFFFFFFfFFFFFFFFFFFFFFFnFFFFFFFFFFFFF::nFFFFFFFFnfnFFFFFFFFFFF',
+    'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFnfnFnnvn::nnnnfFnFFFFFFFFFFFFFFFF',
+    'FFFFFFFFFfFFFFFFFFFFFFFFFnFFFFFFFFfnnFn::nnnFFFFFFnfnFFFFFFFFFFF',
     'FFFfnFFFFnvFFFFFFFnFFFFFOnnFnnFOFFfFnnF::nnFFFFFFFFFnFnFFFFFFFFF',
     'FFFnnnnFnnFvvFnvvvvvvnFOnnnnnnnnOnnFnnn::nnnnnFFFFfnnnnnnnFFFFFF',
     'FFFnnnnfnFnvnnvFFvFvvFvnnnnnnnnnnnFFnnn::nnnnnnfFFFFnnnnnnfFFFFF',
@@ -67,6 +68,8 @@ MAPS.wolfwood = {
 # v0.183 seamless borders: two dead trees by the path a few steps in from the graveyard way (15,42 and 9,44); a torn cult
 # banner by the north road a few steps before the chapel (the first hint of the cult).
 obj torn_banner 41 6
+# a pilgrim's lantern on a post by the chapel road (moved in from the border, v0.578: its glow must not reach the shared line)
+obj lantern 38 7
 # landmarks and props
 obj giant_tree 29 15
 # the crypt tunnel comes up through a rock face in the hillside (v0.118, owner's pick D)

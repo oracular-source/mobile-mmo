@@ -241,10 +241,19 @@ _walk="P.tx=null;W.god=1;W.focus=P;W.crop=[176,220];W.calm=()=>G.mobs.forEach(m=
 _tap="buildArea('crossroads');buildArea('wolfwood');const tap=(x,y)=>{const g=walkGoal(P,x*16,y*16);g.raw=[x*16,y*16];P.tx=g.x;P.ty=g.y;P.tapGoal=g};"
 SETUP['entrancein']=_walk+_tap+"P.x=26.3*16;P.y=7.5*16;W.acts=[[8,()=>tap(25.6,-4.5)]];for(let i=20;i<200;i+=4)W.acts.push([i,W.calm]);W.n=215;"
 SETUP['entranceback']=_walk+_tap+"P.x=56.6*16;P.y=40.5*16;W.acts=[[8,()=>tap(56.8,52.5)]];for(let i=20;i<200;i+=4)W.acts.push([i,W.calm]);W.n=215;"
+# ED1 (2), Wolfwood / chapel (v0.578): north into the chapel grounds and back again in one take.
+SETUP['chapelborder']=_walk+_tap.replace("'crossroads'","'chapel'")+"P.x=40*16;P.y=9*16;W.acts=[[8,()=>tap(39.6,-6)],[175,()=>tap(28,46)]];for(let i=12;i<340;i+=4)W.acts.push([i,W.calm]);W.n=345;"
+AREA['chapelborder']='wolfwood';CLASS['chapelborder']='warrior'
 SETUP['greytracks']=("const m=G.mobs.find(m=>m.sp&&m.sp.route);P.x=44*16;P.y=26.6*16;P.tx=null;P.dir=-1;W.god=1;G.mobs.forEach(o=>{o.aloof=true;if(o!==m)o.dead=true});"
   "m.x=45*16;m.y=21.6*16;m.state='idle';m.ri=4;W.focus={x:43*16,y:24.6*16};W.crop=[170,130];W.n=260;")
 AREA['entrancein']='crossroads';AREA['entranceback']='wolfwood';AREA['greytracks']='wolfwood'
 CLASS['entrancein']=CLASS['entranceback']='warrior'
+# ED1 (Dec 15): the next area's monsters, seen before you cross. Walk up, look, walk over; then a wolf chases you back out and walks home.
+_past="P.tx=null;W.god=1;W.focus=P;W.crop=[190,300];"+_tap+"W.pre=45;"
+SETUP['bordermobs']=_past+"P.x=26.3*16;P.y=8*16;W.acts=[[6,()=>tap(25.8,1.6)],[115,()=>tap(25.6,-3.6)]];W.n=230;"
+SETUP['borderchase']=_past+("P.x=56.4*16;P.y=42.4*16;const w=G.mobs.filter(m=>m.type==='wolf').sort((a,b)=>dist(a,P)-dist(b,P))[0];w.x=P.x-40;w.y=P.y-22;"
+  "W.acts=[[6,()=>engage(w)],[20,()=>tap(56.8,48.4)]];W.n=190;")
+AREA['bordermobs']='crossroads';AREA['borderchase']='wolfwood';CLASS['bordermobs']=CLASS['borderchase']='warrior'
 # CR1 part 2 (Art 2, Dec 14): the rabbit and the deer bolt into real cover, stay hidden, and wander back out of it. Only the time away is
 # shortened (FUR_T wait). You walk up, stand a moment, and back off.
 _fur=("G.mobs.length=0;P.tx=null;W.god=1;FUR_T.rabbit.wait=FUR_T.deer.wait=[1.2,1.2];const fc=areaCritters(curArea()).filter(c=>c.kind==='%s')[%d];furReady(curArea(),fc,true);"

@@ -85,26 +85,32 @@ function horsePuffDraw(){
 // Owner (Nov 30): the first horse is bought in Town 1, once Malrec is dead, for HORSE.price. Sold by the wizard until SB1
 // (owner, Dec 14 19:05: "the wizard already does a lot"): now the stable master by the paddock sells it. Tap him and his
 // panel opens over the running game: locked until Malrec is dead, then a Buy button; once owned, a short how-to.
-function horseCard(){
-  if(horse.own)return '<h2>Your horse</h2><p class="qsay">"Settled in fine. Whistle and she comes."</p><p class="hint">Tap <b>Mount</b> (top right) or stay out of fights for '+HORSE.autoMount+' seconds and you climb on by yourself. A hit, a spell or an attack gets you off.</p>';
-  if(!malrecDown())return '<h2>A horse</h2><p class="qsay">"Save up enough coin and one of these fine steeds could be yours. Not while Brother Malrec\'s about, mind. No horse of mine goes out on those roads till he\'s dealt with."</p>'+
-    '<p class="hint">A horse costs '+HORSE.price+' copper (you have '+inv.copper+'). Beat Brother Malrec first.</p>';
-  return '<h2>A horse</h2><p class="qsay">"So Malrec\'s done for. Right, then: one horse, '+HORSE.price+' copper. Not cheap. Worth every coin."</p>'+
-    '<button data-act="horsebuy" class="sellall"'+(inv.copper>=HORSE.price?'':' disabled')+'>Buy horse · '+HORSE.price+' copper</button>'+
-    '<p class="hint">You have '+inv.copper+' copper. '+MOUNT_X+'x speed, comes when you call.</p>'}
+// What he says goes in the talk panel (js/talk.js), matched to where you are; the window holds only the facts and the button
+// (owner, Dec 15: nobody says two things at once).
+const stableSay=()=>horse.own?pick(["Settled in fine. Whistle and she comes.","Mind the back end of that one. She kicks."]):
+  malrecDown()?"So Malrec's done for. Right, then: one horse. Not cheap. Worth every coin.":
+  "Save up enough coin and one of these fine steeds could be yours. Not while Brother Malrec's about, mind. No horse of mine goes out on those roads till he's dealt with.";
+function horseCard(){const num=n=>n.toLocaleString('en-US'),row=(a,b,c)=>'<div class="qrow"><span>'+a+'</span><span'+(c?' class="'+c+'"':'')+'>'+b+'</span></div>';
+  if(horse.own)return '<h2>Your horse</h2>'+row('Speed',MOUNT_X+'x')+'<p class="hint">Tap <b>Mount</b> (top right) or stay out of fights for '+HORSE.autoMount+' seconds and you climb on by yourself. A hit, a spell or an attack gets you off.</p>';
+  const dead=malrecDown(),short=HORSE.price-inv.copper;
+  return '<h2>A horse</h2>'+row('Speed',MOUNT_X+'x, comes when you call')+row('Price',num(HORSE.price)+' copper','cop')+
+    row('You have',num(inv.copper)+' copper'+(short>0?' · '+num(short)+' to go':''),short>0?'need':'ok')+row('Brother Malrec',dead?'Dead':'Must be killed first',dead?'ok':'need')+
+    '<button data-act="horsebuy" class="sellall"'+(dead&&short<=0?'':' disabled')+'>Buy horse</button>'}
 function renderStable(){$('stablebox').innerHTML=horseCard()}
 function horseBuy(){if(horse.own||!malrecDown())return;
   if(inv.copper<HORSE.price){log('The horse costs '+HORSE.price+' copper; you have '+inv.copper+'.','#ff8a80');return}
   inv.copper-=HORSE.price;horse.own=1;saveHorse();saveInv();
   banner('Your first horse','Tap Mount, or stay out of fights for '+HORSE.autoMount+' seconds',RAR.orb);
-  log('The stable master: "She\'s yours. Whistle and she\'ll come." You buy your first horse for '+HORSE.price+' copper! Tap Mount (top right) to ride; a hit knocks you off.','#c9a227','main');
-  rideT.hold=false;horseUp('buy')}
+  log('You buy your first horse for '+HORSE.price+' copper! Tap Mount (top right) to ride; a hit knocks you off.','#c9a227','main');
+  rideT.hold=false;horseUp('buy');
+  const n=(curArea().folk||[]).find(q=>q.folk==='stable');if(n)talkOpen(n,"She's yours. Whistle and she'll come.",{win:'stableUI'})}
 (function(){const sb=$('stablebox');if(!sb)return;sb.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;
   if(el.dataset.act==='horsebuy'){horseBuy();renderStable()}})})();
 
 /* ---------- The Mount button ---------- */
-// Beside DEV (top right). Shown once you own a horse (or with DEV on, for the DEV mount); lit while you ride.
-function mountBtnSync(){const mb=$('mountbtn');if(!mb)return;const show=!!horse.own||dev.on;mb.style.display=show?'block':'none';
-  mb.style.right=dev.on?'58px':'6px';mb.classList.toggle('active',riding())}
-(function(){const mb=$('mountbtn');if(!mb)return;mb.addEventListener('click',horseToggle);mountBtnSync();
-  setInterval(()=>{const db=$('devbtn');if(db&&mb.style.display!=='none')mb.style.top=getComputedStyle(db).top;mb.classList.toggle('active',riding())},300)})(); // keep it level with DEV (DEV moves with the safe area and layout)
+// The slim button under the sword and Menu (made in js/ui.js autoPill, rebuilt with the other buttons). Shown once you own a
+// horse (or with DEV on, for the DEV mount); lit while you ride. --mrow: the room it takes, for what sits below it.
+const mountRow=()=>{const mb=$('mountbtn');return mb&&mb.style.display!=='none'?btnH()/2+6:0};
+function mountBtnSync(){const mb=$('mountbtn');if(!mb)return;mb.style.display=horse.own||dev.on?'':'none';mb.classList.toggle('open',riding());
+  document.documentElement.style.setProperty('--mrow',mountRow()+'px')}
+setInterval(mountBtnSync,300);

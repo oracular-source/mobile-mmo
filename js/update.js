@@ -148,11 +148,7 @@ function update(dt){
     if(m.state==='drift'){wispDrift(m,dt,spd);return} // a candle wisp drifting to Brother Malrec (v0.63)
     if(m.state==='idle'){
       if(m.lying){} // face down in the water: doesn't stir until someone comes within LIE.r (noticeRange) or it's pulled
-      else if(m.sp.route)walkRoute(m,dt); // Greyfang walks his loop
-      else if(m.sp.follow&&m.sp.follow.mob&&!m.sp.follow.mob.dead){const L=m.sp.follow.mob;m.wx=L.x+m.sp.fo.x;m.wy=L.y+m.sp.fo.y;pathTo(m,m.wx,m.wy,m.def.spd*0.5,dt);m.hx=m.x;m.hy=m.y} // pack wolves keep at his side
-      else if(m.arrCalm&&arriveHold(m)){} // calm after your arrival: stands its ground, doesn't wander into you
-      else{m.wt-=dt;if(m.wt<=0){m.wt=rr(2,6);m.wx=m.hx+rr(-20,20);m.wy=m.hy+rr(-14,14);if(blocked(m.wx,m.wy)){m.wx=m.hx;m.wy=m.hy}}
-      moveToward(m,m.wx,m.wy,m.def.spd*0.35,dt);}
+      else mobStroll(m,dt);
       // Notice range scales gently with level (noticeRange, js/combat.js; B2 Dec 6): each player at their own level, pets 0.8x of yours.
       // Noticing needs line of sight (v0.339, owner Dec 1: mobs noticed you through walls and round corners); same wall
       // test as spells (sightClear, js/path.js). A pack still helps a packmate it can't see (engage pulls the group).
@@ -193,9 +189,10 @@ function update(dt){
         if(net.state==='on')netSwing(m,v); // multiplayer: everyone sees it (and the player it's at takes the hit on their phone)
         if(v===decoy||(v&&v.pdec)){floatText(v.x,v.y-20,'miss','#c8a0ff')}else if(v&&(v.net||v.rpet)){}else if(v===pet||v===pet2)hurtPet(m,v);else hurtPlayer(m)}}
     }else if(m.state==='return'){
-      if(pathTo(m,m.hx,m.hy,m.def.spd*1.6,dt)||Math.hypot(m.x-m.hx,m.y-m.hy)<3){m.state='idle';if((m.gn||1)!==partyN)mobScale(m); /* multiplayer: back home, it takes the group size */m.allyHad=0;m.hp=m.maxhp;m.root=0;m.snare=0;m.aslow=0;m.chill=0;m.mark=0;m.weak=null;m.crack=0;m.ruin=0;m.fled=false;m.fleeT=0;m.fleeTo=null;m.rush=false;m.wind=0;m.howled=false;m.shouted=false;m.chantT=0;m.casting=null;m.bolt=undefined;m.brandCd=undefined;m.healCd=undefined;m.graspCd=undefined;m.tollCd=undefined;m.riseCd=undefined;m.riseN=0;m.wakes=0;kingHeadReset(m)}
+      mobGoHome(m,dt)
     }
   });
+  pastTick(dt); // ED1: the monsters you can see past a joined border (js/past.js)
   updateHazards(dt);finaleTick(dt);if(shakeT>0)shakeT=Math.max(0,shakeT-dt);
   for(let i=hands.length-1;i>=0;i--){hands[i].t+=dt;if(hands[i].t>hands[i].life)hands.splice(i,1)}
   soonTick(dt); // v0.194: a vanished boss's kill lands a moment later
@@ -208,6 +205,17 @@ function update(dt){
   fxTick(dt); // swing, hit and death animations, the Bone Throw (js/anim.js)
   for(let i=beams.length-1;i>=0;i--){beams[i].t+=dt;if(beams[i].t>0.15)beams.splice(i,1)}
 }
+// An idle mob's walk: its route, beside its leader, or wandering round home. Also used past a joined border (js/past.js).
+function mobStroll(m,dt){
+  if(m.sp.route)walkRoute(m,dt); // Greyfang walks his loop
+  else if(m.sp.follow&&m.sp.follow.mob&&!m.sp.follow.mob.dead){const L=m.sp.follow.mob;m.wx=L.x+m.sp.fo.x;m.wy=L.y+m.sp.fo.y;pathTo(m,m.wx,m.wy,m.def.spd*0.5,dt);m.hx=m.x;m.hy=m.y} // pack wolves keep at his side
+  else if(m.arrCalm&&arriveHold(m)){} // calm after your arrival: stands its ground, doesn't wander into you
+  else{m.wt-=dt;if(m.wt<=0){m.wt=rr(2,6);m.wx=m.hx+rr(-20,20);m.wy=m.hy+rr(-14,14);if(blocked(m.wx,m.wy)){m.wx=m.hx;m.wy=m.hy}}
+    moveToward(m,m.wx,m.wy,m.def.spd*0.35,dt);}
+}
+// Walking home after a fight: full health and a clean slate on arrival.
+function mobGoHome(m,dt){
+  if(pathTo(m,m.hx,m.hy,m.def.spd*1.6,dt)||Math.hypot(m.x-m.hx,m.y-m.hy)<3){m.state='idle';if((m.gn||1)!==partyN)mobScale(m); /* multiplayer: back home, it takes the group size */m.allyHad=0;m.hp=m.maxhp;m.root=0;m.snare=0;m.aslow=0;m.chill=0;m.mark=0;m.weak=null;m.crack=0;m.ruin=0;m.fled=false;m.fleeT=0;m.fleeTo=null;m.rush=false;m.wind=0;m.howled=false;m.shouted=false;m.chantT=0;m.casting=null;m.bolt=undefined;m.brandCd=undefined;m.healCd=undefined;m.graspCd=undefined;m.tollCd=undefined;m.riseCd=undefined;m.riseN=0;m.wakes=0;kingHeadReset(m)}}
 // A mob's DoTs tick (yours and your pet's). Returns true if the mob died. Shared with the multiplayer guest's mirrors (js/net.js).
 function tickDots(m,dt){
     for(let i=m.dots.length-1;i>=0;i--){const d=m.dots[i];d.t-=dt;d.next-=dt;

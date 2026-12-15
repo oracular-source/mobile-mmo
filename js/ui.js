@@ -163,8 +163,9 @@ const NEXT_TGT_HINT={off:'Nothing is selected for you.',pick:'Selects the neares
 // Small pixel pictures for the buttons under the minimap, drawn from text like the game's other pictures.
 const HUD_ICONS={sword:['........ww','.......www','......www.','.....www..','.g..www...','.ggwww....','..ggw.....','.b.gg.....','b.........'],
   menu:['wwwwwwwww','.........','.........','wwwwwwwww','.........','.........','wwwwwwwww'],
-  chat:['.wwwwwwwww.','w.........w','w.wwwwwww.w','w.........w','w.wwwww...w','w.........w','.wwwwwwwww.','..ww.......','..w........']},HUD_COL={w:'#e2dccb',g:'#8d8d96',b:'#9a6a3a'};
-const hudIcon=n=>{const g=HUD_ICONS[n],w=g[0].length;return '<svg class="hi" width="'+w*2+'" height="'+g.length*2+'" viewBox="0 0 '+w+' '+g.length+'" shape-rendering="crispEdges" aria-hidden="true">'+
+  chat:['.wwwwwwwww.','w.........w','w.wwwwwww.w','w.........w','w.wwwww...w','w.........w','.wwwwwwwww.','..ww.......','..w........'],
+  horse:['..............ww..','.............wwww.','............bwwwww','...........bwww.ww','.b.wwwwwwwbwwww...','b.wwwwwwwwwwwww...','b.wwwwwwwwwwww....','b.wwwwwwwwwwww....','..www.ww..wwww....','..ww......ww.ww...','.ww......ww...ww..','.w.......w.....w..']},HUD_COL={w:'#e2dccb',g:'#8d8d96',b:'#9a6a3a'};
+const hudIcon=(n,k=2)=>{const g=HUD_ICONS[n],w=g[0].length;return '<svg class="hi" width="'+w*k+'" height="'+g.length*k+'" viewBox="0 0 '+w+' '+g.length+'" shape-rendering="crispEdges" aria-hidden="true">'+
   g.map((r,y)=>[...r].map((c,x)=>HUD_COL[c]?'<path fill="'+HUD_COL[c]+'" d="M'+x+' '+y+'h1v1h-1z"/>':'').join('')).join('')+'</svg>'};
 let swordOpen=false;
 function toggleSword(open){swordOpen=open===undefined?!swordOpen:open;if(swordOpen&&logPanelOpen)toggleLogPanel(false);
@@ -181,6 +182,9 @@ function autoPill(side,bottom,noNext){
   const m=document.createElement('button');m.id='bmenu';m.setAttribute('aria-label',arranging?'Done':'Menu');m.innerHTML=arranging?'Done':hudIcon('menu');m.className='hudb'+(arranging?' on':'');
   m.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();toggleSword(false);if(arranging)setArranging(false);else openModal('menuUI')});
   tr.appendChild(m);
+  // Mount: a slim third button under the two, only once you own a horse (mountBtnSync, js/mount.js). Placeholder look (owner, Dec 15).
+  const mt=document.createElement('button');mt.id='mountbtn';mt.className='hudb';mt.style.display='none';mt.setAttribute('aria-label','Mount');mt.innerHTML=hudIcon('horse',1)+'<span>Mount</span>';
+  mt.addEventListener('click',()=>{if(!arranging)horseToggle()});tr.appendChild(mt);setTimeout(()=>mountBtnSync(),0); // the other files may still be loading
   const pills=document.createElement('div');pills.id='toggles';ctrl.appendChild(pills);
   const row=(id,label,val,fn)=>{const b=document.createElement('button');b.id=id;pills.appendChild(b);
     const show=()=>{const v=val?val():null;b.className='swrow'+(v&&v!=='Off'?' on':'');b.innerHTML=label+(v?'<b>'+v+'</b>':'');if(v)b.setAttribute('aria-pressed',v!=='Off'?'true':'false')};show();
@@ -587,7 +591,7 @@ function menuOpen(id,open,page){open();const h=$(id).querySelector('.mhead,.chea
 function menuGo(g){
   if(g==='bags')menuOpen('charUI',()=>{charTab='char';charSel=null;openModal('charUI')},'home');
   else if(g==='map')menuOpen('mapUI',openMapScreen,'maps');
-  else if(g==='quests')menuOpen('orbUI',()=>openModal('orbUI'),'maps');
+  else if(g==='quests')menuOpen('orbUI',orbOpen,'maps');
   else setMenuTab(g)}
 // One window at a time (the frames stay tappable above windows now, so tapping yours while the Menu is open swaps).
 function openModal(id){if(arranging)setArranging(false);document.querySelectorAll('.modal.show').forEach(m=>{if(m.id!==id&&m.id!=='intro')m.classList.remove('show')});
@@ -657,9 +661,10 @@ function folkOpen(n){const d=TOWNSFOLK[n.folk];player.dir=n.x>player.x?1:-1;
   // tap, the line sitting above it. wizard: the quest line in his orb (v0.241). stable: your first horse (SB1, js/mount.js).
   // The smith, Old Wick and the gravedigger only talk.
   const win={wizard:'orbUI',stable:'stableUI',bank:'charUI',gems:'charUI',marrow:'charUI'}[n.folk];
+  const say=n.folk==='wizard'?questNews():n.folk==='stable'?stableSay():n.folk==='gems'&&wiz.orb&&!wiz.gemTip?"The wizard sent you? Tap a piece you're wearing and I'll show you.":null; // before the window opens: the orb marks its quest as heard
   if(win){if(win==='charUI'){charTab=n.folk==='bank'?'bank':'char';charSel=null}openModal(win)}
   // The gem cutter walks you through your first enchant (the hint on the character screen does the rest).
-  talkOpen(n,n.folk==='gems'&&wiz.orb&&!wiz.gemTip?"The wizard sent you? Tap a piece you're wearing and I'll show you.":pick(d.lines),{win:win})}
+  talkOpen(n,say||pick(d.lines),{win:win})}
 function renderChar(){
   $('charUI').dataset.tab=charTab;document.querySelectorAll('#ctabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===charTab));
   // On a big desktop screen the window is enlarged by a fraction, so the pictures take the nearest size that is still whole pixels.
@@ -730,6 +735,7 @@ function renderOrb(){
 $('orbbox').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const act=el.dataset.act;
   if(act==='makeorb')makeOrb();
   else if(act==='qturn')questTurnIn(el.dataset.v);
+  else if(act==='qsay'){const q=questCur();if(q)talkOpen(wizWho(),q.intro,{win:'orbUI'});return}
   else if(act==='auto'){wiz.auto=+el.dataset.v;saveWiz();log('Auto-disenchant: '+AUTO_OPTS[wiz.auto][0].toLowerCase()+'.',RAR.orb)}
   renderOrb();if($('charUI').classList.contains('show'))renderChar()});
 // Bag helpers for enchanting (v0.100).

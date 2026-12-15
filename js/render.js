@@ -1267,6 +1267,7 @@ function render(){
   // Same order as before (mobs, NPCs, pets, decoy, you, trees) going in, and the sort keeps ties in that order.
   const A0=curArea(),ents=entsBuf;ents.length=0;
   for(let i=0;i<mobs.length;i++)ents.push(mobs[i]);
+  const past=pastShow();for(let i=0;i<past.length;i++)ents.push(past[i]); // ED1: monsters past a joined border (js/past.js), until pastHide below
   if(zoneId==='over')for(let i=0;i<npcs.length;i++)ents.push(npcs[i]);
   if(A0&&A0.folk)for(let i=0;i<A0.folk.length;i++)ents.push(A0.folk[i]); // Town 1's townsfolk
   if(A0&&A0.folkPast)for(const n of A0.folkPast)ents.push(n); // ED1: someone standing past a joined border (looks only)
@@ -1449,7 +1450,8 @@ function render(){
   // v0.95: an area's own fixed lights are baked into its light map (area.js bakeLight); only lights that move (floaters,
   // hazards, rares, the Prior's lantern) are still stamped live here.
   const AR=curArea(),baked=!!(AR&&AR.lmCut);
-  const zl=AR?(baked?[]:AR.lights).concat(mobs.filter(m=>m.def.float&&!m.dead).map(m=>({x:m.x,y:m.y-10,r:26,w:26})),hazards.map(h=>({x:h.x,y:h.y,r:36+20*h.t/h.dur,w:40}))).concat(mobs.filter(m=>m.def.rare&&!m.dead).map(m=>({x:m.x,y:m.y-6,r:30,w:0,c:34}))).concat(mobs.filter(m=>m.def.glow&&!m.dead).map(m=>({x:m.x+(m.dir<0?-8:8),y:m.y-8,r:m.def.glow,w:46}))).concat(stairsLight(),soulLights(),malrecEntLights()):zoneId==='over'?[{x:CAMPFIRE.x,y:CAMPFIRE.y-3,r:70,w:36},{x:DOOR.x,y:DOOR.y-4,r:34,w:0}].concat(TORCHES.map(t=>({x:t.x,y:t.y-2,r:52,w:30}))):(zoneId==='arena'?ARENA:DUN).braziers.map(b=>({x:b.x,y:b.y-4,r:62,w:32}));
+  const lit=past.length?mobs.concat(past):mobs;
+  const zl=AR?(baked?[]:AR.lights).concat(lit.filter(m=>m.def.float&&!m.dead).map(m=>({x:m.x,y:m.y-10,r:26,w:26})),hazards.map(h=>({x:h.x,y:h.y,r:36+20*h.t/h.dur,w:40}))).concat(lit.filter(m=>m.def.rare&&!m.dead).map(m=>({x:m.x,y:m.y-6,r:30,w:0,c:34}))).concat(lit.filter(m=>m.def.glow&&!m.dead).map(m=>({x:m.x+(m.dir<0?-8:8),y:m.y-8,r:m.def.glow,w:46}))).concat(stairsLight(),soulLights(),malrecEntLights()):zoneId==='over'?[{x:CAMPFIRE.x,y:CAMPFIRE.y-3,r:70,w:36},{x:DOOR.x,y:DOOR.y-4,r:34,w:0}].concat(TORCHES.map(t=>({x:t.x,y:t.y-2,r:52,w:30}))):(zoneId==='arena'?ARENA:DUN).braziers.map(b=>({x:b.x,y:b.y-4,r:62,w:32}));
   // The darkness canvas lines up with the world's pixel grid (one game pixel bigger than the view on each side), so light
   // pools stay put on the ground while the camera glides.
   const ox=Math.floor(camX),oy=Math.floor(camY),DW=VW+2,DH=VH+2;
@@ -1476,6 +1478,7 @@ function render(){
   lx.restore();
   flmCover();drawGlows();flmUncover(); // FL1: glows drawn as always, then whoever stands in front of one goes back over it
   lx.save();lx.translate(-camX,-camY);fxDrawLit();kingHeadDraw(1);soulDraw();castGlowDraw();auraDraw();peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
+  pastHide();
   cx.setTransform(1,0,0,1,0,0); // back to screen pixels for the crisp text layer
   // Crisp text layer
   cx.textAlign='center';cx.textBaseline='middle'; const td=dpr*UIZ/zoomK; // td: text and bar size; UIZ grows them with the desktop HUD (PC check), 1 on phones
@@ -1589,7 +1592,7 @@ function ui(){
   // sword and Menu, then whatever the sword opens. The Log window spans the screen, so it also clears your own column.
   {const vt=$('view').getBoundingClientRect().top,bot=id=>($(id).getBoundingClientRect().bottom-vt)/UIZ,base=$('hud').offsetTop+72, // /UIZ: the rect is on-screen size, offsetTop is before the desktop UI zoom
       dy=Math.max(0,Math.round(bot('tcol')-base)),ly=Math.max(dy,Math.round(bot('pcol')-base-(LAND?0:2))),
-      bt=settings.minimap&&MM_ZONES[zoneId]?204:82,pt=bt+6+btnH(); // the buttons' top and the panels' top: higher when there's no minimap
+      bt=settings.minimap&&MM_ZONES[zoneId]?204:82,pt=bt+6+btnH()+mountRow(); // the buttons' top and the panels' top: higher when there's no minimap
     (LAND?[['logpanel',76,ly]]:[['mm',82,dy],['topbtns',bt,dy],['toggles',pt,dy],['logpanel',0,Math.max(pt+dy,120+ly)],['devbtn',pt,dy]]).forEach(([id,top,d])=>{const el=$(id);if(el&&el.dataset.dy!==String(top+d)){el.dataset.dy=top+d;el.style.top='calc('+(top+d)+'px + env(safe-area-inset-top))'}})}
 
   // The open Log stops just above Back / Next, so you can still fight while you read. On a short phone that leaves too little

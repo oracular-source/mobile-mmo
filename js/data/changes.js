@@ -17,6 +17,13 @@ const CHANGES=[
     'Everyone in town talks in a small panel with their picture and name, and a few have new things to say. Their shop, bank or quest window still opens with the same tap.',
     'Deer and rabbits run and hide behind real trees and bushes when you startle them, and wander back out once you back off. A few rabbits that sat hidden under trees are out in the open now.',
     'Phone held sideways: tapping the gem cutter or Marrow no longer presses a button in the window that opens under your finger.',
+    'You can see the next area\'s monsters before you walk in, at the crossroads and at both ends of Wolfwood. You can\'t fight them and they won\'t notice you until you cross.',
+    'A monster chasing you over one of those borders turns round and walks home instead of vanishing, and the ones you killed stay dead until their usual time when you step out and back.',
+    'Wolfwood and the Ruined Chapel now join up like the crossroads does: same trees, road and light on both sides.',
+    'The stable master and the wizard do all their talking in the panel with their picture. Their windows have the new look and show just the facts: prices, quest counts and rewards.',
+    'The Wizard\'s Orb: when you finish a step, the wizard tells you how it went and what is next. A button in the orb lets you hear the quest again.',
+    'Own a horse? The Mount button is now a slim one with a little horse on it, right under the sword and the Menu.',
+    'The wizard has his old walk back, limp and all.',
   ]},
   {date:'Dec 14',items:[
     'Buttons start out smaller now: spells, Back, Next, Sit, pets, the sword and the Menu. If you want them bigger, pick Medium or Large under Menu, Settings, Button size.',
