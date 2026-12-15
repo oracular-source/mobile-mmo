@@ -1,5 +1,96 @@
 [
  {
+  "version": "v0.532",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.532-p8s2b-swing-cskel-front-slow.gif",
+  "title": "DRAFT on a skeleton, front four, slowed",
+  "note": "Top: west, south-west. Bottom: south, south-east. Filmed in the real game at real fighting distance, with the real hit marks and damage. The blade is drawn over an enemy standing in front of him, so you see it land.",
+  "ask": [
+   "Does each hit look like it lands on the skeleton? Name any that miss.",
+   "Sword drawn over the enemy on the hit: keep it?"
+  ]
+ },
+ {
+  "version": "v0.532",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.532-p8s2b-swing-cskel-back-slow.gif",
+  "title": "DRAFT on a skeleton, back four, slowed",
+  "note": "Top: north-west, north. Bottom: north-east, east.",
+  "ask": [
+   "Does each hit look like it lands? North is the hardest to see: his head covers part of the swing."
+  ]
+ },
+ {
+  "version": "v0.532",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.532-p8s2b-swing-cskel-front.gif",
+  "title": "Same front four, true game speed",
+  "note": "This is how fast it plays in a fight: 0.2 seconds up, 0.08 seconds on the hit.",
+  "ask": [
+   "At true speed, can you catch the hit, or should he hold the strike a touch longer?"
+  ]
+ },
+ {
+  "version": "v0.532",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.532-p8s2b-swing-cskel-back.gif",
+  "title": "Same back four, true game speed",
+  "note": "Top: north-west, north. Bottom: north-east, east."
+ },
+ {
+  "version": "v0.532",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.532-p8s2b-swing-wolf-front-slow.gif",
+  "title": "DRAFT on a wolf, front four, slowed",
+  "note": "A low, long enemy that stands further off. Top: west, south-west. Bottom: south, south-east."
+ },
+ {
+  "version": "v0.532",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.532-p8s2b-swing-wolf-back-slow.gif",
+  "title": "DRAFT on a wolf, back four, slowed",
+  "note": "Top: north-west, north. Bottom: north-east, east."
+ },
+ {
+  "version": "v0.532",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.532-p8s2b-swing-wolf-front.gif",
+  "title": "Wolf, front four, true game speed",
+  "note": "Top: west, south-west. Bottom: south, south-east."
+ },
+ {
+  "version": "v0.532",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.532-p8s2b-swing-wolf-back.gif",
+  "title": "Wolf, back four, true game speed",
+  "note": "Top: north-west, north. Bottom: north-east, east."
+ },
+ {
+  "version": "v0.532",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.532-p8s2a-swing-cskel-front-slow.gif",
+  "title": "For comparison: without the blade fix",
+  "note": "The normal drawing order: in the three south directions the skeleton hides the sword right as it hits."
+ },
+ {
   "version": "v0.531",
   "date": "2026-12-14",
   "lane": "art2",
@@ -100,10 +191,11 @@
   "lane": "animation",
   "file": "v0.528-p8s1-warrior-swing-front.gif",
   "title": "DRAFT: main swing, west to south-east",
-  "note": "Full game speed: sword up and back, then down toward where he faces. Left to right: west, south-west, south, south-east. Always in his right hand.",
+  "note": "Full game speed: sword up and back, then down toward where he faces. Left to right: west, south-west, south, south-east. Always in his right hand. (Now shown on real enemies in the v0.532 round: answer there.)",
   "ask": [
    "Does the swing read in each of these four? Name any that don't (west, south-west, south, south-east)."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.528",
@@ -112,10 +204,11 @@
   "lane": "animation",
   "file": "v0.528-p8s1-warrior-swing-back.gif",
   "title": "DRAFT: main swing, north-west to east",
-  "note": "Full game speed. Left to right: north-west, north, north-east, east.",
+  "note": "Full game speed. Left to right: north-west, north, north-east, east. (Now shown on real enemies in the v0.532 round: answer there.)",
   "ask": [
    "Does the swing read in each of these four? North is the one to look at: he lifts the blade off his shoulder and chops away from you."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.528",

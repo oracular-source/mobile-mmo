@@ -3,6 +3,97 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.532",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.532-p8s2b-swing-cskel-front-slow.gif",
+   "title": "DRAFT on a skeleton, front four, slowed",
+   "note": "Top: west, south-west. Bottom: south, south-east. Filmed in the real game at real fighting distance, with the real hit marks and damage. The blade is drawn over an enemy standing in front of him, so you see it land.",
+   "ask": [
+    "Does each hit look like it lands on the skeleton? Name any that miss.",
+    "Sword drawn over the enemy on the hit: keep it?"
+   ]
+  },
+  {
+   "version": "v0.532",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.532-p8s2b-swing-cskel-back-slow.gif",
+   "title": "DRAFT on a skeleton, back four, slowed",
+   "note": "Top: north-west, north. Bottom: north-east, east.",
+   "ask": [
+    "Does each hit look like it lands? North is the hardest to see: his head covers part of the swing."
+   ]
+  },
+  {
+   "version": "v0.532",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.532-p8s2b-swing-cskel-front.gif",
+   "title": "Same front four, true game speed",
+   "note": "This is how fast it plays in a fight: 0.2 seconds up, 0.08 seconds on the hit.",
+   "ask": [
+    "At true speed, can you catch the hit, or should he hold the strike a touch longer?"
+   ]
+  },
+  {
+   "version": "v0.532",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.532-p8s2b-swing-cskel-back.gif",
+   "title": "Same back four, true game speed",
+   "note": "Top: north-west, north. Bottom: north-east, east."
+  },
+  {
+   "version": "v0.532",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.532-p8s2b-swing-wolf-front-slow.gif",
+   "title": "DRAFT on a wolf, front four, slowed",
+   "note": "A low, long enemy that stands further off. Top: west, south-west. Bottom: south, south-east."
+  },
+  {
+   "version": "v0.532",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.532-p8s2b-swing-wolf-back-slow.gif",
+   "title": "DRAFT on a wolf, back four, slowed",
+   "note": "Top: north-west, north. Bottom: north-east, east."
+  },
+  {
+   "version": "v0.532",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.532-p8s2b-swing-wolf-front.gif",
+   "title": "Wolf, front four, true game speed",
+   "note": "Top: west, south-west. Bottom: south, south-east."
+  },
+  {
+   "version": "v0.532",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.532-p8s2b-swing-wolf-back.gif",
+   "title": "Wolf, back four, true game speed",
+   "note": "Top: north-west, north. Bottom: north-east, east."
+  },
+  {
+   "version": "v0.532",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.532-p8s2a-swing-cskel-front-slow.gif",
+   "title": "For comparison: without the blade fix",
+   "note": "The normal drawing order: in the three south directions the skeleton hides the sword right as it hits."
+  },
+  {
    "version": "v0.528",
    "date": "2026-12-14",
    "tag": "Character: 8-direction pilot",
@@ -18,10 +109,11 @@
    "lane": "animation",
    "file": "v0.528-p8s1-warrior-swing-front.gif",
    "title": "DRAFT: main swing, west to south-east",
-   "note": "Full game speed: sword up and back, then down toward where he faces. Left to right: west, south-west, south, south-east. Always in his right hand.",
+   "note": "Full game speed: sword up and back, then down toward where he faces. Left to right: west, south-west, south, south-east. Always in his right hand. (Now shown on real enemies in the v0.532 round: answer there.)",
    "ask": [
     "Does the swing read in each of these four? Name any that don't (west, south-west, south, south-east)."
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.528",
@@ -30,10 +122,11 @@
    "lane": "animation",
    "file": "v0.528-p8s1-warrior-swing-back.gif",
    "title": "DRAFT: main swing, north-west to east",
-   "note": "Full game speed. Left to right: north-west, north, north-east, east.",
+   "note": "Full game speed. Left to right: north-west, north, north-east, east. (Now shown on real enemies in the v0.532 round: answer there.)",
    "ask": [
     "Does the swing read in each of these four? North is the one to look at: he lifts the blade off his shoulder and chops away from you."
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.528",
@@ -167,133 +260,6 @@
    "file": "v0.498-p8a3-warrior-turntable.gif",
    "title": "Round 3 turning in place",
    "note": "Standing, one view at a time round the clock.",
-   "answered": true
-  },
-  {
-   "version": "v0.497",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.497-p8a2-warrior-both-walk8.gif",
-   "title": "Armed Warrior round 2: shield held ahead, hidden from behind",
-   "note": "Your notes: the shield came in too soon and got lost once he turned round. Research (small 8-direction knight sprites at our size, the classic Zelda-style way): the shield is carried out in front, toward where he walks, and his body hides it when he faces away. So now: north and north-west no shield at all, north-east one sliver peeking at his far side, east held ahead of his chest, west and south-west its edge peeking out ahead of him, full face only from the front. Order: north, north-east, east, south-east, south, south-west, west, north-west.",
-   "ask": [
-    "Does the turn read naturally now?",
-    "Facing east: is the shield ahead of his chest too big, or right?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.497",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.497-p8a2-warrior-turntable.gif",
-   "title": "Round 2 turning in place",
-   "note": "Standing, one view at a time round the clock.",
-   "answered": true
-  },
-  {
-   "version": "v0.497",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.497-p8a2-warrior-shield-walk8.gif",
-   "title": "Round 2, shield only (no weapon)",
-   "note": "Just the shield, arm hanging, same rules.",
-   "answered": true
-  },
-  {
-   "version": "v0.495",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.495-p8a-warrior-both-walk8.gif",
-   "title": "Warrior armed in 8 directions: sword + shield",
-   "note": "Draft, not in the game. Order: north, north-east, east, south-east, south, south-west, west, north-west. The sword (Zone 1 blue look) is held upright like today's picture and turns with him: his right side when he faces you, out in front of his chest facing east, his left side from behind, in front of him facing west. The shield turns too: full face from the front, over his body facing east, a lit edge facing north-east, its dark back (strap across) from behind, only the rim behind him facing west.",
-   "ask": [
-    "Does he read as the same armed Warrior all the way round?",
-    "Sword held upright in every direction (like today), or lowered and pointing forward when he faces east and west?",
-    "Shield from behind (north, north-west): does the dark back with the strap read, or show the wood face instead?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.495",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.495-p8a-warrior-turntable.gif",
-   "title": "Armed Warrior turning in place",
-   "note": "Same draft, standing, one view at a time round the clock.",
-   "answered": true
-  },
-  {
-   "version": "v0.495",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.495-p8a-warrior-sword-walk8.gif",
-   "title": "Sword only (no shield equipped)",
-   "note": "What he looks like with a sword and an empty off hand.",
-   "answered": true
-  },
-  {
-   "version": "v0.495",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.495-p8a-warrior-shield-walk8.gif",
-   "title": "Shield only (no weapon)",
-   "note": "What he looks like with just the shield, arm hanging.",
-   "answered": true
-  },
-  {
-   "file": "v0.489-gf5-greyfang-ingame.gif",
-   "title": "Greyfang in the game with take A",
-   "version": "v0.489",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction",
-   "lane": "animation",
-   "note": "Your pick (take A) in the real game, Wolfwood: he bites you from the right, then the left. New forehead and slimmer snout on his side views and side bites, rump tidied. His diagonals, front and back are next."
-  },
-  {
-   "version": "v0.485",
-   "date": "2026-12-14",
-   "tag": "Draft: Greyfang side head",
-   "lane": "animation",
-   "file": "v0.485-gf5-head-close.gif",
-   "title": "Greyfang's head, close up: today / take A / take B",
-   "note": "From your Pixel notes 2-4. Today the top of his head runs in one straight slope from the ears to the nose (the triangle). Take A: the skull stops over the eye, a one-pixel step down (the stop), then a flat snout to the nose; jaw and chin a pixel shorter. Take B: the same with a rounder forehead and a slimmer jaw and chin still.",
-   "ask": [
-    "Take A or take B for the head (or neither: what's still off)?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.485",
-   "date": "2026-12-14",
-   "tag": "Draft: Greyfang side head",
-   "lane": "animation",
-   "file": "v0.485-gf5-rump-close.gif",
-   "title": "Greyfang's rump, close up: today / take A / take B",
-   "note": "From your Pixel note 1 (\"looks like a second tail\"). The dark hook hanging under the rump, beside the hind leg, is gone: the rump runs straight down into the thigh. Same fix in both takes.",
-   "ask": [
-    "Does the second tail read as gone?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.485",
-   "date": "2026-12-14",
-   "tag": "Draft: Greyfang side head",
-   "lane": "animation",
-   "file": "v0.485-gf5-side-walk.gif",
-   "title": "Greyfang walking side-on: today / take A / take B",
-   "note": "Real size x5, facing right on top and left below (left is the mirror, as in the game). Only the side views change; his diagonal, front and back views come after you pick. Blight wolf and Old Scar untouched.",
-   "ask": [
-    "Once picked, carry the same forehead to his diagonals, front and bites?"
-   ],
    "answered": true
   }
  ]

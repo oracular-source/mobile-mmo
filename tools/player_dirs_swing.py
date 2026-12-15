@@ -21,13 +21,16 @@ PAD = 12; CW = 15 + PAD * 2; CH = 18 + PAD + 6
 SW = {
  'e':  ((7, 8),  ((5, 5), -45, 1),  ((12, 9), 108, 1, (1, 0), 'a')),
  'se': ((4, 8),  ((2, 5), -27, 0),  ((8, 11), 135, 1, (1, 0), 'a')),
- 's':  ((4, 8),  ((2, 5), -27, 0),  ((4, 11), 180, 1, (0, 1), 'a')),
+ 's':  ((4, 8),  ((2, 5), -27, 0),  ((6, 11), 180, 1, (0, 1), 'a')),
  'sw': ((4, 8),  ((2, 5), 27, 0),   ((1, 11), 225, 1, (-1, 0), 'b')),
  'w':  ((4, 8),  ((4, 4), 45, 0),   ((1, 9), 252, 0, (-1, 0), 'a')),
  'nw': ((10, 8), ((12, 5), 45, 0),  ((11, 2), -45, 0, (-1, 0), 'a')),
  'n':  ((10, 8), ((12, 6), 135, 1), ((11, 4), 0, 0, (0, -1), 'a')),
  'ne': ((10, 8), ((11, 5), -27, 1), ((13, 7), 45, 1, (1, 0), 'b')),
 }
+
+
+BLADE = {}
 
 
 def tilted(rows, gr, deg):
@@ -88,6 +91,7 @@ def frame(v, kind, V, pal, SHIELD, w, look):
     srows, sgrip, spal = look
     wp = {(F[0] + x, F[1] + y): spal.get(c, INK) for (x, y), c in tilted(srows, sgrip, deg).items()}
     wp.pop(F, None)
+    BLADE[(v, kind)] = {(x + PAD, y + PAD): c for (x, y), c in wp.items()}   # the sword alone (drawn again over an enemy in front)
     nb = lambda pts: {(x + a, y + b) for x, y in pts for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))}
     def lay(cur, pts, fr):
         o = dict(cur)
@@ -131,4 +135,25 @@ def main():
             print(P.save(TAG + 'warrior-%s-%s.gif' % (name, half), [strip(F[k], vs) for k in ('stand', 'wind', 'strike')], ms, 8))
 
 
-if __name__ == '__main__': main()
+if __name__ == '__main__' and '--json' not in _a: main()
+
+
+def json_frames(path):
+    """The draft frames as {view: {wind|strike: {"rows", "pal", "tip"}}} for tools/showcase/swing_enemy.py, which plays them
+    in the real game against an enemy (the game itself doesn't load them yet)."""
+    w = P.load(); pal = dict(w['c'])
+    rc = A['node']("const fs=require('fs');const s=fs.readFileSync('%s','utf8');process.stdout.write(JSON.stringify(eval('('+s.match(/const RAG15_COMMON=(\\{[^}]*\\})/)[1]+')')))" % os.path.join(P.ROOT, 'js/data/sprites.js'))
+    pal = dict(rc, **pal); V, GRIP, SHIELD = A['views'](w); V['GRIP'] = GRIP; look = A['sword'](); out = {}
+    for v in ORDER:
+        out[v] = {}
+        for k in ('wind', 'strike'):
+            f = frame(v, k, V, pal, SHIELD, w, look); b = dict(BLADE[(v, k)])
+            for (x, y) in list(b):
+                for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)): b.setdefault(q, INK)
+            cols = sorted(set(f.values()) | set(b.values()) | {INK}); ch = {c: chr(0x100 + i) for i, c in enumerate(cols)}
+            out[v][k] = {'rows': [''.join(ch[f[(x, y)]] if (x, y) in f else '.' for x in range(CW)) for y in range(CH)],
+                         'blade': [''.join(ch[b[(x, y)]] if (x, y) in b else '.' for x in range(CW)) for y in range(CH)], 'pal': {ch[c]: c for c in cols}}
+    json.dump(out, open(path, 'w'))
+
+
+if '--json' in _a: json_frames('/tmp/swing.json')
