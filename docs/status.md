@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table (**keep it to Last / Next / Waiting on owner, one line each**) and adds its own lines under Last shipped (**keep 15; move older lines to `docs/archive.md`**); push.sh merges status.md clashes on its own.
 
-**Live version: v0.562** (Dec 14, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.564** (Dec 14, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Dec 13):** finish Zone 1 with everything in it, love pass included (`docs/zone1-finish.md`: fix and tune → tutorial and UI → love pass → final walk). It goes to more friends after the love pass (owner, Dec 14). Release roadmap on the board.
 
@@ -20,6 +20,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Last:** Dec 14 23:45 capes idea for Zone 2 or 3 on the backlog (CAPE1, not decided); Dec 14 23:25 put PF1 at the front of Code's Next (owner); Dec 14 22:45 traced the shields on the class-pick screen and portrait page to old base pictures (SH1 on Code's list, not urgent). **Next:** PLAY1 watch list when he plays. Work split (owner OK'd Dec 14 21:45): Art 2 takes the tutorial's talk panel (TU1a) and the undead, cult and bosses in 8 directions (M8); Art 1 only player classes. Love pass finish line agreed (`docs/zone1-finish.md`). **Waiting on owner:** Elijah's and coworker's notes. |
 
 ## Last shipped (newest first; last 15, older lines in `docs/archive.md`)
+- v0.564 Sound: takes for the menders, Ember Brand, Fire Ring, the vanishing bosses and the gravedigger's voice (showcase only; S17, VB1)
 - v0.563 Code: bigger minimap, sword panel (Pick next, Auto, Chat log), see-through chat, log holds still (UI1, owner)
 - v0.562 Art 1: Rogue, Monk, Ranger and Bard in 8 directions, walk and main attack; arrows leave the bow toward the enemy (P8, owner OK'd)
 - Art 1 Dec 14 23:45: Rogue, Monk, Ranger and Bard in 8 directions, walk and main attack (draft, not in the game); 4 helpers (P8)
