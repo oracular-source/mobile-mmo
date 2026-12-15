@@ -869,6 +869,8 @@ function checkChests(A){A.chests.forEach(ch=>{
   const near=Math.hypot(player.x-ch.x,player.y-ch.y)<14;
   const guard=near&&!ch.near&&!ch.open?A.named.map(n=>n.sp.mob).find(m=>m&&!m.dead&&Math.hypot(m.hx-ch.x,m.hy-ch.y)<6*T):null;
   if(guard){log('The chest won\'t open while '+guard.def.name+' stands guard over it.','#c8b89a');ch.near=near;return}
+  // a lockbox is the reward for the dead lying round it (GD1): shut while any of them is still about, the hidden one too
+  if(near&&!ch.near&&ch.small&&!ch.open&&mobs.some(m=>!m.dead&&m.def.undead&&!charmOf(m)&&Math.hypot(m.hx-ch.x,m.hy-ch.y)<8*T)){log('The lid won\'t budge. Something here isn\'t resting yet.','#c8b89a');ch.near=near;return}
   if(near&&!ch.near){if(ch.open&&A.instance)log('You already emptied this chest on this run.','#9aa');else if(ch.open){const mins=Math.max(1,Math.ceil((CHEST_REFILL-(time-ch.at))/60));log('The chest is empty. It looks like someone refills it now and then (about '+mins+' min).','#9aa')}else openChest(A,ch)}
   ch.near=near})}
 function openChest(A,ch){
@@ -897,7 +899,7 @@ function areaCritters(A){
     if(d.kind==='moth'){c.r=vr(5,9)+i*2;c.sp=vr(0.8,1.6)}if(d.kind==='bat'){c.r=vr(13,19)+i*4;c.sp=vr(0.9,1.4)}if(d.kind==='firefly'){c.r=vr(10,26);c.sp=vr(0.15,0.35);c.hx+=vr(-12,12);c.hy+=vr(-8,8)} // bats swing out past the tower's sides so they show against the sky and walls
     // a crow standing where you could walk is on the ground; anywhere else it's perched up on something
     if(d.kind==='crow')c.ground=!d.high;if(d.kind==='bubbles')c.bub=[];
-    if(c.rock){c.hy=c.y=d.y+FROG_UP;c.up=FROG_UP;c.croak=vr(0.5,2)} // the map gives the seat on top; its feet line is the rock's foot, so it sorts in front of the rock
+    if(d.kind==='frog')c.croak=vr(0.5,3);if(c.rock){c.hy=c.y=d.y+FROG_UP;c.up=FROG_UP} // the map gives the seat on top; its feet line is the rock's foot, so it sorts in front of the rock
     A.crit.push(c)}});
   // Open water for ripples: water tiles with water all round them, so rings never cross the shore.
   // Dec 14 (owner): Dungeon 1's flood ('z') gets the same drops from the roof as the Rat Tunnel's pools, so its drips have a source.
@@ -940,10 +942,11 @@ const FROG_UP=9;
 function frogWater(A,c,r,flee){let best=null,bs=0.06;for(let i=0;i<16;i++){const a=i/16*6.283,x=c.hx+Math.cos(a)*r,y=c.hy+Math.sin(a)*r*0.6,v=A.wetV?A.wetV(x,y):-1;if(v<0.06)continue;
   const s=v+(flee?Math.hypot(x-player.x,y-player.y)/r*0.12:0);if(s>bs){bs=s;best={x:x,y:y}}}return best||nearWater(A,c.hx,c.hy)}
 function frogLeap(A,c){const w=frogWater(A,c,24,true);if(!w)return;c.st='leap';c.t=0;c.puff=0;c.fx=c.x;c.fy=c.y;c.fu=c.up||0;c.tx=w.x;c.ty=w.y;c.dir=w.x>c.x?1:-1}
-function frogCrawl(c){c.st='crawl';c.t=0;c.fx=c.x;c.fy=c.y;c.dir=c.hx>c.x?1:-1}
-function rockFrog(A,c,dt,d,home){
+function frogCrawl(c){c.st='crawl';c.t=0;c.fx=c.x;c.fy=c.y;c.n=Math.max(5,Math.ceil(Math.hypot(c.hx-c.x,c.hy-c.y)/5));c.dir=c.hx>c.x?1:-1}
+function frogTick(A,c,dt,d,home){
   if(c.puff>0)c.puff-=dt;if(c.drip>0)c.drip-=dt;
   if(c.st==='sit'){if(d<90&&d>=28){c.croak-=dt;if(c.croak<=0){c.croak=vr(2.5,6);c.puff=0.5;ambCrit('frog',c)}}
+    if(!c.rock){c.hop-=dt;if(c.jump>0)c.jump-=dt;if(c.hop<=0){c.hop=vr(2,6);const nx=c.hx+vr(-6,6),ny=c.hy+vr(-4,4);if(!blocked(nx,ny)&&!(A.wetV&&A.wetV(nx,ny)>0.03)){c.dir=nx>c.x?1:-1;c.x=nx;c.y=ny;c.jump=0.2}}} // a bank frog shuffles about
     if(d<28)frogLeap(A,c)}
   else if(c.st==='leap'){const k=Math.min(1,c.t/0.42);c.x=c.fx+(c.tx-c.fx)*k;c.y=c.fy+(c.ty-c.fy)*k;c.up=c.fu*(1-k)+Math.sin(k*Math.PI)*7;
     if(k>=1){c.st='wet';c.t=0;c.up=0;A.rip.push({x:c.tx,y:c.ty,t:0,big:1});ambCrit('frog_plop',c)}}
@@ -951,7 +954,7 @@ function rockFrog(A,c,dt,d,home){
   else if(c.st==='swim'){if(home<48){c.st='wet';c.t=2;return} // you're back: stay in the water
     const dx=c.tx-c.x,dy=c.ty-c.y,q=Math.hypot(dx,dy),v=9*dt;if(q<=v){c.x=c.tx;c.y=c.ty;frogCrawl(c)}else{c.x+=dx/q*v;c.y+=dy/q*v}}
   else if(c.st==='crawl'){if(d<28){frogLeap(A,c);return}
-    const k=Math.min(1,Math.floor(c.t/0.28)/5);c.x=c.fx+(c.hx-c.fx)*k;c.y=c.fy+(c.hy-c.fy)*k;c.up=(c.rock?FROG_UP:0)*k; // five heaves, not a glide
+    const k=Math.min(1,Math.floor(c.t/0.28)/c.n);c.x=c.fx+(c.hx-c.fx)*k;c.y=c.fy+(c.hy-c.fy)*k;c.up=(c.rock?FROG_UP:0)*k; // in heaves (more of them the farther its seat is from the water), not a glide
     if(k>=1){c.st='sit';c.t=0;c.drip=4;c.croak=vr(2,4)}}}
 function updateAreaCritters(A,dt){
   if(A.stalls)A.stalls.forEach(s=>horseToss(s,dt,Math.hypot(s.x-player.x,s.y-player.y)<150&&player.dead<=0)); // the stable's horses (HS1)
@@ -963,17 +966,7 @@ function updateAreaCritters(A,dt){
         if(d<(c.ground?34:26)&&player.dead<=0){c.st='fly';c.t=0;ambCrit('crow',c);c.vx=(c.x>player.x?1:-1)*vr(30,46);c.vy=-vr(22,36);c.dir=c.vx>0?1:-1}}
       else if(c.st==='fly'){c.x+=c.vx*dt;c.y+=c.vy*dt;c.vy-=6*dt;if(c.t>3){c.st='gone';c.t=0}}
       else if(c.t>12&&home>150){c.st='sit';c.x=c.hx;c.y=c.hy;c.t=0}} // back on its perch once you're well away
-    else if(c.kind==='frog'&&c.rock)rockFrog(A,c,dt,player.dead<=0?d:1e9,player.dead<=0?home:1e9);
-    else if(c.kind==='frog'){
-      if(c.st==='sit'){c.hop-=dt;if(c.hop<=0){c.hop=vr(2,6);const nx=c.hx+vr(-6,6),ny=c.hy+vr(-4,4);if(!blocked(nx,ny)){c.dir=nx>c.x?1:-1;c.x=nx;c.y=ny;c.jump=0.2}}if(c.jump>0)c.jump-=dt;
-        if(d<90&&d>=28&&player.dead<=0){c.croak=(c.croak==null?vr(0.5,3):c.croak)-dt;if(c.croak<=0){c.croak=vr(2.5,7);ambCrit('frog',c)}} // croaks when you're near (owner, Dec 13), silent when it jumps
-        if(d<28&&player.dead<=0){const w=nearWater(A,c.x,c.y);
-          // Leap for the nearest water and plop in where it lands (v0.49.1, owner: they used to splash on dry ground).
-          // A frog with no water within reach just hides in the reeds.
-          if(w){c.st='leap';c.t=0;c.fx=c.x;c.fy=c.y;c.tx=w.x;c.ty=w.y;c.dir=w.x>c.x?1:-1}else{c.st='gone';c.t=0}}}
-      else if(c.st==='leap'){const k=Math.min(1,c.t/0.35);c.x=c.fx+(c.tx-c.fx)*k;c.y=c.fy+(c.ty-c.fy)*k;c.jump=Math.sin(k*Math.PI)*6;
-        if(k>=1){c.st='gone';c.t=0;c.jump=0;A.rip.push({x:c.tx,y:c.ty,t:0,big:1});ambCrit('frog_plop',{x:c.tx,y:c.ty})}}
-      else if(c.t>8&&home>110){c.st='sit';c.x=c.hx;c.y=c.hy;c.t=0}}
+    else if(c.kind==='frog')frogTick(A,c,dt,player.dead<=0?d:1e9,player.dead<=0?home:1e9); // every frog swims off and climbs back out (owner, Dec 14 21:33)
     else if(c.kind==='rabbit'){
       // (v0.59) sits and nibbles, now and then hops a step; gets close and it bolts away from you and is gone in the trees.
       if(c.st==='sit'){c.hop-=dt;if(c.hop<=0){c.hop=vr(1.5,5);if(Math.random()<0.4){const nx=c.hx+vr(-8,8),ny=c.hy+vr(-5,5);if(!blocked(nx,ny)){c.dir=nx>c.x?1:-1;c.x=nx;c.y=ny;c.jump=0.18}}else c.nib=0.6}
@@ -1104,7 +1097,7 @@ function updateAreaCritters(A,dt){
 const CRIT_SORT={crow:1,rabbit:1,dog:1,horse:1,deer:1};
 // A rock frog in each state: wet (dark eyes-and-brow bump with a ring), swimming (a wake behind it), climbing (paws reaching in turn,
 // its lower half still under at first), sitting (its pale throat swells as it croaks; wet glints for a while after a swim).
-function drawRockFrog(c){const f=(x,y,w,h,col)=>{lx.fillStyle=col;lx.fillRect(Math.round(x),Math.round(y),w,h)},x=Math.round(c.x),y=Math.round(c.y-(c.up||0));
+function drawFrog(c){const f=(x,y,w,h,col)=>{lx.fillStyle=col;lx.fillRect(Math.round(x),Math.round(y),w,h)},x=Math.round(c.x),y=Math.round(c.y-(c.up||0));
   if(c.st==='wet'||c.st==='swim'){if(c.st==='wet'&&c.t<0.9)return; // under for a moment after the plop (its ring shows where)
     const rise=c.st==='swim'||c.t>1.15?3:1,bob=c.st==='wet'&&Math.floor(c.t*1.2)%4===3?1:0;
     lx.globalAlpha=0.6;if(c.st==='swim'){const b=-c.dir;for(let i=1;i<4;i++){f(x+b*(3+i*2),y-1-i%2,2,1,AP.waterHi);f(x+b*(3+i*2),y+i,2,1,'#7fa4a8')}}
@@ -1112,11 +1105,11 @@ function drawRockFrog(c){const f=(x,y,w,h,col)=>{lx.fillStyle=col;lx.fillRect(Ma
     critGrid(FROG.slice(0,rise),c.x,y+bob,c.dir);return}
   if(c.st==='crawl'){const n=Math.floor(c.t/0.28),G=n%2?FROG_CLIMB2:FROG_CLIMB,show=n===0?3:n===1?4:5;
     critGrid(G.slice(0,show),c.x,y,c.dir);f(x-1,y-show+2,2,1,'#b9cbbf');if(n<2){lx.globalAlpha=0.6;f(x-5,y,10,1,'#7fa4a8');lx.globalAlpha=1}else f(x-2*c.dir,y+n%2,1,1,'#7fa4a8');return}
-  critGrid(c.st==='leap'?FROG_JUMP:FROG,c.x,y,c.dir);
-  if(c.puff>0&&Math.floor(c.puff*8)%2===0){f(x-2,y-2,5,2,'#c8d48a');f(x-1,y,3,1,'#c8d48a')}
+  critGrid(c.st==='leap'||c.jump>0?FROG_JUMP:FROG,c.x,y-(c.jump>0?2:0),c.dir);
+  if(c.puff>0&&Math.floor(c.puff*8)%2===0){f(x-1,y-1,3,2,'#c8d48a')}
   if(c.drip>0){f(x-1,y-3,1,1,'#b9cbbf');f(x+1,y-2,1,1,'#b9cbbf')}}
 function drawCrit(c){
-  if(c.rock){drawRockFrog(c);return}
+  if(c.kind==='frog'){drawFrog(c);return}
   if(c.kind==='crow'){if(c.ground&&c.st==='sit')critGrid(c.peck>0?CROW_PECK:CROW,c.x,c.y,c.dir)}
   else if(c.kind==='rabbit')critGrid(c.jump>0.5?RABBIT_HOP:c.nib>0&&Math.floor(time*8)%2?RABBIT_NIB:RABBIT,c.x,c.y-c.jump,c.dir);
   else if(c.kind==='dog')critGrid(dogFrame(c),c.x,c.y,c.dir);
@@ -1128,7 +1121,7 @@ function drawAreaCritters(A,layer){
     A.rip.forEach(r=>{if(r.t<0){const h=-r.t*70;lx.globalAlpha=0.8;f(r.x,r.y-h-2,1,2,'#9ab8c0');lx.globalAlpha=1;return} // the falling drop
       const k=r.t/1.6,rad=1+k*(r.big?8:5);lx.globalAlpha=1-k;for(let a=0;a<14;a++){const an=a/14*6.283;f(r.x+Math.cos(an)*rad,r.y+Math.sin(an)*rad*0.45,1,1,k<0.4?AP.glint:AP.waterHi)}lx.globalAlpha=1});
     A.crit.forEach(c=>{if(c.st==='gone'||c.rock)return;if(CRIT_SORT[c.kind]&&!HB3_AREAS.has(A.id)){drawCrit(c);return}
-      if(c.kind==='frog')critGrid(c.jump>0?FROG_JUMP:FROG,c.x,c.y-(c.st==='leap'?c.jump:c.jump>0?2:0),c.dir);
+      if(c.kind==='frog')drawFrog(c);
       if(c.kind==='cavefish'){const dx=Math.cos(c.a),dy=Math.sin(c.a)*0.5,dir=dx>=0?1:-1,wig=Math.floor(time*(c.dart>0?16:5)+c.ph)%2;lx.globalAlpha=0.42;
         f(c.x-dir*2,c.y,4,1,'#c8d8d4');f(c.x+dir*2,c.y,1,1,'#e8f0ec');f(c.x-dir*3,c.y+(wig?-1:1)*0.6,1,1,'#a8bcb8');lx.globalAlpha=1} // pale cave fish under the water
       if(c.kind==='bubbles')c.bub.forEach(b=>{if(b.t<0)return;const k=b.t/b.life; // a dark speck, then a pale dome swelling on the water

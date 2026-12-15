@@ -32,7 +32,7 @@ MAPS.graveyard = {
     ',:,TTTTT,#...::::......::................#~~w,,T',
     ',:,,TTTT,#t...:::::....::..+.+.+.+.o.+...#~~~~~~',
     ',:,,TTT,,#.....::::::..::................#ww~~~~',
-    ',:,,,,,,,#.......::::::::..+.+.+.+.o.+..t#,,,bww',
+    ',:,,T,,,,#.......::::::::..+.+.+.+.o.+..t#,,,bww',
     ',:,,,,,,,#....t.....::::::...............#,,,,,,',
     ',:,,,,,,,#............:::::..+.+.+.o.+.t.#,TTTTT',
     ',:,,,,,,,#.++.....+.+...::::.............#,TTT,T',
@@ -150,8 +150,8 @@ critter rabbit 6.5 22.6
 critter rabbit 3.4 20.6
 # secrets
 chest 27 41
-# his buried lockbox: behind the shed, hidden from the front
-chest 3 23 small
+# a buried lockbox tucked against the firs by the graves: the reward for putting both corpses down (owner, Dec 14 21:33; was behind the shed)
+chest 6 10 small
 # fog banks (x y w h)
 fog 9 24 13 13
 fog 9 12 12 9

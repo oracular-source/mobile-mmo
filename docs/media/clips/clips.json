@@ -14749,7 +14749,7 @@
   "ask": [
    "Does the scare land, or should he wait until you're a step closer?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.533",
@@ -14762,7 +14762,7 @@
   "ask": [
    "Does he read as a gravedigger at a glance?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.533",
@@ -14773,7 +14773,7 @@
   "title": "His buried lockbox, behind the shed",
   "note": "In the game. 30 to 60 copper and a 1 in 4 chance of an Enchant Orb. No gear.",
   "ask": null,
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.533",
@@ -14786,7 +14786,7 @@
   "ask": [
    "Is the rock the right size, and does the climb back out look natural? If yes, every frog gets it."
   ],
-  "answered": null
+  "answered": true
  },
  {
   "file": "v0.534-ui1-fight.mp4",
@@ -14927,6 +14927,41 @@
   "file": "v0.536-snd-gnaw.mp4",
   "title": "Gnawbone's squeal A with the tunnel",
   "note": "Take A with the area sounds.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "version": "v0.537",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Zone 1: small places",
+  "file": "v0.535-lockbox-reward.gif",
+  "title": "The lockbox by the graves, your reward for the two corpses",
+  "note": "In the game. It stays shut until both are down.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "version": "v0.537",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Zone 1: small places",
+  "file": "v0.535-bank-frog.gif",
+  "title": "Every frog climbs back out now",
+  "note": "In the game, all 20 frogs in Zone 1. The croak is smaller too.",
+  "ask": [
+   "Is the croak small enough now?"
+  ],
+  "answered": null
+ },
+ {
+  "version": "v0.537",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Zone 1: small places",
+  "file": "v0.535-gravedigger.gif",
+  "title": "The gravedigger's shovel with a full handle",
+  "note": "In the game. The handle crosses both sides of the shaft.",
   "ask": null,
   "answered": null
  }

@@ -46,8 +46,10 @@ for _k,(_a,_x,_y,_tx,_ty) in {'edxroadw':('crossroads',8,31,2.2,31),'edgravee':(
 # GD1 (Art 2, Dec 14): the gravedigger by his shed; the corpse on the path and the second out of the open grave; his buried lockbox.
 SETUP['digger']="G.mobs.forEach(o=>o.dead=true);P.x=7.4*16;P.y=30.4*16;P.dir=-1;P.tx=null;W.focus={x:5*16,y:28.2*16};W.at=25;W.act=()=>{const A=curArea();folkOpen(A.folk[0])};W.n=150;W.god=1;"
 SETUP['gravescare']="const A=curArea();G.mobs.forEach(o=>{if(!(o.x<8*16&&o.y<20*16))o.dead=true});const w=G.mobs.find(o=>!o.dead&&!o.lying);w.x=w.hx=1.5*16;w.y=w.hy=9*16;P.x=1.5*16+4;P.y=19*16;P.dir=-1;P.lvl=6;P.tx=P.x;P.ty=12.6*16;W.focus={x:3.2*16,y:13.2*16};W.n=190;W.god=1;"
-SETUP['lockbox']="G.mobs.forEach(o=>o.dead=true);P.x=7.2*16;P.y=23.6*16;P.dir=-1;P.tx=4.2*16;P.ty=23.7*16;W.focus={x:4.5*16,y:24.6*16};W.n=90;W.god=1;"
+SETUP['lockbox']="G.mobs.forEach(o=>{if(!(o.x<8*16&&o.y<20*16))o.dead=true});const z=G.mobs.filter(o=>!o.dead);const w=z.find(o=>!o.lying),l=z.find(o=>o.lying);w.x=w.hx=2.2*16;w.y=w.hy=11.3*16;P.x=3.6*16;P.y=11.4*16;P.lvl=12;l.lying=0;l.x=5*16;l.y=13.3*16;z.forEach(o=>{o.state='chase';o.threat={p:999,pet:0};o.maxhp=o.hp=60});W.acts=[[14,()=>killMob(w)],[34,()=>killMob(l)],[66,()=>{P.tx=6*16;P.ty=11*16}]];W.focus={x:4.5*16,y:12*16};W.n=125;W.god=1;"
 AREA['digger']=AREA['gravescare']=AREA['lockbox']='graveyard'
+SETUP['bankfrog']="G.mobs.length=0;const c=curArea().crit||areaCritters(curArea());const g=c.find(q=>q.kind==='frog'&&!q.rock&&Math.abs(q.hx-12.5*16)<3);g.croak=0.2;P.x=g.hx-2;P.y=g.hy+78;P.dir=-1;W.focus={x:g.hx-14,y:g.hy+30};W.acts=[[45,()=>{P.tx=g.hx+10;P.ty=g.hy+12}],[110,()=>{P.tx=g.hx-2;P.ty=g.hy+80}]];W.crop=[130,130];W.n=400;W.god=1;"
+AREA['bankfrog']='crossroads'
 # The cistern ambush (Art 2, PT4(2), owner Dec 14 15:41): you walk up from the stairs into an empty-looking room and all six dead rise.
 SETUP['cistern']="P.x=16.5*16;P.y=55*16;P.dir=1;P.tx=16.5*16;P.ty=50.2*16;W.focus={x:16.5*16,y:47.5*16};W.n=150;W.god=1;"
 SETUP['cisbones']="P.x=11.5*16;P.y=49.5*16;P.dir=-1;W.focus={x:11*16+8,y:45*16};W.n=85;W.god=1;"

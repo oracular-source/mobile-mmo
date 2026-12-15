@@ -5,6 +5,8 @@
 const CHANGES=[
   {date:'Dec 14',items:[
     'Sound: zombies are quieter and no longer groan over each other, and every monster\'s cries are evened out. Spells are a touch softer too.',
+    'Frogs everywhere swim back and climb out of the water once you back off.',
+    'Sunken Graveyard: there is a lockbox by the graves out west. It only opens once the dead around it are down.',
     'New top frames: you and your target now match, each with a portrait, level and health as a percent. Your target\'s spells and charges fill an orange bar inside its frame. A white star marks named and rare monsters, a red skull marks dungeon bosses.',
     'Buffs and debuffs sit in neat rows under each frame with the time left on every one, debuffs first with a red edge. Past two rows, tap +N to see the rest.',
     'Your current quest shows in one line under your frame, and a small bag appears on your portrait when there\'s new loot to look at.',

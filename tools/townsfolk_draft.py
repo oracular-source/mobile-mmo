@@ -180,7 +180,7 @@ NPC['stable'] = dict(name='Stable master', job='Sells horses', frames=[[
 
 # The gravedigger (GD1, Art 2, owner Dec 14): by his shed in the Sunken Graveyard's west corner. References first ("pixel
 # gravedigger", "video game gravedigger"): a wide slouched hat that shades the face, a long heavy coat muddy at the hem, and
-# a long spade stood on its blade beside him. The spade carries the read, so it is as tall as his shoulder, with a D grip and
+# a long spade stood on its blade beside him. The spade carries the read, so it is as tall as his shoulder, with a T grip and
 # a pale worn iron blade. A rust scarf is his one spot of colour (nobody else in Zone 1 wears one).
 NPC['digger'] = dict(name='The gravedigger', job='Digs the graves', frames=[[
 "....UUUU.....",
@@ -189,7 +189,7 @@ NPC['digger'] = dict(name='The gravedigger', job='Digs the graves', frames=[[
 ".uuuuuuuuuu..",
 "...sesses....",
 "...ghsshg....",
-"...RRRRRR.oo.",
+"...RRRRRR.ooo",
 "..CCRRRCCC.o.",
 ".CCCCcCCCCso.",
 ".CCCCcCCC..o.",
