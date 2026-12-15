@@ -84,4 +84,4 @@ function moveToward(e,tx,ty,spd,dt){
 // so whoever isn't holding aggro no longer gets out-of-combat regen mid-fight. A teammate's fight far away still isn't yours.
 const ALLY_FIGHT_NEAR=160;
 const inCombat=()=>mobs.some(m=>!m.dead&&m.state==='chase'&&!(net.state==='on'&&mobOnAlly(m)&&!((m.threat&&m.threat.p>0)||dist(m,player)<ALLY_FIGHT_NEAR)));
-function nearestMob(maxD){let best=null,bd=maxD;mobs.forEach(m=>{if(m.dead||m.ent)return;const d=dist(m,player);if(d<bd){bd=d;best=m}});return best}
+function nearestMob(maxD){let best=null,bd=maxD;mobs.forEach(m=>{if(m.dead||unseen(m))return;const d=dist(m,player);if(d<bd){bd=d;best=m}});return best}

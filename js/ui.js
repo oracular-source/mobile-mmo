@@ -550,7 +550,7 @@ function folkOpen(n){const d=TOWNSFOLK[n.folk];player.dir=n.x>player.x?1:-1;
   say(n,n.folk==='gems'&&wiz.orb&&!wiz.gemTip?"The wizard sent you? Tap a piece you're wearing and I'll show you.":pick(d.lines),true);
   if(n.folk==='wizard'){openModal('orbUI');return} // the wizard talks you through the quest line in his orb (v0.241)
   if(n.folk==='stable'){openModal('stableUI');return} // SB1 (owner, Dec 14): he sells your first horse (js/mount.js), not the wizard
-  if(n.folk==='fisher'||n.folk==='smith')return;    // they only talk (the smith mended gear until Nov 29, when repairs were cut; his new work comes later)
+  if(n.folk==='fisher'||n.folk==='smith'||n.folk==='digger')return;    // they only talk (the smith mended gear until Nov 29, when repairs were cut; his new work comes later)
   charTab=n.folk==='bank'?'bank':'char';charSel=null;openModal('charUI')}
 function renderChar(){
   document.querySelectorAll('#ctabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===charTab));
@@ -724,13 +724,13 @@ $('cbox').addEventListener('click',e=>{
 });
 
 function nextTarget(){
-  const list=mobs.filter(m=>!m.dead&&!m.ent&&dist(m,player)<130).sort((a,b)=>dist(a,player)-dist(b,player));
+  const list=mobs.filter(m=>!m.dead&&!unseen(m)&&dist(m,player)<130).sort((a,b)=>dist(a,player)-dist(b,player));
   if(!list.length){log('No targets nearby.','#9aa');return}
   const i=list.indexOf(player.target);switchTarget(list[(i+1)%list.length]);
 }
 // Back is Next in reverse (v0.29.1, owner): both walk the same nearest-first list, so you can step either way and never get lost.
 function backTarget(){
-  const list=mobs.filter(m=>!m.dead&&!m.ent&&dist(m,player)<130).sort((a,b)=>dist(a,player)-dist(b,player));
+  const list=mobs.filter(m=>!m.dead&&!unseen(m)&&dist(m,player)<130).sort((a,b)=>dist(a,player)-dist(b,player));
   if(!list.length){log('No targets nearby.','#9aa');return}
   const i=list.indexOf(player.target);switchTarget(list[i<0?list.length-1:(i-1+list.length)%list.length]);
 }
@@ -741,7 +741,7 @@ function backTarget(){
 let tabSeen=[],tabAt=0;
 function tabTarget(back){
   const onScreen=m=>Math.abs(m.x-player.x)<=Math.max(130,VW/2)&&Math.abs(m.y-player.y)<=Math.max(130,VH/2);
-  const list=mobs.filter(m=>!m.dead&&!m.ent&&!charmOf(m)&&onScreen(m)&&sightClear(player,m)).sort((a,b)=>dist(a,player)-dist(b,player));
+  const list=mobs.filter(m=>!m.dead&&!unseen(m)&&!charmOf(m)&&onScreen(m)&&sightClear(player,m)).sort((a,b)=>dist(a,player)-dist(b,player));
   if(!list.length){log('No targets in sight.','#9aa');return}
   if(time-tabAt>4)tabSeen=[];tabAt=time;
   tabSeen=tabSeen.filter(m=>list.includes(m));
@@ -750,7 +750,7 @@ function tabTarget(back){
   let m=list.find(x=>!tabSeen.includes(x));
   if(!m){tabSeen=player.target?[player.target]:[];m=list.find(x=>x!==player.target)||list[0]}
   tabSeen.push(m);switchTarget(m)}
-function switchTarget(m){if(!m||m===player.target||m.ent)return; // ent: Malrec praying or rising can't be targeted
+function switchTarget(m){if(!m||m===player.target||unseen(m))return; // unseen: Malrec praying or rising can't be targeted
 player.target=m}
 function toggleSit(){if(player.dead)return;player.sit=!player.sit;if(player.sit){player.tx=null;player.cast=null;log('You sit down.','#9aa')}else log('You stand up.','#9aa')}
 

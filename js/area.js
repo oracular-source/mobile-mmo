@@ -75,10 +75,10 @@ function* buildAreaGen(id){
     if(k==='spawn'||k==='named'){const lv=p[2].split('-').map(Number),sp={type:AREA_MOBS[p[1]]||'dead',x:px(+p[3]),y:py(+p[4]),timer:0,mob:null,group:null,lv:[lv[0],lv[lv.length-1]]};A.spawns.push(sp);
       if(p.indexOf('aloof')>4)sp.aloof=1; // v0.126: seen but out of reach (never fights, never joins a camp)
       const ly=opt('lying');if(ly)sp.lying=+ly>1?+ly:1; // Dec 14 (Dungeon 1's cistern): waits (bone heap / under the water) until someone comes close (js/world.js lieUp); lying=N = wakes when anyone comes within N tiles
+      const rt0=opt('route');if(rt0)sp.route=rt0.split(';').map(q=>{const c=q.split(',');return{x:px(+c[0]),y:py(+c[1])}}); // walks this loop (Greyfang v0.39; any spawn since GD1)
       // A named remembers its spawn, the object you touch to summon it and the key that takes (v0.31).
       if(k==='named'){A.named.push({x:+p[3],y:+p[4],name:p[1],sp:sp,summon:opt('summon'),key:opt('key')});
         // A wandering named (v0.39, Greyfang): walks its route loop; pack=N wolves walk with it and fight as one group.
-        const rt=opt('route');if(rt)sp.route=rt.split(';').map(q=>{const c=q.split(',');return{x:px(+c[0]),y:py(+c[1])}});
         const pk=+opt('pack')||0;if(pk){sp.group='pack_'+p[1];for(let i=0;i<pk;i++){const f={type:'wolf',x:sp.x+(i?14:-14),y:sp.y+8,timer:0,mob:null,group:sp.group,lv:[sp.lv[0]-1,sp.lv[0]-1],follow:sp,fo:{x:i?14:-14,y:8}};A.spawns.push(f)}}}
         // A named group (v0.63, Dungeon 1): group=<name> on the line puts the spawn in that group, whatever its kind
         // (Malrec and his deacons, the Bellringer and his two cultists).
@@ -109,7 +109,7 @@ function* buildAreaGen(id){
     else if(k==='outstairs')A.outStairs={tx:+p[1],ty:+p[2]};
     else if(k==='finale')A.finale={x0:+p[1],y0:+p[2],x1:+p[3],y1:+p[4],ring:opt('ring')!==''?+opt('ring'):3} // ring=0: no dry ring (v0.311)
     else if(k==='fog')A.fogs.push({x:+p[1]*T,y:+p[2]*T,w:+p[3]*T,h:+p[4]*T});
-    else if(k==='chest')A.chests.push({x:px(+p[1]),y:py(+p[2]),tx:+p[1],ty:+p[2],open:false,at:0});
+    else if(k==='chest')A.chests.push({x:px(+p[1]),y:py(+p[2]),tx:+p[1],ty:+p[2],open:false,at:0,small:p.indexOf('small')>0}); // small: a half-buried lockbox (GD1), coin and maybe an orb, no gear
     // The area's named rare (v0.32): its own spot, empty until a spawn somewhere in the area rolls it (world.js rollRare). up = still out there.
     // v0.217 (owner, Nov 28: hunting rares isn't fun and stops the fighting): rares are named now. Always standing at their
     // spot from the start, back 5 minutes after a kill (respawnTime), like Ironshell; a blue cooldown keeps blues down.
@@ -2130,6 +2130,7 @@ function drawObj(g,R,o){
     R(hc-5,Y+6,2,1,FK);R(hc+3,Y+9,2,1,FK);R(hc-2,Y+11,2,1,FK);R(hc+5,Y+5,2,1,'#6a6470');R(hc-4,Y+8,2,1,FH);
     R(hc-1,Y+7,4,1,'#9a8a66');R(hc+2,Y+6,1,1,'#9a8a66'); // a root he cut through
     R(hx-3,Y+10,4,3,AP.out);R(hx-2,Y+10,3,2,FD);R(hx-2,Y+10,2,1,FH); // dirt spilling back toward the hole
+    if(o.opt==='old')return; // GD1: an old open grave, nobody digging: no spade
     // the spade driven into the heap at a lean, blade buried, a T grip on top
     treeLine(R,hx+11,Y-12,hx+9,Y+3,3,AP.out);treeLine(R,hx+11,Y-12,hx+9,Y+3,1,AP.woodHi);R(hx+8,Y-14,6,3,AP.out);R(hx+9,Y-13,4,1,AP.wood);
     R(hx+6,Y+2,6,3,AP.out);R(hx+7,Y+3,4,1,AP.stoneHi);R(hx+6,Y+4,6,2,FD);R(hx+7,Y+4,3,1,FH);return}

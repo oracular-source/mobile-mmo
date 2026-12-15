@@ -178,6 +178,28 @@ NPC['stable'] = dict(name='Stable master', job='Sells horses', frames=[[
 "...OO..OO....",
 "...OO..OO...."],None], pal={'C':'#6a5e4e','c':'#3e352c','h':'#a8582a','J':'#7a5232','j':'#3a2618','D':'#3a2818','Y':'#c8a040','w':'#5a5448','O':'#33281f','b':'#e4dccb'})
 
+# The gravedigger (GD1, Art 2, owner Dec 14): by his shed in the Sunken Graveyard's west corner. References first ("pixel
+# gravedigger", "video game gravedigger"): a wide slouched hat that shades the face, a long heavy coat muddy at the hem, and
+# a long spade stood on its blade beside him. The spade carries the read, so it is as tall as his shoulder, with a D grip and
+# a pale worn iron blade. A rust scarf is his one spot of colour (nobody else in Zone 1 wears one).
+NPC['digger'] = dict(name='The gravedigger', job='Digs the graves', frames=[[
+"....UUUU.....",
+"...UUUUUU....",
+"...NNNNNN....",
+".uuuuuuuuuu..",
+"...sesses....",
+"...ghsshg....",
+"...RRRRRR.oo.",
+"..CCRRRCCC.o.",
+".CCCCcCCCCso.",
+".CCCCcCCC..o.",
+".sCCCcCCC..o.",
+"..CCCcCCC..o.",
+"..CCCcCCC.III",
+"..dCdcdCd.IiI",
+"...ww..ww.IiI",
+"...OO..OO..I."],None], pal={'U':'#4a4438','u':'#5c5546','N':'#2a2620','g':'#8a857a','h':'#a8a296','R':'#8a4a2c','C':'#4c4a44','c':'#34322e','d':'#5e4630','w':'#3a3028','O':'#2a221c','o':'#7a5a36','I':'#8e9298','i':'#b4b8bc'})
+
 # ---- Draft 2 (owner notes, Nov 28): real idle loops instead of two-frame twitches, drawn on a taller grid so a coin,
 # a lifted hat or sparks can rise above the head. Grid 17 x 24 fill (19 x 26 with outline); the body sits at BX, BY.
 # Glow pixels (GLOW) are drawn without an outline so sparks and motes read as light.
@@ -332,6 +354,20 @@ def loop(id):
            (frame(id,{},low),150),
            (frame(id,{},swing),150),
            (frame(id,{},{**low,**tail(12,15,1)}),700)]
+    if id=='digger':  # GD1: leans on the spade, lifts it, drives it in, heaves a clod of earth out to the side, stands it back up.
+        rows=[r.ljust(13,'.') for r in NPC[id]['frames'][0]]
+        sp=[(x,y) for y in range(6,16) for x in range(10,13) if x<len(rows[y]) and rows[y][x] in 'oIi']
+        def spade(dy,dirt=None,cut=99,load=False):        # the spade moved dy rows (arm follows); cut: rows below ground hidden
+            mods={p:'.' for p in sp};mods[(10,8)]='C' if dy<0 else '.';over={}
+            for x,y in sp:
+                if y+dy<=cut: over[B(x,y+dy)]=rows[y][x]
+            over[B(10,8+dy)]='s'
+            if dy<0: over[B(9,8+dy)]='C'
+            if load: over[B(10,12+dy)]='d';over[B(11,12+dy)]='d';over[B(12,12+dy)]='d';over[B(11,11+dy)]='d'
+            for p in dirt or []: over[B(*p)]='}'
+            return frame(id,mods,over)
+        F=[(frame(id),1500),(spade(-2),220),(spade(-3),160),(spade(2,[(9,14),(13,13)],15),90),(spade(2,[(8,13),(14,12),(13,14)],15),420),
+           (spade(-1,None,99,True),200),(spade(-3,[(13,8),(14,9)]),110),(spade(-2,[(14,11),(14,13)]),130),(spade(-1),140),(frame(id),1300)]
     if id=='marrow' and F:  # v0.206 (owner: "make the sack bigger, if it'll read"): a tied burlap sack of goods hangs from
         # his left hand on every frame. v0.252 (owner: it looked a little off): the old one was a slanted wedge that painted
         # over his left trouser leg, so sack and leg ran together. Now a pear: a tuft of cloth above his fist, a dark rope
@@ -375,6 +411,7 @@ LINES = {
   'marrow': ["Rat whiskers, beetle shells, old bones... bring them to me, I buy it all.", "They say Old Gnawbone ate a whole cart once. Wheels and all.", "Orbs? I've a few. Not cheap, mind."],
   'fisher': ["Shh. You'll scare the fish.", "Big beetle lives out past the marsh, north-west, by a still pond. Shell like an anvil. I don't fish there any more.", "Twenty years on this creek. Caught a boot once. Good boot."],
   'stable': ["Fine steeds, every one. Not cheap. Worth every coin.", "Mind the back end of that one. She kicks."],
+  'digger': ["Folk keep on about some floating eye. Never seen it. Seen plenty of the dead get up, though.", "Dig 'em down, they climb back up. Job for life."],
   'wizard': ["Ah, you're up. The dead won't stay buried; my orb will call you when I need you.", "Horses? Ask the stable master. I just keep him in business.", "Mind the orb. It bites."],
 }
 def export(path='js/data/townsfolk.js'):

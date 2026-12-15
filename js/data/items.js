@@ -251,6 +251,7 @@ const CHEST_ODDS={crossroads:{unc:0.25,rare:0,cu:5,lv:2},rat_tunnel:{unc:0.4,rar
 // Level 1 has lo (40%) of the stats in ITEMS, rising evenly to 100% at cap (14, the end of Zone 1: the Malrec kit is unchanged).
 // Zone 2 raises cap (and the table's numbers become that zone's top). An item with no level (older saves, DEV) has full stats.
 const ILV={lo:0.4,cap:14};
+const CHEST_SMALL={cu:30,orb:0.25}; // a small buried lockbox (GD1, the gravedigger's): copper (cu to 2x cu) and the chance of an Enchant Orb, never gear
 const CHEST_REFILL=1200; // seconds; v0.154 (owner, Nov 28): 20 min. v0.146 made it an hour (was 10 min); owner wants players decked out and is fine with chest farming
 // Loot feel (v0.97, Items lane, owner Nov 27): fewer drops so each one counts. Normal mobs drop gear rarely (about 1 kill in 30),
 // blues are a highlight, pinks (named items) only come from named and bosses, about 1 in 10 kills, and creep up each kill without one.

@@ -583,10 +583,15 @@ function riseDead(m,dt){if(!inWater(m))return;m.riseCd=(m.riseCd===undefined?RIS
 // spends LIE.up seconds getting to its feet (can be hit, doesn't move or swing) before it fights like any other.
 // Multiplayer: the host decides; guests get 'lying' in the monster update (js/net.js) and play the same rise on their copy.
 const LIE={r:56,up:0.9}; // owner Dec 14 15:25: waiting dead rise out of what we already have (render.js lieDraw)
+// GD1 (Dec 14): a corpse waiting right below an open grave (fresh_dig) climbs out of that grave instead of a hole in the floor.
+const graveAt=m=>{if(m._gr===undefined){const A=curArea(),tx=Math.floor(m.hx/T),ty=Math.floor(m.hy/T)-1;m._gr=!!A&&A.objs.some(o=>o.kind==='fresh_dig'&&o.y===ty&&tx>=o.x&&tx<o.x+o.w)}return m._gr};
+// Not there to be picked yet: Malrec praying (ent), or a corpse still under the water, the floor or in its grave. Next, Tab, taps
+// and auto-target skip them, so Auto never swings at empty ground and gives the scare away. Bone heaps show, so they count.
+const unseen=m=>!!(m.ent||m.lying&&m.def.img!=='skel'&&m.def.death!=='bones');
 function lieUp(m){if(!m.lying)return;m.lying=0;m.getUp=LIE.up;lieRiseFx(m)}
 function lieRiseFx(m){m.getUp0=time;m.getUp=LIE.up;const skel=m.def.img==='skel'||m.def.death==='bones';
   const tx=Math.floor(m.x/T),ty=Math.floor(m.y/T),A=curArea(),wet=!!(A&&A.slow&&A.slow[ty*A.w+tx]);burst(m.x,m.y-4,skel?'#cfc6ae':wet?'#9fd8c0':'#6e6458',12,true);floatText(m.x,m.y-20,'rises','#9fd8c0');
-  log(skel?'The bones rattle and fly together: '+m.def.name+' pulls itself back up!':(wet?'The water churns, and '+m.def.name+' claws its way up out of it!':m.def.name.replace(/^a /,'A ')+' claws its way up out of the floor!'),'#9fd8c0')}
+  log(skel?'The bones rattle and fly together: '+m.def.name+' pulls itself back up!':(wet?'The water churns, and '+m.def.name+' claws its way up out of it!':m.def.name.replace(/^a /,'A ')+(graveAt(m)?' climbs out of the open grave!':' claws its way up out of the floor!')),'#9fd8c0')}
 // A seal that opens when a named dies (v0.66, Dungeon 1: the Drowned Prior's death drains the flood and uncovers the stairs down).
 // v0.79: the Bellringer holds the way on from his foundry the same way (an iron gate over the passage north).
 function namedSeal(m){const A=curArea();if(!A)return;A.seals.forEach(sl=>{if(sl.open||!sl.named||sl.named.sp!==m.sp)return;
@@ -867,6 +872,8 @@ function checkChests(A){A.chests.forEach(ch=>{
   if(near&&!ch.near){if(ch.open&&A.instance)log('You already emptied this chest on this run.','#9aa');else if(ch.open){const mins=Math.max(1,Math.ceil((CHEST_REFILL-(time-ch.at))/60));log('The chest is empty. It looks like someone refills it now and then (about '+mins+' min).','#9aa')}else openChest(A,ch)}
   ch.near=near})}
 function openChest(A,ch){
+  if(ch.small){ch.open=true;ch.at=time;burst(ch.x,ch.y-4,'#ffd27a',10,true);const c=Math.floor(rr(CHEST_SMALL.cu,CHEST_SMALL.cu*2)),ids=[];inv.copper+=c;
+    log('You pry open a buried lockbox: '+c+' copper.','#c9a227','loot');if(rng()<CHEST_SMALL.orb){ids.push('orb1');giveItem('orb1',1,0)}sfxLoot(ids);saveInv();return} // GD1
   const o=CHEST_ODDS[A.id]||CHEST_ODDS.crossroads,r=rng();
   let pool=r<o.rare?RARES:r<o.rare+o.unc?UNCOMMONS:COMMONS;if(!pool.length)pool=UNCOMMONS.length?UNCOMMONS:COMMONS;
   ch.open=true;ch.at=time;burst(ch.x,ch.y-4,'#ffd27a',16,true);

@@ -18,12 +18,12 @@ MAPS.graveyard = {
     ',:,,TTTT,#....tt.............:::.tm......#,TTTTT',
     ',:,TTTTT,#...............r.::::mmmmmmmmt.#,,TTTT',
     ',:,TT,,,,#t..............r::::mwwwwwwwmmm#,TTTTT',
-    ',:,,,,T,,#...............::::ww~~~~~~~wwm#,TTTT,',
-    ',:,T,,,,,#.............:::::ww~~~~~~~~~ww#,,TTTT',
-    ',:,,T,,T,#.............::.mmww~~~~~~~~~ww#,TTTTT',
+    ',:,+,+,,,#...............::::ww~~~~~~~wwm#,TTTT,',
+    ',:,,,,,,,#.............:::::ww~~~~~~~~~ww#,,TTTT',
+    ',:,,,,,T,#.............::.mmww~~~~~~~~~ww#,TTTTT',
     ',:,,,,,T,#.............::.mmww~~~~~~~~~~~#,TTTTT',
-    ',:,T,TTT,#.............::..mmww~~~~~~~ww~g~TTTTT',
-    ',:,,,TTT,#.............::...mmmwwwwwwwmmm#~,TT,T',
+    ',:,,,,TT,#.............::..mmww~~~~~~~ww~g~TTTTT',
+    ',:,,,,TT,#.............::...mmmwwwwwwwmmm#~,TT,T',
     ',:,,TT,,,#.............::.....mmmmmmmmm..#~,,TT,',
     ',:,TTT,T,#.............::.......t.mt..t..#~,,TTT',
     ',:,TT,,T,#.............::...............x#~w,,TT',
@@ -31,7 +31,7 @@ MAPS.graveyard = {
     ',:,TTTTT,#...::::......::................#~~w,,T',
     ',:,,TTTT,#t...:::::....::..+.+.+.+.o.+...#~~~~~~',
     ',:,,TTT,,#.....::::::..::................#ww~~~~',
-    ',:,,T,,,,#.......::::::::..+.+.+.+.o.+..t#,,,bww',
+    ',:,,,,,,,#.......::::::::..+.+.+.+.o.+..t#,,,bww',
     ',:,,,,,,,#....t.....::::::...............#,,,,,,',
     ',:,,,,,,,#............:::::..+.+.+.o.+.t.#,TTTTT',
     ',:,,,,,,,#.++.....+.+...::::.............#,TTT,T',
@@ -135,8 +135,22 @@ critter moth 13.5 18.6 2
 critter moth 17.5 19.1 1
 critter owl 17.5 14.9
 critter bat 23.5 6.4 2
+# The gravedigger's corner (GD1, owner Dec 14): a reason to walk out west. He stands by his shed and talks; up the path is a
+# small plot outside the fence (two rows, trees cleared so it shows): one slow corpse shuffles the path, and as you come level
+# with the open grave a second climbs out of it, so it's two fights, not one. No wolves here (owner).
+npc digger 6.5 29.8
+obj fresh_dig 2 12 old half
+obj candle 5 11
+spawn corpse 5-6 1 10 route=1,8;1,16
+spawn corpse 5-6 3 13 lying=2.5
+critter crow 5.5 10.2 1 high
+critter crow 3.5 10.2 1 high
+critter rabbit 6.5 22.6
+critter rabbit 3.4 20.6
 # secrets
 chest 27 41
+# his buried lockbox: behind the shed, hidden from the front
+chest 3 23 small
 # fog banks (x y w h)
 fog 9 24 13 13
 fog 9 12 12 9

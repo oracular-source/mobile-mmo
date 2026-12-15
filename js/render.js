@@ -834,13 +834,14 @@ function lieDraw(m){const img=IMG[m.def.img];if(!img)return false;const skel=m.d
     bonesDraw(f);return true}
   // a corpse: under the water, or under the floor, until it claws its way up out of it
   if(p<=0){m._nsh=4;if(wet){const k=(time*0.7+x*0.37)%3;if(k<0.6){lx.globalAlpha=0.5*(1-k/0.6);lx.fillStyle=AP.floodHi;lx.fillRect(x-2+Math.round(Math.sin(x)*2),y-1-Math.round(k*3),1,1);lx.globalAlpha=1}}return true}
-  if(!wet){ // the hole: cracks open (first 20%), stays while it climbs, closes over the last 15%
+  const gr=!wet&&graveAt(m)?Math.round(p<0.55?15:15*(1-p)/0.45):0,inG=!wet&&graveAt(m); // out of an open grave: he starts inside it and hauls himself over the near edge (GD1)
+  if(!wet&&!inG){ // the hole: cracks open (first 20%), stays while it climbs, closes over the last 15%
     const o=p<0.2?p/0.2:p>0.85?(1-p)/0.15:1,hw=Math.max(1,Math.round(8*o)),hh=Math.max(1,Math.round(3*o));
     lx.fillStyle='#3a342c';lx.fillRect(x-hw-1,y-hh,hw*2+2,hh*2+1); // broken rim of the flagstones
     lx.fillStyle='#060508';lx.fillRect(x-hw,y-hh+1,hw*2,hh*2-1);lx.fillRect(x-hw+1,y-hh,hw*2-2,hh*2+1);
     lx.fillStyle='#5a5248';for(let i=0;i<4;i++)lx.fillRect(x-hw-2+((i*7+x)%(hw*2+4)),y+hh+(i%2),1,1)} // chips thrown out round it
   const rise=Math.round(img.h*(1-p)*0.9);m._nsh=img.h-rise;const sh=p<0.25?(Math.floor(time*30)%2?1:-1):0;
-  lx.save();lx.beginPath();lx.rect(x-img.w,y+2-img.h-2,img.w*2,img.h+2);lx.clip();drawSprite(img,x+sh,y+1+rise,m.dir,0,false);lx.restore();
+  lx.save();lx.beginPath();lx.rect(x-img.w,y-gr+2-img.h-2,img.w*2,img.h+2);lx.clip();drawSprite(img,x+sh,y-gr+1+rise,m.dir,0,false);lx.restore();
   if(wet&&p<1){lx.globalAlpha=0.6;lx.fillStyle=AP.floodHi;lx.fillRect(x-(img.w>>1)-1+(Math.floor(time*12)%2),y,img.w+2,1);lx.globalAlpha=1} // water breaking round it
   return true}
 function drawSprite(img,x,y,dir,bob,sit){
@@ -976,6 +977,11 @@ function flmUncover(){let any=0;for(let i=0;i<FLM.length;i++)if(FLM[i].hit){any=
 // characters since HB3 (you used to stand on the lid when you were behind it).
 function drawChest(ch){if(ch.popAt&&time<ch.popAt)return;const pp=ch.popAt?Math.min(1,(time-ch.popAt)/0.22):1,x=Math.round(ch.x),y=Math.round(ch.y-(1-pp*pp)*14),f=(X,Y,w,h,c)=>{lx.fillStyle=c;lx.fillRect(X,Y,w,h)};
     if(ch.popAt&&pp>=1&&!ch.landed){ch.landed=1;fxBits(ch.x,ch.y,['#6e6458','#8a7f70','#5a5248'],10,18,4,0.9)}
+    if(ch.small){ // GD1: a lockbox half sunk in dug earth: a mound, the iron-bound lid just proud of it
+      f(x-8,y-2,16,4,'#1c1510');f(x-7,y-3,14,4,'#3e2e20');f(x-5,y-4,10,1,'#4e3a28');
+      if(ch.open){f(x-5,y-10,10,10,AP.out);f(x-4,y-9,8,2,AP.woodHi);f(x-4,y-6,8,1,'#120d0a');f(x-4,y-4,8,3,AP.wood);f(x-4,y-4,8,1,AP.woodHi)}else{f(x-5,y-7,10,6,AP.out);f(x-4,y-6,8,2,AP.woodHi);f(x-4,y-4,8,3,AP.wood)}
+      [-3,2].forEach(i=>{if(ch.open){f(x+i,y-9,1,2,AP.bell);f(x+i,y-4,1,3,AP.bell)}else f(x+i,y-6,1,4,AP.bell)});if(!ch.open)f(x-1,y-4,2,2,AP.bellHi);
+      f(x-7,y-1,4,2,'#4e3a28');f(x+3,y-1,4,2,'#4e3a28');f(x-2,y,5,1,'#5c4630');return}
     if(ch.open){f(x-7,y-12,14,14,AP.out);f(x-6,y-11,12,3,AP.woodHi);f(x-6,y-8,12,1,AP.woodDk);f(x-6,y-7,12,8,AP.wood);f(x-5,y-7,10,3,'#120d0a');f(x-6,y-3,12,1,AP.bell)} // lid up, empty inside
     else{f(x-7,y-8,14,10,AP.out);f(x-6,y-7,12,8,AP.wood);f(x-6,y-7,12,2,AP.woodHi);f(x-6,y-4,12,1,AP.bell);f(x-1,y-5,2,3,AP.bellHi)}}
 let time=0;

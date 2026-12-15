@@ -997,7 +997,7 @@ function climbFight(st,types,lvs,zone,wade){
   return r;
 }
 function climbChest(st,A){const o=CHEST_ODDS[A.id];if(!o||!A.chests.length)return;
-  A.chests.forEach((ch,ci)=>{const k=A.id+ci;if(st.chestAt[k]!=null&&st.time-st.chestAt[k]<CHEST_REFILL)return;st.chestAt[k]=st.time;
+  A.chests.forEach((ch,ci)=>{if(ch.small)return;const k=A.id+ci;if(st.chestAt[k]!=null&&st.time-st.chestAt[k]<CHEST_REFILL)return;st.chestAt[k]=st.time;
     seedRng(st.seed*31+st.fights*7+ci+3);const r=rng();let pool=r<o.rare?RARES:r<o.rare+o.unc?UNCOMMONS:COMMONS;if(!pool.length)pool=UNCOMMONS.length?UNCOMMONS:COMMONS;
     st.copper+=Math.floor(rr(o.cu,o.cu*2));const ids=[];if(pool.length)ids.push(pick(pool));if(rng()<LOOT.orbChest)ids.push('orb1');
     ids.forEach(id=>{climbGive(id,o.lv);const it=ITEMS[id];st.drops[it.rar]=(st.drops[it.rar]||0)+1;st.src['chest '+it.rar]=(st.src['chest '+it.rar]||0)+1;st.chests++;if(it.rar==='rare')st.good.push({min:Math.round(st.time/60),lvl:st.L,id:id,from:'hidden chest'})})});
