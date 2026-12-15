@@ -14868,13 +14868,14 @@
   "file": "v0.534-ui1-boss.mp4",
   "title": "Top frames on a boss",
   "tag": "UI",
-  "note": "Live in the game. Red skull on dungeon bosses, white star on named and rares. The boss's spell fills the orange bar in the frame, and the big purple bar mid-screen still shows too.",
+  "note": "Live in the game. Red skull on dungeon bosses, white star on named and rares. The boss's spell fills the orange bar in the frame, and the big purple bar mid-screen still shows too. Owner: drop the purple bar, put the orange one over the boss (v0.540).",
   "ask": [
    "Boss spells now show twice, in the frame and in the big purple bar. Keep both, or drop the purple one?"
   ],
   "version": "v0.534",
   "date": "2026-12-14",
-  "lane": "code"
+  "lane": "code",
+  "answered": true
  },
  {
   "file": "v0.534-map1-exits.mp4",

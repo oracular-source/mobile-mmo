@@ -1376,9 +1376,7 @@ function render(){
     if(r.cast){cx.fillStyle='#000';cx.fillRect(sx-w/2-td,sy+10*td-td,w+2*td,h+2*td);cx.fillStyle=r.cast.col||'#cfc8b2';cx.fillRect(sx-w/2,sy+10*td,w*r.cast.p,h)}});
   // Sleeping (mesmerized) mobs: "Zz" and seconds left, so you know when to re-mez.
   mobs.forEach(m=>{if(m.dead||!(m.mez>0))return;const sx=(m.x-camX)*S,sy=(m.y-IMG[m.def.img].h-(m===t?14:4)-camY)*S;cx.font='700 '+Math.round(10*td)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*td;cx.strokeStyle='#000';const s='Zz '+Math.ceil(m.mez);cx.strokeText(s,sx,sy);cx.fillStyle=m.mez<4?'#ffb37a':'#e0c3ff';cx.fillText(s,sx,sy)});
-  // A boss casting its big spell: a purple bar over its head that fills up, so you can see it coming and stun it or step away.
-  mobs.forEach(m=>{if(m.dead||!m.casting)return;const w=40*td,h=5*td,sx=(m.x-camX)*S-w/2,sy=(m.y-IMG[m.def.img].h-(m===t?22:10)-camY)*S;
-    cx.fillStyle='#000';cx.fillRect(sx-td,sy-td,w+2*td,h+2*td);cx.fillStyle='#2a2033';cx.fillRect(sx,sy,w,h);cx.fillStyle=Math.floor(time*8)%2?'#d8b8ff':'#b48cff';cx.fillRect(sx,sy,w*Math.min(1,m.casting.t/m.casting.dur),h)});
+  mobs.forEach(m=>{if(!m.dead&&m.casting&&m.casting.dur)castOver(m,m===t,td)});
   // Floating text (v0.33, option A): solid for the first two thirds, then fades; numbers ease upward, words hold still.
   floats.forEach(f=>{if(f.t<0)return;const F=FLOAT[f.kind]||FLOAT.num,p=Math.min(1,f.t/f.life),a=p<0.65?1:1-(p-0.65)/0.35,rise=F.rise*(1-(1-p)*(1-p)),
     sx=(f.x-camX)*S,sy=(f.y-camY-rise)*S;cx.globalAlpha=Math.max(0,a);
@@ -1471,11 +1469,8 @@ function ui(){
     fxRow($('tfx'),fx);
     foeFrame(t)}
   else tf.style.visibility='hidden';
-  // Boss and named casts at you: big bar in the middle of the screen, whoever you're targeting (the target's own frame shows its cast too, js/frames.js).
   {const p=$('pickUI'),c=run.chest,on=c&&c.offer&&!c.taken&&c.open&&!player.dead&&dist(player,c)<40?'block':'none';if(p.style.display!==on)p.style.display=on}
   {const d=$('deathUI'),on=player.dead>0&&!simState.busy?'block':'none';if(d.style.display!==on)d.style.display=on} // the sim's arena deaths never show it
-  const bc=$('bcast'),cm=mobs.find(m=>!m.dead&&m.casting&&(m.def.boss||m.def.named||m.def.rare));
-  if(cm){bc.style.display='block';$('bcastname').textContent=cap(cm.def.name)+': '+cm.casting.name;$('bcastfill').style.width=Math.min(100,100*cm.casting.t/cm.casting.dur)+'%'}else bc.style.display='none';
   // Log, Menu, the minimap and DEV sit under the target's frame, with room for one row of debuffs; a second row moves them
   // down. The Log window spans the screen, so it starts below both columns and the toggles.
   {const vt=$('view').getBoundingClientRect().top,bot=id=>($(id).getBoundingClientRect().bottom-vt)/UIZ,base=$('hud').offsetTop+64, // /UIZ: the rect is on-screen size, offsetTop is before the desktop UI zoom

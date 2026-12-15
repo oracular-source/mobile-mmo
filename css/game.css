@@ -166,16 +166,7 @@ button.active{border-color:#c9a227;color:#ffd27a;box-shadow:inset 0 0 6px rgba(2
 .gtb{position:absolute;height:34px;padding:0 2px;font-size:12px;white-space:nowrap;overflow:hidden;letter-spacing:-.2px;border-radius:4px;background:#222;border:1px solid #6c6c6c;color:#ddd}
 .gtb.flash{background:#55524a;border-color:#fff}
 
-/* v0.33 boss cast bar: middle of the screen, above your character */
-#bcast{position:absolute;left:50%;transform:translateX(-50%);top:30%;width:min(62%,240px);display:none;pointer-events:none;z-index:3}
-#bcastname{font-size:12px;font-weight:700;text-align:center;color:#e0c8ff;text-shadow:0 1px 0 #000,0 0 3px #000;margin-bottom:2px}
-#bcast .bar{height:12px;background:#1a1420;border:1px solid #b48cff;border-radius:2px}
-#bcast .bar>i{background:#b48cff;box-shadow:none;transition:none}
-#partyrow{pointer-events:auto}.prow{margin-top:4px;padding:3px 3px 2px;border-top:1px solid #555;border-radius:3px;cursor:pointer}
-.prow .row{font-size:10px;line-height:12px}.prow .pnm{color:#9fd8ff;font-weight:700}.prow .pst{color:#aaa}
-.prow.picked{outline:1px solid #ffd27a;background:rgba(255,210,122,.12)}.prow.picked .pnm,.prow.picked .pst{color:#ffd27a}
-#pcol .pbar{height:6px;margin-top:1px;background:#111;border:1px solid #555;border-radius:2px;box-shadow:none}#pcol .pbar>i{box-shadow:none}
-.gb.petcmd{font-size:10px;line-height:1.05}.gb.held{border-color:#c9a227;color:#ffd27a} /* Back off turns gold while the pet is held */
+/* Back off turns gold while the pet is held */
 /* Pet bar (Nov 29): portraits of your pets above Attack when two or more are out; gold = the one(s) your orders go to.
    A held pet (Back off) shows dimmed. Flex column from the bottom up: All sits next to Attack, pets 1-5 above it. */
 #petpick{position:absolute;display:flex;flex-direction:column-reverse;align-items:center;align-content:flex-start}
@@ -376,7 +367,7 @@ body.land #banner{top:auto;bottom:10px}
    Only the HUD, buttons and windows grow; the game picture is never zoomed (it stays crisp). The map window keeps its
    own size because its drag and zoom maths work in plain screen pixels. Phones never get "pcz". */
 body.pcz #hud,body.pcz #controls,body.pcz #toggles,body.pcz #topbtns,body.pcz #mm,body.pcz #log,body.pcz #logpanel,
-body.pcz #castbar,body.pcz #qchip,body.pcz #bcast,body.pcz #banner,body.pcz #deathUI,body.pcz #pickUI,body.pcz #promptUI,
+body.pcz #castbar,body.pcz #qchip,body.pcz #banner,body.pcz #deathUI,body.pcz #pickUI,body.pcz #promptUI,
 body.pcz #devbtn,body.pcz #mountbtn,body.pcz .modal:not(#mapUI)>.card{zoom:var(--uiz)}
 /* The keyboard key on each spell button, only on a computer with a mouse (body.mouse, js/render.js). */
 .hk{display:none}

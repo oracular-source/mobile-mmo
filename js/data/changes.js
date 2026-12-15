@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Monster spells fill an orange bar right over the caster\'s head, with the spell\'s name in it. Bosses get a bigger one that stays at the edge of the screen if they\'re out of view. It replaces the big purple bar in the middle of the screen.',
     'Warrior: his main sword attack is a proper slash now, with a steel trail, and he swings toward the enemy in all 8 directions. Other players see it too.',
     'Sound: zombies are quieter and no longer groan over each other, and every monster\'s cries are evened out. Spells are a touch softer too.',
     'Frogs everywhere swim back and climb out of the water once you back off.',

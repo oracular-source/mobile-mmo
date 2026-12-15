@@ -54,3 +54,21 @@ function questLine(){const q=questCur(),e=$('qline');let s='';
   if(q){const part=q.side&&!questDone(q,'side')?'side':!questDone(q,'boss')?'boss':'',n=part==='side'?quest.s:quest.b;
     s=part?q[part].text+(q[part].n>1?' '+n+'/'+q[part].n:''):"Turn in at the Wizard's Orb"}
   const d=s?'flex':'none';if(e.style.display!==d)e.style.display=d;const t=e.lastChild;if(t.textContent!==s)t.textContent=s}
+// A monster's spell over its own head (owner, Dec 14): the same orange bar as the target frame, the spell's name inside, a
+// little space above the monster's name. Bosses, named and rares get a bigger one that stays at the edge of the screen when
+// they're off it, so a spell is never missed (it replaces the big purple bar mid-screen). td = text and bar size, in pixels.
+const CAST_NEAR=260; // game pixels
+function castOver(m,named,td){const d=m.def,big=isBoss(d)||d.named||d.rare,w=(big?100:66)*td,h=(big?14:10)*td,
+    top=(m.y-(m._nsh||IMG[d.img].h)-camY)*S,label=named&&!FILMING&&settings.mobNames!==false;
+  let x=(m.x-camX)*S,y=(label?top-6*S-12*td:top-6*td)-h;
+  if(big&&m.state==='chase'&&dist(m,player)<CAST_NEAR){ // only one that's fighting nearby; clear of the minimap and the spell buttons
+    const r=k=>{const e=$(k);return e&&e.offsetParent!==null?e.getBoundingClientRect():null},v=$('view').getBoundingClientRect().top,a=r('mm'),b=r('nexttgt');
+    const lo=(LAND||!a?camSafe.wantTop:a.bottom-v)*dpr+6*td,hi=(LAND||!b?camSafe.wantBot:b.top-v)*dpr-h-6*td;
+    if(x<w/2||x>cv.width-w/2)y=Math.max(lo,Math.min(hi,y));else y=Math.max((camSafe.wantTop+4)*dpr,y);
+    x=Math.max(w/2+6*td,Math.min(cv.width-w/2-6*td,x))}
+  x=Math.round(x-w/2);y=Math.round(y);const p=Math.max(0,Math.min(1,m.casting.t/m.casting.dur));
+  cx.fillStyle='#0b0a0f';cx.fillRect(x-2*td,y-2*td,w+4*td,h+4*td);cx.fillStyle='#45454c';cx.fillRect(x-td,y-td,w+2*td,h+2*td);
+  cx.fillStyle='#09090c';cx.fillRect(x,y,w,h);cx.fillStyle='#c4621e';cx.fillRect(x,y,w*p,h);cx.fillStyle='#ee8a3a';cx.fillRect(x,y,w*p,Math.round(h/2));
+  let fs=(big?10:8)*td;const f=()=>{cx.font='700 '+fs.toFixed(1)+'px system-ui,-apple-system,Roboto,sans-serif'};f();
+  const tw=cx.measureText(m.casting.name||'').width;if(tw>w-6*td){fs*=(w-6*td)/tw;f()} // a long name shrinks to fit
+  cx.lineWidth=2.5*td;cx.lineJoin='round';cx.strokeStyle='#000';cx.strokeText(m.casting.name||'',x+w/2,y+h/2+td*0.5);cx.fillStyle='#fff';cx.fillText(m.casting.name||'',x+w/2,y+h/2+td*0.5)}

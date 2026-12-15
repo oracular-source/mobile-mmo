@@ -1647,5 +1647,8 @@ HR1. **Horse love pass (eventually):** janky bowed legs, a stray lump on the bod
 ## Trimmed by Art 1, Dec 14 (v0.536)
 - **v0.456** **Orb hum comes and goes + demon chant takes** (Sound chat, S13, owner): orb hum swells ~3 s then rests ~3 s, half as loud; moths half as loud; four demon chant takes with eye-rising clips on the Sound showcase.
 - **v0.459** **Cistern rises redone** (Art 2 chat, owner): skeletons reassemble by their own death played backwards; corpses on stone climb out of a hole. Looks only.
+- **v0.457** **Owner's play notes, part 1** (Code chat, PN1 1–3): Rogue Backstab works from the front at half the from-behind hit; Stab, Flurry, Hundred Fists and Crane Kick roll each hit on its own; Ironshell and the 5–6 beetles moved to the Marsh (north-west glade). New sim baseline.
+- v0.517 Sound: fish sound as they leap out, not only landing; spells quieter and evened; Bellringer's Toll takes on the Sound showcase (S17)
+- Art 1 Dec 14: P8 armed round 6: east sword in the near hand, lowered (draft)
 - v0.514 Art 2: Town 1's bank redrawn as a temple front (steps, four columns, gold coin pediment, bronze doors) (TB1, owner picked A of 3)
 - Desk Dec 14: trimmed status (44 → 7 KB) and the whole board (195 → 35 KB); everything moved to docs/archive.md, nothing deleted
