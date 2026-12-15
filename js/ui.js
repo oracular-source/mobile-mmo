@@ -172,12 +172,7 @@ function autoPill(side,bottom,noNext){
   const tr=document.createElement('div');tr.id='topbtns';ctrl.appendChild(tr);
   const lg=document.createElement('button');lg.id='blog';lg.textContent='Log';lg.className='hudb'+(logPanelOpen?' on':'');
   lg.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();toggleLogPanel()});
-  // The Wizard's Orb (owner, Nov 29): a small orb left of Log once the wizard has given it to you. Not an ability button.
-  // It glows when it has something for you (pauseWatch); tapping opens its panel over the running game.
-  const ob=document.createElement('button');ob.id='borb';ob.className='hudb';ob.setAttribute('aria-label',"Wizard's Orb");ob.innerHTML='<i class="orbi"></i>';
-  ob.style.display=wiz.orb?'':'none';
-  ob.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;openModal('orbUI')});
-  tr.appendChild(ob);
+  // (The Wizard's Orb sits at the start of the quest line now, js/frames.js, Dec 14: no button of its own up here.)
   tr.appendChild(lg);
   const m=document.createElement('button');m.id='bmenu';m.textContent=arranging?'Done':'Menu';m.className='hudb'+(arranging?' on':'');
   m.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)setArranging(false);else openModal('menuUI')});
@@ -492,11 +487,12 @@ function pauseWatch(){
   const due=!!forkDue()&&!simState.busy,bm=$('bmenu');
   if(bm)bm.classList.toggle('due',due&&!arranging);
   const sk=document.querySelector('#menuUI .tabs button[data-tab="skills"]');if(sk)sk.classList.toggle('due',due&&menuTab!=='skills');
-  const ob=$('borb');if(ob){ob.style.display=wiz.orb?'':'none';ob.classList.toggle('glow',orbGlow()&&!arranging)}
   promptWatch();
 }
 // The Wizard's Orb glows when it has something for you: a first-time tip you haven't read, or dust enough for an orb.
-const orbGlow=()=>!!wiz.orb&&(!wiz.seen||inv.dust>=LOOT.dustPerOrb||questReady()); // v0.241: or a quest to read or turn in
+// The orb flashes only for the quest line: to turn in, to read, or the very first time you get it. Not for dust (Dec 14), so a
+// flash always means the same thing.
+const orbGlow=()=>!!wiz.orb&&(!wiz.seen||questReady());
 // Menu tab: remembered for this session so the Menu reopens where you left it.
 let menuTab='spells';
 function setMenuTab(t){menuTab=t;
@@ -613,7 +609,7 @@ function renderChar(){
    that the wizard's quest talk-through fills in later. */
 const AUTO_OPTS=[['Off','Keep everything you pick up.'],['White','White gear breaks into dust.'],['Up to green','White and green gear break into dust.'],['Up to blue','White, green and blue gear break into dust.']];
 function renderOrb(){
-  if(!wiz.seen){wiz.seen=1;saveWiz()} // opening it once reads the first-time tip (the glow stops unless dust is ready)
+  if(!wiz.seen){wiz.seen=1;saveWiz()} // opening it once reads the first-time tip (the flash stops)
   const orbs=bagCount('orb1'),d=inv.dust,ready=d>=LOOT.dustPerOrb;let h='';
   if(!wiz.gemTip)h+='<div class="gemtip"><b>First time?</b><br>Take your Enchant Orb to the gem cutter in Town 1 and tap them. They will walk you through your first enchant.</div>';
   h+='<h2>Orbs and dust</h2><div class="orbline"><span style="color:'+RAR.orb+'">Orbs '+orbs+' · Dust '+d+'/'+LOOT.dustPerOrb+'</span></div>';

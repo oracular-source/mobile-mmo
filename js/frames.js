@@ -51,8 +51,8 @@ function fxTheirs(m,k){if(net.state!=='on'||!(m[k]>0))return false;
 function myDebuffs(){const fx=[],add=(k,icon,col,name,v)=>{if(v>0)fx.push({k:'d'+k,icon,col,name,t:v,deb:1})};
   add('stun','star','#ffe08a','Stunned',player.stunT);if(typeof player.held==='number')add('held','hand','#8fb0a8','Held',player.held);
   add('mire','drip','#7fa8b8','Slowed by the water',player.mireT);add('toll','hourglass','#c8b8a0','Slowed by the toll',player.tollT);return fx}
-// Effect icons: debuffs first, 18 px, up to two rows; past that a "+N" you tap to see them all (tap again to fold).
-let FX_ROWS=2; // rows of icons before the "+N"
+// Effect icons: debuffs first, 18 px, one row, so the quest line never moves; past that a "+N" you tap to see them all (tap again to fold).
+const FX_ROWS=1; // rows of icons before the "+N"
 const fxTime=s=>s>=60?Math.ceil(s/60)+'m':Math.ceil(s)+'s';
 function fxRow(el,items){
   items.sort((a,b)=>(a.deb?a.oth?1:0:2)-(b.deb?b.oth?1:0:2)); // yours, then other players', then buffs
@@ -63,11 +63,14 @@ function fxRow(el,items){
     el.innerHTML=items.map(i=>'<div class="fx'+(i.deb?' deb':'')+(i.oth?' oth':'')+'" data-n="'+i.name+'">'+iconHTML({icon:i.icon,col:i.col},14)+(i.stack?'<em>'+i.stack+'</em>':'')+'<b class="n"></b></div>').join('')+(more?'<div class="fx fxmore">+'+more+'</div>':'')}
   items.forEach((i,j)=>{const d=el.children[j];if(!d)return;const n=i.t>0?fxTime(i.t):'',nb=d.lastChild;if(nb.textContent!==n)nb.textContent=n;d.classList.toggle('low',i.t>0&&i.t<=3)})}
 ['buffbar','tfx'].forEach(id=>$(id).addEventListener('click',e=>{const el=$(id);if(e.target.closest('.fxmore'))el._all=true;else if(el._all)el._all=false}));
-// One line under your frame: the side task while it's open, then the boss, then where to turn them in.
-function questLine(){const q=questCur(),e=$('qline');let s='';
-  if(q){const part=q.side&&!questDone(q,'side')?'side':!questDone(q,'boss')?'boss':'',n=part==='side'?quest.s:quest.b;
-    s=part?q[part].text+(q[part].n>1?' '+n+'/'+q[part].n:''):"Turn in at the Wizard's Orb"}
-  const d=s?'flex':'none';if(e.style.display!==d)e.style.display=d;const t=e.lastChild;if(t.textContent!==s)t.textContent=s}
+// The quest orb (owner, Dec 14): one line under your frame that starts with the wizard's orb. What's ready to turn in comes
+// first, then the side task while it's open, then the boss. Tap it to open the wizard's panel (tap again to close it).
+function questLine(){const q=questCur(),e=$('qline');let s='';const open=part=>!!q[part]&&!quest[part==='side'?'sIn':'bIn'];
+  if(wiz.orb){const ready=q&&['side','boss'].find(p=>open(p)&&questDone(q,p)),part=q&&['side','boss'].find(p=>open(p)&&!questDone(q,p));
+    if(!wiz.seen)s="Tap the wizard's orb";else if(ready)s='Turn in: '+q[ready].text.replace(/^Kill (\d+ |the )?/,'');else if(q&&!quest.seen)s='New quest: '+q.name;
+    else if(part){const n=part==='side'?quest.s:quest.b;s=q[part].text+(q[part].n>1?' '+n+'/'+q[part].n:'')}else s="Wizard's orb"}
+  const d=s?'flex':'none';if(e.style.display!==d)e.style.display=d;e.classList.toggle('due',orbGlow());const t=e.lastChild;if(t.textContent!==s)t.textContent=s}
+$('qline').addEventListener('click',e=>{e.stopPropagation();if(arranging)return;const o=$('orbUI');if(o.classList.contains('show'))o.querySelector('[data-close]').click();else openModal('orbUI')});
 // A monster's spell over its own head (owner, Dec 14): the same orange bar as the target frame, the spell's name inside, a
 // little space above the monster's name. Bosses, named and rares get a bigger one that stays at the edge of the screen when
 // they're off it, so a spell is never missed (it replaces the big purple bar mid-screen). td = text and bar size, in pixels.

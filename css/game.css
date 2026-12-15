@@ -342,12 +342,6 @@ body.land #banner{top:auto;bottom:10px}
 #groupbox .netsay input{margin:0;flex:1}
 #groupbox .netsay button{height:40px;padding:0 14px}
 
-/* The Wizard's Orb (owner, Nov 29): a small glowing ball in the top bar, left of Log. It pulses when it has something for you. */
-#borb{padding:0 9px}
-#borb .orbi{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8fffb 0,#7fe0d8 35%,#2a6a78 80%,#163844 100%);border:1px solid #0b0a0f;box-shadow:0 0 3px rgba(127,224,216,.5)}
-@keyframes orbpulse{0%,100%{border-color:#8a8a8a;box-shadow:none}50%{border-color:#7fe0d8;box-shadow:0 0 0 2px rgba(127,224,216,.55),0 0 10px rgba(127,224,216,.7)}}
-#borb.glow{animation:orbpulse 1.2s ease-in-out infinite}
-#borb.glow .orbi{box-shadow:0 0 6px 2px rgba(127,224,216,.9)}
 .autorow{display:flex;gap:4px}
 .autorow button{flex:1;padding:6px 2px;font-size:11px;border-radius:0;background:#1c1922;border:1px solid #3a3343;color:#ccc}
 .autorow button.on{border-color:#7fe0d8;background:#1a2a2c;color:#bff4ee}
@@ -456,7 +450,12 @@ ul.keys{list-style:none;padding:0;margin:4px 0 6px;font-size:12px}ul.keys li{mar
 .fx em{position:absolute;left:0;top:0;font-size:7px;line-height:7px;font-weight:700;font-style:normal;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000;pointer-events:none}
 .fx.low .n{animation:fxblink .5s steps(1) infinite}@keyframes fxblink{50%{color:#ff6b5b}}
 .fxmore{font-size:10px;line-height:16px;text-align:center;color:#e8e4da}
-#qline{display:none;align-items:center;gap:6px;margin:5px 0 0 3px;height:17px;font-size:13px;line-height:16px;color:#e8e4da;white-space:nowrap;text-shadow:0 1px 2px #000,0 0 3px #000,0 0 2px #000}
-#qline i{flex:none;width:9px;height:9px;background:no-repeat center/9px 9px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23e8e4da' d='M2 0h5v1h1v1h1v4H8v1H7v2H6V8H5v1H4V8H3v1H2V7H1V6H0V2h1V1h1z'/%3E%3Cpath fill='%23000' d='M2 3h2v2H2zM5 3h2v2H5zM4 5h1v1H4z'/%3E%3C/svg%3E")}
+/* The quest orb (owner, Dec 14): the wizard's orb starts the quest line; tap either to open it. It flashes and the line turns
+   teal when there's something to turn in or read. Taller than it looks, so a thumb can hit it. */
+#qline{display:none;align-items:center;gap:7px;margin:2px 0 -2px;padding:0 10px 0 3px;height:28px;width:max-content;max-width:calc(100vw - 24px);font-size:13px;color:#e8e4da;white-space:nowrap;text-shadow:0 1px 2px #000,0 0 3px #000,0 0 2px #000;pointer-events:auto;cursor:pointer}
+#qline span{min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:20px}
+#qline i{flex:none;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8fffb 0,#7fe0d8 35%,#2a6a78 80%,#163844 100%);border:1px solid #0b0a0f;box-shadow:0 0 3px rgba(127,224,216,.5)}
+#qline.due span{color:#8fe6de}#qline.due i{animation:orbflash 1.1s ease-in-out infinite}
+@keyframes orbflash{0%,100%{box-shadow:0 0 2px rgba(127,224,216,.4)}50%{box-shadow:0 0 10px 4px #7fe0d8;filter:brightness(1.35)}}
 #petrow,.prow{background:rgba(17,17,21,.8);border:1px solid #45454c;border-radius:2px;margin-top:4px;padding:2px 5px 4px;font-size:10px}
 #petrow .row{line-height:12px}#petrow #petnm{color:#ddd}#petrow #pettg{color:#a19d93}

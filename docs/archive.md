@@ -1681,3 +1681,25 @@ HR1. **Horse love pass (eventually):** janky bowed legs, a stray lump on the bod
 - v0.519 Art 2: flames hide behind you when you stand in front (FL1), horses snort and toss their heads (HS1), stable master sells the horse (SB1); 3 helpers
 - v0.517 Sound: fish sound as they leap out, not only landing; spells quieter and evened; Bellringer's Toll takes on the Sound showcase (S17)
 - Art 1 Dec 14: P8 armed round 6: east sword in the near hand, lowered (draft)
+
+- v0.528 Art 1: the armed Warrior walks and stands in 8 directions (sword right hand, shield left), for you and teammates; draft of his main swing in 8 directions (P8)
+- **v0.527** **Walk behind it, it covers you, everywhere** (Code chat, HB3, owner OK'd Town 1): props, chests and ground critters sort with characters in all areas; posts never fade. The map opens on release (MAP1 step 0).
+- **v0.521** **Summoned bosses for everyone, spell bar in order, graveyard wading, draw-order pilot** (Code chat, EL1 + HB2b + GY1 + HB3 pilot): guests' summons go through the host; bars fill without gaps (save step 17); loose coffin lids walk-over, smith's barrels lower half; Town 1 props you can walk behind draw in front of you.
+- Sound Dec 14 22:05: Greyfang's howl, the boar's charge and Gnawbone's shriek in the game; wolf snarl a little lower (S17)
+- v0.537 Art 2: every Zone 1 frog climbs back out; lockbox by the graves opens once both corpses are down; spade handle; smaller croak (GD1, CR1)
+- Sound Dec 14 21:45: zombies quieter, all monster cries evened, spells a teeny bit lower; howl, charge and squeal takes on the Sound showcase (S17)
+- v0.534 Code: new top frames with portraits, effect timers and a quest line (UI1 pilot); ways out always on the map (MAP1)
+- Desk Dec 14: lane check; board cleaned again, push.sh stops archived board text from coming back; no game change
+- v0.533 Art 2: the gravedigger's corner (GD1) and the frog's rock (FROG1); waiting corpses can't be targeted before they rise; 1 helper
+- v0.531 Art 2: rare spawns lit the way they were, without the glowing shadow; rim removed (RS1)
+- v0.530 Art 2: closed edges in every outdoor area, following the geography pass; dark rock past the rat tunnel; rares glow without lighting the ground (ED1, RS1)
+- v0.529 Code: all Zone 1 water is wadeable (rat tunnel pool, chapel herb pond) (GY1b, owner)
+- v0.528 Art 1: the armed Warrior faces 8 directions, for you and teammates; main swing draft (P8)
+- v0.527 Code: whatever you walk behind covers you, in every area; posts never fade; the map opens on release (HB3, MAP1 step 0)
+- v0.526 Art 2: pilot of closed area edges in the Ruined Chapel (ED1), no glowing circle under rare spawns (RS1)
+- v0.525 Sound: the Bellringer's Toll has its cracked bell; spells and the wading splash a little softer (S17)
+- v0.522 Art 2: horses' head toss without the breath puff (owner); all 69 Zone 1 flames checked hidden behind you
+- v0.521 Code: summoned bosses show for everyone, spell bars fill in order, graveyard wading, loose coffin lids walk-over, draw-order pilot in Town 1 (EL1, HB2b, GY1, HB3 pilot)
+- v0.519 Art 2: flames hide behind you when you stand in front (FL1), horses snort and toss their heads (HS1), stable master sells the horse (SB1); 3 helpers
+- v0.517 Sound: fish sound as they leap out, not only landing; spells quieter and evened; Bellringer's Toll takes on the Sound showcase (S17)
+- Art 1 Dec 14: P8 armed round 6: east sword in the near hand, lowered (draft)

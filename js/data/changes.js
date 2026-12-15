@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'The wizard\'s orb now sits at the start of your quest line, under your frame. Tap it to open your quest, orbs and dust. It flashes when there\'s a quest to turn in or a new one to read. The orb button next to Log is gone.',
+    'Buffs and debuffs stay on one row so your quest line doesn\'t jump around; tap +N to see the rest.',
     'Paladin, Shadow Knight and Cleric now face all 8 directions when they walk, stand and swing, with the weapon always in the right hand. The Shadow Knight has his own heavy chop, and the Cleric swats with the mace from the side.',
     'Casting: if an enemy moves past you while you\'re casting at it, you turn with it instead of casting the spell backwards. Other players see it too.',
     'Portraits in the top frames are framed better for every class, monster and boss, and your own shows your face and armour without your weapon in the way.',
