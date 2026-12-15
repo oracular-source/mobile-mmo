@@ -21,7 +21,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 
 ## Last shipped (newest first; last 15, older lines in `docs/archive.md`)
 - v0.514 Art 2: Town 1's bank redrawn as a temple front (steps, four columns, gold coin pediment, bronze doors) (TB1, owner picked A of 3)
-- Desk Dec 14: trimmed status (44 → 7 KB) and Art 1's board section (24 → 2.5 KB); everything moved to docs/archive.md, nothing deleted
+- Desk Dec 14: trimmed status (44 → 7 KB) and the whole board (195 → 35 KB); everything moved to docs/archive.md, nothing deleted
 - Desk Dec 14: FROG1 card for Art 2; critters come and go out of sight (rule + CR1, pilot crows first); no game change
 - Sound: the creek rolls a little faster, same sound (S16d)
 - Desk Dec 14: rule: pilot first (one example, owner confirms), then fan out with helpers (CLAUDE.md, board); no game change
