@@ -1652,3 +1652,16 @@ HR1. **Horse love pass (eventually):** janky bowed legs, a stray lump on the bod
 - Art 1 Dec 14: P8 armed round 6: east sword in the near hand, lowered (draft)
 - v0.514 Art 2: Town 1's bank redrawn as a temple front (steps, four columns, gold coin pediment, bronze doors) (TB1, owner picked A of 3)
 - Desk Dec 14: trimmed status (44 → 7 KB) and the whole board (195 → 35 KB); everything moved to docs/archive.md, nothing deleted
+
+- **v0.469** **Fewer Marsh beetles** (Code chat, owner): 11 → 7.
+- **v0.466** **The demon's chant** (Sound chat, S13c, owner): a deep choir, then muttering into a low choir as Malrec's eye rises; moths quieter; the banker's coin flip without the catch.
+- **v0.462** **Marsh glade bigger + DEV mount poof** (Code chat, owner): bigger open glade and pond with fish/frogs/fireflies, 4 big beetles; the DEV mount plays the summon poof too.
+- **v0.460** **Orb hum tail + chant round 2** (Sound chat, S13b, owner): the orb hum fades out on a long curved tail; demon chant A+C mixes (shorter, quieter, timed to the eye) on the Sound showcase.
+- **v0.457** **Owner's play notes, part 1** (Code chat, PN1 1–3): Rogue Backstab works from the front at half the from-behind hit; Stab, Flurry, Hundred Fists and Crane Kick roll each hit on its own; Ironshell and the 5–6 beetles moved to the Marsh (north-west glade). New sim baseline.
+- v0.526 Art 2: pilot of closed area edges in the Ruined Chapel (ED1), no glowing circle under rare spawns (RS1)
+- v0.525 Sound: the Bellringer's Toll has its cracked bell; spells and the wading splash a little softer (S17)
+- v0.522 Art 2: horses' head toss without the breath puff (owner); all 69 Zone 1 flames checked hidden behind you
+- v0.521 Code: summoned bosses show for everyone, spell bars fill in order, graveyard wading, loose coffin lids walk-over, draw-order pilot in Town 1 (EL1, HB2b, GY1, HB3 pilot)
+- v0.519 Art 2: flames hide behind you when you stand in front (FL1), horses snort and toss their heads (HS1), stable master sells the horse (SB1); 3 helpers
+- v0.517 Sound: fish sound as they leap out, not only landing; spells quieter and evened; Bellringer's Toll takes on the Sound showcase (S17)
+- Art 1 Dec 14: P8 armed round 6: east sword in the near hand, lowered (draft)

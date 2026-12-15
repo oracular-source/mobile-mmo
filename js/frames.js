@@ -1,7 +1,7 @@
 // The two top frames (UI1, Grave-iron look, owner Dec 14): portraits, badge, cast bar, effect icons and the quest line.
 // js/render.js ui() fills the bars; everything here only draws, it changes no game rules.
 'use strict';
-const POR=15; // game pixels across a portrait, shown at 2x
+const POR=12; // game pixels across a portrait, shown at 3x
 // The standing picture a monster's portrait is cut from: its 8-direction side stand if it has one, else its own picture.
 function porImg(m){const D=DIR_IMG[m.def.img];return D&&D.v.e?D.v.e.stand:IMG[m.def.img]}
 function porBox(img,im){const P=PORTRAITS[img];if(P)return P;
@@ -9,8 +9,8 @@ function porBox(img,im){const P=PORTRAITS[img];if(P)return P;
 function porDraw(id,im,x,y){const c=$(id);if(c._im===im)return;c._im=im;const g=c.getContext('2d');g.clearRect(0,0,POR,POR);if(im)g.drawImage(im.c,-x,-y)}
 function setText(id,s){const e=$(id);if(e.textContent!==s)e.textContent=s}
 function myFrame(){const im=playerImg();
-  // Your head: the body is always 15 wide in the middle of its picture, whatever you hold; its top row is the hair.
-  porDraw('ppor',im,(im.w-POR)>>1,Math.max(0,im.h-18));
+  // Your head: the body is always in the middle of its picture, whatever you hold; row 1 is the top of the hair.
+  porDraw('ppor',im,(im.w-POR)>>1,Math.max(0,im.h-18)+1);
   setText('pcls',(settings.netName||'').trim()||C.name);
   const d=newLoot?'block':'none';if($('pbag').style.display!==d)$('pbag').style.display=d;
   const m=maxMP(player.lvl)?'':'none';if($('pmpp').style.display!==m){$('pmpp').style.display=m;$('pmp').parentNode.style.display=m}}
@@ -18,14 +18,23 @@ function myFrame(){const im=playerImg();
 const BADGES={star:['....k....','...kwk...','...kwk...','kkkwwwkkk','kwwwwwwwk','.kwwwwwk.','.kwwkwwk.','kwwk.kwwk','kkk...kkk'],
   skull:['..kkkkk..','.krrrrrk.','krrrrrrrk','krkkrkkrk','krkkrkkrk','krrrkrrrk','.krrrrrk.','.krkrkrk.','..kkkkk..']};
 const isBoss=d=>!!(d.boss||d.end||d.vanish);
+// The name without its "a" or "the"; a long one shrinks a little to fit instead of being cut off.
+function foeName(n){const e=$('tname');if(e._n===n&&e._w===e.clientWidth)return;e._n=n;e.textContent=n;e.style.fontSize='';
+  for(let f=13;e.scrollWidth>e.clientWidth&&f>10;){f-=0.5;e.style.fontSize=f+'px'}e._w=e.clientWidth}
+// What a monster is winding up: a spell, or the boar's charge.
+const castOf=m=>m.casting&&m.casting.dur?m.casting:m.wind>0?{name:'Charge',t:CHARGE.wind-m.wind,dur:CHARGE.wind}:null;
+// Only what can reach you from a distance gets a bar over the monster (owner, Dec 14): bolts, throws, Toll, Grasp, a charge.
+// A heal doesn't; it still fills the bar in the target frame. (A guest's copy has no heal flag, so its name is checked too.)
+const castFar=m=>{const c=castOf(m);return c&&!c.heal&&!(m.def.heal&&m.def.heal.name===c.name)?c:null};
 function foeFrame(t){const d=t.def,im=porImg(t);
   if(im){const b=porBox(d.img,im);porDraw('tpor',im,b[0],b[1])}
   const k=isBoss(d)?'skull':d.named||d.rare?'star':'',c=$('tbadge');
   if(c.dataset.k!==k){c.dataset.k=k;c.style.display=k?'block':'none';const g=c.getContext('2d');g.clearRect(0,0,9,9);
     if(k)BADGES[k].forEach((r,y)=>{for(let x=0;x<9;x++){if(r[x]==='.')continue;g.fillStyle=r[x]==='k'?'#0b0a0f':r[x]==='w'?'#f4f1e8':'#d8433e';g.fillRect(x,y,1,1)}})}
+  foeName(cap(d.name.replace(/^(an?|the) /i,'')));
   setText('tlv','Lv '+t.lv);$('tlv').style.color=con(t.lv);
   // Its cast, or a charge winding up, exactly as long as the health bar. The line is free otherwise, so traits sit there.
-  const cs=t.casting&&t.casting.dur?t.casting:t.wind>0?{name:'Charge',t:CHARGE.wind-t.wind,dur:CHARGE.wind}:null;
+  const cs=castOf(t);
   $('tcast').style.display=cs?'block':'none';
   if(cs){setText('tcname',cs.name);$('tcfill').style.width=Math.max(0,Math.min(100,100*cs.t/cs.dur))+'%'}
   setText('ttrait',cs?'':[d.undead?'Undead':'',d.armor>=0.5?'Armored':''].filter(Boolean).join(' · '))}
@@ -38,11 +47,12 @@ function fxTheirs(m,k){if(net.state!=='on'||!(m[k]>0))return false;
 function myDebuffs(){const fx=[],add=(k,icon,col,name,v)=>{if(v>0)fx.push({k:'d'+k,icon,col,name,t:v,deb:1})};
   add('stun','star','#ffe08a','Stunned',player.stunT);if(typeof player.held==='number')add('held','hand','#8fb0a8','Held',player.held);
   add('mire','drip','#7fa8b8','Slowed by the water',player.mireT);add('toll','hourglass','#c8b8a0','Slowed by the toll',player.tollT);return fx}
-// Effect icons: debuffs first, 16 px, up to two rows; past that a "+N" you tap to see them all (tap again to fold).
+// Effect icons: debuffs first, 18 px, up to two rows; past that a "+N" you tap to see them all (tap again to fold).
+let FX_ROWS=2; // rows of icons before the "+N"
 const fxTime=s=>s>=60?Math.ceil(s/60)+'m':Math.ceil(s)+'s';
 function fxRow(el,items){
   items.sort((a,b)=>(a.deb?a.oth?1:0:2)-(b.deb?b.oth?1:0:2)); // yours, then other players', then buffs
-  const per=Math.max(1,Math.floor((el.clientWidth+4)/20)),max=per*2;let more=0;
+  const per=Math.max(1,Math.floor((el.clientWidth+4)/22)),max=per*FX_ROWS;let more=0;
   if(items.length>max&&!el._all){more=items.length-max+1;items=items.slice(0,max-1)}
   const key=items.map(i=>[i.k,i.icon,i.col,i.stack||'',i.deb?1:0,i.oth?1:0].join('/')).join('|')+'+'+more;
   if(el.dataset.k!==key){el.dataset.k=key;
@@ -58,7 +68,7 @@ function questLine(){const q=questCur(),e=$('qline');let s='';
 // little space above the monster's name. Bosses, named and rares get a bigger one that stays at the edge of the screen when
 // they're off it, so a spell is never missed (it replaces the big purple bar mid-screen). td = text and bar size, in pixels.
 const CAST_NEAR=260; // game pixels
-function castOver(m,named,td){const d=m.def,big=isBoss(d)||d.named||d.rare,w=(big?100:66)*td,h=(big?14:10)*td,
+function castOver(m,c,named,td){const d=m.def,big=isBoss(d)||d.named||d.rare,w=(big?100:66)*td,h=(big?14:10)*td,
     top=(m.y-(m._nsh||IMG[d.img].h)-camY)*S,label=named&&!FILMING&&settings.mobNames!==false;
   let x=(m.x-camX)*S,y=(label?top-6*S-12*td:top-6*td)-h;
   if(big&&m.state==='chase'&&dist(m,player)<CAST_NEAR){ // only one that's fighting nearby; clear of the minimap and the spell buttons
@@ -66,9 +76,9 @@ function castOver(m,named,td){const d=m.def,big=isBoss(d)||d.named||d.rare,w=(bi
     const lo=(LAND||!a?camSafe.wantTop:a.bottom-v)*dpr+6*td,hi=(LAND||!b?camSafe.wantBot:b.top-v)*dpr-h-6*td;
     if(x<w/2||x>cv.width-w/2)y=Math.max(lo,Math.min(hi,y));else y=Math.max((camSafe.wantTop+4)*dpr,y);
     x=Math.max(w/2+6*td,Math.min(cv.width-w/2-6*td,x))}
-  x=Math.round(x-w/2);y=Math.round(y);const p=Math.max(0,Math.min(1,m.casting.t/m.casting.dur));
+  x=Math.round(x-w/2);y=Math.round(y);const p=Math.max(0,Math.min(1,c.t/c.dur));
   cx.fillStyle='#0b0a0f';cx.fillRect(x-2*td,y-2*td,w+4*td,h+4*td);cx.fillStyle='#45454c';cx.fillRect(x-td,y-td,w+2*td,h+2*td);
   cx.fillStyle='#09090c';cx.fillRect(x,y,w,h);cx.fillStyle='#c4621e';cx.fillRect(x,y,w*p,h);cx.fillStyle='#ee8a3a';cx.fillRect(x,y,w*p,Math.round(h/2));
   let fs=(big?10:8)*td;const f=()=>{cx.font='700 '+fs.toFixed(1)+'px system-ui,-apple-system,Roboto,sans-serif'};f();
-  const tw=cx.measureText(m.casting.name||'').width;if(tw>w-6*td){fs*=(w-6*td)/tw;f()} // a long name shrinks to fit
-  cx.lineWidth=2.5*td;cx.lineJoin='round';cx.strokeStyle='#000';cx.strokeText(m.casting.name||'',x+w/2,y+h/2+td*0.5);cx.fillStyle='#fff';cx.fillText(m.casting.name||'',x+w/2,y+h/2+td*0.5)}
+  const tw=cx.measureText(c.name||'').width;if(tw>w-6*td){fs*=(w-6*td)/tw;f()} // a long name shrinks to fit
+  cx.lineWidth=2.5*td;cx.lineJoin='round';cx.strokeStyle='#000';cx.strokeText(c.name||'',x+w/2,y+h/2+td*0.5);cx.fillStyle='#fff';cx.fillText(c.name||'',x+w/2,y+h/2+td*0.5)}

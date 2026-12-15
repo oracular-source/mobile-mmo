@@ -337,7 +337,7 @@ function bossThink(m,dt){
     return false}
   m.bolt=(m.bolt===undefined?BOLT.first:m.bolt)-dt;
   const bf=net.state==='on'?castFoe(m):player; // multiplayer: he throws at whoever he's fighting
-  if(m.bolt<=0&&dist(m,bf)<BOLT.range&&sightClear(m,bf)){m.casting={name:'Bone Throw',t:0,dur:BOLT.cast,bone:1};if(bf!==player)m.casting.foe=bf;floatText(m.x,m.y-34,'Bone Throw!','#e8e0c8');
+  if(m.bolt<=0&&dist(m,bf)<BOLT.range&&sightClear(m,bf)){m.casting={name:'Bone Throw',t:0,dur:BOLT.cast,bone:1};if(bf!==player)m.casting.foe=bf;
     log('The Skeleton King raises a bone to throw! Stun or fear him, or get out of range.','#c8a0ff');return true}
   if(!m.added&&m.hp<m.maxhp/2){m.added=true;log('The Skeleton King calls the dead to its side!','#ffb37a'); // ?kinghead=0: the old skeleton call, to compare
     [[-18,6],[18,6],[0,16],[-24,-6],[24,-6],[-12,18],[12,18],[0,-14]].slice(0,bossAdds(2)).forEach(o=>{const sp={type:'cskel',x:m.x+o[0],y:m.y+o[1],timer:0,mob:null,group:null,lv:[5,5],noRespawn:true};if(blocked(sp.x,sp.y)){sp.x=m.x;sp.y=m.y}const a=spawn(sp);a.state='chase';addAggro(a,m);burst(a.x,a.y-6,'#b48cff',8)})}
@@ -428,7 +428,7 @@ function boarCharge(m,v,d,dt,spd){
   if(m.rush){m.rushT=(m.rushT||0)+dt;if(spd<=0||m.rushT>1.5){m.rush=false;m.rushT=0;return false} // rooted, or a tree in the way: give up the rush
     moveToward(m,v.x,v.y,m.def.spd*CHARGE.spd,dt);if(dist(m,v)<=reachOf(m)){m.rush=false;m.rushT=0;m.atk=0;sfxMove('boar_ram',m);floatText(m.x,m.y-18,'CHARGE!','#ffb37a');burst(v.x,v.y-4,'#c8b89a',8)}return true}
   if(m.wind>0){m.wind-=dt;m.dir=v.x>m.x?1:-1;if(m.wind<=0)m.rush=true;return true}
-  if(m.chargeCd<=0&&d>=CHARGE.min&&d<=CHARGE.max&&spd>0){m.wind=CHARGE.wind;m.chargeCd=CHARGE.cd;floatText(m.x,m.y-18,'lowers its head','#ffd27a');if(net.state==='on')netTell(m,'charge');return true}
+  if(m.chargeCd<=0&&d>=CHARGE.min&&d<=CHARGE.max&&spd>0){m.wind=CHARGE.wind;m.chargeCd=CHARGE.cd;if(net.state==='on')netTell(m,'charge');return true}
   return false}
 
 /* ---------- Ruined Chapel (v0.62): cult camps that call for help, the chanter's song, casters, wisps, Ember Brand ---------- */
@@ -474,7 +474,7 @@ function mobCast(m,dt){const c=m.def.cast;
     mobSpellHit(m,c.boss?(8+2*m.lv):(m.def.dmg+m.def.dmgl*m.lv)*c.x,c.name,c.col);return false}
   m.bolt=(m.bolt===undefined?c.first:m.bolt)-dt;
   const cf=net.state==='on'?castFoe(m):player; // multiplayer: it casts at whoever it's fighting
-  if(m.bolt<=0&&dist(m,cf)<c.range&&(victim(m)===player||cf!==player)&&sightClear(m,cf)){m.casting={name:c.name,t:0,dur:c.dur};if(cf!==player)m.casting.foe=cf;floatText(m.x,m.y-26,c.name+'!',c.col);
+  if(m.bolt<=0&&dist(m,cf)<c.range&&(victim(m)===player||cf!==player)&&sightClear(m,cf)){m.casting={name:c.name,t:0,dur:c.dur};if(cf!==player)m.casting.foe=cf;
     if(c.boss)log(cap(m.def.name)+' begins casting '+c.name+'! Stun or fear it, or get out of range.',c.col);return true}
   return false}
 // A spell or burn on you from a mob: same softening as the King's bolt (Warrior passives, shields), plus the level gap.
@@ -558,7 +558,7 @@ function graspThink(m,dt){
   const fit=(x,y)=>{for(let k=0;k<4&&blocked(x,y);k++){x=(x+P.x)/2;y=(y+P.y)/2}return{x:x,y:y}};
   if(fx||fy)spots.push(fit(P.x+fx*ah,P.y+fy*ah));
   spots.push(fit(P.x+(fy?-fy:1)*side*GRASP.side,P.y+(fx||0)*side*GRASP.side*0.6));
-  m.casting={name:'Grasp of the Deep',t:0,dur:GRASP.dur,grasp:1,boss:1,spots:spots};if(net.state==='on')netZone({t:'gs',i:m.nid,s:spots.map(q=>[Math.round(q.x),Math.round(q.y)])}); // the ripples show on every phonefloatText(m.x,m.y-34,'Grasp of the Deep!','#9fd8c0');
+  m.casting={name:'Grasp of the Deep',t:0,dur:GRASP.dur,grasp:1,boss:1,spots:spots};if(net.state==='on')netZone({t:'gs',i:m.nid,s:spots.map(q=>[Math.round(q.x),Math.round(q.y)])}); // the ripples show on every phone
   log('The water ripples all round you! Find still water.','#9fd8c0');return true}
 // The hands rise on the spots: anyone still standing on one is slowed and hit. Each phone checks its own player (multiplayer).
 function graspLand(m,spots){let caught=false;
@@ -690,7 +690,7 @@ function tollThink(m,dt){
   if(m.casting)return false;
   if(m.finale){if(!finaleTurn('toll')||foeDist(m)>TOLL.slowR)return false}
   else{m.tollCd=(m.tollCd===undefined?TOLL.first:m.tollCd)-dt;if(m.tollCd>0||foeDist(m)>=TOLL.slowR*0.8)return false}
-  m.casting={name:'Toll',t:0,dur:TOLL.dur,toll:1,boss:1};floatText(m.x,m.y-34,'heaves the clapper','#ffd27a');
+  m.casting={name:'Toll',t:0,dur:TOLL.dur,toll:1,boss:1};
   log(cap(m.def.name)+' heaves the clapper overhead! Get back!','#ffd27a');return true}
 function tollRing(m){
   rings.push({x:m.x,y:m.y,t:0,life:TOLL.slowR/TOLL.spd+0.25,toll:m,hit:false}); // the one shockwave (tollWave checks it each tick)

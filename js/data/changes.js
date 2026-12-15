@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Top frames: a little bigger and easier to read, with portraits zoomed in on the face.',
+    'Monsters only show an orange bar over their head for attacks that can reach you from a distance: spells, throws and a boar\'s charge. Everything else they wind up shows in your target\'s frame.',
     'Every class: if you attack while running away, you now face the enemy you\'re hitting instead of swinging at the air.',
     'Monster spells fill an orange bar right over the caster\'s head, with the spell\'s name in it. Bosses get a bigger one that stays at the edge of the screen if they\'re out of view. It replaces the big purple bar in the middle of the screen.',
     'Frogs have red eyes, and their mouths open in time with the croak.',

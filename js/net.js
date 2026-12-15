@@ -642,7 +642,7 @@ function mirrorIn(d){if(net.role!=='guest'||d.f!=='h')return false;
   if(d.t==='sw'){const m=mirrors.get(d.i);if(!m||m.dead)return true;const v=d.g===net.myId?player:peers.get(d.g);m.wuEnd=0;m.atk=1;if(v&&(v===player||peerHere(v)))animSwing(m,v);m.near=0.3;return true}
   if(d.t==='wu'){const m=mirrors.get(d.i);if(!m||m.dead||!netGuestMirror())return true;m.atk=Math.max(0.01,Math.min(2,+d.a||0));m.aimX=+d.x||m.x;m.aimY=+d.y||m.y;m.wuEnd=time+m.atk+0.4;m.near=0.3;return true} // the wind-up starts: same countdown the host runs
   if(d.t==='cp'){const m=mirrors.get(d.i);if(!m||m.dead||!netGuestMirror())return true;const k=String(d.k||'');
-    if(k==='charge'){m.wind=CHARGE.wind;m.dir=player.x>m.x?1:-1;floatText(m.x,m.y-18,'lowers its head','#ffd27a')} // its head-down frame (anim.js), then the rush arrives as moves
+    if(k==='charge'){m.wind=CHARGE.wind;m.dir=player.x>m.x?1:-1} // its head-down frame (anim.js), then the rush arrives as moves
     else if(k==='malent')malrecEntGuest(m); // Brother Malrec rises (js/malrec_entrance.js)
     else if(k==='howl'){animHowl(m);log(cap(m.def.name)+' throws back his head and howls!','#ffb37a')}
     else{castPlay(m,k);const w=TELL_SAY[k];if(w)floatText(m.x,m.y-26,w[0],w[1],k==='squeal')}return true}

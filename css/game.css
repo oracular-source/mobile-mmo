@@ -4,7 +4,7 @@ html,body{margin:0;height:100%;background:#050507;color:#e8e2cf;font-family:ui-m
 #app{position:fixed;inset:0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
 #view{position:relative;flex:1;min-height:0;overflow:hidden}
 #c{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none}
-#hud{position:absolute;left:6px;right:6px;top:calc(6px + env(safe-area-inset-top));display:flex;gap:18px;pointer-events:none}
+#hud{position:absolute;left:4px;right:4px;top:calc(6px + env(safe-area-inset-top));display:flex;gap:8px;pointer-events:none}
 .bar{height:7px;background:#1a171f;border-radius:2px;margin-top:3px;overflow:hidden}
 .bar>i{display:block;height:100%;width:100%}
 .hp>i{background:#b3302f}.mp>i{background:#3b6fd1}.xp>i{background:#c9a227}
@@ -13,14 +13,14 @@ html,body{margin:0;height:100%;background:#050507;color:#e8e2cf;font-family:ui-m
 /* Chat box: 4 lines, newest at the bottom (v0.30.1). It only shows lines that matter; routine hits live in the Log panel.
    pointer-events:none so the chat area stays joystick space. Its old 96px height is still used to place Sit (ui.js). */
 #log{position:absolute;bottom:8px;max-height:72px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;font-size:10.5px;line-height:1.35;pointer-events:none;text-shadow:0 1px 0 #000,0 0 3px #000;width:44%}
-#topbtns{position:absolute;top:calc(74px + env(safe-area-inset-top));right:6px;display:flex;gap:6px}
+#topbtns{position:absolute;top:calc(82px + env(safe-area-inset-top));right:6px;display:flex;gap:6px}
 /* Log panel: plain EverQuest-style window under the top bars; the game keeps running while it's open. */
-#logpanel{position:absolute;left:6px;right:6px;top:calc(112px + env(safe-area-inset-top));height:38%;display:none;flex-direction:column;background:rgba(14,13,18,.94);border:1px solid #6b6f78;border-radius:4px;z-index:4}
+#logpanel{position:absolute;left:6px;right:6px;top:calc(120px + env(safe-area-inset-top));height:38%;display:none;flex-direction:column;background:rgba(14,13,18,.94);border:1px solid #6b6f78;border-radius:4px;z-index:4}
 #logtabs{display:flex;gap:4px;padding:4px;border-bottom:1px solid #3a3343}
 #logtabs button{height:30px;padding:0 12px;font-size:11px;border-radius:3px}
 #logtabs #logclose{margin-left:auto;width:36px;padding:0}
 #loglist{flex:1;overflow-y:auto;padding:4px 7px;font-size:11px;line-height:1.4;touch-action:pan-y;overscroll-behavior:contain}
-#toggles{position:absolute;left:6px;top:calc(92px + env(safe-area-inset-top));display:flex;gap:6px}
+#toggles{position:absolute;left:6px;top:calc(102px + env(safe-area-inset-top));display:flex;gap:6px}
 /* Boss health bar: wide, across the top, only while a boss is fighting you */
 #castbar{position:absolute;left:50%;transform:translateX(-50%);top:calc(132px + env(safe-area-inset-top));width:160px;display:none;pointer-events:none}
 #castbar .bar{height:9px;border:1px solid #3a3343}
@@ -121,7 +121,7 @@ button.active{border-color:#c9a227;color:#ffd27a}
 .simtab{border-collapse:collapse;width:100%}
 .simtab th,.simtab td{padding:2px 4px;border-bottom:1px solid #333;text-align:left;white-space:nowrap}
 .playing{box-shadow:0 0 0 2px #ffd27a,0 0 8px #ffd27a}
-#mm{position:absolute;right:6px;top:calc(112px + env(safe-area-inset-top));width:86px;height:86px;border:1px solid #3a3343;border-radius:6px;background:#07060a;opacity:.92;z-index:3;display:none;touch-action:none;image-rendering:pixelated}
+#mm{position:absolute;right:6px;top:calc(120px + env(safe-area-inset-top));width:86px;height:86px;border:1px solid #3a3343;border-radius:6px;background:#07060a;opacity:.92;z-index:3;display:none;touch-action:none;image-rendering:pixelated}
 #maplegend{font-size:12px;margin-top:8px;line-height:1.7}.mpin{display:inline-block;width:9px;height:9px;border:1px solid #000;margin-right:7px;vertical-align:-1px}
 
 /* ---------- v0.27.1 look pass: dark stone panels, gold trim, bevelled buttons (RuneScape-ish: simple, framed, readable) ---------- */
@@ -312,7 +312,7 @@ img.ic.sp{border:none;border-radius:0;background:none;image-rendering:pixelated;
 /* Landscape (v0.75, UI breakdown 22, owner picked A1 with centred frames): phone on its side. Spell grid, Sit and pet
    buttons keep their portrait layout (ui.js drops the grid's lift); the frames sit centred over your character,
    Pick next / Auto in the top-left corner, Log / Menu stacked beside the minimap in the top-right corner. */
-body.land #hud{left:50%;right:auto;transform:translateX(-50%);width:378px}
+body.land #hud{left:50%;right:auto;transform:translateX(-50%);width:382px}
 body.land #toggles{top:calc(6px + env(safe-area-inset-top))}
 body.land #topbtns{top:calc(6px + env(safe-area-inset-top));right:98px;flex-direction:column}
 body.land #mm{top:calc(6px + env(safe-area-inset-top));right:6px}
@@ -422,41 +422,41 @@ ul.keys{list-style:none;padding:0;margin:4px 0 6px;font-size:12px}ul.keys li{mar
 .dslot .ilv,.bc8 .ilv{position:absolute;top:0;left:2px;font-style:normal;font-size:8px;color:#9aa3ad}
 
 /* ---------- Top frames, Grave-iron look (UI1, v0.532; owner's spec Dec 14) ----------
-   Blackened iron, charcoal, bone rivets, plain sans text. Both frames share one layout: 180 x 44, portrait left, level at the
-   right end of the name line, percents beside the bars. They shrink evenly on phones narrower than 390. */
-.hcol{flex:1 1 0;min-width:0;max-width:180px;font-family:system-ui,-apple-system,Roboto,'Segoe UI',sans-serif}
+   Blackened iron, charcoal, bone rivets, plain sans text. Both frames share one layout: 187 x 50, portrait left, level at the
+   right end of the name line, percents beside the bars. They shrink evenly on narrower phones. Size B since v0.545 (owner, Dec 14). */
+.hcol{flex:1 1 0;min-width:0;max-width:187px;font-family:system-ui,-apple-system,Roboto,'Segoe UI',sans-serif}
 #tcol{margin-left:auto}
-.frame{position:relative;height:44px;background:rgba(17,17,21,.92);border:2px solid #45454c;border-radius:3px;box-shadow:inset 0 0 0 1px #24242a,0 2px 6px rgba(0,0,0,.6);pointer-events:auto}
+.frame{position:relative;height:50px;background:rgba(17,17,21,.92);border:2px solid #45454c;border-radius:3px;box-shadow:inset 0 0 0 1px #24242a,0 2px 6px rgba(0,0,0,.6);pointer-events:auto}
 #pframe{cursor:pointer}#tframe{pointer-events:none}
 .frame::before,.frame::after{content:'';position:absolute;top:-2px;width:3px;height:3px;background:#a8a296}.frame::before{left:-2px}.frame::after{right:-2px}
-.frame .por{position:absolute;left:4px;top:4px;width:32px;height:32px;background:#16161b;border:1px solid #3e3e45;image-rendering:pixelated}
-.frame .fname{position:absolute;left:42px;right:5px;top:3px;display:flex;align-items:baseline;gap:5px;font-size:12px;line-height:15px;color:#e8e4da;white-space:nowrap;text-shadow:0 1px 1px #000,0 0 2px #000}
+.frame .por{position:absolute;left:3px;top:4px;width:38px;height:38px;background:#16161b;border:1px solid #3e3e45;image-rendering:pixelated}
+.frame .fname{position:absolute;left:47px;right:4px;top:1px;display:flex;align-items:baseline;gap:4px;font-size:13px;line-height:17px;color:#e8e4da;white-space:nowrap;text-shadow:0 1px 1px #000,0 0 2px #000}
 .frame .fname span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.frame .fname span:last-child{flex:none;font-size:10px;color:#a19d93}
-.frame .bar{position:absolute;left:42px;right:34px;margin:0;background:#09090c;border:1px solid #2e2e35;border-radius:0;box-shadow:none}
+.frame .fname span:last-child{flex:none;font-size:11px;color:#a19d93}
+.frame .bar{position:absolute;left:47px;right:37px;margin:0;background:#09090c;border:1px solid #2e2e35;border-radius:0;box-shadow:none}
 .frame .bar>i{box-shadow:none}
-.frame .bar.hp{top:20px;height:7px}.frame .bar.hp>i{background:linear-gradient(#d24a40,#a82c26)}
-.frame .bar.mp{top:29px;height:4px}.frame .bar.mp>i{background:linear-gradient(#4f86e0,#2f5cb4)}
-.frame .bar.xp{top:35px;height:2px;border:0}.frame .bar.xp>i{background:#c9a640}
-.frame .pc{position:absolute;right:4px;top:19px;width:28px;text-align:right;font-size:9px;line-height:9px;font-weight:600;color:#f0e6dc;text-shadow:0 1px 1px #000;font-variant-numeric:tabular-nums}
-.frame .pc.m{top:28px;color:#c6d8f6}.frame .pc.low{color:#ff6b5b}
-#tcast{display:none;position:absolute;left:42px;right:34px;top:28px;height:11px;background:#09090c;border:1px solid #2e2e35;overflow:hidden}
+.frame .bar.hp{top:19px;height:8px}.frame .bar.hp>i{background:linear-gradient(#d24a40,#a82c26)}
+.frame .bar.mp{top:31px;height:5px}.frame .bar.mp>i{background:linear-gradient(#4f86e0,#2f5cb4)}
+.frame .bar.xp{top:39px;height:2px;border:0}.frame .bar.xp>i{background:#c9a640}
+.frame .pc{position:absolute;right:3px;top:18px;width:33px;text-align:right;font-size:10px;line-height:10px;font-weight:600;color:#f0e6dc;text-shadow:0 1px 1px #000;font-variant-numeric:tabular-nums}
+.frame .pc.m{top:28.5px;color:#c6d8f6}.frame .pc.low{color:#ff6b5b}
+#tcast{display:none;position:absolute;left:47px;right:37px;top:29px;height:14px;background:#09090c;border:1px solid #2e2e35;overflow:hidden}
 #tcast>i{display:block;height:100%;background:linear-gradient(#ee8a3a,#c4621e);transition:width .1s linear}
-#tcast>span{position:absolute;inset:0;text-align:center;font-size:9px;line-height:9px;font-weight:700;color:#fff;text-shadow:0 1px 1px #000,0 0 2px #000;white-space:nowrap}
-#ttrait{position:absolute;left:42px;top:28px;font-size:9px;line-height:11px;color:#a19d93}
+#tcast>span{position:absolute;inset:0;text-align:center;font-size:10px;line-height:12px;font-weight:700;color:#fff;text-shadow:0 1px 1px #000,0 0 2px #000;white-space:nowrap}
+#ttrait{position:absolute;left:47px;top:30px;font-size:10px;line-height:11px;color:#a19d93}
 #tbadge{display:none;position:absolute;left:1px;top:1px;width:13.5px;height:13.5px;image-rendering:pixelated}
 /* New loot: a small bag on your portrait until you open your bags. */
-#pbag{display:none;position:absolute;left:25px;top:25px;width:11px;height:11px;background:#b08a52;border:1px solid #0b0a0f;border-radius:3px 3px 5px 5px;box-shadow:inset 0 2px 0 #6e5230}
+#pbag{display:none;position:absolute;left:30px;top:31px;width:11px;height:11px;background:#b08a52;border:1px solid #0b0a0f;border-radius:3px 3px 5px 5px;box-shadow:inset 0 2px 0 #6e5230}
 /* Effects under each frame: one row is always kept free so nothing below jumps when the first one lands. */
-#buffbar,#tfx{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0 1px;min-height:16px;align-content:flex-start;pointer-events:none}
-.fx{position:relative;width:16px;height:16px;line-height:0;background:#111114;border:1px solid #6a6a72;pointer-events:auto}
-.fx img.ic.sp,.fx span.ic{display:block;margin:0}.fx span.ic{width:14px;height:14px}
+#buffbar,#tfx{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0 1px;min-height:18px;align-content:flex-start;pointer-events:none}
+.fx{position:relative;width:18px;height:18px;line-height:0;background:#111114;border:1px solid #6a6a72;pointer-events:auto}
+.fx img.ic.sp,.fx span.ic{display:block;margin:0;width:16px!important;height:16px!important}
 .fx.deb{border-color:#d0463a;box-shadow:0 0 0 1px #3a0d0a}.fx.oth{opacity:.55}
-.fx .n{position:absolute;right:-1px;bottom:-2px;font-size:8px;line-height:8px;font-weight:700;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 2px #000;pointer-events:none}
+.fx .n{position:absolute;right:-1px;bottom:-2px;font-size:9px;line-height:9px;font-weight:700;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 2px #000;pointer-events:none}
 .fx em{position:absolute;left:0;top:0;font-size:7px;line-height:7px;font-weight:700;font-style:normal;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000;pointer-events:none}
 .fx.low .n{animation:fxblink .5s steps(1) infinite}@keyframes fxblink{50%{color:#ff6b5b}}
-.fxmore{font-size:9px;line-height:14px;text-align:center;color:#e8e4da}
-#qline{display:none;align-items:center;gap:6px;margin:5px 0 0 3px;height:16px;font-size:12px;line-height:16px;color:#e8e4da;white-space:nowrap;text-shadow:0 1px 2px #000,0 0 3px #000,0 0 2px #000}
+.fxmore{font-size:10px;line-height:16px;text-align:center;color:#e8e4da}
+#qline{display:none;align-items:center;gap:6px;margin:5px 0 0 3px;height:17px;font-size:13px;line-height:16px;color:#e8e4da;white-space:nowrap;text-shadow:0 1px 2px #000,0 0 3px #000,0 0 2px #000}
 #qline i{flex:none;width:9px;height:9px;background:no-repeat center/9px 9px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23e8e4da' d='M2 0h5v1h1v1h1v4H8v1H7v2H6V8H5v1H4V8H3v1H2V7H1V6H0V2h1V1h1z'/%3E%3Cpath fill='%23000' d='M2 3h2v2H2zM5 3h2v2H5zM4 5h1v1H4z'/%3E%3C/svg%3E")}
 #petrow,.prow{background:rgba(17,17,21,.8);border:1px solid #45454c;border-radius:2px;margin-top:4px;padding:2px 5px 4px;font-size:10px}
 #petrow .row{line-height:12px}#petrow #petnm{color:#ddd}#petrow #pettg{color:#a19d93}
