@@ -5,6 +5,7 @@
 const CHANGES=[
   {date:'Dec 15',items:[
     'Loot sounds (blue and pink drops, orbs, keys, orb dust) are softer, so they no longer jump out over everything else.',
+    'The Wizard now faces all 8 directions when he walks and stands. When he casts he points his staff (or his open hand) right at the enemy, keeps turning if it moves, and the spell leaves from the tip. The other robe classes are next.',
     'Zooming is smooth now: pinch or use the mouse wheel and the world glides with you. You can go a step closer and a step further out than before, and Settings has a zoom slider with Far, Normal and Close.',
     'Your soul shows on the minimap and the map after you die, so you can find your way back to it.',
     'New choice under Menu, Settings, More settings: pick up everything, leave junk, or leave junk and white gear. Anything better, and anything you have starred, is always picked up.',
