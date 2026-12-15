@@ -5,7 +5,7 @@
   {
    "file": "v0.472-p8r4-warrior-ingame.gif",
    "title": "Warrior in the game: facing the way he walks",
-   "version": "v0.474",
+   "version": "v0.478",
    "date": "2026-12-14",
    "tag": "Character: 8-direction pilot",
    "lane": "animation",
@@ -18,7 +18,7 @@
   {
    "file": "v0.472-p8r4-warrior-bare-modelsheet.png",
    "title": "Warrior body in 8 views (no shield, as shipped)",
-   "version": "v0.474",
+   "version": "v0.478",
    "date": "2026-12-14",
    "tag": "Character: 8-direction pilot",
    "lane": "animation",
