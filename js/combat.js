@@ -163,7 +163,7 @@ function levelUps(){
     const fd=forkDue()&&forkDue().lvl===player.lvl;
     const sub=(learned.length?'New: '+learned.map(a=>a.name).join(', '):'')+(fd?(learned.length?' · ':'')+'Skill choice: open Menu':'');
     banner('Level '+player.lvl,sub);
-    if(fd)log('A new skill choice is waiting: open Menu → Skills.','#ffd27a');
+    if(fd)log('A new skill choice is waiting: open the Menu.','#ffd27a');
   }
 }
 function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the Prior, the Bellringer)

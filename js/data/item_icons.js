@@ -1,7 +1,7 @@
 // DATA ONLY (written by tools/item_icons/export.py, do not edit by hand). Item pictures for the bag and gear squares
 // (IC1, owner approved Dec 13): one 16x16 picture per item, drawn from how it looks on the character. ITEM_ICONS[item] =
 // [16 rows joined by '|', {letter: colour} for this item]; letters it doesn't list come from ITEM_ICON_PAL; '.' is clear.
-// Rarity is shown by the square's border, not in the picture. Not drawn yet: the UI pass build wires them in.
+// Rarity is shown by the square's border, not in the picture. Drawn by itemPic (js/ui.js).
 'use strict';
 const ITEM_ICON_PAL={"k":"#0b0a0f","W":"#eceaf2","I":"#a8a6b4","i":"#6e6a7a","j":"#44404e","Y":"#b08858","y":"#7a5a3a","u":"#4a3424","L":"#b07a50","l":"#7a5034","d":"#4a301f","C":"#ddd5c2","c":"#a39c8a","x":"#6a6458","G":"#f0d070","g":"#c9a227","o":"#7a5a1a","B":"#e8e0cf","b":"#b9b0a0","n":"#857c6e","R":"#d0383a","r":"#8a1e26","q":"#4e0e14","M":"#8aae52","m":"#557040","v":"#2e4226","T":"#b8f4f0","t":"#5ac8c0","z":"#24606a","P":"#b08aff","p":"#6a4ab0","h":"#2e2050","E":"#ffd070","e":"#ff8a3a","a":"#a8321a","F":"#b4b6bc","f":"#7a7c84","w":"#4a4c54","S":"#e0a0a0","s":"#a86a66","D":"#2a2630","A":"#5a5466"};
 const ITEM_ICONS={

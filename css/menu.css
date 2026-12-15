@@ -1,0 +1,93 @@
+/* The Menu and its pages (UI2, owner Dec 13), Grave-iron look: the same blackened iron, charcoal as the top
+   frames (end of game.css). Plain sans text, no bold, no caps. Gold only for something lit or waiting. Loads after game.css. */
+#menuUI,#spellUI{--iron:#45454c;--iron2:#33333a;--well:#0c0c0f;--bone:#a8a296;--ink:#e8e4da;--dim:#a19d93}
+/* A sheet from the bottom, a little under half the screen, so you still see yourself above it; the page scrolls inside it. */
+#menuUI{align-items:flex-end;background:rgba(5,5,7,.12);padding-left:6px;padding-right:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+#menuUI .card,#spellUI .card{position:relative;font-family:system-ui,-apple-system,Roboto,'Segoe UI',sans-serif;font-size:14px;line-height:1.4;color:var(--ink);background:rgba(17,17,21,.96);border:2px solid var(--iron);border-radius:3px;box-shadow:inset 0 0 0 1px #0b0b0e,inset 0 0 0 2px #2b292b,0 4px 18px rgba(0,0,0,.6)}
+#menuUI .card{display:flex;flex-direction:column;max-width:440px;max-height:min(100%,47vh);padding:6px 4px 6px 12px;overflow:visible}
+body.land #menuUI .card{max-width:640px;max-height:100%}
+@media(min-height:600px){body.land #menuUI .card{max-height:calc(44vh / var(--uiz,1))}} /* a computer: room to keep yourself in view */
+#menuUI .card.hurt,#spellUI .card.hurt{border-color:#e24b4a;box-shadow:0 0 0 2px #e24b4a}
+#menuUI .mhead,#spellUI .mhead{flex:none;gap:8px;min-height:46px;border-bottom:1px solid var(--iron2);margin-bottom:8px;padding-bottom:4px}
+#menuUI .mhead{margin-right:8px}
+#menuUI h1,#spellUI h1{flex:1;padding:0;margin:0;font-size:17px;font-weight:400;letter-spacing:0;color:var(--ink);text-shadow:none}
+#menuUI h2,#spellUI h2,#menuUI h3{font-size:13px;font-weight:400;letter-spacing:0;color:var(--dim);text-shadow:none;margin:14px 0 6px}
+#menuUI #setbox>.sgrp:not(#moreset~.sgrp){margin:6px 0 4px}
+#menuUI b,#spellUI b,#spellUI th{font-weight:400;color:#fff}
+#menuUI .hint,#spellUI .hint{color:var(--dim);font-size:12.5px}
+#menuUI .mbody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:0 8px 4px 0;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#45454c transparent}
+/* Buttons: an iron edge around a dark plate. The picked one is bone-edged, not gold. */
+#menuUI button,#spellUI button,:is(.mhead,.chead) .mback{font-family:inherit;font-weight:400;color:var(--ink,#e8e4da);background:#1b1b20;border:1px solid var(--iron,#45454c);border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);text-shadow:none}
+#menuUI button:active,#spellUI button:active,:is(.mhead,.chead) .mback:active{background:#2a2a31}
+#menuUI button.active{background:#303037;border-color:var(--bone);color:#fff}
+#menuUI .seg button:not(.active),#menuUI .tabs button:not(.active){color:var(--dim)}
+#menuUI button:disabled{opacity:.45}
+body.mouse #menuUI button:not(:disabled):hover{border-color:var(--bone)}
+#menuUI .mx,#spellUI .mx,:is(.mhead,.chead) .mback{flex:none;width:44px;height:44px;margin:0;font-size:16px}
+/* Back arrow: also sits in the bags, map and quest windows while you came from the Menu. */
+:is(.mhead,.chead) .mback::before{content:'';display:block;width:9px;height:9px;margin:auto;border:solid currentColor;border-width:0 0 2px 2px;transform:translateX(2px) rotate(45deg)}
+:is(.mhead,.chead) .mback.out{margin:0 8px 4px 0}:is(.mhead,.chead) .mback.out+h1{margin-right:auto}
+/* Home: four big buttons, Group as a slim row. Sideways they stand in one row. */
+.mtiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body.land #paneHome .mtiles{grid-template-columns:repeat(4,1fr)}
+#menuUI .mtile{display:flex;align-items:center;gap:10px;min-height:76px;padding:8px 10px;font-size:15px;line-height:1.25;text-align:left}
+#menuUI .mtile .ic{flex:none;margin:0}
+#menuUI .mtile small{display:block;margin-top:2px;font-size:12px;color:var(--dim)}
+body.land #paneHome .mtile{flex-direction:column;justify-content:center;gap:6px;min-height:92px;text-align:center}
+#menuUI .mslim{display:flex;align-items:center;justify-content:space-between;width:100%;height:44px;margin-top:8px;padding:0 12px;font-size:15px}
+#menuUI .mslim small{font-size:12.5px;color:var(--dim)}
+#menuUI button.due{color:#ffd27a;animation:skpulse 1.2s ease-in-out infinite}
+/* Spells: the list scrolls on one side, a small copy of your bar stays on the side it has on screen. */
+#menuUI .tabs button{height:40px;font-size:14px}
+#menuUI[data-page=spells] .mbody{display:flex;flex-direction:column;overflow:hidden}
+#paneSpells{flex:1;min-height:0;display:flex;flex-direction:column}
+#sptabs{flex:none}
+body.land #sptabs{position:absolute;left:150px;right:70px;top:8px} /* sideways: up in the header, so the whole bar fits */
+@media(max-height:599px){body.land #menuUI #slots:not(.pad){grid-auto-rows:40px;gap:4px}body.land #menuUI #sphint{margin-bottom:4px}}
+#paneSpells.picking #sphint{color:#ffd27a}
+.sprow{flex:1;min-height:0;display:flex;gap:10px}.lefty .sprow{flex-direction:row-reverse}
+#book{display:flex;flex-direction:column;gap:4px}
+#menuUI .splist{flex:1;min-width:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#45454c transparent}
+#menuUI #book .chip{flex:none;min-height:46px;box-sizing:border-box;gap:8px;padding:4px 8px;background:#17171b;border:1px solid var(--iron2);border-radius:2px;font-size:14px;line-height:1.25;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+#menuUI #book .chip>span{flex:1;min-width:0}
+#menuUI #book .chip small{font-size:11.5px;color:var(--dim)}
+#menuUI #book .chip.sel,#menuUI #slots .chip.sel{background:#2c2820;border-color:#ffd27a}
+#menuUI #book .chip.sel small{display:none}
+#menuUI .cinfo{flex:none;height:36px;padding:0 8px;font-size:12.5px}
+#menuUI #slots{flex:none;align-self:flex-start;display:grid;grid-template-columns:50px 50px;grid-auto-rows:42px;gap:5px}
+#menuUI #slots.pad{display:block;position:relative;width:140px;height:194px}#menuUI #slots.pad.wide{width:194px;height:140px}
+#menuUI #slots .slot{position:relative;min-height:0;padding:0;box-sizing:border-box;background:var(--well);border:1px solid var(--iron);border-radius:2px;cursor:pointer}
+#menuUI #slots.pad .slot{position:absolute}
+#menuUI .picking .slot{border-color:#8a7a4a}
+#menuUI #slots .slot.over{border-color:#ffd27a;background:#2c2820}
+#menuUI #slots .chip,#ghost .chip{position:relative;width:100%;height:100%;box-sizing:border-box;flex-direction:column;justify-content:center;gap:1px;padding:0;background:none;border:1px solid transparent;border-radius:2px;font:10px/1.1 system-ui,-apple-system,Roboto,sans-serif;color:#e8e4da;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;white-space:nowrap}
+#ghost .chip{width:50px;height:42px;background:#1b1b20;border-color:#ffd27a}
+body:not(.mouse) #menuUI .hk{display:none} /* keys only with a mouse */
+#menuUI #barr{width:100%;height:40px;margin-top:6px;font-size:12px;color:var(--dim)}
+/* Skill choices */
+#menuUI .fork{padding:9px;font-size:12.5px;background:#17171b;border-color:var(--iron2);color:var(--dim)}
+#menuUI .fork b{font-size:14px;color:var(--ink)}
+#menuUI .fork.on{background:#303037;border-color:var(--bone);color:var(--ink)}
+#menuUI .fork.on b{color:#fff}
+#menuUI .forknew{font-size:14px}
+#menuUI .finfo{font-size:12.5px;color:var(--dim)}
+/* Settings: short choices beside their label, long ones under it */
+#menuUI .srow{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+#menuUI .srow.stack{display:block;margin-bottom:10px}
+#menuUI .slbl{flex:1;margin:0;font-size:14px;color:var(--ink)}
+#menuUI .srow.stack .slbl{margin-bottom:4px}
+#menuUI .srow .seg{flex:none;width:172px;margin:0}#menuUI .srow.stack .seg{width:auto}
+#menuUI .seg button{height:40px;font-size:13.5px}
+#menuUI input.vol{accent-color:#a8a296}
+#menuUI .go{height:44px;margin:0;font-size:14px}
+#menuUI .two{display:flex;gap:8px}
+#menuUI #moreset{margin-top:6px;text-align:left;padding:0 12px}#moreset i{display:inline-block;width:18px;font-style:normal;color:#a19d93}
+#menuUI .skrow{height:34px;font-size:13px;background:#17171b;border-color:var(--iron2)}
+#menuUI .skrow b{color:var(--ink)}#menuUI .skrow.wait{border-color:#ffd27a;background:#2c2820}#menuUI .skrow.wait b{color:#ffd27a}
+#menuUI #skreset,#menuUI #pkreset{margin:4px 0 6px!important}
+#menuUI .keys b{display:inline;color:var(--ink)}
+#menuUI #paneHelp ul{margin-top:0}#menuUI #paneHelp li{margin-bottom:7px;color:#cfcac0}
+/* Group: its own styles live in game.css; here only the iron look (no blue) */
+#menuUI #groupbox .go{margin-top:8px}
+#menuUI #groupbox input{background:var(--well);border-color:var(--iron);border-radius:2px}
+#menuUI #groupbox .netcode,#menuUI #groupbox .netadv summary{color:var(--ink)}

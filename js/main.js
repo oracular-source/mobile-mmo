@@ -71,7 +71,6 @@ function startGame(){$('intro').classList.remove('show');running=true;if(started
   if(ua||/[?&](level=|film\b)/.test(q)||!resumeSpot())enterZone(ZONE_OF[(q.match(/[?&]area=(\w+)/)||[])[1]]||'town'); // URL flags win; no saved spot: Town 1 by the hearth (v0.168)
   spotZ=zoneId;spotT=0;saveSpot()} // a waiting skill choice shows as a pulsing Menu (pauseWatch), never a window
 (function(){
-  $('ctitle').textContent=C.name+' · Lv '+player.lvl;
   renderPick();
   // What's new (owner, Dec 13): the newest 4 days of js/data/changes.js; the full list is changelog.html
   if(typeof CHANGES!=='undefined'){const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));

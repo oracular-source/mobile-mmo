@@ -4,6 +4,12 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Spell buttons are bigger and cleaner: larger pictures, readable names and a big countdown while a spell recharges. Back, Next, Sit and the pet buttons match.',
+    'The Menu opens on four big buttons: Spells, Bags & Gear, Map & Quests and Settings, with Group underneath.',
+    'Settings shows the few things you change often first. Everything else is under More settings, including a new choice to show two rows of buffs and debuffs.',
+    'Putting spells on your bar is easier: Menu, Spells, tap a spell, then tap a slot.',
+    'Bags show a picture of every item. A green arrow means it beats what you wear, red means it is worse, and tapping an item shows only the stats that change.',
+    'Your bags and gear open in the bottom half of the screen, so you can still see your character.',
     'The minimap is bigger. Under it are two buttons: a sword and the Menu (three lines). Tap the sword for Pick next, Auto and the chat log; a small gold light on it means one of them is on.',
     'Chat log: it holds still while you scroll up to read, with a button that jumps back down to new messages. It no longer covers your spells.',
     'The chat in the corner is plainer and easier to read, and shows up to five lines.',

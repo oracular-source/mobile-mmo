@@ -10,7 +10,15 @@ const SLOT_LABELS={pad:['Tap center','Flick up','Flick up-right','Flick down-rig
 const SIT_BASE=8+96+16;
 const GRID_LIFT=1.6; // v0.41 (owner): spells up a bit more off the bottom edge (was 1)
 const TGT_GAP=16; // v0.41 (owner): clear space between Back/Next and the spells so you don't hit a spell by mistake
-const GRID_PX={S:[44,36,5,9],M:[50,41,5,10],L:[58,48,6,11]};
+const TGT_GAP_LAND=10; // sideways there's less height to spare
+// UI1 (Dec 14): bigger again for the Grave-iron look, so the picture, the name and a big countdown all fit; every button on
+// Medium is at least 44 x 44 (a thumb's width), Small may go under on purpose.
+const GRID_PX={S:[48,42,5,10],M:[54,50,6,11],L:[62,56,6,12]};
+const THUMB=44; // Sit, the pet buttons and Back / Next never get smaller than this
+// Sideways on a phone the 4 rows are squeezed so Back / Next end below the minimap: room for 122 px above them if they stay
+// 44 px tall, and 40 px rows only on a very short screen (a browser bar showing).
+function gridRowH(H,G,MB){if(!LAND||innerHeight>=600)return H;
+  return Math.min(H,Math.max(innerHeight<360?40:THUMB,Math.floor((innerHeight-122-MB-THUMB-TGT_GAP_LAND)/4)-G))}
 const PAD_PX={S:136,M:160,L:188}, FLICK_PX={short:22,normal:32,long:46};
 let gest=null, arranging=false, arrSel=null, arrDrag=null;
 const ctrl=$('controls'),ghost=$('ghost');
@@ -36,8 +44,9 @@ function iconHTML(a,px){
 }
 function slotHTML(i,showMana,px){
   const a=ABI[loadout[i]];
-  if(!a)return '<span style="color:#5a5363">empty</span>';
-  return iconHTML(a,px||18)+'<span>'+a.short+'</span>'+(showMana&&a.mana?'<small class="nm">'+manaCost(a)+'</small>':'')+(showMana?'<small class="hk">'+slotKeyLabel(i)+'</small>':'')+'<span class="cd"></span><span class="cdt"></span>';
+  if(!a)return '<span class="nil">empty</span>';
+  // The cooldown parts come first so the stylesheet can dim the picture and name while a number is showing (they're drawn on top anyway).
+  return '<span class="cd"></span><span class="cdt"></span>'+iconHTML(a,px||18)+'<span class="sn">'+a.short+'</span>'+(showMana&&a.mana?'<small class="nm">'+manaCost(a)+'</small>':'')+(showMana?'<small class="hk">'+slotKeyLabel(i)+'</small>':'');
 }
 let ctrlEls=[];
 function buildControls(){
@@ -51,26 +60,27 @@ function buildControls(){
     // The thumb rests a little high on the grid, so the first spells go on top. Arrange still moves anything anywhere.
     // Above it: Back and Next target, which cycle through nearby enemies in opposite directions.
     // v0.33.2 (owner): the grid sits one button higher off the bottom edge (GRID_LIFT buttons; owner may try 1.5).
-    const [W,H,G,FS]=GRID_PX[settings.gridSize]||GRID_PX.M,M=10,MB=LAND?(innerHeight>=600?84:M):SIT_BASE; // owner (Nov 29): the grid's bottom row lines up with the bottom of Sit on the other side (was M+GRID_LIFT rows); sideways on a short phone screen it stays at the edge (no room), on a PC it lines up with Sit's 84 too // sideways (v0.75): no lift, the screen is too short // M = side margin, MB = bottom margin
+    const [W,H0,G,FS]=GRID_PX[settings.gridSize]||GRID_PX.M,M=10,MB=LAND?(innerHeight>=600?84:M):SIT_BASE; // owner (Nov 29): the grid's bottom row lines up with the bottom of Sit on the other side (was M+GRID_LIFT rows); sideways on a short phone screen it stays at the edge (no room), on a PC it lines up with Sit's 84 too // sideways (v0.75): no lift, the screen is too short // M = side margin, MB = bottom margin
+    const H=gridRowH(H0,G,MB);
     for(let i=0;i<8;i++){
       const row=Math.floor(i/2), onLeft=i%2===0; // row 0 = top
       const fromEdge=(side==='right')===onLeft?1:0; // distance in columns from the screen edge the grid hugs
-      const b=document.createElement('div');b.className='gb'+(i===0?' main':'');b.dataset.slot=i;
+      const b=document.createElement('div');b.className='gb'+(i===0?' main':'')+(ABI[loadout[i]]?'':' nospell');b.dataset.slot=i;
       b.style.cssText='width:'+W+'px;height:'+H+'px;font-size:'+FS+'px;bottom:'+(MB+(3-row)*(H+G))+'px;'+side+':'+(M+fromEdge*(W+G))+'px';
-      b.innerHTML=slotHTML(i,true,H-Math.ceil(FS*1.2)-3);
+      b.innerHTML=slotHTML(i,true,Math.min(H-FS-7,W-22));
       b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;castSlot(i);flash(b);if(loadout[i])delete newSpells[loadout[i]];b.classList.remove('newsp')});
       ctrl.appendChild(b);
     }
-    const tb=MB+4*(H+G)+TGT_GAP,tw=W,th=Math.round(H*0.72);
-    [['tgtback','◀ Back',backTarget,settings.left?0:W+G],['nexttgt','Next ▶',nextTarget,settings.left?W+G:0]] /* Back always on the left, Next on the right */.forEach(([id,label,fn,off])=>{
-      const t=document.createElement('button');t.id=id;t.className='gtb';t.textContent=label;
+    const tb=MB+4*(H+G)-G+(LAND?TGT_GAP_LAND:TGT_GAP+G),tw=W,th=THUMB;
+    [['tgtback','<i class="l"></i>Back',backTarget,settings.left?0:W+G],['nexttgt','Next<i class="r"></i>',nextTarget,settings.left?W+G:0]] /* Back always on the left, Next on the right */.forEach(([id,label,fn,off])=>{
+      const t=document.createElement('button');t.id=id;t.className='gtb';t.innerHTML=label;
       t.style.cssText='bottom:'+tb+'px;'+side+':'+(M+off)+'px;width:'+tw+'px;height:'+th+'px;font-size:'+FS+'px';
       t.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;fn();flash(t)});
       ctrl.appendChild(t);
     });
     autoPill(side,0,true);
     sideBar(settings.left?'right':'left',true); // only Sit on the far side: room for pet controls later
-    ctrlEls=Array.from(ctrl.querySelectorAll('[data-slot]'));return;
+    ctrlEls=Array.from(ctrl.querySelectorAll('[data-slot]'));markNewSpells();return;
   }else if(settings.scheme==='pad'){
     const P=PAD_PX[settings.padSize]||160,ic=Math.round(P*0.27),cc=Math.round(P*0.34),R=P/2-ic/2-3;
     const pad=document.createElement('div');pad.id='pad';
@@ -111,7 +121,7 @@ function sideBar(side,sitOnly){
   const sz=48,gap=8,base=LAND?84:SIT_BASE; // chat box bottom + height + gap, lifted 44px (v0.27.1 play-test: was too low); sideways (v0.75) just above the chat box
   // v0.30.2 (owner): Sit is a square in the same plain grey style as the spell grid, so both sides match, but smaller
   // (about 80% of a spell button) since the left side has less on it. Pet buttons will use this size later.
-  const g=GRID_PX[settings.gridSize]||GRID_PX.M,W=Math.round(g[0]*0.8),H=Math.round(g[1]*0.8),FS=g[3]-1;
+  const g=GRID_PX[settings.gridSize]||GRID_PX.M,W=Math.max(THUMB,Math.round(g[0]*0.8)),H=Math.max(THUMB,Math.round(g[1]*0.8)),FS=g[3];
   const sit=document.createElement('button');sit.id='bsit';sit.className='gb';
   sit.style.cssText='width:'+W+'px;height:'+H+'px;bottom:'+base+'px;'+side+':10px;font-size:'+FS+'px;padding:0';
   sit.textContent=player.sit?'Stand':'Sit';
@@ -119,10 +129,10 @@ function sideBar(side,sitOnly){
   ctrl.appendChild(sit);
   // v0.34 pet orders (owner pick B): Attack and Back off, stacked above Sit at Sit's size. Built for everyone but only
   // shown while a pet is out (render.js), so non-pet classes never see them and nothing else on this side moves.
-  const G=g[2],pb0=sitOnly?base+H+G+TGT_GAP:base+3*(sz+gap); // v0.41: a clear gap between Sit and the pet buttons // the old pad layout has slots 7-8 above Sit, so go above those
+  const G=g[2],pb0=sitOnly?base+H+(LAND?TGT_GAP_LAND:G+TGT_GAP):base+3*(sz+gap); // v0.41: a clear gap between Sit and the pet buttons // the old pad layout has slots 7-8 above Sit, so go above those
   [['bpetback','Back off',petBackOff,0],['bpetatk','Attack',petAttack,1]].forEach(([id,label,fn,k])=>{
     const b=document.createElement('button');b.id=id;b.className='gb petcmd';b.textContent=label;
-    b.style.cssText='display:none;width:'+W+'px;height:'+H+'px;bottom:'+(pb0+k*(H+G))+'px;'+side+':10px;padding:0';
+    b.style.cssText='display:none;width:'+W+'px;height:'+H+'px;bottom:'+(pb0+k*(H+G))+'px;'+side+':10px;font-size:'+FS+'px;padding:0';
     b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;fn();flash(b)});
     ctrl.appendChild(b);
   });
@@ -200,6 +210,10 @@ function petPortrait(q,i,W){
     const pp=$('petpick');if(pp&&q.charm)pp._brk=pp._brk===q?null:q; // a charmed pet's portrait also shows (or hides) Break charm
     flash(b);petPickDraw()});
   return b}
+// How far up the pet portraits may stack: just under whatever sits above them on their side of the screen.
+function petPickTop(side){let y=0;
+  (side==='right'?['mm','topbtns']:LAND?[]:['pcol']).forEach(id=>{const e=$(id);if(e)y=Math.max(y,e.getBoundingClientRect().bottom/UIZ)});
+  return y+6}
 function petPickDraw(){
   const pp=$('petpick');if(!pp)return;const all=myPets(),show=(all.length>1||all.some(q=>q.charm))&&!player.dead; // a charmed pet alone shows too (Break charm)
   if(!show){if(pp.style.display!=='none')pp.style.display='none';petPick(petSel);return}
@@ -207,14 +221,19 @@ function petPickDraw(){
   const W=+pp.dataset.w,H=+pp.dataset.h;
   if(!pp._pets||pp._pets.length!==all.length||pp._pets.some((q,i)=>q!==all[i])){
     pp._pets=all.slice();pp.innerHTML='';
-    const a=document.createElement('button');a.className='gb pall';a.innerHTML='All<small class="hk">'+petKeyLabel(PETKEYS_N-1)+'</small>';a.style.cssText='width:'+W+'px;height:'+Math.round(H*0.62)+'px';
+    const a=document.createElement('button');a.className='gb pall';a.innerHTML='All<small class="hk">'+petKeyLabel(PETKEYS_N-1)+'</small>';a.style.cssText='width:'+W+'px;height:'+H+'px';
     a.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;petPick(null);flash(a);petPickDraw()});
     pp.appendChild(a);all.forEach((q,i)=>pp.appendChild(petPortrait(q,i,W)));
     // Break charm (owner, Dec 6): shown above the portraits after tapping the charmed pet's portrait. The game keeps running.
-    const k=document.createElement('button');k.className='gb pbrk';k.textContent='Break charm';k.style.cssText='width:'+W+'px;height:'+Math.round(H*0.62)+'px;display:none';
+    const k=document.createElement('button');k.className='gb pbrk';k.textContent='Break charm';k.style.cssText='width:'+W+'px;height:'+H+'px;display:none';
     k.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;flash(k);breakCharm(pp._brk);pp._brk=null;petPickDraw()});
     pp.appendChild(k);
-    pp.style.maxHeight=Math.max(W*2,Math.round(innerHeight/UIZ-parseFloat(pp.style.bottom)-110))+'px'} // short screen: wrap
+    // Short screen: the portraits wrap into more columns. With no room for two rows above Attack (sideways, under the minimap),
+    // they go beside Attack and Back off instead.
+    const side=pp.dataset.side,G=+pp.dataset.g,top=petPickTop(side),low=$('bpetback');
+    let room=pp.getBoundingClientRect().bottom/UIZ-top;
+    if(LAND&&room<2*W+G&&low){pp.style.bottom=low.style.bottom;pp.style[side]=(10+W+G)+'px';room=pp.getBoundingClientRect().bottom/UIZ-top}
+    pp.style.maxHeight=Math.max(W,Math.floor(room))+'px'}
   petsOrdered(); // drops a pick whose pet is gone
   if(pp._brk&&(all.indexOf(pp._brk)<0||!pp._brk.charm))pp._brk=null;const kb=pp.querySelector('.pbrk');if(kb){const v=pp._brk?'':'none';if(kb.style.display!==v)kb.style.display=v}
   pp.firstChild.style.display=all.length>1?'':'none'; // All only means something with two or more pets
@@ -281,16 +300,26 @@ function setArranging(on){
 
 /* ---------- Spellbook (drag and drop loadout) ---------- */
 let selected=null,drag=null;
-function chipHTML(a){const locked=player.lvl<a.lvl;return iconHTML(a,28)+'<span><b>'+a.name+(a.fork?': '+a.fork:'')+'</b><small>'+a.tag+' · '+(a.mana?manaCost(a)+' mana':'no cost')+' · '+(a.cast?a.cast+'s cast':'instant')+(a.cd?' · '+Math.round(cdFor(a))+'s cooldown':'')+(locked?' · Lv '+a.lvl:'')+'</small></span>'}
+function chipHTML(a){ // the cooldown and the rest are on its card (Details): one short line each keeps more spells in view
+  return iconHTML(a,28)+'<span><b>'+a.name+(a.fork?': '+a.fork:'')+'</b><small>'+a.tag+' · '+(a.mana?manaCost(a)+' mana':'no cost')+' · '+(a.cast?a.cast+'s cast':'instant')+'</small></span>'}
+// Spells page (UI2, owner Dec 13): tap a spell, then tap a slot, or drag it across. The list scrolls on one side; on the other is
+// a small copy of your real bar, on the same side as your spell hand, so a slot is always in view while you pick.
 function renderBook(){
-  const book=$('book'),slots=$('slots');
-  book.innerHTML='';slots.innerHTML='';
+  const book=$('book'),slots=$('slots'),pad=settings.scheme==='pad',sel=selected&&ABI[selected];
+  $('paneSpells').classList.toggle('lefty',!!settings.left);$('paneSpells').classList.toggle('picking',!!sel);
+  $('sphint').textContent=sel?'Now tap a slot for '+sel.name+'.':'Tap a spell, then tap a slot. Or drag it across.';
+  book.innerHTML='';slots.innerHTML='';const wide=LAND&&innerHeight<600;slots.className=pad?'pad'+(wide?' wide':''):'';
   // Only spells you've learned are listed (owner, Nov 29: no peeking at future spells).
-  AB.filter(a=>player.lvl>=a.lvl).forEach(a=>{const c=document.createElement('div');c.className='chip'+(player.lvl<a.lvl?' lock':'')+(selected===a.id?' sel':'');c.dataset.id=a.id;c.innerHTML=chipHTML(a);book.appendChild(c)});
+  AB.filter(a=>player.lvl>=a.lvl).forEach(a=>{const c=document.createElement('div');c.className='chip'+(selected===a.id?' sel':'')+(loadout.indexOf(a.id)>=0?' onbar':'');c.dataset.id=a.id;
+    c.innerHTML=chipHTML(a)+(selected===a.id?'<button class="cinfo">Details</button>':'');book.appendChild(c)});
   const labels=SLOT_LABELS[settings.scheme];
-  loadout.forEach((id,i)=>{const s=document.createElement('div');s.className='slot';s.dataset.i=i;
-    const a=ABI[id];s.innerHTML='<div class="lbl">'+labels[i]+'</div>'+(a?'<div class="chip'+(player.lvl<a.lvl?' lock':'')+'" data-id="'+id+'" data-from="'+i+'">'+chipHTML(a)+'</div>':'<div class="hint" style="margin:6px 0 0">Empty</div>');slots.appendChild(s)});
+  loadout.forEach((id,i)=>{const s=document.createElement('div');s.className='slot';s.dataset.i=i;s.title=labels[i];
+    if(pad){ // the spell pad's ring, same places as on screen; its two side slots sit underneath, or beside it on a phone held sideways
+      const P=140,D=i===0?48:i<6?38:46,t=(i-1)*72*Math.PI/180,R=i===0?0:P/2-D/2;
+      s.style.cssText='width:'+D+'px;height:'+D+'px;'+(i<6?'left:'+Math.round(P/2+Math.sin(t)*R-D/2)+'px;top:'+Math.round(P/2-Math.cos(t)*R-D/2)+'px':wide?'left:'+(P+8)+'px;top:'+(i===6?20:74)+'px':'left:'+(i===6?20:74)+'px;top:'+(P+8)+'px')}
+    const a=ABI[id];s.innerHTML=a?'<div class="chip'+(selected===id?' sel':'')+'" data-id="'+id+'" data-from="'+i+'">'+miniHTML(a)+'<small class="hk">'+slotKeyLabel(i)+'</small></div>':'';slots.appendChild(s)});
 }
+const miniHTML=a=>iconHTML(a,20)+'<span>'+a.short+'</span>';
 function assign(id,i){
   const j=loadout.indexOf(id);
   if(j===i)return;
@@ -298,7 +327,9 @@ function assign(id,i){
   if(j>=0)loadout[j]=loadout[i]; else {/* spell not loaded: replace */}
   loadout[i]=id;saveLoadout();buildControls();
 }
+$('paneSpells').addEventListener('click',e=>{if(e.target.closest('.cinfo')&&selected)openSpellCard(selected)}); // card 8e: exactly what it does
 $('paneSpells').addEventListener('pointerdown',e=>{
+  if(drag||e.target.closest('.cinfo'))return;
   const chip=e.target.closest('.chip');
   if(chip){e.preventDefault();drag={id:chip.dataset.id,sx:e.clientX,sy:e.clientY,moved:false,pid:e.pointerId,el:chip};return}
   const slot=e.target.closest('.slot');
@@ -306,8 +337,10 @@ $('paneSpells').addEventListener('pointerdown',e=>{
 });
 window.addEventListener('pointermove',e=>{
   if(!drag||e.pointerId!==drag.pid)return;
-  if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>8){drag.moved=true;ghost.innerHTML='<div class="chip">'+chipHTML(ABI[drag.id])+'</div>';ghost.style.display='block'}
-  if(drag.moved){const r=$('view').getBoundingClientRect();ghost.style.left=(e.clientX-r.left-60)+'px';ghost.style.top=(e.clientY-r.top-20)+'px';
+  // A thumb sliding up or down the list scrolls it; sliding sideways (toward the bar) picks the spell up. A mouse drags any way.
+  const dx=Math.abs(e.clientX-drag.sx),dy=Math.abs(e.clientY-drag.sy);
+  if(!drag.moved&&Math.hypot(dx,dy)>8&&(e.pointerType==='mouse'||dx>dy||drag.el.closest('.slot'))){drag.moved=true;ghost.innerHTML='<div class="chip">'+miniHTML(ABI[drag.id])+'</div>';ghost.style.display='block'}
+  if(drag.moved){const r=$('view').getBoundingClientRect();ghost.style.left=(e.clientX-r.left-25)+'px';ghost.style.top=(e.clientY-r.top-21)+'px';
     document.querySelectorAll('.slot').forEach(s=>s.classList.remove('over'));
     const el=document.elementFromPoint(e.clientX,e.clientY),s=el&&el.closest('.slot');if(s)s.classList.add('over')}
 });
@@ -318,10 +351,13 @@ window.addEventListener('pointerup',e=>{
   else{
     const inSlot=drag.el.closest('.slot');
     if(inSlot&&selected){assign(selected,+inSlot.dataset.i);selected=null}
-    else{selected=(selected===drag.id?null:drag.id);if(!inSlot)openSpellCard(drag.id)} // card 8e: tap a spell in the list to see exactly what it does
+    else selected=(selected===drag.id?null:drag.id); // a picked spell shows a Details button (the spell card)
   }
   drag=null;renderBook();
 });
+// The list started scrolling (or the system took the touch): that wasn't a drag or a tap.
+window.addEventListener('pointercancel',e=>{if(!drag||e.pointerId!==drag.pid)return;drag=null;ghost.style.display='none';document.querySelectorAll('.slot').forEach(s=>s.classList.remove('over'))});
+document.addEventListener('touchmove',e=>{if(drag&&drag.moved&&e.cancelable)e.preventDefault()},{passive:false}); // once picked up, the list holds still
 
 /* ---------- Settings ---------- */
 /* Spell keys (PC, owner Nov 29): click a row, press any key (hold Shift for a Shift combo) and that key casts the slot. */
@@ -354,56 +390,68 @@ function bindSpellKey(e){
   else keyBindMsg=nm(me)+' is now '+me.lbl(me.i,true)+'.';
   keyBindSlot=null;saveSettings();renderSettings();buildControls();
 }
+let moreSet=false; // "More settings" unfolded? Folds again when you leave Settings for the Menu
 function renderSettings(){
   const box=$('setbox');
-  // v0.35: four groups (Controls, Combat, Display, Game), short labels. Rows that only matter
-  // for one choice (grid size, pad rows, drag stick) still show only when that choice is picked.
-  const vol=(label,key)=>'<div class="srow"><div class="slbl">'+label+' <b data-volv="'+key+'">'+settings[key]+'%</b></div><input type="range" class="vol" min="0" max="100" step="5" data-vol="'+key+'" value="'+settings[key]+'"></div>';
-  const seg=(label,key,opts)=>'<div class="srow"><div class="slbl">'+label+'</div><div class="seg">'+opts.map(o=>'<button data-k="'+key+'" data-v="'+o[0]+'" class="'+(String(settings[key])===String(o[0])?'active':'')+'">'+o[1]+'</button>').join('')+'</div></div>';
+  // UI2 (owner, Dec 13): the five everyday rows first, then Help and Change class, then "More settings" with everything else in
+  // its groups. Rows that only matter for one choice (grid size, pad rows, drag stick) show only when that choice is picked.
+  const vol=(label,key)=>'<div class="srow stack"><div class="slbl">'+label+' <b data-volv="'+key+'">'+settings[key]+'%</b></div><input type="range" class="vol" min="0" max="100" step="5" data-vol="'+key+'" value="'+settings[key]+'"></div>';
+  // Short choices sit beside their label; long ones go on their own line.
+  // A setting that isn't saved yet shows its first choice.
+  const now=(key,opts)=>String(settings[key]===undefined?opts[0][0]:settings[key]);
+  const seg=(label,key,opts)=>'<div class="srow'+(opts.length>2||opts.some(o=>o[1].length>8)?' stack':'')+'"><div class="slbl">'+label+'</div><div class="seg">'+opts.map(o=>'<button data-k="'+key+'" data-v="'+o[0]+'" class="'+(now(key,opts)===String(o[0])?'active':'')+'">'+o[1]+'</button>').join('')+'</div></div>';
   const grp=t=>'<h2 class="sgrp">'+t+'</h2>';
-  box.innerHTML=
+  const more=()=>
     grp('Controls')+
     seg('Layout','scheme',[['grid','Grid'],['pad','Spell pad']])+
     (settings.scheme==='grid'?seg('Grid size','gridSize',[['S','Small'],['M','Medium'],['L','Large']]):'')+
     (settings.scheme==='pad'?
       seg('Pad size','padSize',[['S','Small'],['M','Medium'],['L','Large']])+
       seg('Flick distance','flick',[['short','Short'],['normal','Normal'],['long','Long']]):'')+
-    seg('Hand','left',[['false','Right'],['true','Left']])+
     seg('Movement','move',[['tap','Tap to walk'],['joy','Joystick'],['hold','Hold to walk']])+
     (settings.move==='joy'?seg('Drag stick','showJoy',[['false','Hidden'],['true','Visible']]):'')+
+    (horse.own||dev.on?seg('Auto-mount (out of fights)','autoMount',[['true','On'],['false','Off']]):'')+ // M1: climb on your horse by yourself after a few calm seconds
     grp('Combat')+
     seg('When my target dies','nextTgt',[['off','Do nothing'],['pick','Select next'],['hit','Select + attack']])+ // owner (Dec 6): replaced "1st hit"; only monsters already fighting you or your group, never a new pull
     '<p class="hint">'+NEXT_TGT_HINT[settings.nextTgt]+'</p>'+
-    seg('Keep casting (Auto)','autoCast',[['true','On'],['false','Off']])+
     seg('Auto on rooted mobs','autoRoot',[['true','Hit them'],['false','Wait']])+ // owner (Nov 29): a hit can break a root (1 in 4), so players pick; sleeping mobs always wait
     seg('Mez','mezPick',[['target','My target'],['near','Nearest add']])+ // owner (Dec 6): Mesmerize/Lullaby on your target by default; Nearest add sends it to the closest extra coming at you
     grp('Sound')+
-    seg('Sound','sound',[['true','On'],['false','Mute']])+
     // Separate sliders (owner, Nov 30: a real slider; Desk Z1: one per kind, so a player can keep only monster sounds on, as he
     // does in RuneScape). Other players got their own (Dec 13 23:44); music joins when it exists.
     vol('Your sounds (hits, spells, loot)','sfxVol')+vol('Monster sounds','mobVol')+vol('Other players','othVol')+vol('Ambience (water, fire, critters)','ambVol')+
     grp('Display')+
-    seg('Zoom (or pinch)','zoom',[[160,'Near'],[999,'Far']])+
     seg('Minimap','minimap',[['true','On'],['false','Off']])+
-    seg('Enemy name over its head','mobNames',[['true','On'],['false','Off']])+
     seg('Map pins','pins',[['S','Small'],['M','Medium'],['L','Large']])+
+    seg('Buffs and debuffs','fxRows',[[1,'One row'],[2,'Two rows']])+ // rows of icons under the top frames (js/frames.js)
     // PC check (Nov 29): the controls for a computer, only shown when there's a mouse (body.mouse, js/render.js).
     (document.body.classList.contains('mouse')?grp('Keyboard &amp; mouse')+'<ul class="keys">'+
       [['W A S D / arrows','walk'],['Spell keys','cast the spell in that slot (1 – 8 unless changed below)'],['Pet keys','pick a pet, press again to send it (Shift+1 – 5, All Shift+6 unless changed below)'],['Tab / Shift+Tab','next / previous target'],
        ['Click','target an enemy, talk, use (like a tap)'],['Click and drag','steer (Movement: Joystick or Hold)'],
        ['Mouse wheel','zoom in and out'],['C','character and bags'],['M','map'],['Z','sit / stand'],['Esc','close a window, or drop your target']]
       .map(([k,v])=>'<li><b>'+k+'</b> '+v+'</li>').join('')+'</ul><p class="hint">Want to click the ground to walk? Set Movement to Tap to walk.</p>'+spellKeysHTML():'')+
-    (typeof TEST_JUMP!=='undefined'&&TEST_JUMP.on?grp('Testing')+seg('Teammate jump (testing)','teamJump',[['true','On'],['false','Off']])+'<p class="hint">When a player with you dies and wakes at the safe spot, a button lets you jump to them. Comes out before release.</p>':'')+
-    grp('Game')+
-    (horse.own||dev.on?seg('Auto-mount (out of fights)','autoMount',[['true','On'],['false','Off']]):'')+ // M1: climb on your horse by yourself after a few calm seconds
-    '<button class="go" id="chgcls" style="margin:2px 0 6px">Change class</button>'+
+    // Testing and developer rows only with ?dev (owner, Dec 13).
+    (dev.on?grp('Testing')+
+      (typeof TEST_JUMP!=='undefined'&&TEST_JUMP.on?seg('Teammate jump','teamJump',[['true','On'],['false','Off']])+'<p class="hint">When a player with you dies and wakes at the safe spot, a button lets you jump to them. Comes out before release.</p>':'')+
+      '<div class="srow"><div class="slbl">Developer tools</div><div class="seg"><button id="devoff">Off</button><button id="devon" class="active">On</button></div></div>':'')+
+    grp('Problems')+
     // v0.73: copy saved crash reports to send to Claude (js/crash.js).
-    '<button class="go" id="crashbtn" style="margin:2px 0 6px">Copy crash report'+(crashList().length?' ('+crashList().length+' saved)':' (none)')+'</button>'+
-    // Prototype only: lets the home-screen app (which can't use ?dev) turn developer tools on.
-    '<div class="srow"><div class="slbl">Developer tools</div><div class="seg"><button id="devoff" class="'+(dev.on?'':'active')+'">Off</button><button id="devon" class="'+(dev.on?'active':'')+'">On</button></div></div>';
+    '<button class="go" id="crashbtn">Copy crash report'+(crashList().length?' ('+crashList().length+' saved)':' (none)')+'</button>';
+  box.innerHTML=
+    seg('Sound','sound',[['true','On'],['false','Mute']])+
+    seg('Zoom (or pinch)','zoom',[[160,'Near'],[999,'Far']])+
+    seg('Hand','left',[['false','Right'],['true','Left']])+
+    seg('Auto (keep casting)','autoCast',[['true','On'],['false','Off']])+
+    seg('Enemy names','mobNames',[['true','On'],['false','Off']])+
+    grp('Game')+
+    '<div class="two"><button class="go" id="sethelp">Help</button><button class="go" id="chgcls">Change class</button></div>'+
+    '<button class="go" id="moreset" aria-expanded="'+moreSet+'"><i>'+(moreSet?'▾':'▸')+'</i>More settings</button>'+(moreSet?more():'');
 }
 $('setbox').addEventListener('click',e=>{
   if(e.target.id==='devon'||e.target.id==='devoff'){const on=e.target.id==='devon';if(on!==dev.on){store.set('ashfen-dev',on);location.reload()}return}
+  if(e.target.id==='sethelp'){setMenuTab('help');return}
+  if(e.target.closest('#moreset')){moreSet=!moreSet;keyBindSlot=null;renderSettings(); // unfolded: bring the new rows up into view
+    if(moreSet){const b=$('menuUI').querySelector('.mbody');b.scrollTop+=$('moreset').getBoundingClientRect().top-b.getBoundingClientRect().top}return}
   if(e.target.id==='chgcls'){$('menuUI').classList.remove('show');openIntro();return}
   if(e.target.id==='crashbtn'){crashCopy();return}
   {const r=e.target.closest('button[data-sk]');if(r){const i=+r.dataset.sk;keyBindSlot=keyBindSlot===i?null:i;
@@ -417,7 +465,7 @@ $('setbox').addEventListener('click',e=>{
   settings[b.dataset.k]=v;saveSettings();renderSettings();buildControls();if(b.dataset.k==='zoom')applyZoom();
 });
 
-/* ---------- Skills tab: skill tree forks (v0.38) ---------- */
+/* ---------- Skill choices (Menu → Spells, second tab): skill tree forks (v0.38) ---------- */
 // Each fork shows its ability and the two versions side by side. A new fork is picked for free wherever you are
 // ("pick your new toy" at the ding); after that, swapping only works by a campfire (owner, Nov 19, until Town 1).
 function renderForks(){
@@ -444,11 +492,11 @@ $('forkbox').addEventListener('click',e=>{
   if(first)banner(nm,BASE_AB[f.ab].name+' changes');
   renderForks();
 });
-// Never pause (v0.56): a waiting skill choice no longer opens anything. Menu and its Skills tab pulse gold (in
-// pauseWatch, below) until you pick; opening the Menu then lands on Skills.
+// Never pause (v0.56): a waiting skill choice no longer opens anything. Menu, its Spells button and the Skill choices tab pulse
+// gold (in pauseWatch, below) until you pick; opening the Menu then lands on Skill choices.
 
 /* ---------- Spell detail card (card 8e) ----------
-   Tap a spell in Menu → Spells, or "details" on a skill choice, to see exactly what it does at your level with your gear.
+   Pick a spell in Menu → Spells and tap Details, or "details" on a skill choice, to see exactly what it does at your level with your gear.
    All numbers come from spellInfo (js/spellinfo.js), which uses the fight code's own formulas. An overlay over the menu:
    the game keeps running (never pause). Close with ✕ or by tapping outside the card. */
 const scEsc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -490,32 +538,62 @@ function pauseWatch(){
   hpSeen=player.hp;
   const due=!!forkDue()&&!simState.busy,bm=$('bmenu');
   if(bm)bm.classList.toggle('due',due&&!arranging);
-  const sk=document.querySelector('#menuUI .tabs button[data-tab="skills"]');if(sk)sk.classList.toggle('due',due&&menuTab!=='skills');
+  document.querySelectorAll('#menuUI [data-tab="skills"],#menuUI .mtile[data-go="spells"]').forEach(b=>b.classList.toggle('due',due&&menuTab!=='skills'));
   promptWatch();
 }
 // The Wizard's Orb glows when it has something for you: a first-time tip you haven't read, or dust enough for an orb.
 // The orb flashes only for the quest line: to turn in, to read, or the very first time you get it. Not for dust (Dec 14), so a
 // flash always means the same thing.
 const orbGlow=()=>!!wiz.orb&&(!wiz.seen||questReady());
-// Menu tab: remembered for this session so the Menu reopens where you left it.
-let menuTab='spells';
-function setMenuTab(t){menuTab=t;
-  document.querySelectorAll('#menuUI .tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
-  $('paneSpells').style.display=t==='spells'?'':'none';$('paneSettings').style.display=t==='settings'?'':'none';$('paneHelp').style.display=t==='help'?'':'none';$('paneSkills').style.display=t==='skills'?'':'none';$('paneGroup').style.display=t==='group'?'':'none';
-  selected=null;if(t==='spells')renderBook();else if(t==='skills')renderForks();else if(t==='settings')renderSettings();else if(t==='group')renderGroup();
-  $('menuUI').querySelector('.card').scrollTop=0}
+/* ---------- Menu pages (UI2, owner Dec 13) ----------
+   The Menu always opens on 4 big buttons (Spells, Bags & Gear, Map & Quests, Settings) with Group as a slim row below.
+   Bags, map and quests are their own windows; opened from here they get a Back arrow that returns to the Menu. */
+Object.assign(ICON_SHAPES,{ // drawn for the Menu, same 12x12 format as the spell icons
+  m_book:['............','.####..####.','#++++##++++#','#+oo+##+oo+#','#++++##++++#','#+oo+##+oo+#','#++++##++++#','#+oo+##+oo+#','#++++##++++#','#####++#####','.oooo##oooo.','............'],
+  m_bag:['....####....','...#....#...','..########..','..#++++++#..','.##########.','.#+######o#.','.#+##++##o#.','.#+##++##o#.','.#+######o#.','.##ooooooo#.','..########..','............'],
+  m_map:['.##......##.','#++##..##++#','#+++####+++#','#++++##++o+#','#+o++##+o++#','#++o+##o+++#','#+++o##++++#','#++++oo++++#','#++++##++++#','.##++##++##.','...##..##...','............'],
+  m_gear:['.....##.....','.##.####.##.','.##########.','..###++###..','.###+..+###.','###+....+###','###+....+###','.###+..+###.','..###++###..','.##########.','.##.####.##.','.....##.....'],
+  m_scroll:['..########..','.#+++++++##.','.#+++++++#o.','..#+oooo+#..','..#++++++#..','..#+oooo+#..','..#++++++#..','..#+ooo++#..','..#++++++#..','.##+++++++#.','.o#+++++++#.','..########..']});
+let menuTab='home';
+const MENU_PAGES={home:['Menu'],spells:['Spells','home'],skills:['Spells','home'],maps:['Map & Quests','home'],group:['Group','home'],settings:['Settings','home'],help:['Help','settings']}; // title, where Back goes
+const menuTile=(go,icon,col,label,sub,off)=>'<button class="mtile" data-go="'+go+'"'+(off?' disabled':'')+'>'+iconHTML({icon,col},42)+'<span>'+label+(sub?'<small>'+scEsc(sub)+'</small>':'')+'</span></button>';
+function renderMenuHome(){
+  const n=net.state==='on'?'Playing together ('+(peers.size+1)+')':net.state==='off'?'Play with others':'Connecting…';
+  $('paneHome').innerHTML='<div class="mtiles">'+menuTile('spells','m_book','#9a8f78','Spells')+menuTile('bags','m_bag','#8f6c48','Bags &amp; Gear')+menuTile('maps','m_map','#a08f66','Map &amp; Quests')+menuTile('settings','m_gear','#85858f','Settings')+'</div>'+
+    '<button class="mslim" data-go="group"><span>Group</span><small>'+n+'</small></button>'}
+function renderMenuMaps(){const map=!!MM_ZONES[zoneId]; // the quest button says what you're on, in the quest line's own words (js/frames.js)
+  $('paneMaps').innerHTML='<div class="mtiles">'+menuTile('map','m_map','#a08f66','Map',map?zoneName(zoneId):'No map here',!map)+menuTile('quests','m_scroll','#a89a7c','Quests',wiz.orb?$('qline').lastChild.textContent:"Comes with the wizard's orb",!wiz.orb)+'</div>'}
+function setMenuTab(t){if(!MENU_PAGES[t])t='home';menuTab=t;
+  const sp=t==='spells'||t==='skills',show=(id,on)=>{$(id).style.display=on?'':'none'};
+  $('menuUI').dataset.page=t;$('mtitle').textContent=MENU_PAGES[t][0];show('mback',t!=='home');
+  show('sptabs',sp);document.querySelectorAll('#sptabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  ['home','spells','skills','maps','group','settings','help'].forEach(p=>show('pane'+p[0].toUpperCase()+p.slice(1),p===t));
+  selected=null;if(t==='home')moreSet=false;if(t!=='settings'){keyBindSlot=null;keyBindMsg=''} // leaving Settings: stop waiting for a key
+  ({home:renderMenuHome,spells:renderBook,skills:renderForks,maps:renderMenuMaps,settings:renderSettings,group:renderGroup}[t]||(()=>{}))();
+  $('menuUI').querySelector('.mbody').scrollTop=0}
+// Open one of the other windows from the Menu, with a Back arrow in its header (openModal takes the arrow off again).
+function menuOpen(id,open,page){open();const h=$(id).querySelector('.mhead,.chead'),b=document.createElement('button');
+  b.className='mback out';b.setAttribute('aria-label','Back');b.addEventListener('click',()=>{openModal('menuUI');setMenuTab(page)});h.prepend(b)}
+function menuGo(g){
+  if(g==='bags')menuOpen('charUI',()=>{charTab='char';charSel=null;openModal('charUI')},'home');
+  else if(g==='map')menuOpen('mapUI',openMapScreen,'maps');
+  else if(g==='quests')menuOpen('orbUI',()=>openModal('orbUI'),'maps');
+  else setMenuTab(g)}
 // One window at a time (the frames stay tappable above windows now, so tapping yours while the Menu is open swaps).
 function openModal(id){if(arranging)setArranging(false);document.querySelectorAll('.modal.show').forEach(m=>{if(m.id!==id&&m.id!=='intro')m.classList.remove('show')});
-  if(id==='menuUI'&&forkDue())menuTab='skills'; // a waiting skill choice: open straight onto it
-  $(id).classList.add('show');running=!pausing();if(id==='charUI'){newLoot=false;renderChar()}if(id==='orbUI')renderOrb();if(id==='stableUI')renderStable();if(id==='menuUI')setMenuTab(menuTab)}
+  document.querySelectorAll('.mback.out').forEach(b=>b.remove());
+  $(id).classList.add('show');running=!pausing();if(id==='charUI'){newLoot=false;$('cbox').scrollTop=0;renderChar()}if(id==='orbUI')renderOrb();if(id==='stableUI')renderStable();
+  if(id==='menuUI')setMenuTab(forkDue()?'skills':'home')} // a waiting skill choice: open straight onto it
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{$(b.dataset.close).classList.remove('show');running=!pausing();selected=null}));
-document.querySelectorAll('#menuUI .tabs button').forEach(b=>b.addEventListener('click',()=>setMenuTab(b.dataset.tab)));
+document.querySelectorAll('#sptabs button').forEach(b=>b.addEventListener('click',()=>setMenuTab(b.dataset.tab)));
+['paneHome','paneMaps'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)menuGo(b.dataset.go)}));
+$('mback').addEventListener('click',()=>setMenuTab(MENU_PAGES[menuTab][1]));
 $('barr').addEventListener('click',()=>{$('menuUI').classList.remove('show');setArranging(true)});
 
-/* ---------- Character screen (v0.36, owner picked B: EverQuest paper doll) ----------
-   One page: your picture in the middle with the 8 gear slots around it, stats beside it, all 16 bags below.
-   Tap a worn slot or a bag item to select it; the strip at the bottom shows details, the comparison with what you
-   wear, and the actions. Nothing happens on the first tap, so a stray thumb never strips your weapon. */
+/* ---------- Bags, Gear, Bank and Journal (UI2 item 5, owner Dec 13; was the v0.36 character screen) ----------
+   One half-height sheet at the bottom (a panel on the right on a wide screen), so you still see your character. Styles: css/bags.css.
+   Tap a bag square or a worn slot to select it; its card opens at the foot of the sheet with the comparison and the actions.
+   Nothing happens on the first tap, so a stray thumb never strips your weapon. */
 // Tap a buff or debuff icon to see its name for a moment (never pauses; doesn't open the character screen).
 {const tip=document.createElement('div');tip.id='fxtip';$('view').appendChild(tip);let tt=0;
   const show=e=>{const f=e.target.closest&&e.target.closest('.fx');if(!f)return;e.stopPropagation();const r=f.getBoundingClientRect(),v=$('view').getBoundingClientRect();
@@ -523,24 +601,43 @@ $('barr').addEventListener('click',()=>{$('menuUI').classList.remove('show');set
   ['buffbar','tfx'].forEach(id=>{$(id).addEventListener('pointerdown',show);$(id).addEventListener('click',e=>{if(e.target.closest('.fx'))e.stopPropagation()})})}
 $('partyrow').addEventListener('click',e=>{e.stopPropagation();const jb=e.target.closest('.pjump');if(jb){netJump(jb.dataset.id);return}const el=e.target.closest('.prow'),p=el&&peers.get(el.dataset.id);if(!p)return;if(peerHere(p))allyToggle(p.id);else log(p.name+(p.dead?' is down.':' is not in this area.'),'#9aa')}); // multiplayer: pick a player for heals
 $('pframe').addEventListener('click',()=>{charTab='char';charSel=null;openModal('charUI')});
-let charTab='char',charSel=null,jSel=null; // charSel: {bag:i} or {slot:'head'}; jSel: the Journal item card open ({mob,id})
-const DOLL_L=['head','neck','chest','legs','feet'],DOLL_R=['ring','hands','weapon','offhand'];
+let charTab='char',charSel=null,jSel=null; // charTab: 'char' is Bags, then 'gear', 'bank', 'journal'. charSel: {bag:i} or {slot:'head'}; jSel: the Journal item card open ({mob,id})
+const DOLL_L=['head','neck','chest','hands','legs','feet'],DOLL_R=['weapon','offhand','ring']; // armour two wide left of your picture, what you hold on its right
 const nearMerchant=()=>{if(nearFolk('marrow'))return true;const m=npcs.find(n=>n.kind==='peddler');return m&&dist(m,player)<52};
 // Who does what (v0.158, Town 1): each service works only at the right townsperson since the gate opened (v0.168).
 // Campfires keep resting and fork swaps (the hearth is one).
 const canEnchant=()=>nearFolk('gems');             // enchant, move enchants, dust into orbs
 const canBuyOrb=()=>nearFolk('gems')||nearFolk('marrow');
 const atBank=()=>nearFolk('bank');
-// Bag cells only fit a word, so show the item's last word ("Brittle Bone" -> "Bone"), which is usually the noun.
-const shortName=n=>{const w=n.replace(/^the /i,'').split(' ');return w[w.length-1]};
-// Longer words get smaller text so "Leggings" fits a bag square instead of being cut off.
-const fitPx=w=>w.length<=5?9.5:w.length<=7?8.5:7.5;
+// Item pictures (IC1, js/data/item_icons.js): painted once at 16x16, then shown at a whole-number size so the pixels stay crisp.
+const ITEM_PIC={},BADGE_PIC={};
+function gridPic(rows,col){const c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const g=c.getContext('2d');
+  rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.'){g.fillStyle=col(r[x]);g.fillRect(x,y,1,1)}});return c.toDataURL()}
+function itemPic(id){const I=ITEM_ICONS[id];if(!I)return '<span class="noic">'+ITEMS[id].name+'</span>'; // a new item without a picture yet
+  return '<img class="iic" alt="" draggable="false" src="'+(ITEM_PIC[id]||(ITEM_PIC[id]=gridPic(I[0].split('|'),c=>I[1][c]||ITEM_ICON_PAL[c])))+'">'}
+// Better, worse or the same as what you wear, as a small mark on the square. Uses the game's own idea of an upgrade for your
+// class (gearScore, js/sim.js), with enchants counted like the card's comparison does. Nothing on gear your class can't use.
+const BADGE={up:['..kkk..','.kkgkk.','kkgggkk','kgggggk','kkkkkkk'],down:['kkkkkkk','kgggggk','kkgggkk','.kkgkk.','..kkk..'],same:['kkkkkkk','kgggggk','kkkkkkk','kgggggk','kkkkkkk']};
+const BADGE_COL={up:'#5fdf6f',down:'#f0564a',same:'#a19d93'};
+const wearScore=(id,e,l)=>gearScore(id,l)*enchMul(e);
+function wearCmp(b){const sl=ITEMS[b.id].slot;if(!sl||!forMe(b.id))return '';
+  const d=wearScore(b.id,b.e,b.l)-wearScore(inv.equip[sl],inv.ench[sl],inv.lv[sl]);return d>0.05?'up':d<-0.05?'down':'same'}
+const badgePic=k=>k?'<img class="cmp" alt="'+k+'" draggable="false" src="'+(BADGE_PIC[k]||(BADGE_PIC[k]=gridPic(BADGE[k],c=>c==='k'?'#0b0a0f':BADGE_COL[k])))+'">':'';
 // Item level in the square's top-left corner (PT3.12, owner Dec 13): readable at a glance, not only in the item card.
 const ilvCorner=l=>l?'<i class="ilv">'+Math.min(ILV.cap,l)+'</i>':'';
-$('ctabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;charTab=b.dataset.tab;charSel=null;jSel=null;renderChar()});
-function slotCell(sl){const id=inv.equip[sl],it=id&&ITEMS[id],nm=SLOTS.find(x=>x[0]===sl)[1],sel=charSel&&charSel.slot===sl;
-  return '<div class="dslot'+(sel?' sel':'')+'" data-act="pickslot" data-slot="'+sl+'"'+(it?' style="border-color:'+RAR[it.rar]+'"':'')+'>'+
-    (it?ilvCorner(inv.lv[sl])+'<span class="'+enchCls(inv.ench[sl])+'" style="color:'+RAR[it.rar]+'">'+(inv.ench[sl]?'+'+inv.ench[sl]+' ':'')+shortName(it.name)+'</span>':'<span class="q">'+nm+'</span>')+'</div>'}
+$('ctabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;charTab=b.dataset.tab;charSel=null;jSel=null;$('cbox').scrollTop=0;renderChar()});
+// One square: the picture, the rarity as its border, item level top left, better/worse top right, star bottom left, count or +N bottom right.
+function itemCell(b,act,i,sel,cmp){const it=b&&ITEMS[b.id];
+  return '<div class="bc8'+(sel?' sel':'')+(it?' full':'')+'"'+(act?' data-act="'+act+'" data-i="'+i+'"':'')+(it?' title="'+enchName(it,b.e)+'" style="border-color:'+RAR[it.rar]+'"':'')+'>'+
+    (it?itemPic(b.id)+(it.slot?ilvCorner(b.l):'')+(cmp?badgePic(wearCmp(b)):'')+(it.slot&&wiz.keep[b.id]?'<i class="star">★</i>':'')+(b.n>1?'<small>'+b.n+'</small>':b.e?'<small class="'+enchCls(b.e)+'">+'+b.e+'</small>':''):'')+'</div>'}
+function slotCell(sl){const id=inv.equip[sl],it=id&&ITEMS[id],e=inv.ench[sl],sel=charSel&&charSel.slot===sl;
+  return '<div class="dslot'+(sel?' sel':'')+(it?' full':'')+'" data-act="pickslot" data-slot="'+sl+'"'+(it?' title="'+enchName(it,e)+'" style="border-color:'+RAR[it.rar]+'"':'')+'>'+
+    (it?itemPic(id)+ilvCorner(inv.lv[sl])+(wiz.keep[id]?'<i class="star">★</i>':'')+(e?'<small class="'+enchCls(e)+'">+'+e+'</small>':''):'<span class="q">'+SLOTS.find(x=>x[0]===sl)[1]+'</span>')+'</div>'}
+// Coin, orbs and dust on one line, and the orb buttons when they can be used (make: anywhere; buy: the gem cutter or Marrow).
+const purse=()=>{const orbs=bagCount('orb1'),show=orbs||inv.dust||canBuyOrb()||wiz.orb;
+  return '<span class="cop">'+inv.copper+' copper</span>'+(show?'<span>Orbs '+orbs+' · Dust '+inv.dust+'/'+LOOT.dustPerOrb+'</span>':'')};
+const orbRow=()=>{const h=(inv.dust>=LOOT.dustPerOrb?'<button data-act="makeorb">Make orb · '+LOOT.dustPerOrb+' dust</button>':'')+(canBuyOrb()?'<button data-act="buyorb">Buy orb · '+LOOT.orbPrice+' copper</button>':'');
+  return h?'<div class="orbrow">'+h+'</div>':''};
 // Tapping a townsperson (v0.158): walk up if they're far, then they say a line and open what they do.
 function folkTap(n){if(Math.hypot(player.x-n.x,player.y-n.y)<FOLK_REACH){folkOpen(n);return}
   const g=walkGoal(player,n.x,n.y+10);player.tx=g.x;player.ty=g.y;player.tapGoal=g;player.stuckT=0;player.sit=false;player.folkGoal={n:n,area:curArea()}}
@@ -552,39 +649,35 @@ function folkOpen(n){const d=TOWNSFOLK[n.folk];player.dir=n.x>player.x?1:-1;
   if(n.folk==='wizard'){openModal('orbUI');return} // the wizard talks you through the quest line in his orb (v0.241)
   if(n.folk==='stable'){openModal('stableUI');return} // SB1 (owner, Dec 14): he sells your first horse (js/mount.js), not the wizard
   if(n.folk==='fisher'||n.folk==='smith')return;    // they only talk (the smith mended gear until Nov 29, when repairs were cut; his new work comes later)
-  charTab=n.folk==='bank'?'bank':'char';charSel=null;openModal('charUI')}
+  charTab=n.folk==='bank'?'bank':n.folk==='gems'?'gear':'char';charSel=null;openModal('charUI')}
 function renderChar(){
   document.querySelectorAll('#ctabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===charTab));
-  const L=player.lvl;$('ctitle').textContent=C.name+' · Lv '+L;let h='';
+  // On a big desktop screen the window is enlarged by a fraction, so the pictures take the nearest size that is still whole pixels.
+  $('charUI').style.setProperty('--pic',Math.round(2*UIZ)/UIZ);
+  const L=player.lvl,near=nearMerchant();let h='';
   if(charTab==='bank'){
     // The bank (v0.158, Town 1): one shared vault for every character on this phone, opened at the banker. Tap a bag
     // item to put it in, tap a vault item to take it out. Copper stays on you.
     const here=atBank();
-    h+='<div class="bhead"><span>Bank '+bank.slots.filter(Boolean).length+'/'+bank.slots.length+'</span><span class="q">'+(here?'tap to move items':'visit the banker in Town 1')+'</span></div>';
-    h+='<div class="bag8">'+bank.slots.map((b,i)=>{const it=b&&ITEMS[b.id];return '<div class="bc8"'+(here&&it?' data-act="bankout" data-i="'+i+'"':'')+(it?' style="border-color:'+RAR[it.rar]+'"':'')+'>'+(it?'<span style="color:'+RAR[it.rar]+';font-size:'+fitPx(shortName(it.name))+'px">'+(b.e?'+'+b.e+' ':'')+shortName(it.name)+'</span>'+(b.n>1?'<small>'+b.n+'</small>':''):'')+'</div>'}).join('')+'</div>';
-    h+='<div class="bhead"><span>Your bags</span></div><div class="bag8">'+inv.bags.map((b,i)=>{const it=b&&ITEMS[b.id];return '<div class="bc8"'+(here&&it?' data-act="bankin" data-i="'+i+'"':'')+(it?' style="border-color:'+RAR[it.rar]+'"':'')+'>'+(it?'<span style="color:'+RAR[it.rar]+';font-size:'+fitPx(shortName(it.name))+'px">'+(b.e?'+'+b.e+' ':'')+shortName(it.name)+'</span>'+(b.n>1?'<small>'+b.n+'</small>':''):'')+'</div>'}).join('')+'</div>';
+    h+='<div class="bhead"><span>Bank '+bank.slots.filter(Boolean).length+'/'+bank.slots.length+'</span><span class="q">'+(here?'Tap to move items':'Visit the banker in Town 1')+'</span></div>';
+    h+='<div class="bag8">'+bank.slots.map((b,i)=>itemCell(b,here&&b&&'bankout',i)).join('')+'</div>';
+    h+='<div class="bhead"><span>Your bags</span></div><div class="bag8">'+inv.bags.map((b,i)=>itemCell(b,here&&b&&'bankin',i)).join('')+'</div>';
   }
   else if(charTab==='char'){
-    const near=nearMerchant();
-    h+='<div class="doll"><div class="dcol">'+DOLL_L.map(slotCell).join('')+'</div><div class="dfig"><canvas id="dollcv" width="15" height="18"></canvas></div><div class="dcol">'+DOLL_R.map(slotCell).join('')+'</div>';
-    h+='<div class="dstats"><div>HP <b>'+maxHP(L)+'</b></div>'+(C.mana?'<div>Mana <b>'+maxMP(L)+'</b></div>':'')+
-      STAT_KEYS.map(k=>'<div>'+k[1]+' <b>'+r1(stat(k[0]))+'</b></div>').join('')+'<div>Crit <b>'+r1(critChance()*100)+'%</b></div>'+'<div class="cop">'+inv.copper+' copper</div></div></div>';
-    // Enchanting (v0.100): orbs and dust at a glance; at the gem cutter (v0.168) make or buy orbs.
+    h+='<div class="bag8">'+inv.bags.map((b,i)=>itemCell(b,'pick',i,charSel&&charSel.bag===i,true)).join('')+'</div>';
+    if(inv.over.length)h+='<div class="bwait">'+inv.over.length+' more waiting: free a square</div>';
+    h+='<div class="bfoot"><span>Bags '+inv.bags.filter(Boolean).length+'/'+inv.bags.length+'</span>'+purse()+'</div>';
+    // Marrow buys all junk in one tap (junk rarity only; keys, orbs and gear never count).
+    if(near){const c=junkWorth();h+='<button data-act="selljunk" class="sellall"'+(c?'':' disabled')+'>'+(c?'Sell all junk · <span class="cop">'+c+' copper</span>':'No junk to sell')+'</button>'}
+    h+=orbRow();
+  }
+  else if(charTab==='gear'){
     // Gem cutter's first-enchant walk-through (owner, Nov 29): shown at the gem cutter until your first enchant or "Got it".
-    if(canEnchant()&&wiz.orb&&!wiz.gemTip)h+='<div class="gemtip"><b>Your first enchant</b><br>1. Tap a piece of gear you are wearing (the squares around your picture).<br>2. Tap <b>Enchant to +1</b> below. It costs 1 Enchant Orb and '+LOOT.enchFee[0]+' copper, and it never fails.<br>Each step makes the item '+Math.round(LOOT.enchStep*100)+'% stronger, up to +'+LOOT.enchMax+'.<button data-act="gemtip">Got it</button></div>';
-    // Dust is a counter since save v8 (no bag square); Make orb works anywhere now (also in the Wizard's Orb).
-    const orbs=bagCount('orb1'),dust=inv.dust,fire=canEnchant()||canBuyOrb(),ench=canEnchant();
-    if(orbs||dust||fire||wiz.orb)h+='<div class="bhead"><span style="color:'+RAR.orb+';white-space:nowrap">Orbs '+orbs+' · Dust '+dust+'/'+LOOT.dustPerOrb+'</span>'+(ench?'':'<span class="q">enchant at the gem cutter</span>')+'</div>';
-    if(fire||dust>=LOOT.dustPerOrb)h+='<div class="orbrow">'+(dust>=LOOT.dustPerOrb?'<button data-act="makeorb" class="sellall">Make orb · '+LOOT.dustPerOrb+' dust</button>':'')+(canBuyOrb()?'<button data-act="buyorb" class="sellall">Buy orb · '+LOOT.orbPrice+' copper</button>':'')+'</div>';
-    const used=inv.bags.filter(Boolean).length;
-    h+='<div class="bhead"><span>Bags '+used+'/'+inv.bags.length+'</span>'+(inv.over.length?'<span class="q" style="color:#ff8a80">'+inv.over.length+' waiting: free a square</span>':'')+(near?'<span class="q">Marrow is buying</span>':'')+'</div>'; // v0.60: no sell note where there's no merchant
-    if(near)h+='<button data-act="selljunk" class="sellall">Sell all junk</button>';
-    h+='<div class="bag8">';
-    inv.bags.forEach((b,i)=>{const it=b&&ITEMS[b.id],sel=charSel&&charSel.bag===i;
-      h+='<div class="bc8'+(sel?' sel':'')+'" data-act="pick" data-i="'+i+'"'+(it?' style="border-color:'+RAR[it.rar]+'"':'')+'>'+
-        (it?(it.slot&&wiz.keep[b.id]?'<i class="star">★</i>':'')+(it.slot?ilvCorner(b.l):'')+'<span style="color:'+RAR[it.rar]+';font-size:'+fitPx(shortName(it.name))+'px">'+shortName(it.name)+'</span>'+(b.n>1?'<small>×'+b.n+'</small>':b.e?'<small class="'+enchCls(b.e)+'" style="color:'+RAR.orb+'">+'+b.e+'</small>':''):'')+'</div>'});
-    h+='</div>';
-    h+='<div class="idet">'+detailStrip(near)+'</div>';
+    if(canEnchant()&&wiz.orb&&!wiz.gemTip)h+='<div class="gemtip">Your first enchant<br>1. Tap a piece of gear you are wearing (the squares around your picture).<br>2. Tap Enchant to +1 below. It costs 1 Enchant Orb and '+LOOT.enchFee[0]+' copper, and it never fails.<br>Each step makes the item '+Math.round(LOOT.enchStep*100)+'% stronger, up to +'+LOOT.enchMax+'.<button data-act="gemtip">Got it</button></div>';
+    h+='<div class="doll"><div class="dcol two">'+DOLL_L.map(slotCell).join('')+'</div><div class="dfig"><canvas id="dollcv" width="15" height="18"></canvas><span>'+C.name+'<br>Lv '+L+'</span></div><div class="dcol">'+DOLL_R.map(slotCell).join('')+'</div>';
+    const row=(n,v)=>'<div><span>'+n+'</span><span>'+v+'</span></div>';
+    h+='<div class="dstats">'+row('HP',maxHP(L))+(C.mana?row('Mana',maxMP(L)):'')+STAT_KEYS.map(k=>row(k[1],r1(stat(k[0])))).join('')+row('Crit',r1(critChance()*100)+'%')+'</div></div>';
+    h+='<div class="bfoot">'+purse()+(canEnchant()||!bagCount('orb1')?'':'<span class="q">Enchant at the gem cutter</span>')+'</div>'+orbRow();
   }else{
     // Collection log (owner backlog, like OSRS): named, bosses and rares grouped by area, each with every item it can drop for
     // your class by its real name (owner, Nov 29: so you can hunt a boss for a drop), slain or not. Found ones are in their
@@ -606,7 +699,9 @@ function renderChar(){
     rest.forEach(n=>{h+='<div class="jrow"><span>'+cap(n.replace(/^an? /,''))+'</span><span class="q">×'+kills[n].count+'</span></div>'});
   }
   $('cbox').innerHTML=h;
-  const cv=$('dollcv');if(cv){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;const im=playerImg();cv.width=im.w;cv.height=im.h;x.drawImage(im.c,0,0)} // drawn at 1x, scaled up 4x by CSS so pixels stay crisp
+  const d=(charTab==='char'||charTab==='gear')?detailStrip(near):'';$('cdet').innerHTML=d;$('cdet').style.display=d?'':'none';
+  if(d){const s=$('cbox').querySelector('.sel');if(s)s.scrollIntoView({block:'nearest'})} // the card takes room: keep the tapped square in sight
+  const cv=$('dollcv');if(cv){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;const im=playerImg();cv.width=im.w;cv.height=im.h;x.drawImage(im.c,0,0);const k=Math.max(1,Math.floor(Math.min(66/im.w,100/im.h)*UIZ))/UIZ;cv.style.width=im.w*k+'px';cv.style.height=im.h*k+'px'} // drawn at 1x, shown at a whole number of screen pixels
 }
 /* ---------- The Wizard's Orb (owner, Nov 29) ----------
    The wizard's gift, carried like a key (no bag square). Tapping it in the top bar opens this panel over the running game:
@@ -659,34 +754,38 @@ function journalCard(id,type){
   else if(it.desc)h+='<br>'+it.desc;
   return h+'<div class="acts"><button data-act="jclose">Close</button></div>';
 }
-// The strip under the bags: what's selected, its stats, how it compares to what you wear, and what you can do with it.
+// The card at the foot of the sheet: what's selected, its stats, how it compares to what you wear, and what you can do with it.
+// Equip leads; Break down and Destroy sit apart on the far right in a warning red, so a thumb going for Equip never hits them.
+const cardHead=(id,e,n,sub)=>itemPic(id)+'<div class="ihead"><span class="'+enchCls(e)+'" style="color:'+RAR[ITEMS[id].rar]+'">'+enchName(ITEMS[id],e)+(n>1?' ×'+n:'')+'</span><span class="q">'+sub+'</span></div>';
 function detailStrip(near){
-  if(!charSel)return '<span class="q">Tap a bag item or a worn slot to see it here.</span>';
+  if(!charSel)return '';
   if(charSel.slot){const sl=charSel.slot,id=inv.equip[sl],it=id&&ITEMS[id],nm=SLOTS.find(x=>x[0]===sl)[1];
-    if(!it)return '<b>'+nm+'</b> <span class="q">· empty. Equip something from your bags.</span>';
+    if(!it)return '<span class="q">'+nm+' is empty. Equip something from your bags.</span>';
     const e=inv.ench[sl]||0;
     // Enchant button: one orb plus a copper fee that grows with each step; only at the gem cutter.
-    const eb=e>=LOOT.enchMax?'<button disabled>+'+LOOT.enchMax+' (max)</button>':canEnchant()?'<button data-act="enchant">Enchant to +'+(e+1)+' · 1 orb + '+LOOT.enchFee[e]+'c</button>':'';
-    return '<b class="'+enchCls(e)+'" style="color:'+RAR[it.rar]+'">'+enchName(it,e)+'</b><br><span class="q">'+nm+' · '+it.rar+lvTag(inv.lv[sl])+' · worn</span><br>'+(itemStats(it,e,inv.lv[sl])||'No stats')+trickLine(it)+
-      (e?' <span class="q">(+'+r1(e*LOOT.enchStep*100)+'%)</span>':'')+(!canEnchant()&&e<LOOT.enchMax&&bagCount('orb1')?'<br><span class="q">Enchant it at the gem cutter in Town 1.</span>':'')+
-      '<div class="acts"><button data-act="unequip">Take off</button>'+eb+starBtn(id)+'</div>'}
-  const b=inv.bags[charSel.bag];if(!b)return '<span class="q">Tap a bag item or a worn slot to see it here.</span>';
-  const it=ITEMS[b.id],be=b.e||0;let h='<b class="'+enchCls(be)+'" style="color:'+RAR[it.rar]+'">'+enchName(it,be)+'</b>'+(b.n>1?' ×'+b.n:'')+'<br><span class="q">'+(it.slot?SLOTS.find(x=>x[0]===it.slot)[1]+' · '+it.rar+lvTag(b.l):(it.desc||'Junk'))+' · sells for '+it.value*b.n+'c</span>';
-  let move='';
-  if(it.slot){h+='<br>'+(itemStats(it,be,b.l)||'No stats')+trickLine(it);const cur=inv.equip[it.slot]&&ITEMS[inv.equip[it.slot]],ce=inv.ench[it.slot]||0,cl=inv.lv[it.slot];
+    const eb=e>=LOOT.enchMax?'<button disabled>+'+LOOT.enchMax+' (max)</button>':canEnchant()?'<button data-act="enchant" class="main">Enchant to +'+(e+1)+'<small>1 orb + '+LOOT.enchFee[e]+' copper</small></button>':'';
+    return '<div class="itop">'+cardHead(id,e,1,nm+' · '+it.rar+lvTag(inv.lv[sl])+' · worn')+'</div><div class="ibody">'+(itemStats(it,e,inv.lv[sl])||'No stats')+
+      (e?' <span class="q">(+'+r1(e*LOOT.enchStep*100)+'%)</span>':'')+trickLine(it)+(!canEnchant()&&e<LOOT.enchMax&&bagCount('orb1')?'<br><span class="q">Enchant it at the gem cutter in Town 1.</span>':'')+
+      '</div><div class="acts">'+eb+'<button data-act="unequip">Take off</button>'+starBtn(id)+'</div>'}
+  const b=inv.bags[charSel.bag];if(!b)return '';
+  const it=ITEMS[b.id],be=b.e||0;let move='',h='<div class="itop">'+cardHead(b.id,be,b.n,(it.slot?SLOTS.find(x=>x[0]===it.slot)[1]+' · '+it.rar+lvTag(b.l):(it.desc||'Junk'))+' · sells for '+it.value*b.n+' copper')+'</div>';
+  if(it.slot){h+='<div class="ibody">'+(itemStats(it,be,b.l)||'No stats');const cur=inv.equip[it.slot]&&ITEMS[inv.equip[it.slot]],ce=inv.ench[it.slot]||0,cl=inv.lv[it.slot];
     const diffs=STAT_KEYS.map(k=>{const d=r1((it[k[0]]||0)*enchMul(be)*ilvMul(b.l)-(cur&&cur[k[0]]||0)*enchMul(ce)*ilvMul(cl));return d?'<span class="'+(d>0?'up':'down')+'">'+k[1]+' '+(d>0?'+':'')+d+'</span>':''}).filter(Boolean);
-    h+='<br><span class="q">vs '+(cur?enchName(cur,ce)+lvTag(cl):'nothing worn')+':</span> '+(diffs.join(' · ')||'<span class="q">same</span>');
+    h+='<div class="ivs">'+badgePic(wearCmp(b))+'<span><span class="q">vs '+(cur?enchName(cur,ce)+lvTag(cl):'nothing worn')+':</span> '+(diffs.join(' · ')||'<span class="q">same</span>')+'</span></div>'+trickLine(it).replace('<br>','')+(trickLine(it)?'<br>':'');
     // Moving an enchant (v0.100): so a new drop never feels like losing your +4. The worn item's steps go onto this one as you equip it.
-    if(cur&&ce>be&&canEnchant())move='<button data-act="moveench">Equip with +'+ce+' · '+LOOT.moveFee*(ce-be)+'c</button>';
-    else if(cur&&ce>be)h+='<br><span class="q">At the gem cutter you can move your +'+ce+' onto this.</span>'}
+    if(cur&&ce>be&&canEnchant())move='<button data-act="moveench">Equip with +'+ce+'<small>'+LOOT.moveFee*(ce-be)+' copper</small></button>';
+    else if(cur&&ce>be)h+='<span class="q">At the gem cutter you can move your +'+ce+' onto this.</span>';
+    if(wiz.keep[b.id])h+='<div class="q">★ Starred: kept safe from selling, breaking down and auto-disenchant.</div>';
+    h+='</div>'}
   // Gear breaks down into orb dust (enchanted gear gives some of its orbs back); junk and keys can still be destroyed.
   // Starred kinds (Wizard's Orb, owner Nov 29) can't be sold or broken down until unstarred, so a stray tap never loses them.
   const dz=it.slot?dustFor(b):0,kept=it.slot&&wiz.keep[b.id];
-  return h+(kept?'<br><span class="q">★ Starred: kept safe from selling, breaking down and auto-disenchant.</span>':'')+'<div class="acts">'+(it.slot?'<button data-act="equip">Equip</button>':'')+move+(near&&!kept?'<button data-act="sell">Sell</button>':'')+(it.slot?(kept?'':'<button data-act="breakdown">Break down · '+dz+' dust</button>')+starBtn(b.id):'<button data-act="destroy">Destroy</button>')+'</div>';
+  return h+'<div class="acts">'+(it.slot?'<button data-act="equip" class="main">Equip</button>':'')+move+(near&&!kept?'<button data-act="sell">Sell</button>':'')+(it.slot?starBtn(b.id)+(kept?'':'<button data-act="breakdown" class="warn">Break down<small>'+dz+' dust</small></button>'):'<button data-act="destroy" class="warn">Destroy</button>')+'</div>';
 }
+const junkWorth=()=>inv.bags.reduce((t,b)=>t+(b&&ITEMS[b.id].rar==='junk'?ITEMS[b.id].value*b.n:0),0); // what "Sell all junk" pays
 // Star an item kind: every item of that kind is kept (auto-disenchant skips it; no Sell or Break down until unstarred).
 const starBtn=id=>'<button data-act="star" data-id="'+id+'">'+(wiz.keep[id]?'★ Unstar':'☆ Star')+'</button>';
-$('cbox').addEventListener('click',e=>{
+$('cbody').addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el)return;const act=el.dataset.act;const bi=charSel&&charSel.bag!=null?charSel.bag:null;
   if(act==='bankin'||act==='bankout'){const i=+el.dataset.i,from=act==='bankin'?inv.bags:bank.slots,to=act==='bankin'?bank.slots:inv.bags,b=from[i];
     if(!b||!atBank()){}else{const st=ITEMS[b.id].slot?-1:to.findIndex(x=>x&&x.id===b.id&&!x.e&&!x.w),j=st>=0?st:to.indexOf(null); // stack plain things

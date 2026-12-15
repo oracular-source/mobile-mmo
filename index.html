@@ -6,15 +6,18 @@
 <title>Oren's Eye - Prototype</title>
 <!-- Home-screen app: opens full screen, no browser bars -->
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-180.png?v=0.564">
-<link rel="icon" href="icon-192.png?v=0.564">
+<link rel="apple-touch-icon" href="icon-180.png?v=0.565">
+<link rel="icon" href="icon-192.png?v=0.565">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Oren's Eye">
 <meta name="theme-color" content="#050507">
-<link rel="stylesheet" href="css/game.css?v=0.564">
-<link rel="stylesheet" href="css/corner.css?v=0.564">
+<link rel="stylesheet" href="css/game.css?v=0.565">
+<link rel="stylesheet" href="css/spellpad.css?v=0.565">
+<link rel="stylesheet" href="css/corner.css?v=0.565">
+<link rel="stylesheet" href="css/bags.css?v=0.565">
+<link rel="stylesheet" href="css/menu.css?v=0.565">
 </head>
 <body>
 <div id="app">
@@ -67,22 +70,21 @@
     <div id="intro" class="modal show">
       <div class="card">
         <div class="mhead"><h1>Oren's Eye</h1><button class="mx" id="introx" aria-label="Close" style="display:none">✕</button></div>
-        <p class="hint" style="margin:0 0 6px">Prototype v0.564 · pick a class</p>
+        <p class="hint" style="margin:0 0 6px">Prototype v0.565 · pick a class</p>
         <div id="clspick"></div>
         <div id="clsinfo"><div class="dfig"><canvas id="clscv" width="20" height="24"></canvas></div><div><b id="clsname"></b> <span id="clstag" class="hint"></span><div id="clsdesc" class="hint"></div></div></div>
         <button id="start" class="go">Play</button>
         <!-- What's new (owner, Dec 13: a tester asked for a changelog). Filled from CHANGES in js/data/changes.js. -->
         <details id="whatsnew"><summary>What's new</summary><div id="wnlist"></div></details>
-        <p class="hint" style="margin:6px 0 0">New here? Menu → Help.</p>
+        <p class="hint" style="margin:6px 0 0">New here? Menu → Settings → Help.</p>
       </div>
     </div>
 
-    <!-- Character screen (v0.36, owner picked B): EverQuest-style paper doll. Gear, stats and bags on one page; Journal on its own tab. -->
+    <!-- Bags, gear, bank and journal (UI2, Dec 14): one half-height sheet, opened from your portrait. Filled by renderChar (js/ui.js), styled in css/bags.css. -->
     <div id="charUI" class="modal">
       <div class="card">
-        <div class="mhead"><h1 id="ctitle">Druid</h1><button class="mx" data-close="charUI" aria-label="Close">✕</button></div>
-        <div class="tabs" id="ctabs"><button data-tab="char">Character</button><button data-tab="bank">Bank</button><button data-tab="journal">Journal</button></div>
-        <div id="cbox"></div>
+        <div class="chead"><div id="ctabs"><button data-tab="char">Bags</button><button data-tab="gear">Gear</button><button data-tab="bank">Bank</button><button data-tab="journal">Journal</button></div><button class="mx" data-close="charUI" aria-label="Close">✕</button></div>
+        <div id="cbody"><div id="cbox"></div><div id="cdet" class="idet" style="display:none"></div></div>
       </div>
     </div>
 
@@ -118,21 +120,24 @@
       </div>
     </div>
 
-    <!-- Menu (v0.35, owner picked A): one window, two tabs. Spells (swap and arrange) and Settings (four groups). -->
+    <!-- Menu (UI2, owner Dec 13): opens on 4 big buttons, each with its own page and a Back arrow (js/ui.js setMenuTab, css/menu.css).
+         Bags, map and quests open their own windows, with a Back arrow while you came from here. -->
     <div id="menuUI" class="modal">
       <div class="card">
-        <div class="mhead"><h1>Menu</h1><button class="mx" data-close="menuUI" aria-label="Close">✕</button></div>
-        <div class="tabs"><button data-tab="spells">Spells</button><button data-tab="skills">Skills</button><button data-tab="group">Group</button><button data-tab="settings">Settings</button><button data-tab="help">Help</button></div>
+        <div class="mhead"><button class="mback" id="mback" aria-label="Back"></button><h1 id="mtitle">Menu</h1><button class="mx" data-close="menuUI" aria-label="Close">✕</button></div>
+        <div class="mbody">
+        <div id="paneHome"></div>
+        <!-- Spells and the skill choices (v0.38, two versions of an ability) share one page with two tabs. -->
+        <div class="tabs" id="sptabs"><button data-tab="spells">Spells</button><button data-tab="skills">Skill choices</button></div>
         <div id="paneSpells">
-          <button class="go" id="barr">Arrange buttons on screen</button>
-          <p class="hint">Swap spells here: drag a spell onto a slot, or tap a spell and then tap a slot. Slots swap if the spell is already loaded.</p>
-          <h2>Spellbook</h2>
-          <div id="book"></div>
-          <h2>Loadout</h2>
-          <div id="slots"></div>
+          <p class="hint" id="sphint"></p>
+          <div class="sprow">
+            <div class="splist"><div id="book"></div><button id="barr">Arrange buttons on screen</button></div>
+            <div id="slots"></div>
+          </div>
         </div>
-        <!-- Skills (v0.38): the skill tree forks. Pick one of two versions of an ability; swap later at any campfire. -->
         <div id="paneSkills"><div id="forkbox"></div></div>
+        <div id="paneMaps"></div>
         <!-- Group (multiplayer step 1, js/net.js): host or join a game with a 4-letter code. -->
         <div id="paneGroup"><div id="groupbox"></div></div>
         <div id="paneSettings"><div id="setbox"></div></div>
@@ -146,9 +151,11 @@
             <li>Higher-level enemies resist more and shake off roots, snares and stuns sooner. Pulled too many? Run back to the guards.</li>
             <li><b>The orb</b> under your frame shows your quest. It flashes when there's something to turn in; tap it any time for quests, orbs and dust.</li>
             <li><b>Your frame</b> (top left) opens gear, bags and the journal. Loot goes straight to your bags.</li>
-            <li><b>Chat log</b> (tap the sword under the minimap) shows the full chat history. <b>Menu</b> (the three lines) has your spells, button layout and settings.</li>
+            <li><b>Chat log</b> (tap the sword under the minimap) shows the full chat history. <b>Menu</b> (the three lines) has your spells, bags, map, quests, group and settings.</li>
+            <li><b>Spells on your bar:</b> Menu → Spells. Tap a spell, then tap a slot (or drag it across).</li>
             <li><b>Where to go:</b> the crossroads (levels 1–3), the rat tunnel under the sinkhole, then the Sunken Graveyard to the west and its crypt.</li>
           </ul>
+        </div>
         </div>
       </div>
     </div>
@@ -169,75 +176,76 @@
   </div>
 </div>
 <!-- The game code, in load order. Plain scripts (no build step) that share one scope. -->
-<script src="js/core.js?v=0.564"></script>
-<script src="js/data/sprites.js?v=0.564"></script>
-<script src="js/data/player_dirs.js?v=0.564"></script>
-<script src="js/data/mob_ns.js?v=0.564"></script>
-<script src="js/data/mob_dirs.js?v=0.564"></script>
-<script src="js/data/mob_idle.js?v=0.564"></script>
-<script src="js/data/malrec.js?v=0.564"></script>
-<script src="js/data/weapons.js?v=0.564"></script>
-<script src="js/data/cast_hold.js?v=0.564"></script>
-<script src="js/data/looks.js?v=0.564"></script>
-<script src="js/data/offhands.js?v=0.564"></script>
-<script src="js/rng.js?v=0.564"></script>
-<script src="js/save.js?v=0.564"></script>
-<script src="js/crash.js?v=0.564"></script>
-<script src="js/map.js?v=0.564"></script>
-<script src="js/data/classes.js?v=0.564"></script>
-<script src="js/data/icons.js?v=0.564"></script>
-<script src="js/data/mobs.js?v=0.564"></script>
-<script src="js/data/portraits.js?v=0.564"></script>
-<script src="js/data/quests.js?v=0.564"></script>
-<script src="js/data/items.js?v=0.564"></script>
-<script src="js/data/tiles.js?v=0.564"></script>
-<script src="js/data/townsfolk.js?v=0.564"></script>
-<script src="js/data/horses.js?v=0.564"></script>
-<script src="js/data/sounds.js?v=0.564"></script>
-<script src="js/data/ambience.js?v=0.564"></script>
-<script src="js/data/chant_takes.js?v=0.564"></script>
-<script src="js/data/king_fx.js?v=0.564"></script>
-<script src="js/data/malrec_finale_fx.js?v=0.564"></script>
-<script src="js/data/testing.js?v=0.564"></script>
-<script src="js/data/changes.js?v=0.564"></script>
-<script src="js/data/malrec_entrance.js?v=0.564"></script>
-<script src="js/data/maps/graveyard.js?v=0.564"></script>
-<script src="js/data/maps/crypt.js?v=0.564"></script>
-<script src="js/data/maps/crossroads.js?v=0.564"></script>
-<script src="js/data/maps/rat_tunnel.js?v=0.564"></script>
-<script src="js/data/maps/wolfwood.js?v=0.564"></script>
-<script src="js/data/maps/chapel.js?v=0.564"></script>
-<script src="js/data/maps/dungeon1.js?v=0.564"></script>
-<script src="js/data/maps/dungeon1_f2.js?v=0.564"></script>
-<script src="js/data/maps/town1.js?v=0.564"></script>
-<script src="js/state.js?v=0.564"></script>
-<script src="js/spawns.js?v=0.564"></script>
-<script src="js/fx.js?v=0.564"></script>
-<script src="js/audio.js?v=0.564"></script>
-<script src="js/ambience.js?v=0.564"></script>
-<script src="js/anim.js?v=0.564"></script>
-<script src="js/path.js?v=0.564"></script>
-<script src="js/combat.js?v=0.564"></script>
-<script src="js/spellinfo.js?v=0.564"></script>
-<script src="js/quest.js?v=0.564"></script>
-<script src="js/input.js?v=0.564"></script>
-<script src="js/ui.js?v=0.564"></script>
-<script src="js/world.js?v=0.564"></script>
-<script src="js/crows.js?v=0.564"></script>
-<script src="js/area.js?v=0.564"></script>
-<script src="js/update.js?v=0.564"></script>
-<script src="js/frames.js?v=0.564"></script>
-<script src="js/render.js?v=0.564"></script>
-<script src="js/talk.js?v=0.564"></script>
-<script src="js/kinghead.js?v=0.564"></script>
-<script src="js/malrec.js?v=0.564"></script>
-<script src="js/malrec_entrance.js?v=0.564"></script>
-<script src="js/malrec_finale.js?v=0.564"></script>
-<script src="js/sim.js?v=0.564"></script>
-<script src="js/dev.js?v=0.564"></script>
-<script src="js/mount.js?v=0.564"></script>
-<script src="js/minimap.js?v=0.564"></script>
-<script src="js/net.js?v=0.564"></script>
-<script src="js/main.js?v=0.564"></script>
+<script src="js/core.js?v=0.565"></script>
+<script src="js/data/sprites.js?v=0.565"></script>
+<script src="js/data/player_dirs.js?v=0.565"></script>
+<script src="js/data/mob_ns.js?v=0.565"></script>
+<script src="js/data/mob_dirs.js?v=0.565"></script>
+<script src="js/data/mob_idle.js?v=0.565"></script>
+<script src="js/data/malrec.js?v=0.565"></script>
+<script src="js/data/weapons.js?v=0.565"></script>
+<script src="js/data/cast_hold.js?v=0.565"></script>
+<script src="js/data/looks.js?v=0.565"></script>
+<script src="js/data/offhands.js?v=0.565"></script>
+<script src="js/rng.js?v=0.565"></script>
+<script src="js/save.js?v=0.565"></script>
+<script src="js/crash.js?v=0.565"></script>
+<script src="js/map.js?v=0.565"></script>
+<script src="js/data/classes.js?v=0.565"></script>
+<script src="js/data/icons.js?v=0.565"></script>
+<script src="js/data/mobs.js?v=0.565"></script>
+<script src="js/data/portraits.js?v=0.565"></script>
+<script src="js/data/quests.js?v=0.565"></script>
+<script src="js/data/items.js?v=0.565"></script>
+<script src="js/data/item_icons.js?v=0.565"></script>
+<script src="js/data/tiles.js?v=0.565"></script>
+<script src="js/data/townsfolk.js?v=0.565"></script>
+<script src="js/data/horses.js?v=0.565"></script>
+<script src="js/data/sounds.js?v=0.565"></script>
+<script src="js/data/ambience.js?v=0.565"></script>
+<script src="js/data/chant_takes.js?v=0.565"></script>
+<script src="js/data/king_fx.js?v=0.565"></script>
+<script src="js/data/malrec_finale_fx.js?v=0.565"></script>
+<script src="js/data/testing.js?v=0.565"></script>
+<script src="js/data/changes.js?v=0.565"></script>
+<script src="js/data/malrec_entrance.js?v=0.565"></script>
+<script src="js/data/maps/graveyard.js?v=0.565"></script>
+<script src="js/data/maps/crypt.js?v=0.565"></script>
+<script src="js/data/maps/crossroads.js?v=0.565"></script>
+<script src="js/data/maps/rat_tunnel.js?v=0.565"></script>
+<script src="js/data/maps/wolfwood.js?v=0.565"></script>
+<script src="js/data/maps/chapel.js?v=0.565"></script>
+<script src="js/data/maps/dungeon1.js?v=0.565"></script>
+<script src="js/data/maps/dungeon1_f2.js?v=0.565"></script>
+<script src="js/data/maps/town1.js?v=0.565"></script>
+<script src="js/state.js?v=0.565"></script>
+<script src="js/spawns.js?v=0.565"></script>
+<script src="js/fx.js?v=0.565"></script>
+<script src="js/audio.js?v=0.565"></script>
+<script src="js/ambience.js?v=0.565"></script>
+<script src="js/anim.js?v=0.565"></script>
+<script src="js/path.js?v=0.565"></script>
+<script src="js/combat.js?v=0.565"></script>
+<script src="js/spellinfo.js?v=0.565"></script>
+<script src="js/quest.js?v=0.565"></script>
+<script src="js/input.js?v=0.565"></script>
+<script src="js/ui.js?v=0.565"></script>
+<script src="js/world.js?v=0.565"></script>
+<script src="js/crows.js?v=0.565"></script>
+<script src="js/area.js?v=0.565"></script>
+<script src="js/update.js?v=0.565"></script>
+<script src="js/frames.js?v=0.565"></script>
+<script src="js/render.js?v=0.565"></script>
+<script src="js/talk.js?v=0.565"></script>
+<script src="js/kinghead.js?v=0.565"></script>
+<script src="js/malrec.js?v=0.565"></script>
+<script src="js/malrec_entrance.js?v=0.565"></script>
+<script src="js/malrec_finale.js?v=0.565"></script>
+<script src="js/sim.js?v=0.565"></script>
+<script src="js/dev.js?v=0.565"></script>
+<script src="js/mount.js?v=0.565"></script>
+<script src="js/minimap.js?v=0.565"></script>
+<script src="js/net.js?v=0.565"></script>
+<script src="js/main.js?v=0.565"></script>
 </body>
 </html>

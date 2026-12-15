@@ -1,0 +1,57 @@
+/* Spell buttons, Back / Next, Sit and the pet buttons in the Grave-iron look (UI1, Dec 14). Loads after game.css, so it wins.
+   Same iron as the top frames (end of game.css): charcoal rim, thin lighter line along the inner top, near-black face, plain
+   sans text. Gold only for what is queued, newly learned, picked or switched on. */
+#controls .gb,#controls .gtb{box-sizing:border-box;font-family:system-ui,-apple-system,Roboto,'Segoe UI',sans-serif;font-weight:400;letter-spacing:0;
+  background:rgba(17,17,21,.92);border:2px solid #45454c;border-radius:3px;color:#e8e4da;text-shadow:0 1px 1px #000,0 0 2px #000;
+  box-shadow:inset 0 0 0 1px #24242a,inset 0 2px 0 #34343b,0 2px 5px rgba(0,0,0,.6)}
+#controls .gb{line-height:1.1}
+/* Slot 1 is the attack Auto keeps casting: a slightly paler rim, nothing louder. */
+#controls .gb.main{border-color:#66666e}
+#controls .gb .ic{margin:0 0 1px}
+/* Name, cost and key sit above the cooldown shade so they stay readable. */
+#controls .gb .sn{white-space:nowrap;position:relative;z-index:2}
+#controls .gb .nm,#controls .gb .hk{z-index:2}
+#controls .gb .nm{right:2px;top:1px;font-size:10px;line-height:11px;color:#a9c8f8;font-variant-numeric:tabular-nums}
+body.mouse #controls .gb .hk{left:3px;top:1px;font-size:10px;line-height:11px;color:#a19d93;opacity:1}
+
+/* Cooldown: the shade drains down, the picture and name dim, and the seconds stand in front. */
+#controls .gb .cd{background:rgba(0,0,0,.45);z-index:1}
+#controls .gb .cdt{z-index:2;top:calc(50% - 4px);font-size:22px;line-height:22px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 2px #000,0 0 3px #000,0 1px 3px #000}
+#controls .gb .cdt:not(:empty)~.ic{opacity:.5}
+#controls .gb .cdt:not(:empty)~.sn{color:#8d8a83}
+/* Not enough mana: the picture greys and the cost turns red. */
+#controls .gb.nomana .ic{filter:grayscale(.75) brightness(.6)}
+#controls .gb.nomana .sn{color:#8d8a83}
+#controls .gb.nomana .nm{color:#ff6b5b}
+#controls .gb.lock{opacity:.4}
+#controls .gb.nospell{background:rgba(17,17,21,.5);border-color:#2e2e35;box-shadow:none}
+#controls .gb .nil{color:#6f6c67}
+#controls .gb.playing{box-shadow:inset 0 0 0 2px #7fd1a0}
+
+/* Pressed: the rim and face light up, bone coloured. */
+#controls .gb.flash,#controls .gtb.flash,#controls .gb:active,#controls .gtb:active{background:#35322e;border-color:#a8a296}
+
+/* Queued, newly learned, arranging */
+#controls .gb.queued{border-color:#c9a640!important}
+/* Gold dashes march round the inner edge, clear of the name and the cost. */
+#controls .gb.queued::after{z-index:1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='46' viewBox='0 0 50 46' preserveAspectRatio='none'%3E%3Crect x='1' y='1' width='48' height='44' fill='none' stroke='%23ffd35a' stroke-width='2' stroke-dasharray='7 5'%3E%3Canimate attributeName='stroke-dashoffset' from='0' to='-24' dur='0.8s' repeatCount='indefinite'/%3E%3C/rect%3E%3C/svg%3E")}
+#controls .gb.newsp{border-color:#ffd27a;animation:newsp 1s ease-in-out infinite}
+#controls.arrange .gb[data-slot]{outline:1px dashed #ffd27a;outline-offset:1px}
+#controls.arrange .gb:not([data-slot]),#controls.arrange .gtb{outline:none;opacity:.45}
+#controls .gb.sel{background:#3a3420;border-color:#ffd27a}
+
+/* Back / Next: drawn arrows, because phones may swap the arrow characters for emoji. */
+#controls .gtb{display:flex;align-items:center;justify-content:center;gap:4px;padding:0}
+#controls .gtb i{width:0;height:0;border:4px solid transparent;flex:none}
+#controls .gtb i.l{border-left:0;border-right:5px solid #a8a296}
+#controls .gtb i.r{border-right:0;border-left:5px solid #a8a296}
+
+/* Sit and the pet buttons */
+#controls .gb.sitting,#controls .petcmd.held{border-color:#c9a640;color:#ffd27a}
+#controls #petpick .pall,#controls #petpick .pbrk{font-size:11px;font-weight:400;line-height:12px}
+#controls #petpick .pbrk{color:#ff9de2;border-color:#a0507a}
+#controls .gb.ppet .pn{left:2px;top:1px;font-size:10px;line-height:10px;color:#a19d93}
+#controls .gb.ppet .hpb{left:2px;right:2px;bottom:2px;height:4px;background:#09090c}
+#controls #petpick .gb.picked{border:2px solid #c9a640;background:#2a2618;box-shadow:inset 0 0 0 1px #24242a,0 2px 5px rgba(0,0,0,.6)}
+#controls #petpick .pall.picked{color:#ffd27a}
