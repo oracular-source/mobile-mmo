@@ -263,6 +263,7 @@ def game(V):
           '// Numbers only; drawn by js/render.js (p8Img). Written by tools/player_dirs_pilot.py. Pilot: the Warrior, unarmed.\n'
           'const PLAYER_DIRS=' + json.dumps({'warrior': V}, separators=(',', ':')) + ';\n')
     p = os.path.join(ROOT, 'js', 'data', 'player_dirs.js'); open(p, 'w').write(js); print(p, len(js) // 1024, 'KB')
+    print('now run: python3 tools/player_dirs_armed.py --game (puts the armed set back)')
 
 
 if __name__ == '__main__':

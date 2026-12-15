@@ -270,7 +270,7 @@ def main():
               open(os.path.join(P.HERE, 'player_dirs_warrior_armed.json'), 'w'), indent=1)
 
 
-if __name__ == '__main__' and '--notes' not in sys.argv:
+if __name__ == '__main__' and '--notes' not in sys.argv and '--game' not in sys.argv:
     main()
 
 
@@ -308,3 +308,43 @@ def notes_pictures(path):
 
 if __name__ == '__main__' and '--notes' in sys.argv:
     notes_pictures(os.path.join(ROOT, 'tools', 'art1notes', 'pictures.json'))
+
+
+# ---------- In the game (Art 1, Dec 14; owner approved round 7 at 19:57) ----------
+# The shield's side views for each off-hand look (js/data/offhands.js looks 0-3): look 0 = the approved wood forms; the
+# better shields keep the same shapes with their own iron band (x) and rim (r). H = the grip (painted as wood).
+def side_forms(form):
+    out = []
+    for look in range(4):
+        g = [list(r) for r in form]; hy = next(i for i, r in enumerate(form) if 'H' in r)
+        band = hy - 2                                        # the band sits two rows above the grip, as on the face
+        for y, r in enumerate(g):
+            for x, c in enumerate(r):
+                if c == '.' or c == 'H': continue
+                if look >= 2 and (x == 0 or r[x - 1] == '.'): r[x] = 'r'    # iron rim on the outer column
+                if look >= 1 and y == band: r[x] = 'x'
+        out.append([''.join(r) for r in g])
+    return out
+
+
+def game_armed():
+    """Adds the armed set to js/data/player_dirs.js as PLAYER_DIRS.warrior.arm (drawn by js/render.js p8Img):
+    V = body per view and frame, w = sword grip [x, y, 1 = in front of the body], o = shield [side, x, y, front, drop],
+    sh = the side forms per shield look ('face' = the look's own picture from js/data/offhands.js)."""
+    V, GRIP, SHIELD = views(P.load())
+    names = []; sh = {}; o = {}
+    for v, (g, a, lay) in SHIELD.items():
+        if g == FACE: k = 'face'
+        else:
+            k = next((n for n, f in names if f == g), None)
+            if not k: k = ['rim', 'sliver', 'edge'][[len(g[0]) == 1 and len(g) == 6, len(g[0]) == 2, len(g) == 4].index(True)]; names.append((k, g)); sh[k] = side_forms(g)
+        o[v] = [k, a[0], a[1], int(lay == 'front'), 1 if len(g[0]) >= 4 else 2]
+    arm = {'V': V, 'w': {v: [g[0][0], g[0][1], int(g[1] == 'front')] for v, g in GRIP.items()}, 'o': o, 'sh': sh}
+    p = os.path.join(ROOT, 'js', 'data', 'player_dirs.js'); s = open(p).read()
+    head, body = s.split('const PLAYER_DIRS=', 1); d = json.loads(body.rstrip().rstrip(';')); d['warrior']['arm'] = arm
+    head = head.replace('Pilot: the Warrior, unarmed.', "Pilot: the Warrior,\n// unarmed (the 8 views) and armed (arm: V bodies, w sword grip, o shield spot, sh shield sides; tools/player_dirs_armed.py --game).")
+    open(p, 'w').write(head + 'const PLAYER_DIRS=' + json.dumps(d, separators=(',', ':')) + ';\n'); print(p, len(json.dumps(d)) // 1024, 'KB')
+
+
+if __name__ == '__main__' and '--game' in sys.argv:
+    game_armed()

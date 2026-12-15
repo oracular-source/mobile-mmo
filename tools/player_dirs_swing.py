@@ -1,0 +1,134 @@
+"""Draft (Art 1, card P8, Dec 14 evening): the armed Warrior's MAIN SWING in 8 directions, right-handed. Pilot: one attack,
+not in the game. Same beats as today's swing (js/anim.js ATK_T warrior main: 0.2 s wind-up, 0.08 s strike): the sword goes
+up and back, then comes down toward where he faces. Built on the approved armed bodies (player_dirs_armed.py round 7): same
+head, torso, legs and shield; only the sword arm, the sword's angle and the stride change.
+Angles are clockwise from straight up and use only clean slants (45 and 27 degrees off a quarter turn, tiltRows in render.js).
+Run: python3 tools/player_dirs_swing.py -> docs/media/clips/<TAG>*.gif"""
+import json, os, sys
+_a = sys.argv; sys.argv = [_a[0], '--game-lib', '--notes-lib']
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import player_dirs_pilot as P
+import importlib.util
+from PIL import Image
+src = open(os.path.join(P.HERE, 'player_dirs_armed.py')).read().replace("if __name__ == '__main__'", 'if False')
+A = {'__name__': 'armed', '__file__': os.path.join(P.HERE, 'player_dirs_armed.py')}
+exec(compile(src, 'player_dirs_armed.py', 'exec'), A)
+TAG = 'v0.527-p8s1-'
+ORDER = A['ORDER']; INK = '#0b0a0f'
+PAD = 12; CW = 15 + PAD * 2; CH = 18 + PAD + 6
+
+# view: (shoulder, wind (fist, angle, front), strike (fist, angle, front, body shift, legs))
+SW = {
+ 'e':  ((7, 8),  ((5, 5), -45, 1),  ((12, 9), 108, 1, (1, 0), 'a')),
+ 'se': ((4, 8),  ((2, 5), -27, 0),  ((8, 11), 135, 1, (1, 0), 'a')),
+ 's':  ((4, 8),  ((2, 5), -27, 0),  ((4, 11), 180, 1, (0, 1), 'a')),
+ 'sw': ((4, 8),  ((2, 5), 27, 0),   ((1, 11), 225, 1, (-1, 0), 'b')),
+ 'w':  ((4, 8),  ((4, 4), 45, 0),   ((1, 9), 252, 0, (-1, 0), 'a')),
+ 'nw': ((10, 8), ((12, 5), 45, 0),  ((11, 2), -45, 0, (-1, 0), 'a')),
+ 'n':  ((10, 8), ((12, 6), 135, 1), ((11, 4), 0, 0, (0, -1), 'a')),
+ 'ne': ((10, 8), ((11, 5), -27, 1), ((13, 7), 45, 1, (1, 0), 'b')),
+}
+
+
+def tilted(rows, gr, deg):
+    """The game's own slant (render.js tiltRows) plus its quarter turns: {(x, y): letter} from the grip."""
+    js = ("const s=require('fs').readFileSync(%r,'utf8');const f=n=>{const a=s.indexOf('function '+n+'(');let i=s.indexOf('{',s.indexOf(')',a)),d=0,j=i;"
+          "for(;;j++){if(s[j]==='{')d++;if(s[j]==='}'&&!--d)break}return s.slice(a,j+1)};eval(f('tiltSlope')+f('tiltOff')+f('tiltRows')+"
+          "';globalThis.T=tiltRows');process.stdout.write(JSON.stringify(T(%s,%d,%d,1)))") % (os.path.join(P.ROOT, 'js/render.js'), json.dumps(rows), gr, deg)
+    r = A['node'](js); g, gy, k = r['rows'], r['gr'], r['k'] % 4
+    gx = next(i for i, c in enumerate(g[gy]) if c in 'oOIi')
+    out = {}
+    for y, row in enumerate(g):
+        for x, c in enumerate(row):
+            if c == '.': continue
+            u, v = x - gx, y - gy
+            for _ in range(k): u, v = -v, u
+            out[(u, v)] = c
+    return out
+
+
+def line(a, b):
+    n = max(abs(b[0] - a[0]), abs(b[1] - a[1]), 1)
+    return [(round(a[0] + (b[0] - a[0]) * i / n), round(a[1] + (b[1] - a[1]) * i / n)) for i in range(n + 1)]
+
+
+def no_arm(v, rows, w):
+    """The body without its sword arm: east already hangs it over the middle; the others have it held out to one side."""
+    t = [list(r) for r in rows]
+    for y in (7, 8, 9):
+        if v == 'e': t[y] = list('....kHnnnNk....'); continue
+        if v == 'w':
+            t[y] = list('....kHnnnNk....'); continue
+        left = v in ('s', 'se', 'sw')
+        xs = range(0, 4) if left else range(11, 15)
+        for x in xs: t[y][x] = '.'
+        t[y][3 if left else 11] = 'k'
+        if t[y][4 if left else 10] in 'sSx': t[y][4 if left else 10] = 'H' if left else 'N'
+    return [''.join(r) for r in t]
+
+
+def frame(v, kind, V, pal, SHIELD, w, look):
+    if kind == 'stand': return {(x - 6 + PAD, y - 6 + PAD): c for (x, y), c in A['compose'](V[v]['s'], pal, v, V['GRIP'], SHIELD, 1, 1).items()}
+    sh, wind, strike = SW[v]
+    (fist, deg, front), shift, legs = (wind, (0, 0), 's') if kind == 'wind' else (strike[:3], strike[3], strike[4])
+    rows = no_arm(v, V[v][legs], w)
+    body = {}
+    for y, r in enumerate(rows):
+        dx, dy = shift if y < 13 else (0, 0)
+        for x, c in enumerate(r):
+            if c != '.': body[(x + dx, y + dy)] = pal[c]
+    if shift[1] > 0:                                             # leaning down: the belt row closes the gap
+        pass
+    if shift[1] < 0:
+        for x, c in enumerate(rows[12]):
+            if c != '.': body.setdefault((x, 12), pal[c])
+    sx, sy = shift
+    S = (sh[0] + sx, sh[1] + sy); F = (fist[0] + sx, fist[1] + sy)
+    arm = {p: pal['s'] for p in line(S, F)}; arm[F] = pal['S']
+    srows, sgrip, spal = look
+    wp = {(F[0] + x, F[1] + y): spal.get(c, INK) for (x, y), c in tilted(srows, sgrip, deg).items()}
+    wp.pop(F, None)
+    nb = lambda pts: {(x + a, y + b) for x, y in pts for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))}
+    def lay(cur, pts, fr):
+        o = dict(cur)
+        for q in nb(pts) - set(pts):
+            if q not in cur: o[q] = INK
+        for q, c in pts.items():
+            if fr or q not in cur: o[q] = c
+        return o
+    cur = body
+    if SHIELD[v]:
+        g, a, lv = SHIELD[v]; hy = next(i for i, r in enumerate(g) if 'H' in r); hx = g[hy].index('H'); oy = 1 if len(g[0]) >= 4 else 2
+        sp = {(a[0] + x - hx + sx, a[1] + y - hy + oy + sy): A['SH_PAL']['q' if c == 'H' else c] for y, r in enumerate(g) for x, c in enumerate(r) if c != '.'}
+    else: sp = None
+    if sp and lv == 'back': cur = lay(cur, sp, False)
+    if front: cur = lay(cur, wp, True); cur = lay(cur, arm, True)
+    else: cur = lay(cur, arm, v not in ('w',)); cur = lay(cur, wp, False)
+    if sp and lv == 'front': cur = lay(cur, sp, True)
+    return {(x + PAD, y + PAD): c for (x, y), c in cur.items()}
+
+
+def strip(fr, views):
+    im = Image.new('RGB', (CW * len(views), CH), P.GROUND)
+    for i, v in enumerate(views):
+        for dx in range(-4, 5): im.putpixel((i * CW + PAD + 7 + dx, PAD + 17), P.SHADOW)
+        for (x, y), c in fr[v].items():
+            if 0 <= x < CW and 0 <= y < CH: im.putpixel((i * CW + x, y), A['hexc'](c))
+    return im
+
+
+def main():
+    w = P.load(); pal = dict(w['c'])
+    rc = A['node']("const fs=require('fs');const s=fs.readFileSync('%s','utf8');process.stdout.write(JSON.stringify(eval('('+s.match(/const RAG15_COMMON=(\\{[^}]*\\})/)[1]+')')))" % os.path.join(P.ROOT, 'js/data/sprites.js'))
+    pal = dict(rc, **pal); V, GRIP, SHIELD = A['views'](w); V['GRIP'] = GRIP; look = A['sword']()
+    F = {k: {v: frame(v, k, V, pal, SHIELD, w, look) for v in ORDER} for k in ('stand', 'wind', 'strike')}
+    if '--sheet' in _a:
+        im = Image.new('RGB', (CW * 8, CH * 3))
+        for j, k in enumerate(('stand', 'wind', 'strike')): im.paste(strip(F[k], ORDER), (0, j * CH))
+        im.resize((im.width * 5, im.height * 5), Image.NEAREST).save('/tmp/t/swing.png'); return
+    for half, vs in (('back', ['nw', 'n', 'ne', 'e']), ('front', ['w', 'sw', 's', 'se'])):
+        for name, ms in (('swing', [520, 200, 160]), ('swing-slow', [700, 500, 600])):
+            print(P.save(TAG + 'warrior-%s-%s.gif' % (name, half), [strip(F[k], vs) for k in ('stand', 'wind', 'strike')], ms, 8))
+
+
+if __name__ == '__main__': main()

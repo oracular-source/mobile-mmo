@@ -363,7 +363,8 @@ function mkRags(id,wid,lk,off,ol){
 // The player's picture: the rags look by default. DEV "Old look" shows the class's previous sprite
 // (or the v0.15 default skin), and "Default skin" forces the shared 12x16 body, for comparing.
 // P8 pilot (Art 1, owner Dec 14 17:04: "ship it, I want to see it in game"): the Warrior in 8 directions, standing and
-// walking, on foot with no weapon and no off-hand item (the body has no shield of its own: the game adds one only when equipped). Attacks, casts, sitting, riding and armed stay today's pictures.
+// walking, on foot, empty-handed or with his sword and shield (armed set, p8Arm below). Other players see it too.
+// Attacks, casts, sitting and riding stay today's pictures.
 // He faces the way he walks (8-way, from his smoothed movement each frame); standing still keeps that facing, turned to
 // the other side if an attack faced him left/right the other way. ?p8=0 shows today's picture.
 const P8_ON=!/[?&]p8=0\b/.test(location.search),P8_SIDE={e:1,se:1,ne:1,w:-1,sw:-1,nw:-1},P8_SWAP={e:'w',w:'e',se:'sw',sw:'se',ne:'nw',nw:'ne'},
@@ -376,14 +377,38 @@ function p8Face(e,moving){
   if(moving&&Math.hypot(e._p8vx,e._p8vy)>0.15){const i=((Math.round(Math.atan2(e._p8vy,e._p8vx)/(Math.PI/4))%8)+8)%8;e.p8v=P8_KEYS[i]}
   else if(!moving&&P8_SIDE[e.p8v]&&e.dir&&P8_SIDE[e.p8v]!==e.dir)e.p8v=P8_SWAP[e.p8v];
   return e.p8v}
-function p8Img(view){
-  if(!P8_ON||dev.skin||dev.old||typeof PLAYER_DIRS==='undefined')return null;const D=PLAYER_DIRS[CLS];if(!D||!D[view])return null;
-  const w=inv.equip.weapon,it=w&&ITEMS[w];if(it&&WEAPON_LOOKS[it.wt]&&it.look&&CLASS_WEAPON[CLS])return null; // armed: today's picture
-  if(inv.equip.offhand)return null; // an equipped off-hand item (the Warrior's shield) is drawn on today's picture for now
-  const lk=gearLk(inv.equip),k='p8|'+CLS+'|'+view+'|'+lk.chest+lk.head+lk.legs;
-  if(!IMG[k]){const V=D[view],pal=Object.assign({},RAG15_COMMON,PLAYER15[CLS].c,dressPal(CLS,lk)),d=r=>dress(r,CLS,lk),mid=V.s[0].length>>1,
-    im=mkH(d(V.s),pal,mid);im.steps=[mkH(d(V.a),pal,mid),mkH(d(V.b),pal,mid)];im.fo=feetX(V.s)-mid;IMG[k]=im}
+// Who wears what: you (no e), or another player (e, from js/net.js).
+function p8Img(view,e){
+  if(!P8_ON||(!e&&(dev.skin||dev.old))||typeof PLAYER_DIRS==='undefined')return null;const cls=e?e.cls:CLS,D=PLAYER_DIRS[cls];if(!D||!D[view])return null;
+  const eq=e?{chest:e.ch,head:e.hd,legs:e.lg}:inv.equip,w=e?e.w:eq.weapon,it=w&&ITEMS[w],wid=it&&WEAPON_LOOKS[it.wt]&&it.look&&CLASS_WEAPON[cls]?w:'',
+    oid=e?e.oh:eq.offhand,ol=offLook(cls,oid),A=D.arm;
+  if((wid||oid)&&!A)return null; // a class without its armed views yet: today's picture
+  const lk=gearLk(eq),k='p8|'+cls+'|'+view+'|'+lk.chest+lk.head+lk.legs+'|'+wid+'|'+ol;
+  if(!IMG[k]){const V=(wid?A.V:D)[view],pal=Object.assign({},RAG15_COMMON,PLAYER15[cls].c,dressPal(cls,lk)),mid=V.s[0].length>>1,
+    // a shield with no sword keeps the empty-handed body (the armed one holds its fist out for the grip)
+    d=r=>{const q=dress(r,cls,lk);return wid||ol?p8Arm(q,pal,view,A,cls,wid,ol):mkH(q,pal,mid)},im=d(V.s);
+    im.steps=[d(V.a),d(V.b)];im.fo=feetX(V.s)-mid;IMG[k]=im}
   return IMG[k]}
+// The armed views (Art 1, owner approved round 7, Dec 14): the sword upright in his right hand and the shield on his left
+// arm, each in front of or behind the body as that view needs (PLAYER_DIRS[cls].arm, from tools/player_dirs_armed.py).
+// Drawn on one grid like the approved draft: what's behind goes first, outlines only fill empty pixels, his fist closes
+// over the sword's grip, the shield covers the hand. The canvas grows evenly left and right, and at the top; feet stay put.
+function p8Arm(rows,pal,view,A,cls,wid,ol){
+  const P=new Map(),key=(x,y)=>(x+64)*256+y+64,INK='#0b0a0f',items=[];
+  rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.'&&pal[r[x]])P.set(key(x,y),pal[r[x]])});
+  if(wid){const t=ITEMS[wid],T=WEAPON_LOOKS[t.wt],L=T[t.look]||T[Math.min(4,t.look)],g=A.w[view];items.push({g:L[0],hx:L[0][L[1]].length>>1,hy:L[1],p:weaponPal(cls,wid),x:g[0],y:g[1],f:g[2],fist:1})}
+  if(ol){const O=OFFHAND_LOOKS[cls],pink=ol[0]==='p',n=pink?1:+ol,L=O.looks[n]||O.looks[1],s=A.o[view],g=s[0]==='face'?L.g:A.sh[s[0]][n],hy=g.findIndex(r=>r.indexOf('H')>=0);
+    items.push({g:g,hx:g[hy].indexOf('H'),hy:hy,p:pink?pinkPal(L.p,OFFHAND_PINK[ol.slice(1)]||OFFHAND_PINK.mal):L.p,x:s[1],y:s[2]+s[4],f:s[3]})}
+  items.sort((a,b)=>a.f-b.f).forEach(q=>{const pts=new Map(),grip=q.fist?key(q.x,q.y):-1;
+    q.g.forEach((r,y)=>{for(let x=0;x<r.length;x++){const gr=x===q.hx&&y===q.hy;if(r[x]==='.'||(gr&&q.fist))continue;
+      pts.set(key(q.x+x-q.hx,q.y+y-q.hy),q.p[r[x]==='H'?'q':r[x]]||INK)}});
+    const had=new Set(P.keys());
+    pts.forEach((c,k)=>[k+256,k-256,k+1,k-1].forEach(o=>{if(!had.has(o)&&!pts.has(o)&&o!==grip)P.set(o,INK)}));
+    pts.forEach((c,k)=>{if(q.f||!had.has(k))P.set(k,c)})});
+  const W=rows[0].length,H=rows.length;let x0=0,x1=W-1,y0=0,y1=H-1;P.forEach((c,k)=>{const x=(k>>8)-64,y=(k&255)-64;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
+  const pad=Math.max(-x0,x1-W+1),o=[],cp={},ch={};let n=0;
+  for(let y=y0;y<=y1;y++){let r='';for(let x=-pad;x<W+pad;x++){const c=P.get(key(x,y));if(!c){r+='.';continue}if(!ch[c]){ch[c]=String.fromCharCode(0x100+n++);cp[ch[c]]=c}r+=ch[c]}o.push(r)}
+  const im=mk(o,cp);im.by=y1-H+1;im.pad=pad;return im}
 function playerImg(){
   if(dev.skin||(dev.old&&!C.sprite)){const k='skin_'+CLS;if(!IMG[k])IMG[k]=mkSkin(CLS)||IMG.druid;return IMG[k]}
   if(dev.old)return IMG[C.sprite];
@@ -1090,12 +1115,12 @@ function render(){
       const lo=pp&&leapOff(player)||{dx:0,dy:0}; // a Monk's leap: drawn back toward where he jumped from for its first frames
       // Shadow under the feet: the feet column measured from the standing picture, mirrored when facing left.
       const sd=pp?player.dir:player.dir*WALK_FLIP; // standing/walking pictures are drawn mirrored (WALK_FLIP), poses aren't
-      const fo=pim&&pim.fo||0;if(riding()&&!player.sit)shadow(player.x,player.y,rideView(moving)?9:14); /* narrower from the front or back */else shadow(Math.round(player.x)+lo.dx+(sd<0?-fo:fo),player.y+lo.dy,5);
+      const i8=!pp&&!player.sit&&!(player.fd>0)&&!riding()&&p8Img(p8Face(player,moving)); // P8: the Warrior faces the way he walks
+      const fo=i8?(sd<0?-i8.fo:i8.fo):pim&&pim.fo||0;if(riding()&&!player.sit)shadow(player.x,player.y,rideView(moving)?9:14); /* narrower from the front or back */else shadow(Math.round(player.x)+lo.dx+(sd<0?-fo:fo),player.y+lo.dy,5);
       if(hidden())lx.globalAlpha=0.4; // hidden Rogue draws see-through
       if(riding()&&!player.sit&&!(player.fd>0)){drawMounted(pim,moving);lx.globalAlpha=1}
       else if(pp)drawPose(moving&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,player.x+lo.dx,player.y+1+lo.dy,player.dir); // attack or cast pose (js/anim.js); legs keep walking
-      else{const v8=p8Face(player,moving),i8=!player.sit&&!(player.fd>0)&&p8Img(v8); // P8: the Warrior faces the way he walks
-        if(i8){const w8=walkFrame(i8,player.walk,moving);drawSprite(w8.im,player.x,player.y+1,1,w8.bob,false)}
+      else{if(i8){const w8=walkFrame(i8,player.walk,moving);drawSprite(w8.im,player.x,player.y+1,1,w8.bob,false)}
         else drawSprite(wf.im,player.x,player.y+1,player.dir*WALK_FLIP,wf.bob,player.sit||player.fd>0)}
       lx.globalAlpha=1;
       // Channel glow (character lane, owner Nov 27): a spell with a cast time charges at the staff tip (or the hand, or in
@@ -1135,10 +1160,11 @@ function render(){
     if(e.net){const im=peerImg(e),wf=walkFrame(im,e.walk,e.moving&&!e.sit),fo=im&&im.fo||0;
       // On their horse (M1): the same riding pictures as yours, their class and gear; their own front/back view.
       if(e.mt&&!e.sit&&!e.fd){shadow(e.x,e.y,rideView(e.moving,e)?9:14);if(net.quiet||e.quiet)lx.globalAlpha=0.5;drawMounted(im,e.moving,e,e.cls);lx.globalAlpha=1;e.castTip=e.atkTip=null;e.boltTip={x:Math.round(e.x)+e.dir*6,y:Math.round(e.y)-16};return}
-      shadow(Math.round(e.x)+(e.dir<0?-fo:fo),e.y,5);if(net.quiet||e.quiet)lx.globalAlpha=0.5;
+      const i8=!e.sit&&!e.fd&&p8Img(p8Face(e,e.moving),e); // P8: a teammate's Warrior turns the same way yours does
+      shadow(Math.round(e.x)+(i8?i8.fo:e.dir<0?-fo:fo),e.y,5);if(net.quiet||e.quiet)lx.globalAlpha=0.5;
       const P0=im&&im.poses;if(e.fd)e.fdWas=1;else if(e.fdWas){e.fdWas=0;if(!e.dead)monkRise(e,P0,e.fdRise)} // a Monk's Feign Death: lying, then up (js/anim.js)
       const pp=e.sit?null:e.fd&&P0&&P0.fdl?peerPose(e,im)||monkLie(e,P0):peerPose(e,im),mv=e.moving&&!e.sit; // their attack or cast pose (v0.172), legs keep walking
-      if(pp)drawPose(mv&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,e.x,e.y+1,e.dir);else drawSprite(wf.im,e.x,e.y+1,e.dir*WALK_FLIP,wf.bob,e.sit);lx.globalAlpha=1;
+      if(pp)drawPose(mv&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,e.x,e.y+1,e.dir);else if(i8){const w8=walkFrame(i8,e.walk,mv);drawSprite(w8.im,e.x,e.y+1,1,0,false)}else drawSprite(wf.im,e.x,e.y+1,e.dir*WALK_FLIP,wf.bob,e.sit);lx.globalAlpha=1;
       // The staff tip (or hand) of the pose, for their channel glow and weapon aura, worked out the same way as yours.
       const tipAt=(dx0,dy0)=>{if(pp&&pp.tip){const pim=mv&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(e.x)-(e.dir<0?pim.w-1-pp.ax:pp.ax),dy=Math.round(e.y+1)-pim.h+(pp.by||0)+(pim.by||0);
         return{x:e.dir<0?dx+pim.w-1-pp.tip[0]:dx+pp.tip[0],y:dy+pp.tip[1]}}return{x:Math.round(e.x)+e.dir*dx0,y:Math.round(e.y)-dy0}};
