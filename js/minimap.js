@@ -27,13 +27,18 @@ function mmPins(id){
     const EX={stairs_up:'Stairs up',back_tunnel:'Back tunnel (Wolfwood)',crypt_tunnel:'Crypt tunnel',sinkhole:'Sinkhole (rat tunnel)',burrow:'Back hole (rat tunnel)',mouth:'Climb out (crossroads)',back_hole:'Back hole (crossroads)',down:'Stairs down (floor 2)',up:'Stairs up (floor 1)',out:'Stairs up (chapel)'}; // Dungeon 1's ways (v0.66)
     const TO={crossroads:'Crossroads',graveyard:'Sunken Graveyard',crypt:'Crypt',rat_tunnel:'Rat tunnel',wolfwood:'Wolfwood',wolfwood_edge:'Wolfwood',chapel:'Ruined Chapel',dungeon1:'Chapel door (Dungeon 1)',town1:'Town 1'};
     const NAMED={ironshell:"Ironshell's glade",skeleton_king:'Skeleton King',old_gnawbone:'Old Gnawbone',greyfang:"Greyfang's den",drowned_prior:'Drowned Prior',bellringer:'Bellringer',malrec:'Brother Malrec'};
-    return A.exits.map(e=>({x:e.tx,y:e.ty,name:e.name==='east_path'?(e.to==='chapel'?'East path (Ruined Chapel)':'East path (crossroads)'):EX[e.name]||TO[e.to]||e.to,k:(e.to==='crypt'||e.to==='rat_tunnel'||e.to==='dungeon1')?'dun':'exit'}))
+    // A two-tile-wide way out is two exits side by side: one arrow is enough.
+    const ways=A.exits.filter((e,i)=>!A.exits.some((o,j)=>j<i&&o.to===e.to&&Math.abs(o.tx-e.tx)+Math.abs(o.ty-e.ty)<2));
+    return ways.map(e=>({x:e.tx,y:e.ty,name:e.name==='east_path'?(e.to==='chapel'?'East path (Ruined Chapel)':'East path (crossroads)'):EX[e.name]||TO[e.to]||e.to,k:(e.to==='crypt'||e.to==='rat_tunnel'||e.to==='dungeon1')?'dun':'exit',to:e.to,secret:e.name==='back_tunnel'||e.name==='crypt_tunnel'}))
       .concat(A.objs.filter(o=>o.kind==='shrine').map(o=>({x:o.x,y:o.y,name:'Wayside shrine (rest)',k:'camp'})))
       .concat(A.objs.filter(o=>o.kind==='campfire').map(o=>({x:o.x,y:o.y,name:'Campfire',k:'camp'})))
       .concat(A.named.map(n=>({x:n.x,y:n.y-2,name:NAMED[n.name]||n.name,k:'boss'})))
       .concat(A.chests.map(c=>({x:c.tx,y:c.ty,name:'Hidden chest',k:'camp'})))}
   return[];
 }
+// Ways out show from the start, even where you haven't been (MAP1, owner Dec 14), so you always know how to leave. Doors down
+// (crypt, rat tunnel, dungeon) and the crypt's back tunnel are still yours to find.
+const mmShown=p=>p.found||(p.k==='exit'&&!p.secret);
 const MM_PIN_COL={exit:'#7dffa6',dun:'#c8a0ff',camp:'#ffd27a',boss:'#ff6b6b'};
 
 // Build an area's map picture once: one pixel per tile, one flat colour per kind of ground (v0.48, UI 14 option A).
@@ -191,7 +196,7 @@ function drawMinimap(){
   mmg.drawImage(Z.comp,Math.round(cxp-ptx*s),Math.round(cyp-pty*s));
   // Pins for places you've found. Ways out off the edge get a small arrow on the rim, so you know which way to head.
   const pad=5*dpr,bot=mmEl.height-strip,pu=Math.max(1,Math.round(dpr*mmPinMul()));
-  Z.pins.concat(mmMarksIn(zoneId)).forEach(p=>{if(!p.found)return;
+  Z.pins.concat(mmMarksIn(zoneId)).forEach(p=>{if(!mmShown(p))return;
     const x=cxp+(p.x+0.5-ptx)*s,y=cyp+(p.y+0.5-pty)*s,ic=mmIconOf(p);
     if(x>pad&&y>pad&&x<mmEl.width-pad&&y<bot-pad){mmIcon(mmg,x,y,ic,pu,ic==='exit'?mmExitRot(Z,p):0,p.col);return}
     if(p.k!=='exit'&&p.k!=='dun'&&!p.mark)return; // only ways out and markers point from the rim
@@ -240,8 +245,8 @@ let mapSel=null;
 // mapV: what the map screen is looking at. id = which area (layer), cx/cy = the tile at the middle of the window,
 // centre = put you in the middle on the next draw (set when it opens, or by Here).
 const mapV={id:null,cx:0,cy:0,centre:true,lastZone:null};
-// Zoom steps, as times the "whole area fits" size. Steps, not a smooth slide, so every pixel stays the same size.
-const MAPZ_STEPS=[1,1.5,2,3,4,6];let MAPZ=1;const MAPZ_MAX=MAPZ_STEPS[MAPZ_STEPS.length-1];
+// Zoom, as times the "whole area fits" size: anything between the first and last step (MAP1). The buttons ease to the next step.
+const MAPZ_STEPS=[0.75,1,1.5,2,3,4,6,9];let MAPZ=1;const MAPZ_MAX=MAPZ_STEPS[MAPZ_STEPS.length-1],mapzFit=z=>Math.max(MAPZ_STEPS[0],Math.min(MAPZ_MAX,z));
 // Tab names for each area, in the order they sit along the row (roughly the order you meet them).
 const MAP_TABS={cross:'Crossroads',town:'Town 1',tunnel:'Rat Tunnel',gy:'Graveyard',crypt:'Crypt',wolf:'Wolfwood',chapel:'Chapel',d1:'Dungeon F1',d2:'Dungeon F2',over:'Old Zone',dun:'Old crypt'};
 // Has this area got anything explored? Checks the saved bits first, so areas you haven't opened aren't built for nothing.
@@ -254,12 +259,12 @@ function mapLayers(){const out=Object.keys(MAP_TABS).filter(id=>MM_ZONES[id]&&(i
   for(const id in MM_ZONES)if(out.indexOf(id)<0&&(id===zoneId||(MM.z[id]&&MM.z[id].count>0)))out.push(id); // a new area with no tab name yet
   return out}
 // Sizes for the current view: canvas size, device pixels a tile (S), and the size the picture is built at (P).
-// Big zooms reuse a capped picture blown up by a whole number (nearest pixel), so a phone never makes a huge canvas.
+// Big zooms blow up a capped picture, so a phone never makes a huge canvas.
 function mapGeom(){
   const Z=mmZone(mapV.id),cv2=$('mapcv'),box=cv2.parentNode,dpr=Math.min(2,window.devicePixelRatio||1);
   const cw=Math.max(100,box.clientWidth||300),ch=Math.max(100,box.clientHeight||300);
   const fitS=Math.max(1,Math.floor(Math.min(cw/Z.w,ch/Z.h)*dpr)),cap=Math.max(1,Math.floor(2048/Math.max(Z.w,Z.h)));
-  let S=Math.max(1,Math.round(fitS*MAPZ));const P=Math.min(S,cap);if(S>cap)S=cap*Math.max(1,Math.round(S/cap));
+  const S=Math.max(1,Math.round(fitS*MAPZ)),P=Math.min(S,cap);
   return{Z,cv2,box,dpr,cw,ch,W:Math.round(cw*dpr),H:Math.round(ch*dpr),S,P}
 }
 // Keep the window over the area: a whole area that fits stays fully on screen; a zoomed one can't drift far off its edge.
@@ -275,20 +280,21 @@ function renderMapScreen(){
   mapV.lastZone=zoneId;
   if(!mapV.id||!MM_ZONES[mapV.id])mapV.id=zoneId;
   const Z=mmZone(mapV.id);if(!Z)return;const here=mapV.id===zoneId;
-  const pins=Z.pins.filter(p=>p.found).concat(mmMarksIn(mapV.id));
+  const pins=Z.pins.filter(mmShown).concat(mmMarksIn(mapV.id));
   if(mapSel&&!pins.some(p=>p.name===mapSel.name&&p.x===mapSel.x&&p.y===mapSel.y))mapSel=null;
-  $('mapname').innerHTML=Z.name+' <span class="mpct">'+Math.round(100*Z.count/(Z.w*Z.h))+'% explored</span>';
+  mapHTML($('mapname'),Z.name+' <span class="mpct">'+Math.round(100*Z.count/(Z.w*Z.h))+'% explored</span>');
   mapTabs();
   const G=mapGeom(),{cv2,dpr,W,H,S,P}=G;
   if(cv2.width!==W||cv2.height!==H){cv2.width=W;cv2.height=H}
   if(mapV.centre){if(here){mapV.cx=player.x/T;mapV.cy=player.y/T}else{const m=mapMiddle(Z);mapV.cx=m.x;mapV.cy=m.y}mapV.centre=false}
   mapClamp(G);mapV.S=S;
   // The explored picture, rebuilt only when the size changes or something new was revealed.
-  if(!Z.big||Z.big.P!==P||Z.big.n!==Z.count){Z.big={P:P,n:Z.count,c:mmPicture(Z,P,Z.big&&Z.big.c)};
+  // While you pinch, drag or the zoom eases, the last picture is stretched instead: redrawing it every frame is what stuttered.
+  if(!Z.big||(!mapBusy()&&(Z.big.P!==P||Z.big.n!==Z.count))){Z.big={P:P,n:Z.count,c:mmPicture(Z,P,Z.big&&Z.big.c)};
     const keep=Math.round(MM_TILE*dpr);for(const k in Z.ground)if(+k!==P&&+k!==keep)delete Z.ground[k]} // don't hoard big ground pictures
   const g=cv2.getContext('2d'),ox=Math.round(W/2-mapV.cx*S),oy=Math.round(H/2-mapV.cy*S);
   g.imageSmoothingEnabled=false;g.fillStyle=MM_FOG;g.fillRect(0,0,W,H);
-  g.drawImage(Z.big.c,ox,oy,Z.w*S,Z.h*S);
+  g.imageSmoothingEnabled=Z.big.P!==S;g.drawImage(Z.big.c,ox,oy,Z.w*S,Z.h*S);g.imageSmoothingEnabled=false;
   const u=Math.max(1,Math.round(dpr*Math.min(2,1+MAPZ*0.5)*mmPinMul()));mmPinBtn();
   const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),m=5*u,pad=6*dpr,inView=(x,y)=>x>-m&&y>-m&&x<W+m&&y<H+m;
   pins.forEach(p=>{const ic=mmIconOf(p);
@@ -300,17 +306,24 @@ function renderMapScreen(){
   mapV.pins=pins;
   // You, only on your own area (the same marker as the minimap, at the pins' size, on top); off screen, a white rim arrow.
   if(here){mmPeers(g,p=>[ox+p.x/T*S,oy+p.y/T*S],u,inView);const x=ox+player.x/T*S,y=oy+player.y/T*S;if(inView(x,y))mmYou(g,x,y,u);else mmRim(g,W/2,H/2,W/2-pad,H/2-pad,x,y,4*dpr,'#fff')}
-  $('mapzl').textContent=MAPZ+'x';
+  $('mapzl').textContent=MAPZ.toFixed(1)+'x';
   const leg=$('maplegend');
-  if(!mapSel){leg.innerHTML='<div class="mtip">'+(here?'':'You are not in this area. Tap Here to go back. ')+(pins.length?'Tap a pin to see what it is. '+pins.length+' place'+(pins.length>1?'s':'')+' found.':'No places found yet. Walk around to fill in the map.')+'</div>';return}
+  if(!mapSel){mapHTML(leg,'<div class="mtip">'+(here?'':'You are not in this area. Tap Here to go back. ')+(pins.length?'Tap a pin to see what it is. '+pins.filter(p=>p.found).length+' found.':'No places found yet. Walk around to fill in the map.')+'</div>');return}
   const p=mapSel,ic=mmIconOf(p);let sub=MM_WHAT[ic];
   if(here){const dx=p.x+.5-player.x/T,dy=p.y+.5-player.y/T,dist=Math.round(Math.hypot(dx,dy));
     const dir=['east','south-east','south','south-west','west','north-west','north','north-east'][(Math.round(Math.atan2(dy,dx)/(Math.PI/4))+8)%8];
-    sub+=' · '+(dist<2?'right here':dist+' tiles '+dir)}else sub+=' · in '+Z.name;
-  leg.innerHTML='<div class="msel"><canvas id="mselic" width="'+(9*dpr)+'" height="'+(9*dpr)+'" style="width:18px;height:18px;image-rendering:pixelated"></canvas>'+
-    '<div><div class="mselname">'+p.name+'</div><div class="mselsub">'+sub+'</div></div></div>';
-  mmIcon($('mselic').getContext('2d'),4.5*dpr,4.5*dpr,ic,dpr,ic==='exit'?mmExitRot(Z,p):0,p.col);
+    sub+=' · '+(dist<2?'right here':dist+' tiles '+dir)}else sub+=' · '+(ic==='exit'?MM_WAY[mmExitRot(Z,p)]+' side of ':'in ')+Z.name;
+  const to=mapLeadsTo(p); // a way out: where it goes, and how hard it is there for you
+  const now=mapHTML(leg,'<div class="msel"><canvas id="mselic" width="'+(9*dpr)+'" height="'+(9*dpr)+'" style="width:18px;height:18px;image-rendering:pixelated"></canvas>'+
+    '<div><div class="mselname">'+(to?to.name:p.name)+(to?' <span class="msellv" style="color:'+to.col+'">'+to.lv+'</span>':'')+'</div><div class="mselsub">'+sub+'</div></div></div>');
+  if(now)mmIcon($('mselic').getContext('2d'),4.5*dpr,4.5*dpr,ic,dpr,ic==='exit'?mmExitRot(Z,p):0,p.col);
 }
+const MM_WAY=['east','south','west','north'];
+const mapHTML=(el,h)=>{if(el._h===h)return false;el._h=h;el.innerHTML=h;return true}; // only when it changed: this runs every frame of a drag
+// Where a way out or a door leads: the area's name and its levels, coloured like a monster's name against your level.
+function mapLeadsTo(p){const M=p.to&&MAPS[p.to];if(!M)return null;const L=M.levels;
+  if(!L)return{name:M.name,lv:'Safe',col:'#9fd8c0'};
+  return{name:M.name,lv:'Lv '+L[0]+(L[1]>L[0]?'–'+L[1]:''),col:con(Math.max(L[0],Math.min(L[1],player.lvl)))}}
 // The row of layer tabs: Here first (snaps to you), then every area you've explored. Rebuilt only when it changes,
 // so a tab never vanishes under your finger.
 function mapTabs(){const ids=mapLayers(),el=$('maplayers'),key=ids.join(',')+'|'+mapV.id+'|'+zoneId;
@@ -326,42 +339,54 @@ function mmPinBtn(){const c=$('mappinsic'),dpr=Math.min(2,window.devicePixelRati
   if(c.dataset.p===(settings.pins||'S'))return;c.dataset.p=settings.pins||'S';
   const g=c.getContext('2d');g.clearRect(0,0,n,n);mmIcon(g,n/2,n/2,'town',Math.max(1,Math.round(dpr*({S:.5,M:1,L:1.5}[settings.pins]||.5))),0);$('mappinsl').textContent=settings.pins||'S'}
 $('mappins').addEventListener('click',()=>{settings.pins={S:'M',M:'L',L:'S'}[settings.pins]||'M';saveSettings();renderMapScreen()});
-// Zoom by steps. (fx,fy) = the point to zoom around, in CSS pixels on the map; left out = the middle of the window.
-function mapZoom(d,fx,fy){const i=MAPZ_STEPS.indexOf(MAPZ),n=MAPZ_STEPS[Math.max(0,Math.min(MAPZ_STEPS.length-1,i+d))];if(n===MAPZ)return;
-  mapZoomTo(n,fx,fy)}
+// Zoom to the next step, easing there. (fx,fy) = the point to zoom around, in CSS pixels on the map; left out = the middle.
+let mapEase=null;const mapBusy=()=>!!mapEase||mapPtr.pts.size>0||mapPtr.glide;
+function mapZoom(d,fx,fy){const at=mapEase?mapEase.to:MAPZ,n=d>0?MAPZ_STEPS.find(z=>z>at*1.02):[...MAPZ_STEPS].reverse().find(z=>z<at/1.02);if(n)mapEaseTo(n,fx,fy)}
+function mapEaseTo(n,fx,fy){mapPtr.glide=0;const run=!!mapEase;mapEase={from:MAPZ,to:mapzFit(n),t0:performance.now(),fx,fy};if(run)return;
+  const step=()=>{const E=mapEase;if(!E)return;const k=Math.min(1,(performance.now()-E.t0)/180),e=1-(1-k)*(1-k);
+    if(k>=1)mapEase=null;mapZoomTo(E.from*Math.pow(E.to/E.from,e),E.fx,E.fy);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function mapZoomTo(n,fx,fy){const G0=mapGeom();if(fx==null){fx=G0.cw/2;fy=G0.ch/2}
   const tx=mapV.cx+(fx*G0.dpr-G0.W/2)/G0.S,ty=mapV.cy+(fy*G0.dpr-G0.H/2)/G0.S; // the tile under the point...
   MAPZ=n;const G=mapGeom();mapV.cx=tx-(fx*G.dpr-G.W/2)/G.S;mapV.cy=ty-(fy*G.dpr-G.H/2)/G.S; // ...stays under it
   renderMapScreen()}
-$('mapzin').addEventListener('click',()=>mapZoom(1));$('mapzout').addEventListener('click',()=>mapZoom(-1));
+// The buttons zoom toward the pin you picked, or you, when that's on screen (the middle is often just unexplored dark).
+function mapZoomBtn(d){const G=mapGeom(),q=mapSel?[mapSel.x+.5,mapSel.y+.5]:mapV.id===zoneId?[player.x/T,player.y/T]:null;
+  if(q){const x=((q[0]-mapV.cx)*G.S+G.W/2)/G.dpr,y=((q[1]-mapV.cy)*G.S+G.H/2)/G.dpr;if(x>=0&&y>=0&&x<=G.cw&&y<=G.ch){mapZoom(d,x,y);return}}
+  mapZoom(d)}
+$('mapzin').addEventListener('click',()=>mapZoomBtn(1));$('mapzout').addEventListener('click',()=>mapZoomBtn(-1));
 // Touch and mouse on the map: one finger drags, two fingers pinch (zoom around the middle of your fingers, and the
 // map follows them as they move), a short tap picks a pin. Pointer events cover fingers and the mouse alike.
-const mapPtr={pts:new Map(),drag:null,pinch:null,raf:0};
+const mapPtr={pts:new Map(),drag:null,pinch:null,raf:0,glide:0};
 (()=>{const cv2=$('mapcv'),P=mapPtr;
   const rel=e=>{const r=cv2.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
   const draw=()=>{if(!P.raf)P.raf=requestAnimationFrame(()=>{P.raf=0;renderMapScreen()})}; // at most one redraw a frame
   const two=()=>{const a=[...P.pts.values()];return{d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1,x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2}};
   const startDrag=q=>{P.drag={x:q.x,y:q.y,cx:mapV.cx,cy:mapV.cy,moved:false}};
   cv2.addEventListener('pointerdown',e=>{e.preventDefault();try{cv2.setPointerCapture(e.pointerId)}catch(_){}
-    P.pts.set(e.pointerId,rel(e));
+    mapEase=null;P.glide=0;P.vx=P.vy=0;P.pts.set(e.pointerId,rel(e));
     if(P.pts.size===1){startDrag(rel(e));P.tap=true}
     else if(P.pts.size===2){const t=two(),G=mapGeom();P.tap=false;P.drag=null;
       P.pinch={d0:t.d,z0:MAPZ,tx:mapV.cx+(t.x*G.dpr-G.W/2)/G.S,ty:mapV.cy+(t.y*G.dpr-G.H/2)/G.S}}}); // the tile between your fingers
   cv2.addEventListener('pointermove',e=>{if(!P.pts.has(e.pointerId))return;const q=rel(e);P.pts.set(e.pointerId,q);
     if(P.pinch&&P.pts.size>=2){const t=two(),Pn=P.pinch;
-      // Nearest zoom step to how far the fingers have spread (judged on a log scale, so in and out feel the same).
-      const want=Pn.z0*t.d/Pn.d0;let best=MAPZ_STEPS[0];MAPZ_STEPS.forEach(z=>{if(Math.abs(Math.log(z/want))<Math.abs(Math.log(best/want)))best=z});
-      MAPZ=best;const G=mapGeom();mapV.cx=Pn.tx-(t.x*G.dpr-G.W/2)/G.S;mapV.cy=Pn.ty-(t.y*G.dpr-G.H/2)/G.S;draw();return}
+      MAPZ=mapzFit(Pn.z0*t.d/Pn.d0);const G=mapGeom();mapV.cx=Pn.tx-(t.x*G.dpr-G.W/2)/G.S;mapV.cy=Pn.ty-(t.y*G.dpr-G.H/2)/G.S;draw();return}
     const D=P.drag;if(!D)return;const dx=q.x-D.x,dy=q.y-D.y;
-    if(!D.moved&&Math.hypot(dx,dy)>8){D.moved=true;P.tap=false}
-    if(!D.moved)return;const G=mapGeom();mapV.cx=D.cx-dx*G.dpr/G.S;mapV.cy=D.cy-dy*G.dpr/G.S;
+    if(!D.moved){if(Math.hypot(dx,dy)>8){D.moved=true;P.tap=false;D.x=D.px=q.x;D.y=D.py=q.y;D.pt=e.timeStamp}return} // start from here, so the map doesn't jump those 8 pixels
+    const dt=Math.max(1,e.timeStamp-D.pt);P.vx=P.vx*0.6+(q.x-D.px)/dt*0.4;P.vy=P.vy*0.6+(q.y-D.py)/dt*0.4;D.px=q.x;D.py=q.y;D.pt=e.timeStamp;
+    const G=mapGeom();mapV.cx=D.cx-dx*G.dpr/G.S;mapV.cy=D.cy-dy*G.dpr/G.S;
     mapClamp(G);D.cx=mapV.cx+dx*G.dpr/G.S;D.cy=mapV.cy+dy*G.dpr/G.S; // dragging past the edge doesn't wind up
     draw()});
   const up=e=>{if(!P.pts.has(e.pointerId))return;const q=rel(e);P.pts.delete(e.pointerId);
     if(P.tap&&e.type==='pointerup'&&!P.pts.size)mapTap(q.x,q.y);
     if(P.pts.size<2)P.pinch=null;
-    if(P.pts.size===1){startDrag([...P.pts.values()][0]);P.drag.moved=true} // one finger left after a pinch keeps dragging, never taps
-    if(!P.pts.size){P.drag=null;P.tap=false}};
+    if(P.pts.size===1){startDrag([...P.pts.values()][0]);const D=P.drag;D.moved=true;D.px=D.x;D.py=D.y;D.pt=e.timeStamp} // one finger left after a pinch keeps dragging, never taps
+    if(!P.pts.size){const D=P.drag;P.drag=null;P.tap=false;
+      if(D&&D.moved&&e.type==='pointerup'&&e.timeStamp-D.pt<60&&Math.hypot(P.vx,P.vy)>0.15)glide();else draw()}}; // draw: the sharp picture, now nothing moves
+  // A flick carries on a little and slows down (about a third of a second).
+  const glide=()=>{const id=P.glide=performance.now();let last=id;
+    const step=()=>{if(P.glide!==id)return;const n=performance.now(),dt=Math.min(40,n-last);last=n;const G=mapGeom();
+      mapV.cx-=P.vx*dt*G.dpr/G.S;mapV.cy-=P.vy*dt*G.dpr/G.S;const f=Math.exp(-dt/90);P.vx*=f;P.vy*=f;
+      if(Math.hypot(P.vx,P.vy)<0.03)P.glide=0;renderMapScreen();if(P.glide)requestAnimationFrame(step)};requestAnimationFrame(step)};
   cv2.addEventListener('pointerup',up);cv2.addEventListener('pointercancel',up);
   // Mouse wheel on desktop: zoom a step around the cursor.
   cv2.addEventListener('wheel',e=>{e.preventDefault();const q=rel(e);mapZoom(e.deltaY<0?1:-1,q.x,q.y)},{passive:false});
@@ -372,7 +397,7 @@ function mapTap(mx,my){let best=null,bd=22;(mapV.pins||[]).forEach(p=>{if(p.sx==
 // Keep the open map live (you move, the world never pauses): redraw a few times a second, but not mid-drag.
 let mapLiveT=0;
 function mapLive(){if(!$('mapUI').classList.contains('show')||mapPtr.pts.size)return;if(++mapLiveT%3)return;renderMapScreen()}
-function openMapScreen(){mapSel=null;mapV.id=zoneId;mapV.centre=true;openModal('mapUI');renderMapScreen()} // opens on your area, centred on you (also the M key)
+function openMapScreen(){mapSel=null;mapEase=null;mapPtr.glide=0;mapV.id=zoneId;mapV.centre=true;openModal('mapUI');renderMapScreen()} // opens on your area, centred on you (also the M key)
 // MAP1 (owner, Dec 14): it used to open on the press, so letting go landed on the map's X (it sits right over the minimap)
 // and closed it again. Now it opens when you let go, and the X ignores the first 0.4 s in case that same tap still reaches it.
 let mmPress=null,mapOpenT=-1e9;

@@ -7,6 +7,7 @@
 // Format: docs/map-format.md
 'use strict';
 MAPS.dungeon1 = {
+  levels: [14, 15], // shown on the map when you tap a way in (js/minimap.js)
   name: 'Dungeon 1', zone: [27, -15], tint: 'vault', start: 'out', rules: '', instance: 1, wake: 'You wake at the foot of the chapel stairs.',
   enter: 'The stairs under the chapel open into the old catacomb. Somewhere ahead, water laps against stone.',
   tiles: [

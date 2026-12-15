@@ -5,6 +5,7 @@
 // Built in v0.66. Format: docs/map-format.md
 'use strict';
 MAPS.dungeon1_f2 = {
+  levels: [15, 15], // shown on the map when you tap a way in (js/minimap.js)
   name: 'Dungeon 1', zone: [27, -60], tint: 'vault', start: 'up', rules: '', instance: 1, wake: 'You wake at the foot of the stairs, under the flooded chamber.',
   enter: 'Water still drips from the steps behind you and runs on ahead, down into an old cistern. Something lies face down in it.',
   tiles: [

@@ -4,6 +4,11 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'New top frames: you and your target now match, each with a portrait, level and health as a percent. Your target\'s spells and charges fill an orange bar inside its frame. A white star marks named and rare monsters, a red skull marks dungeon bosses.',
+    'Buffs and debuffs sit in neat rows under each frame with the time left on every one, debuffs first with a red edge. Past two rows, tap +N to see the rest.',
+    'Your current quest shows in one line under your frame, and a small bag appears on your portrait when there\'s new loot to look at.',
+    'Map: ways out of an area always show, even before you\'ve explored there. Tap one to see where it leads and how high its monsters are. Dragging and zooming are smoother, and you can zoom in and out further.',
+    'After you die, the log names the place you wake up in.',
     'Sunken Graveyard: the gravedigger is home. Find him by his shed on the far west side, tap him for a word, and watch yourself on the path up past the graves.',
     'Crossroads: the Marsh pond has a frog\'s rock. Walk up and its frog jumps in; back off and it climbs out again.',
     'Every outdoor area: the woods round the edges are properly closed now. No more paths that look walkable past the edge, and roads and streams carry on the way they do next door.',

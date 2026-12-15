@@ -6,32 +6,42 @@
 <title>Oren's Eye - Prototype</title>
 <!-- Home-screen app: opens full screen, no browser bars -->
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-180.png?v=0.533">
-<link rel="icon" href="icon-192.png?v=0.533">
+<link rel="apple-touch-icon" href="icon-180.png?v=0.534">
+<link rel="icon" href="icon-192.png?v=0.534">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Oren's Eye">
 <meta name="theme-color" content="#050507">
-<link rel="stylesheet" href="css/game.css?v=0.533">
+<link rel="stylesheet" href="css/game.css?v=0.534">
 </head>
 <body>
 <div id="app">
   <div id="view">
     <canvas id="c"></canvas>
     <div id="hud">
-      <div class="frame" id="pframe" style="pointer-events:auto;cursor:pointer">
-        <div class="row"><span id="pcls">Druid ▸</span><span id="plv">Lv 1</span></div>
-        <div class="bar hp nbar"><i id="php"></i><b id="phpn"></b><b id="phpp"></b></div>
-        <div class="bar mp nbar"><i id="pmp"></i><b id="pmpn"></b><b id="pmpp"></b></div>
-        <div class="bar xp" style="height:4px"><i id="pxp"></i></div>
+      <!-- Top frames (UI1, v0.532, Grave-iron look): two matching frames, portrait left. Under each, its buffs and debuffs. -->
+      <div class="hcol" id="pcol">
+        <div class="frame" id="pframe">
+          <canvas class="por" id="ppor" width="15" height="15"></canvas><i id="pbag"></i>
+          <div class="fname"><span id="pcls">Druid</span><span id="plv">Lv 1</span></div>
+          <div class="bar hp"><i id="php"></i></div><b class="pc" id="phpp"></b>
+          <div class="bar mp"><i id="pmp"></i></div><b class="pc m" id="pmpp"></b>
+          <div class="bar xp"><i id="pxp"></i></div>
+        </div>
+        <div id="buffbar"></div>
+        <div id="qline"><i></i><span></span></div>
         <div id="petrow" style="display:none"><div class="row"><span id="petnm">-</span><span id="pettg"></span></div><div class="bar pbar"><i id="petbar" style="background:#cfc8b2"></i></div></div>
         <div id="partyrow" style="display:none"></div>
-        <div id="buffbar"></div>
       </div>
-      <div class="frame" id="tframe" style="visibility:hidden">
-        <div class="row"><span id="tname">-</span><span id="tlv"></span></div>
-        <div class="bar hp nbar" id="thpbar"><i id="thp"></i><b id="thpn"></b><b id="thpp"></b></div>
+      <div class="hcol" id="tcol" style="visibility:hidden">
+        <div class="frame" id="tframe">
+          <canvas class="por" id="tpor" width="15" height="15"></canvas><canvas id="tbadge" width="9" height="9"></canvas>
+          <div class="fname"><span id="tname">-</span><span id="tlv"></span></div>
+          <div class="bar hp" id="thpbar"><i id="thp"></i></div><b class="pc" id="thpp"></b>
+          <div id="ttrait"></div>
+          <div id="tcast"><i id="tcfill"></i><span id="tcname"></span></div>
+        </div>
         <div id="tfx"></div>
       </div>
     </div>
@@ -58,7 +68,7 @@
     <div id="intro" class="modal show">
       <div class="card">
         <div class="mhead"><h1>Oren's Eye</h1><button class="mx" id="introx" aria-label="Close" style="display:none">✕</button></div>
-        <p class="hint" style="margin:0 0 6px">Prototype v0.533 · pick a class</p>
+        <p class="hint" style="margin:0 0 6px">Prototype v0.534 · pick a class</p>
         <div id="clspick"></div>
         <div id="clsinfo"><div class="dfig"><canvas id="clscv" width="20" height="24"></canvas></div><div><b id="clsname"></b> <span id="clstag" class="hint"></span><div id="clsdesc" class="hint"></div></div></div>
         <button id="start" class="go">Play</button>
@@ -131,7 +141,7 @@
           <ul>
             <li><b>Move:</b> drag anywhere to steer. Settings → Movement also has Tap to walk and Hold to walk.</li>
             <li><b>Fight:</b> tap an enemy to target it. Your 8 spells sit in the grid at the bottom; the top-left one is your main attack. <b style="white-space:nowrap">◀ Back</b> and <b style="white-space:nowrap">Next ▶</b> above the grid switch targets.</li>
-            <li><b>Pick next</b> and <b>Auto</b> (under your frame): Pick next selects the next monster fighting you when your target dies (tap again for Pick + hit, which also attacks it; again for off); Auto keeps casting your main attack so your thumb is free to move.</li>
+            <li><b>Pick next</b> and <b>Auto</b> (under your quest line): Pick next selects the next monster fighting you when your target dies (tap again for Pick + hit, which also attacks it; again for off); Auto keeps casting your main attack so your thumb is free to move.</li>
             <li>Spells with a cast time need you to stand still. A spell tapped while another is casting is queued (gold ring and a Next chip).</li>
             <li><b>Rest:</b> no potions. Health and mana come back fast out of combat, faster with <b>Sit</b> (left side). Pet classes also get <b>Attack</b> and <b>Back off</b> there.</li>
             <li>Higher-level enemies resist more and shake off roots, snares and stuns sooner. Pulled too many? Run back to the guards.</li>
@@ -159,71 +169,73 @@
   </div>
 </div>
 <!-- The game code, in load order. Plain scripts (no build step) that share one scope. -->
-<script src="js/core.js?v=0.533"></script>
-<script src="js/data/sprites.js?v=0.533"></script>
-<script src="js/data/player_dirs.js?v=0.533"></script>
-<script src="js/data/mob_ns.js?v=0.533"></script>
-<script src="js/data/mob_dirs.js?v=0.533"></script>
-<script src="js/data/mob_idle.js?v=0.533"></script>
-<script src="js/data/malrec.js?v=0.533"></script>
-<script src="js/data/weapons.js?v=0.533"></script>
-<script src="js/data/cast_hold.js?v=0.533"></script>
-<script src="js/data/looks.js?v=0.533"></script>
-<script src="js/data/offhands.js?v=0.533"></script>
-<script src="js/rng.js?v=0.533"></script>
-<script src="js/save.js?v=0.533"></script>
-<script src="js/crash.js?v=0.533"></script>
-<script src="js/map.js?v=0.533"></script>
-<script src="js/data/classes.js?v=0.533"></script>
-<script src="js/data/icons.js?v=0.533"></script>
-<script src="js/data/mobs.js?v=0.533"></script>
-<script src="js/data/quests.js?v=0.533"></script>
-<script src="js/data/items.js?v=0.533"></script>
-<script src="js/data/tiles.js?v=0.533"></script>
-<script src="js/data/townsfolk.js?v=0.533"></script>
-<script src="js/data/horses.js?v=0.533"></script>
-<script src="js/data/sounds.js?v=0.533"></script>
-<script src="js/data/ambience.js?v=0.533"></script>
-<script src="js/data/chant_takes.js?v=0.533"></script>
-<script src="js/data/king_fx.js?v=0.533"></script>
-<script src="js/data/malrec_finale_fx.js?v=0.533"></script>
-<script src="js/data/testing.js?v=0.533"></script>
-<script src="js/data/changes.js?v=0.533"></script>
-<script src="js/data/malrec_entrance.js?v=0.533"></script>
-<script src="js/data/maps/graveyard.js?v=0.533"></script>
-<script src="js/data/maps/crypt.js?v=0.533"></script>
-<script src="js/data/maps/crossroads.js?v=0.533"></script>
-<script src="js/data/maps/rat_tunnel.js?v=0.533"></script>
-<script src="js/data/maps/wolfwood.js?v=0.533"></script>
-<script src="js/data/maps/chapel.js?v=0.533"></script>
-<script src="js/data/maps/dungeon1.js?v=0.533"></script>
-<script src="js/data/maps/dungeon1_f2.js?v=0.533"></script>
-<script src="js/data/maps/town1.js?v=0.533"></script>
-<script src="js/state.js?v=0.533"></script>
-<script src="js/spawns.js?v=0.533"></script>
-<script src="js/fx.js?v=0.533"></script>
-<script src="js/audio.js?v=0.533"></script>
-<script src="js/ambience.js?v=0.533"></script>
-<script src="js/anim.js?v=0.533"></script>
-<script src="js/path.js?v=0.533"></script>
-<script src="js/combat.js?v=0.533"></script>
-<script src="js/spellinfo.js?v=0.533"></script>
-<script src="js/quest.js?v=0.533"></script>
-<script src="js/input.js?v=0.533"></script>
-<script src="js/ui.js?v=0.533"></script>
-<script src="js/world.js?v=0.533"></script>
-<script src="js/area.js?v=0.533"></script>
-<script src="js/update.js?v=0.533"></script>
-<script src="js/render.js?v=0.533"></script>
-<script src="js/kinghead.js?v=0.533"></script>
-<script src="js/malrec.js?v=0.533"></script>
-<script src="js/malrec_entrance.js?v=0.533"></script>
-<script src="js/malrec_finale.js?v=0.533"></script>
-<script src="js/sim.js?v=0.533"></script>
-<script src="js/dev.js?v=0.533"></script>
-<script src="js/mount.js?v=0.533"></script>
-<script src="js/minimap.js?v=0.533"></script>
-<script src="js/net.js?v=0.533"></script>
-<script src="js/main.js?v=0.533"></script>
+<script src="js/core.js?v=0.534"></script>
+<script src="js/data/sprites.js?v=0.534"></script>
+<script src="js/data/player_dirs.js?v=0.534"></script>
+<script src="js/data/mob_ns.js?v=0.534"></script>
+<script src="js/data/mob_dirs.js?v=0.534"></script>
+<script src="js/data/mob_idle.js?v=0.534"></script>
+<script src="js/data/malrec.js?v=0.534"></script>
+<script src="js/data/weapons.js?v=0.534"></script>
+<script src="js/data/cast_hold.js?v=0.534"></script>
+<script src="js/data/looks.js?v=0.534"></script>
+<script src="js/data/offhands.js?v=0.534"></script>
+<script src="js/rng.js?v=0.534"></script>
+<script src="js/save.js?v=0.534"></script>
+<script src="js/crash.js?v=0.534"></script>
+<script src="js/map.js?v=0.534"></script>
+<script src="js/data/classes.js?v=0.534"></script>
+<script src="js/data/icons.js?v=0.534"></script>
+<script src="js/data/mobs.js?v=0.534"></script>
+<script src="js/data/portraits.js?v=0.534"></script>
+<script src="js/data/quests.js?v=0.534"></script>
+<script src="js/data/items.js?v=0.534"></script>
+<script src="js/data/tiles.js?v=0.534"></script>
+<script src="js/data/townsfolk.js?v=0.534"></script>
+<script src="js/data/horses.js?v=0.534"></script>
+<script src="js/data/sounds.js?v=0.534"></script>
+<script src="js/data/ambience.js?v=0.534"></script>
+<script src="js/data/chant_takes.js?v=0.534"></script>
+<script src="js/data/king_fx.js?v=0.534"></script>
+<script src="js/data/malrec_finale_fx.js?v=0.534"></script>
+<script src="js/data/testing.js?v=0.534"></script>
+<script src="js/data/changes.js?v=0.534"></script>
+<script src="js/data/malrec_entrance.js?v=0.534"></script>
+<script src="js/data/maps/graveyard.js?v=0.534"></script>
+<script src="js/data/maps/crypt.js?v=0.534"></script>
+<script src="js/data/maps/crossroads.js?v=0.534"></script>
+<script src="js/data/maps/rat_tunnel.js?v=0.534"></script>
+<script src="js/data/maps/wolfwood.js?v=0.534"></script>
+<script src="js/data/maps/chapel.js?v=0.534"></script>
+<script src="js/data/maps/dungeon1.js?v=0.534"></script>
+<script src="js/data/maps/dungeon1_f2.js?v=0.534"></script>
+<script src="js/data/maps/town1.js?v=0.534"></script>
+<script src="js/state.js?v=0.534"></script>
+<script src="js/spawns.js?v=0.534"></script>
+<script src="js/fx.js?v=0.534"></script>
+<script src="js/audio.js?v=0.534"></script>
+<script src="js/ambience.js?v=0.534"></script>
+<script src="js/anim.js?v=0.534"></script>
+<script src="js/path.js?v=0.534"></script>
+<script src="js/combat.js?v=0.534"></script>
+<script src="js/spellinfo.js?v=0.534"></script>
+<script src="js/quest.js?v=0.534"></script>
+<script src="js/input.js?v=0.534"></script>
+<script src="js/ui.js?v=0.534"></script>
+<script src="js/world.js?v=0.534"></script>
+<script src="js/area.js?v=0.534"></script>
+<script src="js/update.js?v=0.534"></script>
+<script src="js/frames.js?v=0.534"></script>
+<script src="js/render.js?v=0.534"></script>
+<script src="js/kinghead.js?v=0.534"></script>
+<script src="js/malrec.js?v=0.534"></script>
+<script src="js/malrec_entrance.js?v=0.534"></script>
+<script src="js/malrec_finale.js?v=0.534"></script>
+<script src="js/sim.js?v=0.534"></script>
+<script src="js/dev.js?v=0.534"></script>
+<script src="js/mount.js?v=0.534"></script>
+<script src="js/minimap.js?v=0.534"></script>
+<script src="js/net.js?v=0.534"></script>
+<script src="js/main.js?v=0.534"></script>
 </body>
 </html>

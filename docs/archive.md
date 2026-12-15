@@ -1619,3 +1619,10 @@ GY1. **Wade into the Sunken Graveyard pond (owner, Dec 14):** make its `~` wadea
 
 ## Moved Dec 14 (Code, v0.529)
 - Desk Dec 14: rule: backed-up lanes run 2–3 cards at once with helpers, batch reviews (CLAUDE.md, board); no game change
+
+## Moved out Dec 14 (v0.534)
+- **v0.452** **Cistern ambush** (Art 2 chat, owner): walk into the cistern and all six dead rise together (one group, `lying=N` wake radius in tiles). 
+- **v0.449** **Cistern ambush from what we have** (Art 2 chat, owner): corpses claw up out of the pool, the skeleton reassembles from a bone heap; face-down art cut. Looks only.
+- Desk Dec 14: FROG1 card for Art 2; critters come and go out of sight (rule + CR1, pilot crows first); no game change
+- Sound: the creek rolls a little faster, same sound (S16d)
+- Desk Dec 14: rule: pilot first (one example, owner confirms), then fan out with helpers (CLAUDE.md, board); no game change

@@ -395,7 +395,7 @@ const pd=pet.dmg*rr(ROLL.pet[0],ROLL.pet[1])*(pet.firstHit||1)*petMult();pet.fir
     pet.hp=Math.min(pet.maxhp,pet.hp+pet.maxhp*0.02*dt);}
   if(dist(pet,player)>240){pet.x=player.x;pet.y=player.y;pet.target=null;}
 }
-function respawnPlayer(){const A=curArea();if(A){player.x=A.start.x;player.y=A.start.y}else if(zoneId==='dun'){player.x=DUN.start.x;player.y=DUN.start.y}else if(zoneId==='arena'){player.x=ARENA.start.x;player.y=ARENA.start.y}else{player.x=3.5*T;player.y=15*T+8}player.hp=Math.round(maxHP(player.lvl)*0.5);player.mp=Math.round(maxMP(player.lvl)*0.5);player.dead=0;player.held=0;player.stunT=0;arriveSafe();netRespawned();log(A&&A.wake?A.wake:zoneId==='dun'||zoneId==='crypt'?'You wake at the foot of the crypt stairs.':zoneId==='gy'?'You wake by the graveyard gate.':zoneId==='cross'?'You wake on the road by Town 1.':zoneId==='tunnel'?'You wake under the sinkhole.':'You return to the Gate Road.','#9aa')}
+function respawnPlayer(){const A=curArea();if(A){player.x=A.start.x;player.y=A.start.y}else if(zoneId==='dun'){player.x=DUN.start.x;player.y=DUN.start.y}else if(zoneId==='arena'){player.x=ARENA.start.x;player.y=ARENA.start.y}else{player.x=3.5*T;player.y=15*T+8}player.hp=Math.round(maxHP(player.lvl)*0.5);player.mp=Math.round(maxMP(player.lvl)*0.5);player.dead=0;player.held=0;player.stunT=0;arriveSafe();netRespawned();log(A&&A.wake?A.wake:zoneId==='dun'||zoneId==='crypt'?'You wake at the foot of the crypt stairs.':zoneId==='gy'?'You wake by the graveyard gate.':zoneId==='cross'?'You wake on the road by Town 1.':zoneId==='tunnel'?'You wake under the sinkhole.':'You wake at '+placeName(zoneId)+'.','#9aa')}
 
 /* ---------- Death souls (owner, Nov 29) ----------
    Dying costs SOUL_XP (5%) of the current level's XP need, but never more than the XP you have into the level: you never
@@ -556,6 +556,7 @@ function lootPillar(x,y,ids){const best=ids.map(id=>ITEMS[id]).filter(it=>it&&PI
 const autoBreaks=id=>{const it=ITEMS[id],need=LOOT.autoRar[it.rar];return !!(it.slot&&need&&wiz.orb&&wiz.auto>=need&&!wiz.keep[id]&&!simState.busy)};
 // keep: a pick the player made on purpose (Brother Malrec's chest) is never auto-broken.
 // strict: buying (and the wizard's gift) refuses when bags are full; everything else (loot, picks, chests) waits in inv.over.
+let newLoot=false;
 function giveItem(id,n,k,lv,keep,strict){
   const it=ITEMS[id];n=n||1;
   if(id==='dust'){inv.dust+=n;return true} // dust is a counter now (save v8), never a bag square
@@ -570,6 +571,7 @@ function giveItem(id,n,k,lv,keep,strict){
     const o={id:id,n:n};if(it.slot&&lv)o.l=lv;inv.over.push(o);
     const w=inv.over.length;log('Your bags are full. The '+it.name+' waits for a free square ('+w+' waiting).','#ff8a80');
     banner('Bags full',w+' item'+(w>1?'s':'')+' waiting',RAR[it.rar]||'#ff8a80');floatText(player.x,player.y-30-(k||0)*8,it.name,RAR[it.rar]);return true}inv.bags[i]={id:id,n:n};if(it.slot&&lv)inv.bags[i].l=lv}
+  if(!simState.busy)newLoot=true; // the bag mark on your portrait, until you look
   if((zoneId==='dun'||(curArea()&&curArea().instance))&&it.rar!=='junk'&&it.rar!=='key')run.loot.push(it.name);
   // Collection log: remember the first time each named or rare item reaches your bags (never during a sim, which borrows your character).
   if((it.rar==='named'||it.rar==='rare')&&!lootMem.got[id]&&!simState.busy){lootMem.got[id]=1;saveLoot();log('Journal: '+it.name+' added to your collection.','#ff9de2')}

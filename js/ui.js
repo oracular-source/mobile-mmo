@@ -507,7 +507,7 @@ function setMenuTab(t){menuTab=t;
 // One window at a time (the frames stay tappable above windows now, so tapping yours while the Menu is open swaps).
 function openModal(id){if(arranging)setArranging(false);document.querySelectorAll('.modal.show').forEach(m=>{if(m.id!==id&&m.id!=='intro')m.classList.remove('show')});
   if(id==='menuUI'&&forkDue())menuTab='skills'; // a waiting skill choice: open straight onto it
-  $(id).classList.add('show');running=!pausing();if(id==='charUI')renderChar();if(id==='orbUI')renderOrb();if(id==='stableUI')renderStable();if(id==='menuUI')setMenuTab(menuTab)}
+  $(id).classList.add('show');running=!pausing();if(id==='charUI'){newLoot=false;renderChar()}if(id==='orbUI')renderOrb();if(id==='stableUI')renderStable();if(id==='menuUI')setMenuTab(menuTab)}
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{$(b.dataset.close).classList.remove('show');running=!pausing();selected=null}));
 document.querySelectorAll('#menuUI .tabs button').forEach(b=>b.addEventListener('click',()=>setMenuTab(b.dataset.tab)));
 $('barr').addEventListener('click',()=>{$('menuUI').classList.remove('show');setArranging(true)});

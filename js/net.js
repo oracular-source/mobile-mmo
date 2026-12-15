@@ -563,7 +563,7 @@ function authIn(d){if(net.role!=='host'||!net.shared)return false;const id=d.f,p
   if(d.t==='fx'){(d.l||[]).forEach(f=>{const m=netMob(f[0]);if(!m||m.dead)return;const k=f[1],v=+f[2]||0;
     if(k==='aslowX'){m.aslowX=v;return}if(k==='brk'){interruptCast(m);if(v>1)m.bolt=Math.max(m.bolt||0,v);return} // their Freeze (interrupt:1) or Garrote (v: its next spell waits this long) broke its cast
     if(SHARE.fx.indexOf(k)<0)return;
-    m[k]=Math.max(m[k]||0,v);if(k==='mez'){m.stun=0;m.mezDeep=0}if(k==='chill')m.chillT=8;if(k==='crack'||k==='lost')return;
+    if(v>(m[k]||0))(m._oth=m._oth||{})[k]=time+v; /* theirs: dimmed on your target frame (js/frames.js) */m[k]=Math.max(m[k]||0,v);if(k==='mez'){m.stun=0;m.mezDeep=0}if(k==='chill')m.chillT=8;if(k==='crack'||k==='lost')return;
     if(m.state!=='chase'&&k!=='mez')engage(m,false,id)});return true}
   if(d.t==='th'){(d.l||[]).forEach(f=>{const m=netMob(f[0]);if(!m||m.dead)return;const v=Math.max(0,+f[1]||0);
     if(v===0){if(m.threat.a)delete m.threat.a[id];if(m.ab)delete m.ab[id];if(m.state==='chase'&&m.threat.p<=0&&m.threat.pet<=0&&!topAlly(m)&&!(m.lost>0))m.state='return';return}
@@ -596,7 +596,7 @@ function mirrorApply(e){if(!netGuestMirror()||charmIds.has(e[0]))return;let m=mi
   m.dir=e[9];m.tg=e[10]||0;m.near=e[11]?0.3:0;
   // Effects: the host's word, except one you just put on (it may not have reached the host yet).
   const H={root:e[12],snare:e[13],stun:e[14],mez:e[15],fear:e[16],aslow:e[17],chill:e[18],mark:e[19]}; // lost, discord, crack: only ever set by you here
-  for(const k in H){m._h[k]=H[k];if(!(time-(m._mine[k]||-9)<SHARE.keep))m[k]=H[k];m._last[k]=m[k]||0}
+  for(const k in H){m._h[k]=H[k];if(!(time-(m._mine[k]||-9)<SHARE.keep)){m[k]=H[k];if(!(H[k]>0))delete m._mine[k]}m._last[k]=m[k]||0}
   const cs=e[20];m.casting=Array.isArray(cs)?{name:String(cs[0]),t:+cs[1]||0,dur:+cs[2]||1,shown:1}:null; // the host's cast bar (display only here)
   if(m.casting&&m._gspots&&m.casting.name==='Grasp of the Deep'){m.casting.spots=m._gspots;m.casting.grasp=1}
   const kh=+e[21]||0;if(kh>0){if(!m.kh)m.kh={e:kh,bats:[]};else if(Math.abs(m.kh.e-kh)>0.5)m.kh.e=kh}else if(m.kh)m.kh=null;
@@ -837,7 +837,7 @@ function jumpTick(){let el=document.getElementById('jumpbar');let best=null;
   el.dataset.id=best.id;const a=el.querySelector('.jtxt'),b=el.querySelector('.jgo');
   if(a.textContent!==txt)a.textContent=txt;if(b.textContent!==go)b.textContent=go;b.classList.toggle('off',!!why);
   // Just under the top-left HUD (your frame with the players' rows, the toggles, a target frame), however tall it is now.
-  let y=0;['pframe','toggles','tframe'].forEach(k=>{const e=document.getElementById(k);if(e&&e.offsetParent!==null&&getComputedStyle(e).visibility!=='hidden'){const r=e.getBoundingClientRect();if(r.left<innerWidth/2)y=Math.max(y,r.bottom)}});
+  let y=0;['pcol','toggles','tcol'].forEach(k=>{const e=document.getElementById(k);if(e&&e.offsetParent!==null&&getComputedStyle(e).visibility!=='hidden'){const r=e.getBoundingClientRect();if(r.left<innerWidth/2)y=Math.max(y,r.bottom)}});
   const top=Math.round(y+6)+'px';if(y>0&&el.style.top!==top)el.style.top=top;
   if(el.style.display!=='flex')el.style.display='flex'}
 // The souls of the players with you on your minimap and map (nice extra): a faint blue ghost pin per soul in that area.

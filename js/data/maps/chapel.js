@@ -8,6 +8,7 @@
 MAPS.chapel = {
   // v0.177 seamless borders: near an edge the light fades toward the next area's
   blend: [['south','wood',12]],
+  levels: [10, 14], // shown on the map when you tap a way in (js/minimap.js)
   name: 'Ruined Chapel', zone: [32, -24], tint: 'chapel', start: 'south', rules: '', wade: 1,
   enter: 'The firs open onto a low stone wall. Candles burn on it, and smoke hangs over the grass.',
   // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)

@@ -6,6 +6,7 @@
 MAPS.wolfwood = {
   // v0.177 seamless borders: near an edge the light fades toward the next area's
   blend: [['south','moonlit',12,0,32],['south','dusk',12,32,64],['north','chapel',12]], // south-west leads to the graveyard, south-east to the crossroads
+  levels: [8, 11], // shown on the map when you tap a way in (js/minimap.js)
   name: 'Wolfwood', zone: [20, 16], tint: 'wood', start: 'south', rules: '',
   enter: 'The road runs north under the trees. Somewhere ahead, a wolf howls.',
   // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)

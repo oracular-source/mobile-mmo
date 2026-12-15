@@ -14746,5 +14746,42 @@
    "Is the rock the right size, and does the climb back out look natural? If yes, every frog gets it."
   ],
   "answered": null
+ },
+ {
+  "file": "v0.534-ui1-fight.mp4",
+  "title": "Top frames in a fight",
+  "tag": "UI",
+  "note": "Live in the game. Matching frames, portraits cut from the real pictures, percents beside the bars, timers on every icon, one quest line, and a bag mark when there's loot you haven't looked at.",
+  "ask": [
+   "Do the two frames look right, or is anything too small to read on your phone?",
+   "Should the quest line show the side task first (as now) or the boss first?"
+  ],
+  "version": "v0.534",
+  "date": "2026-12-14",
+  "lane": "code"
+ },
+ {
+  "file": "v0.534-ui1-boss.mp4",
+  "title": "Top frames on a boss",
+  "tag": "UI",
+  "note": "Live in the game. Red skull on dungeon bosses, white star on named and rares. The boss's spell fills the orange bar in the frame, and the big purple bar mid-screen still shows too.",
+  "ask": [
+   "Boss spells now show twice, in the frame and in the big purple bar. Keep both, or drop the purple one?"
+  ],
+  "version": "v0.534",
+  "date": "2026-12-14",
+  "lane": "code"
+ },
+ {
+  "file": "v0.534-map1-exits.mp4",
+  "title": "Map: ways out always show",
+  "tag": "Map",
+  "note": "Live in the game. Arrows show before you've explored. Tap one for the area, its levels coloured against yours, and which way. Zoom heads for the pin you picked, or for you.",
+  "ask": [
+   "Doors down (crypt, rat tunnel, dungeon) and the crypt's back tunnel still stay hidden until you find them. Right call?"
+  ],
+  "version": "v0.534",
+  "date": "2026-12-14",
+  "lane": "code"
  }
 ]

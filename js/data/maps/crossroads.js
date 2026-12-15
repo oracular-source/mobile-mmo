@@ -4,6 +4,7 @@
 MAPS.crossroads = {
   // v0.177 seamless borders: the light fades toward the graveyard's moonlight near the west edge
   blend: [['west','moonlit',12],['north','wood',12]],
+  levels: [1, 3], // shown on the map when you tap a way in (js/minimap.js)
   name: 'Crossroads', zone: [50, 69], tint: 'dusk', start: 'south', rules: '', wade: 1, startAt: [25, 37], // the creek: walk in, but slowly (v0.64)
   enter: 'You stand at the crossroads outside Town 1. Roads run off in every direction.',
   // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)

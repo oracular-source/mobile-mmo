@@ -2,6 +2,7 @@
 // Check and draw it: python3 tools/mapcheck.py js/data/maps/*.js
 'use strict';
 MAPS.rat_tunnel = {
+  levels: [2, 6], // shown on the map when you tap a way in (js/minimap.js)
   name: 'Rat Tunnel', zone: [0, 0], tint: 'earth', start: 'mouth', rules: '', wade: 1,
   enter: 'You drop down through the sinkhole. Cold, damp earth, and squeaking somewhere ahead.',
   tiles: [

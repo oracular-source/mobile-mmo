@@ -574,7 +574,7 @@ let S=3,VW=160,VH=200,camX=0,camY=0,dpr=1;
 // Screen space the top and bottom UI leave free over the player, in CSS pixels from the top of the view (ui() measures it,
 // render() eases toward it). SAFE_HEAD / SAFE_FEET: game pixels from your feet to just above your head / just below your feet.
 const camSafe={top:0,bot:0,wantTop:0,wantBot:0,t:0},SAFE_HEAD=30,SAFE_FEET=3;
-const SAFE_TOP_IDS=['pframe','tframe','toggles','topbtns','mm','devbtn'];
+const SAFE_TOP_IDS=['pcol','tcol','toggles','topbtns','mm','devbtn'];
 function measureSafe(){
   const vr=$('view').getBoundingClientRect(),g=S/dpr,px=vr.left+(player.x-camX)*g,half=12*g; // your sprite's left and right, with a little room
   const over=r=>r.width>0&&r.height>0&&r.right>px-half&&r.left<px+half;
@@ -1362,29 +1362,16 @@ function drawFolk(e){const d=TOWNSFOLK[e.folk],im=folkFrames(e.folk);let t=((tim
 const BUFFS={sprint:{short:'Sprint',name:'Sprint',col:'#7dbbd0',icon:'speed'},laststand:{short:'Last Stand',name:'Last Stand',col:'#ffd27a',icon:'heart'}};AB.forEach(a=>{if(a.buff)BUFFS[a.buff]={short:a.short,name:a.name,col:a.col,icon:a.icon}});
 // Buffs another player's class puts on you (Barkskin, Spirit Ward, Thornskin) get their own name and icon too, not their id.
 Object.values(CLASSES).forEach(c=>c.abilities.forEach(a=>{if(a.buff&&!BUFFS[a.buff])BUFFS[a.buff]={short:a.short,name:a.name,col:a.col,icon:a.icon}}));
-// Buff and debuff icons with timers (UI breakdown 18, option B): one row of spell icons; a dark shade fills down from the top
-// as the effect runs out, a number shows only under 10s, and the edge blinks red in the last 3s. The longest time each effect
-// has had since it was last put up is its "full" time (a refresh starts it again). The row is rebuilt only when the set of
-// effects changes; shades and numbers update in place.
-const FXM_P={},FXM_T=new WeakMap();
-function fxFull(st,k,v){const m=st[k];if(!m||v>m.p+0.05)st[k]={max:v,p:v};else m.p=v;return st[k].max}
-function fxRow(el,items){
-  const key=items.map(i=>i.k+'/'+i.icon+'/'+i.col+'/'+(i.stack||'')).join('|');
-  if(el.dataset.k!==key){el.dataset.k=key;el.innerHTML=items.map(i=>'<div class="fx" data-n="'+i.name+'">'+iconHTML({icon:i.icon,col:i.col},14)+'<i class="sh"></i>'+(i.stack?'<em>'+i.stack+'</em>':'')+'<b class="n"></b></div>').join('')}
-  items.forEach((i,j)=>{const d=el.children[j];if(!d)return;const timed=i.t>0&&i.max>0;
-    const pc=timed?Math.max(0,Math.min(100,Math.round(100*(1-i.t/i.max)))):0,sh=d.querySelector('.sh');if(sh.dataset.p!==String(pc)){sh.dataset.p=pc;sh.style.height=pc+'%'}
-    const n=timed&&i.t<10?String(Math.ceil(i.t)):'',nb=d.lastChild;if(nb.textContent!==n)nb.textContent=n;
-    d.classList.toggle('low',timed&&i.t<=3)});
-}
+// The icon rows under both frames are drawn by fxRow (js/frames.js).
 function ui(){
   const L=player.lvl;
   measureSafe();
   mmReveal();drawMinimap();
-  $('plv').textContent='Lv '+L;
-  // Your frame (v0.33.1): numbers on the left, percent on the right, same as the target frame.
-  const mh=Math.round(maxHP(L)),mm=Math.round(maxMP(L)),/* whole numbers on the bars (PT3.11) */hpN=Math.max(0,Math.ceil(player.hp)),mpN=Math.max(0,Math.floor(player.mp));
-  $('php').style.width=(100*player.hp/mh)+'%';$('phpn').textContent=hpN+'/'+mh;$('phpp').textContent=Math.max(0,Math.ceil(100*player.hp/mh))+'%';
-  if(mm){$('pmp').style.width=(100*player.mp/mm)+'%';$('pmpn').textContent=mpN+'/'+mm;$('pmpp').textContent=Math.max(0,Math.floor(100*player.mp/mm))+'%';}
+  $('plv').textContent='Lv '+L;myFrame();questLine();
+  // Your frame (UI1): percents only, beside the bars; no raw numbers.
+  const mh=Math.round(maxHP(L)),mm=Math.round(maxMP(L)),pcH=Math.max(0,Math.ceil(100*player.hp/mh));
+  $('php').style.width=(100*player.hp/mh)+'%';$('phpp').textContent=pcH+'%';$('phpp').classList.toggle('low',pcH<35);
+  if(mm){$('pmp').style.width=(100*player.mp/mm)+'%';$('pmpp').textContent=Math.max(0,Math.floor(100*player.mp/mm))+'%';}
   // Pet bar: health, except a charmed mob shows how long the charm has left (pink), so you can see it about to break.
   // v0.34: the pet gets a thin row of its own at the bottom of your frame: its name (Earth elemental, Skeleton...), what it's
   // hitting (or "held" after Back off), and a thin bar. Timed pets show seconds left; under 5s the bar turns red.
@@ -1407,12 +1394,12 @@ function ui(){
   petPickDraw(); // pet bar: portraits to pick one pet when two or more are out (js/ui.js)
   const bb0=$('bpetback');if(bb0)bb0.classList.toggle('held',!!petsOrdered().some(q=>q.hold));
   $('pxp').style.width=(L>=LEVEL_CAP?100:Math.min(100,100*player.xp/need(L)))+'%'; // capped: a save from before v0.34.1 can hold more XP than the new table needs (it dings on the next kill)
-  const t=player.target,tf=$('tframe');
+  const t=player.target,tf=$('tcol');
   if(t&&!t.dead){tf.style.visibility='visible';$('tname').textContent=cap(t.def.name);$('tname').style.color=con(t.lv);
-    const hp=Math.max(0,Math.ceil(t.hp)),pc=Math.max(0,Math.ceil(100*t.hp/t.maxhp));
-    $('thp').style.width=(100*t.hp/t.maxhp)+'%';$('thpn').textContent=hp+'/'+Math.round(t.maxhp);$('thpp').textContent=pc+'%';
-    // Effects on the target as icons with timers (v0.58, UI breakdown 18 B); traits that never run out sit after the level.
-    const st=FXM_T.get(t)||{};FXM_T.set(t,st);const fx=[],add=(k,icon,col,name,v,stack)=>fx.push({k,icon,col,name,t:v||0,max:v>0?fxFull(st,k,v):0,stack});
+    const pc=Math.max(0,Math.ceil(100*t.hp/t.maxhp));
+    $('thp').style.width=(100*t.hp/t.maxhp)+'%';$('thpp').textContent=pc+'%';
+    // Effects on the target as icons with timers (v0.58, UI breakdown 18 B); traits that never run out sit under the health bar.
+    const fx=[],add=(k,icon,col,name,v,stack)=>fx.push({k,icon,col,name,t:v||0,stack,deb:1,oth:fxTheirs(t,k)});
     if(t.mez>0)add('mez','mez','#e0c3ff','Asleep',t.mez);if(t.stun>0)add('stun','star','#ffe08a','Stunned',t.stun);if(t.fear>0)add('fear','ghost','#d9a0ff','Afraid',t.fear);
     if(t.root>0)add('root','roots','#8fd17a','Rooted',t.root);if(t.snare>0)add('snare','boot','#a8d8a0','Snared',t.snare);
     t.dots.forEach(d=>{const ab=ABI[d.id];add('dot'+d.id,ab&&ab.icon||(d.id==='bleed'?'dagger':d.id==='burn'?'flame':'drip'),ab&&ab.col||(d.id==='bleed'?'#ff8a80':d.id==='burn'?'#ff9a4a':'#9be37a'),d.name||(ab&&ab.name)||'Rot',d.t)});
@@ -1420,18 +1407,18 @@ function ui(){
     if(t.weak&&t.weak.t>0)add('weak','hand','#c8b07a','Weakened',t.weak.t);if(t.crack>0)add('crack','shatter','#ffb37a','Sundered',t.crack); // fork debuffs (v0.44)
     if(t.mark>0)add('mark','target','#ffb37a','Marked',0);
     fxRow($('tfx'),fx);
-    const tr=[];if(t.def.rare)tr.push('<i style="color:#ffd75e">Rare</i>');if(t.def.undead)tr.push('<i>Undead</i>');if(t.def.armor>=0.5)tr.push('<i>Armored</i>');
-    const lh='Lv '+t.lv+(tr.length?' '+tr.join(' '):'');if($('tlv').dataset.h!==lh){$('tlv').dataset.h=lh;$('tlv').innerHTML=lh}}
+    foeFrame(t)}
   else tf.style.visibility='hidden';
-  // Boss and named casts at you: big bar in the middle of the screen, whoever you're targeting (never in the target frame).
+  // Boss and named casts at you: big bar in the middle of the screen, whoever you're targeting (the target's own frame shows its cast too, js/frames.js).
   {const p=$('pickUI'),c=run.chest,on=c&&c.offer&&!c.taken&&c.open&&!player.dead&&dist(player,c)<40?'block':'none';if(p.style.display!==on)p.style.display=on}
   {const d=$('deathUI'),on=player.dead>0&&!simState.busy?'block':'none';if(d.style.display!==on)d.style.display=on} // the sim's arena deaths never show it
   const bc=$('bcast'),cm=mobs.find(m=>!m.dead&&m.casting&&(m.def.boss||m.def.named||m.def.rare));
   if(cm){bc.style.display='block';$('bcastname').textContent=cap(cm.def.name)+': '+cm.casting.name;$('bcastfill').style.width=Math.min(100,100*cm.casting.t/cm.casting.dur)+'%'}else bc.style.display='none';
-  // Log, Menu, the minimap and DEV sit under the top frames and move down when the frames grow (debuff tags, buffs wrapping).
-  {const hb=$('hud').getBoundingClientRect(),vt=$('view').getBoundingClientRect().top,base=$('hud').offsetTop+52,dy=Math.max(0,Math.round((hb.bottom-vt)/UIZ-base)); // /UIZ: the rect is on-screen size, offsetTop is before the desktop UI zoom
-    // Sideways (v0.75) only the Log window sits under the centred frames; Log/Menu, the minimap and DEV live in the top-right corner.
-    (LAND?[['logpanel',76]]:[['topbtns',62],['mm',100],['logpanel',100],['devbtn',194]]).forEach(([id,top])=>{const el=$(id);if(el&&el.dataset.dy!==String(dy)){el.dataset.dy=dy;el.style.top='calc('+(top+dy)+'px + env(safe-area-inset-top))'}})}
+  // Log, Menu, the minimap and DEV sit under the target's frame, with room for one row of debuffs; a second row moves them
+  // down. The Log window spans the screen, so it starts below both columns and the toggles.
+  {const vt=$('view').getBoundingClientRect().top,bot=id=>($(id).getBoundingClientRect().bottom-vt)/UIZ,base=$('hud').offsetTop+64, // /UIZ: the rect is on-screen size, offsetTop is before the desktop UI zoom
+      dy=Math.max(0,Math.round(bot('tcol')-base)),ly=Math.max(dy,Math.round(bot('pcol')-base-(LAND?0:2)));
+    (LAND?[['logpanel',76,ly]]:[['topbtns',74,dy],['mm',112,dy],['logpanel',112,ly],['devbtn',206,dy]]).forEach(([id,top,d])=>{const el=$(id);if(el&&el.dataset.dy!==String(d)){el.dataset.dy=d;el.style.top='calc('+(top+d)+'px + env(safe-area-inset-top))'}})}
 
   const cb=$('castbar');
   if(player.cast){cb.style.display='block';$('castname').textContent=player.cast.a.name;$('castfill').style.width=(100*player.cast.time/player.cast.a.cast)+'%'}else cb.style.display='none';
@@ -1448,13 +1435,13 @@ function ui(){
   // Queued spell: a gold "Next" chip under the cast bar (your thumb covers the button itself).
   const qc=$('qchip');if(qc){const q=player.queued&&player.queued.a;const h=q?(q.icon?iconHTML(q,14):'<i style="background:'+q.col+'"></i>')+'Next: '+q.name:'';if(qc.dataset.h!==h){qc.dataset.h=h;qc.innerHTML=h;qc.style.display=q?'flex':'none'}}
   // Buff bar: one icon per buff and song on you, with timers (v0.58, UI breakdown 18 B).
-  const bb=$('buffbar');if(bb){const fx=[];
-    for(const k in player.buffs){const v=player.buffs[k];if(!(v>0)||k==='hide')continue;const d=BUFFS[k]||{name:k,col:'#cfc8b2'};fx.push({k,icon:d.icon||'aura',col:d.col,name:d.name||d.short,t:v<100?v:0,max:v<100?fxFull(FXM_P,k,v):0})}
+  const bb=$('buffbar');if(bb){const fx=myDebuffs();
+    for(const k in player.buffs){const v=player.buffs[k];if(!(v>0)||k==='hide')continue;const d=BUFFS[k]||{name:k,col:'#cfc8b2'};fx.push({k,icon:d.icon||'aura',col:d.col,name:d.name||d.short,t:v<3600?v:0})}
     if(C.holdLine){const n=Math.min(C.holdMax||4,fightingMe().length);if(n)fx.push({k:'hold',icon:'shield',col:'#8a9bb5',name:'Hold the Line -'+Math.round(C.holdLine*n*100)+'%',stack:'-'+Math.round(C.holdLine*n*100)+'%'})} // Warrior: how much Hold the Line is saving you
     (player.songs||[]).forEach(id=>{const a=ABI[id];if(a)fx.push({k:'song'+id,icon:a.icon||'note',col:a.col,name:a.name})});
     fxRow(bb,fx);
-    // Keep the Pick next / Auto toggles just under the portrait, which grows when buffs wrap to a new line.
-    const tg=$('toggles');if(tg&&!LAND){const top=Math.round(($('pframe').getBoundingClientRect().bottom-tg.parentNode.getBoundingClientRect().top)/UIZ+4);if(tg.dataset.top!==String(top)){tg.dataset.top=top;tg.style.top=top+'px'}}}
+    // Keep the Pick next / Auto toggles just under your column, which grows when buffs wrap to a new line.
+    const tg=$('toggles');if(tg&&!LAND){const top=Math.round(($('pcol').getBoundingClientRect().bottom-tg.parentNode.getBoundingClientRect().top)/UIZ+4);if(tg.dataset.top!==String(top)){tg.dataset.top=top;tg.style.top=top+'px'}}}
   // Songs that are playing light up their buttons.
   ctrlEls.forEach(el=>{const s=el.dataset.slot==='c'?0:+el.dataset.slot,a=ABI[loadout[s]];el.classList.toggle('playing',!!(a&&a.kind==='song'&&songOn(a.id)))});
   const sb=$('bsit');if(sb){sb.classList.toggle('sitting',player.sit);sb.textContent=player.sit?'Stand':'Sit'}

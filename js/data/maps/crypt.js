@@ -4,6 +4,7 @@
 // Format: docs/map-format.md. Check and draw it: python3 tools/mapcheck.py js/data/maps/*.js
 'use strict';
 MAPS.crypt = {
+  levels: [5, 7], // shown on the map when you tap a way in (js/minimap.js)
   name: 'Crypt', zone: [0, 0], tint: 'crypt', start: 'stairs_up', rules: '', redrawn: 2,   // redrawn: the old map's explored tiles don't fit this one (minimap.js keys them by size)
   tiles: [
     'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
