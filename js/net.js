@@ -650,7 +650,7 @@ function mirrorIn(d){if(net.role!=='guest'||d.f!=='h')return false;
     if(castOnDecoy(m,String(d.n||'spell')))return true; // your Phantasm takes it (js/world.js)
     beams.push({x1:m.x,y1:m.y-12,x2:player.x,y2:player.y-8,t:0,col:col});burst(player.x,player.y-8,col,8);
     if(player.buffs.deflect>0){floatText(player.x,player.y-20,'DODGE','#cfd6e0');log('You dodge the '+String(d.n||'spell').toLowerCase()+'.','#9fb8e0');return true}
-    if(d.k){let dmg=Math.max(1,Math.round(tankMods(base*rr(0.85,1.15))));if(dev.god)dmg=0;dmg=Math.round(shieldDmg(dmg));player.hp-=dmg; // the Skeleton King's bone: no level gap, like solo
+    if(d.k){sfxMove('bone_hit',player);let dmg=Math.max(1,Math.round(tankMods(base*rr(0.85,1.15))));if(dev.god)dmg=0;dmg=Math.round(shieldDmg(dmg));player.hp-=dmg; // the Skeleton King's bone: no level gap, like solo
       if(dmg>0)floatText(player.x,player.y-20,String(dmg),col);log(cap(m.def.name)+' hurls a bone at YOU for '+dmg+'.',col);if(player.hp<=0&&!lastStand())playerDie(m);return true}
     mobSpellHit(m,base,String(d.n||'spell'),col);return true}
   if(d.t==='sa'){if(netGuestMirror())summonShow(d.k,+d.x||0,+d.y||0);return true} // someone called a named: it arrives with the next update

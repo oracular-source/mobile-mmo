@@ -155,7 +155,7 @@ function bonesDraw(f){const im=f.img,dirIm=f.dir<0?im.f:im.c,H=f.H,sc=f.sc,fade=
 // time; when the spell goes off (castPlay) the release frames play once. Instant moves (chant, flare, Ember Brand) play
 // their whole move through castPlay. Looks only.
 function castKind(c){return c.heal?'heal':c.grasp?'grasp':c.toll?'toll':c.bone?null:'bolt'}
-function castPlay(m,kind){if(logMute)return;const C=MOB_CAST_IMG[m.def.img];if(C&&C[kind]){m.cpK=kind;m.cpAt=time;if(kind==='squeal'&&m.type==='gnaw')sfxMove('gnaw_squeal',m); // sound: his shriek (the Bride shares this move; hers is still to come)
+function castPlay(m,kind){if(logMute)return;const C=MOB_CAST_IMG[m.def.img];if(C&&C[kind]){m.cpK=kind;m.cpAt=time;if(kind==='squeal'){if(m.type==='gnaw')sfxMove('gnaw_squeal',m);else if(m.type==='bride'){sfxMove('bride_wail',m);sfxMove('dead_rise',m)}} // sound: his shriek; her scream, and the ground breaking open as her dead come up
     if(net.state==='on'&&!m.mirror)netTell(m,kind)}} // multiplayer host: guests near it see the move too
 function castFrame(m){const C=MOB_CAST_IMG[m.def.img];if(!C)return null;
   if(m.casting){const k=castKind(m.casting),A=k&&C[k];if(!A||!A.h.length)return null;m.cpK=null;
@@ -202,7 +202,7 @@ function mobAnim(m){let dx=0,dy=0;if(MOB_POSES[m.def.img])return{dx:0,dy:0}; // 
 // ---------- The Skeleton King's Bone Throw (v0.102, owner picked it over a wailing skull and a crown bolt) ----------
 // Same rules as the old Shadow Bolt: a 2 s cast, stun or fear breaks it, out of range it falls short. During the cast he
 // lifts a thigh bone over his head; just before the cast ends he throws it, so it lands the moment the hit does.
-function boneLaunch(m){m.casting.thrown=1;if(logMute)return;const img=IMG[m.def.img],h=(img&&img.h)||30;
+function boneLaunch(m){m.casting.thrown=1;if(logMute)return;sfxMove('bone_fly',m);const img=IMG[m.def.img],h=(img&&img.h)||30;
   const P=m.casting.foe||player,slow=m.aslow>0&&m.slowCast?(m.aslowX||1.6):1,far=dist(m,P)>BOLT.range; // foe: thrown at another player (multiplayer)
   let tx=P.x,ty=P.y-8;if(far){const d=dist(m,P)||1;tx=m.x+(P.x-m.x)/d*BOLT.range;ty=m.y+(P.y-m.y)/d*BOLT.range} // out of range: it drops short
   fxo.push({k:'bone',m:m,x0:m.x+m.dir*4,y0:m.y-h-4,tx:tx,ty:ty,home:!far,t:0,life:BONE_FLIGHT*slow,spin:m.dir,out:null})}
@@ -281,7 +281,8 @@ function fxTick(dt){
     if(f.t>=f.life)fxo.splice(i,1)}}
 // Where the bone ends up. Hit: it cracks apart on you. Dodged: it glances off and tumbles away. Short or broken off: it
 // clatters to the ground and lies there a moment.
-function boneEnd(f,x,y){const frag=(n,sp,up)=>{for(let k=0;k<n;k++)fxo.push({k:'frag',x:x,y:y,vx:fr(-1,1)*sp,vy:-fr(up*0.5,up),gy:(f.out==='hit'?player.y:y+8)+fr(-2,3),ang:fr(0,6.3),va:fr(-14,14),len:k?3:5,t:0,life:fr(0.9,1.4)})};
+function boneEnd(f,x,y){sfxMove('bone_hit',{x:x,y:y}); // sound: it cracks and splinters where it lands
+  const frag=(n,sp,up)=>{for(let k=0;k<n;k++)fxo.push({k:'frag',x:x,y:y,vx:fr(-1,1)*sp,vy:-fr(up*0.5,up),gy:(f.out==='hit'?player.y:y+8)+fr(-2,3),ang:fr(0,6.3),va:fr(-14,14),len:k?3:5,t:0,life:fr(0.9,1.4)})};
   if(f.out==='hit'){fxBits(x,y,['#f6f0dc','#e8e0c8','#bdb49c','#9a7cc8'],14,34,10);frag(3,40,50)}
   else if(f.out==='dodge'){fxo.push({k:'frag',x:x,y:y,vx:(x-f.x0>0?1:-1)*50,vy:-60,gy:y+10,ang:0,va:18,len:12,t:0,life:1.2});fxBits(x,y,['#cfc6ae'],5,18,4)}
   else{fxo.push({k:'frag',x:x,y:y,vx:f.spin*14,vy:-30,gy:y+6,ang:0,va:12,len:12,t:0,life:1.3});fxBits(x,y+6,['#6e6458','#8a7f70'],6,14,4)}}

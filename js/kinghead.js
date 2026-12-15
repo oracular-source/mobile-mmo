@@ -66,9 +66,9 @@ function kingHeadDraw(lit){if(!lit)return;const I=khImgs(),B=KING_FX.bat;
 // lies on the floor in front; the head falls straight down a beat later and the skull breaks up where it lands, cracking,
 // then slumping into bone dust a step at a time (skull0-9), until only his crown sits on a little heap of dust.
 // No bats left: he raises the sword at once. Looks only; the rules killed him already.
-const KH_BACK=0.45,KH_RAISE=0.45,KH_G=320,KH_HEAD_HANG=0.22,KH_LIE=4,KH_FRONT=3, // sword held up this long; the head's beat in the air; how long the remains lie; sword and skull rest this far in front of the pile
+const KH_BACK=0.45,KH_RAISE=0.45,KH_G=320,KH_HEAD_HANG=0.12,KH_LIE=4,KH_FRONT=3, // sword held up this long; the head's beat in the air; how long the remains lie; sword and skull rest this far in front of the pile
   KH_SLUMP=[['crumble1',0.07],['crumble2',0.09]],KH_SKULL=[0.1,0.14,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09]; // seconds per cape step and per skull step (skull0 whole, skull1 cracked, then 8 crumbling steps)
-const KH_CROWN=0.9; // seconds from the crumble until the crown has landed and settled (the loot sound waits for it, js/audio.js)
+const KH_SETTLE=0.9; // seconds from the crumble until his bones and sword have gone quiet (the loot sound waits for it, js/audio.js)
 function kingEndStart(m){const back=(m.kh&&m.kh.back)||[],tb=back.length?KH_BACK+(back.length-1)*KH_STAGGER+0.1:0.05,tc=tb+KH_RAISE; // tc: the moment he crumbles
   fxo.push({k:'kingend',x:m.x,y:m.y,dir:m.dir||1,def:m.def,back:back.map((b,i)=>({x:b.x,y:b.y,i:i,in:0})),t:0,on0:tb,tc:tc,life:tc+KH_LIE})}
 function kingEndBats(f,fn){const N=khNeck(f),B=KING_FX.bat;
@@ -83,7 +83,7 @@ function kingEndTick(f){const N=khNeck(f),D=KING_FX.king.death;
   if(!f.fell){f.fell=1;sfxMove('king_crumble',f);fxBits(f.x,f.y-8,['#e4dccb','#bdb39c','#857b69'],8,24,10,0.7);fxBits(f.x,f.y,['#6e6458','#8a7f70','#3d2a63'],8,18,4,0.9)} // bone chips and dust as he caves in
   if(!f.swDown&&khFall(D.sw,u).down){f.swDown=1;sfxMove('king_sword',f);fxBits(f.x+D.sw.cx*f.dir,f.y+KH_FRONT,['#c4c6cc','#f4f4f0','#9a9ca4'],5,16,6,0.5)} // a clink of steel as it hits the floor
   const hu=u-KH_HEAD_HANG;if(hu<0||!khFall(D.sk,hu).down)return;
-  if(f.sk0==null){f.sk0=f.t;sfxMove('king_crown',f)} // sound: the crown lands with the skull, a beat after the sword
+  if(f.sk0==null)f.sk0=f.t;
   // the skull touches the floor: from here it breaks up a step at a time, a puff of bone dust each step
   const x=f.x+D.sk.cx*f.dir,st=khSkullStep(f.t-f.sk0);if(st>(f.skSt==null?-1:f.skSt)){f.skSt=st;
     if(st>=1)fxBits(x,f.y+KH_FRONT-2,st===1?['#e4dccb','#bdb39c']:['#e4dccb','#bdb39c','#857b69','#cfc6ae','#6e6458'],st===1?3:5,st===1?8:12,st===1?2:4,0.6)}}

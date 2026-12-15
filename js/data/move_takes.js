@@ -61,6 +61,7 @@ const MOVE_TAKES={
   claw_eek:{vol:0.822,rev:0.1,layers:[{wave:'noise',bp:2300,bp1:1600,fdur:0.05,q:2.5,dur:0.045,att:0.004,vol:0.4,trem:[70,0.8]},{wave:'impulse',fix:0.31,hit:0.002,modes:[[1900,14,0.02,0.3]]},
     {wave:'triangle',f0:1900,f1:2500,drop:0.03,dur:0.05,att:0.004,vol:0.09,at:0.02,vib:[38,60]}]},
   rat_land:{vol:0.473,rev:0.06,layers:[{wave:'noise',lp:900,dur:0.05,vol:0.4},{wave:'sine',f0:320,f1:170,drop:0.05,dur:0.06,vol:0.3},{wave:'impulse',fix:0.31,hit:0.002,at:0.05,modes:[[1900,14,0.02,0.25]]},{wave:'impulse',fix:0.31,hit:0.002,at:0.1,p:1.1,modes:[[1900,14,0.02,0.2]]}]},
+  // Picked 22:37: Bone Throw B, head rip A, bats B, wail B + dead_rise, now in SOUNDS (bone_fly, bone_hit, king_rip, king_bats, bride_wail, dead_rise).
   // ---- Round 3 (Dec 14 22:17): the Skeleton King's Bone Throw, head rip and bats, the Weeping Bride's wail. Two takes each.
   // Bone Throw. A · silent in the air, one hard bony knock on you
   bone_hit_a:{vol:1.039,rev:0.06,layers:[{wave:'noise',bp:520,q:0.9,dur:0.05,vol:0.6,drive:2},{wave:'sine',f0:300,f1:150,drop:0.06,dur:0.08,vol:0.35},
@@ -90,5 +91,12 @@ const MOVE_TAKES={
   wail_b:{vol:0.292,rev:0.24,layers:[{wave:'triangle',f0:520,f1:1180,drop:0.16,dur:0.22,att:0.05,vol:0.4,vib:[7,40]},{wave:'triangle',f0:1180,f1:1120,drop:0.5,dur:0.55,att:0.08,vol:0.36,at:0.14,vib:[7,55]},{wave:'triangle',f0:1245,f1:1170,drop:0.5,dur:0.55,att:0.08,vol:0.26,at:0.16,vib:[6,60]},
     {wave:'sawtooth',f0:1180,f1:1120,drop:0.5,dur:0.5,att:0.08,vol:0.16,at:0.14,bp:1300,q:1.6,trem:[33,0.7]},{wave:'triangle',f0:1120,f1:470,drop:0.55,dur:0.55,att:0.06,vol:0.32,at:0.68,vib:[9,120]}]},
   // Optional, under the wail: the ground breaking open as the two dead come up
-  dead_rise:{vol:0.321,rev:0.06,layers:[{wave:'noise',lp:700,lp1:350,fdur:0.5,dur:0.55,att:0.05,vol:0.6,drive:2,trem:[13,0.9]},{wave:'noise',bp:900,q:1.2,dur:0.4,att:0.04,vol:0.2,at:0.08,trem:[23,1]},{wave:'sine',f0:150,f1:85,drop:0.2,dur:0.3,att:0.02,vol:0.4}]}
+  dead_rise:{vol:0.321,rev:0.06,layers:[{wave:'noise',lp:700,lp1:350,fdur:0.5,dur:0.55,att:0.05,vol:0.6,drive:2,trem:[13,0.9]},{wave:'noise',bp:900,q:1.2,dur:0.4,att:0.04,vol:0.2,at:0.08,trem:[23,1]},{wave:'sine',f0:150,f1:85,drop:0.2,dur:0.3,att:0.02,vol:0.4}]},
+  // Retired 22:37: the King's crown landing (the skull crunches under it, so it never hits the floor)
+  // the crown: smaller, lighter and higher than the sword, with a quick little rattle as it settles
+  king_crown:{vol:0.799,rev:0.14,max:1,gap:0.3,jit:0.02,layers:[
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.35,modes:[[1480,30,0.16,0.28],[2230,36,0.2,0.22],[3150,36,0.1,0.08]]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.11,modes:[[1540,30,0.1,0.16],[2310,36,0.12,0.13]]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.18,modes:[[1500,30,0.08,0.1],[2260,36,0.09,0.08]]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.23,modes:[[1520,30,0.06,0.06],[2280,36,0.07,0.05]]}]},
 };

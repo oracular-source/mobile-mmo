@@ -354,7 +354,9 @@ function bossThink(m,dt){
 function kingHeadStart(m){m.kh={e:0,n:0,want:bossAdds(KING_BATS.solo),out:false,bats:[]};m.casting=null;m.near=0;
   floatText(m.x,m.y-34,'The Skeleton King grips his skull!','#c8a0ff');log('The Skeleton King grips his own skull...','#c8a0ff')} // multiplayer: his clock goes out with him (js/net.js authSendMobs), so every phone plays it
 // Every tick, stunned or not (update.js): the clock runs and the bats come out on time. A guest's copy only runs the clock.
-function kingHeadTick(m,dt){const K=m.kh;K.e+=dt;if(m.mirror)return;const T=khT();
+function kingHeadTick(m,dt){const K=m.kh,T=khT();K.e+=dt;
+  if(!K.sr&&K.e>=T.rip){K.sr=1;sfxMove('king_rip',m)}if(!K.sb&&K.e>=T.born){K.sb=1;sfxMove('king_bats',m)} // sound: the skull tears off, the bats burst out (a guest hears them too)
+  if(m.mirror)return;
   if(!K.out&&K.e>=T.out){K.out=true;log('The Skeleton King tears off his head, and bats pour out of his neck!','#ffb37a')}
   while(K.n<K.want&&K.e>=T.born+K.n*KH_STAGGER)kingBatOut(m,K.n++)}
 function kingBatOut(m,i){const n=m.kh.want,N=khNeck(m);

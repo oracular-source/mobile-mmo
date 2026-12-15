@@ -57,32 +57,29 @@ SC={
   W.step=i=>{m.root=99;m.atk=99;if(i===25)m.hp=m.maxhp*0.6;if(i>90)G.mobs.forEach(r=>{if(r!==m){r.root=99;r.atk=99}})};'''),
 # The frog's croak (owner, Dec 14 22:04): the sound's two beats on the mouth's two openings, up close on the rock frog.
 'croak':('cross',120,(40,30),'''G.mobs.forEach(o=>o.dead=true);const g=A.crit.find(c=>c.rock);A.crit.forEach(c=>{if(c.kind==='bubbles'||c.kind==='fishjump')c.next=99;if(c.kind==='frog'&&c!==g)c.croak=99});g.st='sit';g.croak=9;g.puff=0;g.dir=1;P.x=g.hx+30;P.y=g.hy+22;W.focus={x:g.hx,y:g.hy-9};W.step=i=>{A.crit.forEach(c=>{if(c.kind==='frog')c.croak=99});if([12,52,90].includes(i))g.croak=0};'''),
-# Round 3 (Dec 14 22:17): the Skeleton King and the Weeping Bride. The moves' takes are not wired in the game yet, so the
-# game's own functions for each moment are wrapped to log a sound; takes pick which logged sounds they keep.
+# The Skeleton King and the Weeping Bride (owner's picks, Dec 14 22:37): the game's own calls (sfxMove), logged.
 'kbone':('crypt',110,(130,90),'''const m=G.mobs.find(o=>o.type==='boss1');G.mobs.forEach(o=>{if(o!==m)o.dead=true});LOGMOVES();Object.assign(AMB_SOUNDS,MOVE_TAKES);P.x=m.x+58;P.y=m.y+14;m.state='chase';m.threat={p:999,pet:0};m.dir=1;m.root=99;m.atk=99;m.bolt=0.2;W.focus={x:m.x+30,y:m.y-12};
-  const bl=boneLaunch,bd=boneLand;boneLaunch=q=>{bl(q);sfxMove('bone_fly_b',q)};boneLand=(q,o)=>{bd(q,o);if(o!=='miss')['bone_hit_a','bone_hit_b'].forEach(n=>sfxMove(n,P))};W.undo=()=>{boneLaunch=bl;boneLand=bd};W.step=i=>{m.root=99;m.atk=99;if(i>80)m.bolt=99};'''),
+  W.step=i=>{m.root=99;m.atk=99;if(i>80)m.bolt=99};'''),
 'krip':('crypt',120,(130,100),'''const m=G.mobs.find(o=>o.type==='boss1');G.mobs.forEach(o=>{if(o!==m)o.dead=true});LOGMOVES();Object.assign(AMB_SOUNDS,MOVE_TAKES);P.x=m.x+52;P.y=m.y+18;m.state='chase';m.threat={p:999,pet:0};m.dir=1;m.root=99;m.atk=99;m.bolt=99;W.focus={x:m.x+18,y:m.y-18};
-  const kt=kingHeadTick;kingHeadTick=(q,dt)=>{const T=khT(),a=q.kh.e;kt(q,dt);const b=q.kh.e;if(a<T.rip&&b>=T.rip)['rip_a','rip_b'].forEach(n=>sfxMove(n,q));if(a<T.born&&b>=T.born)['bats_a','bats_b'].forEach(n=>sfxMove(n,q))};W.undo=()=>{kingHeadTick=kt};
   W.step=i=>{m.root=99;m.atk=99;m.bolt=99;if(i===10)m.hp=m.maxhp*0.45;G.mobs.forEach(o=>{if(o!==m)o.atk=9})};'''),
-# in the game: crumble, sword, crown, from kingEndTick itself
+# his death: crumble and sword, from kingEndTick
 'kdeath':('crypt',165,(110,90),'''const m=G.mobs.find(o=>o.type==='boss1');G.mobs.forEach(o=>{if(o!==m)o.dead=true});LOGMOVES();Object.assign(AMB_SOUNDS,MOVE_TAKES);P.x=m.x+46;P.y=m.y+22;m.state='chase';m.threat={p:999,pet:0};m.dir=1;m.root=99;m.atk=99;m.bolt=99;m.hp=m.maxhp*0.45;W.focus={x:m.x+10,y:m.y-14};for(let j=0;j<75;j++){m.root=99;m.bolt=99;time+=1/30;update(1/30)}
   W.step=i=>{G.mobs.forEach(o=>{o.atk=9});if(!m.dead){m.root=99;m.atk=99;m.bolt=99}if(i===15)killMob(m)};'''),
 'wail':('gy',100,(130,90),'''let m=G.mobs.find(o=>o.type==='bride');if(!m){const sp={type:'bride',x:33*T,y:22*T,timer:0,mob:null,group:null,lv:[8,8],noRespawn:true};m=spawn(sp)}G.mobs.forEach(o=>{if(o!==m)o.dead=true});LOGMOVES();Object.assign(AMB_SOUNDS,MOVE_TAKES);
-  P.x=m.x+46;P.y=m.y+14;m.state='chase';m.threat={p:999,pet:0};m.dir=1;m.root=99;m.atk=99;W.focus={x:m.x+16,y:m.y-10};const cp=castPlay;castPlay=(q,k)=>{cp(q,k);if(q===m&&k==='squeal')['wail_a','wail_b','dead_rise'].forEach(n=>sfxMove(n,q))};W.undo=()=>{castPlay=cp};
+  P.x=m.x+46;P.y=m.y+14;m.state='chase';m.threat={p:999,pet:0};m.dir=1;m.root=99;m.atk=99;W.focus={x:m.x+16,y:m.y-10};
   W.step=i=>{m.root=99;m.atk=99;if(i===18)m.hp=m.maxhp*0.45;G.mobs.forEach(o=>{if(o!==m){o.root=99;o.atk=99}})};'''),
 'orb':('town',75,(64,52),'''const e=A.folk.find(e=>e.folk==='wizard');AMB_FOLK.wizard[0].p=1;P.x=e.x+26;P.y=e.y+6;W.focus={x:e.x,y:e.y-14};'''),
 }
 # Owner (Dec 14 14:52): with every sound in the area mixed in he couldn't tell which one to judge. So each clip is also
 # rendered with ONLY its own sound(s) ("solo"), and the takes swap one sound for another on the same pictures.
 KEEP={'croak':['crit_frog'],'dendrip':['amb_rt_drip'],'dirt':['amb_rt_trickle','amb_rt_clod'],'flood':['amb_d1_drip'],'sparks':['spark_pop'],'deer':['crit_hoof','crit_brush','amb_ww_twig'],
-  'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle'],'eye':['chant_a'],'marsh':['crit_bubble'],'marshwalk':['crit_bubble'],'creek':['brook_d'],'fish':['fish_out','amb_ch_plop'],'toll':['boss_toll'],'howl':['gf_howl'],'boar':['boar_hoof','boar_ram'],'gnaw':['gnaw_squeal'],'kbone':['bone_hit_a'],'krip':['rip_a'],'kdeath':['king_crumble','king_sword','king_crown'],'wail':['wail_a']}  # takes swap chant_a for the round's takes
+  'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle'],'eye':['chant_a'],'marsh':['crit_bubble'],'marshwalk':['crit_bubble'],'creek':['brook_d'],'fish':['fish_out','amb_ch_plop'],'toll':['boss_toll'],'howl':['gf_howl'],'boar':['boar_hoof','boar_ram'],'gnaw':['gnaw_squeal'],'kbone':['bone_fly','bone_hit'],'krip':['king_rip','king_bats'],'kdeath':['king_crumble','king_sword'],'wail':['bride_wail','dead_rise']}  # takes swap chant_a for the round's takes
 # a list instead of a swap = keep only these sounds
-TAKES={'kbone':{'b':['bone_fly_b','bone_hit_b']},'krip':{'b':['rip_b'],'batsa':['bats_a'],'batsb':['bats_b'],'both':['rip_a','bats_a']},'wail':{'b':['wail_b'],'rise':['wail_a','dead_rise']},
-  'flood':{'a':{'amb_d1_drip':'d1drip_a'},'b':{'amb_d1_drip':'d1drip_b'},'c':{'amb_d1_drip':'d1drip_c'}},
+TAKES={'flood':{'a':{'amb_d1_drip':'d1drip_a'},'b':{'amb_d1_drip':'d1drip_b'},'c':{'amb_d1_drip':'d1drip_c'}},
   'splash':{'a':{'splash_in':'splash_a'},'b':{'splash_in':'splash_b'},'c':{'splash_in':'splash_c'}},
   'eye':{'lead':{'chant_a':'chant_ac1l'}}}
 # the most open ground near the middle of the area: fewest blocked spots and tall things around a strip x-60..x+170
-CLEAR='''const LOGMOVES=()=>{['gf_howl','boar_hoof','boar_ram','gnaw_squeal','king_crumble','king_sword','king_crown'].forEach(n=>AMB_SOUNDS[n]=SOUNDS[n]);sfxMove=(n,m,p)=>{const D=sndSpace(m.x,m.y,MOB_SFX_FAR*2,3,0.4);ambPlay(actx,anoise,arev,ambBus(),n,actx.currentTime,SFX_BASE*0.8/0.7*D.k,D.pan||0,0,p||1)}};
+CLEAR='''const LOGMOVES=()=>{['gf_howl','boar_hoof','boar_ram','gnaw_squeal','king_crumble','king_sword','bone_fly','bone_hit','king_rip','king_bats','bride_wail','dead_rise'].forEach(n=>AMB_SOUNDS[n]=SOUNDS[n]);sfxMove=(n,m,p)=>{const D=sndSpace(m.x,m.y,MOB_SFX_FAR*2,3,0.4);ambPlay(actx,anoise,arev,ambBus(),n,actx.currentTime,SFX_BASE*0.8/0.7*D.k,D.pan||0,0,p||1)}};
 const clearSpot=(A)=>{let b=null;for(let ty=6;ty<A.h-8;ty++)for(let tx=6;tx<A.w-12;tx++){const x=tx*T,y=ty*T;if(blocked(x,y))continue;let n=0;for(let k=-56;k<=150;k+=8)for(let q=-36;q<=72;q+=8)if(blocked(x+k,y+q))n+=q>-14&&q<14&&k>-10&&k<116?20:1;
   for(const o of A.objs||[])if(o.x*T<x+150&&(o.x+(o.w||1))*T>x-56&&o.y*T<y+60&&(o.y+(o.h||1))*T>y-50)n+=3;if(!b||n<b.n)b={n,x,y}}return b};'''
 async def film(pg,scene):

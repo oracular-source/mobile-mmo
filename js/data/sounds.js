@@ -264,8 +264,8 @@ const SOUNDS={
   gnaw_squeal:{vol:0.166,max:1,gap:0.5,jit:0.03,rev:0.14,layers:[
     {wave:'triangle',f0:900,f1:1650,drop:0.16,dur:0.25,att:0.03,vol:0.5,vib:[24,70]},{wave:'triangle',f0:1650,f1:820,drop:0.5,dur:0.5,att:0.04,vol:0.5,at:0.14,vib:[19,90]},
     {wave:'sawtooth',f0:1650,f1:820,drop:0.5,dur:0.45,att:0.04,vol:0.14,at:0.14,bp:1400,q:2,vib:[19,90]},{wave:'noise',bp:1800,q:2,dur:0.4,att:0.06,vol:0.12,at:0.1,trem:[30,0.7]}]},
-  // The Skeleton King's death (owner, Dec 14 22:17): a crumbling sound as he caves in, a clank as the sword lands, then the
-  // crown a little after. Three sounds, each played by kingEndTick (js/kinghead.js) on the frame you see it.
+  // The Skeleton King's death (owner, Dec 14 22:17): a crumbling sound as he caves in and a clank as the sword lands.
+  // No crown sound (22:37): it never hits the floor, the skull crunches under it. Each is played by kingEndTick (js/kinghead.js) on the frame you see it.
   king_crumble:{vol:1.629,rev:0.08,max:1,gap:0.5,jit:0.03,layers:[
     {wave:'noise',bp:620,bp1:380,fdur:0.9,q:1,dur:0.95,att:0.03,vol:0.3,trem:[19,0.9]},
     {wave:'noise',bp:1500,bp1:900,fdur:1,q:1.6,dur:1.05,att:0.06,vol:0.16,trem:[31,1]},
@@ -280,12 +280,21 @@ const SOUNDS={
     {wave:'noise',bp:700,q:0.8,dur:0.04,vol:0.5,drive:2},
     {wave:'impulse',fix:0.41,hit:0.003,ring:0.35,modes:[[540,24,0.22,0.3],[1130,34,0.34,0.3],[1710,36,0.26,0.2],[2480,36,0.16,0.1]]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.15,modes:[[560,24,0.1,0.12],[1170,34,0.16,0.14],[1760,36,0.12,0.09]]}]},
-  // the crown: smaller, lighter and higher than the sword, with a quick little rattle as it settles
-  king_crown:{vol:0.799,rev:0.14,max:1,gap:0.3,jit:0.02,layers:[
-    {wave:'impulse',fix:0.41,hit:0.002,ring:0.35,modes:[[1480,30,0.16,0.28],[2230,36,0.2,0.22],[3150,36,0.1,0.08]]},
-    {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.11,modes:[[1540,30,0.1,0.16],[2310,36,0.12,0.13]]},
-    {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.18,modes:[[1500,30,0.08,0.1],[2260,36,0.09,0.08]]},
-    {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.23,modes:[[1520,30,0.06,0.06],[2280,36,0.07,0.05]]}]},
+  // The Skeleton King's and the Weeping Bride's moves (owner's picks, Dec 14 22:37): the bone tumbles and splinters (B), the
+  // gruesome head rip (A), bats with shrieks (B), her scream (B) with the ground breaking open under it.
+  bone_fly:{max:2,gap:0.2,jit:0.03,vol:2.030,rev:0.04,layers:[{wave:'noise',bp:480,q:2.2,dur:0.045,att:0.02,vol:0.4},{wave:'noise',bp:560,q:2.2,dur:0.045,att:0.02,vol:0.5,at:0.1},{wave:'noise',bp:640,q:2.2,dur:0.045,att:0.02,vol:0.6,at:0.2}]},
+  bone_hit:{max:2,gap:0.2,jit:0.03,vol:1.461,rev:0.08,layers:[{wave:'noise',bp:1200,q:0.8,dur:0.03,vol:0.6,drive:2},{wave:'impulse',fix:0.31,hit:0.003,modes:[[900,9,0.07,0.6],[1700,12,0.05,0.45]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.07,p:1.1,modes:[[1500,14,0.03,0.3],[2300,16,0.02,0.2]]},{wave:'impulse',fix:0.31,hit:0.002,at:0.13,p:0.9,modes:[[1500,14,0.03,0.22],[2300,16,0.02,0.14]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.21,p:1.2,modes:[[1500,14,0.03,0.14],[2300,16,0.02,0.09]]}]},
+  king_rip:{max:2,gap:0.2,jit:0.03,vol:1.184,rev:0.1,layers:[{wave:'impulse',fix:0.31,hit:0.005,modes:[[430,8,0.1,0.6],[900,10,0.07,0.5],[1600,12,0.04,0.25]]},{wave:'noise',lp:500,dur:0.06,vol:0.5,drive:2.5},
+    {wave:'impulse',fix:0.31,hit:0.003,at:0.06,p:1.2,modes:[[900,10,0.05,0.4],[1600,12,0.03,0.2]]},
+    {wave:'noise',bp:520,bp1:1300,fdur:0.28,q:1.6,dur:0.24,att:0.06,vol:0.6,at:0.08,drive:2,trem:[44,1]},{wave:'sawtooth',f0:70,f1:120,drop:0.28,dur:0.22,att:0.06,vol:0.25,at:0.08,bp:600,q:1.5,drive:3,trem:[37,0.9]},
+    {wave:'impulse',fix:0.31,hit:0.005,at:0.36,modes:[[520,8,0.1,0.6],[1100,10,0.06,0.45]]},{wave:'noise',bp:800,q:0.8,dur:0.04,vol:0.4,at:0.36}]},
+  king_bats:{max:2,gap:0.2,jit:0.03,vol:0.790,rev:0.12,layers:[{wave:'noise',bp:700,q:1.3,dur:0.75,att:0.04,vol:0.45,trem:[17,1]},{wave:'noise',bp:900,q:1.3,dur:0.65,att:0.05,vol:0.35,at:0.05,trem:[21,1]},
+    {wave:'triangle',f0:2100,f1:2700,drop:0.05,dur:0.08,att:0.008,vol:0.14,at:0.06,vib:[34,80]},{wave:'triangle',f0:2500,f1:1900,drop:0.09,dur:0.1,att:0.008,vol:0.14,at:0.2,vib:[30,90]},{wave:'triangle',f0:1800,f1:2400,drop:0.06,dur:0.09,att:0.008,vol:0.11,at:0.36,vib:[34,80]},{wave:'triangle',f0:2300,f1:1700,drop:0.1,dur:0.11,att:0.008,vol:0.08,at:0.55,vib:[30,90]}]},
+  bride_wail:{max:2,gap:0.2,jit:0.03,vol:0.292,rev:0.24,layers:[{wave:'triangle',f0:520,f1:1180,drop:0.16,dur:0.22,att:0.05,vol:0.4,vib:[7,40]},{wave:'triangle',f0:1180,f1:1120,drop:0.5,dur:0.55,att:0.08,vol:0.36,at:0.14,vib:[7,55]},{wave:'triangle',f0:1245,f1:1170,drop:0.5,dur:0.55,att:0.08,vol:0.26,at:0.16,vib:[6,60]},
+    {wave:'sawtooth',f0:1180,f1:1120,drop:0.5,dur:0.5,att:0.08,vol:0.16,at:0.14,bp:1300,q:1.6,trem:[33,0.7]},{wave:'triangle',f0:1120,f1:470,drop:0.55,dur:0.55,att:0.06,vol:0.32,at:0.68,vib:[9,120]}]},
+  dead_rise:{max:2,gap:0.2,jit:0.03,vol:0.321,rev:0.06,layers:[{wave:'noise',lp:700,lp1:350,fdur:0.5,dur:0.55,att:0.05,vol:0.6,drive:2,trem:[13,0.9]},{wave:'noise',bp:900,q:1.2,dur:0.4,att:0.04,vol:0.2,at:0.08,trem:[23,1]},{wave:'sine',f0:150,f1:85,drop:0.2,dur:0.3,att:0.02,vol:0.4}]},
   // Pink drop, the rarest sound (v0.287; v0.300 owner: the thump sounded like an electronic drum, removed): a short breath rushing in, then a church bell (hum, prime, a
   // brighter tierce, nominal as a beating pair, quiet upper partials) left to ring out with a faint shimmer. The bell is
   // the blue's grown-up cousin: same material, lower, bigger, longer. Long is fine: you hear it a few times in a playthrough.
