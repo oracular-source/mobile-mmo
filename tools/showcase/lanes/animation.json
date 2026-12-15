@@ -3,6 +3,28 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.498",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.498-p8a3-warrior-both-walk8.gif",
+   "title": "Armed Warrior round 3: one line of shield from behind",
+   "note": "Your note: without the shield he looks like it's just gone. Now from behind (north, north-west) one line of the shield's rim shows past his side, on his shield arm; north-east keeps its sliver; the rest as round 2 (held ahead, full face only from the front). Mark exact pixels on the new Art 1 pixel notes page.",
+   "ask": [
+    "Does the rim line from behind read as his shield?",
+    "Anything to mark on the Art 1 pixel notes page?"
+   ]
+  },
+  {
+   "version": "v0.498",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.498-p8a3-warrior-turntable.gif",
+   "title": "Round 3 turning in place",
+   "note": "Standing, one view at a time round the clock."
+  },
+  {
    "version": "v0.497",
    "date": "2026-12-14",
    "tag": "Character: 8-direction pilot",
@@ -13,7 +35,8 @@
    "ask": [
     "Does the turn read naturally now?",
     "Facing east: is the shield ahead of his chest too big, or right?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.497",
@@ -22,7 +45,8 @@
    "lane": "animation",
    "file": "v0.497-p8a2-warrior-turntable.gif",
    "title": "Round 2 turning in place",
-   "note": "Standing, one view at a time round the clock."
+   "note": "Standing, one view at a time round the clock.",
+   "answered": true
   },
   {
    "version": "v0.497",
@@ -31,7 +55,8 @@
    "lane": "animation",
    "file": "v0.497-p8a2-warrior-shield-walk8.gif",
    "title": "Round 2, shield only (no weapon)",
-   "note": "Just the shield, arm hanging, same rules."
+   "note": "Just the shield, arm hanging, same rules.",
+   "answered": true
   },
   {
    "version": "v0.495",
@@ -250,32 +275,6 @@
    "tag": "Character: 8-direction pilot (draft)",
    "lane": "animation",
    "note": "The 5 drawn views at one scale with guide lines at the band, chin, belt and feet. Every class gets one of these before its views are drawn.",
-   "answered": true
-  },
-  {
-   "file": "v0.454-id4-beetle-feelers.gif",
-   "title": "Plain beetle: feeler sway (Ironshell take A)",
-   "version": "v0.455",
-   "date": "2026-12-14",
-   "tag": "Animation: idles round 3 (draft)",
-   "lane": "animation",
-   "note": "The mire and creek beetles had no idle at all. Now they get the feeler sway you OK'd on Ironshell: both long feelers lean back from a still base pixel, the back one a beat behind, then it tastes the air twice. Their feelers are only 3 px tall, so each pose is set by hand (no kinks).",
-   "ask": [
-    "Does the beetle sway read at this size? OK to put it in the game?"
-   ],
-   "answered": true
-  },
-  {
-   "file": "v0.446-id3r2-ironshell-takea.gif",
-   "title": "Feelers take A, round 2: steady base",
-   "version": "v0.446",
-   "date": "2026-12-14",
-   "tag": "Animation: idles round 3 (draft)",
-   "lane": "animation",
-   "note": "Your pick (A, sway together). The left feeler kinked near its base at full lean; now its bottom pixel stays put and only the 4 above it lean back, in a clean line. Right feeler and timing unchanged.",
-   "ask": [
-    "Does the left feeler read now? OK to put take A in the game?"
-   ],
    "answered": true
   }
  ]

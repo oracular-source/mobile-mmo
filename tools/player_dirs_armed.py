@@ -19,7 +19,10 @@ hung on the side; turned away, the body hides it (a sliver of rim at most, often
 its full face. Taken: (1) shield in front toward the facing; (2) north / north-west / north-east: hidden behind his body
 (north-east keeps one sliver at his far side as he turns); (3) west / south-west: it peeks out ahead of him, partly
 hidden. Kept: the sword (upright, as owner OK'd up to the turn), the bodies, colours.
-Run: python3 tools/player_dirs_armed.py [1|2] -> docs/media/clips/v0.495-p8a-*.gif (round 1), v0.497-p8a2-*.gif (round 2)"""
+ROUND 3 (owner, Dec 14 18:32: "when he's turning away ... one line of pixels showing us the shield is still there,
+because without the shield it's just gone"): from behind (north, north-west) one line of the shield's rim shows past
+his side, where his shield arm is (the viewer's right); north-east keeps its sliver.
+Run: python3 tools/player_dirs_armed.py [1|2|3] -> docs/media/clips/v0.495-p8a-*.gif (round 1), v0.497-p8a2-*.gif (round 2)"""
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
@@ -114,13 +117,16 @@ def views(w):
     for k, v in V.items():
         for f, g in v.items():
             assert len(g) == 18 and all(len(r) == 15 for r in g), (k, f, [len(r) for r in g])
-    if ROUND == 2:
+    if ROUND >= 2:
         SHIELD = {'s': (FACE, (4, 10), 'front'), 'se': (FACE, (4, 10), 'front'),
                   'e': (FACE, (10, 10), 'front'),        # held out ahead of his chest, toward where he walks
                   'ne': (SLIVER_R, (12, 10), 'back'),    # turning away: only a sliver peeks past his far side
                   'n': None, 'nw': None,                 # his back to you: the body hides it
                   'w': (SLIVER_L, (2, 10), 'back'),      # far arm, held ahead: its edge peeks out in front of him
                   'sw': (FACE, (3, 10), 'back')}         # far arm, ahead and to his side: half its face behind him
+    if ROUND == 3:                                       # owner: never gone, one line of rim past his side from behind
+        SHIELD['n'] = (RIM, (12, 10), 'back')
+        SHIELD['nw'] = (RIM, (12, 10), 'back')
     return V, GRIP, SHIELD
 
 
@@ -167,7 +173,8 @@ def stack(cur, item, ipal, anchor, front, oy, pad=6):
 def hexc(c): return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 
 
-ROUND = int(sys.argv[1]) if len(sys.argv) > 1 else 2
+ROUND = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 3
+TAG = {1: 'v0.495-p8a-', 2: 'v0.497-p8a2-', 3: 'v0.498-p8a3-'}
 ORDER = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw']
 
 
@@ -192,7 +199,7 @@ def main():
     V, GRIP, SHIELD = views(w)
     for name, wpn, shd in (('both', 1, 1), ('sword', 1, 0), ('shield', 0, 1)):
         fr = [strip(V, pal, GRIP, SHIELD, f, wpn, shd) for f in ('a', 's', 'b', 's')]
-        P.save(('v0.495-p8a-' if ROUND == 1 else 'v0.497-p8a2-') + 'warrior-%s-walk8.gif' % name, fr, 180, 5)
+        P.save(TAG[ROUND] + 'warrior-%s-walk8.gif' % name, fr, 180, 5)
     tt = []
     for v in ORDER + ORDER:
         pts = compose(V[v]['s'], pal, v, GRIP, SHIELD, 1, 1)
@@ -201,10 +208,46 @@ def main():
         for (x, y), c in pts.items():
             if 0 <= x < 27 and 0 <= y < 30: im.putpixel((x, y), hexc(c))
         tt.append(im)
-    P.save(('v0.495-p8a-' if ROUND == 1 else 'v0.497-p8a2-') + 'warrior-turntable.gif', tt, 450, 8)
+    P.save(TAG[ROUND] + 'warrior-turntable.gif', tt, 450, 8)
     json.dump({'V': V, 'GRIP': GRIP, 'SHIELD': {k: (list(v) if v else None) for k, v in SHIELD.items()}},
               open(os.path.join(P.HERE, 'player_dirs_warrior_armed.json'), 'w'), indent=1)
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and '--notes' not in sys.argv:
     main()
+
+
+def notes_pictures(path):
+    """Art 1's own Pixel notes page (owner, Dec 14 18:32: "put this into the pixel helper"; one page per lane, like Code's):
+    only what Art 1 has open right now, here the armed Warrior (this round) standing and stepping in 8 directions."""
+    w = P.load(); pal = dict(w['c'])
+    rc = node("const fs=require('fs');const s=fs.readFileSync('%s','utf8');"
+              "process.stdout.write(JSON.stringify(eval('('+s.match(/const RAG15_COMMON=(\\{[^}]*\\})/)[1]+')')))"
+              % os.path.join(ROOT, 'js/data/sprites.js'))
+    pal = dict(rc, **pal)
+    V, GRIP, SHIELD = views(w)
+    out = []
+    letters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
+    for v in ORDER:
+        for f, name in (('s', 'stand'), ('a', 'step1'), ('b', 'step2')):
+            pts = compose(V[v][f], pal, v, GRIP, SHIELD, 1, 1)
+            xs = [x for x, y in pts]; ys = [y for x, y in pts]
+            x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+            cols = {}
+            rows = []
+            for y in range(y0, y1 + 1):
+                r = ''
+                for x in range(x0, x1 + 1):
+                    c = pts.get((x, y))
+                    if c is None: r += '.'; continue
+                    if c not in cols: cols[c] = letters[len(cols)]
+                    r += cols[c]
+                rows.append(r)
+            out.append({'id': 'player/warrior/%s/%s' % (v, name), 'group': 'Warrior armed, round %d (8 directions)' % ROUND,
+                        'rows': rows, 'pal': {k: c for c, k in cols.items()}})
+    json.dump(out, open(path, 'w'))
+    print(path, len(out), 'pictures')
+
+
+if __name__ == '__main__' and '--notes' in sys.argv:
+    notes_pictures(os.path.join(ROOT, 'tools', 'art1notes', 'pictures.json'))
