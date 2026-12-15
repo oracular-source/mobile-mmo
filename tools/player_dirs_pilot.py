@@ -92,6 +92,13 @@ LEGS_E_STRIDE2 = [".....kwwwk.....", "....kdk.kwk....", "....kdk.kwk....", "...k
 # Round 4 (Dec 14, wiring it in): the game's Warrior body has NO shield (PLAYER15.warrior.n / ne: the shield is an off-hand
 # item drawn on top only when equipped, and he starts with nothing). So the shipped body is shieldless, both arms hanging
 # (from 'ne'); the shield rounds above become the plan for where an equipped shield sits in each direction (later).
+HEAD_NE2 = [".....kkkkk.....",   # round 5 (owner, Dec 14 17:31: pixels going off his shoulder walking north-east/west):
+            "....khhhhhk....",   # the back three-quarter head centred on the body like the straight back one, a 1-px
+            "...kRRRRRRRk...",   # cheek on the side he looks to, no knot or ear past the shoulder line, shoulders
+            "...khhhhhhsk...",   # exactly as wide as the body (cols 3-11)
+            "....khhhhsk....",
+            ".....kxssk.....",
+            "...kkkksskkk..."]
 BARE_S = ["...ksnnnnNsk...",
           "...ksHnnnNsk...",
           "...kxHnnnNxk...",
@@ -147,12 +154,12 @@ def bare_views(w):
     V = {'se': {'s': se, 'a': E0['a'], 'b': E0['b']}}
     V['s'] = walk(HEAD_S + BARE_S)
     V['n'] = walk(HEAD_N + BARE_S)
-    V['ne'] = walk(HEAD_NE + ne_torso(se[7:13]))
+    V['ne'] = walk(HEAD_NE2 + ne_torso(se[7:13]))
     V['e'] = {'s': HEAD_E + BARE_E + LEGS_E, 'a': HEAD_E + BARE_E + LEGS_E_STRIDE, 'b': HEAD_E + BARE_E + LEGS_E_STRIDE2}
     hw = mirror(HEAD_E)
     V['w'] = {'s': hw + BARE_E + mirror(LEGS_E), 'a': hw + BARE_E + mirror(LEGS_E_STRIDE), 'b': hw + BARE_E + mirror(LEGS_E_STRIDE2)}
     V['sw'] = {f: turn_head(g, 13) for f, g in V['se'].items()}
-    V['nw'] = {f: turn_head(g, 15) for f, g in V['ne'].items()}
+    V['nw'] = walk(mirror(HEAD_NE2) + ne_torso(se[7:13]))
     for k, v in V.items():
         for f, g in v.items():
             assert len(g) == 18 and all(len(r) == 15 for r in g), (k, f, [len(r) for r in g])
@@ -244,8 +251,8 @@ def main():
     p = os.path.join(OUT, 'v0.468-p8r3-warrior-modelsheet.png'); sheet(V, pal).save(p); print(p)
     json.dump({k: v for k, v in V.items()}, open(os.path.join(HERE, 'player_dirs_warrior.json'), 'w'), indent=1)
     B = bare_views(w)
-    print(save('v0.472-p8r4-warrior-bare-walk8.gif', [strip(B, pal, f) for f in ('a', 's', 'b', 's')], 180, 5))
-    p = os.path.join(OUT, 'v0.472-p8r4-warrior-bare-modelsheet.png'); sheet(B, pal).save(p); print(p)
+    print(save('v0.479-p8r5-warrior-bare-walk8.gif', [strip(B, pal, f) for f in ('a', 's', 'b', 's')], 180, 5))
+    p = os.path.join(OUT, 'v0.479-p8r5-warrior-bare-modelsheet.png'); sheet(B, pal).save(p); print(p)
     game(B)
 
 

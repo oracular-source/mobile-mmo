@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel notes</title>
+<meta name="claude:search" content="A tool for pointing at exact pixels in the game's sprites. Pick a character or monster picture, tap pixels to mark them in red, write a note and save it so Claude can read it. Dark pixel-art editor style, like a markup tool for sprite feedback.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efece6,#17151a);--ink:light-dark(#1d1b20,#ece6dc);--mute:light-dark(#6b6570,#9d96a3);--line:light-dark(#d6d0c6,#2e2a33);--card:light-dark(#fff,#211e25);--acc:#e0453a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:32px;line-height:1.05;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);min-height:44px}
+.stage{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;justify-content:center}
+canvas{touch-action:manipulation;image-rendering:pixelated;max-width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+textarea{width:100%;min-height:72px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);margin:8px 0}
+.info{color:var(--mute);font-size:14px}
+#msg{font-size:14px;min-height:20px}
+</style>
+<main>
+  <h1>Pixel notes</h1>
+  <p class="sub">Pick a picture, tap the pixels you mean (they turn red), say what's wrong, save. Claude reads your saved notes straight from here.</p>
+  <label class="info" for="pic">Picture</label>
+  <select id="pic"></select>
+  <div class="stage"><canvas id="cv"></canvas></div>
+  <div class="row"><span class="info" id="count">No pixels marked</span><button id="clear">Clear marks</button><button id="zoom">Bigger</button></div>
+  <textarea id="note" placeholder="What's off here? e.g. these pixels stick out past his shoulder"></textarea>
+  <div class="row"><button class="go" id="save">Save note</button><span id="msg"></span></div>
+</main>
+
+<style>
+#saved{max-width:720px;margin:0 auto;padding:0 16px 40px}
+h2{font-size:22px;margin:18px 0 8px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+.item canvas{background:var(--bg);border-radius:6px}
+.item p{margin:2px 0}
+.item .who{color:var(--mute);font-size:13px}
+.item .done{color:#3a9a5a;font-size:13px}
+.item button{min-height:36px;margin-top:6px;font-size:14px}
+</style>
+<section id="saved"><h2>Saved notes</h2><div id="list" class="info">Loading saved notes…</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let PICS=[],cur=null,marks=new Set(),scale=0,big=false,db=null;
+const sel=$('pic'),cv=$('cv'),cx=cv.getContext('2d');
+
+function fit(p){const w=p.rows[0].length,h=p.rows.length,avail=Math.min(680,document.documentElement.clientWidth-56);
+  return Math.max(6,Math.floor((big?avail*1.6:avail)/w),Math.min(28,Math.floor(420/h)))}
+function drawPic(c,p,s,mk){const g=c.getContext('2d'),w=p.rows[0].length,h=p.rows.length;c.width=w*s;c.height=h*s;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const ch=p.rows[y][x];
+    g.fillStyle=ch==='.'||!p.pal[ch]?((x+y)%2?'#8f9a7c':'#7d886c'):p.pal[ch];g.fillRect(x*s,y*s,s,s)}
+  if(s>=8){g.strokeStyle='rgba(0,0,0,.12)';g.lineWidth=1;for(let x=0;x<=w;x++){g.beginPath();g.moveTo(x*s+.5,0);g.lineTo(x*s+.5,h*s);g.stroke()}
+    for(let y=0;y<=h;y++){g.beginPath();g.moveTo(0,y*s+.5);g.lineTo(w*s,y*s+.5);g.stroke()}}
+  g.lineWidth=Math.max(2,s/5);g.strokeStyle='#ff2a1a';(mk||[]).forEach(k=>{const[x,y]=k.split(',').map(Number);g.strokeRect(x*s+g.lineWidth/2,y*s+g.lineWidth/2,s-g.lineWidth,s-g.lineWidth)})}
+function redraw(){if(!cur)return;scale=fit(cur);drawPic(cv,cur,scale,[...marks]);
+  $('count').textContent=marks.size?marks.size+' pixel'+(marks.size>1?'s':'')+' marked':'No pixels marked'}
+cv.addEventListener('click',e=>{if(!cur)return;const r=cv.getBoundingClientRect(),k=cv.width/r.width,
+  x=Math.floor((e.clientX-r.left)*k/scale),y=Math.floor((e.clientY-r.top)*k/scale),key=x+','+y;
+  if(x<0||y<0||y>=cur.rows.length||x>=cur.rows[0].length)return;marks.has(key)?marks.delete(key):marks.add(key);redraw()});
+$('clear').onclick=()=>{marks.clear();redraw()};
+$('zoom').onclick=()=>{big=!big;$('zoom').textContent=big?'Smaller':'Bigger';redraw()};
+sel.onchange=()=>{cur=PICS.find(p=>p.id===sel.value);marks.clear();redraw();try{localStorage.setItem('pn-pic',sel.value)}catch(e){}};
+window.addEventListener('resize',redraw);
+
+function label(id){const[k,who,dir,fr]=id.split('/');const D={n:'north (up)',ne:'north-east',e:'east (right)',se:'south-east',s:'south (down)',sw:'south-west',w:'west (left)',nw:'north-west',today:'today'};
+  return who+' · '+(D[dir]||dir)+' · '+fr}
+fetch('pictures.json').then(r=>r.json()).then(list=>{PICS=list;const groups={};list.forEach(p=>(groups[p.group]=groups[p.group]||[]).push(p));
+  Object.keys(groups).forEach(gn=>{const og=document.createElement('optgroup');og.label=gn;groups[gn].forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=label(p.id);og.appendChild(o)});sel.appendChild(og)});
+  let last=null;try{last=localStorage.getItem('pn-pic')}catch(e){}
+  sel.value=list.some(p=>p.id===last)?last:list[0].id;sel.onchange();renderList(lastDocs)});
+
+// Saving: notes go to the artifact's database (collection "marks"), where Claude reads them.
+let lastDocs=null;
+function renderList(docs){const L=$('list');if(docs==null)return;if(!PICS.length)return;L.textContent='';
+  if(!docs.length){L.textContent='No saved notes yet.';return}
+  docs.forEach(d=>{const v=d.data(),p=PICS.find(q=>q.id===v.pic),it=document.createElement('div');it.className='item';
+    const c=document.createElement('canvas');if(p)drawPic(c,p,Math.max(3,Math.floor(96/p.rows[0].length)),v.px||[]);it.appendChild(c);
+    const tx=document.createElement('div');const a=document.createElement('p');a.className='who';a.textContent=label(v.pic)+' · '+(v.px||[]).length+' pixels · '+new Date(v.at).toLocaleString();
+    const b=document.createElement('p');b.textContent=v.note||'(no note)';tx.append(a,b);
+    if(v.status==='done'){const s=document.createElement('p');s.className='done';s.textContent='Fixed by Claude'+(v.reply?': '+v.reply:'');tx.appendChild(s)}
+    const del=document.createElement('button');del.textContent='Delete';del.onclick=()=>db.doc('marks/'+d.id).delete().catch(()=>{});tx.appendChild(del);
+    it.appendChild(tx);L.appendChild(it)})}
+$('save').onclick=async()=>{const m=$('msg');if(!cur){return}
+  if(!marks.size&&!$('note').value.trim()){m.textContent='Mark a pixel or write a note first.';return}
+  if(!db){m.textContent='Saving isn\'t available here; copy this into the chat instead: '+cur.id+' '+[...marks].join(' ')+' '+$('note').value;return}
+  const id=String(Date.now());m.textContent='Saving…';
+  try{await db.doc('marks/'+id).set({pic:cur.id,px:[...marks],note:$('note').value.trim(),at:Date.now(),status:'open'});
+    m.textContent='Saved. Claude can read it now.';$('note').value='';marks.clear();redraw()}catch(e){m.textContent='Could not save: '+(e&&e.message||e)}};
+(async()=>{const t=setTimeout(()=>{if(lastDocs==null)$('list').textContent='Saved notes are not available right now.'},10000);
+  try{db=await claude.use('db')}catch(e){db=null}
+  if(!db){clearTimeout(t);$('list').textContent='Saved notes are not available here (open it on claude.ai, signed in).';return}
+  db.collection('marks').orderBy('at','desc').onSnapshot(s=>{clearTimeout(t);lastDocs=s.docs;renderList(lastDocs)},e=>{clearTimeout(t);$('list').textContent='Could not load saved notes.'})})();
+}
+</script>
+</body>
+</html>
