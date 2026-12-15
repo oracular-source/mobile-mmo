@@ -5,20 +5,20 @@ Portraits are the real townsfolk pictures from js/data/townsfolk.js. Run: python
 import json, re, html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
-W, G, S, B, M, Y, F = 'wizard', 'gems', 'smith', 'bank', 'marrow', 'you', 'fisher'
-NAMES = {W: 'The wizard', G: 'Gem cutter', S: 'Smith', B: 'Banker', M: 'Marrow the Peddler', Y: 'You', F: 'Old Wick'}
+W, G, S, B, M, Y, F, D = 'wizard', 'gems', 'smith', 'bank', 'marrow', 'you', 'fisher', 'digger'
+NAMES = {W: 'The wizard', G: 'Gem cutter', S: 'Smith', B: 'Banker', M: 'Marrow the Peddler', Y: 'You', F: 'Old Wick', D: 'The gravedigger'}
 
 # Each scene: title, when (what triggers it), lines [(speaker, text, stage note or '')], questions.
 SCENES = [
  dict(id='wake', title='1. The crossroads: you arrive',
   when='A brand-new character appears at the crossroads, next to the wizard. The panel opens on its own.',
   lines=[
-   (W, "Ah, there you are. Took you long enough.", ''),
+   (W, "Well, well. Looks like we have a new wanderer.", ''),
    (W, "Where are you from?", 'A short beat: you say nothing. The wizard does all the talking (owner: we just show up).'),
    (W, "Doesn't matter. Nobody ever does.", ''),
    (W, "Can't count how many wandering souls this week. Must be the rift.", "\"The rift\" is a story hook, never explained here."),
   ],
-  ask=["New first line: \"Ah, there you are. Took you long enough.\" Better?"]),
+  ask=[]),
  dict(id='skip', title='1b. Second character on: the skip question',
   when='Only from your second character on. Right after "Must be fate", two buttons in the panel.',
   lines=[
@@ -68,7 +68,6 @@ SCENES = [
   lines=[
    (W, "The banker. Keeps your things safe.", ''),
    (B, "Most folk who die out there never come back for their gold. Lucky me.", 'A little dark on purpose (owner).'),
-   (B, "You lot always do, though. Shame.", 'A nod to souls coming back.'),
   ],
   ask=[]),
  dict(id='marrow', title='7. Marrow and your bags',
@@ -115,8 +114,9 @@ TAPS = {
      ("Heads I keep it, tails you lose.", ''),
      ("Every coin counted. Twice, on a slow day.", 'new')],
  F: [("Shh. You'll scare the fish.", ''),
-     ("Folk keep on about some floating eye. Never seen it. Seen plenty of fish, though.", 'new'),
      ("Twenty years on this creek. Caught a boot once. Good boot.", '')],
+ D: [("Folk keep on about some floating eye. Never seen it. Seen plenty of the dead get up, though.", 'new'),
+     ("Dig 'em down, they climb back up. Job for life.", 'new')],
  M: [("Rat whiskers, beetle shells, old bones... bring them to me, I buy it all.", ''),
      ("They say Old Gnawbone ate a whole cart once. Wheels and all.", ''),
      ("Orbs? I've a few. Not cheap, mind.", ''),

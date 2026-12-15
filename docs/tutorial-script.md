@@ -5,7 +5,7 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 ## 1. The crossroads: you arrive
 *When:* A brand-new character appears at the crossroads, next to the wizard. The panel opens on its own.
 
-- **The wizard:** Ah, there you are. Took you long enough.
+- **The wizard:** Well, well. Looks like we have a new wanderer.
 - **The wizard:** Where are you from?  _(A short beat: you say nothing. The wizard does all the talking (owner: we just show up).)_
 - **The wizard:** Doesn't matter. Nobody ever does.
 - **The wizard:** Can't count how many wandering souls this week. Must be the rift.  _("The rift" is a story hook, never explained here.)_
@@ -54,7 +54,6 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 
 - **The wizard:** The banker. Keeps your things safe.
 - **Banker:** Most folk who die out there never come back for their gold. Lucky me.  _(A little dark on purpose (owner).)_
-- **Banker:** You lot always do, though. Shame.  _(A nod to souls coming back.)_
 
 ## 7. Marrow and your bags
 *When:* Next stop.
@@ -88,6 +87,8 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 
 **Banker:** "Your things are safe with me. Safer than with you, out there." / "Deposits, withdrawals. No questions asked. Well, a few." / "Heads I keep it, tails you lose." / "Every coin counted. Twice, on a slow day." (new)
 
-**Old Wick:** "Shh. You'll scare the fish." / "Folk keep on about some floating eye. Never seen it. Seen plenty of fish, though." (new) / "Twenty years on this creek. Caught a boot once. Good boot."
+**Old Wick:** "Shh. You'll scare the fish." / "Twenty years on this creek. Caught a boot once. Good boot."
+
+**The gravedigger:** "Folk keep on about some floating eye. Never seen it. Seen plenty of the dead get up, though." (new) / "Dig 'em down, they climb back up. Job for life." (new)
 
 **Marrow the Peddler:** "Rat whiskers, beetle shells, old bones... bring them to me, I buy it all." / "They say Old Gnawbone ate a whole cart once. Wheels and all." / "Orbs? I've a few. Not cheap, mind." / "One person's junk is another person's... also junk. But I'll buy it." (new)
