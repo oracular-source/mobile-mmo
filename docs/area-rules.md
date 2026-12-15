@@ -9,6 +9,13 @@ The baseline for every new area (owner, Nov 18, 2026). Add to it as we build. Ma
 4. **Owner notes**, then fixes. New rules that come out of the notes go into this file.
 5. **Build it in the game**, then play-test on the phone.
 
+## Love goes in while we build, not after (owner, Dec 14 23:15; from Zone 2 on)
+Zone 1 got its small details in passes afterwards. From Zone 2 on they're part of building each area, so there's less to go back for (a love pass still comes later).
+- **With every area brief, recommend 3-5 small details for that place** and let the owner pick, before anything is drawn. While building, speak up when a spot could use one.
+- **What to think of each time** (all from Zone 1): signs of who lives or roams here, where they really go (Greyfang's paw prints along his loop, a few spots, never all over); critters that react to you, leave properly and come back; a story told by 2-4 props; someone to talk to and a reason to walk to an empty corner (the gravedigger); edges and entrances that match the next area on both sides; light with a source; a sound for what you see.
+- **Build these in from the first draft:** both sides of every border, 8-direction monsters, walk-behind and hitboxes, critters that never pop.
+- **Small and few:** one or two per screen, quiet enough to find rather than be shown.
+
 ## How full an area is (XP1, owner Dec 14)
 - One sweep of an area (every spawn killed once) should give about 0.6–1.0 of a level at its middle level, with a step-up spot of monsters 2–3 levels higher inside it; monsters by the start or a road at most 1–2 levels above a player who'd be there; don't cram. Measure with `python3 tools/sweep.py`; the full system is `docs/pace.md`.
 

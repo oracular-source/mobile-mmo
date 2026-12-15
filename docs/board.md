@@ -119,7 +119,7 @@ PLAY1. **Playthrough watch list: parked until the owner says he's starting one.*
 
 ## Next
 1. **Zone 1 finished:** owner's playthrough notes cleared, borders walked, enemy attacks fixed. Then decide: pass Zone 1 around (multiplayer works) or build Zone 2 first.
-2. **Zone 2 design talk:** levels (15–18 or 15–22), basic mount around level 10, faster climb / level cap, zones built from a kit.
+2. **Zone 2 design talk:** levels (15–18 or 15–22), basic mount around level 10, faster climb / level cap, zones built from a kit. **Small details go in while each area is built, with recommendations in every brief (owner, Dec 14; area-rules "Love goes in while we build").**
 3. **Milestone 4:** a friend can play from a link without help (start screen, first minutes), then the gate review with 5–10 friends.
 
 ## Decisions
