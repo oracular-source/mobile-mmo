@@ -37,6 +37,11 @@ for _k,(_x,_y,_tx,_ty) in {'edgenorth':(6.5,1.7,15,1.7),'edgewest':(6.5,13.5,1.5
 SETUP['rareshadow']="const A=curArea();let m=G.mobs.find(m=>m.def.rare);if(!m){A.rare.sp.up=true;spawn(A.rare.sp);m=G.mobs.find(m=>m.def.rare)}G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+46;P.y=m.y+10;P.dir=-1;m.state='idle';W.focus=m;W.n=75;W.god=1;"
 AREA['rareshadow']='graveyard'
 SETUP['rareshadow2']=SETUP['rareshadow'];AREA['rareshadow2']='chapel'
+for _k,_a in {'rarerat':'rat_tunnel','rarescar':'wolfwood'}.items(): SETUP[_k]=SETUP['rareshadow'];AREA[_k]=_a
+# ED1 in every outdoor area (Dec 14): both sides of each border, and the rat tunnel's dark rock.
+for _k,(_a,_x,_y,_tx,_ty) in {'edxroadw':('crossroads',8,31,2.2,31),'edgravee':('graveyard',41,36,45.5,36),'edxcreek':('crossroads',8,14.5,1.5,15.2),
+    'edxeast':('crossroads',40,9,46,7.6),'edgraven':('graveyard',30.5,5,31,2),'edwoods':('wolfwood',12.5,41,12.5,45),'edwoodn':('wolfwood',40.5,7,40.5,2.2),'edden':('rat_tunnel',33,29,33,33.5),'edgate':('crossroads',26,32,26,37.5)}.items():
+  SETUP[_k]="G.mobs.forEach(o=>o.dead=true);P.x=%s*16;P.y=%s*16;W.focus=P;W.at=8;W.act=()=>{P.tx=%s*16;P.ty=%s*16};W.n=100;W.god=1;"%(_x,_y,_tx,_ty);AREA[_k]=_a
 # The cistern ambush (Art 2, PT4(2), owner Dec 14 15:41): you walk up from the stairs into an empty-looking room and all six dead rise.
 SETUP['cistern']="P.x=16.5*16;P.y=55*16;P.dir=1;P.tx=16.5*16;P.ty=50.2*16;W.focus={x:16.5*16,y:47.5*16};W.n=150;W.god=1;"
 SETUP['cisbones']="P.x=11.5*16;P.y=49.5*16;P.dir=-1;W.focus={x:11*16+8,y:45*16};W.n=85;W.god=1;"

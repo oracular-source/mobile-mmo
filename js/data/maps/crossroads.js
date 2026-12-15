@@ -6,6 +6,8 @@ MAPS.crossroads = {
   blend: [['west','moonlit',12],['north','wood',12]],
   name: 'Crossroads', zone: [50, 69], tint: 'dusk', start: 'south', rules: '', wade: 1, startAt: [25, 37], // the creek: walk in, but slowly (v0.64)
   enter: 'You stand at the crossroads outside Town 1. Roads run off in every direction.',
+  // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)
+  edge: [['north',25,26,'road',[[0,0],[3,0],[14,-10]]],['south',25,26,'road',null,5],['west',30,31,'road'],['west',16,18,'water',[[0,0],[5,0],[14,-5]]],['east',5,6,'water',[[0,0],[4,0],[14,3]]]],
   tiles: [
     'TT,TTTTTTTTTFFFFb,FFFFF,,==,,,,FFFFFF,FFTFFTTTTT',
     'TTTTTf,,,,vTTFT,FFFTFFF,,==,,,,F,FFFFFFFF,FFTTTT',

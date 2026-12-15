@@ -1,5 +1,62 @@
 [
  {
+  "version": "v0.530",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Rare spawns",
+  "file": "v0.530-rares-glow.gif",
+  "title": "Rare spawns glow, their shadow does not",
+  "note": "The Weeping Bride, the Ashen Acolyte, the Pale Rat and Old Scar. The body keeps its own light with a soft pale rim; the ground and the shadow stay dark.",
+  "ask": [
+   "Is the rim the right strength, or softer?"
+  ]
+ },
+ {
+  "version": "v0.530",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Zone edges",
+  "file": "v0.530-edge-graveyard-east.gif",
+  "title": "Graveyard, the road east: before and after",
+  "note": "The road to the Crossroads runs on; the flipped copies of the paths below the fence are gone."
+ },
+ {
+  "version": "v0.530",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Zone edges",
+  "file": "v0.530-edge-road-west.gif",
+  "title": "Crossroads, the road west: before and after",
+  "note": "The other side of the same border. Road and creek sit on the same line on both sides."
+ },
+ {
+  "version": "v0.530",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Zone edges",
+  "file": "v0.530-edge-creek.gif",
+  "title": "Crossroads, the creek toward the graveyard: before and after",
+  "note": "The Marsh water seeps on west into the graveyard, as picked in the geography pass."
+ },
+ {
+  "version": "v0.530",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Zone edges",
+  "file": "v0.530-edge-wolfwood-north.gif",
+  "title": "Wolfwood, the road to the chapel: before and after",
+  "note": "The road now bends west past the border, the way it does inside the Ruined Chapel."
+ },
+ {
+  "version": "v0.530",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Zone edges",
+  "file": "v0.530-edge-rat-den.gif",
+  "title": "Gnawbone's den: before and after",
+  "note": "The upside-down second den below the map is gone; solid dark rock instead."
+ },
+ {
   "file": "v0.529-rat-tunnel-wade.gif",
   "title": "Rat tunnel: wading into the pool",
   "version": "v0.529",
@@ -79,7 +136,8 @@
   "ask": [
    "Does it now read as \"I can't go there\"? If yes, I do the same for the other outdoor areas.",
    "Is the tree line natural enough, or too much of a wall?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.526",
@@ -91,7 +149,8 @@
   "note": "Only a real way out stays open. The road now bends away between the trees instead of hitting a flipped junction.",
   "ask": [
    "Does the bending road read as the way out?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.526",
@@ -112,7 +171,8 @@
   "note": "Left: before. Right: now, just the normal shadow and the few drifting motes. All four rares.",
   "ask": [
    "The glow also lit her up, so the Weeping Bride is dimmer now. Right, or should a ghost keep a light of her own?"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.521-town-stall.gif",

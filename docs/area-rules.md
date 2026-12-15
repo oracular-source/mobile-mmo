@@ -752,9 +752,13 @@ Every live flame and glow (fires, candles, torches, braziers, censers, lamps, th
 - **New art:** nothing to do for anything solid. An upright thing you can walk through (spade, banner, candle) goes in `HB_STAND`; something hanging overhead (cobweb, censer) in `HB_OVER`. A loose piece lying on the floor beside a prop is drawn inside `loose(...)` so it never blocks.
 - **All water is wadeable (owner, Dec 14: "if they want to go in the water they can"):** put `wade: 1` on every map with water. Anything standing in it must block at its foot (the graveyard's sunken headstones do).
 
-## Closed edges (ED1, pilot in the Ruined Chapel, Dec 14)
+## Closed edges (ED1, owner OK'd the chapel Dec 14; every outdoor area since v0.530)
 - **Rule (owner):** if you can't walk there, it must not look like you can. Past a blocked edge show something that clearly stops you; never a flipped copy of the area's own paths.
-- **How a wooded edge is drawn** (`CLOSED_EDGES`, `edgeRoads`, `closeEdgeGen`, `edgeWoodsGen` in js/area.js): the first row of trees past the edge has no gaps and steps back 0-11 px in clumps so it isn't ruled; rows behind are 82-95% full and scattered about 5 px so they don't line up. The edge strips keep wild ground (needles, moss, fern, blight, grass) and swap every path, gravel or ash pixel for forest floor, darkening to 55% over 8 tiles.
-- **Real exits stay open:** the road tiles at an exit run on straight for 40 px, then curve away out of sight between the trees.
-- Add an area by putting its id in `CLOSED_EDGES` (wooded outdoor areas; caves and dungeons need dark rock instead).
-- **Rare spawns (RS1):** no glow ring and no pool of light under them, only the normal shadow and a few drifting motes.
+- **Follows the geography (owner, Dec 14 20:33):** what crosses a border is listed in the map's `edge` line (docs/map-format.md): each road and stream, following the line it really takes in the next area. The Marsh water runs west into the graveyard, the creek runs east out of the zone, Wolfwood has no water.
+- **How a wooded edge is drawn** (`edgeRoads`, `closeEdgeGen`, `edgeWoodsGen` in js/area.js): the first row of trees past the edge has no gaps and steps back 0-11 px in clumps so it isn't ruled; rows behind are 82-95% full and scattered about 5 px. Trees are picked from the edge's own mix, so they match across a border. Wild ground carries on; every other path, water, gravel or ash pixel becomes forest floor (needles and moss under firs, grass under leafy trees), darkening to 55% over 8 tiles.
+- **Caves and dungeons:** solid dark rock past the edge (the rat tunnel uses the plain earth from its west side).
+- **Outside a gate** leave a few open tiles beside the road (`clear`).
+
+## Rares glow (owner, Dec 14 20:33: "rare spawns should glow, just not their shadow")
+- The rare's own picture is laid back after the lighting at 80% of its full colour, with a pale lilac rim (`#cfc0ff`, 1-3 px, faint, breathing slowly) hugging the outline. Nothing is drawn below the feet: no ring, no pool of light, the normal shadow stays dark. Whoever stands in front covers the glow (`rareCatch`/`rareGlow` in js/render.js).
+

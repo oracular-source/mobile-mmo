@@ -5,6 +5,8 @@ MAPS.town1 = {
   name: 'Town 1', zone: [53, 113], tint: 'dusk', start: 'north', rules: '', startAt: [21, 18], // v0.168: you start (and wake) by the hearth, on the gate side
   wake: 'You wake by the hearth in Town 1.',
   enter: 'Town 1. Everyone you need is round the square.',
+  // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)
+  edge: [['north',20,21,'road']],
   tiles: [
     'TTTTTTTTTTTTT,TTT,TT==,TTTT,TTTTTTTTTTTTTT',
     ',TTTT,TT,TTTTTTTTT,T==TT,,TTTTT,,TTTTTTTTT',

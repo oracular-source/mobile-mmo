@@ -8,8 +8,10 @@
 MAPS.chapel = {
   // v0.177 seamless borders: near an edge the light fades toward the next area's
   blend: [['south','wood',12]],
-  name: 'Ruined Chapel', zone: [24, -24], tint: 'chapel', start: 'south', rules: '', wade: 1,
+  name: 'Ruined Chapel', zone: [32, -24], tint: 'chapel', start: 'south', rules: '', wade: 1,
   enter: 'The firs open onto a low stone wall. Candles burn on it, and smoke hangs over the grass.',
+  // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)
+  edge: [['south',27,28,'road',[[0,0],[6,0],[14,1.5]]]],
   tiles: [
     'FFvvvnnnnvnnnvnnnannFFvFFFFFFFFFFFFFFFFFFFFFFFFF',
     'FFFFnn::::::::::::nnannFFFFFFFFFFFFFFFFFFFFFFFFF',

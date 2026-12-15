@@ -950,6 +950,7 @@ function flmMarkers(A){FLM.length=0;if(!A||!A.flames)return;
   const add=(by,x0,y0,x1,y1)=>{if(by==null||x1<camX||x0>camX+VW||y1<camY||y0>camY+VH)return;
     const m=flmPool[FLM.length]||(flmPool[FLM.length]={});m.by=by;m.x0=x0;m.y0=y0;m.x1=x1;m.y1=y1;m.hit=0;FLM.push(m)};
   A.flames.forEach(f=>{if(!f.hid)add(f.by,f.x-3,f.y-7,f.x+7,f.y+3)}); // every flame shape (big, tiny, lamp, snuffed smoke) fits this box
+  mobs.forEach(m=>{if(m.def.rare&&!m.dead)add(sortY(m)+0.5,Math.floor(m.x)-24,Math.floor(m.y)-44,Math.floor(m.x)+24,Math.floor(m.y)+2)}); // a rare's own glow (rareGlow)
   (A.caps||[]).forEach(c=>add(c.by,c.x-2,c.y-10,c.x+18,c.y+16));
   (A.fox||[]).forEach(f=>add(f.by,f.x-1,f.y-8,f.x+17,f.y+14))}
 // Draw one sorted entry; if it stands in front of a flame and overlaps it, draw it via the spare canvas and keep its pixels as cover.
@@ -965,6 +966,24 @@ function flmDraw(e,draw){if(!FLM.length){draw();return}
   main.save();main.setTransform(1,0,0,1,0,0);main.globalAlpha=1;main.globalCompositeOperation='source-over';main.drawImage(flmCv,sx0,sy0);main.restore();
   flmHits.forEach(m=>{const mw=(m.x1-m.x0)*S,mh=(m.y1-m.y0)*S,g=m.hit?m.mkg:flmCanvas(m,'mk',mw,mh);m.hit=1;
     g.drawImage(flmCv,sx0-Math.round((m.x0-camX)*S),sy0-Math.round((m.y0-camY)*S))})}
+// Rares glow (owner, Dec 14: "rare spawns should glow, just not their shadow"). Their picture is caught as it's drawn, then laid
+// back after the lighting at nearly full colour with a soft pale rim hugging the outline, breathing slowly. Nothing is drawn
+// below the feet, so the shadow and the ground stay dark. Each rare is also a marker in the FLM list, so whoever stands in
+// front of it covers the glow.
+const rareCvs=new WeakMap(),rareLit=[],RARE_W=96,RARE_H=80;
+function rareCatch(m,draw){let rg=rareCvs.get(m);if(!rg)rareCvs.set(m,rg=[0,1].map(()=>{const c=document.createElement('canvas');return[c,c.getContext('2d')]}));
+  const [c,g]=rg[0],w=RARE_W*S,h=RARE_H*S,x0=Math.floor(m.x)-RARE_W/2,y0=Math.floor(m.y)-RARE_H+12,main=lx;
+  rg.forEach(([c,g])=>{if(c.width!==w||c.height!==h){c.width=w;c.height=h}g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h)});
+  g.imageSmoothingEnabled=false;g.setTransform(S,0,0,S,-x0*S,-y0*S);lx=g;try{draw()}finally{lx=main}
+  g.setTransform(1,0,0,1,0,0);const [c2,g2]=rg[1];g2.drawImage(c,0,0);g2.globalCompositeOperation='source-in';g2.fillStyle='#cfc0ff';g2.fillRect(0,0,w,h);
+  rareLit.push({m,rg,x0,y0})}
+function rareGlow(){if(!rareLit.length)return;const pr=0.5+0.5*Math.sin(time*2);
+  rareLit.forEach(({m,rg,x0,y0})=>{const X=Math.round((x0-camX)*S),Y=Math.round((y0-camY)*S),foot=Math.round((Math.floor(m.y)-camY)*S);
+    lx.save();lx.setTransform(1,0,0,1,0,0);lx.beginPath();lx.rect(X,Y,RARE_W*S,foot-Y);lx.clip();
+    lx.globalCompositeOperation='lighter';[[1,0.07],[2,0.045],[3,0.025]].forEach(([r,a])=>{lx.globalAlpha=a*(0.75+0.5*pr);
+      for(let k=0;k<8;k++)lx.drawImage(rg[1][0],X+Math.round(Math.cos(k*Math.PI/4)*r)*S,Y+Math.round(Math.sin(k*Math.PI/4)*r)*S)});
+    lx.restore();lx.save();lx.setTransform(1,0,0,1,0,0);lx.globalAlpha=0.8;lx.drawImage(rg[0][0],X,Y);lx.restore()});
+  rareLit.length=0}
 // After the lighting: copy the lit pixels of whoever covers each flame (cut to their shape); flmUncover lays them back on top.
 function flmCover(){for(let i=0;i<FLM.length;i++){const m=FLM[i];if(!m.hit)continue;const mw=m.mk.width,mh=m.mk.height,g=flmCanvas(m,'sn',mw,mh);
     m.sx=Math.round((m.x0-camX)*S);m.sy=Math.round((m.y0-camY)*S);g.globalCompositeOperation='source-over';g.drawImage(cv,-m.sx,-m.sy);
@@ -1207,10 +1226,11 @@ function render(){
     const NV=DV?null:NS_IMG[m.def.img],nv=NV?mobNsView(m,!!(hp||pf||m.casting||m.stun>0||m.mez>0||an.dx||an.dy||(m.wuEnd&&m.wuEnd>time))):'';
     const nim=nv?(mmv?NV[nv].walk[Math.floor(m.walk*6)%4]:NV[nv].stand):null;m._nsh=nim?nim.h:dwf?dwf.im.h:db?db.f.im.h:0; // _nsh: the name over its head sits on the taller front/back picture
     shadow(m.x,m.y,nim?Math.max(3,Math.round(nim.w/2.6)):dwf||db?Math.max(3,Math.round((dwf?dwf.sw:db.sw)/2.6)):m.def.shadow||Math.max(4,Math.round(img.w/2.4))); // shadow field: sized to the body when a staff widens the picture (Malrec); narrower from the front or back, like the horse
-    if(m.def.rare){ // RS1 (owner, Dec 14): no glowing circle under a rare, just its shadow; only a few drifting motes say "rare"
+    if(m.def.rare){ // RS1 (owner, Dec 14): the rare itself glows (rareGlow), its shadow and the ground don't
       if(Math.random()<0.12)parts.push({x:m.x+(Math.random()-0.5)*img.w,y:m.y-Math.random()*img.h,vx:0,vy:-8,t:0,life:0.7,col:'#e6dcff'})} // the faint glow that says "rare" (visual only, no game rolls)
     malrecLan(m,pf,0); // Brother Malrec's floating lantern, when it is behind him (js/malrec.js)
-    if(dwf)drawDirFrame(dwf.im,dwf.sw,0,0,m.x,m.y+1,dwf.flip);else if(db){const lg=poseLunge(m);drawDirFrame(db.f.im,db.sw,db.f.ox,db.f.by,m.x+lg.dx,m.y+1+lg.dy,db.flip)}else if(nim)drawSprite(nim,m.x,m.y+1,1,0,false);else if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
+    const body=()=>{if(dwf)drawDirFrame(dwf.im,dwf.sw,0,0,m.x,m.y+1,dwf.flip);else if(db){const lg=poseLunge(m);drawDirFrame(db.f.im,db.sw,db.f.ox,db.f.by,m.x+lg.dx,m.y+1+lg.dy,db.flip)}else if(nim)drawSprite(nim,m.x,m.y+1,1,0,false);else if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);};
+    body();if(m.def.rare)rareCatch(m,body);
     malrecLan(m,pf,1); // ... and in front of him
     if(m.root>0){lx.fillStyle='#5e3e24';for(let i=-5;i<=5;i+=2)lx.fillRect(Math.round(m.x)+i,Math.round(m.y)-((i+Math.floor(time*3))%3===0?2:1),1,2);lx.fillStyle='#3f6b3a';lx.fillRect(Math.round(m.x)-4,Math.round(m.y)-3,1,1);lx.fillRect(Math.round(m.x)+4,Math.round(m.y)-2,1,1)}
     if(m.snare>0&&Math.floor(time*3)%2===0&&!fxo.some(f=>f.k==='bola'&&f.m===m)){ // the bola's wrap already shows the snare (v0.245)
@@ -1293,7 +1313,7 @@ function render(){
       const r=Math.max(6,Math.round(l.r*0.45));lx.globalAlpha=a*l.w/255;lx.drawImage(lightStamp(r,amb,'warm'),Math.round(l.x)-r-1,Math.round(l.y)-r-1)})}
   lights.forEach(l=>{if(l.w>0){lx.globalAlpha=l.w/255;lx.drawImage(lightStamp(l.r,amb,'warm'),l.x-l.r-1,l.y-l.r-1)}if(l.c>0){lx.globalAlpha=l.c/255;lx.drawImage(lightStamp(l.r,amb,'cool'),l.x-l.r-1,l.y-l.r-1)}}); // c = cold daylight
   lx.restore();
-  flmCover();drawGlows();flmUncover(); // FL1: glows drawn as always, then whoever stands in front of one goes back over it
+  flmCover();drawGlows();rareGlow();flmUncover(); // FL1: glows drawn as always, then whoever stands in front of one goes back over it
   lx.save();lx.translate(-camX,-camY);fxDrawLit();kingHeadDraw(1);soulDraw();castGlowDraw();auraDraw();peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
   cx.setTransform(1,0,0,1,0,0); // back to screen pixels for the crisp text layer
   // Crisp text layer

@@ -281,40 +281,48 @@ function drawLightMap(ctx,img,wx,wy,ww,wh,dx,dy){
 // centred": the camera now shows past every edge). The edge's own trees carry on (so roads and clearings that run off the
 // map stay open), and further out the gaps close up into deeper forest, with the odd dead snag. Outdoors only; you can
 // never walk there. Shadows go into the mirrored ground strips.
-// ED1 (owner, Dec 14: "you feel like you should be able to walk there but you can't"): areas whose outer edge is a closed
-// wood. The tree line has no gaps, the ground behind it is forest floor instead of a flipped copy of the area's paths, and
-// only a real way out stays open, its road bending off between the trees. Pilot: the Ruined Chapel.
-const CLOSED_EDGES=new Set(['chapel']);
-// The roads that run off each side (top, bottom, left, right) at an exit: the pixel span [a,b) along that side.
-function edgeRoads(A){
-  const at=[(i)=>[i,0],(i)=>[i,A.h-1],(i)=>[0,i],(i)=>[A.w-1,i]],len=[A.w,A.w,A.h,A.h];
-  return at.map((f,s)=>{const out=[],road=i=>{if(i<0||i>=len[s])return false;const [x,y]=f(i);return AREA_TILES[A.rows[y][x]].tags.indexOf('path')>=0};
-    A.exits.forEach(e=>{const i=s<2?e.tx:e.ty,[x,y]=f(i);if(x!==e.tx||y!==e.ty)return;let a=i,b=i;while(road(a-1))a--;while(road(b+1))b++;
-      if(!out.some(r=>r.a===a*T))out.push({a:a*T,b:(b+1)*T,dir:i<len[s]/2?1:-1})});return out})}
-const roadBend=(r,d)=>d<40?0:r.dir*(d-40)*(d-40)/170; // straight at the border, then curving away out of sight
+// ED1 (owner, Dec 14: "you feel like you should be able to walk there but you can't"): an area with an `edge` list in its map
+// has a closed wood all round. The tree line has no gaps and the ground behind it is forest floor, never a flipped copy of the
+// area's paths. Only what really crosses the border stays open: each road and stream in the list, following the line it takes
+// in the next area (GEO1, one piece of land), so both sides of a border show the same place.
+const CLOSED_EDGES={has:id=>!!(MAPS[id]&&MAPS[id].edge)};
+// An `edge` entry: [side, first tile, last tile, 'road'|'water', line, clear]. line = [[tiles out, tiles sideways], ...];
+// clear = tiles kept open either side (a field outside a gate). Returned per side (top, bottom, left, right) in pixels.
+function edgeRoads(A){const out=[[],[],[],[]];
+  (MAPS[A.id].edge||[]).forEach(([side,a,b,kind,line,clear])=>out[['north','south','west','east'].indexOf(side)].push(
+    {a:a*T,b:(b+1)*T,kind,line:(line||[[0,0],[14,0]]).map(([d,o])=>[d*T,o*T]),pad:clear?clear*T:kind==='water'?20:13}));
+  return out}
+function roadBend(r,d){const L=r.line;for(let i=1;i<L.length;i++)if(d<=L[i][0]){let t=Math.max(0,(d-L[i-1][0])/(L[i][0]-L[i-1][0]));t=t*t*(3-2*t);return L[i-1][1]+(L[i][1]-L[i-1][1])*t}
+  return L[L.length-1][1]}
 const EDGE_WILD=new Set(['needles','moss','fern','blight','grass','dead_grass']); // grounds that may carry on past a closed edge
 function* closeEdgeGen(A,c,eg){
   if(!CLOSED_EDGES.has(A.id)||!readsPixels())return;
-  // A patch of plain forest floor to lay wherever the flipped ground would show a path, gravel or trampled ash.
+  // A patch of plain forest floor to lay wherever the flipped ground would show a path, water, gravel or trampled ash.
+  const firs=A.tint==='wood'||A.tint==='chapel',base=firs?'needles':'grass';
   const FW=256,FH=128,f=document.createElement('canvas');f.width=FW;f.height=FH;const fg=f.getContext('2d');
-  yield* paintGroundGen({w:FW/T,h:FH/T},fg,(x,y)=>ah(x>>1,y>>1,170)<0.25?'moss':'needles');
+  yield* paintGroundGen({w:FW/T,h:FH/T},fg,(x,y)=>firs&&ah(x>>1,y>>1,170)<0.25?'moss':base);
   const FR=(x,y,w,h,col)=>{fg.fillStyle=col;fg.fillRect(x,y,w,h)};
-  for(let i=0;i<FW*FH/256*4;i++)groundDetail(FR,'needles',Math.floor(ah(i,1,171)*FW),Math.floor(ah(i,2,171)*FH),0);
+  for(let i=0;i<FW*FH/256*4;i++)groundDetail(FR,base,Math.floor(ah(i,1,171)*FW),Math.floor(ah(i,2,171)*FH),0);
   const fl=new Uint32Array(fg.getImageData(0,0,FW,FH).data.buffer),roads=edgeRoads(A),W=A.w*T,H=A.h*T;
   const sides=[[c.edgeTop,W,(i,d)=>[i,d],0,0],[c.edgeBot,W,(i,d)=>[i,c.edgeBot.height-1-d],0,H-c.edgeBot.height],
     [c.edgeLeft,H,(i,d)=>[d,i],0,0],[c.edgeRight,H,(i,d)=>[c.edgeRight.width-1-d,i],W-c.edgeRight.width,0]];
+  // Water and its muddy bank. The wet field is slow to sample, so only tiles beside water ask it.
+  const gr=areaGroundOf(A),nearW=new Uint8Array(A.w*A.h);for(let y=0;y<A.h;y++)for(let x=0;x<A.w;x++)if(gr(x,y)==='water')for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const a=x+i,b=y+j;if(a>=0&&b>=0&&a<A.w&&b<A.h)nearW[b*A.w+a]=1}
+  const wet=(x,y)=>nearW[(y>>4)*A.w+(x>>4)]===1&&A.wetV(x,y)>-0.15,wildT=eg.types.map(n=>EDGE_WILD.has(n));
   for(let s=0;s<4;s++){const [cv,L,at,ox,oy]=sides[s],w=cv.width,D=s<2?cv.height:w,g=cv.getContext('2d'),im=g.getImageData(0,0,w,cv.height),px=new Uint32Array(im.data.buffer),src=px.slice();
-    const type=(x,y)=>eg.types[eg.at[(y+oy)*W+x+ox]];
+    const wild=(x,y)=>wildT[eg.at[(y+oy)*W+x+ox]];
+    const wobs=new Float32Array(L);for(let i=0;i<L;i++)wobs[i]=4+ah(i>>2,s,172)*7; // the last few pixels keep their own ground so the border has no seam
+    yield;
     for(let d=0;d<D;d++){
-      const dr=d%64<32?d%32:31-d%32, // a road repeats its last two tiles, back and forth
-        dim=1-0.45*Math.min(1,d/130); // and the wood gets darker the deeper you look
+      const dr=d%64<32?d%32:31-d%32, // a road or stream repeats its last two tiles, back and forth
+        dim=1-0.45*Math.min(1,d/130), // and the wood gets darker the deeper you look
+        RD=roads[s],bend=RD.map(r=>roadBend(r,d));
+      if(d%8===7)yield; // never a long stop on a phone
       for(let i=0;i<L;i++){const [x,y]=at(i,d),o=y*w+x;let v=src[o];
-        const wob=4+ah(i>>2,s,172)*7; // the last few pixels keep their own ground so the border has no seam
-        if(d>wob){let keep=EDGE_WILD.has(type(x,y));
-          if(!keep)v=fl[((y%FH+FH)%FH)*FW+x%FW];
-          for(const r of roads[s]){const j=Math.round(i-roadBend(r,d));if(j<r.a-8||j>=r.b+8||j<0||j>=L)continue;
-            const [rx,ry]=at(j,dr);if(!EDGE_WILD.has(type(rx,ry)))v=src[ry*w+rx]}}
-        if(dim<1)v=(v&0xff000000)|(((v>>16&255)*dim)<<16)|(((v>>8&255)*dim)<<8)|((v&255)*dim);
+        if(d>wobs[i]){if(!wild(x,y)||wet(x+ox,y+oy))v=fl[((y%FH+FH)%FH)*FW+x%FW];
+          for(let q=0;q<RD.length;q++){const r=RD[q],j=Math.round(i-bend[q]);if(j<r.a-12||j>=r.b+12||j<0||j>=L)continue;
+            const [rx,ry]=at(j,dr);if(r.kind==='water'?wet(rx+ox,ry+oy):!wild(rx,ry))v=src[ry*w+rx]}}
+        if(dim<1)v=((v&0xff000000)|(((v>>>16&255)*dim)<<16)|(((v>>>8&255)*dim)<<8)|((v&255)*dim))>>>0;
         px[o]=v}}
     g.putImageData(im,0,0);yield}}
 const EDGE_DEPTH=14; // tiles of woods past each edge (the camera shows at most about half a screen, ~13 tiles, past an edge)
@@ -336,14 +344,16 @@ function* edgeWoodsGen(A){ // pauses after each row of edge trees
     // The kind of wood an edge has: whatever tree is most common in its first few rows.
     const kindNear=i=>{const c={};for(let j=1;j<=4;j++)for(let d=-4;d<=4;d++){const n=S.src(i+d,j);if(treeN[n])c[n]=(c[n]||0)+1}
       return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||fallback};
+    // A closed wood keeps the edge's own mix (firs among the oaks by Wolfwood), so the trees match across the border.
+    const mixes={},kindMix=(i,k)=>{const l=mixes[i]||(mixes[i]=[]);if(!l.length)for(let j=1;j<=4;j++)for(let d=-4;d<=4;d++){const n=S.src(i+d,j);if(treeN[n]&&n!=='dead_tree')l.push(n)}return l[Math.floor(ah(i,k,176+si)*l.length)]||fallback};
     const roads=CLOSED_EDGES.has(A.id)?edgeRoads(A)[si]:null; // ED1: a closed wood, open only where a real way out runs through
     for(let k=1;k<=EDGE_DEPTH;k++){for(let i=S.lo;i<S.hi;i++){
       if(roads){
-        if(roads.some(r=>Math.abs((i+0.5)*T-(r.a+r.b)/2-roadBend(r,(k-0.5)*T))<(r.b-r.a)/2+13))continue;
+        if(roads.some(r=>Math.abs((i+0.5)*T-(r.a+r.b)/2-roadBend(r,(k-0.5)*T))<(r.b-r.a)/2+r.pad))continue;
         if(k>1&&ah(i,k,160+si*7)>(k===2?0.95:0.82))continue; // the first row has no gaps
         const [tx,ty]=S.at(i,k),out=k===1?Math.floor(ah(i>>2,k,165+si*7)*8+ah(i,k,166+si*7)*4):0,al=Math.floor(ah(i,k,168+si*7)*7)-3, // uneven, so the tree line isn't ruled
           dx=k===1?0:Math.floor(ah(i,k,174+si*7)*11)-5,
-          bx=tx*T+(si===2?-out+dx:si===3?out+dx:al+(k>1?al:0)),by=ty*T+(si===0?-out+dx:si===1?out+dx:al+(k>1?al:0)),im=pickTree(A,kindNear(i),tx,ty);
+          bx=tx*T+(si===2?-out+dx:si===3?out+dx:al+(k>1?al:0)),by=ty*T+(si===0?-out+dx:si===1?out+dx:al+(k>1?al:0)),im=pickTree(A,kindMix(i,k),tx,ty);
         if(ty>=0&&ty<H||si<2){const [sx,sy]=S.shp(bx+8+im.shx,by+14);sh(S.cv,sx,sy,im.sh)}
         A.trees.push(treeAt(im,bx,by,by+13));yield;continue}
       const src=S.src(i,k);let n=null;
@@ -641,8 +651,8 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
   // Underground (crypt, Dungeon 1), the map is cut out of solid rock, so past the edge is solid rock too: the mirror used to
   // copy the rooms by the edge (love pass C7: the landing's floor carried on below the crypt stairs). The strips are tiled
   // from the corner tile, which is always plain wall there.
-  const rock=A.tint==='crypt'||A.tint==='vault';
-  const fillRock=(e,w,h)=>{const t=document.createElement('canvas');t.width=T;t.height=T;t.getContext('2d').drawImage(c,0,0,T,T,0,0,T,T);
+  const cave=A.tint==='earth',rock=cave||A.tint==='crypt'||A.tint==='vault'; // ED1: the rat tunnel too (it showed an upside-down den)
+  const fillRock=(e,w,h)=>{const t=document.createElement('canvas'),tw=cave?T*4:T,th=cave?T*16:T,ty=cave?T*10:0;t.width=tw;t.height=th;t.getContext('2d').drawImage(c,0,ty,tw,th,0,0,tw,th); // the cave's own plain earth, from its west side
     const eg=e.getContext('2d');eg.fillStyle=eg.createPattern(t,'repeat');eg.fillRect(0,0,w,h)};
   {const E=Math.min(H,EDGE_STRIP),cut=y=>{const e=document.createElement('canvas');e.width=W;e.height=E;if(rock)fillRock(e,W,E);else e.getContext('2d').drawImage(c,0,y,W,E,0,0,W,E);return e};
     c.edgeTop=cut(0);c.edgeBot=cut(H-E);

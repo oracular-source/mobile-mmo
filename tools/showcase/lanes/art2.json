@@ -3,6 +3,63 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.530",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Rare spawns",
+   "file": "v0.530-rares-glow.gif",
+   "title": "Rare spawns glow, their shadow does not",
+   "note": "The Weeping Bride, the Ashen Acolyte, the Pale Rat and Old Scar. The body keeps its own light with a soft pale rim; the ground and the shadow stay dark.",
+   "ask": [
+    "Is the rim the right strength, or softer?"
+   ]
+  },
+  {
+   "version": "v0.530",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Zone edges",
+   "file": "v0.530-edge-graveyard-east.gif",
+   "title": "Graveyard, the road east: before and after",
+   "note": "The road to the Crossroads runs on; the flipped copies of the paths below the fence are gone."
+  },
+  {
+   "version": "v0.530",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Zone edges",
+   "file": "v0.530-edge-road-west.gif",
+   "title": "Crossroads, the road west: before and after",
+   "note": "The other side of the same border. Road and creek sit on the same line on both sides."
+  },
+  {
+   "version": "v0.530",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Zone edges",
+   "file": "v0.530-edge-creek.gif",
+   "title": "Crossroads, the creek toward the graveyard: before and after",
+   "note": "The Marsh water seeps on west into the graveyard, as picked in the geography pass."
+  },
+  {
+   "version": "v0.530",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Zone edges",
+   "file": "v0.530-edge-wolfwood-north.gif",
+   "title": "Wolfwood, the road to the chapel: before and after",
+   "note": "The road now bends west past the border, the way it does inside the Ruined Chapel."
+  },
+  {
+   "version": "v0.530",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Zone edges",
+   "file": "v0.530-edge-rat-den.gif",
+   "title": "Gnawbone's den: before and after",
+   "note": "The upside-down second den below the map is gone; solid dark rock instead."
+  },
+  {
    "version": "v0.526",
    "date": "2026-12-14",
    "lane": "art2",
@@ -13,7 +70,8 @@
    "ask": [
     "Does it now read as \"I can't go there\"? If yes, I do the same for the other outdoor areas.",
     "Is the tree line natural enough, or too much of a wall?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.526",
@@ -25,7 +83,8 @@
    "note": "Only a real way out stays open. The road now bends away between the trees instead of hitting a flipped junction.",
    "ask": [
     "Does the bending road read as the way out?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.526",
@@ -46,7 +105,8 @@
    "note": "Left: before. Right: now, just the normal shadow and the few drifting motes. All four rares.",
    "ask": [
     "The glow also lit her up, so the Weeping Bride is dimmer now. Right, or should a ghost keep a light of her own?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.519",
@@ -209,72 +269,6 @@
     "Spots right now?"
    ],
    "answered": true
-  },
-  {
-   "version": "v0.493",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Town 1",
-   "file": "v0.493-tb1-townsfolk.png",
-   "title": "Townsfolk moved (your 18:16 notes)",
-   "note": "Gem cutter on the left of his stall under the lamp, banker beside his door, wizard and his orb on the grass beside the tower, smith right by his fire.",
-   "ask": [
-    "Do the townsfolk spots feel right now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.488",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Town 1",
-   "file": "v0.488-tb1-live.png",
-   "title": "Town 1's new layout, live in the game",
-   "note": "Your picked layout is the real Town 1 now: the round-3 draft as is. Buildings are today's art at the new sizes (bank 5 wide, 3-stall stable, taller tower) until the redraw."
-  },
-  {
-   "version": "v0.477",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "file": "v0.477-tb1-mix3-ingame.png",
-   "title": "In-between, round 3: natural pass",
-   "note": "Wizard up by his tower on the trodden dirt from his door, orb beside him. Gem stall moved down with a trodden patch where customers walk up; the gem cutter stands under the lamppost on its right. Marrow's wagon a row lower. The bank's square dirt strip is now a short worn trail from his door to the square. A dirt path from the square to the well, and on from the well to the garden. Smith unchanged.",
-   "ask": [
-    "Anything left for the last pass, or is this the layout?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.477",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "file": "v0.477-tb1-mix3-phone.png",
-   "title": "Round 3 at phone zoom",
-   "note": "Left: wizard by his tower, Marrow, the gem stall and its lamp. Right: the well path and the garden.",
-   "answered": true
-  },
-  {
-   "version": "v0.473",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "file": "v0.473-tb1-mix2-ingame.png",
-   "title": "In-between, round 2 (your notes)",
-   "note": "The lamppost now stands right beside the gem stall (its moths buzz there, so you hear him before you see him) and the stall moved in toward the square. Marrow's wagon has its own spot in the corner between the tower and the gems. The smith works on a packed-dirt yard. The herb garden moved down beside the well as its own nook. The bank side is clear. Buildings still today's art stretched to the new sizes.",
-   "ask": [
-    "Anything else to move before I start redrawing the buildings for this layout?"
-   ]
-  },
-  {
-   "version": "v0.473",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "file": "v0.473-tb1-mix2-phone.png",
-   "title": "Round 2 at phone zoom: gems and Marrow, smith and garden",
-   "note": "Left: tower, Marrow's corner, the gem stall under its lamp. Right: the smith's dirt yard, the garden by the well."
   }
  ]
 }
