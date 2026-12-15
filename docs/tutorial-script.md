@@ -72,7 +72,7 @@ Desk draft, Dec 14, updated Dec 15 after the owner's test of the opening; lines 
 
 - **The wizard:** That's my tower. Lovely inside, I'm told. I mostly sit out here.  _(A wink at buildings you can't enter (owner: no interiors).)_
 - **The wizard:** This is the stable master. Want a horse someday? Here's who you see.  _(He walks you right up; the stable master stands with the horses in the paddock (owner, Dec 14) and sells the first horse.)_
-- **The stable master:** Never look a gift horse in the mouth. Lucky for you, none of these are gifts.  _(NEW, Dec 15, take 2 (the owner turned down the smell joke); waiting on his verdict.)_
+- **The stable master:** Time saved traveling is worth its weight in gold!  _(The owner's own line, Dec 15: final.)_
 - **The stable master:** Save up enough coin and one of these fine steeds could be yours.
 - **The wizard:** That's everyone. Now, that job. The crossroads is crawling with rats. Sell their junk to Marrow.  _(NEW.)_
 - **The wizard:** I'll speak through the stone when I need you. Go on. Everyone starts with rats.  _(Quest step 1 starts (tunnel rats + Old Gnawbone).)_
