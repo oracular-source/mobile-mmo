@@ -1181,7 +1181,7 @@ function render(){
     const NV=DV?null:NS_IMG[m.def.img],nv=NV?mobNsView(m,!!(hp||pf||m.casting||m.stun>0||m.mez>0||an.dx||an.dy||(m.wuEnd&&m.wuEnd>time))):'';
     const nim=nv?(mmv?NV[nv].walk[Math.floor(m.walk*6)%4]:NV[nv].stand):null;m._nsh=nim?nim.h:dwf?dwf.im.h:db?db.f.im.h:0; // _nsh: the name over its head sits on the taller front/back picture
     shadow(m.x,m.y,nim?Math.max(3,Math.round(nim.w/2.6)):dwf||db?Math.max(3,Math.round((dwf?dwf.sw:db.sw)/2.6)):m.def.shadow||Math.max(4,Math.round(img.w/2.4))); // shadow field: sized to the body when a staff widens the picture (Malrec); narrower from the front or back, like the horse
-    if(m.def.rare){const pr=0.5+0.5*Math.sin(time*3),rw=Math.round(img.w/2)+2;lx.globalAlpha=0.09+0.08*pr;lx.fillStyle='#d8c8ff';lx.beginPath();lx.ellipse(Math.round(m.x),Math.round(m.y),rw,Math.max(2,Math.round(rw/3)),0,0,7);lx.fill();lx.globalAlpha=1;
+    if(m.def.rare){ // RS1 (owner, Dec 14): no glowing circle under a rare, just its shadow; only a few drifting motes say "rare"
       if(Math.random()<0.12)parts.push({x:m.x+(Math.random()-0.5)*img.w,y:m.y-Math.random()*img.h,vx:0,vy:-8,t:0,life:0.7,col:'#e6dcff'})} // the faint glow that says "rare" (visual only, no game rolls)
     malrecLan(m,pf,0); // Brother Malrec's floating lantern, when it is behind him (js/malrec.js)
     if(dwf)drawDirFrame(dwf.im,dwf.sw,0,0,m.x,m.y+1,dwf.flip);else if(db){const lg=poseLunge(m);drawDirFrame(db.f.im,db.sw,db.f.ox,db.f.by,m.x+lg.dx,m.y+1+lg.dy,db.flip)}else if(nim)drawSprite(nim,m.x,m.y+1,1,0,false);else if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
@@ -1242,7 +1242,7 @@ function render(){
   // v0.95: an area's own fixed lights are baked into its light map (area.js bakeLight); only lights that move (floaters,
   // hazards, rares, the Prior's lantern) are still stamped live here.
   const AR=curArea(),baked=!!(AR&&AR.lmCut);
-  const zl=AR?(baked?[]:AR.lights).concat(mobs.filter(m=>m.def.float&&!m.dead).map(m=>({x:m.x,y:m.y-10,r:26,w:26})),hazards.map(h=>({x:h.x,y:h.y,r:36+20*h.t/h.dur,w:40}))).concat(mobs.filter(m=>m.def.rare&&!m.dead).map(m=>({x:m.x,y:m.y-6,r:30,w:0,c:34}))).concat(mobs.filter(m=>m.def.glow&&!m.dead).map(m=>({x:m.x+(m.dir<0?-8:8),y:m.y-8,r:m.def.glow,w:46}))).concat(stairsLight(),soulLights(),malrecEntLights()):zoneId==='over'?[{x:CAMPFIRE.x,y:CAMPFIRE.y-3,r:70,w:36},{x:DOOR.x,y:DOOR.y-4,r:34,w:0}].concat(TORCHES.map(t=>({x:t.x,y:t.y-2,r:52,w:30}))):(zoneId==='arena'?ARENA:DUN).braziers.map(b=>({x:b.x,y:b.y-4,r:62,w:32}));
+  const zl=AR?(baked?[]:AR.lights).concat(mobs.filter(m=>m.def.float&&!m.dead).map(m=>({x:m.x,y:m.y-10,r:26,w:26})),hazards.map(h=>({x:h.x,y:h.y,r:36+20*h.t/h.dur,w:40}))).concat(mobs.filter(m=>m.def.glow&&!m.dead).map(m=>({x:m.x+(m.dir<0?-8:8),y:m.y-8,r:m.def.glow,w:46}))).concat(stairsLight(),soulLights(),malrecEntLights()):zoneId==='over'?[{x:CAMPFIRE.x,y:CAMPFIRE.y-3,r:70,w:36},{x:DOOR.x,y:DOOR.y-4,r:34,w:0}].concat(TORCHES.map(t=>({x:t.x,y:t.y-2,r:52,w:30}))):(zoneId==='arena'?ARENA:DUN).braziers.map(b=>({x:b.x,y:b.y-4,r:62,w:32}));
   // The darkness canvas lines up with the world's pixel grid (one game pixel bigger than the view on each side), so light
   // pools stay put on the ground while the camera glides.
   const ox=Math.floor(camX),oy=Math.floor(camY),DW=VW+2,DH=VH+2;

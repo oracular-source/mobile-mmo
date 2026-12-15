@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Ruined Chapel: the woods around it are properly closed now. No more paths that look walkable past the edge, and the road to Wolfwood bends away between the trees.',
+    'Rare monsters no longer have a glowing circle under them, just their shadow and a few drifting motes.',
     'Playing together: Old Gnawbone and the Skeleton King now show up for everyone in the area, whoever used the paw or the crown shard. If he\'s already there, you keep the key.',
     'Spell bar: spells always fill your buttons in order as you learn them, with no gaps. Bars that already had gaps have been closed up.',
     'Sunken Graveyard: you can wade into the water now, slowly and with a splash. Mind the old headstones.',

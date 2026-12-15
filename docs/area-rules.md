@@ -751,3 +751,10 @@ Every live flame and glow (fires, candles, torches, braziers, censers, lamps, th
 - **How:** automatic (`propSorter`, js/area.js), from the same line the hitbox uses (`hbTop`). Whatever rises above that line gets its own picture and is sorted with characters; its shadow stays in the ground. Things at least 11 px wide with 20 px to hide behind fade to 0.4 (stall, wagon, columns); smaller ones (fence, barrels, lantern) just cover you.
 - **New art:** nothing to do for anything solid. An upright thing you can walk through (spade, banner, candle) goes in `HB_STAND`; something hanging overhead (cobweb, censer) in `HB_OVER`. A loose piece lying on the floor beside a prop is drawn inside `loose(...)` so it never blocks.
 - Water you can wade: `wade: 1` on the map. Anything standing in it must block at its foot (the graveyard's sunken headstones do).
+
+## Closed edges (ED1, pilot in the Ruined Chapel, Dec 14)
+- **Rule (owner):** if you can't walk there, it must not look like you can. Past a blocked edge show something that clearly stops you; never a flipped copy of the area's own paths.
+- **How a wooded edge is drawn** (`CLOSED_EDGES`, `edgeRoads`, `closeEdgeGen`, `edgeWoodsGen` in js/area.js): the first row of trees past the edge has no gaps and steps back 0-11 px in clumps so it isn't ruled; rows behind are 82-95% full and scattered about 5 px so they don't line up. The edge strips keep wild ground (needles, moss, fern, blight, grass) and swap every path, gravel or ash pixel for forest floor, darkening to 55% over 8 tiles.
+- **Real exits stay open:** the road tiles at an exit run on straight for 40 px, then curve away out of sight between the trees.
+- Add an area by putting its id in `CLOSED_EDGES` (wooded outdoor areas; caves and dungeons need dark rock instead).
+- **Rare spawns (RS1):** no glow ring and no pool of light under them, only the normal shadow and a few drifting motes.

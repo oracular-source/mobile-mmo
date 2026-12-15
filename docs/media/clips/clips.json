@@ -1,5 +1,51 @@
 [
  {
+  "version": "v0.526",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Pilot: zone edges",
+  "file": "v0.526-edgenorth.gif",
+  "title": "Chapel, north path: before and after",
+  "note": "Left: before, a flipped copy of the path ran on past the edge. Right: now, a closed wood with dark forest floor behind it. In the game, Ruined Chapel only.",
+  "ask": [
+   "Does it now read as \"I can't go there\"? If yes, I do the same for the other outdoor areas.",
+   "Is the tree line natural enough, or too much of a wall?"
+  ]
+ },
+ {
+  "version": "v0.526",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Pilot: zone edges",
+  "file": "v0.526-edgesouth.gif",
+  "title": "Chapel, the road out to Wolfwood: before and after",
+  "note": "Only a real way out stays open. The road now bends away between the trees instead of hitting a flipped junction.",
+  "ask": [
+   "Does the bending road read as the way out?"
+  ]
+ },
+ {
+  "version": "v0.526",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Pilot: zone edges",
+  "file": "v0.526-edgewest.gif",
+  "title": "Chapel, west side: before and after",
+  "note": "The second copy of the path on the far left is gone."
+ },
+ {
+  "version": "v0.526",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Rare spawns",
+  "file": "v0.526-rare-no-ring.gif",
+  "title": "Rare spawns without the glowing circle",
+  "note": "Left: before. Right: now, just the normal shadow and the few drifting motes. All four rares.",
+  "ask": [
+   "The glow also lit her up, so the Weeping Bride is dimmer now. Right, or should a ghost keep a light of her own?"
+  ]
+ },
+ {
   "file": "v0.521-town-stall.gif",
   "title": "Town 1: walking behind the gem stall",
   "version": "v0.521",

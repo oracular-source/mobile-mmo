@@ -29,6 +29,14 @@ SETUP={
 # Front/back in the game (v0.333, card W3): a mire beetle walks down to you, you step away north and it turns and walks up.
 SETUP['beetlens']="G.enterZone('arena');G.mobs.forEach(o=>o.dead=true);const ax=ARENA.start.x+40,ay=ARENA.start.y-40;const m=arenaMob('beetle',3,ax,ay);P.x=ax+2;P.y=ay+70;m.state='chase';m.threat={p:999,pet:0};W.focus={x:ax,y:ay+30};W.at=66;W.act=()=>{P.x=m.x+2;P.y=m.y-80};W.n=150;W.god=1;"
 AREA={'beetlens':'crossroads','stairs':'dungeon1_f2','howl':'wolfwood','bite':'wolfwood','greyfangbite':'wolfwood','scarbite':'wolfwood','ratbite':'graveyard','bratbite':'rat_tunnel','palebite':'rat_tunnel','gnawbite':'rat_tunnel'}  # scenes outside the crypt
+# ED1 (Art 2, Dec 14): closed wood round the chapel. North path, west side, and the road out to Wolfwood.
+for _k,(_x,_y,_tx,_ty) in {'edgenorth':(6.5,1.7,15,1.7),'edgewest':(6.5,13.5,1.5,13.5),'edgesouth':(28.5,33.5,28.5,36.6)}.items():
+  SETUP[_k]="G.mobs.forEach(o=>o.dead=true);P.x=%s*16;P.y=%s*16;W.focus=P;W.at=8;W.act=()=>{P.tx=%s*16;P.ty=%s*16};W.n=110;W.god=1;"%(_x,_y,_tx,_ty)
+  AREA[_k]='chapel'
+# RS1 (Art 2, Dec 14): a rare with no glowing circle under it (the Weeping Bride).
+SETUP['rareshadow']="const A=curArea();let m=G.mobs.find(m=>m.def.rare);if(!m){A.rare.sp.up=true;spawn(A.rare.sp);m=G.mobs.find(m=>m.def.rare)}G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+46;P.y=m.y+10;P.dir=-1;m.state='idle';W.focus=m;W.n=75;W.god=1;"
+AREA['rareshadow']='graveyard'
+SETUP['rareshadow2']=SETUP['rareshadow'];AREA['rareshadow2']='chapel'
 # The cistern ambush (Art 2, PT4(2), owner Dec 14 15:41): you walk up from the stairs into an empty-looking room and all six dead rise.
 SETUP['cistern']="P.x=16.5*16;P.y=55*16;P.dir=1;P.tx=16.5*16;P.ty=50.2*16;W.focus={x:16.5*16,y:47.5*16};W.n=150;W.god=1;"
 SETUP['cisbones']="P.x=11.5*16;P.y=49.5*16;P.dir=-1;W.focus={x:11*16+8,y:45*16};W.n=85;W.god=1;"

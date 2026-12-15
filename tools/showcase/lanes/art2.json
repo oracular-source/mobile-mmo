@@ -3,6 +3,52 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.526",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Pilot: zone edges",
+   "file": "v0.526-edgenorth.gif",
+   "title": "Chapel, north path: before and after",
+   "note": "Left: before, a flipped copy of the path ran on past the edge. Right: now, a closed wood with dark forest floor behind it. In the game, Ruined Chapel only.",
+   "ask": [
+    "Does it now read as \"I can't go there\"? If yes, I do the same for the other outdoor areas.",
+    "Is the tree line natural enough, or too much of a wall?"
+   ]
+  },
+  {
+   "version": "v0.526",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Pilot: zone edges",
+   "file": "v0.526-edgesouth.gif",
+   "title": "Chapel, the road out to Wolfwood: before and after",
+   "note": "Only a real way out stays open. The road now bends away between the trees instead of hitting a flipped junction.",
+   "ask": [
+    "Does the bending road read as the way out?"
+   ]
+  },
+  {
+   "version": "v0.526",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Pilot: zone edges",
+   "file": "v0.526-edgewest.gif",
+   "title": "Chapel, west side: before and after",
+   "note": "The second copy of the path on the far left is gone."
+  },
+  {
+   "version": "v0.526",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Rare spawns",
+   "file": "v0.526-rare-no-ring.gif",
+   "title": "Rare spawns without the glowing circle",
+   "note": "Left: before. Right: now, just the normal shadow and the few drifting motes. All four rares.",
+   "ask": [
+    "The glow also lit her up, so the Weeping Bride is dimmer now. Right, or should a ghost keep a light of her own?"
+   ]
+  },
+  {
    "version": "v0.519",
    "date": "2026-12-14",
    "lane": "art2",
@@ -229,65 +275,6 @@
    "file": "v0.473-tb1-mix2-phone.png",
    "title": "Round 2 at phone zoom: gems and Marrow, smith and garden",
    "note": "Left: tower, Marrow's corner, the gem stall under its lamp. Right: the smith's dirt yard, the garden by the well."
-  },
-  {
-   "version": "v0.470",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "file": "v0.470-tb1-mix-ingame.png",
-   "title": "In-between: today's cozy ring with B's street",
-   "note": "Same wall and size as today. The gate opens onto a short flagstone street. The tower moved up beside the gate with its door facing the square: a worn path runs from his door to the stone, where the orb and the wizard stand, and his herb garden runs beside the tower, not around it. Bank on the right with Marrow's wagon beside it, paddock where it is, smith and forge moved to the south-west, the gem stall stays west, the stable south-east. The townhouse is cut (Diablo-style: only places you use). Buildings are today's art stretched to the approved sizes.",
-   "ask": [
-    "Is this the cozy you remember, with enough nooks?",
-    "The south end is now just the well and the forge yard. Leave it quiet, or move something there?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.470",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "file": "v0.470-tb1-mix-phone.png",
-   "title": "In-between at phone zoom: the gate, then the square",
-   "note": "Walking in, the tower and the bank frame the street; at the square the wizard and his orb are right on the stone.",
-   "answered": true
-  },
-  {
-   "version": "v0.470",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "file": "v0.470-tb1-today-ingame.png",
-   "title": "Today's layout with the new buildings",
-   "note": "Nothing moved except to fit: the bank, stable, forge and taller tower at the approved sizes. It fits, but only just. The stable is pressed against the tower, the taller tower looms right over the orb and the wizard, and its door still faces the back wall. The paddock lost a row.",
-   "answered": true
-  },
-  {
-   "version": "v0.470",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "file": "v0.470-tb1-today-phone.png",
-   "title": "Today's layout with new buildings at phone zoom",
-   "note": "The square and the south end, where it gets tight.",
-   "answered": true
-  },
-  {
-   "version": "v0.470",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "title": "Which one",
-   "for": [
-    "v0.470-tb1-mix-ingame.png",
-    "v0.470-tb1-today-ingame.png"
-   ],
-   "ask": [
-    "In-between or today's layout with the new buildings? (My pick: the in-between.)"
-   ],
-   "answered": true
   }
  ]
 }

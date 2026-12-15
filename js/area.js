@@ -281,6 +281,42 @@ function drawLightMap(ctx,img,wx,wy,ww,wh,dx,dy){
 // centred": the camera now shows past every edge). The edge's own trees carry on (so roads and clearings that run off the
 // map stay open), and further out the gaps close up into deeper forest, with the odd dead snag. Outdoors only; you can
 // never walk there. Shadows go into the mirrored ground strips.
+// ED1 (owner, Dec 14: "you feel like you should be able to walk there but you can't"): areas whose outer edge is a closed
+// wood. The tree line has no gaps, the ground behind it is forest floor instead of a flipped copy of the area's paths, and
+// only a real way out stays open, its road bending off between the trees. Pilot: the Ruined Chapel.
+const CLOSED_EDGES=new Set(['chapel']);
+// The roads that run off each side (top, bottom, left, right) at an exit: the pixel span [a,b) along that side.
+function edgeRoads(A){
+  const at=[(i)=>[i,0],(i)=>[i,A.h-1],(i)=>[0,i],(i)=>[A.w-1,i]],len=[A.w,A.w,A.h,A.h];
+  return at.map((f,s)=>{const out=[],road=i=>{if(i<0||i>=len[s])return false;const [x,y]=f(i);return AREA_TILES[A.rows[y][x]].tags.indexOf('path')>=0};
+    A.exits.forEach(e=>{const i=s<2?e.tx:e.ty,[x,y]=f(i);if(x!==e.tx||y!==e.ty)return;let a=i,b=i;while(road(a-1))a--;while(road(b+1))b++;
+      if(!out.some(r=>r.a===a*T))out.push({a:a*T,b:(b+1)*T,dir:i<len[s]/2?1:-1})});return out})}
+const roadBend=(r,d)=>d<40?0:r.dir*(d-40)*(d-40)/170; // straight at the border, then curving away out of sight
+const EDGE_WILD=new Set(['needles','moss','fern','blight','grass','dead_grass']); // grounds that may carry on past a closed edge
+function* closeEdgeGen(A,c,eg){
+  if(!CLOSED_EDGES.has(A.id)||!readsPixels())return;
+  // A patch of plain forest floor to lay wherever the flipped ground would show a path, gravel or trampled ash.
+  const FW=256,FH=128,f=document.createElement('canvas');f.width=FW;f.height=FH;const fg=f.getContext('2d');
+  yield* paintGroundGen({w:FW/T,h:FH/T},fg,(x,y)=>ah(x>>1,y>>1,170)<0.25?'moss':'needles');
+  const FR=(x,y,w,h,col)=>{fg.fillStyle=col;fg.fillRect(x,y,w,h)};
+  for(let i=0;i<FW*FH/256*4;i++)groundDetail(FR,'needles',Math.floor(ah(i,1,171)*FW),Math.floor(ah(i,2,171)*FH),0);
+  const fl=new Uint32Array(fg.getImageData(0,0,FW,FH).data.buffer),roads=edgeRoads(A),W=A.w*T,H=A.h*T;
+  const sides=[[c.edgeTop,W,(i,d)=>[i,d],0,0],[c.edgeBot,W,(i,d)=>[i,c.edgeBot.height-1-d],0,H-c.edgeBot.height],
+    [c.edgeLeft,H,(i,d)=>[d,i],0,0],[c.edgeRight,H,(i,d)=>[c.edgeRight.width-1-d,i],W-c.edgeRight.width,0]];
+  for(let s=0;s<4;s++){const [cv,L,at,ox,oy]=sides[s],w=cv.width,D=s<2?cv.height:w,g=cv.getContext('2d'),im=g.getImageData(0,0,w,cv.height),px=new Uint32Array(im.data.buffer),src=px.slice();
+    const type=(x,y)=>eg.types[eg.at[(y+oy)*W+x+ox]];
+    for(let d=0;d<D;d++){
+      const dr=d%64<32?d%32:31-d%32, // a road repeats its last two tiles, back and forth
+        dim=1-0.45*Math.min(1,d/130); // and the wood gets darker the deeper you look
+      for(let i=0;i<L;i++){const [x,y]=at(i,d),o=y*w+x;let v=src[o];
+        const wob=4+ah(i>>2,s,172)*7; // the last few pixels keep their own ground so the border has no seam
+        if(d>wob){let keep=EDGE_WILD.has(type(x,y));
+          if(!keep)v=fl[((y%FH+FH)%FH)*FW+x%FW];
+          for(const r of roads[s]){const j=Math.round(i-roadBend(r,d));if(j<r.a-8||j>=r.b+8||j<0||j>=L)continue;
+            const [rx,ry]=at(j,dr);if(!EDGE_WILD.has(type(rx,ry)))v=src[ry*w+rx]}}
+        if(dim<1)v=(v&0xff000000)|(((v>>16&255)*dim)<<16)|(((v>>8&255)*dim)<<8)|((v&255)*dim);
+        px[o]=v}}
+    g.putImageData(im,0,0);yield}}
 const EDGE_DEPTH=14; // tiles of woods past each edge (the camera shows at most about half a screen, ~13 tiles, past an edge)
 function* edgeWoodsGen(A){ // pauses after each row of edge trees
   if(A.instance||A.tint==='earth'||A.tint==='crypt'||A.tint==='vault')return;
@@ -300,7 +336,16 @@ function* edgeWoodsGen(A){ // pauses after each row of edge trees
     // The kind of wood an edge has: whatever tree is most common in its first few rows.
     const kindNear=i=>{const c={};for(let j=1;j<=4;j++)for(let d=-4;d<=4;d++){const n=S.src(i+d,j);if(treeN[n])c[n]=(c[n]||0)+1}
       return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||fallback};
+    const roads=CLOSED_EDGES.has(A.id)?edgeRoads(A)[si]:null; // ED1: a closed wood, open only where a real way out runs through
     for(let k=1;k<=EDGE_DEPTH;k++){for(let i=S.lo;i<S.hi;i++){
+      if(roads){
+        if(roads.some(r=>Math.abs((i+0.5)*T-(r.a+r.b)/2-roadBend(r,(k-0.5)*T))<(r.b-r.a)/2+13))continue;
+        if(k>1&&ah(i,k,160+si*7)>(k===2?0.95:0.82))continue; // the first row has no gaps
+        const [tx,ty]=S.at(i,k),out=k===1?Math.floor(ah(i>>2,k,165+si*7)*8+ah(i,k,166+si*7)*4):0,al=Math.floor(ah(i,k,168+si*7)*7)-3, // uneven, so the tree line isn't ruled
+          dx=k===1?0:Math.floor(ah(i,k,174+si*7)*11)-5,
+          bx=tx*T+(si===2?-out+dx:si===3?out+dx:al+(k>1?al:0)),by=ty*T+(si===0?-out+dx:si===1?out+dx:al+(k>1?al:0)),im=pickTree(A,kindNear(i),tx,ty);
+        if(ty>=0&&ty<H||si<2){const [sx,sy]=S.shp(bx+8+im.shx,by+14);sh(S.cv,sx,sy,im.sh)}
+        A.trees.push(treeAt(im,bx,by,by+13));yield;continue}
       const src=S.src(i,k);let n=null;
       if(treeN[src])n=ah(i,k,160+si*7)<0.9?src:null; // the edge's own trees carry on (one in ten left out, so it isn't a mirror)
       else if(k>=2&&open(src)&&[-1,0,1].every(d=>open(S.src(i+d,k))&&open(S.src(i+d,1)))&&ah(i,k,162+si*7)<Math.min(0.85,0.12+0.1*k))n=kindNear(i); // gaps close up further out, a few clearings stay
@@ -604,6 +649,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
     // Left and right too (v0.76, character always centred: the camera now shows past those edges as well).
     const F=Math.min(W,EDGE_STRIP),cutX=x=>{const e=document.createElement('canvas');e.width=F;e.height=H;if(rock)fillRock(e,F,H);else e.getContext('2d').drawImage(c,x,0,F,H,0,0,F,H);return e};
     c.edgeLeft=cutX(0);c.edgeRight=cutX(W-F);}
+  yield* closeEdgeGen(A,c,eg); // ED1: no flipped paths past a closed wood
 
   // 2) Scenery and objects, row by row. Objects are drawn when we reach their bottom row so trees in front cover them.
   const objsByRow={};A.objs.forEach(o=>{const r=o.y+o.h-1;(objsByRow[r]=objsByRow[r]||[]).push(o)});
