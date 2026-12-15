@@ -26,3 +26,6 @@ Goal: one player class standing, walking (2 steps) and doing its main attack in 
 
 ## Report back
 The draft tool's path, what equipment you filmed, the clip tag, anything you decided that the owner should be asked (short, plain words, max 2 questions), and anything you know is still weak.
+
+## Robes (from the Wizard pilot, Dec 15)
+Copy `tools/player_dirs_wizard.py`: their main attack is a spell, so instead of `sw` draw `arm.cx`, one beat per cast-hold frame (0 raise, 1/2 held high, 3/4 aimed, 5 snap, 6/7 summon wave, 8/9 summon lift and raise; its docstring says which is which). `dirs_sheet.py` shows the casts too; film with `FAR=40 dirs_game.py` and `tools/showcase/cast_aim.py`.

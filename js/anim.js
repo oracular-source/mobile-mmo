@@ -400,7 +400,7 @@ function animPlayer(a,t){if(logMute||!a)return;
   // face: which side the target was on when this move started. The picture keeps facing it even if you're already running
   // the other way (owner, Dec 14: "I'll swing while I'm looking away"); the 8-direction swing picks its own view (p8Pose).
   const face=a.tgt&&t&&!t.dead&&Math.abs(t.x-player.x)>(k==='cast'?CAST_SLACK:0)?(t.x>player.x?1:-1):0;
-  if(k==='cast'&&!a.melee&&castPose(a,P)){if(player.pose)player.pose.face=face;return} // cast hold: raise, hold, release by spell type (looks only)
+  if(k==='cast'&&!a.melee&&castPose(a,P)){if(player.pose){player.pose.face=face;if(a.tgt&&t&&t!==player)player.pose.at=[t.x,t.y]}return} // cast hold: raise, hold, release by spell type (looks only)
   player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:poseT(CLS,k)};
   player.pose.face=face;
   if(phys){const nt=atkT(CLS,k);if(nt)player.pose.T=nt} // ?atkt draft: the new attack timing (above)
@@ -494,9 +494,11 @@ function castHoldPose(a,inst,aimed,tier,col,bolt,sum){bolt=bolt!=null?!!bolt:isS
   cd.r=CASTD.raise+h;return{k:'cx',t0:time,T:[CASTD.raise,h,CASTD.rel,CASTD.follow],fi:[r0,-1,rf,r0],rel:CASTD.raise+h,cd:cd}}
 function castPose(a,P){if(!P.cx)return false;player.pose=castHoldPose(a,!(a.cast>0),castAimed(a),glowLv(a));player.flash=null;return true}
 // A pose frame from a frame list (fi, -1 = the living hold) or null when it is over. o: you or another player.
-function cxFrame(o,P){const p=o.pose,T=p.T;let e=time-p.t0,i=0;if(e<0)return null;
+function cxFrame(o,P){const i=cxIdx(o);return i<0?null:P[o.pose.k][i]}
+// The same as a frame number (CX_HOLD), or -1 when it is over: the 8-direction casts draw it their own way (js/render.js p8Cast).
+function cxIdx(o){const p=o.pose,T=p.T;let e=time-p.t0,i=0;if(e<0)return -1;
   while(i<T.length&&e>=T[i]){e-=T[i];i++}
-  if(i>=T.length)return null;const f=p.fi[i],am=p.cd&&p.cd.aimed;return P[p.k][f<0?(am?CX_HOLD.aim[0]:castHoldFrame(CASTD.raise+e,0,false,p.cd&&p.cd.su)):f]} // an instant offensive spell's hold: the quick tip, no shake
+  if(i>=T.length)return -1;const f=p.fi[i],am=p.cd&&p.cd.aimed;return f<0?(am?CX_HOLD.aim[0]:castHoldFrame(CASTD.raise+e,0,false,p.cd&&p.cd.su)):f} // an instant offensive spell's hold: the quick tip, no shake
 // The staff-tip glow during the pose: builds through the raise and hold, holds at full on the release (a bolt takes it
 // with it after a moment; a heal's flare stays through the release) and fades on the way down. null = no glow.
 function castHoldGlow(o){const p=(o||player).pose;if(!p||p.k!=="cx"||!p.cd)return null;const r=p.cd.r;let e=time-p.t0;

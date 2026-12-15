@@ -3,13 +3,49 @@
  "title": "Animation lane",
  "clips": [
   {
-   "version": "v0.567",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, light fighters",
+   "version": "v0.573",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.567-bard-sheath-slow.gif",
-   "title": "LIVE: the Bard puts his rapier away and draws it, slowed",
-   "note": "Calm with the lute and the bare rapier at his hip, draws and lunges, puts it away to play a song in the fight, draws again, then puts it away once it is quiet. No scabbard, so every rapier shows. Compass layout, brightened."
+   "file": "v0.573-wizard-walk.gif",
+   "title": "DRAFT: the Wizard walking, 8 directions",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Staff in the right hand, orb in the left. From behind, long hair falls on his shoulders; the tip of his hat bends to the same side of him as he turns.",
+   "ask": [
+    "Is this still your Wizard from every side?"
+   ]
+  },
+  {
+   "version": "v0.573",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
+   "lane": "animation",
+   "file": "v0.573-wizard-attack-slow.gif",
+   "title": "DRAFT: Frost Bolt at an enemy in each direction, slowed",
+   "note": "His main attack is a spell, so this is his main attack. He lifts the staff, tips it at the enemy, and the bolt leaves from the staff's tip.",
+   "ask": [
+    "Facing straight down he lowers the staff in front of his feet. Does that read as aiming at the enemy?"
+   ]
+  },
+  {
+   "version": "v0.573",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
+   "lane": "animation",
+   "file": "v0.573-wizard-attack.gif",
+   "title": "DRAFT: Frost Bolt, true speed",
+   "note": "Same clip at game speed."
+  },
+  {
+   "version": "v0.573",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
+   "lane": "animation",
+   "file": "v0.573-wizard-aim.gif",
+   "title": "DRAFT: charging Fireball while the enemy circles him, true speed",
+   "note": "He keeps turning with it for the whole cast, in all 8 directions, with Frost Bolts in between. The enemy circles on purpose for the film. Damage, cast times and range are unchanged.",
+   "ask": [
+    "Good to copy this casting to the other five robes?"
+   ]
   },
   {
    "version": "v0.567",
@@ -19,6 +55,15 @@
    "file": "v0.567-bard-sheath.gif",
    "title": "LIVE: the Bard puts his rapier away and draws it, true speed",
    "note": "Same clip at game speed."
+  },
+  {
+   "version": "v0.564",
+   "date": "2026-12-14",
+   "tag": "Character: 8 directions, light fighters",
+   "lane": "animation",
+   "file": "v0.567-bard-sheath-slow.gif",
+   "title": "LIVE: the Bard puts his rapier away and draws it, slowed",
+   "note": "Calm with the lute and the bare rapier at his hip, draws and lunges, puts it away to play a song in the fight, draws again, then puts it away once it is quiet. No scabbard, so every rapier shows. Compass layout, brightened."
   },
   {
    "version": "v0.556",
