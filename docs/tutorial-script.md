@@ -5,10 +5,10 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 ## 1. The crossroads: you arrive
 *When:* A brand-new character appears at the crossroads, next to the wizard. The panel opens on its own.
 
-- **The wizard:** Ah. You're awake. Or arrived. Hard to tell with you lot.
-- **The wizard:** Where are you from?
-- **You:** ...I don't know.  _(Your line. Shown in the same panel with your own face.)_
-- **The wizard:** Nobody ever does. Third wandering soul this week. Must be fate. Or a leak somewhere.
+- **The wizard:** Ah, there you are. Took you long enough.
+- **The wizard:** Where are you from?  _(A short beat: you say nothing. The wizard does all the talking (owner: we just show up).)_
+- **The wizard:** Doesn't matter. Nobody ever does.
+- **The wizard:** Can't count how many wandering souls this week. Must be the rift.  _("The rift" is a story hook, never explained here.)_
 
 ## 1b. Second character on: the skip question
 *When:* Only from your second character on. Right after "Must be fate", two buttons in the panel.
@@ -23,7 +23,7 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 
 - **The wizard:** Here. A Seeing Stone. I can talk to you through it, wherever you wander.  _(The stone appears in the top bar with its banner.)_
 - **The wizard:** Don't lick it.
-- **The wizard:** I'll have you kill some rats for coin. But first, come with me. Town's this way.  _(He turns and walks into town at his normal pace. You follow.)_
+- **The wizard:** I know a way to make coin off rats. Follow me, I'll show you. Town's this way.  _(He turns and walks into town at his normal pace. You follow.)_
 
 ## 3. The walk into town
 *When:* While he walks. These show on their own, one every few seconds; you don't tap them. The game never stops.
@@ -36,7 +36,8 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 *When:* He stops at the gem cutter. Each line waits for a tap; the enchant lines wait for you to do it.
 
 - **The wizard:** This is the gem cutter. Best eye in town. Only eye in town, some days.
-- **The wizard:** A gift. A ring, nothing fancy. And two orbs. The cutter will show you.  _(Class ring (+1 to a stat that fits your class) and 2 orbs go in your bags.)_
+- **The wizard:** A gift. A ring, nothing fancy. Put it on: tap it in your bags.  _(Class ring (+1 to a stat that fits your class) goes in your bags. Waits until you wear it; your bags glow so you find them.)_
+- **The wizard:** Suits you. And two orbs. The cutter will show you.  _(2 orbs go in your bags.)_
 - **Gem cutter:** Tap the ring you're wearing, then the orb. That's it. That's the whole secret.  _(Waits for the first enchant.)_
 - **Gem cutter:** Plus one. Feel that? No? Do it again.  _(After enchant 1.)_
 - **Gem cutter:** Plus two. Now you're dangerous. To rats.  _(After enchant 2.)_
@@ -46,13 +47,13 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 *When:* Next stop on the tour.
 
 - **The wizard:** The smith. Don't touch anything that's glowing.
-- **Smith:** Nothing for you yet. Come back when your gear's worth looking at.  _(Honest for today: the smith only talks right now. When his looks work lands, this line changes.)_
+- **Smith:** Nothing for you yet. Come back when you've found something blue. Or pink, if you're lucky.  _(Teaches the rarity tiers. Needs the smith to do something with blue/pink gear (idea on the backlog: he buys or breaks down blues and pinks for more); until then he says "come back when your gear's worth looking at".)_
 
 ## 6. The bank
 *When:* Next stop.
 
 - **The wizard:** The banker. Keeps your things safe.
-- **Banker:** Safer than you would, out there. No offence. Some offence.
+- **Banker:** Safe as the grave. Safer, around here.  _(Dry, not rude (owner).)_
 
 ## 7. Marrow and your bags
 *When:* Next stop.
@@ -65,13 +66,13 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 ## 8. The wizard's tower and stable, then off to the rats
 *When:* Last stop. After the final line he goes back to his spot; the quest marker shows on the map.
 
-- **The wizard:** That's my tower. Knock first. Actually, don't knock.
-- **The wizard:** And those are my horses. Yes, I sell them. No, I won't explain why.
+- **The wizard:** That's my tower. Lovely inside, I'm told. I mostly sit out here.  _(A wink at buildings you can't enter (owner: no interiors).)_
+- **The wizard:** And those are my horses. Save up enough coin and one of these fine steeds could be yours.
 - **The wizard:** Now, rats. The crossroads is crawling with them. Their junk goes to Marrow.
 - **The wizard:** I'll speak through the stone when I need you. Go on. Everyone starts with rats.  _(Quest step 1 starts (tunnel rats + Old Gnawbone).)_
 
 ## 9. Level 10: the stone chimes in
-*When:* The moment you reach level 10, through the Seeing Stone (stone glows, panel opens on its own).
+*When:* When you reach level 10 the panel does NOT open on its own (owner: you may be mid-fight). The Seeing Stone glows bigger than usual and keeps pulsing until you tap it; tapping it plays these lines.
 
 - **The wizard:** Feel that? You've grown. There's a choice waiting for you: a new skill.
 - **The wizard:** Pick it from your Menu. Change your mind at any campfire. They're on your map.
@@ -84,6 +85,6 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 
 **Smith:** "Iron, fire and patience. That's the whole trade." / "Lost a fight? Go find your soul before it gets cold out there." / "Mind the sparks." / "The dog's not for sale. I've been asked." (new)
 
-**Banker:** "Your things are safe with me. Safer than with you, out there." / "Deposits, withdrawals. No questions asked. Well, a few." / "Heads I keep it, tails you lose." / "Interest? Oh, I'm very interested. In your gold." (new)
+**Banker:** "Your things are safe with me. Safer than with you, out there." / "Deposits, withdrawals. No questions asked. Well, a few." / "Every coin counted. Twice, on a slow day." (new) / "Still here. So is your gold. Funny how that works." (new)
 
 **Marrow the Peddler:** "Rat whiskers, beetle shells, old bones... bring them to me, I buy it all." / "They say Old Gnawbone ate a whole cart once. Wheels and all." / "Orbs? I've a few. Not cheap, mind." / "One person's junk is another person's... also junk. But I'll buy it." (new)
