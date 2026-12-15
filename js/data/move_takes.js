@@ -28,4 +28,36 @@ const MOVE_TAKES={
     {wave:'impulse',fix:0.23,hit:0.005,modes:[[330,10,0.18,0.8],[520,12,0.14,0.6],[860,14,0.09,0.35]]},
     {wave:'impulse',fix:0.6,hit:0.002,at:0.12,modes:[[820,8,0.03,0.14]]},{wave:'impulse',fix:0.7,hit:0.002,at:0.2,modes:[[1100,8,0.03,0.1]]},{wave:'impulse',fix:0.3,hit:0.002,at:0.31,modes:[[690,8,0.03,0.08]]},
     {wave:'sine',f0:220,dur:2.2,att:0.25,vol:0.16},{wave:'sine',f0:223,dur:2.2,att:0.28,vol:0.14},{wave:'sine',f0:330,dur:2,att:0.3,vol:0.16},{wave:'sine',f0:334,dur:2,att:0.3,vol:0.14},{wave:'sine',f0:523,dur:1.5,att:0.35,vol:0.05}]},
+  // ---- Round 2 (Dec 14 21:28): Greyfang's howl, the boar's charge, Gnawbone's squeal and his rats climbing out. Two takes each.
+  // Greyfang's howl, on his head-thrown-back pose (~0.9 s). A · a clear, lonely howl: rises, holds, falls away
+  howl_a:{vol:0.215,rev:0.3,layers:[
+    {wave:'triangle',f0:300,f1:520,drop:0.28,dur:0.35,att:0.2,vol:0.45},{wave:'triangle',f0:520,f1:545,drop:0.5,dur:0.55,att:0.16,vol:0.5,at:0.24,vib:[5,18]},
+    {wave:'triangle',f0:545,f1:330,drop:0.75,dur:0.6,att:0.2,vol:0.42,at:0.72,vib:[5,25]},
+    {wave:'sine',f0:1040,f1:1090,drop:0.5,dur:0.6,att:0.16,vol:0.1,at:0.24,vib:[5,18]},{wave:'noise',bp:900,q:3,dur:0.6,att:0.3,vol:0.07}]},
+  // B · an old scarred wolf: a growl that breaks open into a lower, rougher howl
+  howl_b:{vol:0.264,rev:0.24,layers:[
+    {wave:'sawtooth',f0:110,f1:190,drop:0.22,dur:0.2,att:0.08,vol:0.5,bp:560,q:1.4,drive:3,trem:[27,0.8]},
+    {wave:'sawtooth',f0:215,f1:395,drop:0.22,dur:0.35,att:0.16,vol:0.35,at:0.1,bp:800,q:1.6,drive:1.5,trem:[31,0.35]},
+    {wave:'triangle',f0:395,f1:410,drop:0.5,dur:0.6,att:0.14,vol:0.5,at:0.3,vib:[5,22]},{wave:'sawtooth',f0:395,f1:410,drop:0.5,dur:0.5,att:0.14,vol:0.2,at:0.3,bp:900,q:2,vib:[5,22],trem:[29,0.3]},
+    {wave:'triangle',f0:410,f1:235,drop:0.7,dur:0.55,att:0.18,vol:0.42,at:0.75,vib:[4,30]}]},
+  // The boar's charge: one hoofbeat per stride while he's really running (so a root stops the sound), then the hit.
+  // A · light quick hooves on dirt + a solid thump · B · heavier pounding hooves with grit + a thump and a grunt
+  hoof_a:{vol:0.294,rev:0.04,layers:[{wave:'sine',f0:330,f1:150,drop:0.05,dur:0.08,att:0.003,vol:0.5},{wave:'noise',bp:600,q:1,dur:0.035,att:0.002,vol:0.35}]},
+  hoof_b:{vol:0.208,rev:0.05,layers:[{wave:'sine',f0:340,f1:140,drop:0.07,dur:0.11,att:0.003,vol:0.6},{wave:'noise',bp:520,q:1,dur:0.05,att:0.002,vol:0.5},{wave:'noise',lp:800,dur:0.06,att:0.002,vol:0.5,drive:2},{wave:'noise',bp:1700,q:1.2,dur:0.05,att:0.01,vol:0.1,at:0.04}]},
+  ram_a:{vol:0.489,rev:0.06,layers:[{wave:'noise',bp:560,q:0.8,dur:0.09,vol:0.8,drive:2},{wave:'sine',f0:330,f1:130,drop:0.1,dur:0.14,vol:0.5},{wave:'impulse',fix:0.31,hit:0.004,modes:[[420,8,0.08,0.5],[900,10,0.05,0.3]]}]},
+  ram_b:{vol:0.366,rev:0.08,layers:[{wave:'noise',bp:480,q:0.7,dur:0.13,vol:0.9,drive:2.5},{wave:'sine',f0:290,f1:110,drop:0.12,dur:0.2,vol:0.55},{wave:'impulse',fix:0.31,hit:0.004,modes:[[380,8,0.1,0.5],[760,10,0.06,0.3]]},
+    {wave:'sawtooth',f0:190,f1:125,drop:0.16,dur:0.2,att:0.015,vol:0.45,at:0.05,bp:700,q:1.3,drive:3,trem:[20,0.6]}]},
+  // Gnawbone's squeal. A · one long rising-falling shriek from a huge rat · B · a ragged screech of three bursts over a growl
+  squeal_a:{vol:0.166,rev:0.14,layers:[
+    {wave:'triangle',f0:900,f1:1650,drop:0.16,dur:0.25,att:0.03,vol:0.5,vib:[24,70]},{wave:'triangle',f0:1650,f1:820,drop:0.5,dur:0.5,att:0.04,vol:0.5,at:0.14,vib:[19,90]},
+    {wave:'sawtooth',f0:1650,f1:820,drop:0.5,dur:0.45,att:0.04,vol:0.14,at:0.14,bp:1400,q:2,vib:[19,90]},{wave:'noise',bp:1800,q:2,dur:0.4,att:0.06,vol:0.12,at:0.1,trem:[30,0.7]}]},
+  squeal_b:{vol:0.283,rev:0.12,layers:[
+    {wave:'sawtooth',f0:105,f1:150,drop:0.4,dur:0.5,att:0.06,vol:0.5,bp:520,q:1.4,drive:3,trem:[26,0.8]},
+    {wave:'sawtooth',f0:700,f1:1250,drop:0.07,dur:0.13,att:0.01,vol:0.4,bp:1200,q:1.5,drive:1.5,vib:[30,90]},{wave:'sawtooth',f0:780,f1:1380,drop:0.07,dur:0.14,att:0.01,vol:0.42,at:0.17,bp:1300,q:1.5,drive:1.5,vib:[30,90]},
+    {wave:'sawtooth',f0:1400,f1:620,drop:0.36,dur:0.36,att:0.015,vol:0.45,at:0.35,bp:1200,q:1.4,drive:1.5,vib:[22,110]}]},
+  // His rats climbing out of the wall: A · claws scrabbling on stone (one scratch at a time, on the climb) · B · the same with little squeaks
+  claw:{vol:0.891,rev:0.1,layers:[{wave:'noise',bp:2300,bp1:1600,fdur:0.05,q:2.5,dur:0.045,att:0.004,vol:0.4,trem:[70,0.8]},{wave:'impulse',fix:0.31,hit:0.002,modes:[[1900,14,0.02,0.3]]}]},
+  claw_eek:{vol:0.822,rev:0.1,layers:[{wave:'noise',bp:2300,bp1:1600,fdur:0.05,q:2.5,dur:0.045,att:0.004,vol:0.4,trem:[70,0.8]},{wave:'impulse',fix:0.31,hit:0.002,modes:[[1900,14,0.02,0.3]]},
+    {wave:'triangle',f0:1900,f1:2500,drop:0.03,dur:0.05,att:0.004,vol:0.09,at:0.02,vib:[38,60]}]},
+  rat_land:{vol:0.473,rev:0.06,layers:[{wave:'noise',lp:900,dur:0.05,vol:0.4},{wave:'sine',f0:320,f1:170,drop:0.05,dur:0.06,vol:0.3},{wave:'impulse',fix:0.31,hit:0.002,at:0.05,modes:[[1900,14,0.02,0.25]]},{wave:'impulse',fix:0.31,hit:0.002,at:0.1,p:1.1,modes:[[1900,14,0.02,0.2]]}]},
 };

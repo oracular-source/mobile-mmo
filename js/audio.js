@@ -121,7 +121,7 @@ function sfxOther(name,x,y){if(typeof player==='undefined')return;sfx(name,{othe
 function sfxMob(m,what){const f=typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type];if(!f||typeof player==='undefined')return;
   const R=SOUNDS[what+'_'+f.fam];if(!R)return;
   // Dec 13 23:44: on the shared distance curve; a wide reach and gentle fall so a notice is still heard well off screen.
-  sfx(what+'_'+f.fam,{cat:'mob',pitch:f.p||1,vol:f.v||1,x:m.x,y:m.y,range:MOB_SFX_FAR*2,ref:3,roll:0.4})}
+  sfx(what+'_'+f.fam,{cat:'mob',pitch:f.p||1,vol:(f.v||1)*(what==='attack'?1:MOB_CRY),x:m.x,y:m.y,range:MOB_SFX_FAR*2,ref:3,roll:0.4})}
 // A monster's hit lands on you (v0.280): its own attack sound, with the shared thud underneath, quieter (owner, Nov 30).
 // Monsters with no attack sound yet just play the thud.
 function sfxHurt(m){const f=m&&typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type];

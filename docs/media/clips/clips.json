@@ -14736,7 +14736,7 @@
   "ask": [
    "Does the splash sit right with the rest now?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.533",
@@ -14824,5 +14824,110 @@
   "version": "v0.534",
   "date": "2026-12-14",
   "lane": "code"
+ },
+ {
+  "version": "v0.536",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: monster moves",
+  "file": "v0.536-snd-howl-solo.mp4",
+  "title": "Greyfang's howl, take A",
+  "note": "Take, not in the game. A clear, lonely howl.",
+  "ask": [
+   "Howl: A or B?"
+  ],
+  "answered": null
+ },
+ {
+  "version": "v0.536",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: monster moves",
+  "file": "v0.536-snd-howl-b.mp4",
+  "title": "Greyfang's howl, take B",
+  "note": "Take. A growl that breaks open into a lower, rougher howl.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "version": "v0.536",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: monster moves",
+  "file": "v0.536-snd-howl.mp4",
+  "title": "Greyfang's howl A with the wood",
+  "note": "Take A with the area sounds.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "version": "v0.536",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: monster moves",
+  "file": "v0.536-snd-boar-solo.mp4",
+  "title": "The boar's charge, take A",
+  "note": "Take. Light quick hooves, a thump as it hits you.",
+  "ask": [
+   "Charge: A or B?"
+  ],
+  "answered": null
+ },
+ {
+  "version": "v0.536",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: monster moves",
+  "file": "v0.536-snd-boar-b.mp4",
+  "title": "The boar's charge, take B",
+  "note": "Take. Heavier pounding hooves, a thump and a grunt.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "version": "v0.536",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: monster moves",
+  "file": "v0.536-snd-boar.mp4",
+  "title": "The boar's charge A with the wood",
+  "note": "Take A with the area sounds.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "version": "v0.536",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: monster moves",
+  "file": "v0.536-snd-gnaw-solo.mp4",
+  "title": "Gnawbone's squeal and his rats, take A",
+  "note": "Take. One long shriek; claws scrabbling as the rats climb out.",
+  "ask": [
+   "Squeal and rats: A or B?"
+  ],
+  "answered": null
+ },
+ {
+  "version": "v0.536",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: monster moves",
+  "file": "v0.536-snd-gnaw-b.mp4",
+  "title": "Gnawbone's squeal and his rats, take B",
+  "note": "Take. A ragged three-burst screech over a growl; the climbing rats squeak too.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "version": "v0.536",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: monster moves",
+  "file": "v0.536-snd-gnaw.mp4",
+  "title": "Gnawbone's squeal A with the tunnel",
+  "note": "Take A with the area sounds.",
+  "ask": null,
+  "answered": null
  }
 ]

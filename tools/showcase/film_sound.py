@@ -49,21 +49,38 @@ SC={
 # The Bellringer's Toll (in the game, Dec 14): the cracked bell as the ring starts. The game's own call, logged.
 'toll':('d2',135,(150,90),'''const m=G.mobs.find(o=>o.type==='bellringer');G.mobs.forEach(o=>{if(o!==m)o.dead=true});AMB_SOUNDS.boss_toll=SOUNDS.boss_toll;P.x=m.x+64;P.y=m.y+10;m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=99;m.tollCd=0.3;W.focus={x:m.x+34,y:m.y-8};
   sfxToll=()=>ambPlay(actx,anoise,arev,ambBus(),'boss_toll',actx.currentTime,SFX_BASE*0.8/0.7,-0.15,0,1);'''),
+# Boss and monster moves, round 2 (Dec 14 21:28): takes over the real move, played as a monster's sound (Monsters slider).
+'howl':('wolf',105,(130,84),'''const m=G.mobs.find(o=>o.type==='greyfang');G.mobs.forEach(o=>{if(o!==m)o.dead=true});Object.assign(AMB_SOUNDS,MOVE_TAKES);const c0=clearSpot(A);m.x=c0.x+20;m.y=c0.y;m.hx=m.x;m.hy=m.y;m.state='idle';P.x=m.x+62;P.y=m.y+8;m.dir=1;m.root=99;m.atk=99;W.focus={x:m.x+28,y:m.y-12};W.step=i=>{m.atk=99;m.root=99;m.x=c0.x+20;m.y=c0.y;m.dir=1;if(i<25){m.state='idle';m.threat={p:0,pet:0}}P.x=m.x+62;P.y=m.y+8;if(i===25){m.howled=false;m.state='idle';W.go=1}if(i===25)engage(m)};
+  const h=animHowl;animHowl=x=>{h(x);ambPlay(actx,anoise,arev,ambBus(),'howl_a',actx.currentTime,SFX_BASE*0.8/0.7,-0.15,0,1)};'''),
+'boar':('wolf',110,(124,84),'''const m=G.mobs.find(o=>o.type==='boar');G.mobs.forEach(o=>{if(o!==m)o.dead=true});Object.assign(AMB_SOUNDS,MOVE_TAKES);const c0=clearSpot(A),bx=[c0.x,c0.y];m.x=bx[0];m.y=bx[1];m.hx=m.x;m.hy=m.y;P.x=m.x+108;P.y=m.y;m.state='chase';m.threat={p:999,pet:0};m.atk=99;m.chargeCd=0.4;W.focus={x:m.x+66,y:m.y-10};let n=0,k=0,was=false;
+  const say=(q,p)=>ambPlay(actx,anoise,arev,ambBus(),q,actx.currentTime,SFX_BASE*0.8/0.7*(0.5+0.5*Math.max(0,1-dist(m,P)/110)),Math.max(-0.5,(m.x-P.x)/200),0,p);
+  W.step=i=>{if(!m.wind&&!m.rush)m.spdHold=1;if(m.rush){if(n%3===0){say('hoof_a',[1,1.12,0.94,1.06][k%4]);k++}n++}else if(was&&dist(m,P)<40){say('ram_a',1);m.chargeCd=99;m.root=99}was=m.rush};'''),
+'gnaw':('tunnel',150,(140,110),'''const A2=curArea();let m=G.mobs.find(o=>o.type==='gnaw');if(!m){const sp={type:'gnaw',x:37*T,y:30*T,timer:0,mob:null,group:null,lv:[6,6],noRespawn:true};m=spawn(sp)}G.mobs.forEach(o=>{if(o!==m)o.dead=true});Object.assign(AMB_SOUNDS,MOVE_TAKES);
+  const hs=A2.holes.map(h=>[h,Math.hypot(h.x-m.x,h.y-m.y)]).sort((a,b)=>a[1]-b[1]);m.dead=false;P.x=m.x+46;P.y=m.y+14;m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=99;W.focus={x:(m.x*2+hs[0][0].x+hs[1][0].x)/4+8,y:(m.y*2+hs[0][0].y+hs[1][0].y)/4-6};
+  const say=(q,p,k,x)=>ambPlay(actx,anoise,arev,ambBus(),q,actx.currentTime,SFX_BASE*0.8/0.7*k,Math.max(-0.6,Math.min(0.6,(x-P.x)/160)),0,p);let rs=[],t0=0;
+  W.step=i=>{m.root=99;m.atk=99;if(i===25){m.hp=m.maxhp*0.6;say('squeal_a',1,1,m.x);t0=i;setTimeout(()=>0,0)}
+   rs=G.mobs.filter(o=>o!==m&&!o.dead);if(i>90)rs.forEach(r=>{r.root=99;r.atk=99});
+   rs.forEach((r,j)=>{const e=i-t0-1;if(e>=0&&e<27&&(e+j*2)%5===0)say('claw',0.9+((e*7+j*3)%5)*0.06,0.8,r.x);if(e===40+j*2)say('rat_land',1+j*0.06,0.9,r.x)})};'''),
 'orb':('town',75,(64,52),'''const e=A.folk.find(e=>e.folk==='wizard');AMB_FOLK.wizard[0].p=1;P.x=e.x+26;P.y=e.y+6;W.focus={x:e.x,y:e.y-14};'''),
 }
 # Owner (Dec 14 14:52): with every sound in the area mixed in he couldn't tell which one to judge. So each clip is also
 # rendered with ONLY its own sound(s) ("solo"), and the takes swap one sound for another on the same pictures.
 KEEP={'dendrip':['amb_rt_drip'],'dirt':['amb_rt_trickle','amb_rt_clod'],'flood':['amb_d1_drip'],'sparks':['spark_pop'],'deer':['crit_hoof','crit_brush','amb_ww_twig'],
-  'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle'],'eye':['chant_a'],'marsh':['crit_bubble'],'marshwalk':['crit_bubble'],'creek':['brook_d'],'fish':['fish_out','amb_ch_plop'],'toll':['boss_toll']}  # takes swap chant_a for the round's takes
+  'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle'],'eye':['chant_a'],'marsh':['crit_bubble'],'marshwalk':['crit_bubble'],'creek':['brook_d'],'fish':['fish_out','amb_ch_plop'],'toll':['boss_toll'],'howl':['howl_a'],'boar':['hoof_a','ram_a'],'gnaw':['squeal_a','claw','rat_land']}  # takes swap chant_a for the round's takes
 TAKES={'flood':{'a':{'amb_d1_drip':'d1drip_a'},'b':{'amb_d1_drip':'d1drip_b'},'c':{'amb_d1_drip':'d1drip_c'}},
   'splash':{'a':{'splash_in':'splash_a'},'b':{'splash_in':'splash_b'},'c':{'splash_in':'splash_c'}},
+  'howl':{'b':{'howl_a':'howl_b'}},'boar':{'b':{'hoof_a':'hoof_b','ram_a':'ram_b'}},'gnaw':{'b':{'squeal_a':'squeal_b','claw':'claw_eek'}},
   'eye':{'lead':{'chant_a':'chant_ac1l'}}}
+# the most open ground near the middle of the area: fewest blocked spots and tall things around a strip x-60..x+170
+CLEAR='''const clearSpot=(A)=>{let b=null;for(let ty=6;ty<A.h-8;ty++)for(let tx=6;tx<A.w-12;tx++){const x=tx*T,y=ty*T;if(blocked(x,y))continue;let n=0;for(let k=-56;k<=150;k+=8)for(let q=-36;q<=72;q+=8)if(blocked(x+k,y+q))n+=q>-14&&q<14&&k>-10&&k<116?20:1;
+  for(const o of A.objs||[])if(o.x*T<x+150&&(o.x+(o.w||1))*T>x-56&&o.y*T<y+60&&(o.y+(o.h||1))*T>y-50)n+=3;if(!b||n<b.n)b={n,x,y}}return b};'''
 async def film(pg,scene):
+  await pg.set_viewport_size({'width':640 if scene in('howl','boar','gnaw') else 390,'height':844})
   zone,n,box,setup=SC[scene]
   await pg.evaluate("z=>{__game.enterZone(z)}",zone);await pg.wait_for_timeout(1200)
   js='''async()=>{const G=__game,P=G.player,A=curArea(),W={};areaCritters(A);simState.busy=true;sfxOn=()=>true;audioWake();
     for(const k in AMB_CRITTER)AMB_CRITTER[k].max=99; // the live caps count real seconds; filming steps faster than that
-    '''+setup+'''
+    '''+CLEAR+setup+'''
     const LOG=[];let FR=0;const real=ambPlay;const T0=actx.currentTime+1;Object.defineProperty(actx,'currentTime',{configurable:true,get:()=>T0+FR/30}); // scenery sounds keep game time, not real time
     ambPlay=function(ctx,nb,rv,out,name,t,vol,pan,far,pitch){if(ctx===actx){LOG.push({f:FR,d:Math.max(0,t-ctx.currentTime),name,vol,pan,far,pitch});return 0.5}return real.apply(this,arguments)};
     const cv=document.querySelector('canvas'),[bw,bh]=['''+str(box[0])+''','''+str(box[1])+'''],tmp=document.createElement('canvas'),out=[],dt=1/30;
@@ -103,6 +120,7 @@ async def main(scenes):
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.goto('file://'+ROOT+'/index.html?debug&film&level=20')
     await pg.wait_for_timeout(1500)
+    await pg.add_script_tag(path=ROOT+'/js/data/move_takes.js') # takes not in the game yet
     try: await pg.click('text=Play',timeout=2000)
     except Exception: pass
     await pg.wait_for_timeout(1500)

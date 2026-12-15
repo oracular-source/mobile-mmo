@@ -88,26 +88,27 @@ const SOUNDS={
     {wave:'noise',bp:700,q:2,dur:0.3,att:0.02,vol:0.12,at:0.05},
     {wave:'noise',bp:450,q:1.2,dur:0.06,vol:0.35,at:0.36}]},
   // Skeleton noticing you: a quick dry bone rattle and a jaw clack.
-  notice_skel:{vol:1.023,rev:0.05,max:2,gap:0.3,jit:0.04,layers:[
-    {wave:'impulse',hit:0.002,modes:[[1500,16,0.03,0.4],[2400,18,0.025,0.3]]},
-    {wave:'impulse',hit:0.002,at:0.035,p:1.12,modes:[[1500,16,0.03,0.35],[2400,18,0.025,0.25]]},
-    {wave:'impulse',hit:0.002,at:0.06,p:0.92,modes:[[1500,16,0.03,0.4],[2400,18,0.025,0.3]]},
-    {wave:'impulse',hit:0.002,at:0.1,p:1.2,modes:[[1500,16,0.03,0.3],[2400,18,0.025,0.25]]},
-    {wave:'impulse',hit:0.002,at:0.125,p:1.02,modes:[[1500,16,0.03,0.35],[2400,18,0.025,0.25]]},
-    {wave:'impulse',hit:0.002,at:0.165,p:0.95,modes:[[1500,16,0.03,0.3],[2400,18,0.025,0.2]]},
+  // (Dec 14: its clicks read the fixed noise now, like the other clicks; they swung ~6 dB from play to play)
+  notice_skel:{vol:1.3,rev:0.05,max:2,gap:0.3,jit:0.04,layers:[
+    {wave:'impulse',fix:0.31,hit:0.002,modes:[[1500,16,0.03,0.4],[2400,18,0.025,0.3]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.035,p:1.12,modes:[[1500,16,0.03,0.35],[2400,18,0.025,0.25]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.06,p:0.92,modes:[[1500,16,0.03,0.4],[2400,18,0.025,0.3]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.1,p:1.2,modes:[[1500,16,0.03,0.3],[2400,18,0.025,0.25]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.125,p:1.02,modes:[[1500,16,0.03,0.35],[2400,18,0.025,0.25]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.165,p:0.95,modes:[[1500,16,0.03,0.3],[2400,18,0.025,0.2]]},
     {wave:'noise',bp:2000,q:1.5,dur:0.2,att:0.01,vol:0.08,trem:[30,1]},
-    {wave:'impulse',hit:0.003,at:0.26,modes:[[850,14,0.05,0.6],[1700,16,0.035,0.4]]},
-    {wave:'impulse',hit:0.003,at:0.31,p:1.1,modes:[[850,14,0.05,0.5],[1700,16,0.035,0.35]]}]},
+    {wave:'impulse',fix:0.31,hit:0.003,at:0.26,modes:[[850,14,0.05,0.6],[1700,16,0.035,0.4]]},
+    {wave:'impulse',fix:0.31,hit:0.003,at:0.31,p:1.1,modes:[[850,14,0.05,0.5],[1700,16,0.035,0.35]]}]},
   // Skeleton dying: the bones clatter down, spreading out and slowing, ending lower as they land.
-  die_skel:{vol:0.789,rev:0.06,max:2,gap:0.1,jit:0.04,layers:[
-    {wave:'impulse',hit:0.002,modes:[[1300,15,0.04,0.45],[2200,17,0.03,0.3]]},
-    {wave:'impulse',hit:0.002,at:0.05,p:1.15,modes:[[1300,15,0.04,0.4],[2200,17,0.03,0.3]]},
-    {wave:'impulse',hit:0.002,at:0.09,p:0.9,modes:[[1300,15,0.04,0.45],[2200,17,0.03,0.3]]},
-    {wave:'impulse',hit:0.002,at:0.15,p:1.05,modes:[[1300,15,0.04,0.4],[2200,17,0.03,0.25]]},
-    {wave:'impulse',hit:0.003,at:0.22,p:0.8,modes:[[1300,14,0.05,0.45],[2200,16,0.04,0.3]]},
-    {wave:'impulse',hit:0.003,at:0.31,p:0.85,modes:[[1300,14,0.05,0.35],[2200,16,0.04,0.25]]},
-    {wave:'impulse',hit:0.004,at:0.42,p:0.65,modes:[[1300,12,0.07,0.5],[2200,14,0.05,0.3]]},
-    {wave:'impulse',hit:0.005,at:0.47,modes:[[600,10,0.07,0.55],[1100,12,0.05,0.35]]},
+  die_skel:{vol:1.1,rev:0.06,max:2,gap:0.1,jit:0.04,layers:[
+    {wave:'impulse',fix:0.31,hit:0.002,modes:[[1300,15,0.04,0.45],[2200,17,0.03,0.3]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.05,p:1.15,modes:[[1300,15,0.04,0.4],[2200,17,0.03,0.3]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.09,p:0.9,modes:[[1300,15,0.04,0.45],[2200,17,0.03,0.3]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.15,p:1.05,modes:[[1300,15,0.04,0.4],[2200,17,0.03,0.25]]},
+    {wave:'impulse',fix:0.31,hit:0.003,at:0.22,p:0.8,modes:[[1300,14,0.05,0.45],[2200,16,0.04,0.3]]},
+    {wave:'impulse',fix:0.31,hit:0.003,at:0.31,p:0.85,modes:[[1300,14,0.05,0.35],[2200,16,0.04,0.25]]},
+    {wave:'impulse',fix:0.31,hit:0.004,at:0.42,p:0.65,modes:[[1300,12,0.07,0.5],[2200,14,0.05,0.3]]},
+    {wave:'impulse',fix:0.31,hit:0.005,at:0.47,modes:[[600,10,0.07,0.55],[1100,12,0.05,0.35]]},
     {wave:'noise',bp:600,q:1.2,dur:0.06,vol:0.3,at:0.47}]}
   ,
   // ---- Monsters, round 2 (v0.280, owner Nov 30: notice, attack and death are three different sounds per family; the
@@ -151,14 +152,15 @@ const SOUNDS={
   die_boar:{vol:0.367,rev:0.05,max:2,gap:0.1,jit:0.05,layers:[
     {wave:'sawtooth',f0:1250,f1:520,drop:0.35,dur:0.36,att:0.01,vol:0.3,bp:1000,q:1.5,drive:2.5,vib:[14,60]},
     {wave:'sawtooth',f0:140,f1:95,drop:0.2,dur:0.22,att:0.02,vol:0.45,at:0.36,bp:600,q:1.3,drive:3,trem:[16,0.7]}]},
+  // Levels (owner, Dec 14 21:28: "the zombies are pretty loud"): -2.5 dB, and one groan at a time; a pack waking stacked them.
   // Shambling corpse: a low throaty groan; a wet slap; a long groan sinking away and a slump.
-  notice_dead:{vol:0.881,rev:0.06,max:2,gap:0.5,jit:0.05,layers:[
+  notice_dead:{vol:0.66,rev:0.06,max:1,gap:0.9,jit:0.05,layers:[
     {wave:'sawtooth',f0:105,f1:125,drop:0.5,dur:0.55,att:0.12,vol:0.5,bp:480,q:2,drive:2,vib:[5,40],trem:[7,0.4]},
     {wave:'noise',bp:700,q:3,dur:0.5,att:0.12,vol:0.18,trem:[7,0.5]}]},
   attack_dead:{vol:0.977,rev:0.04,max:2,gap:0.08,jit:0.06,layers:[
     {wave:'noise',bp:800,q:1,dur:0.06,att:0.003,vol:0.5},{wave:'noise',lp:400,dur:0.08,vol:0.4,drive:2},
     {wave:'sawtooth',f0:115,f1:95,drop:0.12,dur:0.13,att:0.02,vol:0.3,bp:500,q:2}]},
-  die_dead:{vol:0.582,rev:0.06,max:2,gap:0.1,jit:0.05,layers:[
+  die_dead:{vol:0.44,rev:0.06,max:1,gap:0.3,jit:0.05,layers:[
     {wave:'sawtooth',f0:120,f1:70,drop:0.7,dur:0.75,att:0.05,vol:0.5,bp:450,q:2,drive:2,vib:[4,50],trem:[6,0.5]},
     {wave:'noise',bp:500,q:1.2,dur:0.08,vol:0.35,at:0.7}]},
   // The Weeping Bride: a ghostly wail rising; a sharp shriek; the wail falling away.
@@ -374,6 +376,9 @@ const MOB_SFX={rat:{fam:'rat'},trat:{fam:'rat',p:0.95},crat:{fam:'rat',p:0.93},b
   malrec:{fam:'cult',p:0.74,v:1.3},wisp:{fam:'wisp'},gwisp:{fam:'wisp',p:0.8,v:1.2},cwisp:{fam:'wisp',p:1.2,v:0.8}};
 // Under a monster's own attack sound the shared "hurt" thud plays at this level (owner, Nov 30: keep both)
 const HURT_UNDER=0.55;
+// Sound check (owner, Dec 14 21:28): every monster's notice and death cry at one level (notice ~-36.5 LUFS, death ~-38.5), about
+// level with your spells and ~6 dB under your weapon hits; spells had come down twice and left the cries on top.
+const MOB_CRY=0.8;
 const MOB_SFX_FAR=12*16; // noticing is heard at any distance, down to half volume this far away (12 tiles)
 const SFX_LIMIT=14; // at most this many sounds at once; extras are dropped, never queued
 // Loot (v0.286; v0.305 rarity only): blue-or-better gear plays only its rarity sound (js/audio.js sfxLoot).
@@ -425,8 +430,8 @@ const KIND_SFX={
 // SPELL_LEVEL (owner, Dec 14 19:25: "the spell noises were a bit loud... even out just a bit"): one knob for your own
 // spells' releases and motions. The Dec 13 level pass had left them only ~2 dB under a weapon hit; now ~7 dB under
 // (attack spells ~-37.5 LUFS, helpful ~-39, hits ~-30.6); 0.68 -> 0.55 at 19:53 ("just a tad bit softer"). A spell that still stuck out has its own trim, v, in SPELL_SFX.
-const SPELL_LEVEL=0.55;
-const SPELL_HUM={hum:0.14,flat:true,tail:0.3,swell:1.6,swellT:0.15,fade:0.012};
+const SPELL_LEVEL=0.48; // 0.55 -> 0.48 at 21:28 ("a teeny bit lower")
+const SPELL_HUM={hum:0.12,flat:true,tail:0.3,swell:1.6,swellT:0.15,fade:0.012};
 // Spell wind-ups (Z1 step 2, js/audio.js sfxWind): a school's hum while the cast bar fills. With SPELL_HUM.flat (Dec 6) only
 // f0 (the start pitch) is used and the hum stays steady; f1 and the swell from `from` were v0.312's rising hum.
 const WIND_SFX={
