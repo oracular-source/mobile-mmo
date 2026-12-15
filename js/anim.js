@@ -394,7 +394,7 @@ function animPlayer(a,t){if(logMute||!a)return;
   if(!k)return;
   // face: which side the target was on when this move started. The picture keeps facing it even if you're already running
   // the other way (owner, Dec 14: "I'll swing while I'm looking away"); the 8-direction swing picks its own view (p8Pose).
-  const face=a.tgt&&t&&!t.dead&&t.x!==player.x?(t.x>player.x?1:-1):0;
+  const face=a.tgt&&t&&!t.dead&&Math.abs(t.x-player.x)>(k==='cast'?CAST_SLACK:0)?(t.x>player.x?1:-1):0;
   if(k==='cast'&&!a.melee&&castPose(a,P)){if(player.pose)player.pose.face=face;return} // cast hold: raise, hold, release by spell type (looks only)
   player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:poseT(CLS,k)};
   player.pose.face=face;
@@ -449,6 +449,7 @@ const CX_HOLD={high:[1,2],aim:[3,4],wave:[7,6],up:2,sumUp:8,sumRaise:9}; // wave
 // Offensive = cast at an enemy, a bolt, or anything that hurts or holds monsters with no target (area spells, a pet
 // blowing up, a venom totem); everything else (heals, buffs, summons, a decoy, blink, gate) goes high.
 const CAST_OFF_KINDS={nuke:1,dot:1,root:1,snare:1,slow:1,stun:1,cleave:1,lifetap:1,detonate:1,fear:1,mez:1,charm:1,taunt:1,ground:1,trap:1,mark:1};
+const CAST_SLACK=3; // pixels left or right of you before a cast turns you toward a moving enemy (js/update.js)
 function castAimed(a){return !!(a&&(a.tgt||isSpellBolt(a)||CAST_OFF_KINDS[a.kind]||(a.dmg&&!a.heal)))}
 // v0.248 (owner, Nov 29): a summon is cast on yourself but is not a buff, so it must not look like one. Summons (a pet:
 // Raise Bones, Raise Minion, the Magician's elementals, Animate Blade; and the Enchanter's Phantasm decoy) go raised high

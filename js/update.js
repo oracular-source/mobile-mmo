@@ -38,6 +38,9 @@ function update(dt){
         player.stuckT=md<pSpeed()*dt*0.2?(player.stuckT||0)+dt:0;if(player.stuckT>0.5){player.tx=null;player.tapGoal=null}}}
     if(player.cast&&(steering||player.tx!==null)){player.cast=null;log('Your spell is interrupted. Stand still to cast.','#ffb37a')}
     if(player.cast){player.cast.time+=dt;const a=player.cast.a,t=player.cast.t;
+      // Keep aiming at an enemy that moves while you cast (CF1, owner Dec 14). A few pixels of slack so you never flicker
+      // when it stands straight above or below you. Teammates see it too: your facing is in every position update.
+      if(a.tgt&&castAimed(a)&&t&&t.def&&!t.dead&&Math.abs(t.x-player.x)>CAST_SLACK)player.dir=t.x>player.x?1:-1;
       if(player.cast.time>=a.cast){player.cast=null;
         if(a.tgt&&(!t||t.dead)){log('Your target is gone.','#9aa')}
         else if(a.tgt&&dist(player,t)>a.range*1.2){log('Your target moved out of range.','#ff8a80')}
