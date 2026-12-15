@@ -525,7 +525,8 @@ const AMBIENCE={
     // Owner (Dec 14 17:02): the old brook read as bubbling, so it went. S16 (Dec 14 18:51): the creek rolls again with
     // take D (brook_d: low water rings only, whisper reach, so you hear it only right at the bank); the two still ponds
     // (the Marsh, the north-east pond) are left out. Bubbles belong to the Marsh pond, as marsh gas you can see pop.
-    {s:'brook_d',at:'tile:~',skip:[[3,3,12,7],[36,13,44,17]],range:3,every:[0.35,0.8],vol:[0.6,1],pitch:[0.85,1.15]},
+    // Owner (Dec 14 19:03): same sound, rolling a little faster: two plays every ~0.5 s, ~0.25 s apart (was one every 0.35-0.8 s).
+    {s:'brook_d',at:'tile:~',skip:[[3,3,12,7],[36,13,44,17]],range:3,every:[0.45,0.6],burst:[2,2],burstGap:[0.2,0.3],vol:[0.6,1],pitch:[0.85,1.15]},
     MOTHS]}, // woodpecker cut (owner, Dec 14)
   // Wolfwood: owls, twigs, a woodpecker and a raven in the trees you can see; the campfire crackles; the wolf howl is
   // the one sound from off screen.
