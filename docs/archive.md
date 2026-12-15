@@ -1752,3 +1752,16 @@ HR1. **Horse love pass (eventually):** janky bowed legs, a stray lump on the bod
 - **v0.545** **Frames a size up** (Code chat, owner picked B): bigger text, portraits on the face; bars over monsters only for attacks from a distance, the boar's charge included.
 - **v0.551** **The King's and the Bride's moves have sounds** (Sound chat, S17, owner's picks): Bone Throw, head rip, bats, her scream with the ground breaking open; no crown sound on his death.
 - **v0.548** **Portraits cropped by the owner** (Code chat): 35 of 44 set by hand; yours shows armour, no weapon.
+- v0.565 Code: new spell buttons, Menu, Settings and bags, no corner pins (UI1, UI2, owner)
+- v0.567 Art 1: the Bard's rapier hangs bare at his hip while he plays (no scabbard); one quick motion to put it away and draw it (owner)
+- v0.569 Code: buttons start on Small, one Button size setting for all of them (owner)
+- v0.570 Art 2: crossroads ↔ Wolfwood 1 for 1, everyone talks in the panel, deer and rabbits hide and come back, the wizard's feet (ED1, TU1a, CR1); 4 helpers
+- v0.571 Sound: menders' heal, Ember Brand, Fire Ring, the Prior and the Bellringer vanishing, and voices for all townsfolk (S17, VB1, owner's picks)
+- v0.572 Code: gear and bags in one full window like EverQuest; sword rows highlighted, no gold square (owner)
+- **v0.552** **Paladin, Shadow Knight and Cleric in 8 directions** (Art 1, P8, owner OK'd): walk, stand and main attack, right-handed, for you and teammates.
+- **v0.553** **The quest orb** (Code chat, owner picked 1): the wizard's orb starts the quest line and opens on a tap; no orb button; effects on one row.
+- **v0.555** **The Skeleton King has a voice** (Sound chat, owner): a growl and rattling bones when he spots you, a heavy iron chop when he hits; takes for the Prior, Malrec and the cult's bolts on the Sound showcase.
+- **v0.559** **Talk panel, the wizard's walk, crows, Wolfwood's entrance** (Art 2, TU1a, CR1, ED1 pilots; 4 helpers): see the cards.
+- **v0.560** **Malrec's wisps are back; the Prior, Malrec and the cult have their sounds** (Sound chat, owner): candle wisps drift over and heal him unless killed (broken since Nov 30); drowned voices, whispered prayer, hot ash spit, torn whisper.
+- **v0.562** **Rogue, Monk, Ranger and Bard in 8 directions** (Art 1, P8, owner OK'd; 4 helpers): walk, stand and main attack; arrows fly from the bow toward the enemy.
+- **v0.570** **1 for 1 border at Wolfwood, the panel for everyone, deer and rabbits, the wizard's feet** (Art 2, ED1, TU1a, CR1; 4 helpers): see the cards.

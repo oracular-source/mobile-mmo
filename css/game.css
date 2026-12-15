@@ -475,3 +475,9 @@ body.pcz #talk{zoom:var(--uiz)}
 @media (max-height:520px) and (min-width:560px){.modal.talking{flex-direction:row}.modal #talk{align-self:flex-start;width:auto!important;flex:0 1 226px}.modal.talking>.card{flex:0 0 auto;width:380px}}
 @media (max-height:520px) and (min-width:780px){.modal #talk{position:absolute;left:auto!important;right:calc(50% + 196px);top:calc(var(--hudH,64px) + 8px + env(safe-area-inset-top))!important;width:min(250px,calc(50% - 204px))!important}}
 .modal #talk.pin{position:absolute;left:var(--pl)!important;right:auto;top:var(--pt)!important;bottom:var(--pb);width:var(--pw)!important;max-width:none}
+/* The wizard's tutorial (TU1): the thing he wants you to tap pulses until you tap it. .call: the Seeing Stone at level 10, bigger than usual. */
+@keyframes tutglow{0%,100%{box-shadow:0 0 0 2px rgba(127,224,216,.55),0 0 5px rgba(127,224,216,.4)}50%{box-shadow:0 0 0 3px #7fe0d8,0 0 16px 5px rgba(127,224,216,.85)}}
+.tutglow{animation:tutglow 1s ease-in-out infinite!important;position:relative;z-index:2}
+#pframe.tutglow,#charUI .dslot.tutglow,#charUI .bc8.tutglow{overflow:visible}
+@keyframes tencall{0%,100%{transform:scale(1.15);box-shadow:0 0 3px rgba(127,224,216,.6)}50%{transform:scale(1.7);box-shadow:0 0 16px 7px #7fe0d8;filter:brightness(1.5)}}
+#qline.call i{animation:tencall 1s ease-in-out infinite}

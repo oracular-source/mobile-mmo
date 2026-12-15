@@ -1,95 +1,154 @@
 // The wizard's tutorial (TU1): what happens when a brand-new character arrives. He meets you at the crossroads campfire, gives
-// you the Seeing Stone and walks you into town in real time. Lines and route: js/data/tutorial.js; the talk panel: js/talk.js.
+// you the Seeing Stone, walks you into town in real time and right up to everyone who lives there. At the gem cutter you put on
+// a ring and enchant it twice, by doing it. The first quest comes last. Lines and routes: js/data/tutorial.js; the talk panel: js/talk.js.
 //
-// tut.s is the step: '' (not in it), 'hi' (first lines), 'ask' (I know / Show me, second character on), 'skip', 'stone', 'walk',
-// 'gems', 'done'. Saved per character (ashfen-tut...), so closing the game picks up at the same step. A step's talk that gets cut
-// off (you walk away, or die) starts again at the line you were on when you come back to him.
+// tut.s is the step: '' (not in it), 'hi' (first lines), 'ask' (I know / Show me, second character on), 'skip', 'stone',
+// 'walk' (he leads the way to stop tut.n), 'stop' (everyone talks there), 'done'. Saved per character (ashfen-tut...), so
+// closing the game picks up at the same step. A talk that gets cut off (you walk away, or die) starts again at the line you
+// were on when you come back to him.
 // Looks only and yours alone: nothing is sent to other players, and no dice are rolled.
 //
-// THE PILOT (Dec 15): new characters don't get it yet (TUT_LIVE). Open the game with ?tut for a first character's opening or
-// ?tut=2 for a second character's (the skip question). Test runs save nothing about the tutorial and give a stone or ring only if you have none.
+// New characters don't get it yet (TUT_LIVE, waiting on the owner). Test links: ?tut plays it as a first character, ?tut=2 as a
+// second one (the skip question). They start a fresh character that is never saved (TUT_TEST in js/save.js).
 'use strict';
-const TUT_LIVE=false,tutTest=(/[?&]tut(?:=(\d))?/.exec(location.search)||null);
-const tut={s:'',i:0,t:0,line:0,farT:0,nagT:0,held:false};
+const TUT_LIVE=false;
+const tut={s:'',n:0,i:0,t:0,line:0,farT:0,nagT:0,held:false,led:'',passed:false,glow:null};
 const tutOn=()=>tut.s!==''&&tut.s!=='done';
-const tutSave=()=>{if(!tutTest)store.set(KEY('tut'),{s:tut.s})};
-function tutGo(s){tut.s=s;tut.i=0;tut.t=0;tut.line=0;tut.farT=0;tutSave()}
+const tutSave=()=>store.set(KEY('tut'),{s:tut.s,n:tut.n,i:tut.i});
+function tutGo(s,n){tut.s=s;if(n!==undefined)tut.n=n;tut.i=0;tut.farT=0;tut.led='';tut.passed=false;tutSave()}
+const tutStop=()=>TUT.tour[tut.n];
 // A second character: someone else on this phone has been through it (or is from before there was a tutorial).
-const tutSkippable=()=>tutTest?tutTest[1]==='2':Object.keys(CLASSES).some(k=>{if(k===CLS||!progOf(k))return false;const v=store.get(k==='druid'?'ashfen-tut':'ashfen-tut-'+k,null);return !v||v.s==='done'});
+const tutSkippable=()=>TUT_TEST?TUT_TEST[1]==='2':Object.keys(CLASSES).some(k=>{if(k===CLS||!progOf(k))return false;const v=store.get(k==='druid'?'ashfen-tut':'ashfen-tut-'+k,null);return !v||v.s==='done'});
 // Called as the game starts, before you're placed. True = the tutorial places you itself.
 function tutStart(){if(simState.busy)return false;
-  if(!tutTest){const v=store.get(KEY('tut'),null);
-    if(v){tut.s=v.s;return ['hi','ask','skip','stone'].includes(v.s)&&(tutArrive(),true)} // mid-walk: carry on from where you are
-    if(!TUT_LIVE||progOf(CLS)||store.get(SPOTKEY,null))return false}
-  tutGo('hi');tutArrive();return true}
+  const v=store.get(KEY('tut'),null);
+  if(v){tut.s=v.s;tut.n=Math.max(0,Math.min(TUT.tour.length-1,v.n|0));tut.i=v.s==='stop'?v.i|0:0;return ['hi','ask','skip','stone'].includes(v.s)&&(tutArrive(),true)} // past that: carry on from where you are
+  if(!TUT_LIVE&&!TUT_TEST||progOf(CLS)||store.get(SPOTKEY,null))return false;
+  if(TUT_TEST)log('Test run: a fresh character. Nothing you do here is saved.','#ffd27a','main');
+  tutGo('hi',0);tutArrive();return true}
 function tutArrive(){enterZone('cross');player.x=TUT.you[0]*T;player.y=TUT.you[1]*T;player.dir=1;player.atExit=player.exitGuard=null;
   tut.i=0;tutWiz(TUT.him)}
 
 /* ---------- The wizard himself ---------- */
 // At the crossroads he's a visitor (added here, gone once he's through the gate); in town he's the one who lives there.
-const tutFind=()=>{const A=curArea();return A&&A.folk&&A.folk.find(n=>n.folk==='wizard')||null};
+const tutSee=k=>{const A=curArea();return A&&A.folk&&A.folk.find(n=>n.folk===k)||null},tutFind=()=>tutSee('wizard');
 function tutWiz(at){const A=curArea();let n=tutFind();if(!n){n={folk:'wizard',name:TOWNSFOLK.wizard.name,ph:0,visit:1};(A.folk=A.folk||[]).push(n)}
   n.walk=null;n.x=at[0]*T;n.y=at[1]*T;return n}
 function tutLeave(A){if(A&&A.folk)A.folk=A.folk.filter(n=>n.folk!=='wizard')}
-const tutRoute=()=>zoneId==='cross'?TUT.cross:zoneId==='town'?TUT.town:null;
+const tutEndOf=n=>{const w=TUT.tour[n].way;return w[w.length-1]}; // where he stands at stop n
 
 /* ---------- Talking ---------- */
 function tutTalk(n,lines,then,opts){const from=Math.min(tut.i,lines.length-1),s=tut.s;
   talkOpen(n,lines.slice(from),Object.assign({onDone:(ok,b)=>{if(tut.s!==s)return;if(ok){tut.i=0;then(b)}}},opts));
-  tut.base=from}
+  if(talk)talk.tut=from} // ours: which of the step's lines it started at
+const tutLine=()=>tut.s==='stop'&&talk&&talk.tut!==undefined?tutStop().lines[talk.tut+talk.i]||null:null; // the tour line on screen
+function tutSay(n){ // open (or pick up again) the talk this step is on
+  if(tut.s==='hi')tutTalk(n,TUT.hi,()=>{tutGo(tutSkippable()?'ask':'stone');tutSay(n)});
+  else if(tut.s==='ask')tutTalk(n,[TUT.ask],b=>{tutGo(b===0?'skip':'stone');tutSay(n)},{buttons:TUT.askBtn});
+  else if(tut.s==='skip')tutTalk(n,TUT.skip,()=>{tutGifts();wiz.gift=wiz.gemTip=1;saveWiz();folkWalk(n,TUT.cross.slice(1).concat(TUT.alone),0,()=>tutLeave(AREAS.crossroads));tutEnd()});
+  else if(tut.s==='stone'){tutGifts();tutTalk(n,TUT.stone,()=>{tut.t=0;tut.line=0;tut.through=0;tutGo('walk',0)})}
+  else if(tut.s==='stop')tutTalk(n,tutStop().lines.map(l=>({who:l.who&&tutSee(l.who)||n,text:l.open&&charSel&&charSel.slot==='ring'?l.open:l.text,wait:!!l.do,act:l.act})),()=>{
+    if(tut.n<TUT.tour.length-1)tutGo('walk',tut.n+1);
+    else{wiz.gift=1;saveWiz();folkWalk(n,TUT.home);tutEnd()}})}
+function tutEnd(){tutGo('done');tutGlow(null);tutMark(null);questMark();
+  if(TUT_TEST)log('That was the tutorial. To play your own characters, open the game without ?tut.','#ffd27a','main')}
+
+/* ---------- What he gives you ---------- */
 function tutStone(){if(!wiz.orb){wiz.orb=1;wiz.seen=1;saveWiz()}
   sfx('loot_orb');burst(player.x,player.y-12,RAR.orb,14,true);banner('Seeing Stone','The wizard can reach you now',RAR.orb);
   log('The wizard gives you a Seeing Stone. It sits at the start of your quest line, under your health.',RAR.orb,'main')}
 const tutRing=()=>'tring_'+(TUT.ring.int.includes(CLS)?'int':'str');
-function tutGiveRing(e){const id=tutRing();if(Object.values(inv.equip).includes(id)||inv.bags.some(b=>b&&b.id===id))return;
-  if(!inv.equip.ring){inv.equip.ring=id;inv.ench.ring=e;delete inv.lv.ring;log('You put on the '+enchName(ITEMS[id],e)+'.',RAR.common,'main')}
-  else{giveItem(id,1,0,0,true);const b=inv.bags.find(b=>b&&b.id===id);if(b&&e)b.e=e}
-  saveInv()}
-function tutGifts(){if(tut.held)return;tut.held=true;tutStone();if(tut.s==='skip')tutGiveRing(2)} // once, as he says it
-function tutSay(n){ // open (or pick up again) the talk this step is on
-  if(tut.s==='hi')tutTalk(n,TUT.hi,()=>{tutGo(tutSkippable()?'ask':'stone');tutSay(n)});
-  else if(tut.s==='ask')tutTalk(n,[TUT.ask],b=>{tutGo(b===0?'skip':'stone');tutSay(n)},{buttons:TUT.askBtn});
-  else if(tut.s==='skip')tutTalk(n,TUT.skip,()=>{tutGifts();if(!tutTest){wiz.gift=1;saveWiz()}folkWalk(n,TUT.cross.slice(1).concat(TUT.alone),0,()=>tutLeave(AREAS.crossroads));tutEnd()});
-  else if(tut.s==='stone'){tutGifts();tutTalk(n,TUT.stone,()=>tutGo('walk'))}
-  else if(tut.s==='gems')tutTalk(n,TUT.gems,()=>{tutEnd();folkWalk(n,TUT.home);
-    log('That is as far as the wizard\'s tour goes for now. The gem cutter, the smith, the bank and the rest come next.','#ffd27a','main')})}
-function tutEnd(){tut.s='done';tutSave();tutMark(null);questMark()}
+const tutBagRing=()=>inv.bags.findIndex(b=>b&&b.id===tutRing()),tutWorn=()=>inv.equip.ring===tutRing();
+function tutGifts(){if(tut.held)return;tut.held=true;tutStone(); // the stone once, as he says it; with it the ring if you skipped the tour
+  if(tut.s==='skip'&&!tutWorn()&&tutBagRing()<0){const id=tutRing();
+    if(!inv.equip.ring){inv.equip.ring=id;inv.ench.ring=2;delete inv.lv.ring;log('You put on the '+enchName(ITEMS[id],2)+'.',RAR.common,'main')}
+    else if(giveItem(id,1,0,0,true)){const b=inv.bags[tutBagRing()];if(b)b.e=2}
+    saveInv()}}
+// The ring and the orbs he's handed over so far. Checked all through the gem cutter's lesson, so selling, breaking down or
+// losing one can't leave you stuck: you get another.
+function tutHand(l){const L=tutStop().lines,at=L.indexOf(l),past=g=>at>=L.findIndex(q=>q.give===g);
+  if(tut.n!==0||at<0)return;
+  if(past('ring')&&!tutWorn()&&tutBagRing()<0&&tutRoom(tutRing())){inv.bags.some((b,i)=>b===null&&(inv.bags[i]={id:tutRing(),n:1}));newLoot=true;saveInv();tutShow();
+    if(!tut.ring){tut.ring=1;banner(ITEMS[tutRing()].name,'A ring from the wizard, in your bags',RAR.common);sfx('loot_orb');burst(player.x,player.y-12,RAR.common,10,true)}}
+  const need=past('orbs')?2-(tutWorn()&&inv.ench.ring||0)-bagCount('orb1'):0;
+  if(need>0&&tutRoom('orb1')){giveItem('orb1',need,0,0,false,true);saveInv();tutShow();
+    if(!tut.orbs){tut.orbs=1;sfx('loot_orb');if(!$('charUI').classList.contains('show'))banner('2 Enchant Orbs','In your bags',RAR.orb)}}}
+const tutRoom=id=>inv.bags.includes(null)||id==='orb1'&&bagCount(id)>0;
+const tutShow=()=>{if($('charUI').classList.contains('show'))renderChar()};
+const tutFree=()=>tut.s==='stop'&&tut.n===0; // those two enchants cost no coin, and work wherever you stand by the stall
+
+/* ---------- Teach by doing (owner, Dec 15) ---------- */
+// Has the line on screen been done?
+const tutDone=d=>d==='bags'?$('charUI').classList.contains('show'):d==='equip'?tutWorn():tutWorn()&&(inv.ench.ring||0)>=(d==='ench1'?1:2);
+// What to tap next: it pulses until you do. Works out the way from wherever you are, so a wrong tap or a closed window only moves the glow.
+function tutTarget(d){const ui=$('charUI'),q=s=>ui.querySelector(s);
+  if(!ui.classList.contains('show'))return $('pframe');
+  if(charTab!=='char')return q('#ctabs [data-tab="char"]');
+  if(!tutWorn()){const i=tutBagRing();return charSel&&charSel.bag===i?q('[data-act="equip"]'):q('[data-act="pick"][data-i="'+i+'"]')}
+  return charSel&&charSel.slot==='ring'?q('[data-act="enchant"]'):q('[data-slot="ring"]')}
+function tutGlow(e){if(tut.glow===e)return;if(tut.glow)tut.glow.classList.remove('tutglow');tut.glow=e;
+  if(e){e.classList.add('tutglow');if(e.closest('#cbox'))e.scrollIntoView({block:'nearest'})}}
 
 /* ---------- Every tick (js/update.js) ---------- */
-function tutTick(dt){if(!tutOn()||player.dead>0)return;
-  const n=tutFind(),R=tutRoute();
-  if(talk&&tut.base!==undefined&&talk.lines[0].who===n)tut.i=Math.max(tut.i,tut.base+talk.i); // where to pick up if it's cut off
+function tutTick(dt){if(!tutOn())return;if(player.dead>0){tutGlow(null);return}
+  const n=tutFind();
+  if(talk&&talk.tut!==undefined&&talk.tut+talk.i>tut.i){tut.i=talk.tut+talk.i;tutSave()} // where to pick up if it's cut off
   if(tut.s==='skip'&&tut.i>=1)tutGifts();
-  if(tut.s!=='walk'&&tut.s!=='gems'){ // the crossroads scene
-    if(zoneId==='cross'){const w=n||tutWiz(TUT.him);tutMark(w);if(!talk&&dist(player,w)<60)tutSay(w)}
+  if(['hi','ask','skip','stone'].includes(tut.s)){ // the crossroads scene
+    if(zoneId==='cross'){const w=n||tutWiz(TUT.him);tutMark(w);if(!talk&&dist(player,w)<60)tutSay(w)}else tutMark(null);
     return}
-  // The walk. He leads; you fall behind, he stops and waits. You go into town ahead of him and he's just inside the gate.
   tut.t+=dt;
   if(zoneId==='town')tutLeave(AREAS.crossroads);
-  if(R&&tut.s==='walk'){let w=n;
-    if(zoneId==='cross'&&!w&&!tut.through)w=tutWiz(tutNear(R));
-    if(w&&!w.walk&&tut.led!==zoneId){tut.led=zoneId;
-      const i=zoneId==='town'?0:tutNearI(R,w);tutWiz(zoneId==='town'?R[0]:[w.x/T,w.y/T]);
-      folkWalk(w,R.slice(i+1),PSPEED,()=>{if(zoneId==='town')tutGo('gems');else tut.through=1})} // he stands just inside the gate until you're over the line too
-    if(w&&w.walk){const d=dist(player,w);w.walk.hold=d>(w.walk.hold?TUT.go:TUT.wait)}
-    const L=TUT.walk[tut.line];if(L&&tut.t>=L.at&&w&&!talk){tut.line++;talkOpen(w,L.text,{auto:TUT.walkRead})}}
-  const w=tutFind();tutMark(w);
-  if(tut.s==='gems'){if(w&&!talk&&dist(player,w)<60)tutSay(w);else if(w&&zoneId==='town')return tutLost(dt,w)}
-  else tutLost(dt,w)}
+  const w=tut.s==='walk'?tutLead(n):zoneId==='town'?tutHost(n):null;
+  tutMark(w);tutLost(dt,w)}
+// The walk: he leads, and stops to wait when you fall behind. At the crossroads he walks through the gate and waits just
+// inside; go into town ahead of him and he's already there.
+function tutLead(w){const town=zoneId==='town',R=town?tutStop().way:zoneId==='cross'&&tut.n===0?TUT.cross:null;tutGlow(null);if(!R)return null;
+  if(!town&&!w&&!tut.through)w=tutWiz(R[tutNearI(R,player)]);
+  if(!w)return null;
+  if(!w.walk&&tut.led!==zoneId){tut.led=zoneId; // sets off; after a break he starts from the stop before
+    if(town)tutWiz(tut.n?tut.here===tut.n-1?[w.x/T,w.y/T]:tutEndOf(tut.n-1):R[0]);
+    const i=town?(tut.n?0:1):tutNearI(R,w)+1;
+    folkWalk(w,R.slice(i),PSPEED,()=>{if(town){tut.here=tut.n;tutGo('stop')}else tut.through=1})} // he stands just inside the gate until you're over the line too
+  if(w.walk){const d=dist(player,w),p=tutStop().pass;w.walk.hold=d>(w.walk.hold?TUT.go:TUT.wait);
+    if(town&&p&&!tut.passed&&!talk&&w.walk.pts.length<=p.left){tut.passed=true;talkOpen(w,p.text,{auto:TUT.walkRead})}}
+  const L=tut.n===0&&TUT.walk[tut.line];if(L&&tut.t>=L.at&&!talk){tut.line++;talkOpen(w,L.text,{auto:TUT.walkRead})}
+  return w}
+// At a stop: they talk once you're there, and a line that teaches something waits until you've done it.
+function tutHost(w){if(!w)return null;
+  if(tut.here!==tut.n){tut.here=tut.n;tutWiz(tutEndOf(tut.n))} // the game was closed here: he's still at the same stop
+  if(!talk&&dist(player,w)<60&&(tut.n===0||!talkWin()))tutSay(w);
+  const l=tutLine();
+  if(l){tutHand(l);
+    if(l.give==='close'&&tut.shut!==l){tut.shut=l;const c=$('charUI');if(c.classList.contains('show'))c.querySelector('[data-close]').click()}
+    if(l.bag&&tut.bagT!==l){tut.bagT=l;newLoot=true}
+    if(l.do&&tutDone(l.do)){const nx=tutStop().lines[talk.tut+talk.i+1];if(nx&&nx.open&&charSel&&charSel.slot==='ring')talk.lines[talk.i+1].text=nx.open;talkNext();return w}
+    // Right after Equip the ring's card is open with Enchant on it: say just that (the line before this one is a plain tap).
+    const nx=tutStop().lines[talk.tut+talk.i+1];if(nx&&nx.open)talk.lines[talk.i+1].text=$('charUI').classList.contains('show')&&charSel&&charSel.slot==='ring'?nx.open:nx.text}
+  tutGlow(l&&l.do?tutTarget(l.do):l&&l.bag?$('pframe'):null);
+  return w}
 const tutNearI=(R,p)=>{let b=0,bd=1e9;R.forEach((q,i)=>{const d=Math.hypot(q[0]*T-p.x,q[1]*T-p.y);if(d<bd){bd=d;b=i}});return Math.min(b,R.length-2)};
-const tutNear=R=>R[tutNearI(R,player)];
 // Wandered off: he calls you back through the stone, now and then.
 function tutLost(dt,w){const off=w?dist(player,w)>TUT.far:!(tut.through&&zoneId==='cross'&&player.y>30*T);
   tut.farT=off?tut.farT+dt:0;tut.nagT-=dt;
   if(tut.farT>TUT.farT&&tut.nagT<=0&&!talk&&!inCombat()){tut.nagT=25;tutCall()}}
-function tutCall(){talkOpen({folk:'wizard',name:TOWNSFOLK.wizard.name},TUT.lost,{auto:TUT.walkRead+1})}
-// Tapping him, or the stone, while he's showing you round.
-function tutTap(n){if(!talk)tut.s==='walk'?talkOpen(n,TUT.walk[0].text,{auto:TUT.walkRead}):tutSay(n)}
-function tutStoneTap(){const w=tutFind();if(w&&dist(player,w)<TUT.far)tutTap(w);else tutCall()}
-// Where he is on the minimap and the map (an arrow on the rim when he's off it). With him through the gate, the gate is the place to go.
+function tutCall(){talkOpen(wizWho0(),zoneId==='town'?TUT.lostTown:TUT.lost,{auto:TUT.walkRead+1})}
+const wizWho0=()=>({folk:'wizard',name:TOWNSFOLK.wizard.name}); // a voice from afar
+// Tapping him, the stone, or the one he's introducing, while he's showing you round. True = handled here.
+function tutTap(n){if(!talk){if(tut.s==='walk')talkOpen(n,TUT.nag,{auto:2});else tutSay(n)}}
+function tutFolk(n){if(n.folk==='wizard'){tutTap(n);return true}
+  if(tut.s==='stop'&&tutStop().lines.some(l=>l.who===n.folk)){const w=tutFind();if(w)tutTap(w);return true}return false}
+function tutStoneTap(){const w=tutFind();if(w&&dist(player,w)<TUT.far)tutTap(w);else if(!talk)tutCall()}
+// Where he is on the minimap and the map (an arrow on the rim when he's off it). When he's in the other area, the gate is the place to go.
 function tutMark(w){if(typeof mapMarks==='undefined')return;let m=mapMarks.find(q=>q.tut);
-  const at=w?{area:zoneId,x:Math.floor(w.x/T),y:Math.floor(w.y/T)}:tutOn()?tut.s==='walk'&&!tut.through||tut.s==='hi'||tut.s==='ask'||tut.s==='stone'?{area:'cross',x:25,y:29}:{area:'cross',x:25,y:40}:null;
+  const at=!tutOn()?null:w?{area:zoneId,x:Math.floor(w.x/T),y:Math.floor(w.y/T)}:['hi','ask','skip','stone'].includes(tut.s)?{area:'cross',x:23,y:27}:{area:'cross',x:25,y:40};
   if(!at){if(m)mapMarks.splice(mapMarks.indexOf(m),1);return}
   if(!m)mapMarks.push(m={tut:1,label:'The wizard',col:'#c9b6ff'});Object.assign(m,at)}
 // The quest line under your frame says what he wants of you; his real quests start when the tour is over.
-const tutGoal=()=>tut.s==='walk'?'Follow the wizard':tut.s==='gems'?'See the gem cutter':'Talk to the wizard';
+const tutGoal=()=>tut.s==='walk'?'Follow the wizard':tut.s==='stop'?tutStop().goal:'Talk to the wizard';
+
+/* ---------- Level 10: the stone calls (scene 9) ---------- */
+// Never opens on its own, you may be mid-fight: one chime, and the stone pulses until you tap it. wiz.ten: 1 = calling, 2 = heard.
+const tenDue=()=>wiz.ten===1&&!!wiz.orb;
+function tutTen(){if(simState.busy||!wiz.orb||wiz.ten)return;wiz.ten=1;saveWiz();sfx('loot_orb')}
+function tutTenTalk(){wiz.ten=2;saveWiz();talkOpen(wizWho0(),TUT.ten)}

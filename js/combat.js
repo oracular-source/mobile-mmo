@@ -165,6 +165,7 @@ function levelUps(){
     const sub=(learned.length?'New: '+learned.map(a=>a.name).join(', '):'')+(fd?(learned.length?' · ':'')+'Skill choice: open Menu':'');
     banner('Level '+player.lvl,sub);
     if(fd)log('A new skill choice is waiting: open the Menu.','#ffd27a');
+    if(fd&&player.lvl===10)tutTen(); // the Seeing Stone chimes and pulses (TU1 scene 9)
   }
 }
 function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the Prior, the Bellringer)

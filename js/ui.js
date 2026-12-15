@@ -558,7 +558,7 @@ function pauseWatch(){
 // The Wizard's Orb glows when it has something for you: a first-time tip you haven't read, or dust enough for an orb.
 // The orb flashes only for the quest line: to turn in, to read, or the very first time you get it. Not for dust (Dec 14), so a
 // flash always means the same thing.
-const orbGlow=()=>!!wiz.orb&&(!wiz.seen||questReady());
+const orbGlow=()=>!!wiz.orb&&(!wiz.seen||questReady()||tenDue());
 /* ---------- Menu pages (UI2, owner Dec 13) ----------
    The Menu always opens on 4 big buttons (Spells, Bags & Gear, Map & Quests, Settings) with Group as a slim row below.
    Bags, map and quests are their own windows; opened from here they get a Back arrow that returns to the Menu. */
@@ -620,7 +620,8 @@ const DOLL_L=['head','neck','chest','hands','legs','feet'],DOLL_R=['weapon','off
 const nearMerchant=()=>{if(nearFolk('marrow'))return true;const m=npcs.find(n=>n.kind==='peddler');return m&&dist(m,player)<52};
 // Who does what (v0.158, Town 1): each service works only at the right townsperson since the gate opened (v0.168).
 // Campfires keep resting and fork swaps (the hearth is one).
-const canEnchant=()=>nearFolk('gems');             // enchant, move enchants, dust into orbs
+const canEnchant=()=>nearFolk('gems')||tutFree();  // enchant, move enchants, dust into orbs
+const enchCost=e=>tutFree()?0:LOOT.enchFee[e]; // the two in the tutorial are on the wizard: a new character has no coin
 const canBuyOrb=()=>nearFolk('gems')||nearFolk('marrow');
 const atBank=()=>nearFolk('bank');
 // Item pictures (IC1, js/data/item_icons.js): painted once at 16x16, then shown at a whole-number size so the pixels stay crisp.
@@ -656,7 +657,7 @@ const orbRow=()=>{const h=(inv.dust>=LOOT.dustPerOrb?'<button data-act="makeorb"
 function folkTap(n){if(Math.hypot(player.x-n.x,player.y-n.y)<FOLK_REACH){folkOpen(n);return}
   const g=walkGoal(player,n.x,n.y+10);player.tx=g.x;player.ty=g.y;player.tapGoal=g;player.stuckT=0;player.sit=false;player.folkGoal={n:n,area:curArea()}}
 function folkOpen(n){const d=TOWNSFOLK[n.folk];player.dir=n.x>player.x?1:-1;
-  if(n.folk==='wizard'&&tutOn()){tutTap(n);return}
+  if(tutOn()&&tutFolk(n))return
   if(n.folk==='wizard'&&(!wiz.orb||!wiz.gift)){wizardGift(n);return}
   // Everyone talks in the panel (TU1a, js/talk.js); bubbles are for guards and chatter. Whoever has a window opens it with the same
   // tap, the line sitting above it. wizard: the quest line in his orb (v0.241). stable: your first horse (SB1, js/mount.js).
@@ -686,7 +687,7 @@ function renderChar(){
     h+='<div class="gearcol"><div class="doll"><div class="dcol two">'+DOLL_L.map(slotCell).join('')+'</div><div class="dfig"><canvas id="dollcv" width="15" height="18"></canvas><span>'+C.name+' · Lv '+L+'</span></div><div class="dcol">'+DOLL_R.map(slotCell).join('')+'</div></div>';
     h+='<div class="dstats">'+row('HP',maxHP(L))+(C.mana?row('Mana',maxMP(L)):'')+STAT_KEYS.map(k=>row(k[1],r1(stat(k[0])))).join('')+row('Crit',r1(critChance()*100)+'%')+'</div></div><div class="bagcol">';
     // Gem cutter's first-enchant walk-through (owner, Nov 29): shown at the gem cutter until your first enchant or "Got it".
-    if(canEnchant()&&wiz.orb&&!wiz.gemTip)h+='<div class="gemtip">Your first enchant<br>1. Tap a piece of gear you are wearing (the squares around your picture).<br>2. Tap Enchant to +1 below. It costs 1 Enchant Orb and '+LOOT.enchFee[0]+' copper, and it never fails.<br>Each step makes the item '+Math.round(LOOT.enchStep*100)+'% stronger, up to +'+LOOT.enchMax+'.<button data-act="gemtip">Got it</button></div>';
+    if(canEnchant()&&wiz.orb&&!wiz.gemTip&&!tutOn())h+='<div class="gemtip">Your first enchant<br>1. Tap a piece of gear you are wearing (the squares around your picture).<br>2. Tap Enchant to +1 below. It costs 1 Enchant Orb and '+LOOT.enchFee[0]+' copper, and it never fails.<br>Each step makes the item '+Math.round(LOOT.enchStep*100)+'% stronger, up to +'+LOOT.enchMax+'.<button data-act="gemtip">Got it</button></div>';
     h+='<div class="bag8">'+inv.bags.map((b,i)=>itemCell(b,'pick',i,charSel&&charSel.bag===i,true)).join('')+'</div>';
     if(inv.over.length)h+='<div class="bwait">'+inv.over.length+' more waiting: free a square</div>';
     h+='<div class="bfoot"><span>Bags '+inv.bags.filter(Boolean).length+'/'+inv.bags.length+'</span>'+purse()+(canEnchant()||!bagCount('orb1')?'':'<span class="q">Enchant at the gem cutter</span>')+'</div>';
@@ -779,7 +780,7 @@ function detailStrip(near){
     if(!it)return '<span class="q">'+nm+' is empty. Equip something from your bags.</span>';
     const e=inv.ench[sl]||0;
     // Enchant button: one orb plus a copper fee that grows with each step; only at the gem cutter.
-    const eb=e>=LOOT.enchMax?'<button disabled>+'+LOOT.enchMax+' (max)</button>':canEnchant()?'<button data-act="enchant" class="main">Enchant to +'+(e+1)+'<small>1 orb + '+LOOT.enchFee[e]+' copper</small></button>':'';
+    const eb=e>=LOOT.enchMax?'<button disabled>+'+LOOT.enchMax+' (max)</button>':canEnchant()?'<button data-act="enchant" class="main">Enchant to +'+(e+1)+'<small>1 orb'+(enchCost(e)?' + '+enchCost(e)+' copper':', no charge')+'</small></button>':'';
     return '<div class="itop">'+cardHead(id,e,1,nm+' · '+it.rar+lvTag(inv.lv[sl])+' · worn')+'</div><div class="ibody">'+(itemStats(it,e,inv.lv[sl])||'No stats')+
       (e?' <span class="q">(+'+r1(e*LOOT.enchStep*100)+'%)</span>':'')+trickLine(it)+(!canEnchant()&&e<LOOT.enchMax&&bagCount('orb1')?'<br><span class="q">Enchant it at the gem cutter in Town 1.</span>':'')+
       '</div><div class="acts">'+eb+'<button data-act="unequip">Take off</button>'+starBtn(id)+'</div>'}
@@ -817,7 +818,7 @@ $('cbody').addEventListener('click',e=>{
     if(!canEnchant())log('Move enchants at the gem cutter in Town 1.','#9aa');else if(inv.copper<fee)log('Moving the enchant costs '+fee+' copper; you have '+inv.copper+'.','#ff8a80');
     else{inv.copper-=fee;inv.ench[sl]=be;b.e=ce;if(!b.e)delete b.e;equipBag(bi);/* swap the steps, then wear the new item: the old one keeps the new one's old steps */
       log('Your +'+ce+' moves onto the '+it.name+' ('+fee+' copper).',RAR.orb,'main');burst(player.x,player.y-10,RAR.orb,14,true);charSel={slot:sl}}}
-  else if(act==='enchant'&&charSel&&charSel.slot){const sl=charSel.slot,id=inv.equip[sl],e=inv.ench[sl]||0,fee=LOOT.enchFee[e];
+  else if(act==='enchant'&&charSel&&charSel.slot){const sl=charSel.slot,id=inv.equip[sl],e=inv.ench[sl]||0,fee=enchCost(e);
     if(!id||e>=LOOT.enchMax){}else if(!canEnchant())log('Enchant at the gem cutter in Town 1.','#9aa');else if(!bagCount('orb1'))log('You need an Enchant Orb.','#ff8a80');
     else if(inv.copper<fee)log('This step costs '+fee+' copper; you have '+inv.copper+'.','#ff8a80');
     else{takeItem('orb1',1);inv.copper-=fee;inv.ench[sl]=e+1;const nm=enchName(ITEMS[id],e+1);

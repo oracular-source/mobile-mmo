@@ -737,7 +737,7 @@ let S=3,VW=160,VH=200,camX=0,camY=0,dpr=1;
 // Screen space the top and bottom UI leave free over the player, in CSS pixels from the top of the view (ui() measures it,
 // render() eases toward it). SAFE_HEAD / SAFE_FEET: game pixels from your feet to just above your head / just below your feet.
 const camSafe={top:0,bot:0,wantTop:0,wantBot:0,t:0},SAFE_HEAD=30,SAFE_FEET=3;
-const SAFE_TOP_IDS=['pcol','tcol','topbtns','mm','devbtn','talk']; // not the sword's panel: opening it shouldn't move the camera
+const SAFE_TOP_IDS=['pcol','tcol','topbtns','mm','devbtn']; // not the sword's panel or the talk panel (CAM1, owner): opening one must never move the camera
 function measureSafe(){
   const vr=$('view').getBoundingClientRect(),g=S/dpr,px=vr.left+(player.x-camX)*g,half=12*g; // your sprite's left and right, with a little room
   const over=r=>r.width>0&&r.height>0&&r.right>px-half&&r.left<px+half;
@@ -828,12 +828,13 @@ function lightStamp(r,amb,kind){
 // for the 3/4 view, about the old ring's size (rx 8 on a normal mob, growing a little for big ones), drawn at RING_A
 // opacity with no dark under-line. Dark rooms dim it only half as much as the floor (ringCut, the lighting step), so it
 // stays faint but findable; the back arc behind the body is never cut (it would light a stripe on the legs).
-const TARGET_FOE='#ffcc33',TARGET_ALLY='#6fd3ff',RING_A=0.6,ringCut=[];
+const TARGET_FOE='#ffcc33',TARGET_ALLY='#6fd3ff',RING_A=0.6,ringCut=[],ringBox=[]; // ringBox: each ring's box in world pixels, so whoever stands in front of it is left out of the cut (RING1)
 function targetRing(o,w,col){const x=Math.round(o.x),y=Math.round(o.y)+1,rx=Math.max(7,Math.min(Math.round(w*0.3)+3,14)),ry=Math.max(2,Math.round(rx*0.34)),pts=[];
   for(let dx=-rx;dx<=rx;dx++){const dy=Math.round(ry*Math.sqrt(Math.max(0,1-(dx/rx)**2)));pts.push(dx,dy,dx,-dy)}
   for(let dy=-ry;dy<=ry;dy++){const dx=Math.round(rx*Math.sqrt(Math.max(0,1-(dy/ry)**2)));pts.push(dx,dy,-dx,dy)}
   const seen=new Set(),hw=Math.round(w/2)-1;lx.globalAlpha=RING_A;lx.fillStyle=col;
   for(let i=0;i<pts.length;i+=2){const X=x+pts[i],Y=y+pts[i+1],k=X+','+Y;if(seen.has(k))continue;seen.add(k);lx.fillRect(X,Y,1,1);if(pts[i+1]>=0||Math.abs(pts[i])>hw)ringCut.push(X,Y)}
+  ringBox.push(x-rx-1,y-ry-1,x+rx+2,y+ry+2);
   lx.globalAlpha=1}
 function shadow(x,y,r){x=Math.round(x);y=Math.round(y);lx.fillStyle='rgba(0,0,0,0.5)';lx.fillRect(x-r,y-1,r*2+1,2);lx.fillRect(x-r+1,y+1,r*2-1,1)}
 // Mob attack frames (MOB_POSES, from tools/mob_attack_draft.py) turned into pictures once: each with its ax and by.
@@ -1156,9 +1157,12 @@ const FLM=[],flmPool=[],flmHits=[],flmCv=document.createElement('canvas'),flmG=f
 function flmCanvas(m,k,w,h){let c=m[k];if(!c){c=m[k]=document.createElement('canvas');m[k+'g']=c.getContext('2d')}
   if(c.width!==w||c.height!==h){c.width=w;c.height=h}else m[k+'g'].clearRect(0,0,w,h);return m[k+'g']}
 // The flames on screen this frame, each a box in world pixels with its sort line.
-function flmMarkers(A){FLM.length=0;if(!A||!A.flames)return;
+function flmMarkers(A){FLM.length=0;
+  // The target ring joins as a marker under everybody (RING1): all who overlap it are kept as cover (ringKeep below).
+  for(let i=0;i<ringBox.length;i+=4){const m=flmPool[FLM.length]||(flmPool[FLM.length]={});m.by=-1e9;m.x0=ringBox[i];m.y0=ringBox[i+1];m.x1=ringBox[i+2];m.y1=ringBox[i+3];m.hit=0;m.ring=1;FLM.push(m)}
+  if(!A||!A.flames)return;
   const add=(by,x0,y0,x1,y1)=>{if(by==null||x1<camX||x0>camX+VW||y1<camY||y0>camY+VH)return;
-    const m=flmPool[FLM.length]||(flmPool[FLM.length]={});m.by=by;m.x0=x0;m.y0=y0;m.x1=x1;m.y1=y1;m.hit=0;FLM.push(m)};
+    const m=flmPool[FLM.length]||(flmPool[FLM.length]={});m.by=by;m.x0=x0;m.y0=y0;m.x1=x1;m.y1=y1;m.hit=0;m.ring=0;FLM.push(m)};
   A.flames.forEach(f=>{if(!f.hid)add(f.by,f.x-3,f.y-7,f.x+7,f.y+3)}); // every flame shape (big, tiny, lamp, snuffed smoke) fits this box
   (A.caps||[]).forEach(c=>add(c.by,c.x-2,c.y-10,c.x+18,c.y+16));
   (A.fox||[]).forEach(f=>add(f.by,f.x-1,f.y-8,f.x+17,f.y+14))}
@@ -1176,12 +1180,23 @@ function flmDraw(e,draw){if(!FLM.length){draw();return}
   flmHits.forEach(m=>{const mw=(m.x1-m.x0)*S,mh=(m.y1-m.y0)*S,g=m.hit?m.mkg:flmCanvas(m,'mk',mw,mh);m.hit=1;
     g.drawImage(flmCv,sx0-Math.round((m.x0-camX)*S),sy0-Math.round((m.y0-camY)*S))})}
 // After the lighting: copy the lit pixels of whoever covers each flame (cut to their shape); flmUncover lays them back on top.
-function flmCover(){for(let i=0;i<FLM.length;i++){const m=FLM[i];if(!m.hit)continue;const mw=m.mk.width,mh=m.mk.height,g=flmCanvas(m,'sn',mw,mh);
+function flmCover(){for(let i=0;i<FLM.length;i++){const m=FLM[i];if(!m.hit||m.ring)continue;const mw=m.mk.width,mh=m.mk.height,g=flmCanvas(m,'sn',mw,mh);
     m.sx=Math.round((m.x0-camX)*S);m.sy=Math.round((m.y0-camY)*S);g.globalCompositeOperation='source-over';g.drawImage(cv,-m.sx,-m.sy);
     g.globalCompositeOperation='destination-in';g.drawImage(m.mk,0,0);g.globalCompositeOperation='source-over'}}
-function flmUncover(){let any=0;for(let i=0;i<FLM.length;i++)if(FLM[i].hit){any=1;break}if(!any)return;
+function flmUncover(){let any=0;for(let i=0;i<FLM.length;i++)if(FLM[i].hit&&!FLM[i].ring){any=1;break}if(!any)return;
   cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
-  for(let i=0;i<FLM.length;i++){const m=FLM[i];if(m.hit)cx.drawImage(m.sn,m.sx,m.sy)}cx.restore()}
+  for(let i=0;i<FLM.length;i++){const m=FLM[i];if(m.hit&&!m.ring)cx.drawImage(m.sn,m.sx,m.sy)}cx.restore()}
+// The ring's "half the darkness" used to light a pale stripe on anyone standing in front of it (RING1, owner Dec 15: "I don't want
+// my characters to be transparent"). So, with the darkness ready but the ring not yet cut out of it, whoever covers the ring is
+// copied off the screen and darkened the ordinary way (ringKeep); once the cut darkness is on, they go back on top (ringLay).
+// Squaring the cover twice drops soft things such as shadows from it, so the ring on open floor looks exactly as before.
+function ringKeep(ox,oy){for(let i=0;i<FLM.length;i++){const m=FLM[i];if(!m.ring||!m.hit)continue;const w=m.mk.width,h=m.mk.height,g=flmCanvas(m,'sn',w,h);
+    m.sx=Math.round((m.x0-camX)*S);m.sy=Math.round((m.y0-camY)*S);
+    g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.globalCompositeOperation='source-over';g.drawImage(cv,-m.sx,-m.sy);
+    g.setTransform(S,0,0,S,-camX*S-m.sx,-camY*S-m.sy);g.drawImage(dark,ox,oy);g.setTransform(1,0,0,1,0,0);
+    m.mkg.globalCompositeOperation='destination-in';m.mkg.drawImage(m.mk,0,0);m.mkg.drawImage(m.mk,0,0);m.mkg.globalCompositeOperation='source-over';
+    g.globalCompositeOperation='destination-in';g.drawImage(m.mk,0,0);g.globalCompositeOperation='source-over'}}
+function ringLay(){for(let i=0;i<FLM.length;i++){const m=FLM[i];if(!m.ring||!m.hit)continue;cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.drawImage(m.sn,m.sx,m.sy);cx.restore()}}
 // v0.194: a chest that pops up where a boss vanished drops in from a little above, lands with a bump of dust. Sorted with
 // characters since HB3 (you used to stand on the lid when you were behind it).
 function drawChest(ch){if(ch.popAt&&time<ch.popAt)return;const pp=ch.popAt?Math.min(1,(time-ch.popAt)/0.22):1,x=Math.round(ch.x),y=Math.round(ch.y-(1-pp*pp)*14),f=(X,Y,w,h,c)=>{lx.fillStyle=c;lx.fillRect(X,Y,w,h)};
@@ -1274,7 +1289,7 @@ function render(){
   if(instNow&&run.chest){const c=run.chest,x=Math.round(c.x),y=Math.round(c.y);lx.fillStyle='#0b0a0f';lx.fillRect(x-6,y-8,12,9);lx.fillStyle=c.open?'#3b2a1d':'#6e4a2a';lx.fillRect(x-5,y-7,10,7);lx.fillStyle='#c9a227';lx.fillRect(x-5,y-5,10,1);lx.fillRect(x-1,y-6,2,3);}
   if(player.tx!==null){lx.fillStyle='#c9a227';const x=Math.round(player.tx),y=Math.round(player.ty);lx.fillRect(x-2,y,1,1);lx.fillRect(x+2,y,1,1);lx.fillRect(x,y-1,1,1);lx.fillRect(x,y+1,1,1)}
   if(rangeShow>0){lx.fillStyle='#ff8a80';for(let a=0;a<64;a+=2){const an=a/64*Math.PI*2;lx.fillRect(Math.round(player.x+Math.cos(an)*rangeR),Math.round(player.y+Math.sin(an)*rangeR*0.8),1,1)}}
-  const t=player.target;ringCut.length=0;
+  const t=player.target;ringCut.length=ringBox.length=0;
   // Target marker (owner, Dec 6 playtest: the old dotted ring read too weakly): a solid yellow ellipse on the floor under
   // your target, sized to its body; a charmed pet you picked, or the player you picked for your heals, gets the same ring
   // in sky blue (an ally, never mistaken for the enemy gold). Drawn before everyone, so the sprite stands on it.
@@ -1494,10 +1509,11 @@ function render(){
   dg.globalCompositeOperation='destination-out';
   if(baked){drawLightMap(dg,AR.lmCut,ox,oy,DW,DH,0,0);joinLight(AR,'lmCut',dg,ox,oy,DW,DH,0,0)}
   lights.forEach(l=>dg.drawImage(lightStamp(l.r,amb,'cut'),l.x-ox-l.r-1,l.y-oy-l.r-1));
+  dg.globalCompositeOperation='source-over';ringKeep(ox,oy);dg.globalCompositeOperation='destination-out';
   dg.fillStyle='rgba(0,0,0,0.5)';for(let i=0;i<ringCut.length;i+=2)dg.fillRect(ringCut[i]-ox,ringCut[i+1]-oy,1,1); // the target ring: half the darkness, faint but findable
   dg.globalCompositeOperation='source-over';
   lx.save();lx.translate(-camX,-camY);
-  lx.drawImage(dark,ox,oy);
+  lx.drawImage(dark,ox,oy);ringLay();
   lx.globalCompositeOperation='lighter';
   if(baked){drawLightMap(lx,AR.lmGlow,ox,oy,DW,DH,ox,oy);joinLight(AR,'lmGlow',lx,ox,oy,DW,DH,ox,oy);
     // Fire flickers: a small warm glow near each flame breathes with the flicker (kept small so it never reaches past a wall).

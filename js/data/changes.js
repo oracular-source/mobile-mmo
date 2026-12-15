@@ -4,6 +4,10 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 15',items:[
+    'At level 10 the wizard calls you through the Seeing Stone: it chimes once and pulses until you tap it.',
+    'The view no longer slides when you talk to someone in town.',
+    'The ring under your target no longer shines through characters standing in front of it.',
+    'Talking to the banker, the gem cutter or Marrow on a phone: the bags move down, so what they say no longer covers them.',
     'Town 1\'s gate and the road from the graveyard to Wolfwood now join up like the other borders: you see what\'s ahead, you come out on the very same spot, and no stretch of road is skipped. Every outdoor border in Zone 1 works this way now.',
     'Crypt skeletons now turn to face you: they walk in all 8 directions and swing their swords up, down, left or right at you.',
     'The crossroads and the Sunken Graveyard now join up: you see the graveyard ahead before you get there, and nothing jumps when you cross. You can wade across along the creek too.',

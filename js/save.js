@@ -5,13 +5,16 @@
    None of that may crash the game: every read falls back to a default, and every write also
    goes to an in-memory copy so progress still works for this session if the phone refuses it. */
 const memStore={};
+// The tutorial's test links (?tut, ?tut=2; js/tutorial.js): a brand-new character that only lives in memory. Saved characters
+// can't be seen or changed from there; only your settings are read, and the class you pick and the DEV switch still stick.
+const TUT_TEST=/[?&]tut(?:=(\d))?(?:&|$)/.exec(typeof location==='undefined'?'':location.search),TUT_READ=['ashfen-settings','ashfen-class','ashfen-dev'],TUT_WRITE=['ashfen-class','ashfen-dev'];
 const store={
-  raw(k){if(k in memStore)return memStore[k];try{return localStorage.getItem(k)}catch(e){return null}},
+  raw(k){if(k in memStore)return memStore[k];if(TUT_TEST&&!TUT_READ.includes(k))return null;try{return localStorage.getItem(k)}catch(e){return null}},
   get(k,d){try{const v=JSON.parse(this.raw(k)||'null');return v==null?d:v}catch(e){return d}},
-  set(k,v){let s;try{s=JSON.stringify(v)}catch(e){return}memStore[k]=s;try{localStorage.setItem(k,s)}catch(e){}},
-  del(k){delete memStore[k];try{localStorage.removeItem(k)}catch(e){}},
+  set(k,v){let s;try{s=JSON.stringify(v)}catch(e){return}memStore[k]=s;if(TUT_TEST&&!TUT_WRITE.includes(k))return;try{localStorage.setItem(k,s)}catch(e){}},
+  del(k){delete memStore[k];if(TUT_TEST&&!TUT_WRITE.includes(k))return;try{localStorage.removeItem(k)}catch(e){}},
   // Every saved key for this game (names start with "ashfen-").
-  keys(){let ks=Object.keys(memStore);try{ks=ks.concat(Object.keys(localStorage))}catch(e){}return ks.filter((k,i)=>k.indexOf('ashfen-')===0&&ks.indexOf(k)===i)}
+  keys(){let ks=Object.keys(memStore);if(!TUT_TEST)try{ks=ks.concat(Object.keys(localStorage))}catch(e){}return ks.filter((k,i)=>k.indexOf('ashfen-')===0&&ks.indexOf(k)===i)}
 };
 
 /* ---------- Save version and upgrades ----------

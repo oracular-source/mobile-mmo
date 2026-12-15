@@ -535,7 +535,7 @@ LINES = {
   'fisher': ["Shh. You'll scare the fish.", "Big beetle lives out past the marsh, north-west, by a still pond. Shell like an anvil. I don't fish there any more.", "Twenty years on this creek. Caught a boot once. Good boot."],
   'stable': ["Fine steeds, every one. Not cheap. Worth every coin.", "Mind the back end of that one. She kicks."],
   'digger': ["Folk keep on about some floating eye. Never seen it. Seen plenty of the dead get up, though.", "Dig 'em down, they climb back up. Job for life."],
-  'wizard': ["Ah, you're up. The dead won't stay buried; my orb will call you when I need you.", "Horses? Ask the stable master. I just keep him in business.", "Mind the orb. It bites.", "Another one fell out of the sky this morning. You lot are multiplying.", "Don't stand in the fire. People always stand in the fire."],
+  'wizard': ["Ah, you're up. The dead won't stay buried; your stone will call you when I need you.", "Horses? Ask the stable master. I just keep him in business.", "Mind the stone. It bites.", "Another one fell out of the sky this morning. You lot are multiplying.", "Don't stand in the fire. People always stand in the fire."],
 }
 def outlined(g):   # a grid -> text rows with the 1 px black outline
     W,H=len(g[0])+2,len(g)+2;G=[['.']*W]+[['.']+r+['.'] for r in g]+[['.']*W]

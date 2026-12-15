@@ -9,6 +9,7 @@
 //   lines    a text, or a list of texts and/or {text, who, auto, wait}:
 //              who   another speaker for this line (the gem cutter answering the wizard)
 //              auto  seconds until it goes on by itself (a tap still works)
+//              act   true = something they do, not say ("The gem cutter eyes you up and down."): in italics, no voice
 //              wait  true = a tap does nothing; your code calls talkNext() once the player has done the thing
 //   opts     auto     the same seconds for every line
 //            buttons  ['I know','Show me']: shown on the last line instead of "Tap to go on"
@@ -20,6 +21,7 @@
 // talkNext()  goes to the next line, or closes after the last.   talkClose()  closes now.   talk  the open talk, or null.
 // Example: talkOpen(wiz,['Are you familiar with how things work around here?'],{buttons:['I know','Show me'],onDone:(ok,b)=>{...}});
 'use strict';
+let talkCard=null; // the window card pushed down to make room for the panel (a full-height window on an upright phone)
 let talk=null; // {lines, i, opts, area, until, narrow}
 const talkEl=(()=>{const e=document.createElement('div');e.id='talk';
   e.innerHTML='<canvas width="15" height="15"></canvas><div class="tkbody"><b></b><p></p><div class="tkgo">Tap to go on</div><div class="tkbtns"></div></div>';
@@ -37,12 +39,12 @@ function talkShow(){const t=talk,l=t.lines[t.i],w=l.who,q=s=>talkEl.querySelecto
   // last row, 15 wide from column 2 (past any spare columns). One that needs its own cut gets por:[x,y] in townsfolk.js.
   const d=TOWNSFOLK[w.folk],g=q('canvas').getContext('2d');g.clearRect(0,0,15,15);
   if(d){const im=folkFrames(w.folk)[d.seq[0][0]],p=d.por||[2+(d.ox||0),im.height-18];g.drawImage(im,-p[0],-p[1])}
-  q('b').textContent=w.name;q('p').textContent=l.text;
+  q('b').textContent=w.name;q('p').textContent=l.text;q('p').style.fontStyle=l.act?'italic':'';
   q('.tkgo').style.display=auto||l.wait||btns.length||t.opts.win&&t.i===t.lines.length-1?'none':''; // a last line over its own window: the window is what's next
   q('.tkbtns').innerHTML='';btns.forEach(s=>{const b=document.createElement('button');b.textContent=s;q('.tkbtns').appendChild(b)});
   t.until=auto?time+auto:0;t.narrow=false;talkEl.style.display='flex';talkPlace();
-  log(w.name+' says, "'+l.text+'"','#d8c8ff'); // the chat log keeps every line, as with bubbles
-  sfxTalk(w,l.text); // sound: a short mumble in their own voice (TALK_VOICE in js/data/sounds.js)
+  log(l.act?l.text:w.name+' says, "'+l.text+'"','#d8c8ff'); // the chat log keeps every line, as with bubbles
+  if(l.act)sfxTalkStop();else sfxTalk(w,l.text); // sound: a short mumble in their own voice (TALK_VOICE in js/data/sounds.js)
 }
 // Runs with the HUD, 10 times a second: closes the panel when it should go, moves a timed line on, keeps it in place.
 function talkWatch(){if(!talk)return;const w=talk.lines[talk.i].who,win=talk.opts.win;
@@ -55,7 +57,7 @@ function talkWatch(){if(!talk)return;const w=talk.lines[talk.i].who,win=talk.opt
 // With a window open it goes inside that window's layer, on top of the card, and css/game.css lays both out.
 // Your own cast bar, the queued spell, banners and yes/no prompts move down under it while it's open.
 const TALK_PUSH=['castbar','qchip','banner','promptUI'];
-function talkPlace(){let dy=0;
+function talkPlace(){let dy=0,push=null;
   const w=talk&&talkWin(),home=w||$('view');
   if(talkEl.parentNode!==home){document.querySelectorAll('.modal.talking').forEach(m=>m.classList.remove('talking'));home.insertBefore(talkEl,w?w.firstChild:null);if(w)w.classList.add('talking')}
   if(talk){const v=$('view').getBoundingClientRect(),R=id=>{const e=$(id);if(!e||e.style.visibility==='hidden')return null;const r=e.getBoundingClientRect();
@@ -65,10 +67,12 @@ function talkPlace(){let dy=0;
     px('--txt',(parseFloat(getComputedStyle(logEl).fontSize)+2.5)*(1+k)/2); // a size up from the chat log
     // The bags and the Menu are pinned to the screen's edge: the panel sits on top of them, or beside them when there's no room above.
     const card=w&&w.querySelector('.card'),pin=!!card&&getComputedStyle(card).position==='absolute';talkEl.classList.toggle('pin',pin);
-    if(pin){const c=card.getBoundingClientRect(),cl=(c.left-v.left)/UIZ,cr=(c.right-v.left)/UIZ,ct=(c.top-v.top)/UIZ,up=ct-fr.b>110,wd=up?Math.min(400,cr-cl):Math.min(300,cl-12);
-      px('--pl',up?(cl+cr-wd)/2:cl-6-wd);px('--pw',wd);
+    if(pin){const c=card.getBoundingClientRect(),cl=(c.left-v.left)/UIZ,cr=(c.right-v.left)/UIZ,ct=(c.top-v.top)/UIZ-(card===talkCard?parseFloat(card.style.marginTop)||0:0),up=ct-fr.b>110,
+        over=!up&&cl<150,wd=up?Math.min(400,cr-cl):over?cr-cl-(LAND?62:0):Math.min(300,cl-12); // over: no room above or beside, so the window moves down under it; sideways there's no height to spare, so the panel covers its tabs instead
+      px('--pl',up?(cl+cr-wd)/2:over?cl:cl-6-wd);px('--pw',wd);
       const st=talkEl.style,pt=up?'auto':ct.toFixed(1)+'px',pb=up?(v.height/UIZ-ct+6).toFixed(1)+'px':'auto';
-      if(st.getPropertyValue('--pt')!==pt){st.setProperty('--pt',pt)}if(st.getPropertyValue('--pb')!==pb)st.setProperty('--pb',pb)}
+      if(st.getPropertyValue('--pt')!==pt){st.setProperty('--pt',pt)}if(st.getPropertyValue('--pb')!==pb)st.setProperty('--pb',pb);
+      if(over&&!LAND){push=card;const m=Math.round(talkEl.getBoundingClientRect().height/UIZ+6)+'px';if(card.style.marginTop!==m)card.style.marginTop=m}}
     if(!w){
     const l=hud.l,r=LAND?hud.r:Math.min(mm?mm.l-6:hud.r,talk.narrow&&mb?mb.l-6:1e9);
     const top=Math.max(...['pcol','tcol','topbtns'].map(R).filter(q=>q&&q.l<r&&q.r>l).map(q=>q.b))+6;
@@ -76,6 +80,7 @@ function talkPlace(){let dy=0;
     const me=R('talk');
     if(!talk.narrow&&!LAND&&mb&&me.b>mb.t-4&&r>mb.l-6&&mb.b>top){talk.narrow=true;talkPlace();return} // a long line would touch the Mount button
     dy=Math.max(0,Math.round(me.b+6-parseFloat(getComputedStyle($('castbar')).top)))}}
+  if(talkCard&&talkCard!==push)talkCard.style.marginTop='';talkCard=push;
   TALK_PUSH.forEach(id=>{const s=dy&&!(LAND&&id==='banner')?dy+'px':'';if($(id).style.marginTop!==s)$(id).style.marginTop=s})}
 // Taps: pointer events, not click, so a second finger works while your thumb steers.
 {let dn=null;

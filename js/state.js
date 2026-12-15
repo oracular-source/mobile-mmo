@@ -43,7 +43,7 @@ inv.dust=(function(){try{const v=store.get(KEY('inv'),null);return v&&v.dust>0?v
 // bag item. orb: you have it; gift: the free Enchant Orb reached your bags (bags full: he tries again next talk); seen: you've opened it once (it glows until then); gemTip: the gem cutter's first-enchant hint is
 // done; auto: auto-disenchant level for gear as it's picked up (0 off, 1 white, 2 up to green, 3 up to blue);
 // keep: item kinds you've starred, which auto-disenchant, selling and breaking down all leave alone.
-const wiz=(function(){const d={orb:0,gift:0,seen:0,gemTip:0,auto:0,keep:{}};try{const v=store.get(KEY('wiz'),null);if(v){d.orb=v.orb|0;d.gift=v.gift|0;d.seen=v.seen|0;d.gemTip=v.gemTip|0;d.auto=Math.max(0,Math.min(3,v.auto|0));d.keep=v.keep||{}}}catch(e){}return d})();
+const wiz=(function(){const d={orb:0,gift:0,seen:0,gemTip:0,auto:0,keep:{},ten:0};try{const v=store.get(KEY('wiz'),null);if(v){d.orb=v.orb|0;d.gift=v.gift|0;d.seen=v.seen|0;d.gemTip=v.gemTip|0;d.ten=v.ten|0;d.auto=Math.max(0,Math.min(3,v.auto|0));d.keep=v.keep||{}}}catch(e){}return d})();
 const saveWiz=()=>store.set(KEY('wiz'),wiz);
 // Your horse (save v13, Code M1): own = this character bought the first horse from the wizard. Its own key per character,
 // 'ashfen-horse[-class]'. on (riding right now) is not saved: you start each session on foot and the horse comes when called.
