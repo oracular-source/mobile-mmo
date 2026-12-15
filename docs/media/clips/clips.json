@@ -14698,11 +14698,11 @@
   "answered": null
  },
  {
-  "version": "v0.532",
+  "version": "v0.533",
   "date": "2026-12-14",
   "lane": "art2",
   "tag": "Zone 1: small places",
-  "file": "v0.532-open-grave.gif",
+  "file": "v0.533-open-grave.gif",
   "title": "The second corpse climbs out of an open grave",
   "note": "In the game. Up the path past his shed. The grave looks empty until you come level with it, and you can't target him before he rises.",
   "ask": [
@@ -14711,11 +14711,11 @@
   "answered": null
  },
  {
-  "version": "v0.532",
+  "version": "v0.533",
   "date": "2026-12-14",
   "lane": "art2",
   "tag": "Zone 1: small places",
-  "file": "v0.532-gravedigger.gif",
+  "file": "v0.533-gravedigger.gif",
   "title": "The gravedigger by his shed",
   "note": "In the game. He leans on his spade, digs, and has two lines when you tap him.",
   "ask": [
@@ -14724,22 +14724,22 @@
   "answered": null
  },
  {
-  "version": "v0.532",
+  "version": "v0.533",
   "date": "2026-12-14",
   "lane": "art2",
   "tag": "Zone 1: small places",
-  "file": "v0.532-lockbox.gif",
+  "file": "v0.533-lockbox.gif",
   "title": "His buried lockbox, behind the shed",
   "note": "In the game. 30 to 60 copper and a 1 in 4 chance of an Enchant Orb. No gear.",
   "ask": null,
   "answered": null
  },
  {
-  "version": "v0.532",
+  "version": "v0.533",
   "date": "2026-12-14",
   "lane": "art2",
   "tag": "Zone 1: small places",
-  "file": "v0.532-frog-rock.gif",
+  "file": "v0.533-frog-rock.gif",
   "title": "The frog's rock in the Marsh pond",
   "note": "In the game. The frog jumps in when you come close and climbs back out once you back off.",
   "ask": [

@@ -3,6 +3,56 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.533",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Zone 1: small places",
+   "file": "v0.533-open-grave.gif",
+   "title": "The second corpse climbs out of an open grave",
+   "note": "In the game. Up the path past his shed. The grave looks empty until you come level with it, and you can't target him before he rises.",
+   "ask": [
+    "Does the scare land, or should he wait until you're a step closer?"
+   ],
+   "answered": null
+  },
+  {
+   "version": "v0.533",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Zone 1: small places",
+   "file": "v0.533-gravedigger.gif",
+   "title": "The gravedigger by his shed",
+   "note": "In the game. He leans on his spade, digs, and has two lines when you tap him.",
+   "ask": [
+    "Does he read as a gravedigger at a glance?"
+   ],
+   "answered": null
+  },
+  {
+   "version": "v0.533",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Zone 1: small places",
+   "file": "v0.533-lockbox.gif",
+   "title": "His buried lockbox, behind the shed",
+   "note": "In the game. 30 to 60 copper and a 1 in 4 chance of an Enchant Orb. No gear.",
+   "ask": null,
+   "answered": null
+  },
+  {
+   "version": "v0.533",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Zone 1: small places",
+   "file": "v0.533-frog-rock.gif",
+   "title": "The frog's rock in the Marsh pond",
+   "note": "In the game. The frog jumps in when you come close and climbs back out once you back off.",
+   "ask": [
+    "Is the rock the right size, and does the climb back out look natural? If yes, every frog gets it."
+   ],
+   "answered": null
+  },
+  {
    "version": "v0.531",
    "date": "2026-12-14",
    "lane": "art2",
@@ -221,50 +271,6 @@
    "tag": "Townsfolk",
    "title": "His horse panel",
    "note": "Tap him: one of his lines, then his panel. Before Malrec he says to save up; after Malrec there is a Buy button (12,000, same as before). The wizard no longer sells horses.",
-   "answered": true
-  },
-  {
-   "version": "v0.508",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: bank",
-   "file": "v0.508-tb1-bank-lineup.png",
-   "title": "Bank redraw: today, A, B, C (close-up, in the game)",
-   "note": "Left to right: today's bank, A Temple front, B Merchant guild hall, C Counting house with a vault tower. All drawn in the real game at the same 5x3 footprint, so nothing else in town moves.",
-   "ask": [
-    "Which bank: A, B or C (or mix parts, e.g. B's copper roof on A)?",
-    "Anything on your pick you'd change before it goes in the game?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.508",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: bank",
-   "file": "v0.508-tb1-bank-a.png",
-   "title": "Take A: Temple front",
-   "note": "Three wide steps, four white columns, a peaked front with a big gold coin, bronze doors with gold studs, barred lit windows, slate roof with a gold ridge.",
-   "answered": true
-  },
-  {
-   "version": "v0.508",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: bank",
-   "file": "v0.508-tb1-bank-b.png",
-   "title": "Take B: Merchant guild hall",
-   "note": "Pale dressed stone, a grand arched door up two steps, barred arched windows, lanterns under burgundy coin banners, green copper roof with a coin dormer and gold finials.",
-   "answered": true
-  },
-  {
-   "version": "v0.508",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: bank",
-   "file": "v0.508-tb1-bank-c.png",
-   "title": "Take C: Counting house with a vault tower",
-   "note": "Heavy stone front, a round vault door in a deep arch, small barred windows, a tower with a gold dome and coin weathervane, a coin sign on an iron bracket.",
    "answered": true
   }
  ]
