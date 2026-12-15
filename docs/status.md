@@ -24,6 +24,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 - Desk Dec 14: Pixel notes card PXN1 (Art 2 owns the page; notes routed per chat incl. Code; top of mind only); rule in CLAUDE.md; no game change
 - v0.486 Sound: bubbles knob, a couple of quick bubbles as you walk up to the Marsh pond (S15c)
 - Desk Dec 14: wizard tutorial script drafted (TU1, every line + tap lines, 9 questions); no game change
+- Code Dec 14: Pixel notes gets a Hitboxes section (area crops with today's hitbox in blue, paint brush) so the owner can mark HB2's targets (tool only, no game change)
 - v0.482 Code: HB1 hitboxes that match the drawing (trunks, feet, rails, curved walls, colonnade; 2 helpers)
 - v0.480 Sound: Marsh bubbles rarer, each one heard, no silent ripples there; six Marsh frogs; quieter water splash (S15b)
 - v0.474 Sound: creek babble off; bubbles pop in the Marsh pond; ten frogs round it (S15)
