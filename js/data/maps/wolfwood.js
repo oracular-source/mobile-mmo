@@ -9,6 +9,8 @@ MAPS.wolfwood = {
   levels: [8, 11], // shown on the map when you tap a way in (js/minimap.js)
   name: 'Wolfwood', zone: [20, 16], tint: 'wood', start: 'south', rules: '',
   enter: 'The road runs north under the trees. Somewhere ahead, a wolf howls.',
+  // ED1: the crossroads one for one past the south-east edge; its first 3 rows are my last 3 (docs/map-format.md, js/join.js)
+  join: [['south','crossroads',-31,-45,35]],
   // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)
   edge: [['north',39,40,'road',[[0,0],[5,0],[14,-7]]],['south',12,12,'road'],['south',55,57,'road']],
   tiles: [
@@ -57,9 +59,9 @@ MAPS.wolfwood = {
     'FTFF,T,,TF,,,,:t,,,,,,,TTFFFFTFFTvFFF,,,,,F,,,FFF,F,,n::=,Fv,,FF',
     'FTFFvFvFFn,,::,,,,n,,,,TFFTFFTFF,vTTF,Fv,FFFF,F,,,,F,,n::=v,,nFF',
     'TFT,,,FFFt,,::,,,,,,TTFTFTFTFTTTT,FFF,FFFFFF,,,,,FFFFn,:==,,,,FF',
-    'T,,,T,TTFTT,::TF,,F,TTFFFTTT,,,,,,,FFFFFFFFFFFFFFFFFF,,:==,,,bFF',
-    'TF,FTTFTTTT,:,TTTTTTFTTTTTTF,FTFFFTFFFFFFFFFFFFFFFFFFFF:==,FFFFF',
-    'TTTTFTTTTTT,:,TFFTTTTTTTFTTFTTFTFFFTFFFFFFFFFFFFFFFFFFF:==,FFFFF',
+    'T,,,T,TTFTT,::TF,,F,TTFFFTTT,,,,,,,TTTTTTTTFFFTbvFFFFFn:==nvFFFF',
+    'TF,FTTFTTTT,:,TTTTTTFTTTTTTF,FTFFFTTf,,,,vTTFTvFFTFFFFv:==n,,FTv',
+    'TTTTFTTTTTT,:,TFFTTTTTTTFTTFTTFTFFF,,,,,,,,fFFTFnF,FTT,:==,n,TTF',
   ],
   things: `
 # v0.183 seamless borders: two dead trees by the path a few steps in from the graveyard way (15,42 and 9,44); a torn cult
@@ -107,9 +109,9 @@ critter owl 33.4 14.06
 critter moth 53.5 29.4 3
 critter moth 58.5 43.6 2
 critter moth 9.5 15.6 2
-critter rabbit 46.5 44.6
-critter rabbit 28.5 45.5
-critter rabbit 36.5 40.6
+critter rabbit 49.1 39.1
+critter rabbit 32.9 37.6
+critter rabbit 37.4 37.2
 critter firefly 50.5 38.5 4
 critter firefly 60 24.5 3
 critter firefly 15.5 24.5 2

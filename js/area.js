@@ -39,12 +39,13 @@ function finishGen(it){let r;do{r=it.next()}while(!r.done);return r.value}
 function buildArea(id){
   if(AREAS[id])return AREAS[id];
   let A;if(buildJob&&buildJob.id===id){A=finishGen(buildJob.it);buildJob=null}else A=finishGen(buildAreaGen(id));
-  AREAS[id]=A;return A}
+  AREAS[id]=A;joinLink(A);return A}
 function paintArea(A){return finishGen(paintAreaGen(A))} // a repaint in one go (drainFlood: the flood goes, the floor is painted again)
 function prebuildNext(){
   const A=curArea();if(!A)return;prebuildQ.length=0;
   A.exits.forEach(e=>{const k=e.to;if(!MAPS[k]||k===A.id||prebuildQ.indexOf(k)>=0)return;
     if(!AREAS[k]||(AREAS[k].used&&MAPS[k].instance&&!A.instance))prebuildQ.push(k)});
+  prebuildQ.sort((a,b)=>joinsTo(A,b)-joinsTo(A,a)); // ED1: a neighbour you can see past the edge comes first
 }
 function buildTick(){
   if(simState.busy)return; // the sim runs its own fixed steps; leave the browser to it
@@ -55,7 +56,7 @@ function buildTick(){
       if(AREAS[k])continue;
       buildJob={id:k,it:buildAreaGen(k)}}
     let r;try{r=buildJob.it.next()}catch(e){crashReport(e,'build ahead '+buildJob.id);buildJob=null;continue} // a broken build is dropped; entering builds it again
-    if(r.done){const B=AREAS[buildJob.id]=r.value;buildJob=null;
+    if(r.done){const B=AREAS[buildJob.id]=r.value;buildJob=null;joinLink(B);
       // A dungeon's lower floors come along once its first floor is ready, so the stairs down don't freeze either.
       if(B.instance)B.exits.forEach(e=>{const j=e.to;if(MAPS[j]&&MAPS[j].instance&&!AREAS[j]&&prebuildQ.indexOf(j)<0)prebuildQ.push(j)})}
   }
@@ -128,6 +129,7 @@ function* buildAreaGen(id){
   // in Dungeon 1, a little taste of what's to come. Mobs wade too. Drawn the same; you sink to your knees (render.js).
   if(M.wade)for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(rows[y][x]==='~'){A.map[y][x]=0;A.slow[y*w+x]=1}
   buildHits(A); // HB1: the fine collision grid (must come before seals/bars change tiles at run time)
+  joinSetup(A); // ED1: borders that meet the neighbour one for one (js/join.js)
   A.seals.forEach(sl=>{sl.obj=A.objs.find(o=>o.kind===sl.by)||null;sl.named=A.named.find(n=>n.name===sl.by)||null});sealArea(A);
   (A.locks||[]).forEach(L=>{L.named=A.named.find(n=>n.name===L.by)||null});
   (A.bars||[]).forEach(b=>{b.open=!!store.get('ashfen-gates',{})[b.id];if(!b.open)A.map[b.ty][b.tx]=5});
@@ -200,12 +202,14 @@ function* buildAreaGen(id){
   A.trees=[];A.world=yield* paintAreaGen(A);yield* edgeWoodsGen(A);hb2Refine(A);
   // A flame behind a tree crown (v0.64, owner: a lantern flickering through a tree at the crossroads): flames draw after the
   // lighting, over everything, so one under a crown in front showed through the leaves. Those stay unlit-looking now.
-  A.flames.forEach(f=>{f.hid=A.trees.some(t=>t.tree&&!t.prop&&!t.tree.chapel&&!t.tree.shrub&&f.x>=t.b[0]+6&&f.x<=t.b[2]-6&&f.y>=t.b[1]+6&&f.y<=t.y-4&&t.y>f.y+6)});
+  flameHide(A);
   malrecEntTag(A); // the sanctum's candles start dark: kept out of the bake, lit live (js/malrec_entrance.js)
   yield* bakeLightGen(A);
   return A;
 }
 
+function flameHide(A){
+  A.flames.forEach(f=>{f.hid=A.trees.some(t=>t.tree&&!t.prop&&!t.tree.chapel&&!t.tree.shrub&&f.x>=t.b[0]+6&&f.x<=t.b[2]-6&&f.y>=t.b[1]+6&&f.y<=t.y-4&&t.y>f.y+6)});}
 // Light that follows the room (v0.95, owner picked B Nov 25, look of A Nov 27). Every fixed light in the area is worked out
 // once, when the area is built, into two pictures: how much darkness it lifts (lmCut) and the firelight colour it adds
 // (lmGlow). Light travels across open floor tile by tile, so it fills its room, creeps a little way down a hall and fades,
@@ -670,7 +674,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         // Wolfwood bushes (v0.90): on a tree tile at the edge of the woods (open ground beside it), one in seven is a
         // bush clump in a gap of the treeline and about one in three has a small bush at its foot. Still solid either way.
         let shrub=0;
-        if(A.tint==='wood'&&n!=='dead_tree'&&[[0,1],[0,-1],[1,0],[-1,0]].some(([dx,dy])=>{const t=tile(tx+dx,ty+dy);return t&&AREA_TILES[t].walk})){
+        if(A.tint==='wood'&&n!=='dead_tree'&&!A.joins.some(j=>joinTheirs(j,bx+8,by+8))&&[[0,1],[0,-1],[1,0],[-1,0]].some(([dx,dy])=>{const t=tile(tx+dx,ty+dy);return t&&AREA_TILES[t].walk})){
           const sr=ah(tx,ty,140);shrub=sr<0.14?2:sr<0.44?1:0}
         if(shrub){const sk=pickByWeight(SHRUB_MIX,ah(tx,ty,141)),sz=shrub===2?1+(ah(tx,ty,142)<0.5?1:0):(ah(tx,ty,142)<0.6?0:1),
             si=shrubImg(sk,sz,Math.floor(ah(tx,ty,143)*4),Math.floor(ah(tx,ty,144)*3)),sx=bx+Math.round((ah(tx,ty,145)-0.5)*4),e=treeAt(si,sx,by,by+15);

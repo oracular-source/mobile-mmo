@@ -7,6 +7,8 @@ MAPS.crossroads = {
   levels: [1, 3], // shown on the map when you tap a way in (js/minimap.js)
   name: 'Crossroads', zone: [50, 69], tint: 'dusk', start: 'south', rules: '', wade: 1, startAt: [25, 37], // the creek: walk in, but slowly (v0.64)
   enter: 'You stand at the crossroads outside Town 1. Roads run off in every direction.',
+  // ED1: Wolfwood one for one past the north edge: my tile x,y = their x+31,y+45 (docs/map-format.md, js/join.js)
+  join: [['north','wolfwood',31,45]],
   // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)
   edge: [['north',24,26,'road',[[0,0],[4,0],[14,-9]]],['south',25,26,'road',null,5],['west',30,31,'road'],['west',16,18,'water',[[0,0],[5,0],[14,-5]]],['east',5,6,'water',[[0,0],[4,0],[14,3]]]],
   tiles: [
@@ -137,7 +139,7 @@ critter firefly 33 8 4
 critter rabbit 9.5 22.5
 critter rabbit 33.5 34.5
 critter rabbit 14 36.5
-critter rabbit 37.5 18.4
+critter rabbit 39.1 18.4
 # secret: a chest at the end of a deer trail in the south-west woods
 chest 5 38
 # Ironshell (v0.132, owner, Nov 27): the big mossy beetle, always home (a named, not a rare).

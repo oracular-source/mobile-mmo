@@ -237,17 +237,27 @@ SETUP['crowground']=_crow+"P.x=19.6*16;P.y=30.4*16;P.dir=-1;W.crop=[260,240];W.a
 AREA['crowperch']=AREA['crowveer']='graveyard';AREA['crowground']='crossroads'
 # ED1 (Art 2, Dec 14): the walk across the crossroads / Wolfwood border and back, and Greyfang on his loop past his own prints.
 _walk="P.tx=null;W.god=1;W.focus=P;W.crop=[176,220];W.calm=()=>G.mobs.forEach(m=>{m.aloof=true});W.calm();"
-SETUP['entrancein']=_walk+"P.x=26.3*16;P.y=7.5*16;W.acts=[[8,()=>{P.tx=26*16;P.ty=-20}],[150,()=>{W.calm();P.tx=56*16;P.ty=41.5*16}]];W.n=260;"
-SETUP['entranceback']=_walk+"P.x=56*16;P.y=42*16;W.acts=[[8,()=>{P.tx=57*16;P.ty=50*16}],[115,()=>{W.calm();P.tx=26.3*16;P.ty=8*16}]];W.n=230;"
+# ED1 one for one (Dec 14): one tap on a spot past the border, and he walks straight through to it.
+_tap="buildArea('crossroads');buildArea('wolfwood');const tap=(x,y)=>{const g=walkGoal(P,x*16,y*16);g.raw=[x*16,y*16];P.tx=g.x;P.ty=g.y;P.tapGoal=g};"
+SETUP['entrancein']=_walk+_tap+"P.x=26.3*16;P.y=7.5*16;W.acts=[[8,()=>tap(25.6,-4.5)]];for(let i=20;i<200;i+=4)W.acts.push([i,W.calm]);W.n=215;"
+SETUP['entranceback']=_walk+_tap+"P.x=56.6*16;P.y=40.5*16;W.acts=[[8,()=>tap(56.8,52.5)]];for(let i=20;i<200;i+=4)W.acts.push([i,W.calm]);W.n=215;"
 SETUP['greytracks']=("const m=G.mobs.find(m=>m.sp&&m.sp.route);P.x=44*16;P.y=26.6*16;P.tx=null;P.dir=-1;W.god=1;G.mobs.forEach(o=>{o.aloof=true;if(o!==m)o.dead=true});"
   "m.x=45*16;m.y=21.6*16;m.state='idle';m.ri=4;W.focus={x:43*16,y:24.6*16};W.crop=[170,130];W.n=260;")
 AREA['entrancein']='crossroads';AREA['entranceback']='wolfwood';AREA['greytracks']='wolfwood'
 CLASS['entrancein']=CLASS['entranceback']='warrior'
+# CR1 part 2 (Art 2, Dec 14): the rabbit and the deer bolt into real cover, stay hidden, and wander back out of it. Only the time away is
+# shortened (FUR_T wait). You walk up, stand a moment, and back off.
+_fur=("G.mobs.length=0;P.tx=null;W.god=1;FUR_T.rabbit.wait=FUR_T.deer.wait=[1.2,1.2];const fc=areaCritters(curArea()).filter(c=>c.kind==='%s')[%d];furReady(curArea(),fc,true);"
+  "const _A=curArea();_A.tint=_A.tint||'film';AREA_TINT[_A.tint]=Object.assign({col:'0,0,0'},AREA_TINT[_A.tint]);AREA_TINT[_A.tint].amb=FUR_AMB;").replace('FUR_AMB',os.environ.get('FILM_AMB','0.86'))  # a little lighter than the night, so small dark animals read
+SETUP['rabbit']=_fur.replace('%s','rabbit').replace('%d','3')+"P.x=fc.hx+62;P.y=fc.hy+18;P.dir=-1;fc.hop=9;fc.nib=1.5;W.crop=[200,170];W.focus={x:fc.hx+14,y:fc.hy-14};W.acts=[[25,()=>{P.tx=fc.hx+30;P.ty=fc.hy+14}],[100,()=>{P.tx=fc.hx+62;P.ty=fc.hy-4}],[130,()=>{P.tx=fc.hx+80;P.ty=fc.hy-46}]];W.n=440;"
+SETUP['deer']=_fur.replace('%s','deer').replace('%d','0')+"P.x=fc.hx-56;P.y=fc.hy+78;P.dir=1;fc.hop=9;W.crop=[230,166];W.focus={x:fc.hx+2,y:fc.hy+18};W.acts=[[25,()=>{P.tx=fc.hx-14;P.ty=fc.hy+40}],[150,()=>{P.tx=fc.hx-90;P.ty=fc.hy+80}]];W.n=600;"
+VIEW={'rabbit':(1100,780,1),'deer':(1300,840,1)}  # a wide screen, so the whole dash and the way back fit in one still frame
+AREA['rabbit']='crossroads';AREA['deer']='wolfwood';CLASS['rabbit']=CLASS['deer']='druid'
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
-    pg=await b.new_page(viewport={'width':390,'height':844},device_scale_factor=2)
+    vw=VIEW.get(scene,(390,844,2));pg=await b.new_page(viewport={'width':vw[0],'height':vw[1]},device_scale_factor=vw[2])
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     if scene in CLASS:
       await pg.goto('file://'+ROOT+'/index.html?debug&film');await pg.evaluate("c=>{localStorage['ashfen-class']=JSON.stringify(c)}",CLASS[scene])

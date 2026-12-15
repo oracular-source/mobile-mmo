@@ -3,6 +3,12 @@
 // Full history: the start screen shows the newest 4 days, changelog.html (linked from there) shows every day.
 // Never delete old days; add new ones at the top.
 const CHANGES=[
+  {date:'Dec 15',items:[
+    'The crossroads and Wolfwood join up for real: you can see the next area coming, and walking across no longer changes the trees, the road or the light around you.',
+    'Everyone in town talks in a small panel with their picture and name, and a few have new things to say. Their shop, bank or quest window still opens with the same tap.',
+    'Deer and rabbits run and hide behind real trees and bushes when you startle them, and wander back out once you back off. A few rabbits that sat hidden under trees are out in the open now.',
+    'Phone held sideways: tapping the gem cutter or Marrow no longer presses a button in the window that opens under your finger.',
+  ]},
   {date:'Dec 14',items:[
     'Buttons start out smaller now: spells, Back, Next, Sit, pets, the sword and the Menu. If you want them bigger, pick Medium or Large under Menu, Settings, Button size.',
     'Spell buttons have a cleaner look: clear pictures, readable names and a big countdown while a spell recharges. Back, Next, Sit and the pet buttons match.',

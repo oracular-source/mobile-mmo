@@ -12,8 +12,11 @@
 //              wait  true = a tap does nothing; your code calls talkNext() once the player has done the thing
 //   opts     auto     the same seconds for every line
 //            buttons  ['I know','Show me']: shown on the last line instead of "Tap to go on"
+//            win      the id of the window this speaker opened ('charUI'): closing it closes the talk too
 //            onDone(finished, pick)   once, after it closes. finished = read to the end (false: walked off, died, replaced);
 //                                     pick = which button, 0 or 1. It may call talkOpen again.
+// With any window open (bags, the orb, the map) the panel sits right above it and the window makes room, so both can be read and
+// tapped; a tap on the panel there goes on as always, and the window takes its room back after the last line.
 // talkNext()  goes to the next line, or closes after the last.   talkClose()  closes now.   talk  the open talk, or null.
 // Example: talkOpen(wiz,['Are you familiar with how things work around here?'],{buttons:['I know','Show me'],onDone:(ok,b)=>{...}});
 'use strict';
@@ -26,6 +29,7 @@ function talkOpen(speaker,lines,opts){talkClose();
   talkShow()}
 function talkNext(){if(!talk)return;if(talk.i<talk.lines.length-1){talk.i++;talkShow()}else talkEnd(true)}
 function talkClose(){talkEnd(false)}
+const talkWin=()=>document.querySelector('.modal.show:not(#devUI):not(#intro)');
 function talkEnd(finished,pick){const t=talk;if(!t)return;talk=null;talkEl.style.display='none';talkPlace();if(t.opts.onDone)t.opts.onDone(finished,pick)}
 function talkShow(){const t=talk,l=t.lines[t.i],w=l.who,q=s=>talkEl.querySelector(s),auto=l.auto||t.opts.auto,
     btns=t.i===t.lines.length-1&&t.opts.buttons||[];
@@ -34,34 +38,44 @@ function talkShow(){const t=talk,l=t.lines[t.i],w=l.who,q=s=>talkEl.querySelecto
   const d=TOWNSFOLK[w.folk],g=q('canvas').getContext('2d');g.clearRect(0,0,15,15);
   if(d){const im=folkFrames(w.folk)[d.seq[0][0]],p=d.por||[2+(d.ox||0),im.height-18];g.drawImage(im,-p[0],-p[1])}
   q('b').textContent=w.name;q('p').textContent=l.text;
-  q('.tkgo').style.display=auto||l.wait||btns.length?'none':'';
+  q('.tkgo').style.display=auto||l.wait||btns.length||t.opts.win&&t.i===t.lines.length-1?'none':''; // a last line over its own window: the window is what's next
   q('.tkbtns').innerHTML='';btns.forEach(s=>{const b=document.createElement('button');b.textContent=s;q('.tkbtns').appendChild(b)});
   t.until=auto?time+auto:0;t.narrow=false;talkEl.style.display='flex';talkPlace();
   log(w.name+' says, "'+l.text+'"','#d8c8ff'); // the chat log keeps every line, as with bubbles
   // VOICE HOOK (Sound): play this speaker's voice blip here, once per line. w.folk is who, l.text the line.
 }
 // Runs with the HUD, 10 times a second: closes the panel when it should go, moves a timed line on, keeps it in place.
-function talkWatch(){if(!talk)return;const w=talk.lines[talk.i].who;
-  if(player.dead>0||w.x!==undefined&&(curArea()!==talk.area||Math.hypot(w.x-player.x,w.y-player.y)>BUBBLE_NEAR*1.4)){talkClose();return}
+function talkWatch(){if(!talk)return;const w=talk.lines[talk.i].who,win=talk.opts.win;
+  if(player.dead>0||win&&!$(win).classList.contains('show')||w.x!==undefined&&(curArea()!==talk.area||Math.hypot(w.x-player.x,w.y-player.y)>BUBBLE_NEAR*1.4)){talkClose();return}
   if(talk.until&&time>=talk.until){talkNext();return}
   talkPlace()}
 // Where it goes, measured every time, so it follows the top frames whatever size they are. Upright: from the left edge to the
 // minimap, under your frame with its effects and quest line, the target's, and the buttons below them. Sideways and on a PC:
 // right under the two frames, as wide as both. Its sizes grow with the frames (the text half as fast, so it still fits).
+// With a window open it goes inside that window's layer, on top of the card, and css/game.css lays both out.
 // Your own cast bar, the queued spell, banners and yes/no prompts move down under it while it's open.
 const TALK_PUSH=['castbar','qchip','banner','promptUI'];
 function talkPlace(){let dy=0;
+  const w=talk&&talkWin(),home=w||$('view');
+  if(talkEl.parentNode!==home){document.querySelectorAll('.modal.talking').forEach(m=>m.classList.remove('talking'));home.insertBefore(talkEl,w?w.firstChild:null);if(w)w.classList.add('talking')}
   if(talk){const v=$('view').getBoundingClientRect(),R=id=>{const e=$(id);if(!e||e.style.visibility==='hidden')return null;const r=e.getBoundingClientRect();
       return r.width?{l:(r.left-v.left)/UIZ,r:(r.right-v.left)/UIZ,t:(r.top-v.top)/UIZ,b:(r.bottom-v.top)/UIZ}:null}, // /UIZ: from screen size to the size before the desktop zoom
       hud=R('hud'),mm=R('mm'),mb=R('mountbtn'),fr=R('pframe'),k=(fr.b-fr.t)/44,px=(n,v)=>{v=Math.round(v*10)/10+'px';if(talkEl.style.getPropertyValue(n)!==v)talkEl.style.setProperty(n,v)};
+    px('--por',15*Math.max(2,Math.round(44*k/15)));   // whole-number zoom: 3x beside today's 44 px frames
+    px('--txt',(parseFloat(getComputedStyle(logEl).fontSize)+2.5)*(1+k)/2); // a size up from the chat log
+    // The bags and the Menu are pinned to the screen's edge: the panel sits on top of them, or beside them when there's no room above.
+    const card=w&&w.querySelector('.card'),pin=!!card&&getComputedStyle(card).position==='absolute';talkEl.classList.toggle('pin',pin);
+    if(pin){const c=card.getBoundingClientRect(),cl=(c.left-v.left)/UIZ,cr=(c.right-v.left)/UIZ,ct=(c.top-v.top)/UIZ,up=ct-fr.b>110,wd=up?Math.min(400,cr-cl):Math.min(300,cl-12);
+      px('--pl',up?(cl+cr-wd)/2:cl-6-wd);px('--pw',wd);
+      const st=talkEl.style,pt=up?'auto':ct.toFixed(1)+'px',pb=up?(v.height/UIZ-ct+6).toFixed(1)+'px':'auto';
+      if(st.getPropertyValue('--pt')!==pt){st.setProperty('--pt',pt)}if(st.getPropertyValue('--pb')!==pb)st.setProperty('--pb',pb)}
+    if(!w){
     const l=hud.l,r=LAND?hud.r:Math.min(mm?mm.l-6:hud.r,talk.narrow&&mb?mb.l-6:1e9);
     const top=Math.max(...['pcol','tcol','topbtns'].map(R).filter(q=>q&&q.l<r&&q.r>l).map(q=>q.b))+6;
     px('left',l);px('top',top);px('width',r-l);
-    px('--por',15*Math.max(2,Math.round(44*k/15)));   // whole-number zoom: 3x beside today's 44 px frames
-    px('--txt',(parseFloat(getComputedStyle(logEl).fontSize)+2.5)*(1+k)/2); // a size up from the chat log
     const me=R('talk');
     if(!talk.narrow&&!LAND&&mb&&me.b>mb.t-4&&r>mb.l-6&&mb.b>top){talk.narrow=true;talkPlace();return} // a long line would touch the Mount button
-    dy=Math.max(0,Math.round(me.b+6-parseFloat(getComputedStyle($('castbar')).top)))}
+    dy=Math.max(0,Math.round(me.b+6-parseFloat(getComputedStyle($('castbar')).top)))}}
   TALK_PUSH.forEach(id=>{const s=dy&&!(LAND&&id==='banner')?dy+'px':'';if($(id).style.marginTop!==s)$(id).style.marginTop=s})}
 // Taps: pointer events, not click, so a second finger works while your thumb steers.
 {let dn=null;
@@ -70,4 +84,5 @@ function talkPlace(){let dy=0;
     const b=was.closest('.tkbtns button');if(b){talkEnd(true,[...b.parentNode.children].indexOf(b));return}
     if(talk.i===talk.lines.length-1&&talk.opts.buttons||talk.lines[talk.i].wait)return; // waiting for a button, or for you to do it
     talkNext()});
+  talkEl.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false}); // no late click on what's under it (js/input.js)
   talkEl.addEventListener('pointercancel',()=>dn=null)}

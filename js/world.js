@@ -309,7 +309,7 @@ function checkPortals(){
     const G=player.exitGuard;if(G&&time-player.exitGuardT>=1){player.exitGuard=null;if(ex===G)player.atExit=null}
     if(ex!==player.atExit){player.atExit=ex;if(ex&&ex!==player.exitGuard){
       // Built areas link straight through. You can leave with mobs on you (owner, Nov 19): reaching the edge is fair, and they reset behind you.
-      if(ZONE_OF[ex.to]){if(inCombat())log('You slip away. What was chasing you loses your trail.','#9aa');enterZone(ZONE_OF[ex.to],A.id,ex.at,ex.land)}
+      if(ZONE_OF[ex.to]){if(inCombat())log('You slip away. What was chasing you loses your trail.','#9aa');if(ex.join)joinCross(A,ex);else enterZone(ZONE_OF[ex.to],A.id,ex.at,ex.land)}
       else if(ex.to==='chapel')log('The road north leads on to an old chapel. It is not built yet.','#9aa');
       else if(ex.to==='dungeon1_old')log('The chapel door is barred from within. Chanting carries through the wood. (Brother Malrec\'s halls come in the next release.)','#f0c890');
       else log('This way is not built yet.','#9aa');}}
@@ -907,8 +907,8 @@ function openChest(A,ch){
 // A map's things can hold "critter <kind> x y [n]" (tile units, decimals fine, docs/map-format.md):
 // crow (perches, flies off the screen when you come close, flies back in later: js/crows.js), frog (sits by the water, plops in when you
 // come close), moth (n of them circling a light), owl (sits on a branch, blinks, turns its head to watch you), bat
-// (flutters round a belfry), firefly (drifts and blinks over a marsh, v0.59), rabbit (nibbles in a meadow, bolts
-// for the trees when you come close, v0.59), dog (Town 1: lies by the forge, lifts its head and barks when you come close),
+// (flutters round a belfry), firefly (drifts and blinks over a marsh, v0.59), rabbit and deer (graze, bolt into real
+// cover when you come close, wander back out of it later: js/critters.js), dog (Town 1: lies by the forge, lifts its head and barks when you come close),
 // fishjump (Dec 13: a fish leaps out of a pond now and then), bubbles (Dec 14: marsh gas rising and popping in a pond). Ripples on open water and smoke from a shack's chimney come with any area that has them.
 // Looks only: these use Math.random, never rng(), so they can't shift any game roll or sim result.
 const vr=(a,b)=>a+Math.random()*(b-a);
@@ -940,11 +940,6 @@ function nearWater(A,x,y){let best=null,bd=1e9;const tx=Math.floor(x/T),ty=Math.
   return best}
 // A critter's sound from where it is (js/ambience.js; Dec 13, owner: sounds come from what you see).
 function ambCrit(kind,c){if(typeof ambCritter==='function')ambCritter(kind,c.x,c.y)}
-// Where a startled rabbit runs (Dec 13): the nearest tree tile within ~6 tiles that's away from the player, or null.
-function rabbitCover(A,c,minD){const r=6,mn=(minD||0)*(minD||0),cx=Math.floor(c.x/T),cy=Math.floor(c.y/T),ax=c.x-player.x,ay=c.y-player.y;let best=null,bd=1e9;
-  for(let y=Math.max(0,cy-r);y<=Math.min(A.h-1,cy+r);y++){const row=A.rows[y];for(let x=Math.max(0,cx-r);x<=Math.min(A.w-1,cx+r);x++){
-    if('TFt'.indexOf(row[x])<0)continue;const tx=x*T+T/2,ty=y*T+T/2,dx=tx-c.x,dy=ty-c.y;if(dx*ax+dy*ay<0)continue;const dd=dx*dx+dy*dy;if(dd>=mn&&dd<bd){bd=dd;best={x:tx,y:ty}}}}
-  return best}
 // The snort and head toss (HS1, owner Dec 14), for paddock and stall horses alike. o.snort counts down to the next one
 // (8-15 s, a different start for every horse so they never toss together); when it runs out and the horse is free
 // (ready), o.toss counts up through the 4 toss frames. The snort sound plays as frame 2 comes on (head flung up, the
@@ -983,32 +978,7 @@ function updateAreaCritters(A,dt){
   cr.forEach(c=>{const d=Math.hypot(c.x-player.x,c.y-player.y),home=Math.hypot(c.hx-player.x,c.hy-player.y);c.t+=dt;
     if(c.kind==='crow')crowTick(A,c,dt,player.dead<=0?d:1e9,player.dead<=0?home:1e9); // off the screen and back to its perch (js/crows.js)
     else if(c.kind==='frog')frogTick(A,c,dt,player.dead<=0?d:1e9,player.dead<=0?home:1e9); // every frog swims off and climbs back out (owner, Dec 14 21:33)
-    else if(c.kind==='rabbit'){
-      // (v0.59) sits and nibbles, now and then hops a step; gets close and it bolts away from you and is gone in the trees.
-      if(c.st==='sit'){c.hop-=dt;if(c.hop<=0){c.hop=vr(1.5,5);if(Math.random()<0.4){const nx=c.hx+vr(-8,8),ny=c.hy+vr(-5,5);if(!blocked(nx,ny)){c.dir=nx>c.x?1:-1;c.x=nx;c.y=ny;c.jump=0.18}}else c.nib=0.6}
-        if(c.jump>0)c.jump-=dt;if(c.nib>0)c.nib-=dt;
-        if(d<40&&player.dead<=0){let a=Math.atan2(c.y-player.y,c.x-player.x)+vr(-0.5,0.5);
-          // (Dec 13, owner) dart for the nearest trees away from you and vanish into them, not into open ground
-          const tr=rabbitCover(A,c);if(tr)a=Math.atan2(tr.y-c.y,tr.x-c.x);
-          c.vx=Math.cos(a)*78;c.vy=Math.sin(a)*78;c.dir=c.vx>0?1:-1;c.st='run';c.t=0;c.hopN=0;ambCrit('rabbit',c)}}
-      else if(c.st==='run'){const nx=c.x+c.vx*dt,ny=c.y+c.vy*dt;c.jump=Math.abs(Math.sin(c.t*14))*3;
-        const hn=Math.floor(c.t*14/Math.PI);if(hn>(c.hopN||0)){c.hopN=hn;ambCrit('rabbit_hop',c)} // a soft skitter each time it lands
-        if(blocked(nx,ny)||c.t>2){c.st='gone';c.t=0;c.jump=0}else{c.x=nx;c.y=ny}} // into the undergrowth
-      else if(c.t>10&&home>130){c.st='sit';c.x=c.hx;c.y=c.hy;c.t=0}}
-    else if(c.kind==='deer'){
-      // (v0.81, Wolfwood) a doe grazing by the trail: head down, now and then up to listen. Come closer and she freezes and
-      // watches you; closer still and she bounds off into the trees and is gone until you've left.
-      if(c.st==='sit'){c.hop-=dt;if(c.hop<=0){c.hop=vr(2,6);c.up=Math.random()<0.35?vr(1,2.5):0;if(Math.random()<0.3){const nx=c.hx+vr(-10,10),ny=c.hy+vr(-5,5);if(!blocked(nx,ny)){c.dir=nx>c.x?1:-1;c.x=nx;c.y=ny}}}
-        if(c.up>0)c.up-=dt;c.alert=d<96&&player.dead<=0;if(c.alert)c.dir=player.x>c.x?1:-1;
-        if(d<56&&player.dead<=0){let a=Math.atan2(c.y-player.y,c.x-player.x)+vr(-0.4,0.4);
-          // (Dec 14, owner) she bounds off into the nearest trees away from you, like the rabbits, and is gone there
-          const tr=rabbitCover(A,c,96);c.cov=tr;if(tr)a=Math.atan2(tr.y-c.y,tr.x-c.x);c.vx=Math.cos(a)*92;c.vy=Math.sin(a)*92;c.dir=c.vx>0?1:-1;c.st='run';c.t=0;c.bn=0}}
-      else if(c.st==='run'){const nx=c.x+c.vx*dt,ny=c.y+c.vy*dt;c.jump=Math.abs(Math.sin(c.t*9))*4;
-        const bn=Math.floor(c.t*9/Math.PI);if(bn>(c.bn||0)){c.bn=bn;ambCrit('deer_hoof',c)} // a hoof each time a bound lands (owner, Dec 14)
-        const inCover=c.cov&&c.t>0.4&&Math.hypot(c.cov.x-c.x,c.cov.y-c.y)<8;
-        if(inCover)ambCrit('deer_cover',c); // (Dec 14, owner) a rustle and a branch snap as she crashes into the trees
-        if(inCover||(!c.cov&&blocked(nx,ny))||c.t>(c.cov?2.5:1.6)){c.st='gone';c.t=0;c.jump=0}else{c.x=nx;c.y=ny}}
-      else if(c.t>14&&home>170){c.st='sit';c.x=c.hx;c.y=c.hy;c.t=0}}
+    else if(c.kind==='rabbit'||c.kind==='deer')furTick(A,c,dt,player.dead<=0?d:1e9,player.dead<=0?home:1e9); // into real cover and back out of it (js/critters.js)
     else if(c.kind==='horse'){
       // (Town 1 draft 2) the wizard's horses in their paddock: graze, lift the head, swish the tail, now and then amble a
       // few steps (a horse tied at the rail stays put). They're tame: come close and they lift their heads and turn to look at you, they never bolt.
@@ -1131,10 +1101,9 @@ function drawFrog(c){const f=(x,y,w,h,col)=>{lx.fillStyle=col;lx.fillRect(Math.r
 function drawCrit(c){
   if(c.kind==='frog'){drawFrog(c);return}
   if(c.kind==='crow'){if(c.ground&&crowDown(c))drawCrow(c)}
-  else if(c.kind==='rabbit')critGrid(c.jump>0.5?RABBIT_HOP:c.nib>0&&Math.floor(time*8)%2?RABBIT_NIB:RABBIT,c.x,c.y-c.jump,c.dir);
+  else if(c.kind==='rabbit'||c.kind==='deer')drawFur(c);
   else if(c.kind==='dog')critGrid(dogFrame(c),c.x,c.y,c.dir);
-  else if(c.kind==='horse')drawHorse(HORSE_COATS[c.coat||0],horseState(c),c.x,c.y,c.dir);
-  else if(c.kind==='deer')critGrid(c.st==='run'?(c.jump>2?DEER_RUN:DEER):c.alert||c.up>0?DEER:DEER_GRAZE,c.x,c.y-(c.jump||0),c.dir)}
+  else if(c.kind==='horse')drawHorse(HORSE_COATS[c.coat||0],horseState(c),c.x,c.y,c.dir);}
 function drawAreaCritters(A,layer){
   if(!A.crit)return;const f=(x,y,w,h,col)=>{lx.fillStyle=col;lx.fillRect(Math.round(x),Math.round(y),w,h)};
   if(layer===0){
@@ -1168,11 +1137,10 @@ const FROG=['.k...k.','kEk.kEk','kgGGGgk','kgGGGgk','kk.k.kk'],FROG_JUMP=['.k...
   FROG_CLIMB=['.k...k.k','kEk.kEkg','kgGGGgkk','kgGGGgk.','kk..k...'],FROG_CLIMB2=['.k...k..','kEk.kEk.','kgGGGgk.','kgGGGgkg','.kk..k.k'];
 const CROW=['..kkk..','.kbbbky','kbhhbk.','kbbbbk.','.k.k...'],CROW_PECK=['.......','..kkk..','kbbbbk.','kbhhbky','.k.k...'];
 // Rabbit (v0.59), 8 x 6 facing right: long ears, a brown body with a lighter back, the white tail at the rear.
-const RABBIT=['.....kk.','....kRk.','.kkkkRRk','kwRRRRkk','krrrrrrk','.kk..kk.'],RABBIT_NIB=['........','....kk..','.kkkkRk.','kwRRRRkk','krrrrrrk','.kk..kk.'],RABBIT_HOP=['......kk','.....kRk','kkkkkkRR','wRRRRRkk','krrrrrk.','k.....k.'];
-// Deer (v0.81), 14 x 10 facing right: a doe, red-brown with a lighter back and a white tail; head up (listening), head down (grazing), bounding.
+const RABBIT=['.....kk.','....kRk.','.kkkkRRk','kwRRRRkk','krrrrrrk','.kk..kk.'],RABBIT_NIB=['........','....kk..','.kkkkRk.','kwRRRRkk','krrrrrrk','.kk..kk.'];
+// Deer (v0.81), 14 x 10 facing right: a doe, red-brown with a lighter back and a white tail; head up (listening), head down (grazing). Their running, hopping and walking frames are in js/critters.js.
 const DEER=['...........kk.','..........kLLk','..........kLkk','..k.......kLk.','.kwkkkkkkkLLk.','.kLLLLLLLLLk..','.kDDDDDDDDDk..','..kDDDDDDDk...','..kk.k..k.kk..','..k..k..k..k..'];
 const DEER_GRAZE=['..............','..............','..............','..k...........','.kwkkkkkkkkk..','.kLLLLLLLLLLk.','.kDDDDDDDDDLLk','..kDDDDDDDkLLk','..kk.k..k.kkk.','..k..k..k..k..'];
-const DEER_RUN=['...........kk.','..........kLLk','..........kLkk','..........kLk.','.kkkkkkkkkLLk.','kwLLLLLLLLLk..','.kDDDDDDDDDk..','..kDDDDDDDk...','.k...kk....k..','k.....kk....k.'];
 // Dog (Town 1, by the forge; redrawn Dec 13), 25 x 12 facing right, lying down the whole time (sphinx pose): a golden farm
 // dog (light gold back, gold body, dark gold ear and haunch line) with a white muzzle, chest, front paws and tail tip, so it
 // stands out on the dark dusk ground. Shapes that make it read: a raised head with a pointed ear ON TOP and a white muzzle

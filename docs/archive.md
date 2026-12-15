@@ -1704,3 +1704,21 @@ HR1. **Horse love pass (eventually):** janky bowed legs, a stray lump on the bod
 - v0.519 Art 2: flames hide behind you when you stand in front (FL1), horses snort and toss their heads (HS1), stable master sells the horse (SB1); 3 helpers
 - v0.517 Sound: fish sound as they leap out, not only landing; spells quieter and evened; Bellringer's Toll takes on the Sound showcase (S17)
 - Art 1 Dec 14: P8 armed round 6: east sword in the near hand, lowered (draft)
+
+## Trimmed by Art 2, Dec 15 (v0.570)
+- **Dec 14, 21:45** **Monster sound check** (Sound chat, S17b, owner): zombies quieter and one groan at a time, all monster cries evened, skeleton rattles steady, spells a teeny bit lower; howl, charge and squeal takes on the Sound showcase.
+- **v0.534** **Top frames + map exits** (Code chat, UI1 pilot + MAP1): matching Grave-iron frames with portraits, badges, cast bar, effect rows and a quest line; ways out always on the map, with levels on a tap; smoother map; the log names where you wake after dying.
+- **v0.537** **Every frog climbs back out; the lockbox is the graves' reward** (Art 2, GD1/CR1, owner's notes).
+- **v0.533** **The gravedigger's corner and the frog's rock** (Art 2, GD1, FROG1; 1 helper).
+- **v0.529** **All Zone 1 water is wadeable** (Code chat, GY1b, owner): the rat tunnel pool and the chapel's herb pond.
+- Desk Dec 14 23:10: three bot-watch clips (Enchanter, Necromancer, Druid) on the "Bot watch" page; found the Druid bot ignoring a loose monster (PT3); no game change
+- Desk Dec 14 22:50: group sims (duos first) planned for Zone 1's final walk, after the mana pass; no game change
+- Desk Dec 14 22:45: SH1 on Code's list: classes show bare until they wear a shield, dagger or quiver; no game change
+- Art 1 Dec 14 22:40: Paladin, Shadow Knight and Cleric in 8 directions, walk and main attack (draft, not in the game) (P8)
+- v0.545 Code: top frames a size up, portraits on the face; bars over monsters only for attacks from a distance (UI1, owner)
+- Sound Dec 14 22:40: the Skeleton King crumbles with sword and crown clanks, wolf snarl quieter; takes for his moves and the Bride's wail (S17)
+- Art 1 Dec 14 22:15: attacks and casts face what they hit while you run away, every class, teammates too (owner)
+- v0.541 Art 2: the frogs' croak redrawn: red mouth on the face, two beats, amber eyes (owner)
+- v0.543 Art 2: the frogs' croak: red mouth on the face, red eyes, the sound's two beats timed to it (owner)
+- v0.540 Code: monster spells fill an orange bar over their heads; the purple boss bar is gone (UI1, owner)
+- v0.539 Art 1: the Warrior's main swing in 8 directions with a steel trail, for you and teammates (P8)

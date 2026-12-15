@@ -17,6 +17,9 @@ const taps={};
 let pinch=null; // {a,b,d0}: two fingers on the map; spreading zooms in, squeezing zooms out
 const fingers={}; // where each finger on the map is right now
 function fingerDist(){const k=Object.keys(fingers);if(k.length<2)return 0;const a=fingers[k[0]],b=fingers[k[1]];return Math.hypot(a.x-b.x,a.y-b.y)}
+// A finger tap also sends a 'click' a moment later, to whatever is there by then: a window that just opened under your finger got
+// pressed (sideways, the gem cutter's window jumped to the Bank tab). Pointer events do all the work here, so no click is wanted.
+cv.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 cv.addEventListener('pointerdown',e=>{
   e.preventDefault();
   fingers[e.pointerId]={x:e.clientX,y:e.clientY};
@@ -73,7 +76,7 @@ function tapWorld(clientX,clientY,targetOnly){
   if(settings.move!=='tap')return; // only tap-to-walk walks on a ground tap
   // Find the way round trees and walls (js/path.js). tapGoal marks this walk as yours, so it paths; anything else that
   // sets tx (the sim's bots) keeps walking straight, and the sims stay the same.
-  const g=walkGoal(player,wx,wy);player.tx=g.x;player.ty=g.y;player.tapGoal=g;player.stuckT=0;player.sit=false;
+  const g=walkGoal(player,wx,wy);g.raw=[wx,wy];player.tx=g.x;player.ty=g.y;player.tapGoal=g;player.stuckT=0;player.sit=false;
 }
 // Keyboard (PC): WASD or arrows walk (update.js reads keys), the spell keys cast (1-8 unless rebound in Settings →
 // Keyboard & mouse), Tab / Shift+Tab pick targets, Esc closes the open window (or drops your target), C opens your

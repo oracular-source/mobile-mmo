@@ -400,6 +400,15 @@ W_UP =[0,1,1,0]*2                    # the body's bob (passing pose is highest)
 W_LAG=[0,0,1,0]*2                    # the beard tip rises a frame after the body (the beard stretches a pixel, then catches up)
 W_SWAY=[0,1,1,1,0,-1,-1,-1]          # which way the loose ends lean, front and back views
 W_LIFT=[0,0,0,1,2,2,2,1]             # the staff: planted three frames, carried forward through the other step
+# Front and back views (owner, Dec 14: his right foot looked funny north to south; keep the limp). What was wrong: the hem's corner
+# stuck out a pixel past his right side for three frames like a toe (on his left the staff hid it), the landing shoe grew to a
+# 2 x 2 block, the lifted one was a brown chip up in the robe, and the other shoe was usually missing. Now both shoes are always
+# 2 x 1 on the ground row: lit when nearer us, one shade darker when further off, tucked under the hem for two frames while swinging.
+# The limp is in the body: propped on the staff he rises for two frames and leans his head to it; on the other foot he only gets one.
+W_UPF =[0,1,1,0,0,1,0,0]
+W_LAGF=[0,0,1,0,0,0,0,0]
+W_LEAN=[0,1,1,0,0,0,0,0]             # head and hat a pixel toward the staff
+W_SHOE={False:'OOOzz..O',True:'zOOOO..z'}   # one shoe through its own 8 frames (it lands on frame 0); True = seen from behind
 def _wput(g,x,y,c):
     X,Y=x+BX+WPAD,y+BY
     if 0<=X<WGW and 0<=Y<GH: g[Y][X]=c
@@ -414,12 +423,12 @@ def _worb(g,x,y,k,back=0):           # the idle's orb: the light goes round it a
 def _wrow(g,x0,y,s):
     for i,c in enumerate(s):
         if c!='.': _wput(g,x0+i,y,c)
-def _what(g,rows,up,tipx):           # the hat rides the body; only its tip leans, a frame late
-    for y in (1,2,3,4): _wrow(g,0,y-up,rows[y])
-    _wrow(g,tipx,0-up,rows[0])
+def _what(g,rows,up,tipx,x=0):           # the hat rides the body; only its tip leans, a frame late
+    for y in (1,2,3,4): _wrow(g,x,y-up,rows[y])
+    _wrow(g,x+tipx,0-up,rows[0])
 def _wfacing(k,back):
     """Toward us (back=False) or away from us: the standing frame, and the same body seen from behind."""
-    up,lag,sw=W_UP[k],W_LAG[k],W_SWAY[k]; g=[['.']*WGW for _ in range(GH)]
+    up,lag,sw=W_UPF[k],W_LAGF[k],W_SWAY[k]; g=[['.']*WGW for _ in range(GH)]
     mir=lambda r: (r.ljust(12,'.')[:12])[::-1]
     std=[r.ljust(13,'.') for r in NPC['wizard']['frames'][0]]
     body=[r[:10]+'..' for r in std]                                    # without the staff side (x 10 up)
@@ -429,30 +438,25 @@ def _wfacing(k,back):
         hat=[mir(r) for r in hat]
         robe={5:'...BBBBBB...',6:'...VBBBBV...',7:'..VVVVVVVV..',8:'.VVVVVVVVVV.',9:'.VVVVVVVVVV.',10:'..VVVVVVVV..',11:'..VVVVVVVV..',12:'..VVVVYVVV..',13:'..VVVVVVVV..',14:'..VVVVVVVV..'}
     flip=(lambda x:11-x) if back else (lambda x:x)
-    # hem first: fixed on the ground line, swinging toward the foot that's forward
+    # hem first: fixed on the ground line, its corners still; only the fold swings toward the foot that's forward
     if back: sw=-sw
+    ln=W_LEAN[k]*(-1 if back else 1)
     _wrow(g,0,12,robe[12])
     for y in (13,14): _wrow(g,0,y,robe[y])
-    side=1 if sw>0 else -1
-    if sw: _wput(g,10 if sw>0 else 1,14,'V'); _wput(g,2 if sw>0 else 9,14,'.')
     for y in (13,14): _wput(g,{0:5,1:6,-1:4}[sw] if y==14 else 5,y,'v')       # one fold down the middle that swings with the hem
     # body
     if up: _wrow(g,0,11,'..VVVVVVVV..')
     for y in range(5,12):
         r=robe[y]
         if not back and y in (10,11): r='..VVVVVVVV..'
-        _wrow(g,0,y-up,r)
+        _wrow(g,ln if y<7 else 0,y-up,r)
     if not back:                                                       # beard tip: a frame late, swinging a pixel
         bs=W_SWAY[(k-1)%8]; _wrow(g,0,10-up,'....BBBB'); _wrow(g,bs if k%4 in (2,3) else 0,11-lag,'.....BB')
         if up and not lag: _wrow(g,0,10,'....BBBB')
-    _what(g,hat,up,(1 if sw>0 else 0)*(-1 if back else 1))
-    # shoes: the front foot is the big one toward us; from behind it's the trailing heel
-    R,L=(flip(3),flip(4)),(flip(7),flip(8)); R,L=sorted(R),sorted(L)
-    st=['F','M','M','M','H','H','T','T'] if not back else ['H','M','M','M','F','T','H','H']
-    for xs,s in ((R,st[k]),(L,st[(k+4)%8])):
-        for x in xs:
-            if s in 'FM': _wput(g,x,15,'O')
-            if s in 'FT': _wput(g,x,14,'O')
+    _what(g,hat,up,(1 if sw>0 else 0)*(-1 if back else 1),ln)
+    # shoes: same two pixels on the ground row as when he stands
+    for xs,c in (((3,4),W_SHOE[back][k]),((7,8),W_SHOE[back][(k+4)%8])):
+        for x in xs: _wput(g,flip(x),15,c)
     # free arm: hand swings a pixel, opposite to its own foot
     ah=10+(1 if k in (3,4,5) else 0)-up; _wput(g,flip(1),ah,'s'); _wput(g,flip(1),ah-1,'V')
     # the staff, straight up and down, lifted and set down; his hand stays on it
@@ -504,7 +508,7 @@ def _wside(k,west):
     return g
 def wizard_walk(): return {'s':[_wfacing(k,False) for k in range(8)],'n':[_wfacing(k,True) for k in range(8)],
                            'e':[_wside(k,False) for k in range(8)],'w':[_wside(k,True) for k in range(8)]}
-WALKS={'wizard':dict(views=wizard_walk,ms=WMS,pace=WPACE,ox=WPAD,pal={'v':'#341c4e'})}   # v: one shade under his robe, for the fold that swings in the hem
+WALKS={'wizard':dict(views=wizard_walk,ms=WMS,pace=WPACE,ox=WPAD,pal={'v':'#341c4e','z':'#2a221c'})}   # v: one shade under his robe, for the fold that swings in the hem; z: the shoe that's further off
 
 if __name__=='__main__':
     out='art/drafts/townsfolk-draft2'; ids=list(NPC); S=8
@@ -527,14 +531,14 @@ if __name__=='__main__':
 
 # ---- Game export (v0.157): python3 tools/townsfolk_draft.py --game -> js/data/townsfolk.js (numbers only).
 LINES = {
-  'smith': ["Iron, fire and patience. That's the whole trade.", "Lost a fight? Go find your soul before it gets cold out there.", "Mind the sparks."],
+  'smith': ["Iron, fire and patience. That's the whole trade.", "Lost a fight? Go find your soul before it gets cold out there.", "Mind the sparks.", "The dog's not for sale. I've been asked."],
   'gems': ["An orb, a steady hand and a good eye. That's all enchanting is.", "Plus five is as far as any steel will take it. I've tried.", "Hold still, the light's just right."],
-  'bank': ["Your things are safe with me. Safer than with you, out there.", "Deposits, withdrawals. No questions asked. Well, a few.", "Heads I keep it, tails you lose."],
-  'marrow': ["Rat whiskers, beetle shells, old bones... bring them to me, I buy it all.", "They say Old Gnawbone ate a whole cart once. Wheels and all.", "Orbs? I've a few. Not cheap, mind."],
+  'bank': ["Your things are safe with me. Safer than with you, out there.", "Deposits, withdrawals. No questions asked. Well, a few.", "Heads I keep it, tails you lose.", "Every coin counted. Twice, on a slow day."],
+  'marrow': ["Rat whiskers, beetle shells, old bones... bring them to me, I buy it all.", "They say Old Gnawbone ate a whole cart once. Wheels and all.", "Orbs? I've a few. Not cheap, mind.", "One person's junk is another person's... also junk. But I'll buy it."],
   'fisher': ["Shh. You'll scare the fish.", "Big beetle lives out past the marsh, north-west, by a still pond. Shell like an anvil. I don't fish there any more.", "Twenty years on this creek. Caught a boot once. Good boot."],
   'stable': ["Fine steeds, every one. Not cheap. Worth every coin.", "Mind the back end of that one. She kicks."],
   'digger': ["Folk keep on about some floating eye. Never seen it. Seen plenty of the dead get up, though.", "Dig 'em down, they climb back up. Job for life."],
-  'wizard': ["Ah, you're up. The dead won't stay buried; my orb will call you when I need you.", "Horses? Ask the stable master. I just keep him in business.", "Mind the orb. It bites."],
+  'wizard': ["Ah, you're up. The dead won't stay buried; my orb will call you when I need you.", "Horses? Ask the stable master. I just keep him in business.", "Mind the orb. It bites.", "Another one fell out of the sky this morning. You lot are multiplying.", "Don't stand in the fire. People always stand in the fire."],
 }
 def outlined(g):   # a grid -> text rows with the 1 px black outline
     W,H=len(g[0])+2,len(g)+2;G=[['.']*W]+[['.']+r+['.'] for r in g]+[['.']*W]

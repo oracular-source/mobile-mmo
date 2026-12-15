@@ -1,6 +1,82 @@
 [
  {
-  "version": "v0.567",
+  "version": "v0.570",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "1 for 1 borders",
+  "file": "v0.570-border-in.gif",
+  "title": "LIVE: crossroads into Wolfwood, 1 for 1",
+  "note": "Wolfwood is already there ahead of you: its real trees, road, lantern and bones. Crossing does not move anything. Wolves kept out of the film.",
+  "ask": [
+   "Is this what you meant? Then Wolfwood to the chapel is next.",
+   "Wolves still appear about 5 steps ahead the moment you cross. Should you see them before you get there?"
+  ]
+ },
+ {
+  "version": "v0.570",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "1 for 1 borders",
+  "file": "v0.570-border-back.gif",
+  "title": "LIVE: and back to the crossroads",
+  "note": "The bridge and the creek are in view before you cross."
+ },
+ {
+  "version": "v0.570",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Talk panel",
+  "file": "v0.570-talk-town.gif",
+  "title": "LIVE: everyone talks in the panel",
+  "note": "The smith only talks; the gem cutter and the wizard also open their window with the same tap. Filmed just before the new bags and menus went in; the panel now sits on top of those too.",
+  "ask": [
+   "The stable master talks in the panel and also has a quote inside his window. Take out the quote in the window?"
+  ]
+ },
+ {
+  "version": "v0.570",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Deer and rabbits",
+  "file": "v0.570-rabbit.gif",
+  "title": "LIVE: a rabbit hides and comes back",
+  "note": "Bolts into the trees, hides, hops back out, sniffs, settles. Filmed brighter than the game; time away shortened."
+ },
+ {
+  "version": "v0.570",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Deer and rabbits",
+  "file": "v0.570-deer.gif",
+  "title": "LIVE: two deer hide and come back",
+  "note": "The glade by the hunter's camp in Wolfwood. Filmed brighter than the game; time away shortened.",
+  "ask": [
+   "In the real game at night: should deer and rabbits be a touch lighter?"
+  ]
+ },
+ {
+  "version": "v0.570",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "The wizard's walk",
+  "file": "v0.570-wizwalk-foot.gif",
+  "title": "His feet, before and after",
+  "note": "Toward us, then away. Both shoes stay even; the limp is in his body now.",
+  "ask": [
+   "Is the limp strong enough going up and down the screen?"
+  ]
+ },
+ {
+  "version": "v0.570",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "The wizard's walk",
+  "file": "v0.570-wizwalk-views.gif",
+  "title": "All four ways together",
+  "note": "East and west have not changed."
+ },
+ {
+  "version": "v0.564",
   "date": "2026-12-14",
   "tag": "Character: 8 directions, light fighters",
   "lane": "animation",
@@ -177,7 +253,8 @@
   "ask": [
    "His lines also stay in the chat log, as today. Keep that, or panel only?",
    "Happy with it? Then everyone else in town gets the same panel."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.559",
@@ -189,7 +266,8 @@
   "note": "Standing, toward us, away, east, west. The specks on the ground slide at true speed.",
   "ask": [
    "Does his walk look right, so Code can build the tutorial on it?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.559",
@@ -201,7 +279,8 @@
   "note": "Real game, true speed. He only does this when the tutorial calls him; today he stays at his orb.",
   "ask": [
    "When he stops he always turns to face you. Fine?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.559",
@@ -213,7 +292,8 @@
   "note": "The gravedigger's corner. They fly right off the screen, then fly back in and land. Only the time away is shortened for the clip.",
   "ask": [
    "Do the crows show up well enough in the dark graveyard?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.559",
@@ -234,7 +314,8 @@
   "note": "Sitting, take-off, flaps, glide, landing.",
   "ask": [
    "The sitting crow is the old picture. Redraw it to match the new flying ones?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.559",
@@ -246,7 +327,8 @@
   "note": "Your note: here and there along the circle he roams, six spots, pointing the way he walks. Real game, true speed.",
   "ask": [
    "Clear enough, or a touch darker?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.559",
@@ -258,7 +340,8 @@
   "note": "The trees, ground and road now match on both sides. The paw prints came off this road (your call). Wolves kept calm for the film.",
   "ask": [
    "Does it feel like one place now, so the other entrances get the same treatment?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.559",

@@ -32,3 +32,4 @@ Every asset in the game is listed here with its source and license.
 | tools/icon/takes/*.png (app icon drafts A/B/C) | Made by us (Claude, Art 2 chat, Dec 13), from the game's own sprites and palette | Original |
 | `icon-180.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (Oren's Eye app icon, Malrec's eye in his hood; `tools/icon/icons_r3.py`) | Made by us (Claude, Art 2 chat, Dec 13) | Original |
 | Wolf tracks (`js/area.js`), crow flying pictures (`js/crows.js`), the wizard's walk (`js/data/townsfolk.js`, drawn by `tools/townsfolk_draft.py`) (v0.559) | Original, made for this project | Owned by the project |
+| Deer and rabbit run, walk and sniff pictures (`js/critters.js`) (v0.570) | Original, made for this project | Owned by the project |

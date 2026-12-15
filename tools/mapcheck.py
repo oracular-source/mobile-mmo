@@ -53,6 +53,8 @@ def load_map(path):
     things = re.search(r'things\s*:\s*`(.*?)`', src, re.S).group(1)
     m['things'] = [l.split('#')[0].split() for l in things.splitlines()]
     m['things'] = [t for t in m['things'] if t]
+    j = re.search(r'^\s*join\s*:\s*\[(.*)\],?\s*$', src, re.M)   # joined borders (ED1): [side, to, dx, dy, from?, to?]
+    m['join'] = [(a, b, [int(v) for v in re.findall(r'-?\d+', c)]) for a, b, c in re.findall(r"\['(\w+)','(\w+)',([^\]]*)\]", j.group(1).replace(' ', ''))] if j else []
     m['labels'] = [l.strip().split(None, 3) for l in things.splitlines() if l.strip().startswith('label ')]
     return m
 
@@ -252,6 +254,36 @@ def check(m, tiles, objs):
                 W.append(f"{a['kind']} at {a['x']},{a['y']} and {b['kind']} at {b['x']},{b['y']} are two lights in one spot (one light per spot)")
     m.update(placed=placed, markers=markers, fogs=fogs, foot=foot, solid=solid, dist=dist)
     return E, W, m
+
+def check_joins(m):
+    """Joined borders (ED1): the rows both maps share must be the same tiles, and nothing may stand in them on the map that
+    doesn't draw them. The lower (or right) map draws the shared rows."""
+    E = []
+    for side, to, n in m['join']:
+        path = os.path.join(ROOT, 'js/data/maps', to + '.js')
+        if not os.path.exists(path): E.append(f'join {side}: no map called {to}'); continue
+        b, (dx, dy) = load_map(path), n[:2]
+        back = next((q for q in b['join'] if q[1] == m['id']), None)
+        if not back: E.append(f"join {side}: {to} has no join back to {m['id']}"); continue
+        if back[2][:2] != [-dx, -dy]: E.append(f'join {side}: {to} uses offset {back[2][:2]}, expected {[-dx, -dy]}')
+        if {side, back[0]} not in ({'north', 'south'}, {'west', 'east'}): E.append(f'join {side}: {to} answers with {back[0]}')
+        ns, mine, theirs = side in ('north', 'south'), n[2:] or [-999, 999], back[2][2:] or [-999, 999]
+        lo, hi = mine[0], mine[1] if len(mine) > 1 else 999
+        d = dx if ns else dy
+        lo, hi = max(lo, theirs[0] - d), min(hi, (theirs[1] if len(theirs) > 1 else 999) - d)
+        g, h = m['tiles'], b['tiles']; shared = []; W = len(g[0])
+        for y in range(len(g)):
+            for x in range(W):
+                if lo <= (x if ns else y) <= hi and 0 <= y + dy < len(h) and 0 <= x + dx < len(h[0]):
+                    shared.append((x, y))
+                    if g[y][x] != h[y + dy][x + dx]: E.append(f"join {side}: tile {x},{y} is {g[y][x]!r} here but {h[y + dy][x + dx]!r} in {to}")
+        rows = len({p[1] if ns else p[0] for p in shared})
+        if rows != 3: E.append(f'join {side}: the maps share {rows} rows, they need 3 (you step out 2 tiles clear of the way back)')
+        if side in ('south', 'east'):
+            for o in m.get('placed', []):
+                if any((x, y) in shared for x in range(o['x'], o['x'] + o['w']) for y in range(o['y'], o['y'] + o['h'])):
+                    E.append(f"{o['kind']} at {o['x']},{o['y']} stands in the rows {to} draws: put it in {to}'s map")
+    return E
 
 # ---------- drawing ----------
 def hexc(h, a=255): h = h.lstrip('#'); return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
@@ -665,6 +697,7 @@ def main():
     for p in paths:
         m = load_map(p)
         E, W, mm = check(m, tiles, objs)
+        E = E + check_joins(m)
         # exits between maps: the other map must exist and lead back here (by at= exit name, or any exit to this map)
         for t in m['things']:
             if t[0] != 'exit': continue

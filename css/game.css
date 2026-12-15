@@ -468,3 +468,11 @@ ul.keys{list-style:none;padding:0;margin:4px 0 6px;font-size:12px}ul.keys li{mar
 #talk .tkgo{text-align:right;font-size:.78em;line-height:1.3;color:#a19d93}
 #talk .tkbtns{display:flex;gap:6px}#talk .tkbtns button{flex:1;margin:5px 0 2px;min-height:34px;font-size:1em;color:#e8e4da;background:#24242a;border:1px solid #6a6a72;border-radius:2px;box-shadow:none}
 body.pcz #talk{zoom:var(--uiz)}
+/* Over an open window: the line sits on top of the card, as wide as it, and the card gives up the height (it scrolls inside).
+   A phone held sideways has no height to spare but empty sides, so there it stands left of the card and the window keeps its height
+   (on the smallest phones the card moves right a little to fit it). */
+.modal.talking{flex-direction:column;gap:6px}.modal.talking>.card{min-height:0}
+.modal #talk{position:relative;left:auto!important;top:auto!important;width:100%!important;max-width:380px;box-sizing:border-box;flex:none;background:rgba(17,17,21,.97)}
+@media (max-height:520px) and (min-width:560px){.modal.talking{flex-direction:row}.modal #talk{align-self:flex-start;width:auto!important;flex:0 1 226px}.modal.talking>.card{flex:0 0 auto;width:380px}}
+@media (max-height:520px) and (min-width:780px){.modal #talk{position:absolute;left:auto!important;right:calc(50% + 196px);top:calc(var(--hudH,64px) + 8px + env(safe-area-inset-top))!important;width:min(250px,calc(50% - 204px))!important}}
+.modal #talk.pin{position:absolute;left:var(--pl)!important;right:auto;top:var(--pt)!important;bottom:var(--pb);width:var(--pw)!important;max-width:none}

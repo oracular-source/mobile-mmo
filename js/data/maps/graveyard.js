@@ -146,8 +146,8 @@ spawn corpse 5-6 1 10 route=1,8;1,16
 spawn corpse 5-6 3 13 lying=2.5
 critter crow 5.5 10.2 1 high
 critter crow 3.5 10.2 1 high
-critter rabbit 6.5 22.6
-critter rabbit 3.4 20.6
+critter rabbit 7.4 22.9
+critter rabbit 2.4 20.9
 # secrets
 chest 27 41
 # a buried lockbox tucked against the firs by the graves: the reward for putting both corpses down (owner, Dec 14 21:33; was behind the shed)

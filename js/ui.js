@@ -585,8 +585,8 @@ function menuGo(g){
 function openModal(id){if(arranging)setArranging(false);document.querySelectorAll('.modal.show').forEach(m=>{if(m.id!==id&&m.id!=='intro')m.classList.remove('show')});
   document.querySelectorAll('.mback.out').forEach(b=>b.remove());
   $(id).classList.add('show');running=!pausing();if(id==='charUI'){newLoot=false;$('cbox').scrollTop=0;renderChar()}if(id==='orbUI')renderOrb();if(id==='stableUI')renderStable();
-  if(id==='menuUI')setMenuTab(forkDue()?'skills':'home')} // a waiting skill choice: open straight onto it
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{$(b.dataset.close).classList.remove('show');running=!pausing();selected=null}));
+  if(id==='menuUI')setMenuTab(forkDue()?'skills':'home');talkWatch()} // a waiting skill choice: open straight onto it; an open talk moves above the window (js/talk.js)
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{$(b.dataset.close).classList.remove('show');running=!pausing();selected=null;talkWatch()}));
 document.querySelectorAll('#sptabs button').forEach(b=>b.addEventListener('click',()=>setMenuTab(b.dataset.tab)));
 ['paneHome','paneMaps'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)menuGo(b.dataset.go)}));
 $('mback').addEventListener('click',()=>setMenuTab(MENU_PAGES[menuTab][1]));
@@ -645,13 +645,13 @@ function folkTap(n){if(Math.hypot(player.x-n.x,player.y-n.y)<FOLK_REACH){folkOpe
   const g=walkGoal(player,n.x,n.y+10);player.tx=g.x;player.ty=g.y;player.tapGoal=g;player.stuckT=0;player.sit=false;player.folkGoal={n:n,area:curArea()}}
 function folkOpen(n){const d=TOWNSFOLK[n.folk];player.dir=n.x>player.x?1:-1;
   if(n.folk==='wizard'&&(!wiz.orb||!wiz.gift)){wizardGift(n);return}
-  if(n.folk==='digger'){talkOpen(n,pick(d.lines));return} // TU1a pilot: he talks in the panel (js/talk.js), the others still in bubbles
+  // Everyone talks in the panel (TU1a, js/talk.js); bubbles are for guards and chatter. Whoever has a window opens it with the same
+  // tap, the line sitting above it. wizard: the quest line in his orb (v0.241). stable: your first horse (SB1, js/mount.js).
+  // The smith, Old Wick and the gravedigger only talk.
+  const win={wizard:'orbUI',stable:'stableUI',bank:'charUI',gems:'charUI',marrow:'charUI'}[n.folk];
+  if(win){if(win==='charUI'){charTab=n.folk==='bank'?'bank':n.folk==='gems'?'gear':'char';charSel=null}openModal(win)}
   // The gem cutter walks you through your first enchant (the hint on the character screen does the rest).
-  say(n,n.folk==='gems'&&wiz.orb&&!wiz.gemTip?"The wizard sent you? Tap a piece you're wearing and I'll show you.":pick(d.lines),true);
-  if(n.folk==='wizard'){openModal('orbUI');return} // the wizard talks you through the quest line in his orb (v0.241)
-  if(n.folk==='stable'){openModal('stableUI');return} // SB1 (owner, Dec 14): he sells your first horse (js/mount.js), not the wizard
-  if(n.folk==='fisher'||n.folk==='smith')return;    // they only talk (the smith mended gear until Nov 29, when repairs were cut; his new work comes later)
-  charTab=n.folk==='bank'?'bank':n.folk==='gems'?'gear':'char';charSel=null;openModal('charUI')}
+  talkOpen(n,n.folk==='gems'&&wiz.orb&&!wiz.gemTip?"The wizard sent you? Tap a piece you're wearing and I'll show you.":pick(d.lines),{win:win})}
 function renderChar(){
   document.querySelectorAll('#ctabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===charTab));
   // On a big desktop screen the window is enlarged by a fraction, so the pictures take the nearest size that is still whole pixels.
@@ -742,8 +742,8 @@ function makeOrb(){if(inv.dust<LOOT.dustPerOrb){log('You need '+LOOT.dustPerOrb+
 // get the same the next time they talk to him. Bags full: the Wizard's Orb still comes; the Enchant Orb waits for the next talk.
 function wizardGift(n){const first=!wiz.orb;wiz.orb=1;
   if(first){banner("Wizard's Orb",'Tap the orb at the top to open it',RAR.orb);log("The wizard gives you the Wizard's Orb. Tap the orb at the top of the screen to open it.",RAR.orb,'main')} // first, so its banner leads
-  if(giveItem('orb1',1,0,0,false,true)){sfx('loot_orb');wiz.gift=1;say(n,first?"Take my orb: it will call you when I need you. And this Enchant Orb: show it to the gem cutter.":"Here's that Enchant Orb. The gem cutter will show you what to do.",true)}
-  else say(n,"Take my orb: it will call you when I need you. Make room in your bags and I'll give you something else.",true);
+  if(giveItem('orb1',1,0,0,false,true)){sfx('loot_orb');wiz.gift=1;talkOpen(n,first?"Take my orb: it will call you when I need you. And this Enchant Orb: show it to the gem cutter.":"Here's that Enchant Orb. The gem cutter will show you what to do.")}
+  else talkOpen(n,"Take my orb: it will call you when I need you. Make room in your bags and I'll give you something else.");
   saveWiz();saveInv()}
 // A Journal item card: the same lines as a bag item's card (name, slot, rarity, stats, its pink trick), read-only. Gear takes
 // the level of the mob that drops it (item levels, v0.214), so stats are shown at that level, with what they grow to.

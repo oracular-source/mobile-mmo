@@ -1051,11 +1051,34 @@ function blendEdges(A,AT,ox,oy,DW,DH){if(!AT)return;const own=tintRGBA(A.tint);
     else if(side==='east'){x0=W-D;x1=W+9999;y0=-9999;y1=H+9999;gx0=W;gy0=0;gx1=W-D;gy1=0}
     else if(side==='north'){y0=-9999;y1=D;x0=-9999;x1=W+9999;gx0=0;gy0=0;gx1=0;gy1=D}
     else{y0=H-D;y1=H+9999;x0=-9999;x1=W+9999;gx0=0;gy0=H;gx1=0;gy1=H-D}
+    // A joined border (ED1): one long fade centred on the shared line, from our light to theirs, so both maps show the same light.
+    const J=(A.joins||[]).find(q=>q.on&&q.side===side&&MAPS[q.to].tint===to);if(J){const s=J.near?-1:1;if(J.ns){gy0=J.line-s*D;gy1=J.line+s*D;if(J.near)y0=gy1}else{gx0=J.line-s*D;gx1=J.line+s*D;if(J.near)x0=gx1}}
     if(r0!==undefined){if(side==='west'||side==='east'){y0=Math.max(y0,r0*T);y1=Math.min(y1,r1*T)}else{x0=Math.max(x0,r0*T);x1=Math.min(x1,r1*T)}
       if(r0===0){if(side==='west'||side==='east')y0=-9999;else x0=-9999}if(side==='west'||side==='east'?r1*T>=A.h*T:r1*T>=A.w*T){if(side==='west'||side==='east')y1=A.h*T+9999;else x1=A.w*T+9999}}
     const bx0=Math.max(0,x0-ox),by0=Math.max(0,y0-oy),bx1=Math.min(DW,x1-ox),by1=Math.min(DH,y1-oy);if(bx1<=bx0||by1<=by0)return;
-    const gr=dg.createLinearGradient(gx0-ox,gy0-oy,gx1-ox,gy1-oy);gr.addColorStop(0,css(mid));gr.addColorStop(1,css(own));
+    const gr=dg.createLinearGradient(gx0-ox,gy0-oy,gx1-ox,gy1-oy);gr.addColorStop(0,css(J?nb:mid));gr.addColorStop(1,css(own));
     dg.clearRect(bx0,by0,bx1-bx0,by1-by0);dg.fillStyle=gr;dg.fillRect(bx0,by0,bx1-bx0,by1-by0)})}
+// An area's ground and its carried-on edges, seen from camera cX,cY on that area's own grid.
+function drawGround(world,cX,cY){
+  lx.drawImage(world,0,0);
+  // Past the map edges the ground carries on as a mirror of the edge instead of black (owner, v0.55 top and bottom; v0.76
+  // left, right and the corners): roads run on, grass and moss keep going. Areas keep ground-only edge strips (no buildings
+  // to double up); the older built-in maps mirror the whole edge. Corners mirror the top or bottom strip both ways.
+  {const H=world.height,W=world.width,eT=world.edgeTop||world,eB=world.edgeBot||world,eL=world.edgeLeft||world,eR=world.edgeRight||world;
+    const ht=Math.min(Math.ceil(-cY)+1,eT.height),hb=Math.min(Math.ceil(cY+VH-H)+1,eB.height),
+      wl=Math.min(Math.ceil(-cX)+1,eL.width),wr=Math.min(Math.ceil(cX+VW-W)+1,eR.width);
+    // m(img, sx,sy,w,h, flipX,flipY, dx,dy): copy a piece of a strip, mirrored about the map edge at dx / dy.
+    const m=(im,sx,sy,w,h,fx,fy,ex,ey)=>{if(w<=1||h<=1)return;lx.save();lx.translate(ex,ey);lx.scale(fx?-1:1,fy?-1:1);lx.drawImage(im,sx,sy,w,h,0,0,w,h);lx.restore()};
+    m(eT,0,0,eT.width,ht,0,1,0,0);                              // above the top edge
+    m(eB,0,eB.height-hb,eB.width,hb,0,1,0,2*H-(H-hb));          // below the bottom edge
+    m(eL,0,0,wl,eL.height,1,0,0,0);                             // left of the left edge
+    m(eR,eR.width-wr,0,wr,eR.height,1,0,2*W-(W-wr),0);          // right of the right edge
+    const cw=Math.min(wl,eT.width),cr=Math.min(wr,eT.width);
+    m(eT,0,0,cw,ht,1,1,0,0);                                    // top-left corner
+    m(eT,eT.width-cr,0,cr,ht,1,1,2*W-(W-cr),0);                 // top-right corner
+    m(eB,0,eB.height-hb,cw,hb,1,1,0,2*H-(H-hb));                // bottom-left corner
+    m(eB,eB.width-cr,eB.height-hb,cr,hb,1,1,2*W-(W-cr),2*H-(H-hb));} // bottom-right corner
+}
 // Flames in the depth sort (FL1, owner OK'd Dec 14). Fires, candles, torches, braziers, censers, glow caps and foxfire are
 // drawn after the lighting so they glow, which put every one of them over anyone standing in front of it (the hero's face
 // in the campfire). Each now has a sort line (by: its object's foot, set in area.js). Whoever the depth sort draws after
@@ -1128,27 +1151,11 @@ function render(){
   lx.fillStyle='#050507';lx.fillRect(0,0,VW,VH);
   if(shakeT>0){const k=shakeA*Math.min(1,shakeT/0.25);camX+=Math.round((Math.random()*2-1)*k);camY+=Math.round((Math.random()*2-1)*k)} // the Toll (v0.79)
   lx.save();lx.translate(-camX,-camY);
-  lx.drawImage(world,0,0);
-  // Past the map edges the ground carries on as a mirror of the edge instead of black (owner, v0.55 top and bottom; v0.76
-  // left, right and the corners): roads run on, grass and moss keep going. Areas keep ground-only edge strips (no buildings
-  // to double up); the older built-in maps mirror the whole edge. Corners mirror the top or bottom strip both ways.
-  {const H=world.height,W=world.width,eT=world.edgeTop||world,eB=world.edgeBot||world,eL=world.edgeLeft||world,eR=world.edgeRight||world;
-    const ht=Math.min(Math.ceil(-camY)+1,eT.height),hb=Math.min(Math.ceil(camY+VH-H)+1,eB.height),
-      wl=Math.min(Math.ceil(-camX)+1,eL.width),wr=Math.min(Math.ceil(camX+VW-W)+1,eR.width);
-    // m(img, sx,sy,w,h, flipX,flipY, dx,dy): copy a piece of a strip, mirrored about the map edge at dx / dy.
-    const m=(im,sx,sy,w,h,fx,fy,ex,ey)=>{if(w<=1||h<=1)return;lx.save();lx.translate(ex,ey);lx.scale(fx?-1:1,fy?-1:1);lx.drawImage(im,sx,sy,w,h,0,0,w,h);lx.restore()};
-    m(eT,0,0,eT.width,ht,0,1,0,0);                              // above the top edge
-    m(eB,0,eB.height-hb,eB.width,hb,0,1,0,2*H-(H-hb));          // below the bottom edge
-    m(eL,0,0,wl,eL.height,1,0,0,0);                             // left of the left edge
-    m(eR,eR.width-wr,0,wr,eR.height,1,0,2*W-(W-wr),0);          // right of the right edge
-    const cw=Math.min(wl,eT.width),cr=Math.min(wr,eT.width);
-    m(eT,0,0,cw,ht,1,1,0,0);                                    // top-left corner
-    m(eT,eT.width-cr,0,cr,ht,1,1,2*W-(W-cr),0);                 // top-right corner
-    m(eB,0,eB.height-hb,cw,hb,1,1,0,2*H-(H-hb));                // bottom-left corner
-    m(eB,eB.width-cr,eB.height-hb,cr,hb,1,1,2*W-(W-cr),2*H-(H-hb));} // bottom-right corner
+  drawGround(world,camX,camY);
+  if(curArea())joinGround(curArea()); // ED1: past a joined border, the neighbour's own ground (js/join.js)
   if(curArea())floodDraw(curArea()); // water rising or draining, drawn in smoothly between floor paints
   if(curArea())drawAreaCritters(curArea(),0); // frogs, ripples, crows on the ground (v0.49)
-  if(curArea())drawAreaFog(curArea());
+  if(curArea()){drawAreaFog(curArea());joinFog(curArea())}
   if(zoneId==='over'){drawCamp();drawCritters();}
   if(zoneId==='dun'&&run.portal){const p=run.portal;lx.fillStyle='#7dffa6';for(let a=0;a<24;a++){if((a+Math.floor(time*8))%3===0)continue;const an=a/24*Math.PI*2;lx.fillRect(Math.round(p.x+Math.cos(an)*7),Math.round(p.y+Math.sin(an)*4),1,1)}lx.fillRect(Math.round(p.x)-1,Math.round(p.y)-1,2,2)}
   // Barred gates (v0.62, the chapel's east gate): two plank leaves in the wall with an iron-bound bar across, or swung open.
@@ -1221,6 +1228,7 @@ function render(){
   for(let i=0;i<mobs.length;i++)ents.push(mobs[i]);
   if(zoneId==='over')for(let i=0;i<npcs.length;i++)ents.push(npcs[i]);
   if(A0&&A0.folk)for(let i=0;i<A0.folk.length;i++)ents.push(A0.folk[i]); // Town 1's townsfolk
+  if(A0&&A0.folkPast)for(const n of A0.folkPast)ents.push(n); // ED1: someone standing past a joined border (looks only)
   if(pet)ents.push(pet);if(pet2)ents.push(pet2);if(decoy)ents.push(decoy);ents.push(player);peersHere().forEach(p=>{ents.push(p);(p.pets||[]).forEach(q=>ents.push(q))});if(net.state==='on')peers.forEach(p=>{if(p.dead&&p.z===zoneId)ents.push(p);if(p.dec&&p.z===zoneId)ents.push(p.dec)}); // fallen players lie where they fell (card A) // other players and their pets (multiplayer, js/net.js)
   if(A0){const tv=treesInView(A0);for(let i=0;i<tv.length;i++)ents.push(tv[i]);
     if(HB3_AREAS.has(A0.id))A0.chests.forEach(ch=>ents.push(ch._e||(ch._e={kind:'chest!',ch:ch,get x(){return ch.x},get y(){return ch.y}})));
@@ -1412,14 +1420,14 @@ function render(){
   dg.globalCompositeOperation='source-over';dg.clearRect(0,0,DW,DH);dg.fillStyle='rgba('+(AT?AT.col:'0,0,0')+','+(1-amb)+')';dg.fillRect(0,0,DW,DH);
   if(AR&&AR.blend)blendEdges(AR,AT,ox,oy,DW,DH);
   dg.globalCompositeOperation='destination-out';
-  if(baked)drawLightMap(dg,AR.lmCut,ox,oy,DW,DH,0,0);
+  if(baked){drawLightMap(dg,AR.lmCut,ox,oy,DW,DH,0,0);joinLight(AR,'lmCut',dg,ox,oy,DW,DH,0,0)}
   lights.forEach(l=>dg.drawImage(lightStamp(l.r,amb,'cut'),l.x-ox-l.r-1,l.y-oy-l.r-1));
   dg.fillStyle='rgba(0,0,0,0.5)';for(let i=0;i<ringCut.length;i+=2)dg.fillRect(ringCut[i]-ox,ringCut[i+1]-oy,1,1); // the target ring: half the darkness, faint but findable
   dg.globalCompositeOperation='source-over';
   lx.save();lx.translate(-camX,-camY);
   lx.drawImage(dark,ox,oy);
   lx.globalCompositeOperation='lighter';
-  if(baked){drawLightMap(lx,AR.lmGlow,ox,oy,DW,DH,ox,oy);
+  if(baked){drawLightMap(lx,AR.lmGlow,ox,oy,DW,DH,ox,oy);joinLight(AR,'lmGlow',lx,ox,oy,DW,DH,ox,oy);
     // Fire flickers: a small warm glow near each flame breathes with the flicker (kept small so it never reaches past a wall).
     AR.lights.forEach(l=>{if(!(l.w>0)||(l.ent&&!malEntLit(l))||l.x<camX-l.r||l.x>camX+VW+l.r||l.y<camY-l.r||l.y>camY+VH+l.r)return;const a=(fl-0.95)*3;if(a<=0)return;
       const r=Math.max(6,Math.round(l.r*0.45));lx.globalAlpha=a*l.w/255;lx.drawImage(lightStamp(r,amb,'warm'),Math.round(l.x)-r-1,Math.round(l.y)-r-1)})}
