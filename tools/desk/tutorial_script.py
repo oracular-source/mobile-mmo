@@ -13,7 +13,7 @@ SCENES = [
  dict(id='wake', title='1. The crossroads: you arrive',
   when='A brand-new character appears at the crossroads, next to the wizard. The panel opens on its own.',
   lines=[
-   (W, "Well, well. Looks like we have a new wanderer.", ''),
+   (W, "Well, well, well. Looks like we have another one.", ''),
    (W, "Where are you from?", 'A short beat: you say nothing. The wizard does all the talking (owner: we just show up).'),
    (W, "Doesn't matter. Nobody ever does.", ''),
    (W, "Can't count how many wandering souls this week. Must be the rift.", "\"The rift\" is a story hook, never explained here."),

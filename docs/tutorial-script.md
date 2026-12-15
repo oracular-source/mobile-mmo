@@ -5,7 +5,7 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 ## 1. The crossroads: you arrive
 *When:* A brand-new character appears at the crossroads, next to the wizard. The panel opens on its own.
 
-- **The wizard:** Well, well. Looks like we have a new wanderer.
+- **The wizard:** Well, well, well. Looks like we have another one.
 - **The wizard:** Where are you from?  _(A short beat: you say nothing. The wizard does all the talking (owner: we just show up).)_
 - **The wizard:** Doesn't matter. Nobody ever does.
 - **The wizard:** Can't count how many wandering souls this week. Must be the rift.  _("The rift" is a story hook, never explained here.)_
