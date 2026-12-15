@@ -576,7 +576,7 @@ function renderMenuHome(){
   $('paneHome').innerHTML='<div class="mtiles">'+menuTile('spells','m_book','#9a8f78','Spells')+menuTile('bags','m_bag','#8f6c48','Bags &amp; Gear')+menuTile('maps','m_map','#a08f66','Map &amp; Quests')+menuTile('settings','m_gear','#85858f','Settings')+'</div>'+
     '<button class="mslim" data-go="group"><span>Group</span><small>'+n+'</small></button>'}
 function renderMenuMaps(){const map=!!MM_ZONES[zoneId]; // the quest button says what you're on, in the quest line's own words (js/frames.js)
-  $('paneMaps').innerHTML='<div class="mtiles">'+menuTile('map','m_map','#a08f66','Map',map?zoneName(zoneId):'No map here',!map)+menuTile('quests','m_scroll','#a89a7c','Quests',wiz.orb?$('qline').lastChild.textContent:"Comes with the wizard's orb",!wiz.orb)+'</div>'}
+  $('paneMaps').innerHTML='<div class="mtiles">'+menuTile('map','m_map','#a08f66','Map',map?zoneName(zoneId):'No map here',!map)+menuTile('quests','m_scroll','#a89a7c','Quests',wiz.orb?$('qline').lastChild.textContent:"The wizard in town gives you one",!wiz.orb)+'</div>'}
 function setMenuTab(t){if(!MENU_PAGES[t])t='home';menuTab=t;
   const sp=t==='spells'||t==='skills',show=(id,on)=>{$(id).style.display=on?'':'none'};
   $('menuUI').dataset.page=t;$('mtitle').textContent=MENU_PAGES[t][0];show('mback',t!=='home');
@@ -627,7 +627,7 @@ const atBank=()=>nearFolk('bank');
 const ITEM_PIC={},BADGE_PIC={};
 function gridPic(rows,col){const c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const g=c.getContext('2d');
   rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.'){g.fillStyle=col(r[x]);g.fillRect(x,y,1,1)}});return c.toDataURL()}
-function itemPic(id){const I=ITEM_ICONS[id];if(!I)return '<span class="noic">'+ITEMS[id].name+'</span>'; // a new item without a picture yet
+function itemPic(id){const I=ITEM_ICONS[id]||ITEM_ICONS[ITEMS[id].pic];if(!I)return '<span class="noic">'+ITEMS[id].name+'</span>'; // a new item without a picture yet
   return '<img class="iic" alt="" draggable="false" src="'+(ITEM_PIC[id]||(ITEM_PIC[id]=gridPic(I[0].split('|'),c=>I[1][c]||ITEM_ICON_PAL[c])))+'">'}
 // Better, worse or the same as what you wear, as a small mark on the square. Uses the game's own idea of an upgrade for your
 // class (gearScore, js/sim.js), with enchants counted like the card's comparison does. Nothing on gear your class can't use.
@@ -656,6 +656,7 @@ const orbRow=()=>{const h=(inv.dust>=LOOT.dustPerOrb?'<button data-act="makeorb"
 function folkTap(n){if(Math.hypot(player.x-n.x,player.y-n.y)<FOLK_REACH){folkOpen(n);return}
   const g=walkGoal(player,n.x,n.y+10);player.tx=g.x;player.ty=g.y;player.tapGoal=g;player.stuckT=0;player.sit=false;player.folkGoal={n:n,area:curArea()}}
 function folkOpen(n){const d=TOWNSFOLK[n.folk];player.dir=n.x>player.x?1:-1;
+  if(n.folk==='wizard'&&tutOn()){tutTap(n);return}
   if(n.folk==='wizard'&&(!wiz.orb||!wiz.gift)){wizardGift(n);return}
   // Everyone talks in the panel (TU1a, js/talk.js); bubbles are for guards and chatter. Whoever has a window opens it with the same
   // tap, the line sitting above it. wizard: the quest line in his orb (v0.241). stable: your first horse (SB1, js/mount.js).
@@ -754,9 +755,9 @@ function makeOrb(){if(inv.dust<LOOT.dustPerOrb){log('You need '+LOOT.dustPerOrb+
 // The wizard's first talk (owner, Nov 29): one Enchant Orb and the Wizard's Orb, and off to the gem cutter. Older characters
 // get the same the next time they talk to him. Bags full: the Wizard's Orb still comes; the Enchant Orb waits for the next talk.
 function wizardGift(n){const first=!wiz.orb;wiz.orb=1;
-  if(first){banner("Wizard's Orb",'Tap the orb at the top to open it',RAR.orb);log("The wizard gives you the Wizard's Orb. Tap the orb at the top of the screen to open it.",RAR.orb,'main')} // first, so its banner leads
-  if(giveItem('orb1',1,0,0,false,true)){sfx('loot_orb');wiz.gift=1;talkOpen(n,first?"Take my orb: it will call you when I need you. And this Enchant Orb: show it to the gem cutter.":"Here's that Enchant Orb. The gem cutter will show you what to do.")}
-  else talkOpen(n,"Take my orb: it will call you when I need you. Make room in your bags and I'll give you something else.");
+  if(first){banner('Seeing Stone','Tap it at the top to open it',RAR.orb);log('The wizard gives you a Seeing Stone. Tap it at the top of the screen to open it.',RAR.orb,'main')} // first, so its banner leads
+  if(giveItem('orb1',1,0,0,false,true)){sfx('loot_orb');wiz.gift=1;talkOpen(n,first?"Take this Seeing Stone: it will call you when I need you. And this Enchant Orb: show it to the gem cutter.":"Here's that Enchant Orb. The gem cutter will show you what to do.")}
+  else talkOpen(n,"Take this Seeing Stone: it will call you when I need you. Make room in your bags and I'll give you something else.");
   saveWiz();saveInv()}
 // A Journal item card: the same lines as a bag item's card (name, slot, rarity, stats, its pink trick), read-only. Gear takes
 // the level of the mob that drops it (item levels, v0.214), so stats are shown at that level, with what they grow to.

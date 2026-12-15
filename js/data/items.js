@@ -18,7 +18,7 @@ const ITEMS={
   // Enchanting (v0.100, Items lane): orbs raise a worn item one step (+1 to +5); unwanted gear breaks into dust, enough dust makes an orb.
   // One orb tier for now (Zone 1); higher tiers and merging 3 into 1 come with Zone 2.
   orb1:{name:'Enchant Orb',rar:'orb',value:100,stack:true,desc:"Enchant orb · at the gem cutter in Town 1, raise a worn item one step (+1 to +5)"},
-  dust:{name:'Orb Dust',rar:'orb',value:1,stack:true,desc:"Orb dust · from gear you break down; 40 of it makes an Enchant Orb (tap the Wizard's Orb)"},
+  dust:{name:'Orb Dust',rar:'orb',value:1,stack:true,desc:"Orb dust · from gear you break down; 40 of it makes an Enchant Orb (tap the Seeing Stone)"},
   cap:{name:'Cloth Cap',slot:'head',rar:'common',ac:1,value:6},
   robe:{name:'Frayed Robe',slot:'chest',rar:'common',ac:2,wis:1,value:10,cls:'caster'},
   legs:{name:'Patched Leggings',slot:'legs',rar:'common',ac:1,value:6},
@@ -26,6 +26,8 @@ const ITEMS={
   gloves:{name:'Rough Gloves',slot:'hands',rar:'common',ac:1,value:5},
   oakstaff:{name:'Oak Staff',slot:'weapon',rar:'common',int:1,value:8,cls:'caster',wt:'staff',look:1},
   charm:{name:'Bone Charm',slot:'offhand',rar:'common',wis:1,value:8,cls:'caster'},
+  // The wizard's present to every new character (TU1): one +1 that suits your class. Never drops.
+  tring_str:{name:"Wanderer's Band",slot:'ring',rar:'common',str:1,value:1,starter:1,pic:'cring'},tring_int:{name:"Wanderer's Band",slot:'ring',rar:'common',int:1,value:1,starter:1,pic:'cring'},
   cring:{name:'Copper Ring',slot:'ring',rar:'common',sta:1,value:8},
   mosscap:{name:'Mossweave Cap',slot:'head',rar:'uncommon',ac:2,wis:1,value:20},
   barkrobe:{name:'Barkweave Robe',slot:'chest',rar:'uncommon',ac:3,sta:1,wis:2,value:35,cls:'caster'},

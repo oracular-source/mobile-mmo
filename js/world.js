@@ -34,14 +34,14 @@ function folkWalkUp(){const f=player.folkGoal;if(!f)return;
 // the tutorial's steps (TU1) will. folkWalk(n, points, speed, then): n = someone in curArea().folk, or their id ('wizard');
 // points = [[x,y],...] in tiles like the map's npc lines (he walks straight from one to the next, so route him round things
 // yourself); speed in px/s (left out: their own pace, the same as yours on foot); then() runs on arrival, when they're back to
-// their idle. folkStop(n) halts them where they are. Looks only and only on this screen: no dice, nothing sent to other players.
+// their idle. n.walk.hold = true makes them stop and stand for a moment (the tutorial: he waits for you). folkStop(n) halts them where they are. Looks only and only on this screen: no dice, nothing sent to other players.
 function folkWalk(n,points,speed,then){
   if(typeof n==='string'){const A=curArea();n=A&&A.folk&&A.folk.find(f=>f.folk===n)}
   const w=n&&TOWNSFOLK[n.folk].walk;if(!w||!points.length)return null;
   n.walk={pts:points.map(p=>[p[0]*T,p[1]*T]),spd:speed||w.pace,then:then,view:'s',ms:0};return n}
 function folkStop(n){n.walk=null}
 function folkTick(dt){const A=curArea();if(!A||!A.folk)return;
-  for(const n of A.folk){const w=n.walk;if(!w)continue;let left=w.spd*dt;
+  for(const n of A.folk){const w=n.walk;if(!w||w.hold)continue;let left=w.spd*dt;
     while(left>0&&w.pts.length){const p=w.pts[0],dx=p[0]-n.x,dy=p[1]-n.y,d=Math.hypot(dx,dy);
       if(d>0.01)w.view=Math.abs(dx)>=Math.abs(dy)?(dx>0?'e':'w'):(dy>0?'s':'n'); // diagonals use the nearest of the four views
       if(d<=left){n.x=p[0];n.y=p[1];left-=d;w.pts.shift()}else{n.x+=dx/d*left;n.y+=dy/d*left;left=0}}

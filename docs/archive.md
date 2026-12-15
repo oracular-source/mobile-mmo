@@ -1743,3 +1743,12 @@ HR1. **Horse love pass (eventually):** janky bowed legs, a stray lump on the bod
 - **Dec 14, 22:05** **Howl, charge, shriek** (Sound chat, S17, owner's picks): Greyfang howls, the boar's hooves pound as it charges, Old Gnawbone shrieks; wolf snarl a little lower.
 - v0.555 Sound: the Skeleton King growls when he spots you and his hits land heavy; takes for the Prior, Malrec and the cult (S17)
 - v0.553 Code: the quest orb: the orb starts the quest line, no orb button; effects on one row (UI1, owner)
+- v0.560 Sound: Malrec's candle wisps work again; sounds for the Prior's hands, Candle Wake and the cult's bolts (S17)
+- Art 1 Dec 14 23:45: Rogue, Monk, Ranger and Bard in 8 directions, walk and main attack (draft, not in the game); 4 helpers (P8)
+- v0.562 Art 1: Rogue, Monk, Ranger and Bard in 8 directions, walk and main attack; arrows leave the bow toward the enemy (P8, owner OK'd)
+- v0.563 Code: bigger minimap, sword panel (Pick next, Auto, Chat log), see-through chat, log holds still (UI1, owner)
+- v0.564 Sound: takes for the menders, Ember Brand, Fire Ring, the vanishing bosses and the gravedigger's voice (showcase only; S17, VB1)
+- **Dec 14, 22:40** **The King crumbles** (Sound chat, S17, owner): the Skeleton King's death has its sounds (crumble, sword, crown); wolf snarl clearly quieter; takes for his other moves and the Bride's wail on the Sound showcase.
+- **v0.545** **Frames a size up** (Code chat, owner picked B): bigger text, portraits on the face; bars over monsters only for attacks from a distance, the boar's charge included.
+- **v0.551** **The King's and the Bride's moves have sounds** (Sound chat, S17, owner's picks): Bone Throw, head rip, bats, her scream with the ground breaking open; no crown sound on his death.
+- **v0.548** **Portraits cropped by the owner** (Code chat): 35 of 44 set by hand; yours shows armour, no weapon.

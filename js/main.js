@@ -49,7 +49,7 @@ function spotNow(){if(!started||simState.busy)return null;const k=AREA_OF[zoneId
   if(A.instance)return instanceDoor(k);
   if(player.dead>0||inCombat())return {z:zoneId};
   return {z:zoneId,x:Math.round(player.x),y:Math.round(player.y)}}
-function saveSpot(){if(spotHold)return;const s=spotNow();if(!s)return;const j=JSON.stringify(s);if(j===spotLast)return;spotLast=j;store.set(SPOTKEY,s)}
+function saveSpot(){if(spotHold||tutTest)return;const s=spotNow();if(!s)return;const j=JSON.stringify(s);if(j===spotLast)return;spotLast=j;store.set(SPOTKEY,s)}
 function spotTick(dt){if(!started)return;spotT+=dt;if(zoneId!==spotZ){spotZ=zoneId;spotT=0;saveSpot();return}if(spotT>=3){spotT=0;saveSpot()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSpot()});
 window.addEventListener('pagehide',saveSpot);
@@ -68,6 +68,7 @@ function resumeSpot(){const s=store.get(SPOTKEY,null);if(!s||typeof s.z!=='strin
 function startGame(){$('intro').classList.remove('show');running=true;if(started)return; // Change class → same class just resumes where you were
   started=true;log('Welcome, '+C.name+'.','#7dffa6');if(player.lvl>1)log('Progress restored: level '+player.lvl+'.','#9aa');
   const q=location.search,ua=/[?&]area=/.test(q);
+  if(!ua&&!/[?&](level=|film\b)/.test(q)&&tutStart()){spotZ=zoneId;spotT=0;return} // a brand-new character: the wizard meets you (js/tutorial.js)
   if(ua||/[?&](level=|film\b)/.test(q)||!resumeSpot())enterZone(ZONE_OF[(q.match(/[?&]area=(\w+)/)||[])[1]]||'town'); // URL flags win; no saved spot: Town 1 by the hearth (v0.168)
   spotZ=zoneId;spotT=0;saveSpot()} // a waiting skill choice shows as a pulsing Menu (pauseWatch), never a window
 (function(){

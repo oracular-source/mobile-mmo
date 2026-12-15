@@ -1537,7 +1537,7 @@ function folkFrames(id){if(FOLK_IMG[id])return FOLK_IMG[id];const d=TOWNSFOLK[id
   FOLK_IMG[id]=d.frames.map(rows=>{const c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const g=c.getContext('2d');
     rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const ch=r[x];if(ch==='.')continue;g.fillStyle=d.pal[ch]||'#f0f';g.fillRect(x,y,1,1)}});return c});
   FOLK_IMG[id].total=d.seq.reduce((t,s)=>t+s[1],0);return FOLK_IMG[id]}
-function drawFolk(e){const d=TOWNSFOLK[e.folk],im=folkFrames(e.folk),w=e.walk,seq=w?d.walk.views[w.view]:d.seq; // walking (folkWalk, js/world.js): that view's loop
+function drawFolk(e){const d=TOWNSFOLK[e.folk],im=folkFrames(e.folk),w=e.walk&&!e.walk.hold?e.walk:null,seq=w?d.walk.views[w.view]:d.seq; // walking (folkWalk, js/world.js): that view's loop
   let t=w?w.ms%seq.reduce((a,s)=>a+s[1],0):((time+e.ph*7)*1000)%im.total,f=seq[0][0];
   for(const s of seq){if(t<s[1]){f=s[0];break}t-=s[1]}
   const c=im[f];lx.drawImage(c,Math.round(e.x)-9-(w?d.walk.ox:d.ox||0),Math.round(e.y)+1-c.height)}  // ox (v0.252): spare columns on the left of a wider frame (Marrow's sack)

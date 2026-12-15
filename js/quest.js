@@ -18,7 +18,7 @@ function questKill(m){const q=questCur();if(!q||simState.busy)return;let hit=nul
   else if(q.side&&!quest.sIn&&q.side.kinds.includes(m.type)&&quest.s<q.side.n){quest.s++;hit='side'}
   if(!hit)return;saveQuest();
   const p=q[hit],n=hit==='boss'?quest.b:quest.s;
-  if(n>=p.n){banner('Quest complete',p.text+': turn it in at the orb',RAR.orb);log(p.text+': done! Open the Wizard\'s Orb to turn it in.',RAR.orb,'main');questMark()}
+  if(n>=p.n){banner('Quest complete',p.text+': turn it in at the Seeing Stone',RAR.orb);log(p.text+': done! Open the Seeing Stone to turn it in.',RAR.orb,'main');questMark()}
   else if(p.n>1){log(p.text+': '+n+'/'+p.n,'#c9b6ff');if(hit==='side'&&questDone(q,'boss'))questMark()}}
 // Turning a part in pays its XP; with both parts in, the step closes and the next one starts.
 function questTurnIn(part){const q=questCur();if(!q||!questDone(q,part)||(part==='boss'?quest.bIn:quest.sIn))return;
@@ -42,7 +42,7 @@ function orbOpen(){const say=questNews();openModal('orbUI');if(say)talkOpen(wizW
 // The current boss on the minimap and map (mapMarks is rebuilt from the save, never stored itself).
 function questMark(){if(typeof mapMarks==='undefined')return;
   for(let i=mapMarks.length-1;i>=0;i--)if(mapMarks[i].quest)mapMarks.splice(i,1);
-  const q=questCur();if(!q)return;
+  const q=questCur();if(!q||tutOn())return; // the wizard's tour first (js/tutorial.js)
   if(!questDone(q,'boss'))mapMarks.push(Object.assign({label:q.boss.text,col:'#c9b6ff',quest:1},q.boss.mark));
   // PT3.9 (owner's duo run, Dec 13): with the boss done, the open side task keeps a marker in its own area, so the map never
   // leaves you pointed nowhere (or onward) while part of the step is still open.

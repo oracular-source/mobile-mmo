@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 15',items:[
+    'The Wizard\'s Orb has a new name: the Seeing Stone. It does everything it did before.',
     'Loot sounds (blue and pink drops, orbs, keys, orb dust) are softer, so they no longer jump out over everything else.',
     'The Wizard now faces all 8 directions when he walks and stands. When he casts he points his staff (or his open hand) right at the enemy, keeps turning if it moves, and the spell leaves from the tip. The other robe classes are next.',
     'Zooming is smooth now: pinch or use the mouse wheel and the world glides with you. You can go a step closer and a step further out than before, and Settings has a zoom slider with Far, Normal and Close.',
