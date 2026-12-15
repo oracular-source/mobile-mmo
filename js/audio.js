@@ -117,7 +117,7 @@ function sfxHit(crit,w){const k=w==='blunt'||w==='fist'?w:'blade';sfx((crit?'cri
 // Was this hit a weapon swing that just went off (not a spell)? player.swing is the weapon move (js/anim.js).
 function sfxMelee(){const s=typeof player!=='undefined'&&player.swing;return !!(s&&s.wk&&time-s.t0<0.6)}
 // What you hit with, from the weapon move's kind (js/anim.js swingKind): fists punch; staffs, scepters, crooks, maces are blunt.
-function sfxWeaponKind(){const k=player.swing&&player.swing.wk;return k==='fist'?'fist':/^(staff|scepter|crook|mace)$/.test(k)?'blunt':'blade'}
+function sfxWeaponKind(){const k=player.swing&&player.swing.wk;return k==='fist'||k==='stone'?'fist':/^(staff|scepter|crook|mace)$/.test(k)?'blunt':'blade'}
 // Another player's sound near you: faint and muffled, silent beyond OTHERS.range (owner, Nov 29: "faint when close").
 function sfxOther(name,x,y){if(typeof player==='undefined')return;sfx(name,{other:true,x:x,y:y,range:OTHERS.range})}
 // A monster's voice (v0.268): what = 'notice' (it spots you and comes at you), 'attack' (v0.280: its hit lands on you) or 'die'. MOB_SFX (js/data/sounds.js) gives

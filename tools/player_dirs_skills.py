@@ -4,12 +4,12 @@ changed hands. Same bodies, sword arm rules and steel trail as his approved swin
 ATK_T.warrior.skill[0] (0.28 s), when the hit lands.
   bash   he pulls the shield in, then drives it at the enemy with his weight behind it; the sword stays back out of the way
   ham    a low cut across the legs: he drops, the blade sweeps flat at shin height
-  cleave a full turn with the blade held out, all the way round (it hits everything around him)
-  throw  the sword goes behind the shield for a moment, an overarm throw with the right hand
-  wtaunt sword up, then two bangs on the shield
+  cleave one huge swing across his whole front; whirl (the Whirlwind upgrade) a full spin
+  throw  sword on his back, an overarm throw with the right hand, a real stone in the air
+  wtaunt shield held up, two bangs on it (from behind: the shield shaken at them)
   mv p1 p2 p3: bare fists: straight right, low right, left cross
 Run: python3 tools/player_dirs_skills.py <out.js>   (no path = the game's own file, after the owner's OK)"""
-import copy, json, os, sys
+import copy, json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from player_dirs_group1 import ORDER, SRC, line
 
@@ -87,24 +87,51 @@ def ham(T):
     return {'T': [0.28, 0.08, 0.14], 'v': o}
 
 
-# ---------- Cleave: one turn, the blade held straight out the way he faces on each beat ----------
+# ---------- Cleave (owner, Dec 15: "do a big cleave and save whirlwind for the upgrade"): one huge swing from far right to far
+# left, the whole front half of the circle, with a wide trail. Whirlwind ('whirl', the level 12 upgrade) is the full spin: two
+# eighths at a time from whichever way he already faces, never turning to the target ("it's a 360 anyways, some fun flavor").
 OUT = {'e': ((12, 9), 90, 1, 0), 'se': ((7, 12), 135, 1, 0), 's': ((4, 12), 180, 1, 0), 'sw': ((1, 11), 225, 1, 0), 'w': ((1, 9), 270, 0, 0),
        'nw': ((4, 5), 315, 0, 1), 'n': ((12, 4), 360, 0, 0), 'ne': ((13, 7), 45, 1, 0)}
+FACE = {'n': 0, 'ne': 45, 'e': 90, 'se': 135, 's': 180, 'sw': 225, 'w': 270, 'nw': 315}
 
 
-def cleave(T, sw):
+def reach(v, deg, r=5):
+    """Where the fist is when the blade points at deg: out from his chest that way, never further than an arm from his shoulder."""
+    a = math.radians(deg); x, y = 7 + math.sin(a) * r, 9 - math.cos(a) * r * 0.8; S = RS[v]; dx, dy = x - S[0], y - S[1]; n = math.hypot(dx, dy)
+    if n > 6: x, y = S[0] + dx * 6 / n, S[1] + dy * 6 / n
+    return round(x), round(y)
+
+
+def cleave(T):
     o = {}
-    for i, v in enumerate(KEYS):
+    for v in ORDER:
+        D = FACE[v]; L = LEAN[v]; B = []
+        for k, (off, back, s, l) in enumerate([(118, None, (-L[0], 0), 0), (50, 118, L, LEG[v]), (-18, 62, L, LEG[v]), (-72, 0, L, LEG[v])]):
+            deg = (D + off) % 360; up = deg < 80 or deg > 280
+            front = 1 if v == 'e' else 0 if up or (v == 'w' and k == 0) or v in ('n', 'nw') and deg > 180 else 1
+            hide = 1 if v in ('w', 'nw') and not front else 1 if v == 'n' and deg > 180 else 0
+            if v in ('s', 'se') and front and k == 3: front = 2
+            b = right(v, reach(v, deg), deg, front, s, l, hide, None if back is None else deg + (back - off))
+            if back is not None: b['tw'] = 1
+            B.append(b)
+        o[v] = {'top': T[v], 'b': B}
+    return {'T': [0.28, 0.06, 0.07, 0.16], 'v': o}
+
+
+def whirl(T, sw):
+    o = {}; n = 8
+    for v in ORDER:
         wind = copy.deepcopy(sw['v'][v]['b'][0]); fist, deg, f, h = OUT[v]
-        spin = lambda l: right(v, fist, deg, f, (0, 0), l, h, deg - 85)
-        o[v] = {'top': T[v], 'b': [wind] + [spin(1 + k % 2) for k in range(4)] + [right(v, fist, deg, f, (0, 0), 0, h)]}
-    return {'T': [0.28, 0.06, 0.06, 0.06, 0.06, 0.1], 'turn': [0, 0, 2, 4, 6, 0], 'v': o}
+        spin = [right(v, fist, deg, f, (0, 0), 1 + k % 2, h, deg - 100, tw=1) for k in range(n)]
+        o[v] = {'top': T[v], 'b': [wind] + spin + [right(v, fist, deg, f, (0, 0), 0, h)]}
+    return {'T': [0.28] + [0.045] * n + [0.12], 'turn': [0] + [k for k in range(n)] + [0], 'free': 1, 'v': o}
 
 
-# ---------- Throw Stone: (fist drawn back, fist at release, fist after, front, behind); the sword rests with the shield ----------
+# ---------- Throw Stone: (fist drawn back, fist at release, fist after, front, behind). Owner, Dec 15: "have him put his sword on his
+# back when he does the throw": hilt over the right shoulder, blade down his back (seen whole from behind, its ends from the front).
 STONE = {'e': ((3, 4), (12, 5), (12, 11), 1, 0), 'se': ((1, 4), (6, 8), (8, 13), 1, 0), 's': ((0, 4), (3, 11), (6, 14), 1, 0), 'sw': ((5, 3), (0, 8), (2, 13), 1, 0),
          'w': ((10, 4), (1, 5), (2, 11), 0, 1), 'nw': ((13, 4), (5, 1), (3, 5), 0, 1), 'n': ((13, 5), (11, 0), (9, 4), 0, 0), 'ne': ((9, 4), (13, 2), (14, 8), 1, 0)}
-REST = {'e': [12, 11, 27, 0], 'se': [12, 9, 18, 0], 's': [12, 9, 18, 0], 'sw': [11, 9, 18, 0], 'w': [8, 9, 18, 0], 'nw': [1, 10, -18, 0], 'n': [1, 10, -18, 0], 'ne': [1, 10, -18, 0]}
+REST = {'e': [3, 6, 180, 0], 'se': [2, 6, 153, 0], 's': [2, 6, 153, 0], 'sw': [2, 6, 153, 0], 'w': [11, 6, 180, 0], 'nw': [11, 6, 207, 1], 'n': [11, 6, 207, 1], 'ne': [11, 6, 207, 1]}
 
 
 def throw(T):
@@ -113,28 +140,37 @@ def throw(T):
         bk, rel, aft, f, h = STONE[v]; L = LEAN[v]
 
         def beat(p, s, l, stone):
-            b = {'a': line(add(RS[v], s), add(p, s)), 'f': f, 's': list(s), 'l': l, 'w': REST[v]}
+            w = REST[v]; b = {'a': line(add(RS[v], s), add(p, s)), 'f': f, 's': list(s), 'l': l, 'w': [w[0] + s[0], w[1] + s[1], w[2], w[3]]}
             if h: b['h'] = 1
             if stone:
-                x, y = add(p, s); b['x'] = [[x, y - 1, '#a8a1ad'], [x + 1, y - 1, '#8d8692'], [x, y - 2, '#8d8692'], [x + 1, y - 2, '#6a6470']]
+                x, y = add(p, s); b['x'] = [[x, y - 1, '#a8a6b0'], [x + 1, y - 1, '#7a7882'], [x, y - 2, '#7a7882'], [x + 1, y - 2, '#7a7882']]
+                b['x'] += [[x + i, y + j, '#14121a'] for i, j in ((-1, -1), (-1, -2), (2, -1), (2, -2), (0, -3), (1, -3))]
             return b
         o[v] = {'top': T[v], 'b': [beat(bk, (-L[0], 0), 0, 1), beat(rel, L, LEG[v], 0), beat(aft, L, LEG[v], 0)]}
-    return {'T': [0.28, 0.08, 0.14], 'v': o}
+    return {'T': [0.28, 0.1, 0.14], 'v': o}
 
 
-# ---------- Taunt: sword up / the flat of it on the shield, twice. (up: fist, angle) (bang: fist, angle, front, behind) ----------
-CALL = {'e': ((6, 3), 9, (10, 8), 45, 1, 0), 'se': ((2, 4), -9, (6, 9), 63, 2, 0), 's': ((2, 4), -9, (5, 9), 63, 2, 0), 'sw': ((2, 4), -9, (5, 9), 63, 2, 0),
-        'w': ((5, 3), -9, (3, 9), 63, 2, 0), 'nw': ((12, 4), 9, (9, 7), 288, 0, 1), 'n': ((12, 4), 9, (9, 7), 288, 0, 1), 'ne': ((12, 4), 9, (9, 7), 288, 0, 1)}
+# ---------- Taunt. Owner, Dec 15: "have him hold up his shield", and the sword must never look like it hits the monster. Shield
+# held up high and kept there. Where you can see his front he bangs the sword on it twice; from behind the sword stays low at his
+# side and he shakes the raised shield at them twice instead.
+# view: shield (form, x, y, in front), sword ready (fist, angle), on the shield (fist, angle, front)
+CALL = {'e': (('side', 14, 7, 1), ((4, 10), -27), ((10, 10), 18, 2)), 'se': (('face', 14, 7, 1), ((2, 9), -27), ((4, 10), 63, 2)), 's': (('face', 13, 7, 1), ((2, 9), -27), ((3, 10), 63, 2)),
+        'sw': (('face', 14, 7, 1), ((2, 9), -27), ((4, 10), 63, 2)), 'w': (('sidew', 0, 7, 1), ((10, 10), 27), ((4, 10), -18, 2)),
+        'nw': (('back', 2, 5, 1), ((13, 9), 153), None), 'n': (('back', 1, 5, 1), ((13, 9), 153), None), 'ne': (('back', 1, 5, 1), ((13, 9), 153), None)}
 
 
-def taunt(T):
+def taunt(T, T2):
     o = {}
     for v in ORDER:
-        up, ud, hit, hd, f, h = CALL[v]; fr = 1 if v == 'e' else 0
-        U = lambda dy: right(v, (up[0], up[1] + dy), ud, fr)
-        H = lambda: right(v, hit, hd, f, (0, 0), 0, h)
-        o[v] = {'top': T[v], 'b': [U(0), H(), U(2), H(), U(0)]}
-    return {'T': [0.28, 0.1, 0.1, 0.1, 0.14], 'v': o}
+        (form, x, y, fr), (fist, deg), hit = CALL[v]
+
+        def beat(bang, dy=0):
+            f, d, ft = hit if bang and hit else (fist, deg, 1 if v in ('e', 'w', 'n', 'ne', 'nw') else 0)
+            b = right(v, f, d, ft); b['o'] = [form, x, y + dy, fr, 0]; b['a2'] = line(LS[v], (x, y + dy)); b['f2'] = fr
+            return b
+        up = -3 if not hit else 0
+        o[v] = {'top': T[v], 'top2': T2[v], 'b': [beat(0), beat(1, up), beat(0), beat(1, up), beat(0)]}
+    return {'T': [0.28, 0.1, 0.11, 0.1, 0.2], 'v': o}
 
 
 # ---------- bare fists (2x2 skin, top-left pixel): drawn back, straight, low; left: drawn back, cross ----------
@@ -196,7 +232,7 @@ def shield_forms(O):
 def build(D, O):
     d = copy.deepcopy(D['warrior']); A = d['arm']; T, T2 = tops(A['sw']); bare = {k: {v: one_arm(d, v, k) for v in ORDER} for k in 'lr'}
     A['sh'].update(shield_forms(O)); p1 = punch(T, bare, 0)
-    A['sk'] = {'bash': bash(T, T2), 'ham': ham(T), 'cleave': cleave(T, A['sw']), 'throw': throw(T), 'wtaunt': taunt(T)}
+    A['sk'] = {'bash': bash(T, T2), 'ham': ham(T), 'cleave': cleave(T), 'whirl': whirl(T, A['sw']), 'throw': throw(T), 'wtaunt': taunt(T, T2)}
     A['mv'] = {'p1': p1, 'p2': punch(T, bare, 0, 1), 'p3': punch(T, bare, 1), 'main': p1}
     for m in list(A['sk'].values()) + list(A['mv'].values()):
         for v, t in m['v'].items():

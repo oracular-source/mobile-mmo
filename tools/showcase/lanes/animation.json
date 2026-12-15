@@ -3,12 +3,90 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.602",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.602-throw-warrior-attack-slow.gif",
+   "title": "LIVE: Warrior, Throw Stone, slowed",
+   "note": "A real stone flies now; the long streak is gone. His sword is on his back while he throws, and the damage number waits for the stone to land.",
+   "ask": [
+    "Does the stone read in the air, or should it be bigger?"
+   ]
+  },
+  {
+   "version": "v0.602",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.602-throw-warrior-attack.gif",
+   "title": "LIVE: Warrior, Throw Stone, true speed",
+   "note": "Same clip at game speed."
+  },
+  {
+   "version": "v0.602",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.602-taunt-warrior-attack-slow.gif",
+   "title": "LIVE: Warrior, Taunt, slowed",
+   "note": "He holds the shield up the whole time. Facing you or sideways he bangs the sword on it twice; facing away the sword stays low at his side and he shakes the raised shield, so it never looks like a hit.",
+   "ask": [
+    "Does it read as a taunt on the top row now?"
+   ]
+  },
+  {
+   "version": "v0.602",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.602-taunt-warrior-attack.gif",
+   "title": "LIVE: Warrior, Taunt, true speed",
+   "note": "Same clip at game speed."
+  },
+  {
+   "version": "v0.602",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.602-cleave-warrior-attack-slow.gif",
+   "title": "LIVE: Warrior, Cleave, slowed",
+   "note": "One big swing from far right to far left with a wide trail."
+  },
+  {
+   "version": "v0.602",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.602-cleave-warrior-attack.gif",
+   "title": "LIVE: Warrior, Cleave, true speed",
+   "note": "Same clip at game speed."
+  },
+  {
+   "version": "v0.602",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.602-whirl-warrior-attack-slow.gif",
+   "title": "LIVE: Warrior, Whirlwind (the level 12 upgrade), slowed",
+   "note": "The full spin, twice as smooth as the first draft. He starts from whichever way he already faces and never turns to the target. (Each box starts facing its enemy only because the film sets him that way.)"
+  },
+  {
+   "version": "v0.602",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.602-whirl-warrior-attack.gif",
+   "title": "LIVE: Warrior, Whirlwind (the level 12 upgrade), true speed",
+   "note": "Same clip at game speed."
+  },
+  {
    "version": "v0.597",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
    "file": "v0.597-bash-warrior-attack-slow.gif",
-   "title": "DRAFT: Warrior, Shield Bash, slowed",
+   "title": "LIVE: Warrior, Shield Bash, slowed",
    "note": "He pulls the shield in, then drives it into the enemy with his weight behind it. The sword stays back, in his right hand."
   },
   {
@@ -17,7 +95,7 @@
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
    "file": "v0.597-bash-warrior-attack.gif",
-   "title": "DRAFT: Warrior, Shield Bash, true speed",
+   "title": "LIVE: Warrior, Shield Bash, true speed",
    "note": "Same clip at game speed."
   },
   {
@@ -26,7 +104,7 @@
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
    "file": "v0.597-ham-warrior-attack-slow.gif",
-   "title": "DRAFT: Warrior, Hamstring, slowed",
+   "title": "LIVE: Warrior, Hamstring, slowed",
    "note": "He drops low and the blade sweeps flat across the legs."
   },
   {
@@ -35,67 +113,7 @@
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
    "file": "v0.597-ham-warrior-attack.gif",
-   "title": "DRAFT: Warrior, Hamstring, true speed",
-   "note": "Same clip at game speed."
-  },
-  {
-   "version": "v0.597",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.597-cleave-warrior-attack-slow.gif",
-   "title": "DRAFT: Warrior, Cleave, slowed",
-   "note": "One full turn with the blade held out, since it hits everything around him.",
-   "ask": [
-    "Full spin, or should Cleave be one wide swing in front and save the spin for the Whirlwind upgrade?"
-   ]
-  },
-  {
-   "version": "v0.597",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.597-cleave-warrior-attack.gif",
-   "title": "DRAFT: Warrior, Cleave, true speed",
-   "note": "Same clip at game speed."
-  },
-  {
-   "version": "v0.597",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.597-throw-warrior-attack-slow.gif",
-   "title": "DRAFT: Warrior, Throw Stone, slowed",
-   "note": "Overarm, right hand. The sword rests behind his shield for a moment so it never vanishes.",
-   "ask": [
-    "Does the sword resting by the shield read while he throws?"
-   ]
-  },
-  {
-   "version": "v0.597",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.597-throw-warrior-attack.gif",
-   "title": "DRAFT: Warrior, Throw Stone, true speed",
-   "note": "Same clip at game speed."
-  },
-  {
-   "version": "v0.597",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.597-taunt-warrior-attack-slow.gif",
-   "title": "DRAFT: Warrior, Taunt, slowed",
-   "note": "Sword up, then two bangs on the shield."
-  },
-  {
-   "version": "v0.597",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.597-taunt-warrior-attack.gif",
-   "title": "DRAFT: Warrior, Taunt, true speed",
+   "title": "LIVE: Warrior, Hamstring, true speed",
    "note": "Same clip at game speed."
   },
   {
@@ -104,7 +122,7 @@
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
    "file": "v0.597-fists-warrior-attack-slow.gif",
-   "title": "DRAFT: Warrior, bare fists, slowed",
+   "title": "LIVE: Warrior, bare fists, slowed",
    "note": "No weapon: straight right, low right, left cross."
   },
   {
@@ -113,7 +131,7 @@
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
    "file": "v0.597-fists-warrior-attack.gif",
-   "title": "DRAFT: Warrior, bare fists, true speed",
+   "title": "LIVE: Warrior, bare fists, true speed",
    "note": "Same clip at game speed."
   },
   {

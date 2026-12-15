@@ -383,6 +383,10 @@ function leapOff(o){const p=o.pose,d=PLAYER15[o.cls||CLS],tr=p&&p.from&&d&&d.tr&
   const T=p.T||poseT(o.cls||CLS,p.k)||[];let e=time-p.t0,i=0;while(i<T.length&&e>=T[i]){e-=T[i];i++}
   const f=tr[i]||0;if(!f)return null;return{dx:Math.round((p.from.x-o.x)*f),dy:Math.round((p.from.y-o.y)*f)}}
 const RSHOT=[0.13,0.16]; // a Ranger's bow shot: a longer draw so it can be seen, then the release (looks only; the hit is the same)
+// Which drawing a skill plays in 8 directions: its id, or a level 10+ upgrade's own (Whirlwind spins, plain Cleave doesn't).
+function skillMove(a){return a.id==='cleave'&&a.threatX?'whirl':a.id}
+// Throw Stone: seconds from the button to the stone leaving his hand (his wind-up), and in the air (owner, Dec 15: a real stone, not a line).
+const STONE_WAIT=0.28,STONE_FLY=0.18;
 function animPlayer(a,t){if(logMute||!a)return;
   const main=a===ABI[loadout[0]],phys=(a.melee||a.shot)&&(a.tgt||a.kind==='cleave'); // weapon moves that hit enemies (not Bandage)
   if(phys)player.fightT=time; // the Bard slings his lute on his back while he fights (render.js offKey); set first so this swing uses those frames
@@ -402,18 +406,18 @@ function animPlayer(a,t){if(logMute||!a)return;
   const face=a.tgt&&t&&!t.dead&&Math.abs(t.x-player.x)>(k==='cast'?CAST_SLACK:0)?(t.x>player.x?1:-1):0;
   if(k==='cast'&&!a.melee&&castPose(a,P)){if(player.pose){player.pose.face=face;if(a.tgt&&t&&t!==player)player.pose.at=[t.x,t.y]}return} // cast hold: raise, hold, release by spell type (looks only)
   player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:poseT(CLS,k)};
-  player.pose.face=face;if(phys)player.pose.ab=a.id; // ab: which skill, for classes whose skills each have their own 8-direction move (js/render.js p8Pose)
+  player.pose.face=face;if(phys)player.pose.ab=skillMove(a); // ab: which skill, for classes whose skills each have their own 8-direction move (js/render.js p8Pose)
   if(phys){const nt=atkT(CLS,k);if(nt)player.pose.T=nt} // ?atkt draft: the new attack timing (above)
   if(mm){if(a.dash&&t)player.pose.from={x:player.x,y:player.y}; // a leap: where he jumps from (the dash moves him right after this)
     if(mm==='fd')player.fdRise=!!a.standStun} // Perfect Split springs up into the palm
   // Weapon aura in the class colour on every weapon hit, never bare-handed (owner, Nov 28); no aura on the Bard's rapier
   // draw (at his hip it read as a red orb). How big it gleams is set a moment later by the hit itself (swingHit).
   if(WEAPON_GLOW&&phys&&!(a.beam&&!a.shot)&&weaponShown()&&CLS!=='bard'){const T=player.pose.T||PPOSE[k];player.aura={t0:time,tier:0,w:T[0]}} // w: the wind-up; the glow only shows from the strike on (owner, v0.210)
-  if(phys){const T=player.pose.T||PPOSE[k],at=poseHits(CLS,k,T);player.swing={t0:time,wk:swingKind(a),del:at[0]+(a.shot&&hasBow()?ARROW_T:0),at:at,hits:[]};
+  if(phys){const T=player.pose.T||PPOSE[k],at=poseHits(CLS,k,T);player.swing={t0:time,wk:swingKind(a),del:at[0]+(a.shot&&hasBow()?ARROW_T:a.id==='throw'?STONE_FLY:0),at:at,hits:[]};
     if(k==='pdblb')player.swing.wk2='fist';else if(k==='dbl')player.swing.wk2=offLook(CLS,inv.equip.offhand)?'dagger':'fist'} // the down stab is the near hand: its off-hand dagger nicks, an empty fist puffs (Art v0.238)
   if(k==='cast'&&!(a.cast>0)&&!a.melee)player.flash={a:a,t0:time}; // instant spell: a short glow at the staff tip, sized by its mana
   if(main||!a.melee||bareHanded())return; // plain main attack; spells keep their own looks; bare-handed punches stay plain (owner, Nov 28)
-  if(p8Own(CLS,a.id))return; // it has its own drawing: no stock arc or thrust on top
+  if(p8Own(CLS,skillMove(a)))return; // it has its own drawing: no stock arc or thrust on top
   // Ability flair, small for now.
   if(a.kind==='cleave'){fxo.push({k:'parc',x:player.x,y:player.y-7,dir:player.dir,r:Math.min(13,(a.radius||16)*0.6),t:0,life:0.2});return}
   if(t&&!t.dead){const dx=t.x-player.x,dy=t.y-player.y,d=Math.hypot(dx,dy)||1;
@@ -562,13 +566,14 @@ function auraDraw(o){const c=(o||player).atkTip;if(!c)return;const T=c.tier||0,p
 let impForce=null; // filming and review only: {tier, crit} forces the next hits' size
 function swingKind(a){if(a.shot)return hasBow()?'bow':null; // no bow: the thrown rock has its own hit marker (rockChips)
   if(a.bow&&!hasBow())return null; // no bow: the rock volley and the bola land with their own looks (rockVolley, bolaToss)
-  if(a.beam)return a.icon==='rock'?'fist':'dagger'; // Throw Stone puffs, Throwing Knife nicks
+  if(a.beam)return a.icon==='rock'?'stone':'dagger'; // Throw Stone's stone cracks on its own (rockChips), Throwing Knife nicks
   if(!weaponShown())return 'fist';const cw=CLASS_WEAPON[CLS];return cw?cw[0]:'fist'}
 // Your normal hit on this mob: the main attack's average damage with your stats and its armor.
 function normHit(m){const a0=ABI[loadout[0]];if(!a0||!a0.dmg)return 0;return at(a0.dmg)*(a0.melee||a0.bow?meleeMult():spellMult())*(1-m.def.armor)}
 function hitTier(m,dmg){const n=normHit(m),r=n>0?dmg/n:1;return r>=2.4?2:r>=1.45?1:0}
 // Called by hitMob for each of your direct hits. Only weapon swings that just started (this same moment) count.
 function swingHit(m,dmg,crit){if(!logMute)rockTier(m,dmg,crit);const s=player.swing;if(!s||!s.wk||logMute)return;
+  if(s.wk==='stone')return time===s.t0?s.del:undefined; // no weapon mark, but the number waits for the stone
   // A hit that comes a moment later still belongs to a pose with more landings (the double stab's second dagger), if the
   // pose has a landing left for it; everything else must land the same moment the move went off.
   const late=time-s.t0;if(late&&!(s.at&&s.hits.length<s.at.length&&late<=s.at[s.at.length-1]+0.05))return;
@@ -641,6 +646,10 @@ function rockToss(t){const img=IMG[t.def&&t.def.img],h=Math.min(22,(img&&img.h)|
   const z=p8Muzzle(t)||[player.x+player.dir*7,player.y-12];
   rockPend={k:'rock',m:t,x0:z[0],y0:z[1],ox:(t.x<player.x?1:-1)*Math.max(0,w-3),oy:-Math.round(h*0.5),t:0,fl:0.16,tier:0,sd:Math.random()*6,dir:t.x<player.x?-1:1}; // ox: it cracks on the near side of the body
   rockPend.life=rockPend.fl+ROCK_LIFE[2];fxo.push(rockPend)}
+// The Warrior's Throw Stone: the same stone, leaving his hand when his arm comes over. o: you, or another player (js/net.js).
+function stoneToss(t,o){const keep=rockPend;rockToss(t);const f=rockPend;f.t=-STONE_WAIT;f.fl=STONE_FLY;f.life=STONE_FLY+ROCK_LIFE[2];
+  const p=o||player,dx=t.x-p.x,dy=t.y-p.y,n=Math.hypot(dx,dy)||1;f.x0=p.x+dx/n*7;f.y0=p.y-11+dy/n*7;f.ox=(t.x<p.x?1:-1)*Math.abs(f.ox);f.dir=t.x<p.x?-1:1;
+  if(o){f.life=STONE_FLY+ROCK_LIFE[0];rockPend=keep}}
 function rockTier(m,dmg,crit){if(!rockPend||rockPend.m!==m)return;let T=hitTier(m,dmg);if(impForce){T=impForce.tier;crit=!!impForce.crit}
   if(crit)T=Math.min(2,T+1);rockPend.tier=T;rockPend.life=rockPend.fl+ROCK_LIFE[T];rockPend=null}
 // The rock's hit marker at (x,y), q = 0..1 through it, T = size. Grey chips (dark, mid, light stone) fly out away from
@@ -652,7 +661,7 @@ function rockChips(x,y,T,q,sd,dir,fy,fx){const n=[5,8,12][T],R=[3,5,8][T],fade=M
     lx.globalAlpha=fade;lx.fillStyle=cols[i%4];ipx(x+cx*Math.sqrt(q),y+cy*Math.sqrt(q)+q*q*(3+T*2))}
   if(T===2&&fy!=null){lx.fillStyle='#8a8070';for(let i=0;i<8;i++){const an=i/8*6.283,r=3+q*7;lx.globalAlpha=fade*0.6;ipx(fx+Math.cos(an)*r,fy+Math.sin(an)*r*0.35)}}
   lx.globalAlpha=1}
-function rockDraw(f){const m=f.m,tx=m.x+f.ox,ty=m.y+f.oy,p=Math.min(1,f.t/f.fl);
+function rockDraw(f){if(f.t<0)return;const m=f.m,tx=m.x+f.ox,ty=m.y+f.oy,p=Math.min(1,f.t/f.fl);
   if(p<1){const x=Math.round(f.x0+(tx-f.x0)*p),y=Math.round(f.y0+(ty-f.y0)*p-Math.sin(Math.PI*p)*5);
     // v0.199 (owner: a fist-coloured blob popped up): the stone is grey with a dark outline, not tan, so it never reads as a second fist
     lx.fillStyle='#14121a';lx.fillRect(x-1,y-1,4,4);lx.fillStyle='#7a7882';lx.fillRect(x,y,2,2);lx.fillStyle='#a8a6b0';lx.fillRect(x,y,1,1);return}

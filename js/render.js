@@ -470,7 +470,7 @@ function p8Sheath(o,e,moving){const D=PLAYER_DIRS[e?e.cls:CLS];if(!D||!D.L)retur
     k='p8h|'+F.cls+'|'+v+leg+'|'+lk.chest+lk.head+lk.legs+'|'+F.wid+'|'+F.ol,P=IMG[k]||(IMG[k]=p8Swing(F,W,v,0,leg));
   return{p8:1,im:P.im,ax:P.ax,blade:P.blade,beat:0,tip:o.dir<0?P.headL:P.head,head:o.dir<0?P.headL:P.head}}
 // Which way a move goes: toward its target, picked once, at the wind-up.
-function p8Aim(o,e){const q=o.pose;if(q.v)return;const at=e?q.at:player.target&&!player.target.dead&&[player.target.x,player.target.y];
+function p8Aim(o,e,free){const q=o.pose;if(q.v)return;const at=free?null:e?q.at:player.target&&!player.target.dead&&[player.target.x,player.target.y];
   q.v=at&&(at[0]!==o.x||at[1]!==o.y)?p8Dir(at[0]-o.x,at[1]-o.y):o.p8v||(o.dir<0?'sw':'se');o.p8v=q.v}
 // The swing's picture for this moment ({im, ax, head, blade, beat...}, like a pose frame), or null when he isn't swinging.
 // e: another player, or nothing for you.
@@ -499,7 +499,7 @@ function p8Pose(e,moving){const o=e||player,q=o.pose;if(typeof PLAYER_DIRS==='un
   const G=p8Gear(e),A=G&&G.A,W=A&&(A.sk&&A.sk[q.ab]||(q.k==='main'&&G.wid?A.sw:A.mv&&A.mv[q.k]));if(!W)return null; // sk: a skill's own move, by ability id (tools/player_dirs_skills.py)
  let t=time-q.t0,i=0;if(t<0)return null;
   while(i<W.T.length&&t>=W.T[i])t-=W.T[i++];if(i>=W.T.length)return null;
-  p8Aim(o,e);const v=W.turn?P8_KEYS[(P8_KEYS.indexOf(q.v)+W.turn[i])&7]:q.v; // turn: he spins, so many eighths round on each beat (Cleave)
+  p8Aim(o,e,W.free);const v=W.turn?P8_KEYS[(P8_KEYS.indexOf(q.v)+W.turn[i])&7]:q.v; // turn: he spins, so many eighths round on each beat; free: from the way he already faces, not toward the target (Whirlwind)
   const f=Math.floor((o.walk||0)*6)%4,leg=moving?(f===1?1:f===3?2:0):W.v[v].b[i].l,lk=G.lk,
     k='p8s|'+G.cls+G.set+(G.lute||'')+'|'+q.k+(A.sk&&A.sk[q.ab]?q.ab:'')+'|'+v+i+leg+'|'+lk.chest+lk.head+lk.legs+'|'+G.wid+'|'+G.ol+'|'+(G.hip||''),P=IMG[k]||(IMG[k]=p8Swing(G,W,v,i,leg));
   return{p8:1,im:P.im,ax:P.ax,blade:P.blade,beat:i,tip:o.dir<0?P.headL:P.head,head:o.dir<0?P.headL:P.head}}
@@ -515,6 +515,7 @@ function p8Lay(P,pts,front){const had=new Set(P.keys());
 //   p  the rest of an open right hand [[x, y, letter], ...], drawn with that arm (a bare-handed cast)
 //   s  [x, y] lean of the upper body               l  legs (0 stand, 1 / 2 steps)
 //   tp rows 0-12 drawn just for this beat          lg rows 13-17 drawn just for this beat
+//   tw 1 = a wide trail (a big swing)
 //   r, bt  how much of a long weapon shows past the fist / behind it (it slides through his hand)
 //   o  where his shield is for this beat [form, x, y, 1 in front, drop] (a bash), instead of arm.o
 //   w  [x, y, angle, 1 in front]: the weapon resting somewhere else this beat (held with the shield while he throws)
@@ -537,7 +538,8 @@ function p8Swing(G,W,view,beat,leg){
     if(ch)len=b.r;
     if(b.t!=null)for(let i=0;i<=40;i++){const u=i/40,a=(b.d+(b.t-b.d)*(0.16+0.84*u))*Math.PI/180,x=fist[0]+Math.round(Math.sin(a)*len),y=fist[1]-Math.round(Math.cos(a)*len);
       let near=false;for(let p=-1;p<=1;p++)for(let q=-1;q<=1;q++)if(sword.has(key(x+p,y+q)))near=true; // a gap behind the blade, or it reads as a hook
-      if(!near)trail.set(key(x,y),u<0.5?'#a8a4b4':'#6e6a7a')}}
+      if(!near){trail.set(key(x,y),u<0.5?'#a8a4b4':'#6e6a7a');
+        if(b.tw&&u<0.75){const X=fist[0]+Math.round(Math.sin(a)*(len+1.4)),Y=fist[1]-Math.round(Math.cos(a)*(len+1.4));if(!sword.has(key(X,Y)))trail.set(key(X,Y),u<0.4?'#d8d4e0':'#8a8696')}}}}
   if(wid&&b.w){const it=ITEMS[wid],T=WEAPON_LOOKS[it.wt],L=T[it.look]||T[Math.min(4,it.look)],wp=weaponPal(cls,wid),R=new Map();
     p8Turn(it.wt,L,b.w[2]).forEach(t=>R.set(key(b.w[0]+t[0],b.w[1]+t[1]),wp[t[2]]||INK));p8Lay(P,R,!!b.w[3])}
   let sh=null,shF=0,two=null;if(ol){const O=p8Off(cls,A),pink=ol[0]==='p',n=pink?1:+ol,K=O.looks[n]||O.looks[1],s=b.o||A.o[view],

@@ -740,7 +740,8 @@ function applyAbilityCore(a,t,fromHide){
     const rock=a.shot&&!hasBow(),bare=rock||a.melee||a.shot; // owner (Nov 28): no generic hit sparkles on any weapon hit (punch, sword, rapier, arrow, rock); each attack gets its own impact look later
     const arrow=a.shot&&!rock; // with a bow: a real arrow flies from the bow at the release (owner, Nov 28), not a line
     // Spells fly as a bolt from the staff head to the target (looks only, js/anim.js spellBolt); weapon throws keep the line.
-    if(a.beam&&!rock&&!arrow&&!(isSpellBolt(a)&&(boltNew=spellBolt(player,t,a.beam,glowLv(a)))))beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});
+    if(a.beam&&a.id==='throw'){if(!logMute)stoneToss(t)}
+    else if(a.beam&&!rock&&!arrow&&!(isSpellBolt(a)&&(boltNew=spellBolt(player,t,a.beam,glowLv(a)))))beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});
     if(rock&&!logMute)rockToss(t);if(arrow&&!logMute)arrowFly(t);
     hitBurst(t.x,t.y-6,a.beam||a.col,6,bare);
     let x=a.undead&&isUndead(t)?a.undead:1;
