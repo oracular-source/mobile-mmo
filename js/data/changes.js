@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Warrior (test): with no weapon or shield he now turns to face the way he walks, all 8 directions, front, side and back. Fighting still uses the old poses for now.',
     'Sound: the creek no longer babbles (a better running-water sound is coming). Instead, marsh gas bubbles up and pops in the Marsh pond, and the pond has more frogs round its banks.',
     'Crossroads: fewer beetles in the Marsh (about a third gone), so it feels less crowded.',
     'Sound: the Marsh is quieter. The ponds no longer bubble like a creek; only the running creek babbles, and a little less often.',

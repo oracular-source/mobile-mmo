@@ -13251,7 +13251,8 @@
   "note": "Your note: the shield didn't move in 2 frames (round 2 only turned his head in the left three-quarter views). Now the shield is worked out round the clock on his right arm: front-on at his left (south), full face (south-east), full face over his body (east), a thin sliver of its face (north-east), a small oval of its back (north), its full back (north-west), its rim behind him (west), a thin sliver at his left (south-west).",
   "ask": [
    "Does the shield read as turning all the way round now?"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.468-p8r3-warrior-walk8.gif",
@@ -13260,7 +13261,8 @@
   "date": "2026-12-14",
   "tag": "Character: 8-direction pilot (draft)",
   "lane": "animation",
-  "note": "Order: north, north-east, east, south-east, south, south-west, west, north-west."
+  "note": "Order: north, north-east, east, south-east, south, south-west, west, north-west.",
+  "answered": true
  },
  {
   "file": "v0.468-p8r3-warrior-modelsheet.png",
@@ -13268,6 +13270,29 @@
   "version": "v0.469",
   "date": "2026-12-14",
   "tag": "Character: 8-direction pilot (draft)",
+  "lane": "animation",
+  "note": "Order: south, south-east, east, north-east, north, north-west, west, south-west.",
+  "answered": true
+ },
+ {
+  "file": "v0.472-p8r4-warrior-ingame.gif",
+  "title": "Warrior in the game: facing the way he walks",
+  "version": "v0.474",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "note": "Filmed in the real game (crossroads): he walks a star, east, south-east, south, south-west, west, north-west, north, north-east, standing a beat after each. This is the shieldless body the game really uses (the shield is an item drawn on top only when equipped; your shield rounds become the plan for that). With a weapon or shield equipped, or while fighting, riding or sitting, he uses today's picture for now.",
+  "ask": [
+   "How does it feel walking around on your phone?",
+   "South-east vs south-west: does the head turn give enough of a cue on other classes, or should the body turn more too?"
+  ]
+ },
+ {
+  "file": "v0.472-p8r4-warrior-bare-modelsheet.png",
+  "title": "Warrior body in 8 views (no shield, as shipped)",
+  "version": "v0.474",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
   "lane": "animation",
   "note": "Order: south, south-east, east, north-east, north, north-west, west, south-west."
  },

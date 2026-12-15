@@ -151,6 +151,12 @@ SETUP['automount']=("simState.film=true;settings.autoMount=true;horse.own=1;cons
   "P.x=m.x+40;P.y=m.y-2;P.dir=-1;P.tx=null;horse.on=true;rideT.hp=P.hp;m.state='idle';W.focus={x:m.x+30,y:m.y-6};"
   "W.acts=[[4,()=>{P.tx=m.x+12;P.ty=m.y-2}],[14,()=>{m.state='chase';m.threat={p:999,pet:0};m.atk=0.15}],[60,()=>killMob(m)],[170,()=>{P.tx=P.x+60;P.ty=P.y}]];W.n=200;")
 AREA['automount']='crossroads';CLASS['automount']='warrior'
+# P8 pilot (Art 1, Dec 14): the Warrior walks a star round a point in the crossroads, one leg per direction (E, SE, S, SW,
+# W, NW, N, NE), standing a beat after each so the standing view shows too. Unarmed (no weapon, no off hand).
+SETUP['p8walk']=("G.mobs.forEach(o=>o.dead=true);const x0=P.x,y0=P.y;W.weapon=null;W.off=null;W.god=1;W.focus=P;"
+  "const D=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];W.acts=[];"
+  "D.forEach((d,i)=>{const f=i*34;const k=Math.hypot(d[0],d[1]);W.acts.push([f,()=>{P.x=x0;P.y=y0;P.tx=x0+40*d[0]/k;P.ty=y0+40*d[1]/k}])});W.n=8*34;")
+AREA['p8walk']='crossroads';CLASS['p8walk']='warrior'
 # The finale flood stays (Code F1, v0.310; full room v0.311): Malrec dies before filming, W.pre runs the 60 s rise, then you wade (slowed),
 # the two returning bosses fall, and the water stays as the stairs out rise.
 SETUP['floodstays']=("const m=G.mobs.find(m=>m.type==='malrec'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+20;P.y=m.y+44;P.dir=-1;P.tx=null;"

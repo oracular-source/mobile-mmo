@@ -3,6 +3,28 @@
  "title": "Animation lane",
  "clips": [
   {
+   "file": "v0.472-p8r4-warrior-ingame.gif",
+   "title": "Warrior in the game: facing the way he walks",
+   "version": "v0.474",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "note": "Filmed in the real game (crossroads): he walks a star, east, south-east, south, south-west, west, north-west, north, north-east, standing a beat after each. This is the shieldless body the game really uses (the shield is an item drawn on top only when equipped; your shield rounds become the plan for that). With a weapon or shield equipped, or while fighting, riding or sitting, he uses today's picture for now.",
+   "ask": [
+    "How does it feel walking around on your phone?",
+    "South-east vs south-west: does the head turn give enough of a cue on other classes, or should the body turn more too?"
+   ]
+  },
+  {
+   "file": "v0.472-p8r4-warrior-bare-modelsheet.png",
+   "title": "Warrior body in 8 views (no shield, as shipped)",
+   "version": "v0.474",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "note": "Order: south, south-east, east, north-east, north, north-west, west, south-west."
+  },
+  {
    "file": "v0.468-p8r3-warrior-turntable.gif",
    "title": "Warrior pilot round 3: the shield turns with him",
    "version": "v0.469",
@@ -12,7 +34,8 @@
    "note": "Your note: the shield didn't move in 2 frames (round 2 only turned his head in the left three-quarter views). Now the shield is worked out round the clock on his right arm: front-on at his left (south), full face (south-east), full face over his body (east), a thin sliver of its face (north-east), a small oval of its back (north), its full back (north-west), its rim behind him (west), a thin sliver at his left (south-west).",
    "ask": [
     "Does the shield read as turning all the way round now?"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.468-p8r3-warrior-walk8.gif",
@@ -21,7 +44,8 @@
    "date": "2026-12-14",
    "tag": "Character: 8-direction pilot (draft)",
    "lane": "animation",
-   "note": "Order: north, north-east, east, south-east, south, south-west, west, north-west."
+   "note": "Order: north, north-east, east, south-east, south, south-west, west, north-west.",
+   "answered": true
   },
   {
    "file": "v0.468-p8r3-warrior-modelsheet.png",
@@ -30,7 +54,8 @@
    "date": "2026-12-14",
    "tag": "Character: 8-direction pilot (draft)",
    "lane": "animation",
-   "note": "Order: south, south-east, east, north-east, north, north-west, west, south-west."
+   "note": "Order: south, south-east, east, north-east, north, north-west, west, south-west.",
+   "answered": true
   },
   {
    "file": "v0.465-p8r2-warrior-turntable.gif",
@@ -247,137 +272,6 @@
    "file": "v0.438-id3-boar-s1.gif",
    "title": "Boar snout s1 (close-up)",
    "note": "Head close-up.",
-   "answered": true
-  },
-  {
-   "version": "v0.438",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Spell icons: in the game",
-   "file": "v0.438-b2-icons-ingame.png",
-   "title": "New spell icons in the game (real spell bars, level 15)",
-   "note": "Your picks from round 1, straight from the game: Starfire B, Flame Wall B, Taunt B (war horn; the Paladin keeps the old taunt), Clinging Darkness B, Grave Shroud B, Blood Draw B. Thornskin and Bone Shield still use their stand-ins until you pick from round 2 below."
-  },
-  {
-   "version": "v0.438",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Spell icons: new (draft)",
-   "file": "v0.438-b2r2-icon-thornskin.png",
-   "title": "Thornskin round 2: takes C and D (from your pick B)",
-   "note": "C: take B cleaned up: the figure with the vine X, thorns now mid-green spikes that stick out past the body (round 1's dark thorn tips blended into the outline). D: bolder thorn pairs all round like spiky armour (helper: the head blends into the body a bit more). Helper's pick: C.",
-   "ask": [
-    "Thornskin: C, D, or keep B?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.438",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Spell icons: new (draft)",
-   "file": "v0.438-b2r2-icon-bones.png",
-   "title": "Bone Shield round 2: a ribcage, takes C and D",
-   "note": "C: a front ribcage: spine down the middle, five pairs of curved ribs, collarbones, gaps between the ribs. D: the same ribcage a little narrower with a faint ( ) ring on each side to hint it protects (can read as a barrel at the smallest size). Helper's pick: C.",
-   "ask": [
-    "Bone Shield: C or D?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.438",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Animation: idles round 2 (draft)",
-   "file": "v0.437-id2-sniff-a-brat.gif",
-   "title": "Rat sniff take A: snout tip lifts (close-up)",
-   "note": "Your note: the sniff didn't read (Gnawbone's nose just flashed white). Take A: no colour flash; the last 2 px of the snout bob up 1 px and back, twice. Ear and tail unchanged. Helper's pick.",
-   "ask": [
-    "Sniff: A (snout bobs up) or B (nose twitches in and out)? Or cut the sniff?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.438",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Animation: idles round 2 (draft)",
-   "file": "v0.437-id2-sniff-a-brat-full.gif",
-   "title": "Rat sniff take A at real size",
-   "note": "Still stand on the left, loop on the right.",
-   "answered": true
-  },
-  {
-   "version": "v0.438",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Animation: idles round 2 (draft)",
-   "file": "v0.437-id2-sniff-b-brat.gif",
-   "title": "Rat sniff take B: nose twitches in and out (close-up)",
-   "note": "No colour flash; the nose tip pulls back 1 px into the snout and out again, twice (it can't poke forward: the nose already touches the picture edge).",
-   "answered": true
-  },
-  {
-   "version": "v0.438",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Animation: idles round 2 (draft)",
-   "file": "v0.437-id2-sniff-b-brat-full.gif",
-   "title": "Rat sniff take B at real size",
-   "note": "Still stand on the left, loop on the right.",
-   "answered": true
-  },
-  {
-   "version": "v0.438",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Animation: idles round 2 (draft)",
-   "file": "v0.437-id2-sniff-a-gnaw.gif",
-   "title": "Gnawbone sniff take A (both sides, close-up)",
-   "note": "Same snout bob on Old Gnawbone, his right and left heads side by side; breathing unchanged.",
-   "answered": true
-  },
-  {
-   "version": "v0.438",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Animation: idles round 2 (draft)",
-   "file": "v0.437-id2-sniff-b-gnaw.gif",
-   "title": "Gnawbone sniff take B (both sides, close-up)",
-   "note": "Nose twitches in and out on both his sides.",
-   "answered": true
-  },
-  {
-   "version": "v0.438",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Animation: idles round 2 (draft)",
-   "file": "v0.437-id2-boarear-a-full.gif",
-   "title": "Boar ear take A: one bold flick (real size)",
-   "note": "Your note: the boar's ear didn't read. A: the whole ear swings back over the last bristle, then springs up into a tall flap, in its dark colour against the light bristles. Tail unchanged. Helper's pick if the ear should carry life.",
-   "ask": [
-    "Boar: A (bold ear flick) or B (no ear, tail only)?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.438",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Animation: idles round 2 (draft)",
-   "file": "v0.437-id2-boarear-a.gif",
-   "title": "Boar ear take A (close-up)",
-   "note": "Head close-up of the flick.",
-   "answered": true
-  },
-  {
-   "version": "v0.438",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Animation: idles round 2 (draft)",
-   "file": "v0.437-id2-boarear-b-full.gif",
-   "title": "Boar ear take B: tail only (real size)",
-   "note": "No ear motion at all; only the tail flicks.",
    "answered": true
   }
  ]

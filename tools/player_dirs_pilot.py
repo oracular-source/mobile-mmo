@@ -89,6 +89,23 @@ LEGS_E_STRIDE = [".....kwwwk.....", "....kwk.kwk....", "....kwk.kwk....", "...kO
 LEGS_E_STRIDE2 = [".....kwwwk.....", "....kdk.kwk....", "....kdk.kwk....", "...kOOk.kOOk...", "....kk...kk...."]
 
 
+# Round 4 (Dec 14, wiring it in): the game's Warrior body has NO shield (PLAYER15.warrior.n / ne: the shield is an off-hand
+# item drawn on top only when equipped, and he starts with nothing). So the shipped body is shieldless, both arms hanging
+# (from 'ne'); the shield rounds above become the plan for where an equipped shield sits in each direction (later).
+BARE_S = ["...ksnnnnNsk...",
+          "...ksHnnnNsk...",
+          "...kxHnnnNxk...",
+          "...kSyyyyySk...",
+          "....knnnnNk....",
+          "...kHnnNnNdk..."]
+BARE_E = ["....kHnsnNk....",   # side: the near arm hangs over the body's middle, the far arm is hidden behind it; light from
+          "....kHnsnNk....",   # the top-left, so the same picture serves facing left too (only the head turns)
+          "....kHnxnNk....",
+          "....kyySyyk....",
+          "....kHnnnNk....",
+          "....kHnnNdk...."]
+
+
 def mirror(rows):
     return [r[::-1] for r in rows]
 
@@ -121,6 +138,26 @@ def turn_head(rows, c):
             if ch != '.': assert 0 <= X < len(r), ('head off the picture', y, x); t[X] = ch
         out.append(''.join(t))
     return out
+
+
+def bare_views(w):
+    """The shipped set (round 4): shieldless body, both arms hanging, same heads/legs as the pilot."""
+    E0 = w['ne']; se = E0['s']; legs = se[13:]
+    walk = lambda body: {'s': body + legs, 'a': body + E0['a'][13:], 'b': body + E0['b'][13:]}
+    V = {'se': {'s': se, 'a': E0['a'], 'b': E0['b']}}
+    V['s'] = walk(HEAD_S + BARE_S)
+    V['n'] = walk(HEAD_N + BARE_S)
+    V['ne'] = walk(HEAD_NE + ne_torso(se[7:13]))
+    V['e'] = {'s': HEAD_E + BARE_E + LEGS_E, 'a': HEAD_E + BARE_E + LEGS_E_STRIDE, 'b': HEAD_E + BARE_E + LEGS_E_STRIDE2}
+    hw = mirror(HEAD_E)
+    V['w'] = {'s': hw + BARE_E + mirror(LEGS_E), 'a': hw + BARE_E + mirror(LEGS_E_STRIDE), 'b': hw + BARE_E + mirror(LEGS_E_STRIDE2)}
+    V['sw'] = {f: turn_head(g, 13) for f, g in V['se'].items()}
+    V['nw'] = {f: turn_head(g, 15) for f, g in V['ne'].items()}
+    for k, v in V.items():
+        for f, g in v.items():
+            assert len(g) == 18 and all(len(r) == 15 for r in g), (k, f, [len(r) for r in g])
+            assert set(''.join(g)) <= set(w['c']) | {'.'}, (k, f, set(''.join(g)) - set(w['c']))
+    return V
 
 
 def views(w):
@@ -206,6 +243,19 @@ def main():
     print(save('v0.468-p8r3-warrior-walk8.gif', walk, 180, 5))
     p = os.path.join(OUT, 'v0.468-p8r3-warrior-modelsheet.png'); sheet(V, pal).save(p); print(p)
     json.dump({k: v for k, v in V.items()}, open(os.path.join(HERE, 'player_dirs_warrior.json'), 'w'), indent=1)
+    B = bare_views(w)
+    print(save('v0.472-p8r4-warrior-bare-walk8.gif', [strip(B, pal, f) for f in ('a', 's', 'b', 's')], 180, 5))
+    p = os.path.join(OUT, 'v0.472-p8r4-warrior-bare-modelsheet.png'); sheet(B, pal).save(p); print(p)
+    game(B)
+
+
+def game(V):
+    """Writes js/data/player_dirs.js (owner, Dec 14 17:04: "ship it, I want to see it in game"): the Warrior's 8 views,
+    standing + 2 walk frames, drawn by js/render.js (p8Img) when he's on foot with no weapon. Letters are PLAYER15.warrior's."""
+    js = ('// The 14 classes in 8 directions (Art 1 card P8): standing + walk frames per view, letters as in PLAYER15[cls].c.\n'
+          '// Numbers only; drawn by js/render.js (p8Img). Written by tools/player_dirs_pilot.py. Pilot: the Warrior, unarmed.\n'
+          'const PLAYER_DIRS=' + json.dumps({'warrior': V}, separators=(',', ':')) + ';\n')
+    p = os.path.join(ROOT, 'js', 'data', 'player_dirs.js'); open(p, 'w').write(js); print(p, len(js) // 1024, 'KB')
 
 
 if __name__ == '__main__':

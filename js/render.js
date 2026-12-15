@@ -362,6 +362,28 @@ function mkRags(id,wid,lk,off,ol){
 }
 // The player's picture: the rags look by default. DEV "Old look" shows the class's previous sprite
 // (or the v0.15 default skin), and "Default skin" forces the shared 12x16 body, for comparing.
+// P8 pilot (Art 1, owner Dec 14 17:04: "ship it, I want to see it in game"): the Warrior in 8 directions, standing and
+// walking, on foot with no weapon and no off-hand item (the body has no shield of its own: the game adds one only when equipped). Attacks, casts, sitting, riding and armed stay today's pictures.
+// He faces the way he walks (8-way, from his smoothed movement each frame); standing still keeps that facing, turned to
+// the other side if an attack faced him left/right the other way. ?p8=0 shows today's picture.
+const P8_ON=!/[?&]p8=0\b/.test(location.search),P8_SIDE={e:1,se:1,ne:1,w:-1,sw:-1,nw:-1},P8_SWAP={e:'w',w:'e',se:'sw',sw:'se',ne:'nw',nw:'ne'},
+  P8_KEYS=['e','se','s','sw','w','nw','n','ne'];
+function p8Face(e,moving){
+  if(e._p8x==null){e._p8x=e.x;e._p8y=e.y;e._p8vx=0;e._p8vy=0;e.p8v=e.p8v||(e.dir<0?'sw':'se')}
+  const dx=e.x-e._p8x,dy=e.y-e._p8y;e._p8x=e.x;e._p8y=e.y;
+  if(Math.abs(dx)>8||Math.abs(dy)>8){e._p8vx=e._p8vy=0;return e.p8v} // a teleport or zone change, not a step
+  e._p8vx=e._p8vx*0.7+dx*0.3;e._p8vy=e._p8vy*0.7+dy*0.3; // smoothed so tap-to-walk's tile steps don't flicker the facing
+  if(moving&&Math.hypot(e._p8vx,e._p8vy)>0.15){const i=((Math.round(Math.atan2(e._p8vy,e._p8vx)/(Math.PI/4))%8)+8)%8;e.p8v=P8_KEYS[i]}
+  else if(!moving&&P8_SIDE[e.p8v]&&e.dir&&P8_SIDE[e.p8v]!==e.dir)e.p8v=P8_SWAP[e.p8v];
+  return e.p8v}
+function p8Img(view){
+  if(!P8_ON||dev.skin||dev.old||typeof PLAYER_DIRS==='undefined')return null;const D=PLAYER_DIRS[CLS];if(!D||!D[view])return null;
+  const w=inv.equip.weapon,it=w&&ITEMS[w];if(it&&WEAPON_LOOKS[it.wt]&&it.look&&CLASS_WEAPON[CLS])return null; // armed: today's picture
+  if(inv.equip.offhand)return null; // an equipped off-hand item (the Warrior's shield) is drawn on today's picture for now
+  const lk=gearLk(inv.equip),k='p8|'+CLS+'|'+view+'|'+lk.chest+lk.head+lk.legs;
+  if(!IMG[k]){const V=D[view],pal=Object.assign({},RAG15_COMMON,PLAYER15[CLS].c,dressPal(CLS,lk)),d=r=>dress(r,CLS,lk),mid=V.s[0].length>>1,
+    im=mkH(d(V.s),pal,mid);im.steps=[mkH(d(V.a),pal,mid),mkH(d(V.b),pal,mid)];im.fo=feetX(V.s)-mid;IMG[k]=im}
+  return IMG[k]}
 function playerImg(){
   if(dev.skin||(dev.old&&!C.sprite)){const k='skin_'+CLS;if(!IMG[k])IMG[k]=mkSkin(CLS)||IMG.druid;return IMG[k]}
   if(dev.old)return IMG[C.sprite];
@@ -1030,7 +1052,9 @@ function render(){
       if(hidden())lx.globalAlpha=0.4; // hidden Rogue draws see-through
       if(riding()&&!player.sit&&!(player.fd>0)){drawMounted(pim,moving);lx.globalAlpha=1}
       else if(pp)drawPose(moving&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,player.x+lo.dx,player.y+1+lo.dy,player.dir); // attack or cast pose (js/anim.js); legs keep walking
-      else drawSprite(wf.im,player.x,player.y+1,player.dir*WALK_FLIP,wf.bob,player.sit||player.fd>0);
+      else{const v8=p8Face(player,moving),i8=!player.sit&&!(player.fd>0)&&p8Img(v8); // P8: the Warrior faces the way he walks
+        if(i8){const w8=walkFrame(i8,player.walk,moving);drawSprite(w8.im,player.x,player.y+1,1,w8.bob,false)}
+        else drawSprite(wf.im,player.x,player.y+1,player.dir*WALK_FLIP,wf.bob,player.sit||player.fd>0)}
       lx.globalAlpha=1;
       // Channel glow (character lane, owner Nov 27): a spell with a cast time charges at the staff tip (or the hand, or in
       // front of the body for classes with no cast pose); js/anim.js castGlowDraw draws it and the light pool grows with it.
