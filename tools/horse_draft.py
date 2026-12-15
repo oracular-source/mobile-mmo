@@ -140,7 +140,8 @@ def toss(P, t):
     P['puff'] = [(nx + x, ny + y, e) for (x, y, e) in {1: [(2, 1, 0), (3, 1, 1)],
                  2: [(2, 1, 0), (3, 1, 0), (3, 2, 0), (2, 2, 1), (4, 1, 1), (4, 2, 1)],
                  3: [(2, 1, 1), (3, 2, 0), (3, 1, 1), (3, 3, 1)]}.get(puff, [])]
-PUFF = ('#eef2f4', '#b4bcc4')     # breath: bright core, thin edge
+PUFF = ('#eef2f4', '#b4bcc4')
+SHOW_PUFF = False   # owner Dec 14: no breath puff on the toss     # breath: bright core, thin edge
 
 COATS = {   # C base, L light, c shade, d deep shade, M mane/tail, Mh mane light, H hoof, n muzzle, b blaze, s socks (lower leg)
     'chestnut': dict(C='#8c4a24', L='#b06a38', c='#6a3418', d='#4a220e', M='#c8a868', Mh='#e4cc90', H='#2a2018', n='#5a3428', b='#e8e0d0', s=None),
@@ -202,7 +203,8 @@ def paint(P, coat, tack=None):
                     X, Y = x + dx, y + dy
                     if 0 <= X < W and 0 <= Y < H and g[Y][X] not in (None, '#0b0a0f'):
                         out[y][x] = '#0b0a0f'; break
-    for x, y, e in P.get('puff', ()):   # breath goes on after the outline: a wisp of air has no black edge
+    # Breath puff removed (owner, Dec 14 19:55: "looks like they're throwing up out of their nose"); head toss kept.
+    for x, y, e in (P.get('puff', ()) if SHOW_PUFF else ()):
         y += DY
         if 0 <= x < W and 0 <= y < H and out[y][x] is None: out[y][x] = PUFF[e]
     return out

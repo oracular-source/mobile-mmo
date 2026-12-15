@@ -14286,7 +14286,8 @@
   "note": "Left: today, the fire burned on your chest. Right: you stand in front of it, so it hides behind you. Stand behind it and it still shows over you.",
   "ask": [
    "Flames read right now when you walk round fires and candles?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.519",
@@ -14295,7 +14296,8 @@
   "file": "v0.519-fl1-brazier.png",
   "tag": "Flames",
   "title": "Dungeon 1 brazier (before | after)",
-  "note": "The flame was on your head; now it sits behind you with just the tip over your hair."
+  "note": "The flame was on your head; now it sits behind you with just the tip over your hair.",
+  "answered": true
  },
  {
   "version": "v0.519",
@@ -14304,7 +14306,8 @@
   "file": "v0.519-fl1-pyre.png",
   "tag": "Flames",
   "title": "Chapel book pyre (before | after)",
-  "note": "Flame no longer on your chest."
+  "note": "Flame no longer on your chest.",
+  "answered": true
  },
  {
   "version": "v0.519",
@@ -14316,7 +14319,8 @@
   "note": "The shaft now draws a pale beam slanting down from the upper left with dust drifting in it.",
   "ask": [
    "The beam now shows on every light shaft, so the rat tunnel and crypt shafts get it too. Keep it everywhere, or Dungeon 1 only?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.519",
@@ -14328,7 +14332,8 @@
   "note": "Head swings up and back, nostril flares, a little puff of breath, back down. Each horse on its own timer (every 8 to 15 s), with the snort sound on the toss.",
   "ask": [
    "Toss reads right? The puff is faint at night; want it brighter?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.519",
@@ -14337,7 +14342,8 @@
   "file": "v0.519-hs1-stable.gif",
   "tag": "Horses",
   "title": "Stable horses toss too",
-  "note": "Same toss over the stall doors; the ear tips hide behind the wall at the top, so mostly the nose and puff show."
+  "note": "Same toss over the stall doors; the ear tips hide behind the wall at the top, so mostly the nose and puff show.",
+  "answered": true
  },
  {
   "version": "v0.519",
@@ -14349,7 +14355,8 @@
   "note": "Flat cap, ginger sideburns, leather jerkin over a white shirt, riding boots, a coiled lead rope he slings over his shoulder and back.",
   "ask": [
    "Does he read as the stable master? Any change to his look or idle?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.519",
@@ -14361,7 +14368,8 @@
   "note": "On the grass between the square and the paddock fence, next to the grazing horse, clear of paths.",
   "ask": [
    "Spot right?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.519",
@@ -14370,6 +14378,7 @@
   "file": "v0.519-sb1-panel.png",
   "tag": "Townsfolk",
   "title": "His horse panel",
-  "note": "Tap him: one of his lines, then his panel. Before Malrec he says to save up; after Malrec there is a Buy button (12,000, same as before). The wizard no longer sells horses."
+  "note": "Tap him: one of his lines, then his panel. Before Malrec he says to save up; after Malrec there is a Buy button (12,000, same as before). The wizard no longer sells horses.",
+  "answered": true
  }
 ]
