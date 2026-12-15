@@ -90,9 +90,10 @@ def casts():
     return {'arm': 'n', 'v': o}
 
 
-# no staff: the same beats with an open hand, reaching further out so it shows past his robe. (hand's top-left pixel)
+# no staff: the same beats with an open hand, reaching out so it shows past his robe (owner, Dec 15: not so far SE and SW,
+# the arm looked too long). (hand's top-left pixel)
 PALM_HIGH = {'s': (0, 4), 'se': (0, 4), 'sw': (0, 4), 'e': (13, 4), 'w': (0, 4), 'n': (13, 4), 'ne': (13, 4), 'nw': (13, 4)}
-PALM = {'e': (14, 7), 'se': (9, 11), 's': (4, 12), 'sw': (-2, 11), 'w': (-1, 7), 'nw': (0, 3), 'n': (12, 1), 'ne': (15, 4)}
+PALM = {'e': (14, 7), 'se': (7, 11), 's': (4, 12), 'sw': (0, 10), 'w': (-1, 7), 'nw': (0, 3), 'n': (12, 1), 'ne': (15, 4)}
 PUSH = {'e': (1, 0), 'se': (1, 1), 's': (0, 1), 'sw': (-1, 1), 'w': (-1, 0), 'nw': (-1, -1), 'n': (0, -1), 'ne': (1, -1)}
 
 

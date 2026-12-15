@@ -6,7 +6,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); CLS, WID, OH, TAG = sys.argv[1:5]; WID, OH = WID.strip('-'), OH.strip('-')
 DRAFT = sys.argv[5] if len(sys.argv) > 5 and sys.argv[5] != '-' else None; MOB = sys.argv[6] if len(sys.argv) > 6 else 'cskel'
-FAR, CASTS = int(os.environ.get('FAR', 0)), int(os.environ.get('CASTS', 1)); CALM = int(os.environ.get('CALM', 0))   # FAR: enemy this many px away (archers); CASTS: attacks in a row (combos); CALM: the Bard's lute walk only
+FAR, CASTS = int(os.environ.get('FAR', 0)), int(os.environ.get('CASTS', 1)); CALM = int(os.environ.get('CALM', 0))   # FAR: enemy this many px away (archers); CASTS: attacks in a row (combos); CALM: the Bard's lute walk only; SPELL: cast this ability id instead of the main attack (env)
 W, H, S, N = (110, 112, 2, 34) if FAR else (76, 68, 3, 6 + 28 * CASTS); w, h, s = 36, 36, 6
 WALK = """([cls,wid,oh,W,H])=>{const out={},c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  for(const v of P8_KEYS){const im=p8Img(v,{cls:cls,w:wid,oh:oh,ch:'',hd:'',lg:'',fightT:window.CALM?null:time});out[v]=[im.steps[0],im,im.steps[1],im].map(q=>{g.fillStyle='#7a8a5c';g.fillRect(0,0,W,H);
@@ -20,7 +20,7 @@ FIGHT = """([mob,wid,oh,W,H,N,FAR])=>{const G=__game,P=G.player;simState.busy=tr
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;out[v]=[];const seen=[];
   const tick=()=>{m.atk=99;P.hp=maxHP(P.lvl);time+=1/30;update(1/30);m.x=P.x+dx/n*r;m.y=P.y+dy/n*r;render()};
   for(let i=0;i<10;i++){P.gcd=9;tick()}floats.length=0;
-  for(let i=0;i<N;i++){if(i>=6&&(i-6)%28===0){P.gcd=0;P.cds={};cast(ABI[loadout[0]],true)}tick();const q=p8Pose(null,false);if(i>=6)seen.push(q?q.beat:'-');
+  for(let i=0;i<N;i++){if(i>=6&&(i-6)%28===0){P.gcd=0;P.cds={};cast(ABI[window.SPELL||loadout[0]],true)}tick();const q=p8Pose(null,false);if(i>=6)seen.push(q?q.beat:'-');
    g.drawImage(cv,Math.round((Math.round(P.x)-(W>>1)-camX)*S),Math.round((Math.round(P.y)-8-(H>>1)-camY)*S),W*S,H*S,0,0,W,H);out[v].push(c.toDataURL())}
   out[v+'_d']=seen.join('')+' '+P.p8v+' hit '+Math.round(m.maxhp-m.hp)}
  return out}"""
@@ -53,7 +53,7 @@ with sync_playwright() as p:
     try: pg.click('text=Play', timeout=1500)
     except Exception: pass
     pg.wait_for_timeout(800); pg.evaluate("()=>__game.enterZone('town')"); pg.wait_for_timeout(4000)
-    pg.evaluate('c=>{window.CALM=c}', CALM); a = pg.evaluate(WALK, [CLS, WID, OH, w, h]); r = pg.evaluate(FIGHT, [MOB, WID, OH, W, H, N, FAR]); b.close()
+    pg.evaluate('([c,s])=>{window.CALM=c;window.SPELL=s}', [CALM, os.environ.get('SPELL', '')]); a = pg.evaluate(WALK, [CLS, WID, OH, w, h]); r = pg.evaluate(FIGHT, [MOB, WID, OH, W, H, N, FAR]); b.close()
 print(CLS, {k: v for k, v in r.items() if k.endswith('_d')}, errs)
 im = lambda d: {v: [Image.open(io.BytesIO(base64.b64decode(f.split(',')[1]))).convert('RGB') for f in d[v]] for v in d if not v.endswith('_d')}
 a, r = im(a), im(r)

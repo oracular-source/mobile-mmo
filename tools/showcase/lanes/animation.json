@@ -3,351 +3,283 @@
  "title": "Animation lane",
  "clips": [
   {
-   "version": "v0.578",
+   "version": "v0.582",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.578-bare-wizard-walk.gif",
-   "title": "LIVE: the Wizard with nothing in his hands",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. No staff, no orb."
+   "file": "v0.582-bare-wizard-attack-slow.gif",
+   "title": "LIVE: the Wizard casting bare-handed, shorter arms, slowed",
+   "note": "Your note: the arm was too long south-east and south-west. It reaches about 2 pixels less now; the other directions are the same.",
+   "ask": [
+    "Arm length right now?"
+   ]
   },
   {
-   "version": "v0.578",
+   "version": "v0.582",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.578-bare-wizard-attack-slow.gif",
-   "title": "LIVE: Frost Bolt bare-handed, slowed",
-   "note": "He raises an open hand, then holds it out at the enemy; the bolt leaves from his palm. Bigger hand and longer reach than the first draft, where it was hard to see."
+   "file": "v0.582-bare-wizard-attack.gif",
+   "title": "LIVE: the Wizard casting bare-handed, true speed",
+   "note": "Same clip at game speed."
   },
   {
-   "version": "v0.578",
+   "version": "v0.582",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.578-bare-wizard-attack.gif",
-   "title": "LIVE: Frost Bolt bare-handed, true speed",
-   "note": "Same clip at game speed."
+   "file": "v0.582-necro-walk.gif",
+   "title": "DRAFT: Necromancer walking, 8 directions",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Staff and skull. The hood point stays on the same side of him as he turns; from behind it is a plain hood.",
+   "ask": [
+    "From the back corners you see a dark sliver of the hood opening. Keep it?"
+   ]
   },
   {
-   "version": "v0.573",
+   "version": "v0.582",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.573-wizard-walk.gif",
-   "title": "The Wizard walking, 8 directions",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Staff in the right hand, orb in the left. From behind, long hair falls on his shoulders; the tip of his hat bends to the same side of him as he turns. In the game since v0.578.",
-   "ask": [
-    "Is this still your Wizard from every side?"
-   ],
-   "answered": true
+   "file": "v0.582-necro-attack-slow.gif",
+   "title": "DRAFT: Necromancer, Lifetap, slowed",
+   "note": "Same casting as the Wizard: raise, point at the enemy, and the spell leaves from the tip."
   },
   {
-   "version": "v0.573",
+   "version": "v0.582",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.573-wizard-attack-slow.gif",
-   "title": "Frost Bolt at an enemy in each direction, slowed",
-   "note": "His main attack is a spell, so this is his main attack. He lifts the staff, tips it at the enemy, and the bolt leaves from the staff's tip. In the game since v0.578.",
-   "ask": [
-    "Facing straight down he lowers the staff in front of his feet. Does that read as aiming at the enemy?"
-   ],
-   "answered": true
+   "file": "v0.582-necro-attack.gif",
+   "title": "DRAFT: Necromancer, Lifetap, true speed",
+   "note": "Same clip at game speed."
   },
   {
-   "version": "v0.573",
+   "version": "v0.582",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.573-wizard-attack.gif",
-   "title": "Frost Bolt, true speed",
-   "note": "Same clip at game speed. In the game since v0.578."
+   "file": "v0.582-bare-necro-walk.gif",
+   "title": "DRAFT: Necromancer with nothing in hand",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you."
   },
   {
-   "version": "v0.573",
+   "version": "v0.582",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.573-wizard-aim.gif",
-   "title": "Charging Fireball while the enemy circles him, true speed",
-   "note": "He keeps turning with it for the whole cast, in all 8 directions, with Frost Bolts in between. The enemy circles on purpose for the film. Damage, cast times and range are unchanged. In the game since v0.578.",
-   "ask": [
-    "Good to copy this casting to the other five robes?"
-   ],
-   "answered": true
+   "file": "v0.582-bare-necro-attack-slow.gif",
+   "title": "DRAFT: Necromancer bare-handed, slowed",
+   "note": "Open hand at the enemy, with the shorter arms."
   },
   {
-   "version": "v0.567",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, light fighters",
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.567-bard-sheath.gif",
-   "title": "LIVE: the Bard puts his rapier away and draws it, true speed",
+   "file": "v0.582-enchanter-walk.gif",
+   "title": "DRAFT: Enchanter walking, 8 directions",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Scepter and pendulum; the pendulum swings as you walk. The white mask shows from the front and side, with a thin edge of it from the back corners.",
+   "ask": [
+    "Is the mask still right when the Enchanter faces you straight on?"
+   ]
+  },
+  {
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
+   "lane": "animation",
+   "file": "v0.582-enchanter-attack-slow.gif",
+   "title": "DRAFT: Enchanter, Mind Lash, slowed",
+   "note": "Same casting as the Wizard: raise, point at the enemy, and the spell leaves from the tip."
+  },
+  {
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
+   "lane": "animation",
+   "file": "v0.582-enchanter-attack.gif",
+   "title": "DRAFT: Enchanter, Mind Lash, true speed",
    "note": "Same clip at game speed."
   },
   {
-   "version": "v0.564",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, light fighters",
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.567-bard-sheath-slow.gif",
-   "title": "LIVE: the Bard puts his rapier away and draws it, slowed",
-   "note": "Calm with the lute and the bare rapier at his hip, draws and lunges, puts it away to play a song in the fight, draws again, then puts it away once it is quiet. No scabbard, so every rapier shows. Compass layout, brightened."
+   "file": "v0.582-bare-enchanter-walk.gif",
+   "title": "DRAFT: Enchanter with nothing in hand",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you."
   },
   {
-   "version": "v0.556",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, light fighters",
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.556-p8g2-rogue-walk.gif",
-   "title": "Rogue: walking, 8 directions",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. In the game since v0.562. Main dagger in the right hand, second dagger in the left. Plain hood from behind, red mask from the front.",
+   "file": "v0.582-bare-enchanter-attack-slow.gif",
+   "title": "DRAFT: Enchanter bare-handed, slowed",
+   "note": "Open hand at the enemy, with the shorter arms."
+  },
+  {
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
+   "lane": "animation",
+   "file": "v0.582-magician-walk.gif",
+   "title": "DRAFT: Magician walking, 8 directions",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Short scepter and spellbook. The book stays at his side while he casts. From behind you see only the red flame hood.",
    "ask": [
-    "He carries both daggers low with the tips down. Good, or should he hold them up, ready to strike?"
-   ],
-   "answered": true
+    "Is the book a good size from behind, or too much sticking out?"
+   ]
   },
   {
-   "version": "v0.556",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, light fighters",
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.556-p8g2-rogue-attack-slow.gif",
-   "title": "Rogue: Stab, slowed",
-   "note": "Right dagger straight in, then the left one. Both really hit, same as today.",
-   "ask": [
-    "Do you see two separate stabs in every direction?"
-   ],
-   "answered": true
+   "file": "v0.582-magician-attack-slow.gif",
+   "title": "DRAFT: Magician, Elemental Lash, slowed",
+   "note": "Same casting as the Wizard: raise, point at the enemy, and the spell leaves from the tip."
   },
   {
-   "version": "v0.556",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, light fighters",
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.556-p8g2-rogue-attack.gif",
-   "title": "Rogue: Stab, true speed",
+   "file": "v0.582-magician-attack.gif",
+   "title": "DRAFT: Magician, Elemental Lash, true speed",
    "note": "Same clip at game speed."
   },
   {
-   "version": "v0.556",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, light fighters",
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.556-p8g2-monk-walk.gif",
-   "title": "Monk: walking, 8 directions",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. In the game since v0.562. From behind, his headband ends in a long piece of cloth down to his shoulders.",
-   "ask": [
-    "From behind, does the cloth read as a headband, not a face?"
-   ],
-   "answered": true
+   "file": "v0.582-bare-magician-walk.gif",
+   "title": "DRAFT: Magician with nothing in hand",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you."
   },
   {
-   "version": "v0.556",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, light fighters",
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.556-p8g2-monk-attack-slow.gif",
-   "title": "Monk: his three punches, slowed",
-   "note": "Right straight, low body shot, then a left cross, one after the other.",
-   "ask": [
-    "Do the punches read when he faces straight up or straight down?"
-   ],
-   "answered": true
+   "file": "v0.582-bare-magician-attack-slow.gif",
+   "title": "DRAFT: Magician bare-handed, slowed",
+   "note": "Open hand at the enemy, with the shorter arms."
   },
   {
-   "version": "v0.556",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, light fighters",
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.556-p8g2-monk-attack.gif",
-   "title": "Monk: his three punches, true speed",
+   "file": "v0.582-druid-walk.gif",
+   "title": "DRAFT: Druid walking, 8 directions",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Crook and berry sprig, leaf crown all the way round.",
+   "ask": [
+    "The crook leans outward a little, or its hook hides behind the head. Good?"
+   ]
+  },
+  {
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
+   "lane": "animation",
+   "file": "v0.582-druid-attack-slow.gif",
+   "title": "DRAFT: Druid, Thornlash, slowed",
+   "note": "Same casting as the Wizard: raise, point at the enemy, and the spell leaves from the tip."
+  },
+  {
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
+   "lane": "animation",
+   "file": "v0.582-druid-attack.gif",
+   "title": "DRAFT: Druid, Thornlash, true speed",
    "note": "Same clip at game speed."
   },
   {
-   "version": "v0.556",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, light fighters",
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.556-p8g2-ranger-walk.gif",
-   "title": "Ranger: walking, 8 directions",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. In the game since v0.562. Archers hold the bow in the left hand and draw with the right, so his bow is the one exception to the right-hand rule. The quiver shows on his back.",
-   "ask": [
-    "Is the bow OK in his left hand, at a slant beside him?"
-   ],
-   "answered": true
+   "file": "v0.582-druid-aim.gif",
+   "title": "DRAFT: Druid charging Starfire while the enemy circles, true speed",
+   "note": "Keeps turning with it, like the Wizard. The glow sits on the end of the hook."
   },
   {
-   "version": "v0.556",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, light fighters",
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.556-p8g2-ranger-attack-slow.gif",
-   "title": "Ranger: a shot, slowed",
-   "note": "He draws, the arrow leaves from the bow toward the enemy, he lowers it. Filmed from further back so you can see the arrow.",
-   "ask": [
-    "Does the draw read in every direction?"
-   ],
-   "answered": true
+   "file": "v0.582-bare-druid-walk.gif",
+   "title": "DRAFT: Druid with nothing in hand",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you."
   },
   {
-   "version": "v0.556",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, light fighters",
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.556-p8g2-ranger-attack.gif",
-   "title": "Ranger: a shot, true speed",
+   "file": "v0.582-bare-druid-attack-slow.gif",
+   "title": "DRAFT: Druid bare-handed, slowed",
+   "note": "Open hand at the enemy, with the shorter arms."
+  },
+  {
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
+   "lane": "animation",
+   "file": "v0.582-shaman-walk.gif",
+   "title": "DRAFT: Shaman walking, 8 directions",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Spear and totem, bone horns. From the side, one horn sweeps back.",
+   "ask": [
+    "From behind, the fur cap reads a bit like long hair. Fine, or make the cap stand out?"
+   ]
+  },
+  {
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
+   "lane": "animation",
+   "file": "v0.582-shaman-attack-slow.gif",
+   "title": "DRAFT: Shaman, Spear Jab, slowed",
+   "note": "A straight thrust at the enemy: spear level, then out fast."
+  },
+  {
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
+   "lane": "animation",
+   "file": "v0.582-shaman-attack.gif",
+   "title": "DRAFT: Shaman, Spear Jab, true speed",
    "note": "Same clip at game speed."
   },
   {
-   "version": "v0.556",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, light fighters",
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.556-p8g2-bard-walk.gif",
-   "title": "Bard: ready to fight, 8 directions",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. In the game since v0.562. Rapier low in the right hand, lute slung on his back."
+   "file": "v0.582-cast-shaman-attack-slow.gif",
+   "title": "DRAFT: Shaman, Sicken, slowed",
+   "note": "His spells point the spear the way the Wizard points his staff."
   },
   {
-   "version": "v0.556",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, light fighters",
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.556-p8g2-bard-calm.gif",
-   "title": "Bard: calm, playing his lute",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. In the game since v0.562. When nothing is fighting him he holds the lute in both hands and the rapier is put away. Today the rapier still shows at his hip.",
-   "ask": [
-    "Rapier gone while he plays the lute: keep it like this, or leave it at his hip?"
-   ],
-   "answered": true
+   "file": "v0.582-bare-shaman-walk.gif",
+   "title": "DRAFT: Shaman with nothing in hand",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you."
   },
   {
-   "version": "v0.556",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, light fighters",
+   "version": "v0.582",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, robes",
    "lane": "animation",
-   "file": "v0.556-p8g2-bard-attack-slow.gif",
-   "title": "Bard: rapier lunge, slowed",
-   "note": "A long thrust with a small flick at the end. Today's attack is a thrust too.",
-   "ask": [
-    "Does the lunge feel right for him?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.556",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, light fighters",
-   "lane": "animation",
-   "file": "v0.556-p8g2-bard-attack.gif",
-   "title": "Bard: rapier lunge, true speed",
-   "note": "Same clip at game speed."
-  },
-  {
-   "version": "v0.545",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, round 1",
-   "lane": "animation",
-   "file": "v0.545-p8g1-paladin-walk.gif",
-   "title": "Paladin: walking, 8 directions",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. The Warrior's finished body with the Paladin's own helmet: gold band, face from the front, steel from behind. Mace in the right hand, shield on the left. In the game since v0.552.",
-   "ask": [
-    "Facing east he holds the mace slanted out ahead of him, because straight up it covered his face. Good?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.545",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, round 1",
-   "lane": "animation",
-   "file": "v0.545-p8g1-paladin-attack-slow.gif",
-   "title": "Paladin: main attack, slowed",
-   "note": "The Warrior's swing with a mace. Filmed in the real game, brightened so you can judge it.",
-   "ask": [
-    "OK for him to share the Warrior's swing, or should he get his own?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.545",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, round 1",
-   "lane": "animation",
-   "file": "v0.545-p8g1-paladin-attack.gif",
-   "title": "Paladin: main attack, true speed",
-   "note": "Same clip at game speed."
-  },
-  {
-   "version": "v0.545",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, round 1",
-   "lane": "animation",
-   "file": "v0.545-p8g1-shadowknight-walk.gif",
-   "title": "Shadow Knight: walking, 8 directions",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Red eyes show from the front and sides, plain dark helm from behind. In the game since v0.552.",
-   "ask": [
-    "From behind he is a plain dark helm with no red. Keep it plain?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.545",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, round 1",
-   "lane": "animation",
-   "file": "v0.545-p8g1-shadowknight-attack-slow.gif",
-   "title": "Shadow Knight: his heavy hack, slowed",
-   "note": "Sword high, then a heavy chop that comes down at a slant across the enemy and stays low for a moment. Brightened so you can judge it.",
-   "ask": [
-    "Does this read as a heavy hack, or should he take the Warrior's slash?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.545",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, round 1",
-   "lane": "animation",
-   "file": "v0.545-p8g1-shadowknight-attack.gif",
-   "title": "Shadow Knight: his heavy hack, true speed",
-   "note": "Same clip at game speed."
-  },
-  {
-   "version": "v0.545",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, round 1",
-   "lane": "animation",
-   "file": "v0.545-p8g1-cleric-walk.gif",
-   "title": "Cleric: walking, 8 directions",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. The robe and hood are drawn new for every direction. In the game since v0.552.",
-   "ask": [
-    "Does the robe read right from behind and from the side?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.545",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, round 1",
-   "lane": "animation",
-   "file": "v0.545-p8g1-cleric-attack-slow.gif",
-   "title": "Cleric: sideways mace swat, slowed",
-   "note": "The mace starts out at his right side and sweeps level across the front. Brightened so you can judge it.",
-   "ask": [
-    "Does it read as a sideways swat in every direction?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.545",
-   "date": "2026-12-14",
-   "tag": "Character: 8 directions, round 1",
-   "lane": "animation",
-   "file": "v0.545-p8g1-cleric-attack.gif",
-   "title": "Cleric: sideways mace swat, true speed",
-   "note": "Same clip at game speed."
+   "file": "v0.582-bare-shaman-attack-slow.gif",
+   "title": "DRAFT: Shaman bare-handed, slowed",
+   "note": "Three punches: straight, low, left cross."
   }
  ]
 }

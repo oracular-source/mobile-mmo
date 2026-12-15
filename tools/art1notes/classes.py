@@ -3,7 +3,8 @@ Run: python3 tools/art1notes/classes.py [draft player_dirs.js]  -> tools/art1not
 import json, os, sys
 from playwright.sync_api import sync_playwright
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirname(H)); D = sys.argv[1] if len(sys.argv) > 1 else None
-SETS = [['wizard', 'Wizard', 'lowmoon', 'lantern', 1]]   # the pilot robe; the other five join after the owner's OK
+SETS = [['wizard', 'Wizard', 'lowmoon', 'lantern', 1], ['necro', 'Necromancer', 'lowmoon', 'lantern', 1], ['enchanter', 'Enchanter', 'emberscep', 'lantern', 1], ['magician', 'Magician', 'emberscep', 'lantern', 1],
+        ['druid', 'Druid', 'mosscrook', 'lantern', 1], ['shaman', 'Shaman', 'wolfspear', 'fentotem', 1]]
 JS = """S=>{const A='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',out=[];
  S.forEach(([c,n,w,o,ft])=>['n','ne','e','se','s','sw','w','nw'].forEach(v=>{const im=p8Img(v,{cls:c,w:w,oh:o,ch:'',hd:'',lg:'',fightT:ft?time:null}),d=im.c.getContext('2d').getImageData(0,0,im.w,im.h).data,p={},pal={};let k=0,rows=[];
   for(let y=0;y<im.h;y++){let r='';for(let x=0;x<im.w;x++){const i=(y*im.w+x)*4;if(!d[i+3]){r+='.';continue}
