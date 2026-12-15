@@ -2,6 +2,27 @@
  {
   "version": "v0.592",
   "date": "2026-12-15",
+  "tag": "Character: 8 directions, robes",
+  "lane": "animation",
+  "file": "v0.592-shaman-attack-slow.gif",
+  "title": "LIVE: the Shaman's jab stops inside the enemy, slowed",
+  "note": "Your note: the spear went through the enemy on the bottom row, and the top corners felt off. He now draws the spear back through his hand first and the point ends inside the enemy in every direction.",
+  "ask": [
+   "Do the two top corners feel right now?"
+  ]
+ },
+ {
+  "version": "v0.592",
+  "date": "2026-12-15",
+  "tag": "Character: 8 directions, robes",
+  "lane": "animation",
+  "file": "v0.592-shaman-attack.gif",
+  "title": "LIVE: the Shaman's jab, true speed",
+  "note": "Same clip at game speed."
+ },
+ {
+  "version": "v0.592",
+  "date": "2026-12-15",
   "lane": "art2",
   "tag": "Borders, 1 for 1",
   "file": "v0.592-gate-walk.mp4",

@@ -495,11 +495,12 @@ function p8Cast(e,moving){const o=e||player,c=o.cast,q=o.pose,G=(c||(q&&q.fi))&&
 function p8Pose(e,moving){const o=e||player,q=o.pose;if(typeof PLAYER_DIRS==='undefined'||!P8_ON||o.sit)return null;
   const cp=p8Cast(e,moving);if(cp)return cp;if(!o.cast)o._p8cx=0;
   const sh=!o.cast&&p8Sheath(o,e,moving);if(sh)return sh;if(!q||o.cast)return null;
-  const G=p8Gear(e),A=G&&G.A,W=A&&(q.k==='main'&&G.wid?A.sw:A.mv&&A.mv[q.k]);if(!W)return null;let t=time-q.t0,i=0;if(t<0)return null;
+  const G=p8Gear(e),A=G&&G.A,W=A&&(A.sk&&A.sk[q.ab]||(q.k==='main'&&G.wid?A.sw:A.mv&&A.mv[q.k]));if(!W)return null; // sk: a skill's own move, by ability id (tools/player_dirs_skills.py)
+ let t=time-q.t0,i=0;if(t<0)return null;
   while(i<W.T.length&&t>=W.T[i])t-=W.T[i++];if(i>=W.T.length)return null;
-  p8Aim(o,e);
-  const f=Math.floor((o.walk||0)*6)%4,leg=moving?(f===1?1:f===3?2:0):W.v[q.v].b[i].l,lk=G.lk,
-    k='p8s|'+G.cls+G.set+(G.lute||'')+'|'+q.k+'|'+q.v+i+leg+'|'+lk.chest+lk.head+lk.legs+'|'+G.wid+'|'+G.ol+'|'+(G.hip||''),P=IMG[k]||(IMG[k]=p8Swing(G,W,q.v,i,leg));
+  p8Aim(o,e);const v=W.turn?P8_KEYS[(P8_KEYS.indexOf(q.v)+W.turn[i])&7]:q.v; // turn: he spins, so many eighths round on each beat (Cleave)
+  const f=Math.floor((o.walk||0)*6)%4,leg=moving?(f===1?1:f===3?2:0):W.v[v].b[i].l,lk=G.lk,
+    k='p8s|'+G.cls+G.set+(G.lute||'')+'|'+q.k+(A.sk&&A.sk[q.ab]?q.ab:'')+'|'+v+i+leg+'|'+lk.chest+lk.head+lk.legs+'|'+G.wid+'|'+G.ol+'|'+(G.hip||''),P=IMG[k]||(IMG[k]=p8Swing(G,W,v,i,leg));
   return{p8:1,im:P.im,ax:P.ax,blade:P.blade,beat:i,tip:o.dir<0?P.headL:P.head,head:o.dir<0?P.headL:P.head}}
 // One layer onto the picture: an outline on empty pixels only, then the item (over the body, or only where it's empty).
 function p8Lay(P,pts,front){const had=new Set(P.keys());
@@ -513,6 +514,9 @@ function p8Lay(P,pts,front){const had=new Set(P.keys());
 //   p  the rest of an open right hand [[x, y, letter], ...], drawn with that arm (a bare-handed cast)
 //   s  [x, y] lean of the upper body               l  legs (0 stand, 1 / 2 steps)
 //   tp rows 0-12 drawn just for this beat          lg rows 13-17 drawn just for this beat
+//   r, bt  how much of a long weapon shows past the fist / behind it (it slides through his hand)
+//   o  where his shield is for this beat [form, x, y, 1 in front, drop] (a bash), instead of arm.o
+//   w  [x, y, angle, 1 in front]: the weapon resting somewhere else this beat (held with the shield while he throws)
 //   ns 1 = leave out a bow's straight string (it's drawn bent in x)
 //   x  loose pixels on top [[x, y, '#colour'], ...] (a bowstring, an arrow), no outline; xb 1 = only where it's empty
 function p8Swing(G,W,view,beat,leg){
@@ -525,11 +529,17 @@ function p8Swing(G,W,view,beat,leg){
   const slv=W.arm?dress(['H'+W.arm],cls,lk)[0][1]:'s',limb=q=>new Map(q.map((t,i)=>[key(t[0],t[1]),pal[i===q.length-1?(W.fist||'S'):slv]])),
     arm=b.a?(m=>{(b.p||[]).forEach(t=>m.set(key(t[0],t[1]),pal[t[2]]));return m})(limb(b.a)):null,arm2=b.a2?limb(b.a2):null,fist=b.a&&b.a[b.a.length-1],sword=new Map(),trail=new Map();let len=0;
   if(wid&&fist&&b.d!=null){const it=ITEMS[wid],T=WEAPON_LOOKS[it.wt],L=T[it.look]||T[Math.min(4,it.look)],wp=weaponPal(cls,wid);len=L[1];
-    p8Turn(it.wt,L,b.d).forEach(t=>(b.ns&&t[2]==='s')||sword.set(key(fist[0]+t[0],fist[1]+t[1]),wp[t[2]]||INK));
+    // r / bt: a long weapon sliding through his hand (the Shaman's jab): only r pixels of it reach past the fist and at most bt
+    // stick out behind, whatever its length, so the point stops inside the enemy instead of coming out the far side (Dec 15).
+    const ra=b.d*Math.PI/180,m=Math.max(Math.abs(Math.sin(ra)),Math.abs(Math.cos(ra))),ux=Math.sin(ra)/m,uy=-Math.cos(ra)/m,ch=b.r!=null?len-b.r:0,qx=Math.round(ux*ch),qy=Math.round(uy*ch);
+    p8Turn(it.wt,L,b.d).forEach(t=>{if(b.ns&&t[2]==='s')return;const u=t[0]-qx,v=t[1]-qy;if(b.bt!=null&&-(u*ux+v*uy)/(ux*ux+uy*uy)>b.bt+0.3)return;if(u||v)sword.set(key(fist[0]+u,fist[1]+v),wp[t[2]]||INK)});
+    if(ch)len=b.r;
     if(b.t!=null)for(let i=0;i<=40;i++){const u=i/40,a=(b.d+(b.t-b.d)*(0.16+0.84*u))*Math.PI/180,x=fist[0]+Math.round(Math.sin(a)*len),y=fist[1]-Math.round(Math.cos(a)*len);
       let near=false;for(let p=-1;p<=1;p++)for(let q=-1;q<=1;q++)if(sword.has(key(x+p,y+q)))near=true; // a gap behind the blade, or it reads as a hook
       if(!near)trail.set(key(x,y),u<0.5?'#a8a4b4':'#6e6a7a')}}
-  let sh=null,shF=0,two=null;if(ol){const O=p8Off(cls,A),pink=ol[0]==='p',n=pink?1:+ol,K=O.looks[n]||O.looks[1],s=A.o[view],
+  if(wid&&b.w){const it=ITEMS[wid],T=WEAPON_LOOKS[it.wt],L=T[it.look]||T[Math.min(4,it.look)],wp=weaponPal(cls,wid),R=new Map();
+    p8Turn(it.wt,L,b.w[2]).forEach(t=>R.set(key(b.w[0]+t[0],b.w[1]+t[1]),wp[t[2]]||INK));p8Lay(P,R,!!b.w[3])}
+  let sh=null,shF=0,two=null;if(ol){const O=p8Off(cls,A),pink=ol[0]==='p',n=pink?1:+ol,K=O.looks[n]||O.looks[1],s=b.o||A.o[view],
     sp=pink?(A.off?Object.assign({},K.p,OFFHAND_LUTE_PINK):pinkPal(K.p,OFFHAND_PINK[ol.slice(1)]||OFFHAND_PINK.mal)):K.p;sh=new Map();shF=s[3];
     if(s[0]==='held'){const f2=b.a2&&b.a2[b.a2.length-1],m=f2||[s[1]+sx,s[2]+s[4]+sy]; // held: it goes where that hand goes
       p8Held(p8From(K,A,view,n),f2?b.d2||0:s[5],[0,1,3][leg]).forEach(t=>sh.set(key(m[0]+t[0],m[1]+t[1]),sp[t[2]]||INK));if(f2){two=sh;sh=null}}

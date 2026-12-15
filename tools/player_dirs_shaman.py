@@ -82,25 +82,27 @@ OFF = {'s': ['held', 12, 10, 1, 0, 0], 'se': ['held', 12, 10, 1, 0, 0], 'sw': ['
        'e': ['held', 11, 11, 0, 0, 0], 'n': ['held', 1, 10, 0, 0, 0], 'ne': ['held', 1, 10, 0, 0, 0], 'nw': ['held', 1, 10, 0, 0, 0]}
 
 # ---------- the jab: (angle, (drawn-back fist, layer), (thrust fist, layer), lean, legs, arm hidden behind him) ----------
-JAB = {'e': (90, ((4, 9), 1), ((13, 9), 0), (1, 0), 'a', 0), 'se': (135, ((2, 7), 1), ((8, 14), 1), (1, 0), 'a', 0),
-       's': (153, ((0, 6), 1), ((5, 14), 1), (0, 1), 'a', 0), 'sw': (225, ((4, 9), 0), ((-2, 14), 0), (-1, 0), 'b', 0),
-       'w': (270, ((9, 9), 0), ((0, 9), 0), (-1, 0), 'a', 1), 'nw': (315, ((10, 7), 0), ((-1, 2), 0), (-1, 0), 'a', 1),
-       'n': (346, ((14, 10), 0), ((13, 1), 0), (0, -1), 'a', 0), 'ne': (45, ((9, 11), 1), ((15, 5), 0), (1, 0), 'b', 0)}
+JAB = {'e': (1, 0), 'se': (1, 0), 's': (0, 1), 'sw': (-1, 0), 'w': (-1, 0), 'nw': (-1, 0), 'n': (0, -1), 'ne': (1, 0)}   # how he leans into it
+JAB = {v: (None, None, None, l, 'b' if v in ('sw', 'ne') else 'a') for v, l in JAB.items()}
+# view: angle, then drawn back / thrust: (fist, how much of the spear shows past it), arm behind him, spear in front (back, thrust).
+# The spear slides through his hand (r), so the point ends inside an enemy at melee range in every direction and never
+# comes out the far side (owner, Dec 15: "spear goes through the enemy on bottom row, top right and left feel off").
+THRUST = {'e': (90, (4, 9), 7, (12, 9), 8, 0, 1, 1), 'se': (135, (3, 8), 5, (8, 12), 7, 0, 1, 1), 's': (153, (2, 7), 6, (4, 12), 7, 0, 1, 1),
+          'sw': (225, (5, 9), 4, (2, 13), 5, 0, 0, 0), 'w': (270, (9, 9), 6, (1, 9), 7, 1, 0, 0), 'nw': (315, (9, 8), 5, (4, 4), 6, 1, 0, 0),
+          'n': (346, (13, 9), 6, (12, 3), 7, 0, 0, 0), 'ne': (45, (11, 10), 3, (13, 7), 5, 0, 1, 1)}
 
 
 def jab():
     o = {}
     for v in ORDER:
-        deg, (bk, bf), (hit, hf), lean, leg, hide = JAB[v]; S = SHOULDER[v]
-        half = (round(hit[0] * 0.55 + bk[0] * 0.45), round(hit[1] * 0.55 + bk[1] * 0.45))
-        if v == 'sw': half = (0, 14)   # (the blade over an enemy is drawn whole: the butt end must stay under his chin)
-        away = (-lean[0], 0)
+        deg, bk, r0, hit, r1, hide, f0, f1 = THRUST[v]; lean, leg = JAB[v][3:]; S = SHOULDER[v]
+        half = (round(hit[0] * 0.5 + bk[0] * 0.5), round(hit[1] * 0.5 + bk[1] * 0.5))
 
-        def beat(fist, f, s, l):
-            b = {'a': line((S[0] + s[0], S[1] + s[1]), (fist[0] + s[0], fist[1] + s[1])), 'd': deg, 'f': f, 's': list(s), 'l': 'sab'.index(l)}
+        def beat(fist, r, f, s, l):
+            b = {'a': line((S[0] + s[0], S[1] + s[1]), (fist[0] + s[0], fist[1] + s[1])), 'd': deg, 'r': r, 'bt': 5, 'f': f, 's': list(s), 'l': 'sab'.index(l)}
             if hide: b['h'] = 1
             return b
-        o[v] = {'top': top(v, 'top'), 'b': [beat(bk, bf, away, 's'), beat(hit, hf, lean, leg), beat(half, hf, (0, 0), leg)]}
+        o[v] = {'top': top(v, 'top'), 'b': [beat(bk, r0, f0, (-lean[0], 0), 's'), beat(hit, r1, f1, lean, leg), beat(half, r0, f1, (0, 0), leg)]}
     return {'T': [0.2, 0.08, 0.12], 'arm': 'n', 'v': o}
 
 
