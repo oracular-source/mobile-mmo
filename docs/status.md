@@ -24,6 +24,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 - Desk Dec 14: TU1 script approved (new opener, gravedigger carries the eye line); no game change
 - Sound: the creek rolls again, low notes only, whisper reach (S16c)
 - Desk Dec 14: TU1 script round 3 (banker, Old Wick's eye line); script approved but the opener; no game change
+- Code Dec 14 19:15: owner reviewed HB2 ("a lot better"); next Code chat: HB2b (coffin lids walk-over, Town 1 small stone block walk-behind), then HB3 (walk-behind/draw order audit); no game change
 - v0.509 Code: HB2 everywhere: hitboxes read from the drawing in every area (bushes lower half, columns apart, coffins/tables whole, dog hitbox; walls unchanged; 4 helpers)
 - v0.502 Desk (owner asked): What's new shows the "All updates" link at the top too
 - Desk Dec 14: TU1 script round 2 (owner's notes; smith blue/pink job + "the rift" to backlog); no game change
