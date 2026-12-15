@@ -56,8 +56,8 @@ Desk draft, Dec 14, updated Dec 15 after the owner's test of the opening; lines 
 ## 6. The bank
 *When:* Next stop. He walks there and stops beside them; you follow.
 
-- **The wizard:** The banker. Anything you don't want to carry, leave it here.  _(NEW: says what the bank is for.)_
-- **Banker:** Most folk who die out there never come back for their gold. Lucky me.  _(A little dark on purpose (owner).)_
+- **The wizard:** This is the banker.  _(Short on purpose: the banker introduces himself (owner, Dec 15).)_
+- **Banker:** I keep what you can't carry. Best part of the job? People hand me their gold, and some of them never come back.  _(Owner's idea, Dec 15 (reworked from 'never come back for their gold').)_
 
 ## 7. Marrow and your bags
 *When:* Next stop. He walks there and stops beside them; you follow.
@@ -71,7 +71,8 @@ Desk draft, Dec 14, updated Dec 15 after the owner's test of the opening; lines 
 *When:* He says the tower line as you pass it, then walks you right up to the stable master (owner: never "over there"). The quest comes last, once you have met everyone. After the final line he goes back to his spot; the quest marker shows on the map.
 
 - **The wizard:** That's my tower. Lovely inside, I'm told. I mostly sit out here.  _(A wink at buildings you can't enter (owner: no interiors).)_
-- **The wizard:** This is the stable master. Want a horse someday? Here's who you see.  _(New NPC (owner, Dec 14 19:05): stands with the horses out in the paddock, not inside the stable. He sells the first horse now, not the wizard.)_
+- **The wizard:** This is the stable master. Want a horse someday? Here's who you see.  _(He walks you right up; the stable master stands with the horses in the paddock (owner, Dec 14) and sells the first horse.)_
+- **The stable master:** Nothing in here is free except the smell.  _(NEW, Dec 15: he introduces himself with a joke (owner asked for a clever line; waiting on his verdict).)_
 - **The stable master:** Save up enough coin and one of these fine steeds could be yours.
 - **The wizard:** That's everyone. Now, that job. The crossroads is crawling with rats. Sell their junk to Marrow.  _(NEW.)_
 - **The wizard:** I'll speak through the stone when I need you. Go on. Everyone starts with rats.  _(Quest step 1 starts (tunnel rats + Old Gnawbone).)_

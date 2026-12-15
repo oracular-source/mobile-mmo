@@ -70,8 +70,8 @@ SCENES = [
  dict(id='bank', title='6. The bank',
   when='Next stop. He walks there and stops beside them; you follow.',
   lines=[
-   (W, "The banker. Anything you don't want to carry, leave it here.", 'NEW: says what the bank is for.'),
-   (B, "Most folk who die out there never come back for their gold. Lucky me.", 'A little dark on purpose (owner).'),
+   (W, "This is the banker.", 'Short on purpose: the banker introduces himself (owner, Dec 15).'),
+   (B, "I keep what you can't carry. Best part of the job? People hand me their gold, and some of them never come back.", "Owner's idea, Dec 15 (reworked from 'never come back for their gold').")
   ],
   ask=[]),
  dict(id='marrow', title='7. Marrow and your bags',
@@ -87,7 +87,8 @@ SCENES = [
   when='He says the tower line as you pass it, then walks you right up to the stable master (owner: never "over there"). The quest comes last, once you have met everyone. After the final line he goes back to his spot; the quest marker shows on the map.',
   lines=[
    (W, "That's my tower. Lovely inside, I'm told. I mostly sit out here.", 'A wink at buildings you can\'t enter (owner: no interiors).'),
-   (W, "This is the stable master. Want a horse someday? Here's who you see.", 'New NPC (owner, Dec 14 19:05): stands with the horses out in the paddock, not inside the stable. He sells the first horse now, not the wizard.'),
+   (W, "This is the stable master. Want a horse someday? Here's who you see.", 'He walks you right up; the stable master stands with the horses in the paddock (owner, Dec 14) and sells the first horse.'),
+   (H, "Nothing in here is free except the smell.", 'NEW, Dec 15: he introduces himself with a joke (owner asked for a clever line; waiting on his verdict).'),
    (H, "Save up enough coin and one of these fine steeds could be yours.", ''),
    (W, "That's everyone. Now, that job. The crossroads is crawling with rats. Sell their junk to Marrow.", 'NEW.'),
    (W, "I'll speak through the stone when I need you. Go on. Everyone starts with rats.", 'Quest step 1 starts (tunnel rats + Old Gnawbone).'),
