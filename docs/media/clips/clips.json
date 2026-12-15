@@ -18,10 +18,7 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.597-king-headless-walk.gif",
   "title": "ROUND 2: the Skeleton King, headless, walking",
-  "note": "The same fixes with his head off.",
-  "ask": [
-   "When he walks away from you, should the head look forward (as drawn) or back at you?"
-  ]
+  "note": "The same fixes with his head off. New, your pick: the head he holds up always watches the player, whichever way he walks. Here he walks away from you (top row) and the head looks back."
  },
  {
   "version": "v0.597",
@@ -48,10 +45,7 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.597-king-headless-attack.gif",
   "title": "ROUND 2: the Skeleton King, headless swing",
-  "note": "Same.",
-  "ask": [
-   "He would turn to face you to rip his head off and to die, since those are only drawn from the front. Fine?"
-  ]
+  "note": "Same swing; the head watches who he is hitting. He turns to face you to rip his head off and to die (your OK)."
  },
  {
   "version": "v0.597",
@@ -60,7 +54,7 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.597-king-headless-stand.gif",
   "title": "ROUND 2: the Skeleton King, headless, standing",
-  "note": "All eight ways."
+  "note": "All eight ways, the head watching you when his back is turned."
  },
  {
   "version": "v0.597",
@@ -81,9 +75,9 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.597-corpse-attack.gif",
   "title": "ROUND 2: the shambling corpse, clawing",
-  "note": "Away from you (top left): a shorter arm that starts at the shoulder, goes up beside his head and claws past it.",
+  "note": "New, your pick: he grabs with both arms, in all four directions. Away from you is top left: short arms from the shoulders, up beside his head, then closing past it.",
   "ask": [
-   "One-armed claw, or should he grab with both arms?"
+   "Does the grab away from you (top left) read?"
   ]
  },
  {
@@ -93,10 +87,7 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.597-corpse-stand.gif",
   "title": "ROUND 2: the shambling corpse, standing",
-  "note": "He sags and his head lolls; today he stands completely still.",
-  "ask": [
-   "Keep the sag and head loll?"
-  ]
+  "note": "He sags and his head lolls (your OK)."
  },
  {
   "version": "v0.597",
@@ -105,10 +96,9 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.597-bride-attack.gif",
   "title": "ROUND 2: the Weeping Bride, clawing",
-  "note": "Smaller, thinner hands with separate fingers and pointed nails. Same movement and timing.",
+  "note": "Smaller, thinner hands with separate fingers and pointed nails. Same movement and timing. Her plain veil from behind stays (your OK).",
   "ask": [
-   "Dainty enough, and do the claws show?",
-   "From behind she is a plain veil. Leave it, or add a ribbon or dead roses?"
+   "Dainty enough, and do the claws show?"
   ]
  },
  {
@@ -142,7 +132,8 @@
   "note": "One walk, no cuts. There is one gate now and both maps share it. You cross two steps inside the gate, on the same tile.",
   "ask": [
    "Does the gate feel like one place now?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.597",

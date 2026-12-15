@@ -9,10 +9,10 @@ MODEL SHEET, measured off the approved picture (UNDEAD_SPR.corpse, js/data/sprit
   in the shirt with blood under it; jaw hanging, two teeth.
 So SE IS the approved picture, pixel for pixel. Left views are never plain mirrors: the marks stay on their own side.
 
-HANDS: he carries nothing. Both arms reach; the RIGHT one is the one that claws (owner: right-handed): viewer's left from the
+HANDS: he carries nothing. Both arms reach; the RIGHT one leads the grab (owner: right-handed): viewer's left from the
 front, viewer's right from behind.
 GAIT: he steps with the right leg and drags the bare left one behind, flat on the ground; the trunk lurches over the good leg.
-ATTACK: the game has no drawn attack for him today (a 6 px slide and a floating slash). With drawn frames the game's poseLunge
+ATTACK: a two-armed grab (owner; his right hand leads by a pixel). The game has no drawn attack for him today (a 6 px slide and a floating slash). With drawn frames the game's poseLunge
 slides them 0.5 / 1 / 0.35 of lunge 6 on smear / hit / recover, so the pictures keep the feet put and only the trunk leans.
 REFERENCES (technique only, CC0 zombie sheets on OpenGameArt): from the front the face is the biggest thing and the arms frame the
 chest; from the side the jaw juts past the brow; from behind the skull is one clean pale shape with nothing on it.
@@ -230,61 +230,76 @@ def sweep(cx, cy, r0, r1, a0, a1):
     return px
 
 
-OPEN_UP = [(-1, -1), (0, -1), (1, -1), (2, -1), (-1, -2), (1, -2), (3, -2)]      # fingers spread
 OPEN_FW = [(1, -1), (1, 0), (1, 1), (1, 2), (2, -1), (3, 0), (2, 2)]
-OPEN_L = [(-1, -1), (-1, 0), (-1, 1), (-2, -1), (-2, 1), (-1, 2), (-3, 2), (-3, -1)]
-OPEN_DN = [(-1, 1), (0, 1), (1, 1), (2, 1), (-1, 2), (1, 2), (3, 2)]
 
 
-CLAW_UP = [(-1, -1), (0, -1), (1, -1), (2, -1), (-2, -2), (0, -2), (2, -2)]
 ARM_MAX = 10     # shoulder to fingertip, measured along the side view's arm (cols 8-16, hand drooping 2)
 
 
-def back(legs, dy, lean, pts, hand, up=0, rake=None):
-    """The back view with his right arm thrown: the trunk twists (up: the right shoulder rises and the left one drops), the arm
-    grows out of the shoulder cap, the head stays in front of it, the left arm hangs low and tucked."""
-    n = sum(max(abs(b[0] - a[0]), abs(b[1] - a[1])) for a, b in zip(pts, pts[1:])) + max(max(abs(x), abs(y)) for x, y in hand)
-    assert n <= ARM_MAX, n
+def back(legs, dy, right, left, hand, rake=()):
+    """The back view with both arms thrown away from us. Shoulders stay put; each arm grows out of its cap (the left one a pixel
+    behind the right), and the head stays in front of them."""
+    for pts in (right, left):
+        n = sum(max(abs(b[0] - a[0]), abs(b[1] - a[1])) for a, b in zip(pts, pts[1:])) + max(max(abs(x), abs(y)) for x, y in hand)
+        assert n <= ARM_MAX, n
     c = blank()
-    if rake: paint(c, rake)
+    for px in rake: paint(c, px)
     put(c, legs, 0, 14)
     T = [list(r) for r in TRUNK['n'][0]]
-    for j in range(3, 7):                                     # the right upper arm is in the air: only the side of the shirt there
-        T[j][11] = 'k'
-        for i in range(12, 15): T[j][i] = '.'
-    T[3][12] = 'k'
-    if up:
-        L = [r[:4] for r in T]; blk = list('....')
-        for j in range(len(T)): T[j][:3] = (L[j - 1] if 2 <= j else blk)[:3]
-        T[1][2:4] = list('.k'); T[2][2:4] = list('kk'); T[3][3] = 's'; T[7][:3] = list('.kk')
-    put(c, [''.join(r) for r in T], lean, 6 + dy)
-    lay(c, move(arm(pts, hand), lean, 0))
-    put(c, HEAD['n'][0][:6], lean, dy)
+    for j in range(3, 7):                                     # the upper arms are in the air: only the sides of the shirt there
+        T[j][3] = T[j][11] = 'k'
+        for i in (0, 1, 2, 12, 13, 14): T[j][i] = '.'
+    T[3][2] = T[3][12] = 'k'
+    put(c, [''.join(r) for r in T], 0, 6 + dy)
+    lay(c, flip(arm(left, hand, False))); lay(c, arm(right, hand))
+    put(c, HEAD['n'][0][:6], 0, dy)
     return c
 
 
+# jaws dropped for the wind-up
+ROAR_S = HEAD['s'][0][:5] + ["....kshhhsk....", "....kdhhhsk....", "....kdWhWsk....", ".....kdsdk....."]
+ROAR_E = HEAD['e'][0][:5] + ["......kddshhk..", "......kkdhhhk..", "......kkdsWhk..", "........kdssk..", ".........kkk..."]
+HOOK_UP = [(1, 0), (2, 0), (1, 1), (2, 1), (3, 0), (3, -1)]      # the near hand, closing upward
+HOOK_DN = [(1, 0), (2, 0), (1, 1), (3, 0), (3, 1), (3, 2)]       # the far hand, closing down over it
+HOOK_IN = [(1, 0), (2, 0), (1, 1), (2, 1), (1, -1), (3, 1)]
+UP_HAND = [(-1, -1), (0, -1), (1, -1), (2, -1), (-1, -2), (1, -2)]
+OVER_HAND = [(0, -1), (-1, -1), (-1, 0), (1, -1)]      # held clear of the head, or he seems to clutch his own skull
+
+
 def claw(v):
-    """wind (right arm cocked, trunk back), smear (the rake), hit (trunk thrown forward, arm down on you), rec."""
+    """The two-armed grab (owner, Dec 15: both arms). wind: both arms thrown up, trunk back, jaw dropped; smear: both coming down;
+    hit: trunk thrown forward, the hands clutching toward each other, the right one a pixel ahead; rec: arms sagging."""
     st, step = LEGS[v][0], LEGS[v][1][0]; f = {}
     if v in 'ew':
-        s = 1 if v == 'e' else -1; F = (lambda p: p) if v == 'e' else flip; u = v == 'w'
-        f['wind'] = lay(body(v, st, 0, -s, 0, False), F(arm([(7, 8), (3, 5), (3, 1)], OPEN_UP)), u)
-        c = body(v, step, 0, s, 0, False); paint(c, F(sweep(8, 8, 8, 13.5, 130, 12)), True)
-        f['smear'] = lay(c, F(arm([(9, 8), (14, 7), (18, 5)], OPEN_FW)), u)
-        f['hit'] = lay(body(v, step, 1, 2 * s, 0, False), F(arm([(10, 9), (15, 10), (18, 13)], OPEN_DN)), u)
-        f['rec'] = lay(body(v, st, 1, s, 1, False), F(arm([(9, 9), (12, 12), (14, 13)], DN)), u)
+        s = 1 if v == 'e' else -1; F = (lambda p: p) if v == 'e' else flip
+        lead, lag = (1, 0) if v == 'e' else (0, 1)            # near arm is his right one facing right, his left one facing left
+
+        def two(c, near, far, hn, hf):
+            lay(c, F(move(arm(far, hf, False), lag, 0)), True)
+            return lay(c, F(move(arm(near, hn), lead, 0)))
+        c = body(v, st, 0, -s, 0, False, False)
+        R = ROAR_E if v == 'e' else mir([r.replace('h', 'e', 1) if i == 3 else r for i, r in enumerate(ROAR_E)]); put(c, R, -s, 1)
+        f['wind'] = two(c, [(6, 8), (3, 5), (3, 1)], [(8, 6), (7, 2), (7, -2)], UP_HAND, UP_HAND)
+        c = body(v, step, 0, s, 0, False, False); paint(c, F(sweep(8, 8, 10.5, 13.5, 100, 38)), True)
+        f['smear'] = two(c, [(9, 8), (13, 7), (16, 6)], [(10, 7), (14, 4), (16, 2)], OPEN_FW, OPEN_FW)
+        f['hit'] = two(body(v, step, 1, 2 * s, 0, False, False), [(10, 9), (13, 12), (16, 13)], [(10, 8), (14, 8), (17, 9)], HOOK_UP, HOOK_DN)
+        f['rec'] = body(v, st, 1, s, 2)
     elif v == 's':
-        f['wind'] = lay(body(v, st, 0, 1, 0, False), arm([(3, 8), (0, 6), (-1, 1)], OPEN_UP))
-        c = body(v, step, 1, 0, 0, False); paint(c, sweep(6, 5, 7, 12, 155, 290))
-        f['smear'] = lay(c, arm([(2, 9), (4, 12), (8, 15)], OPEN_DN))
-        f['hit'] = lay(body(v, step, 2, 0, 0, False), arm([(2, 10), (5, 14), (9, 16)], OPEN_DN))
-        f['rec'] = lay(body(v, st, 1, 0, 1, False), arm([(2, 9), (1, 12), (2, 14)], DN))
+        def two(c, right, left, hand):
+            lay(c, flip(arm(left, hand, False)))
+            return lay(c, arm(right, hand))
+        c = body(v, st, 0, 0, 0, False, False); put(c, ROAR_S, 0, 0)
+        f['wind'] = two(c, [(3, 8), (0, 6), (-1, 2)], [(3, 9), (0, 7), (-1, 3)], UP_HAND)
+        c = body(v, step, 1, 0, 0, False, False); arc = sweep(6, 7, 8, 10, 160, 215); paint(c, arc); paint(c, flip(arc))
+        f['smear'] = two(c, [(2, 9), (-1, 11), (1, 14)], [(2, 9), (-1, 10), (1, 13)], HOOK_IN)
+        f['hit'] = two(body(v, step, 2, 0, 0, False, False), [(2, 10), (1, 13), (4, 16)], [(2, 10), (1, 12), (4, 15)], HOOK_IN)
+        f['rec'] = body(v, st, 1, 0, 2)
     else:
-        # Every arm starts in the shoulder cap and is at most ARM_MAX long, shoulder to fingertip, as in the approved view.
-        f['wind'] = back(st, 1, 0, [(12, 9), (14, 6), (13, 3)], [(0, -1), (1, -1), (2, -1), (0, -2), (2, -2)])
-        f['smear'] = back(step, 0, 0, [(12, 7), (13, 3), (12, -1)], CLAW_UP, up=1, rake=sweep(9, 6, 5, 12, -25, 72))
-        f['hit'] = back(step, 1, -1, [(12, 7), (12, 3), (10, -1)], CLAW_UP, up=1)
-        f['rec'] = back(st, 1, 0, [(12, 9), (14, 8), (13, 5)], [(0, -1), (1, -1)])
+        arc = sweep(9, 6, 8.5, 11, -15, 25)
+        f['wind'] = back(st, 1, [(12, 9), (13, 6), (13, 3)], [(12, 9), (13, 6), (13, 4)], [(0, -1), (1, -1), (2, -1), (0, -2), (2, -2)])
+        f['smear'] = back(step, 0, [(12, 8), (14, 4), (14, 0)], [(12, 8), (14, 4), (14, 1)], UP_HAND, (arc, flip(arc)))
+        f['hit'] = back(step, 1, [(12, 8), (12, 3), (11, -1)], [(12, 8), (12, 4), (11, 0)], OVER_HAND)
+        f['rec'] = body(v, st, 1, 0, 0)
     return f
 
 

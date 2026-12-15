@@ -126,6 +126,11 @@ H_NE = [".kJk.kJk.kJk.", ".kykkkykkkyk.", ".kyYyyyYyyYk.", ".koyyyyyyyyk.", ".kw
 H_N = [".kJk.kJk.kJk.", ".kykkkykkkyk.", ".kyYyyYyyYyk.", ".koyyyyyyyok.", ".kwWWWWWWWwk.", "kwWWWWWWWWWwk", "kwWWWWWWWWWwk", "kbwWWWWWWWwbk", "kbbwWWWWWwbbk",
        ".kbbwwWwwbbk.", "...kkbwbkk..."]
 HEAD = {'s': H_S, 'se': H_SE, 'sw': mir(H_SE), 'e': H_E, 'w': mir(H_E), 'ne': H_NE, 'nw': mir(H_NE), 'n': H_N}
+# Headless, the skull he holds up is its own piece (owner, Dec 15: it looks at the PLAYER whichever way his body faces): 8 faces,
+# all 13 x 10 with the jaw's middle on col 6 of the last row, which is the spot that sits on his palm.
+_JAW = {'s': ".kwWWWhWWWbk.", 'se': ".kbWWWhWWWwk.", 'e': H_E[9], 'ne': ".kbbwwWwwbbk.", 'n': ".kbbwwWwwbbk."}
+SKULL = {f: HEAD[f][:9] + [_JAW[f]] for f in _JAW}; SKULL.update({a: mir(SKULL[b]) for a, b in (('sw', 'se'), ('w', 'e'), ('nw', 'ne'))})
+BACK = {'n': 's', 'ne': 'sw', 'nw': 'se'}                                    # the review clips: you're behind him, so the skull looks back at you
 NECK = [".k.", "kVk", "kWk", "bWb"]                                         # headless: the open neck, violet inside (rows 7-10)
 
 # ---- S: the approved body itself (mirrored at the end), sword taken off, legs taken off so he can walk ----
@@ -186,6 +191,16 @@ def putf(c, v, rows, x, y, under=False):
     return put(c, mir(rows), 24 - x - max(map(len, rows)) + 1, y, under) if v in FLIP else put(c, rows, x, y, under)
 
 
+def skull_at(v, dy=0, jig=0):
+    """Where the held skull sits: the body-grid spot of its last row's middle, just on top of his palm."""
+    return UP[v][0] + 6, UP[v][1] + 9 + dy + jig
+
+
+def with_skull(part, face):
+    """part = (his headless picture, skull spot). Always drawn last, over arm and body."""
+    c, (x, y) = part; return put([r[:] for r in c], SKULL[face], x - 6, y - 9)
+
+
 def body(v, headless=False, beat=None, dy=0, lean=0, pop=0, arm=True, jig=0, head=True):
     """Him without his sword. beat: walking beat 0-3 or None; dy: the shoulders drop while the hem stays on the floor;
     pop: the idle, head this far up off the neck with his free hand on it (0.5 = only the hand)."""
@@ -210,10 +225,9 @@ def body(v, headless=False, beat=None, dy=0, lean=0, pop=0, arm=True, jig=0, hea
         putf(c, v, rows, x + L, 10 + dy)
     # the free arm
     if headless:
-        hx, hy, sh, el, far = UP[v]; hy += dy + jig; H = HEAD[v][:9] + ([".kbWWWhWWWwk."] if b in ('s', 'se', 'e') else [".kbbwwWwwbbk."]); palm = (hx + 6, hy + 11)
-        if v == 'e' or v == 'w': H[9] = HEAD[v][9]
+        sh, el, far = UP[v][2:]; ax, ay = skull_at(v, dy, jig); palm = (ax, ay + 2)                      # the skull itself is added by with_skull()
         up = blank(); lay(up, bone((sh[0] + L, sh[1] + dy), (el[0] + L, el[1] + dy + jig), palm))
-        paint(up, {(palm[0] + i, palm[1] - 1): ch for i, ch in zip(range(-2, 3), 'kWWWk')}); put(up, H, hx, hy)
+        paint(up, {(ax + i, ay + 1): ch for i, ch in zip(range(-2, 3), 'kWWWk')})
         c = [[(q if q != '.' else u) if far else (u if u != '.' else q) for q, u in zip(r, s)] for r, s in zip(c, up)]
         put(c, NECK, 11 + L, 7 + dy)
         return c
@@ -261,8 +275,13 @@ def approved(rows, left, below=0):
     return put(blank(), mir(rows), 23 - left - len(rows[0]) + 1, GROUND - len(rows) + 1 + below)
 
 
+def empty_hand(rows):
+    """An approved headless picture with the skull taken out of his hand (cols 0-12, the ten rows from the crown's tips down)."""
+    top = next(y for y, q in enumerate(rows) if 'J' in q[:13]); return approved([('.' * 13 + q[13:]) if top <= y < top + 10 else q for y, q in enumerate(rows)], -7)
+
+
 def stand(v, hl=False, jig=0):
-    if v == 's': return approved(FX['f']['carry2' if jig else 'carry']['rows'], -7) if hl else approved(KING, 0)
+    if v == 's': return empty_hand(FX['f']['carry2' if jig else 'carry']['rows']) if hl else approved(KING, 0)
     return hold(body(v, hl, jig=jig), v)
 
 
@@ -293,10 +312,10 @@ def swing(v, hl=False):
         f['hit'] = lay(paint(st(1, s, 2), m(HIT_E), u), m(bone((14, 13), (20, 13), (23, 16))), u)
         f['rec'] = lay(paint(st(), m(REC_E), u), m(bone((13, 13), (17, 15), (21, 14))), u)
     elif v == 's':
-        f['wind'] = approved((FX['f']['hwind'] if hl else POSES['wind'])['rows'], -7 if hl else 0)
+        f['wind'] = empty_hand(FX['f']['hwind']['rows']) if hl else approved(POSES['wind']['rows'], 0)
         c = paint(st(1, 0, 0), sweep(13, 12, 11.5, 19.5, 128, 258)); f['smear'] = lay(lay(c, blade(9, 17, 270, 12)), bone((5, 13), (5, 16), (9, 17)))
         c = lay(lay(st(1, 0, 0), blade(9, 18, 270, 13)), bone((5, 13), (5, 17), (9, 18))); f['hit'] = paint(c, {(9 + x, 31 + y): q for (x, y), q in DUST.items()}, True)
-        f['rec'] = approved((FX['f']['hrec'] if hl else POSES['rec'])['rows'], -7 if hl else 0)
+        f['rec'] = empty_hand(FX['f']['hrec']['rows']) if hl else approved(POSES['rec']['rows'], 0)
     else:
         # away from you: cocked over his head, then a wide slash across the top from his left to his right, so his own back never hides it
         f['wind'] = lay(lay(st(0, 0), blade(17, -3, 160), True), bone((19, 12), (22, 5), (17, -3)), True)
@@ -309,22 +328,37 @@ def swing(v, hl=False):
 ORDER = ['s', 'se', 'e', 'ne', 'n', 'nw', 'w', 'sw']; FOUR = ('e', 'w', 's', 'n')
 VIEWS = {v: {'stand': stand(v), 'walk': walk(v), 'idle': idle(v)} for v in ORDER}
 BITES = {v: swing(v) for v in FOUR}
-HL_VIEWS = {v: {'stand': stand(v, True), 'stand2': stand(v, True, 1), 'walk': walk(v, True)} for v in ORDER}
-HL_BITES = {v: swing(v, True) for v in FOUR}
+# headless, in parts: (picture without the skull, skull spot)
+HL_PARTS = {v: {'stand': (stand(v, True), skull_at(v)), 'stand2': (stand(v, True, 1), skull_at(v, 0, 1)),
+                'walk': [(c, skull_at(v, dy)) for c, dy in zip(walk(v, True), (1, 0, 1, 0))]} for v in ORDER}
+HL_SWING = {v: {k: (c, skull_at(v, 1 if k == 'hit' or (v == 's' and k == 'smear') else 0)) for k, c in swing(v, True).items()} for v in FOUR}
+# put together for the clips: standing and walking it looks at you, swinging it looks at whoever he is hitting
+HL_VIEWS = {v: {k: ([with_skull(q, BACK.get(v, v)) for q in x] if k == 'walk' else with_skull(x, BACK.get(v, v))) for k, x in P.items()} for v, P in HL_PARTS.items()}
+HL_BITES = {v: {k: with_skull(x, v) for k, x in P.items()} for v, P in HL_SWING.items()}
 
 
 # ---- for the game (js/data/mob_dirs.js format, same as dir_skel.export). Two sets: head on, and headless (its own keys) ----
 def export(headless=False):
-    V, B = (HL_VIEWS, HL_BITES) if headless else (VIEWS, BITES); g = OY + GROUND; mid = OX + 12; R = 21 if headless else 15; L = mid - R
+    """Head on: {por, pal, t, v: {view: {stand, walk[4], idle[8]}}, b: {e|w|s|n: {wind|smear|hit|rec: {rows, ox, by}}}}.
+    Headless: the same v (stand, stand2 = the 1 px jiggle, walk[4]) and b WITHOUT the skull, plus
+      skull: {8 faces: 10 rows of 13}, at: {v: {view: {stand: [x, y], stand2: [x, y], walk: [[x, y] x 4]}}, b: {view: {beat: [x, y]}}}, over: 1.
+    at = where the middle of the skull's last row goes: x from his middle column (mid in every stand/walk row), y from the ground
+    row (negative = up). over 1 = draw the skull last, over arm, body and sweep, in every frame."""
+    g = OY + GROUND; mid = OX + 12; R = 15; L = mid - R; one = (lambda q: q[0]) if headless else (lambda q: q)
+    V, B = (HL_PARTS, HL_SWING) if headless else (VIEWS, BITES); spot = lambda q: [q[1][0] - 12, q[1][1] - GROUND]
     def crop(c, x0, x1, y1):
         top = min(y for y, q in enumerate(c) if set(q) != {'.'}); return [''.join(q[x0:x1]) for q in c[top:y1 + 1]]
-    v = {k: {n: ([crop(f, L, mid + R + 1, g) for f in x] if n in ('walk', 'idle') else crop(x, L, mid + R + 1, g)) for n, x in W.items()} for k, W in V.items()}; b = {}
+    v = {k: {n: ([crop(one(f), L, mid + R + 1, g) for f in x] if isinstance(x, list) and n in ('walk', 'idle') else crop(one(x), L, mid + R + 1, g)) for n, x in W.items()} for k, W in V.items()}; b = {}
     for k, fs in B.items():
         b[k] = {}
         for n, c in fs.items():
-            xs = [x for q in c for x, ch in enumerate(q) if ch != '.']; bot = max(y for y, q in enumerate(c) if set(q) != {'.'})
+            c = one(c); xs = [x for q in c for x, ch in enumerate(q) if ch != '.']; bot = max(y for y, q in enumerate(c) if set(q) != {'.'})
             b[k][n] = {'rows': crop(c, min(xs), max(xs) + 1, bot), 'ox': min(xs) - L, 'by': bot - g}
-    return {'por': 1, 'pal': PAL, 't': T, 'v': v, 'b': b}
+    D = {'por': 1, 'pal': PAL, 't': T, 'mid': R, 'v': v, 'b': b}
+    if headless:
+        D.update(skull=SKULL, over=1, at={'v': {k: {n: [spot(q) for q in x] if n == 'walk' else spot(x) for n, x in W.items()} for k, W in HL_PARTS.items()},
+                                          'b': {k: {n: spot(q) for n, q in W.items()} for k, W in HL_SWING.items()}})
+    return D
 
 
 def img(c, k=1):
@@ -395,6 +429,10 @@ def sheets(out):
     s4 = Image.new('RGBA', (CW * 4 * 4, CH * 4 * 2), g)
     for j, v in enumerate(ORDER): s4.alpha_composite(img(VIEWS[v]['idle'][4], 4), ((j % 4) * CW * 4, (j // 4) * CH * 4))
     s4.save(out + '/sheet-idle.png')
+    s5 = Image.new('RGBA', (CW * 4 * 8, CH * 4 * 8), g)                        # every body view with every skull face, to see it sits on the hand
+    for j, v in enumerate(ORDER):
+        for i, f in enumerate(ORDER): s5.alpha_composite(img(with_skull(HL_PARTS[v]['stand'], f), 4), (i * CW * 4, j * CH * 4))
+    s5.save(out + '/sheet-skull-faces.png')
 
 
 def clips(out):
