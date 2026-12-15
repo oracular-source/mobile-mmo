@@ -155,7 +155,8 @@ function bonesDraw(f){const im=f.img,dirIm=f.dir<0?im.f:im.c,H=f.H,sc=f.sc,fade=
 // time; when the spell goes off (castPlay) the release frames play once. Instant moves (chant, flare, Ember Brand) play
 // their whole move through castPlay. Looks only.
 function castKind(c){return c.heal?'heal':c.grasp?'grasp':c.toll?'toll':c.bone?null:'bolt'}
-function castPlay(m,kind){if(logMute)return;const C=MOB_CAST_IMG[m.def.img];if(C&&C[kind]){m.cpK=kind;m.cpAt=time;if(net.state==='on'&&!m.mirror)netTell(m,kind)}} // multiplayer host: guests near it see the move too
+function castPlay(m,kind){if(logMute)return;const C=MOB_CAST_IMG[m.def.img];if(C&&C[kind]){m.cpK=kind;m.cpAt=time;if(kind==='squeal'&&m.type==='gnaw')sfxMove('gnaw_squeal',m); // sound: his shriek (the Bride shares this move; hers is still to come)
+    if(net.state==='on'&&!m.mirror)netTell(m,kind)}} // multiplayer host: guests near it see the move too
 function castFrame(m){const C=MOB_CAST_IMG[m.def.img];if(!C)return null;
   if(m.casting){const k=castKind(m.casting),A=k&&C[k];if(!A||!A.h.length)return null;m.cpK=null;
     return A.h[Math.min(A.h.length-1,Math.floor(m.casting.t/m.casting.dur*A.h.length))]}
@@ -248,7 +249,7 @@ function emergeDraw(m){const e=m.emerge,h=e.h,t=time-e.t,c=HOLE_CLIMB;if(m.dead|
     lx.save();lx.beginPath();lx.rect(h.mx,h.my,h.mw,h.f+1-h.my);lx.rect(h.mx-20,h.f+1,h.mw+40,40);lx.clip();
     lx.drawImage(fr.c,Math.round(cx-im.w/2),Math.round(y-im.h));lx.restore();return 1}
   const k=(t-c.climb-c.down)/c.turn,q=k*k*(3-2*k);lx.save();lx.translate(Math.round((cx-m.x)*(1-q)),Math.round((fb-m.y)*(1-q)));return 2}
-function animHowl(m){if(logMute)return;m.howlT=HOWL.time;fxo.push({k:'howl',m:m,t:0,life:HOWL.time+0.1})}
+function animHowl(m){if(logMute)return;sfxMove('gf_howl',m);m.howlT=HOWL.time;fxo.push({k:'howl',m:m,t:0,life:HOWL.time+0.1})}
 // His howl picture right now, or null for his normal one (a short beat before and after so the head snaps up and down).
 function howlFrame(m){if(!(m.howlT>0.06&&m.howlT<HOWL.time-0.06))return null;return IMG[m.def.img+'howl']||null}
 function howlTick(f,dt){}
@@ -262,7 +263,7 @@ function howlDraw(f){const m=f.m;if(m.dead||!howlFrame(m))return;const im=IMG[m.
 // Every frame (from update): move the animations along and drop the finished ones.
 function fxTick(dt){
   if(!logMute)whistleIdle(dt);
-  for(let i=0;i<mobs.length;i++){const m=mobs[i];if(m.swT>0)m.swT-=dt;if(m.near>0)m.near-=dt;if(m.howlT>0)m.howlT-=dt}
+  for(let i=0;i<mobs.length;i++){const m=mobs[i];if(m.swT>0)m.swT-=dt;if(m.near>0)m.near-=dt;if(m.howlT>0)m.howlT-=dt;if(m.def.charge)boarHooves(m,dt)}
   [pet,pet2].forEach(q=>{if(q&&q.swT>0)q.swT-=dt});peers.forEach(r=>(r.pets||[]).forEach(q=>{if(q.swT>0)q.swT-=dt}));
   finFxTick(dt); // Malrec's finale: the souls and the watching eye (js/malrec_finale.js)
   for(let i=fxo.length-1;i>=0;i--){const f=fxo[i];f.t+=dt;

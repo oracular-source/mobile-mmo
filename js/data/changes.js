@@ -6,6 +6,8 @@ const CHANGES=[
   {date:'Dec 14',items:[
     'Monster spells fill an orange bar right over the caster\'s head, with the spell\'s name in it. Bosses get a bigger one that stays at the edge of the screen if they\'re out of view. It replaces the big purple bar in the middle of the screen.',
     'Warrior: his main sword attack is a proper slash now, with a steel trail, and he swings toward the enemy in all 8 directions. Other players see it too.',
+    'Wolfwood: Greyfang really howls when you pull him, and you can hear a boar\'s hooves as it charges. Wolves snarl a little more quietly.',
+    'Rat tunnel: Old Gnawbone lets out a long shriek when he calls his rats.',
     'Sound: zombies are quieter and no longer groan over each other, and every monster\'s cries are evened out. Spells are a touch softer too.',
     'Frogs everywhere swim back and climb out of the water once you back off.',
     'Sunken Graveyard: there is a lockbox by the graves out west. It only opens once the dead around it are down.',

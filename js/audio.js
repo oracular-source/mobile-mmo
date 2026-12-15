@@ -217,3 +217,13 @@ function sfxDemonChant(e){if(!e||typeof SOUNDS==='undefined'||!SOUNDS.demon_chan
   if(wait>0&&typeof soon!=='undefined')soon.push({t:wait,f:go});else go()}
 // The Bellringer's Toll landing (js/world.js tollWave, the tick his ring starts): heard across his room, louder close.
 function sfxToll(r){sfx('boss_toll',{cat:'mob',x:r.x,y:r.y,range:MOB_SFX_FAR*2,ref:3,roll:0.4})}
+// A monster's special move (S17): placed at the monster, heard across its area like its voice.
+function sfxMove(name,m,pitch){if(logMute)return;sfx(name,{cat:'mob',pitch:pitch||1,x:m.x,y:m.y,range:MOB_SFX_FAR*2,ref:3,roll:0.4})}
+// The boar's hooves, every tick (js/anim.js): a beat each HOOF_STEP s while it is really rushing, so a root or a tree stops
+// the sound too. A guest's copy has no rush flag, so there its speed tells (a charge is 3.2x its walk), and the thump plays
+// when it pulls up beside you.
+const HOOF_STEP=0.1,HOOF_PITCH=[1,1.12,0.94,1.06];
+function boarHooves(m,dt){if(logMute)return;let run=!!m.rush;
+  if(m.mirror){const v=m.hfX===undefined||!dt?0:Math.hypot(m.x-m.hfX,m.y-m.hfY)/dt;m.hfX=m.x;m.hfY=m.y;m.hfV=(m.hfV||0)*0.7+Math.min(v,200)*0.3;run=m.hfV>m.def.spd*2}
+  if(run&&!m.dead){m.hfT=(m.hfT||0)-dt;if(m.hfT<=0){m.hfT+=HOOF_STEP;m.hfN=(m.hfN||0)+1;sfxMove('boar_hoof',m,HOOF_PITCH[m.hfN%4])}}
+  else{if(m.mirror&&m.hfOn&&!m.dead&&dist(m,player)<44)sfxMove('boar_ram',m);m.hfT=0}m.hfOn=run}

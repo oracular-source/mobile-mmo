@@ -14900,7 +14900,7 @@
   "ask": [
    "Howl: A or B?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.536",
@@ -14935,7 +14935,7 @@
   "ask": [
    "Charge: A or B?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.536",
@@ -14970,7 +14970,7 @@
   "ask": [
    "Squeal and rats: A or B?"
   ],
-  "answered": null
+  "answered": true
  },
  {
   "version": "v0.536",
@@ -15028,5 +15028,71 @@
   "note": "In the game. The handle crosses both sides of the shaft.",
   "ask": null,
   "answered": null
+ },
+ {
+  "version": "v0.539",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: monster moves",
+  "ask": null,
+  "answered": null,
+  "file": "v0.539-snd-howl-solo.mp4",
+  "title": "Greyfang's howl",
+  "note": "In the game: a growl that breaks into a low, rough howl."
+ },
+ {
+  "version": "v0.539",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: monster moves",
+  "ask": null,
+  "answered": null,
+  "file": "v0.539-snd-howl.mp4",
+  "title": "Greyfang's howl with the area",
+  "note": "In the game, with the area sounds."
+ },
+ {
+  "version": "v0.539",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: monster moves",
+  "ask": null,
+  "answered": null,
+  "file": "v0.539-snd-boar-solo.mp4",
+  "title": "The boar's charge",
+  "note": "In the game: light, quick hooves and a thump."
+ },
+ {
+  "version": "v0.539",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: monster moves",
+  "ask": null,
+  "answered": null,
+  "file": "v0.539-snd-boar.mp4",
+  "title": "The boar's charge with the area",
+  "note": "In the game, with the area sounds."
+ },
+ {
+  "version": "v0.539",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: monster moves",
+  "ask": null,
+  "answered": null,
+  "file": "v0.539-snd-gnaw-solo.mp4",
+  "title": "Gnawbone's squeal",
+  "note": "In the game: one long shriek; the rats climb out silently."
+ },
+ {
+  "version": "v0.539",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: monster moves",
+  "ask": null,
+  "answered": null,
+  "file": "v0.539-snd-gnaw.mp4",
+  "title": "Gnawbone's squeal with the area",
+  "note": "In the game, with the area sounds."
  }
 ]

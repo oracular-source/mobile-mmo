@@ -76,7 +76,8 @@ const SOUNDS={
     {wave:'sawtooth',f0:2600,f1:900,drop:0.22,dur:0.22,att:0.006,vol:0.05,bp:1600,q:2},
     {wave:'noise',bp:500,q:1.2,dur:0.05,vol:0.35,at:0.2}]},
   // Wolf noticing you: a rough snarl rising into a growl (the roughness is a fast flutter on a buzzy tone).
-  notice_wolf:{vol:1.033,rev:0.06,max:2,gap:0.4,jit:0.05,layers:[
+  // 1.033 -> 0.82 (owner, Dec 14 21:54: a little lower than the other cries; its attack and death are unchanged)
+  notice_wolf:{vol:0.82,rev:0.06,max:2,gap:0.4,jit:0.05,layers:[
     {wave:'sawtooth',f0:95,f1:135,drop:0.4,dur:0.5,att:0.06,vol:0.5,bp:520,q:1.4,drive:3,trem:[27,0.8]},
     {wave:'noise',bp:420,q:2.5,dur:0.48,att:0.05,vol:0.45,trem:[27,0.9]},
     {wave:'noise',bp:1300,q:2,dur:0.35,att:0.08,vol:0.12,at:0.08,trem:[31,0.9]}]},
@@ -249,6 +250,19 @@ const SOUNDS={
     {wave:'noise',lp:600,dur:0.09,vol:0.55},{wave:'sine',f0:155,f1:85,drop:0.12,dur:0.18,vol:0.25},
     {wave:'impulse',fix:0.41,hit:0.004,ring:0.5,modes:[[104,30,1.8,0.06],[208,40,2,0.13],[217,40,1.9,0.12],[311,40,1.9,0.18],[392,50,1.8,0.2],[401,50,1.8,0.18],[557,50,1.2,0.14],[790,50,0.7,0.09],[1130,50,0.35,0.05]]},
     {wave:'sawtooth',f0:104,dur:0.7,att:0.004,vol:0.16,bp:760,q:2.2,drive:2.5,trem:[31,0.9]}]},
+  // Owner's picks, Dec 14 21:54. Greyfang's howl (take B): a growl that breaks open into a low, rough howl, in place of his snarl
+  gf_howl:{vol:0.264,max:1,gap:0.5,jit:0.02,rev:0.24,layers:[
+    {wave:'sawtooth',f0:110,f1:190,drop:0.22,dur:0.2,att:0.08,vol:0.5,bp:560,q:1.4,drive:3,trem:[27,0.8]},
+    {wave:'sawtooth',f0:215,f1:395,drop:0.22,dur:0.35,att:0.16,vol:0.35,at:0.1,bp:800,q:1.6,drive:1.5,trem:[31,0.35]},
+    {wave:'triangle',f0:395,f1:410,drop:0.5,dur:0.6,att:0.14,vol:0.5,at:0.3,vib:[5,22]},{wave:'sawtooth',f0:395,f1:410,drop:0.5,dur:0.5,att:0.14,vol:0.2,at:0.3,bp:900,q:2,vib:[5,22],trem:[29,0.3]},
+    {wave:'triangle',f0:410,f1:235,drop:0.7,dur:0.55,att:0.18,vol:0.42,at:0.75,vib:[4,30]}]},
+  // The boar's charge (take A): one light hoofbeat per stride while it really runs, then the thump as it hits
+  boar_hoof:{vol:0.294,max:4,gap:0.04,jit:0.08,rev:0.04,layers:[{wave:'sine',f0:330,f1:150,drop:0.05,dur:0.08,att:0.003,vol:0.5},{wave:'noise',bp:600,q:1,dur:0.035,att:0.002,vol:0.35}]},
+  boar_ram:{vol:0.489,max:2,gap:0.2,jit:0.04,rev:0.06,layers:[{wave:'noise',bp:560,q:0.8,dur:0.09,vol:0.8,drive:2},{wave:'sine',f0:330,f1:130,drop:0.1,dur:0.14,vol:0.5},{wave:'impulse',fix:0.31,hit:0.004,modes:[[420,8,0.08,0.5],[900,10,0.05,0.3]]}]},
+  // Old Gnawbone's squeal (take A): one long shriek. His rats climbing out stay silent (owner: not needed)
+  gnaw_squeal:{vol:0.166,max:1,gap:0.5,jit:0.03,rev:0.14,layers:[
+    {wave:'triangle',f0:900,f1:1650,drop:0.16,dur:0.25,att:0.03,vol:0.5,vib:[24,70]},{wave:'triangle',f0:1650,f1:820,drop:0.5,dur:0.5,att:0.04,vol:0.5,at:0.14,vib:[19,90]},
+    {wave:'sawtooth',f0:1650,f1:820,drop:0.5,dur:0.45,att:0.04,vol:0.14,at:0.14,bp:1400,q:2,vib:[19,90]},{wave:'noise',bp:1800,q:2,dur:0.4,att:0.06,vol:0.12,at:0.1,trem:[30,0.7]}]},
   // Pink drop, the rarest sound (v0.287; v0.300 owner: the thump sounded like an electronic drum, removed): a short breath rushing in, then a church bell (hum, prime, a
   // brighter tierce, nominal as a beating pair, quiet upper partials) left to ring out with a faint shimmer. The bell is
   // the blue's grown-up cousin: same material, lower, bigger, longer. Long is fine: you hear it a few times in a playthrough.

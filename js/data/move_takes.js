@@ -28,6 +28,7 @@ const MOVE_TAKES={
     {wave:'impulse',fix:0.23,hit:0.005,modes:[[330,10,0.18,0.8],[520,12,0.14,0.6],[860,14,0.09,0.35]]},
     {wave:'impulse',fix:0.6,hit:0.002,at:0.12,modes:[[820,8,0.03,0.14]]},{wave:'impulse',fix:0.7,hit:0.002,at:0.2,modes:[[1100,8,0.03,0.1]]},{wave:'impulse',fix:0.3,hit:0.002,at:0.31,modes:[[690,8,0.03,0.08]]},
     {wave:'sine',f0:220,dur:2.2,att:0.25,vol:0.16},{wave:'sine',f0:223,dur:2.2,att:0.28,vol:0.14},{wave:'sine',f0:330,dur:2,att:0.3,vol:0.16},{wave:'sine',f0:334,dur:2,att:0.3,vol:0.14},{wave:'sine',f0:523,dur:1.5,att:0.35,vol:0.05}]},
+  // Picked 21:54: howl B, charge A, squeal A, now in SOUNDS; claws, squeaks and landing dropped (not needed).
   // ---- Round 2 (Dec 14 21:28): Greyfang's howl, the boar's charge, Gnawbone's squeal and his rats climbing out. Two takes each.
   // Greyfang's howl, on his head-thrown-back pose (~0.9 s). A · a clear, lonely howl: rises, holds, falls away
   howl_a:{vol:0.215,rev:0.3,layers:[

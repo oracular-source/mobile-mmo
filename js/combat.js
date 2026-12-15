@@ -88,7 +88,7 @@ function engage(m,byPet,ally){ // ally: the id of another player who pulled it (
   if(m.aloof)return; // v0.126: seen but out of reach : never joins a fight (kept for teasers; unused since v0.132)
   arriveEnd(); // a fight started: arrival calm is over
   if(ally)allyEngage(m,ally);else if(byPet)m.threat.pet+=1;else m.threat.p+=1;
-  if(m.state!=='chase'){m.state='chase';if(!player.target&&!ally)player.target=m;if(!ally)sfxMob(m,'notice')} // sound: it spots you (js/audio.js)
+  if(m.state!=='chase'){m.state='chase';if(!player.target&&!ally)player.target=m;if(!ally&&!(m.def.howl&&!m.howled))sfxMob(m,'notice')} // sound: it spots you (js/audio.js)
   // Greyfang howls (v0.40): his pack comes from much farther off than a normal group's 70.
   const reach=m.def.howl?260:70;if(m.def.howl&&!m.howled){m.howled=true;animHowl(m);if(net.state==='on')netTell(m,'howl');log(cap(m.def.name)+' throws back his head and howls!','#ffb37a')}
   if(m.sp.group)mobs.forEach(o=>{if(o!==m&&!o.dead&&o.sp.group===m.sp.group&&o.state!=='chase'&&!(o.calm>0)&&dist(o,m)<reach){o.state='chase';log(cap(o.def.name)+' joins the fight!','#ffb37a')}});
