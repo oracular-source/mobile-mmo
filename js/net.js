@@ -276,7 +276,7 @@ function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys)p.fightT=time; // a
   if(k==='cast'&&P.cx)p.pose=castHoldPose(null,!!d.ins,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0); // their cast hold (js/anim.js)
   else if(k)p.pose={k:k,t0:time};
   const tx=+d.tx,ty=+d.ty,hasT=isFinite(tx)&&isFinite(ty)&&d.tx!=null;
-  if(hasT)p.dir=tx<p.x?-1:1; // face what they hit
+  if(hasT){p.dir=tx<p.x?-1:1;if(p.pose)p.pose.at=[tx,ty]} // face what they hit (at: the 8-direction swing turns toward it, js/render.js p8Pose)
   if(main&&phys){if(WEAPON_GLOW&&d.au&&p.cls!=='bard'){const cw=CLASS_WEAPON[p.cls];p.aura={t0:time,col:cw&&cw[1]||'#ffd27a'}}return} // basic attack: pose and aura only, no words
   if(d.bm&&hasT){ // a spell flies as a bolt from their staff head to the monster nearest where it was aimed (js/anim.js spellBolt)
     const near=!phys&&!d.ml?mobs.filter(m=>!m.dead&&Math.abs(m.x-tx)<12&&Math.abs(m.y-ty)<12).sort((a,b)=>Math.hypot(a.x-tx,a.y-ty)-Math.hypot(b.x-tx,b.y-ty))[0]:null;

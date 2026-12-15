@@ -341,7 +341,7 @@ def game_armed():
         o[v] = [k, a[0], a[1], int(lay == 'front'), 1 if len(g[0]) >= 4 else 2]
     arm = {'V': V, 'w': {v: [g[0][0], g[0][1], int(g[1] == 'front')] for v, g in GRIP.items()}, 'o': o, 'sh': sh}
     p = os.path.join(ROOT, 'js', 'data', 'player_dirs.js'); s = open(p).read()
-    head, body = s.split('const PLAYER_DIRS=', 1); d = json.loads(body.rstrip().rstrip(';')); d['warrior']['arm'] = arm
+    head, body = s.split('const PLAYER_DIRS=', 1); d = json.loads(body.rstrip().rstrip(';')); arm.update({k: x for k, x in d['warrior'].get('arm', {}).items() if k == 'sw'}); d['warrior']['arm'] = arm   # keep the swing
     head = head.replace('Pilot: the Warrior, unarmed.', "Pilot: the Warrior,\n// unarmed (the 8 views) and armed (arm: V bodies, w sword grip, o shield spot, sh shield sides; tools/player_dirs_armed.py --game).")
     open(p, 'w').write(head + 'const PLAYER_DIRS=' + json.dumps(d, separators=(',', ':')) + ';\n'); print(p, len(json.dumps(d)) // 1024, 'KB')
 

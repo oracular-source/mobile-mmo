@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Warrior: his main sword attack is a proper slash now, with a steel trail, and he swings toward the enemy in all 8 directions. Other players see it too.',
     'Sound: zombies are quieter and no longer groan over each other, and every monster\'s cries are evened out. Spells are a touch softer too.',
     'Frogs everywhere swim back and climb out of the water once you back off.',
     'Sunken Graveyard: there is a lockbox by the graves out west. It only opens once the dead around it are down.',

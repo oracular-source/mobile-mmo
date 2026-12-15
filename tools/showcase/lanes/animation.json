@@ -3,6 +3,66 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.536",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.536-swing-me-cskel-front-slow.gif",
+   "title": "LIVE: his main swing, front four, slowed",
+   "note": "In the game now. Top: west, south-west. Bottom: south, south-east. Steel trail (B) and the follow-through in every direction.",
+   "ask": [
+    "Anything off in a real fight? (west, south-west, south, south-east)"
+   ]
+  },
+  {
+   "version": "v0.536",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.536-swing-me-cskel-back-slow.gif",
+   "title": "LIVE: his main swing, back four, slowed",
+   "note": "Top: north-west, north. Bottom: north-east, east.",
+   "ask": [
+    "Anything off in a real fight? (north-west, north, north-east, east)"
+   ]
+  },
+  {
+   "version": "v0.536",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.536-swing-me-cskel-front.gif",
+   "title": "Front four, true game speed",
+   "note": "Top: west, south-west. Bottom: south, south-east."
+  },
+  {
+   "version": "v0.536",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.536-swing-me-cskel-back.gif",
+   "title": "Back four, true game speed",
+   "note": "Top: north-west, north. Bottom: north-east, east."
+  },
+  {
+   "version": "v0.536",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.536-swing-mate-cskel-front.gif",
+   "title": "What a teammate sees, front four",
+   "note": "Another player's Warrior on your screen, true speed."
+  },
+  {
+   "version": "v0.536",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.536-swing-mate-cskel-back.gif",
+   "title": "What a teammate sees, back four",
+   "note": "Another player's Warrior on your screen, true speed."
+  },
+  {
    "version": "v0.533",
    "date": "2026-12-14",
    "tag": "Character: 8-direction pilot",
@@ -13,7 +73,8 @@
    "ask": [
     "Does it slash now, north and south?",
     "A (plain) or B (steel trail)? If B, every direction gets the trail."
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.533",
@@ -53,7 +114,8 @@
    "ask": [
     "Do west, south-west and south-east look right?",
     "Sword drawn over the enemy on the hit: keep it?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.532",
@@ -78,7 +140,8 @@
    "note": "This is how fast it plays in a fight: 0.2 seconds up, 0.08 seconds on the hit.",
    "ask": [
     "At true speed, can you catch the hit, or should he hold the strike a touch longer?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.532",
@@ -186,75 +249,6 @@
    "file": "v0.528-p8s1-warrior-swing-slow-back.gif",
    "title": "DRAFT: same back swings, slowed down",
    "note": "Slowed so you can see the wind-up and the strike."
-  },
-  {
-   "version": "v0.517",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.517-p8a7-warrior-both-walk8.gif",
-   "title": "Armed Warrior round 7: east sword held up",
-   "note": "Facing east the sword is in his near hand and held straight up like every other view (round 6 had it lowered). The shield is just a 4-pixel edge peeking ahead of his chest, then it stops. Other views unchanged.",
-   "ask": [
-    "Does east read right now, sword up in front and the 4-pixel shield edge?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.517",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.517-p8a7-warrior-turntable.gif",
-   "title": "Round 7 turning in place",
-   "note": "Standing, one view at a time round the clock.",
-   "answered": true
-  },
-  {
-   "version": "v0.514",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.514-p8a6-warrior-both-walk8.gif",
-   "title": "Armed Warrior round 6: east fixed (sword in his near hand)",
-   "note": "Your mark on east: facing east his right hand is the one on our side, so the sword is there now, carried lowered with the tip forward and down (an upright blade crossed his face). The shield is on his far arm with just its edge peeking ahead of his chest; nothing on his back. Every other direction as round 5.",
-   "ask": [
-    "Does east read right now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.514",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.514-p8a6-warrior-turntable.gif",
-   "title": "Round 6 turning in place",
-   "note": "Standing, one view at a time round the clock.",
-   "answered": true
-  },
-  {
-   "version": "v0.509",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.509-p8a5-warrior-both-walk8.gif",
-   "title": "Armed Warrior round 5: right-handed",
-   "note": "Your call: right-handed. Rounds 1-4 copied the walking pictures, which were flipped in v0.330 so they'd face the right way, and that made him left-handed while walking. Now: from the front the sword is on the left of the picture and the shield on the right; facing west the shield is over his near hand and the sword in his far hand (your note); from behind the shield's rim shows on his shield side. Light still comes from the top-left. Round 4's fixes kept.",
-   "ask": [
-    "Does he read right-handed all the way round now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.509",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.509-p8a5-warrior-turntable.gif",
-   "title": "Round 5 turning in place",
-   "note": "Standing, one view at a time round the clock.",
-   "answered": true
   }
  ]
 }

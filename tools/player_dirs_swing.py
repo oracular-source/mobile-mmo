@@ -34,9 +34,17 @@ SW = {
 # went straight up and down there. Now three beats: up over the right shoulder, a diagonal CUT across the enemy, and a FOLLOW
 # through to his other side, so the blade travels sideways. B adds a short steel trail along the path the tip just took
 # (flat steel colours, no glow: physical hits never glow). (fist, angle, front, body shift, legs, arm behind him, trail to)
+# ROUND 3 (owner, Dec 14 21:40: "looks good ... go with B"): every direction gets the trail and the follow-through. The path
+# keeps turning the way each swing already went (clockwise for e, se, ne; the other way round for the rest).
 SLASH = {
+ 'e': {'wind': ((5, 5), -45, 1, (0, 0), 's', 0, None), 'cut': ((12, 9), 108, 1, (1, 0), 'a', 0, 10), 'follow': ((10, 12), 153, 1, (1, 0), 'a', 0, 95)},
+ 'se': {'wind': ((2, 5), -27, 0, (0, 0), 's', 0, None), 'cut': ((8, 11), 135, 1, (1, 0), 'a', 0, 40), 'follow': ((6, 12), 198, 1, (1, 0), 'a', 0, 140)},
  's': {'wind': ((2, 5), -27, 0, (0, 0), 's', 0, None), 'cut': ((3, 12), 135, 1, (0, 1), 'a', 0, 235), 'follow': ((9, 10), 108, 2, (0, 1), 'a', 0, 165)},
+ 'sw': {'wind': ((2, 5), 27, 0, (0, 0), 's', 0, None), 'cut': ((1, 11), 225, 1, (-1, 0), 'b', 0, 320), 'follow': ((4, 12), 162, 1, (-1, 0), 'b', 0, 220)},
+ 'w': {'wind': ((4, 4), 45, 0, (0, 0), 's', 0, None), 'cut': ((1, 9), 252, 0, (-1, 0), 'a', 0, 350), 'follow': ((3, 12), 207, 0, (-1, 0), 'a', 0, 265)},
+ 'nw': {'wind': ((12, 5), 45, 0, (0, 0), 's', 0, None), 'cut': ((11, 2), -45, 0, (-1, 0), 'a', 0, 45), 'follow': ((3, 6), -108, 0, (-1, 0), 'a', 1, -50)},
  'n': {'wind': ((12, 6), 135, 1, (0, 0), 's', 0, None), 'cut': ((11, 2), -45, 0, (0, -1), 'a', 0, 55), 'follow': ((3, 5), -90, 0, (0, -1), 'a', 1, -35)},
+ 'ne': {'wind': ((11, 5), -27, 1, (0, 0), 's', 0, None), 'cut': ((13, 7), 45, 1, (1, 0), 'b', 0, -40), 'follow': ((13, 10), 108, 1, (1, 0), 'b', 0, 50)},
 }
 SLASH_T = [['wind', 0.2], ['cut', 0.08], ['follow', 0.12]]
 BLADE = {}; STREAK = {}
@@ -154,13 +162,16 @@ def main():
     if '--sheet' in _a:
         im = Image.new('RGB', (CW * 8, CH * 3))
         for j, k in enumerate(('stand', 'wind', 'strike')): im.paste(strip(F[k], ORDER), (0, j * CH))
+        if '--slash' in _a:
+            G = {k: {v: frame(v, k, V, pal, SHIELD, w, look, True, True) for v in ORDER} for k, _ in SLASH_T}
+            for j, (k, _) in enumerate(SLASH_T): im.paste(strip(G[k], ORDER), (0, j * CH))
         im.resize((im.width * 5, im.height * 5), Image.NEAREST).save('/tmp/t/swing.png'); return
     for half, vs in (('back', ['nw', 'n', 'ne', 'e']), ('front', ['w', 'sw', 's', 'se'])):
         for name, ms in (('swing', [520, 200, 160]), ('swing-slow', [700, 500, 600])):
             print(P.save(TAG + 'warrior-%s-%s.gif' % (name, half), [strip(F[k], vs) for k in ('stand', 'wind', 'strike')], ms, 8))
 
 
-if __name__ == '__main__' and '--json' not in _a: main()
+if __name__ == '__main__' and '--json' not in _a and '--game' not in _a: main()
 
 
 def pack(f, blade, streak={}):
@@ -190,7 +201,37 @@ def json_frames(path):
             for tag, tr in (('A', False), ('B', True)):
                 e = out[v + tag] = {'seq': SLASH_T}
                 for k, _ in SLASH_T: e[k] = pack(frame(v, k, V, pal, SHIELD, w, look, True, tr), BLADE[(v, k)], STREAK[(v, k)])
+    if '--slash8' in _a:
+        out = {v: dict({k: pack(frame(v, k, V, pal, SHIELD, w, look, True, True), BLADE[(v, k)], STREAK[(v, k)]) for k, _ in SLASH_T}, seq=SLASH_T) for v in ORDER}
     json.dump(out, open(path, 'w'))
 
 
 if '--json' in _a: json_frames('/tmp/swing.json')
+
+
+def game():
+    """Writes the swing into js/data/player_dirs.js as PLAYER_DIRS.warrior.arm.sw (drawn by js/render.js p8Swing):
+    T = seconds per beat (wind-up, cut, follow-through); v[view] = {top: the body without its sword arm, b: one entry per
+    beat: {a: arm pixels from shoulder to fist, d: sword angle, f: 1 in front of him, 2 in front of his shield too, 0 behind,
+    s: [x, y] lean, l: legs (0 stand, 1/2 steps), h: 1 = arm behind him, t: the angle the steel trail runs back to}}."""
+    w = P.load(); V, GRIP, SHIELD = A['views'](w); o = {}
+    for v in ORDER:
+        tops = [no_arm(v, V[v][f], w)[:13] for f in 'sab']; assert tops[0] == tops[1] == tops[2], v
+        bs = []
+        for k, _ in SLASH_T:
+            fist, deg, front, sh, legs, hide, tr = SLASH[v][k]; S = SW[v][0]
+            arm = line((S[0] + sh[0], S[1] + sh[1]), (fist[0] + sh[0], fist[1] + sh[1]))
+            b = {'a': arm, 'd': deg, 'f': front, 's': sh, 'l': 'sab'.index(legs)}
+            if hide: b['h'] = 1
+            if v == 'w': b['h'] = 1
+            if tr is not None: b['t'] = tr
+            bs.append(b)
+        o[v] = {'top': tops[0], 'b': bs}
+    p = os.path.join(P.ROOT, 'js', 'data', 'player_dirs.js'); s = open(p).read()
+    head, body = s.split('const PLAYER_DIRS=', 1); d = json.loads(body.rstrip().rstrip(';'))
+    d['warrior']['arm']['sw'] = {'T': [t for _, t in SLASH_T], 'v': o}
+    if 'arm.sw' not in head: head = head.rstrip() + '\n// arm.sw: his main swing in 8 directions (tools/player_dirs_swing.py --game; run it after player_dirs_armed.py --game).\n'
+    open(p, 'w').write(head + 'const PLAYER_DIRS=' + json.dumps(d, separators=(',', ':')) + ';\n'); print('wrote', p)
+
+
+if '--game' in _a: game()
