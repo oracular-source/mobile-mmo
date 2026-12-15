@@ -13766,7 +13766,8 @@
   "ask": [
    "Does the rim line from behind read as his shield?",
    "Anything to mark on the Art 1 pixel notes page?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.498",
@@ -13775,6 +13776,28 @@
   "lane": "animation",
   "file": "v0.498-p8a3-warrior-turntable.gif",
   "title": "Round 3 turning in place",
+  "note": "Standing, one view at a time round the clock.",
+  "answered": true
+ },
+ {
+  "version": "v0.501",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.501-p8a4-warrior-both-walk8.gif",
+  "title": "Armed Warrior round 4 (your pixel marks)",
+  "note": "From your marks on the Art 1 pixel notes page: the shield always covers his hand (no hand pixel showing through it), hangs lower with the hand in its middle, from behind its rim runs straight down beside his hand (not up by his head), facing east it sits over his near hand, facing west it's behind him (sword and shield no longer on the same side).",
+  "ask": [
+   "Better? Anything left to mark on the Art 1 pixel notes page (it now shows round 4)?"
+  ]
+ },
+ {
+  "version": "v0.501",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.501-p8a4-warrior-turntable.gif",
+  "title": "Round 4 turning in place",
   "note": "Standing, one view at a time round the clock."
  },
  {

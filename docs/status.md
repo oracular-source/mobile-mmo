@@ -36,6 +36,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 - v0.482 Code: HB1 hitboxes that match the drawing (trunks, feet, rails, curved walls, colonnade; 2 helpers)
 - v0.480 Sound: Marsh bubbles rarer, each one heard, no silent ripples there; six Marsh frogs; quieter water splash (S15b)
 - v0.474 Sound: creek babble off; bubbles pop in the Marsh pond; ten frogs round it (S15)
+- Art 1 Dec 14: P8 armed round 4 from the owner's pixel marks (draft)
 - Art 1 Dec 14: P8 armed round 3 (rim from behind) + Art 1 pixel notes page (draft, no game change)
 - Art 1 Dec 14: P8 armed round 2: shield held ahead, hidden from behind (draft)
 - Art 1 Dec 14: P8 Warrior armed in 8 directions, sword + shield draft round 1 (no game change)

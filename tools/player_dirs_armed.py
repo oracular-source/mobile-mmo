@@ -22,7 +22,12 @@ hidden. Kept: the sword (upright, as owner OK'd up to the turn), the bodies, col
 ROUND 3 (owner, Dec 14 18:32: "when he's turning away ... one line of pixels showing us the shield is still there,
 because without the shield it's just gone"): from behind (north, north-west) one line of the shield's rim shows past
 his side, where his shield arm is (the viewer's right); north-east keeps its sliver.
-Run: python3 tools/player_dirs_armed.py [1|2|3] -> docs/media/clips/v0.495-p8a-*.gif (round 1), v0.497-p8a2-*.gif (round 2)"""
+ROUND 4 (owner's marks on the Art 1 pixel notes page, Dec 14 18:46): the shield always covers the hand (the hand never
+shows through it: no dark grip pixel inside the shield); it hangs lower so the hand is in its middle (front face: 2 rows
+lower than round 3; edges and rims 3 lower, straight down beside the hand, not up by the head); facing east it sits over
+the near hand (not out ahead of it); facing west sword and shield were on the same side: the shield is behind him now,
+one line of rim at his back.
+Run: python3 tools/player_dirs_armed.py [1|2|3|4] -> docs/media/clips/v0.495-p8a-*.gif (round 1), v0.497-p8a2-*.gif (round 2)"""
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
@@ -61,7 +66,7 @@ BACK_FULL = [".qqq.", "qqqqq", "qbbbq", "qqqqq", "qqHqq", ".qqq."]
 BACK_SMALL = [".qq.", "qqqq", "qbbq", "qqHq", ".qq."]
 SLIVER_R = ["p.", "qp", "qp", "pq", "qH", "p."]    # lit face sliver, on the viewer's right of his arm (ne)
 SLIVER_L = [".p", "pq", "pq", "qp", "Hq", ".p"]    # on the viewer's left (sw)
-RIM = ["q", "p", "q", "p", "H", "q"]
+RIM = ["q", "p", "p", "p", "H", "q"]          # round 4: one even line (it read as dotted/slanted)
 SH_PAL = dict(SH['p'], b='#3a3236')
 
 
@@ -124,9 +129,12 @@ def views(w):
                   'n': None, 'nw': None,                 # his back to you: the body hides it
                   'w': (SLIVER_L, (2, 10), 'back'),      # far arm, held ahead: its edge peeks out in front of him
                   'sw': (FACE, (3, 10), 'back')}         # far arm, ahead and to his side: half its face behind him
-    if ROUND == 3:                                       # owner: never gone, one line of rim past his side from behind
+    if ROUND >= 3:                                       # owner: never gone, one line of rim past his side from behind
         SHIELD['n'] = (RIM, (12, 10), 'back')
         SHIELD['nw'] = (RIM, (12, 10), 'back')
+    if ROUND >= 4:
+        SHIELD['e'] = (FACE, (7, 10), 'front')            # over the near hand
+        SHIELD['w'] = (RIM, (11, 10), 'back')             # behind him, one line of rim at his back
     return V, GRIP, SHIELD
 
 
@@ -141,27 +149,32 @@ def compose(rows, pal, view, GRIP, SHIELD, wpn, shd):
     if wpn:
         (gx, gy), lay = GRIP[view]; items.append((srows, spal, (gx, gy), lay == 'front', 0))
     if shd and SHIELD[view]:
-        g, a, lay = SHIELD[view]; items.append((g, SH_PAL, a, lay == 'front', -1))
+        g, a, lay = SHIELD[view]
+        oy = -1 if ROUND < 4 else (1 if g in (FACE, BACK_FULL, BACK_SMALL) else 2)
+        items.append((g, SH_PAL, a, lay == 'front', oy))
     for it, ip, a, fr, oy in sorted(items, key=lambda t: t[3]):     # behind-layer items first
-        cur = stack(cur, it, ip, a, fr, oy)
+        cur = stack(cur, it, ip, a, fr, oy, hole=(ip is not SH_PAL or ROUND < 4))
     return cur
 
 
-def stack(cur, item, ipal, anchor, front, oy, pad=6):
+def stack(cur, item, ipal, anchor, front, oy, pad=6, hole=True):
+    """hole: the grip pixel shows the body (a fist closing over a sword's grip); a shield (round 4) covers the hand,
+    so its grip pixel is painted as the wood around it."""
     hy = next(i for i, r in enumerate(item) if 'H' in r); hx = item[hy].index('H')
     pts = {}
     for y, r in enumerate(item):
         for x, c in enumerate(r):
-            if c in '.H': continue
+            if c == '.' or (c == 'H' and hole): continue
+            if c == 'H': c = 'q' if 'q' in ipal else c
             pts[(anchor[0] + x - hx + pad, anchor[1] + y - hy + pad + oy)] = ipal[c]
-    grip = (anchor[0] + pad, anchor[1] + pad)
+    grip = (anchor[0] + pad, anchor[1] + pad + oy) if hole else None
     ol = {(x + dx, y + dy) for (x, y) in pts for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))} - set(pts) - {grip}
     out = dict(cur)
     if front:
         for q in ol:
             if q not in cur: out[q] = '#0b0a0f'
         out.update(pts)
-        if grip in cur: out[grip] = cur[grip]
+        if grip and grip in cur: out[grip] = cur[grip]
     else:
         for q in ol:
             if q not in cur: out[q] = '#0b0a0f'
@@ -173,8 +186,8 @@ def stack(cur, item, ipal, anchor, front, oy, pad=6):
 def hexc(c): return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 
 
-ROUND = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 3
-TAG = {1: 'v0.495-p8a-', 2: 'v0.497-p8a2-', 3: 'v0.498-p8a3-'}
+ROUND = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 4
+TAG = {1: 'v0.495-p8a-', 2: 'v0.497-p8a2-', 3: 'v0.498-p8a3-', 4: 'v0.501-p8a4-'}
 ORDER = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw']
 
 
