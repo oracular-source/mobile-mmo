@@ -2,7 +2,7 @@
    the Log window, in the Grave-iron look of the top frames (blackened iron, charcoal, plain sans text, gold only when lit). */
 #mm{width:116px;height:116px;top:calc(82px + env(safe-area-inset-top));border:2px solid #45454c;border-radius:3px;background:#0b0b0e;opacity:.95;box-shadow:0 0 0 1px #0b0a0f,0 2px 6px rgba(0,0,0,.6)}
 #topbtns{top:calc(204px + env(safe-area-inset-top));right:6px;width:116px;gap:6px;z-index:3}
-#topbtns .hudb{position:relative;flex:1 1 0;min-width:0;height:44px;padding:0;justify-content:center;background:rgba(17,17,21,.92);border:2px solid #45454c;border-radius:3px;box-shadow:inset 0 0 0 1px #24242a,0 0 0 1px #0b0a0f,0 2px 6px rgba(0,0,0,.6);color:#e8e4da;font:13px system-ui,-apple-system,Roboto,'Segoe UI',sans-serif}
+#topbtns .hudb{position:relative;flex:1 1 0;min-width:0;height:var(--btn,36px);padding:0;justify-content:center;background:rgba(17,17,21,.92);border:2px solid #45454c;border-radius:3px;box-shadow:inset 0 0 0 1px #24242a,0 0 0 1px #0b0a0f,0 2px 6px rgba(0,0,0,.6);color:#e8e4da;font:13px system-ui,-apple-system,Roboto,'Segoe UI',sans-serif}
 #topbtns .hudb:active{background:#2c2c32}#topbtns .hudb.open{background:#26262b;border-color:#a8a296}#topbtns .hudb.on{border-color:#c9a227;color:#ffd27a}
 #bsword.lit::after{content:'';position:absolute;right:3px;top:3px;width:6px;height:6px;background:#ffd27a;border:1px solid #0b0a0f}
 .hi{display:block;flex:none}
@@ -20,12 +20,12 @@
 #logjump{display:none;position:absolute;left:50%;bottom:8px;transform:translateX(-50%);height:36px;padding:0 14px;background:#1b1b20;border:1px solid #c9a227;border-radius:2px;color:#ffd27a;font:13px system-ui,-apple-system,Roboto,'Segoe UI',sans-serif;white-space:nowrap}
 /* Sideways: the buttons stack beside the minimap, so the middle stays clear. */
 body.land #mm{width:96px;height:96px}
-body.land #topbtns{width:44px;right:108px;flex-direction:column}body.land #topbtns .hudb{flex:none}
-body.land #toggles{right:108px;top:calc(104px + env(safe-area-inset-top))}
+body.land #topbtns{width:42px;right:108px;flex-direction:column}body.land #topbtns .hudb{flex:none}
+body.land #toggles{right:108px;top:calc(16px + 2*var(--btn,36px) + env(safe-area-inset-top))}
 body.land #devbtn{top:calc(110px + env(safe-area-inset-top))!important}
 body.land #log{max-height:70px}
 body.land #toggles{right:130px} /* clear of the spell buttons */
 /* Upright: your cast bar and the Next chip sit a little left, clear of the bigger minimap. */
 #castbar,#qchip{font-family:system-ui,-apple-system,Roboto,'Segoe UI',sans-serif}
 body:not(.land) #castbar,body:not(.land) #qchip{left:calc(50% - 42px)}
-body:not(.land) #banner{top:calc(256px + env(safe-area-inset-top))} /* loot and area banners: just under the sword and Menu, not behind them */
+body:not(.land) #banner{top:calc(212px + var(--btn,36px) + env(safe-area-inset-top))} /* loot and area banners: just under the sword and Menu, not behind them */

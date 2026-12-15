@@ -11,14 +11,16 @@ const SIT_BASE=8+96+16;
 const GRID_LIFT=1.6; // v0.41 (owner): spells up a bit more off the bottom edge (was 1)
 const TGT_GAP=16; // v0.41 (owner): clear space between Back/Next and the spells so you don't hit a spell by mistake
 const TGT_GAP_LAND=10; // sideways there's less height to spare
-// UI1 (Dec 14): bigger again for the Grave-iron look, so the picture, the name and a big countdown all fit; every button on
-// Medium is at least 44 x 44 (a thumb's width), Small may go under on purpose.
-const GRID_PX={S:[48,42,5,10],M:[54,50,6,11],L:[62,56,6,12]};
-const THUMB=44; // Sit, the pet buttons and Back / Next never get smaller than this
+// Button size (owner, Dec 14 23:54): Small is what everyone starts on, since most players want their buttons smaller; Medium and
+// Large are there for anyone who needs them. One setting sizes every button on the game screen: spells, Back / Next, Sit, pets,
+// sword and Menu. Medium is at least 44 x 44 everywhere (a thumb's width); Small goes under on purpose.
+const GRID_PX={S:[44,38,5,10],M:[54,50,6,11],L:[62,56,6,12]};
+const BTN_PX={S:36,M:44,L:48},SIDE_PX={S:[42,36],M:[44,44],L:[50,46]}; // height of Back / Next, sword and Menu; Sit and the pet buttons
+const btnH=()=>BTN_PX[settings.gridSize]||BTN_PX.S;
 // Sideways on a phone the 4 rows are squeezed so Back / Next end below the minimap: room for 122 px above them if they stay
 // 44 px tall, and 40 px rows only on a very short screen (a browser bar showing).
 function gridRowH(H,G,MB){if(!LAND||innerHeight>=600)return H;
-  return Math.min(H,Math.max(innerHeight<360?40:THUMB,Math.floor((innerHeight-122-MB-THUMB-TGT_GAP_LAND)/4)-G))}
+  return Math.min(H,Math.max(innerHeight<360?Math.min(40,H):Math.min(44,H),Math.floor((innerHeight-122-MB-btnH()-TGT_GAP_LAND)/4)-G))}
 const PAD_PX={S:136,M:160,L:188}, FLICK_PX={short:22,normal:32,long:46};
 let gest=null, arranging=false, arrSel=null, arrDrag=null;
 const ctrl=$('controls'),ghost=$('ghost');
@@ -60,7 +62,7 @@ function buildControls(){
     // The thumb rests a little high on the grid, so the first spells go on top. Arrange still moves anything anywhere.
     // Above it: Back and Next target, which cycle through nearby enemies in opposite directions.
     // v0.33.2 (owner): the grid sits one button higher off the bottom edge (GRID_LIFT buttons; owner may try 1.5).
-    const [W,H0,G,FS]=GRID_PX[settings.gridSize]||GRID_PX.M,M=10,MB=LAND?(innerHeight>=600?84:M):SIT_BASE; // owner (Nov 29): the grid's bottom row lines up with the bottom of Sit on the other side (was M+GRID_LIFT rows); sideways on a short phone screen it stays at the edge (no room), on a PC it lines up with Sit's 84 too // sideways (v0.75): no lift, the screen is too short // M = side margin, MB = bottom margin
+    const [W,H0,G,FS]=GRID_PX[settings.gridSize]||GRID_PX.S,M=10,MB=LAND?(innerHeight>=600?84:M):SIT_BASE; // owner (Nov 29): the grid's bottom row lines up with the bottom of Sit on the other side (was M+GRID_LIFT rows); sideways on a short phone screen it stays at the edge (no room), on a PC it lines up with Sit's 84 too // sideways (v0.75): no lift, the screen is too short // M = side margin, MB = bottom margin
     const H=gridRowH(H0,G,MB);
     for(let i=0;i<8;i++){
       const row=Math.floor(i/2), onLeft=i%2===0; // row 0 = top
@@ -71,7 +73,7 @@ function buildControls(){
       b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)return;castSlot(i);flash(b);if(loadout[i])delete newSpells[loadout[i]];b.classList.remove('newsp')});
       ctrl.appendChild(b);
     }
-    const tb=MB+4*(H+G)-G+(LAND?TGT_GAP_LAND:TGT_GAP+G),tw=W,th=THUMB;
+    const tb=MB+4*(H+G)-G+(LAND?TGT_GAP_LAND:TGT_GAP+G),tw=W,th=btnH();
     [['tgtback','<i class="l"></i>Back',backTarget,settings.left?0:W+G],['nexttgt','Next<i class="r"></i>',nextTarget,settings.left?W+G:0]] /* Back always on the left, Next on the right */.forEach(([id,label,fn,off])=>{
       const t=document.createElement('button');t.id=id;t.className='gtb';t.innerHTML=label;
       t.style.cssText='bottom:'+tb+'px;'+side+':'+(M+off)+'px;width:'+tw+'px;height:'+th+'px;font-size:'+FS+'px';
@@ -121,7 +123,7 @@ function sideBar(side,sitOnly){
   const sz=48,gap=8,base=LAND?84:SIT_BASE; // chat box bottom + height + gap, lifted 44px (v0.27.1 play-test: was too low); sideways (v0.75) just above the chat box
   // v0.30.2 (owner): Sit is a square in the same plain grey style as the spell grid, so both sides match, but smaller
   // (about 80% of a spell button) since the left side has less on it. Pet buttons will use this size later.
-  const g=GRID_PX[settings.gridSize]||GRID_PX.M,W=Math.max(THUMB,Math.round(g[0]*0.8)),H=Math.max(THUMB,Math.round(g[1]*0.8)),FS=g[3];
+  const g=GRID_PX[settings.gridSize]||GRID_PX.S,[W,H]=SIDE_PX[settings.gridSize]||SIDE_PX.S,FS=g[3];
   const sit=document.createElement('button');sit.id='bsit';sit.className='gb';
   sit.style.cssText='width:'+W+'px;height:'+H+'px;bottom:'+base+'px;'+side+':10px;font-size:'+FS+'px;padding:0';
   sit.textContent=player.sit?'Stand':'Sit';
@@ -173,7 +175,7 @@ function swordLit(){const b=$('bsword');if(b)b.classList.toggle('lit',!!settings
 document.addEventListener('pointerdown',e=>{if(swordOpen&&!e.target.closest('#toggles,#bsword'))toggleSword(false)},true);
 function autoPill(side,bottom,noNext){
   // Under the minimap, together as wide as it: the sword (opens its panel) and Menu.
-  const tr=document.createElement('div');tr.id='topbtns';ctrl.appendChild(tr);
+  document.documentElement.style.setProperty('--btn',btnH()+'px');const tr=document.createElement('div');tr.id='topbtns';ctrl.appendChild(tr);
   const sw=document.createElement('button');sw.id='bsword';sw.className='hudb';sw.setAttribute('aria-label','Combat and chat log');sw.innerHTML=hudIcon('sword');
   sw.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!arranging)toggleSword()});
   tr.appendChild(sw);
@@ -404,7 +406,6 @@ function renderSettings(){
   const more=()=>
     grp('Controls')+
     seg('Layout','scheme',[['grid','Grid'],['pad','Spell pad']])+
-    (settings.scheme==='grid'?seg('Grid size','gridSize',[['S','Small'],['M','Medium'],['L','Large']]):'')+
     (settings.scheme==='pad'?
       seg('Pad size','padSize',[['S','Small'],['M','Medium'],['L','Large']])+
       seg('Flick distance','flick',[['short','Short'],['normal','Normal'],['long','Long']]):'')+
@@ -441,6 +442,7 @@ function renderSettings(){
     seg('Sound','sound',[['true','On'],['false','Mute']])+
     seg('Zoom (or pinch)','zoom',[[160,'Near'],[999,'Far']])+
     seg('Hand','left',[['false','Right'],['true','Left']])+
+    seg('Button size','gridSize',[['S','Small'],['M','Medium'],['L','Large']])+
     seg('Auto (keep casting)','autoCast',[['true','On'],['false','Off']])+
     seg('Enemy names','mobNames',[['true','On'],['false','Off']])+
     grp('Game')+

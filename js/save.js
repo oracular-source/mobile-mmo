@@ -18,7 +18,7 @@ const store={
    The whole save carries one number. When a future release changes how something is saved,
    bump SAVE_VERSION and add a step below that turns the old shape into the new one, so
    players keep their characters instead of losing them. Steps run in order, oldest first. */
-const SAVE_VERSION=17;
+const SAVE_VERSION=18;
 const SAVE_STEPS={
   // 0 → 1 (v0.14.1): saves from before version numbers. Shapes are unchanged; just clear out
   // any value that can't be read (half-written or corrupted) so it can't cause trouble later.
@@ -93,7 +93,10 @@ const SAVE_STEPS={
   // 16 → 17 (EL1, owner Dec 14): new characters used to start with gaps in the spell bar (buttons 1 and 3). Close them once:
   // the spells keep their order and slide together. After this, learned spells always take the first free slot.
   17(){store.keys().filter(k=>/^ashfen-loadout(-|$)/.test(k)).forEach(k=>{const v=store.get(k,null);if(!Array.isArray(v))return;
-    const o=v.filter(Boolean);while(o.length<v.length)o.push(null);store.set(k,o)})}
+    const o=v.filter(Boolean);while(o.length<v.length)o.push(null);store.set(k,o)})},
+  // 17 → 18 (owner, Dec 14): buttons start on Small now. Medium was only ever the old default for nearly everyone, and it had just
+  // grown, so it becomes Small once; Large stays Large. Pick a size again any time in Settings.
+  18(){const v=store.get('ashfen-settings',null);if(v&&v.gridSize==='M'){v.gridSize='S';store.set('ashfen-settings',v)}}
 };
 (function upgradeSave(){
   const keys=store.keys();

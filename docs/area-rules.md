@@ -816,7 +816,8 @@ Every live flame and glow (fires, candles, torches, braziers, censers, lamps, th
 - **Where the UI landed (owner, Dec 14 23:36): "the EverQuest style, but more clean", which he loves.** Every new window follows it: plain dark iron panels, thin grey edge, sans text, no ornaments.
 
 **Spell buttons, Menu, Settings, bags (UI1 and UI2, v0.565, Dec 14):** all in the top frames' iron look, styles in `css/spellpad.css`, `css/menu.css`, `css/bags.css`.
-- Spell buttons: M 54x50 (S 48x42, L 62x56), picture over a plain name, mana number top right (red when short), big countdown over a dimmed picture. Gold only for queued, newly learned, sitting, picked pet. Back / Next, Sit and pet buttons at least 44x44.
+- **Button size (owner, Dec 14 23:54): design big, ship Small.** Everyone starts on Small; Medium and Large are there for whoever needs them. One setting (`gridSize`, up front in Settings) sizes every button on the game screen: `GRID_PX`, `BTN_PX`, `SIDE_PX` in js/ui.js, `--btn` in css/corner.css.
+- Spell buttons: S 44x38 (M 54x50, L 62x56), picture over a plain name, mana number top right (red when short), big countdown over a dimmed picture. Gold only for queued, newly learned, sitting, picked pet. Back / Next, Sit and pet buttons at least 44x44 on Medium, 36 tall on Small.
 - Windows are sheets from the bottom, about half the screen, so your character shows; sideways and on a computer the bags sit on the right. Close and Back are 44 px.
 - Menu always opens on four big picture buttons plus a slim Group row; a waiting skill choice opens straight onto it. Settings: everyday rows first, then Help and Change class, then More settings.
 - Bags: item pictures (`js/data/item_icons.js`), border colour = rarity, arrow top right = better / worse / same by the game's own gear score for your class, level top left, star bottom left, count or +N bottom right. The card compares only stats that change; Break down sits apart in dark red.

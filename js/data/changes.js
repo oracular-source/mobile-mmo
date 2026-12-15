@@ -4,7 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
-    'Spell buttons are bigger and cleaner: larger pictures, readable names and a big countdown while a spell recharges. Back, Next, Sit and the pet buttons match.',
+    'Buttons start out smaller now: spells, Back, Next, Sit, pets, the sword and the Menu. If you want them bigger, pick Medium or Large under Menu, Settings, Button size.',
+    'Spell buttons have a cleaner look: clear pictures, readable names and a big countdown while a spell recharges. Back, Next, Sit and the pet buttons match.',
     'The Menu opens on four big buttons: Spells, Bags & Gear, Map & Quests and Settings, with Group underneath.',
     'Settings shows the few things you change often first. Everything else is under More settings, including a new choice to show two rows of buffs and debuffs.',
     'Putting spells on your bar is easier: Menu, Spells, tap a spell, then tap a slot.',

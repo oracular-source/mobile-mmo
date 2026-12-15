@@ -1540,7 +1540,7 @@ function ui(){
   // sword and Menu, then whatever the sword opens. The Log window spans the screen, so it also clears your own column.
   {const vt=$('view').getBoundingClientRect().top,bot=id=>($(id).getBoundingClientRect().bottom-vt)/UIZ,base=$('hud').offsetTop+72, // /UIZ: the rect is on-screen size, offsetTop is before the desktop UI zoom
       dy=Math.max(0,Math.round(bot('tcol')-base)),ly=Math.max(dy,Math.round(bot('pcol')-base-(LAND?0:2))),
-      bt=settings.minimap&&MM_ZONES[zoneId]?204:82,pt=bt+50; // the buttons' top and the panels' top: higher when there's no minimap
+      bt=settings.minimap&&MM_ZONES[zoneId]?204:82,pt=bt+6+btnH(); // the buttons' top and the panels' top: higher when there's no minimap
     (LAND?[['logpanel',76,ly]]:[['mm',82,dy],['topbtns',bt,dy],['toggles',pt,dy],['logpanel',0,Math.max(pt+dy,120+ly)],['devbtn',pt,dy]]).forEach(([id,top,d])=>{const el=$(id);if(el&&el.dataset.dy!==String(top+d)){el.dataset.dy=top+d;el.style.top='calc('+(top+d)+'px + env(safe-area-inset-top))'}})}
 
   // The open Log stops just above Back / Next, so you can still fight while you read. On a short phone that leaves too little
