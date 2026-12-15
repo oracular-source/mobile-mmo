@@ -588,6 +588,11 @@ const AMBIENCE={
 // Critters (called from js/world.js as they react). s: sounds played together, at: their offsets (s), p: chance each
 // plays, delay: random wait (crows taking off together caw a moment apart), range: tiles, max per win s (a flock is
 // capped so it never turns to noise), vol/pitch ranges.
+// Marsh gas bubbles (owner, Dec 14 17:35: "make a variable for how often they come up"): one place to tune them.
+// every: s between bubbles per source (3 sources in the Marsh pond); pair: chance a second one follows close by;
+// near: bubbles only rise this close to you (px; the pop is heard to ~80), so every pop you see is one you hear;
+// greet: as you walk up, the first `n` bubbles come quickly (one every `gap` s), then they taper to `every`.
+const BUBBLES={every:[7,14],pair:0.2,near:72,greet:{n:2,gap:[0.5,1.4]}};
 const AMB_CRITTER={
   bubble_pop:{s:['crit_bubble'],range:7,max:3,win:1,pitch:[0.8,1.25],vol:[0.6,1]}, // marsh gas bubble pops (owner, Dec 14 17:02)
   crow:{s:['crit_caw','crit_wings'],at:[0,0.05],p:[1,0.8],delay:[0,0.35],range:14,max:4,win:0.8,pitch:[0.92,1.08]},

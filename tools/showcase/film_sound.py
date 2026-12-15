@@ -36,12 +36,15 @@ SC={
   sfxDemonChant=()=>{}; // the game's own call is replaced by the logged one above (same moment) so takes can swap it'''),
 # Marsh pond (owner, Dec 14 17:02): marsh gas bubbles popping, a ring of frogs, fish jumping; the beetles are cleared.
 'marsh':('cross',270,(150,100),'''G.mobs.forEach(o=>o.dead=true);P.x=9.5*T;P.y=7.8*T;W.focus={x:7.5*T,y:5.2*T};A.crit.filter(c=>c.kind==='bubbles').forEach((c,i)=>c.next=0.3+i*0.9);'''), # first bubbles soon, then the real rate
+# Walking up to the Marsh pond (owner, Dec 14 17:35): a couple of quick bubbles as you arrive, then the normal pace.
+'marshwalk':('cross',330,(150,110),'''G.mobs.forEach(o=>o.dead=true);P.x=11.5*T;P.y=18.5*T;W.focus={x:8*T,y:6*T};A.crit.filter(c=>c.kind==='bubbles').forEach(c=>{c.inR=false});
+  W.step=i=>{if(i<75){P.y-=2;P.moving=1;P.dir=1}else P.moving=0;W.focus.y=Math.min(6*T+20,P.y-30)};'''),
 'orb':('town',75,(64,52),'''const e=A.folk.find(e=>e.folk==='wizard');AMB_FOLK.wizard[0].p=1;P.x=e.x+26;P.y=e.y+6;W.focus={x:e.x,y:e.y-14};'''),
 }
 # Owner (Dec 14 14:52): with every sound in the area mixed in he couldn't tell which one to judge. So each clip is also
 # rendered with ONLY its own sound(s) ("solo"), and the takes swap one sound for another on the same pictures.
 KEEP={'dendrip':['amb_rt_drip'],'dirt':['amb_rt_trickle','amb_rt_clod'],'flood':['amb_d1_drip'],'sparks':['spark_pop'],'deer':['crit_hoof','crit_brush','amb_ww_twig'],
-  'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle'],'eye':['chant_a'],'marsh':['crit_bubble']}  # takes swap chant_a for the round's takes
+  'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle'],'eye':['chant_a'],'marsh':['crit_bubble'],'marshwalk':['crit_bubble']}  # takes swap chant_a for the round's takes
 TAKES={'flood':{'a':{'amb_d1_drip':'d1drip_a'},'b':{'amb_d1_drip':'d1drip_b'},'c':{'amb_d1_drip':'d1drip_c'}},
   'splash':{'a':{'splash_in':'splash_a'},'b':{'splash_in':'splash_b'},'c':{'splash_in':'splash_c'}},
   'eye':{'lead':{'chant_a':'chant_ac1l'}}}

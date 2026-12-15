@@ -13354,7 +13354,7 @@
   "lane": "sound",
   "note": "In the game. Half as many bubbles, and they only rise within about 4 tiles of you, so every pop you see has its sound. No silent ripple rings in the Marsh pond any more. Only the pops play.",
   "ask": null,
-  "answered": null
+  "answered": true
  },
  {
   "file": "v0.480-snd-marsh.mp4",
@@ -13364,6 +13364,28 @@
   "tag": "Sound: marsh",
   "lane": "sound",
   "note": "In the game. Frogs, fewer bubbles (each with its pop), a fish, birds.",
+  "ask": null,
+  "answered": true
+ },
+ {
+  "file": "v0.483-snd-marshwalk-solo.mp4",
+  "title": "Walking up to the Marsh pond: just the pops",
+  "version": "v0.483",
+  "date": "2026-12-14",
+  "tag": "Sound: marsh",
+  "lane": "sound",
+  "note": "In the game. As you arrive a couple of quick bubbles come up (about a second apart), then it settles to the normal pace. Only the pops play.",
+  "ask": null,
+  "answered": null
+ },
+ {
+  "file": "v0.483-snd-marshwalk.mp4",
+  "title": "Walking up to the Marsh pond, everything together",
+  "version": "v0.483",
+  "date": "2026-12-14",
+  "tag": "Sound: marsh",
+  "lane": "sound",
+  "note": "In the game: wading the creek on the way, then the pond.",
   "ask": null,
   "answered": null
  },

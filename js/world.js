@@ -991,16 +991,24 @@ function updateAreaCritters(A,dt){
       // (Marsh pond, owner Dec 14 17:02: "the marsh bubbling itself... when a bubble pops, it does a little pop") now and then a
       // bubble of marsh gas swells on the water for a moment and pops: a tiny ring and the pop sound, timed to the pop you see.
       // Sometimes a second one follows close by. Only while you're within about 10 tiles.
+      const BB=typeof BUBBLES!=='undefined'?BUBBLES:{every:[7,14],pair:0.2,near:72,greet:{n:2,gap:[0.5,1.4]}};
       if(c.next===undefined){c.next=vr(1,6);c.bub=[]}
+      // walking up to the pond: the first greet.n sources each send one quick bubble (a couple, one after the other), the
+      // rest wait the normal time, so it tapers straight into the regular pace.
+      const inR=d<160&&player.dead<=0;if(inR&&!c.inR){const i=A.crit.filter(q=>q.kind==='bubbles').indexOf(c);
+        c.greet=i<BB.greet.n;c.next=c.greet?vr(BB.greet.gap[0],BB.greet.gap[1])*(i+1):vr(BB.every[0],BB.every[1])}
+      c.inR=inR;
       c.bub.forEach(b=>{const was=b.t;b.t+=dt;if(was<b.life&&b.t>=b.life){A.rip.push({x:b.x,y:b.y,t:0.4});ambCrit('bubble_pop',b)}});
       c.bub=c.bub.filter(b=>b.t<b.life);
       // Owner (Dec 14 17:22): fewer, and every pop you see is one you hear: bubbles only rise within ~4.5 tiles of you
       // (the pop's sound carries 5), so a silent pop far across the pond never happens.
-      if(d<160&&player.dead<=0){c.next-=dt;if(c.next<=0){c.next=vr(7,14);
+      if(inR){c.next-=dt;if(c.next<=0&&c.greet&&time-(A.bubT||-9)<0.9)c.next=0.3; // greeting bubbles come one after another
+        if(c.next<=0){c.next=vr(BB.every[0],BB.every[1]);
         const wet=(x,y)=>{const tx=Math.floor(x/T),ty=Math.floor(y/T);return ty>=0&&ty<A.h&&tx>=0&&tx<A.w&&A.rows[ty][tx]==='~'&&(!A.wetV||A.wetV(x,y)>0.2)};
-        for(let i=0;i<24;i++){const x=c.hx+vr(-44,44),y=c.hy+vr(-20,20);if(!wet(x,y)||Math.hypot(x-player.x,y-player.y)>72)continue;
-          c.bub.push({x,y,t:0,life:vr(0.5,0.9)});
-          if(Math.random()<0.2){const x2=x+vr(-6,6),y2=y+vr(-3,3);if(wet(x2,y2))c.bub.push({x:x2,y:y2,t:-vr(0.25,0.6),life:vr(0.4,0.7)})}break}}}}
+        for(let i=0;i<24;i++){const x=c.hx+vr(-44,44),y=c.hy+vr(-20,20);if(!wet(x,y)||Math.hypot(x-player.x,y-player.y)>BB.near)continue;
+          c.bub.push({x,y,t:0,life:vr(0.5,0.9)});c.greet=false;A.bubT=time;
+          if(Math.random()<BB.pair){const x2=x+vr(-6,6),y2=y+vr(-3,3);if(wet(x2,y2))c.bub.push({x:x2,y:y2,t:-vr(0.25,0.6),life:vr(0.4,0.7)})}break}
+        if(c.greet)c.next=0.5}}} // a greeting bubble waits until you're close enough to see and hear it
     else if(c.kind==='fishjump'){
       // (Ruined Chapel pond, Dec 13, owner: "fish jumping out of the pond") every 18-35 s a small silver fish leaps out in a
       // short arc, tilting along it, with a splash ring where it leaves and where it lands (the plop sound on landing).
