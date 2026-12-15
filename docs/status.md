@@ -26,7 +26,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 - v0.551 Sound: the Skeleton King's moves and the Weeping Bride's scream have their sounds; no crown clink (S17)
 - v0.549 Art 1: while you cast at an enemy that moves, you turn with it, every class (CF1 step 1, owner)
 - v0.548 Code: portraits cropped by the owner; yours shows your armour without the weapon (UI1)
-- Desk Dec 14 23:20: PF1 (pets and monsters stick beside gravestones, real game bug) and BOT1 (human-like bots) on Code's list, in that order, before the mana pass; no game change
+- Desk Dec 14 23:20: PF1 (pets and monsters stick beside gravestones, real game bug) on Code's list; human-like bots, bot watching and group sims on the back burner (owner); no game change
 - Desk Dec 14 23:10: three bot-watch clips (Enchanter, Necromancer, Druid) on the "Bot watch" page; found the Druid bot ignoring a loose monster (PT3); no game change
 - Desk Dec 14 22:50: group sims (duos first) planned for Zone 1's final walk, after the mana pass; no game change
 - Desk Dec 14 22:45: SH1 on Code's list: classes show bare until they wear a shield, dagger or quiver; no game change
