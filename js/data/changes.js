@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Town 1: the bank is now a grand temple-fronted building: wide steps, four white columns, a big gold coin over the door and bronze doors.',
     'Everywhere in Zone 1, things stop you right at the bottom of how they\'re drawn: walk between the chapel cloister\'s columns, behind the tops of bushes, close round rocks, carts and graves; coffins, tables and benches block their whole shape, and the smith\'s dog can\'t be walked over.',
     'Crossroads: the creek softly rolls again when you stand right at its bank.',
     'Wolfwood: things stop you right at the bottom of how they\'re drawn: the hunter\'s cot at its outline, the tripod at its feet, the cauldron at its base, bushes at their own shape, and the big dead tree at its roots.',

@@ -13991,7 +13991,8 @@
   "ask": [
    "Which bank: A, B or C (or mix parts, e.g. B's copper roof on A)?",
    "Anything on your pick you'd change before it goes in the game?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.508",
@@ -14000,7 +14001,8 @@
   "tag": "Draft: bank",
   "file": "v0.508-tb1-bank-a.png",
   "title": "Take A: Temple front",
-  "note": "Three wide steps, four white columns, a peaked front with a big gold coin, bronze doors with gold studs, barred lit windows, slate roof with a gold ridge."
+  "note": "Three wide steps, four white columns, a peaked front with a big gold coin, bronze doors with gold studs, barred lit windows, slate roof with a gold ridge.",
+  "answered": true
  },
  {
   "version": "v0.508",
@@ -14009,7 +14011,8 @@
   "tag": "Draft: bank",
   "file": "v0.508-tb1-bank-b.png",
   "title": "Take B: Merchant guild hall",
-  "note": "Pale dressed stone, a grand arched door up two steps, barred arched windows, lanterns under burgundy coin banners, green copper roof with a coin dormer and gold finials."
+  "note": "Pale dressed stone, a grand arched door up two steps, barred arched windows, lanterns under burgundy coin banners, green copper roof with a coin dormer and gold finials.",
+  "answered": true
  },
  {
   "version": "v0.508",
@@ -14018,7 +14021,8 @@
   "tag": "Draft: bank",
   "file": "v0.508-tb1-bank-c.png",
   "title": "Take C: Counting house with a vault tower",
-  "note": "Heavy stone front, a round vault door in a deep arch, small barred windows, a tower with a gold dome and coin weathervane, a coin sign on an iron bracket."
+  "note": "Heavy stone front, a round vault door in a deep arch, small barred windows, a tower with a gold dome and coin weathervane, a coin sign on an iron bracket.",
+  "answered": true
  },
  {
   "version": "v0.507",
