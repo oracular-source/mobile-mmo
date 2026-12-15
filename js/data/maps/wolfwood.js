@@ -5,15 +5,17 @@
 'use strict';
 MAPS.wolfwood = {
   // v0.177 seamless borders: near an edge the light fades toward the next area's
-  blend: [['south','moonlit',12,0,32],['south','dusk',12,32,64],['north','chapel',12]], // south-west leads to the graveyard, south-east to the crossroads
+  blend: [['south','moonlit',12,0,31],['south','dusk',12,31,64],['north','chapel',12]], // south-west leads to the graveyard, south-east to the crossroads
   levels: [8, 11], // shown on the map when you tap a way in (js/minimap.js)
   name: 'Wolfwood', zone: [20, 16], tint: 'wood', start: 'south', rules: '',
   enter: 'The road runs north under the trees. Somewhere ahead, a wolf howls.',
   // ED1: the crossroads one for one past the south-east edge; its first 3 rows are my last 3; my first 3 are
   // the chapel's last 3 past the north edge (docs/map-format.md, js/join.js)
-  join: [['south','crossroads',-31,-45,35],['north','chapel',-12,37]],
+  // the graveyard one for one past row 42 of the south-west stretch (its x+14,y-40): that way out isn't on the map's last row, because
+  // the graveyard reaches further north than the crossroads; rows 43-47 there are never seen or walked (closed woods).
+  join: [['south','crossroads',-31,-45,31],['south','graveyard',14,-40,-999,30],['north','chapel',-12,37]],
   // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)
-  edge: [['north',39,40,'road',[[0,0],[5,0],[14,-7]]],['south',12,12,'road'],['south',55,57,'road']],
+  edge: [['north',39,40,'road',[[0,0],[5,0],[14,-7]]],['south',55,57,'road']],
   tiles: [
     'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFnfnFnnvn::nnnnfFnFFFFFFFFFFFFFFFF',
     'FFFFFFFFFfFFFFFFFFFFFFFFFnFFFFFFFFfnnFn::nnnFFFFFFnfnFFFFFFFFFFF',
@@ -53,19 +55,19 @@ MAPS.wolfwood = {
     'FFFFnnnnFnnnnnnnnnFnnnFFnnFnnvvvvn:v:::::::FnnnnnF:::FnnnnnnFFFF',
     'TFFnnnnnFT,vFn,FvFFFnTnnnnnn:::::::::nnn,nnnnFnnnnF:::nnnnn,nFFF',
     'FFTn,nnnnnnFnnTnvTnnFFT::::::,v,nv,vnnn,vvFvvvF,nnnn:::,nnnnnFFF',
-    'FTFTnFn,FFF,,,nnvn,::::,nnnnn,nn,n,,nn,n,vvnnFvnnnnFF:::n,n,n,FF',
-    'TFFFn,T,nTnvnnv,,::,,nnT,,FFnnnn,,,,n,nnvFF,,vnnn,Fnn:::n,n,n,,F',
-    'FFTTnFF,v,,v,,vv:,,,nT,,TTFFFT,n,FnF,n,,FFF,,,v,,nnn,v::nvn,nnFF',
-    'FFFFnFF,,v,,,,n:n,n,,,,,,FFFFF,FFvnFF,FFFF,,,,FF,nF,n,:::nn,,,FF',
-    'FTFF,T,,TF,,,,:t,,,,,,,TTFFFFTFFTvFFF,,,,,F,,,FFF,F,,n::=,Fv,,FF',
-    'FTFFvFvFFn,,::,,,,n,,,,TFFTFFTFF,vTTF,Fv,FFFF,F,,,,F,,n::=v,,nFF',
-    'TFT,,,FFFt,,::,,,,,,TTFTFTFTFTTTT,FFF,FFFFFF,,,,,FFFFn,:==,,,,FF',
-    'T,,,T,TTFTT,::TF,,F,TTFFFTTT,,,,,,,TTTTTTTTFFFTbvFFFFFn:==nvFFFF',
-    'TF,FTTFTTTT,:,TTTTTTFTTTTTTF,FTFFFTTf,,,,vTTFTvFFTFFFFv:==n,,FTv',
-    'TTTTFTTTTTT,:,TFFTTTTTTTFTTFTTFTFFF,,,,,,,,fFFTFnF,FTT,:==,n,TTF',
+    'FTFTnFF,FFF,,,nnvn,::::,nFnnFTnn,n,,nn,n,vvnnFvnnnnFF:::n,n,n,FF',
+    'TFTFFT,FTTFvF,v,,::,,nF,FTFFnFTn,,,,n,nnvFF,,vnnn,Fnn:::n,n,n,,F',
+    'TFTTFTTTFTTFTT,,::,,TFFTTFTTTTFn,FnF,n,,FFF,,,v,,nnn,v::nvn,nnFF',
+    ',FTTFT,FTTFT,FT,::,FTTFTTTFTTTTFFvnFF,FFFF,,,,FF,nF,n,:::nn,,,FF',
+    '::::::::::::::::::,TTTTTTTTTTTTFTvFFF,,,,,F,,,FFF,F,,n::=,Fv,,FF',
+    'FTFFTTFTFFTFTTFFTFTTFTFFTTFTFTFF,vTTF,Fv,FFFF,F,,,,F,,n::=v,,nFF',
+    'TTFTFFTFTTFTFFTTFTFFTTFTFTTFTFTTT,FFF,FFFFFF,,,,,FFFFn,:==,,,,FF',
+    'FTTFTTFFTFTTFTFFTTFTFTTFFTTFTTFTT,TTTTTTTTTFFFTbvFFFFFn:==nvFFFF',
+    'TFTTFTTTFTTFTTFTTTFTTTFTTFTTTFTTTTTTf,,,,vTTFTvFFTFFFFv:==n,,FTv',
+    'TTTTFTTTTTTFTFTFFTTTTTTTFTTFTTFTTTv,,,,,,,,fFFTFnF,FTT,:==,n,TTF',
   ],
   things: `
-# v0.183 seamless borders: two dead trees by the path a few steps in from the graveyard way (15,42 and 9,44); a torn cult
+# v0.183 seamless borders: a torn cult
 # banner by the north road a few steps before the chapel (the first hint of the cult).
 obj torn_banner 41 6
 # a pilgrim's lantern on a post by the chapel road (moved in from the border, v0.578: its glow must not reach the shared line)
@@ -124,7 +126,7 @@ critter deer 60.2 26.6
 # ED1 entrance pass (Dec 14): by the lantern, what's left of a deer.
 obj deer_bones 59 42
 exit south 56 47 to=crossroads at=north land=26,2.5
-exit graveyard 12 47 to=graveyard at=north
+exit graveyard 16 42 to=graveyard at=north land=31,4
 exit crypt_tunnel 9 16 to=crypt at=back_tunnel lit
 exit north 40 0 to=chapel at=south
 # Greyfang wanders a loop round the middle of the wood with two pack wolves; howls them back, never flees
@@ -141,9 +143,9 @@ spawn blight_wolf 8 52 40
 spawn blight_wolf 8 53 41
 spawn thornback_boar 8 44 41
 # by the graveyard path
-spawn blight_wolf 8 18 40
-spawn blight_wolf 8 19 41
-spawn blight_wolf 8 17 41
+spawn blight_wolf 8 13 37   # Dec 15: moved up off the shared rows; you see them from the graveyard before you cross
+spawn blight_wolf 8 14 38
+spawn blight_wolf 8 12 38
 # south-middle glade
 spawn blight_wolf 8-9 30 38
 spawn blight_wolf 8-9 31 39

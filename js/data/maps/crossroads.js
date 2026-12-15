@@ -9,9 +9,9 @@ MAPS.crossroads = {
   enter: 'You stand at the crossroads outside Town 1. Roads run off in every direction.',
   // ED1: Wolfwood one for one past the north edge (my tile x,y = their x+31,y+45) and the graveyard past the west edge (their
   // x+45,y+5; my first 3 columns are its last 3). The north one starts at 0: the corner is graveyard (docs/map-format.md, js/join.js)
-  join: [['west','graveyard',45,5],['north','wolfwood',31,45,0]],
+  join: [['west','graveyard',45,5],['north','wolfwood',31,45,0],['south','town1',-5,-42,0]],
   // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)
-  edge: [['north',24,26,'road',[[0,0],[4,0],[14,-9]]],['south',25,26,'road',null,5],['west',30,31,'road'],['west',16,18,'water',[[0,0],[5,0],[14,-5]]],['east',5,6,'water',[[0,0],[4,0],[14,3]]]],
+  edge: [['north',24,26,'road',[[0,0],[4,0],[14,-9]]],['south',25,26,'road'],['west',30,31,'road'],['west',16,18,'water',[[0,0],[5,0],[14,-5]]],['east',5,6,'water',[[0,0],[4,0],[14,3]]]],
   tiles: [
     'TT,TTTTTTTTTFFFTbvFFFFFn:==nvFFFFFTFFnTTFFTFTFFF',
     'TTTTTf,,,,vTTFTvFFTFFFFv:==n,,FTvFFFFFTTFvFFTTFT',
@@ -54,9 +54,10 @@ MAPS.crossroads = {
     'TTTT,:,,,TTTT,,,,,TT,,,,,==,,TT,,,,,TTT,TTTTTTTT',
     'TTT,,,,,,TT,TTT,,TT,T,,,,==,,,TTT,TTTTTTTTTTTT,T',
     'T,TTT,,TTTTTTTTTTTTT,,,,,==,,,,,TTT,TT,TTTTTTT,T',
-    'TTTTTTTTTTTTTTTTWWWWWWW,,==,,WWWWWWTTTTTTTTTTTTT',
-    'TTTT,TTTTTTTTTTTT,,,,,,,,==,,,,,,,,TTTTTTTTTTTT,',
-    'TTTTTTTTTTTTTTTTT,,,,,,,,==,,,,,,,,TTTTT,TTTT,T,',
+    'TTTTTTTTTTTTTTTTTTT,,WW,,==,,WW,,TTTTTTTTTTTTTTT',
+    'TT,TTTTTTT,,TT,TTTTWWW,,,ss,,,WWWTTTTTTTTTTTTTTT',
+    'TTTTTTTT,TT,TTTTTTWW,,,,,ss,,,,,WWTTTTTT,,,T,TTT',
+    'T,TTTTTTTT,TTTTTTTW,,,,,,ss,,,,,,WWTTTTTTTTTTTT,',
   ],
   things: `
 # v0.190 (owner: no rod standing up on its own): Old Wick fishes the creek from its north bank, water to his right and in
@@ -71,8 +72,7 @@ obj sinkhole 39 22
 obj lantern 37 24   # v0.64: moved to the path side (it boxed you in north of the sinkhole)
 obj lantern 4 28   # v0.123 (love pass X1): a lantern on a post marks the road west to the graveyard (was a lone torch; ED1: 2 tiles further in, so its glow isn't cut at the border)
 # ways in and out
-exit south 25 40 to=town1 land=21,10.6 lit   # v0.172: inside the gatehouse's passage (both road tiles); you step out just inside Town 1's gate
-exit south2 26 40 to=town1 land=21,10.6
+exit south 25 44 to=town1 at=north land=21,2.5   # ED1 (owner, Dec 15): one for one; you cross two steps inside the gate, on the same tile
 exit west 0 30 to=graveyard
 exit west_creek 0 18 to=graveyard   # ED1: you can wade across too, the picture carries on there (js/join.js)
 # ED1 entrance pass (Dec 14): the last rows share Wolfwood's trees and floor; the road wears to dirt on its west side so it's as

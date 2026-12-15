@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 15',items:[
+    'Town 1\'s gate and the road from the graveyard to Wolfwood now join up like the other borders: you see what\'s ahead, you come out on the very same spot, and no stretch of road is skipped. Every outdoor border in Zone 1 works this way now.',
     'Crypt skeletons now turn to face you: they walk in all 8 directions and swing their swords up, down, left or right at you.',
     'The crossroads and the Sunken Graveyard now join up: you see the graveyard ahead before you get there, and nothing jumps when you cross. You can wade across along the creek too.',
     'The bell in the graveyard tower swings as it tolls: four rings, one with every swing.',

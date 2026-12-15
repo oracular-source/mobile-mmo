@@ -18,6 +18,9 @@ function joinSetup(A){
 // Is this spot (pixels on A's grid) on the neighbour's side of the line?
 function joinTheirs(j,x,y){const v=j.ns?y:x,u=j.ns?x:y;return u>=j.a&&u<j.b&&(j.near?v>=j.line:v<j.line)}
 const joinSpot=t=>[t.tree&&t.tree.ox!==undefined?t.px+t.tree.ox+8:(t.b[0]+t.b[2])/2,t.y]; // where a tree or prop stands
+// What the neighbour's map has on a tile just past this map's edge (a town wall has to know it carries on over there).
+function joinName(A,x,y){const j=(A.joins||[]).find(j=>x>=0&&x<A.w?(j.ns&&x*T>=j.a&&x*T<j.b&&(j.near?y>=A.h:y<0)):!j.ns&&y*T>=j.a&&y*T<j.b&&(j.near?x>=A.w:x<0));
+  const r=j&&MAPS[j.to].tiles[y+j.dy],t=r&&r[x+j.dx];return t&&AREA_TILES[t]?AREA_TILES[t].name:''}
 const joinsTo=(A,id)=>(A.joins||[]).some(j=>j.to===id)?1:0;
 // An area was just finished: link it to every joined neighbour that's ready.
 function joinLink(A){let n=0;(A.joins||[]).forEach(j=>{const B=AREAS[j.to],k=B&&B.joins&&B.joins.find(q=>q.to===A.id);if(!k)return;j.on=k.on=true;n++});
@@ -40,7 +43,7 @@ function joinFill(A){
     const near=l=>mine(l.x-dx,l.y-dy);
     A.flames=A.flames.concat((B.flames0||B.flames).filter(near).map(f=>Object.assign({},f,{x:f.x-dx,y:f.y-dy,by:f.by==null?f.by:f.by-dy,camp:0})));
     A.lights=A.lights.concat((B.lights0||B.lights).filter(near).map(l=>Object.assign({},l,{x:l.x-dx,y:l.y-dy})));
-    A.folkPast=A.folkPast.concat((B.folk||[]).filter(n=>mine(n.x-dx,n.y-dy)).map(n=>Object.assign({},n,{x:n.x-dx,y:n.y-dy})));
+    A.folkPast=A.folkPast.concat((B.folk||[]).filter(n=>!n.visit&&mine(n.x-dx,n.y-dy)).map(n=>Object.assign({},n,{x:n.x-dx,y:n.y-dy})));
     A.chestPast=A.chestPast.concat(B.chests.filter(c=>mine(c.x-dx,c.y-dy)).map(c=>({kind:'chest!',x:c.x-dx,y:c.y-dy,ch:Object.create(c,{x:{value:c.x-dx},y:{value:c.y-dy}})})))}); // looks only; open or shut is read from the real chest
   A.trees=before.concat(own,after);flameHide(A)}
 // The neighbour's ground past the line, over this map's own edge woods (render.js).
@@ -66,6 +69,12 @@ function joinCritters(A,part){(A.joins||[]).forEach(j=>{if(!j.on)return;const B=
   if(part===2)drawCritterGlows(B);
   else B.crit.forEach(c=>{if(c.st!=='sit')return;if(c.kind==='frog'){if(part===(c.rock?1:0))drawFrog(c)}else if(part===1){if(c.kind==='crow')drawCrow(c);else if(c.kind==='owl')drawOwl(c)}});
   lx.restore()})}
+
+// Horses, the smith's dog, rabbits and deer past the line, sorted with everyone (render.js). Looks only: they hold still (breathing
+// and grazing) until you're over there; a rabbit or deer shows only while it's calm in its own spot.
+function critPast(A,ents){A.joins.forEach(j=>{if(!j.on)return;const v=j.ns?camY:camX,w=j.ns?VH:VW;if(j.near?v+w<j.line:v>j.line)return;const dx=j.dx*T,dy=j.dy*T;
+  areaCritters(AREAS[j.to]).forEach(c=>{if(!CRIT_SORT[c.kind]||c.kind==='crow'||c.kind==='frog'||((c.kind==='rabbit'||c.kind==='deer')&&c.st!=='sit'))return;
+    const x=c.x-dx,y=c.y-dy;if(x<camX-40||x>camX+VW+40||y<camY-10||y>camY+VH+50||!joinTheirs(j,x,y))return;ents.push({kind:'crit!',crPast:c,x:x,y:y,dx:dx,dy:dy})})})}
 
 /* ---------- Walking across ---------- */
 const joinHit=(e,x,y)=>{const [u,v,m]=e.join.ns?[x,y,e.ty]:[y,x,e.tx];return v===m&&u>=e.gap[0]&&u<=e.gap[1]};

@@ -1286,8 +1286,9 @@ function render(){
   const past=pastShow();for(let i=0;i<past.length;i++)ents.push(past[i]); // ED1: monsters past a joined border (js/past.js), until pastHide below
   if(zoneId==='over')for(let i=0;i<npcs.length;i++)ents.push(npcs[i]);
   if(A0&&A0.folk)for(let i=0;i<A0.folk.length;i++)ents.push(A0.folk[i]); // Town 1's townsfolk
-  if(A0&&A0.folkPast)for(const n of A0.folkPast)ents.push(n); // ED1: someone standing past a joined border (looks only)
+  if(A0&&A0.folkPast)for(const n of A0.folkPast)if(n.folk!=='wizard'||!(tutOn()||zoneId==='cross'&&A0.folk&&A0.folk.some(q=>q.folk==='wizard')))ents.push(n); // ED1: someone standing past a joined border (looks only)
   if(A0&&A0.chestPast)for(const c of A0.chestPast)ents.push(c);
+  if(A0&&A0.joins)critPast(A0,ents);
   if(pet)ents.push(pet);if(pet2)ents.push(pet2);if(decoy)ents.push(decoy);ents.push(player);peersHere().forEach(p=>{ents.push(p);(p.pets||[]).forEach(q=>ents.push(q))});if(net.state==='on')peers.forEach(p=>{if(p.dead&&p.z===zoneId)ents.push(p);if(p.dec&&p.z===zoneId)ents.push(p.dec)}); // fallen players lie where they fell (card A) // other players and their pets (multiplayer, js/net.js)
   if(A0){const tv=treesInView(A0);for(let i=0;i<tv.length;i++)ents.push(tv[i]);
     if(HB3_AREAS.has(A0.id))A0.chests.forEach(ch=>ents.push(ch._e||(ch._e={kind:'chest!',ch:ch,get x(){return ch.x},get y(){return ch.y}})));
@@ -1426,6 +1427,7 @@ function render(){
     if(e.prop){if(!e.still){const goal=(!(player.dead>0)&&behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*0.2;if(Math.abs(goal-e.a)<0.02)e.a=goal;lx.globalAlpha=e.a} // HB3: a prop on the area's sheet
       lx.drawImage(e.tree.c,e.sx,e.sy,e.w,e.h,e.px,e.py,e.w,e.h);lx.globalAlpha=1;return}
     if(e.kind==='chest!'){drawChest(e.ch);return}
+    if(e.crPast){lx.save();lx.translate(-e.dx,-e.dy);drawCrit(e.crPast);lx.restore();return}
     if(e.crSort){drawCrit(e);return}
     if(e.tree){const goal=(player.dead>0?false:behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*0.2;if(Math.abs(goal-e.a)<0.02)e.a=goal;
       lx.globalAlpha=e.a;lx.drawImage(e.obj&&e.obj.swing?bellPic(e):e.tree.c,e.px,e.py);lx.globalAlpha=1;if(e.obj&&e.obj.kind==='stable')drawStallHeads(curArea(),e);return} // HS1: stall horses mid-toss, live

@@ -833,6 +833,7 @@ Every live flame and glow (fires, candles, torches, braziers, censers, lamps, th
 - **Right-handed from now on (owner, Dec 15):** every new two-legged monster holds its weapon in its right hand, like the players. The crypt skeletons stay left-handed on purpose, as an Easter egg.
 - **Blades are never typed by hand:** `blade()` lays one straight, full-length sword at an angle and `bone()` draws the arm shoulder, elbow, hand. (The first wind-up had lost its last pixels, and the owner saw a bent tip.)
 - **A swing away from you must not hide behind the monster's own head:** cock the weapon over the head, then slash right across the top, as wide as the side swings, with the trunk twisting. A raised blade on its own didn't read (owner, Dec 15).
+- **Drafts Dec 15, not in the game: the shambling corpse (`tools/dir_corpse.py`), the Skeleton King (`dir_king.py`), the Weeping Bride (`dir_bride.py`).** Corpse: marks stay on their own side (right eye an empty socket, left eye glowing, left foot bare), good leg steps, bare foot drags. King: the "facing you" view is his old picture mirrored so the sword is in his right hand, head in his left; special frames (head rip, death) are front only. Bride: facing you is her old picture; she glides, so the veil, the cheek and the train tell the directions.
 - Attacks come in 4 ways (up, down, left, right), walks in 8; on a diagonal the nearest of the 4 plays.
 - Walk: 4 beats, one foot always planted on the ground row, the trunk drops 1 px as a foot lands. Swing: wind, smear, hit, recover toward the side, front or back, at the game's own timing (`EATK_T`); the sweep is a solid two-tone crescent that ends at the blade.
 
@@ -851,6 +852,12 @@ Every live flame and glow (fires, candles, torches, braziers, censers, lamps, th
   - *Corners where a third area shows:* limit one of the two joins so they don't both claim the corner (the crossroads' north join starts at column 0), and list the west (or north) one first so the trees overlap the same way on both maps. The third area's real trees show there by themselves.
   - *Light round a corner:* two fades that meet are laid over each other by strength, never cut off in a line. List the joined side last in `blend`.
   - *Chests, frogs, perched crows and owls, moths and fireflies past the line show too* (looks only, they hold still until you're there), so nothing pops up as you cross. Rabbits, deer and bats still don't.
+
+- **All five outdoor borders are joined (Dec 15):** crossroads with Wolfwood, the graveyard and Town 1; Wolfwood with the chapel and the graveyard. Compare any of them from both sides with `python3 tools/border_compare.py <out> gate wolf cw cg wc`: what's left should be only people and names.
+  - *A gate or wall on the border:* one building, in one map. The gatehouse and the wall either side of it stand in the crossroads; Town 1 starts on the row right behind it, so you cross two steps inside the gate and the town's name comes up inside the town. A wall asks the neighbour's map whether it carries on (`joinName`). Woods right up to the outside of the wall, so nobody walks round it.
+  - *A map that reaches further in than its neighbours (graveyard into Wolfwood):* don't squeeze it. Keep the world grid and end Wolfwood's stretch earlier (its way out is on row 42, not the last row).
+  - *People:* horses, the smith's dog, calm rabbits and deer show past the line too. Anyone who walks across with you (the tutorial's wizard) walks to a spot that exists on both maps, waits there, and is picked up on the other side; his everyday self past the line is hidden meanwhile, so there are never two of him.
+  - *Cutting rows off a map* moves everything in it: the `things`, walk routes in js/data, and saved spots (a save step, like 19).
 
 ## Deer and rabbits (CR1, v0.570)
 - **Hiding is real:** cover counts only if every pixel of the animal is under a solid pixel of a tree, bush or prop drawn in front of it. It stays there, so it can't vanish; look behind the tree and it bolts again. No cover in reach: it runs off the screen. It comes back out of the same cover.

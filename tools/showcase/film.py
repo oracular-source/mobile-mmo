@@ -250,6 +250,11 @@ SETUP['gravein']=_walk+_gtap+"P.x=8.6*16;P.y=31*16;W.acts=[[8,()=>tap(-2.1,31.2)
 SETUP['graveback']=_walk+_gtap+"P.x=39.5*16;P.y=33.3*16;W.acts=[[8,()=>tap(43.6,36)],[84,()=>tap(54.4,36.2)]];for(let i=12;i<250;i+=4)W.acts.push([i,W.calm]);W.n=245;"
 SETUP['gravecreek']=_walk+_gtap+"P.x=4.5*16;P.y=16.6*16;W.acts=[[8,()=>tap(-2.5,19.4)],[130,()=>tap(51,21.6)]];for(let i=12;i<260;i+=4)W.acts.push([i,W.calm]);W.n=255;"
 AREA['gravein']=AREA['gravecreek']='crossroads';AREA['graveback']='graveyard';CLASS['gravein']=CLASS['graveback']=CLASS['gravecreek']='warrior'
+# ED1 (Dec 15), the last two borders: the town gate in and back out, and the graveyard's north road into Wolfwood and back.
+_ttap=_tap.replace("'wolfwood'","'town1'")+"W.where=[];W.crop=[190,300];"
+SETUP['gatein']=_walk+_ttap+"P.x=26*16;P.y=35.5*16;W.acts=[[8,()=>tap(26,48.5)],[150,()=>tap(21,-5)]];for(let i=12;i<300;i+=4)W.acts.push([i,W.calm]);W.n=290;"
+SETUP['wolfroad']=_walk+_tap.replace("'crossroads'","'graveyard'")+"W.crop=[190,300];P.x=30.8*16;P.y=7.5*16;W.acts=[[8,()=>tap(32.4,-4.6)],[165,()=>tap(17,47)]];for(let i=12;i<330;i+=4)W.acts.push([i,W.calm]);W.n=320;"
+AREA['gatein']='crossroads';AREA['wolfroad']='graveyard';CLASS['gatein']=CLASS['wolfroad']='warrior'
 SETUP['greytracks']=("const m=G.mobs.find(m=>m.sp&&m.sp.route);P.x=44*16;P.y=26.6*16;P.tx=null;P.dir=-1;W.god=1;G.mobs.forEach(o=>{o.aloof=true;if(o!==m)o.dead=true});"
   "m.x=45*16;m.y=21.6*16;m.state='idle';m.ri=4;W.focus={x:43*16,y:24.6*16};W.crop=[170,130];W.n=260;")
 AREA['entrancein']='crossroads';AREA['entranceback']='wolfwood';AREA['greytracks']='wolfwood'

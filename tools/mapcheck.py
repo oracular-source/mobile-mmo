@@ -272,9 +272,17 @@ def check_joins(m):
         d = dx if ns else dy
         lo, hi = max(lo, theirs[0] - d), min(hi, (theirs[1] if len(theirs) > 1 else 999) - d)
         g, h = m['tiles'], b['tiles']; shared = []; W = len(g[0])
+        # A way out that isn't on the map's last row or column (Wolfwood's to the graveyard): the maps are shared up to it, and
+        # what's left of this stretch past it must be closed, since nobody ever sees or walks it.
+        up, low = (m, b) if side in ('south', 'east') else (b, m)
+        outs = [int(t[3] if ns else t[2]) for t in up['things'] if t[0] == 'exit' and f"to={low['id']}" in t]
+        last = max(outs) - (0 if up is m else (dy if ns else dx)) if outs else 999
         for y in range(len(g)):
             for x in range(W):
                 if lo <= (x if ns else y) <= hi and 0 <= y + dy < len(h) and 0 <= x + dx < len(h[0]):
+                    if (y if ns else x) > last:
+                        if up is m and g[y][x] not in 'TFf': E.append(f'join {side}: tile {x},{y} is past the way out to {to}, so it must be closed woods')
+                        continue
                     shared.append((x, y))
                     if g[y][x] != h[y + dy][x + dx]: E.append(f"join {side}: tile {x},{y} is {g[y][x]!r} here but {h[y + dy][x + dx]!r} in {to}")
         rows, word = len({p[1] if ns else p[0] for p in shared}), 'rows' if ns else 'columns'

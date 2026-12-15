@@ -1,7 +1,7 @@
 // Developer panel (open the game with ?dev). Testing only.
 'use strict';
 /* ---------- Developer tools ---------- */
-const WIZ_LAP=[[17.6,18.6],[16.4,21.6],[17.2,22.6],[25.2,22.8],[25.2,18.4],[22.4,17.4],[18.6,17.4],[17.6,16.4]]; // the gems' stall, below the hearth, the stable master, the bank, home
+const WIZ_LAP=[[17.6,8.6],[16.4,11.6],[17.2,12.6],[25.2,12.8],[25.2,8.4],[22.4,7.4],[18.6,7.4],[17.6,6.4]]; // the gems' stall, below the hearth, the stable master, the bank, home
 function devAct(a){
   const L=player.lvl;
   if(a==='lvlup'||a==='lvldn'){player.lvl=Math.max(1,Math.min(TEST_MAX,L+(a==='lvlup'?1:-1)));player.xp=0;player.hp=maxHP(player.lvl);player.mp=maxMP(player.lvl);player.cds={};save();if(soul.list.length){soulForget();netSoul();log('Dev: your souls are let go (they held XP for the old level).','#ff8a80')}applyForks();syncBar();buildControls();log('Dev: level '+player.lvl+'.','#ff8a80')}

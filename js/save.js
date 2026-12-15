@@ -18,7 +18,7 @@ const store={
    The whole save carries one number. When a future release changes how something is saved,
    bump SAVE_VERSION and add a step below that turns the old shape into the new one, so
    players keep their characters instead of losing them. Steps run in order, oldest first. */
-const SAVE_VERSION=18;
+const SAVE_VERSION=19;
 const SAVE_STEPS={
   // 0 → 1 (v0.14.1): saves from before version numbers. Shapes are unchanged; just clear out
   // any value that can't be read (half-written or corrupted) so it can't cause trouble later.
@@ -96,7 +96,12 @@ const SAVE_STEPS={
     const o=v.filter(Boolean);while(o.length<v.length)o.push(null);store.set(k,o)})},
   // 17 → 18 (owner, Dec 14): buttons start on Small now. Medium was only ever the old default for nearly everyone, and it had just
   // grown, so it becomes Small once; Large stays Large. Pick a size again any time in Settings.
-  18(){const v=store.get('ashfen-settings',null);if(v&&v.gridSize==='M'){v.gridSize='S';store.set('ashfen-settings',v)}}
+  18(){const v=store.get('ashfen-settings',null);if(v&&v.gridSize==='M'){v.gridSize='S';store.set('ashfen-settings',v)}},
+  // 18 → 19 (ED1, Dec 15): Town 1's map lost its top 10 rows (it now starts right behind the gate). Where you were standing in town
+  // and the parts of its map you've seen move up with it (42 tiles a row, 4 tiles a character: 105 characters).
+  19(){store.keys().forEach(k=>{const v=store.get(k,null);if(!v||typeof v!=='object')return;
+    if(/^ashfen-spot(-|$)/.test(k)&&v.z==='town'&&typeof v.y==='number'){if(v.y<176){delete v.x;delete v.y}else v.y-=160;store.set(k,v)}
+    if(/^ashfen-explored(-|$)/.test(k)&&typeof v.town==='string'){v.town=v.town.slice(105);store.set(k,v)}})}
 };
 (function upgradeSave(){
   const keys=store.keys();

@@ -3,19 +3,20 @@
 'use strict';
 MAPS.graveyard = {
   // v0.177 seamless borders: the light warms toward the crossroads' dusk near the east edge
-  blend: [['north','wood',10],['east','dusk',12]],
+  blend: [['north','wood',12],['east','dusk',12]],
   levels: [4, 8], // shown on the map when you tap a way in (js/minimap.js)
   name: 'Sunken Graveyard', zone: [2, 64], tint: 'moonlit', start: 'east', rules: 'dead-inside', wade: 1, // GY1 (owner, Dec 14): step into the water, slowed, like the crossroads creek
   // ED1: the crossroads one for one past the east edge: my tile x,y = their x-45,y-5; my last 3 columns are its first 3 (js/join.js)
-  join: [['east','crossroads',-45,-5]],
+  // ... and Wolfwood one for one past the north edge (its x-14,y+40), up to the corner where the crossroads' column starts
+  join: [['east','crossroads',-45,-5],['north','wolfwood',-14,40,-999,44]],
   // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)
   edge: [['north',30,31,'road',[[0,0],[3,0],[14,8]]],['east',35,36,'road'],['east',21,23,'water',[[0,0],[4,0],[14,-2.5]]]],
   tiles: [
-    'TT,TTTTT,,TTT,TT,,TTTTTTTFTTT,::,,TFTTTTTTTTTTTT',
-    ',T,,,,,,,,,,,,,,,,,,,,,,,,,,,,::,FTTTTTTTTTTTTTT',
-    ',,,,::::::::::::::::::::::::::::,TTTTTTTTTTTTTTT',
-    'T,,::,,,,,,,,,,,,,,,,,,,,,,,,,::,,,TTTTTTTTTTTTT',
-    ',,::,,TTTT,,,,,,,,,,,,,,,,,,,,::,,,,,,,,,TTTTTTT',
+    'TT,TTTTT,,TTT,TFTTFTTTFTTFTT,,::,,TFFTTFTTTTFn,F',
+    ',T,,,,,,,,,,,,,FTTFT,FTTFT,FT,::,FTTFTTTFTTTTFFv',
+    ',,,,::::::::::::::::::::::::::::,TTTTTTTTTTTTFTv',
+    'T,,::,,,,,,,,,,,,,,,,,,,,,,,,,::,,,TTTTTTTTTTF,v',
+    ',,::,,TTTT,,,,,,,,,,,,,,,,,,,,::,,,,,,,,,TTTTTT,',
     ',::,,TTT,#####################GG##########,TTTT,',
     ',:,,,TTT,#.......t.........t..::.x.......#,,TTTT',
     ',:,,TTTT,#....tt.............:::.tm......#,TTTTT',
@@ -59,8 +60,8 @@ MAPS.graveyard = {
   things: `
 # v0.187 (owner: the road should ease into the graveyard): the road's last tiles before the east gate wear down to dirt path,
 # staggered, so road and path blend instead of meeting in a line at the gate.
-# v0.183 seamless borders: at the north edge three firs (25,0 33,1 35,0) so the edge matches Wolfwood's mix of firs and
-# leafy trees.
+# ED1 one for one with Wolfwood (Dec 15): rows 0-2 of columns 14-44 are Wolfwood's rows 40-42 (its columns 0-30); this map draws
+# them. The way through is the road's gap in the trees; the woods either side are closed so nobody walks off Wolfwood's west edge.
 # ED1 one for one: columns 45-47 are the crossroads' first three, rows 5-43 = its rows 0-38, and the crossroads draws them
 # (so props for them go in its file). The road (rows 35-36) and the creek (out of the fence grate at 41,14, down the fence
 # and east along rows 21-22 into the crossroads marsh) carry straight across. x=42 is the open strip along the fence; the
@@ -90,7 +91,7 @@ obj barrow 21 20
 # ways in and out
 exit east 47 35 to=crossroads
 exit east_creek 47 24 to=crossroads   # ED1: wade across by the creek
-exit north 30 0 to=wolfwood
+exit north 30 0 to=wolfwood at=graveyard land=17,38   # ED1 (owner, Dec 15): one for one, same tile, same trees
 exit crypt 13 18 to=crypt lit
 # front graves, just inside the gate: easy
 spawn rat 3 37 29

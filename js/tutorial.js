@@ -28,7 +28,7 @@ function tutArrive(){enterZone('cross');player.x=TUT.you[0]*T;player.y=TUT.you[1
 /* ---------- The wizard himself ---------- */
 // At the crossroads he's a visitor (added here, gone once he's through the gate); in town he's the one who lives there.
 const tutFind=()=>{const A=curArea();return A&&A.folk&&A.folk.find(n=>n.folk==='wizard')||null};
-function tutWiz(at){const A=curArea();let n=tutFind();if(!n){n={folk:'wizard',name:TOWNSFOLK.wizard.name,ph:0};(A.folk=A.folk||[]).push(n)}
+function tutWiz(at){const A=curArea();let n=tutFind();if(!n){n={folk:'wizard',name:TOWNSFOLK.wizard.name,ph:0,visit:1};(A.folk=A.folk||[]).push(n)}
   n.walk=null;n.x=at[0]*T;n.y=at[1]*T;return n}
 function tutLeave(A){if(A&&A.folk)A.folk=A.folk.filter(n=>n.folk!=='wizard')}
 const tutRoute=()=>zoneId==='cross'?TUT.cross:zoneId==='town'?TUT.town:null;
@@ -49,7 +49,7 @@ function tutGifts(){if(tut.held)return;tut.held=true;tutStone();if(tut.s==='skip
 function tutSay(n){ // open (or pick up again) the talk this step is on
   if(tut.s==='hi')tutTalk(n,TUT.hi,()=>{tutGo(tutSkippable()?'ask':'stone');tutSay(n)});
   else if(tut.s==='ask')tutTalk(n,[TUT.ask],b=>{tutGo(b===0?'skip':'stone');tutSay(n)},{buttons:TUT.askBtn});
-  else if(tut.s==='skip')tutTalk(n,TUT.skip,()=>{tutGifts();if(!tutTest){wiz.gift=1;saveWiz()}folkWalk(n,TUT.cross.slice(1),0,()=>tutLeave(AREAS.crossroads));tutEnd()});
+  else if(tut.s==='skip')tutTalk(n,TUT.skip,()=>{tutGifts();if(!tutTest){wiz.gift=1;saveWiz()}folkWalk(n,TUT.cross.slice(1).concat(TUT.alone),0,()=>tutLeave(AREAS.crossroads));tutEnd()});
   else if(tut.s==='stone'){tutGifts();tutTalk(n,TUT.stone,()=>tutGo('walk'))}
   else if(tut.s==='gems')tutTalk(n,TUT.gems,()=>{tutEnd();folkWalk(n,TUT.home);
     log('That is as far as the wizard\'s tour goes for now. The gem cutter, the smith, the bank and the rest come next.','#ffd27a','main')})}
@@ -70,7 +70,7 @@ function tutTick(dt){if(!tutOn()||player.dead>0)return;
     if(zoneId==='cross'&&!w&&!tut.through)w=tutWiz(tutNear(R));
     if(w&&!w.walk&&tut.led!==zoneId){tut.led=zoneId;
       const i=zoneId==='town'?0:tutNearI(R,w);tutWiz(zoneId==='town'?R[0]:[w.x/T,w.y/T]);
-      folkWalk(w,R.slice(i+1),PSPEED,()=>{if(zoneId==='town')tutGo('gems');else{tut.through=1;tutLeave(AREAS.crossroads)}})}
+      folkWalk(w,R.slice(i+1),PSPEED,()=>{if(zoneId==='town')tutGo('gems');else tut.through=1})} // he stands just inside the gate until you're over the line too
     if(w&&w.walk){const d=dist(player,w);w.walk.hold=d>(w.walk.hold?TUT.go:TUT.wait)}
     const L=TUT.walk[tut.line];if(L&&tut.t>=L.at&&w&&!talk){tut.line++;talkOpen(w,L.text,{auto:TUT.walkRead})}}
   const w=tutFind();tutMark(w);

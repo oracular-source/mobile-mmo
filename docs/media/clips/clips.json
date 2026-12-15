@@ -1,5 +1,140 @@
 [
  {
+  "version": "v0.592",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Borders, 1 for 1",
+  "file": "v0.592-gate-walk.mp4",
+  "title": "LIVE: crossroads into Town 1 and back",
+  "note": "One walk, no cuts. There is one gate now and both maps share it. You cross two steps inside the gate, on the same tile.",
+  "ask": [
+   "Does the gate feel like one place now?"
+  ]
+ },
+ {
+  "version": "v0.592",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Borders, 1 for 1",
+  "file": "v0.592-wolfwood-walk.mp4",
+  "title": "LIVE: graveyard up to Wolfwood and back",
+  "note": "The stretch of path you used to skip is there now. Same trees, road and light on both sides, and you see the wolves before you cross."
+ },
+ {
+  "version": "v0.592",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.592-corpse-walk.gif",
+  "title": "DRAFT: the shambling corpse, walking",
+  "note": "Laid out like a compass: top walks away from you, bottom toward you. One good leg steps, the bare foot drags. Bottom right is today's picture, unchanged."
+ },
+ {
+  "version": "v0.592",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.592-corpse-attack.gif",
+  "title": "DRAFT: the shambling corpse, clawing",
+  "note": "New: today he only slides at you. Now his right arm winds up and claws, in four directions.",
+  "ask": [
+   "One-armed claw, or should he grab with both arms?"
+  ]
+ },
+ {
+  "version": "v0.592",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.592-corpse-stand.gif",
+  "title": "DRAFT: the shambling corpse, standing",
+  "note": "New: today he stands completely still. Here he sags and his head lolls.",
+  "ask": [
+   "Keep the sag and head loll, or should he stand still?"
+  ]
+ },
+ {
+  "version": "v0.592",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.592-king-walk.gif",
+  "title": "DRAFT: the Skeleton King, walking",
+  "note": "Sword in his right hand now, so facing you he is today's picture flipped. From behind you see the whole cape."
+ },
+ {
+  "version": "v0.592",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.592-king-attack.gif",
+  "title": "DRAFT: the Skeleton King, swinging",
+  "note": "Four directions, at game speed."
+ },
+ {
+  "version": "v0.592",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.592-king-headless-walk.gif",
+  "title": "DRAFT: the Skeleton King, headless",
+  "note": "Second half of the fight: he keeps his head up in his left hand while he walks.",
+  "ask": [
+   "When he walks away from you, should the head look forward (as drawn) or back at you?"
+  ]
+ },
+ {
+  "version": "v0.592",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.592-king-headless-attack.gif",
+  "title": "DRAFT: the Skeleton King, headless swing",
+  "note": "Same swing, with his head held clear of it.",
+  "ask": [
+   "He would turn to face you to rip his head off and to die, since those are only drawn from the front. Fine?"
+  ]
+ },
+ {
+  "version": "v0.592",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.592-king-headless-stand.gif",
+  "title": "DRAFT: the Skeleton King, headless, standing",
+  "note": "All eight ways."
+ },
+ {
+  "version": "v0.592",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.592-bride-walk.gif",
+  "title": "DRAFT: the Weeping Bride, gliding",
+  "note": "She glides, her train dragging behind. Facing you is today's picture, unchanged.",
+  "ask": [
+   "From behind she is a plain veil. Leave it, or add something like a ribbon or dead roses?"
+  ]
+ },
+ {
+  "version": "v0.592",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.592-bride-attack.gif",
+  "title": "DRAFT: the Weeping Bride, clawing",
+  "note": "Both hands, right hand leading. Left side is her own drawing, not a mirror."
+ },
+ {
+  "version": "v0.592",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.592-bride-stand.gif",
+  "title": "DRAFT: the Weeping Bride, standing",
+  "note": "Her tear and tatters in every view."
+ },
+ {
   "version": "v0.589",
   "date": "2026-12-15",
   "tag": "Character: 8 directions, robes",
