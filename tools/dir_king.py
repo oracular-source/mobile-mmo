@@ -130,7 +130,7 @@ HEAD = {'s': H_S, 'se': H_SE, 'sw': mir(H_SE), 'e': H_E, 'w': mir(H_E), 'ne': H_
 # all 13 x 10 with the jaw's middle on col 6 of the last row, which is the spot that sits on his palm.
 _JAW = {'s': ".kwWWWhWWWbk.", 'se': ".kbWWWhWWWwk.", 'e': H_E[9], 'ne': ".kbbwwWwwbbk.", 'n': ".kbbwwWwwbbk."}
 SKULL = {f: HEAD[f][:9] + [_JAW[f]] for f in _JAW}; SKULL.update({a: mir(SKULL[b]) for a, b in (('sw', 'se'), ('w', 'e'), ('nw', 'ne'))})
-BACK = {'n': 's', 'ne': 'sw', 'nw': 'se'}                                    # the review clips: you're behind him, so the skull looks back at you
+BACK = {}   # owner, Dec 15 16:36: walking and standing, the held skull looks where his body faces; only when he attacks does it look at the player
 NECK = [".k.", "kVk", "kWk", "bWb"]                                         # headless: the open neck, violet inside (rows 7-10)
 
 # ---- S: the approved body itself (mirrored at the end), sword taken off, legs taken off so he can walk ----

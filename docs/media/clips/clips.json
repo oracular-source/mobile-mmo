@@ -18,7 +18,7 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.597-king-headless-walk.gif",
   "title": "ROUND 2: the Skeleton King, headless, walking",
-  "note": "The same fixes with his head off. New, your pick: the head he holds up always watches the player, whichever way he walks. Here he walks away from you (top row) and the head looks back."
+  "note": "The same fixes with his head off. The head he holds up looks the way he walks."
  },
  {
   "version": "v0.597",
@@ -45,7 +45,7 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.597-king-headless-attack.gif",
   "title": "ROUND 2: the Skeleton King, headless swing",
-  "note": "Same swing; the head watches who he is hitting. He turns to face you to rip his head off and to die (your OK)."
+  "note": "Same swing. Your pick: when he attacks, the head looks right at the player. He turns to face you to rip his head off and to die (your OK)."
  },
  {
   "version": "v0.597",
@@ -54,7 +54,7 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.597-king-headless-stand.gif",
   "title": "ROUND 2: the Skeleton King, headless, standing",
-  "note": "All eight ways, the head watching you when his back is turned."
+  "note": "All eight ways."
  },
  {
   "version": "v0.597",
