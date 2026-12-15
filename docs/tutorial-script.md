@@ -8,7 +8,7 @@ Desk draft, Dec 14, updated Dec 15 after the owner's test of the opening; lines 
 - **The wizard:** Well, well, well. Looks like we have another one.
 - **The wizard:** Where are you from?  _(A short beat: you say nothing. The wizard does all the talking (owner: we just show up).)_
 - **The wizard:** Doesn't matter. Nobody ever does.
-- **The wizard:** That's the ninth wandering soul this week. Must be the rift.  _(NEW, Desk Dec 15, waiting on the owner. "The rift" is a story hook, never explained here.)_
+- **The wizard:** I've lost count how many wandering souls this week. Must be the rift.  _(Owner, Dec 15. "The rift" is a story hook, never explained here.)_
 
 ## 1b. Second character on: the skip question
 *When:* Only from your second character on. Right after "Must be fate", two buttons in the panel.
@@ -23,7 +23,7 @@ Desk draft, Dec 14, updated Dec 15 after the owner's test of the opening; lines 
 
 - **The wizard:** Here. A Seeing Stone. I can talk to you through it, wherever you wander.  _(The stone appears in the top bar with its banner.)_
 - **The wizard:** Don't lick it.
-- **The wizard:** Come on. I'll show you round town, then I've got a job for you. It involves rats.  _(NEW, Desk Dec 15, waiting on the owner. Tour first, quest at the end (owner). He turns and walks into town at his normal pace. You follow.)_
+- **The wizard:** Come on. I'll show you round town, then I've got a job for you. It involves rats.  _(Owner OK, Dec 15. Tour first, quest at the end. He turns and walks into town at his normal pace. You follow.)_
 
 ## 3. The walk into town
 *When:* While he walks. These show on their own, one every few seconds; you don't tap them. The game never stops.
@@ -35,7 +35,8 @@ Desk draft, Dec 14, updated Dec 15 after the owner's test of the opening; lines 
 ## 4. The gem cutter: put the ring on, then enchant it twice
 *When:* He walks you to the gem cutter. Lines marked DO wait until you've done it, and the thing to tap glows until you do (owner, Dec 15: show them how).
 
-- **The wizard:** This is the gem cutter. Best eye in town. The other one's glass.  _(NEW, Desk Dec 15, waiting on the owner (he wanted the "only eye in town" line gone).)_
+- **The wizard:** This is the gem cutter. Can spot a flaw from across the square. Yours, too.  _(Owner picked C, Dec 15.)_
+- **Gem cutter:** *The gem cutter eyes you up and down.*  _(Owner, Dec 15. An action, not speech: in the panel with the gem cutter's picture, in italics without the stars, no voice blip. A small beat before the next line.)_
 - **Gem cutter:** Bring me an orb, I'll make your gear stronger. That's enchanting. That's the job.  _(NEW: says what this person is for.)_
 - **The wizard:** Here. A ring. Nothing fancy. Let's get it on you.  _(NEW. The class ring (+1 to a stat that fits your class) goes in your bags.)_
 - **The wizard:** Tap your picture, top left. That opens your bags.  _(NEW. DO: your portrait glows until the bags open.)_
@@ -44,13 +45,13 @@ Desk draft, Dec 14, updated Dec 15 after the owner's test of the opening; lines 
 - **Gem cutter:** Tap the ring you're wearing, then Enchant.  _(NEW. DO: the worn ring glows, then the Enchant button. Right after Equip its card is already open, so skip straight to glowing Enchant. (The old line said to tap the orb, which is not how it works.))_
 - **Gem cutter:** Plus one. Feel that? No? Do it again.  _(DO: after enchant 1, the button glows again.)_
 - **Gem cutter:** Plus two. Now you're dangerous. To rats.  _(After enchant 2. The bags close.)_
-- **Gem cutter:** Those two were on the wizard. After this it's an orb and some coin each time.  _(NEW. The two tutorial enchants must cost no copper: a new character has 0 and they cost 20 and 40.)_
+- **Gem cutter:** Those two were on the wizard. After this it's an orb and some coin each time.  _(Owner OK, Dec 15. The two tutorial enchants must cost no copper: a new character has 0 and they cost 20 and 40.)_
 
 ## 5. The smith
 *When:* Next stop on the tour. He walks there and stops beside them; you follow.
 
 - **The wizard:** This is the smith. Don't touch anything that's glowing.
-- **Smith:** Nothing for you yet. Come back when you've found something blue. Or pink, if you're lucky.  _(Teaches the rarity tiers. Needs the smith to do something with blue/pink gear (idea on the backlog: he buys or breaks down blues and pinks for more); until then he says "come back when your gear's worth looking at".)_
+- **Smith:** Nothing for me to do for you yet. Come back later.  _(Owner, Dec 15: still a stop on the tour, though the smith has no job in the game yet. Swap in the blue and pink line once he does (backlog: the smith takes your blues and pinks).)_
 
 ## 6. The bank
 *When:* Next stop. He walks there and stops beside them; you follow.
