@@ -381,12 +381,16 @@ function p8Face(e,moving){
 function p8Gear(e){if(!P8_ON||(!e&&(dev.skin||dev.old))||typeof PLAYER_DIRS==='undefined')return null;
   const cls=e?e.cls:CLS,D=PLAYER_DIRS[cls];if(!D)return null;
   const eq=e?{chest:e.ch,head:e.hd,legs:e.lg}:inv.equip,w=e?e.w:eq.weapon,it=w&&ITEMS[w],wid=it&&WEAPON_LOOKS[it.wt]&&it.look&&CLASS_WEAPON[cls]?w:'',
-    oid=e?e.oh:eq.offhand,ol=offLook(cls,oid),A=D.arm;
-  return{cls:cls,D:D,A:A,wid:wid,oid:oid,ol:ol,lk:gearLk(eq)}}
+    oid=e?e.oh:eq.offhand,ol=offLook(cls,oid),A=D.arm,o=e||player;
+  // A Bard with a lute plays it while calm (his D.L views, rapier put away) and slings it on his back to fight (offKey).
+  if(D.L&&offKey(cls,oid,time-(o.fightT==null?-99:o.fightT)<4&&!(!e&&player.strumT>time))==='L')return{cls:cls,set:'L',D:D.L,A:D.L.arm||null,wid:'',oid:'',ol:'',lk:gearLk(eq)};
+  return{cls:cls,set:'',D:D,A:A,wid:wid,oid:oid,ol:ol,lk:gearLk(eq)}}
+// The off-hand looks of a class: js/data/offhands.js, or its own (arm.off, the Bard's lute on his back).
+function p8Off(cls,A){return OFFHAND_LOOKS[cls]||(A&&A.off)||null}
 function p8Img(view,e){
   const G=p8Gear(e);if(!G||!G.D[view])return null;const{cls,D,A,wid,oid,ol,lk}=G;
-  if((wid||oid)&&!A)return null; // a class without its armed views yet: today's picture
-  const k='p8|'+cls+'|'+view+'|'+lk.chest+lk.head+lk.legs+'|'+wid+'|'+ol;
+  if((wid||oid)&&(!A||(ol&&!p8Off(cls,A))))return null; // a class without its armed views yet: today's picture
+  const k='p8|'+cls+G.set+'|'+view+'|'+lk.chest+lk.head+lk.legs+'|'+wid+'|'+ol;
   if(!IMG[k]){const V=(wid?A.V:D)[view],pal=Object.assign({},RAG15_COMMON,PLAYER15[cls].c,dressPal(cls,lk)),mid=V.s[0].length>>1,
     // a shield with no sword keeps the empty-handed body (the armed one holds its fist out for the grip)
     d=r=>{const q=dress(r,cls,lk);return wid||ol?p8Arm(q,pal,view,A,cls,wid,ol):mkH(q,pal,mid)},im=d(V.s);
@@ -398,17 +402,23 @@ function p8Img(view,e){
 // over the sword's grip, the shield covers the hand. The canvas grows evenly left and right, and at the top; feet stay put.
 // A weapon turned to an angle as points round the grip ([x, y, letter]; the grip pixel itself is left out: the fist closes
 // over it). Blades lean pixel by pixel; a head on a shaft (mace, scepter, spear) keeps its own picture and moves with the line.
-const P8_BLADE={sword:1,rapier:1,dagger:1};
+const P8_BLADE={sword:1,rapier:1,dagger:1,bow:1};
 function p8Turn(wt,L,deg){const R=tiltRows(L[0],L[1],deg,!!P8_BLADE[wt]),gx=R.rows[R.gr].search(/[oOIi]/),o=[];
   R.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){if(r[x]==='.')continue;let u=x-gx,v=y-R.gr;for(let n=((R.k%4)+4)%4;n>0;n--)[u,v]=[-v,u];
     if(u||v)o.push([u,v,r[x]])}});return o}
 // The colour a shield shows where its drawing marks the hand (H): its wood, or whatever is painted right beside the mark.
-function p8Hand(L){const r=L.g.find(r=>r.indexOf('H')>=0);return L.p.q||L.p[r[r.indexOf('H')-1]]||L.p.p}
+// Something held in the off hand (a second dagger, a scroll, an orb), turned to an angle round the fist: its drawing in
+// js/data/offhands.js marks the grip with H. deg 0 = as drawn there.
+function p8Held(L,deg){const g=(Array.isArray(L.g[0])?L.g[0]:L.g),y=g.findIndex(r=>r.indexOf('H')>=0);
+  return p8Turn('sword',[g.map(r=>r.replace(/[oOIi]/g,c=>({o:'\u0001',O:'\u0002',I:'\u0003',i:'\u0004'})[c]).replace('H','o')),y],deg||0).map(t=>[t[0],t[1],({'\u0001':'o','\u0002':'O','\u0003':'I','\u0004':'i'})[t[2]]||t[2]])}
+function p8Hand(L){const r=L.g.find(r=>r.indexOf('H')>=0);return L.p.q||L.p[r[r.indexOf('H')-1]]||L.p.p||L.p.t}
 function p8Arm(rows,pal,view,A,cls,wid,ol){
   const P=new Map(),key=(x,y)=>(x+64)*256+y+64,INK='#0b0a0f',items=[];
   rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.'&&pal[r[x]])P.set(key(x,y),pal[r[x]])});
   if(wid){const t=ITEMS[wid],T=WEAPON_LOOKS[t.wt],L=T[t.look]||T[Math.min(4,t.look)],g=A.w[view];items.push({pts:p8Turn(t.wt,L,g[3]||0),p:weaponPal(cls,wid),x:g[0],y:g[1],f:g[2],fist:1})}
-  if(ol){const O=OFFHAND_LOOKS[cls],pink=ol[0]==='p',n=pink?1:+ol,L=O.looks[n]||O.looks[1],s=A.o[view],g=s[0]==='face'?L.g:A.sh[s[0]][n],hy=g.findIndex(r=>r.indexOf('H')>=0);
+  if(ol&&A.o[view][0]==='held'){const O=p8Off(cls,A),pink=ol[0]==='p',L=O.looks[pink?1:+ol]||O.looks[1],s=A.o[view];
+    items.push({pts:p8Held(L,s[5]),p:pink?pinkPal(L.p,OFFHAND_PINK[ol.slice(1)]||OFFHAND_PINK.mal):L.p,x:s[1],y:s[2]+s[4],f:s[3],fist:1})}
+  else if(ol){const O=p8Off(cls,A),pink=ol[0]==='p',n=pink?1:+ol,L=O.looks[n]||O.looks[1],s=A.o[view],g=s[0]==='face'?L.g:A.sh[s[0]][n],hy=g.findIndex(r=>r.indexOf('H')>=0);
     const hx=g[hy].indexOf('H'),p=pink?pinkPal(L.p,OFFHAND_PINK[ol.slice(1)]||OFFHAND_PINK.mal):L.p,q=[];
     g.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')q.push([x-hx,y-hy,r[x]])});
     items.push({pts:q,p:Object.assign({},p,{H:p8Hand({g:L.g,p:p})}),x:s[1],y:s[2]+s[4],f:s[3]})}
@@ -429,49 +439,65 @@ function p8Arm(rows,pal,view,A,cls,wid,ol){
 function p8Dir(dx,dy){return P8_KEYS[((Math.round(Math.atan2(dy,dx)/(Math.PI/4))%8)+8)%8]}
 // The swing's picture for this moment ({im, ax, head, blade, beat...}, like a pose frame), or null when he isn't swinging.
 // e: another player, or nothing for you.
-function p8Pose(e,moving){const o=e||player,q=o.pose;if(!q||q.k!=='main'||o.cast||o.sit)return null;
-  const G=p8Gear(e),W=G&&G.wid&&G.A&&G.A.sw;if(!W)return null;let t=time-q.t0,i=0;if(t<0)return null;
+function p8Pose(e,moving){const o=e||player,q=o.pose;if(!q||o.cast||o.sit)return null;
+  const G=p8Gear(e),A=G&&G.A,W=A&&(q.k==='main'&&G.wid?A.sw:A.mv&&A.mv[q.k]);if(!W)return null;let t=time-q.t0,i=0;if(t<0)return null;
   while(i<W.T.length&&t>=W.T[i])t-=W.T[i++];if(i>=W.T.length)return null;
   if(!q.v){const at=e?q.at:player.target&&!player.target.dead&&[player.target.x,player.target.y]; // picked once, at the wind-up
     q.v=at&&(at[0]!==o.x||at[1]!==o.y)?p8Dir(at[0]-o.x,at[1]-o.y):o.p8v||(o.dir<0?'sw':'se');o.p8v=q.v}
   const f=Math.floor((o.walk||0)*6)%4,leg=moving?(f===1?1:f===3?2:0):W.v[q.v].b[i].l,lk=G.lk,
-    k='p8s|'+G.cls+'|'+q.v+i+leg+'|'+lk.chest+lk.head+lk.legs+'|'+G.wid+'|'+G.ol,P=IMG[k]||(IMG[k]=p8Swing(G,q.v,i,leg));
+    k='p8s|'+G.cls+G.set+'|'+q.k+'|'+q.v+i+leg+'|'+lk.chest+lk.head+lk.legs+'|'+G.wid+'|'+G.ol,P=IMG[k]||(IMG[k]=p8Swing(G,W,q.v,i,leg));
   return{p8:1,im:P.im,ax:P.ax,blade:P.blade,beat:i,tip:o.dir<0?P.headL:P.head,head:o.dir<0?P.headL:P.head}}
 // One layer onto the picture: an outline on empty pixels only, then the item (over the body, or only where it's empty).
 function p8Lay(P,pts,front){const had=new Set(P.keys());
   pts.forEach((c,k)=>[k+256,k-256,k+1,k-1].forEach(o=>{if(!had.has(o)&&!pts.has(o))P.set(o,'#0b0a0f')}));
   pts.forEach((c,k)=>{if(front||!had.has(k))P.set(k,c)})}
-function p8Swing(G,view,beat,leg){
-  const{cls,A,wid,ol,lk}=G,SW=A.sw.v[view],b=SW.b[beat],INK='#0b0a0f',key=(x,y)=>(x+64)*256+y+64,[sx,sy]=b.s,P=new Map(),
-    pal=Object.assign({},RAG15_COMMON,PLAYER15[cls].c,dressPal(cls,lk)),rows=dress(SW.top.concat(A.V[view]['sab'[leg]].slice(13)),cls,lk);
+// One beat of a move (W = {T, arm, v}: arm.sw is the weapon's main attack, arm.mv[pose key] any other move, bare punches
+// included). W.v[view] = {top: rows 0-12 without his right arm, top2: without either arm, b: beats}. A beat:
+//   a  right arm, pixels from shoulder to fist     d  weapon angle (none = no weapon drawn)   f  1 in front of him, 2 in
+//   front of his off hand too, 0 behind            h  1 = that arm passes behind him           t  angle the trail runs back to
+//   a2 left arm the same way (uses top2)           d2 angle of what that hand holds, f2 / h2 its layers
+//   s  [x, y] lean of the upper body               l  legs (0 stand, 1 / 2 steps)
+//   tp rows 0-12 drawn just for this beat          lg rows 13-17 drawn just for this beat
+//   x  loose pixels on top [[x, y, '#colour'], ...] (a bowstring, an arrow), no outline; xb 1 = only where it's empty
+function p8Swing(G,W,view,beat,leg){
+  const{cls,D,A,wid,ol,lk}=G,SW=W.v[view],b=SW.b[beat],key=(x,y)=>(x+64)*256+y+64,[sx,sy]=b.s||[0,0],P=new Map(),
+    pal=Object.assign({},RAG15_COMMON,PLAYER15[cls].c,dressPal(cls,lk)),V=(wid?A.V:D)[view],
+    rows=dress((b.tp||(b.a2&&SW.top2)||SW.top).concat(b.lg||V['sab'[leg]].slice(13)),cls,lk),INK='#0b0a0f';
   rows.forEach((r,y)=>{const up=y<13;for(let x=0;x<r.length;x++)if(pal[r[x]])P.set(key(x+(up?sx:0),y+(up?sy:0)),pal[r[x]])});
   if(sy<0)for(let x=0;x<rows[12].length;x++){const c=pal[rows[12][x]];if(c&&!P.has(key(x,12)))P.set(key(x,12),c)} // leaning away: close the gap at his belt
-  // his arm: bare skin, or a sleeve (sw.arm = its letter) in whatever colours his chest piece has
-  const slv=A.sw.arm?dress(['H'+A.sw.arm],cls,lk)[0][1]:'s',arm=new Map(b.a.map((q,i)=>[key(q[0],q[1]),pal[i===b.a.length-1?'S':slv]])),fist=b.a[b.a.length-1],
-    it=ITEMS[wid],T=WEAPON_LOOKS[it.wt],L=T[it.look]||T[Math.min(4,it.look)],wp=weaponPal(cls,wid),sword=new Map();
-  p8Turn(it.wt,L,b.d).forEach(t=>sword.set(key(fist[0]+t[0],fist[1]+t[1]),wp[t[2]]||INK));
-  const trail=new Map(),len=L[1];
-  if(b.t!=null)for(let i=0;i<=40;i++){const u=i/40,a=(b.d+(b.t-b.d)*(0.16+0.84*u))*Math.PI/180,x=fist[0]+Math.round(Math.sin(a)*len),y=fist[1]-Math.round(Math.cos(a)*len);
-    let near=false;for(let p=-1;p<=1;p++)for(let q=-1;q<=1;q++)if(sword.has(key(x+p,y+q)))near=true; // a gap behind the blade, or it reads as a hook
-    if(!near)trail.set(key(x,y),u<0.5?'#a8a4b4':'#6e6a7a')}
-  let sh=null,shF=0;if(ol){const O=OFFHAND_LOOKS[cls],pink=ol[0]==='p',n=pink?1:+ol,K=O.looks[n]||O.looks[1],s=A.o[view],g=s[0]==='face'?K.g:A.sh[s[0]][n],
-    hy=g.findIndex(r=>r.indexOf('H')>=0),hx=g[hy].indexOf('H'),sp=pink?pinkPal(K.p,OFFHAND_PINK[ol.slice(1)]||OFFHAND_PINK.mal):K.p;
-    sh=new Map();shF=s[3];g.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')sh.set(key(s[1]+x-hx+sx,s[2]+s[4]+y-hy+sy),r[x]==='H'?p8Hand({g:K.g,p:sp}):sp[r[x]]||INK)})}
+  // an arm: bare skin, or a sleeve (W.arm = its letter) in whatever colours his chest piece has; the last pixel is the fist
+  const slv=W.arm?dress(['H'+W.arm],cls,lk)[0][1]:'s',limb=q=>new Map(q.map((t,i)=>[key(t[0],t[1]),pal[i===q.length-1?(W.fist||'S'):slv]])),
+    arm=b.a?limb(b.a):null,arm2=b.a2?limb(b.a2):null,fist=b.a&&b.a[b.a.length-1],sword=new Map(),trail=new Map();let len=0;
+  if(wid&&fist&&b.d!=null){const it=ITEMS[wid],T=WEAPON_LOOKS[it.wt],L=T[it.look]||T[Math.min(4,it.look)],wp=weaponPal(cls,wid);len=L[1];
+    p8Turn(it.wt,L,b.d).forEach(t=>sword.set(key(fist[0]+t[0],fist[1]+t[1]),wp[t[2]]||INK));
+    if(b.t!=null)for(let i=0;i<=40;i++){const u=i/40,a=(b.d+(b.t-b.d)*(0.16+0.84*u))*Math.PI/180,x=fist[0]+Math.round(Math.sin(a)*len),y=fist[1]-Math.round(Math.cos(a)*len);
+      let near=false;for(let p=-1;p<=1;p++)for(let q=-1;q<=1;q++)if(sword.has(key(x+p,y+q)))near=true; // a gap behind the blade, or it reads as a hook
+      if(!near)trail.set(key(x,y),u<0.5?'#a8a4b4':'#6e6a7a')}}
+  let sh=null,shF=0,two=null;if(ol){const O=p8Off(cls,A),pink=ol[0]==='p',n=pink?1:+ol,K=O.looks[n]||O.looks[1],s=A.o[view],
+    sp=pink?pinkPal(K.p,OFFHAND_PINK[ol.slice(1)]||OFFHAND_PINK.mal):K.p;sh=new Map();shF=s[3];
+    if(s[0]==='held'){const f2=b.a2&&b.a2[b.a2.length-1],m=f2||[s[1]+sx,s[2]+s[4]+sy]; // held: it goes where that hand goes
+      p8Held(K,f2?b.d2||0:s[5]).forEach(t=>sh.set(key(m[0]+t[0],m[1]+t[1]),sp[t[2]]||INK));if(f2){two=sh;sh=null}}
+    else{const g=s[0]==='face'?K.g:A.sh[s[0]][n],hy=g.findIndex(r=>r.indexOf('H')>=0),hx=g[hy].indexOf('H');
+      g.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')sh.set(key(s[1]+x-hx+sx,s[2]+s[4]+y-hy+sy),r[x]==='H'?p8Hand({g:K.g,p:sp}):sp[r[x]]||INK)})}}
   if(sh&&!shF)p8Lay(P,sh,false);
   if(sh&&shF&&b.f===2){p8Lay(P,sh,true);sh=null} // the sword passes in front of his shield
-  if(b.f){p8Lay(P,sword,true);p8Lay(P,arm,true)}else{p8Lay(P,arm,!b.h);p8Lay(P,sword,false)}
+  if(arm2){if(b.f2){if(two)p8Lay(P,two,true);p8Lay(P,arm2,true)}else{p8Lay(P,arm2,!b.h2);if(two)p8Lay(P,two,false)}}
+  if(arm){if(b.f){p8Lay(P,sword,true);p8Lay(P,arm,true)}else{p8Lay(P,arm,!b.h);p8Lay(P,sword,false)}}
   if(sh&&shF)p8Lay(P,sh,true);
   trail.forEach((c,k)=>{if(b.f||!P.has(k))P.set(k,c)});
-  // The sword alone (with its outline and trail): drawn again over an enemy standing in front of him, so the hit shows.
-  const B=new Map();p8Lay(B,sword,true);trail.forEach((c,k)=>{if(!B.has(k))B.set(k,c)});
+  if(b.x)b.x.forEach(t=>{const k=key(t[0],t[1]);if(!b.xb||!P.has(k))P.set(k,t[2])});
+  // What lands on the enemy, alone (with its outline and trail): drawn again over an enemy standing in front of him, so the
+  // hit shows. The weapon and what the other hand strikes with; bare-handed, the arms.
+  const B=new Map();if(sword.size)p8Lay(B,sword,true);if(two&&b.f2)p8Lay(B,two,true);if(!sword.size&&!two){if(arm&&b.f)p8Lay(B,arm,true);if(arm2&&b.f2)p8Lay(B,arm2,true)}
+  trail.forEach((c,k)=>{if(!B.has(k))B.set(k,c)});
   const pad=14,pic=M=>{const o=[],cp={},ch={};let n=0;for(let y=-14;y<=26;y++){let r='';for(let x=-pad;x<15+pad;x++){const c=M.get(key(x,y));
       if(!c){r+='.';continue}if(!ch[c]){ch[c]=String.fromCharCode(0x100+n++);cp[ch[c]]=c}r+=ch[c]}o.push(r)}
     const im=mk(o,cp);im.f=im.c;im.by=9;return im}; // rows 18-26 hang below his feet; never mirrored: every direction has its own drawing
-  const a=b.d*Math.PI/180,hx=fist[0]+pad+Math.round(Math.sin(a)*len),hy=fist[1]+14-Math.round(Math.cos(a)*len),im=pic(P);
+  const a=(b.d||0)*Math.PI/180,F=fist||[7,9],hx=F[0]+pad+Math.round(Math.sin(a)*len),hy=F[1]+14-Math.round(Math.cos(a)*len),im=pic(P);
   return{im:im,ax:im.w>>1,blade:pic(B),head:[hx,hy],headL:[im.w-1-hx,hy]}}
 // The blades that cross an enemy right now: {p8bl, x, y} joins the depth sort just in front of that enemy.
 const p8Over=[];
-function p8Blades(ents){let n=0;const one=(o,e)=>{const q=o.pose;if(!q||q.k!=='main')return;const s=p8Pose(e,false);if(!s||!s.beat)return;
+function p8Blades(ents){let n=0;const one=(o,e)=>{const q=o.pose;if(!q)return;const s=p8Pose(e,false);if(!s||!s.beat)return;
     let m=e?null:player.target;if(e&&q.at)mobs.forEach(k=>{if(!k.dead&&!m&&Math.abs(k.x-q.at[0])<14&&Math.abs(k.y-q.at[1])<14)m=k});
     if(!m||m.y<=o.y||m.y-o.y>40||Math.abs(m.x-o.x)>40)return;
     const b=p8Over[n]||(p8Over[n]={});n++;b.p8bl=s;b.src=o;b.x=o.x;b.y=m.y+0.1;ents.push(b)};
