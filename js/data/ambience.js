@@ -522,8 +522,10 @@ const AMBIENCE={
   crossroads:{bed:'wind_open',loops:[{bed:'bed_creek',at:'tile:~',range:7},{bed:'bed_fire',at:'obj:campfire',range:5}],spots:[
     {s:'amb_chirp',at:'tile:T',range:10,every:[6,14],pitch:[0.9,1.15],vol:[0.6,1],burst:[1,3],burstGap:[0.25,0.6]},
     {s:'amb_tw_crackle',at:'obj:campfire',range:8,every:[0.35,1],vol:[0.35,0.9],pitch:[0.9,1.15]},
-    // Owner (Dec 14 17:02): the brook read as bubbling, so it's off; running water gets its own sound pass later (S15 in the
-    // board's Sound list). Bubbles belong to the Marsh pond now, as marsh gas you can see pop (critter 'bubbles').
+    // Owner (Dec 14 17:02): the old brook read as bubbling, so it went. S16 (Dec 14 18:51): the creek rolls again with
+    // take D (brook_d: low water rings only, whisper reach, so you hear it only right at the bank); the two still ponds
+    // (the Marsh, the north-east pond) are left out. Bubbles belong to the Marsh pond, as marsh gas you can see pop.
+    {s:'brook_d',at:'tile:~',skip:[[3,3,12,7],[36,13,44,17]],range:3,every:[0.35,0.8],vol:[0.6,1],pitch:[0.85,1.15]},
     MOTHS]}, // woodpecker cut (owner, Dec 14)
   // Wolfwood: owls, twigs, a woodpecker and a raven in the trees you can see; the campfire crackles; the wolf howl is
   // the one sound from off screen.
@@ -748,7 +750,7 @@ const AMB_REACH={
 const AMB_TIER={
   bed_orbhum:'whisper',orb_twinkle:'whisper',crit_buzz:'whisper',coin_flip:'whisper',coin_catch:'whisper',crit_cricket:'whisper',fish_swirl:'whisper',
   amb_rt_drip:'close',amb_d1_drip:'close',amb_gy_lap:'close',amb_d1_lap:'close',amb_rt_trickle:'close',amb_rt_clod:'close',crit_frog:'close',crit_plop:'close',crit_bubble:'close',
-  crit_rustle:'close',amb_brook:'close',brook_d:'whisper',brook_e:'whisper',splash_in:'close',amb_ch_plop:'close',
+  crit_rustle:'close',amb_brook:'close',brook_d:'whisper',splash_in:'close',amb_ch_plop:'close',
   amb_d2_ember:'near',amb_d2_tick:'near',amb_chirp:'near',amb_ch_finch:'near',crit_hoof:'near',crit_clop:'near',
   crit_caw:'near',amb_ww_twig:'near',tree_rustle:'near',amb_rt_scurry:'near',amb_cy_bones:'near',crit_bat:'near',amb_d2_whisper:'near',king_pop:'near',
   king_seat:'near',dog_huff:'near',amb_d2_hiss:'near',
@@ -832,17 +834,17 @@ AMB_FOLK.bank=AMB_FOLK.bank.filter(e=>e.s!=='coin_catch');
 // liquid sounds; Farnell's "Designing Sound" running water): rolling water is a crowd of tiny bubbles, each a short sine
 // "ring" gliding up a little, so many and so close they blur into a gurgle. A few separate ones read as bubbling (the
 // old brook); dozens a second, short and soft, read as water rolling. So: no noise, only a dense swarm of tiny rings.
-// Whisper reach (owner: "should definitely be like a whisper"). Showcase takes until picked; the pick becomes amb_brook.
+// Whisper reach (owner: "should definitely be like a whisper").
 Object.assign(AMB_SOUNDS,{
   // D: light rolling water: ~45 tiny rings a second, 380-1100 Hz, very short
-  brook_d:{vol:0.028,rev:0.1,layers:[
+  // D (owner's pick, Dec 14 18:51: "definitely the move"), the high pinging rings cut (owner: "just do the lower"): only
+  // the low bubbly rings stay (380-650 Hz). The creek's sound in the game (AMBIENCE.crossroads).
+  brook_d:{vol:0.046,rev:0.1,layers:[
     {wave:'sine',f0:615,f1:779,drop:0.027,dur:0.027,att:0.004,vol:0.43,at:0.616},
-    {wave:'sine',f0:709,f1:927,drop:0.02,dur:0.02,att:0.004,vol:0.53,at:0.203},
     {wave:'sine',f0:420,f1:568,drop:0.013,dur:0.013,att:0.004,vol:0.49,at:0.334},
     {wave:'sine',f0:397,f1:521,drop:0.027,dur:0.027,att:0.004,vol:0.47,at:1.08},
     {wave:'sine',f0:449,f1:523,drop:0.02,dur:0.02,att:0.004,vol:0.32,at:0.017},
     {wave:'sine',f0:491,f1:619,drop:0.019,dur:0.019,att:0.004,vol:0.54,at:0.033},
-    {wave:'sine',f0:660,f1:868,drop:0.02,dur:0.02,att:0.004,vol:0.41,at:0.704},
     {wave:'sine',f0:511,f1:695,drop:0.028,dur:0.028,att:0.004,vol:0.5,at:1.097},
     {wave:'sine',f0:531,f1:620,drop:0.017,dur:0.017,att:0.004,vol:0.52,at:0.253},
     {wave:'sine',f0:582,f1:809,drop:0.018,dur:0.018,att:0.004,vol:0.55,at:0.931},
@@ -850,102 +852,20 @@ Object.assign(AMB_SOUNDS,{
     {wave:'sine',f0:580,f1:780,drop:0.022,dur:0.022,att:0.004,vol:0.34,at:0.08},
     {wave:'sine',f0:417,f1:559,drop:0.027,dur:0.027,att:0.004,vol:0.29,at:0.366},
     {wave:'sine',f0:494,f1:667,drop:0.013,dur:0.013,att:0.004,vol:0.31,at:0.111},
-    {wave:'sine',f0:689,f1:918,drop:0.015,dur:0.015,att:0.004,vol:0.3,at:0.492},
-    {wave:'sine',f0:753,f1:906,drop:0.019,dur:0.019,att:0.004,vol:0.34,at:0.128},
-    {wave:'sine',f0:1067,f1:1463,drop:0.017,dur:0.017,att:0.004,vol:0.32,at:0.884},
     {wave:'sine',f0:578,f1:679,drop:0.022,dur:0.022,att:0.004,vol:0.6,at:0.94},
     {wave:'sine',f0:477,f1:588,drop:0.024,dur:0.024,att:0.004,vol:0.35,at:0.284},
     {wave:'sine',f0:411,f1:498,drop:0.021,dur:0.021,att:0.004,vol:0.46,at:0.099},
     {wave:'sine',f0:564,f1:717,drop:0.027,dur:0.027,att:0.004,vol:0.45,at:0.499},
-    {wave:'sine',f0:955,f1:1315,drop:0.014,dur:0.014,att:0.004,vol:0.54,at:0.201},
     {wave:'sine',f0:495,f1:686,drop:0.024,dur:0.024,att:0.004,vol:0.32,at:0.209},
-    {wave:'sine',f0:1043,f1:1309,drop:0.022,dur:0.022,att:0.004,vol:0.29,at:0.97},
     {wave:'sine',f0:396,f1:525,drop:0.016,dur:0.016,att:0.004,vol:0.34,at:1.059},
-    {wave:'sine',f0:912,f1:1089,drop:0.017,dur:0.017,att:0.004,vol:0.5,at:0.656},
     {wave:'sine',f0:409,f1:558,drop:0.021,dur:0.021,att:0.004,vol:0.47,at:0.251},
     {wave:'sine',f0:512,f1:591,drop:0.015,dur:0.015,att:0.004,vol:0.34,at:1.009},
     {wave:'sine',f0:610,f1:758,drop:0.015,dur:0.015,att:0.004,vol:0.45,at:0.067},
     {wave:'sine',f0:437,f1:610,drop:0.026,dur:0.026,att:0.004,vol:0.48,at:0.398},
-    {wave:'sine',f0:792,f1:918,drop:0.014,dur:0.014,att:0.004,vol:0.26,at:0.643},
-    {wave:'sine',f0:1000,f1:1155,drop:0.027,dur:0.027,att:0.004,vol:0.47,at:0.771},
     {wave:'sine',f0:634,f1:887,drop:0.017,dur:0.017,att:0.004,vol:0.28,at:0.804},
-    {wave:'sine',f0:679,f1:906,drop:0.026,dur:0.026,att:0.004,vol:0.5,at:0.811},
-    {wave:'sine',f0:883,f1:1167,drop:0.018,dur:0.018,att:0.004,vol:0.57,at:1.007},
-    {wave:'sine',f0:959,f1:1310,drop:0.025,dur:0.025,att:0.004,vol:0.45,at:0.459},
-    {wave:'sine',f0:738,f1:961,drop:0.021,dur:0.021,att:0.004,vol:0.28,at:0.421},
-    {wave:'sine',f0:750,f1:999,drop:0.026,dur:0.026,att:0.004,vol:0.39,at:1.093},
-    {wave:'sine',f0:830,f1:1128,drop:0.019,dur:0.019,att:0.004,vol:0.28,at:0.639},
-    {wave:'sine',f0:844,f1:1072,drop:0.022,dur:0.022,att:0.004,vol:0.33,at:0.033},
-    {wave:'sine',f0:798,f1:1101,drop:0.022,dur:0.022,att:0.004,vol:0.34,at:0.547},
     {wave:'sine',f0:385,f1:462,drop:0.023,dur:0.023,att:0.004,vol:0.31,at:0.331},
-    {wave:'sine',f0:995,f1:1366,drop:0.019,dur:0.019,att:0.004,vol:0.36,at:0.726},
-    {wave:'sine',f0:771,f1:1042,drop:0.019,dur:0.019,att:0.004,vol:0.57,at:0.218},
-    {wave:'sine',f0:969,f1:1191,drop:0.021,dur:0.021,att:0.004,vol:0.3,at:0.423},
     {wave:'sine',f0:644,f1:855,drop:0.026,dur:0.026,att:0.004,vol:0.58,at:0.921},
     {wave:'sine',f0:510,f1:622,drop:0.019,dur:0.019,att:0.004,vol:0.32,at:0.186},
-    {wave:'sine',f0:590,f1:725,drop:0.02,dur:0.02,att:0.004,vol:0.54,at:0.688}]},
-  // E: deeper rolling water: denser, lower (230-720 Hz), a touch longer, a faint low roll under it (no hiss)
-  brook_e:{vol:0.024,rev:0.12,layers:[
-    {wave:'noise',lp:320,att:0.3,dur:1.1,vol:0.12},
-    {wave:'sine',f0:661,f1:774,drop:0.038,dur:0.038,att:0.004,vol:0.46,at:1.043},
-    {wave:'sine',f0:373,f1:447,drop:0.021,dur:0.021,att:0.004,vol:0.41,at:0.583},
-    {wave:'sine',f0:296,f1:347,drop:0.019,dur:0.019,att:0.004,vol:0.5,at:0.501},
-    {wave:'sine',f0:372,f1:461,drop:0.034,dur:0.034,att:0.004,vol:0.27,at:0.564},
-    {wave:'sine',f0:562,f1:734,drop:0.032,dur:0.032,att:0.004,vol:0.59,at:0.648},
-    {wave:'sine',f0:348,f1:450,drop:0.026,dur:0.026,att:0.004,vol:0.48,at:0.836},
-    {wave:'sine',f0:329,f1:437,drop:0.028,dur:0.028,att:0.004,vol:0.46,at:0.094},
-    {wave:'sine',f0:383,f1:458,drop:0.022,dur:0.022,att:0.004,vol:0.36,at:0.707},
-    {wave:'sine',f0:584,f1:686,drop:0.021,dur:0.021,att:0.004,vol:0.26,at:0.215},
-    {wave:'sine',f0:315,f1:388,drop:0.036,dur:0.036,att:0.004,vol:0.38,at:0.63},
-    {wave:'sine',f0:320,f1:412,drop:0.035,dur:0.035,att:0.004,vol:0.34,at:0.335},
-    {wave:'sine',f0:260,f1:353,drop:0.034,dur:0.034,att:0.004,vol:0.33,at:0.862},
-    {wave:'sine',f0:429,f1:595,drop:0.031,dur:0.031,att:0.004,vol:0.31,at:1.011},
-    {wave:'sine',f0:700,f1:809,drop:0.027,dur:0.027,att:0.004,vol:0.53,at:0.062},
-    {wave:'sine',f0:504,f1:699,drop:0.036,dur:0.036,att:0.004,vol:0.44,at:1.071},
-    {wave:'sine',f0:710,f1:989,drop:0.026,dur:0.026,att:0.004,vol:0.38,at:0.824},
-    {wave:'sine',f0:287,f1:344,drop:0.028,dur:0.028,att:0.004,vol:0.58,at:0.083},
-    {wave:'sine',f0:680,f1:872,drop:0.02,dur:0.02,att:0.004,vol:0.31,at:0.238},
-    {wave:'sine',f0:428,f1:537,drop:0.024,dur:0.024,att:0.004,vol:0.57,at:0.894},
-    {wave:'sine',f0:382,f1:517,drop:0.038,dur:0.038,att:0.004,vol:0.56,at:0.377},
-    {wave:'sine',f0:504,f1:684,drop:0.033,dur:0.033,att:0.004,vol:0.47,at:0.454},
-    {wave:'sine',f0:302,f1:406,drop:0.027,dur:0.027,att:0.004,vol:0.44,at:0.325},
-    {wave:'sine',f0:431,f1:564,drop:0.02,dur:0.02,att:0.004,vol:0.37,at:0.909},
-    {wave:'sine',f0:435,f1:604,drop:0.023,dur:0.023,att:0.004,vol:0.28,at:0.919},
-    {wave:'sine',f0:437,f1:564,drop:0.023,dur:0.023,att:0.004,vol:0.41,at:0.596},
-    {wave:'sine',f0:384,f1:478,drop:0.018,dur:0.018,att:0.004,vol:0.52,at:0.79},
-    {wave:'sine',f0:270,f1:356,drop:0.022,dur:0.022,att:0.004,vol:0.31,at:0.954},
-    {wave:'sine',f0:384,f1:509,drop:0.02,dur:0.02,att:0.004,vol:0.42,at:0.465},
-    {wave:'sine',f0:505,f1:647,drop:0.03,dur:0.03,att:0.004,vol:0.35,at:0.593},
-    {wave:'sine',f0:641,f1:876,drop:0.037,dur:0.037,att:0.004,vol:0.42,at:0.095},
-    {wave:'sine',f0:558,f1:682,drop:0.031,dur:0.031,att:0.004,vol:0.36,at:0.741},
-    {wave:'sine',f0:343,f1:424,drop:0.039,dur:0.039,att:0.004,vol:0.39,at:0.332},
-    {wave:'sine',f0:371,f1:478,drop:0.029,dur:0.029,att:0.004,vol:0.34,at:0.898},
-    {wave:'sine',f0:316,f1:384,drop:0.023,dur:0.023,att:0.004,vol:0.55,at:0.098},
-    {wave:'sine',f0:408,f1:482,drop:0.028,dur:0.028,att:0.004,vol:0.45,at:0.121},
-    {wave:'sine',f0:381,f1:519,drop:0.024,dur:0.024,att:0.004,vol:0.34,at:0.944},
-    {wave:'sine',f0:706,f1:954,drop:0.019,dur:0.019,att:0.004,vol:0.35,at:0.698},
-    {wave:'sine',f0:348,f1:408,drop:0.036,dur:0.036,att:0.004,vol:0.51,at:0.161},
-    {wave:'sine',f0:361,f1:422,drop:0.024,dur:0.024,att:0.004,vol:0.57,at:0.747},
-    {wave:'sine',f0:486,f1:670,drop:0.039,dur:0.039,att:0.004,vol:0.31,at:0.187},
-    {wave:'sine',f0:235,f1:313,drop:0.021,dur:0.021,att:0.004,vol:0.41,at:0.672},
-    {wave:'sine',f0:517,f1:701,drop:0.035,dur:0.035,att:0.004,vol:0.46,at:0.627},
-    {wave:'sine',f0:452,f1:530,drop:0.021,dur:0.021,att:0.004,vol:0.55,at:0.36},
-    {wave:'sine',f0:291,f1:380,drop:0.025,dur:0.025,att:0.004,vol:0.44,at:0.469},
-    {wave:'sine',f0:613,f1:805,drop:0.026,dur:0.026,att:0.004,vol:0.51,at:0.48},
-    {wave:'sine',f0:661,f1:922,drop:0.038,dur:0.038,att:0.004,vol:0.59,at:0.343},
-    {wave:'sine',f0:267,f1:363,drop:0.035,dur:0.035,att:0.004,vol:0.26,at:0.418},
-    {wave:'sine',f0:361,f1:463,drop:0.035,dur:0.035,att:0.004,vol:0.32,at:0.797},
-    {wave:'sine',f0:366,f1:460,drop:0.025,dur:0.025,att:0.004,vol:0.54,at:0.064},
-    {wave:'sine',f0:451,f1:554,drop:0.023,dur:0.023,att:0.004,vol:0.48,at:0.456},
-    {wave:'sine',f0:382,f1:494,drop:0.036,dur:0.036,att:0.004,vol:0.59,at:0.19},
-    {wave:'sine',f0:424,f1:552,drop:0.027,dur:0.027,att:0.004,vol:0.57,at:0.685},
-    {wave:'sine',f0:705,f1:822,drop:0.027,dur:0.027,att:0.004,vol:0.54,at:0.727},
-    {wave:'sine',f0:360,f1:417,drop:0.019,dur:0.019,att:0.004,vol:0.39,at:0.421},
-    {wave:'sine',f0:700,f1:922,drop:0.034,dur:0.034,att:0.004,vol:0.35,at:0.815},
-    {wave:'sine',f0:279,f1:362,drop:0.019,dur:0.019,att:0.004,vol:0.43,at:0.663},
-    {wave:'sine',f0:427,f1:542,drop:0.019,dur:0.019,att:0.004,vol:0.3,at:0.133},
-    {wave:'sine',f0:478,f1:639,drop:0.032,dur:0.032,att:0.004,vol:0.46,at:0.34},
-    {wave:'sine',f0:422,f1:588,drop:0.026,dur:0.026,att:0.004,vol:0.34,at:0.217},
-    {wave:'sine',f0:318,f1:429,drop:0.03,dur:0.03,att:0.004,vol:0.35,at:0.543}]}
+    {wave:'sine',f0:590,f1:725,drop:0.02,dur:0.02,att:0.004,vol:0.54,at:0.688}]}
 });
-Object.assign(AMB_LABEL,{brook_d:'rolling water (take D)',brook_e:'deeper rolling water (take E)'});
+Object.assign(AMB_LABEL,{brook_d:'creek rolling'});

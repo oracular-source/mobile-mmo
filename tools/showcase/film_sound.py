@@ -39,10 +39,9 @@ SC={
 # Walking up to the Marsh pond (owner, Dec 14 17:35): a couple of quick bubbles as you arrive, then the normal pace.
 'marshwalk':('cross',330,(150,110),'''G.mobs.forEach(o=>o.dead=true);P.x=11.5*T;P.y=18.5*T;W.focus={x:8*T,y:6*T};A.crit.filter(c=>c.kind==='bubbles').forEach(c=>{c.inR=false});
   W.step=i=>{if(i<75){P.y-=2;P.moving=1;P.dir=1}else P.moving=0;W.focus.y=Math.min(6*T+20,P.y-30)};'''),
-# S16 running water (owner, Dec 14 17:02): walking up to the creek and standing on the bank. The trickle spot is added
-# only for filming (the creek is silent in the game until a take is picked); the two still ponds are left out.
+# S16 running water (owner, Dec 14 17:02): walking up to the creek and standing on the bank. Take D is the creek's sound in
+# the game since Dec 14 18:51 (low rings only).
 'creek':('cross',300,(110,72),'''G.mobs.forEach(o=>o.dead=true);let best=null;for(let ty=8;ty<A.h-2&&!best;ty++)for(let tx=14;tx<24;tx++){if(A.rows[ty][tx]==='~'&&A.rows[ty+1][tx]!=='~'&&A.rows[ty+1][tx]!=='T'&&!blocked(tx*T+8,ty*T+T+40)&&!blocked(tx*T+8,ty*T+T+12)){best={x:tx*T+8,y:ty*T};break}}
-  AMBIENCE.crossroads.spots.push({s:'brook_d',at:'tile:~',skip:[[3,3,12,7],[36,13,44,17]],range:5,every:[0.35,0.8],vol:[0.6,1],pitch:[0.85,1.15]});
   P.x=best.x;P.y=best.y+T+80;W.focus={x:best.x,y:best.y+20};W.step=i=>{if(i>=15&&i<105){P.y-=0.7;P.dir=0;P.moving=1}else P.moving=0};'''),
 'orb':('town',75,(64,52),'''const e=A.folk.find(e=>e.folk==='wizard');AMB_FOLK.wizard[0].p=1;P.x=e.x+26;P.y=e.y+6;W.focus={x:e.x,y:e.y-14};'''),
 }
@@ -52,7 +51,6 @@ KEEP={'dendrip':['amb_rt_drip'],'dirt':['amb_rt_trickle','amb_rt_clod'],'flood':
   'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle'],'eye':['chant_a'],'marsh':['crit_bubble'],'marshwalk':['crit_bubble'],'creek':['brook_d']}  # takes swap chant_a for the round's takes
 TAKES={'flood':{'a':{'amb_d1_drip':'d1drip_a'},'b':{'amb_d1_drip':'d1drip_b'},'c':{'amb_d1_drip':'d1drip_c'}},
   'splash':{'a':{'splash_in':'splash_a'},'b':{'splash_in':'splash_b'},'c':{'splash_in':'splash_c'}},
-  'creek':{'e':{'brook_d':'brook_e'}},
   'eye':{'lead':{'chant_a':'chant_ac1l'}}}
 async def film(pg,scene):
   zone,n,box,setup=SC[scene]

@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Crossroads: the creek softly rolls again when you stand right at its bank.',
     'Wolfwood: things stop you right at the bottom of how they\'re drawn: the hunter\'s cot at its outline, the tripod at its feet, the cauldron at its base, bushes at their own shape, and the big dead tree at its roots.',
     'What\'s new: the "All updates" link is now at the top of the list too.',
     'Town 1 has a new layout: a short street from the gate to the square, the wizard\'s tower right by the gate with the wizard by his door with his own orb against the tower, the bank and stable bigger, the gem cutter under the lamp beside his stall, the banker at his door, Marrow\'s wagon in its own corner, the smith on a dirt work yard beside his fire and a garden by the well.',
