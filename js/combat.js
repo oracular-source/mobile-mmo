@@ -172,7 +172,7 @@ function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the
   {const tr=how!=='vanish'&&RAT_TYPES.indexOf(m.type)>=0&&wornTrick('rats');if(tr){const h=Math.max(1,Math.round(maxHP(player.lvl)*tr.rats));player.hp=Math.min(maxHP(player.lvl),player.hp+h);floatText(player.x+6,player.y-30,'+'+h,'#ff9de2');trickNote(tr,'mends you for '+h+'.')}} // Gnawed Ring
   if(curArea()&&curArea().instance){m.sp.gone=1;if(!m.mirror)namedSeal(m)} // v0.66: stays dead for the rest of the run (back up a floor too); a named can open the way on
   if(m.kh)kingDeathBats(m); // the Skeleton King's living bats leave the fight with him (they fly back into his neck, js/kinghead.js)
-  if(how!=='vanish'){animDeath(m);if(!logMute)sfxMob(m,'die')} // sound: its death cry (js/audio.js) // each family has its own death now; the old white spark burst is gone (owner, Nov 27)
+  if(how!=='vanish'){animDeath(m);if(!logMute&&!m.def.vanish)sfxMob(m,'die')} // sound: its death cry (js/audio.js) // each family has its own death now; the old white spark burst is gone (owner, Nov 27)
   if(how!=='vanish')log('You have slain '+m.def.name+'!','#ffd27a');
   forkOnDeath(m);netKill(m,how); // multiplayer: the guest gets the kill too
   // Brother Malrec (owner, Nov 30): the Bellringer and the Prior are his minions, so his death only counts once they're

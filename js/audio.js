@@ -147,6 +147,7 @@ function sfxAfterDeath(m){
   // the Skeleton King dies in beats (bats home, sword up, crumble, sword landing): loot waits for that to finish
   const K=m&&m.kh&&typeof fxo!=='undefined'&&fxo.filter(f=>f.k==='kingend').pop();if(K)return K.tc+KH_SETTLE+LOOT_BEAT;
   if(m&&m.type==='boss1')return sfxLen(SOUNDS.king_crumble)+LOOT_BEAT; // killed before he tore his head off: he just crumbles
+  if(m&&m.def&&m.def.vanish)return m.vanished?LOOT_WAIT:sfxLen(SOUNDS[m.def.grasp?'prior_gone':'bell_gone'])+LOOT_BEAT; // driven off: the kill lands after his sound; killed for good: wait for it
   const f=m&&typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type],R=f&&SOUNDS['die_'+f.fam];
   return R?Math.max(LOOT_WAIT,sfxLen(R)/(f.p||1)+LOOT_BEAT):LOOT_WAIT}
 // ids = item ids; wait = seconds before the sound (sfxAfterDeath after a kill, 0 when you take something by hand).
@@ -223,6 +224,20 @@ function sfxDemonChant(e){if(!e||typeof SOUNDS==='undefined'||!SOUNDS.demon_chan
 function sfxToll(r){sfx('boss_toll',{cat:'mob',x:r.x,y:r.y,range:MOB_SFX_FAR*2,ref:3,roll:0.4})}
 // A monster's special move (S17): placed at the monster, heard across its area like its voice.
 function sfxMove(name,m,pitch){if(logMute)return;sfx(name,{cat:'mob',pitch:pitch||1,x:m.x,y:m.y,range:MOB_SFX_FAR*2,ref:3,roll:0.4})}
+// A burning ring on the ground (js/world.js updateHazards, on every phone): small sparks as it appears, so you can hear it
+// and step out, then the burst: the Acolyte's brand sears, the great wisp cries out (not if it died first).
+function sfxHazard(h,burst){const ring=h.label==='Fire Ring';
+  if(!burst)sfxMove('brand_lit',h,ring?0.85:1);else sfxMove(ring&&h.m&&!h.m.dead?'ring_burst':'brand_burst',h)}
+// The Prior or the Bellringer leaving, at a quarter health and for good in the finale.
+function sfxVanish(m){sfxMove(m.def.grasp?'prior_gone':'bell_gone',m)}
+// A townsperson's line coming up (js/talk.js): a short mumble in their own voice, longer for longer lines (4 to 7
+// syllables, in made-up words of 3). Going to the next line or closing the panel stops the last one.
+let sfxTalkT=[];
+function sfxTalkStop(){sfxTalkT.forEach(clearTimeout);sfxTalkT=[]}
+function talkNotes(V,text){const n=Math.max(4,Math.min(7,Math.round(String(text).length/9))),out=[];let t=0;
+  for(let i=0;i<n;i++){if(i&&i%3===0)t+=V.word;const k=i===n-1?TALK_TUNE[6]:TALK_TUNE[i];out.push([t,V.p*(1+(k-1)*V.sing)]);t+=V.pace}return out}
+function sfxTalk(w,text){sfxTalkStop();const V=w&&TALK_VOICE[w.folk];if(!V)return;
+  talkNotes(V,text).forEach(([t,p])=>sfxTalkT.push(setTimeout(()=>sfx(V.s,{pitch:p,vol:V.v}),t*1000)))}
 // The boar's hooves, every tick (js/anim.js): a beat each HOOF_STEP s while it is really rushing, so a root or a tree stops
 // the sound too. A guest's copy has no rush flag, so there its speed tells (a charge is 3.2x its walk), and the thump plays
 // when it pulls up beside you.

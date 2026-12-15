@@ -41,7 +41,8 @@ function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
     fxo.push({k:'flip',D:D,x:m.x,y:m.y+1-(m.def.float?6:0),dir:m.dir,iw:img.w,sr:m.def.shadow||sr,sy:m.y,fl:!!m.def.float,t:0,life:D.stay?Infinity:deathLife(D),stay:D.stay,type:m.type,z:zoneId,lan:m.lan&&m.def.img==='malrec'?{x:m.lan.x,y:m.lan.y,tt:time}:null});return} // stay: Malrec's empty robes lie there through the finale (owner, Nov 30) until you leave or he is back // a family death drawn as frames (rats, beetles, boar, wisp, cultists); a floating wisp dies where it hovers
   // The Prior and the Bellringer, killed for good in the finale: they leave the way they left at half health (sinking
   // into his water, melting into the dark) rather than the plain sink.
-  const V=MOB_DEATH_IMG[m.def.img+'_vanish'];if(V){fxo.push({k:'flip',D:V,x:m.x,y:m.y+1,dir:m.dir||1,iw:img.w,sr:sr,sy:m.y,fl:true,t:0,life:deathLife(V)});return}
+  const V=MOB_DEATH_IMG[m.def.img+'_vanish'];if(V){sfxVanish(m);if(!m.def.grasp)soon.push({t:VANISH.toll,f:()=>sfxToll(m)}); // sound: the same leaving, and the bell as his clapper hits the floor
+    fxo.push({k:'flip',D:V,x:m.x,y:m.y+1,dir:m.dir||1,iw:img.w,sr:sr,sy:m.y,fl:true,t:0,life:deathLife(V)});return}
   if(m.def.float)return;
   if(m.def.img==='dead'){fxo.push({k:'hands',img:img,x:m.x,y:m.y+1,dir:m.dir,sr:sr,t:0,life:HANDS_LIFE,d:0});return}
   fxo.push({k:'fall',img:img,x:m.x,y:m.y+1,dir:m.dir,sr:sr,t:0,life:1.1});fxBits(m.x,m.y-1,['#6e6458','#8a7f70','#5a5248'],8,16,4,0.9)}
@@ -156,6 +157,7 @@ function bonesDraw(f){const im=f.img,dirIm=f.dir<0?im.f:im.c,H=f.H,sc=f.sc,fade=
 // their whole move through castPlay. Looks only.
 function castKind(c){return c.heal?'heal':c.grasp?'grasp':c.toll?'toll':c.bone?null:'bolt'}
 function castPlay(m,kind){if(logMute)return;const C=MOB_CAST_IMG[m.def.img];if(C&&C[kind]){m.cpK=kind;m.cpAt=time;if(kind==='bolt'&&m.def.cast){const b=BOLT_SFX[m.def.cast.name];if(b)sfxMove(b,m,BOLT_PITCH[m.type])} // sound: the bolt as it fires
+    if(kind==='heal')sfxMove('mob_mend',m,HEAL_PITCH[m.type]); // sound: the heal landing
     if(kind==='wake'&&m.mirror)sfxMove('candle_wake',m); // a guest isn't told which candle, so it comes from him
     if(kind==='squeal'){if(m.type==='gnaw')sfxMove('gnaw_squeal',m);else if(m.type==='bride'){sfxMove('bride_wail',m);sfxMove('dead_rise',m)}} // sound: his shriek; her scream, and the ground breaking open as her dead come up
     if(net.state==='on'&&!m.mirror)netTell(m,kind)}} // multiplayer host: guests near it see the move too

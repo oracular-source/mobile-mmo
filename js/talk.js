@@ -30,7 +30,7 @@ function talkOpen(speaker,lines,opts){talkClose();
 function talkNext(){if(!talk)return;if(talk.i<talk.lines.length-1){talk.i++;talkShow()}else talkEnd(true)}
 function talkClose(){talkEnd(false)}
 const talkWin=()=>document.querySelector('.modal.show:not(#devUI):not(#intro)');
-function talkEnd(finished,pick){const t=talk;if(!t)return;talk=null;talkEl.style.display='none';talkPlace();if(t.opts.onDone)t.opts.onDone(finished,pick)}
+function talkEnd(finished,pick){const t=talk;if(!t)return;talk=null;sfxTalkStop();talkEl.style.display='none';talkPlace();if(t.opts.onDone)t.opts.onDone(finished,pick)}
 function talkShow(){const t=talk,l=t.lines[t.i],w=l.who,q=s=>talkEl.querySelector(s),auto=l.auto||t.opts.auto,
     btns=t.i===t.lines.length-1&&t.opts.buttons||[];
   // The speaker's standing picture, 15 x 15 game pixels from the top of the head. Bodies are 18 tall with the feet on the
@@ -42,7 +42,7 @@ function talkShow(){const t=talk,l=t.lines[t.i],w=l.who,q=s=>talkEl.querySelecto
   q('.tkbtns').innerHTML='';btns.forEach(s=>{const b=document.createElement('button');b.textContent=s;q('.tkbtns').appendChild(b)});
   t.until=auto?time+auto:0;t.narrow=false;talkEl.style.display='flex';talkPlace();
   log(w.name+' says, "'+l.text+'"','#d8c8ff'); // the chat log keeps every line, as with bubbles
-  // VOICE HOOK (Sound): play this speaker's voice blip here, once per line. w.folk is who, l.text the line.
+  sfxTalk(w,l.text); // sound: a short mumble in their own voice (TALK_VOICE in js/data/sounds.js)
 }
 // Runs with the HUD, 10 times a second: closes the panel when it should go, moves a timed line on, keeps it in place.
 function talkWatch(){if(!talk)return;const w=talk.lines[talk.i].who,win=talk.opts.win;

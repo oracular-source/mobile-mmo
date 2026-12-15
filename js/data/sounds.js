@@ -317,6 +317,25 @@ const SOUNDS={
   ash_bolt:{max:3,gap:0.08,jit:0.03,vol:1.084,rev:0.06,layers:[{wave:'noise',bp:1900,bp1:900,fdur:0.1,q:1,dur:0.1,att:0.003,vol:0.6},{wave:'impulse',fix:0.31,hit:0.003,modes:[[1100,8,0.05,0.5],[2000,10,0.03,0.35]]},
     {wave:'impulse',fix:0.45,hit:0.002,at:0.07,modes:[[2100,9,0.02,0.3]]},{wave:'impulse',fix:0.6,hit:0.002,at:0.12,p:0.8,modes:[[2100,9,0.02,0.25]]},{wave:'impulse',fix:0.2,hit:0.002,at:0.19,p:1.2,modes:[[2100,9,0.02,0.16]]}]},
   shadow_bolt:{max:2,gap:0.08,jit:0.03,vol:1.866,rev:0.22,layers:[{wave:'noise',bp:1500,bp1:600,fdur:0.22,q:2.6,dur:0.22,att:0.012,vol:0.5,trem:[29,0.8]},{wave:'sawtooth',f0:208,f1:139,drop:0.25,dur:0.26,att:0.01,vol:0.3,bp:700,q:2.5,trem:[31,0.6]},{wave:'sawtooth',f0:220,f1:147,drop:0.25,dur:0.26,att:0.01,vol:0.26,bp:980,q:3}]},
+  // Owner's picks, Dec 14 23:44: the menders' heal (A, a dark hymn), Ember Brand (B, a branding iron, plus the sparks as the ring
+  // appears so you can hear it coming), the great wisp's Fire Ring (B, its cry then sparks, with the same warning sparks), the
+  // Prior (A, one wail that goes under with him) and the Bellringer (A, a howl, then dry ash) vanishing.
+  mob_mend:{max:2,gap:0.08,jit:0.03,vol:0.629,rev:0.26,layers:[{wave:'sawtooth',f0:196,f1:220,drop:0.12,dur:0.5,att:0.06,vol:0.34,bp:560,bp1:840,fdur:0.3,q:3.5,vib:[5,18]},{wave:'sawtooth',f0:294,f1:330,drop:0.12,dur:0.5,att:0.08,vol:0.26,bp:760,bp1:1050,fdur:0.3,q:3.5,at:0.03,vib:[4.6,20]},
+    {wave:'triangle',f0:440,f1:440,dur:0.55,att:0.12,vol:0.16,at:0.14,vib:[5,14]},{wave:'noise',bp:1500,q:2.5,dur:0.4,att:0.12,vol:0.1,at:0.05}]},
+  brand_lit:{max:2,gap:0.08,jit:0.03,vol:0.714,rev:0.05,layers:[0,0.045,0.085,0.13,0.17,0.22,0.26].map((t,i)=>({wave:'impulse',fix:[0.31,0.47,0.6,0.22,0.41,0.55,0.35][i],hit:0.002,at:t,p:[1,0.85,1.1,0.95,1.2,0.9,1.25][i],modes:[[1500,9,0.025,0.34],[2500,10,0.015,0.16]]}))},
+  brand_burst:{max:2,gap:0.08,jit:0.03,vol:0.900,rev:0.08,layers:[{wave:'impulse',fix:0.31,hit:0.004,modes:[[430,12,0.1,0.55],[780,14,0.07,0.35]]},{wave:'sine',f0:400,f1:210,drop:0.06,dur:0.09,att:0.003,vol:0.14},{wave:'noise',bp:2300,bp1:1500,fdur:0.5,q:1.3,dur:0.5,att:0.008,vol:0.6,at:0.02,trem:[43,0.75]},
+    {wave:'impulse',fix:0.47,hit:0.002,at:0.14,modes:[[2100,9,0.02,0.3]]},{wave:'impulse',fix:0.6,hit:0.002,at:0.22,p:0.85,modes:[[2100,9,0.02,0.3]]},{wave:'impulse',fix:0.22,hit:0.002,at:0.27,p:1.15,modes:[[2100,9,0.02,0.22]]},{wave:'impulse',fix:0.5,hit:0.002,at:0.4,p:0.9,modes:[[2100,9,0.02,0.16]]}]},
+  ring_burst:{max:2,gap:0.08,jit:0.03,vol:0.489,rev:0.12,layers:[{wave:'sine',f0:640,f1:1380,drop:0.11,dur:0.16,att:0.02,vol:0.32,vib:[14,60]},{wave:'triangle',f0:1380,f1:560,drop:0.34,dur:0.3,att:0.01,vol:0.24,at:0.12,vib:[17,90]},{wave:'noise',bp:520,q:0.9,dur:0.12,att:0.005,vol:0.7,at:0.1,drive:2},{wave:'sine',f0:330,f1:170,drop:0.1,dur:0.14,att:0.005,vol:0.16,at:0.1},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.18,modes:[[1900,9,0.02,0.34]]},{wave:'impulse',fix:0.47,hit:0.002,at:0.23,p:0.8,modes:[[1900,9,0.02,0.32]]},{wave:'impulse',fix:0.6,hit:0.002,at:0.27,p:1.2,modes:[[1900,9,0.02,0.3]]},{wave:'impulse',fix:0.22,hit:0.002,at:0.34,p:0.9,modes:[[1900,9,0.02,0.24]]},{wave:'impulse',fix:0.5,hit:0.002,at:0.43,p:1.1,modes:[[1900,9,0.02,0.16]]}]},
+  prior_gone:{max:1,gap:0.3,jit:0.02,vol:1.021,rev:0.28,layers:[{wave:'sawtooth',f0:260,f1:330,drop:0.2,dur:0.6,att:0.1,vol:0.36,at:0.08,bp:900,bp1:760,fdur:0.5,q:2.6,vib:[5,45]},{wave:'sawtooth',f0:268,f1:341,drop:0.2,dur:0.55,att:0.12,vol:0.22,at:0.1,bp:1500,bp1:1100,fdur:0.5,q:4,vib:[5.6,50]},
+    {wave:'sawtooth',f0:330,f1:165,drop:0.85,dur:0.5,att:0.3,vol:0.4,at:0.26,bp:860,bp1:360,fdur:0.75,q:2.2,vib:[5,60]},{wave:'sine',f0:460,f1:210,drop:0.16,dur:0.18,att:0.02,vol:0.26,at:0.97},{wave:'noise',bp:520,bp1:260,fdur:0.25,q:1.1,dur:0.26,att:0.03,vol:0.42,at:0.94}]},
+  bell_gone:{max:1,gap:0.3,jit:0.02,vol:1.241,rev:0.2,layers:[{wave:'sawtooth',f0:120,f1:205,drop:0.14,dur:0.2,att:0.05,vol:0.5,at:0.06,bp:640,bp1:900,fdur:0.2,q:1.7,drive:2.5,trem:[27,0.6]},{wave:'sawtooth',f0:124,f1:211,drop:0.14,dur:0.2,att:0.06,vol:0.26,at:0.06,bp:1350,q:3},
+    {wave:'noise',bp:1500,bp1:900,fdur:0.5,q:1.5,dur:0.42,att:0.1,vol:0.34,at:0.86,trem:[37,1]},{wave:'noise',bp:700,q:1.4,dur:0.35,att:0.08,vol:0.24,at:0.88,trem:[23,1]}]},
+  // Townsfolk voices (VB1; owner's pick for the gravedigger, Dec 14 23:44: a short mumble in made-up words). One mumbled
+  // syllable each; TALK_VOICE gives every speaker one of these at their own pitch and pace, sfxTalk strings them together.
+  talk_gravel:{max:4,jit:0.03,vol:0.900,rev:0.05,layers:[{wave:'sawtooth',f0:128,f1:114,drop:0.07,dur:0.075,att:0.014,vol:0.5,bp:560,bp1:760,fdur:0.07,q:2.6,drive:1.5,trem:[38,0.35]},{wave:'sawtooth',f0:129,f1:115,drop:0.07,dur:0.065,att:0.014,vol:0.3,bp:1180,bp1:980,fdur:0.07,q:4}]},
+  talk_clear:{max:4,jit:0.03,vol:0.43,rev:0.05,layers:[{wave:'sawtooth',f0:150,f1:140,drop:0.07,dur:0.075,att:0.012,vol:0.42,bp:600,bp1:820,fdur:0.07,q:2.4},{wave:'triangle',f0:300,f1:280,drop:0.07,dur:0.07,att:0.012,vol:0.2},{wave:'sawtooth',f0:151,f1:141,drop:0.07,dur:0.06,att:0.012,vol:0.22,bp:1500,bp1:1250,fdur:0.07,q:4}]},
+  talk_breath:{max:4,jit:0.03,vol:0.97,rev:0.08,layers:[{wave:'sawtooth',f0:140,f1:130,drop:0.08,dur:0.085,att:0.02,vol:0.32,bp:540,bp1:700,fdur:0.08,q:2.6,vib:[11,9]},{wave:'noise',bp:1300,bp1:1000,fdur:0.08,q:2,dur:0.075,att:0.02,vol:0.2},{wave:'sawtooth',f0:141,f1:131,drop:0.08,dur:0.06,att:0.02,vol:0.16,bp:1200,q:4}]},
   // Pink drop, the rarest sound (v0.287; v0.300 owner: the thump sounded like an electronic drum, removed): a short breath rushing in, then a church bell (hum, prime, a
   // brighter tierce, nominal as a beating pair, quiet upper partials) left to ring out with a faint shimmer. The bell is
   // the blue's grown-up cousin: same material, lower, bigger, longer. Long is fine: you hear it a few times in a playthrough.
@@ -581,4 +600,17 @@ const SPELL_SFX={
   lullaby:{s:'arcane',p:1.25},
 };
 // Monster bolts as they fire, by the spell's name (castPlay 'bolt'). p: Malrec's is deeper, the summoner's Cinder Lash higher.
+// Who sounds how when they talk (js/audio.js sfxTalk). s = the syllable, p = pitch (lower = deeper), v = level, pace = seconds
+// between syllables, sing = how far the tune swings (1 = the gravedigger's), word = extra gap between made-up words.
+const TALK_VOICE={digger:{s:'talk_gravel',p:1,v:1,pace:0.115,sing:1,word:0.07},   // old and gravelly (the approved one)
+  smith:{s:'talk_gravel',p:0.8,v:1,pace:0.14,sing:0.6,word:0.09},                 // big, slow, few ups and downs
+  gems:{s:'talk_clear',p:1.5,v:1,pace:0.1,sing:0.8,word:0.08},                   // light and precise
+  bank:{s:'talk_clear',p:1.2,v:1,pace:0.095,sing:0.35,word:0.06},                 // dry and clipped, nearly one note
+  marrow:{s:'talk_clear',p:0.98,v:1,pace:0.085,sing:1.7,word:0.04},               // a peddler's quick sing-song
+  wizard:{s:'talk_breath',p:0.95,v:1,pace:0.14,sing:1.5,word:0.12},               // old, breathy, theatrical
+  fisher:{s:'talk_breath',p:0.8,v:0.8,pace:0.15,sing:0.5,word:0.12},              // hushed: you'll scare the fish
+  stable:{s:'talk_gravel',p:1.3,v:0.9,pace:0.105,sing:1.2,word:0.07}};            // warm and hearty
+const TALK_TUNE=[1,1.14,0.94,1.08,1.2,0.98,0.84]; // the mumble's tune; the last syllable always sinks to the last note
+// Heal casts by monster: Malrec's Rite is the menders' hymn, deeper.
+const HEAL_PITCH={malrec:0.8};
 const BOLT_SFX={'Ash Bolt':'ash_bolt','Cinder Lash':'ash_bolt','Shadow Bolt':'shadow_bolt'},BOLT_PITCH={malrec:0.8,summoner:1.14};

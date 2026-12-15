@@ -512,7 +512,7 @@ const BRAND={first:5,every:9,dur:1.5,r:20,x:1.5},hazards=[];
 function brandThink(m,dt){if(m.casting)return;const bt=net.state==='on'?castFoe(m):player; // multiplayer: under whoever it's fighting
   m.brandCd=(m.brandCd===undefined?BRAND.first:m.brandCd)-dt;if(m.brandCd>0||dist(m,bt)>120)return;m.brandCd=BRAND.every;
   {const h={x:bt.x,y:bt.y,r:BRAND.r,t:0,dur:BRAND.dur,m:m};hazards.push(h);if(net.state==='on')netHazard(h)}castPlay(m,'brand');floatText(m.x,m.y-26,'Ember Brand!','#ff8a3c');log(cap(m.def.name)+' brands the ground under you with embers! Move!','#ff8a3c')}
-function updateHazards(dt){for(let i=hazards.length-1;i>=0;i--){const h=hazards[i];h.t+=dt;if(h.t<h.dur)continue;hazards.splice(i,1);
+function updateHazards(dt){for(let i=hazards.length-1;i>=0;i--){const h=hazards[i];if(!h.lit){h.lit=1;sfxHazard(h)}h.t+=dt;if(h.t<h.dur)continue;hazards.splice(i,1);sfxHazard(h,1);
   for(let k=0;k<14;k++)parts.push({x:h.x+rr(-h.r,h.r),y:h.y+rr(-h.r*0.6,h.r*0.6),vx:rr(-6,6),vy:-rr(14,30),t:0,life:0.7,col:k%2?'#ff8a3c':'#ffd27a'});
   if(player.dead||!h.m||h.m.dead)continue; // multiplayer: every phone checks its own player's feet against every ring
   if(Math.hypot((player.x-h.x)/h.r,(player.y-h.y)/(h.r*0.6))<=1)mobSpellHit(h.m,(8+2*h.m.lv)*(h.mult||BRAND.x),h.label||'Ember Brand','#ff8a3c');else log('The embers flare where you stood.','#9aa')}}
@@ -772,7 +772,7 @@ const FINALE={hp:0.75,dmg:0.75,gap:4,first:2.5,pass:3,rise:3,ring:3,drag:10,wade
 const finale={on:false,done:false,armed:false,turn:'toll',cd:0,mobs:[],L:null,at:null,A:null}; // A = the floor it's on
 function finaleReset(){finFxClear();finale.body=null;finale.pay=null;finale.on=false;finale.done=false;finale.armed=false;finale.mobs=[];finale.L=null;finale.at=null;finale.A=null}
 function vanishMob(m){const prior=!!m.def.grasp;m.casting=null;m.vanished=1;
-  animBoss(m,prior?'prior_vanish':'bellringer_vanish');shake(2,0.3); // a boss leaving is story: a little shake
+  animBoss(m,prior?'prior_vanish':'bellringer_vanish');sfxVanish(m);shake(2,0.3); // a boss leaving is story: a little shake
   if(!prior)rings.push({x:m.x,y:m.y,t:-VANISH.toll,life:TOLL.slowR/TOLL.spd+0.25,toll:m,hit:false,last:1}); // his last toll, when the clapper hits the floor
   vanishChest(m);
   log(prior?cap(m.def.name)+' lets out a drowned wail and sinks into the black water. He is not gone.':cap(m.def.name)+' howls, swings the clapper wide, and melts into the dark. You haven\'t seen the last of him.','#d8e0ff');

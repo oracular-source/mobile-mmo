@@ -125,6 +125,7 @@ const MOVE_TAKES={
   // Shadow Bolt. A · a hollow pulse that drops away under you · B · a whisper torn open: breathy, sour, quick
   shade_a:{vol:0.264,rev:0.2,layers:[{wave:'sine',f0:330,f1:120,drop:0.28,dur:0.34,att:0.008,vol:0.55},{wave:'triangle',f0:349,f1:127,drop:0.28,dur:0.3,att:0.008,vol:0.3},{wave:'noise',bp:420,q:1.4,dur:0.14,att:0.005,vol:0.35}]},
   shade_b:{vol:1.866,rev:0.22,layers:[{wave:'noise',bp:1500,bp1:600,fdur:0.22,q:2.6,dur:0.22,att:0.012,vol:0.5,trem:[29,0.8]},{wave:'sawtooth',f0:208,f1:139,drop:0.25,dur:0.26,att:0.01,vol:0.3,bp:700,q:2.5,trem:[31,0.6]},{wave:'sawtooth',f0:220,f1:147,drop:0.25,dur:0.26,att:0.01,vol:0.26,bp:980,q:3}]},
+  // Picked 23:44: Mend A, Ember Brand B + the sparks, Fire Ring B, the Prior A, the Bellringer A, the gravedigger A, now in SOUNDS.
   // ---- Round 5 (Dec 14 23:30): the menders' Mend, the Acolyte's Ember Brand, the great ash wisp's Fire Ring, the bosses vanishing.
   // Mend, as the heal lands. A · a dark hymn: two low voices step up together and settle on the wound, a breath under them
   mend_a:{vol:0.629,rev:0.26,layers:[{wave:'sawtooth',f0:196,f1:220,drop:0.12,dur:0.5,att:0.06,vol:0.34,bp:560,bp1:840,fdur:0.3,q:3.5,vib:[5,18]},{wave:'sawtooth',f0:294,f1:330,drop:0.12,dur:0.5,att:0.08,vol:0.26,bp:760,bp1:1050,fdur:0.3,q:3.5,at:0.03,vib:[4.6,20]},
