@@ -1,0 +1,22 @@
+{
+ "title": "Art 2 pixel notes",
+ "lane": "art2",
+ "pictures": [
+  {
+   "id": "area/town1/layout",
+   "group": "Town 1",
+   "name": "Town 1 \u00b7 layout",
+   "img": "pics/town1-layout.png",
+   "w": 740,
+   "h": 800,
+   "map": {
+    "area": "town1",
+    "draft": "tools/town_drafts/town1_mix3.js",
+    "worldX0": 154,
+    "worldY0": 140,
+    "pxPerGamePx": 2,
+    "tile": 16
+   }
+  }
+ ]
+}

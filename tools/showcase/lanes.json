@@ -27,5 +27,11 @@
  "art2": {
   "slug": "68e87e16-5ffd-409c-a77f-45807bac9211",
   "title": "Art 2 lane showcase"
+ },
+ "art2notes": {
+  "slug": "1098e660-f0af-4b57-9360-a7640ee0cc5b",
+  "title": "Art 2 pixel notes",
+  "page": "tools/pixelnotes/index.html",
+  "pictures": "tools/art2notes/"
  }
 }

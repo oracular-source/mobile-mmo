@@ -1,8 +1,8 @@
 [
  {
   "id": "area/town1/layout",
-  "group": "Areas (added when needed)",
-  "name": "Town 1 \u00b7 new layout (draft)",
+  "group": "Town 1",
+  "name": "Town 1 \u00b7 layout",
   "img": "pics/town1-layout.png",
   "w": 740,
   "h": 800,
