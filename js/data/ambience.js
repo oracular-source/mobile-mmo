@@ -789,13 +789,15 @@ Object.assign(AMB_LABEL,{crit_brush:'deer into the brush',bed_orbhum:'wizard orb
 // rather than a crack, and the bubbles come back (fewer than take A) so it sounds like water closing over.
 Object.assign(AMB_SOUNDS,{
   // Dec 14 17:24 (owner): a touch quieter (0.3 → 0.24, about 2 dB down); the sound itself is approved.
-  splash_in:{vol:0.24,rev:0.1,layers:[
+  // Dec 14 17:52 (owner, wading the creek: "a tad softer, a little abrasive"): 0.24 → 0.2 and the bright parts eased off
+  // most (the spray band lower and quieter, the patter and the highest bubble halved); the low body is untouched.
+  splash_in:{vol:0.2,rev:0.1,layers:[
     {wave:'sine',f0:180,f1:400,drop:0.12,dur:0.14,att:0.015,vol:0.45},
     {wave:'noise',lp:900,lp1:500,fdur:0.2,dur:0.2,att:0.02,vol:0.4},
-    {wave:'noise',bp:1600,bp1:1100,fdur:0.25,q:0.9,dur:0.25,att:0.025,vol:0.16,at:0.02},
-    {wave:'noise',bp:1400,q:1.5,dur:0.2,att:0.03,vol:0.09,at:0.16,trem:[30,0.7]},
-    {wave:'sine',f0:800,f1:1200,drop:0.03,dur:0.04,att:0.004,vol:0.18,at:0.09},
-    {wave:'sine',f0:1150,f1:1600,drop:0.025,dur:0.03,att:0.003,vol:0.12,at:0.16},
+    {wave:'noise',bp:1300,bp1:950,fdur:0.25,q:0.9,dur:0.25,att:0.03,vol:0.1,at:0.02},
+    {wave:'noise',bp:1200,q:1.5,dur:0.2,att:0.035,vol:0.045,at:0.16,trem:[30,0.7]},
+    {wave:'sine',f0:800,f1:1200,drop:0.03,dur:0.04,att:0.005,vol:0.14,at:0.09},
+    {wave:'sine',f0:1150,f1:1600,drop:0.025,dur:0.03,att:0.004,vol:0.06,at:0.16},
     {wave:'sine',f0:650,f1:950,drop:0.035,dur:0.045,att:0.004,vol:0.1,at:0.24}]},
   // moths: a faint, steady wing buzz ("zzz"): a buzzy tone around 200 Hz with the wingbeat flutter, long and soft at
   // both ends so overlapping ones blend into a constant hum near a lantern
