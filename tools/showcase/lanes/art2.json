@@ -3,6 +3,15 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.531",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Rare spawns",
+   "file": "v0.531-rares-lit.gif",
+   "title": "Rare spawns: lit like before, no glowing shadow",
+   "note": "The Weeping Bride, the Ashen Acolyte, the Pale Rat and Old Scar. The rim is gone; the old soft light is back; only the glowing oval over the shadow was removed."
+  },
+  {
    "version": "v0.530",
    "date": "2026-12-14",
    "lane": "art2",
@@ -12,7 +21,8 @@
    "note": "The Weeping Bride, the Ashen Acolyte, the Pale Rat and Old Scar. The body keeps its own light with a soft pale rim; the ground and the shadow stay dark.",
    "ask": [
     "Is the rim the right strength, or softer?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.530",
@@ -255,19 +265,6 @@
    "file": "v0.508-tb1-bank-c.png",
    "title": "Take C: Counting house with a vault tower",
    "note": "Heavy stone front, a round vault door in a deep arch, small barred windows, a tower with a gold dome and coin weathervane, a coin sign on an iron bracket.",
-   "answered": true
-  },
-  {
-   "version": "v0.500",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Town 1",
-   "file": "v0.500-tb1-townsfolk2.png",
-   "title": "Townsfolk round 2 (your 18:29 notes)",
-   "note": "Gem cutter and his lamp a step up, the lamp now over the stall's corner. The wizard stands by his door and the orb sits right against his tower, so it reads as his.",
-   "ask": [
-    "Spots right now?"
-   ],
    "answered": true
   }
  ]

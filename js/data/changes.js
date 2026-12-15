@@ -6,7 +6,7 @@ const CHANGES=[
   {date:'Dec 14',items:[
     'Every outdoor area: the woods round the edges are properly closed now. No more paths that look walkable past the edge, and roads and streams carry on the way they do next door.',
     'Rat tunnel: solid dark rock past Gnawbone\'s den instead of a second, upside-down cave.',
-    'Rare monsters glow themselves now, with no glowing circle on the ground under them.',
+    'Rare monsters are still lit up, but their shadow no longer glows.',
     'You can wade into the rat tunnel\'s pool and the Ruined Chapel\'s herb pond now, like all the other water in Zone 1.',
     'Warrior: with a sword and shield he now turns to face all 8 directions as he walks, sword always in his right hand. Other players see it too.',
     'Everywhere in Zone 1: whatever you walk behind (columns, carts, tables, boulders, the cage, chests) now covers you instead of you standing on top of it. Big things fade so you can still see yourself; lamp posts and other posts just pass in front.',

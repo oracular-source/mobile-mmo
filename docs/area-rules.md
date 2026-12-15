@@ -759,6 +759,5 @@ Every live flame and glow (fires, candles, torches, braziers, censers, lamps, th
 - **Caves and dungeons:** solid dark rock past the edge (the rat tunnel uses the plain earth from its west side).
 - **Outside a gate** leave a few open tiles beside the road (`clear`).
 
-## Rares glow (owner, Dec 14 20:33: "rare spawns should glow, just not their shadow")
-- The rare's own picture is laid back after the lighting at 80% of its full colour, with a pale lilac rim (`#cfc0ff`, 1-3 px, faint, breathing slowly) hugging the outline. Nothing is drawn below the feet: no ring, no pool of light, the normal shadow stays dark. Whoever stands in front covers the glow (`rareCatch`/`rareGlow` in js/render.js).
-
+## Rares are lit, their shadow isn't (owner, Dec 14 20:58)
+- A rare stands in its own soft cold light (radius 30 in the live lights list, js/render.js) with a few drifting motes. No glowing ellipse over the shadow, and **no rim or outline glow on the body** (tried v0.530, owner: "don't make an outer glow").

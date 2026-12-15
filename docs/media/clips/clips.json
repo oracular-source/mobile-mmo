@@ -1,5 +1,14 @@
 [
  {
+  "version": "v0.531",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Rare spawns",
+  "file": "v0.531-rares-lit.gif",
+  "title": "Rare spawns: lit like before, no glowing shadow",
+  "note": "The Weeping Bride, the Ashen Acolyte, the Pale Rat and Old Scar. The rim is gone; the old soft light is back; only the glowing oval over the shadow was removed."
+ },
+ {
   "version": "v0.530",
   "date": "2026-12-14",
   "lane": "art2",
@@ -9,7 +18,8 @@
   "note": "The Weeping Bride, the Ashen Acolyte, the Pale Rat and Old Scar. The body keeps its own light with a soft pale rim; the ground and the shadow stay dark.",
   "ask": [
    "Is the rim the right strength, or softer?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.530",
