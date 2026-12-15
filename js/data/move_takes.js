@@ -124,5 +124,46 @@ const MOVE_TAKES={
   ash_b:{vol:0.504,rev:0.08,layers:[{wave:'noise',bp:430,q:0.8,dur:0.12,att:0.004,vol:0.7,drive:2},{wave:'sine',f0:260,f1:120,drop:0.09,dur:0.14,att:0.004,vol:0.45},{wave:'noise',bp:1200,bp1:700,fdur:0.3,q:1.4,dur:0.3,att:0.02,vol:0.28,at:0.05,trem:[38,1]}]},
   // Shadow Bolt. A · a hollow pulse that drops away under you · B · a whisper torn open: breathy, sour, quick
   shade_a:{vol:0.264,rev:0.2,layers:[{wave:'sine',f0:330,f1:120,drop:0.28,dur:0.34,att:0.008,vol:0.55},{wave:'triangle',f0:349,f1:127,drop:0.28,dur:0.3,att:0.008,vol:0.3},{wave:'noise',bp:420,q:1.4,dur:0.14,att:0.005,vol:0.35}]},
-  shade_b:{vol:1.866,rev:0.22,layers:[{wave:'noise',bp:1500,bp1:600,fdur:0.22,q:2.6,dur:0.22,att:0.012,vol:0.5,trem:[29,0.8]},{wave:'sawtooth',f0:208,f1:139,drop:0.25,dur:0.26,att:0.01,vol:0.3,bp:700,q:2.5,trem:[31,0.6]},{wave:'sawtooth',f0:220,f1:147,drop:0.25,dur:0.26,att:0.01,vol:0.26,bp:980,q:3}]}
+  shade_b:{vol:1.866,rev:0.22,layers:[{wave:'noise',bp:1500,bp1:600,fdur:0.22,q:2.6,dur:0.22,att:0.012,vol:0.5,trem:[29,0.8]},{wave:'sawtooth',f0:208,f1:139,drop:0.25,dur:0.26,att:0.01,vol:0.3,bp:700,q:2.5,trem:[31,0.6]},{wave:'sawtooth',f0:220,f1:147,drop:0.25,dur:0.26,att:0.01,vol:0.26,bp:980,q:3}]},
+  // ---- Round 5 (Dec 14 23:30): the menders' Mend, the Acolyte's Ember Brand, the great ash wisp's Fire Ring, the bosses vanishing.
+  // Mend, as the heal lands. A · a dark hymn: two low voices step up together and settle on the wound, a breath under them
+  mend_a:{vol:0.629,rev:0.26,layers:[{wave:'sawtooth',f0:196,f1:220,drop:0.12,dur:0.5,att:0.06,vol:0.34,bp:560,bp1:840,fdur:0.3,q:3.5,vib:[5,18]},{wave:'sawtooth',f0:294,f1:330,drop:0.12,dur:0.5,att:0.08,vol:0.26,bp:760,bp1:1050,fdur:0.3,q:3.5,at:0.03,vib:[4.6,20]},
+    {wave:'triangle',f0:440,f1:440,dur:0.55,att:0.12,vol:0.16,at:0.14,vib:[5,14]},{wave:'noise',bp:1500,q:2.5,dur:0.4,att:0.12,vol:0.1,at:0.05}]},
+  // B · the fen knits it shut: four wet stitches pulling tighter and closer together, then one hollow reed note
+  mend_b:{vol:0.472,rev:0.14,layers:[{wave:'noise',bp:520,bp1:1000,fdur:0.06,q:1.6,dur:0.07,att:0.012,vol:0.55},{wave:'noise',bp:600,bp1:1150,fdur:0.05,q:1.6,dur:0.06,att:0.01,vol:0.52,at:0.13},{wave:'noise',bp:700,bp1:1300,fdur:0.05,q:1.6,dur:0.05,att:0.008,vol:0.48,at:0.23},{wave:'noise',bp:820,bp1:1500,fdur:0.04,q:1.6,dur:0.05,att:0.006,vol:0.44,at:0.31},
+    {wave:'impulse',fix:0.31,hit:0.003,at:0.33,modes:[[620,9,0.05,0.35]]},{wave:'triangle',f0:392,f1:388,drop:0.3,dur:0.42,att:0.05,vol:0.3,at:0.34,vib:[5,16]},{wave:'triangle',f0:1176,f1:1164,drop:0.3,dur:0.25,att:0.05,vol:0.06,at:0.34},{wave:'noise',bp:1200,q:3,dur:0.25,att:0.05,vol:0.08,at:0.34}]},
+  // Ember Brand. Optional: the ring catching, sparks running round it as it is drawn (you can still step out)
+  brand_lit:{vol:0.714,rev:0.05,layers:[0,0.045,0.085,0.13,0.17,0.22,0.26].map((t,i)=>({wave:'impulse',fix:[0.31,0.47,0.6,0.22,0.41,0.55,0.35][i],hit:0.002,at:t,p:[1,0.85,1.1,0.95,1.2,0.9,1.25][i],modes:[[1500,9,0.025,0.34],[2500,10,0.015,0.16]]}))},
+  // the burst. A · the ground erupts: a deep thump, a short roar of fire, embers pattering down
+  brand_a:{vol:0.660,rev:0.08,layers:[{wave:'sine',f0:360,f1:170,drop:0.12,dur:0.18,att:0.004,vol:0.22},{wave:'noise',bp:560,q:0.8,dur:0.15,att:0.004,vol:0.8,drive:2.5},{wave:'noise',bp:900,bp1:480,fdur:0.4,q:1,dur:0.4,att:0.02,vol:0.45,at:0.04,drive:1.5,trem:[31,0.9]},
+    {wave:'impulse',fix:0.45,hit:0.002,at:0.24,modes:[[1700,9,0.025,0.3]]},{wave:'impulse',fix:0.6,hit:0.002,at:0.33,p:0.8,modes:[[1700,9,0.025,0.26]]},{wave:'impulse',fix:0.2,hit:0.002,at:0.39,p:1.2,modes:[[1700,9,0.025,0.2]]},{wave:'impulse',fix:0.5,hit:0.002,at:0.52,p:0.95,modes:[[1700,9,0.025,0.15]]}]},
+  // B · a branding iron: it stamps down, then the ground sears and spits as it burns out
+  brand_b:{vol:0.900,rev:0.08,layers:[{wave:'impulse',fix:0.31,hit:0.004,modes:[[430,12,0.1,0.55],[780,14,0.07,0.35]]},{wave:'sine',f0:400,f1:210,drop:0.06,dur:0.09,att:0.003,vol:0.14},{wave:'noise',bp:2300,bp1:1500,fdur:0.5,q:1.3,dur:0.5,att:0.008,vol:0.6,at:0.02,trem:[43,0.75]},
+    {wave:'impulse',fix:0.47,hit:0.002,at:0.14,modes:[[2100,9,0.02,0.3]]},{wave:'impulse',fix:0.6,hit:0.002,at:0.22,p:0.85,modes:[[2100,9,0.02,0.3]]},{wave:'impulse',fix:0.22,hit:0.002,at:0.27,p:1.15,modes:[[2100,9,0.02,0.22]]},{wave:'impulse',fix:0.5,hit:0.002,at:0.4,p:0.9,modes:[[2100,9,0.02,0.16]]}]},
+  // The great ash wisp's Fire Ring bursting. A · lamp oil catching: one soft, wide, deep whump that flutters out
+  ring_a:{vol:0.601,rev:0.14,layers:[{wave:'sine',f0:340,f1:150,drop:0.2,dur:0.28,att:0.015,vol:0.2},{wave:'noise',bp:480,bp1:760,fdur:0.1,q:0.9,dur:0.24,att:0.02,vol:0.85,drive:2},{wave:'noise',bp:780,q:1.1,dur:0.45,att:0.03,vol:0.5,at:0.1,trem:[19,1]}]},
+  // B · the wisp cries out as it lets go: its own thin voice, then a spray of sparks
+  ring_b:{vol:0.489,rev:0.12,layers:[{wave:'sine',f0:640,f1:1380,drop:0.11,dur:0.16,att:0.02,vol:0.32,vib:[14,60]},{wave:'triangle',f0:1380,f1:560,drop:0.34,dur:0.3,att:0.01,vol:0.24,at:0.12,vib:[17,90]},{wave:'noise',bp:520,q:0.9,dur:0.12,att:0.005,vol:0.7,at:0.1,drive:2},{wave:'sine',f0:330,f1:170,drop:0.1,dur:0.14,att:0.005,vol:0.16,at:0.1},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.18,modes:[[1900,9,0.02,0.34]]},{wave:'impulse',fix:0.47,hit:0.002,at:0.23,p:0.8,modes:[[1900,9,0.02,0.32]]},{wave:'impulse',fix:0.6,hit:0.002,at:0.27,p:1.2,modes:[[1900,9,0.02,0.3]]},{wave:'impulse',fix:0.22,hit:0.002,at:0.34,p:0.9,modes:[[1900,9,0.02,0.24]]},{wave:'impulse',fix:0.5,hit:0.002,at:0.43,p:1.1,modes:[[1900,9,0.02,0.16]]}]},
+  // The Drowned Prior leaving: his mouth opens at 0.1 s, he sinks from 0.65 s, the water shuts over him at 0.95 s.
+  // A · one long drowned wail that goes under with him: it sags, the water muffles it, then closes with a low gulp
+  pgone_a:{vol:1.021,rev:0.28,layers:[{wave:'sawtooth',f0:260,f1:330,drop:0.2,dur:0.6,att:0.1,vol:0.36,at:0.08,bp:900,bp1:760,fdur:0.5,q:2.6,vib:[5,45]},{wave:'sawtooth',f0:268,f1:341,drop:0.2,dur:0.55,att:0.12,vol:0.22,at:0.1,bp:1500,bp1:1100,fdur:0.5,q:4,vib:[5.6,50]},
+    {wave:'sawtooth',f0:330,f1:165,drop:0.85,dur:0.5,att:0.3,vol:0.4,at:0.26,bp:860,bp1:360,fdur:0.75,q:2.2,vib:[5,60]},{wave:'sine',f0:460,f1:210,drop:0.16,dur:0.18,att:0.02,vol:0.26,at:0.97},{wave:'noise',bp:520,bp1:260,fdur:0.25,q:1.1,dur:0.26,att:0.03,vol:0.42,at:0.94}]},
+  // B · the drowned take him: the voices from his hands groan together, the water drags down hard and slaps shut
+  pgone_b:{vol:1.330,rev:0.24,layers:[{wave:'sawtooth',f0:128,f1:100,drop:0.9,dur:0.75,att:0.14,vol:0.36,at:0.08,bp:480,q:3,vib:[4,60]},{wave:'sawtooth',f0:171,f1:120,drop:0.9,dur:0.75,att:0.18,vol:0.28,at:0.12,bp:620,q:3.5,vib:[5,70]},{wave:'sawtooth',f0:215,f1:140,drop:0.9,dur:0.65,att:0.2,vol:0.2,at:0.16,bp:860,q:4,vib:[4.4,80]},
+    {wave:'noise',bp:900,bp1:280,fdur:0.35,q:1.8,dur:0.2,att:0.2,vol:0.4,at:0.62,trem:[13,0.6]},{wave:'noise',bp:700,q:0.9,dur:0.18,att:0.015,vol:0.45,at:0.94},{wave:'sine',f0:440,f1:190,drop:0.14,dur:0.15,att:0.006,vol:0.2,at:0.95}]},
+  // The Bellringer leaving: he howls at 0.08 s, slams the bell at 0.42 s (its own sound, boss_toll), melts away 0.9-1.3 s.
+  // A · a hoarse howl cut off by the bell, then he comes apart like cold ash, dry flakes thinning to nothing
+  bgone_a:{vol:1.241,rev:0.2,layers:[{wave:'sawtooth',f0:120,f1:205,drop:0.14,dur:0.2,att:0.05,vol:0.5,at:0.06,bp:640,bp1:900,fdur:0.2,q:1.7,drive:2.5,trem:[27,0.6]},{wave:'sawtooth',f0:124,f1:211,drop:0.14,dur:0.2,att:0.06,vol:0.26,at:0.06,bp:1350,q:3},
+    {wave:'noise',bp:1500,bp1:900,fdur:0.5,q:1.5,dur:0.42,att:0.1,vol:0.34,at:0.86,trem:[37,1]},{wave:'noise',bp:700,q:1.4,dur:0.35,att:0.08,vol:0.24,at:0.88,trem:[23,1]}]},
+  // B · the same howl, then the dark takes him: his voice falls away from you, hollow and far off
+  bgone_b:{vol:1.021,rev:0.42,layers:[{wave:'sawtooth',f0:120,f1:205,drop:0.14,dur:0.2,att:0.05,vol:0.5,at:0.06,bp:640,bp1:900,fdur:0.2,q:1.7,drive:2.5,trem:[27,0.6]},{wave:'sawtooth',f0:124,f1:211,drop:0.14,dur:0.2,att:0.06,vol:0.26,at:0.06,bp:1350,q:3},
+    {wave:'sawtooth',f0:230,f1:125,drop:0.7,dur:0.6,att:0.08,vol:0.4,at:0.84,bp:950,bp1:460,fdur:0.6,q:2.4,vib:[4.5,50]},{wave:'triangle',f0:460,f1:250,drop:0.7,dur:0.5,att:0.1,vol:0.1,at:0.86,vib:[4.5,50]}]},
+  // Townsfolk voices (VB1), first test on the gravedigger: played as his line comes up in the talk panel.
+  // One mumbled syllable: an old, gravelly voice through a vowel. TALK_MUMBLE strings them into a few made-up words.
+  dig_syl:{vol:0.900,rev:0.05,layers:[{wave:'sawtooth',f0:128,f1:114,drop:0.07,dur:0.075,att:0.014,vol:0.5,bp:560,bp1:760,fdur:0.07,q:2.6,drive:1.5,trem:[38,0.35]},{wave:'sawtooth',f0:129,f1:115,drop:0.07,dur:0.065,att:0.014,vol:0.3,bp:1180,bp1:980,fdur:0.07,q:4}]},
+  // B · one gruff "hrrm" and nothing else
+  dig_hrm:{vol:0.975,rev:0.06,layers:[{wave:'sawtooth',f0:104,f1:122,drop:0.12,dur:0.15,att:0.03,vol:0.5,bp:480,bp1:700,fdur:0.15,q:2.2,drive:2,trem:[27,0.7]},{wave:'sawtooth',f0:122,f1:92,drop:0.26,dur:0.25,att:0.03,vol:0.42,at:0.17,bp:620,bp1:400,fdur:0.25,q:2.4,drive:1.5,trem:[24,0.5]},{wave:'sawtooth',f0:122,f1:92,drop:0.26,dur:0.2,att:0.03,vol:0.14,at:0.17,bp:1150,q:4}]}
 };
+// [seconds from the start, pitch]: two short "words" and a last one that sinks
+const TALK_MUMBLE=[[0,1],[0.12,1.14],[0.23,0.94],[0.42,1.08],[0.54,1.2],[0.66,0.98],[0.79,0.84]];

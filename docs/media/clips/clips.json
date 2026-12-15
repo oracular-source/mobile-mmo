@@ -15918,5 +15918,215 @@
   "file": "v0.560-snd-shade.mp4",
   "title": "Shadow Bolt with the area",
   "note": "In the game."
+ },
+ {
+  "version": "v0.562",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: cult, vanishing bosses, first voice",
+  "answered": null,
+  "ask": [
+   "Heal: A or B?"
+  ],
+  "file": "v0.562-snd-mend-solo.mp4",
+  "title": "Heal, take A",
+  "note": "A dark hymn. Two low voices step up together and settle."
+ },
+ {
+  "version": "v0.562",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: cult, vanishing bosses, first voice",
+  "answered": null,
+  "ask": null,
+  "file": "v0.562-snd-mend-b.mp4",
+  "title": "Heal, take B",
+  "note": "The wound knits shut. Four wet stitches, then one hollow reed note."
+ },
+ {
+  "version": "v0.562",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: cult, vanishing bosses, first voice",
+  "answered": null,
+  "ask": null,
+  "file": "v0.562-snd-mend.mp4",
+  "title": "Heal, take A with the room",
+  "note": "The same take with the area sounds."
+ },
+ {
+  "version": "v0.562",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: cult, vanishing bosses, first voice",
+  "answered": null,
+  "ask": [
+   "Ember Brand: A or B? And do you want the sparks as the ring appears, so you can hear it coming?"
+  ],
+  "file": "v0.562-snd-brand-solo.mp4",
+  "title": "Ember Brand, take A",
+  "note": "The ground erupts. A thump, a short roar of fire, embers pattering down."
+ },
+ {
+  "version": "v0.562",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: cult, vanishing bosses, first voice",
+  "answered": null,
+  "ask": null,
+  "file": "v0.562-snd-brand-b.mp4",
+  "title": "Ember Brand, take B",
+  "note": "A branding iron. It stamps down, then the ground sears and spits."
+ },
+ {
+  "version": "v0.562",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: cult, vanishing bosses, first voice",
+  "answered": null,
+  "ask": null,
+  "file": "v0.562-snd-brand-lit.mp4",
+  "title": "Ember Brand, take A plus sparks",
+  "note": "Small sparks run round the ring when it first appears."
+ },
+ {
+  "version": "v0.562",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: cult, vanishing bosses, first voice",
+  "answered": null,
+  "ask": null,
+  "file": "v0.562-snd-brand.mp4",
+  "title": "Ember Brand, take A with the area",
+  "note": "The same take with the area sounds."
+ },
+ {
+  "version": "v0.562",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: cult, vanishing bosses, first voice",
+  "answered": null,
+  "ask": [
+   "Fire Ring: A or B?"
+  ],
+  "file": "v0.562-snd-ring-solo.mp4",
+  "title": "Fire Ring, take A",
+  "note": "Lamp oil catching. One soft, wide whump that flutters out."
+ },
+ {
+  "version": "v0.562",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: cult, vanishing bosses, first voice",
+  "answered": null,
+  "ask": null,
+  "file": "v0.562-snd-ring-b.mp4",
+  "title": "Fire Ring, take B",
+  "note": "The wisp cries out as it lets go, then a spray of sparks."
+ },
+ {
+  "version": "v0.562",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: cult, vanishing bosses, first voice",
+  "answered": null,
+  "ask": null,
+  "file": "v0.562-snd-ring.mp4",
+  "title": "Fire Ring, take A with the room",
+  "note": "The same take with the area sounds."
+ },
+ {
+  "version": "v0.562",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: cult, vanishing bosses, first voice",
+  "answered": null,
+  "ask": [
+   "Prior vanishing: A or B?"
+  ],
+  "file": "v0.562-snd-pgone-solo.mp4",
+  "title": "Prior vanishes, take A",
+  "note": "One long wail that goes under with him, then a low gulp."
+ },
+ {
+  "version": "v0.562",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: cult, vanishing bosses, first voice",
+  "answered": null,
+  "ask": null,
+  "file": "v0.562-snd-pgone-b.mp4",
+  "title": "Prior vanishes, take B",
+  "note": "The drowned voices from his hands groan together, and the water drags him down."
+ },
+ {
+  "version": "v0.562",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: cult, vanishing bosses, first voice",
+  "answered": null,
+  "ask": null,
+  "file": "v0.562-snd-pgone.mp4",
+  "title": "Prior vanishes, take A with the room",
+  "note": "The same take with the area sounds."
+ },
+ {
+  "version": "v0.562",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: cult, vanishing bosses, first voice",
+  "answered": null,
+  "ask": [
+   "Bellringer vanishing: A or B?"
+  ],
+  "file": "v0.562-snd-bgone-solo.mp4",
+  "title": "Bellringer vanishes, take A",
+  "note": "A hoarse howl, the bell, then he comes apart like dry ash."
+ },
+ {
+  "version": "v0.562",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: cult, vanishing bosses, first voice",
+  "answered": null,
+  "ask": null,
+  "file": "v0.562-snd-bgone-b.mp4",
+  "title": "Bellringer vanishes, take B",
+  "note": "The same howl and bell, then his voice falls away into the dark."
+ },
+ {
+  "version": "v0.562",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: cult, vanishing bosses, first voice",
+  "answered": null,
+  "ask": null,
+  "file": "v0.562-snd-bgone.mp4",
+  "title": "Bellringer vanishes, take A with the room",
+  "note": "The same take with the area sounds."
+ },
+ {
+  "version": "v0.562",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: cult, vanishing bosses, first voice",
+  "answered": null,
+  "ask": [
+   "Gravedigger: A, B or neither? Your pick sets the style for the whole town."
+  ],
+  "file": "v0.562-snd-voice-a.mp4",
+  "title": "Gravedigger, take A",
+  "note": "A short mumble in made-up words, like Animal Crossing but old and gravelly."
+ },
+ {
+  "version": "v0.562",
+  "date": "2026-12-14",
+  "lane": "sound",
+  "tag": "Sound: cult, vanishing bosses, first voice",
+  "answered": null,
+  "ask": null,
+  "file": "v0.562-snd-voice-b.mp4",
+  "title": "Gravedigger, take B",
+  "note": "One gruff \"hrrm\" and nothing else."
  }
 ]
