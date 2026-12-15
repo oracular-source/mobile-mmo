@@ -396,15 +396,24 @@ function p8Img(view,e){
 // arm, each in front of or behind the body as that view needs (PLAYER_DIRS[cls].arm, from tools/player_dirs_armed.py).
 // Drawn on one grid like the approved draft: what's behind goes first, outlines only fill empty pixels, his fist closes
 // over the sword's grip, the shield covers the hand. The canvas grows evenly left and right, and at the top; feet stay put.
+// A weapon turned to an angle as points round the grip ([x, y, letter]; the grip pixel itself is left out: the fist closes
+// over it). Blades lean pixel by pixel; a head on a shaft (mace, scepter, spear) keeps its own picture and moves with the line.
+const P8_BLADE={sword:1,rapier:1,dagger:1};
+function p8Turn(wt,L,deg){const R=tiltRows(L[0],L[1],deg,!!P8_BLADE[wt]),gx=R.rows[R.gr].search(/[oOIi]/),o=[];
+  R.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){if(r[x]==='.')continue;let u=x-gx,v=y-R.gr;for(let n=((R.k%4)+4)%4;n>0;n--)[u,v]=[-v,u];
+    if(u||v)o.push([u,v,r[x]])}});return o}
+// The colour a shield shows where its drawing marks the hand (H): its wood, or whatever is painted right beside the mark.
+function p8Hand(L){const r=L.g.find(r=>r.indexOf('H')>=0);return L.p.q||L.p[r[r.indexOf('H')-1]]||L.p.p}
 function p8Arm(rows,pal,view,A,cls,wid,ol){
   const P=new Map(),key=(x,y)=>(x+64)*256+y+64,INK='#0b0a0f',items=[];
   rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.'&&pal[r[x]])P.set(key(x,y),pal[r[x]])});
-  if(wid){const t=ITEMS[wid],T=WEAPON_LOOKS[t.wt],L=T[t.look]||T[Math.min(4,t.look)],g=A.w[view];items.push({g:L[0],hx:L[0][L[1]].length>>1,hy:L[1],p:weaponPal(cls,wid),x:g[0],y:g[1],f:g[2],fist:1})}
+  if(wid){const t=ITEMS[wid],T=WEAPON_LOOKS[t.wt],L=T[t.look]||T[Math.min(4,t.look)],g=A.w[view];items.push({pts:p8Turn(t.wt,L,g[3]||0),p:weaponPal(cls,wid),x:g[0],y:g[1],f:g[2],fist:1})}
   if(ol){const O=OFFHAND_LOOKS[cls],pink=ol[0]==='p',n=pink?1:+ol,L=O.looks[n]||O.looks[1],s=A.o[view],g=s[0]==='face'?L.g:A.sh[s[0]][n],hy=g.findIndex(r=>r.indexOf('H')>=0);
-    items.push({g:g,hx:g[hy].indexOf('H'),hy:hy,p:pink?pinkPal(L.p,OFFHAND_PINK[ol.slice(1)]||OFFHAND_PINK.mal):L.p,x:s[1],y:s[2]+s[4],f:s[3]})}
+    const hx=g[hy].indexOf('H'),p=pink?pinkPal(L.p,OFFHAND_PINK[ol.slice(1)]||OFFHAND_PINK.mal):L.p,q=[];
+    g.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')q.push([x-hx,y-hy,r[x]])});
+    items.push({pts:q,p:Object.assign({},p,{H:p8Hand({g:L.g,p:p})}),x:s[1],y:s[2]+s[4],f:s[3]})}
   items.sort((a,b)=>a.f-b.f).forEach(q=>{const pts=new Map(),grip=q.fist?key(q.x,q.y):-1;
-    q.g.forEach((r,y)=>{for(let x=0;x<r.length;x++){const gr=x===q.hx&&y===q.hy;if(r[x]==='.'||(gr&&q.fist))continue;
-      pts.set(key(q.x+x-q.hx,q.y+y-q.hy),q.p[r[x]==='H'?'q':r[x]]||INK)}});
+    q.pts.forEach(t=>pts.set(key(q.x+t[0],q.y+t[1]),q.p[t[2]]||INK));
     const had=new Set(P.keys());
     pts.forEach((c,k)=>[k+256,k-256,k+1,k-1].forEach(o=>{if(!had.has(o)&&!pts.has(o)&&o!==grip)P.set(o,INK)}));
     pts.forEach((c,k)=>{if(q.f||!had.has(k))P.set(k,c)})});
@@ -437,18 +446,17 @@ function p8Swing(G,view,beat,leg){
     pal=Object.assign({},RAG15_COMMON,PLAYER15[cls].c,dressPal(cls,lk)),rows=dress(SW.top.concat(A.V[view]['sab'[leg]].slice(13)),cls,lk);
   rows.forEach((r,y)=>{const up=y<13;for(let x=0;x<r.length;x++)if(pal[r[x]])P.set(key(x+(up?sx:0),y+(up?sy:0)),pal[r[x]])});
   if(sy<0)for(let x=0;x<rows[12].length;x++){const c=pal[rows[12][x]];if(c&&!P.has(key(x,12)))P.set(key(x,12),c)} // leaning away: close the gap at his belt
-  const arm=new Map(b.a.map((q,i)=>[key(q[0],q[1]),pal[i===b.a.length-1?'S':'s']])),fist=b.a[b.a.length-1],
-    it=ITEMS[wid],T=WEAPON_LOOKS[it.wt],L=T[it.look]||T[Math.min(4,it.look)],wp=weaponPal(cls,wid),R=tiltRows(L[0],L[1],b.d,true),
-    gx=R.rows[R.gr].search(/[oOIi]/),sword=new Map();
-  R.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){if(r[x]==='.')continue;let u=x-gx,v=y-R.gr;for(let n=((R.k%4)+4)%4;n>0;n--)[u,v]=[-v,u];
-    if(u||v)sword.set(key(fist[0]+u,fist[1]+v),wp[r[x]]||INK)}});
+  // his arm: bare skin, or a sleeve (sw.arm = its letter) in whatever colours his chest piece has
+  const slv=A.sw.arm?dress(['H'+A.sw.arm],cls,lk)[0][1]:'s',arm=new Map(b.a.map((q,i)=>[key(q[0],q[1]),pal[i===b.a.length-1?'S':slv]])),fist=b.a[b.a.length-1],
+    it=ITEMS[wid],T=WEAPON_LOOKS[it.wt],L=T[it.look]||T[Math.min(4,it.look)],wp=weaponPal(cls,wid),sword=new Map();
+  p8Turn(it.wt,L,b.d).forEach(t=>sword.set(key(fist[0]+t[0],fist[1]+t[1]),wp[t[2]]||INK));
   const trail=new Map(),len=L[1];
   if(b.t!=null)for(let i=0;i<=40;i++){const u=i/40,a=(b.d+(b.t-b.d)*(0.16+0.84*u))*Math.PI/180,x=fist[0]+Math.round(Math.sin(a)*len),y=fist[1]-Math.round(Math.cos(a)*len);
     let near=false;for(let p=-1;p<=1;p++)for(let q=-1;q<=1;q++)if(sword.has(key(x+p,y+q)))near=true; // a gap behind the blade, or it reads as a hook
     if(!near)trail.set(key(x,y),u<0.5?'#a8a4b4':'#6e6a7a')}
   let sh=null,shF=0;if(ol){const O=OFFHAND_LOOKS[cls],pink=ol[0]==='p',n=pink?1:+ol,K=O.looks[n]||O.looks[1],s=A.o[view],g=s[0]==='face'?K.g:A.sh[s[0]][n],
     hy=g.findIndex(r=>r.indexOf('H')>=0),hx=g[hy].indexOf('H'),sp=pink?pinkPal(K.p,OFFHAND_PINK[ol.slice(1)]||OFFHAND_PINK.mal):K.p;
-    sh=new Map();shF=s[3];g.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')sh.set(key(s[1]+x-hx+sx,s[2]+s[4]+y-hy+sy),sp[r[x]==='H'?'q':r[x]]||INK)})}
+    sh=new Map();shF=s[3];g.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')sh.set(key(s[1]+x-hx+sx,s[2]+s[4]+y-hy+sy),r[x]==='H'?p8Hand({g:K.g,p:sp}):sp[r[x]]||INK)})}
   if(sh&&!shF)p8Lay(P,sh,false);
   if(sh&&shF&&b.f===2){p8Lay(P,sh,true);sh=null} // the sword passes in front of his shield
   if(b.f){p8Lay(P,sword,true);p8Lay(P,arm,true)}else{p8Lay(P,arm,!b.h);p8Lay(P,sword,false)}
