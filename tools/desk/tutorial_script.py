@@ -88,7 +88,7 @@ SCENES = [
   lines=[
    (W, "That's my tower. Lovely inside, I'm told. I mostly sit out here.", 'A wink at buildings you can\'t enter (owner: no interiors).'),
    (W, "This is the stable master. Want a horse someday? Here's who you see.", 'He walks you right up; the stable master stands with the horses in the paddock (owner, Dec 14) and sells the first horse.'),
-   (H, "Nothing in here is free except the smell.", 'NEW, Dec 15: he introduces himself with a joke (owner asked for a clever line; waiting on his verdict).'),
+   (H, "Never look a gift horse in the mouth. Lucky for you, none of these are gifts.", 'NEW, Dec 15, take 2 (the owner turned down the smell joke); waiting on his verdict.'),
    (H, "Save up enough coin and one of these fine steeds could be yours.", ''),
    (W, "That's everyone. Now, that job. The crossroads is crawling with rats. Sell their junk to Marrow.", 'NEW.'),
    (W, "I'll speak through the stone when I need you. Go on. Everyone starts with rats.", 'Quest step 1 starts (tunnel rats + Old Gnawbone).'),
