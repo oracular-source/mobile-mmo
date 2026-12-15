@@ -30,7 +30,16 @@ SW = {
 }
 
 
-BLADE = {}
+# ROUND 2 (owner, Dec 14 21:25: "north and south look like it's bonking with the sword instead of slashing"): round 1 only
+# went straight up and down there. Now three beats: up over the right shoulder, a diagonal CUT across the enemy, and a FOLLOW
+# through to his other side, so the blade travels sideways. B adds a short steel trail along the path the tip just took
+# (flat steel colours, no glow: physical hits never glow). (fist, angle, front, body shift, legs, arm behind him, trail to)
+SLASH = {
+ 's': {'wind': ((2, 5), -27, 0, (0, 0), 's', 0, None), 'cut': ((3, 12), 135, 1, (0, 1), 'a', 0, 235), 'follow': ((9, 10), 108, 2, (0, 1), 'a', 0, 165)},
+ 'n': {'wind': ((12, 6), 135, 1, (0, 0), 's', 0, None), 'cut': ((11, 2), -45, 0, (0, -1), 'a', 0, 55), 'follow': ((3, 5), -90, 0, (0, -1), 'a', 1, -35)},
+}
+SLASH_T = [['wind', 0.2], ['cut', 0.08], ['follow', 0.12]]
+BLADE = {}; STREAK = {}
 
 
 def tilted(rows, gr, deg):
@@ -70,10 +79,13 @@ def no_arm(v, rows, w):
     return [''.join(r) for r in t]
 
 
-def frame(v, kind, V, pal, SHIELD, w, look):
+def frame(v, kind, V, pal, SHIELD, w, look, slash=None, trail=False):
     if kind == 'stand': return {(x - 6 + PAD, y - 6 + PAD): c for (x, y), c in A['compose'](V[v]['s'], pal, v, V['GRIP'], SHIELD, 1, 1).items()}
     sh, wind, strike = SW[v]
     (fist, deg, front), shift, legs = (wind, (0, 0), 's') if kind == 'wind' else (strike[:3], strike[3], strike[4])
+    hide, tr = 0, None
+    if slash:
+        q = SLASH[v][kind]; fist, deg, front, shift, legs, hide, tr = q
     rows = no_arm(v, V[v][legs], w)
     body = {}
     for y, r in enumerate(rows):
@@ -91,6 +103,14 @@ def frame(v, kind, V, pal, SHIELD, w, look):
     srows, sgrip, spal = look
     wp = {(F[0] + x, F[1] + y): spal.get(c, INK) for (x, y), c in tilted(srows, sgrip, deg).items()}
     wp.pop(F, None)
+    streak = {}
+    if trail and tr is not None:                                 # the path the tip just took: thin, darker than the blade, no
+        import math                                              # outline and a gap behind the blade, or it reads as a hook
+        n = 40
+        for i in range(n + 1):
+            u = i / n; r = 9; ang = math.radians(deg + (tr - deg) * (0.16 + 0.84 * u))
+            q = (F[0] + round(math.sin(ang) * r), F[1] - round(math.cos(ang) * r))
+            if q not in wp and not any((q[0] + a, q[1] + b) in wp for a in (-1, 0, 1) for b in (-1, 0, 1)): streak[q] = '#a8a4b4' if u < 0.5 else '#6e6a7a'
     BLADE[(v, kind)] = {(x + PAD, y + PAD): c for (x, y), c in wp.items()}   # the sword alone (drawn again over an enemy in front)
     nb = lambda pts: {(x + a, y + b) for x, y in pts for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))}
     def lay(cur, pts, fr):
@@ -106,9 +126,14 @@ def frame(v, kind, V, pal, SHIELD, w, look):
         sp = {(a[0] + x - hx + sx, a[1] + y - hy + oy + sy): A['SH_PAL']['q' if c == 'H' else c] for y, r in enumerate(g) for x, c in enumerate(r) if c != '.'}
     else: sp = None
     if sp and lv == 'back': cur = lay(cur, sp, False)
+    if front == 2 and sp and lv == 'front': cur = lay(cur, sp, True); sp = None    # the sword passes in front of his shield
     if front: cur = lay(cur, wp, True); cur = lay(cur, arm, True)
+    elif hide: cur = lay(cur, arm, False); cur = lay(cur, wp, False)                # his arm is on the far side of him
     else: cur = lay(cur, arm, v not in ('w',)); cur = lay(cur, wp, False)
     if sp and lv == 'front': cur = lay(cur, sp, True)
+    for q, c in streak.items():
+        if front or q not in cur: cur[q] = c
+    STREAK[(v, kind)] = {(x + PAD, y + PAD): c for (x, y), c in streak.items()}
     return {(x + PAD, y + PAD): c for (x, y), c in cur.items()}
 
 
@@ -138,6 +163,16 @@ def main():
 if __name__ == '__main__' and '--json' not in _a: main()
 
 
+def pack(f, blade, streak={}):
+    b = dict(blade)
+    for (x, y) in list(b):
+        for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)): b.setdefault(q, INK)
+    for q, c in streak.items(): b.setdefault(q, c)
+    cols = sorted(set(f.values()) | set(b.values()) | {INK}); ch = {c: chr(0x100 + i) for i, c in enumerate(cols)}
+    g = lambda d: [''.join(ch[d[(x, y)]] if (x, y) in d else '.' for x in range(CW)) for y in range(CH)]
+    return {'rows': g(f), 'blade': g(b), 'pal': {ch[c]: c for c in cols}}
+
+
 def json_frames(path):
     """The draft frames as {view: {wind|strike: {"rows", "pal", "tip"}}} for tools/showcase/swing_enemy.py, which plays them
     in the real game against an enemy (the game itself doesn't load them yet)."""
@@ -147,12 +182,14 @@ def json_frames(path):
     for v in ORDER:
         out[v] = {}
         for k in ('wind', 'strike'):
-            f = frame(v, k, V, pal, SHIELD, w, look); b = dict(BLADE[(v, k)])
-            for (x, y) in list(b):
-                for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)): b.setdefault(q, INK)
-            cols = sorted(set(f.values()) | set(b.values()) | {INK}); ch = {c: chr(0x100 + i) for i, c in enumerate(cols)}
-            out[v][k] = {'rows': [''.join(ch[f[(x, y)]] if (x, y) in f else '.' for x in range(CW)) for y in range(CH)],
-                         'blade': [''.join(ch[b[(x, y)]] if (x, y) in b else '.' for x in range(CW)) for y in range(CH)], 'pal': {ch[c]: c for c in cols}}
+            out[v][k] = pack(frame(v, k, V, pal, SHIELD, w, look), BLADE[(v, k)])
+        out[v]['seq'] = [['wind', 0.2], ['strike', 0.08]]
+    if '--slash' in _a:
+        out = {}
+        for v in ('n', 's'):
+            for tag, tr in (('A', False), ('B', True)):
+                e = out[v + tag] = {'seq': SLASH_T}
+                for k, _ in SLASH_T: e[k] = pack(frame(v, k, V, pal, SHIELD, w, look, True, tr), BLADE[(v, k)], STREAK[(v, k)])
     json.dump(out, open(path, 'w'))
 
 

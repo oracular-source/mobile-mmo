@@ -3,15 +3,55 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.533",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.533-p8s3-swing-cskel-ns-slow.gif",
+   "title": "DRAFT north and south redrawn as slashes, slowed",
+   "note": "Top: north. Bottom: south. Left = A, plain. Right = B, with a thin steel trail behind the blade. Up over the right shoulder, a diagonal cut across the skeleton, then through to his other side.",
+   "ask": [
+    "Does it slash now, north and south?",
+    "A (plain) or B (steel trail)? If B, every direction gets the trail."
+   ]
+  },
+  {
+   "version": "v0.533",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.533-p8s3-swing-cskel-ns.gif",
+   "title": "Same, true game speed",
+   "note": "Top: north. Bottom: south. Left A, right B. The new follow-through adds 0.12 seconds after the hit."
+  },
+  {
+   "version": "v0.533",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.533-p8s3-swing-wolf-ns-slow.gif",
+   "title": "On a wolf, slowed",
+   "note": "Top: north. Bottom: south. Left A, right B."
+  },
+  {
+   "version": "v0.533",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.533-p8s3-swing-wolf-ns.gif",
+   "title": "On a wolf, true game speed",
+   "note": "Top: north. Bottom: south. Left A, right B."
+  },
+  {
    "version": "v0.532",
    "date": "2026-12-14",
    "tag": "Character: 8-direction pilot",
    "lane": "animation",
    "file": "v0.532-p8s2b-swing-cskel-front-slow.gif",
    "title": "DRAFT on a skeleton, front four, slowed",
-   "note": "Top: west, south-west. Bottom: south, south-east. Filmed in the real game at real fighting distance, with the real hit marks and damage. The blade is drawn over an enemy standing in front of him, so you see it land.",
+   "note": "Top: west, south-west. Bottom: south, south-east. Filmed in the real game at real fighting distance, with the real hit marks and damage. The blade is drawn over an enemy standing in front of him, so you see it land. Owner: south bonks instead of slashing; redrawn in the next round.",
    "ask": [
-    "Does each hit look like it lands on the skeleton? Name any that miss.",
+    "Do west, south-west and south-east look right?",
     "Sword drawn over the enemy on the hit: keep it?"
    ]
   },
@@ -22,10 +62,11 @@
    "lane": "animation",
    "file": "v0.532-p8s2b-swing-cskel-back-slow.gif",
    "title": "DRAFT on a skeleton, back four, slowed",
-   "note": "Top: north-west, north. Bottom: north-east, east.",
+   "note": "Top: north-west, north. Bottom: north-east, east. Owner: north bonks instead of slashing; redrawn in the next round.",
    "ask": [
     "Does each hit look like it lands? North is the hardest to see: his head covers part of the swing."
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.532",
@@ -212,53 +253,6 @@
    "lane": "animation",
    "file": "v0.509-p8a5-warrior-turntable.gif",
    "title": "Round 5 turning in place",
-   "note": "Standing, one view at a time round the clock.",
-   "answered": true
-  },
-  {
-   "version": "v0.501",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.501-p8a4-warrior-both-walk8.gif",
-   "title": "Armed Warrior round 4 (your pixel marks)",
-   "note": "From your marks on the Art 1 pixel notes page: the shield always covers his hand (no hand pixel showing through it), hangs lower with the hand in its middle, from behind its rim runs straight down beside his hand (not up by his head), facing east it sits over his near hand, facing west it's behind him (sword and shield no longer on the same side).",
-   "ask": [
-    "Better? Anything left to mark on the Art 1 pixel notes page (it now shows round 4)?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.501",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.501-p8a4-warrior-turntable.gif",
-   "title": "Round 4 turning in place",
-   "note": "Standing, one view at a time round the clock.",
-   "answered": true
-  },
-  {
-   "version": "v0.498",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.498-p8a3-warrior-both-walk8.gif",
-   "title": "Armed Warrior round 3: one line of shield from behind",
-   "note": "Your note: without the shield he looks like it's just gone. Now from behind (north, north-west) one line of the shield's rim shows past his side, on his shield arm; north-east keeps its sliver; the rest as round 2 (held ahead, full face only from the front). Mark exact pixels on the new Art 1 pixel notes page.",
-   "ask": [
-    "Does the rim line from behind read as his shield?",
-    "Anything to mark on the Art 1 pixel notes page?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.498",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot",
-   "lane": "animation",
-   "file": "v0.498-p8a3-warrior-turntable.gif",
-   "title": "Round 3 turning in place",
    "note": "Standing, one view at a time round the clock.",
    "answered": true
   }
