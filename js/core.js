@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id);
 const cv=$('c'),cx=cv.getContext('2d');
 // The world draws straight onto the screen canvas, scaled up by whole steps (v0.45). It used to draw on a small
 // low-res canvas that was then blown up, which made the camera move in whole game pixels: diagonal walking stair-stepped.
-const lx=cx;
+let lx=cx; // let, not const: FL1 (render.js) points it at a spare canvas for a moment to catch who stands in front of a flame
 // Owner's Windows Firefox (Nov 29, graphics check page): off-screen canvases 256 px and up lose everything drawn on them with
 // fillRect/drawImage (they read back 0,0,0,0), only putImageData survives; WebGL is unavailable there too. That's Firefox
 // moving big canvases onto a graphics card path that fails silently, and it painted the ground, lights and minimap black.

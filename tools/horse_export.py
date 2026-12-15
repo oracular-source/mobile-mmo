@@ -3,7 +3,7 @@ js/data/horses.js, so the game draws exactly what the drafts showed.
 python3 tools/horse_export.py
 
 Out: HORSE_PAL (one shared palette, a character per colour) and HORSES: coats chestnut / bay / grey (stand, alert, swish,
-graze, walk) for the paddock, and 'ridden' (the saddled chestnut with the stirrup taken up for a rider: stand, trot)
+graze, walk, toss) for the paddock, and 'ridden' (the saddled chestnut with the stirrup taken up for a rider: stand, trot)
 for your mount. Each frame is 35 x 26 text rows, facing right, hooves on the bottom row. Also RIDE_FIX (LEG_FIX) and
 HORSE_T (frame times in ms)."""
 import json, os, sys
@@ -24,7 +24,7 @@ def main():
     sets = {}
     for c in hd.COATS:
         F = hd.frames(c)
-        sets[c] = {k: F[k] for k in ('stand', 'alert', 'swish', 'graze', 'walk')}
+        sets[c] = {k: F[k] for k in ('stand', 'alert', 'swish', 'graze', 'walk', 'toss')}   # toss: the snort (HS1, 28 rows tall)
     hd.RIDER_ON = True
     F = hd.frames('chestnut', hd.ridden_tack)
     sets['ridden'] = {'stand': F['stand'], 'trot': F['trot']}
@@ -43,7 +43,8 @@ def main():
         's_front_stand': [mask(g, lambda x, y, g=g: (x, y) in g.front) for g in S['stand']],
         's_front_trot': [mask(g, lambda x, y, g=g: (x, y) in g.front) for g in S['trot']]})
     cols = []
-    for s in sets.values():
+    # the toss frames' new colours (the breath) go last, so adding them didn't re-letter every older frame
+    for s in [{k: v for k, v in s.items() if k != 'toss'} for s in sets.values()] + [{'toss': s['toss']} for s in sets.values() if 'toss' in s]:
         for fr in s.values():
             for g in fr:
                 for row in g:
@@ -59,6 +60,7 @@ def main():
           "'use strict';",
           'const HORSE_PAL=' + json.dumps(pal, separators=(',', ':')) + ';',
           'const HORSE_T={walk:110,trot:70,swish:90,graze:450}; // ms a frame (owner, Nov 28: the faster trot)',
+          'const HORSE_TOSS=[140,200,240,180]; // ms each frame of the snort and head toss (HS1): start up, flung up with the snort, held while the breath blows out, back down',
           'const RIDE_LEG=' + json.dumps(RIDE_LEG, separators=(',', ':')) + '; // [leg rows, body ends this many rows above the feet] per class (owner-approved seat)',
           'const HORSE_NS={w:21,h:26,sSeat:%d,nSeat:6,sLegX:[4,5,15,16],nLegX:[2,3,17,18],nFlap:%s}; // north/south views: seat row (the rider\'s lowest row, before the bob), leg columns; north: the row the rider\'s legs start under, per ridden frame' % (hs.SEAT + hs.OY, json.dumps(NFLAP, separators=(',', ':'))),
           'const HORSES={']

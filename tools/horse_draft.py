@@ -105,6 +105,7 @@ def body(pose):
             legs[side] |= line(root, j, 2) | line((root[0] - 0.5, root[1] - 1), root, 3) | line(j, hoof, 1)   # owner notes: no knobbly joint bump
             hx, hy = int(math.floor(hoof[0])), int(math.floor(hoof[1])) + 1
             legs['hoof' if side == 'near' else 'hooffar'] |= {(hx, hy), (hx + 1, hy)}
+    if pose.get('toss'): toss(P, pose['toss'])
     by, hy = pose.get('by', 0), pose.get('hy', 0)
     def sh(px, d): return {(x, y + d) for (x, y) in px} if d else px
     for k in ('body', 'tail'): P[k] = sh(P[k], by)
@@ -113,6 +114,33 @@ def body(pose):
     P['mf'] = pose.get('mf')     # mane flow frame (None = still)
     P.update(legs)
     return P
+
+# The snort and head toss (card HS1, owner Dec 14): built on the alert pose (head already up one row), the head swings
+# up and back round the poll like a hinge (the nose comes up, the ears go back over the neck), the nostril flares and a
+# little puff of breath blows out of it, then the head comes back down. Model sheet: the head is the SAME polygon and the
+# same feature pixels as the stand/alert head, only turned and moved (never redrawn bigger or smaller); the neck's top
+# edge follows the head so the two stay joined. References ("pixel horse idle", "video game horse snort", real horses):
+# a snort goes with a raised head and flared nostrils; a head shake is a turn round the poll, not a straight lift.
+TOSS_PIVOT = (26.0, 1.0)        # the poll, just behind the ear, in shape coordinates of the alert pose
+def toss(P, t):
+    """t = (angle in degrees, nose up is negative; dx; dy; puff stage 0-3). Turns and moves the head and its features."""
+    ang, dx, dy, puff = t; a = math.radians(ang); ca, sa = math.cos(a), math.sin(a); cx, cy = TOSS_PIVOT
+    hy = P.get('ady', 0)
+    def tf(x, y): X, Y = x - cx, y - cy; return (cx + X * ca - Y * sa + dx, cy + X * sa + Y * ca + dy)
+    def tpx(px): return {tuple(int(math.floor(v)) for v in tf(x + .5, y + .5)) for (x, y) in px}
+    P['head'] = poly([tf(x, y) for (x, y) in [(24.4, 1.6 + hy), (26.6, 1.0 + hy), (28.4, 3.0 + hy), (32.0, 7.2 + hy), (32.0, 9.0 + hy), (30.2, 9.8 + hy), (27.2, 7.8 + hy), (25.4, 6.4 + hy)]])
+    P['neck'] = poly([(17.4, 8.6), (20.0, 5.4), tf(22.8, 2.8 + hy), tf(25.4, 1.8 + hy), tf(27.0, 4.6 + hy), tf(26.2, 7.4 + hy), (25.6, 8.0), (24.6, 12.8), (20.5, 13.0)])
+    for k in ('ear', 'forelock', 'eye', 'muzzle', 'jaw'): P[k] = tpx(P[k])
+    P['head'] |= P['muzzle'] | P['jaw']
+    n = tpx(P['nostril']); P['nostril'] = n
+    if puff: n2 = tpx({(31, 7 + hy)}); P['flare'] = n2 - n   # flared: the nostril opens a pixel wider
+    P['tf'] = tf
+    # the breath: pale wisps just in front of and below the nostril, blowing forward and thinning out
+    nx, ny = max(n)
+    P['puff'] = [(nx + x, ny + y, e) for (x, y, e) in {1: [(2, 1, 0), (3, 1, 1)],
+                 2: [(2, 1, 0), (3, 1, 0), (3, 2, 0), (2, 2, 1), (4, 1, 1), (4, 2, 1)],
+                 3: [(2, 1, 1), (3, 2, 0), (3, 1, 1), (3, 3, 1)]}.get(puff, [])]
+PUFF = ('#eef2f4', '#b4bcc4')     # breath: bright core, thin edge
 
 COATS = {   # C base, L light, c shade, d deep shade, M mane/tail, Mh mane light, H hoof, n muzzle, b blaze, s socks (lower leg)
     'chestnut': dict(C='#8c4a24', L='#b06a38', c='#6a3418', d='#4a220e', M='#c8a868', Mh='#e4cc90', H='#2a2018', n='#5a3428', b='#e8e0d0', s=None),
@@ -135,15 +163,16 @@ def paint(P, coat, tack=None):
     put(P['body'], C['C']); put(P['neck'], C['C']); put(P['head'], C['C'])
     # light from above: the top pixel of each column of body / neck / head lighter, the belly two rows darker
     solid = P['body'] | P['neck'] | P['head']
+    o = DY - 1   # these rows were tuned at DY=1 (the shine sits a row up into the top edge); taller frames keep the same look
     for x in range(W):
         col = sorted(y for (X, y) in solid if X == x)
         if col:
-            g[col[0]][x] = C['L']
-            if len(col) > 2 and (x, col[0] + 1) in solid and x < 24: g[col[0] + 1][x] = C['L'] if x % 3 else C['C']
+            g[col[0] + o][x] = C['L']
+            if len(col) > 2 and (x, col[0] + 1) in solid and x < 24: g[col[0] + 1 + o][x] = C['L'] if x % 3 else C['C']
         bel = sorted(y for (X, y) in P['body'] if X == x)
         if bel and bel[-1] >= 13:
-            g[bel[-1]][x] = C['c']
-            if bel[-1] - 1 >= 14: g[bel[-1] - 1][x] = C['c']
+            g[bel[-1] + o][x] = C['c']
+            if bel[-1] - 1 >= 14: g[bel[-1] - 1 + o][x] = C['c']
     put({p for p in P['body'] if p[0] <= 5 and p[1] >= 12}, C['c'])     # back of the thigh in shadow
     put(P['near'], C['C']); put({p for p in P['near'] if p[1] >= GROUND - 4}, C['c'])
     if C['s']: put({p for p in P['near'] if p[1] >= GROUND - 6}, C['s'])
@@ -158,8 +187,9 @@ def paint(P, coat, tack=None):
     if C['b']:   # a blaze: one stripe from the forehead down the front of the face to the nose
         bl = line((27, 1.6), (31.2, 7.2)) if not pose_graze(P) else line((27.2, 15.6), (28.8, 20.6))
         dy = P.get('hdy', 0) + P.get('ady', 0)
+        if P.get('tf'): bl = line(P['tf'](27, 1.6 + P['ady']), P['tf'](31.2, 7.2 + P['ady'])); dy = P.get('hdy', 0)   # turned with a tossed head
         put({(x, y + dy) for (x, y) in bl if (x, y + dy) in P['head']}, C['b'])   # moves with the head so the nose stays white (owner)
-    put(P['jaw'], C['c']); put(P['muzzle'], C['n']); put(P['nostril'], '#0b0a0f'); put(P['eye'], '#0b0a0f')
+    put(P['jaw'], C['c']); put(P['muzzle'], C['n']); put(P['nostril'], '#0b0a0f'); put(P.get('flare', ()), '#0b0a0f'); put(P['eye'], '#0b0a0f')
     if coat == 'grey':   # a few dapples on the barrel and rump
         put({(x, y) for (x, y) in P['body'] if (x * 7 + y * 3) % 11 == 0 and 10 <= y <= 13}, C['c'])
     if tack: tack(g, P)
@@ -172,6 +202,9 @@ def paint(P, coat, tack=None):
                     X, Y = x + dx, y + dy
                     if 0 <= X < W and 0 <= Y < H and g[Y][X] not in (None, '#0b0a0f'):
                         out[y][x] = '#0b0a0f'; break
+    for x, y, e in P.get('puff', ()):   # breath goes on after the outline: a wisp of air has no black edge
+        y += DY
+        if 0 <= x < W and 0 <= y < H and out[y][x] is None: out[y][x] = PUFF[e]
     return out
 
 # Riding tack: saddle on the back behind the withers, blanket under it, girth round the barrel, stirrup, bridle and reins.
@@ -246,7 +279,21 @@ def frames(coat, tack=None):
     F['swish'] = [paint(body(dict(ph=STAND, tail=s)), coat, tack) for s in (0, 1, 2, 1, 0, -1, 0)]
     F['graze'] = [paint(body(dict(ph=STAND, neck='graze', tail=t)), coat, tack) for t in (0, 0, 1, 0)]
     F['alert'] = [paint(body(dict(ph=STAND, neck='alert', ear=e)), coat, tack) for e in (0, 1)]
+    F['toss'] = toss_frames(coat, tack)
     return F
+
+# The toss frames are two rows taller than the others (28, hooves still on the bottom row) so the lifted ears keep
+# their outline; the game draws every frame from its bottom row, so nothing else moves.
+TOSS_UP = 2
+TOSS = [(-6, -1, -0.8, 0),      # 1 the head starts up and back, nostril about to flare (anticipation)
+        (-18, -2.4, -1.4, 1),   # 2 tossed up and back: the snort, a first puff
+        (-20, -2.6, -1.6, 2),   # 3 held at the top, the breath blows out
+        (-8, -1, -0.6, 3)]      # 4 coming back down, the last of the breath drifting away
+def toss_frames(coat, tack=None):
+    global H, DY
+    H0, D0 = H, DY; H, DY = H0 + TOSS_UP, D0 + TOSS_UP
+    try: return [paint(body(dict(ph=STAND, neck='alert', ear=1 if t[3] else 0, toss=t)), coat, tack) for t in TOSS]
+    finally: H, DY = H0, D0
 
 # ---------- the rider ----------
 LEG_FIX = {'shadowknight': 3, 'monk': 3, 'bard': 2, 'necro': 2, 'ranger': 3, 'warrior': 3}   # owner notes, Nov 28: these read a row too long

@@ -3,6 +3,102 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.519",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "file": "v0.519-fl1-campfire.png",
+   "tag": "Flames",
+   "title": "Campfire: standing in front (before | after)",
+   "note": "Left: today, the fire burned on your chest. Right: you stand in front of it, so it hides behind you. Stand behind it and it still shows over you.",
+   "ask": [
+    "Flames read right now when you walk round fires and candles?"
+   ]
+  },
+  {
+   "version": "v0.519",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "file": "v0.519-fl1-brazier.png",
+   "tag": "Flames",
+   "title": "Dungeon 1 brazier (before | after)",
+   "note": "The flame was on your head; now it sits behind you with just the tip over your hair."
+  },
+  {
+   "version": "v0.519",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "file": "v0.519-fl1-pyre.png",
+   "tag": "Flames",
+   "title": "Chapel book pyre (before | after)",
+   "note": "Flame no longer on your chest."
+  },
+  {
+   "version": "v0.519",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "file": "v0.519-fl1-shaft.png",
+   "tag": "Flames",
+   "title": "Dungeon 1 light shaft (before | after)",
+   "note": "The shaft now draws a pale beam slanting down from the upper left with dust drifting in it.",
+   "ask": [
+    "The beam now shows on every light shaft, so the rat tunnel and crypt shafts get it too. Keep it everywhere, or Dungeon 1 only?"
+   ]
+  },
+  {
+   "version": "v0.519",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "file": "v0.519-hs1-paddock.gif",
+   "tag": "Horses",
+   "title": "Paddock horse snorts and tosses its head (true speed)",
+   "note": "Head swings up and back, nostril flares, a little puff of breath, back down. Each horse on its own timer (every 8 to 15 s), with the snort sound on the toss.",
+   "ask": [
+    "Toss reads right? The puff is faint at night; want it brighter?"
+   ]
+  },
+  {
+   "version": "v0.519",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "file": "v0.519-hs1-stable.gif",
+   "tag": "Horses",
+   "title": "Stable horses toss too",
+   "note": "Same toss over the stall doors; the ear tips hide behind the wall at the top, so mostly the nose and puff show."
+  },
+  {
+   "version": "v0.519",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "file": "v0.519-sb1-idle.gif",
+   "tag": "Townsfolk",
+   "title": "Stable master idle",
+   "note": "Flat cap, ginger sideburns, leather jerkin over a white shirt, riding boots, a coiled lead rope he slings over his shoulder and back.",
+   "ask": [
+    "Does he read as the stable master? Any change to his look or idle?"
+   ]
+  },
+  {
+   "version": "v0.519",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "file": "v0.519-sb1-spot.png",
+   "tag": "Townsfolk",
+   "title": "Stable master by the paddock rail",
+   "note": "On the grass between the square and the paddock fence, next to the grazing horse, clear of paths.",
+   "ask": [
+    "Spot right?"
+   ]
+  },
+  {
+   "version": "v0.519",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "file": "v0.519-sb1-panel.png",
+   "tag": "Townsfolk",
+   "title": "His horse panel",
+   "note": "Tap him: one of his lines, then his panel. Before Malrec he says to save up; after Malrec there is a Buy button (12,000, same as before). The wizard no longer sells horses."
+  },
+  {
    "version": "v0.508",
    "date": "2026-12-14",
    "lane": "art2",
@@ -13,7 +109,8 @@
    "ask": [
     "Which bank: A, B or C (or mix parts, e.g. B's copper roof on A)?",
     "Anything on your pick you'd change before it goes in the game?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.508",
@@ -22,7 +119,8 @@
    "tag": "Draft: bank",
    "file": "v0.508-tb1-bank-a.png",
    "title": "Take A: Temple front",
-   "note": "Three wide steps, four white columns, a peaked front with a big gold coin, bronze doors with gold studs, barred lit windows, slate roof with a gold ridge."
+   "note": "Three wide steps, four white columns, a peaked front with a big gold coin, bronze doors with gold studs, barred lit windows, slate roof with a gold ridge.",
+   "answered": true
   },
   {
    "version": "v0.508",
@@ -31,7 +129,8 @@
    "tag": "Draft: bank",
    "file": "v0.508-tb1-bank-b.png",
    "title": "Take B: Merchant guild hall",
-   "note": "Pale dressed stone, a grand arched door up two steps, barred arched windows, lanterns under burgundy coin banners, green copper roof with a coin dormer and gold finials."
+   "note": "Pale dressed stone, a grand arched door up two steps, barred arched windows, lanterns under burgundy coin banners, green copper roof with a coin dormer and gold finials.",
+   "answered": true
   },
   {
    "version": "v0.508",
@@ -40,7 +139,8 @@
    "tag": "Draft: bank",
    "file": "v0.508-tb1-bank-c.png",
    "title": "Take C: Counting house with a vault tower",
-   "note": "Heavy stone front, a round vault door in a deep arch, small barred windows, a tower with a gold dome and coin weathervane, a coin sign on an iron bracket."
+   "note": "Heavy stone front, a round vault door in a deep arch, small barred windows, a tower with a gold dome and coin weathervane, a coin sign on an iron bracket.",
+   "answered": true
   },
   {
    "version": "v0.500",
@@ -179,183 +279,6 @@
     "In-between or today's layout with the new buildings? (My pick: the in-between.)"
    ],
    "answered": true
-  },
-  {
-   "version": "v0.467",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "file": "v0.467-tb1-b-ingame.png",
-   "title": "Take B built in the real game: main street",
-   "note": "The whole town from above with the real ground, walls, trees and buildings at your approved sizes (bank 5 wide, 3-stall stable, taller tower). The street runs from the gate to the square: gem stall and smith on the left, townhouse and bank on the right with Marrow's wagon beside the bank, the tower in its herb garden at the far end, the stable beside it and the paddock off the square. Draft only: buildings are today's art stretched to the new sizes; the real redraw comes after the pick.",
-   "ask": [
-    "Keep the one townhouse, or cut it for a pure Diablo-style town (only places you use)?",
-    "The tower's door faces away from the square here: turn it to face the square (north) in the redraw?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.467",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "file": "v0.467-tb1-b-phone.png",
-   "title": "Take B at phone zoom: gate, square, wizard's garden",
-   "note": "What you'd see walking in: the gate and street, the square round the hearth, then the garden at the end. (The loose horse in the middle shot is a draft hiccup: it wandered out of the paddock.)",
-   "answered": true
-  },
-  {
-   "version": "v0.467",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "file": "v0.467-tb1-c-ingame.png",
-   "title": "Take C built in the real game: two quarters",
-   "note": "Same buildings and sizes. Built out, the inner wall cuts the town in two and leaves big empty lawns in both halves.",
-   "answered": true
-  },
-  {
-   "version": "v0.467",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "title": "B or C",
-   "for": [
-    "v0.467-tb1-b-ingame.png",
-    "v0.467-tb1-c-ingame.png"
-   ],
-   "ask": [
-    "Go with B? (Seeing them built, I've switched to B.)"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.459",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Dungeon 1",
-   "file": "v0.459-cistern-bones.gif",
-   "title": "Skeleton: its real death, played backwards",
-   "note": "Your note: the skeleton now runs its actual death (the same fall into a bone heap) once, off screen, and rises by playing it in reverse: each bone flies back up the path it fell along, the skull lifts off the heap and the body grows back from its feet. 3x. Owner (Dec 14 16:14): fine as a placeholder; reads as crumbs then the body rising, so a later pass builds it from a death like the Skeleton King's (backlog).",
-   "ask": [
-    "Does the reverse read now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.459",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Dungeon 1",
-   "file": "v0.459-cistern-hole.gif",
-   "title": "Corpse on the stone: a hole opens and it climbs out",
-   "note": "On dry flagstone the floor cracks open into a dark hole (broken rim, chips thrown out), the corpse claws up out of it and the hole closes behind it. In the water they still come up out of the water line. 2x.",
-   "ask": [
-    "Hole size and how it closes OK?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.459",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Dungeon 1",
-   "file": "v0.459-cistern-ambush.gif",
-   "title": "The whole ambush with the new rises",
-   "note": "Walk in, all six rise (you liked all six at once).",
-   "answered": true
-  },
-  {
-   "version": "v0.459",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "file": "v0.459-tb1-audit.png",
-   "title": "TB1: every Zone 1 building today",
-   "note": "Crops from the real game. Sheds / wrong size (orange): the bank (3x2 stone box), the wizard tower (small plain cone), the stable (horses spill out of the stalls), the well (as big as a house). Reading fine: forge, townhouse, gem stall, Marrow's wagon, gatehouse, graveyard bell tower, tombs and shack (the chapel is a ruin on purpose).",
-   "ask": [
-    "Agree with the list? Anything else you think reads as a shed?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.459",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "file": "v0.459-tb1-sizes.png",
-   "title": "TB1: new sizes vs today, next to a hero",
-   "note": "Grey = today, orange = target, real pixels x3. Bank 48x50 -> 80x72 (columns, steps, gold sign). Tower 36x80 -> 40x128: still narrow and round, twice as tall, balcony and banners for grandeur; solid only at its round base so you walk far behind it. Stable 80 -> 112 wide: 3 stalls sized to the 35 px horses, heads out over the doors facing south. Well 30 -> 16 wide. Forge +1 tile for an anvil yard.",
-   "ask": [
-    "Sizes OK, or the bank/tower even bigger?",
-    "Stable horses with heads out over the stall doors, facing you: yes?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.459",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "file": "v0.459-tb1-take-a.png",
-   "title": "Take A: same ring, right sizes",
-   "note": "Least change: today's wall and spots, every building resized where it stands. Tight: the bigger bank and stable squeeze the paddock and the square.",
-   "answered": true
-  },
-  {
-   "version": "v0.459",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "file": "v0.459-tb1-take-b.png",
-   "title": "Take B: main street",
-   "note": "Taller town. The gate opens onto a street down to the square: gem stall and smith on the left, bank on the right, the tower at the far end in its own garden, stable beside it, paddock across.",
-   "answered": true
-  },
-  {
-   "version": "v0.459",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "file": "v0.459-tb1-take-c.png",
-   "title": "Take C: bigger town, two quarters",
-   "note": "Wall pushed out about 4 tiles. North: a bigger market square (bank on it, two houses so it feels lived in). An inner hedge with an arch leads to the wizard's grounds: tower in a walled garden, orb at the arch, stable and paddock beside. Longest walk grows from ~14 s to ~18 s.",
-   "answered": true
-  },
-  {
-   "version": "v0.459",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "title": "Layout pick",
-   "for": [
-    "v0.459-tb1-take-a.png",
-    "v0.459-tb1-take-b.png",
-    "v0.459-tb1-take-c.png"
-   ],
-   "ask": [
-    "Which take: A, B, C, or a mix? (My lean: C. A bank that looks important and a tower with grandeur need room the ring doesn't have; the extra 4 s of walking is small for a town you pass through.)",
-    "In any take, move Marrow's wagon beside the bank so the tour is a clean loop (west: gems, smith; east: bank, Marrow; south: tower, stable) instead of crossing the square twice?",
-    "Want more houses or yards (washing line, chickens, a garden plot) so it feels like people live here, or keep it to the shops?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.459",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Draft: Town 1 layout",
-   "title": "Layout pick",
-   "for": [
-    "v0.459-tb1-take-a.png",
-    "v0.459-tb1-take-b.png",
-    "v0.459-tb1-take-c.png"
-   ],
-   "ask": [
-    "Which take: A, B, C, or a mix? (My lean: C. A bank that looks important and a tower with grandeur need room the ring doesn't have; the extra 4 s of walking is small for a town you pass through.)",
-    "In any take, move Marrow's wagon beside the bank so the tour is a clean loop (west: gems, smith; east: bank, Marrow; south: tower, stable) instead of crossing the square twice?",
-    "Want more houses or yards (washing line, chickens, a garden plot) so it feels like people live here, or keep it to the shops?"
-   ]
   }
  ]
 }

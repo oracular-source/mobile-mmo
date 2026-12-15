@@ -26,7 +26,7 @@ function devAct(a){
   else if(a==='wpns'){Object.keys(ITEMS).filter(id=>ITEMS[id].slot==='weapon'&&forMe(id)).sort((x,y)=>(ITEMS[x].look||0)-(ITEMS[y].look||0)).forEach((id,i)=>giveItem(id,1,i));saveInv()}
   else if(a==='rare'){giveItem(pick(RARES));saveInv()}
   else if(a==='boss'){giveItem(pick(BOSS1));saveInv()}
-  else if(a==='malrecdone'){lootMem.first.malrec=1;saveLoot();log('Dev: Malrec counts as killed: the wizard will sell you the horse.','#ff8a80')}
+  else if(a==='malrecdone'){lootMem.first.malrec=1;saveLoot();log('Dev: Malrec counts as killed: the stable master will sell you the horse.','#ff8a80')}
   else if(a==='horsereset'){horseOff('quiet');horse.own=0;saveHorse();mountBtnSync();log('Dev: you no longer own a horse.','#ff8a80')}
   else if(a==='copper5k'){inv.copper+=5000;saveInv();log('Dev: +5000 copper.','#ff8a80')}
   else if(a==='copper'){inv.copper+=500;saveInv();log('Dev: +500 copper.','#ff8a80')}

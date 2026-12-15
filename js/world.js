@@ -107,6 +107,19 @@ function drawGlows(){
     A.objs.forEach(o=>{if(o.kind!=='crypt_mouth')return;const cx=o.x*T+o.w*T/2,cy=(o.y+o.h)*T-8;for(let i=0;i<4;i++){const ph=(time*0.6+i/4)%1;lx.fillStyle=i%2?'#6f8fe0':'#b9cbbf';lx.fillRect(Math.round(cx-8+i*5+Math.sin(time+i)*2),Math.round(cy-ph*22),1,1)}});
     // Dust turning in the daylight shafts (rat tunnel) and rising out of the sinkhole (crossroads).
     (A.motes||[]).forEach((m,j)=>{for(let i=0;i<5;i++){const ph=(time*0.25+i/5+j*0.13)%1;lx.fillStyle=i%2?'#c8c0a8':'#8f8a76';lx.fillRect(Math.round(m.x-6+i*3+Math.sin(time*0.7+i+j)*3),Math.round(m.y-ph*26),1,1)}});
+    // Daylight shafts (FL1, Dec 14; the audit found Dungeon 1's two shafts were only a lit patch with no source): a pale, cold
+    // beam slanting down from the crack above (from the upper left, the game's light direction), narrow at the top, widest
+    // and brightest where it lands, breathing slowly, with dust drifting down through it. 'screen' lightens what's under it.
+    (A.shafts||[]).forEach(s=>{const H=70;if(s.x<camX-40||s.x-H*0.4>camX+VW+10||s.y<camY-10||s.y-H>camY+VH)return;
+      lx.globalCompositeOperation='screen';const br=0.8+0.2*Math.sin(time*0.5+s.ph),bx=i=>s.x-Math.round((H-i)*0.4);
+      for(let i=0;i<H;i++){const t=i/H,w=3+Math.round(t*7),x=bx(i)-(w>>1),y=s.y-H+i;
+        lx.globalAlpha=br*0.20*Math.pow(t,1.3);lx.fillStyle='#cfdcea';lx.fillRect(x,y,w,1);
+        lx.globalAlpha=br*0.08*t;lx.fillRect(x-1,y,1,1);lx.fillRect(x+w,y,1,1)} // a softer fringe each side
+      lx.globalAlpha=0.08*br;lx.fillStyle='#cfdcea';lx.beginPath();lx.ellipse(s.x,s.y,9,4,0,0,6.283);lx.fill(); // where it lands
+      for(let i=0;i<7;i++){const ph=(time*0.06+i/7+s.ph)%1,k=Math.floor(ph*H),w=3+Math.round(ph*7);
+        lx.globalAlpha=0.85*Math.sin(ph*Math.PI)*(0.55+0.45*Math.sin(time*2.3+i*1.7));lx.fillStyle='#f4f8ff';
+        lx.fillRect(Math.round(bx(k)-(w>>1)+((i*3)%w)+Math.sin(time*0.8+i)*1.2),s.y-H+k,1,1)}
+      lx.globalCompositeOperation='source-over';lx.globalAlpha=1});
     // Wolfwood sunbeams (v0.82, owner: the v0.81 smear didn't read). What makes canopy light read: (1) sun flecks, a
     // dapple of bright leaf-shaped spots on the ground that shimmer as the leaves above move; (2) a few crisp, parallel
     // shafts slanting down from the upper left (the game's light direction), brightest where they land and fading out
@@ -894,7 +907,17 @@ function rabbitCover(A,c,minD){const r=6,mn=(minD||0)*(minD||0),cx=Math.floor(c.
   for(let y=Math.max(0,cy-r);y<=Math.min(A.h-1,cy+r);y++){const row=A.rows[y];for(let x=Math.max(0,cx-r);x<=Math.min(A.w-1,cx+r);x++){
     if('TFt'.indexOf(row[x])<0)continue;const tx=x*T+T/2,ty=y*T+T/2,dx=tx-c.x,dy=ty-c.y;if(dx*ax+dy*ay<0)continue;const dd=dx*dx+dy*dy;if(dd>=mn&&dd<bd){bd=dd;best={x:tx,y:ty}}}}
   return best}
+// The snort and head toss (HS1, owner Dec 14), for paddock and stall horses alike. o.snort counts down to the next one
+// (8-15 s, a different start for every horse so they never toss together); when it runs out and the horse is free
+// (ready), o.toss counts up through the 4 toss frames. The snort sound plays as frame 2 comes on (head flung up, the
+// first puff of breath). Not ready (walking, grazing): try again in a second or two.
+function horseToss(o,dt,ready){
+  if(o.toss!=null){const a=HORSE_TOSS[0]/1000;if(o.toss<a&&o.toss+dt>=a)ambCrit('horse',o);o.toss+=dt;if(o.toss*1000>=HORSE_TOSS.reduce((s,v)=>s+v,0))o.toss=null;return}
+  o.snort=(o.snort==null?vr(1,12):o.snort)-dt;if(o.snort>0)return;
+  if(!ready){o.snort=vr(1,3);return}o.snort=vr(8,15);o.toss=0}
+function tossFrame(o){let ms=o.toss*1000;for(let i=0;i<HORSE_TOSS.length;i++){ms-=HORSE_TOSS[i];if(ms<0)return i}return HORSE_TOSS.length-1}
 function updateAreaCritters(A,dt){
+  if(A.stalls)A.stalls.forEach(s=>horseToss(s,dt,Math.hypot(s.x-player.x,s.y-player.y)<150&&player.dead<=0)); // the stable's horses (HS1)
   const wet=A.tint==='earth'||A.tint==='vault'; // underground: rings on the water come from drops off the roof
   const cr=areaCritters(A),inView=(x,y)=>x>camX-16&&x<camX+VW+16&&y>camY-16&&y<camY+VH+16;
   cr.forEach(c=>{const d=Math.hypot(c.x-player.x,c.y-player.y),home=Math.hypot(c.hx-player.x,c.hy-player.y);c.t+=dt;
@@ -944,11 +967,11 @@ function updateAreaCritters(A,dt){
       // few steps (a horse tied at the rail stays put). They're tame: come close and they lift their heads and turn to look at you, they never bolt.
       if(c.coat===undefined){c.coat=(A.crit.filter(q=>q.kind==='horse').indexOf(c))%3;c.pose='graze';c.hop=vr(1,4)}
       c.hop-=dt;if(c.walk>0){c.walk-=dt;const nx=c.x+c.vx*dt,ny=c.y+c.vy*dt;if(blocked(nx+c.dir*16,ny)||blocked(nx-c.dir*16,ny)||blocked(nx,ny)||Math.hypot(nx-c.hx,ny-c.hy)>14||A.crit.some(q=>q!==c&&q.kind==='horse'&&Math.abs(q.x-nx)<36&&Math.abs(q.y-ny)<20)) /* v0.223: the bigger horses (35 long) keep their own room */c.walk=0; /* v0.190: never walk into another horse */else{c.x=nx;c.y=ny}}
-      if(d<150&&player.dead<=0){c.snort=(c.snort==null?vr(2,8):c.snort)-dt;if(c.snort<=0){c.snort=vr(4,10);if(!(c.walk>0)){c.snortT=0.7;ambCrit('horse',c)}}} // (Dec 14, owner) it lifts its head as it snorts
-      if(c.snortT>0)c.snortT-=dt; // snorts now and then (Dec 13)
+      // snorts now and then (Dec 13) and tosses its head as it does (HS1, Dec 14): only standing side-on, never mid-walk or grazing
+      horseToss(c,dt,d<150&&player.dead<=0&&!(c.walk>0)&&c.pose!=='graze'&&!c.ns);
       const near=d<52&&player.dead<=0;
       c.look=near;if(near){c.pose='stand';c.dir=player.x>c.x?1:-1;c.walk=0}
-      else if(c.hop<=0){c.hop=vr(2,6);const r=Math.random();
+      else if(c.hop<=0&&c.toss==null){c.hop=vr(2,6);const r=Math.random();
         if(r<0.45)c.pose='graze';else if(r<0.75)c.pose='stand';else if(c.tied)c.pose='stand';else{const a=Math.random()*6.28;c.vx=Math.cos(a)*9;c.vy=Math.sin(a)*5;c.dir=c.vx>0?1:-1;c.walk=vr(1,2.2);c.pose='stand'}}
       c.swish=Math.sin(time*1.7+c.ph*3)>0.92;
       // a hoof set down on every other frame of the 8-frame walk (owner, Dec 14: sounds on the frames you see)
@@ -1113,9 +1136,9 @@ function nsView(cur,vx,vy){const a=Math.atan2(Math.abs(vy),Math.abs(vx))*180/Mat
 function horseState(c){const ms=time*1000+c.ph*997;
   if(c.walk>0)return[c.ns?c.ns+'_walk':'walk',Math.floor(ms/HORSE_T.walk)];
   if(c.ns)return[c.ns+'_stand',0]; // stopped while walking north or south: stands in that view
+  if(c.toss!=null)return['toss',tossFrame(c)]; // the snort and head toss (HS1)
   if(c.pose==='graze')return['graze',Math.floor(ms/HORSE_T.graze)];
   if(c.swish)return['swish',Math.floor(ms/HORSE_T.swish)];
-  if(c.snortT>0&&!c.ns)return['alert',0]; // head up for the snort (Dec 14)
   if(c.look)return['alert',Math.floor(ms/1400)%4===3?1:0];
   return['stand',0]}
 function critGrid(G,x,y,dir){const w=G[0].length,x0=Math.round(x)-(w>>1),y0=Math.round(y)-G.length;

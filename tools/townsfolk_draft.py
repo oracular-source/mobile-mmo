@@ -106,7 +106,7 @@ NPC['marrow'] = dict(name='Marrow the Peddler', job='Buys junk, sells orbs', gw=
 # (The pack used to run up both sides of his face and read as raised arms.)
 # The wizard (main quest): long white beard to the belt, deep violet robe with gold stars, tall bent hat, a staff
 # with a glowing orb (he talks to you through his scrying orb).
-NPC['wizard'] = dict(name='The wizard', job='Main quest; sells horses on the side', frames=[[
+NPC['wizard'] = dict(name='The wizard', job='Main quest', frames=[[
 "......U...M..",
 ".....UU..MMM.",
 "....UUUU..o..",
@@ -153,12 +153,37 @@ NPC['fisher'] = dict(name='Old Wick', job='Fishes the crossroads creek', gw=29, 
 "...ww..ww....",
 "..OOO..OOO..."]], pal={'H':'#c8a85a','j':'#9a7c40','h':'#9a948a','g':'#9a948a','V':'#4a5a3a','o':'#6e4a2a','r':'#c0302a','w':'#5a4a3a','O':'#3a2e26'})
 
+# The stable master (SB1, Art 2, owner Dec 14 19:05: a new townsfolk who sells the first horse instead of the wizard;
+# stands outside by the paddock rail with the horses, not in the stable). References first ("pixel stable hand", "video
+# game stable master": WoW's stable masters, farm-sim ranchers, Stardew's Marnie): what says horse-keeper at a glance is a
+# flat cap, a leather jerkin over a shirt with the sleeves rolled up, tall riding boots, and a coiled lead rope. The rope is
+# the one shape nobody else in town has, so it carries the read: a pale hemp loop, drawn with no outline (like the fisher's
+# line) so you see the ground through it and it reads as a loop of rope, not a solid ring.
+# Ginger hair and short chops under the cap so he isn't another grey head next to the banker and Old Wick.
+NPC['stable'] = dict(name='Stable master', job='Sells horses', frames=[[
+"....CCCC.....",
+"...CCCCCC....",
+"..cccccccc...",
+"...hssssh....",
+"...sesses....",
+"...ssssss....",
+"....hhhh.....",
+"..bJJbbJJb...",
+".bbjJJJJjbb..",
+".sbjJJJJjbs..",
+".s.jJJJJj.s..",
+"...DDDYDDD...",
+"...wwwwww....",
+"...ww..ww....",
+"...OO..OO....",
+"...OO..OO...."],None], pal={'C':'#6a5e4e','c':'#3e352c','h':'#a8582a','J':'#7a5232','j':'#3a2618','D':'#3a2818','Y':'#c8a040','w':'#5a5448','O':'#33281f','b':'#e4dccb'})
+
 # ---- Draft 2 (owner notes, Nov 28): real idle loops instead of two-frame twitches, drawn on a taller grid so a coin,
 # a lifted hat or sparks can rise above the head. Grid 17 x 24 fill (19 x 26 with outline); the body sits at BX, BY.
 # Glow pixels (GLOW) are drawn without an outline so sparks and motes read as light.
 GW, GH, BX, BY = 17, 24, 2, 8
-GLOW = set('*+~^|qQ')  # | (v0.190): the fisher's line, thin with no outline
-GLOWPAL = {'*':'#fff6c8','+':'#ffe070','~':'#9ad8ff','^':'#d8b0ff','|':'#b8b0a0','q':'#7a5a36','Q':'#a8865a'}  # q/Q (v0.206): the fisher's rod, 1 px, no outline
+GLOW = set('*+~^|qQ{}')  # | (v0.190): the fisher's line, thin with no outline
+GLOWPAL = {'*':'#fff6c8','+':'#ffe070','~':'#9ad8ff','^':'#d8b0ff','|':'#b8b0a0','q':'#7a5a36','Q':'#a8865a','{':'#d4b474','}':'#8e7040'}  # { } (SB1): the stable master's hemp rope, no outline  # q/Q (v0.206): the fisher's rod, 1 px, no outline
 gw=lambda id: NPC[id].get('gw',GW)   # v0.206: the fisher's grid is wider so his rod and line fit to his right
 def frame(id, body_mods=None, over=None, bob=0, drop=()):
     rows=[list(r.ljust(13,'.')) for r in NPC[id]['frames'][0]]
@@ -284,6 +309,29 @@ def loop(id):
             o[(27,fy)]='~' if dip else 'r'
             return frame(id,{},o)
         F=[(scene(22),900),(scene(23),500),(scene(22),900),(scene(23),500),(scene(23,2,True),180),(scene(22,1),160),(scene(21,-1),300),(scene(22),1100)]
+    if id=='stable':  # SB1: the lead rope. Rest: the coil hangs from his right hand (viewer's right) by his boot. He lifts it,
+        # slings it over his shoulder and leaves it there a beat, then slides it back down to his hand and gives it a small
+        # swing, then waits. The ring is { lit hemp on top and left, } shaded bottom and right, no outline (see-through).
+        def ring(x,y,w=4,h=5):          # an oval loop, top-left at body (x,y)
+            o={}
+            for i in range(1,w-1): o[B(x+i,y)]='{'; o[B(x+i,y+h-1)]='}'
+            for j in range(1,h-1): o[B(x,y+j)]='{'; o[B(x+w-1,y+j)]='}'
+            return o
+        tail=lambda x,y,n:{B(x,y+k):'}' for k in range(n)}      # the loose end hanging down
+        low=ring(10,11)                                         # hanging from his hand (hand at body 10,10)
+        swing=ring(11,11)                                       # swung a pixel out
+        armup={(10,10):'.',(10,9):'s',(10,8):'s',(10,7):'b',(9,7):'b'}   # forearm raised, hand at his shoulder
+        lift={**ring(10,5,4,5)}                                 # coil held up at the shoulder
+        shoulder={**ring(8,6,4,6),**tail(11,11,2)}              # over the shoulder: the loop round his upper arm, end hanging
+        F=[(frame(id,{},{**low,**tail(12,15,1)}),1000),
+           (frame(id,armup,lift),200),
+           (frame(id,{},shoulder),1100),
+           (frame(id,armup,lift),180),
+           (frame(id,{},low),160),
+           (frame(id,{},swing),150),
+           (frame(id,{},low),150),
+           (frame(id,{},swing),150),
+           (frame(id,{},{**low,**tail(12,15,1)}),700)]
     if id=='marrow' and F:  # v0.206 (owner: "make the sack bigger, if it'll read"): a tied burlap sack of goods hangs from
         # his left hand on every frame. v0.252 (owner: it looked a little off): the old one was a slanted wedge that painted
         # over his left trouser leg, so sack and leg ran together. Now a pear: a tuft of cloth above his fist, a dark rope
@@ -325,8 +373,9 @@ LINES = {
   'gems': ["An orb, a steady hand and a good eye. That's all enchanting is.", "Plus five is as far as any steel will take it. I've tried.", "Hold still, the light's just right."],
   'bank': ["Your things are safe with me. Safer than with you, out there.", "Deposits, withdrawals. No questions asked. Well, a few.", "Heads I keep it, tails you lose."],
   'marrow': ["Rat whiskers, beetle shells, old bones... bring them to me, I buy it all.", "They say Old Gnawbone ate a whole cart once. Wheels and all.", "Orbs? I've a few. Not cheap, mind."],
-  'fisher': ["Shh. You'll scare the fish.", "Big beetle lives up past the reeds, north-east, by a still pond. Shell like an anvil. I don't fish there any more.", "Twenty years on this creek. Caught a boot once. Good boot."],
-  'wizard': ["Ah, you're up. The dead won't stay buried; my orb will call you when I need you.", "Horses? Yes, I sell them. Don't ask why.", "Mind the orb. It bites."],
+  'fisher': ["Shh. You'll scare the fish.", "Big beetle lives out past the marsh, north-west, by a still pond. Shell like an anvil. I don't fish there any more.", "Twenty years on this creek. Caught a boot once. Good boot."],
+  'stable': ["Fine steeds, every one. Not cheap. Worth every coin.", "Mind the back end of that one. She kicks."],
+  'wizard': ["Ah, you're up. The dead won't stay buried; my orb will call you when I need you.", "Horses? Ask the stable master. I just keep him in business.", "Mind the orb. It bites."],
 }
 def export(path='js/data/townsfolk.js'):
     import json

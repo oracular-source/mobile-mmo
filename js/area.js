@@ -139,35 +139,35 @@ function* buildAreaGen(id){
   // Holes in the tunnel walls: where Old Gnawbone's rats burrow out (the open floor just below each hole).
   for(let y=0;y<h-1;y++)for(let x=0;x<w;x++)if(rows[y][x]==='h'&&A.map[y+1][x]===0)A.holes.push({x:x*T+8,y:(y+1)*T+10,tx:x,ty:y});
   // Lights: torches and lanterns are warm, the crypt mouth is cold.
-  A.objs.forEach(o=>{const cx=o.x*T+(o.ox||0)+o.w*T/2;
+  A.objs.forEach(o=>{const cx=o.x*T+(o.ox||0)+o.w*T/2,nf=A.flames.length;
     // Wall torch (v0.96): hangs on the face of a north wall; its light starts on the floor just in front (never inside the wall).
     if(o.kind==='sconce'){A.lights.push({x:cx,y:(o.y+1)*T+3,r:50,w:32});A.flames.push({x:cx,y:o.y*T+3,big:0})}
     if(o.kind==='torch'){A.lights.push({x:cx,y:o.y*T-6,r:58,w:34});A.flames.push({x:cx,y:o.y*T-4,big:0})}
     if(o.kind==='town_gate'){const m=o.x*T+o.w*T/2,B=(o.y+o.h)*T;[m-22,m+23].forEach(x=>{A.lights.push({x:x,y:B-26,r:48,w:30});A.flames.push({x:x-6,y:B-22,big:0,lamp:1})});A.lights.push({x:m,y:B-6,r:34,w:22})} // v0.168: plus the town's glow through the open arch
-    if(o.kind==='ground_lantern'){A.lights.push({x:o.x*T+8,y:o.y*T+9,r:30,w:24});A.flames.push({x:o.x*T+7,y:o.y*T+10,big:0,tiny:1})} // the gravedigger's lantern, left burning (v0.111)
+    if(o.kind==='ground_lantern'){A.lights.push({x:o.x*T+8,y:o.y*T+9,r:30,w:24});A.flames.push({x:o.x*T+7,y:o.y*T+10,big:0,tiny:1,by:o.y*T+13})} // the gravedigger's lantern, left burning (v0.111)
     if(o.kind==='lantern'){A.lights.push({x:cx,y:o.y*T-4,r:44,w:26});A.flames.push({x:cx,y:o.y*T-1,big:0,lamp:1})}
     // Wolfwood heart pass (v0.81): low gold dusk light through gaps in the canopy (more near the crossroads, fewer deeper in),
     // and foxfire's cold glow round the blight. Both drawn live too (world.js drawGlows).
     if(o.kind==='sunbeam'){A.lights.push({x:cx,y:o.y*T+8,r:46,w:20});(A.beams=A.beams||[]).push({x:cx,y:o.y*T+12,ph:ah(o.x,o.y,63)*6.3})}
     // v0.118: a faint cold breath of crypt air out of the tunnel mouth in the hillside, so the way down shows in the dark.
     if(o.kind==='hill_face'){A.lights.push({x:o.x*T+72,y:o.y*T+o.h*T-10,r:30,w:0,c:26})}
-    if(o.kind==='foxfire'){A.lights.push({x:cx,y:o.y*T+10,r:22,w:0,c:26});(A.fox=A.fox||[]).push({x:o.x*T,y:o.y*T,ph:ah(o.x,o.y,64)*6.3})}
+    if(o.kind==='foxfire'){A.lights.push({x:cx,y:o.y*T+10,r:22,w:0,c:26});(A.fox=A.fox||[]).push({x:o.x*T,y:o.y*T,ph:ah(o.x,o.y,64)*6.3,by:o.y*T+14})}
     // Town 1 (v0.143, owner Nov 27: a small hub round one square): the forge's open hearth, lit windows, the gem cutter's lamp, the wizard's orb.
     if(o.kind==='forge'){A.lights.push({x:o.x*T+14,y:o.y*T+24,r:48,w:40});A.flames.push({x:o.x*T+14,y:o.y*T+26,big:0})} // SM1: flame down on the coals inside the firebox
     if(o.kind==='townhouse'||o.kind==='bank')A.lights.push({x:o.x*T+(o.kind==='bank'?24:20),y:(o.y+o.h)*T-8,r:28,w:22});
     if(o.kind==='wizard_tower')A.lights.push({x:o.x*T+(o.ox||0)+24,y:(o.y+o.h)*T-28,r:30,w:0,c:30});
     if(o.kind==='gem_table'){A.lights.push({x:o.x*T+16,y:o.y*T,r:30,w:24});A.flames.push({x:o.x*T+27,y:o.y*T-6,big:0,lamp:1})}
     if(o.kind==='orb_stand')A.lights.push({x:cx,y:o.y*T-6,r:36,w:0,c:46});
-    if(o.kind==='stable'){A.lights.push({x:o.x*T+24,y:(o.y+o.h)*T-6,r:34,w:26});A.flames.push({x:o.x*T+25,y:(o.y+o.h)*T-24,big:0,lamp:1})} // a lantern hung by the stable door
+    if(o.kind==='stable'){stableStallsInit(A,o);A.lights.push({x:o.x*T+24,y:(o.y+o.h)*T-6,r:34,w:26});A.flames.push({x:o.x*T+25,y:(o.y+o.h)*T-24,big:0,lamp:1})} // a lantern hung by the stable door
     if(o.kind==='shack')A.lights.push({x:o.x*T+15,y:o.y*T+30,r:30,w:24}); // the gravedigger is home: his window throws a little warm light (v0.82)
-    if(o.kind==='flowers'){A.lights.push({x:o.x*T+12,y:o.y*T+2,r:20,w:18});A.flames.push({x:o.x*T+12,y:o.y*T+2,big:0,tiny:1})} // a mourner's candle (v0.49)
-    if(o.kind==='candle'){A.lights.push({x:cx,y:o.y*T+8,r:26,w:20});A.flames.push({x:cx-3,y:o.y*T+9,big:0,tiny:1},{x:cx+2,y:o.y*T+11,big:0,tiny:1})}
+    if(o.kind==='flowers'){A.lights.push({x:o.x*T+12,y:o.y*T+2,r:20,w:18});A.flames.push({x:o.x*T+12,y:o.y*T+2,big:0,tiny:1,by:o.y*T+6})} // a mourner's candle (v0.49)
+    if(o.kind==='candle'){A.lights.push({x:cx,y:o.y*T+8,r:26,w:20});A.flames.push({x:cx-3,y:o.y*T+9,big:0,tiny:1,by:o.y*T+12},{x:cx+2,y:o.y*T+11,big:0,tiny:1,by:o.y*T+14})}
     if(o.kind==='brazier'){A.lights.push({x:cx,y:o.y*T-2,r:56,w:30});A.flames.push({x:cx,y:o.y*T+3,big:1})}
     if(o.kind==='crypt_mouth'){A.lights.push({x:cx,y:(o.y+o.h)*T-10,r:46,w:0})}
     if(o.kind==='campfire'){A.lights.push({x:cx,y:o.y*T+6,r:72,w:38});A.flames.push({x:cx,y:o.y*T+11,big:1,camp:1})}
     // Ruined Chapel (v0.62): the steeple's gold window, censer embers, the shrine's candle, the ash circle's coals, the smouldering books.
     if(o.kind==='chapel'){const wx=o.x*T+o.w*T/2;A.lights.push({x:wx,y:(o.y+o.h)*T-80,r:46,w:40},{x:wx,y:(o.y+o.h)*T-6,r:30,w:22})}
-    if(o.kind==='censer'||o.kind==='hung_censer'){A.lights.push({x:o.x*T+13,y:o.y*T-4,r:26,w:22});A.flames.push({x:o.x*T+13,y:o.y*T-7,big:0,tiny:1})}
+    if(o.kind==='censer'||o.kind==='hung_censer'){A.lights.push({x:o.x*T+13,y:o.y*T-4,r:26,w:22});A.flames.push({x:o.x*T+13,y:o.y*T-7,big:0,tiny:1,by:o.y*T})}
     if(o.kind==='shrine'){A.lights.push({x:o.x*T+15,y:o.y*T-6,r:44,w:30});A.flames.push({x:o.x*T+15,y:o.y*T-10,big:0,tiny:1});(A.rests=A.rests||[]).push({x:o.x*T+16,y:o.y*T+8})}
     if(o.kind==='ash_circle'){A.lights.push({x:cx,y:o.y*T+26,r:30,w:30})}
     if(o.kind==='book_pyre'){A.lights.push({x:cx,y:o.y*T+8,r:28,w:26});A.flames.push({x:cx,y:o.y*T+8,big:0})}
@@ -182,8 +182,12 @@ function* buildAreaGen(id){
     // A robber's candle stuck on a coffin lid (love pass v0.103: candles off the floor).
     if(o.kind==='coffin'&&o.opt==='candle'){A.lights.push({x:o.x*T+5,y:o.y*T+16,r:28,w:20});A.flames.push({x:o.x*T+5,y:o.y*T+11,big:0,tiny:1})} // flame on the standing stub's wick (PT4)
     // Rat tunnel love pass (Nov 27): pale glow caps on damp ground give the pool cavern and Gnawbone's den a faint cold light with a reason.
-    if(o.kind==='glow_caps'){A.lights.push({x:cx,y:o.y*T+10,r:26,w:0,c:24});(A.caps=A.caps||[]).push({x:o.x*T,y:o.y*T,spots:glowCapSpots(o),ph:ah(o.x,o.y,65)*6.3})}
-    if(o.kind==='light_shaft'){A.lights.push({x:cx,y:o.y*T+8,r:54,w:0,c:30});A.motes=(A.motes||[]).concat([{x:cx,y:o.y*T+12}])} // cold daylight from a crack above
+    if(o.kind==='glow_caps'){A.lights.push({x:cx,y:o.y*T+10,r:26,w:0,c:24});(A.caps=A.caps||[]).push({x:o.x*T,y:o.y*T,spots:glowCapSpots(o),ph:ah(o.x,o.y,65)*6.3,by:o.y*T+14})}
+    if(o.kind==='light_shaft'){A.lights.push({x:cx,y:o.y*T+8,r:54,w:0,c:30});A.motes=(A.motes||[]).concat([{x:cx,y:o.y*T+12}]);(A.shafts=A.shafts||[]).push({x:cx,y:o.y*T+12,ph:ah(o.x,o.y,66)*6.3})} // cold daylight from a crack above (its beam: world.js drawGlows)
+    // FL1 (Dec 14): each flame's sort line (by) for the depth sort with characters (render.js flmMarkers): by default the
+    // foot of its object, so anyone standing south of that hides the flame and anyone north of it is behind it. Floor
+    // candles and hanging censers set their own above (the candle's base, the tile the censer hangs over).
+    for(let i=nf;i<A.flames.length;i++)if(A.flames[i].by==null)A.flames[i].by=(o.y+o.h)*T-1;
   });
   // Ember pits glow from below (every other tile is enough light).
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(rows[y][x]==='K'&&(x+y)%2===0)A.lights.push({x:x*T+8,y:y*T+8,r:30,w:34});
@@ -1676,9 +1680,8 @@ function drawTownProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,B=Y+H;
       for(let i=0;i<18;i++){R(sx+i,wt+17+Math.round(i*8/17),1,1,AP.plankDk);R(sx+i,wt+25-Math.round(i*8/17),1,1,AP.plankDk)} // half door with its brace
       // a horse looking out over the half door (mounts build, v0.223): the same head and neck as the paddock horses (the
       // approved 35 x 26 frames, looking up), cut off by the door; facing in toward the big door
-      if(horse){const G=HORSES[horse.coat].alert[0];for(let j=0;j<10;j++)for(let i=0;i<15;i++){const ch=G[j][20+i];if(ch==='.')continue;
-        R(horse.dir<0?sx+17-i:sx+1+i,wt+6+j,1,1,HORSE_PAL[ch])}}};
-    stall(X+5,{coat:'chestnut',dir:1});stall(X+56,{coat:'chestnut',dir:-1});stall(X+W-23,{coat:'grey',dir:-1});
+      if(horse)stallHead(R,sx,wt,horse.coat,horse.dir,HORSES[horse.coat].alert[0])};
+    STABLE_STALLS.forEach(s=>stall(s.o<0?X+W+s.o:X+s.o,s));
     const dx=X+29;R(dx-1,wt+3,24,25,AP.out);[0,11].forEach(o2=>{R(dx+o2,wt+4,10,23,AP.plank);R(dx+o2,wt+4,10,1,AP.plankHi);
       for(let i=0;i<10;i++){R(dx+o2+i,wt+5+Math.round(i*21/9),1,1,AP.plankDk);R(dx+o2+i,wt+26-Math.round(i*21/9),1,1,AP.plankDk)}; // X brace
       R(dx+o2,wt+4,1,23,AP.plankDk);R(dx+o2+9,wt+4,1,23,AP.plankDk)});R(dx+9,wt+13,1,3,AP.ironHi);R(dx+12,wt+13,1,3,AP.ironHi); // handles
@@ -1882,6 +1885,22 @@ function chapelImg(o){
   R(mid-8,dy+9,17,1,'#2b2738');R(mid-8,dy+19,17,1,'#2b2738');R(mid+3,dy+14,2,2,'#c9a227'); // iron bands, the ring
   R(mid-11,fy-1,23,2,AP.cstDk); // the step
   return {c:c,ox:PAD,oy:UP,box:null}}
+// The stable's three stalls (left edge from the stable's left, or from its right when negative), with the horse that
+// looks out over each half door, facing in toward the big door.
+const STABLE_STALLS=[{o:5,coat:'chestnut',dir:1},{o:56,coat:'chestnut',dir:-1},{o:-23,coat:'grey',dir:-1}];
+// A stall horse's head and neck over its half door (mounts build, v0.223): the top ten rows of the right-hand 15 columns
+// of a paddock frame (the same approved head), cut off by the door. G is any frame, read from its bottom row up, so the
+// taller toss frames line up; what rises above the opening is hidden behind the wall.
+function stallHead(R,sx,wt,coat,dir,G){const r0=G.length-26;
+  for(let j=0;j<10;j++)for(let i=0;i<15;i++){const ch=G[j+r0][20+i];if(ch==='.')continue;R(dir<0?sx+17-i:sx+1+i,wt+6+j,1,1,HORSE_PAL[ch])}}
+// HS1 (owner, Dec 14): the stall horses snort and toss their heads too. The stable is one cached picture, so a horse
+// that is mid-toss is drawn live over it: the dark of its opening is painted back, then the toss frame on top.
+// Called from the depth sort in render.js right after the stable picture, at the picture's fade.
+function stableStallsInit(A,o){const X=o.x*T+(o.ox||0),W=o.w*T,wt=(o.y+o.h)*T-30;
+  STABLE_STALLS.forEach(s=>{const sx=s.o<0?X+W+s.o:X+s.o;(A.stalls=A.stalls||[]).push({obj:o,sx:sx,wt:wt,coat:s.coat,dir:s.dir,x:sx+9,y:wt+12})})}
+function drawStallHeads(A,e){if(!A.stalls)return;const R=(x,y,w,h,c)=>{lx.fillStyle=c;lx.fillRect(x,y,w,h)};lx.globalAlpha=e.a;
+  A.stalls.forEach(s=>{if(s.obj!==e.obj||s.toss==null)return;R(s.sx,s.wt+6,18,10,'#160f0a');stallHead(R,s.sx,s.wt,s.coat,s.dir,HORSES[s.coat].toss[tossFrame(s)])});
+  lx.globalAlpha=1}
 function drawObj(g,R,o){
   const X=o.x*T+(o.ox||0),Y=o.y*T,W=o.w*T,H=o.h*T,k=o.kind;
   const shadow=(x,y,w,h)=>{g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(x,y,w,h)};

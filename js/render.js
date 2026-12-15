@@ -910,6 +910,43 @@ function blendEdges(A,AT,ox,oy,DW,DH){if(!AT)return;const own=tintRGBA(A.tint);
     const bx0=Math.max(0,x0-ox),by0=Math.max(0,y0-oy),bx1=Math.min(DW,x1-ox),by1=Math.min(DH,y1-oy);if(bx1<=bx0||by1<=by0)return;
     const gr=dg.createLinearGradient(gx0-ox,gy0-oy,gx1-ox,gy1-oy);gr.addColorStop(0,css(mid));gr.addColorStop(1,css(own));
     dg.clearRect(bx0,by0,bx1-bx0,by1-by0);dg.fillStyle=gr;dg.fillRect(bx0,by0,bx1-bx0,by1-by0)})}
+// Flames in the depth sort (FL1, owner OK'd Dec 14). Fires, candles, torches, braziers, censers, glow caps and foxfire are
+// drawn after the lighting so they glow, which put every one of them over anyone standing in front of it (the hero's face
+// in the campfire). Each now has a sort line (by: its object's foot, set in area.js). Whoever the depth sort draws after
+// that line (south of it, in front) and whose picture overlaps the flame is drawn once into a small spare canvas instead of
+// the screen; those pixels go on the screen as usual and also into the flame's cover mask. After the lighting, the lit
+// screen pixels under each mask are copied, the glows are drawn exactly as before, then the copies go back on top: the
+// one in front hides the flame, someone behind it still has the flame over them. Costs nothing unless someone overlaps one.
+const FLM=[],flmPool=[],flmHits=[],flmCv=document.createElement('canvas'),flmG=flmCv.getContext('2d');
+function flmCanvas(m,k,w,h){let c=m[k];if(!c){c=m[k]=document.createElement('canvas');m[k+'g']=c.getContext('2d')}
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h}else m[k+'g'].clearRect(0,0,w,h);return m[k+'g']}
+// The flames on screen this frame, each a box in world pixels with its sort line.
+function flmMarkers(A){FLM.length=0;if(!A||!A.flames)return;
+  const add=(by,x0,y0,x1,y1)=>{if(by==null||x1<camX||x0>camX+VW||y1<camY||y0>camY+VH)return;
+    const m=flmPool[FLM.length]||(flmPool[FLM.length]={});m.by=by;m.x0=x0;m.y0=y0;m.x1=x1;m.y1=y1;m.hit=0;FLM.push(m)};
+  A.flames.forEach(f=>{if(!f.hid)add(f.by,f.x-3,f.y-7,f.x+7,f.y+3)}); // every flame shape (big, tiny, lamp, snuffed smoke) fits this box
+  (A.caps||[]).forEach(c=>add(c.by,c.x-2,c.y-10,c.x+18,c.y+16));
+  (A.fox||[]).forEach(f=>add(f.by,f.x-1,f.y-8,f.x+17,f.y+14))}
+// Draw one sorted entry; if it stands in front of a flame and overlaps it, draw it via the spare canvas and keep its pixels as cover.
+function flmDraw(e,draw){if(!FLM.length){draw();return}
+  const tr=!!e.tree,y=tr?e.y:sortY(e),bx0=tr?e.b[0]:Math.floor(e.x)-48,by0=tr?e.b[1]:Math.floor(e.y)-96,bx1=tr?e.b[2]+1:Math.floor(e.x)+48,by1=tr?e.b[3]+1:Math.floor(e.y)+16;
+  flmHits.length=0;for(let i=0;i<FLM.length;i++){const m=FLM[i];if(y>m.by&&m.x1>bx0&&m.x0<bx1&&m.y1>by0&&m.y0<by1)flmHits.push(m)}
+  if(!flmHits.length){draw();return}
+  const sx0=Math.round((bx0-camX)*S),sy0=Math.round((by0-camY)*S),w=(bx1-bx0)*S,h=(by1-by0)*S,main=lx,M=main.getTransform();
+  if(flmCv.width!==w||flmCv.height!==h){flmCv.width=w;flmCv.height=h}else{flmG.setTransform(1,0,0,1,0,0);flmG.clearRect(0,0,w,h)}
+  flmG.imageSmoothingEnabled=false;flmG.globalAlpha=1;flmG.globalCompositeOperation='source-over';flmG.setTransform(M.a,M.b,M.c,M.d,M.e-sx0,M.f-sy0);
+  lx=flmG;try{draw()}finally{lx=main}
+  flmG.setTransform(1,0,0,1,0,0);
+  main.save();main.setTransform(1,0,0,1,0,0);main.globalAlpha=1;main.globalCompositeOperation='source-over';main.drawImage(flmCv,sx0,sy0);main.restore();
+  flmHits.forEach(m=>{const mw=(m.x1-m.x0)*S,mh=(m.y1-m.y0)*S,g=m.hit?m.mkg:flmCanvas(m,'mk',mw,mh);m.hit=1;
+    g.drawImage(flmCv,sx0-Math.round((m.x0-camX)*S),sy0-Math.round((m.y0-camY)*S))})}
+// After the lighting: copy the lit pixels of whoever covers each flame (cut to their shape); flmUncover lays them back on top.
+function flmCover(){for(let i=0;i<FLM.length;i++){const m=FLM[i];if(!m.hit)continue;const mw=m.mk.width,mh=m.mk.height,g=flmCanvas(m,'sn',mw,mh);
+    m.sx=Math.round((m.x0-camX)*S);m.sy=Math.round((m.y0-camY)*S);g.globalCompositeOperation='source-over';g.drawImage(cv,-m.sx,-m.sy);
+    g.globalCompositeOperation='destination-in';g.drawImage(m.mk,0,0);g.globalCompositeOperation='source-over'}}
+function flmUncover(){let any=0;for(let i=0;i<FLM.length;i++)if(FLM[i].hit){any=1;break}if(!any)return;
+  cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+  for(let i=0;i<FLM.length;i++){const m=FLM[i];if(m.hit)cx.drawImage(m.sn,m.sx,m.sy)}cx.restore()}
 let time=0;
 function render(){
   // Smooth camera (v0.45, optimization lane): the camera and every moving sprite snap to a SCREEN pixel (1/S of a game pixel),
@@ -1034,6 +1071,7 @@ function render(){
   if(pet)ents.push(pet);if(pet2)ents.push(pet2);if(decoy)ents.push(decoy);ents.push(player);peersHere().forEach(p=>{ents.push(p);(p.pets||[]).forEach(q=>ents.push(q))});if(net.state==='on')peers.forEach(p=>{if(p.dead&&p.z===zoneId)ents.push(p);if(p.dec&&p.z===zoneId)ents.push(p.dec)}); // fallen players lie where they fell (card A) // other players and their pets (multiplayer, js/net.js)
   if(A0){const tv=treesInView(A0);for(let i=0;i<tv.length;i++)ents.push(tv[i])}
   ents.sort(byY);
+  flmMarkers(A0); // FL1: the flames on screen join the sort (flmDraw below)
   // A tree you (or your target) are behind fades so you never lose sight of the fight.
   const behind=(o,tr)=>o&&!o.dead&&o.y<tr.y&&o.x+6>tr.b[0]&&o.x-6<tr.b[2]&&o.y>tr.b[1]+4&&o.y-14<tr.b[3];
   const drawEnt=e=>{
@@ -1155,9 +1193,9 @@ function render(){
   };
   // Each sprite and its little overlays (roots, marks, buff sparkles) are drawn at whole game pixels, then the lot is
   // nudged by the leftover fraction so it moves as smoothly as the camera and the overlays stay stuck to it.
-  ents.forEach(e=>{
+  ents.forEach(e=>flmDraw(e,()=>{
     if(e.tree){const goal=(player.dead>0?false:behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*0.2;if(Math.abs(goal-e.a)<0.02)e.a=goal;
-      lx.globalAlpha=e.a;lx.drawImage(e.tree.c,e.px,e.py);lx.globalAlpha=1;return}
+      lx.globalAlpha=e.a;lx.drawImage(e.tree.c,e.px,e.py);lx.globalAlpha=1;if(e.obj&&e.obj.kind==='stable')drawStallHeads(curArea(),e);return} // HS1: stall horses mid-toss, live
     // Nudge there and back instead of save()/restore() per sprite (restore was ~8% of the frame); the alpha is reset after.
     const ox=sn(e.x)-Math.round(e.x),oy=sn(e.y)-Math.round(e.y);lx.translate(ox,oy);
     const em=e.emerge?emergeDraw(e):0;if(em===2){drawEnt(e);lx.restore()}else if(em!==1)drawEnt(e); // a rat climbing out of its hole (js/anim.js)
@@ -1176,7 +1214,7 @@ function render(){
         const st=time-(e._spl||-9);if(st<0.4){lx.globalAlpha=1-st/0.4; // the splash: drops thrown up and out, falling back
           for(let k=0;k<6;k++){const dx=(k-2.5)*3.2*(1+st*3),dy=-8*st*(1+k%2)+22*st*st;lx.fillRect(Math.round(x+dx),Math.round(y-2+dy),1,1+(k%2))}}
         lx.globalAlpha=1}}
-    lx.translate(-ox,-oy);lx.globalAlpha=1});
+    lx.translate(-ox,-oy);lx.globalAlpha=1}));
   if(A0)drawAreaCritters(A0,1); // perched crows, owl, bats, chimney smoke (v0.49)
   beams.forEach(b=>line(b.x1,b.y1,b.x2,b.y2,b.col));
   // Loot pillars (v0.97): a soft column of light rising from a good drop, bright core, wider faint edge, fading out.
@@ -1221,7 +1259,7 @@ function render(){
       const r=Math.max(6,Math.round(l.r*0.45));lx.globalAlpha=a*l.w/255;lx.drawImage(lightStamp(r,amb,'warm'),Math.round(l.x)-r-1,Math.round(l.y)-r-1)})}
   lights.forEach(l=>{if(l.w>0){lx.globalAlpha=l.w/255;lx.drawImage(lightStamp(l.r,amb,'warm'),l.x-l.r-1,l.y-l.r-1)}if(l.c>0){lx.globalAlpha=l.c/255;lx.drawImage(lightStamp(l.r,amb,'cool'),l.x-l.r-1,l.y-l.r-1)}}); // c = cold daylight
   lx.restore();
-  drawGlows();
+  flmCover();drawGlows();flmUncover(); // FL1: glows drawn as always, then whoever stands in front of one goes back over it
   lx.save();lx.translate(-camX,-camY);fxDrawLit();kingHeadDraw(1);soulDraw();castGlowDraw();auraDraw();peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
   cx.setTransform(1,0,0,1,0,0); // back to screen pixels for the crisp text layer
   // Crisp text layer

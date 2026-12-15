@@ -1,6 +1,6 @@
-// Your horse (Code M1): bought from the wizard after Malrec, called with a cartoon poof, auto-mount out of fights, a hit knocks you off.
+// Your horse (Code M1): bought from the stable master in Town 1 after Malrec, called with a cartoon poof, auto-mount out of fights, a hit knocks you off.
 'use strict';
-// Rules (owner, Nov 30): the first horse is bought, not given, from the wizard in Town 1 (owner, 17:36: no separate seller), and only
+// Rules (owner, Nov 30): the first horse is bought, not given, in Town 1, and only
 // once this character has killed Brother Malrec. 1.6x speed (MOUNT_X, js/state.js). No mounted combat: casting or attacking
 // gets you off, and so does any hit. Out of a fight for HORSE.autoMount seconds you climb back on by yourself (Settings →
 // Game → Auto-mount turns that off). No riding inside a dungeon run (an instance), like the DEV mount's notes said.
@@ -81,21 +81,26 @@ function horsePuffDraw(){
     if(tt>0.05&&tt<0.35){const q=(tt-0.05)/0.3,a=q<0.5?1+Math.round(q*4):Math.round((1-q)*4);lx.fillStyle=PUFF_COL.hi;
       POOF_STARS.forEach(([sx,sy])=>{const X=x0+Math.round(sx*P.s),Y=y0+Math.round(sy*P.s);lx.fillRect(X,Y-a,1,2*a+1);lx.fillRect(X-a,Y,2*a+1,1)})}}}
 
-/* ---------- The wizard sells it ---------- */
-// Owner (Nov 30, 17:36): keep it simple, the wizard sells the horse ("Horses? Yes, I sell them. Don't ask why."). A card in
-// his orb panel (tap him in Town 1, or the orb button): locked until Malrec is dead, then a Buy button; owned, a short note.
+/* ---------- The stable master sells it ---------- */
+// Owner (Nov 30): the first horse is bought in Town 1, once Malrec is dead, for HORSE.price. Sold by the wizard until SB1
+// (owner, Dec 14 19:05: "the wizard already does a lot"): now the stable master by the paddock sells it. Tap him and his
+// panel opens over the running game: locked until Malrec is dead, then a Buy button; once owned, a short how-to.
 function horseCard(){
-  if(horse.own)return '<h2>Your horse</h2><p class="hint">Yours. Tap <b>Mount</b> (top right) or stay out of fights for '+HORSE.autoMount+' seconds and you climb on by yourself. A hit, a spell or an attack gets you off.</p>';
-  if(!malrecDown())return '<h2>A horse</h2><p class="qsay">"Horses? Yes, I sell them. Not to just anyone, though. Come back once Brother Malrec is dealt with."</p>';
-  return '<h2>A horse</h2><p class="qsay">"So you put Malrec down. Fine, then: one horse, '+HORSE.price+' copper. Don\'t ask why a wizard keeps horses."</p>'+
+  if(horse.own)return '<h2>Your horse</h2><p class="qsay">"Settled in fine. Whistle and she comes."</p><p class="hint">Tap <b>Mount</b> (top right) or stay out of fights for '+HORSE.autoMount+' seconds and you climb on by yourself. A hit, a spell or an attack gets you off.</p>';
+  if(!malrecDown())return '<h2>A horse</h2><p class="qsay">"Save up enough coin and one of these fine steeds could be yours. Not while Brother Malrec\'s about, mind. No horse of mine goes out on those roads till he\'s dealt with."</p>'+
+    '<p class="hint">A horse costs '+HORSE.price+' copper (you have '+inv.copper+'). Beat Brother Malrec first.</p>';
+  return '<h2>A horse</h2><p class="qsay">"So Malrec\'s done for. Right, then: one horse, '+HORSE.price+' copper. Not cheap. Worth every coin."</p>'+
     '<button data-act="horsebuy" class="sellall"'+(inv.copper>=HORSE.price?'':' disabled')+'>Buy horse · '+HORSE.price+' copper</button>'+
     '<p class="hint">You have '+inv.copper+' copper. '+MOUNT_X+'x speed, comes when you call.</p>'}
+function renderStable(){$('stablebox').innerHTML=horseCard()}
 function horseBuy(){if(horse.own||!malrecDown())return;
   if(inv.copper<HORSE.price){log('The horse costs '+HORSE.price+' copper; you have '+inv.copper+'.','#ff8a80');return}
   inv.copper-=HORSE.price;horse.own=1;saveHorse();saveInv();
   banner('Your first horse','Tap Mount, or stay out of fights for '+HORSE.autoMount+' seconds',RAR.orb);
-  log('The wizard: "He\'s yours. Whistle and he\'ll come." You buy your first horse for '+HORSE.price+' copper! Tap Mount (top right) to ride; a hit knocks you off.','#c9a227','main');
+  log('The stable master: "She\'s yours. Whistle and she\'ll come." You buy your first horse for '+HORSE.price+' copper! Tap Mount (top right) to ride; a hit knocks you off.','#c9a227','main');
   rideT.hold=false;horseUp('buy')}
+(function(){const sb=$('stablebox');if(!sb)return;sb.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;
+  if(el.dataset.act==='horsebuy'){horseBuy();renderStable()}})})();
 
 /* ---------- The Mount button ---------- */
 // Beside DEV (top right). Shown once you own a horse (or with DEV on, for the DEV mount); lit while you ride.

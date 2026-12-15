@@ -507,7 +507,7 @@ function setMenuTab(t){menuTab=t;
 // One window at a time (the frames stay tappable above windows now, so tapping yours while the Menu is open swaps).
 function openModal(id){if(arranging)setArranging(false);document.querySelectorAll('.modal.show').forEach(m=>{if(m.id!==id&&m.id!=='intro')m.classList.remove('show')});
   if(id==='menuUI'&&forkDue())menuTab='skills'; // a waiting skill choice: open straight onto it
-  $(id).classList.add('show');running=!pausing();if(id==='charUI')renderChar();if(id==='orbUI')renderOrb();if(id==='menuUI')setMenuTab(menuTab)}
+  $(id).classList.add('show');running=!pausing();if(id==='charUI')renderChar();if(id==='orbUI')renderOrb();if(id==='stableUI')renderStable();if(id==='menuUI')setMenuTab(menuTab)}
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{$(b.dataset.close).classList.remove('show');running=!pausing();selected=null}));
 document.querySelectorAll('#menuUI .tabs button').forEach(b=>b.addEventListener('click',()=>setMenuTab(b.dataset.tab)));
 $('barr').addEventListener('click',()=>{$('menuUI').classList.remove('show');setArranging(true)});
@@ -549,6 +549,7 @@ function folkOpen(n){const d=TOWNSFOLK[n.folk];player.dir=n.x>player.x?1:-1;
   // The gem cutter walks you through your first enchant (the hint on the character screen does the rest).
   say(n,n.folk==='gems'&&wiz.orb&&!wiz.gemTip?"The wizard sent you? Tap a piece you're wearing and I'll show you.":pick(d.lines),true);
   if(n.folk==='wizard'){openModal('orbUI');return} // the wizard talks you through the quest line in his orb (v0.241)
+  if(n.folk==='stable'){openModal('stableUI');return} // SB1 (owner, Dec 14): he sells your first horse (js/mount.js), not the wizard
   if(n.folk==='fisher'||n.folk==='smith')return;    // they only talk (the smith mended gear until Nov 29, when repairs were cut; his new work comes later)
   charTab=n.folk==='bank'?'bank':'char';charSel=null;openModal('charUI')}
 function renderChar(){
@@ -620,11 +621,10 @@ function renderOrb(){
   h+='<p class="hint">Break down gear you don\'t need (tap it in your bags) to get dust. Enchanting itself happens at the gem cutter.</p>';
   h+='<h2>Auto-disenchant</h2><div class="autorow">'+AUTO_OPTS.map((o,i)=>'<button data-act="auto" data-v="'+i+'" class="'+(wiz.auto===i?'on':'')+'">'+o[0]+'</button>').join('')+'</div>';
   h+='<p class="hint">'+AUTO_OPTS[wiz.auto][1]+(wiz.auto?' Only gear as you pick it up. Never what you wear, starred (★) items, pinks or enchanted items.':'')+'</p>';
-  $('orbbox').innerHTML=questCard()+horseCard()+h} // horseCard: the wizard sells your first horse (M1, js/mount.js) // the quest comes first (v0.241, js/quest.js)
+  $('orbbox').innerHTML=questCard()+h} // the quest comes first (v0.241, js/quest.js); the horse card moved to the stable master (SB1, js/mount.js)
 $('orbbox').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const act=el.dataset.act;
   if(act==='makeorb')makeOrb();
   else if(act==='qturn')questTurnIn(el.dataset.v);
-  else if(act==='horsebuy')horseBuy();
   else if(act==='auto'){wiz.auto=+el.dataset.v;saveWiz();log('Auto-disenchant: '+AUTO_OPTS[wiz.auto][0].toLowerCase()+'.',RAR.orb)}
   renderOrb();if($('charUI').classList.contains('show'))renderChar()});
 // Bag helpers for enchanting (v0.100).

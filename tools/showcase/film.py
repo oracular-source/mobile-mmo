@@ -62,6 +62,12 @@ AREA['tollwave']='dungeon1_f2'
 SETUP['gnawsqueal']=("const m=G.mobs.find(m=>m.type==='gnaw'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+34;P.y=m.y-2;m.state='chase';"
   "m.threat={p:999,pet:0};m.root=99;m.atk=99;m.hp=m.maxhp*0.65;W.n=105;W.god=1;")
 AREA['gnawsqueal']='rat_tunnel'
+# HS1 (Art 2, Dec 14): the paddock horses and the stable horses snort and toss their heads, one after another (timers
+# set so all five go in 5 s; in the game each waits 8-15 s). You stand between the stable and the paddock.
+SETUP['hs1']=("P.x=26.6*16;P.y=23.2*16;P.dir=1;P.tx=null;G.mobs.length=0;W.god=1;const A=curArea();"
+  "A.crit.filter(c=>c.kind==='horse').forEach((c,i)=>{c.pose='stand';c.hop=99;c.walk=0;c.ns='';c.toss=null;c.snort=[0.4,2.3][i]});"
+  "(A.stalls||[]).forEach((s,i)=>{s.toss=null;s.snort=[1.3,3.1,3.9][i]});W.focus=P;W.n=165;")
+AREA['hs1']='town'
 # Town 1's townsfolk (v0.158): stand by the hearth and watch the square for 6 s: every idle loop plays.
 SETUP['town']="P.x=23.5*16;P.y=22*16;P.dir=-1;P.tx=null;G.mobs.length=0;W.n=180;W.god=1;"
 AREA['town']='town'

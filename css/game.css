@@ -390,7 +390,7 @@ body.land #banner{top:auto;bottom:10px}
 .autorow button{flex:1;padding:6px 2px;font-size:11px;border-radius:0;background:#1c1922;border:1px solid #3a3343;color:#ccc}
 .autorow button.on{border-color:#7fe0d8;background:#1a2a2c;color:#bff4ee}
 .orbline{margin-bottom:4px}
-#orbbox .sellall:disabled{opacity:.45}
+#orbbox .sellall:disabled,#stablebox .sellall:disabled{opacity:.45}
 .questph{border:1px dashed #4a4252;padding:10px;color:#8a8494;text-align:center;font-style:italic}
 .qsay{color:#c9b6ff;font-style:italic;margin:4px 0 8px}
 .qrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #2e2a34}

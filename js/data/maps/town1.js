@@ -96,6 +96,7 @@ npc gems 13.5 20.9
 npc bank 23.5 16.3
 npc marrow 12.6 18.6
 npc wizard 17.6 16.4   # v0.172 (owner): beside his orb on its left, feet on the same line (behind it read as standing on it)
+npc stable 26.7 20.4   # SB1 (owner, Dec 14): the stable master, outside with the paddock horses by the west rail (grass between the square and the fence, off the paths); tap him for a horse
 # life
 critter crow 25.2 24.6 1 high
 critter crow 15.3 22.4 1 high
