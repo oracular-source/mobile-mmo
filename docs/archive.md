@@ -31,6 +31,8 @@ Moved out of `docs/board.md` on Nov 24 to keep the board short (every chat reads
 | ~~**Settings cleanup**~~ (built v0.35, owner picked A: one Menu window with Spells and Settings tabs; Settings in four groups: Controls, Combat, Display, Game) | H | S | done |
 
 ## Older changelog
+- v0.555 Sound: the Skeleton King growls when he spots you and his hits land heavy; takes for the Prior, Malrec and the cult (S17)
+- v0.553 Code: the quest orb: the orb starts the quest line, no orb button; effects on one row (UI1, owner)
 - v0.552 Art 1: Paladin, Shadow Knight and Cleric in 8 directions, walk and main attack, teammates too (P8, owner OK'd)
 - v0.551 Sound: the Skeleton King's moves and the Weeping Bride's scream have their sounds; no crown clink (S17)
 - v0.549 Art 1: while you cast at an enemy that moves, you turn with it, every class (CF1 step 1, owner)

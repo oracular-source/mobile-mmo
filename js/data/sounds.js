@@ -216,13 +216,13 @@ const SOUNDS={
   // Summon key (round 2, owner: v0.286 "too much like the skeleton, a little loud"): no dry clicks. One heavy iron key
   // with a clear warm ring (metal-bar partials 1, 2.76, 5.4 on a low note, a beating pair for shimmer, high Q so there's
   // no knock), then a softer second touch as it settles. Lower and warmer than coins and the jewel ding.
-  loot_key:{vol:2.1,rev:0.06,max:2,gap:0.08,jit:0.04,layers:[
+  loot_key:{vol:1.27,rev:0.06,max:2,gap:0.08,jit:0.04,layers:[
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.4,modes:[[780,70,0.3,0.1],[783,70,0.3,0.08],[2150,70,0.16,0.05],[4220,70,0.16,0.15]]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.4,at:0.075,p:0.97,modes:[[780,70,0.22,0.04],[783,70,0.22,0.03],[2150,70,0.12,0.02],[4220,70,0.1,0.05]]}]},
   // Enchant orb (v0.287, owner: v0.286 "sounds like a sad clown horn"; wanted heavenly, then a tink): a soft rising pad
   // (root, fifth and octave, each a pair a few cents apart that shimmer against each other, no wobble) whose filter
   // opens as it swells, a breath of air, then a glass tink on wine-glass partials.
-  loot_orb:{vol:0.7,rev:0.15,max:1,gap:0.3,jit:0.02,layers:[
+  loot_orb:{vol:0.52,rev:0.15,max:1,gap:0.3,jit:0.02,layers:[
     {wave:'noise',bp:2000,bp1:7000,fdur:0.4,q:1.5,att:0.4,dur:0.05,vol:0.1},
     {wave:'sawtooth',f0:880,detune:8,lp:1200,lp1:6000,fdur:0.45,att:0.42,dur:0.12,vol:0.04},
     {wave:'sawtooth',f0:880,detune:-8,lp:1200,lp1:6000,fdur:0.45,att:0.42,dur:0.12,vol:0.04},
@@ -232,7 +232,7 @@ const SOUNDS={
     {wave:'sawtooth',f0:1760,detune:-8,bp:2900,q:4,fdur:0.45,att:0.42,dur:0.12,vol:0.04},
     {wave:'impulse',fix:0.41,hit:0.0015,ring:0.6,at:0.44,modes:[[2637,120,0.6,0.1],[2641,120,0.6,0.08],[6065,120,0.35,0.05],[10550,120,0.15,0.02]]}]},
   // Item crumbling into enchant dust: a soft sparkly crumble.
-  loot_dust:{vol:2.5,rev:0.06,max:1,gap:0.1,jit:0.05,layers:[
+  loot_dust:{vol:1.7,rev:0.06,max:1,gap:0.1,jit:0.05,layers:[
     {wave:'noise',bp:1200,q:1,dur:0.2,att:0.01,vol:0.15,trem:[40,1]},
     {wave:'noise',bp:4500,q:1,dur:0.25,att:0.01,vol:0.25,trem:[33,1]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.2,at:0.05,modes:[[3136,60,0.06,0.1]]},
@@ -241,7 +241,7 @@ const SOUNDS={
   // Blue drop (v0.293 silver bell; back in v0.309, owner Nov 30: "the silver bell struck twice", a small cousin of the pink
   // church bell): a small silver bell struck twice, the second a fifth up, with a breath of air. Real bell partials (1, 2,
   // 2.76, 5.4) and a beating pair for shimmer. The v0.286 rising tune is in the sound archive.
-  chime_blue:{vol:1,rev:0.1,max:1,gap:0.3,jit:0.01,layers:[
+  chime_blue:{vol:0.59,rev:0.1,max:1,gap:0.3,jit:0.01,layers:[
     {wave:'noise',bp:6000,bp1:9000,fdur:0.2,q:0.8,att:0.004,dur:0.25,vol:0.06},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.5,modes:[[1760,90,0.9,0.12],[1764,90,0.9,0.1],[3520,90,0.6,0.06],[4858,90,0.4,0.05],[9504,90,0.18,0.03]]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.5,at:0.11,p:1.5,modes:[[1760,90,0.9,0.072],[1764,90,0.9,0.06],[3520,90,0.6,0.036],[4858,90,0.4,0.03],[9504,90,0.18,0.018]]}]},
@@ -339,7 +339,7 @@ const SOUNDS={
   // Pink drop, the rarest sound (v0.287; v0.300 owner: the thump sounded like an electronic drum, removed): a short breath rushing in, then a church bell (hum, prime, a
   // brighter tierce, nominal as a beating pair, quiet upper partials) left to ring out with a faint shimmer. The bell is
   // the blue's grown-up cousin: same material, lower, bigger, longer. Long is fine: you hear it a few times in a playthrough.
-  chime_pink:{vol:0.75,rev:0.18,max:1,gap:0.5,jit:0.01,layers:[
+  chime_pink:{vol:0.62,rev:0.18,max:1,gap:0.5,jit:0.01,layers:[
     {wave:'noise',bp:800,bp1:5000,fdur:0.3,q:0.7,att:0.28,dur:0.04,vol:0.2},
     {wave:'impulse',fix:0.41,hit:0.003,ring:0.5,at:0.3,modes:[[294,40,1.6,0.04],[587,80,1.2,0.1],[734,80,1,0.12],[880,80,0.6,0.04],[1174,90,1.4,0.12],[1177,90,1.4,0.1],[1761,90,0.5,0.05],[2389,90,0.3,0.04],[3130,90,0.15,0.03]]},
     {wave:'sine',f0:2349,att:0.15,dur:0.9,vol:0.03,at:0.35},{wave:'sine',f0:2356,att:0.15,dur:0.9,vol:0.03,at:0.35}]},
