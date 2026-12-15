@@ -217,6 +217,23 @@
    "answered": true
   },
   {
+   "version": "v0.459",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Draft: Town 1 layout",
+   "title": "Layout pick",
+   "for": [
+    "v0.459-tb1-take-a.png",
+    "v0.459-tb1-take-b.png",
+    "v0.459-tb1-take-c.png"
+   ],
+   "ask": [
+    "Which take: A, B, C, or a mix? (My lean: C. A bank that looks important and a tower with grandeur need room the ring doesn't have; the extra 4 s of walking is small for a town you pass through.)",
+    "In any take, move Marrow's wagon beside the bank so the tour is a clean loop (west: gems, smith; east: bank, Marrow; south: tower, stable) instead of crossing the square twice?",
+    "Want more houses or yards (washing line, chickens, a garden plot) so it feels like people live here, or keep it to the shops?"
+   ]
+  },
+  {
    "version": "v0.452",
    "date": "2026-12-14",
    "lane": "art2",
