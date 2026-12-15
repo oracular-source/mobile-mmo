@@ -44,6 +44,7 @@ Owner, Dec 13 (Desk): **everything moves into Zone 1, the love pass included.** 
 - Desk's Zone 1 polish audit: walk every area, screenshot, one page of rough spots.
 - Dungeon 1 route review with the owner (done Dec 14: the cistern, 2 drowned-dead packs on floor 2, Art 2 PT4(2)), then more packs between the Drowned Prior and the Bellringer; Gnawbone's nest from any side; the crypt coffin candle.
 - Owner: timed climb to Malrec, duo run, ambience run-through; Elijah's notes.
+- **Owner watches the bots play before Zone 1's balance is called done (owner, Dec 14 23:11):** faster for him than playing every class himself. After PF1 and BOT1 (bots with human reactions), film short captioned pulls in small batches (3–4 classes at a time, `tools/botwatch/film_bots.py`, page "Bot watch"): a single, a pair and one boss per class. His notes become bot fixes or class changes, then the solo numbers are re-run, then the group sims. Nothing to build now; Desk brings it up once BOT1 ships.
 - **Group sims (owner, Dec 14 22:41):** duos first, then a few bigger groups, to catch overpowered and dead-weight pairings; after the mana pass, before more friends play (Code; plan in `docs/backlog.md`).
 - End-of-Zone-1 showcase.
 
