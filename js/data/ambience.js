@@ -748,7 +748,7 @@ const AMB_REACH={
 const AMB_TIER={
   bed_orbhum:'whisper',orb_twinkle:'whisper',crit_buzz:'whisper',coin_flip:'whisper',coin_catch:'whisper',crit_cricket:'whisper',fish_swirl:'whisper',
   amb_rt_drip:'close',amb_d1_drip:'close',amb_gy_lap:'close',amb_d1_lap:'close',amb_rt_trickle:'close',amb_rt_clod:'close',crit_frog:'close',crit_plop:'close',crit_bubble:'close',
-  crit_rustle:'close',amb_brook:'close',splash_in:'close',amb_ch_plop:'close',
+  crit_rustle:'close',amb_brook:'close',brook_a:'close',brook_b:'close',brook_c:'close',splash_in:'close',amb_ch_plop:'close',
   amb_d2_ember:'near',amb_d2_tick:'near',amb_chirp:'near',amb_ch_finch:'near',crit_hoof:'near',crit_clop:'near',
   crit_caw:'near',amb_ww_twig:'near',tree_rustle:'near',amb_rt_scurry:'near',amb_cy_bones:'near',crit_bat:'near',amb_d2_whisper:'near',king_pop:'near',
   king_seat:'near',dog_huff:'near',amb_d2_hiss:'near',
@@ -826,3 +826,34 @@ AMB_BEDS.bed_orbhum.pulse={on:[3.6,4.4],off:[2.5,4],rise:1.2,fall:2.4};
 // (the little snare at the end).
 MOTHS.vol=[0.19,0.32];
 AMB_FOLK.bank=AMB_FOLK.bank.filter(e=>e.s!=='coin_catch');
+
+// S16 running water takes (owner, Dec 14 17:02: the creek needs its own pass; "too bubbly" before): a soft steady
+// trickle over stones, heard only right by the water. No rising blips (those read as bubbles) and no long noise bed
+// (that read as a whoosh): short soft washes that overlap into a stream, with tiny high ticks of water on stone.
+// Showcase takes until the owner picks one; the pick becomes amb_brook.
+Object.assign(AMB_SOUNDS,{
+  // A: soft trickle: a short fluttering wash (water tumbling) with a few tiny high ticks over it
+  brook_a:{vol:0.11,rev:0.1,layers:[
+    {wave:'noise',bp:1100,q:0.6,att:0.25,dur:0.7,vol:0.5,trem:[9,0.6]},
+    {wave:'impulse',hit:0.004,bp:2600,q:1.5,vol:0.35,at:0.12},
+    {wave:'impulse',hit:0.003,bp:3200,q:1.5,vol:0.25,at:0.41},
+    {wave:'impulse',hit:0.004,bp:2200,q:1.5,vol:0.3,at:0.63},
+    {wave:'impulse',hit:0.003,bp:2900,q:1.5,vol:0.2,at:0.86}]},
+  // B: over stones: mostly the little ticks and splashes of water on rock, a very faint wash under them
+  brook_b:{vol:0.27,rev:0.1,layers:[
+    {wave:'noise',lp:900,att:0.3,dur:0.6,vol:0.25},
+    {wave:'impulse',hit:0.005,bp:1800,q:1.2,vol:0.4,at:0.05},
+    {wave:'impulse',hit:0.003,bp:2800,q:1.4,vol:0.3,at:0.17},
+    {wave:'impulse',hit:0.004,bp:2300,q:1.2,vol:0.35,at:0.31},
+    {wave:'impulse',hit:0.003,bp:3400,q:1.4,vol:0.2,at:0.38},
+    {wave:'impulse',hit:0.005,bp:1600,q:1.2,vol:0.35,at:0.55},
+    {wave:'impulse',hit:0.003,bp:2600,q:1.4,vol:0.25,at:0.69},
+    {wave:'impulse',hit:0.004,bp:2000,q:1.2,vol:0.3,at:0.84}]},
+  // C: low and gentle: a slow soft lap of water rolling over a stone, darker, with two small ticks
+  brook_c:{vol:0.21,rev:0.12,layers:[
+    {wave:'noise',lp:650,att:0.3,dur:0.8,vol:0.6,trem:[5,0.7]},
+    {wave:'noise',bp:1400,q:0.8,att:0.2,dur:0.4,vol:0.15,at:0.25},
+    {wave:'impulse',hit:0.004,bp:2100,q:1.3,vol:0.25,at:0.35},
+    {wave:'impulse',hit:0.003,bp:2700,q:1.3,vol:0.18,at:0.7}]}
+});
+Object.assign(AMB_LABEL,{brook_a:'creek trickle (take A)',brook_b:'creek over stones (take B)',brook_c:'creek lapping (take C)'});
