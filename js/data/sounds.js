@@ -306,6 +306,17 @@ const SOUNDS={
   attack_king:{vol:1.010,rev:0.07,max:2,gap:0.08,jit:0.04,layers:[
     {wave:'noise',bp:900,bp1:420,fdur:0.1,q:1.2,dur:0.1,att:0.012,vol:0.45},{wave:'impulse',fix:0.41,hit:0.003,ring:0.3,at:0.07,modes:[[620,24,0.12,0.3],[1180,30,0.16,0.2]]},
     {wave:'impulse',fix:0.31,hit:0.004,at:0.08,modes:[[560,10,0.08,0.55],[1000,12,0.05,0.35]]},{wave:'noise',bp:420,q:0.8,dur:0.06,vol:0.5,at:0.07,drive:2}]},
+  // Owner's picks, Dec 14 23:14: the Prior's hands (B, drowned voices), Candle Wake (B, a whispered prayer, the wick spits, the
+  // wisp's thin cry; laid out on his 0.94 s pose), Ash Bolt (A, a hot spit), Shadow Bolt (B, a whisper torn open).
+  prior_grasp:{max:1,gap:0.08,jit:0.03,vol:0.896,rev:0.24,layers:[{wave:'noise',bp:760,bp1:1400,fdur:0.1,q:1,dur:0.18,att:0.01,vol:0.5},{wave:'sine',f0:200,f1:440,drop:0.1,dur:0.1,att:0.01,vol:0.25},
+    {wave:'sawtooth',f0:128,f1:96,drop:0.9,dur:0.8,att:0.16,vol:0.35,bp:480,q:3,at:0.05,vib:[4,60]},{wave:'sawtooth',f0:152,f1:108,drop:0.9,dur:0.8,att:0.2,vol:0.28,bp:560,q:3.5,at:0.1,vib:[5,70]},{wave:'sawtooth',f0:191,f1:137,drop:0.9,dur:0.7,att:0.22,vol:0.2,bp:780,q:4,at:0.14,vib:[4.4,80]},
+    {wave:'noise',bp:520,q:3,dur:0.7,att:0.2,vol:0.16,at:0.1,trem:[11,0.9]}]},
+  candle_wake:{max:2,gap:0.08,jit:0.03,vol:0.652,rev:0.26,layers:[{wave:'sawtooth',f0:98,f1:92,drop:0.6,dur:0.4,att:0.1,vol:0.32,bp:520,bp1:760,fdur:0.4,q:4,at:0.1,trem:[7,0.8]},{wave:'noise',bp:1700,bp1:1100,fdur:0.4,q:3,dur:0.35,att:0.08,vol:0.18,at:0.12,trem:[8,1]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.58,modes:[[1700,9,0.02,0.35]]},{wave:'impulse',fix:0.47,hit:0.002,at:0.66,p:0.8,modes:[[1700,9,0.02,0.35]]},{wave:'impulse',fix:0.6,hit:0.002,at:0.71,p:1.2,modes:[[1700,9,0.02,0.3]]},{wave:'impulse',fix:0.22,hit:0.003,at:0.8,p:0.7,modes:[[1700,9,0.03,0.4]]},
+    {wave:'sine',f0:720,f1:1250,drop:0.16,dur:0.28,att:0.05,vol:0.2,at:0.92,vib:[8,50]},{wave:'noise',bp:1300,q:2,dur:0.2,att:0.03,vol:0.14,at:0.92}]},
+  ash_bolt:{max:3,gap:0.08,jit:0.03,vol:1.084,rev:0.06,layers:[{wave:'noise',bp:1900,bp1:900,fdur:0.1,q:1,dur:0.1,att:0.003,vol:0.6},{wave:'impulse',fix:0.31,hit:0.003,modes:[[1100,8,0.05,0.5],[2000,10,0.03,0.35]]},
+    {wave:'impulse',fix:0.45,hit:0.002,at:0.07,modes:[[2100,9,0.02,0.3]]},{wave:'impulse',fix:0.6,hit:0.002,at:0.12,p:0.8,modes:[[2100,9,0.02,0.25]]},{wave:'impulse',fix:0.2,hit:0.002,at:0.19,p:1.2,modes:[[2100,9,0.02,0.16]]}]},
+  shadow_bolt:{max:2,gap:0.08,jit:0.03,vol:1.866,rev:0.22,layers:[{wave:'noise',bp:1500,bp1:600,fdur:0.22,q:2.6,dur:0.22,att:0.012,vol:0.5,trem:[29,0.8]},{wave:'sawtooth',f0:208,f1:139,drop:0.25,dur:0.26,att:0.01,vol:0.3,bp:700,q:2.5,trem:[31,0.6]},{wave:'sawtooth',f0:220,f1:147,drop:0.25,dur:0.26,att:0.01,vol:0.26,bp:980,q:3}]},
   // Pink drop, the rarest sound (v0.287; v0.300 owner: the thump sounded like an electronic drum, removed): a short breath rushing in, then a church bell (hum, prime, a
   // brighter tierce, nominal as a beating pair, quiet upper partials) left to ring out with a faint shimmer. The bell is
   // the blue's grown-up cousin: same material, lower, bigger, longer. Long is fine: you hear it a few times in a playthrough.
@@ -569,3 +580,5 @@ const SPELL_SFX={
   // Bard (non-song magic)
   lullaby:{s:'arcane',p:1.25},
 };
+// Monster bolts as they fire, by the spell's name (castPlay 'bolt'). p: Malrec's is deeper, the summoner's Cinder Lash higher.
+const BOLT_SFX={'Ash Bolt':'ash_bolt','Cinder Lash':'ash_bolt','Shadow Bolt':'shadow_bolt'},BOLT_PITCH={malrec:0.8,summoner:1.14};

@@ -123,7 +123,7 @@ function update(dt){
   mobs.forEach(m=>{
     if(m.dead)return;
     if(m.kh)kingHeadTick(m,dt); // the Skeleton King tearing his head off: the clock runs and the bats come out even while he's stunned (js/world.js)
-    if(m.lord&&!m.mirror&&(m.state!=='chase'||m.lord.dead)){batGone(m);return} // a bat whose fight is over flies back into him
+    if(m.def.swoop&&m.lord&&!m.mirror&&(m.state!=='chase'||m.lord.dead)){batGone(m);return} // a bat whose fight is over flies back into him (swoop: only his bats; without it Malrec's drifting candle wisps were removed as they appeared, Nov 30 to Dec 14)
     if((m.ent||m.entHold||m.def.end)&&malrecEntTick(m,dt))return; // Brother Malrec praying or rising, his deacons waiting with him (js/malrec_entrance.js)
     if(m.mirror){mirrorTick(m,dt);return} // multiplayer guest: a copy of the host's monster (js/net.js)
     if(tickDots(m,dt))return;

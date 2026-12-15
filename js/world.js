@@ -580,7 +580,8 @@ function graspThink(m,dt){
   m.casting={name:'Grasp of the Deep',t:0,dur:GRASP.dur,grasp:1,boss:1,spots:spots};if(net.state==='on')netZone({t:'gs',i:m.nid,s:spots.map(q=>[Math.round(q.x),Math.round(q.y)])}); // the ripples show on every phone
   log('The water ripples all round you! Find still water.','#9fd8c0');return true}
 // The hands rise on the spots: anyone still standing on one is slowed and hit. Each phone checks its own player (multiplayer).
-function graspLand(m,spots){let caught=false;
+function graspLand(m,spots){let caught=false;if(spots.length)sfxMove('prior_grasp',spots[0]); // sound: the drowned, as the hands come up (guests too)
+
   spots.forEach(s=>{for(let k=0;k<5;k++){const an=k*1.257+rr(-0.3,0.3);hands.push({x:s.x+Math.cos(an)*GRASP.r*0.7,y:s.y+Math.sin(an)*GRASP.r*0.42,t:0,life:1.4})}
     if(!caught&&onSpot(s))caught=true});
   if(caught){player.mireT=GRASP.slow;hands.push({x:player.x,y:player.y,t:0,life:GRASP.slow,on:1});

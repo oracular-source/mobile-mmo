@@ -99,6 +99,7 @@ const MOVE_TAKES={
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.11,modes:[[1540,30,0.1,0.16],[2310,36,0.12,0.13]]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.18,modes:[[1500,30,0.08,0.1],[2260,36,0.09,0.08]]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.23,modes:[[1520,30,0.06,0.06],[2280,36,0.07,0.05]]}]},
+  // Picked Dec 14 23:14: grasp B, wake B, ash A, shade B, now in SOUNDS (prior_grasp, candle_wake, ash_bolt, shadow_bolt).
   // ---- Round 4 (Dec 14 22:52): the Drowned Prior's hands, Malrec's Candle Wake, the cult's Ash Bolt and the Acolyte's Shadow Bolt.
   // Grasp of the Deep, as the hands come up. A · the water bursts open in three places, then sucks back down
   grasp_a:{vol:0.533,rev:0.14,layers:[{wave:'noise',bp:700,bp1:1300,fdur:0.1,q:0.9,dur:0.2,att:0.01,vol:0.6},{wave:'sine',f0:190,f1:420,drop:0.1,dur:0.12,att:0.01,vol:0.35},

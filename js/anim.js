@@ -104,7 +104,7 @@ function animBoss(m,key){const D=MOB_DEATH_IMG[key];if(!D)return 0;const life=D.
   return key.indexOf('return')>0?life-D.t[D.t.length-1]:life}
 // Candle Wake: gold motes cross from Malrec's caged flame to the candle, then its flame stretches up and flares white-gold
 // (the wisp tears free of it at the end, world.js candleWake). Drawn over the lighting, like a spell.
-function wakeFx(m,x,y){if(logMute)return;fxo.push({k:'wake',m:m,x:x,y:y-1,t:0,life:WAKE.form+0.05})}
+function wakeFx(m,x,y){if(logMute)return;sfxMove('candle_wake',{x:x,y:y});fxo.push({k:'wake',m:m,x:x,y:y-1,t:0,life:WAKE.form+0.05})}
 // A wisp that reaches him: shrinks into his chest.
 function wispSink(w,L){if(logMute)return;fxo.push({k:'sink',L:L,x:w.x,y:w.y-10,t:0,life:0.22})}
 function wakeDraw(f){if(malrecWakeDraw(f))return;const p=f.t/f.life, // Malrec's own timing (js/malrec.js)
@@ -155,7 +155,9 @@ function bonesDraw(f){const im=f.img,dirIm=f.dir<0?im.f:im.c,H=f.H,sc=f.sc,fade=
 // time; when the spell goes off (castPlay) the release frames play once. Instant moves (chant, flare, Ember Brand) play
 // their whole move through castPlay. Looks only.
 function castKind(c){return c.heal?'heal':c.grasp?'grasp':c.toll?'toll':c.bone?null:'bolt'}
-function castPlay(m,kind){if(logMute)return;const C=MOB_CAST_IMG[m.def.img];if(C&&C[kind]){m.cpK=kind;m.cpAt=time;if(kind==='squeal'){if(m.type==='gnaw')sfxMove('gnaw_squeal',m);else if(m.type==='bride'){sfxMove('bride_wail',m);sfxMove('dead_rise',m)}} // sound: his shriek; her scream, and the ground breaking open as her dead come up
+function castPlay(m,kind){if(logMute)return;const C=MOB_CAST_IMG[m.def.img];if(C&&C[kind]){m.cpK=kind;m.cpAt=time;if(kind==='bolt'&&m.def.cast){const b=BOLT_SFX[m.def.cast.name];if(b)sfxMove(b,m,BOLT_PITCH[m.type])} // sound: the bolt as it fires
+    if(kind==='wake'&&m.mirror)sfxMove('candle_wake',m); // a guest isn't told which candle, so it comes from him
+    if(kind==='squeal'){if(m.type==='gnaw')sfxMove('gnaw_squeal',m);else if(m.type==='bride'){sfxMove('bride_wail',m);sfxMove('dead_rise',m)}} // sound: his shriek; her scream, and the ground breaking open as her dead come up
     if(net.state==='on'&&!m.mirror)netTell(m,kind)}} // multiplayer host: guests near it see the move too
 function castFrame(m){const C=MOB_CAST_IMG[m.def.img];if(!C)return null;
   if(m.casting){const k=castKind(m.casting),A=k&&C[k];if(!A||!A.h.length)return null;m.cpK=null;

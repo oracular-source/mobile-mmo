@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Brother Malrec: his candle wisps work again. They drift to him and heal him, so kill them before they reach him.',
+    'Dungeon 1 and the chapel: the Prior\'s hands, Malrec\'s candle and the cult\'s bolts all have their own sounds.',
     'Crypt: the Skeleton King growls and rattles up when he spots you, and his sword hits sound as heavy as they look.',
     'The wizard\'s orb now sits at the start of your quest line, under your frame. Tap it to open your quest, orbs and dust. It flashes when there\'s a quest to turn in or a new one to read. The orb button next to Log is gone.',
     'Buffs and debuffs stay on one row so your quest line doesn\'t jump around; tap +N to see the rest.',
