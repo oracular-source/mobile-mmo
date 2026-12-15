@@ -16,7 +16,7 @@ SCENES = [
    (W, "Well, well, well. Looks like we have another one.", ''),
    (W, "Where are you from?", 'A short beat: you say nothing. The wizard does all the talking (owner: we just show up).'),
    (W, "Doesn't matter. Nobody ever does.", ''),
-   (W, "Can't count how many wandering souls this week. Must be the rift.", "\"The rift\" is a story hook, never explained here."),
+   (W, "That's the ninth wandering soul this week. Must be the rift.", "NEW, Desk Dec 15, waiting on the owner. \"The rift\" is a story hook, never explained here."),
   ],
   ask=[]),
  dict(id='skip', title='1b. Second character on: the skip question',
@@ -33,7 +33,7 @@ SCENES = [
   lines=[
    (W, "Here. A Seeing Stone. I can talk to you through it, wherever you wander.", 'The stone appears in the top bar with its banner.'),
    (W, "Don't lick it.", ''),
-   (W, "I know a way to make coin off rats. Follow me, I'll show you. Town's this way.", 'He turns and walks into town at his normal pace. You follow.'),
+   (W, "Come on. I'll show you round town, then I've got a job for you. It involves rats.", 'NEW, Desk Dec 15, waiting on the owner. Tour first, quest at the end (owner). He turns and walks into town at his normal pace. You follow.'),
   ],
   ask=[]),
  dict(id='walk', title='3. The walk into town',
@@ -44,34 +44,37 @@ SCENES = [
    (W, "Town's the other way. The one with the buildings.", 'Only if you wander well off the road. Comes through the stone.'),
   ],
   ask=[]),
- dict(id='gems', title='4. The gem cutter: ring and two orbs',
-  when='He stops at the gem cutter. Each line waits for a tap; the enchant lines wait for you to do it.',
+ dict(id='gems', title='4. The gem cutter: put the ring on, then enchant it twice',
+  when="He walks you to the gem cutter. Lines marked DO wait until you've done it, and the thing to tap glows until you do (owner, Dec 15: show them how).",
   lines=[
-   (W, "This is the gem cutter. Best eye in town. Only eye in town, some days.", ''),
-   (W, "A gift. A ring, nothing fancy. Put it on: tap it in your bags.", 'Class ring (+1 to a stat that fits your class) goes in your bags. Waits until you wear it; your bags glow so you find them.'),
+   (W, "This is the gem cutter. Best eye in town. The other one's glass.", 'NEW, Desk Dec 15, waiting on the owner (he wanted the "only eye in town" line gone).'),
+   (G, "Bring me an orb, I'll make your gear stronger. That's enchanting. That's the job.", 'NEW: says what this person is for.'),
+   (W, "Here. A ring. Nothing fancy. Let's get it on you.", 'NEW. The class ring (+1 to a stat that fits your class) goes in your bags.'),
+   (W, "Tap your picture, top left. That opens your bags.", 'NEW. DO: your portrait glows until the bags open.'),
+   (W, "Now tap the ring, then Equip.", 'NEW. DO: the ring glows, then the Equip button.'),
    (W, "Suits you. And two orbs. The cutter will show you.", '2 orbs go in your bags.'),
-   (G, "Tap the ring you're wearing, then the orb. That's it. That's the whole secret.", 'Waits for the first enchant.'),
-   (G, "Plus one. Feel that? No? Do it again.", 'After enchant 1.'),
-   (G, "Plus two. Now you're dangerous. To rats.", 'After enchant 2.'),
-   (G, "Find any gems out there, bring them to me. I pay well for pretty rocks.", ''),
+   (G, "Tap the ring you're wearing, then Enchant.", 'NEW. DO: the worn ring glows, then the Enchant button. Right after Equip its card is already open, so skip straight to glowing Enchant. (The old line said to tap the orb, which is not how it works.)'),
+   (G, "Plus one. Feel that? No? Do it again.", 'DO: after enchant 1, the button glows again.'),
+   (G, "Plus two. Now you're dangerous. To rats.", 'After enchant 2. The bags close.'),
+   (G, "Those two were on the wizard. After this it's an orb and some coin each time.", 'NEW. The two tutorial enchants must cost no copper: a new character has 0 and they cost 20 and 40.'),
   ],
   ask=[]),
  dict(id='smith', title='5. The smith',
-  when='Next stop on the tour.',
+  when='Next stop on the tour. He walks there and stops beside them; you follow.',
   lines=[
-   (W, "The smith. Don't touch anything that's glowing.", ''),
+   (W, "This is the smith. Don't touch anything that's glowing.", ''),
    (S, "Nothing for you yet. Come back when you've found something blue. Or pink, if you're lucky.", "Teaches the rarity tiers. Needs the smith to do something with blue/pink gear (idea on the backlog: he buys or breaks down blues and pinks for more); until then he says \"come back when your gear's worth looking at\"."),
   ],
   ask=[]),
  dict(id='bank', title='6. The bank',
-  when='Next stop.',
+  when='Next stop. He walks there and stops beside them; you follow.',
   lines=[
-   (W, "The banker. Keeps your things safe.", ''),
+   (W, "The banker. Anything you don't want to carry, leave it here.", 'NEW: says what the bank is for.'),
    (B, "Most folk who die out there never come back for their gold. Lucky me.", 'A little dark on purpose (owner).'),
   ],
   ask=[]),
  dict(id='marrow', title='7. Marrow and your bags',
-  when='Next stop.',
+  when='Next stop. He walks there and stops beside them; you follow.',
   lines=[
    (W, "Marrow. Buys anything. And I do mean anything.", ''),
    (M, "Rat tails, beetle shells, old bones. Your junk is my treasure. Sell it here.", ''),
@@ -80,12 +83,12 @@ SCENES = [
   ],
   ask=[]),
  dict(id='tower', title="8. The wizard's tower and the stable master, then off to the rats",
-  when='Last stop. After the final line he goes back to his spot; the quest marker shows on the map.',
+  when='He says the tower line as you pass it, then walks you right up to the stable master (owner: never "over there"). The quest comes last, once you have met everyone. After the final line he goes back to his spot; the quest marker shows on the map.',
   lines=[
    (W, "That's my tower. Lovely inside, I'm told. I mostly sit out here.", 'A wink at buildings you can\'t enter (owner: no interiors).'),
-   (W, "And that's the stable master. Want a horse someday? That's who you see.", 'New NPC (owner, Dec 14 19:05): stands with the horses out in the paddock, not inside the stable. He sells the first horse now, not the wizard.'),
+   (W, "This is the stable master. Want a horse someday? Here's who you see.", 'New NPC (owner, Dec 14 19:05): stands with the horses out in the paddock, not inside the stable. He sells the first horse now, not the wizard.'),
    (H, "Save up enough coin and one of these fine steeds could be yours.", ''),
-   (W, "Now, rats. The crossroads is crawling with them. Their junk goes to Marrow.", ''),
+   (W, "That's everyone. Now, that job. The crossroads is crawling with rats. Sell their junk to Marrow.", 'NEW.'),
    (W, "I'll speak through the stone when I need you. Go on. Everyone starts with rats.", 'Quest step 1 starts (tunnel rats + Old Gnawbone).'),
   ],
   ask=[]),
@@ -132,7 +135,7 @@ GENERAL_ASK = []
 # ---------- markdown for Code ----------
 def md():
     o = ["# Wizard tutorial script (TU1)", "",
-         "Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never breaks the fourth wall). "
+         "Desk draft, Dec 14, updated Dec 15 after the owner's test of the opening; lines marked NEW wait on his OK (owner: witty, doesn't take itself too seriously, never breaks the fourth wall). "
          "Every line shows in the speaker panel (top, under the health bars, left of the minimap; portrait in a gold frame, "
          "gold name, text one size bigger than chat, \"Tap to go on\"; never pauses) with that speaker's voice blip. "
          "Generated from `tools/desk/tutorial_script.py`; edit there.", ""]

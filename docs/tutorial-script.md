@@ -1,6 +1,6 @@
 # Wizard tutorial script (TU1)
 
-Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never breaks the fourth wall). Every line shows in the speaker panel (top, under the health bars, left of the minimap; portrait in a gold frame, gold name, text one size bigger than chat, "Tap to go on"; never pauses) with that speaker's voice blip. Generated from `tools/desk/tutorial_script.py`; edit there.
+Desk draft, Dec 14, updated Dec 15 after the owner's test of the opening; lines marked NEW wait on his OK (owner: witty, doesn't take itself too seriously, never breaks the fourth wall). Every line shows in the speaker panel (top, under the health bars, left of the minimap; portrait in a gold frame, gold name, text one size bigger than chat, "Tap to go on"; never pauses) with that speaker's voice blip. Generated from `tools/desk/tutorial_script.py`; edit there.
 
 ## 1. The crossroads: you arrive
 *When:* A brand-new character appears at the crossroads, next to the wizard. The panel opens on its own.
@@ -8,7 +8,7 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 - **The wizard:** Well, well, well. Looks like we have another one.
 - **The wizard:** Where are you from?  _(A short beat: you say nothing. The wizard does all the talking (owner: we just show up).)_
 - **The wizard:** Doesn't matter. Nobody ever does.
-- **The wizard:** Can't count how many wandering souls this week. Must be the rift.  _("The rift" is a story hook, never explained here.)_
+- **The wizard:** That's the ninth wandering soul this week. Must be the rift.  _(NEW, Desk Dec 15, waiting on the owner. "The rift" is a story hook, never explained here.)_
 
 ## 1b. Second character on: the skip question
 *When:* Only from your second character on. Right after "Must be fate", two buttons in the panel.
@@ -23,7 +23,7 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 
 - **The wizard:** Here. A Seeing Stone. I can talk to you through it, wherever you wander.  _(The stone appears in the top bar with its banner.)_
 - **The wizard:** Don't lick it.
-- **The wizard:** I know a way to make coin off rats. Follow me, I'll show you. Town's this way.  _(He turns and walks into town at his normal pace. You follow.)_
+- **The wizard:** Come on. I'll show you round town, then I've got a job for you. It involves rats.  _(NEW, Desk Dec 15, waiting on the owner. Tour first, quest at the end (owner). He turns and walks into town at his normal pace. You follow.)_
 
 ## 3. The walk into town
 *When:* While he walks. These show on their own, one every few seconds; you don't tap them. The game never stops.
@@ -32,31 +32,34 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 - **The wizard:** The dead have started getting up again. Very rude of them.
 - **The wizard:** Town's the other way. The one with the buildings.  _(Only if you wander well off the road. Comes through the stone.)_
 
-## 4. The gem cutter: ring and two orbs
-*When:* He stops at the gem cutter. Each line waits for a tap; the enchant lines wait for you to do it.
+## 4. The gem cutter: put the ring on, then enchant it twice
+*When:* He walks you to the gem cutter. Lines marked DO wait until you've done it, and the thing to tap glows until you do (owner, Dec 15: show them how).
 
-- **The wizard:** This is the gem cutter. Best eye in town. Only eye in town, some days.
-- **The wizard:** A gift. A ring, nothing fancy. Put it on: tap it in your bags.  _(Class ring (+1 to a stat that fits your class) goes in your bags. Waits until you wear it; your bags glow so you find them.)_
+- **The wizard:** This is the gem cutter. Best eye in town. The other one's glass.  _(NEW, Desk Dec 15, waiting on the owner (he wanted the "only eye in town" line gone).)_
+- **Gem cutter:** Bring me an orb, I'll make your gear stronger. That's enchanting. That's the job.  _(NEW: says what this person is for.)_
+- **The wizard:** Here. A ring. Nothing fancy. Let's get it on you.  _(NEW. The class ring (+1 to a stat that fits your class) goes in your bags.)_
+- **The wizard:** Tap your picture, top left. That opens your bags.  _(NEW. DO: your portrait glows until the bags open.)_
+- **The wizard:** Now tap the ring, then Equip.  _(NEW. DO: the ring glows, then the Equip button.)_
 - **The wizard:** Suits you. And two orbs. The cutter will show you.  _(2 orbs go in your bags.)_
-- **Gem cutter:** Tap the ring you're wearing, then the orb. That's it. That's the whole secret.  _(Waits for the first enchant.)_
-- **Gem cutter:** Plus one. Feel that? No? Do it again.  _(After enchant 1.)_
-- **Gem cutter:** Plus two. Now you're dangerous. To rats.  _(After enchant 2.)_
-- **Gem cutter:** Find any gems out there, bring them to me. I pay well for pretty rocks.
+- **Gem cutter:** Tap the ring you're wearing, then Enchant.  _(NEW. DO: the worn ring glows, then the Enchant button. Right after Equip its card is already open, so skip straight to glowing Enchant. (The old line said to tap the orb, which is not how it works.))_
+- **Gem cutter:** Plus one. Feel that? No? Do it again.  _(DO: after enchant 1, the button glows again.)_
+- **Gem cutter:** Plus two. Now you're dangerous. To rats.  _(After enchant 2. The bags close.)_
+- **Gem cutter:** Those two were on the wizard. After this it's an orb and some coin each time.  _(NEW. The two tutorial enchants must cost no copper: a new character has 0 and they cost 20 and 40.)_
 
 ## 5. The smith
-*When:* Next stop on the tour.
+*When:* Next stop on the tour. He walks there and stops beside them; you follow.
 
-- **The wizard:** The smith. Don't touch anything that's glowing.
+- **The wizard:** This is the smith. Don't touch anything that's glowing.
 - **Smith:** Nothing for you yet. Come back when you've found something blue. Or pink, if you're lucky.  _(Teaches the rarity tiers. Needs the smith to do something with blue/pink gear (idea on the backlog: he buys or breaks down blues and pinks for more); until then he says "come back when your gear's worth looking at".)_
 
 ## 6. The bank
-*When:* Next stop.
+*When:* Next stop. He walks there and stops beside them; you follow.
 
-- **The wizard:** The banker. Keeps your things safe.
+- **The wizard:** The banker. Anything you don't want to carry, leave it here.  _(NEW: says what the bank is for.)_
 - **Banker:** Most folk who die out there never come back for their gold. Lucky me.  _(A little dark on purpose (owner).)_
 
 ## 7. Marrow and your bags
-*When:* Next stop.
+*When:* Next stop. He walks there and stops beside them; you follow.
 
 - **The wizard:** Marrow. Buys anything. And I do mean anything.
 - **Marrow the Peddler:** Rat tails, beetle shells, old bones. Your junk is my treasure. Sell it here.
@@ -64,12 +67,12 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 - **Marrow the Peddler:** Come back with full bags! Or don't. I'll be here. I'm always here.
 
 ## 8. The wizard's tower and the stable master, then off to the rats
-*When:* Last stop. After the final line he goes back to his spot; the quest marker shows on the map.
+*When:* He says the tower line as you pass it, then walks you right up to the stable master (owner: never "over there"). The quest comes last, once you have met everyone. After the final line he goes back to his spot; the quest marker shows on the map.
 
 - **The wizard:** That's my tower. Lovely inside, I'm told. I mostly sit out here.  _(A wink at buildings you can't enter (owner: no interiors).)_
-- **The wizard:** And that's the stable master. Want a horse someday? That's who you see.  _(New NPC (owner, Dec 14 19:05): stands with the horses out in the paddock, not inside the stable. He sells the first horse now, not the wizard.)_
+- **The wizard:** This is the stable master. Want a horse someday? Here's who you see.  _(New NPC (owner, Dec 14 19:05): stands with the horses out in the paddock, not inside the stable. He sells the first horse now, not the wizard.)_
 - **The stable master:** Save up enough coin and one of these fine steeds could be yours.
-- **The wizard:** Now, rats. The crossroads is crawling with them. Their junk goes to Marrow.
+- **The wizard:** That's everyone. Now, that job. The crossroads is crawling with rats. Sell their junk to Marrow.  _(NEW.)_
 - **The wizard:** I'll speak through the stone when I need you. Go on. Everyone starts with rats.  _(Quest step 1 starts (tunnel rats + Old Gnawbone).)_
 
 ## 9. Level 10: the stone chimes in
