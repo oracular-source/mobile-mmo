@@ -29,6 +29,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 - v0.482 Code: HB1 hitboxes that match the drawing (trunks, feet, rails, curved walls, colonnade; 2 helpers)
 - v0.480 Sound: Marsh bubbles rarer, each one heard, no silent ripples there; six Marsh frogs; quieter water splash (S15b)
 - v0.474 Sound: creek babble off; bubbles pop in the Marsh pond; ten frogs round it (S15)
+- Art 1 Dec 14: P8 Warrior armed in 8 directions, sword + shield draft round 1 (no game change)
 - v0.489 Art 1: Greyfang's side view and side bites: forehead, slimmer snout, no second tail (GF5 take A)
 - Art 1 Dec 14: Greyfang side head (forehead, thinner snout) + rump takes A/B from Pixel notes (draft, no game change)
 - Art 1 Dec 14: Pixel notes picks pictures from tiles, not names (tool only, no game change)

@@ -1,0 +1,193 @@
+"""Draft (Art 1, card P8, Dec 14 18:23; owner: "the head turn's great ... let's continue"): the Warrior ARMED in 8
+directions, built on the shipped bare views (tools/player_dirs_pilot.py bare_views, in the game since v0.478).
+Not in the game. Shows the sword (Zone 1 blue look, upright as today's picture holds it) and the round shield (the
+game's off-hand item, look 0) per view, so he can keep facing the way he walks with gear on.
+
+Which hand (one 3D rule, matching today's south-east picture and pilot rounds 1-3): the sword is in the hand on the
+viewer's right when he faces you (s, se); it turns with him: far hand facing east (pokes out in front of his chest),
+viewer's left from behind (n, ne, nw), near hand facing west, south-west and north-west (drawn in front of the body).
+The shield rides the other arm and turns with it: full face front-on (s, se), over his body facing east, a lit sliver
+of its face edge-on (ne, sw), its dark back (n small, nw full), only its rim behind him facing west.
+Arms: with a sword the hand comes out from the body as today's armed picture does (fist one pixel off the body, the
+sword upright from it); the off hand hangs where the shield hangs today (lowest skin pixel on its side).
+Run: python3 tools/player_dirs_armed.py -> docs/media/clips/v0.495-p8a-*.gif"""
+import json, os, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from PIL import Image
+import player_dirs_pilot as P
+
+ROOT = P.ROOT
+OUT = P.OUT
+GROUND, SHADOW = P.GROUND, P.SHADOW
+
+
+def node(js):
+    return json.loads(subprocess.check_output(['node', '-e', js]))
+
+
+def sword(look=3):
+    js = ("const fs=require('fs');const s=fs.readFileSync('%s','utf8');eval(s.replace(/^const /gm,'global.'));"
+          "process.stdout.write(JSON.stringify({L:WEAPON_LOOKS.sword[%d],p:Object.assign({k:'#0b0a0f'},WEAPON_PAL.base,"
+          "WEAPON_PAL.look[%d]),acc:CLASS_WEAPON.warrior[1]}))") % (os.path.join(ROOT, 'js/data/weapons.js'), look, look)
+    d = node(js)
+    if look >= 2: d['p']['g'] = d['acc']
+    rows, grip = d['L']
+    return rows, grip, d['p']
+
+
+def shield():
+    js = ("const fs=require('fs');const s=fs.readFileSync('%s','utf8');eval(s.replace(/^const /gm,'global.'));"
+          "process.stdout.write(JSON.stringify(OFFHAND_LOOKS.warrior.looks[0]))") % os.path.join(ROOT, 'js/data/offhands.js')
+    return node(js)
+
+
+SH = shield()            # {g: rows with H = the grip, p: colours}
+FACE = SH['g']           # .qpq. / qpqpq / pqbqp / qpqpq / pqHqp / .qpq.
+# The shield's other sides (same 6 rows, same grip row 4): its back is dark wood with the strap across (a back view
+# hides the boss); edge-on it is 2 px: the lit rim and a sliver of face; from behind him facing west, only the rim.
+BACK_FULL = [".qqq.", "qqqqq", "qbbbq", "qqqqq", "qqHqq", ".qqq."]
+BACK_SMALL = [".qq.", "qqqq", "qbbq", "qqHq", ".qq."]
+SLIVER_R = ["p.", "qp", "qp", "pq", "qH", "p."]    # lit face sliver, on the viewer's right of his arm (ne)
+SLIVER_L = [".p", "pq", "pq", "qp", "Hq", ".p"]    # on the viewer's left (sw)
+RIM = ["q", "p", "q", "p", "H", "q"]
+SH_PAL = dict(SH['p'], b='#3a3236')
+
+
+# Armed torsos (rows 7-12): the sword fist out one pixel from the body, as today's armed south-east picture (w['n']).
+def armed_s(t):
+    t = list(t)
+    t[0] = "...ksnnnnNskk.."
+    t[1] = "...ksHnnnNsSSk."
+    t[2] = "...kxHnnnNxkk.."
+    t[3] = "...kSyyyyyk...."
+    return t
+
+
+ARMED_E = ["....kHnsnNkkkk.",   # facing east: the far (sword) arm reaches forward, fist past the chest line, clear of the
+           "....kHnsnNssSSk",   # face so the upright blade reads in front of him
+           "....kHnxnNkkkk.",
+           "....kyySyyk....",
+           "....kHnnnNk....",
+           "....kHnnNdk...."]
+ARMED_W = ["kkkkHnnsnNk....",   # facing west: the near (sword) arm reaches forward on the left
+           "kSSssHnsnNk....",
+           ".kkkxHnxnNk....",
+           "....kyySyyk....",
+           "....kHnnnNk....",
+           "....kHnnNdk...."]
+
+# Per view: body maker, sword grip (x, y) and layer, shield (grid, anchor (x, y) = where its H sits, layer).
+# 'front' = drawn over the body, 'back' = behind it (the body's own pixels win).
+def views(w):
+    B = P.bare_views(w)
+    se_arm = w['n']                                   # today's armed south-east (no shield of its own)
+    legs = lambda f: se_arm[f][13:] if f != 's' else se_arm['s'][13:]
+    walk = lambda body: {'s': body + se_arm['s'][13:], 'a': body + se_arm['a'][13:], 'b': body + se_arm['b'][13:]}
+    V = {}
+    V['se'] = {'s': se_arm['s'], 'a': se_arm['a'], 'b': se_arm['b']}
+    V['s'] = walk(P.HEAD_S + armed_s(P.BARE_S))
+    V['sw'] = {f: P.turn_head(g, 13) for f, g in V['se'].items()}
+    n_t = [P.mirror([r])[0] for r in armed_s(P.BARE_S)]       # from behind the sword is on the viewer's left
+    V['n'] = walk(P.HEAD_N + n_t)
+    ne_t = P.ne_torso(se_arm['s'][7:13])                       # the south-east armed torso turned round
+    V['ne'] = walk(P.HEAD_NE2 + ne_t)
+    V['nw'] = walk(P.mirror(P.HEAD_NE2) + ne_t)
+    E = {'s': P.HEAD_E + ARMED_E + P.LEGS_E, 'a': P.HEAD_E + ARMED_E + P.LEGS_E_STRIDE, 'b': P.HEAD_E + ARMED_E + P.LEGS_E_STRIDE2}
+    V['e'] = E
+    hw = P.mirror(P.HEAD_E)
+    V['w'] = {'s': hw + ARMED_W + P.mirror(P.LEGS_E), 'a': hw + ARMED_W + P.mirror(P.LEGS_E_STRIDE),
+              'b': hw + ARMED_W + P.mirror(P.LEGS_E_STRIDE2)}
+    GRIP = {'s': ((12, 8), 'back'), 'se': ((12, 8), 'back'), 'sw': ((12, 8), 'front'), 'e': ((13, 8), 'back'),
+            'w': ((1, 8), 'front'), 'n': ((2, 8), 'back'), 'ne': ((2, 8), 'back'), 'nw': ((2, 8), 'front')}
+    SHIELD = {'s': (FACE, (4, 10), 'front'), 'se': (FACE, (4, 10), 'front'), 'e': (FACE, (7, 10), 'front'),
+              'ne': (SLIVER_R, (11, 10), 'front'), 'n': (BACK_SMALL, (10, 10), 'front'), 'nw': (BACK_FULL, (10, 10), 'front'),
+              'w': (RIM, (11, 10), 'back'), 'sw': (SLIVER_L, (3, 10), 'back')}
+    for k, v in V.items():
+        for f, g in v.items():
+            assert len(g) == 18 and all(len(r) == 15 for r in g), (k, f, [len(r) for r in g])
+    return V, GRIP, SHIELD
+
+
+def compose(rows, pal, view, GRIP, SHIELD, wpn, shd):
+    """The body with the sword and/or shield on, as {(x, y): colour} (both layers applied in order: behind first)."""
+    srows, sgrip, spal = sword()
+    srows = [r for r in srows]
+    srows = [r if i != sgrip else r[:len(r) // 2] + 'H' + r[len(r) // 2 + 1:] for i, r in enumerate(srows)]
+    # flatten the body to letters once, then stack the items by layer
+    cur = {(x + 6, y + 6): pal[c] for y, r in enumerate(rows) for x, c in enumerate(r) if c != '.'}
+    items = []
+    if wpn:
+        (gx, gy), lay = GRIP[view]; items.append((srows, spal, (gx, gy), lay == 'front', 0))
+    if shd:
+        g, a, lay = SHIELD[view]; items.append((g, SH_PAL, a, lay == 'front', -1))
+    for it, ip, a, fr, oy in sorted(items, key=lambda t: t[3]):     # behind-layer items first
+        cur = stack(cur, it, ip, a, fr, oy)
+    return cur
+
+
+def stack(cur, item, ipal, anchor, front, oy, pad=6):
+    hy = next(i for i, r in enumerate(item) if 'H' in r); hx = item[hy].index('H')
+    pts = {}
+    for y, r in enumerate(item):
+        for x, c in enumerate(r):
+            if c in '.H': continue
+            pts[(anchor[0] + x - hx + pad, anchor[1] + y - hy + pad + oy)] = ipal[c]
+    grip = (anchor[0] + pad, anchor[1] + pad)
+    ol = {(x + dx, y + dy) for (x, y) in pts for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))} - set(pts) - {grip}
+    out = dict(cur)
+    if front:
+        for q in ol:
+            if q not in cur: out[q] = '#0b0a0f'
+        out.update(pts)
+        if grip in cur: out[grip] = cur[grip]
+    else:
+        for q in ol:
+            if q not in cur: out[q] = '#0b0a0f'
+        for q, c in pts.items():
+            if q not in cur: out[q] = c
+    return out
+
+
+def hexc(c): return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
+
+
+ORDER = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw']
+
+
+def strip(V, pal, GRIP, SHIELD, f, wpn, shd):
+    cw, ch = 27, 30
+    im = Image.new('RGB', (cw * 8, ch), GROUND)
+    for i, v in enumerate(ORDER):
+        pts = compose(V[v][f], pal, v, GRIP, SHIELD, wpn, shd)
+        ox = i * cw
+        for dx in range(-4, 5): im.putpixel((ox + 6 + 7 + dx, 6 + 17), SHADOW)
+        for (x, y), c in pts.items():
+            if 0 <= x < cw and 0 <= y < ch: im.putpixel((ox + x, y), hexc(c))
+    return im
+
+
+def main():
+    w = P.load(); pal = dict(w['c'])
+    rc = node("const fs=require('fs');const s=fs.readFileSync('%s','utf8');"
+              "process.stdout.write(JSON.stringify(eval('('+s.match(/const RAG15_COMMON=(\\{[^}]*\\})/)[1]+')')))"
+              % os.path.join(ROOT, 'js/data/sprites.js'))
+    pal = dict(rc, **pal)
+    V, GRIP, SHIELD = views(w)
+    for name, wpn, shd in (('both', 1, 1), ('sword', 1, 0), ('shield', 0, 1)):
+        fr = [strip(V, pal, GRIP, SHIELD, f, wpn, shd) for f in ('a', 's', 'b', 's')]
+        P.save('v0.495-p8a-warrior-%s-walk8.gif' % name, fr, 180, 5)
+    tt = []
+    for v in ORDER + ORDER:
+        pts = compose(V[v]['s'], pal, v, GRIP, SHIELD, 1, 1)
+        im = Image.new('RGB', (27, 30), GROUND)
+        for dx in range(-4, 5): im.putpixel((13 + dx, 23), SHADOW)
+        for (x, y), c in pts.items():
+            if 0 <= x < 27 and 0 <= y < 30: im.putpixel((x, y), hexc(c))
+        tt.append(im)
+    P.save('v0.495-p8a-warrior-turntable.gif', tt, 450, 8)
+    json.dump({'V': V, 'GRIP': GRIP, 'SHIELD': {k: [v[0], v[1], v[2]] for k, v in SHIELD.items()}},
+              open(os.path.join(P.HERE, 'player_dirs_warrior_armed.json'), 'w'), indent=1)
+
+
+if __name__ == '__main__':
+    main()

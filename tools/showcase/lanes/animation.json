@@ -3,6 +3,47 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.495",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.495-p8a-warrior-both-walk8.gif",
+   "title": "Warrior armed in 8 directions: sword + shield",
+   "note": "Draft, not in the game. Order: north, north-east, east, south-east, south, south-west, west, north-west. The sword (Zone 1 blue look) is held upright like today's picture and turns with him: his right side when he faces you, out in front of his chest facing east, his left side from behind, in front of him facing west. The shield turns too: full face from the front, over his body facing east, a lit edge facing north-east, its dark back (strap across) from behind, only the rim behind him facing west.",
+   "ask": [
+    "Does he read as the same armed Warrior all the way round?",
+    "Sword held upright in every direction (like today), or lowered and pointing forward when he faces east and west?",
+    "Shield from behind (north, north-west): does the dark back with the strap read, or show the wood face instead?"
+   ]
+  },
+  {
+   "version": "v0.495",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.495-p8a-warrior-turntable.gif",
+   "title": "Armed Warrior turning in place",
+   "note": "Same draft, standing, one view at a time round the clock."
+  },
+  {
+   "version": "v0.495",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.495-p8a-warrior-sword-walk8.gif",
+   "title": "Sword only (no shield equipped)",
+   "note": "What he looks like with a sword and an empty off hand."
+  },
+  {
+   "version": "v0.495",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.495-p8a-warrior-shield-walk8.gif",
+   "title": "Shield only (no weapon)",
+   "note": "What he looks like with just the shield, arm hanging."
+  },
+  {
    "file": "v0.489-gf5-greyfang-ingame.gif",
    "title": "Greyfang in the game with take A",
    "version": "v0.489",
@@ -236,90 +277,6 @@
    "ask": [
     "Is the lean big enough, or should it swing further?"
    ],
-   "answered": true
-  },
-  {
-   "version": "v0.441",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Animation: idles (in the game)",
-   "file": "v0.439-id4-boar-final-full.gif",
-   "title": "Boar idle, final: blink + tail twirl (in the game v0.441)",
-   "note": "Your call: the snout didn't read, so he blinks (once, then a double blink later) and his tail twirls round twice (down, back, up, forward). Head, ears and snout still. Gnawbone's a2 nose (whole nose lifts) is in too."
-  },
-  {
-   "version": "v0.441",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Animation: idles (in the game)",
-   "file": "v0.439-id4-boar-final.gif",
-   "title": "Boar idle, final (close-up)",
-   "note": "Whole boar at scale 10."
-  },
-  {
-   "version": "v0.439",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Animation: idles round 3 (draft)",
-   "file": "v0.438-id3-gnaw-a2.gif",
-   "title": "Gnawbone sniff a2: whole nose lifts together (both sides, close-up)",
-   "note": "Your note: his 2-px nose left the inner pixel behind. a2: both nose pixels and the outline lift 1 px as one piece, twice; nose stays its size. Helper's pick.",
-   "ask": [
-    "Gnawbone: a2 (whole nose lifts) or a3 (a 1-px nose that bobs)?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.439",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Animation: idles round 3 (draft)",
-   "file": "v0.438-id3-gnaw-a3.gif",
-   "title": "Gnawbone sniff a3: a 1-px nose bobs (both sides, close-up)",
-   "note": "On the sniff beats the nose shrinks to one pixel at the tip and lifts 1 px; cleaner but the nose looks smaller for a moment.",
-   "answered": true
-  },
-  {
-   "version": "v0.439",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Animation: idles round 3 (draft)",
-   "file": "v0.438-id3-boar-s2-full.gif",
-   "title": "Boar snout s2: snuffles down at the ground (real size)",
-   "note": "No ear; tail flicks unchanged. The nose disc dips 1 px toward the dirt and back, twice. Helper's pick (keeps the top of his head smooth).",
-   "ask": [
-    "Boar: s1 (snout flips up), s2 (snuffles down), or tail only?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.439",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Animation: idles round 3 (draft)",
-   "file": "v0.438-id3-boar-s2.gif",
-   "title": "Boar snout s2 (close-up)",
-   "note": "Head close-up.",
-   "answered": true
-  },
-  {
-   "version": "v0.439",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Animation: idles round 3 (draft)",
-   "file": "v0.438-id3-boar-s1-full.gif",
-   "title": "Boar snout s1: snout flips up (real size)",
-   "note": "The nose disc lifts 1 px and back, twice, like the rat; puts a small bump on the snout's top line.",
-   "answered": true
-  },
-  {
-   "version": "v0.439",
-   "date": "2026-12-14",
-   "lane": "animation",
-   "tag": "Animation: idles round 3 (draft)",
-   "file": "v0.438-id3-boar-s1.gif",
-   "title": "Boar snout s1 (close-up)",
-   "note": "Head close-up.",
    "answered": true
   }
  ]
