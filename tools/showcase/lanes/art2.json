@@ -3,6 +3,141 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.592",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Borders, 1 for 1",
+   "file": "v0.592-gate-walk.mp4",
+   "title": "LIVE: crossroads into Town 1 and back",
+   "note": "One walk, no cuts. There is one gate now and both maps share it. You cross two steps inside the gate, on the same tile.",
+   "ask": [
+    "Does the gate feel like one place now?"
+   ]
+  },
+  {
+   "version": "v0.592",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Borders, 1 for 1",
+   "file": "v0.592-wolfwood-walk.mp4",
+   "title": "LIVE: graveyard up to Wolfwood and back",
+   "note": "The stretch of path you used to skip is there now. Same trees, road and light on both sides, and you see the wolves before you cross."
+  },
+  {
+   "version": "v0.592",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.592-corpse-walk.gif",
+   "title": "DRAFT: the shambling corpse, walking",
+   "note": "Laid out like a compass: top walks away from you, bottom toward you. One good leg steps, the bare foot drags. Bottom right is today's picture, unchanged."
+  },
+  {
+   "version": "v0.592",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.592-corpse-attack.gif",
+   "title": "DRAFT: the shambling corpse, clawing",
+   "note": "New: today he only slides at you. Now his right arm winds up and claws, in four directions.",
+   "ask": [
+    "One-armed claw, or should he grab with both arms?"
+   ]
+  },
+  {
+   "version": "v0.592",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.592-corpse-stand.gif",
+   "title": "DRAFT: the shambling corpse, standing",
+   "note": "New: today he stands completely still. Here he sags and his head lolls.",
+   "ask": [
+    "Keep the sag and head loll, or should he stand still?"
+   ]
+  },
+  {
+   "version": "v0.592",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.592-king-walk.gif",
+   "title": "DRAFT: the Skeleton King, walking",
+   "note": "Sword in his right hand now, so facing you he is today's picture flipped. From behind you see the whole cape."
+  },
+  {
+   "version": "v0.592",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.592-king-attack.gif",
+   "title": "DRAFT: the Skeleton King, swinging",
+   "note": "Four directions, at game speed."
+  },
+  {
+   "version": "v0.592",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.592-king-headless-walk.gif",
+   "title": "DRAFT: the Skeleton King, headless",
+   "note": "Second half of the fight: he keeps his head up in his left hand while he walks.",
+   "ask": [
+    "When he walks away from you, should the head look forward (as drawn) or back at you?"
+   ]
+  },
+  {
+   "version": "v0.592",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.592-king-headless-attack.gif",
+   "title": "DRAFT: the Skeleton King, headless swing",
+   "note": "Same swing, with his head held clear of it.",
+   "ask": [
+    "He would turn to face you to rip his head off and to die, since those are only drawn from the front. Fine?"
+   ]
+  },
+  {
+   "version": "v0.592",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.592-king-headless-stand.gif",
+   "title": "DRAFT: the Skeleton King, headless, standing",
+   "note": "All eight ways."
+  },
+  {
+   "version": "v0.592",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.592-bride-walk.gif",
+   "title": "DRAFT: the Weeping Bride, gliding",
+   "note": "She glides, her train dragging behind. Facing you is today's picture, unchanged.",
+   "ask": [
+    "From behind she is a plain veil. Leave it, or add something like a ribbon or dead roses?"
+   ]
+  },
+  {
+   "version": "v0.592",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.592-bride-attack.gif",
+   "title": "DRAFT: the Weeping Bride, clawing",
+   "note": "Both hands, right hand leading. Left side is her own drawing, not a mirror."
+  },
+  {
+   "version": "v0.592",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Monsters in 8 directions",
+   "file": "v0.592-bride-stand.gif",
+   "title": "DRAFT: the Weeping Bride, standing",
+   "note": "Her tear and tatters in every view."
+  },
+  {
    "version": "v0.587",
    "date": "2026-12-15",
    "lane": "art2",
@@ -150,165 +285,6 @@
     "Big enough a swing, or wilder?"
    ],
    "answered": true
-  },
-  {
-   "version": "v0.578",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "1 for 1 borders",
-   "file": "v0.578-border-mobs.gif",
-   "title": "LIVE: you see the wolves before you cross",
-   "note": "They are in their real spots, with no names and nothing to tap, and they are the very same wolves once you are over. Filmed at the crossroads.",
-   "ask": [
-    "Is it clear enough that you cannot fight them until you cross?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.578",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "1 for 1 borders",
-   "file": "v0.578-border-mobs-chase.gif",
-   "title": "LIVE: a wolf chases you out",
-   "note": "You cross back and it turns round and walks home to its pack. Before, it vanished."
-  },
-  {
-   "version": "v0.578",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "1 for 1 borders",
-   "file": "v0.578-chapel-border.mp4",
-   "title": "LIVE: Wolfwood into the chapel and back, 1 for 1",
-   "note": "The road, trees and lantern stay put as you cross, and the wolves show from the chapel side.",
-   "ask": [
-    "Does it feel like one place, like the crossroads one?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.578",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "Town windows",
-   "file": "v0.578-mount-button.png",
-   "title": "LIVE: the Mount button, placeholder",
-   "note": "Slim, under the sword and Menu, only once you own a horse. Left: on foot. Middle: riding, with a light edge. Right: phone held sideways."
-  },
-  {
-   "version": "v0.578",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "Town windows",
-   "file": "v0.578-stable-window.gif",
-   "title": "LIVE: the stable master, one voice",
-   "note": "He only talks in the panel. His window keeps the price, what you have and what is missing. Second half: Malrec is dead and you buy the horse.",
-   "ask": [
-    "Does his window match the rest now?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.578",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "Town windows",
-   "file": "v0.578-wizard-window.gif",
-   "title": "LIVE: the wizard, the same way",
-   "note": "A new quest, then turning both parts in: he says how it went and what is next. From the orb, away from town, the same words come as a voice from afar.",
-   "ask": [
-    "The \"Hear the wizard again\" button repeats the quest story. Keep it?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.578",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "The wizard's walk",
-   "file": "v0.578-wizwalk-views.gif",
-   "title": "His old walk is back",
-   "note": "Feet and limp exactly as they were before the change."
-  },
-  {
-   "version": "v0.570",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "1 for 1 borders",
-   "file": "v0.570-border-in.gif",
-   "title": "LIVE: crossroads into Wolfwood, 1 for 1",
-   "note": "Wolfwood is already there ahead of you: its real trees, road, lantern and bones. Crossing does not move anything. Wolves kept out of the film.",
-   "ask": [
-    "Is this what you meant? Then Wolfwood to the chapel is next.",
-    "Wolves still appear about 5 steps ahead the moment you cross. Should you see them before you get there?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.570",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "1 for 1 borders",
-   "file": "v0.570-border-back.gif",
-   "title": "LIVE: and back to the crossroads",
-   "note": "The bridge and the creek are in view before you cross."
-  },
-  {
-   "version": "v0.570",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "Talk panel",
-   "file": "v0.570-talk-town.gif",
-   "title": "LIVE: everyone talks in the panel",
-   "note": "The smith only talks; the gem cutter and the wizard also open their window with the same tap. Filmed just before the new bags and menus went in; the panel now sits on top of those too.",
-   "ask": [
-    "The stable master talks in the panel and also has a quote inside his window. Take out the quote in the window?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.570",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "Deer and rabbits",
-   "file": "v0.570-rabbit.gif",
-   "title": "LIVE: a rabbit hides and comes back",
-   "note": "Bolts into the trees, hides, hops back out, sniffs, settles. Filmed brighter than the game; time away shortened."
-  },
-  {
-   "version": "v0.570",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "Deer and rabbits",
-   "file": "v0.570-deer.gif",
-   "title": "LIVE: two deer hide and come back",
-   "note": "The glade by the hunter's camp in Wolfwood. Filmed brighter than the game; time away shortened.",
-   "ask": [
-    "In the real game at night: should deer and rabbits be a touch lighter?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.570",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "The wizard's walk",
-   "file": "v0.570-wizwalk-foot.gif",
-   "title": "His feet, before and after",
-   "note": "Toward us, then away. Both shoes stay even; the limp is in his body now.",
-   "ask": [
-    "Is the limp strong enough going up and down the screen?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.570",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "The wizard's walk",
-   "file": "v0.570-wizwalk-views.gif",
-   "title": "All four ways together",
-   "note": "East and west have not changed."
   }
  ]
 }
