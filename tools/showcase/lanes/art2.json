@@ -3,6 +3,27 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.473",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Draft: Town 1 layout",
+   "file": "v0.473-tb1-mix2-ingame.png",
+   "title": "In-between, round 2 (your notes)",
+   "note": "The lamppost now stands right beside the gem stall (its moths buzz there, so you hear him before you see him) and the stall moved in toward the square. Marrow's wagon has its own spot in the corner between the tower and the gems. The smith works on a packed-dirt yard. The herb garden moved down beside the well as its own nook. The bank side is clear. Buildings still today's art stretched to the new sizes.",
+   "ask": [
+    "Anything else to move before I start redrawing the buildings for this layout?"
+   ]
+  },
+  {
+   "version": "v0.473",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Draft: Town 1 layout",
+   "file": "v0.473-tb1-mix2-phone.png",
+   "title": "Round 2 at phone zoom: gems and Marrow, smith and garden",
+   "note": "Left: tower, Marrow's corner, the gem stall under its lamp. Right: the smith's dirt yard, the garden by the well."
+  },
+  {
    "version": "v0.470",
    "date": "2026-12-14",
    "lane": "art2",
@@ -13,7 +34,8 @@
    "ask": [
     "Is this the cozy you remember, with enough nooks?",
     "The south end is now just the well and the forge yard. Leave it quiet, or move something there?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.470",
@@ -22,7 +44,8 @@
    "tag": "Draft: Town 1 layout",
    "file": "v0.470-tb1-mix-phone.png",
    "title": "In-between at phone zoom: the gate, then the square",
-   "note": "Walking in, the tower and the bank frame the street; at the square the wizard and his orb are right on the stone."
+   "note": "Walking in, the tower and the bank frame the street; at the square the wizard and his orb are right on the stone.",
+   "answered": true
   },
   {
    "version": "v0.470",
@@ -31,7 +54,8 @@
    "tag": "Draft: Town 1 layout",
    "file": "v0.470-tb1-today-ingame.png",
    "title": "Today's layout with the new buildings",
-   "note": "Nothing moved except to fit: the bank, stable, forge and taller tower at the approved sizes. It fits, but only just. The stable is pressed against the tower, the taller tower looms right over the orb and the wizard, and its door still faces the back wall. The paddock lost a row."
+   "note": "Nothing moved except to fit: the bank, stable, forge and taller tower at the approved sizes. It fits, but only just. The stable is pressed against the tower, the taller tower looms right over the orb and the wizard, and its door still faces the back wall. The paddock lost a row.",
+   "answered": true
   },
   {
    "version": "v0.470",
@@ -40,7 +64,8 @@
    "tag": "Draft: Town 1 layout",
    "file": "v0.470-tb1-today-phone.png",
    "title": "Today's layout with new buildings at phone zoom",
-   "note": "The square and the south end, where it gets tight."
+   "note": "The square and the south end, where it gets tight.",
+   "answered": true
   },
   {
    "version": "v0.470",
@@ -54,7 +79,8 @@
    ],
    "ask": [
     "In-between or today's layout with the new buildings? (My pick: the in-between.)"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.467",
