@@ -50,6 +50,10 @@ SETUP['lockbox']="G.mobs.forEach(o=>{if(!(o.x<8*16&&o.y<20*16))o.dead=true});con
 AREA['digger']=AREA['gravescare']=AREA['lockbox']='graveyard'
 SETUP['bankfrog']="G.mobs.length=0;const c=curArea().crit||areaCritters(curArea());const g=c.find(q=>q.kind==='frog'&&!q.rock&&Math.abs(q.hx-12.5*16)<3);g.croak=0.2;P.x=g.hx-2;P.y=g.hy+78;P.dir=-1;W.focus={x:g.hx-14,y:g.hy+30};W.acts=[[45,()=>{P.tx=g.hx+10;P.ty=g.hy+12}],[110,()=>{P.tx=g.hx-2;P.ty=g.hy+80}]];W.crop=[130,130];W.n=400;W.god=1;"
 AREA['bankfrog']='crossroads'
+# The croak up close in three eye colours (owner, Dec 14 21:59): amber is the game's.
+for _k,_c in {'croaka':'#ffb238','croakb':'#e8503a','croakc':'#9fe0f0'}.items():
+  SETUP[_k]="G.mobs.length=0;CRIT_PAL.E='%s';const g=(curArea().crit||areaCritters(curArea())).find(q=>q.rock);g.croak=0.4;g.dir=1;P.x=g.hx+62;P.y=g.hy+34;P.dir=-1;W.focus={x:g.hx,y:g.hy-9};W.acts=[[34,()=>{g.croak=0.01}],[62,()=>{g.croak=0.01}]];W.crop=[34,28];W.n=90;W.god=1;"%_c
+  AREA[_k]='crossroads'
 # The cistern ambush (Art 2, PT4(2), owner Dec 14 15:41): you walk up from the stairs into an empty-looking room and all six dead rise.
 SETUP['cistern']="P.x=16.5*16;P.y=55*16;P.dir=1;P.tx=16.5*16;P.ty=50.2*16;W.focus={x:16.5*16,y:47.5*16};W.n=150;W.god=1;"
 SETUP['cisbones']="P.x=11.5*16;P.y=49.5*16;P.dir=-1;W.focus={x:11*16+8,y:45*16};W.n=85;W.god=1;"

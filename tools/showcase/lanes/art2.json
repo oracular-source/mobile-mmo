@@ -3,6 +3,20 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.541",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Zone 1: small places",
+   "file": "v0.540-croak-eyes.gif",
+   "title": "The croak up close, three eye colors",
+   "note": "Left, amber: in the game now. Middle, red. Right, pale blue. The mouth opens on his face in two beats.",
+   "ask": [
+    "Amber, red or pale blue eyes?",
+    "Is the mouth in the right spot now?"
+   ],
+   "answered": null
+  },
+  {
    "version": "v0.537",
    "date": "2026-12-14",
    "lane": "art2",
@@ -11,7 +25,7 @@
    "title": "The lockbox by the graves, your reward for the two corpses",
    "note": "In the game. It stays shut until both are down.",
    "ask": null,
-   "answered": null
+   "answered": true
   },
   {
    "version": "v0.537",
@@ -24,7 +38,7 @@
    "ask": [
     "Is the croak small enough now?"
    ],
-   "answered": null
+   "answered": true
   },
   {
    "version": "v0.537",
@@ -35,7 +49,7 @@
    "title": "The gravedigger's shovel with a full handle",
    "note": "In the game. The handle crosses both sides of the shaft.",
    "ask": null,
-   "answered": null
+   "answered": true
   },
   {
    "version": "v0.533",

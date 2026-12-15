@@ -1106,7 +1106,10 @@ function drawFrog(c){const f=(x,y,w,h,col)=>{lx.fillStyle=col;lx.fillRect(Math.r
   if(c.st==='crawl'){const n=Math.floor(c.t/0.28),G=n%2?FROG_CLIMB2:FROG_CLIMB,show=n===0?3:n===1?4:5;
     critGrid(G.slice(0,show),c.x,y,c.dir);f(x-1,y-show+2,2,1,'#b9cbbf');if(n<2){lx.globalAlpha=0.6;f(x-5,y,10,1,'#7fa4a8');lx.globalAlpha=1}else f(x-2*c.dir,y+n%2,1,1,'#7fa4a8');return}
   critGrid(c.st==='leap'||c.jump>0?FROG_JUMP:FROG,c.x,y-(c.jump>0?2:0),c.dir);
-  if(c.puff>0&&Math.floor(c.puff*8)%2===0){f(x-1,y-1,3,2,'#c8d48a')}
+  // The croak: two beats, "rib-bit", the mouth opening on his face just under the eyes (owner, Dec 14 21:59; it was drawn down at his
+  // feet). Dark red inside with a brighter red lower lip, so it reads as an open mouth at phone size.
+  if(c.puff>0){const t=0.5-c.puff,wide=(t>0.05&&t<0.19)||(t>0.29&&t<0.43),shut=t>0.22&&t<0.26;
+    if(wide){f(x-1,y-3,3,1,'#7a1a20');f(x-1,y-2,3,1,'#d04a42')}else if(!shut)f(x-1,y-2,3,1,'#a8302e')}
   if(c.drip>0){f(x-1,y-3,1,1,'#b9cbbf');f(x+1,y-2,1,1,'#b9cbbf')}}
 function drawCrit(c){
   if(c.kind==='frog'){drawFrog(c);return}
@@ -1144,8 +1147,8 @@ function drawAreaCritters(A,layer){
 }
 // Critter pictures as little grids (bottom-middle on x,y; drawn facing right, mirrored for dir<0). A lighter back and
 // pale eyes so a frog shows up against the marsh, and a lighter wing edge so a crow reads against dark ground.
-const FROG=['.k...k.','kek.kek','kgGGGgk','kgGGGgk','kk.k.kk'],FROG_JUMP=['.k...k.','kek.kek','kgGGGgk','k.k.k.k'],
-  FROG_CLIMB=['.k...k.k','kek.kekg','kgGGGgkk','kgGGGgk.','kk..k...'],FROG_CLIMB2=['.k...k..','kek.kek.','kgGGGgk.','kgGGGgkg','.kk..k.k'];
+const FROG=['.k...k.','kEk.kEk','kgGGGgk','kgGGGgk','kk.k.kk'],FROG_JUMP=['.k...k.','kEk.kEk','kgGGGgk','k.k.k.k'],
+  FROG_CLIMB=['.k...k.k','kEk.kEkg','kgGGGgkk','kgGGGgk.','kk..k...'],FROG_CLIMB2=['.k...k..','kEk.kEk.','kgGGGgk.','kgGGGgkg','.kk..k.k'];
 const CROW=['..kkk..','.kbbbky','kbhhbk.','kbbbbk.','.k.k...'],CROW_PECK=['.......','..kkk..','kbbbbk.','kbhhbky','.k.k...'];
 const CROW_FLY=['k.....k','hk.k.kh','.kbbbky','..kbk..'],CROW_FLY2=['.......','.kkkkk.','hhbbbhy','..kbk..'];
 // Rabbit (v0.59), 8 x 6 facing right: long ears, a brown body with a lighter back, the white tail at the rear.
@@ -1169,7 +1172,7 @@ const DOG_UP=['.................k.......','................kuk......','.........
 const DOG_WAG=['.................k.......','................kuk......','...............kuOuk.....','..............koOOOOkk...','..............koOOkOwwk..','........kkkk..kooOOwwwkk.','..k....kOOOOkkkooOwwwkk..','.kwk..kOOOOOOOOooOwwk....','..kOkkOoooooooooooOwwk...','...kooouuuooooooooOwwkkk.','....kkuwwuooooooouwwwwwwk','......kkkkkkkkkkkkkkkkkk.'];
 const DOG_BARK=['................k........','...............kuk.......','..............kuOuk......','.............koOOOOkkk...','.............koOOkOwwkk..','........kkkk.kooOOnnnk...','.......kOOOOkkoooOwwwk...','......kOOOOOOOOooOwwk....','.....kOoooooooooooOwwk...','.kkkkoouuuooooooooOwwkkk.','kwwOokuwwuooooooouwwwwwwk','.kkkk.kkkkkkkkkkkkkkkkkk.'];
 const DOG_BARK2=['...............k.........','..............kuk........','.............kuOukkkk....','............koOOOOwwkk...','............koOkOOnnk....','........kkkk.koOOwnwwk...','.......kOOOOkkoooOwwwk...','......kOOOOOOOOooOwwk....','.....kOoooooooooooOwwk...','.kkkkoouuuooooooooOwwkkk.','kwwOokuwwuooooooouwwwwwwk','.kkkk.kkkkkkkkkkkkkkkkkk.'];
-const CRIT_PAL={S:'#f4f8f8',s:'#c4d0d6',t:'#9aaab2',d:'#6a7a84',x:'#101418',O:'#e6b86a',o:'#c48a3c',u:'#7e5024',D:'#6e4e34',L:'#9a7452',k:'#0b0a0f',e:'#d8e070',g:'#4d7034',G:'#7aa04a',b:'#2a2733',h:'#4a4560',y:'#8d8692',r:'#6a5848',R:'#9a8670',w:'#e8e2d4',c:'#6e4a2a',C:'#a8804e',m:'#d0b088',n:'#8a2a2a'};
+const CRIT_PAL={S:'#f4f8f8',s:'#c4d0d6',t:'#9aaab2',d:'#6a7a84',x:'#101418',O:'#e6b86a',o:'#c48a3c',u:'#7e5024',D:'#6e4e34',L:'#9a7452',k:'#0b0a0f',e:'#d8e070',E:'#ffb238',g:'#4d7034',G:'#7aa04a',b:'#2a2733',h:'#4a4560',y:'#8d8692',r:'#6a5848',R:'#9a8670',w:'#e8e2d4',c:'#6e4a2a',C:'#a8804e',m:'#d0b088',n:'#8a2a2a'};
 // The wizard's horses (mounts build, Nov 28): the approved 35 x 26 frames from js/data/horses.js, made into pictures once.
 const HORSE_COATS=['chestnut','bay','grey'],HORSE_IMG={};
 function horseImg(set,st,i){const S=HORSE_IMG[set]||(HORSE_IMG[set]={});if(!S[st])S[st]=HORSES[set][st].map(g=>mk(g,HORSE_PAL));const F=S[st];return F[i%F.length]}
