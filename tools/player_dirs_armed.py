@@ -33,7 +33,13 @@ so the weapon jumped hands when a swing started; card W2). Owner picked right-ha
 whole set (each view from its mirror view: east from west, south-east from south-west, ...), then re-lit so the light
 still comes from the top-left (lit H and dark d swap after the flip). Right-handed: from the front the sword is on the
 viewer's left and the shield on the right; facing west the shield is in his near hand, the sword in the far one.
-Run: python3 tools/player_dirs_armed.py [1|2|3|4|5] -> docs/media/clips/v0.495-p8a-*.gif (round 1), v0.497-p8a2-*.gif (round 2)"""
+ROUND 6 (owner, Dec 14 19:27-19:28, his mark on east): facing east a right-handed man's right hand is the NEAR one
+(our side of his body), so the sword is in that hand, the way the shield sits on his near side facing west. Round 5's
+east had the fist reaching out from mid-chest (read as the far hand) and the shield on his back. Now: east = the plain
+side body (near arm hanging over the middle), the sword carried lowered in that near hand, tip forward and down (an
+upright or raised blade crosses his face; a 45-degree raised try read chunky), drawn in front; the shield on his far arm, only its edge peeking out ahead of his
+chest, behind him; nothing on his back.
+Run: python3 tools/player_dirs_armed.py [1|2|3|4|5|6] -> docs/media/clips/v0.495-p8a-*.gif (round 1), v0.497-p8a2-*.gif (round 2)"""
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
@@ -150,6 +156,11 @@ def views(w):
         SHIELD = {d: (None if not SHIELD[MIR[d]] else
                       ([r[::-1] for r in SHIELD[MIR[d]][0]], (W - 1 - SHIELD[MIR[d]][1][0], SHIELD[MIR[d]][1][1]),
                        SHIELD[MIR[d]][2])) for d in SHIELD}
+    if ROUND >= 6:                                        # east: sword in the near hand, shield edge ahead
+        V['e'] = {'s': P.HEAD_E + P.BARE_E + P.LEGS_E, 'a': P.HEAD_E + P.BARE_E + P.LEGS_E_STRIDE,
+                  'b': P.HEAD_E + P.BARE_E + P.LEGS_E_STRIDE2}
+        GRIP['e'] = ((7, 10), 'front', 'diag')
+        SHIELD['e'] = (SLIVER_R, (11, 10), 'back')
     return V, GRIP, SHIELD
 
 
@@ -162,7 +173,8 @@ def compose(rows, pal, view, GRIP, SHIELD, wpn, shd):
     cur = {(x + 6, y + 6): pal[c] for y, r in enumerate(rows) for x, c in enumerate(r) if c != '.'}
     items = []
     if wpn:
-        (gx, gy), lay = GRIP[view]; items.append((srows, spal, (gx, gy), lay == 'front', 0))
+        g = GRIP[view]; (gx, gy), lay = g[0], g[1]
+        items.append((diag_sword(srows, sgrip) if len(g) > 2 else srows, spal, (gx, gy), lay == 'front', 0))
     if shd and SHIELD[view]:
         g, a, lay = SHIELD[view]
         oy = -1 if ROUND < 4 else (1 if len(g[0]) >= 4 else 2)   # full shapes hang 1 lower, edges/rims 2
@@ -170,6 +182,22 @@ def compose(rows, pal, view, GRIP, SHIELD, wpn, shd):
     for it, ip, a, fr, oy in sorted(items, key=lambda t: t[3]):     # behind-layer items first
         cur = stack(cur, it, ip, a, fr, oy, hole=(ip is not SH_PAL or ROUND < 4))
     return cur
+
+
+def diag_sword(rows, grip):
+    """Facing east the sword is carried lowered in the near hand, tip forward and down (an upright or raised blade
+    crosses his face in the side view; owner's round 6 mark). A clean 1:1 diagonal: a 1-px blade with a shade pixel on
+    its upper edge, the guard across it just past the fist, the pommel behind the fist. H = the grip (his fist)."""
+    pts = {(0, 0): 'H', (-1, -1): 'y', (1, 1): 'y', (2, 0): 'Y', (0, 2): 'Y'}
+    for k in range(2, 6):
+        pts[(k, k)] = 'l'
+        pts[(k + 1, k)] = 'i'
+    pts[(6, 6)] = 'l'                                   # tip lands on the ground line, not below the feet
+    x0 = min(x for x, _ in pts); y0 = min(y for _, y in pts)
+    w = max(x for x, _ in pts) - x0 + 1; h = max(y for _, y in pts) - y0 + 1
+    g = [['.'] * w for _ in range(h)]
+    for (x, y), ch in pts.items(): g[y - y0][x - x0] = ch
+    return [''.join(r) for r in g]
 
 
 def stack(cur, item, ipal, anchor, front, oy, pad=6, hole=True):
@@ -201,8 +229,8 @@ def stack(cur, item, ipal, anchor, front, oy, pad=6, hole=True):
 def hexc(c): return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 
 
-ROUND = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 5
-TAG = {1: 'v0.495-p8a-', 2: 'v0.497-p8a2-', 3: 'v0.498-p8a3-', 4: 'v0.501-p8a4-', 5: 'v0.509-p8a5-'}
+ROUND = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 6
+TAG = {1: 'v0.495-p8a-', 2: 'v0.497-p8a2-', 3: 'v0.498-p8a3-', 4: 'v0.501-p8a4-', 5: 'v0.509-p8a5-', 6: 'v0.514-p8a6-'}
 ORDER = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw']
 
 
@@ -237,7 +265,7 @@ def main():
             if 0 <= x < 27 and 0 <= y < 30: im.putpixel((x, y), hexc(c))
         tt.append(im)
     P.save(TAG[ROUND] + 'warrior-turntable.gif', tt, 450, 8)
-    json.dump({'V': V, 'GRIP': GRIP, 'SHIELD': {k: (list(v) if v else None) for k, v in SHIELD.items()}},
+    json.dump({'V': V, 'GRIP': {k: list(v) for k, v in GRIP.items()}, 'SHIELD': {k: (list(v) if v else None) for k, v in SHIELD.items()}},
               open(os.path.join(P.HERE, 'player_dirs_warrior_armed.json'), 'w'), indent=1)
 
 

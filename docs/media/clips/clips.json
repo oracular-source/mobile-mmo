@@ -14058,7 +14058,8 @@
   "note": "Your call: right-handed. Rounds 1-4 copied the walking pictures, which were flipped in v0.330 so they'd face the right way, and that made him left-handed while walking. Now: from the front the sword is on the left of the picture and the shield on the right; facing west the shield is over his near hand and the sword in his far hand (your note); from behind the shield's rim shows on his shield side. Light still comes from the top-left. Round 4's fixes kept.",
   "ask": [
    "Does he read right-handed all the way round now?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.509",
@@ -14067,6 +14068,28 @@
   "lane": "animation",
   "file": "v0.509-p8a5-warrior-turntable.gif",
   "title": "Round 5 turning in place",
+  "note": "Standing, one view at a time round the clock.",
+  "answered": true
+ },
+ {
+  "version": "v0.514",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.514-p8a6-warrior-both-walk8.gif",
+  "title": "Armed Warrior round 6: east fixed (sword in his near hand)",
+  "note": "Your mark on east: facing east his right hand is the one on our side, so the sword is there now, carried lowered with the tip forward and down (an upright blade crossed his face). The shield is on his far arm with just its edge peeking ahead of his chest; nothing on his back. Every other direction as round 5.",
+  "ask": [
+   "Does east read right now?"
+  ]
+ },
+ {
+  "version": "v0.514",
+  "date": "2026-12-14",
+  "tag": "Character: 8-direction pilot",
+  "lane": "animation",
+  "file": "v0.514-p8a6-warrior-turntable.gif",
+  "title": "Round 6 turning in place",
   "note": "Standing, one view at a time round the clock."
  }
 ]

@@ -381,12 +381,12 @@
     "....khssssssk..",
     ".....kssssk....",
     ".....kkssk.....",
-    "....kNnsnndkkkk",
-    "....kNnsndssSSk",
-    "....kNnxndxkkk.",
+    "....kHnsnNk....",
+    "....kHnsnNk....",
+    "....kHnxnNk....",
     "....kyySyyk....",
-    "....kNnnndk....",
-    "....kHNnndk....",
+    "....kHnnnNk....",
+    "....kHnnNdk....",
     ".....kwwwk.....",
     ".....kwwwk.....",
     ".....kwwwk.....",
@@ -401,12 +401,12 @@
     "....khssssssk..",
     ".....kssssk....",
     ".....kkssk.....",
-    "....kNnsnndkkkk",
-    "....kNnsndssSSk",
-    "....kNnxndxkkk.",
+    "....kHnsnNk....",
+    "....kHnsnNk....",
+    "....kHnxnNk....",
     "....kyySyyk....",
-    "....kNnnndk....",
-    "....kHNnndk....",
+    "....kHnnnNk....",
+    "....kHnnNdk....",
     ".....kwwwk.....",
     "....kwk.kwk....",
     "....kwk.kwk....",
@@ -421,15 +421,15 @@
     "....khssssssk..",
     ".....kssssk....",
     ".....kkssk.....",
-    "....kNnsnndkkkk",
-    "....kNnsndssSSk",
-    "....kNnxndxkkk.",
+    "....kHnsnNk....",
+    "....kHnsnNk....",
+    "....kHnxnNk....",
     "....kyySyyk....",
-    "....kNnnndk....",
-    "....kHNnndk....",
+    "....kHnnnNk....",
+    "....kHnnNdk....",
     ".....kwwwk.....",
-    "....kHk.kwk....",
-    "....kHk.kwk....",
+    "....kdk.kwk....",
+    "....kdk.kwk....",
     "...kOOk.kOOk...",
     "....kk...kk...."
    ]
@@ -521,10 +521,11 @@
   ],
   "e": [
    [
-    13,
-    8
+    7,
+    10
    ],
-   "front"
+   "front",
+   "diag"
   ],
   "w": [
    [
@@ -588,15 +589,15 @@
   ],
   "e": [
    [
-    "q",
-    "p",
-    "p",
-    "p",
-    "H",
-    "q"
+    "p.",
+    "qp",
+    "qp",
+    "pq",
+    "qH",
+    "p."
    ],
    [
-    3,
+    11,
     10
    ],
    "back"

@@ -3,6 +3,27 @@
  "title": "Animation lane",
  "clips": [
   {
+   "version": "v0.514",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.514-p8a6-warrior-both-walk8.gif",
+   "title": "Armed Warrior round 6: east fixed (sword in his near hand)",
+   "note": "Your mark on east: facing east his right hand is the one on our side, so the sword is there now, carried lowered with the tip forward and down (an upright blade crossed his face). The shield is on his far arm with just its edge peeking ahead of his chest; nothing on his back. Every other direction as round 5.",
+   "ask": [
+    "Does east read right now?"
+   ]
+  },
+  {
+   "version": "v0.514",
+   "date": "2026-12-14",
+   "tag": "Character: 8-direction pilot",
+   "lane": "animation",
+   "file": "v0.514-p8a6-warrior-turntable.gif",
+   "title": "Round 6 turning in place",
+   "note": "Standing, one view at a time round the clock."
+  },
+  {
    "version": "v0.509",
    "date": "2026-12-14",
    "tag": "Character: 8-direction pilot",
@@ -12,7 +33,8 @@
    "note": "Your call: right-handed. Rounds 1-4 copied the walking pictures, which were flipped in v0.330 so they'd face the right way, and that made him left-handed while walking. Now: from the front the sword is on the left of the picture and the shield on the right; facing west the shield is over his near hand and the sword in his far hand (your note); from behind the shield's rim shows on his shield side. Light still comes from the top-left. Round 4's fixes kept.",
    "ask": [
     "Does he read right-handed all the way round now?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.509",
@@ -21,7 +43,8 @@
    "lane": "animation",
    "file": "v0.509-p8a5-warrior-turntable.gif",
    "title": "Round 5 turning in place",
-   "note": "Standing, one view at a time round the clock."
+   "note": "Standing, one view at a time round the clock.",
+   "answered": true
   },
   {
    "version": "v0.501",
@@ -250,40 +273,6 @@
    "tag": "Character: 8-direction pilot (draft)",
    "lane": "animation",
    "note": "Order: south, south-east, east, north-east, north, north-west, west, south-west.",
-   "answered": true
-  },
-  {
-   "file": "v0.465-p8r2-warrior-turntable.gif",
-   "title": "Warrior pilot round 2: all 8 directions drawn",
-   "version": "v0.466",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot (draft)",
-   "lane": "animation",
-   "note": "Your notes: no hand poking out (round 1 used the holding-a-weapon stance with no weapon drawn; with no weapon the game already lowers that arm, so every view now has it hanging at his side), and all 8 views drawn so the shield stays on the same arm. Left three-quarter views turn his head the other way; the left side profile shows the sword arm near and the shield rim behind his back.",
-   "ask": [
-    "Do the left-facing views read right now (shield still on his right arm)?",
-    "OK to start wiring him into the game next (he faces the way he walks), then the sword in each view?"
-   ],
-   "answered": true
-  },
-  {
-   "file": "v0.465-p8r2-warrior-walk8.gif",
-   "title": "Warrior pilot round 2: walking in all 8 directions",
-   "version": "v0.466",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot (draft)",
-   "lane": "animation",
-   "note": "Order: north, north-east, east, south-east, south, south-west, west, north-west.",
-   "answered": true
-  },
-  {
-   "file": "v0.465-p8r2-warrior-modelsheet.png",
-   "title": "Warrior pilot round 2: model sheet (8 views)",
-   "version": "v0.466",
-   "date": "2026-12-14",
-   "tag": "Character: 8-direction pilot (draft)",
-   "lane": "animation",
-   "note": "Order: south, south-east, east, north-east, north, north-west, west, south-west. Guide lines at the band, chin, belt and feet.",
    "answered": true
   }
  ]
