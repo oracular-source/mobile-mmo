@@ -1,5 +1,23 @@
 [
  {
+  "file": "v0.529-rat-tunnel-wade.gif",
+  "title": "Rat tunnel: wading into the pool",
+  "version": "v0.529",
+  "date": "2026-12-14",
+  "tag": "water",
+  "lane": "code",
+  "note": "In the game. Knee-deep, slower, with the splash and ripples."
+ },
+ {
+  "file": "v0.529-chapel-pond-wade.gif",
+  "title": "Ruined Chapel: wading into the herb pond",
+  "version": "v0.529",
+  "date": "2026-12-14",
+  "tag": "water",
+  "lane": "code",
+  "note": "In the game. Knee-deep, slower, with the splash and ripples."
+ },
+ {
   "version": "v0.528",
   "date": "2026-12-14",
   "tag": "Character: 8-direction pilot",

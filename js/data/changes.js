@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'You can wade into the rat tunnel\'s pool and the Ruined Chapel\'s herb pond now, like all the other water in Zone 1.',
     'Warrior: with a sword and shield he now turns to face all 8 directions as he walks, sword always in his right hand. Other players see it too.',
     'Everywhere in Zone 1: whatever you walk behind (columns, carts, tables, boulders, the cage, chests) now covers you instead of you standing on top of it. Big things fade so you can still see yourself; lamp posts and other posts just pass in front.',
     'Minimap: the map opens when you let go, so the same tap can\'t close it again.',

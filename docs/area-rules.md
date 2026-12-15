@@ -750,7 +750,7 @@ Every live flame and glow (fires, candles, torches, braziers, censers, lamps, th
 - **Rule (owner):** anywhere you can walk behind something, it draws in front of you, and you never look like you're standing on top of something.
 - **How:** automatic (`propSorter`, js/area.js), from the same line the hitbox uses (`hbTop`). Whatever rises above that line gets its own picture and is sorted with characters; its shadow stays in the ground. Things at least 11 px wide with 20 px to hide behind fade to 0.4 (stall, wagon, columns); smaller ones (fence, barrels, lantern) just cover you. **Posts never fade (owner):** lamp posts, torches, signposts and stands just cut in front of you (`HB_POST`).
 - **New art:** nothing to do for anything solid. An upright thing you can walk through (spade, banner, candle) goes in `HB_STAND`; something hanging overhead (cobweb, censer) in `HB_OVER`. A loose piece lying on the floor beside a prop is drawn inside `loose(...)` so it never blocks.
-- Water you can wade: `wade: 1` on the map. Anything standing in it must block at its foot (the graveyard's sunken headstones do).
+- **All water is wadeable (owner, Dec 14: "if they want to go in the water they can"):** put `wade: 1` on every map with water. Anything standing in it must block at its foot (the graveyard's sunken headstones do).
 
 ## Closed edges (ED1, pilot in the Ruined Chapel, Dec 14)
 - **Rule (owner):** if you can't walk there, it must not look like you can. Past a blocked edge show something that clearly stops you; never a flipped copy of the area's own paths.
