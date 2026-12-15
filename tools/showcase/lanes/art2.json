@@ -3,6 +3,109 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.559",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Talk panel",
+   "file": "v0.559-talk-panel.gif",
+   "title": "LIVE: the gravedigger talks in the new panel",
+   "note": "Tap him, the panel opens, walk on while it is open, tap to close. The white ring marks the taps. Filmed just before your size B frames went in; the panel grows with them by itself.",
+   "ask": [
+    "His lines also stay in the chat log, as today. Keep that, or panel only?",
+    "Happy with it? Then everyone else in town gets the same panel."
+   ]
+  },
+  {
+   "version": "v0.559",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "The wizard's walk",
+   "file": "v0.559-wizwalk-views.gif",
+   "title": "The wizard walks: all four ways",
+   "note": "Standing, toward us, away, east, west. The specks on the ground slide at true speed.",
+   "ask": [
+    "Does his walk look right, so Code can build the tutorial on it?"
+   ]
+  },
+  {
+   "version": "v0.559",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "The wizard's walk",
+   "file": "v0.559-wizwalk-town.gif",
+   "title": "The wizard leading you into town",
+   "note": "Real game, true speed. He only does this when the tutorial calls him; today he stays at his orb.",
+   "ask": [
+    "When he stops he always turns to face you. Fine?"
+   ]
+  },
+  {
+   "version": "v0.559",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Crows",
+   "file": "v0.559-crow-perch.gif",
+   "title": "LIVE: crows leave and come back",
+   "note": "The gravedigger's corner. They fly right off the screen, then fly back in and land. Only the time away is shortened for the clip.",
+   "ask": [
+    "Do the crows show up well enough in the dark graveyard?"
+   ]
+  },
+  {
+   "version": "v0.559",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Crows",
+   "file": "v0.559-crow-ground.gif",
+   "title": "LIVE: a crow on the ground",
+   "note": "Crossroads. Its shadow stays on the ground as it climbs. Time away shortened."
+  },
+  {
+   "version": "v0.559",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Crows",
+   "file": "v0.559-crow-wings.gif",
+   "title": "The new wing pictures, enlarged",
+   "note": "Sitting, take-off, flaps, glide, landing.",
+   "ask": [
+    "The sitting crow is the old picture. Redraw it to match the new flying ones?"
+   ]
+  },
+  {
+   "version": "v0.559",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Greyfang",
+   "file": "v0.559-greyfang-prints.gif",
+   "title": "LIVE: Greyfang's paw prints on his loop",
+   "note": "Your note: here and there along the circle he roams, six spots, pointing the way he walks. Real game, true speed.",
+   "ask": [
+    "Clear enough, or a touch darker?"
+   ]
+  },
+  {
+   "version": "v0.559",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Zone entrances",
+   "file": "v0.559-entrance-in.gif",
+   "title": "LIVE: crossroads into Wolfwood",
+   "note": "The trees, ground and road now match on both sides. The paw prints came off this road (your call). Wolves kept calm for the film.",
+   "ask": [
+    "Does it feel like one place now, so the other entrances get the same treatment?"
+   ]
+  },
+  {
+   "version": "v0.559",
+   "date": "2026-12-14",
+   "lane": "art2",
+   "tag": "Zone entrances",
+   "file": "v0.559-entrance-back.gif",
+   "title": "LIVE: and walking back",
+   "note": "Same road, same trees, the other way."
+  },
+  {
    "version": "v0.543",
    "date": "2026-12-14",
    "lane": "art2",
@@ -178,160 +281,6 @@
    "file": "v0.530-edge-rat-den.gif",
    "title": "Gnawbone's den: before and after",
    "note": "The upside-down second den below the map is gone; solid dark rock instead."
-  },
-  {
-   "version": "v0.526",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Pilot: zone edges",
-   "file": "v0.526-edgenorth.gif",
-   "title": "Chapel, north path: before and after",
-   "note": "Left: before, a flipped copy of the path ran on past the edge. Right: now, a closed wood with dark forest floor behind it. In the game, Ruined Chapel only.",
-   "ask": [
-    "Does it now read as \"I can't go there\"? If yes, I do the same for the other outdoor areas.",
-    "Is the tree line natural enough, or too much of a wall?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.526",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Pilot: zone edges",
-   "file": "v0.526-edgesouth.gif",
-   "title": "Chapel, the road out to Wolfwood: before and after",
-   "note": "Only a real way out stays open. The road now bends away between the trees instead of hitting a flipped junction.",
-   "ask": [
-    "Does the bending road read as the way out?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.526",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Pilot: zone edges",
-   "file": "v0.526-edgewest.gif",
-   "title": "Chapel, west side: before and after",
-   "note": "The second copy of the path on the far left is gone."
-  },
-  {
-   "version": "v0.526",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "tag": "Rare spawns",
-   "file": "v0.526-rare-no-ring.gif",
-   "title": "Rare spawns without the glowing circle",
-   "note": "Left: before. Right: now, just the normal shadow and the few drifting motes. All four rares.",
-   "ask": [
-    "The glow also lit her up, so the Weeping Bride is dimmer now. Right, or should a ghost keep a light of her own?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.519",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "file": "v0.519-fl1-campfire.png",
-   "tag": "Flames",
-   "title": "Campfire: standing in front (before | after)",
-   "note": "Left: today, the fire burned on your chest. Right: you stand in front of it, so it hides behind you. Stand behind it and it still shows over you.",
-   "ask": [
-    "Flames read right now when you walk round fires and candles?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.519",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "file": "v0.519-fl1-brazier.png",
-   "tag": "Flames",
-   "title": "Dungeon 1 brazier (before | after)",
-   "note": "The flame was on your head; now it sits behind you with just the tip over your hair.",
-   "answered": true
-  },
-  {
-   "version": "v0.519",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "file": "v0.519-fl1-pyre.png",
-   "tag": "Flames",
-   "title": "Chapel book pyre (before | after)",
-   "note": "Flame no longer on your chest.",
-   "answered": true
-  },
-  {
-   "version": "v0.519",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "file": "v0.519-fl1-shaft.png",
-   "tag": "Flames",
-   "title": "Dungeon 1 light shaft (before | after)",
-   "note": "The shaft now draws a pale beam slanting down from the upper left with dust drifting in it.",
-   "ask": [
-    "The beam now shows on every light shaft, so the rat tunnel and crypt shafts get it too. Keep it everywhere, or Dungeon 1 only?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.519",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "file": "v0.519-hs1-paddock.gif",
-   "tag": "Horses",
-   "title": "Paddock horse snorts and tosses its head (true speed)",
-   "note": "Head swings up and back, nostril flares, a little puff of breath, back down. Each horse on its own timer (every 8 to 15 s), with the snort sound on the toss.",
-   "ask": [
-    "Toss reads right? The puff is faint at night; want it brighter?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.519",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "file": "v0.519-hs1-stable.gif",
-   "tag": "Horses",
-   "title": "Stable horses toss too",
-   "note": "Same toss over the stall doors; the ear tips hide behind the wall at the top, so mostly the nose and puff show.",
-   "answered": true
-  },
-  {
-   "version": "v0.519",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "file": "v0.519-sb1-idle.gif",
-   "tag": "Townsfolk",
-   "title": "Stable master idle",
-   "note": "Flat cap, ginger sideburns, leather jerkin over a white shirt, riding boots, a coiled lead rope he slings over his shoulder and back.",
-   "ask": [
-    "Does he read as the stable master? Any change to his look or idle?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.519",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "file": "v0.519-sb1-spot.png",
-   "tag": "Townsfolk",
-   "title": "Stable master by the paddock rail",
-   "note": "On the grass between the square and the paddock fence, next to the grazing horse, clear of paths.",
-   "ask": [
-    "Spot right?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.519",
-   "date": "2026-12-14",
-   "lane": "art2",
-   "file": "v0.519-sb1-panel.png",
-   "tag": "Townsfolk",
-   "title": "His horse panel",
-   "note": "Tap him: one of his lines, then his panel. Before Malrec he says to save up; after Malrec there is a Buy button (12,000, same as before). The wizard no longer sells horses.",
-   "answered": true
   }
  ]
 }

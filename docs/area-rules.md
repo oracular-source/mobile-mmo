@@ -776,4 +776,29 @@ Every live flame and glow (fires, candles, torches, braziers, censers, lamps, th
 - **Spell bars over monsters (owner, Dec 14):** the same orange bar with the spell's name, a little space above the monster's name; 100 x 14 for bosses, named and rares, 66 x 10 for the rest. Only for attacks that reach you from a distance (spells, throws, a charge). No big bar mid-screen.
 - **Quest orb (owner, Dec 14):** the quest line starts with the 15 px teal orb; white text while you're working on it, teal text and a flashing orb when there's something to turn in or read, never for anything else.
 - **Badges:** white star = named or rare, red skull = dungeon boss, over the portrait's top-left corner.
+
+## Talk panel (TU1a pilot, v0.559)
+- One panel for every speaker, never a window, never pauses. Same iron look as the top frames: charcoal `rgba(17,17,21,.92)`, 2 px #45454c edge, 3 px bone rivets, plain sans at regular weight. Gold only for the name (#ffd27a) and the 2 px portrait frame (#c9a640).
+- Portrait: the real standing sprite, 15 x 15 game pixels from the top of the head at a whole-number zoom. `por:[x,y]` in townsfolk.js overrides the cut. Text is one size up from the chat log; "Tap to go on" small and grey, bottom right.
+- Upright it sits under the frames and the button row, left of the minimap; sideways and on a PC right under the frames. Never hard-code its place: `talkPlace()` measures the real frames.
+
+## A robed townsperson's walk (the wizard, TU1a pilot, v0.559)
+- Model sheet off the standing frame (brim 9 wide, head 6, robe 8, shoes 2 on one ground row, staff 1 px); four views, west drawn on its own so the staff stays in his left hand. `tools/townsfolk_draft.py --game`.
+- **The hem is the walk:** it stays on the ground, opens at the long stride, one darker fold swings through it, only shoe tips show. The body lifts 1 px at the passing pose by repeating a robe row, so he never floats. 8 frames x 90 ms; a planted shoe slides back as fast as he walks (34 px/s), so the feet don't skate.
+- The staff plants every other step. Beard tip and hat tip move one frame late. From behind, a short straight band of white hair under the brim (a V reads as a beard on a blank face).
+
+## Crows (CR1 pilot, v0.559)
+- Five 11 x 11 pictures in `js/crows.js`: wings up, level, down, glide, landing flare. Body, head and tail stay put in the first four; the near wing has a pale sheen (#6e7090) so it reads at night, the far wing is darker, the beak is one light pixel.
+- Take-off: a 0.15 s crouch, a spring, hard flaps (5.4 a second) for 0.75 s, then five beats and a glide. Landing: a shallow curve from off screen, slowing from 88 to 24 px/s, flare, knees bent, fold, a 2 px hop. Two crows leave 0.2-0.4 s apart on different lines.
+- **Leaving and arriving are judged on the real screen edges plus a margin** (`crowSeen(x,y,margin)`), never a timer or a fixed distance; a ground crow's shadow must be out of view too. Walk back while it's coming in and it veers off and tries later. Off screen it's only a timer.
+
+## Zone entrance, open land to open land (ED1 pilot: crossroads to Wolfwood, v0.559)
+- Compare both sides at the exit and on arrival first: the usual fault is a change that runs backwards or jumps (it was dark firs, then suddenly leafy oaks).
+- **Trees:** the same mix right at the border on both sides (about half conifers here), thinning over about 10 rows each way. **Ground:** scatter the next area's ground into the grass, about 85% at the edge and 10% less per row.
+- **Road:** same width and ruts for the last 3-4 rows on both maps; wear cobble to dirt one tile at a time; hide a width change behind a tree or bush; set `land=` both ways so the line never jumps.
+- **One quiet hint just inside:** here a deer's bones by the lantern. Keep 2-3 tiles south of low props clear of firs.
+
+## Paw prints show where a roaming named walks (Greyfang, owner, Dec 14 22:45)
+- Prints belong where the animal really goes, not on the way into the area (they were tried on the road in; owner moved them). Greyfang's lie here and there along the loop he walks, six spots, never all over, each pointing the way he's going.
+- `obj wolf_tracks x y <n|ne|e|se|s|sw|w|nw>` (3 x 3 tiles, flat): five 5 x 5 px prints almost in one line, a pad and four toes in #1d160f with a pale lip (#7d6a54) under them. Needs clear ground and no fir just south of it (the crown hides it).
 - **Effects:** 18 px icons, 4 px gaps, debuffs first with a red edge, other players' dimmed, one row then "+N". One row of space is always kept, so nothing below jumps.

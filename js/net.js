@@ -837,7 +837,7 @@ function jumpTick(){let el=document.getElementById('jumpbar');let best=null;
   el.dataset.id=best.id;const a=el.querySelector('.jtxt'),b=el.querySelector('.jgo');
   if(a.textContent!==txt)a.textContent=txt;if(b.textContent!==go)b.textContent=go;b.classList.toggle('off',!!why);
   // Just under the top-left HUD (your frame with the players' rows, the toggles, a target frame), however tall it is now.
-  let y=0;['pcol','toggles','tcol'].forEach(k=>{const e=document.getElementById(k);if(e&&e.offsetParent!==null&&getComputedStyle(e).visibility!=='hidden'){const r=e.getBoundingClientRect();if(r.left<innerWidth/2)y=Math.max(y,r.bottom)}});
+  let y=0;['pcol','toggles','tcol','talk'].forEach(k=>{const e=document.getElementById(k);if(e&&e.offsetParent!==null&&getComputedStyle(e).visibility!=='hidden'){const r=e.getBoundingClientRect();if(r.left<innerWidth/2)y=Math.max(y,r.bottom)}});
   const top=Math.round(y+6)+'px';if(y>0&&el.style.top!==top)el.style.top=top;
   if(el.style.display!=='flex')el.style.display='flex'}
 // The souls of the players with you on your minimap and map (nice extra): a faint blue ghost pin per soul in that area.

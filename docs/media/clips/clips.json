@@ -1,5 +1,108 @@
 [
  {
+  "version": "v0.559",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Talk panel",
+  "file": "v0.559-talk-panel.gif",
+  "title": "LIVE: the gravedigger talks in the new panel",
+  "note": "Tap him, the panel opens, walk on while it is open, tap to close. The white ring marks the taps. Filmed just before your size B frames went in; the panel grows with them by itself.",
+  "ask": [
+   "His lines also stay in the chat log, as today. Keep that, or panel only?",
+   "Happy with it? Then everyone else in town gets the same panel."
+  ]
+ },
+ {
+  "version": "v0.559",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "The wizard's walk",
+  "file": "v0.559-wizwalk-views.gif",
+  "title": "The wizard walks: all four ways",
+  "note": "Standing, toward us, away, east, west. The specks on the ground slide at true speed.",
+  "ask": [
+   "Does his walk look right, so Code can build the tutorial on it?"
+  ]
+ },
+ {
+  "version": "v0.559",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "The wizard's walk",
+  "file": "v0.559-wizwalk-town.gif",
+  "title": "The wizard leading you into town",
+  "note": "Real game, true speed. He only does this when the tutorial calls him; today he stays at his orb.",
+  "ask": [
+   "When he stops he always turns to face you. Fine?"
+  ]
+ },
+ {
+  "version": "v0.559",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Crows",
+  "file": "v0.559-crow-perch.gif",
+  "title": "LIVE: crows leave and come back",
+  "note": "The gravedigger's corner. They fly right off the screen, then fly back in and land. Only the time away is shortened for the clip.",
+  "ask": [
+   "Do the crows show up well enough in the dark graveyard?"
+  ]
+ },
+ {
+  "version": "v0.559",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Crows",
+  "file": "v0.559-crow-ground.gif",
+  "title": "LIVE: a crow on the ground",
+  "note": "Crossroads. Its shadow stays on the ground as it climbs. Time away shortened."
+ },
+ {
+  "version": "v0.559",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Crows",
+  "file": "v0.559-crow-wings.gif",
+  "title": "The new wing pictures, enlarged",
+  "note": "Sitting, take-off, flaps, glide, landing.",
+  "ask": [
+   "The sitting crow is the old picture. Redraw it to match the new flying ones?"
+  ]
+ },
+ {
+  "version": "v0.559",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Greyfang",
+  "file": "v0.559-greyfang-prints.gif",
+  "title": "LIVE: Greyfang's paw prints on his loop",
+  "note": "Your note: here and there along the circle he roams, six spots, pointing the way he walks. Real game, true speed.",
+  "ask": [
+   "Clear enough, or a touch darker?"
+  ]
+ },
+ {
+  "version": "v0.559",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Zone entrances",
+  "file": "v0.559-entrance-in.gif",
+  "title": "LIVE: crossroads into Wolfwood",
+  "note": "The trees, ground and road now match on both sides. The paw prints came off this road (your call). Wolves kept calm for the film.",
+  "ask": [
+   "Does it feel like one place now, so the other entrances get the same treatment?"
+  ]
+ },
+ {
+  "version": "v0.559",
+  "date": "2026-12-14",
+  "lane": "art2",
+  "tag": "Zone entrances",
+  "file": "v0.559-entrance-back.gif",
+  "title": "LIVE: and walking back",
+  "note": "Same road, same trees, the other way."
+ },
+ {
   "version": "v0.545",
   "date": "2026-12-14",
   "tag": "Character: 8 directions, round 1",

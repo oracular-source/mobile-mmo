@@ -459,3 +459,14 @@ ul.keys{list-style:none;padding:0;margin:4px 0 6px;font-size:12px}ul.keys li{mar
 @keyframes orbflash{0%,100%{box-shadow:0 0 2px rgba(127,224,216,.4)}50%{box-shadow:0 0 10px 4px #7fe0d8;filter:brightness(1.35)}}
 #petrow,.prow{background:rgba(17,17,21,.8);border:1px solid #45454c;border-radius:2px;margin-top:4px;padding:2px 5px 4px;font-size:10px}
 #petrow .row{line-height:12px}#petrow #petnm{color:#ddd}#petrow #pettg{color:#a19d93}
+/* ---------- The talk panel (TU1a, js/talk.js): the top frames' Grave-iron look; gold only for the name and the portrait's frame.
+   Place and sizes (--por, --txt) are set at runtime from the real frames. Under the windows, over the world. */
+#talk{display:none;position:absolute;z-index:3;gap:9px;align-items:flex-start;padding:6px 9px 5px 6px;background:rgba(17,17,21,.92);border:2px solid #45454c;border-radius:3px;box-shadow:inset 0 0 0 1px #24242a,0 2px 6px rgba(0,0,0,.6);font-family:system-ui,-apple-system,Roboto,'Segoe UI',sans-serif;font-size:var(--txt,13px);line-height:1.35;color:#e8e4da;text-shadow:0 1px 1px #000;touch-action:none;cursor:pointer}
+#talk::before,#talk::after{content:'';position:absolute;top:-2px;width:3px;height:3px;background:#a8a296}#talk::before{left:-2px}#talk::after{right:-2px}
+#talk canvas{flex:none;box-sizing:content-box;width:var(--por,45px);height:var(--por,45px);background:#16161b;border:2px solid #c9a640;box-shadow:0 0 0 1px #0b0a0f;margin:1px;image-rendering:pixelated}
+#talk .tkbody{flex:1;min-width:0}
+#talk b{display:block;font-weight:400;color:#ffd27a;line-height:1.2}
+#talk p{margin:1px 0 0}
+#talk .tkgo{text-align:right;font-size:.78em;line-height:1.3;color:#a19d93}
+#talk .tkbtns{display:flex;gap:6px}#talk .tkbtns button{flex:1;margin:5px 0 2px;min-height:34px;font-size:1em;color:#e8e4da;background:#24242a;border:1px solid #6a6a72;border-radius:2px;box-shadow:none}
+body.pcz #talk{zoom:var(--uiz)}

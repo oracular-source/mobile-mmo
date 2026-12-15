@@ -47,19 +47,19 @@ MAPS.wolfwood = {
     'FTFFFFFTnnnTnnnnnnnnnFnnnnFnfFF:nFnnFFFnnnnnnnnn:::nnnnnnnnnnFFF',
     'TFFFFFnTnFnFFFFnnnnnnTFnnnnFnvnn:nvnnnnnnnnnnn:::::nnnnnnFnnnfFF',
     'FFFTFFnnnFFnFFnnFTFnTnFnnnnnnvvvv:vvnnnnnn:::::nF:::nnFnnnnFFFFF',
-    'FFFFnnnnFnnnnnnnnnFnnnFFnnFnnvvvvn:v:::::::FnnnnnT:::TnnnnnnFFFT',
+    'FFFFnnnnFnnnnnnnnnFnnnFFnnFnnvvvvn:v:::::::FnnnnnF:::FnnnnnnFFFF',
     'TFFnnnnnFT,vFn,FvFFFnTnnnnnn:::::::::nnn,nnnnFnnnnF:::nnnnn,nFFF',
-    'FFTn,nnnnnnFnnTnvTnnFFT::::::,v,nv,vnnn,vvTvvvF,nnnn:::,nnnnnFFF',
-    'FTFTnFn,FFF,,,nnvn,::::,nnnnn,nn,n,,nn,n,vvnnFvnnnnFT:::n,n,n,FF',
-    'TFFFn,T,nTnvnnv,,::,,nnT,,FFnnnn,,,,n,nnvTF,,vnnn,Fnn:::n,n,n,,T',
-    'FFTTnFF,v,,v,,vv:,,,nT,,TTFFFT,n,FnF,n,,FTT,,,v,,nnn,v::nvn,nnFT',
-    'FFFFnFF,,v,,,,n:n,n,,,,,,FFTFF,TTvnTF,TTFF,,,,TT,nF,n,:::nn,,,FF',
-    'FTFF,T,,TF,,,,:t,,,,,,,TTFFFFTFFTvFFT,,,,,F,,,FFT,T,,n:::,Fv,,FF',
-    'FTFFvFvFFn,,::,,,,n,,,,TFFTFFTFT,vTTF,Tv,FFTF,F,,,,T,,n::,v,,TTF',
-    'TFT,,,FFFt,,::,,,,,,TTFTFTFTFTTTT,FFF,FTTFFF,,,,,TTTTn,===,,,,TF',
-    'T,,,T,TTFTT,::TF,,F,TTFFFTTT,,,,,,,TFFTTFTTTFFTTTTTTT,,:==,,,TTT',
-    'TF,FTTFTTTT,:,TTTTTTFTTTTTTF,FTFTTTTTFTFTTFTTTTFFTTFFTF:==,FFFFT',
-    'TTTTFTTTTTT,:,TFFTTTTTTTFTTTTTFTFTFTTFTTTTTTTTTTTTFTTTT:==,TTFFF',
+    'FFTn,nnnnnnFnnTnvTnnFFT::::::,v,nv,vnnn,vvFvvvF,nnnn:::,nnnnnFFF',
+    'FTFTnFn,FFF,,,nnvn,::::,nnnnn,nn,n,,nn,n,vvnnFvnnnnFF:::n,n,n,FF',
+    'TFFFn,T,nTnvnnv,,::,,nnT,,FFnnnn,,,,n,nnvFF,,vnnn,Fnn:::n,n,n,,F',
+    'FFTTnFF,v,,v,,vv:,,,nT,,TTFFFT,n,FnF,n,,FFF,,,v,,nnn,v::nvn,nnFF',
+    'FFFFnFF,,v,,,,n:n,n,,,,,,FFFFF,FFvnFF,FFFF,,,,FF,nF,n,:::nn,,,FF',
+    'FTFF,T,,TF,,,,:t,,,,,,,TTFFFFTFFTvFFF,,,,,F,,,FFF,F,,n::=,Fv,,FF',
+    'FTFFvFvFFn,,::,,,,n,,,,TFFTFFTFF,vTTF,Fv,FFFF,F,,,,F,,n::=v,,nFF',
+    'TFT,,,FFFt,,::,,,,,,TTFTFTFTFTTTT,FFF,FFFFFF,,,,,FFFFn,:==,,,,FF',
+    'T,,,T,TTFTT,::TF,,F,TTFFFTTT,,,,,,,FFFFFFFFFFFFFFFFFF,,:==,,,bFF',
+    'TF,FTTFTTTT,:,TTTTTTFTTTTTTF,FTFFFTFFFFFFFFFFFFFFFFFFFF:==,FFFFF',
+    'TTTTFTTTTTT,:,TFFTTTTTTTFTTFTTFTFFFTFFFFFFFFFFFFFFFFFFF:==,FFFFF',
   ],
   things: `
 # v0.183 seamless borders: two dead trees by the path a few steps in from the graveyard way (15,42 and 9,44); a torn cult
@@ -116,12 +116,21 @@ critter firefly 15.5 24.5 2
 critter deer 58.5 22.8
 critter deer 60.2 26.6
 # ways in and out
-exit south 56 47 to=crossroads at=north
+# ED1 entrance pass (Dec 14): by the lantern, what's left of a deer.
+obj deer_bones 59 42
+exit south 56 47 to=crossroads at=north land=26,2.5
 exit graveyard 12 47 to=graveyard at=north
 exit crypt_tunnel 9 16 to=crypt at=back_tunnel lit
 exit north 40 0 to=chapel at=south
 # Greyfang wanders a loop round the middle of the wood with two pack wolves; howls them back, never flees
 named greyfang 11 28 7 pack=2 route=28,7;38,9;46,14;45,22;40,27;30,29;20,26;15,19;20,11
+# His prints, here and there along that loop, pointing the way he walks (owner, Dec 14: not on the road in from the crossroads)
+obj wolf_tracks 28 6 e
+obj wolf_tracks 42 12 se
+obj wolf_tracks 42 23 sw
+obj wolf_tracks 21 25 w
+obj wolf_tracks 16 22 nw
+obj wolf_tracks 24 11 ne
 # the way in from the crossroads: easiest wolves
 spawn blight_wolf 8 52 40
 spawn blight_wolf 8 53 41

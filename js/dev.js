@@ -1,6 +1,7 @@
 // Developer panel (open the game with ?dev). Testing only.
 'use strict';
 /* ---------- Developer tools ---------- */
+const WIZ_LAP=[[17.6,18.6],[16.4,21.6],[17.2,22.6],[25.2,22.8],[25.2,18.4],[22.4,17.4],[18.6,17.4],[17.6,16.4]]; // the gems' stall, below the hearth, the stable master, the bank, home
 function devAct(a){
   const L=player.lvl;
   if(a==='lvlup'||a==='lvldn'){player.lvl=Math.max(1,Math.min(TEST_MAX,L+(a==='lvlup'?1:-1)));player.xp=0;player.hp=maxHP(player.lvl);player.mp=maxMP(player.lvl);player.cds={};save();if(soul.list.length){soulForget();netSoul();log('Dev: your souls are let go (they held XP for the old level).','#ff8a80')}applyForks();syncBar();buildControls();log('Dev: level '+player.lvl+'.','#ff8a80')}
@@ -8,6 +9,10 @@ function devAct(a){
   else if(a==='cds'){player.cds={};player.gcd=0;log('Dev: cooldowns reset.','#ff8a80')}
   else if(a==='skin'){dev.skin=!dev.skin;log('Dev: default skin '+(dev.skin?'on':'off')+'.','#ff8a80')}
   else if(a==='old'){dev.old=!dev.old;log('Dev: old look '+(dev.old?'on':'off')+'.','#ff8a80')}
+  else if(a==='wizwalk'){const w=zoneId==='town'&&curArea().folk.find(n=>n.folk==='wizard'); // TU1a: a lap of the square to look at his walk
+    if(!w)log('Dev: the wizard walks in town. Go there first.','#ff8a80');
+    else if(w.walk)log('Dev: he is already walking.','#ff8a80');
+    else{folkWalk(w,WIZ_LAP,0,()=>log('Dev: the wizard is back at his orb.','#ff8a80'));log('Dev: the wizard takes a lap of the square. Follow him.','#ff8a80')}}
   else if(a==='mount'){toggleMount()}
   else if(a==='god'){dev.god=!dev.god;log('Dev: god mode '+(dev.god?'on':'off')+'.','#ff8a80')}
   // Death souls (owner, Nov 29): die on the spot to test the soul. Tops your XP up first so the soul has something to hold
@@ -96,7 +101,7 @@ function renderDev(){
       '<p class="hint" style="margin:8px 0 4px">Spawn a test fight:</p>'+g(...SIM_FIGHTS.map(f=>b('sp-'+f.id,f.name.replace(' (armored)','').replace(' (lvl 7)',''))))+
       '<div id="simout" class="simout">'+(!BOTS[CLS]?'No playbook bot for '+C.name+' yet.':simState.lastPace&&simState.lastPace.cls===CLS&&(!simState.last||simState.lastPaceAt>simState.lastAt)?paceSummary(simState.lastPace):simState.last&&simState.last.cls===CLS?'<p><b>'+simSummary(simState.last)+'</b></p>'+simTable(simState.last,true):'Mobs spawn at your level. The sim fights each one '+SIM_SEEDS+' times at every level from 1 to 10, the Skeleton King from level 6 (a few minutes).')+'</div>')+
     sec('look','Look and galleries',g(b('old','Old look'),b('skin','Default skin'))+'<p class="hint" style="margin:8px 0 0">Classes</p><div id="skingal" class="skingal"></div><p class="hint" style="margin:8px 0 0">Monsters</p><div id="mobgal" class="skingal"></div>')+
-    sec('world','World',g(b('grp2',partyN>1?'Group of '+partyN+' (tap: '+({1:2,2:4,4:8}[partyN]||1)+')':'Group of 2'),b('gnaw','Spawn Gnawbone'),b('keys','Summon keys'),b('rarespawn','Rare here'),b('mark','Map marker'),b('unmark','Clear markers'),b('qnext','Finish quest step'),b('malrecdone','Malrec killed (horse)'),b('horsereset','Forget my horse'),b('copper5k','+5000 copper'),b('wipe',devAct.armed?'Tap again to wipe':'Wipe all saves')));
+    sec('world','World',g(b('grp2',partyN>1?'Group of '+partyN+' (tap: '+({1:2,2:4,4:8}[partyN]||1)+')':'Group of 2'),b('gnaw','Spawn Gnawbone'),b('keys','Summon keys'),b('rarespawn','Rare here'),b('mark','Map marker'),b('unmark','Clear markers'),b('qnext','Finish quest step'),b('wizwalk','Wizard walk (town)'),b('malrecdone','Malrec killed (horse)'),b('horsereset','Forget my horse'),b('copper5k','+5000 copper'),b('wipe',devAct.armed?'Tap again to wipe':'Wipe all saves')));
   // Every class in rags (gear tier 0) side by side, so colours can be compared on the phone.
   $('skingal').innerHTML=Object.keys(RAGS).map(id=>{const im=mkRags(id);return '<figure><img src="'+im.c.toDataURL()+'" alt=""><figcaption>'+(CLASSES[id]?CLASSES[id].name:id[0].toUpperCase()+id.slice(1).replace('knight',' Knight'))+'</figcaption></figure>'}).join('');
   // Every monster type as it draws in the game (list and status in docs/monsters.md).

@@ -537,7 +537,7 @@ function areaGroundOf(A){
     if(A.tint==='earth')return 'cave_dirt'; // anything solid in the tunnel sits on damp earth
     if(A.instance){const nb=[[0,1],[0,-1],[1,0],[-1,0]].map(([dx,dy])=>AREA_TILES[tile(x+dx,y+dy)||'X']).find(t=>t.walk&&t.name!=='steps');return nb?nb.name:'floor'} // Dungeon 1: whatever floor is next to it
     if(n==='rock'||n==='bones'||n==='coffin')return 'floor';
-    if(A.tint==='dusk')return 'grass';
+    if(A.tint==='dusk')return n==='fir'?'needles':'grass'; // ED1: firs drop needles here too (the crossroads' Wolfwood edge)
     if(A.tint==='wood')return n==='dead_tree'?'blight':'needles'; // firs and boulders on needles, dead trees in the blight
     if(A.tint==='chapel')return n==='fir'||n==='boulder'||n==='tree'?'needles':n==='stone_wall'||n==='pillar'?'gravel':'ash'; // inside the wall it's trampled ash
     return 'dead_grass'};
@@ -758,7 +758,8 @@ function pickTree(A,n,tx,ty){
   // Stands: neighbouring trees mostly share a kind (cells about 5 tiles across, edges wobbled), with one tree in four mixed in.
   const cx=Math.floor((tx+ah(ty,0,71)*3)/5),cy=Math.floor((ty+ah(tx,0,72)*3)/5),stand=ah(tx,ty,73)<0.75?ah(cx,cy,70):ah(tx,ty,74);
   const sz=ah(tx,ty,31),size=sz<0.14?0:sz>0.88?2:1,hr=ah(tx,ty,32),shade=hr<0.58?0:hr<0.77?1:hr<0.9?2:3,v=Math.floor(ah(tx,ty,33)*4);
-  if(n==='tree')return treeImg('live',pickByWeight(TREE_MIX[A.tint]||TREE_MIX_DEF,stand),size,shade,v);
+  const toWood=A.id==='crossroads'&&ty<10; // ED1: the crossroads' north edge grows Wolfwood's own trees, so the wood is the same on both sides
+  if(n==='tree')return treeImg('live',pickByWeight(TREE_MIX[toWood&&ty<4?'wood':A.tint]||TREE_MIX_DEF,stand),size,shade,v);
   if(n==='fir'){
     // Wolfwood forest pass (v0.90, owner: "the trees are all the same"; the Sunken Graveyard's mix is the model):
     // firs, narrow spruces and tall pines grow in stands, now and then a dead fir, and toward the lighter south end
@@ -768,7 +769,7 @@ function pickTree(A,n,tx,ty){
       if(ah(tx,ty,76)<0.04)return treeImg('fir','deadfir',size,0,v);
       const ws=ah(tx,ty,77),wsize=ws<0.2?0:ws>0.86?2:1; // a few more young trees and old giants than elsewhere
       return treeImg('fir',pickByWeight(CONIFER_MIX,stand),wsize,shade,v)}
-    return treeImg('fir','fir',size,shade,v)}
+    return treeImg('fir',toWood?pickByWeight(CONIFER_MIX,stand):'fir',size,shade,v)}
   // Dead: mostly crooked, some leaning or forked, a few snapped-off snags and stumps.
   const d=ah(tx,ty,34);return treeImg('dead',d<0.38?'crooked':d<0.6?'lean':d<0.78?'forked':d<0.92?'snag':'stump',size,0,v);
 }
@@ -2501,6 +2502,18 @@ function drawObj(g,R,o){
   if(k==='toadstools'){
     // A ring of pale toadstools where something rots under the needles.
     [[3,10],[6,7],[10,6],[13,9],[11,12],[5,13]].forEach(([x,y],i)=>{R(X+x,Y+y,1,2,'#d8d0b8');R(X+x-2,Y+y-2,5,2,AP.out);R(X+x-1,Y+y-2,3,1,i%3?AP.fungus:'#d8b890');R(X+x-1,Y+y-1,3,1,AP.fungusDk)});return}
+  if(k==='wolf_tracks'){
+    // Greyfang's prints (owner, Dec 14: here and there along the loop he walks). One line of prints, each a pad and four toes
+    // pressed dark into the ground with a pale lip on the near side. A trotting wolf sets its hind foot in the front one's
+    // print, so they run nearly in a line, left and right a little off it. The word after x y is the way he was going:
+    // n ne e se s sw w nw.
+    const d=o.opt||'n',hx=d.includes('e')?1:d.includes('w')?-1:0,hy=d.includes('n')?-1:d.includes('s')?1:0,q=hx&&hy?0.75:1;
+    const pad=[[1,3],[2,3],[3,3],[1,4],[2,4],[3,4],[0,2],[4,2],[1,0],[1,1],[3,0],[3,1]]; // the print going north, 5 x 5
+    const turn=hy<0?(x,y)=>[x,y]:hy>0?(x,y)=>[x,4-y]:hx>0?(x,y)=>[4-y,x]:(x,y)=>[y,x];
+    for(let i=0;i<5;i++){const t=(i-2)*9.5*q,s=i%2?2:-2,x=X+Math.round(W/2-2+hx*t-hy*s),y=Y+Math.round(H/2-2+hy*t+hx*s)+Math.floor(ah(o.x,i,181)*2);
+      const px=pad.map(p=>turn(p[0],p[1])),on=new Set(px.map(p=>p[0]+','+p[1]));
+      px.forEach(p=>{if(p[1]>=3&&!on.has(p[0]+','+(p[1]+1)))R(x+p[0],y+p[1]+1,1,1,'#7d6a54')});px.forEach(p=>R(x+p[0],y+p[1],1,1,'#1d160f'))}
+    return}
   if(k==='foxfire'){
     // Foxfire: a rotting stub of wood furred with pale fungus that glows a cold green in the dusk (the glow is drawn live).
     shadow(X+3,Y+13,10,2);R(X+4,Y+6,8,8,AP.out);R(X+5,Y+7,6,6,'#3a2a20');R(X+5,Y+7,6,1,'#5a4030');R(X+7,Y+9,2,1,'#2a1e16');

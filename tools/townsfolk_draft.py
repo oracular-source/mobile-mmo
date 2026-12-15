@@ -384,6 +384,128 @@ def loop(id):
         F=[(_addover(g,sack),ms) for g,ms in F]
     return F
 
+# ---- The wizard's walk (TU1a, Dec 14): he leads the player from the crossroads to town and round the square.
+# MODEL SHEET, measured off his standing frame above (body grid, 1 px = 1 game px; every view uses these numbers):
+#   hat rows 0-4: tip 1, 2, crown 4, 6, brim 9 wide, the tip bends to HIS LEFT. Head 6 wide: one eye row (5).
+#   beard rows 6-11, widest 6, down to the belt. Robe rows 7-14: shoulders 8, body 8. Shoes 2 wide x 1 row (15), 2 px apart.
+#   staff 1 px, rows 2-15, orb centre row 1 (3 wide, 2 high), always in HIS LEFT hand, hand 3 rows under the eyes.
+# So: facing us the staff is on our right; from behind on our left; facing east it's in the FAR hand (drawn behind him);
+# facing west it's in the NEAR hand (arm and staff drawn over the robe). West is its own layering, not a mirrored picture.
+# Technique noted from robed-caster walk sheets: the hem is the walk (feet only peep out), torso nearly rigid, 1 px bob at
+# the passing pose, and loose ends (beard tip, hat tip) move one frame after the body.
+# CYCLE: 8 frames x 90 ms, 2 steps. In side views a planted shoe (and the planted staff) slides back 3 px a frame = 34 px/s,
+# the player's walking pace, so nothing skates on the ground. Frames 0-3 stand on his right foot + staff, 4-7 on his left.
+WPAD=3; WGW=GW+2*WPAD; WMS=90; WPACE=34
+W_UP =[0,1,1,0]*2                    # the body's bob (passing pose is highest)
+W_LAG=[0,0,1,0]*2                    # the beard tip rises a frame after the body (the beard stretches a pixel, then catches up)
+W_SWAY=[0,1,1,1,0,-1,-1,-1]          # which way the loose ends lean, front and back views
+W_LIFT=[0,0,0,1,2,2,2,1]             # the staff: planted three frames, carried forward through the other step
+def _wput(g,x,y,c):
+    X,Y=x+BX+WPAD,y+BY
+    if 0<=X<WGW and 0<=Y<GH: g[Y][X]=c
+def _worb(g,x,y,k,back=0):           # the idle's orb: the light goes round it and three sparks drift up (trailing behind in side views)
+    for dx in (-1,0,1): _wput(g,x+dx,y,'M')
+    _wput(g,x,y-1,'M'); _wput(g,x,y,'W' if k%4==0 else 'M')
+    if k%4==1: _wput(g,x-1,y,'~')
+    if k%4==3: _wput(g,x+1,y,'~')
+    for m in range(3):
+        t=(k+m*3)%8
+        if t<6: _wput(g,x+(-1,1,0)[m]+back*((t+2)//2),y-2-t,'^' if m==1 else '~')
+def _wrow(g,x0,y,s):
+    for i,c in enumerate(s):
+        if c!='.': _wput(g,x0+i,y,c)
+def _what(g,rows,up,tipx):           # the hat rides the body; only its tip leans, a frame late
+    for y in (1,2,3,4): _wrow(g,0,y-up,rows[y])
+    _wrow(g,tipx,0-up,rows[0])
+def _wfacing(k,back):
+    """Toward us (back=False) or away from us: the standing frame, and the same body seen from behind."""
+    up,lag,sw=W_UP[k],W_LAG[k],W_SWAY[k]; g=[['.']*WGW for _ in range(GH)]
+    mir=lambda r: (r.ljust(12,'.')[:12])[::-1]
+    std=[r.ljust(13,'.') for r in NPC['wizard']['frames'][0]]
+    body=[r[:10]+'..' for r in std]                                    # without the staff side (x 10 up)
+    hat=body[:5]; robe={y:body[y].replace('s','V') if y>6 else body[y] for y in range(5,15)}
+    robe[10]='..VVBBBBVV..'
+    if back:
+        hat=[mir(r) for r in hat]
+        robe={5:'...BBBBBB...',6:'...VBBBBV...',7:'..VVVVVVVV..',8:'.VVVVVVVVVV.',9:'.VVVVVVVVVV.',10:'..VVVVVVVV..',11:'..VVVVVVVV..',12:'..VVVVYVVV..',13:'..VVVVVVVV..',14:'..VVVVVVVV..'}
+    flip=(lambda x:11-x) if back else (lambda x:x)
+    # hem first: fixed on the ground line, swinging toward the foot that's forward
+    if back: sw=-sw
+    _wrow(g,0,12,robe[12])
+    for y in (13,14): _wrow(g,0,y,robe[y])
+    side=1 if sw>0 else -1
+    if sw: _wput(g,10 if sw>0 else 1,14,'V'); _wput(g,2 if sw>0 else 9,14,'.')
+    for y in (13,14): _wput(g,{0:5,1:6,-1:4}[sw] if y==14 else 5,y,'v')       # one fold down the middle that swings with the hem
+    # body
+    if up: _wrow(g,0,11,'..VVVVVVVV..')
+    for y in range(5,12):
+        r=robe[y]
+        if not back and y in (10,11): r='..VVVVVVVV..'
+        _wrow(g,0,y-up,r)
+    if not back:                                                       # beard tip: a frame late, swinging a pixel
+        bs=W_SWAY[(k-1)%8]; _wrow(g,0,10-up,'....BBBB'); _wrow(g,bs if k%4 in (2,3) else 0,11-lag,'.....BB')
+        if up and not lag: _wrow(g,0,10,'....BBBB')
+    _what(g,hat,up,(1 if sw>0 else 0)*(-1 if back else 1))
+    # shoes: the front foot is the big one toward us; from behind it's the trailing heel
+    R,L=(flip(3),flip(4)),(flip(7),flip(8)); R,L=sorted(R),sorted(L)
+    st=['F','M','M','M','H','H','T','T'] if not back else ['H','M','M','M','F','T','H','H']
+    for xs,s in ((R,st[k]),(L,st[(k+4)%8])):
+        for x in xs:
+            if s in 'FM': _wput(g,x,15,'O')
+            if s in 'FT': _wput(g,x,14,'O')
+    # free arm: hand swings a pixel, opposite to its own foot
+    ah=10+(1 if k in (3,4,5) else 0)-up; _wput(g,flip(1),ah,'s'); _wput(g,flip(1),ah-1,'V')
+    # the staff, straight up and down, lifted and set down; his hand stays on it
+    sx,ly=flip(10),W_LIFT[k]
+    for y in range(2,16): _wput(g,sx,y-ly,'o')
+    _worb(g,sx,1-ly,k); _wput(g,sx,7-up,'s')
+    return g
+W_FOOT=[4,1,-2,-4,-4,-1,2,4]; W_FLY=[0,0,0,0,1,1,1,1]                  # a shoe's place under him (from his middle), and off the ground
+W_BASE=[13,10,7,8,10,12,13,14]; W_TOP=[10,11,11,12,12,11,10,10]        # the staff's foot and its orb in side views
+W_SIDE=["....U.......","....UU......","....UUUU....","...UUYUUU...",".UUUUUUUUU..","...BBsses...","...BBBBBBB..","...VVBBBBB..","..VVVBBBBB..","..VVVVBBBB..","..VVVVVVV...","..VVVVVVV...","..VVVYVVV...","..VVVVVVV...","..VVVVVVV..."]
+def _wside(k,west):
+    """Drawn facing east (x to the right); west flips the plan but puts the staff arm on the near side."""
+    up,lag=W_UP[k],W_LAG[k]; g=[['.']*WGW for _ in range(GH)]
+    ly=W_LIFT[k]; by,ty=15-ly,1-ly; b,t=W_BASE[k],W_TOP[k]
+    sx=lambda y: round(t+(b-t)*(y-ty)/(by-ty))
+    hy=8-up
+    def staff():
+        for y in range(ty+1,by+1): _wput(g,sx(y),y,'o')
+        _worb(g,t,ty,k,-1)
+    def shoe(j,near):
+        x=5+W_FOOT[j]
+        if W_FLY[j]: _wrow(g,x-1,14,'OO' if j==4 else 'OOO')
+        else: _wrow(g,x-1,15,'OOO')
+    far,near=(k,(k+4)%8) if west else ((k+4)%8,k)                       # right foot = phase k; it's the near one facing east
+    if not west: staff(); _wput(g,sx(hy),hy,'s'); _wput(g,sx(hy)-1,hy,'V')
+    shoe(far,False)
+    spread=k%4 in (0,3)
+    # hem on the ground line: opens fore and aft at the long stride, trails behind a frame later
+    _wrow(g,0,12,W_SIDE[12]); _wrow(g,0,13,W_SIDE[13]+''); _wrow(g,0,14,W_SIDE[14])
+    if spread: _wput(g,9,14,'V'); _wput(g,9,13,'V')
+    if k%4!=2: _wput(g,1,14,'V')
+    if k%4==0: _wput(g,1,13,'V')
+    fold={0:6,1:5,2:4,3:3}[k%4]; _wput(g,fold,14,'v'); _wput(g,fold,13,'v')
+    if up: _wrow(g,0,11,W_SIDE[11])
+    for y in range(5,12): _wrow(g,0,y-up,W_SIDE[y])
+    _wrow(g,0,10-up,'.......BBB'); _wrow(g,-1 if k%4 in (1,2) else 0,11-lag,'........BB')
+    if up and not lag: _wrow(g,0,10,'.......BBB')
+    _what(g,W_SIDE,up,-1 if k%4 in (1,2) else 0)
+    if not W_FLY[near]: shoe(near,True)
+    elif near in (4,7): shoe(near,True)
+    if west:                                                           # near arm reaches across to the staff, then the staff over all
+        for x in range(4,sx(hy)): _wput(g,x,hy+(1 if x<6 else 0),'V')
+        for x in range(5,sx(hy)): _wput(g,x,hy+1 if x>=6 else hy+2,'v')
+        staff(); _wput(g,sx(hy),hy,'s')
+    else:                                                              # free arm swings against its own (near) foot
+        a=[-1,0,1,2,2,1,0,-1][k]; hx=4+a
+        _wput(g,4,8-up,'v'); _wput(g,4+(a>0),9-up,'v'); _wput(g,hx,10-up,'s'); _wput(g,hx-1 if a<=0 else hx+1,10-up,'v')
+    if west: g=[[r[2*(BX+WPAD)+11-x] if 0<=2*(BX+WPAD)+11-x<WGW else '.' for x in range(WGW)] for r in g]
+    return g
+def wizard_walk(): return {'s':[_wfacing(k,False) for k in range(8)],'n':[_wfacing(k,True) for k in range(8)],
+                           'e':[_wside(k,False) for k in range(8)],'w':[_wside(k,True) for k in range(8)]}
+WALKS={'wizard':dict(views=wizard_walk,ms=WMS,pace=WPACE,ox=WPAD,pal={'v':'#341c4e'})}   # v: one shade under his robe, for the fold that swings in the hem
+
 if __name__=='__main__':
     out='art/drafts/townsfolk-draft2'; ids=list(NPC); S=8
     loops={id:loop(id) for id in ids}
@@ -414,25 +536,38 @@ LINES = {
   'digger': ["Folk keep on about some floating eye. Never seen it. Seen plenty of the dead get up, though.", "Dig 'em down, they climb back up. Job for life."],
   'wizard': ["Ah, you're up. The dead won't stay buried; my orb will call you when I need you.", "Horses? Ask the stable master. I just keep him in business.", "Mind the orb. It bites."],
 }
+def outlined(g):   # a grid -> text rows with the 1 px black outline
+    W,H=len(g[0])+2,len(g)+2;G=[['.']*W]+[['.']+r+['.'] for r in g]+[['.']*W]
+    solid=lambda x,y: 0<=x<W and 0<=y<H and G[y][x] not in GLOW and G[y][x]!='.'
+    return [''.join(('k' if any(solid(x+a,y+b) for a,b in((1,0),(-1,0),(0,1),(0,-1))) else '.') if G[y][x]=='.' else G[y][x] for x in range(W)) for y in range(H)]
 def export(path='js/data/townsfolk.js'):
     import json
     out={}
     for id in NPC:
         frames=[];seq=[]
         for g,ms in loop(id):
-            W,H=gw(id)+2,GH+2;G=[['.']*W]+[['.']+r+['.'] for r in g]+[['.']*W]
-            solid=lambda x,y: 0<=x<W and 0<=y<H and G[y][x] not in GLOW and G[y][x]!='.'
-            rows=[''.join(('k' if any(solid(x+a,y+b) for a,b in((1,0),(-1,0),(0,1),(0,-1))) else '.') if G[y][x]=='.' else G[y][x] for x in range(W)) for y in range(H)]
+            rows=outlined(g)
             key='\n'.join(rows)
             if key not in frames: frames.append(key)
             seq.append([frames.index(key),ms])
+        walk=None
+        if id in WALKS:   # TU1a: a walk, one loop per view (s, n, e, w); its frames follow the idle's in the same list, ox spare columns each side
+            w=WALKS[id];walk={'pace':w['pace'],'ox':w['ox'],'views':{}}
+            for v,gs in w['views']().items():
+                sq=walk['views'][v]=[]
+                for g in gs:
+                    key='\n'.join(outlined(g))
+                    if key not in frames: frames.append(key)
+                    sq.append([frames.index(key),w['ms']])
         used=set(''.join(frames))-set('.\n')
-        pal={c:v for c,v in {'W':'#e8f4ff','k':'#0b0a0f',**COMMON,**NPC[id]['pal'],**GLOWPAL}.items() if c in used}
+        pal={c:v for c,v in {'W':'#e8f4ff','k':'#0b0a0f',**COMMON,**NPC[id]['pal'],**WALKS.get(id,{}).get('pal',{}),**GLOWPAL}.items() if c in used}
         out[id]={'name':NPC[id]['name'],'job':NPC[id]['job'],'lines':LINES[id],'pal':pal,'frames':[f.split('\n') for f in frames],'seq':seq}
+        if walk: out[id]['walk']=walk
         if NPC[id].get('pad'): out[id]['ox']=NPC[id]['pad']   # v0.252: extra columns on the left; the game shifts him back by ox
     src=('// Town 1 townsfolk (v0.157, map lane; owner OK\'d draft 2, Nov 28): smith, gem cutter, banker, Marrow the Peddler, the wizard.\n'
          '// Numbers only, generated by tools/townsfolk_draft.py --game. Each frame is 19 x 26 (body 15 x 18 at the bottom, room above for\n'
          '// a coin, a lifted hat or sparks); seq is the idle loop as [frame, ms]. Glow pixels (* + ~ ^) have no outline.\n'
+         '// walk (TU1a, the wizard): views s/n/e/w as [frame, ms] loops, drawn for pace px/s; those frames have ox spare columns on each side.\n'
          "'use strict';\nconst TOWNSFOLK="+json.dumps(out,separators=(',',':'))+';\n')
     open(path,'w').write(src); print('wrote',path,len(src),'bytes')
 if __name__=='__main__' and '--game' in sys.argv: export()

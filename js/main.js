@@ -10,7 +10,7 @@ function loop(ts){
   if(running&&!document.hidden)crashGuard(buildTick,'build'); // areas next door, a few ms a frame (js/area.js, Build in slices)
   if(running&&!document.hidden&&!simState.busy)crashGuard(()=>spotTick(dt),'spot'); // resume where you left off (below)
   crashGuard(()=>netTick(dt),'net'); // multiplayer: keeps talking even while a window is open (js/net.js)
-  crashGuard(render,'render');uiT+=dt;if(uiT>0.1){crashGuard(()=>{ui();pauseWatch()},'ui');uiT=0}
+  crashGuard(render,'render');uiT+=dt;if(uiT>0.1){crashGuard(()=>{ui();pauseWatch();talkWatch()},'ui');uiT=0}
 }
 resize();buildControls();
 // Test hook for automated checks: only when the page is opened with ?debug in the address.

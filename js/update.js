@@ -110,6 +110,7 @@ function update(dt){
   if(decoy){decoy.t-=dt;if(decoy.t<=0){burst(decoy.x,decoy.y-6,'#c8a0ff',8);decoy=null;log('Your Phantasm fades.','#9aa')}}
   tickBubbles(dt); // v0.190: bubbles fade everywhere, not only on the old Gate Road
   if(zoneId==='over'){updateNPCs(dt);updateCritters(dt);}
+  folkTick(dt); // a townsperson on the move (TU1a, js/world.js)
   folkWalkUp(); // walked up to a townsperson you tapped: they talk and open their service
   {const CAc=curArea();if(CAc)updateAreaCritters(CAc,dt);} // area critters (v0.49)
   if(typeof ambTick==='function')ambTick(dt); // area ambience (Dec 13): follows your area and where you stand

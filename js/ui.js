@@ -542,11 +542,12 @@ function folkTap(n){if(Math.hypot(player.x-n.x,player.y-n.y)<FOLK_REACH){folkOpe
   const g=walkGoal(player,n.x,n.y+10);player.tx=g.x;player.ty=g.y;player.tapGoal=g;player.stuckT=0;player.sit=false;player.folkGoal={n:n,area:curArea()}}
 function folkOpen(n){const d=TOWNSFOLK[n.folk];player.dir=n.x>player.x?1:-1;
   if(n.folk==='wizard'&&(!wiz.orb||!wiz.gift)){wizardGift(n);return}
+  if(n.folk==='digger'){talkOpen(n,pick(d.lines));return} // TU1a pilot: he talks in the panel (js/talk.js), the others still in bubbles
   // The gem cutter walks you through your first enchant (the hint on the character screen does the rest).
   say(n,n.folk==='gems'&&wiz.orb&&!wiz.gemTip?"The wizard sent you? Tap a piece you're wearing and I'll show you.":pick(d.lines),true);
   if(n.folk==='wizard'){openModal('orbUI');return} // the wizard talks you through the quest line in his orb (v0.241)
   if(n.folk==='stable'){openModal('stableUI');return} // SB1 (owner, Dec 14): he sells your first horse (js/mount.js), not the wizard
-  if(n.folk==='fisher'||n.folk==='smith'||n.folk==='digger')return;    // they only talk (the smith mended gear until Nov 29, when repairs were cut; his new work comes later)
+  if(n.folk==='fisher'||n.folk==='smith')return;    // they only talk (the smith mended gear until Nov 29, when repairs were cut; his new work comes later)
   charTab=n.folk==='bank'?'bank':'char';charSel=null;openModal('charUI')}
 function renderChar(){
   document.querySelectorAll('#ctabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===charTab));

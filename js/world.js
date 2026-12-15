@@ -30,6 +30,23 @@ const nearFolk=kind=>{const A=curArea();return !!(A&&A.folk&&A.folk.some(n=>n.fo
 function folkWalkUp(){const f=player.folkGoal;if(!f)return;
   if(curArea()!==f.area||player.tx===null&&Math.hypot(player.x-f.n.x,player.y-f.n.y)>=FOLK_REACH){if(player.tx===null)player.folkGoal=null;return}
   if(Math.hypot(player.x-f.n.x,player.y-f.n.y)<FOLK_REACH-6){player.folkGoal=null;player.tx=null;player.tapGoal=null;folkOpen(f.n)}}
+// A townsperson walks somewhere (TU1a, Dec 14; only the wizard has a walk so far). Nothing calls this in normal play yet:
+// the tutorial's steps (TU1) will. folkWalk(n, points, speed, then): n = someone in curArea().folk, or their id ('wizard');
+// points = [[x,y],...] in tiles like the map's npc lines (he walks straight from one to the next, so route him round things
+// yourself); speed in px/s (left out: their own pace, the same as yours on foot); then() runs on arrival, when they're back to
+// their idle. folkStop(n) halts them where they are. Looks only and only on this screen: no dice, nothing sent to other players.
+function folkWalk(n,points,speed,then){
+  if(typeof n==='string'){const A=curArea();n=A&&A.folk&&A.folk.find(f=>f.folk===n)}
+  const w=n&&TOWNSFOLK[n.folk].walk;if(!w||!points.length)return null;
+  n.walk={pts:points.map(p=>[p[0]*T,p[1]*T]),spd:speed||w.pace,then:then,view:'s',ms:0};return n}
+function folkStop(n){n.walk=null}
+function folkTick(dt){const A=curArea();if(!A||!A.folk)return;
+  for(const n of A.folk){const w=n.walk;if(!w)continue;let left=w.spd*dt;
+    while(left>0&&w.pts.length){const p=w.pts[0],dx=p[0]-n.x,dy=p[1]-n.y,d=Math.hypot(dx,dy);
+      if(d>0.01)w.view=Math.abs(dx)>=Math.abs(dy)?(dx>0?'e':'w'):(dy>0?'s':'n'); // diagonals use the nearest of the four views
+      if(d<=left){n.x=p[0];n.y=p[1];left-=d;w.pts.shift()}else{n.x+=dx/d*left;n.y+=dy/d*left;left=0}}
+    w.ms+=dt*1000*w.spd/TOWNSFOLK[n.folk].walk.pace; // steps keep up with the ground at any speed
+    if(!w.pts.length){n.walk=null;if(w.then)w.then(n)}}}
 function updateNPCs(dt){
   npcs.forEach(n=>{
     if(n.kind!=='guard')return;
@@ -887,7 +904,7 @@ function openChest(A,ch){
 
 /* ---------- Area critters (Heart pass, v0.49): the small living things a map file places ---------- */
 // A map's things can hold "critter <kind> x y [n]" (tile units, decimals fine, docs/map-format.md):
-// crow (perches, flies off when you come close, comes back once you've gone), frog (sits by the water, plops in when you
+// crow (perches, flies off the screen when you come close, flies back in later: js/crows.js), frog (sits by the water, plops in when you
 // come close), moth (n of them circling a light), owl (sits on a branch, blinks, turns its head to watch you), bat
 // (flutters round a belfry), firefly (drifts and blinks over a marsh, v0.59), rabbit (nibbles in a meadow, bolts
 // for the trees when you come close, v0.59), dog (Town 1: lies by the forge, lifts its head and barks when you come close),
@@ -963,11 +980,7 @@ function updateAreaCritters(A,dt){
   const wet=A.tint==='earth'||A.tint==='vault'; // underground: rings on the water come from drops off the roof
   const cr=areaCritters(A),inView=(x,y)=>x>camX-16&&x<camX+VW+16&&y>camY-16&&y<camY+VH+16;
   cr.forEach(c=>{const d=Math.hypot(c.x-player.x,c.y-player.y),home=Math.hypot(c.hx-player.x,c.hy-player.y);c.t+=dt;
-    if(c.kind==='crow'){
-      if(c.st==='sit'){c.pk-=dt;if(c.pk<=0){c.pk=vr(0.8,3);if(Math.random()<0.5)c.dir*=-1;else c.peck=0.25}if(c.peck>0)c.peck-=dt;
-        if(d<(c.ground?34:26)&&player.dead<=0){c.st='fly';c.t=0;ambCrit('crow',c);c.vx=(c.x>player.x?1:-1)*vr(30,46);c.vy=-vr(22,36);c.dir=c.vx>0?1:-1}}
-      else if(c.st==='fly'){c.x+=c.vx*dt;c.y+=c.vy*dt;c.vy-=6*dt;if(c.t>3){c.st='gone';c.t=0}}
-      else if(c.t>12&&home>150){c.st='sit';c.x=c.hx;c.y=c.hy;c.t=0}} // back on its perch once you're well away
+    if(c.kind==='crow')crowTick(A,c,dt,player.dead<=0?d:1e9,player.dead<=0?home:1e9); // off the screen and back to its perch (js/crows.js)
     else if(c.kind==='frog')frogTick(A,c,dt,player.dead<=0?d:1e9,player.dead<=0?home:1e9); // every frog swims off and climbs back out (owner, Dec 14 21:33)
     else if(c.kind==='rabbit'){
       // (v0.59) sits and nibbles, now and then hops a step; gets close and it bolts away from you and is gone in the trees.
@@ -1116,7 +1129,7 @@ function drawFrog(c){const f=(x,y,w,h,col)=>{lx.fillStyle=col;lx.fillRect(Math.r
   if(c.drip>0){f(x-1,y-3,1,1,'#b9cbbf');f(x+1,y-2,1,1,'#b9cbbf')}}
 function drawCrit(c){
   if(c.kind==='frog'){drawFrog(c);return}
-  if(c.kind==='crow'){if(c.ground&&c.st==='sit')critGrid(c.peck>0?CROW_PECK:CROW,c.x,c.y,c.dir)}
+  if(c.kind==='crow'){if(c.ground&&crowDown(c))drawCrow(c)}
   else if(c.kind==='rabbit')critGrid(c.jump>0.5?RABBIT_HOP:c.nib>0&&Math.floor(time*8)%2?RABBIT_NIB:RABBIT,c.x,c.y-c.jump,c.dir);
   else if(c.kind==='dog')critGrid(dogFrame(c),c.x,c.y,c.dir);
   else if(c.kind==='horse')drawHorse(HORSE_COATS[c.coat||0],horseState(c),c.x,c.y,c.dir);
@@ -1126,7 +1139,7 @@ function drawAreaCritters(A,layer){
   if(layer===0){
     A.rip.forEach(r=>{if(r.t<0){const h=-r.t*70;lx.globalAlpha=0.8;f(r.x,r.y-h-2,1,2,'#9ab8c0');lx.globalAlpha=1;return} // the falling drop
       const k=r.t/1.6,rad=1+k*(r.big?8:5);lx.globalAlpha=1-k;for(let a=0;a<14;a++){const an=a/14*6.283;f(r.x+Math.cos(an)*rad,r.y+Math.sin(an)*rad*0.45,1,1,k<0.4?AP.glint:AP.waterHi)}lx.globalAlpha=1});
-    A.crit.forEach(c=>{if(c.st==='gone'||c.rock)return;if(CRIT_SORT[c.kind]&&!HB3_AREAS.has(A.id)){drawCrit(c);return}
+    A.crit.forEach(c=>{if(c.st==='gone'||c.rock)return;if(c.kind==='crow')crowShadow(c);if(CRIT_SORT[c.kind]&&!HB3_AREAS.has(A.id)){drawCrit(c);return}
       if(c.kind==='frog')drawFrog(c);
       if(c.kind==='cavefish'){const dx=Math.cos(c.a),dy=Math.sin(c.a)*0.5,dir=dx>=0?1:-1,wig=Math.floor(time*(c.dart>0?16:5)+c.ph)%2;lx.globalAlpha=0.42;
         f(c.x-dir*2,c.y,4,1,'#c8d8d4');f(c.x+dir*2,c.y,1,1,'#e8f0ec');f(c.x-dir*3,c.y+(wig?-1:1)*0.6,1,1,'#a8bcb8');lx.globalAlpha=1} // pale cave fish under the water
@@ -1136,7 +1149,7 @@ function drawAreaCritters(A,layer){
         if(k>0.7){f(b.x,b.y-2,1,1,'#7fa4a8');f(b.x-1,b.y-1,1,1,AP.glint)}lx.globalAlpha=1})});
     return}
   A.crit.forEach(c=>{
-    if(c.kind==='crow'&&(c.st==='fly'||(!c.ground&&c.st==='sit'))){const flap=c.st==='fly'&&Math.floor(time*10)%2;critGrid(c.st==='fly'?(flap?CROW_FLY2:CROW_FLY):c.peck>0?CROW_PECK:CROW,c.x,c.y,c.dir)}
+    if(c.kind==='crow'){if(c.st!=='gone'&&!(c.ground&&crowDown(c)))drawCrow(c)} // perched, or in the air: over trees and roofs
     else if(c.kind==='eyes'&&c.st!=='gone'){const x=Math.round(c.x),y=Math.round(c.y),a=c.st==='slink'?Math.max(0,1-c.t/0.9):1;lx.globalAlpha=0.85*a;lx.fillStyle='#050607';
       lx.fillRect(x-5,y-3,11,6);lx.fillRect(x-4,y-5,2,2);lx.fillRect(x+3,y-5,2,2);lx.fillRect(x-7,y+2,15,4);lx.fillRect(x-3,y+3,7,2);lx.globalAlpha=1} // ears, head, shoulders
     else if(c.kind==='owl')drawOwl(c);
@@ -1153,7 +1166,6 @@ function drawAreaCritters(A,layer){
 const FROG=['.k...k.','kEk.kEk','kgGGGgk','kgGGGgk','kk.k.kk'],FROG_JUMP=['.k...k.','kEk.kEk','kgGGGgk','k.k.k.k'],
   FROG_CLIMB=['.k...k.k','kEk.kEkg','kgGGGgkk','kgGGGgk.','kk..k...'],FROG_CLIMB2=['.k...k..','kEk.kEk.','kgGGGgk.','kgGGGgkg','.kk..k.k'];
 const CROW=['..kkk..','.kbbbky','kbhhbk.','kbbbbk.','.k.k...'],CROW_PECK=['.......','..kkk..','kbbbbk.','kbhhbky','.k.k...'];
-const CROW_FLY=['k.....k','hk.k.kh','.kbbbky','..kbk..'],CROW_FLY2=['.......','.kkkkk.','hhbbbhy','..kbk..'];
 // Rabbit (v0.59), 8 x 6 facing right: long ears, a brown body with a lighter back, the white tail at the rear.
 const RABBIT=['.....kk.','....kRk.','.kkkkRRk','kwRRRRkk','krrrrrrk','.kk..kk.'],RABBIT_NIB=['........','....kk..','.kkkkRk.','kwRRRRkk','krrrrrrk','.kk..kk.'],RABBIT_HOP=['......kk','.....kRk','kkkkkkRR','wRRRRRkk','krrrrrk.','k.....k.'];
 // Deer (v0.81), 14 x 10 facing right: a doe, red-brown with a lighter back and a white tail; head up (listening), head down (grazing), bounding.
@@ -1175,7 +1187,7 @@ const DOG_UP=['.................k.......','................kuk......','.........
 const DOG_WAG=['.................k.......','................kuk......','...............kuOuk.....','..............koOOOOkk...','..............koOOkOwwk..','........kkkk..kooOOwwwkk.','..k....kOOOOkkkooOwwwkk..','.kwk..kOOOOOOOOooOwwk....','..kOkkOoooooooooooOwwk...','...kooouuuooooooooOwwkkk.','....kkuwwuooooooouwwwwwwk','......kkkkkkkkkkkkkkkkkk.'];
 const DOG_BARK=['................k........','...............kuk.......','..............kuOuk......','.............koOOOOkkk...','.............koOOkOwwkk..','........kkkk.kooOOnnnk...','.......kOOOOkkoooOwwwk...','......kOOOOOOOOooOwwk....','.....kOoooooooooooOwwk...','.kkkkoouuuooooooooOwwkkk.','kwwOokuwwuooooooouwwwwwwk','.kkkk.kkkkkkkkkkkkkkkkkk.'];
 const DOG_BARK2=['...............k.........','..............kuk........','.............kuOukkkk....','............koOOOOwwkk...','............koOkOOnnk....','........kkkk.koOOwnwwk...','.......kOOOOkkoooOwwwk...','......kOOOOOOOOooOwwk....','.....kOoooooooooooOwwk...','.kkkkoouuuooooooooOwwkkk.','kwwOokuwwuooooooouwwwwwwk','.kkkk.kkkkkkkkkkkkkkkkkk.'];
-const CRIT_PAL={S:'#f4f8f8',s:'#c4d0d6',t:'#9aaab2',d:'#6a7a84',x:'#101418',O:'#e6b86a',o:'#c48a3c',u:'#7e5024',D:'#6e4e34',L:'#9a7452',k:'#0b0a0f',e:'#d8e070',E:'#e8503a',g:'#4d7034',G:'#7aa04a',b:'#2a2733',h:'#4a4560',y:'#8d8692',r:'#6a5848',R:'#9a8670',w:'#e8e2d4',c:'#6e4a2a',C:'#a8804e',m:'#d0b088',n:'#8a2a2a'};
+const CRIT_PAL={v:'#6e7090',S:'#f4f8f8',s:'#c4d0d6',t:'#9aaab2',d:'#6a7a84',x:'#101418',O:'#e6b86a',o:'#c48a3c',u:'#7e5024',D:'#6e4e34',L:'#9a7452',k:'#0b0a0f',e:'#d8e070',E:'#e8503a',g:'#4d7034',G:'#7aa04a',b:'#2a2733',h:'#4a4560',y:'#8d8692',r:'#6a5848',R:'#9a8670',w:'#e8e2d4',c:'#6e4a2a',C:'#a8804e',m:'#d0b088',n:'#8a2a2a'};
 // The wizard's horses (mounts build, Nov 28): the approved 35 x 26 frames from js/data/horses.js, made into pictures once.
 const HORSE_COATS=['chestnut','bay','grey'],HORSE_IMG={};
 function horseImg(set,st,i){const S=HORSE_IMG[set]||(HORSE_IMG[set]={});if(!S[st])S[st]=HORSES[set][st].map(g=>mk(g,HORSE_PAL));const F=S[st];return F[i%F.length]}

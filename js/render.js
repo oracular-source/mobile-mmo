@@ -667,7 +667,7 @@ let S=3,VW=160,VH=200,camX=0,camY=0,dpr=1;
 // Screen space the top and bottom UI leave free over the player, in CSS pixels from the top of the view (ui() measures it,
 // render() eases toward it). SAFE_HEAD / SAFE_FEET: game pixels from your feet to just above your head / just below your feet.
 const camSafe={top:0,bot:0,wantTop:0,wantBot:0,t:0},SAFE_HEAD=30,SAFE_FEET=3;
-const SAFE_TOP_IDS=['pcol','tcol','toggles','topbtns','mm','devbtn'];
+const SAFE_TOP_IDS=['pcol','tcol','toggles','topbtns','mm','devbtn','talk'];
 function measureSafe(){
   const vr=$('view').getBoundingClientRect(),g=S/dpr,px=vr.left+(player.x-camX)*g,half=12*g; // your sprite's left and right, with a little room
   const over=r=>r.width>0&&r.height>0&&r.right>px-half&&r.left<px+half;
@@ -1450,9 +1450,10 @@ function folkFrames(id){if(FOLK_IMG[id])return FOLK_IMG[id];const d=TOWNSFOLK[id
   FOLK_IMG[id]=d.frames.map(rows=>{const c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const g=c.getContext('2d');
     rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const ch=r[x];if(ch==='.')continue;g.fillStyle=d.pal[ch]||'#f0f';g.fillRect(x,y,1,1)}});return c});
   FOLK_IMG[id].total=d.seq.reduce((t,s)=>t+s[1],0);return FOLK_IMG[id]}
-function drawFolk(e){const d=TOWNSFOLK[e.folk],im=folkFrames(e.folk);let t=((time+e.ph*7)*1000)%im.total,f=d.seq[0][0];
-  for(const s of d.seq){if(t<s[1]){f=s[0];break}t-=s[1]}
-  const c=im[f];lx.drawImage(c,Math.round(e.x)-9-(d.ox||0),Math.round(e.y)+1-c.height)}  // ox (v0.252): spare columns on the left of a wider frame (Marrow's sack)
+function drawFolk(e){const d=TOWNSFOLK[e.folk],im=folkFrames(e.folk),w=e.walk,seq=w?d.walk.views[w.view]:d.seq; // walking (folkWalk, js/world.js): that view's loop
+  let t=w?w.ms%seq.reduce((a,s)=>a+s[1],0):((time+e.ph*7)*1000)%im.total,f=seq[0][0];
+  for(const s of seq){if(t<s[1]){f=s[0];break}t-=s[1]}
+  const c=im[f];lx.drawImage(c,Math.round(e.x)-9-(w?d.walk.ox:d.ox||0),Math.round(e.y)+1-c.height)}  // ox (v0.252): spare columns on the left of a wider frame (Marrow's sack)
 
 /* ---------- HUD ---------- */
 // Buff bar names and colours come from the abilities that give them (plus a few that aren't on every class).

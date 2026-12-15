@@ -228,6 +228,21 @@ SETUP['kingstroll']=_lit+("const m=G.mobs.find(m=>m.def.boss);G.mobs.forEach(o=>
 SETUP['frogrock']=("G.mobs.forEach(o=>o.dead=true);const F=areaCritters(curArea()).find(c=>c.rock);F.croak=0.9;P.x=206;P.y=140;P.dir=-1;P.tx=null;W.god=1;"
   "W.focus={x:172,y:98};W.acts=[[60,()=>{P.tx=192;P.ty=72}],[150,()=>{P.tx=207;P.ty=144}]];W.crop=[124,108];W.n=430;")
 AREA['frogrock']='crossroads'
+# CR1 (Art 2, Dec 14): crows leave off the screen and fly back in to land. Only the time away is shortened (CROW_T.wait). crowperch: the
+# gravedigger's corner; crowground: the crossroads; crowveer: you walk back under the perch while they come in, then leave again.
+_crow="G.mobs.length=0;areaCritters(curArea());P.tx=null;W.god=1;CROW_T.wait=[0.5,1.3];CROW_T.retry=[1,1.6];W.focus=P;"
+SETUP['crowperch']=_crow+"P.x=1.7*16;P.y=13.4*16;P.dir=1;W.crop=[260,240];W.acts=[[25,()=>{P.tx=2.5*16;P.ty=11*16}],[100,()=>{P.tx=1.8*16;P.ty=15.4*16}]];W.n=330;"
+SETUP['crowveer']=_crow+"P.x=1.7*16;P.y=12.6*16;P.dir=1;W.crop=[260,240];W.acts=[[10,()=>{P.tx=2.5*16;P.ty=11*16}],[60,()=>{P.tx=1.8*16;P.ty=15.2*16}],[132,()=>{P.tx=2.5*16;P.ty=11*16}],[250,()=>{P.tx=1.8*16;P.ty=15.6*16}]];W.n=420;"
+SETUP['crowground']=_crow+"P.x=19.6*16;P.y=30.4*16;P.dir=-1;W.crop=[260,240];W.acts=[[20,()=>{P.tx=17*16;P.ty=30*16}],[75,()=>{P.tx=20.6*16;P.ty=30.6*16}]];W.n=330;"
+AREA['crowperch']=AREA['crowveer']='graveyard';AREA['crowground']='crossroads'
+# ED1 (Art 2, Dec 14): the walk across the crossroads / Wolfwood border and back, and Greyfang on his loop past his own prints.
+_walk="P.tx=null;W.god=1;W.focus=P;W.crop=[176,220];W.calm=()=>G.mobs.forEach(m=>{m.aloof=true});W.calm();"
+SETUP['entrancein']=_walk+"P.x=26.3*16;P.y=7.5*16;W.acts=[[8,()=>{P.tx=26*16;P.ty=-20}],[150,()=>{W.calm();P.tx=56*16;P.ty=41.5*16}]];W.n=260;"
+SETUP['entranceback']=_walk+"P.x=56*16;P.y=42*16;W.acts=[[8,()=>{P.tx=57*16;P.ty=50*16}],[115,()=>{W.calm();P.tx=26.3*16;P.ty=8*16}]];W.n=230;"
+SETUP['greytracks']=("const m=G.mobs.find(m=>m.sp&&m.sp.route);P.x=44*16;P.y=26.6*16;P.tx=null;P.dir=-1;W.god=1;G.mobs.forEach(o=>{o.aloof=true;if(o!==m)o.dead=true});"
+  "m.x=45*16;m.y=21.6*16;m.state='idle';m.ri=4;W.focus={x:43*16,y:24.6*16};W.crop=[170,130];W.n=260;")
+AREA['entrancein']='crossroads';AREA['entranceback']='wolfwood';AREA['greytracks']='wolfwood'
+CLASS['entrancein']=CLASS['entranceback']='warrior'
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:

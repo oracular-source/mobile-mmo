@@ -1682,9 +1682,10 @@ HR1. **Horse love pass (eventually):** janky bowed legs, a stray lump on the bod
 - v0.517 Sound: fish sound as they leap out, not only landing; spells quieter and evened; Bellringer's Toll takes on the Sound showcase (S17)
 - Art 1 Dec 14: P8 armed round 6: east sword in the near hand, lowered (draft)
 
+## Trimmed by Art 2, Dec 14 (v0.559)
+- **v0.521** **Summoned bosses for everyone, spell bar in order, graveyard wading, draw-order pilot** (Code chat, EL1 + HB2b + GY1 + HB3 pilot): guests' summons go through the host; bars fill without gaps (save step 17); loose coffin lids walk-over, smith's barrels lower half; Town 1 props you can walk behind draw in front of you.
 - v0.528 Art 1: the armed Warrior walks and stands in 8 directions (sword right hand, shield left), for you and teammates; draft of his main swing in 8 directions (P8)
 - **v0.527** **Walk behind it, it covers you, everywhere** (Code chat, HB3, owner OK'd Town 1): props, chests and ground critters sort with characters in all areas; posts never fade. The map opens on release (MAP1 step 0).
-- **v0.521** **Summoned bosses for everyone, spell bar in order, graveyard wading, draw-order pilot** (Code chat, EL1 + HB2b + GY1 + HB3 pilot): guests' summons go through the host; bars fill without gaps (save step 17); loose coffin lids walk-over, smith's barrels lower half; Town 1 props you can walk behind draw in front of you.
 - Sound Dec 14 22:05: Greyfang's howl, the boar's charge and Gnawbone's shriek in the game; wolf snarl a little lower (S17)
 - v0.537 Art 2: every Zone 1 frog climbs back out; lockbox by the graves opens once both corpses are down; spade handle; smaller croak (GD1, CR1)
 - Sound Dec 14 21:45: zombies quieter, all monster cries evened, spells a teeny bit lower; howl, charge and squeal takes on the Sound showcase (S17)

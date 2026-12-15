@@ -8,20 +8,20 @@ MAPS.crossroads = {
   name: 'Crossroads', zone: [50, 69], tint: 'dusk', start: 'south', rules: '', wade: 1, startAt: [25, 37], // the creek: walk in, but slowly (v0.64)
   enter: 'You stand at the crossroads outside Town 1. Roads run off in every direction.',
   // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)
-  edge: [['north',25,26,'road',[[0,0],[3,0],[14,-10]]],['south',25,26,'road',null,5],['west',30,31,'road'],['west',16,18,'water',[[0,0],[5,0],[14,-5]]],['east',5,6,'water',[[0,0],[4,0],[14,3]]]],
+  edge: [['north',24,26,'road',[[0,0],[4,0],[14,-9]]],['south',25,26,'road',null,5],['west',30,31,'road'],['west',16,18,'water',[[0,0],[5,0],[14,-5]]],['east',5,6,'water',[[0,0],[4,0],[14,3]]]],
   tiles: [
-    'TT,TTTTTTTTTFFFFb,FFFFF,,==,,,,FFFFFF,FFTFFTTTTT',
-    'TTTTTf,,,,vTTFT,FFFTFFF,,==,,,,F,FFFFFFFF,FFTTTT',
-    'TTTv,,,,,,,,fTTFF,F,TTF,,==,,,,TFFTFFFTT,FTFTTTT',
-    'TTf,,,~~~~,,,vTTTTT,TTF,T==,,,,TTTFFTFTFFF,TT,,,',
-    'TT,,~~~~~~~,,,TTFT,TTTT,,==,,,bFTTTTF,FFF,,T,T,,',
-    'Tv,,~~~~~~~~,,fTTTTTTTT,,==,,,,FT,,T,T,,,,,,,,~~',
-    'TT,,,~~~~~~,,,TTTTT,TTT,,==,,,,,,,T,,,T,,,~~~~~~',
-    'TTf,,,,,v,,,,,TTTT,TTTT,,==,,,,,,,,,,,,~~~~~~~,,',
-    'TTTT,,,TTTT,,,TTTTTTTT,,,==,,,b,,,,~~~~~~~,,,,,,',
-    'TT,,,,,,b,,,,,T,,TT,,,,,,==,,,~~~~~~~~~,,,,,,,,,',
+    'TT,TTTTTTTTTFFFTbvFFFFFn:==nvFFFFFTFFnTTFFTFTFFF',
+    'TTTTTf,,,,vTTFTvFFTFFFFv:==n,,FTvFFFFFTTFvFFTTFT',
+    'TTTv,,,,,,,,fFFTFnF,FTT,:==,n,TTFTTTFTTF,TFTTTTF',
+    'TTf,,,~~~~,,,vFTFFF,FFTF:==,n,nFFTFFTTTTFF,FT,,,',
+    'TT,,~~~~~~~,,,TFFF,FTTFvb==,n,bFFFTTT,TTTn,F,T,,',
+    'Tv,,~~~~~~~~,vfTTTTTFTF,,==,,,,FF,vFvF,nn,,,,,~~',
+    'TT,,,~~~~~~,,,FFFFT,FTT,,==,,,,nv,Fn,,F,,,~~~~~~',
+    'TTf,,,,,v,,,,,TTFTnTTTF,,==,,,,,,,,,,,,~~~~~~~,,',
+    'TTTT,,,TTTT,,,FTTTTFTT,,,==,,,b,,,,~~~~~~~,,,,,,',
+    'TT,,,,,,b,,,,,T,,TF,,,,,,==,,,~~~~~~~~~,,,,,,,,,',
     'T,,,,,,,,,,,,,,,,,ww,,,,,HH~~~~~~~~,,,,,b,T,,,TT',
-    ',T,,,,,,,,,,,,w,,,,w,~~~~HH~~~,,,,,,,TT,fTF,fTTT',
+    ',T,,,,,,,,,,,,w,,,,w,~~~~HH~~~,,,,,,,TT,fTT,fTTT',
     'TT,,,,,,,,w,w,wwww~~~~~~~==,,,,,,b,,ff,,,,,,ffTT',
     'TT,,w,w,w,,www~~~~~~~,T,,==,,T,T,TTT,,~~~~w,,OTT',
     'wwww,,www~~~~~~~~~,,,,,,,==,,,,TTTTTw~~~~~~vv,TT',
@@ -71,7 +71,10 @@ obj lantern 2 28   # v0.123 (love pass X1): a lantern on a post marks the road w
 exit south 25 40 to=town1 land=21,10.6 lit   # v0.172: inside the gatehouse's passage (both road tiles); you step out just inside Town 1's gate
 exit south2 26 40 to=town1 land=21,10.6
 exit west 0 30 to=graveyard
-exit north 26 0 to=wolfwood
+# ED1 entrance pass (Dec 14): the last rows share Wolfwood's trees and floor; the road wears to dirt on its west side so it's as
+# wide as Wolfwood's where they meet, and you step out on the same line. A wolf's tracks come up from the creek onto the
+# road (the same tracks leave it again in Wolfwood, by the bones of a deer).
+exit north 26 0 to=wolfwood land=57,45.5
 exit sinkhole 38 23 to=rat_tunnel at=mouth
 # by the town road: the easiest rats
 spawn rat 1 21 37
