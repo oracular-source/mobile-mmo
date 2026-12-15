@@ -175,7 +175,7 @@ Older entries are in `docs/archive.md` (Desk trim, Dec 14).
 ## Changelog
 Last 15 entries, newest first; older ones are in `docs/archive.md`.
 - **v0.548** **Portraits cropped by the owner** (Code chat): 35 of 44 set by hand; yours shows armour, no weapon.
-- **v0.549** **The King's and the Bride's moves have sounds** (Sound chat, S17, owner's picks): Bone Throw, head rip, bats, her scream with the ground breaking open; no crown sound on his death.
+- **v0.551** **The King's and the Bride's moves have sounds** (Sound chat, S17, owner's picks): Bone Throw, head rip, bats, her scream with the ground breaking open; no crown sound on his death.
 - **v0.545** **Frames a size up** (Code chat, owner picked B): bigger text, portraits on the face; bars over monsters only for attacks from a distance, the boar's charge included.
 - **Dec 14, 22:40** **The King crumbles** (Sound chat, S17, owner): the Skeleton King's death has its sounds (crumble, sword, crown); wolf snarl clearly quieter; takes for his other moves and the Bride's wail on the Sound showcase.
 - **Dec 14, 22:15** **Attacks face what they hit** (Art 1, owner): running away mid-attack no longer turns the swing away from the enemy; every class, teammates too.
