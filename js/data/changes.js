@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 15',items:[
+    'Zooming is smooth now: pinch or use the mouse wheel and the world glides with you. You can go a step closer and a step further out than before, and Settings has a zoom slider with Far, Normal and Close.',
     'Your soul shows on the minimap and the map after you die, so you can find your way back to it.',
     'New choice under Menu, Settings, More settings: pick up everything, leave junk, or leave junk and white gear. Anything better, and anything you have starred, is always picked up.',
     'The map, the start screen and the small pop-ups have the new look.',

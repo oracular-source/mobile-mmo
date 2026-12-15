@@ -8,7 +8,7 @@ function update(dt){
     let mx=0,my=0;
     if(settings.move==='hold'&&joy.id!==null&&(joy.active||performance.now()-joy.t0>HOLD_MS)){
       // Hold to move: walk toward wherever your finger is pressing.
-      const r=cv.getBoundingClientRect(),wx=camX+(joy.cx-r.left)*dpr/S,wy=camY+(joy.cy-r.top)*dpr/S,dx=wx-player.x,dy=wy-(player.y-6);
+      const r=cv.getBoundingClientRect(),px=cv.width/r.width/S,wx=camX+(joy.cx-r.left)*px,wy=camY+(joy.cy-r.top)*px,dx=wx-player.x,dy=wy-(player.y-6);
       if(Math.hypot(dx,dy)>5){mx=dx;my=dy}
     }else if(joy.active){const d=Math.hypot(joy.dx,joy.dy);if(d>0){mx=joy.dx/d;my=joy.dy/d}}
     if(keys.w||keys.arrowup)my-=1;if(keys.s||keys.arrowdown)my+=1;if(keys.a||keys.arrowleft)mx-=1;if(keys.d||keys.arrowright)mx+=1;

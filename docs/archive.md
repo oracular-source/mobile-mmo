@@ -1727,3 +1727,9 @@ HR1. **Horse love pass (eventually):** janky bowed legs, a stray lump on the bod
 - v0.543 Art 2: the frogs' croak: red mouth on the face, red eyes, the sound's two beats timed to it (owner)
 - v0.540 Code: monster spells fill an orange bar over their heads; the purple boss bar is gone (UI1, owner)
 - v0.539 Art 1: the Warrior's main swing in 8 directions with a steel trail, for you and teammates (P8)
+- **Dec 14, 22:15** **Attacks face what they hit** (Art 1, owner): running away mid-attack no longer turns the swing away from the enemy; every class, teammates too.
+- **v0.540** **Spell bars over monsters** (Code chat, owner): orange, with the spell's name, over the caster's head; bosses' stay at the screen edge when off it; the purple mid-screen bar is gone.
+- **v0.539** **The Warrior's swing in 8 directions** (Art 1, P8, owner picked B): up, cut, follow-through with a steel trail, toward the enemy, for you and teammates.
+- **Dec 14, 22:05** **Howl, charge, shriek** (Sound chat, S17, owner's picks): Greyfang howls, the boar's hooves pound as it charges, Old Gnawbone shrieks; wolf snarl a little lower.
+- v0.555 Sound: the Skeleton King growls when he spots you and his hits land heavy; takes for the Prior, Malrec and the cult (S17)
+- v0.553 Code: the quest orb: the orb starts the quest line, no orb button; effects on one row (UI1, owner)

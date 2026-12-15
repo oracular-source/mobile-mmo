@@ -79,6 +79,7 @@ body:not(.mouse) #menuUI .hk{display:none} /* keys only with a mouse */
 #menuUI .srow .seg{flex:none;width:172px;margin:0}#menuUI .srow.stack .seg{width:auto}
 #menuUI .seg button{height:40px;font-size:13.5px}
 #menuUI input.vol{accent-color:#a8a296}
+#menuUI .zoomsl{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:12px;color:var(--dim)}#menuUI .zoomsl input{flex:1;min-width:0;height:36px}
 #menuUI .go{height:44px;margin:0;font-size:14px}
 #menuUI .two{display:flex;gap:8px}
 #menuUI #moreset{margin-top:6px;text-align:left;padding:0 12px}#moreset i{display:inline-block;width:18px;font-style:normal;color:#a19d93}

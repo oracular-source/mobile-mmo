@@ -431,7 +431,7 @@ function followTick(dt){if(!player.follow)return;
    and its doors, floods and finale follow the host's floor). Guests in another area each fight their own copies until a
    server runs every area.
    ========================================================================================================== */
-const SHARE={knock:0.6,near:260,fast:0.1,slow:1,roster:1,threat:0.2,healRange:110,keep:0.8,
+const SHARE={knock:0.6,near:350,fast:0.1,slow:1,roster:1,threat:0.2,healRange:110,keep:0.8,
   fx:['root','snare','stun','mez','fear','aslow','lost','discord','chill','crack','mark']}; // effects a guest can put on a monster
 const mirrors=new Map(); // guest: the host's monsters by id
 let authMobT=0,authRosterT=0,mirrorThreatT=0;

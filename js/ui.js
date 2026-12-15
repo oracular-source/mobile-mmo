@@ -390,6 +390,14 @@ function bindSpellKey(e){
   else keyBindMsg=nm(me)+' is now '+me.lbl(me.i,true)+'.';
   keyBindSlot=null;saveSettings();renderSettings();buildControls();
 }
+// Zoom: three quick picks and a slider, one notch per whole step (js/render.js). The world glides behind the menu as you slide.
+// zoomRow() keeps the row right when you pinch or use the wheel with Settings open.
+function zoomRowHTML(){const [lo,hi]=zoomSteps(),n=zoomNormal(),at=zoomWant(),picks=[[n,'Normal'],[hi,'Close']];if(lo<n)picks.unshift([lo,'Far']); // same order as the slider
+  return '<div class="srow stack" id="zoomrow"><div class="slbl">Zoom ('+(document.body.classList.contains('mouse')?'or mouse wheel':'or pinch')+')</div><div class="seg">'+
+    picks.map(([z,l])=>'<button data-zoom="'+z+'" class="'+(z===at?'active':'')+'">'+l+'</button>').join('')+'</div>'+
+    '<div class="zoomsl"><span>Far</span><input type="range" class="vol" id="zoomsl" aria-label="Zoom" min="'+lo+'" max="'+hi+'" step="1" value="'+at+'"><span>Close</span></div></div>'}
+function zoomRow(){const r=$('zoomrow');if(!r)return;const at=zoomWant();$('zoomsl').value=at;r.querySelectorAll('[data-zoom]').forEach(b=>b.classList.toggle('active',+b.dataset.zoom===at))}
+document.addEventListener('input',e=>{if(e.target.id==='zoomsl')zoomTo(+e.target.value)});
 let moreSet=false; // "More settings" unfolded? Folds again when you leave Settings for the Menu
 function renderSettings(){
   const box=$('setbox');
@@ -439,7 +447,7 @@ function renderSettings(){
     '<button class="go" id="crashbtn">Copy crash report'+(crashList().length?' ('+crashList().length+' saved)':' (none)')+'</button>';
   box.innerHTML=
     seg('Sound','sound',[['true','On'],['false','Mute']])+vol('Master volume','allVol')+ // owner, Dec 15: one slider for everything; each kind has its own under More settings
-    seg('Zoom (or pinch)','zoom',[[160,'Near'],[999,'Far']])+
+    zoomRowHTML()+
     seg('Hand','left',[['false','Right'],['true','Left']])+
     seg('Button size','gridSize',[['S','Small'],['M','Medium'],['L','Large']])+
     seg('Auto (keep casting)','autoCast',[['true','On'],['false','Off']])+
@@ -450,6 +458,7 @@ function renderSettings(){
 }
 $('setbox').addEventListener('click',e=>{
   if(e.target.id==='devon'||e.target.id==='devoff'){const on=e.target.id==='devon';if(on!==dev.on){store.set('ashfen-dev',on);location.reload()}return}
+  {const z=e.target.closest('button[data-zoom]');if(z){zoomTo(+z.dataset.zoom);return}}
   if(e.target.id==='sethelp'){setMenuTab('help');return}
   if(e.target.closest('#moreset')){moreSet=!moreSet;keyBindSlot=null;renderSettings(); // unfolded: bring the new rows up into view
     if(moreSet){const b=$('menuUI').querySelector('.mbody');b.scrollTop+=$('moreset').getBoundingClientRect().top-b.getBoundingClientRect().top}return}
@@ -463,7 +472,7 @@ $('setbox').addEventListener('click',e=>{
   if(e.target.id==='skreset'){settings.spellKeys=DEF_SPELLKEYS();settings.petKeys.forEach((b,j)=>{if(b&&!b.shift&&/^Digit[1-8]$/.test(b.code))settings.petKeys[j]=DEF_PETKEYS()[j]}); /* a pet key on a plain 1-8 goes back to its Shift default */keyBindSlot=null;keyBindMsg='Spell keys are back to 1 – 8.';saveSettings();renderSettings();buildControls();return}
   const b=e.target.closest('button[data-k]');if(!b)return;
   let v=b.dataset.v;if(v==='true')v=true;else if(v==='false')v=false;else if(/^\d+$/.test(v))v=+v;
-  settings[b.dataset.k]=v;saveSettings();renderSettings();buildControls();if(b.dataset.k==='zoom')applyZoom();
+  settings[b.dataset.k]=v;saveSettings();renderSettings();buildControls();
 });
 
 /* ---------- Skill choices (Menu → Spells, second tab): skill tree forks (v0.38) ---------- */

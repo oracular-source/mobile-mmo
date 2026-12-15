@@ -5,7 +5,7 @@
 // twice, so it costs no extra picture memory. The line is the top (or left) edge of the lower (or right) map; the rows where
 // the two maps overlap are drawn by that map. Until the neighbour has been built (a second or two), the old edge woods show.
 'use strict';
-const JOIN_FAR=24; // tiles of the neighbour's trees kept past the line (half of the longest view, plus a tall crown)
+const JOIN_FAR=26; // tiles of the neighbour's trees kept past the line (half of the longest view, plus a tall crown)
 const JOIN_OUT={north:[0,-1],south:[0,1],west:[-1,0],east:[1,0]};
 // Called while an area is built. join: [side, to, dx, dy, from?, to?]: my tile x,y is their tile x+dx,y+dy; from..to limits
 // it to a stretch of the edge when that edge leads to two places.

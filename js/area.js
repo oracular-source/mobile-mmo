@@ -329,7 +329,7 @@ function* closeEdgeGen(A,c,eg){
         if(dim<1)v=((v&0xff000000)|(((v>>>16&255)*dim)<<16)|(((v>>>8&255)*dim)<<8)|((v&255)*dim))>>>0;
         px[o]=v}}
     g.putImageData(im,0,0);yield}}
-const EDGE_DEPTH=14; // tiles of woods past each edge (the camera shows at most about half a screen, ~13 tiles, past an edge)
+const EDGE_DEPTH=22; // tiles of woods past each edge: half of the longest view (VIEW_LONG in js/render.js), zoomed all the way out
 function* edgeWoodsGen(A){ // pauses after each row of edge trees
   if(A.instance||A.tint==='earth'||A.tint==='crypt'||A.tint==='vault')return;
   const W=A.w,H=A.h,wd=A.world,treeN={tree:1,fir:1,dead_tree:1};
@@ -528,7 +528,7 @@ function* paintGroundGen(A,g,groundOf){ // pauses after each row of tiles (see B
   putPx(g,img);
   if(!readsPixels())A.groundPx=img.data; // the minimap's colours when this browser can't read the canvas back (Firefox privacy)
   return {types:types,at:at}}
-const EDGE_STRIP=256; // game pixels of edge ground kept for the mirror past each map edge (more than the camera ever shows: about half a screen)
+const EDGE_STRIP=352; // game pixels of edge ground kept for the mirror past each map edge (more than the camera ever shows: about half a screen)
 let PAINT_A=null; // the area being painted, for props that change on flooded tiles (the carpet is gone under the finale's flood, Dec 6)
 // Which ground a tile shows (its own if walkable or water, else what lies under the scenery). Shared by the painter and
 // buildHits (HB1), so collision reads the same water edge the painter draws.

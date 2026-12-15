@@ -732,11 +732,30 @@ const ZOOM_MIN=150, ZOOM_MAX=210; // farthest zoom is one notch past a 210-pixel
 // Landscape (v0.75, UI breakdown 22, owner picked A1 with centred frames): zoom is measured across the screen's SHORT side,
 // so a phone on its side shows the same amount of world as upright, just turned. settings.zoom means that short side.
 const zoomSide=()=>Math.min(cv.width,cv.height);
-function zoomSteps(){const sd=zoomSide(),lo=Math.max(2,Math.ceil(sd/ZOOM_MAX)-1),hi=Math.max(lo,Math.floor(sd/ZOOM_MIN));return [lo,hi]}
-function applyZoom(){
-  const [lo,hi]=zoomSteps();
-  S=Math.min(hi,Math.max(lo,Math.round(zoomSide()/settings.zoom)));VW=Math.ceil(cv.width/S);VH=Math.ceil(cv.height/S);
-}
+// Smooth zoom (UI2 13): one step closer and one further than before. "Normal" is the old farthest step, where everyone starts
+// (settings.zoom 900 and up means Normal). The long side never shows more than VIEW_LONG, the edge woods' depth (js/area.js).
+const VIEW_LONG=684;
+const zoomNormal=()=>Math.max(2,Math.ceil(zoomSide()/ZOOM_MAX)-1);
+function zoomSteps(){const n=zoomNormal(),lo=Math.min(n,Math.max(2,n-1,Math.ceil(Math.max(cv.width,cv.height)/VIEW_LONG))),hi=Math.max(n,Math.floor(zoomSide()/ZOOM_MIN))+1;return [lo,hi]}
+const zoomWant=()=>{const [lo,hi]=zoomSteps();return settings.zoom>=900?zoomNormal():Math.min(hi,Math.max(lo,Math.round(zoomSide()/settings.zoom)))};
+// While the zoom moves it passes between whole steps. The game still draws at the whole step below, and the finished picture is
+// stretched the rest of the way (zoomK, CSS on the canvas), so the pixels never tear and nothing is redrawn at odd sizes. It
+// always comes to rest on a whole step, where zoomK is 1 and every pixel is crisp.
+let zoomK=1,zoomEase=null;
+function zoomLive(z){const [lo,hi]=zoomSteps();z=Math.max(lo,Math.min(hi*1.06,z));
+  const n=Math.min(hi,Math.floor(z+1e-6)),k=z/n;
+  if(n!==S||!VW){S=n;VW=Math.ceil(cv.width/S);VH=Math.ceil(cv.height/S)}
+  zoomK=Math.abs(k-1)<1e-4?1:k;cv.style.transform=zoomK===1?'':'scale('+zoomK+')';return z}
+function applyZoom(){zoomEase=null;S=0;zoomLive(zoomWant())} // at once (start, turning the phone, tools)
+// Glide to whole step n and remember it.
+function zoomTo(n){const [lo,hi]=zoomSteps();n=Math.min(hi,Math.max(lo,n));
+  zoomEase={from:S*zoomK,to:n,t0:performance.now()};settings.zoom=n===zoomNormal()?999:zoomSide()/n;saveSettings();zoomRow()}
+function zoomTick(){const E=zoomEase;if(!E)return;const p=Math.min(1,(performance.now()-E.t0)/220),e=1-Math.pow(1-p,3);
+  if(p>=1)zoomEase=null;zoomLive(p>=1?E.to:E.from*Math.pow(E.to/E.from,e))}
+// Pinch: the world follows your fingers, then settles on the next step the way you were going (a tiny nudge goes back).
+const zoomPinch=d=>({d0:d,z0:S*zoomK,s0:zoomEase?zoomEase.to:S});
+function zoomPinchMove(P,d){if(!(d>0))return;zoomEase=null;const z=P.z0*d/P.d0,got=zoomLive(z);if(Math.abs(got-z)>1e-6)P.d0=P.z0*d/got} // at the end stop: turning round answers right away
+function zoomPinchEnd(P){const z=S*zoomK;zoomTo(Math.abs(z-P.s0)<0.2?P.s0:z>P.s0?Math.ceil(z-0.2):Math.floor(z+0.2))}
 // LAND = phone held sideways. Turning the phone just re-lays the HUD (class "land" on <body>, controls rebuilt); nothing reloads.
 let LAND=false;
 // Big desktop screens (PC check, Nov 29): the HUD, buttons and windows are sized for a phone, so on a large monitor
@@ -765,8 +784,7 @@ function resize(){
 }
 // Step the zoom by one notch (+1 = closer, -1 = farther) and remember it.
 function zoomStep(d){
-  const [lo,hi]=zoomSteps(),n=Math.min(hi,Math.max(lo,S+d));if(n===S)return;
-  S=n;settings.zoom=Math.round(zoomSide()/S);saveSettings();applyZoom();
+  const [lo,hi]=zoomSteps(),at=zoomEase?zoomEase.to:S,n=Math.min(hi,Math.max(lo,at+d));if(n!==at)zoomTo(n);
 }
 window.addEventListener('resize',resize);
 const bay=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
@@ -1151,6 +1169,7 @@ function drawChest(ch){if(ch.popAt&&time<ch.popAt)return;const pp=ch.popAt?Math.
     else{f(x-7,y-8,14,10,AP.out);f(x-6,y-7,12,8,AP.wood);f(x-6,y-7,12,2,AP.woodHi);f(x-6,y-4,12,1,AP.bell);f(x-1,y-5,2,3,AP.bellHi)}}
 let time=0;
 function render(){
+  zoomTick();
   // Smooth camera (v0.45, optimization lane): the camera and every moving sprite snap to a SCREEN pixel (1/S of a game pixel),
   // not a whole game pixel. Art stays crisp (each game pixel is still an S x S block) but the world glides instead of
   // stepping one game pixel at a time, which made diagonal walking jitter (x and y stepped on different frames).
@@ -1165,9 +1184,9 @@ function render(){
   // phone, but ui() still measures what sits over you and nudges the view if a very short screen ever puts you under one.
   if(camSafe.ready){const now=performance.now(),k=Math.min(1,(now-(camSafe.t||now))/90);camSafe.t=now;
     camSafe.top+=(camSafe.wantTop-camSafe.top)*k;camSafe.bot+=(camSafe.wantBot-camSafe.bot)*k;
-    const g=S/dpr; // CSS pixels per game pixel
-    camY=Math.max(camY,pyr+SAFE_FEET-camSafe.bot/g); // feet stay above the spell grid and chat box
-    camY=Math.min(camY,pyr-SAFE_HEAD-camSafe.top/g); // head stays below the top bars (wins if a tiny screen can't fit both)
+    const g=S/dpr,mid=cv.height/dpr/2,un=v=>mid+(v-mid)/zoomK; // CSS pixels per game pixel; un: before the zoom's stretch
+    camY=Math.max(camY,pyr+SAFE_FEET-un(camSafe.bot)/g); // feet stay above the spell grid and chat box
+    camY=Math.min(camY,pyr-SAFE_HEAD-un(camSafe.top)/g); // head stays below the top bars (wins if a tiny screen can't fit both)
     camY=sn(camY);}
   cx.setTransform(S,0,0,S,0,0);cx.imageSmoothingEnabled=false;cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
   lx.fillStyle='#050507';lx.fillRect(0,0,VW,VH);
@@ -1459,7 +1478,7 @@ function render(){
   lx.save();lx.translate(-camX,-camY);fxDrawLit();kingHeadDraw(1);soulDraw();castGlowDraw();auraDraw();peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
   cx.setTransform(1,0,0,1,0,0); // back to screen pixels for the crisp text layer
   // Crisp text layer
-  cx.textAlign='center';cx.textBaseline='middle'; const td=dpr*UIZ; // td: text and bar size; UIZ grows them with the desktop HUD (PC check), 1 on phones
+  cx.textAlign='center';cx.textBaseline='middle'; const td=dpr*UIZ/zoomK; // td: text and bar size; UIZ grows them with the desktop HUD (PC check), 1 on phones
   if(t&&!t.dead&&!FILMING&&settings.mobNames!==false){ // Settings → Display can hide it too (owner, Nov 28)
     const tp=[pet,pet2].find(q=>q&&q.charm===t)||t,sx=(tp.x-camX)*S,sy=(tp.y-(t._nsh||IMG[t.def.img].h)-6-camY)*S;cx.font='600 '+Math.round(10*td)+'px ui-monospace,Menlo,monospace';cx.lineWidth=3*td;cx.strokeStyle='#000';cx.strokeText(cap(t.def.name),sx,sy);cx.fillStyle=con(t.lv);cx.fillText(cap(t.def.name),sx,sy)}
   // Your partner's name over their head, with a thin health bar and their cast bar (multiplayer step 1).
