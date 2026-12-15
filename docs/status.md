@@ -21,6 +21,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 
 ## Last shipped (newest first; last 15, older lines in `docs/archive.md`)
 - v0.548 Code: portraits cropped by the owner; yours shows your armour without the weapon (UI1)
+- Desk Dec 14 22:50: group sims (duos first) planned for Zone 1's final walk, after the mana pass; no game change
 - Desk Dec 14 22:45: SH1 on Code's list: classes show bare until they wear a shield, dagger or quiver; no game change
 - Art 1 Dec 14 22:40: Paladin, Shadow Knight and Cleric in 8 directions, walk and main attack (draft, not in the game) (P8)
 - v0.545 Code: top frames a size up, portraits on the face; bars over monsters only for attacks from a distance (UI1, owner)

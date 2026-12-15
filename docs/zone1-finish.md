@@ -44,6 +44,7 @@ Owner, Dec 13 (Desk): **everything moves into Zone 1, the love pass included.** 
 - Desk's Zone 1 polish audit: walk every area, screenshot, one page of rough spots.
 - Dungeon 1 route review with the owner (done Dec 14: the cistern, 2 drowned-dead packs on floor 2, Art 2 PT4(2)), then more packs between the Drowned Prior and the Bellringer; Gnawbone's nest from any side; the crypt coffin candle.
 - Owner: timed climb to Malrec, duo run, ambience run-through; Elijah's notes.
+- **Group sims (owner, Dec 14 22:41):** duos first, then a few bigger groups, to catch overpowered and dead-weight pairings; after the mana pass, before more friends play (Code; plan in `docs/backlog.md`).
 - End-of-Zone-1 showcase.
 
 **In parallel (Desk, design only):** the progression plan (levels 1–50, tanking/threat, subclasses) so Zone 2 starts with it settled.
