@@ -31,6 +31,11 @@ Moved out of `docs/board.md` on Nov 24 to keep the board short (every chat reads
 | ~~**Settings cleanup**~~ (built v0.35, owner picked A: one Menu window with Spells and Settings tabs; Settings in four groups: Controls, Combat, Display, Game) | H | S | done |
 
 ## Older changelog
+- v0.552 Art 1: Paladin, Shadow Knight and Cleric in 8 directions, walk and main attack, teammates too (P8, owner OK'd)
+- v0.551 Sound: the Skeleton King's moves and the Weeping Bride's scream have their sounds; no crown clink (S17)
+- v0.549 Art 1: while you cast at an enemy that moves, you turn with it, every class (CF1 step 1, owner)
+- v0.548 Code: portraits cropped by the owner; yours shows your armour without the weapon (UI1)
+- Desk Dec 14 23:20: PF1 (pets and monsters stick beside gravestones, real game bug) on Code's list; human-like bots, bot watching and group sims on the back burner (owner); no game change
 - **v0.403** **Crypt coffin candle removed** (Art 2 chat, owner): the coffin by the dead robber is now wooden with its lid pried ajar. Icon round 2 drafts (A1–A4) on the Art 2 showcase. Map only, sim unchanged.
 - **v0.401** **Alt key combos** (Code chat, PT3 item 15): spell and pet keys can be bound to Alt+key in Settings → Keyboard & mouse (owner wanted Ctrl+1/2 for pets; Ctrl belongs to browser tabs).
 - **v0.400** **Playthrough fixes** (Art 2 chat): Gnawbone's bone pile moved out to the middle of his den so you can walk up to it from any side (bones re-ringed round it); the crypt robber's candle now stands on the coffin lid (wax puddle, shadow, flame on the wick). Looks and map only, sim unchanged.

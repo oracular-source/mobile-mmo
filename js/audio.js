@@ -4,18 +4,23 @@
 // game's seeded random rolls (and the sim) stay exactly the same.
 // v0.257 (owner: v0.256 "sounds like Pong"): noise-led layers, material "modes" (ringing filters), soft distortion,
 // a shared short room echo (reverb) and a compressor, after docs/research/sound-design.md (synth section).
-let actx=null,amaster=null,anoise=null,arev=null;
+let actx=null,amaster=null,anoise=null,arev=null,aboost=null;
 const sfxLive={},sfxLast={};let sfxTotal=0;
 const sfxCurves={};
 function sfxOn(){const s=typeof settings!=='undefined'?settings:null;return !(s&&s.sound===false)&&!(typeof simState!=='undefined'&&simState.busy)}
-// Each kind of sound has its own volume slider (v0.287): 'mob' = monsters (their voices and their hits on you), everything else = your sounds.
-function sfxVol(cat){const s=typeof settings!=='undefined'?settings:null,k=cat==='mob'?'mobVol':cat==='other'?'othVol':'sfxVol';return (s&&typeof s[k]==='number'?s[k]:70)/100}
+// Each kind of sound has its own volume slider (v0.287): 'mob' = monsters (their voices and their hits on you), 'other' = other
+// players, 'talk' = townsfolk's voices (MASTER1), everything else = your sounds.
+function sfxVol(cat){const s=typeof settings!=='undefined'?settings:null,k=cat==='mob'?'mobVol':cat==='other'?'othVol':cat==='talk'?'talkVol':'sfxVol';return (s&&typeof s[k]==='number'?s[k]:70)/100}
+// The All sounds slider (MASTER1): turns the live boost itself, so ambience and every kind move together. 70 (where every
+// slider starts) = SFX_MASTER exactly; 100 = a bit over it.
+function sfxBoost(){const s=typeof settings!=='undefined'?settings:null;return SFX_MASTER*(s&&typeof s.allVol==='number'?s.allVol:70)/70}
+function sfxBoostSet(){if(aboost)aboost.gain.setTargetAtTime(sfxBoost(),actx.currentTime,0.03)}
 function sfxBuild(ctx){
   // master: everything → compressor (keeps stacked hits from clipping) → speakers
   const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.attack.value=0.003;comp.release.value=0.12;
   // live only (owner, Dec 13: too quiet): compressor → boost (SFX_MASTER) → limiter so peaks never clip → speakers.
   // The offline measuring tools skip it, so their numbers stay comparable with older rounds.
-  if(ctx instanceof (window.AudioContext||window.webkitAudioContext)&&typeof SFX_MASTER!=='undefined'){const up=ctx.createGain();up.gain.value=SFX_MASTER;
+  if(ctx instanceof (window.AudioContext||window.webkitAudioContext)&&typeof SFX_MASTER!=='undefined'){const up=aboost=ctx.createGain();up.gain.value=sfxBoost();
     const lim=ctx.createDynamicsCompressor();lim.threshold.value=-2;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=0.001;lim.release.value=0.08;
     comp.connect(up);up.connect(lim);lim.connect(ctx.destination)}else comp.connect(ctx.destination);
   const m=ctx.createGain();
@@ -237,7 +242,7 @@ function sfxTalkStop(){sfxTalkT.forEach(clearTimeout);sfxTalkT=[]}
 function talkNotes(V,text){const n=Math.max(4,Math.min(7,Math.round(String(text).length/9))),out=[];let t=0;
   for(let i=0;i<n;i++){if(i&&i%3===0)t+=V.word;const k=i===n-1?TALK_TUNE[6]:TALK_TUNE[i];out.push([t,V.p*(1+(k-1)*V.sing)]);t+=V.pace}return out}
 function sfxTalk(w,text){sfxTalkStop();const V=w&&TALK_VOICE[w.folk];if(!V)return;
-  talkNotes(V,text).forEach(([t,p])=>sfxTalkT.push(setTimeout(()=>sfx(V.s,{pitch:p,vol:V.v}),t*1000)))}
+  talkNotes(V,text).forEach(([t,p])=>sfxTalkT.push(setTimeout(()=>sfx(V.s,{cat:'talk',pitch:p,vol:V.v}),t*1000)))}
 // The boar's hooves, every tick (js/anim.js): a beat each HOOF_STEP s while it is really rushing, so a root or a tree stops
 // the sound too. A guest's copy has no rush flag, so there its speed tells (a charge is 3.2x its walk), and the thump plays
 // when it pulls up beside you.

@@ -419,7 +419,7 @@ function renderSettings(){
     grp('Sound')+
     // Separate sliders (owner, Nov 30: a real slider; Desk Z1: one per kind, so a player can keep only monster sounds on, as he
     // does in RuneScape). Other players got their own (Dec 13 23:44); music joins when it exists.
-    vol('Your sounds (hits, spells, loot)','sfxVol')+vol('Monster sounds','mobVol')+vol('Other players','othVol')+vol('Ambience (water, fire, critters)','ambVol')+
+    vol('All sounds','allVol')+vol('Your sounds (hits, spells, loot)','sfxVol')+vol('Monster sounds','mobVol')+vol('Other players','othVol')+vol('Ambience (water, fire, critters)','ambVol')+vol('Town voices','talkVol')+
     grp('Display')+
     seg('Minimap','minimap',[['true','On'],['false','Off']])+
     seg('Map pins','pins',[['S','Small'],['M','Medium'],['L','Large']])+
@@ -900,6 +900,6 @@ $('plist').addEventListener('click',e=>{const b=e.target.closest('button[data-i]
 $('drespawn').addEventListener('click',()=>{if(player.dead>0)respawnPlayer()});
 // Volume sliders (v0.287): move = new level right away; let go = a sample of that kind of sound so you hear the level.
 document.addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('input[data-vol]');if(!r)return;const k=r.dataset.vol;
-  settings[k]=+r.value;const l=document.querySelector('[data-volv="'+k+'"]');if(l)l.textContent=r.value+'%'});
+  settings[k]=+r.value;if(k==='allVol')sfxBoostSet();const l=document.querySelector('[data-volv="'+k+'"]');if(l)l.textContent=r.value+'%'});
 document.addEventListener('change',e=>{const r=e.target.closest&&e.target.closest('input[data-vol]');if(!r)return;saveSettings();
-  if(r.dataset.vol==='othVol')sfx('hit_blade',{other:true});else if(r.dataset.vol==='mobVol')sfx('notice_wolf',{cat:'mob'});else if(r.dataset.vol==='ambVol'){if(typeof ambCritter==='function')ambCritter('crow',player.x+20,player.y)}else sfx('hit_blade')});
+  if(r.dataset.vol==='othVol')sfx('hit_blade',{other:true});else if(r.dataset.vol==='talkVol')sfxTalk({folk:'digger'},'A line to hear');else if(r.dataset.vol==='mobVol')sfx('notice_wolf',{cat:'mob'});else if(r.dataset.vol==='ambVol'){if(typeof ambCritter==='function')ambCritter('crow',player.x+20,player.y)}else sfx('hit_blade')});

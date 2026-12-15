@@ -5,7 +5,7 @@
 // feedback, wet], max copies at once, gap (min s between plays), jit (random pitch ±), cd (longer anti-spam cooldown).
 // Phone speakers: keep the energy 200 Hz–3 kHz; "weight" comes from a fast pitch drop + distortion, not deep bass.
 const SFX_BASE=1;                   // overall level before the player's volume setting (Dec 13: 0.5 → 1 after the level pass evened every sound down to the spells' level)
-const SFX_MASTER=2;                 // live boost after the compressor (owner, Dec 13: everything too quiet at 100% on his PC; +6 dB, then a limiter)
+const SFX_MASTER=3;                 // live boost after the compressor, then a limiter (owner, Dec 13: too quiet at 100% on his PC). 2 → 3 on Dec 15 (MASTER1, about +3.5 dB on everything evenly). Past 3 the limiter flattens hits while spells and cries keep rising, which undoes the approved balance: tools/master_measure.py
 const SFX_MODE=2;                   // ringing filters let little through, so their gain is scaled by Q times this
 const SFX_ROOM={len:0.25,lp:2500};  // the shared room echo: length in s, darkened above lp Hz (v0.260: shorter, owner found 0.4 too chamber-like)
 const SOUNDS={
