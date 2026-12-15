@@ -717,3 +717,10 @@ One 16x16 picture **per item**, drawn from how that item looks on the character 
 - Before laying out a new zone, sketch it as one piece of land: where roads, water and forest types run across every border. Both sides of a border match (trees, ground, water, road row).
 - Water needs a believable path: give it real thought, but it may come from or run off out of bounds (a lake, a stream off the edge) and be built around later.
 - Zone 1's story (take B): the Marsh is a spring-fed bog, the creek runs east out of the zone, the Marsh seeps into the Sunken Graveyard's flooded corner, Wolfwood is dry (the blight).
+
+## Hitboxes match the drawing (HB1, owner Dec 14)
+- Collision is a grid of 4 px cells, not whole tiles. Every new tile or prop gets a hitbox in `TILE_HIT` / `OBJECT_HIT` (js/data/tiles.js) fitted to its drawing: check it with `python3 tools/hitview.py <area> out/hit` (red = solid) before shipping.
+- Trees block their trunk only (you walk behind the crown, it fades); a tree with no reachable ground beside it is a whole-tile hidden wall, so a thick wood is one trunk deep and grass pockets inside it stay sealed.
+- Gravestones, posts, lanterns, braziers, pillars: a small spot at the foot. Fences: the rails. Tables, cages, moulds: legs or base. Flat decals (small bone piles, dead-bush tufts): walk-over.
+- Buildings: the whole ground footprint (walls) is solid; only the roof drawn above is walk-behind. Boxes follow a half-tile shift (`half`), so they always sit under the drawing.
+- Curved walls and water (cave walls, ponds you can't wade, pits) block along the painter's own curve, not the tile square.

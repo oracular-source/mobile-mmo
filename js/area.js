@@ -126,6 +126,7 @@ function* buildAreaGen(id){
   // Wading water (v0.64, owner: the crossroads creek): wade: 1 on a map lets you walk into its water, slowed like the flood
   // in Dungeon 1, a little taste of what's to come. Mobs wade too. Drawn the same; you sink to your knees (render.js).
   if(M.wade)for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(rows[y][x]==='~'){A.map[y][x]=0;A.slow[y*w+x]=1}
+  buildHits(A); // HB1: the fine collision grid (must come before seals/bars change tiles at run time)
   A.seals.forEach(sl=>{sl.obj=A.objs.find(o=>o.kind===sl.by)||null;sl.named=A.named.find(n=>n.name===sl.by)||null});sealArea(A);
   (A.locks||[]).forEach(L=>{L.named=A.named.find(n=>n.name===L.by)||null});
   (A.bars||[]).forEach(b=>{b.open=!!store.get('ashfen-gates',{})[b.id];if(!b.open)A.map[b.ty][b.tx]=5});
@@ -465,12 +466,11 @@ function* paintGroundGen(A,g,groundOf){ // pauses after each row of tiles (see B
   return {types:types,at:at}}
 const EDGE_STRIP=256; // game pixels of edge ground kept for the mirror past each map edge (more than the camera ever shows: about half a screen)
 let PAINT_A=null; // the area being painted, for props that change on flooded tiles (the carpet is gone under the finale's flood, Dec 6)
-function* paintAreaGen(A){ // pauses between rows (see Build in slices)
-  const W=A.w*T,H=A.h*T,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
-  const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+// Which ground a tile shows (its own if walkable or water, else what lies under the scenery). Shared by the painter and
+// buildHits (HB1), so collision reads the same water edge the painter draws.
+function areaGroundOf(A){
   const tile=(x,y)=>(x<0||y<0||x>=A.w||y>=A.h)?null:A.rows[y][x];
   const name=(x,y)=>{const t=tile(x,y);return t?AREA_TILES[t].name:''};
-  const tags=(x,y)=>{const t=tile(x,y);return t?AREA_TILES[t].tags:[]};
   // Which open ground sits under a piece of scenery: living grass outside, dead grass inside, water under the grate.
   const under=(x,y)=>{const n=name(x,y);if(n==='fence_grate')return 'water';if(n==='tree'||n==='bush')return 'grass';
     if(n==='iron_fence'||n==='gate'||n==='broken_fence'){return name(x,y)==='gate'?'dirt_path':'dead_grass'}
@@ -482,6 +482,14 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
     if(A.tint==='chapel')return n==='fir'||n==='boulder'||n==='tree'?'needles':n==='stone_wall'||n==='pillar'?'gravel':'ash'; // inside the wall it's trampled ash
     return 'dead_grass'};
   const groundOf=(x,y)=>{x=Math.max(0,Math.min(A.w-1,x));y=Math.max(0,Math.min(A.h-1,y));const t=AREA_TILES[tile(x,y)];return t.name==='bridge'?'water':t.walk||t.name==='water'?t.name:under(x,y)};
+  return groundOf}
+function* paintAreaGen(A){ // pauses between rows (see Build in slices)
+  const W=A.w*T,H=A.h*T,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+  const tile=(x,y)=>(x<0||y<0||x>=A.w||y>=A.h)?null:A.rows[y][x];
+  const name=(x,y)=>{const t=tile(x,y);return t?AREA_TILES[t].name:''};
+  const tags=(x,y)=>{const t=tile(x,y);return t?AREA_TILES[t].tags:[]};
+  const groundOf=areaGroundOf(A); // which ground each tile shows (shared with buildHits so collision matches the water)
 
   // 1) Ground (v0.54): every pixel picks its ground from a smooth blend of the tiles around it, so grounds meet in natural
   // curves instead of tile squares; colour patches are wobbled so they don't line up in a checker grid. Then tufts and pebbles.
@@ -1033,9 +1041,10 @@ function drawCoffin(R,bx,by,r,ver){ // two tiles tall (map: a C with another C u
 // the foot and pale mushrooms growing there. Walking stays on tiles: the drawn edge only moves a few pixels off the tile line,
 // and the middle of an open tile is never drawn over.
 const EARTH_FACE=10;
-function* paintEarthWallsGen(A,g,name){ // pauses after each row of pixels
-  let any=0;for(let y=0;y<A.h&&!any;y++)for(let x=0;x<A.w;x++)if(name(x,y)==='earth_wall'){any=1;break}
-  if(!any)return;
+// The rat tunnel's drawn wall shape, pixel by pixel (1 = wall): used by the painter below and by buildHits (HB1), so you
+// stop where the wall is drawn, not at the tile line. at(px,py) works for any pixel in the map; edge() says if a tile is
+// next to a wall edge (only those can differ from their tile).
+function earthWallField(A,name){
   // Speed (optimization lane): which tiles are earth, looked up once in a table (a 2-tile border counts as earth, as before)
   // instead of comparing tile names for every pixel. And a tile whose 3x3 neighbours are all the same (deep in the rock or
   // out on open floor) needs no edge maths: the noise below moves the blend by at most 0.26, never across the 0.5 line,
@@ -1053,13 +1062,19 @@ function* paintEarthWallsGen(A,g,name){ // pauses after each row of pixels
   // (NaN = not yet; full-precision numbers so the sums match exactly). A 5-pixel border covers the samples past the edge.
   const BW=W+10,BC=new Float64Array(BW*(H+10)).fill(NaN);
   const bl=(px,py)=>{const i=(py+5)*BW+px+5;let v=BC[i];if(v!==v)v=BC[i]=bl0(px,py);return v};
-  const M=new Uint8Array(W*H);
-  for(let py=0;py<H;py++){for(let px=0;px<W;px++){const tx=(px/T)|0,ty=(py/T)|0,ox=px-tx*T,oy=py-ty*T,st=solidT(tx,ty);
+  const at=(px,py)=>{const tx=(px/T)|0,ty=(py/T)|0,ox=px-tx*T,oy=py-ty*T,st=solidT(tx,ty);
     // the middle of an open tile always stays floor (you stand there), the middle of a wall tile always stays wall
-    if(same[ty*A.w+tx]||(ox>=4&&ox<12&&oy>=4&&oy<12)){M[py*W+px]=st;continue}
+    if(same[ty*A.w+tx]||(ox>=4&&ox<12&&oy>=4&&oy<12))return st;
     let f=0;for(let sy=-5;sy<=5;sy+=5)for(let sx=-5;sx<=5;sx+=5)f+=bl(px+sx,py+sy);f/=9;
     f+=(N1(px+16,py+16)-0.5)*0.36+(N2(px+16,py+16)-0.5)*0.16;
-    M[py*W+px]=f>0.5?1:0}yield}
+    return f>0.5?1:0};
+  return {at,N1,edge:(tx,ty)=>!same[ty*A.w+tx],solid:solidT}}
+function* paintEarthWallsGen(A,g,name){ // pauses after each row of pixels
+  let any=0;for(let y=0;y<A.h&&!any;y++)for(let x=0;x<A.w;x++)if(name(x,y)==='earth_wall'){any=1;break}
+  if(!any)return;
+  const E=earthWallField(A,name),W=A.w*T,H=A.h*T,N1=E.N1;
+  const M=new Uint8Array(W*H);
+  for(let py=0;py<H;py++){for(let px=0;px<W;px++)M[py*W+px]=E.at(px,py);yield}
   const wall=(x,y)=>x<0||y<0||x>=W||y>=H?1:M[y*W+x];
   const img=g.createImageData(W,H),d=img.data; // a blank layer laid over the ground (putOver): no pixel reads (v0.247)
   // Colours written as whole pixels (one 32-bit number each, in the byte order of this device) rather than four bytes apiece.
@@ -2452,3 +2467,73 @@ function drawAreaFog(A){
     lx.drawImage(fogBlob,Math.round(bx+dx-48),Math.round(by-24),96,48)}});
   lx.globalAlpha=1;
 }
+
+// HB1 (owner, Dec 14): collision that matches the drawing. A.map keeps its tile codes (water, scenery, building) for pathing,
+// sight and the minimap; A.map.hit is a grid of 4 px cells where 1 = solid, built from TILE_HIT / OBJECT_HIT. A.map.orig
+// holds each tile's code as built, so anything that changes a tile later (seals, gates, the Prior's portcullis) is solid on
+// its whole square again (blocked() in js/map.js).
+function buildHits(A){
+  const w=A.w,h=A.h,C=T/HIT_CELL,HW=w*C,hit=new Uint8Array(HW*h*C),orig=new Uint8Array(w*h);
+  const fill=(x0,y0,x1,y1)=>{for(let y=Math.max(0,Math.floor(y0/HIT_CELL));y<Math.min(h*C,Math.ceil(y1/HIT_CELL));y++)
+    for(let x=Math.max(0,Math.floor(x0/HIT_CELL));x<Math.min(HW,Math.ceil(x1/HIT_CELL));x++)hit[y*HW+x]=1};
+  const code=(x,y)=>x<0||y<0||x>=w||y>=h?3:A.map[y][x];
+  const ch=(x,y)=>x<0||y<0||x>=w||y>=h?'':A.rows[y][x];
+  // objects first: their footprint tiles (code 5) take the object's boxes, not the tile under them
+  const objTile=new Uint8Array(w*h);
+  A.objs.forEach(o=>{if(!o.blocks)return;const m=OBJECT_SOLID[o.kind],X=o.x*T+(o.ox||0),Y=o.y*T,B=OBJECT_HIT[o.kind];
+    for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)if(!m||m[y-o.y][x-o.x]==='#')objTile[y*w+x]=1;
+    if(B)B.forEach(b=>fill(X+b[0],Y+b[1],X+b[2],Y+b[3]));
+    else for(let y=0;y<o.h;y++)for(let x=0;x<o.w;x++)if(!m||m[y][x]==='#')fill(X+x*T,Y+y*T,X+x*T+T,Y+y*T+T)});
+  // Open ground you can actually walk to from the area's ways in (and its start). A tree only shows its trunk where it
+  // borders such ground; grass pockets sealed inside a thick wood stay sealed (solid), so trunk gaps never lead into a stand.
+  const reach=new Uint8Array(w*h),q=[];
+  const seed=(x,y)=>{if(x>=0&&y>=0&&x<w&&y<h&&A.map[y][x]===0&&!reach[y*w+x]){reach[y*w+x]=1;q.push(y*w+x)}};
+  A.exits.forEach(e=>{seed(e.tx,e.ty);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>seed(e.tx+dx,e.ty+dy))});
+  const SA=MAPS[A.id]&&MAPS[A.id].startAt;if(SA)seed(Math.floor(SA[0]),Math.floor(SA[1]));
+  A.spawns.forEach(sp=>seed(Math.floor(sp.x/T),Math.floor(sp.y/T)));
+  for(let i=0;i<q.length;i++){const x=q[i]%w,y=(q[i]/w)|0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>seed(x+dx,y+dy))}
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const c=A.map[y][x];
+    if(c===3&&!objTile[y*w+x]){const k=ch(x,y),r=TILE_HIT[k],X=x*T,Y=y*T;
+      if(r==='none'){A.map[y][x]=0;continue} // walk-over decor: open ground for pathing too
+      if(r&&r.trunk){const inner=[[1,0],[-1,0],[0,1],[0,-1]].every(([dx,dy])=>!reach[(y+dy)*w+x+dx]||x+dx<0||y+dy<0||x+dx>=w||y+dy>=h);
+        if(inner)fill(X,Y,X+T,Y+T);else fill(X+r.trunk[0],Y+r.trunk[1],X+r.trunk[2],Y+r.trunk[3])}
+      else if(r==='rail'){ // the rails as drawn (drawRailFence): a band across, or a strip up and down, only as far as they reach
+        const f=(dx,dy)=>'jQ'.indexOf(ch(x+dx,y+dy))>=0,to=(dx,dy)=>f(dx,dy)||code(x+dx,y+dy)===3,hz=f(1,0)||f(-1,0),vt=f(0,1)||f(0,-1);
+        if(hz||!vt)fill(X+(to(-1,0)?0:5),Y+4,X+(to(1,0)?T:11),Y+14);if(vt)fill(X+6,Y+(f(0,-1)?0:1),X+10,Y+(f(0,1)?T:12))}
+      else if(r&&r.base)fill(X+r.base[0],Y+r.base[1],X+r.base[2],Y+r.base[3]);
+      else if(Array.isArray(r))fill(X+r[0],Y+r[1],X+r[2],Y+r[3]);
+      else fill(X,Y,X+T,Y+T)}
+    else if(c===3||c===2)fill(x*T,y*T,x*T+T,y*T+T)}
+  // Colonnades (the chapel cloister): columns one above the other, touching or one tile apart, are drawn as one unbroken
+  // stone line (each shaft reaches up over the tile above), so the line is solid from column to column, gap tile included.
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const r=TILE_HIT[ch(x,y)];if(!r||!r.col||A.map[y][x]!==3)continue;const k=ch(x,y),X=x*T;
+    const gap=ch(x,y+2)===k&&A.map[y+1][x]===0&&A.map[y+2][x]===3;if(ch(x,y+1)!==k&&!gap)continue;
+    if(gap)A.map[y+1][x]=3;fill(X+r.col[0],y*T,X+r.col[1],(y+(gap?2:1))*T+r.base[3])}
+  // Curved edges (HB1, owner: "cave walls and the rat-tunnel pool follow the drawn curve"). The rat tunnel's earth walls and
+  // any water that blocks are painted as smooth shapes, not tile squares, so each 4 px cell along an edge asks the same
+  // shape the painter uses (earthWallField, waterField) and is solid when most of its 16 pixels are drawn as wall or water.
+  // That cuts the corners off wall tiles and adds the bulges that spill onto floor tiles. Tile middles never change (the
+  // painter keeps them), so pathing, which samples tile centres, sees the same map as before.
+  const wet=new Uint8Array(HW*h*C),nm=(x,y)=>x<0||y<0||x>=w||y>=h?'':AREA_TILES[A.rows[y][x]].name;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(A.map[y][x]===2)for(let j=0;j<C;j++)for(let i=0;i<C;i++)wet[(y*C+j)*HW+x*C+i]=1;
+  const most=(f,cx,cy)=>{let n=0;for(let j=0;j<HIT_CELL;j++)for(let i=0;i<HIT_CELL;i++)if(f(cx*HIT_CELL+i,cy*HIT_CELL+j))n++;return n*2>=HIT_CELL*HIT_CELL};
+  const isEarth=(x,y)=>{const n=nm(x,y);return n==='earth_wall'||n==='rat_hole'};
+  let earth=0;for(let y=0;y<h&&!earth;y++)for(let x=0;x<w;x++)if(nm(x,y)==='earth_wall'){earth=1;break}
+  if(earth){const E=earthWallField(A,nm);
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(objTile[y*w+x]||!E.edge(x,y))continue;const c=A.map[y][x],wallT=c===3&&isEarth(x,y);
+      if(!wallT&&c!==0)continue; // other scenery keeps its own box
+      for(let j=0;j<C;j++)for(let i=0;i<C;i++){const cx=x*C+i,cy=y*C+j,k=cy*HW+cx,solid=most(E.at,cx,cy);
+        if(wallT)hit[k]=solid?1:0;else if(solid)hit[k]=1}}
+    // an object's own box stays solid even where it overlaps a wall tile we just opened up
+    A.objs.forEach(o=>{if(!o.blocks)return;const B=OBJECT_HIT[o.kind],X=o.x*T+(o.ox||0),Y=o.y*T,m=OBJECT_SOLID[o.kind];
+      if(B)B.forEach(b=>fill(X+b[0],Y+b[1],X+b[2],Y+b[3]));else for(let yy=0;yy<o.h;yy++)for(let xx=0;xx<o.w;xx++)if(!m||m[yy][xx]==='#')fill(X+xx*T,Y+yy*T,X+xx*T+T,Y+yy*T+T)})}
+  // Water you can't wade (code 2): the same edge the painter draws (wading maps set their water to open ground, so they
+  // have none and stay as they are). Land next to it, but never a bridge or wading water, takes the bulges.
+  let anyW=0;for(let y=0;y<h&&!anyW;y++)for(let x=0;x<w;x++)if(A.map[y][x]===2&&!objTile[y*w+x]){anyW=1;break}
+  if(anyW){const V=waterField(A,areaGroundOf(A)),f=(px,py)=>V(px,py)>=0,nearW=(x,y)=>{for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(code(x+i,y+j)===2)return 1;return 0};
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(objTile[y*w+x])continue;const c=A.map[y][x];
+      if(!(c===2||(c===0&&!A.slow[y*w+x]&&nm(x,y)!=='bridge'&&nearW(x,y))))continue;
+      for(let j=0;j<C;j++)for(let i=0;i<C;i++){const cx=x*C+i,cy=y*C+j,k=cy*HW+cx,water=most(f,cx,cy);
+        if(c===2){hit[k]=water?1:0;wet[k]=water?1:0}else if(water){hit[k]=1;wet[k]=1}}}}
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)orig[y*w+x]=A.map[y][x];
+  A.map.hit=hit;A.map.hitW=HW;A.map.orig=orig;A.map.wet=wet}

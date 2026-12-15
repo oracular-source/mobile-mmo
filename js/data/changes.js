@@ -4,6 +4,9 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Things now stop you where they\'re drawn: trees only at the trunk (walk up behind the crown), gravestones, posts and lanterns at their foot, fences at the rails, tables at their legs, and Gnawbone\'s sinkhole and the rat tunnel\'s walls and pool along their curves. Thick woods are still a wall one trunk deep.',
+    'Town 1: the wizard\'s tower and orb block where they stand (they were half a tile off), and the well only at its stone ring.',
+    'Ruined Chapel: the cloister\'s rows of columns are a solid line now; no more slipping through between them.',
     'Warrior (test): walking up-left or up-right no longer shows stray pixels off his shoulder.',
     'Warrior (test): with no weapon or shield he now turns to face the way he walks, all 8 directions, front, side and back. Fighting still uses the old poses for now.',
     'Marsh pond: fewer bubbles, and every one you see pops with its sound; six frogs instead of ten. Stepping into water splashes a little more quietly.',

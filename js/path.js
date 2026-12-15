@@ -12,7 +12,7 @@ let pathMapRef=null,pathFree=null;const pathFields=new Map(),walkGrids=new Map()
 
 // Rebuilt once per area: which tiles can be walked on (same rule as blocked()).
 function pathReset(){pathMapRef=map;pathFields.clear();walkGrids.clear();pathFree=new Uint8Array(MW*MH);
-  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)pathFree[y*MW+x]=blocked(x*T+8,y*T+8)?0:1}
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)pathFree[y*MW+x]=blocked(x*T+8,y*T+8)||map[y][x]===2?0:1} // a water tile stays off the path map even if its middle is drawn as bank (HB1)
 const okIn=(G,x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&G[y*MW+x]===1;
 const stepIn=(G,x,y,dx,dy)=>okIn(G,x+dx,y+dy)&&(!(dx&&dy)||(okIn(G,x+dx,y)&&okIn(G,x,y+dy)));
 const pathOk=(x,y)=>okIn(pathFree,x,y);

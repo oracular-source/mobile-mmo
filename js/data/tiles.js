@@ -174,3 +174,47 @@ const OBJECT_SOLID = {
   hill_face: ['..#####..', '.#######.', '#########', '#########', '#########', '.#######.'],
 };
 
+
+// Hitboxes that match what you see (HB1, owner Dec 14: "hitboxes feel clunky"). Collision is a grid of 4 px cells (HIT_CELL),
+// not whole 16 px tiles. Boxes are [x0, y0, x1, y1) in pixels: inside a tile for TILE_HIT, from an object's drawn top-left
+// (its tile corner plus any half-tile shift) for OBJECT_HIT. A tile or object not listed stays solid on its whole square.
+const HIT_CELL = 4;
+const TILE_HIT = {
+  // Trees, firs, dead trees and bush clumps block only the trunk at the foot; you walk behind the crown (it fades). A tree
+  // with blocked ground on all four sides (inside a stand) stays a whole-tile hidden wall, so the edge of a thick wood is
+  // one trunk deep and you can't wander into it (owner's rule).
+  T: {trunk: [5, 9, 11, 16]}, F: {trunk: [5, 9, 11, 16]}, t: {trunk: [5, 9, 11, 16]}, b: {trunk: [3, 7, 13, 16]},
+  x: 'none',              // dead bush: a tuft of twigs, walk over it
+  B: 'none',              // small bone piles lie flat on the floor: walk over them
+  '+': [4, 8, 12, 16],    // gravestone: a small spot at the foot of the stone
+  P: {base: [3, 6, 13, 16], col: [4, 12]}, // pillar: its base; in a north-south colonnade the whole line (col: the shaft's width)
+  j: 'rail', Q: 'rail',   // fence and gate: just the rails (a thin band along the run)
+};
+const OBJECT_HIT = {
+  // Buildings: solid on their whole ground footprint, as wide as the walls are drawn; only the roof drawn above the
+  // footprint is walk-behind (it fades). Buildings not listed (townhouse, bank, forge, stable...) fill their footprint.
+  wizard_tower: [[6, 0, 42, 48]],                     // the round tower only (it stands 6 px in from each side of its footprint)
+  shack: [[0, 0, 64, 48], [-4, 36, 0, 48]],           // the hut, plus the rain barrel at its left corner
+  well: [[4, 12, 28, 32]],                            // the stone ring and its posts; you pass behind the roof and roller
+  // Posts, lanterns, braziers, stands: a small spot at the foot.
+  torch: [[5, 10, 11, 16]], lantern: [[5, 10, 11, 16]], signpost: [[5, 10, 11, 16]], censer: [[5, 10, 11, 16]],
+  brazier: [[3, 8, 13, 16]], stump: [[3, 8, 13, 16]], urn: [[4, 8, 12, 16]], statue: [[2, 8, 14, 16]],
+  orb_stand: [[4, 8, 12, 16]], stalagmite: [[4, 8, 12, 16]], game_rack: [[4, 8, 12, 16]], weapon_rack: [[0, 8, 16, 16]],
+  shrine: [[11, 8, 19, 16]],                          // the wayside shrine's post (the box and roof on top are walk-behind)
+  dead_oak: [[12, 20, 20, 32]],                       // the trunk only (2x2 footprint)
+  cot: [[-6, 2, 22, 14]],                             // the whole bed: it's drawn 28 px wide over its one tile
+  // Tables, racks and benches: their legs; the top drawn above is walk-behind.
+  table: [[3, 8, 45, 16]], feast_table: [[3, 8, 45, 16]], slab: [[3, 8, 29, 16]], gem_table: [[2, 8, 30, 16]],
+  bench: [[4, 8, 28, 16]], drying_rack: [[0, 8, 32, 16]],
+  cage: [[4, 20, 28, 32]], bell_mold: [[4, 16, 28, 32]], // the cage's floor bars; the mould's base and pit
+  throne: [[0, 24, 48, 32], [12, 8, 36, 24]],         // the dais, and the seat between its arms
+  sarcophagus: [[0, 12, 32, 32]],                     // box and plinth; the lid on top is walk-behind
+  fallen_bell: [[4, 8, 28, 30]],                      // what the bell covers, lying on its side
+  book_pyre: [[2, 8, 14, 16]], campfire: [[2, 5, 14, 15]], mourner_shrine: [[2, 4, 14, 16]],
+  // Low things on the ground: what they cover.
+  hay_bale: [[0, 4, 16, 14]], trough: [[2, 4, 30, 16]], barrels: [[0, 4, 16, 16]],
+  cart: [[0, 4, 28, 16]], wagon: [[8, 12, 44, 32]], fallen_log: [[0, 4, 48, 16]], saw_log: [[0, 4, 48, 16]],
+  log_stack: [[0, 4, 32, 16]], chop_block: [[0, 4, 32, 16]], gnaw_pile: [[0, 8, 32, 28]],
+  // the sinkhole (4x3 tiles) is drawn as a round pit: its cells row by row, the corners left open
+  sinkhole: [[12, 0, 52, 4], [8, 4, 56, 8], [4, 8, 60, 16], [0, 16, 64, 36], [4, 36, 60, 40], [8, 40, 56, 44], [20, 44, 44, 48]],
+};

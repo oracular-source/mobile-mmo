@@ -68,8 +68,11 @@ function moveToward(e,tx,ty,spd,dt){
   // Feet, not a point (v0.64, owner: "you can walk through the water a bit"): water you can't wade stops your whole feet,
   // a few pixels either side and in front, so half your body never hangs out over a pond. Only ever stops a move that
   // would newly touch water, so anyone already standing at the edge can always walk away.
-  const wet=(x,y)=>tileAt(x-4,y)===2||tileAt(x+4,y)===2||tileAt(x,y-4)===2,was=wet(e.x,e.y);
-  const bk=(x,y)=>blocked(x,y)||(!was&&wet(x,y));
+  const wet=(x,y)=>wetAt(x-4,y)||wetAt(x+4,y)||wetAt(x,y-4),was=wet(e.x,e.y);
+  // HB1: with hitboxes as small as a trunk, feet have width (3 px each side) so a body can't slide half into a post; anyone
+  // already overlapping something (spawned or pushed there) moves on point feet until clear, so nobody gets stuck.
+  const wide=(x,y)=>blocked(x,y)||blocked(x-3,y)||blocked(x+3,y),wd=!wide(e.x,e.y);
+  const bk=(x,y)=>(wd?wide(x,y):blocked(x,y))||(!was&&wet(x,y));
   if(!bk(e.x+vx,e.y))e.x+=vx;else if(!bk(e.x+vx,e.y+(vy>=0?3:-3)))e.y+=(vy>=0?1:-1)*Math.abs(vx);
   if(!bk(e.x,e.y+vy))e.y+=vy;else if(!bk(e.x+(vx>=0?3:-3),e.y+vy))e.x+=(vx>=0?1:-1)*Math.abs(vy);
   e.x=Math.max(4,Math.min(WW-4,e.x));e.y=Math.max(8,Math.min(WH-2,e.y));

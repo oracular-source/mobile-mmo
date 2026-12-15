@@ -27,7 +27,17 @@ for(let x=30;x<=34;x++)map[3][x]=0;
 const DOOR={x:32*T+8,y:2*T+12};
 const overMap=map;
 const tileAt=(px,py)=>{const tx=Math.floor(px/T),ty=Math.floor(py/T);if(tx<0||ty<0||tx>=MW||ty>=MH)return 3;return map[ty][tx]};
-const blocked=(px,py)=>{const t=tileAt(px,py);return t===2||t===3||t===4||t===5||t===7||t===9};
+// HB1 (owner, Dec 14): areas built from map files carry a fine 4 px collision grid (js/area.js buildHits), so a tree blocks
+// its trunk, a gravestone its foot, a post its base. A tile changed since it was built (a seal, a gate) is solid whole again.
+// Curved cave walls and water edges (HB1) can also make a few cells solid on an open tile (a wall bulge, a pond's edge), and
+// cells drawn as land on a water tile walkable, so open and water tiles read the grid too.
+const blocked=(px,py)=>{const t=tileAt(px,py),sol=t===2||t===3||t===4||t===5||t===7||t===9;if(!sol&&t!==0)return false;
+  const H=map.hit;if(!H)return sol;const tx=Math.floor(px/T),ty=Math.floor(py/T);if(map.orig[ty*MW+tx]!==t)return sol;
+  return H[Math.floor(py/HIT_CELL)*map.hitW+Math.floor(px/HIT_CELL)]===1};
+// Is this spot drawn as (unwadeable) water? The 'wet feet' check in moveToward (js/fx.js) uses it; the fine grid where
+// there is one, else the tile.
+const wetAt=(px,py)=>{const t=tileAt(px,py),W=map.wet;if(!W)return t===2;const tx=Math.floor(px/T),ty=Math.floor(py/T);
+  if(map.orig[ty*MW+tx]!==t)return t===2;return W[Math.floor(py/HIT_CELL)*map.hitW+Math.floor(px/HIT_CELL)]===1};
 
 /* ---------- Pre-render a zone's ground once ---------- */
 function renderWorld(){
