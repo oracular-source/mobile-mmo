@@ -5,8 +5,8 @@ Portraits are the real townsfolk pictures from js/data/townsfolk.js. Run: python
 import json, re, html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
-W, G, S, B, M, Y = 'wizard', 'gems', 'smith', 'bank', 'marrow', 'you'
-NAMES = {W: 'The wizard', G: 'Gem cutter', S: 'Smith', B: 'Banker', M: 'Marrow the Peddler', Y: 'You'}
+W, G, S, B, M, Y, F = 'wizard', 'gems', 'smith', 'bank', 'marrow', 'you', 'fisher'
+NAMES = {W: 'The wizard', G: 'Gem cutter', S: 'Smith', B: 'Banker', M: 'Marrow the Peddler', Y: 'You', F: 'Old Wick'}
 
 # Each scene: title, when (what triggers it), lines [(speaker, text, stage note or '')], questions.
 SCENES = [
@@ -43,7 +43,7 @@ SCENES = [
    (W, "The dead have started getting up again. Very rude of them.", ''),
    (W, "Town's the other way. The one with the buildings.", 'Only if you wander well off the road. Comes through the stone.'),
   ],
-  ask=["Are walking lines that pop up on their own OK, or should the wizard stay quiet while you walk?"]),
+  ask=[]),
  dict(id='gems', title='4. The gem cutter: ring and two orbs',
   when='He stops at the gem cutter. Each line waits for a tap; the enchant lines wait for you to do it.',
   lines=[
@@ -67,7 +67,8 @@ SCENES = [
   when='Next stop.',
   lines=[
    (W, "The banker. Keeps your things safe.", ''),
-   (B, "Safe as the grave. Safer, around here.", 'Dry, not rude (owner).'),
+   (B, "Most folk who die out there never come back for their gold. Lucky me.", 'A little dark on purpose (owner).'),
+   (B, "You lot always do, though. Shame.", 'A nod to souls coming back.'),
   ],
   ask=[]),
  dict(id='marrow', title='7. Marrow and your bags',
@@ -94,13 +95,12 @@ SCENES = [
    (W, "Feel that? You've grown. There's a choice waiting for you: a new skill.", ''),
    (W, "Pick it from your Menu. Change your mind at any campfire. They're on your map.", ''),
   ],
-  ask=["Level 10: the stone pulses brighter (and chimes once) until you tap it, then he speaks. Enough to get noticed, or do you want something bigger?"]),
+  ask=[]),
 ]
 
 # Tap lines after the tutorial: one picked at random each time you tap them. NEW = new tonight; the rest are in the game today.
 TAPS = {
- W: [("Mind the stone. It bites.", 'changed'), ("Horses? Yes, I sell them. Don't ask why.", ''),
-     ("Seen an eye floating about? No? Good. Tell me if you do.", 'new'),
+ W: [("Mind the stone. It bites.", 'changed'), ("Fine steeds, those horses. Not cheap. Worth every coin.", 'changed'),
      ("Another one fell out of the sky this morning. You lot are multiplying.", 'new'),
      ("Don't stand in the fire. People always stand in the fire.", 'new')],
  G: [("An orb, a steady hand and a good eye. That's all enchanting is.", ''),
@@ -112,19 +112,19 @@ TAPS = {
      ("Mind the sparks.", ''), ("The dog's not for sale. I've been asked.", 'new')],
  B: [("Your things are safe with me. Safer than with you, out there.", ''),
      ("Deposits, withdrawals. No questions asked. Well, a few.", ''),
-     ("Every coin counted. Twice, on a slow day.", 'new'),
-     ("Still here. So is your gold. Funny how that works.", 'new')],
+     ("Heads I keep it, tails you lose.", ''),
+     ("Every coin counted. Twice, on a slow day.", 'new')],
+ F: [("Shh. You'll scare the fish.", ''),
+     ("Folk keep on about some floating eye. Never seen it. Seen plenty of fish, though.", 'new'),
+     ("Twenty years on this creek. Caught a boot once. Good boot.", '')],
  M: [("Rat whiskers, beetle shells, old bones... bring them to me, I buy it all.", ''),
      ("They say Old Gnawbone ate a whole cart once. Wheels and all.", ''),
      ("Orbs? I've a few. Not cheap, mind.", ''),
      ("One person's junk is another person's... also junk. But I'll buy it.", 'new')],
 }
-TAP_ASK = ["Banker: the coin-flip line (\"Heads I keep it, tails you lose\") is cut with the rude ones. OK?",
-           "The wizard's line \"Mind the orb. It bites.\" becomes \"Mind the stone\" (orb now only means enchanting). OK?",
-           "The eye line teases Malrec's eye before you've seen it. Keep it, or save it for after the crypt?"]
+TAP_ASK = []
 
-GENERAL_ASK = ["Is the wit about right? Dry and a bit cheeky, never winking at the camera. More, less, or just right?",
-               "Keep calling him \"the wizard\" for now, or does he get a name?"]
+GENERAL_ASK = []
 
 # ---------- markdown for Code ----------
 def md():
@@ -148,7 +148,7 @@ def md():
 def page():
     src = (ROOT / 'js/data/townsfolk.js').read_text()
     tf = json.loads(re.search(r'const TOWNSFOLK=(\{.*\});', src, re.S).group(1))
-    folk = {k: {'pal': tf[k]['pal'], 'f': tf[k]['frames'][0]} for k in (W, G, S, B, M)}
+    folk = {k: {'pal': tf[k]['pal'], 'f': tf[k]['frames'][0]} for k in (W, G, S, B, M, F)}
     data = dict(names=NAMES, scenes=SCENES, taps=TAPS, tapAsk=TAP_ASK, ask=GENERAL_ASK, folk=folk)
     return TEMPLATE.replace('__DATA__', json.dumps(data))
 

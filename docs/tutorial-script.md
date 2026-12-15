@@ -53,7 +53,8 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 *When:* Next stop.
 
 - **The wizard:** The banker. Keeps your things safe.
-- **Banker:** Safe as the grave. Safer, around here.  _(Dry, not rude (owner).)_
+- **Banker:** Most folk who die out there never come back for their gold. Lucky me.  _(A little dark on purpose (owner).)_
+- **Banker:** You lot always do, though. Shame.  _(A nod to souls coming back.)_
 
 ## 7. Marrow and your bags
 *When:* Next stop.
@@ -79,12 +80,14 @@ Desk draft, Dec 14 (owner: witty, doesn't take itself too seriously, never break
 
 ## Tap lines after the tutorial (one at random per tap)
 
-**The wizard:** "Mind the stone. It bites." (changed) / "Horses? Yes, I sell them. Don't ask why." / "Seen an eye floating about? No? Good. Tell me if you do." (new) / "Another one fell out of the sky this morning. You lot are multiplying." (new) / "Don't stand in the fire. People always stand in the fire." (new)
+**The wizard:** "Mind the stone. It bites." (changed) / "Fine steeds, those horses. Not cheap. Worth every coin." (changed) / "Another one fell out of the sky this morning. You lot are multiplying." (new) / "Don't stand in the fire. People always stand in the fire." (new)
 
 **Gem cutter:** "An orb, a steady hand and a good eye. That's all enchanting is." / "Plus five is as far as any steel will take it. I've tried." / "Hold still, the light's just right." / "Found a gem? Let me see. Don't breathe on it." (new)
 
 **Smith:** "Iron, fire and patience. That's the whole trade." / "Lost a fight? Go find your soul before it gets cold out there." / "Mind the sparks." / "The dog's not for sale. I've been asked." (new)
 
-**Banker:** "Your things are safe with me. Safer than with you, out there." / "Deposits, withdrawals. No questions asked. Well, a few." / "Every coin counted. Twice, on a slow day." (new) / "Still here. So is your gold. Funny how that works." (new)
+**Banker:** "Your things are safe with me. Safer than with you, out there." / "Deposits, withdrawals. No questions asked. Well, a few." / "Heads I keep it, tails you lose." / "Every coin counted. Twice, on a slow day." (new)
+
+**Old Wick:** "Shh. You'll scare the fish." / "Folk keep on about some floating eye. Never seen it. Seen plenty of fish, though." (new) / "Twenty years on this creek. Caught a boot once. Good boot."
 
 **Marrow the Peddler:** "Rat whiskers, beetle shells, old bones... bring them to me, I buy it all." / "They say Old Gnawbone ate a whole cart once. Wheels and all." / "Orbs? I've a few. Not cheap, mind." / "One person's junk is another person's... also junk. But I'll buy it." (new)
