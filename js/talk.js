@@ -55,7 +55,7 @@ function talkPlace(){let dy=0;
       return r.width?{l:(r.left-v.left)/UIZ,r:(r.right-v.left)/UIZ,t:(r.top-v.top)/UIZ,b:(r.bottom-v.top)/UIZ}:null}, // /UIZ: from screen size to the size before the desktop zoom
       hud=R('hud'),mm=R('mm'),mb=R('mountbtn'),fr=R('pframe'),k=(fr.b-fr.t)/44,px=(n,v)=>{v=Math.round(v*10)/10+'px';if(talkEl.style.getPropertyValue(n)!==v)talkEl.style.setProperty(n,v)};
     const l=hud.l,r=LAND?hud.r:Math.min(mm?mm.l-6:hud.r,talk.narrow&&mb?mb.l-6:1e9);
-    const top=Math.max(...['pcol','tcol','toggles','topbtns'].map(R).filter(q=>q&&q.l<r&&q.r>l).map(q=>q.b))+6;
+    const top=Math.max(...['pcol','tcol','topbtns'].map(R).filter(q=>q&&q.l<r&&q.r>l).map(q=>q.b))+6;
     px('left',l);px('top',top);px('width',r-l);
     px('--por',15*Math.max(2,Math.round(44*k/15)));   // whole-number zoom: 3x beside today's 44 px frames
     px('--txt',(parseFloat(getComputedStyle(logEl).fontSize)+2.5)*(1+k)/2); // a size up from the chat log

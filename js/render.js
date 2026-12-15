@@ -672,7 +672,7 @@ let S=3,VW=160,VH=200,camX=0,camY=0,dpr=1;
 // Screen space the top and bottom UI leave free over the player, in CSS pixels from the top of the view (ui() measures it,
 // render() eases toward it). SAFE_HEAD / SAFE_FEET: game pixels from your feet to just above your head / just below your feet.
 const camSafe={top:0,bot:0,wantTop:0,wantBot:0,t:0},SAFE_HEAD=30,SAFE_FEET=3;
-const SAFE_TOP_IDS=['pcol','tcol','toggles','topbtns','mm','devbtn','talk'];
+const SAFE_TOP_IDS=['pcol','tcol','topbtns','mm','devbtn','talk']; // not the sword's panel: opening it shouldn't move the camera
 function measureSafe(){
   const vr=$('view').getBoundingClientRect(),g=S/dpr,px=vr.left+(player.x-camX)*g,half=12*g; // your sprite's left and right, with a little room
   const over=r=>r.width>0&&r.height>0&&r.right>px-half&&r.left<px+half;
@@ -714,7 +714,7 @@ function resize(){
   cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
   const land=r.width>r.height;
   if(land!==LAND){LAND=land;document.body.classList.toggle('land',land);
-    ['toggles','topbtns','mm','logpanel','devbtn'].forEach(id=>{const el=$(id);if(el){el.style.top='';delete el.dataset.dy;delete el.dataset.top}});
+    ['toggles','topbtns','mm','logpanel','devbtn'].forEach(id=>{const el=$(id);if(el){el.style.top='';delete el.dataset.dy}});
     if(typeof ctrl!=='undefined'&&ctrl.children.length)buildControls();}
   else if(zc&&typeof ctrl!=='undefined'&&ctrl.children.length)buildControls(); // icons are re-cut for the new UI scale
   applyZoom();
@@ -1514,11 +1514,18 @@ function ui(){
   else tf.style.visibility='hidden';
   {const p=$('pickUI'),c=run.chest,on=c&&c.offer&&!c.taken&&c.open&&!player.dead&&dist(player,c)<40?'block':'none';if(p.style.display!==on)p.style.display=on}
   {const d=$('deathUI'),on=player.dead>0&&!simState.busy?'block':'none';if(d.style.display!==on)d.style.display=on} // the sim's arena deaths never show it
-  // Log, Menu, the minimap and DEV sit under the target's frame, with room for one row of debuffs; a second row moves them
-  // down. The Log window spans the screen, so it starts below both columns and the toggles.
+  // The minimap sits under the target's frame, with room for one row of debuffs (a second row moves it all down), then the
+  // sword and Menu, then whatever the sword opens. The Log window spans the screen, so it also clears your own column.
   {const vt=$('view').getBoundingClientRect().top,bot=id=>($(id).getBoundingClientRect().bottom-vt)/UIZ,base=$('hud').offsetTop+72, // /UIZ: the rect is on-screen size, offsetTop is before the desktop UI zoom
-      dy=Math.max(0,Math.round(bot('tcol')-base)),ly=Math.max(dy,Math.round(bot('pcol')-base-(LAND?0:2)));
-    (LAND?[['logpanel',76,ly]]:[['topbtns',82,dy],['mm',120,dy],['logpanel',120,ly],['devbtn',214,dy]]).forEach(([id,top,d])=>{const el=$(id);if(el&&el.dataset.dy!==String(d)){el.dataset.dy=d;el.style.top='calc('+(top+d)+'px + env(safe-area-inset-top))'}})}
+      dy=Math.max(0,Math.round(bot('tcol')-base)),ly=Math.max(dy,Math.round(bot('pcol')-base-(LAND?0:2))),
+      bt=settings.minimap&&MM_ZONES[zoneId]?204:82,pt=bt+50; // the buttons' top and the panels' top: higher when there's no minimap
+    (LAND?[['logpanel',76,ly]]:[['mm',82,dy],['topbtns',bt,dy],['toggles',pt,dy],['logpanel',0,Math.max(pt+dy,120+ly)],['devbtn',pt,dy]]).forEach(([id,top,d])=>{const el=$(id);if(el&&el.dataset.dy!==String(top+d)){el.dataset.dy=top+d;el.style.top='calc('+(top+d)+'px + env(safe-area-inset-top))'}})}
+
+  // The open Log stops just above Back / Next, so you can still fight while you read. On a short phone that leaves too little
+  // room under the buttons, so there it starts higher and covers the minimap instead of your spells.
+  if(logPanelOpen&&!LAND){const v=$('view').getBoundingClientRect().top,nt=$('nexttgt')||$('tgtback'),p=$('logpanel'),floor=((nt?nt.getBoundingClientRect().top:innerHeight*0.6)-v)/UIZ-8;
+    let top=(p.getBoundingClientRect().top-v)/UIZ;if(floor-top<180||p._up){top=($('hud').getBoundingClientRect().bottom-v)/UIZ+4;p._up=true;p.style.top=top+'px'}
+    p.style.height=Math.max(150,Math.min(300,floor-top))+'px'}else{const p=$('logpanel');if(p._up){p._up=false;delete p.dataset.dy}if(p.style.height)p.style.height=''}
 
   const cb=$('castbar');
   if(player.cast){cb.style.display='block';$('castname').textContent=player.cast.a.name;$('castfill').style.width=(100*player.cast.time/player.cast.a.cast)+'%'}else cb.style.display='none';
@@ -1539,9 +1546,7 @@ function ui(){
     for(const k in player.buffs){const v=player.buffs[k];if(!(v>0)||k==='hide')continue;const d=BUFFS[k]||{name:k,col:'#cfc8b2'};fx.push({k,icon:d.icon||'aura',col:d.col,name:d.name||d.short,t:v<3600?v:0})}
     if(C.holdLine){const n=Math.min(C.holdMax||4,fightingMe().length);if(n)fx.push({k:'hold',icon:'shield',col:'#8a9bb5',name:'Hold the Line -'+Math.round(C.holdLine*n*100)+'%',stack:'-'+Math.round(C.holdLine*n*100)+'%'})} // Warrior: how much Hold the Line is saving you
     (player.songs||[]).forEach(id=>{const a=ABI[id];if(a)fx.push({k:'song'+id,icon:a.icon||'note',col:a.col,name:a.name})});
-    fxRow(bb,fx);
-    // Keep the Pick next / Auto toggles just under your column, which grows when buffs wrap to a new line.
-    const tg=$('toggles');if(tg&&!LAND){const top=Math.round(($('pcol').getBoundingClientRect().bottom-tg.parentNode.getBoundingClientRect().top)/UIZ+4);if(tg.dataset.top!==String(top)){tg.dataset.top=top;tg.style.top=top+'px'}}}
+    fxRow(bb,fx);}
   // Songs that are playing light up their buttons.
   ctrlEls.forEach(el=>{const s=el.dataset.slot==='c'?0:+el.dataset.slot,a=ABI[loadout[s]];el.classList.toggle('playing',!!(a&&a.kind==='song'&&songOn(a.id)))});
   const sb=$('bsit');if(sb){sb.classList.toggle('sitting',player.sit);sb.textContent=player.sit?'Stand':'Sit'}

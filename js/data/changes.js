@@ -4,6 +4,9 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'The minimap is bigger. Under it are two buttons: a sword and the Menu (three lines). Tap the sword for Pick next, Auto and the chat log; a small gold light on it means one of them is on.',
+    'Chat log: it holds still while you scroll up to read, with a button that jumps back down to new messages. It no longer covers your spells.',
+    'The chat in the corner is plainer and easier to read, and shows up to five lines.',
     'Rogue, Monk, Ranger and Bard now face all 8 directions when they walk, stand and do their main attack. The Ranger\'s arrows leave his bow toward the enemy, and the Bard puts his rapier away to play his lute when nothing is fighting him.',
     'Brother Malrec: his candle wisps work again. They drift to him and heal him, so kill them before they reach him.',
     'Dungeon 1 and the chapel: the Prior\'s hands, Malrec\'s candle and the cult\'s bolts all have their own sounds.',

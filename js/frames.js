@@ -52,11 +52,11 @@ function myDebuffs(){const fx=[],add=(k,icon,col,name,v)=>{if(v>0)fx.push({k:'d'
   add('stun','star','#ffe08a','Stunned',player.stunT);if(typeof player.held==='number')add('held','hand','#8fb0a8','Held',player.held);
   add('mire','drip','#7fa8b8','Slowed by the water',player.mireT);add('toll','hourglass','#c8b8a0','Slowed by the toll',player.tollT);return fx}
 // Effect icons: debuffs first, 18 px, one row, so the quest line never moves; past that a "+N" you tap to see them all (tap again to fold).
-const FX_ROWS=1; // rows of icons before the "+N"
+// Settings can show two rows before the "+N" (owner, Dec 14: one row for everyone, two "for the sweats").
 const fxTime=s=>s>=60?Math.ceil(s/60)+'m':Math.ceil(s)+'s';
 function fxRow(el,items){
   items.sort((a,b)=>(a.deb?a.oth?1:0:2)-(b.deb?b.oth?1:0:2)); // yours, then other players', then buffs
-  const per=Math.max(1,Math.floor((el.clientWidth+4)/22)),max=per*FX_ROWS;let more=0;
+  const per=Math.max(1,Math.floor((el.clientWidth+4)/22)),max=per*(+settings.fxRows===2?2:1);let more=0;
   if(items.length>max&&!el._all){more=items.length-max+1;items=items.slice(0,max-1)}
   const key=items.map(i=>[i.k,i.icon,i.col,i.stack||'',i.deb?1:0,i.oth?1:0].join('/')).join('|')+'+'+more;
   if(el.dataset.k!==key){el.dataset.k=key;

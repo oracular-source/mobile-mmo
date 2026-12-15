@@ -141,42 +141,46 @@ function sideBar(side,sitOnly){
     ctrl.appendChild(b);
   });
 }
-// Two quick toggles, top left under your portrait: "Pick next" = when your target dies, what happens next (taps cycle the same
-// three choices as Settings → Combat "When my target dies"; replaced "1st hit", Dec 6); "Auto" = your main attack keeps casting. They're set between fights, so they live out of the thumb's way.
-// Their old spot above the abilities now holds a Next target button, which IS needed mid-fight.
+// The sword button (UI1, owner Dec 13-14): "Pick next" = when your target dies, what happens next (taps cycle the same three
+// choices as Settings), "Auto" = your main attack keeps casting, and the chat log. They're set between fights and most players
+// rarely touch them, so they sit in a small panel behind the sword instead of on the screen.
 const NEXT_TGT_ORDER=['off','pick','hit'];
 const NEXT_TGT_SAY={off:'do nothing',pick:'select the next monster fighting you (no attack)',hit:'select and attack the next monster fighting you'};
 const NEXT_TGT_HINT={off:'Nothing is selected for you.',pick:'Selects the nearest monster already fighting you or your group, but doesn\'t attack it (Auto waits until you tap it or cast). Good for group dungeons.',
   hit:'Selects the nearest monster already fighting you or your group and attacks it.'};
+// Small pixel pictures for the buttons under the minimap, drawn from text like the game's other pictures.
+const HUD_ICONS={sword:['........ww','.......www','......www.','.....www..','.g..www...','.ggwww....','..ggw.....','.b.gg.....','b.........'],
+  menu:['wwwwwwwww','.........','.........','wwwwwwwww','.........','.........','wwwwwwwww'],
+  chat:['.wwwwwwwww.','w.........w','w.wwwwwww.w','w.........w','w.wwwww...w','w.........w','.wwwwwwwww.','..ww.......','..w........']},HUD_COL={w:'#e2dccb',g:'#8d8d96',b:'#9a6a3a'};
+const hudIcon=n=>{const g=HUD_ICONS[n],w=g[0].length;return '<svg class="hi" width="'+w*2+'" height="'+g.length*2+'" viewBox="0 0 '+w+' '+g.length+'" shape-rendering="crispEdges" aria-hidden="true">'+
+  g.map((r,y)=>[...r].map((c,x)=>HUD_COL[c]?'<path fill="'+HUD_COL[c]+'" d="M'+x+' '+y+'h1v1h-1z"/>':'').join('')).join('')+'</svg>'};
+let swordOpen=false;
+function toggleSword(open){swordOpen=open===undefined?!swordOpen:open;if(swordOpen&&logPanelOpen)toggleLogPanel(false);
+  const t=$('toggles'),b=$('bsword');if(t)t.style.display=swordOpen?'block':'none';if(b){b.classList.toggle('open',swordOpen);b.setAttribute('aria-expanded',swordOpen?'true':'false')}}
+// The sword has a small gold light while Pick next or Auto is on, so you can tell without opening it.
+function swordLit(){const b=$('bsword');if(b)b.classList.toggle('lit',!!settings.autoCast||settings.nextTgt!=='off')}
+// A tap anywhere else folds the panel away; the tap still does its own job (walk, target, cast).
+document.addEventListener('pointerdown',e=>{if(swordOpen&&!e.target.closest('#toggles,#bsword'))toggleSword(false)},true);
 function autoPill(side,bottom,noNext){
-  // Top left, under your portrait: the two toggles. Top right, under the target: Menu.
-  const pills=document.createElement('div');pills.id='toggles';ctrl.appendChild(pills);
-  // v0.45: square grey buttons like the spell grid, with a small light that's lit gold when the toggle is on
-  // (easier to read at a glance than "on/off" text), and taller so they're easier to hit.
-  const mk=(key,label,msg,id)=>{const b=document.createElement('button');b.id=id;b.className='hudb tog'+(settings[key]?' on':'');
-    b.innerHTML='<i></i>'+label;b.setAttribute('aria-pressed',settings[key]?'true':'false');
-    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();settings[key]=!settings[key];saveSettings();
-      // Flip this button in place (v0.45): rebuilding every control made the row pop back to its default spot for a frame (shaky).
-      b.classList.toggle('on',settings[key]);b.setAttribute('aria-pressed',settings[key]?'true':'false');log(msg+' '+(settings[key]?'on':'off')+'.','#9aa')});
-    pills.appendChild(b);};
-  { // "When my target dies": one button cycling Do nothing → Select the next one → Select and attack it
-    const b=document.createElement('button');b.id='nextpill';
-    const show=()=>{const v=settings.nextTgt;b.className='hudb tog'+(v!=='off'?' on':'');b.innerHTML='<i></i>'+(v==='hit'?'Pick + hit':'Pick next');b.setAttribute('aria-pressed',v!=='off'?'true':'false')};
-    show();
-    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();settings.nextTgt=NEXT_TGT_ORDER[(NEXT_TGT_ORDER.indexOf(settings.nextTgt)+1)%3];saveSettings();show();
-      log('When your target dies: '+NEXT_TGT_SAY[settings.nextTgt]+'.','#9aa')});
-    pills.appendChild(b);}
-  mk('autoCast','Auto','Auto attack','autopill');
-  // While arranging, Menu reads Done so there's always a way out.
-  // Top right: Log, then Menu (v0.30.1). Log sits up here, away from both thumbs, because the chat box is joystick space.
+  // Under the minimap, together as wide as it: the sword (opens its panel) and Menu.
   const tr=document.createElement('div');tr.id='topbtns';ctrl.appendChild(tr);
-  const lg=document.createElement('button');lg.id='blog';lg.textContent='Log';lg.className='hudb'+(logPanelOpen?' on':'');
-  lg.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();toggleLogPanel()});
-  // (The Wizard's Orb sits at the start of the quest line now, js/frames.js, Dec 14: no button of its own up here.)
-  tr.appendChild(lg);
-  const m=document.createElement('button');m.id='bmenu';m.textContent=arranging?'Done':'Menu';m.className='hudb'+(arranging?' on':'');
-  m.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(arranging)setArranging(false);else openModal('menuUI')});
+  const sw=document.createElement('button');sw.id='bsword';sw.className='hudb';sw.setAttribute('aria-label','Combat and chat log');sw.innerHTML=hudIcon('sword');
+  sw.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!arranging)toggleSword()});
+  tr.appendChild(sw);
+  // While arranging, Menu reads Done so there's always a way out.
+  const m=document.createElement('button');m.id='bmenu';m.setAttribute('aria-label',arranging?'Done':'Menu');m.innerHTML=arranging?'Done':hudIcon('menu');m.className='hudb'+(arranging?' on':'');
+  m.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();toggleSword(false);if(arranging)setArranging(false);else openModal('menuUI')});
   tr.appendChild(m);
+  const pills=document.createElement('div');pills.id='toggles';ctrl.appendChild(pills);
+  const row=(id,label,val,fn)=>{const b=document.createElement('button');b.id=id;pills.appendChild(b);
+    const show=()=>{const v=val?val():null;b.className='swrow'+(v&&v!=='Off'?' on':'');b.innerHTML=label+(v?'<b>'+v+'</b>':'');if(v)b.setAttribute('aria-pressed',v!=='Off'?'true':'false')};show();
+    // On release, not on press: the panel opens under the thumb that tapped the sword, so a press could fall through to a row.
+    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation()});b.addEventListener('click',e=>{e.stopPropagation();fn();show();swordLit()})};
+  row('nextpill','Pick next',()=>({off:'Off',pick:'On',hit:'On, and attack'})[settings.nextTgt]||'Off',()=>{
+    settings.nextTgt=NEXT_TGT_ORDER[(NEXT_TGT_ORDER.indexOf(settings.nextTgt)+1)%3];saveSettings();log('When your target dies: '+NEXT_TGT_SAY[settings.nextTgt]+'.','#9aa')});
+  row('autopill','Auto',()=>settings.autoCast?'On':'Off',()=>{settings.autoCast=!settings.autoCast;saveSettings();log('Auto attack '+(settings.autoCast?'on':'off')+'.','#9aa')});
+  row('blog',hudIcon('chat')+'Chat log',null,()=>{toggleSword(false);toggleLogPanel(true)});
+  toggleSword(swordOpen);swordLit();
   if(noNext)return;
   // Next target: thumb-reachable, just above the spells. (Tab on a keyboard does the same.)
   const t=document.createElement('button');t.id='nexttgt';t.textContent='Next ⟳';
@@ -752,8 +756,8 @@ player.target=m}
 function toggleSit(){if(player.dead)return;player.sit=!player.sit;if(player.sit){player.tx=null;player.cast=null;log('You sit down.','#9aa')}else log('You stand up.','#9aa')}
 
 /* ---------- Log panel (v0.30.1) ----------
-   The full chat history (last 150 lines) with All / Fight / Loot filters. It does NOT pause the game: you can keep
-   moving with the joystick while you read. Opened and closed with the Log button (top right) or its X. */
+   The full chat history (last 150 lines) with All / Fight / Loot filters. It does NOT pause the game: you can keep moving
+   while you read. Opened from the sword's panel, closed with its X. Scrolled up, it holds still and counts what's new. */
 let logFilter='all';
 const logOk=l=>logFilter==='all'||l.kind===logFilter;
 const logLine=l=>'<div style="color:'+l.col+'">'+l.msg+'</div>';
@@ -762,24 +766,28 @@ function renderLogPanel(){
   const box=$('loglist'),shown=logHist.filter(logOk);
   box.innerHTML=shown.length?shown.map(logLine).join(''):'<div style="color:#9aa">Nothing here yet.</div>';
   box.dataset.empty=shown.length?'0':'1';
-  box.scrollTop=box.scrollHeight;
+  box.scrollTop=box.scrollHeight;logNew=0;logJump();
 }
+let logNew=0;
+function logJump(){const b=$('logjump');b.style.display=logNew?'block':'none';b.textContent=logNew+' new message'+(logNew>1?'s':'')+' ▼'}
 function logPanelAdd(l){
   if(!logOk(l))return;const box=$('loglist');
   const atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<24; // only follow new lines if you haven't scrolled up to read
   if(box.dataset.empty!=='0'){box.innerHTML='';box.dataset.empty='0'}
   box.insertAdjacentHTML('beforeend',logLine(l));
-  while(box.childElementCount>150)box.firstChild.remove();
-  if(atEnd)box.scrollTop=box.scrollHeight;
+  // Dropping the oldest line would slide everything up under your eyes, so move the scroll by the same amount.
+  while(box.childElementCount>150){const h=box.firstChild.offsetHeight,t=box.scrollTop;box.firstChild.remove();if(!atEnd)box.scrollTop=t-h}
+  if(atEnd)box.scrollTop=box.scrollHeight;else{logNew++;logJump()}
 }
 function toggleLogPanel(open){
   logPanelOpen=open===undefined?!logPanelOpen:open;
   $('logpanel').style.display=logPanelOpen?'flex':'none';
-  const b=$('blog');if(b)b.classList.toggle('on',logPanelOpen);
   if(logPanelOpen)renderLogPanel();
 }
 $('logtabs').addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-f]');if(!b)return;e.preventDefault();logFilter=b.dataset.f;renderLogPanel()});
-$('logclose').addEventListener('pointerdown',e=>{e.preventDefault();toggleLogPanel(false)});
+$('logclose').addEventListener('click',()=>toggleLogPanel(false));
+$('logjump').addEventListener('click',()=>{const b=$('loglist');b.scrollTop=b.scrollHeight;logNew=0;logJump()});
+$('loglist').addEventListener('scroll',()=>{const b=$('loglist');if(logNew&&b.scrollHeight-b.scrollTop-b.clientHeight<24){logNew=0;logJump()}});
 
 // Death panel (v0.37): Respawn gets you up at the area's start (half health and mana, as before).
 // Malrec's chest (v0.97): three items, take one. Each shows its slot, stats and how it compares to what you wear.

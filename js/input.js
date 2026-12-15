@@ -104,6 +104,7 @@ const typing=e=>{const t=e.target;return t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagN
 function escKey(){
   const open=[...document.querySelectorAll('.modal.show')].filter(m=>m.id!=='intro'||$('introx').style.display!=='none');
   if(open.length){const m=open[open.length-1],x=m.querySelector('[data-close],.mx');if(x)x.click();else{m.classList.remove('show');running=!pausing()}return}
+  if(swordOpen){toggleSword(false);return}
   if($('logpanel').style.display==='flex'){$('logclose').click();return}
   if(arranging){setArranging(false);return}
   if(player.target)player.target=null;

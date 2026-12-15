@@ -186,9 +186,9 @@ function drawMinimap(){
   mapLive();
   const show=settings.minimap&&MM_ZONES[zoneId];
   mmEl.style.display=show?'block':'none';if(!show)return;
-  const Z=mmZone(zoneId),dpr=Math.min(2,window.devicePixelRatio||1)*UIZ,W=mmEl.clientWidth||86,H=mmEl.clientHeight||86;
+  const Z=mmZone(zoneId),dpr=Math.min(2,window.devicePixelRatio||1)*UIZ,W=mmEl.clientWidth||112,H=mmEl.clientHeight||112;
   if(mmEl.width!==Math.round(W*dpr)){mmEl.width=Math.round(W*dpr);mmEl.height=Math.round(H*dpr)}
-  const strip=Math.round(13*dpr);                       // the area's name sits in a grey strip along the bottom
+  const strip=Math.round(16*dpr);                       // the area's name sits in a dark strip along the bottom
   const s=Math.round(MM_TILE*dpr),cxp=mmEl.width/2,cyp=(mmEl.height-strip)/2,ptx=player.x/T,pty=player.y/T,u=Math.max(1,Math.round(dpr));
   // Rebuild the picture only when something new was revealed (a few times a second while exploring, never when not).
   if(Z.compDirty||!Z.comp||Z.comp.width!==Z.w*s){Z.comp=mmPicture(Z,s,Z.comp);Z.compDirty=false}
@@ -205,8 +205,8 @@ function drawMinimap(){
   mmPeers(mmg,p=>[cxp+(p.x/T-ptx)*s,cyp+(p.y/T-pty)*s],pu,(x,y)=>x>pad&&y>pad&&x<mmEl.width-pad&&y<bot-pad);
   mmYou(mmg,cxp,cyp,pu);
   // Name strip.
-  mmg.fillStyle='rgba(43,43,43,.95)';mmg.fillRect(0,bot,mmEl.width,strip);mmg.fillStyle='#8a8a8a';mmg.fillRect(0,bot,mmEl.width,dpr);
-  mmg.fillStyle='#ddd';mmg.font=(9*dpr)+'px monospace';mmg.textAlign='center';mmg.textBaseline='middle';
+  mmg.fillStyle='rgba(17,17,21,.95)';mmg.fillRect(0,bot,mmEl.width,strip);mmg.fillStyle='#45454c';mmg.fillRect(0,bot,mmEl.width,dpr);
+  mmg.fillStyle='#cfcabd';mmg.font=(10.5*dpr)+'px system-ui,-apple-system,Roboto,sans-serif';mmg.textAlign='center';mmg.textBaseline='middle';
   mmg.fillText(Z.name.length>16?Z.name.slice(0,15)+'…':Z.name,mmEl.width/2,bot+strip/2+dpr*0.5);
 }
 // You (v0.61.3, owner: "smaller, like a mouse pointer, less chunky"): a slim white pointer with a thin black edge,
