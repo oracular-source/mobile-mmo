@@ -9,10 +9,11 @@
    "lane": "animation",
    "file": "v0.556-p8g2-rogue-walk.gif",
    "title": "Rogue: walking, 8 directions",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Not in the game yet. Main dagger in the right hand, second dagger in the left. Plain hood from behind, red mask from the front.",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. In the game since v0.562. Main dagger in the right hand, second dagger in the left. Plain hood from behind, red mask from the front.",
    "ask": [
     "He carries both daggers low with the tips down. Good, or should he hold them up, ready to strike?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.556",
@@ -24,7 +25,8 @@
    "note": "Right dagger straight in, then the left one. Both really hit, same as today.",
    "ask": [
     "Do you see two separate stabs in every direction?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.556",
@@ -42,10 +44,11 @@
    "lane": "animation",
    "file": "v0.556-p8g2-monk-walk.gif",
    "title": "Monk: walking, 8 directions",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Not in the game yet. From behind, his headband ends in a long piece of cloth down to his shoulders.",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. In the game since v0.562. From behind, his headband ends in a long piece of cloth down to his shoulders.",
    "ask": [
     "From behind, does the cloth read as a headband, not a face?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.556",
@@ -57,7 +60,8 @@
    "note": "Right straight, low body shot, then a left cross, one after the other.",
    "ask": [
     "Do the punches read when he faces straight up or straight down?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.556",
@@ -75,10 +79,11 @@
    "lane": "animation",
    "file": "v0.556-p8g2-ranger-walk.gif",
    "title": "Ranger: walking, 8 directions",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Not in the game yet. Archers hold the bow in the left hand and draw with the right, so his bow is the one exception to the right-hand rule. The quiver shows on his back.",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. In the game since v0.562. Archers hold the bow in the left hand and draw with the right, so his bow is the one exception to the right-hand rule. The quiver shows on his back.",
    "ask": [
     "Is the bow OK in his left hand, at a slant beside him?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.556",
@@ -90,7 +95,8 @@
    "note": "He draws, the arrow leaves from the bow toward the enemy, he lowers it. Filmed from further back so you can see the arrow.",
    "ask": [
     "Does the draw read in every direction?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.556",
@@ -108,7 +114,7 @@
    "lane": "animation",
    "file": "v0.556-p8g2-bard-walk.gif",
    "title": "Bard: ready to fight, 8 directions",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Not in the game yet. Rapier low in the right hand, lute slung on his back."
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. In the game since v0.562. Rapier low in the right hand, lute slung on his back."
   },
   {
    "version": "v0.556",
@@ -117,10 +123,11 @@
    "lane": "animation",
    "file": "v0.556-p8g2-bard-calm.gif",
    "title": "Bard: calm, playing his lute",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Not in the game yet. When nothing is fighting him he holds the lute in both hands and the rapier is put away. Today the rapier still shows at his hip.",
+   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. In the game since v0.562. When nothing is fighting him he holds the lute in both hands and the rapier is put away. Today the rapier still shows at his hip.",
    "ask": [
     "Rapier gone while he plays the lute: keep it like this, or leave it at his hip?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.556",
@@ -132,7 +139,8 @@
    "note": "A long thrust with a small flick at the end. Today's attack is a thrust too.",
    "ask": [
     "Does the lunge feel right for him?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.556",

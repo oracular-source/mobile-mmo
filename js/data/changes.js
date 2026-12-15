@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 14',items:[
+    'Rogue, Monk, Ranger and Bard now face all 8 directions when they walk, stand and do their main attack. The Ranger\'s arrows leave his bow toward the enemy, and the Bard puts his rapier away to play his lute when nothing is fighting him.',
     'Brother Malrec: his candle wisps work again. They drift to him and heal him, so kill them before they reach him.',
     'Dungeon 1 and the chapel: the Prior\'s hands, Malrec\'s candle and the cult\'s bolts all have their own sounds.',
     'Crypt: the Skeleton King growls and rattles up when he spots you, and his sword hits sound as heavy as they look.',
