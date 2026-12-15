@@ -75,7 +75,7 @@ function startGame(){$('intro').classList.remove('show');running=true;if(started
   renderPick();
   // What's new (owner, Dec 13): the newest 4 days of js/data/changes.js; the full list is changelog.html
   if(typeof CHANGES!=='undefined'){const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-    $('wnlist').innerHTML=CHANGES.slice(0,4).map(d=>'<h3>'+esc(d.date)+'</h3><ul>'+d.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>').join('')+'<p class="wnall"><a href="changelog.html" target="_blank" rel="noopener">All updates →</a></p>'}
+    $('wnlist').innerHTML='<p class="wnall wntop"><a href="changelog.html" target="_blank" rel="noopener">All updates →</a></p>'+CHANGES.slice(0,4).map(d=>'<h3>'+esc(d.date)+'</h3><ul>'+d.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>').join('')+'<p class="wnall"><a href="changelog.html" target="_blank" rel="noopener">All updates →</a></p>'}
   $('clspick').addEventListener('click',e=>{const b=e.target.closest('button[data-cls]');if(!b)return;pickCls=b.dataset.cls;renderPick()});
   $('introx').addEventListener('click',()=>{$('intro').classList.remove('show');running=true});
   if(!C.mana)document.querySelector('.bar.mp').style.display='none';
