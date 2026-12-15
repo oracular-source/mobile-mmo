@@ -9,9 +9,9 @@
    "lane": "animation",
    "file": "v0.517-p8a7-warrior-both-walk8.gif",
    "title": "Armed Warrior round 7: east sword held up",
-   "note": "Facing east the sword is in his near hand and held straight up like every other view (round 6 had it lowered). The shield is just a 3-pixel edge peeking ahead of his chest, then it stops. Other views unchanged.",
+   "note": "Facing east the sword is in his near hand and held straight up like every other view (round 6 had it lowered). The shield is just a 4-pixel edge peeking ahead of his chest, then it stops. Other views unchanged.",
    "ask": [
-    "Does east read right now, sword up in front and the 3-pixel shield edge?"
+    "Does east read right now, sword up in front and the 4-pixel shield edge?"
    ]
   },
   {

@@ -79,7 +79,7 @@ BACK_SMALL = [".qq.", "qqqq", "qbbq", "qqHq", ".qq."]
 SLIVER_R = ["p.", "qp", "qp", "pq", "qH", "p."]    # lit face sliver, on the viewer's right of his arm (ne)
 SLIVER_L = [".p", "pq", "pq", "qp", "Hq", ".p"]    # on the viewer's left (sw)
 RIM = ["q", "p", "p", "p", "H", "q"]
-EDGE3 = ["p", "p", "H"]                           # round 7 east: the shield edge, 3 pixels and it stops          # round 4: one even line (it read as dotted/slanted)
+EDGE3 = ["p", "p", "p", "H"]                      # round 7 east: the shield edge, 4 pixels and it stops (owner 19:39)
 SH_PAL = dict(SH['p'], b='#3a3236')
 
 
