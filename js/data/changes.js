@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 15',items:[
+    'The Weeping Bride now turns, glides and attacks in every direction, with longer claws when she strikes.',
     'Tap to walk finds its way round small things: you no longer stop at gaps you do not fit through, like the one between the forge and the dog in Town 1.',
     'If your browser is not using your graphics card, the start screen now says so and how to turn it on, since that makes the game slow.',
     'The Skeleton King and the shambling corpses now turn, walk and attack in every direction. Headless, the King\'s held-up head looks where he walks and stares at you when he attacks.',

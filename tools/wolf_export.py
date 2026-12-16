@@ -4,7 +4,7 @@ Old Scar 'oldscar', plus his rend in 4 directions from tools/dir_rend.py) and to
 W5 (owner approved Dec 13, round 8): tools/dir_boar.py ('boar'), tools/dir_smallrats.py ('rat', 'trat', 'crat'),
 tools/dir_bigrats.py ('brat', 'palerat', 'gnaw'; Gnawbone has his own left views AND left side bites 'w'),
 tools/dir_beetles.py ('beetle', 'ironshell'); M8: tools/dir_skel.py ('skel', the crypt skeleton),
-tools/dir_corpse.py ('dead', the shambling corpse), tools/dir_king.py ('boss1' head on, 'boss1h' headless). Each tool's own preview anchoring is turned into the game's ox / by.
+tools/dir_corpse.py ('dead', the shambling corpse), tools/dir_king.py ('boss1' head on, 'boss1h' headless), tools/dir_bride.py ('bride'). Each tool's own preview anchoring is turned into the game's ox / by.
 Re-run after changing any of those tools: python3 tools/wolf_export.py
 
 Output per game image key (the mob's def.img):
@@ -30,7 +30,7 @@ sys.path.insert(0, HERE)
 import ns_wolves as W  # noqa: E402
 import dir_wolf3 as DW  # noqa: E402
 import dir_greyfang3 as DG  # noqa: E402
-import dir_skel as DSk, dir_corpse as DCo, dir_king as DKi  # noqa: E402
+import dir_skel as DSk, dir_corpse as DCo, dir_king as DKi, dir_bride as DBd  # noqa: E402
 import dir_boar as DBo, dir_smallrats as DSr, dir_bigrats as DBr, dir_beetles as DBe, dir_rend as DR  # noqa: E402
 
 OUT = os.path.join(HERE, '..', 'js', 'data', 'mob_dirs.js')
@@ -99,6 +99,11 @@ def undead(M):
         v['pop'] = [[patch(v['walk'][i], cut(DKi.hold(DKi.body(d, False, i, dy, pop=l), d, dy, DKi.CARRY))) for i, dy in enumerate((1, 0, 1, 0))] for l in lifts]
     D.update(ims=DKi.POP_MS, lifts=[-1] + [lifts.index(max(0.5, l)) for l in DKi.LIFT[1:]], sh=10, keep=1); two_legged(M, 'boss1', D, 'king ')
     D = DKi.export(True); D.update(sh=10, keep=1); two_legged(M, 'boss1h', D, 'headless king ')
+
+    # the Weeping Bride (owner OK'd Dec 15): her sway in every direction; her wail has no view of its own, so it stays front on
+    D = DBd.export(); L, R, g = DBd.OX, DBd.OX + DBd.BW, DBd.OY + DBd.GROUND
+    for d, v in D['v'].items(): v['idle'] = [patch(v['stand'], DBd.crop(f, L, R, g)) for f in DBd.VIEWS[d]['idle']]
+    D['ims'] = D.pop('ms'); D.pop('idle'); D['sh'] = 8; two_legged(M, 'bride', D, 'bride ')
 
 
 def build():

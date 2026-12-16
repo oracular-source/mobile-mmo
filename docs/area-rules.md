@@ -844,7 +844,7 @@ Every live flame and glow (fires, candles, torches, braziers, censers, lamps, th
 - Attacks come in 4 ways (up, down, left, right), walks in 8; on a diagonal the nearest of the 4 plays.
 - Walk: 4 beats, one foot always planted on the ground row, the trunk drops 1 px as a foot lands. Swing: wind, smear, hit, recover toward the side, front or back, at the game's own timing (`EATK_T`); the sweep is a solid two-tone crescent that ends at the blade.
 - **The shambling corpse and the Skeleton King (live v0.620, owner OK'd Dec 15):** idles play in all 8 directions, saved as small patches over the stand or the walk. The King pops his head off while he strolls too. Headless, the skull is its own piece drawn last: it looks where he walks or stands, and at the player when he attacks. He turns to face you for the Bone Throw; the head rip and his death are always front on.
-- **Claws (the bride, round 3):** nails at least 3 px to read at game zoom, spread, colder and lighter than the hand, a black edge over her gown; out only while she attacks.
+- **Claws (the bride, round 3):** nails at least 3 px to read at game zoom, spread, colder and lighter than the hand, a black edge over her gown; out only while she attacks. Live v0.626, owner: "fantastic". Her wail is drawn facing you only.
 
 ## Joined borders: 1 for 1 (ED1, owner Dec 14 23:23; first one crossroads and Wolfwood, v0.570)
 - **Rule (owner): when you walk into the next area, the picture round you doesn't change.** The same trees, road, ground and light in the same places, before and after; "you meet them in the middle". Every outdoor crossing gets this, **the town gate included (owner, Dec 15): you step out onto the very same tile.** Only doors into dungeons, caves and crypts are exempt.

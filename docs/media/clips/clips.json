@@ -1,5 +1,23 @@
 [
  {
+  "version": "v0.626",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.626-bride-ingame.mp4",
+  "title": "LIVE: the Weeping Bride",
+  "note": "In the game. She turns to you and glides in all 8 directions, and the long claws come out when she attacks."
+ },
+ {
+  "version": "v0.626",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.626-bride-wail.mp4",
+  "title": "LIVE: the Bride's wail",
+  "note": "In the game. At half health she wails and two of her dead climb out of the ground, now with their own 8 directions too."
+ },
+ {
   "version": "v0.624",
   "date": "2026-12-15",
   "tag": "Character: 8 directions, skills",
@@ -493,7 +511,8 @@
   "note": "Draft, not in the game. Same thin hands, but the nails are three pixels long now (they were one) and spread out. They only come out when she attacks; the rest of the time her hands stay under the veil. Her movement and timing haven't changed.",
   "ask": [
    "Are these the middle ground you wanted? I'd ship them as they are. Answer \"ship\", \"longer\" or \"shorter\"."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.620",
@@ -541,7 +560,8 @@
   "note": "In the game, beside his tower. This clip is timed to show one look. In the game it glances every 5 to 14 seconds, never on a steady beat.",
   "ask": [
    "Is that often enough to notice, or should it look around more? I'd leave it."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.620",
