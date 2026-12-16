@@ -15,7 +15,7 @@ for f in sorted(glob.glob(os.path.join(HERE, 'items_*.py'))):
         p = {c: pal[c] for c in sorted(used) if c in pal and pal[c] != PAL.get(c)}
         out[k] = ['|'.join(rows), p]
 live = [k for k, v in G['ITEMS'].items() if not v.get('retired')]
-miss = [k for k in live if k not in out]
+miss = [k for k, v in G['ITEMS'].items() if k not in out and v.get('pic') not in out]   # `pic` = borrows another item's picture; retired pieces count too (UI2)
 if miss: raise SystemExit('no picture for: ' + ', '.join(miss))
 js = ("// DATA ONLY (written by tools/item_icons/export.py, do not edit by hand). Item pictures for the bag and gear squares\n"
       "// (IC1, owner approved Dec 13): one 16x16 picture per item, drawn from how it looks on the character. ITEM_ICONS[item] =\n"

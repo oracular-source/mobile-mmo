@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 15',items:[
+    'The Skeleton King\'s older armour and off-hand pieces and Greyfang\'s Ruff now have pictures in your bags instead of just a name.',
     'Fires, torches, braziers and candles no longer burn through you when you stand in front of them, everywhere in Zone 1. The town gate, stables and chapel shrine have their lantern light back.',
     'In a group, Bard songs now help everyone near the Bard: half the healing of Song of Mending, half the speed of Song of Travel and half the faster swings of Chant of Blades.',
     'In a group, standing in a Paladin\'s Consecrate heals you too, half as much as it heals the Paladin.',
