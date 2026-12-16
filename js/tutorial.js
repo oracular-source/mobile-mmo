@@ -4,17 +4,17 @@
 //
 // tut.s is the step: '' (not in it), 'hi' (first lines), 'ask' (I know / Show me, second character on), 'skip', 'stone',
 // 'walk' (he leads the way to stop tut.n), 'stop' (everyone talks there), 'done'. Saved per character (ashfen-tut...), so
-// closing the game picks up at the same step. A talk that gets cut off (you walk away, or die) starts again at the line you
-// were on when you come back to him.
+// closing the game picks up at the same step. A talk that gets cut off (you walk away, or die) starts again from its first
+// line when you come back (owner, Dec 15: like a normal MMO); what you've already done in a lesson skips itself.
 // Looks only and yours alone: nothing is sent to other players, and no dice are rolled.
 //
 // Live for every new character since Dec 15 (owner: "good to ship"); characters from before carry on where they were. Never on
 // the headless tools' pages (?debug). Test links: ?tut plays it as a first character, ?tut=2 as a second one (the skip question). They start a fresh character that is never saved (TUT_TEST in js/save.js).
 'use strict';
 const TUT_LIVE=true;
-const tut={s:'',n:0,i:0,t:0,line:0,farT:0,nagT:0,held:false,led:'',glow:null};
+const tut={s:'',n:0,i:0,t:0,line:0,farT:0,called:{},held:false,led:'',glow:null};
 const tutOn=()=>tut.s!==''&&tut.s!=='done';
-const tutSave=()=>store.set(KEY('tut'),{s:tut.s,n:tut.n,i:tut.i});
+const tutSave=()=>store.set(KEY('tut'),{s:tut.s,n:tut.n,i:tut.i,c:tut.called});
 function tutGo(s,n){tut.s=s;if(n!==undefined)tut.n=n;tut.i=0;tut.farT=0;tut.led='';tutSave()}
 const tutStop=()=>TUT.tour[tut.n];
 // A second character: someone else on this phone has been through it (or is from before there was a tutorial).
@@ -22,7 +22,7 @@ const tutSkippable=()=>TUT_TEST?TUT_TEST[1]==='2':Object.keys(CLASSES).some(k=>{
 // Called as the game starts, before you're placed. True = the tutorial places you itself.
 function tutStart(){if(simState.busy)return false;
   const v=store.get(KEY('tut'),null);
-  if(v){tut.s=v.s;tut.n=Math.max(0,Math.min(TUT.tour.length-1,v.n|0));tut.i=v.s==='stop'?v.i|0:0;return ['hi','ask','skip','stone'].includes(v.s)&&(tutArrive(),true)} // past that: carry on from where you are
+  if(v){tut.s=v.s;tut.called=v.c||{};tut.n=Math.max(0,Math.min(TUT.tour.length-1,v.n|0));tut.i=0;return ['hi','ask','skip','stone'].includes(v.s)&&(tutArrive(),true)} // past that: carry on from where you are
   if(!TUT_TEST&&(!TUT_LIVE||/[?&]debug\b/.test(location.search))||progOf(CLS)||store.get(SPOTKEY,null))return false;
   if(TUT_TEST)log('Test run: a fresh character. Nothing you do here is saved.','#ffd27a','main');
   tutGo('hi',0);tutArrive();return true}
@@ -38,9 +38,9 @@ function tutLeave(A){if(A&&A.folk)A.folk=A.folk.filter(n=>n.folk!=='wizard')}
 const tutEndOf=n=>{const w=TUT.tour[n].way;return w[w.length-1]}; // where he stands at stop n
 
 /* ---------- Talking ---------- */
-function tutTalk(n,lines,then,opts){const from=Math.min(tut.i,lines.length-1),s=tut.s;
-  talkOpen(n,lines.slice(from),Object.assign({onDone:(ok,b)=>{if(tut.s!==s)return;if(ok){tut.i=0;then(b)}}},opts));
-  if(talk)talk.tut=from} // ours: which of the step's lines it started at
+function tutTalk(n,lines,then,opts){const s=tut.s;tut.i=0;
+  talkOpen(n,lines,Object.assign({onDone:(ok,b)=>{if(tut.s!==s)return;if(ok){tut.i=0;then(b)}}},opts));
+  if(talk)talk.tut=0} // ours: which of the step's lines it started at
 const tutLine=()=>tut.s==='stop'&&talk&&talk.tut!==undefined?tutStop().lines[talk.tut+talk.i]||null:null; // the tour line on screen
 function tutSay(n){ // open (or pick up again) the talk this step is on
   if(tut.s==='hi')tutTalk(n,TUT.hi,()=>{tutGo(tutSkippable()?'ask':'stone');tutSay(n)});
@@ -80,7 +80,7 @@ const tutFree=()=>tut.s==='stop'&&!!tutStop().teach; // those two enchants cost 
 /* ---------- Teach by doing (owner, Dec 15) ---------- */
 // Has the line on screen been done?
 const tutBank=()=>tutOn()&&tut.s==='stop'&&!!tutStop().bank; // the bank opens wherever you stand by them
-const tutDone=d=>d==='shut'?!$('charUI').classList.contains('show'):d==='bags'?$('charUI').classList.contains('show'):d==='equip'?tutWorn():tutWorn()&&(inv.ench.ring||0)>=(d==='ench1'?1:2);
+const tutDone=d=>d==='shut'?!$('charUI').classList.contains('show'):d==='bags'?tutWorn()||$('charUI').classList.contains('show'):d==='equip'?tutWorn():tutWorn()&&(inv.ench.ring||0)>=(d==='ench1'?1:2);
 // What to tap next: it pulses until you do. Works out the way from wherever you are, so a wrong tap or a closed window only moves the glow.
 function tutTarget(d){const ui=$('charUI'),q=s=>ui.querySelector(s);
   if(d==='shut')return q('.chead [data-close]');
@@ -94,7 +94,7 @@ function tutGlow(e){if(tut.glow===e)return;if(tut.glow)tut.glow.classList.remove
 /* ---------- Every tick (js/update.js) ---------- */
 function tutTick(dt){if(!tutOn())return;if(player.dead>0){tutGlow(null);return}
   const n=tutFind();
-  if(talk&&talk.tut!==undefined&&talk.tut+talk.i>tut.i){tut.i=talk.tut+talk.i;tutSave()} // where to pick up if it's cut off
+  if(talk&&talk.tut!==undefined&&talk.tut+talk.i>tut.i)tut.i=talk.tut+talk.i; // how far he's got
   if(tut.s==='skip'&&tut.i>=1)tutGifts();
   if(['hi','ask','skip','stone'].includes(tut.s)){ // the crossroads scene
     if(zoneId==='cross'){const w=n||tutWiz(TUT.him);tutMark(w);if(!talk&&dist(player,w)<60)tutSay(w)}else tutMark(null);
@@ -130,11 +130,12 @@ function tutHost(w){if(!w)return null;
   tutGlow(l&&l.do?tutTarget(l.do):l&&l.bag?$('pframe'):null);
   return w}
 const tutNearI=(R,p)=>{let b=0,bd=1e9;R.forEach((q,i)=>{const d=Math.hypot(q[0]*T-p.x,q[1]*T-p.y);if(d<bd){bd=d;b=i}});return Math.min(b,R.length-2)};
-// Wandered off: he calls you back through the stone, now and then.
+// Wandered off: he calls you back through the stone, once at the crossroads and once in town (owner, Dec 15: never repeat
+// himself; the line is still in the chat, and the quest line says what to do). Tapping the stone asks him again.
 function tutLost(dt,w){if(net.state==='on'&&net.role==='guest')return; // playing with a friend: he doesn't nag
   const off=w?dist(player,w)>TUT.far:!(tut.through&&zoneId==='cross'&&player.y>30*T);
-  tut.farT=off?tut.farT+dt:0;tut.nagT-=dt;
-  if(tut.farT>TUT.farT&&tut.nagT<=0&&!talk&&!inCombat()){tut.nagT=25;tutCall()}}
+  tut.farT=off?tut.farT+dt:0;const at=zoneId==='town'?'town':'out';
+  if(tut.farT>TUT.farT&&!tut.called[at]&&!talk&&!inCombat()){tut.called[at]=1;tutSave();tutCall()}}
 function tutCall(){talkOpen(wizWho0(),zoneId==='town'?TUT.lostTown:TUT.lost,{auto:TUT.walkRead+1})}
 const wizWho0=()=>({folk:'wizard',name:TOWNSFOLK.wizard.name}); // a voice from afar
 // Tapping him, the stone, or the one he's introducing, while he's showing you round. True = handled here.

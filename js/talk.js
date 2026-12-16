@@ -3,7 +3,7 @@
 // see only their own.
 //
 // talkOpen(speaker, lines, opts)   opens it (a panel already open closes first)
-//   speaker  a townsperson from curArea().folk (folk, name, x, y): closes when you walk off or change area.
+//   speaker  a townsperson from curArea().folk (folk, name, x, y): closes when you walk off (TALK_FAR) or change area.
 //            Without x and y ({folk:'wizard',name:'The wizard'}) it's a voice from afar, like the Seeing Stone: it stays open
 //            wherever you go. Either way your death closes it.
 //   lines    a text, or a list of texts and/or {text, who, auto, wait}:
@@ -22,6 +22,7 @@
 // Example: talkOpen(wiz,['Are you familiar with how things work around here?'],{buttons:['I know','Show me'],onDone:(ok,b)=>{...}});
 'use strict';
 let talkCard=null; // the window card pushed down to make room for the panel (a full-height window on an upright phone)
+const TALK_FAR=80; // game pixels, 5 tiles: walk this far from everyone in the talk and it closes (owner, Dec 15: "like a normal MMO"; was 10 tiles)
 let talk=null; // {lines, i, opts, area, until, narrow}
 const talkEl=(()=>{const e=document.createElement('div');e.id='talk';
   e.innerHTML='<canvas width="15" height="15"></canvas><div class="tkbody"><b></b><p></p><div class="tkgo">Tap to go on</div><div class="tkbtns"></div></div>';
@@ -43,12 +44,13 @@ function talkShow(){const t=talk,l=t.lines[t.i],w=l.who,q=s=>talkEl.querySelecto
   q('.tkgo').style.display=auto||l.wait||btns.length||t.opts.win&&t.i===t.lines.length-1?'none':''; // a last line over its own window: the window is what's next
   q('.tkbtns').innerHTML='';btns.forEach(s=>{const b=document.createElement('button');b.textContent=s;q('.tkbtns').appendChild(b)});
   t.until=auto?time+auto:0;t.narrow=false;talkEl.style.display='flex';talkPlace();
-  log(l.act?l.text:w.name+' says, "'+l.text+'"','#d8c8ff'); // the chat log keeps every line, as with bubbles
+  // The chat log keeps every line, once: opening a talk again doesn't post what's already in there (owner, Dec 15).
+  const said=l.act?l.text:w.name+' says, "'+l.text+'"';if(!logHist.some(h=>h.msg===said))log(said,'#d8c8ff');
   if(l.act)sfxTalkStop();else sfxTalk(w,l.text); // sound: a short mumble in their own voice (TALK_VOICE in js/data/sounds.js)
 }
 // Runs with the HUD, 10 times a second: closes the panel when it should go, moves a timed line on, keeps it in place.
 function talkWatch(){if(!talk)return;const w=talk.lines[talk.i].who,win=talk.opts.win;
-  if(player.dead>0||win&&!$(win).classList.contains('show')||w.x!==undefined&&(curArea()!==talk.area||Math.hypot(w.x-player.x,w.y-player.y)>BUBBLE_NEAR*1.4)){talkClose();return}
+  if(player.dead>0||win&&!$(win).classList.contains('show')||w.x!==undefined&&(curArea()!==talk.area||!talk.lines.some(l=>l.who.x!==undefined&&Math.hypot(l.who.x-player.x,l.who.y-player.y)<=TALK_FAR))){talkClose();return} // anyone in the talk counts: the wizard brings you to someone, and either may be a step further off
   if(talk.until&&time>=talk.until){talkNext();return}
   talkPlace()}
 // Where it goes, measured every time, so it follows the top frames whatever size they are. Upright: from the left edge to the

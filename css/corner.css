@@ -25,6 +25,9 @@ body.land #topbtns{flex-wrap:nowrap}body.land #topbtns #mountbtn span{display:no
 #logjump{display:none;position:absolute;left:50%;bottom:8px;transform:translateX(-50%);height:36px;padding:0 14px;background:#1b1b20;border:1px solid #c9a227;border-radius:2px;color:#ffd27a;font:13px system-ui,-apple-system,Roboto,'Segoe UI',sans-serif;white-space:nowrap}
 /* Sideways: the buttons stack beside the minimap, so the middle stays clear. */
 body.land #mm{width:96px;height:96px}
+/* The FPS counter (FPS1), in the minimap's corner: plain while it's smooth, amber under 45, red under 30. Never takes a tap. */
+#fps{display:none;position:absolute;z-index:4;pointer-events:none;min-width:17px;padding:0 3px;background:rgba(11,11,14,.8);border-radius:2px;color:#d8d4ca;font:11px/14px system-ui,-apple-system,Roboto,'Segoe UI',sans-serif;text-align:center}
+#fps.low{color:#ffb347}#fps.bad{color:#ff6b5e}
 body.land #topbtns{width:42px;right:108px;flex-direction:column}body.land #topbtns .hudb{flex:none}
 body.land #toggles{right:108px;top:calc(16px + 2*var(--btn,36px) + env(safe-area-inset-top))}
 body.land #devbtn{top:calc(110px + env(safe-area-inset-top))!important}

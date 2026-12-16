@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 15',items:[
+    'A small frames-per-second number sits in the corner of the minimap while we test: plain when the game runs smoothly, amber under 45, red under 30. Turn it off under Menu, Settings, More settings.',
+    'Walk about 5 steps away from someone who is talking and the talk closes; come back and they start from the top. Nothing they say is posted in the chat twice, and the wizard only calls you back once.',
     'Playing in a group: when you are not the host, your stuns, roots, slows and sleeps no longer fail to stick now and then.',
     'Lay on Hands shows a whole number instead of something like +16.5.',
     'New characters start with the wizard: he meets you at the crossroads, walks you into town, introduces everyone, and gives you your first ring to wear and enchant. On your second character you can skip it. Characters you already have carry on as before.',

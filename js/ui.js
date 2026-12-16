@@ -434,6 +434,7 @@ function renderSettings(){
     vol('Your sounds (hits, spells, loot)','sfxVol')+vol('Monster sounds','mobVol')+vol('Other players','othVol')+vol('Ambience (water, fire, critters)','ambVol')+vol('Town voices','talkVol')+
     grp('Display')+
     seg('Minimap','minimap',[['true','On'],['false','Off']])+
+    seg('FPS counter','fps',[['true','On'],['false','Off']])+ // frames a second, in the minimap's corner (js/main.js fpsTick; owner, Dec 15)
     seg('Map pins','pins',[['S','Small'],['M','Medium'],['L','Large']])+
     seg('Buffs and debuffs','fxRows',[[1,'One row'],[2,'Two rows']])+ // rows of icons under the top frames (js/frames.js)
     // PC check (Nov 29): the controls for a computer, only shown when there's a mouse (body.mouse, js/render.js).

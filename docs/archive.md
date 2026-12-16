@@ -1791,3 +1791,8 @@ Status lines:
 ## Moved Dec 15 (Code, v0.605)
 - **v0.578** **Softer drops** (Sound chat, owner): blue, pink, orb, key and dust sounds turned down to sit level with a sword hit.
 - v0.578 Sound: loot sounds turned down to a sword hit's level (owner)
+
+## Moved Dec 15 (Code, v0.606)
+- **v0.583** **Shorter bare-handed arms; five robes drafted** (Art 1, P8, owner's note; 5 helpers): the Wizard's open hand reaches less south-east and south-west; Necromancer, Enchanter, Magician, Druid and Shaman on the Art showcase.
+- **v0.579** **Monsters seen past the border, Wolfwood ↔ chapel 1 for 1, one voice for the stable master and the wizard, his old walk** (Art 2, ED1, TU1a; 2 helpers): see the cards.
+- v0.583 Art 1: the Wizard's bare-handed arms are shorter south-east and south-west (owner); the other five robes drafted (showcase only; P8); 5 helpers

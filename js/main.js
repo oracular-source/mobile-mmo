@@ -2,8 +2,18 @@
 'use strict';
 /* ---------- Loop ---------- */
 let last=0,uiT=0;
+// FPS counter (FPS1, owner Dec 15): frames drawn a second, in the minimap's top-left corner (the area's name runs along the bottom). Counted from the real frame clock
+// and written only twice a second, and only when the number changes, so it costs nothing itself. Settings → More settings → Display.
+const fpsEl=$('fps');let fpsN=0,fpsT=0,fpsTxt='';
+function fpsTick(ts){const on=settings.fps&&!FILMING;
+  if(!on||document.hidden||ts-last>1000){fpsN=0;fpsT=ts;if(!on&&fpsTxt){fpsTxt='';fpsEl.style.display='none'}return} // off, or back from a locked screen: start counting afresh
+  fpsN++;const w=ts-fpsT;if(w<500)return;const f=Math.round(fpsN*1000/w);fpsN=0;fpsT=ts;
+  // Beside the buttons when there's no minimap. Its place is read here, since the minimap moves with the frames above it.
+  const m=$('mm'),b=$('topbtns'),mm=m.offsetParent!==null,t=f+(mm?'':'!')+'|'+(mm?m.offsetLeft+m.offsetTop:b.offsetLeft+b.offsetTop);if(t===fpsTxt)return;fpsTxt=t;
+  fpsEl.textContent=f;fpsEl.className=f<30?'bad':f<45?'low':'';fpsEl.style.display='block';
+  fpsEl.style.left=(mm?m.offsetLeft+4:b.offsetLeft-30)+'px';fpsEl.style.top=(mm?m.offsetTop+4:b.offsetTop)+'px'}
 function loop(ts){
-  const dt=Math.min(0.05,(ts-last)/1000||0);last=ts;
+  fpsTick(ts);const dt=Math.min(0.05,(ts-last)/1000||0);last=ts;
   // Each part runs inside crashGuard (js/crash.js): an error is reported and the next frame still comes (it used to freeze the game).
   requestAnimationFrame(loop);
   if(running&&!document.hidden&&!simState.busy){time+=dt;crashGuard(()=>{botTick();update(dt)},'update')} // the sim runs its own fixed steps

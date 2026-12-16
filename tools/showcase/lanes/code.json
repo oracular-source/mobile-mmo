@@ -3,6 +3,85 @@
  "title": "Code lane",
  "clips": [
   {
+   "version": "v0.605",
+   "date": "2026-12-15",
+   "lane": "code",
+   "answered": null,
+   "tag": "Teammates",
+   "ask": [
+    "Make a hidden teammate see-through for you too? (I'd say yes)"
+   ],
+   "file": "v0.605-mp1-hide.mp4",
+   "title": "Rogue hides: teammates can't tell",
+   "note": "Left, the Rogue's own phone: see-through. Right, a teammate's: he looks completely normal."
+  },
+  {
+   "version": "v0.605",
+   "date": "2026-12-15",
+   "lane": "code",
+   "answered": null,
+   "tag": "Teammates",
+   "ask": [
+    "Show these four on teammates, the same look the caster sees? (I'd say yes)"
+   ],
+   "file": "v0.605-mp1-shield.mp4",
+   "title": "Divine Aura: no sign of it on a teammate",
+   "note": "The Cleric can't be hurt here and has a faint gold ring. A teammate only gets the name. Same for Mana Shield, Barkskin and Defensive Stance."
+  },
+  {
+   "version": "v0.605",
+   "date": "2026-12-15",
+   "lane": "code",
+   "answered": null,
+   "tag": "Teammates",
+   "ask": [
+    "Show the specks, plus a dimmed icon on your target frame, for teammates' poisons? (I'd say yes)"
+   ],
+   "file": "v0.605-mp1-dot.mp4",
+   "title": "Plagues and poisons: nothing shows on the monster",
+   "note": "The caster sees green specks rise off it and an icon on the target frame. A teammate sees neither, only the damage numbers. Same for every class's damage over time."
+  },
+  {
+   "version": "v0.605",
+   "date": "2026-12-15",
+   "lane": "code",
+   "answered": null,
+   "tag": "Teammates",
+   "ask": [
+    "Show the arrow and the rock to teammates? (I'd say yes)"
+   ],
+   "file": "v0.605-mp1-shoot.mp4",
+   "title": "Ranger shoots: no arrow for teammates",
+   "note": "The bow comes up and the number lands, but nothing flies between. A bare-handed Ranger's rock is missing too."
+  },
+  {
+   "version": "v0.605",
+   "date": "2026-12-15",
+   "lane": "code",
+   "answered": null,
+   "tag": "Teammates",
+   "ask": [
+    "Should songs help teammates near the Bard? The design says he's the group buff class, so I'd say yes, at half strength to start.",
+    "Should Consecrate heal teammates standing in it? (I'd say yes, at half strength to start)"
+   ],
+   "file": "v0.605-mp1-song.mp4",
+   "title": "Bard songs: no notes, and no help for the group",
+   "note": "A teammate doesn't see the notes. Bigger: only the Bard gets the song. Mending heals him, Travel speeds him up, and you get nothing. The Paladin's Consecrate works the same way: standing in his circle doesn't heal you."
+  },
+  {
+   "version": "v0.605",
+   "date": "2026-12-15",
+   "lane": "code",
+   "answered": null,
+   "tag": "Teammates",
+   "ask": [
+    "Hide the name for a caster's main attack, and keep it for everything else? (I'd say yes)"
+   ],
+   "file": "v0.605-mp1-names.mp4",
+   "title": "Spell names pile up over casters",
+   "note": "Sword and bow classes don't show a name for their main attack. Casters show it every single shot."
+  },
+  {
    "file": "v0.534-ui1-fight.mp4",
    "title": "Top frames in a fight",
    "tag": "UI",
@@ -253,129 +332,6 @@
     "Anything still blocking where nothing is drawn, or letting you walk over something? Mark it on Code pixel notes."
    ],
    "answered": true
-  },
-  {
-   "version": "v0.470",
-   "date": "2026-12-14",
-   "lane": "code",
-   "tag": "hitbox",
-   "file": "v0.470-hitbox-crossroads-trees.gif",
-   "title": "Hitboxes: Trees: just the trunk",
-   "note": "Top: before. Bottom: now. Red = what stops you. You can walk up behind a tree's crown now; only the trunk stops you. Inside a thick wood it's still a solid wall one trunk deep, so you can't wander into a stand.",
-   "answered": null,
-   "ask": null
-  },
-  {
-   "version": "v0.470",
-   "date": "2026-12-14",
-   "lane": "code",
-   "tag": "hitbox",
-   "file": "v0.470-hitbox-sinkhole.gif",
-   "title": "Hitboxes: Gnawbone's sinkhole: round",
-   "note": "Top: before. Bottom: now. Red = what stops you. Follows the drawn oval, so you can walk round its corners.",
-   "answered": null,
-   "ask": null
-  },
-  {
-   "version": "v0.470",
-   "date": "2026-12-14",
-   "lane": "code",
-   "tag": "hitbox",
-   "file": "v0.470-hitbox-town1.gif",
-   "title": "Hitboxes: Town 1",
-   "note": "Top: before. Bottom: now. Red = what stops you. The wizard tower and orb now block where they are drawn (they were half a tile off); lanterns, posts and the hearth only at their base; the wagon only its box; the well only its ring (walk behind the roof).",
-   "answered": null,
-   "ask": null
-  },
-  {
-   "version": "v0.470",
-   "date": "2026-12-14",
-   "lane": "code",
-   "tag": "hitbox",
-   "file": "v0.470-hitbox-paddock.gif",
-   "title": "Hitboxes: Paddock fence: the rails",
-   "note": "Top: before. Bottom: now. Red = what stops you. Only the drawn rails block, not a tile-and-a-half strip.",
-   "answered": null,
-   "ask": null
-  },
-  {
-   "version": "v0.470",
-   "date": "2026-12-14",
-   "lane": "code",
-   "tag": "hitbox",
-   "file": "v0.470-hitbox-graveyard.gif",
-   "title": "Hitboxes: Graveyard",
-   "note": "Top: before. Bottom: now. Red = what stops you. Gravestones block a small spot at their foot, so you can walk between rows; the dead oak only its trunk; dead bushes are walk-over.",
-   "answered": null,
-   "ask": null
-  },
-  {
-   "version": "v0.470",
-   "date": "2026-12-14",
-   "lane": "code",
-   "tag": "hitbox",
-   "file": "v0.470-hitbox-colonnade.gif",
-   "title": "Hitboxes: Chapel colonnade: solid",
-   "note": "Top: before. Bottom: now. Red = what stops you. The cloister's column rows are one solid stone line now; you can't walk through the gaps.",
-   "answered": null,
-   "ask": null
-  },
-  {
-   "version": "v0.470",
-   "date": "2026-12-14",
-   "lane": "code",
-   "tag": "hitbox",
-   "file": "v0.470-hitbox-wolfwood-camp.gif",
-   "title": "Hitboxes: Hunter's camp",
-   "note": "Top: before. Bottom: now. Red = what stops you. The cot blocks the whole bed; small bone piles are walk-over.",
-   "answered": null,
-   "ask": null
-  },
-  {
-   "version": "v0.470",
-   "date": "2026-12-14",
-   "lane": "code",
-   "tag": "hitbox",
-   "file": "v0.470-hitbox-rat-tunnel.gif",
-   "title": "Hitboxes: Rat tunnel walls and pool",
-   "note": "Top: before. Bottom: now. Red = what stops you. Walls and the pool block where they're drawn, not half a tile early.",
-   "answered": null,
-   "ask": null
-  },
-  {
-   "version": "v0.470",
-   "date": "2026-12-14",
-   "lane": "code",
-   "tag": "hitbox",
-   "file": "v0.470-hitbox-dungeon1.gif",
-   "title": "Hitboxes: Dungeon 1 props",
-   "note": "Top: before. Bottom: now. Red = what stops you. Braziers, tables, the cage and the bell mould block their base or legs; flat bone heaps are walk-over.",
-   "answered": null,
-   "ask": null
-  },
-  {
-   "version": "v0.470",
-   "date": "2026-12-14",
-   "lane": "code",
-   "tag": "hitbox",
-   "title": "Hitbox questions",
-   "note": "HB1 (owner, Dec 14).",
-   "for": [
-    "v0.470-hitbox-crossroads-trees.gif",
-    "v0.470-hitbox-sinkhole.gif",
-    "v0.470-hitbox-town1.gif",
-    "v0.470-hitbox-paddock.gif",
-    "v0.470-hitbox-graveyard.gif",
-    "v0.470-hitbox-colonnade.gif",
-    "v0.470-hitbox-wolfwood-camp.gif",
-    "v0.470-hitbox-rat-tunnel.gif",
-    "v0.470-hitbox-dungeon1.gif"
-   ],
-   "answered": null,
-   "ask": [
-    "Buildings block their whole ground footprint (the walls); only the roof drawn above is walk-behind. Right, or should the lower roof edge be walk-behind too?",
-    "Anything in the pictures that still blocks where it shouldn't (or lets you through where it shouldn't)?"
-   ]
   }
  ]
 }
