@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table (**keep it to Last / Next / Waiting on owner, one line each**) and adds its own lines under Last shipped (**keep 15; move older lines to `docs/archive.md`**); push.sh merges status.md clashes on its own.
 
-**Live version: v0.606** (Dec 15, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.607** (Dec 15, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Dec 13):** finish Zone 1 with everything in it, love pass included (`docs/zone1-finish.md`: fix and tune → tutorial and UI → love pass → final walk). It goes to more friends after the love pass (owner, Dec 14). Release roadmap on the board.
 
@@ -20,7 +20,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Last:** Dec 15 19:30 the world is painted small and enlarged once, about 4x the frames on a machine without a graphics card, no frame limit (OPT1 part 1, built in Desk because he asked); Dec 15 17:20 his notes from the live tutorial (FPS1, TLK1, OPT1, ORB1), moves for the plain monsters on the back burner (MOVE1); Dec 15 15:45 his tutorial test notes to Code (CAM1, TU1), script updated with his picks; target ring bug traced (RING1); every area crossing walked and measured, the last two to Art 2 (ED1); linked spells idea (LINK1); Dec 14 23:45 capes idea for Zone 2 or 3 on the backlog (CAPE1, not decided); Dec 14 23:25 put PF1 at the front of Code's Next (owner); Dec 14 22:45 traced the shields on the class-pick screen and portrait page to old base pictures (SH1 on Code's list, not urgent). **Next:** PLAY1 watch list when he plays. Work split (owner OK'd Dec 14 21:45): Art 2 takes the tutorial's talk panel (TU1a) and the undead, cult and bosses in 8 directions (M8); Art 1 only player classes. Love pass finish line agreed (`docs/zone1-finish.md`). **Waiting on owner:** Elijah's and coworker's notes. |
 
 ## Last shipped (newest first; last 15, older lines in `docs/archive.md`)
-- Desk Dec 15 19:30: the game runs about 4x faster where the browser draws without the graphics card, same picture, no frame limit (OPT1 part 1, owner)
+- v0.607 Desk: the game runs about 4x faster where the browser draws without the graphics card, same picture, no frame limit (OPT1 part 1, owner)
 - v0.606 Code: FPS counter in the minimap's corner; talks close 5 tiles off, start from the top, never repeat in the chat (FPS1, TLK1)
 - v0.605 Code: a guest's stuns, roots and sleeps always stick; all 112 moves checked on both phones, 7 questions on the Code lane showcase (MP1)
 - v0.603 Code: the wizard tutorial is live for every new character: Marrow first, banker last with a look inside the bank, nobody else talks during it (TU1, owner)
