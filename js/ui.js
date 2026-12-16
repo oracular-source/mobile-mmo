@@ -56,7 +56,7 @@ function buildControls(){
   ctrl.classList.toggle('arrange',arranging);
   const side=settings.left?'left':'right';
   logEl.style.left=settings.left?'auto':'6px';logEl.style.right=settings.left?'6px':'auto';
-  if(settings.scheme==='grid'){
+  if(settings.scheme==='grid'||pcui()){
     // EverQuest-style grid (v0.28): all 8 spells in one 2 x 4 block of square buttons, all the same size, in the thumb corner.
     // v0.29.1 (owner): read like a page, slot 1 (main, what Auto keeps casting) top left, then left to right, top to bottom.
     // The thumb rests a little high on the grid, so the first spells go on top. Arrange still moves anything anywhere.
@@ -82,6 +82,7 @@ function buildControls(){
     });
     autoPill(side,0,true);
     sideBar(settings.left?'right':'left',true); // only Sit on the far side: room for pet controls later
+    if(typeof pcLay==='function')pcLay(); // the PC layout moves them (js/pc.js, loads later)
     ctrlEls=Array.from(ctrl.querySelectorAll('[data-slot]'));markNewSpells();return;
   }else if(settings.scheme==='pad'){
     const P=PAD_PX[settings.padSize]||160,ic=Math.round(P*0.27),cc=Math.round(P*0.34),R=P/2-ic/2-3;
@@ -453,14 +454,18 @@ function renderSettings(){
   box.innerHTML=
     seg('Sound','sound',[['true','On'],['false','Mute']])+vol('Master volume','allVol')+seg('Music (being tested)','music',[['true','On'],['false','Off']])+ // owner, Dec 15: one slider for everything; each kind has its own under More settings
     zoomRowHTML()+
+    (pcui()?'<div class="srow stack"><div class="slbl">UI size <b id="uisv">'+(settings.uiSize||100)+'%</b></div><input type="range" class="vol" id="uisl" aria-label="UI size" min="70" max="140" step="5" value="'+(settings.uiSize||100)+'"></div>':
     seg('Hand','left',[['false','Right'],['true','Left']])+
-    seg('Button size','gridSize',[['S','Small'],['M','Medium'],['L','Large']])+
+    seg('Button size','gridSize',[['S','Small'],['M','Medium'],['L','Large']]))+
     seg('Auto (keep casting)','autoCast',[['true','On'],['false','Off']])+
     seg('Enemy names','mobNames',[['true','On'],['false','Off']])+
     grp('Game')+
     '<div class="two"><button class="go" id="sethelp">Help</button><button class="go" id="chgcls">Change class</button></div>'+
     '<button class="go" id="moreset" aria-expanded="'+moreSet+'"><i>'+(moreSet?'▾':'▸')+'</i>More settings</button>'+(moreSet?more():'');
 }
+// UI size (PC layout): the number follows the slider, the screen changes when you let go (it would slide away from under the mouse).
+$('setbox').addEventListener('input',e=>{if(e.target.id==='uisl')$('uisv').textContent=e.target.value+'%'});
+$('setbox').addEventListener('change',e=>{if(e.target.id!=='uisl')return;settings.uiSize=+e.target.value;saveSettings();resize()});
 $('setbox').addEventListener('click',e=>{
   if(e.target.id==='devon'||e.target.id==='devoff'){const on=e.target.id==='devon';if(on!==dev.on){store.set('ashfen-dev',on);location.reload()}return}
   {const z=e.target.closest('button[data-zoom]');if(z){zoomTo(+z.dataset.zoom);return}}

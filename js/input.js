@@ -127,7 +127,7 @@ window.addEventListener('keydown',e=>{if(typing(e)){if(e.key==='Escape')e.target
   {const pi=petForKey(e);if(pi>=0){e.preventDefault();petKey(pi);return}} // pet keys (pet bar): pick a pet, again to send it // a bound key only casts (no browser quick-find on ' or /)
   if(e.key==='Tab'){e.preventDefault();tabTarget(e.shiftKey)} // PC tab-targeting (owner, Dec 10): js/ui.js tabTarget
   const k=e.key.toLowerCase();
-  if(k==='c'){if($('charUI').classList.contains('show'))escKey();else{charTab='char';charSel=null;openModal('charUI')}}
+  if(k==='c'||(k==='b'&&pcui())){if($('charUI').classList.contains('show'))escKey();else{charTab='char';charSel=null;openModal('charUI')}}
   if(k==='z'&&!e.shiftKey)toggleSit(); // owner (Nov 29): Z sits and stands, like the Sit button
   if(k==='m'&&MM_ZONES[zoneId]){if($('mapUI').classList.contains('show'))escKey();else openMapScreen()}
 });

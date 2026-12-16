@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 15',items:[
+    'Tap to walk finds its way round small things: you no longer stop at gaps you do not fit through, like the one between the forge and the dog in Town 1.',
+    'If your browser is not using your graphics card, the start screen now says so and how to turn it on, since that makes the game slow.',
     'The Skeleton King and the shambling corpses now turn, walk and attack in every direction. Headless, the King\'s held-up head looks where he walks and stares at you when he attacks.',
     'The Seeing Stone beside your quest line is now a small blue stone with an eye in it. The wizard\'s big orb in town has one too, and every now and then it looks around.',
     'Music! Every area in Zone 1 has a piece now, with quiet stretches in between. It is still being tested, so the game asks if you want it on or off the first time you press Play. You can switch it any time in Settings.',

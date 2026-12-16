@@ -1,0 +1,50 @@
+/* The PC layout (UI3, test link ?pc for now; js/pc.js): frames and quest line top left, minimap top right, one bar of 8 bottom
+   centre, chat bottom left, bags as a panel on the right. Same iron look and the same pieces as the phone. Loads last. */
+body.pcui #hud{left:8px;right:auto;top:8px;transform:none;width:440px}
+body.pcui .hcol{max-width:214px}
+body.pcui .frame .bar.hp{height:9px}body.pcui .frame .bar.mp{height:6px}
+body.pcui #mm{width:132px;height:132px;top:8px;right:8px}
+body.pcui #topbtns{top:8px;right:146px;width:42px;flex-direction:column}
+body.pcui .hudb.pcsword{position:absolute;display:flex;align-items:center;justify-content:center;padding:0;box-sizing:border-box;background:rgba(17,17,21,.92);border:2px solid #45454c;border-radius:3px;box-shadow:inset 0 0 0 1px #24242a,0 2px 5px rgba(0,0,0,.6);z-index:3}
+body.pcui .hudb.pcsword.open{background:#26262b;border-color:#a8a296}
+body.pcui #toggles{left:calc(50% - 317px);right:auto;top:auto!important;bottom:72px}
+body.pcui #tgtback,body.pcui #nexttgt{display:none}
+body.pcui #petpick{flex-direction:row;flex-wrap:nowrap!important}
+body.pcui #log{left:10px!important;right:auto!important;bottom:10px;width:calc(50% - 334px);max-width:420px;max-height:132px;font-size:13px}
+body.pcui.pcslim #log{bottom:74px;width:44%}
+body.pcui #logpanel{left:8px;right:auto;bottom:8px;transform:none;width:min(420px,calc(50% - 326px));height:46%}
+body.pcui.pcslim #logpanel{bottom:74px;width:400px}
+body.pcui #castbar{top:auto;bottom:82px;width:230px;left:50%}
+body.pcui #qchip{top:auto;bottom:116px;left:50%}
+body.pcui #banner{top:108px;bottom:auto}
+/* Bags and gear: a panel under the minimap. The rest of the screen stays yours to click. */
+body.pcui #charUI{background:none;pointer-events:none}
+body.pcui #charUI .card,body.pcui #charUI #talk{pointer-events:auto}
+body.pcui #charUI .card{left:auto;right:8px;top:148px;bottom:auto;width:372px;max-width:none;max-height:calc(100% - 156px);margin:0}
+body.pcui #charUI{--slot:52px}
+body.pcui #charUI .card button{height:36px}body.pcui #charUI .chead .mx{width:36px}
+body.pcui #charUI[data-tab=char] #cbody{display:flex;position:static}
+body.pcui #charUI[data-tab] #cbox{display:block;flex:0 1 auto}
+body.pcui #charUI .bag8{grid-template-columns:repeat(6,1fr);gap:4px}
+body.pcui #charUI .bc8{height:50px}
+body.pcui #charUI .bagcol,body.pcui #charUI .gearcol{overflow:visible}
+body.pcui #charUI .bc8.full:hover,body.pcui #charUI .dslot.full:hover{background:#2a2a30}
+/* The card: beside the panel, never over your bags. */
+body.pcui #charUI #cdet{position:absolute;right:calc(100% + 8px);top:0;width:270px;max-height:none;margin:0!important;background:rgba(17,17,21,.97);border:2px solid #45454c;box-shadow:inset 0 0 0 1px #24242a,0 2px 8px rgba(0,0,0,.7)}
+#itip{display:none;position:absolute;z-index:40;width:270px;pointer-events:none;color:#e8e4da;font:12.5px/17px system-ui,-apple-system,Roboto,'Segoe UI',sans-serif}
+body.pcz #itip{zoom:var(--uiz)}
+#itip .tcard{padding:8px;background:rgba(17,17,21,.97);border:2px solid #45454c;border-radius:3px;box-shadow:inset 0 0 0 1px #24242a,0 2px 8px rgba(0,0,0,.7)}
+#itip .worn{margin-top:4px;border-color:#6a665c}
+#itip .iic{width:calc(16px * var(--pic,2));height:calc(16px * var(--pic,2));image-rendering:pixelated;flex:none}
+#itip .cmp{width:calc(7px * var(--pic,2));height:calc(5px * var(--pic,2));image-rendering:pixelated;flex:none}
+#itip .itop{display:flex;gap:8px;align-items:center}#itip .ihead{display:flex;flex-direction:column;min-width:0}#itip .ihead>span:first-child{font-size:14px;line-height:18px}
+#itip .ibody{margin-top:4px}#itip .ivs{display:flex;gap:6px;align-items:baseline}
+#itip .q,#itip .tkeys{color:#a19d93}#itip .up{color:#5fdf6f}#itip .down{color:#f0766a}
+#itip .tkeys{margin:6px 0 0;padding-top:5px;border-top:1px solid #34343b;font-size:11.5px}
+/* Someone is talking beside the bags: the clicked item's card goes under what they say. */
+body.pcui #charUI.talking #cdet{top:96px}
+/* The Menu and the quest and stable windows stop above the spell bar; in a narrower window the bags do too. */
+body.pcui #menuUI{padding-bottom:calc(74px * var(--uiz,1))}
+body.pcui #orbUI .card,body.pcui #stableUI .card{bottom:74px}
+body.pcui.pcmid #charUI{--slot:46px}body.pcui.pcmid #charUI .card{max-height:calc(100% - 222px)}body.pcui.pcmid #charUI .bc8{height:44px;min-height:40px}
+body.pcui.pcmid #charUI .dstats{margin:5px 2px 6px;line-height:16px}

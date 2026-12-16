@@ -86,6 +86,13 @@ function startGame(){$('intro').classList.remove('show');running=true;if(started
   // What's new (owner, Dec 13): the newest 4 days of js/data/changes.js; the full list is changelog.html
   if(typeof CHANGES!=='undefined'){const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
     $('wnlist').innerHTML='<p class="wnall wntop"><a href="changelog.html" target="_blank" rel="noopener">All updates →</a></p>'+CHANGES.slice(0,4).map(d=>'<h3>'+esc(d.date)+'</h3><ul>'+d.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>').join('')+'<p class="wnall"><a href="changelog.html" target="_blank" rel="noopener">All updates →</a></p>'}
+  // FFX1 (owner, Dec 15): his Firefox drew without the graphics card and the game lagged until he switched it on. Say so, once.
+  // "Type performance in the search box" instead of a menu path: Firefox has moved that setting between versions.
+  if((softCanvas||/[?&]gpunote/.test(location.search))&&!store.get('ashfen-gpunote')){
+    $('gpunote').firstElementChild.textContent=/Firefox/.test(navigator.userAgent)?
+      "The game may run slowly: Firefox isn't using your graphics card. Open Firefox Settings and type performance in the search box. Turn on hardware acceleration (untick the recommended settings first if you see that box), then restart Firefox. Or play in Chrome.":
+      "The game may run slowly: this browser isn't using your graphics card. Turn on hardware acceleration in its settings and restart it, or try another browser.";
+    $('gpunote').style.display='';$('gpux').addEventListener('click',()=>{store.set('ashfen-gpunote','1');$('gpunote').style.display='none'})}
   $('clspick').addEventListener('click',e=>{const b=e.target.closest('button[data-cls]');if(!b)return;pickCls=b.dataset.cls;renderPick()});
   $('introx').addEventListener('click',()=>{$('intro').classList.remove('show');running=true});
   if(!C.mana)document.querySelector('.bar.mp').style.display='none';

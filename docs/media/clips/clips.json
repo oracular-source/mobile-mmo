@@ -1,5 +1,39 @@
 [
  {
+  "version": "v0.623",
+  "date": "2026-12-15",
+  "lane": "code",
+  "tag": "PC layout",
+  "file": "v0.623-pc-fight.mp4",
+  "title": "PC layout: fighting on the bar",
+  "note": "Test link only for now. One bar in the middle with keys 1-8, frames top left, minimap top right, chat bottom left. Phones look the same as before.",
+  "ask": [
+   "1. Should this go live for everyone playing with a mouse? (I recommend yes: it is the picture you approved Dec 13, now working.)",
+   "2. Back and Next are gone on PC because Tab and Shift+Tab pick targets. OK, or keep the two buttons? (I recommend leaving them off.)"
+  ]
+ },
+ {
+  "version": "v0.623",
+  "date": "2026-12-15",
+  "lane": "code",
+  "tag": "PC layout",
+  "file": "v0.623-pc-bags.mp4",
+  "title": "PC layout: gear and bags",
+  "note": "Press B. Hover shows the item card, Shift adds what you wear, right-click puts it on, a click gives the other buttons.",
+  "ask": [
+   "3. Hovering a spell does nothing yet. Want a card there too, with damage, range and cooldown? (I recommend yes.)"
+  ]
+ },
+ {
+  "version": "v0.623",
+  "date": "2026-12-15",
+  "lane": "code",
+  "tag": "PC layout",
+  "file": "v0.623-pc-pets.png",
+  "title": "PC layout: with a pet out",
+  "note": "Magician, level 14. Attack and Back off appear to the right of Sit."
+ },
+ {
   "version": "v0.620",
   "date": "2026-12-15",
   "lane": "art2",

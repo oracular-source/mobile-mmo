@@ -3,10 +3,107 @@
  "title": "Code lane",
  "clips": [
   {
+   "version": "v0.623",
+   "date": "2026-12-15",
+   "lane": "code",
+   "tag": "PC layout",
+   "file": "v0.623-pc-fight.mp4",
+   "title": "PC layout: fighting on the bar",
+   "note": "Test link only for now. One bar in the middle with keys 1-8, frames top left, minimap top right, chat bottom left. Phones look the same as before.",
+   "ask": [
+    "1. Should this go live for everyone playing with a mouse? (I recommend yes: it is the picture you approved Dec 13, now working.)",
+    "2. Back and Next are gone on PC because Tab and Shift+Tab pick targets. OK, or keep the two buttons? (I recommend leaving them off.)"
+   ]
+  },
+  {
+   "version": "v0.623",
+   "date": "2026-12-15",
+   "lane": "code",
+   "tag": "PC layout",
+   "file": "v0.623-pc-bags.mp4",
+   "title": "PC layout: gear and bags",
+   "note": "Press B. Hover shows the item card, Shift adds what you wear, right-click puts it on, a click gives the other buttons.",
+   "ask": [
+    "3. Hovering a spell does nothing yet. Want a card there too, with damage, range and cooldown? (I recommend yes.)"
+   ]
+  },
+  {
+   "version": "v0.623",
+   "date": "2026-12-15",
+   "lane": "code",
+   "tag": "PC layout",
+   "file": "v0.623-pc-pets.png",
+   "title": "PC layout: with a pet out",
+   "note": "Magician, level 14. Attack and Back off appear to the right of Sit."
+  },
+  {
+   "version": "v0.609",
+   "date": "2026-12-15",
+   "lane": "code",
+   "tag": "Teammates",
+   "file": "v0.609-mp1-hide.mp4",
+   "title": "Hidden Rogue: see-through for teammates too",
+   "note": "Left, the Rogue's phone. Right, a teammate's: the same see-through look."
+  },
+  {
+   "version": "v0.609",
+   "date": "2026-12-15",
+   "lane": "code",
+   "tag": "Teammates",
+   "file": "v0.609-mp1-shield.mp4",
+   "title": "Divine Aura shows on a teammate",
+   "note": "The same gold ring on both phones. Mana Shield, Barkskin and Defensive Stance show their specks too."
+  },
+  {
+   "version": "v0.609",
+   "date": "2026-12-15",
+   "lane": "code",
+   "tag": "Teammates",
+   "file": "v0.609-mp1-dot.mp4",
+   "title": "Poisons show on the monster",
+   "note": "The green specks rise on both phones, and a teammate's target frame gets a dimmed icon with the time left."
+  },
+  {
+   "version": "v0.609",
+   "date": "2026-12-15",
+   "lane": "code",
+   "tag": "Teammates",
+   "file": "v0.609-mp1-shoot.mp4",
+   "title": "The arrow flies for teammates",
+   "note": "With a bow an arrow, without one the rock, the bola or the handful of rocks."
+  },
+  {
+   "version": "v0.609",
+   "date": "2026-12-15",
+   "lane": "code",
+   "tag": "Teammates",
+   "file": "v0.609-mp1-song.mp4",
+   "title": "Bard songs: notes, and half the help",
+   "note": "Teammates see the notes. Within about 7 tiles they get half of Mending, Travel and Chant of Blades."
+  },
+  {
+   "version": "v0.609",
+   "date": "2026-12-15",
+   "lane": "code",
+   "tag": "Teammates",
+   "file": "v0.609-mp1-consec.mp4",
+   "title": "Consecrate heals teammates in the circle",
+   "note": "Half of what the Paladin heals, each second you stand in it."
+  },
+  {
+   "version": "v0.609",
+   "date": "2026-12-15",
+   "lane": "code",
+   "tag": "Teammates",
+   "file": "v0.609-mp1-names.mp4",
+   "title": "No name on a caster's main attack",
+   "note": "Frost Bolt lands quietly now; every other spell still shows its name."
+  },
+  {
    "version": "v0.605",
    "date": "2026-12-15",
    "lane": "code",
-   "answered": null,
+   "answered": true,
    "tag": "Teammates",
    "ask": [
     "Make a hidden teammate see-through for you too? (I'd say yes)"
@@ -19,7 +116,7 @@
    "version": "v0.605",
    "date": "2026-12-15",
    "lane": "code",
-   "answered": null,
+   "answered": true,
    "tag": "Teammates",
    "ask": [
     "Show these four on teammates, the same look the caster sees? (I'd say yes)"
@@ -32,7 +129,7 @@
    "version": "v0.605",
    "date": "2026-12-15",
    "lane": "code",
-   "answered": null,
+   "answered": true,
    "tag": "Teammates",
    "ask": [
     "Show the specks, plus a dimmed icon on your target frame, for teammates' poisons? (I'd say yes)"
@@ -45,7 +142,7 @@
    "version": "v0.605",
    "date": "2026-12-15",
    "lane": "code",
-   "answered": null,
+   "answered": true,
    "tag": "Teammates",
    "ask": [
     "Show the arrow and the rock to teammates? (I'd say yes)"
@@ -58,7 +155,7 @@
    "version": "v0.605",
    "date": "2026-12-15",
    "lane": "code",
-   "answered": null,
+   "answered": true,
    "tag": "Teammates",
    "ask": [
     "Should songs help teammates near the Bard? The design says he's the group buff class, so I'd say yes, at half strength to start.",
@@ -72,7 +169,7 @@
    "version": "v0.605",
    "date": "2026-12-15",
    "lane": "code",
-   "answered": null,
+   "answered": true,
    "tag": "Teammates",
    "ask": [
     "Hide the name for a caster's main attack, and keep it for everything else? (I'd say yes)"
@@ -224,112 +321,6 @@
    "ask": [
     "Walk round Town 1: is walking behind things right, and can I switch it on in every other area?",
     "Big things (stall, wagon, columns) fade while you are behind them; small ones (fence, barrels, lantern) just cover you. Is that the right split?"
-   ],
-   "answered": true
-  },
-  {
-   "file": "v0.509-hb2-chapel-cloister.png",
-   "title": "HB2 everywhere: Chapel cloister",
-   "version": "v0.509",
-   "date": "2026-12-14",
-   "tag": "hitboxes",
-   "lane": "code",
-   "note": "Top: before. Bottom: now. Red = what stops you. Columns stand apart now: each blocks only its foot, so you can walk between them (you asked). The outer walls stay solid."
-  },
-  {
-   "file": "v0.509-hb2-crypt-hall.png",
-   "title": "HB2 everywhere: Crypt hall",
-   "version": "v0.509",
-   "date": "2026-12-14",
-   "tag": "hitboxes",
-   "lane": "code",
-   "note": "Top: before. Bottom: now. Red = what stops you. Coffins, sarcophagi and open coffins block their whole shape (they lie flat, nothing to walk behind); throne-room tables block between their legs."
-  },
-  {
-   "file": "v0.509-hb2-town-square.png",
-   "title": "HB2 everywhere: Town 1 square",
-   "version": "v0.509",
-   "date": "2026-12-14",
-   "tag": "hitboxes",
-   "lane": "code",
-   "note": "Top: before. Bottom: now. Red = what stops you. Benches and the stall block their whole footprint, the garden shrubs their lower half, the cart and well at their feet; the smith's dog has a small hitbox. Walls unchanged."
-  },
-  {
-   "file": "v0.509-hb2-graveyard-rows.png",
-   "title": "HB2 everywhere: Graveyard",
-   "version": "v0.509",
-   "date": "2026-12-14",
-   "tag": "hitboxes",
-   "lane": "code",
-   "note": "Top: before. Bottom: now. Red = what stops you. Headstones at their foot, open graves and coffins their whole shape, bushes their lower half; the iron fence stays solid all round."
-  },
-  {
-   "title": "HB2 everywhere: anything off?",
-   "lane": "code",
-   "version": "v0.509",
-   "date": "2026-12-14",
-   "for": [
-    "v0.509-hb2-chapel-cloister.png",
-    "v0.509-hb2-crypt-hall.png",
-    "v0.509-hb2-town-square.png",
-    "v0.509-hb2-graveyard-rows.png"
-   ],
-   "ask": [
-    "Walk round Zone 1: anything you can walk over that you shouldn't, or that stops you too early? Mark it on Code pixel notes or just tell me where."
-   ],
-   "answered": true
-  },
-  {
-   "file": "v0.503-hb2-wolfwood-camp.png",
-   "title": "HB2 pilot: Wolfwood, hunter's camp and rubble",
-   "version": "v0.503",
-   "date": "2026-12-14",
-   "tag": "hitboxes",
-   "lane": "code",
-   "note": "Top: before. Bottom: now. Red = what stops you. The cot blocks its own outline, the tripod only its feet, the cauldron its base, crates and woodpile their shape (were 4 px boxes and whole tiles). Pilot: Wolfwood only, the rest of Zone 1 after your notes."
-  },
-  {
-   "file": "v0.503-hb2-wolfwood-tree.png",
-   "title": "HB2 pilot: Wolfwood, dead tree clearing",
-   "version": "v0.503",
-   "date": "2026-12-14",
-   "tag": "hitboxes",
-   "lane": "code",
-   "note": "Top: before. Bottom: now. Red = what stops you. The dead tree blocks its flared roots, traced like your example; stumps block their shape. Tree trunks unchanged. Pilot: Wolfwood only, the rest of Zone 1 after your notes."
-  },
-  {
-   "file": "v0.503-hb2-wolfwood-west.png",
-   "title": "HB2 pilot: Wolfwood, west edge, bushes and the cave",
-   "version": "v0.503",
-   "date": "2026-12-14",
-   "tag": "hitboxes",
-   "lane": "code",
-   "note": "Top: before. Bottom: now. Red = what stops you. Bush clumps along the woods' edge block their drawn shape instead of a tree-trunk box. Pilot: Wolfwood only, the rest of Zone 1 after your notes."
-  },
-  {
-   "file": "v0.503-hb2-wolfwood-south.png",
-   "title": "HB2 pilot: Wolfwood, south bushes and paths",
-   "version": "v0.503",
-   "date": "2026-12-14",
-   "tag": "hitboxes",
-   "lane": "code",
-   "note": "Top: before. Bottom: now. Red = what stops you. Bushes in front of trees block too, so you can't walk over them. Pilot: Wolfwood only, the rest of Zone 1 after your notes."
-  },
-  {
-   "title": "HB2 pilot questions",
-   "lane": "code",
-   "version": "v0.503",
-   "date": "2026-12-14",
-   "for": [
-    "v0.503-hb2-wolfwood-camp.png",
-    "v0.503-hb2-wolfwood-tree.png",
-    "v0.503-hb2-wolfwood-west.png",
-    "v0.503-hb2-wolfwood-south.png"
-   ],
-   "ask": [
-    "Does the \"bottom of the outline, a little way up\" feel right when you walk round the camp props and the dead tree?",
-    "Bushes now block their whole shape. Too much, or right?",
-    "Anything still blocking where nothing is drawn, or letting you walk over something? Mark it on Code pixel notes."
    ],
    "answered": true
   }

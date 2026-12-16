@@ -892,3 +892,10 @@ Every live flame and glow (fires, candles, torches, braziers, censers, lamps, th
 
 ## Teammates look the way you do (owner, Dec 15)
 Anything you can see on yourself or your target shows on a teammate's phone with the same drawing: stealth (40% see-through), shield specks (`buffLook`), arrows and thrown rocks, song notes, sparks on the monster a spell lands on, poison specks. Someone else's effect on your target is the same icon, dimmed. A main attack never floats its name, for casters either. New abilities: check both phones with `tools/mp_audit.py <class>`.
+
+## PC layout (UI3, pilot v0.623, owner approved the picture Dec 13)
+Same iron pieces as the phone, only moved: nothing is redrawn for the PC. Middle of the screen stays clear.
+- **Bottom centre:** 8 spell buttons 58x54, 5 px gaps, 10 px off the edge; sword 10 px to the left, Sit and pet orders 10 px to the right. Your cast bar sits right above.
+- **Corners:** frames + quest line top left, minimap 132 px top right with Menu on its left, chat bottom left (outlined text, no box).
+- **Windows:** gear and bags are a 372 px panel under the minimap, clicks go through to the game beside it; item cards open to its left, never over the bags. The Menu stops above the spell bar.
+- **Sizes:** everything scales together with the UI size slider. Narrower windows: chat lifts over the bar, bags stop above it.

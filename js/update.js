@@ -29,8 +29,8 @@ function update(dt){
       let done=mine?pathTo(player,player.tx,player.ty,pSpeed(),dt,tg.W):moveToward(player,player.tx,player.ty,pSpeed(),dt);
       // Safety net: a tapped walk never steps onto a way-out tile you didn't tap (sliding along a wall could), so it can't carry
       // you out of the area by accident. Step back; if that keeps happening, the stuck check below ends the walk.
-      if(mine&&tg.W){const G=tg.W.G,nx=Math.floor(player.x/T),ny=Math.floor(player.y/T);
-        if(!okIn(G,nx,ny)&&okIn(G,Math.floor(ox/T),Math.floor(oy/T))){player.x=ox;player.y=oy;done=false}}
+      if(mine&&tg.W){const G=tg.W.G;
+        if(outAt(G,player.x,player.y)&&!outAt(G,ox,oy)){player.x=ox;player.y=oy;done=false}}
       if(done){player.tx=null;player.tapGoal=null}
       else if(mine){const mvx=player.x-ox,mvy=player.y-oy,md=Math.hypot(mvx,mvy);
         if(md>0.01){player.fx=mvx/md;player.fy=mvy/md} // face the way you actually walk round things, not straight at the goal

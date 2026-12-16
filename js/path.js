@@ -14,7 +14,7 @@ let pathMapRef=null,pathFree=null,pathFields=new Map(),walkGrids=new Map(); // '
 function pathReset(){pathMapRef=map;pathFields.clear();walkGrids.clear();pathFree=new Uint8Array(MW*MH);
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)pathFree[y*MW+x]=blocked(x*T+8,y*T+8)||map[y][x]===2?0:1} // a water tile stays off the path map even if its middle is drawn as bank (HB1)
 const okIn=(G,x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&G[y*MW+x]===1;
-const stepIn=(G,x,y,dx,dy)=>okIn(G,x+dx,y+dy)&&(!(dx&&dy)||(okIn(G,x+dx,y)&&okIn(G,x,y+dy)));
+const stepIn=(G,x,y,dx,dy)=>okIn(G,x+dx,y+dy)&&(!(dx&&dy)||(okIn(G,x+dx,y)&&okIn(G,x,y+dy)))&&!(G.no&&G.no[y*MW+x]&stepBit(dx,dy)); // G.no: steps you don't fit through (FORGE1, your walks only)
 const pathOk=(x,y)=>okIn(pathFree,x,y);
 // A diagonal step needs both side tiles open, so nothing cuts through the corner of a wall or a tree trunk.
 const pathStep=(x,y,dx,dy)=>stepIn(pathFree,x,y,dx,dy);
@@ -47,12 +47,66 @@ function clearLine(ax,ay,bx,by,G){const dx=bx-ax,dy=by-ay,d=Math.hypot(dx,dy);if
     for(let k=-1;k<=1;k++)if(!okIn(G,Math.floor((x+px*k)/T),Math.floor((y+py*k)/T)))return false}
   return true}
 
+// Your own walks (FORGE1, Dec 15). Hitboxes are a few pixels since HB2, so a tile can be open in the middle and still have a post
+// on its edge: the route went through gaps you don't fit, and you stopped there (the forge and the dog; 3-13% of taps in every
+// area). So your grid also knows which steps from tile to tile a body really fits through, using the same width as moveToward.
+// Monsters and pets keep the plain grid for now (PF1, parked with the bots), so the sims don't change.
+const stepBit=(dx,dy)=>1<<((dy+1)*3+dx+1-(dy>0||(dy===0&&dx>0)?1:0)); // 8 ways, one bit each (the middle is skipped)
+const bodyFits=(x,y)=>!(blocked(x,y)||blocked(x-3,y)||blocked(x+3,y));
+const bodyWet=(x,y)=>wetAt(x-4,y)||wetAt(x+4,y)||wetAt(x,y-4);
+function bodyLine(ax,ay,bx,by){const dx=bx-ax,dy=by-ay,d=Math.hypot(dx,dy),n=Math.max(1,Math.ceil(d)); // every pixel: some hitboxes are one pixel thin
+  let fit=bodyFits(ax,ay),dry=!bodyWet(ax,ay); // already overlapping something: free to walk off it, as in moveToward
+  for(let i=1;i<=n;i++){const x=ax+dx*i/n,y=ay+dy*i/n;
+    if(blocked(x,y))return false;
+    if(!bodyFits(x,y)){if(fit)return false}else fit=true;
+    if(bodyWet(x,y)){if(dry)return false}else dry=true}
+  return true}
+let walkNoRef=null,walkNo=null;
+function walkNoGet(){if(walkNoRef===pathFree)return walkNo;walkNoRef=pathFree;walkNo=new Uint16Array(MW*MH);
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(pathFree[y*MW+x])for(const[dx,dy]of [[1,0],[0,1],[1,1],[-1,1]]){
+    if(okIn(pathFree,x+dx,y+dy)&&!bodyLine(x*T+8,y*T+8,(x+dx)*T+8,(y+dy)*T+8)){walkNo[y*MW+x]|=stepBit(dx,dy);walkNo[(y+dy)*MW+x+dx]|=stepBit(-dx,-dy)}}
+  return walkNo}
+// The tile to head for first: of the tiles round you that you can walk straight to, the one nearest the goal. Works when
+// you're standing in the open corner of a blocked tile too.
+function walkFirst(e,G,f){const ex=Math.floor(e.x/T),ey=Math.floor(e.y/T);let best=null,bv=1e9;
+  for(let y=ey-1;y<=ey+1;y++)for(let x=ex-1;x<=ex+1;x++){if(!okIn(G,x,y))continue;const n=f?f[y*MW+x]:0;if(n===PATH_FAR)continue;
+    const cx=x*T+8,cy=y*T+8,v=n*T+Math.hypot(cx-e.x,cy-e.y)*0.5;if(v<bv&&yourLine(e.x,e.y,cx,cy,G)){bv=v;best=[x,y]}}
+  return best}
+// A straight walk for you: your body fits all the way and it never crosses a way out you didn't tap (G.out).
+const outAt=(G,x,y)=>!!G.out&&G.out[Math.floor(y/T)*MW+Math.floor(x/T)]===1;
+function yourLine(ax,ay,bx,by,G){if(!bodyLine(ax,ay,bx,by))return false;
+  const dx=bx-ax,dy=by-ay,d=Math.hypot(dx,dy)||1,px=-dy/d*3,py=dx/d*3;
+  for(let s=0;s<=d;s+=2){const x=ax+dx*s/d,y=ay+dy*s/d;for(let k=-1;k<=1;k++)if(outAt(G,x+px*k,y+py*k))return false}
+  return true}
+// One corner at a time: pick a tile in plain sight on the way, walk all the way to it, then pick the next. (Picking again every
+// frame made you shiver on the spot between two equally good corners.)
+function walkPath(e,tx,ty,spd,dt,W){const G=W.G;let w=e.wp;
+  if(w&&(w.W!==W||w.tx!==tx||w.ty!==ty||w.map!==map||Math.hypot(w.x-e.x,w.y-e.y)>w.d+2))w=null; // a new walk, or something moved you
+  if(!w){
+    if(yourLine(e.x,e.y,tx,ty,G)){e.wp=null;return moveToward(e,tx,ty,spd,dt)}
+    pathSync();const f=fieldIn(G,W.C,Math.floor(tx/T),Math.floor(ty/T)),p=walkFirst(e,G,f);
+    if(!p)return moveToward(e,tx,ty,spd,dt);
+    let[x,y]=p,aim={x:x*T+8,y:y*T+8};
+    if(f[y*MW+x]===0&&Math.hypot(aim.x-e.x,aim.y-e.y)<1)return moveToward(e,tx,ty,spd,dt); // the last few pixels
+    for(let s=0;s<PATH_LOOK;s++){const cur=f[y*MW+x];if(cur===0)break;
+      let bx=-1,by=-1,bv=cur,bd=1e9;
+      for(const[dx,dy]of PATH_DIRS){if(!stepIn(G,x,y,dx,dy))continue;
+        const v=f[(y+dy)*MW+x+dx],dd=Math.hypot((x+dx)*T+8-tx,(y+dy)*T+8-ty);
+        if(v<bv||(v===bv&&v<cur&&dd<bd)){bv=v;bd=dd;bx=x+dx;by=y+dy}}
+      if(bx<0)break;x=bx;y=by;const cx=x*T+8,cy=y*T+8;
+      if(yourLine(e.x,e.y,cx,cy,G))aim={x:cx,y:cy};else break}
+    w=e.wp={W,tx,ty,map,x:aim.x,y:aim.y,d:1e9}}
+  w.d=Math.hypot(w.x-e.x,w.y-e.y);
+  if(moveToward(e,w.x,w.y,spd,dt)||w.d<0.6||Math.hypot(w.x-e.x,w.y-e.y)>w.d-0.01)e.wp=null; // there, or not getting closer: look again
+  return false}
+
 // Drop-in for moveToward that finds its way around things. Returns true on arrival, like moveToward.
 function pathTo(e,tx,ty,spd,dt,W){
-  const G=W?W.G:null;
+  if(W)return walkPath(e,tx,ty,spd,dt,W);
+  const G=null;
   if(clearLine(e.x,e.y,tx,ty,G))return moveToward(e,tx,ty,spd,dt);
-  const gx=Math.floor(tx/T),gy=Math.floor(ty/T),f=W?(pathSync(),fieldIn(W.G,W.C,gx,gy)):pathField(gx,gy); // also syncs the walk grid
-  const g=G||pathFree,ok=(x,y)=>okIn(g,x,y),st=(x,y,dx,dy)=>stepIn(g,x,y,dx,dy);
+  const gx=Math.floor(tx/T),gy=Math.floor(ty/T),f=pathField(gx,gy); // also syncs the walk grid
+  const g=pathFree,ok=(x,y)=>okIn(g,x,y),st=(x,y,dx,dy)=>stepIn(g,x,y,dx,dy);
   let x=Math.floor(e.x/T),y=Math.floor(e.y/T);
   if(!ok(x,y)||f[y*MW+x]===PATH_FAR)return moveToward(e,tx,ty,spd,dt); // goal cut off (across water): old straight walk
   // Walk downhill a few tiles and aim for the farthest one in plain sight, so the route is smooth, not tile-by-tile zigzag.
@@ -100,11 +154,11 @@ const exitNear=(A,e,x,y)=>(e.join&&joinBeyond(e,x,y))||(Math.abs(e.tx-x)<=1&&Mat
 function walkGrid(gx,gy){pathSync();
   const A=curArea(),ex=A&&A.exits||[],near=ex.filter(e=>exitNear(A,e,gx,gy)),k=near.length?ex.indexOf(near.length>1&&near[0].join?joinNearest(near,gx,gy):near[0]):-1,open=ex[k];
   let W=walkGrids.get(k);if(W)return W;
-  const G=pathFree.slice();
+  const G=pathFree.slice(),out=G.out=new Uint8Array(MW*MH),shut=(x,y)=>{const i=y*MW+x;if(G[i]){G[i]=0;out[i]=1}};
   for(const e of ex){if(e===open)continue;
-    for(let y=e.ty-1;y<=e.ty+1;y++)for(let x=e.tx-1;x<=e.tx+1;x++)if(x>=0&&y>=0&&x<MW&&y<MH&&exitTrigger(A,e,x,y))G[y*MW+x]=0;
-    if(e.join)for(let k=e.gap[0];k<=e.gap[1];k++)G[e.join.ns?e.ty*MW+k:k*MW+e.tx]=0}
-  W={G,C:new Map(),ex:open||null};walkGrids.set(k,W);return W}
+    for(let y=e.ty-1;y<=e.ty+1;y++)for(let x=e.tx-1;x<=e.tx+1;x++)if(x>=0&&y>=0&&x<MW&&y<MH&&exitTrigger(A,e,x,y))shut(x,y);
+    if(e.join)for(let k=e.gap[0];k<=e.gap[1];k++)e.join.ns?shut(k,e.ty):shut(e.tx,k)}
+  G.no=walkNoGet();W={G,C:new Map(),ex:open||null};walkGrids.set(k,W);return W}
 // Where should a tap actually take you? The tapped spot if you can walk there; if it's a tree, wall or water, or cut off
 // (across a pond), the reachable tile nearest to it, so a tap never leaves you pushing into a trunk or a shoreline.
 // Returns {x,y,W}: the goal and the walk grid to use for it.
@@ -113,10 +167,12 @@ function walkGoal(e,tx,ty){
   // Tapped a building or rock next to a doorway (v0.94): walk to the doorway itself, not the nearest bit of ground.
   if(W.ex&&W.ex.join&&!okIn(pathFree,gx,gy)){[tx,ty]=joinClamp(W.ex,tx,ty);gx=Math.floor(tx/T);gy=Math.floor(ty/T)}
   else if(W.ex&&!okIn(pathFree,gx,gy)){tx=W.ex.tx*T+8;ty=W.ex.ty*T+8;gx=W.ex.tx;gy=W.ex.ty}
-  const ex=Math.floor(e.x/T),ey=Math.floor(e.y/T);
-  if(!okIn(pathFree,ex,ey))return{x:tx,y:ty,W:null}; // standing somewhere odd: the old straight walk
+  let ex=Math.floor(e.x/T),ey=Math.floor(e.y/T);
+  // Standing in the open corner of a blocked tile, or cut off from your own tile's middle: start from the open tile beside you.
+  if(!okIn(pathFree,ex,ey)||(okIn(G,ex,ey)&&!bodyLine(e.x,e.y,ex*T+8,ey*T+8))){const p=walkFirst(e,G,null);
+    if(p)[ex,ey]=p;else if(!okIn(pathFree,ex,ey))return{x:tx,y:ty,W:null}} // boxed in: the old straight walk
   // Standing on a way-out tile (just arrived, or stepped back on one): that one's open too, so you can walk off it.
-  let Gs=G;if(!okIn(G,ex,ey)){Gs=G.slice();Gs[ey*MW+ex]=1}
+  let Gs=G;if(!okIn(G,ex,ey)){Gs=G.slice();Gs.no=G.no;Gs.out=G.out.slice();Gs.out[ey*MW+ex]=0;Gs[ey*MW+ex]=1}
   const f=Gs===G?fieldIn(G,W.C,ex,ey):fieldIn(Gs,new Map(),ex,ey);
   const Wg=Gs===G?W:{G:Gs,C:new Map()};
   if(okIn(Gs,gx,gy)&&f[gy*MW+gx]!==PATH_FAR)return{x:tx,y:ty,W:Wg};

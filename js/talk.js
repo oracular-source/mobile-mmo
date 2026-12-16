@@ -81,7 +81,7 @@ function talkPlace(){let dy=0,push=null;
     px('left',l);px('top',top);px('width',r-l);
     const me=R('talk');
     if(!talk.narrow&&!LAND&&mb&&me.b>mb.t-4&&r>mb.l-6&&mb.b>top){talk.narrow=true;talkPlace();return} // a long line would touch the Mount button
-    dy=Math.max(0,Math.round(me.b+6-parseFloat(getComputedStyle($('castbar')).top)))}}
+    dy=pcui()?0:Math.max(0,Math.round(me.b+6-parseFloat(getComputedStyle($('castbar')).top)))}}
   if(talkCard&&talkCard!==push)talkCard.style.marginTop='';talkCard=push;
   TALK_PUSH.forEach(id=>{const s=dy&&!(LAND&&id==='banner')?dy+'px':'';if($(id).style.marginTop!==s)$(id).style.marginTop=s})}
 // Taps: pointer events, not click, so a second finger works while your thumb steers.

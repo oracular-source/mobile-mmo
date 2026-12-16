@@ -813,11 +813,14 @@ let LAND=false;
 // with a mouse they'd sit tiny in the corners. UIZ scales just those (CSS zoom, class "pcz"), never the game picture.
 // Phones and tablets (touch, or under ~1400x800) keep UIZ=1, so their layout is exactly as before.
 let UIZ=1;
+const PC_TRY=/[?&]pc\b/.test(location.search); // UI3: the PC layout, test link only until the owner's OK (js/pc.js)
 function uiScale(){
   const fine=window.matchMedia&&matchMedia('(pointer: fine)').matches&&!matchMedia('(pointer: coarse)').matches;
   document.body.classList.toggle('mouse',!!fine); // shows the 1-8 key on each spell button
-  const z=fine?Math.max(1,Math.round(Math.min(innerWidth/1400,innerHeight/800)*4)/4):1; // quarter steps
-  if(z===UIZ)return false;UIZ=z;document.body.classList.toggle('pcz',z>1);document.documentElement.style.setProperty('--uiz',z);
+  let z=fine?Math.max(1,Math.round(Math.min(innerWidth/1400,innerHeight/800)*4)/4):1; // quarter steps
+  const pc=PC_TRY&&!!fine&&innerWidth>innerHeight;document.body.classList.toggle('pcui',pc);
+  if(pc){z=Math.round(z*(settings.uiSize||100)/5)/20;document.body.classList.toggle('pcslim',innerWidth/z<1120);document.body.classList.toggle('pcmid',innerWidth/z<1420)} // the player's own UI size on top; a narrow window lifts the chat and the bags over the bar
+  if(z===UIZ)return false;UIZ=z;document.body.classList.toggle('pcz',z!==1);document.documentElement.style.setProperty('--uiz',z);
   // The start screen's class picture: keep a whole number of screen pixels per art pixel.
   const cc=$('clscv');if(cc){cc.style.width=z>1?Math.round(3*z)*20/z+'px':'';cc.style.height=z>1?Math.round(3*z)*24/z+'px':''}
   return true;

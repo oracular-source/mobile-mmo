@@ -1820,3 +1820,14 @@ Status lines:
 - v0.586 Art 2: the crypt skeleton live in 8 directions, his swing away redrawn; the bell rings as it arrives, three speeds drafted (M8, CR1)
 - **v0.586** **The crypt skeleton live in 8 directions, his away swing redrawn, straight blades; the bell rings as it arrives, three speeds drafted** (Art 2, M8, CR1): see the cards.
 - v0.590 Art 1: the last five robes live, all 14 classes in 8 directions; the skull's eyes, the totem's face and the book now turn with him (P8, CF1 done, owner OK'd)
+
+## Moved here by Code, v0.623
+- **v0.592** **Every outdoor border 1 for 1; three undead drafted** (Art 2, ED1, M8; 3 helpers): Town 1's gate and the graveyard's road to Wolfwood join like the rest; the shambling corpse, Skeleton King and Weeping Bride in 8 directions on the showcase.
+- **v0.594** **The Shaman's spear stops inside the enemy** (Art 1, owner).
+- **v0.590** **All 14 classes in 8 directions** (Art 1, P8 and CF1 done, owner OK'd): the last five robes are in; held items with a face turn with him.
+- **v0.587** **The tower bell: four rings, one per swing** (Art 2, CR1, owner's pick).
+- v0.603 Code: the wizard tutorial is live for every new character: Marrow first, banker last with a look inside the bank, nobody else talks during it (TU1, owner)
+- v0.604 Art 1: Warrior's Taunt bangs sword on shield in all 8 directions; Cleave and Whirlwind throw no sparks off his body (owner)
+- v0.602 Art 1: every Warrior skill has its own move in 8 directions; Throw Stone throws a real stone; Whirlwind spins from wherever he faces (P8b, owner's notes)
+- v0.605 Code: a guest's stuns, roots and sleeps always stick; all 112 moves checked on both phones, 7 questions on the Code lane showcase (MP1)
+- **v0.598** **The Warrior's skills in 8 directions, draft** (Art 1, P8b pilot): showcase only.
