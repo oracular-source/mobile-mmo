@@ -623,7 +623,7 @@ const nearMerchant=()=>{if(nearFolk('marrow'))return true;const m=npcs.find(n=>n
 const canEnchant=()=>nearFolk('gems')||tutFree();  // enchant, move enchants, dust into orbs
 const enchCost=e=>tutFree()?0:LOOT.enchFee[e]; // the two in the tutorial are on the wizard: a new character has no coin
 const canBuyOrb=()=>nearFolk('gems')||nearFolk('marrow');
-const atBank=()=>nearFolk('bank');
+const atBank=()=>nearFolk('bank')||tutBank();
 // Item pictures (IC1, js/data/item_icons.js): painted once at 16x16, then shown at a whole-number size so the pixels stay crisp.
 const ITEM_PIC={},BADGE_PIC={};
 function gridPic(rows,col){const c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const g=c.getContext('2d');

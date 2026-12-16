@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 15',items:[
+    'New characters start with the wizard: he meets you at the crossroads, walks you into town, introduces everyone, and gives you your first ring to wear and enchant. On your second character you can skip it. Characters you already have carry on as before.',
     'At level 10 the wizard calls you through the Seeing Stone: it chimes once and pulses until you tap it.',
     'The view no longer slides when you talk to someone in town.',
     'The ring under your target no longer shines through characters standing in front of it.',

@@ -32,7 +32,15 @@ Desk draft, Dec 14, updated Dec 15 after the owner's test of the opening; lines 
 - **The wizard:** The dead have started getting up again. Very rude of them.
 - **The wizard:** Town's the other way. The one with the buildings.  _(Only if you wander well off the road. Comes through the stone.)_
 
-## 4. The gem cutter: put the ring on, then enchant it twice
+## 4. Marrow and your bags
+*When:* First stop (owner, Dec 15 16:35: seeing the bag mark first helps with the gem cutter). He stops beside Marrow. No talking on the walk between stops (owner, 16:44).
+
+- **The wizard:** Marrow. Buys anything. And I do mean anything.
+- **Marrow the Peddler:** Rat tails, beetle shells, old bones. Your junk is my treasure. Sell it here.
+- **The wizard:** Your bags are on your portrait. When new loot comes in, it'll tell you.  _(The bag mark on your portrait flashes once here so you see where it is.)_
+- **Marrow the Peddler:** Come back with full bags! Or don't. I'll be here. I'm always here.
+
+## 5. The gem cutter: put the ring on, then enchant it twice
 *When:* He walks you to the gem cutter. Lines marked DO wait until you've done it, and the thing to tap glows until you do (owner, Dec 15: show them how).
 
 - **The wizard:** This is the gem cutter. Can spot a flaw from across the square. Yours, too.  _(Owner picked C, Dec 15.)_
@@ -47,33 +55,26 @@ Desk draft, Dec 14, updated Dec 15 after the owner's test of the opening; lines 
 - **Gem cutter:** Plus two. Now you're dangerous. To rats.  _(After enchant 2. The bags close.)_
 - **Gem cutter:** Those two were on the wizard. After this it's an orb and some coin each time.  _(Owner OK, Dec 15. The two tutorial enchants must cost no copper: a new character has 0 and they cost 20 and 40.)_
 
-## 5. The smith
+## 6. The smith
 *When:* Next stop on the tour. He walks there and stops beside them; you follow.
 
 - **The wizard:** This is the smith. Don't touch anything that's glowing.
 - **Smith:** Nothing for me to do for you yet. Come back later.  _(Owner, Dec 15: still a stop on the tour, though the smith has no job in the game yet. Swap in the blue and pink line once he does (backlog: the smith takes your blues and pinks).)_
 
-## 6. The bank
-*When:* Next stop. He walks there and stops beside them; you follow.
+## 7. The stable master
+*When:* Next stop. He walks you right up to the stable master (owner: never "over there").
 
-- **The wizard:** This is the banker.  _(Short on purpose: the banker introduces himself (owner, Dec 15).)_
-- **Banker:** I keep what you can't carry. Best part of the job? People hand me their gold, and some of them never come back.  _(Owner's idea, Dec 15 (reworked from 'never come back for their gold').)_
-
-## 7. Marrow and your bags
-*When:* Next stop. He walks there and stops beside them; you follow.
-
-- **The wizard:** Marrow. Buys anything. And I do mean anything.
-- **Marrow the Peddler:** Rat tails, beetle shells, old bones. Your junk is my treasure. Sell it here.
-- **The wizard:** Your bags are on your portrait. When new loot comes in, it'll tell you.  _(The bag mark on your portrait flashes once here so you see where it is.)_
-- **Marrow the Peddler:** Come back with full bags! Or don't. I'll be here. I'm always here.
-
-## 8. The wizard's tower and the stable master, then off to the rats
-*When:* He says the tower line as you pass it, then walks you right up to the stable master (owner: never "over there"). The quest comes last, once you have met everyone. After the final line he goes back to his spot; the quest marker shows on the map.
-
-- **The wizard:** That's my tower. Lovely inside, I'm told. I mostly sit out here.  _(A wink at buildings you can't enter (owner: no interiors).)_
 - **The wizard:** This is the stable master. Want a horse someday? Here's who you see.  _(He walks you right up; the stable master stands with the horses in the paddock (owner, Dec 14) and sells the first horse.)_
 - **The stable master:** Time saved traveling is worth its weight in gold!  _(The owner's own line, Dec 15: final.)_
 - **The stable master:** Save up enough coin and one of these fine steeds could be yours.
+
+## 8. The bank, then off to the rats
+*When:* Last stop. The bank pops open for a quick look and you close it (owner, Dec 15 16:35). The quest comes last, once you have met everyone; then he goes back to his spot and the quest marker shows on the map.
+
+- **The wizard:** This is the banker.  _(Short on purpose: the banker introduces himself (owner, Dec 15).)_
+- **Banker:** I keep what you can't carry. Best part of the job? People hand me their gold, and some of them never come back.  _(Owner's idea, Dec 15 (reworked from 'never come back for their gold').)_
+- **The wizard:** Go on, have a look inside.  _(Ours, Dec 15. The wizard nudges; your next tap pops the bank open by itself (owner, 16:48: no glowing circle round the banker).)_
+- **Banker:** Tap a thing to leave it with me, tap again to take it back. The ✕ closes it.  _(Ours, Dec 15. DO: the close button glows until you close it.)_
 - **The wizard:** That's everyone. Now, that job. The crossroads is crawling with rats. Sell their junk to Marrow.  _(NEW.)_
 - **The wizard:** I'll speak through the stone when I need you. Go on. Everyone starts with rats.  _(Quest step 1 starts (tunnel rats + Old Gnawbone).)_
 
@@ -85,7 +86,7 @@ Desk draft, Dec 14, updated Dec 15 after the owner's test of the opening; lines 
 
 ## Tap lines after the tutorial (one at random per tap)
 
-**The wizard:** "Mind the stone. It bites." (changed) / "Horses? Ask the stable master. I just keep him in business." (changed) / "Another one fell out of the sky this morning. You lot are multiplying." (new) / "Don't stand in the fire. People always stand in the fire." (new)
+**The wizard:** "Mind the stone. It bites." (changed) / "Horses? Ask the stable master. I just keep him in business." (changed) / "Another one fell out of the sky this morning. You lot are multiplying." (new) / "Don't stand in the fire. People always stand in the fire." (new) / "That's my tower. Lovely inside, I'm told. I mostly sit out here." (moved out of the tour, Dec 15)
 
 **Gem cutter:** "An orb, a steady hand and a good eye. That's all enchanting is." / "Plus five is as far as any steel will take it. I've tried." / "Hold still, the light's just right." / "Found a gem? Let me see. Don't breathe on it." (new)
 

@@ -13,13 +13,19 @@ const TUT={
   lost:"Town's the other way. The one with the buildings.",lostTown:"I'm over here. Pointy hat. Hard to miss.", // through the stone, when you've wandered off
   nag:"This way.", // tapped while he walks
   // The tour (owner, Dec 15): he walks you right up to each of them, they talk, then on to the next; the quest comes last.
+  // The owner's order: Marrow first (his bags mark makes sense of selling, and of finding the ring next), gem cutter, smith, stable, bank.
   //   way   his steps there from the stop before, in tiles: straight lines, so they bend round the forge, the benches and the fire
-  //   pass  a line he says on the way, once he has this many points left to walk
+  //   teach the ring and the two free enchants happen here; bank: the bank pops open here for a quick look
   //   lines who (nobody named = the wizard), text, and: give = handed over as the line shows; do = waits until you've done it, and
   //         the thing to tap glows (tutDone and tutTarget in js/tutorial.js); bag = your portrait glows and shows its bag mark;
   //         act = something they do, not say: in italics, no voice
   tour:[
-    {goal:'See the gem cutter',way:[[20.6,2.4],[20.6,6.6],[17.4,8.6],[16.3,11.6],[15.1,11.9]],lines:[
+    {goal:'Meet Marrow',way:[[20.6,2.4],[20.6,6.6],[18.4,7.5],[15.6,8.5],[14.2,8.7]],lines:[
+      {text:"Marrow. Buys anything. And I do mean anything."},
+      {who:'marrow',text:"Rat tails, beetle shells, old bones. Your junk is my treasure. Sell it here."},
+      {text:"Your bags are on your portrait. When new loot comes in, it'll tell you.",bag:1},
+      {who:'marrow',text:"Come back with full bags! Or don't. I'll be here. I'm always here."}]},
+    {goal:'See the gem cutter',teach:1,way:[[16.2,8.8],[16.4,11.4],[15.1,11.9]],lines:[
       {text:"This is the gem cutter. Can spot a flaw from across the square. Yours, too."},
       {who:'gems',text:"The gem cutter eyes you up and down.",act:1},
       {who:'gems',text:"Bring me an orb, I'll make your gear stronger. That's enchanting. That's the job."},
@@ -34,22 +40,18 @@ const TUT={
     {goal:'Meet the smith',way:[[17.3,12],[17.4,15.1],[15.9,15.9]],lines:[
       {text:"This is the smith. Don't touch anything that's glowing."},
       {who:'smith',text:"Nothing for me to do for you yet. Come back later."}]},
-    {goal:'Meet the banker',way:[[17.4,15.1],[17.4,12],[18.7,8.6],[21.4,7.6],[22.2,7.2]],lines:[
-      {text:"This is the banker."},
-      {who:'bank',text:"I keep what you can't carry. Best part of the job? People hand me their gold, and some of them never come back."}]},
-    {goal:'Meet Marrow',way:[[19,8],[15.6,8.5],[14.2,8.7]],lines:[
-      {text:"Marrow. Buys anything. And I do mean anything."},
-      {who:'marrow',text:"Rat tails, beetle shells, old bones. Your junk is my treasure. Sell it here."},
-      {text:"Your bags are on your portrait. When new loot comes in, it'll tell you.",bag:1},
-      {who:'marrow',text:"Come back with full bags! Or don't. I'll be here. I'm always here."}]},
-    {goal:'Meet the stable master',way:[[16.6,8],[18.4,7.6],[21.5,7.7],[23.6,8.8],[25.3,10.7]],
-      pass:{left:4,text:"That's my tower. Lovely inside, I'm told. I mostly sit out here."},lines:[
+    {goal:'Meet the stable master',way:[[17.4,15.1],[17.4,12.2],[21.6,12.4],[22.2,10.2],[25.3,10.7]],lines:[
       {text:"This is the stable master. Want a horse someday? Here's who you see."},
       {who:'stable',text:"Time saved traveling is worth its weight in gold!"},
-      {who:'stable',text:"Save up enough coin and one of these fine steeds could be yours."},
+      {who:'stable',text:"Save up enough coin and one of these fine steeds could be yours."}]},
+    {goal:'Meet the banker',bank:1,way:[[23.6,8.8],[22.2,7.2]],lines:[
+      {text:"This is the banker."},
+      {who:'bank',text:"I keep what you can't carry. Best part of the job? People hand me their gold, and some of them never come back."},
+      {text:"Go on, have a look inside."},
+      {who:'bank',text:"Tap a thing to leave it with me, tap again to take it back. The ✕ closes it.",give:'bank',do:'shut'},
       {text:"That's everyone. Now, that job. The crossroads is crawling with rats. Sell their junk to Marrow."},
       {text:"I'll speak through the stone when I need you. Go on. Everyone starts with rats."}]}],
-  home:[[23.6,8.8],[21.5,7.7],[18.4,7.4],[17.6,6.4]], // back to his orb afterwards
+  home:[[21.4,7.6],[18.4,7.4],[17.6,6.4]], // back to his orb afterwards
   // Level 10, through the stone, once you tap it.
   ten:["Feel that? You've grown. There's a choice waiting for you: a new skill.","Pick it from your Menu. Change your mind at any campfire. They're on your map."],
   // Where it starts (tiles): you by the crossroads campfire, him beside you; then down the road to Town 1's gate.

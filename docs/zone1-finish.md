@@ -32,7 +32,7 @@ Owner, Dec 13 (Desk): **everything moves into Zone 1, the love pass included.** 
 
 ## Where it stands (Desk, Dec 14 21:50)
 - **A, fix and tune:** nearly done. Left: mana pass, what teammates can't see (MP1), a duo run.
-- **B, the first hour:** tutorial script approved, not built; UI: first pilot of three cards in the game.
+- **B, the first hour:** tutorial ✅ live (v0.603, Dec 15); UI: first pilot of three cards in the game.
 - **C, love pass:** done: hitboxes, walk-behind, flames, closed edges, Town 1 and the bank, the animals in 8 directions, ambience and spell sounds. Started: player classes (the Warrior walks; 13 to go), living world. Not started: skill animations, undead/cult/bosses in 8 directions, music.
 - **D, final walk:** not started.
 
