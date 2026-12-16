@@ -1,6 +1,6 @@
 {
  "lane": "animation",
- "title": "Animation lane",
+ "title": "Art lane",
  "clips": [
   {
    "version": "v0.624",
@@ -452,5 +452,6 @@
    "title": "DRAFT: Shaman, Venom Totem (signature), true speed",
    "note": "Same clip at game speed."
   }
- ]
+ ],
+ "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."
 }

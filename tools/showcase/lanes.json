@@ -9,7 +9,9 @@
  },
  "animation": {
   "slug": "75a3d620-07c1-47ae-bf4b-906c6fc34936",
-  "title": "Art lane showcase"
+  "title": "Art lane showcase",
+  "open_only": true,
+  "since": 624
  },
  "balance": {
   "slug": "2c3ef5bf-1d67-4503-b749-e171a4c896ae",

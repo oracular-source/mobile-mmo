@@ -108,7 +108,7 @@ function lay(list){
   }
   return html}
 fetch('lane.json').then(r=>r.json()).then(L=>{
-  document.getElementById('title').textContent=L.title;document.title=L.title;
+  document.getElementById('title').textContent=L.title;document.title=L.title;if(L.sub)document.getElementById('sub').textContent=L.sub;
   const list=L.clips.slice();
   // "Now": the newest round plus every round with a question still open (no "answered" flag; owner, Nov 29: an
   // open round folded under a newer one got missed); the rest in the drawer.

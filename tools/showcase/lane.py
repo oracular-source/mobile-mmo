@@ -15,7 +15,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLIPS=os.path.join(ROOT,'docs/media/clips')
 NEWEST=24
 TAGS=None
-TITLES={'character':'Character lane','animation':'Animation lane','map':'Map lane','mounts':'Mounts lane','spells':'Spells lane',
+TITLES={'character':'Character lane','animation':'Art lane','map':'Map lane','mounts':'Mounts lane','spells':'Spells lane',
         'multiplayer':'Multiplayer lane','balance':'Balance lane','items':'Items lane','showcase':'Showcase and video','code':'Code lane','art2':'Art 2 lane'}
 TAG_LANE={'Character':'character','Characters':'character','Impact':'character','Animation':'animation','Boss move':'animation',
           'Draft: animation round':'animation','Townsfolk':'map','Draft: townsfolk':'map','New area':'map','Area':'map',
@@ -30,6 +30,10 @@ def vnum(v):
     m=re.search(r'(\d+)\.(\d+)',v or '');return int(m.group(1))*1000+int(m.group(2)) if m else 0
 def build(lane):
     allc=json.load(open(os.path.join(CLIPS,'clips.json')))
+    # "open_only" in lanes.json (owner, Dec 15: "just show the latest work, the stuff I haven't passed"): only clips still called
+    # DRAFT or with an open question; once he passes one (its title becomes LIVE, its questions answered) it leaves the page.
+    L=json.load(open(os.path.join(ROOT,'tools/showcase/lanes.json'))).get(lane,{})
+    if L.get('open_only'):allc=[c for c in allc if lane_of(c)!=lane or (c.get('title') or '').startswith('DRAFT') and not c.get('passed') and vnum(c.get('version',''))>=L.get('since',0)]
     mine=sorted([c for c in allc if lane_of(c)==lane and (not TAGS or c.get('tag') in TAGS)],key=lambda c:-vnum(c.get('version','')))
     keep=[]   # whole rounds (one version each), newest first, until about NEWEST clips
     for c in mine:
@@ -41,6 +45,7 @@ def build(lane):
     # question cards: those from the kept rounds, plus any whose "for" names a kept clip (it shows under that clip)
     clips=[c for c in mine if c.get('file') in kept or (not c.get('file') and (vnum(c.get('version')) in keep or kept & set(c.get('for') or [])))]
     out={'lane':lane,'title':TITLES.get(lane,lane.title()+' lane'),'clips':clips}
+    if L.get('open_only'):out['sub']='Only new work you haven\'t passed yet. Each question sits right under its clip. Once you pass something, it leaves this page.'
     os.makedirs(os.path.join(ROOT,'tools/showcase/lanes'),exist_ok=True)
     p=os.path.join(ROOT,'tools/showcase/lanes/%s.json'%lane);json.dump(out,open(p,'w'),indent=1,ensure_ascii=False)
     pub=[{'as':'index.html','path':os.path.join(ROOT,'tools/showcase/lane.html')},{'as':'lane.json','path':p}]
