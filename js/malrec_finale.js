@@ -39,7 +39,7 @@ function finSoulPos(s){const N=MFN.soul,m=s.m,im=IMG[m.def.img]||{h:24},tx=m.x,t
   const u=finEase((s.t-N.fly)/(N.wrap-N.fly)),x1=s.x0+(m.x<s.x0?-3:3),y1=s.y0-N.rise;
   return{x:x1+(tx-x1)*u,y:y1+(ty-y1)*u-Math.sin(Math.PI*u)*N.arc,a:1}}
 function finSoulTick(s,dt){s.t+=dt;const N=MFN.soul;if(s.t<N.out||s.t>N.wrap)return;
-  if(Math.random()<N.trail){const p=finSoulPos(s),tint=MFIN_FX.soul.tint[s.kind];
+  if(Math.random()<N.trail*fk){const p=finSoulPos(s),tint=MFIN_FX.soul.tint[s.kind];
     parts.push({x:p.x+fr(-2,2),y:p.y+3+fr(0,3),vx:fr(-4,4),vy:fr(-8,-2),t:0,life:fr(0.3,0.6),col:Math.random()<0.35?tint.e:(Math.random()<0.5?'#3a0e0c':'#5a1418')})}} // a smoke trail with the boss's colour in it
 // Over the dark (lit pass): the soul itself, and the shape's ember rim while it wraps.
 function finSoulDrawLit(s){const N=MFN.soul,I=finImgs();if(s.t<N.out)return;
@@ -149,7 +149,7 @@ function finEyeTick(dt){const e=MFIN.eye;if(!e)return;if(e.z!==zoneId){MFIN.eye=
   e.look.x=lx0;e.look.y=ly0;
   // Blinks: a quick lid down and up every few seconds, sometimes twice.
   if(e.blinkT>0)e.blinkT-=dt;else{e.blinkAt-=dt;if(e.blinkAt<=0){e.blinkT=E.blinkDur;e.blinkAt=Math.random()<E.double?E.blinkDur+0.12:fr(E.blink[0],E.blink[1])}}
-  if(Math.random()<E.smoke)parts.push({x:e.x+fr(-4,4),y:e.y+6,vx:fr(-3,3),vy:fr(2,6),t:0,life:fr(0.4,0.8),col:Math.random()<0.5?'#2c1420':'#3a1418'}); // a dark seep dripping off it
+  if(Math.random()<E.smoke*fk)parts.push({x:e.x+fr(-4,4),y:e.y+6,vx:fr(-3,3),vy:fr(2,6),t:0,life:fr(0.4,0.8),col:Math.random()<0.5?'#2c1420':'#3a1418'}); // a dark seep dripping off it
   // The drip (owner, Dec 6: blood "dripping out of the veins"): every few seconds a drop forms at the tip of one of the
   // veins hanging under it (picked at random), stretches, lets go and falls, fading. e.drip.t counts up through form,
   // stretch and fall; while forming it hangs on the swaying tip; once it lets go it keeps the spot it fell from.
@@ -160,7 +160,7 @@ function finEyeTick(dt){const e=MFIN.eye;if(!e)return;if(e.z!==zoneId){MFIN.eye=
   if(e.flee){const F=E.flee,f=e.flee;f.t+=dt;
     if(f.abort){if(f.t>E.abort)MFIN.eye=null;return}
     if(f.t>F.stare+F.shake){const u=(f.t-F.stare-F.shake)/F.zip,q=u*u;e.x=e.hx+f.dx*F.dist*q;e.y=e.hy-F.dist*0.6*q;
-      if(Math.random()<0.9)parts.push({x:e.x+fr(-1,1),y:e.y+fr(-1,1),vx:-f.dx*fr(4,12),vy:fr(2,8),t:0,life:fr(0.2,0.4),col:Math.random()<0.4?'#c8301c':'#2c1420'});
+      if(Math.random()<0.9*fk)parts.push({x:e.x+fr(-1,1),y:e.y+fr(-1,1),vx:-f.dx*fr(4,12),vy:fr(2,8),t:0,life:fr(0.2,0.4),col:Math.random()<0.4?'#c8301c':'#2c1420'});
       if(u>=1)MFIN.eye=null}}}
 // The world pixel just under vein k's tip right now (it sways with the frames and leans with the eye).
 function finEyeTip(e,k){const Ed=MFIN_FX.eye,W=Ed.ball[0].length,H=Ed.ball.length,f=Math.floor(e.t*Ed.tfps)%Ed.tips.length,tp=Ed.tips[f][k];

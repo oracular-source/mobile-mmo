@@ -53,7 +53,7 @@ function kingHeadDraw(lit){if(!lit)return;const I=khImgs(),B=KING_FX.bat;
     if(!m.kh)continue;const e=khE(m),T=khT(),N=khNeck(m);
     if(e<T.rip){const p=e/T.rip;lx.globalAlpha=(0.08+0.22*p)*(0.7+0.3*Math.sin(e*18));lx.fillStyle='#9a6aff';lx.fillRect(Math.round(m.x)-6,Math.round(m.y)-15,11,9);lx.globalAlpha=1} // the ribs light up, brighter as the rip nears
     else{lx.globalAlpha=0.25+0.15*Math.sin(e*9);lx.fillStyle='#b48cff';lx.fillRect(N.x-1,N.y-1,3,3);lx.globalAlpha=1; // the open neck glows
-      if(Math.random()<0.25)parts.push({x:N.x+fr(-1,1),y:N.y-1,vx:fr(-3,3),vy:-12,t:0,life:0.45,col:Math.random()<0.5?'#9a6aff':'#5a3f8a'})}}
+      if(Math.random()<0.25*fk)parts.push({x:N.x+fr(-1,1),y:N.y-1,vx:fr(-3,3),vy:-12,t:0,life:0.45,col:Math.random()<0.5?'#9a6aff':'#5a3f8a'})}}
   fxo.forEach(f=>{if(f.k!=='kingend'||f.t>=f.on0)return;const N=khNeck(f); // the neck still glows while the bats come home
     lx.globalAlpha=0.3;lx.fillStyle='#b48cff';lx.fillRect(N.x-1,N.y-1,3,3);lx.globalAlpha=1;
     kingEndBats(f,(b,x,y,n)=>{lx.fillStyle=B.eyes.swarm;I.eyes[n].forEach(([ex,ey])=>lx.fillRect(x+ex,y+ey,1,1))})})}

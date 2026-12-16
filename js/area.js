@@ -49,7 +49,7 @@ function prebuildNext(){
 }
 function buildTick(){
   if(simState.busy)return; // the sim runs its own fixed steps; leave the browser to it
-  const end=performance.now()+BUILD_SLICE;
+  const end=performance.now()+Math.max(1.5,BUILD_SLICE*fk); // a fast screen has more, shorter frames: a smaller bite of each (OPT1)
   while(performance.now()<end){
     if(!buildJob){const k=prebuildQ.shift();if(!k)return;const cur=curArea();
       if(AREAS[k]&&AREAS[k].used&&MAPS[k].instance&&!(cur&&cur.instance))Object.keys(MAPS).forEach(j=>{if(MAPS[j].instance&&AREAS[j]&&AREAS[j].used)delete AREAS[j]});
