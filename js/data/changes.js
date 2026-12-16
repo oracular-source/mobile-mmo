@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 15',items:[
+    'Playing in a group: when you are not the host, your stuns, roots, slows and sleeps no longer fail to stick now and then.',
+    'Lay on Hands shows a whole number instead of something like +16.5.',
     'New characters start with the wizard: he meets you at the crossroads, walks you into town, introduces everyone, and gives you your first ring to wear and enchant. On your second character you can skip it. Characters you already have carry on as before.',
     'At level 10 the wizard calls you through the Seeing Stone: it chimes once and pulses until you tap it.',
     'The view no longer slides when you talk to someone in town.',

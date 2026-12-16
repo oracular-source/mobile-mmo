@@ -604,7 +604,8 @@ function mirrorApply(e){if(!netGuestMirror()||charmIds.has(e[0]))return;let m=mi
   m.dir=e[9];m.tg=e[10]||0;m.near=e[11]?0.3:0;
   // Effects: the host's word, except one you just put on (it may not have reached the host yet).
   const H={root:e[12],snare:e[13],stun:e[14],mez:e[15],fear:e[16],aslow:e[17],chill:e[18],mark:e[19]}; // lost, discord, crack: only ever set by you here
-  for(const k in H){m._h[k]=H[k];if(!(time-(m._mine[k]||-9)<SHARE.keep)){m[k]=H[k];if(!(H[k]>0))delete m._mine[k]}m._last[k]=m[k]||0}
+  for(const k in H){m._h[k]=H[k];if((m[k]||0)>(m._last[k]||0)+0.3)continue; /* put on since the last frame: mirrorSync hasn't sent it yet, so don't wipe it (Dec 15: a guest's stuns, roots and sleeps were lost when an update landed right after the tap) */
+    if(!(time-(m._mine[k]||-9)<SHARE.keep)){m[k]=H[k];if(!(H[k]>0))delete m._mine[k]}m._last[k]=m[k]||0}
   const cs=e[20];m.casting=Array.isArray(cs)?{name:String(cs[0]),t:+cs[1]||0,dur:+cs[2]||1,shown:1}:null; // the host's cast bar (display only here)
   if(m.casting&&m._gspots&&m.casting.name==='Grasp of the Deep'){m.casting.spots=m._gspots;m.casting.grasp=1}
   const kh=+e[21]||0;if(kh>0){if(!m.kh)m.kh={e:kh,bats:[]};else if(Math.abs(m.kh.e-kh)>0.5)m.kh.e=kh}else if(m.kh)m.kh=null;

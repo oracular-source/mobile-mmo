@@ -785,7 +785,7 @@ function applyAbilityCore(a,t,fromHide){
     // Shatter Burst (Wizard fork): splashes onto every mob near the target and chills them.
     if(a.burstR){mobs.filter(m=>m!==t&&!m.dead&&dist(m,t)<=a.burstR).forEach(m=>{hitMob(m,abVal(a,'dmg')*a.burstX*rr(ROLL.hit[0],ROLL.hit[1])*(1-m.def.armor)*mult,'direct',a.name);if(!m.dead){m.chill=Math.min(MOBX.chillMax,(m.chill||0)+1);m.chillT=MOBX.chillT}})}
   }else if(a.kind==='heal'){const hc=!a.full&&rng()<critChance(); // heals can crit too (owner, Nov 28)
-    const h=a.full?maxHP(L)-player.hp:Math.round(abVal(a,'heal')*rr(ROLL.soft[0],ROLL.soft[1])*mult*(hc?CRIT.x:1));
+    const h=a.full?Math.ceil(maxHP(L)-player.hp):Math.round(abVal(a,'heal')*rr(ROLL.soft[0],ROLL.soft[1])*mult*(hc?CRIT.x:1));
     if(netHealAlly(a,a.full?0:h)){if(a.holy)holyPulse(abVal(a,'heal')*mult*a.holy,a.name);return} // your partner is picked: it lands on them
     if(a.overShield){const over=player.hp+h-maxHP(L);if(over>0){player.vshield=Math.round(over);player.vshieldT=8;floatText(player.x+6,player.y-30,'shield '+Math.round(over),'#a0d890')}} // Verdant Touch (Druid fork)
     player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#7dffa6',hc);burst(player.x,player.y-6,a.col,12,true);log(a.name+(hc?' crits and':'')+' heals you for '+h+'.','#7dffa6','fight');

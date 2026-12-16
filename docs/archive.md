@@ -1787,3 +1787,7 @@ Status lines:
 - v0.569 Code: buttons start on Small, one Button size setting for all of them (owner)
 - v0.567 Art 1: the Bard's rapier hangs bare at his hip while he plays (no scabbard); one quick motion to put it away and draw it (owner)
 - v0.565 Code: new spell buttons, Menu, Settings and bags, no corner pins (UI1, UI2, owner)
+
+## Moved Dec 15 (Code, v0.605)
+- **v0.578** **Softer drops** (Sound chat, owner): blue, pink, orb, key and dust sounds turned down to sit level with a sword hit.
+- v0.578 Sound: loot sounds turned down to a sword hit's level (owner)
