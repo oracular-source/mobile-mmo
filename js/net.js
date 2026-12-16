@@ -228,7 +228,7 @@ function peerUpsert(d){const id=d.f;if(!id||id===net.myId)return null;const cls=
   return p}
 // A player's picture: their class's rags look with their weapon and gear looks (same pictures as yours, built once and kept).
 function peerImg(r){const it=r.w&&ITEMS[r.w],wid=it&&WEAPON_LOOKS[it.wt]&&it.look&&CLASS_WEAPON[r.cls]?r.w:'',
-    eq={chest:r.ch,head:r.hd,legs:r.lg},lk=gearLk(eq),ol=offLook(r.cls,r.oh),off=offKey(r.cls,r.oh,time-(r.fightT==null?-99:r.fightT)<4),
+    eq={chest:r.ch,head:r.hd,legs:r.lg},lk=gearLk(eq),ol=offLook(r.cls,r.oh),off=offKey(r.cls,r.oh,time-(r.fightT==null?-99:r.fightT)<4&&!(r.strumT>time)),
     k='rags_'+r.cls+'|'+wid+'|'+lk.chest+lk.head+lk.legs+'|'+off+ol;
   if(!IMG[k])IMG[k]=mkRags(r.cls,wid,lk,off,ol)||IMG.druid;return IMG[k]}
 
@@ -285,7 +285,7 @@ function netMsg(d){
 // Short keys: main attacks go out every swing.
 function netCast(a,t){if(net.state!=='on'||simState.busy||!a)return;
   const main=a===ABI[loadout[0]],phys=!!((a.melee||a.shot)&&(a.tgt||a.kind==='cleave')),tg=t&&!t.dead&&t!==player?t:null;
-  const d={t:'c',id:a.id,n:a.name,col:a.col,mn:main?1:0,ph:phys?1:0,ins:a.cast>0?0:1,ml:a.melee?1:0};if(phys&&skillMove(a)!==a.id)d.mv=skillMove(a); // mv: an upgrade's own move
+  const d={t:'c',id:a.id,n:a.name,col:a.col,mn:main?1:0,ph:phys?1:0,ins:a.cast>0?0:1,ml:a.melee?1:0};if(skillMove(a)!==a.id)d.mv=skillMove(a); // mv: an upgrade's own move
   if(!phys&&!a.melee){d.ai=castAimed(a)?1:0;d.gt=Math.round(glowLv(a)*100)/100;if(isSpellBolt(a))d.bo=1;if(castSu(a))d.su=castSu(a)} // the cast hold others see: aimed or raised high, its length, a bolt; gt: its size at your level, so they see your spells grow
   if(a.kind==='detonate'&&pet){d.px=Math.round(pet.x);d.py=Math.round(pet.y)} // the blast is on the pet
   if(a.kind==='cleave')d.cr=Math.round(a.radius||16);
@@ -298,32 +298,34 @@ function netCast(a,t){if(net.state!=='on'||simState.busy||!a)return;
 // A teammate's shot (MP1, owner Dec 15): an arrow with a bow, else the thrown rock, the bola or the handful of rocks.
 function peerShot(p,d,A,tx,ty){const it=p.w&&ITEMS[p.w],bow=!!(it&&it.wt==='bow'),
     m=mobs.filter(m=>!m.dead&&Math.abs(m.x-tx)<14&&Math.abs(m.y-ty)<14).sort((a,b)=>Math.hypot(a.x-tx,a.y-ty)-Math.hypot(b.x-tx,b.y-ty))[0];
-  if(A.kind==='ground'){if(!bow)rockVolley(tx,ty,A.radius||22,p)}
+  if(A.kind==='ground'){if(bow){if(p8Own(p.cls,A.id))arrowVolley(tx,ty,A.radius||22,A.dur?A.dur[0]:4,null,p)}else rockVolley(tx,ty,A.radius||22,p)}
   else if(bow)arrowFly(m||{x:tx,y:ty},A.kind==='snare'?d.bm:null,p);
   else if(m){if(A.kind==='snare')bolaToss(m,p);else rockToss(m,p)}}
 // Another player's move, drawn on your phone (the same pose timings and looks as yours, js/anim.js).
-function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys)p.fightT=time; // a Bard's lute goes on his back while he fights (before his picture is picked)
+function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys){p.fightT=time;p.strumT=0} // a Bard's lute goes on his back while he fights (before his picture is picked)
   if(d.id&&!phys)sfxCastOther(d.id,p.x,p.y); // sound (js/audio.js): their spell's release, faint and muffled
   const im=peerImg(p),P=im&&im.poses;
-  let k=null;if(P){if(phys)k=!main&&P.skill?'skill':P.main?'main':null;else if(P.cast||p8Casts(p.cls))k='cast';if(phys&&d.ds&&P.dbl)k='dbl';
+  let k=null;if(P){if(phys)k=!main&&P.skill?'skill':P.main?'main':null;else if(P.cast||p8Casts(p.cls,d.id))k='cast';if(phys&&d.ds&&P.dbl)k='dbl';
     if(phys)k=punchPose(p,k,main,p.cls,p.oh,P,!!d.sh); // bare hands: the same punch cycle and uppercut as yours (js/anim.js), counted per player
     if(d.mm&&P[d.mm]){k=d.mm;if(k==='fd')p.fdRise=!!d.fr}} // a Monk's own move (js/anim.js monkMove)
   const own=!phys&&d.ins&&spellMove(p.cls,d.mv||d.id);
-  if(own){p.pose={k:'skill',t0:time,T:own,ab:d.mv||d.id,rel:own[0]};spellLight(p,castHoldPose(null,true,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0).cd)} // a spell with its own drawn move
-  else if(k==='cast'&&(P.cx||p8Casts(p.cls)))p.pose=castHoldPose(null,!!d.ins,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0),p.pose.cd.id=d.id; // their cast hold (js/anim.js)
+  if(own){p.pose={k:'skill',t0:time,T:own,ab:d.mv||d.id,rel:own[0]};songHold(p,p.cls,d.mv||d.id,own);spellLight(p,castHoldPose(null,true,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0).cd)} // a spell with its own drawn move
+  else if(k==='cast'&&(P.cx||p8Casts(p.cls,d.id)))p.pose=castHoldPose(null,!!d.ins,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0),p.pose.cd.id=d.id; // their cast hold (js/anim.js)
   else if(k)p.pose={k:k,t0:time,ab:phys&&(d.mv||d.id)||''}; // ab: their skill's own 8-direction move
   const tx=+d.tx,ty=+d.ty,hasT=isFinite(tx)&&isFinite(ty)&&d.tx!=null;
   if(hasT&&(k!=='cast'||Math.abs(tx-p.x)>CAST_SLACK)){p.dir=tx<p.x?-1:1;if(p.pose)p.pose.at=[tx,ty]} // face what they hit (at: the 8-direction swing turns toward it, js/render.js p8Pose)
+  if(own&&d.px!=null&&isFinite(+d.px)&&isFinite(+d.py))p.pose.at=[+d.px,+d.py]; // Detonate points at their pet
   const A=clsAb(p.cls,d.id),shot=!!(A&&(A.shot||A.bow)&&hasT);if(shot)peerShot(p,d,A,tx,ty);
   if(main&&phys){if(WEAPON_GLOW&&d.au&&p.cls!=='bard'){const cw=CLASS_WEAPON[p.cls];p.aura={t0:time,col:cw&&cw[1]||'#ffd27a'}}return} // basic attack: pose and aura only, no words
   if(d.bm&&hasT&&!shot){ // a spell flies as a bolt from their staff head to the monster nearest where it was aimed (js/anim.js spellBolt)
     const near=!phys&&!d.ml?mobs.filter(m=>!m.dead&&Math.abs(m.x-tx)<12&&Math.abs(m.y-ty)<12).sort((a,b)=>Math.hypot(a.x-tx,a.y-ty)-Math.hypot(b.x-tx,b.y-ty))[0]:null;
     if(d.id==='throw'){const m=mobs.filter(m=>!m.dead&&Math.abs(m.x-tx)<14&&Math.abs(m.y-ty)<14)[0];if(m)stoneToss(m,p)}
+    else if(d.id==='knife'&&p8Own(p.cls,'knife')){const m=mobs.filter(m=>!m.dead&&Math.abs(m.x-tx)<14&&Math.abs(m.y-ty)<14)[0];if(m)knifeToss(m,p)}
     else if(!phys&&!d.ml&&(boltNew=spellBolt(p,near||{x:tx,y:ty},d.bm,d.gt!=null?+d.gt||0:1)))burst(tx,ty-6,d.bm,6);else{beams.push({x1:p.x,y1:p.y-8,x2:tx,y2:ty-6,t:0,col:d.bm});burst(tx,ty-6,d.bm,6)}boltHold()}
   if(phys&&p8Own(p.cls,d.mv||d.id)){} // a skill with its own drawing: no stock arc or thrust
   else if(d.ml&&d.cr){fxo.push({k:'parc',x:p.x,y:p.y-7,dir:p.dir,r:Math.min(13,d.cr*0.6),t:0,life:0.2})}
   else if(d.ml&&hasT&&!shot){const dx=tx-p.x,dy=ty-p.y,q=Math.hypot(dx,dy)||1;fxo.push({k:'pthrust',x:p.x+dx/q*6,y:p.y-8+dy/q*2,ux:dx/q,uy:dy/q,t:0,life:0.16})} // no hit sparks (owner, Nov 28)
-  if(!phys&&k==='cast'&&d.ins&&!P.cx&&!p8Casts(p.cls))p.flash={t0:time,col:d.col||'#cfc8b2'}; // robe casters glow through their cast hold instead (render.js)
+  if(!phys&&k==='cast'&&d.ins&&!P.cx&&!p8Casts(p.cls,d.id))p.flash={t0:time,col:d.col||'#cfc8b2'}; // robe casters glow through their cast hold instead (render.js)
   // Sparks where you'd see them on the caster's own phone: on the monster for a root, fear, slow or sleep; on the pet for Detonate.
   if(d.px!=null&&isFinite(+d.px)&&isFinite(+d.py))burst(+d.px,+d.py-6,'#ff9a4a',22,true);
   else if(!d.ml&&!d.bm){if(hasT)burst(tx,ty-6,d.col||'#cfc8b2',8,true);else burst(p.x,p.y-10,d.col||'#cfc8b2',6,true)}

@@ -271,6 +271,7 @@ function fxTick(dt){
   for(let i=0;i<mobs.length;i++){const m=mobs[i];if(m.swT>0)m.swT-=dt;if(m.near>0)m.near-=dt;if(m.howlT>0)m.howlT-=dt;if(m.def.charge)boarHooves(m,dt)}
   [pet,pet2].forEach(q=>{if(q&&q.swT>0)q.swT-=dt});peers.forEach(r=>(r.pets||[]).forEach(q=>{if(q.swT>0)q.swT-=dt}));
   finFxTick(dt); // Malrec's finale: the souls and the watching eye (js/malrec_finale.js)
+  if(moveHeld.length)moveFree();
   for(let i=fxo.length-1;i>=0;i--){const f=fxo[i];f.t+=dt;
     if(f.k==='bone'){if(f.home){f.tx=player.x;f.ty=player.y-8}const p=Math.min(1,f.t/f.life),bx=f.x0+(f.tx-f.x0)*p,by=f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*14;
       if(Math.random()<0.8*fk)parts.push({x:bx+fr(-1,1),y:by+fr(-1,1),vx:fr(-4,4),vy:fr(-6,2),t:0,life:fr(0.25,0.5),col:Math.random()<0.35?'#9a7cc8':'#cfc6ae'}); // bone dust and a thread of grave-light
@@ -296,6 +297,7 @@ function boneEnd(f,x,y){sfxMove('bone_hit',{x:x,y:y}); // sound: it cracks and s
 // the room's light like the mobs do.
 function fxDraw(){
   fxo.forEach(f=>{
+    if(f.k==='linger'){drawSprite(f.im,Math.round(f.x),Math.round(f.y)+1,f.dir,0,false);return}
     if(f.k==='crack'){const p=f.t/f.life;lx.fillStyle='#0e0b09';lx.globalAlpha=Math.max(0,1-p*p);
       f.seg.forEach(([cx,cy,len])=>{const n=Math.round(len*Math.min(1,p*4));for(let j=2;j<n;j++)lx.fillRect(Math.round(f.x+cx*j),Math.round(f.y+cy*j),1,1)});lx.globalAlpha=1}
     else if(f.k==='slash'){const p=f.t/f.life,base=Math.atan2(f.ay,f.ax);lx.fillStyle=f.col;
@@ -325,7 +327,7 @@ function fxDrawLit(){
     boneGlow(bx,by,5+p*5,0.12+p*0.18);
     if(Math.random()<(0.3+p*0.5)*fk){const a=fr(0,6.3),r=fr(8,14);parts.push({x:bx+Math.cos(a)*r,y:by+Math.sin(a)*r,vx:-Math.cos(a)*r*2.5,vy:-Math.sin(a)*r*2.5,t:0,life:0.35,col:'#b48cff'})}
     drawBone(bx,by,(-0.6-p*0.7)*m.dir,12)}
-  fxo.forEach(f=>{if(f.k==='wake')wakeDraw(f);else if(f.k==='sink')sinkDraw(f);else if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='rvol')rockVolleyDraw(f);else if(f.k==='bola')bolaDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f);else if(f.k==='imp')impDraw(f);else if(f.k==='sbolt')boltDraw(f)});
+  fxo.forEach(f=>{if(f.k==='wake')wakeDraw(f);else if(f.k==='sink')sinkDraw(f);else if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='knife')knifeDraw(f);else if(f.k==='rvol')rockVolleyDraw(f);else if(f.k==='avol')arrowVolleyDraw(f);else if(f.k==='bola')bolaDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f);else if(f.k==='imp')impDraw(f);else if(f.k==='sbolt')boltDraw(f)});
   fxo.forEach(f=>{
     if(f.k==='bone'){const pos=q=>{const p=Math.min(1,q/f.life);return[f.x0+(f.tx-f.x0)*p,f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*14]};
       const p=Math.min(1,f.t/f.life),[bx,by]=pos(f.t);
@@ -380,33 +382,55 @@ function monkLie(o,P){if(!P||!P.fdl)return null;return P.fdl[o.fdStill?0:Math.fl
 function monkRise(o,P,split){const k=split&&P&&P.ps?'ps':'fdup';if(P&&P[k])o.pose={k:k,t0:time,T:poseT(o.cls||CLS,k)}}
 // The leaps travel with the dash (Flying Kick, Tiger Leap, Crane Kick): the game moves you at the press, so the crouch is
 // drawn back where you jumped from and the chamber part way (PLAYER15.monk.tr). Returns the pixel offset for this frame.
-function leapOff(o){const p=o.pose,d=PLAYER15[o.cls||CLS],tr=p&&p.from&&d&&d.tr&&d.tr[p.k];if(!tr)return null;
+// A hop drawn in 8 directions (arm.sk[id].hop = seconds in the air: the Ranger's Disengage) glides the whole way instead.
+function leapOff(o){const p=o.pose,h=p&&p.from&&p.ab&&p8Own(o.cls||CLS,p.ab)&&PLAYER_DIRS[o.cls||CLS].arm.sk[p.ab].hop;
+  if(h){const f=Math.max(0,1-(time-p.t0)/h);return f?{dx:Math.round((p.from.x-o.x)*f),dy:Math.round((p.from.y-o.y)*f),up:Math.round(Math.sin(Math.PI*f)*6)}:null} // up: off the ground, his shadow stays down
+  const d=PLAYER15[o.cls||CLS],tr=p&&p.from&&d&&d.tr&&d.tr[p.k];if(!tr)return null;
   const T=p.T||poseT(o.cls||CLS,p.k)||[];let e=time-p.t0,i=0;while(i<T.length&&e>=T[i]){e-=T[i];i++}
   const f=tr[i]||0;if(!f)return null;return{dx:Math.round((p.from.x-o.x)*f),dy:Math.round((p.from.y-o.y)*f)}}
 const RSHOT=[0.13,0.16]; // a Ranger's bow shot: a longer draw so it can be seen, then the release (looks only; the hit is the same)
 // Which drawing a skill plays in 8 directions: its id, or a level 10+ upgrade's own (Whirlwind spins, plain Cleave doesn't).
 function skillMove(a){if(a.id==='cleave'&&a.threatX||a.id==='dstrike'&&a.radius>30)return 'whirl'; // Whirlwind, Divine Storm
+  if(a.kind==='song'&&a.id!=='discord')return 'strum'; // the Bard starts every song with one shared strum; Discord has its own, harsher
   return (a.id==='dstrike'||a.id==='dcleave')&&a.single?'heavy':a.id} // Crusader Strike, Rending Blow: one big hit
 // An instant spell with its own drawn move (Lay on Hands, Harm Touch, the Paladin's Taunt) plays that instead of the shared cast
 // hold. Returns its timing or null. p8Casts: the class has casts drawn in 8 directions (the knights have no older cast pose).
 function spellMove(cls,id){return p8Own(cls,id)?PLAYER_DIRS[cls].arm.sk[id].T:null}
+// A Bard with a lute keeps it in his hands for a whole song move, even mid-fight (js/render.js p8Gear draws his playing set until
+// strumT; without a lute it changes nothing). An attack ends it at once. o: you or another player.
+function songHold(o,cls,id,T){const L=PLAYER_DIRS[cls].L,K=L&&L.arm&&L.arm.sk;if(K&&K[id])o.strumT=time+T.reduce((a,b)=>a+b,0)}
 // A spell's own move lights the weapon's tip through its wind-up like any cast, when its drawing asks for it (sk[id].glow).
-function spellLight(o,cd){const p=o.pose;if(PLAYER_DIRS[o.cls||CLS].arm.sk[p.ab].glow){cd.r=p.rel;p.cd=cd}}
-function p8Casts(cls){const D=P8_ON&&typeof PLAYER_DIRS!=='undefined'&&PLAYER_DIRS[cls];return !!(D&&D.arm.cx)}
+// rel: the light peaks this many seconds in, when the wind-up is more than one beat (Detonate's closing fist); else after the first beat.
+function spellLight(o,cd){const p=o.pose,K=PLAYER_DIRS[o.cls||CLS].arm.sk[p.ab];if(K.glow){cd.r=K.rel||p.rel;p.cd=cd}}
+// A spell's effect waits for its drawn move (sk[id].fx = seconds until the staff lands, the hand opens, the strum): the sparks, rings
+// and numbers it makes at the press come out then. Looks only: damage, healing and every roll happen at the press as before.
+// moveWait: where the effect lists stood just before the spell. moveHold: takes what it added. moveFree: lets it out.
+const moveHeld=[];
+function moveWait(a,q){const K=!logMute&&p8Own(CLS,skillMove(a))&&PLAYER_DIRS[CLS].arm.sk[skillMove(a)];return K&&K.fx?{d:K.fx,L:[parts,floats,fxo].map(l=>[l,l.length]),g:grounds[0],q:a.kind==='detonate'&&q}:null}
+function moveHold(w){if(!w||!player.pose||player.pose.t0!==time)return;
+  moveHeld.push({at:time+w.d,z:zoneId,L:w.L.map(([l,n])=>[l,l.splice(Math.min(n,l.length))])});
+  const g=grounds[0];if(g&&g!==w.g)g.show=time+w.d; // the totem and its ring appear as it hits the ground
+  if(w.q&&IMG[w.q.img])fxo.push({k:'linger',im:IMG[w.q.img],x:w.q.x,y:w.q.y,dir:w.q.dir||1,t:0,life:w.d})} // the pet stands there until his hand opens
+function moveFree(){for(let i=moveHeld.length-1;i>=0;i--){const h=moveHeld[i];if(time<h.at&&zoneId===h.z)continue;moveHeld.splice(i,1);if(zoneId===h.z)h.L.forEach(([l,q])=>q.forEach(x=>l.push(x)))}}
+// id: a class with no shared cast hold can still have one spell drawn its own way (arm.cs: the Ranger's Salve).
+function p8Casts(cls,id){const D=P8_ON&&typeof PLAYER_DIRS!=='undefined'&&PLAYER_DIRS[cls];return !!(D&&(D.arm.cx||D.arm.cs&&D.arm.cs[id]))}
 // Throw Stone: seconds from the button to the stone leaving his hand (his wind-up), and in the air (owner, Dec 15: a real stone, not a line).
 const STONE_WAIT=0.28,STONE_FLY=0.18;
 function animPlayer(a,t){if(logMute||!a)return;
+  {const q=player.pose,A=typeof PLAYER_DIRS!=='undefined'&&PLAYER_DIRS[CLS]&&PLAYER_DIRS[CLS].arm;if(q&&q.cd&&a===ABI[loadout[0]]&&A&&A.cs&&A.cs[q.cd.id]&&time-q.t0<0.25)return} // the arms-up finish of Raise Bones shows before his own attack carries on
   const main=a===ABI[loadout[0]],phys=(a.melee||a.shot)&&(a.tgt||a.kind==='cleave'); // weapon moves that hit enemies (not Bandage)
-  if(phys)player.fightT=time; // the Bard slings his lute on his back while he fights (render.js offKey); set first so this swing uses those frames
+  if(phys){player.fightT=time;player.strumT=0} // the Bard slings his lute on his back while he fights (render.js offKey); set first so this swing uses those frames
   const im=playerImg(),P=im&&im.poses;if(!P)return;
   // Which pose: knights chop for the main attack and thrust for abilities; robe classes lift the staff for a melee main
   // attack (the Cleric's main pose is his sideways mace swat, owner Nov 29) and cast for spells; everyone else has one pose
   // for any weapon attack.
   let k=null;
   if(phys)k=!main&&P.skill?'skill':P.main?'main':null;
-  else if(P.cast||p8Casts(CLS))k='cast';
+  else if(P.cast||p8Casts(CLS,a.id))k='cast';
   const own=!phys&&!(a.cast>0)&&spellMove(CLS,skillMove(a));
-  if(own){player.pose={k:'skill',t0:time,T:own,ab:skillMove(a),rel:own[0],face:0};spellLight(player,castHoldPose(a,true,castAimed(a),glowLv(a)).cd);player.flash=null;if(a.tgt&&t&&t!==player)player.pose.at=[t.x,t.y];return}
+  if(own){player.pose={k:'skill',t0:time,T:own,ab:skillMove(a),rel:own[0],face:0};if(PLAYER_DIRS[CLS].arm.sk[player.pose.ab].hop)player.pose.from={x:player.x,y:player.y};songHold(player,CLS,skillMove(a),own);spellLight(player,castHoldPose(a,true,castAimed(a),glowLv(a)).cd);player.flash=null;if(a.tgt&&t&&t!==player)player.pose.at=[t.x,t.y];
+    if(a.kind==='detonate'&&pet&&(pet.x!==player.x||pet.y!==player.y))player.p8v=player.pose.v=p8Dir(pet.x-player.x,pet.y-player.y); // Detonate points at the pet (looks only)
+    return}
   if(phys&&a.id==='stab'&&P.dbl)k='dbl'; // the Rogue's Stab: the far hand stabs forward with the main dagger, then the near hand stabs diagonally down with the off-hand item (owner, Nov 29)
   if(phys)k=punchPose(player,k,main,CLS,inv.equip.offhand,P,!!a.shot); // bare hands: the shared punch cycle and the Rogue's uppercut
   const mm=monkMove(a,P);if(mm)k=mm; // the Monk's own move for each ability (above)
@@ -423,7 +447,7 @@ function animPlayer(a,t){if(logMute||!a)return;
   // Weapon aura in the class colour on every weapon hit, never bare-handed (owner, Nov 28); no aura on the Bard's rapier
   // draw (at his hip it read as a red orb). How big it gleams is set a moment later by the hit itself (swingHit).
   if(WEAPON_GLOW&&phys&&!(a.beam&&!a.shot)&&weaponShown()&&CLS!=='bard'){const T=player.pose.T||PPOSE[k];player.aura={t0:time,tier:0,w:T[0]}} // w: the wind-up; the glow only shows from the strike on (owner, v0.210)
-  if(phys){const T=player.pose.T||PPOSE[k],at=poseHits(CLS,k,T);player.swing={t0:time,wk:swingKind(a),del:at[0]+(a.shot&&hasBow()?ARROW_T:a.id==='throw'?STONE_FLY:0),at:at,hits:[]};
+  if(phys){const T=player.pose.T||PPOSE[k],at=poseHits(CLS,k,T);player.swing={t0:time,wk:swingKind(a),del:at[0]+(a.shot&&hasBow()?ARROW_T:a.id==='throw'?STONE_FLY:a.id==='knife'&&p8Own(CLS,'knife')?KNIFE_FLY:0),at:at,hits:[]};
     if(k==='pdblb')player.swing.wk2='fist';else if(k==='dbl')player.swing.wk2=offLook(CLS,inv.equip.offhand)?'dagger':'fist'} // the down stab is the near hand: its off-hand dagger nicks, an empty fist puffs (Art v0.238)
   if(k==='cast'&&!(a.cast>0)&&!a.melee)player.flash={a:a,t0:time}; // instant spell: a short glow at the staff tip, sized by its mana
   if(main||!a.melee||bareHanded())return; // plain main attack; spells keep their own looks; bare-handed punches stay plain (owner, Nov 28)
@@ -507,7 +531,7 @@ function castHoldPose(a,inst,aimed,tier,col,bolt,sum){bolt=bolt!=null?!!bolt:isS
   const r0=sum===1?CX_HOLD.sumRaise:0; // a summon raises and lowers with its own upright frames (the Magician's scepter)
   if(!inst)return{k:'cx',t0:time,T:[CASTD.rel,CASTD.follow],fi:[rf,r0],rel:0,cd:cd};
   cd.r=CASTD.raise+h;return{k:'cx',t0:time,T:[CASTD.raise,h,CASTD.rel,CASTD.follow],fi:[r0,-1,rf,r0],rel:CASTD.raise+h,cd:cd}}
-function castPose(a,P){if(!P.cx&&!p8Casts(CLS))return false;player.pose=castHoldPose(a,!(a.cast>0),castAimed(a),glowLv(a));player.flash=null;return true}
+function castPose(a,P){if(!P.cx&&!p8Casts(CLS,a&&a.id))return false;player.pose=castHoldPose(a,!(a.cast>0),castAimed(a),glowLv(a));player.flash=null;return true}
 // A pose frame from a frame list (fi, -1 = the living hold) or null when it is over. o: you or another player.
 function cxFrame(o,P){const i=cxIdx(o);return i<0?null:P[o.pose.k][i]}
 // The same as a frame number (CX_HOLD), or -1 when it is over: the 8-direction casts draw it their own way (js/render.js p8Cast).
@@ -594,8 +618,8 @@ function swingHit(m,dmg,crit){if(!logMute)rockTier(m,dmg,crit);const s=player.sw
   const dx=m.x-player.x,dy=m.y-player.y,d=Math.hypot(dx,dy)||1,img=IMG[m.def.img],h=Math.min(22,(img&&img.h)||14);
   const w=Math.min(10,((img&&img.w)||12)>>1),near={fist:1,mace:1,rapier:1,dagger:0.5}[n&&s.wk2?s.wk2:s.wk]||0; // fists, mace heads and the rapier's tip land on the near side; cuts and stabs mid-body
   const wk=n&&s.wk2?s.wk2:s.wk; // the double stab's second landing is the other hand
-  fxo.push({k:'imp',wk:wk,m:m,ox:-dx/d*Math.max(0,w-3)*near,oy:-Math.round(h*0.5),ux:dx/d,uy:dy/d,dir:dx<0?-1:1,tier:tier,t:-Math.max(0,(n&&s.at&&s.at[n]!=null?s.at[n]:s.del+n*0.07)-late),life:IMP_LIFE[wk][tier],sd:Math.random()*6});
-  if(ATKT)return Math.max(0,(n&&s.at&&s.at[n]!=null?s.at[n]:s.del+n*0.07)-late)} // ?atkt: how long your number waits for the strike frame (combat.js hitMob)
+  fxo.push({k:'imp',wk:wk,m:m,ox:-dx/d*Math.max(0,w-3)*near,oy:-Math.round(h*0.5),ux:dx/d,uy:dy/d,dir:dx<0?-1:1,tier:tier,t:-Math.max(0,(n&&s.at&&s.at[n]!=null?s.at[n]:s.del+n*0.07)+(s.hop||0)-late),life:IMP_LIFE[wk][tier],sd:Math.random()*6});
+  if(ATKT)return Math.max(0,(n&&s.at&&s.at[n]!=null?s.at[n]:s.del+n*0.07)+(s.hop||0)-late)} // ?atkt: how long your number waits for the strike frame (combat.js hitMob)
 // The spear's puncture rims: a plus (reads as a dot), a 5x5 circle, a 7x7 circle.
 const SPEAR_RING=[[[0,-1],[1,0],[0,1],[-1,0]],[[-1,-2],[0,-2],[1,-2],[2,-1],[2,0],[2,1],[1,2],[0,2],[-1,2],[-2,1],[-2,0],[-2,-1]],
   [[-1,-3],[0,-3],[1,-3],[2,-2],[3,-1],[3,0],[3,1],[2,2],[1,3],[0,3],[-1,3],[-2,2],[-3,1],[-3,0],[-3,-1],[-2,-2]]];
@@ -660,6 +684,22 @@ function rockToss(t,o){const keep=rockPend,p=o||player,img=IMG[t.def&&t.def.img]
 function stoneToss(t,o){const keep=rockPend;rockToss(t);const f=rockPend;f.t=-STONE_WAIT;f.fl=STONE_FLY;f.life=STONE_FLY+ROCK_LIFE[2];
   const p=o||player,dx=t.x-p.x,dy=t.y-p.y,n=Math.hypot(dx,dy)||1;f.x0=p.x+dx/n*7;f.y0=p.y-11+dy/n*7;f.ox=(t.x<p.x?1:-1)*Math.abs(f.ox);f.dir=t.x<p.x?-1:1;
   if(o){f.life=STONE_FLY+ROCK_LIFE[0];rockPend=keep}}
+// The Rogue's Throwing Knife (Dec 15): a small knife spinning through the air, leaving his hand when his drawn throw snaps out, in
+// place of the old plain line; then it skips on to each mob it bounces to, one after the other, and their numbers wait for it too
+// (swing.hop, swingHit). Only while his drawn throw is in (p8Own), else the line stays. o: you, or another player (js/net.js).
+const KNIFE_FLY=0.18,KNIFE_HOP=0.11;
+function knifeWait(o){const p=o||player,A=PLAYER_DIRS[o?o.cls:CLS].arm,armed=o?o.w:weaponShown();return(!armed&&A.ske&&A.ske.knife||A.sk.knife).T[0]}
+function knifeAt(t){const img=IMG[t.def&&t.def.img];return Math.round(Math.min(22,(img&&img.h)||14)*0.5)}
+function knifeToss(t,o){const p=o||player,dx=t.x-p.x,dy=t.y-p.y,n=Math.hypot(dx,dy)||1;
+  fxo.push({k:'knife',m:t,x0:p.x+dx/n*9,y0:p.y-9+dy/n*7,oy:-knifeAt(t),t:-knifeWait(o),life:KNIFE_FLY,dir:dx<0?-1:1})}
+function knifeHop(a,b,i){fxo.push({k:'knife',m:b,x0:a.x,y0:a.y-knifeAt(a),oy:-knifeAt(b),t:-(knifeWait()+KNIFE_FLY+i*KNIFE_HOP),life:KNIFE_HOP,dir:b.x<a.x?-1:1})}
+function knifeDraw(f){if(f.t<0)return;const p=Math.min(1,f.t/f.life),x=f.x0+(f.m.x-f.x0)*p,y=f.y0+(f.m.y+f.oy-f.y0)*p-Math.sin(Math.PI*p)*2,
+    a=Math.floor(f.t/0.03)*Math.PI/4*f.dir,c=Math.round(Math.cos(a)),s=Math.round(Math.sin(a)); // an eighth of a turn at a time, so it stays crisp
+  lx.fillStyle='#0b0a0f';for(let i=-2;i<=3;i++){ipx(x+c*i-1,y+s*i);ipx(x+c*i+1,y+s*i);ipx(x+c*i,y+s*i-1);ipx(x+c*i,y+s*i+1)}
+  for(let i=-2;i<=3;i++){lx.fillStyle=i<0?'#8a5c38':i===0?'#8d8692':i===3?'#ffffff':'#d8d4e2';ipx(x+c*i,y+s*i)}}
+// Hide: with his drawn crouch he fades out while he sinks into his cape, instead of going see-through all at once. Looks only.
+function hideFade(o){const q=o.pose,cls=o.cls||CLS;if(!q||q.ab!=='hide'||!p8Own(cls,'hide'))return 0.4;
+  return Math.max(0.4,1-0.6*Math.max(0,time-q.t0-0.14)/0.3)}
 function rockTier(m,dmg,crit){if(!rockPend||rockPend.m!==m)return;let T=hitTier(m,dmg);if(impForce){T=impForce.tier;crit=!!impForce.crit}
   if(crit)T=Math.min(2,T+1);rockPend.tier=T;rockPend.life=rockPend.fl+ROCK_LIFE[T];rockPend=null}
 // The rock's hit marker at (x,y), q = 0..1 through it, T = size. Grey chips (dark, mid, light stone) fly out away from
@@ -677,11 +717,30 @@ function rockDraw(f){if(f.t<0)return;const m=f.m,tx=m.x+f.ox,ty=m.y+f.oy,p=Math.
     lx.fillStyle='#14121a';lx.fillRect(x-1,y-1,4,4);lx.fillStyle='#7a7882';lx.fillRect(x,y,2,2);lx.fillStyle='#a8a6b0';lx.fillRect(x,y,1,1);return}
   if(f===rockPend)rockPend=null; // landed without a hit (missed or resisted): smallest marker
   rockChips(tx,ty,f.tier,(f.t-f.fl)/(f.life-f.fl),f.sd,f.dir,m.y,m.x)}
+// Where a thrown handful or bola leaves: out from his chest toward the spot in 8 directions, a little above it; else the old side spot.
+function handOut(x,y,o){const p=o||player,z=!p8Own('ranger','ensnare')?null:o?peerMuzzle(o,{x:x,y:y}):p8Muzzle({x:x,y:y}); // once his throws are drawn in 8 directions
+  return z?[z[0],z[1]-3]:[p.x+p.dir*7,p.y-12]}
+// Volley with a bow (P8b, Dec 15; the owner wanted it to clearly go up, then rain down): three arrows climb off the bow in
+// quick succession (VUP.at = the releases in his drawing), then a handful falls across the circle and lands on each damage
+// tick (once a second), sticking for a moment. Looks only: Math.random, never rng(). g: your circle (the rain stops with it).
+const VUP={at:[0.13,0.28,0.43],fly:0.34,h:78,n:6,fall:0.2,stick:0.4};
+function arrowVolley(gx,gy,r,dur,g,o){const p=o||player,dx=gx-p.x,dy=gy-p.y,d=Math.hypot(dx,dy)||1,st=[];
+  for(let k=1;k<=Math.floor(dur);k++)for(let i=0;i<VUP.n;i++){const an=(i+Math.random()*0.8)/VUP.n*6.283,q=r*(i%2?fr(0.55,0.85):fr(0.1,0.45));
+    st.push({x:gx+Math.cos(an)*q,y:gy+Math.sin(an)*q*0.6,w:k+(i%3)*0.05})}
+  const c=o?o.cls:CLS,W=p8Own(c,'volley')&&PLAYER_DIRS[c].arm.sk.volley.v[p8Dir(dx,dy)].up||[dx/d*4,-20]; // up: where his bow hand is, from his feet
+  fxo.push({k:'avol',x0:p.x+W[0],y0:p.y+W[1],ux:dx/d*0.35,st:st,g:g||null,t:0,life:Math.floor(dur)+0.1+VUP.stick})}
+function arrowVolleyDraw(f){const px=(x,y,c)=>{lx.fillStyle=c;lx.fillRect(Math.round(x),Math.round(y),1,1)};
+  VUP.at.forEach(w=>{const p=(f.t-w)/VUP.fly;if(p<0||p>1)return;const y=f.y0-VUP.h*p,x=f.x0+f.ux*VUP.h*p;lx.globalAlpha=p>0.7?(1-p)/0.3:1; // climbing out of sight
+    px(x,y,'#d8dde4');for(let i=1;i<5;i++)px(x-f.ux*i,y+i,'#9a7448');px(x-f.ux*5,y+5,'#e8e2cf')});
+  lx.globalAlpha=1;if(f.g&&!grounds.includes(f.g)&&f.t<f.life-0.6)return;
+  f.st.forEach(s=>{const e=f.t-s.w+VUP.fall;if(e<0||e>VUP.fall+VUP.stick)return;const up=Math.max(0,1-e/VUP.fall)*46;
+    if(up>0){lx.globalAlpha=0.35;px(s.x,s.y,'#000')}lx.globalAlpha=e>VUP.fall+VUP.stick*0.6?0.5:1;
+    if(up>0)px(s.x,s.y-up,'#d8dde4');for(let i=1;i<4;i++)px(s.x,s.y-up-i,'#9a7448');px(s.x,s.y-up-4,'#e8e2cf')});lx.globalAlpha=1}
 // Volley with no bow (owner, Nov 29; v0.245: four, not five): small stones (3x3, half the Shoot rock) leave his hand a beat
 // apart, arc high over the area and land spread across it, each cracking into the smallest rock hit marker, with a dot of
 // shadow below it in the air. Looks only: the landing spots use Math.random, never rng(), and the damage is the area's as always.
 const RVOL={n:4,gap:0.04,fl:0.24,arc:9,dust:ROCK_LIFE[0]};
-function rockVolley(gx,gy,r,o){const p=o||player,x0=p.x+p.dir*7,y0=p.y-12,st=[];
+function rockVolley(gx,gy,r,o){const p=o||player,z=handOut(gx,gy,o),x0=z[0],y0=z[1],st=[];
   for(let i=0;i<RVOL.n;i++){const an=(i/RVOL.n)*Math.PI*2+Math.random()*0.9,d=r*(i?fr(0.3,0.7):0.1);
     st.push({tx:gx+Math.cos(an)*d,ty:gy+Math.sin(an)*d*0.6,w:i*RVOL.gap,arc:RVOL.arc+fr(-2,2),sd:Math.random()*6})}
   fxo.push({k:'rvol',x0:x0,y0:y0,st:st,t:0,life:RVOL.n*RVOL.gap+RVOL.fl+RVOL.dust})}
@@ -697,7 +756,7 @@ function rockVolleyDraw(f){f.st.forEach(s=>{const e=f.t-s.w;if(e<0)return;
 // sprite's real outline (top, middle, legs; each as wide as the body at that row), two weights hanging off the end, for as
 // long as the snare lasts. Looks only.
 const BOLA={fl:0.2,arc:4,spin:9,r:4,wrap:0.1}; // v0.247: two weights and a single rope (owner)
-function bolaToss(t,o){const p=o||player;fxo.push({k:'bola',m:t,o:o?1:0,x0:p.x+p.dir*7,y0:p.y-12,t:0,fl:BOLA.fl,life:BOLA.fl+30})}
+function bolaToss(t,o){const z=handOut(t.x,t.y,o);fxo.push({k:'bola',m:t,o:o?1:0,x0:z[0],y0:z[1],t:0,fl:BOLA.fl,life:BOLA.fl+30})}
 function bolaWeight(x,y){lx.fillStyle='#0b0a0f';lx.fillRect(x-1,y-1,3,3);lx.fillStyle='#a8a6b0';lx.fillRect(x,y,1,1)} // 3x3: a dark ring, a light middle
 function bolaCord(x1,y1,x2,y2){const n=Math.max(Math.abs(x2-x1),Math.abs(y2-y1));lx.fillStyle='#c8b07a';
   for(let i=0;i<=n;i++)lx.fillRect(Math.round(x1+(x2-x1)*i/(n||1)),Math.round(y1+(y2-y1)*i/(n||1)),1,1)}
@@ -729,6 +788,7 @@ function bolaDraw(f){const m=f.m,img=IMG[m.def&&m.def.img],tx=m.x,ty=m.y-6;
 function songNote(a,quiet,delay,o){const p=o||player;fxo.push({k:'wnote',x:p.x+p.dir*4,y:p.y-12,dir:p.dir,col:a.col,t:-(delay||0),life:quiet?1.2:1.0,s:Math.random()*6,q:!!quiet})}
 function songNotes(a,n){for(let i=0;i<n;i++)songNote(a,false,i*0.22);
   // With a lute (owner, Nov 28): a new song brings the lute back to his hands for a short strum, even mid-fight.
+  if(spellMove(CLS,skillMove(a)))return; // his 8-direction strum or whistle is already playing (animPlayer)
   if(CLS==='bard'&&inv.equip.offhand&&ITEMS[inv.equip.offhand]){player.strumT=time+0.5;player.pose={k:'strum',t0:time,T:[0.3,0.2]}}}
 function whistleIdle(dt){const s=player.songs;if(!s||!s.length||player.dead||player.fd>0){player.whT=1.5;return}
   player.whT=(player.whT||2)-dt;if(player.whT<=0){player.whT=fr(2.5,5);songNote(ABI[s[Math.floor(Math.random()*s.length)]],true)}}
@@ -744,7 +804,10 @@ function noteDraw(f){if(f.t<0)return;const p=f.t/f.life,x=Math.round(f.x+f.dir*p
 // target: a 4-pixel shaft with a steel head (tinted for a special shot, e.g. Ensnaring Shot's teal), then it's gone.
 const ARROW_T=0.12; // seconds the arrow is in the air
 const peerMuzzle=(p,t)=>{const dx=t.x-p.x,dy=t.y-p.y,n=Math.hypot(dx,dy)||1;return[p.x+dx/n*8,p.y-9+dy/n*7]}; // where a teammate's shot leaves (same spot as p8Muzzle)
-function arrowFly(t,tint,o){const m=o?peerMuzzle(o,t):p8Muzzle(t)||[player.x+player.dir*8,player.y-11];fxo.push({k:'arrow',x0:m[0],y0:m[1],tx:t.x,ty:t.y-6,t:-RSHOT[0],life:ARROW_T,col:tint||'#d8dde4'})}
+// low: a move drawn down on one knee (arm.sk[id].low, the Ranger's Ensnaring Shot) holds the bow that many pixels lower.
+function arrowFly(t,tint,o){const m=o?peerMuzzle(o,t):p8Muzzle(t)||[player.x+player.dir*8,player.y-11],p=(o||player).pose,c=o?o.cls:CLS;
+  if(p&&p.t0===time&&p.ab&&p8Own(c,p.ab)&&(o||p8Muzzle(t)))m[1]+=PLAYER_DIRS[c].arm.sk[p.ab].low||0;
+  fxo.push({k:'arrow',x0:m[0],y0:m[1],tx:t.x,ty:t.y-6,t:-RSHOT[0],life:ARROW_T,col:tint||'#d8dde4'})}
 function arrowDraw(f){if(f.t<0)return;const p=Math.min(1,f.t/f.life),dx=f.tx-f.x0,dy=f.ty-f.y0,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,
   x=f.x0+dx*p,y=f.y0+dy*p;lx.fillStyle='#9a7448';for(let i=1;i<4;i++)lx.fillRect(Math.round(x-ux*i),Math.round(y-uy*i),1,1);
   lx.fillStyle=f.col;lx.fillRect(Math.round(x),Math.round(y),1,1);lx.fillStyle='#e8e2cf';lx.fillRect(Math.round(x-ux*4),Math.round(y-uy*4),1,1)}

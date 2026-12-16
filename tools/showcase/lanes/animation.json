@@ -3,257 +3,453 @@
  "title": "Animation lane",
  "clips": [
   {
-   "version": "v0.615",
+   "version": "v0.624",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.615-bash-paladin-attack-slow.gif",
-   "title": "LIVE: Paladin, Holy Bash, slowed",
-   "note": "The Warrior's shield bash with the Paladin's own shield and mace."
-  },
-  {
-   "version": "v0.615",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.615-bash-paladin-attack.gif",
-   "title": "LIVE: Paladin, Holy Bash, true speed",
-   "note": "Same clip at game speed."
-  },
-  {
-   "version": "v0.615",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.615-taunt-paladin-attack-slow.gif",
-   "title": "LIVE: Paladin, Taunt, slowed",
-   "note": "The Warrior's taunt: shield up, banged twice. Side-on the mace stays below his chin so its big head never hides his face."
-  },
-  {
-   "version": "v0.615",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.615-taunt-paladin-attack.gif",
-   "title": "LIVE: Paladin, Taunt, true speed",
-   "note": "Same clip at game speed."
-  },
-  {
-   "version": "v0.615",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.615-divine-paladin-attack-slow.gif",
-   "title": "LIVE: Paladin, Divine Strike, slowed",
-   "note": "The big sweeping swing, with the mace. The level 14 upgrade Divine Storm uses the Warrior's full spin.",
+   "file": "v0.624-backstab-rogue-attack-slow.gif",
+   "title": "DRAFT: Rogue, Backstab (signature), slowed",
+   "note": "Drops low with both daggers swept back like wings, then drives both points in.",
    "ask": [
-    "Divine Strike uses the same big sweep as the Warrior's Cleave. Good, or should it look holier (for example the mace slammed into the ground)?"
-   ],
-   "answered": true
+    "1. Backstab's crouch is very quick (0.16 s). Hold it a touch longer (0.22 s) so it's easier to see? I recommend yes. Only the number pops a hair later; damage is the same."
+   ]
   },
   {
-   "version": "v0.615",
+   "version": "v0.624",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.615-divine-paladin-attack.gif",
-   "title": "LIVE: Paladin, Divine Strike, true speed",
+   "file": "v0.624-backstab-rogue-attack.gif",
+   "title": "DRAFT: Rogue, Backstab (signature), true speed",
    "note": "Same clip at game speed."
   },
   {
-   "version": "v0.615",
+   "version": "v0.624",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.615-crusader-paladin-attack-slow.gif",
-   "title": "LIVE: Paladin, Crusader Strike (the level 14 one-big-hit upgrade), slowed",
-   "note": "One heavy slanted smash with a wide trail."
+   "file": "v0.624-knife-rogue-attack-slow.gif",
+   "title": "DRAFT: Rogue, Throwing Knife, slowed",
+   "note": "A real spinning knife flies to the enemy instead of a line. With the bounce upgrade it skips from one enemy to the next."
   },
   {
-   "version": "v0.615",
+   "version": "v0.624",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.615-crusader-paladin-attack.gif",
-   "title": "LIVE: Paladin, Crusader Strike (the level 14 one-big-hit upgrade), true speed",
+   "file": "v0.624-gouge-rogue-attack-slow.gif",
+   "title": "DRAFT: Rogue, Gouge, slowed",
+   "note": "Comes up from a crouch and smashes the hilt into the enemy's face."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-rend-rogue-attack-slow.gif",
+   "title": "DRAFT: Rogue, Rend, slowed",
+   "note": "Both blades close on the enemy like scissors, then tear apart."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-evade-rogue-attack-slow.gif",
+   "title": "DRAFT: Rogue, Evade, slowed",
+   "note": "Ducks into a long sidestep, a dagger over his head."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-hide-rogue-attack-slow.gif",
+   "title": "DRAFT: Rogue, Hide, slowed",
+   "note": "Wraps himself in his cape and sinks into a dark bundle, fading out as he sinks instead of all at once."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-sprint-rogue-attack-slow.gif",
+   "title": "DRAFT: Rogue, Sprint, slowed",
+   "note": "A low crouch, then off with his head down and arms swept back."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-fkick-monk-attack-slow.gif",
+   "title": "DRAFT: Monk, Flying Kick (signature), slowed",
+   "note": "Same move and timing as before, now in every direction: crouch, fly in, kick, land low."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-fkick-monk-attack.gif",
+   "title": "DRAFT: Monk, Flying Kick (signature), true speed",
    "note": "Same clip at game speed."
   },
   {
-   "version": "v0.615",
+   "version": "v0.624",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.615-layhands-paladin-attack-slow.gif",
-   "title": "LIVE: Paladin, Lay on Hands, slowed",
-   "note": "New, his signature: mace on his back, his open hand pressed to his own chest with gold light round it.",
+   "file": "v0.624-tiger-monk-attack-slow.gif",
+   "title": "DRAFT: Monk, Tiger Leap (level 10+ upgrade), slowed",
+   "note": "The same leap, with a knee driven in."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-crane-monk-attack-slow.gif",
+   "title": "DRAFT: Monk, Crane Kick (level 10+ upgrade), slowed",
+   "note": "Both arms up through a hip-high kick, then a higher one. Two real hits."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-sweep-monk-attack-slow.gif",
+   "title": "DRAFT: Monk, Leg Sweep, slowed",
+   "note": "Drops low, a hand by the ground, one leg sweeping along the floor."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-flurry-monk-attack-slow.gif",
+   "title": "DRAFT: Monk, Flurry, slowed",
+   "note": "Five punches, left and right, each in a different spot. Five real hits."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-hundred-monk-attack-slow.gif",
+   "title": "DRAFT: Monk, Hundred Fists (level 10+ upgrade), slowed",
+   "note": "Seven fast punches with the last fists hanging in the air."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-whirling-monk-attack-slow.gif",
+   "title": "DRAFT: Monk, Whirling Flurry (level 10+ upgrade), slowed",
+   "note": "Two full spins, punching as he turns.",
    "ask": [
-    "Does Lay on Hands read, or should the gold light be bigger?"
-   ],
-   "answered": true
+    "2. Whirling Flurry used to flip front and back; now he spins through every direction. Keep the full spin? I recommend yes."
+   ]
   },
   {
-   "version": "v0.615",
+   "version": "v0.624",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.615-layhands-paladin-attack.gif",
-   "title": "LIVE: Paladin, Lay on Hands, true speed",
+   "file": "v0.624-dragon-monk-attack-slow.gif",
+   "title": "DRAFT: Monk, Dragon Strike, slowed",
+   "note": "Knee pulled high, then a heavy push kick."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-mend-monk-attack-slow.gif",
+   "title": "DRAFT: Monk, Mend, slowed",
+   "note": "One palm upright at his chest, eyes shut, one slow breath."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-deflect-monk-attack-slow.gif",
+   "title": "DRAFT: Monk, Deflect, slowed",
+   "note": "Crossed forearms, a palm sweep, then guard."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-ensnare-ranger-attack-slow.gif",
+   "title": "DRAFT: Ranger, Ensnaring Shot (signature), slowed",
+   "note": "Drops to one knee and draws low, with a teal cord on the arrow."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-ensnare-ranger-attack.gif",
+   "title": "DRAFT: Ranger, Ensnaring Shot (signature), true speed",
    "note": "Same clip at game speed."
   },
   {
-   "version": "v0.615",
+   "version": "v0.624",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.615-smite-paladin-attack-slow.gif",
-   "title": "LIVE: Paladin, Smite Undead (how both knights cast), slowed",
-   "note": "New: the knights had no casting pose at all until now. They use the same shared casting as the robes: weapon pointed at the enemy for attack spells, held high for heals and the Shadow Knight's skeleton.",
+   "file": "v0.624-ensnare-bare-ranger-attack-slow.gif",
+   "title": "DRAFT: Ranger, Ensnaring Shot with no bow, slowed",
+   "note": "He whirls the bola over his head and lets it go.",
    "ask": [
-    "The knights' weapon lights up while they cast, like a staff. Weapon hits still never glow. Keep the light on the weapon, or none for knights?"
-   ],
-   "answered": true
+    "3. The bola leaves the moment you press, so you only see the end of the whirl. Let him whirl it for about a quarter second first? I recommend yes, looks only."
+   ]
   },
   {
-   "version": "v0.615",
+   "version": "v0.624",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.615-smite-paladin-attack.gif",
-   "title": "LIVE: Paladin, Smite Undead (how both knights cast), true speed",
-   "note": "Same clip at game speed."
-  },
-  {
-   "version": "v0.615",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.615-darkcleave-shadowknight-attack-slow.gif",
-   "title": "LIVE: Shadow Knight, Dark Cleave, slowed",
-   "note": "The big sweeping swing with his sword."
-  },
-  {
-   "version": "v0.615",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.615-darkcleave-shadowknight-attack.gif",
-   "title": "LIVE: Shadow Knight, Dark Cleave, true speed",
-   "note": "Same clip at game speed."
-  },
-  {
-   "version": "v0.615",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.615-rending-shadowknight-attack-slow.gif",
-   "title": "LIVE: Shadow Knight, Rending Blow (the level 10 one-big-hit upgrade), slowed",
-   "note": "His own downward hack, heavier, with a wide trail."
-  },
-  {
-   "version": "v0.615",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.615-rending-shadowknight-attack.gif",
-   "title": "LIVE: Shadow Knight, Rending Blow (the level 10 one-big-hit upgrade), true speed",
-   "note": "Same clip at game speed."
-  },
-  {
-   "version": "v0.615",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.615-harmtouch-shadowknight-attack-slow.gif",
-   "title": "LIVE: Shadow Knight, Harm Touch, slowed",
-   "note": "New, his signature: sword on his back, his bare hand drawn back, then driven at the enemy, glowing red. The bolt leaves from his hand.",
+   "file": "v0.624-volley-ranger-attack-slow.gif",
+   "title": "DRAFT: Ranger, Volley, slowed",
+   "note": "Bow steep up, three quick shots climb away, then arrows rain on the circle. Each fall is a real damage tick.",
    "ask": [
-    "Harm Touch: is the bare red hand right for his signature move?"
-   ],
-   "answered": true
+    "4. Is that enough arrows for Volley, or should more rain down? I recommend keeping it: each fall you see is a real hit."
+   ]
   },
   {
-   "version": "v0.615",
+   "version": "v0.624",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.615-harmtouch-shadowknight-attack.gif",
-   "title": "LIVE: Shadow Knight, Harm Touch, true speed",
-   "note": "Same clip at game speed."
+   "file": "v0.624-volley-bare-ranger-attack-slow.gif",
+   "title": "DRAFT: Ranger, Volley with no bow, slowed",
+   "note": "A deep underarm scoop sends a handful of rocks up."
   },
   {
-   "version": "v0.615",
+   "version": "v0.624",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.615-siphon-shadowknight-attack-slow.gif",
-   "title": "LIVE: Shadow Knight, Siphon, slowed",
-   "note": "Same shared casting: the sword points at the enemy in every direction."
+   "file": "v0.624-rapid-ranger-attack-slow.gif",
+   "title": "DRAFT: Ranger, Rapid Fire, slowed",
+   "note": "Pulls a fan of three arrows from the quiver and sets his stance."
   },
   {
-   "version": "v0.615",
+   "version": "v0.624",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.615-siphon-shadowknight-attack.gif",
-   "title": "LIVE: Shadow Knight, Siphon, true speed",
-   "note": "Same clip at game speed."
+   "file": "v0.624-mark-ranger-attack-slow.gif",
+   "title": "DRAFT: Ranger, Hunter's Mark, slowed",
+   "note": "Hand to his brow, then two fingers pointed at the enemy."
   },
   {
-   "version": "v0.615",
+   "version": "v0.624",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.615-daze-cleric-attack-slow.gif",
-   "title": "LIVE: Cleric, Daze, slowed",
-   "note": "New: a rising backhand with the mace, the opposite way to his normal swat, so the stun looks different.",
+   "file": "v0.624-trap-ranger-attack-slow.gif",
+   "title": "DRAFT: Ranger, Spike Trap, slowed",
+   "note": "Bow on his back, down on one knee, setting it with both hands."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-disengage-ranger-attack-slow.gif",
+   "title": "DRAFT: Ranger, Disengage, slowed",
+   "note": "Leaps backward with his boots tucked and lands in a crouch. He now travels there instead of popping over."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-salve-ranger-attack-slow.gif",
+   "title": "DRAFT: Ranger, Salve, slowed",
+   "note": "Bow on his back, rubbing green salve along his forearm for the whole cast."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-crescendo-bard-attack-slow.gif",
+   "title": "DRAFT: Bard, Crescendo (signature), slowed",
+   "note": "One huge strum, then the lute swung up high with his arm flung wide. The sparks wait for the strum.",
    "ask": [
-    "Cleric's Daze: does it read as a different hit from his normal swing?"
-   ],
-   "answered": true
+    "5. Crescendo ends with the lute held up high. Keep that ending? I recommend yes."
+   ]
   },
   {
-   "version": "v0.615",
+   "version": "v0.624",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.615-daze-cleric-attack.gif",
-   "title": "LIVE: Cleric, Daze, true speed",
+   "file": "v0.624-crescendo-bard-attack.gif",
+   "title": "DRAFT: Bard, Crescendo (signature), true speed",
    "note": "Same clip at game speed."
   },
   {
-   "version": "v0.615",
+   "version": "v0.624",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.615-light-cleric-attack-slow.gif",
-   "title": "LIVE: Cleric, Holy Light, slowed",
-   "note": "He aims his mace at the enemy in all 8 directions now, like the robes."
+   "file": "v0.624-crescendo-bare-bard-attack-slow.gif",
+   "title": "DRAFT: Bard, Crescendo with no lute, slowed",
+   "note": "Arms gathered in, then thrown wide, head back."
   },
   {
-   "version": "v0.615",
+   "version": "v0.624",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.615-light-cleric-attack.gif",
-   "title": "LIVE: Cleric, Holy Light, true speed",
+   "file": "v0.624-smend-bard-attack-slow.gif",
+   "title": "DRAFT: Bard, starting a song (all songs but Discord share it), slowed",
+   "note": "A big sweep across the strings with a dip and a foot tap. His rapier stays at his hip."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-smend-bare-bard-attack-slow.gif",
+   "title": "DRAFT: Bard, starting a song with no lute, slowed",
+   "note": "A hand to his mouth, whistling with a bob."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-discord-bard-attack-slow.gif",
+   "title": "DRAFT: Bard, Discord, slowed",
+   "note": "Cap pulled low, leaning in, two harsh hacks at the strings."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-lullaby-bard-attack-slow.gif",
+   "title": "DRAFT: Bard, Lullaby, slowed",
+   "note": "Lute held close, eyes shut, a slow sway toward the enemy."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-nova-wizard-attack-slow.gif",
+   "title": "DRAFT: Wizard, Frost Nova (signature), slowed",
+   "note": "Staff up in both hands, then its foot slammed down. The damage number waits for the slam."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-nova-wizard-attack.gif",
+   "title": "DRAFT: Wizard, Frost Nova (signature), true speed",
    "note": "Same clip at game speed."
   },
   {
-   "version": "v0.615",
+   "version": "v0.624",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.615-heal-cleric-attack-slow.gif",
-   "title": "LIVE: Cleric, Greater Heal, slowed",
-   "note": "Mace held high for heals, whichever way he faces."
+   "file": "v0.624-raise-necro-attack-slow.gif",
+   "title": "DRAFT: Necromancer, Raise Bones (signature), slowed",
+   "note": "Hunched over, clawing at the ground for the whole cast, then both arms fly up as the skeleton appears.",
+   "ask": [
+    "6. While both hands are busy, the Necromancer's skull and the Wizard's orb hang at the belt. OK? I recommend yes."
+   ]
   },
   {
-   "version": "v0.615",
+   "version": "v0.624",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.615-heal-cleric-attack.gif",
-   "title": "LIVE: Cleric, Greater Heal, true speed",
+   "file": "v0.624-raise-necro-attack.gif",
+   "title": "DRAFT: Necromancer, Raise Bones (signature), true speed",
+   "note": "Same clip at game speed."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-flash-enchanter-attack-slow.gif",
+   "title": "DRAFT: Enchanter, Color Flash (signature), slowed",
+   "note": "Arms pulled in tight, then thrown wide in a ring of coloured specks."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-flash-enchanter-attack.gif",
+   "title": "DRAFT: Enchanter, Color Flash (signature), true speed",
+   "note": "Same clip at game speed."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-detonate-magician-attack-slow.gif",
+   "title": "DRAFT: Magician, Detonate (signature), slowed",
+   "note": "He closes a glowing fist and flings it open. The pet now stays until his hand opens, then blows up."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-detonate-magician-attack.gif",
+   "title": "DRAFT: Magician, Detonate (signature), true speed",
+   "note": "Same clip at game speed."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-root-druid-attack-slow.gif",
+   "title": "DRAFT: Druid, Rootgrip (signature), slowed",
+   "note": "Crouches, drives the foot of his crook into the ground and levers it over."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-root-druid-attack.gif",
+   "title": "DRAFT: Druid, Rootgrip (signature), true speed",
+   "note": "Same clip at game speed."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-totem-shaman-attack-slow.gif",
+   "title": "DRAFT: Shaman, Venom Totem (signature), slowed",
+   "note": "Lifts the totem high and slams it down with both hands. The ring appears on the slam."
+  },
+  {
+   "version": "v0.624",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.624-totem-shaman-attack.gif",
+   "title": "DRAFT: Shaman, Venom Totem (signature), true speed",
    "note": "Same clip at game speed."
   }
  ]

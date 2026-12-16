@@ -696,7 +696,7 @@ const durX=d=>Math.max(0.25,Math.min(1.5,1-0.15*d)); // d = mob level minus your
 const durMult=m=>durX(m.lv-player.lvl);
 function applyAbility(a,t,fromHide){
   const before={hp:player.hp,x:player.x,y:player.y,pet:pet&&!pet.charm?{x:pet.x,y:pet.y}:null};
-  const r=applyAbilityCore(a,t,fromHide);boltHold(); // a spell bolt keeps its sparks until it lands (looks only, js/anim.js)
+  const wait=moveWait(a,pet),r=applyAbilityCore(a,t,fromHide);moveHold(wait);boltHold(); // a spell bolt keeps its sparks until it lands (looks only, js/anim.js)
   if(r==='miss')return;
   pinkTricks(a,t,before);
 }
@@ -740,7 +740,8 @@ function applyAbilityCore(a,t,fromHide){
     const rock=a.shot&&!hasBow(),bare=rock||a.melee||a.shot; // owner (Nov 28): no generic hit sparkles on any weapon hit (punch, sword, rapier, arrow, rock); each attack gets its own impact look later
     const arrow=a.shot&&!rock; // with a bow: a real arrow flies from the bow at the release (owner, Nov 28), not a line
     // Spells fly as a bolt from the staff head to the target (looks only, js/anim.js spellBolt); weapon throws keep the line.
-    if(a.beam&&a.id==='throw'){if(!logMute)stoneToss(t)}
+    const spin=a.id==='knife'&&p8Own(CLS,'knife'); // the Rogue's knife: a real one in the air, not a line (js/anim.js knifeToss)
+    if(a.beam&&a.id==='throw'){if(!logMute)stoneToss(t)}else if(spin){if(!logMute)knifeToss(t)}
     else if(a.beam&&!rock&&!arrow&&!(isSpellBolt(a)&&(boltNew=spellBolt(player,t,a.beam,glowLv(a)))))beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});
     if(rock&&!logMute)rockToss(t);if(arrow&&!logMute)arrowFly(t);
     hitBurst(t.x,t.y-6,a.beam||a.col,6,bare);
@@ -762,8 +763,9 @@ function applyAbilityCore(a,t,fromHide){
     else for(let h=0;h<(a.hits||1)&&!t.dead;h++)if(hitLands(t,a))hitMob(t,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult*x,a.shatter?'shatter':'direct',a.name);
     // Throwing Knife bounce (owner, Nov 30: the Rogue's answer to adds like Gnawbone's rats): the knife skips on to the
     // nearest a.bounce.n other mobs already fighting you (never pulls a pack: it's the Rogue's pull) within a.bounce.r of the target, each hit for a.bounce.x of the damage.
-    if(a.bounce){let from=t;mobs.filter(m=>m!==t&&!m.dead&&!m.vanished&&m.threat&&m.threat.p>0&&dist(m,t)<=a.bounce.r).sort((p,q)=>dist(p,t)-dist(q,t)).slice(0,a.bounce.n).forEach(m=>{
-      if(a.beam)beams.push({x1:from.x,y1:from.y-6,x2:m.x,y2:m.y-6,t:0,col:a.beam});from=m;
+    if(a.bounce){let from=t;mobs.filter(m=>m!==t&&!m.dead&&!m.vanished&&m.threat&&m.threat.p>0&&dist(m,t)<=a.bounce.r).sort((p,q)=>dist(p,t)-dist(q,t)).slice(0,a.bounce.n).forEach((m,i)=>{
+      if(spin){if(!logMute)knifeHop(from,m,i);if(player.swing)player.swing.hop=(i+1)*KNIFE_HOP}
+      else if(a.beam)beams.push({x1:from.x,y1:from.y-6,x2:m.x,y2:m.y-6,t:0,col:a.beam});from=m;
       hitMob(m,abVal(a,'dmg')*a.bounce.x*rr(ROLL.hit[0],ROLL.hit[1])*(1-m.def.armor)*mult,'direct',a.name)})}
     if(a.melee)bladesong(t); // Bladesong (Bard fork): melee also nicks a mob beside the target
     if(a.weak&&!t.dead)weaken(t,a.weak,a.weakT); // Judgment (Cleric fork)
@@ -864,6 +866,7 @@ function applyAbilityCore(a,t,fromHide){
   else if(a.kind==='ground'){const gx=a.tgt&&t?t.x:player.x,gy=a.tgt&&t?t.y:player.y;grounds.length=0;
     grounds.push({x:gx,y:gy,r:a.radius,t:at(a.dur,a),next:a.tick||1,every:a.tick||1,heal:a.heal?abVal(a,'heal')*mult:0,dmg:abVal(a,'dmg')*mult,all:!!a.all,totem:!!a.totem,sanct:a.sanct||0,pin:a.pin||0,team:a.team||0,pinned:[],one:a.one||0,name:a.name,col:a.col});
     if(a.bow&&!hasBow()&&!logMute&&a.tgt&&t)rockVolley(gx,gy,a.radius); // no bow: a handful of thrown rocks (owner, Nov 29; looks only)
+    else if(a.bow&&!logMute&&a.tgt&&t&&p8Own(CLS,a.id))arrowVolley(gx,gy,a.radius,at(a.dur,a),grounds[0]); // with a bow: up, then down on every tick (looks only)
     burst(gx,gy,a.col,16,true);log(a.bow&&!hasBow()?'Rocks rain down on the area.':a.msg||'You consecrate the ground. Stand in it to heal; undead that step in burn.',a.col);if(a.tgt&&t)engage(t);}
   // Ranger's Spike Trap: set at your feet; the first mob to step in takes a big hit and bleeds. Two at most.
   else if(a.kind==='trap'){if(traps.length>=2)traps.shift();traps.push({x:player.x,y:player.y,t:60,dmg:abVal(a,'dmg')*mult,bleed:at(a.bleed,a)*mult,bleedT:a.bleedT||12,blast:a.blast||0,knock:a.knock||0,name:a.name});burst(player.x,player.y,a.col,8);log('You set a '+a.name+' at your feet. Lead a mob over it.','#cfc8b2');}
