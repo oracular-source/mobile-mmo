@@ -359,7 +359,7 @@ body.land #banner{top:auto;bottom:10px}
 /* Big desktop screens (PC check, Nov 29): js/render.js uiScale() adds "pcz" and --uiz on a large screen with a mouse.
    Only the HUD, buttons and windows grow; the game picture is never zoomed (it stays crisp). The map window keeps its
    own size because its drag and zoom maths work in plain screen pixels. Phones never get "pcz". */
-body.pcz #hud,body.pcz #controls,body.pcz #toggles,body.pcz #topbtns,body.pcz #mm,body.pcz #log,body.pcz #logpanel,
+body.pcz #hud,body.pcz #controls,body.pcz #toggles,body.pcz #topbtns,body.pcz #mm,body.pcz #fps,body.pcz #log,body.pcz #logpanel,
 body.pcz #castbar,body.pcz #qchip,body.pcz #banner,body.pcz #deathUI,body.pcz #pickUI,body.pcz #promptUI,
 body.pcz #devbtn,body.pcz .modal:not(#mapUI)>.card{zoom:var(--uiz)}
 /* The keyboard key on each spell button, only on a computer with a mouse (body.mouse, js/render.js). */

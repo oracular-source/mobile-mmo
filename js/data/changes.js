@@ -4,7 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 15',items:[
-    'The game runs much faster, most of all on a PC or a big screen: the world is painted far more cheaply and looks the same. There is no frame limit; it goes as high as your monitor does.',
+    'Walking glides smoothly again, and the frames-per-second number now shows on the minimap on a PC too. There is no frame limit: it goes as high as your monitor does.',
     'A small frames-per-second number sits in the corner of the minimap while we test: plain when the game runs smoothly, amber under 45, red under 30. Turn it off under Menu, Settings, More settings.',
     'Walk about 5 steps away from someone who is talking and the talk closes; come back and they start from the top. Nothing they say is posted in the chat twice, and the wizard only calls you back once.',
     'Playing in a group: when you are not the host, your stuns, roots, slows and sleeps no longer fail to stick now and then.',

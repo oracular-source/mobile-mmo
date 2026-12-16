@@ -12,20 +12,8 @@ function fpsTick(ts){const on=settings.fps&&!FILMING;
   const m=$('mm'),b=$('topbtns'),mm=m.offsetParent!==null,t=f+(mm?'':'!')+'|'+(mm?m.offsetLeft+m.offsetTop:b.offsetLeft+b.offsetTop);if(t===fpsTxt)return;fpsTxt=t;
   fpsEl.textContent=f;fpsEl.className=f<30?'bad':f<45?'low':'';fpsEl.style.display='block';
   fpsEl.style.left=(mm?m.offsetLeft+4:b.offsetLeft-30)+'px';fpsEl.style.top=(mm?m.offsetTop+4:b.offsetTop)+'px'}
-// How finely the world is painted (OPT1; WQ in js/render.js). 3 looks smoothest; 2 is about half the work, which matters where the
-// browser paints without the graphics card. So once things settle: time a second and a half at 3, the same at 2, and keep 2 only if
-// it's clearly faster. A screen that already keeps up shows no difference and stays at 3. Tried again when the window changes size.
-const wqt={st:0,t:0,n:0,a:0};
-function wqTick(ts){const W=wqt;if(W.st>3||FILMING||/[?&]debug\b/.test(location.search))return;
-  if(!running||document.hidden||buildJob||prebuildQ.length||zoomEase||ts-last>400){if(W.st>1)WQ=3;W.st=0;W.t=0;W.n=0;return} // something else is going on: start over
-  W.t+=ts-last;W.n++;
-  if(W.st===0&&W.t>3000){W.st=1;W.t=W.n=0}
-  else if(W.st===1&&W.t>1500){W.a=W.n/W.t;W.st=2;W.t=W.n=0;WQ=2}
-  else if(W.st===2&&W.t>300){W.st=3;W.t=W.n=0}
-  else if(W.st===3&&W.t>1500){if(W.n/W.t<W.a*1.15)WQ=3;W.st=4}}
-window.addEventListener('resize',()=>{wqt.st=0;wqt.t=0;wqt.n=0;WQ=3});
 function loop(ts){
-  fpsTick(ts);wqTick(ts);const dt=Math.min(0.05,(ts-last)/1000||0);last=ts;fk=dt>0?Math.min(1,dt*60):1;
+  fpsTick(ts);const dt=Math.min(0.05,(ts-last)/1000||0);last=ts;fk=dt>0?Math.min(1,dt*60):1;
   // Each part runs inside crashGuard (js/crash.js): an error is reported and the next frame still comes (it used to freeze the game).
   requestAnimationFrame(loop);
   if(running&&!document.hidden&&!simState.busy){time+=dt;crashGuard(()=>{botTick();update(dt)},'update')} // the sim runs its own fixed steps
