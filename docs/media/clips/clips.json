@@ -5,7 +5,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-bash-paladin-attack-slow.gif",
-  "title": "DRAFT: Paladin, Holy Bash, slowed",
+  "title": "LIVE: Paladin, Holy Bash, slowed",
   "note": "The Warrior's shield bash with the Paladin's own shield and mace."
  },
  {
@@ -14,7 +14,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-bash-paladin-attack.gif",
-  "title": "DRAFT: Paladin, Holy Bash, true speed",
+  "title": "LIVE: Paladin, Holy Bash, true speed",
   "note": "Same clip at game speed."
  },
  {
@@ -23,7 +23,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-taunt-paladin-attack-slow.gif",
-  "title": "DRAFT: Paladin, Taunt, slowed",
+  "title": "LIVE: Paladin, Taunt, slowed",
   "note": "The Warrior's taunt: shield up, banged twice. Side-on the mace stays below his chin so its big head never hides his face."
  },
  {
@@ -32,7 +32,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-taunt-paladin-attack.gif",
-  "title": "DRAFT: Paladin, Taunt, true speed",
+  "title": "LIVE: Paladin, Taunt, true speed",
   "note": "Same clip at game speed."
  },
  {
@@ -41,11 +41,12 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-divine-paladin-attack-slow.gif",
-  "title": "DRAFT: Paladin, Divine Strike, slowed",
+  "title": "LIVE: Paladin, Divine Strike, slowed",
   "note": "The big sweeping swing, with the mace. The level 14 upgrade Divine Storm uses the Warrior's full spin.",
   "ask": [
    "Divine Strike uses the same big sweep as the Warrior's Cleave. Good, or should it look holier (for example the mace slammed into the ground)?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.615",
@@ -53,7 +54,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-divine-paladin-attack.gif",
-  "title": "DRAFT: Paladin, Divine Strike, true speed",
+  "title": "LIVE: Paladin, Divine Strike, true speed",
   "note": "Same clip at game speed."
  },
  {
@@ -62,7 +63,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-crusader-paladin-attack-slow.gif",
-  "title": "DRAFT: Paladin, Crusader Strike (the level 14 one-big-hit upgrade), slowed",
+  "title": "LIVE: Paladin, Crusader Strike (the level 14 one-big-hit upgrade), slowed",
   "note": "One heavy slanted smash with a wide trail."
  },
  {
@@ -71,7 +72,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-crusader-paladin-attack.gif",
-  "title": "DRAFT: Paladin, Crusader Strike (the level 14 one-big-hit upgrade), true speed",
+  "title": "LIVE: Paladin, Crusader Strike (the level 14 one-big-hit upgrade), true speed",
   "note": "Same clip at game speed."
  },
  {
@@ -80,11 +81,12 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-layhands-paladin-attack-slow.gif",
-  "title": "DRAFT: Paladin, Lay on Hands, slowed",
+  "title": "LIVE: Paladin, Lay on Hands, slowed",
   "note": "New, his signature: mace on his back, his open hand pressed to his own chest with gold light round it.",
   "ask": [
    "Does Lay on Hands read, or should the gold light be bigger?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.615",
@@ -92,7 +94,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-layhands-paladin-attack.gif",
-  "title": "DRAFT: Paladin, Lay on Hands, true speed",
+  "title": "LIVE: Paladin, Lay on Hands, true speed",
   "note": "Same clip at game speed."
  },
  {
@@ -101,11 +103,12 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-smite-paladin-attack-slow.gif",
-  "title": "DRAFT: Paladin, Smite Undead (how both knights cast), slowed",
+  "title": "LIVE: Paladin, Smite Undead (how both knights cast), slowed",
   "note": "New: the knights had no casting pose at all until now. They use the same shared casting as the robes: weapon pointed at the enemy for attack spells, held high for heals and the Shadow Knight's skeleton.",
   "ask": [
    "The knights' weapon lights up while they cast, like a staff. Weapon hits still never glow. Keep the light on the weapon, or none for knights?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.615",
@@ -113,7 +116,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-smite-paladin-attack.gif",
-  "title": "DRAFT: Paladin, Smite Undead (how both knights cast), true speed",
+  "title": "LIVE: Paladin, Smite Undead (how both knights cast), true speed",
   "note": "Same clip at game speed."
  },
  {
@@ -122,7 +125,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-darkcleave-shadowknight-attack-slow.gif",
-  "title": "DRAFT: Shadow Knight, Dark Cleave, slowed",
+  "title": "LIVE: Shadow Knight, Dark Cleave, slowed",
   "note": "The big sweeping swing with his sword."
  },
  {
@@ -131,7 +134,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-darkcleave-shadowknight-attack.gif",
-  "title": "DRAFT: Shadow Knight, Dark Cleave, true speed",
+  "title": "LIVE: Shadow Knight, Dark Cleave, true speed",
   "note": "Same clip at game speed."
  },
  {
@@ -140,7 +143,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-rending-shadowknight-attack-slow.gif",
-  "title": "DRAFT: Shadow Knight, Rending Blow (the level 10 one-big-hit upgrade), slowed",
+  "title": "LIVE: Shadow Knight, Rending Blow (the level 10 one-big-hit upgrade), slowed",
   "note": "His own downward hack, heavier, with a wide trail."
  },
  {
@@ -149,7 +152,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-rending-shadowknight-attack.gif",
-  "title": "DRAFT: Shadow Knight, Rending Blow (the level 10 one-big-hit upgrade), true speed",
+  "title": "LIVE: Shadow Knight, Rending Blow (the level 10 one-big-hit upgrade), true speed",
   "note": "Same clip at game speed."
  },
  {
@@ -158,11 +161,12 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-harmtouch-shadowknight-attack-slow.gif",
-  "title": "DRAFT: Shadow Knight, Harm Touch, slowed",
+  "title": "LIVE: Shadow Knight, Harm Touch, slowed",
   "note": "New, his signature: sword on his back, his bare hand drawn back, then driven at the enemy, glowing red. The bolt leaves from his hand.",
   "ask": [
    "Harm Touch: is the bare red hand right for his signature move?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.615",
@@ -170,7 +174,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-harmtouch-shadowknight-attack.gif",
-  "title": "DRAFT: Shadow Knight, Harm Touch, true speed",
+  "title": "LIVE: Shadow Knight, Harm Touch, true speed",
   "note": "Same clip at game speed."
  },
  {
@@ -179,7 +183,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-siphon-shadowknight-attack-slow.gif",
-  "title": "DRAFT: Shadow Knight, Siphon, slowed",
+  "title": "LIVE: Shadow Knight, Siphon, slowed",
   "note": "Same shared casting: the sword points at the enemy in every direction."
  },
  {
@@ -188,7 +192,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-siphon-shadowknight-attack.gif",
-  "title": "DRAFT: Shadow Knight, Siphon, true speed",
+  "title": "LIVE: Shadow Knight, Siphon, true speed",
   "note": "Same clip at game speed."
  },
  {
@@ -197,11 +201,12 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-daze-cleric-attack-slow.gif",
-  "title": "DRAFT: Cleric, Daze, slowed",
+  "title": "LIVE: Cleric, Daze, slowed",
   "note": "New: a rising backhand with the mace, the opposite way to his normal swat, so the stun looks different.",
   "ask": [
    "Cleric's Daze: does it read as a different hit from his normal swing?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.615",
@@ -209,7 +214,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-daze-cleric-attack.gif",
-  "title": "DRAFT: Cleric, Daze, true speed",
+  "title": "LIVE: Cleric, Daze, true speed",
   "note": "Same clip at game speed."
  },
  {
@@ -218,7 +223,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-light-cleric-attack-slow.gif",
-  "title": "DRAFT: Cleric, Holy Light, slowed",
+  "title": "LIVE: Cleric, Holy Light, slowed",
   "note": "He aims his mace at the enemy in all 8 directions now, like the robes."
  },
  {
@@ -227,7 +232,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-light-cleric-attack.gif",
-  "title": "DRAFT: Cleric, Holy Light, true speed",
+  "title": "LIVE: Cleric, Holy Light, true speed",
   "note": "Same clip at game speed."
  },
  {
@@ -236,7 +241,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-heal-cleric-attack-slow.gif",
-  "title": "DRAFT: Cleric, Greater Heal, slowed",
+  "title": "LIVE: Cleric, Greater Heal, slowed",
   "note": "Mace held high for heals, whichever way he faces."
  },
  {
@@ -245,7 +250,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.615-heal-cleric-attack.gif",
-  "title": "DRAFT: Cleric, Greater Heal, true speed",
+  "title": "LIVE: Cleric, Greater Heal, true speed",
   "note": "Same clip at game speed."
  },
  {

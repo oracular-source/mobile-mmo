@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 15',items:[
+    'Every Paladin, Shadow Knight and Cleric skill now has its own move in all 8 directions: Lay on Hands is a hand on the chest with gold light, Harm Touch drives a glowing red hand at the enemy, and Daze is a rising backhand with the mace.',
+    'Paladins and Shadow Knights now move when they cast: the weapon points at the enemy for attack spells and goes up high for heals.',
     'The Skeleton King\'s older armour and off-hand pieces and Greyfang\'s Ruff now have pictures in your bags instead of just a name.',
     'Fires, torches, braziers and candles no longer burn through you when you stand in front of them, everywhere in Zone 1. The town gate, stables and chapel shrine have their lantern light back.',
     'The game draws with much less work, so it should run faster where a browser is not using the graphics card. The picture is the same.',
