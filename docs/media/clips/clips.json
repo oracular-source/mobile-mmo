@@ -267,7 +267,8 @@
   "note": "Draft, not in the game. Smaller pixels, the same as the bosses' portraits, so an eye fits. The eye stays the same while the stone around it lights up.",
   "ask": [
    "Should the wizard's stone have an eye at all? It would hint that it's tied to the eye inside Malrec."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.612",
@@ -300,7 +301,8 @@
    "v0.612-orb-a.gif",
    "v0.612-orb-b.gif",
    "v0.612-orb-c.gif"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.612",
@@ -451,7 +453,8 @@
   "note": "Your note: the sword arm bounced. Arm, hand and sword are now one piece that moves with his body, in all eight ways. Left and right are true side views: narrow ribs, spine at the back, one shoulder. The two back corners turn away more.",
   "ask": [
    "Does the sword arm stay put now, and is his chest turned far enough?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.597",
@@ -508,7 +511,8 @@
   "note": "Your note: long arms and no shoulders from the north. He has rounded shoulders now, and his arms reach away from you, so you only see the elbows. The two back corners have shorter arms too.",
   "ask": [
    "Do the shoulders fix him walking away from you?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.597",
@@ -520,7 +524,8 @@
   "note": "New, your pick: he grabs with both arms, in all four directions. Away from you is top left: short arms from the shoulders, up beside his head, then closing past it.",
   "ask": [
    "Does the grab away from you (top left) read?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.597",
@@ -541,7 +546,8 @@
   "note": "Smaller, thinner hands with separate fingers and pointed nails. Same movement and timing. Her plain veil from behind stays (your OK).",
   "ask": [
    "Dainty enough, and do the claws show?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.592",
