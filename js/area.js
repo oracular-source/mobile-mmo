@@ -189,7 +189,7 @@ function* buildAreaGen(id){
     // FL1 (Dec 14): each flame's sort line (by) for the depth sort with characters (render.js flmMarkers): by default the
     // foot of its object, so anyone standing south of that hides the flame and anyone north of it is behind it. Floor
     // candles and hanging censers set their own above (the candle's base, the tile the censer hangs over).
-    for(let i=nf;i<A.flames.length;i++)if(A.flames[i].by==null)A.flames[i].by=(o.y+o.h)*T-1;
+    for(let i=nf;i<A.flames.length;i++){const f=A.flames[i];f.k=o.kind;if(f.by==null)f.by=(o.y+o.h)*T-1}
   });
   // Ember pits glow from below (every other tile is enough light).
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(rows[y][x]==='K'&&(x+y)%2===0)A.lights.push({x:x*T+8,y:y*T+8,r:30,w:34});
@@ -202,14 +202,25 @@ function* buildAreaGen(id){
   A.trees=[];A.world=yield* paintAreaGen(A);yield* edgeWoodsGen(A);hb2Refine(A);
   // A flame behind a tree crown (v0.64, owner: a lantern flickering through a tree at the crossroads): flames draw after the
   // lighting, over everything, so one under a crown in front showed through the leaves. Those stay unlit-looking now.
-  flameHide(A);
+  flameHide(A);flameLines(A);
   malrecEntTag(A); // the sanctum's candles start dark: kept out of the bake, lit live (js/malrec_entrance.js)
   yield* bakeLightGen(A);
   return A;
 }
 
 function flameHide(A){
-  A.flames.forEach(f=>{f.hid=A.trees.some(t=>t.tree&&!t.prop&&!t.tree.chapel&&!t.tree.shrub&&f.x>=t.b[0]+6&&f.x<=t.b[2]-6&&f.y>=t.b[1]+6&&f.y<=t.y-4&&t.y>f.y+6)});}
+  A.flames.forEach(f=>{f.hid=A.trees.some(t=>t.tree&&!(Math.abs(t.y-f.by)<=1)&& /* not its own gate, stable, shrine or altar (owner, Dec 15) */ !t.prop&&!t.tree.chapel&&!t.tree.shrub&&f.x>=t.b[0]+6&&f.x<=t.b[2]-6&&f.y>=t.b[1]+6&&f.y<=t.y-4&&t.y>f.y+6)});}
+// Which side of a flame are you on? (FL1; owner's screenshot, Dec 15: the campfire burning on his Monk's stomach.) A flame must
+// agree with the thing it burns on. If that thing is in the depth sort, the flame takes its exact line: you cover both or neither.
+// If it's painted on the ground (campfires, braziers, some candles), you always cover it, so the flame's line is its own foot, less
+// 2 pixels: you're only behind it when your feet are above it. The old line was the bottom of the object's tile, which is lower
+// than where your feet stop in front of it. Hanging censers keep the line of the tile they hang over.
+function flameLines(A){
+  const fit=(f,x0,y0,x1,y1,foot)=>{if(f.by==null||f.k==='hung_censer'||f.k==='censer')return;let own=null,d=9;
+    for(const t of A.trees){const q=Math.abs(t.y-f.by);if(q<d&&(t.prop||t.obj||q<=1)&&t.b[0]<=x0+3&&t.b[2]>=x1-3&&t.b[1]<=y1&&t.b[3]>=y0){own=t;d=q}}
+    f.by=own?own.y-0.01:foot-2}; // -0.01: level with it counts as in front, as it does for the object
+  A.flames.forEach(f=>fit(f,f.x-2,f.y-6,f.x+6,f.y+1,f.y+1));
+  (A.caps||[]).forEach(f=>fit(f,f.x,f.y-4,f.x+14,f.y+12,f.y+12));(A.fox||[]).forEach(f=>fit(f,f.x,f.y,f.x+14,f.y+12,f.y+12))}
 // Light that follows the room (v0.95, owner picked B Nov 25, look of A Nov 27). Every fixed light in the area is worked out
 // once, when the area is built, into two pictures: how much darkness it lifts (lmCut) and the firelight colour it adds
 // (lmGlow). Light travels across open floor tile by tile, so it fills its room, creeps a little way down a hall and fades,

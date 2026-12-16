@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 15',items:[
+    'Fires, torches, braziers and candles no longer burn through you when you stand in front of them, everywhere in Zone 1. The town gate, stables and chapel shrine have their lantern light back.',
     'In a group, Bard songs now help everyone near the Bard: half the healing of Song of Mending, half the speed of Song of Travel and half the faster swings of Chant of Blades.',
     'In a group, standing in a Paladin\'s Consecrate heals you too, half as much as it heals the Paladin.',
     'In a group you now see a hidden Rogue as see-through, shields like Divine Aura, a Ranger\'s arrows and thrown rocks, a Bard\'s notes, heal numbers, and teammates\' poisons on monsters, with a dimmed icon under your target.',
