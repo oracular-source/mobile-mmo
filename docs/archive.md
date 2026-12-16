@@ -31,6 +31,9 @@ Moved out of `docs/board.md` on Nov 24 to keep the board short (every chat reads
 | ~~**Settings cleanup**~~ (built v0.35, owner picked A: one Menu window with Spells and Settings tabs; Settings in four groups: Controls, Combat, Display, Game) | H | S | done |
 
 ## Older changelog
+- v0.586 Art 2: the crypt skeleton live in 8 directions, his swing away redrawn; the bell rings as it arrives, three speeds drafted (M8, CR1)
+- v0.585 Art 2: crossroads ↔ graveyard 1 for 1, the tower bell swings as it tolls; the crypt skeleton in 8 directions, draft (ED1, CR1, M8); 2 helpers
+- v0.584 Code: the wizard tutorial's opening, pilot behind `?tut` (TU1); Wizard's Orb renamed Seeing Stone; zoom stops dead at both ends (v0.580)
 - v0.562 Art 1: Rogue, Monk, Ranger and Bard in 8 directions, walk and main attack; arrows leave the bow toward the enemy (P8, owner OK'd)
 - Art 1 Dec 14 23:45: Rogue, Monk, Ranger and Bard in 8 directions, walk and main attack (draft, not in the game); 4 helpers (P8)
 - v0.560 Sound: Malrec's candle wisps work again; sounds for the Prior's hands, Candle Wake and the cult's bolts (S17)

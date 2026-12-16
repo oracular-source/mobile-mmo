@@ -17521,7 +17521,7 @@
   "version": "v0.581",
   "date": "2026-12-15",
   "lane": "sound",
-  "answered": null,
+  "answered": true,
   "tag": "Sound: town music",
   "ask": [
    "Which take feels like our town, or which parts of which?",
@@ -17535,7 +17535,7 @@
   "version": "v0.581",
   "date": "2026-12-15",
   "lane": "sound",
-  "answered": null,
+  "answered": true,
   "tag": "Sound: town music",
   "ask": null,
   "file": "v0.581-mus-town-b.mp4",
@@ -17546,7 +17546,7 @@
   "version": "v0.581",
   "date": "2026-12-15",
   "lane": "sound",
-  "answered": null,
+  "answered": true,
   "tag": "Sound: town music",
   "ask": null,
   "file": "v0.581-mus-town-c.mp4",
@@ -17694,5 +17694,41 @@
   "file": "v0.609-mp1-names.mp4",
   "title": "No name on a caster's main attack",
   "note": "Frost Bolt lands quietly now; every other spell still shows its name."
+ },
+ {
+  "version": "v0.611",
+  "date": "2026-12-15",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: town music",
+  "ask": [
+   "Which one is the town?",
+   "Is the eerie part right, too much or not enough?"
+  ],
+  "file": "v0.611-mus-town-d.mp4",
+  "title": "Town music D: Hearth After Dark",
+  "note": "A's tune at A's speed. It opens like Old Bells, with the choir, music box and a bass creeping down, and the choir stays underneath the whole way."
+ },
+ {
+  "version": "v0.611",
+  "date": "2026-12-15",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: town music",
+  "ask": null,
+  "file": "v0.611-mus-town-e.mp4",
+  "title": "Town music E: Lantern in the Fog",
+  "note": "B's harp and tune at B's speed, over chords that slip by half steps. The big lift in the middle turns darker at its end, and the last chord stays sad instead of warm."
+ },
+ {
+  "version": "v0.611",
+  "date": "2026-12-15",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: town music",
+  "ask": null,
+  "file": "v0.611-mus-town-f.mp4",
+  "title": "Town music F: The Well",
+  "note": "The risk. A new tune on a low fiddle, with a dulcimer turning round and round, a slow heartbeat drum, and two chords that don't belong together. A lute and flute warm up the middle."
  }
 ]

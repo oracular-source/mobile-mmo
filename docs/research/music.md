@@ -11,6 +11,10 @@
 - Diablo's town: plucked strings with open, unresolved chords and low held notes. Its composer held back a tenser piece from Diablo 2's town because shopping music should feel dreamy and loose.
 - Final Fantasy: running harp under a singing tune, a bass that steps down while the tune holds, one unexpected dark chord, then a warm landing.
 
-**Town takes (v0.581, waiting on the owner):** A Hearth (lute and recorder in three, homiest, 1:16). B Lantern Light (harp; tune on lute, then flute, then strings; minor with a warm last chord, 1:42). C Old Bells (music box, choir and a bass creeping down, with a homey lute middle, 1:34).
+**Dark and eerie, how (owner, Dec 15 20:38: A and B's tunes and speed are fantastic, but with the chords and tone of the start of Old Bells):** keep the tune and tempo, change what's under it. A bass that creeps by half steps, home chord minor, a far-off choir and low strings held all through, a music box answering the tune, longer echo, and no warm last chord.
+
+**Town round 2 (`tools/music/town2.py`, waiting on the owner):** D Hearth After Dark (A's tune), E Lantern in the Fog (B's tune), F The Well (the risk: two unrelated minor chords, dulcimer, heartbeat drum).
+
+**Town round 1 (v0.581):** A Hearth (lute and recorder in three, homiest, 1:16). B Lantern Light (harp; tune on lute, then flute, then strings; minor with a warm last chord, 1:42). C Old Bells (music box, choir and a bass creeping down, with a homey lute middle, 1:34).
 
 Sources: oldschool.runescape.wiki/w/Audio, the Scape Cave analysis (digitalspace.bradfordcollege.ac.uk), devforum.roblox.com/t/608253, classic.battle.net/diablo2exp/mp3/000719.shtml (composer's notes), kenleykristofferson.com (Tristram analysis).
