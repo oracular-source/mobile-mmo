@@ -6,7 +6,7 @@ const CHANGES=[
   {date:'Dec 15',items:[
     'The Skeleton King and the shambling corpses now turn, walk and attack in every direction. Headless, the King\'s held-up head looks where he walks and stares at you when he attacks.',
     'The Seeing Stone beside your quest line is now a small blue stone with an eye in it. The wizard\'s big orb in town has one too, and every now and then it looks around.',
-    'Music! The town and the Sunken Graveyard each have their own piece, with quiet stretches in between. It has its own Music slider in Settings, More settings, Sound.',
+    'Music! Every area in Zone 1 has a piece now, with quiet stretches in between. It is still being tested, so the game asks if you want it on or off the first time you press Play. You can switch it any time in Settings.',
     'Every Paladin, Shadow Knight and Cleric skill now has its own move in all 8 directions: Lay on Hands is a hand on the chest with gold light, Harm Touch drives a glowing red hand at the enemy, and Daze is a rising backhand with the mace.',
     'Paladins and Shadow Knights now move when they cast: the weapon points at the enemy for attack spells and goes up high for heals.',
     'The Skeleton King\'s older armour and off-hand pieces and Greyfang\'s Ruff now have pictures in your bags instead of just a name.',

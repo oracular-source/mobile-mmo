@@ -50,6 +50,7 @@ button.active{border-color:#c9a227;color:#ffd27a}
    running. The top frames (#hud) stay above every window; the window starts below them. The DEV panel and start screen keep the dark cover. */
 .modal{position:absolute;inset:0;background:rgba(5,5,7,.38);display:none;align-items:center;justify-content:center;padding:14px;padding-top:calc(var(--hudH,64px) + 8px + env(safe-area-inset-top));z-index:6;touch-action:none}
 #devUI,#intro{background:rgba(5,5,7,.9);padding-top:14px}
+#musUI{background:rgba(5,5,7,.8);padding-top:14px;z-index:8}#musUI .card{max-width:300px}#musUI .card p{margin:0 0 12px}#musUI .card h1{font-size:17px;padding-bottom:8px;margin-bottom:10px}#musUI .card .hint{margin:10px 0 0}#musUI .seg button{height:44px;font-size:14px}
 #hud{z-index:7}
 /* A hit while a window is open: the window's edge flashes red. */
 .modal .card.hurt{border-color:#e24b4a;box-shadow:0 0 0 2px #e24b4a}

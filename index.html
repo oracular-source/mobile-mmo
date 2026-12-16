@@ -80,6 +80,16 @@
       </div>
     </div>
 
+    <!-- Music on or off, asked once when you press Play (MUS1, js/music.js). -->
+    <div id="musUI" class="modal" role="dialog" aria-labelledby="musTitle">
+      <div class="card">
+        <h1 id="musTitle">Music is being tested</h1>
+        <p>The first music is in, and it will keep changing. Do you want to hear it?</p>
+        <div class="seg"><button id="musOn">Music on</button><button id="musOff">Music off</button></div>
+        <p class="hint" style="margin:8px 0 0">You can change this any time in Menu → Settings.</p>
+      </div>
+    </div>
+
     <!-- Bags, gear, bank and journal (UI2, Dec 14): one half-height sheet, opened from your portrait. Filled by renderChar (js/ui.js), styled in css/bags.css. -->
     <div id="charUI" class="modal">
       <div class="card">

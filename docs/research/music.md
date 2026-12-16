@@ -4,7 +4,7 @@
 
 **How it plays:** one place at a time, starting with town. A piece plays once, then a quiet gap, then again (owner OK'd gaps, Dec 15: constant background sound gets annoying). Music sits under the sounds and gets its own slider.
 
-**In the game (v0.619, placeholders to build from, owner Dec 15 21:09):** Town 1 = B Lantern Light (the warm round 1 version), Sunken Graveyard = F The Well. D and E are kept for other places. Where each plays and its gap: `js/data/music.js`; the player: `js/music.js`. Level: about 7 dB under a sword hit at the sliders' 70.
+**In the game (v0.621, all placeholders to build from, owner Dec 15):** Town 1 = B Lantern Light (the warm round 1 version); crossroads and rat tunnel = D; graveyard and crypt = F; Wolfwood and chapel = E (the town's tune gone wrong, near Malrec's cult); Dungeon 1 = C Old Bells (the Bellringer's). Neighbours that belong together share a piece, so it carries on as you walk through. Where each plays and its gap: `js/data/music.js`; the player: `js/music.js`. Level: about 7 dB under a sword hit at the sliders' 70. While it's being tested, players are asked once if they want it.
 
 **How it's made:** `tools/music/band.py` holds the instruments (lute, harp, dulcimer, recorder, bowed strings, string and choir chords, music box, hand drum), all worked out in code; `tools/music/town.py` holds the tunes and saves finished audio files; `tools/music/film_town.py` puts a take over real town footage for the showcase. The game will play a finished file, so a phone does no extra work. Claude can't hear: each render prints its levels, length and clashing notes, and tuning was measured (within 4 cents).
 

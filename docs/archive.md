@@ -31,6 +31,9 @@ Moved out of `docs/board.md` on Nov 24 to keep the board short (every chat reads
 | ~~**Settings cleanup**~~ (built v0.35, owner picked A: one Menu window with Spells and Settings tabs; Settings in four groups: Controls, Combat, Display, Game) | H | S | done |
 
 ## Older changelog
+- v0.603 Code: the wizard tutorial is live for every new character: Marrow first, banker last with a look inside the bank, nobody else talks during it (TU1, owner)
+- v0.604 Art 1: Warrior's Taunt bangs sword on shield in all 8 directions; Cleave and Whirlwind throw no sparks off his body (owner)
+- v0.602 Art 1: every Warrior skill has its own move in 8 directions; Throw Stone throws a real stone; Whirlwind spins from wherever he faces (P8b, owner's notes)
 - v0.596 Code: the whole wizard tutorial (test links only until the owner's OK), the stone calls at level 10, camera stays put when you talk, no light stripe from the target ring (TU1, CAM1, RING1, owner)
 - v0.594 Art 1: the Shaman's spear slides through his hand and stops inside the enemy in all 8 directions (owner)
 - v0.592 Art 2: Town 1's gate and graveyard ↔ Wolfwood join 1 for 1, every outdoor border done; corpse, Skeleton King and Weeping Bride in 8 directions, drafts (ED1, M8); 3 helpers

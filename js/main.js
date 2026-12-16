@@ -91,9 +91,11 @@ function startGame(){$('intro').classList.remove('show');running=true;if(started
   if(!C.mana)document.querySelector('.bar.mp').style.display='none';
 })();
 // The game starts where this character left off (Resume, above), else in Town 1 by the hearth (v0.168); ?area=<map> starts in that area.
-$('start').addEventListener('click',()=>{
+const pressPlay=()=>{
+  if(musAsk(pressPlay))return; // first time on this device: music on or off? (js/music.js)
   if(pickCls!==CLS){store.set('ashfen-class',pickCls);try{sessionStorage.setItem('ashfen-go','1')}catch(e){}location.reload();return}
-  startGame()});
+  startGame()};
+$('start').addEventListener('click',()=>pressPlay());
 // After a class switch reload, go straight in.
 (function(){let go=false;try{go=sessionStorage.getItem('ashfen-go')==='1';sessionStorage.removeItem('ashfen-go')}catch(e){}if(go)startGame()})();
 requestAnimationFrame(t=>{last=t;loop(t)});
