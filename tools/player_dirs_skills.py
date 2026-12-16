@@ -151,12 +151,12 @@ def throw(T):
 
 
 # ---------- Taunt. Owner, Dec 15: "have him hold up his shield", and the sword must never look like it hits the monster. Shield
-# held up high and kept there. Where you can see his front he bangs the sword on it twice; from behind the sword stays low at his
-# side and he shakes the raised shield at them twice instead.
+# held up high and kept there. In every direction he bangs the sword on it twice (owner, Dec 15: also on the top row). From behind the
+# blade goes flat across over his head onto the raised shield, so it points at the shield and never at the monster above him.
 # view: shield (form, x, y, in front), sword ready (fist, angle), on the shield (fist, angle, front)
 CALL = {'e': (('side', 14, 7, 1), ((4, 10), -27), ((10, 10), 18, 2)), 'se': (('face', 14, 7, 1), ((2, 9), -27), ((4, 10), 63, 2)), 's': (('face', 13, 7, 1), ((2, 9), -27), ((3, 10), 63, 2)),
         'sw': (('face', 14, 7, 1), ((2, 9), -27), ((4, 10), 63, 2)), 'w': (('sidew', 0, 7, 1), ((10, 10), 27), ((4, 10), -18, 2)),
-        'nw': (('back', 2, 5, 1), ((13, 9), 153), None), 'n': (('back', 1, 5, 1), ((13, 9), 153), None), 'ne': (('back', 1, 5, 1), ((13, 9), 153), None)}
+        'nw': (('back', 1, 0, 1), ((14, 6), 45), ((11, 2), -60, 2)), 'n': (('back', 1, 0, 1), ((14, 6), 45), ((11, 2), -60, 2)), 'ne': (('back', 1, 0, 1), ((14, 8), 108), ((11, 2), -60, 2))}
 
 
 def taunt(T, T2):
@@ -165,11 +165,10 @@ def taunt(T, T2):
         (form, x, y, fr), (fist, deg), hit = CALL[v]
 
         def beat(bang, dy=0):
-            f, d, ft = hit if bang and hit else (fist, deg, 1 if v in ('e', 'w', 'n', 'ne', 'nw') else 0)
+            f, d, ft = hit if bang else (fist, deg, 1 if v in ('e', 'w', 'n', 'ne', 'nw') else 0)
             b = right(v, f, d, ft); b['o'] = [form, x, y + dy, fr, 0]; b['a2'] = line(LS[v], (x, y + dy)); b['f2'] = fr
             return b
-        up = -3 if not hit else 0
-        o[v] = {'top': T[v], 'top2': T2[v], 'b': [beat(0), beat(1, up), beat(0), beat(1, up), beat(0)]}
+        o[v] = {'top': T[v], 'top2': T2[v], 'b': [beat(0), beat(1), beat(0), beat(1), beat(0)]}
     return {'T': [0.28, 0.1, 0.11, 0.1, 0.2], 'v': o}
 
 

@@ -21,59 +21,60 @@
   "note": "Same clip at game speed."
  },
  {
-  "version": "v0.602",
+  "version": "v0.604",
   "date": "2026-12-15",
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
-  "file": "v0.602-taunt-warrior-attack-slow.gif",
+  "file": "v0.604-taunt-warrior-attack-slow.gif",
   "title": "LIVE: Warrior, Taunt, slowed",
-  "note": "He holds the shield up the whole time. Facing you or sideways he bangs the sword on it twice; facing away the sword stays low at his side and he shakes the raised shield, so it never looks like a hit.",
+  "note": "Top row redone: he holds the shield up over his head and bangs the sword on it twice, like every other direction.",
   "ask": [
    "Does it read as a taunt on the top row now?"
-  ]
+  ],
+  "answered": true
  },
  {
-  "version": "v0.602",
+  "version": "v0.604",
   "date": "2026-12-15",
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
-  "file": "v0.602-taunt-warrior-attack.gif",
+  "file": "v0.604-taunt-warrior-attack.gif",
   "title": "LIVE: Warrior, Taunt, true speed",
   "note": "Same clip at game speed."
  },
  {
-  "version": "v0.602",
+  "version": "v0.604",
   "date": "2026-12-15",
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
-  "file": "v0.602-cleave-warrior-attack-slow.gif",
+  "file": "v0.604-cleave-warrior-attack-slow.gif",
   "title": "LIVE: Warrior, Cleave, slowed",
-  "note": "One big swing from far right to far left with a wide trail."
+  "note": "Same big swing; the orange sparks that flew out of his body are gone."
  },
  {
-  "version": "v0.602",
+  "version": "v0.604",
   "date": "2026-12-15",
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
-  "file": "v0.602-cleave-warrior-attack.gif",
+  "file": "v0.604-cleave-warrior-attack.gif",
   "title": "LIVE: Warrior, Cleave, true speed",
   "note": "Same clip at game speed."
  },
  {
-  "version": "v0.602",
+  "version": "v0.604",
   "date": "2026-12-15",
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
-  "file": "v0.602-whirl-warrior-attack-slow.gif",
+  "file": "v0.604-whirl-warrior-attack-slow.gif",
   "title": "LIVE: Warrior, Whirlwind (the level 12 upgrade), slowed",
-  "note": "The full spin, twice as smooth as the first draft. He starts from whichever way he already faces and never turns to the target. (Each box starts facing its enemy only because the film sets him that way.)"
+  "note": "Same spin; the orange sparks that flew out of his body are gone."
  },
  {
-  "version": "v0.602",
+  "version": "v0.604",
   "date": "2026-12-15",
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
-  "file": "v0.602-whirl-warrior-attack.gif",
+  "file": "v0.604-whirl-warrior-attack.gif",
   "title": "LIVE: Warrior, Whirlwind (the level 12 upgrade), true speed",
   "note": "Same clip at game speed."
  },

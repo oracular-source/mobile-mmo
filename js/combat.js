@@ -905,7 +905,7 @@ function applyAbilityCore(a,t,fromHide){
     log(keep?'You drop to the ground. Everything but '+keep.def.name+' loses interest and walks home.':'You fall to the ground, feigning death.'+(n?' Your foes lose interest in you.':''),'#bdbdbd');}
   // Area: hits every mob around you. Depending on the ability it also stuns (Color Flash), freezes (Frost Nova),
   // hits undead harder (Divine Strike), heals you per mob hit (Dark Cleave) or heals a share of your max health (Blood Draw).
-  else if(a.kind==='cleave'){const hits=a.single?[player.target]:mobs.filter(m=>!m.dead&&dist(m,player)<=a.radius+pad(m)); /* Rending Blow: target only */burst(player.x,player.y-6,a.col,14);let healed=0,dealt=0;
+  else if(a.kind==='cleave'){const hits=a.single?[player.target]:mobs.filter(m=>!m.dead&&dist(m,player)<=a.radius+pad(m)); /* Rending Blow: target only */burst(player.x,player.y-6,a.col,14);if(a.melee&&!a.mana&&p8Own(CLS,a.id))parts.length-=14; /* a plain weapon swing throws no sparks off you (owner, Dec 15); still rolled, so the sim is unchanged */let healed=0,dealt=0;
     hits.forEach(m=>{if(rng()<resistChance(m)){floatText(m.x,m.y-18,a.melee?'MISS':'RESIST','#cfd6e0');engage(m);return}
       // Sunder (Warrior fork): heavy on your target, light on the rest.
       const sx=a.mainX?(m===player.target?a.mainX:a.sideX):1;

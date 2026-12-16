@@ -15,7 +15,7 @@ const CHANGES=[
     'The bell in the graveyard tower swings as it tolls: four rings, one with every swing.',
     'The Wizard\'s Orb has a new name: the Seeing Stone. It does everything it did before.',
     'Loot sounds (blue and pink drops, orbs, keys, orb dust) are softer, so they no longer jump out over everything else.',
-    'Every Warrior skill has its own move in all 8 directions: Shield Bash hits with the shield, Hamstring cuts low, Cleave is one huge swing, Whirlwind spins all the way round, Throw Stone throws a real stone, and Taunt holds the shield up and bangs on it.',
+    'Every Warrior skill has its own move in all 8 directions: Shield Bash hits with the shield, Hamstring cuts low, Cleave is one huge swing, Whirlwind spins all the way round, Throw Stone throws a real stone, and Taunt holds the shield up and bangs the sword on it. Cleave and Whirlwind no longer throw orange sparks off your body.',
     'The Shaman\'s spear no longer pokes out the far side of what he hits.',
     'The Necromancer, Enchanter, Magician, Druid and Shaman now face all 8 directions too, so every class does. Spells point right at the enemy, and the Shaman\'s spear jab thrusts straight at it.',
     'The Wizard now faces all 8 directions when he walks and stands. When he casts he points his staff (or his open hand) right at the enemy, keeps turning if it moves, and the spell leaves from the tip.',
