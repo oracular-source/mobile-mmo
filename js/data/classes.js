@@ -102,7 +102,7 @@ const CLASSES={
     {id:'pmend',icon:'heal',name:'Mend',short:'Mend',lvl:1,mana:8,cast:2,cd:[7,4,0.4],col:'#ffe9a8',tgt:0,tag:'Heal',kind:'heal',heal:[14,6]},
     {id:'smiteu',icon:'holy',name:'Smite Undead',short:'SmiteU',lvl:8,mana:10,cast:0,cd:[12,8,0.5],range:80,col:'#ffe9a8',tgt:1,tag:'Holy nuke',kind:'nuke',dmg:[8,3],undead:2,/* any mob since v0.239 (owner, Nov 29): half on the living, the same as before on undead */beam:'#ffe9a8'},
     {id:'taunt',icon:'taunt',name:'Taunt',short:'Taunt',lvl:11,mana:0,cast:0,cd:[8,6,0.2],range:40,col:'#ffb37a',tgt:1,tag:'Taunt',kind:'taunt'},
-    {id:'consec',icon:'consec',name:'Consecrate',short:'Consec',lvl:7,mana:14,cast:0,cd:[30,20,1],col:'#ffd27a',tgt:0,tag:'Holy ground',kind:'ground',radius:26,dur:[15,0],heal:[3,1.2],dmg:[3,1.2]},
+    {id:'consec',icon:'consec',name:'Consecrate',short:'Consec',lvl:7,mana:14,cast:0,cd:[30,20,1],col:'#ffd27a',tgt:0,tag:'Holy ground',kind:'ground',radius:26,dur:[15,0],heal:[3,1.2],dmg:[3,1.2],team:0.5},
     {id:'dstrike',icon:'nova',name:'Divine Strike',short:'Divine',lvl:9,mana:6,cast:0,cd:[10,6,0.5],col:'#ffe9a8',tgt:0,tag:'Area',kind:'cleave',dmg:[7,2.8],undead:1.6,radius:24,melee:1}]},
   shadowknight:{name:'Shadow Knight',role:'Tank',solo:'Steady',blurb:'Dark tank. Lifetaps, a small skeleton, fear. Likes two mobs at once.',hp:[52,14],mana:[26,7],ac:10,regen:1.2,gear:['warrior','knight'],desc:'Dark tank. Lifetaps, a small skeleton, fear, a Blood Draw that heals more the more mobs are on him, and a Harm Touch paid for in blood. Likes two mobs at once: Dark Cleave heals per mob. Solo: good.',
     loadout:['sstrike','siphon','disease','terror','minion','dcleave','bdraw','harm'],abilities:[
@@ -195,11 +195,11 @@ const CLASSES={
   bard:{name:'Bard',role:'Hybrid',solo:'Steady',blurb:'Light melee. Two songs pulse on their own: heal, hurt, speed, slow.',hp:[50,14],mana:[26,6],ac:5,regen:1.2,gear:['bard'],desc:'Light melee who is always playing. Two songs pulse around you on their own: heal, hurt, run fast, swing faster, or slow the mobs. Solo: steady.',
     loadout:['slash','smend','dirge','travel','lullaby','chant','discord','crescendo'],abilities:[
     {id:'slash',icon:'sword',name:'Slash',short:'Slash',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#cfd6e0',tgt:1,tag:'Melee',kind:'nuke',dmg:[9,3.6],melee:1},
-    {id:'smend',icon:'note',name:'Song of Mending',short:'Mending',lvl:3,mana:5,cast:0,cd:[2,2,0],col:'#7dffa6',tgt:0,tag:'Song: heal',kind:'song',song:'heal',heal:[3,1.2]},
+    {id:'smend',icon:'note',name:'Song of Mending',short:'Mending',lvl:3,mana:5,cast:0,cd:[2,2,0],col:'#7dffa6',tgt:0,tag:'Song: heal',kind:'song',song:'heal',heal:[3,1.2],team:0.5},
     {id:'dirge',icon:'note',name:'Dirge',short:'Dirge',lvl:1,mana:5,cast:0,cd:[2,2,0],col:'#c8506a',tgt:0,tag:'Song: hurt mobs near you',kind:'song',song:'dmg',dmg:[6.25,3],radius:32},
-    {id:'travel',icon:'note',name:'Song of Travel',short:'Travel',lvl:5,mana:3,cast:0,cd:[2,2,0],col:'#7dbbd0',tgt:0,tag:'Song: run faster (less in a fight)',kind:'song',song:'speed'},
+    {id:'travel',icon:'note',name:'Song of Travel',short:'Travel',lvl:5,mana:3,cast:0,cd:[2,2,0],col:'#7dbbd0',tgt:0,tag:'Song: run faster (less in a fight)',kind:'song',song:'speed',team:0.5},
     {id:'lullaby',icon:'moon',name:'Lullaby',short:'Lullaby',lvl:7,mana:8,cast:0,cd:[10,7,0.3],range:70,col:'#e0c3ff',tgt:1,tag:'Sleep: 2 mobs',kind:'mez',dur:[9,0.2],mass:2},
-    {id:'chant',icon:'note',name:'Chant of Blades',short:'Chant',lvl:8,mana:5,cast:0,cd:[2,2,0],col:'#cfd6e0',tgt:0,tag:'Song: swing faster',kind:'song',song:'haste'},
+    {id:'chant',icon:'note',name:'Chant of Blades',short:'Chant',lvl:8,mana:5,cast:0,cd:[2,2,0],col:'#cfd6e0',tgt:0,tag:'Song: swing faster',kind:'song',song:'haste',team:0.5},
     {id:'discord',icon:'note',name:'Discord',short:'Discord',lvl:9,mana:5,cast:0,cd:[2,2,0],col:'#8a6ad0',tgt:0,tag:'Song: mobs attack slower',kind:'song',song:'discord',radius:32},
     {id:'crescendo',icon:'notes',name:'Crescendo',short:'Cresc',lvl:11,mana:12,cast:0,cd:[60,40,2],col:'#ffd27a',tgt:0,tag:'Big final pulse',kind:'crescendo',power:4}]}
 };

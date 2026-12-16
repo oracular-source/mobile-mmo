@@ -92,6 +92,7 @@ function update(dt){
   for(let i=grounds.length-1;i>=0;i--){const g=grounds[i];g.t-=dt;g.next-=dt;
     if(g.next<=0){g.next+=g.every||1;
       if(g.heal&&!player.dead&&Math.hypot(player.x-g.x,player.y-g.y)<=g.r){const h=Math.max(1,Math.round(g.heal));player.hp=Math.min(maxHP(player.lvl),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#ffd27a')}
+      if(g.heal&&g.team)netTeamHeal(g.name,g.heal*g.team,p=>Math.hypot(p.x-g.x,p.y-g.y)<=g.r); // teammates in it, half as much (owner, Dec 15)
       // Mending Totem (Shaman fork) poisons only the nearest mob; Pinning Volley (Ranger fork) roots each mob once.
       const inG=mobs.filter(m=>!m.dead&&m.state==='chase'&&Math.hypot(m.x-g.x,m.y-g.y)<=g.r).sort((a,b)=>Math.hypot(a.x-g.x,a.y-g.y)-Math.hypot(b.x-g.x,b.y-g.y));
       (g.one?inG.slice(0,1):inG).forEach(m=>{

@@ -675,7 +675,7 @@ function cast(a,quiet){
   }
   if(player.sit)player.sit=false;
   // Ranger's Rapid Fire doubles the speed of Shoot; the Bard's Chant of Blades makes melee 25% faster.
-  player.gcd=a.noGcd?0:GCD*(a.shot&&player.buffs.rapid>0?HASTE.rapid:1)*(a.melee&&songKind('haste')?tempoX():1); // noGcd (v0.175, Rebuke): doesn't cost you a swing
+  player.gcd=a.noGcd?0:GCD*(a.shot&&player.buffs.rapid>0?HASTE.rapid:1)*(a.melee?songKind('haste')?tempoX():1-(1-HASTE.chant)*teamSong('haste'):1); // teamSong: a Bard in your group plays it (js/net.js) // noGcd (v0.175, Rebuke): doesn't cost you a swing
   // Using anything but Hide brings you out of hiding (Backstab still gets its stealth bonus).
   const fromHide=hidden();if(a.kind!=='stealth')unhide();
   if(free){player.freeSummon=0;applyAbility(a,t,fromHide);log('Rebirth: your summon comes instantly, at no cost.','#ff9a4a');return true}
@@ -788,7 +788,7 @@ function applyAbilityCore(a,t,fromHide){
     const h=a.full?Math.ceil(maxHP(L)-player.hp):Math.round(abVal(a,'heal')*rr(ROLL.soft[0],ROLL.soft[1])*mult*(hc?CRIT.x:1));
     if(netHealAlly(a,a.full?0:h)){if(a.holy)holyPulse(abVal(a,'heal')*mult*a.holy,a.name);return} // your partner is picked: it lands on them
     if(a.overShield){const over=player.hp+h-maxHP(L);if(over>0){player.vshield=Math.round(over);player.vshieldT=8;floatText(player.x+6,player.y-30,'shield '+Math.round(over),'#a0d890')}} // Verdant Touch (Druid fork)
-    player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#7dffa6',hc);burst(player.x,player.y-6,a.col,12,true);log(a.name+(hc?' crits and':'')+' heals you for '+h+'.','#7dffa6','fight');
+    player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#7dffa6',hc);netShowHeal(net.myId,h);burst(player.x,player.y-6,a.col,12,true);log(a.name+(hc?' crits and':'')+' heals you for '+h+'.','#7dffa6','fight');
     if(a.holy)holyPulse(Math.max(abVal(a,'heal')*mult,h)*a.holy,a.name);}
   else if(a.kind==='hot'&&netHotAlly(a,at(a.dur,a),abVal(a,'heal')*mult)){}
   else if(a.kind==='hot'){player.hots=(player.hots||[]).filter(o=>o.id!==a.id);player.hots.push({id:a.id,name:a.name,t:at(a.dur,a),next:HOT_TICK,heal:abVal(a,'heal')*mult,holy:a.holy||0,holyAll:a.holyAll||0});if(a.ward)player.ward=at(a.dur,a);/* Warding Renew: blocks the next big hit while it lasts */burst(player.x,player.y-6,a.col,10,true);log(a.name+' is on you ('+Math.round(at(a.dur,a))+'s).','#7dffa6');}
@@ -862,7 +862,7 @@ function applyAbilityCore(a,t,fromHide){
   else if(a.kind==='decoy'){decoy={x:player.x+12*player.dir,y:player.y,dir:player.dir,t:at(a.dur,a)};burst(decoy.x,decoy.y-6,a.col,14,true);log('A see-through copy of you appears. Nearby enemies attack it instead ('+Math.round(decoy.t)+'s).','#c8a0ff');}
   // Ground circles: at your feet (Consecrate, Venom Totem) or on your target (Volley). "all" = hurts any mob, not just undead.
   else if(a.kind==='ground'){const gx=a.tgt&&t?t.x:player.x,gy=a.tgt&&t?t.y:player.y;grounds.length=0;
-    grounds.push({x:gx,y:gy,r:a.radius,t:at(a.dur,a),next:a.tick||1,every:a.tick||1,heal:a.heal?abVal(a,'heal')*mult:0,dmg:abVal(a,'dmg')*mult,all:!!a.all,totem:!!a.totem,sanct:a.sanct||0,pin:a.pin||0,pinned:[],one:a.one||0,name:a.name,col:a.col});
+    grounds.push({x:gx,y:gy,r:a.radius,t:at(a.dur,a),next:a.tick||1,every:a.tick||1,heal:a.heal?abVal(a,'heal')*mult:0,dmg:abVal(a,'dmg')*mult,all:!!a.all,totem:!!a.totem,sanct:a.sanct||0,pin:a.pin||0,team:a.team||0,pinned:[],one:a.one||0,name:a.name,col:a.col});
     if(a.bow&&!hasBow()&&!logMute&&a.tgt&&t)rockVolley(gx,gy,a.radius); // no bow: a handful of thrown rocks (owner, Nov 29; looks only)
     burst(gx,gy,a.col,16,true);log(a.bow&&!hasBow()?'Rocks rain down on the area.':a.msg||'You consecrate the ground. Stand in it to heal; undead that step in burn.',a.col);if(a.tgt&&t)engage(t);}
   // Ranger's Spike Trap: set at your feet; the first mob to step in takes a big hit and bleeds. Two at most.
@@ -981,7 +981,7 @@ function hitBurst(x,y,col,n,bare){const k=parts.length;burst(x,y,col,n);if(bare)
 function songPulse(a,power,finale){
   const L=player.lvl,mult=spellMult(),r=a.radius||32;
   if(a.song==='heal'){const h=Math.round(abVal(a,'heal')*mult*power);player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#7dffa6');
-    if(pet&&!pet.charm)pet.hp=Math.min(pet.maxhp,pet.hp+h);}
+    if(pet&&!pet.charm)pet.hp=Math.min(pet.maxhp,pet.hp+h);if(a.team)netTeamHeal(a.name,h*a.team,p=>dist(player,p)<=SHARE.healRange);}
   else if(a.song==='dmg'){const near=mobs.filter(m=>!m.dead&&m.state==='chase'&&!(m.mez>0)&&dist(m,player)<=r);
     // Dirge of Ruin (Bard fork): +15% for each pulse in a row a mob stays near you (up to +75%). Requiem: kills heal you.
     if(a.ruin)mobs.forEach(m=>{if(near.indexOf(m)<0)m.ruin=0});

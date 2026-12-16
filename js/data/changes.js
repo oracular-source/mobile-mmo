@@ -4,6 +4,10 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 15',items:[
+    'In a group, Bard songs now help everyone near the Bard: half the healing of Song of Mending, half the speed of Song of Travel and half the faster swings of Chant of Blades.',
+    'In a group, standing in a Paladin\'s Consecrate heals you too, half as much as it heals the Paladin.',
+    'In a group you now see a hidden Rogue as see-through, shields like Divine Aura, a Ranger\'s arrows and thrown rocks, a Bard\'s notes, heal numbers, and teammates\' poisons on monsters, with a dimmed icon under your target.',
+    'In a group, casters no longer float their main spell\'s name with every shot.',
     'Walking glides smoothly again, and the frames-per-second number now shows on the minimap on a PC too. There is no frame limit: it goes as high as your monitor does.',
     'A small frames-per-second number sits in the corner of the minimap while we test: plain when the game runs smoothly, amber under 45, red under 30. Turn it off under Menu, Settings, More settings.',
     'Walk about 5 steps away from someone who is talking and the talk closes; come back and they start from the top. Nothing they say is posted in the chat twice, and the wizard only calls you back once.',

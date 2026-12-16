@@ -258,6 +258,14 @@ function gearLk(eq){return{chest:slotLook(eq,'chest'),head:slotLook(eq,'head'),l
 function slotLook(eq,sl){const id=eq&&eq[sl],it=id&&ITEMS[id];if(!it)return 0;
   if(it.rar==='named')return GEAR_MAKER[id]||it.zl||1;return it.rar==='rare'?(it.zl||1):0}
 // True when a weapon is drawn in your hand (an equipped weapon with a look, on a class that holds one; never the Monk).
+// Shields and armor buffs you can see on a body (Defensive Stance, Barkskin, Divine Aura, Mana Shield): the same specks on you
+// and on a teammate (MP1, owner Dec 15). The mask goes out with your state (js/net.js): 1 stance, 2 bark, 4 aura, 8 mana shield.
+const buffMask=()=>{const b=player.buffs;return (b.stance>0?1:0)|(b.bark>0?2:0)|(b.aura>0?4:0)|(b.mshield>0?8:0)};
+function buffLook(e,m){if(!m)return;const x=Math.round(e.x),y=Math.round(e.y),t4=Math.floor(time*4);
+  if(m&1&&t4%2===0){lx.fillStyle='#c9a227';lx.fillRect(x-7,y-12,1,1);lx.fillRect(x+7,y-12,1,1)}
+  if(m&2&&t4%4===0){lx.fillStyle='#a07850';lx.fillRect(x-6,y-10,1,1);lx.fillRect(x+6,y-6,1,1)}
+  if(m&4){lx.fillStyle='#ffd27a';for(let a=0;a<16;a++){if((a+Math.floor(time*8))%2)continue;const an=a/16*Math.PI*2;lx.fillRect(Math.round(e.x+Math.cos(an)*8),Math.round(e.y-7+Math.sin(an)*10),1,1)}}
+  if(m&8&&t4%2===0){lx.fillStyle='#7dbbff';lx.fillRect(x-7,y-8,1,2);lx.fillRect(x+7,y-8,1,2)}}
 function weaponShown(){const w=inv.equip.weapon,it=w&&ITEMS[w];return !!(it&&WEAPON_LOOKS[it.wt]&&it.look&&CLASS_WEAPON[CLS])}
 // Off hand (character lane, owner Nov 28: what's in the off hand is a real item that shows and comes off). Which frame set
 // to draw: knights n (no shield) / plank (the base frames) / band (a blue or better shield: iron band); Rogue and Ranger n
@@ -1403,10 +1411,7 @@ function renderFrame(){
           tx=player.dir<0?dx+im.w-1-pp.tip[0]:dx+pp.tip[0];ty=dy+pp.tip[1]}
         else{tx=Math.round(player.x)+player.dir*7;ty=Math.round(player.y)-8}
         const cw=CLASS_WEAPON[CLS];player.atkTip={x:tx,y:ty,p:(auE-(au.w||0))/(auraT(au)-(au.w||0)),col:cw&&cw[1]||'#ffd27a',tier:au.tier,w:au.w||0}}
-      if(player.buffs.stance>0&&Math.floor(time*4)%2===0){lx.fillStyle='#c9a227';lx.fillRect(Math.round(player.x)-7,Math.round(player.y)-12,1,1);lx.fillRect(Math.round(player.x)+7,Math.round(player.y)-12,1,1)}
-      if(player.buffs.bark>0&&Math.floor(time*4)%4===0){lx.fillStyle='#a07850';lx.fillRect(Math.round(player.x)-6,Math.round(player.y)-10,1,1);lx.fillRect(Math.round(player.x)+6,Math.round(player.y)-6,1,1)}
-      if(player.buffs.aura>0){lx.fillStyle='#ffd27a';for(let a=0;a<16;a++){if((a+Math.floor(time*8))%2)continue;const an=a/16*Math.PI*2;lx.fillRect(Math.round(player.x+Math.cos(an)*8),Math.round(player.y-7+Math.sin(an)*10),1,1)}}
-      if(player.buffs.mshield>0&&Math.floor(time*4)%2===0){lx.fillStyle='#7dbbff';lx.fillRect(Math.round(player.x)-7,Math.round(player.y)-8,1,2);lx.fillRect(Math.round(player.x)+7,Math.round(player.y)-8,1,2)}
+      buffLook(player,buffMask());
       if(player.cast&&player.cast.a.melee){lx.fillStyle=player.cast.a.col;const k=Math.floor(time*10)%4;lx.fillRect(Math.round(player.x)+5,Math.round(player.y)-15-k,1,1);lx.fillRect(Math.round(player.x)-5,Math.round(player.y)-13+k,1,1)}
       player.dir=dir0;
       return;
@@ -1417,7 +1422,7 @@ function renderFrame(){
       // On their horse (M1): the same riding pictures as yours, their class and gear; their own front/back view.
       if(e.mt&&!e.sit&&!e.fd){shadow(e.x,e.y,rideView(e.moving,e)?9:14);if(net.quiet||e.quiet)lx.globalAlpha=0.5;drawMounted(im,e.moving,e,e.cls);lx.globalAlpha=1;e.castTip=e.atkTip=null;e.boltTip={x:Math.round(e.x)+e.dir*6,y:Math.round(e.y)-16};return}
       const i8=!e.sit&&!e.fd&&p8Img(p8Face(e,e.moving),e); // P8: a teammate's Warrior turns the same way yours does
-      shadow(Math.round(e.x)+(i8?i8.fo:e.dir<0?-fo:fo),e.y,5);if(net.quiet||e.quiet)lx.globalAlpha=0.5;
+      shadow(Math.round(e.x)+(i8?i8.fo:e.dir<0?-fo:fo),e.y,5);if(e.hid&&!e.fd)lx.globalAlpha=0.4;else if(net.quiet||e.quiet)lx.globalAlpha=0.5; /* a hidden Rogue is see-through to teammates too */
       const P0=im&&im.poses;if(e.fd)e.fdWas=1;else if(e.fdWas){e.fdWas=0;if(!e.dead)monkRise(e,P0,e.fdRise)} // a Monk's Feign Death: lying, then up (js/anim.js)
       const pp=e.sit?null:e.fd&&P0&&P0.fdl?peerPose(e,im)||monkLie(e,P0):p8Pose(e,e.moving)||peerPose(e,im),mv=e.moving&&!e.sit; // their attack or cast pose (v0.172), legs keep walking
       const dir0=e.dir,at=pp&&!pp.p8&&!e.cast&&e.pose&&e.pose.at;if(at&&at[0]!==e.x)e.dir=at[0]>e.x?1:-1; // same for a teammate: their attack faces what it hits
@@ -1431,7 +1436,7 @@ function renderFrame(){
       e.castTip=null;if((e.cast||e.flash||cd)&&!e.sit){const q=tipAt(6,10);e.castTip={x:q.x,y:q.y,p:e.cast?Math.max(0,Math.min(1,e.cast.p||0)):cd?cdg:1-flE/FLASH_T,col:(cd||e.cast||e.flash).col||'#cfc8b2',tier:cd?cd.tier:1,pu:e.cast&&!e.cast.ai&&!e.cast.su&&e.castT0!=null?castPulse(time-e.castT0):1,soft:!!(im&&im.soft)}}
       const auE=e.aura?time-e.aura.t0:9;if(auE>=AURA.t||e.cast)e.aura=null;
       e.atkTip=null;if(e.aura&&!e.sit){const q=tipAt(7,8);e.atkTip={x:q.x,y:q.y,p:auE/AURA.t,col:e.aura.col}}
-      e.dir=dir0;return}
+      buffLook(e,e.bu);e.dir=dir0;return}
     if(e.pdec){const im=peerImg(e.p);if(im){lx.globalAlpha=0.45;drawSprite(im,e.x,e.y+1,e.dir*WALK_FLIP,0,false);lx.globalAlpha=1}return} // another player's Phantasm copy
     if(e===decoy){lx.globalAlpha=0.45;drawSprite(playerImg(),e.x,e.y+1,e.dir*WALK_FLIP,0,false);lx.globalAlpha=1;return}
     if(e===pet||e===pet2||e.rpet){const im=IMG[e.img||'pet']||IMG.pet,lo=petOff(e),ex=e.x+lo.dx,ey=e.y+lo.dy; // rpet: another player's pet; lo: its attack lunge
@@ -1477,6 +1482,7 @@ function renderFrame(){
     if(m.chantT>0&&Math.floor(time*5+m.x)%3===0){lx.fillStyle='#e0c3ff';const cy=Math.round(m.y-img.h-2);lx.fillRect(Math.round(m.x)-4,cy+Math.floor(time*4)%3,1,1);lx.fillRect(Math.round(m.x)+4,cy+(Math.floor(time*4)+1)%3,1,1)} // a chanter's song on it (v0.62)
     if(m.type==='acolyte'&&Math.random()<0.3*fk)parts.push({x:m.x+(Math.random()-0.5)*8,y:m.y-4,vx:(Math.random()-0.5)*5,vy:-7,t:0,life:1.1,col:Math.random()<0.15?'#ff8a3c':'#7a7680'}); // trailing smoke and the odd ember
     if(m.dots.length&&rng()<0.25*fk)parts.push({x:m.x+rr(-4,4),y:m.y-rr(4,12),vx:0,vy:-10,t:0,life:0.5,col:'#6aa84f'});
+    if(net.state==='on'&&Math.random()<0.25*fk&&theirDots(m).length)parts.push({x:m.x+fr(-4,4),y:m.y-fr(4,12),vx:0,vy:-10,t:0,life:0.5,col:'#6aa84f'}); // a teammate's poison: the same specks
   };
   // Each sprite and its little overlays (roots, marks, buff sparkles) are drawn at whole game pixels, then the lot is
   // nudged by the leftover fraction so it moves as smoothly as the camera and the overlays stay stuck to it.
@@ -1664,6 +1670,8 @@ function ui(){
     if(t.chill>0)add('chill','frost','#bfe6ff','Chilled x'+t.chill,0,'x'+t.chill);if(t.aslow>0)add('aslow','hourglass','#c8b8a0','Slowed',t.aslow);if(t.discord>0)add('discord','notes','#ffd27a','Discord',t.discord<100?t.discord:0);
     if(t.weak&&t.weak.t>0)add('weak','hand','#c8b07a','Weakened',t.weak.t);if(t.crack>0)add('crack','shatter','#ffb37a','Sundered',t.crack); // fork debuffs (v0.44)
     if(t.mark>0)add('mark','target','#ffb37a','Marked',0);
+    theirDots(t).forEach(d=>fx.push({k:'tdot'+d.k,icon:d.icon,col:d.col,name:d.name,t:d.end-time,deb:1,oth:1})); // teammates' poisons, dimmed (MP1)
+    if(t._o){if(t._o.discord>0&&!(t.discord>0))fx.push({k:'odisc',icon:'notes',col:'#ffd27a',name:'Discord',t:t._o.discord,deb:1,oth:1});if(t._o.crack>0&&!(t.crack>0))fx.push({k:'ocrack',icon:'shatter',col:'#ffb37a',name:'Sundered',t:t._o.crack,deb:1,oth:1})}
     fxRow($('tfx'),fx);
     foeFrame(t)}
   else tf.style.visibility='hidden';
@@ -1701,6 +1709,7 @@ function ui(){
     for(const k in player.buffs){const v=player.buffs[k];if(!(v>0)||k==='hide')continue;const d=BUFFS[k]||{name:k,col:'#cfc8b2'};fx.push({k,icon:d.icon||'aura',col:d.col,name:d.name||d.short,t:v<3600?v:0})}
     if(C.holdLine){const n=Math.min(C.holdMax||4,fightingMe().length);if(n)fx.push({k:'hold',icon:'shield',col:'#8a9bb5',name:'Hold the Line -'+Math.round(C.holdLine*n*100)+'%',stack:'-'+Math.round(C.holdLine*n*100)+'%'})} // Warrior: how much Hold the Line is saving you
     (player.songs||[]).forEach(id=>{const a=ABI[id];if(a)fx.push({k:'song'+id,icon:a.icon||'note',col:a.col,name:a.name})});
+    teamSongs().forEach(a=>{if(!songKind(a.song))fx.push({k:'tsong'+a.id,icon:a.icon||'note',col:a.col,name:a.name+' (from your group)'})});
     fxRow(bb,fx);}
   // Songs that are playing light up their buttons.
   ctrlEls.forEach(el=>{const s=el.dataset.slot==='c'?0:+el.dataset.slot,a=ABI[loadout[s]];el.classList.toggle('playing',!!(a&&a.kind==='song'&&songOn(a.id)))});

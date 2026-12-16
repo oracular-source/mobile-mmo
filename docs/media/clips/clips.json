@@ -17497,7 +17497,7 @@
   "version": "v0.605",
   "date": "2026-12-15",
   "lane": "code",
-  "answered": null,
+  "answered": true,
   "tag": "Teammates",
   "ask": [
    "Make a hidden teammate see-through for you too? (I'd say yes)"
@@ -17510,7 +17510,7 @@
   "version": "v0.605",
   "date": "2026-12-15",
   "lane": "code",
-  "answered": null,
+  "answered": true,
   "tag": "Teammates",
   "ask": [
    "Show these four on teammates, the same look the caster sees? (I'd say yes)"
@@ -17523,7 +17523,7 @@
   "version": "v0.605",
   "date": "2026-12-15",
   "lane": "code",
-  "answered": null,
+  "answered": true,
   "tag": "Teammates",
   "ask": [
    "Show the specks, plus a dimmed icon on your target frame, for teammates' poisons? (I'd say yes)"
@@ -17536,7 +17536,7 @@
   "version": "v0.605",
   "date": "2026-12-15",
   "lane": "code",
-  "answered": null,
+  "answered": true,
   "tag": "Teammates",
   "ask": [
    "Show the arrow and the rock to teammates? (I'd say yes)"
@@ -17549,7 +17549,7 @@
   "version": "v0.605",
   "date": "2026-12-15",
   "lane": "code",
-  "answered": null,
+  "answered": true,
   "tag": "Teammates",
   "ask": [
    "Should songs help teammates near the Bard? The design says he's the group buff class, so I'd say yes, at half strength to start.",
@@ -17563,7 +17563,7 @@
   "version": "v0.605",
   "date": "2026-12-15",
   "lane": "code",
-  "answered": null,
+  "answered": true,
   "tag": "Teammates",
   "ask": [
    "Hide the name for a caster's main attack, and keep it for everything else? (I'd say yes)"
@@ -17571,5 +17571,68 @@
   "file": "v0.605-mp1-names.mp4",
   "title": "Spell names pile up over casters",
   "note": "Sword and bow classes don't show a name for their main attack. Casters show it every single shot."
+ },
+ {
+  "version": "v0.609",
+  "date": "2026-12-15",
+  "lane": "code",
+  "tag": "Teammates",
+  "file": "v0.609-mp1-hide.mp4",
+  "title": "Hidden Rogue: see-through for teammates too",
+  "note": "Left, the Rogue's phone. Right, a teammate's: the same see-through look."
+ },
+ {
+  "version": "v0.609",
+  "date": "2026-12-15",
+  "lane": "code",
+  "tag": "Teammates",
+  "file": "v0.609-mp1-shield.mp4",
+  "title": "Divine Aura shows on a teammate",
+  "note": "The same gold ring on both phones. Mana Shield, Barkskin and Defensive Stance show their specks too."
+ },
+ {
+  "version": "v0.609",
+  "date": "2026-12-15",
+  "lane": "code",
+  "tag": "Teammates",
+  "file": "v0.609-mp1-dot.mp4",
+  "title": "Poisons show on the monster",
+  "note": "The green specks rise on both phones, and a teammate's target frame gets a dimmed icon with the time left."
+ },
+ {
+  "version": "v0.609",
+  "date": "2026-12-15",
+  "lane": "code",
+  "tag": "Teammates",
+  "file": "v0.609-mp1-shoot.mp4",
+  "title": "The arrow flies for teammates",
+  "note": "With a bow an arrow, without one the rock, the bola or the handful of rocks."
+ },
+ {
+  "version": "v0.609",
+  "date": "2026-12-15",
+  "lane": "code",
+  "tag": "Teammates",
+  "file": "v0.609-mp1-song.mp4",
+  "title": "Bard songs: notes, and half the help",
+  "note": "Teammates see the notes. Within about 7 tiles they get half of Mending, Travel and Chant of Blades."
+ },
+ {
+  "version": "v0.609",
+  "date": "2026-12-15",
+  "lane": "code",
+  "tag": "Teammates",
+  "file": "v0.609-mp1-consec.mp4",
+  "title": "Consecrate heals teammates in the circle",
+  "note": "Half of what the Paladin heals, each second you stand in it."
+ },
+ {
+  "version": "v0.609",
+  "date": "2026-12-15",
+  "lane": "code",
+  "tag": "Teammates",
+  "file": "v0.609-mp1-names.mp4",
+  "title": "No name on a caster's main attack",
+  "note": "Frost Bolt lands quietly now; every other spell still shows its name."
  }
 ]

@@ -217,7 +217,7 @@ function spellInfo(a,o){
     const per=v('dmg'),every=a.tick||1,tk=siTicks(dur,every,every);
     what=a.bow?'Rains down on the area around your target.':a.tgt?'Fire burns the ground around your target; mobs fighting you that stand in it burn.':a.totem?(a.heal?'A totem at your feet heals you while you stand near it and poisons the nearest mob.':'A totem at your feet poisons mobs that come near.'):'A circle on the ground at your feet.';
     if(a.dmg){row('Damage per tick',siRoll(per,ROLL.soft)+(a.all?'':' (undead only)'));total=siN(per*tk);row('Total per mob','≈'+total+' over '+siSec(dur)+' ('+tk+' ticks, every '+siSec(every)+')');main=siRoll(per,ROLL.soft)+'/tick ×'+tk+' ≈'+total+(a.all?'':' (undead)');}
-    if(a.heal){const hv=v('heal');row('Heals you',siN(hv)+' per tick while you stand in it');main=(a.dmg?main+' + ':'')+'heal '+siN(hv)+'/tick';}
+    if(a.heal){const hv=v('heal');row('Heals you',siN(hv)+' per tick while you stand in it');if(a.team)row('Teammates in it',siN(hv*a.team)+' per tick');main=(a.dmg?main+' + ':'')+'heal '+siN(hv)+'/tick';}
     area=(a.one?'The nearest mob in a ':'Every mob fighting you in a ')+siTiles(a.radius)+' radius circle';
     stack='One circle at a time: a new one replaces the old.';
     if(a.sanct)rules.push('You take '+siPct(1-a.sanct)+' less damage inside it.');
@@ -240,6 +240,7 @@ function spellInfo(a,o){
     if(a.song==='speed'){main='+'+siPct(BUFFX.travel-1)+' run';row('Run speed','+'+siPct(BUFFX.travel-1)+' (+'+siPct(BUFFX.travelFight-1)+' while something fights you)');}
     if(a.song==='haste'){main=Math.round((1/HASTE.chant-1)*100)+'% faster swings';row('Melee speed',Math.round((1/HASTE.chant-1)*100)+'% faster swings');}
     if(a.song==='discord'){main='mobs swing '+siSec(MOBX.atk*MOBX.discord);row('Mob attack slow','swing every '+siSec(MOBX.atk*MOBX.discord)+' instead of '+siSec(MOBX.atk));area='Every mob within '+siTiles(a.radius||32)+' of you';}
+    if(a.team)row('Teammates near you',a.song==='heal'?siN(gp(a.heal)*a.team)+' per pulse':a.song==='speed'?'+'+siPct((BUFFX.travel-1)*a.team)+' (+'+siPct((BUFFX.travelFight-1)*a.team)+' while something fights them)':Math.round((1/(1-(1-HASTE.chant)*a.team)-1)*100)+'% faster swings'); // your group, within heal range (js/net.js teamSong)
     if(a.ruin)rules.push('Dirge of Ruin: +15% for each pulse in a row a mob stays near you (up to +75%).');
     if(a.requiem)rules.push('Requiem: each mob it kills heals you '+siPct(a.requiem)+' of your max health.');
     if(a.blade)rules.push('Bladesong: your swings also hit one mob next to your target for '+siPct(a.blade)+'.');

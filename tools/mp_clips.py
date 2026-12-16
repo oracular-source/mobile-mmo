@@ -13,6 +13,7 @@ CLIPS = {
     'dot': ('necro', 'Necromancer', {15: 'plague', 45: 'cdark'}, 0),
     'shoot': ('ranger', 'Ranger', {15: 'shoot', 60: 'shoot', 105: 'shoot'}, 0),
     'song': ('bard', 'Bard', {15: 'smend', 40: 'travel'}, 0),
+    'consec': ('paladin', 'Paladin', {15: 'consec'}, 0),
     'names': ('wizard', 'Wizard', {10: 'frost', 45: 'frost', 80: 'frost', 115: 'frost'}, 0),
 }
 FONT = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 20)
@@ -23,7 +24,7 @@ def clip(br, ver, name):
     s = g.ev(0, "()=>__open(player.x,player.y)")
     g.ev(0, A.SETUP, s); g.ev(0, "a=>{dev.god=true;settings.autoCast=false;__place(a.x-6,a.y+22,1)}", s)
     g.ev(1, "a=>{dev.god=true;settings.autoCast=false;__place(a.x,a.y,1)}", s)
-    if name == 'song': g.ev(0, "()=>{__D.hpFloor=0;player.hp=maxHP(player.lvl)*0.5}"); g.ev(1, "()=>{__D.hpFloor=0;player.hp=maxHP(player.lvl)*0.5}")
+    if name in ('song', 'consec'): g.ev(0, "()=>{__D.hpFloor=0;player.hp=maxHP(player.lvl)*0.5}"); g.ev(1, "()=>{__D.hpFloor=0;player.hp=maxHP(player.lvl)*0.5}")
     for i in (0, 1): g.ev(i, A.CAM, s)
     g.step(40); g.ev(0, A.CLEAR); g.ev(1, A.CLEARG)
     d = '/tmp/mp/f_' + name; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)

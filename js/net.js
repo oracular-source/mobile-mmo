@@ -153,7 +153,7 @@ function netTo(id,d){if(net.state!=='on'&&d.t!=='hi')return;d.f=net.myId;d.to=id
   if(net.role==='host'){const L=net.links.get(id);if(L)try{L.send(d)}catch(e){}}else if(net.host)try{net.host.send(d)}catch(e){}}
 // Host: to every guest standing in this area (the ones its monsters matter to).
 function netZone(d,except){if(net.role!=='host')return;d.f='h';peers.forEach(p=>{if(p.id!==except&&p.z===zoneId){const L=net.links.get(p.id);if(L)try{L.send(d)}catch(e){}}})}
-const RELAY={s:1,c:1,say:1,hi:1,pa:1,soul:1,rs:1}; // rs: someone woke at the safe spot (teammate jump, below) // player-to-player messages the host passes on to everyone else
+const RELAY={sh:1,s:1,c:1,say:1,hi:1,pa:1,soul:1,rs:1}; // rs: someone woke at the safe spot (teammate jump, below) // player-to-player messages the host passes on to everyone else
 // Host: a message from a guest. Stamp who sent it, pass it on if it's for someone else, then handle it.
 function hostIn(L,d){if(!d||!d.t)return;d.f=L.id;L.heardT=nowS();const p=peers.get(L.id);if(p){p.heardT=L.heardT;if(p.quiet){p.quiet=false;netStatus()}}
   if(d.t==='bye'){hostDrop(L.id,!d.away);return} // away: their page went to sleep (they may come back)
@@ -214,6 +214,9 @@ function peerUpsert(d){const id=d.f;if(!id||id===net.myId)return null;const cls=
   p.hid=!!d.hid;p.fd=+d.fd||0;p.fdStill=p.fd===2; // a Monk lying in Feign Death (2: Still Water, perfectly still; js/anim.js monkLie)
   p.dir=d.d<0?-1:1;p.moving=!!d.m;p.sit=!!d.sit;p.dead=!!d.dead;p.hp=d.hp;p.mhp=d.mhp||1;p.lv=d.lv;p.w=d.w&&ITEMS[d.w]?d.w:'';p.cast=d.c&&typeof d.c==='object'?d.c:null;
   if(p.cast){const t0=time-Math.max(0,+p.cast.e||0);if(p.castT0==null||Math.abs(p.castT0-t0)>0.25)p.castT0=t0}else p.castT0=null; // when their cast started (their cast hold's raise and wobble, js/anim.js)
+  // MP1 (owner, Dec 15): the shields you can see on them, the songs they play, and their poisons on the monsters you share.
+  p.bu=+d.bu||0;p.songs=Array.isArray(d.so)?d.so.slice(0,2).filter(k=>{const a=clsAb(cls,k);return a&&a.kind==='song'}):[];
+  p.dots=(Array.isArray(d.dt)?d.dt.slice(0,DOTS_OUT):[]).filter(q=>Array.isArray(q)&&+q[2]>0).map(q=>Object.assign({nid:q[0],k:id+q[1],end:time+Math.min(120,+q[2])},dotLook(cls,String(q[1]))));
   p.ch=d.ch&&ITEMS[d.ch]?d.ch:'';p.hd=d.hd&&ITEMS[d.hd]?d.hd:'';p.oh=d.oh&&ITEMS[d.oh]?d.oh:'';p.lg=d.lg&&ITEMS[d.lg]?d.lg:''; // their chest, head, legs and off-hand looks
   const pl=Array.isArray(d.pt)?d.pt.slice(0,2):[];p.pets=pl.map((q,i)=>{const o=(p.pets&&p.pets[i]&&p.pets[i].img===q[0])?p.pets[i]:{rpet:1,img:IMG[q[0]]?q[0]:'pet',x:q[1],y:q[2],walk:0};
     o.tx=q[1];o.ty=q[2];if(!(o.swT>0))o.dir=q[3]<0?-1:1;o.hp=q[4];o.maxhp=q[5]||1;o.charm=q[6]?1:0;o.pid=p.id;if(zoneChanged||Math.hypot(o.x-q[1],o.y-q[2])>48){o.x=q[1];o.y=q[2]}return o});
@@ -229,6 +232,29 @@ function peerImg(r){const it=r.w&&ITEMS[r.w],wid=it&&WEAPON_LOOKS[it.wt]&&it.loo
     k='rags_'+r.cls+'|'+wid+'|'+lk.chest+lk.head+lk.legs+'|'+off+ol;
   if(!IMG[k])IMG[k]=mkRags(r.cls,wid,lk,off,ol)||IMG.druid;return IMG[k]}
 
+/* ---------- What teammates see of you (MP1, owner Dec 15) ---------- */
+const clsAb=(cls,id)=>CLASSES[cls]&&CLASSES[cls].abilities.find(a=>a.id===id)||null; // another class's ability
+// A poison's icon on the target frame, from its owner's class; the few that aren't abilities have their own.
+const DOT_LOOK={bleed:['dagger','#ff8a80','Bleed'],burn:['flame','#ff9a4a','Burn'],bomb:['flame','#ff9a4a','Living Bomb']};
+function dotLook(cls,id){const a=clsAb(cls,id),q=DOT_LOOK[id];return a?{icon:a.icon||'drip',col:a.col,name:a.name}:q?{icon:q[0],col:q[1],name:q[2]}:{icon:'drip',col:'#9be37a',name:'Poison'}}
+const DOTS_OUT=16,NO_DOTS=[];
+// Your poisons on shared monsters: [monster, poison, seconds left]. Looks only: the ticks stay on your phone, as before.
+function dotsOut(){if(!net.shared)return undefined;const o=[];for(const m of mobs){if(m.dead||m.nid==null||!m.dots.length)continue;
+    for(const d of m.dots){if(o.length>=DOTS_OUT)return o;if(!o.some(q=>q[0]===m.nid&&q[1]===d.id))o.push([m.nid,d.id,Math.ceil(d.t)])}}return o.length?o:undefined}
+// Teammates' poisons on this monster.
+function theirDots(m){if(net.state!=='on'||!net.shared||m.nid==null)return NO_DOTS;let o=NO_DOTS;
+  peers.forEach(p=>{if(p.z===zoneId&&p.dots)p.dots.forEach(d=>{if(d.nid===m.nid&&d.end>time)o=o.concat(d)})});return o}
+// Songs help the Bard's group (owner, Dec 15): everyone within heal range gets `team` of it (js/data/classes.js: half).
+// Mending heals with each pulse (netTeamHeal); Travel and Chant count while he plays. Your own song wins, they never add up.
+function teamSongs(){const o=[];if(net.state!=='on'||simState.busy)return o;
+  peersHere().forEach(p=>(p.songs||[]).forEach(k=>{const a=clsAb(p.cls,k);if(a&&a.team&&dist(player,p)<=SHARE.healRange&&!o.some(q=>q.id===a.id))o.push(a)}));return o}
+function teamSong(kind){let x=0;if(net.state==='on')teamSongs().forEach(a=>{if(a.song===kind)x=Math.max(x,a.team)});return x}
+// A small heal for every teammate `near` says yes to (Song of Mending, Consecrate).
+function netTeamHeal(name,h,near){if(net.state!=='on'||simState.busy)return;h=Math.max(1,Math.round(h));
+  peersHere().forEach(p=>{if(!near(p))return;netTo(p.id,{t:'hl',h:h,n:name,q:1});if(p.hp<p.mhp)floatText(p.x,p.y-22,'+'+h,'#7dffa6',0,'small')})}
+// Someone's heal number, for the others (who: the healed player's id).
+function netShowHeal(who,h){if(net.state==='on'&&!simState.busy&&h>0)netSend({t:'sh',i:who,h:Math.round(h)})}
+
 /* ---------- Messages ---------- */
 // What you look like right now. Short keys: this goes out 10 times a second.
 function netSendState(){const p=player,moving=p.tx!==null||joy.active||(settings.move==='hold'&&joy.id!==null)||keyMove();
@@ -238,6 +264,7 @@ function netSendState(){const p=player,moving=p.tx!==null||joy.active||(settings
     pt:[pet,pet2].filter(q=>q&&q.hp>0).map(q=>[q.img||'pet',Math.round(q.x),Math.round(q.y),q.dir<0?-1:1,Math.round(q.hp),Math.round(q.maxhp),q.charm?1:0]),
     gr:grounds.map(g=>[Math.round(g.x),Math.round(g.y),Math.round(g.r),g.col,g.totem?1:0,Math.round(g.t*10)/10]), // your ground circles and totem (owner, Dec 10: teammates couldn't see them)
     tr:traps.map(q=>[Math.round(q.x),Math.round(q.y)]),dc:decoy?[Math.round(decoy.x),Math.round(decoy.y),decoy.dir<0?-1:1]:0, // your Spike Traps and Phantasm copy, looks only
+    bu:buffMask()||undefined,so:p.songs&&p.songs.length?p.songs:undefined,dt:dotsOut(), // shields that show, songs playing, your poisons (MP1)
     c:p.cast&&!p.cast.a.melee?{n:p.cast.a.name,col:p.cast.a.col,p:Math.min(1,p.cast.time/p.cast.a.cast),e:Math.round(p.cast.time*100)/100,ai:castAimed(p.cast.a)?1:0,su:castSu(p.cast.a),L:p.cast.a.cast,tx:p.cast.a.tgt&&p.cast.t&&p.cast.t!==p?Math.round(p.cast.t.x):undefined,ty:p.cast.a.tgt&&p.cast.t&&p.cast.t!==p?Math.round(p.cast.t.y):undefined}:0})} // tx, ty: where their target is, so an 8-direction cast aims at it on your screen too; e, ai, su, L: seconds in, aimed (offensive) or not, su 1 summon wave, 2 buff hold (older versions ignore it), and the whole cast time, for the cast hold others see
 function netMsg(d){
   if(d.t==='hi'){const first=!peers.get(d.f),p=peerUpsert(d);if(!p)return;
@@ -247,6 +274,7 @@ function netMsg(d){
   if(authIn(d)||mirrorIn(d)||partyIn(d))return;
   const p=peers.get(d.f);if(!p)return;
   if(d.t==='c'){if(peerHere(p))peerMove(p,d);return}
+  if(d.t==='sh'){const q=d.i===net.myId?null:peers.get(d.i),h=Math.max(0,Math.min(99999,Math.round(+d.h||0)));if(q&&h&&peerHere(q))floatText(q.x,q.y-22,'+'+h,'#7dffa6',0,'small');return} // a teammate was healed
   if(d.t==='soul'){soulIn(p,d);return}
   if(d.t==='rs'){p.dead=false;p.deadT=null;jumpIn(p,d);return} // they woke (their next update says so too)
   if(d.t==='pa'){const o=p.pets&&p.pets[d.i|0];if(o&&peerHere(p)){const t={x:+d.x||0,y:+d.y||0};petLunge(o,t);burst(t.x,t.y-6,d.c||'#cfc8b2',3)}return} // their pet's swing
@@ -259,6 +287,7 @@ function netCast(a,t){if(net.state!=='on'||simState.busy||!a)return;
   const main=a===ABI[loadout[0]],phys=!!((a.melee||a.shot)&&(a.tgt||a.kind==='cleave')),tg=t&&!t.dead&&t!==player?t:null;
   const d={t:'c',id:a.id,n:a.name,col:a.col,mn:main?1:0,ph:phys?1:0,ins:a.cast>0?0:1,ml:a.melee?1:0};if(phys&&skillMove(a)!==a.id)d.mv=skillMove(a); // mv: an upgrade's own move
   if(!phys&&!a.melee){d.ai=castAimed(a)?1:0;d.gt=Math.round(glowLv(a)*100)/100;if(isSpellBolt(a))d.bo=1;if(castSu(a))d.su=castSu(a)} // the cast hold others see: aimed or raised high, its length, a bolt; gt: its size at your level, so they see your spells grow
+  if(a.kind==='detonate'&&pet){d.px=Math.round(pet.x);d.py=Math.round(pet.y)} // the blast is on the pet
   if(a.kind==='cleave')d.cr=Math.round(a.radius||16);
   if(tg){d.tx=Math.round(tg.x);d.ty=Math.round(tg.y);if(a.beam||a.shot)d.bm=a.beam||'#9fd0d0'}
   if(phys&&main)d.au=weaponShown()?1:0;
@@ -266,6 +295,12 @@ function netCast(a,t){if(net.state!=='on'||simState.busy||!a)return;
   if(a.shot)d.sh=1; // a ranged shot (a bare Ranger's thrown rock is not a punch)
   const mm=monkMove(a,(playerImg()||{}).poses);if(mm){d.mm=mm;if(mm==='fd'&&a.standStun)d.fr=1} // the Monk's move for this ability (js/anim.js), so the others see the same one
   netSend(d)}
+// A teammate's shot (MP1, owner Dec 15): an arrow with a bow, else the thrown rock, the bola or the handful of rocks.
+function peerShot(p,d,A,tx,ty){const it=p.w&&ITEMS[p.w],bow=!!(it&&it.wt==='bow'),
+    m=mobs.filter(m=>!m.dead&&Math.abs(m.x-tx)<14&&Math.abs(m.y-ty)<14).sort((a,b)=>Math.hypot(a.x-tx,a.y-ty)-Math.hypot(b.x-tx,b.y-ty))[0];
+  if(A.kind==='ground'){if(!bow)rockVolley(tx,ty,A.radius||22,p)}
+  else if(bow)arrowFly(m||{x:tx,y:ty},A.kind==='snare'?d.bm:null,p);
+  else if(m){if(A.kind==='snare')bolaToss(m,p);else rockToss(m,p)}}
 // Another player's move, drawn on your phone (the same pose timings and looks as yours, js/anim.js).
 function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys)p.fightT=time; // a Bard's lute goes on his back while he fights (before his picture is picked)
   if(d.id&&!phys)sfxCastOther(d.id,p.x,p.y); // sound (js/audio.js): their spell's release, faint and muffled
@@ -277,17 +312,22 @@ function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys)p.fightT=time; // a
   else if(k)p.pose={k:k,t0:time,ab:phys&&(d.mv||d.id)||''}; // ab: their skill's own 8-direction move
   const tx=+d.tx,ty=+d.ty,hasT=isFinite(tx)&&isFinite(ty)&&d.tx!=null;
   if(hasT&&(k!=='cast'||Math.abs(tx-p.x)>CAST_SLACK)){p.dir=tx<p.x?-1:1;if(p.pose)p.pose.at=[tx,ty]} // face what they hit (at: the 8-direction swing turns toward it, js/render.js p8Pose)
+  const A=clsAb(p.cls,d.id),shot=!!(A&&(A.shot||A.bow)&&hasT);if(shot)peerShot(p,d,A,tx,ty);
   if(main&&phys){if(WEAPON_GLOW&&d.au&&p.cls!=='bard'){const cw=CLASS_WEAPON[p.cls];p.aura={t0:time,col:cw&&cw[1]||'#ffd27a'}}return} // basic attack: pose and aura only, no words
-  if(d.bm&&hasT){ // a spell flies as a bolt from their staff head to the monster nearest where it was aimed (js/anim.js spellBolt)
+  if(d.bm&&hasT&&!shot){ // a spell flies as a bolt from their staff head to the monster nearest where it was aimed (js/anim.js spellBolt)
     const near=!phys&&!d.ml?mobs.filter(m=>!m.dead&&Math.abs(m.x-tx)<12&&Math.abs(m.y-ty)<12).sort((a,b)=>Math.hypot(a.x-tx,a.y-ty)-Math.hypot(b.x-tx,b.y-ty))[0]:null;
     if(d.id==='throw'){const m=mobs.filter(m=>!m.dead&&Math.abs(m.x-tx)<14&&Math.abs(m.y-ty)<14)[0];if(m)stoneToss(m,p)}
     else if(!phys&&!d.ml&&(boltNew=spellBolt(p,near||{x:tx,y:ty},d.bm,d.gt!=null?+d.gt||0:1)))burst(tx,ty-6,d.bm,6);else{beams.push({x1:p.x,y1:p.y-8,x2:tx,y2:ty-6,t:0,col:d.bm});burst(tx,ty-6,d.bm,6)}boltHold()}
   if(phys&&p8Own(p.cls,d.mv||d.id)){} // a skill with its own drawing: no stock arc or thrust
   else if(d.ml&&d.cr){fxo.push({k:'parc',x:p.x,y:p.y-7,dir:p.dir,r:Math.min(13,d.cr*0.6),t:0,life:0.2})}
-  else if(d.ml&&hasT){const dx=tx-p.x,dy=ty-p.y,q=Math.hypot(dx,dy)||1;fxo.push({k:'pthrust',x:p.x+dx/q*6,y:p.y-8+dy/q*2,ux:dx/q,uy:dy/q,t:0,life:0.16})} // no hit sparks (owner, Nov 28)
+  else if(d.ml&&hasT&&!shot){const dx=tx-p.x,dy=ty-p.y,q=Math.hypot(dx,dy)||1;fxo.push({k:'pthrust',x:p.x+dx/q*6,y:p.y-8+dy/q*2,ux:dx/q,uy:dy/q,t:0,life:0.16})} // no hit sparks (owner, Nov 28)
   if(!phys&&k==='cast'&&d.ins&&!P.cx)p.flash={t0:time,col:d.col||'#cfc8b2'}; // robe casters glow through their cast hold instead (render.js)
-  if(!d.ml&&!d.bm)burst(p.x,p.y-10,d.col||'#cfc8b2',6,true);
-  floatText(p.x,p.y-24,d.n,d.col||'#cfc8b2',false,'word')}
+  // Sparks where you'd see them on the caster's own phone: on the monster for a root, fear, slow or sleep; on the pet for Detonate.
+  if(d.px!=null&&isFinite(+d.px)&&isFinite(+d.py))burst(+d.px,+d.py-6,'#ff9a4a',22,true);
+  else if(!d.ml&&!d.bm){if(hasT)burst(tx,ty-6,d.col||'#cfc8b2',8,true);else burst(p.x,p.y-10,d.col||'#cfc8b2',6,true)}
+  if(A&&hasT&&(A.kind==='taunt'||A.kind==='mark'))floatText(tx,ty-26,A.kind==='taunt'?'TAUNT':'MARKED','#ffb37a');
+  if(A&&A.kind==='song'&&(p.songs||[]).indexOf(A.id)<0)[0,1].forEach(i=>songNote(A,false,i*0.22,p)); // a new song: two notes
+  if(!main)floatText(p.x,p.y-24,d.n,d.col||'#cfc8b2',false,'word')} // a caster's main attack shows no name, like a sword swing (owner, Dec 15)
 // The pose frame to draw for another player right now, or null (their cast holds the cast pose, like yours).
 function peerPose(p,img){const P=img&&img.poses;if(!P)return null;
   if(p.cast&&P.cx)return P.cx[castHoldFrame(time-(p.castT0==null?time:p.castT0),+p.cast.L||(+p.cast.p>0.05?(+p.cast.e||0)/p.cast.p:2),!!p.cast.ai,+p.cast.su||0)]; // their cast hold (L missing from an older version: worked out from e and p)
@@ -501,7 +541,7 @@ const targetId=v=>!v?0:v.net?v.id:(v.rpet||v.pdec)?(v.pid||(v.p&&v.p.id)||'h'):'
 const authEntry=m=>[m.nid,m.type,m.lv,m.gn||1,nr1(m.x),nr1(m.y),Math.ceil(m.hp),Math.round(m.maxhp),ST_CODE[m.state]||0,m.dir<0?-1:1,m.state==='chase'?targetId(victim(m)):0,m.near>0?1:0,
         nr1(m.root),nr1(m.snare),nr1(m.stun),nr1(m.mez),nr1(m.fear),nr1(m.aslow),m.chill||0,nr1(m.mark),
         m.casting&&m.casting.dur?[String(m.casting.name||'').slice(0,20),nr1(m.casting.t),nr1(m.casting.dur)]:0,
-        m.kh?Math.max(0.1,nr1(m.kh.e)):0,m.lying?1:0];
+        m.kh?Math.max(0.1,nr1(m.kh.e)):0,m.lying?1:0,nr1(m.discord),nr1(m.crack)];
 // Each guest in your area gets its own snapshot: monsters near them or fighting, 10 a second; the rest once a second.
 function authSendMobs(dt){authMobT-=dt;authRosterT-=dt;if(authMobT>0)return;authMobT=SHARE.fast;const roster=authRosterT<=0;if(roster)authRosterT=SHARE.roster;
   const live=mobs.filter(m=>!m.dead&&m.nid!=null);
@@ -606,6 +646,7 @@ function mirrorApply(e){if(!netGuestMirror()||charmIds.has(e[0]))return;let m=mi
   const H={root:e[12],snare:e[13],stun:e[14],mez:e[15],fear:e[16],aslow:e[17],chill:e[18],mark:e[19]}; // lost, discord, crack: only ever set by you here
   for(const k in H){m._h[k]=H[k];if((m[k]||0)>(m._last[k]||0)+0.3)continue; /* put on since the last frame: mirrorSync hasn't sent it yet, so don't wipe it (Dec 15: a guest's stuns, roots and sleeps were lost when an update landed right after the tap) */
     if(!(time-(m._mine[k]||-9)<SHARE.keep)){m[k]=H[k];if(!(H[k]>0))delete m._mine[k]}m._last[k]=m[k]||0}
+  m._o={discord:+e[23]||0,crack:+e[24]||0}; // someone's Discord and Sunder, for the target frame only (what they do stays on the phone that put them on)
   const cs=e[20];m.casting=Array.isArray(cs)?{name:String(cs[0]),t:+cs[1]||0,dur:+cs[2]||1,shown:1}:null; // the host's cast bar (display only here)
   if(m.casting&&m._gspots&&m.casting.name==='Grasp of the Deep'){m.casting.spots=m._gspots;m.casting.grasp=1}
   const kh=+e[21]||0;if(kh>0){if(!m.kh)m.kh={e:kh,bats:[]};else if(Math.abs(m.kh.e-kh)>0.5)m.kh.e=kh}else if(m.kh)m.kh=null;
@@ -691,7 +732,7 @@ function peerAt(wx,wy,maxD){let best=null,bd=maxD;peersHere().forEach(p=>{const 
 // Called from applyAbilityCore: true when the heal went to the picked player.
 function netHealAlly(a,h){if(!allyPicked())return false;const r=allyNow();
   if(!allyReach(true)){log(r.name+' moved out of range. '+a.name+' fizzles.','#ff8a80');return true}
-  netTo(r.id,{t:'hl',h:a.full?-1:h,n:a.name});burst(r.x,r.y-6,a.col,12,true);if(!a.full)floatText(r.x,r.y-22,'+'+h,'#7dffa6');
+  netTo(r.id,{t:'hl',h:a.full?-1:h,n:a.name});burst(r.x,r.y-6,a.col,12,true);{const s=a.full?Math.ceil((r.mhp||0)-(r.hp||0)):h;if(s>0){floatText(r.x,r.y-22,'+'+s,'#7dffa6');netShowHeal(r.id,s)}}
   log(a.name+' heals '+r.name+(a.full?' fully.':' for '+h+'.'),'#7dffa6','fight');return true}
 function netHotAlly(a,dur,heal){if(!allyPicked())return false;const r=allyNow();
   if(!allyReach(true)){log(r.name+' moved out of range. '+a.name+' fizzles.','#ff8a80');return true}
@@ -710,8 +751,9 @@ function netBuffAlly(a,dur){if(GROUP_BUFFS.indexOf(a.buff)<0)return;const got=[]
   peersHere().forEach(p=>{if(dist(player,p)>SHARE.healRange)return;netTo(p.id,{t:'bf',k:a.buff,d:dur,n:a.name});burst(p.x,p.y-6,a.col,10,true);got.push(p.name)});
   if(got.length)log(a.name+' is on '+got.join(', ')+' too.','#c8b07a')}
 function partyIn(d){if(d.t!=='hl'&&d.t!=='ho'&&d.t!=='bf')return false;if(player.dead)return true;const p=peers.get(d.f),who=p?p.name:'Someone',L=player.lvl;
+  if(d.t==='hl'&&d.q&&player.hp>=maxHP(L))return true; // a song or holy ground while you're at full health: nothing to show
   if(d.t==='hl'){const h=d.h<0?maxHP(L)-player.hp:Math.max(0,Math.min(99999,Math.round(+d.h||0)));player.hp=Math.min(maxHP(L),player.hp+h);
-    floatText(player.x,player.y-22,'+'+Math.round(h),'#7dffa6');burst(player.x,player.y-6,'#7dffa6',10,true);log(who+"'s "+(d.n||'heal')+' heals you for '+Math.round(h)+'.','#7dffa6','fight');return true}
+    floatText(player.x,player.y-22,'+'+Math.round(h),'#7dffa6',0,d.q?'small':undefined);burst(player.x,player.y-6,'#7dffa6',d.q?4:10,true);log(who+"'s "+(d.n||'heal')+' heals you for '+Math.round(h)+'.','#7dffa6','fight');return true}
   if(d.t==='ho'){const id='ally_'+(d.f||'')+'_'+(d.id||'hot');player.hots=(player.hots||[]).filter(o=>o.id!==id);
     player.hots.push({id:id,name:String(d.n||'Heal').slice(0,24),t:Math.min(60,+d.d||0),next:2,heal:Math.max(0,Math.min(9999,+d.h||0)),holy:0,holyAll:0});
     log(who+"'s "+(d.n||'heal')+' is on you ('+Math.round(+d.d||0)+'s).','#7dffa6');return true}

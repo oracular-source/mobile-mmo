@@ -123,7 +123,7 @@ const BUFFX={bark:0.75,stance:0.5,sprint:1.5,wardAC:8,wardHP:1.1,hide:0.7,travel
 // Chill (Wizard's Frost Bolt) only slows mobs; nothing slows you yet.
 // Shaman's Spirit of the Wolf +30%; the Bard's Song of Travel +60% (they don't add up: the faster one counts).
 const MOUNT_X=1.6; // riding speed (v0.211, owner's draft: 1.6x walking): the DEV mount and the first horse (M1). Later mounts each a little faster.
-const pSpeed=()=>PSPEED*(riding()?MOUNT_X:1)*(player.mireT>0?MIRE_SLOW:1)*(player.tollT>0?player.tollX:1)*(player.buffs.hide>0?BUFFX.hide:1)*(player.buffs.sprint>0?BUFFX.sprint:1)*(songKind('speed')?(inCombat()?BUFFX.travelFight:BUFFX.travel):1); // (Spirit of the Wolf, the other speed buff here, was cut in B2, Dec 6.) Song of Travel: 1.6x out of fights, 1.35x while anything fights you (owner, v0.76: still kites, not risk-free; below about 1.33x the Bard can't get out of a boss bolt's range in time and can't solo the King at all)
+const pSpeed=()=>PSPEED*(riding()?MOUNT_X:1)*(player.mireT>0?MIRE_SLOW:1)*(player.tollT>0?player.tollX:1)*(player.buffs.hide>0?BUFFX.hide:1)*(player.buffs.sprint>0?BUFFX.sprint:1)*(songKind('speed')?(inCombat()?BUFFX.travelFight:BUFFX.travel):1+((inCombat()?BUFFX.travelFight:BUFFX.travel)-1)*teamSong('speed')); // teamSong: a Bard in your group, half as much (js/net.js) // (Spirit of the Wolf, the other speed buff here, was cut in B2, Dec 6.) Song of Travel: 1.6x out of fights, 1.35x while anything fights you (owner, v0.76: still kites, not risk-free; below about 1.33x the Bard can't get out of a boss bolt's range in time and can't solo the King at all)
 
 /* ---------- Saved progress, settings and loadout ---------- */
 // Storage itself (store.get / store.set, save version, upgrades) lives in js/save.js.

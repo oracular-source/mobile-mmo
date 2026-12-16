@@ -1796,3 +1796,8 @@ Status lines:
 - **v0.583** **Shorter bare-handed arms; five robes drafted** (Art 1, P8, owner's note; 5 helpers): the Wizard's open hand reaches less south-east and south-west; Necromancer, Enchanter, Magician, Druid and Shaman on the Art showcase.
 - **v0.579** **Monsters seen past the border, Wolfwood ↔ chapel 1 for 1, one voice for the stable master and the wizard, his old walk** (Art 2, ED1, TU1a; 2 helpers): see the cards.
 - v0.583 Art 1: the Wizard's bare-handed arms are shorter south-east and south-west (owner); the other five robes drafted (showcase only; P8); 5 helpers
+
+## Moved Dec 15 (Code, v0.609)
+- **v0.581** **Town music, round 1** (Sound chat, MUS1): three takes on the Sound showcase, nothing in the game yet.
+- v0.581 Sound: three takes of town music on the Sound showcase, not in the game (MUS1, owner)
+- v0.581 Art 1: the Wizard in 8 directions is in the game: walks, aims and turns with the enemy while casting, open hand when unarmed (P8, CF1 step 2, owner OK'd)

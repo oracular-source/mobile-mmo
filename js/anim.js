@@ -266,7 +266,7 @@ function howlDraw(f){const m=f.m;if(m.dead||!howlFrame(m))return;const im=IMG[m.
 
 // Every frame (from update): move the animations along and drop the finished ones.
 function fxTick(dt){
-  if(!logMute)whistleIdle(dt);
+  if(!logMute){whistleIdle(dt);if(net.state==='on')peerNotes(dt)}
   for(let i=0;i<mobs.length;i++){const m=mobs[i];if(m.swT>0)m.swT-=dt;if(m.near>0)m.near-=dt;if(m.howlT>0)m.howlT-=dt;if(m.def.charge)boarHooves(m,dt)}
   [pet,pet2].forEach(q=>{if(q&&q.swT>0)q.swT-=dt});peers.forEach(r=>(r.pets||[]).forEach(q=>{if(q.swT>0)q.swT-=dt}));
   finFxTick(dt); // Malrec's finale: the souls and the watching eye (js/malrec_finale.js)
@@ -279,7 +279,7 @@ function fxTick(dt){
     else if(f.k==='hands')handsTick(f);
     else if(f.k==='howl')howlTick(f,dt);
     else if(f.k==='sbolt')boltTick(f);
-    else if(f.k==='bola'&&f.t>f.fl&&(f.m.dead||!(f.m.snare>0)))f.t=f.life; // the cord falls away when the snare ends
+    else if(f.k==='bola'&&f.t>f.fl+(f.o?0.5:0)&&(f.m.dead||!(f.m.snare>0)))f.t=f.life; // the cord falls away when the snare ends
     else if(f.k==='frag'){if(f.y<f.gy)f.ang+=f.va*dt;f.vy+=160*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.y>f.gy){f.y=f.gy;f.vy*=-0.35;f.vx*=0.5}}
     if(f.stay&&(zoneId!==f.z||mobs.some(o=>o.type===f.type&&!o.dead)))f.t=f.life; // a body that stays goes once you leave the area or it stands again
     if(f.t>=f.life)fxo.splice(i,1)}}
@@ -642,10 +642,10 @@ function playerFxDraw(f){const p=f.t/f.life;
 // the body and fall, with a puff of dust; swingHit sizes it (normal, big, biggest) the moment the hit lands.
 let rockPend=null; // the rock in the air whose size the next hit on its target decides (looks only)
 const ROCK_LIFE=[0.3,0.38,0.48];
-function rockToss(t){const img=IMG[t.def&&t.def.img],h=Math.min(22,(img&&img.h)||14),w=Math.min(10,((img&&img.w)||12)>>1);
-  const z=p8Muzzle(t)||[player.x+player.dir*7,player.y-12];
-  rockPend={k:'rock',m:t,x0:z[0],y0:z[1],ox:(t.x<player.x?1:-1)*Math.max(0,w-3),oy:-Math.round(h*0.5),t:0,fl:0.16,tier:0,sd:Math.random()*6,dir:t.x<player.x?-1:1}; // ox: it cracks on the near side of the body
-  rockPend.life=rockPend.fl+ROCK_LIFE[2];fxo.push(rockPend)}
+function rockToss(t,o){const keep=rockPend,p=o||player,img=IMG[t.def&&t.def.img],h=Math.min(22,(img&&img.h)||14),w=Math.min(10,((img&&img.w)||12)>>1);
+  const z=o?peerMuzzle(o,t):p8Muzzle(t)||[player.x+player.dir*7,player.y-12];
+  rockPend={k:'rock',m:t,x0:z[0],y0:z[1],ox:(t.x<p.x?1:-1)*Math.max(0,w-3),oy:-Math.round(h*0.5),t:0,fl:0.16,tier:0,sd:Math.random()*6,dir:t.x<p.x?-1:1}; // ox: it cracks on the near side of the body
+  rockPend.life=rockPend.fl+ROCK_LIFE[o?0:2];fxo.push(rockPend);if(o)rockPend=keep} // a teammate's (o): always the smallest marker, your own next hit doesn't size it
 // The Warrior's Throw Stone: the same stone, leaving his hand when his arm comes over. o: you, or another player (js/net.js).
 function stoneToss(t,o){const keep=rockPend;rockToss(t);const f=rockPend;f.t=-STONE_WAIT;f.fl=STONE_FLY;f.life=STONE_FLY+ROCK_LIFE[2];
   const p=o||player,dx=t.x-p.x,dy=t.y-p.y,n=Math.hypot(dx,dy)||1;f.x0=p.x+dx/n*7;f.y0=p.y-11+dy/n*7;f.ox=(t.x<p.x?1:-1)*Math.abs(f.ox);f.dir=t.x<p.x?-1:1;
@@ -671,7 +671,7 @@ function rockDraw(f){if(f.t<0)return;const m=f.m,tx=m.x+f.ox,ty=m.y+f.oy,p=Math.
 // apart, arc high over the area and land spread across it, each cracking into the smallest rock hit marker, with a dot of
 // shadow below it in the air. Looks only: the landing spots use Math.random, never rng(), and the damage is the area's as always.
 const RVOL={n:4,gap:0.04,fl:0.24,arc:9,dust:ROCK_LIFE[0]};
-function rockVolley(gx,gy,r){const x0=player.x+player.dir*7,y0=player.y-12,st=[];
+function rockVolley(gx,gy,r,o){const p=o||player,x0=p.x+p.dir*7,y0=p.y-12,st=[];
   for(let i=0;i<RVOL.n;i++){const an=(i/RVOL.n)*Math.PI*2+Math.random()*0.9,d=r*(i?fr(0.3,0.7):0.1);
     st.push({tx:gx+Math.cos(an)*d,ty:gy+Math.sin(an)*d*0.6,w:i*RVOL.gap,arc:RVOL.arc+fr(-2,2),sd:Math.random()*6})}
   fxo.push({k:'rvol',x0:x0,y0:y0,st:st,t:0,life:RVOL.n*RVOL.gap+RVOL.fl+RVOL.dust})}
@@ -687,7 +687,7 @@ function rockVolleyDraw(f){f.st.forEach(s=>{const e=f.t-s.w;if(e<0)return;
 // sprite's real outline (top, middle, legs; each as wide as the body at that row), two weights hanging off the end, for as
 // long as the snare lasts. Looks only.
 const BOLA={fl:0.2,arc:4,spin:9,r:4,wrap:0.1}; // v0.247: two weights and a single rope (owner)
-function bolaToss(t){fxo.push({k:'bola',m:t,x0:player.x+player.dir*7,y0:player.y-12,t:0,fl:BOLA.fl,life:BOLA.fl+30})}
+function bolaToss(t,o){const p=o||player;fxo.push({k:'bola',m:t,o:o?1:0,x0:p.x+p.dir*7,y0:p.y-12,t:0,fl:BOLA.fl,life:BOLA.fl+30})}
 function bolaWeight(x,y){lx.fillStyle='#0b0a0f';lx.fillRect(x-1,y-1,3,3);lx.fillStyle='#a8a6b0';lx.fillRect(x,y,1,1)} // 3x3: a dark ring, a light middle
 function bolaCord(x1,y1,x2,y2){const n=Math.max(Math.abs(x2-x1),Math.abs(y2-y1));lx.fillStyle='#c8b07a';
   for(let i=0;i<=n;i++)lx.fillRect(Math.round(x1+(x2-x1)*i/(n||1)),Math.round(y1+(y2-y1)*i/(n||1)),1,1)}
@@ -716,12 +716,15 @@ function bolaDraw(f){const m=f.m,img=IMG[m.def&&m.def.img],tx=m.x,ty=m.y-6;
 // still reads as a note) come from his mouth in the song's colour, drift up and fade. Starting a song whistles two notes;
 // while songs play, a single quieter note slips out every few seconds (an idle tune, not a show). Later the notes can grow
 // with the song's mana cost, like the staff glow (board card).
-function songNote(a,quiet,delay){fxo.push({k:'wnote',x:player.x+player.dir*4,y:player.y-12,dir:player.dir,col:a.col,t:-(delay||0),life:quiet?1.2:1.0,s:Math.random()*6,q:!!quiet})}
+function songNote(a,quiet,delay,o){const p=o||player;fxo.push({k:'wnote',x:p.x+p.dir*4,y:p.y-12,dir:p.dir,col:a.col,t:-(delay||0),life:quiet?1.2:1.0,s:Math.random()*6,q:!!quiet})}
 function songNotes(a,n){for(let i=0;i<n;i++)songNote(a,false,i*0.22);
   // With a lute (owner, Nov 28): a new song brings the lute back to his hands for a short strum, even mid-fight.
   if(CLS==='bard'&&inv.equip.offhand&&ITEMS[inv.equip.offhand]){player.strumT=time+0.5;player.pose={k:'strum',t0:time,T:[0.3,0.2]}}}
 function whistleIdle(dt){const s=player.songs;if(!s||!s.length||player.dead||player.fd>0){player.whT=1.5;return}
   player.whT=(player.whT||2)-dt;if(player.whT<=0){player.whT=fr(2.5,5);songNote(ABI[s[Math.floor(Math.random()*s.length)]],true)}}
+// Teammates' songs (MP1, owner Dec 15): the same quiet notes now and then while theirs play.
+function peerNotes(dt){peersHere().forEach(p=>{const s=p.songs;if(!s||!s.length||p.fd){p.whT=1.5;return}
+  p.whT=(p.whT||2)-dt;if(p.whT<=0){p.whT=fr(2.5,5);const a=clsAb(p.cls,s[Math.floor(Math.random()*s.length)]);if(a)songNote(a,true,0,p)}})}
 function noteDraw(f){if(f.t<0)return;const p=f.t/f.life,x=Math.round(f.x+f.dir*p*3+Math.sin(f.s+p*5)),y=Math.round(f.y-p*(f.q?5:7));
   lx.globalAlpha=Math.max(0,p<0.15?p/0.15:1-(p-0.15)/0.85)*(f.q?0.65:1);lx.fillStyle=f.col;
   lx.fillRect(x+1,y,1,3);lx.fillRect(x,y+2,1,1); // stem and head: a quarter note
@@ -730,7 +733,8 @@ function noteDraw(f){if(f.t<0)return;const p=f.t/f.life,x=Math.round(f.x+f.dir*p
 // A Ranger's arrow (owner, Nov 28): leaves the bow at the release (after the draw) and flies straight and fast to the
 // target: a 4-pixel shaft with a steel head (tinted for a special shot, e.g. Ensnaring Shot's teal), then it's gone.
 const ARROW_T=0.12; // seconds the arrow is in the air
-function arrowFly(t,tint){const m=p8Muzzle(t)||[player.x+player.dir*8,player.y-11];fxo.push({k:'arrow',x0:m[0],y0:m[1],tx:t.x,ty:t.y-6,t:-RSHOT[0],life:ARROW_T,col:tint||'#d8dde4'})}
+const peerMuzzle=(p,t)=>{const dx=t.x-p.x,dy=t.y-p.y,n=Math.hypot(dx,dy)||1;return[p.x+dx/n*8,p.y-9+dy/n*7]}; // where a teammate's shot leaves (same spot as p8Muzzle)
+function arrowFly(t,tint,o){const m=o?peerMuzzle(o,t):p8Muzzle(t)||[player.x+player.dir*8,player.y-11];fxo.push({k:'arrow',x0:m[0],y0:m[1],tx:t.x,ty:t.y-6,t:-RSHOT[0],life:ARROW_T,col:tint||'#d8dde4'})}
 function arrowDraw(f){if(f.t<0)return;const p=Math.min(1,f.t/f.life),dx=f.tx-f.x0,dy=f.ty-f.y0,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,
   x=f.x0+dx*p,y=f.y0+dy*p;lx.fillStyle='#9a7448';for(let i=1;i<4;i++)lx.fillRect(Math.round(x-ux*i),Math.round(y-uy*i),1,1);
   lx.fillStyle=f.col;lx.fillRect(Math.round(x),Math.round(y),1,1);lx.fillStyle='#e8e2cf';lx.fillRect(Math.round(x-ux*4),Math.round(y-uy*4),1,1)}

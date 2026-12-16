@@ -56,6 +56,7 @@ Rules for every ability (from the code, not repeated below):
 - **Rootgrip** (Root). Holds your target in place: it can't walk, but it can still swing and cast. Stacking: Recast sets it again.
   - Each direct hit on it has a 1 in 4 chance to break it. DoT ticks never do.
 - **Barkskin** (Armor). You take 25% less damage from every hit. Stacking: Recast refreshes it.
+  - In a group: also lands on players near you.
 - **Thornskin** (Damage shield (you or an ally)). Whatever hits the one wearing it takes thorn damage back. Stacking: Recast refreshes it.
   - In a group: goes on the player you picked (tap them, like for a heal); otherwise on you.
 - **Starfire** (Slow big nuke). Hits your target.
@@ -71,7 +72,7 @@ Rules for every ability (from the code, not repeated below):
 - **Creeping Rot → Blight Spores (lv 12 choice for Creeping Rot)** (DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
   - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
   - Also lands on up to 2 mobs within 2.5 tiles of the target, at 60%.
-- **Mending Touch → Wild Regrowth (lv 14 choice for Mending Touch)** (Heal). Heals you a little every 2s. Stacking: Recast restarts it (one at a time).
+- **Mending Touch → Wild Regrowth (lv 14 choice for Mending Touch)** (Heal). Heals you (or the player you picked in a group) a little every 2s. Stacking: Recast restarts it (one at a time).
   - Heal ticks can't crit.
 - **Mending Touch → Verdant Touch (lv 14 choice for Mending Touch)** (Heal). Heals you (or the player you picked in a group).
   - Healing past full becomes a shield for 8s.
@@ -135,7 +136,7 @@ Rules for every ability (from the code, not repeated below):
 | Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Stab | nuke | 1 | 0 | 0 | — | 1.1 | — | 4–6 ×2 | 9–12 ×2 | 15–20 ×2 | 21–28 ×2 |
-| Backstab | backstab | 1 | 0 | 0 | 10→6 | 1.1 | — | behind 29–35 / Hide 43–53 | behind 72–88 / Hide 108–132 | behind 126–154 / Hide 189–231 | behind 180–220 / Hide 270–330 |
+| Backstab | backstab | 1 | 0 | 0 | 10→6 | 1.1 | — | front 14–18 / behind 29–35 / Hide 43–53 | front 36–44 / behind 72–88 / Hide 108–132 | front 63–77 / behind 126–154 / Hide 189–231 | front 90–110 / behind 180–220 / Hide 270–330 |
 | Hide | stealth | 3 | 0 | 0 | 6→3 | — | — | — | — | — | — |
 | Throwing Knife | nuke | 5 | 0 | 0 | 6→4 | 5 | — | — | 8–10 | 13–17 | 18–24 |
 | Gouge | stun | 8 | 0 | 0 | 10→6 | 1.1 | 3.5→4.2 | — | — | 11–15, stun 3.7s | 15–21, stun 4.2s |
@@ -151,13 +152,15 @@ Rules for every ability (from the code, not repeated below):
 
 ### Rogue: rules
 
-- **Stab** (Melee). Several quick hits on your target, each with its own roll and crit.
+- **Stab** (Melee). Two quick stabs, each with its own roll and crit.
+  - The second dagger goes to a weaker mob right next to you if one has less health left than your target.
   - Each hit lands on its own frame of the move.
-- **Backstab** (Backstab). A big stab. Needs you hidden, behind the target, or the target stunned or Evaded.
+- **Backstab** (Backstab). A big stab. Works from any side; hits much harder from behind, from Hide, or on a stunned or Evaded target.
   - Attacking from Hide with your main attack opens with Backstab when it's ready.
 - **Hide** (Stealth). You melt into the shadows: mobs won't notice you. Attacking or getting hit ends it.
   - You sneak at 70% speed. Can't start while something is fighting you.
-- **Throwing Knife** (Pull). Hits your target.
+- **Throwing Knife** (Pull). Throws a knife at your target that skips on to other mobs fighting you.
+  - Bounces to up to 2 other mobs already fighting you within 3 tiles of the target, for 60% (5–6) each. Never pulls mobs that aren't fighting you.
 - **Gouge** (Stun). Hits your target and stuns it: it can't move, attack or cast. Stacking: Recast sets the stun again (no stacking).
   - A stun stops a mob's spell (interrupt).
 - **Rend** (Bleed). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
@@ -193,15 +196,15 @@ Rules for every ability (from the code, not repeated below):
 | Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Lifetap | lifetap | 1 | 4→9 | 0 | — | 5 | — | 7–10 | 15–21 | 26–35 | 36–48 |
-| Raise Bones | pet | 3 | 17→30 | 3 | 30→15 | — | — | — | 100 hp, 9–13/1.8s | 170 hp, 15–23/1.8s | 240 hp, 22–32/1.8s |
+| Raise Bones | pet | 3 | 17→30 | 3 | 30→15 | — | — | — | 86 hp, 9–13/1.8s | 146 hp, 15–23/1.8s | 206 hp, 22–32/1.8s |
 | Siphon Plague | dot | 1 | 9→18 | 0 | 10→5 | 5 | 18→25 | 5–7/tick ×6 ≈36 | 13–15/tick ×6 ≈84 | 22–26/tick ×7 ≈168 | 31–37/tick ×8 ≈272 |
 | Dread | fear | 7 | 11→16 | 0 | 20→12 | 5 | 6→8.4 | — | — | 6.9s | 8.4s |
 | Grave Shroud | feign | 9 | 8→10 | 0 | 60→35 | — | — | — | — | 8s on the pet | 8s on the pet |
 | Mend Bones | petheal | 5 | 13→20 | 1 | 10→6 | — | — | — | 54–66 | 90–110 | 126–154 |
 | Clinging Darkness | snare | 8 | 14→18 | 0 | 12→8 | 5 | 18→21.5 | — | — | 19s snare, 13–16/tick ×6 | 21.5s snare, 18–23/tick ×7 |
 | Bone Shield | buff | 11 | 17→20 | 0 | 20→12 | — | 30 | — | — | — | 3 hits, up to 22 each |
-| Raise Bones → **Bone Pair** | pet | 10 | 25→30 | 3 | 19.5→15 | — | — | — | — | 102 hp, 10–16/1.8s | 144 hp, 15–22/1.8s |
-| Raise Bones → **Bone Knight** | pet | 10 | 25→30 | 3 | 19.5→15 | — | — | — | — | 255 hp, 15–23/1.8s | 360 hp, 22–33/1.8s |
+| Raise Bones → **Bone Pair** | pet | 10 | 25→30 | 3 | 19.5→15 | — | — | — | — | 88 hp, 10–16/1.8s | 124 hp, 15–22/1.8s |
+| Raise Bones → **Bone Knight** | pet | 10 | 25→30 | 3 | 19.5→15 | — | — | — | — | 219 hp, 15–23/1.8s | 309 hp, 22–33/1.8s |
 | Siphon Plague → **Leaping Plague** | dot | 12 | 16→18 | 0 | 5 | 5 | 23.5→25 | — | — | — | 34–41/tick ×8 ≈299 |
 | Siphon Plague → **Twin Plague** | dot | 12 | 16→18 | 0 | 5 | 5 | 23.5→25 | — | — | — | 27–33/tick ×8 ≈238 |
 | Lifetap → **Bone Tap** | lifetap | 14 | 8→9 | 0 | — | 5 | — | — | — | — | 36–48 |
@@ -271,7 +274,7 @@ Rules for every ability (from the code, not repeated below):
 - **Smite** (Melee). Hits your target.
 - **Minor Heal** (Heal). Heals you (or the player you picked in a group).
   - Holy: 60% of the heal (14) burns every undead fighting within 2.5 tiles of you.
-- **Renew** (Heal over time). Heals you a little every 2s. Stacking: Recast restarts it (one at a time).
+- **Renew** (Heal over time). Heals you (or the player you picked in a group) a little every 2s. Stacking: Recast restarts it (one at a time).
   - Holy: each tick burns undead fighting within 2.5 tiles for 2.
   - Heal ticks can't crit.
 - **Holy Light** (Nuke). Hits your target.
@@ -283,18 +286,18 @@ Rules for every ability (from the code, not repeated below):
 - **Greater Heal** (Big heal). Heals you (or the player you picked in a group).
   - Holy: 60% of the heal (96) burns every undead fighting within 2.5 tiles of you.
 - **Divine Aura** (Immune). Nothing can hurt you. You can't attack either (heals and buffs still work). Stacking: Recast refreshes it.
-- **Renew → Warding Renew (lv 10 choice for Renew)** (Heal over time). Heals you a little every 2s. Stacking: Recast restarts it (one at a time).
+- **Renew → Warding Renew (lv 10 choice for Renew)** (Heal over time). Heals you (or the player you picked in a group) a little every 2s. Stacking: Recast restarts it (one at a time).
   - Holy: each tick burns undead fighting within 2.5 tiles for 11.
   - While it lasts, the next big hit on you (a tenth of your health or more) is blocked.
   - Heal ticks can't crit.
-- **Renew → Radiant Renew (lv 10 choice for Renew)** (Heal over time). Heals you a little every 2s. Stacking: Recast restarts it (one at a time).
+- **Renew → Radiant Renew (lv 10 choice for Renew)** (Heal over time). Heals you (or the player you picked in a group) a little every 2s. Stacking: Recast restarts it (one at a time).
   - Holy: each tick burns undead fighting within 2.5 tiles for 8.
   - Radiant: each tick also burns living mobs near you for 45% of that.
   - Heal ticks can't crit.
 - **Holy Light → Judgment (lv 12 choice for Holy Light)** (Nuke). Hits your target.
   - The target hits 15% softer for 6s.
   - Undead take 2× damage (living mobs take the normal amount).
-- **Holy Light → Holy Nova (lv 12 choice for Holy Light)** (Nuke). Hits every mob around you. Area: Every mob within 2.3 tiles of you.
+- **Holy Light → Holy Nova (lv 12 choice for Holy Light)** (Nuke). Hits every mob around you and heals you for each mob hit. Area: Every mob within 2.3 tiles of you.
   - Undead take 2× damage.
   - Each mob rolls its own resist.
 - **Divine Aura → Divine Shelter (lv 14 choice for Divine Aura)** (Immune). Nothing can hurt you. You can't attack either (heals and buffs still work). Stacking: Recast refreshes it.
@@ -328,9 +331,10 @@ Rules for every ability (from the code, not repeated below):
 - **Mind Lash** (Nuke). Hits your target.
 - **Mind Rot** (DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
   - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
-- **Mesmerize** (Sleep). Puts a mob to sleep. It picks the closest awake mob coming at you that isn't your target; with none, your target. Stacking: Recast sets it again.
+- **Mesmerize** (Sleep). Puts your target to sleep. Stacking: Recast sets it again.
   - Any hit wakes it.
   - Not on bosses. Stops a mob's spell.
+  - Settings → Mez: "Nearest add" sends it to the closest extra mob coming at you instead.
 - **Animate Blade** (Pet). Summons a floating sword that fights for you and holds mobs on itself.
   - One pet at a time: a new summon replaces it. Pet hits can crit; INT from gear adds 3% pet damage a point.
   - Its hits count 3× for threat, so mobs turn to it.
@@ -339,15 +343,17 @@ Rules for every ability (from the code, not repeated below):
   - Lasts longer on lower-level mobs, shorter on higher ones.
 - **Charm** (Charm). Turns an ordinary mob into your pet for a while. When it breaks free it comes for YOU.
   - Only ordinary mobs your level or lower (not named or bosses). It hits 30% harder for you than it did.
-- **Color Flash** (Area stun). Hits every mob around you. Area: Every mob within 1.9 tiles of you.
+- **Color Flash** (Area stun). Stuns every mob around you (it can wake and pull mobs that weren't fighting). Area: Every mob within 1.9 tiles of you.
   - Each mob rolls its own resist.
 - **Phantasm** (Decoy). A see-through copy of you appears. Mobs within 6.9 tiles attack it instead.
-- **Mesmerize → Deep Sleep (lv 10 choice for Mesmerize)** (Sleep). Puts a mob to sleep. It picks the closest awake mob coming at you that isn't your target; with none, your target. Stacking: Recast sets it again.
+- **Mesmerize → Deep Sleep (lv 10 choice for Mesmerize)** (Sleep). Puts your target to sleep. Stacking: Recast sets it again.
   - Deep Sleep: the first hit only stirs it; the second wakes it.
   - Not on bosses. Stops a mob's spell.
-- **Mesmerize → Mass Mez (lv 10 choice for Mesmerize)** (Sleep). Puts a mob to sleep. It picks the closest awake mob coming at you that isn't your target; with none, your target. Stacking: Recast sets it again. Area: Up to 3 mobs (the extra ones within 2.5 tiles of the first).
+  - Settings → Mez: "Nearest add" sends it to the closest extra mob coming at you instead.
+- **Mesmerize → Mass Mez (lv 10 choice for Mesmerize)** (Sleep). Puts your target to sleep. Stacking: Recast sets it again. Area: The first mob and up to 2 more within 2.5 tiles of it.
   - Any hit wakes it.
   - Not on bosses. Stops a mob's spell.
+  - Settings → Mez: "Nearest add" sends it to the closest extra mob coming at you instead.
 - **Charm → Lasting Charm (lv 12 choice for Charm)** (Charm). Turns an ordinary mob into your pet for a while. When it breaks free it comes for YOU.
   - Only ordinary mobs your level or lower (not named or bosses). It hits 30% harder for you than it did.
 - **Charm → Thrall (lv 12 choice for Charm)** (Charm). Turns an ordinary mob into your pet for a while. When it breaks free it comes for YOU.
@@ -386,7 +392,7 @@ Rules for every ability (from the code, not repeated below):
 ### Paladin: rules
 
 - **Strike** (Melee). Hits your target.
-- **Lay on Hands** (Full heal). Heals you to full health.
+- **Lay on Hands** (Full heal). Heals you (or the player you picked in a group) to full health.
   - Can't crit.
 - **Holy Bash** (Stun). Hits your target and stuns it: it can't move, attack or cast. Stacking: Recast sets the stun again (no stacking).
   - A stun stops a mob's spell (interrupt).
@@ -452,17 +458,17 @@ Rules for every ability (from the code, not repeated below):
 - **Raise Minion** (Pet). Summons a minion that fights for you and holds mobs on itself.
   - One pet at a time: a new summon replaces it. Pet hits can crit; INT from gear adds 3% pet damage a point.
   - Its hits count 3× for threat, so mobs turn to it.
-- **Dark Cleave** (Area lifetap). Hits every mob around you. Area: Every mob within 1.5 tiles of you (plus its reach).
+- **Dark Cleave** (Area lifetap). Hits every mob around you and heals you for each mob hit. Area: Every mob within 1.5 tiles of you (plus its reach).
   - Each mob rolls its own resist.
-- **Blood Draw** (Area drain heal). Hits every mob around you. Area: Every mob within 1.8 tiles of you.
+- **Blood Draw** (Area drain heal). Hits every mob around you and heals you a share of your health, more with more mobs. Area: Every mob within 1.8 tiles of you.
   - Resisted mobs still count toward the heal.
   - Each mob rolls its own resist.
 - **Harm Touch** (Big hit). Hits your target.
   - Costs 20% of your max health (52 now). Needs more health than that to use.
-- **Dark Cleave → Reaping Cleave (lv 10 choice for Dark Cleave)** (Area lifetap). Hits every mob around you. Area: Every mob within 1.5 tiles of you (plus its reach).
+- **Dark Cleave → Reaping Cleave (lv 10 choice for Dark Cleave)** (Area lifetap). Hits every mob around you and heals you for each mob hit. Area: Every mob within 1.5 tiles of you (plus its reach).
   - Needs two or more mobs next to you.
   - Each mob rolls its own resist.
-- **Dark Cleave → Rending Blow (lv 10 choice for Dark Cleave)** (Area lifetap). One heavy hit on the target next to you.
+- **Dark Cleave → Rending Blow (lv 10 choice for Dark Cleave)** (Lifetap strike). One heavy hit on the target next to you and heals you.
   - Needs your target next to you.
   - Each mob rolls its own resist.
 - **Disease Cloud → Plague Cloud (lv 12 choice for Disease Cloud)** (DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
@@ -509,28 +515,27 @@ Rules for every ability (from the code, not repeated below):
 - **Blink** (Teleport). Teleport a short way the way you're moving or facing.
 - **Freeze** (Root). Holds your target in place: it can't walk, but it can still swing and cast. Stacking: Recast sets it again.
   - Each direct hit on it has a 1 in 4 chance to break it. DoT ticks never do.
-  - Shatter does its full hit on a frozen target (and breaks it).
   - Also stops a mob's spell if it lands mid-cast (interrupt); a resisted one doesn't.
 - **Shatter** (Combo nuke). A big hit that is made for a frozen (rooted) target.
   - A frozen (rooted) target takes the full hit and the freeze breaks.
 - **Fireball** (Big nuke). Hits your target.
-- **Frost Nova** (Area freeze). Hits every mob around you. Area: Every mob within 2.1 tiles of you.
+- **Frost Nova** (Area freeze). Hits every mob around you and freezes them in place. Area: Every mob within 2.1 tiles of you.
   - Each mob rolls its own resist.
 - **Mana Shield** (Absorb). Hits take your mana first: each mana point soaks 2.5 damage. It collapses when your mana runs out. Stacking: Recast refreshes it.
-- **Flame Wall** (Fire on the ground). Rains down on the area around your target. Stacking: One circle at a time: a new one replaces the old. Area: Every mob fighting you in a 1.6 tiles radius circle.
+- **Flame Wall** (Fire on the ground). Fire burns the ground around your target; mobs fighting you that stand in it burn. Stacking: One circle at a time: a new one replaces the old. Area: Every mob fighting you in a 1.6 tiles radius circle.
   - Mobs that aren't fighting you are never pulled by it.
 - **Shatter → Deep Shatter (lv 10 choice for Shatter)** (Combo nuke). A big hit that is made for a frozen (rooted) target.
   - A frozen (rooted) target takes the full hit and the freeze breaks.
 - **Shatter → Shatter Burst (lv 10 choice for Shatter)** (Combo nuke). A big hit that is made for a frozen (rooted) target.
   - A frozen (rooted) target takes the full hit and the freeze breaks.
   - Splashes 40% (39–53) onto every mob within 1.9 tiles of the target and chills them.
-- **Frost Nova → Deep Freeze (lv 12 choice for Frost Nova)** (Area freeze). Hits every mob around you. Area: Every mob within 2.1 tiles of you.
+- **Frost Nova → Deep Freeze (lv 12 choice for Frost Nova)** (Area freeze). Hits every mob around you and freezes them in place. Area: Every mob within 2.1 tiles of you.
   - Each mob rolls its own resist.
-- **Frost Nova → Nova Blast (lv 12 choice for Frost Nova)** (Area freeze). Hits every mob around you. Area: Every mob within 2.1 tiles of you.
+- **Frost Nova → Nova Blast (lv 12 choice for Frost Nova)** (Area freeze). Hits every mob around you and freezes them in place. Area: Every mob within 2.1 tiles of you.
   - Knocks mobs back 1.3 tiles (not bosses).
   - Each mob rolls its own resist.
 - **Fireball → Pyroblast (lv 14 choice for Fireball)** (Big nuke). Hits your target.
-- **Fireball → Living Bomb (lv 14 choice for Fireball)** (Big nuke). Hits your target.
+- **Fireball → Living Bomb (lv 14 choice for Fireball)** (Burn, then explode). Hits your target.
   - Then burns 17 every 3s for 9s (3 ticks, 52), then explodes for 69 on every mob within 2.3 tiles (early if the mob dies).
 
 ## Magician
@@ -557,25 +562,23 @@ Rules for every ability (from the code, not repeated below):
 ### Magician: rules
 
 - **Elemental Lash** (Short-range hit, heals pet). Hits your target.
-- **Summon Earth** (Pet: tank, stone fist). Summons a earth elemental that fights for you and holds mobs on itself.
+- **Summon Earth** (Pet: tank, stone fist). Summons an earth elemental that fights for you and holds mobs on itself.
   - One pet at a time: a new summon replaces it. Pet hits can crit; INT from gear adds 3% pet damage a point.
   - Its hits count 5× for threat, so mobs turn to it.
   - Stone Fist: when its mob starts a spell, it stuns it 0.5s (every 10s).
-  - Detonate does 0.5× with this pet and stuns 2.5s.
 - **Summon Fire** (Pet: damage). Summons a fire elemental that fights for you and holds mobs on itself.
   - One pet at a time: a new summon replaces it. Pet hits can crit; INT from gear adds 3% pet damage a point.
   - Its hits count 2× for threat, so mobs turn to it.
   - Each hit sets the mob burning: 5 a tick, 2 ticks over 6s (refreshed by each hit).
-  - Detonate does 1.3× with this pet.
 - **Mend Elemental** (Pet heal). Heals your pet.
-  - Needs a summoned pet out. With two skeletons it mends the more hurt one.
+  - Needs a summoned pet out.
 - **Burnout** (Pet attacks faster). Your pet attacks 30% faster.
   - Needs a pet out.
 - **Detonate** (Pet explodes). Your pet explodes, hitting every mob near it. The pet is gone. Area: Every mob within 1.9 tiles of the pet.
   - Needs a pet out.
-- **Flame Shield** (Damage shield). Whatever hits you takes damage back. Stacking: Recast refreshes it.
+- **Flame Shield** (Damage shield). Every mob that hits you in melee takes damage back. Stacking: Recast refreshes it.
   - Lasts until you die.
-- **Elemental Link** (Pet takes half your damage). Your pet takes half of every hit on you. Stacking: Recast refreshes it.
+- **Elemental Link** (Pet takes half of melee hits). Your pet takes half of every melee hit on you (needs a pet out). Stacking: Recast refreshes it.
 - **Detonate → Volatile (lv 10 choice for Detonate)** (Pet explodes). Your pet explodes, hitting every mob near it. The pet is gone. Area: Every mob within 2.6 tiles of the pet.
   - Needs a pet out.
 - **Detonate → Rebirth (lv 10 choice for Detonate)** (Pet explodes). Your pet explodes, hitting every mob near it. The pet is gone. Area: Every mob within 1.9 tiles of the pet.
@@ -587,9 +590,9 @@ Rules for every ability (from the code, not repeated below):
 - **Burnout → Wildfire (lv 12 choice for Burnout)** (Pet attacks faster). Your pet attacks 30% faster.
   - Your pet's hits splash 40% onto mobs within 1.3 tiles of its target.
   - Needs a pet out.
-- **Flame Shield → Inferno Shield (lv 14 choice for Flame Shield)** (Damage shield). Whatever hits you takes damage back. Stacking: Recast refreshes it.
+- **Flame Shield → Inferno Shield (lv 14 choice for Flame Shield)** (Damage shield). Every mob that hits you in melee takes damage back. Stacking: Recast refreshes it.
   - Lasts until you die.
-- **Flame Shield → Shared Flames (lv 14 choice for Flame Shield)** (Damage shield). Whatever hits you takes damage back. Stacking: Recast refreshes it.
+- **Flame Shield → Shared Flames (lv 14 choice for Flame Shield)** (Damage shield). Every mob that hits you in melee takes damage back. Stacking: Recast refreshes it.
   - Goes on your pet (on you when no pet is out).
   - Lasts until you die.
 
@@ -618,7 +621,7 @@ Rules for every ability (from the code, not repeated below):
 
 - **Shoot** (Ranged, on the move). Hits your target.
   - Shoot while walking. With no bow you throw a rock: same damage.
-- **Hunter's Mark** (+20% damage on it). Marks your target: your hits (and your pet's) on it do 20% more until it dies.
+- **Hunter's Mark** (+20% damage on it). Marks your target: your hits (and your pet's) on it do 20% more until it dies or walks home.
 - **Ensnaring Shot** (Snare). Slows your target's walking to 50% speed. Stacking: Recast sets it again (no stacking).
   - A bow shot (with no bow, a thrown bola: same numbers).
   - Lasts longer on lower-level mobs, shorter on higher ones.
@@ -677,7 +680,7 @@ Rules for every ability (from the code, not repeated below):
   - A stun stops a mob's spell (interrupt).
 - **Flurry** (Five punches). Several quick hits on your target, each with its own roll and crit.
   - Each hit lands on its own frame of the move.
-- **Deflect** (Dodge all hits). Every melee hit on you misses. Stacking: Recast refreshes it.
+- **Deflect** (Dodge melee hits). Every melee hit on you misses. Stacking: Recast refreshes it.
 - **Dragon Strike** (Big hit + knockback). Hits your target.
   - Knocks the mob back 1.4 tiles (not bosses).
 - **Feign Death → Perfect Split (lv 10 choice for Feign Death)** (Split the pull). Drop to the ground: every mob fighting you walks home except your target. Alone with one mob: it drops that one too.
@@ -686,11 +689,11 @@ Rules for every ability (from the code, not repeated below):
   - Moving gets you up.
 - **Feign Death → Still Water (lv 10 choice for Feign Death)** (Split the pull). Drop to the ground: every mob fighting you walks home except your target. Alone with one mob: it drops that one too.
   - Mobs sent home stay calm for 10s.
-  - Still Water: you get 8% of your health and mana back each second while you lie there.
+  - Still Water: you get 8% of your health back each second while you lie there.
   - Moving gets you up.
-- **Flurry → Hundred Fists (lv 12 choice for Flurry)** (Five punches). Several quick hits on your target, each with its own roll and crit.
+- **Flurry → Hundred Fists (lv 12 choice for Flurry)** (Seven punches). Several quick hits on your target, each with its own roll and crit.
   - Each hit lands on its own frame of the move.
-- **Flurry → Whirling Flurry (lv 12 choice for Flurry)** (Five punches). Several quick hits on your target, each with its own roll and crit.
+- **Flurry → Whirling Flurry (lv 12 choice for Flurry)** (Six punches around you). Several quick hits on your target, each with its own roll and crit.
   - The punches go round every mob within 1.5 tiles of you, your target first.
   - Each hit lands on its own frame of the move.
 - **Flying Kick → Tiger Leap (lv 14 choice for Flying Kick)** (Leap + kick). Leap to your target and kick it.
@@ -737,6 +740,7 @@ Rules for every ability (from the code, not repeated below):
 - **Venom Totem** (Poison totem). A totem at your feet poisons mobs that come near. Stacking: One circle at a time: a new one replaces the old. Area: Every mob fighting you in a 1.6 tiles radius circle.
   - Mobs that aren't fighting you are never pulled by it.
 - **Spirit Ward** (Armor + health). +8 armor and +10% max health. Stacking: Recast refreshes it.
+  - In a group: also lands on players near you.
   - Lasts until you die.
 - **Cannibalize** (Health for mana). Trade health for mana.
 - **Drowsy → Torpor (lv 10 choice for Drowsy)** (Attack slow). Your target swings slower (it still runs at full speed). Stacking: Recast sets it again (no stacking).
@@ -753,7 +757,7 @@ Rules for every ability (from the code, not repeated below):
   - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
 - **Venom Totem → Toxic Totem (lv 14 choice for Venom Totem)** (Poison totem). A totem at your feet poisons mobs that come near. Stacking: One circle at a time: a new one replaces the old. Area: Every mob fighting you in a 1.6 tiles radius circle.
   - Mobs that aren't fighting you are never pulled by it.
-- **Venom Totem → Mending Totem (lv 14 choice for Venom Totem)** (Poison totem). A totem at your feet poisons mobs that come near. Stacking: One circle at a time: a new one replaces the old. Area: The nearest mob in a 1.6 tiles radius circle.
+- **Venom Totem → Mending Totem (lv 14 choice for Venom Totem)** (Healing totem). A totem at your feet heals you while you stand near it and poisons the nearest mob. Stacking: One circle at a time: a new one replaces the old. Area: The nearest mob in a 1.6 tiles radius circle.
   - Mobs that aren't fighting you are never pulled by it.
 
 ## Bard
@@ -787,9 +791,10 @@ Rules for every ability (from the code, not repeated below):
   - Mana is paid once, when you start it.
 - **Song of Travel** (Song: run faster (less in a fight)). A song that plays on its own, pulsing every 3s. Two songs at once; a third replaces the oldest. Tap again to stop.
   - Mana is paid once, when you start it.
-- **Lullaby** (Sleep: 2 mobs). Puts a mob to sleep. It picks the closest awake mob coming at you that isn't your target; with none, your target. Stacking: Recast sets it again. Area: Up to 2 mobs (the extra ones within 2.5 tiles of the first).
+- **Lullaby** (Sleep: 2 mobs). Puts your target to sleep. Stacking: Recast sets it again. Area: The first mob and up to 1 more within 2.5 tiles of it.
   - Any hit wakes it.
   - Not on bosses. Stops a mob's spell.
+  - Settings → Mez: "Nearest add" sends it to the closest extra mob coming at you instead.
 - **Chant of Blades** (Song: swing faster). A song that plays on its own, pulsing every 3s. Two songs at once; a third replaces the oldest. Tap again to stop.
   - Mana is paid once, when you start it.
 - **Discord** (Song: mobs attack slower). A song that plays on its own, pulsing every 3s. Two songs at once; a third replaces the oldest. Tap again to stop. Area: Every mob within 2 tiles of you.
