@@ -6,6 +6,8 @@ const CHANGES=[
   {date:'Dec 15',items:[
     'The Skeleton King\'s older armour and off-hand pieces and Greyfang\'s Ruff now have pictures in your bags instead of just a name.',
     'Fires, torches, braziers and candles no longer burn through you when you stand in front of them, everywhere in Zone 1. The town gate, stables and chapel shrine have their lantern light back.',
+    'The game draws with much less work, so it should run faster where a browser is not using the graphics card. The picture is the same.',
+    'In a group, a Shaman\'s Mending Totem heals teammates standing near it too, half as much as it heals the Shaman.',
     'In a group, Bard songs now help everyone near the Bard: half the healing of Song of Mending, half the speed of Song of Travel and half the faster swings of Chant of Blades.',
     'In a group, standing in a Paladin\'s Consecrate heals you too, half as much as it heals the Paladin.',
     'In a group you now see a hidden Rogue as see-through, shields like Divine Aura, a Ranger\'s arrows and thrown rocks, a Bard\'s notes, heal numbers, and teammates\' poisons on monsters, with a dimmed icon under your target.',

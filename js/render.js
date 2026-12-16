@@ -1221,32 +1221,43 @@ function drawChest(ch){if(ch.popAt&&time<ch.popAt)return;const pp=ch.popAt?Math.
     if(ch.open){f(x-7,y-12,14,14,AP.out);f(x-6,y-11,12,3,AP.woodHi);f(x-6,y-8,12,1,AP.woodDk);f(x-6,y-7,12,8,AP.wood);f(x-5,y-7,10,3,'#120d0a');f(x-6,y-3,12,1,AP.bell)} // lid up, empty inside
     else{f(x-7,y-8,14,10,AP.out);f(x-6,y-7,12,8,AP.wood);f(x-6,y-7,12,2,AP.woodHi);f(x-6,y-4,12,1,AP.bell);f(x-1,y-5,2,3,AP.bellHi)}}
 let time=0;
-// What stands still is painted small, then enlarged once (OPT1, owner Dec 15: laggy on his PC). The ground, floor effects and every
-// tree sit on whole game pixels, but each used to be painted straight onto the screen at full size: with the light, about 11 whole
-// screens of painting a frame at 1440p, which crawls wherever the browser draws without the graphics card. Now worldIn() points
-// them at wcv, one canvas pixel per game pixel (S is 1 and the camera sits on a whole pixel until worldOut), and worldOut()
-// enlarges that onto the screen in one go, laid to the exact screen pixel. Whatever moves (and any tree that has to go over it) is
-// then drawn at full size on top, so it all glides a screen pixel at a time exactly as before (v0.45). The first try (v0.607) drew
-// the movers small too, in half and third steps: cheap, but the whole world scrolled in little jumps ("jittery", owner).
-const wcv=document.createElement('canvas'),wx=wcv.getContext('2d');let worldOf=null;
-function worldIn(){const ox=Math.floor(camX),oy=Math.floor(camY);worldOf={S:S,x:camX,y:camY,w:VW,h:VH,ox:ox,oy:oy};
+// The world is painted small, then enlarged once (OPT1, Dec 15). One canvas pixel per game pixel, on small spare canvases the size
+// of the view plus a pixel to spare each side:
+//   wcv  ground, floor effects and everything that stands still, then the effects over it, the darkness and the firelight: the
+//        whole finished picture, except where somebody moves
+//   gcv  a copy of wcv before the trees went on; ocv  sparks, beams, smoke and other effects; glo  the firelight
+// wcv goes on the screen in one go, laid to the exact screen pixel. Movers have to glide one SCREEN pixel at a time (v0.45; v0.607
+// painted them small too and the world "jittered"), so the squares of the view anyone moving touches (DC game pixels each) are
+// left out of that and painted at full size: ground, then whoever and whatever tree is there in order, effects, darkness, light.
+// Why: a tree near anyone moving used to go full size, and every tree touching that tree too (up to 125 in the crossroads, two
+// thirds of a frame without a graphics card), and the darkness and firelight were laid over the whole screen.
+const DC=16,small=()=>{const c=document.createElement('canvas');return [c,c.getContext('2d')]};
+const [wcv,wx]=small(),[gcv,gx]=small(),[ocv,wo]=small(),[glo,gl]=small();let worldOf=null;
+function worldIn(g){const ox=Math.floor(camX),oy=Math.floor(camY);worldOf={S:S,x:camX,y:camY,w:VW,h:VH};
   S=1;camX=ox;camY=oy;VW+=2;VH+=2; // a pixel to spare on each side, for the camera's fraction
-  if(wcv.width!==VW||wcv.height!==VH){wcv.width=VW;wcv.height=VH}
-  lx=wx;wx.setTransform(1,0,0,1,0,0);wx.imageSmoothingEnabled=false;wx.globalAlpha=1;wx.globalCompositeOperation='source-over'}
-function worldOut(){const o=worldOf;if(!o)return;worldOf=null;S=o.S;camX=o.x;camY=o.y;VW=o.w;VH=o.h;lx=cx;
-  cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.imageSmoothingEnabled=false;
-  cx.drawImage(wcv,Math.round((o.ox-o.x)*S),Math.round((o.oy-o.y)*S),wcv.width*S,wcv.height*S);cx.setTransform(S,0,0,S,0,0)}
-// Can this one be painted small, with the ground? It must stand still on whole pixels (a tree, a prop, a chest, a critter), and not
-// overlap anything already kept for full size: a mover further north, another tree kept back, or a flame's or the ring's mask.
-const lateBox=[],lateEnts=[],eb=[0,0,0,0];
+  if(g===wx)[wcv,gcv,ocv,glo].forEach(c=>{if(c.width!==VW||c.height!==VH){c.width=VW;c.height=VH}}); // once a frame
+  lx=g;g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+function worldOut(){const o=worldOf;if(!o)return;worldOf=null;S=o.S;camX=o.x;camY=o.y;VW=o.w;VH=o.h;lx=cx;cx.setTransform(S,0,0,S,0,0);cx.imageSmoothingEnabled=false}
+// Does it stand still on whole pixels (a tree, a prop, a chest, a critter)?
+const isStill=e=>!!(e.tree||e.prop||e.kind==='chest!'||e.crPast||e.crSort),eb=[0,0,0,0];
 function entBox(e){if(e.tree){const m=e.obj&&(e.obj.swing||e.obj.kind==='stable')?10:0;eb[0]=e.b[0]-m;eb[1]=e.b[1]-m;eb[2]=e.b[2]+1+m;eb[3]=e.b[3]+1+m;return}
-  let w=48,u=96;if(e===player||e.net||e.folk){w=34;u=56}else if(e.def&&!e.def.boss&&IMG[e.def.img]){const im=IMG[e.def.img];w=(im.w>>1)+22;u=im.h+26}
-  eb[0]=Math.floor(e.x)-w;eb[1]=Math.floor(e.y)-u;eb[2]=Math.floor(e.x)+w;eb[3]=Math.floor(e.y)+16}
-const boxHit=(x0,y0,x1,y1)=>eb[2]>x0&&eb[0]<x1&&eb[3]>y0&&eb[1]<y1;
-function entStill(e){entBox(e);const seen=boxHit(camX,camY,camX+VW,camY+VH);let still=!!(e.tree||e.prop||e.kind==='chest!'||e.crPast||e.crSort);
-  if(still&&seen){for(let i=0;i<FLM.length&&still;i++){const m=FLM[i];if(boxHit(m.x0,m.y0,m.x1,m.y1))still=false}
-    for(let i=0;i<lateBox.length&&still;i+=4)if(boxHit(lateBox[i],lateBox[i+1],lateBox[i+2],lateBox[i+3]))still=false}
-  if(!still&&seen)lateBox.push(eb[0],eb[1],eb[2],eb[3]);return still}
+  let w=64,u=112;if(e===player||e.net||e.folk||e.p8bl){w=48;u=64}else if(e.def&&!e.def.boss&&!e.def.named&&IMG[e.def.img]){const im=IMG[e.def.img];w=(im.w>>1)+24;u=im.h+28}
+  eb[0]=Math.floor(e.x)-w;eb[1]=Math.floor(e.y)-u;eb[2]=Math.floor(e.x)+w;eb[3]=Math.floor(e.y)+20}
+// The squares painted at full size this frame (dirty[]), and both halves of the view as runs of squares: [x, y, w, h] in game
+// pixels from the view's corner.
+let dirty=new Uint8Array(1),dCols=0,dRows=0;const runsOn=[],runsOff=[];
+function dirtyStart(){dCols=Math.ceil((VW+2)/DC);dRows=Math.ceil((VH+2)/DC);if(dirty.length!==dCols*dRows)dirty=new Uint8Array(dCols*dRows);else dirty.fill(0)}
+// mark: these squares are in (returns nothing); otherwise: is any of them in?
+function dirtyBox(x0,y0,x1,y1,mark){const ox=Math.floor(camX),oy=Math.floor(camY),a=Math.max(0,Math.floor((x0-ox)/DC)),b=Math.min(dCols-1,Math.floor((x1-ox)/DC)),d=Math.min(dRows-1,Math.floor((y1-oy)/DC));
+  for(let y=Math.max(0,Math.floor((y0-oy)/DC));y<=d;y++)for(let x=a;x<=b;x++)if(mark)dirty[y*dCols+x]=1;else if(dirty[y*dCols+x])return true;return false}
+function dirtyRuns(){runsOn.length=runsOff.length=0;const W=VW+2,H=VH+2;
+  for(let y=0;y<dRows;y++)for(let x=0;x<dCols;){const v=dirty[y*dCols+x];let e=x+1;while(e<dCols&&dirty[y*dCols+e]===v)e++;
+    const r=[x*DC,y*DC,Math.min(W,e*DC)-x*DC,Math.min(H,y*DC+DC)-y*DC],L=v?runsOn:runsOff,up=L.find(q=>q[0]===r[0]&&q[2]===r[2]&&q[1]+q[3]===r[1]); // the same run right above: one taller piece
+    if(up)up[3]+=r[3];else L.push(r);x=e}}
+// Lay those runs of a small canvas on the screen, enlarged.
+function layRuns(c,L){const bx=Math.round((Math.floor(camX)-camX)*S),by=Math.round((Math.floor(camY)-camY)*S);cx.save();cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;
+  for(const r of L)cx.drawImage(c,r[0],r[1],r[2],r[3],bx+r[0]*S,by+r[1]*S,r[2]*S,r[3]*S);cx.restore()}
+function clipRuns(L){const bx=Math.round((Math.floor(camX)-camX)*S),by=Math.round((Math.floor(camY)-camY)*S);cx.setTransform(1,0,0,1,0,0);cx.beginPath();for(const r of L)cx.rect(bx+r[0]*S,by+r[1]*S,r[2]*S,r[3]*S);cx.clip();cx.setTransform(S,0,0,S,0,0)}
 // fk: how much of a 60th of a second this frame is (1 at 60 fps or slower, 0.42 at 144). Anything that happens "per frame" while
 // drawing (a puff of smoke, a tree fading) is scaled by it, so a fast screen doesn't get more smoke or quicker fades.
 let fk=1;
@@ -1272,7 +1283,7 @@ function renderFrame(){
     camY=Math.min(camY,pyr-SAFE_HEAD-un(camSafe.top)/g); // head stays below the top bars (wins if a tiny screen can't fit both)
     camY=sn(camY);}
   if(shakeT>0){const k=shakeA*Math.min(1,shakeT/0.25);camX+=Math.round((Math.random()*2-1)*k);camY+=Math.round((Math.random()*2-1)*k)} // the Toll (v0.79)
-  worldIn();lx.fillStyle='#050507';lx.fillRect(0,0,VW,VH);
+  worldIn(wx);lx.fillStyle='#050507';lx.fillRect(0,0,VW,VH);
   lx.save();lx.translate(-camX,-camY);
   drawGround(world,camX,camY);
   if(curArea())joinGround(curArea()); // ED1: past a joined border, the neighbour's own ground (js/join.js)
@@ -1486,14 +1497,14 @@ function renderFrame(){
   };
   // Each sprite and its little overlays (roots, marks, buff sparkles) are drawn at whole game pixels, then the lot is
   // nudged by the leftover fraction so it moves as smoothly as the camera and the overlays stay stuck to it.
-  const drawOne=e=>{
+  const drawOne=(e,again)=>{ // again: it was painted small already this frame (a fade moves once)
     if(e.p8bl){const o=e.src,ox=sn(o.x)-Math.round(o.x),oy=sn(o.y)-Math.round(o.y);lx.translate(ox,oy);drawEnt(e);lx.translate(-ox,-oy);return} // a blade over an enemy moves with its owner
-    if(e.prop){if(!e.still){const goal=(!(player.dead>0)&&behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*(1-Math.pow(0.8,fk));if(Math.abs(goal-e.a)<0.02)e.a=goal;lx.globalAlpha=e.a} // HB3: a prop on the area's sheet
+    if(e.prop){if(!e.still){if(!again){const goal=(!(player.dead>0)&&behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*(1-Math.pow(0.8,fk));if(Math.abs(goal-e.a)<0.02)e.a=goal}lx.globalAlpha=e.a} // HB3: a prop on the area's sheet
       lx.drawImage(e.tree.c,e.sx,e.sy,e.w,e.h,e.px,e.py,e.w,e.h);lx.globalAlpha=1;return}
     if(e.kind==='chest!'){drawChest(e.ch);return}
     if(e.crPast){lx.save();lx.translate(-e.dx,-e.dy);drawCrit(e.crPast);lx.restore();return}
     if(e.crSort){drawCrit(e);return}
-    if(e.tree){const goal=(player.dead>0?false:behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*(1-Math.pow(0.8,fk));if(Math.abs(goal-e.a)<0.02)e.a=goal;
+    if(e.tree){if(!again){const goal=(player.dead>0?false:behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*(1-Math.pow(0.8,fk));if(Math.abs(goal-e.a)<0.02)e.a=goal}
       lx.globalAlpha=e.a;lx.drawImage(e.obj&&e.obj.swing?bellPic(e):e.tree.c,e.px,e.py);lx.globalAlpha=1;if(e.obj&&e.obj.kind==='stable')drawStallHeads(curArea(),e);return} // HS1: stall horses mid-toss, live
     // Nudge there and back instead of save()/restore() per sprite (restore was ~8% of the frame); the alpha is reset after.
     const ox=sn(e.x)-Math.round(e.x),oy=sn(e.y)-Math.round(e.y);lx.translate(ox,oy);
@@ -1514,9 +1525,17 @@ function renderFrame(){
           for(let k=0;k<6;k++){const dx=(k-2.5)*3.2*(1+st*3),dy=-8*st*(1+k%2)+22*st*st;lx.fillRect(Math.round(x+dx),Math.round(y-2+dy),1,1+(k%2))}}
         lx.globalAlpha=1}}
     lx.translate(-ox,-oy);lx.globalAlpha=1};
-  lateBox.length=lateEnts.length=0;for(let i=0;i<ents.length;i++){const e=ents[i];if(entStill(e))drawOne(e);else lateEnts.push(e)}
-  lx.restore();worldOut();lx.save();lx.translate(-camX,-camY); // the still world goes on the screen; from here everything is full size
-  for(let i=0;i<lateEnts.length;i++){const e=lateEnts[i];flmDraw(e,()=>drawOne(e))}
+  gx.globalCompositeOperation='copy';gx.drawImage(wcv,0,0);gx.globalCompositeOperation='source-over';
+  for(let i=0;i<ents.length;i++)if(isStill(ents[i]))drawOne(ents[i]);
+  lx.restore();worldOut();
+  // Where anyone moves, at full size: the ground, then everyone and every tree there in order.
+  dirtyStart();for(let i=0;i<ents.length;i++)if(!isStill(ents[i])){entBox(ents[i]);dirtyBox(eb[0],eb[1],eb[2],eb[3],1)}
+  for(let i=0;i<FLM.length;i++){const m=FLM[i];dirtyBox(m.x0,m.y0,m.x1,m.y1,1)} // flames and the target ring too: whoever stands in front of one is copied off the screen
+  dirtyRuns();cx.save();clipRuns(runsOn);layRuns(gcv,runsOn);
+  lx.translate(-camX,-camY);
+  for(let i=0;i<ents.length;i++){const e=ents[i],st=isStill(e);if(st){entBox(e);if(!dirtyBox(eb[0],eb[1],eb[2],eb[3]))continue}flmDraw(e,()=>drawOne(e,st))}
+  // Effects over everyone sit on whole game pixels: painted small once, for both halves.
+  worldIn(wo);wo.clearRect(0,0,VW,VH);lx.save();lx.translate(-camX,-camY);
   if(A0){drawAreaCritters(A0,1);joinCritters(A0,1)} // perched crows, owl, bats, chimney smoke (v0.49)
   beams.forEach(b=>line(b.x1,b.y1,b.x2,b.y2,b.col));
   // Loot pillars (v0.97): a soft column of light rising from a good drop, bright core, wider faint edge, fading out.
@@ -1525,7 +1544,7 @@ function renderFrame(){
   parts.forEach(p=>{lx.fillStyle=p.col;lx.fillRect(Math.round(p.x),Math.round(p.y),1,1)});
   horsePuffDraw(); // a horse appearing or leaving in a big white poof, over everyone (js/mount.js)
   fxDraw(); // slashes, sinking bodies, the Skeleton King's bone (js/anim.js)
-  lx.restore();
+  lx.restore();worldOut();layRuns(ocv,runsOn);
   // v0.71: def.glow = a named that carries its own cold light (the Drowned Prior's lantern; without it he melted into his
   // dark water and read as a plain hooded shape).
   // Nov 29 (owner): the lantern's light is a natural warm flame, not a ghostly one: a warm pool that flickers like a fire,
@@ -1554,15 +1573,18 @@ function renderFrame(){
   dg.globalCompositeOperation='source-over';ringKeep(ox,oy);dg.globalCompositeOperation='destination-out';
   dg.fillStyle='rgba(0,0,0,0.5)';for(let i=0;i<ringCut.length;i+=2)dg.fillRect(ringCut[i]-ox,ringCut[i+1]-oy,1,1); // the target ring: half the darkness, faint but findable
   dg.globalCompositeOperation='source-over';
-  lx.save();lx.translate(-camX,-camY);
-  lx.drawImage(dark,ox,oy);ringLay();
-  lx.globalCompositeOperation='lighter';
-  if(baked){drawLightMap(lx,AR.lmGlow,ox,oy,DW,DH,ox,oy);joinLight(AR,'lmGlow',lx,ox,oy,DW,DH,ox,oy);
+  // The firelight, gathered small: the baked glow, each flame's flicker, the lights that move.
+  worldIn(gl);gl.clearRect(0,0,VW,VH);gl.save();gl.translate(-camX,-camY);gl.globalCompositeOperation='lighter';
+  if(baked){drawLightMap(gl,AR.lmGlow,ox,oy,DW,DH,ox,oy);joinLight(AR,'lmGlow',gl,ox,oy,DW,DH,ox,oy);
     // Fire flickers: a small warm glow near each flame breathes with the flicker (kept small so it never reaches past a wall).
     AR.lights.forEach(l=>{if(!(l.w>0)||(l.ent&&!malEntLit(l))||l.x<camX-l.r||l.x>camX+VW+l.r||l.y<camY-l.r||l.y>camY+VH+l.r)return;const a=(fl-0.95)*3;if(a<=0)return;
-      const r=Math.max(6,Math.round(l.r*0.45));lx.globalAlpha=a*l.w/255;lx.drawImage(lightStamp(r,amb,'warm'),Math.round(l.x)-r-1,Math.round(l.y)-r-1)})}
-  lights.forEach(l=>{if(l.w>0){lx.globalAlpha=l.w/255;lx.drawImage(lightStamp(l.r,amb,'warm'),l.x-l.r-1,l.y-l.r-1)}if(l.c>0){lx.globalAlpha=l.c/255;lx.drawImage(lightStamp(l.r,amb,'cool'),l.x-l.r-1,l.y-l.r-1)}}); // c = cold daylight
-  lx.restore();
+      const r=Math.max(6,Math.round(l.r*0.45));gl.globalAlpha=a*l.w/255;gl.drawImage(lightStamp(r,amb,'warm'),Math.round(l.x)-r-1,Math.round(l.y)-r-1)})}
+  lights.forEach(l=>{if(l.w>0){gl.globalAlpha=l.w/255;gl.drawImage(lightStamp(l.r,amb,'warm'),l.x-l.r-1,l.y-l.r-1)}if(l.c>0){gl.globalAlpha=l.c/255;gl.drawImage(lightStamp(l.r,amb,'cool'),l.x-l.r-1,l.y-l.r-1)}}); // c = cold daylight
+  gl.restore();worldOut();
+  // Darkness and firelight over the movers' squares, then over the small picture, which fills the rest of the screen.
+  layRuns(dark,runsOn);ringLay();cx.globalCompositeOperation='lighter';layRuns(glo,runsOn);cx.restore();
+  wx.setTransform(1,0,0,1,0,0);wx.globalAlpha=1;wx.globalCompositeOperation='source-over';wx.drawImage(ocv,0,0);wx.drawImage(dark,0,0);wx.globalCompositeOperation='lighter';wx.drawImage(glo,0,0);wx.globalCompositeOperation='source-over';
+  layRuns(wcv,runsOff);cx.setTransform(S,0,0,S,0,0);
   flmCover();drawGlows();flmUncover(); // FL1: glows drawn as always, then whoever stands in front of one goes back over it
   lx.save();lx.translate(-camX,-camY);fxDrawLit();kingHeadDraw(1);soulDraw();castGlowDraw();auraDraw();peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
   pastHide();

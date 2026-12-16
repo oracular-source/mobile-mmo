@@ -1804,3 +1804,13 @@ Status lines:
 - **v0.581** **Town music, round 1** (Sound chat, MUS1): three takes on the Sound showcase, nothing in the game yet.
 - v0.581 Sound: three takes of town music on the Sound showcase, not in the game (MUS1, owner)
 - v0.581 Art 1: the Wizard in 8 directions is in the game: walks, aims and turns with the enemy while casting, open hand when unarmed (P8, CF1 step 2, owner OK'd)
+
+## Moved Dec 15 (Code, v0.614)
+- **v0.585** **Crossroads ↔ graveyard 1 for 1, the tower bell swings as it tolls, the crypt skeleton in 8 directions (draft)** (Art 2, ED1, CR1, M8 pilot; 2 helpers): see the cards.
+- **v0.584** **The wizard tutorial's opening, pilot** (Code, TU1): the crossroads, the skip, the walk to the gem cutter, only with `?tut`. The Wizard's Orb is called the Seeing Stone everywhere. Zoom: hard stop at both ends (v0.580, owner).
+- v0.585 Art 2: crossroads ↔ graveyard 1 for 1, the tower bell swings as it tolls; the crypt skeleton in 8 directions, draft (ED1, CR1, M8); 2 helpers
+- v0.584 Code: the wizard tutorial's opening, pilot behind `?tut` (TU1); Wizard's Orb renamed Seeing Stone; zoom stops dead at both ends (v0.580)
+- v0.587 Art 2: the tower bell rings once per swing, four rings, owner's pick (CR1; Sound: see the card)
+- v0.586 Art 2: the crypt skeleton live in 8 directions, his swing away redrawn; the bell rings as it arrives, three speeds drafted (M8, CR1)
+- **v0.586** **The crypt skeleton live in 8 directions, his away swing redrawn, straight blades; the bell rings as it arrives, three speeds drafted** (Art 2, M8, CR1): see the cards.
+- v0.590 Art 1: the last five robes live, all 14 classes in 8 directions; the skull's eyes, the totem's face and the book now turn with him (P8, CF1 done, owner OK'd)

@@ -329,7 +329,7 @@ const FORKS={
     {id:'b',name:'Stinging Swarm',desc:'A bit stronger, and it counts as two DoTs for your stacking bonus.',set:{dmg:[4.4,2.2],cnt:2}}]},
   {lvl:14,ab:'totem',opts:[
     {id:'a',name:'Toxic Totem',desc:'A stronger poison on every mob near it.',set:{dmg:[5.2,2.1]}},
-    {id:'b',name:'Mending Totem',desc:'Heals you while you stand near it, and poisons one mob.',set:{heal:[3,1.2],one:1,tag:'Healing totem'}}]}],
+    {id:'b',name:'Mending Totem',desc:'Heals you while you stand near it, teammates half as much, and poisons one mob.',set:{heal:[3,1.2],team:0.5,one:1,tag:'Healing totem'}}]}],
   bard:[{lvl:10,ab:'crescendo',opts:[
     {id:'a',name:'Finale',desc:'A bigger final pulse. Your songs end.',set:{power:5.5}},
     {id:'b',name:'Encore',desc:'A smaller pulse, and your songs keep playing.',set:{power:2.6,keep:1}}]},
