@@ -116,6 +116,7 @@ function update(dt){
   folkWalkUp(); // walked up to a townsperson you tapped: they talk and open their service
   {const CAc=curArea();if(CAc)updateAreaCritters(CAc,dt);} // area critters (v0.49)
   if(typeof ambTick==='function')ambTick(dt); // area ambience (Dec 13): follows your area and where you stand
+  if(typeof musTick==='function')musTick(); // area music (MUS1, js/music.js)
   if(!player.dead){checkPortals();soulTick()} // soulTick: walk into your soul to take it back (js/combat.js)
   updatePet(dt);
   if(partyN>1&&!netGuestMirror())groupExtras(spawns);

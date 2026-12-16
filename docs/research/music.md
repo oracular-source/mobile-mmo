@@ -4,6 +4,8 @@
 
 **How it plays:** one place at a time, starting with town. A piece plays once, then a quiet gap, then again (owner OK'd gaps, Dec 15: constant background sound gets annoying). Music sits under the sounds and gets its own slider.
 
+**In the game (v0.619, placeholders to build from, owner Dec 15 21:09):** Town 1 = B Lantern Light (the warm round 1 version), Sunken Graveyard = F The Well. D and E are kept for other places. Where each plays and its gap: `js/data/music.js`; the player: `js/music.js`. Level: about 7 dB under a sword hit at the sliders' 70.
+
 **How it's made:** `tools/music/band.py` holds the instruments (lute, harp, dulcimer, recorder, bowed strings, string and choir chords, music box, hand drum), all worked out in code; `tools/music/town.py` holds the tunes and saves finished audio files; `tools/music/film_town.py` puts a take over real town footage for the showcase. The game will play a finished file, so a phone does no extra work. Claude can't hear: each render prints its levels, length and clashing notes, and tuning was measured (within 4 cents).
 
 **What we take from the classics (technique only, every tune is our own):**
@@ -13,7 +15,7 @@
 
 **Dark and eerie, how (owner, Dec 15 20:38: A and B's tunes and speed are fantastic, but with the chords and tone of the start of Old Bells):** keep the tune and tempo, change what's under it. A bass that creeps by half steps, home chord minor, a far-off choir and low strings held all through, a music box answering the tune, longer echo, and no warm last chord.
 
-**Town round 2 (`tools/music/town2.py`, waiting on the owner):** D Hearth After Dark (A's tune), E Lantern in the Fog (B's tune), F The Well (the risk: two unrelated minor chords, dulcimer, heartbeat drum).
+**Town round 2 (`tools/music/town2.py`):** D Hearth After Dark (A's tune), E Lantern in the Fog (B's tune), F The Well (the risk: two unrelated minor chords, dulcimer, heartbeat drum).
 
 **Town round 1 (v0.581):** A Hearth (lute and recorder in three, homiest, 1:16). B Lantern Light (harp; tune on lute, then flute, then strings; minor with a warm last chord, 1:42). C Old Bells (music box, choir and a bass creeping down, with a homey lute middle, 1:34).
 

@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 15',items:[
+    'Music! The town and the Sunken Graveyard each have their own piece, with quiet stretches in between. It has its own Music slider in Settings, More settings, Sound.',
     'Every Paladin, Shadow Knight and Cleric skill now has its own move in all 8 directions: Lay on Hands is a hand on the chest with gold light, Harm Touch drives a glowing red hand at the enemy, and Daze is a rising backhand with the mace.',
     'Paladins and Shadow Knights now move when they cast: the weapon points at the enemy for attack spells and goes up high for heals.',
     'The Skeleton King\'s older armour and off-hand pieces and Greyfang\'s Ruff now have pictures in your bags instead of just a name.',

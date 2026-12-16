@@ -31,6 +31,9 @@ Moved out of `docs/board.md` on Nov 24 to keep the board short (every chat reads
 | ~~**Settings cleanup**~~ (built v0.35, owner picked A: one Menu window with Spells and Settings tabs; Settings in four groups: Controls, Combat, Display, Game) | H | S | done |
 
 ## Older changelog
+- v0.596 Code: the whole wizard tutorial (test links only until the owner's OK), the stone calls at level 10, camera stays put when you talk, no light stripe from the target ring (TU1, CAM1, RING1, owner)
+- v0.594 Art 1: the Shaman's spear slides through his hand and stops inside the enemy in all 8 directions (owner)
+- v0.592 Art 2: Town 1's gate and graveyard ↔ Wolfwood join 1 for 1, every outdoor border done; corpse, Skeleton King and Weeping Bride in 8 directions, drafts (ED1, M8); 3 helpers
 - v0.586 Art 2: the crypt skeleton live in 8 directions, his swing away redrawn; the bell rings as it arrives, three speeds drafted (M8, CR1)
 - v0.585 Art 2: crossroads ↔ graveyard 1 for 1, the tower bell swings as it tolls; the crypt skeleton in 8 directions, draft (ED1, CR1, M8); 2 helpers
 - v0.584 Code: the wizard tutorial's opening, pilot behind `?tut` (TU1); Wizard's Orb renamed Seeing Stone; zoom stops dead at both ends (v0.580)

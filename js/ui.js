@@ -430,8 +430,8 @@ function renderSettings(){
     seg('Pick up','pickUp',[['all','Everything'],['nojunk','No junk'],['nowhite','No junk or whites']])+
     grp('Sound')+
     // Separate sliders (owner, Nov 30: a real slider; Desk Z1: one per kind, so a player can keep only monster sounds on, as he
-    // does in RuneScape). Other players got their own (Dec 13 23:44); music joins when it exists.
-    vol('Your sounds (hits, spells, loot)','sfxVol')+vol('Monster sounds','mobVol')+vol('Other players','othVol')+vol('Ambience (water, fire, critters)','ambVol')+vol('Town voices','talkVol')+
+    // does in RuneScape). Other players got their own (Dec 13 23:44), music too (MUS1).
+    vol('Music','musVol')+vol('Your sounds (hits, spells, loot)','sfxVol')+vol('Monster sounds','mobVol')+vol('Other players','othVol')+vol('Ambience (water, fire, critters)','ambVol')+vol('Town voices','talkVol')+
     grp('Display')+
     seg('Minimap','minimap',[['true','On'],['false','Off']])+
     seg('FPS counter','fps',[['true','On'],['false','Off']])+ // frames a second, in the minimap's corner (js/main.js fpsTick; owner, Dec 15)
@@ -920,4 +920,4 @@ $('drespawn').addEventListener('click',()=>{if(player.dead>0)respawnPlayer()});
 document.addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('input[data-vol]');if(!r)return;const k=r.dataset.vol;
   settings[k]=+r.value;if(k==='allVol')sfxBoostSet();const l=document.querySelector('[data-volv="'+k+'"]');if(l)l.textContent=r.value+'%'});
 document.addEventListener('change',e=>{const r=e.target.closest&&e.target.closest('input[data-vol]');if(!r)return;saveSettings();
-  if(r.dataset.vol==='othVol')sfx('hit_blade',{other:true});else if(r.dataset.vol==='talkVol')sfxTalk({folk:'digger'},'A line to hear');else if(r.dataset.vol==='mobVol')sfx('notice_wolf',{cat:'mob'});else if(r.dataset.vol==='ambVol'){if(typeof ambCritter==='function')ambCritter('crow',player.x+20,player.y)}else sfx('hit_blade')});
+  if(r.dataset.vol==='musVol')musHear();else if(r.dataset.vol==='othVol')sfx('hit_blade',{other:true});else if(r.dataset.vol==='talkVol')sfxTalk({folk:'digger'},'A line to hear');else if(r.dataset.vol==='mobVol')sfx('notice_wolf',{cat:'mob'});else if(r.dataset.vol==='ambVol'){if(typeof ambCritter==='function')ambCritter('crow',player.x+20,player.y)}else sfx('hit_blade')});

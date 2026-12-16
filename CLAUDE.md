@@ -85,4 +85,4 @@ Monetization: free to play, with paid extra bank and inventory space. Never sell
 - `tools/` helper scripts that aren't part of the game: `check.py` the automatic checks (above), `mapcheck.py` checks and draws map files (`python3 tools/mapcheck.py js/data/maps/*.js --out out/`)
 - `docs/` design doc, progress notes, credits
 - `art/` palette, and sprite sheets once we export them
-- `audio/` sound effects and music (empty for now)
+- `audio/` music files (made by `tools/music/`, which area plays what is in `js/data/music.js`, played by `js/music.js`); sound effects are made in code

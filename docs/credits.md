@@ -34,3 +34,4 @@ Every asset in the game is listed here with its source and license.
 | Wolf tracks (`js/area.js`), crow flying pictures (`js/crows.js`), the wizard's walk (`js/data/townsfolk.js`, drawn by `tools/townsfolk_draft.py`) (v0.559) | Original, made for this project | Owned by the project |
 | Deer and rabbit run, walk and sniff pictures (`js/critters.js`) (v0.570) | Original, made for this project | Owned by the project |
 | Town music takes (`docs/media/clips/v0.581-mus-town-*.mp4`, `v0.611-mus-town-*.mp4`; instruments and tunes in `tools/music/`) (v0.581) | Original, written and played in code (Claude, Sound chat, Dec 15) | Owned by the project |
+| `audio/town.mp3` (Lantern Light), `audio/graveyard.mp3` (The Well) (v0.619) | Original, written and played in code (`tools/music/`, Claude, Sound chat, Dec 15) | Owned by the project |
