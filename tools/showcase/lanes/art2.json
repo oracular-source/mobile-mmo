@@ -3,6 +3,69 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.612",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "The Seeing Stone as pixel art",
+   "file": "v0.612-orb-a.gif",
+   "title": "TAKE A: plain stone, chunky pixels",
+   "note": "Draft, not in the game. Its pixels are the same size as your portrait's. Two seconds at rest, then the pulse you'd see when a quest is ready to turn in. No blur anywhere: the pulse is three drawn pictures."
+  },
+  {
+   "version": "v0.612",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "The Seeing Stone as pixel art",
+   "file": "v0.612-orb-b.gif",
+   "title": "TAKE B: an eye in the stone",
+   "note": "Draft, not in the game. Smaller pixels, the same as the bosses' portraits, so an eye fits. The eye stays the same while the stone around it lights up.",
+   "ask": [
+    "Should the wizard's stone have an eye at all? It would hint that it's tied to the eye inside Malrec."
+   ]
+  },
+  {
+   "version": "v0.612",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "The Seeing Stone as pixel art",
+   "file": "v0.612-orb-c.gif",
+   "title": "TAKE C: held by an iron claw",
+   "note": "Draft, not in the game. The same smaller pixels, with a claw in the iron grey of the frame above it."
+  },
+  {
+   "version": "v0.612",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "The Seeing Stone as pixel art",
+   "file": "v0.612-orb-today.gif",
+   "title": "TODAY: the smooth one",
+   "note": "In the game now, to compare with."
+  },
+  {
+   "version": "v0.612",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "The Seeing Stone as pixel art",
+   "title": "Pick one",
+   "ask": [
+    "A, B or C? Mixing is fine, like \"A's pixels with C's claw\"."
+   ],
+   "for": [
+    "v0.612-orb-a.gif",
+    "v0.612-orb-b.gif",
+    "v0.612-orb-c.gif"
+   ]
+  },
+  {
+   "version": "v0.612",
+   "date": "2026-12-15",
+   "lane": "art2",
+   "tag": "Item pictures",
+   "file": "v0.612-king-items.gif",
+   "title": "The last 19 item pictures",
+   "note": "In the game. Names before, pictures after (16 fit in one bag). The Skeleton King's old pieces in his bone and violet, and Greyfang's Ruff. None of these drop any more, so only older characters have them."
+  },
+  {
    "version": "v0.597",
    "date": "2026-12-15",
    "lane": "art2",
@@ -244,15 +307,6 @@
    "file": "v0.592-bride-stand.gif",
    "title": "DRAFT: the Weeping Bride, standing",
    "note": "Her tear and tatters in every view."
-  },
-  {
-   "version": "v0.587",
-   "date": "2026-12-15",
-   "lane": "art2",
-   "tag": "The bell tower",
-   "file": "v0.587-bell-live.mp4",
-   "title": "LIVE: your bell, between middle and slow",
-   "note": "Four rings, one every swing, 1.65 seconds apart. Sound on; it is louder here than in the game."
   }
  ]
 }
