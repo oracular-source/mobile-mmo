@@ -64,6 +64,15 @@ function fxRow(el,items){
     el.innerHTML=items.map(i=>'<div class="fx'+(i.deb?' deb':'')+(i.oth?' oth':'')+'" data-n="'+i.name+'">'+iconHTML({icon:i.icon,col:i.col},14)+(i.stack?'<em>'+i.stack+'</em>':'')+'<b class="n"></b></div>').join('')+(more?'<div class="fx fxmore">+'+more+'</div>':'')}
   items.forEach((i,j)=>{const d=el.children[j];if(!d)return;const n=i.t>0?fxTime(i.t):'',nb=d.lastChild;if(nb.textContent!==n)nb.textContent=n;d.classList.toggle('low',i.t>0&&i.t<=3)})}
 ['buffbar','tfx'].forEach(id=>$(id).addEventListener('click',e=>{const el=$(id);if(e.target.closest('.fxmore'))el._all=true;else if(el._all)el._all=false}));
+// The Seeing Stone's picture (ORB1, js/data/seeing_stone.js): four drawn frames side by side in one strip, so CSS only steps from
+// one to the next (.stone, css/game.css): at rest, lit, lit with rays, and the same with a light outline (the tutorial's "tap this").
+(function(){const S=SEEING_STONE,up=(rows,n)=>rows.map(r=>[...r].map(c=>{for(let i=0;i<n;i++)c=S.up[c]||c;return c}));
+  const rays=G=>{S.rays.forEach(([x,y])=>{G[y][x]='r'});return G},ring=rays(up(S.rest,2));
+  S.rest.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='k')ring[y][x]='r'}));
+  const fr=[up(S.rest,0),up(S.rest,1),rays(up(S.rest,2)),ring];
+  document.documentElement.style.setProperty('--stone','url('+gridPic(S.rest.map((_,y)=>fr.map(f=>f[y].join('')).join('')),c=>S.pal[c])+')')})();
+// One stone pixel in page pixels, 2 (and 3 for the big one) rounded so it's a whole number of screen pixels. z = screen pixels per page pixel.
+function stoneSize(z){const s=document.documentElement.style;[2,3].forEach(n=>s.setProperty('--st'+n,Math.round(n*z)/z+'px'))}
 // The quest orb (owner, Dec 14): one line under your frame that starts with the wizard's orb. What's ready to turn in comes
 // first, then the side task while it's open, then the boss. Tap it to open the wizard's panel (tap again to close it).
 function questLine(){const q=questCur(),e=$('qline');let s='';const open=part=>!!q[part]&&!quest[part==='side'?'sIn':'bIn'];

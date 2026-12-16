@@ -757,7 +757,7 @@ function makeOrb(){if(inv.dust<LOOT.dustPerOrb){log('You need '+LOOT.dustPerOrb+
 // The wizard's first talk (owner, Nov 29): one Enchant Orb and the Wizard's Orb, and off to the gem cutter. Older characters
 // get the same the next time they talk to him. Bags full: the Wizard's Orb still comes; the Enchant Orb waits for the next talk.
 function wizardGift(n){const first=!wiz.orb;wiz.orb=1;
-  if(first){banner('Seeing Stone','Tap it at the top to open it',RAR.orb);log('The wizard gives you a Seeing Stone. Tap it at the top of the screen to open it.',RAR.orb,'main')} // first, so its banner leads
+  if(first){banner('Seeing Stone','Tap it at the top to open it',RAR.orb,true);log('The wizard gives you a Seeing Stone. Tap it at the top of the screen to open it.',RAR.orb,'main')} // first, so its banner leads
   if(giveItem('orb1',1,0,0,false,true)){sfx('loot_orb');wiz.gift=1;talkOpen(n,first?"Take this Seeing Stone: it will call you when I need you. And this Enchant Orb: show it to the gem cutter.":"Here's that Enchant Orb. The gem cutter will show you what to do.")}
   else talkOpen(n,"Take this Seeing Stone: it will call you when I need you. Make room in your bags and I'll give you something else.");
   saveWiz();saveInv()}

@@ -3,7 +3,8 @@ exactly what was reviewed. Wolves (pilot round 4 + the W5 teeth fix): tools/dir_
 Old Scar 'oldscar', plus his rend in 4 directions from tools/dir_rend.py) and tools/dir_greyfang3.py ('greyfang');
 W5 (owner approved Dec 13, round 8): tools/dir_boar.py ('boar'), tools/dir_smallrats.py ('rat', 'trat', 'crat'),
 tools/dir_bigrats.py ('brat', 'palerat', 'gnaw'; Gnawbone has his own left views AND left side bites 'w'),
-tools/dir_beetles.py ('beetle', 'ironshell'); M8: tools/dir_skel.py ('skel', the crypt skeleton). Each tool's own preview anchoring is turned into the game's ox / by.
+tools/dir_beetles.py ('beetle', 'ironshell'); M8: tools/dir_skel.py ('skel', the crypt skeleton),
+tools/dir_corpse.py ('dead', the shambling corpse), tools/dir_king.py ('boss1' head on, 'boss1h' headless). Each tool's own preview anchoring is turned into the game's ox / by.
 Re-run after changing any of those tools: python3 tools/wolf_export.py
 
 Output per game image key (the mob's def.img):
@@ -16,6 +17,11 @@ Output per game image key (the mob's def.img):
        left edge sits against the standing picture's left edge (side bites share it, 'w' bites share the right edge;
        front/back bites are centred on the stand), by = rows the picture hangs below the ground row (dust or pincers
        under the feet; most are 0). So the body never jumps between the stand and the bite.
+  v.<dir>.idle: [8 or 4 patches] his idle loop over the stand, ims = its milliseconds; v.<dir>.pop: [lift][beat] patches over
+       the walk (the King keeps popping his head off as he strolls), lifts = which one each idle beat uses (-1 = plain walk).
+       A patch = [[rows up from the ground row, left col, letters], ...] ('.' wipes a pixel): only what differs is stored.
+  sh: shadow half width; keep: his casts and stuns stay in the 8 directions; skull, at: the headless King's held-up head
+       (see dir_king.export)
   r, rt: Old Scar's rend {dir: [7 x {rows, ox, by}]} for 'e', 'w' (his own), 's', 'n', and its seconds per frame."""
 import json, os, sys
 
@@ -24,7 +30,7 @@ sys.path.insert(0, HERE)
 import ns_wolves as W  # noqa: E402
 import dir_wolf3 as DW  # noqa: E402
 import dir_greyfang3 as DG  # noqa: E402
-import dir_skel as DSk  # noqa: E402
+import dir_skel as DSk, dir_corpse as DCo, dir_king as DKi  # noqa: E402
 import dir_boar as DBo, dir_smallrats as DSr, dir_bigrats as DBr, dir_beetles as DBe, dir_rend as DR  # noqa: E402
 
 OUT = os.path.join(HERE, '..', 'js', 'data', 'mob_dirs.js')
@@ -57,6 +63,42 @@ SOURCES = [('wolf', DW, W.PALS['wolf']), ('oldscar', DW, dict(W.PALS['oldscar'],
            ('greyfang', DG, W.PALS['greyfang']), ('boar', DBo, DBo.PALS['boar'])] + \
           [(m, DSr, DSr.PALS[m]) for m in DSr.MOBS] + [(m, DBr, DBr.PALS[m]) for m in DBr.MOBS] + \
           [(m, DBe, DBe.PALS[m]) for m in DBe.MOBS]
+
+
+def patch(base, frame):
+    """What turns base into frame: both the same width, feet on the same last row."""
+    w = len(base[0]); assert all(len(r) == w for r in frame)
+    out = []
+    for up in range(max(len(base), len(frame))):
+        a = base[-1 - up] if up < len(base) else '.' * w; b = frame[-1 - up] if up < len(frame) else '.' * w
+        xs = [x for x in range(w) if a[x] != b[x]]
+        if xs: out.append([up, xs[0], b[xs[0]:xs[-1] + 1]])
+    return out
+
+
+def two_legged(M, key, D, what):
+    for d, v in D['v'].items():
+        for f in [v['stand']] + v['walk']: check(f, what + d); check_pal([f], D['pal'], what + d)
+    for d, fr in D['b'].items():
+        for k in KEYS: check(fr[k]['rows'], '%s attack %s %s' % (what, d, k)); check_pal([fr[k]['rows']], D['pal'], what + ' attack ' + d)
+    M[key] = D
+
+
+def undead(M):
+    # the shambling corpse: his sag as the idle, in every direction
+    D = DCo.export(); L, R, g = DCo.OX - 6, DCo.OX + 22, DCo.OY + DCo.GROUND
+    for d, v in D['v'].items(): v['idle'] = [patch(v['stand'], DCo.crop(c, L, R, g)) for c in DCo.idle(d)]
+    D['ims'] = DCo.IDLE_MS; D['sh'] = 7; two_legged(M, 'dead', D, 'corpse ')
+    # the Skeleton King with his head on: the head pop standing, and the same pop over each walking beat
+    D = DKi.export(); g = DKi.OY + DKi.GROUND; a = DKi.OX + 12 - 15
+    lifts = sorted({max(0.5, l) for l in DKi.LIFT[1:]})
+    def cut(c):
+        top = min(y for y, q in enumerate(c) if set(q) != {'.'}); return [''.join(q[a:a + 31]) for q in c[top:g + 1]]
+    for d, v in D['v'].items():
+        v['idle'] = [patch(v['stand'], f) for f in v['idle']]
+        v['pop'] = [[patch(v['walk'][i], cut(DKi.hold(DKi.body(d, False, i, dy, pop=l), d, dy, DKi.CARRY))) for i, dy in enumerate((1, 0, 1, 0))] for l in lifts]
+    D.update(ims=DKi.POP_MS, lifts=[-1] + [lifts.index(max(0.5, l)) for l in DKi.LIFT[1:]], sh=10, keep=1); two_legged(M, 'boss1', D, 'king ')
+    D = DKi.export(True); D.update(sh=10, keep=1); two_legged(M, 'boss1h', D, 'headless king ')
 
 
 def build():
@@ -100,6 +142,7 @@ def build():
         for f in [v['stand']] + v['walk']: check(f, 'skel ' + d); check_pal([f], M['skel']['pal'], 'skel ' + d); assert (len(f[0]), len(f)) == (len(v['stand'][0]), len(v['stand'])) or f is not v['stand']
     for d, fr in M['skel']['b'].items():
         for k in KEYS: check(fr[k]['rows'], 'skel swing %s %s' % (d, k)); check_pal([fr[k]['rows']], M['skel']['pal'], 'skel swing ' + d)
+    undead(M)
     return M
 
 

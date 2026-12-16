@@ -214,6 +214,7 @@ body.mouse #petpick .pall{align-items:flex-end;padding-right:4px}body.mouse #pet
 
 /* Moments (v0.37): the banner and the death panel, plain grey like the frames */
 #banner{position:absolute;left:50%;transform:translateX(-50%);top:calc(188px + env(safe-area-inset-top));min-width:140px;max-width:min(70%,260px);display:none;pointer-events:none;z-index:3;background:rgba(40,40,40,.92);border:1px solid #8a8a8a;border-radius:4px;padding:4px 10px;text-align:center;text-shadow:0 1px 0 #000}
+#banner .stone{display:none;position:absolute;left:8px;top:50%;margin-top:calc(-7.5*var(--st))}#banner.withstone .stone{display:block}#banner.withstone{padding-left:48px}
 #bantitle{font-size:13px;font-weight:700}
 #bansub{font-size:11px;color:#ddd;white-space:pre-line} /* pre-line: the level-up banner's 'Next:' sits on its own line */
 #bansub:empty{display:none}
@@ -452,9 +453,15 @@ ul.keys{list-style:none;padding:0;margin:4px 0 6px;font-size:12px}ul.keys li{mar
    teal when there's something to turn in or read. Taller than it looks, so a thumb can hit it. */
 #qline{display:none;align-items:center;gap:7px;margin:2px 0 -2px;padding:0 10px 0 3px;height:28px;width:max-content;max-width:calc(100vw - 24px);font-size:13px;color:#e8e4da;white-space:nowrap;text-shadow:0 1px 2px #000,0 0 3px #000,0 0 2px #000;pointer-events:auto;cursor:pointer}
 #qline span{min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:20px}
-#qline i{flex:none;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8fffb 0,#7fe0d8 35%,#2a6a78 80%,#163844 100%);border:1px solid #0b0a0f;box-shadow:0 0 3px rgba(127,224,216,.5)}
-#qline.due span{color:#8fe6de}#qline.due i{animation:orbflash 1.1s ease-in-out infinite}
-@keyframes orbflash{0%,100%{box-shadow:0 0 2px rgba(127,224,216,.4)}50%{box-shadow:0 0 10px 4px #7fe0d8;filter:brightness(1.35)}}
+body:not(.land):not(.pcz) #banner.withstone{left:calc(50% - 27px)} /* upright phone: clear of the sword button */
+/* The Seeing Stone's own picture (ORB1): a strip of four drawn frames, 15 x 15 pixels each, --st page pixels per pixel. It pulses by
+   stepping through them: rest, lit, lit with rays. Never a blur, a glow or a brightness filter on it. */
+.stone{--st:var(--st2,2px);flex:none;display:block;width:calc(15*var(--st));height:calc(15*var(--st));background:var(--stone) 0 0/400% 100% no-repeat;image-rendering:pixelated}
+@keyframes stonepulse{0%,78%,100%{background-position:0 0}22%,67%{background-position:33.3333% 0}33%{background-position:66.6667% 0}}
+@keyframes stonetap{0%,100%{background-position:33.3333% 0}50%{background-position:100% 0}}
+.stone.on,#qline.due .stone{animation:stonepulse .9s steps(1) infinite}
+#qline .stone{margin:-4px -4px -4px -3px} /* its clear margin hangs over, so the line keeps its height */
+#qline.due span{color:#8fe6de}
 #petrow,.prow{background:rgba(17,17,21,.8);border:1px solid #45454c;border-radius:2px;margin-top:4px;padding:2px 5px 4px;font-size:10px}
 #petrow .row{line-height:12px}#petrow #petnm{color:#ddd}#petrow #pettg{color:#a19d93}
 /* ---------- The talk panel (TU1a, js/talk.js): the top frames' Grave-iron look; gold only for the name and the portrait's frame.
@@ -479,5 +486,7 @@ body.pcz #talk{zoom:var(--uiz)}
 @keyframes tutglow{0%,100%{box-shadow:0 0 0 2px rgba(127,224,216,.55),0 0 5px rgba(127,224,216,.4)}50%{box-shadow:0 0 0 3px #7fe0d8,0 0 16px 5px rgba(127,224,216,.85)}}
 .tutglow{animation:tutglow 1s ease-in-out infinite!important;position:relative;z-index:2}
 #pframe.tutglow,#charUI .dslot.tutglow,#charUI .bc8.tutglow{overflow:visible}
-@keyframes tencall{0%,100%{transform:scale(1.15);box-shadow:0 0 3px rgba(127,224,216,.6)}50%{transform:scale(1.7);box-shadow:0 0 16px 7px #7fe0d8;filter:brightness(1.5)}}
-#qline.call i{animation:tencall 1s ease-in-out infinite}
+/* The stone itself never gets the round glow: its own frames, with a light outline drawn in. */
+#qline.tutglow{animation:none!important}#qline.tutglow .stone,.stone.tutglow{animation:stonetap 1s steps(1) infinite!important}
+/* Level 10: 3 px pixels instead of 2. The room for it is made once, when the call starts; the pulse never moves the words. */
+#qline.call .stone{--st:var(--st3,3px);margin:-12px -4px -11px -5px;position:relative;z-index:2}

@@ -55,7 +55,7 @@ function tutEnd(){tutGo('done');tutGlow(null);tutMark(null);questMark();
 
 /* ---------- What he gives you ---------- */
 function tutStone(){if(!wiz.orb){wiz.orb=1;wiz.seen=1;saveWiz()}
-  sfx('loot_orb');burst(player.x,player.y-12,RAR.orb,14,true);banner('Seeing Stone','The wizard can reach you now',RAR.orb);
+  sfx('loot_orb');burst(player.x,player.y-12,RAR.orb,14,true);banner('Seeing Stone','The wizard can reach you now',RAR.orb,true);
   log('The wizard gives you a Seeing Stone. It sits at the start of your quest line, under your health.',RAR.orb,'main')}
 const tutRing=()=>'tring_'+(TUT.ring.int.includes(CLS)?'int':'str');
 const tutBagRing=()=>inv.bags.findIndex(b=>b&&b.id===tutRing()),tutWorn=()=>inv.equip.ring===tutRing();

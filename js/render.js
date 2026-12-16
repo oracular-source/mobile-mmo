@@ -171,10 +171,16 @@ function mobNsView(m,side){const V=m._nsv,mv=m._mv;
 // own left views (his blind eye is always his right eye). ?mobns=0 turns it off with the front/back views (today's look).
 const DIR_IMG={};
 if(MOB_NS_ON&&typeof MOB_DIRS!=='undefined')Object.keys(MOB_DIRS).forEach(k=>{const D=MOB_DIRS[k],pal=Object.assign({},PAL,D.pal),v={},b={};
-  Object.keys(D.v).forEach(d=>{v[d]={stand:mk(D.v[d].stand,pal),walk:D.v[d].walk.map(r=>mk(r,pal))}});
+  Object.keys(D.v).forEach(d=>{const q=D.v[d];v[d]={stand:mk(q.stand,pal),walk:q.walk.map(r=>mk(r,pal))};if(q.stand2)v[d].stand2=mk(q.stand2,pal);
+    if(q.idle)v[d].idle=q.idle.map(P=>mk(dirPatch(q.stand,P),pal));if(q.pop)v[d].pop=(l,j)=>{const c=v[d]._pop||(v[d]._pop={}),n=l*4+j;return c[n]||(c[n]=mk(dirPatch(q.walk[j],q.pop[l][j]),pal))}});
   Object.keys(D.b).forEach(d=>{b[d]={};Object.keys(D.b[d]).forEach(s=>{const F=D.b[d][s];b[d][s]={im:mk(F.rows,pal),rows:F.rows,ox:F.ox,by:F.by}})});
   const r={};if(D.r)Object.keys(D.r).forEach(d=>{r[d]=D.r[d].map(F=>({im:mk(F.rows,pal),ox:F.ox,by:F.by}))}); // Old Scar's rend per direction (W5)
-  DIR_IMG[k]={v:v,b:b,pal:pal,r:D.r?r:null,rt:D.rt,por:D.por}});
+  DIR_IMG[k]={v:v,b:b,pal:pal,r:D.r?r:null,rt:D.rt,por:D.por,sh:D.sh,keep:D.keep,lifts:D.lifts,at:D.at};
+  if(D.ims){let t=0;DIR_IMG[k].idl={end:D.ims.map(ms=>(t+=ms/1000)),len:D.ims.reduce((a,b)=>a+b,0)/1000}}
+  if(D.skull){const s=DIR_IMG[k].skull={};Object.keys(D.skull).forEach(f=>{s[f]=mk(D.skull[f],pal)})}});
+// A picture with a patch laid on it (tools/wolf_export.py): [rows up from the ground, left column, letters], '.' wipes.
+function dirPatch(rows,P){const h=P.reduce((a,q)=>Math.max(a,q[0]+1),rows.length),w=rows[0].length,o=[];for(let i=rows.length;i<h;i++)o.push('.'.repeat(w));
+  rows.forEach(r=>o.push(r));P.forEach(([u,x,s])=>{const y=h-1-u;o[y]=o[y].slice(0,x)+s+o[y].slice(x+s.length)});return o}
 // Idle loops drawn on the 8-direction side stand (ID1): built here, once DIR_IMG exists. 'w': a monster's own left frames.
 if(typeof MOB_IDLE!=='undefined')Object.keys(MOB_IDLE).forEach(k=>{const D=MOB_IDLE[k];if(!D.d8||!DIR_IMG[k])return;const pal=Object.assign({},PAL,D.pal);
   const f=D.f.map(r=>mk(r,pal)),V=DIR_IMG[k].v;if(!idleMatches(k,f[0],V.e.stand)){console.warn('idle loop skipped (picture changed):',k);return}
@@ -182,7 +188,10 @@ if(typeof MOB_IDLE!=='undefined')Object.keys(MOB_IDLE).forEach(k=>{const D=MOB_I
   if(D.w&&V.w){I.w=D.w.map(r=>mk(r,pal));if(!idleMatches(k,I.w[0],V.w.stand)){console.warn('idle loop (left) skipped:',k);I.w=null}}
   I.ce=idleCarry(I.f,V.e.stand,V.e.walk);I.cw=I.w?idleCarry(I.w,V.w.stand,V.w.walk):null;MOB_IDLE_IMG[k]=I});
 // The idle picture for an 8-direction animal standing (or strolling, out of a fight) side-on, or null. d: its view, p: dirPick.
-function dirIdle(m,d,p,mmv){const I=MOB_IDLE_IMG[m.def.img];if(!I||!I.d8||(d!=='e'&&d!=='w'))return null;
+function dirIdle(m,d,p,mmv){const DV=DIR_IMG[m.def.img];if(DV.idl){ // two-legged (M8): its own loop in every direction; the King's head pop carries on as he strolls
+    if(mmv&&(m.state!=='idle'||!p.v.pop))return null;const i=mobIdleIdx(m,DV.idl);if(!mmv)return p.v.idle[i];
+    return DV.lifts[i]<0?null:p.v.pop(DV.lifts[i],Math.floor(m.walk*6)%4)}
+  const I=MOB_IDLE_IMG[m.def.img];if(!I||!I.d8||(d!=='e'&&d!=='w'))return null;
   const own=d==='w'&&!p.flip,fr=own?I.w:I.f;if(!fr)return null;const i=mobIdleIdx(m,I);if(!mmv)return fr[i];
   const c=own?I.cw:I.ce;return c&&m.state==='idle'?c(i,Math.floor(m.walk*6)%4):null}
 const DIR8_EDGE=[22.5,67.5],DIR8_HYS=6;
@@ -195,10 +204,18 @@ function mobFaceDir(dx,dy,dir){return Math.abs(dy)>Math.abs(dx)*1.2?(dy>0?'s':'n
 // Which view to walk or stand in. Running keeps its running view (legs moving); standing in a fight faces the target
 // (front, back or side, the same pick as its bites); a chaser that has stopped turns side-on; otherwise it keeps its view.
 function mobDirView(m){const V=m._nsv;
-  if(m._mv)V.d8=mobDir8(V.d8,V.vx,V.vy);
+  if(m.casting&&DIR_IMG[m.def.img].keep){const P=m.casting.foe||player;V.d8=mobDir8(V.d8,P.x-m.x,P.y-m.y)} // the King turns to whoever his bone is for
+  else if(m._mv)V.d8=mobDir8(V.d8,V.vx,V.vy);
   else if(m.near>0&&m.aimX!==undefined)V.d8=mobFaceDir(m.aimX-m.x,m.aimY-m.y,m.dir);
+  else if(m.state==='chase'&&DIR_IMG[m.def.img].keep)V.d8=mobDir8(V.d8,player.x-m.x,player.y-m.y); // the King, out of reach, keeps facing you
   else if(m.state==='chase'||!V.d8)V.d8=m.dir<0?'w':'e';
   return V.d8}
+// How far ahead of him, left or right, the way he's turned (the King's thrown bone): 1 = right, 0 = toward or away from you.
+function mobFaceX(m){const D=DIR_IMG[m.def.img],d=D&&D.keep&&m._nsv&&m._nsv.d8;return d?({e:1,w:-1,n:0,s:0}[d]!==undefined?{e:1,w:-1,n:0,s:0}[d]:d[1]==='e'?0.5:-0.5):m.dir}
+// The headless King's held-up skull, drawn last (owner, Dec 15): it looks the way he walks or stands, but at you when he attacks.
+function kingSkull(m,D,d,b,x,y,mmv){const A=b?D.at.b[b.view][b.beat]:(q=>mmv?q.walk[Math.floor(m.walk*6)%4]:Math.floor(time*6)%3?q.stand:q.stand2)(D.at.v[d]);let f=d;
+  if(b)f=mobDir8(null,m.swT>0&&m.swx!==undefined?m.swx:(m.aimX||m.x)-m.x,m.swT>0&&m.swy!==undefined?m.swy:(m.aimY||m.y)-m.y);
+  const im=D.skull[f];lx.drawImage(im.c,Math.round(x)+A[0]-6,Math.round(y)+A[1]-im.h)}
 // A view's picture: the view itself, or the right-facing one mirrored. Returns {im, flip}.
 function dirPick(D,d){if(D.v[d])return{v:D.v[d],flip:false};return{v:D.v[d.replace('w','e')],flip:true}}
 // Draw a frame of a view with its left edge where the stand's would be (+ ox), feet on the ground row; mirrored by the stand.
@@ -212,9 +229,9 @@ function dirBite(m,D,pf){const P=MOB_POSE_IMG[m.def.img];if(!pf||!P)return null;
   // the bite flipped between side and back (no eye) as you moved; now it only crosses side <-> front/back when clearly past it
   if(pv&&pv!==f){const vt=f==='s'||f==='n',wv=pv==='s'||pv==='n',ax=Math.abs(dx),ay=Math.abs(dy);if(vt!==wv&&(vt?ay<ax*1.5:ay>ax*0.95))f=pv}
   m._bf=f;
-  if(f==='w'&&D.b.w)return{f:D.b.w[s],sw:D.v.w.stand.w,flip:false,view:f}; // Gnawbone's own left bites (his marks stay on his side)
+  if(f==='w'&&D.b.w)return{f:D.b.w[s],sw:D.v.w.stand.w,flip:false,view:f,beat:s}; // Gnawbone's own left bites (his marks stay on his side)
   const d=f==='w'?'e':f,flip=f==='w';
-  return{f:D.b[d][s],sw:D.v[d].stand.w,flip:flip,view:f}}
+  return{f:D.b[d][s],sw:D.v[d].stand.w,flip:flip,view:f,beat:s}}
 // Old Scar's rend toward his target (W5): the same clock as the side rend in js/anim.js, his own left drawings facing left.
 function dirRend(m,D){if(!D.r||m.rendAt==null||!(m.swT>0))return null;let e=time-m.rendAt,i=0;for(;i<D.rt.length-1;i++){if(e<D.rt[i])break;e-=D.rt[i]}
   const sw=m.swx!==undefined,f=mobFaceDir(sw?m.swx:m.dir,sw?m.swy:0,m.dir);
@@ -808,6 +825,7 @@ function resize(){
   const zc=uiScale();
   const r=$('view').getBoundingClientRect();dpr=Math.min(3,window.devicePixelRatio||1);
   cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
+  stoneSize(UIZ*(window.devicePixelRatio||1)); // the Seeing Stone's pixels stay whole screen pixels at any size (js/frames.js)
   const land=r.width>r.height;
   if(land!==LAND){LAND=land;document.body.classList.toggle('land',land);
     ['toggles','topbtns','mm','logpanel','devbtn'].forEach(id=>{const el=$(id);if(el){el.style.top='';delete el.dataset.dy}});
@@ -858,6 +876,8 @@ const MOB_CAST_IMG={};Object.keys(MOB_CASTS).forEach(k=>{MOB_CAST_IMG[k]={};Obje
 Object.keys(BOSS_FX.deaths).forEach(k=>{const D=BOSS_FX.deaths[k];MOB_DEATH_IMG[k]={t:D.t,hold:0,fade:0,f:D.f.map(p=>({im:mk(p.rows,D.pal),ax:p.ax,by:p.by}))}});
 Object.keys(BOSS_FX.casts).forEach(k=>{MOB_CAST_IMG[k]=MOB_CAST_IMG[k]||{};Object.keys(BOSS_FX.casts[k]).forEach(n=>{const C=BOSS_FX.casts[k][n],f=p=>({im:mk(p.rows,C.pal),ax:p.ax,by:p.by});MOB_CAST_IMG[k][n]={h:C.h.map(f),r:C.r.map(f),rt:C.rt}})});
 Object.keys(MOB_POSES).forEach(k=>{if(k==='_deaths')return;const P=MOB_POSES[k],o={t:P.t};['wind','wind2','smear0','smear','hit','rec'].forEach(s=>{if(P[s])o[s]={im:mk(P[s].rows,P.pal),ax:P[s].ax,by:P[s].by}});MOB_POSE_IMG[k]=o});
+// The shambling corpse had no drawn attack before his 8 directions (M8): his side grab stands in wherever a plain pose is asked for.
+if(DIR_IMG.dead){const B=DIR_IMG.dead.b.e,o={t:MOB_DIRS.dead.t},h=DIR_IMG.dead.v.e.stand.w>>1;Object.keys(B).forEach(s=>{o[s]={im:B[s].im,ax:h-B[s].ox,by:B[s].by}});MOB_POSE_IMG.dead=o;MOB_POSES.dead={t:o.t}}
 // Riding (mounts build, owner OK'd the horse drafts Nov 28; replaces v0.211's first saddle). You sit on the saddled
 // chestnut from js/data/horses.js the way tools/horse_draft.py rider_frame seats you: everything above your legs in
 // the saddle, one leg astride down the horse's near side (one thigh step forward, then straight down) as long as your
@@ -1471,19 +1491,21 @@ function renderFrame(){
     // v0.102 (js/anim.js): the swing lunge moves the sprite only, never the mob itself.
     const an=mobAnim(m),fim=img.steps?(mmv?(!an.dx&&!an.dy&&idleWalkFrame(m,img))||walkFrame(img,m.walk,mmv).im:(!an.dx&&!an.dy&&!(m.stun>0)&&mobIdleFrame(m))||img):(!mmv&&!an.dx&&!an.dy&&!(m.stun>0)&&mobIdleFrame(m))||img,fb=img.steps?0:(mmv?(Math.floor(m.walk*6)%2):0);
     const hp=howlFrame(m); // Greyfang's howl pose while he howls, running legs and all (js/anim.js)
-    const pf=hp?null:kingHeadFrame(m)||poseFrame(m)||malrecFrame(m,mmv); // malrecFrame: Brother Malrec's idle loop and walk bob (js/malrec.js); // kingHeadFrame: the Skeleton King tearing his head off, then headless (js/kinghead.js); an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
+    const khd=!!m.kh&&!!DIR_IMG.boss1h&&khE(m)>=khT().out; // the King once his head is off
+    const pf=hp?null:khd?poseFrame(m):kingHeadFrame(m)||poseFrame(m)||malrecFrame(m,mmv); // malrecFrame: Brother Malrec's idle loop and walk bob (js/malrec.js); // kingHeadFrame: the Skeleton King tearing his head off, then headless (js/kinghead.js); an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
     // 8 directions (DIR_IMG): a bite (or Old Scar's rend) toward the target, or the walk / stand view; stuns, sleep, casts
     // and howls keep the side pictures below.
-    const DV=DIR_IMG[m.def.img],dsd=DV&&(hp||m.casting||m.stun>0||m.mez>0),db=DV&&!dsd?dirRend(m,DV)||dirBite(m,DV,pf):null; // dirBite: null for a cast or rend frame
-    let dwf=null;if(DV&&!dsd&&!db&&!pf){const d=mobDirView(m),p=dirPick(DV,d),di=!an.dx&&!an.dy&&!(m.stun>0)?dirIdle(m,d,p,mmv):null; // di: its idle loop side-on (ID1)
-      dwf={im:di||(mmv?p.v.walk[Math.floor(m.walk*6)%4]:p.v.stand),sw:p.v.stand.w,flip:p.flip}}
+    const DV=khd?DIR_IMG.boss1h:DIR_IMG[m.def.img],dsd=DV&&(hp||!DV.keep&&(m.casting||m.stun>0||m.mez>0)),db=DV&&!dsd?dirRend(m,DV)||dirBite(m,DV,pf):null; // dirBite: null for a cast or rend frame
+    let dwf=null;if(DV&&!dsd&&!db&&!pf){const d=mobDirView(m),p=dirPick(DV,d),di=khd?(!mmv&&!(m.stun>0)&&Math.floor(time*6)%3===0?p.v.stand2:null):!an.dx&&!an.dy&&!(m.stun>0)&&!(DV.keep&&(m.casting||m.mez>0))?dirIdle(m,d,p,mmv):null; // di: its idle loop side-on (ID1)
+      dwf={im:di||(mmv?p.v.walk[Math.floor(m.walk*6)%4]:p.v.stand),sw:p.v.stand.w,flip:p.flip,d:d}}
+    if(m.kh&&!khd&&DV)m._nsv.d8='s'; // he tears his head off facing you (M8)
     const NV=DV?null:NS_IMG[m.def.img],nv=NV?mobNsView(m,!!(hp||pf||m.casting||m.stun>0||m.mez>0||an.dx||an.dy||(m.wuEnd&&m.wuEnd>time))):'';
-    const nim=nv?(mmv?NV[nv].walk[Math.floor(m.walk*6)%4]:NV[nv].stand):null;m._nsh=nim?nim.h:dwf?dwf.im.h:db?db.f.im.h:0; // _nsh: the name over its head sits on the taller front/back picture
-    shadow(m.x,m.y,nim?Math.max(3,Math.round(nim.w/2.6)):dwf||db?Math.max(3,Math.round((dwf?dwf.sw:db.sw)/2.6)):m.def.shadow||Math.max(4,Math.round(img.w/2.4))); // shadow field: sized to the body when a staff widens the picture (Malrec); narrower from the front or back, like the horse
+    const nim=nv?(mmv?NV[nv].walk[Math.floor(m.walk*6)%4]:NV[nv].stand):null;m._nsh=nim?nim.h:dwf?dwf.im.h+(khd?3:0):db?db.f.im.h:0; // _nsh: the name over its head sits on the taller front/back picture
+    shadow(m.x,m.y,nim?Math.max(3,Math.round(nim.w/2.6)):(dwf||db)&&DV.sh?DV.sh:dwf||db?Math.max(3,Math.round((dwf?dwf.sw:db.sw)/2.6)):m.def.shadow||Math.max(4,Math.round(img.w/2.4))); // shadow field: sized to the body when a staff widens the picture (Malrec); narrower from the front or back, like the horse
     if(m.def.rare){ // RS1 (owner, Dec 14): a rare stands in its own soft light (see the lights list below), with no glowing ellipse over its shadow
       if(Math.random()<0.12*fk)parts.push({x:m.x+(Math.random()-0.5)*img.w,y:m.y-Math.random()*img.h,vx:0,vy:-8,t:0,life:0.7,col:'#e6dcff'})} // the faint glow that says "rare" (visual only, no game rolls)
     malrecLan(m,pf,0); // Brother Malrec's floating lantern, when it is behind him (js/malrec.js)
-    if(dwf)drawDirFrame(dwf.im,dwf.sw,0,0,m.x,m.y+1,dwf.flip);else if(db){const lg=poseLunge(m);drawDirFrame(db.f.im,db.sw,db.f.ox,db.f.by,m.x+lg.dx,m.y+1+lg.dy,db.flip)}else if(nim)drawSprite(nim,m.x,m.y+1,1,0,false);else if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
+    if(dwf){drawDirFrame(dwf.im,dwf.sw,0,0,m.x,m.y+1,dwf.flip);if(khd)kingSkull(m,DV,dwf.d,null,m.x,m.y+1,mmv)}else if(db){const lg=poseLunge(m);drawDirFrame(db.f.im,db.sw,db.f.ox,db.f.by,m.x+lg.dx,m.y+1+lg.dy,db.flip);if(khd)kingSkull(m,DV,db.view,db,m.x+lg.dx,m.y+1+lg.dy)}else if(nim)drawSprite(nim,m.x,m.y+1,1,0,false);else if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.kh&&DV?-1:m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
     malrecLan(m,pf,1); // ... and in front of him
     if(m.root>0){lx.fillStyle='#5e3e24';for(let i=-5;i<=5;i+=2)lx.fillRect(Math.round(m.x)+i,Math.round(m.y)-((i+Math.floor(time*3))%3===0?2:1),1,2);lx.fillStyle='#3f6b3a';lx.fillRect(Math.round(m.x)-4,Math.round(m.y)-3,1,1);lx.fillRect(Math.round(m.x)+4,Math.round(m.y)-2,1,1)}
     if(m.snare>0&&Math.floor(time*3)%2===0&&!fxo.some(f=>f.k==='bola'&&f.m===m)){ // the bola's wrap already shows the snare (v0.245)
@@ -1500,7 +1522,7 @@ function renderFrame(){
   const drawOne=(e,again)=>{ // again: it was painted small already this frame (a fade moves once)
     if(e.p8bl){const o=e.src,ox=sn(o.x)-Math.round(o.x),oy=sn(o.y)-Math.round(o.y);lx.translate(ox,oy);drawEnt(e);lx.translate(-ox,-oy);return} // a blade over an enemy moves with its owner
     if(e.prop){if(!e.still){if(!again){const goal=(!(player.dead>0)&&behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*(1-Math.pow(0.8,fk));if(Math.abs(goal-e.a)<0.02)e.a=goal}lx.globalAlpha=e.a} // HB3: a prop on the area's sheet
-      lx.drawImage(e.tree.c,e.sx,e.sy,e.w,e.h,e.px,e.py,e.w,e.h);lx.globalAlpha=1;return}
+      lx.drawImage(e.tree.c,e.sx,e.sy,e.w,e.h,e.px,e.py,e.w,e.h);if(e.eye)drawOrbEye(e);lx.globalAlpha=1;return}
     if(e.kind==='chest!'){drawChest(e.ch);return}
     if(e.crPast){lx.save();lx.translate(-e.dx,-e.dy);drawCrit(e.crPast);lx.restore();return}
     if(e.crSort){drawCrit(e);return}

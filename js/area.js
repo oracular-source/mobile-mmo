@@ -1769,7 +1769,8 @@ function drawTownProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,B=Y+H;
     R(tx+tw/2+5,wt-14,3,3,'#e8c850');R(tx+tw/2-7,wt-8,2,2,'#e8c850');return true} // stars painted on the roof
   if(k==='orb_stand'){
     shadow(X+2,B-3,12,3);R(X+4,B-12,8,11,AP.out);R(X+5,B-11,6,10,AP.stone);R(X+5,B-11,2,10,AP.stoneHi);R(X+3,B-13,10,3,AP.out);R(X+4,B-13,8,2,AP.stoneHi);
-    R(X+4,B-21,8,8,AP.out);R(X+5,B-20,6,6,'#3a7ad0');R(X+5,B-20,4,3,'#7ad0ff');R(X+6,B-19,2,1,'#e8f8ff');return true}
+    const S=SEEING_STONE;S.big.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+2+x,B-24+y,1,1,S.pal[r[x]])});
+    const [px,py,pw,ph]=S.pupil;R(X+2+px,B-24+py,pw,ph,S.pal.p);return true} // looking ahead; orbLook moves the pupil
   if(k==='gem_table'){
     shadow(X,B-2,W+2,3);R(X+1,B-10,W-2,4,AP.out);R(X+2,B-9,W-4,2,'#6a4c36');R(X+2,B-9,W-4,1,'#8a6a4e');[X+3,X+W-6].forEach(lx=>R(lx,B-6,3,6,'#3e2c1e'));
     [[6,'#e04060'],[11,'#40c060'],[16,'#4080e0'],[21,'#e0c040']].forEach(([x,c])=>{R(X+x,B-12,3,3,AP.out);R(X+x,B-12,2,2,c);R(X+x,B-12,1,1,'#ffffff')}); // gems
@@ -2042,6 +2043,16 @@ function bellPic(e){const n=bellTilt(e.obj);if(!n)return e.tree.c;const P=e.tree
   c.width=e.tree.c.width;c.height=e.tree.c.height;g.drawImage(e.tree.c,0,0);const R=(x,y,col)=>{g.fillStyle=col;g.fillRect(x0+x,y0+y,1,1)},ink=(x,y)=>G[y]&&G[y][x]&&G[y][x]!=='.';
   for(let y=0;y<10;y++)for(let x=0;x<14;x++)R(x,y,ink(x,y)?BELL_INK[G[y][x]]:ink(x-1,y)||ink(x+1,y)||ink(x,y-1)||ink(x,y+1)?AP.out:'#120f16');
   return P[n]=c}
+// The wizard's orb on its stand looks around (ORB1, owner Dec 15): it rests looking ahead, and every once in a while glances to one
+// side, then the other, then back. The stand is a still picture with the eye looking ahead; only while it glances is the eye
+// drawn over it (from the depth sort in render.js, so whoever stands in front still covers it). Looks only: Math.random, never rng().
+let orbPlan=null; // the next look: from when, the wait before it, which side first, how long each glance is held
+function orbLook(){const L=SEEING_STONE.look,r=([a,b])=>a+Math.random()*(b-a),s=L.step;let P=orbPlan;
+  if(!P||time<P.t0||time>=P.t0+P.gap+P.a+P.b+s*5)P=orbPlan={t0:time,gap:r(L.gap),side:Math.random()<0.5?-1:1,a:r(L.hold),b:r(L.hold)};
+  let t=time-P.t0-P.gap;if(t<0)return 0;
+  for(const [at,d] of [[1,s],[2,P.a],[1,s],[0,s],[-1,s],[-2,P.b],[-1,s]]){if(t<d)return at*P.side;t-=d}return 0}
+function drawOrbEye(e){const n=orbLook();if(!n)return;const S=SEEING_STONE,[px,py,pw,ph]=S.pupil,x=e.px,y=e.py;
+  lx.fillStyle=S.pal.e;lx.fillRect(x+px,y+py,pw,ph);lx.fillStyle=S.pal.p;lx.fillRect(x+px+n,y+py,pw,ph)}
 function drawObj(g,R,o){
   const X=o.x*T+(o.ox||0),Y=o.y*T,W=o.w*T,H=o.h*T,k=o.kind;
   const shadow=(x,y,w,h)=>{g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(x,y,w,h)};
@@ -2799,7 +2810,7 @@ function propSorter(A,g0,use){
       return begin(tx*T,ty*T,T,T,{wall:wall?ty*T+(th==='rail'?4:0):null,flat:HB_FLAT.has(n),half:n==='bush',edge:wall})},
     obj(o){if(!HB3_AREAS.has(A.id))return false;const st=HB_STAND.has(o.kind)?1:HB_OVER.has(o.kind)?2:0;if(!o.blocks&&!st)return false;
       if(st===1){const r=A.rows[o.y+o.h],t=r&&AREA_TILES[r[o.x]];if(t&&HB_WALLS.has(t.name))return false} // right behind a wall: the wall's top covers its foot, so it stays in the groundif(o.kind==='sconce'||o.kind==='banner'||o.kind==='bone_wall'||o.kind==='sinkhole')return false;
-      return begin(o.x*T+(o.ox||0),o.y*T,o.w*T,o.h*T,{big:1,still:o.kind==='open_coffin'||HB_POST.has(o.kind),stand:st,flat:HB_FLAT.has(o.kind)&&!(o.kind==='open_coffin'&&(o.x*7+o.y*3)%4===3),half:HB_HALF.has(o.kind),wall:HB_KEEP.has(o.kind)?o.y*T:null})},
+      return begin(o.x*T+(o.ox||0),o.y*T,o.w*T,o.h*T,{big:1,still:o.kind==='open_coffin'||HB_POST.has(o.kind),stand:st,flat:HB_FLAT.has(o.kind)&&!(o.kind==='open_coffin'&&(o.x*7+o.y*3)%4===3),half:HB_HALF.has(o.kind),wall:HB_KEEP.has(o.kind)?o.y*T:null,eye:o.kind==='orb_stand'})},
     done(){const k=cur,w=cv.width,h=cv.height;cur=null;use(g0);let y0=1e9,y1=-1,x0=1e9,x1=-1;
       const im=q.getImageData(0,0,w,h),d=im.data;
       for(let y=0,i=3;y<h;y++)for(let x=0;x<w;x++,i+=4)if(d[i]>=200){if(y<y0)y0=y;if(y>y1)y1=y;if(x<x0)x0=x;if(x>x1)x1=x}
@@ -2811,7 +2822,7 @@ function propSorter(A,g0,use){
       for(let y=0;y<ph;y++)for(let x=0;x<pw;x++){const s=((y+y0)*w+x+x0)*4,t=(y*pw+x)*4;if(d[s+3]<200)continue;e[t]=d[s];e[t+1]=d[s+1];e[t+2]=d[s+2];e[t+3]=255;d[s+3]=0}
       pg.putImageData(pd,0,0);q.setTransform(1,0,0,1,0,0);q.putImageData(im,0,0);flat(); // what's left (its shadow) goes in the ground
       const px=k.x+x0,foot=k.stand===2?Y1+T*2:k.edge?k.wall+8:Math.max(top+1,Y1-3);
-      const r={tree:pic,prop:1,x:px,y:foot,px:px,py:Y0,w:pw,h:ph,sx:0,sy:0,b:[px,Y0,px+pw-1,Y1],a:1,still:k.still||k.stand===2||pw<HB_FADE[0]||rise<HB_FADE[1]};
+      const r={tree:pic,prop:1,x:px,y:foot,px:px,py:Y0,w:pw,h:ph,sx:0,sy:0,b:[px,Y0,px+pw-1,Y1],a:1,still:k.still||k.stand===2||pw<HB_FADE[0]||rise<HB_FADE[1]};if(k.eye)r.eye=1; // the wizard's orb: its eye moves (drawOrbEye)
       list.push(r);A.trees.push(r)},
     // One sheet for all of them, so an area with hundreds of gravestones and fence posts doesn't keep hundreds of canvases.
     pack(){if(!list.length)return;const W=512;let x=0,y=0,rh=0;const at=[];

@@ -25,6 +25,8 @@ function khT(){const K=KING_FX.king.t,rip=K.tell[0]+K.tell[1];return{rip:rip,bor
 function khE(m){return m.kh?m.kh.e:0}
 // Where his open neck is (row 8, column 11 of the 24 x 29 picture): bats leave and come back through it.
 function khNeck(m){return{x:Math.round(m.x)+(m.dir<0?0:-1),y:Math.round(m.y)+1-29+8}}
+// The same spot for drawing: in his 8 directions the neck is over his middle whichever way he's turned (M8).
+function khNeckD(m){const N=khNeck(m);if(DIR_IMG.boss1h)N.x=Math.round(m.x);return N}
 // The King's picture this frame while the move plays, or null (his normal picture). Called from render.js.
 function kingHeadFrame(m){if(!m.kh)return null;
   const F=khImgs().k,K=KING_FX.king.t,e=khE(m);m.pfL=0;
@@ -50,11 +52,11 @@ function kbatDraw(m){const I=khImgs(),B=KING_FX.bat;if(m._t0==null)m._t0=time;
 function kingHeadDraw(lit){if(!lit)return;const I=khImgs(),B=KING_FX.bat;
   for(let j=0;j<mobs.length;j++){const m=mobs[j];if(m.dead)continue;
     if(m.def.swoop&&m._bn){lx.fillStyle=B.eyes.swarm;I.eyes[m._bn].forEach(([ex,ey])=>lx.fillRect(m._bx+ex,m._by+ey,1,1));continue}
-    if(!m.kh)continue;const e=khE(m),T=khT(),N=khNeck(m);
-    if(e<T.rip){const p=e/T.rip;lx.globalAlpha=(0.08+0.22*p)*(0.7+0.3*Math.sin(e*18));lx.fillStyle='#9a6aff';lx.fillRect(Math.round(m.x)-6,Math.round(m.y)-15,11,9);lx.globalAlpha=1} // the ribs light up, brighter as the rip nears
+    if(!m.kh)continue;const e=khE(m),T=khT(),N=khNeckD(m);
+    if(e<T.rip){const p=e/T.rip;lx.globalAlpha=(0.08+0.22*p)*(0.7+0.3*Math.sin(e*18));lx.fillStyle='#9a6aff';lx.fillRect(Math.round(m.x)-(DIR_IMG.boss1h?5:6),Math.round(m.y)-15,11,9);lx.globalAlpha=1} // the ribs light up, brighter as the rip nears
     else{lx.globalAlpha=0.25+0.15*Math.sin(e*9);lx.fillStyle='#b48cff';lx.fillRect(N.x-1,N.y-1,3,3);lx.globalAlpha=1; // the open neck glows
       if(Math.random()<0.25*fk)parts.push({x:N.x+fr(-1,1),y:N.y-1,vx:fr(-3,3),vy:-12,t:0,life:0.45,col:Math.random()<0.5?'#9a6aff':'#5a3f8a'})}}
-  fxo.forEach(f=>{if(f.k!=='kingend'||f.t>=f.on0)return;const N=khNeck(f); // the neck still glows while the bats come home
+  fxo.forEach(f=>{if(f.k!=='kingend'||f.t>=f.on0)return;const N=khNeckD(f); // the neck still glows while the bats come home
     lx.globalAlpha=0.3;lx.fillStyle='#b48cff';lx.fillRect(N.x-1,N.y-1,3,3);lx.globalAlpha=1;
     kingEndBats(f,(b,x,y,n)=>{lx.fillStyle=B.eyes.swarm;I.eyes[n].forEach(([ex,ey])=>lx.fillRect(x+ex,y+ey,1,1))})})}
 
@@ -71,13 +73,13 @@ const KH_BACK=0.45,KH_RAISE=0.45,KH_G=320,KH_HEAD_HANG=0.12,KH_LIE=4,KH_FRONT=3,
 const KH_SETTLE=0.9; // seconds from the crumble until his bones and sword have gone quiet (the loot sound waits for it, js/audio.js)
 function kingEndStart(m){const back=(m.kh&&m.kh.back)||[],tb=back.length?KH_BACK+(back.length-1)*KH_STAGGER+0.1:0.05,tc=tb+KH_RAISE; // tc: the moment he crumbles
   fxo.push({k:'kingend',x:m.x,y:m.y,dir:m.dir||1,def:m.def,back:back.map((b,i)=>({x:b.x,y:b.y,i:i,in:0})),t:0,on0:tb,tc:tc,life:tc+KH_LIE})}
-function kingEndBats(f,fn){const N=khNeck(f),B=KING_FX.bat;
+function kingEndBats(f,fn){const N=khNeckD(f),B=KING_FX.bat;
   f.back.forEach(b=>{const s=f.t-b.i*KH_STAGGER;if(s<0){draw(b.x,b.y-KH_LIFT);return}const u=Math.min(1,s/KH_BACK);if(u>=1)return;const k=u*u;
     draw(b.x+(N.x-b.x)*k+Math.sin(u*Math.PI)*(b.i%2?6:-6),(b.y-KH_LIFT)+(N.y-(b.y-KH_LIFT))*k-Math.sin(u*Math.PI)*8)});
   function draw(x,y){const n=B.cycle[Math.floor(time/B.t)%B.cycle.length],im=khImgs().bat.swarm[n];fn(null,Math.round(x)-(im.w>>1),Math.round(y)-im.h,n)}}
 // A falling piece (sword or head) dropping straight down from where he held it: landed once it has fallen its height.
 function khFall(D,u){const h=Math.max(1,-D.bot);return{down:0.5*KH_G*u*u>=h,oy:Math.min(h,0.5*KH_G*u*u)}}
-function kingEndTick(f){const N=khNeck(f),D=KING_FX.king.death;
+function kingEndTick(f){const N=khNeckD(f),D=KING_FX.king.death;
   f.back.forEach(b=>{if(!b.in&&f.t-b.i*KH_STAGGER>=KH_BACK){b.in=1;fxBits(N.x,N.y,['#9a6aff','#2a2034','#b48cff'],4,10,2,0.5)}}); // a puff as each one goes back in
   if(f.t<f.tc)return;const u=f.t-f.tc;
   if(!f.fell){f.fell=1;sfxMove('king_crumble',f);fxBits(f.x,f.y-8,['#e4dccb','#bdb39c','#857b69'],8,24,10,0.7);fxBits(f.x,f.y,['#6e6458','#8a7f70','#3d2a63'],8,18,4,0.9)} // bone chips and dust as he caves in

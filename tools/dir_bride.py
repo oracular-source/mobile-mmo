@@ -4,9 +4,10 @@ Same VIEWS / BITES / export() as tools/dir_skel.py, so tools/wolf_export.py can 
 MODEL SHEET, measured off the approved picture (REDO_SPR.bride, js/data/sprites.js), read from the file, never retyped:
   22 rows. Crown row 0, 5 px wide; face opening rows 3-7, 5 px wide, eyes on row 4 with a dark hollow under each on row 5;
   veil 11 px wide at the eyes, 15 at the chest; roses (3 x 3, dusty red, one green leaf) on rows 10-12, on her middle line;
-  gown starts under the veil and flares to 17 px; mud on the hem rows 18-20; loose tatters row 21. No legs and no hands showing.
+  gown starts under the veil and flares to 17 px; mud on the hem rows 18-20; loose tatters row 21. No legs and no hands showing
+  (standing and gliding her hands stay under the veil; the claws come out only for the attack).
   Light from the left. Both eyes, face and roses sit on one middle line, so this picture really is the FRONT view: S is the approved
-  picture pixel for pixel, with her train swept to one side. Every other view is drawn from these numbers on the same middle line.
+  picture pixel for pixel , with her train swept to one side. Every other view is drawn from these numbers on the same middle line.
 
 GAIT: she has no step frames in the game, the whole picture dips 1 px every other beat: a glide. Kept: head, veil and waist dip 1 px,
 the hem stays on the ground row and the tatters and train drag behind her.
@@ -18,6 +19,10 @@ Today's one attack picture has the long arm on the viewer's right, so the front 
 REFERENCES looked at for technique only: small RPG women in long gowns in 4 directions (OpenGameArt: "Vampires Rework", "Gypsy").
 Taken: from the side the chest is narrow and the skirt runs back into a point; from behind the hair or veil is one big plain mass that
 covers most of the gown; the face opening is what tells front, side and back apart.
+ROUND 4 (v0.618, owner: claws bigger, "middle ground", "some claws out"): round 2's thin hands kept, nails 3 px instead of 1, splayed, in her
+eyes' cold white against a hand one shade greyer, with a dark edge where they cross her gown. From the front her hands hang straight with the
+claws down (round 2 curled them sideways over the gown, where they tangled). Standing and gliding, two nails of each visible hand hang
+past the veil's edge (2 px); her body, veil, timing, arm paths and claw marks are unchanged.
   python3 tools/dir_bride.py <out folder>   -> turntable.png, walk.png, attack.png (sheets) and the owner's GIFs"""
 import math, os, re, sys, json
 from PIL import Image
@@ -194,21 +199,27 @@ def paint(c, px, under=False):
     for (x, y), ch in px.items():
         X, Y = OX + x, OY + y
         if 0 <= X < CW and 0 <= Y < CH and not (under and c[Y][X] != '.'): c[Y][X] = ch
+        if ch == 'e' and not under:             # a nail over her own pale gown gets a dark edge, or it melts into it
+            for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if (x + i, y + j) not in px and c[Y + j][X + i] in 'gGvVMbBL': c[Y + j][X + i] = 'k'
     return c
 
 
-# Rounds 2-3 (owner, Dec 15: "more dainty hands and some claws for the clawing"; the motion stays). One small hand, the same everywhere:
-# at most 5 px across with its outline (narrower than her face), a 1 px wrist, three short fingers ending in a grey-green nail ('f'; darker ones sank into grass and dark ground).
-# Grey, never black, between the fingers, and no outline round the nails, so they stay sharp. Round 2's 7-9 px hands read as big bones.
-# Cells are (out along the hand, sideways toward where the claw is going): skin, the grey between, nails.
-HAND = {'spread': ([(0, 0), (1, -1), (1, 0), (1, 1), (2, 0)], [(2, -1), (2, 1)], [(2, -2), (3, 0), (2, 2)]),      # wide open: wind-up and mid-swipe
-        'slant': ([(0, 0), (1, 0), (0, 1), (1, 1)], [(2, 1), (1, 2)], [(2, 0), (2, 2), (0, 2)]),                  # open, pointing cornerwise
-        'hook': ([(0, 0), (1, -1), (1, 0), (1, 1), (2, -1)], [(2, 0)], [(3, 0), (2, 1), (1, 2)])}                # bent: the hit, and drawing back
+# Round 4 (owner, Dec 15: "I want her claws to be bigger ... kind of middle ground ... I do want some claws out"; the motion stays).
+# The hand is round 2's, unchanged: 5 px across, a 1 px wrist. What grew is the nails: 3 px each instead of 1, the same on both hands and in
+# every view. They are her eyes' cold white ('e') with the hand one shade down in sleeve grey ('v'), because her ground is dark: dark nails
+# vanished there. One px of ground always shows between two nails, so they never join into a mitt; over her own pale gown that gap is
+# drawn black (see paint).
+# Cells are (out along the hand, sideways toward where the claw is going): skin, the grey between, then the nails, root to tip.
+HAND = {'spread': ([(0, 0), (1, -1), (1, 0), (1, 1), (2, 0)], [(2, -1), (2, 1)],
+                   [[(2, -2), (3, -2), (4, -3)], [(3, 0), (4, 0), (5, 0)], [(2, 2), (3, 2), (4, 3)]]),        # wide open: wind-up and mid-swipe
+        'hook': ([(0, 0), (1, -1), (1, 0), (1, 1), (2, -1)], [(2, 0)],
+                 [[(3, -1), (4, -1), (5, 0)], [(2, 1), (3, 1), (4, 2)], [(1, 2), (1, 3), (2, 4)]])}           # bent: the hit, and drawing back
 
 
 def arm(pts, aim, pose, to, wide=False):
     """A veiled arm through pts, 1 px of grey sleeve (wide: 2 px, for arms held out toward you, thin again at the wrist), then her hand
-    pointing along aim, its claws curling toward to. Gives the pixels and the three nail tips."""
+    pointing along aim, its claws curling toward to. Gives the pixels and the three nail roots (the claw marks run from there, as before)."""
     px = {}; pts = [tuple(q) for q in pts]
     for a, b in zip(pts, pts[1:]):
         for q in line(a, b): px[q] = 'v'
@@ -216,12 +227,13 @@ def arm(pts, aim, pose, to, wide=False):
     if wide:
         for y0 in range(pts[0][1], y - 2): px[(x + 1, y0)] = 'G'
     at = lambda q: (x + ax * q[0] + tx * q[1], y + ay * q[0] + ty * q[1]); skin, gap, nails = HAND[pose]
-    for q in skin: px[at(q)] = 'V'
+    for q in skin: px[at(q)] = 'v'
     edge = [(a + i, b + j) for a, b in px for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))]          # the outline goes round sleeve and skin only
     for q in gap: px[at(q)] = 'G'
-    for q in nails: px[at(q)] = 'f'
+    for n in nails:
+        for q in n: px[at(q)] = 'e'
     for q in edge: px.setdefault(q, 'k')
-    return px, [at(q) for q in nails]
+    return px, [at(n[0]) for n in nails]
 
 
 def rake(cx, cy, tips, a0, a1):
@@ -262,10 +274,10 @@ def attack(v):
         # her right hand is on the viewer's left
         c = canvas(r); paint(c, arm([(6, 9), (3, 5), (2, 0)], UP, 'spread', RIGHT)[0], True); f['wind'] = paint(c, arm([(17, 9), (20, 6), (20, 3)], UP, 'spread', RIGHT)[0], True)
         # coming at you the sleeves are closer, so 2 px wide, and they hang over the gown either side of the roses with the claws below
-        A, tips = arm([(5, 11), (4, 18)], DOWN, 'slant', RIGHT, True)
-        c = canvas(dip(r)); paint(c, arm([(17, 11), (17, 14)], DOWN, 'slant', LEFT, True)[0]); f['smear'] = paint(paint(c, A), rake(14, 10, tips, 165, 300), True)
-        c = canvas(dip(r)); paint(c, arm([(16, 11), (16, 16)], DOWN, 'hook', LEFT, True)[0]); f['hit'] = paint(c, arm([(8, 11), (8, 20)], DOWN, 'hook', RIGHT, True)[0])
-        c = canvas(r); paint(c, arm([(16, 11), (16, 14)], DOWN, 'hook', LEFT, True)[0]); f['rec'] = paint(c, arm([(5, 11), (5, 15)], DOWN, 'hook', RIGHT, True)[0])
+        A, tips = arm([(5, 11), (4, 18)], DOWN, 'spread', RIGHT, True)[0], [(4, 20), (6, 20), (6, 18)]        # the arcs run where they did
+        c = canvas(dip(r)); paint(c, arm([(17, 11), (17, 14)], DOWN, 'spread', LEFT, True)[0]); f['smear'] = paint(paint(c, A), rake(14, 10, tips, 165, 300), True)
+        c = canvas(dip(r)); paint(c, arm([(16, 11), (16, 16)], DOWN, 'spread', LEFT, True)[0]); f['hit'] = paint(c, arm([(8, 11), (8, 20)], DOWN, 'spread', RIGHT, True)[0])
+        c = canvas(r); paint(c, arm([(16, 11), (16, 14)], DOWN, 'spread', LEFT, True)[0]); f['rec'] = paint(c, arm([(5, 11), (5, 15)], DOWN, 'spread', RIGHT, True)[0])
     else:
         # away: both arms go up past her veil on either side, her right hand on the viewer's right; the rake crosses above her head
         up = lambda c, right, left, pose, aim=UP: (paint(c, arm(right, aim, pose, LEFT if aim == UP else UP)[0], True), paint(c, arm(left, aim, pose, RIGHT if aim == UP else UP)[0], True))[0]
@@ -277,7 +289,9 @@ def attack(v):
     return f
 
 
-VIEWS = {v: {'stand': canvas(BODY[v]), 'walk': [canvas(q) for q in glide(v)], 'idle': [canvas(q) for q in idle(v)]} for v in BODY}
+
+VIEWS = {v: {'stand': canvas(BODY[v]), 'walk': [canvas(q) for q in glide(v)],
+             'idle': [canvas(q) for q in idle(v)]} for v in BODY}
 BITES = {v: attack(v) for v in 'ewsn'}
 
 

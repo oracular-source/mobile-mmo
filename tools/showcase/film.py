@@ -279,6 +279,16 @@ SETUP['skel8']=("G.mobs.forEach(o=>o.dead=true);let best=[0,0,0];const Z=curArea
     "while(r<96&&[0,1,2,3,4,5,6,7].every(i=>!blocked(x+Math.cos(i*0.785)*(r+8),y+Math.sin(i*0.785)*(r+8))))r+=8;if(r>best[0])best=[r,x,y]}"
     "const ax=best[1],ay=best[2];W.room=best;const m=arenaMob('cskel',5,ax,ay),F=[m];"+_d8+"W.focus={get x(){return (m.x+P.x)/2},get y(){return (m.y+P.y)/2-8}};W.crop=[150,130];")
 AREA['skel8']='crypt'
+# M8 (Dec 15): the zombie and the Skeleton King (head on, then headless) the same way. The King's Bone Throw is held back, and for the
+# headless one the head-rip has already happened (its bats are left out).
+SETUP['dead8']=SETUP['skel8'].replace("'cskel',5","'dead',5")
+SETUP['king8']=SETUP['skel8'].replace("arenaMob('cskel',5,ax,ay)","arenaMob('boss1',7,ax,ay)").replace("W.crop=[150,130]","m.added=true;m.bolt=999;W.crop=[170,150]")
+SETUP['king8h']=SETUP['king8'].replace("m.added=true;","m.added=true;m.kh={e:9,n:0,want:0,out:true,bats:[]};")
+# His Bone Throw from three sides (he turns to you), then a stroll with the head pop.
+SETUP['kingbone']=SETUP['king8'].replace("m.bolt=999","m.bolt=0.2")+("const N=()=>{m.bolt=0.01;m.atk=2};W.acts=[[0,()=>{P.x=m.x+70;P.y=m.y+40;P.tx=null}],[84,()=>{P.x=m.x-70;P.y=m.y-6;N()}],[170,()=>{P.x=m.x+4;P.y=m.y+70;N()}],[256,()=>{P.x=m.x;P.y=m.y-60;N()}]];"
+  "for(let i=0;i<344;i+=1)W.acts.push([i,()=>{if(!m.casting)m.root=99;else m.root=99}]);W.crop=[200,190];W.n=340;")
+SETUP['kingstroll']=SETUP['king8']+"P.x=m.x+30;P.y=m.y+80;m.state='idle';m.threat={p:0,pet:0};m.aloof=true;m.lv=1;const path=[[40,0],[40,40],[0,60],[-40,40],[-40,0],[0,-20]];W.focus=m;W.acts=[];const x0=m.x,y0=m.y;for(let i=0;i<360;i++)W.acts.push([i,()=>{const q=path[Math.floor(i/60)],dx=x0+q[0]-m.x,dy=y0+q[1]-m.y,d=Math.hypot(dx,dy);m.state='idle';if(d>1){m.x+=dx/d*0.6;m.y+=dy/d*0.6;m.walk+=1/30*1.1;m.dir=dx<0?-1:1}}]);W.crop=[110,100];W.n=360;"
+for _k in ('dead8','king8','king8h','kingbone','kingstroll'): AREA[_k]='crypt'
 # CR1 (Art 2, Dec 15): the graveyard tower's bell swings as it tolls; you walk behind the tower as it dies down. The audio
 # clock follows the film's, and the toll's wait is cut short. With its sound: film_sound.py belltoll.
 SETUP['belltoll']=("G.mobs.forEach(o=>o.dead=true);const o=curArea().objs.find(o=>o.kind==='bell_tower');P.x=(o.x+1)*16+2;P.y=(o.y+4)*16+2;P.dir=1;P.tx=null;W.god=1;"

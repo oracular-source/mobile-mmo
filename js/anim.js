@@ -32,6 +32,7 @@ function petOff(e){if(!(e.swT>0))return{dx:0,dy:0};const p=1-e.swT/(e.swDur||SWI
 // (D.fade), and facing left it lines up with the standing picture (iw) instead of jumping a pixel.
 function deathLife(D){return D.t.reduce((a,b)=>a+b,0)+(D.hold||0)+(D.fade||0)}
 function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
+  if(m.type==='boss1'&&DIR_IMG.boss1)m.dir=-1; // the King falls facing you, sword in his right hand (M8)
   if(m.kh){kingEndStart(m);return} // the headless Skeleton King: bats home, sword raised, then he crumbles into his cape (sword and crown left in front) (js/kinghead.js)
   if(m.def.death==='puff'){fxBits(m.x,m.y-KH_LIFT-3,['#9a6aff','#4a3660','#2a2034','#d8b8ff'],9,22,4,0.7);return} // a bone bat bursts into violet dust
   if(m.def.death==='bones'){if(m.type==='boss1')sfxMove('king_crumble',m);boneCollapse(m,img);return}
@@ -175,7 +176,7 @@ function castFrame(m){const C=MOB_CAST_IMG[m.def.img];if(!C)return null;
 // length, mobHurtWait). ?eatkt=0 shows the old timing.
 const EATKT=!/[?&]eatkt=0\b/.test(location.search);
 const EATK_T={boss1:[0.81,0.05,0.08,0.16],malrec:[0.63,0.12,0.09,0.14],prior:[0.66,0.05,0.08,0.16],bellringer:[0.73,0.05,0.08,0.15],
-  gnaw:[0.54,0.05,0.08,0.12],greyfang:[0.62,0.06,0.16,0.16],oldscar:[0.33,0.05,0.08,0.11],skel:[0.48,0.05,0.08,0.11],boar:[0.37,0.05,0.08,0.12],ironshell:[0.58,0.05,0.08,0.14],bride:[0.54,0.05,0.08,0.12], // heavy
+  gnaw:[0.54,0.05,0.08,0.12],greyfang:[0.62,0.06,0.16,0.16],oldscar:[0.33,0.05,0.08,0.11],skel:[0.48,0.05,0.08,0.11],boar:[0.37,0.05,0.08,0.12],ironshell:[0.58,0.05,0.08,0.14],bride:[0.54,0.05,0.08,0.12],dead:[0.54,0.05,0.08,0.14], // heavy
   wolf:[0.31,0.05,0.07,0.11],zealot:[0.39,0.05,0.07,0.13],ashcaller:[0.33,0.05,0.07,0.12],chanter:[0.39,0.05,0.07,0.13],deacon:[0.39,0.05,0.07,0.13],mender:[0.35,0.05,0.07,0.12],
   summoner:[0.33,0.05,0.07,0.12],acolyte:[0.39,0.05,0.07,0.13],brat:[0.51,0.05,0.07,0.12],palerat:[0.51,0.05,0.07,0.12], // mid
   rat:[0.24,0.05,0.06,0.1],crat:[0.24,0.05,0.06,0.1],trat:[0.24,0.05,0.06,0.1],beetle:[0.27,0.05,0.06,0.11],wisp:[0.27,0.05,0.06,0.11],gwisp:[0.29,0.05,0.06,0.12]}; // small
@@ -209,7 +210,7 @@ function mobAnim(m){let dx=0,dy=0;if(MOB_POSES[m.def.img])return{dx:0,dy:0}; // 
 function boneLaunch(m){m.casting.thrown=1;if(logMute)return;sfxMove('bone_fly',m);const img=IMG[m.def.img],h=(img&&img.h)||30;
   const P=m.casting.foe||player,slow=m.aslow>0&&m.slowCast?(m.aslowX||1.6):1,far=dist(m,P)>BOLT.range; // foe: thrown at another player (multiplayer)
   let tx=P.x,ty=P.y-8;if(far){const d=dist(m,P)||1;tx=m.x+(P.x-m.x)/d*BOLT.range;ty=m.y+(P.y-m.y)/d*BOLT.range} // out of range: it drops short
-  fxo.push({k:'bone',m:m,x0:m.x+m.dir*4,y0:m.y-h-4,tx:tx,ty:ty,home:!far,t:0,life:BONE_FLIGHT*slow,spin:m.dir,out:null})}
+  fxo.push({k:'bone',m:m,x0:m.x+mobFaceX(m)*4,y0:m.y-h-4,tx:tx,ty:ty,home:!far,t:0,life:BONE_FLIGHT*slow,spin:m.dir,out:null})}
 // The hit lands (world.js tells us how it went): 'hit', 'dodge' or 'miss'.
 function boneLand(m,out){const b=fxo.find(f=>f.k==='bone'&&f.m===m&&!f.out);if(b)b.out=out}
 // Draw a bone at any angle, chunky enough to read on a phone: a dark outline, a 2-pixel cream shaft, and two knobs at
@@ -320,7 +321,7 @@ function fxDrawLit(){
   // gathering into it.
   for(let i=0;i<mobs.length;i++){const m=mobs[i];if(m.dead||!m.casting||!m.casting.bone||m.casting.thrown)continue;
     const img=IMG[m.def.img],h=(img&&img.h)||30,p=Math.min(1,m.casting.t/m.casting.dur),sh=p>0.7?Math.round(fr(-1,1)*(p-0.7)*4):0;
-    const bx=Math.round(m.x+m.dir*(4+p*3))+sh,by=Math.round(m.y-h-2-p*6);
+    const bx=Math.round(m.x+mobFaceX(m)*(4+p*3))+sh,by=Math.round(m.y-h-2-p*6);
     boneGlow(bx,by,5+p*5,0.12+p*0.18);
     if(Math.random()<(0.3+p*0.5)*fk){const a=fr(0,6.3),r=fr(8,14);parts.push({x:bx+Math.cos(a)*r,y:by+Math.sin(a)*r,vx:-Math.cos(a)*r*2.5,vy:-Math.sin(a)*r*2.5,t:0,life:0.35,col:'#b48cff'})}
     drawBone(bx,by,(-0.6-p*0.7)*m.dir,12)}

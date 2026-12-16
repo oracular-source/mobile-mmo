@@ -102,6 +102,7 @@ body:not(.mouse) #menuUI .hk{display:none} /* keys only with a mouse */
 @media(min-height:600px){body.land :is(#orbUI,#stableUI) .card{max-height:calc(44vh / var(--uiz,1))}}
 :is(#orbUI,#stableUI) .card.hurt{border-color:#e24b4a;box-shadow:0 0 0 2px #e24b4a}
 :is(#orbUI,#stableUI) .mhead{flex:none;gap:8px;min-height:46px;margin:0 8px 4px 0;padding-bottom:4px;border-bottom:1px solid var(--iron2)}
+#orbUI .mhead .stone{margin:0 -2px 0 -4px}
 :is(#orbUI,#stableUI) h1{flex:1;padding:0;margin:0;font-size:17px;font-weight:400;letter-spacing:0;color:var(--ink);text-shadow:none}
 :is(#orbUI,#stableUI) h2{font-size:13px;font-weight:400;letter-spacing:0;color:var(--dim);text-shadow:none;margin:12px 0 4px}
 #orbbox,#stablebox{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:8px;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#45454c transparent}

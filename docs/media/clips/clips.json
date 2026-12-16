@@ -1,5 +1,74 @@
 [
  {
+  "version": "v0.620",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.620-bride-attack.gif",
+  "title": "ROUND 3: the Weeping Bride's claws",
+  "note": "Draft, not in the game. Same thin hands, but the nails are three pixels long now (they were one) and spread out. They only come out when she attacks; the rest of the time her hands stay under the veil. Her movement and timing haven't changed.",
+  "ask": [
+   "Are these the middle ground you wanted? I'd ship them as they are. Answer \"ship\", \"longer\" or \"shorter\"."
+  ]
+ },
+ {
+  "version": "v0.620",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.620-king-headless-ingame.mp4",
+  "title": "LIVE: the Skeleton King, headless",
+  "note": "In the game. The head looks where he walks, and at you when he attacks."
+ },
+ {
+  "version": "v0.620",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.620-king-ingame.mp4",
+  "title": "LIVE: the Skeleton King, head on",
+  "note": "In the game. He turns to you from every side, for his Bone Throw too."
+ },
+ {
+  "version": "v0.620",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.620-king-stroll.mp4",
+  "title": "LIVE: the King strolling, head pop and all",
+  "note": "In the game. Out of a fight he keeps popping his head off as he walks, now in every direction."
+ },
+ {
+  "version": "v0.620",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.620-corpse-ingame.mp4",
+  "title": "LIVE: the shambling corpse",
+  "note": "In the game. The two-armed grab, the shamble and his sag, in every direction."
+ },
+ {
+  "version": "v0.620",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "The Seeing Stone",
+  "file": "v0.620-orb-looks.gif",
+  "title": "LIVE: the wizard's orb looks around",
+  "note": "In the game, beside his tower. This clip is timed to show one look. In the game it glances every 5 to 14 seconds, never on a steady beat.",
+  "ask": [
+   "Is that often enough to notice, or should it look around more? I'd leave it."
+  ]
+ },
+ {
+  "version": "v0.620",
+  "date": "2026-12-15",
+  "lane": "art2",
+  "tag": "The Seeing Stone",
+  "file": "v0.620-orb-live.gif",
+  "title": "LIVE: the eye in the stone, your pick",
+  "note": "In the game. It's also in the wizard's window and on the banner when he gives it to you."
+ },
+ {
   "version": "v0.615",
   "date": "2026-12-15",
   "tag": "Character: 8 directions, skills",
@@ -15517,7 +15586,8 @@
    "Which take: A, B, C, or a mix? (My lean: C. A bank that looks important and a tower with grandeur need room the ring doesn't have; the extra 4 s of walking is small for a town you pass through.)",
    "In any take, move Marrow's wagon beside the bank so the tour is a clean loop (west: gems, smith; east: bank, Marrow; south: tower, stable) instead of crossing the square twice?",
    "Want more houses or yards (washing line, chickens, a garden plot) so it feels like people live here, or keep it to the shops?"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.468-p8r3-warrior-turntable.gif",
@@ -15612,7 +15682,8 @@
   "note": "The lamppost now stands right beside the gem stall (its moths buzz there, so you hear him before you see him) and the stall moved in toward the square. Marrow's wagon has its own spot in the corner between the tower and the gems. The smith works on a packed-dirt yard. The herb garden moved down beside the well as its own nook. The bank side is clear. Buildings still today's art stretched to the new sizes.",
   "ask": [
    "Anything else to move before I start redrawing the buildings for this layout?"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.473",
