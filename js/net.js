@@ -265,7 +265,7 @@ function netSendState(){const p=player,moving=p.tx!==null||joy.active||(settings
     gr:grounds.map(g=>[Math.round(g.x),Math.round(g.y),Math.round(g.r),g.col,g.totem?1:0,Math.round(g.t*10)/10]), // your ground circles and totem (owner, Dec 10: teammates couldn't see them)
     tr:traps.map(q=>[Math.round(q.x),Math.round(q.y)]),dc:decoy?[Math.round(decoy.x),Math.round(decoy.y),decoy.dir<0?-1:1]:0, // your Spike Traps and Phantasm copy, looks only
     bu:buffMask()||undefined,so:p.songs&&p.songs.length?p.songs:undefined,dt:dotsOut(), // shields that show, songs playing, your poisons (MP1)
-    c:p.cast&&!p.cast.a.melee?{n:p.cast.a.name,col:p.cast.a.col,p:Math.min(1,p.cast.time/p.cast.a.cast),e:Math.round(p.cast.time*100)/100,ai:castAimed(p.cast.a)?1:0,su:castSu(p.cast.a),L:p.cast.a.cast,tx:p.cast.a.tgt&&p.cast.t&&p.cast.t!==p?Math.round(p.cast.t.x):undefined,ty:p.cast.a.tgt&&p.cast.t&&p.cast.t!==p?Math.round(p.cast.t.y):undefined}:0})} // tx, ty: where their target is, so an 8-direction cast aims at it on your screen too; e, ai, su, L: seconds in, aimed (offensive) or not, su 1 summon wave, 2 buff hold (older versions ignore it), and the whole cast time, for the cast hold others see
+    c:p.cast&&!p.cast.a.melee?{n:p.cast.a.name,id:p.cast.a.id,col:p.cast.a.col,p:Math.min(1,p.cast.time/p.cast.a.cast),e:Math.round(p.cast.time*100)/100,ai:castAimed(p.cast.a)?1:0,su:castSu(p.cast.a),L:p.cast.a.cast,tx:p.cast.a.tgt&&p.cast.t&&p.cast.t!==p?Math.round(p.cast.t.x):undefined,ty:p.cast.a.tgt&&p.cast.t&&p.cast.t!==p?Math.round(p.cast.t.y):undefined}:0})} // tx, ty: where their target is, so an 8-direction cast aims at it on your screen too; e, ai, su, L: seconds in, aimed (offensive) or not, su 1 summon wave, 2 buff hold (older versions ignore it), and the whole cast time, for the cast hold others see
 function netMsg(d){
   if(d.t==='hi'){const first=!peers.get(d.f),p=peerUpsert(d);if(!p)return;
     if(first){log('Group: '+p.name+' ('+(CLASSES[d.cls]?CLASSES[d.cls].name:d.cls)+') joined. Say hi from Menu → Group.','#9fd8ff');banner('Playing together',p.name+' is here');if(soul.list.length)netSoul(d.f)} // a newcomer sees your souls too
@@ -309,8 +309,8 @@ function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys)p.fightT=time; // a
     if(phys)k=punchPose(p,k,main,p.cls,p.oh,P,!!d.sh); // bare hands: the same punch cycle and uppercut as yours (js/anim.js), counted per player
     if(d.mm&&P[d.mm]){k=d.mm;if(k==='fd')p.fdRise=!!d.fr}} // a Monk's own move (js/anim.js monkMove)
   const own=!phys&&d.ins&&spellMove(p.cls,d.mv||d.id);
-  if(own)p.pose={k:'skill',t0:time,T:own,ab:d.mv||d.id,rel:own[0]}; // a spell with its own drawn move
-  else if(k==='cast'&&(P.cx||p8Casts(p.cls)))p.pose=castHoldPose(null,!!d.ins,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0); // their cast hold (js/anim.js)
+  if(own){p.pose={k:'skill',t0:time,T:own,ab:d.mv||d.id,rel:own[0]};spellLight(p,castHoldPose(null,true,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0).cd)} // a spell with its own drawn move
+  else if(k==='cast'&&(P.cx||p8Casts(p.cls)))p.pose=castHoldPose(null,!!d.ins,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0),p.pose.cd.id=d.id; // their cast hold (js/anim.js)
   else if(k)p.pose={k:k,t0:time,ab:phys&&(d.mv||d.id)||''}; // ab: their skill's own 8-direction move
   const tx=+d.tx,ty=+d.ty,hasT=isFinite(tx)&&isFinite(ty)&&d.tx!=null;
   if(hasT&&(k!=='cast'||Math.abs(tx-p.x)>CAST_SLACK)){p.dir=tx<p.x?-1:1;if(p.pose)p.pose.at=[tx,ty]} // face what they hit (at: the 8-direction swing turns toward it, js/render.js p8Pose)

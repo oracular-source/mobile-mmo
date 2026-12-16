@@ -390,6 +390,8 @@ function skillMove(a){if(a.id==='cleave'&&a.threatX||a.id==='dstrike'&&a.radius>
 // An instant spell with its own drawn move (Lay on Hands, Harm Touch, the Paladin's Taunt) plays that instead of the shared cast
 // hold. Returns its timing or null. p8Casts: the class has casts drawn in 8 directions (the knights have no older cast pose).
 function spellMove(cls,id){return p8Own(cls,id)?PLAYER_DIRS[cls].arm.sk[id].T:null}
+// A spell's own move lights the weapon's tip through its wind-up like any cast, when its drawing asks for it (sk[id].glow).
+function spellLight(o,cd){const p=o.pose;if(PLAYER_DIRS[o.cls||CLS].arm.sk[p.ab].glow){cd.r=p.rel;p.cd=cd}}
 function p8Casts(cls){const D=P8_ON&&typeof PLAYER_DIRS!=='undefined'&&PLAYER_DIRS[cls];return !!(D&&D.arm.cx)}
 // Throw Stone: seconds from the button to the stone leaving his hand (his wind-up), and in the air (owner, Dec 15: a real stone, not a line).
 const STONE_WAIT=0.28,STONE_FLY=0.18;
@@ -404,7 +406,7 @@ function animPlayer(a,t){if(logMute||!a)return;
   if(phys)k=!main&&P.skill?'skill':P.main?'main':null;
   else if(P.cast||p8Casts(CLS))k='cast';
   const own=!phys&&!(a.cast>0)&&spellMove(CLS,skillMove(a));
-  if(own){player.pose={k:'skill',t0:time,T:own,ab:skillMove(a),rel:own[0],face:0};player.flash=null;if(a.tgt&&t&&t!==player)player.pose.at=[t.x,t.y];return}
+  if(own){player.pose={k:'skill',t0:time,T:own,ab:skillMove(a),rel:own[0],face:0};spellLight(player,castHoldPose(a,true,castAimed(a),glowLv(a)).cd);player.flash=null;if(a.tgt&&t&&t!==player)player.pose.at=[t.x,t.y];return}
   if(phys&&a.id==='stab'&&P.dbl)k='dbl'; // the Rogue's Stab: the far hand stabs forward with the main dagger, then the near hand stabs diagonally down with the off-hand item (owner, Nov 29)
   if(phys)k=punchPose(player,k,main,CLS,inv.equip.offhand,P,!!a.shot); // bare hands: the shared punch cycle and the Rogue's uppercut
   const mm=monkMove(a,P);if(mm)k=mm; // the Monk's own move for each ability (above)
@@ -501,7 +503,7 @@ function castHoldFrame(e,L,aimed,su){if(e<CASTD.raise)return su===1?CX_HOLD.sumR
 function castPulse(e){const t=Math.max(0,e-CASTD.raise),D=CASTD.def;return 0.65+0.35*(0.5-0.5*Math.cos(Math.PI*(t-D/2)/D))}
 // The pose when a spell goes off (yours, or another player's from what they sent: js/net.js). A cast-time spell has held
 // through its bar, so it goes straight to the release.
-function castHoldPose(a,inst,aimed,tier,col,bolt,sum){bolt=bolt!=null?!!bolt:isSpellBolt(a);sum=sum!=null?+sum||0:castSu(a);const rf=aimed?(inst?3:5):sum===1?CX_HOLD.sumUp:2,h=tierAt(CASTD.hold,tier),cd={a:a,col:col||a&&a.col,tier:tier||0,bolt:bolt,aimed:aimed,su:sum,r:0};
+function castHoldPose(a,inst,aimed,tier,col,bolt,sum){bolt=bolt!=null?!!bolt:isSpellBolt(a);sum=sum!=null?+sum||0:castSu(a);const rf=aimed?(inst?3:5):sum===1?CX_HOLD.sumUp:2,h=tierAt(CASTD.hold,tier),cd={a:a,id:a?a.id:'',col:col||a&&a.col,tier:tier||0,bolt:bolt,aimed:aimed,su:sum,r:0};
   const r0=sum===1?CX_HOLD.sumRaise:0; // a summon raises and lowers with its own upright frames (the Magician's scepter)
   if(!inst)return{k:'cx',t0:time,T:[CASTD.rel,CASTD.follow],fi:[rf,r0],rel:0,cd:cd};
   cd.r=CASTD.raise+h;return{k:'cx',t0:time,T:[CASTD.raise,h,CASTD.rel,CASTD.follow],fi:[r0,-1,rf,r0],rel:CASTD.raise+h,cd:cd}}
@@ -514,7 +516,7 @@ function cxIdx(o){const p=o.pose,T=p.T;let e=time-p.t0,i=0;if(e<0)return -1;
   if(i>=T.length)return -1;const f=p.fi[i],am=p.cd&&p.cd.aimed;return f<0?(am?CX_HOLD.aim[0]:castHoldFrame(CASTD.raise+e,0,false,p.cd&&p.cd.su)):f} // an instant offensive spell's hold: the quick tip, no shake
 // The staff-tip glow during the pose: builds through the raise and hold, holds at full on the release (a bolt takes it
 // with it after a moment; a heal's flare stays through the release) and fades on the way down. null = no glow.
-function castHoldGlow(o){const p=(o||player).pose;if(!p||p.k!=="cx"||!p.cd)return null;const r=p.cd.r;let e=time-p.t0;
+function castHoldGlow(o){const p=(o||player).pose;if(!p||!p.cd)return null;const r=p.cd.r;let e=time-p.t0;
   if(e<r)return 0.3+0.7*e/r;e-=r;if(p.cd.bolt)return e<0.05?1:null;
   if(e<CASTD.rel)return 1;e-=CASTD.rel;return e<CASTD.follow?1-e/CASTD.follow:null}
 // Channel glow (character lane, owner Nov 27): while a spell with a cast time charges, light gathers at the staff tip in the

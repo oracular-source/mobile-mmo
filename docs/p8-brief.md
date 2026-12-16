@@ -34,3 +34,20 @@ Read `tools/player_dirs_wizard.py` first and import its helpers (`casts`, `bare_
 - Anything bent or lopsided on the head stays on the same side of the BODY as he turns. The off-hand item shows at least a pixel from behind.
 - Robe hem, legs and belt rows are shared with the Wizard (`W_HEM`, `EHEM`, `LEGS`, `ELEGS`): same size, same wobble-free turn. Keep your class's own robe marks.
 - Check: `dirs_sheet.py` (it shows the cast beats) with the lowest weapon, a blue one, a pink one, and nothing equipped. Film: `FAR=40 dirs_game.py` armed and bare, `cast_aim.py` for one spell with a cast bar.
+
+## Skills (P8b, the remaining classes; owner, Dec 15: "keep building with our eyes on all of it")
+Every skill of the light fighters, and one signature spell per robe, gets its own drawing in 8 directions. **Worked examples, read first:** `tools/player_dirs_skills.py` (the Warrior) and `tools/player_dirs_skills2.py` (Paladin, Shadow Knight, Cleric; live and loved). The beats' fields are listed in the comment above `p8Swing` in js/render.js.
+**Where a drawing goes (arm.*):**
+- `sk[ability id]` = `{T:[seconds per beat], v:{view:{top, top2, b:[beats]}}}`: any instant skill, weapon move, self move or spell. An upgrade with another move: its own key, chosen in `skillMove` (js/anim.js). `ske[id]` = the version with no weapon in hand, when it must differ. `free:1` = don't turn to the target (self moves). `turn:[...]` = he spins. `glow:1` on a spell = the weapon's tip lights up through the wind-up (spells only; physical moves never glow).
+- `cs[id]` (and `cse[id]`, no weapon) = a spell with a cast bar or the shared hold drawn its own way: the same ten beats as `cx`, aimed or raised.
+- `mv[pose key]` = the Monk's moves, keyed as today (`mend fk tl ck fd ls fl hf wf df ds`), with exactly the seconds of `PLAYER15.monk.t`.
+**The first beat's length is when the hit, bolt or arrow goes.** Keep today's moment (`ATK_T[cls].skill[0]`, `PLAYER15[cls].t`, `RSHOT`), and never change damage, cooldowns, ranges or any `rng()` roll: looks only.
+**The owner's calls for skills:**
+- Every attack feels unique; no two skills of a class with the same body move. Long wind-up, fast strike, short hold. Slanted or sweeping, never a straight up-and-down bonk.
+- Two hits shown = two real hits. A thrown thing is a real thing in the air (see `stoneToss`), not a line.
+- A weapon that isn't used in a move is put away but stays visible on him (`w` on a beat), never gone.
+- Nothing covers the face side-on. No arm longer than about 6 pixels from the shoulder (4 for bare robes south-east and south-west).
+- Robes: casting stays one shared system. Only the signature spell gets its own body move; what makes a spell unique is mostly what happens after the cast, so don't invent new spell effects.
+- Light: a few loose pixels (`x`) in the spell's colour, and for a lit hand the hand pixels themselves. Simple and readable beats fancy.
+**How to work:** your own copy of the repo (worktree) and branch. Put drawings in a new `tools/player_dirs_sk_<name>.py` with `build(D, O)` that adds to the class's entry, and a main writing to the path given; never overwrite js/data/player_dirs.js. If a small change in js/ is really needed (a new `skillMove` key, a thrown knife), make it small, commented and harmless while the drawings aren't in. Don't touch docs, clips.json, index.html or changes.js; don't push or publish.
+**Check:** `dirs_sheet.py` (prints row names; crop rows to look at them) with a blue weapon and off hand, and with nothing equipped. Film with `SPELL=<id> LVL=15 [FAR=40] [SET='{"field":1}'] python3 tools/showcase/dirs_game.py <class> <weapon|-> <offhand|-> <tag> <draft.js>`; the printed beats must run in all 8 directions with no errors. LOOK at frames from the slow clip. Two honest passes, then stop.

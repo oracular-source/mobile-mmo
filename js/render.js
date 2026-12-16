@@ -504,7 +504,8 @@ function p8Aim(o,e,free){const q=o.pose;if(q.v)return;const at=free?null:e?q.at:
 // bolt leaves from there. Heals, buffs and summons keep the way he faces. With no weapon his open hand does the same (arm.cxe). Which
 // frame plays when is js/anim.js (castHoldFrame, cxIdx), the same as every other caster. Looks only.
 const P8_TURN=0.12; // how far past the line between two directions (radians) the enemy goes before he turns, so he never flickers
-function p8Cast(e,moving){const o=e||player,c=o.cast,q=o.pose,G=(c||(q&&q.fi))&&p8Gear(e),W=G&&G.A&&(!G.wid&&G.A.cxe||G.A.cx);if(!W||(G.ol&&!p8Off(G.cls,G.A)))return null;
+function p8Cast(e,moving){const o=e||player,c=o.cast,q=o.pose,G=(c||(q&&q.fi))&&p8Gear(e),id=c?(c.a?c.a.id:c.id):q&&q.cd&&q.cd.id||'',own=G&&G.A&&(!G.wid&&G.A.cse&&G.A.cse[id]||G.A.cs&&G.A.cs[id]),W=own||G&&G.A&&(!G.wid&&G.A.cxe||G.A.cx); // cs / cse: a spell with a cast bar drawn its own way, by ability id (same ten beats)
+  if(!W||(G.ol&&!p8Off(G.cls,G.A)))return null;
   let i,aimed,at=null;
   if(c){const a=c.a;if(!e&&a.melee)return null;aimed=e?!!c.ai:castAimed(a);
     i=e?castHoldFrame(time-(o.castT0==null?time:o.castT0),+c.L||(+c.p>0.05?(+c.e||0)/c.p:2),aimed,+c.su||0):castHoldFrame(c.time,a.cast,aimed,castSu(a));
@@ -515,13 +516,13 @@ function p8Cast(e,moving){const o=e||player,c=o.cast,q=o.pose,G=(c||(q&&q.fi))&&
     if(Math.abs(Math.atan2(Math.sin(d),Math.cos(d)))>Math.PI/8+P8_TURN||o._p8cx!==(c?1:2)&&!(o._p8cx===1&&!c))v=p8Dir(at[0]-o.x,at[1]-o.y)}
   o._p8cx=c?1:2;o.p8v=v;
   const f=Math.floor((o.walk||0)*6)%4,leg=moving?(f===1?1:f===3?2:0):0,lk=G.lk,
-    k='p8c|'+G.cls+'|'+v+i+leg+'|'+lk.chest+lk.head+lk.legs+'|'+G.wid+'|'+G.ol,P=IMG[k]||(IMG[k]=p8Swing(G,W,v,i,leg));
+    k='p8c|'+G.cls+(own?id:'')+'|'+v+i+leg+'|'+lk.chest+lk.head+lk.legs+'|'+G.wid+'|'+G.ol,P=IMG[k]||(IMG[k]=p8Swing(G,W,v,i,leg));
   return{p8:1,im:P.im,ax:P.ax,blade:P.blade,beat:i,tip:o.dir<0?P.headL:P.head,head:o.dir<0?P.headL:P.head}}
 function p8Own(cls,id){const D=P8_ON&&typeof PLAYER_DIRS!=='undefined'&&PLAYER_DIRS[cls];return !!(D&&D.arm.sk&&D.arm.sk[id])}
 function p8Pose(e,moving){const o=e||player,q=o.pose;if(typeof PLAYER_DIRS==='undefined'||!P8_ON||o.sit)return null;
   const cp=p8Cast(e,moving);if(cp)return cp;if(!o.cast)o._p8cx=0;
   const sh=!o.cast&&p8Sheath(o,e,moving);if(sh)return sh;if(!q||o.cast)return null;
-  const G=p8Gear(e),A=G&&G.A,W=A&&(A.sk&&A.sk[q.ab]||(q.k==='main'&&G.wid?A.sw:A.mv&&A.mv[q.k]));if(!W)return null; // sk: a skill's own move, by ability id (tools/player_dirs_skills.py)
+  const G=p8Gear(e),A=G&&G.A,W=A&&(!G.wid&&A.ske&&A.ske[q.ab]||A.sk&&A.sk[q.ab]||(q.k==='main'&&G.wid?A.sw:A.mv&&A.mv[q.k]));if(!W)return null; // sk: a skill's own move, by ability id (tools/player_dirs_skills.py)
  let t=time-q.t0,i=0;if(t<0)return null;
   while(i<W.T.length&&t>=W.T[i])t-=W.T[i++];if(i>=W.T.length)return null;
   p8Aim(o,e,W.free);const v=W.turn?P8_KEYS[(P8_KEYS.indexOf(q.v)+W.turn[i])&7]:q.v; // turn: he spins, so many eighths round on each beat; free: from the way he already faces, not toward the target (Whirlwind)
