@@ -384,7 +384,12 @@ function leapOff(o){const p=o.pose,d=PLAYER15[o.cls||CLS],tr=p&&p.from&&d&&d.tr&
   const f=tr[i]||0;if(!f)return null;return{dx:Math.round((p.from.x-o.x)*f),dy:Math.round((p.from.y-o.y)*f)}}
 const RSHOT=[0.13,0.16]; // a Ranger's bow shot: a longer draw so it can be seen, then the release (looks only; the hit is the same)
 // Which drawing a skill plays in 8 directions: its id, or a level 10+ upgrade's own (Whirlwind spins, plain Cleave doesn't).
-function skillMove(a){return a.id==='cleave'&&a.threatX?'whirl':a.id}
+function skillMove(a){if(a.id==='cleave'&&a.threatX||a.id==='dstrike'&&a.radius>30)return 'whirl'; // Whirlwind, Divine Storm
+  return (a.id==='dstrike'||a.id==='dcleave')&&a.single?'heavy':a.id} // Crusader Strike, Rending Blow: one big hit
+// An instant spell with its own drawn move (Lay on Hands, Harm Touch, the Paladin's Taunt) plays that instead of the shared cast
+// hold. Returns its timing or null. p8Casts: the class has casts drawn in 8 directions (the knights have no older cast pose).
+function spellMove(cls,id){return p8Own(cls,id)?PLAYER_DIRS[cls].arm.sk[id].T:null}
+function p8Casts(cls){const D=P8_ON&&typeof PLAYER_DIRS!=='undefined'&&PLAYER_DIRS[cls];return !!(D&&D.arm.cx)}
 // Throw Stone: seconds from the button to the stone leaving his hand (his wind-up), and in the air (owner, Dec 15: a real stone, not a line).
 const STONE_WAIT=0.28,STONE_FLY=0.18;
 function animPlayer(a,t){if(logMute||!a)return;
@@ -396,7 +401,9 @@ function animPlayer(a,t){if(logMute||!a)return;
   // for any weapon attack.
   let k=null;
   if(phys)k=!main&&P.skill?'skill':P.main?'main':null;
-  else if(P.cast)k='cast';
+  else if(P.cast||p8Casts(CLS))k='cast';
+  const own=!phys&&!(a.cast>0)&&spellMove(CLS,skillMove(a));
+  if(own){player.pose={k:'skill',t0:time,T:own,ab:skillMove(a),rel:own[0],face:0};player.flash=null;if(a.tgt&&t&&t!==player)player.pose.at=[t.x,t.y];return}
   if(phys&&a.id==='stab'&&P.dbl)k='dbl'; // the Rogue's Stab: the far hand stabs forward with the main dagger, then the near hand stabs diagonally down with the off-hand item (owner, Nov 29)
   if(phys)k=punchPose(player,k,main,CLS,inv.equip.offhand,P,!!a.shot); // bare hands: the shared punch cycle and the Rogue's uppercut
   const mm=monkMove(a,P);if(mm)k=mm; // the Monk's own move for each ability (above)
@@ -497,7 +504,7 @@ function castHoldPose(a,inst,aimed,tier,col,bolt,sum){bolt=bolt!=null?!!bolt:isS
   const r0=sum===1?CX_HOLD.sumRaise:0; // a summon raises and lowers with its own upright frames (the Magician's scepter)
   if(!inst)return{k:'cx',t0:time,T:[CASTD.rel,CASTD.follow],fi:[rf,r0],rel:0,cd:cd};
   cd.r=CASTD.raise+h;return{k:'cx',t0:time,T:[CASTD.raise,h,CASTD.rel,CASTD.follow],fi:[r0,-1,rf,r0],rel:CASTD.raise+h,cd:cd}}
-function castPose(a,P){if(!P.cx)return false;player.pose=castHoldPose(a,!(a.cast>0),castAimed(a),glowLv(a));player.flash=null;return true}
+function castPose(a,P){if(!P.cx&&!p8Casts(CLS))return false;player.pose=castHoldPose(a,!(a.cast>0),castAimed(a),glowLv(a));player.flash=null;return true}
 // A pose frame from a frame list (fi, -1 = the living hold) or null when it is over. o: you or another player.
 function cxFrame(o,P){const i=cxIdx(o);return i<0?null:P[o.pose.k][i]}
 // The same as a frame number (CX_HOLD), or -1 when it is over: the 8-direction casts draw it their own way (js/render.js p8Cast).
@@ -753,7 +760,7 @@ let boltNew=null; // the bolt made by the spell going off right now (boltHold ta
 function boltAim(m){if(!m.def)return{x:m.x,y:m.y-6};const img=IMG[m.def.img],h=(img&&img.h)||14;return{x:m.x,y:m.y+1-Math.round(h/2)-(m.def.float?5:0)}}
 function isSpellBolt(a){return !!(a&&a.beam&&!a.melee&&!a.shot&&!a.bow)}
 // src: who casts (you, or another player's figure), m: the target (a mob, or a fixed {x,y}). Returns the bolt or null.
-function spellBolt(src,m,col,tier){if(logMute||!m)return null;const P=src.pose,del=P&&P.t0===time?(P.k==='cast'?(P.T||PPOSE.cast)[0]:P.k==='cx'?P.rel:0):0; // cx: the cast hold's release
+function spellBolt(src,m,col,tier){if(logMute||!m)return null;const P=src.pose,del=P&&P.t0===time?(P.k==='cast'?(P.T||PPOSE.cast)[0]:P.rel||0):0; // rel: the cast hold's release, or a spell's own move
   const f={k:'sbolt',src:src,m:m,col:col,tier:tier||0,t:-del,life:9,hold:[],holdF:[],mx:m.x,my:m.y,sx:src.x,sy:src.y,k0:parts.length,f0:floats.length,z:zoneId};fxo.push(f);return f}
 // Called right after the spell's own effects: the sparks it just made around the target go into the bolt until it lands.
 function boltHold(){const f=boltNew;boltNew=null;if(!f||f.go)return;const m=f.m,img=m.def&&IMG[m.def.img],h=(img&&img.h)||14;

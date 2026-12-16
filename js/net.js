@@ -305,10 +305,12 @@ function peerShot(p,d,A,tx,ty){const it=p.w&&ITEMS[p.w],bow=!!(it&&it.wt==='bow'
 function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys)p.fightT=time; // a Bard's lute goes on his back while he fights (before his picture is picked)
   if(d.id&&!phys)sfxCastOther(d.id,p.x,p.y); // sound (js/audio.js): their spell's release, faint and muffled
   const im=peerImg(p),P=im&&im.poses;
-  let k=null;if(P){if(phys)k=!main&&P.skill?'skill':P.main?'main':null;else if(P.cast)k='cast';if(phys&&d.ds&&P.dbl)k='dbl';
+  let k=null;if(P){if(phys)k=!main&&P.skill?'skill':P.main?'main':null;else if(P.cast||p8Casts(p.cls))k='cast';if(phys&&d.ds&&P.dbl)k='dbl';
     if(phys)k=punchPose(p,k,main,p.cls,p.oh,P,!!d.sh); // bare hands: the same punch cycle and uppercut as yours (js/anim.js), counted per player
     if(d.mm&&P[d.mm]){k=d.mm;if(k==='fd')p.fdRise=!!d.fr}} // a Monk's own move (js/anim.js monkMove)
-  if(k==='cast'&&P.cx)p.pose=castHoldPose(null,!!d.ins,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0); // their cast hold (js/anim.js)
+  const own=!phys&&d.ins&&spellMove(p.cls,d.mv||d.id);
+  if(own)p.pose={k:'skill',t0:time,T:own,ab:d.mv||d.id,rel:own[0]}; // a spell with its own drawn move
+  else if(k==='cast'&&(P.cx||p8Casts(p.cls)))p.pose=castHoldPose(null,!!d.ins,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0); // their cast hold (js/anim.js)
   else if(k)p.pose={k:k,t0:time,ab:phys&&(d.mv||d.id)||''}; // ab: their skill's own 8-direction move
   const tx=+d.tx,ty=+d.ty,hasT=isFinite(tx)&&isFinite(ty)&&d.tx!=null;
   if(hasT&&(k!=='cast'||Math.abs(tx-p.x)>CAST_SLACK)){p.dir=tx<p.x?-1:1;if(p.pose)p.pose.at=[tx,ty]} // face what they hit (at: the 8-direction swing turns toward it, js/render.js p8Pose)
@@ -321,7 +323,7 @@ function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys)p.fightT=time; // a
   if(phys&&p8Own(p.cls,d.mv||d.id)){} // a skill with its own drawing: no stock arc or thrust
   else if(d.ml&&d.cr){fxo.push({k:'parc',x:p.x,y:p.y-7,dir:p.dir,r:Math.min(13,d.cr*0.6),t:0,life:0.2})}
   else if(d.ml&&hasT&&!shot){const dx=tx-p.x,dy=ty-p.y,q=Math.hypot(dx,dy)||1;fxo.push({k:'pthrust',x:p.x+dx/q*6,y:p.y-8+dy/q*2,ux:dx/q,uy:dy/q,t:0,life:0.16})} // no hit sparks (owner, Nov 28)
-  if(!phys&&k==='cast'&&d.ins&&!P.cx)p.flash={t0:time,col:d.col||'#cfc8b2'}; // robe casters glow through their cast hold instead (render.js)
+  if(!phys&&k==='cast'&&d.ins&&!P.cx&&!p8Casts(p.cls))p.flash={t0:time,col:d.col||'#cfc8b2'}; // robe casters glow through their cast hold instead (render.js)
   // Sparks where you'd see them on the caster's own phone: on the monster for a root, fear, slow or sleep; on the pet for Detonate.
   if(d.px!=null&&isFinite(+d.px)&&isFinite(+d.py))burst(+d.px,+d.py-6,'#ff9a4a',22,true);
   else if(!d.ml&&!d.bm){if(hasT)burst(tx,ty-6,d.col||'#cfc8b2',8,true);else burst(p.x,p.y-10,d.col||'#cfc8b2',6,true)}

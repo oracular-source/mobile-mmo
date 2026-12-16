@@ -15,7 +15,7 @@ FIGHT = """([mob,wid,oh,W,H,N,FAR])=>{const G=__game,P=G.player;simState.busy=tr
  const D={nw:[-1,-1],n:[0,-1],ne:[1,-1],w:[-1,0],e:[1,0],sw:[-1,1],s:[0,1],se:[1,1]};
  inv.equip={};if(wid)inv.equip.weapon=wid;if(oh)inv.equip.offhand=oh;P.fightT=time;const cv=document.getElementById('cv')||document.querySelector('canvas');
  for(const v in D){const[dx,dy]=D[v],n=Math.hypot(dx,dy);mobs.length=0;parts.length=0;floats.length=0;
-  P.x=312;P.y=146;P.tx=null;P.pose=null;P.cds={};P.gcd=0;P.dead=0;P.p8v=v;P._p8x=null;P.target=null;P.mana=999;
+  P.x=312;P.y=146;P.tx=null;P.pose=null;P.cds={};P.gcd=0;P.dead=0;P.p8v=v;P._p8x=null;P.target=null;P.cast=null;P.mp=999;P.dir=dx<0?-1:1;
   const m=G.arenaMob(mob,7,0,0),r=FAR||reachOf(m)-0.5;m.hx=m.x=P.x+dx/n*r;m.hy=m.y=P.y+dy/n*r;m.maxhp=m.hp=9999;m.state='chase';m.dir=dx>0?-1:1;m.threat={p:999,pet:0};P.target=m;
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;out[v]=[];const seen=[];
   const tick=()=>{m.atk=99;P.hp=maxHP(P.lvl);time+=1/30;update(1/30);m.x=P.x+dx/n*r;m.y=P.y+dy/n*r;render()};

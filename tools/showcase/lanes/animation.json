@@ -3,495 +3,253 @@
  "title": "Animation lane",
  "clips": [
   {
-   "version": "v0.610",
+   "version": "v0.615",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.610-taunt-warrior-attack-slow.gif",
-   "title": "LIVE: Warrior, Taunt, slowed",
-   "note": "Top row: the blade now swings in behind the raised shield, so it hits the front of it, and the shield jolts back."
+   "file": "v0.615-bash-paladin-attack-slow.gif",
+   "title": "DRAFT: Paladin, Holy Bash, slowed",
+   "note": "The Warrior's shield bash with the Paladin's own shield and mace."
   },
   {
-   "version": "v0.610",
+   "version": "v0.615",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.610-taunt-warrior-attack.gif",
-   "title": "LIVE: Warrior, Taunt, true speed",
+   "file": "v0.615-bash-paladin-attack.gif",
+   "title": "DRAFT: Paladin, Holy Bash, true speed",
    "note": "Same clip at game speed."
   },
   {
-   "version": "v0.604",
+   "version": "v0.615",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.604-cleave-warrior-attack-slow.gif",
-   "title": "LIVE: Warrior, Cleave, slowed",
-   "note": "Same big swing; the orange sparks that flew out of his body are gone."
+   "file": "v0.615-taunt-paladin-attack-slow.gif",
+   "title": "DRAFT: Paladin, Taunt, slowed",
+   "note": "The Warrior's taunt: shield up, banged twice. Side-on the mace stays below his chin so its big head never hides his face."
   },
   {
-   "version": "v0.604",
+   "version": "v0.615",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.604-cleave-warrior-attack.gif",
-   "title": "LIVE: Warrior, Cleave, true speed",
+   "file": "v0.615-taunt-paladin-attack.gif",
+   "title": "DRAFT: Paladin, Taunt, true speed",
    "note": "Same clip at game speed."
   },
   {
-   "version": "v0.604",
+   "version": "v0.615",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.604-whirl-warrior-attack-slow.gif",
-   "title": "LIVE: Warrior, Whirlwind (the level 12 upgrade), slowed",
-   "note": "Same spin; the orange sparks that flew out of his body are gone."
-  },
-  {
-   "version": "v0.604",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.604-whirl-warrior-attack.gif",
-   "title": "LIVE: Warrior, Whirlwind (the level 12 upgrade), true speed",
-   "note": "Same clip at game speed."
-  },
-  {
-   "version": "v0.602",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.602-throw-warrior-attack-slow.gif",
-   "title": "LIVE: Warrior, Throw Stone, slowed",
-   "note": "A real stone flies now; the long streak is gone. His sword is on his back while he throws, and the damage number waits for the stone to land.",
+   "file": "v0.615-divine-paladin-attack-slow.gif",
+   "title": "DRAFT: Paladin, Divine Strike, slowed",
+   "note": "The big sweeping swing, with the mace. The level 14 upgrade Divine Storm uses the Warrior's full spin.",
    "ask": [
-    "Does the stone read in the air, or should it be bigger?"
-   ],
-   "answered": true
+    "Divine Strike uses the same big sweep as the Warrior's Cleave. Good, or should it look holier (for example the mace slammed into the ground)?"
+   ]
   },
   {
-   "version": "v0.602",
+   "version": "v0.615",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.602-throw-warrior-attack.gif",
-   "title": "LIVE: Warrior, Throw Stone, true speed",
+   "file": "v0.615-divine-paladin-attack.gif",
+   "title": "DRAFT: Paladin, Divine Strike, true speed",
    "note": "Same clip at game speed."
   },
   {
-   "version": "v0.597",
+   "version": "v0.615",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.597-bash-warrior-attack-slow.gif",
-   "title": "LIVE: Warrior, Shield Bash, slowed",
-   "note": "He pulls the shield in, then drives it into the enemy with his weight behind it. The sword stays back, in his right hand."
+   "file": "v0.615-crusader-paladin-attack-slow.gif",
+   "title": "DRAFT: Paladin, Crusader Strike (the level 14 one-big-hit upgrade), slowed",
+   "note": "One heavy slanted smash with a wide trail."
   },
   {
-   "version": "v0.597",
+   "version": "v0.615",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.597-bash-warrior-attack.gif",
-   "title": "LIVE: Warrior, Shield Bash, true speed",
+   "file": "v0.615-crusader-paladin-attack.gif",
+   "title": "DRAFT: Paladin, Crusader Strike (the level 14 one-big-hit upgrade), true speed",
    "note": "Same clip at game speed."
   },
   {
-   "version": "v0.597",
+   "version": "v0.615",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.597-ham-warrior-attack-slow.gif",
-   "title": "LIVE: Warrior, Hamstring, slowed",
-   "note": "He drops low and the blade sweeps flat across the legs."
+   "file": "v0.615-layhands-paladin-attack-slow.gif",
+   "title": "DRAFT: Paladin, Lay on Hands, slowed",
+   "note": "New, his signature: mace on his back, his open hand pressed to his own chest with gold light round it.",
+   "ask": [
+    "Does Lay on Hands read, or should the gold light be bigger?"
+   ]
   },
   {
-   "version": "v0.597",
+   "version": "v0.615",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.597-ham-warrior-attack.gif",
-   "title": "LIVE: Warrior, Hamstring, true speed",
+   "file": "v0.615-layhands-paladin-attack.gif",
+   "title": "DRAFT: Paladin, Lay on Hands, true speed",
    "note": "Same clip at game speed."
   },
   {
-   "version": "v0.597",
+   "version": "v0.615",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.597-fists-warrior-attack-slow.gif",
-   "title": "LIVE: Warrior, bare fists, slowed",
-   "note": "No weapon: straight right, low right, left cross."
+   "file": "v0.615-smite-paladin-attack-slow.gif",
+   "title": "DRAFT: Paladin, Smite Undead (how both knights cast), slowed",
+   "note": "New: the knights had no casting pose at all until now. They use the same shared casting as the robes: weapon pointed at the enemy for attack spells, held high for heals and the Shadow Knight's skeleton.",
+   "ask": [
+    "The knights' weapon lights up while they cast, like a staff. Weapon hits still never glow. Keep the light on the weapon, or none for knights?"
+   ]
   },
   {
-   "version": "v0.597",
+   "version": "v0.615",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.597-fists-warrior-attack.gif",
-   "title": "LIVE: Warrior, bare fists, true speed",
+   "file": "v0.615-smite-paladin-attack.gif",
+   "title": "DRAFT: Paladin, Smite Undead (how both knights cast), true speed",
    "note": "Same clip at game speed."
   },
   {
-   "version": "v0.592",
+   "version": "v0.615",
    "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
+   "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.592-shaman-attack-slow.gif",
-   "title": "LIVE: the Shaman's jab stops inside the enemy, slowed",
-   "note": "Your note: the spear went through the enemy on the bottom row, and the top corners felt off. He now draws the spear back through his hand first and the point ends inside the enemy in every direction.",
+   "file": "v0.615-darkcleave-shadowknight-attack-slow.gif",
+   "title": "DRAFT: Shadow Knight, Dark Cleave, slowed",
+   "note": "The big sweeping swing with his sword."
+  },
+  {
+   "version": "v0.615",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.615-darkcleave-shadowknight-attack.gif",
+   "title": "DRAFT: Shadow Knight, Dark Cleave, true speed",
+   "note": "Same clip at game speed."
+  },
+  {
+   "version": "v0.615",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.615-rending-shadowknight-attack-slow.gif",
+   "title": "DRAFT: Shadow Knight, Rending Blow (the level 10 one-big-hit upgrade), slowed",
+   "note": "His own downward hack, heavier, with a wide trail."
+  },
+  {
+   "version": "v0.615",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.615-rending-shadowknight-attack.gif",
+   "title": "DRAFT: Shadow Knight, Rending Blow (the level 10 one-big-hit upgrade), true speed",
+   "note": "Same clip at game speed."
+  },
+  {
+   "version": "v0.615",
+   "date": "2026-12-15",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.615-harmtouch-shadowknight-attack-slow.gif",
+   "title": "DRAFT: Shadow Knight, Harm Touch, slowed",
+   "note": "New, his signature: sword on his back, his bare hand drawn back, then driven at the enemy, glowing red. The bolt leaves from his hand.",
    "ask": [
-    "Do the two top corners feel right now?"
-   ],
-   "answered": true
+    "Harm Touch: is the bare red hand right for his signature move?"
+   ]
   },
   {
-   "version": "v0.592",
+   "version": "v0.615",
    "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
+   "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.592-shaman-attack.gif",
-   "title": "LIVE: the Shaman's jab, true speed",
+   "file": "v0.615-harmtouch-shadowknight-attack.gif",
+   "title": "DRAFT: Shadow Knight, Harm Touch, true speed",
    "note": "Same clip at game speed."
   },
   {
-   "version": "v0.589",
+   "version": "v0.615",
    "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
+   "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.589-necro-walk.gif",
-   "title": "LIVE: Necromancer walking, with your fix",
-   "note": "The skull's eyes show only when he faces you (bottom row)."
+   "file": "v0.615-siphon-shadowknight-attack-slow.gif",
+   "title": "DRAFT: Shadow Knight, Siphon, slowed",
+   "note": "Same shared casting: the sword points at the enemy in every direction."
   },
   {
-   "version": "v0.589",
+   "version": "v0.615",
    "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
+   "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.589-necro-attack-slow.gif",
-   "title": "LIVE: Necromancer, Lifetap, slowed, with your fix",
-   "note": "The skull's eyes show only when he faces you (bottom row)."
+   "file": "v0.615-siphon-shadowknight-attack.gif",
+   "title": "DRAFT: Shadow Knight, Siphon, true speed",
+   "note": "Same clip at game speed."
   },
   {
-   "version": "v0.589",
+   "version": "v0.615",
    "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
+   "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.589-magician-walk.gif",
-   "title": "LIVE: Magician walking, with your fix",
-   "note": "From behind, the book is tucked upright against his side with his hand under it, not held out like a plate."
-  },
-  {
-   "version": "v0.589",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.589-magician-attack-slow.gif",
-   "title": "LIVE: Magician, Elemental Lash, slowed, with your fix",
-   "note": "From behind, the book is tucked upright against his side with his hand under it, not held out like a plate."
-  },
-  {
-   "version": "v0.589",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.589-shaman-walk.gif",
-   "title": "LIVE: Shaman walking, with your fix",
-   "note": "The totem is a flat board: its carved face shows only when he faces you. From the side it is a plain straight piece of wood, from behind its plain back. Facing east the spear moved out a pixel so the wood shows."
-  },
-  {
-   "version": "v0.589",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.589-shaman-attack-slow.gif",
-   "title": "LIVE: Shaman, Spear Jab, slowed, with your fix",
-   "note": "The totem is a flat board: its carved face shows only when he faces you. From the side it is a plain straight piece of wood, from behind its plain back. Facing east the spear moved out a pixel so the wood shows."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-bare-wizard-attack-slow.gif",
-   "title": "LIVE: the Wizard casting bare-handed, shorter arms, slowed",
-   "note": "Your note: the arm was too long south-east and south-west. It reaches about 2 pixels less now; the other directions are the same.",
+   "file": "v0.615-daze-cleric-attack-slow.gif",
+   "title": "DRAFT: Cleric, Daze, slowed",
+   "note": "New: a rising backhand with the mace, the opposite way to his normal swat, so the stun looks different.",
    "ask": [
-    "Arm length right now?"
-   ],
-   "answered": true
+    "Cleric's Daze: does it read as a different hit from his normal swing?"
+   ]
   },
   {
-   "version": "v0.582",
+   "version": "v0.615",
    "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
+   "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.582-bare-wizard-attack.gif",
-   "title": "LIVE: the Wizard casting bare-handed, true speed",
+   "file": "v0.615-daze-cleric-attack.gif",
+   "title": "DRAFT: Cleric, Daze, true speed",
    "note": "Same clip at game speed."
   },
   {
-   "version": "v0.582",
+   "version": "v0.615",
    "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
+   "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.582-necro-walk.gif",
-   "title": "LIVE: Necromancer walking, 8 directions",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Staff and skull. The hood point stays on the same side of him as he turns; from behind it is a plain hood.",
-   "ask": [
-    "From the back corners you see a dark sliver of the hood opening. Keep it?"
-   ],
-   "answered": true
+   "file": "v0.615-light-cleric-attack-slow.gif",
+   "title": "DRAFT: Cleric, Holy Light, slowed",
+   "note": "He aims his mace at the enemy in all 8 directions now, like the robes."
   },
   {
-   "version": "v0.582",
+   "version": "v0.615",
    "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
+   "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.582-necro-attack-slow.gif",
-   "title": "LIVE: Necromancer, Lifetap, slowed",
-   "note": "Same casting as the Wizard: raise, point at the enemy, and the spell leaves from the tip."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-necro-attack.gif",
-   "title": "LIVE: Necromancer, Lifetap, true speed",
+   "file": "v0.615-light-cleric-attack.gif",
+   "title": "DRAFT: Cleric, Holy Light, true speed",
    "note": "Same clip at game speed."
   },
   {
-   "version": "v0.582",
+   "version": "v0.615",
    "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
+   "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.582-bare-necro-walk.gif",
-   "title": "LIVE: Necromancer with nothing in hand",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you."
+   "file": "v0.615-heal-cleric-attack-slow.gif",
+   "title": "DRAFT: Cleric, Greater Heal, slowed",
+   "note": "Mace held high for heals, whichever way he faces."
   },
   {
-   "version": "v0.582",
+   "version": "v0.615",
    "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
+   "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.582-bare-necro-attack-slow.gif",
-   "title": "LIVE: Necromancer bare-handed, slowed",
-   "note": "Open hand at the enemy, with the shorter arms."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-enchanter-walk.gif",
-   "title": "LIVE: Enchanter walking, 8 directions",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Scepter and pendulum; the pendulum swings as you walk. The white mask shows from the front and side, with a thin edge of it from the back corners.",
-   "ask": [
-    "Is the mask still right when the Enchanter faces you straight on?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-enchanter-attack-slow.gif",
-   "title": "LIVE: Enchanter, Mind Lash, slowed",
-   "note": "Same casting as the Wizard: raise, point at the enemy, and the spell leaves from the tip."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-enchanter-attack.gif",
-   "title": "LIVE: Enchanter, Mind Lash, true speed",
+   "file": "v0.615-heal-cleric-attack.gif",
+   "title": "DRAFT: Cleric, Greater Heal, true speed",
    "note": "Same clip at game speed."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-bare-enchanter-walk.gif",
-   "title": "LIVE: Enchanter with nothing in hand",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-bare-enchanter-attack-slow.gif",
-   "title": "LIVE: Enchanter bare-handed, slowed",
-   "note": "Open hand at the enemy, with the shorter arms."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-magician-walk.gif",
-   "title": "LIVE: Magician walking, 8 directions",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Short scepter and spellbook. The book stays at his side while he casts. From behind you see only the red flame hood.",
-   "ask": [
-    "Is the book a good size from behind, or too much sticking out?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-magician-attack-slow.gif",
-   "title": "LIVE: Magician, Elemental Lash, slowed",
-   "note": "Same casting as the Wizard: raise, point at the enemy, and the spell leaves from the tip."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-magician-attack.gif",
-   "title": "LIVE: Magician, Elemental Lash, true speed",
-   "note": "Same clip at game speed."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-bare-magician-walk.gif",
-   "title": "LIVE: Magician with nothing in hand",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-bare-magician-attack-slow.gif",
-   "title": "LIVE: Magician bare-handed, slowed",
-   "note": "Open hand at the enemy, with the shorter arms."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-druid-walk.gif",
-   "title": "LIVE: Druid walking, 8 directions",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Crook and berry sprig, leaf crown all the way round.",
-   "ask": [
-    "The crook leans outward a little, or its hook hides behind the head. Good?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-druid-attack-slow.gif",
-   "title": "LIVE: Druid, Thornlash, slowed",
-   "note": "Same casting as the Wizard: raise, point at the enemy, and the spell leaves from the tip."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-druid-attack.gif",
-   "title": "LIVE: Druid, Thornlash, true speed",
-   "note": "Same clip at game speed."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-druid-aim.gif",
-   "title": "LIVE: Druid charging Starfire while the enemy circles, true speed",
-   "note": "Keeps turning with it, like the Wizard. The glow sits on the end of the hook."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-bare-druid-walk.gif",
-   "title": "LIVE: Druid with nothing in hand",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-bare-druid-attack-slow.gif",
-   "title": "LIVE: Druid bare-handed, slowed",
-   "note": "Open hand at the enemy, with the shorter arms."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-shaman-walk.gif",
-   "title": "LIVE: Shaman walking, 8 directions",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you. Spear and totem, bone horns. From the side, one horn sweeps back.",
-   "ask": [
-    "From behind, the fur cap reads a bit like long hair. Fine, or make the cap stand out?"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-shaman-attack-slow.gif",
-   "title": "LIVE: Shaman, Spear Jab, slowed",
-   "note": "A straight thrust at the enemy: spear level, then out fast."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-shaman-attack.gif",
-   "title": "LIVE: Shaman, Spear Jab, true speed",
-   "note": "Same clip at game speed."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-cast-shaman-attack-slow.gif",
-   "title": "LIVE: Shaman, Sicken, slowed",
-   "note": "His spells point the spear the way the Wizard points his staff."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-bare-shaman-walk.gif",
-   "title": "LIVE: Shaman with nothing in hand",
-   "note": "Laid out like a compass: top is walking away from you, bottom is toward you."
-  },
-  {
-   "version": "v0.582",
-   "date": "2026-12-15",
-   "tag": "Character: 8 directions, robes",
-   "lane": "animation",
-   "file": "v0.582-bare-shaman-attack-slow.gif",
-   "title": "LIVE: Shaman bare-handed, slowed",
-   "note": "Three punches: straight, low, left cross."
   }
  ]
 }
