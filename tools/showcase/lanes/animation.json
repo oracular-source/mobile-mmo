@@ -3,24 +3,20 @@
  "title": "Animation lane",
  "clips": [
   {
-   "version": "v0.604",
+   "version": "v0.610",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.604-taunt-warrior-attack-slow.gif",
+   "file": "v0.610-taunt-warrior-attack-slow.gif",
    "title": "LIVE: Warrior, Taunt, slowed",
-   "note": "Top row redone: he holds the shield up over his head and bangs the sword on it twice, like every other direction.",
-   "ask": [
-    "Does it read as a taunt on the top row now?"
-   ],
-   "answered": true
+   "note": "Top row: the blade now swings in behind the raised shield, so it hits the front of it, and the shield jolts back."
   },
   {
-   "version": "v0.604",
+   "version": "v0.610",
    "date": "2026-12-15",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.604-taunt-warrior-attack.gif",
+   "file": "v0.610-taunt-warrior-attack.gif",
    "title": "LIVE: Warrior, Taunt, true speed",
    "note": "Same clip at game speed."
   },
@@ -70,7 +66,8 @@
    "note": "A real stone flies now; the long streak is gone. His sword is on his back while he throws, and the damage number waits for the stone to land.",
    "ask": [
     "Does the stone read in the air, or should it be bigger?"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.602",
