@@ -2,6 +2,46 @@
  {
   "version": "v0.642",
   "date": "2026-12-16",
+  "lane": "art2",
+  "tag": "Malrec, new fight",
+  "file": "v0.642-malrec-four-arms.gif",
+  "title": "IDEA: two arms, then four",
+  "note": "Your mix of A and C. He fights with two arms and two fires. At half health a second pair tears out of the robe. That is the hint at the four-armed demon: four arms is what he really is, and you only find out halfway through.",
+  "wide": true,
+  "ask": [
+   "Two arms first and four at half health, or four from the start? I'd go with the reveal: it makes the second half feel like a new fight."
+  ]
+ },
+ {
+  "version": "v0.642",
+  "date": "2026-12-16",
+  "lane": "art2",
+  "tag": "Malrec, new fight",
+  "file": "v0.642-malrec-fight.mp4",
+  "title": "IDEA: the first half, in his real room",
+  "note": "A film, not in the game, at true size and speed. First his new basic attack, twice: a fire stops by his sleeve, snaps out at you and swings back. Then the big move: both fires sweep the whole room and come back. Nobody steers the player here: he walks at your normal speed and gets through on his own. A lap takes 5 seconds, so you have about 2.5 seconds between fires. Stand still and you usually get hit.",
+  "wide": true,
+  "ask": [
+   "Does the fire snapping out work as his basic attack, in place of the staff swing?",
+   "Is the sweep the right speed, or could it be a bit faster?"
+  ]
+ },
+ {
+  "version": "v0.642",
+  "date": "2026-12-16",
+  "lane": "art2",
+  "tag": "Malrec, new fight",
+  "file": "v0.642-malrec-candles.mp4",
+  "title": "IDEA: the second half, the candles",
+  "note": "A film, not in the game. The second pair of arms tears out, the six candles on the floor lift off and fly to him, and the room goes dark around you. Every few seconds one candle burns out and heals him a little.",
+  "wide": true,
+  "ask": [
+   "Each candle is one small heal, six in all, then he is out. They replace both heals he has now. Good, or should players be able to knock candles out? I'd keep it simple and let them burn down."
+  ]
+ },
+ {
+  "version": "v0.642",
+  "date": "2026-12-16",
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.642-knife-rogue-attack.gif",
@@ -28,7 +68,9 @@
   "wide": true,
   "ask": [
    "A, B or C? I'd go A. You can mix too, like A with B's candles coming out at half health."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.637",
@@ -41,7 +83,9 @@
   "wide": true,
   "ask": [
    "Does this feel like his big move? If yes, we work out damage and speed later."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.637",
@@ -55,7 +99,9 @@
   "ask": [
    "D or E? I'd go E: nobody else has that outline.",
    "Can he keep his fire ring if it comes from the ash? He scatters it in a circle and it flares up. Then no fight changes. Giving it to the ashcaller would put a fire ring in every camp, since he is a common monster."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.637",
@@ -63,11 +109,12 @@
   "lane": "art2",
   "tag": "Chapel cult, new looks",
   "file": "v0.637-cult-summoner.gif",
-  "title": "PICK: the summoner without the spinning fire",
-  "note": "Not in the game. That goes to Malrec now. A: sparks gather between his hands and grow into a wisp, which flies off. B: his candle flames hop up as little wisps, one after another.",
+  "title": "PICK: the summoner, maybe as the chapel's boss",
+  "note": "Not in the game. A: sparks gather between his hands and grow into a wisp, which flies off. B: his candle flames hop up as little wisps, one after another. If the Ashen Acolyte goes, the chapel quest needs someone to kill: the Acolyte is its boss today.",
   "wide": true,
   "ask": [
-   "A or B? I'd go A: you see him summoning."
+   "A or B? I'd go A: you see him summoning.",
+   "Cut the Acolyte and make a named summoner the chapel boss instead? I'd do it. He takes over the spot, the quest, the fire ring and the Ember-knot Ring, so nothing else has to change. The two ordinary summoners in the dungeon stay."
   ]
  },
  {

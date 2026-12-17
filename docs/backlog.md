@@ -308,3 +308,5 @@ Value: H/M/L. Effort: S/M/L. Phase: when it fits.
 - **Progression stance (owner to Elijah, Dec 14):** 8 active buttons stay (phone game; more would overwhelm); depth from the level 10+ skill tree (upgrade your skills, choose skill buffs); more skills at higher levels later, and you choose which are active, like EverQuest. Goes with the Progression plan card above.
 - **Gear pace rethink (owner, Dec 14 17:15, thinking out loud; wait on it).** Maybe fewer drops early and more items handed out (chests, quests) so gear feels earned; gear harder to get at the start, then more drops higher up once players are used to burning gear into dust (auto-disenchant). Maybe another gear pass. Not now.
 
+
+- **The demon has four arms (owner, Dec 16).** Whenever the demon behind Malrec shows itself, it has four arms; Malrec growing a second pair of sleeves at half health is the first hint (Art 2, M8 / MALREC2). Goes with the one-eye, then a mouth, dungeon-by-dungeon build-up.
