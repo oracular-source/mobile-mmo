@@ -3,28 +3,30 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.633",
+   "version": "v0.634",
    "date": "2026-12-16",
    "lane": "art2",
    "tag": "Chapel cult, new looks",
-   "file": "v0.633-cult-new.gif",
-   "title": "DRAFT: the whole cult, redesigned",
-   "note": "Not in the game. Everyone now wears Malrec's parts: his black cloak, a coloured robe under it, a lined hood. Each has their own outline and their own small idle: the ember floats, the censer swings, a page turns, the Acolyte burns from the hem up. Gold starts at the deacon, so Malrec still outranks them all.",
+   "file": "v0.634-cult-round2.gif",
+   "title": "DRAFT round 2: the whole cult, your notes in",
+   "note": "Not in the game. Ashcaller: ash and embers whirl up out of his palm, no torch. Chanter: a bigger smoking incense burner, held clear of him. Mender: a flask of green healing light in place of the book. Summoner: both arms up with two wisps circling his crown. Deacon: keeps the hat, but a plain dark robe, a cream stole and a short scepter. Ashen Acolyte: redrawn, cracked open and burning from the hem up.",
+   "wide": true,
    "ask": [
-    "Which ones are a yes, and which need changing? You can answer by the number over their heads.",
-    "The deacon wears the most gold after Malrec, since he is Malrec's right hand. Keep it, or tone him down so Malrec stands out more? I'd keep it."
-   ],
-   "wide": true
+    "Anyone still not right? Say the number. Everyone else I'll call passed."
+   ]
   },
   {
-   "version": "v0.633",
+   "version": "v0.634",
    "date": "2026-12-16",
    "lane": "art2",
    "tag": "Chapel cult, new looks",
-   "file": "v0.633-cult-today.png",
-   "title": "For comparison: the cult in the game today",
-   "note": "One robe in seven colours, beside Malrec.",
-   "wide": true
+   "file": "v0.634-cult-chanter-ab.gif",
+   "title": "PICK: what the chanter holds",
+   "note": "A is an incense burner on chains, the thing you couldn't make out, drawn bigger. B is a handbell he rings as he chants.",
+   "wide": true,
+   "ask": [
+    "A or B? I'd go A: the Bellringer boss already owns bells."
+   ]
   },
   {
    "version": "v0.633",
