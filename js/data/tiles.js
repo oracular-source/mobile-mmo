@@ -194,9 +194,12 @@ const TILE_HIT = {
 };
 const OBJECT_HIT = {
   // Buildings: solid on their whole ground footprint, as wide as the walls are drawn; only the roof drawn above the
-  // footprint is walk-behind (it fades). Buildings not listed (townhouse, bank, forge, stable...) fill their footprint.
+  // footprint is walk-behind (it fades). Buildings not listed (townhouse, bank, stable...) fill their footprint.
   wizard_tower: [[6, 0, 42, 48]],                     // the round tower only (it stands 6 px in from each side of its footprint)
   shack: [[0, 0, 64, 48], [-4, 36, 0, 48]],           // the hut, plus the rain barrel at its left corner
+  // The smith's forge is an open shed on posts (AWN1, owner Dec 16): the hearth and left post, the right post and quench barrel.
+  // Between them you walk in under the awning, front to back.
+  forge: [[0, 8, 24, 32], [56, 20, 64, 32]],
   well: [[4, 12, 28, 32]],                            // the stone ring and its posts; you pass behind the roof and roller
   // Posts, lanterns, braziers, stands: a small spot at the foot.
   torch: [[5, 10, 11, 16]], lantern: [[5, 10, 11, 16]], signpost: [[5, 10, 11, 16]], censer: [[5, 10, 11, 16]],

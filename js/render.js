@@ -830,7 +830,7 @@ let LAND=false;
 // with a mouse they'd sit tiny in the corners. UIZ scales just those (CSS zoom, class "pcz"), never the game picture.
 // Phones and tablets (touch, or under ~1400x800) keep UIZ=1, so their layout is exactly as before.
 let UIZ=1;
-const PC_TRY=/[?&]pc\b/.test(location.search); // UI3: the PC layout, test link only until the owner's OK (js/pc.js)
+const PC_TRY=!/[?&]pc=0/.test(location.search); // UI3: the PC layout (js/pc.js), live for a mouse on a wide window (owner, Dec 16). ?pc=0 shows the old one
 function uiScale(){
   const fine=window.matchMedia&&matchMedia('(pointer: fine)').matches&&!matchMedia('(pointer: coarse)').matches;
   document.body.classList.toggle('mouse',!!fine); // shows the 1-8 key on each spell button

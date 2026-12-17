@@ -1,6 +1,6 @@
 // The PC layout (UI3, owner approved the picture Dec 13): its own screen for a mouse and keyboard, same panels and numbers as the
-// phone. Test link only for now: open the game with ?pc (PC_TRY in js/render.js). Styles: css/pc.css, all under body.pcui, so
-// phones and the normal PC screen are untouched.
+// phone. On for anyone with a mouse and a wide window (owner, Dec 16; uiScale in js/render.js, ?pc=0 turns it off). Styles:
+// css/pc.css, all under body.pcui, so phones are untouched.
 const pcui=()=>document.body.classList.contains('pcui');
 // One bar of 8 in the bottom centre with the sword on its left, and Sit and the pet orders on its right. buildControls (js/ui.js)
 // makes the buttons as usual and calls this last to move them; Tab does what Back and Next do on a phone.
@@ -44,4 +44,32 @@ $('cbody').addEventListener('contextmenu',e=>{if(!pcui())return;e.preventDefault
   if(b)b.click();charSel=null;renderChar();tipHide()});
 new MutationObserver(()=>{if(!$('charUI').classList.contains('show'))tipHide()}).observe($('charUI'),{attributes:true,attributeFilter:['class']});
 ['keydown','keyup'].forEach(k=>window.addEventListener(k,e=>{if(e.key!=='Shift')return;tipShift=k==='keydown';if(tipEl&&tipEl.isConnected)tipShow(tipEl)}));
+// Hover a spell, on the bar or on the Spells page: what it does (owner, Dec 16). Same words and numbers as its Details card
+// (spellInfo), cut to what you'd check mid-fight; Shift shows all of it. A short wait, so sweeping the mouse across the bar doesn't flash cards.
+const stip=document.createElement('div');stip.id='stip';$('view').appendChild(stip);
+let stEl=null,stT=0;
+function spellTipHide(){stEl=null;clearTimeout(stT);stip.style.display='none'}
+const SPELL_MORE=/^(Stacking|Crit|Crit heal|Power)$/; // rows kept for Shift
+const brief=t=>t.replace(/ \([^)]*\)/g,'').replace(/, ≈[^,]* with crits/,'').replace(/ mana$/,'');
+const spellOf=el=>ABI[el.dataset.slot!==undefined?loadout[+el.dataset.slot]:el.dataset.id];
+function spellTipShow(){
+  const el=stEl,a=el&&el.isConnected&&spellOf(el);if(!a||drag||arranging){spellTipHide();return}
+  const I=spellInfo(a,{L:Math.max(player.lvl,a.lvl)}),rules=I.rules.concat(I.common),rows=tipShift?I.rows:I.rows.filter(r=>!SPELL_MORE.test(r[0])).map(r=>[r[0],brief(r[1])]);
+  stip.innerHTML='<div class="tcard"><div class="sthead">'+iconHTML(a,24)+'<div><span class="stname">'+scEsc(a.name)+'</span><span class="q">'+scEsc(a.tag)+(a.fork?' · '+scEsc(a.fork):'')+'</span></div></div>'+
+    '<p>'+scEsc(I.what)+'</p><table>'+rows.map(r=>'<tr><th>'+scEsc(r[0])+'</th><td>'+scEsc(r[1])+'</td></tr>').join('')+'</table>'+
+    (tipShift?'<ul>'+rules.map(t=>'<li>'+scEsc(t)+'</li>').join('')+'</ul>':'<p class="tkeys">Shift: more</p>')+'</div>';
+  stip.style.display='block';
+  // On the bar: above the button. On the Spells page: beside the window, so the list stays readable.
+  const v=$('view').getBoundingClientRect(),r=el.getBoundingClientRect(),t=stip.getBoundingClientRect(),bar=el.dataset.slot!==undefined,c=bar?null:el.closest('.card').getBoundingClientRect();
+  const x=bar?r.left+r.width/2-t.width/2:c.right+8*UIZ+t.width<v.right?c.right+8*UIZ:c.left-8*UIZ-t.width,y=bar?r.top-t.height-8*UIZ:r.top;
+  stip.style.left=Math.max(4,Math.min(v.width-t.width-4,x-v.left))/UIZ+'px';
+  stip.style.top=Math.max(4,Math.min(v.height-t.height-4,y-v.top))/UIZ+'px';
+}
+$('view').addEventListener('mouseover',e=>{if(!pcui())return;
+  let el=e.target.closest&&e.target.closest('#controls .gb[data-slot],#paneSpells .chip[data-id]');if(el&&!spellOf(el))el=null;
+  if(el===stEl)return;const was=stip.style.display==='block';spellTipHide();
+  if(el){stEl=el;el.removeAttribute('title');stT=setTimeout(spellTipShow,was?0:180)}});
+$('view').addEventListener('mouseleave',spellTipHide);
+$('view').addEventListener('pointerdown',spellTipHide,true);
+['keydown','keyup'].forEach(k=>window.addEventListener(k,e=>{if(e.key==='Shift'&&stip.style.display==='block')spellTipShow()})); // after tipShift is set, above
 if(pcui())buildControls();

@@ -4,21 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Oren's Eye - Prototype</title>
+<!-- LOAD1 (owner's crash, Dec 16: Play did nothing because one game file hadn't downloaded). Must stay above every stylesheet and
+     script. If a file fails, or the game never reaches its last line: fetch it again past the browser's saved copy and reload once;
+     if it still fails, say so with a button, instead of a Play button that does nothing. -->
+<script>
+(function(){
+  var B=window.__boot={ready:false,bad:[]},KEY='ashfen-reload',tidy=function(u){return String(u).replace(/^.*\/(js|css)\//,'$1/').replace(/\?.*/,'')},urls=[];
+  function note(u){if(u&&urls.indexOf(u)<0){urls.push(u);B.bad.push(tidy(u))}}
+  addEventListener('error',function(e){var t=e.target;
+    if(t&&t.tagName==='SCRIPT')note(t.src);else if(t&&t.tagName==='LINK'&&t.rel==='stylesheet')note(t.href);
+    else if(!B.ready&&e.error instanceof SyntaxError)note(e.filename)},true); // a file cut off halfway
+  function again(){var all=urls.length?urls:[].map.call(document.querySelectorAll('script[src]'),function(s){return s.src});
+    var go=function(){location.reload()},w=setTimeout(go,8000);
+    Promise.all(all.map(function(u){return fetch(u,{cache:'reload'}).catch(function(){})})).then(function(){clearTimeout(w);go()})}
+  function tried(){try{if(sessionStorage.getItem(KEY))return true;sessionStorage.setItem(KEY,'1');return false}catch(_){return true}} // no storage: never loop
+  addEventListener('load',function(){
+    if(B.ready&&!B.bad.length){try{sessionStorage.removeItem(KEY)}catch(_){}return}
+    if(!tried()){again();return}
+    if(B.ready&&!B.bad.some(function(f){return /^js/.test(f)}))return; // only a stylesheet missing: it still plays
+    var d=document.createElement('div');d.id='bootfail';
+    d.style.cssText='position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,5,7,.94);color:#e8e4da;font:15px/1.5 system-ui,sans-serif;text-align:center';
+    d.innerHTML='<div style="max-width:320px"><p style="margin:0 0 14px">Part of the game didn\'t download. Check your connection and try again.</p><button style="font:inherit;width:100%;height:48px;background:#3a3a42;border:1px solid #a8a296;border-radius:2px;color:#fff">Try again</button><p style="margin:12px 0 0;color:#a19d93;font-size:12px"></p></div>';
+    d.querySelectorAll('p')[1].textContent=B.bad.length?'Missing: '+B.bad.join(', '):'';
+    var b=d.querySelector('button');b.onclick=function(){b.disabled=true;b.textContent='Trying…';again()};
+    document.body.appendChild(d)});
+})();
+</script>
 <!-- Home-screen app: opens full screen, no browser bars -->
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-180.png?v=0.627">
-<link rel="icon" href="icon-192.png?v=0.627">
+<link rel="apple-touch-icon" href="icon-180.png?v=0.628">
+<link rel="icon" href="icon-192.png?v=0.628">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Oren's Eye">
 <meta name="theme-color" content="#050507">
-<link rel="stylesheet" href="css/game.css?v=0.627">
-<link rel="stylesheet" href="css/spellpad.css?v=0.627">
-<link rel="stylesheet" href="css/corner.css?v=0.627">
-<link rel="stylesheet" href="css/bags.css?v=0.627">
-<link rel="stylesheet" href="css/menu.css?v=0.627">
-<link rel="stylesheet" href="css/pc.css?v=0.627">
+<link rel="stylesheet" href="css/game.css?v=0.628">
+<link rel="stylesheet" href="css/spellpad.css?v=0.628">
+<link rel="stylesheet" href="css/corner.css?v=0.628">
+<link rel="stylesheet" href="css/bags.css?v=0.628">
+<link rel="stylesheet" href="css/menu.css?v=0.628">
+<link rel="stylesheet" href="css/pc.css?v=0.628">
 </head>
 <body>
 <div id="app">
@@ -71,10 +97,10 @@
     <div id="intro" class="modal show">
       <div class="card">
         <div class="mhead"><h1>Oren's Eye</h1><button class="mx" id="introx" aria-label="Close" style="display:none">✕</button></div>
-        <p class="hint" style="margin:0 0 6px">Prototype v0.627 · pick a class</p>
+        <p class="hint" style="margin:0 0 6px">Prototype v0.628 · pick a class</p>
         <div id="clspick"></div>
         <div id="clsinfo"><div class="dfig"><canvas id="clscv" width="20" height="24"></canvas></div><div><b id="clsname"></b> <span id="clstag" class="hint"></span><div id="clsdesc" class="hint"></div></div></div>
-        <button id="start" class="go">Play</button>
+        <button id="start" class="go" disabled>Loading…</button>
         <!-- Drawn without the graphics card (FFX1, owner Dec 15): shown only when the check in js/core.js (softCanvas) caught it. -->
         <div id="gpunote" style="display:none"><span></span><button id="gpux" aria-label="Close this note">✕</button></div>
         <!-- What's new (owner, Dec 13: a tester asked for a changelog). Filled from CHANGES in js/data/changes.js. -->
@@ -189,85 +215,85 @@
   </div>
 </div>
 <!-- The game code, in load order. Plain scripts (no build step) that share one scope. -->
-<script src="js/core.js?v=0.627"></script>
-<script src="js/data/sprites.js?v=0.627"></script>
-<script src="js/data/player_dirs.js?v=0.627"></script>
-<script src="js/data/mob_ns.js?v=0.627"></script>
-<script src="js/data/mob_dirs.js?v=0.627"></script>
-<script src="js/data/mob_idle.js?v=0.627"></script>
-<script src="js/data/malrec.js?v=0.627"></script>
-<script src="js/data/weapons.js?v=0.627"></script>
-<script src="js/data/cast_hold.js?v=0.627"></script>
-<script src="js/data/looks.js?v=0.627"></script>
-<script src="js/data/offhands.js?v=0.627"></script>
-<script src="js/rng.js?v=0.627"></script>
-<script src="js/save.js?v=0.627"></script>
-<script src="js/crash.js?v=0.627"></script>
-<script src="js/map.js?v=0.627"></script>
-<script src="js/data/classes.js?v=0.627"></script>
-<script src="js/data/icons.js?v=0.627"></script>
-<script src="js/data/mobs.js?v=0.627"></script>
-<script src="js/data/portraits.js?v=0.627"></script>
-<script src="js/data/quests.js?v=0.627"></script>
-<script src="js/data/tutorial.js?v=0.627"></script>
-<script src="js/data/items.js?v=0.627"></script>
-<script src="js/data/item_icons.js?v=0.627"></script>
-<script src="js/data/seeing_stone.js?v=0.627"></script>
-<script src="js/data/tiles.js?v=0.627"></script>
-<script src="js/data/townsfolk.js?v=0.627"></script>
-<script src="js/data/horses.js?v=0.627"></script>
-<script src="js/data/sounds.js?v=0.627"></script>
-<script src="js/data/ambience.js?v=0.627"></script>
-<script src="js/data/music.js?v=0.627"></script>
-<script src="js/data/chant_takes.js?v=0.627"></script>
-<script src="js/data/king_fx.js?v=0.627"></script>
-<script src="js/data/malrec_finale_fx.js?v=0.627"></script>
-<script src="js/data/testing.js?v=0.627"></script>
-<script src="js/data/changes.js?v=0.627"></script>
-<script src="js/data/malrec_entrance.js?v=0.627"></script>
-<script src="js/data/maps/graveyard.js?v=0.627"></script>
-<script src="js/data/maps/crypt.js?v=0.627"></script>
-<script src="js/data/maps/crossroads.js?v=0.627"></script>
-<script src="js/data/maps/rat_tunnel.js?v=0.627"></script>
-<script src="js/data/maps/wolfwood.js?v=0.627"></script>
-<script src="js/data/maps/chapel.js?v=0.627"></script>
-<script src="js/data/maps/dungeon1.js?v=0.627"></script>
-<script src="js/data/maps/dungeon1_f2.js?v=0.627"></script>
-<script src="js/data/maps/town1.js?v=0.627"></script>
-<script src="js/state.js?v=0.627"></script>
-<script src="js/spawns.js?v=0.627"></script>
-<script src="js/fx.js?v=0.627"></script>
-<script src="js/audio.js?v=0.627"></script>
-<script src="js/ambience.js?v=0.627"></script>
-<script src="js/music.js?v=0.627"></script>
-<script src="js/anim.js?v=0.627"></script>
-<script src="js/path.js?v=0.627"></script>
-<script src="js/combat.js?v=0.627"></script>
-<script src="js/spellinfo.js?v=0.627"></script>
-<script src="js/quest.js?v=0.627"></script>
-<script src="js/input.js?v=0.627"></script>
-<script src="js/ui.js?v=0.627"></script>
-<script src="js/world.js?v=0.627"></script>
-<script src="js/crows.js?v=0.627"></script>
-<script src="js/critters.js?v=0.627"></script>
-<script src="js/area.js?v=0.627"></script>
-<script src="js/join.js?v=0.627"></script>
-<script src="js/past.js?v=0.627"></script>
-<script src="js/update.js?v=0.627"></script>
-<script src="js/frames.js?v=0.627"></script>
-<script src="js/render.js?v=0.627"></script>
-<script src="js/talk.js?v=0.627"></script>
-<script src="js/pc.js?v=0.627"></script>
-<script src="js/tutorial.js?v=0.627"></script>
-<script src="js/kinghead.js?v=0.627"></script>
-<script src="js/malrec.js?v=0.627"></script>
-<script src="js/malrec_entrance.js?v=0.627"></script>
-<script src="js/malrec_finale.js?v=0.627"></script>
-<script src="js/sim.js?v=0.627"></script>
-<script src="js/dev.js?v=0.627"></script>
-<script src="js/mount.js?v=0.627"></script>
-<script src="js/minimap.js?v=0.627"></script>
-<script src="js/net.js?v=0.627"></script>
-<script src="js/main.js?v=0.627"></script>
+<script src="js/core.js?v=0.628"></script>
+<script src="js/data/sprites.js?v=0.628"></script>
+<script src="js/data/player_dirs.js?v=0.628"></script>
+<script src="js/data/mob_ns.js?v=0.628"></script>
+<script src="js/data/mob_dirs.js?v=0.628"></script>
+<script src="js/data/mob_idle.js?v=0.628"></script>
+<script src="js/data/malrec.js?v=0.628"></script>
+<script src="js/data/weapons.js?v=0.628"></script>
+<script src="js/data/cast_hold.js?v=0.628"></script>
+<script src="js/data/looks.js?v=0.628"></script>
+<script src="js/data/offhands.js?v=0.628"></script>
+<script src="js/rng.js?v=0.628"></script>
+<script src="js/save.js?v=0.628"></script>
+<script src="js/crash.js?v=0.628"></script>
+<script src="js/map.js?v=0.628"></script>
+<script src="js/data/classes.js?v=0.628"></script>
+<script src="js/data/icons.js?v=0.628"></script>
+<script src="js/data/mobs.js?v=0.628"></script>
+<script src="js/data/portraits.js?v=0.628"></script>
+<script src="js/data/quests.js?v=0.628"></script>
+<script src="js/data/tutorial.js?v=0.628"></script>
+<script src="js/data/items.js?v=0.628"></script>
+<script src="js/data/item_icons.js?v=0.628"></script>
+<script src="js/data/seeing_stone.js?v=0.628"></script>
+<script src="js/data/tiles.js?v=0.628"></script>
+<script src="js/data/townsfolk.js?v=0.628"></script>
+<script src="js/data/horses.js?v=0.628"></script>
+<script src="js/data/sounds.js?v=0.628"></script>
+<script src="js/data/ambience.js?v=0.628"></script>
+<script src="js/data/music.js?v=0.628"></script>
+<script src="js/data/chant_takes.js?v=0.628"></script>
+<script src="js/data/king_fx.js?v=0.628"></script>
+<script src="js/data/malrec_finale_fx.js?v=0.628"></script>
+<script src="js/data/testing.js?v=0.628"></script>
+<script src="js/data/changes.js?v=0.628"></script>
+<script src="js/data/malrec_entrance.js?v=0.628"></script>
+<script src="js/data/maps/graveyard.js?v=0.628"></script>
+<script src="js/data/maps/crypt.js?v=0.628"></script>
+<script src="js/data/maps/crossroads.js?v=0.628"></script>
+<script src="js/data/maps/rat_tunnel.js?v=0.628"></script>
+<script src="js/data/maps/wolfwood.js?v=0.628"></script>
+<script src="js/data/maps/chapel.js?v=0.628"></script>
+<script src="js/data/maps/dungeon1.js?v=0.628"></script>
+<script src="js/data/maps/dungeon1_f2.js?v=0.628"></script>
+<script src="js/data/maps/town1.js?v=0.628"></script>
+<script src="js/state.js?v=0.628"></script>
+<script src="js/spawns.js?v=0.628"></script>
+<script src="js/fx.js?v=0.628"></script>
+<script src="js/audio.js?v=0.628"></script>
+<script src="js/ambience.js?v=0.628"></script>
+<script src="js/music.js?v=0.628"></script>
+<script src="js/anim.js?v=0.628"></script>
+<script src="js/path.js?v=0.628"></script>
+<script src="js/combat.js?v=0.628"></script>
+<script src="js/spellinfo.js?v=0.628"></script>
+<script src="js/quest.js?v=0.628"></script>
+<script src="js/input.js?v=0.628"></script>
+<script src="js/ui.js?v=0.628"></script>
+<script src="js/world.js?v=0.628"></script>
+<script src="js/crows.js?v=0.628"></script>
+<script src="js/critters.js?v=0.628"></script>
+<script src="js/area.js?v=0.628"></script>
+<script src="js/join.js?v=0.628"></script>
+<script src="js/past.js?v=0.628"></script>
+<script src="js/update.js?v=0.628"></script>
+<script src="js/frames.js?v=0.628"></script>
+<script src="js/render.js?v=0.628"></script>
+<script src="js/talk.js?v=0.628"></script>
+<script src="js/pc.js?v=0.628"></script>
+<script src="js/tutorial.js?v=0.628"></script>
+<script src="js/kinghead.js?v=0.628"></script>
+<script src="js/malrec.js?v=0.628"></script>
+<script src="js/malrec_entrance.js?v=0.628"></script>
+<script src="js/malrec_finale.js?v=0.628"></script>
+<script src="js/sim.js?v=0.628"></script>
+<script src="js/dev.js?v=0.628"></script>
+<script src="js/mount.js?v=0.628"></script>
+<script src="js/minimap.js?v=0.628"></script>
+<script src="js/net.js?v=0.628"></script>
+<script src="js/main.js?v=0.628"></script>
 </body>
 </html>

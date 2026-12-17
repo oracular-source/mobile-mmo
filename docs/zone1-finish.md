@@ -30,10 +30,10 @@ Owner, Dec 13 (Desk): **everything moves into Zone 1, the love pass included.** 
 
 - **The world adds up geographically (owner, Dec 14 16:21: "a problem we need to take care of early in Zone 1").** Seen stitched together, the areas don't connect: rivers, roads and ground should carry across borders and make sense (e.g. where does the graveyard's water come from?). One Zone 1 pass when it makes sense, with Art 2's edges card (ED1); the rules it finds go into `docs/area-rules.md` so Zone 2 is laid out right from the start.
 
-## Where it stands (Desk, Dec 14 21:50)
-- **A, fix and tune:** nearly done. Left: mana pass, what teammates can't see (MP1), a duo run.
-- **B, the first hour:** tutorial ✅ live (v0.603, Dec 15); UI: first pilot of three cards in the game.
-- **C, love pass:** done: hitboxes, walk-behind, flames, closed edges, Town 1 and the bank, the animals in 8 directions, ambience and spell sounds. Started: player classes (the Warrior walks; 13 to go), living world. Not started: skill animations, undead/cult/bosses in 8 directions, music.
+## Where it stands (Code, Dec 16)
+- **A, fix and tune:** what teammates see ✅, phone and PC ✅. Left: the balance block (board BAL2), a duo run.
+- **B, the first hour:** ✅ tutorial live, new UI live on phone and PC. Left: a new character's slow first 25 seconds (NEW1).
+- **C, love pass:** ✅ hitboxes, walk-behind, flames, joined borders, animals and undead in 8 directions, every class walks and attacks in 8 directions, every monster and boss move has a sound. Nearly: skill animations (4 classes live, 10 drafted and waiting on the owner). Left: the cult and the bosses in 8 directions, the real music (placeholders in).
 - **D, final walk:** not started.
 
 **The love pass finish line (owner agreed, Dec 14 21:51: "a good game plan"). New love pass ideas go to the second list unless the owner moves them up:**

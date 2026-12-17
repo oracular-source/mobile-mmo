@@ -140,3 +140,5 @@ body:not(.mouse) #menuUI .hk{display:none} /* keys only with a mouse */
 /* The start screen's note when the browser isn't using the graphics card (FFX1). */
 #gpunote{display:flex;gap:8px;align-items:flex-start;margin-top:8px;padding:8px 4px 8px 10px;background:#1c1c21;border:1px solid #8a6a2a;border-radius:2px;color:#e8e4da;font-size:12.5px;line-height:1.45;text-align:left}
 #gpunote span{flex:1}#gpunote button{flex:none;width:36px;height:36px;padding:0;margin:-4px 0;background:none;border:0;color:#a19d93;font-size:15px}
+/* Not every file is in yet (LOAD1). */
+#intro #start:disabled{opacity:.55}

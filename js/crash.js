@@ -15,7 +15,8 @@ function crashSnapshot(){const s={};
   t('when',()=>new Date().toString());
   t('device',()=>navigator.userAgent+' · screen '+innerWidth+'x'+innerHeight+' @'+devicePixelRatio);
   t('class',()=>C.name+' Lv '+player.lvl);
-  t('area',()=>{const A=curArea();return (A&&A.id)||zone});
+  t('area',()=>{const A=curArea();return (A&&A.id)||zoneId});
+  t('filesNotLoaded',()=>(window.__boot&&__boot.bad.length?__boot.bad.join(', '):'none')); // LOAD1
   t('player',()=>({x:Math.round(player.x),y:Math.round(player.y),hp:Math.round(player.hp),mana:Math.round(player.mp||0),dead:player.dead>0,
     stunned:player.stunT>0,casting:player.cast&&(player.cast.id||player.cast.name),target:player.target&&(player.target.def.name+(player.target.dead?' (dead)':''))}));
   t('pets',()=>[pet,pet2].filter(Boolean).map(p=>({name:p.name||p.type,hp:Math.round(p.hp),target:p.target&&p.target.def&&p.target.def.name})));

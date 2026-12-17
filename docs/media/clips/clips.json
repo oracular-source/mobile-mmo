@@ -1,5 +1,23 @@
 [
  {
+  "version": "v0.628",
+  "date": "2026-12-16",
+  "lane": "code",
+  "tag": "PC layout",
+  "file": "v0.628-pc-spells.mp4",
+  "title": "PC layout: hover a spell",
+  "note": "Live. Hover a spell on the bar or on the Spells page for what it does; hold Shift for crits, stacking and the rules."
+ },
+ {
+  "version": "v0.628",
+  "date": "2026-12-16",
+  "lane": "code",
+  "tag": "Hitboxes",
+  "file": "v0.628-smith-awning.mp4",
+  "title": "Town 1: under the blacksmith's awning",
+  "note": "Live. Walk in from the front or the back; the shed fades while you are under it. The hearth, posts and barrel still block."
+ },
+ {
   "version": "v0.626",
   "date": "2026-12-15",
   "lane": "art2",
@@ -478,7 +496,8 @@
   "ask": [
    "1. Should this go live for everyone playing with a mouse? (I recommend yes: it is the picture you approved Dec 13, now working.)",
    "2. Back and Next are gone on PC because Tab and Shift+Tab pick targets. OK, or keep the two buttons? (I recommend leaving them off.)"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.623",
@@ -490,7 +509,8 @@
   "note": "Press B. Hover shows the item card, Shift adds what you wear, right-click puts it on, a click gives the other buttons.",
   "ask": [
    "3. Hovering a spell does nothing yet. Want a card there too, with damage, range and cooldown? (I recommend yes.)"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.623",
@@ -17238,8 +17258,7 @@
   "tag": "UI",
   "note": "Live in the game. Matching frames, portraits cut from the real pictures, percents beside the bars, timers on every icon, one quest line, and a bag mark when there's loot you haven't looked at.",
   "ask": [
-   "Do the two frames look right, or is anything too small to read on your phone?",
-   "Should the quest line show the side task first (as now) or the boss first?"
+   "1. The quest line shows the side task first, then the boss. Keep it that way, or boss first? (I recommend keeping it: the side task is what you do on the way.)"
   ],
   "version": "v0.534",
   "date": "2026-12-14",
@@ -17264,7 +17283,7 @@
   "tag": "Map",
   "note": "Live in the game. Arrows show before you've explored. Tap one for the area, its levels coloured against yours, and which way. Zoom heads for the pin you picked, or for you.",
   "ask": [
-   "Doors down (crypt, rat tunnel, dungeon) and the crypt's back tunnel still stay hidden until you find them. Right call?"
+   "2. Doors down (crypt, rat tunnel, dungeon) and the crypt's back tunnel stay off the map until you find them. Right call? (I recommend yes: they're the things worth finding.)"
   ],
   "version": "v0.534",
   "date": "2026-12-14",

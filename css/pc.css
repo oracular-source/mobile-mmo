@@ -1,4 +1,4 @@
-/* The PC layout (UI3, test link ?pc for now; js/pc.js): frames and quest line top left, minimap top right, one bar of 8 bottom
+/* The PC layout (UI3; js/pc.js): frames and quest line top left, minimap top right, one bar of 8 bottom
    centre, chat bottom left, bags as a panel on the right. Same iron look and the same pieces as the phone. Loads last. */
 body.pcui #hud{left:8px;right:auto;top:8px;transform:none;width:440px}
 body.pcui .hcol{max-width:214px}
@@ -48,3 +48,13 @@ body.pcui #menuUI{padding-bottom:calc(74px * var(--uiz,1))}
 body.pcui #orbUI .card,body.pcui #stableUI .card{bottom:74px}
 body.pcui.pcmid #charUI{--slot:46px}body.pcui.pcmid #charUI .card{max-height:calc(100% - 222px)}body.pcui.pcmid #charUI .bc8{height:44px;min-height:40px}
 body.pcui.pcmid #charUI .dstats{margin:5px 2px 6px;line-height:16px}
+/* A spell's card on hover: same card as an item's. */
+#stip{display:none;position:absolute;z-index:40;width:280px;pointer-events:none;color:#e8e4da;font:12.5px/17px system-ui,-apple-system,Roboto,'Segoe UI',sans-serif}
+body.pcz #stip{zoom:var(--uiz)}
+#stip .tcard{padding:9px 10px;background:rgba(17,17,21,.97);border:2px solid #45454c;border-radius:3px;box-shadow:inset 0 0 0 1px #24242a,0 2px 8px rgba(0,0,0,.7)}
+#stip .sthead{display:flex;gap:9px;align-items:center}#stip .sthead>div{display:flex;flex-direction:column}
+#stip .stname{font-size:14px;line-height:18px;color:#fff}#stip .q,#stip .tkeys{color:#a19d93}
+#stip p{margin:7px 0}#stip table{width:100%;border-collapse:collapse}
+#stip th{font-weight:400;color:#a19d93;text-align:left;padding:1px 10px 1px 0;vertical-align:top;white-space:nowrap}#stip td{text-align:right;padding:1px 0}
+#stip .tkeys{margin:6px 0 0;padding-top:5px;border-top:1px solid #34343b;font-size:11.5px}
+#stip ul{margin:6px 0 0;padding:5px 0 0 15px;border-top:1px solid #34343b}#stip li{margin:2px 0}

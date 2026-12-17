@@ -106,3 +106,5 @@ $('start').addEventListener('click',()=>pressPlay());
 // After a class switch reload, go straight in.
 (function(){let go=false;try{go=sessionStorage.getItem('ashfen-go')==='1';sessionStorage.removeItem('ashfen-go')}catch(e){}if(go)startGame()})();
 requestAnimationFrame(t=>{last=t;loop(t)});
+// LOAD1: every file ran, all the way to this last line. The small script at the top of index.html checks for it.
+if(window.__boot)__boot.ready=true;$('start').disabled=false;

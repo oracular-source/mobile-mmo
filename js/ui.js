@@ -442,7 +442,7 @@ function renderSettings(){
     (document.body.classList.contains('mouse')?grp('Keyboard &amp; mouse')+'<ul class="keys">'+
       [['W A S D / arrows','walk'],['Spell keys','cast the spell in that slot (1 – 8 unless changed below)'],['Pet keys','pick a pet, press again to send it (Shift+1 – 5, All Shift+6 unless changed below)'],['Tab / Shift+Tab','next / previous target'],
        ['Click','target an enemy, talk, use (like a tap)'],['Click and drag','steer (Movement: Joystick or Hold)'],
-       ['Mouse wheel','zoom in and out'],['C','character and bags'],['M','map'],['Z','sit / stand'],['Esc','close a window, or drop your target']]
+       ['Mouse wheel','zoom in and out']].concat(pcui()?[['Hover','a spell or an item: what it does. Hold Shift for more'],['Right-click','put an item on, or take it off']]:[],[['C'+(pcui()?' or B':''),'character and bags'],['M','map'],['Z','sit / stand'],['Esc','close a window, or drop your target']])
       .map(([k,v])=>'<li><b>'+k+'</b> '+v+'</li>').join('')+'</ul><p class="hint">Want to click the ground to walk? Set Movement to Tap to walk.</p>'+spellKeysHTML():'')+
     // Testing and developer rows only with ?dev (owner, Dec 13).
     (dev.on?grp('Testing')+
