@@ -7,7 +7,6 @@ const CHANGES=[
     'Fights should run much smoother on a computer with a graphics card: a pack of monsters no longer makes the game draw so much extra.',
     'Walking diagonally is smooth now: the world no longer jitters from side to side.',
     'Game running slow? On a computer, click the FPS number on the minimap (or use Copy FPS report in Settings) and paste it to us. It says how fast the game ran and what was going on.',
-    'Every Rogue, Monk and Bard skill now has its own move in all 8 directions: the Rogue sheathes a dagger before throwing a knife, the Monk\'s kicks land on the enemy, and the Bard strums to start each song.',
     'Color Flash and Detonate have their own moves: the Enchanter throws both arms wide, and the Magician points the scepter at the pet before it blows up.',
     'The Ranger has new moves in all 8 directions for Ensnaring Shot, Rapid Fire, Spike Trap and Disengage.',
     'The Monk\'s Flying Kick lands on the enemy from every side instead of going through it.',
