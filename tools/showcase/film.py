@@ -306,10 +306,9 @@ AREA['belltoll']='graveyard';CLASS['belltoll']='druid'
 # at walking speed: he looks a second ahead and takes the clearest way (DODGE), so a clip also shows the moves can be walked through.
 _DODGE="""P.lvl=15;P.maxhp=P.hp=400;const m=G.mobs.find(m=>m.type==='malrec');G.mobs.forEach(o=>{if(o!==m)o.dead=true});W.hits=0;W.god=1;W.focus={x:272,y:104};W.crop=[272,172];
 const pr=[0,0];const DODGE=f=>{if(P.dead)return;const F=m.mf,C=[];if(!F)return;const dr=[(F.r[0]-pr[0])*30,(F.r[1]-pr[1])*30];pr[0]=F.r[0];pr[1]=F.r[1];if(f%4)return;
-  const mv=F.mv,out=mv&&mv.t>malPull(mv)*0.6,lap=mv?MFT[mv.k].lap:3,G2=F.gz;let best=null;
+  const mv=F.mv,out=mv&&mv.t>malPull(mv)*0.6,lap=mv?MFT[mv.k].lap:3;let best=null;
   for(let k=-1;k<16;k++){const a=k*Math.PI/8,vx=k<0?0:Math.cos(a)*34,vy=k<0?0:Math.sin(a)*34;let near=40;
-    for(let h=0.1;h<1.05;h+=0.1){const x=P.x+vx*h,y=P.y+vy*h;if(out)for(let i=0;i<F.o.length;i++){const p=i>>1,r=Math.max(15,F.r[p]+dr[p]*h),q=F.a[p]+(i&1)*Math.PI+(p?-1:1)*6.283/lap*h;near=Math.min(near,Math.hypot(x-m.x-r*Math.cos(q),y-m.y-2-r*malSq(r)*Math.sin(q)))}
-      if(G2&&G2.t>MFT.gaze.aim&&G2.t<MFT.gaze.aim+1)near=Math.min(near,Math.abs((y-m.y)*Math.cos(G2.a)-(x-m.x)*Math.sin(G2.a))*1.3)}
+    for(let h=0.1;h<1.05;h+=0.1){const x=P.x+vx*h,y=P.y+vy*h;if(out)for(let i=0;i<F.o.length;i++){const p=i>>1,r=Math.max(15,F.r[p]+dr[p]*h),q=F.a[p]+(i&1)*Math.PI+(p?-1:1)*6.283/lap*h;near=Math.min(near,Math.hypot(x-m.x-r*Math.cos(q),y-m.y-2-r*malSq(r)*Math.sin(q)))}}
     const x=P.x+vx*0.4,y=P.y+vy*0.4;if(Math.hypot((x-m.x)/1.2,y-m.y)<22||x<170||x>374||y<70||y>172)near-=60;
     const s=Math.min(near,24)-0.05*Math.hypot(x-m.x-(W.sx||6),y-m.y-34)-(k<0?0:0.3);if(!best||s>best[0])best=[s,k,vx,vy]}
   if(best[1]<0){P.tx=null}else{P.tx=P.x+best[2]*0.5;P.ty=P.y+best[3]*0.5}};
@@ -317,7 +316,9 @@ const each=fn=>{W.acts=W.acts||[];for(let i=0;i<W.n;i++)W.acts.push([i,()=>fn(i)
 SETUP['malpray']=_DODGE+"run.malStage=0;m.entSeen=0;P.x=272;P.y=180;P.tx=null;W.n=230;W.acts=[[70,()=>{P.tx=272;P.ty=120}]];"
 SETUP['malone']=_DODGE+"up();m.x=272;m.y=99;P.x=278;P.y=125;malF(m).sc=6;m.bolt=99;m.wakes=2;W.n=470;P.target=null;each(f=>DODGE(f));"
 SETUP['malbreak']=_DODGE+"up();m.x=272;m.y=99;P.x=278;P.y=132;m.bolt=99;W.n=260;W.acts=[[30,()=>{m.hp=m.maxhp*0.49}]];"
-SETUP['maltwo']=_DODGE+"up();m.x=272;m.y=99;P.x=278;P.y=132;m.bolt=99;m.hp=m.maxhp*0.49;W.pre=160;W.n=640;each(f=>DODGE(f));"
+# maltwo: the Warrior fights back (he can be hit all through the second half); his health is walked down so the candles go out one by one.
+SETUP['maltwo']=_DODGE+("up();m.x=272;m.y=99;P.x=278;P.y=126;m.bolt=99;m.maxhp=99999;m.hp=m.maxhp*0.499;W.pre=0;W.n=800;W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===CLASS_WEAPON[CLS][0]&&ITEMS[k].look===2);"
+  "each(f=>{P.target=m;if(f>150)m.hp=Math.max(m.maxhp*0.04,m.hp-m.maxhp*0.00085);const mv=m.mf&&m.mf.mv;if(mv&&mv.t>0.5)DODGE(f);else if(dist(P,m)>26){if(f%8===0){P.tx=m.x+5;P.ty=m.y+24}}else{P.tx=null;if(f%42===0){P.gcd=0;P.cds.strike=0;cast(ABI.strike,true)}}});")
 SETUP['maldie']=_DODGE+"up();m.x=272;m.y=99;P.x=290;P.y=122;m.bolt=99;m.hp=m.maxhp*0.49;W.pre=170;W.n=210;W.acts=[[25,()=>killMob(m)]];"
 for _k in ('malpray','malone','malbreak','maltwo','maldie'): AREA[_k]='dungeon1_f2'; CLASS[_k]='warrior'; VIEW[_k]=(1200,1500,1)
 # The chapel cult's new looks in the game (Art 2, Dec 16). cultline: all six idling in the chapel; cultfight: a real camp against a Warrior;

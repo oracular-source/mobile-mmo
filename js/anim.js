@@ -321,7 +321,7 @@ function fxDraw(){
 });finFxDraw()} // the finale bosses' dark shapes (js/malrec_finale.js)
 // Every frame, after the lighting (so the dark doesn't swallow it): the bone in the King's hand, in the air and in pieces.
 function fxDrawLit(){
-  malDrawLit(); // Malrec's fires, floating candles and gaze (js/malrec_fight.js)
+  malDrawLit(); // Malrec's fires and floating candles (js/malrec_fight.js)
   finFxDrawLit(); // Malrec's finale souls and the watching eye, over the dark (js/malrec_finale.js)
   drainDraw(); // v0.198: the Prior's flood swirling down (render.js)
   // The bone raised over his head while the cast bar fills, rising and trembling as it comes to the throw, grave-light

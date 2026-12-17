@@ -67,12 +67,10 @@ function finSoulDraw(s){const N=MFN.soul;if(s.t<N.wrap)return;const m=s.m,S=finS
 // v0.317 (owner Nov 30): it is HIS eye. If his death is playing here, it waits for the frame his hood goes empty
 // (MALREC_AT.eyeOutT), pulls out of the hood at the eye's spot (eyeOut) as the small 7x5 eye and grows into the full eye
 // as it rises (MFN_GROW s). A retry or a guest who didn't see him fall: it rises from the robes as before.
-// His death order (owner picked take A, Nov 30 20:58): he kneels, the eye bursts out of the hood and shoots up (fast,
-// a puff of dark smoke), THEN the two souls tear out of his kneeling robes, and only then do the robes fold to the floor.
-// The stagger and ember flare are quicker (eye out at 0.75 s, was 1.12); the bosses still turn solid at 3.0 s
-// (MFN.soul.solid unchanged, so the fight and the sim are the same); only out/fly/wrap move. Looks only.
-// (Take B, the hood floating off then robe and souls together, was tried in v0.323 and not picked.)
-const MDEATH_OPT={soul:{out:1.45,fly:1.72,wrap:2.35},grow:0.4,rise:0.9,pop:1}; // his death's own frame times: MOB_DEATH_IMG.malrec in js/malrec.js
+// His death order (owner, Dec 16; replaces the kneeling one of Nov 30): the robes fall in one go; part way down the eye slips
+// out of the hood and stays up where it was, growing, as the cloth drops away under it; once the pile lies still the two souls
+// rise out of it. The bosses still turn solid at 3.0 s (MFN.soul.solid unchanged, so the fight and the sim are the same).
+const MDEATH_OPT={soul:{out:1.45,fly:1.72,wrap:2.35},grow:0.5,rise:1.6,pop:1}; // his death's own frame times: MOB_DEATH_IMG.malrec in js/malrec.js
 let MFN_GROW=0.8,MFN_RISE=MFN.eye.rise;
 (function mdeathWire(){const O=MDEATH_OPT;Object.assign(MFN.soul,O.soul);MFN_GROW=O.grow;MFN_RISE=O.rise})();
 function finEyeStart(x,y){if(logMute)return;const E=MFN.eye;
@@ -124,7 +122,7 @@ function finEyeSummon(e,dt){const N=MFN.soul;
   return bp}
 function finEyeTick(dt){const e=MFIN.eye;if(!e)return;if(e.z!==zoneId){MFIN.eye=null;return}const E=MFN.eye;e.t+=dt;
   if(e.t<0)return;
-  if(e.grow&&!e.popped&&MDEATH_OPT&&MDEATH_OPT.pop){e.popped=1;shake(2,0.25);for(let i=0;i<10;i++)parts.push({x:e.x0+fr(-3,3),y:e.y0+fr(-2,2),vx:fr(-14,14),vy:fr(-26,-6),t:0,life:fr(0.3,0.7),col:i%3?'#2c1420':'#c8301c'})} // a: it bursts out
+  if(e.grow&&!e.popped&&MDEATH_OPT&&MDEATH_OPT.pop){e.popped=1;for(let i=0;i<6;i++)parts.push({x:e.x0+fr(-3,3),y:e.y0+fr(-2,2),vx:fr(-14,14),vy:fr(-26,-6),t:0,life:fr(0.3,0.7),col:i%3?'#2c1420':'#c8301c'})} // a little dark smoke as it slips out
   // Rising out of the robes, then drifting slowly to hang over the middle of the fight (between the robes and whoever it watches).
   const tg=finEyeTarget(e);
   if(e.t<MFN_RISE){const u=finEase(e.t/MFN_RISE);e.x=e.x0+(e.hx-e.x0)*u;e.y=e.y0+(e.hy-e.y0)*u}

@@ -188,7 +188,7 @@ function update(dt){
       if(m.def.boss&&bossThink(m,dt))return;if(m.dead||pOut)return; // casting: stands still
       // Dungeon 1 (v0.63): healers, the Prior's Grasp of the Deep, the Bellringer's Toll, Malrec's Candle Wake.
       if(m.def.wake&&!(m.mf&&m.mf.p2>=0))candleWake(m,dt); // the wisps belong to his first half; after that the candles are his
-      if(m.def.end&&malThink(m,dt))return;if(m.dead||pOut)return; // Malrec's ring of fire and burning gaze
+      if(m.def.end&&malThink(m,dt))return;if(m.dead||pOut)return; // Malrec's ring of fire
       if(m.def.heal&&healThink(m,dt))return;if(m.dead||pOut)return;
       if(m.def.grasp&&graspThink(m,dt))return;if(m.dead||pOut)return;
       if(m.def.toll&&tollThink(m,dt))return;if(m.dead||pOut)return;

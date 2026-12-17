@@ -1,4 +1,4 @@
-// Brother Malrec's entrance (take A, owner Nov 30): the sanctum waits dark, he kneels praying, and when a player comes close he rises, his fires catch and the candles relight in a ripple toward you.
+// Brother Malrec's entrance (take A, owner Nov 30): the sanctum waits dark, he kneels at the altar with his back to you, and when a player comes close he rises, opens his arms, his fires catch, the candles relight in a ripple toward you and he turns round.
 'use strict';
 // How it works (frames and numbers in js/data/malrec_entrance.js):
 // - Dungeon 1 floor 2 ('d2') only, once per run (run.malStage, reset on a fresh run in enterZone). The sanctum's candles
@@ -6,7 +6,7 @@
 // - While he prays (m.ent.st 'pray') he is untargetable, takes no damage, doesn't wander or notice anyone, and his deacons
 //   (m.entHold) stand with him. Nothing pauses: the rest of the game runs on.
 // - Any player within MALREC_ENTRANCE.near (3.5 tiles; his aggro is 70) starts it: you, or another player on the host's
-//   phone (the host decides, per player id). Hitting a deacon starts it too. The entrance plays ~2 s (still untargetable,
+//   phone (the host decides, per player id). Hitting a deacon starts it too. The entrance plays ~3 s (still untargetable,
 //   no moving or attacking), then he and his deacons turn on whoever woke him.
 // - Die and come back in the same run: run.malStage is 4, so he's already standing and the candles are lit.
 // - Guests: the host sends a 'malent' tell (net.js), so they see him rise on their copy. A guest who arrives after he
@@ -15,8 +15,7 @@
 const MENT_T=MALREC_ENTRANCE.rise.reduce((a,f)=>a+f.t,0);
 // The frame for a time into a list (looped for the prayer, held on the last for the rise).
 function mentFrame(L,t,loop){const tot=L.reduce((a,f)=>a+f.t,0);if(loop)t=t%tot;let acc=0;for(const f of L){acc+=f.t;if(t<acc)return f}return L[L.length-1]}
-// His lantern's light during the rise, eased from each frame's lamp toward the next (owner, Nov 30 20:58: the light
-// starts getting brighter right as the eye opens, as if you've woken him, and keeps climbing to the flare).
+// His light during the rise, eased from each frame's lamp toward the next: it grows as his fires catch and flares as the eye opens.
 function mentLamp(L,t){let acc=0;for(let i=0;i<L.length;i++){const f=L[i];if(t<acc+f.t){const n=L[i+1];if(!n)return f.lamp;const u=(t-acc)/f.t;return Math.round(f.lamp+(n.lamp-f.lamp)*u*u*(3-2*u))}acc+=f.t}return L[L.length-1].lamp}
 // Area build (area.js, before the light bake): tag the sanctum's altar and candle lights and flames with their ripple stage.
 function malrecEntTag(A){if(A.id!=='dungeon1_f2')return;const C=MALREC_ENTRANCE.candles;
@@ -29,7 +28,7 @@ function malEntLit(l){return (run.malStage|0)>=l.ent}
 // as he rises, then his steady glow).
 function malrecEntLights(){const A=curArea();if(!A||A.id!=='dungeon1_f2')return [];const E=MALREC_ENTRANCE,out=A.lights.filter(l=>l.ent&&malEntLit(l)&&!(l.cand&&l.cand.up));
   mobs.forEach(m=>{if(m.dead||!m.def.end)return;let r=0;
-    if(m.ent)r=m.ent.st==='pray'?0:mentLamp(MALREC_ENTRANCE.rise,m.ent.t);
+    if(m.ent)r=m.ent.st==='pray'?E.pray:mentLamp(MALREC_ENTRANCE.rise,m.ent.t);
     else if((run.malStage|0)>=4)r=E.glow;
     if(r)out.push({x:m.x,y:m.y+E.ly,r:r,w:Math.round(r*E.warm)})});
   return out.concat(malLights())} // his fires and the candles floating round him
@@ -56,7 +55,7 @@ function malrecEntTick(m,dt){
 function malEntStart(m,by){const e=m.ent;if(!e||e.st!=='pray')return;e.st='rise';e.t=0;e.by=by;
   const w=by?peers.get(by):player;if(w)m.dir=w.x>=m.x?1:-1;
   run.malStage=run.malStage|0;
-  if(!m.mirror){netTell(m,'malent');log('Brother Malrec lifts his head from his prayers. His eye opens.','#ffd27a')}}
+  if(!m.mirror){netTell(m,'malent');log('Brother Malrec lifts his head from his prayers and rises, his back to you.','#ffd27a')}}
 // The rise: frames by time; each new ripple stage lights its candles (a little flare at each), then the fight starts.
 function malEntRise(m,e,dt){e.t+=dt;const f=mentFrame(MALREC_ENTRANCE.rise,e.t,false);
   if(f.stage>(run.malStage|0)){const A=curArea();run.malStage=f.stage;
@@ -67,12 +66,13 @@ function malEntRise(m,e,dt){e.t+=dt;const f=mentFrame(MALREC_ENTRANCE.rise,e.t,f
   mobs.forEach(o=>{if(o.entHold===m)o.entHold=null});
   if(e.by){if(peers.get(e.by))engage(m,false,e.by)}
   else if(m.state==='chase'||!(hidden()||player.fd>0))engage(m); // a hidden player who only walked close stays unseen
-  if(!m.mirror)log('Brother Malrec rises, his eye burning.','#ffb37a')}
+  if(!m.mirror)log('Brother Malrec turns round, his eye burning.','#ffb37a')}
 // Host's tell on a guest (net.js 'cp' 'malent'): play the rise on the copy.
 function malrecEntGuest(m){if(!m.ent)m.ent={st:'pray',t:0};malEntStart(m,null)}
-// Draw hook (render.js): true while the prayer or the rise is drawn instead of his normal body. Praying: sunk to his knees,
-// head bowed, sleeves folded, his eye shut. Rising: the eye opens first (you've woken him), then he grows up off the floor
-// and his sleeves lift as his two fires catch (js/malrec_fight.js malClock).
-function malrecEntDraw(m){const e=m.ent;if(!e)return false;const t=e.st==='pray'?-1:e.t,u=malEase((t-0.75)/0.7),cr=Math.round(8*(1-u)),L=(a,b)=>Math.round(a+(b-a)*malEase((t-1.1)/0.8)),
-    br=t<0&&Math.sin(time*1.6)>0.3?1:0,p=m.malP=malPic({cr:cr+br,eye:t<0.28?0:t<0.45?0.5:1,fold:t<1?1:0,up:[L(13,21),L(-24,-35),L(9,13)]});
+// Draw hook (render.js): true while the prayer or the rise is drawn instead of his normal body. Praying: on his knees at the
+// altar with his back to you, head hanging. Rising (owner, Dec 16): his head comes up, he gets to his feet, opens his arms
+// and his two fires catch, and only then he turns round; the eye opens last, looking at you.
+function malrecEntDraw(m){const e=m.ent;if(!e)return false;const P=MALREC_ENTRANCE.pose,t=e.st==='pray'?-1:e.t,at=k=>malEase((t-P[k][0])/(P[k][1]-P[k][0])),u=at('rise'),a=at('arms'),L=(x,y)=>Math.round(x+(y-x)*a),
+    br=t<0&&Math.sin(time*1.6)>0.3?1:0,th=180-Math.round(6*at('turn'))*30,bow=th===180?Math.round(4*(1-at('head'))):0,cr=Math.round(8*(1-u))+br;
+  const p=m.malP=malPic(th>0?{th:th,bow:bow,cr:cr,fold:a<=0?1:0,up:[L(13,21),L(-24,-35),L(9,13)]}:{eye:t<P.eye?0:t<P.eye+0.1?0.5:1,up:[21,-35,13]});
   shadow(m.x,m.y,17);drawPose(p,m.x,m.y+1,m.dir);return true}
