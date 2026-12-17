@@ -6,8 +6,8 @@ A LADDER: rope (zealot) -> plain trim in their own colour -> gold only from the 
 What tells them apart is the OUTLINE, not the colour (squint test: fill them black and you can still name them):
   zealot    short ragged robe, cape, legs, sickle out           ashcaller  tall bent hood, long cloak, a live ember over his palm
   chanter   round and wide, big shoulder cape, swinging censer  mender     bent over with a hump, bandaged face, flask of green light
-  summoner  a crown of three lit candles, wisps circling it     deacon     tall gold-edged mitre, plain dark cassock, stole, scepter
-  Acolyte   tall, pale and plain, a glowing branding iron
+  summoner  a crown of three lit candles, making a wisp           deacon     tall gold-edged mitre, plain dark cassock, stole, scepter
+  Acolyte   pale and plain, a great bowl of ash
 ROUND 2 (owner, Dec 16 18:13): the censer and the mender's book didn't read (a 5 px book is just a box): the censer hangs clear of him at
 twice the size with smoke, the mender holds a lit flask. Two torches was one too many: the ashcaller whirls ash, the summoner has wisps.
 The deacon was "too samey" with Malrec: he keeps the hat, loses the gold-trimmed cloak and red robe, and the pole is a short scepter.
@@ -50,6 +50,10 @@ ACO['A'] = ACO['C'] = [
     "........kkk........", ".......kHaak.......", "......kHaaadk......", ".....kHaaaaadk.....", ".....kHdddddak.....", ".....kafefefdk.....", ".....kafffffdk.....", ".....kdafffadk.....", "....kBBCdddBBbk....", "...kCBBBBBBBBBbk...", "...kbkBbkBkbBkbk...", "....kHaaaaaaadk....", "....kHaaaaaaadk....", "....kHrrrrrrrdk....", "....kHaaadaaadk....", "....kHaaadaaadk....", "....kHaadadaadk....", "....kHaadadaadk....", "...kHaaadadaaadk...", "...kHaaadadaaadk...", "...kHaadaaadaadk...", "...kDddDdddDddDk...", "....kkuukkkuukk....", "......kk...kk......"]
 ACO['B'] = [
     "........kkk........", ".......kHaak.......", "......kHaaadk......", ".....kHaaaaadk.....", ".....kHfffffak.....", ".....kafefefdk.....", ".....kafffffdk.....", ".....kdfffffdk.....", "...kkHaadddaadkk...", "..kHaaaaaaaaaaadk..", ".kHaadkaaaaaakaadk.", ".kHadkkHaaaadkkadk.", ".kdddk.kHaadk.kdddk", ".kZkzk.kHaadk.kzkZk", "..Z.z...kaadk..z.Z.", ".......kaaadk......", "......kHaadk.......", ".....kaadZk........", "....kdaZzk.........", ".....ZzZz.Z........", "...zZ.Zz.z.........", "..z..z..Z.........."]
+ACO['D'] = ACO['A']; ACO['E'] = [
+    "........kkk........", ".......kHaak.......", "......kHaaadk......", ".....kHaaaaadk.....", ".....kHdddddak.....", ".....kafefefdk.....", ".....kafffffdk.....", ".....kdafffadk.....", "....kBBCdddBBbk....", "...kCBBBBBBBBBbk...", "...kbkBbkBkbBkbk...", "....kHaaaaaaadk....", "....kHrrrrrrrdk....", "....kHaaadaaadk....", "....kHaadadaadk....", "...kHaaadadaaadk...", "...kHaaadadaaadk...", "...kHaadaaadaadk...", "...kDddDdddDddDk...", "....kkuukkkuukk....", "......kk...kk......"]
+# Round 4 (owner, Dec 16 18:31: "the bowl of ash is the better direction", the iron "doesn't really make sense"): D = the bowl hugged in front, he
+# scoops a fistful and throws it; E = carries the bowl over his head, ash pouring off the rim all round him like a veil.
 LOOK['acolyte'] = ACO['A']
 GOLD = dict(y='#c9a227', Y='#f0d070', o='#7a5a1a')
 EXTRA = {'ashcaller': dict(a='#6a666c', H='#98929a', d='#45434b', t='#b0562c'), 'chanter': dict(a='#48427a', H='#6e66a6', d='#2c2850', t='#9a94b4'),
@@ -64,7 +68,7 @@ CENS = ["...n...", "..nNn..", ".nNNNn.", "nGgGgGn", "ngGgGgn", ".nnnnn.", "..nnn
 BELL = ["..o..", "..o..", ".nNn.", ".nNn.", ".nNn.", "nNNNn", "nnnnn"]
 VIAL = [".oo.", ".ww.", "wjjw", "wJjjw"[:4], "wjjw", ".ww."]
 WISP = ["..F..", ".FFF.", "FkWkF", "FWWWF", ".FFF."]
-TAKE = {'chanter': 'A', 'acolyte': 'A'}                    # A = censer, B = handbell
+TAKE = {'chanter': 'A', 'acolyte': 'E', 'summoner': 'A'}                    # A = censer, B = handbell
 
 
 def grid(rows, w): return {(x - w // 2, y - len(rows) + 1): c for y, r in enumerate(rows) for x, c in enumerate(r) if c != '.'}
@@ -117,14 +121,19 @@ def frame(k, i):
         px[(hx - 1 + f, hy - 3)] = 'J'
         for j in range(3):
             t = (j / 3 + i / 12) % 1; px[(hx - 1 + round(math.sin(t * 7 + j) * 1.6), hy - 8 - round(t * 7))] = 'J' if t < 0.4 else 'j'
-    if k == 'summoner':                                # round 2: both arms up, two candle wisps circling his crown
-        px.update(arm((-5, T + 12), (-9, T + 11), (-10, T + 8))); px.update(arm((5, T + 12), (9, T + 11), (10, T + 8)))
-        for o in (0, math.pi):
-            a = ph + o; x, y = round(13 * math.cos(a)), T + 2 + round(4 * math.sin(a)); wisp = rim(stamp(WISP, x - 2, y - 2))
-            for j in (1, 2, 3):
-                b = a - 0.28 * j - 0.1; wisp.setdefault((round(13 * math.cos(b)), T + 3 + round(4 * math.sin(b))), 'F' if j < 3 else 'g')
-            for q, c in wisp.items():
-                if math.sin(a) > 0 or q not in px: px[q] = c       # in front of him on the near half, behind on the far half
+    if k == 'summoner':                                # round 3 (owner, Dec 16 18:31: the spinning fire belongs to Malrec): he makes a wisp
+        big = [["..F..", ".FWF.", ".FFF."], WISP, ["...F...", "..FFF..", ".FFWFF.", "FFkWkFF", "FWWWWWF", "FFWWWFF", ".FFFFF."]]
+        if TAKE[k] == 'A':                             # cupped between both raised hands it grows from a spark to a wisp, then flies up and away
+            px.update(arm((-5, T + 12), (-9, T + 9), (-7, T + 3 - (i > 8)))); px.update(arm((5, T + 12), (9, T + 9), (7, T + 3 - (i > 8))))
+            if i < 10:
+                g = big[0] if i < 3 else big[1] if i < 6 else big[2]; y = T - 4 - len(g) - max(0, i - 8) * 4; px.update(rim(stamp(g, -(len(g[0]) // 2), y)))
+            for j in range(6):                         # motes drawn in from his hands and candles
+                t = (j / 6 + i / 12) % 1; sx = 1 if j % 2 else -1; px.setdefault((sx * round(11 * (1 - t)), T - 2 - round(4 * t) - j % 3), 'G' if t > 0.5 else 'g')
+        else:                                          # his three candles' flames hop up as little wisps, one after another, and land again
+            px.update(arm((-5, T + 12), (-9, T + 11), (-10, T + 7))); px.update(arm((5, T + 12), (9, T + 11), (10, T + 7)))
+            for j, x in enumerate((-3, 0, 3)):
+                t = ((i - j * 4) % 12) / 12; hop = math.sin(min(1, t * 1.6) * math.pi) if t < 0.625 else 0
+                if hop > 0.05: px.update(rim(stamp(WISP, x - 2 + round((x or -1) * hop * 2), T - 4 - round(hop * 9))))
     if k == 'deacon':                                  # round 2: a short gold scepter, not a mace on a pole
         hx, hy = -10, T + 13; px.update(rim({(hx, y): 'o' for y in range(hy - 5, hy + 3)})); px.update(rim(stamp([".Y.", "yYy", "yry", "yYy", ".o."], hx - 1, hy - 10)))
         px.update(arm((-6, T + 12), (hx, hy)))
@@ -136,6 +145,27 @@ def frame(k, i):
         for j in range(3):
             t = (j / 3 + i / 12) % 1; px.setdefault((hx + round(math.sin(t * 6 + j) * 1.6), T - 3 - round(t * 7)), 'Z' if t < 0.5 else 'z')
         t = (i / 12) % 1; px.setdefault((hx - 3, T + 4 + round(t * 12)), 'G' if t < 0.4 else 'g')
+    if k == 'acolyte' and TAKE[k] in 'DE':
+        big = ['nnnnnnnnnnn', 'nNNNNNNNNnn', '.nNNNNNNnn.', '..nNNNNnn..', '...nnnnn...']; heap = ['....ZZZ....', '..ZlZZZzZ..', '.ZZZgZZZzzz']
+        if TAKE[k] == 'D':                             # scoop (0-3), arm back (4-5), throw (6-8): the ash flies in an arc and settles
+            by = T + 15; px.update(rim(stamp(heap, -7, by - 3))); px.update(rim(stamp(big, -7, by))); px[(4, by + 1)] = px[(4, by + 2)] = 's'
+            hand = [(-5, by - 2), (-5, by - 2), (-5, by - 3), (-5, by - 3), (-9, by - 8), (-9, by - 9), (-14, by - 6), (-14, by - 5), (-13, by - 3), (-10, by - 2), (-7, by - 2), (-5, by - 2)][i]
+            px.update(arm((-5, T + 11), ((-5 + hand[0]) // 2 - 1, (T + 12 + hand[1]) // 2), hand))
+            if 4 <= i <= 5: px[(hand[0], hand[1] - 1)] = 'Z'; px[(hand[0] - 1, hand[1] - 1)] = 'z'
+            if 6 <= i:
+                a = i - 5
+                for j in range(16):
+                    x = -14 - round(a * (0.5 + (j * 7 % 11) * 0.22)); y = by - 7 + round((j * 5 % 7) * 0.8 - a * (0.3 + j % 3 * 0.4) + a * a * 0.4)
+                    if y <= 0 and (x, y) not in px: px[(x, y)] = 'ZzlZ'[j % 4] if j % 7 else 'g'
+        else:                                          # both arms up, the rim spilling on both sides
+            by = T - 4
+            for sx in (-1, 1): px.update(arm((sx * 5, T + 10), (sx * 8, T + 5), (sx * 5, by + 4)))
+            px.update(rim(stamp(heap, -5, by - 3))); px.update(rim(stamp(big, -5, by)))
+            for sx in (-1, 1):
+                for j in range(3):
+                    for y in range(by + 1 + j, 1):
+                        if (y * 5 + j * 3 - i) % (3 + j) < 2: px.setdefault((sx * (7 + j + (y - by) // 9), y), 'Z' if (y + i + j) % 3 else 'l' if y < by + 8 else 'z')
+                for j in range(5): px.setdefault((sx * (7 + j), 0), 'Z' if (j + i // 3) % 2 else 'z')
     if k == 'acolyte' and TAKE[k] == 'C':              # ash runs over the urn's lip and heaps by his feet
         for y in range(T + 13, 0): px[(-7 - (y - T > 15), y)] = 'Zz'[(y + i) % 3 == 0]; px[(-8 - (y - T > 15), y)] = 'zZ'[(y + i) % 4 == 0]
         for x, y in ((-12, 0), (-11, 0), (-10, 0), (-9, 0), (-8, 0), (-7, 0), (-6, 0), (-10, -1), (-9, -1), (-8, -1), (-7, -1)): px[(x, y)] = 'Zz'[(x + y) % 3 == 0]

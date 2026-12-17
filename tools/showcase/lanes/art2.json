@@ -3,84 +3,56 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.634",
+   "version": "v0.637",
    "date": "2026-12-16",
    "lane": "art2",
-   "tag": "Chapel cult, new looks",
-   "file": "v0.634-cult-acolyte-abc.gif",
-   "title": "PICK: the Ashen Acolyte, three new ideas",
-   "note": "Not in the game. The hole with fire is gone, and so is the idea that he is made of embers. A: a monk with a red-hot branding iron. In the game he is the one who burns a ring of fire under your feet, so you would see where it comes from. B: an empty robe with nobody in it, trailing off into smoke. C: a monk pouring ash out of a bowl.",
+   "tag": "Malrec, new looks",
+   "file": "v0.637-malrec-looks.gif",
+   "title": "PICK: a bigger Malrec, three takes",
+   "note": "Not in the game. He keeps the pointed hood, the eye, the gold and the red robe. The staff and lantern are gone, and he is about a quarter taller and much wider. He is still a hollow robe, so these are empty sleeves, no hands. A: your idea, arms up with two fires circling him. B: arms folded, a wheel of candles turning behind his head. C: four sleeves with a flame over each.",
    "wide": true,
    "ask": [
-    "A, B or C? I'd go A: it explains his fire ring. B looks great too, but it sits close to the Weeping Bride."
+    "A, B or C? I'd go A. You can mix too, like A with B's candles coming out at half health."
    ]
   },
   {
-   "version": "v0.634",
+   "version": "v0.637",
    "date": "2026-12-16",
    "lane": "art2",
-   "tag": "Chapel cult, new looks",
-   "file": "v0.634-cult-round2.gif",
-   "title": "DRAFT round 2: the whole cult, your notes in",
-   "note": "Not in the game. Ashcaller: ash and embers whirl up out of his palm, no torch. Chanter: a bigger smoking incense burner, held clear of him. Mender: a flask of green healing light in place of the book. Summoner: both arms up with two wisps circling his crown. Deacon: keeps the hat, but a plain dark robe, a cream stole and a short scepter. Ashen Acolyte: redrawn from scratch, see the pick above; take A stands in here.",
+   "tag": "Malrec, new looks",
+   "file": "v0.637-malrec-attack.gif",
+   "title": "IDEA: an attack only he has",
+   "note": "A sketch, not in the game. He pulls both fires in tight, throws his sleeves wide, and they sweep out around the room and swing back. You'd step through the gap between them, once going out and once coming back.",
    "wide": true,
    "ask": [
-    "Anyone in 1 to 6 still not right? Say the number. Everyone else I'll call passed."
+    "Does this feel like his big move? If yes, we work out damage and speed later."
    ]
   },
   {
-   "version": "v0.634",
+   "version": "v0.637",
    "date": "2026-12-16",
    "lane": "art2",
    "tag": "Chapel cult, new looks",
-   "file": "v0.634-cult-chanter-ab.gif",
-   "title": "PICK: what the chanter holds",
-   "note": "A is an incense burner on chains, the thing you couldn't make out, drawn bigger. B is a handbell he rings as he chants.",
+   "file": "v0.637-cult-acolyte-bowl.gif",
+   "title": "PICK: the Ashen Acolyte with the bowl of ash",
+   "note": "Not in the game. D: he scoops a fistful and throws it at you. E: he carries the bowl over his head and the ash pours down around him like a veil.",
    "wide": true,
    "ask": [
-    "A or B? I'd go A: the Bellringer boss already owns bells."
+    "D or E? I'd go E: nobody else has that outline.",
+    "Can he keep his fire ring if it comes from the ash? He scatters it in a circle and it flares up. Then no fight changes. Giving it to the ashcaller would put a fire ring in every camp, since he is a common monster."
    ]
   },
   {
-   "version": "v0.633",
+   "version": "v0.637",
    "date": "2026-12-16",
    "lane": "art2",
    "tag": "Chapel cult, new looks",
-   "file": "v0.633-zealot2-walk.gif",
-   "title": "DRAFT round 2: the zealot walking, 8 directions",
-   "note": "Not in the game. The sickle now tips away from him at the same slant in every direction, east and west included. Short ragged robe, torn black cape, and real legs, so he strides now.",
+   "file": "v0.637-cult-summoner.gif",
+   "title": "PICK: the summoner without the spinning fire",
+   "note": "Not in the game. That goes to Malrec now. A: sparks gather between his hands and grow into a wisp, which flies off. B: his candle flames hop up as little wisps, one after another.",
+   "wide": true,
    "ask": [
-    "Is the sickle right going east and west now? If yes, helpers draw everyone you pass in 8 directions."
-   ]
-  },
-  {
-   "version": "v0.633",
-   "date": "2026-12-16",
-   "lane": "art2",
-   "tag": "Chapel cult, new looks",
-   "file": "v0.633-zealot2-stand.gif",
-   "title": "DRAFT: the zealot's idle",
-   "note": "He breathes and rolls the sickle in his hand. Plays in every direction."
-  },
-  {
-   "version": "v0.633",
-   "date": "2026-12-16",
-   "lane": "art2",
-   "tag": "Chapel cult, new looks",
-   "file": "v0.633-zealot2-attack.gif",
-   "title": "DRAFT round 2: the zealot's chop",
-   "note": "Same chop and timing as before, now with a step into it and the cape flying back."
-  },
-  {
-   "version": "v0.633",
-   "date": "2026-12-16",
-   "lane": "art2",
-   "tag": "Chapel cult, new looks",
-   "file": "v0.633-zealot2-ingame.mp4",
-   "title": "DRAFT round 2: the zealot in a real fight",
-   "note": "The real game, true speed. Not in your game yet.",
-   "ask": [
-    "Should each cultist move in their own way too? The mender shuffling bent over, the deacon slow and heavy, the Acolyte gliding on its smoke. I'd do it: you could tell them apart even from far away."
+    "A or B? I'd go A: you see him summoning."
    ]
   }
  ],
