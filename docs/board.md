@@ -178,6 +178,7 @@ Older entries are in `docs/archive.md` (Desk trim, Dec 14).
 
 ## Changelog
 Last 15 entries, newest first; older ones are in `docs/archive.md`.
+- **v0.629** **The Weeping Bride's claws come out and swipe in one fast motion** (Art 2, BRIDE1, owner); the fen zealot in 8 directions as a draft, showcase only (M8).
 - **v0.628** **The PC layout is live for everyone with a mouse; hover a spell to see what it does** (Code, UI3, owner's OK): card on the bar and on the Spells page, Shift for the rules; Back / Next stay off on PC (Tab). Code's board trimmed to what's open. **A failed download fixes itself** (LOAD1, owner's crash): the script at the top of `index.html` refetches the missing file past the cache and reloads once, then shows a Try again message naming it; Play says Loading… until `main.js` reaches its last line (`__boot.ready`). **Walk under the smith's awning** (AWN1, owner): `OBJECT_HIT.forge`.
 - **v0.627** **Longer music, each area its own** (Sound chat, MUS1, owner): all seven pieces redone at 2 to 4 minutes; new songs for Wolfwood and the rat tunnel, an organ for the chapel, a darker graveyard.
 - **v0.624** **The last ten classes' skills in 8 directions, draft** (Art 1, P8b, 6 helpers): showcase only.
@@ -192,4 +193,3 @@ Last 15 entries, newest first; older ones are in `docs/archive.md`.
 - **v0.606** **An FPS counter in the minimap's corner; talks close when you walk away, start over, and never repeat in the chat** (Code, FPS1, TLK1, owner): see the cards.
 - **v0.605** **A guest's stuns, roots and sleeps always stick; what teammates can't see, audited** (Code, MP1): see the card. Lay on Hands shows a whole number.
 - **v0.603** **The wizard tutorial is live for every new character** (Code, TU1, owner's OK): new tour order, the bank pops open for a quick look, nobody else talks during the intro.
-- **v0.610** **Taunt from behind hits the front of the shield** (Art 1, owner).
