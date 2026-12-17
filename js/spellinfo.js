@@ -109,7 +109,7 @@ function spellInfo(a,o){
     if(ax)row('Attack slow','attacks '+Math.round((1-1/ax)*100)+'% slower (swing every '+siSec(MOBX.atk*ax)+' instead of '+siSec(MOBX.atk)+')');
     if(a.aslow)rules.push('Also slows its spellcasting by as much.');
     if(a.dmg){const hv=v('dmg');hitRow('Damage',hv);main=siRoll(hv,ROLL.hit)+' + '+main;}
-    if(a.bow)rules.push('A bow shot (with no bow, a thrown bola: same numbers).');
+    if(a.bow)rules.push('A bow shot (with no bow, a thrown rock: same numbers).');
     if(a.dot){const per=v('dot'),tk=siTicks(dur,DOT_TICK,DOT_TICK);row('Damage per tick',siRoll(per,ROLL.soft));total=siN(per*tk);row('Total','≈'+total+' over the snare ('+tk+' ticks)');main+=', '+siRoll(per,ROLL.soft)+'/tick ×'+tk;rules.push('Also ticks like a DoT while the snare holds (its own DoT: stacks with your others).');}
     if(a.thorns){const tv=gp(a.thorns);rules.push('Thorns: '+siN(tv)+' every '+DOT_TICK+'s while it walks (not while it stands and swings).');}
     if(a.splash)rules.push('Also '+(a.kind==='slow'?'slows':'snares')+' every mob within '+siTiles(a.splash)+' of your target'+(a.splashX?' for '+siPct(a.splashX)+' as long':'')+'.');

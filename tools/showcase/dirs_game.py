@@ -1,4 +1,5 @@
-"""Films a class in 8 directions in the real game, laid out like a compass (north on top), for P8 reviews.
+"""Films a class in 8 directions in the real game, for P8 reviews: two big cards a row (owner, Dec 16: the old 3x3 compass was
+too small on a phone), each cropped close round him and his enemy. Rows: w e, nw ne, sw se, n s.
 Run: python3 tools/showcase/dirs_game.py <class> <weapon|-> <offhand|-> <version tag> [draft player_dirs.js] [mob]
 -> <tag>-<class>-walk.gif, -attack.gif (true speed), -attack-slow.gif. A draft file is swapped in without touching the game."""
 import base64, io, os, sys
@@ -7,21 +8,21 @@ from playwright.sync_api import sync_playwright
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); CLS, WID, OH, TAG = sys.argv[1:5]; WID, OH = WID.strip('-'), OH.strip('-')
 DRAFT = sys.argv[5] if len(sys.argv) > 5 and sys.argv[5] != '-' else None; MOB = sys.argv[6] if len(sys.argv) > 6 else 'cskel'
 FAR, CASTS = int(os.environ.get('FAR', 0)), int(os.environ.get('CASTS', 1)); CALM = int(os.environ.get('CALM', 0))   # FAR: enemy this many px away (archers); CASTS: attacks in a row (combos); CALM: the Bard's lute walk only; SPELL: cast this ability id instead of the main attack (env); SONGS=smend,dirge: songs already playing (Crescendo needs one); PET: the class's first pet stands this many px away toward the enemy before each cast (Detonate needs one)
-W, H, S, N = (110, 112, 2, 34) if FAR else (76, 68, 3, 6 + 28 * CASTS); w, h, s = 36, 36, 6
+W, H = (int(x) for x in os.environ.get('BOX', '78x70' if FAR else '58x52').split('x')); N = int(os.environ.get('N', 34 if FAR else 6 + 28 * CASTS)); S = max(4, 700 // (2 * W)); w, h, s = 36, 36, 8   # BOX=84x80: a wider crop (area effects); N: frames filmed. Misses are off while filming (a leap that misses stays put)
 WALK = """([cls,wid,oh,W,H])=>{const out={},c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  for(const v of P8_KEYS){const im=p8Img(v,{cls:cls,w:wid,oh:oh,ch:'',hd:'',lg:'',fightT:window.CALM?null:time});out[v]=[im.steps[0],im,im.steps[1],im].map(q=>{g.fillStyle='#7a8a5c';g.fillRect(0,0,W,H);
   const x=W>>1,y=H-7;g.fillStyle='#5c6a44';g.fillRect(x-4,y-1,9,1);g.drawImage(q.c,x-(q.w>>1),y-q.h+(q.by||0)+1);return c.toDataURL()})}return out}"""
-FIGHT = """([mob,wid,oh,W,H,N,FAR])=>{const G=__game,P=G.player;simState.busy=true;const out={};
+FIGHT = """([mob,wid,oh,W,H,N,FAR])=>{const G=__game,P=G.player;simState.busy=true;resistChance=()=>0;const out={};
  const D={nw:[-1,-1],n:[0,-1],ne:[1,-1],w:[-1,0],e:[1,0],sw:[-1,1],s:[0,1],se:[1,1]};
  inv.equip={};if(wid)inv.equip.weapon=wid;if(oh)inv.equip.offhand=oh;P.fightT=time;const cv=document.getElementById('cv')||document.querySelector('canvas');
  for(const v in D){const[dx,dy]=D[v],n=Math.hypot(dx,dy);mobs.length=0;parts.length=0;floats.length=0;
   P.x=312;P.y=146;P.tx=null;P.pose=null;P.cds={};P.gcd=0;P.dead=0;P.p8v=v;P._p8x=null;P.target=null;P.cast=null;P.mp=999;P.dir=dx<0?-1:1;P.songs=(window.SONGS||'').split(',').filter(Boolean);
   const m=G.arenaMob(mob,7,0,0),r=FAR||reachOf(m)-0.5;m.hx=m.x=P.x+dx/n*r;m.hy=m.y=P.y+dy/n*r;m.maxhp=m.hp=9999;m.state='chase';m.dir=dx>0?-1:1;m.threat={p:999,pet:0};P.target=m;
-  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;out[v]=[];const seen=[];let leap=null;const X0=P.x,Y0=P.y; // leap: a dash skill travels to an enemy that stays put, filmed from where he started
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;out[v]=[];const seen=[],mx=dx/n*r/2,my=dy/n*r/2;let leap=null;const X0=P.x,Y0=P.y; // leap: a dash skill or a hop back travels to an enemy that stays put, filmed from where he started
   const tick=()=>{m.atk=99;P.hp=maxHP(P.lvl);time+=1/30;update(1/30);if(leap){m.x=leap[0];m.y=leap[1]}else{m.x=P.x+dx/n*r;m.y=P.y+dy/n*r}render()};
   for(let i=0;i<10;i++){P.gcd=9;tick()}floats.length=0;
-  for(let i=0;i<N;i++){if(i>=6&&(i-6)%28===0){P.gcd=0;P.cds={};{const A0=ABI[window.SPELL||loadout[0]];if(window.SET)Object.assign(A0,window.SET);if(A0.dash)leap=[m.x,m.y];if(window.PET){raisePet(AB.find(b=>b.kind==='pet').pet);pet.x=P.x+dx/n*window.PET;pet.y=P.y+dy/n*window.PET;parts.length=0}cast(A0,true)}}tick();const q=p8Pose(null,false);if(i>=6)seen.push(q?q.beat:'-');
-   g.drawImage(cv,Math.round((Math.round(leap?X0:P.x)-(W>>1)-camX)*S),Math.round((Math.round(leap?Y0:P.y)-8-(H>>1)-camY)*S),W*S,H*S,0,0,W,H);out[v].push(c.toDataURL())}
+  for(let i=0;i<N;i++){if(i>=6&&(i-6)%28===0){P.gcd=0;P.cds={};{const A0=ABI[window.SPELL||loadout[0]];if(window.SET)Object.assign(A0,window.SET);if(A0.dash||A0.back)leap=[m.x,m.y];if(window.PET){raisePet(AB.find(b=>b.kind==='pet').pet);pet.x=P.x+dx/n*window.PET;pet.y=P.y+dy/n*window.PET;parts.length=0}cast(A0,true)}}tick();const q=p8Pose(null,false);if(i>=6)seen.push(q?q.beat:'-');
+   g.drawImage(cv,Math.round((Math.round((leap?X0:P.x)+mx)-(W>>1)-camX)*S),Math.round((Math.round((leap?Y0:P.y)+my)-10-(H>>1)-camY)*S),W*S,H*S,0,0,W,H);out[v].push(c.toDataURL())}
   out[v+'_d']=seen.join('')+' '+P.p8v+' hit '+Math.round(m.maxhp-m.hp)}
  return out}"""
 def gif(fr, path, ms):
@@ -33,11 +34,11 @@ def gif(fr, path, ms):
     q[0].save(path, save_all=True, append_images=q[1:], duration=ms, loop=0)
 
 
-GRID = [['nw', 'n', 'ne'], ['w', None, 'e'], ['sw', 's', 'se']]
+GRID = [['w', 'e'], ['nw', 'ne'], ['sw', 'se'], ['n', 's']]
 
 
 def compass(d, i, W, H, S, bg):
-    c = Image.new('RGB', (W * 3 + 2, H * 3 + 2), bg)
+    c = Image.new('RGB', (W * 2 + 1, H * 4 + 3), bg)
     for y, r in enumerate(GRID):
         for x, v in enumerate(r):
             if v: c.paste(d[v][i], (x * (W + 1), y * (H + 1)))

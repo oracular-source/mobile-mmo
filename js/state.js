@@ -62,7 +62,7 @@ const saveBank=()=>store.set('ashfen-bank',{v:1,slots:bank.slots});
 inv.over=(function(){try{const v=store.get(KEY('inv'),null);return v&&Array.isArray(v.over)?v.over.filter(o=>o&&ITEMS[o.id]):[]}catch(e){return []}})();
 const saveInv=()=>{if(inv.over.length&&typeof drainOver==='function')drainOver();store.set(KEY('inv'),{v:1,bags:inv.bags,equip:inv.equip,copper:inv.copper,ench:inv.ench,lv:inv.lv,dust:inv.dust,over:inv.over})};
 // Starting kit (owner, Nov 29): everyone starts bare-handed, the Ranger too. Without a bow his bow skills are thrown
-// versions with the same numbers (Shoot a rock, Volley a handful of rocks, Ensnaring Shot a bola; looks in js/anim.js);
+// versions with the same numbers (Shoot a rock, Volley a handful of rocks, Ensnaring Shot a hard throw from the knee; looks in js/anim.js);
 // his first bow switches him to arrows. Rangers who already have the old Frayed Shortbow keep it. STARTER stays (empty)
 // for the sim, which resets to it.
 const STARTER={};

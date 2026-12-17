@@ -4,6 +4,9 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 16',items:[
+    'Every Rogue, Monk and Bard skill now has its own move in all 8 directions: the Rogue sheathes a dagger before throwing a knife, the Monk\'s kicks land on the enemy, and the Bard strums to start each song.',
+    'The Shaman plants the Venom Totem with both hands.',
+    'A Ranger\'s Disengage no longer leaves blue sparkles on the ground.',
     'The Weeping Bride no longer stops to show you her claws: they come out and swipe in one fast motion.',
     'Playing on a computer? The game has its own layout now: all 8 spells in one bar at the bottom, your health and target top left, chat bottom left. B or C opens your gear and bags as a panel on the right, so you can keep playing beside it.',
     'On a computer, hover a spell or an item to see what it does, and hold Shift for more. Right-click puts an item on or takes it off. Settings has a UI size slider.',

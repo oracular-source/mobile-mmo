@@ -281,7 +281,6 @@ function fxTick(dt){
     else if(f.k==='hands')handsTick(f);
     else if(f.k==='howl')howlTick(f,dt);
     else if(f.k==='sbolt')boltTick(f);
-    else if(f.k==='bola'&&f.t>f.fl+(f.o?0.5:0)&&(f.m.dead||!(f.m.snare>0)))f.t=f.life; // the cord falls away when the snare ends
     else if(f.k==='frag'){if(f.y<f.gy)f.ang+=f.va*dt;f.vy+=160*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.y>f.gy){f.y=f.gy;f.vy*=-0.35;f.vx*=0.5}}
     if(f.stay&&(zoneId!==f.z||mobs.some(o=>o.type===f.type&&!o.dead)))f.t=f.life; // a body that stays goes once you leave the area or it stands again
     if(f.t>=f.life)fxo.splice(i,1)}}
@@ -297,6 +296,7 @@ function boneEnd(f,x,y){sfxMove('bone_hit',{x:x,y:y}); // sound: it cracks and s
 // the room's light like the mobs do.
 function fxDraw(){
   fxo.forEach(f=>{
+    if(f.k==='ice'){iceDraw(f,false);return}
     if(f.k==='linger'){drawSprite(f.im,Math.round(f.x),Math.round(f.y)+1,f.dir,0,false);return}
     if(f.k==='crack'){const p=f.t/f.life;lx.fillStyle='#0e0b09';lx.globalAlpha=Math.max(0,1-p*p);
       f.seg.forEach(([cx,cy,len])=>{const n=Math.round(len*Math.min(1,p*4));for(let j=2;j<n;j++)lx.fillRect(Math.round(f.x+cx*j),Math.round(f.y+cy*j),1,1)});lx.globalAlpha=1}
@@ -327,7 +327,7 @@ function fxDrawLit(){
     boneGlow(bx,by,5+p*5,0.12+p*0.18);
     if(Math.random()<(0.3+p*0.5)*fk){const a=fr(0,6.3),r=fr(8,14);parts.push({x:bx+Math.cos(a)*r,y:by+Math.sin(a)*r,vx:-Math.cos(a)*r*2.5,vy:-Math.sin(a)*r*2.5,t:0,life:0.35,col:'#b48cff'})}
     drawBone(bx,by,(-0.6-p*0.7)*m.dir,12)}
-  fxo.forEach(f=>{if(f.k==='wake')wakeDraw(f);else if(f.k==='sink')sinkDraw(f);else if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='knife')knifeDraw(f);else if(f.k==='rvol')rockVolleyDraw(f);else if(f.k==='avol')arrowVolleyDraw(f);else if(f.k==='bola')bolaDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f);else if(f.k==='imp')impDraw(f);else if(f.k==='sbolt')boltDraw(f)});
+  fxo.forEach(f=>{if(f.k==='wake')wakeDraw(f);else if(f.k==='sink')sinkDraw(f);else if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='knife')knifeDraw(f);else if(f.k==='rvol')rockVolleyDraw(f);else if(f.k==='avol')arrowVolleyDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f);else if(f.k==='imp')impDraw(f);else if(f.k==='sbolt')boltDraw(f)});
   fxo.forEach(f=>{
     if(f.k==='bone'){const pos=q=>{const p=Math.min(1,q/f.life);return[f.x0+(f.tx-f.x0)*p,f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*14]};
       const p=Math.min(1,f.t/f.life),[bx,by]=pos(f.t);
@@ -385,9 +385,12 @@ function monkRise(o,P,split){const k=split&&P&&P.ps?'ps':'fdup';if(P&&P[k])o.pos
 // A hop drawn in 8 directions (arm.sk[id].hop = seconds in the air: the Ranger's Disengage) glides the whole way instead.
 function leapOff(o){const p=o.pose,h=p&&p.from&&p.ab&&p8Own(o.cls||CLS,p.ab)&&PLAYER_DIRS[o.cls||CLS].arm.sk[p.ab].hop;
   if(h){const f=Math.max(0,1-(time-p.t0)/h);return f?{dx:Math.round((p.from.x-o.x)*f),dy:Math.round((p.from.y-o.y)*f),up:Math.round(Math.sin(Math.PI*f)*6)}:null} // up: off the ground, his shadow stays down
-  const d=PLAYER15[o.cls||CLS],tr=p&&p.from&&d&&d.tr&&d.tr[p.k];if(!tr)return null;
+  // A kick drawn in 8 directions stops at the enemy: he is drawn a few pixels back while the leg is out (arm.mv[k].so: how much of it
+  // per beat, f, and the pixels per view, d), so the foot meets the body instead of going through it. Looks only.
+  const d=PLAYER15[o.cls||CLS],tr=p&&p.from&&d&&d.tr&&d.tr[p.k],K=p&&P8_ON&&typeof PLAYER_DIRS!=='undefined'&&PLAYER_DIRS[o.cls||CLS],M=K&&K.arm.mv&&K.arm.mv[p.k],so=M&&M.so;if(!tr&&!so)return null;
   const T=p.T||poseT(o.cls||CLS,p.k)||[];let e=time-p.t0,i=0;while(i<T.length&&e>=T[i]){e-=T[i];i++}
-  const f=tr[i]||0;if(!f)return null;return{dx:Math.round((p.from.x-o.x)*f),dy:Math.round((p.from.y-o.y)*f)}}
+  const f=tr&&tr[i]||0,b=so&&so.f[i]||0,q=b&&so.d[o.p8v]||[0,0];if(!f&&!b)return null;
+  return{dx:Math.round((f?(p.from.x-o.x)*f:0)+q[0]*b),dy:Math.round((f?(p.from.y-o.y)*f:0)+q[1]*b)}}
 const RSHOT=[0.13,0.16]; // a Ranger's bow shot: a longer draw so it can be seen, then the release (looks only; the hit is the same)
 // Which drawing a skill plays in 8 directions: its id, or a level 10+ upgrade's own (Whirlwind spins, plain Cleave doesn't).
 function skillMove(a){if(a.id==='cleave'&&a.threatX||a.id==='dstrike'&&a.radius>30)return 'whirl'; // Whirlwind, Divine Storm
@@ -399,6 +402,18 @@ function spellMove(cls,id){return p8Own(cls,id)?PLAYER_DIRS[cls].arm.sk[id].T:nu
 // A Bard with a lute keeps it in his hands for a whole song move, even mid-fight (js/render.js p8Gear draws his playing set until
 // strumT; without a lute it changes nothing). An attack ends it at once. o: you or another player.
 function songHold(o,cls,id,T){const L=PLAYER_DIRS[cls].L,K=L&&L.arm&&L.arm.sk;if(K&&K[id])o.strumT=time+T.reduce((a,b)=>a+b,0)}
+// Frost Nova's ice (owner, Dec 16): as the staff lands, two rings of ice spikes burst out of the ground round him, the inner one
+// first, stand a moment while everything near is frozen, then sink and crumble. back: the half behind him, drawn under everyone
+// (js/render.js, with the ground circles); the near half goes over them. Looks only.
+function iceRing(x,y,r,wait){fxo.push({k:'ice',x:x,y:y,r:r,t:-(wait||0),life:0.95})}
+function iceDraw(f,back){if(f.t<0)return;const C=['#12202f','#4f86c6','#9fd4f5','#eefaff'];
+  for(const[q,n,h0,at]of[[0.5,9,6,0],[0.92,16,9,0.09]])for(let i=0;i<n;i++){const a=(i+(q>0.6?0.5:0))/n*Math.PI*2,j=(i*7+(q>0.6?3:0))%5,rr=f.r*q*(0.94+j*0.03),
+      x=Math.round(f.x+Math.cos(a)*rr),y=Math.round(f.y+Math.sin(a)*rr*0.62);if(back!==(y<f.y))continue;
+    const t=f.t-at-j*0.008;if(t<0)continue;const up=Math.min(1,t/0.07),down=Math.max(0,Math.min(1,(t-0.5)/0.28)),h=Math.round((h0+j%3)*up*(1-down));
+    if(h<1)continue;const tilt=Math.cos(a)>0.35?1:Math.cos(a)<-0.35?-1:0; // they lean outward, away from him
+    for(let k=0;k<=h;k++){const w=k>h*0.66?0:1,o=Math.round(tilt*k/4),X=x+o,Y=y-k;lx.fillStyle=C[0];lx.fillRect(X-w-1,Y,w*2+3,1);if(k===h){lx.fillRect(X,Y-1,1,1)}
+      lx.fillStyle=C[2];lx.fillRect(X-w,Y,w*2+1,1);lx.fillStyle=C[3];lx.fillRect(X-w,Y,1,1);if(w){lx.fillStyle=C[1];lx.fillRect(X+w,Y,1,1)}}
+    if(down>0&&down<1){lx.fillStyle=C[3];lx.fillRect(x-2+j,y-Math.round(h*0.5)-2,1,1);lx.fillRect(x+2-j%3,y+1,1,1)}}}
 // A spell's own move lights the weapon's tip through its wind-up like any cast, when its drawing asks for it (sk[id].glow).
 // rel: the light peaks this many seconds in, when the wind-up is more than one beat (Detonate's closing fist); else after the first beat.
 function spellLight(o,cd){const p=o.pose,K=PLAYER_DIRS[o.cls||CLS].arm.sk[p.ab];if(K.glow){cd.r=K.rel||p.rel;p.cd=cd}}
@@ -447,7 +462,7 @@ function animPlayer(a,t){if(logMute||!a)return;
   // Weapon aura in the class colour on every weapon hit, never bare-handed (owner, Nov 28); no aura on the Bard's rapier
   // draw (at his hip it read as a red orb). How big it gleams is set a moment later by the hit itself (swingHit).
   if(WEAPON_GLOW&&phys&&!(a.beam&&!a.shot)&&weaponShown()&&CLS!=='bard'){const T=player.pose.T||PPOSE[k];player.aura={t0:time,tier:0,w:T[0]}} // w: the wind-up; the glow only shows from the strike on (owner, v0.210)
-  if(phys){const T=player.pose.T||PPOSE[k],at=poseHits(CLS,k,T);player.swing={t0:time,wk:swingKind(a),del:at[0]+(a.shot&&hasBow()?ARROW_T:a.id==='throw'?STONE_FLY:a.id==='knife'&&p8Own(CLS,'knife')?KNIFE_FLY:0),at:at,hits:[]};
+  if(phys){const T=player.pose.T||PPOSE[k],at=poseHits(CLS,k,T);player.swing={t0:time,wk:swingKind(a),del:at[0]+(a.shot&&hasBow()?ARROW_T:a.id==='throw'?STONE_FLY:a.id==='ensnare'&&!hasBow()&&t&&bareThrow('ensnare',t.x,t.y)?bareThrow('ensnare',t.x,t.y).w+STONE_FLY-at[0]:a.id==='knife'&&p8Own(CLS,'knife')?KNIFE_FLY:0),at:at,hits:[]};
     if(k==='pdblb')player.swing.wk2='fist';else if(k==='dbl')player.swing.wk2=offLook(CLS,inv.equip.offhand)?'dagger':'fist'} // the down stab is the near hand: its off-hand dagger nicks, an empty fist puffs (Art v0.238)
   if(k==='cast'&&!(a.cast>0)&&!a.melee)player.flash={a:a,t0:time}; // instant spell: a short glow at the staff tip, sized by its mana
   if(main||!a.melee||bareHanded())return; // plain main attack; spells keep their own looks; bare-handed punches stay plain (owner, Nov 28)
@@ -567,9 +582,9 @@ function glowLv(a,L){if(!a)return 0;const T=glowTier(a);if(!a.mana)return T;cons
   return r>1?Math.min(GLOW_GROW.max,T+GLOW_GROW.k*Math.log2(r)):T}
 // A size table read at a smooth step g (0, 1, 2 are the table's own entries; between them it blends, past the end it carries on).
 function tierAt(t,g){g=Math.max(0,g||0);const n=t.length-1,i=Math.min(n-1,Math.floor(g));return t[i]+(t[i+1]-t[i])*(g-i)}
-function castGlowDraw(o){const c=(o||player).castTip;if(!c)return;const p=c.p,T=c.tier||0,r=Math.max(2,Math.round(2+(tierAt(GLOW_TIER.r,T)-2)*p));
-  lx.globalCompositeOperation='lighter';lx.globalAlpha=(0.25+(tierAt(GLOW_TIER.a,T)-0.25)*p)*(c.pu||1); /* pu: a defensive cast's pulse */lx.drawImage(castGlowStamp(r,c.col),c.x-r,c.y-r);lx.globalCompositeOperation='source-over';
-  if(c.soft){lx.globalAlpha=1;return} // the crook (owner, v0.245): light only on the hook's tip, no hard pixel on the wood
+function castGlowDraw(o){const c=(o||player).castTip;if(!c)return;const p=c.p,T=c.tier||0,r=c.faint?3:Math.max(2,Math.round(2+(tierAt(GLOW_TIER.r,T)-2)*p)); // faint: a small soft light that never grows (the Ranger's Salve)
+  lx.globalCompositeOperation='lighter';lx.globalAlpha=(0.25+(tierAt(GLOW_TIER.a,T)-0.25)*p)*(c.pu||1)*(c.faint?0.45:1); /* pu: a defensive cast's pulse */lx.drawImage(castGlowStamp(r,c.col),c.x-r,c.y-r);lx.globalCompositeOperation='source-over';
+  if(c.soft||c.faint){lx.globalAlpha=1;return} // the crook (owner, v0.245): light only on the hook's tip, no hard pixel on the wood
   lx.globalAlpha=Math.min(1,0.4+p);lx.fillStyle='#fffbe8';lx.fillRect(c.x,c.y,1,1);
   if(T>=2&&p>0.5){lx.globalAlpha=Math.min(1,(p-0.5)*2);lx.fillRect(c.x-1,c.y,3,1);lx.fillRect(c.x,c.y-1,1,3)}lx.globalAlpha=1}
 // Weapon aura (character lane, owner Nov 28; first step of "Hits that grow with damage"): every basic attack, melee too,
@@ -599,7 +614,7 @@ function auraDraw(o){const c=(o||player).atkTip;if(!c)return;const T=c.tier||0,p
 // 2 biggest). No flinch and no white flash on the target (owner: too intrusive). Looks only: nothing here touches rng().
 let impForce=null; // filming and review only: {tier, crit} forces the next hits' size
 function swingKind(a){if(a.shot)return hasBow()?'bow':null; // no bow: the thrown rock has its own hit marker (rockChips)
-  if(a.bow&&!hasBow())return null; // no bow: the rock volley and the bola land with their own looks (rockVolley, bolaToss)
+  if(a.bow&&!hasBow())return a.kind==='snare'?'stone':null; // no bow: the thrown rocks land with their own looks (rockVolley, ensnareToss)
   if(a.beam)return a.icon==='rock'?'stone':'dagger'; // Throw Stone's stone cracks on its own (rockChips), Throwing Knife nicks
   if(!weaponShown())return 'fist';const cw=CLASS_WEAPON[CLS];return cw?cw[0]:'fist'}
 // Your normal hit on this mob: the main attack's average damage with your stats and its armor.
@@ -681,14 +696,21 @@ function rockToss(t,o){const keep=rockPend,p=o||player,img=IMG[t.def&&t.def.img]
   rockPend={k:'rock',m:t,x0:z[0],y0:z[1],ox:(t.x<p.x?1:-1)*Math.max(0,w-3),oy:-Math.round(h*0.5),t:0,fl:0.16,tier:0,sd:Math.random()*6,dir:t.x<p.x?-1:1}; // ox: it cracks on the near side of the body
   rockPend.life=rockPend.fl+ROCK_LIFE[o?0:2];fxo.push(rockPend);if(o)rockPend=keep} // a teammate's (o): always the smallest marker, your own next hit doesn't size it
 // The Warrior's Throw Stone: the same stone, leaving his hand when his arm comes over. o: you, or another player (js/net.js).
-function stoneToss(t,o){const keep=rockPend;rockToss(t);const f=rockPend;f.t=-STONE_WAIT;f.fl=STONE_FLY;f.life=STONE_FLY+ROCK_LIFE[2];
-  const p=o||player,dx=t.x-p.x,dy=t.y-p.y,n=Math.hypot(dx,dy)||1;f.x0=p.x+dx/n*7;f.y0=p.y-11+dy/n*7;f.ox=(t.x<p.x?1:-1)*Math.abs(f.ox);f.dir=t.x<p.x?-1:1;
+function stoneToss(t,o,b){const keep=rockPend;rockToss(t);const f=rockPend;f.t=-(b?b.w:STONE_WAIT);f.fl=STONE_FLY;f.life=STONE_FLY+ROCK_LIFE[2];
+  const p=o||player,dx=t.x-p.x,dy=t.y-p.y,n=Math.hypot(dx,dy)||1;f.x0=b?b.x:p.x+dx/n*7;f.y0=b?b.y:p.y-11+dy/n*7;f.ox=(t.x<p.x?1:-1)*Math.abs(f.ox);f.dir=t.x<p.x?-1:1;
   if(o){f.life=STONE_FLY+ROCK_LIFE[0];rockPend=keep}}
+// A Ranger with no bow throws his bow skills (arm.ske[id]): how long his wind-up takes (w) and where his hand is when it opens
+// (x, y), read off the drawing, so what flies leaves that hand. null = no such drawing yet. o: you, or another player.
+function bareThrow(id,x,y,o){const p=o||player,c=o?o.cls:CLS,K=p8Own(c,id)&&PLAYER_DIRS[c].arm.ske,M=K&&K[id],W=M&&M.rel&&M.v[p8Dir(x-p.x,y-p.y)];
+  return W?{w:M.rel,x:p.x+W.out[0],y:p.y+W.out[1]}:null}
+// Ensnaring Shot with no bow (owner, Dec 16: the bola never read): one stone, thrown hard from the knee. The snare shows as it
+// does with a bow, the specks at the enemy's feet. Looks only: the hit and the snare happen at the press, the number waits.
+function ensnareToss(t,o){const b=bareThrow('ensnare',t.x,t.y,o);if(b)stoneToss(t,o,b);else rockToss(t,o)}
 // The Rogue's Throwing Knife (Dec 15): a small knife spinning through the air, leaving his hand when his drawn throw snaps out, in
 // place of the old plain line; then it skips on to each mob it bounces to, one after the other, and their numbers wait for it too
 // (swing.hop, swingHit). Only while his drawn throw is in (p8Own), else the line stays. o: you, or another player (js/net.js).
 const KNIFE_FLY=0.18,KNIFE_HOP=0.11;
-function knifeWait(o){const p=o||player,A=PLAYER_DIRS[o?o.cls:CLS].arm,armed=o?o.w:weaponShown();return(!armed&&A.ske&&A.ske.knife||A.sk.knife).T[0]}
+function knifeWait(o){const p=o||player,A=PLAYER_DIRS[o?o.cls:CLS].arm,armed=o?o.w:weaponShown();return(K=>K.rel||K.T[0])(!armed&&A.ske&&A.ske.knife||A.sk.knife)}
 function knifeAt(t){const img=IMG[t.def&&t.def.img];return Math.round(Math.min(22,(img&&img.h)||14)*0.5)}
 function knifeToss(t,o){const p=o||player,dx=t.x-p.x,dy=t.y-p.y,n=Math.hypot(dx,dy)||1;
   fxo.push({k:'knife',m:t,x0:p.x+dx/n*9,y0:p.y-9+dy/n*7,oy:-knifeAt(t),t:-knifeWait(o),life:KNIFE_FLY,dir:dx<0?-1:1})}
@@ -717,7 +739,7 @@ function rockDraw(f){if(f.t<0)return;const m=f.m,tx=m.x+f.ox,ty=m.y+f.oy,p=Math.
     lx.fillStyle='#14121a';lx.fillRect(x-1,y-1,4,4);lx.fillStyle='#7a7882';lx.fillRect(x,y,2,2);lx.fillStyle='#a8a6b0';lx.fillRect(x,y,1,1);return}
   if(f===rockPend)rockPend=null; // landed without a hit (missed or resisted): smallest marker
   rockChips(tx,ty,f.tier,(f.t-f.fl)/(f.life-f.fl),f.sd,f.dir,m.y,m.x)}
-// Where a thrown handful or bola leaves: out from his chest toward the spot in 8 directions, a little above it; else the old side spot.
+// Where a thrown handful leaves (before its throw was drawn): out from his chest toward the spot in 8 directions, a little above it; else the old side spot.
 function handOut(x,y,o){const p=o||player,z=!p8Own('ranger','ensnare')?null:o?peerMuzzle(o,{x:x,y:y}):p8Muzzle({x:x,y:y}); // once his throws are drawn in 8 directions
   return z?[z[0],z[1]-3]:[p.x+p.dir*7,p.y-12]}
 // Volley with a bow (P8b, Dec 15; the owner wanted it to clearly go up, then rain down): three arrows climb off the bow in
@@ -740,47 +762,15 @@ function arrowVolleyDraw(f){const px=(x,y,c)=>{lx.fillStyle=c;lx.fillRect(Math.r
 // apart, arc high over the area and land spread across it, each cracking into the smallest rock hit marker, with a dot of
 // shadow below it in the air. Looks only: the landing spots use Math.random, never rng(), and the damage is the area's as always.
 const RVOL={n:4,gap:0.04,fl:0.24,arc:9,dust:ROCK_LIFE[0]};
-function rockVolley(gx,gy,r,o){const p=o||player,z=handOut(gx,gy,o),x0=z[0],y0=z[1],st=[];
+function rockVolley(gx,gy,r,o){const b=bareThrow('volley',gx,gy,o),z=b?[b.x,b.y]:handOut(gx,gy,o),x0=z[0],y0=z[1],st=[]; // b: they leave when his arm comes through
   for(let i=0;i<RVOL.n;i++){const an=(i/RVOL.n)*Math.PI*2+Math.random()*0.9,d=r*(i?fr(0.3,0.7):0.1);
     st.push({tx:gx+Math.cos(an)*d,ty:gy+Math.sin(an)*d*0.6,w:i*RVOL.gap,arc:RVOL.arc+fr(-2,2),sd:Math.random()*6})}
-  fxo.push({k:'rvol',x0:x0,y0:y0,st:st,t:0,life:RVOL.n*RVOL.gap+RVOL.fl+RVOL.dust})}
+  fxo.push({k:'rvol',x0:x0,y0:y0,fy:(o||player).y,st:st,t:b?-b.w:0,life:RVOL.n*RVOL.gap+RVOL.fl+RVOL.dust})}
 function rockVolleyDraw(f){f.st.forEach(s=>{const e=f.t-s.w;if(e<0)return;
-  if(e<RVOL.fl){const p=e/RVOL.fl,gx=f.x0+(s.tx-f.x0)*p,gyl=(f.y0+12)+(s.ty-(f.y0+12))*p,x=Math.round(f.x0+(s.tx-f.x0)*p),y=Math.round(f.y0+(s.ty-f.y0)*p-Math.sin(Math.PI*p)*s.arc);
+  if(e<RVOL.fl){const p=e/RVOL.fl,gx=f.x0+(s.tx-f.x0)*p,gyl=(f.fy+(s.ty-f.fy)*p),x=Math.round(f.x0+(s.tx-f.x0)*p),y=Math.round(f.y0+(s.ty-f.y0)*p-Math.sin(Math.PI*p)*s.arc);
     lx.globalAlpha=0.35;lx.fillStyle='#000';lx.fillRect(Math.round(gx),Math.round(gyl),2,1);lx.globalAlpha=1; // shadow on the ground
     lx.fillStyle='#14121a';lx.fillRect(x-1,y-1,3,3);lx.fillStyle='#a8a6b0';lx.fillRect(x,y,1,1);return}
   const q=(e-RVOL.fl)/RVOL.dust;if(q<1)rockChips(Math.round(s.tx),Math.round(s.ty)-1,0,q,s.sd,0,null,0)})}
-// Ensnaring Shot with no bow (owner, Nov 29): a thrown bola. Three round weights (3x3: dark ring, light middle) on 1-px
-// tan cords tied in the middle, spinning as it flies. v0.245 (owner: it flashed pixels in flight, and the wrap didn't cover
-// the body): the spin is slow and steady (about a third of a turn over the flight, so it turns rather than jumping about), the cast's teal
-// particle burst is hidden for the bola, and on the hit the cords wrap the WHOLE body: three level tan lines across the
-// sprite's real outline (top, middle, legs; each as wide as the body at that row), two weights hanging off the end, for as
-// long as the snare lasts. Looks only.
-const BOLA={fl:0.2,arc:4,spin:9,r:4,wrap:0.1}; // v0.247: two weights and a single rope (owner)
-function bolaToss(t,o){const z=handOut(t.x,t.y,o);fxo.push({k:'bola',m:t,o:o?1:0,x0:z[0],y0:z[1],t:0,fl:BOLA.fl,life:BOLA.fl+30})}
-function bolaWeight(x,y){lx.fillStyle='#0b0a0f';lx.fillRect(x-1,y-1,3,3);lx.fillStyle='#a8a6b0';lx.fillRect(x,y,1,1)} // 3x3: a dark ring, a light middle
-function bolaCord(x1,y1,x2,y2){const n=Math.max(Math.abs(x2-x1),Math.abs(y2-y1));lx.fillStyle='#c8b07a';
-  for(let i=0;i<=n;i++)lx.fillRect(Math.round(x1+(x2-x1)*i/(n||1)),Math.round(y1+(y2-y1)*i/(n||1)),1,1)}
-// Each picture's solid span per row (first and last filled column), measured once from the picture's own pixels (px, kept
-// in memory from the sprite text, js/render.js mk) and kept on it. Not read off the canvas: Firefox's canvas privacy
-// scrambles that. A picture without px (none today) is read off the canvas only where that works.
-function spriteRows(img){if(img.rowsX)return img.rowsX;const out=[];try{const d=img.px||(readsPixels()?img.c.getContext('2d').getImageData(0,0,img.w,img.h).data:null);
-  if(!d)return img.rowsX=out;
-  for(let y=0;y<img.h;y++){let a=-1,b=-1;for(let x=0;x<img.w;x++)if(d[(y*img.w+x)*4+3]>0){if(a<0)a=x;b=x}out.push(a<0?null:[a,b])}}catch(e){}
-  return img.rowsX=out}
-function bolaDraw(f){const m=f.m,img=IMG[m.def&&m.def.img],tx=m.x,ty=m.y-6;
-  if(f.t<f.fl){const p=f.t/f.fl,cx=Math.round(f.x0+(tx-f.x0)*p),cy=Math.round(f.y0+(ty-f.y0)*p-Math.sin(Math.PI*p)*BOLA.arc),
-      a0=f.t*BOLA.spin*(m.x<f.x0?1:-1), // a steady turn, the same way round every throw
-      pts=[0,1].map(i=>[cx+Math.round(Math.cos(a0+i*Math.PI)*BOLA.r),cy+Math.round(Math.sin(a0+i*Math.PI)*BOLA.r*0.7)]); // two weights, one each end of the cord
-    bolaCord(pts[0][0],pts[0][1],pts[1][0],pts[1][1]);pts.forEach(q=>bolaWeight(q[0],q[1]));return}
-  if(!f.landed){f.landed=1;fxo.forEach(o=>{if(o!==f&&o.k==='bola'&&o.m===m&&o.landed)o.t=o.life})} // a fresh bola replaces the old wrap
-  const w=(img&&img.w)||12,h=(img&&img.h)||14,x0=Math.round(m.x)-(w>>1),y0=Math.round(m.y)+1-h,rows=img?spriteRows(img):[],fl=m.dir<0;
-  const span=y=>{const r=rows[y];return r?(fl?[w-1-r[1],w-1-r[0]]:r):null};
-  let top=0,bot=h-1;while(top<h-1&&!span(top))top++;while(bot>top&&!span(bot))bot--;
-  // Owner (v0.247): one rope only, with a weight on each side, so the mob doesn't get buried when roots and other effects
-  // stack on it (not real bola physics, on purpose: it still reads). Sits a little above the middle, leaving the feet for roots.
-  const y=top+Math.round((bot-top)*0.45),r=span(y)||[1,w-2],L=[x0+r[0]-1,y0+y,x0+r[1]+1,y0+y],e=f.t-f.fl;
-  const u=Math.min(1,e/BOLA.wrap),mid=(L[0]+L[2])/2,hw=(L[2]-L[0])/2*u; // the rope snaps tight outward from the middle
-  const a=Math.round(mid-hw),b=Math.round(mid+hw);bolaCord(a,L[1],b,L[3]);bolaWeight(a-1,L[1]+1);bolaWeight(b+1,L[1]+1)}
 // The Bard whistles his songs (owner, Nov 28; no instrument needed). Tiny notes (2x3: a stem and a head, the smallest that
 // still reads as a note) come from his mouth in the song's colour, drift up and fade. Starting a song whistles two notes;
 // while songs play, a single quieter note slips out every few seconds (an idle tune, not a show). Later the notes can grow

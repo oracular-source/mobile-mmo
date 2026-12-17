@@ -1,15 +1,15 @@
 """Card P8b (Art 1, Dec 15): the Ranger's skills in 8 directions (Shoot itself is tools/player_dirs_ranger.py, same bodies).
 Bow in the LEFT hand, the right one draws; arm.sk = with the bow, arm.ske = without one.
   ensnare    down on one knee, a long low draw with a teal cord on the arrow's tip; the arrow leaves at 0.13 s like Shoot.
-             No bow: the last turn of the bola over his head, then his arm goes out after it (the bola leaves at the press)
+             No bow: down on the knee too, the arm drawn back with a stone, one hard throw (it leaves his hand at rel = 0.2 s)
   volley     bow steep up, three quick looses (js/anim.js arrowVolley flies the arrows: up off the bow, down on each tick).
-             No bow: a deep underarm scoop that sends the handful of rocks up
+             No bow: knees bent, arm wound far back and low, then the whole body goes up after the handful (rel = 0.2 s)
   rapid      right hand back to the quiver, out with a fan of three arrows, then a set stance with them ready.
              No bow: a stone out of his belt, tossed up and caught
-  mark       right arm straight at the enemy, two fingers out; the bow hangs low
+  mark       one straight arm at the enemy, one finger out, held; the bow hangs low in the other hand
   trap       bow on his back, one knee down, both hands press the trap into the ground
   disengage  a backward hop: leaning away, boots tucked up in front, arms out, a crouched landing (hop = seconds in the air)
-  cs.salve   its cast bar: bow on his back, the right hand rubs salve along his left forearm (beats 1 and 2 = up and down it)
+  cs.salve   its cast bar: down on one knee, bow on his back, the right hand rubs salve along his left forearm (beats 1 and 2 = up and down it)
 Run: python3 tools/player_dirs_sk_ranger.py <out.js>   (no path = the game's own file, after the owner's OK)"""
 import copy, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -101,31 +101,68 @@ REST = {'s': ([(11, 8), (12, 10)], [(3, 8), (2, 10)]), 'se': ([(12, 8), (13, 10)
         'ne': ([(3, 8), (2, 10)], [(11, 8), (12, 10)]), 'nw': ([(3, 8), (2, 10)], [(11, 8), (12, 10)])}
 CARRY = {'s': 27, 'se': 27, 'sw': 207, 'e': 27, 'w': 153, 'n': 207, 'ne': 333, 'nw': 207}
 
-# ---------- the bola: right hand up in the middle of the last turn, then flung out after it, then low ----------
-FLING = {'e': ([(6, 8), (4, 5), (4, 1)], [(7, 8), (13, 6)], [(8, 8), (12, 11)]), 'se': ([(4, 8), (2, 5), (2, 1)], [(5, 8), (12, 11)], [(5, 8), (9, 13)]),
-         's': ([(3, 8), (1, 5), (2, 1)], [(4, 8), (5, 13)], [(4, 8), (8, 12)]), 'sw': ([(3, 8), (1, 5), (2, 1)], [(4, 8), (-1, 10)], [(4, 8), (3, 13)]),
-         'w': ([(9, 8), (11, 5), (10, 1)], [(5, 8), (-1, 7)], [(5, 8), (1, 11)]), 'nw': ([(11, 8), (13, 5), (12, 1)], [(10, 7), (5, 2), (1, 1)], [(4, 8), (0, 6)]),
-         'n': ([(11, 8), (13, 5), (12, 1)], [(11, 8), (12, 4), (10, -1)], [(11, 8), (13, 4)]), 'ne': ([(11, 8), (13, 5), (12, 1)], [(11, 8), (15, 3)], [(11, 8), (15, 8)])}
+# ---------- bare-handed throws (owner, Dec 16: no bola, one clear throw from the knee; a bigger throw for the handful) ----------
+SHADE = '#1b1c14'
+
+
+def bold(b, v, s, pts, pad=(), shade=True, skin=1):
+    """Give a beat's right arm some weight: the sleeve two pixels thick, the fist more than one pixel (skin = how many of the last
+    ones are bare, pad = extra fist pixels), and a dark line under it where it crosses his chest (the outline only falls on empty
+    pixels, so there a sleeve would vanish)."""
+    q = [tuple(t) for t in path(pts)]; bare = set(q[-skin:]) | {tuple(t) for t in pad}; P = {}
+    for (x, y), (u, w) in zip(q, q[1:] + q[-1:]):
+        if (x, y) in bare: continue
+        flat = abs(q[-1][0] - q[0][0]) >= abs(q[-1][1] - q[0][1]); t = (x, y + 1) if flat else (x + (1 if v not in ('s', 'sw', 'w') else -1), y)
+        if t not in q and t not in bare: P[t] = '+'
+    for t in bare - {q[-1]}: P[t] = 'S'
+    b['a2'] = off(q, s); b['p2'] = off([[x, y, c] for (x, y), c in P.items()], s)
+    if shade:
+        A = set(q) | set(P); B = solid(v, 13) | {(x, y) for y in range(13, 18) for x in range(4, 11)}
+        ring = {(x + i, y + j) for x, y in A for i, j in ((0, 1), (1, 0), (-1, 0)) if y >= 8 or j} - A
+        b['x'] = off([[x, y, SHADE] for x, y in sorted(ring) if (x, y) in B and (x, y) != q[0] and y > 8], s) + b.get('x', [])
+    return b
+
+
+def rock(p):
+    """One stone in his hand, the same 2x2 as the one that flies (js/anim.js rockDraw)."""
+    S = [(p[0], p[1]), (p[0] + 1, p[1]), (p[0], p[1] + 1), (p[0] + 1, p[1] + 1)]
+    ink = {(x + i, y + j) for x, y in S for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))} - set(S)
+    return [[x, y, INK] for x, y in sorted(ink)] + [[x, y, '#d0ced8' if k == 0 else '#8e8c98'] for k, (x, y) in enumerate(S)]
+
+
+def hand(v, s, p): return [p[0] - 7 + s[0], p[1] - 17 + s[1]]      # where a thrown thing leaves, from his feet
+
+
 LEFT_OUT = {'s': [(11, 8), (13, 9)], 'se': [(11, 8), (14, 8)], 'sw': [(10, 8), (12, 10)], 'e': [(9, 8), (12, 8)], 'w': [(6, 8), (3, 8)], 'n': [(3, 8), (1, 9)], 'ne': [(3, 8), (1, 9)], 'nw': [(3, 8), (0, 7)]}
+# per view: the left arm aimed at them, the right drawn right back with the stone (its top-left pixel), flung out, then past his knee
+KNEEL = {'e': ([(9, 8), (14, 7)], [(6, 8), (1, 6)], (-1, 4), [(7, 8), (14, 6)], [(8, 8), (13, 11)]),
+         'se': ([(11, 8), (15, 10)], [(4, 8), (0, 5)], (-2, 3), [(6, 8), (14, 10)], [(6, 8), (11, 12)]),
+         's': ([(11, 8), (12, 12)], [(3, 8), (-1, 5)], (-3, 3), [(4, 8), (6, 13)], [(4, 8), (9, 12)]),
+         'sw': ([(10, 8), (13, 10)], [(3, 8), (1, 6), (1, 2)], (1, 0), [(3, 8), (-2, 10)], [(3, 8), (1, 13)]),
+         'w': ([(6, 8), (0, 7)], [(9, 8), (14, 6)], (14, 4), [(5, 8), (-1, 6)], [(5, 8), (0, 11)]),
+         'nw': ([(3, 8), (-1, 5)], [(11, 8), (16, 9)], (16, 9), [(10, 8), (3, 5), (0, 2)], [(4, 8), (-1, 6)]),
+         'n': ([(3, 8), (1, 4)], [(11, 8), (15, 10)], (15, 10), [(11, 8), (12, 4), (10, -1)], [(11, 8), (13, 4)]),
+         'ne': ([(3, 8), (0, 8)], [(11, 8), (14, 12)], (14, 12), [(11, 8), (16, 3)], [(11, 8), (16, 8)])}
 
 
-def ring(c, rx=7, ry=2):
-    """The blur of a cord going round over his head: most of a flat ring, fading toward its tail."""
-    import math
-    P = {}
-    for i in range(60):
-        a = math.radians(200 - i * 5); P.setdefault((round(c[0] + math.cos(a) * rx), round(c[1] + math.sin(a) * ry)), '#c8b07a' if i < 38 else '#8f7c54')
-    return [[x, y, q] for (x, y), q in P.items()]
+# the fist's extra pixels: holding the stone, open as it leaves, after
+KPAD = {'e': ([(0, 6)], [(14, 7), (13, 7)], [(12, 11)]), 'se': ([(0, 6)], [(13, 10), (14, 11)], [(10, 12)]), 's': ([(-1, 6)], [(5, 13), (6, 12), (5, 12)], [(9, 11), (8, 12)]),
+        'sw': ([(0, 2)], [(-1, 10), (-2, 11)], [(2, 13)]), 'w': ([(14, 7)], [(-1, 7), (0, 7)], [(1, 11)]), 'nw': ([(15, 9)], [(1, 2)], [(-1, 7)]),
+        'n': ([(15, 11)], [(10, 0), (11, -1)], [(12, 4)]), 'ne': ([(13, 12)], [(15, 3)], [(15, 8)])}
 
 
-def bola():
+def kneel():
+    """Down on one knee, the arm drawn back, one flat hard throw. The stone leaves as the arm snaps through (rel)."""
     o = {}
     for v in ORDER:
-        up, out, aft = FLING[v]; L = LEAN[v]; h = up[-1]
-        o[v] = {'top': BOTH[v], 'top2': BOTH[v], 'b': [
-            beat(v, LEFT_OUT[v], up, None, (-L[0], 0), x=ring((h[0], h[1] - 3)), f2=0 if v in BACKV + ('w',) else 1),
-            beat(v, REST[v][0], out, None, L, LEG[v]), beat(v, REST[v][0], aft, None, L, LEG[v])]}
-    return {'T': [0.1, 0.12, 0.16], 'arm': 'H', 'v': o}
+        lead, back, st, out, aft = KNEEL[v]; L = LEAN[v]; bk = v in BACKV; lg = KNEE[v]; w = (0, 2); a, b = (-L[0], 3), (L[0], 3); fw = 0 if v == 'w' else 1; fo = 0 if bk else 1; pd = KPAD[v]
+        o[v] = {'top': BOTH[v], 'top2': BOTH[v], 'out': hand(v, b, out[-1]), 'b': [
+            bold(beat(v, REST[v][0], back, None, w, x=rock(st), f2=fw, lg=lg), v, w, back, pd[0], False),
+            bold(beat(v, lead, back, None, a, x=rock(st), f2=fw, lg=lg), v, a, back, pd[0], False),
+            bold(beat(v, REST[v][0], out, None, b, f2=fo, lg=lg), v, b, out, pd[1], fo),
+            bold(beat(v, REST[v][0], aft, None, b, f2=fo, lg=lg), v, b, aft, pd[2], fo),
+            beat(v, *REST[v], s=(0, 1))]}
+    return {'T': [0.07, 0.13, 0.09, 0.17, 0.07], 'rel': 0.2, 'arm': 'H', 'v': o}
 
 
 # ---------- Volley: bow arm up, angle, string hand, right arm ----------
@@ -146,27 +183,38 @@ def volley():
     return {'T': [0.13, 0.06, 0.09, 0.06, 0.09, 0.1, 0.1], 'arm': 'H', 'v': o}
 
 
-# the scoop: right hand low behind him with the handful, swung up toward them, high
-SCOOP = {'e': ([(6, 8), (3, 12)], [(7, 8), (13, 6)], [(7, 8), (12, 2)]), 'se': ([(4, 8), (1, 12)], [(5, 8), (12, 10)], [(5, 8), (13, 4)]),
-         's': ([(3, 8), (1, 12)], [(4, 8), (5, 13)], [(3, 8), (1, 4), (3, 1)]), 'sw': ([(3, 8), (5, 13)], [(3, 8), (-1, 10)], [(3, 8), (-1, 4)]),
-         'w': ([(9, 8), (12, 12)], [(5, 8), (-1, 6)], [(5, 8), (1, 2)]), 'nw': ([(11, 8), (14, 12)], [(11, 8), (13, 5), (11, 1)], [(10, 7), (5, 1), (1, -1)]),
-         'n': ([(11, 8), (14, 12)], [(11, 8), (13, 4)], [(11, 8), (12, 3), (10, -2)]), 'ne': ([(11, 8), (10, 13)], [(11, 8), (15, 5)], [(11, 8), (15, 1)])}
+# ---------- Volley with no bow: wound right back and low, knees bent, then the whole body goes up after the handful ----------
+CROUCH = ["...............", "...............", "..kwwwkkkwwwk..", "..kOOk...kOOk..", "...kk.....kk..."]
+# per view: left arm aimed up at the sky, right arm far back and low, flung high, through and down
+HEAVE = {'e': ([(9, 8), (13, 6)], [(6, 8), (1, 11)], [(7, 8), (12, 6), (15, 2)], [(8, 8), (14, 9)]),
+         'se': ([(11, 8), (15, 6)], [(4, 8), (-1, 11)], [(6, 8), (12, 7), (15, 3)], [(6, 8), (13, 11)]),
+         's': ([(11, 8), (14, 5)], [(3, 8), (-2, 10)], [(3, 8), (1, 5), (2, 0)], [(4, 8), (6, 13)]),
+         'sw': ([(10, 8), (12, 10)], [(3, 8), (4, 12)], [(3, 8), (-1, 5), (-2, 1)], [(3, 8), (-2, 11)]),
+         'w': ([(6, 8), (1, 6)], [(9, 8), (14, 11)], [(5, 8), (2, 6), (-1, 2)], [(5, 8), (0, 9)]),
+         'nw': ([(3, 8), (0, 5)], [(11, 8), (16, 11)], [(11, 8), (13, 4), (11, -1)], [(11, 8), (13, 5)]),
+         'n': ([(3, 8), (1, 4)], [(11, 8), (16, 11)], [(11, 8), (13, 4), (12, -1)], [(11, 8), (14, 5)]),
+         'ne': ([(3, 8), (0, 6)], [(11, 8), (13, 13)], [(11, 8), (14, 5), (16, 1)], [(11, 8), (16, 7)])}
 
 
-def stones(p, n=3):
-    c = ['#a8a6b0', '#7a7882', '#a8a6b0', '#7a7882']; q = [(-1, 0), (1, 0), (0, -1), (1, -1)][:n]; S = {(p[0] + i, p[1] + j) for i, j in q}
-    ink = {(x + i, y + j) for x, y in S for i, j in ((1, 0), (-1, 0), (0, -1))} - S - {tuple(p)}
-    return [[x, y, '#14121a'] for x, y in ink] + [[p[0] + i, p[1] + j, c[k]] for k, (i, j) in enumerate(q)]
+def stones(p, sx):
+    """The handful: pale stones heaped on his open palm (sx: the side away from his body)."""
+    S = [(p[0] - sx, p[1] - 1), (p[0], p[1] - 1), (p[0] + sx, p[1] - 1), (p[0], p[1] - 2), (p[0] + sx, p[1])]
+    ink = {(x + i, y + j) for x, y in S for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))} - set(S) - {tuple(p), (p[0] - sx, p[1])}
+    return [[x, y, INK] for x, y in sorted(ink)] + [[x, y, c] for (x, y), c in zip(S, ['#8e8c98', '#d0ced8', '#8e8c98', '#a8a6b0', '#6a6874'])]
 
 
-def scoop():
+def heave():
     o = {}
     for v in ORDER:
-        lo, mid, hi = SCOOP[v]; L = LEAN[v]
-        o[v] = {'top': BOTH[v], 'top2': BOTH[v], 'b': [
-            beat(v, LEFT_OUT[v], lo, None, (-L[0], 3), x=stones(lo[-1]), lg=KNEE[v]), beat(v, LEFT_OUT[v], mid, None, (L[0], 1), LEG[v], x=stones(mid[-1], 2)),
-            beat(v, REST[v][0], hi, None, (L[0], 0), LEG[v]), beat(v, *REST[v])]}
-    return {'T': [0.07, 0.08, 0.18, 0.07], 'arm': 'H', 'v': o}
+        lead, lo, hi, aft = HEAVE[v]; L = LEAN[v]; bk = v in BACKV; fw = 0 if v == 'w' else 1; fo = 0 if bk else 1; dn = [RS[v], lo[-1]]; sx = -1 if lo[-1][0] < 7 else 1
+        a, b, c = (-2 * L[0], 2), (L[0], -1), (2 * L[0], 1); lp = [(lo[-1][0] - sx, lo[-1][1])]; hp = [(hi[-1][0], hi[-1][1] + 1)]; ap = [(aft[-1][0], aft[-1][1] + 1)]
+        o[v] = {'top': BOTH[v], 'top2': BOTH[v], 'out': hand(v, b, hi[-1]), 'b': [
+            bold(beat(v, REST[v][0], dn, None, (0, 1), x=stones(lo[-1], sx), f2=fw), v, (0, 1), dn, lp, v == 'sw'),
+            bold(beat(v, lead, lo, None, a, x=stones(lo[-1], sx), lg=CROUCH, f2=fw), v, a, lo, lp, v == 'sw'),
+            bold(beat(v, REST[v][0], hi, None, b, LEG[v], f2=fo), v, b, hi, hp, fo),
+            bold(beat(v, REST[v][0], aft, None, c, LEG[v], f2=fo), v, c, aft, ap, fo),
+            beat(v, *REST[v])]}
+    return {'T': [0.06, 0.14, 0.11, 0.17, 0.06], 'rel': 0.2, 'arm': 'H', 'v': o}
 
 
 # ---------- Rapid Fire: hand back to the quiver, a fan of arrows out to the side, the bow raised with them ready ----------
@@ -205,29 +253,26 @@ def rapid(bow=True):
     return {'T': [0.16, 0.18, 0.08, 0.22], 'free': 1, 'arm': 'H', 'v': o}
 
 
-# ---------- Hunter's Mark: hand at his brow, then straight at them, two fingers past the fist ----------
-BROW = {'e': [(6, 8), (9, 7)], 'se': [(4, 8), (2, 7), (3, 5)], 's': [(3, 8), (1, 7), (2, 5)], 'sw': [(3, 8), (1, 7), (2, 5)], 'w': [(9, 8), (6, 7)], 'nw': [(11, 8), (13, 7), (12, 5)], 'n': [(11, 8), (13, 7), (12, 5)], 'ne': [(11, 8), (13, 7), (12, 5)]}
-POINT = {'e': ([(7, 8), (12, 7)], [(13, 7), (14, 7)]), 'se': ([(5, 8), (10, 11)], [(11, 12), (12, 13), (13, 14)]), 's': ([(3, 8), (1, 9), (1, 12)], [(1, 13), (1, 14)]), 'sw': ([(4, 8), (-1, 11)], [(-2, 12), (-3, 13)]),
-         'w': ([(6, 7), (1, 7)], [(0, 7), (-1, 7)]), 'nw': ([(7, 7), (3, 6), (1, 4)], [(0, 3), (-1, 2)]), 'n': ([(11, 8), (13, 7), (13, 3)], [(13, 2), (13, 1)]), 'ne': ([(11, 8), (14, 4)], [(15, 3), (16, 2)])}
-
-
-# the bow held low and out of the way of the pointing arm: bow arm, angle, in front
-ASIDE = {v: (REST[v][0], CARRY[v], 0 if v in BACKV else 1) for v in ORDER}
-ASIDE.update({'e': ([(8, 8), (9, 11)], 108, 0), 'se': ([(12, 8), (14, 6)], 18, 0), 's': ([(11, 8), (13, 10)], 18, 1), 'w': ([(6, 8), (5, 11)], 252, 1)})
+# ---------- Hunter's Mark (owner, Dec 16: just have him point): one straight arm from the shoulder, a fist with one finger out ----------
+# which arm points (1 right, 0 left: south-east and north-west are on his left side, so the bow changes hands and nothing
+# crosses his body), the arm from shoulder to fingertip, the rest of the fist, then the bow arm, its angle, in front
+POINT = {'e': (1, [(7, 8), (14, 8)], [(12, 9)], [(8, 8), (5, 11)], 240, 0), 'se': (0, [(11, 8), (16, 13)], [(13, 11)], [(3, 8), (0, 10)], 210, 1),
+         's': (1, [(3, 8), (1, 15)], [(2, 13)], [(11, 8), (13, 10)], 18, 1), 'sw': (1, [(3, 8), (-2, 13)], [(1, 11)], [(11, 8), (14, 10)], 150, 1),
+         'w': (1, [(6, 8), (-1, 8)], [(1, 9)], [(8, 8), (11, 12)], 120, 1), 'nw': (0, [(3, 8), (-2, 3)], [(0, 6)], [(11, 8), (13, 10)], 153, 0),
+         'n': (1, [(11, 8), (14, 1)], [(14, 4)], [(3, 8), (2, 10)], 207, 0), 'ne': (1, [(11, 8), (16, 3)], [(14, 6)], [(3, 8), (2, 10)], 333, 0)}
 
 
 def mark():
     o = {}
     for v in ORDER:
-        bk = v in BACKV; L = LEAN[v]; arm, fing = POINT[v]; s = (L[0], 0); f = 0 if bk else 1; f2 = 0 if v in ('n', 'nw', 'w') else 1
-        pt = lambda: dict(q for q in beat(v, ASIDE[v][0], arm, ASIDE[v][1], s, LEG[v], f=ASIDE[v][2], f2=f2).items())
-        b = pt(); ink = set(); F = [(x + s[0], y + s[1]) for x, y in fing]; own = {tuple(p) for p in b['a2']}
-        for x, y in F:
-            for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                if (x + i, y + j) not in F and (x + i, y + j) not in own: ink.add((x + i, y + j))
-        b['x'] = [[x, y, '#0b0a0f'] for x, y in sorted(ink)] + [[x, y, '#f0c99a'] for x, y in F]
-        o[v] = {'top': BOTH[v], 'top2': BOTH[v], 'b': [beat(v, ASIDE[v][0], BROW[v], ASIDE[v][1], f=ASIDE[v][2], f2=0 if v == 'w' or bk else 1), b, beat(v, *REST[v], deg=CARRY[v], f=f)]}
-    return {'T': [0.11, 0.34, 0.08], 'arm': 'H', 'v': o}
+        right, arm, pad, bow, deg, f = POINT[v]; bk = v in BACKV; L = LEAN[v]; way = path(arm); n = len(way)
+
+        def go(s, half, l=0):     # his bow hand is arm a here, whichever hand it is; the pointing one always goes on top
+            b = {'s': list(s), 'l': l, 'd': deg, 'a': off(path(bow), s), 'f': f, 'f2': 1}
+            if not f: b['h'] = 1
+            return bold(b, v, s, [arm[0], way[n // 2]] if half else arm, () if half else pad, v in ('e', 's', 'w'), 1 if half else 3)
+        o[v] = {'top': BOTH[v], 'top2': BOTH[v], 'b': [go((0, 0), 1), go((L[0], 0), 0, LEG[v]), beat(v, *REST[v], deg=CARRY[v], f=0 if bk else 1)]}
+    return {'T': [0.06, 0.46, 0.07], 'arm': 'H', 'v': o}
 
 
 # ---------- Spike Trap: both hands to the ground in front of his knee ----------
@@ -271,21 +316,21 @@ def salve():
 
         def rub(p, hot=True):
             way = [(5, 7), (3, 7), p] if v == 'nw' else [R, p] if bk else [R, (R[0] + (2 if v == 'w' else -1), 9) if v not in 'ew' else (R[0], 8), (p[0], p[1])]
-            q = beat(v, way, FORE[v], None, f=0 if bk or v == 'w' else 1, f2=0 if bk else 1, w=SLUNG[v])   # his right hand is arm a here: the spell's light sits on it
+            q = beat(v, way, FORE[v], None, (0, 3), f=0 if bk or v == 'w' else 1, f2=0 if bk else 1, w=SLUNG[v], lg=KNEE[v])   # his right hand is arm a here: the spell's light sits on it
             X = {t: SKIN for t in bare}
             if not bk: X.update({(x, 11 if v not in 'ew' else 10): INK for x, y in F[-5:] if v not in 'ew'})
             if hot: X.update({(p[0] + i, p[1] + (0 if v in ('n', 'ne') else 1)): c for i, c in ((-1, '#4fb878'), (1, '#7dffa6'))})
-            X[p] = '#f0c99a'; q['x'] = [[x, y, c] for (x, y), c in X.items()]
+            X[p] = '#f0c99a'; q['x'] = off([[x, y, c] for (x, y), c in X.items()], (0, 3))
             return q
         lo, hi = rub(RUB[v][0]), rub(RUB[v][1]); st = rub(RUB[v][0], False)
         o[v] = {'top': BOTH[v], 'top2': BOTH[v], 'b': [st, lo, hi, lo, hi, hi, lo, hi, hi, st]}
-    return {'arm': 'H', 'v': o}
+    return {'arm': 'H', 'faint': 1, 'v': o}     # faint: only a small soft light on his hand (js/render.js castTip)
 
 
 def build(D, O):
     d = copy.deepcopy(D['ranger']); A = d['arm']
     A['sk'] = {'ensnare': ensnare(), 'volley': volley(), 'rapid': rapid(), 'mark': mark(), 'trap': trap(), 'disengage': disengage()}
-    A['ske'] = {'ensnare': bola(), 'volley': scoop(), 'rapid': rapid(False)}     # the rest read the same with empty hands
+    A['ske'] = {'ensnare': kneel(), 'volley': heave(), 'rapid': rapid(False)}     # the rest read the same with empty hands
     A['cs'] = {'salve': salve()}
     for m in list(A['sk'].values()) + list(A['ske'].values()) + list(A['cs'].values()):
         for v in ORDER:

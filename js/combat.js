@@ -790,13 +790,13 @@ function applyAbilityCore(a,t,fromHide){
     const h=a.full?Math.ceil(maxHP(L)-player.hp):Math.round(abVal(a,'heal')*rr(ROLL.soft[0],ROLL.soft[1])*mult*(hc?CRIT.x:1));
     if(netHealAlly(a,a.full?0:h)){if(a.holy)holyPulse(abVal(a,'heal')*mult*a.holy,a.name);return} // your partner is picked: it lands on them
     if(a.overShield){const over=player.hp+h-maxHP(L);if(over>0){player.vshield=Math.round(over);player.vshieldT=8;floatText(player.x+6,player.y-30,'shield '+Math.round(over),'#a0d890')}} // Verdant Touch (Druid fork)
-    player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#7dffa6',hc);netShowHeal(net.myId,h);burst(player.x,player.y-6,a.col,12,true);log(a.name+(hc?' crits and':'')+' heals you for '+h+'.','#7dffa6','fight');
+    player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#7dffa6',hc);netShowHeal(net.myId,h);burst(player.x,player.y-6,a.col,12,true);if(p8Casts(CLS,a.id)&&(PLAYER_DIRS[CLS].arm.cs||{})[a.id]&&PLAYER_DIRS[CLS].arm.cs[a.id].faint)parts.length-=9; /* Salve: he patches himself up, a few specks, no holy shower (owner, Dec 16); still rolled */log(a.name+(hc?' crits and':'')+' heals you for '+h+'.','#7dffa6','fight');
     if(a.holy)holyPulse(Math.max(abVal(a,'heal')*mult,h)*a.holy,a.name);}
   else if(a.kind==='hot'&&netHotAlly(a,at(a.dur,a),abVal(a,'heal')*mult)){}
   else if(a.kind==='hot'){player.hots=(player.hots||[]).filter(o=>o.id!==a.id);player.hots.push({id:a.id,name:a.name,t:at(a.dur,a),next:HOT_TICK,heal:abVal(a,'heal')*mult,holy:a.holy||0,holyAll:a.holyAll||0});if(a.ward)player.ward=at(a.dur,a);/* Warding Renew: blocks the next big hit while it lasts */burst(player.x,player.y-6,a.col,10,true);log(a.name+' is on you ('+Math.round(at(a.dur,a))+'s).','#7dffa6');}
   else if(a.kind==='root'){t.root=at(a.dur,a)*durMult(t);burst(t.x,t.y,a.col,8);log(cap(t.def.name)+' is held by roots ('+Math.round(t.root)+'s).','#c8b07a');engage(t);}
-  else if(a.kind==='snare'){if(a.dmg){if(a.beam&&!a.bow&&!(isSpellBolt(a)&&(boltNew=spellBolt(player,t,a.beam,glowLv(a)))))beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});if(a.bow&&!logMute){if(hasBow())arrowFly(t,a.beam);else bolaToss(t)}hitMob(t,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult,'direct',a.name);if(t.dead)return}
-    t.snare=at(a.dur,a)*durMult(t);if(a.aslow){t.aslow=t.snare;t.aslowX=a.slowX||MOBX.aslow;t.slowCast=1;t.deepSlow=a.deepSlow||0;if(a.drain)player.drainM={m:t,x:a.drain}} /* Deep Slow, Mind Drain (Enchanter forks) */{const n0=parts.length;burst(t.x,t.y,a.col,8);if(a.bow&&!hasBow())parts.length=n0} /* the bola wraps it instead: same rolls, no teal specks (owner, v0.245) */log(cap(t.def.name)+' is slowed by your '+a.name+' ('+Math.round(t.snare)+'s).','#9fd0d0');engage(t);
+  else if(a.kind==='snare'){if(a.dmg){if(a.beam&&!a.bow&&!(isSpellBolt(a)&&(boltNew=spellBolt(player,t,a.beam,glowLv(a)))))beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});if(a.bow&&!logMute){if(hasBow())arrowFly(t,a.beam);else ensnareToss(t)}hitMob(t,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult,'direct',a.name);if(t.dead)return}
+    t.snare=at(a.dur,a)*durMult(t);if(a.aslow){t.aslow=t.snare;t.aslowX=a.slowX||MOBX.aslow;t.slowCast=1;t.deepSlow=a.deepSlow||0;if(a.drain)player.drainM={m:t,x:a.drain}} /* Deep Slow, Mind Drain (Enchanter forks) */{const n0=parts.length;burst(t.x,t.y,a.col,8);if(a.bow&&!hasBow())parts.length=n0} /* a thrown stone: same rolls, no teal specks on the body (owner, v0.245) */log(cap(t.def.name)+' is slowed by your '+a.name+' ('+Math.round(t.snare)+'s).','#9fd0d0');engage(t);
     // Clinging Darkness: the snare also ticks like a DoT for as long as it holds (its own id, so it stacks with Plague).
     if(a.dot){t.dots=t.dots.filter(d=>d.id!==a.id);t.dots.push({id:a.id,name:a.name,t:t.snare,next:DOT_TICK,dmg:abVal(a,'dot')*mult})}
     // Thornsnare (Druid fork): thorns tick while the mob walks (update.js skips the tick while it stands and swings).
@@ -889,7 +889,7 @@ function applyAbilityCore(a,t,fromHide){
     // Disengage hops backward, away from the nearest thing fighting you (or your target).
     if(a.back){const m=fightingMe().sort((x,y)=>dist(x,player)-dist(y,player))[0]||player.target;if(m&&!m.dead){const dx=player.x-m.x,dy=player.y-m.y,d=Math.hypot(dx,dy)||1;player.fx=dx/d;player.fy=dy/d}}
     const from=a.recoil?(fightingMe().sort((x,y)=>dist(x,player)-dist(y,player))[0]||player.target):null;
-    blink(a.range,a.back);burst(player.x,player.y-6,a.col,10,true);
+    blink(a.range,a.back);burst(player.x,player.y-6,a.col,10,true);if(a.back&&p8Own(CLS,a.id))parts.length-=10; /* a hop, not magic: no sparks where he lands (owner, Dec 16); still rolled, so the sim is unchanged */
     // Recoil Shot (Ranger fork): a free shot at what you hopped away from, and it's snared.
     if(from&&!from.dead&&ABI.shoot){beams.push({x1:player.x,y1:player.y-8,x2:from.x,y2:from.y-6,t:0,col:'#9fd0d0'});hitMob(from,abVal(ABI.shoot,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-from.def.armor)*mult,'direct','Recoil Shot');if(!from.dead){from.snare=Math.max(from.snare||0,a.recoil*durMult(from));log(cap(from.def.name)+' is snared.','#9fd0d0')}}}
   else if(a.kind==='gate'){gateHome();}
@@ -908,7 +908,7 @@ function applyAbilityCore(a,t,fromHide){
     log(keep?'You drop to the ground. Everything but '+keep.def.name+' loses interest and walks home.':'You fall to the ground, feigning death.'+(n?' Your foes lose interest in you.':''),'#bdbdbd');}
   // Area: hits every mob around you. Depending on the ability it also stuns (Color Flash), freezes (Frost Nova),
   // hits undead harder (Divine Strike), heals you per mob hit (Dark Cleave) or heals a share of your max health (Blood Draw).
-  else if(a.kind==='cleave'){const hits=a.single?[player.target]:mobs.filter(m=>!m.dead&&dist(m,player)<=a.radius+pad(m)); /* Rending Blow: target only */burst(player.x,player.y-6,a.col,14);if(a.melee&&!a.mana&&p8Own(CLS,a.id))parts.length-=14; /* a plain weapon swing throws no sparks off you (owner, Dec 15); still rolled, so the sim is unchanged */let healed=0,dealt=0;
+  else if(a.kind==='cleave'){const hits=a.single?[player.target]:mobs.filter(m=>!m.dead&&dist(m,player)<=a.radius+pad(m)); /* Rending Blow: target only */burst(player.x,player.y-6,a.col,14);if(a.melee&&!a.mana&&p8Own(CLS,a.id))parts.length-=14;if(a.id==='nova'&&!logMute&&p8Own(CLS,'nova'))iceRing(player.x,player.y,a.radius); /* a plain weapon swing throws no sparks off you (owner, Dec 15); still rolled, so the sim is unchanged */let healed=0,dealt=0;
     hits.forEach(m=>{if(rng()<resistChance(m)){floatText(m.x,m.y-18,a.melee?'MISS':'RESIST','#cfd6e0');engage(m);return}
       // Sunder (Warrior fork): heavy on your target, light on the rest.
       const sx=a.mainX?(m===player.target?a.mainX:a.sideX):1;

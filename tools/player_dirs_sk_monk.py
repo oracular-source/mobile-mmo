@@ -272,6 +272,10 @@ def moves():
     W = [(0, 0), (1, 1), (0, 2), (1, 0), (0, 1), (1, 2)]                               # two whole spins, a punch every 3 eighths, first and last on the target
     mv['wf'] = dict(table(T['wf'], lambda v: [b for l, h in W for b in (one(v, 'tuck'), jab(v, l, h))]), turn=[7, 0, 2, 3, 5, 6, 0, 2, 4, 5, 7, 0])
     for k in ('mend', 'df'): mv[k]['free'] = 1                                         # for himself: he keeps the way he faces
+    # how far back he is drawn while a kick is out, so the foot stops at the enemy (owner, Dec 16: it went through him); js leapOff
+    far = lambda e, d, s, n: {'e': [-e, 0], 'w': [e, 0], 'se': [-d, -d], 'sw': [d, -d], 'ne': [-d, d - 1], 'nw': [d, d - 1], 's': [0, -s], 'n': [0, n]}
+    mv['fk']['so'] = {'f': [0, 0, 1, 0.5], 'd': far(5, 4, 11, 4)}; mv['tl']['so'] = {'f': [0, 0, 1, 0.5], 'd': far(3, 2, 8, 2)}
+    mv['ck']['so'] = {'f': [0, 0.5, 1, 0.5, 1, 0.5], 'd': far(4, 3, 10, 3)}; mv['ds']['so'] = {'f': [0.5, 1, 0.5], 'd': far(1, 2, 7, 1)}; mv['ls']['so'] = {'f': [0.5, 1, 0.5], 'd': far(0, 0, 5, 0)}
     for k, m in mv.items():
         for v, t in m['v'].items(): assert len(t['b']) == len(m['T']), (k, v)
     return mv

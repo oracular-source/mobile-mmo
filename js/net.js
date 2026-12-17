@@ -295,12 +295,12 @@ function netCast(a,t){if(net.state!=='on'||simState.busy||!a)return;
   if(a.shot)d.sh=1; // a ranged shot (a bare Ranger's thrown rock is not a punch)
   const mm=monkMove(a,(playerImg()||{}).poses);if(mm){d.mm=mm;if(mm==='fd'&&a.standStun)d.fr=1} // the Monk's move for this ability (js/anim.js), so the others see the same one
   netSend(d)}
-// A teammate's shot (MP1, owner Dec 15): an arrow with a bow, else the thrown rock, the bola or the handful of rocks.
+// A teammate's shot (MP1, owner Dec 15): an arrow with a bow, else the thrown rocks.
 function peerShot(p,d,A,tx,ty){const it=p.w&&ITEMS[p.w],bow=!!(it&&it.wt==='bow'),
     m=mobs.filter(m=>!m.dead&&Math.abs(m.x-tx)<14&&Math.abs(m.y-ty)<14).sort((a,b)=>Math.hypot(a.x-tx,a.y-ty)-Math.hypot(b.x-tx,b.y-ty))[0];
   if(A.kind==='ground'){if(bow){if(p8Own(p.cls,A.id))arrowVolley(tx,ty,A.radius||22,A.dur?A.dur[0]:4,null,p)}else rockVolley(tx,ty,A.radius||22,p)}
   else if(bow)arrowFly(m||{x:tx,y:ty},A.kind==='snare'?d.bm:null,p);
-  else if(m){if(A.kind==='snare')bolaToss(m,p);else rockToss(m,p)}}
+  else if(m){if(A.kind==='snare')ensnareToss(m,p);else rockToss(m,p)}}
 // Another player's move, drawn on your phone (the same pose timings and looks as yours, js/anim.js).
 function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys){p.fightT=time;p.strumT=0} // a Bard's lute goes on his back while he fights (before his picture is picked)
   if(d.id&&!phys)sfxCastOther(d.id,p.x,p.y); // sound (js/audio.js): their spell's release, faint and muffled
@@ -309,6 +309,7 @@ function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys){p.fightT=time;p.st
     if(phys)k=punchPose(p,k,main,p.cls,p.oh,P,!!d.sh); // bare hands: the same punch cycle and uppercut as yours (js/anim.js), counted per player
     if(d.mm&&P[d.mm]){k=d.mm;if(k==='fd')p.fdRise=!!d.fr}} // a Monk's own move (js/anim.js monkMove)
   const own=!phys&&d.ins&&spellMove(p.cls,d.mv||d.id);
+  if(own&&d.id==='nova')iceRing(p.x,p.y,+d.cr||34,own[0]);
   if(own){p.pose={k:'skill',t0:time,T:own,ab:d.mv||d.id,rel:own[0]};songHold(p,p.cls,d.mv||d.id,own);spellLight(p,castHoldPose(null,true,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0).cd)} // a spell with its own drawn move
   else if(k==='cast'&&(P.cx||p8Casts(p.cls,d.id)))p.pose=castHoldPose(null,!!d.ins,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0),p.pose.cd.id=d.id; // their cast hold (js/anim.js)
   else if(k)p.pose={k:k,t0:time,ab:phys&&(d.mv||d.id)||''}; // ab: their skill's own 8-direction move

@@ -146,7 +146,7 @@ def backstab(v):
 # ---------- Throwing Knife: fist by the ear, the knife (pixels from the fist, grip up), fist at the throw, fist after ----------
 KN = {'e': ((3, 5), (-1, -1), (13, 7), (12, 9)), 'se': ((1, 5), (-1, -1), (10, 11), (9, 13)), 's': ((1, 5), (-1, -1), (4, 14), (6, 13)), 'sw': ((0, 5), (-1, -1), (-2, 10), (0, 12)),
       'w': ((11, 5), (1, -1), (1, 7), (2, 9)), 'nw': ((13, 4), (1, -1), (0, 4), (0, 6)), 'n': ((13, 4), (1, -1), (12, 2), (11, 4)), 'ne': ((14, 5), (1, -1), (14, 4), (14, 7))}
-HIP = {'e': [6, 11, 215, 1], 'se': [3, 11, 205, 1], 's': [3, 11, 205, 1], 'sw': [3, 11, 205, 1], 'w': [10, 11, 145, 0], 'nw': [11, 11, 215, 1], 'n': [10, 11, 225, 1], 'ne': [10, 11, 225, 1]}
+HIP = {'e': [6, 11, 215, 1, 1], 'se': [3, 11, 205, 1, 1], 's': [3, 11, 205, 1, 1], 'sw': [3, 11, 205, 1, 1], 'w': [10, 11, 145, 0, 1], 'nw': [11, 11, 215, 1, 1], 'n': [10, 11, 225, 1, 1], 'ne': [10, 11, 225, 1, 1]}
 
 
 def knife(v):
@@ -155,7 +155,9 @@ def knife(v):
     rim = {(p + i, q + j) for p, q, _ in held for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))} - {(p, q) for p, q, _ in held} - {w, (x, y - 1), (x + dx, y)}
     X = [[p, q, '#0b0a0f'] for p, q in sorted(rim) if q < y] + held; up = 0 if v in BEHIND or v == 'w' else 1
     S = {'s': (0, 1), 'n': (0, -1)}.get(v, (g, 0)); st = {'ne': 2, 'sw': 2}.get(v, 1)
-    return [spec(v, w, None, s=(-g, 0), hc=(-g if v not in ('nw',) else 0, 0), w=HIP[v], x=X, xb=1 - up), spec(v, a, None, s=S, hc=(g, 0), l=st, w=HIP[v], open=1), spec(v, z, None, s=S, l=st, w=HIP[v], open=1)]
+    # first he plainly puts the dagger away (owner, Dec 16): blade turned down at his side, then pushed home at the hip
+    hx, hy, hd, hf, _ = HIP[v]; out = 2 if hx > 7 else -2; lay = dict(f=1) if hf else dict(f=0)
+    return [spec(v, (hx + out, hy - 4), hd, s=(0, 0), **lay), spec(v, (hx, hy), hd, s=(0, 1), **lay), spec(v, w, None, s=(-g, 0), hc=(-g if v not in ('nw',) else 0, 0), w=HIP[v], x=X, xb=1 - up), spec(v, a, None, s=S, hc=(g, 0), l=st, w=HIP[v], open=1), spec(v, z, None, s=S, l=st, w=HIP[v], open=1)]
 
 
 # ---------- Gouge: coiled (fist, blade), the hilt in his face (fist, blade pointing back and up) ----------
@@ -236,13 +238,14 @@ def sprint(v):
     return [spec(v, s=(0, 2), hc=(g, 0), lg=squat(v), **a)] + [spec(v, s=S, hc=hc, l=n, **b) for n in (1, 2, 1)]
 
 
-SK = {'backstab': ([0.1, 0.14], backstab), 'knife': ([0.08, 0.14], knife), 'gouge': ([0.07, 0.14], gouge), 'rend': ([0.08, 0.16], rend)}
+SK = {'backstab': ([0.1, 0.14], backstab), 'gouge': ([0.07, 0.14], gouge), 'rend': ([0.08, 0.16], rend)}
 SELF = {'evade': ([0.08, 0.24, 0.12], evade), 'hide': ([0.14, 0.12, 0.34], hide), 'sprint': ([0.16, 0.12, 0.12, 0.12], sprint)}
 
 
 def build(D, O=None):
     d = copy.deepcopy(D['rogue']); A = d['arm']; A['sk'] = dict(A.get('sk', {})); A['ske'] = dict(A.get('ske', {}))
     for k, (T, fn) in SK.items(): A['sk'][k] = skill([WIND] + T, fn, armed); A['ske'][k] = skill([WIND] + T, fn, bare)
+    A['sk']['knife'] = dict(skill([0.08, 0.1, 0.12, 0.08, 0.14], knife, armed), rel=0.3); A['ske']['knife'] = skill([WIND, 0.08, 0.14], lambda v: knife(v)[2:], bare)
     for k, (T, fn) in SELF.items(): A['sk'][k] = skill(T, fn, armed, 1); A['ske'][k] = skill(T, fn, bare, 1)
     for m in list(A['sk'].values()) + list(A['ske'].values()):
         for v, q in m['v'].items():

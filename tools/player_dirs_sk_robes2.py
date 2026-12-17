@@ -62,6 +62,13 @@ def detonate():
     return {'T': [0.08, 0.09, 0.09, 0.14, 0.12], 'arm': 'n', 'glow': 1, 'rel': 0.26, 'v': o}
 
 
+def point(cx):
+    """The shared aimed cast as a quick move: raised, pointed and shaken, snapped forward as the pet blows up."""
+    m = {'T': [0.07, 0.06, 0.06, 0.07, 0.14, 0.12], 'glow': 1, 'rel': 0.26, 'v': {v: dict(t, b=[copy.deepcopy(t['b'][i]) for i in (0, 3, 4, 3, 5, 0)]) for v, t in cx['v'].items()}}
+    if 'arm' in cx: m['arm'] = cx['arm']
+    return m
+
+
 # ---------- Druid: Rootgrip ----------
 DOWN = 3
 # driven in: (fist, angle, pixels past the fist, pixels below it, in front, arm behind him); then the twist the same way
@@ -143,7 +150,8 @@ def totem(bare):
 
 def build(D, O):
     for c in ('magician', 'druid', 'shaman'): D[c] = copy.deepcopy(D[c])
-    A = D['magician']['arm']; m = detonate(); A.setdefault('sk', {})['detonate'] = m; A.setdefault('ske', {})['detonate'] = m
+    A = D['magician']['arm']
+    for g, cx in (('sk', A['cx']), ('ske', A['cxe'])): A.setdefault(g, {})['detonate'] = point(cx)   # owner, Dec 16: just use the scepter
     A = D['druid']['arm']; a, b = root(A); A.setdefault('cs', {})['root'] = a; A.setdefault('cse', {})['root'] = b
     A = D['shaman']['arm']; A.setdefault('sk', {})['totem'] = totem(0); A.setdefault('ske', {})['totem'] = totem(1)
     for c in ('magician', 'druid', 'shaman'):

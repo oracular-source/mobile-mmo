@@ -6,7 +6,7 @@ const PLAYER_LIGHT=0; // 0 = no light around your character (owner, Nov 21: play
 // Every picture also keeps its own pixels in memory (px: red, green, blue, alpha per pixel), worked out from the sprite text
 // and palette as it's drawn, never read back off the canvas. Firefox with canvas privacy protection hands back blank or
 // scrambled pixels from getImageData (v0.248), so the looks that measure a picture (the trouser colour when mounted, the
-// bola rope's width) read px instead and come out the same on every browser.
+// hit marks' width) read px instead and come out the same on every browser.
 const _rgba={},_pxG=document.createElement('canvas').getContext('2d');
 function rgbaOf(col){let v=_rgba[col];if(v!==undefined)return v;v=null;
   // The browser turns any colour into '#rrggbb' or 'rgba(r, g, b, a)' when it's set (a string, no pixel read); an
@@ -519,7 +519,7 @@ function p8Cast(e,moving){const o=e||player,c=o.cast,q=o.pose,G=(c||(q&&q.fi))&&
   o._p8cx=c?1:2;o.p8v=v;
   const f=Math.floor((o.walk||0)*6)%4,leg=moving?(f===1?1:f===3?2:0):0,lk=G.lk,
     k='p8c|'+G.cls+(own?id:'')+'|'+v+i+leg+'|'+lk.chest+lk.head+lk.legs+'|'+G.wid+'|'+G.ol,P=IMG[k]||(IMG[k]=p8Swing(G,W,v,i,leg));
-  return{p8:1,im:P.im,ax:P.ax,blade:P.blade,beat:i,tip:o.dir<0?P.headL:P.head,head:o.dir<0?P.headL:P.head}}
+  return{p8:1,faint:W.faint,im:P.im,ax:P.ax,blade:P.blade,beat:i,tip:o.dir<0?P.headL:P.head,head:o.dir<0?P.headL:P.head}}
 function p8Own(cls,id){const D=P8_ON&&typeof PLAYER_DIRS!=='undefined'&&PLAYER_DIRS[cls];return !!(D&&D.arm.sk&&D.arm.sk[id])}
 function p8Pose(e,moving){const o=e||player,q=o.pose;if(typeof PLAYER_DIRS==='undefined'||!P8_ON||o.sit)return null;
   const cp=p8Cast(e,moving);if(cp)return cp;if(!o.cast)o._p8cx=0;
@@ -551,7 +551,7 @@ function p8Lay(P,pts,front){const had=new Set(P.keys());
 //   tw 1 = a wide trail (a big swing)
 //   r, bt  how much of a long weapon shows past the fist / behind it (it slides through his hand)
 //   o  where his shield is for this beat [form, x, y, 1 in front, drop] (a bash), instead of arm.o
-//   w  [x, y, angle, 1 in front]: the weapon resting somewhere else this beat (held with the shield while he throws)
+//   w  [x, y, angle, 1 in front, 1 in its sheath]: the weapon resting somewhere else this beat (held with the shield while he throws)
 //   ns 1 = leave out a bow's straight string (it's drawn bent in x)
 //   x  loose pixels on top [[x, y, '#colour'], ...] (a bowstring, an arrow), no outline; xb 1 = only where it's empty
 //   fr [x, y, rows]: the whole figure drawn for this beat, any size, its top-left at x, y (the Monk's kicks; o = his scroll)
@@ -578,7 +578,9 @@ function p8Swing(G,W,view,beat,leg){
       if(!near){trail.set(key(x,y),u<0.5?'#a8a4b4':'#6e6a7a');
         if(b.tw&&u<0.75){const X=fist[0]+Math.round(Math.sin(a)*(len+1.4)),Y=fist[1]-Math.round(Math.cos(a)*(len+1.4));if(!sword.has(key(X,Y)))trail.set(key(X,Y),u<0.4?'#d8d4e0':'#8a8696')}}}}
   if(wid&&b.w){const it=ITEMS[wid],T=WEAPON_LOOKS[it.wt],L=T[it.look]||T[Math.min(4,it.look)],wp=weaponPal(cls,wid),R=new Map();
-    p8Turn(it.wt,L,b.w[2]).forEach(t=>R.set(key(b.w[0]+t[0],b.w[1]+t[1]),wp[t[2]]||INK));p8Lay(P,R,!!b.w[3])}
+    // b.w[4]: put away, so the blade is in a dark leather sheath and only the hilt still shines
+    const wa=b.w[2]*Math.PI/180,al=t=>t[0]*Math.sin(wa)-t[1]*Math.cos(wa);
+    p8Turn(it.wt,L,b.w[2]).forEach(t=>R.set(key(b.w[0]+t[0],b.w[1]+t[1]),b.w[4]&&al(t)>1.6?(t[0]+t[1]&1?'#5a3d26':'#432c1c'):wp[t[2]]||INK));p8Lay(P,R,!!b.w[3])}
   let sh=null,shF=0,two=null;if(ol){const O=p8Off(cls,A),pink=ol[0]==='p',n=pink?1:+ol,K=O.looks[n]||O.looks[1],s=b.o||(b.k?['held',b.k[0],b.k[1],b.k[2],0,0]:A.o[view]),
     sp=pink?(A.off?Object.assign({},K.p,OFFHAND_LUTE_PINK):pinkPal(K.p,OFFHAND_PINK[ol.slice(1)]||OFFHAND_PINK.mal)):K.p;sh=new Map();shF=s[3];
     if(s[0]==='held'){const f2=b.a2&&!b.k&&b.a2[b.a2.length-1],m=f2||[s[1]+sx,s[2]+s[4]+sy]; // held: it goes where that hand goes
@@ -1397,6 +1399,7 @@ function renderFrame(){
   const gAll=grounds.filter(g=>!(g.show>time)),tAll=traps.slice();if(net.state==='on')peers.forEach(p=>{if(p.z!==zoneId)return;(p.grounds||[]).forEach(g=>gAll.push(g));(p.traps||[]).forEach(q=>tAll.push(q))});
   gAll.forEach(g=>{if(g.t<3&&Math.floor(time*6)%2)return;lx.fillStyle=g.col;for(let a=0;a<48;a++){if((a+Math.floor(time*4))%4===0)continue;const an=a/48*Math.PI*2;lx.fillRect(Math.round(g.x+Math.cos(an)*g.r),Math.round(g.y+Math.sin(an)*g.r*0.6),1,1)}});
   // Venom Totem: a little carved post in the middle of its ring. Spike Traps: grey spikes on the ground.
+  fxo.forEach(f=>{if(f.k==='ice')iceDraw(f,true)}); // Frost Nova's far spikes, behind everyone (js/anim.js)
   gAll.forEach(g=>{if(!g.totem)return;const x=Math.round(g.x),y=Math.round(g.y);lx.fillStyle='#0b0a0f';lx.fillRect(x-2,y-9,4,10);lx.fillStyle='#6e4a2a';lx.fillRect(x-1,y-8,2,8);lx.fillStyle=Math.floor(time*3)%2?'#7a9a3a':'#9be37a';lx.fillRect(x-1,y-9,2,2)});
   tAll.forEach(tr=>{const x=Math.round(tr.x),y=Math.round(tr.y);lx.fillStyle='#8d8692';for(let i=-3;i<=3;i+=2)lx.fillRect(x+i,y-1-((i+3)%4?0:1),1,2);lx.fillStyle='#4a3b33';lx.fillRect(x-4,y+1,9,1)});
   // Trees in view join the depth sort (v0.30): whoever stands north of a trunk is drawn first, so the crown covers them.
@@ -1450,7 +1453,7 @@ function renderFrame(){
         if(pp&&pp.tip){const im=moving&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(player.x)-(player.dir<0?im.w-1-pp.ax:pp.ax),dy=Math.round(player.y+1)-im.h+(pp.by||0)+(im.by||0);
           tx=player.dir<0?dx+im.w-1-pp.tip[0]:dx+pp.tip[0];ty=dy+pp.tip[1]}
         else{tx=Math.round(player.x)+player.dir*6;ty=Math.round(player.y)-10}
-        player.castTip={x:tx,y:ty,p:player.cast?Math.min(1,player.cast.time/ga.cast):cdg!=null?cdg:1-flE/FLASH_T,col:ga.col,tier:glowLv(ga),pu:player.cast&&!castAimed(ga)&&!castSu(ga)?castPulse(player.cast.time):1,soft:!!(pim&&pim.soft)}}
+        player.castTip={x:tx,y:ty,p:player.cast?Math.min(1,player.cast.time/ga.cast):cdg!=null?cdg:1-flE/FLASH_T,col:ga.col,tier:glowLv(ga),pu:player.cast&&!castAimed(ga)&&!castSu(ga)?castPulse(player.cast.time):1,faint:pp&&pp.faint,soft:!!(pim&&pim.soft)}}
       // Weapon aura on a basic attack (js/anim.js auraDraw): at the weapon's tip in the pose, or the fist / in front of the body.
       // Where the weapon's tip is in this pose frame: impacts that land at the tip (rapier, mace) read it (js/anim.js impDraw).
       player.poseTip=null;const ph=pp&&(pp.head||pp.tip);if(ph&&!player.sit){const im=moving&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(player.x)-(player.dir<0?im.w-1-pp.ax:pp.ax),dy=Math.round(player.y+1)-im.h+(pp.by||0)+(im.by||0);
@@ -1488,7 +1491,7 @@ function renderFrame(){
       const flE=e.flash?time-e.flash.t0:9;if(flE>=FLASH_T||e.cast)e.flash=null;
       e.boltTip=tipAt(6,10); // their spell bolts leave from here (js/anim.js spellBolt)
       const cdg=e.cast?null:castHoldGlow(e),cd=cdg!=null?e.pose.cd:null; // their cast hold's glow (js/anim.js)
-      e.castTip=null;if((e.cast||e.flash||cd)&&!e.sit){const q=tipAt(6,10);e.castTip={x:q.x,y:q.y,p:e.cast?Math.max(0,Math.min(1,e.cast.p||0)):cd?cdg:1-flE/FLASH_T,col:(cd||e.cast||e.flash).col||'#cfc8b2',tier:cd?cd.tier:1,pu:e.cast&&!e.cast.ai&&!e.cast.su&&e.castT0!=null?castPulse(time-e.castT0):1,soft:!!(im&&im.soft)}}
+      e.castTip=null;if((e.cast||e.flash||cd)&&!e.sit){const q=tipAt(6,10);e.castTip={x:q.x,y:q.y,p:e.cast?Math.max(0,Math.min(1,e.cast.p||0)):cd?cdg:1-flE/FLASH_T,col:(cd||e.cast||e.flash).col||'#cfc8b2',tier:cd?cd.tier:1,pu:e.cast&&!e.cast.ai&&!e.cast.su&&e.castT0!=null?castPulse(time-e.castT0):1,faint:pp&&pp.faint,soft:!!(im&&im.soft)}}
       const auE=e.aura?time-e.aura.t0:9;if(auE>=AURA.t||e.cast)e.aura=null;
       e.atkTip=null;if(e.aura&&!e.sit){const q=tipAt(7,8);e.atkTip={x:q.x,y:q.y,p:auE/AURA.t,col:e.aura.col}}
       buffLook(e,e.bu);e.dir=dir0;return}
@@ -1532,7 +1535,7 @@ function renderFrame(){
     if(dwf){drawDirFrame(dwf.im,dwf.sw,0,0,m.x,m.y+1,dwf.flip);if(khd)kingSkull(m,DV,dwf.d,null,m.x,m.y+1,mmv)}else if(db){const lg=poseLunge(m);drawDirFrame(db.f.im,db.sw,db.f.ox,db.f.by,m.x+lg.dx,m.y+1+lg.dy,db.flip);if(khd)kingSkull(m,DV,db.view,db,m.x+lg.dx,m.y+1+lg.dy)}else if(nim)drawSprite(nim,m.x,m.y+1,1,0,false);else if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.kh&&DV?-1:m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
     malrecLan(m,pf,1); // ... and in front of him
     if(m.root>0){lx.fillStyle='#5e3e24';for(let i=-5;i<=5;i+=2)lx.fillRect(Math.round(m.x)+i,Math.round(m.y)-((i+Math.floor(time*3))%3===0?2:1),1,2);lx.fillStyle='#3f6b3a';lx.fillRect(Math.round(m.x)-4,Math.round(m.y)-3,1,1);lx.fillRect(Math.round(m.x)+4,Math.round(m.y)-2,1,1)}
-    if(m.snare>0&&Math.floor(time*3)%2===0&&!fxo.some(f=>f.k==='bola'&&f.m===m)){ // the bola's wrap already shows the snare (v0.245)
+    if(m.snare>0&&Math.floor(time*3)%2===0){
       lx.fillStyle='#5f9ea0';lx.fillRect(Math.round(m.x)-3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x)+3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x),Math.round(m.y)+1,1,1)}
     if(m.mark>0&&Math.floor(time*2)%2===0){lx.fillStyle='#ffb37a';const my=Math.round(m.y-img.h-4);lx.fillRect(Math.round(m.x),my,1,2);lx.fillRect(Math.round(m.x)-1,my+1,3,1)} // Hunter's Mark
     if(m.chill>0&&Math.floor(time*3+m.x)%2===0){lx.fillStyle='#bfe6ff';for(let i=0;i<m.chill;i++)lx.fillRect(Math.round(m.x)-4+i*3,Math.round(m.y)-1,1,1)}
@@ -1608,7 +1611,7 @@ function renderFrame(){
   const ox=Math.floor(camX),oy=Math.floor(camY),DW=VW+2,DH=VH+2;
   // v0.72 (owner, Nov 21): the player no longer carries a light; you see by the world's own lights and ambient.
   // PLAYER_LIGHT = 1 brings the old glow back (radius 95) if dark spots turn out unreadable on the phone.
-  const ct=player.castTip,lights=(PLAYER_LIGHT?[{x:player.x,y:player.y-8,r:95,w:18}]:[]).concat(ct?[{x:ct.x,y:ct.y,r:6+(tierAt(GLOW_TIER.light,ct.tier)-6)*ct.p,w:0,steady:1}]:[],boltLights(),zl) // channel glow lights the ground around the caster
+  const ct=player.castTip,lights=(PLAYER_LIGHT?[{x:player.x,y:player.y-8,r:95,w:18}]:[]).concat(ct?[{x:ct.x,y:ct.y,r:ct.faint?6:6+(tierAt(GLOW_TIER.light,ct.tier)-6)*ct.p,w:0,steady:1}]:[],boltLights(),zl) // channel glow lights the ground around the caster
     .map(l=>({x:Math.round(l.x),y:Math.round(l.y),r:Math.round(l.r*(l.c||l.steady?1:fl)),w:l.w,c:l.c})).filter(l=>l.x>camX-l.r&&l.x<camX+VW+l.r&&l.y>camY-l.r&&l.y<camY+VH+l.r);
   if(dark.width!==DW||dark.height!==DH){dark.width=DW;dark.height=DH}
   dg.globalCompositeOperation='source-over';dg.clearRect(0,0,DW,DH);dg.fillStyle='rgba('+(AT?AT.col:'0,0,0')+','+(1-amb)+')';dg.fillRect(0,0,DW,DH);
