@@ -341,7 +341,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-backstab-rogue-attack-slow.gif",
-  "title": "LIVE v0.631: Rogue, Backstab (signature), slowed",
+  "title": "LIVE v0.632: Rogue, Backstab (signature), slowed",
   "note": "Drops low with both daggers swept back like wings, then drives both points in.",
   "ask": [
    "1. Backstab's crouch is very quick (0.16 s). Hold it a touch longer (0.22 s) so it's easier to see? I recommend yes. Only the number pops a hair later; damage is the same."
@@ -355,7 +355,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-backstab-rogue-attack.gif",
-  "title": "LIVE v0.631: Rogue, Backstab (signature), true speed",
+  "title": "LIVE v0.632: Rogue, Backstab (signature), true speed",
   "note": "Same clip at game speed.",
   "passed": true
  },
@@ -365,7 +365,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-knife-rogue-attack-slow.gif",
-  "title": "LIVE v0.631: Rogue, Throwing Knife, slowed",
+  "title": "LIVE v0.632: Rogue, Throwing Knife, slowed",
   "note": "A real spinning knife flies to the enemy instead of a line. With the bounce upgrade it skips from one enemy to the next.",
   "passed": true
  },
@@ -375,7 +375,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-gouge-rogue-attack-slow.gif",
-  "title": "LIVE v0.631: Rogue, Gouge, slowed",
+  "title": "LIVE v0.632: Rogue, Gouge, slowed",
   "note": "Comes up from a crouch and smashes the hilt into the enemy's face.",
   "passed": true
  },
@@ -385,7 +385,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-rend-rogue-attack-slow.gif",
-  "title": "LIVE v0.631: Rogue, Rend, slowed",
+  "title": "LIVE v0.632: Rogue, Rend, slowed",
   "note": "Both blades close on the enemy like scissors, then tear apart.",
   "passed": true
  },
@@ -395,7 +395,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-evade-rogue-attack-slow.gif",
-  "title": "LIVE v0.631: Rogue, Evade, slowed",
+  "title": "LIVE v0.632: Rogue, Evade, slowed",
   "note": "Ducks into a long sidestep, a dagger over his head.",
   "passed": true
  },
@@ -405,7 +405,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-hide-rogue-attack-slow.gif",
-  "title": "LIVE v0.631: Rogue, Hide, slowed",
+  "title": "LIVE v0.632: Rogue, Hide, slowed",
   "note": "Wraps himself in his cape and sinks into a dark bundle, fading out as he sinks instead of all at once.",
   "passed": true
  },
@@ -415,7 +415,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-sprint-rogue-attack-slow.gif",
-  "title": "LIVE v0.631: Rogue, Sprint, slowed",
+  "title": "LIVE v0.632: Rogue, Sprint, slowed",
   "note": "A low crouch, then off with his head down and arms swept back.",
   "passed": true
  },
@@ -425,7 +425,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-fkick-monk-attack-slow.gif",
-  "title": "LIVE v0.631: Monk, Flying Kick (signature), slowed",
+  "title": "LIVE v0.632: Monk, Flying Kick (signature), slowed",
   "note": "Same move and timing as before, now in every direction: crouch, fly in, kick, land low.",
   "passed": true
  },
@@ -435,7 +435,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-fkick-monk-attack.gif",
-  "title": "LIVE v0.631: Monk, Flying Kick (signature), true speed",
+  "title": "LIVE v0.632: Monk, Flying Kick (signature), true speed",
   "note": "Same clip at game speed.",
   "passed": true
  },
@@ -445,7 +445,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-tiger-monk-attack-slow.gif",
-  "title": "LIVE v0.631: Monk, Tiger Leap (level 10+ upgrade), slowed",
+  "title": "LIVE v0.632: Monk, Tiger Leap (level 10+ upgrade), slowed",
   "note": "The same leap, with a knee driven in.",
   "passed": true
  },
@@ -455,7 +455,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-crane-monk-attack-slow.gif",
-  "title": "LIVE v0.631: Monk, Crane Kick (level 10+ upgrade), slowed",
+  "title": "LIVE v0.632: Monk, Crane Kick (level 10+ upgrade), slowed",
   "note": "Both arms up through a hip-high kick, then a higher one. Two real hits.",
   "passed": true
  },
@@ -465,7 +465,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-sweep-monk-attack-slow.gif",
-  "title": "LIVE v0.631: Monk, Leg Sweep, slowed",
+  "title": "LIVE v0.632: Monk, Leg Sweep, slowed",
   "note": "Drops low, a hand by the ground, one leg sweeping along the floor.",
   "passed": true
  },
@@ -475,7 +475,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-flurry-monk-attack-slow.gif",
-  "title": "LIVE v0.631: Monk, Flurry, slowed",
+  "title": "LIVE v0.632: Monk, Flurry, slowed",
   "note": "Five punches, left and right, each in a different spot. Five real hits.",
   "passed": true
  },
@@ -485,7 +485,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-hundred-monk-attack-slow.gif",
-  "title": "LIVE v0.631: Monk, Hundred Fists (level 10+ upgrade), slowed",
+  "title": "LIVE v0.632: Monk, Hundred Fists (level 10+ upgrade), slowed",
   "note": "Seven fast punches with the last fists hanging in the air.",
   "passed": true
  },
@@ -495,7 +495,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-whirling-monk-attack-slow.gif",
-  "title": "LIVE v0.631: Monk, Whirling Flurry (level 10+ upgrade), slowed",
+  "title": "LIVE v0.632: Monk, Whirling Flurry (level 10+ upgrade), slowed",
   "note": "Two full spins, punching as he turns.",
   "ask": [
    "2. Whirling Flurry used to flip front and back; now he spins through every direction. Keep the full spin? I recommend yes."
@@ -509,7 +509,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-dragon-monk-attack-slow.gif",
-  "title": "LIVE v0.631: Monk, Dragon Strike, slowed",
+  "title": "LIVE v0.632: Monk, Dragon Strike, slowed",
   "note": "Knee pulled high, then a heavy push kick.",
   "passed": true
  },
@@ -519,7 +519,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-mend-monk-attack-slow.gif",
-  "title": "LIVE v0.631: Monk, Mend, slowed",
+  "title": "LIVE v0.632: Monk, Mend, slowed",
   "note": "One palm upright at his chest, eyes shut, one slow breath.",
   "passed": true
  },
@@ -529,7 +529,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-deflect-monk-attack-slow.gif",
-  "title": "LIVE v0.631: Monk, Deflect, slowed",
+  "title": "LIVE v0.632: Monk, Deflect, slowed",
   "note": "Crossed forearms, a palm sweep, then guard.",
   "passed": true
  },
@@ -647,7 +647,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-crescendo-bard-attack-slow.gif",
-  "title": "LIVE v0.631: Bard, Crescendo (signature), slowed",
+  "title": "LIVE v0.632: Bard, Crescendo (signature), slowed",
   "note": "One huge strum, then the lute swung up high with his arm flung wide. The sparks wait for the strum.",
   "ask": [
    "5. Crescendo ends with the lute held up high. Keep that ending? I recommend yes."
@@ -661,7 +661,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-crescendo-bard-attack.gif",
-  "title": "LIVE v0.631: Bard, Crescendo (signature), true speed",
+  "title": "LIVE v0.632: Bard, Crescendo (signature), true speed",
   "note": "Same clip at game speed.",
   "passed": true
  },
@@ -671,7 +671,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-crescendo-bare-bard-attack-slow.gif",
-  "title": "LIVE v0.631: Bard, Crescendo with no lute, slowed",
+  "title": "LIVE v0.632: Bard, Crescendo with no lute, slowed",
   "note": "Arms gathered in, then thrown wide, head back.",
   "passed": true
  },
@@ -681,7 +681,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-smend-bard-attack-slow.gif",
-  "title": "LIVE v0.631: Bard, starting a song (all songs but Discord share it), slowed",
+  "title": "LIVE v0.632: Bard, starting a song (all songs but Discord share it), slowed",
   "note": "A big sweep across the strings with a dip and a foot tap. His rapier stays at his hip.",
   "passed": true
  },
@@ -691,7 +691,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-smend-bare-bard-attack-slow.gif",
-  "title": "LIVE v0.631: Bard, starting a song with no lute, slowed",
+  "title": "LIVE v0.632: Bard, starting a song with no lute, slowed",
   "note": "A hand to his mouth, whistling with a bob.",
   "passed": true
  },
@@ -701,7 +701,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-discord-bard-attack-slow.gif",
-  "title": "LIVE v0.631: Bard, Discord, slowed",
+  "title": "LIVE v0.632: Bard, Discord, slowed",
   "note": "Cap pulled low, leaning in, two harsh hacks at the strings.",
   "passed": true
  },
@@ -711,7 +711,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-lullaby-bard-attack-slow.gif",
-  "title": "LIVE v0.631: Bard, Lullaby, slowed",
+  "title": "LIVE v0.632: Bard, Lullaby, slowed",
   "note": "Lute held close, eyes shut, a slow sway toward the enemy.",
   "passed": true
  },
@@ -825,7 +825,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-totem-shaman-attack-slow.gif",
-  "title": "LIVE v0.631: Shaman, Venom Totem (signature), slowed",
+  "title": "LIVE v0.632: Shaman, Venom Totem (signature), slowed",
   "note": "Lifts the totem high and slams it down with both hands. The ring appears on the slam.",
   "passed": true
  },
@@ -835,7 +835,7 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.624-totem-shaman-attack.gif",
-  "title": "LIVE v0.631: Shaman, Venom Totem (signature), true speed",
+  "title": "LIVE v0.632: Shaman, Venom Totem (signature), true speed",
   "note": "Same clip at game speed.",
   "passed": true
  },
