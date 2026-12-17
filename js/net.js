@@ -288,7 +288,7 @@ function netCast(a,t){if(net.state!=='on'||simState.busy||!a)return;
   const d={t:'c',id:a.id,n:a.name,col:a.col,mn:main?1:0,ph:phys?1:0,ins:a.cast>0?0:1,ml:a.melee?1:0};if(skillMove(a)!==a.id)d.mv=skillMove(a); // mv: an upgrade's own move
   if(!phys&&!a.melee){d.ai=castAimed(a)?1:0;d.gt=Math.round(glowLv(a)*100)/100;if(isSpellBolt(a))d.bo=1;if(castSu(a))d.su=castSu(a)} // the cast hold others see: aimed or raised high, its length, a bolt; gt: its size at your level, so they see your spells grow
   if(a.kind==='detonate'&&pet){d.px=Math.round(pet.x);d.py=Math.round(pet.y)} // the blast is on the pet
-  if(a.kind==='cleave')d.cr=Math.round(a.radius||16);
+  if(a.kind==='cleave')d.cr=Math.round(a.radius||16);if(a.id==='nova')d.hz=Math.round(hitSize(a,spellMult())*100)/100; // hz: how big it looks (js/anim.js hitSize)
   if(tg){d.tx=Math.round(tg.x);d.ty=Math.round(tg.y);if(a.beam||a.shot)d.bm=a.beam||'#9fd0d0'}
   if(phys&&main)d.au=weaponShown()?1:0;
   if(a.id==='stab')d.ds=1; // the Rogue's double stab: the others see both daggers too
@@ -309,7 +309,7 @@ function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys){p.fightT=time;p.st
     if(phys)k=punchPose(p,k,main,p.cls,p.oh,P,!!d.sh); // bare hands: the same punch cycle and uppercut as yours (js/anim.js), counted per player
     if(d.mm&&P[d.mm]){k=d.mm;if(k==='fd')p.fdRise=!!d.fr}} // a Monk's own move (js/anim.js monkMove)
   const own=!phys&&d.ins&&spellMove(p.cls,d.mv||d.id);
-  if(own&&d.id==='nova')iceRing(p.x,p.y,+d.cr||34,own[0],p.lv);
+  if(own&&d.id==='nova')iceRing(p.x,p.y,+d.cr||34,own[0],+d.hz||0);
   if(own){p.pose={k:'skill',t0:time,T:own,ab:d.mv||d.id,rel:own[0]};songHold(p,p.cls,d.mv||d.id,own);spellLight(p,castHoldPose(null,true,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0).cd)} // a spell with its own drawn move
   else if(k==='cast'&&(P.cx||p8Casts(p.cls,d.id)))p.pose=castHoldPose(null,!!d.ins,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0),p.pose.cd.id=d.id; // their cast hold (js/anim.js)
   else if(k)p.pose={k:k,t0:time,ab:phys&&(d.mv||d.id)||''}; // ab: their skill's own 8-direction move

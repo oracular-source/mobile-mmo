@@ -552,6 +552,7 @@ function p8Lay(P,pts,front){const had=new Set(P.keys());
 //   r, bt  how much of a long weapon shows past the fist / behind it (it slides through his hand)
 //   o  where his shield is for this beat [form, x, y, 1 in front, drop] (a bash), instead of arm.o
 //   w  [x, y, angle, 1 in front, 1 in its sheath]: the weapon resting somewhere else this beat (held with the shield while he throws)
+//   aw 1 = the weapon is being put away: it hits nobody this beat, so it's never drawn over an enemy in front
 //   ns 1 = leave out a bow's straight string (it's drawn bent in x)
 //   x  loose pixels on top [[x, y, '#colour'], ...] (a bowstring, an arrow), no outline; xb 1 = only where it's empty
 //   fr [x, y, rows]: the whole figure drawn for this beat, any size, its top-left at x, y (the Monk's kicks; o = his scroll)
@@ -606,7 +607,7 @@ function p8Swing(G,W,view,beat,leg){
   // hit shows. The weapon and what the other hand strikes with; bare-handed, the arms.
   // A weapon held behind him shows only its striking end there, or its back end would cross his face (Dec 15).
   if(!b.f&&fist&&b.d!=null){const r=b.d*Math.PI/180;[...sword.keys()].forEach(k=>{if(((k>>8)-64-fist[0])*Math.sin(r)-((k&255)-64-fist[1])*Math.cos(r)<0)sword.delete(k)})}
-  const B=new Map();if(b.o&&b.o[3]&&sh&&!fr){sword.clear();p8Lay(B,sh,true)} // a bash: the shield is what lands
+  const B=new Map();if(b.aw)sword.clear();if(b.o&&b.o[3]&&sh&&!fr){sword.clear();p8Lay(B,sh,true)} // a bash: the shield is what lands
   if(sword.size)p8Lay(B,sword,true);if(two&&b.f2)p8Lay(B,two,true);if(!sword.size&&!two&&!b.o){if(arm&&b.f)p8Lay(B,arm,true);if(arm2&&b.f2)p8Lay(B,arm2,true)}
   trail.forEach((c,k)=>{if(!B.has(k))B.set(k,c)});
   if(b.k)b.k.forEach(t=>{const q=key(t[0],t[1]);[q,q+256,q-256,q+1,q-1].forEach(o=>{if(P.has(o))B.set(o,P.get(o))})}); // as drawn, its outline included

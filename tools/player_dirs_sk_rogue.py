@@ -66,7 +66,7 @@ def base(b, kind):
 
 def finish(b, o):
     o['s'] = list(b['s']); o['l'] = b.get('l', 0)
-    for k in ('lg', 'w', 'o', 'x', 'xb'):
+    for k in ('lg', 'w', 'o', 'x', 'xb', 'aw'):
         if k in b: o[k] = b[k]
     for k in ('w', 'o'):                                         # given like the fists: before the lean
         if k in o: i = 1 if k == 'o' else 0; q = list(o[k]); q[i] += b['s'][0]; q[i + 1] += b['s'][1]; o[k] = q
@@ -146,7 +146,9 @@ def backstab(v):
 # ---------- Throwing Knife: fist by the ear, the knife (pixels from the fist, grip up), fist at the throw, fist after ----------
 KN = {'e': ((3, 5), (-1, -1), (13, 7), (12, 9)), 'se': ((1, 5), (-1, -1), (10, 11), (9, 13)), 's': ((1, 5), (-1, -1), (4, 14), (6, 13)), 'sw': ((0, 5), (-1, -1), (-2, 10), (0, 12)),
       'w': ((11, 5), (1, -1), (1, 7), (2, 9)), 'nw': ((13, 4), (1, -1), (0, 4), (0, 6)), 'n': ((13, 4), (1, -1), (12, 2), (11, 4)), 'ne': ((14, 5), (1, -1), (14, 4), (14, 7))}
-HIP = {'e': [6, 11, 215, 1], 'se': [3, 11, 205, 1], 's': [3, 11, 205, 1], 'sw': [3, 11, 205, 1], 'w': [10, 11, 145, 0], 'nw': [11, 11, 215, 1], 'n': [10, 11, 225, 1], 'ne': [10, 11, 225, 1]}
+# Always behind his back, whichever way he faces (owner, Dec 16): across the small of the back, hilt out on his right. From behind
+# you see the whole blade, from the front only the hilt, from the side it hangs at his back.
+HIP = {'e': [4, 10, 200, 0], 'se': [2, 10, 110, 0], 's': [2, 10, 110, 0], 'sw': [2, 10, 110, 0], 'w': [10, 10, 160, 0], 'nw': [12, 10, 250, 1], 'n': [12, 10, 250, 1], 'ne': [12, 10, 250, 1]}
 
 
 def knife(v):
@@ -155,8 +157,8 @@ def knife(v):
     rim = {(p + i, q + j) for p, q, _ in held for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))} - {(p, q) for p, q, _ in held} - {w, (x, y - 1), (x + dx, y)}
     X = [[p, q, '#0b0a0f'] for p, q in sorted(rim) if q < y] + held; up = 0 if v in BEHIND or v == 'w' else 1
     S = {'s': (0, 1), 'n': (0, -1)}.get(v, (g, 0)); st = {'ne': 2, 'sw': 2}.get(v, 1)
-    # first he plainly puts the dagger away (owner, Dec 16): blade turned down at his side, then put to the hip. No sheath: the bare blade stays there (owner, same day)
-    hx, hy, hd, hf = HIP[v]; out = 2 if hx > 7 else -2; lay = dict(f=1) if hf else dict(f=0)
+    # first he plainly puts the dagger away (owner, Dec 16): blade turned down at his side, then slid behind his back. No sheath, bare blade (owner, same day)
+    hx, hy, hd, hf = HIP[v]; out = 2 if hx > 7 else -2; lay = dict(f=hf, aw=1)
     return [spec(v, (hx + out, hy - 4), hd, s=(0, 0), **lay), spec(v, (hx, hy), hd, s=(0, 1), **lay), spec(v, w, None, s=(-g, 0), hc=(-g if v not in ('nw',) else 0, 0), w=HIP[v], x=X, xb=1 - up), spec(v, a, None, s=S, hc=(g, 0), l=st, w=HIP[v], open=1), spec(v, z, None, s=S, l=st, w=HIP[v], open=1)]
 
 

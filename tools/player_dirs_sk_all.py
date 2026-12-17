@@ -8,8 +8,8 @@ from player_dirs_group1 import SRC
 NAMES = ['rogue', 'monk', 'ranger', 'bard', 'robes1', 'robes2']
 FX = {'wizard': {'nova': .27}, 'enchanter': {'flash': .27}, 'magician': {'detonate': .26}, 'shaman': {'totem': .26}, 'bard': {'crescendo': .22}}
 
-# Drawn but waiting for the owner's OK: left out of the game's own file (a draft run, with a path, has them all). None = the whole class.
-HOLD = {'ranger': ['volley', 'mark', 'salve'], 'wizard': ['nova']}
+# Drawn but waiting for the owner's OK: left out of the game's own file (a draft run, with a path, has them all). None = the whole class. Empty since Dec 16: he passed them all.
+HOLD = {}
 
 
 def main(out):

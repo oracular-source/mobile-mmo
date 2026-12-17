@@ -402,11 +402,15 @@ function spellMove(cls,id){return p8Own(cls,id)?PLAYER_DIRS[cls].arm.sk[id].T:nu
 // A Bard with a lute keeps it in his hands for a whole song move, even mid-fight (js/render.js p8Gear draws his playing set until
 // strumT; without a lute it changes nothing). An attack ends it at once. o: you or another player.
 function songHold(o,cls,id,T){const L=PLAYER_DIRS[cls].L,K=L&&L.arm&&L.arm.sk;if(K&&K[id])o.strumT=time+T.reduce((a,b)=>a+b,0)}
+// How big an area spell looks, from its damage (owner, Dec 16: "if you do certain damage ... the size will grow as well"): 0 = its
+// plain hit at the level you learn it, 1 = its plain hit at level 50. mult: your INT and gear, so better gear shows too. Looks only,
+// never the area it hits. Any area spell can use it.
+function hitSize(a,mult){const lo=abVal(a,'dmg',a.lvl||1),hi=abVal(a,'dmg',50);return hi>lo?Math.max(0,Math.min(1,(abVal(a,'dmg')*(mult||1)-lo)/(hi-lo))):0}
 // Frost Nova's ice: as the staff lands, snow puffs outward and shards of ice come out of the ground round him, the inner ring first,
-// stand a moment, then sink. It grows with his level (owner, Dec 16: the first draft was "almost too much", only right for someone
+// stand a moment, then sink. It grows with how hard it hits (hitSize; owner, Dec 16: the first draft was "almost too much", only right for someone
 // very high level): at low level mostly snow and a few knee-high slivers, at 50 a full ring of spikes. Always as wide as the spell
 // reaches. back: the half behind him, drawn under everyone (js/render.js, with the ground circles); the near half goes over them. Looks only.
-function iceRing(x,y,r,wait,lvl){fxo.push({k:'ice',x:x,y:y,r:r,p:Math.max(0,Math.min(1,((lvl||1)-7)/43)),t:-(wait||0),life:0.9})}
+function iceRing(x,y,r,wait,p){fxo.push({k:'ice',x:x,y:y,r:r,p:Math.max(0,Math.min(1,p||0)),t:-(wait||0),life:0.9})}
 function iceDraw(f,back){if(f.t<0)return;const C=['#12202f','#4f86c6','#9fd4f5','#eefaff'],p=f.p,stay=0.28+0.2*p;
   for(const[q,n,h0,at]of[[0.5,Math.round(4+3*p),1+2.4*p,0],[0.92,Math.round(9+4*p),1.6+3.8*p,0.07]])for(let i=0;i<n;i++){
     const a=(i+(q>0.6?0.5:0.2))/n*Math.PI*2,j=(i*7+(q>0.6?3:0))%5,rr=f.r*q*(0.94+j*0.03),x=Math.round(f.x+Math.cos(a)*rr),y=Math.round(f.y+Math.sin(a)*rr*0.62);if(back!==(y<f.y))continue;
