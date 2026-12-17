@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sound lane showcase</title>
-<meta name="claude:search" content="A soundboard for a dark pixel fantasy game: big play buttons on a dark stone panel play each sound made in code. The newest round lets you pick a take and listen to each area's background ambience (wind, birds, drips, bells), then earlier rounds of spell, loot and monster sounds.">
+<meta name="claude:search" content="A soundboard for a dark pixel fantasy game: big play buttons on a dark stone panel play each sound made in code. The newest round plays one graveyard tune at three levels of weirdness, with plain-words music theory under each; others let you pick a take and listen to each area's background ambience (wind, birds, drips, bells), then earlier rounds of spell, loot and monster sounds.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a quiet listening room for a dark pixel MMO; short, plain, play-first.
@@ -31,8 +31,30 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(max-width:600px){.pair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
+<div class="band" id="mus2pilot">
+<p class="tag">Sound chat · graveyard music, how weird? · Dec 16 · <b>drafts, not in the game</b></p>
+<h2>One tune at 0, 5 and 10</h2>
+<p>The tune, speed, length and order of parts are the same in all three, so what you're judging is the weirdness. They're set to the same loudness. No heartbeat (that's Malrec's now), no flute, and no instrument out front.</p>
+<p><b>Try this:</b> play the first ten seconds of each, cold, and see which one raises an eyebrow.</p>
+<div class="clips" style="grid-template-columns:minmax(0,1fr)">
+<figure class="clip song"><video src="docs/media/clips/v0.627-stroll-graveyard.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus2-graveyard-w0.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>Weirdness 0 · The Well, played straight</b> (1:30) Plain old instruments and nothing strange done to them. Low fiddle, soft harp and music box share the tune, and the choir only breathes in now and then.
+<p style="margin:12px 0 4px"><b>What the music is doing</b></p><ul style="margin:0;padding-left:20px"><li style="margin:6px 0"><b>Home is a sad chord.</b> The song lives in D minor. Minor is the family of notes most ears hear as sad.</li><li style="margin:6px 0"><b>One chord doesn't belong.</b> In the third bar it slides to B-flat minor. The song's home family doesn't contain that chord, so it feels like the ground dipping. That dip is the graveyard's signature, and the tune passes through it in all three takes.</li><li style="margin:6px 0"><b>The pulse.</b> One low plucked string lands every 3 half-beats. A bar holds 6, so it fits exactly twice: a slow, even sway, not a heartbeat.</li><li style="margin:6px 0"><b>The four town notes (0:40).</b> They fall, then climb back up the same steps, so it sounds like a question instead of the town's answer.</li></ul></figcaption></figure>
+<figure class="clip song"><video src="docs/media/clips/v0.627-stroll-graveyard.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus2-graveyard-w5.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>Weirdness 5 · The floor moves</b> (1:30) Same instruments on a worn-out tape, so the pitch drifts a little. Some notes are played backwards: they swell up and stop dead. Light brushes join halfway.
+<p style="margin:12px 0 4px"><b>What the music is doing</b></p><ul style="margin:0;padding-left:20px"><li style="margin:6px 0"><b>Same tune, different floor.</b> The tune's notes haven't changed, but the bass under them now walks down one small step at a time. A note sounds happy, sad or uneasy depending on what's under it, so the same tune feels like it's sinking.</li><li style="margin:6px 0"><b>It never gets home.</b> Where take 0 lands on its home chord, this one lands on a neighbour. Your ear expects an ending and doesn't get it.</li><li style="margin:6px 0"><b>The pulse.</b> It lands every 4 half-beats against a bar of 6, so it drifts off the tune and meets it again every 2 bars. That's a small limp.</li><li style="margin:6px 0"><b>The four town notes (0:40).</b> Back to front and very slow, one per bar, with each note also swelling up in reverse.</li></ul></figcaption></figure>
+<figure class="clip song"><video src="docs/media/clips/v0.627-stroll-graveyard.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus2-graveyard-w10.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>Weirdness 10 · Something in the well</b> (1:29) Our own band, broken. Distorted choir and bass, a real drum groove, whispers with no words, the tune catching like a scratched record, and the tape grinding to a stop at about 0:46.
+<p style="margin:12px 0 4px"><b>What the music is doing</b></p><ul style="margin:0;padding-left:20px"><li style="margin:6px 0"><b>Only two bass notes.</b> The whole song sits on D and the very next key up, E-flat. They're the closest two notes a piano has, so it never settles. Horror films lean on the same trick.</li><li style="margin:6px 0"><b>Notes between the keys.</b> A faint copy of the tune follows late and a quarter step flat. That pitch falls in the crack between two piano keys, so it sounds wrong in a way that's hard to name.</li><li style="margin:6px 0"><b>The pulse.</b> The groove is 5 half-beats long against a bar of 6. It lands somewhere new every bar and only lines up again every 5 bars. Radiohead use this kind of uneven count a lot.</li><li style="margin:6px 0"><b>The four town notes (0:40).</b> Shuffled out of order and thrown high and low, with the whispers around them.</li></ul></figcaption></figure>
+</div>
+<div class="ask"><b>Your call</b><ol>
+<li><b>How weird should the graveyard be: 0, 5, 10, or a number between?</b> My pick is 5 for the graveyard and something nearer 10 for the crypt under it, so going down the stairs means something.</li>
+<li><b>Which single thing in the 10 would you keep, and which would you cut?</b> Whispers, broken groove, distorted choir, scratched-record catch, tape stop, or the off-key shadow.</li>
+<li><b>Is it blended enough now, or does anything still poke out?</b> A rough time, like "0:50", is all I need.</li>
+</ol></div>
+<script>(function(){var f=[].slice.call(document.querySelectorAll('#mus2pilot .song'));f.forEach(function(x){var a=x.querySelector('audio'),v=x.querySelector('video');
+a.addEventListener('play',function(){f.forEach(function(y){if(y!==x)y.querySelector('audio').pause()});var p=v.play();if(p&&p.catch)p.catch(function(){})});
+a.addEventListener('pause',function(){v.pause()});v.addEventListener('click',function(){a.paused?a.play():a.pause()});v.style.cursor='pointer'})})();</script>
+</div>
 <div class="band" id="music3">
-<p class="tag">Sound chat · Zone 1 music, second pass · Dec 16 · <b>in the game, your notes are in (Dec 16)</b></p>
+<p class="tag">Sound chat · Zone 1 music, second pass · Dec 16 · <b>in the game now</b></p>
 <h2>One family, seven places</h2>
 <p>Press play under a picture: the song plays while someone strolls round that area. All seven share the same band, the far-off choir, a creeping bass and the music box. Four falling notes from the start of the town's tune also turn up in every piece, so listen for them. In the game they sit lower than this.</p>
 <div class="clips">
@@ -44,7 +66,7 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 <figure class="clip song"><video src="docs/media/clips/v0.627-stroll-chapel.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="audio/chapel.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>Ruined Chapel · Lantern in the Fog</b> (2:52) The town's tune gone wrong, now with an old church organ. First it plays as a hymn to an empty room. The second time, voices join in.</figcaption></figure>
 <figure class="clip song"><video src="docs/media/clips/v0.627-stroll-dungeon.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="audio/dungeon.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>Dungeon 1 · Old Bells</b> (3:02) Real bells this time, and the cult chants to a slow march in the middle and again near the end.</figcaption></figure>
 </div>
-<p><b>Your notes (Dec 16):</b> blend it more, softer plucks and flute, more of our own flavour. The graveyard is the favourite. Next: its tune at weirdness 0, 5 and 10.</p>
+<p><b>Your notes (Dec 16):</b> blend it more, softer plucks and flute, more of our own flavour. The graveyard is the favourite. The three takes above are the first answer to that.</p>
 <script>(function(){var f=[].slice.call(document.querySelectorAll('#music3 .song'));f.forEach(function(x){var a=x.querySelector('audio'),v=x.querySelector('video');
 a.addEventListener('play',function(){f.forEach(function(y){if(y!==x)y.querySelector('audio').pause()});var p=v.play();if(p&&p.catch)p.catch(function(){})});
 a.addEventListener('pause',function(){v.pause()});v.addEventListener('click',function(){a.paused?a.play():a.pause()});v.style.cursor='pointer'})})();</script>

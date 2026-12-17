@@ -8,6 +8,16 @@
 - **Area by area:** graveyard and crypt = his favourite (the choir and the heartbeat, "made it feel alive"; add more under the choir; maybe save the heartbeat for somewhere scarier). Rat tunnel: liked the callback to the crossroads. Chapel: fits really well, but the organ is too much. Wolfwood: likes the idea and the story, but it gets annoying. Dungeon 1: Old Bells doesn't fit, needs a new piece.
 - **His ears:** mood first, big on rhythm. Radiohead (Kid A, Amnesiac, A Moon Shaped Pool), Pink Floyd, Death Grips, Grateful Dead, King Gizzard, Bladee, SVDDEN DEATH and riddim, Frost Children, Charli XCX. RuneScape: the login theme, Lumbridge, Sea Shanty 2. Turns off country, generic pop, generic dubstep. Borrow how they produce, never their tunes.
 - **He wants to hear weirdness at 0, 5 and 10** before deciding how far to go, area by area.
+- **His answers (Dec 16 18:52):**
+  - **Heartbeat: saved for Malrec.** No other piece uses it; find another pulse.
+  - **The choir is fine as an instrument** (it doesn't read as a voice to him). Warped whispers are OK to try at the weird end.
+  - **The four shared notes: yes, but never a 1-to-1 copy.** Play with them differently each time.
+  - **Blend everything:** no pluck or flute out front, no long droning choir part.
+  - **Explain the music theory in plain words** under each piece; he wants to understand what's going on.
+- **MUS2, the pilot (Dec 16, on the Sound showcase, not in the game, waiting for his pick):** `tools/music/weird.py` plays the graveyard's tune three ways at about 90 seconds, same tune, speed and order of parts. Each layer is set to a measured level, so the tune is always shared by two or three instruments within about 3 dB, and the choir never goes 5 seconds without a gap.
+  - **0:** plain band; pulse every 3 half-beats (fits the bar); four notes fall, then climb back.
+  - **5:** worn tape, backwards swells, the bass walks down under the same tune, never lands home; pulse every 4 half-beats; four notes backwards, one per bar.
+  - **10:** only two bass notes a half step apart, a shadow tune a quarter tone flat, a 5-against-6 drum groove, distorted choir and bass, whispers with no words, record catches, a tape stop; four notes shuffled.
 
 
 **Mood (owner, Dec 15):** "Final Fantasy mixed with OSRS": beautiful, but also mysterious and dark; the town should feel homey. Earlier (Nov 29): soft RuneScape melodies and long dynamic loops meet Diablo 2, EverQuest's is too overbearing, start small and build on a core, all made by us.
