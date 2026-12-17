@@ -11,7 +11,8 @@ let rangeShow=0,rangeR=80;
 const FLOAT={big:{px:15,life:1.6,rise:10},hit:{px:13,life:1.1,rise:16},num:{px:11,life:1.1,rise:14},small:{px:9,life:0.9,rise:10},word:{px:10,life:1.3,rise:0}};
 const NUDGE=[[0,0],[16,-4],[-16,-4],[8,-12],[-8,-12],[24,-10],[-24,-10],[0,-20]]; // spots around the first number: sideways first, then a row up
 let floatWait=0; // seconds a number waits before it shows (?atkt: your weapon hit's number waits for the strike frame)
-function floatText(x,y,txt,col,big,kind){
+let floatUp=0; // pixels higher a number starts: a mob's numUp, for a hit that lands on the top of your head (the deacon), so it doesn't cover it
+function floatText(x,y,txt,col,big,kind){y-=floatUp;
   kind=big?'big':kind||(/^[+-]?\d/.test(txt)?'num':'word');
   let dx=0,dy=0;
   if(kind==='word'||kind==='big'){dy=-14;let hit=true;while(hit){hit=floats.some(f=>(f.kind==='word'||f.kind==='big')&&f.t<0.8&&Math.abs(f.x0-x)<10&&Math.abs(f.y-(y+dy))<9);if(hit)dy-=11}} // words stack upward instead of on top of each other

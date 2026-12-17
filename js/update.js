@@ -192,7 +192,7 @@ function update(dt){
       if(m.def.heal&&healThink(m,dt))return;if(m.dead||pOut)return;
       if(m.def.grasp&&graspThink(m,dt))return;if(m.dead||pOut)return;
       if(m.def.toll&&tollThink(m,dt))return;if(m.dead||pOut)return;
-      if(m.def.birth&&birthThink(m,dt))return; // Kindler Voss growing a wisp: stands still
+      if(m.def.birth&&birthThink(m,dt))return; // Brother Tallow growing a wisp: stands still
       if(m.def.cast&&mobCast(m,dt))return;if(m.dead||pOut)return; // chapel casters (v0.62): stand still while the bar fills
       if(m.def.chant)chantThink(m,dt);if(m.def.brand)brandThink(m,dt);if(m.def.burn)burnThink(m,dt);if(m.def.blink)wispBlink(m,dt);
       if(m.def.flee&&wolfFlee(m,dt,spd))return; // a wolf running off at low health

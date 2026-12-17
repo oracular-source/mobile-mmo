@@ -484,7 +484,7 @@ function chantThink(m,dt){m.chantCd=(m.chantCd===undefined?CHANT.first:m.chantCd
   const mates=mobs.filter(o=>!o.dead&&(o===m||(m.sp.group&&o.sp.group===m.sp.group))&&dist(o,m)<90);
   mates.forEach(o=>{o.chantT=CHANT.dur});castPlay(m,'chant');floatText(m.x,m.y-24,'chants','#e0c3ff');burst(m.x,m.y-10,'#c8a0ff',6);
   log(cap(m.def.name)+' chants, and '+(mates.length>1?'its camp fights harder':'it fights harder')+'!','#e0c3ff')}
-// Casters (ashcallers, summoners, Kindler Voss): a spell with a cast bar over its head. Stands still while casting. A stun, fear,
+// Casters (ashcallers, summoners, Brother Tallow): a spell with a cast bar over its head. Stands still while casting. A stun, fear,
 // sleep, Evade or Feign Death breaks it off (interruptCast); out of range when it lands = it misses.
 function mobCast(m,dt){const c=m.def.cast;
   if(m.aslow>0&&m.slowCast)dt/=(m.aslowX||1.6);
@@ -513,7 +513,7 @@ function wispBlink(m,dt){m.blinkCd=(m.blinkCd===undefined?rr(3,5):m.blinkCd)-dt;
   const v=victim(m),a0=rng()*6.283;for(let k=0;k<8;k++){const an=a0+k*0.785,x=v.x+Math.cos(an)*26,y=v.y+Math.sin(an)*20;
     if(!blocked(x,y)&&!blocked(x,y-6)){burst(m.x,m.y-8,'#8a8590',8);m.x=x;m.y=y;burst(x,y-8,'#ffd27a',8);floatText(x,y-22,'blinks','#ffd27a');return true}}
   return false}
-// Kindler Voss grows an ash wisp between his hands (the summoner's idle, for real): he stands still while it swells, then it drops
+// Brother Tallow grows an ash wisp between his hands (the summoner's idle, for real): he stands still while it swells, then it drops
 // beside him and joins the fight. Frail, no loot; two alive and three a fight in any group, like the Prior's dead. They go out when he walks home.
 const BIRTH={first:7,every:14,grow:0.9,max:2,total:3,hpX:0.45,lv:12};
 function birthThink(m,dt){
@@ -526,7 +526,7 @@ function wispBorn(m){let x=m.x,y=m.y;for(let k=0;k<8;k++){const an=rng()*6.283,q
   const w=spawn({type:'wisp',x:x,y:y,timer:0,mob:null,group:m.sp.group,lv:[BIRTH.lv,BIRTH.lv],noRespawn:true});w.noLoot=1;w.hpX=BIRTH.hpX;w.maxhp=w.hp=Math.round(w.maxhp*BIRTH.hpX);w.state='chase';w.threat.p=1;addAggro(w,m);m.born.push(w);
   burst(x,y-8,'#ffd27a',12);floatText(x,y-22,'a wisp is born','#ffd27a');log('An ash wisp tears free of his hands!','#ffd27a')}
 function birthReset(m){(m.born||[]).forEach(o=>{if(!o.dead)batGone(o)});m.born=null;m.bornN=0;m.birthT=0;m.birthCd=undefined}
-// Ember Brand (Kindler Voss): a ring of embers flares under you; 1.5 s to step out of it, then a big burn inside.
+// Ember Brand (Brother Tallow): a ring of embers flares under you; 1.5 s to step out of it, then a big burn inside.
 const BRAND={first:5,every:9,dur:1.5,r:20,x:1.5},hazards=[];
 function brandThink(m,dt){if(m.casting)return;const bt=net.state==='on'?castFoe(m):player; // multiplayer: under whoever it's fighting
   m.brandCd=(m.brandCd===undefined?BRAND.first:m.brandCd)-dt;if(m.brandCd>0||dist(m,bt)>120)return;m.brandCd=BRAND.every;

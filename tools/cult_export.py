@@ -1,6 +1,6 @@
 """The chapel cult's new looks in the game (owner OK'd Dec 16: "Let's just put it in the game"). Writes js/data/cult.js (numbers only):
 standing, two steps, the approved 12-frame idle, the attack, the cast poses and the death of the ashcaller, chanter, mender, summoner and
-deacon (front views from tools/cult_looks.py), of Kindler Voss (the named summoner, built here on the summoner's take A), and the zealot's
+deacon (front views from tools/cult_looks.py), of Brother Tallow (the named summoner, built here on the summoner's take A), and the zealot's
 plain front pictures and death (his 8 directions are tools/dir_cult.py via tools/wolf_export.py). js/render.js hands them to the shared paths.
 
 HOW IT LINES UP. Everything is drawn on points (x, y): x = 0 is the middle of the body, y = 0 the row the feet stand on. Standing, stepping and
@@ -16,7 +16,7 @@ import cult_looks as L
 import dir_cult as Z
 from cult_looks import rim, stamp, arm, CENS, VIAL, WISP
 
-# ---- Kindler Voss: a size up (23 x 30 against 19 x 24), five candles stepped to a point, his cloak the red-black of a dying coal over the
+# ---- Brother Tallow: a size up (23 x 30 against 19 x 24), five candles stepped to a point, his cloak the red-black of a dying coal over the
 # summoner's orange, a thin edge of dull bronze down both sides. No gold, no red robe, no eye: those are Malrec's.
 def crown(w=23, mid=11):
     """Five candles a hand's width apart, stepped up to a tall middle one, on a bronze band: rows 0-9."""
@@ -29,13 +29,13 @@ def crown(w=23, mid=11):
     g[9] = list('.' * 4 + 'k' + 'yyyyyyYyyyyyy' + 'k' + '.' * 4); return [''.join(r) for r in g]
 
 
-L.LOOK['acolyte'] = VOSS = crown() + [
+L.LOOK['acolyte'] = crown() + [
     "......kCBBBBBBBbk......", "......kCtttttttbk......", "......kBffefeffbk......", "......kBfffffffbk......",
     ".....kCBtffffftBbk.....", "....kCBBBtttttBBBbk....", "...kCBBByaaHaayBBBbk...", "..kCBBBkyaaHaaykBBBbk..", "..kCBBkyaaaHaaaykBBbk..", "..kBBBkyaaaHaaaykBBbk..",
     "..kBBBkrrrrrrrrrkBBbk..", ".kCBBBkyHaaaaadykBBBbk.", ".kCBBbkyHaadaadykBBBbk.", ".kCBBbkyHaadaadykBBBbk.", ".kBBBbkyHaadaadykBBBbk.", "kCBBbkyHaaadaaadykBBBbk",
     "kCBBbkyHaaadaaadykBBBbk", "kCBBbkyHaaadaaadykBBBbk", "kBBbkyyyyyyyyyyyyykbbbk", ".kkkkkkuukkkkkuukkkkkk.", ".......kk.....kk......."]
 L.PALS['acolyte'] = dict(L.PALS['summoner'], B='#451a18', b='#260d0e', C='#6e2a22', y='#80603c', Y='#b08a58', t='#a05c30', a='#96501e', H='#cc7a3c', d='#5e2c0e', m='#96501e', D='#5e2c0e', W='#fff6d8',
-                         V='#b48cff', v='#6a3fb0', e='#ffc870')
+                         V='#ff8a3c', v='#b8441a', e='#ffc870')
 L.PALS['chanter'].update(V='#c8a0ff', v='#8a6ac0'); L.PALS['deacon'].update(t='#c9a227')
 BIG = [["..F..", ".FWF.", ".FFF."], WISP, ["...F...", "..FFF..", ".FFWFF.", "FFkWkFF", "FWWWWWF", "FFWWWFF", ".FFFFF."]]
 FLIP = {'mender'}
@@ -112,6 +112,16 @@ def scepter(h, deg):
     return rim(over(rod, head))
 
 
+def drop(x, y0, y1):
+    """A straight-down strike: a streak from y0 to y1, a point at the top, as wide as the scepter's head at the bottom, hot in the middle."""
+    px = {}
+    for y in range(y0, y1 + 1):
+        t = (y - y0) / (y1 - y0); w = round(2 * t); b = round(3 * (1 - t) ** 2)                # b: it starts a little back, over him
+        for e in range(-w, w + 1): px[(x - b + e, y)] = 'Y' if abs(e) < w or not w else 'y'
+    return px
+BONK = [(-4, -3), (4, -3), (-5, -4), (5, -4), (-6, -5), (6, -5), (-5, 1), (5, 1), (-6, 1), (6, 1), (-7, 2), (7, 2)]    # knocked out sideways from where it lands
+
+
 def hands_up(k, lean=0, lift=0):
     T = TOP[k]
     P = [(5, 12), (9, 9), (7, 3)] if k == 'summoner' else [(7, 17), (12, 13), (10, 6)]
@@ -127,7 +137,7 @@ def hands_out(k, lean, dy=0):
 def wisp(g, x, bottom): return rim(stamp(BIG[g], x - len(BIG[g][0]) // 2, bottom - len(BIG[g]) + 1))
 
 
-# ---- the attack: wind (held), smear, hit, rec ----
+# ---- the attack: wind (held; wind2 = a second wind-up picture), smear, hit, rec ----
 def attack(k):
     T = TOP[k]; B = lambda **q: body(k, **q)
     if k == 'ashcaller':                               # a fistful of embers, over the top and into you
@@ -148,12 +158,15 @@ def attack(k):
                 'smear': over(B(dn=1, lean=-1), arc(0, T + 9, 16, 4, 100, 180, 'J', 'j'), fl(-13, T + 11, (-5, T + 12), (-9, T + 12), lean=-1)),
                 'hit': over(B(dn=1, lean=-1), slop(-17, T + 9, [(-x, y) for x, y in BURST]), fl(-13, T + 13, (-5, T + 12), (-9, T + 14), lean=-1)),
                 'rec': over(B(), slop(-15, T + 14, [(0, 0), (-2, 3), (1, 4)]), fl(-11, T + 13, (-5, T + 11), (-8, T + 13)))}
-    if k == 'deacon':                                  # the scepter brought down
-        return {'wind': over(B(lean=-1), scepter((-11, T + 1), 108), sleeve(-1, (-6, T + 12), (-12, T + 8), (-11, T + 2))),
-                'smear': over(B(dn=1, lean=1), arc(1, T + 9, 19, 5, 130, 12, 'Y', 'y'), scepter((9, T + 7), 12), sleeve(1, (-6, T + 13), (2, T + 10), (9, T + 8))),
-                'hit': over(B(dn=1, lean=1), scepter((10, T + 12), -22), sparks(18, T + 15, BURST, 'YyY'), sleeve(1, (-6, T + 13), (2, T + 13), (10, T + 13))),
-                'rec': over(B(), scepter((4, T + 15), 40), sleeve(0, (-6, T + 12), (-3, T + 15), (4, T + 16)))}
-    q = 0 if k == 'summoner' else 5                    # the summoner and Voss: the flame between their hands, slammed into you
+    if k == 'deacon':                                  # the bonk (owner, Dec 16): both hands, high over his own mitre, held, then straight down on top of your head
+        hd = 17; two = lambda lean, h: over(sleeve(lean, (-6, T + 12), (-8, T + 6), (-6, T), (h[0] - 1, h[1])), sleeve(lean, (6, T + 12), (7, T + 6), (5, T), (h[0] + 1, h[1])))
+        down = lambda lean, h: over(sleeve(lean, (-6, T + 13), (5, T + 11), (h[0] - 2, h[1] + 1)), sleeve(lean, (6, T + 12), (10, T + 9), (h[0], h[1] + 1)))
+        return {'wind': over(B(), scepter((-8, T + 4), 100), sleeve(0, (-6, T + 12), (-12, T + 10), (-8, T + 5)), sleeve(0, (6, T + 12), (10, T + 14), (7, T + 11))),
+                'wind2': over(B(lean=-1), scepter((-1, T - 4), 98), two(-1, (-1, T - 3))),
+                'smear': over(B(dn=1, lean=1), drop(hd, T - 17, T), scepter((9, T), 8), down(1, (9, T))),
+                'hit': over(B(dn=1, lean=1), scepter((9, T + 5), -8), sparks(hd, T + 6, BONK, 'YYYYyy'), down(1, (9, T + 5))),
+                'rec': over(B(), scepter((8, T + 4), 48), down(0, (8, T + 4)))}
+    q = 0 if k == 'summoner' else 5                    # the summoner and Tallow: the flame between their hands, slammed into you
     return {'wind': over(B(lean=-1), hands_up(k, -1, 1), wisp(1 if not q else 2, -1, T - 4)),
             'smear': over(B(dn=1, lean=1), arc(1, T + 8 + q, 18 + q // 2, 6, 120, 8, 'G' if not q else 'F', 'F' if not q else 'g'), hands_out(k, 1)),
             'hit': over(B(dn=1, lean=1), ball(17, T + 12 + q, 3.2, 'G', 'F', 'g'), sparks(18, T + 12 + q, BURST, 'gFG'), hands_out(k, 1, 4)),
@@ -187,7 +200,7 @@ def casts(k):
         col = 'Vv' if q else 'Gg'
         h = [over(B(dn=i % 2), motes(0, T - 6, 10, i, 5 + 2 * i, col), orb(0, T - 5 - i // 2, 1.5 + i * 0.8), hands_up(k, 0, i // 2)) for i in range(4)]
         lash = {}
-        for x in range(12, 24 + q):                    # the Cinder Lash: a whip of fire; Voss flings a shadow orb
+        for x in range(12, 24 + q):                    # the Cinder Lash: a whip of fire; Tallow flings an ember orb
             y = T + 9 + q + round(math.sin(x * 0.75) * 2); lash[(x, y)] = 'F'; lash[(x, y + 1)] = 'g'
         out = over(hands_out(k, 1), orb(18, T + 10 + q, 3.2)) if q else over(lash, hands_out(k, 1))
         c = {'bolt': (h, [over(B(dn=1, lean=2), out), attack(k)['rec']], [0.12, 0.12])}
@@ -255,7 +268,7 @@ def death(k):
     n = len((Z.hem('s', None) if k == 'zealot' else L.LOOK[k])) - HOODN[k]
     f = [over(sink(k, 2, 0, -1, True), fall(k, 0)), over(sink(k, n // 2, 1, -1, True), fall(k, 1)), over(sink(k, n, 3, -2, False), fall(k, 2)), over(heap, lying(k))]
     t = [0.14, 0.12, 0.12, 0.7]; hold = 0.5
-    if k == 'acolyte':                                 # Voss: the candles gutter a moment before they go out
+    if k == 'acolyte':                                 # Tallow: the candles gutter a moment before they go out
         out = {p: ('z' if c in 'gG' else c) for p, c in f[-1].items()}; f += [over(out, sparks(-18, -9, [(0, 0), (1, -2), (-3, -1), (4, -1)], 'zZ'))]; t = [0.2, 0.16, 0.14, 0.9, 0.5]; hold = 1.0
     return f, t, hold
 
@@ -264,11 +277,11 @@ def death(k):
 def walk_idle(k):
     un = lambda i: {(x - L.W // 2 - 4, y - L.GY): c for (x, y), c in L.frame(k, i).items()}
     order = [(i + (4 if k in ('summoner', 'acolyte') else 0)) % 12 for i in range(12)]                                    # they stand with the wisp already between their hands, so it doesn't flicker as they walk
-    idle = [un(i) if k != 'acolyte' else voss_idle(i) for i in order]
+    idle = [un(i) if k != 'acolyte' else tallow_idle(i) for i in order]
     s = {'chanter': (3, 9), 'ashcaller': (1, 11), 'mender': (1, 11)}.get(k, (order[1], order[-1]))
     steps = []
     for n, i in enumerate(s):                          # the same picture with a foot up, dipping a pixel as it lands
-        f = un(i) if k != 'acolyte' else voss_idle(i)
+        f = un(i) if k != 'acolyte' else tallow_idle(i)
         for p in [p for p in f if p[1] >= -1 and abs(p[0]) < 12 and (p[0] < 0) == (n == 0)]:
             if p[1] == 0: del f[p]
             elif f[p] == 'u': f[p] = 'k'
@@ -276,7 +289,7 @@ def walk_idle(k):
     return idle, steps
 
 
-def voss_idle(i):
+def tallow_idle(i):
     k = 'acolyte'; T = TOP[k]; dn = int(i in (3, 4, 5, 6, 7, 8)); g = 0 if i < 3 else 1 if i < 6 else 2; px = body(k, dn); fl = i // 2 % 2
     for (x, y), c in list(px.items()):                 # his five flames lick
         if c in 'gG' and y < T + 8: px[(x, y)] = 'gG'[(y + fl) % 2]
@@ -299,6 +312,7 @@ def pose(f):
 
 
 T_OLD = {'ashcaller': [0.18, 0.06, 0.14, 0.12], 'summoner': [0.18, 0.06, 0.14, 0.12], 'mender': [0.18, 0.06, 0.15, 0.12]}   # ?eatkt=0 only; the game plays js/anim.js EATK_T
+TELL = {'deacon': 0.75}      # the share of the wind-up spent on wind2, the held lift (js/anim.js poseFrame)
 def build(k):
     if k == 'zealot':
         g = lambda c: {(x - Z.OX - Z.MID, y - Z.OY - Z.GROUND): ch for y, r in enumerate(c) for x, ch in enumerate(r) if ch != '.'}
@@ -312,6 +326,7 @@ def build(k):
     if ms: o['idle'] = {'f': cut(idle), 'ms': ms, 'pal': pal}
     if cs: o['casts'] = {n: {'pal': pal, 'h': [pose(f) for f in h], 'r': [pose(f) for f in r], 'rt': rt} for n, (h, r, rt) in cs.items()}
     o['death'] = {'t': t, 'hold': hold, 'fade': 0.6, 'pal': pal, 'f': [pose(f) for f in D]}
+    if 'wind2' in at: o['attack']['tell'] = TELL[k]
     return o, pal, dict(idle=idle, steps=steps, attack=list(at.values()), casts=[f for h, r, _ in cs.values() for f in h + r], death=D)
 
 
@@ -321,7 +336,7 @@ def main():
     for k in ORDER: out[k], pal, pics[k] = build(k); pics[k]['pal'] = pal
     s = ("// The chapel cult's pictures (numbers only; written by tools/cult_export.py, owner OK'd the looks Dec 16): standing, steps, 12-frame idle,\n"
          "// attack (wind, smear, hit, rec), cast poses and death, per monster. js/render.js hands them to the shared paths (IMG, MOB_IDLE, MOB_POSES,\n"
-         "// MOB_CASTS). 'acolyte' is Kindler Voss (the id stays for saves and quests). The zealot's 8 directions are in js/data/mob_dirs.js.\n'use strict';\nconst CULT={\n"
+         "// MOB_CASTS). 'acolyte' is Brother Tallow (the id stays for saves and quests). The zealot's 8 directions are in js/data/mob_dirs.js.\n'use strict';\nconst CULT={\n"
          + ''.join('  %s:%s,\n' % (k, json.dumps(v, separators=(',', ':'))) for k, v in out.items()) + '};\n')
     open(os.path.join(HERE, '..', 'js', 'data', 'cult.js'), 'w').write(s); print('wrote js/data/cult.js', len(s) // 1024, 'KB')
     for k in ORDER: print(k, 'stand %dx%d' % (len(out[k]['stand'][0]), len(out[k]['stand'])), 'colours', len(out[k]['pal']))

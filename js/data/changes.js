@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 16',items:[
+    'The summoner in the Ruined Chapel\'s herb garden is now called Brother Tallow. His big spell is a fiery orange Ember Bolt instead of a purple one, and hits as hard as before.',
+    'Cult deacons lift the scepter high in both hands and bring it straight down on top of your head.',
     'The Wizard\'s Mana Shield is a bubble round you for as long as it holds. It gets thicker and fills in as you level, and flares when it takes a hit.',
     'The Cleric\'s Divine Aura has a halo and grows much bigger as you level, and bark grows up the Druid\'s robe when he casts Barkskin, a little at first, all of him at level 16.',
     'The Shaman\'s Cannibalize is now called Spirit Offering. It does the same thing, with its own move: he draws some of his life into the totem and it turns to mana.',
@@ -24,7 +26,7 @@ const CHANGES=[
     'Brother Malrec has a new body and a whole new fight. No more staff: he lifts his empty sleeves and two fires circle him. He snaps one at you, and now and then flings both round the room, so walk between them.',
     'At half health Malrec breaks open: a second pair of arms, the candles of his room flying round him, four fires instead of two, and a burning gaze that follows you. Step off the line when it locks. Now and then a candle burns out and heals him a little.',
     'The chapel cult has new looks: zealots, ashcallers, chanters, menders, summoners and deacons each have their own shape, idle, swing and spell, and leave an empty robe behind when they fall. Zealots turn to face you in all 8 directions.',
-    'The Ashen Acolyte is gone from the Ruined Chapel. Kindler Voss, a summoner with a crown of five candles, holds the herb garden now: same quest, same ring, same fire under your feet, but he also grows ash wisps between his hands and sets them on you.',
+    'The Ashen Acolyte is gone from the Ruined Chapel. Brother Tallow, a summoner with a crown of five candles, holds the herb garden now: same quest, same ring, same fire under your feet, but he also grows ash wisps between his hands and sets them on you.',
     'Getting on and off your horse no longer slows the game down: same white poof, far less work to draw.',
     'Fights should run much smoother on a computer with a graphics card: a pack of monsters no longer makes the game draw so much extra.',
     'Walking diagonally is smooth now: the world no longer jitters from side to side.',

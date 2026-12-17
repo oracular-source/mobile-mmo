@@ -55,11 +55,11 @@ const TYPES={
     cast:{name:'Ash Bolt',first:1.5,every:4.5,dur:1,range:90,x:1.6,col:'#ff9a4a'}},
   chanter:{name:'a fen chanter',img:'chanter',reach:17,death:'flip',shadow:7,lv:[10,14],hp:46,hpl:18,dmg:2.8,dmgl:1.3,spd:27,aggro:50,armor:0,camp:1,chant:1},
   wisp:{name:'an ash wisp',img:'wisp',reach:13,lunge:2,death:'flip',lv:[10,14],hp:36,hpl:15,dmg:2.8,dmgl:1.3,spd:30,aggro:46,armor:0,drain:1,blink:1,float:1},
-  // Kindler Voss, the named summoner (rare, 14, herb garden; took the Ashen Acolyte's place Dec 16, id 'acolyte' kept for saves and
-  // quests): a telegraphed shadow bolt like the King's, Ember Brand: a ring of embers flares under you (1.5 s to step out, then a
+  // Brother Tallow, the named summoner (rare, 14, herb garden; took the Ashen Acolyte's place Dec 16, id 'acolyte' kept for saves and
+  // quests): a telegraphed Ember Bolt (orange, owner Dec 16; was a purple Shadow Bolt), Ember Brand: a ring of embers flares under you (1.5 s to step out, then a
   // big burn), and birth: he grows ash wisps between his hands (BIRTH, js/world.js; 48 -> 43 health a level pays for them). No flee-to-heal (owner, Nov 20: unfair to classes without a snare).
-  acolyte:{name:'Kindler Voss',img:'acolyte',reach:20,death:'flip',shadow:10,lv:[14,14],hp:180,hpl:43,dmg:5.52,dmgl:2.28,spd:28,aggro:56,armor:0.05,rare:1,brand:1,birth:1,zone:'Ruined Chapel',
-    cast:{name:'Shadow Bolt',first:3,every:6,dur:2,range:110,boss:1,col:'#b48cff'}},
+  acolyte:{name:'Brother Tallow',img:'acolyte',reach:20,death:'flip',shadow:10,lv:[14,14],hp:180,hpl:43,dmg:5.52,dmgl:2.28,spd:28,aggro:56,armor:0.05,rare:1,brand:1,birth:1,zone:'Ruined Chapel',
+    cast:{name:'Ember Bolt',first:3,every:6,dur:2,range:110,boss:1,col:'#ff8a3c'}},
   // Dungeon 1, Brother Malrec's chapel (v0.63, levels 14-15, instanced). heal = a cast with a bar over its head that heals the
   // most hurt of its group (not itself) by x of their health; stun, fear or sleep it to stop it. grasp = Grasp of the Deep:
   // a 2 s boss cast, then anyone standing in flood water is held and hurt (get onto dry stone). toll = a 1.5 s wind-up, then
@@ -69,7 +69,7 @@ const TYPES={
   // back with the other one when Malrec dies (the finale, world.js). drift = a candle wisp: doesn't fight, just drifts to its master. noxp = no XP or loot.
   mender:{name:'a fen mender',img:'mender',reach:20,death:'flip',shadow:7,lv:[14,15],hp:44,hpl:18,dmg:2.6,dmgl:1.2,spd:27,aggro:50,armor:0,camp:1,
     heal:{name:'Mend',first:2.5,every:6,dur:1.5,x:0.3,below:0.75,col:'#9be37a'}},
-  deacon:{name:'a cult deacon',img:'deacon',reach:17,death:'flip',shadow:8,lv:[15,15],hp:55,hpl:22,dmg:3.2,dmgl:1.45,spd:27,aggro:56,armor:0.15},
+  deacon:{name:'a cult deacon',img:'deacon',reach:17,numUp:10,death:'flip',shadow:8,lv:[15,15],hp:55,hpl:22,dmg:3.2,dmgl:1.45,spd:27,aggro:56,armor:0.15},
   prior:{name:'the Drowned Prior',img:'prior',reach:21,lv:[15,15],hp:230,hpl:58,dmg:5,dmgl:2,spd:23,aggro:60,undead:1,armor:0.1,named:1,grasp:1,vanish:1,glow:38,zone:'Dungeon 1'},
   bellringer:{name:'the Bellringer',img:'bellringer',reach:20,lunge:2,lv:[15,15],hp:210,hpl:54,dmg:5.6,dmgl:2.2,spd:25,aggro:58,armor:0.15,named:1,toll:1,vanish:1,zone:'Dungeon 1'},
   malrec:{name:'Brother Malrec',img:'malrec',reach:26,death:'flip',shadow:17,lv:[15,15],hp:240,hpl:60,dmg:4.2,dmgl:1.6,spd:26,aggro:70,armor:0.1,named:1,end:1,wake:1,zone:'Dungeon 1',

@@ -45,7 +45,7 @@ Drawn when their area is built, so the list stays in step with the map chat.
 | Monster | Area | Family | Look notes (from `design.md`) |
 | --- | --- | --- | --- |
 | Fen cultist | Ruined Chapel | Humanoid | Camps of three, a healer in each |
-| Kindler Voss (rare; took the Ashen Acolyte's place Dec 16, id still `acolyte`) | Ruined Chapel | Humanoid | The summoner a size up: ember red-black cloak, crown of five candles; grows ash wisps |
+| Brother Tallow (rare; took the Ashen Acolyte's place Dec 16, id still `acolyte`) | Ruined Chapel | Humanoid | The summoner a size up: ember red-black cloak, crown of five candles; grows ash wisps |
 | Ironshell (rare) | Crossroads | Beetle | Twice the size, cracked mossy shell |
 | The Weeping Bride (rare) | Graveyard | Zombie | Torn veil, pale glow |
 | The Pale Rat (rare) | Rat tunnel | Rat | White with red eyes, bigger |

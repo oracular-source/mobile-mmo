@@ -178,7 +178,7 @@ function castFrame(m){const C=MOB_CAST_IMG[m.def.img];if(!C)return null;
 const EATKT=!/[?&]eatkt=0\b/.test(location.search);
 const EATK_T={boss1:[0.81,0.05,0.08,0.16],malrec:[0.63,0.12,0.09,0.14],prior:[0.66,0.05,0.08,0.16],bellringer:[0.73,0.05,0.08,0.15],
   gnaw:[0.54,0.05,0.08,0.12],greyfang:[0.62,0.06,0.16,0.16],oldscar:[0.33,0.05,0.08,0.11],skel:[0.48,0.05,0.08,0.11],boar:[0.37,0.05,0.08,0.12],ironshell:[0.58,0.05,0.08,0.14],bride:[0.16,0.08,0.08,0.12],dead:[0.54,0.05,0.08,0.14], // heavy
-  wolf:[0.31,0.05,0.07,0.11],zealot:[0.39,0.05,0.07,0.13],ashcaller:[0.33,0.05,0.07,0.12],chanter:[0.39,0.05,0.07,0.13],deacon:[0.39,0.05,0.07,0.13],mender:[0.35,0.05,0.07,0.12],
+  wolf:[0.31,0.05,0.07,0.11],zealot:[0.39,0.05,0.07,0.13],ashcaller:[0.33,0.05,0.07,0.12],chanter:[0.39,0.05,0.07,0.13],deacon:[0.42,0.05,0.1,0.07],mender:[0.35,0.05,0.07,0.12],
   summoner:[0.33,0.05,0.07,0.12],acolyte:[0.39,0.05,0.07,0.13],brat:[0.51,0.05,0.07,0.12],palerat:[0.51,0.05,0.07,0.12], // mid
   rat:[0.24,0.05,0.06,0.1],crat:[0.24,0.05,0.06,0.1],trat:[0.24,0.05,0.06,0.1],beetle:[0.27,0.05,0.06,0.11],wisp:[0.27,0.05,0.06,0.11],gwisp:[0.29,0.05,0.06,0.12]}; // small
 // Greyfang love pass (Art, v0.270; owner: the bite looked too fast, the rear-up barely read): legs down, a coil, a gape you

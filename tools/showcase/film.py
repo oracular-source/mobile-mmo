@@ -322,7 +322,7 @@ SETUP['maltwo']=_DODGE+("up();m.x=272;m.y=99;P.x=278;P.y=126;m.bolt=99;m.maxhp=9
 SETUP['maldie']=_DODGE+"up();m.x=272;m.y=99;P.x=290;P.y=122;m.bolt=99;m.hp=m.maxhp*0.49;W.pre=170;W.n=210;W.acts=[[25,()=>killMob(m)]];"
 for _k in ('malpray','malone','malbreak','maltwo','maldie'): AREA[_k]='dungeon1_f2'; CLASS[_k]='warrior'; VIEW[_k]=(1200,1500,1)
 # The chapel cult's new looks in the game (Art 2, Dec 16). cultline: all six idling in the chapel; cultfight: a real camp against a Warrior;
-# voss: Kindler Voss, Ember Brand under you, a wisp born from his hands, his death. cultcheck: every picture of every one, for checking.
+# tallow: Brother Tallow, Ember Brand under you, a wisp born from his hands, his Ember Bolt as you step off, his death. cultcheck: every picture of every one, for checking.
 _chap="P.tx=null;W.god=1;{const _A=curArea();AREA_TINT[_A.tint]=Object.assign({},AREA_TINT[_A.tint],{amb:0.78})}"  # lifted a little so the looks read
 SETUP['cultline']=("G.mobs.forEach(o=>o.dead=true);const ax=27.5*16,ay=25.2*16;"+_chap+"['zealot','ashcaller','chanter','mender','summoner','deacon'].forEach((t,i)=>{const o=arenaMob(t,12,ax-95+i*38,ay);o.aloof=true;o.dir=1;o.state='idle';o.wt=999;o.wx=o.x;o.wy=o.y});"
   "P.x=ax;P.y=ay+110;W.focus={x:ax,y:ay-17};W.crop=[236,58];W.pre=10;W.n=115;")
@@ -332,15 +332,19 @@ SETUP['cultfight']=("const z=G.mobs.find(m=>m.type==='zealot'&&Math.abs(m.hx/16-
   "const hit=t=>()=>{const m=F.find(o=>o.type===t&&!o.dead);if(m){P.target=m;P.gcd=0;P.cds.strike=0;cast(ABI.strike,true)}};W.acts=[];"
   "[40,75,110,145].forEach(f=>W.acts.push([f,hit('zealot')]));W.acts.push([150,()=>killMob(F.find(o=>o.type==='zealot'))]);[190,225].forEach(f=>W.acts.push([f,hit('chanter')]));W.acts.push([262,()=>{a.root=0}]);"
   "W.acts.push([260,()=>killMob(F.find(o=>o.type==='chanter'))]);[285,315].forEach(f=>W.acts.push([f,hit('ashcaller')]));W.acts.push([330,()=>killMob(F.find(o=>o.type==='ashcaller'))]);W.n=390;")
-SETUP['voss']=("const m=G.mobs.find(m=>m.type==='acolyte'&&!m.dead)||spawnRare(curArea());G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.lvl=14;P.x=m.x+34;P.y=m.y+10;P.dir=-1;P.tx=null;m.maxhp=m.hp=9999;m.noLoot=1;"+_chap+
-  "W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===CLASS_WEAPON[CLS][0]&&ITEMS[k].look===2);W.god=1;W.focus={x:m.x+14,y:m.y-10};W.crop=[160,112];m.brandCd=2.6;m.birthCd=6;m.bolt=99;engage(m);"
+SETUP['tallow']=("const m=G.mobs.find(m=>m.type==='acolyte'&&!m.dead)||spawnRare(curArea());G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.lvl=14;P.x=m.x+34;P.y=m.y+10;P.dir=-1;P.tx=null;m.maxhp=m.hp=9999;m.noLoot=1;"+_chap+
+  "W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===CLASS_WEAPON[CLS][0]&&ITEMS[k].look===2);W.god=1;W.focus={x:m.x+14,y:m.y-4};W.crop=[160,112];m.brandCd=2.6;m.birthCd=6;m.bolt=99;engage(m);"
   "const hit=()=>{const w=G.mobs.find(o=>o.type==='wisp'&&!o.dead)||m;P.target=w;P.gcd=0;P.cds.strike=0;cast(ABI.strike,true)};W.acts=[[92,()=>{P.tx=m.x+26;P.ty=m.y+34}],[132,()=>{P.tx=m.x+22;P.ty=m.y+6}]];"
-  "[40,70,160,235,265,300].forEach(f=>W.acts.push([f,hit]));W.acts.push([225,()=>{m.bolt=0.01}],[305,()=>G.mobs.forEach(o=>{if(o.type==='wisp'&&!o.dead)killMob(o)})],[345,hit],[350,()=>killMob(m)]);W.n=450;")
+  "[40,70,160,235].forEach(f=>W.acts.push([f,hit]));W.acts.push([225,()=>{m.bolt=0.01}],[238,()=>{P.tx=W.focus.x+44;P.ty=W.focus.y+38}],[305,()=>G.mobs.forEach(o=>{if(o.type==='wisp'&&!o.dead)killMob(o)})],[345,hit],[350,()=>killMob(m)]);W.n=450;")
+# deaconbonk: the deacon's scepter held high, then straight down on your head, from your left and then from your right.
+SETUP['deaconbonk']=("G.mobs.forEach(o=>o.dead=true);P.x=27.5*16;P.y=26*16;P.dir=-1;P.lvl=15;W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===CLASS_WEAPON[CLS][0]&&ITEMS[k].look===2);"+_chap+
+  "const m=arenaMob('deacon',15,P.x-17,P.y,'pk');m.maxhp=m.hp=9999;m.noLoot=1;m.state='chase';m.threat={p:999,pet:0};m.atk=0.9;W.focus={x:P.x,y:P.y-18};W.crop=[110,96];"
+  "W.acts=[[100,()=>{m.x=P.x+17;m.y=P.y;m.atk=0.9;P.dir=1}]];W.n=200;")
 # The indoor three (mender, summoner, deacon), both ways round: each swings, the mender heals the hurt deacon, the summoner lashes, all fall.
 SETUP['cultcheck']=("G.mobs.forEach(o=>o.dead=true);P.x=27.5*16;P.y=26*16;P.dir=1;W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===CLASS_WEAPON[CLS][0]&&ITEMS[k].look===2);"+_chap+
   "const F=[['mender',-40,-2],['summoner',40,-2],['deacon',2,-44]].map(([t,x,y])=>{const o=arenaMob(t,14,P.x+x,P.y+y,'pk');o.maxhp=o.hp=9999;o.noLoot=1;o.state='chase';o.threat={p:999,pet:0};return o}),[a,b,c]=F;"
   "a.healCd=2;b.bolt=3;a.atk=1.2;b.atk=0.8;W.focus={x:P.x,y:P.y-14};W.crop=[130,100];W.acts=[[20,()=>{c.hp=4000}],[200,()=>killMob(a)],[225,()=>killMob(b)],[250,()=>killMob(c)]];W.n=300;")
-for _k in ('cultline','cultfight','cultcheck','voss'): AREA[_k]='chapel';CLASS[_k]='warrior'
+for _k in ('cultline','cultfight','cultcheck','tallow','deaconbonk'): AREA[_k]='chapel';CLASS[_k]='warrior'
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:

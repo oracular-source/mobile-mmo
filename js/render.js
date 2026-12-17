@@ -1567,7 +1567,7 @@ function renderFrame(){
     if(m.mark>0&&Math.floor(time*2)%2===0){lx.fillStyle='#ffb37a';const my=Math.round(m.y-img.h-4);lx.fillRect(Math.round(m.x),my,1,2);lx.fillRect(Math.round(m.x)-1,my+1,3,1)} // Hunter's Mark
     if(m.chill>0&&Math.floor(time*3+m.x)%2===0){lx.fillStyle='#bfe6ff';for(let i=0;i<m.chill;i++)lx.fillRect(Math.round(m.x)-4+i*3,Math.round(m.y)-1,1,1)}
     if(m.chantT>0&&Math.floor(time*5+m.x)%3===0){lx.fillStyle='#e0c3ff';const cy=Math.round(m.y-img.h-2);lx.fillRect(Math.round(m.x)-4,cy+Math.floor(time*4)%3,1,1);lx.fillRect(Math.round(m.x)+4,cy+(Math.floor(time*4)+1)%3,1,1)} // a chanter's song on it (v0.62)
-    if(m.type==='acolyte'&&Math.random()<0.22*fk){const hi=Math.random()<0.6;parts.push({x:m.x+(Math.random()-0.5)*(hi?13:22),y:m.y-(hi?25+Math.random()*6:2),vx:(Math.random()-0.5)*5,vy:hi?-11:-15,t:0,life:hi?0.6:0.9,col:Math.random()<0.3?'#ffe0a0':'#ff8a3c'})} // Kindler Voss: sparks off his crown of candles, embers off his hem
+    if(m.type==='acolyte'&&Math.random()<0.22*fk){const hi=Math.random()<0.6;parts.push({x:m.x+(Math.random()-0.5)*(hi?13:22),y:m.y-(hi?25+Math.random()*6:2),vx:(Math.random()-0.5)*5,vy:hi?-11:-15,t:0,life:hi?0.6:0.9,col:Math.random()<0.3?'#ffe0a0':'#ff8a3c'})} // Brother Tallow: sparks off his crown of candles, embers off his hem
     if(m.dots.length&&rng()<0.25*fk)parts.push({x:m.x+rr(-4,4),y:m.y-rr(4,12),vx:0,vy:-10,t:0,life:0.5,col:'#6aa84f'});
     if(net.state==='on'&&Math.random()<0.25*fk&&theirDots(m).length)parts.push({x:m.x+fr(-4,4),y:m.y-fr(4,12),vx:0,vy:-10,t:0,life:0.5,col:'#6aa84f'}); // a teammate's poison: the same specks
   };

@@ -214,7 +214,7 @@ function mobPay(m,how){
   setTimeout(()=>{const i=mobs.indexOf(m);if(i>=0)mobs.splice(i,1)},800);
 }
 // Looks only: the number (and hurt sound) for a melee hit waits for the enemy's strike frame (js/anim.js EATK_T, mobHurtWait).
-function hurtPlayer(m){floatWait=mobHurtWait(m);try{hurtPlayerNow(m)}finally{floatWait=0}}
+function hurtPlayer(m){floatWait=mobHurtWait(m);floatUp=m&&m.def.numUp||0;try{hurtPlayerNow(m)}finally{floatWait=0;floatUp=0}}
 function hurtPlayerNow(m){
   // Monk's Deflect: every melee hit misses for a few seconds.
   if(player.buffs.deflect>0){floatText(player.x,player.y-20,'DODGE','#cfd6e0');return}
@@ -286,7 +286,7 @@ function playerDie(m){
   else if(pet){log('Your '+petName()+' is gone.','#9aa');pet=null;}
   pet2=null;player.ward=0;player.ambush=0;player.freeSummon=0;player.vshield=0;player.wrathT=0;player.kidney=0;player.tempo=0;player.drainM=null;
 }
-function hurtPet(m,v){floatWait=mobHurtWait(m);try{hurtPetNow(m,v)}finally{floatWait=0}}
+function hurtPet(m,v){floatWait=mobHurtWait(m);floatUp=m&&m.def.numUp||0;try{hurtPetNow(m,v)}finally{floatWait=0;floatUp=0}}
 function hurtPetNow(m,v){
   if(v&&v===pet2&&v!==pet){withPet2(()=>hurtPetNow(m));return}
   const dmg=(m.def.dmg+m.def.dmgl*m.lv)*rr(0.7,1.25)*100/(100+pet.ac*4)*weakX(m);

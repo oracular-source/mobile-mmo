@@ -230,7 +230,7 @@ function sfxToll(r){sfx('boss_toll',{cat:'mob',x:r.x,y:r.y,range:MOB_SFX_FAR*2,r
 // A monster's special move (S17): placed at the monster, heard across its area like its voice.
 function sfxMove(name,m,pitch){if(logMute)return;sfx(name,{cat:'mob',pitch:pitch||1,x:m.x,y:m.y,range:MOB_SFX_FAR*2,ref:3,roll:0.4})}
 // A burning ring on the ground (js/world.js updateHazards, on every phone): small sparks as it appears, so you can hear it
-// and step out, then the burst: Kindler Voss's brand sears, the great wisp cries out (not if it died first).
+// and step out, then the burst: Brother Tallow's brand sears, the great wisp cries out (not if it died first).
 function sfxHazard(h,burst){const ring=h.label==='Fire Ring';
   if(!burst)sfxMove('brand_lit',h,ring?0.85:1);else sfxMove(ring&&h.m&&!h.m.dead?'ring_burst':'brand_burst',h)}
 // The Prior or the Bellringer leaving, at a quarter health and for good in the finale.

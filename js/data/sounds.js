@@ -307,7 +307,7 @@ const SOUNDS={
     {wave:'noise',bp:900,bp1:420,fdur:0.1,q:1.2,dur:0.1,att:0.012,vol:0.45},{wave:'impulse',fix:0.41,hit:0.003,ring:0.3,at:0.07,modes:[[620,24,0.12,0.3],[1180,30,0.16,0.2]]},
     {wave:'impulse',fix:0.31,hit:0.004,at:0.08,modes:[[560,10,0.08,0.55],[1000,12,0.05,0.35]]},{wave:'noise',bp:420,q:0.8,dur:0.06,vol:0.5,at:0.07,drive:2}]},
   // Owner's picks, Dec 14 23:14: the Prior's hands (B, drowned voices), Candle Wake (B, a whispered prayer, the wick spits, the
-  // wisp's thin cry; laid out on his 0.94 s pose), Ash Bolt (A, a hot spit), Shadow Bolt (B, a whisper torn open).
+  // wisp's thin cry; laid out on his 0.94 s pose), Ash Bolt (A, a hot spit), Shadow Bolt (B, a whisper torn open; Brother Tallow's Ember Bolt since Dec 16).
   prior_grasp:{max:1,gap:0.08,jit:0.03,vol:0.896,rev:0.24,layers:[{wave:'noise',bp:760,bp1:1400,fdur:0.1,q:1,dur:0.18,att:0.01,vol:0.5},{wave:'sine',f0:200,f1:440,drop:0.1,dur:0.1,att:0.01,vol:0.25},
     {wave:'sawtooth',f0:128,f1:96,drop:0.9,dur:0.8,att:0.16,vol:0.35,bp:480,q:3,at:0.05,vib:[4,60]},{wave:'sawtooth',f0:152,f1:108,drop:0.9,dur:0.8,att:0.2,vol:0.28,bp:560,q:3.5,at:0.1,vib:[5,70]},{wave:'sawtooth',f0:191,f1:137,drop:0.9,dur:0.7,att:0.22,vol:0.2,bp:780,q:4,at:0.14,vib:[4.4,80]},
     {wave:'noise',bp:520,q:3,dur:0.7,att:0.2,vol:0.16,at:0.1,trem:[11,0.9]}]},
@@ -613,4 +613,4 @@ const TALK_VOICE={digger:{s:'talk_gravel',p:1,v:1,pace:0.115,sing:1,word:0.07}, 
 const TALK_TUNE=[1,1.14,0.94,1.08,1.2,0.98,0.84]; // the mumble's tune; the last syllable always sinks to the last note
 // Heal casts by monster: Malrec's Rite is the menders' hymn, deeper.
 const HEAL_PITCH={malrec:0.8};
-const BOLT_SFX={'Ash Bolt':'ash_bolt','Cinder Lash':'ash_bolt','Shadow Bolt':'shadow_bolt'},BOLT_PITCH={malrec:0.8,summoner:1.14};
+const BOLT_SFX={'Ash Bolt':'ash_bolt','Cinder Lash':'ash_bolt','Shadow Bolt':'shadow_bolt','Ember Bolt':'shadow_bolt'},BOLT_PITCH={malrec:0.8,summoner:1.14};
