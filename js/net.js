@@ -320,6 +320,7 @@ function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys){p.fightT=time;p.st
   const own=!phys&&d.ins&&spellMove(p.cls,d.mv||d.id);
   if(own&&d.id==='stance')stompDust(p,p.cls);if(own&&SELF_LIFE[d.id])selfSpell(p,d.id,0,{x:p.x,y:p.y},1); // their Blink, Mana Shield, Grave Shroud, Bone Shield (js/anim.js)
   if(own&&d.id==='nova')iceRing(p.x,p.y,+d.cr||34,own[0],+d.hz||0);
+  if(own)selfFx(p,d.id,p.pets&&p.pets[0]); // Burnout's embers, Elemental Link's chain (js/anim.js)
   if(own){p.pose={k:'skill',t0:time,T:own,ab:d.mv||d.id,rel:own[0]};songHold(p,p.cls,d.mv||d.id,own);spellLight(p,castHoldPose(null,true,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0).cd)} // a spell with its own drawn move
   else if(k==='cast'&&dullCast(p.cls,d.id))p.pose=dullPose(p.cls,d.id); // Bandage: he stands up
   else if(k==='cast'&&(P.cx||p8Casts(p.cls,d.id)))p.pose=castHoldPose(null,!!d.ins,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0),p.pose.cd.id=d.id; // their cast hold (js/anim.js)
@@ -342,7 +343,7 @@ function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys){p.fightT=time;p.st
   if(d.px!=null&&isFinite(+d.px)&&isFinite(+d.py))burst(+d.px,+d.py-6,'#ff9a4a',22,true);
   else if(own&&(d.id==='stance'||SELF_LIFE[d.id])){} // dust, or the spell's own small effect, no sparks
   else if(own&&(d.id==='fwall'||d.id==='phantasm')){} // the flames and the sliding double come instead (js/anim.js)
-  else if(!d.ml&&!d.bm&&!(own&&(d.id==='consec'||d.id==='bdraw'))){if(hasT)burst(tx,ty-6,d.col||'#cfc8b2',8,true);else burst(p.x,p.y-10,d.col||'#cfc8b2',6,true)}
+  else if(!d.ml&&!d.bm&&!(own&&(d.id==='consec'||d.id==='bdraw'||p8Self(p.cls,d.id)))){if(hasT)burst(tx,ty-6,d.col||'#cfc8b2',8,true);else burst(p.x,p.y-10,d.col||'#cfc8b2',6,true)}
   if(A&&hasT&&(A.kind==='taunt'||A.kind==='mark'))floatText(tx,ty-26,A.kind==='taunt'?'TAUNT':'MARKED','#ffb37a');
   if(A&&A.kind==='song'&&(p.songs||[]).indexOf(A.id)<0)[0,1].forEach(i=>songNote(A,false,i*0.22,p)); // a new song: two notes
   if(!main)floatText(p.x,p.y-24,d.n,d.col||'#cfc8b2',false,'word')} // a caster's main attack shows no name, like a sword swing (owner, Dec 15)

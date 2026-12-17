@@ -332,7 +332,7 @@ function fxDrawLit(){
     boneGlow(bx,by,5+p*5,0.12+p*0.18);
     if(Math.random()<(0.3+p*0.5)*fk){const a=fr(0,6.3),r=fr(8,14);parts.push({x:bx+Math.cos(a)*r,y:by+Math.sin(a)*r,vx:-Math.cos(a)*r*2.5,vy:-Math.sin(a)*r*2.5,t:0,life:0.35,col:'#b48cff'})}
     drawBone(bx,by,(-0.6-p*0.7)*m.dir,12)}
-  fxo.forEach(f=>{if(f.k==='wake')wakeDraw(f);else if(f.k==='sink')sinkDraw(f);else if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='knife')knifeDraw(f);else if(f.k==='rvol')rockVolleyDraw(f);else if(f.k==='avol')arrowVolleyDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f);else if(f.k==='imp')impDraw(f);else if(f.k==='sbolt')boltDraw(f);else if(f.k==='mote')moteDraw(f);else if(f.k==='blood')bloodDrawn(f);else if(f.k==='self')selfDraw(f,false,true)});
+  fxo.forEach(f=>{if(f.k==='wake')wakeDraw(f);else if(f.k==='sink')sinkDraw(f);else if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='knife')knifeDraw(f);else if(f.k==='rvol')rockVolleyDraw(f);else if(f.k==='avol')arrowVolleyDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f);else if(f.k==='imp')impDraw(f);else if(f.k==='sbolt')boltDraw(f);else if(f.k==='mote')moteDraw(f);else if(f.k==='blood')bloodDrawn(f);else if(f.k==='self')selfDraw(f,false,true);else if(f.k==='ember')emberDraw(f);else if(f.k==='link')linkDraw(f)});
   fxo.forEach(f=>{
     if(f.k==='bone'){const pos=q=>{const p=Math.min(1,q/f.life);return[f.x0+(f.tx-f.x0)*p,f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*14]};
       const p=Math.min(1,f.t/f.life),[bx,by]=pos(f.t);
@@ -524,6 +524,34 @@ function ghostDraw(e,o,img){const cls=o?o.cls:CLS;if(!(e.t0>-99)||!p8Own(cls,'ph
   lx.globalAlpha=0.7*(1-q);drawSprite(ghostTint(img),e.x,e.y+1,dir,0,false); // the violet drains out of it
   for(let i=0;i<16;i++){const u=q*1.5-(i%4)*0.12;if(u<0||u>1)continue;lx.globalAlpha=1-u*0.7;lx.fillStyle=i%3?'#d8bcff':'#ffffff';lx.fillRect(x+[-7,7,-4,4,-1,-6,6,2,-2,5,-5,1,3,-3,8,-8][i],y-Math.round(u*19)-(i*5%6),1,i%2?2:1)}
   lx.globalAlpha=1;return true}
+// ---------- Self and pet spells in 8 directions (card P8b batch 3, Art 1, Dec 16): Barkskin, Divine Aura, Cannibalize, Burnout, Link ----------
+// Their light is small when learned and grows in two steps up to the level cap (owner, Dec 16: "as you level up, obviously"). Looks
+// only. growStep: 0, 1 or 2, from the level the spell is learned to LEVEL_CAP. o: you or a teammate.
+function growStep(o,id){const me=o===player,a=me?ABI[id]:clsAb(o.cls,id),L=(me?o.lvl:o.lv)||1,lo=a&&a.lvl||1;return Math.max(0,Math.min(2,Math.floor((L-lo)*3/Math.max(1,LEVEL_CAP-lo+1))))}
+// How far Divine Aura's ring has opened: 0 = not yet (palms still together), then out to its full size as his arms spread (arm.sk.aura.fx), 1 after that.
+function auraOpen(o){const q=o.pose,c=o===player?CLS:o.cls;if(!q||q.ab!=='aura'||!p8Own(c,'aura'))return 1;const u=Math.min(1,(time-q.t0-PLAYER_DIRS[c].arm.sk.aura.fx+0.08)/0.22);return u<=0?0:0.3+0.7*(1-(1-u)*(1-u))}
+// Burnout and Elemental Link reach his pet as the move peaks (fx seconds in). P: the pet (yours or a teammate's).
+function selfFx(o,id,P){const c=o===player?CLS:o.cls,k={burnout:'ember',elink:'link'}[id];if(!k||!P||!p8Self(c,id))return;const w=PLAYER_DIRS[c].arm.sk[id].fx;
+  fxo.push({k:k,o:o,P:P,q:growStep(o,id),at:time+w,x:P.x,y:P.y,t:0,life:w+(k==='link'?1:0.9)})}
+// Burnout: an ember with a short tail races round the pet, feet to head, twice. From the second step two of them, then a little
+// flame licking at its feet as well. The half of each turn behind the pet is dim, so it reads as going round.
+function emberDraw(f){const e=time-f.at;if(e<0||e>0.85)return;const P=f.P,im=IMG[P.img||'pet']||IMG.pet,h=im.h,r=Math.max(6,im.w*0.5+2),C=['#fff0b8','#ffb347','#ff7a2a','#b8401a'];
+  if(!P.dead){f.x=P.x;f.y=P.y}
+  for(let j=0;j<(f.q?2:1);j++)for(let k=f.q>1?11:8;k>=0;k--){const u=e-k*0.011;if(u<0||u>0.75)continue;const a=u/0.75*Math.PI*4+j*Math.PI,s=Math.sin(a);
+    lx.globalAlpha=(s<-0.2?0.35:1)*(1-k/16);lx.fillStyle=C[Math.min(3,k>>1)];lx.fillRect(Math.round(f.x+Math.cos(a)*r),Math.round(f.y-1-u/0.75*h*0.9+s*2.5),1,k<3+f.q?2:1)}
+  if(f.q>1)for(let i=0;i<5;i++){const n=Math.round((2+(i*2%3))*Math.sin(Math.PI*Math.min(1,e/0.8))*(0.7+0.3*Math.sin(time*30+i*2)));for(let k=0;k<n;k++){lx.globalAlpha=1;lx.fillStyle=C[k?k>1?3:2:1];lx.fillRect(Math.round(f.x-r+2+i*(2*r-4)/4),Math.round(f.y)-k+(i%2),1,1)}}
+  lx.globalAlpha=1}
+// Elemental Link: one chain of light runs from his hands to the pet, pulls tight, and fades. Plain dots when learned; real links from the
+// second step; at the third a thin ring closes round the feet of both as it pulls tight.
+function linkDraw(f){const e=time-f.at;if(e<0||e>0.95)return;const o=f.o,P=f.P;if(!P.dead){f.x=P.x;f.y=P.y}
+  const x0=o.x,y0=o.y-5,x1=f.x,y1=f.y-5,d=Math.hypot(x1-x0,y1-y0)||1,ux=(x1-x0)/d,uy=(y1-y0)/d,go=Math.min(1,e/0.22),sag=(1-Math.min(1,e/0.34))*4,al=e>0.6?1-(e-0.6)/0.35:1,snap=e>0.3&&e<0.42;
+  lx.globalAlpha=al;const s0=6+Math.max(0,-uy)*8,s1=d-3-Math.max(0,uy)*7; // clear of his head when the pet is above him, and of the pet's when it's below
+  for(let s=Math.round(s0);s<s0+(s1-s0)*go;s++){const u=s/d,X=Math.round(x0+ux*s),Y=Math.round(y0+uy*s+Math.sin(Math.PI*u)*sag),m=s%4;
+    if(!f.q){if(m>1)continue;lx.fillStyle=snap?'#fff3c4':m?'#c98f3a':'#ffd27a';lx.fillRect(X,Y,1,1);continue}
+    const px=Math.abs(uy)>Math.abs(ux)?1:0;lx.fillStyle=snap?'#fff3c4':m===3?'#a8702c':'#ffd27a'; // a link: two sides and a gap, then the thin one seen edge-on
+    if(m===1){lx.fillRect(X-px,Y-(1-px),1,1);lx.fillRect(X+px,Y+(1-px),1,1)}else lx.fillRect(X,Y,1,1)}
+  if(f.q>1&&e>0.22){lx.fillStyle=snap?'#fff3c4':'#ffd27a';for(const[x,y]of[[x0,o.y],[x1,f.y]])for(let i=0;i<14;i++){const a=i/14*Math.PI*2;if(Math.sin(a)<-0.3)continue; /* the far side is behind them */lx.fillRect(Math.round(x+Math.cos(a)*7),Math.round(y+Math.sin(a)*3),1,1)}}
+  lx.globalAlpha=1}
 // A spell's own move lights the weapon's tip through its wind-up like any cast, when its drawing asks for it (sk[id].glow).
 // rel: the light peaks this many seconds in, when the wind-up is more than one beat (Detonate's closing fist); else after the first beat.
 function spellLight(o,cd){const p=o.pose,K=PLAYER_DIRS[o.cls||CLS].arm.sk[p.ab];if(K.glow){cd.r=K.rel||p.rel;p.cd=cd;
@@ -605,7 +633,7 @@ function animPlayer(a,t){if(logMute||!a)return;
   if(phys)k=!main&&P.skill?'skill':P.main?'main':null;
   else if(P.cast||p8Casts(CLS,a.id))k='cast';
   const own=!phys&&!(a.cast>0)&&spellMove(CLS,skillMove(a));
-  if(own){player.pose={k:'skill',t0:time,T:own,ab:skillMove(a),rel:own[0],face:0};if(PLAYER_DIRS[CLS].arm.sk[player.pose.ab].hop)player.pose.from={x:player.x,y:player.y};songHold(player,CLS,skillMove(a),own);spellLight(player,castHoldPose(a,true,castAimed(a),glowLv(a)).cd);player.flash=null;if(a.tgt&&t&&t!==player)player.pose.at=[t.x,t.y];
+  if(own){player.pose={k:'skill',t0:time,T:own,ab:skillMove(a),rel:own[0],face:0};if(PLAYER_DIRS[CLS].arm.sk[player.pose.ab].hop)player.pose.from={x:player.x,y:player.y};songHold(player,CLS,skillMove(a),own);spellLight(player,castHoldPose(a,true,castAimed(a),glowLv(a)).cd);player.flash=null;if(a.tgt&&t&&t!==player)player.pose.at=[t.x,t.y];selfFx(player,a.id,pet);
     if(a.kind==='detonate'&&pet&&(pet.x!==player.x||pet.y!==player.y))player.p8v=player.pose.v=p8Dir(pet.x-player.x,pet.y-player.y); // Detonate points at the pet (looks only)
     return}
   if(phys&&a.id==='stab'&&P.dbl)k='dbl'; // the Rogue's Stab: the far hand stabs forward with the main dagger, then the near hand stabs diagonally down with the off-hand item (owner, Nov 29)

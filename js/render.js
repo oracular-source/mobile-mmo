@@ -249,11 +249,12 @@ function slotLook(eq,sl){const id=eq&&eq[sl],it=id&&ITEMS[id];if(!it)return 0;
 // True when a weapon is drawn in your hand (an equipped weapon with a look, on a class that holds one; never the Monk).
 // Shields and armor buffs you can see on a body (Defensive Stance, Barkskin, Divine Aura, Mana Shield): the same specks on you
 // and on a teammate (MP1, owner Dec 15). The mask goes out with your state (js/net.js): 1 stance, 2 bark, 4 aura, 8 mana shield.
+// Divine Aura's ring opens out of the Cleric's hands as he spreads his arms (arm.sk.aura, js/anim.js auraOpen), then stays as always.
 const buffMask=()=>{const b=player.buffs;return (b.stance>0?1:0)|(b.bark>0?2:0)|(b.aura>0?4:0)|(b.mshield>0?8:0)};
 function buffLook(e,m){if(!m)return;const x=Math.round(e.x),y=Math.round(e.y),t4=Math.floor(time*4);
   if(m&1&&t4%2===0){lx.fillStyle='#c9a227';lx.fillRect(x-7,y-12,1,1);lx.fillRect(x+7,y-12,1,1)}
   if(m&2&&t4%4===0){lx.fillStyle='#a07850';lx.fillRect(x-6,y-10,1,1);lx.fillRect(x+6,y-6,1,1)}
-  if(m&4){lx.fillStyle='#ffd27a';for(let a=0;a<16;a++){if((a+Math.floor(time*8))%2)continue;const an=a/16*Math.PI*2;lx.fillRect(Math.round(e.x+Math.cos(an)*8),Math.round(e.y-7+Math.sin(an)*10),1,1)}}
+  if(m&4&&auraOpen(e)){const k=auraOpen(e);lx.fillStyle='#ffd27a';for(let a=0;a<16;a++){if((a+Math.floor(time*8))%2)continue;const an=a/16*Math.PI*2;lx.fillRect(Math.round(e.x+Math.cos(an)*8*k),Math.round(e.y-7+Math.sin(an)*10*k),1,1)}}
   if(m&8&&t4%2===0){lx.fillStyle='#7dbbff';lx.fillRect(x-7,y-8,1,2);lx.fillRect(x+7,y-8,1,2)}}
 function weaponShown(){const w=inv.equip.weapon,it=w&&ITEMS[w];return !!(it&&WEAPON_LOOKS[it.wt]&&it.look&&CLASS_WEAPON[CLS])}
 // Off hand (character lane, owner Nov 28: what's in the off hand is a real item that shows and comes off). Which frame set
@@ -493,6 +494,8 @@ function p8Cast(e,moving){const o=e||player,c=o.cast,q=o.pose,G=(c||(q&&q.fi))&&
     k='p8c|'+G.cls+(own?id:'')+'|'+v+i+leg+'|'+lk.chest+lk.head+lk.legs+'|'+G.wid+'|'+G.ol,P=IMG[k]||(IMG[k]=p8Swing(G,W,v,i,leg));
   return{p8:1,faint:W.faint,dull:W.dull,im:P.im,ax:P.ax,blade:P.blade,beat:i,tip:o.dir<0?P.headL:P.head,head:o.dir<0?P.headL:P.head}}
 function p8Own(cls,id){const D=P8_ON&&typeof PLAYER_DIRS!=='undefined'&&PLAYER_DIRS[cls];return !!(D&&D.arm.sk&&D.arm.sk[id])}
+// A spell on himself or his pet drawn its own way (sk[id].self): it lands on no enemy, and its own light replaces the stock sparks.
+function p8Self(cls,id){return p8Own(cls,id)&&!!PLAYER_DIRS[cls].arm.sk[id].self}
 function p8Pose(e,moving){const o=e||player,q=o.pose;if(typeof PLAYER_DIRS==='undefined'||!P8_ON||o.sit)return null;
   const cp=p8Cast(e,moving);if(cp)return cp;if(!o.cast)o._p8cx=0;
   const sh=!o.cast&&p8Sheath(o,e,moving);if(sh)return sh;if(!q||o.cast)return null;
@@ -502,7 +505,8 @@ function p8Pose(e,moving){const o=e||player,q=o.pose;if(typeof PLAYER_DIRS==='un
  
   p8Aim(o,e,W.free);const v=W.turn?P8_KEYS[(P8_KEYS.indexOf(q.v)+W.turn[i])&7]:q.v; // turn: he spins, so many eighths round on each beat; free: from the way he already faces, not toward the target (Whirlwind)
   const f=Math.floor((o.walk||0)*6)%4,leg=moving?(f===1?1:f===3?2:0):W.v[v].b[i].l,lk=G.lk,
-    k='p8s|'+G.cls+G.set+(G.lute||'')+'|'+q.k+(A.sk&&A.sk[q.ab]?q.ab:'')+'|'+v+i+leg+'|'+lk.chest+lk.head+lk.legs+'|'+G.wid+'|'+G.ol+'|'+(G.hip||''),P=IMG[k]||(IMG[k]=p8Swing(G,W,v,i,leg));
+    lv=W.self?growStep(o,q.ab):0, // a self spell's light grows with his level (below, x)
+    k='p8s|'+(lv||'')+G.cls+G.set+(G.lute||'')+'|'+q.k+(A.sk&&A.sk[q.ab]?q.ab:'')+'|'+v+i+leg+'|'+lk.chest+lk.head+lk.legs+'|'+G.wid+'|'+G.ol+'|'+(G.hip||''),P=IMG[k]||(IMG[k]=p8Swing(G,W,v,i,leg,lv));
   return{p8:1,st:W.step?W.step[i]:0,im:P.im,ax:P.ax+(W.step?W.step[i]:0),blade:P.blade,beat:i,tip:o.dir<0?P.headL:P.head,head:o.dir<0?P.headL:P.head}} // step: pixels he stands back from the way he faces on each beat (Phantasm)
 // One layer onto the picture: an outline on empty pixels only, then the item (over the body, or only where it's empty).
 function p8Lay(P,pts,front){const had=new Set(P.keys());
@@ -528,10 +532,11 @@ function p8Lay(P,pts,front){const had=new Set(P.keys());
 //   aw 1 = the weapon is being put away: it hits nobody this beat, so it's never drawn over an enemy in front
 //   ns 1 = leave out a bow's straight string (it's drawn bent in x)
 //   x  loose pixels on top [[x, y, '#colour'], ...] (a bowstring, an arrow), no outline; xb 1 = only where it's empty
+//      a 4th value = only from that step of the spell's growth on (1 or 2, js/anim.js growStep; none given = all of them)
 //   fr [x, y, rows]: the whole figure drawn for this beat, any size, its top-left at x, y (the Monk's kicks; o = his scroll)
 //   A skill may also have no: {T, v}, the whole move drawn for someone with no shield (Defensive Stance).
 //   k  [[x, y], ...] pixels that land on the enemy (a kicking leg), also drawn over an enemy standing in front of him
-function p8Swing(G,W,view,beat,leg){
+function p8Swing(G,W,view,beat,leg,lv){
   const{cls,D,A,wid,ol,lk}=G,SW=W.v[view],b=SW.b[beat],key=(x,y)=>(x+64)*256+y+64,[sx,sy]=b.s||[0,0],P=new Map(),
     pal=Object.assign({},RAG15_COMMON,PLAYER15[cls].c,p8Lute(G),dressPal(cls,lk)),V=(wid?A.V:D)[view],
     fr=b.fr,kn=b.l===3,
@@ -576,7 +581,7 @@ function p8Swing(G,W,view,beat,leg){
     for(let i=0;i<=40;i++){const u=i/40,a=(b.d2+(b.t2-b.d2)*(0.16+0.84*u))*Math.PI/180,x=m[0]-Math.round(Math.sin(a)*n),y=m[1]+Math.round(Math.cos(a)*n);let near=false;
       for(let p=-1;p<=1;p++)for(let q=-1;q<=1;q++)if(two.has(key(x+p,y+q)))near=true;
       const k=key(x,y),c=u<0.5?'#a8a4b4':'#6e6a7a';if(near||trail.has(k))continue;if(b.f2||!P.has(k))P.set(k,c);trail.set(k,c)}}
-  if(b.x)b.x.forEach(t=>{const k=key(t[0],t[1]);if(!b.xb||!P.has(k))P.set(k,t[2])});
+  if(b.x)b.x.forEach(t=>{if(t[3]>(lv==null?2:lv))return;const k=key(t[0],t[1]);if(!b.xb||!P.has(k))P.set(k,t[2])});
   // What lands on the enemy, alone (with its outline and trail): drawn again over an enemy standing in front of him, so the
   // hit shows. The weapon and what the other hand strikes with; bare-handed, the arms.
   // A weapon held behind him shows only its striking end there, or its back end would cross his face (Dec 15).
@@ -592,7 +597,7 @@ function p8Swing(G,W,view,beat,leg){
   return{im:im,ax:im.w>>1,blade:pic(B),head:[hx,hy],headL:[im.w-1-hx,hy]}}
 // The blades that cross an enemy right now: {p8bl, x, y} joins the depth sort just in front of that enemy.
 const p8Over=[];
-function p8Blades(ents){let n=0;const one=(o,e)=>{const q=o.pose;if(!q||q.from&&q.ab&&p8Own(e?e.cls:CLS,q.ab)||q.ab==='consec'||q.ab==='bdraw')return; /* a hop away, or a spell off the ground or his own chest, lands on nobody */const s=p8Pose(e,false);if(!s||!s.beat||s.dull)return;
+function p8Blades(ents){let n=0;const one=(o,e)=>{const q=o.pose;if(!q||q.from&&q.ab&&p8Own(e?e.cls:CLS,q.ab)||q.ab==='consec'||q.ab==='bdraw'||p8Self(e?e.cls:CLS,q.ab))return; /* a hop away, or a spell off the ground or his own chest, lands on nobody */const s=p8Pose(e,false);if(!s||!s.beat||s.dull)return;
     let m=e?null:player.target;if(e&&q.at)mobs.forEach(k=>{if(!k.dead&&!m&&Math.abs(k.x-q.at[0])<14&&Math.abs(k.y-q.at[1])<14)m=k});
     if(!m||m.y<=o.y||m.y-o.y>40||Math.abs(m.x-o.x)>40)return;
     const b=p8Over[n]||(p8Over[n]={});n++;b.p8bl=s;b.src=o;b.x=o.x;b.y=m.y+0.1;ents.push(b)};
