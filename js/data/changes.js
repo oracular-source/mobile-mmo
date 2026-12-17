@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 16',items:[
+    'On a computer, having a target no longer slows the game down: fights with even one monster ran at a fifth of the normal speed. The spot by Ironshell\'s pond at the crossroads should be smooth again too.',
     'Brother Malrec has a new body and a whole new fight. No more staff: he lifts his empty sleeves and two fires circle him. He snaps one at you, and now and then flings both round the room, so walk between them.',
     'At half health Malrec breaks open: a second pair of arms, the candles of his room flying round him, four fires instead of two, and a burning gaze that follows you. Step off the line when it locks. Now and then a candle burns out and heals him a little.',
     'The chapel cult has new looks: zealots, ashcallers, chanters, menders, summoners and deacons each have their own shape, idle, swing and spell, and leave an empty robe behind when they fall. Zealots turn to face you in all 8 directions.',

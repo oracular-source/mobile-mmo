@@ -114,12 +114,20 @@ function drawCritters(){
   });
 }
 // Drawn after lighting, so they glow in the dark.
+const flame=(x,y,big)=>{const k=Math.floor(time*8)%3;lx.fillStyle='#e0611f';lx.fillRect(x-1,y-4-(k===1?1:0),3,4);if(big){lx.fillRect(x-2,y-2,5,2)}lx.fillStyle='#ffb347';lx.fillRect(x,y-3,1,2);if(k!==2){lx.fillStyle='#ffe9a8';lx.fillRect(x,y-2,1,1)}};
+// Each glowing thing on its own, so one somebody stands in front of can be drawn by itself (flmUncover, js/render.js).
+function glowFlame(f){if(f.hid||(f.ent&&!malEntLit(f)))return;if(f.out&&!f.out.dead){if(Math.floor(time*3+f.x)%2){lx.fillStyle='#8a8690';lx.fillRect(f.x,f.y-3,1,1);lx.fillRect(f.x+(Math.floor(time*1.5)%2),f.y-5,1,1)}return}if(f.tiny){const k=Math.floor(time*6+f.x)%3;lx.fillStyle='#ffb347';lx.fillRect(f.x,f.y-2-(k===1?1:0),1,2);lx.fillStyle='#ffe9a8';lx.fillRect(f.x,f.y-1,1,1)}else if(f.lamp){lx.fillStyle=Math.floor(time*5)%4?'#ffd27a':'#ffb347';lx.fillRect(f.x+4,f.y-4,2,3)}else flame(f.x,f.y,f.big)}
+function glowCap(c){c.spots.forEach(([x,y],i)=>{const p=0.5+0.5*Math.sin(time*0.8+c.ph+i*1.3);lx.globalAlpha=0.45+0.55*p;lx.fillStyle='#b8fff0';lx.fillRect(c.x+x,c.y+y-2,1,1);if(p>0.7){lx.globalAlpha=0.5*p;lx.fillRect(c.x+x-1,c.y+y-2,3,1)}});
+      const ph=(time*0.15+c.ph)%1;lx.globalAlpha=0.6*Math.sin(ph*Math.PI);lx.fillStyle='#9af0e0';lx.fillRect(c.x+8+Math.round(Math.sin(time*0.9+c.ph)*3),Math.round(c.y+8-ph*16),1,1);lx.globalAlpha=1}
+function glowFox(f){const p=0.55+0.45*Math.sin(time*0.9+f.ph);
+      [[5,8],[9,7],[6,11],[10,10],[8,12],[3,12],[12,12]].forEach(([x,y],i)=>{lx.globalAlpha=Math.max(0,p-(i%3)*0.15);lx.fillStyle='#b8ffc8';lx.fillRect(f.x+x,f.y+y,1,1)});
+      const ph=(time*0.2+f.ph)%1;lx.globalAlpha=0.6*Math.sin(ph*Math.PI);lx.fillStyle='#9af0b0';lx.fillRect(f.x+8+Math.round(Math.sin(time+f.ph)*2),Math.round(f.y+8-ph*14),1,1);lx.globalAlpha=1}
+// Campfire sparks (Dec 14): pale gold when they leave the fire, cooling to orange as they rise and fade. skip: spots to leave out.
+function glowSparks(A,skip){(A.sparks||[]).forEach(p=>{if(skip&&skip(p.x,p.y))return;const k=p.t/p.life;lx.globalAlpha=1-k*k;lx.fillStyle=k<0.4?'#ffe9a8':'#ff8a3c';lx.fillRect(Math.round(p.x),Math.round(p.y),1,1);lx.globalAlpha=1})}
 function drawGlows(){
-  const flame=(x,y,big)=>{const k=Math.floor(time*8)%3;lx.fillStyle='#e0611f';lx.fillRect(x-1,y-4-(k===1?1:0),3,4);if(big){lx.fillRect(x-2,y-2,5,2)}lx.fillStyle='#ffb347';lx.fillRect(x,y-3,1,2);if(k!==2){lx.fillStyle='#ffe9a8';lx.fillRect(x,y-2,1,1)}};
   lx.save();lx.translate(-camX,-camY);
-  const CA=curArea();if(CA){const A=CA;A.flames.forEach(f=>{if(f.hid||(f.ent&&!malEntLit(f)))return;if(f.out&&!f.out.dead){if(Math.floor(time*3+f.x)%2){lx.fillStyle='#8a8690';lx.fillRect(f.x,f.y-3,1,1);lx.fillRect(f.x+(Math.floor(time*1.5)%2),f.y-5,1,1)}return}if(f.tiny){const k=Math.floor(time*6+f.x)%3;lx.fillStyle='#ffb347';lx.fillRect(f.x,f.y-2-(k===1?1:0),1,2);lx.fillStyle='#ffe9a8';lx.fillRect(f.x,f.y-1,1,1)}else if(f.lamp){lx.fillStyle=Math.floor(time*5)%4?'#ffd27a':'#ffb347';lx.fillRect(f.x+4,f.y-4,2,3)}else flame(f.x,f.y,f.big)});
-    // Campfire sparks (Dec 14): pale gold when they leave the fire, cooling to orange as they rise and fade.
-    (A.sparks||[]).forEach(p=>{const k=p.t/p.life;lx.globalAlpha=1-k*k;lx.fillStyle=k<0.4?'#ffe9a8':'#ff8a3c';lx.fillRect(Math.round(p.x),Math.round(p.y),1,1);lx.globalAlpha=1});
+  const CA=curArea();if(CA){const A=CA;A.flames.forEach(f=>{if(!flmSkip.has(f))glowFlame(f)});
+    glowSparks(A,flmIn);
     // Cold motes drifting up out of the crypt mouth.
     A.objs.forEach(o=>{if(o.kind!=='crypt_mouth')return;const cx=o.x*T+o.w*T/2,cy=(o.y+o.h)*T-8;for(let i=0;i<4;i++){const ph=(time*0.6+i/4)%1;lx.fillStyle=i%2?'#6f8fe0':'#b9cbbf';lx.fillRect(Math.round(cx-8+i*5+Math.sin(time+i)*2),Math.round(cy-ph*22),1,1)}});
     // Dust turning in the daylight shafts (rat tunnel) and rising out of the sinkhole (crossroads).
@@ -154,12 +162,9 @@ function drawGlows(){
       for(let i=0;i<6;i++){const ph=(time*0.08+i/6+b.ph)%1,y=b.y-88*(1-ph);lx.globalAlpha=0.9*Math.sin(ph*Math.PI)*(0.5+0.5*Math.sin(time*3+i*2));lx.fillStyle='#fff2c8';lx.fillRect(Math.round(b.x-14+i*3-(88*(1-ph))*0.6+Math.sin(time*0.7+i)*1.5),Math.round(y),1,1)}
       lx.globalCompositeOperation='source-over';lx.globalAlpha=1});
     // Glow caps (rat tunnel love pass, Nov 27): each cap's top glows a cold blue-green, breathing slowly, a spore drifting up now and then.
-    (A.caps||[]).forEach(c=>{c.spots.forEach(([x,y],i)=>{const p=0.5+0.5*Math.sin(time*0.8+c.ph+i*1.3);lx.globalAlpha=0.45+0.55*p;lx.fillStyle='#b8fff0';lx.fillRect(c.x+x,c.y+y-2,1,1);if(p>0.7){lx.globalAlpha=0.5*p;lx.fillRect(c.x+x-1,c.y+y-2,3,1)}});
-      const ph=(time*0.15+c.ph)%1;lx.globalAlpha=0.6*Math.sin(ph*Math.PI);lx.fillStyle='#9af0e0';lx.fillRect(c.x+8+Math.round(Math.sin(time*0.9+c.ph)*3),Math.round(c.y+8-ph*16),1,1);lx.globalAlpha=1});
+    (A.caps||[]).forEach(c=>{if(!flmSkip.has(c))glowCap(c)});
     // Foxfire: the fungus on rotting wood glows a cold green, pulsing slowly, a mote drifting up off it now and then.
-    (A.fox||[]).forEach(f=>{const p=0.55+0.45*Math.sin(time*0.9+f.ph);
-      [[5,8],[9,7],[6,11],[10,10],[8,12],[3,12],[12,12]].forEach(([x,y],i)=>{lx.globalAlpha=Math.max(0,p-(i%3)*0.15);lx.fillStyle='#b8ffc8';lx.fillRect(f.x+x,f.y+y,1,1)});
-      const ph=(time*0.2+f.ph)%1;lx.globalAlpha=0.6*Math.sin(ph*Math.PI);lx.fillStyle='#9af0b0';lx.fillRect(f.x+8+Math.round(Math.sin(time+f.ph)*2),Math.round(f.y+8-ph*14),1,1);lx.globalAlpha=1});
+    (A.fox||[]).forEach(f=>{if(!flmSkip.has(f))glowFox(f)});
     // Steam off the hunter's stew pot (v0.87): a few pale wisps rising and drifting.
     A.objs.forEach(o=>{if(o.kind!=='campfire'||o.opt!=='pot')return;const px=o.x*T+8,py=o.y*T-7;
       for(let i=0;i<4;i++){const ph=(time*0.45+i/4)%1;lx.globalAlpha=0.5*Math.sin(ph*Math.PI);lx.fillStyle='#d8d8d0';lx.fillRect(Math.round(px-2+i*1.5+Math.sin(time*1.3+i*2)*2),Math.round(py-ph*14),1+(i%2),1)}lx.globalAlpha=1});

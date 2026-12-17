@@ -1136,6 +1136,17 @@ function treesInView(A){
 // these as blend: [['west','moonlit',12], ...] (side, the neighbour's tint, how many tiles deep the fade runs, and optionally
 // the stretch of that edge it covers, from and to in tiles, when one edge leads to two places).
 const tintRGBA=(t,k)=>{const a=AREA_TINT[t]||{amb:0.38,col:'0,0,0'};return [...a.col.split(',').map(Number),1-a.amb]};
+// A fade as a ready-made strip one pixel thick, stretched over its band (FPS2, Dec 16): a new gradient every frame took the darkness off
+// the graphics card, 80 fps by Ironshell, where two borders' fades meet (owner). v: runs down, not across; p0 to p1: where it goes
+// from colour a to colour b, on the darkness picture's own pixels.
+const fadeStrips=new Map();
+function fadeBand(v,p0,p1,a,b,bx0,by0,bx1,by1){const n=Math.abs(p1-p0),lo=Math.min(p0,p1),key=v+'|'+n+'|'+(p1>p0)+a+b;let c=fadeStrips.get(key);
+  if(!c){c=document.createElement('canvas');c.width=v?1:n;c.height=v?n:1;const g=c.getContext('2d'),s=p1>p0?0:n,e=n-s,gr=v?g.createLinearGradient(0,s,0,e):g.createLinearGradient(s,0,e,0);
+    gr.addColorStop(0,a);gr.addColorStop(1,b);g.fillStyle=gr;g.fillRect(0,0,c.width,c.height);fadeStrips.set(key,c)}
+  const b0=v?by0:bx0,b1=v?by1:bx1,part=(u0,u1,col)=>{u0=Math.max(u0,b0);u1=Math.min(u1,b1);if(u1<=u0)return;
+    if(col){dg.fillStyle=col;v?dg.fillRect(bx0,u0,bx1-bx0,u1-u0):dg.fillRect(u0,by0,u1-u0,by1-by0)}
+    else v?dg.drawImage(c,0,u0-lo,1,u1-u0,bx0,u0,bx1-bx0,u1-u0):dg.drawImage(c,u0-lo,0,u1-u0,1,u0,by0,u1-u0,by1-by0)};
+  dg.imageSmoothingEnabled=false;part(-1e6,lo,p1>p0?a:b);part(lo,lo+n);part(lo+n,1e6,p1>p0?b:a)}
 function blendEdges(A,AT,ox,oy,DW,DH){if(!AT)return;const own=tintRGBA(A.tint);
   A.blend.forEach(([side,to,depth,r0,r1],bi)=>{ /* r0..r1 (optional): only this stretch of the edge, in tiles (an edge with two neighbours) */ const nb=tintRGBA(to),mid=own.map((v,i)=>(v+nb[i])/2),css=c=>'rgba('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+','+c[3].toFixed(3)+')';
     const W=A.w*T,H=A.h*T,D=depth*T;let x0,y0,x1,y1,gx0,gy0,gx1,gy1; // band in world pixels, gradient from the edge (mid) inward (own)
@@ -1150,11 +1161,9 @@ function blendEdges(A,AT,ox,oy,DW,DH){if(!AT)return;const own=tintRGBA(A.tint);
     const bx0=Math.max(0,x0-ox),by0=Math.max(0,y0-oy),bx1=Math.min(DW,x1-ox),by1=Math.min(DH,y1-oy);if(bx1<=bx0||by1<=by0)return;
     // Where a fade meets one already drawn round the corner, it's laid over it by how strong it is (nothing cut off in a line).
     const ns=side==='north'||side==='south';
-    if(A.blend.some((q,i)=>i<bi&&(q[0]==='north'||q[0]==='south')!==ns)){const w=J?1:0.5,lay=(op,c,a)=>{const g=dg.createLinearGradient(gx0-ox,gy0-oy,gx1-ox,gy1-oy);
-      g.addColorStop(0,'rgba('+c+','+a+')');g.addColorStop(1,'rgba('+c+',0)');dg.globalCompositeOperation=op;dg.fillStyle=g;dg.fillRect(bx0,by0,bx1-bx0,by1-by0)};
+    if(A.blend.some((q,i)=>i<bi&&(q[0]==='north'||q[0]==='south')!==ns)){const w=J?1:0.5,lay=(op,c,a)=>{dg.globalCompositeOperation=op;fadeBand(ns,ns?gy0-oy:gx0-ox,ns?gy1-oy:gx1-ox,'rgba('+c+','+a+')','rgba('+c+',0)',bx0,by0,bx1,by1)};
       lay('destination-out','0,0,0',w);lay('lighter',nb.slice(0,3).join(','),nb[3]*w);dg.globalCompositeOperation='source-over';return}
-    const gr=dg.createLinearGradient(gx0-ox,gy0-oy,gx1-ox,gy1-oy);gr.addColorStop(0,css(J?nb:mid));gr.addColorStop(1,css(own));
-    dg.clearRect(bx0,by0,bx1-bx0,by1-by0);dg.fillStyle=gr;dg.fillRect(bx0,by0,bx1-bx0,by1-by0)})}
+    dg.clearRect(bx0,by0,bx1-bx0,by1-by0);fadeBand(ns,ns?gy0-oy:gx0-ox,ns?gy1-oy:gx1-ox,css(J?nb:mid),css(own),bx0,by0,bx1,by1)})}
 // An area's ground and its carried-on edges, seen from camera cX,cY on that area's own grid.
 function drawGround(world,cX,cY){
   lx.drawImage(world,0,0);
@@ -1178,64 +1187,57 @@ function drawGround(world,cX,cY){
 }
 // Flames in the depth sort (FL1, owner OK'd Dec 14). Fires, candles, torches, braziers, censers, glow caps and foxfire are
 // drawn after the lighting so they glow, which put every one of them over anyone standing in front of it (the hero's face
-// in the campfire). Each now has a sort line (by: its object's foot, set in area.js). Whoever the depth sort draws after
-// that line (south of it, in front) and whose picture overlaps the flame is drawn once into a small spare canvas instead of
-// the screen; those pixels go on the screen as usual and also into the flame's cover mask. After the lighting, the lit
-// screen pixels under each mask are copied, the glows are drawn exactly as before, then the copies go back on top: the
-// one in front hides the flame, someone behind it still has the flame over them. Costs nothing unless someone overlaps one.
-const FLM=[],flmPool=[],flmHits=[],flmCv=document.createElement('canvas'),flmG=flmCv.getContext('2d');
-// FPS2 (Dec 16): they're at least 256 px and only ever grow. Firefox keeps small canvases off the graphics card, so copying to one
-// made the card stop and hand the picture back, once or more per monster: 180 fps fell to 50 in a fight. Nothing here may read
-// the screen canvas (cv) either, for the same reason.
-function growCanvas(c,w,h){if(c.width<w)c.width=Math.max(256,Math.ceil(w/64)*64);if(c.height<h)c.height=Math.max(256,Math.ceil(h/64)*64)}
-function flmCanvas(m,k,w,h){let c=m[k];if(!c){c=m[k]=document.createElement('canvas');c.width=c.height=256;m[k+'g']=c.getContext('2d')}
-  growCanvas(c,w,h);const g=m[k+'g'];g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=false;g.clearRect(0,0,c.width,c.height);return g}
-// The flames on screen this frame, each a box in world pixels with its sort line.
-function flmMarkers(A){FLM.length=0;
-  // The target ring joins as a marker under everybody (RING1): all who overlap it are kept as cover (ringKeep below).
-  for(let i=0;i<ringBox.length;i+=4){const m=flmPool[FLM.length]||(flmPool[FLM.length]={});m.by=-1e9;m.x0=ringBox[i];m.y0=ringBox[i+1];m.x1=ringBox[i+2];m.y1=ringBox[i+3];m.hit=0;m.ring=1;FLM.push(m)}
+// in the campfire). Each now has a sort line (by: its object's foot, set in area.js). Whoever the depth sort draws after that line
+// (south of it, in front) and whose picture overlaps the flame is drawn a second time into that flame's own small cover picture.
+// After the lighting a covered flame is drawn by itself, its cover rubbed out of it, and laid on the screen; the others as always.
+// The target ring works the same way, at one pixel per game pixel: a dot of it somebody stands on isn't lit (RING1, owner Dec 15: "I
+// don't want my characters to be transparent").
+// FPS2 (Dec 16): nothing here copies the screen or any other big picture. Copying one into a small picture makes the graphics card
+// stop and hand it back, 22-27 ms a frame on his PC in every fight. The small pictures are kept off the card on purpose
+// (willReadFrequently) and everything drawn into them is small and off the card too. tools/fight_fps.py counts it ('back').
+const offCard=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d',{willReadFrequently:true})]};
+const FLM=[],flmPool=[],flmHits=[],flmSkip=new Set();let flmOwn=offCard(1,1);
+// A small picture of at least w x h, wiped, drawing in world pixels enlarged k times from the world spot (x0, y0).
+function flmCanvas(P,w,h,k,x0,y0){let [c,g]=P||offCard(w,h);if(c.width<w||c.height<h){c.width=Math.max(c.width,w);c.height=Math.max(c.height,h)}
+  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=false;g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,-x0*k,-y0*k);return P||[c,g]}
+// The flames on screen this frame, each a box in world pixels with its sort line and the way to draw it alone.
+function flmMarkers(A){FLM.length=0;flmSkip.clear();
+  const put=(by,x0,y0,x1,y1,ring,f,draw)=>{const m=flmPool[FLM.length]||(flmPool[FLM.length]={});m.by=by;m.x0=x0;m.y0=y0;m.x1=x1;m.y1=y1;m.hit=0;m.ring=ring;m.f=f;m.draw=draw;FLM.push(m)};
+  // The target ring joins as a marker under everybody: all who overlap it are its cover (ringCover below).
+  for(let i=0;i<ringBox.length;i+=4)put(-1e9,ringBox[i],ringBox[i+1],ringBox[i+2],ringBox[i+3],1);
   if(!A||!A.flames)return;
-  const add=(by,x0,y0,x1,y1)=>{if(by==null||x1<camX||x0>camX+VW||y1<camY||y0>camY+VH)return;
-    const m=flmPool[FLM.length]||(flmPool[FLM.length]={});m.by=by;m.x0=x0;m.y0=y0;m.x1=x1;m.y1=y1;m.hit=0;m.ring=0;FLM.push(m)};
-  A.flames.forEach(f=>{if(!f.hid)add(f.by,f.x-3,f.y-7,f.x+7,f.y+3)}); // every flame shape (big, tiny, lamp, snuffed smoke) fits this box
-  (A.caps||[]).forEach(c=>add(c.by,c.x-2,c.y-10,c.x+18,c.y+16));
-  (A.fox||[]).forEach(f=>add(f.by,f.x-1,f.y-8,f.x+17,f.y+14))}
-// Draw one sorted entry; if it stands in front of a flame and overlaps it, draw it via the spare canvas and keep its pixels as cover.
-function flmDraw(e,draw){if(FLM.length<=(noCard?0:ringBox.length>>2)){draw();return} // only target rings, or nothing: the rings use the movers' layer (ringKeep)
+  const add=(f,x0,y0,x1,y1,draw)=>{if(f.by==null||x1<camX||x0>camX+VW||y1<camY||y0>camY+VH)return;put(f.by,x0,y0,x1,y1,0,f,draw)};
+  A.flames.forEach(f=>{if(!f.hid)add(f,f.x-3,f.y-7,f.x+7,f.y+3,glowFlame)}); // every flame shape (big, tiny, lamp, snuffed smoke) fits this box
+  (A.caps||[]).forEach(c=>add(c,c.x-2,c.y-10,c.x+18,c.y+16,glowCap));
+  (A.fox||[]).forEach(f=>add(f,f.x-1,f.y-8,f.x+17,f.y+14,glowFox))}
+// teeLx stands in for lx and draws the same thing on every picture in teeTo, so nobody is drawn twice (their drawing moves clocks along).
+const teeTo=[],teeLx={};
+for(const k of Object.getOwnPropertyNames(CanvasRenderingContext2D.prototype)){const d=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,k);
+  if(d.get)Object.defineProperty(teeLx,k,{get(){return teeTo[0][k]},set(v){for(let i=0;i<teeTo.length;i++)teeTo[i][k]=v}});
+  else if(typeof d.value==='function'&&k!=='constructor')teeLx[k]=function(...a){const o=teeTo[0][k](...a);for(let i=1;i<teeTo.length;i++)teeTo[i][k](...a);return o}}
+// A tree's or building's picture, copied once to keep off the card.
+function coverPic(e){const o=e.prop?e:e.tree;if(o._off)return o._off;const c=e.tree.c,w=e.prop?e.w:c.width,h=e.prop?e.h:c.height,[q,g]=offCard(w,h);g.drawImage(c,e.prop?e.sx:0,e.prop?e.sy:0,w,h,0,0,w,h);return o._off=q}
+// Draw one sorted entry, and into the cover of every flame or ring it stands in front of.
+function flmDraw(e,draw){if(!FLM.length){draw();return}
   const tr=!!e.tree,y=e.prop?e.y-5:tr?e.y:sortY(e),/* a sorted prop (HB3) never hides the flame it carries */lo=e===player&&leapOff(e)||{dx:0,dy:0},/* a Monk's leap is drawn back toward its start */
     bx0=tr?e.b[0]:Math.floor(e.x)-48+Math.min(0,lo.dx),by0=tr?e.b[1]:Math.floor(e.y)-96+Math.min(0,lo.dy),bx1=tr?e.b[2]+1:Math.floor(e.x)+48+Math.max(0,lo.dx),by1=tr?e.b[3]+1:Math.floor(e.y)+16+Math.max(0,lo.dy);
-  flmHits.length=0;for(let i=0;i<FLM.length;i++){const m=FLM[i];if((noCard||!m.ring)&&y>m.by&&m.x1>bx0&&m.x0<bx1&&m.y1>by0&&m.y0<by1)flmHits.push(m)}
+  flmHits.length=0;for(let i=0;i<FLM.length;i++){const m=FLM[i];if(y>m.by&&m.x1>bx0&&m.x0<bx1&&m.y1>by0&&m.y0<by1)flmHits.push(m)}
   if(!flmHits.length){draw();return}
-  const sx0=Math.round((bx0-camX)*S),sy0=Math.round((by0-camY)*S),w=(bx1-bx0)*S,h=(by1-by0)*S,main=lx,M=main.getTransform();
-  growCanvas(flmCv,w,h);flmG.setTransform(1,0,0,1,0,0);flmG.clearRect(0,0,flmCv.width,flmCv.height);
-  flmG.imageSmoothingEnabled=false;flmG.globalAlpha=1;flmG.globalCompositeOperation='source-over';flmG.setTransform(M.a,M.b,M.c,M.d,M.e-sx0,M.f-sy0);
-  lx=flmG;try{draw()}finally{lx=main}
-  flmG.setTransform(1,0,0,1,0,0);
-  main.save();main.setTransform(1,0,0,1,0,0);main.globalAlpha=1;main.globalCompositeOperation='source-over';main.drawImage(flmCv,0,0,w,h,sx0,sy0,w,h);main.restore();
-  flmHits.forEach(m=>{const mw=(m.x1-m.x0)*S,mh=(m.y1-m.y0)*S,g=m.hit?m.mkg:flmCanvas(m,'mk',mw,mh);m.hit=1;
-    g.drawImage(flmCv,sx0-Math.round((m.x0-camX)*S),sy0-Math.round((m.y0-camY)*S))})}
-// After the lighting: whoever covers each flame, lit the way the screen is (their own pixels, effects, darkness, firelight) and
-// cut to their shape; flmUncover lays them over the glow. Put together here, not copied off the screen (FPS2).
-function flmCover(){const ox=Math.floor(camX),oy=Math.floor(camY);
-  for(let i=0;i<FLM.length;i++){const m=FLM[i];if(!m.hit||m.ring)continue;const g=flmCanvas(m,'sn',(m.x1-m.x0)*S,(m.y1-m.y0)*S);
-    m.sx=Math.round((m.x0-camX)*S);m.sy=Math.round((m.y0-camY)*S);const world=()=>g.setTransform(S,0,0,S,-camX*S-m.sx,-camY*S-m.sy);
-    world();g.drawImage(gcv,ox,oy);g.setTransform(1,0,0,1,0,0);g.drawImage(m.mk,0,0); // the ground first: a faded tree or a shadow lets it through
-    world();g.drawImage(ocv,ox,oy);g.drawImage(dark,ox,oy);
-    g.setTransform(1,0,0,1,0,0);for(let j=0;j<FLM.length;j++){const q=FLM[j];if(q.ring&&(q.hit||!noCard))g.drawImage(q.sn,q.sx-m.sx,q.sy-m.sy)}
-    world();g.globalCompositeOperation='lighter';g.drawImage(glo,ox,oy);
-    g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-in';g.drawImage(m.mk,0,0);g.globalCompositeOperation='source-over'}}
-function flmUncover(){let any=0;for(let i=0;i<FLM.length;i++)if(FLM[i].hit&&!FLM[i].ring){any=1;break}if(!any)return;
-  cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
-  for(let i=0;i<FLM.length;i++){const m=FLM[i];if(m.hit&&!m.ring){const w=(m.x1-m.x0)*S,h=(m.y1-m.y0)*S;cx.drawImage(m.sn,0,0,w,h,m.sx,m.sy,w,h)}} /* only the flame's box: the spare canvas is bigger */cx.restore()}
-// The ring's "half the darkness" used to light a pale stripe on anyone standing in front of it (RING1, owner Dec 15: "I don't want
-// my characters to be transparent"). So, with the darkness ready but the ring not yet cut out of it, whoever covers the ring is
-// taken from the movers' layer (mcv) and darkened the ordinary way (ringKeep); once the cut darkness is on, they go back on top (ringLay).
-// Squaring the cover twice drops soft things such as shadows from it, so the ring on open floor looks exactly as before.
-function ringKeep(ox,oy){for(let i=0;i<FLM.length;i++){const m=FLM[i];if(!m.ring||noCard&&!m.hit)continue;const g=flmCanvas(m,'sn',(m.x1-m.x0)*S,(m.y1-m.y0)*S);
-    m.sx=Math.round((m.x0-camX)*S);m.sy=Math.round((m.y0-camY)*S);
-    if(!noCard){g.setTransform(S,0,0,S,-camX*S-m.sx,-camY*S-m.sy);g.drawImage(gcv,ox,oy);g.setTransform(1,0,0,1,0,0)}g.drawImage(noCard?cv:mcv,-m.sx,-m.sy);g.setTransform(S,0,0,S,-camX*S-m.sx,-camY*S-m.sy);if(!noCard)g.drawImage(ocv,ox,oy);g.drawImage(dark,ox,oy);g.setTransform(1,0,0,1,0,0);
-    g.globalCompositeOperation='destination-in';for(let k=0;k<(noCard?4:2);k++)if(noCard)g.drawImage(m.mk,0,0);else g.drawImage(mcv,-m.sx,-m.sy);g.globalCompositeOperation='source-over'}}
-function ringLay(){for(let i=0;i<FLM.length;i++){const m=FLM[i];if(!m.ring||noCard&&!m.hit)continue;const w=(m.x1-m.x0)*S,h=(m.y1-m.y0)*S;cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.drawImage(m.sn,0,0,w,h,m.sx,m.sy,w,h);cx.restore()}}
+  for(const m of flmHits)if(!m.hit){m.hit=1;const k=m.ring?1:S;m.mk=flmCanvas(m.mk,(m.x1-m.x0)*k,(m.y1-m.y0)*k,k,m.x0,m.y0)}
+  if(tr){draw();const c=coverPic(e);for(const m of flmHits){const g=m.mk[1];g.globalAlpha=e.still||e.a==null?1:e.a;g.drawImage(c,e.px,e.py);g.globalAlpha=1}return}
+  const main=lx;teeTo.length=0;teeTo.push(main);for(const m of flmHits)teeTo.push(m.mk[1]);
+  lx=teeLx;try{draw()}finally{lx=main;for(let i=1;i<teeTo.length;i++)teeTo[i].globalAlpha=1}}
+// After the lighting: the covered flames. Before drawGlows (which leaves them out, flmSkip), then laid on after it.
+function flmCover(){for(const m of FLM)if(m.hit&&!m.ring)flmSkip.add(m.f)}
+function flmUncover(){if(!flmSkip.size)return;const A=curArea();
+  for(const m of FLM){if(!m.hit||m.ring)continue;const w=(m.x1-m.x0)*S,h=(m.y1-m.y0)*S;flmOwn=flmCanvas(flmOwn,w,h,S,m.x0,m.y0);const [c,g]=flmOwn;
+    lx=g;try{m.draw(m.f);if(A)glowSparks(A)}finally{lx=cx}
+    g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='destination-out';g.drawImage(m.mk[0],0,0);
+    cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.drawImage(c,0,0,w,h,Math.round((m.x0-camX)*S),Math.round((m.y0-camY)*S),w,h);cx.restore()}}
+const flmIn=(x,y)=>{for(const m of FLM)if(m.hit&&!m.ring&&x>=m.x0&&x<m.x1&&y>=m.y0&&y<m.y1)return true;return false}; // a spark in a covered flame's box goes with that flame
+// Takes the ring's dots somebody stands on out of the list that gets lit. A shadow (half see-through) doesn't count as somebody.
+function ringCover(){if(!readsPixels())return;for(const m of FLM){if(!m.ring||!m.hit)continue;const w=m.x1-m.x0,h=m.y1-m.y0,d=m.mk[1].getImageData(0,0,w,h).data;
+    for(let i=ringCut.length-2;i>=0;i-=2){const x=ringCut[i]-m.x0,y=ringCut[i+1]-m.y0;if(x>=0&&y>=0&&x<w&&y<h&&d[(y*w+x)*4+3]>150)ringCut.splice(i,2)}}}
 // v0.194: a chest that pops up where a boss vanished drops in from a little above, lands with a bump of dust. Sorted with
 // characters since HB3 (you used to stand on the lid when you were behind it).
 function drawChest(ch){if(ch.popAt&&time<ch.popAt)return;const pp=ch.popAt?Math.min(1,(time-ch.popAt)/0.22):1,x=Math.round(ch.x),y=Math.round(ch.y-(1-pp*pp)*14),f=(X,Y,w,h,c)=>{lx.fillStyle=c;lx.fillRect(X,Y,w,h)};
@@ -1262,7 +1264,7 @@ const DC=16,small=()=>{const c=document.createElement('canvas');return [c,c.getC
 const [wcv,wx]=small(),[gcv,gx]=small(),[ocv,wo]=small(),[glo,gl]=small();let worldOf=null;
 // mcv: everyone who moves, and every tree near them, full size on clear ground (FPS2, Dec 16). Laid on the screen in the same runs of
 // squares. Before, the screen was clipped to those squares: one rectangle when you're alone, but with a pack round you an odd shape,
-// which a browser has to draw as a screen-sized mask and send to the graphics card every frame. It's also the cover for the target ring.
+// which a browser has to draw as a screen-sized mask and send to the graphics card every frame.
 const [mcv,mg]=small();
 // Without a graphics card it's the other way round: an odd-shaped clip and a copy off the screen are cheap, filling pixels is dear. So
 // there the movers go straight onto the clipped screen, as in v0.616. noCard: asked once, by the name the browser gives its 3D
@@ -1586,7 +1588,7 @@ function renderFrame(){
   perfPart(1);
   // Where anyone moves, at full size: the ground, then everyone and every tree there in order.
   dirtyStart();for(let i=0;i<ents.length;i++)if(!isStill(ents[i])){entBox(ents[i]);dirtyBox(eb[0],eb[1],eb[2],eb[3],1)}
-  for(let i=0;i<FLM.length;i++){const m=FLM[i];dirtyBox(m.x0,m.y0,m.x1,m.y1,1)} // flames and the target ring too: whoever stands in front of one is copied off the screen
+  for(let i=0;i<FLM.length;i++){const m=FLM[i];dirtyBox(m.x0,m.y0,m.x1,m.y1,1)} // flames and the target ring too, so whoever stands in front of one goes through flmDraw
   dirtyRuns();cx.save();if(noCard){cx.setTransform(1,0,0,1,0,0);runsPath(cx,runsOn);cx.clip();cx.setTransform(S,0,0,S,0,0)}layRuns(gcv,runsOn);
   if(!noCard){if(mcv.width!==cv.width||mcv.height!==cv.height){mcv.width=cv.width;mcv.height=cv.height}
     lx=mg;mg.setTransform(1,0,0,1,0,0);mg.globalAlpha=1;mg.globalCompositeOperation='source-over';mg.imageSmoothingEnabled=false;mg.clearRect(0,0,mcv.width,mcv.height);mg.setTransform(S,0,0,S,0,0)}
@@ -1630,7 +1632,7 @@ function renderFrame(){
   dg.globalCompositeOperation='destination-out';
   if(baked){drawLightMap(dg,AR.lmCut,ox,oy,DW,DH,0,0);joinLight(AR,'lmCut',dg,ox,oy,DW,DH,0,0)}
   lights.forEach(l=>dg.drawImage(lightStamp(l.r,amb,'cut'),l.x-ox-l.r-1,l.y-oy-l.r-1));
-  dg.globalCompositeOperation='source-over';ringKeep(ox,oy);dg.globalCompositeOperation='destination-out';
+  ringCover();
   dg.fillStyle='rgba(0,0,0,0.5)';for(let i=0;i<ringCut.length;i+=2)dg.fillRect(ringCut[i]-ox,ringCut[i+1]-oy,1,1); // the target ring: half the darkness, faint but findable
   dg.globalCompositeOperation='source-over';
   // The firelight, gathered small: the baked glow, each flame's flicker, the lights that move.
@@ -1642,10 +1644,10 @@ function renderFrame(){
   lights.forEach(l=>{if(l.w>0){gl.globalAlpha=l.w/255;gl.drawImage(lightStamp(l.r,amb,'warm'),l.x-l.r-1,l.y-l.r-1)}if(l.c>0){gl.globalAlpha=l.c/255;gl.drawImage(lightStamp(l.r,amb,'cool'),l.x-l.r-1,l.y-l.r-1)}}); // c = cold daylight
   gl.restore();worldOut();
   // Darkness and firelight over the movers' squares, then over the small picture, which fills the rest of the screen.
-  layRuns(dark,runsOn);ringLay();cx.globalCompositeOperation='lighter';layRuns(glo,runsOn);cx.restore();
+  layRuns(dark,runsOn);cx.globalCompositeOperation='lighter';layRuns(glo,runsOn);cx.restore();
   wx.setTransform(1,0,0,1,0,0);wx.globalAlpha=1;wx.globalCompositeOperation='source-over';wx.drawImage(ocv,0,0);wx.drawImage(dark,0,0);wx.globalCompositeOperation='lighter';wx.drawImage(glo,0,0);wx.globalCompositeOperation='source-over';
   layRuns(wcv,runsOff);cx.setTransform(S,0,0,S,0,0);
-  flmCover();drawGlows();flmUncover(); // FL1: glows drawn as always, then whoever stands in front of one goes back over it
+  flmCover();drawGlows();flmUncover(); // FL1: the glows, then the flames somebody stands in front of
   lx.save();lx.translate(-camX,-camY);fxDrawLit();kingHeadDraw(1);soulDraw();castGlowDraw();auraDraw();peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
   pastHide();perfPart(3);
   cx.setTransform(1,0,0,1,0,0); // back to screen pixels for the crisp text layer
