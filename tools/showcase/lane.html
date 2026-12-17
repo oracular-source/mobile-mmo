@@ -67,11 +67,11 @@ let qn=0;const openQs=[];   // every open question, for the summary at the top
 // a questions box: from a clip's own "ask" (head=null) or from a question card (shows its title and note)
 const qbox=(src,about,card)=>{
   if(!(src.ask&&src.ask.length))return '';
-  const id='q'+(++qn),done=!!src.answered;
+  const id='q'+(++qn),done=!!src.answered,first=openQs.length+1;   // open questions are numbered straight down the page, so he can answer by number
   if(!done)src.ask.forEach(q=>openQs.push({id,about,q}));
   return '<div class="qs'+(done?' done':'')+'" id="'+id+'"><div class="qh">'+(done?'Answered':'Question'+(src.ask.length>1?'s':'')+' for you')+'</div>'+
     (card?'<div class="qt">'+esc(src.title)+'</div>'+(src.note?'<p>'+esc(src.note)+'</p>':''):'')+
-    '<ol>'+src.ask.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol></div>'};
+    '<ol'+(done?'':' start="'+first+'"')+'>'+src.ask.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol></div>'};
 const media=c=>{const f=esc(c.file);return /\.(mp4|webm)$/i.test(c.file)?'<video src="'+f+'" controls playsinline preload="metadata"></video>':'<img src="'+f+'" alt="'+esc(c.title)+'" loading="lazy">'};
 // one clip card; extra = question boxes from cards linked to just this clip
 const clip=(c,extra)=>'<section class="clip">'+media(c)+'<div>'+meta(c)+'<h3>'+esc(c.title)+'</h3><p>'+esc(c.note)+'</p>'+qbox(c,c.title)+(extra||'')+'</div></section>';
@@ -118,8 +118,8 @@ fetch('lane.json').then(r=>r.json()).then(L=>{
   if(old.length){document.getElementById('old').innerHTML=lay(old);document.getElementById('older').hidden=false}
   if(openQs.length){const nav=document.getElementById('open');nav.hidden=false;
     // grouped by what they ask about: the clip or card name once (small), then each question on one line
-    let h='<h2>Open questions ('+openQs.length+')</h2>',last=null;
-    for(const o of openQs){if(o.id!==last){h+=(last?'</ol>':'')+'<div class="about">'+esc(o.about)+'</div><ol>';last=o.id}
+    let h='<h2>Open questions ('+openQs.length+')</h2>',last=null,n=0;
+    for(const o of openQs){n++;if(o.id!==last){h+=(last?'</ol>':'')+'<div class="about">'+esc(o.about)+'</div><ol start="'+n+'">';last=o.id}
       h+='<li><a href="#'+o.id+'"><span>'+esc(o.q)+'</span></a></li>'}
     nav.innerHTML=h+'</ol>';
     nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();
