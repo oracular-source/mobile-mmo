@@ -1,5 +1,50 @@
 [
  {
+  "version": "v0.658",
+  "date": "2026-12-17",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.658-monk-feign.gif",
+  "title": "DRAFT: Monk, Feign Death, true speed",
+  "note": "The fall and getting up are drawn from every side. The lying picture is the one you approved, still breathing. He falls the way he's already facing, so there's no snap round to the enemy first.",
+  "ask": [
+   "1. Ready for the game? I recommend yes."
+  ]
+ },
+ {
+  "version": "v0.658",
+  "date": "2026-12-17",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.658-monk-feign-slow.gif",
+  "title": "DRAFT: Monk, Feign Death, slowed",
+  "note": "Reels back, knees go, tips over. Facing straight up or down he twists as he drops, so he always ends lying across the screen.",
+  "ask": [
+   "2. Is the twist facing straight up and down fine? I recommend yes: it keeps your lying picture. The other way is two new lying pictures, head toward us and head away."
+  ]
+ },
+ {
+  "version": "v0.658",
+  "date": "2026-12-17",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.658-monk-split.gif",
+  "title": "DRAFT: Monk, Perfect Split (the level 10 choice), true speed",
+  "note": "The other monsters leave, then he springs up with an open palm at the one that stayed. That is the hit that stuns it.",
+  "ask": [
+   "3. Ready for the game? I recommend yes."
+  ]
+ },
+ {
+  "version": "v0.658",
+  "date": "2026-12-17",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.658-monk-split-slow.gif",
+  "title": "DRAFT: Monk, Perfect Split, slowed",
+  "note": ""
+ },
+ {
   "version": "v0.657",
   "date": "2026-12-16",
   "lane": "art2",

@@ -1920,3 +1920,7 @@ FPS2. **Fights on his PC (Firefox, RX 6800, 1440p, 180 Hz): take two live v0.650
 
 ## Moved from status, Dec 16 (v0.657)
 - Art 2 Dec 16: the chapel cult redesigned to match Malrec and the zealot in 8 directions, drafts on the showcase only (M8, owner)
+
+## Moved Dec 17 (Art 1, v0.658)
+- v0.637 Art 1: Color Flash, Detonate and four Ranger skills in 8 directions, Flying Kick lands from every side (P8b, owner); Salve, Hunter's Mark, Volley, Frost Nova redrawn, drafts on the showcase; 1 helper
+- **v0.629** **The Weeping Bride's claws come out and swipe in one fast motion** (Art 2, BRIDE1, owner); the fen zealot in 8 directions as a draft, showcase only (M8).

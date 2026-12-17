@@ -1455,9 +1455,10 @@ function renderFrame(){
       // Perfect Split's palm). Classes without the lying frames keep the old crouch.
       const pim=playerImg(),P0=pim&&pim.poses;
       if(player.fd>0)player.fdWas=1;else if(player.fdWas){player.fdWas=0;if(!(player.dead>0))monkRise(player,P0,player.fdRise)}
-      const pp=player.sit?null:player.fd>0?(P0&&P0.fdl?playerPose(pim)||monkLie(player,P0):player.shroud&&p8Own(CLS,'shroud')&&p8Pose(null,false)||null):!riding()&&p8Pose(null,moving)||playerPose(pim),wf=walkFrame(pim,player.walk,moving&&!player.sit);
+      const pp=player.sit?null:player.fd>0?(P0&&P0.fdl?p8Pose(null,false)||playerPose(pim)||monkLie(player,P0):player.shroud&&p8Own(CLS,'shroud')&&p8Pose(null,false)||null):!riding()&&p8Pose(null,moving)||playerPose(pim),wf=walkFrame(pim,player.walk,moving&&!player.sit);
       const dir0=player.dir;if(pp&&!pp.p8&&!player.cast&&player.pose&&player.pose.face)player.dir=player.pose.face; // an attack faces what it hits while you run the other way (put back below)
-      const lo=pp&&leapOff(player)||{dx:0,dy:0}; // a Monk's leap: drawn back toward where he jumped from for its first frames
+      const lie=pp&&!pp.p8&&player.fd>0&&P0&&P0.fdl&&monkLieAt(player,CLS);if(lie)player.dir=lie[0]; // lying in Feign Death: the side he fell to (put back below)
+      const lo=lie?{dx:0,dy:lie[1]}:pp&&leapOff(player)||{dx:0,dy:0}; // a Monk's leap: drawn back toward where he jumped from for its first frames
       // Shadow under the feet: the feet column measured from the standing picture, mirrored when facing left.
       const sd=pp?player.dir:player.dir*WALK_FLIP; // standing/walking pictures are drawn mirrored (WALK_FLIP), poses aren't
       const i8=!pp&&!player.sit&&!(player.fd>0)&&!riding()&&p8Img(p8Face(player,moving)); // P8: the Warrior faces the way he walks
@@ -1507,10 +1508,11 @@ function renderFrame(){
       const i8=!e.sit&&!e.fd&&p8Img(p8Face(e,e.moving),e); // P8: a teammate's Warrior turns the same way yours does
       shadow(Math.round(e.x)+(i8?i8.fo:e.dir<0?-fo:fo)-e.dir*(e.p8st||0),e.y,5);if(e.hid&&!e.fd)lx.globalAlpha=hideFade(e);else if(net.quiet||e.quiet)lx.globalAlpha=0.5; /* a hidden Rogue is see-through to teammates too */
       const P0=im&&im.poses;if(e.fd)e.fdWas=1;else if(e.fdWas){e.fdWas=0;if(!e.dead)monkRise(e,P0,e.fdRise)} // a Monk's Feign Death: lying, then up (js/anim.js)
-      const pp=e.sit?null:e.fd&&P0&&P0.fdl?peerPose(e,im)||monkLie(e,P0):p8Pose(e,e.moving)||peerPose(e,im),mv=e.moving&&!e.sit;e.p8st=pp&&pp.st||0; // their attack or cast pose (v0.172), legs keep walking
+      const pp=e.sit?null:e.fd&&P0&&P0.fdl?p8Pose(e,false)||peerPose(e,im)||monkLie(e,P0):p8Pose(e,e.moving)||peerPose(e,im),mv=e.moving&&!e.sit;e.p8st=pp&&pp.st||0; // their attack or cast pose (v0.172), legs keep walking
       const dir0=e.dir,at=pp&&!pp.p8&&!e.cast&&e.pose&&e.pose.at;if(at&&at[0]!==e.x)e.dir=at[0]>e.x?1:-1; // same for a teammate: their attack faces what it hits
+      const lie=pp&&!pp.p8&&e.fd&&P0&&P0.fdl&&monkLieAt(e,e.cls);if(lie)e.dir=lie[0]; // a teammate's Feign Death lies the same way
       buffBack(e,e.bu);
-      if(pp)drawPose(mv&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,e.x,e.y+1,e.dir);else if(i8){const w8=walkFrame(i8,e.walk,mv);drawSprite(w8.im,e.x,e.y+1,1,0,false)}else drawSprite(wf.im,e.x,e.y+1,e.dir*WALK_FLIP,wf.bob,e.sit);lx.globalAlpha=1;
+      if(pp)drawPose(mv&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,e.x,e.y+1+(lie?lie[1]:0),e.dir);else if(i8){const w8=walkFrame(i8,e.walk,mv);drawSprite(w8.im,e.x,e.y+1,1,0,false)}else drawSprite(wf.im,e.x,e.y+1,e.dir*WALK_FLIP,wf.bob,e.sit);lx.globalAlpha=1;
       // The staff tip (or hand) of the pose, for their channel glow and weapon aura, worked out the same way as yours.
       const tipAt=(dx0,dy0)=>{if(pp&&pp.tip){const pim=mv&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(e.x)-(e.dir<0?pim.w-1-pp.ax:pp.ax),dy=Math.round(e.y+1)-pim.h+(pp.by||0)+(pim.by||0);
         return{x:e.dir<0?dx+pim.w-1-pp.tip[0]:dx+pp.tip[0],y:dy+pp.tip[1]}}return{x:Math.round(e.x)+e.dir*dx0,y:Math.round(e.y)-dy0}};

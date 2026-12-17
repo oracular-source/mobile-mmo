@@ -383,8 +383,15 @@ function monkMove(a,P){let k=a&&MONK_MOVE[a.id];if(!k||!P)return null;
 // Lying after Feign Death ({im, ax} or null): the fall plays first, then he lies flat; Feign Death breathes (the chest rises a
 // pixel every half second), Still Water lies perfectly still (owner, v0.243 notes). o: you or another player (o.fdStill).
 function monkLie(o,P){if(!P||!P.fdl)return null;return P.fdl[o.fdStill?0:Math.floor(time*2)%2]}
+// Which way he lies, by the way he faced when he fell (8 directions): [side, pixels down the screen], always away from the enemy. The
+// same numbers as SIDE and DRIFT in tools/player_dirs_sk_monk_fd.py, so the fall ends exactly where he lies. Null = the old side picture.
+const P8_LIE={e:[1,0],ne:[1,2],se:[1,-2],s:[1,-3],w:[-1,0],nw:[-1,2],sw:[-1,-2],n:[-1,3]};
+function monkLieAt(o,cls){const K=P8_ON&&typeof PLAYER_DIRS!=='undefined'&&PLAYER_DIRS[cls];return K&&K.arm.mv&&K.arm.mv.fd&&P8_LIE[o.p8v]||null}
 // Getting up from Feign Death: up through the crouch, or Perfect Split's spring into the palm thrust.
-function monkRise(o,P,split){const k=split&&P&&P.ps?'ps':'fdup';if(P&&P[k])o.pose={k:k,t0:time,T:poseT(o.cls||CLS,k)}}
+function monkRise(o,P,split){const k=split&&P&&P.ps?'ps':'fdup';if(!P||!P[k])return;
+  // Perfect Split's palm goes toward the mob that stayed on him, whichever way he fell.
+  let at=null;if(k==='ps'){let m=o===player?player.fdKeep:null;if(!m||m.dead)mobs.forEach(q=>{if(!q.dead&&dist(q,o)<40&&(!m||m.dead||dist(q,o)<dist(m,o)))m=q});if(m&&!m.dead)at=[m.x,m.y]}
+  o.pose={k:k,t0:time,T:poseT(o.cls||CLS,k),at:at}}
 // The leaps travel with the dash (Flying Kick, Tiger Leap, Crane Kick): the game moves you at the press, so the crouch is
 // drawn back where you jumped from and the chamber part way (PLAYER15.monk.tr). Returns the pixel offset for this frame.
 // A hop drawn in 8 directions (arm.sk[id].hop = seconds in the air: the Ranger's Disengage) glides the whole way instead.

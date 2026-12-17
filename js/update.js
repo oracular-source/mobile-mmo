@@ -31,7 +31,7 @@ function update(dt){
       // Still Water (Monk fork): health and mana come back fast while you lie there.
       if(player.fd>0&&player.fdStill){player.hp=Math.min(maxHP(player.lvl),player.hp+maxHP(player.lvl)*player.fdStill*dt);player.mp=Math.min(maxMP(player.lvl),player.mp+maxMP(player.lvl)*player.fdStill*dt)}
       // Perfect Split (Monk fork): standing up stuns the mob you kept.
-      if(!(player.fd>0)&&player.fdStand){const k=player.fdKeep;if(k&&!k.dead){k.stun=player.fdStand*durMult(k);k.mez=0;floatText(k.x,k.y-26,'STUNNED','#9fb8e0')}player.fdStand=0}}
+      if(!(player.fd>0)&&player.fdStand){const k=player.fdKeep;if(k&&!k.dead){player.dir=k.x<player.x?-1:1;k.stun=player.fdStand*durMult(k);k.mez=0;floatText(k.x,k.y-26,'STUNNED','#9fb8e0')}player.fdStand=0}}
     if(player.shroud)shroudTick(); // Grave Shroud (js/combat.js): ends when he's up or the pet is gone
     if(steering&&!(player.fd>0)){const d=Math.hypot(mx,my);player.fx=mx/d;player.fy=my/d;player.tx=null;player.sit=false;moveToward(player,player.x+mx/d*20,player.y+my/d*20,pSpeed(),dt);}
     else if(player.tx!==null){const fd=Math.hypot(player.tx-player.x,player.ty-player.y);if(fd>1){player.fx=(player.tx-player.x)/fd;player.fy=(player.ty-player.y)/fd}const tg=player.tapGoal,mine=tg&&tg.x===player.tx&&tg.y===player.ty,ox=player.x,oy=player.y;

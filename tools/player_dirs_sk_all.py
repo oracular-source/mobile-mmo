@@ -5,16 +5,17 @@ Run: python3 tools/player_dirs_sk_all.py <out.js>   (no path = the game's own fi
 import importlib, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from player_dirs_group1 import SRC
-NAMES = ['rogue', 'monk', 'ranger', 'bard', 'robes1', 'robes2', 'b2_knights', 'b2_robes', 'b2_war', 'b3_a', 'b3_b']
+NAMES = ['rogue', 'monk', 'monk_fd', 'ranger', 'bard', 'robes1', 'robes2', 'b2_knights', 'b2_robes', 'b2_war', 'b3_a', 'b3_b']
 FX = {'wizard': {'nova': .27}, 'enchanter': {'flash': .27}, 'magician': {'detonate': .26}, 'shaman': {'totem': .26}, 'bard': {'crescendo': .22}}
 
 # Drawn but waiting for the owner's OK: left out of the game's own file (a draft run, with a path, has them all). None = the whole class.
 HOLD = {}
+HOLD_NAMES = {'monk_fd'}   # whole tools held back the same way (Feign Death, Dec 17)
 
 
 def main(out):
     head, body = open(SRC).read().split('const PLAYER_DIRS=', 1); D = json.loads(body.rstrip().rstrip(';'))
-    for n in [n for n in NAMES if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'player_dirs_sk_%s.py' % n))]:
+    for n in [n for n in NAMES if not (out == SRC and n in HOLD_NAMES) and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'player_dirs_sk_%s.py' % n))]:
         r = importlib.import_module('player_dirs_sk_' + n).build(D, None)
         if n in D and r is not None and r is not D: D[n] = r
     # owner, Dec 16: a spell with a cast bar always uses the shared pose (point and shake, up and shake, up and hold, side to side)
