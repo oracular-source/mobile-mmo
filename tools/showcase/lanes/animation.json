@@ -3,173 +3,22 @@
  "title": "Art lane",
  "clips": [
   {
-   "version": "v0.655",
+   "version": "v0.656",
    "date": "2026-12-16",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.655-mshield9-wizard-attack.gif",
-   "title": "DRAFT round 2: Wizard, Mana Shield at level 9, when you learn it, true speed",
-   "note": "A true circle now, and it stays round him the whole time. It flares when it takes a hit."
+   "file": "v0.656-bark8-druid-attack.gif",
+   "title": "FIXED, in the game: Druid, Barkskin at level 8, true speed",
+   "note": "More bark when you learn it: plates all round the skirt."
   },
   {
-   "version": "v0.655",
+   "version": "v0.656",
    "date": "2026-12-16",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.655-mshield12-wizard-attack.gif",
-   "title": "DRAFT round 2: Wizard, Mana Shield, second look, from about level 12, true speed",
-   "note": "A second line inside the first, and it starts to fill in."
-  },
-  {
-   "version": "v0.655",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.655-mshield16-wizard-attack.gif",
-   "title": "DRAFT round 2: Wizard, Mana Shield at level 16, true speed",
-   "note": "Thick rim, filled in, a small shine. He still reads through it.",
-   "ask": [
-    "Good to go at all three levels? I recommend yes."
-   ]
-  },
-  {
-   "version": "v0.655",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.655-mshield16-wizard-attack-slow.gif",
-   "title": "DRAFT round 2: Wizard, Mana Shield at level 16, slowed",
-   "note": ""
-  },
-  {
-   "version": "v0.655",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.655-bark8-druid-attack.gif",
-   "title": "DRAFT round 2: Druid, Barkskin at level 8, when you learn it, true speed",
-   "note": "Just a few plates round the skirt. The bark only shows while he casts, under a second, then it flakes off and his gear shows again."
-  },
-  {
-   "version": "v0.655",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.655-bark16-druid-attack.gif",
-   "title": "DRAFT round 2: Druid, Barkskin at level 16, true speed",
-   "note": "Covers all of him, head and hands too. Same here: it flakes off at the end of the cast.",
-   "ask": [
-    "Ready with both looks? I recommend yes."
-   ]
-  },
-  {
-   "version": "v0.655",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.655-bark16-druid-attack-slow.gif",
-   "title": "DRAFT round 2: Druid, Barkskin at level 16, slowed",
-   "note": ""
-  },
-  {
-   "version": "v0.655",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.655-aura11-cleric-attack.gif",
-   "title": "DRAFT round 2: Cleric, Divine Aura at level 11, when you learn it, true speed",
-   "note": "The small ring, as today."
-  },
-  {
-   "version": "v0.655",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.655-aura16-cleric-attack.gif",
-   "title": "DRAFT round 2: Cleric, Divine Aura at level 16, true speed",
-   "note": "Nearly twice as big, with a second ring. The halo stays over him for the whole 4 seconds, and his shield shows from behind.",
-   "ask": [
-    "Big enough? I recommend yes."
-   ]
-  },
-  {
-   "version": "v0.655",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.655-aura16-cleric-attack-slow.gif",
-   "title": "DRAFT round 2: Cleric, Divine Aura at level 16, slowed",
-   "note": ""
-  },
-  {
-   "version": "v0.655",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.655-burnout8-magician-attack.gif",
-   "title": "FIXED, in the game: Magician, Burnout at level 8, true speed",
-   "note": "Small flames walk round the pet's feet for as long as it has the buff."
-  },
-  {
-   "version": "v0.655",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.655-burnout16-magician-attack.gif",
-   "title": "FIXED, in the game: Magician, Burnout at level 16, true speed",
-   "note": "More flames, and taller."
-  },
-  {
-   "version": "v0.655",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.655-burnout16-magician-attack-slow.gif",
-   "title": "FIXED, in the game: Magician, Burnout at level 16, slowed",
-   "note": ""
-  },
-  {
-   "version": "v0.655",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.655-bones-necro-attack.gif",
-   "title": "FIXED, in the game: Necromancer, Bone Shield, true speed",
-   "note": "The bones keep circling. Each hit breaks one, so what's left is how many hits you have."
-  },
-  {
-   "version": "v0.655",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.655-bones-necro-attack-slow.gif",
-   "title": "FIXED, in the game: Necromancer, Bone Shield, slowed",
-   "note": ""
-  },
-  {
-   "version": "v0.652",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.650-canni-shaman-attack.gif",
-   "title": "DRAFT, pick a name: Shaman, the health for mana spell, true speed",
-   "note": "You're right, the name says eating people. It came from EverQuest, where the Shaman has the same spell. What it does: he gives up some health and gets mana. The thread is that health going into the totem, so the look has nothing to do with eating.",
-   "ask": [
-    "New name? A: Spirit Offering (my pick: he gives the spirits some of his life, they pay him in mana). B: Life for Mana. C: Lifeblood. Or say your own.",
-    "With the new name, does this look work, or do you want a different idea? I recommend keeping it."
-   ],
-   "passed": false,
-   "answered": false
-  },
-  {
-   "version": "v0.652",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.650-canni-shaman-attack-slow.gif",
-   "title": "DRAFT, Shaman, the same move, slowed",
-   "note": "",
-   "passed": false
+   "file": "v0.656-bark12-druid-attack.gif",
+   "title": "FIXED, in the game: Druid, Barkskin at level 12, true speed",
+   "note": "The step between: up to the chest. Level 16 stays as you passed it."
   }
  ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."

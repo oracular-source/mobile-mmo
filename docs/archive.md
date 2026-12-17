@@ -1903,3 +1903,5 @@ FPS2. **Fights on his PC (Firefox, RX 6800, 1440p, 180 Hz): take two live v0.650
 - v0.629 Art 2: the Weeping Bride's claws come out and swipe in one fast motion (BRIDE1, owner)
 - v0.628 Code: the PC layout is live for everyone with a mouse; hover a spell or item to see what it does, Shift for more (UI3, owner); a file that fails to download is fetched again or says so, instead of a dead Play button (LOAD1, owner's crash); you can walk under the smith's awning (AWN1, owner); Code's board trimmed to what's open
 - **v0.606** **An FPS counter in the minimap's corner; talks close when you walk away, start over, and never repeat in the chat** (Code, FPS1, TLK1, owner): see the cards.
+- v0.632 Art 1: every Rogue, Monk and Bard skill and the Venom Totem has its own move in 8 directions (P8b, owner); Ranger, Frost Nova, Color Flash, Detonate redrawn, drafts on the showcase; 1 helper
+- **v0.609** **Teammates see your moves the way you do; Bard songs and Consecrate help the group at half strength** (Code, MP1, owner): see the card.

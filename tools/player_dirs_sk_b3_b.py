@@ -4,7 +4,7 @@ He never turns to the target (free), and self = his own light instead of the sto
            bark grows up his robe from the hem, he stands up tall in it, and it flakes off. No crook: both arms crossed on his chest.
   aura     Divine Aura (Cleric): the mace goes in his belt; palms together, hood bowed, then both arms open low and wide,
            palms up, and the gold ring opens out of them (js/anim.js auraOpen). The halo over his hood and the ring are drawn by the game (js/render.js buffLook), for as long as it lasts.
-  canni    Cannibalize (Shaman): spear leaned back out of the way, totem held low against him, then drawn out to arm's length with
+  canni    Spirit Offering (Shaman): spear leaned back out of the way, totem held low against him, then drawn out to arm's length with
            one thin red thread of life running from his chest into it; the thread ends and the totem shines mana blue.
            Nothing in that hand: his open hand draws it out. (Venom Totem lifts it overhead and slams it down.)
   burnout  Burnout (Magician): the scepter drawn back, then whirled round in his fist like a fire-wheel beside him, and stopped dead,
@@ -47,13 +47,13 @@ CROSS = {'s': ((2, 11), (8, 10)), 'se': ((2, 11), (9, 10)), 'sw': ((2, 11), (7, 
 
 
 def grow(P, low, keep, skip):
-    """Bark on the robe from row low down: upright ridges with gaps and knots, light on the left like everything else. Only a few
-    plates round the skirt when learned, up to the chest at the second step, everything but his eyes at the top (owner, Dec 16). keep 1 = all of it, 2 = flaking off."""
+    """Bark on the robe from row low down: upright ridges with gaps and knots, light on the left like everything else. Plates all
+    round the skirt when learned, up to the chest at the second step, everything but his eyes at the top (owner, Dec 16). keep 1 = all of it, 2 = flaking off."""
     o = []
     for (x, y), c in sorted(P.items()):
         cloth = c in 'HnNdyGLh' and y >= low and (x, y) not in skip
         if not cloth and not (c in 'HnNdyGLhsSo' and (y >= low or low <= 9)): continue     # his head and hands too, but only at the top step (never the eyes)
-        k = (x * 5 + (y // 3) * 7 + x * (y // 3)) % 8; ridge = (x + (y // 3 % 2)) % 3; step = 2 if not cloth or y < 8 else 0 if k < 3 and y >= 11 else 1 if k < 5 else 2
+        k = (x * 5 + (y // 3) * 7 + x * (y // 3)) % 8; ridge = (x + (y // 3 % 2)) % 3; step = 2 if not cloth or y < 8 else 0 if (x + y // 4 * 2) % 5 < 3 and y >= 11 else 1 if k < 6 else 2
         if keep == 2 and (x * 3 + y * 5) % 4: continue
         o.append([x, y, DARK if ridge == 2 or (y % 3 == 2 and k % 3 == 0) else LITE if ridge == 0 else MID] + ([step] if step else []))
     return o
@@ -139,7 +139,7 @@ def aura(D):
     return {'T': T_AURA, 'arm': 'n', 'self': 1, 'free': 1, 'fx': 0.32, 'v': o}
 
 
-# ---------- Shaman: Cannibalize ----------
+# ---------- Shaman: Spirit Offering ----------
 RED, RED2, BLUE, BLUE2 = '#f0686a', '#a3303a', '#bfe0ff', '#5a9cf0'
 T_CAN = [0.24, 0.08, 0.1, 0.22, 0.1]
 SPEAR = {'s': ((0, 10), -14, 0, 0), 'se': ((0, 10), -14, 0, 0), 'sw': ((0, 10), -14, 0, 0), 'e': ((3, 11), -22, 1, 0), 'w': ((11, 11), 22, 0, 1), 'n': ((14, 10), 14, 0, 0), 'ne': ((14, 10), 14, 0, 0), 'nw': ((14, 10), 14, 0, 0)}
@@ -290,7 +290,7 @@ def build(D, O=None):
 
 def main(out):
     head, body_ = open(SRC).read().split('const PLAYER_DIRS=', 1); D = json.loads(body_.rstrip().rstrip(';')); build(D)
-    if 'player_dirs_sk_b3_b' not in head: head = head.rstrip() + '\n// druid Barkskin, cleric Divine Aura, shaman Cannibalize, magician Burnout and Elemental Link: tools/player_dirs_sk_b3_b.py.\n'
+    if 'player_dirs_sk_b3_b' not in head: head = head.rstrip() + '\n// druid Barkskin, cleric Divine Aura, shaman Spirit Offering, magician Burnout and Elemental Link: tools/player_dirs_sk_b3_b.py.\n'
     open(out, 'w').write(head + 'const PLAYER_DIRS=' + json.dumps(D, separators=(',', ':')) + ';\n'); print('wrote', out, os.path.getsize(out) // 1024, 'KB')
 
 

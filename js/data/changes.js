@@ -4,6 +4,9 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 16',items:[
+    'The Wizard\'s Mana Shield is a bubble round you for as long as it holds. It gets thicker and fills in as you level, and flares when it takes a hit.',
+    'The Cleric\'s Divine Aura has a halo and grows much bigger as you level, and bark grows up the Druid\'s robe when he casts Barkskin, a little at first, all of him at level 16.',
+    'The Shaman\'s Cannibalize is now called Spirit Offering. It does the same thing, with its own move: he draws some of his life into the totem and it turns to mana.',
     'The Necromancer\'s Bone Shield keeps its bones circling you, and each hit breaks one, so you can see how many hits you have left. Grave Shroud drops you into a heap of robe with eyes in the hood.',
     'The Magician\'s Burnout sets a fire going round your pet for as long as it lasts, and Elemental Link throws a chain of light to it.',
     'New moves in all 8 directions: the Wizard whirls out of sight on Blink and leaves a pale shape behind, the Paladin plants his mace for Consecrate, which grows as you level, and the Warrior kneels to wrap his arm for Bandage.',

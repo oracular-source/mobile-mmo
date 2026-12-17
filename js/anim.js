@@ -524,7 +524,7 @@ function ghostDraw(e,o,img){const cls=o?o.cls:CLS;if(!(e.t0>-99)||!p8Own(cls,'ph
   lx.globalAlpha=0.7*(1-q);drawSprite(ghostTint(img),e.x,e.y+1,dir,0,false); // the violet drains out of it
   for(let i=0;i<16;i++){const u=q*1.5-(i%4)*0.12;if(u<0||u>1)continue;lx.globalAlpha=1-u*0.7;lx.fillStyle=i%3?'#d8bcff':'#ffffff';lx.fillRect(x+[-7,7,-4,4,-1,-6,6,2,-2,5,-5,1,3,-3,8,-8][i],y-Math.round(u*19)-(i*5%6),1,i%2?2:1)}
   lx.globalAlpha=1;return true}
-// ---------- Self and pet spells in 8 directions (card P8b batch 3, Art 1, Dec 16): Barkskin, Divine Aura, Cannibalize, Burnout, Link ----------
+// ---------- Self and pet spells in 8 directions (card P8b batch 3, Art 1, Dec 16): Barkskin, Divine Aura, Spirit Offering, Burnout, Link ----------
 // Their light is small when learned and grows in two steps up to the level cap (owner, Dec 16: "as you level up, obviously"). Looks
 // only. growStep: 0, 1 or 2, from the level the spell is learned to LEVEL_CAP. o: you or a teammate.
 function growStep(o,id){const me=o===player,a=me?ABI[id]:clsAb(o.cls,id),L=(me?o.lvl:o.lv)||1,lo=a&&a.lvl||1;return Math.max(0,Math.min(2,Math.floor((L-lo)*3/Math.max(1,LEVEL_CAP-lo+1))))}

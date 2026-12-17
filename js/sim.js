@@ -607,7 +607,7 @@ const BOTS={
       const s2=inR.find(m=>!B.dot(m,'swarm'));if(s2&&B.can('swarm')){B.use('swarm',s2);player.target=t;return}
       // 5. Mob close and no totem: Venom Totem at your feet, then walk away so it follows through.
       if(th&&d<30+pad(th)&&!grounds.length&&B.can('totem')){B.use('totem');return}
-      // 6. Mana low and health fine: Cannibalize.
+      // 6. Mana low and health fine: Spirit Offering.
       if(B.mp()<0.25&&B.hp()>0.7&&B.can('canni')){B.use('canni');return}
       // 7. Everything ticking: kite and let it rot. Out of reach of the mobs, top up with a heal.
       if(th&&d<34+pad(th))B.kite(th);else if(dist(player,t)>75)B.near(t,75);else B.stop();

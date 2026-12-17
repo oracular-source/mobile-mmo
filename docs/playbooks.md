@@ -295,7 +295,7 @@ New rules this batch needs:
 - **Totems** (Shaman): a small object on the ground that ticks on mobs near it for a while.
 - **Split with Feign Death** (Monk): the Monk's Feign Death drops every mob except your target.
 - **Damage shield** (Magician's Flame Shield): mobs that hit you take damage back.
-- **Health for mana** (Shaman's Cannibalize). Reuses the Shadow Knight's "spend health" rule.
+- **Health for mana** (Shaman's Spirit Offering). Reuses the Shadow Knight's "spend health" rule.
 - **Dash to a target** (Monk's Flying Kick). Shares code with the Warrior's Charge card.
 
 ### Magician: the summoner
@@ -396,7 +396,7 @@ New rules this batch needs:
 | 4 | Swarm | dot | Second DoT (insects); runs alongside Sicken |
 | 5 | Venom Totem | totem | A totem on the ground poisons mobs near it for 20s |
 | 6 | Spirit Ward | buff | More armor and health for you and anyone nearby, until you die (on the bar since B2) |
-| 8 | Cannibalize | health for mana | Trade 15% of your health for mana, instant |
+| 8 | Spirit Offering | health for mana | Trade 15% of your health for mana, instant |
 
 **Before pulling:** Spirit Ward up (buff bar). (Spirit of the Wolf was cut in B2, Dec 6.)
 **Pull:** Sicken from max range, then Drowsy as it arrives.
@@ -407,10 +407,10 @@ New rules this batch needs:
 3. Sicken not on the target → Sicken.
 4. Swarm not on the target (level 4) → Swarm.
 5. Totem not down and the mob is close (level 5) → Venom Totem at your feet, then walk away so the mob follows through it.
-6. Mana low, health above 70% (level 8) → Cannibalize.
+6. Mana low, health above 70% (level 8) → Spirit Offering.
 7. Everything is ticking → walk away (kite) and let it rot.
 **Two mobs:** Drowsy both, DoTs on both, kite.
-**Between fights:** sit until mana is about 80% (Cannibalize and heal back to save sitting time).
+**Between fights:** sit until mana is about 80% (Spirit Offering and heal back to save sitting time).
 
 ### Bard: the songbird
 **Idea:** a light melee class that's always playing something. Songs run on their own while you fight, walk, and kite.

@@ -722,7 +722,7 @@ Rules for every ability (from the code, not repeated below):
 | Swarm | dot | 7 | 13→19 | 0 | 10→6 | 5 | 15→19 | — | — | 22–26/tick ×5 ≈120 | 31–37/tick ×6 ≈204 |
 | Venom Totem | ground | 8 | 17→24 | 0 | 24→16 | — | 20 | — | — | 6–8/tick ×10 ≈72 | 14–17/tick ×10 ≈152 |
 | Spirit Ward | buff | 9 | 25→34 | 1.5 | 10 | — | until death | — | — | until death | until death |
-| Cannibalize | canni | 11 | 0 | 0 | 8→5 | — | — | — | — | — | 33 hp → 40 mana |
+| Spirit Offering | canni | 11 | 0 | 0 | 8→5 | — | — | — | — | — | 33 hp → 40 mana |
 | Drowsy → **Torpor** | slow | 10 | 11→14 | 0 | 10→8 | 5 | 29→34 | — | — | 43% slower, 29s | 43% slower, 34s |
 | Drowsy → **Drowsy Cloud** | slow | 10 | 11→14 | 0 | 10→8 | 5 | 29→34 | — | — | 23% slower, 29s | 23% slower, 34s |
 | Swarm → **Locust Swarm** | dot | 12 | 17→19 | 0 | 8→6 | 5 | 17.5→19 | — | — | — | 31–37/tick ×6 ≈204 |
@@ -747,7 +747,7 @@ Rules for every ability (from the code, not repeated below):
 - **Spirit Ward** (Armor + health). +8 armor and +10% max health. Stacking: Recast refreshes it.
   - In a group: also lands on players near you.
   - Lasts until you die.
-- **Cannibalize** (Health for mana). Trade health for mana.
+- **Spirit Offering** (Health for mana). Trade health for mana.
 - **Drowsy → Torpor (lv 10 choice for Drowsy)** (Attack slow). Your target swings slower (it still runs at full speed). Stacking: Recast sets it again (no stacking).
   - Lasts longer on lower-level mobs, shorter on higher ones.
 - **Drowsy → Drowsy Cloud (lv 10 choice for Drowsy)** (Attack slow). Your target swings slower (it still runs at full speed). Stacking: Recast sets it again (no stacking).

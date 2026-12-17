@@ -882,7 +882,7 @@ function applyAbilityCore(a,t,fromHide){
     mobs.filter(m=>!m.dead&&Math.hypot(m.x-px,m.y-py)<=a.radius).forEach(m=>{hitMob(m,abVal(a,'dmg')*boom*rr(ROLL.hit[0],ROLL.hit[1])*(1-m.def.armor)*mult,'direct',a.name);if(!m.dead&&st){m.stun=st*durMult(m);m.mez=0}});}
   // Magician's Burnout: a short pet buff (the pet attacks faster).
   else if(a.kind==='petbuff'){player.buffs[a.buff]=at(a.dur,a);player.petHaste=a.petHaste||0;player.petDrain=a.petDrain||0;player.petSplash=a.petSplash||0; /* Overdrive / Wildfire (forks) */burst(pet.x,pet.y-6,a.col,12,true);if(!logMute&&p8Self(CLS,a.id))parts.length-=12; /* embers race round it instead (js/anim.js selfFx); still rolled */log('Your '+petName()+' surges with '+a.name+durTxt(player.buffs[a.buff])+'.',a.col);}
-  // Shaman's Cannibalize: health for mana (the health was already paid above, through hpCost).
+  // Shaman's Spirit Offering: health for mana (the health was already paid above, through hpCost).
   else if(a.kind==='canni'){const g=Math.round(maxHP(L)*a.hpCost*(a.ratio||1.2));player.mp=Math.min(maxMP(L),player.mp+g);floatText(player.x+6,player.y-24,'+'+g+' mana','#7dbbff');burst(player.x,player.y-6,a.col,10,true);if(!logMute&&p8Self(CLS,a.id))parts.length-=10;} // drawn in the move itself; still rolled
   // Bard songs: start playing. Two at once; a third replaces the oldest. They pulse every 3s on their own.
   else if(a.kind==='song'){player.songs=player.songs||[];if(player.songs.length>=2){const old=player.songs.shift();log('You stop playing '+ABI[old].name+'.','#9aa')}

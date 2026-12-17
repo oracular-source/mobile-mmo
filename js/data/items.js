@@ -75,7 +75,7 @@ const ITEMS={
   b1helm:{name:"Skeleton King's Helm",slot:'head',rar:'named',dex:1,ac:4,sta:2,wis:2,value:110,cls:'knight',retired:1},
   b1circlet:{name:"Skeleton King's Circlet",slot:'head',rar:'named',dex:1,ac:1,int:3,wis:2,value:110,cls:'caster',retired:1},
   // Batch 2 (v0.18). Magician wears caster gear; Shaman wears caster gear plus its own. ranger, monk, shaman, bard = that class only.
-  // Shaman gear leans INT (balance, Nov 28): all its damage after level 4 is DoTs and the totem (INT), and Cannibalize pays its
+  // Shaman gear leans INT (balance, Nov 28): all its damage after level 4 is DoTs and the totem (INT), and Spirit Offering pays its
   // mana, so its old WIS-heavy spears and armour did little (gear sped its climb least of all 14 classes; end INT ~9 vs ~17 for
   // other casters). Same stat budget per item, INT and WIS swapped; spears now match the caster staff of the same tier.
   frayedbow:{name:'Frayed Shortbow',slot:'weapon',rar:'common',value:1,cls:'ranger',wt:'bow',look:1,starter:1}, // the Ranger's old starting bow (no longer given since v0.243; older saves keep it): no stats, never drops
@@ -227,7 +227,7 @@ const TRICKS={
     magician:{on:'detonate',embers:[1.5,0.15,2],desc:'Detonate leaves embers that burn mobs it hit for 2 seconds.'}},
   malbow:{ranger:{on:'trap',trap2:0.5,desc:'Spike Trap snaps twice: a second, smaller spike.'}},
   malwraps:{monk:{on:'fkick',knock:8,desc:'Flying Kick knocks the mob back a step.'}},
-  malspear:{shaman:{on:'canni',refund:0.15,desc:'Cannibalize costs a little less health.'}},
+  malspear:{shaman:{on:'canni',refund:0.15,desc:'Spirit Offering costs a little less health.'}},
   malrapier:{bard:{on:'crescendo',mana:0.03,desc:'Crescendo gives back 3% of your mana.'}},
   gnawring:{all:{rats:0.02,desc:'Killing a rat heals you 2% of your health.'}},
   fangring:{all:{firstHit:3,desc:'Your first spell or strike on a mob bites for 3 extra damage.'}},
