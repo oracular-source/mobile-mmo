@@ -313,14 +313,17 @@ const pr=[0,0];const DODGE=f=>{if(P.dead)return;const F=m.mf,C=[];if(!F)return;c
     const s=Math.min(near,24)-0.05*Math.hypot(x-m.x-(W.sx||6),y-m.y-34)-(k<0?0:0.3);if(!best||s>best[0])best=[s,k,vx,vy]}
   if(best[1]<0){P.tx=null}else{P.tx=P.x+best[2]*0.5;P.ty=P.y+best[3]*0.5}};
 const each=fn=>{W.acts=W.acts||[];for(let i=0;i<W.n;i++)W.acts.push([i,()=>fn(i)])};const up=()=>{run.malStage=4;m.ent=null;m.entSeen=1;m.state='chase';m.threat={p:999,pet:0}};m.lv=15;"""
-SETUP['malpray']=_DODGE+"run.malStage=0;m.entSeen=0;P.x=272;P.y=180;P.tx=null;W.n=230;W.acts=[[70,()=>{P.tx=272;P.ty=120}]];"
-SETUP['malone']=_DODGE+"up();m.x=272;m.y=99;P.x=278;P.y=125;malF(m).sc=6;m.bolt=99;m.wakes=2;W.n=470;P.target=null;each(f=>DODGE(f));"
+SETUP['malpray']=_DODGE+"run.malStage=0;m.entSeen=0;P.x=272;P.y=180;P.tx=null;W.n=230;W.focus={x:264,y:92};W.crop=[160,118];W.acts=[[70,()=>{P.tx=272;P.ty=120}]];"
+SETUP['malone']=_DODGE+"up();m.x=272;m.y=99;P.x=278;P.y=125;malF(m).sc=6;m.bolt=99;m.wakes=2;W.n=560;P.target=null;each(f=>DODGE(f));"
 SETUP['malbreak']=_DODGE+"up();m.x=272;m.y=99;P.x=278;P.y=132;m.bolt=99;W.n=260;W.acts=[[30,()=>{m.hp=m.maxhp*0.49}]];"
 # maltwo: the Warrior fights back (he can be hit all through the second half); his health is walked down so the candles go out one by one.
 SETUP['maltwo']=_DODGE+("up();m.x=272;m.y=99;P.x=278;P.y=126;m.bolt=99;m.maxhp=99999;m.hp=m.maxhp*0.499;W.pre=0;W.n=800;W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===CLASS_WEAPON[CLS][0]&&ITEMS[k].look===2);"
   "each(f=>{P.target=m;if(f>150)m.hp=Math.max(m.maxhp*0.04,m.hp-m.maxhp*0.00085);const mv=m.mf&&m.mf.mv;if(mv&&mv.t>0.5)DODGE(f);else if(dist(P,m)>26){if(f%8===0){P.tx=m.x+5;P.ty=m.y+24}}else{P.tx=null;if(f%42===0){P.gcd=0;P.cds.strike=0;cast(ABI.strike,true)}}});")
-SETUP['maldie']=_DODGE+"up();m.x=272;m.y=99;P.x=290;P.y=122;m.bolt=99;m.hp=m.maxhp*0.49;W.pre=170;W.n=210;W.acts=[[25,()=>killMob(m)]];"
-for _k in ('malpray','malone','malbreak','maltwo','maldie'): AREA[_k]='dungeon1_f2'; CLASS[_k]='warrior'; VIEW[_k]=(1200,1500,1)
+SETUP['maldie']=_DODGE+"up();m.x=272;m.y=99;P.x=290;P.y=122;m.bolt=99;m.hp=m.maxhp*0.49;W.pre=170;W.n=210;W.focus={x:272,y:92};W.crop=[210,124];W.acts=[[25,()=>killMob(m)]];"
+# malfire / malfirecoal: his fires close up, at rest, snapping and starting the sweep; coal = the other take (a dark burning coal inside).
+SETUP['malfire']=_DODGE+"up();m.x=272;m.y=99;P.x=286;P.y=126;malF(m).sc=4;m.bolt=99;m.wakes=2;W.focus={x:272,y:94};W.crop=[170,120];W.n=260;P.target=null;each(f=>DODGE(f));"
+SETUP['malfirecoal']=SETUP['malfire']+'MAL_FIRE.coal=1;'
+for _k in ('malfire','malfirecoal','malpray','malone','malbreak','maltwo','maldie'): AREA[_k]='dungeon1_f2'; CLASS[_k]='warrior'; VIEW[_k]=(1200,1500,1)
 # The chapel cult's new looks in the game (Art 2, Dec 16). cultline: all six idling in the chapel; cultfight: a real camp against a Warrior;
 # tallow: Brother Tallow, Ember Brand under you, a wisp born from his hands, his Ember Bolt as you step off, his death. cultcheck: every picture of every one, for checking.
 _chap="P.tx=null;W.god=1;{const _A=curArea();AREA_TINT[_A.tint]=Object.assign({},AREA_TINT[_A.tint],{amb:0.78})}"  # lifted a little so the looks read

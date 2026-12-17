@@ -3,108 +3,105 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.648",
+   "version": "v0.657",
    "date": "2026-12-16",
    "lane": "art2",
    "tag": "Live: Malrec",
-   "file": "v0.648-malrec-wakes.mp4",
-   "title": "LIVE: he wakes",
-   "note": "He prays on his knees in the dark, eye shut. Come close and the eye opens first, then he grows up off the floor, his sleeves lift and his two fires catch. The room has eight single candlesticks now instead of the groups.",
+   "file": "v0.657-malrec-wakes.mp4",
+   "title": "LIVE: he wakes with his back to you",
+   "note": "On his knees at the altar, head hanging. You come close: his head comes up, he gets to his feet, opens his arms, the fires catch and the candles light. Then he turns, and you see the eye for the first time. About 3 seconds, half a second longer than before.",
    "wide": true,
    "ask": []
   },
   {
-   "version": "v0.648",
+   "version": "v0.657",
    "date": "2026-12-16",
    "lane": "art2",
    "tag": "Live: Malrec",
-   "file": "v0.648-malrec-first-half.mp4",
-   "title": "LIVE: the first half",
-   "note": "One fire stops by his sleeve and snaps out at you: that is his basic attack now. Then both fires go round the whole room, almost twice as fast as in the last film (2.8 seconds a lap, was 5). The player walks at your normal speed and steers himself.",
+   "file": "v0.657-malrec-fire.mp4",
+   "title": "LIVE: the fireballs, take A (real flame)",
+   "note": "White-hot at the front, then yellow, orange and red, with loose licks of flame trailing behind and sparks dropping off. The same fire in both halves. This is the one in the game.",
+   "wide": true,
+   "ask": []
+  },
+  {
+   "version": "v0.657",
+   "date": "2026-12-16",
+   "lane": "art2",
+   "tag": "Draft: Malrec",
+   "file": "v0.657-malrec-fire-coal.mp4",
+   "title": "DRAFT: the fireballs, take B (a burning coal)",
+   "note": "The same flame with a dark, cracked coal burning inside it. Not in the game.",
    "wide": true,
    "ask": [
-    "Is the sweep quick enough now? Best judged by playing it."
+    "1. Fireballs: A (plain flame) or B (a coal inside)? I'd keep A: from a distance B looks like a second eye, and his own eye should be the only one in the room."
    ]
   },
   {
-   "version": "v0.648",
+   "version": "v0.657",
    "date": "2026-12-16",
    "lane": "art2",
    "tag": "Live: Malrec",
-   "file": "v0.648-malrec-breaks-open.mp4",
+   "file": "v0.657-malrec-first-half.mp4",
+   "title": "LIVE: the first half, one more time round",
+   "note": "The two fires go round about one more time at the same speed: 9 seconds out and back, was 6.5. The wait before he does it again is unchanged, so you still get your breather. The player walks at your normal speed and steers himself.",
+   "wide": true,
+   "ask": []
+  },
+  {
+   "version": "v0.657",
+   "date": "2026-12-16",
+   "lane": "art2",
+   "tag": "Live: Malrec",
+   "file": "v0.657-malrec-breaks-open.mp4",
    "title": "LIVE: half health, he breaks into four",
-   "note": "The second pair of arms tears out, the eight candles leave the floor and fly round him, and their fire runs into two new orbs.",
+   "note": "The same break you liked, with the new fire and six candles instead of eight.",
    "wide": true,
    "ask": []
   },
   {
-   "version": "v0.648",
+   "version": "v0.657",
    "date": "2026-12-16",
    "lane": "art2",
    "tag": "Live: Malrec",
-   "file": "v0.648-malrec-second-half.mp4",
-   "title": "LIVE: the second half",
-   "note": "He uses everything. The burning gaze: a thin red line follows you, locks and flashes, then the beam runs along it, so step off the line. The four fires: one pair each way round, one near while the other is far, then they swap. Every 8 seconds or so a candle burns out and heals him a little (2.5%).",
+   "file": "v0.657-malrec-second-half.mp4",
+   "title": "LIVE: the second half, and you can fight back",
+   "note": "The eye laser is gone. He snaps fires at you and sends all four round the room. The Warrior hits him all the way through: he can be hurt the whole time, even while he breaks open. The candles go out by his health now, not by a clock, so the last one goes near his death however long your class takes. His health is sped up in this film to show it.",
    "wide": true,
    "ask": [
-    "Is the burning gaze easy to spot and step away from?"
+    "2. Six candles heal him 15% in all (it was 20% with eight). Right amount, or fewer still? I'd play it once at six before cutting more."
    ]
   },
   {
-   "version": "v0.648",
+   "version": "v0.657",
    "date": "2026-12-16",
    "lane": "art2",
    "tag": "Live: Malrec",
-   "file": "v0.648-malrec-falls.mp4",
-   "title": "LIVE: he falls",
-   "note": "The sleeves drop, he sinks, the eye tears out of the hood and the two souls fly, as before. New: his candles fly back to their places, so the last fight has light.",
+   "file": "v0.657-malrec-falls.mp4",
+   "title": "LIVE: he falls in one go",
+   "note": "No more kneeling. The sleeves drop, the robe caves in, the eye slips out of the hood and stays up there, and the hood tips over and lands last on the pile. The two souls then rise out of the pile.",
    "wide": true,
    "ask": []
   },
   {
-   "version": "v0.648",
+   "version": "v0.657",
    "date": "2026-12-16",
    "lane": "art2",
    "tag": "Live: the cult",
-   "file": "v0.648-voss.mp4",
-   "title": "LIVE: the named summoner, Kindler Voss",
-   "note": "He takes the Acolyte's place in the herb garden as a demi-boss: same quest, ring and fire under your feet. No other boss is cut. He is bigger than the other summoners, with a crown of five candles, and he grows wisps between his hands and sets them on you (two at a time at most, three a fight).",
-   "wide": true,
-   "ask": [
-    "Is \"Kindler Voss\" a good name for him? I made it up.",
-    "His bolt is still purple, left over from the Acolyte. Make it ember orange to match him? I'd do it."
-   ]
-  },
-  {
-   "version": "v0.648",
-   "date": "2026-12-16",
-   "lane": "art2",
-   "tag": "Live: the cult",
-   "file": "v0.648-cultline.gif",
-   "title": "LIVE: the whole cult",
-   "note": "Zealot, ashcaller, chanter, mender, summoner and deacon with their idles, in the real chapel.",
+   "file": "v0.657-deacon-bonk.gif",
+   "title": "LIVE: the deacon bonks you on the head",
+   "note": "Scepter up over his hat, a beat, then straight down on your head, from both sides. Same damage and speed. If you stand above or below him it still comes down beside you; that gets fixed when he's drawn in 8 directions, which is next.",
    "wide": true,
    "ask": []
   },
   {
-   "version": "v0.648",
+   "version": "v0.657",
    "date": "2026-12-16",
    "lane": "art2",
    "tag": "Live: the cult",
-   "file": "v0.648-cultfight.mp4",
-   "title": "LIVE: a camp fight",
-   "note": "Zealot, chanter and ashcaller swinging, casting and dying. Each leaves an empty robe. The zealot turns in all 8 directions. The other five only have their front view so far.",
-   "wide": true,
-   "ask": []
-  },
-  {
-   "version": "v0.648",
-   "date": "2026-12-16",
-   "lane": "art2",
-   "tag": "Live: the cult",
-   "file": "v0.648-cultindoor.mp4",
-   "title": "LIVE: mender, summoner and deacon",
-   "note": "The three from the dungeon fighting, healing and falling.",
+   "file": "v0.657-brother-tallow.gif",
+   "title": "LIVE: Brother Tallow and his Ember Bolt",
+   "note": "The new name everywhere, and his bolt is ember orange: the cast bar, the glow in his hands and the hit.",
    "wide": true,
    "ask": []
   }

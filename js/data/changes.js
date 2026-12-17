@@ -4,6 +4,10 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 16',items:[
+    'Brother Malrec kneels at his altar with his back to you now. Come close and he gets up, opens his arms, his fires catch, and only then does he turn round and look at you.',
+    'Malrec\'s fireballs look like real fire, and his two fires go round the room one more time before they come back.',
+    'Malrec no longer fires a beam from his eye in the second half. He has six candles instead of eight, and they go out one by one as you bring his health down, the last one near the very end.',
+    'When Malrec falls, his empty robes drop to the floor in one go, and his eye slips out of the hood on the way down.',
     'The summoner in the Ruined Chapel\'s herb garden is now called Brother Tallow. His big spell is a fiery orange Ember Bolt instead of a purple one, and hits as hard as before.',
     'Cult deacons lift the scepter high in both hands and bring it straight down on top of your head.',
     'The Wizard\'s Mana Shield is a bubble round you for as long as it holds. It gets thicker and fills in as you level, and flares when it takes a hit.',
@@ -24,7 +28,7 @@ const CHANGES=[
     'Frost Nova, Flame Wall and Blood Draw now reach their biggest look at level 16 instead of far beyond it, so you can watch them grow as you level.',
     'On a computer, having a target no longer slows the game down: fights with even one monster ran at a fifth of the normal speed. The spot by Ironshell\'s pond at the crossroads should be smooth again too.',
     'Brother Malrec has a new body and a whole new fight. No more staff: he lifts his empty sleeves and two fires circle him. He snaps one at you, and now and then flings both round the room, so walk between them.',
-    'At half health Malrec breaks open: a second pair of arms, the candles of his room flying round him, four fires instead of two, and a burning gaze that follows you. Step off the line when it locks. Now and then a candle burns out and heals him a little.',
+    'At half health Malrec breaks open: a second pair of arms, the candles of his room flying round him, and four fires instead of two. Now and then a candle burns out and heals him a little.',
     'The chapel cult has new looks: zealots, ashcallers, chanters, menders, summoners and deacons each have their own shape, idle, swing and spell, and leave an empty robe behind when they fall. Zealots turn to face you in all 8 directions.',
     'The Ashen Acolyte is gone from the Ruined Chapel. Brother Tallow, a summoner with a crown of five candles, holds the herb garden now: same quest, same ring, same fire under your feet, but he also grows ash wisps between his hands and sets them on you.',
     'Getting on and off your horse no longer slows the game down: same white poof, far less work to draw.',

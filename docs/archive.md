@@ -1905,3 +1905,18 @@ FPS2. **Fights on his PC (Firefox, RX 6800, 1440p, 180 Hz): take two live v0.650
 - **v0.606** **An FPS counter in the minimap's corner; talks close when you walk away, start over, and never repeat in the chat** (Code, FPS1, TLK1, owner): see the cards.
 - v0.632 Art 1: every Rogue, Monk and Bard skill and the Venom Totem has its own move in 8 directions (P8b, owner); Ranger, Frost Nova, Color Flash, Detonate redrawn, drafts on the showcase; 1 helper
 - **v0.609** **Teammates see your moves the way you do; Bard songs and Consecrate help the group at half strength** (Code, MP1, owner): see the card.
+
+## Moved from the board changelog, Dec 16 (v0.657)
+- **v0.628** **The PC layout is live for everyone with a mouse; hover a spell to see what it does** (Code, UI3, owner's OK): card on the bar and on the Spells page, Shift for the rules; Back / Next stay off on PC (Tab). Code's board trimmed to what's open. **A failed download fixes itself** (LOAD1, owner's crash): the script at the top of `index.html` refetches the missing file past the cache and reloads once, then shows a Try again message naming it; Play says Loading… until `main.js` reaches its last line (`__boot.ready`). **Walk under the smith's awning** (AWN1, owner): `OBJECT_HIT.forge`.
+- **v0.627** **Longer music, each area its own** (Sound chat, MUS1, owner): all seven pieces redone at 2 to 4 minutes; new songs for Wolfwood and the rat tunnel, an organ for the chapel, a darker graveyard.
+- **v0.624** **The last ten classes' skills in 8 directions, draft** (Art 1, P8b, 6 helpers): showcase only.
+- **v0.623** **Tap-to-walk no longer stops at gaps you don't fit through; a note when the browser isn't using the graphics card; the PC layout as a pilot behind `?pc`** (Code, FORGE1, FFX1, UI3). FORGE1 was everywhere, not just the forge: of 300 random walks per area, walks that gave up fell from 3-13% to 0-2%. Your own walks only (`walkPath`, `walkNoGet` in js/path.js); monsters and pets keep the old route (PF1, parked), so the sim baseline is unchanged.
+- **v0.622** **Music everywhere in Zone 1, on or off** (Sound chat, MUS1, owner): placeholder pieces in every area, and a pop-up on your first Play that asks if you want the music while it is being tested.
+- **v0.619** **The first music in the game** (Sound chat, MUS1, owner): Lantern Light in town and The Well in the graveyard, placeholders, with quiet gaps and a Music slider.
+- **v0.618** **Every Paladin, Shadow Knight and Cleric skill in 8 directions, and the knights cast** (Art 1, P8b group 1, owner OK'd).
+- **v0.616** **Same picture, less than half the drawing work in the crossroads without a graphics card; Mending Totem heals teammates too** (Code, OPT1, MP1, owner); rule: questions go under the artifact.
+- **v0.614** **Town music, round 2** (Sound chat, MUS1): A and B darker, plus one risk, on the Sound showcase; nothing in the game yet.
+- **v0.615** **Paladin, Shadow Knight and Cleric skills and spells in 8 directions, draft** (Art 1, P8b group 1): showcase only.
+
+## Moved from status, Dec 16 (v0.657)
+- Art 2 Dec 16: the chapel cult redesigned to match Malrec and the zealot in 8 directions, drafts on the showcase only (M8, owner)
