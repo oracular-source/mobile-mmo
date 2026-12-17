@@ -1,5 +1,26 @@
 [
  {
+  "version": "v0.629",
+  "date": "2026-12-16",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.629-bride-swipe.mp4",
+  "title": "LIVE: the Weeping Bride's claws, one fast motion",
+  "note": "In the game, true speed. Her claws come out and swipe in one go, on all four sides. Claws, reach and damage are unchanged."
+ },
+ {
+  "version": "v0.629",
+  "date": "2026-12-16",
+  "lane": "art2",
+  "tag": "Monsters in 8 directions",
+  "file": "v0.629-bride-before-after.gif",
+  "title": "Before (left) and now (right)",
+  "note": "True speed. Before: she held her claws up for half a second, then swiped. Now nothing is held: out, up and across in about a quarter of a second.",
+  "ask": [
+   "Fast enough, or did it get too quick to see coming? I'd keep it."
+  ]
+ },
+ {
   "version": "v0.628",
   "date": "2026-12-16",
   "lane": "code",

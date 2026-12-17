@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 16',items:[
+    'The Weeping Bride no longer stops to show you her claws: they come out and swipe in one fast motion.',
     'Playing on a computer? The game has its own layout now: all 8 spells in one bar at the bottom, your health and target top left, chat bottom left. B or C opens your gear and bags as a panel on the right, so you can keep playing beside it.',
     'On a computer, hover a spell or an item to see what it does, and hold Shift for more. Right-click puts an item on or takes it off. Settings has a UI size slider.',
     'If part of the game does not finish downloading, it now fetches the missing piece by itself, or tells you and gives you a Try again button. Before, Play just did nothing.',

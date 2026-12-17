@@ -33,7 +33,7 @@ def build(lane):
     # "open_only" in lanes.json (owner, Dec 15: "just show the latest work, the stuff I haven't passed"): only clips still called
     # DRAFT or with an open question; once he passes one (its title becomes LIVE, its questions answered) it leaves the page.
     L=json.load(open(os.path.join(ROOT,'tools/showcase/lanes.json'))).get(lane,{})
-    if L.get('open_only'):allc=[c for c in allc if lane_of(c)!=lane or (c.get('title') or '').startswith('DRAFT') and not c.get('passed') and vnum(c.get('version',''))>=L.get('since',0)]
+    if L.get('open_only'):allc=[c for c in allc if lane_of(c)!=lane or ((c.get('title') or '').startswith('DRAFT') or L.get('asks') and not c.get('answered')) and not c.get('passed') and vnum(c.get('version',''))>=L.get('since',0)]
     mine=sorted([c for c in allc if lane_of(c)==lane and (not TAGS or c.get('tag') in TAGS)],key=lambda c:-vnum(c.get('version','')))
     keep=[]   # whole rounds (one version each), newest first, until about NEWEST clips
     for c in mine:

@@ -223,7 +223,8 @@ function drawDirFrame(im,sw,ox,by,x,y,flip){const L=Math.round(x)-(sw>>1),dx=fli
 // The bite frame for this moment (the same clock as poseFrame: pf is what poseFrame picked), or null for anything else
 // (Old Scar's rend, casts and howls keep their side pictures).
 function dirBite(m,D,pf){const P=MOB_POSE_IMG[m.def.img];if(!pf||!P)return null;
-  const s=pf===P.wind||pf===P.wind2?'wind':pf===P.smear||pf===P.smear0?'smear':pf===P.hit?'hit':pf===P.rec?'rec':null;if(!s)return null;
+  let s=pf===P.wind||pf===P.wind2?'wind':pf===P.smear||pf===P.smear0?'smear':pf===P.hit?'hit':pf===P.rec?'rec':null;if(!s)return null;
+  if(s==='wind'&&D.b.e.rise&&m.atk>mobT(m.def.img)[0]/2)s='rise'; // the Bride: her claws on the way up for the first half, so nothing is held still
   const sw=m.swT>0&&m.swx!==undefined,dx=sw?m.swx:(m.aimX!==undefined?m.aimX-m.x:m.dir),dy=sw?m.swy:(m.aimY!==undefined?m.aimY-m.y:0);
   let f=mobFaceDir(dx,dy,m.dir);const pv=m._bf; // W5b (owner Dec 14: Gnawbone "had no eye" for a moment mid-bite): near the ~50 degree line
   // the bite flipped between side and back (no eye) as you moved; now it only crosses side <-> front/back when clearly past it

@@ -19,6 +19,8 @@ Today's one attack picture has the long arm on the viewer's right, so the front 
 REFERENCES looked at for technique only: small RPG women in long gowns in 4 directions (OpenGameArt: "Vampires Rework", "Gypsy").
 Taken: from the side the chest is narrow and the skirt runs back into a point; from behind the hair or veil is one big plain mass that
 covers most of the gown; the face opening is what tells front, side and back apart.
+BRIDE1 (owner, Dec 16: "have her pull them out fast and swipe ... in like one motion"): a new first picture, 'rise', with the claws
+coming out from under the veil on their way up; no picture is held, so out, up and across read as one move. Claws, arms and glide unchanged.
 ROUND 4 (v0.618, owner: claws bigger, "middle ground", "some claws out"): round 2's thin hands kept, nails 3 px instead of 1, splayed, in her
 eyes' cold white against a hand one shade greyer, with a dark edge where they cross her gown. From the front her hands hang straight with the
 claws down (round 2 curled them sideways over the gown, where they tangled). Standing and gliding, two nails of each visible hand hang
@@ -33,7 +35,8 @@ APPROVED = json.loads(re.search(r'const REDO_SPR=.*?"bride":(\[.*?\])', SRC).gro
 PAL = json.loads(re.search(r'const REDO_PAL=.*?"bride":(\{.*?\})', SRC).group(1))
 BW, MID, GROUND, H = 23, 11, 21, 22          # body grid: 23 wide, her middle line on col 11, tatters on row 21
 CW, CH, OX, OY = 53, 46, 15, 13              # work canvas, and where the body grid sits on it
-T = [0.54, 0.05, 0.08, 0.12]                 # EATK_T.bride, js/anim.js
+T = [0.16, 0.08, 0.08, 0.12]                 # EATK_T.bride, js/anim.js (BRIDE1: was 0.54 / 0.05, a held pose and then a swipe)
+RISE = 0.5                                   # the first half of the wind-up is 'rise': the claws already on their way up
 BEAT = 1 / 6                                 # walkFrame, js/render.js: six beats a second
 
 
@@ -266,12 +269,14 @@ def attack(v):
             paint(c, near[0]); paint(c, far[0], True)
             if marks: paint(c, rake(X(10), 9, A[1], 62 if s > 0 else 118, -28 if s > 0 else 208), True)     # last and behind, so the claws stay clear
             return c
+        f['rise'] = arms(canvas(r), [(13, 12), (19, 12)], [(13, 14), (18, 15)], out, 'spread', UP)
         f['wind'] = arms(canvas(r, -s), [(13, 10), (19, 7), (20, 1)], [(13, 12), (21, 11), (25, 8)], UP, 'spread', out)
         f['smear'] = arms(canvas(dip(r), s), [(13, 10), (19, 6), (24, 6)], [(13, 13), (20, 13)], DOWN, 'spread', out, True)
         f['hit'] = arms(canvas(dip(r), s), [(14, 9), (21, 9)], [(13, 15), (19, 16)], out, 'hook', DOWN)
         f['rec'] = arms(canvas(r), [(14, 10), (19, 10)], [(13, 15), (19, 17)], out, 'hook', DOWN)
     elif v == 's':
         # her right hand is on the viewer's left
+        c = canvas(r); paint(c, arm([(5, 11), (1, 10)], LEFT, 'spread', UP)[0], True); f['rise'] = paint(c, arm([(17, 11), (21, 11)], RIGHT, 'spread', UP)[0], True)
         c = canvas(r); paint(c, arm([(6, 9), (3, 5), (2, 0)], UP, 'spread', RIGHT)[0], True); f['wind'] = paint(c, arm([(17, 9), (20, 6), (20, 3)], UP, 'spread', RIGHT)[0], True)
         # coming at you the sleeves are closer, so 2 px wide, and they hang over the gown either side of the roses with the claws below
         A, tips = arm([(5, 11), (4, 18)], DOWN, 'spread', RIGHT, True)[0], [(4, 20), (6, 20), (6, 18)]        # the arcs run where they did
@@ -281,6 +286,7 @@ def attack(v):
     else:
         # away: both arms go up past her veil on either side, her right hand on the viewer's right; the rake crosses above her head
         up = lambda c, right, left, pose, aim=UP: (paint(c, arm(right, aim, pose, LEFT if aim == UP else UP)[0], True), paint(c, arm(left, aim, pose, RIGHT if aim == UP else UP)[0], True))[0]
+        c = canvas(r); paint(c, arm([(17, 11), (21, 10)], RIGHT, 'spread', UP)[0], True); f['rise'] = paint(c, arm([(5, 11), (1, 11)], LEFT, 'spread', UP)[0], True)
         f['wind'] = up(canvas(r), [(17, 10), (21, 8), (23, 4)], [(5, 10), (2, 9), (0, 7)], 'spread')
         R = [(17, 9), (20, 2), (18, -4)]
         f['smear'] = paint(up(canvas(r), R, [(5, 9), (3, 5), (3, 2)], 'spread', LEFT), rake(11, 7, arm(R, LEFT, 'spread', UP)[1], -5, 125), True)
@@ -360,7 +366,7 @@ def clips(out):
     gif(out + '/bride-walk.gif', W, [170, 170, 160, 170])
     gif(out + '/bride-stand.gif', [compass(lambda v: VIEWS[v]['idle'][i]) for i in range(12)], [240] * 12)
     A, D = [], []
-    for step, ms in (('stand', 700), ('wind', T[0] * 1000), ('smear', 50), ('hit', 80), ('rec', 120), ('stand', 510)):
+    for step, ms in (('stand', 900), ('rise', T[0] * RISE * 1000), ('wind', T[0] * (1 - RISE) * 1000), ('smear', T[1] * 1000), ('hit', 80), ('rec', 120), ('stand', 660)):
         s = Image.new('RGBA', (CW * 2, 42 * 2), BG)
         for v, (i, j) in {'n': (0, 0), 's': (1, 0), 'w': (0, 1), 'e': (1, 1)}.items():
             s.alpha_composite(img(VIEWS[v]['stand'] if step == 'stand' else BITES[v][step]).crop((0, 2, CW, 44)), (i * CW, j * 42))
