@@ -353,6 +353,7 @@ def salve():
         bk = v in BACKV; way, fist, more, other, herb, dx = PRESS[v]; k = dict(w=SLUNG2[v], lg=KNEE[v], f=1, f2=0 if bk else 1)
         on = beat(v, way, other, None, (0, 3), tp=lean(v, dx, 1), **k); on = bold(on, v, (0, 3), other, shade=False)
         on['p'] = off([[x, y, 'S'] for x, y in fist] + [[x, y, '+'] for x, y in more], (0, 3)); under = [] if bk else [[x, y + 1, SHADE] for x, y in (tuple(t) for t in path(way)) if y == 9 - (v in 'ew') and 3 < x < 10 and (x, y + 1) not in {tuple(t) for t in path(way) + [list(t) for t in fist + more]}]
+        if bk: on['a'] = off([way[0]], (0, 3)); on['p'] = []; on['f'] = 0      # from behind only the light shows (owner, Dec 16: the hand looked like it went through his body)
         on['x'] = off(under + [[x, y, c] for (x, y), c in zip(herb, ('#4fb878', '#3a8f5c'))], (0, 3))
         lo = {'s': [(3, 8), (1, 9), (1, 7)], 'se': [(4, 8), (2, 9), (2, 7)], 'sw': [(3, 8), (1, 9), (1, 7)], 'e': [(10, 9), (12, 8)], 'w': [(4, 9), (2, 8)]}.get(v, [(12, 8), (14, 9), (14, 7)])
         up = bold(beat(v, lo, other, None, (0, 3), tp=lean(v), **k), v, (0, 3), other, shade=False); up['f'] = 1

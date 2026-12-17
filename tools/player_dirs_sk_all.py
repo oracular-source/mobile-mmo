@@ -9,7 +9,7 @@ NAMES = ['rogue', 'monk', 'ranger', 'bard', 'robes1', 'robes2', 'b2_knights', 'b
 FX = {'wizard': {'nova': .27}, 'enchanter': {'flash': .27}, 'magician': {'detonate': .26}, 'shaman': {'totem': .26}, 'bard': {'crescendo': .22}}
 
 # Drawn but waiting for the owner's OK: left out of the game's own file (a draft run, with a path, has them all). None = the whole class.
-HOLD = {'paladin': ['consec'], 'shadowknight': ['bdraw'], 'wizard': ['fwall'], 'enchanter': ['phantasm'], 'warrior': ['bandage', 'stance', 'sunder', 'sweep']}
+HOLD = {'paladin': ['consec'], 'warrior': ['bandage']}
 
 
 def main(out):
@@ -22,7 +22,7 @@ def main(out):
         for g in ('cs', 'cse'): D[c]['arm'].get(g, {}).pop(k, None)
     for c, K in FX.items():
         for k, s in K.items(): D[c]['arm']['sk'][k]['fx'] = s
-    if out != SRC: D['ranger']['arm']['cs']['salve']['kn'] = 1   # draft (Dec 16): really down on one knee; until now his kneeling legs were never drawn
+    D['ranger']['arm']['cs']['salve']['kn'] = 1   # really down on one knee (owner OK'd, Dec 16); without it his kneeling legs are never drawn
     if out == SRC:
         was = json.loads(body.rstrip().rstrip(';'))
         for c, ks in HOLD.items():

@@ -19,6 +19,7 @@ from player_dirs_sk_ranger import KNEE, CROUCH, off
 
 INK, SHADE = '#0b0a0f', '#3a2022'
 SKIN, DARK, FIST = '#d9a77c', '#b07f5c', '#f0c99a'
+SLEEVE = '#6d4742'
 CLOTH, FOLD = '#f6f1e4', '#c9c0ac'
 BACKV = ('n', 'ne', 'nw')
 LEFTOUT = ('w', 'n', 'ne', 'nw')         # his left arm is on the viewer's left in these
@@ -82,15 +83,16 @@ def bandage(T2):
                 e = m((13, 0))[0]; X.put({(e, 10): CLOTH, (e, 11): FOLD})       # the loose end
             at = {'hold': hold, 'over': over, 'tug': tug}[where]; x0 = cols[-1] if turns else m((13, 0))[0]; top = (x0, 8 if knot and not bk else 7)
             S = [q for q in way([at, top])][1:]                              # the strip from his hand to the arm
-            if where != 'hold' or turns: X.put({q: CLOTH for q in S if q not in X.P or where != 'hold'})
+            if where != 'hold' or turns and not bk: X.put({q: CLOTH for q in S if q not in X.P or where != 'hold'})
             if not bk:
-                el = {'hold': (6, 10), 'over': (8, 9), 'tug': (2, 9)}[where] if not side else {'hold': (7, 10), 'over': (9, 9), 'tug': (3, 9)}[where]
-                W = way([rs, m(el), at]); X.put({q: SKIN for q in W}); X.P.update({(x, y + 1): SHADE for x, y in W[1:] if (x, y + 1) not in X.P and 3 < x < 11})
+                el = {'hold': (5, 10), 'over': (6, 10), 'tug': (3, 10)}[where] if not side else {'hold': (7, 10), 'over': (9, 9), 'tug': (3, 9)}[where]
+                W = way([rs, m(el), at]); up = len(way([rs, m(el)])) if not side else 0; X.put({q: SLEEVE if i < up else SKIN for i, q in enumerate(W)});   # one arm, not two: the upper half is sleeve
+                X.P.update({(x, y + 1): SHADE for x, y in W[1:] if (x, y + 1) not in X.P and 3 < x < 11})
             hx = -d
-            X.put({at: FIST, (at[0] + hx, at[1]): FIST, (at[0], at[1] + 1): SKIN, (at[0] + hx, at[1] + 1): SKIN}, INK if where != 'hold' or bk else SHADE, keep=set(S) | (set(W) if not bk else set()))
+            if not (bk and where == 'hold'): X.put({at: FIST, (at[0] + hx, at[1]): FIST, (at[0], at[1] + 1): SKIN, (at[0] + hx, at[1] + 1): SKIN}, INK if where != 'hold' or bk else SHADE, keep=set(S) | (set(W) if not bk else set()))
             if knot: X.put({(cols[-1], 6): CLOTH, (cols[-1] + d, 5): CLOTH})
             b = {'a2': [list(q) for q in off(way(arm), DOWN)], 'f2': 1, 's': list(DOWN), 'l': 3, 'lg': KNEE[v], 'tp': head(T2[v], dx if where != 'over' else 0, 0), 'x': X.out(DOWN)}
-            if bk: b['a'] = off(way([m((3, 8)), m((2, 8)), m((2, 9))]), DOWN); b['f'] = 0      # from behind: his elbow, the rest is in front of him
+            if bk: b['a'] = off([m((3, 8))], DOWN); b['f'] = 0      # from behind: nothing sticks out on that side (owner, Dec 16: his elbow looked like another arm); the hand only shows as it comes over the top
             w = G_SWORD[v]; s = G_SHIELD[v]; b['w'] = [w[0], w[1], w[2], 1]; b['o'] = [s[0], s[1], s[2] - 3, 1, 0]
             return b
 

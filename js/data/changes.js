@@ -4,6 +4,9 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 16',items:[
+    'New moves in all 8 directions: the Shadow Knight\'s Blood Draw pulls the blood out of everyone it hits, the Wizard\'s Flame Wall is a real wall of fire, the Enchanter\'s Phantasm steps out of his own body, and the Warrior braces behind his shield for Defensive Stance.',
+    'The Warrior\'s Sunder and Shield Sweep upgrades each have their own swing now, and the Ranger really goes down on one knee for Salve.',
+    'Frost Nova, Flame Wall and Blood Draw now reach their biggest look at level 16 instead of far beyond it, so you can watch them grow as you level.',
     'On a computer, having a target no longer slows the game down: fights with even one monster ran at a fifth of the normal speed. The spot by Ironshell\'s pond at the crossroads should be smooth again too.',
     'Brother Malrec has a new body and a whole new fight. No more staff: he lifts his empty sleeves and two fires circle him. He snaps one at you, and now and then flings both round the room, so walk between them.',
     'At half health Malrec breaks open: a second pair of arms, the candles of his room flying round him, four fires instead of two, and a burning gaze that follows you. Step off the line when it locks. Now and then a candle burns out and heals him a little.',

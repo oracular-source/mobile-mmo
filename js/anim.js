@@ -408,12 +408,15 @@ function spellMove(cls,id){return p8Own(cls,id)?PLAYER_DIRS[cls].arm.sk[id].T:nu
 // strumT; without a lute it changes nothing). An attack ends it at once. o: you or another player.
 function songHold(o,cls,id,T){const L=PLAYER_DIRS[cls].L,K=L&&L.arm&&L.arm.sk;if(K&&K[id])o.strumT=time+T.reduce((a,b)=>a+b,0)}
 // How big an area spell looks, from its damage (owner, Dec 16: "if you do certain damage ... the size will grow as well"): 0 = its
-// plain hit at the level you learn it, 1 = its plain hit at level 50. mult: your INT and gear, so better gear shows too. Looks only,
+// plain hit at the level you learn it, 1 = its plain hit at today's top level (LEVEL_CAP; owner, Dec 16: show every step of a look within
+// the levels you can reach now, add more steps later). mult: your INT and gear, so better gear shows too. Looks only,
 // never the area it hits. Any area spell can use it.
-function hitSize(a,mult){const lo=abVal(a,'dmg',a.lvl||1),hi=abVal(a,'dmg',50);return hi>lo?Math.max(0,Math.min(1,(abVal(a,'dmg')*(mult||1)-lo)/(hi-lo))):0}
+function hitSize(a,mult){const lo=abVal(a,'dmg',a.lvl||1),hi=abVal(a,'dmg',LEVEL_CAP);return hi>lo?Math.max(0,Math.min(1,(abVal(a,'dmg')*(mult||1)-lo)/(hi-lo))):0}
+// Looks drawn as three separate steps instead of growing smoothly: 0 just learned, 1 on the way, 2 the top.
+const lookStep=p=>p<0.4?0:p<0.85?1:2;
 // Frost Nova's ice: as the staff lands, snow puffs outward and shards of ice come out of the ground round him, the inner ring first,
 // stand a moment, then sink. It grows with how hard it hits (hitSize; owner, Dec 16: the first draft was "almost too much", only right for someone
-// very high level): at low level mostly snow and a few knee-high slivers, at 50 a full ring of spikes. Always as wide as the spell
+// very high level): at low level mostly snow and a few knee-high slivers, at the top a full ring of spikes. Always as wide as the spell
 // reaches. back: the half behind him, drawn under everyone (js/render.js, with the ground circles); the near half goes over them. Looks only.
 function iceRing(x,y,r,wait,p){fxo.push({k:'ice',x:x,y:y,r:r,p:Math.max(0,Math.min(1,p||0)),t:-(wait||0),life:0.9})}
 function iceDraw(f,back){if(f.t<0)return;const C=['#12202f','#4f86c6','#9fd4f5','#eefaff'],p=f.p,stay=0.28+0.2*p;
@@ -427,29 +430,31 @@ function iceDraw(f,back){if(f.t<0)return;const C=['#12202f','#4f86c6','#9fd4f5',
   const N=Math.round(22+14*p),g=Math.min(1,f.t/0.5),out=1-(1-g)*(1-g); // the snow: quick out of the staff, slow and falling at the end
   if(f.t<0.75)for(let i=0;i<N;i++){if(f.t>0.45+(i%7)*0.045)continue;const a=i*2.4,rr=f.r*(0.25+(i*5%8)/8*0.75)*out,y=f.y+Math.sin(a)*rr*0.62;if(back!==(y<f.y))continue;
     lx.fillStyle=C[i%3?3:2];lx.fillRect(Math.round(f.x+Math.cos(a)*rr),Math.round(y-Math.sin(Math.PI*Math.min(1,f.t/0.7))*(3+i%4)),1,1)}}
-// Consecrate's holy ground (Paladin, Dec 16): the ring opens outward from where his mace touched instead of popping in, and a few motes
-// of light rise along its edge as it gets there. It grows with hitSize: just the ring when learned, at 50 more motes and a faint sun cross
-// lying in it. A flat light on the floor, under everyone. g: the ground circle; p: 0 to 1; o: the player, if not you; age: seconds since it started (a teammate's).
+// Consecrate's holy ground (Paladin, Dec 16): the ring opens outward from where his mace touched instead of popping in, with the sun
+// cross lying in it. Three steps (lookStep of hitSize; owner, Dec 16: level 7 was too much: "maybe 1 line", no sparkles, keep the
+// paladin's symbol, save the star for the end): 0 = one ring and a small cross; 1 = one fainter ring behind it, a bigger cross;
+// 2 = two behind it, the cross with rays, motes of light off the edge, and the star on the mace (spellLight). A flat light on the
+// floor, under everyone. g: the ground circle; p: 0 to 1; o: the player, if not you; age: seconds since it started (a teammate's).
 const HOLY={open:0.4,life:0.75};
 function holyOpen(g,p,o,age){const q=(o||player).pose,c=o?o.cls:CLS,K=PLAYER_DIRS[c].arm,M=K.sk.consec,on=q&&q.ab==='consec'&&time-q.t0<1; // on: the move is playing
   const armed=(p8Gear(o||null)||{}).wid,V=(!armed&&K.ske||K.sk).consec.v[q&&q.v||(o||player).p8v||'s'];
-  g.holy={p:p,t0:time-(age||0)+(on&&!o?M.fx:0),at:on&&V?V.at:[0,0]};
-  if(!(age>0.3))fxo.push({k:'mote',x:g.x,y:g.y,r:g.r,p:p,t:-0.25-(o&&age<0?-age:0),life:HOLY.life})}
+  g.holy={p:p,n:lookStep(p),t0:time-(age||0)+(on&&!o?M.fx:0),at:on&&V?V.at:[0,0]};
+  if(!(age>0.3)&&lookStep(p)>1)fxo.push({k:'mote',x:g.x,y:g.y,r:g.r,p:p,t:-0.25-(o&&age<0?-age:0),life:HOLY.life})}
 function holyDraw(g){const h=g.holy,e=time-h.t0;if(e<0)return;const k=Math.min(1,e/HOLY.open),s=1-(1-k)*(1-k),x=g.x+h.at[0]*(1-s),y=g.y+h.at[1]*(1-s);
   const ring=(r,n,skip,c,a)=>{lx.globalAlpha=a;lx.fillStyle=c;for(let i=0;i<n;i++){if(skip&&(i+Math.floor(time*4))%4===0)continue;const an=i/n*Math.PI*2;lx.fillRect(Math.round(x+Math.cos(an)*r),Math.round(y+Math.sin(an)*r*0.6),1,1)}};
-  if(k<1){ring(g.r*s,64,0,'#fff3c4',1);if(s>0.3)ring(g.r*(s-0.2),48,0,g.col,0.6);if(s>0.55)ring(g.r*(s-0.45),32,0,g.col,0.3)} // light running outward, two fainter rings behind it
-  else ring(g.r,48,1,g.col,1);
-  if(h.p>0.15&&e>HOLY.open*0.6){const a=Math.min(1,(e-HOLY.open*0.6)/0.5)*(0.14+0.36*h.p),L=Math.round(g.r*(0.3+0.22*h.p)),Y=v=>Math.round(g.y+v*0.6),X=Math.round(g.x);lx.globalAlpha=a;lx.fillStyle='#ffd27a';
-    for(let i=-L;i<=L;i++){const w=Math.abs(i)>L-3?1:0;lx.fillRect(X+i,Y(0)-w,1,1+2*w)} // the cross, its arms flared at the ends
-    for(let j=Math.round(-L*0.6);j<=Math.round(L*0.6);j++){if(!j)continue;const w=Math.abs(j)>L*0.6-2?1:0;lx.fillRect(X-w,Y(0)+j,1+2*w,1)}
-    if(h.p>0.6)for(const[q,z]of[[1,1],[1,-1],[-1,1],[-1,-1]])for(let i=Math.round(L*0.35);i<=L*0.65;i++)lx.fillRect(X+q*i,Y(z*i),1,1)} // short rays between them
+  const n=h.n;if(k<1){ring(g.r*s,64,0,n?'#fff3c4':g.col,n?1:0.85);if(n&&s>0.3)ring(g.r*(s-0.2),48,0,g.col,0.6);if(n>1&&s>0.55)ring(g.r*(s-0.45),32,0,g.col,0.3)} // light running outward, the fainter rings behind it
+  else ring(g.r,48,1,g.col,n?1:0.8);
+  if(e>HOLY.open*0.6){const a=Math.min(1,(e-HOLY.open*0.6)/0.5)*[0.4,0.45,0.55][n],L=[8,10,13][n],X=Math.round(g.x),Y=Math.round(g.y);lx.globalAlpha=a;lx.fillStyle='#ffd27a';
+    const V=Math.round(L*0.6),w=n?1:0;for(let i=-L;i<=L;i++){const f=Math.abs(i)>L-2?1:0;lx.fillRect(X+i,Y-f,1,1+w+2*f)} // the cross, its arms flared at the ends
+    for(let j=-V;j<=V+w;j++){if(j>=0&&j<=w)continue;const f=j===-V||j===V+w?1:0;lx.fillRect(X-f,Y+j,1+w+2*f,1)}
+    if(n>1)for(const[q,z]of[[1,1],[1,-1],[-1,1],[-1,-1]])for(let i=5;i<=8;i++)lx.fillRect(X+q*i+(q>0?w:0),Y+Math.round(z*i*0.6)+(z>0?w:0),1,1)} // short rays between them
   lx.globalAlpha=1}
 function moteDraw(f){if(f.t<0)return;const n=Math.round(5+7*f.p);for(let i=0;i<n;i++){const t=f.t-(i*5%4)*0.07;if(t<0||t>0.5)continue;
     const a=(i+0.35)/n*Math.PI*2,x=Math.round(f.x+Math.cos(a)*f.r),y=Math.round(f.y+Math.sin(a)*f.r*0.6-t*(12+8*f.p)),h=t<0.3?2:1;
     lx.fillStyle=t<0.22?'#fff3c4':'#ffd27a';lx.fillRect(x,y-h,1,h)}}
 // Blood Draw (Shadow Knight, Dec 16): from every enemy it hit a thin ragged stream of blood flies into him and arrives as his fist closes
 // on his chest (arm.sk.bdraw.land), which glows for a moment. Nobody hit, nothing drawn. One thin stream each when learned, two, the
-// first one thicker, at 50 (hitSize). src: him, or a teammate; hits: [[x,y],...] where the enemies stood. Looks only.
+// first one thicker, at the top (hitSize). src: him, or a teammate; hits: [[x,y],...] where the enemies stood. Looks only.
 function bloodDraw(src,hits,p){if(!hits.length||!p8Own(src===player?CLS:src.cls,'bdraw'))return;
   fxo.push({k:'blood',src:src,h:hits.slice(0,8),p:Math.max(0,Math.min(1,p||0)),t:0,life:PLAYER_DIRS[src===player?CLS:src.cls].arm.sk.bdraw.land+0.3})}
 function bloodDrawn(f){const s=f.src,M=PLAYER_DIRS[s===player?CLS:s.cls].arm.sk.bdraw,land=M.land,p=f.p,tx=s.x,ty=s.y-9,n=p>0.4?2:1,N=Math.round(7+3*p),C=['#c0202c','#96141f','#640b16'];
@@ -466,7 +471,7 @@ function bloodHeal(){if(logMute||!p8Own(CLS,'bdraw')||!player.pose||player.pose.
 // As the Wizard's staff sweeps up, tongues of fire come out of the ground one after another along a line across the enemy's path,
 // lick for as long as the spell burns, and sink at the end. The line is the spell's width; what hurts is still the whole circle, so a
 // scorched outline of the true circle stays on the ground (round, not squashed: that is how the hits are measured). How tall the fire
-// is follows the damage (hitSize): knee high when learned, about waist to chest at 50. Each tongue is sorted with the characters, so
+// is follows the damage (hitSize): knee high when learned, about waist to chest at the top. Each tongue is sorted with the characters, so
 // far ones are behind people and near ones in front; the near ones are kept low so the monsters in it can be seen. Looks only: kept on
 // the ground circle as g.fire, nothing in the rules reads it. Teammates get its direction and size with the circle (js/net.js).
 // Flame shape: a pear, widest a quarter of the way up, pale low down, red only at the rim, the tip bending the other way to the belly.
@@ -518,7 +523,8 @@ function ghostDraw(e,o,img){const cls=o?o.cls:CLS;if(!(e.t0>-99)||!p8Own(cls,'ph
   lx.globalAlpha=1;return true}
 // A spell's own move lights the weapon's tip through its wind-up like any cast, when its drawing asks for it (sk[id].glow).
 // rel: the light peaks this many seconds in, when the wind-up is more than one beat (Detonate's closing fist); else after the first beat.
-function spellLight(o,cd){const p=o.pose,K=PLAYER_DIRS[o.cls||CLS].arm.sk[p.ab];if(K.glow){cd.r=K.rel||p.rel;p.cd=cd}}
+function spellLight(o,cd){const p=o.pose,K=PLAYER_DIRS[o.cls||CLS].arm.sk[p.ab];if(K.glow){cd.r=K.rel||p.rel;p.cd=cd;
+  if(p.ab==='consec'){const A=CLASSES.paladin.abilities.find(a=>a.id==='consec'),v=l=>abVal(A,'dmg',l),n=lookStep((v(o.lvl||A.lvl)-v(A.lvl))/(v(LEVEL_CAP)-v(A.lvl)));if(n<2){cd.dim=1;cd.tier=n*0.5}}}} // dim: a soft small light, no star on the mace until the top step
 // A spell's effect waits for its drawn move (sk[id].fx = seconds until the staff lands, the hand opens, the strum): the sparks, rings
 // and numbers it makes at the press come out then. Looks only: damage, healing and every roll happen at the press as before.
 // moveWait: where the effect lists stood just before the spell. moveHold: takes what it added. moveFree: lets it out.

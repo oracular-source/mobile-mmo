@@ -310,3 +310,5 @@ Value: H/M/L. Effort: S/M/L. Phase: when it fits.
 
 
 - **The demon has four arms (owner, Dec 16).** Whenever the demon behind Malrec shows itself, it has four arms; Malrec growing a second pair of sleeves at half health is the first hint (Art 2, M8 / MALREC2). Goes with the one-eye, then a mouth, dungeon-by-dungeon build-up.
+
+- **Spell looks in many steps (owner, Dec 16; value M, effort L; later pass).** Today each growing spell shows 2 or 3 looks by level 16. Later: about 10 steps per spell, more dynamic, once the level cap goes up (Art 1; `hitSize`, `lookStep` in js/anim.js).

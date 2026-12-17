@@ -1,5 +1,106 @@
 [
  {
+  "version": "v0.650",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.650-consec-l7-paladin-attack.gif",
+  "title": "DRAFT round 2: Paladin, Consecrate at level 7, when you learn it, true speed",
+  "note": "One line opening out, no sparkles, a softer light on the mace. The small sun cross on the ground is his symbol.",
+  "ask": [
+   "1. Small enough for when you learn it? I recommend yes."
+  ]
+ },
+ {
+  "version": "v0.650",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.650-consec-l7-paladin-attack-slow.gif",
+  "title": "DRAFT round 2: Paladin, Consecrate at level 7, when you learn it, slowed",
+  "note": ""
+ },
+ {
+  "version": "v0.650",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.650-consec-l11-paladin-attack.gif",
+  "title": "DRAFT round 2: Paladin, Consecrate, second look, from about level 11, true speed",
+  "note": "Brighter, a second fainter line behind the first, a bigger cross."
+ },
+ {
+  "version": "v0.650",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.650-consec-l11-paladin-attack-slow.gif",
+  "title": "DRAFT round 2: Paladin, Consecrate, second look, from about level 11, slowed",
+  "note": ""
+ },
+ {
+  "version": "v0.650",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.650-consec-l15-paladin-attack.gif",
+  "title": "DRAFT round 2: Paladin, Consecrate, top look, from about level 15, true speed",
+  "note": "Two lines behind the first, the star on the mace, rays round the cross and a few motes of light. Better gear brings each look a little sooner.",
+  "ask": [
+   "2. Are the three looks far enough apart, with the star saved for this one? I recommend yes."
+  ]
+ },
+ {
+  "version": "v0.650",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.650-consec-l15-paladin-attack-slow.gif",
+  "title": "DRAFT round 2: Paladin, Consecrate, top look, from about level 15, slowed",
+  "note": ""
+ },
+ {
+  "version": "v0.650",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.650-bandage-warrior-attack.gif",
+  "title": "DRAFT round 2: Warrior, Bandage, true speed",
+  "note": "From behind, the elbow that looked like another arm is gone: you only see the arm being wrapped, and his hand as it comes over the top. From the front, his upper arm is now sleeve, so it reads as one arm reaching across.",
+  "ask": [
+   "3. Does it read as one arm being wrapped in every direction now? I recommend yes."
+  ]
+ },
+ {
+  "version": "v0.650",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.650-bandage-warrior-attack-slow.gif",
+  "title": "DRAFT round 2: Warrior, Bandage, slowed",
+  "note": ""
+ },
+ {
+  "version": "v0.650",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.650-salve-ranger-attack.gif",
+  "title": "LIVE v0.651: Ranger, Salve on one knee, true speed",
+  "note": "From behind only the light shows, no hand.",
+  "passed": true
+ },
+ {
+  "version": "v0.650",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.650-salve-ranger-attack-slow.gif",
+  "title": "LIVE v0.651: Ranger, Salve on one knee, slowed",
+  "note": "",
+  "passed": true
+ },
+ {
   "version": "v0.648",
   "date": "2026-12-16",
   "lane": "art2",
@@ -115,7 +216,9 @@
   "note": "He raises the mace, sets it on the ground and kneels over it. The holy ring opens outward from where it touches.",
   "ask": [
    "1. Ready for the game? I recommend yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.646",
@@ -124,7 +227,8 @@
   "lane": "animation",
   "file": "v0.646-consec-paladin-attack-slow.gif",
   "title": "DRAFT: Paladin, Consecrate (level 7, when you learn it), slowed",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.646",
@@ -133,7 +237,8 @@
   "lane": "animation",
   "file": "v0.646-consec-50-paladin-attack.gif",
   "title": "DRAFT: Paladin, Consecrate at level 50, true speed",
-  "note": "Same move, with more light and a faint sun cross on the ground."
+  "note": "Same move, with more light and a faint sun cross on the ground.",
+  "passed": true
  },
  {
   "version": "v0.646",
@@ -141,11 +246,13 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.646-bdraw-shadowknight-attack.gif",
-  "title": "DRAFT: Shadow Knight, Blood Draw (level 9, when you learn it), true speed",
+  "title": "LIVE v0.651: Shadow Knight, Blood Draw (level 9, when you learn it), true speed",
   "note": "Free hand up and open, then he pulls it in and closes the fist on his chest. A thin stream of blood flies in from every enemy he hits.",
   "ask": [
    "2. Is it clear that he's pulling blood out of them, at full speed? I recommend yes as is."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.646",
@@ -153,8 +260,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.646-bdraw-shadowknight-attack-slow.gif",
-  "title": "DRAFT: Shadow Knight, Blood Draw (level 9, when you learn it), slowed",
-  "note": ""
+  "title": "LIVE v0.651: Shadow Knight, Blood Draw (level 9, when you learn it), slowed",
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.646",
@@ -162,8 +270,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.646-bdraw-50-shadowknight-attack.gif",
-  "title": "DRAFT: Shadow Knight, Blood Draw at level 50, true speed",
-  "note": "Thicker streams, two from each enemy."
+  "title": "LIVE v0.651: Shadow Knight, Blood Draw at level 50, true speed",
+  "note": "Thicker streams, two from each enemy.",
+  "passed": true
  },
  {
   "version": "v0.646",
@@ -171,11 +280,13 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.646-fwall-wizard-attack.gif",
-  "title": "DRAFT: Wizard, Flame Wall (level 11, when you learn it), true speed",
+  "title": "LIVE v0.651: Wizard, Flame Wall (level 11, when you learn it), true speed",
   "note": "The staff dips to the ground, then one big sweep up pulls the fire out of it. The fire is a real wall now, not a round patch. A faint ember ring shows the area that burns. The clip shortens the fire to 3 seconds; in the game it lasts 8.",
   "ask": [
    "3. The wall runs across the enemy's path, so casting straight left or right makes it run up the screen, and it looks thinner there. Keep it that way, or always run it left to right? I recommend keeping it: it really does block the path."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.646",
@@ -183,8 +294,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.646-fwall-wizard-attack-slow.gif",
-  "title": "DRAFT: Wizard, Flame Wall (level 11, when you learn it), slowed",
-  "note": ""
+  "title": "LIVE v0.651: Wizard, Flame Wall (level 11, when you learn it), slowed",
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.646",
@@ -192,11 +304,13 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.646-fwall-l50-wizard-attack.gif",
-  "title": "DRAFT: Wizard, Flame Wall at level 50, true speed",
+  "title": "LIVE v0.651: Wizard, Flame Wall at level 50, true speed",
   "note": "Flames about waist to chest high.",
   "ask": [
    "4. Is that enough fire for the top level without being too much? I recommend keeping it."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.646",
@@ -204,11 +318,13 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.646-phantasm-enchanter-attack.gif",
-  "title": "DRAFT: Enchanter, Phantasm, true speed",
+  "title": "LIVE v0.651: Enchanter, Phantasm, true speed",
   "note": "The Enchanter's arms part, and a pale violet double slides out and becomes the decoy.",
   "ask": [
    "5. Ready for the game? I recommend yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.646",
@@ -216,8 +332,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.646-phantasm-enchanter-attack-slow.gif",
-  "title": "DRAFT: Enchanter, Phantasm, slowed",
-  "note": ""
+  "title": "LIVE v0.651: Enchanter, Phantasm, slowed",
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.646",
@@ -229,7 +346,9 @@
   "note": "Had no move at all before. Sword down, shield beside him, one knee: the white band grows around his arm through the whole cast, then he pulls the knot tight.",
   "ask": [
    "6. Ready for the game? I recommend yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.646",
@@ -238,7 +357,8 @@
   "lane": "animation",
   "file": "v0.646-bandage-warrior-attack-slow.gif",
   "title": "DRAFT: Warrior, Bandage, slowed",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.646",
@@ -246,11 +366,13 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.646-stance-warrior-attack.gif",
-  "title": "DRAFT: Warrior, Defensive Stance, true speed",
+  "title": "LIVE v0.651: Warrior, Defensive Stance, true speed",
   "note": "Had no move either. He slams the shield's edge into the ground and braces behind it.",
   "ask": [
    "7. Ready for the game, with the two versions below? I recommend yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.646",
@@ -258,8 +380,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.646-stance-warrior-attack-slow.gif",
-  "title": "DRAFT: Warrior, Defensive Stance, slowed",
-  "note": ""
+  "title": "LIVE v0.651: Warrior, Defensive Stance, slowed",
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.646",
@@ -267,8 +390,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.646-stance-sword-warrior-attack-slow.gif",
-  "title": "DRAFT: Warrior, Defensive Stance with no shield, slowed",
-  "note": "The sword held across him as a guard."
+  "title": "LIVE v0.651: Warrior, Defensive Stance with no shield, slowed",
+  "note": "The sword held across him as a guard.",
+  "passed": true
  },
  {
   "version": "v0.646",
@@ -276,8 +400,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.646-stance-bare-warrior-attack-slow.gif",
-  "title": "DRAFT: Warrior, Defensive Stance with empty hands, slowed",
-  "note": "Forearms crossed in front of his face."
+  "title": "LIVE v0.651: Warrior, Defensive Stance with empty hands, slowed",
+  "note": "Forearms crossed in front of his face.",
+  "passed": true
  },
  {
   "version": "v0.646",
@@ -285,11 +410,13 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.646-sunder-warrior-attack.gif",
-  "title": "DRAFT: Warrior, Sunder (level 12 Cleave upgrade), true speed",
+  "title": "LIVE v0.651: Warrior, Sunder (level 12 Cleave upgrade), true speed",
   "note": "One heavy slanted chop instead of Cleave's wide swing.",
   "ask": [
    "8. Ready, together with Shield Sweep below? I recommend yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.646",
@@ -297,8 +424,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.646-sunder-warrior-attack-slow.gif",
-  "title": "DRAFT: Warrior, Sunder (level 12 Cleave upgrade), slowed",
-  "note": ""
+  "title": "LIVE v0.651: Warrior, Sunder (level 12 Cleave upgrade), slowed",
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.646",
@@ -306,8 +434,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.646-sweep-warrior-attack.gif",
-  "title": "DRAFT: Warrior, Shield Sweep (level 10 Shield Bash upgrade), true speed",
-  "note": "The shield swings across his whole front."
+  "title": "LIVE v0.651: Warrior, Shield Sweep (level 10 Shield Bash upgrade), true speed",
+  "note": "The shield swings across his whole front.",
+  "passed": true
  },
  {
   "version": "v0.646",
@@ -315,8 +444,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.646-sweep-warrior-attack-slow.gif",
-  "title": "DRAFT: Warrior, Shield Sweep (level 10 Shield Bash upgrade), slowed",
-  "note": ""
+  "title": "LIVE v0.651: Warrior, Shield Sweep (level 10 Shield Bash upgrade), slowed",
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.646",
@@ -328,7 +458,9 @@
   "note": "You were right about him sitting down: his kneeling legs were drawn but never showed. This is the same move with the knee showing.",
   "ask": [
    "9. Swap this in for the curled up one in the game now? I recommend yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.646",
@@ -337,7 +469,8 @@
   "lane": "animation",
   "file": "v0.646-salve-knee-ranger-attack-slow.gif",
   "title": "DRAFT: Ranger, Salve, really on one knee, slowed",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.642",
