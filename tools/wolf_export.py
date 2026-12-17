@@ -148,7 +148,7 @@ def build():
     for d, fr in M['skel']['b'].items():
         for k in KEYS: check(fr[k]['rows'], 'skel swing %s %s' % (d, k)); check_pal([fr[k]['rows']], M['skel']['pal'], 'skel swing ' + d)
     undead(M)
-    if os.environ.get('DRAFTS'): D = DCu.export(); D['sh'] = 7; two_legged(M, 'zealot', D, 'zealot ')   # M8 pilot, waiting on the owner
+    if os.environ.get('DRAFTS'): D = DCu.export(); D['sh'] = 7; D['ims'] = D.pop('ms'); two_legged(M, 'zealot', D, 'zealot ')   # M8 pilot, waiting on the owner
     return M
 
 

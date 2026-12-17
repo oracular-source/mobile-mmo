@@ -3,72 +3,69 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.629",
+   "version": "v0.633",
    "date": "2026-12-16",
    "lane": "art2",
-   "tag": "Chapel cult in 8 directions",
-   "file": "v0.629-zealot-walk.gif",
-   "title": "DRAFT: the fen zealot walking, 8 directions",
-   "note": "Not in the game. The down-left view is the picture you approved, flipped so the sickle is in his right hand. The rest is measured off it. He keeps the sickle in his right hand whichever way he turns.",
+   "tag": "Chapel cult, new looks",
+   "file": "v0.633-cult-new.gif",
+   "title": "DRAFT: the whole cult, redesigned",
+   "note": "Not in the game. Everyone now wears Malrec's parts: his black cloak, a coloured robe under it, a lined hood. Each has their own outline and their own small idle: the ember floats, the censer swings, a page turns, the Acolyte burns from the hem up. Gold starts at the deacon, so Malrec still outranks them all.",
    "ask": [
-    "Does he read in every direction? If yes, I'll have helpers do the other cultists (ashcaller, chanter, mender, summoner, deacon and the Ashen Acolyte), each with their own item and attack, and you get them all in one round."
+    "Which ones are a yes, and which need changing? You can answer by the number over their heads.",
+    "The deacon wears the most gold after Malrec, since he is Malrec's right hand. Keep it, or tone him down so Malrec stands out more? I'd keep it."
+   ],
+   "wide": true
+  },
+  {
+   "version": "v0.633",
+   "date": "2026-12-16",
+   "lane": "art2",
+   "tag": "Chapel cult, new looks",
+   "file": "v0.633-cult-today.png",
+   "title": "For comparison: the cult in the game today",
+   "note": "One robe in seven colours, beside Malrec.",
+   "wide": true
+  },
+  {
+   "version": "v0.633",
+   "date": "2026-12-16",
+   "lane": "art2",
+   "tag": "Chapel cult, new looks",
+   "file": "v0.633-zealot2-walk.gif",
+   "title": "DRAFT round 2: the zealot walking, 8 directions",
+   "note": "Not in the game. The sickle now tips away from him at the same slant in every direction, east and west included. Short ragged robe, torn black cape, and real legs, so he strides now.",
+   "ask": [
+    "Is the sickle right going east and west now? If yes, helpers draw everyone you pass in 8 directions."
    ]
   },
   {
-   "version": "v0.629",
+   "version": "v0.633",
    "date": "2026-12-16",
    "lane": "art2",
-   "tag": "Chapel cult in 8 directions",
-   "file": "v0.629-zealot-attack.gif",
-   "title": "DRAFT: the fen zealot's chop",
-   "note": "Not in the game. Up over his shoulder, down in an arc, then he drags the hook through you. Same timing as today.",
-   "ask": [
-    "Good, or does any side look off?"
-   ]
+   "tag": "Chapel cult, new looks",
+   "file": "v0.633-zealot2-stand.gif",
+   "title": "DRAFT: the zealot's idle",
+   "note": "He breathes and rolls the sickle in his hand. Plays in every direction."
   },
   {
-   "version": "v0.629",
+   "version": "v0.633",
    "date": "2026-12-16",
    "lane": "art2",
-   "tag": "Chapel cult in 8 directions",
-   "file": "v0.629-zealot-sickle.gif",
-   "title": "PICK: his sickle, today's (left) or rounder (right)",
-   "note": "He turns through all 8 directions. Today's resting sickle looks a bit like a small axe to me. The right one is the same sickle he swings with.",
-   "ask": [
-    "Left or right? I'd go right."
-   ]
+   "tag": "Chapel cult, new looks",
+   "file": "v0.633-zealot2-attack.gif",
+   "title": "DRAFT round 2: the zealot's chop",
+   "note": "Same chop and timing as before, now with a step into it and the cape flying back."
   },
   {
-   "version": "v0.629",
+   "version": "v0.633",
    "date": "2026-12-16",
    "lane": "art2",
-   "tag": "Chapel cult in 8 directions",
-   "file": "v0.629-zealot-ingame.mp4",
-   "title": "DRAFT: the fen zealot in a real fight",
-   "note": "The real game, true speed, with today's sickle. You jump from side to side on purpose, then he chases you. Not in your game yet.",
+   "tag": "Chapel cult, new looks",
+   "file": "v0.633-zealot2-ingame.mp4",
+   "title": "DRAFT round 2: the zealot in a real fight",
+   "note": "The real game, true speed. Not in your game yet.",
    "ask": [
-    "The undead each have a small idle now, but cultists stand dead still. Want one for them, like slow breathing and turning the sickle in his hand? I'd add it to the whole cult in the same round."
-   ]
-  },
-  {
-   "version": "v0.629",
-   "date": "2026-12-16",
-   "lane": "art2",
-   "tag": "Monsters in 8 directions",
-   "file": "v0.629-bride-swipe.mp4",
-   "title": "LIVE: the Weeping Bride's claws, one fast motion",
-   "note": "In the game, true speed. Her claws come out and swipe in one go, on all four sides. Claws, reach and damage are unchanged."
-  },
-  {
-   "version": "v0.629",
-   "date": "2026-12-16",
-   "lane": "art2",
-   "tag": "Monsters in 8 directions",
-   "file": "v0.629-bride-before-after.gif",
-   "title": "Before (left) and now (right)",
-   "note": "True speed. Before: she held her claws up for half a second, then swiped. Now nothing is held: out, up and across in about a quarter of a second.",
-   "ask": [
-    "Fast enough, or did it get too quick to see coming? I'd keep it."
+    "Should each cultist move in their own way too? The mender shuffling bent over, the deacon slow and heavy, the Acolyte gliding on its smoke. I'd do it: you could tell them apart even from far away."
    ]
   }
  ],

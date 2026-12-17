@@ -22,6 +22,7 @@ header p{margin:0 0 6px;color:var(--dim);max-width:62ch}
 h2.band{font:600 22px/1.2 Cinzel,serif;color:var(--bone);margin:22px 0 10px}
 .reel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;padding-bottom:16px}
 .clip{background:var(--slab);border-radius:10px;overflow:hidden;box-shadow:0 10px 30px #0008}
+.clip.wide{grid-column:1/-1}   /* "wide": true on a clip entry: the full width, for lineups (owner, Dec 16: small ones need zooming) */
 .clip img{display:block;width:100%;height:auto;image-rendering:pixelated;background:#000}
 .clip video{display:block;width:100%;max-height:80vh;background:#000}
 .clip>div{padding:14px 16px 18px}
@@ -74,7 +75,7 @@ const qbox=(src,about,card)=>{
     '<ol'+(done?'':' start="'+first+'"')+'>'+src.ask.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol></div>'};
 const media=c=>{const f=esc(c.file);return /\.(mp4|webm)$/i.test(c.file)?'<video src="'+f+'" controls playsinline preload="metadata"></video>':'<img src="'+f+'" alt="'+esc(c.title)+'" loading="lazy">'};
 // one clip card; extra = question boxes from cards linked to just this clip
-const clip=(c,extra)=>'<section class="clip">'+media(c)+'<div>'+meta(c)+'<h3>'+esc(c.title)+'</h3><p>'+esc(c.note)+'</p>'+qbox(c,c.title)+(extra||'')+'</div></section>';
+const clip=(c,extra)=>'<section class="clip'+(c.wide?' wide':'')+'">'+media(c)+'<div>'+meta(c)+'<h3>'+esc(c.title)+'</h3><p>'+esc(c.note)+'</p>'+qbox(c,c.title)+(extra||'')+'</div></section>';
 // a question card that isn't tied to any clip on the page: shown on its own, as before
 const loose=c=>'<section class="clip"><div>'+meta(c)+qbox(c,c.title,true)+'</div></section>';
 // lay out one section (Now or Earlier): rounds newest first; in each round, loose question cards first, then the clips,
