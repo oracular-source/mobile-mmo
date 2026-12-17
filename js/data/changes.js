@@ -3,6 +3,9 @@
 // Full history: the start screen shows the newest 4 days, changelog.html (linked from there) shows every day.
 // Never delete old days; add new ones at the top.
 const CHANGES=[
+  {date:'Dec 16',items:[
+    'The music is longer and every area sounds more like itself: new songs for Wolfwood and the rat tunnel, a church organ at the Ruined Chapel and a darker graveyard.'
+  ]},
   {date:'Dec 15',items:[
     'The Weeping Bride now turns, glides and attacks in every direction, with longer claws when she strikes.',
     'Tap to walk finds its way round small things: you no longer stop at gaps you do not fit through, like the one between the forge and the dog in Town 1.',

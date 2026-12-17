@@ -18565,5 +18565,82 @@
   "file": "v0.611-mus-town-f.mp4",
   "title": "Town music F: The Well",
   "note": "The risk. A new tune on a low fiddle, with a dulcimer turning round and round, a slow heartbeat drum, and two chords that don't belong together. A lute and flute warm up the middle."
+ },
+ {
+  "version": "v0.627",
+  "date": "2026-12-16",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "v0.627-stroll-town.mp4",
+  "title": "A stroll: Town",
+  "note": "A silent minute in the area, played behind its song on the Sound showcase."
+ },
+ {
+  "version": "v0.627",
+  "date": "2026-12-16",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "v0.627-stroll-crossroads.mp4",
+  "title": "A stroll: Crossroads",
+  "note": "A silent minute in the area, played behind its song on the Sound showcase."
+ },
+ {
+  "version": "v0.627",
+  "date": "2026-12-16",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "v0.627-stroll-tunnel.mp4",
+  "title": "A stroll: Rat tunnel",
+  "note": "A silent minute in the area, played behind its song on the Sound showcase."
+ },
+ {
+  "version": "v0.627",
+  "date": "2026-12-16",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "v0.627-stroll-graveyard.mp4",
+  "title": "A stroll: Sunken Graveyard",
+  "note": "A silent minute in the area, played behind its song on the Sound showcase."
+ },
+ {
+  "version": "v0.627",
+  "date": "2026-12-16",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "v0.627-stroll-wolfwood.mp4",
+  "title": "A stroll: Wolfwood",
+  "note": "A silent minute in the area, played behind its song on the Sound showcase."
+ },
+ {
+  "version": "v0.627",
+  "date": "2026-12-16",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "v0.627-stroll-chapel.mp4",
+  "title": "A stroll: Ruined Chapel",
+  "note": "A silent minute in the area, played behind its song on the Sound showcase."
+ },
+ {
+  "version": "v0.627",
+  "date": "2026-12-16",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "v0.627-stroll-dungeon.mp4",
+  "title": "A stroll: Dungeon 1",
+  "note": "A silent minute in the area, played behind its song on the Sound showcase."
  }
 ]

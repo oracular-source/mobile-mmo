@@ -31,6 +31,9 @@ Moved out of `docs/board.md` on Nov 24 to keep the board short (every chat reads
 | ~~**Settings cleanup**~~ (built v0.35, owner picked A: one Menu window with Spells and Settings tabs; Settings in four groups: Controls, Combat, Display, Game) | H | S | done |
 
 ## Older changelog
+- v0.609 Code: teammates see stealth, shields, poisons, arrows, song notes and heal numbers; Bard songs and Consecrate help the group at half strength (MP1, owner)
+- v0.608 Desk: smooth scrolling back (v0.607 made it jittery, owner); still things painted cheaply, picture identical to v0.606; FPS number shows on the PC minimap (OPT1, FPS1)
+- v0.606 Code: FPS counter in the minimap's corner; talks close 5 tiles off, start from the top, never repeat in the chat (FPS1, TLK1)
 - v0.603 Code: the wizard tutorial is live for every new character: Marrow first, banker last with a look inside the bank, nobody else talks during it (TU1, owner)
 - v0.604 Art 1: Warrior's Taunt bangs sword on shield in all 8 directions; Cleave and Whirlwind throw no sparks off his body (owner)
 - v0.602 Art 1: every Warrior skill has its own move in 8 directions; Throw Stone throws a real stone; Whirlwind spins from wherever he faces (P8b, owner's notes)

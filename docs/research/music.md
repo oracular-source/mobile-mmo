@@ -4,7 +4,21 @@
 
 **How it plays:** one place at a time, starting with town. A piece plays once, then a quiet gap, then again (owner OK'd gaps, Dec 15: constant background sound gets annoying). Music sits under the sounds and gets its own slider.
 
-**In the game (v0.621, all placeholders to build from, owner Dec 15):** Town 1 = B Lantern Light (the warm round 1 version); crossroads and rat tunnel = D; graveyard and crypt = F; Wolfwood and chapel = E (the town's tune gone wrong, near Malrec's cult); Dungeon 1 = C Old Bells (the Bellringer's). Neighbours that belong together share a piece, so it carries on as you walk through. Where each plays and its gap: `js/data/music.js`; the player: `js/music.js`. Level: about 7 dB under a sword hit at the sliders' 70. While it's being tested, players are asked once if they want it.
+**In the game (v0.627, second pass, owner Dec 16 17:17: "they all hold kind of the same vibe ... keep this overarching idea, but make it better", longer, each closer to its area):**
+
+| Area | Piece | What makes it that place |
+| --- | --- | --- |
+| Town 1 | Lantern Light | Warmest: harp, lute, flute; a fireside middle with two lutes and a hand drum; ends on a major chord |
+| Crossroads | Hearth After Dark | A walker's song; a flute answering from far down the road |
+| Rat tunnel | Under the Road | Plucked strings sneaking, drips, quick runs like rat feet; the crossroads' tune drifting down from above |
+| Graveyard, crypt | The Well | Slowest bass, tolling bell, heartbeat drum, the choir sings a verse; no warm part at all |
+| Wolfwood | The Hollow Pines | Low wooden flute, rolling lute, wood knocks, dry leaves, birds; twice it goes quiet and something howls |
+| Ruined Chapel | Lantern in the Fog | The town's tune over slipping chords, then as a hymn on an old organ |
+| Dungeon 1 | Old Bells | Deep bells, music box, the cult chanting to a slow march |
+
+**Family rules (every new piece follows them):** the same band; the far-off choir; a bass that creeps by half steps somewhere; the music box; one unexpected dark chord; and the **thread**, four falling notes from the start of the town's tune (E, D, C, A) that turn up at least once. Areas differ by their lead instrument, their rhythm and one sound of the place itself. Pieces run 2½ to 4 minutes: the tune comes round on a new instrument each time, with one or two new sections, not more notes.
+
+**How a piece is written:** `tools/music/zone1.py`, a list of sections (chords, how they're plucked, who sings the tune, what's held underneath). The held voices step aside by themselves when the tune leans on a half step. `tools/music/film_areas.py` films a stroll in each area for the showcase. Level: about 7 dB under a sword hit at the sliders' 70. While it's being tested, players are asked once if they want it.
 
 **How it's made:** `tools/music/band.py` holds the instruments (lute, harp, dulcimer, recorder, bowed strings, string and choir chords, music box, hand drum), all worked out in code; `tools/music/town.py` holds the tunes and saves finished audio files; `tools/music/film_town.py` puts a take over real town footage for the showcase. The game will play a finished file, so a phone does no extra work. Claude can't hear: each render prints its levels, length and clashing notes, and tuning was measured (within 4 cents).
 

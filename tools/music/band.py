@@ -25,7 +25,7 @@ class Mix:
     def string(s, t, m, vel=0.7, kind='lute', pan=0, dur=None):
         """kind: lute (gut pairs, warm), harp (long and round), dulcimer (steel pairs, bright). Notes ring on like real strings."""
         K = {'lute': dict(t60=4.2, damp=.2, br=.45, pos=.17, pair=2.5, oct=0, ln=3.0), 'harp': dict(t60=6.5, damp=.17, br=.32, pos=.4, pair=0, oct=0, ln=4.5),
-             'dulcimer': dict(t60=4.5, damp=.12, br=.65, pos=.12, pair=4, oct=.3, ln=3.6)}[kind]
+             'pizz': dict(t60=.9, damp=.3, br=.4, pos=.2, pair=0, oct=0, ln=1.0), 'dulcimer': dict(t60=4.5, damp=.12, br=.65, pos=.12, pair=4, oct=.3, ln=3.6)}[kind]
         m = midi(m) if isinstance(m, str) else m; f = hz(m); t += s.r.normal(0, .006); vel *= s.r.uniform(.9, 1.08); s.notes.append((round(t, 2), m, kind))
         ln = K['ln']; n = int(ln * SR); x = np.zeros(n); up = (110 / f) ** .45 if f > 110 else 1 # higher strings fade sooner
         for k in range(2 if K['pair'] else 1):
@@ -37,7 +37,7 @@ class Mix:
         x = filt(x, 'high', 60); x *= np.minimum(1, np.arange(n) / (.0015 * SR))
         if dur: e = int(dur * SR); r = int(.18 * SR); g = np.ones(n); g[e:e + r] = np.linspace(1, 0, max(0, min(r, n - e))); g[e + r:] = 0; x *= g
         x *= np.linspace(1, 0, n) ** .3; s.add(x / (np.abs(x).max() + 1e-9), t, vel * .5, pan, .3 if kind == 'lute' else .5)
-    def line(s, t0, spb, notes, inst='flute', vol=.3, pan=0, rev=.5, swell=1):
+    def line(s, t0, spb, notes, inst='flute', vol=.3, pan=0, rev=.5, swell=1, glide=.035):
         """One breath-led or bowed voice playing a tune: [(note or None, beats)]. Notes flow into each other."""
         tot = sum(b for _, b in notes) * spb + .6; n = int(tot * SR); f = np.zeros(n); a = np.zeros(n); t = np.arange(n) / SR; age = np.zeros(n); p = 0.0; last = None
         for nm, b in notes:
@@ -49,7 +49,7 @@ class Mix:
             else: f[i:j] = last or 69
             p += b * spb
         f[int((tot - .6) * SR):] = last or 69; f[f == 0] = last or 69
-        k = int(.035 * SR); w = np.hanning(k); w /= w.sum(); f = fftconvolve(np.pad(f, k, 'edge'), w, 'same')[k:-k]; w2 = np.hanning(int(.05 * SR)); w2 /= w2.sum(); a = np.maximum(0, fftconvolve(a, w2, 'same'))
+        k = int(glide * SR); w = np.hanning(k); w /= w.sum(); f = fftconvolve(np.pad(f, k, 'edge'), w, 'same')[k:-k]; w2 = np.hanning(int(.05 * SR)); w2 /= w2.sum(); a = np.maximum(0, fftconvolve(a, w2, 'same'))
         vib = np.clip((age - .28) / .5, 0, 1) * (.13 if inst == 'flute' else .17); rate = 4.9 if inst == 'flute' else 5.3
         ph0 = 2 * np.pi * np.cumsum(rate * (1 + .05 * np.sin(2 * np.pi * .31 * t))) / SR; f = f + vib * np.sin(ph0)
         F = 440 * 2 ** ((f - 69) / 12); ph = 2 * np.pi * np.cumsum(F) / SR; x = np.zeros(n)
@@ -88,6 +88,25 @@ class Mix:
         n = int(.6 * SR); u = np.arange(n) / SR; f = (78 if low else 130) * (1 + .5 * np.exp(-u / .02))
         x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-u / (.16 if low else .08)) + filt(s.r.normal(0, 1, n), 'low', 900) * np.exp(-u / .018) * .5
         s.add(x * np.minimum(1, u / .003), t + s.r.normal(0, .005), vel * .3, 0, .35)
+    def organ(s, t, d, m, vol=.1, pan=0, rev=.7):
+        """A small church organ: steady pipes at the note, the octaves and a fifth above, with a little wind at the start."""
+        m = midi(m) if isinstance(m, str) else m; n = int((d + .35) * SR); u = np.arange(n) / SR; f = hz(m); s.notes.append((round(t, 2), m, 'organ')); x = np.zeros(n)
+        for r, g in ((1, 1), (2, .5), (3, .16), (4, .2), (6, .05), (8, .05)):
+            if f * r < 6000: x += g * np.sin(2 * np.pi * f * r * 2 ** (s.r.normal(0, 2) / 1200) * u + s.r.uniform(0, 6))
+        x += filt(s.r.normal(0, 1, n), 'band', [max(200, f), max(900, f * 3)]) * np.exp(-u / .05) * .25
+        s.add(x * np.clip(u / .07, 0, 1) * np.clip((d + .35 - u) / .35, 0, 1) ** 1.3, t, vol, pan, rev)
+    def toll(s, t, m='D2', vel=.5, pan=0):
+        """A big old bell a long way off."""
+        m = midi(m) if isinstance(m, str) else m; f = hz(m) * 2; n = int(7 * SR); u = np.arange(n) / SR; s.notes.append((round(t, 2), m, 'toll')); x = np.zeros(n)
+        for r, g, d in ((.5, .7, 3.2), (1, .8, 2.2), (1.19, .45, 1.6), (1.5, .25, 1.1), (2, .5, .9), (2.67, .2, .45), (3.01, .15, .35), (4.1, .1, .2)): x += g * np.sin(2 * np.pi * f * r * u + r) * np.exp(-u / d)
+        s.add(x * np.minimum(1, u / .004), t, vel * .16, pan, 1.1)
+    def knock(s, t, vel=.4, f=620, pan=.3):
+        """A hollow wooden knock."""
+        n = int(.25 * SR); u = np.arange(n) / SR; x = np.sin(2 * np.pi * f * u) * np.exp(-u / .03) + .5 * np.sin(2 * np.pi * f * 1.52 * u) * np.exp(-u / .018) + filt(s.r.normal(0, 1, n), 'band', [400, 2500]) * np.exp(-u / .006) * .5
+        s.add(x * np.minimum(1, u / .001), t + s.r.normal(0, .005), vel * .16, pan, .6)
+    def shake(s, t, vel=.3, pan=-.4):
+        """Dry leaves in a hand: a soft shaker."""
+        n = int(.16 * SR); u = np.arange(n) / SR; s.add(filt(s.r.normal(0, 1, n), 'band', [2500, 6500]) * np.clip(u / .03, 0, 1) * np.exp(-u / .035), t + s.r.normal(0, .006), vel * .1, pan, .35)
     def done(s, room=2.4, lufs=-20, dark=3200):
         """Room echo, a gentle roll-off on top (warm, kind to phone speakers), level and fades."""
         n = int(room * 1.2 * SR); u = np.arange(n) / SR; out = np.zeros_like(s.dry); pre = int(.022 * SR)
@@ -102,7 +121,7 @@ class Mix:
         on = np.nonzero(np.abs(out).max(0) > .0015)[0][-1]; out = out[:, :on + 1] # end when the last echo has gone
         k = int(2.5 * SR); out[:, -k:] *= np.linspace(1, 0, k) ** 1.5; return out
 def tune(txt): return [(None if a == 'r' else a, float(b)) for a, b in (w.split(':') for w in txt.replace('|', ' ').split())]
-def save(x, path):
+def save(x, path, rate='128k'):
     import wave
     w = wave.open('/tmp/m.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1).T * 32767).astype('<i2').tobytes()); w.close()
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/m.wav', '-c:a', 'libmp3lame', '-b:a', '128k', path], check=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/m.wav', '-c:a', 'libmp3lame', '-b:a', rate, path], check=True)
