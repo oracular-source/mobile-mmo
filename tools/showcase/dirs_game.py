@@ -20,10 +20,10 @@ FIGHT = """([mob,wid,oh,W,H,N,FAR])=>{const G=__game,P=G.player;simState.busy=tr
   const m=G.arenaMob(mob,7,0,0),r=FAR||reachOf(m)-0.5;m.hx=m.x=P.x+dx/n*r;m.hy=m.y=P.y+dy/n*r;m.maxhp=m.hp=9999;m.state='chase';m.dir=dx>0?-1:1;m.threat={p:999,pet:0};P.target=m;
   const more=[];for(let k=1;k<=(window.MORE||0);k++){const an=Math.atan2(dy,dx)+k*Math.PI*2/(window.MORE+1),o=G.arenaMob(mob,7,0,0);o.ox=Math.cos(an)*22;o.oy=Math.sin(an)*20;o.maxhp=o.hp=9999;o.state='chase';o.dir=o.ox>0?-1:1;o.threat={p:999,pet:0};more.push(o)}const hold=()=>more.forEach(o=>{o.atk=99;o.hx=o.x=P.x+o.ox;o.hy=o.y=P.y+o.oy});hold();
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;out[v]=[];const seen=[],mx=dx/n*r/2,my=dy/n*r/2;let leap=null;const X0=P.x,Y0=P.y; // leap: a dash skill or a hop back travels to an enemy that stays put, filmed from where he started
-  const tick=()=>{m.atk=99;P.hp=maxHP(P.lvl);time+=1/30;update(1/30);hold();if(leap){m.x=leap[0];m.y=leap[1]}else{m.x=P.x+dx/n*r;m.y=P.y+dy/n*r}render()};
+  const blk=(ABI[window.SPELL]||{}).kind==='blink'&&!ABI[window.SPELL].back,cx=blk?dx/n*24:mx,cy=blk?dy/n*24:my;const tick=()=>{m.atk=99;if(window.QUIET&&pet)pet.atk=99;P.hp=maxHP(P.lvl);time+=1/30;update(1/30);hold();if(leap){m.x=leap[0];m.y=leap[1]}else{m.x=P.x+dx/n*r;m.y=P.y+dy/n*r}if(window.QUIET)floats.length=0;render()};
   for(let i=0;i<10;i++){P.gcd=9;tick()}floats.length=0;
-  for(let i=0;i<N;i++){if(i>=6&&(i-6)%(window.EVERY||28)===0){P.gcd=0;P.cds={};{const A0=ABI[window.SPELL||loadout[0]];if(window.SET)Object.assign(A0,window.SET);if(A0.dash||A0.back)leap=[m.x,m.y];if(window.PET){raisePet(AB.find(b=>b.kind==='pet').pet);pet.x=P.x+dx/n*window.PET;pet.y=P.y+dy/n*window.PET;parts.length=0}cast(A0,true)}}tick();const q=p8Pose(null,false);if(i>=6)seen.push(q?q.beat:'-');
-   g.drawImage(cv,Math.round((Math.round((leap?X0:P.x)+mx)-(W>>1)-camX)*S),Math.round((Math.round((leap?Y0:P.y)+my)-10-(H>>1)-camY)*S),W*S,H*S,0,0,W,H);out[v].push(c.toDataURL())}
+  for(let i=0;i<N;i++){if(i>=6&&(i-6)%(window.EVERY||28)===0){P.gcd=0;P.cds={};{const A0=ABI[window.SPELL||loadout[0]];if(A0.kind==='blink'&&!A0.back){leap=[P.x-dx/n*r,P.y-dy/n*r];m.x=leap[0];m.y=leap[1];m.dir=-m.dir;P.fx=dx/n||1e-9;P.fy=dy/n} /* a blink: he faces away and the enemy is left behind; the crop covers both ends */if(window.SET)Object.assign(A0,window.SET);if(A0.dash||A0.back)leap=[m.x,m.y];if(window.PET){raisePet(AB.find(b=>b.kind==='pet').pet);pet.x=P.x+dx/n*window.PET;pet.y=P.y+dy/n*window.PET;parts.length=0}cast(A0,true)}}tick();const q=p8Pose(null,false);if(i>=6)seen.push(q?q.beat:'-');
+   g.drawImage(cv,Math.round((Math.round((leap?X0:P.x)+cx)-(W>>1)-camX)*S),Math.round((Math.round((leap?Y0:P.y)+cy)-10-(H>>1)-camY)*S),W*S,H*S,0,0,W,H);out[v].push(c.toDataURL())}
   out[v+'_d']=seen.join('')+' '+P.p8v+' hit '+Math.round(m.maxhp-m.hp)}
  return out}"""
 def gif(fr, path, ms):
@@ -56,6 +56,7 @@ with sync_playwright() as p:
     try: pg.click('text=Play', timeout=1500)
     except Exception: pass
     pg.wait_for_timeout(800); pg.evaluate("()=>__game.enterZone('town')"); pg.wait_for_timeout(4000)
+    if os.environ.get('QUIET'): pg.evaluate('()=>{window.QUIET=1}')   # QUIET=1: no floating words, and a filmed pet only stands by
     pg.evaluate('n=>{window.MORE=n}', int(os.environ.get('MORE', 0)))   # MORE=2: that many extra enemies round him (area spells)
     pg.evaluate('([c,s])=>{window.CALM=c;window.SPELL=s[0];window.SET=s[1]?JSON.parse(s[1]):null;window.SONGS=s[2];window.PET=s[3];window.EVERY=s[4]}', [CALM, [os.environ.get('SPELL', ''), os.environ.get('SET', ''), os.environ.get('SONGS', ''), int(os.environ.get('PET', 0)), int(os.environ.get('EVERY', 0))]]); a = pg.evaluate(WALK, [CLS, WID, OH, w, h]); r = pg.evaluate(FIGHT, [MOB, WID, OH, W, H, N, FAR]); b.close()
 print(CLS, {k: v for k, v in r.items() if k.endswith('_d')}, errs)

@@ -604,13 +604,13 @@ function drainOver(){while(inv.over.length){const o=inv.over[0],it=ITEMS[o.id];
 function shroudStart(a){player.cast=null;player.tx=null;player.sit=false;player.fd=a.shroud;player.shroud=1;player.fdKeep=null;player.fdStand=0;player.fdStill=0;
   const on=fightingMe();
   on.forEach(m=>{m.shr={p:m.threat.p,pet:m.threat.pet};m.threat.pet+=m.threat.p+1;m.threat.p=0;if(!m.petT)m.petT=pet||pet2;floatText(m.x,m.y-26,'→ '+petName(),'#8fa384',0,'small')});
-  burst(player.x,player.y-4,a.col,12,true);
+  burst(player.x,player.y-4,a.col,12,true);selfSpell(player,'shroud',12); // drawn his own way: grave dust, no sparks (js/anim.js)
   log('You sink into a '+a.name+'.'+(on.length?' Your foes turn on your '+petName()+' for '+a.shroud+'s.':''),'#8fa384');}
 // Every tick while it's on (js/update.js): ends it when he gets up or the pet is gone, else keeps his new hate parked.
 function shroudTick(){if(!player.shroud)return;
   if(player.dead>0||!(player.fd>0)||!(pet||pet2)){shroudEnd(player.dead>0?'dead':!(pet||pet2)?'pet':'up');return}
   mobs.forEach(m=>{const s=m.shr;if(!s||m.dead||!m.threat||!(m.threat.p>0))return;s.p+=m.threat.p;m.threat.pet+=m.threat.p;m.threat.p=0})}
-function shroudEnd(why){if(!player.shroud)return;player.shroud=0;if(player.fd>0)player.fd=0;let n=0;
+function shroudEnd(why){if(!player.shroud)return;player.shroud=0;if(player.pose&&player.pose.ab==='shroud')player.pose=null; /* up at once */if(player.fd>0)player.fd=0;let n=0;
   mobs.forEach(m=>{const s=m.shr;if(!s)return;m.shr=null;if(m.dead||!m.threat||why==='dead')return;
     m.threat.p+=s.p;m.threat.pet=(pet||pet2)?s.pet:0;if(m.state==='chase')n++});
   if(why==='dead')return;
@@ -825,7 +825,7 @@ function applyAbilityCore(a,t,fromHide){
     if(a.buff==='stance'){player.stanceX=a.stanceX||0;player.stanceHit=a.stanceHit||0;player.retal=a.retal?at(a.retal,a)*meleeMult():0}
     if(a.shelter){player.hots=(player.hots||[]).filter(o=>o.id!=='shelter');player.hots.push({id:'shelter',name:'Divine Shelter',t:at(a.dur,a),next:1,heal:at(a.shelter,a)*mult,holy:0,holyAll:0})}
     if(a.wrath){player.wrathT=at(a.dur,a);player.wrath={dmg:at(a.wrath,a)*mult,r:a.wrathR}}
-    if(a.buff==='fshield')player.fsPet=a.onPet?1:0;if(a.val){player.bval=player.bval||{};player.bval[a.buff]=at(a.val,a)*mult}burst(player.x,player.y-6,a.col,12,true);if(a.buff==='stance'&&p8Own(CLS,'stance')){parts.length-=12;if(!logMute)stompDust(player,CLS)} /* a stamp and dust, no sparks; still rolled */log(a.name+' is on you'+durTxt(player.buffs[a.buff])+'.','#c8b07a');if(net.state==='on')netBuffAlly(a,player.buffs[a.buff]);} // multiplayer: group buffs land on players close by too
+    if(a.buff==='fshield')player.fsPet=a.onPet?1:0;if(a.val){player.bval=player.bval||{};player.bval[a.buff]=at(a.val,a)*mult}burst(player.x,player.y-6,a.col,12,true);if(a.id==='mshield'||a.id==='bones')selfSpell(player,a.id,12);if(a.buff==='stance'&&p8Own(CLS,'stance')){parts.length-=12;if(!logMute)stompDust(player,CLS)} /* a stamp and dust, no sparks; still rolled */log(a.name+' is on you'+durTxt(player.buffs[a.buff])+'.','#c8b07a');if(net.state==='on')netBuffAlly(a,player.buffs[a.buff]);} // multiplayer: group buffs land on players close by too
   else if(a.kind==='lifetap'){
     if(boltNew=spellBolt(player,t,a.beam,glowLv(a)))boltNew.tap=1;else beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});burst(t.x,t.y-6,a.beam,6);
     const dmg=Math.max(1,Math.round(abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult));hitMob(t,dmg,'direct',a.name);
@@ -889,7 +889,7 @@ function applyAbilityCore(a,t,fromHide){
     // Disengage hops backward, away from the nearest thing fighting you (or your target).
     if(a.back){const m=fightingMe().sort((x,y)=>dist(x,player)-dist(y,player))[0]||player.target;if(m&&!m.dead){const dx=player.x-m.x,dy=player.y-m.y,d=Math.hypot(dx,dy)||1;player.fx=dx/d;player.fy=dy/d}}
     const from=a.recoil?(fightingMe().sort((x,y)=>dist(x,player)-dist(y,player))[0]||player.target):null;
-    blink(a.range,a.back);burst(player.x,player.y-6,a.col,10,true);if(a.back&&p8Own(CLS,a.id))parts.length-=10; /* a hop, not magic: no sparks where he lands (owner, Dec 16); still rolled, so the sim is unchanged */
+    const ox=player.x,oy=player.y;blink(a.range,a.back);burst(player.x,player.y-6,a.col,10,true);if(a.id==='blink')selfSpell(player,'blink',10,{x:ox,y:oy});if(a.back&&p8Own(CLS,a.id))parts.length-=10; /* a hop, not magic: no sparks where he lands (owner, Dec 16); still rolled, so the sim is unchanged */
     // Recoil Shot (Ranger fork): a free shot at what you hopped away from, and it's snared.
     if(from&&!from.dead&&ABI.shoot){beams.push({x1:player.x,y1:player.y-8,x2:from.x,y2:from.y-6,t:0,col:'#9fd0d0'});hitMob(from,abVal(ABI.shoot,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-from.def.armor)*mult,'direct','Recoil Shot');if(!from.dead){from.snare=Math.max(from.snare||0,a.recoil*durMult(from));log(cap(from.def.name)+' is snared.','#9fd0d0')}}}
   else if(a.kind==='gate'){gateHome();}

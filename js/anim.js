@@ -299,6 +299,7 @@ function fxDraw(){
   fxo.forEach(f=>{
     if(f.k==='ice'){iceDraw(f,false);return}
     if(f.k==='stomp'){stompDraw(f,false);return}
+    if(f.k==='self'){selfDraw(f,false,false);return}
     if(f.k==='linger'){drawSprite(f.im,Math.round(f.x),Math.round(f.y)+1,f.dir,0,false);return}
     if(f.k==='crack'){const p=f.t/f.life;lx.fillStyle='#0e0b09';lx.globalAlpha=Math.max(0,1-p*p);
       f.seg.forEach(([cx,cy,len])=>{const n=Math.round(len*Math.min(1,p*4));for(let j=2;j<n;j++)lx.fillRect(Math.round(f.x+cx*j),Math.round(f.y+cy*j),1,1)});lx.globalAlpha=1}
@@ -331,7 +332,7 @@ function fxDrawLit(){
     boneGlow(bx,by,5+p*5,0.12+p*0.18);
     if(Math.random()<(0.3+p*0.5)*fk){const a=fr(0,6.3),r=fr(8,14);parts.push({x:bx+Math.cos(a)*r,y:by+Math.sin(a)*r,vx:-Math.cos(a)*r*2.5,vy:-Math.sin(a)*r*2.5,t:0,life:0.35,col:'#b48cff'})}
     drawBone(bx,by,(-0.6-p*0.7)*m.dir,12)}
-  fxo.forEach(f=>{if(f.k==='wake')wakeDraw(f);else if(f.k==='sink')sinkDraw(f);else if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='knife')knifeDraw(f);else if(f.k==='rvol')rockVolleyDraw(f);else if(f.k==='avol')arrowVolleyDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f);else if(f.k==='imp')impDraw(f);else if(f.k==='sbolt')boltDraw(f);else if(f.k==='mote')moteDraw(f);else if(f.k==='blood')bloodDrawn(f)});
+  fxo.forEach(f=>{if(f.k==='wake')wakeDraw(f);else if(f.k==='sink')sinkDraw(f);else if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='knife')knifeDraw(f);else if(f.k==='rvol')rockVolleyDraw(f);else if(f.k==='avol')arrowVolleyDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f);else if(f.k==='imp')impDraw(f);else if(f.k==='sbolt')boltDraw(f);else if(f.k==='mote')moteDraw(f);else if(f.k==='blood')bloodDrawn(f);else if(f.k==='self')selfDraw(f,false,true)});
   fxo.forEach(f=>{
     if(f.k==='bone'){const pos=q=>{const p=Math.min(1,q/f.life);return[f.x0+(f.tx-f.x0)*p,f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*14]};
       const p=Math.min(1,f.t/f.life),[bx,by]=pos(f.t);
@@ -509,9 +510,11 @@ function fireLights(G){const L=[];for(const g of G){if(!g.fire)continue;const ag
 // always. Returns true while it draws the double instead of the decoy. e: the decoy; o: another player, or nothing for you.
 const GHOST={go:0.3,shim:0.3};
 // His picture in violet: dark stays dark (so the outline still reads), light goes pale violet. Made once per picture.
-function ghostTint(im){if(im.gh)return im.gh;const c=document.createElement('canvas'),w=c.width=im.c.width,h=c.height=im.c.height,g=c.getContext('2d'),A=[[42,26,74],[150,112,214],[246,238,255]];
+function ghostTint(im){return im.gh||(im.gh=tintPic(im,[[42,26,74],[150,112,214],[246,238,255]]))}
+// Any picture in three colours, dark to light (A): the double's violet, a blink's pale blue.
+function tintPic(im,A){const c=document.createElement('canvas'),w=c.width=im.c.width,h=c.height=im.c.height,g=c.getContext('2d');
   g.drawImage(im.c,0,0);const D=g.getImageData(0,0,w,h),d=D.data;for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const l=Math.min(1,(d[i]*0.35+d[i+1]*0.4+d[i+2]*0.25)/170)*2,k=l<1?0:1,u=l-k;for(let j=0;j<3;j++)d[i+j]=A[k][j]+(A[k+1][j]-A[k][j])*u}
-  g.putImageData(D,0,0);const f=document.createElement('canvas');f.width=w;f.height=h;const q=f.getContext('2d');q.translate(w,0);q.scale(-1,1);q.drawImage(c,0,0);return im.gh=Object.assign({},im,{c:c,f:im.f===im.c?c:f})}
+  g.putImageData(D,0,0);const f=document.createElement('canvas');f.width=w;f.height=h;const q=f.getContext('2d');q.translate(w,0);q.scale(-1,1);q.drawImage(c,0,0);return Object.assign({},im,{c:c,f:im.f===im.c?c:f})}
 function ghostDraw(e,o,img){const cls=o?o.cls:CLS;if(!(e.t0>-99)||!p8Own(cls,'phantasm'))return false;const t=time-e.t0-PLAYER_DIRS[cls].arm.sk.phantasm.fx,w=o||player;
   if(t<0)return true;if(t>=GHOST.go+GHOST.shim)return false;
   if(t<GHOST.go){const q=t/GHOST.go,s=1-(1-q)*(1-q),pp=p8Pose(o,false),i8=pp?null:p8Img(w.p8v||(w.dir<0?'sw':'se'),o),one=(s,al)=>{const x=w.x+(e.x-w.x)*s,y=w.y+(e.y-w.y)*s;lx.globalAlpha=al;
@@ -549,6 +552,45 @@ function stompDraw(f,back){if(f.t<0)return;const o=f.o,C=['#a08c6c','#76664e','#
   f.S[f.v].forEach((s,j)=>{if(s[2]&&!f.ol)return;const y0=Math.round(f.y)+s[1];if(back!==(y0<f.y))return;
     for(let i=0;i<5;i++){if(p>0.6+(i*3%5)*0.09)continue;const d=[-1,-0.45,0.1,0.6,1.1][i],x=Math.round(f.x+s[0]+d*(2+4.5*out)),y=Math.round(y0-[0,2,3.2,1.2,0.2][i]*(0.4+0.9*out)),w=p<0.5&&i>0&&i<4?2:1; // a low heap that spreads
       lx.fillStyle=C[Math.min(2,(p>0.5?1:0)+(i+j)%2)];lx.fillRect(x,y,w,w)}})}
+// ---------- Four instant self spells in 8 directions (Art 1, Dec 16): Blink, Mana Shield, Grave Shroud, Bone Shield ----------
+// One small effect each, instead of the stock sparks. They start small at the level the spell is learned and grow in two steps up to the
+// level cap (selfStep 0, 1, 2). Looks only, no rolls; nothing happens unless the move is drawn (arm.sk[id]). o: you or a teammate.
+function selfStep(o,id){const a=clsAb(o.cls||CLS,id),l=a&&a.lvl||1,q=((o===player?player.lvl:+o.lv||l)-l)/Math.max(1,LEVEL_CAP-l);return q>=1?2:q>=0.4?1:0}
+const SELF_LIFE={blink:0.3,mshield:0.62,shroud:0.5,bones:1.25};
+// n: how many stock sparks were just thrown (still rolled, so the sim is unchanged; taken back here). from: where a blink left from.
+// wait: a teammate's effect waits for the move here; yours is held back by moveWait.
+function selfSpell(o,id,n,from,wait){if(!p8Own(o.cls||CLS,id))return;if(n)parts.length-=n;if(logMute)return;const W=PLAYER_DIRS[o.cls||CLS].arm.sk[id],f={k:'self',id:id,o:o,x:o.x,y:o.y,st:selfStep(o,id),t:wait?-(W.fx||0):0,life:SELF_LIFE[id]};
+  if(id==='blink'){if(!from||Math.hypot(o.x-from.x,o.y-from.y)<6&&!wait)return; // a wall right in front: he went nowhere
+    const G=p8Gear(o===player?null:o);if(!G)return;f.x=from.x;f.y=from.y;f.to=wait?null:{x:o.x,y:o.y};f.im=tintPic(p8Swing(G,!G.wid&&PLAYER_DIRS[G.cls].arm.ske.blink||W,o.p8v||(o.dir<0?'sw':'se'),0,3).im,[[30,52,92],[110,168,226],[240,250,255]])}
+  fxo.push(f)}
+// back: the half that lies behind him, drawn under everyone (js/render.js, with the ground circles). lit: after the lighting.
+function selfDraw(f,back,lit){if(f.t<0)return;const t=f.t,st=f.st,o=f.o,x=Math.round(o.x),y=Math.round(o.y),px=(X,Y,c,w,h)=>{lx.fillStyle=c;lx.fillRect(X,Y,w||1,h||1)};
+  // Blink: where he stood, his tucked shape in pale blue narrows from both sides to a thin line and is gone. Grows: a few pixels of light
+  // along the way he went, then a second, fainter shape half way.
+  if(f.id==='blink'){if(!lit)return;const one=(X,Y,q,al)=>{if(q<0||q>=1)return;const im=f.im,w=Math.max(0,Math.round(9*(1-q*q))),c=im.w>>1;lx.globalAlpha=al;lx.drawImage(im.c,c-w,0,w*2+1,im.h,Math.round(X)-w,Math.round(Y)+1-im.h+im.by,w*2+1,im.h);lx.globalAlpha=1};
+    one(f.x,f.y,t/0.2,0.5+0.1*st);const to=f.to;if(!to)return;const dx=to.x-f.x,dy=to.y-f.y;if(st>1)one(f.x+dx*0.5,f.y+dy*0.5,(t-0.04)/0.16,0.35);
+    if(st)for(let i=0;i<3+st;i++){const u=(i+1)/(4+st),q=t-u*0.14;if(q<0||q>0.14)continue;px(Math.round(f.x+dx*u),Math.round(f.y+dy*u)-8+(i%2?2:-2),q<0.07?'#f0faff':'#7dbbff')}return}
+  // Mana Shield: one thin blue line runs up round him from the ground as the orb goes up, stands a moment and fades into the two small
+  // ticks that show it's on (buffLook). First only the two sides; then it closes over his head; then a second short line of shine inside it.
+  if(f.id==='mshield'){if(!lit)return;const up=Math.min(1,t/0.18),al=t<0.3?1:Math.max(0,1-(t-0.3)/0.32),top=[0.62,1,1][st];lx.globalAlpha=al*0.9;
+    for(let k=0;k<=22;k++){const u=k/22;if(u>up*top||k%7===5)continue;const a=u*Math.PI,X=Math.round(Math.sin(a)*10),Y=Math.round(-9+Math.cos(a)*12),c=u>up*top-0.12&&t<0.2?'#e8f8ff':'#7dbbff';px(x-X,y+Y,c);if(X)px(x+X,y+Y,c)}
+    if(st>1)for(let k=0;k<4;k++){const a=Math.PI*(0.62+k*0.07);if(0.62+k*0.07<up)px(x-Math.round(Math.sin(a)*8),y-9+Math.round(Math.cos(a)*10),'#cfeaff')}
+    lx.globalAlpha=1;return}
+  if(lit)return;
+  // Grave Shroud: a low ring of grave dust pushed out from under him as he drops. Grows wider, then two thin wisps rise out of it.
+  if(f.id==='shroud'){const p=t/f.life,out=1-(1-p)*(1-p),n=6+st*2,C=['#8fa384','#6c7a66','#4b5449'];
+    for(let i=0;i<n;i++){const a=(i+0.5)/n*Math.PI*2,s=Math.sin(a);if(back!==(s<0)||p>0.65+(i*3%5)*0.08)continue;const r=6+(4+2*st)*out,X=Math.round(f.x+Math.cos(a)*r),Y=Math.round(f.y+s*r*0.4-(i%3)*out);
+      px(X,Y,C[Math.min(2,(p>0.45?1:0)+i%2)],p<0.5?2:1,p<0.5&&i%2?2:1)}
+    if(st>1&&!back)for(const s of[-1,1])for(let k=0;k<3;k++){const q=p*1.5-0.2-k*0.08;if(q<0||q>1)continue;lx.globalAlpha=0.8*(1-q);px(Math.round(f.x+s*8+Math.sin(q*5+k)*1.5),Math.round(f.y-2-q*13),'#a8bc9c',1,2);lx.globalAlpha=1}
+    return}
+  // Bone Shield: three bones, one for each hit it takes, come up out of the ground round him, go round him once and fade. Small
+  // finger bones first, then longer ones. The far ones pass behind him.
+  if(f.id==='bones'){const up=Math.min(1,t/0.16),al=Math.max(0,Math.min(1,(f.life-t)/0.25)),n=3+st;lx.globalAlpha=al;
+    for(let i=0;i<3;i++){const a=i*2.094+0.5+t*5,s=Math.sin(a);if(back!==(s<0))continue;const m=i%2?-1:1,X=x+Math.round(Math.cos(a)*11),Y=y-Math.round(1+6*up)+Math.round(s*4),P=[];
+      for(let k=0;k<n;k++)P.push([k,-k]);P.push([-1,0],[0,1],[n-1,-n],[n,1-n]); // a slanted shaft with two knuckles at each end
+      for(const[u,v]of P)px(X+m*(u-(n>>1))-1,Y+v,'#0b0a0f',3,1),px(X+m*(u-(n>>1)),Y+v-1,'#0b0a0f',1,3);
+      for(const[u,v]of P)px(X+m*(u-(n>>1)),Y+v,s<0?'#a89f88':u>=n-1?'#f6f0dc':'#d8d0b8')}
+    lx.globalAlpha=1}}
 // Throw Stone: seconds from the button to the stone leaving his hand (his wind-up), and in the air (owner, Dec 15: a real stone, not a line).
 const STONE_WAIT=0.28,STONE_FLY=0.18;
 function animPlayer(a,t){if(logMute||!a)return;

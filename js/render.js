@@ -498,7 +498,8 @@ function p8Pose(e,moving){const o=e||player,q=o.pose;if(typeof PLAYER_DIRS==='un
   const sh=!o.cast&&p8Sheath(o,e,moving);if(sh)return sh;if(!q||o.cast)return null;
   const G=p8Gear(e),A=G&&G.A;let W=A&&(!G.wid&&A.ske&&A.ske[q.ab]||A.sk&&A.sk[q.ab]||(q.k==='main'&&G.wid?A.sw:A.mv&&A.mv[q.k]));if(!W)return null;if(W.no&&!G.ol)W=W.no; /* no: the same move with no shield on his arm */ // sk: a skill's own move, by ability id (tools/player_dirs_skills.py)
  let t=time-q.t0,i=0;if(t<0)return null;
-  while(i<W.T.length&&t>=W.T[i])t-=W.T[i++];if(i>=W.T.length)return null;
+  while(i<W.T.length&&t>=W.T[i])t-=W.T[i++];if(i>=W.T.length){if(!W.lie||!(o.fd>0))return null;i--} // lie: he stays in the last beat for as long as he's down (Grave Shroud)
+ 
   p8Aim(o,e,W.free);const v=W.turn?P8_KEYS[(P8_KEYS.indexOf(q.v)+W.turn[i])&7]:q.v; // turn: he spins, so many eighths round on each beat; free: from the way he already faces, not toward the target (Whirlwind)
   const f=Math.floor((o.walk||0)*6)%4,leg=moving?(f===1?1:f===3?2:0):W.v[v].b[i].l,lk=G.lk,
     k='p8s|'+G.cls+G.set+(G.lute||'')+'|'+q.k+(A.sk&&A.sk[q.ab]?q.ab:'')+'|'+v+i+leg+'|'+lk.chest+lk.head+lk.legs+'|'+G.wid+'|'+G.ol+'|'+(G.hip||''),P=IMG[k]||(IMG[k]=p8Swing(G,W,v,i,leg));
@@ -1406,7 +1407,7 @@ function renderFrame(){
   const gAll=grounds.filter(g=>!(g.show>time)),tAll=traps.slice();if(net.state==='on')peers.forEach(p=>{if(p.z!==zoneId)return;(p.grounds||[]).forEach(g=>gAll.push(g));(p.traps||[]).forEach(q=>tAll.push(q))});
   gAll.forEach(g=>{if(g.fire){fireGround(g);return}if(g.t<3&&Math.floor(time*6)%2)return;if(g.holy){holyDraw(g);return}lx.fillStyle=g.col;for(let a=0;a<48;a++){if((a+Math.floor(time*4))%4===0)continue;const an=a/48*Math.PI*2;lx.fillRect(Math.round(g.x+Math.cos(an)*g.r),Math.round(g.y+Math.sin(an)*g.r*0.6),1,1)}});
   // Venom Totem: a little carved post in the middle of its ring. Spike Traps: grey spikes on the ground.
-  fxo.forEach(f=>{if(f.k==='ice')iceDraw(f,true);else if(f.k==='stomp')stompDraw(f,true)}); // Frost Nova's far spikes and the dust behind a stamping Warrior, under everyone (js/anim.js)
+  fxo.forEach(f=>{if(f.k==='ice')iceDraw(f,true);else if(f.k==='stomp')stompDraw(f,true);else if(f.k==='self')selfDraw(f,true,false)}); // Frost Nova's far spikes and the dust behind a stamping Warrior, under everyone (js/anim.js)
   gAll.forEach(g=>{if(!g.totem)return;const x=Math.round(g.x),y=Math.round(g.y);lx.fillStyle='#0b0a0f';lx.fillRect(x-2,y-9,4,10);lx.fillStyle='#6e4a2a';lx.fillRect(x-1,y-8,2,8);lx.fillStyle=Math.floor(time*3)%2?'#7a9a3a':'#9be37a';lx.fillRect(x-1,y-9,2,2)});
   tAll.forEach(tr=>{const x=Math.round(tr.x),y=Math.round(tr.y);lx.fillStyle='#8d8692';for(let i=-3;i<=3;i+=2)lx.fillRect(x+i,y-1-((i+3)%4?0:1),1,2);lx.fillStyle='#4a3b33';lx.fillRect(x-4,y+1,9,1)});
   // Trees in view join the depth sort (v0.30): whoever stands north of a trunk is drawn first, so the crown covers them.
@@ -1439,7 +1440,7 @@ function renderFrame(){
       // Perfect Split's palm). Classes without the lying frames keep the old crouch.
       const pim=playerImg(),P0=pim&&pim.poses;
       if(player.fd>0)player.fdWas=1;else if(player.fdWas){player.fdWas=0;if(!(player.dead>0))monkRise(player,P0,player.fdRise)}
-      const pp=player.sit?null:player.fd>0?(P0&&P0.fdl?playerPose(pim)||monkLie(player,P0):null):!riding()&&p8Pose(null,moving)||playerPose(pim),wf=walkFrame(pim,player.walk,moving&&!player.sit);
+      const pp=player.sit?null:player.fd>0?(P0&&P0.fdl?playerPose(pim)||monkLie(player,P0):player.shroud&&p8Own(CLS,'shroud')&&p8Pose(null,false)||null):!riding()&&p8Pose(null,moving)||playerPose(pim),wf=walkFrame(pim,player.walk,moving&&!player.sit);
       const dir0=player.dir;if(pp&&!pp.p8&&!player.cast&&player.pose&&player.pose.face)player.dir=player.pose.face; // an attack faces what it hits while you run the other way (put back below)
       const lo=pp&&leapOff(player)||{dx:0,dy:0}; // a Monk's leap: drawn back toward where he jumped from for its first frames
       // Shadow under the feet: the feet column measured from the standing picture, mirrored when facing left.
