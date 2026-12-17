@@ -38,7 +38,7 @@ function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
   if(m.def.death==='bones'){if(m.type==='boss1')sfxMove('king_crumble',m);boneCollapse(m,img);return}
   const sr=m.def.float?3:Math.max(4,Math.round(img.w/2.4)); // the same shadow it had standing
   if(m.def.death==='flip'&&MOB_DEATH_IMG[m.def.img]){const k=m.def.img,vs=[k,k+'_2',k+'_3'].filter(v=>MOB_DEATH_IMG[v]),D=MOB_DEATH_IMG[vs[Math.floor(Math.random()*vs.length)]]; // a monster may have 2 more deaths, picked at random (looks only, so Math.random, not the game's dice)
-    if(m.def.end){malCands(m).forEach((o,j)=>{if(o.up)fxo.push({k:'candback',o:o,x:m.x,y:m.y,t:-j*0.07,life:1.1,z:zoneId})});if(m.mf&&m.mf.o)m.mf.o.forEach(o=>burst(o.x,o.y-o.h,'#ff8a3c',10,true))} // his fires and candles go out with him
+    if(m.def.end){run.malStage=4;malCands(m).forEach((o,j)=>{const F=m.mf||{},d=F.dr&&F.dr[j],C=!d&&F.p2>=0&&malCandAt(m,F,o,j);if(o.up)fxo.push({k:'candback',o:o,x:d?d.x:C?C.x:m.x,y:d?d.y+10:C?C.y-C.h+10:m.y,t:-j*0.07,life:1.1,z:zoneId})});if(m.mf&&m.mf.o)m.mf.o.forEach(o=>burst(o.x,o.y-o.h,'#ff8a3c',10,true))} // his fires and candles go out with him
     if(m.def.end)fxo.push({k:'dim',x:m.x,y:m.y,t:0,life:2.6}); // Malrec: the room dims as he falls (owner, Nov 28)
     fxo.push({k:'flip',D:D,x:m.x,y:m.y+1-(m.def.float?6:0),dir:m.dir,iw:img.w,sr:m.def.shadow||sr,sy:m.y,fl:!!m.def.float,t:0,life:D.stay?Infinity:deathLife(D),stay:D.stay,type:m.type,z:zoneId});return} // stay: Malrec's empty robes lie there through the finale (owner, Nov 30) until you leave or he is back // a family death drawn as frames (rats, beetles, boar, wisp, cultists); a floating wisp dies where it hovers
   // The Prior and the Bellringer, killed for good in the finale: they leave the way they left at half health (sinking
@@ -176,7 +176,7 @@ function castFrame(m){const C=MOB_CAST_IMG[m.def.img];if(!C)return null;
 // on the same tick, so damage, timing and the sim are untouched. Your hurt number waits for the strike frame (the smear's
 // length, mobHurtWait). The Weeping Bride is the one exception (owner, Dec 16): claws out and swipe in one fast motion. ?eatkt=0 shows the old timing.
 const EATKT=!/[?&]eatkt=0\b/.test(location.search);
-const EATK_T={boss1:[0.81,0.05,0.08,0.16],malrec:[0.63,0.12,0.09,0.14],prior:[0.66,0.05,0.08,0.16],bellringer:[0.73,0.05,0.08,0.15],
+const EATK_T={boss1:[0.81,0.05,0.08,0.16],malrec:[0.63,0.2,0.08,0.22],prior:[0.66,0.05,0.08,0.16],bellringer:[0.73,0.05,0.08,0.15],
   gnaw:[0.54,0.05,0.08,0.12],greyfang:[0.62,0.06,0.16,0.16],oldscar:[0.33,0.05,0.08,0.11],skel:[0.48,0.05,0.08,0.11],boar:[0.37,0.05,0.08,0.12],ironshell:[0.58,0.05,0.08,0.14],bride:[0.16,0.08,0.08,0.12],dead:[0.54,0.05,0.08,0.14], // heavy
   wolf:[0.31,0.05,0.07,0.11],zealot:[0.39,0.05,0.07,0.13],ashcaller:[0.33,0.05,0.07,0.12],chanter:[0.39,0.05,0.07,0.13],deacon:[0.42,0.05,0.1,0.07],mender:[0.35,0.05,0.07,0.12],
   summoner:[0.33,0.05,0.07,0.12],acolyte:[0.39,0.05,0.07,0.13],brat:[0.51,0.05,0.07,0.12],palerat:[0.51,0.05,0.07,0.12], // mid

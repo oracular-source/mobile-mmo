@@ -1,6 +1,7 @@
 """Films a scene from the real game frame by frame at 30 fps, for the showcase (docs/media/clips, owner Nov 27).
 Run from the repo root: python3 tools/showcase/film.py skel [clean]   (clean = no floating numbers, for the public showcase; scenes: skel, king, throw, crowd, howl; add new ones to SETUP)
 Frames land in /tmp/film/<scene>NNN.png (FILM_OUT=<folder> to use another); crop and join them into a GIF with Pillow (see the showcase notes in docs/board.md).
+W.nums=1: draw the floating numbers on a cropped film, big enough to read.
 W.crop=[w,h] in a scene saves only that many game pixels round W.focus, one image pixel per game pixel (long scenes film in seconds).
 The game loop is paused (simState.busy) and stepped by hand, so every clip plays at true speed however slow the machine is."""
 import asyncio,base64,sys
@@ -306,7 +307,7 @@ AREA['belltoll']='graveyard';CLASS['belltoll']='druid'
 # at walking speed: he looks a second ahead and takes the clearest way (DODGE), so a clip also shows the moves can be walked through.
 _DODGE="""P.lvl=15;P.maxhp=P.hp=400;const m=G.mobs.find(m=>m.type==='malrec');G.mobs.forEach(o=>{if(o!==m)o.dead=true});W.hits=0;W.god=1;W.focus={x:272,y:104};W.crop=[272,172];
 const pr=[0,0];const DODGE=f=>{if(P.dead)return;const F=m.mf,C=[];if(!F)return;const dr=[(F.r[0]-pr[0])*30,(F.r[1]-pr[1])*30];pr[0]=F.r[0];pr[1]=F.r[1];if(f%4)return;
-  const mv=F.mv,out=mv&&mv.t>malPull(mv)*0.6,lap=mv?MFT[mv.k].lap:3;let best=null;
+  const mv=F.mv,out=mv&&mv.t>malPull(mv)*0.6,lap=mv?F.lapN||MFT[mv.k].lap:3;let best=null;
   for(let k=-1;k<16;k++){const a=k*Math.PI/8,vx=k<0?0:Math.cos(a)*34,vy=k<0?0:Math.sin(a)*34;let near=40;
     for(let h=0.1;h<1.05;h+=0.1){const x=P.x+vx*h,y=P.y+vy*h;if(out)for(let i=0;i<F.o.length;i++){const p=i>>1,r=Math.max(15,F.r[p]+dr[p]*h),q=F.a[p]+(i&1)*Math.PI+(p?-1:1)*6.283/lap*h;near=Math.min(near,Math.hypot(x-m.x-r*Math.cos(q),y-m.y-2-r*malSq(r)*Math.sin(q)))}}
     const x=P.x+vx*0.4,y=P.y+vy*0.4;if(Math.hypot((x-m.x)/1.2,y-m.y)<22||x<170||x>374||y<70||y>172)near-=60;
@@ -317,13 +318,12 @@ SETUP['malpray']=_DODGE+"run.malStage=0;m.entSeen=0;P.x=272;P.y=180;P.tx=null;W.
 SETUP['malone']=_DODGE+"up();m.x=272;m.y=99;P.x=278;P.y=125;malF(m).sc=6;m.bolt=99;m.wakes=2;W.n=560;P.target=null;each(f=>DODGE(f));"
 SETUP['malbreak']=_DODGE+"up();m.x=272;m.y=99;P.x=278;P.y=132;m.bolt=99;W.n=260;W.acts=[[30,()=>{m.hp=m.maxhp*0.49}]];"
 # maltwo: the Warrior fights back (he can be hit all through the second half); his health is walked down so the candles go out one by one.
-SETUP['maltwo']=_DODGE+("up();m.x=272;m.y=99;P.x=278;P.y=126;m.bolt=99;m.maxhp=99999;m.hp=m.maxhp*0.499;W.pre=0;W.n=800;W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===CLASS_WEAPON[CLS][0]&&ITEMS[k].look===2);"
-  "each(f=>{P.target=m;if(f>150)m.hp=Math.max(m.maxhp*0.04,m.hp-m.maxhp*0.00085);const mv=m.mf&&m.mf.mv;if(mv&&mv.t>0.5)DODGE(f);else if(dist(P,m)>26){if(f%8===0){P.tx=m.x+5;P.ty=m.y+24}}else{P.tx=null;if(f%42===0){P.gcd=0;P.cds.strike=0;cast(ABI.strike,true)}}});")
+SETUP['maltwo']=_DODGE+("up();m.x=272;m.y=99;P.x=278;P.y=124;m.bolt=99;m.maxhp=99999;m.hp=m.maxhp*0.51;W.nums=1;W.n=860;W.focus={x:272,y:100};W.crop=[230,172];W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===CLASS_WEAPON[CLS][0]&&ITEMS[k].look===2);"
+  "each(f=>{P.target=m;if(f===24)m.hp=m.maxhp*0.499;if(f>190)m.hp=Math.max(m.maxhp*0.04,m.hp-m.maxhp*0.00085);const mv=m.mf&&m.mf.mv;if(mv&&mv.t>0.5)DODGE(f);else if(dist(P,m)>27){if(f%8===0){P.tx=m.x+5;P.ty=m.y+24}}else{P.tx=null;if(f%40===10){P.gcd=0;P.cds.strike=0;cast(ABI.strike,true)}}});")
 SETUP['maldie']=_DODGE+"up();m.x=272;m.y=99;P.x=290;P.y=122;m.bolt=99;m.hp=m.maxhp*0.49;W.pre=170;W.n=210;W.focus={x:272,y:92};W.crop=[210,124];W.acts=[[25,()=>killMob(m)]];"
-# malfire / malfirecoal: his fires close up, at rest, snapping and starting the sweep; coal = the other take (a dark burning coal inside).
+# malfire: his fires close up: at rest, thrown by each arm in turn, the start of the sweep.
 SETUP['malfire']=_DODGE+"up();m.x=272;m.y=99;P.x=286;P.y=126;malF(m).sc=4;m.bolt=99;m.wakes=2;W.focus={x:272,y:94};W.crop=[170,120];W.n=260;P.target=null;each(f=>DODGE(f));"
-SETUP['malfirecoal']=SETUP['malfire']+'MAL_FIRE.coal=1;'
-for _k in ('malfire','malfirecoal','malpray','malone','malbreak','maltwo','maldie'): AREA[_k]='dungeon1_f2'; CLASS[_k]='warrior'; VIEW[_k]=(1200,1500,1)
+for _k in ('malfire','malpray','malone','malbreak','maltwo','maldie'): AREA[_k]='dungeon1_f2'; CLASS[_k]='warrior'; VIEW[_k]=(1200,1500,1)
 # The chapel cult's new looks in the game (Art 2, Dec 16). cultline: all six idling in the chapel; cultfight: a real camp against a Warrior;
 # tallow: Brother Tallow, Ember Brand under you, a wisp born from his hands, his Ember Bolt as you step off, his death. cultcheck: every picture of every one, for checking.
 _chap="P.tx=null;W.god=1;{const _A=curArea();AREA_TINT[_A.tint]=Object.assign({},AREA_TINT[_A.tint],{amb:0.78})}"  # lifted a little so the looks read
@@ -370,7 +370,7 @@ async def main(scene):
       for(let i=0;i<W.n;i++){if(W.god)P.hp=P.maxhp;if(W.hold)G.mobs.forEach(m=>{if(!m.dead)m.root=99});if(i===W.at&&W.act)W.act();
         (W.acts||[]).forEach(([f,fn])=>{if(f===i)fn()});(W.casts||[]).forEach(([f,id,tier,crit])=>{if(f===i){P.gcd=0;P.cds[id]=0;P.mp=999;P.target=W.focus&&G.mobs.find(m=>!m.dead)||P.target;impForce=tier==null?null:{tier:tier,crit:crit};cast(ABI[id],true);impForce=null}});time+=dt;update(dt);if(W.clean)floats.length=0;render();
         if(W.crop){const k=W.k||(W.k=document.createElement('canvas')),g=(k.width=W.crop[0],k.height=W.crop[1],k.getContext('2d'));g.imageSmoothingEnabled=false;
-          g.drawImage(cv,Math.round((W.focus.x-W.crop[0]/2-camX)*S),Math.round((W.focus.y-W.crop[1]/2-camY)*S),W.crop[0]*S,W.crop[1]*S,0,0,W.crop[0],W.crop[1]);out.push(k.toDataURL())}
+          g.drawImage(cv,Math.round((W.focus.x-W.crop[0]/2-camX)*S),Math.round((W.focus.y-W.crop[1]/2-camY)*S),W.crop[0]*S,W.crop[1]*S,0,0,W.crop[0],W.crop[1]);if(W.nums)floats.forEach(f=>{if(f.t<0)return;const p=f.t/f.life;g.globalAlpha=p<0.65?1:Math.max(0,1-(p-0.65)/0.35);g.font='700 9px ui-monospace,Menlo,monospace';g.textAlign='center';g.lineWidth=2;g.strokeStyle='#000';const X=Math.round(f.x-W.focus.x+W.crop[0]/2),Y=Math.round(f.y-12*(1-(1-p)*(1-p))-W.focus.y+W.crop[1]/2);g.strokeText(f.txt,X,Y);g.fillStyle=f.col;g.fillText(f.txt,X,Y)});g.globalAlpha=1;out.push(k.toDataURL())}
         else out.push(cv.toDataURL())}
       return out}'''.replace("scene==='crowd'","true")
     shots=await pg.evaluate(js)

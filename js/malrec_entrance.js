@@ -3,11 +3,12 @@
 // How it works (frames and numbers in js/data/malrec_entrance.js):
 // - Dungeon 1 floor 2 ('d2') only, once per run (run.malStage, reset on a fresh run in enterZone). The sanctum's candles
 //   and the altar are left out of the area's baked light (area.js) and drawn live here once lit, so they can start dark.
-// - While he prays (m.ent.st 'pray') he is untargetable, takes no damage, doesn't wander or notice anyone, and his deacons
+// - While he prays (m.ent.st 'pray') he can be picked and hit like anyone (owner, Dec 17: "able to be
+//   attacked the whole time"; the first hit wakes him), doesn't wander or notice anyone, and his deacons
 //   (m.entHold) stand with him. Nothing pauses: the rest of the game runs on.
 // - Any player within MALREC_ENTRANCE.near (3.5 tiles; his aggro is 70) starts it: you, or another player on the host's
-//   phone (the host decides, per player id). Hitting a deacon starts it too. The entrance plays ~3 s (still untargetable,
-//   no moving or attacking), then he and his deacons turn on whoever woke him.
+//   phone (the host decides, per player id). Hitting a deacon starts it too. The entrance plays ~3 s (he can be hit, but doesn't move
+//   or attack yet), then he and his deacons turn on whoever woke him.
 // - Die and come back in the same run: run.malStage is 4, so he's already standing and the candles are lit.
 // - Guests: the host sends a 'malent' tell (net.js), so they see him rise on their copy. A guest who arrives after he
 //   rose and went home (the host died) sees him praying in the dark until the fight starts again (known gap).
@@ -24,8 +25,8 @@ function malrecEntTag(A){if(A.id!=='dungeon1_f2')return;const C=MALREC_ENTRANCE.
     A.lights.concat(A.flames).forEach(l=>{if(l.ent==null&&l.x>=x0&&l.x<=x1&&l.y>=y0&&l.y<=y1)l.ent=c[2]})})}
 // Is this tagged light or flame burning yet?
 function malEntLit(l){return (run.malStage|0)>=l.ent}
-// Live lights for render.js: the lit sanctum candles (kept out of the bake) and his lantern (low while he prays, flaring
-// as he rises, then his steady glow).
+// Live lights for render.js: the lit sanctum candles (kept out of the bake) and his own glow (none
+// until his fires catch; owner, Dec 17), then steady.
 function malrecEntLights(){const A=curArea();if(!A||A.id!=='dungeon1_f2')return [];const E=MALREC_ENTRANCE,out=A.lights.filter(l=>l.ent&&malEntLit(l)&&!(l.cand&&l.cand.up));
   mobs.forEach(m=>{if(m.dead||!m.def.end)return;let r=0;
     if(m.ent)r=m.ent.st==='pray'?E.pray:mentLamp(MALREC_ENTRANCE.rise,m.ent.t);
@@ -43,7 +44,6 @@ function malrecEntTick(m,dt){
   if(!m.entSeen){m.entSeen=1;if(zoneId==='d2'&&!((run.malStage|0)>0)&&(!m.mirror||m.state==='idle')){m.ent={st:'pray',t:0};
     if(!m.mirror&&m.sp&&m.sp.group)mobs.forEach(o=>{if(o!==m&&!o.dead&&o.sp&&o.sp.group===m.sp.group)o.entHold=m})}}
   const e=m.ent;if(!e)return false;
-  if(player.target===m)player.target=null;
   if(m.mirror){ // a guest's copy: the host decides; the host's tell starts the rise (malrecEntGuest)
     if(e.st==='pray'){e.t+=dt;if(m.state==='chase'||m.hp<m.maxhp){m.ent=null;run.malStage=4}}else malEntRise(m,e,dt);
     return false}
@@ -74,5 +74,5 @@ function malrecEntGuest(m){if(!m.ent)m.ent={st:'pray',t:0};malEntStart(m,null)}
 // and his two fires catch, and only then he turns round; the eye opens last, looking at you.
 function malrecEntDraw(m){const e=m.ent;if(!e)return false;const P=MALREC_ENTRANCE.pose,t=e.st==='pray'?-1:e.t,at=k=>malEase((t-P[k][0])/(P[k][1]-P[k][0])),u=at('rise'),a=at('arms'),L=(x,y)=>Math.round(x+(y-x)*a),
     br=t<0&&Math.sin(time*1.6)>0.3?1:0,th=180-Math.round(6*at('turn'))*30,bow=th===180?Math.round(4*(1-at('head'))):0,cr=Math.round(8*(1-u))+br;
-  const p=m.malP=malPic(th>0?{th:th,bow:bow,cr:cr,fold:a<=0?1:0,up:[L(13,21),L(-24,-35),L(9,13)]}:{eye:t<P.eye?0:t<P.eye+0.1?0.5:1,up:[21,-35,13]});
+  const p=m.malP=malPic(th>0?{th:th,bow:bow,cr:cr,fold:a<=0?1:0,up:[L(13,21),L(-24,-35),L(9,13)]}:{ly:1,eye:t<P.eye?0:t<P.eye+0.1?0.5:1,up:[21,-35,13]});
   shadow(m.x,m.y,17);drawPose(p,m.x,m.y+1,m.dir);return true}

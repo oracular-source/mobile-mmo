@@ -624,9 +624,9 @@ function riseDead(m,dt){if(!inWater(m))return;m.riseCd=(m.riseCd===undefined?RIS
 const LIE={r:56,up:0.9}; // owner Dec 14 15:25: waiting dead rise out of what we already have (render.js lieDraw)
 // GD1 (Dec 14): a corpse waiting right below an open grave (fresh_dig) climbs out of that grave instead of a hole in the floor.
 const graveAt=m=>{if(m._gr===undefined){const A=curArea(),tx=Math.floor(m.hx/T),ty=Math.floor(m.hy/T)-1;m._gr=!!A&&A.objs.some(o=>o.kind==='fresh_dig'&&o.y===ty&&tx>=o.x&&tx<o.x+o.w)}return m._gr};
-// Not there to be picked yet: Malrec praying (ent), or a corpse still under the water, the floor or in its grave. Next, Tab, taps
+// Not there to be picked yet: a corpse still under the water, the floor or in its grave. Next, Tab, taps
 // and auto-target skip them, so Auto never swings at empty ground and gives the scare away. Bone heaps show, so they count.
-const unseen=m=>!!(m.ent||m.lying&&m.def.img!=='skel'&&m.def.death!=='bones');
+const unseen=m=>!!(m.lying&&m.def.img!=='skel'&&m.def.death!=='bones');
 function lieUp(m){if(!m.lying)return;m.lying=0;m.getUp=LIE.up;lieRiseFx(m)}
 function lieRiseFx(m){m.getUp0=time;m.getUp=LIE.up;const skel=m.def.img==='skel'||m.def.death==='bones';
   const tx=Math.floor(m.x/T),ty=Math.floor(m.y/T),A=curArea(),wet=!!(A&&A.slow&&A.slow[ty*A.w+tx]);burst(m.x,m.y-4,skel?'#cfc6ae':wet?'#9fd8c0':'#6e6458',12,true);floatText(m.x,m.y-20,'rises','#9fd8c0');

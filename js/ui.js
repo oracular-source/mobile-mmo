@@ -882,7 +882,7 @@ function tabTarget(back){
   let m=list.find(x=>!tabSeen.includes(x));
   if(!m){tabSeen=player.target?[player.target]:[];m=list.find(x=>x!==player.target)||list[0]}
   tabSeen.push(m);switchTarget(m)}
-function switchTarget(m){if(!m||m===player.target||unseen(m))return; // unseen: Malrec praying or rising can't be targeted
+function switchTarget(m){if(!m||m===player.target||unseen(m))return;
 player.target=m}
 function toggleSit(){if(player.dead)return;player.sit=!player.sit;if(player.sit){player.tx=null;player.cast=null;log('You sit down.','#9aa')}else log('You stand up.','#9aa')}
 
