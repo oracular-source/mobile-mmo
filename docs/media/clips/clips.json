@@ -1,5 +1,121 @@
 [
  {
+  "version": "v0.660",
+  "date": "2026-12-17",
+  "lane": "art2",
+  "tag": "Live: Malrec",
+  "file": "v0.660-malrec-throws.mp4",
+  "title": "LIVE: the fireballs, and how he throws them",
+  "note": "Redone after how real meteors fly: the front edge is the hottest and roundest, everything else is stripped straight back, and the tail narrows to points. Your coal (take B) tumbles inside. He controls them now: an arm goes up with a fire over it, he brings it down and the fire goes, then the other arm. At the end he steers them into the sweep.",
+  "wide": true,
+  "ask": []
+ },
+ {
+  "version": "v0.660",
+  "date": "2026-12-17",
+  "lane": "art2",
+  "tag": "Live: Malrec",
+  "file": "v0.660-malrec-wakes.mp4",
+  "title": "LIVE: he wakes in the dark",
+  "note": "No light on him while he prays. The first light in the room is his own two fires catching, then the candles. You can hit him from the moment you see him: the first hit wakes him. Also new: the wide hood, and the full-size veined eye that opens last.",
+  "wide": true,
+  "ask": []
+ },
+ {
+  "version": "v0.660",
+  "date": "2026-12-17",
+  "lane": "art2",
+  "tag": "Live: Malrec",
+  "file": "v0.660-malrec-sweep.mp4",
+  "title": "LIVE: the sweep, faster on the way back",
+  "note": "Out at the speed you passed, then it speeds up by a third as the fires come back in (2.8 seconds a lap down to 2.1). Each arm leads its own fire, up as it passes behind him, down as it comes round the front.",
+  "wide": true,
+  "ask": [
+   "1. I read \"faster on the second round\" as the way back in, and sped up the second half of his four-fire move too (4 seconds a lap down to 3.2). Is that what you meant, and is it fast enough? Best judged by playing it."
+  ]
+ },
+ {
+  "version": "v0.660",
+  "date": "2026-12-17",
+  "lane": "art2",
+  "tag": "Live: Malrec",
+  "file": "v0.660-malrec-breaks-open.mp4",
+  "title": "LIVE: half health, the candles go up",
+  "note": "They fly up and circle high over his hood, like a crown, so nobody has to walk round them.",
+  "wide": true,
+  "ask": []
+ },
+ {
+  "version": "v0.660",
+  "date": "2026-12-17",
+  "lane": "art2",
+  "tag": "Live: Malrec",
+  "file": "v0.660-malrec-second-half.mp4",
+  "title": "LIVE: the second half, hitting him all the way",
+  "note": "The numbers on him are your hits, starting while he breaks open. He squints at each one, so it shows. The upper arms hold up the candles and the lower arms throw and steer the fires. When a candle burns out, the hand on that side reaches for it, its flame runs into the top of his hood, and the dead candle drops and lies there smoking. His health is sped up here to show it.",
+  "wide": true,
+  "ask": [
+   "2. Upper arms for the candles, lower arms for the fires: keep it that way round? I would. It keeps the two jobs easy to tell apart."
+  ]
+ },
+ {
+  "version": "v0.660",
+  "date": "2026-12-17",
+  "lane": "art2",
+  "tag": "Live: Malrec",
+  "file": "v0.660-malrec-falls.mp4",
+  "title": "LIVE: he falls, the eye looks around",
+  "note": "The eye in the hood is now the very same one that comes out. It slips out as the robes drop, looks left, right and down at you, then calls the two souls.",
+  "wide": true,
+  "ask": []
+ },
+ {
+  "version": "v0.660",
+  "date": "2026-12-17",
+  "lane": "art2",
+  "tag": "Draft: the cult",
+  "file": "v0.660-ashcaller-turn.gif",
+  "title": "DRAFT: the ashcaller, turning all the way round",
+  "note": "The first cultist after the zealot in 8 directions, not in the game yet. His fire stays in his right hand.",
+  "wide": true,
+  "ask": []
+ },
+ {
+  "version": "v0.660",
+  "date": "2026-12-17",
+  "lane": "art2",
+  "tag": "Draft: the cult",
+  "file": "v0.660-ashcaller-walk.gif",
+  "title": "DRAFT: the ashcaller walking",
+  "note": "He glides: his hand stays dead level while the robe swings like a bell, and the ash and embers trail behind him.",
+  "wide": true,
+  "ask": [
+   "3. Good to put him in the game and do the chanter, mender, summoner, deacon and Brother Tallow the same way? I'd say yes."
+  ]
+ },
+ {
+  "version": "v0.660",
+  "date": "2026-12-17",
+  "lane": "art2",
+  "tag": "Draft: the cult",
+  "file": "v0.660-ashcaller-attack.gif",
+  "title": "DRAFT: the ashcaller attacking",
+  "note": "A fistful of embers over the top, landing on whoever he faces. Straight up (N) his arm looks a bit long and bendy; I'll tidy that when he goes in.",
+  "wide": true,
+  "ask": []
+ },
+ {
+  "version": "v0.660",
+  "date": "2026-12-17",
+  "lane": "art2",
+  "tag": "Draft: the cult",
+  "file": "v0.660-ashcaller-cast.gif",
+  "title": "DRAFT: the ashcaller casting",
+  "note": "The same cast you approved from the front, from every side.",
+  "wide": true,
+  "ask": []
+ },
+ {
   "version": "v0.658",
   "date": "2026-12-17",
   "tag": "Character: 8 directions, skills",
@@ -60,7 +176,9 @@
   "title": "LIVE: he wakes with his back to you",
   "note": "On his knees at the altar, head hanging. You come close: his head comes up, he gets to his feet, opens his arms, the fires catch and the candles light. Then he turns, and you see the eye for the first time. About 3 seconds, half a second longer than before.",
   "wide": true,
-  "ask": []
+  "ask": [],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.657",
@@ -71,7 +189,9 @@
   "title": "LIVE: the fireballs, take A (real flame)",
   "note": "White-hot at the front, then yellow, orange and red, with loose licks of flame trailing behind and sparks dropping off. The same fire in both halves. This is the one in the game.",
   "wide": true,
-  "ask": []
+  "ask": [],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.657",
@@ -84,7 +204,9 @@
   "wide": true,
   "ask": [
    "1. Fireballs: A (plain flame) or B (a coal inside)? I'd keep A: from a distance B looks like a second eye, and his own eye should be the only one in the room."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.657",
@@ -95,7 +217,9 @@
   "title": "LIVE: the first half, one more time round",
   "note": "The two fires go round about one more time at the same speed: 9 seconds out and back, was 6.5. The wait before he does it again is unchanged, so you still get your breather. The player walks at your normal speed and steers himself.",
   "wide": true,
-  "ask": []
+  "ask": [],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.657",
@@ -106,7 +230,9 @@
   "title": "LIVE: half health, he breaks into four",
   "note": "The same break you liked, with the new fire and six candles instead of eight.",
   "wide": true,
-  "ask": []
+  "ask": [],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.657",
@@ -119,7 +245,9 @@
   "wide": true,
   "ask": [
    "2. Six candles heal him 15% in all (it was 20% with eight). Right amount, or fewer still? I'd play it once at six before cutting more."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.657",
@@ -130,7 +258,9 @@
   "title": "LIVE: he falls in one go",
   "note": "No more kneeling. The sleeves drop, the robe caves in, the eye slips out of the hood and stays up there, and the hood tips over and lands last on the pile. The two souls then rise out of the pile.",
   "wide": true,
-  "ask": []
+  "ask": [],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.657",
@@ -141,7 +271,9 @@
   "title": "LIVE: the deacon bonks you on the head",
   "note": "Scepter up over his hat, a beat, then straight down on your head, from both sides. Same damage and speed. If you stand above or below him it still comes down beside you; that gets fixed when he's drawn in 8 directions, which is next.",
   "wide": true,
-  "ask": []
+  "ask": [],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.657",
@@ -152,7 +284,9 @@
   "title": "LIVE: Brother Tallow and his Ember Bolt",
   "note": "The new name everywhere, and his bolt is ember orange: the cast bar, the glow in his hands and the hit.",
   "wide": true,
-  "ask": []
+  "ask": [],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.656",

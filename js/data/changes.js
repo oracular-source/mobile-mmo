@@ -4,6 +4,11 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 17',items:[
+    "Brother Malrec throws his fireballs now: one arm goes up with a fire over it, he brings it down and the fire flies at you, then the other arm takes its turn. The fireballs fly like meteors, with a burning coal inside.",
+    "Malrec has a bigger hood with a huge veined eye in it. He squints when you hit him, and when he falls the same eye comes out and looks round the room.",
+    "You can hit Malrec the whole time, even while he prays at the altar. The room stays dark until his fires catch.",
+    "Malrec's ring of fire speeds up on its way back to him. Keep moving.",
+    "In the second half, Malrec's candles float high over his head, so you can walk under them. When one burns out, its flame runs into his hood and the dead candle drops to the floor.",
     'The Monk\'s Feign Death is drawn from every side: he reels back, his knees go and he drops the way he was facing, with no snap round to the enemy first. Perfect Split\'s palm strike turns to the monster that stayed.']},
   {date:'Dec 16',items:[
     'Brother Malrec kneels at his altar with his back to you now. Come close and he gets up, opens his arms, his fires catch, and only then does he turn round and look at you.',
