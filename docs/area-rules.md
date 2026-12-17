@@ -913,6 +913,6 @@ Same iron pieces as the phone, only moved: nothing is redrawn for the PC. Middle
 ## Open sheds and awnings (AWN1, v0.628, owner Dec 16)
 A building on posts isn't a closed building: give it its own boxes in `OBJECT_HIT` (the hearth, posts, barrels: what stands on the ground) and leave the space between open front to back, at least 26 px wide. The roof covers your head and the building fades while you're under it, like any roof.
 
-## The hop (v0.653, owner)
+## The hop (v0.654, owner)
 - The body lifts in a smooth arc (9 px on foot, 12 on a horse, 0.55 s) while the shadow stays on the ground and shrinks; no new pictures, the same frames you were in. Numbers: `HOP` in `js/update.js`, drawn in `js/render.js`.
 - Windows never dim the world behind them; on a computer they open at the side so your character stays in view.

@@ -35,7 +35,7 @@ Things all classes share (from the game rules today):
 2b. **Starfire combo (level 7, B2):** the target is rooted (more than the 2.5s cast left) and nothing free is close enough to hit you → stand and cast Starfire. One mob, still well out, Starfire and Rootgrip both ready → Rootgrip it first, then Starfire.
 3. Rot not on the target → Creeping Rot.
 4. The mob is within melee range → walk away from it (kite) rather than stand and cast.
-4b. Alone with one mob, Rootgrip ready, mob above 30% health and not rooted → Rootgrip it (v0.653: Thornlash hits 50% harder on a rooted mob, 10% on a snared one).
+4b. Alone with one mob, Rootgrip ready, mob above 30% health and not rooted → Rootgrip it (v0.654: Thornlash hits 50% harder on a rooted mob, 10% on a snared one).
 5. Otherwise → Thornlash.
 
 **Two or more mobs:** Root the second one (level 6) and fight the first. Rot both if mana allows. Below level 6, kite both with snares and rot.
@@ -85,7 +85,7 @@ Things all classes share (from the game rules today):
 4. Pet below half health (level 8) → Mend Bones.
 5. Health below about 70% → Lifetap (heals you).
 6. Nothing is attacking you and the pet is tanking → **sit** for mana right away, while the plague and pet work. Stand when something turns on you.
-7. Otherwise → Lifetap (range 60 since v0.653, was 80).
+7. Otherwise → Lifetap (range 60 since v0.654, was 80).
 
 **Losing the pet mid-fight:** Dread the mob (Dread on cooldown: Clinging Darkness to slow it), back off, and recast Raise Bones if there's time. (Grave Shroud does nothing without a pet.)
 
@@ -374,7 +374,7 @@ New rules this batch needs:
 1. Two or more mobs on you and Feign Death ready (level 3) → Feign Death (splits the target off).
 2. Health low and Mend ready → Mend.
 3. Health low and Deflect ready (level 6) → Deflect.
-3b. No quick skill ready → Palm Strike (v0.653: the next skill then waits 1.0s instead of 1.5s), then one skill, and so on.
+3b. No quick skill ready → Palm Strike (v0.654: the next skill then waits 1.0s instead of 1.5s), then one skill, and so on.
 4. Leg Sweep ready → Leg Sweep. Against a boss, save it for when it starts casting: the stun breaks the bolt (v0.23).
 5. Flurry ready (level 5) → Flurry.
 6. Dragon Strike ready (level 8) → Dragon Strike.
