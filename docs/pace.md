@@ -25,3 +25,17 @@ The owner's calls and the numbers behind them, so Zone 2 starts from a system in
 
 ## For Zone 2
 - Pick the zone's minutes-per-level target first (continuing ~22–25 min, rising gently), set `KILLS_PER_LEVEL` 15+ to hit it, then fill each area to 0.6–1.0 of a level a sweep at its middle level, with one step-up spot each. Add each new area to `PLAN` in `tools/sweep.py` and to `CLIMB_AREAS`/`CLIMB_STAY`.
+
+## The climb to 50: the plan (owner OK'd, Dec 17 15:17; a target, nothing to build yet)
+**His stance:** "50 should be a brag, but I wanna respect players' time"; a happy medium, "I don't want it to be degenerate, but I don't want it to feel like nothing". Replaying comes from the classes and the endgame treadmill, not from a long climb.
+- **About 30 hours to level 50** for one character, on the bots' clock (real players may take longer):
+
+| Levels | Time | Kills | Feel |
+| --- | --- | --- | --- |
+| 1-15 | ~2 h | ~385 (+3 a level, card PACE2) | quick, learning your class |
+| 15-30 | ~5.5 h | ~1,065 (still +3 a level) | steady, new zones |
+| 30-50 | ~23 h | ~4,370 (about +13 a level from 30) | slower, each level feels earned |
+
+- **No sudden step:** level 30 takes about what level 29 did plus a little; it only climbs faster from there.
+- **The brag is mostly not the level:** the hardest tier of Malrec, the slow-run badge (REPLAY1), rare mounts and looks that only drop in the game, a second or third class at 50.
+- **Max level isn't decided.** Launch is planned at 25-30 with a plan for 50. Re-check these numbers against real players' times once friends have played Zone 1, before building past it.
