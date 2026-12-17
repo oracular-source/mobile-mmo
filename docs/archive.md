@@ -1898,3 +1898,5 @@ FPS2. **Fights on his PC (Firefox, RX 6800, 1440p, 180 Hz): take two live v0.650
 - Desk Dec 15 20:42 (v0.611): fires no longer burn through whoever stands in front, all of Zone 1; gate, stable and shrine lanterns lit again (FL2, owner)
 - **v0.603** **The wizard tutorial is live for every new character** (Code, TU1, owner's OK): new tour order, the bank pops open for a quick look, nobody else talks during the intro.
 - v0.626 Art 2: the Weeping Bride in 8 directions with longer claws; every undead monster done (M8, owner)
+- v0.627 Sound: all Zone 1 music redone, 2 to 4 minutes each; new songs for Wolfwood and the rat tunnel, an organ at the chapel, a darker graveyard (MUS1, owner)
+- **v0.605** **A guest's stuns, roots and sleeps always stick; what teammates can't see, audited** (Code, MP1): see the card. Lay on Hands shows a whole number.
