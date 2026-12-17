@@ -130,6 +130,8 @@ function sideBar(side,sitOnly){
   sit.textContent=player.sit?'Stand':'Sit';
   sit.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();toggleSit()});
   ctrl.appendChild(sit);
+  const hp=document.createElement('button');hp.id='bhop';hp.className='gb';hp.style.cssText=sit.style.cssText+';'+side+':'+(10+W+g[2])+'px';hp.textContent='Hop';
+  hp.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!arranging)hop()});ctrl.appendChild(hp);
   // v0.34 pet orders (owner pick B): Attack and Back off, stacked above Sit at Sit's size. Built for everyone but only
   // shown while a pet is out (render.js), so non-pet classes never see them and nothing else on this side moves.
   const G=g[2],pb0=sitOnly?base+H+(LAND?TGT_GAP_LAND:G+TGT_GAP):base+3*(sz+gap); // v0.41: a clear gap between Sit and the pet buttons // the old pad layout has slots 7-8 above Sit, so go above those
@@ -442,7 +444,7 @@ function renderSettings(){
     (document.body.classList.contains('mouse')?grp('Keyboard &amp; mouse')+'<ul class="keys">'+
       [['W A S D / arrows','walk'],['Spell keys','cast the spell in that slot (1 – 8 unless changed below)'],['Pet keys','pick a pet, press again to send it (Shift+1 – 5, All Shift+6 unless changed below)'],['Tab / Shift+Tab','next / previous target'],
        ['Click','target an enemy, talk, use (like a tap)'],['Click and drag','steer (Movement: Joystick or Hold)'],
-       ['Mouse wheel','zoom in and out']].concat(pcui()?[['Hover','a spell or an item: what it does. Hold Shift for more'],['Right-click','put an item on, or take it off']]:[],[['C'+(pcui()?' or B':''),'character and bags'],['M','map'],['Z','sit / stand'],['Esc','close a window, or drop your target']])
+       ['Mouse wheel','zoom in and out']].concat(pcui()?[['Hover','a spell or an item: what it does. Hold Shift for more'],['Right-click','put an item on, or take it off']]:[],[['C'+(pcui()?' or B':''),'character and bags'],['M','map'],['Space','hop'],['H','call your horse, or send it off'],['Z','sit / stand'],['Esc','close a window, or drop your target']])
       .map(([k,v])=>'<li><b>'+k+'</b> '+v+'</li>').join('')+'</ul><p class="hint">Want to click the ground to walk? Set Movement to Tap to walk.</p>'+spellKeysHTML():'')+
     // Testing and developer rows only with ?dev (owner, Dec 13).
     (dev.on?grp('Testing')+
@@ -699,6 +701,8 @@ function renderChar(){
     h+='<div class="bfoot"><span>Bags '+inv.bags.filter(Boolean).length+'/'+inv.bags.length+'</span>'+purse()+(canEnchant()||!bagCount('orb1')?'':'<span class="q">Enchant at the gem cutter</span>')+'</div>';
     // Marrow buys all junk in one tap (junk rarity only; keys, orbs and gear never count).
     if(near){const c=junkWorth();h+='<button data-act="selljunk" class="sellall"'+(c?'':' disabled')+'>'+(c?'Sell all junk · <span class="cop">'+c+' copper</span>':'No junk to sell')+'</button>'}
+    // Break down from the bags (UI4): turn it on, then click gear. Off again when the window closes. Blues, pinks, enchanted and starred gear are never taken this way.
+    if(wiz.orb)h+='<div class="dustrow"><button data-act="dustmode" class="'+(dustMode?'on':'')+'">'+(dustMode?'Click gear to break down · Done':'Break down gear…')+'</button><button data-act="dustauto">Auto: '+AUTO_OPTS[wiz.auto][0].toLowerCase()+'</button></div>';
     h+=orbRow()+'</div>';
   }else{
     // Collection log (owner backlog, like OSRS): named, bosses and rares grouped by area, each with every item it can drop for
@@ -729,6 +733,7 @@ function renderChar(){
    The wizard's gift, carried like a key (no bag square). Tapping it in the top bar opens this panel over the running game:
    a first-time tip, dust and Make orb (anywhere), auto-disenchant for gear as it's picked up, and an empty Quest card
    that the wizard's quest talk-through fills in later. */
+let dustMode=false;new MutationObserver(()=>{if(!$('charUI').classList.contains('show'))dustMode=false}).observe($('charUI'),{attributes:true,attributeFilter:['class']});
 const AUTO_OPTS=[['Off','Keep everything you pick up.'],['White','White gear breaks into dust.'],['Up to green','White and green gear break into dust.'],['Up to blue','White, green and blue gear break into dust.']];
 function renderOrb(){
   if(!wiz.seen){wiz.seen=1;saveWiz()} // opening it once reads the first-time tip (the flash stops)
@@ -743,7 +748,6 @@ function renderOrb(){
 $('orbbox').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const act=el.dataset.act;
   if(act==='makeorb')makeOrb();
   else if(act==='qturn')questTurnIn(el.dataset.v);
-  else if(act==='qsay'){const q=questCur();if(q)talkOpen(wizWho(),q.intro,{win:'orbUI'});return}
   else if(act==='auto'){wiz.auto=+el.dataset.v;saveWiz();log('Auto-disenchant: '+AUTO_OPTS[wiz.auto][0].toLowerCase()+'.',RAR.orb)}
   renderOrb();if($('charUI').classList.contains('show'))renderChar()});
 // Bag helpers for enchanting (v0.100).
@@ -815,6 +819,11 @@ $('cbody').addEventListener('click',e=>{
       if(j<0)log(act==='bankin'?'The bank is full.':'Your bags are full.','#ff8a80');else{if(st>=0)to[j].n+=b.n;else to[j]=b;from[i]=null;saveBank()}}}
   else if(act==='jitem'){const k=el.dataset.mob,id=el.dataset.id;jSel=jSel&&jSel.mob===k&&jSel.id===id?null:{mob:k,id:id}}
   else if(act==='jclose')jSel=null;
+  else if(act==='dustmode'){dustMode=!dustMode;charSel=null}
+  else if(act==='dustauto'){wiz.auto=(wiz.auto+1)%AUTO_OPTS.length;saveWiz();log('Auto-disenchant: '+AUTO_OPTS[wiz.auto][0].toLowerCase()+'. '+AUTO_OPTS[wiz.auto][1],RAR.orb)}
+  else if(act==='pick'&&dustMode){const i=+el.dataset.i,b=inv.bags[i],it=b&&ITEMS[b.id];if(!it)return;
+    if(!it.slot||wiz.keep[b.id]||b.e||it.rar==='named'||it.rar==='rare'){log(it.slot?'That one is kept safe: tap Done, then pick it to break it down.':'Only gear breaks down into dust.','#9aa');return}
+    const d=dustFor(b);inv.bags[i]=null;if(!addDust(d)){inv.bags[i]=b;log('No room for the dust.','#ff8a80')}else log('You break down the '+it.name+' into '+d+' orb dust.',RAR.orb,'loot')}
   else if(act==='pick'){const i=+el.dataset.i;charSel=inv.bags[i]&&!(charSel&&charSel.bag===i)?{bag:i}:null}
   else if(act==='pickslot'){const sl=el.dataset.slot;charSel=charSel&&charSel.slot===sl?null:{slot:sl}}
   else if(act==='unequip'&&charSel&&charSel.slot){const sl=charSel.slot,id=inv.equip[sl];if(!id)return;const i=inv.bags.indexOf(null);if(i<0){log('Your bags are full.','#ff8a80');return}

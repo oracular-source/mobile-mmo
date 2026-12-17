@@ -46,6 +46,8 @@ function spellInfo(a,o){
     if(a.kind==='stun'){const sd=a.blind?g(BASE_AB[a.id]?BASE_AB[a.id].dur:a.dur):dur;row('Stun',siSec(sd));main+=', stun '+siSec(sd);stack='Recast sets the stun again (no stacking).';rules.push('A stun stops a mob\'s spell (interrupt).');}
     if(a.sure)rules.push('Never misses, so it always breaks a cast.');
     if(a.chill)rules.push('Chill: each hit slows the mob '+siPct(MOBX.chill)+' more (up to '+MOBX.chillMax+' stacks, '+siPct(MOBX.chill*MOBX.chillMax)+'), fading '+MOBX.chillT+'s after your last one.');
+    if(a.vsRoot)rules.push('Hits '+siPct(a.vsRoot-1)+' harder on an enemy held by roots, '+siPct(a.vsSnare-1)+' harder on a snared one (the bigger one counts).');
+    if(C.combo&&C.combo.by.includes(a.id))rules.push('Your next skill is quicker: you wait '+C.combo.gcd+'s after it instead of '+GCD+'s. That skill doesn\'t set it up again.');
     if(a.dash)rules.push('You leap next to the target first (stops at walls).');
     if(a.knock)rules.push('Knocks the mob back '+siTiles(a.knock)+' (not bosses).');
     if(a.petHeal)row('Heals your pet',siN(gp(a.petHeal)));
@@ -99,7 +101,7 @@ function spellInfo(a,o){
   case 'root':{
     what='Holds your target in place: it can\'t walk, but it can still swing and cast.';row('Hold',siSec(dur));main=siSec(dur)+' hold';
     stack='Recast sets it again.';
-    rules.push('Each direct hit on it has a 1 in '+Math.round(1/ROOT_BREAK)+' chance to break it. DoT ticks never do.');
+    rules.push('Each direct hit on it has a 1 in '+Math.round(1/(a.brk||ROOT_BREAK))+' chance to break it. DoT ticks never do.');
     if(AB.some(b=>b.shatter&&b.lvl<=L))rules.push('Shatter does its full hit on a frozen target (and breaks it).');
     break;}
   case 'snare':case 'slow':{

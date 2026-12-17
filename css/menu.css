@@ -142,3 +142,7 @@ body:not(.mouse) #menuUI .hk{display:none} /* keys only with a mouse */
 #gpunote span{flex:1}#gpunote button{flex:none;width:36px;height:36px;padding:0;margin:-4px 0;background:none;border:0;color:#a19d93;font-size:15px}
 /* Not every file is in yet (LOAD1). */
 #intro #start:disabled{opacity:.55}
+
+/* No dimming behind any window, phone too (UI4, owner Dec 16); the start screen keeps its own */
+.modal:not(#intro):not(#mapUI){background:none!important}
+#charUI .dustrow{display:flex;gap:6px;margin-top:6px}#charUI .dustrow button{flex:1;margin:0}#charUI .dustrow .on{border-color:#e24b4a;color:#ff8a80}

@@ -1,5 +1,14 @@
 // One step of game time: movement, mob AI, DoTs, regen, cooldowns.
 'use strict';
+/* ---------- The hop (UI4 / JUMP1 part 1, owner Dec 16) ----------
+   Space, or the Hop button. About half a second up and down, your walking carries on. The only thing it dodges is the Bellringer's ring
+   (tollWave, js/world.js). hop0: when it started, for you and for teammates (js/net.js); js/render.js lifts the body and shrinks the shadow. */
+const HOP={t:0.55,wait:1.5,up:9,ride:12};
+const hopP=o=>{const e=time-(o.hop0==null?-9:o.hop0);return e>=0&&e<HOP.t?e/HOP.t:-1}; // 0 to 1 through the hop, -1 on the ground
+const hopLift=o=>{const p=hopP(o);return p<0?0:4*p*(1-p)*((o===player?riding():o.mt)?HOP.ride:HOP.up)};
+function hop(){const p=player;if(p.dead>0||p.stunT>0||p.held>0||p.mireT>0||p.fd>0||time-(p.hop0==null?-9:p.hop0)<HOP.wait)return;
+  p.sit=false;p.hop0=time;if(p.cast){p.cast=null;log('Your spell is interrupted. Stand still to cast.','#ffb37a')}
+  sfx('boar_hoof',{vol:0.35});if(net.state==='on')netSend({t:'hop'})}
 /* ---------- Update ---------- */
 function update(dt){
   // Dead: you stay down until you tap Respawn on the death panel (v0.37; was 3 seconds).
@@ -96,7 +105,7 @@ function update(dt){
       // Mending Totem (Shaman fork) poisons only the nearest mob; Pinning Volley (Ranger fork) roots each mob once.
       const inG=mobs.filter(m=>!m.dead&&m.state==='chase'&&Math.hypot(m.x-g.x,m.y-g.y)<=g.r).sort((a,b)=>Math.hypot(a.x-g.x,a.y-g.y)-Math.hypot(b.x-g.x,b.y-g.y));
       (g.one?inG.slice(0,1):inG).forEach(m=>{
-        if(g.pin&&g.pinned.indexOf(m)<0){g.pinned.push(m);m.root=Math.max(m.root||0,g.pin*durMult(m));floatText(m.x,m.y-26,'PINNED','#e8e2cf')}
+        if(g.pin&&g.pinned.indexOf(m)<0){g.pinned.push(m);m.rootBrk=0;m.root=Math.max(m.root||0,g.pin*durMult(m));floatText(m.x,m.y-26,'PINNED','#e8e2cf')}
         if(g.all)hitMob(m,g.dmg*rr(ROLL.soft[0],ROLL.soft[1])*(1-m.def.armor),'dot',g.name);else if(isUndead(m))hitMob(m,g.dmg*rr(ROLL.soft[0],ROLL.soft[1]),'holy',g.name)});}
     if(g.t<=0){grounds.splice(i,1);log((g.name==='Consecrate'?'The holy ground':'Your '+g.name)+' fades.','#9aa')}}
   // Spike Traps: the first mob to step in sets it off.

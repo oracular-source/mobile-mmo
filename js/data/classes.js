@@ -22,11 +22,11 @@ const CRIT={x:1.5,base:0.05,cls:{rogue:0.07,wizard:0.07,warrior:0.04,paladin:0.0
 const CLASSES={
   druid:{name:'Druid',role:'Caster',solo:'Steady',blurb:'Nature caster. Kites with snares, roots and rot.',sprite:'druid',hp:[40,12],mana:[48,12],ac:0,regen:1,desc:'Nature caster. Kites with snares, roots and rot.',
     loadout:['thorn','mend','snare','rot','thornskin','root','starfire','bark'],abilities:[
-    {id:'thorn',icon:'thorn',name:'Thornlash',short:'Thorn',lvl:1,mana:4.5,cast:0,cd:null,range:80,col:'#7dbb4a',tgt:1,tag:'Nuke',kind:'nuke',dmg:[8,3],beam:'#9be37a'},
+    {id:'thorn',icon:'thorn',name:'Thornlash',short:'Thorn',lvl:1,mana:4.5,cast:0,cd:null,range:80,col:'#7dbb4a',tgt:1,tag:'Nuke',kind:'nuke',dmg:[8,3],beam:'#9be37a',vsSnare:1.1,vsRoot:1.5},
     {id:'mend',icon:'heal',name:'Mending Touch',short:'Mend',lvl:3,mana:9,cd:[8,4,0.5],cast:1.2,col:'#7dffa6',tgt:0,tag:'Heal',kind:'heal',heal:[15,6]},
     {id:'snare',icon:'boot',name:'Tanglefoot',short:'Tangle',lvl:1,mana:6,cd:[18,10,1],cast:0,range:80,col:'#5f9ea0',tgt:1,tag:'Snare',kind:'snare',dur:[24,1]},
     {id:'rot',icon:'drip',name:'Creeping Rot',short:'Rot',lvl:5,mana:8,cd:[12,6,0.75],cast:0,range:80,col:'#6aa84f',tgt:1,tag:'DoT',kind:'dot',dmg:[3,1.6],dur:[18,0.5]},
-    {id:'root',icon:'roots',name:'Rootgrip',short:'Root',lvl:7,mana:7,cd:[24,12,1.5],cast:0.6,range:80,col:'#9b7b3a',tgt:1,tag:'Root',kind:'root',dur:[12,0.5]},
+    {id:'root',brk:0.1,icon:'roots',name:'Rootgrip',short:'Root',lvl:7,mana:7,cd:[24,12,1.5],cast:0.6,range:80,col:'#9b7b3a',tgt:1,tag:'Root',kind:'root',dur:[12,0.5]},
     {id:'bark',icon:'shield',name:'Barkskin',short:'Bark',lvl:8,mana:10,cd:[30,15,1.5],cast:0,col:'#a07850',tgt:0,tag:'Armor',kind:'buff',buff:'bark',dur:[120,0]},
     // B2 kit (owner, Dec 6). Thornskin: a damage shield like Flame Shield, but ally:1 puts it on the player you picked in a
     // group (like a heal). Starfire: the root-then-land-it nuke: ~2.2x a Thornlash for 2x the mana, ~1.3x its damage per
@@ -56,7 +56,7 @@ const CLASSES={
     {id:'sprint',icon:'speed',name:'Sprint',short:'Sprint',lvl:11,mana:0,cast:0,cd:[40,25,1.5],col:'#7dbbd0',tgt:0,tag:'Speed',kind:'buff',buff:'sprint',dur:[8,0.3],melee:1}]},
   necro:{name:'Necromancer',role:'Pet',solo:'Easy',blurb:'Undead pet tanks while you lifetap, plague and fear.',sprite:'necro',hp:[36,11],mana:[59,10],ac:0,regen:1,caster:1,desc:'Dark caster with an undead pet that tanks for you. Lifetaps, plague, fear, and a shroud that hands your foes to the pet.',
     loadout:['tap','plague','dread','raise','cdark','shroud','bones','mendb'],abilities:[
-    {id:'tap',icon:'tap',name:'Lifetap',short:'Tap',lvl:1,mana:4.25,cast:0,cd:null,range:80,col:'#b48cff',tgt:1,tag:'Lifetap',kind:'lifetap',dmg:[6,2.4],beam:'#b48cff',tapHeal:0.6}, // tapHeal (PT3.4, owner Dec 13): the Necro heals less per tap, so big over-level pulls stop being free
+    {id:'tap',icon:'tap',name:'Lifetap',short:'Tap',lvl:1,mana:4.25,cast:0,cd:null,range:60,col:'#b48cff',tgt:1,tag:'Lifetap',kind:'lifetap',dmg:[6,2.4],beam:'#b48cff',tapHeal:0.6}, // tapHeal (PT3.4, owner Dec 13): the Necro heals less per tap, so big over-level pulls stop being free
     {id:'raise',icon:'skull',name:'Raise Bones',short:'Raise',lvl:3,mana:15,cast:3,cd:[30,15,1.5],col:'#cfc8b2',tgt:0,tag:'Pet',kind:'pet'},
     {id:'plague',icon:'drip',name:'Siphon Plague',short:'Plague',lvl:1,mana:9,cast:0,cd:[10,5,0.5],range:80,col:'#7a9a3a',tgt:1,tag:'DoT',kind:'dot',dmg:[4,2],dur:[18,0.5]},
     {id:'dread',icon:'ghost',name:'Dread',short:'Dread',lvl:7,mana:8,cast:0,cd:[20,12,0.8],range:80,col:'#6a4fa3',tgt:1,tag:'Fear',kind:'fear',dur:[6,0.3]},
@@ -172,9 +172,9 @@ const CLASSES={
     {id:'salve',icon:'heal',name:'Salve',short:'Salve',lvl:5,mana:8,cast:1.5,cd:[8,5,0.3],col:'#7dffa6',tgt:0,tag:'Heal',kind:'heal',heal:[16,6]},
     {id:'volley',icon:'volley',name:'Volley',short:'Volley',lvl:9,mana:10,cast:0,cd:[20,12,0.8],range:80,col:'#e8e2cf',tgt:1,tag:'Area over time',kind:'ground',all:1,radius:22,dur:[4,0],tick:1,dmg:[4,1.6],melee:1,msg:'Arrows rain down on the area.',bow:1},
     {id:'rapid',icon:'up',name:'Rapid Fire',short:'Rapid',lvl:11,mana:0,cast:0,cd:[40,25,1.5],col:'#ffd27a',tgt:0,tag:'Shoot 2x faster',kind:'buff',buff:'rapid',dur:[6,0],melee:1}]},
-  monk:{name:'Monk',role:'Melee',solo:'Steady',blurb:'Fast fists, no armor. Pull a group, Feign Death, fight the one that stays.',hp:[50,14],mana:null,ac:4,regen:1.4,gear:['monk'],desc:'Fast fists, no armor. Pull a group, then Feign Death: everything walks home except your target. Solo: good, one mob at a time.',
+  monk:{name:'Monk',combo:{by:['palm','fkick'],main:'palm',gcd:1,t:6},role:'Melee',solo:'Steady',blurb:'Fast fists, no armor. Pull a group, Feign Death, fight the one that stays.',hp:[50,14],mana:null,ac:4,regen:1.4,gear:['monk'],desc:'Fast fists, no armor. Pull a group, then Feign Death: everything walks home except your target. Solo: good, one mob at a time.',
     loadout:['palm','mmend','fkick','mfeign','sweep','flurry','deflect','dragon'],abilities:[
-    {id:'palm',icon:'fist',name:'Palm Strike',short:'Palm',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#ffd27a',tgt:1,tag:'Melee',kind:'nuke',dmg:[8,3.2],melee:1},
+    {id:'palm',icon:'fist',name:'Palm Strike',short:'Palm',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#ffd27a',tgt:1,tag:'Melee',kind:'nuke',dmg:[9,2.8],melee:1},
     {id:'mmend',icon:'heal',name:'Mend',short:'Mend',lvl:3,mana:0,cast:0,cd:[40,25,1.5],col:'#7dffa6',tgt:0,tag:'Instant heal',kind:'heal',heal:[18,7],melee:1},
     {id:'fkick',icon:'kick',name:'Flying Kick',short:'Kick',lvl:1,mana:0,cast:0,cd:[12,8,0.4],range:60,col:'#ffb37a',tgt:1,tag:'Leap + kick',kind:'nuke',dmg:[6,2.4],dash:1,melee:1},
     {id:'mfeign',icon:'tomb',name:'Feign Death',short:'Feign',lvl:5,mana:0,cast:0,cd:[20,12,0.6],col:'#9a9a9a',tgt:0,tag:'Split the pull',kind:'feign',split:1,melee:1},

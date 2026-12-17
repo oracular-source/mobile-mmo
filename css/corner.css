@@ -38,3 +38,6 @@ body.land #toggles{right:130px} /* clear of the spell buttons */
 #castbar,#qchip{font-family:system-ui,-apple-system,Roboto,'Segoe UI',sans-serif}
 body:not(.land) #castbar,body:not(.land) #qchip{left:calc(50% - 42px)}
 body:not(.land) #banner{top:calc(212px + var(--btn,36px) + var(--mrow,0px) + env(safe-area-inset-top))} /* loot and area banners: just under the sword and Menu, not behind them */
+
+/* The hop's button, beside Sit; a main attack that set up your next skill (Monk) marks the buttons */
+.gb.combo{box-shadow:inset 0 -3px 0 #ffd27a!important}

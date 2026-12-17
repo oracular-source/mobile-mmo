@@ -56,5 +56,5 @@ function questCard(){const q=questCur();
   const row=part=>{const p=q[part];if(!p)return '';const n=Math.min(part==='boss'?quest.b:quest.s,p.n),inn=part==='boss'?quest.bIn:quest.sIn,ok=n>=p.n;
     return '<div class="qrow'+(inn?' qin':'')+'"><span>'+(inn?'✓ ':'')+p.text+(p.n>1?' '+n+'/'+p.n:'')+'</span>'+
       (inn?'<span class="qxp">turned in</span>':ok?'<button data-act="qturn" data-v="'+part+'">Turn in · '+questXP(q,part)+' xp</button>':'<span class="qxp">'+questXP(q,part)+' xp</span>')+'</div>'};
-  return '<h2>Quest: '+q.name+'</h2>'+row('boss')+row('side')+
-    '<p class="hint">Both parts count at the same time; turn each in here as soon as it\'s done.'+(questDone(q,'boss')&&(!q.side||questDone(q,'side'))?'':' The map marks where to go.')+'</p><button data-act="qsay" class="sellall">Hear the wizard again</button>'}
+  return '<h2>Quest: '+q.name+'</h2><p class="qtext">'+q.intro+'</p>'+row('boss')+row('side')+
+    '<p class="hint">Both parts count at the same time; turn each in here as soon as it\'s done.'+(questDone(q,'boss')&&(!q.side||questDone(q,'side'))?'':' The map marks where to go.')+'</p>'}

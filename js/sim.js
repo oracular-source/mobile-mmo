@@ -153,6 +153,8 @@ const BOTS={
       // 3. Rot on the target (and on the extra one if mana allows).
       if(!B.dot(t,'rot')&&B.can('rot')){B.use('rot',t);return}
       if(extra.length&&!B.dot(extra[0],'rot')&&B.mp()>0.4&&B.can('rot')&&dist(player,extra[0])<=80){B.use('rot',extra[0]);player.target=t;return}
+      // 4. Alone with it: root the one you're fighting, Thornlash hits it half again as hard (PASS1a).
+      if(L>=ABI.root.lvl&&B.fighting().length===1&&!(t.root>0)&&t.hp>t.maxhp*0.3&&B.can('root')){B.stop();B.use('root',t);return}
       // 5. Otherwise Thornlash.
       if(B.can('thorn'))B.use('thorn',t);
     }
@@ -191,7 +193,7 @@ const BOTS={
       const t=B.target();if(!t)return;
       const fight=B.fighting(),on=B.onMe();
       // Pull: plague the target so the pet picks it up.
-      if(!fight.length){if(B.near(t,75)){if(B.can('plague'))B.use('plague',t);else if(B.ready('plague')||player.lvl<ABI.plague.lvl){if(B.can('tap'))B.use('tap',t)}}return}
+      if(!fight.length){if(B.near(t,75)){if(B.can('plague'))B.use('plague',t);else if(B.ready('plague')||player.lvl<ABI.plague.lvl){if(B.near(t,55)&&B.can('tap'))B.use('tap',t)}}return}
       // 1. Taking hits, under 45% health, pet up: Grave Shroud hands everything on you to the pet for 8s (they come back after).
       if(on.length&&B.hp()<0.45&&(pet||pet2)&&B.can('shroud')){B.stop();player.sit=false;B.use('shroud');return}
       // Bone Shield (B2): something is hitting you and the bones aren't up.
@@ -202,12 +204,12 @@ const BOTS={
         if(player.lvl<ABI.raise.lvl){const tt=B.target();
           if(th&&dist(th,player)<24&&B.can('dread')){B.use('dread',th);return}
           if(!B.dot(tt,'plague')&&B.can('plague')&&dist(player,tt)<=80){B.use('plague',tt);return}
-          if(B.can('tap')&&B.near(tt,75))B.use('tap',tt);return}
+          if(B.can('tap')&&B.near(tt,55))B.use('tap',tt);return}
         if(th&&B.can('dread')){B.use('dread',th);return}
         if(th&&!(th.snare>0)&&!(th.fear>0)&&dist(th,player)<=80&&B.can('cdark')){B.use('cdark',th);return} // Dread on cooldown: Clinging Darkness slows it
         if((!th||dist(th,player)>50)&&B.can('raise')){B.stop();B.use('raise');return}
         if(th&&dist(th,player)<30+pad(th))B.kite(th);
-        if(th&&B.can('tap')&&dist(th,player)<=80)B.use('tap',th);return}
+        if(th&&B.can('tap')&&dist(th,player)<=60)B.use('tap',th);return}
       // 2. Two mobs: Dread the one with the most health, fight the weaker one; re-Dread when it comes back.
       if(fight.length>=2){const big=fight.slice().sort((a,b)=>b.hp-a.hp)[0];
         if(!(big.fear>0)&&B.can('dread')&&dist(player,big)<=80){B.use('dread',big);player.target=fight.find(m=>m!==big)||t;return}}
@@ -222,11 +224,11 @@ const BOTS={
       // 4. Pet below half: Mend Bones.
       if(pet.hp<pet.maxhp/2&&B.can('mendb')){B.stop();B.use('mendb');return}
       // 5. Hurt: Lifetap.
-      if(B.hp()<0.7&&B.can('tap')){if(B.near(tt,75))B.use('tap',tt);return}
+      if(B.hp()<0.7&&B.can('tap')){if(B.near(tt,55))B.use('tap',tt);return}
       // 6. Nothing on you and the pet is tanking: sit for mana.
       if(!on.length){B.stop();player.sit=true;return}
       // 7. Otherwise Lifetap.
-      if(B.can('tap')&&B.near(tt,75))B.use('tap',tt);
+      if(B.can('tap')&&B.near(tt,55))B.use('tap',tt);
     }
   },
   rogue:{
@@ -570,6 +572,8 @@ const BOTS={
       if(B.hp()<0.35&&B.can('mmend')){B.use('mmend');return}
       if(B.hp()<0.35&&on.length&&B.can('deflect')){B.use('deflect');return}
       if(dist(player,t)>18+pad(t))return;
+      // PASS1a: Palm Strike first, so the next skill comes quicker; then a skill, and so on.
+      if(!(player.quick>time)&&B.can('palm')){B.use('palm',t);return}
       // 4. Leg Sweep. 5. Flurry. 6. Dragon Strike. 7. Palm Strike.
       if(!t.def.boss&&B.can('sweep')){B.use('sweep',t);return} // against a boss, save it to break the bolt
       if(B.can('flurry')){B.use('flurry',t);return}

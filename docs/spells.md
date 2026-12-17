@@ -48,13 +48,14 @@ Rules for every ability (from the code, not repeated below):
 ### Druid: rules
 
 - **Thornlash** (Nuke). Hits your target.
+  - Hits 50% harder on an enemy held by roots, 10% harder on a snared one (the bigger one counts).
 - **Mending Touch** (Heal). Heals you (or the player you picked in a group).
 - **Tanglefoot** (Snare). Slows your target's walking to 50% speed. Stacking: Recast sets it again (no stacking).
   - Lasts longer on lower-level mobs, shorter on higher ones.
 - **Creeping Rot** (DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
   - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
 - **Rootgrip** (Root). Holds your target in place: it can't walk, but it can still swing and cast. Stacking: Recast sets it again.
-  - Each direct hit on it has a 1 in 4 chance to break it. DoT ticks never do.
+  - Each direct hit on it has a 1 in 10 chance to break it. DoT ticks never do.
 - **Barkskin** (Armor). You take 25% less damage from every hit. Stacking: Recast refreshes it.
   - In a group: also lands on players near you.
 - **Thornskin** (Damage shield (you or an ally)). Whatever hits the one wearing it takes thorn damage back. Stacking: Recast refreshes it.
@@ -195,7 +196,7 @@ Rules for every ability (from the code, not repeated below):
 
 | Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Lifetap | lifetap | 1 | 4→9 | 0 | — | 5 | — | 7–10 | 15–21 | 26–35 | 36–48 |
+| Lifetap | lifetap | 1 | 4→9 | 0 | — | 3.8 | — | 7–10 | 15–21 | 26–35 | 36–48 |
 | Raise Bones | pet | 3 | 17→30 | 3 | 30→15 | — | — | — | 86 hp, 9–13/1.8s | 146 hp, 15–23/1.8s | 206 hp, 22–32/1.8s |
 | Siphon Plague | dot | 1 | 9→18 | 0 | 10→5 | 5 | 18→25 | 5–7/tick ×6 ≈36 | 13–15/tick ×6 ≈84 | 22–26/tick ×7 ≈168 | 31–37/tick ×8 ≈272 |
 | Dread | fear | 7 | 11→16 | 0 | 20→12 | 5 | 6→8.4 | — | — | 6.9s | 8.4s |
@@ -207,8 +208,8 @@ Rules for every ability (from the code, not repeated below):
 | Raise Bones → **Bone Knight** | pet | 10 | 25→30 | 3 | 19.5→15 | — | — | — | — | 219 hp, 15–23/1.8s | 309 hp, 22–33/1.8s |
 | Siphon Plague → **Leaping Plague** | dot | 12 | 16→18 | 0 | 5 | 5 | 23.5→25 | — | — | — | 34–41/tick ×8 ≈299 |
 | Siphon Plague → **Twin Plague** | dot | 12 | 16→18 | 0 | 5 | 5 | 23.5→25 | — | — | — | 27–33/tick ×8 ≈238 |
-| Lifetap → **Bone Tap** | lifetap | 14 | 8→9 | 0 | — | 5 | — | — | — | — | 36–48 |
-| Lifetap → **Twin Tap** | lifetap | 14 | 8→9 | 0 | — | 5 | — | — | — | — | 36–48 |
+| Lifetap → **Bone Tap** | lifetap | 14 | 8→9 | 0 | — | 3.8 | — | — | — | — | 36–48 |
+| Lifetap → **Twin Tap** | lifetap | 14 | 8→9 | 0 | — | 3.8 | — | — | — | — | 36–48 |
 
 ### Necromancer: rules
 
@@ -623,7 +624,7 @@ Rules for every ability (from the code, not repeated below):
   - Shoot while walking. With no bow you throw a rock: same damage.
 - **Hunter's Mark** (+20% damage on it). Marks your target: your hits (and your pet's) on it do 20% more until it dies or walks home.
 - **Ensnaring Shot** (Snare). Slows your target's walking to 50% speed. Stacking: Recast sets it again (no stacking).
-  - A bow shot (with no bow, a thrown bola: same numbers).
+  - A bow shot (with no bow, a thrown rock: same numbers).
   - Lasts longer on lower-level mobs, shorter on higher ones.
 - **Spike Trap** (Ground trap). Set a trap at your feet. The first mob to step in takes a big hit and bleeds. Stacking: Two traps at most (a third replaces the oldest). Each waits 60s.
 - **Disengage** (Hop back). Hop backward, away from what's fighting you.
@@ -652,7 +653,7 @@ Rules for every ability (from the code, not repeated below):
 
 | Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Palm Strike | nuke | 1 | 0 | 0 | — | 1.1 | — | 10–13 | 20–28 | 34–46 | 48–64 |
+| Palm Strike | nuke | 1 | 0 | 0 | — | 1.1 | — | 10–14 | 20–26 | 31–43 | 43–59 |
 | Mend | heal | 3 | 0 | 0 | 40→25 | — | — | — | 48–58 | 79–97 | 111–135 |
 | Flying Kick | nuke | 1 | 0 | 0 | 12→8 | 3.8 | — | 7–10 | 15–21 | 26–35 | 36–48 |
 | Feign Death | feign | 5 | 0 | 0 | 20→12 | — | — | — | — | — | — |
@@ -670,8 +671,10 @@ Rules for every ability (from the code, not repeated below):
 ### Monk: rules
 
 - **Palm Strike** (Melee). Hits your target.
+  - Your next skill is quicker: you wait 1s after it instead of 1.5s. That skill doesn't set it up again.
 - **Mend** (Instant heal). Heals you (or the player you picked in a group).
 - **Flying Kick** (Leap + kick). Leap to your target and kick it.
+  - Your next skill is quicker: you wait 1s after it instead of 1.5s. That skill doesn't set it up again.
   - You leap next to the target first (stops at walls).
 - **Feign Death** (Split the pull). Drop to the ground: every mob fighting you walks home except your target. Alone with one mob: it drops that one too.
   - Mobs sent home stay calm for 10s.
@@ -697,9 +700,11 @@ Rules for every ability (from the code, not repeated below):
   - The punches go round every mob within 1.5 tiles of you, your target first.
   - Each hit lands on its own frame of the move.
 - **Flying Kick → Tiger Leap (lv 14 choice for Flying Kick)** (Leap + kick). Leap to your target and kick it.
+  - Your next skill is quicker: you wait 1s after it instead of 1.5s. That skill doesn't set it up again.
   - You leap next to the target first (stops at walls).
   - If the mob dies within 3s, Flying Kick is ready again.
 - **Flying Kick → Crane Kick (lv 14 choice for Flying Kick)** (Leap + kick). Several quick hits on your target, each with its own roll and crit.
+  - Your next skill is quicker: you wait 1s after it instead of 1.5s. That skill doesn't set it up again.
   - You leap next to the target first (stops at walls).
   - Landing stuns every mob within 1.5 tiles for 1.5s (half on bosses).
   - Each hit lands on its own frame of the move.

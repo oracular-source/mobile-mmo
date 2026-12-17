@@ -126,7 +126,7 @@ function hitMob(m,dmg,kind,label,src){
   if(m.def.shell&&kind==='direct'&&!m.cpK)castPlay(m,'tuck'); // Ironshell pulls in as the hit glances off (v0.211, looks only)
   if(m.def.shell&&kind==='direct'&&!m.shellHint){m.shellHint=1;log('Your hit glances off '+m.def.name+"'s shell. Damage over time gets through.",'#c8b89a')}
   if(kind==='direct')m.lost=0; // a direct hit snaps an Evaded mob out of it (DoT ticks don't)
-  if(kind==='direct'&&m.root>0&&rng()<ROOT_BREAK){m.root=0;log('Your Rootgrip on '+m.def.name+' breaks!','#ffb37a')}
+  if(kind==='direct'&&m.root>0&&rng()<(m.rootBrk||ROOT_BREAK)){m.root=0;log('Your Rootgrip on '+m.def.name+' breaks!','#ffb37a')}
   if(m.def.vanish&&!m.finale&&m.hp<=m.maxhp*VANISH.at)vanishMob(m); // v0.79: he wails and vanishes (v0.188: at a quarter of his health)
   else if(m.hp<=0)killMob(m);
 }
@@ -676,6 +676,9 @@ function cast(a,quiet){
   if(player.sit)player.sit=false;
   // Ranger's Rapid Fire doubles the speed of Shoot; the Bard's Chant of Blades makes melee 25% faster.
   player.gcd=a.noGcd?0:GCD*(a.shot&&player.buffs.rapid>0?HASTE.rapid:1)*(a.melee?songKind('haste')?tempoX():1-(1-HASTE.chant)*teamSong('haste'):1); // teamSong: a Bard in your group plays it (js/net.js) // noGcd (v0.175, Rebuke): doesn't cost you a swing
+  // Main attack sets up your next skill (PASS1a, owner Dec 16; C.combo in js/data/classes.js): after Palm Strike or Flying Kick the
+  // Monk's next skill has the short wait. On or off, never stored up; the skill that used it can't set it up again.
+  if(C.combo&&!a.noGcd){if(player.quick>time&&a.id!==C.combo.main){player.gcd*=C.combo.gcd/GCD;player.quick=0}else if(C.combo.by.includes(a.id))player.quick=time+C.combo.t}
   // Using anything but Hide brings you out of hiding (Backstab still gets its stealth bonus).
   const fromHide=hidden();if(a.kind!=='stealth')unhide();
   if(free){player.freeSummon=0;applyAbility(a,t,fromHide);log('Rebirth: your summon comes instantly, at no cost.','#ff9a4a');return true}
@@ -718,7 +721,7 @@ function applyAbilityCore(a,t,fromHide){
   animPlayer(a,t); // looks only (js/anim.js): the body's attack or cast pose
   sfxCast(a); // sound (js/audio.js): the spell's school release, at its own pitch (weapon moves and songs: none)
   netCast(a,t); // multiplayer: the others see the move: pose, beam, swing arc (js/net.js; does nothing when not connected)
-  const L=player.lvl,mult=(a.melee||a.bow?meleeMult():spellMult())*(a.melee&&player.buffs.stance>0&&player.stanceHit?player.stanceHit:1);
+  const L=player.lvl;let mult=(a.melee||a.bow?meleeMult():spellMult())*(a.melee&&player.buffs.stance>0&&player.stanceHit?player.stanceHit:1);
   if(a.hpCost){const c=Math.round(maxHP(L)*a.hpCost);player.hp=Math.max(1,player.hp-c);floatText(player.x,player.y-20,'-'+c,'#a3252f');log(a.name+' costs you '+c+' health.','#c87a80')}
   // A Backstab from Hide never misses: they didn't see you coming.
   // An Evaded mob counts as an ambush too: Evade, then Backstab.
@@ -732,6 +735,8 @@ function applyAbilityCore(a,t,fromHide){
   // A resisted one doesn't. On a guest's copy of a host monster the host breaks the cast (js/net.js authIn, 'brk').
   if(a.interrupt&&t){if(t.mirror)netSend({t:'fx',l:[[t.nid,'brk',1]]});else interruptCast(t)}
   if(a.kind==='nuke'||a.kind==='stun'){
+    // Druid (PASS1a, owner Dec 16): Thornlash bites harder on an enemy you hold. The bigger one counts, they don't add up.
+    if(a.vsRoot&&t.root>0){mult*=a.vsRoot;if(!logMute){burst(t.x,t.y-6,'#c8f08a',10,true);floatText(t.x+8,t.y-30,'ROOTED','#c8f08a',0,'small')}}else if(a.vsSnare&&t.snare>0)mult*=a.vsSnare;
     if(a.dash)dashTo(t); // Monk's Flying Kick: leap in first
     // Crane Kick (Monk fork): the landing stuns every mob around you. Tiger Leap: the kick comes back if this mob dies soon.
     if(a.crane)mobs.filter(m=>!m.dead&&dist(m,player)<=a.craneR+pad(m)).forEach(m=>{m.stun=Math.max(m.stun||0,a.crane*(m.def.boss?0.5:1)*durMult(m));m.mez=0;floatText(m.x,m.y-26,'STUN','#9fb8e0')});
@@ -794,7 +799,7 @@ function applyAbilityCore(a,t,fromHide){
     if(a.holy)holyPulse(Math.max(abVal(a,'heal')*mult,h)*a.holy,a.name);}
   else if(a.kind==='hot'&&netHotAlly(a,at(a.dur,a),abVal(a,'heal')*mult)){}
   else if(a.kind==='hot'){player.hots=(player.hots||[]).filter(o=>o.id!==a.id);player.hots.push({id:a.id,name:a.name,t:at(a.dur,a),next:HOT_TICK,heal:abVal(a,'heal')*mult,holy:a.holy||0,holyAll:a.holyAll||0});if(a.ward)player.ward=at(a.dur,a);/* Warding Renew: blocks the next big hit while it lasts */burst(player.x,player.y-6,a.col,10,true);log(a.name+' is on you ('+Math.round(at(a.dur,a))+'s).','#7dffa6');}
-  else if(a.kind==='root'){t.root=at(a.dur,a)*durMult(t);burst(t.x,t.y,a.col,8);log(cap(t.def.name)+' is held by roots ('+Math.round(t.root)+'s).','#c8b07a');engage(t);}
+  else if(a.kind==='root'){t.root=at(a.dur,a)*durMult(t);t.rootBrk=a.brk||0;/* Rootgrip holds better than the others (PASS1a) */burst(t.x,t.y,a.col,8);log(cap(t.def.name)+' is held by roots ('+Math.round(t.root)+'s).','#c8b07a');engage(t);}
   else if(a.kind==='snare'){if(a.dmg){if(a.beam&&!a.bow&&!(isSpellBolt(a)&&(boltNew=spellBolt(player,t,a.beam,glowLv(a)))))beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});if(a.bow&&!logMute){if(hasBow())arrowFly(t,a.beam);else ensnareToss(t)}hitMob(t,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult,'direct',a.name);if(t.dead)return}
     t.snare=at(a.dur,a)*durMult(t);if(a.aslow){t.aslow=t.snare;t.aslowX=a.slowX||MOBX.aslow;t.slowCast=1;t.deepSlow=a.deepSlow||0;if(a.drain)player.drainM={m:t,x:a.drain}} /* Deep Slow, Mind Drain (Enchanter forks) */{const n0=parts.length;burst(t.x,t.y,a.col,8);if(a.bow&&!hasBow())parts.length=n0} /* a thrown stone: same rolls, no teal specks on the body (owner, v0.245) */log(cap(t.def.name)+' is slowed by your '+a.name+' ('+Math.round(t.snare)+'s).','#9fd0d0');engage(t);
     // Clinging Darkness: the snare also ticks like a DoT for as long as it holds (its own id, so it stacks with Plague).
@@ -919,7 +924,7 @@ function applyAbilityCore(a,t,fromHide){
       if(a.crack&&m===player.target){m.crack=a.crack;floatText(m.x,m.y-26,'SUNDERED','#ffb37a')}
       if(a.knock&&!m.def.boss)knockBack(m,a.knock); // Nova Blast (Wizard fork)
       if(a.stun){m.stun=at(a.stun,a)*durMult(m);m.mez=0}
-      if(a.root){m.root=at(a.root,a)*durMult(m)}
+      if(a.root){m.root=at(a.root,a)*durMult(m);m.rootBrk=0}
       if(a.tapPer)healed+=at(a.tapPer,a)*mult;});
     if(a.stun&&hits.length)log('A flash of color stuns '+hits.length+(hits.length===1?' enemy.':' enemies.'),'#e8e2cf');
     if(a.root&&hits.length)log(hits.length+(hits.length===1?' enemy is':' enemies are')+' frozen in place.','#bfe6ff');

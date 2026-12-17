@@ -742,6 +742,7 @@ function tollWave(r){if(!r.rung&&r.t>=0){r.rung=1;sfxToll(r)} // sound: the bell
   const m=r.toll;if(!m||r.hit||player.dead)return;const d=floorDist(r,player),rad=Math.min(TOLL.slowR,r.t*TOLL.spd),was=r.rad||0;r.rad=rad;
   if(d<was-3){r.hit=true;log('You slip past the toll\'s shockwave.','#9fb8e0');return} // you got inside the ring without it crossing you (a blink, a hop)
   if(rad<d&&rad<TOLL.slowR)return;r.hit=true;
+  if(d<=TOLL.slowR&&hopP(player)>=0){floatText(player.x,player.y-30,'HOPPED IT','#7dffa6',true);log('You hop clean over the shockwave!','#7dffa6','main');return} // UI4: in the air as the line reaches you
   if(d>TOLL.slowR){log('The toll rolls past. You were far enough away.','#9fb8e0');return}
   const base=(m.def.dmg+m.def.dmgl*m.lv)*TOLL.x*finX(m);
   if(d<=TOLL.stunR&&!r.last){const s=(TOLL.stunMax-(TOLL.stunMax-TOLL.stunMin)*(d/TOLL.stunR))*((wornTrick('stun')||{}).stun||1); /* Bellringer's Band */player.stunT=s;player.cast=null;

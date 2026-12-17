@@ -38,5 +38,5 @@ const SEEING_STONE={
     '..kk4455kk..',
     '....kkkk....'],
   pupil:[5,5,2,3], // looking ahead: x, y, width, height in `big`; it can move 2 px either way
-  look:{gap:[5,14],hold:[0.5,1.2],step:0.07} // seconds: between looks, each glance held, each pixel the pupil moves
+  look:{gap:[2,6],hold:[0.5,1.2],step:0.07} // seconds: between looks, each glance held, each pixel the pupil moves
 };

@@ -4,6 +4,13 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 16',items:[
+    'You can hop. Press Space, or tap the Hop button beside Sit. In the air you clear the Bellringer\'s ring. It works on your horse too, and friends see it. H now calls your horse instead of Space.',
+    'Monk: after Palm Strike or Flying Kick your next skill comes out faster. A gold line under your skills shows when it\'s ready. Palm Strike itself hits a little softer at higher levels.',
+    'Druid: Thornlash hits 10% harder on an enemy you snared and 50% harder on one you rooted, and Rootgrip now holds through far more hits.',
+    'Necromancer: Lifetap reaches a little less far, so you stand closer to the fight.',
+    'Bags: Break down gear turns your bag into a dust picker, with auto-disenchant beside it. Starred, enchanted, blue and pink gear is never taken that way.',
+    'On a computer: windows open at the side so you can see your character, the main menu shows more at once, and hovering an item opens its card beside the one you clicked so you can compare. Nothing dims behind a window any more, on phones too.',
+    'Click the quest line to switch between the boss quest and the side quest. Each quest\'s story shows under its name, and the Seeing Stone looks around, blinks and squints.',
     'New moves in all 8 directions: the Shadow Knight\'s Blood Draw pulls the blood out of everyone it hits, the Wizard\'s Flame Wall is a real wall of fire, the Enchanter\'s Phantasm steps out of his own body, and the Warrior braces behind his shield for Defensive Stance.',
     'The Warrior\'s Sunder and Shield Sweep upgrades each have their own swing now, and the Ranger really goes down on one knee for Salve.',
     'Frost Nova, Flame Wall and Blood Draw now reach their biggest look at level 16 instead of far beyond it, so you can watch them grow as you level.',

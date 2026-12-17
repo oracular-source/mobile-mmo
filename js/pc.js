@@ -10,7 +10,7 @@ function pcLay(){
   const {w,h,g,b}=PC_BTN,half=(8*w+7*g)/2,at=(el,x,W)=>{if(!el)return;Object.assign(el.style,{left:'calc(50% '+(x<0?'- '+-x:'+ '+x)+'px)',right:'auto',bottom:b+'px',width:W+'px',height:h+'px'})};
   ctrl.querySelectorAll('.gb[data-slot]').forEach(el=>{const i=+el.dataset.slot;at(el,-half+i*(w+g),w);el.innerHTML=slotHTML(i,true,28);el.style.fontSize='12px'});
   const sw=$('bsword');if(sw){ctrl.appendChild(sw);sw.classList.add('pcsword');at(sw,-half-2*g-50,50)}
-  let x=half+2*g;at($('bsit'),x,50);x+=50+g;
+  let x=half+2*g;at($('bsit'),x,50);x+=50+g;at($('bhop'),x,50);x+=50+g;
   at($('bpetatk'),x,56);at($('bpetback'),x+56+g,64);
   const pp=$('petpick');if(pp){Object.assign(pp.style,{left:'calc(50% + '+(half+2*g)+'px)',right:'auto',bottom:(b+h+g)+'px'})}
 }
@@ -29,9 +29,9 @@ function tipShow(el){
   let h='<div class="tcard">'+cardOf(sel)+'<p class="tkeys">'+(sel.slot?'Right-click: take off':it.slot?'Right-click: equip'+(worn&&!tipShift?' · Shift: what you wear':''):'Click for options')+'</p></div>';
   if(worn&&tipShift)h+='<div class="tcard worn">'+cardOf({slot:it.slot})+'</div>';
   itip.innerHTML=h;itip.style.display='block';itip.style.setProperty('--pic',Math.round(2*UIZ)/UIZ);
-  $('cdet').style.visibility='hidden'; // one card at a time
+  // The item you clicked keeps its card and buttons; the hovered one opens beside it, to compare (UI4, owner Dec 16).
   const v=$('view').getBoundingClientRect(),c=$('charUI').querySelector('.card').getBoundingClientRect(),r=el.getBoundingClientRect(),t=itip.getBoundingClientRect();
-  itip.style.left=Math.max(4,(c.left-v.left)/UIZ-t.width/UIZ-6)+'px';
+  const k=charSel&&$('cdet').offsetWidth?$('cdet').getBoundingClientRect().left:c.left;itip.style.left=Math.max(4,(k-v.left)/UIZ-t.width/UIZ-6)+'px';
   itip.style.top=Math.max(4,Math.min((v.height-t.height)/UIZ-4,(r.top-v.top)/UIZ))+'px';
 }
 const tipCell=e=>e.target.closest&&e.target.closest('[data-act=pick],[data-act=pickslot]');

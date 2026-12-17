@@ -58,3 +58,10 @@ body.pcz #stip{zoom:var(--uiz)}
 #stip th{font-weight:400;color:#a19d93;text-align:left;padding:1px 10px 1px 0;vertical-align:top;white-space:nowrap}#stip td{text-align:right;padding:1px 0}
 #stip .tkeys{margin:6px 0 0;padding-top:5px;border-top:1px solid #34343b;font-size:11.5px}
 #stip ul{margin:6px 0 0;padding:5px 0 0 15px;border-top:1px solid #34343b}#stip li{margin:2px 0}
+/* UI4, quick version (owner, Dec 16: "just slap a band-aid on it"; the UI gets its own pass later): windows sit on the right and leave
+   you in view, the main menu is taller, the log panel is smaller. */
+body.pcui #menuUI,body.pcui #orbUI,body.pcui #stableUI{justify-content:flex-end;padding-right:8px}
+body.pcui.land #menuUI .card{max-width:430px;max-height:calc((100vh - 96px)/var(--uiz,1) - 150px)}
+body.pcui #orbUI .card,body.pcui #stableUI .card{left:auto;right:0;max-width:372px}
+body.pcui #logpanel{width:min(340px,calc(50% - 326px));height:32%}
+body.pcui.pcslim #logpanel{width:340px}

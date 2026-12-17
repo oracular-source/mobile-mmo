@@ -70,18 +70,27 @@ function fxRow(el,items){
   const rays=G=>{S.rays.forEach(([x,y])=>{G[y][x]='r'});return G},ring=rays(up(S.rest,2));
   S.rest.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='k')ring[y][x]='r'}));
   const fr=[up(S.rest,0),up(S.rest,1),rays(up(S.rest,2)),ring];
-  document.documentElement.style.setProperty('--stone','url('+gridPic(S.rest.map((_,y)=>fr.map(f=>f[y].join('')).join('')),c=>S.pal[c])+')')})();
+  // The same four frames with the eye turned (n: -1, 0, 1) or lidded (lid: 1 squint, 2 shut); they follow the big orb's plan (orbLook).
+  const pics={},pic=k=>pics[k]||(pics[k]=(()=>{const [n,lid]=k.split(',').map(Number),A=fr.map(f=>f.map(r=>r.slice()));
+    A.forEach((f,i)=>[6,7,8].forEach(y=>{const R=S.rest[y],a=R.search(/[eWp]/),b=R.length-1-[...R].reverse().join('').search(/[eWp]/),p=R.search(/[Wp]/),pe=R.lastIndexOf('p'),src=f[y].slice(),white=src[a];
+      if(lid===2||lid===1&&y!==7){for(let x=a;x<=b;x++)f[y][x]=lid===2&&y===7?'k':src[a-1];return}
+      for(let x=p;x<=pe;x++)f[y][x]=white;for(let x=p;x<=pe;x++)if(x+n>=a&&x+n<=b)f[y][x+n]=src[x]}));
+    return 'url('+gridPic(S.rest.map((_,y)=>A.map(f=>f[y].join('')).join('')),c=>S.pal[c])+')'})()),show=k=>document.documentElement.style.setProperty('--stone',pic(k));
+  let was='0,0';show(was);setInterval(()=>{if(document.hidden||typeof orbLook!=='function')return;const n=Math.sign(orbLook()),k=n+','+orbLid();if(k!==was){was=k;show(k)}},50)})();
 // One stone pixel in page pixels, 2 (and 3 for the big one) rounded so it's a whole number of screen pixels. z = screen pixels per page pixel.
 function stoneSize(z){const s=document.documentElement.style;[2,3].forEach(n=>s.setProperty('--st'+n,Math.round(n*z)/z+'px'))}
 // The quest orb (owner, Dec 14): one line under your frame that starts with the wizard's orb. What's ready to turn in comes
 // first, then the side task while it's open, then the boss. Tap it to open the wizard's panel (tap again to close it).
+let qFlip=0; // tap the words for the other quest (UI4); the stone opens the wizard's panel
 function questLine(){const q=questCur(),e=$('qline');let s='';const open=part=>!!q[part]&&!quest[part==='side'?'sIn':'bIn'];
   if(tutOn()){if(wiz.orb&&!['hi','ask'].includes(tut.s))s=tutGoal()}
-  else if(wiz.orb){const ready=q&&['side','boss'].find(p=>open(p)&&questDone(q,p)),part=q&&['side','boss'].find(p=>open(p)&&!questDone(q,p));
+  else if(wiz.orb){const L=q?['side','boss'].filter(open).sort((a,b)=>questDone(q,b)-questDone(q,a)):[],now=L.length?L[qFlip%L.length]:null,ready=now&&questDone(q,now)?now:null,part=ready?null:now;
     if(tenDue())s='The wizard calls';else if(!wiz.seen)s='Tap the Seeing Stone';else if(ready)s='Turn in: '+q[ready].text.replace(/^Kill (\d+ |the )?/,'');else if(q&&!quest.seen)s='New quest: '+q.name;
     else if(part){const n=part==='side'?quest.s:quest.b;s=q[part].text+(q[part].n>1?' '+n+'/'+q[part].n:'')}else s='Seeing Stone'}
   const d=s?'flex':'none';if(e.style.display!==d)e.style.display=d;e.classList.toggle('due',orbGlow());e.classList.toggle('call',tenDue());const t=e.lastChild;if(t.textContent!==s)t.textContent=s}
-$('qline').addEventListener('click',e=>{e.stopPropagation();if(arranging)return;if(tutOn()){tutStoneTap();return}if(tenDue()){tutTenTalk();return}const o=$('orbUI');if(o.classList.contains('show'))o.querySelector('[data-close]').click();else orbOpen()});
+$('qline').addEventListener('click',e=>{e.stopPropagation();if(arranging)return;if(tutOn()){tutStoneTap();return}if(tenDue()){tutTenTalk();return}
+  const q=questCur();if(e.target.tagName==='SPAN'&&q&&quest.seen&&wiz.seen&&q.boss&&q.side&&!quest.bIn&&!quest.sIn){qFlip^=1;questLine();return}
+  const o=$('orbUI');if(o.classList.contains('show'))o.querySelector('[data-close]').click();else orbOpen()});
 // A monster's spell over its own head (owner, Dec 14): the same orange bar as the target frame, the spell's name inside, a
 // little space above the monster's name. Bosses, named and rares get a bigger one that stays at the edge of the screen when
 // they're off it, so a spell is never missed (it replaces the big purple bar mid-screen). td = text and bar size, in pixels.

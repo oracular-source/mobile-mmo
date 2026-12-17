@@ -2052,7 +2052,11 @@ function orbLook(){const L=SEEING_STONE.look,r=([a,b])=>a+Math.random()*(b-a),s=
   if(!P||time<P.t0||time>=P.t0+P.gap+P.a+P.b+s*5)P=orbPlan={t0:time,gap:r(L.gap),side:Math.random()<0.5?-1:1,a:r(L.hold),b:r(L.hold)};
   let t=time-P.t0-P.gap;if(t<0)return 0;
   for(const [at,d] of [[1,s],[2,P.a],[1,s],[0,s],[-1,s],[-2,P.b],[-1,s]]){if(t<d)return at*P.side;t-=d}return 0}
-function drawOrbEye(e){const n=orbLook();if(!n)return;const S=SEEING_STONE,[px,py,pw,ph]=S.pupil,x=e.px,y=e.py;
+// Its lids (UI4, owner Dec 16): a blink every few seconds, now and then a squint. 0 open, 1 squint, 2 shut.
+let orbLidPlan=null;
+function orbLid(){let P=orbLidPlan;if(!P||time<P.t0||time>=P.at+P.d){const sq=Math.random()<0.2;P=orbLidPlan={t0:time,at:time+2+Math.random()*4,d:sq?0.9:0.13,k:sq?1:2}}return time>=P.at?P.k:0}
+function drawOrbEye(e){const n=orbLook(),lid=orbLid();if(!n&&!lid)return;const S=SEEING_STONE,[px,py,pw,ph]=S.pupil,x=e.px,y=e.py;
+  if(lid){for(let r=0;r<ph;r++){const R=S.big[py+r],a=R.indexOf('e'),b=R.lastIndexOf('e'),open=lid===1&&r===1;lx.fillStyle=open?S.pal.e:r===1?S.pal.k:S.pal['4'];lx.fillRect(x+a,y+py+r,b-a+1,1);if(open){lx.fillStyle=S.pal.p;lx.fillRect(x+px+n,y+py+r,pw,1)}}return}
   lx.fillStyle=S.pal.e;lx.fillRect(x+px,y+py,pw,ph);lx.fillStyle=S.pal.p;lx.fillRect(x+px+n,y+py,pw,ph)}
 function drawObj(g,R,o){
   const X=o.x*T+(o.ox||0),Y=o.y*T,W=o.w*T,H=o.h*T,k=o.kind;
