@@ -30,7 +30,7 @@ sys.path.insert(0, HERE)
 import ns_wolves as W  # noqa: E402
 import dir_wolf3 as DW  # noqa: E402
 import dir_greyfang3 as DG  # noqa: E402
-import dir_skel as DSk, dir_corpse as DCo, dir_king as DKi, dir_bride as DBd  # noqa: E402
+import dir_skel as DSk, dir_corpse as DCo, dir_king as DKi, dir_bride as DBd, dir_cult as DCu  # noqa: E402
 import dir_boar as DBo, dir_smallrats as DSr, dir_bigrats as DBr, dir_beetles as DBe, dir_rend as DR  # noqa: E402
 
 OUT = os.path.join(HERE, '..', 'js', 'data', 'mob_dirs.js')
@@ -148,6 +148,7 @@ def build():
     for d, fr in M['skel']['b'].items():
         for k in KEYS: check(fr[k]['rows'], 'skel swing %s %s' % (d, k)); check_pal([fr[k]['rows']], M['skel']['pal'], 'skel swing ' + d)
     undead(M)
+    if os.environ.get('DRAFTS'): D = DCu.export(); D['sh'] = 7; two_legged(M, 'zealot', D, 'zealot ')   # M8 pilot, waiting on the owner
     return M
 
 

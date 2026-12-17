@@ -6,6 +6,54 @@
    "version": "v0.629",
    "date": "2026-12-16",
    "lane": "art2",
+   "tag": "Chapel cult in 8 directions",
+   "file": "v0.629-zealot-walk.gif",
+   "title": "DRAFT: the fen zealot walking, 8 directions",
+   "note": "Not in the game. The down-left view is the picture you approved, flipped so the sickle is in his right hand. The rest is measured off it. He keeps the sickle in his right hand whichever way he turns.",
+   "ask": [
+    "Does he read in every direction? If yes, I'll have helpers do the other cultists (ashcaller, chanter, mender, summoner, deacon and the Ashen Acolyte), each with their own item and attack, and you get them all in one round."
+   ]
+  },
+  {
+   "version": "v0.629",
+   "date": "2026-12-16",
+   "lane": "art2",
+   "tag": "Chapel cult in 8 directions",
+   "file": "v0.629-zealot-attack.gif",
+   "title": "DRAFT: the fen zealot's chop",
+   "note": "Not in the game. Up over his shoulder, down in an arc, then he drags the hook through you. Same timing as today.",
+   "ask": [
+    "Good, or does any side look off?"
+   ]
+  },
+  {
+   "version": "v0.629",
+   "date": "2026-12-16",
+   "lane": "art2",
+   "tag": "Chapel cult in 8 directions",
+   "file": "v0.629-zealot-sickle.gif",
+   "title": "PICK: his sickle, today's (left) or rounder (right)",
+   "note": "He turns through all 8 directions. Today's resting sickle looks a bit like a small axe to me. The right one is the same sickle he swings with.",
+   "ask": [
+    "Left or right? I'd go right."
+   ]
+  },
+  {
+   "version": "v0.629",
+   "date": "2026-12-16",
+   "lane": "art2",
+   "tag": "Chapel cult in 8 directions",
+   "file": "v0.629-zealot-ingame.mp4",
+   "title": "DRAFT: the fen zealot in a real fight",
+   "note": "The real game, true speed, with today's sickle. You jump from side to side on purpose, then he chases you. Not in your game yet.",
+   "ask": [
+    "The undead each have a small idle now, but cultists stand dead still. Want one for them, like slow breathing and turning the sickle in his hand? I'd add it to the whole cult in the same round."
+   ]
+  },
+  {
+   "version": "v0.629",
+   "date": "2026-12-16",
+   "lane": "art2",
    "tag": "Monsters in 8 directions",
    "file": "v0.629-bride-swipe.mp4",
    "title": "LIVE: the Weeping Bride's claws, one fast motion",

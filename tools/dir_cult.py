@@ -1,0 +1,370 @@
+"""Card M8 pilot (Art 2, Dec 16): the fen zealot, first of the chapel cult, in 8 directions: standing, walking and his sickle.
+Same VIEWS / BITES / export() as tools/dir_skel.py, so tools/wolf_export.py can take it after the owner's OK. DRAFT, not in the game.
+One body for the whole cult: BODY and the hems hold nothing in hand, so the ashcaller, chanter, mender and summoner only swap colours and
+what they carry (the deacon is a size up, the Acolyte taller: their own sheets, same method).
+
+MODEL SHEET, measured off the approved picture (REDO_SPR.zealot, read from the file, never retyped): body 17 wide, 21 rows, middle col 8.
+  cowl rows 0-7, crown 3 px, 10 px wide at the eyes (row 5), the opening 4 px, two red eyes; mantle rows 8-9; rope belt row 12, its
+  knotted tail rows 13-14; fold lines from row 15; hem 17 px on row 18; boots 2 px, rows 19-20. Light from the left.
+  Sickle: handle 5 px, blade 4 px across, curling in toward his hood; hand on row 10-12.
+His face sits 1 px right of his middle, so the approved picture is a three-quarter view.
+
+HANDS (owner's rule, Dec 15): right-handed. The approved picture has the sickle on the viewer's right, so it is used MIRRORED as down-left
+(SW), pixel for pixel: there his right hand is on the viewer's left. From behind it is on the viewer's right. Nothing else is a mirror of
+a whole picture: the hand would swap.
+
+TOWARD or AWAY at game size: two red eyes = toward you, one eye at the cowl's edge = side, no eyes and a long fold down the cowl = away.
+
+REFERENCES, technique only (searched "pixel cultist hooded robe 4 directions", "video game cultist sickle"): from the side the cowl's point
+sits behind the crown and the robe is narrower; from behind the cowl is one plain mass with a single fold; a robe walks by its hem.
+  python3 tools/dir_cult.py <out folder>   -> turntable.png, walk.png, attack.png and the owner's GIFs"""
+import json, math, os, re, sys
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+SRC = open(os.path.join(HERE, '..', 'js', 'data', 'sprites.js'), encoding='utf8').read()
+APPROVED = json.loads(re.search(r'const REDO_SPR=.*?"zealot":(\[.*?\])', SRC).group(1))
+PAL = json.loads(re.search(r'const REDO_PAL=.*?"zealot":(\{.*?\})', SRC).group(1))
+BW, MID, GROUND = 17, 8, 20
+CW, CH, OX, OY = 51, 44, 17, 14
+T = [0.39, 0.05, 0.07, 0.13]                     # EATK_T.zealot, js/anim.js: his wind-up stays
+
+
+def mir(rows): return [r[::-1] for r in rows]
+
+
+# ---- the body, rows 0-18 (empty hands; boots are added by hem()) ----
+SE = [r.ljust(BW, '.')[:BW] for r in [                # the approved picture with the sickle and its arm taken off
+    ".......kkk", "......kaaak", ".....kaHHadk", "....kaHHaaadk", "....kaHffffdk", "...kdaHfefedk", "...kdaffffddk", "...kddaffdddk",
+    "...kdHmmmmmdk", "..kdHHmmmmmddk", "..kdHaaaaaaadk", "..kdHaaaaaaadk", ".kdHarrrrrrraddk", ".kdHaaaaRaaaaddk", ".kdHaaaaRaaaaddk",
+    ".kdHaadaaaaaddk", "kdHaaadaaaaaadadk", "kdHaadaaaaaaadadk", "kDdddDddddDdddDDk"]]
+SE[12] = ".kdHarrrrrrrddk.."; SE[13] = ".kdHaaaaRaaaddk.."; SE[14] = ".kdHaaaaRaaaaddk."; SE[15] = ".kdHaadaaaaadadk."
+S = [".......kkk.......",
+     "......kaaak......",
+     ".....kaHHadk.....",
+     "....kaHHaaadk....",
+     "....kaffffadk....",
+     "...kdafefefadk...",
+     "...kdafffffadk...",
+     "...kddafffaddk...",
+     "...kddmmmmmddk...",
+     "..kdHHmmmmmmddk..",
+     "..kdHaaaaaaaadk..",
+     "..kdHaaaaaaaadk..",
+     ".kdHarrrrrrraddk.",
+     ".kdHaaaaRaaaaddk.",
+     ".kdHaaaaRaaaaddk.",
+     ".kdHaadaaaadaddk.",
+     "kdHaaadaaaaadaddk",
+     "kdHaadaaaaaaadadk",
+     "kDdddDddddDdddDDk"]
+S[4] = "....kafffffak...."
+E = ["......kkk........",
+     ".....kaaakk......",
+     "....kaHHaaak.....",
+     "...kaHHaaaadk....",
+     "...kaHHaaaffk....",
+     "..kdaHHaaffek....",
+     "..kdaHaaafffk....",
+     "..kddaaaadfdk....",
+     "...kdHmmmmdk.....",
+     "...kdHmmmmmdk....",
+     "...kdHaaaaadk....",
+     "...kdHaaaaadk....",
+     "..kdHarrrrrdk....",
+     "..kdHaaaaaRadk...",
+     "..kdHaaaaaRadk...",
+     "..kdHaadaaaadk...",
+     ".kdHaaadaaaaddk..",
+     ".kdHaadaaaadaddk.",
+     ".kDddDddddDddDDk."]
+N = [".......kkk.......",
+     "......kaaak......",
+     ".....kaHaadk.....",
+     "....kaHHadadk....",
+     "....kaHaadadk....",
+     "...kdaHaadaadk...",
+     "...kdaHaadaadk...",
+     "...kddaadaaddk...",
+     "...kddaadaaddk...",
+     "..kdHHmmdmmmddk..",
+     "..kdHammmmmaadk..",
+     "..kdHaaaaaaaadk..",
+     ".kdHarrrrrrraddk.",
+     ".kdHaaaaaaaaaddk.",
+     ".kdHaaaadaaaaddk.",
+     ".kdHaadadaadaddk.",
+     "kdHaaadadaaadaddk",
+     "kdHaadaadaaaadadk",
+     "kDdddDddDdDdddDDk"]
+NE = [".......kkk.......",
+      "......kaaakk.....",
+      ".....kaHaaadk....",
+      "....kaHHaaddk....",
+      "....kaHaaadafk...",
+      "...kdaHaaadafk...",
+      "...kdaHaaadafk...",
+      "...kddaaadaadk...",
+      "...kddaaadaddk...",
+      "..kdHHmmmdmmddk..",
+      "..kdHammmmmmadk..",
+      "..kdHaaaaaaaadk..",
+      ".kdHarrrrrrraddk.",
+      ".kdHaaaaaaaaaddk.",
+      ".kdHaaaaadaaaddk.",
+      ".kdHaadaadadaddk.",
+      "kdHaaadaadaadaddk",
+      "kdHaadaaadaaadadk",
+      "kDdddDdddDdDddDDk"]
+BODY = {'s': S, 'se': SE, 'e': E, 'ne': NE, 'n': N, 'nw': mir(NE), 'w': mir(E), 'sw': mir(SE)}
+
+# boots: left col of each planted boot, per beat (stand, stride a, stride b). A boot that steps ahead also pushes the hem up a row.
+FEET = {'s': ((4, 11), (4,), (11,)), 'n': ((4, 11), (4,), (11,)), 'se': ((4, 10), (11,), (5,)), 'ne': ((4, 11), (11,), (4,)), 'e': ((5, 10), (2, 12), (3, 11))}
+def feet(v, b):
+    if v in FEET: return FEET[v][b]
+    return tuple(BW - 2 - x for x in FEET[v.replace('w', 'e')][b])
+
+
+def hem(v, beat):
+    """Rows 0-20. beat 0 = standing or passing, 1 and 2 = the two strides (one boot planted; side-on both, spread, and the hem opens)."""
+    rows = [list(r) for r in BODY[v]]; f = feet(v, beat)
+    if beat and v in 'ew':                         # side-on the skirt opens a pixel to the front and back
+        for y in (16, 17, 18):
+            r = ''.join(rows[y]); a, b = r.index('k'), r.rindex('k')
+            if a > 0: r = r[1:a + 2] + r[a + 1:]
+            r = r[:BW]; b = r.rindex('k')
+            if b < BW - 1: r = r[:b] + r[b - 1] + 'k' + r[b + 2:]
+            rows[y] = list(r)
+    r = ''.join(rows[18]); a, b = r.index('k'), r.rindex('k')
+    low, sole = ['.'] * BW, ['.'] * BW
+    for x in range(a + 1, b): low[x] = 'k'
+    for x in f:
+        low[x] = low[x + 1] = 'u'; sole[x] = sole[x + 1] = 'k'
+        if beat and v not in 'ewn': rows[18][x] = rows[18][x + 1] = 'u'      # the knee lifts the hem, so more boot shows
+        for q in (x - 1, x + 2):
+            if 0 <= q < BW and low[q] == '.': low[q] = 'k'
+    return [''.join(q) for q in rows] + [''.join(low), ''.join(sole)]
+
+
+def dip(rows): return ['.' * BW] + rows[:14] + rows[15:]      # everything above the skirt sinks a pixel as a foot lands
+
+
+# ---- drawing on the work canvas ----
+def blank(): return [['.'] * CW for _ in range(CH)]
+
+
+def put(c, rows, x=0, y=0, lean=0):
+    for j, r in enumerate(rows):
+        for i, ch in enumerate(r):
+            if ch != '.': c[OY + y + j][OX + x + i + (lean if j < 14 else 0)] = ch
+    return c
+
+
+def lay(c, px, under=False, rim=True):
+    out = dict(px)
+    if rim:
+        for x, y in px:
+            for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)): out.setdefault(q, 'k')
+    for (x, y), ch in out.items():
+        X, Y = OX + x, OY + y
+        if 0 <= X < CW and 0 <= Y < CH and not (under and c[Y][X] != '.'): c[Y][X] = ch
+    return c
+
+
+def line(a, b):
+    n = max(abs(b[0] - a[0]), abs(b[1] - a[1]), 1)
+    return [(round(a[0] + (b[0] - a[0]) * i / n + 1e-6), round(a[1] + (b[1] - a[1]) * i / n + 1e-6)) for i in range(n + 1)]
+
+
+def sleeve(*pts):
+    """His arm: a 2 px sleeve (lit on top), the bare hand at the end."""
+    px = {}
+    for a, b in zip(pts, pts[1:]):
+        for x, y in line(a, b): px[(x, y + 1)] = 'd'
+    for a, b in zip(pts, pts[1:]):
+        for q in line(a, b): px[q] = 'm'
+    px[pts[-1]] = 's'
+    return px
+
+
+# The sickle held up, cut from the approved picture itself (hand at 0,0). REST = on the viewer's right, RESTL = on the viewer's left.
+REST = {(x - 13, y - 12): ch for y, r in enumerate(APPROVED) for x, ch in enumerate(r) if ch in 'lLo'}
+RESTL = {(-x, y): ch for (x, y), ch in REST.items()}
+
+
+def at(px, x, y): return {(x + a, y + b): ch for (a, b), ch in px.items()}
+
+
+def sickle(hx, hy, deg, turn):
+    """The same sickle at any angle for the swing: handle from the hand along deg (0 right, 90 up), the blade curling toward turn
+    (+1 counter-clockwise, -1 clockwise), as long and as wide as the approved one."""
+    d = math.radians(deg); u = (math.cos(d), -math.sin(d)); p = (-math.sin(d) * turn, -math.cos(d) * turn)      # p: the side it curls to
+    px = {}
+    for t in (-1, 0, 1, 2, 3): px[(round(hx + u[0] * t), round(hy + u[1] * t))] = 'o'
+    cx, cy = hx + u[0] * 4.6 + p[0] * 2.4, hy + u[1] * 4.6 + p[1] * 2.4
+    for i in range(0, 41):
+        a = math.radians(-35 + 215 * i / 40); q = (round(cx - p[0] * 2.5 * math.cos(a) + u[0] * 2.5 * math.sin(a)), round(cy - p[1] * 2.5 * math.cos(a) + u[1] * 2.5 * math.sin(a)))
+        if px.get(q) != 'o': px[q] = 'L' if i < 12 else 'l'
+    px[(hx, hy)] = 's'
+    return px
+
+
+def sweep(cx, cy, r, w, a0, a1):
+    """The cut: one solid crescent, pale inside, steel outside, thickest at a1 where the blade is."""
+    px = {}; lo, hi = min(a0, a1), max(a0, a1)
+    for y in range(-13, 26):
+        for x in range(-16, 33):
+            d = math.hypot(x - cx, y - cy); a = math.degrees(math.atan2(cy - y, x - cx)) % 360
+            if a < lo - 1e-6: a += 360
+            if a - 360 >= lo: a -= 360
+            if not lo <= a <= hi: continue
+            f = abs(a - a0) / (hi - lo); t = w * (0.2 + 0.8 * min(1, f * 1.4))
+            if r - t <= d <= r: px[(x, y)] = 'w' if d < r - t * 0.5 else 'l'
+    return px
+
+
+# where the sickle rests: hand spot, which picture, behind the body?, the sleeve's points
+ROUND = os.environ.get('ROUND') == '1'             # take B: the swing's rounder sickle at rest too, hook turned outward (inward it covered his face)
+HOLD = {'s': ((2, 11), RESTL, 0, [(4, 10), (2, 11)]), 'se': ((2, 11), RESTL, 0, [(5, 10), (2, 11)]), 'e': ((12, 11), REST, 0, [(7, 10), (9, 11), (12, 11)]),
+        'ne': ((14, 11), REST, 0, [(12, 10), (14, 11)]), 'n': ((14, 11), REST, 1, [(13, 10), (14, 11)]), 'nw': ((14, 10), REST, 1, [(13, 10), (14, 10)]),
+        'w': ((3, 11), RESTL, 1, [(5, 11), (3, 11)]), 'sw': ((1, 11), RESTL, 0, [(4, 10), (1, 11)])}    # 'sw' only for take B
+SWA = [r[::-1] for r in APPROVED]                 # SW: the approved picture, mirrored; its body starts 2 columns in
+
+
+def figure(v, beat=0, down=False):
+    if v == 'sw' and not ROUND:                   # body and sickle are one picture here: only the feet and the dip change
+        rows = hem(v, beat); rows = dip(rows) if down else rows; c = put(blank(), rows)
+        arm = {(x - 2, y + down): ch for y, r in enumerate(SWA[:15]) for x, ch in enumerate(r) if ch != '.' and x - 2 < 6 and y >= 5}
+        return lay(c, arm, rim=False)
+    (hx, hy), art, under, pts = HOLD[v]; rows = hem(v, beat); c = blank(); k = int(down)
+    body = dip(rows) if down else rows
+    held = at(art, hx, hy + k) if not ROUND else sickle(hx, hy + k, 84 if art is REST else 96, -1 if art is REST else 1); arm = {(x, y + k): ch for (x, y), ch in sleeve(*pts).items()}
+    if not under: put(c, body)
+    if under: put(c, body); lay(c, arm, True); lay(c, held, True); return c
+    lay(c, held); lay(c, arm); return c
+
+
+def stand(v): return figure(v)
+def walk(v): return [figure(v, b, d) for b, d in ((1, True), (0, False), (2, True), (0, False))]
+
+
+def attack(v):
+    """[wind, smear, hit, rec]. One chop: up over his shoulder with the point forward, down in an arc, the hook dragged through you."""
+    f = {}
+    if v in 'ew':
+        s = 1 if v == 'e' else -1; far = s < 0    # going left his right arm is the far one, so it passes behind him
+        X = lambda x: x if s > 0 else BW - 1 - x; F = lambda px: {(X(x), y): ch for (x, y), ch in px.items()}
+        def pic(beat, lean, down, pts, hand, deg, cut=None):
+            rows = hem(v, beat); c = put(blank(), dip(rows) if down else rows, lean=lean * s)
+            lay(c, F(sickle(*hand, deg, -1)), far); lay(c, F(sleeve(*pts, hand)), far)
+            return lay(c, F(cut), True, False) if cut else c
+        f['wind'] = pic(0, -1, False, [(7, 10), (10, 5)] if not far else [(8, 9), (12, 5)], (9, -1) if not far else (12, 0), 112)
+        f['smear'] = pic(2, 1, True, [(8, 10), (12, 8)], (16, 6), 8, sweep(9, 7, 15, 5, 105, 12)) if not far else \
+            pic(2, 1, True, [(8, 11), (12, 11)], (16, 9), 8, sweep(9, 10, 15, 5, 105, 12))     # the far arm comes out below his cowl, not out of his face
+        f['hit'] = pic(2, 1, True, [(8, 10), (12, 12)], (15, 13), -30)
+        f['rec'] = pic(0, 0, False, [(7, 10), (10, 12)], (14, 12), 35)
+    elif v == 's':
+        def pic(beat, down, pts, hand, deg, turn, cut=None):
+            rows = hem(v, beat); c = put(blank(), dip(rows) if down else rows)
+            if cut: lay(c, cut, False, False)
+            lay(c, sickle(*hand, deg, turn)); lay(c, sleeve(*pts, hand)); return c
+        f['wind'] = pic(0, False, [(4, 9), (1, 5)], (0, 1), 100, -1)
+        f['smear'] = pic(1, True, [(4, 10), (2, 12)], (5, 15), 268, 1, sweep(8, 8, 13, 5, 160, 268))
+        f['hit'] = pic(1, True, [(4, 10), (5, 13)], (9, 15), 300, 1)
+        f['rec'] = pic(0, False, [(4, 10), (2, 12)], (1, 12), 125, -1)
+    else:
+        def pic(beat, pts, hand, deg, turn, cut=None, lean=0):
+            c = put(blank(), hem(v, beat), lean=lean)
+            lay(c, sleeve(*pts, hand), True); lay(c, sickle(*hand, deg, turn), True)
+            return lay(c, cut, True, False) if cut else c
+        f['wind'] = pic(0, [(13, 9), (16, 5)], (16, 2), 62, 1, lean=1)
+        f['smear'] = pic(2, [(12, 9), (13, 3)], (9, -3), 128, 1, sweep(8, 7, 15, 5, 15, 128))
+        f['hit'] = pic(2, [(12, 8), (8, -1)], (3, 0), 165, 1, lean=-1)
+        f['rec'] = pic(0, [(13, 10), (15, 8)], (16, 7), 80, 1)
+    return f
+
+
+VIEWS = {v: {'stand': stand(v), 'walk': walk(v)} for v in BODY}
+BITES = {v: attack(v) for v in 'ewsn'}
+
+
+def crop(c, x0, x1, y1=None):
+    ys = [y for y, q in enumerate(c) if set(q) != {'.'}]
+    return [''.join(q[x0:x1]) for q in c[ys[0]:(y1 if y1 is not None else ys[-1]) + 1]]
+
+
+def export():
+    L, R, g = OX - 5, OX + BW + 5, OY + GROUND; b = {}
+    v = {k: {'stand': crop(V['stand'], L, R, g), 'walk': [crop(f, L, R, g) for f in V['walk']]} for k, V in VIEWS.items()}
+    for k, F in BITES.items():
+        b[k] = {}
+        for n, c in F.items():
+            xs = [x for q in c for x, ch in enumerate(q) if ch != '.']; ys = [y for y, q in enumerate(c) if set(q) != {'.'}]
+            b[k][n] = {'rows': crop(c, min(xs), max(xs) + 1), 'ox': min(xs) - L, 'by': max(ys) - g}
+    return {'por': 1, 'pal': PAL, 't': T, 'v': v, 'b': b}
+
+
+BG = (112, 138, 92, 255)
+RGB = {k: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,) for k, h in PAL.items()}
+ORDER = ['s', 'se', 'e', 'ne', 'n', 'nw', 'w', 'sw']
+PLACE = {'nw': (0, 0), 'n': (1, 0), 'ne': (2, 0), 'w': (0, 1), 'e': (2, 1), 'sw': (0, 2), 's': (1, 2), 'se': (2, 2)}
+
+
+def img(c):
+    im = Image.new('RGBA', (len(c[0]), len(c)), (0, 0, 0, 0)); p = im.load()
+    for y, r in enumerate(c):
+        for x, ch in enumerate(r):
+            if ch != '.': p[x, y] = RGB[ch]
+    return im
+
+
+def sheet(path, grid, k, box=(0, 0, CW, CH)):
+    w, h = box[2] - box[0], box[3] - box[1]; s = Image.new('RGBA', (w * k * max(map(len, grid)), h * k * len(grid)), BG)
+    for j, row in enumerate(grid):
+        for i, c in enumerate(row): s.alpha_composite(img(c).crop(box).resize((w * k, h * k), Image.NEAREST), (i * w * k, j * h * k))
+    s.save(path); return s
+
+
+def gif(path, frames, ms):
+    """Merge equal neighbours, one shared palette, no dithering."""
+    F, D = [], []
+    for f, d in zip(frames, ms):
+        f = f.convert('RGB')
+        if F and F[-1].tobytes() == f.tobytes(): D[-1] += d
+        else: F.append(f); D.append(d)
+    tall = Image.new('RGB', (F[0].width, F[0].height * len(F)))
+    for i, f in enumerate(F): tall.paste(f, (0, i * f.height))
+    q = tall.quantize(255, dither=Image.Dither.NONE); Q = [f.quantize(palette=q, dither=Image.Dither.NONE) for f in F]
+    Q[0].save(path, save_all=True, append_images=Q[1:], duration=[int(round(d / 10)) * 10 for d in D], loop=0, optimize=False)
+
+
+def compass(get, k=8, cw=32, ch=27):
+    s = Image.new('RGBA', (cw * 3, ch * 3), BG)
+    for v, (i, j) in PLACE.items(): s.alpha_composite(img(get(v)).crop((OX + MID - 16, OY - 3, OX + MID + 16, OY + 24)), (i * cw, j * ch))
+    return s.resize((s.width * k, s.height * k), Image.NEAREST)
+
+
+def clips(out, name):
+    gif(out + '/%s-walk.gif' % name, [compass(lambda v: VIEWS[v]['walk'][i]) for i in range(4)], [170, 170, 160, 170])
+    gif(out + '/%s-stand.gif' % name, [compass(lambda v: VIEWS[v]['stand'])] * 2, [500, 500])
+    A, D = [], []
+    for step, ms in (('stand', 700), ('wind', T[0] * 1000), ('smear', T[1] * 1000), ('hit', T[2] * 1000), ('rec', T[3] * 1000), ('stand', 660)):
+        s = Image.new('RGBA', (CW * 2, 40 * 2), BG)
+        for v, (i, j) in {'n': (0, 0), 's': (1, 0), 'w': (0, 1), 'e': (1, 1)}.items():
+            s.alpha_composite(img(VIEWS[v]['stand'] if step == 'stand' else BITES[v][step]).crop((0, 2, CW, 42)), (i * CW, j * 40))
+        A.append(s.resize((s.width * 8, s.height * 8), Image.NEAREST)); D.append(ms)
+    gif(out + '/%s-attack.gif' % name, A, D)
+
+
+if __name__ == '__main__':
+    out = sys.argv[1]; os.makedirs(out, exist_ok=True)
+    for v, r in BODY.items(): assert len(r) == 19 and all(len(q) == BW for q in r), (v, [(i, len(q)) for i, q in enumerate(r) if len(q) != BW])
+    t = sheet(out + '/turntable.png', [[VIEWS[v]['stand'] for v in ORDER[:4]], [VIEWS[v]['stand'] for v in ORDER[4:]]], 10, (9, 11, 42, 37))
+    for j in range(2):
+        for row in (0, 5, 8, 12, 18, 20):
+            for x in range(0, t.width, 5): t.putpixel((x, (j * 26 + OY - 11 + row) * 10), (255, 80, 200, 255))
+    t.save(out + '/turntable.png')
+    sheet(out + '/walk.png', [[c for v in p for c in VIEWS[v]['walk']] for p in (('s', 'n'), ('se', 'sw'), ('e', 'w'), ('ne', 'nw'))], 5, (9, 11, 42, 37))
+    sheet(out + '/attack.png', [[BITES[v][k] for k in ('wind', 'smear', 'hit', 'rec')] for v in 'ewsn'], 6)
+    export(); clips(out, 'zealot')

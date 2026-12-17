@@ -290,9 +290,10 @@ SETUP['kingbone']=SETUP['king8'].replace("m.bolt=999","m.bolt=0.2")+("const N=()
 SETUP['kingstroll']=SETUP['king8']+"P.x=m.x+30;P.y=m.y+80;m.state='idle';m.threat={p:0,pet:0};m.aloof=true;m.lv=1;const path=[[40,0],[40,40],[0,60],[-40,40],[-40,0],[0,-20]];W.focus=m;W.acts=[];const x0=m.x,y0=m.y;for(let i=0;i<360;i++)W.acts.push([i,()=>{const q=path[Math.floor(i/60)],dx=x0+q[0]-m.x,dy=y0+q[1]-m.y,d=Math.hypot(dx,dy);m.state='idle';if(d>1){m.x+=dx/d*0.6;m.y+=dy/d*0.6;m.walk+=1/30*1.1;m.dir=dx<0?-1:1}}]);W.crop=[110,100];W.n=360;"
 SETUP['bride8']=SETUP['skel8'].replace("'cskel',5","'bride',5").replace("W.crop=[150,130]","m.addsDone=1;W.crop=[150,130]") # the Weeping Bride
 SETUP['bridewail']=SETUP['bride8']+"W.acts=[[20,()=>{m.addsDone=0;m.hp=m.maxhp*0.49}]];W.crop=[200,170];W.n=210;" # she wails and her dead come up
+SETUP['zealot8']=SETUP['skel8'].replace("'cskel',5","'zealot',10").replace("W.crop=[150,130]","W.crop=[110,96]") # the chapel cult's pilot (needs DRAFTS=1 tools/wolf_export.py)
 SETUP['brideatk']=SETUP['bride8']+("const x0=m.x,y0=m.y,Q=[[26,-2],[-26,-2],[0,26],[0,-26]];m.spd=0;W.acts=[];" # BRIDE1: one claw attack to each side, close up
   "Q.forEach((q,i)=>W.acts.push([i*54,()=>{m.x=x0;m.y=y0;P.x=x0+q[0];P.y=y0+q[1];P.tx=null;m.state='chase';m.atk=0.8}]));W.focus={x:x0,y:y0-10};W.crop=[90,84];W.n=216;")
-for _k in ('bridewail','brideatk','bride8','dead8','king8','king8h','kingbone','kingstroll'): AREA[_k]='crypt'
+for _k in ('bridewail','brideatk','zealot8','bride8','dead8','king8','king8h','kingbone','kingstroll'): AREA[_k]='crypt'
 # CR1 (Art 2, Dec 15): the graveyard tower's bell swings as it tolls; you walk behind the tower as it dies down. The audio
 # clock follows the film's, and the toll's wait is cut short. With its sound: film_sound.py belltoll.
 SETUP['belltoll']=("G.mobs.forEach(o=>o.dead=true);const o=curArea().objs.find(o=>o.kind==='bell_tower');P.x=(o.x+1)*16+2;P.y=(o.y+4)*16+2;P.dir=1;P.tx=null;W.god=1;"
