@@ -256,6 +256,87 @@
    "file": "v0.650-mfeign-monk-attack-slow.gif",
    "title": "DRAFT check: Monk, Feign Death (in the game today, not redrawn), slowed",
    "note": ""
+  },
+  {
+   "version": "v0.650",
+   "date": "2026-12-16",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.650-consec-l7-paladin-attack.gif",
+   "title": "DRAFT round 2: Paladin, Consecrate at level 7, when you learn it, true speed",
+   "note": "One line opening out, no sparkles, a softer light on the mace. The small sun cross on the ground is his symbol.",
+   "ask": [
+    "Small enough for when you learn it? I recommend yes."
+   ]
+  },
+  {
+   "version": "v0.650",
+   "date": "2026-12-16",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.650-consec-l7-paladin-attack-slow.gif",
+   "title": "DRAFT round 2: Paladin, Consecrate at level 7, when you learn it, slowed",
+   "note": ""
+  },
+  {
+   "version": "v0.650",
+   "date": "2026-12-16",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.650-consec-l11-paladin-attack.gif",
+   "title": "DRAFT round 2: Paladin, Consecrate, second look, from about level 11, true speed",
+   "note": "Brighter, a second fainter line behind the first, a bigger cross."
+  },
+  {
+   "version": "v0.650",
+   "date": "2026-12-16",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.650-consec-l11-paladin-attack-slow.gif",
+   "title": "DRAFT round 2: Paladin, Consecrate, second look, from about level 11, slowed",
+   "note": ""
+  },
+  {
+   "version": "v0.650",
+   "date": "2026-12-16",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.650-consec-l15-paladin-attack.gif",
+   "title": "DRAFT round 2: Paladin, Consecrate, top look, from about level 15, true speed",
+   "note": "Two lines behind the first, the star on the mace, rays round the cross and a few motes of light. Better gear brings each look a little sooner.",
+   "ask": [
+    "Are the three looks far enough apart, with the star saved for this one? I recommend yes."
+   ]
+  },
+  {
+   "version": "v0.650",
+   "date": "2026-12-16",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.650-consec-l15-paladin-attack-slow.gif",
+   "title": "DRAFT round 2: Paladin, Consecrate, top look, from about level 15, slowed",
+   "note": ""
+  },
+  {
+   "version": "v0.650",
+   "date": "2026-12-16",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.650-bandage-warrior-attack.gif",
+   "title": "DRAFT round 2: Warrior, Bandage, true speed",
+   "note": "From behind, the elbow that looked like another arm is gone: you only see the arm being wrapped, and his hand as it comes over the top. From the front, his upper arm is now sleeve, so it reads as one arm reaching across.",
+   "ask": [
+    "Does it read as one arm being wrapped in every direction now? I recommend yes."
+   ]
+  },
+  {
+   "version": "v0.650",
+   "date": "2026-12-16",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.650-bandage-warrior-attack-slow.gif",
+   "title": "DRAFT round 2: Warrior, Bandage, slowed",
+   "note": ""
   }
  ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."

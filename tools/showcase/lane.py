@@ -38,7 +38,7 @@ def build(lane):
     keep=[]   # whole rounds (one version each), newest first, until about NEWEST clips
     for c in mine:
         n=sum(1 for x in mine if x.get('file') and vnum(x['version']) in keep)
-        if n>=NEWEST:break
+        if n>=NEWEST and not L.get('open_only'):break   # open_only pages hold only what he hasn't passed: never cut that off
         if vnum(c['version']) not in keep:keep.append(vnum(c['version']))
     files=[c for c in mine if c.get('file') and vnum(c['version']) in keep]
     kept={f['file'] for f in files}
