@@ -1,5 +1,15 @@
 # Music
 
+## The brief for the next pass (owner, Dec 16 evening). Read this first; it wins over anything older below.
+**In one line:** old instruments, modern production. A twist on medieval fantasy, not generic D&D music, and never synths that fight the pixel look ("I want this to fit the way the game looks and feels too"). Someone hearing ten seconds should raise an eyebrow and feel "there's something there".
+- **Blend:** it should feel like one song. No instrument standing out in front; the plucked strings "a bit much", the flute "overbearing".
+- **Shape:** long songs, a simple tune, not many instruments, but always something moving (RuneScape). No long stretch of one thing: the choir verses were too singular for too long, piercing, droning, tiring.
+- **How much you notice it:** town and the open areas sit in the background (missed when gone); scary areas and dungeons make you notice as you enter. No change when a normal fight starts. Bosses get their own music and that's where it goes crazy, matched to the fight; Malrec ominous rather than wild. Some distortion is fine to try. Test real grooves against plain pulses.
+- **Area by area:** graveyard and crypt = his favourite (the choir and the heartbeat, "made it feel alive"; add more under the choir; maybe save the heartbeat for somewhere scarier). Rat tunnel: liked the callback to the crossroads. Chapel: fits really well, but the organ is too much. Wolfwood: likes the idea and the story, but it gets annoying. Dungeon 1: Old Bells doesn't fit, needs a new piece.
+- **His ears:** mood first, big on rhythm. Radiohead (Kid A, Amnesiac, A Moon Shaped Pool), Pink Floyd, Death Grips, Grateful Dead, King Gizzard, Bladee, SVDDEN DEATH and riddim, Frost Children, Charli XCX. RuneScape: the login theme, Lumbridge, Sea Shanty 2. Turns off country, generic pop, generic dubstep. Borrow how they produce, never their tunes.
+- **He wants to hear weirdness at 0, 5 and 10** before deciding how far to go, area by area.
+
+
 **Mood (owner, Dec 15):** "Final Fantasy mixed with OSRS": beautiful, but also mysterious and dark; the town should feel homey. Earlier (Nov 29): soft RuneScape melodies and long dynamic loops meet Diablo 2, EverQuest's is too overbearing, start small and build on a core, all made by us.
 
 **How it plays:** one place at a time, starting with town. A piece plays once, then a quiet gap, then again (owner OK'd gaps, Dec 15: constant background sound gets annoying). Music sits under the sounds and gets its own slider.

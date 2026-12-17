@@ -32,7 +32,7 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
 <div class="band" id="music3">
-<p class="tag">Sound chat · Zone 1 music, second pass · Dec 16 · <b>in the game, waiting for your notes</b></p>
+<p class="tag">Sound chat · Zone 1 music, second pass · Dec 16 · <b>in the game, your notes are in (Dec 16)</b></p>
 <h2>One family, seven places</h2>
 <p>Press play under a picture: the song plays while someone strolls round that area. All seven share the same band, the far-off choir, a creeping bass and the music box. Four falling notes from the start of the town's tune also turn up in every piece, so listen for them. In the game they sit lower than this.</p>
 <div class="clips">
@@ -44,13 +44,7 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 <figure class="clip song"><video src="docs/media/clips/v0.627-stroll-chapel.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="audio/chapel.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>Ruined Chapel · Lantern in the Fog</b> (2:52) The town's tune gone wrong, now with an old church organ. First it plays as a hymn to an empty room. The second time, voices join in.</figcaption></figure>
 <figure class="clip song"><video src="docs/media/clips/v0.627-stroll-dungeon.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="audio/dungeon.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>Dungeon 1 · Old Bells</b> (3:02) Real bells this time, and the cult chants to a slow march in the middle and again near the end.</figcaption></figure>
 </div>
-<div class="ask"><b>Questions</b> (answer by number in the chat)<ol>
-<li>Does any song not fit its place? Naming the area is enough.</li>
-<li>Wolfwood: woodsy enough? I'd keep the howls and could add more birds if you want it lighter.</li>
-<li>Graveyard: dark enough now, or should the plucked pattern go too, leaving only bells, choir and fiddle?</li>
-<li>Chapel: do you like the church organ? I'd keep it, since nothing else in the game has one.</li>
-<li>Should bosses get their own music later? I'd say yes, starting with Malrec, after these settle.</li>
-</ol></div>
+<p><b>Your notes (Dec 16):</b> blend it more, softer plucks and flute, more of our own flavour. The graveyard is the favourite. Next: its tune at weirdness 0, 5 and 10.</p>
 <script>(function(){var f=[].slice.call(document.querySelectorAll('#music3 .song'));f.forEach(function(x){var a=x.querySelector('audio'),v=x.querySelector('video');
 a.addEventListener('play',function(){f.forEach(function(y){if(y!==x)y.querySelector('audio').pause()});var p=v.play();if(p&&p.catch)p.catch(function(){})});
 a.addEventListener('pause',function(){v.pause()});v.addEventListener('click',function(){a.paused?a.play():a.pause()});v.style.cursor='pointer'})})();</script>
