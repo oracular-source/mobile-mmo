@@ -585,7 +585,7 @@ function netWindup(m,a0,v){if(net.role!=='host'||!net.shared||m.nid==null||!(m.a
 // Ember Brand, flares, the Toll...). Guests near it play the same pose on their copy; the rush itself follows from the moves.
 function netTell(m,k){if(net.role!=='host'||!net.shared||m.mirror||m.nid==null)return;const d={t:'cp',i:m.nid,k:k,f:'h'};
   peers.forEach(p=>{if(p.z!==zoneId||dist(m,p)>=SHARE.near)return;const L=net.links.get(p.id);if(L)try{L.send(d)}catch(e){}})}
-const TELL_SAY={squeal:['SQUEAL!','#ffb37a'],chant:['chants','#e0c3ff']}; // the words that float over it with the move
+const TELL_SAY={squeal:['SQUEAL!','#ffb37a'],chant:['chants','#e0c3ff'],birth:['a wisp is born','#ffd27a']}; // the words that float over it with the move
 // Who a caster aims at: whoever it's fighting (a player object), or you.
 function castFoe(m){if(net.state==='on'){const v=victim(m);if(v&&v.net&&allyOn(m))return v}return player}
 // The spell landed on another player: their phone takes the hit with their own dodges and shields.
@@ -715,6 +715,7 @@ function mirrorIn(d){if(net.role!=='guest'||d.f!=='h')return false;
     else if(k==='malent')malrecEntGuest(m); // Brother Malrec rises (js/malrec_entrance.js)
     else if(k==='howl'){animHowl(m);log(cap(m.def.name)+' throws back his head and howls!','#ffb37a')}
     else{castPlay(m,k);const w=TELL_SAY[k];if(w)floatText(m.x,m.y-26,w[0],w[1],k==='squeal')}return true}
+  if(d.t==='mz'){const m=mirrors.get(d.i);if(m&&!m.dead&&m.def.end&&netGuestMirror())malStart(m,String(d.k||''),d.g==null?null:String(d.g),+d.a||0);return true} // Malrec's big moves (js/malrec_fight.js)
   if(d.t==='sp'){const m=mirrors.get(d.i);if(!m||m.dead||player.dead)return true;const col=d.c||'#c8a0ff',base=Math.max(0,Math.min(9999,+d.b||0));
     if(castOnDecoy(m,String(d.n||'spell')))return true; // your Phantasm takes it (js/world.js)
     beams.push({x1:m.x,y1:m.y-12,x2:player.x,y2:player.y-8,t:0,col:col});burst(player.x,player.y-8,col,8);

@@ -52,47 +52,18 @@ const IMG={druid:mk(SPR.druid,PAL),dead:mk(SPR.dead,PAL),rat:mkWalk(SPR.rat,SPR.
 ['wolf','greyfang','oldscar','boar'].forEach(k=>{IMG[k]=mkWalk(WOLF_SPR[k],WOLF_SPR[k+'step'],Object.assign({},PAL,WOLF_PAL[k]))});
 IMG.greyfanghowl=mkWalk(WOLF_SPR.greyfanghowl,WOLF_SPR.greyfanghowlstep,Object.assign({},PAL,WOLF_PAL.greyfang)); // his howl pose, legs still running (v0.110)
 
-// Ruined Chapel (v0.62): hooded cultists and the Ashen Acolyte from one robed shape (ROBED in sprites.js), and the ash wisp.
-// The hood is a rounded cowl with the face lost in shadow and two eyes glowing in it; the robe flares to the hem; a rope belt;
-// light from the left. Two step frames lift one side of the hem.
-function mkRobed(id){const S=ROBED[id],W=S.w,H=S.h,cx=(W-1)/2,rx=W*0.29,ry=H*0.235,hy=H*0.23,b0=Math.round(H*0.37);
-  const g=[];for(let j=0;j<H;j++){g[j]=[];for(let i=0;i<W;i++)g[j][i]='.'}
-  const inHood=(i,j)=>((i-cx)/rx)**2+((j-hy)/ry)**2<1,half=j=>2.4+(j-b0)/2.6,inBody=(i,j)=>j>=b0&&j<H&&Math.abs(i-cx)<=half(j);
-  for(let j=0;j<H;j++)for(let i=0;i<W;i++){if(!inHood(i,j)&&!inBody(i,j))continue;const hx=i-cx;
-    const edge=!(inHood(i-1,j)||inBody(i-1,j))||!(inHood(i+1,j)||inBody(i+1,j))||!(inHood(i,j-1)||inBody(i,j-1))||j===H-1||!(inHood(i,j+1)||inBody(i,j+1));
-    let c=edge?'k':hx<-1?'A':hx>1.2?'d':'a';
-    if(!edge&&inHood(i,j)&&((i-cx)/(rx*0.58))**2+((j-hy-0.9)/(ry*0.6))**2<1)c='f'; // the face lost in the hood's shadow
-    g[j][i]=c}
-  const ey=Math.round(hy+0.6);g[ey][Math.round(cx-1)]='e';g[ey][Math.round(cx+1)]='e';
-  const belt=b0+Math.round((H-b0)*0.42);for(let i=0;i<W;i++)if(g[belt][i]!=='.'&&g[belt][i]!=='k')g[belt][i]='b';
-  const put=(i,j,c)=>{if(j>=0&&j<H&&i>=0&&i<W)g[j][i]=c};
-  if(S.item==='sickle'){[[W-2,b0+6],[W-1,b0+5],[W-1,b0+4],[W-1,b0+3],[W-2,b0+2],[W-3,b0+2]].forEach(([i,j])=>put(i,j,'l'));put(W-2,b0+7,'o');put(W-3,b0+8,'o')}
-  if(S.item==='ember'){put(0,b0+1,'k');put(1,b0+1,'r');put(1,b0,'R');put(0,b0,'k');put(1,b0-1,'k')}
-  // Dungeon 1 (v0.63): the mender's open book, the deacon's mace, the Prior's dead lantern on its chain and the weed hanging off
-  // him, the Bellringer's great clapper-maul, Malrec's tall censer-staff.
-  if(S.item==='book'){put(0,b0+3,'k');put(1,b0+3,'w');put(2,b0+3,'w');put(1,b0+4,'k');put(2,b0+4,'k')}
-  if(S.item==='mace'){for(let j=b0+3;j<b0+8;j++)put(W-1,j,'o');put(W-2,b0+1,'k');put(W-1,b0+1,'l');put(W-2,b0+2,'l');put(W-1,b0+2,'l')}
-  if(S.item==='lantern'){for(let j=b0+1;j<b0+5;j++)put(W-1,j,'c');put(W-2,b0+5,'k');put(W-1,b0+5,'g');put(W-2,b0+6,'g');put(W-1,b0+6,'g');put(W-2,b0+7,'k');put(W-1,b0+7,'k');
-    for(let i=2;i<W-2;i+=3){const j=b0+2+((i*7)%(H-b0-3));if(g[j][i]!=='.'&&g[j][i]!=='k')put(i,j,'v');if(g[j+1]&&g[j+1][i]!=='.'&&g[j+1][i]!=='k')put(i,j+1,'v')}}
-  if(S.item==='maul'){for(let j=b0-3;j<b0+8;j++)put(W-2,j,'o');for(let j=b0-6;j<b0-2;j++){put(W-3,j,'k');put(W-2,j,'n');put(W-1,j,'k')}put(W-2,b0-7,'k')}
-  if(S.item==='staff'){for(let j=1;j<H-1;j++)put(W-1,j,'o');put(W-1,0,'k');put(W-2,1,'n');put(W-2,2,'r');put(W-2,3,'n')}
-  if(S.item==='censer'){for(let j=b0+2;j<b0+6;j++)put(W-1,j,'c');put(W-2,b0+6,'k');put(W-1,b0+6,'n');put(W-1,b0+7,'k');put(W-2,b0+7,'n');put(W-1,b0+5,'r')}
-  const pal=Object.assign({},PAL,{k:'#0b0a0f',a:S.robe,A:shiftCol(S.robe,[30,28,26]),d:shiftCol(S.robe,[-24,-22,-20]),f:'#100c0e',e:S.eye,b:shiftCol(S.robe,[-40,-38,-34]),
-    l:'#a8a8b4',o:'#5a4028',r:'#ff8a3c',R:'#ffe0a0',c:'#8a8690',n:'#a0802a',w:'#e8e0c8',g:'#3a4a44',v:'#3a5a32'});
-  const rows=g.map(r=>r.join('')),step=side=>{const n=g.map(r=>r.slice());for(let i=0;i<W;i++){if((side?i>cx:i<cx)&&n[H-1][i]!=='.'){n[H-1][i]='.';if(n[H-2][i]!=='.')n[H-2][i]='k'}}return n.map(r=>r.join(''))};
-  const im=mk(rows,pal);im.steps=[mk(step(0),pal),mk(step(1),pal)];return im}
-['zealot','ashcaller','chanter','acolyte','mender','deacon','prior','bellringer','malrec','summoner'].forEach(k=>{IMG[k]=mkRobed(k)});
 // Undead and Brother Malrec redrawn (v0.65, character pass): each with its own body and a step frame (UNDEAD_SPR in sprites.js).
 // Image keys stay the same (dead, skel, pet, minion, boss1, malrec), so mobs, pets and the DEV gallery pick them up as before.
 [['dead','corpse'],['skel','skel'],['pet','pet'],['minion','minion'],['boss1','king']].forEach(([k,s])=>{IMG[k]=mkWalk(UNDEAD_SPR[s],UNDEAD_SPR[s+'step'],UNDEAD_PAL[s])});
 // Face-down dead (Dec 14, Dungeon 1's cistern): the lying pictures, keyed by the standing picture they belong to (lieDraw).
-// Brother Malrec's new body (Art 2, v0.303): 31x31 from js/data/malrec.js (the old UNDEAD_SPR.malrec stays only for old draft tools).
-// In a fight js/malrec.js draws his idle loop and walk bob centred on his body; IMG.malrec (stand + bob) is for the DEV gallery and sizes.
-IMG.malrec=mkWalk(MALREC_BODY.stand,MALREC_BODY.step,MALREC_BODY.pal);
+// Brother Malrec's pictures are built in js/malrec.js (IMG.malrec too).
 // The Drowned Prior and the Bellringer get their own models too (character pass, Nov 21), replacing the shared robed shape.
 ['prior','bellringer'].forEach(k=>{IMG[k]=mkWalk(MONASTERY_SPR[k],MONASTERY_SPR[k+'step'],MONASTERY_PAL[k])});
 // Redesign pass (Nov 21): every monster not yet redone gets its hand-drawn look; walkers get their step frame.
 Object.keys(REDO_PAL).forEach(k=>{const s=REDO_SPR[k+'step'];IMG[k]=s?mkWalk(REDO_SPR[k],s,REDO_PAL[k]):mk(REDO_SPR[k],REDO_PAL[k])});
+// The chapel cult's new looks (owner OK'd Dec 16; js/data/cult.js, from tools/cult_export.py): handed to the same paths as everyone
+// else: standing and steps here, idle loops, attacks, casts and deaths to the tables read just below.
+Object.keys(CULT).forEach(k=>{const D=CULT[k];IMG[k]=mkWalk(D.stand,D.steps[0],D.pal,1,D.steps[1]);if(D.idle)MOB_IDLE[k]=D.idle;MOB_POSES[k]=D.attack;if(D.casts)MOB_CASTS[k]=D.casts;MOB_POSES._deaths[k]=D.death});
 // Front and back walk views (owner OK'd the drafts Nov 30; tools/ns_*.py, written into js/data/mob_ns.js by tools/ns_export.py):
 // wolves, the boar, rats and beetles walking steeply down or up the screen show their front ('s') or back ('n'), the same
 // rule as the horse (nsView in world.js). Keyed by the mob's image (def.img); never mirrored. ?mobns=0 = the old side-only look.
@@ -1554,7 +1525,7 @@ function renderFrame(){
     const an=mobAnim(m),fim=img.steps?(mmv?(!an.dx&&!an.dy&&idleWalkFrame(m,img))||walkFrame(img,m.walk,mmv).im:(!an.dx&&!an.dy&&!(m.stun>0)&&mobIdleFrame(m))||img):(!mmv&&!an.dx&&!an.dy&&!(m.stun>0)&&mobIdleFrame(m))||img,fb=img.steps?0:(mmv?(Math.floor(m.walk*6)%2):0);
     const hp=howlFrame(m); // Greyfang's howl pose while he howls, running legs and all (js/anim.js)
     const khd=!!m.kh&&!!DIR_IMG.boss1h&&khE(m)>=khT().out; // the King once his head is off
-    const pf=hp?null:khd?poseFrame(m):kingHeadFrame(m)||poseFrame(m)||malrecFrame(m,mmv); // malrecFrame: Brother Malrec's idle loop and walk bob (js/malrec.js); // kingHeadFrame: the Skeleton King tearing his head off, then headless (js/kinghead.js); an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
+    const pf=hp?null:khd?poseFrame(m):kingHeadFrame(m)||malrecFrame(m,mmv)||poseFrame(m); // malrecFrame: Brother Malrec, every pose (js/malrec_fight.js); kingHeadFrame: the Skeleton King tearing his head off, then headless (js/kinghead.js); an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
     // 8 directions (DIR_IMG): a bite (or Old Scar's rend) toward the target, or the walk / stand view; stuns, sleep, casts
     // and howls keep the side pictures below.
     const DV=khd?DIR_IMG.boss1h:DIR_IMG[m.def.img],dsd=DV&&(hp||!DV.keep&&(m.casting||m.stun>0||m.mez>0)),db=DV&&!dsd?dirRend(m,DV)||dirBite(m,DV,pf):null; // dirBite: null for a cast or rend frame
@@ -1566,16 +1537,15 @@ function renderFrame(){
     shadow(m.x,m.y,nim?Math.max(3,Math.round(nim.w/2.6)):(dwf||db)&&DV.sh?DV.sh:dwf||db?Math.max(3,Math.round((dwf?dwf.sw:db.sw)/2.6)):m.def.shadow||Math.max(4,Math.round(img.w/2.4))); // shadow field: sized to the body when a staff widens the picture (Malrec); narrower from the front or back, like the horse
     if(m.def.rare){ // RS1 (owner, Dec 14): a rare stands in its own soft light (see the lights list below), with no glowing ellipse over its shadow
       if(Math.random()<0.12*fk)parts.push({x:m.x+(Math.random()-0.5)*img.w,y:m.y-Math.random()*img.h,vx:0,vy:-8,t:0,life:0.7,col:'#e6dcff'})} // the faint glow that says "rare" (visual only, no game rolls)
-    malrecLan(m,pf,0); // Brother Malrec's floating lantern, when it is behind him (js/malrec.js)
+    if(m.mf)malFloor(m); // Brother Malrec: the shadows of his fires, the line his gaze will burn (js/malrec_fight.js)
     if(dwf){drawDirFrame(dwf.im,dwf.sw,0,0,m.x,m.y+1,dwf.flip);if(khd)kingSkull(m,DV,dwf.d,null,m.x,m.y+1,mmv)}else if(db){const lg=poseLunge(m);drawDirFrame(db.f.im,db.sw,db.f.ox,db.f.by,m.x+lg.dx,m.y+1+lg.dy,db.flip);if(khd)kingSkull(m,DV,db.view,db,m.x+lg.dx,m.y+1+lg.dy)}else if(nim)drawSprite(nim,m.x,m.y+1,1,0,false);else if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.kh&&DV?-1:m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
-    malrecLan(m,pf,1); // ... and in front of him
     if(m.root>0){lx.fillStyle='#5e3e24';for(let i=-5;i<=5;i+=2)lx.fillRect(Math.round(m.x)+i,Math.round(m.y)-((i+Math.floor(time*3))%3===0?2:1),1,2);lx.fillStyle='#3f6b3a';lx.fillRect(Math.round(m.x)-4,Math.round(m.y)-3,1,1);lx.fillRect(Math.round(m.x)+4,Math.round(m.y)-2,1,1)}
     if(m.snare>0&&Math.floor(time*3)%2===0){
       lx.fillStyle='#5f9ea0';lx.fillRect(Math.round(m.x)-3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x)+3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x),Math.round(m.y)+1,1,1)}
     if(m.mark>0&&Math.floor(time*2)%2===0){lx.fillStyle='#ffb37a';const my=Math.round(m.y-img.h-4);lx.fillRect(Math.round(m.x),my,1,2);lx.fillRect(Math.round(m.x)-1,my+1,3,1)} // Hunter's Mark
     if(m.chill>0&&Math.floor(time*3+m.x)%2===0){lx.fillStyle='#bfe6ff';for(let i=0;i<m.chill;i++)lx.fillRect(Math.round(m.x)-4+i*3,Math.round(m.y)-1,1,1)}
     if(m.chantT>0&&Math.floor(time*5+m.x)%3===0){lx.fillStyle='#e0c3ff';const cy=Math.round(m.y-img.h-2);lx.fillRect(Math.round(m.x)-4,cy+Math.floor(time*4)%3,1,1);lx.fillRect(Math.round(m.x)+4,cy+(Math.floor(time*4)+1)%3,1,1)} // a chanter's song on it (v0.62)
-    if(m.type==='acolyte'&&Math.random()<0.3*fk)parts.push({x:m.x+(Math.random()-0.5)*8,y:m.y-4,vx:(Math.random()-0.5)*5,vy:-7,t:0,life:1.1,col:Math.random()<0.15?'#ff8a3c':'#7a7680'}); // trailing smoke and the odd ember
+    if(m.type==='acolyte'&&Math.random()<0.22*fk){const hi=Math.random()<0.6;parts.push({x:m.x+(Math.random()-0.5)*(hi?13:22),y:m.y-(hi?25+Math.random()*6:2),vx:(Math.random()-0.5)*5,vy:hi?-11:-15,t:0,life:hi?0.6:0.9,col:Math.random()<0.3?'#ffe0a0':'#ff8a3c'})} // Kindler Voss: sparks off his crown of candles, embers off his hem
     if(m.dots.length&&rng()<0.25*fk)parts.push({x:m.x+rr(-4,4),y:m.y-rr(4,12),vx:0,vy:-10,t:0,life:0.5,col:'#6aa84f'});
     if(net.state==='on'&&Math.random()<0.25*fk&&theirDots(m).length)parts.push({x:m.x+fr(-4,4),y:m.y-fr(4,12),vx:0,vy:-10,t:0,life:0.5,col:'#6aa84f'}); // a teammate's poison: the same specks
   };
@@ -1589,7 +1559,7 @@ function renderFrame(){
     if(e.kind==='chest!'){drawChest(e.ch);return}
     if(e.crPast){lx.save();lx.translate(-e.dx,-e.dy);drawCrit(e.crPast);lx.restore();return}
     if(e.crSort){drawCrit(e);return}
-    if(e.tree){if(!again){const goal=(player.dead>0?false:behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*(1-Math.pow(0.8,fk));if(Math.abs(goal-e.a)<0.02)e.a=goal}
+    if(e.tree){if(e.obj&&e.obj.up)return; /* a candlestick Malrec has lifted off the floor */if(!again){const goal=(player.dead>0?false:behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*(1-Math.pow(0.8,fk));if(Math.abs(goal-e.a)<0.02)e.a=goal}
       lx.globalAlpha=e.a;lx.drawImage(e.obj&&e.obj.swing?bellPic(e):e.tree.c,e.px,e.py);lx.globalAlpha=1;if(e.obj&&e.obj.kind==='stable')drawStallHeads(curArea(),e);return} // HS1: stall horses mid-toss, live
     // Nudge there and back instead of save()/restore() per sprite (restore was ~8% of the frame); the alpha is reset after.
     const ox=snx(e)-Math.round(e.x),oy=sny(e)-Math.round(e.y);lx.translate(ox,oy);
@@ -1667,7 +1637,7 @@ function renderFrame(){
   worldIn(gl);gl.clearRect(0,0,VW,VH);gl.save();gl.translate(-camX,-camY);gl.globalCompositeOperation='lighter';
   if(baked){drawLightMap(gl,AR.lmGlow,ox,oy,DW,DH,ox,oy);joinLight(AR,'lmGlow',gl,ox,oy,DW,DH,ox,oy);
     // Fire flickers: a small warm glow near each flame breathes with the flicker (kept small so it never reaches past a wall).
-    AR.lights.forEach(l=>{if(!(l.w>0)||(l.ent&&!malEntLit(l))||l.x<camX-l.r||l.x>camX+VW+l.r||l.y<camY-l.r||l.y>camY+VH+l.r)return;const a=(fl-0.95)*3;if(a<=0)return;
+    AR.lights.forEach(l=>{if(!(l.w>0)||(l.ent&&!malEntLit(l))||(l.cand&&l.cand.up)||l.x<camX-l.r||l.x>camX+VW+l.r||l.y<camY-l.r||l.y>camY+VH+l.r)return;const a=(fl-0.95)*3;if(a<=0)return;
       const r=Math.max(6,Math.round(l.r*0.45));gl.globalAlpha=a*l.w/255;gl.drawImage(lightStamp(r,amb,'warm'),Math.round(l.x)-r-1,Math.round(l.y)-r-1)})}
   lights.forEach(l=>{if(l.w>0){gl.globalAlpha=l.w/255;gl.drawImage(lightStamp(l.r,amb,'warm'),l.x-l.r-1,l.y-l.r-1)}if(l.c>0){gl.globalAlpha=l.c/255;gl.drawImage(lightStamp(l.r,amb,'cool'),l.x-l.r-1,l.y-l.r-1)}}); // c = cold daylight
   gl.restore();worldOut();

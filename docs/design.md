@@ -281,7 +281,7 @@ A cursed borderland just outside the hub city (Town 1): a crossroads, a graveyar
 | 3 | Sunken Graveyard | 5–8 | the Weeping Bride rare 8 | done v0.30.3: back graves 7–8 (were 4–5); v0.34.1: front graves 4, middle field 5 (were 3 and 4), eight more corpses (5–7) |
 | 4 | Crypt (shared) | 6–9 | Skeleton King 7 (6–9 in the sims) | v0.34.1: a level up all round (stairs 5, halls 6, throne room 7) and six more mobs |
 | 5 | Wolfwood | 8–11 | Greyfang (11–12) | not built |
-| 6 | Ruined Chapel grounds | 10–14 | the Ashen Acolyte rare 14 | not built |
+| 6 | Ruined Chapel grounds | 10–14 | Kindler Voss rare 14 | not built |
 | 7 | Dungeon 1 (Malrec's chapel) | 14–15 | Brother Malrec (15) | built v0.63 (was 12–13, Malrec 11) |
 
 What it needs: the level cap goes from 10 to 15 (XP table to 15), every class gets abilities or ability ranks for levels 9–15 (balance chat), and the built areas get the small re-levels in the last column (done v0.30.3). The cap stays at 10 until the forks exist. **The "first big step at level 10" (owner, Nov 18) is the first fork:** levels 10, 12 and 14 each bring a fork (pick one of two versions of an ability), and 11, 13 and 15 bring a new ability or rank-up (15 also opens loadout slot 7); the balance chat fills 9–15 on that rhythm. The forks (or a first slice of them) have to exist before the cap goes past 10, or those levels are empty dings.
@@ -307,7 +307,7 @@ The Mire is out of Zone 1 for now (small and finished); it may return in Zone 2.
 | Sunken Graveyard | The Weeping Bride | A shambling corpse in a torn veil, pale glow | Her wail makes nearby corpses rise |
 | Rat tunnel | The Pale Rat | A white rat with red eyes, bigger than the rest | Fast; runs to call friends at low health |
 | Wolfwood | Old Scar | A one-eyed grey wolf with a torn ear | Hits hard, never part of a pack |
-| Ruined Chapel | The Ashen Acolyte | A cultist in grey robes trailing smoke | Casts a shadow bolt; flees to Malrec's door |
+| Ruined Chapel | Kindler Voss (was the Ashen Acolyte) | A cult summoner a size up, crown of five candles | Shadow bolt, Ember Brand (a fire ring under you), grows ash wisps (2 at once, 3 a fight) |
 
 **Hidden chests.** A few per area, off the main road; each rolls a piece of gear your class can use, then refills after a while. **In the game since v0.32:** one per built area (crossroads, rat tunnel, graveyard, crypt); walk up to open it for copper and one piece of gear, with better odds deeper in (`CHEST_ODDS` in `js/data/items.js`); it fills again after 10 minutes.
 

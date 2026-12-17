@@ -72,13 +72,9 @@ function finSoulDraw(s){const N=MFN.soul;if(s.t<N.wrap)return;const m=s.m,S=finS
 // The stagger and ember flare are quicker (eye out at 0.75 s, was 1.12); the bosses still turn solid at 3.0 s
 // (MFN.soul.solid unchanged, so the fight and the sim are the same); only out/fly/wrap move. Looks only.
 // (Take B, the hood floating off then robe and souls together, was tried in v0.323 and not picked.)
-const MDEATH_OPT={t:[0.12,0.12,0.10,0.12,0.09,0.10,0.10,0.80,0.14,0.14,0.5],soul:{out:1.45,fly:1.72,wrap:2.35},grow:0.4,rise:0.9,pop:1};
+const MDEATH_OPT={soul:{out:1.45,fly:1.72,wrap:2.35},grow:0.4,rise:0.9,pop:1}; // his death's own frame times: MOB_DEATH_IMG.malrec in js/malrec.js
 let MFN_GROW=0.8,MFN_RISE=MFN.eye.rise;
-(function mdeathWire(){const O=MDEATH_OPT;if(!O)return;const D=MOB_POSES._deaths.malrec,DI=MOB_DEATH_IMG.malrec;
-  // which frame the eye left on (the old eyeOutT is the sum of the old times up to it)
-  let ei=0,acc=0;while(ei<D.t.length&&Math.abs(acc-MALREC_AT.eyeOutT)>0.001){acc+=D.t[ei];ei++}
-  DI.t=O.t;MALREC_AT.eyeOutT=O.t.slice(0,ei).reduce((a,b)=>a+b,0);
-  Object.assign(MFN.soul,O.soul);MFN_GROW=O.grow;MFN_RISE=O.rise})();
+(function mdeathWire(){const O=MDEATH_OPT;Object.assign(MFN.soul,O.soul);MFN_GROW=O.grow;MFN_RISE=O.rise})();
 function finEyeStart(x,y){if(logMute)return;const E=MFN.eye;
   const f=typeof fxo!=='undefined'&&fxo.find(q=>q.k==='flip'&&q.type==='malrec'&&q.t<0.5&&q.z===zoneId),A=MALREC_AT;
   const x0=f?f.x+(f.dir<0?-1:1)*A.eyeOut[0]:x,y0=f?f.y+A.eyeOut[1]:y-6;
@@ -185,11 +181,10 @@ function finEyeDrawLit(){const e=MFIN.eye;if(!e||e.t<0)return;const E=MFN.eye,I=
   if(e.blinkT>0){const q=1-Math.abs(1-2*e.blinkT/E.blinkDur),rows=Math.round(q*(H-2));
     for(let yy=1;yy<=rows&&yy<H;yy++)for(let xx=0;xx<W;xx++){if((white+'a').indexOf(B[yy][xx])<0)continue;lx.fillStyle=yy===rows?Ed.lid.edge:Ed.lid.lid;lx.fillRect(X+xx,Y+yy,1,1)}}
   lx.globalAlpha=1}
-// Coming out of his hood: the hood's own small eye for a moment, then the full eye growing from that size to its own.
+// Coming out of his hood: the size of his own eye for a moment, then growing to its full size.
 function finEyeGrow(e){const u=e.t/MFN_GROW,X=Math.round(e.x),Y=Math.round(e.y);
-  if(u<0.2){const im=meyeImgs().open;lx.drawImage(e.dir<0?im.f:im.c,X-3,Y-2);return}
   // scaled about the ball's middle (the veins below it grow with it)
-  const c=finEyeFull(),BH=MFIN_FX.eye.ball.length,q=finEase((u-0.2)/0.8),s=7/c.width+(1-7/c.width)*q,w=Math.max(7,Math.round(c.width*s)),h=Math.max(5,Math.round(c.height*s));
+  const c=finEyeFull(),BH=MFIN_FX.eye.ball.length,q=finEase((u-0.2)/0.8),s=9/c.width+(1-9/c.width)*q,w=Math.max(7,Math.round(c.width*s)),h=Math.max(5,Math.round(c.height*s));
   lx.imageSmoothingEnabled=false;lx.drawImage(c,X-(w>>1),Y-Math.round((BH>>1)*h/c.height),w,h)}
 // The hook for its lines (later: it talks to players). cue: 'rise', 'boss' (one of the two falls), 'flee'. No lines yet.
 function finEyeCue(cue){const L=MFN.lines&&MFN.lines[cue];if(!L||!L.length)return;finEyeSay(L[Math.floor(Math.random()*L.length)])}

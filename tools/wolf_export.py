@@ -148,7 +148,8 @@ def build():
     for d, fr in M['skel']['b'].items():
         for k in KEYS: check(fr[k]['rows'], 'skel swing %s %s' % (d, k)); check_pal([fr[k]['rows']], M['skel']['pal'], 'skel swing ' + d)
     undead(M)
-    if os.environ.get('DRAFTS'): D = DCu.export(); D['sh'] = 7; D['ims'] = D.pop('ms'); two_legged(M, 'zealot', D, 'zealot ')   # M8 pilot, waiting on the owner
+    # The fen zealot (owner OK'd Dec 16): keep = a stun or sleep leaves him in the view he had; cult.js holds his death and portrait
+    D = DCu.export(); D['sh'] = 7; D['keep'] = 1; D['ims'] = D.pop('ms'); two_legged(M, 'zealot', D, 'zealot ')
     return M
 
 

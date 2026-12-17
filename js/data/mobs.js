@@ -5,6 +5,7 @@
 // HP is tuned so an even-level mob takes about 5-6 Thornlash hits (or DoTs plus a few hits).
 // reach = how far off you it stops to swing (centre to centre, px), lunge = how far its attack frames slide in; both from
 // its real pictures by tools/mob_reach.py (a 3-px gap at rest, the hit lands on you; v0.225). Rerun it after redrawing a monster.
+// The chapel cult (Dec 16) is set by hand: what they hold may brush you, only the body keeps its distance.
 // Notice range by level (B2, owner Dec 6: "not super harsh, it's a phone game, space is tight"). A mob notices you from
 // its aggro range x (1 + step x (its level - your level)), never more than cap or less than floor of it, then x the zone's
 // multiplier (zone ids from AREA_OF; unlisted = 1). Mobs 3+ levels below you still ignore you (js/update.js).
@@ -49,14 +50,15 @@ const TYPES={
   // its head (stun, fear or step out of range to stop it): name, first/every seconds, cast time, range, x = damage vs one melee hit.
   // chant = every few seconds the chanter's song makes its camp hit harder (kill it first). drain = each hit also burns that much mana.
   // blink = every few seconds it vanishes in a puff and reappears beside you. float = drawn hovering, with its own light.
-  zealot:{name:'a fen zealot',img:'zealot',reach:18,lunge:3,death:'flip',lv:[10,14],hp:55,hpl:22,dmg:3.6,dmgl:1.65,spd:28,aggro:50,armor:0.1,camp:1},
-  ashcaller:{name:'a fen ashcaller',img:'ashcaller',reach:17,death:'flip',lv:[10,14],hp:42,hpl:17,dmg:2.6,dmgl:1.2,spd:27,aggro:56,armor:0,camp:1,
+  zealot:{name:'a fen zealot',img:'zealot',reach:18,lunge:3,death:'flip',shadow:7,lv:[10,14],hp:55,hpl:22,dmg:3.6,dmgl:1.65,spd:28,aggro:50,armor:0.1,camp:1},
+  ashcaller:{name:'a fen ashcaller',img:'ashcaller',reach:17,death:'flip',shadow:8,lv:[10,14],hp:42,hpl:17,dmg:2.6,dmgl:1.2,spd:27,aggro:56,armor:0,camp:1,
     cast:{name:'Ash Bolt',first:1.5,every:4.5,dur:1,range:90,x:1.6,col:'#ff9a4a'}},
-  chanter:{name:'a fen chanter',img:'chanter',reach:17,death:'flip',lv:[10,14],hp:46,hpl:18,dmg:2.8,dmgl:1.3,spd:27,aggro:50,armor:0,camp:1,chant:1},
+  chanter:{name:'a fen chanter',img:'chanter',reach:17,death:'flip',shadow:7,lv:[10,14],hp:46,hpl:18,dmg:2.8,dmgl:1.3,spd:27,aggro:50,armor:0,camp:1,chant:1},
   wisp:{name:'an ash wisp',img:'wisp',reach:13,lunge:2,death:'flip',lv:[10,14],hp:36,hpl:15,dmg:2.8,dmgl:1.3,spd:30,aggro:46,armor:0,drain:1,blink:1,float:1},
-  // The Ashen Acolyte (rare, 14, herb garden): a telegraphed shadow bolt like the King's, and Ember Brand: a ring of embers
-  // flares under you (1.5 s to step out, then a big burn). No flee-to-heal (owner, Nov 20: unfair to classes without a snare).
-  acolyte:{name:'the Ashen Acolyte',img:'acolyte',reach:18,death:'flip',lv:[14,14],hp:180,hpl:48,dmg:5.52,dmgl:2.28,spd:28,aggro:56,armor:0.05,rare:1,brand:1,zone:'Ruined Chapel',
+  // Kindler Voss, the named summoner (rare, 14, herb garden; took the Ashen Acolyte's place Dec 16, id 'acolyte' kept for saves and
+  // quests): a telegraphed shadow bolt like the King's, Ember Brand: a ring of embers flares under you (1.5 s to step out, then a
+  // big burn), and birth: he grows ash wisps between his hands (BIRTH, js/world.js; 48 -> 43 health a level pays for them). No flee-to-heal (owner, Nov 20: unfair to classes without a snare).
+  acolyte:{name:'Kindler Voss',img:'acolyte',reach:20,death:'flip',shadow:10,lv:[14,14],hp:180,hpl:43,dmg:5.52,dmgl:2.28,spd:28,aggro:56,armor:0.05,rare:1,brand:1,birth:1,zone:'Ruined Chapel',
     cast:{name:'Shadow Bolt',first:3,every:6,dur:2,range:110,boss:1,col:'#b48cff'}},
   // Dungeon 1, Brother Malrec's chapel (v0.63, levels 14-15, instanced). heal = a cast with a bar over its head that heals the
   // most hurt of its group (not itself) by x of their health; stun, fear or sleep it to stop it. grasp = Grasp of the Deep:
@@ -65,19 +67,19 @@ const TYPES={
   // wisp drifts toward it; one that reaches it heals it (kill or snare them). end = the dungeon's last boss: 6x XP, a chest
   // and the way out with the run summary. vanish = at half health it wails and vanishes instead of dying (v0.79); it comes
   // back with the other one when Malrec dies (the finale, world.js). drift = a candle wisp: doesn't fight, just drifts to its master. noxp = no XP or loot.
-  mender:{name:'a fen mender',img:'mender',reach:17,lunge:3,death:'flip',lv:[14,15],hp:44,hpl:18,dmg:2.6,dmgl:1.2,spd:27,aggro:50,armor:0,camp:1,
+  mender:{name:'a fen mender',img:'mender',reach:20,death:'flip',shadow:7,lv:[14,15],hp:44,hpl:18,dmg:2.6,dmgl:1.2,spd:27,aggro:50,armor:0,camp:1,
     heal:{name:'Mend',first:2.5,every:6,dur:1.5,x:0.3,below:0.75,col:'#9be37a'}},
-  deacon:{name:'a cult deacon',img:'deacon',reach:17,lunge:2,death:'flip',lv:[15,15],hp:55,hpl:22,dmg:3.2,dmgl:1.45,spd:27,aggro:56,armor:0.15},
+  deacon:{name:'a cult deacon',img:'deacon',reach:17,death:'flip',shadow:8,lv:[15,15],hp:55,hpl:22,dmg:3.2,dmgl:1.45,spd:27,aggro:56,armor:0.15},
   prior:{name:'the Drowned Prior',img:'prior',reach:21,lv:[15,15],hp:230,hpl:58,dmg:5,dmgl:2,spd:23,aggro:60,undead:1,armor:0.1,named:1,grasp:1,vanish:1,glow:38,zone:'Dungeon 1'},
   bellringer:{name:'the Bellringer',img:'bellringer',reach:20,lunge:2,lv:[15,15],hp:210,hpl:54,dmg:5.6,dmgl:2.2,spd:25,aggro:58,armor:0.15,named:1,toll:1,vanish:1,zone:'Dungeon 1'},
-  malrec:{name:'Brother Malrec',img:'malrec',reach:20,death:'flip',shadow:9,lv:[15,15],hp:240,hpl:60,dmg:4.2,dmgl:1.6,spd:26,aggro:70,armor:0.1,named:1,end:1,wake:1,zone:'Dungeon 1',
+  malrec:{name:'Brother Malrec',img:'malrec',reach:26,death:'flip',shadow:17,lv:[15,15],hp:240,hpl:60,dmg:4.2,dmgl:1.6,spd:26,aggro:70,armor:0.1,named:1,end:1,wake:1,zone:'Dungeon 1',
     heal:{name:'Rite of Mending',first:5,every:10,dur:2,x:0.25,below:0.5,col:'#ffd27a',boss:1},
     cast:{name:'Ash Bolt',first:6,every:9,dur:2,range:110,boss:1,col:'#ff9a4a'}},
   // Dungeon 1 rebuild (v0.66). gwisp = a great ash wisp: hovers with its pack (camp) and joins the pull; burn = every so often
   // it flares and a ring of fire spreads round where it hangs (1.6 s to get out of the ring). It doesn't die with whoever
   // summoned it (owner, Nov 21). summoner = the cultist who lit it: a caster like the ashcaller.
   gwisp:{name:'a great ash wisp',img:'gwisp',reach:15,lunge:2,death:'flip',lv:[14,15],hp:70,hpl:26,dmg:3.2,dmgl:1.4,spd:24,aggro:52,armor:0,float:1,camp:1,burn:1},
-  summoner:{name:'a cult summoner',img:'summoner',reach:17,death:'flip',lv:[14,15],hp:46,hpl:18,dmg:2.6,dmgl:1.2,spd:27,aggro:56,armor:0,camp:1,
+  summoner:{name:'a cult summoner',img:'summoner',reach:19,death:'flip',shadow:8,lv:[14,15],hp:46,hpl:18,dmg:2.6,dmgl:1.2,spd:27,aggro:56,armor:0,camp:1,
     cast:{name:'Cinder Lash',first:2,every:5,dur:1.2,range:90,x:1.5,col:'#ffb060'}},
   cwisp:{name:'a candle wisp',img:'cwisp',reach:13,lunge:6,death:'flip',lv:[15,15],hp:30,hpl:6,dmg:0,dmgl:0,spd:11,aggro:0,armor:0,float:1,drift:1,noxp:1},
   // The Skeleton King's bats (owner, Nov 29, v0.278): at half health he rips off his head and they pour out of his neck.

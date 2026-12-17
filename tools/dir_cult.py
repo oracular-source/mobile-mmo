@@ -23,9 +23,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-SRC = open(os.path.join(HERE, '..', 'js', 'data', 'sprites.js'), encoding='utf8').read()
-APPROVED = json.loads(re.search(r'const REDO_SPR=.*?"zealot":(\[.*?\])', SRC).group(1))
-PAL = json.loads(re.search(r'const REDO_PAL=.*?"zealot":(\{.*?\})', SRC).group(1))
+PAL = {'k': '#0b0a0f', 'a': '#5a2a24', 'H': '#844a42', 'd': '#3a120e', 'D': '#230000', 'm': '#6c362e', 'f': '#100c0e', 'e': '#ff4a30', 's': '#a89c8c', 'r': '#9a8458', 'R': '#6e5c3a', 'u': '#4a3a2e', 'l': '#b0b0bc', 'L': '#7a7a86', 'o': '#5a4028', 'O': '#3a2a1c', 'g': '#ff8a3c', 'G': '#ffe0a0', 'n': '#a0802a', 'N': '#e0c070', 'w': '#e8e0c8', 'W': '#b8ae98', 'c': '#8a8690', 'z': '#6a6670', 'Z': '#9a96a0'}   # the old zealot's colours (his old pictures left js/data/sprites.js on Dec 16)
 BW, MID, GROUND = 19, 9, 20
 CW, CH, OX, OY = 51, 44, 17, 14
 T = [0.39, 0.05, 0.07, 0.13]                     # EATK_T.zealot, js/anim.js: his wind-up stays

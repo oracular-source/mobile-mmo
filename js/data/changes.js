@@ -4,6 +4,10 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 16',items:[
+    'Brother Malrec has a new body and a whole new fight. No more staff: he lifts his empty sleeves and two fires circle him. He snaps one at you, and now and then flings both round the room, so walk between them.',
+    'At half health Malrec breaks open: a second pair of arms, the candles of his room flying round him, four fires instead of two, and a burning gaze that follows you. Step off the line when it locks. Now and then a candle burns out and heals him a little.',
+    'The chapel cult has new looks: zealots, ashcallers, chanters, menders, summoners and deacons each have their own shape, idle, swing and spell, and leave an empty robe behind when they fall. Zealots turn to face you in all 8 directions.',
+    'The Ashen Acolyte is gone from the Ruined Chapel. Kindler Voss, a summoner with a crown of five candles, holds the herb garden now: same quest, same ring, same fire under your feet, but he also grows ash wisps between his hands and sets them on you.',
     'Getting on and off your horse no longer slows the game down: same white poof, far less work to draw.',
     'Fights should run much smoother on a computer with a graphics card: a pack of monsters no longer makes the game draw so much extra.',
     'Walking diagonally is smooth now: the world no longer jitters from side to side.',

@@ -18,7 +18,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import dir_cult as Z
 
-BASE = dict(Z.PAL); ORIG = json.loads(__import__('re').search(r'const REDO_PAL=(\{.*?\});?\n', Z.SRC).group(1))
+BASE = dict(Z.PAL); ORIG = {'ashcaller': {'s': '#a89c8c', 'f': '#100c0e', 'e': '#ff4a30'}, 'chanter': {'s': '#a89c8c', 'f': '#100c0e', 'e': '#ff4a30'}, 'mender': {'s': '#a89c8c', 'f': '#100c0e', 'e': '#ff4a30'}, 'summoner': {'s': '#a89c8c', 'f': '#100c0e', 'e': '#ffb060'}, 'deacon': {'s': '#a89c8c', 'f': '#100c0e', 'e': '#ff4a30'}, 'acolyte': {'s': '#a89c8c', 'f': '#100c0e', 'e': '#ffb060'}}
 LOOK = {}
 LOOK['ashcaller'] = [
     "..........kk.......", ".........kCk.......", "........kCBk.......", "........kCBbk......", ".......kCBBbk......", "......kCBBBbk......",
@@ -178,7 +178,7 @@ def zealot(i):
     c = Z.VIEWS['s']['idle'][i * len(Z.IDLE) // 12]; return {(x - Z.OX - Z.MID + W // 2 + 4, y - Z.OY - Z.GROUND + GY): ch for y, r in enumerate(c) for x, ch in enumerate(r) if ch != '.'}
 
 
-MAL = json.loads(subprocess.run(['node', '-e', "const s=require('fs').readFileSync(process.argv[1],'utf8');console.log(JSON.stringify(new Function(s+';return MALREC_BODY')()))", os.path.join(HERE, '..', 'js', 'data', 'malrec.js')], capture_output=True, text=True).stdout)
+MAL = json.loads(subprocess.run(['node', '-e', "const s=require('fs').readFileSync(process.argv[1],'utf8');console.log(JSON.stringify(new Function(s+';return MALREC_BODY')()))", os.path.join(HERE, 'malrec', 'old_body.js')], capture_output=True, text=True).stdout)
 def malrec(i): return {(x - MAL['ax'] + W // 2, y - len(MAL['stand']) + 1 + GY): c for y, r in enumerate(MAL['stand']) for x, c in enumerate(r) if c != '.'}
 
 

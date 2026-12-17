@@ -5,7 +5,7 @@
   the room goes darker, and every few seconds one candle burns out and heals him a little.
 DODGE CHECK (owner: "make sure his attack isn't super super fast so that we can still walk through it"): the little player here is not scripted. He
 walks at the game's own speed (PSPEED 34), looks one second ahead, and has to get through by himself. The tool prints how close it was.
-  python3 tools/malrec_fight.py <room0.png> <room1.png> <out folder>"""
+  python3 tools/malrec/fight_film_draft.py <room0.png> <room1.png> <out folder>"""
 import math, os, subprocess, sys
 import numpy as np
 from PIL import Image

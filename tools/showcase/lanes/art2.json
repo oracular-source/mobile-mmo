@@ -3,58 +3,110 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.642",
+   "version": "v0.648",
    "date": "2026-12-16",
    "lane": "art2",
-   "tag": "Malrec, new fight",
-   "file": "v0.642-malrec-four-arms.gif",
-   "title": "IDEA: two arms, then four",
-   "note": "Your mix of A and C. He fights with two arms and two fires. At half health a second pair tears out of the robe. That is the hint at the four-armed demon: four arms is what he really is, and you only find out halfway through.",
+   "tag": "Live: Malrec",
+   "file": "v0.648-malrec-wakes.mp4",
+   "title": "LIVE: he wakes",
+   "note": "He prays on his knees in the dark, eye shut. Come close and the eye opens first, then he grows up off the floor, his sleeves lift and his two fires catch. The room has eight single candlesticks now instead of the groups.",
+   "wide": true,
+   "ask": []
+  },
+  {
+   "version": "v0.648",
+   "date": "2026-12-16",
+   "lane": "art2",
+   "tag": "Live: Malrec",
+   "file": "v0.648-malrec-first-half.mp4",
+   "title": "LIVE: the first half",
+   "note": "One fire stops by his sleeve and snaps out at you: that is his basic attack now. Then both fires go round the whole room, almost twice as fast as in the last film (2.8 seconds a lap, was 5). The player walks at your normal speed and steers himself.",
    "wide": true,
    "ask": [
-    "Two arms first and four at half health, or four from the start? I'd go with the reveal: it makes the second half feel like a new fight."
+    "Is the sweep quick enough now? Best judged by playing it."
    ]
   },
   {
-   "version": "v0.642",
+   "version": "v0.648",
    "date": "2026-12-16",
    "lane": "art2",
-   "tag": "Malrec, new fight",
-   "file": "v0.642-malrec-fight.mp4",
-   "title": "IDEA: the first half, in his real room",
-   "note": "A film, not in the game, at true size and speed. First his new basic attack, twice: a fire stops by his sleeve, snaps out at you and swings back. Then the big move: both fires sweep the whole room and come back. Nobody steers the player here: he walks at your normal speed and gets through on his own. A lap takes 5 seconds, so you have about 2.5 seconds between fires. Stand still and you usually get hit.",
+   "tag": "Live: Malrec",
+   "file": "v0.648-malrec-breaks-open.mp4",
+   "title": "LIVE: half health, he breaks into four",
+   "note": "The second pair of arms tears out, the eight candles leave the floor and fly round him, and their fire runs into two new orbs.",
+   "wide": true,
+   "ask": []
+  },
+  {
+   "version": "v0.648",
+   "date": "2026-12-16",
+   "lane": "art2",
+   "tag": "Live: Malrec",
+   "file": "v0.648-malrec-second-half.mp4",
+   "title": "LIVE: the second half",
+   "note": "He uses everything. The burning gaze: a thin red line follows you, locks and flashes, then the beam runs along it, so step off the line. The four fires: one pair each way round, one near while the other is far, then they swap. Every 8 seconds or so a candle burns out and heals him a little (2.5%).",
    "wide": true,
    "ask": [
-    "Does the fire snapping out work as his basic attack, in place of the staff swing?",
-    "Is the sweep the right speed, or could it be a bit faster?"
+    "Is the burning gaze easy to spot and step away from?"
    ]
   },
   {
-   "version": "v0.642",
+   "version": "v0.648",
    "date": "2026-12-16",
    "lane": "art2",
-   "tag": "Malrec, new fight",
-   "file": "v0.642-malrec-candles.mp4",
-   "title": "IDEA: the second half, the candles",
-   "note": "A film, not in the game. The second pair of arms tears out, the six candles on the floor lift off and fly to him, and the room goes dark around you. Every few seconds one candle burns out and heals him a little.",
+   "tag": "Live: Malrec",
+   "file": "v0.648-malrec-falls.mp4",
+   "title": "LIVE: he falls",
+   "note": "The sleeves drop, he sinks, the eye tears out of the hood and the two souls fly, as before. New: his candles fly back to their places, so the last fight has light.",
+   "wide": true,
+   "ask": []
+  },
+  {
+   "version": "v0.648",
+   "date": "2026-12-16",
+   "lane": "art2",
+   "tag": "Live: the cult",
+   "file": "v0.648-voss.mp4",
+   "title": "LIVE: the named summoner, Kindler Voss",
+   "note": "He takes the Acolyte's place in the herb garden as a demi-boss: same quest, ring and fire under your feet. No other boss is cut. He is bigger than the other summoners, with a crown of five candles, and he grows wisps between his hands and sets them on you (two at a time at most, three a fight).",
    "wide": true,
    "ask": [
-    "Each candle is one small heal, six in all, then he is out. They replace both heals he has now. Good, or should players be able to knock candles out? I'd keep it simple and let them burn down."
+    "Is \"Kindler Voss\" a good name for him? I made it up.",
+    "His bolt is still purple, left over from the Acolyte. Make it ember orange to match him? I'd do it."
    ]
   },
   {
-   "version": "v0.637",
+   "version": "v0.648",
    "date": "2026-12-16",
    "lane": "art2",
-   "tag": "Chapel cult, new looks",
-   "file": "v0.637-cult-summoner.gif",
-   "title": "PICK: the summoner, maybe as the chapel's boss",
-   "note": "Not in the game. A: sparks gather between his hands and grow into a wisp, which flies off. B: his candle flames hop up as little wisps, one after another. If the Ashen Acolyte goes, the chapel quest needs someone to kill: the Acolyte is its boss today.",
+   "tag": "Live: the cult",
+   "file": "v0.648-cultline.gif",
+   "title": "LIVE: the whole cult",
+   "note": "Zealot, ashcaller, chanter, mender, summoner and deacon with their idles, in the real chapel.",
    "wide": true,
-   "ask": [
-    "A or B? I'd go A: you see him summoning.",
-    "Cut the Acolyte and make a named summoner the chapel boss instead? I'd do it. He takes over the spot, the quest, the fire ring and the Ember-knot Ring, so nothing else has to change. The two ordinary summoners in the dungeon stay."
-   ]
+   "ask": []
+  },
+  {
+   "version": "v0.648",
+   "date": "2026-12-16",
+   "lane": "art2",
+   "tag": "Live: the cult",
+   "file": "v0.648-cultfight.mp4",
+   "title": "LIVE: a camp fight",
+   "note": "Zealot, chanter and ashcaller swinging, casting and dying. Each leaves an empty robe. The zealot turns in all 8 directions. The other five only have their front view so far.",
+   "wide": true,
+   "ask": []
+  },
+  {
+   "version": "v0.648",
+   "date": "2026-12-16",
+   "lane": "art2",
+   "tag": "Live: the cult",
+   "file": "v0.648-cultindoor.mp4",
+   "title": "LIVE: mender, summoner and deacon",
+   "note": "The three from the dungeon fighting, healing and falling.",
+   "wide": true,
+   "ask": []
   }
  ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."

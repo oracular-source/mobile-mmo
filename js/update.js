@@ -127,6 +127,7 @@ function update(dt){
     if(m.dead)return;
     if(m.kh)kingHeadTick(m,dt); // the Skeleton King tearing his head off: the clock runs and the bats come out even while he's stunned (js/world.js)
     if(m.def.swoop&&m.lord&&!m.mirror&&(m.state!=='chase'||m.lord.dead)){batGone(m);return} // a bat whose fight is over flies back into him (swoop: only his bats; without it Malrec's drifting candle wisps were removed as they appeared, Nov 30 to Dec 14)
+    if(m.def.end)malClock(m,dt); // his fires, arms and candles (js/malrec_fight.js): they run whatever else is happening to him
     if((m.ent||m.entHold||m.def.end)&&malrecEntTick(m,dt))return; // Brother Malrec praying or rising, his deacons waiting with him (js/malrec_entrance.js)
     if(m.mirror){mirrorTick(m,dt);return} // multiplayer guest: a copy of the host's monster (js/net.js)
     if(tickDots(m,dt))return;
@@ -177,10 +178,12 @@ function update(dt){
       if(m.def.callAt&&rareCall(m,dt,spd))return; // the Pale Rat running for help
       if(m.def.boss&&bossThink(m,dt))return;if(m.dead||pOut)return; // casting: stands still
       // Dungeon 1 (v0.63): healers, the Prior's Grasp of the Deep, the Bellringer's Toll, Malrec's Candle Wake.
-      if(m.def.wake)candleWake(m,dt);
+      if(m.def.wake&&!(m.mf&&m.mf.p2>=0))candleWake(m,dt); // the wisps belong to his first half; after that the candles are his
+      if(m.def.end&&malThink(m,dt))return;if(m.dead||pOut)return; // Malrec's ring of fire and burning gaze
       if(m.def.heal&&healThink(m,dt))return;if(m.dead||pOut)return;
       if(m.def.grasp&&graspThink(m,dt))return;if(m.dead||pOut)return;
       if(m.def.toll&&tollThink(m,dt))return;if(m.dead||pOut)return;
+      if(m.def.birth&&birthThink(m,dt))return; // Kindler Voss growing a wisp: stands still
       if(m.def.cast&&mobCast(m,dt))return;if(m.dead||pOut)return; // chapel casters (v0.62): stand still while the bar fills
       if(m.def.chant)chantThink(m,dt);if(m.def.brand)brandThink(m,dt);if(m.def.burn)burnThink(m,dt);if(m.def.blink)wispBlink(m,dt);
       if(m.def.flee&&wolfFlee(m,dt,spd))return; // a wolf running off at low health
@@ -218,7 +221,7 @@ function mobStroll(m,dt){
 }
 // Walking home after a fight: full health and a clean slate on arrival.
 function mobGoHome(m,dt){
-  if(pathTo(m,m.hx,m.hy,m.def.spd*1.6,dt)||Math.hypot(m.x-m.hx,m.y-m.hy)<3){m.state='idle';if((m.gn||1)!==partyN)mobScale(m); /* multiplayer: back home, it takes the group size */m.allyHad=0;m.hp=m.maxhp;m.root=0;m.snare=0;m.aslow=0;m.chill=0;m.mark=0;m.weak=null;m.crack=0;m.ruin=0;m.fled=false;m.fleeT=0;m.fleeTo=null;m.rush=false;m.wind=0;m.howled=false;m.shouted=false;m.chantT=0;m.casting=null;m.bolt=undefined;m.brandCd=undefined;m.healCd=undefined;m.graspCd=undefined;m.tollCd=undefined;m.riseCd=undefined;m.riseN=0;m.wakes=0;kingHeadReset(m)}}
+  if(pathTo(m,m.hx,m.hy,m.def.spd*1.6,dt)||Math.hypot(m.x-m.hx,m.y-m.hy)<3){m.state='idle';if((m.gn||1)!==partyN)mobScale(m); /* multiplayer: back home, it takes the group size */m.allyHad=0;m.hp=m.maxhp;m.root=0;m.snare=0;m.aslow=0;m.chill=0;m.mark=0;m.weak=null;m.crack=0;m.ruin=0;m.fled=false;m.fleeT=0;m.fleeTo=null;m.rush=false;m.wind=0;m.howled=false;m.shouted=false;m.chantT=0;m.casting=null;m.bolt=undefined;m.brandCd=undefined;m.healCd=undefined;m.graspCd=undefined;m.tollCd=undefined;m.riseCd=undefined;m.riseN=0;m.wakes=0;kingHeadReset(m);if(m.def.birth)birthReset(m)}}
 // A mob's DoTs tick (yours and your pet's). Returns true if the mob died. Shared with the multiplayer guest's mirrors (js/net.js).
 function tickDots(m,dt){
     for(let i=m.dots.length-1;i>=0;i--){const d=m.dots[i];d.t-=dt;d.next-=dt;

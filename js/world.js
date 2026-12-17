@@ -479,7 +479,7 @@ function chantThink(m,dt){m.chantCd=(m.chantCd===undefined?CHANT.first:m.chantCd
   const mates=mobs.filter(o=>!o.dead&&(o===m||(m.sp.group&&o.sp.group===m.sp.group))&&dist(o,m)<90);
   mates.forEach(o=>{o.chantT=CHANT.dur});castPlay(m,'chant');floatText(m.x,m.y-24,'chants','#e0c3ff');burst(m.x,m.y-10,'#c8a0ff',6);
   log(cap(m.def.name)+' chants, and '+(mates.length>1?'its camp fights harder':'it fights harder')+'!','#e0c3ff')}
-// Casters (ashcallers, the Ashen Acolyte): a spell with a cast bar over its head. Stands still while casting. A stun, fear,
+// Casters (ashcallers, summoners, Kindler Voss): a spell with a cast bar over its head. Stands still while casting. A stun, fear,
 // sleep, Evade or Feign Death breaks it off (interruptCast); out of range when it lands = it misses.
 function mobCast(m,dt){const c=m.def.cast;
   if(m.aslow>0&&m.slowCast)dt/=(m.aslowX||1.6);
@@ -508,7 +508,20 @@ function wispBlink(m,dt){m.blinkCd=(m.blinkCd===undefined?rr(3,5):m.blinkCd)-dt;
   const v=victim(m),a0=rng()*6.283;for(let k=0;k<8;k++){const an=a0+k*0.785,x=v.x+Math.cos(an)*26,y=v.y+Math.sin(an)*20;
     if(!blocked(x,y)&&!blocked(x,y-6)){burst(m.x,m.y-8,'#8a8590',8);m.x=x;m.y=y;burst(x,y-8,'#ffd27a',8);floatText(x,y-22,'blinks','#ffd27a');return true}}
   return false}
-// Ember Brand (the Ashen Acolyte): a ring of embers flares under you; 1.5 s to step out of it, then a big burn inside.
+// Kindler Voss grows an ash wisp between his hands (the summoner's idle, for real): he stands still while it swells, then it drops
+// beside him and joins the fight. Frail, no loot; two alive and three a fight in any group, like the Prior's dead. They go out when he walks home.
+const BIRTH={first:7,every:14,grow:0.9,max:2,total:3,hpX:0.45,lv:12};
+function birthThink(m,dt){
+  if(m.birthT>0){m.birthT-=dt;if(m.birthT>0)return true;wispBorn(m);return false}
+  if(m.casting)return false;
+  m.birthCd=(m.birthCd===undefined?BIRTH.first:m.birthCd)-dt;if(m.birthCd>0)return false;m.birthCd=BIRTH.every;
+  m.born=(m.born||[]).filter(o=>!o.dead);if(m.born.length>=BIRTH.max||(m.bornN||0)>=BIRTH.total)return false;
+  m.bornN=(m.bornN||0)+1;m.birthT=BIRTH.grow;castPlay(m,'birth');log(cap(m.def.name)+' cups a spark between his hands, and it grows...','#ffd27a');return true}
+function wispBorn(m){let x=m.x,y=m.y;for(let k=0;k<8;k++){const an=rng()*6.283,qx=m.x+Math.cos(an)*rr(16,24),qy=m.y+Math.sin(an)*rr(10,16);if(!blocked(qx,qy)){x=qx;y=qy;break}}
+  const w=spawn({type:'wisp',x:x,y:y,timer:0,mob:null,group:m.sp.group,lv:[BIRTH.lv,BIRTH.lv],noRespawn:true});w.noLoot=1;w.hpX=BIRTH.hpX;w.maxhp=w.hp=Math.round(w.maxhp*BIRTH.hpX);w.state='chase';w.threat.p=1;addAggro(w,m);m.born.push(w);
+  burst(x,y-8,'#ffd27a',12);floatText(x,y-22,'a wisp is born','#ffd27a');log('An ash wisp tears free of his hands!','#ffd27a')}
+function birthReset(m){(m.born||[]).forEach(o=>{if(!o.dead)batGone(o)});m.born=null;m.bornN=0;m.birthT=0;m.birthCd=undefined}
+// Ember Brand (Kindler Voss): a ring of embers flares under you; 1.5 s to step out of it, then a big burn inside.
 const BRAND={first:5,every:9,dur:1.5,r:20,x:1.5},hazards=[];
 function brandThink(m,dt){if(m.casting)return;const bt=net.state==='on'?castFoe(m):player; // multiplayer: under whoever it's fighting
   m.brandCd=(m.brandCd===undefined?BRAND.first:m.brandCd)-dt;if(m.brandCd>0||dist(m,bt)>120)return;m.brandCd=BRAND.every;
@@ -738,15 +751,15 @@ function tollWave(r){if(!r.rung&&r.t>=0){r.rung=1;sfxToll(r)} // sound: the bell
 // smoke) until its wisp is killed or reaches him, so you can count the wisps still out by the dark candles (owner).
 const WAKE={heal:0.08,reach:12,form:0.94}; // form 0.94 (v0.303): the wisp tears free as his new 0.94 s Candle Wake pose ends (was 0.5)
 function candleWake(m,dt){m.wakes=m.wakes||0;
-  while(m.wakes<5&&m.hp<=m.maxhp*(1-(m.wakes+1)/6)){m.wakes++;
-    const A=curArea(),cs=A?A.objs.filter(o=>o.kind==='candle'&&Math.hypot(o.x*T+8-m.hx,o.y*T+8-m.hy)<10*T):[];
+  while(m.wakes<2&&m.hp<=m.maxhp*(1-(m.wakes+1)/6)){m.wakes++;
+    const A=curArea(),cs=A?A.objs.filter(o=>(o.kind==='candlestand'||o.kind==='candle')&&Math.hypot(o.x*T+8-m.hx,o.y*T+8-m.hy)<10*T):[];
     const lit=cs.filter(o=>!o.wisp||o.wisp.dead),pool=lit.length?lit:cs; // a dark candle already has its wisp out
     const c=pool.length?pool[(m.wakes*3)%pool.length]:null,an=rng()*6.283,x=c?c.x*T+8:m.x+Math.cos(an)*70,y=c?c.y*T+12:m.y+Math.sin(an)*50;
     (m.wakeQ=m.wakeQ||[]).push({c:c,x:x,y:y,t:WAKE.form});castPlay(m,'wake');wakeFx(m,x,y);
-    log('Brother Malrec lifts his caged flame, and a candle flares! A wisp of flame drifts toward him. Stop it before it reaches him.','#ffd27a')}
+    log('Brother Malrec lifts his empty sleeves, and a candle flares! A wisp of flame drifts toward him. Stop it before it reaches him.','#ffd27a')}
   if(m.wakeQ&&m.wakeQ.length)for(let i=m.wakeQ.length-1;i>=0;i--){const q=m.wakeQ[i];q.t-=dt;if(q.t>0)continue;m.wakeQ.splice(i,1);
     const sp={type:'cwisp',x:q.x,y:q.y,timer:0,mob:null,group:null,lv:[m.lv,m.lv],noRespawn:true},w=spawn(sp);w.lord=m;w.state='drift';
-    if(q.c){q.c.wisp=w;const A=curArea();if(A)A.flames.forEach(f=>{if(Math.abs(f.x-(q.c.x*T+8))<7&&Math.abs(f.y-(q.c.y*T+10))<6)f.out=w})}}}
+    if(q.c){q.c.wisp=w;const A=curArea();if(A)A.flames.forEach(f=>{if(f.cand===q.c||Math.abs(f.x-(q.c.x*T+8))<7&&Math.abs(f.y-(q.c.y*T+10))<6)f.out=w})}}}
 // A candle wisp drifts to its master and melts into him, healing him.
 function wispDrift(m,dt,spd){const L=m.lord;if(!L||L.dead){killQuiet(m);return}
   if(spd>0)pathTo(m,L.x,L.y-4,spd,dt);
@@ -863,7 +876,7 @@ const hands=[],rings=[]; // Grasp of the Deep's hands and the Toll's ring of sou
 // About 1 in 100 spawns in an area brings out that area's rare, at its own spot off the main path (owner, Nov 17).
 // Rolled when a mob respawns, not when you walk in, so leaving and coming back can't fish for it. Only one out at a time.
 const RARE_CHANCE=0.01;
-const RARE_TEXT={acolyte:'Smoke curls up from the herb garden, and someone is praying in a voice like ash.',ironshell:'Something big and heavy shifts in the marsh reeds.',palerat:'A thin, high squeak echoes from somewhere off the warren.',bride:'A woman\'s sobbing drifts across the graves.',oldscar:'A low, ragged growl carries from the east, off the deer trail.'};
+const RARE_TEXT={acolyte:'Candlelight flickers in the herb garden, and something small and burning laughs.',ironshell:'Something big and heavy shifts in the marsh reeds.',palerat:'A thin, high squeak echoes from somewhere off the warren.',bride:'A woman\'s sobbing drifts across the graves.',oldscar:'A low, ragged growl carries from the east, off the deer trail.'};
 function rollRare(A){if(!A||!A.rare||A.rare.sp.up||rng()>=RARE_CHANCE)return;spawnRare(A)}
 function spawnRare(A){const sp=A.rare.sp;if(sp.mob&&!sp.mob.dead)return sp.mob;sp.up=true;const m=spawn(sp);
   log(RARE_TEXT[sp.type]||'Something rare stirs nearby.',(AREA_TINT[A.tint]||{}).text||'#c8a0ff');return m}

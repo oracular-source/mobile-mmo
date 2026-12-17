@@ -163,6 +163,7 @@ function* buildAreaGen(id){
     if(o.kind==='stable'){stableStallsInit(A,o);A.lights.push({x:o.x*T+24,y:(o.y+o.h)*T-6,r:34,w:26});A.flames.push({x:o.x*T+25,y:(o.y+o.h)*T-24,big:0,lamp:1})} // a lantern hung by the stable door
     if(o.kind==='shack')A.lights.push({x:o.x*T+15,y:o.y*T+30,r:30,w:24}); // the gravedigger is home: his window throws a little warm light (v0.82)
     if(o.kind==='flowers'){A.lights.push({x:o.x*T+12,y:o.y*T+2,r:20,w:18});A.flames.push({x:o.x*T+12,y:o.y*T+2,big:0,tiny:1,by:o.y*T+6})} // a mourner's candle (v0.49)
+    if(o.kind==='candlestand'){A.lights.push({x:cx,y:o.y*T,r:26,w:20,cand:o});A.flames.push({x:cx-1,y:o.y*T-6,big:0,tiny:1,by:o.y*T+17,cand:o})} // Malrec's (js/malrec_fight.js): cand = whose flame, hidden while he has it
     if(o.kind==='candle'){A.lights.push({x:cx,y:o.y*T+8,r:26,w:20});A.flames.push({x:cx-3,y:o.y*T+9,big:0,tiny:1,by:o.y*T+12},{x:cx+2,y:o.y*T+11,big:0,tiny:1,by:o.y*T+14})}
     if(o.kind==='brazier'){A.lights.push({x:cx,y:o.y*T-2,r:56,w:30});A.flames.push({x:cx,y:o.y*T+3,big:1})}
     if(o.kind==='crypt_mouth'){A.lights.push({x:cx,y:(o.y+o.h)*T-10,r:46,w:0})}
@@ -816,7 +817,7 @@ function treeImg(kind,sp,size,shade,v){
 // stand north of the front wall and you're behind the building, and it fades so you can still see yourself.
 // Floor things (carpets, the ash circle) stay painted into the ground.
 const SORTED_OBJS=new Set(['bank','townhouse','forge','wizard_tower','stable','well','bell_tower','mausoleum','crypt_mouth','shack',
-  'wolf_den','hill_face','shrine','statue','drying_rack','game_rack','throne','altar']);
+  'wolf_den','hill_face','shrine','statue','drying_rack','game_rack','throne','altar','candlestand']);
 // Draw one object on its own picture (same drawObj as the ground, same seeded detail), cropped to what it draws.
 function objImg(A,o){const X=o.x*T+(o.ox||0),Y=o.y*T,P=96,W=o.w*T+P*2,H=o.h*T+P*2,c=document.createElement('canvas');c.width=W;c.height=H;
   const g=c.getContext('2d');g.translate(P-X,P-Y);const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
@@ -2594,6 +2595,9 @@ function drawObj(g,R,o){
     R(X+6,Y+3,4,8,AP.out);R(X+7,Y+4,2,7,AP.woodDk);R(X+7,Y+4,1,7,AP.wood);R(X+5,Y+2,6,3,AP.out);R(X+6,Y+3,4,1,AP.ironHi);R(X+5,Y+8,6,1,AP.out);return}
   if(k==='torch'){R(X+6,Y-6,4,22,AP.out);R(X+7,Y-5,2,20,AP.woodDk);R(X+7,Y-5,1,20,AP.wood);R(X+5,Y-6,6,3,AP.out);R(X+6,Y-5,4,1,AP.ironHi);shadow(X+5,Y+14,7,2);return}
   if(k==='lantern'){R(X+7,Y-8,2,24,AP.out);R(X+7,Y-8,1,23,AP.woodHi);R(X+8,Y-8,5,2,AP.out);R(X+11,Y-6,4,6,AP.out);R(X+12,Y-5,2,4,'#ffb860');return}
+  if(k==='candlestand'){const x=X+7,y=Y+14; // a tall brass candlestick with one fat candle: foot, knotted stem, drip tray
+    shadow(X+8,y+1,4,2);R(x-4,y-1,9,3,AP.out);R(x-1,y-13,3,13,AP.out);R(x-3,y-14,7,3,AP.out);R(x-1,y-20,3,7,AP.out);
+    R(x-3,y,7,1,AP.bell);R(x-2,y-1,4,1,AP.bellHi);R(x,y-12,1,12,AP.bell);R(x-1,y-7,3,2,AP.bellHi);R(x-2,y-13,5,1,AP.bellHi);R(x,y-19,1,6,'#e8e0c8');R(x+1,y-17,1,3,'#b8ad94');return true}
   if(k==='candle'){[[4,10,3],[9,12,4],[12,9,2]].forEach(([x,y,h])=>{R(X+x-1,Y+y-1,3,h+2,AP.out);R(X+x,Y+y,1,h,'#e8e0c8')});R(X+3,Y+14,11,1,'#cfc8b2');return}
   if(k==='wagon'){
     // Small story (crossroads heart pass, v0.59): a trader's covered wagon that lost a wheel and was pushed off the road.

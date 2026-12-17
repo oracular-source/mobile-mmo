@@ -143,7 +143,7 @@ spawn cult_summoner 15 25 22 group=east
 spawn cult_zealot 15 24 24 group=east
 spawn great_wisp 15 26 20 group=east
 # 6. SANCTUM: Brother Malrec on the dais with his two deacons (Rite of Mending, Ash Bolt, Candle Wake as built);
-# the six candles in a ring are the ones that flare during Candle Wake
+# the eight single candlesticks in a ring flare during Candle Wake and fly to him at half health (owner, Dec 16)
 # v0.140 love pass: the dais is an altar now (Malrec stands in front of it), a carpet runs from the door up to him,
 # candlesticks flank the altar. The pole censer that stood on the carpet's line is gone.
 obj altar 15 3
@@ -155,12 +155,14 @@ obj candlestick 19 3
 outstairs 16 1
 obj banner 11 1
 obj banner 22 1
-obj candle 10 6
-obj candle 23 6
-obj candle 12 3
-obj candle 21 3
-obj candle 12 9
-obj candle 21 9
+obj candlestand 12 3
+obj candlestand 21 3
+obj candlestand 9 6
+obj candlestand 24 6
+obj candlestand 11 9
+obj candlestand 22 9
+obj candlestand 14 11
+obj candlestand 19 11
 named malrec 15 16 4 group=sanctum
 spawn cult_deacon 15 13 5 group=sanctum
 spawn cult_deacon 15 20 5 group=sanctum

@@ -70,6 +70,7 @@ torch        1 1 1      ground 0     -    4
 sconce       1 1 0      wall   0     -    3
 lantern      1 1 1      ground 0     -    3
 candle       1 1 0      ground 0     -    2
+candlestand  1 1 0      floor  0     -    2
 cart         2 1 1      ground 0     -    0
 throne       3 2 1      floor  1     S    0
 brazier      1 1 1      floor  0     -    4

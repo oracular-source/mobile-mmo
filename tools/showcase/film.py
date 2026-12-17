@@ -290,7 +290,7 @@ SETUP['kingbone']=SETUP['king8'].replace("m.bolt=999","m.bolt=0.2")+("const N=()
 SETUP['kingstroll']=SETUP['king8']+"P.x=m.x+30;P.y=m.y+80;m.state='idle';m.threat={p:0,pet:0};m.aloof=true;m.lv=1;const path=[[40,0],[40,40],[0,60],[-40,40],[-40,0],[0,-20]];W.focus=m;W.acts=[];const x0=m.x,y0=m.y;for(let i=0;i<360;i++)W.acts.push([i,()=>{const q=path[Math.floor(i/60)],dx=x0+q[0]-m.x,dy=y0+q[1]-m.y,d=Math.hypot(dx,dy);m.state='idle';if(d>1){m.x+=dx/d*0.6;m.y+=dy/d*0.6;m.walk+=1/30*1.1;m.dir=dx<0?-1:1}}]);W.crop=[110,100];W.n=360;"
 SETUP['bride8']=SETUP['skel8'].replace("'cskel',5","'bride',5").replace("W.crop=[150,130]","m.addsDone=1;W.crop=[150,130]") # the Weeping Bride
 SETUP['bridewail']=SETUP['bride8']+"W.acts=[[20,()=>{m.addsDone=0;m.hp=m.maxhp*0.49}]];W.crop=[200,170];W.n=210;" # she wails and her dead come up
-SETUP['zealot8']=SETUP['skel8'].replace("'cskel',5","'zealot',10").replace("W.crop=[150,130]","W.crop=[110,96]") # the chapel cult's pilot (needs DRAFTS=1 tools/wolf_export.py)
+SETUP['zealot8']=SETUP['skel8'].replace("'cskel',5","'zealot',10").replace("W.crop=[150,130]","W.crop=[110,96]") # the chapel cult's zealot
 SETUP['brideatk']=SETUP['bride8']+("const x0=m.x,y0=m.y,Q=[[26,-2],[-26,-2],[0,26],[0,-26]];m.spd=0;W.acts=[];" # BRIDE1: one claw attack to each side, close up
   "Q.forEach((q,i)=>W.acts.push([i*54,()=>{m.x=x0;m.y=y0;P.x=x0+q[0];P.y=y0+q[1];P.tx=null;m.state='chase';m.atk=0.8}]));W.focus={x:x0,y:y0-10};W.crop=[90,84];W.n=216;")
 for _k in ('bridewail','brideatk','zealot8','bride8','dead8','king8','king8h','kingbone','kingstroll'): AREA[_k]='crypt'
@@ -302,6 +302,44 @@ SETUP['belltoll']=("G.mobs.forEach(o=>o.dead=true);const o=curArea().objs.find(o
   "const k=ambNow.A0.spots.findIndex(s=>s.s==='amb_gy_bell');ambNow.next[k]=actx.currentTime+2.5;"
   "W.acts=[[260,()=>{P.x=(o.x+1.4)*16;P.y=o.y*16-6}]];W.n=450;")
 AREA['belltoll']='graveyard';CLASS['belltoll']='druid'
+# MALREC2 (Art 2, Dec 16): his entrance, his first half, breaking open, his second half. The player steers himself round the fires
+# at walking speed: he looks a second ahead and takes the clearest way (DODGE), so a clip also shows the moves can be walked through.
+_DODGE="""P.lvl=15;P.maxhp=P.hp=400;const m=G.mobs.find(m=>m.type==='malrec');G.mobs.forEach(o=>{if(o!==m)o.dead=true});W.hits=0;W.god=1;W.focus={x:272,y:104};W.crop=[272,172];
+const pr=[0,0];const DODGE=f=>{if(P.dead)return;const F=m.mf,C=[];if(!F)return;const dr=[(F.r[0]-pr[0])*30,(F.r[1]-pr[1])*30];pr[0]=F.r[0];pr[1]=F.r[1];if(f%4)return;
+  const mv=F.mv,out=mv&&mv.t>malPull(mv)*0.6,lap=mv?MFT[mv.k].lap:3,G2=F.gz;let best=null;
+  for(let k=-1;k<16;k++){const a=k*Math.PI/8,vx=k<0?0:Math.cos(a)*34,vy=k<0?0:Math.sin(a)*34;let near=40;
+    for(let h=0.1;h<1.05;h+=0.1){const x=P.x+vx*h,y=P.y+vy*h;if(out)for(let i=0;i<F.o.length;i++){const p=i>>1,r=Math.max(15,F.r[p]+dr[p]*h),q=F.a[p]+(i&1)*Math.PI+(p?-1:1)*6.283/lap*h;near=Math.min(near,Math.hypot(x-m.x-r*Math.cos(q),y-m.y-2-r*malSq(r)*Math.sin(q)))}
+      if(G2&&G2.t>MFT.gaze.aim&&G2.t<MFT.gaze.aim+1)near=Math.min(near,Math.abs((y-m.y)*Math.cos(G2.a)-(x-m.x)*Math.sin(G2.a))*1.3)}
+    const x=P.x+vx*0.4,y=P.y+vy*0.4;if(Math.hypot((x-m.x)/1.2,y-m.y)<22||x<170||x>374||y<70||y>172)near-=60;
+    const s=Math.min(near,24)-0.05*Math.hypot(x-m.x-(W.sx||6),y-m.y-34)-(k<0?0:0.3);if(!best||s>best[0])best=[s,k,vx,vy]}
+  if(best[1]<0){P.tx=null}else{P.tx=P.x+best[2]*0.5;P.ty=P.y+best[3]*0.5}};
+const each=fn=>{W.acts=W.acts||[];for(let i=0;i<W.n;i++)W.acts.push([i,()=>fn(i)])};const up=()=>{run.malStage=4;m.ent=null;m.entSeen=1;m.state='chase';m.threat={p:999,pet:0}};m.lv=15;"""
+SETUP['malpray']=_DODGE+"run.malStage=0;m.entSeen=0;P.x=272;P.y=180;P.tx=null;W.n=230;W.acts=[[70,()=>{P.tx=272;P.ty=120}]];"
+SETUP['malone']=_DODGE+"up();m.x=272;m.y=99;P.x=278;P.y=125;malF(m).sc=6;m.bolt=99;m.wakes=2;W.n=470;P.target=null;each(f=>DODGE(f));"
+SETUP['malbreak']=_DODGE+"up();m.x=272;m.y=99;P.x=278;P.y=132;m.bolt=99;W.n=260;W.acts=[[30,()=>{m.hp=m.maxhp*0.49}]];"
+SETUP['maltwo']=_DODGE+"up();m.x=272;m.y=99;P.x=278;P.y=132;m.bolt=99;m.hp=m.maxhp*0.49;W.pre=160;W.n=640;each(f=>DODGE(f));"
+SETUP['maldie']=_DODGE+"up();m.x=272;m.y=99;P.x=290;P.y=122;m.bolt=99;m.hp=m.maxhp*0.49;W.pre=170;W.n=210;W.acts=[[25,()=>killMob(m)]];"
+for _k in ('malpray','malone','malbreak','maltwo','maldie'): AREA[_k]='dungeon1_f2'; CLASS[_k]='warrior'; VIEW[_k]=(1200,900,1)
+# The chapel cult's new looks in the game (Art 2, Dec 16). cultline: all six idling in the chapel; cultfight: a real camp against a Warrior;
+# voss: Kindler Voss, Ember Brand under you, a wisp born from his hands, his death. cultcheck: every picture of every one, for checking.
+_chap="P.tx=null;W.god=1;{const _A=curArea();AREA_TINT[_A.tint]=Object.assign({},AREA_TINT[_A.tint],{amb:0.78})}"  # lifted a little so the looks read
+SETUP['cultline']=("G.mobs.forEach(o=>o.dead=true);const ax=27.5*16,ay=25.2*16;"+_chap+"['zealot','ashcaller','chanter','mender','summoner','deacon'].forEach((t,i)=>{const o=arenaMob(t,12,ax-95+i*38,ay);o.aloof=true;o.dir=1;o.state='idle';o.wt=999;o.wx=o.x;o.wy=o.y});"
+  "P.x=ax;P.y=ay+110;W.focus={x:ax,y:ay-17};W.crop=[236,58];W.pre=10;W.n=115;")
+SETUP['cultfight']=("const z=G.mobs.find(m=>m.type==='zealot'&&Math.abs(m.hx/16-14)<1.2&&Math.abs(m.hy/16-31)<1.2),F=G.mobs.filter(m=>m.sp.group&&m.sp.group===z.sp.group);G.mobs.forEach(o=>{if(F.indexOf(o)<0)o.dead=true});"
+  "P.lvl=12;P.x=z.x+44;P.y=z.y+8;P.dir=-1;P.tx=null;W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===CLASS_WEAPON[CLS][0]&&ITEMS[k].look===2);W.god=1;"
+  +_chap+"F.forEach(o=>{o.maxhp=9999;o.hp=9999;o.noLoot=1});const c=F.find(o=>o.type==='chanter'),a=F.find(o=>o.type==='ashcaller');c.x=P.x+46;c.y=P.y-4;a.x=P.x-4;a.y=P.y-27;a.root=99;W.focus={x:P.x+2,y:P.y-12};W.crop=[150,104];engage(z);F.forEach(o=>{if(o.type!=='zealot'){o.atk=0.8}});"
+  "const hit=t=>()=>{const m=F.find(o=>o.type===t&&!o.dead);if(m){P.target=m;P.gcd=0;P.cds.strike=0;cast(ABI.strike,true)}};W.acts=[];"
+  "[40,75,110,145].forEach(f=>W.acts.push([f,hit('zealot')]));W.acts.push([150,()=>killMob(F.find(o=>o.type==='zealot'))]);[190,225].forEach(f=>W.acts.push([f,hit('chanter')]));W.acts.push([262,()=>{a.root=0}]);"
+  "W.acts.push([260,()=>killMob(F.find(o=>o.type==='chanter'))]);[285,315].forEach(f=>W.acts.push([f,hit('ashcaller')]));W.acts.push([330,()=>killMob(F.find(o=>o.type==='ashcaller'))]);W.n=390;")
+SETUP['voss']=("const m=G.mobs.find(m=>m.type==='acolyte'&&!m.dead)||spawnRare(curArea());G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.lvl=14;P.x=m.x+34;P.y=m.y+10;P.dir=-1;P.tx=null;m.maxhp=m.hp=9999;m.noLoot=1;"+_chap+
+  "W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===CLASS_WEAPON[CLS][0]&&ITEMS[k].look===2);W.god=1;W.focus={x:m.x+14,y:m.y-10};W.crop=[160,112];m.brandCd=2.6;m.birthCd=6;m.bolt=99;engage(m);"
+  "const hit=()=>{const w=G.mobs.find(o=>o.type==='wisp'&&!o.dead)||m;P.target=w;P.gcd=0;P.cds.strike=0;cast(ABI.strike,true)};W.acts=[[92,()=>{P.tx=m.x+26;P.ty=m.y+34}],[132,()=>{P.tx=m.x+22;P.ty=m.y+6}]];"
+  "[40,70,160,235,265,300].forEach(f=>W.acts.push([f,hit]));W.acts.push([225,()=>{m.bolt=0.01}],[305,()=>G.mobs.forEach(o=>{if(o.type==='wisp'&&!o.dead)killMob(o)})],[345,hit],[350,()=>killMob(m)]);W.n=450;")
+# The indoor three (mender, summoner, deacon), both ways round: each swings, the mender heals the hurt deacon, the summoner lashes, all fall.
+SETUP['cultcheck']=("G.mobs.forEach(o=>o.dead=true);P.x=27.5*16;P.y=26*16;P.dir=1;W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===CLASS_WEAPON[CLS][0]&&ITEMS[k].look===2);"+_chap+
+  "const F=[['mender',-40,-2],['summoner',40,-2],['deacon',2,-44]].map(([t,x,y])=>{const o=arenaMob(t,14,P.x+x,P.y+y,'pk');o.maxhp=o.hp=9999;o.noLoot=1;o.state='chase';o.threat={p:999,pet:0};return o}),[a,b,c]=F;"
+  "a.healCd=2;b.bolt=3;a.atk=1.2;b.atk=0.8;W.focus={x:P.x,y:P.y-14};W.crop=[130,100];W.acts=[[20,()=>{c.hp=4000}],[200,()=>killMob(a)],[225,()=>killMob(b)],[250,()=>killMob(c)]];W.n=300;")
+for _k in ('cultline','cultfight','cultcheck','voss'): AREA[_k]='chapel';CLASS[_k]='warrior'
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:
@@ -329,6 +367,7 @@ async def main(scene):
       return out}'''.replace("scene==='crowd'","true")
     shots=await pg.evaluate(js)
     for i,s in enumerate(shots): open(f'{OUT}/{scene}{i:03d}.png','wb').write(base64.b64decode(s.split(',')[1]))
+    if scene.startswith('mal'): print('log',await pg.evaluate("()=>[...document.querySelectorAll('#log div')].slice(-14).map(e=>e.textContent)"))
     print(scene,len(shots),'errors',errs,'S',await pg.evaluate('()=>S')); await b.close()
 OUT=os.environ.get('FILM_OUT','/tmp/film')
 CLEAN=len(sys.argv)>2 and sys.argv[2]=='clean'
