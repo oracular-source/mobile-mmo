@@ -16,7 +16,7 @@ FIGHT = """([mob,wid,oh,W,H,N,FAR])=>{const G=__game,P=G.player;simState.busy=tr
  const D={nw:[-1,-1],n:[0,-1],ne:[1,-1],w:[-1,0],e:[1,0],sw:[-1,1],s:[0,1],se:[1,1]};
  inv.equip={};if(wid)inv.equip.weapon=wid;if(oh)inv.equip.offhand=oh;P.fightT=time;const cv=document.getElementById('cv')||document.querySelector('canvas');
  for(const v in D){const[dx,dy]=D[v],n=Math.hypot(dx,dy);mobs.length=0;parts.length=0;floats.length=0;
-  P.x=312;P.y=146;P.tx=null;P.pose=null;P.cds={};P.gcd=0;P.dead=0;P.p8v=v;P._p8x=null;P.target=null;P.cast=null;P.mp=999;P.dir=dx<0?-1:1;P.songs=(window.SONGS||'').split(',').filter(Boolean);
+  if(window.PLVL)P.lvl=window.PLVL;P.x=312;P.y=146;P.tx=null;P.pose=null;P.cds={};P.gcd=0;P.dead=0;P.p8v=v;P._p8x=null;P.target=null;P.cast=null;P.mp=999;P.dir=dx<0?-1:1;P.songs=(window.SONGS||'').split(',').filter(Boolean);
   const m=G.arenaMob(mob,7,0,0),r=FAR||reachOf(m)-0.5;m.hx=m.x=P.x+dx/n*r;m.hy=m.y=P.y+dy/n*r;m.maxhp=m.hp=9999;m.state='chase';m.dir=dx>0?-1:1;m.threat={p:999,pet:0};P.target=m;
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;out[v]=[];const seen=[],mx=dx/n*r/2,my=dy/n*r/2;let leap=null;const X0=P.x,Y0=P.y; // leap: a dash skill or a hop back travels to an enemy that stays put, filmed from where he started
   const tick=()=>{m.atk=99;P.hp=maxHP(P.lvl);time+=1/30;update(1/30);if(leap){m.x=leap[0];m.y=leap[1]}else{m.x=P.x+dx/n*r;m.y=P.y+dy/n*r}render()};
@@ -51,6 +51,7 @@ with sync_playwright() as p:
     if DRAFT: pg.route('**/player_dirs.js*', lambda r: r.fulfill(body=open(DRAFT).read(), content_type='text/javascript'))
     u = 'file://' + R + '/index.html?debug&film'; pg.goto(u); pg.evaluate("c=>localStorage['ashfen-class']=JSON.stringify(c)", CLS)
     pg.goto(u + '&level=' + os.environ.get('LVL', '9') + '&area=crossroads'); pg.wait_for_timeout(1200)
+    if os.environ.get('PLVL'): pg.evaluate('n=>{window.PLVL=n}', int(os.environ['PLVL']))   # a level past the cap, to see how a look grows
     try: pg.click('text=Play', timeout=1500)
     except Exception: pass
     pg.wait_for_timeout(800); pg.evaluate("()=>__game.enterZone('town')"); pg.wait_for_timeout(4000)

@@ -204,13 +204,17 @@ def mend_arms(q, u):
     return {'g': q[u], 't': REST[u]}
 
 
-def one(v, name):
+def one(v, name, side=0):
     u = BASE.get(v, v); L = lambda t, top: two(*t[u], top); B = BACK[u]
     H = (-1, 0) if u in ('e', 'se', 'ne', 'n') else (0, 0)
     if name == 'crouch': return fig(v, (0, 1), L(CROUCH, 14), GUARD[u])
     if name == 'land': return fig(v, (0, 1), L(LAND, 14), GUARD[u])
+    if v == 'n' and name in ('chamber', 'fk') and side: return one('ne', name)          # straight away from us the leg hides behind him: he turns side-on, like the north-east one
     if name == 'chamber': return fig(v, (0, 0), [HANG[u], KNEE[u]], GUARD[u], up=3)
-    if name == 'fk': return fig(v, B, [TUCK[u], FK[u]], FLING[u], hd=H, up=3)
+    if name == 'fk':
+        o = fig(v, B, [TUCK[u], FK[u]], FLING[u], hd=H, up=3)
+        if u in ('s', 'se'): o.pop('k', None)                                          # he is behind the enemy here: the boot meets the head, never drawn across it (owner, Dec 16)
+        return o
     if name == 'tl': return fig(v, FWD[u], [TUCK[u], TL[u]], CLAW[u], up=3)
     if name == 'ck0': return fig(v, (0, 0), [HANG[u], KNEE[u]], UP[u], up=3)
     if name == 'ck1': return fig(v, (0, 0), [TUCK[u], CK1[u]], UP[u], up=3)
@@ -265,7 +269,7 @@ SEQ = {'mend': ['mend', 'pray0', 'pray1', 'pray0', 'mend'], 'fk': ['crouch', 'ch
 def moves():
     import monk_moves
     T = {k: [t for _, t, _ in q] for k, q in monk_moves.MOVES.items()}                 # the same seconds as PLAYER15.monk.t
-    mv = {k: table(T[k], lambda v, q=q: [one(v, n) for n in q]) for k, q in SEQ.items()}
+    mv = {k: table(T[k], lambda v, q=q: [one(v, n, k == 'fk') for n in q]) for k, q in SEQ.items()}
     mv['fl'] = table(T['fl'], lambda v: [b for i, (l, h) in enumerate([(0, 0), (1, 1), (0, 2), (1, -1), (0, 1)]) for b in (one(v, 'tuck'), jab(v, l, h))])
     H = [0, 2, -1, 1, 3, 0, 1]
     mv['hf'] = table(T['hf'], lambda v: [one(v, 'tuck')] + [jab(v, 0, h, H[max(0, i - 2):i]) for i, h in enumerate(H)] + [one(v, 'tuck')])
@@ -274,7 +278,7 @@ def moves():
     for k in ('mend', 'df'): mv[k]['free'] = 1                                         # for himself: he keeps the way he faces
     # how far back he is drawn while a kick is out, so the foot stops at the enemy (owner, Dec 16: it went through him); js leapOff
     far = lambda e, d, s, n: {'e': [-e, 0], 'w': [e, 0], 'se': [-d, -d], 'sw': [d, -d], 'ne': [-d, d - 1], 'nw': [d, d - 1], 's': [0, -s], 'n': [0, n]}
-    mv['fk']['so'] = {'f': [0, 0, 1, 0.5], 'd': far(5, 4, 11, 4)}; mv['tl']['so'] = {'f': [0, 0, 1, 0.5], 'd': far(3, 2, 8, 2)}
+    mv['fk']['so'] = {'f': [0, 0, 1, 0.5], 'd': dict(far(1, 4, 17, 4), se=[-5, -7], sw=[5, -7], n=[-8, 2])}; mv['tl']['so'] = {'f': [0, 0, 1, 0.5], 'd': far(3, 2, 8, 2)}
     mv['ck']['so'] = {'f': [0, 0.5, 1, 0.5, 1, 0.5], 'd': far(4, 3, 10, 3)}; mv['ds']['so'] = {'f': [0.5, 1, 0.5], 'd': far(1, 2, 7, 1)}; mv['ls']['so'] = {'f': [0.5, 1, 0.5], 'd': far(0, 0, 5, 0)}
     for k, m in mv.items():
         for v, t in m['v'].items(): assert len(t['b']) == len(m['T']), (k, v)

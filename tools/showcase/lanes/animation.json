@@ -3,235 +3,199 @@
  "title": "Art lane",
  "clips": [
   {
-   "version": "v0.631",
+   "version": "v0.636",
    "date": "2026-12-16",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.631-salve-ranger-attack.gif",
+   "file": "v0.636-salve-ranger-attack.gif",
    "title": "DRAFT: Ranger, Salve, true speed",
-   "note": "Down on one knee, rubbing the glow into his arm. Softer glow, and only a few green specks at the end.",
+   "note": "All new: no rubbing at all. Down on one knee, he presses the herbs onto his shoulder and holds still while the glow swells once.",
    "ask": [
-    "1. Salve on one knee: ready for the game? I recommend yes."
+    "1. Does this read as patching himself up? If it's clean, it goes in. I recommend yes."
    ]
   },
   {
-   "version": "v0.631",
+   "version": "v0.636",
    "date": "2026-12-16",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.631-salve-ranger-attack-slow.gif",
+   "file": "v0.636-salve-ranger-attack-slow.gif",
    "title": "DRAFT: Ranger, Salve, slowed",
    "note": ""
   },
   {
-   "version": "v0.631",
+   "version": "v0.636",
    "date": "2026-12-16",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.631-nova-wizard-attack.gif",
-   "title": "DRAFT: Wizard, Frost Nova, true speed",
-   "note": "The staff slams down and two rings of ice spikes burst out of the ground around him, stand for half a second, then sink. The ring is drawn as wide as the spell reaches.",
+   "file": "v0.636-nova-l7-wizard-attack.gif",
+   "title": "DRAFT: Wizard, Frost Nova at level 7 (when you learn it), true speed",
+   "note": "The ice grows with your level now. When you first get it: a puff of snow and small slivers of ice.",
    "ask": [
-    "2. Is the ice the right size, and does it stay long enough? I recommend keeping it as is."
+    "2. Is this small enough for a new Wizard? I recommend yes."
    ]
   },
   {
-   "version": "v0.631",
+   "version": "v0.636",
    "date": "2026-12-16",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.631-nova-wizard-attack-slow.gif",
-   "title": "DRAFT: Wizard, Frost Nova, slowed",
+   "file": "v0.636-nova-l7-wizard-attack-slow.gif",
+   "title": "DRAFT: Wizard, Frost Nova at level 7 (when you learn it), slowed",
    "note": ""
   },
   {
-   "version": "v0.631",
+   "version": "v0.636",
    "date": "2026-12-16",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.631-mark-ranger-attack.gif",
-   "title": "DRAFT: Ranger, Hunter's Mark, true speed",
-   "note": "One straight arm, one finger at the enemy. The bow changes hands on two sides so the arm never crosses his body.",
+   "file": "v0.636-nova-l15-wizard-attack.gif",
+   "title": "DRAFT: Wizard, Frost Nova at level 15 (end of Zone 1), true speed",
+   "note": "A little taller than at 7. This is the most anyone sees for now."
+  },
+  {
+   "version": "v0.636",
+   "date": "2026-12-16",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.636-nova-l15-wizard-attack-slow.gif",
+   "title": "DRAFT: Wizard, Frost Nova at level 15 (end of Zone 1), slowed",
+   "note": ""
+  },
+  {
+   "version": "v0.636",
+   "date": "2026-12-16",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.636-nova-l50-wizard-attack.gif",
+   "title": "DRAFT: Wizard, Frost Nova at level 50 (the far end), true speed",
+   "note": "The very top, toned down from last time: fewer and shorter spikes.",
    "ask": [
-    "3. Facing straight down, he points beside his own leg, so it reads least there. OK as is? I recommend yes: the other seven are clear."
+    "3. Is this about right for the very highest level, or still too much? I recommend keeping it: nobody sees it for a long time, and it can be tuned then."
    ]
   },
   {
-   "version": "v0.631",
+   "version": "v0.636",
    "date": "2026-12-16",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.631-mark-ranger-attack-slow.gif",
+   "file": "v0.636-nova-l50-wizard-attack-slow.gif",
+   "title": "DRAFT: Wizard, Frost Nova at level 50 (the far end), slowed",
+   "note": ""
+  },
+  {
+   "version": "v0.636",
+   "date": "2026-12-16",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.636-mark-ranger-attack.gif",
+   "title": "DRAFT: Ranger, Hunter's Mark, true speed",
+   "note": "The middle four have a normal arm now: sleeve as thick as his others, a fist, and one pixel of finger. The top and bottom two are unchanged.",
+   "ask": [
+    "4. Do the middle four look like an arm now? I recommend putting it in."
+   ]
+  },
+  {
+   "version": "v0.636",
+   "date": "2026-12-16",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.636-mark-ranger-attack-slow.gif",
    "title": "DRAFT: Ranger, Hunter's Mark, slowed",
    "note": ""
   },
   {
-   "version": "v0.631",
+   "version": "v0.636",
    "date": "2026-12-16",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.631-ensnare-bare-ranger-attack.gif",
-   "title": "DRAFT: Ranger, Ensnaring Shot with no bow, true speed",
-   "note": "The bola is gone. He drops to a knee, aims with his left hand and throws a stone hard.",
+   "file": "v0.636-volley-bare-ranger-attack.gif",
+   "title": "DRAFT: Ranger, Volley with no bow, true speed",
+   "note": "The body stays on the legs: only his head and collar lean. The shirt is one solid shape.",
    "ask": [
-    "4. Are both no-bow throws (this and Volley below) ready for the game? I recommend yes."
+    "5. Ready for the game, together with the bow version you liked? I recommend yes."
    ]
   },
   {
-   "version": "v0.631",
+   "version": "v0.636",
    "date": "2026-12-16",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.631-ensnare-bare-ranger-attack-slow.gif",
-   "title": "DRAFT: Ranger, Ensnaring Shot with no bow, slowed",
-   "note": ""
-  },
-  {
-   "version": "v0.631",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.631-volley-bare-ranger-attack.gif",
-   "title": "DRAFT: Ranger, Volley with no bow, true speed",
-   "note": "Crouches with a handful of rocks low behind him, then flings them all with his whole body."
-  },
-  {
-   "version": "v0.631",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.631-volley-bare-ranger-attack-slow.gif",
+   "file": "v0.636-volley-bare-ranger-attack-slow.gif",
    "title": "DRAFT: Ranger, Volley with no bow, slowed",
    "note": ""
   },
   {
-   "version": "v0.631",
+   "version": "v0.636",
    "date": "2026-12-16",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.631-flash-enchanter-attack.gif",
-   "title": "DRAFT: Enchanter, Color Flash, true speed",
-   "note": "Same wide throw of the arms, but the scepter stays bolt upright the whole time, so the top no longer looks bent.",
-   "ask": [
-    "5. Are Color Flash and Detonate (below) ready for the game? I recommend yes."
-   ]
-  },
-  {
-   "version": "v0.631",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.631-flash-enchanter-attack-slow.gif",
-   "title": "DRAFT: Enchanter, Color Flash, slowed",
-   "note": ""
-  },
-  {
-   "version": "v0.631",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.631-detonate-magician-attack.gif",
-   "title": "DRAFT: Magician, Detonate, true speed",
-   "note": "Just the scepter now: raised, pointed at the pet, and the pet blows up as it snaps forward."
-  },
-  {
-   "version": "v0.631",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.631-detonate-magician-attack-slow.gif",
-   "title": "DRAFT: Magician, Detonate, slowed",
-   "note": ""
-  },
-  {
-   "version": "v0.631",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.631-disengage-ranger-attack.gif",
-   "title": "DRAFT: Ranger, Disengage, true speed",
-   "note": "The same hop back, with no blue sparkles on the ground."
-  },
-  {
-   "version": "v0.631",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.631-disengage-ranger-attack-slow.gif",
-   "title": "DRAFT: Ranger, Disengage, slowed",
-   "note": ""
-  },
-  {
-   "version": "v0.631",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.631-knife-rogue-attack.gif",
-   "title": "FIXED, in the game: Rogue, Throwing Knife, true speed",
-   "note": "He turns the dagger down and pushes it into a dark sheath at his hip, and only then throws. You see just the gold hilt while it is put away."
-  },
-  {
-   "version": "v0.631",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.631-knife-rogue-attack-slow.gif",
-   "title": "FIXED, in the game: Rogue, Throwing Knife, slowed",
-   "note": ""
-  },
-  {
-   "version": "v0.631",
-   "date": "2026-12-16",
-   "tag": "Character: 8 directions, skills",
-   "lane": "animation",
-   "file": "v0.631-fkick-monk-attack.gif",
+   "file": "v0.636-fkick-monk-attack.gif",
    "title": "FIXED, in the game: Monk, Flying Kick, true speed",
-   "note": "The foot stops on the enemy from all 8 sides instead of going through."
+   "note": "South: the boot lands on top of the head and nothing crosses the skull. North: he turns side-on, so you see the whole leg. East and west: closer, hitting the body and not the sword."
   },
   {
-   "version": "v0.631",
+   "version": "v0.636",
    "date": "2026-12-16",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.631-fkick-monk-attack-slow.gif",
+   "file": "v0.636-fkick-monk-attack-slow.gif",
    "title": "FIXED, in the game: Monk, Flying Kick, slowed",
    "note": ""
   },
   {
-   "version": "v0.631",
+   "version": "v0.636",
    "date": "2026-12-16",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.631-tiger-monk-attack-slow.gif",
-   "title": "FIXED, in the game: Monk, Tiger Leap, slowed",
-   "note": "Same fix. Last time the bottom left clip had rolled a miss, so he never jumped; misses are off while filming now."
+   "file": "v0.636-knife-rogue-attack.gif",
+   "title": "FIXED, in the game: Rogue, Throwing Knife, true speed",
+   "note": "No sheath. He puts the bare dagger to his side, then throws."
   },
   {
-   "version": "v0.631",
+   "version": "v0.636",
    "date": "2026-12-16",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.631-crane-monk-attack-slow.gif",
-   "title": "FIXED, in the game: Monk, Crane Kick, slowed",
-   "note": "Same fix: it lands on the enemy instead of going through."
+   "file": "v0.636-knife-rogue-attack-slow.gif",
+   "title": "FIXED, in the game: Rogue, Throwing Knife, slowed",
+   "note": ""
   },
   {
-   "version": "v0.631",
+   "version": "v0.636",
    "date": "2026-12-16",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.631-dragon-monk-attack-slow.gif",
-   "title": "FIXED, in the game: Monk, Dragon Strike, slowed",
-   "note": "Same fix: it lands on the enemy instead of going through."
+   "file": "v0.636-ensnare-bare-ranger-attack.gif",
+   "title": "FIXED, in the game: Ranger, Ensnaring Shot with no bow, true speed",
+   "note": "Cleaned up: waist joined to the legs, no broken shirt pixels."
   },
   {
-   "version": "v0.631",
+   "version": "v0.636",
    "date": "2026-12-16",
    "tag": "Character: 8 directions, skills",
    "lane": "animation",
-   "file": "v0.631-sweep-monk-attack-slow.gif",
-   "title": "FIXED, in the game: Monk, Leg Sweep, slowed",
-   "note": "Same fix: it lands on the enemy instead of going through."
+   "file": "v0.636-ensnare-bare-ranger-attack-slow.gif",
+   "title": "FIXED, in the game: Ranger, Ensnaring Shot with no bow, slowed",
+   "note": ""
+  },
+  {
+   "version": "v0.636",
+   "date": "2026-12-16",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.636-disengage-ranger-attack.gif",
+   "title": "FIXED, in the game: Ranger, Disengage, true speed",
+   "note": "Arms as thick as his normal arms, shirt pixels cleaned up."
+  },
+  {
+   "version": "v0.636",
+   "date": "2026-12-16",
+   "tag": "Character: 8 directions, skills",
+   "lane": "animation",
+   "file": "v0.636-disengage-ranger-attack-slow.gif",
+   "title": "FIXED, in the game: Ranger, Disengage, slowed",
+   "note": ""
   }
  ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."

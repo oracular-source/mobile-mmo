@@ -9,7 +9,7 @@ NAMES = ['rogue', 'monk', 'ranger', 'bard', 'robes1', 'robes2']
 FX = {'wizard': {'nova': .27}, 'enchanter': {'flash': .27}, 'magician': {'detonate': .26}, 'shaman': {'totem': .26}, 'bard': {'crescendo': .22}}
 
 # Drawn but waiting for the owner's OK: left out of the game's own file (a draft run, with a path, has them all). None = the whole class.
-HOLD = {'ranger': None, 'wizard': ['nova'], 'enchanter': ['flash'], 'magician': ['detonate']}
+HOLD = {'ranger': ['volley', 'mark', 'salve'], 'wizard': ['nova']}
 
 
 def main(out):
@@ -27,7 +27,7 @@ def main(out):
         for c, ks in HOLD.items():
             if ks is None: D[c] = was[c]
             else:
-                for g in ('sk', 'ske'):
+                for g in ('sk', 'ske', 'cs', 'cse'):
                     for k in ks: D[c]['arm'].get(g, {}).pop(k, None)
                     if not D[c]['arm'].get(g): D[c]['arm'].pop(g, None)
     if 'player_dirs_sk_all' not in head: head = head.rstrip() + '\n// the other ten classes\' skills: tools/player_dirs_sk_all.py (last).\n'

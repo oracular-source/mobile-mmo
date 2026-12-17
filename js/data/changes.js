@@ -4,7 +4,10 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 16',items:[
-    'Every Rogue, Monk and Bard skill now has its own move in all 8 directions: the Rogue sheathes a dagger before throwing a knife, the Monk\'s kicks land on the enemy, and the Bard strums to start each song.',
+    'Color Flash and Detonate have their own moves: the Enchanter throws both arms wide, and the Magician points the scepter at the pet before it blows up.',
+    'The Ranger has new moves in all 8 directions for Ensnaring Shot, Rapid Fire, Spike Trap and Disengage.',
+    'The Monk\'s Flying Kick lands on the enemy from every side instead of going through it.',
+    'Every Rogue, Monk and Bard skill now has its own move in all 8 directions: the Rogue puts a dagger to his side before throwing a knife, the Monk\'s kicks land on the enemy, and the Bard strums to start each song.',
     'The Shaman plants the Venom Totem with both hands.',
     'A Ranger\'s Disengage no longer leaves blue sparkles on the ground.',
     'The Weeping Bride no longer stops to show you her claws: they come out and swipe in one fast motion.',

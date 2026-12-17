@@ -402,18 +402,22 @@ function spellMove(cls,id){return p8Own(cls,id)?PLAYER_DIRS[cls].arm.sk[id].T:nu
 // A Bard with a lute keeps it in his hands for a whole song move, even mid-fight (js/render.js p8Gear draws his playing set until
 // strumT; without a lute it changes nothing). An attack ends it at once. o: you or another player.
 function songHold(o,cls,id,T){const L=PLAYER_DIRS[cls].L,K=L&&L.arm&&L.arm.sk;if(K&&K[id])o.strumT=time+T.reduce((a,b)=>a+b,0)}
-// Frost Nova's ice (owner, Dec 16): as the staff lands, two rings of ice spikes burst out of the ground round him, the inner one
-// first, stand a moment while everything near is frozen, then sink and crumble. back: the half behind him, drawn under everyone
-// (js/render.js, with the ground circles); the near half goes over them. Looks only.
-function iceRing(x,y,r,wait){fxo.push({k:'ice',x:x,y:y,r:r,t:-(wait||0),life:0.95})}
-function iceDraw(f,back){if(f.t<0)return;const C=['#12202f','#4f86c6','#9fd4f5','#eefaff'];
-  for(const[q,n,h0,at]of[[0.5,9,6,0],[0.92,16,9,0.09]])for(let i=0;i<n;i++){const a=(i+(q>0.6?0.5:0))/n*Math.PI*2,j=(i*7+(q>0.6?3:0))%5,rr=f.r*q*(0.94+j*0.03),
-      x=Math.round(f.x+Math.cos(a)*rr),y=Math.round(f.y+Math.sin(a)*rr*0.62);if(back!==(y<f.y))continue;
-    const t=f.t-at-j*0.008;if(t<0)continue;const up=Math.min(1,t/0.07),down=Math.max(0,Math.min(1,(t-0.5)/0.28)),h=Math.round((h0+j%3)*up*(1-down));
+// Frost Nova's ice: as the staff lands, snow puffs outward and shards of ice come out of the ground round him, the inner ring first,
+// stand a moment, then sink. It grows with his level (owner, Dec 16: the first draft was "almost too much", only right for someone
+// very high level): at low level mostly snow and a few knee-high slivers, at 50 a full ring of spikes. Always as wide as the spell
+// reaches. back: the half behind him, drawn under everyone (js/render.js, with the ground circles); the near half goes over them. Looks only.
+function iceRing(x,y,r,wait,lvl){fxo.push({k:'ice',x:x,y:y,r:r,p:Math.max(0,Math.min(1,((lvl||1)-7)/43)),t:-(wait||0),life:0.9})}
+function iceDraw(f,back){if(f.t<0)return;const C=['#12202f','#4f86c6','#9fd4f5','#eefaff'],p=f.p,stay=0.28+0.2*p;
+  for(const[q,n,h0,at]of[[0.5,Math.round(4+3*p),1+2.4*p,0],[0.92,Math.round(9+4*p),1.6+3.8*p,0.07]])for(let i=0;i<n;i++){
+    const a=(i+(q>0.6?0.5:0.2))/n*Math.PI*2,j=(i*7+(q>0.6?3:0))%5,rr=f.r*q*(0.94+j*0.03),x=Math.round(f.x+Math.cos(a)*rr),y=Math.round(f.y+Math.sin(a)*rr*0.62);if(back!==(y<f.y))continue;
+    const t=f.t-at-j*0.008;if(t<0)continue;const up=Math.min(1,t/0.07),down=Math.max(0,Math.min(1,(t-stay)/0.26)),h=Math.round((h0+(j%3)*(0.7+0.5*p))*up*(1-down));
     if(h<1)continue;const tilt=Math.cos(a)>0.35?1:Math.cos(a)<-0.35?-1:0; // they lean outward, away from him
-    for(let k=0;k<=h;k++){const w=k>h*0.66?0:1,o=Math.round(tilt*k/4),X=x+o,Y=y-k;lx.fillStyle=C[0];lx.fillRect(X-w-1,Y,w*2+3,1);if(k===h){lx.fillRect(X,Y-1,1,1)}
-      lx.fillStyle=C[2];lx.fillRect(X-w,Y,w*2+1,1);lx.fillStyle=C[3];lx.fillRect(X-w,Y,1,1);if(w){lx.fillStyle=C[1];lx.fillRect(X+w,Y,1,1)}}
-    if(down>0&&down<1){lx.fillStyle=C[3];lx.fillRect(x-2+j,y-Math.round(h*0.5)-2,1,1);lx.fillRect(x+2-j%3,y+1,1,1)}}}
+    for(let k=0;k<=h;k++){const w=h<4||k>h*0.66?0:1,o=Math.round(tilt*k/4),X=x+o,Y=y-k;
+      lx.fillStyle=C[0];lx.fillRect(X-w-1,Y,w*2+3,1);if(k===h)lx.fillRect(X,Y-1,1,1);
+      lx.fillStyle=C[k===h||w?2:1];lx.fillRect(X-w,Y,w*2+1,1);if(k===h||w){lx.fillStyle=C[3];lx.fillRect(X-w,Y,1,1)}if(w){lx.fillStyle=C[1];lx.fillRect(X+w,Y,1,1)}}}
+  const N=Math.round(22+14*p),g=Math.min(1,f.t/0.5),out=1-(1-g)*(1-g); // the snow: quick out of the staff, slow and falling at the end
+  if(f.t<0.75)for(let i=0;i<N;i++){if(f.t>0.45+(i%7)*0.045)continue;const a=i*2.4,rr=f.r*(0.25+(i*5%8)/8*0.75)*out,y=f.y+Math.sin(a)*rr*0.62;if(back!==(y<f.y))continue;
+    lx.fillStyle=C[i%3?3:2];lx.fillRect(Math.round(f.x+Math.cos(a)*rr),Math.round(y-Math.sin(Math.PI*Math.min(1,f.t/0.7))*(3+i%4)),1,1)}}
 // A spell's own move lights the weapon's tip through its wind-up like any cast, when its drawing asks for it (sk[id].glow).
 // rel: the light peaks this many seconds in, when the wind-up is more than one beat (Detonate's closing fist); else after the first beat.
 function spellLight(o,cd){const p=o.pose,K=PLAYER_DIRS[o.cls||CLS].arm.sk[p.ab];if(K.glow){cd.r=K.rel||p.rel;p.cd=cd}}
@@ -582,8 +586,8 @@ function glowLv(a,L){if(!a)return 0;const T=glowTier(a);if(!a.mana)return T;cons
   return r>1?Math.min(GLOW_GROW.max,T+GLOW_GROW.k*Math.log2(r)):T}
 // A size table read at a smooth step g (0, 1, 2 are the table's own entries; between them it blends, past the end it carries on).
 function tierAt(t,g){g=Math.max(0,g||0);const n=t.length-1,i=Math.min(n-1,Math.floor(g));return t[i]+(t[i+1]-t[i])*(g-i)}
-function castGlowDraw(o){const c=(o||player).castTip;if(!c)return;const p=c.p,T=c.tier||0,r=c.faint?3:Math.max(2,Math.round(2+(tierAt(GLOW_TIER.r,T)-2)*p)); // faint: a small soft light that never grows (the Ranger's Salve)
-  lx.globalCompositeOperation='lighter';lx.globalAlpha=(0.25+(tierAt(GLOW_TIER.a,T)-0.25)*p)*(c.pu||1)*(c.faint?0.45:1); /* pu: a defensive cast's pulse */lx.drawImage(castGlowStamp(r,c.col),c.x-r,c.y-r);lx.globalCompositeOperation='source-over';
+function castGlowDraw(o){const c=(o||player).castTip;if(!c)return;const p=c.p,T=c.tier||0,fk=c.faint?Math.sin(Math.PI*Math.min(1,p)):0,r=c.faint?2+Math.round(2*fk):Math.max(2,Math.round(2+(tierAt(GLOW_TIER.r,T)-2)*p)); // faint: a small soft light that swells once and fades (the Ranger's Salve)
+  lx.globalCompositeOperation='lighter';lx.globalAlpha=(0.25+(tierAt(GLOW_TIER.a,T)-0.25)*p)*(c.pu||1)*(c.faint?0.55*fk:1); /* pu: a defensive cast's pulse */lx.drawImage(castGlowStamp(r,c.col),c.x-r,c.y-r);lx.globalCompositeOperation='source-over';
   if(c.soft||c.faint){lx.globalAlpha=1;return} // the crook (owner, v0.245): light only on the hook's tip, no hard pixel on the wood
   lx.globalAlpha=Math.min(1,0.4+p);lx.fillStyle='#fffbe8';lx.fillRect(c.x,c.y,1,1);
   if(T>=2&&p>0.5){lx.globalAlpha=Math.min(1,(p-0.5)*2);lx.fillRect(c.x-1,c.y,3,1);lx.fillRect(c.x,c.y-1,1,3)}lx.globalAlpha=1}
