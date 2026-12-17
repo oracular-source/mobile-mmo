@@ -450,7 +450,7 @@ function renderSettings(){
       '<div class="srow"><div class="slbl">Developer tools</div><div class="seg"><button id="devoff">Off</button><button id="devon" class="active">On</button></div></div>':'')+
     grp('Problems')+
     // v0.73: copy saved crash reports to send to Claude (js/crash.js).
-    '<button class="go" id="crashbtn">Copy crash report'+(crashList().length?' ('+crashList().length+' saved)':' (none)')+'</button>';
+    '<button class="go" id="crashbtn">Copy crash report'+(crashList().length?' ('+crashList().length+' saved)':' (none)')+'</button><button class="go" id="perfbtn">Copy FPS report</button>';
   box.innerHTML=
     seg('Sound','sound',[['true','On'],['false','Mute']])+vol('Master volume','allVol')+seg('Music (being tested)','music',[['true','On'],['false','Off']])+ // owner, Dec 15: one slider for everything; each kind has its own under More settings
     zoomRowHTML()+
@@ -473,7 +473,7 @@ $('setbox').addEventListener('click',e=>{
   if(e.target.closest('#moreset')){moreSet=!moreSet;keyBindSlot=null;renderSettings(); // unfolded: bring the new rows up into view
     if(moreSet){const b=$('menuUI').querySelector('.mbody');b.scrollTop+=$('moreset').getBoundingClientRect().top-b.getBoundingClientRect().top}return}
   if(e.target.id==='chgcls'){$('menuUI').classList.remove('show');openIntro();return}
-  if(e.target.id==='crashbtn'){crashCopy();return}
+  if(e.target.id==='crashbtn'){crashCopy();return}if(e.target.id==='perfbtn'){perfCopy();return}
   {const r=e.target.closest('button[data-sk]');if(r){const i=+r.dataset.sk;keyBindSlot=keyBindSlot===i?null:i;
     keyBindMsg=keyBindSlot===null?'No change.':'Press a key for slot '+(i+1)+' (hold Shift or Alt for a combo). Esc cancels.';renderSettings();return}}
   {const r=e.target.closest('button[data-pk]');if(r){const id='p'+r.dataset.pk,i=+r.dataset.pk;keyBindSlot=keyBindSlot===id?null:id;

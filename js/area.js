@@ -2681,14 +2681,16 @@ function drawObj(g,R,o){
 
 /* ---------- Ground fog: soft patches drifting over the fog zones (drawn under mobs so it never hides them) ---------- */
 let fogBlob=null;
-function drawAreaFog(A){
+// sx, sy: how far the caller has moved the drawing (a neighbour's fog past a joined border, js/join.js), so the off-screen check fits.
+function drawAreaFog(A,sx,sy){sx=sx||0;sy=sy||0;
   if(!A.fogs.length)return;
   if(!fogBlob){fogBlob=document.createElement('canvas');fogBlob.width=64;fogBlob.height=32;const f=fogBlob.getContext('2d'),gr=f.createRadialGradient(32,16,2,32,16,30);
     gr.addColorStop(0,'rgba(190,210,205,0.55)');gr.addColorStop(1,'rgba(190,210,205,0)');f.fillStyle=gr;f.save();f.scale(1,0.5);f.beginPath();f.arc(32,32,30,0,7);f.restore();f.fillRect(0,0,64,32)}
   lx.globalAlpha=0.22;
   A.fogs.forEach((z,i)=>{const n=Math.round(z.w*z.h/2600)+2;for(let k=0;k<n;k++){
     const bx=z.x+ah(i,k,70)*z.w,by=z.y+ah(i,k,71)*z.h,sp=4+ah(i,k,72)*5,dx=Math.sin(time/sp+k)*18;
-    lx.drawImage(fogBlob,Math.round(bx+dx-48),Math.round(by-24),96,48)}});
+    const X=Math.round(bx+dx-48),Y=Math.round(by-24);if(X-sx>camX+VW||X-sx+96<camX||Y-sy>camY+VH||Y-sy+48<camY)continue; // off screen
+    lx.drawImage(fogBlob,X,Y,96,48)}});
   lx.globalAlpha=1;
 }
 

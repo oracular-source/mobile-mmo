@@ -58,7 +58,7 @@ function joinGroundOf(A,j,x0,y0,x1,y1,cX,cY,deep){
   if(deep)joinPast(A,B).forEach(k=>joinGroundOf(B,k,x0+dx,y0+dy,x1+dx,y1+dy,cX+dx,cY+dy,0));lx.restore()}
 // Mist lying past the line, or reaching over it.
 function joinFog(A){(A.joins||[]).forEach(j=>{if(!j.on)return;const c=j.ns?camY:camX,v=j.ns?VH:VW;if(c>j.line+6*T||c+v<j.line-6*T)return;
-  lx.save();lx.translate(-j.dx*T,-j.dy*T);drawAreaFog(AREAS[j.to]);lx.restore()})}
+  lx.save();lx.translate(-j.dx*T,-j.dy*T);drawAreaFog(AREAS[j.to],j.dx*T,j.dy*T);lx.restore()})}
 // The neighbour's baked light reaches over the line (key: lmCut or lmGlow).
 function joinLight(A,key,ctx,ox,oy,w,h,dx,dy){(A.joins||[]).forEach(j=>{if(!j.on)return;const im=AREAS[j.to][key];if(im)drawLightMap(ctx,im,ox+j.dx*T,oy+j.dy*T,w,h,dx,dy)})}
 

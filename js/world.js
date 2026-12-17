@@ -1090,9 +1090,9 @@ function drawFrog(c){const f=(x,y,w,h,col)=>{lx.fillStyle=col;lx.fillRect(Math.r
     const rise=c.st==='swim'||c.t>1.15?3:1,bob=c.st==='wet'&&Math.floor(c.t*1.2)%4===3?1:0;
     lx.globalAlpha=0.6;if(c.st==='swim'){const b=-c.dir;for(let i=1;i<4;i++){f(x+b*(3+i*2),y-1-i%2,2,1,AP.waterHi);f(x+b*(3+i*2),y+i,2,1,'#7fa4a8')}}
     else{f(x-5,y,2,1,'#7fa4a8');f(x+4,y,2,1,'#7fa4a8');f(x-3,y+1,7,1,AP.waterHi)}lx.globalAlpha=1;
-    critGrid(FROG.slice(0,rise),c.x,y+bob,c.dir);return}
+    critGrid(critCut(FROG,rise),c.x,y+bob,c.dir);return}
   if(c.st==='crawl'){const n=Math.floor(c.t/0.28),G=n%2?FROG_CLIMB2:FROG_CLIMB,show=n===0?3:n===1?4:5;
-    critGrid(G.slice(0,show),c.x,y,c.dir);f(x-1,y-show+2,2,1,'#b9cbbf');if(n<2){lx.globalAlpha=0.6;f(x-5,y,10,1,'#7fa4a8');lx.globalAlpha=1}else f(x-2*c.dir,y+n%2,1,1,'#7fa4a8');return}
+    critGrid(critCut(G,show),c.x,y,c.dir);f(x-1,y-show+2,2,1,'#b9cbbf');if(n<2){lx.globalAlpha=0.6;f(x-5,y,10,1,'#7fa4a8');lx.globalAlpha=1}else f(x-2*c.dir,y+n%2,1,1,'#7fa4a8');return}
   critGrid(c.st==='leap'||c.jump>0?FROG_JUMP:FROG,c.x,y-(c.jump>0?2:0),c.dir);
   // The croak: two beats, "rib-bit", the mouth opening on his face just under the eyes (owner, Dec 14 21:59; it was drawn down at his
   // feet). Dark red inside with a brighter red lower lip, so it reads as an open mouth at phone size.
@@ -1180,8 +1180,14 @@ function horseState(c){const ms=time*1000+c.ph*997;
   if(c.swish)return['swish',Math.floor(ms/HORSE_T.swish)];
   if(c.look)return['alert',Math.floor(ms/1400)%4===3?1:0];
   return['stand',0]}
-function critGrid(G,x,y,dir){const w=G[0].length,x0=Math.round(x)-(w>>1),y0=Math.round(y)-G.length;
-  G.forEach((row,j)=>{for(let i=0;i<w;i++){const ch=row[dir<0?w-1-i:i];if(ch==='.')continue;lx.fillStyle=CRIT_PAL[ch];lx.fillRect(x0+i,y0+j,1,1)}})}
+// Each grid becomes a small picture once per side it faces (FPS2, Dec 16): pixel by pixel, Wolfwood's deer and rabbits were over
+// 1,000 drawing calls a frame.
+const critPics=new WeakMap(),critCuts=new WeakMap();
+function critCut(G,n){n=Math.max(0,Math.floor(n));let C=critCuts.get(G);if(!C)critCuts.set(G,C=[]);return C[n]||(C[n]=G.slice(0,n))} // only the top n rows (a frog half under water), kept so its picture is too
+function critGrid(G,x,y,dir){const w=G[0].length,x0=Math.round(x)-(w>>1),y0=Math.round(y)-G.length,k=dir<0?1:0;let P=critPics.get(G);if(!P)critPics.set(G,P=[]);
+  if(!P[k]){const c=P[k]=document.createElement('canvas');c.width=w;c.height=G.length;const g=c.getContext('2d');
+    G.forEach((row,j)=>{for(let i=0;i<w;i++){const ch=row[k?w-1-i:i];if(ch==='.')continue;g.fillStyle=CRIT_PAL[ch];g.fillRect(i,j,1,1)}})}
+  lx.drawImage(P[k],x0,y0)}
 // Which picture the dog shows: asleep (breathing), the head coming up or going down (rise runs 0 to 0.3 s), barking, wagging, or watching.
 function dogFrame(c){
   if(c.st==='sleep')return Math.floor((time+c.ph)/1.2)%2?DOG_SLEEP2:DOG_SLEEP;

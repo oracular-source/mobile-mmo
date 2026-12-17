@@ -1210,8 +1210,12 @@ function drawGround(world,cX,cY){
 // screen pixels under each mask are copied, the glows are drawn exactly as before, then the copies go back on top: the
 // one in front hides the flame, someone behind it still has the flame over them. Costs nothing unless someone overlaps one.
 const FLM=[],flmPool=[],flmHits=[],flmCv=document.createElement('canvas'),flmG=flmCv.getContext('2d');
-function flmCanvas(m,k,w,h){let c=m[k];if(!c){c=m[k]=document.createElement('canvas');m[k+'g']=c.getContext('2d')}
-  if(c.width!==w||c.height!==h){c.width=w;c.height=h}else m[k+'g'].clearRect(0,0,w,h);return m[k+'g']}
+// FPS2 (Dec 16): they're at least 256 px and only ever grow. Firefox keeps small canvases off the graphics card, so copying to one
+// made the card stop and hand the picture back, once or more per monster: 180 fps fell to 50 in a fight. Nothing here may read
+// the screen canvas (cv) either, for the same reason.
+function growCanvas(c,w,h){if(c.width<w)c.width=Math.max(256,Math.ceil(w/64)*64);if(c.height<h)c.height=Math.max(256,Math.ceil(h/64)*64)}
+function flmCanvas(m,k,w,h){let c=m[k];if(!c){c=m[k]=document.createElement('canvas');c.width=c.height=256;m[k+'g']=c.getContext('2d')}
+  growCanvas(c,w,h);const g=m[k+'g'];g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=false;g.clearRect(0,0,c.width,c.height);return g}
 // The flames on screen this frame, each a box in world pixels with its sort line.
 function flmMarkers(A){FLM.length=0;
   // The target ring joins as a marker under everybody (RING1): all who overlap it are kept as cover (ringKeep below).
@@ -1223,37 +1227,41 @@ function flmMarkers(A){FLM.length=0;
   (A.caps||[]).forEach(c=>add(c.by,c.x-2,c.y-10,c.x+18,c.y+16));
   (A.fox||[]).forEach(f=>add(f.by,f.x-1,f.y-8,f.x+17,f.y+14))}
 // Draw one sorted entry; if it stands in front of a flame and overlaps it, draw it via the spare canvas and keep its pixels as cover.
-function flmDraw(e,draw){if(!FLM.length){draw();return}
+function flmDraw(e,draw){if(FLM.length<=(noCard?0:ringBox.length>>2)){draw();return} // only target rings, or nothing: the rings use the movers' layer (ringKeep)
   const tr=!!e.tree,y=e.prop?e.y-5:tr?e.y:sortY(e),/* a sorted prop (HB3) never hides the flame it carries */lo=e===player&&leapOff(e)||{dx:0,dy:0},/* a Monk's leap is drawn back toward its start */
     bx0=tr?e.b[0]:Math.floor(e.x)-48+Math.min(0,lo.dx),by0=tr?e.b[1]:Math.floor(e.y)-96+Math.min(0,lo.dy),bx1=tr?e.b[2]+1:Math.floor(e.x)+48+Math.max(0,lo.dx),by1=tr?e.b[3]+1:Math.floor(e.y)+16+Math.max(0,lo.dy);
-  flmHits.length=0;for(let i=0;i<FLM.length;i++){const m=FLM[i];if(y>m.by&&m.x1>bx0&&m.x0<bx1&&m.y1>by0&&m.y0<by1)flmHits.push(m)}
+  flmHits.length=0;for(let i=0;i<FLM.length;i++){const m=FLM[i];if((noCard||!m.ring)&&y>m.by&&m.x1>bx0&&m.x0<bx1&&m.y1>by0&&m.y0<by1)flmHits.push(m)}
   if(!flmHits.length){draw();return}
   const sx0=Math.round((bx0-camX)*S),sy0=Math.round((by0-camY)*S),w=(bx1-bx0)*S,h=(by1-by0)*S,main=lx,M=main.getTransform();
-  if(flmCv.width!==w||flmCv.height!==h){flmCv.width=w;flmCv.height=h}else{flmG.setTransform(1,0,0,1,0,0);flmG.clearRect(0,0,w,h)}
+  growCanvas(flmCv,w,h);flmG.setTransform(1,0,0,1,0,0);flmG.clearRect(0,0,flmCv.width,flmCv.height);
   flmG.imageSmoothingEnabled=false;flmG.globalAlpha=1;flmG.globalCompositeOperation='source-over';flmG.setTransform(M.a,M.b,M.c,M.d,M.e-sx0,M.f-sy0);
   lx=flmG;try{draw()}finally{lx=main}
   flmG.setTransform(1,0,0,1,0,0);
-  main.save();main.setTransform(1,0,0,1,0,0);main.globalAlpha=1;main.globalCompositeOperation='source-over';main.drawImage(flmCv,sx0,sy0);main.restore();
+  main.save();main.setTransform(1,0,0,1,0,0);main.globalAlpha=1;main.globalCompositeOperation='source-over';main.drawImage(flmCv,0,0,w,h,sx0,sy0,w,h);main.restore();
   flmHits.forEach(m=>{const mw=(m.x1-m.x0)*S,mh=(m.y1-m.y0)*S,g=m.hit?m.mkg:flmCanvas(m,'mk',mw,mh);m.hit=1;
     g.drawImage(flmCv,sx0-Math.round((m.x0-camX)*S),sy0-Math.round((m.y0-camY)*S))})}
-// After the lighting: copy the lit pixels of whoever covers each flame (cut to their shape); flmUncover lays them back on top.
-function flmCover(){for(let i=0;i<FLM.length;i++){const m=FLM[i];if(!m.hit||m.ring)continue;const mw=m.mk.width,mh=m.mk.height,g=flmCanvas(m,'sn',mw,mh);
-    m.sx=Math.round((m.x0-camX)*S);m.sy=Math.round((m.y0-camY)*S);g.globalCompositeOperation='source-over';g.drawImage(cv,-m.sx,-m.sy);
-    g.globalCompositeOperation='destination-in';g.drawImage(m.mk,0,0);g.globalCompositeOperation='source-over'}}
+// After the lighting: whoever covers each flame, lit the way the screen is (their own pixels, effects, darkness, firelight) and
+// cut to their shape; flmUncover lays them over the glow. Put together here, not copied off the screen (FPS2).
+function flmCover(){const ox=Math.floor(camX),oy=Math.floor(camY);
+  for(let i=0;i<FLM.length;i++){const m=FLM[i];if(!m.hit||m.ring)continue;const g=flmCanvas(m,'sn',(m.x1-m.x0)*S,(m.y1-m.y0)*S);
+    m.sx=Math.round((m.x0-camX)*S);m.sy=Math.round((m.y0-camY)*S);const world=()=>g.setTransform(S,0,0,S,-camX*S-m.sx,-camY*S-m.sy);
+    world();g.drawImage(gcv,ox,oy);g.setTransform(1,0,0,1,0,0);g.drawImage(m.mk,0,0); // the ground first: a faded tree or a shadow lets it through
+    world();g.drawImage(ocv,ox,oy);g.drawImage(dark,ox,oy);
+    g.setTransform(1,0,0,1,0,0);for(let j=0;j<FLM.length;j++){const q=FLM[j];if(q.ring&&(q.hit||!noCard))g.drawImage(q.sn,q.sx-m.sx,q.sy-m.sy)}
+    world();g.globalCompositeOperation='lighter';g.drawImage(glo,ox,oy);
+    g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-in';g.drawImage(m.mk,0,0);g.globalCompositeOperation='source-over'}}
 function flmUncover(){let any=0;for(let i=0;i<FLM.length;i++)if(FLM[i].hit&&!FLM[i].ring){any=1;break}if(!any)return;
   cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
-  for(let i=0;i<FLM.length;i++){const m=FLM[i];if(m.hit&&!m.ring)cx.drawImage(m.sn,m.sx,m.sy)}cx.restore()}
+  for(let i=0;i<FLM.length;i++){const m=FLM[i];if(m.hit&&!m.ring){const w=(m.x1-m.x0)*S,h=(m.y1-m.y0)*S;cx.drawImage(m.sn,0,0,w,h,m.sx,m.sy,w,h)}} /* only the flame's box: the spare canvas is bigger */cx.restore()}
 // The ring's "half the darkness" used to light a pale stripe on anyone standing in front of it (RING1, owner Dec 15: "I don't want
 // my characters to be transparent"). So, with the darkness ready but the ring not yet cut out of it, whoever covers the ring is
-// copied off the screen and darkened the ordinary way (ringKeep); once the cut darkness is on, they go back on top (ringLay).
+// taken from the movers' layer (mcv) and darkened the ordinary way (ringKeep); once the cut darkness is on, they go back on top (ringLay).
 // Squaring the cover twice drops soft things such as shadows from it, so the ring on open floor looks exactly as before.
-function ringKeep(ox,oy){for(let i=0;i<FLM.length;i++){const m=FLM[i];if(!m.ring||!m.hit)continue;const w=m.mk.width,h=m.mk.height,g=flmCanvas(m,'sn',w,h);
+function ringKeep(ox,oy){for(let i=0;i<FLM.length;i++){const m=FLM[i];if(!m.ring||noCard&&!m.hit)continue;const g=flmCanvas(m,'sn',(m.x1-m.x0)*S,(m.y1-m.y0)*S);
     m.sx=Math.round((m.x0-camX)*S);m.sy=Math.round((m.y0-camY)*S);
-    g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.globalCompositeOperation='source-over';g.drawImage(cv,-m.sx,-m.sy);
-    g.setTransform(S,0,0,S,-camX*S-m.sx,-camY*S-m.sy);g.drawImage(dark,ox,oy);g.setTransform(1,0,0,1,0,0);
-    m.mkg.globalCompositeOperation='destination-in';m.mkg.drawImage(m.mk,0,0);m.mkg.drawImage(m.mk,0,0);m.mkg.globalCompositeOperation='source-over';
-    g.globalCompositeOperation='destination-in';g.drawImage(m.mk,0,0);g.globalCompositeOperation='source-over'}}
-function ringLay(){for(let i=0;i<FLM.length;i++){const m=FLM[i];if(!m.ring||!m.hit)continue;cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.drawImage(m.sn,m.sx,m.sy);cx.restore()}}
+    if(!noCard){g.setTransform(S,0,0,S,-camX*S-m.sx,-camY*S-m.sy);g.drawImage(gcv,ox,oy);g.setTransform(1,0,0,1,0,0)}g.drawImage(noCard?cv:mcv,-m.sx,-m.sy);g.setTransform(S,0,0,S,-camX*S-m.sx,-camY*S-m.sy);if(!noCard)g.drawImage(ocv,ox,oy);g.drawImage(dark,ox,oy);g.setTransform(1,0,0,1,0,0);
+    g.globalCompositeOperation='destination-in';for(let k=0;k<(noCard?4:2);k++)if(noCard)g.drawImage(m.mk,0,0);else g.drawImage(mcv,-m.sx,-m.sy);g.globalCompositeOperation='source-over'}}
+function ringLay(){for(let i=0;i<FLM.length;i++){const m=FLM[i];if(!m.ring||noCard&&!m.hit)continue;const w=(m.x1-m.x0)*S,h=(m.y1-m.y0)*S;cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.drawImage(m.sn,0,0,w,h,m.sx,m.sy,w,h);cx.restore()}}
 // v0.194: a chest that pops up where a boss vanished drops in from a little above, lands with a bump of dust. Sorted with
 // characters since HB3 (you used to stand on the lid when you were behind it).
 function drawChest(ch){if(ch.popAt&&time<ch.popAt)return;const pp=ch.popAt?Math.min(1,(time-ch.popAt)/0.22):1,x=Math.round(ch.x),y=Math.round(ch.y-(1-pp*pp)*14),f=(X,Y,w,h,c)=>{lx.fillStyle=c;lx.fillRect(X,Y,w,h)};
@@ -1278,6 +1286,20 @@ let time=0;
 // thirds of a frame without a graphics card), and the darkness and firelight were laid over the whole screen.
 const DC=16,small=()=>{const c=document.createElement('canvas');return [c,c.getContext('2d')]};
 const [wcv,wx]=small(),[gcv,gx]=small(),[ocv,wo]=small(),[glo,gl]=small();let worldOf=null;
+// mcv: everyone who moves, and every tree near them, full size on clear ground (FPS2, Dec 16). Laid on the screen in the same runs of
+// squares. Before, the screen was clipped to those squares: one rectangle when you're alone, but with a pack round you an odd shape,
+// which a browser has to draw as a screen-sized mask and send to the graphics card every frame. It's also the cover for the target ring.
+const [mcv,mg]=small();
+// Without a graphics card it's the other way round: an odd-shaped clip and a copy off the screen are cheap, filling pixels is dear. So
+// there the movers go straight onto the clipped screen, as in v0.616. noCard: asked once, by the name the browser gives its 3D
+// drawing; ?card=1 or ?card=0 picks by hand, for tests.
+let cardName=null;
+function cardInfo(){if(cardName!==null)return cardName;cardName='';try{const g=document.createElement('canvas').getContext('webgl');
+  if(g){const x=g.getExtension('WEBGL_debug_renderer_info');cardName=String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER)||'');const l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext()}}catch(e){}return cardName}
+const noCard=/[?&]card=[01]/.test(location.search)?/[?&]card=0/.test(location.search):softCanvas||!cardInfo()||/swiftshader|llvmpipe|softpipe|software|basic render/i.test(cardName);
+function runsPath(g,L){const bx=Math.round((Math.floor(camX)-camX)*S),by=Math.round((Math.floor(camY)-camY)*S);g.beginPath();for(const r of L)g.rect(bx+r[0]*S,by+r[1]*S,r[2]*S,r[3]*S)}
+function layMovers(L){const bx=Math.round((Math.floor(camX)-camX)*S),by=Math.round((Math.floor(camY)-camY)*S);cx.save();cx.setTransform(1,0,0,1,0,0);
+  for(const r of L){const x0=Math.max(0,bx+r[0]*S),y0=Math.max(0,by+r[1]*S),w=Math.min(cv.width,bx+(r[0]+r[2])*S)-x0,h=Math.min(cv.height,by+(r[1]+r[3])*S)-y0;if(w>0&&h>0)cx.drawImage(mcv,x0,y0,w,h,x0,y0,w,h)}cx.restore()}
 function worldIn(g){const ox=Math.floor(camX),oy=Math.floor(camY);worldOf={S:S,x:camX,y:camY,w:VW,h:VH};
   S=1;camX=ox;camY=oy;VW+=2;VH+=2; // a pixel to spare on each side, for the camera's fraction
   if(g===wx)[wcv,gcv,ocv,glo].forEach(c=>{if(c.width!==VW||c.height!==VH){c.width=VW;c.height=VH}}); // once a frame
@@ -1303,17 +1325,25 @@ function dirtyRuns(){runsOn.length=runsOff.length=0;const W=VW+2,H=VH+2;
 // Lay those runs of a small canvas on the screen, enlarged.
 function layRuns(c,L){const bx=Math.round((Math.floor(camX)-camX)*S),by=Math.round((Math.floor(camY)-camY)*S);cx.save();cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;
   for(const r of L)cx.drawImage(c,r[0],r[1],r[2],r[3],bx+r[0]*S,by+r[1]*S,r[2]*S,r[3]*S);cx.restore()}
-function clipRuns(L){const bx=Math.round((Math.floor(camX)-camX)*S),by=Math.round((Math.floor(camY)-camY)*S);cx.setTransform(1,0,0,1,0,0);cx.beginPath();for(const r of L)cx.rect(bx+r[0]*S,by+r[1]*S,r[2]*S,r[3]*S);cx.clip();cx.setTransform(S,0,0,S,0,0)}
 // fk: how much of a 60th of a second this frame is (1 at 60 fps or slower, 0.42 at 144). Anything that happens "per frame" while
 // drawing (a puff of smoke, a tree fading) is scaled by it, so a fast screen doesn't get more smoke or quicker fades.
 let fk=1;
-function render(){try{renderFrame()}finally{worldOut()}} // finally: an error halfway never leaves the zoom and camera at the small size
+// Walking exactly diagonally (owner, Dec 16: "jittering, northeast to northwest", up and down smooth): x and y were rounded to
+// screen pixels each on their own, so they stepped on different frames and the world wobbled a pixel side to side. On a true
+// diagonal x+y (or x-y) never changes, so y is worked out from x: both step on the same frame. Never more than a screen pixel off.
+const DG={x:0,y:0,k:0};
+function diagSnap(x,y,xr,sn){const dx=x-DG.x,dy=y-DG.y,a=Math.abs(dx),b=Math.abs(dy);DG.x=x;DG.y=y;
+  if(a>1e-4||b>1e-4)DG.k=a<60&&Math.abs(a-b)<=0.01*Math.max(a,b)?(dx*dy>0?1:-1):0; // standing still keeps the last answer: no nudge as you stop
+  return DG.k>0?xr+sn(y-x):DG.k<0?sn(x+y)-xr:sn(y)}
+function render(){try{renderFrame()}finally{worldOut();lx=cx}} // finally: an error halfway never leaves the zoom and camera at the small size
 function renderFrame(){
+  perfPart(0);
   zoomTick();
   // Smooth camera (v0.45, optimization lane): the camera and every moving sprite snap to a SCREEN pixel (1/S of a game pixel),
   // not a whole game pixel. Art stays crisp (each game pixel is still an S x S block) but the world glides instead of
   // stepping one game pixel at a time, which made diagonal walking jitter (x and y stepped on different frames).
-  const S0=S,sn=v=>Math.round(v*S0)/S0,pxr=sn(player.x),pyr=sn(player.y);
+  const S0=S,sn=v=>Math.round(v*S0)/S0,pxr=sn(player.x),pyr=diagSnap(player.x,player.y,pxr,sn);
+  const snx=e=>e===player?pxr:sn(e.x),sny=e=>e===player?pyr:sn(e.y); // you sit on the camera's own rounding, never a pixel off it
   // Character always centred (v0.76, UI chat, owner Nov 24, upright and sideways): the camera keeps you in the middle of the
   // screen everywhere, map edges included, instead of stopping at the edges and letting you drift off centre. The ground
   // and woods carry on past every edge (drawn below), so there's never a black box. CAM_LIFT: your middle, not your feet,
@@ -1547,7 +1577,7 @@ function renderFrame(){
   // Each sprite and its little overlays (roots, marks, buff sparkles) are drawn at whole game pixels, then the lot is
   // nudged by the leftover fraction so it moves as smoothly as the camera and the overlays stay stuck to it.
   const drawOne=(e,again)=>{ // again: it was painted small already this frame (a fade moves once)
-    if(e.p8bl){const o=e.src,ox=sn(o.x)-Math.round(o.x),oy=sn(o.y)-Math.round(o.y);lx.translate(ox,oy);drawEnt(e);lx.translate(-ox,-oy);return} // a blade over an enemy moves with its owner
+    if(e.p8bl){const o=e.src,ox=snx(o)-Math.round(o.x),oy=sny(o)-Math.round(o.y);lx.translate(ox,oy);drawEnt(e);lx.translate(-ox,-oy);return} // a blade over an enemy moves with its owner
     if(e.prop){if(!e.still){if(!again){const goal=(!(player.dead>0)&&behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*(1-Math.pow(0.8,fk));if(Math.abs(goal-e.a)<0.02)e.a=goal}lx.globalAlpha=e.a} // HB3: a prop on the area's sheet
       lx.drawImage(e.tree.c,e.sx,e.sy,e.w,e.h,e.px,e.py,e.w,e.h);if(e.eye)drawOrbEye(e);lx.globalAlpha=1;return}
     if(e.kind==='chest!'){drawChest(e.ch);return}
@@ -1556,7 +1586,7 @@ function renderFrame(){
     if(e.tree){if(!again){const goal=(player.dead>0?false:behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*(1-Math.pow(0.8,fk));if(Math.abs(goal-e.a)<0.02)e.a=goal}
       lx.globalAlpha=e.a;lx.drawImage(e.obj&&e.obj.swing?bellPic(e):e.tree.c,e.px,e.py);lx.globalAlpha=1;if(e.obj&&e.obj.kind==='stable')drawStallHeads(curArea(),e);return} // HS1: stall horses mid-toss, live
     // Nudge there and back instead of save()/restore() per sprite (restore was ~8% of the frame); the alpha is reset after.
-    const ox=sn(e.x)-Math.round(e.x),oy=sn(e.y)-Math.round(e.y);lx.translate(ox,oy);
+    const ox=snx(e)-Math.round(e.x),oy=sny(e)-Math.round(e.y);lx.translate(ox,oy);
     const em=e.emerge?emergeDraw(e):0;if(em===2){drawEnt(e);lx.restore()}else if(em!==1)drawEnt(e); // a rat climbing out of its hole (js/anim.js)
     // Wading (v0.64): in slow water (Dungeon 1's flood, the crossroads creek) the water covers your feet and shins, with a
     // ripple ring that moves, so you can see why you're slow. Floating things (wisps, the sword) skim over.
@@ -1577,12 +1607,17 @@ function renderFrame(){
   gx.globalCompositeOperation='copy';gx.drawImage(wcv,0,0);gx.globalCompositeOperation='source-over';
   for(let i=0;i<ents.length;i++)if(isStill(ents[i]))drawOne(ents[i]);
   lx.restore();worldOut();
+  perfPart(1);
   // Where anyone moves, at full size: the ground, then everyone and every tree there in order.
   dirtyStart();for(let i=0;i<ents.length;i++)if(!isStill(ents[i])){entBox(ents[i]);dirtyBox(eb[0],eb[1],eb[2],eb[3],1)}
   for(let i=0;i<FLM.length;i++){const m=FLM[i];dirtyBox(m.x0,m.y0,m.x1,m.y1,1)} // flames and the target ring too: whoever stands in front of one is copied off the screen
-  dirtyRuns();cx.save();clipRuns(runsOn);layRuns(gcv,runsOn);
+  dirtyRuns();cx.save();if(noCard){cx.setTransform(1,0,0,1,0,0);runsPath(cx,runsOn);cx.clip();cx.setTransform(S,0,0,S,0,0)}layRuns(gcv,runsOn);
+  if(!noCard){if(mcv.width!==cv.width||mcv.height!==cv.height){mcv.width=cv.width;mcv.height=cv.height}
+    lx=mg;mg.setTransform(1,0,0,1,0,0);mg.globalAlpha=1;mg.globalCompositeOperation='source-over';mg.imageSmoothingEnabled=false;mg.clearRect(0,0,mcv.width,mcv.height);mg.setTransform(S,0,0,S,0,0)}
   lx.translate(-camX,-camY);
   for(let i=0;i<ents.length;i++){const e=ents[i],st=isStill(e);if(st){entBox(e);if(!dirtyBox(eb[0],eb[1],eb[2],eb[3]))continue}flmDraw(e,()=>drawOne(e,st))}
+  lx=cx;if(!noCard)layMovers(runsOn);
+  perfPart(2);
   // Effects over everyone sit on whole game pixels: painted small once, for both halves.
   worldIn(wo);wo.clearRect(0,0,VW,VH);lx.save();lx.translate(-camX,-camY);
   if(A0){drawAreaCritters(A0,1);joinCritters(A0,1)} // perched crows, owl, bats, chimney smoke (v0.49)
@@ -1636,7 +1671,7 @@ function renderFrame(){
   layRuns(wcv,runsOff);cx.setTransform(S,0,0,S,0,0);
   flmCover();drawGlows();flmUncover(); // FL1: glows drawn as always, then whoever stands in front of one goes back over it
   lx.save();lx.translate(-camX,-camY);fxDrawLit();kingHeadDraw(1);soulDraw();castGlowDraw();auraDraw();peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
-  pastHide();
+  pastHide();perfPart(3);
   cx.setTransform(1,0,0,1,0,0); // back to screen pixels for the crisp text layer
   // Crisp text layer
   cx.textAlign='center';cx.textBaseline='middle'; const td=dpr*UIZ/zoomK; // td: text and bar size; UIZ grows them with the desktop HUD (PC check), 1 on phones

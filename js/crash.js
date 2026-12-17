@@ -49,9 +49,10 @@ function crashShow(){let el=document.getElementById('crashbar');
   el.style.display='flex'}
 // Copy every saved report as plain text. Phones: the share sheet if there is one (easy to paste into a chat), else the clipboard,
 // else a box with the text selected so it can be copied by hand.
-function crashCopy(){const list=crashList();const txt=list.length?list.map(crashText).join('\n\n========\n\n'):'No crash reports saved.';
+function crashCopy(){const list=crashList();copyReport(list.length?list.map(crashText).join('\n\n========\n\n'):'No crash reports saved.','crash report')}
+function copyReport(txt,name){ // also the speed report (js/perf.js)
   const done=()=>{try{floatText(player.x,player.y-26,'Report copied','#7dffa6')}catch(e){}};
-  if(navigator.share&&/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)){navigator.share({title:'Ashfen Hollow crash report',text:txt}).catch(()=>crashBox(txt));return}
+  if(navigator.share&&/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)){navigator.share({title:'Ashfen Hollow '+name,text:txt}).catch(()=>crashBox(txt));return}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,()=>crashBox(txt));return}
   crashBox(txt)}
 function crashBox(txt){let b=document.getElementById('crashtxt');

@@ -5,6 +5,7 @@ let last=0,uiT=0;
 // FPS counter (FPS1, owner Dec 15): frames drawn a second, in the minimap's top-left corner (the area's name runs along the bottom). Counted from the real frame clock
 // and written only twice a second, and only when the number changes, so it costs nothing itself. Settings → More settings → Display.
 const fpsEl=$('fps');let fpsN=0,fpsT=0,fpsTxt='';
+fpsEl.addEventListener('click',()=>perfCopy()); // with a mouse: click the number to copy the speed report (css/corner.css keeps a thumb from doing it)
 function fpsTick(ts){const on=settings.fps&&!FILMING;
   if(!on||document.hidden||ts-last>1000){fpsN=0;fpsT=ts;if(!on&&fpsTxt){fpsTxt='';fpsEl.style.display='none'}return} // off, or back from a locked screen: start counting afresh
   fpsN++;const w=ts-fpsT;if(w<500)return;const f=Math.round(fpsN*1000/w);fpsN=0;fpsT=ts;
@@ -13,14 +14,14 @@ function fpsTick(ts){const on=settings.fps&&!FILMING;
   fpsEl.textContent=f;fpsEl.className=f<30?'bad':f<45?'low':'';fpsEl.style.display='block';
   fpsEl.style.left=(mm?m.offsetLeft+4:b.offsetLeft-30)+'px';fpsEl.style.top=(mm?m.offsetTop+4:b.offsetTop)+'px'}
 function loop(ts){
-  fpsTick(ts);const dt=Math.min(0.05,(ts-last)/1000||0);last=ts;fk=dt>0?Math.min(1,dt*60):1;
+  fpsTick(ts);perfFrame(ts,ts-last);const dt=Math.min(0.05,(ts-last)/1000||0);last=ts;fk=dt>0?Math.min(1,dt*60):1;
   // Each part runs inside crashGuard (js/crash.js): an error is reported and the next frame still comes (it used to freeze the game).
   requestAnimationFrame(loop);
-  if(running&&!document.hidden&&!simState.busy){time+=dt;crashGuard(()=>{botTick();update(dt)},'update')} // the sim runs its own fixed steps
-  if(running&&!document.hidden)crashGuard(buildTick,'build'); // areas next door, a few ms a frame (js/area.js, Build in slices)
+  if(running&&!document.hidden&&!simState.busy){time+=dt;perfClk=performance.now();crashGuard(()=>{botTick();update(dt)},'update');perfAdd(0)} // the sim runs its own fixed steps
+  if(running&&!document.hidden){perfClk=performance.now();crashGuard(buildTick,'build');perfAdd(1)} // areas next door, a few ms a frame (js/area.js, Build in slices)
   if(running&&!document.hidden&&!simState.busy)crashGuard(()=>spotTick(dt),'spot'); // resume where you left off (below)
-  crashGuard(()=>netTick(dt),'net'); // multiplayer: keeps talking even while a window is open (js/net.js)
-  crashGuard(render,'render');uiT+=dt;if(uiT>0.1){crashGuard(()=>{ui();pauseWatch();talkWatch()},'ui');uiT=0}
+  perfClk=performance.now();crashGuard(()=>netTick(dt),'net');perfAdd(2); // multiplayer: keeps talking even while a window is open (js/net.js)
+  crashGuard(render,'render');perfAdd(6);uiT+=dt;if(uiT>0.1){crashGuard(()=>{ui();pauseWatch();talkWatch()},'ui');uiT=0;perfAdd(7)}
 }
 resize();buildControls();
 // Test hook for automated checks: only when the page is opened with ?debug in the address.

@@ -1,10 +1,11 @@
 """Is the picture still the same? Draws the same moments with the last commit and with your working copy (random choices locked per
 frame) and compares them pixel by pixel. For changes that should only make drawing faster. Run: python3 tools/same_picture.py
+The diagonal glide (diagSnap, moves the view by up to a pixel) is off here. CARD='&card=1' checks the route for computers with a graphics card. OLD=<commit> compares with another version.
 Difference pictures (old | new | difference) land in /tmp/same/."""
 import os, subprocess, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OLD = tempfile.mkdtemp(); os.makedirs('/tmp/same', exist_ok=True)
-subprocess.run('git archive HEAD | tar -x --exclude=docs -C ' + OLD, shell=True, cwd=ROOT, check=True)
+subprocess.run('git archive '+os.environ.get('OLD','HEAD')+' | tar -x --exclude=docs -C ' + OLD, shell=True, cwd=ROOT, check=True)
 import threading,functools,http.server,io,base64,sys
 import numpy as np
 from PIL import Image
@@ -21,14 +22,14 @@ ACT="""(k)=>{dev.god=true;const l=mobs.filter(m=>!m.dead).sort((a,b)=>dist(a,pla
 CAST="""(i)=>{const a=AB.filter(b=>b.lvl<=player.lvl);const A=a[i%a.length];player.mp=999;player.cds={};player.gcd=0;try{if(player.target&&!player.target.dead)cast(A)}catch(e){}}"""
 grab="()=>document.getElementById('c').toDataURL()"
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);tot=0
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']+os.environ.get('GPU','').split());tot=0
     maps=None
     for area,cls,act in SC:
         pg={}
         errs=[]
         for k,(d,pt) in P.items():
             c=b.new_context(viewport={'width':900,'height':640},service_workers='block');q=c.new_page();q.on('pageerror',lambda e,k=k:errs.append(k+' '+str(e)));q.add_init_script(INIT+";try{localStorage.setItem('ashfen-class','%s')}catch(e){}"%cls)
-            q.goto(f'http://127.0.0.1:{pt}/index.html?debug&area={area}&level=12');q.evaluate("()=>{settings.autoCast=true;settings.fps=false;startGame()}");pg[k]=q
+            q.goto(f'http://127.0.0.1:{pt}/index.html?debug&area={area}&level=12'+os.environ.get('CARD',''));q.evaluate("()=>{settings.autoCast=true;settings.fps=false;if(typeof diagSnap!=='undefined')diagSnap=(x,y,xr,sn)=>sn(y);startGame()}");pg[k]=q
         ok=pg['new'].evaluate("()=>curArea()&&curArea().id")
         for q in pg.values():
             q.evaluate("__s(60)")
