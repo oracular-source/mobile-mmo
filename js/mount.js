@@ -58,9 +58,16 @@ const POOF_BITS=[[-1,-0.5],[1,-0.6],[-1,0.25],[1,0.3],[-0.35,-1],[0.4,1],[0.15,-
 const POOF_STARS=[[-26,-24],[27,-18],[-3,-34]];
 // overall size (owner, Nov 30: "barely cover" horse and rider, right to the edges; 1 = the first, too-big take of ~56x46)
 const POOF_SIZE=0.78;
-function poofDisc(cx,cy,r,col,thin){const rr=r*r+r*0.8;lx.fillStyle=col;
-  for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){if(x*x+y*y>rr)continue;const X=cx+x,Y=cy+y;
-    if(thin===1&&(X+Y)&1)continue;if(thin===2&&(X&1||Y&1))continue;if(thin>=3&&(X%3||Y&1))continue;lx.fillRect(X,Y,1,1)}}
+// One poof was up to 10,000 single dots a frame, and calling or sending off the horse dropped his PC from 180 fps to ~100 (owner,
+// Dec 16). So each billow goes down in whole rows on a small spare picture, the dropped pixels are rubbed out of the finished clump
+// in one go (poofMask), and the screen gets one picture. Same pixels as before.
+const [poofC,poofG]=(()=>{const c=document.createElement('canvas');c.width=c.height=128;return [c,c.getContext('2d')]})(),poofMasks=[];
+function poofDisc(cx,cy,r,col){const rr=r*r+r*0.8;poofG.fillStyle=col;for(let y=-r;y<=r;y++){const h=Math.min(r,Math.floor(Math.sqrt(rr-y*y)));poofG.fillRect(cx-h,cy+y,2*h+1,1)}}
+// The pixels that go, over a bit more than the clump so it can be laid to line up with the world's pixels. 1: every other one; 2: three in four; 3: five in six.
+function poofMask(thin){if(poofMasks[thin])return poofMasks[thin];const c=poofMasks[thin]=document.createElement('canvas');c.width=c.height=134;const g=c.getContext('2d');
+  for(let y=0;y<2;y++)for(let x=0;x<6;x++)if(thin===1?(x+y)&1:thin===2?x&1||y&1:x%3||y&1)g.fillRect(x,y,1,1); // one 6 x 2 tile, then doubled until it's full
+  for(let w=6;w<134;w*=2)g.drawImage(c,0,0,w,2,w,0,w,2);for(let h=2;h<134;h*=2)g.drawImage(c,0,0,134,h,0,h,134,h);return c}
+function poofThin(x0,y0,thin){if(!thin)return;const m=(v,n)=>((v%n)+n)%n;poofG.globalCompositeOperation='destination-out';poofG.drawImage(poofMask(thin),-m(x0-64,6),-m(y0-64,2));poofG.globalCompositeOperation='source-over'}
 function horsePuffDraw(){
   for(let i=horsePuffs.length-1;i>=0;i--){const P=horsePuffs[i],tt=time-P.t0,p=tt/HORSE.puff;if(p>=1||p<0){horsePuffs.splice(i,1);continue}
     const x0=Math.round(P.x),y0=Math.round(P.y)-13;
@@ -68,15 +75,17 @@ function horsePuffDraw(){
     const sc=P.s*(tt<0.08?1+0.12*(tt/0.08):tt<0.14?1.12-0.12*((tt-0.08)/0.06):1);
     const bt=Math.max(0,(tt-0.18)/(HORSE.puff-0.18)),be=1-(1-bt)*(1-bt); // 0..1 through the break-up, eased out
     const thin=bt<0.35?0:bt<0.6?1:bt<0.82?2:3,wob=tt<0.18?Math.round(Math.sin(tt*60)):0;
+    poofG.clearRect(0,0,128,128); // the world spot x0, y0 is its middle (64, 64)
     const B=POOF_B.map(([dx,dy,r],k)=>{const sp=1+0.6*be,r2=Math.max(1,Math.round(r*sc*(1-0.6*be)+(k%2?wob:-wob)*(bt?0:1)));
-      return [x0+Math.round(dx*sc*sp),y0+Math.round(dy*sc*sp-8*be),r2]});
-    B.forEach(([cx,cy,r])=>poofDisc(cx,cy,r+1,PUFF_COL.k,thin)); // one black outline round the whole clump
-    B.forEach(([cx,cy,r])=>{poofDisc(cx,cy,r,PUFF_COL.sh,thin); // each billow: shade, then its lit top up-left over it
-      if(r>2)poofDisc(cx-1,cy-1,r-1,PUFF_COL.mid,thin);if(r>4)poofDisc(cx-2,cy-2,r-3,PUFF_COL.hi,thin)});
+      return [64+Math.round(dx*sc*sp),64+Math.round(dy*sc*sp-8*be),r2]});
+    B.forEach(([cx,cy,r])=>poofDisc(cx,cy,r+1,PUFF_COL.k)); // one black outline round the whole clump
+    B.forEach(([cx,cy,r])=>{poofDisc(cx,cy,r,PUFF_COL.sh); // each billow: shade, then its lit top up-left over it
+      if(r>2)poofDisc(cx-1,cy-1,r-1,PUFF_COL.mid);if(r>4)poofDisc(cx-2,cy-2,r-3,PUFF_COL.hi)});
+    poofThin(x0,y0,thin);lx.drawImage(poofC,x0-64,y0-64);
     // little outlined puffs flicking out, 0.03-0.4 s
-    if(tt>0.03&&tt<0.4){const q=(tt-0.03)/0.37,d=P.s*(26+22*(1-(1-q)*(1-q))),r=q<0.6?2:1;
-      POOF_BITS.forEach(([ux,uy],k)=>{const cx=x0+Math.round(ux*d*(1+0.1*(k%3))),cy=y0+Math.round(uy*d*0.75);
-        poofDisc(cx,cy,r+1,PUFF_COL.k,q>0.8?1:0);poofDisc(cx,cy,r,PUFF_COL.hi,q>0.8?1:0)})}
+    if(tt>0.03&&tt<0.4){poofG.clearRect(0,0,128,128);const q=(tt-0.03)/0.37,d=P.s*(26+22*(1-(1-q)*(1-q))),r=q<0.6?2:1;
+      POOF_BITS.forEach(([ux,uy],k)=>{const cx=64+Math.round(ux*d*(1+0.1*(k%3))),cy=64+Math.round(uy*d*0.75);
+        poofDisc(cx,cy,r+1,PUFF_COL.k);poofDisc(cx,cy,r,PUFF_COL.hi)});poofThin(x0,y0,q>0.8?1:0);lx.drawImage(poofC,x0-64,y0-64)}
     // three sparkles: a white plus that grows then shrinks, 0.05-0.35 s
     if(tt>0.05&&tt<0.35){const q=(tt-0.05)/0.3,a=q<0.5?1+Math.round(q*4):Math.round((1-q)*4);lx.fillStyle=PUFF_COL.hi;
       POOF_STARS.forEach(([sx,sy])=>{const X=x0+Math.round(sx*P.s),Y=y0+Math.round(sy*P.s);lx.fillRect(X,Y-a,1,2*a+1);lx.fillRect(X-a,Y,2*a+1,1)})}}}

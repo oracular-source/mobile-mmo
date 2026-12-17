@@ -22,7 +22,7 @@ with sync_playwright() as p:
         if v!='.':d=tempfile.mkdtemp();subprocess.run(f'git archive {v} | tar -x --exclude=docs -C {d}',shell=True,cwd=ROOT,check=True)
         s=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=d));threading.Thread(target=s.serve_forever,daemon=True).start()
         for area in os.environ.get('AREAS','wolfwood,dungeon1').split(','):
-            c=b.new_context(viewport={'width':2560,'height':1440},service_workers='block');q=c.new_page();q.on('pageerror',lambda e:print('ERR',e));q.add_init_script(COUNT+";try{localStorage.setItem('ashfen-class','warrior');localStorage.setItem('ashfen-music-asked','1')}catch(e){}")
+            c=b.new_context(viewport={'width':2560,'height':1440},service_workers='block');q=c.new_page();q.on('pageerror',lambda e:print('ERR',e));q.add_init_script(COUNT+";try{localStorage.setItem('ashfen-class','\"warrior\"');localStorage.setItem('ashfen-music-asked','1')}catch(e){}")
             q.goto(f'http://127.0.0.1:{s.server_port}/index.html?debug&area={area}&level=12'+os.environ.get('CARD',''));q.evaluate("()=>{dev.god=true;startGame()}");q.wait_for_timeout(6000)
             print(f'{v:9}{area:10} calm ',q.evaluate(RUN,60),flush=True)
             n=q.evaluate(PACK,8);q.wait_for_timeout(1000);q.evaluate("()=>{player.hp=9999}")

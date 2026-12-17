@@ -13,18 +13,18 @@ function perfFrame(ts,gap){if(!running||document.hidden||gap>1000){perfNow.n=0;p
   const dx=player.x-perfPX,dy=player.y-perfPY,a=Math.abs(dx),b=Math.abs(dy);perfPX=player.x;perfPY=player.y;
   perfLog.push({at:Date.now(),fps:Math.round(N.n*1000/(ts-N.t0)),max:Math.round(N.max),p:Array.from(N.p,v=>+(v/N.n).toFixed(2)),
     area:(curArea()||{}).id||zoneId,foes:perfFight(),near:mobs.length,tgt:player.target&&!player.target.dead?1:0,
-    go:a+b<4?'still':Math.min(a,b)>Math.max(a,b)*0.5?'diagonal':'straight',squares:runsOn.reduce((s,r)=>s+r[2]*r[3],0)/((VW+2)*(VH+2)),fx:parts.length+floats.length});
+    go:a+b<4?'still':Math.min(a,b)>Math.max(a,b)*0.5?'diagonal':'straight',ride:riding()?1:0,squares:runsOn.reduce((s,r)=>s+r[2]*r[3],0)/((VW+2)*(VH+2)),fx:parts.length+floats.length+fxo.length,poof:horsePuffs.length});
   if(perfLog.length>PERF_KEEP)perfLog.shift();N.n=0;N.t0=ts;N.max=0;N.p.fill(0)}
 function perfText(){const o=['Ashfen Hollow FPS report',((document.querySelector('#intro .hint')||{}).textContent||'').trim(),'When: '+new Date(),
     'Browser: '+navigator.userAgent,'Graphics: '+(cardInfo()||'none reported')+(noCard?' (drawing the way for no graphics card)':' (drawing the way for a graphics card)')+(softCanvas?', spare canvases on the processor':''),
     'Screen: '+innerWidth+'x'+innerHeight+' @'+devicePixelRatio+', canvas '+cv.width+'x'+cv.height+', zoom '+S+', '+(navigator.hardwareConcurrency||'?')+' cores',
     'Playing: '+C.name+' Lv '+player.lvl+', '+(net.state==='on'?'in a group':'solo'),'Best second: '+Math.max(0,...perfLog.map(l=>l.fps))+' fps',''];
   // By situation: where, calm or how big a fight, standing or which way you walk. ms = milliseconds a frame.
-  const G=new Map();perfLog.forEach(l=>{const k=l.area+' | '+(l.foes?l.foes<4?'fight 1-3':l.foes<8?'fight 4-7':'fight 8+':'calm')+' | '+l.go;let g=G.get(k);if(!g)G.set(k,g=[]);g.push(l)});
+  const G=new Map();perfLog.forEach(l=>{const k=l.area+' | '+(l.foes?l.foes<4?'fight 1-3':l.foes<8?'fight 4-7':'fight 8+':'calm')+' | '+l.go+(l.ride?' riding':'');let g=G.get(k);if(!g)G.set(k,g=[]);g.push(l)});
   const av=(L,f)=>L.reduce((s,l)=>s+f(l),0)/L.length,row=L=>Math.round(av(L,l=>l.fps))+' fps, slowest second '+Math.min(...L.map(l=>l.fps))+', longest frame '+Math.max(...L.map(l=>l.max))+' ms, ms a frame: '+
     PERF_PARTS.map((n,i)=>n+' '+av(L,l=>l.p[i]).toFixed(1)).join(', ')+', squares '+Math.round(av(L,l=>l.squares)*100)+'%';
   o.push('By situation (area | fight | walking):');[...G].sort((a,b)=>av(a[1],l=>l.fps)-av(b[1],l=>l.fps)).forEach(([k,L])=>o.push(k+' ('+L.length+' s): '+row(L)));
   o.push('','Last 40 seconds (fps, longest frame ms, fighting you, target, walking, effects):');
-  perfLog.slice(-40).forEach(l=>o.push(new Date(l.at).toTimeString().slice(0,8)+' '+l.area+' '+l.fps+' '+l.max+' '+l.foes+' '+(l.tgt?'target':'-')+' '+l.go+' '+l.fx));
+  perfLog.slice(-40).forEach(l=>o.push(new Date(l.at).toTimeString().slice(0,8)+' '+l.area+' '+l.fps+' '+l.max+' '+l.foes+' '+(l.tgt?'target':'-')+' '+l.go+(l.ride?' riding':'')+(l.poof?' poof':'')+' '+l.fx));
   return o.join('\n')}
 const perfCopy=()=>copyReport(perfText(),'FPS report');

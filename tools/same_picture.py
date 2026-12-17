@@ -28,7 +28,7 @@ with sync_playwright() as p:
         pg={}
         errs=[]
         for k,(d,pt) in P.items():
-            c=b.new_context(viewport={'width':900,'height':640},service_workers='block');q=c.new_page();q.on('pageerror',lambda e,k=k:errs.append(k+' '+str(e)));q.add_init_script(INIT+";try{localStorage.setItem('ashfen-class','%s')}catch(e){}"%cls)
+            c=b.new_context(viewport={'width':900,'height':640},service_workers='block');q=c.new_page();q.on('pageerror',lambda e,k=k:errs.append(k+' '+str(e)));q.add_init_script(INIT+";try{localStorage.setItem('ashfen-class','\"%s\"')}catch(e){}"%cls)
             q.goto(f'http://127.0.0.1:{pt}/index.html?debug&area={area}&level=12'+os.environ.get('CARD',''));q.evaluate("()=>{settings.autoCast=true;settings.fps=false;if(typeof diagSnap!=='undefined')diagSnap=(x,y,xr,sn)=>sn(y);startGame()}");pg[k]=q
         ok=pg['new'].evaluate("()=>curArea()&&curArea().id")
         for q in pg.values():

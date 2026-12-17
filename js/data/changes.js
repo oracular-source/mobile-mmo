@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 16',items:[
+    'Getting on and off your horse no longer slows the game down: same white poof, far less work to draw.',
     'Fights should run much smoother on a computer with a graphics card: a pack of monsters no longer makes the game draw so much extra.',
     'Walking diagonally is smooth now: the world no longer jitters from side to side.',
     'Game running slow? On a computer, click the FPS number on the minimap (or use Copy FPS report in Settings) and paste it to us. It says how fast the game ran and what was going on.',
