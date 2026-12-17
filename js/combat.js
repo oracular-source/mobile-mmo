@@ -63,6 +63,7 @@ const hidden=()=>player.buffs.hide>0;
 const behind=m=>(player.x-m.x)*(m.dir||1)<-2;
 // A stunned or Evaded mob isn't watching you, so Backstab works from any side (stepping behind in 2s is fiddly on a phone).
 const openTo=m=>m.stun>0||m.lost>0;
+const backstabOpen=m=>hidden()||behind(m)||openTo(m)||player.kidney>0; // may the Rogue Backstab it right now?
 const unhide=msg=>{if(player.buffs.hide>0){player.buffs.hide=0;if(msg)log(msg,'#9aa')}};
 // Mobs actively fighting you (Evade's confusion doesn't count).
 const fightingMe=()=>mobs.filter(m=>!m.dead&&m.state==='chase'&&victim(m)===player&&!(m.lost>0));
@@ -132,7 +133,7 @@ function hitMob(m,dmg,kind,label,src){
 }
 // XP for a kill (v0.34.1): the mob's level sets the base (xpEven), its toughness scales it, mobs above you pay more and
 // below you less, and named / rares pay 3x, bosses 6x. Shared with the Zone 1 pace sim (sim.js runPace).
-function xpEven(lv){return lv*lv*4+6}
+function xpEven(lv){return Math.round(XP_KILL.base*Math.pow(XP_KILL.grow,lv-1))}
 // How tough a regular mob is next to a standard one of its level: (health with armor x damage), square-rooted so a mob
 // that's twice as tanky and hits twice as hard pays double. Capped by TOUGH_RANGE.
 function toughness(def,lv){
@@ -143,7 +144,9 @@ function toughness(def,lv){
 }
 function xpFor(lv,def,L){const mult=Math.max(0.1,Math.min(1.6,1+0.2*(lv-L)));
   if(def.noxp)return 0;
-  return Math.round(xpEven(lv)*toughness(def,lv)*mult*(def.boss||def.end?6:(def.named||def.rare)?3:1))}
+  return xpEven(lv)*toughness(def,lv)*mult*(def.boss||def.end?6:(def.named||def.rare)?3:1)} // not rounded: the numbers are small, so only the final pay is (xpPay)
+// What a kill really pays in an area: x = a group's share. Rounded once, and never less than 1 for something that pays at all.
+function xpPay(lv,def,L,z,x){const v=xpFor(lv,def,L)*areaXP(z)*(x||1);return v>0?Math.max(1,Math.round(v)):0}
 // The area's XP knob (AREA_XP in mobs.js): z is a zone id ('chapel') or a map name; the game's own zone when left out.
 function areaXP(z){if(z===undefined)z=zoneId;return AREA_XP[AREA_OF[z]||z]||1}
 // XP needed for each level, worked out from KILLS_PER_LEVEL (mobs.js): that many even-level standard kills.
@@ -185,8 +188,7 @@ function killMob(m,how){ // how 'vanish' = driven off at half health (v0.79: the
   mobPay(m,how)}
 // The kill's rewards (split from killMob, owner Nov 30, so Malrec's can wait for his finale).
 function mobPay(m,how){
-  let xp=Math.round(xpFor(m.lv,m.def,player.lvl)*areaXP()); // the area's XP knob (B2)
-  if((m.gn||1)>1)xp=Math.round(xp*(GROUP_XP[Math.min(GROUP_XP.length-1,m.gn)]||1)); // a group shares each kill (v0.191)
+  let xp=xpPay(m.lv,m.def,player.lvl,undefined,(m.gn||1)>1&&GROUP_XP[Math.min(GROUP_XP.length-1,m.gn)]); // the area's XP knob (B2), and a group shares each kill (v0.191)
   const credit=m.pdmg+(m.adm||0)>=m.odmg; // your partner's damage counts as yours (adm)
   if(player.lvl>=LEVEL_CAP)xp=0;
   if(!credit){xp=0;log('The guards did most of the work. No experience or loot.','#9aa');}
@@ -207,7 +209,7 @@ function mobPay(m,how){
   if(m.def.boss&&zoneId==='crypt'&&run.cryptT0!=null){const s=Math.round(time-run.cryptT0),mm=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');banner('Crypt cleared','in '+mm);log('Crypt cleared in '+mm+'.','#ffd27a');run.cryptT0=null}
   if(m.def.noxp){if(player.target===m)player.target=null;return}
   if(credit&&simState.climb){simState.climb.push({type:m.type,lv:m.lv,def:m.def,noLoot:!!m.noLoot})} // the climb sim pays it out after the fight (noxp mobs returned above)
-  else if(credit&&!m.noLoot){const coin=Math.floor(rr(0,3)+m.lv);if(coin>0){inv.copper+=coin;log('You receive '+coin+' copper.','#c9a227','loot')}rollLoot(m);saveInv();}
+  else if(credit&&!m.noLoot){const coin=killCoin(m.lv);if(coin>0){inv.copper+=coin;log('You receive '+coin+' copper.','#c9a227','loot')}rollLoot(m);saveInv();}
   if(player.target===m)player.target=null;
   levelUps();
   save();
@@ -402,7 +404,7 @@ function respawnPlayer(){const A=curArea();if(A){player.x=A.start.x;player.y=A.s
 /* ---------- Death souls (owner, Nov 29) ----------
    Dying costs SOUL_XP (5%) of the current level's XP need, but never more than the XP you have into the level: you never
    drop a level. That XP floats where you fell as your soul; walk back and touch it to take all of it back.
-   Free deaths (nothing lost, no soul) through level SOUL_FREE_LV (souls start at level 6), at the level cap, and with no XP
+   Free deaths (nothing lost, no soul) through level SOUL_FREE_LV (souls start at level 5), at the level cap, and with no XP
    into the level yet.
    EVERY SOUL IS KEPT (owner, Nov 29 late): dying again before you pick one up leaves another soul; each holds its own XP and
    is taken back by touching it (soul.list, js/state.js). Safety cap SOUL_MAX: past it the oldest soul's XP folds into the
@@ -480,6 +482,7 @@ const RAT_TYPES=['rat','crat','trat','brat','palerat','gnaw']; // Gnawed Ring's 
 const LIFETAP_HEAL=0.85; // Lifetap returns this share of its damage as healing (v0.11.1: was 100%)
 
 /* ---------- Loot ---------- */
+const killCoin=lv=>Math.floor((rr(0,3)+lv)*LOOT.coin); // copper a kill pays
 // v0.97 (Items lane, owner Nov 27): gear should feel sparse. Normal mobs drop gear rarely; rares one item; named and bosses one item,
 // with their own pink only now and then (bad-luck protection), first kill of each named blue or better only if LOOT.firstBlue (off since PT3.7). Numbers in LOOT.
 const blueOrGreen=()=>RARES.length?pick(RARES):pick(UNCOMMONS); // some classes have no blue yet: a green stands in
@@ -663,7 +666,8 @@ function cast(a,quiet){
     if(!t){if(!quiet)log('No enemy nearby.','#9aa');return false}
     if(dist(player,t)>a.range+(a.melee?pad(t):0)){if(!quiet){log('Out of range. Move closer.','#ff8a80');floatText(player.x,player.y-24,'Out of range','#ff8a80')}rangeShow=0.8;rangeR=a.range;return false}
     if(!sightClear(player,t)){if(!quiet){log("You can't see your target from here.",'#ff8a80');floatText(player.x,player.y-24,'Not in sight','#ff8a80')}return false} // v0.126: no casting through walls
-    // PN1 (owner, Dec 14): Backstab works from the front too, at a.front of the damage (see applyAbilityCore), so a level 1 Rogue can use it.
+    // Backstab only works from behind, from Hide, or on a target that isn't watching (owner, Dec 17; replaces PN1's half hit from the front).
+    if(a.kind==='backstab'&&!backstabOpen(t)){if(!quiet){log('Get behind '+t.def.name+' to Backstab, or open from Hide.','#ff8a80');floatText(player.x,player.y-24,'Get behind it','#ff8a80')}return false}
     if(a.undeadOnly&&!isUndead(t)){if(!quiet){log(a.name+' only works on the undead.','#ff8a80');floatText(player.x,player.y-24,'Undead only','#ff8a80')}return false}
     if((a.kind==='mez'||a.kind==='charm')&&t.def.boss){if(!quiet)log(cap(t.def.name)+' can not be '+(a.kind==='mez'?'mesmerized':'charmed')+'.','#ff8a80');return false}
     if(a.kind==='charm'&&(t.def.named||t.lv>player.lvl)){if(!quiet)log('Charm only works on ordinary mobs your level or lower.','#ff8a80');return false}
@@ -839,11 +843,11 @@ function applyAbilityCore(a,t,fromHide){
     if(a.petTap)[pet,pet2].forEach(p=>{if(p&&!p.charm){const ph=Math.round(h*a.petTap);p.hp=Math.min(p.maxhp,p.hp+ph);floatText(p.x,p.y-20,'+'+ph,'#b48cff')}});
     if(a.twin){const o=mobs.filter(m=>m!==t&&!m.dead&&dist(m,t)<=40).sort((x,y)=>dist(x,t)-dist(y,t))[0];if(o){beams.push({x1:t.x,y1:t.y-6,x2:o.x,y2:o.y-6,t:0,col:a.beam});hitMob(o,dmg*a.twin,'direct',a.name)}}}
   else if(a.kind==='backstab'){
-    // x3 damage from Hide, x2 from behind (or the target stunned/Evaded, or a Kidney Shot charge), a.front from the front
-    // (PN1, owner Dec 14: a level 1 Rogue can't get behind his monster solo, so the button must still do something).
+    // x3 damage from Hide, x2 from behind (or the target stunned/Evaded, or a Kidney Shot charge). From the front it
+    // can't start (backstabOpen). A target that turns round as the knife lands still takes the plain hit.
     let open=fromHide||behind(t)||openTo(t);
     if(player.kidney>0&&!open){player.kidney--;open=true} // Kidney Shot charge used
-    let x=fromHide?3:open?2:(a.front||1),amb=0;if(player.ambush){x*=player.ambush;player.ambush=0;amb=1}hitBurst(t.x,t.y-6,a.col,fromHide?14:9,true); // Ambush (Rogue fork): next Backstab crits
+    let x=fromHide?3:open?2:1,amb=0;if(player.ambush){x*=player.ambush;player.ambush=0;amb=1}hitBurst(t.x,t.y-6,a.col,fromHide?14:9,true); // Ambush (Rogue fork): next Backstab crits
     if(fromHide){floatText(t.x,t.y-28,'AMBUSH!','#ffd27a')}
     critShow=amb;hitMob(t,abVal(a,'dmg')*x*rr(ROLL.soft[0],ROLL.soft[1])*(1-t.def.armor)*mult,'direct',a.name+(fromHide?' (from hiding)':''));critShow=0;}
   else if(a.kind==='stealth'){player.buffs.hide=9999;burst(player.x,player.y-6,a.col,10,true);log('You melt into the shadows. Mobs won\'t notice you; attacking or getting hit ends it.','#bdbdbd');}

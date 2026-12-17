@@ -137,8 +137,8 @@ Rules for every ability (from the code, not repeated below):
 | Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Stab | nuke | 1 | 0 | 0 | — | 1.1 | — | 4–6 ×2 | 9–12 ×2 | 15–20 ×2 | 21–28 ×2 |
-| Backstab | backstab | 1 | 0 | 0 | 10→6 | 1.1 | — | front 14–18 / behind 29–35 / Hide 43–53 | front 36–44 / behind 72–88 / Hide 108–132 | front 63–77 / behind 126–154 / Hide 189–231 | front 90–110 / behind 180–220 / Hide 270–330 |
-| Hide | stealth | 3 | 0 | 0 | 6→3 | — | — | — | — | — | — |
+| Backstab | backstab | 1 | 0 | 0 | 10→6 | 1.1 | — | behind 29–35 / Hide 43–53 | behind 72–88 / Hide 108–132 | behind 126–154 / Hide 189–231 | behind 180–220 / Hide 270–330 |
+| Hide | stealth | 2 | 0 | 0 | 6→3 | — | — | — | — | — | — |
 | Throwing Knife | nuke | 5 | 0 | 0 | 6→4 | 5 | — | — | 8–10 | 13–17 | 18–24 |
 | Gouge | stun | 8 | 0 | 0 | 10→6 | 1.1 | 3.5→4.2 | — | — | 11–15, stun 3.7s | 15–21, stun 4.2s |
 | Rend | dot | 9 | 0 | 0 | 12→6 | 1.1 | 15→18 | — | — | 22–26/tick ×5 ≈120 | 31–37/tick ×6 ≈204 |
@@ -156,7 +156,7 @@ Rules for every ability (from the code, not repeated below):
 - **Stab** (Melee). Two quick stabs, each with its own roll and crit.
   - The second dagger goes to a weaker mob right next to you if one has less health left than your target.
   - Each hit lands on its own frame of the move.
-- **Backstab** (Backstab). A big stab. Works from any side; hits much harder from behind, from Hide, or on a stunned or Evaded target.
+- **Backstab** (Backstab). A big stab in the back. Only works from behind, from Hide, or on a stunned or Evaded target.
   - Attacking from Hide with your main attack opens with Backstab when it's ready.
 - **Hide** (Stealth). You melt into the shadows: mobs won't notice you. Attacking or getting hit ends it.
   - You sneak at 70% speed. Can't start while something is fighting you.
@@ -654,17 +654,17 @@ Rules for every ability (from the code, not repeated below):
 | Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Palm Strike | nuke | 1 | 0 | 0 | — | 1.1 | — | 10–14 | 20–26 | 31–43 | 43–59 |
-| Mend | heal | 3 | 0 | 0 | 40→25 | — | — | — | 48–58 | 79–97 | 111–135 |
+| Mend | heal | 5 | 0 | 0 | 40→25 | — | — | — | 48–58 | 79–97 | 111–135 |
 | Flying Kick | nuke | 1 | 0 | 0 | 12→8 | 3.8 | — | 7–10 | 15–21 | 26–35 | 36–48 |
-| Feign Death | feign | 5 | 0 | 0 | 20→12 | — | — | — | — | — | — |
-| Leg Sweep | stun | 7 | 0 | 0 | 10→6 | 1.1 | 2→2.8 | — | — | 11–15, stun 2.3s | 15–21, stun 2.8s |
-| Flurry | nuke | 8 | 0 | 0 | 14→9 | 1.1 | — | — | — | 13–17 ×5 | 18–24 ×5 |
+| Feign Death | feign | 7 | 0 | 0 | 20→12 | — | — | — | — | — | — |
+| Leg Sweep | stun | 8 | 0 | 0 | 10→6 | 1.1 | 2→2.7 | — | — | 11–15, stun 2.2s | 15–21, stun 2.7s |
+| Flurry | nuke | 3 | 0 | 0 | 14→9 | 1.1 | — | — | 8–10 ×5 | 13–17 ×5 | 18–24 ×5 |
 | Deflect | buff | 9 | 0 | 0 | 40→28 | — | 3→3.6 | — | — | 3.1s | 3.6s |
 | Dragon Strike | nuke | 11 | 0 | 0 | 16→10 | 1.1 | — | — | — | — | 92–124 |
-| Feign Death → **Perfect Split** | feign | 10 | 0 | 0 | 17→12 | — | — | — | — | — | — |
-| Feign Death → **Still Water** | feign | 10 | 0 | 0 | 17→12 | — | — | — | — | — | — |
-| Flurry → **Hundred Fists** | nuke | 12 | 0 | 0 | 12→9 | 1.1 | — | — | — | — | 15–20 ×7 |
-| Flurry → **Whirling Flurry** | nuke | 12 | 0 | 0 | 12→9 | 1.1 | — | — | — | — | 18–24 ×6 |
+| Feign Death → **Perfect Split** | feign | 10 | 0 | 0 | 18.2→12 | — | — | — | — | — | — |
+| Feign Death → **Still Water** | feign | 10 | 0 | 0 | 18.2→12 | — | — | — | — | — | — |
+| Flurry → **Hundred Fists** | nuke | 12 | 0 | 0 | 9.5→9 | 1.1 | — | — | — | — | 15–20 ×7 |
+| Flurry → **Whirling Flurry** | nuke | 12 | 0 | 0 | 9.5→9 | 1.1 | — | — | — | — | 18–24 ×6 |
 | Flying Kick → **Tiger Leap** | nuke | 14 | 0 | 0 | 8 | 3.8 | — | — | — | — | 39–52 |
 | Flying Kick → **Crane Kick** | nuke | 14 | 0 | 0 | 8 | 3.8 | — | — | — | — | 18–24 ×2 |
 

@@ -232,7 +232,7 @@ const BOTS={
     }
   },
   rogue:{
-    // (B2) Hide comes at level 3 now: before that, walk in and Stab.
+    // Hide comes at level 2: before that, walk in and Stab.
     prep(){if(hidden()||!B.knows('hide'))return true;if(B.can('hide'))B.use('hide');return false},
     think(st){
       if(player.cast)return;
@@ -267,8 +267,8 @@ const BOTS={
        if(B.can('knife')&&nb.length>=2&&!nb.some(m=>m.mez>0)){B.use('knife',t);return}}
       // 4. Rend.
       if(!B.dot(t,'rend')&&B.can('rend')){B.use('rend',t);return}
-      // 4b. (PN1) Backstab from the front when it's ready and no Gouge is coming soon to open the target up for the full hit.
-      if(B.can('backstab')&&!(B.knows('gouge')&&!t.def.boss&&!(player.cds.gouge>4))){B.use('backstab',t);return}
+      // 4b. Behind it already (it's on someone else): Backstab, unless a Gouge is coming soon to open it up anyway.
+      if(backstabOpen(t)&&B.can('backstab')&&!(B.knows('gouge')&&!t.def.boss&&!(player.cds.gouge>4))){B.use('backstab',t);return}
       // 5. Stab.
       if(B.can('stab'))B.use('stab',t);
     }
@@ -875,7 +875,7 @@ function paceRun(seed,goal){goal=goal||PACE_GOAL;
       for(let tries=0;tries<2;tries++){
         fights++;const r=simFight({mobs:[sp.type],lv:lv},L,seed*104729+fights,'');
         time+=r.t+(r.rest||0);
-        if(r.win){kills++;if(sp.named&&!namedAt[sp.type])namedAt[sp.type]=L;gain(Math.round(xpFor(lv,TYPES[sp.type],L)*areaXP(id)));return}
+        if(r.win){kills++;if(sp.named&&!namedAt[sp.type])namedAt[sp.type]=L;gain(xpPay(lv,TYPES[sp.type],L,id));return}
         if(r.death){deaths++;xp=Math.max(0,xp-Math.floor(need(L)*0.1));time+=PACE_DEATH}
       }
       if(sp.named)lost[sp.type]=L;
@@ -951,7 +951,7 @@ function runDungeon(opts){opts=opts||{};if(simState.busy||!BOTS[CLS])return null
 //  - named: up the first time you reach them; after that the rat tunnel's and the crypt's need their summon key, which must
 //    drop from that area's mobs on that lap (the others are assumed up again by the next lap).
 const CLIMB_AREAS=['crossroads','rat_tunnel','graveyard','crypt','wolfwood','chapel'];
-const CLIMB_STAY={crossroads:3,rat_tunnel:6,graveyard:7,crypt:7,wolfwood:10}; // XP1: the level a player moves on from each area
+const CLIMB_STAY={crossroads:3,rat_tunnel:6,graveyard:7,crypt:8,wolfwood:11,chapel:14}; // XP1: the level a player moves on from each area (PACE2: the last three too, or the bots wander back to old areas)
 const CLIMB_SWEEPS=4;
 const CLIMB_DUNGEON_LV=14;   // the monastery's mobs are 14-15
 const CLIMB_HOURS=30;        // give up here
@@ -991,7 +991,7 @@ function climbFight(st,types,lvs,zone,wade){
   const r=simFight({mobs:types,lvs:lvs,wade:!!wade},st.L,st.seed*104729+st.fights,'');
   const killed=simState.climb;simState.climb=null;st.time+=r.t+(r.rest||0);st.fightT+=r.t;st.restT+=(r.rest||0);
   seedRng(st.seed*7919+st.fights*131+7); // loot gets its own rolls, so wearing gear can't shift the next fight's dice
-  killed.forEach(k=>{st.kills++;st.gain(Math.round(xpFor(k.lv,k.def,st.L)*areaXP(zone)));st.copper+=Math.floor(rr(0,3)+k.lv);
+  killed.forEach(k=>{st.kills++;st.gain(xpPay(k.lv,k.def,st.L,zone));st.copper+=killCoin(k.lv);
     if(k.noLoot||(k.type==='malrec'&&!r.win))return; // the finale's two pay nothing; Malrec's chest only opens once the finale is won
     const m={type:k.type,lv:k.lv,def:k.def};lootIds(m,zone,true).forEach(id=>{climbGive(id,k.lv);const it=ITEMS[id];
       if(it.slot||it.rar==='orb'){st.drops[it.rar]=(st.drops[it.rar]||0)+1;const so=k.def.named||k.def.boss||k.def.end||NAMED_PINKS[k.type]?'named':k.def.rare?'rare':'mob';st.src[so+' '+it.rar]=(st.src[so+' '+it.rar]||0)+1;if(it.rar==='named'||it.rar==='rare')st.good.push({min:Math.round(st.time/60),lvl:st.L,id:id,from:TYPES[k.type].name})}

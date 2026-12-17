@@ -243,7 +243,7 @@ const WPN_OF={wizard:'staff',necro:'staff',magician:'scepter',enchanter:'scepter
 const KEY_DROPS={tunnel:{trat:'severed_paw',brat:'severed_paw'},crypt:{cskel:'crown_shard'}};
 // Per key (PT3.8, owner Dec 13): a tunnel pass gave 6-7 paws at 10%; ~65 rats a pass x 2.3% = about 1.5 paws, still farmable
 // by grinding. Crown shards unchanged.
-const KEY_CHANCE={severed_paw:0.023,crown_shard:0.1};
+const KEY_CHANCE={severed_paw:0.065,crown_shard:0.2};
 // Hidden chests (v0.32): each opening rolls one piece of gear your class can use. Chance of uncommon and rare by area (the rest is common), plus copper.
 // Deeper areas pay better. An opened chest fills again after CHEST_REFILL seconds.
 // lv (v0.214): the item level of what a chest gives, about the area's mob level.
@@ -264,25 +264,26 @@ const CHEST_REFILL=1200; // seconds; v0.154 (owner, Nov 28): 20 min. v0.146 made
 // fight before you climb on by yourself. puff: seconds the white poof lasts when the horse appears or you get off (owner, Nov 30: pretty fast).
 const HORSE={price:12000,autoMount:3,puff:0.5};
 const LOOT={
+  coin:3,                             // copper a kill: (its level + 0 to 3) x this (PACE2)
   // PT3.7 (owner, Dec 13): fewer blues and pinks (aim ~3 blues an hour), more greys and whites. Was: white 2.2%, junk 60%,
   // rare mob blue 30%, named blue 25% + a sure blue on each named's first kill, pink 10% +5%/dry kill.
   junk:0.7,                           // grey: a normal mob drops its junk this often (beetles always drop their shell)
-  mobCommon:0.035,mobCommonLv:0.0005, // white: ~3.5% a kill (a little more from higher mobs)
-  mobUnc:0.007,                       // green: ~0.7% a kill
-  mobRare:0.0015,mobRareLv:4,         // blue: ~1 in 700 kills, from level 4 mobs up
+  mobCommon:0.08,mobCommonLv:0.00115, // white: ~3.5% a kill (a little more from higher mobs)
+  mobUnc:0.016,                       // green: ~0.7% a kill
+  mobRare:0.0035,mobRareLv:4,         // blue: ~1 in 700 kills, from level 4 mobs up
   caveX:1.5,                          // rat tunnel and crypt pay a little better (they used to double)
-  rareMobBlue:0.2,                    // a rare mob drops one item: green, or blue this often
-  namedPink:0.07,pinkStep:0.035,      // a named's own pink: 10%, +5% for every kill of it without one (resets when one drops)
+  rareMobBlue:0.35,                   // a rare mob drops one item: green, or blue this often
+  namedPink:0.1,pinkStep:0.05,        // a named's own pink: 10%, +5% for every kill of it without one (resets when one drops)
   blueCD:30,                          // minutes: after a named or rare drops a blue, it can't drop another for this long (v0.217)
-  namedBlue:0.12,firstBlue:false,     // when the pink doesn't drop: blue this often, else green. firstBlue: each named's first kill is a sure blue (off since PT3.7)
+  namedBlue:0.2, firstBlue:false,     // when the pink doesn't drop: blue this often, else green. firstBlue: each named's first kill is a sure blue (off since PT3.7)
   // Enchanting (v0.100, owner Nov 27): small sure steps, never fails. Owner: about 10% at +5, felt more than it's big
   // (the +N in the name, a glow at +3 and +5, a flash when it lands). Raise enchStep to make every step stronger.
   // Owner, Nov 29: make it felt: 0.02 → 0.03 (+15% at +5).
   enchStep:0.03,enchMax:5,            // each step: +3% of the item's stats (+5 = +15%)
   enchFee:[20,40,80,120,200],         // copper for the step to +1, +2, +3, +4, +5 (plus one orb)
   moveFee:15,                         // copper per step to move an enchant onto a new item of the same slot
-  orbMob:1/150,orbMobLv:3,            // normal mobs: an orb about 1 kill in 150, from level 3 mobs up (outside the arena)
-  orbRare:0.5,orbNamed:0.25,orbChest:0.1, // rare mobs, named and bosses, hidden chests. Brother Malrec always drops one
+  orbMob:1/45,orbMobLv:3,            // normal mobs: an orb about 1 kill in 150, from level 3 mobs up (outside the arena)
+  orbRare:0.8,orbNamed:0.5,orbChest:0.1, // rare mobs, named and bosses, hidden chests. Brother Malrec always drops one
   orbPrice:1000,                      // backstop: buy an orb at a campfire for about an hour of copper
   dustPerOrb:40,                      // dust to make one orb
   dust:{common:2,uncommon:5,rare:16,named:35}, // dust from breaking down an item of each rarity (owner, Nov 29: blues 12 → 16, pinks 25 → 35)

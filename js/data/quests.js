@@ -5,6 +5,8 @@
 // Owner (Nov 29): Zone 1 should take a new player about 5-6 hours; 3/4 of a level per step cuts about 30% off the climb.
 const QUEST_XP=0.75;
 const QUEST_SPLIT={boss:2/3,side:1/3};
+// PLAY2 (owner, Dec 17): the most one part may ever pay, as a share of the level you are on when you turn it in.
+const QUEST_CAP={boss:2/3,side:1/3};
 // mark: where the map points (side marks show once the boss part is done and the side task is still open, PT3.9) (area id and tile, from the area's map file). kinds: the mob types that count.
 const QUESTS=[
   {id:'tunnel',lvl:6,name:'Rats under the crossroads',

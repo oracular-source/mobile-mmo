@@ -1,4 +1,4 @@
-# Pace: how long levels take and how full areas are (XP1, Dec 14)
+# Pace: how long levels take and how full areas are (XP1, Dec 14; PACE2, Dec 17)
 
 The owner's calls and the numbers behind them, so Zone 2 starts from a system instead of guesses.
 
@@ -8,20 +8,22 @@ The owner's calls and the numbers behind them, so Zone 2 starts from a system in
 - It's a solo game first (other players show as ghosts unless grouped), so density is set for one player.
 
 ## The two knobs
-1. **The level curve** (`KILLS_PER_LEVEL` in `js/data/mobs.js`): kills of an even-level standard monster per level. Since XP1 (draft r15): `8, 41, 56, 63, 64, 65, 66, 67, 68, 69, 76, 81, 82, 83, 84` for levels 1–15. Level 1 stays quick (~3 min) as the hook.
+1. **The level curve** (`KILLS_PER_LEVEL` in `js/data/mobs.js`): kills of an even-level standard monster per level. Since PACE2 (v0.661): 8 at level 1, then **3 more each level** (`8, 11, 14 ... 47`, 385 kills to level 15; XP1 was 889). How big the XP numbers read is separate: `XP_KILL` (10 at level 1, +8% a level).
 2. **Area fill**: how much of a level one sweep of an area gives (every spawn killed once). Measure with `python3 tools/sweep.py`.
 
 ## The rule for areas
-- At an area's middle level, **one sweep ≈ 0.6–1.0 of a level** (Zone 1 after XP1: tunnel 0.8, graveyard 0.6, crypt 0.5–0.9, Wolfwood 0.7–1.0, Chapel 0.7–1.0).
-- Well over 1 (the old Crossroads gave ~4 levels a sweep): players blow through it. Under ~0.5: players loop the same packs too often, so add a pack or raise some monsters' levels (spots to come back to, e.g. Ironshell 7 and the creek beetles 5–6 in the level 1–3 Crossroads).
+- At an area's middle level, **one sweep ≈ 1.0–1.8 levels** since PACE2 (was 0.6–1.0): Zone 1 gives tunnel 1.7, graveyard 1.3, crypt 1.4, Wolfwood 1.9, Chapel ~1.5. One or two sweeps and you move on.
+- Well over 2: players outlevel an area before seeing it. Under ~1: they loop the same packs, so add a pack or raise some monsters' levels.
 - Spawns come back after 2 min, so nobody truly runs out; the sweep number is about variety and walking, not supply.
 - Step-up monsters must make sense where they stand (owner, Dec 14: a level 5–7 grave rat pack outside the graveyard felt silly and was removed). A **level check** on the road into a harder area works well instead: a few monsters there a level or two higher, so players feel it gets more dangerous that way (Crossroads rats on the graveyard road, levels 3–4).
 - Each area also needs a **step-up spot** inside it (a few monsters 2–3 levels above the area) so there is somewhere to go next without leaving.
 - New monsters next to the start or the road should be at most 1–2 levels above a player who'd be there (sim: level 3 marsh beetles near the road killed level 1 bots; kept 2–3 near the road, 3–4 deeper).
 
-## Targets (sim bots, gear on, all 14 classes, no quests)
-- Minutes per level: early (2–5) ~16, late (10–13) ~22, so late is ~1.35x early. Whole climb to Malrec median ~4.3 h (3.6–5.1). Quests cut about a quarter; real players are slower than bots.
-- Check with `python3 tools/climb.py --nogear-off` (the climb bot now stays in an area, up to 4 sweeps, until it reaches `CLIMB_STAY` in `js/sim.js`, like a player).
+## Targets (sim bots, gear on, all 14 classes, no quests; PACE2, v0.661)
+- **About 2 hours to level 15.** Measured: median 1 h 47 min to 15 (1 h 29 to 2 h 9), 1.9 h to Malrec down; was 4.1 h. All 14 classes beat him.
+- Minutes per level 1–14: `3, 4.5, 5, 5, 7, 7.5, 8, 8, 8.5, 11, 10, 8, 10.5, 9`. Quests make it shorter, real players are slower than bots.
+- **Loot moved with it**, so a player reaches Malrec as geared as before (stats 54 vs 53, 3.5 blues and 2.4 pinks worn, both times): gear per kill x2.3, coins x3 (`LOOT.coin`; about 12,000 earned, 10,900 in hand after enchanting), orbs and named drops up, summon keys up. `AREA_XP` chapel 1.4 → 1.15.
+- Check with `python3 tools/climb.py --nogear-off`. The bot stays in an area until `CLIMB_STAY` (js/sim.js); Wolfwood 11 and the Chapel 14 since PACE2, or it wanders back to old areas and the late levels zigzag.
 
 ## For Zone 2
 - Pick the zone's minutes-per-level target first (continuing ~22–25 min, rising gently), set `KILLS_PER_LEVEL` 15+ to hit it, then fill each area to 0.6–1.0 of a level a sweep at its middle level, with one step-up spot each. Add each new area to `PLAN` in `tools/sweep.py` and to `CLIMB_AREAS`/`CLIMB_STAY`.

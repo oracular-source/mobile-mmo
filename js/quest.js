@@ -7,8 +7,9 @@ const quest=(function(){const d={step:0,b:0,s:0,bIn:0,sIn:0,seen:0};
 const saveQuest=()=>store.set(KEY('quest'),quest);
 const questCur=()=>wiz.orb?QUESTS[quest.step]||null:null;
 const questDone=(q,part)=>part==='boss'?quest.b>=q.boss.n:!!q.side&&quest.s>=q.side.n;
-// XP for one part: a share of the XP needed for the step's level; nothing at the level cap.
-const questXP=(q,part)=>player.lvl>=LEVEL_CAP?0:Math.round(need(q.lvl)*QUEST_XP*QUEST_SPLIT[part]);
+// XP for one part: a share of the XP needed for the step's level, but never more than QUEST_CAP of the level you're on now
+// (owner, Dec 17: ten rats sized for level 6 threw a level 2 player up almost three levels). Nothing at the level cap.
+const questXP=(q,part)=>player.lvl>=LEVEL_CAP?0:Math.round(Math.min(need(q.lvl)*QUEST_XP*QUEST_SPLIT[part],need(player.lvl)*QUEST_CAP[part]));
 // The orb glows while a part waits to be turned in or a new step hasn't been read yet.
 function questReady(){const q=questCur();if(!q)return false;
   return !quest.seen||(questDone(q,'boss')&&!quest.bIn)||(questDone(q,'side')&&!quest.sIn)}

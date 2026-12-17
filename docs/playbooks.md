@@ -96,7 +96,7 @@ Things all classes share (from the game rules today):
 ## Rogue: the ambusher
 **Idea:** open from Hide for a big Backstab, then keep the mob stunned or confused so you can Backstab again.
 
-**Pull:** Hide, sneak up, and open with Backstab (triple damage, can't miss). Throwing Knife only to split one mob off a group. **Before Hide (levels 1-2, since B2):** walk in and Stab; Backstab whenever it's ready (from the front it hits for half the from-behind hit, since PN1, Dec 14).
+**Pull:** Hide, sneak up, and open with Backstab (triple damage, can't miss). Throwing Knife only to split one mob off a group. **Before Hide (level 1; Hide is level 2 since Dec 17):** walk in and Stab. Backstab never works from the front (owner, Dec 17).
 
 **Fight, in order:**
 1. Something is fighting you and Evade is ready (level 7 since B2) → Evade, then Backstab right away (triple damage, can't miss). **Evade is damage, not an escape** (owner's call, Nov 17).
@@ -104,7 +104,7 @@ Things all classes share (from the game rules today):
 3. Gouge ready → Gouge (stun), then Backstab. Against a boss, save Gouge for when it starts casting: the stun breaks the bolt (v0.23).
 3b. Two or more mobs near the target and Throwing Knife ready (level 5) → Knife: it bounces to the others (Gnawbone's rats). Not when one of them is Blinded (the bounce would wake it).
 4. Rend not on the target → Rend.
-4b. Backstab ready and no Gouge coming within 4 s (or a boss) → Backstab from the front (half the from-behind hit, PN1).
+4b. Already behind it (it's on someone else), Backstab ready and no Gouge coming within 4 s (or a boss) → Backstab.
 5. Otherwise → Stab.
 
 **Early-levels pass (Nov 18):** Stab hits like the other melee starters now, and Backstab from Hide one-shots mobs about two levels below you, not even ones (it did both before, so level-1 kills took 5s).
@@ -354,6 +354,7 @@ New rules this batch needs:
 **Between fights:** sit until health and mana are about 80%; lay a new trap.
 
 ### Monk: the split puller
+**Levels since v0.661 (owner, Dec 17):** Palm Strike and Flying Kick 1, Flurry 3, Mend 5, Feign Death 7, Leg Sweep 8, Deflect 9, Dragon Strike 11 (the table's level column is older).
 **Idea:** fast fists, great dodging, no armor. Fights one mob at a time because it **makes** it one at a time.
 **Twist: split with a fake death.** The Monk can pull a whole group, then drop with Feign Death: every mob forgets it and walks home, **except the one you're targeting**, which keeps coming. A pack becomes a single, every time. (EverQuest's classic Monk pull.)
 

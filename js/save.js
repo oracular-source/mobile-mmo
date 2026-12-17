@@ -21,7 +21,7 @@ const store={
    The whole save carries one number. When a future release changes how something is saved,
    bump SAVE_VERSION and add a step below that turns the old shape into the new one, so
    players keep their characters instead of losing them. Steps run in order, oldest first. */
-const SAVE_VERSION=19;
+const SAVE_VERSION=20;
 const SAVE_STEPS={
   // 0 → 1 (v0.14.1): saves from before version numbers. Shapes are unchanged; just clear out
   // any value that can't be read (half-written or corrupted) so it can't cause trouble later.
@@ -104,7 +104,18 @@ const SAVE_STEPS={
   // and the parts of its map you've seen move up with it (42 tiles a row, 4 tiles a character: 105 characters).
   19(){store.keys().forEach(k=>{const v=store.get(k,null);if(!v||typeof v!=='object')return;
     if(/^ashfen-spot(-|$)/.test(k)&&v.z==='town'&&typeof v.y==='number'){if(v.y<176){delete v.x;delete v.y}else v.y-=160;store.set(k,v)}
-    if(/^ashfen-explored(-|$)/.test(k)&&typeof v.town==='string'){v.town=v.town.slice(105);store.set(k,v)}})}
+    if(/^ashfen-explored(-|$)/.test(k)&&typeof v.town==='string'){v.town=v.town.slice(105);store.set(k,v)}})},
+  // 19 → 20 (PACE2, owner Dec 17): XP numbers are much smaller now and levels need far fewer kills. Every character keeps its level
+  // and how far along it is: the bar, and the XP in any soul on the ground, shrink by old need / new need at that level. The two
+  // tables are written out here on purpose: they are what was true on the day, whatever the game's numbers become later.
+  20(){const was=[0,8,41,56,63,64,65,66,67,68,69,76,81,82,83,84],now=[0,8,11,14,17,20,23,26,29,32,35,38,41,44,47,50];
+    const ratio=L=>{L=Math.max(1,Math.min(15,L|0));return now[L]*Math.round(10*Math.pow(1.08,L-1))/(was[L]*(L*L*4+6))};
+    const lvOf={};
+    store.keys().forEach(k=>{const c=k==='ashfen-druid'?'druid':k.indexOf('ashfen-prog-')===0?k.slice(12):'';if(!c)return;
+      const v=store.get(k,null);if(!v||!v.lvl)return;lvOf[c]=v.lvl;if(v.xp>0){v.xp=Math.floor(v.xp*ratio(v.lvl));store.set(k,v)}});
+    store.keys().forEach(k=>{const c=k==='ashfen-soul'?'druid':k.indexOf('ashfen-soul-')===0?k.slice(12):'';if(!c)return;
+      const v=store.get(k,null);if(!v||!Array.isArray(v.list)||!v.list.length)return;
+      v.list.forEach(s=>{if(s.xp>0)s.xp=Math.max(1,Math.round(s.xp*ratio(lvOf[c]||6)))});store.set(k,v)})}
 };
 (function upgradeSave(){
   const keys=store.keys();

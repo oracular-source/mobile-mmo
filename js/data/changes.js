@@ -4,6 +4,14 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 17',items:[
+    'Levelling is about twice as fast. Every level takes a little longer than the one before it, with no sudden wall.',
+    'Experience numbers are much smaller and easier to read: 10 for an even monster at level 1, about 30 at level 15. Your character keeps its level and how far along it was.',
+    'Each monster pays more: gear and Enchant Orbs drop at least twice as often, with three times the coins, so you are just as well dressed by the time you reach Malrec.',
+    'Quest rewards fit the level you are on. Turning in the tunnel rats early no longer throws you up several levels at once.',
+    'Gnawbone\'s tunnel has fewer big rats: 8 instead of 13. The small ones are all still there.',
+    'Rogue: Backstab only works from behind again, from Hide, or on a stunned or confused enemy. It no longer does a half hit from the front. You learn Hide at level 2 instead of 3.',
+    'Monk: you learn Flurry at level 3 now, then Mend at 5, Feign Death at 7 and Leg Sweep at 8.',
+    'Dying costs a little experience from level 5 instead of 6. It waits in your soul where you fell, so walk back and take it.',
     "Brother Malrec throws his fireballs now: one arm goes up with a fire over it, he brings it down and the fire flies at you, then the other arm takes its turn. The fireballs fly like meteors, with a burning coal inside.",
     "Malrec has a bigger hood with a huge veined eye in it. He squints when you hit him, and when he falls the same eye comes out and looks round the room.",
     "You can hit Malrec the whole time, even while he prays at the altar. The room stays dark until his fires catch.",

@@ -90,8 +90,13 @@ const TYPES={
 };
 // XP has three knobs (v0.34.1, owner Nov 19); tune these, never single mobs' XP or the XP-needed numbers:
 // 1) KILLS_PER_LEVEL: how many even-level, standard-toughness kills each level takes (index = level). The XP needed for
-//    each level is worked out from it in combat.js. A smooth ~+25% a level; to slow or speed the whole climb, change this row.
-const KILLS_PER_LEVEL=[0,8,41,56,63,64,65,66,67,68,69,76,81,82,83,84]; // XP1 (owner, Dec 14, draft r15): evened out, early levels ~16 min, late ~21 (was 3-8 early, ~35 late) // v0.34.1 first try was 6,9,12,16,21,27,34,42,52; owner: a bit slower (x1.4). 10-15 added v0.44/v0.46: the same ~+25% a level
+//    each level is worked out from it in combat.js. To slow or speed the whole climb, change this row.
+//    PACE2 (owner, Dec 17): about 2 hours to level 15 on the bots' clock, and even growth: every level takes 3 kills more
+//    than the last, with no stretch that feels different. (XP1's 8,41,56,63...84 was about 4 hours.)
+const KILLS_PER_LEVEL=[0,8,11,14,17,20,23,26,29,32,35,38,41,44,47,50];
+// XP_KILL: what an even-level standard kill pays: base at level 1, growing by this much a level. Only sets how big the numbers
+// read (the pace is KILLS_PER_LEVEL): small early, big only much later (owner, Dec 17): 10 at 1, 20 at 10, 29 at 15, 434 at 50.
+const XP_KILL={base:10,grow:1.08};
 // Level cap: experience stops here (owner, Nov 19: 16, ahead of the level 16 and 18 forks; was 10).
 // TEST_MAX is how high ?level= and the DEV panel can go, so forks past the cap can be tried before the world has mobs for them.
 const LEVEL_CAP=16;
@@ -99,7 +104,7 @@ const TEST_MAX=20;
 // Death souls (owner, Nov 29): dying costs a chunk of the level's XP, held in your soul where you fell; walk back and touch it
 // to get it back. Replaces gear wear and repairs (v0.97-v0.255).
 const SOUL_XP=0.05;     // the chunk: this share of the current level's XP need (never below the start of the level)
-const SOUL_FREE_LV=5;   // deaths through this level are free: no XP lost, no soul (owner, Nov 29 late: souls start at level 6)
+const SOUL_FREE_LV=4;   // deaths through this level are free: no XP lost, no soul (owner, Dec 17: souls start at level 5; was 6)
 const SOUL_MAX=20;      // most souls kept at once (a safety cap; owner: keep every soul). A 21st folds the oldest one's XP into itself, so no XP is ever lost
 const SOUL_TOUCH=10;    // px: this close to your soul and it's yours again
 const SOUL_SEEN=900;    // seconds another player's soul stays visible to you (15 min), unless they pick it up first
@@ -109,9 +114,9 @@ const SOUL_SEEN=900;    // seconds another player's soul stays visible to you (1
 const STD_MOB={hp:50,hpl:20,dmg:3.2,dmgl:1.5};
 const TOUGH_RANGE=[0.5,2];
 // 4) AREA_XP (B2, owner Dec 6): a multiplier on every kill's XP in that area (map name -> x; areas not listed pay 1x).
-//    For an area whose pace drags as a whole (the Chapel's 13-14 climb sits on the steep end of KILLS_PER_LEVEL); groups,
+//    For an area whose pace drags as a whole (the Chapel's camps take longer to pull apart than Wolfwood's singles); groups,
 //    named and rares all get it too. Never use it to tune a single mob.
-const AREA_XP={chapel:1.4};
+const AREA_XP={chapel:1.15}; // PACE2: was 1.4 for the old steep curve; with even growth that made 12-13 quicker than 11
 // 3) Spawn count lives in the map files: enough mobs that one clear takes you through most of an area's levels.
 // Check all three with DEV -> Testing grounds -> Zone 1 pace.
 // Group scaling (owner, Nov 27, a rough first pass; the real balance pass comes later). When more than one player

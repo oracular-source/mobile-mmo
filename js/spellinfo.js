@@ -155,8 +155,8 @@ function spellInfo(a,o){
     if(a.twin)rules.push('A second mob within '+siTiles(XR.twin)+' of the target takes '+siPct(a.twin)+'.');
     break;}
   case 'backstab':{
-    const hv=v('dmg'),fr=a.front||1;what='A big stab. Works from any side; hits much harder from behind, from Hide, or on a stunned or Evaded target.';
-    row('From the front',siRoll(hv*fr,ROLL.soft));row('From behind',siRoll(hv*2,ROLL.soft)+' (2×, or the target stunned or Evaded)');row('From Hide',siRoll(hv*3,ROLL.soft)+' (3×, never misses)');main='front '+siRoll(hv*fr,ROLL.soft)+' / behind '+siRoll(hv*2,ROLL.soft)+' / Hide '+siRoll(hv*3,ROLL.soft);
+    const hv=v('dmg');what='A big stab in the back. Only works from behind, from Hide, or on a stunned or Evaded target.';
+    row('From behind',siRoll(hv*2,ROLL.soft)+' (2×, or the target stunned or Evaded)');row('From Hide',siRoll(hv*3,ROLL.soft)+' (3×, never misses)');main='behind '+siRoll(hv*2,ROLL.soft)+' / Hide '+siRoll(hv*3,ROLL.soft);
     rules.push('Attacking from Hide with your main attack opens with Backstab when it\'s ready.');break;}
   case 'stealth':what='You melt into the shadows: mobs won\'t notice you. Attacking or getting hit ends it.';row('Lasts','until you attack or are hit');rules.push('You sneak at '+siPct(BUFFX.hide)+' speed. Can\'t start while something is fighting you.');break;
   case 'evade':what='Every mob fighting you forgets you for a moment: Hide to escape, or get behind to Backstab.';row('Lasts',siSec(dur)+' (half on bosses)');main=siSec(dur);
