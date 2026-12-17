@@ -35,12 +35,21 @@ CH = {
 # the four shared notes: 0 falls then climbs back up the same steps; 5 backwards and slow; 10 shuffled, thrown across octaves
 THREAD = {0: 'A4:1.5 G4:.5 F4:1 | D4:3 | D4:1.5 F4:.5 G4:1 | A4:3', 5: 'D4:3 | F4:3 | G4:3 | A4:3',
           10: 'G4:1 D5:.5 A3:1.5 | r:1 F5:.5 G3:1.5 | A4:.5 D4:1 F4:1.5 | D5:1 A4:.5 G4:1.5'}
-STEP = {0: 3, 5: 4, 10: 5} # the pulse lands every 3, 4 or 5 half-beats; a bar holds 6
+# Round 2 (owner, Dec 16 19:26: "I like the 0 by far", land at "2 or 3"; the 10 "sounds like 2 songs playing at once"): 0 is the
+# base. No second tune, no pulse or drums against the beat, and both end at home. 2 bends the second half, 3 bends it all a bit more.
+home = lambda t: t.rsplit('|', 1)[0] + '| D3 A3 D4 F4'
+CH[2] = dict(CH[0], N=CH[5]['N'], A2=home(CH[5]['A2']))
+CH[3] = dict(CH[2], A=CH[5]['A'], C=CH[5]['C'])
+THREAD[2] = 'A4:3 | G4:3 | F4:2 D4:1 | C#4:3'; THREAD[3] = THREAD[5]
+TAPE = {2: 5, 3: 8, 5: 14} # how far the worn tape drifts, in hundredths of a half step
+STEP = {0: 3, 2: 3, 3: 3, 5: 4, 10: 5} # the pulse lands every 3, 4 or 5 half-beats; a bar holds 6
 ORDER = ['I', 'A', 'N', 'C', 'A2', 'N', 'O']
 LEVEL = { # how loud each layer is against the others (K-weighted dB while it plays)
  0: dict(bed=-9, choir=-8, bow=-5, harp=-6.5, box=-8, sing=-6.5, pulse=-7, fig=-12, toll=-11),
  5: dict(bed=-9, choir=-7.5, bow=-5.5, harp=-6.5, box=-7.5, sing=-6.5, pulse=-6.5, fig=-12, toll=-11, perc=-11, back=-8),
  10: dict(bed=-9, choir=-7, bow=-5.5, harp=-6.5, box=-7.5, sing=-6.5, pulse=-5.5, fig=-12, toll=-11, perc=-5.5, back=-7.5, ghost=-9.5, whisper=-9)}
+LEVEL[2] = dict(LEVEL[0], back=-12)
+LEVEL[3] = dict(LEVEL[0], back=-9.5, whisper=-17)
 def loud(x):
     p = sum(kweight(c) ** 2 for c in x); n = int(.4 * SR); b = p[:p.size // n * n].reshape(-1, n).mean(1); b = b[b > b.max() * .05]
     return -.691 + 10 * np.log10(b.mean() + 1e-12)
@@ -80,7 +89,7 @@ def build(w):
         # ---- the tune: always two or three players at once, none in front; the choir only joins for a bar or two at a time
         if notes:
             low = 0 if s in ('N', 'C') else -12
-            if not (s == 'C' and w == 5): lay('bow').line(t0, SPB, [(None if n is None else num(n) + low, l) for n, l in tune(tunes[s])], 'bow', .12, -.12, .6)
+            if not (s == 'C' and w in (3, 5)): lay('bow').line(t0, SPB, [(None if n is None else num(n) + low, l) for n, l in tune(tunes[s])], 'bow', .12, -.12, .6)
             for b, m, l in notes:
                 t = t0 + b * SPB; br = int(b // 3)
                 if s in ('A', 'A2', 'C') or rnd: lay('harp').string(t, m, .5, 'harp', .15)
@@ -117,10 +126,11 @@ def build(w):
         z = Mix(3.2, int(t * 10) + 3)
         for j, m in enumerate(ms): z.string(0.02 + j * .03, m, .6, 'harp', (j - 1) * .4)
         x = z.dry[:, :int(ln * SR)][:, ::-1] * v; i = max(0, int(t * SR) - x.shape[1]); B = lay('back'); n = min(x.shape[1], B.n - i); B.dry[:, i:i + n] += x[:, :n]; B.wet[:, i:i + n] += x[:, :n] * .5
-    if w == 5:
+    if w in (2, 3, 5):
         c = at[('C', 0)]
-        for i, m in enumerate(['D4', 'F4', 'G4', 'A4']): back(c + (i + 1) * BAR, [num(m), num(m) - 12], 1.95, .8)
+        for i, m in enumerate(['D4', 'F4', 'G4', 'A4'] if w > 2 else []): back(c + (i + 1) * BAR, [num(m), num(m) - 12], 1.95, .8)
         for key in (('A', 0), ('A2', 0), ('N', 1), ('O', 0)): N = flat[int(round(at[key] / BAR))][1]; back(at[key], N[1:], 1.9)
+    if w == 3: whispers(lay('whisper'), at[('C', 0)], 3.5 * BAR, 6) # one far-off moment, nowhere else
     if w == 10:
         for t, N, s in flat:
             if int(round(t / BAR)) % 4 == 0 and t > 1: back(t, N[1:], 1.9, .7)
@@ -137,7 +147,7 @@ def build(w):
         d, e = q.dry, q.wet
         if k in ('harp', 'fig', 'pulse'): d, e = [np.stack([filt(c, 'low', 3600 if k != 'pulse' else 2200, 1) for c in x]) for x in (d, e)] # plucks sit back
         if k in ('bow', 'sing', 'choir', 'box'): d, e = [np.stack([peak(c, 1700, .6, 8) for c in x]) for x in (d, e)] # enough top to hear on a phone
-        if w == 5 and k not in ('pulse', 'perc'): d, e = wow(d, 14, 9), wow(e, 14, 9)
+        if w in TAPE and k not in ('pulse', 'perc'): d, e = wow(d, TAPE[w], 9), wow(e, TAPE[w], 9)
         if w == 10:
             if k in ('bed', 'choir', 'sing', 'bow', 'box'): d, e = wow(d, 34, len(k)), wow(e, 34, len(k))
             if k in ('choir', 'sing', 'pulse', 'perc'): g = dict(choir=3.2, sing=2, pulse=3, perc=2.2)[k]; d = drive(d, g); d = np.stack([filt(c, 'low', 3800) for c in d]); e = e if k != 'choir' else d * .6
@@ -154,7 +164,7 @@ def build(w):
     return M, rep_, at
 if __name__ == '__main__':
     for w in [int(a) for a in sys.argv[1:]] or [0, 5, 10]:
-        M, L, at = build(w); x = M.done({0: 3.2, 5: 3.6, 10: 3.0}[w], dark=3400); save(x, f'{OUT}/graveyard-w{w}.mp3', '128k')
+        M, L, at = build(w); x = M.done({5: 3.6, 10: 3.0}.get(w, 3.2), dark=3400); save(x, f'{OUT}/graveyard-w{w}.mp3', '128k')
         sp = np.abs(np.fft.rfft(x.mean(0))) ** 2; fr = np.fft.rfftfreq(x.shape[1], 1 / SR); B = [(0, 120), (120, 300), (300, 1000), (1000, 2500), (2500, 5000), (5000, 20000)]
         print(f'\n== weirdness {w}: {x.shape[1] / SR:.1f} s, {loud(x):.1f} LUFS, peak {np.abs(x).max():.2f}, energy by band', [f'{lo}-{hi}: {100 * sp[(fr >= lo) & (fr < hi)].sum() / sp.sum():.1f}%' for lo, hi in B])
         db = lambda k, a, b: 10 * np.log10(sum((kweight(c) ** 2)[int(a * SR):int(b * SR)].mean() for c in L[k]) + 1e-9)
