@@ -790,7 +790,7 @@ function applyAbilityCore(a,t,fromHide){
     const h=a.full?Math.ceil(maxHP(L)-player.hp):Math.round(abVal(a,'heal')*rr(ROLL.soft[0],ROLL.soft[1])*mult*(hc?CRIT.x:1));
     if(netHealAlly(a,a.full?0:h)){if(a.holy)holyPulse(abVal(a,'heal')*mult*a.holy,a.name);return} // your partner is picked: it lands on them
     if(a.overShield){const over=player.hp+h-maxHP(L);if(over>0){player.vshield=Math.round(over);player.vshieldT=8;floatText(player.x+6,player.y-30,'shield '+Math.round(over),'#a0d890')}} // Verdant Touch (Druid fork)
-    player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#7dffa6',hc);netShowHeal(net.myId,h);burst(player.x,player.y-6,a.col,12,true);if(p8Casts(CLS,a.id)&&(PLAYER_DIRS[CLS].arm.cs||{})[a.id]&&PLAYER_DIRS[CLS].arm.cs[a.id].faint)parts.length-=9; /* Salve: he patches himself up, a few specks, no holy shower (owner, Dec 16); still rolled */log(a.name+(hc?' crits and':'')+' heals you for '+h+'.','#7dffa6','fight');
+    player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#7dffa6',hc);netShowHeal(net.myId,h);burst(player.x,player.y-6,a.col,12,true);if(p8Casts(CLS,a.id)&&(PLAYER_DIRS[CLS].arm.cs||{})[a.id]&&PLAYER_DIRS[CLS].arm.cs[a.id].faint)parts.length-=9; /* Salve: he patches himself up, a few specks, no holy shower (owner, Dec 16); still rolled */if(dullCast(CLS,a.id))parts.length-=12; /* Bandage: cloth, no sparks at all */log(a.name+(hc?' crits and':'')+' heals you for '+h+'.','#7dffa6','fight');
     if(a.holy)holyPulse(Math.max(abVal(a,'heal')*mult,h)*a.holy,a.name);}
   else if(a.kind==='hot'&&netHotAlly(a,at(a.dur,a),abVal(a,'heal')*mult)){}
   else if(a.kind==='hot'){player.hots=(player.hots||[]).filter(o=>o.id!==a.id);player.hots.push({id:a.id,name:a.name,t:at(a.dur,a),next:HOT_TICK,heal:abVal(a,'heal')*mult,holy:a.holy||0,holyAll:a.holyAll||0});if(a.ward)player.ward=at(a.dur,a);/* Warding Renew: blocks the next big hit while it lasts */burst(player.x,player.y-6,a.col,10,true);log(a.name+' is on you ('+Math.round(at(a.dur,a))+'s).','#7dffa6');}
@@ -825,7 +825,7 @@ function applyAbilityCore(a,t,fromHide){
     if(a.buff==='stance'){player.stanceX=a.stanceX||0;player.stanceHit=a.stanceHit||0;player.retal=a.retal?at(a.retal,a)*meleeMult():0}
     if(a.shelter){player.hots=(player.hots||[]).filter(o=>o.id!=='shelter');player.hots.push({id:'shelter',name:'Divine Shelter',t:at(a.dur,a),next:1,heal:at(a.shelter,a)*mult,holy:0,holyAll:0})}
     if(a.wrath){player.wrathT=at(a.dur,a);player.wrath={dmg:at(a.wrath,a)*mult,r:a.wrathR}}
-    if(a.buff==='fshield')player.fsPet=a.onPet?1:0;if(a.val){player.bval=player.bval||{};player.bval[a.buff]=at(a.val,a)*mult}burst(player.x,player.y-6,a.col,12,true);log(a.name+' is on you'+durTxt(player.buffs[a.buff])+'.','#c8b07a');if(net.state==='on')netBuffAlly(a,player.buffs[a.buff]);} // multiplayer: group buffs land on players close by too
+    if(a.buff==='fshield')player.fsPet=a.onPet?1:0;if(a.val){player.bval=player.bval||{};player.bval[a.buff]=at(a.val,a)*mult}burst(player.x,player.y-6,a.col,12,true);if(a.buff==='stance'&&p8Own(CLS,'stance')){parts.length-=12;if(!logMute)stompDust(player,CLS)} /* a stamp and dust, no sparks; still rolled */log(a.name+' is on you'+durTxt(player.buffs[a.buff])+'.','#c8b07a');if(net.state==='on')netBuffAlly(a,player.buffs[a.buff]);} // multiplayer: group buffs land on players close by too
   else if(a.kind==='lifetap'){
     if(boltNew=spellBolt(player,t,a.beam,glowLv(a)))boltNew.tap=1;else beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});burst(t.x,t.y-6,a.beam,6);
     const dmg=Math.max(1,Math.round(abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult));hitMob(t,dmg,'direct',a.name);
@@ -861,13 +861,13 @@ function applyAbilityCore(a,t,fromHide){
     const tt=a.aoe?[t].concat(mobs.filter(m=>m!==t&&!m.dead&&m.state==='chase'&&dist(m,player)<=a.aoe)):[t];
     tt.forEach(m=>{m.threat.p=Math.max(m.threat.p,m.threat.pet+40);engage(m);burst(m.x,m.y-8,a.col,8);floatText(m.x,m.y-26,'TAUNT','#ffb37a');if(a.weak)weaken(m,a.weak,a.weakT);netTaunt(m)});
     log(tt.length>1?tt.length+' enemies turn their attention to YOU.':cap(t.def.name)+' turns its attention to YOU.','#ffb37a');}
-  else if(a.kind==='decoy'){decoy={x:player.x+12*player.dir,y:player.y,dir:player.dir,t:at(a.dur,a)};burst(decoy.x,decoy.y-6,a.col,14,true);log('A see-through copy of you appears. Nearby enemies attack it instead ('+Math.round(decoy.t)+'s).','#c8a0ff');}
+  else if(a.kind==='decoy'){decoy={x:player.x+12*player.dir,y:player.y,dir:player.dir,t:at(a.dur,a),t0:time};burst(decoy.x,decoy.y-6,a.col,14,true);if(!logMute&&p8Own(CLS,a.id))parts.length-=14; /* drawn his own way: he slides out of you (js/anim.js ghostDraw); still rolled, so the sim is unchanged */log('A see-through copy of you appears. Nearby enemies attack it instead ('+Math.round(decoy.t)+'s).','#c8a0ff');}
   // Ground circles: at your feet (Consecrate, Venom Totem) or on your target (Volley). "all" = hurts any mob, not just undead.
   else if(a.kind==='ground'){const gx=a.tgt&&t?t.x:player.x,gy=a.tgt&&t?t.y:player.y;grounds.length=0;
     grounds.push({x:gx,y:gy,r:a.radius,t:at(a.dur,a),next:a.tick||1,every:a.tick||1,heal:a.heal?abVal(a,'heal')*mult:0,dmg:abVal(a,'dmg')*mult,all:!!a.all,totem:!!a.totem,sanct:a.sanct||0,pin:a.pin||0,team:a.team||0,pinned:[],one:a.one||0,name:a.name,col:a.col});
     if(a.bow&&!hasBow()&&!logMute&&a.tgt&&t)rockVolley(gx,gy,a.radius); // no bow: a handful of thrown rocks (owner, Nov 29; looks only)
     else if(a.bow&&!logMute&&a.tgt&&t&&p8Own(CLS,a.id))arrowVolley(gx,gy,a.radius,at(a.dur,a),grounds[0]); // with a bow: up, then down on every tick (looks only)
-    burst(gx,gy,a.col,16,true);log(a.bow&&!hasBow()?'Rocks rain down on the area.':a.msg||'You consecrate the ground. Stand in it to heal; undead that step in burn.',a.col);if(a.tgt&&t)engage(t);}
+    burst(gx,gy,a.col,16,true);if(a.id==='consec'&&!logMute&&p8Own(CLS,'consec')){parts.length-=16;holyOpen(grounds[0],hitSize(a,mult))} /* the light runs out from his mace (js/anim.js) instead of sparks; still rolled, so the sim is unchanged */if(a.id==='fwall'&&!logMute&&p8Own(CLS,a.id)){parts.length-=16;fireWall(grounds[0],gx-player.x,gy-player.y,hitSize(a,mult),time)} /* real flames instead of sparks (looks only) */log(a.bow&&!hasBow()?'Rocks rain down on the area.':a.msg||'You consecrate the ground. Stand in it to heal; undead that step in burn.',a.col);if(a.tgt&&t)engage(t);}
   // Ranger's Spike Trap: set at your feet; the first mob to step in takes a big hit and bleeds. Two at most.
   else if(a.kind==='trap'){if(traps.length>=2)traps.shift();traps.push({x:player.x,y:player.y,t:60,dmg:abVal(a,'dmg')*mult,bleed:at(a.bleed,a)*mult,bleedT:a.bleedT||12,blast:a.blast||0,knock:a.knock||0,name:a.name});burst(player.x,player.y,a.col,8);log('You set a '+a.name+' at your feet. Lead a mob over it.','#cfc8b2');}
   // Magician's Detonate: the pet blows up. Fire hits hardest; Earth hits less but stuns.
@@ -908,8 +908,9 @@ function applyAbilityCore(a,t,fromHide){
     log(keep?'You drop to the ground. Everything but '+keep.def.name+' loses interest and walks home.':'You fall to the ground, feigning death.'+(n?' Your foes lose interest in you.':''),'#bdbdbd');}
   // Area: hits every mob around you. Depending on the ability it also stuns (Color Flash), freezes (Frost Nova),
   // hits undead harder (Divine Strike), heals you per mob hit (Dark Cleave) or heals a share of your max health (Blood Draw).
-  else if(a.kind==='cleave'){const hits=a.single?[player.target]:mobs.filter(m=>!m.dead&&dist(m,player)<=a.radius+pad(m)); /* Rending Blow: target only */burst(player.x,player.y-6,a.col,14);if(a.melee&&!a.mana&&p8Own(CLS,a.id))parts.length-=14;if(a.id==='nova'&&!logMute&&p8Own(CLS,'nova'))iceRing(player.x,player.y,a.radius,0,hitSize(a,mult)); /* a plain weapon swing throws no sparks off you (owner, Dec 15); still rolled, so the sim is unchanged */let healed=0,dealt=0;
+  else if(a.kind==='cleave'){const hits=a.single?[player.target]:mobs.filter(m=>!m.dead&&dist(m,player)<=a.radius+pad(m)); /* Rending Blow: target only */burst(player.x,player.y-6,a.col,14);if(a.melee&&!a.mana&&p8Own(CLS,a.id))parts.length-=14;if(a.id==='nova'&&!logMute&&p8Own(CLS,'nova'))iceRing(player.x,player.y,a.radius,0,hitSize(a,mult));const blood=a.id==='bdraw'&&!logMute&&p8Own(CLS,'bdraw')?[]:null;if(blood)parts.length-=14; /* a plain weapon swing throws no sparks off you (owner, Dec 15); still rolled, so the sim is unchanged */let healed=0,dealt=0;
     hits.forEach(m=>{if(rng()<resistChance(m)){floatText(m.x,m.y-18,a.melee?'MISS':'RESIST','#cfd6e0');engage(m);return}
+      if(blood)blood.push([Math.round(m.x),Math.round(m.y)]); // Blood Draw: a stream flies from here (looks only)
       // Sunder (Warrior fork): heavy on your target, light on the rest.
       const sx=a.mainX?(m===player.target?a.mainX:a.sideX):1;
       if(a.dmg){const v=Math.max(1,Math.round(abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-m.def.armor)*mult*sx*(a.undead&&isUndead(m)?a.undead:1)));dealt+=v;hitMob(m,v,'direct',a.name);
@@ -924,7 +925,8 @@ function applyAbilityCore(a,t,fromHide){
     if(a.root&&hits.length)log(hits.length+(hits.length===1?' enemy is':' enemies are')+' frozen in place.','#bfe6ff');
     if(a.healPct)healed+=dealt*a.healPct; // Crusader Strike (Paladin fork)
     if(a.drain&&hits.length)healed+=maxHP(L)*Math.min(a.drain[2],a.drain[0]+a.drain[1]*(hits.length-1)); // Blood Draw: a share of max health, more per mob near you (resisted mobs still count)
-    if(healed>0){const h=Math.round(healed);player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#b48cff')}}
+    if(healed>0){const h=Math.round(healed);player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#b48cff');if(blood&&blood.length)bloodHeal()}
+    if(blood&&blood.length){const z=hitSize(a,mult);bloodDraw(player,blood,z);netBlood(blood,z)}}
 }
 
 // Pink tricks (v0.121, Items lane): small extras from worn pinks (TRICKS in items.js), after an ability lands. Nothing here runs

@@ -153,7 +153,7 @@ function netTo(id,d){if(net.state!=='on'&&d.t!=='hi')return;d.f=net.myId;d.to=id
   if(net.role==='host'){const L=net.links.get(id);if(L)try{L.send(d)}catch(e){}}else if(net.host)try{net.host.send(d)}catch(e){}}
 // Host: to every guest standing in this area (the ones its monsters matter to).
 function netZone(d,except){if(net.role!=='host')return;d.f='h';peers.forEach(p=>{if(p.id!==except&&p.z===zoneId){const L=net.links.get(p.id);if(L)try{L.send(d)}catch(e){}}})}
-const RELAY={sh:1,s:1,c:1,say:1,hi:1,pa:1,soul:1,rs:1}; // rs: someone woke at the safe spot (teammate jump, below) // player-to-player messages the host passes on to everyone else
+const RELAY={sh:1,bd:1,s:1,c:1,say:1,hi:1,pa:1,soul:1,rs:1}; // rs: someone woke at the safe spot (teammate jump, below) // player-to-player messages the host passes on to everyone else
 // Host: a message from a guest. Stamp who sent it, pass it on if it's for someone else, then handle it.
 function hostIn(L,d){if(!d||!d.t)return;d.f=L.id;L.heardT=nowS();const p=peers.get(L.id);if(p){p.heardT=L.heardT;if(p.quiet){p.quiet=false;netStatus()}}
   if(d.t==='bye'){hostDrop(L.id,!d.away);return} // away: their page went to sleep (they may come back)
@@ -222,9 +222,15 @@ function peerUpsert(d){const id=d.f;if(!id||id===net.myId)return null;const cls=
     o.tx=q[1];o.ty=q[2];if(!(o.swT>0))o.dir=q[3]<0?-1:1;o.hp=q[4];o.maxhp=q[5]||1;o.charm=q[6]?1:0;o.pid=p.id;if(zoneChanged||Math.hypot(o.x-q[1],o.y-q[2])>48){o.x=q[1];o.y=q[2]}return o});
   // Their ground circles, totem, traps and Phantasm copy (Dec 10): drawn on your phone, looks only (the hits stay theirs).
   const okN=v=>typeof v==='number'&&isFinite(v);
-  p.grounds=(Array.isArray(d.gr)?d.gr.slice(0,3):[]).filter(g=>Array.isArray(g)&&okN(g[0])&&okN(g[1])).map(g=>({x:g[0],y:g[1],r:Math.min(80,Math.max(4,+g[2]||16)),col:typeof g[3]==='string'?g[3].slice(0,9):'#cfc8b2',totem:!!g[4],t:+g[5]||9}));
+  const old=p.grounds||[],dec0=p.dec,since=id=>p.pose&&p.pose.ab===id&&time-p.pose.t0<0.8?p.pose.t0:-99; // since: when they cast it, or long ago if you only just met
+  p.grounds=(Array.isArray(d.gr)?d.gr.slice(0,3):[]).filter(g=>Array.isArray(g)&&okN(g[0])&&okN(g[1])).map(g=>({x:g[0],y:g[1],r:Math.min(80,Math.max(4,+g[2]||16)),col:typeof g[3]==='string'?g[3].slice(0,9):'#cfc8b2',totem:!!g[4],t:+g[5]||9,hp:g[6],age:g[7],w:g}));
+  if(p8Own(p.cls,'consec'))p.grounds.forEach(g=>{if(!okN(g.hp)||!okN(g.age))return;const w=old.find(o=>o.holy&&o.x===g.x&&o.y===g.y&&o.t>=g.t-0.5); // Consecrate: the light runs out from their mace as it did on their phone (js/anim.js holyOpen)
+    if(w)g.holy=w.holy;else if(p.z===zoneId)holyOpen(g,Math.max(0,Math.min(1,g.hp)),p,g.age)});
+  // Their Flame Wall (g[6], g[7]: which way it runs, how big it burns): the same fire as on their phone, kept while it burns (js/anim.js).
+  p.grounds.forEach(g=>{const q=g.w;delete g.w;if(!okN(q[6])||!p8Own(p.cls,'fwall'))return;const o=old.find(o=>o.fire&&o.x===g.x&&o.y===g.y&&g.t<=o.t+0.3);
+    if(o)g.fire=o.fire;else fireWall(g,Math.cos(q[6]),Math.sin(q[6]),Math.max(0,Math.min(1,+q[7]||0)),since('fwall'))});
   p.traps=(Array.isArray(d.tr)?d.tr.slice(0,2):[]).filter(q=>Array.isArray(q)&&okN(q[0])&&okN(q[1])).map(q=>({x:q[0],y:q[1]}));
-  p.dec=Array.isArray(d.dc)&&okN(d.dc[0])&&okN(d.dc[1])?{pdec:1,p:p,x:d.dc[0],y:d.dc[1],dir:d.dc[2]<0?-1:1}:null;
+  p.dec=Array.isArray(d.dc)&&okN(d.dc[0])&&okN(d.dc[1])?{pdec:1,p:p,x:d.dc[0],y:d.dc[1],dir:d.dc[2]<0?-1:1}:null;if(p.dec)p.dec.t0=dec0&&dec0.x===p.dec.x&&dec0.y===p.dec.y&&dec0.t0>-99?dec0.t0:since('phantasm'); // t0: it slides out of them (js/anim.js ghostDraw)
   return p}
 // A player's picture: their class's rags look with their weapon and gear looks (same pictures as yours, built once and kept).
 function peerImg(r){const it=r.w&&ITEMS[r.w],wid=it&&WEAPON_LOOKS[it.wt]&&it.look&&CLASS_WEAPON[r.cls]?r.w:'',
@@ -252,6 +258,8 @@ function teamSong(kind){let x=0;if(net.state==='on')teamSongs().forEach(a=>{if(a
 // A small heal for every teammate `near` says yes to (Song of Mending, Consecrate).
 function netTeamHeal(name,h,near){if(net.state!=='on'||simState.busy)return;h=Math.max(1,Math.round(h));
   peersHere().forEach(p=>{if(!near(p))return;netTo(p.id,{t:'hl',h:h,n:name,q:1});if(p.hp<p.mhp)floatText(p.x,p.y-22,'+'+h,'#7dffa6',0,'small')})}
+// Blood Draw: where the enemies it hit stood (8 at most), so the others see the blood fly into you (js/anim.js bloodDraw). z: how big it looks.
+function netBlood(hits,z){if(net.state==='on'&&!simState.busy)netSend({t:'bd',h:hits.slice(0,8),hz:Math.round(z*100)/100})}
 // Someone's heal number, for the others (who: the healed player's id).
 function netShowHeal(who,h){if(net.state==='on'&&!simState.busy&&h>0)netSend({t:'sh',i:who,h:Math.round(h)})}
 
@@ -262,10 +270,10 @@ function netSendState(){const p=player,moving=p.tx!==null||joy.active||(settings
   netSend({t:'s',z:zoneId,x:Math.round(p.x*10)/10,y:Math.round(p.y*10)/10,d:p.dir,m:moving&&!p.sit?1:0,sit:p.sit?1:0,mt:riding()?1:0,dead:p.dead>0?1:0,hid:hidden()||p.fd>0?1:0,fd:p.fd>0?(p.fdStill?2:1):0,
     hp:Math.round(p.hp),mhp:Math.round(maxHP(p.lvl)),lv:p.lvl,cls:CLS,w:w&&ITEMS[w]?w:'',name:netName(),ch:inv.equip.chest||'',hd:inv.equip.head||'',oh:inv.equip.offhand||'',lg:inv.equip.legs||'',
     pt:[pet,pet2].filter(q=>q&&q.hp>0).map(q=>[q.img||'pet',Math.round(q.x),Math.round(q.y),q.dir<0?-1:1,Math.round(q.hp),Math.round(q.maxhp),q.charm?1:0]),
-    gr:grounds.map(g=>[Math.round(g.x),Math.round(g.y),Math.round(g.r),g.col,g.totem?1:0,Math.round(g.t*10)/10]), // your ground circles and totem (owner, Dec 10: teammates couldn't see them)
+    gr:grounds.map(g=>[Math.round(g.x),Math.round(g.y),Math.round(g.r),g.col,g.totem?1:0,Math.round(g.t*10)/10].concat(g.holy?[Math.round(g.holy.p*100)/100,Math.round((time-g.holy.t0)*100)/100]:g.fire?[Math.round(g.fire.a*100)/100,Math.round(g.fire.p*100)/100]:[])), // your ground circles and totem (owner, Dec 10: teammates couldn't see them)
     tr:traps.map(q=>[Math.round(q.x),Math.round(q.y)]),dc:decoy?[Math.round(decoy.x),Math.round(decoy.y),decoy.dir<0?-1:1]:0, // your Spike Traps and Phantasm copy, looks only
     bu:buffMask()||undefined,so:p.songs&&p.songs.length?p.songs:undefined,dt:dotsOut(), // shields that show, songs playing, your poisons (MP1)
-    c:p.cast&&!p.cast.a.melee?{n:p.cast.a.name,id:p.cast.a.id,col:p.cast.a.col,p:Math.min(1,p.cast.time/p.cast.a.cast),e:Math.round(p.cast.time*100)/100,ai:castAimed(p.cast.a)?1:0,su:castSu(p.cast.a),L:p.cast.a.cast,tx:p.cast.a.tgt&&p.cast.t&&p.cast.t!==p?Math.round(p.cast.t.x):undefined,ty:p.cast.a.tgt&&p.cast.t&&p.cast.t!==p?Math.round(p.cast.t.y):undefined}:0})} // tx, ty: where their target is, so an 8-direction cast aims at it on your screen too; e, ai, su, L: seconds in, aimed (offensive) or not, su 1 summon wave, 2 buff hold (older versions ignore it), and the whole cast time, for the cast hold others see
+    c:p.cast&&(!p.cast.a.melee||dullCast(CLS,p.cast.a.id))?{n:p.cast.a.name,id:p.cast.a.id,col:p.cast.a.col,p:Math.min(1,p.cast.time/p.cast.a.cast),e:Math.round(p.cast.time*100)/100,ai:castAimed(p.cast.a)?1:0,su:castSu(p.cast.a),L:p.cast.a.cast,tx:p.cast.a.tgt&&p.cast.t&&p.cast.t!==p?Math.round(p.cast.t.x):undefined,ty:p.cast.a.tgt&&p.cast.t&&p.cast.t!==p?Math.round(p.cast.t.y):undefined}:0})} // tx, ty: where their target is, so an 8-direction cast aims at it on your screen too; e, ai, su, L: seconds in, aimed (offensive) or not, su 1 summon wave, 2 buff hold (older versions ignore it), and the whole cast time, for the cast hold others see
 function netMsg(d){
   if(d.t==='hi'){const first=!peers.get(d.f),p=peerUpsert(d);if(!p)return;
     if(first){log('Group: '+p.name+' ('+(CLASSES[d.cls]?CLASSES[d.cls].name:d.cls)+') joined. Say hi from Menu → Group.','#9fd8ff');banner('Playing together',p.name+' is here');if(soul.list.length)netSoul(d.f)} // a newcomer sees your souls too
@@ -275,6 +283,7 @@ function netMsg(d){
   const p=peers.get(d.f);if(!p)return;
   if(d.t==='c'){if(peerHere(p))peerMove(p,d);return}
   if(d.t==='sh'){const q=d.i===net.myId?null:peers.get(d.i),h=Math.max(0,Math.min(99999,Math.round(+d.h||0)));if(q&&h&&peerHere(q))floatText(q.x,q.y-22,'+'+h,'#7dffa6',0,'small');return} // a teammate was healed
+  if(d.t==='bd'){if(peerHere(p)&&Array.isArray(d.h))bloodDraw(p,d.h.slice(0,8).filter(q=>Array.isArray(q)&&isFinite(+q[0])&&isFinite(+q[1])).map(q=>[+q[0],+q[1]]),+d.hz||0);return} // their Blood Draw: the streams fly into them
   if(d.t==='soul'){soulIn(p,d);return}
   if(d.t==='rs'){p.dead=false;p.deadT=null;jumpIn(p,d);return} // they woke (their next update says so too)
   if(d.t==='pa'){const o=p.pets&&p.pets[d.i|0];if(o&&peerHere(p)){const t={x:+d.x||0,y:+d.y||0};petLunge(o,t);burst(t.x,t.y-6,d.c||'#cfc8b2',3)}return} // their pet's swing
@@ -309,8 +318,10 @@ function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys){p.fightT=time;p.st
     if(phys)k=punchPose(p,k,main,p.cls,p.oh,P,!!d.sh); // bare hands: the same punch cycle and uppercut as yours (js/anim.js), counted per player
     if(d.mm&&P[d.mm]){k=d.mm;if(k==='fd')p.fdRise=!!d.fr}} // a Monk's own move (js/anim.js monkMove)
   const own=!phys&&d.ins&&spellMove(p.cls,d.mv||d.id);
+  if(own&&d.id==='stance')stompDust(p,p.cls);
   if(own&&d.id==='nova')iceRing(p.x,p.y,+d.cr||34,own[0],+d.hz||0);
   if(own){p.pose={k:'skill',t0:time,T:own,ab:d.mv||d.id,rel:own[0]};songHold(p,p.cls,d.mv||d.id,own);spellLight(p,castHoldPose(null,true,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0).cd)} // a spell with its own drawn move
+  else if(k==='cast'&&dullCast(p.cls,d.id))p.pose=dullPose(p.cls,d.id); // Bandage: he stands up
   else if(k==='cast'&&(P.cx||p8Casts(p.cls,d.id)))p.pose=castHoldPose(null,!!d.ins,!!d.ai,+d.gt||0,d.col||'#cfc8b2',!!d.bo,+d.su||0),p.pose.cd.id=d.id; // their cast hold (js/anim.js)
   else if(k)p.pose={k:k,t0:time,ab:phys&&(d.mv||d.id)||''}; // ab: their skill's own 8-direction move
   const tx=+d.tx,ty=+d.ty,hasT=isFinite(tx)&&isFinite(ty)&&d.tx!=null;
@@ -329,7 +340,9 @@ function peerMove(p,d){const main=!!d.mn,phys=!!d.ph;if(phys){p.fightT=time;p.st
   if(!phys&&k==='cast'&&d.ins&&!P.cx&&!p8Casts(p.cls,d.id))p.flash={t0:time,col:d.col||'#cfc8b2'}; // robe casters glow through their cast hold instead (render.js)
   // Sparks where you'd see them on the caster's own phone: on the monster for a root, fear, slow or sleep; on the pet for Detonate.
   if(d.px!=null&&isFinite(+d.px)&&isFinite(+d.py))burst(+d.px,+d.py-6,'#ff9a4a',22,true);
-  else if(!d.ml&&!d.bm){if(hasT)burst(tx,ty-6,d.col||'#cfc8b2',8,true);else burst(p.x,p.y-10,d.col||'#cfc8b2',6,true)}
+  else if(own&&d.id==='stance'){} // dust, no sparks
+  else if(own&&(d.id==='fwall'||d.id==='phantasm')){} // the flames and the sliding double come instead (js/anim.js)
+  else if(!d.ml&&!d.bm&&!(own&&(d.id==='consec'||d.id==='bdraw'))){if(hasT)burst(tx,ty-6,d.col||'#cfc8b2',8,true);else burst(p.x,p.y-10,d.col||'#cfc8b2',6,true)}
   if(A&&hasT&&(A.kind==='taunt'||A.kind==='mark'))floatText(tx,ty-26,A.kind==='taunt'?'TAUNT':'MARKED','#ffb37a');
   if(A&&A.kind==='song'&&(p.songs||[]).indexOf(A.id)<0)[0,1].forEach(i=>songNote(A,false,i*0.22,p)); // a new song: two notes
   if(!main)floatText(p.x,p.y-24,d.n,d.col||'#cfc8b2',false,'word')} // a caster's main attack shows no name, like a sword swing (owner, Dec 15)

@@ -506,31 +506,32 @@ function p8Aim(o,e,free){const q=o.pose;if(q.v)return;const hop=q.from&&!free&&(
 // bolt leaves from there. Heals, buffs and summons keep the way he faces. With no weapon his open hand does the same (arm.cxe). Which
 // frame plays when is js/anim.js (castHoldFrame, cxIdx), the same as every other caster. Looks only.
 const P8_TURN=0.12; // how far past the line between two directions (radians) the enemy goes before he turns, so he never flickers
-function p8Cast(e,moving){const o=e||player,c=o.cast,q=o.pose,G=(c||(q&&q.fi))&&p8Gear(e),id=c?(c.a?c.a.id:c.id):q&&q.cd&&q.cd.id||'',own=G&&G.A&&(!G.wid&&G.A.cse&&G.A.cse[id]||G.A.cs&&G.A.cs[id]),W=own||G&&G.A&&(!G.wid&&G.A.cxe||G.A.cx); // cs / cse: a spell with a cast bar drawn its own way, by ability id (same ten beats)
+function p8Cast(e,moving){const o=e||player,c=o.cast,q=o.pose,G=(c||(q&&q.fi))&&p8Gear(e),id=c?(c.a?c.a.id:c.id):q&&q.cd&&q.cd.id||'',own=G&&G.A&&(!G.wid&&G.A.cse&&G.A.cse[id]||G.A.cs&&G.A.cs[id]),W=own||G&&G.A&&(!G.wid&&G.A.cxe||G.A.cx); // cs / cse: a spell with a cast bar drawn its own way, by ability id (same ten beats, or its own list when it has at: when each beat starts, as a share of the bar)
   if(!W||(G.ol&&!p8Off(G.cls,G.A)))return null;
   let i,aimed,at=null;
-  if(c){const a=c.a;if(!e&&a.melee)return null;aimed=e?!!c.ai:castAimed(a);
-    i=e?castHoldFrame(time-(o.castT0==null?time:o.castT0),+c.L||(+c.p>0.05?(+c.e||0)/c.p:2),aimed,+c.su||0):castHoldFrame(c.time,a.cast,aimed,castSu(a));
+  if(c){const a=c.a;if(!e&&a.melee&&!own)return null;aimed=e?!!c.ai:castAimed(a);const L=e?+c.L||(+c.p>0.05?(+c.e||0)/c.p:2):a.cast;
+    const el=e?time-(o.castT0==null?time:o.castT0):c.time;
+    if(own&&own.at){i=0;while(i<own.at.length-1&&el/L>=own.at[i+1])i++}else i=castHoldFrame(el,L,aimed,e?+c.su||0:castSu(a));
     if(aimed)at=e?(c.tx!=null?[+c.tx,+c.ty]:null):a.tgt&&c.t&&!c.t.dead?[c.t.x,c.t.y]:null}
   else{i=cxIdx(o);if(i<0)return null;aimed=q.cd&&q.cd.aimed;if(aimed)at=q.at||null}
   let v=o.p8v||(o.dir<0?'sw':'se');
   if(at&&Math.hypot(at[0]-o.x,at[1]-o.y)>1){const an=Math.atan2(at[1]-o.y,at[0]-o.x),d=an-P8_KEYS.indexOf(v)*Math.PI/4;
     if(Math.abs(Math.atan2(Math.sin(d),Math.cos(d)))>Math.PI/8+P8_TURN||o._p8cx!==(c?1:2)&&!(o._p8cx===1&&!c))v=p8Dir(at[0]-o.x,at[1]-o.y)}
   o._p8cx=c?1:2;o.p8v=v;
-  const f=Math.floor((o.walk||0)*6)%4,leg=moving?(f===1?1:f===3?2:0):0,lk=G.lk,
+  const f=Math.floor((o.walk||0)*6)%4,leg=moving?(f===1?1:f===3?2:0):own&&(own.at||own.kn)?W.v[v].b[i].l||0:0,lk=G.lk,
     k='p8c|'+G.cls+(own?id:'')+'|'+v+i+leg+'|'+lk.chest+lk.head+lk.legs+'|'+G.wid+'|'+G.ol,P=IMG[k]||(IMG[k]=p8Swing(G,W,v,i,leg));
-  return{p8:1,faint:W.faint,im:P.im,ax:P.ax,blade:P.blade,beat:i,tip:o.dir<0?P.headL:P.head,head:o.dir<0?P.headL:P.head}}
+  return{p8:1,faint:W.faint,dull:W.dull,im:P.im,ax:P.ax,blade:P.blade,beat:i,tip:o.dir<0?P.headL:P.head,head:o.dir<0?P.headL:P.head}}
 function p8Own(cls,id){const D=P8_ON&&typeof PLAYER_DIRS!=='undefined'&&PLAYER_DIRS[cls];return !!(D&&D.arm.sk&&D.arm.sk[id])}
 function p8Pose(e,moving){const o=e||player,q=o.pose;if(typeof PLAYER_DIRS==='undefined'||!P8_ON||o.sit)return null;
   const cp=p8Cast(e,moving);if(cp)return cp;if(!o.cast)o._p8cx=0;
   const sh=!o.cast&&p8Sheath(o,e,moving);if(sh)return sh;if(!q||o.cast)return null;
-  const G=p8Gear(e),A=G&&G.A,W=A&&(!G.wid&&A.ske&&A.ske[q.ab]||A.sk&&A.sk[q.ab]||(q.k==='main'&&G.wid?A.sw:A.mv&&A.mv[q.k]));if(!W)return null; // sk: a skill's own move, by ability id (tools/player_dirs_skills.py)
+  const G=p8Gear(e),A=G&&G.A;let W=A&&(!G.wid&&A.ske&&A.ske[q.ab]||A.sk&&A.sk[q.ab]||(q.k==='main'&&G.wid?A.sw:A.mv&&A.mv[q.k]));if(!W)return null;if(W.no&&!G.ol)W=W.no; /* no: the same move with no shield on his arm */ // sk: a skill's own move, by ability id (tools/player_dirs_skills.py)
  let t=time-q.t0,i=0;if(t<0)return null;
   while(i<W.T.length&&t>=W.T[i])t-=W.T[i++];if(i>=W.T.length)return null;
   p8Aim(o,e,W.free);const v=W.turn?P8_KEYS[(P8_KEYS.indexOf(q.v)+W.turn[i])&7]:q.v; // turn: he spins, so many eighths round on each beat; free: from the way he already faces, not toward the target (Whirlwind)
   const f=Math.floor((o.walk||0)*6)%4,leg=moving?(f===1?1:f===3?2:0):W.v[v].b[i].l,lk=G.lk,
     k='p8s|'+G.cls+G.set+(G.lute||'')+'|'+q.k+(A.sk&&A.sk[q.ab]?q.ab:'')+'|'+v+i+leg+'|'+lk.chest+lk.head+lk.legs+'|'+G.wid+'|'+G.ol+'|'+(G.hip||''),P=IMG[k]||(IMG[k]=p8Swing(G,W,v,i,leg));
-  return{p8:1,im:P.im,ax:P.ax,blade:P.blade,beat:i,tip:o.dir<0?P.headL:P.head,head:o.dir<0?P.headL:P.head}}
+  return{p8:1,st:W.step?W.step[i]:0,im:P.im,ax:P.ax+(W.step?W.step[i]:0),blade:P.blade,beat:i,tip:o.dir<0?P.headL:P.head,head:o.dir<0?P.headL:P.head}} // step: pixels he stands back from the way he faces on each beat (Phantasm)
 // One layer onto the picture: an outline on empty pixels only, then the item (over the body, or only where it's empty).
 function p8Lay(P,pts,front){const had=new Set(P.keys());
   pts.forEach((c,k)=>[k+256,k-256,k+1,k-1].forEach(o=>{if(!had.has(o)&&!pts.has(o))P.set(o,'#0b0a0f')}));
@@ -548,7 +549,7 @@ function p8Lay(P,pts,front){const had=new Set(P.keys());
 //   s  [x, y] lean of the upper body               l  legs (0 stand, 1 / 2 steps, 3 = down on one knee or tucked up: lg,
 //   while he stands still; on the move his legs keep walking under the lowered body)
 //   tp rows 0-12 drawn just for this beat          lg rows 13-17 drawn just for this beat
-//   tw 1 = a wide trail (a big swing)
+//   tw 1 = a wide trail (a big swing)              tc [near, far] the trail's colours (Flame Wall's fire; steel without it)
 //   r, bt  how much of a long weapon shows past the fist / behind it (it slides through his hand)
 //   o  where his shield is for this beat [form, x, y, 1 in front, drop] (a bash), instead of arm.o
 //   w  [x, y, angle, 1 in front, 1 in its sheath]: the weapon resting somewhere else this beat (held with the shield while he throws)
@@ -556,6 +557,7 @@ function p8Lay(P,pts,front){const had=new Set(P.keys());
 //   ns 1 = leave out a bow's straight string (it's drawn bent in x)
 //   x  loose pixels on top [[x, y, '#colour'], ...] (a bowstring, an arrow), no outline; xb 1 = only where it's empty
 //   fr [x, y, rows]: the whole figure drawn for this beat, any size, its top-left at x, y (the Monk's kicks; o = his scroll)
+//   A skill may also have no: {T, v}, the whole move drawn for someone with no shield (Defensive Stance).
 //   k  [[x, y], ...] pixels that land on the enemy (a kicking leg), also drawn over an enemy standing in front of him
 function p8Swing(G,W,view,beat,leg){
   const{cls,D,A,wid,ol,lk}=G,SW=W.v[view],b=SW.b[beat],key=(x,y)=>(x+64)*256+y+64,[sx,sy]=b.s||[0,0],P=new Map(),
@@ -576,7 +578,7 @@ function p8Swing(G,W,view,beat,leg){
     if(ch){len=b.r;slide=[qx,qy]}
     if(b.t!=null)for(let i=0;i<=40;i++){const u=i/40,a=(b.d+(b.t-b.d)*(0.16+0.84*u))*Math.PI/180,x=fist[0]+Math.round(Math.sin(a)*len),y=fist[1]-Math.round(Math.cos(a)*len);
       let near=false;for(let p=-1;p<=1;p++)for(let q=-1;q<=1;q++)if(sword.has(key(x+p,y+q)))near=true; // a gap behind the blade, or it reads as a hook
-      if(!near){trail.set(key(x,y),u<0.5?'#a8a4b4':'#6e6a7a');
+      if(!near){trail.set(key(x,y),b.tc?b.tc[u<0.5?0:1]:u<0.5?'#a8a4b4':'#6e6a7a');
         if(b.tw&&u<0.75){const X=fist[0]+Math.round(Math.sin(a)*(len+1.4)),Y=fist[1]-Math.round(Math.cos(a)*(len+1.4));if(!sword.has(key(X,Y)))trail.set(key(X,Y),u<0.4?'#d8d4e0':'#8a8696')}}}}
   if(wid&&b.w){const it=ITEMS[wid],T=WEAPON_LOOKS[it.wt],L=T[it.look]||T[Math.min(4,it.look)],wp=weaponPal(cls,wid),R=new Map();
     // b.w[4]: put away, so the blade is in a dark leather sheath and only the hilt still shines
@@ -618,7 +620,7 @@ function p8Swing(G,W,view,beat,leg){
   return{im:im,ax:im.w>>1,blade:pic(B),head:[hx,hy],headL:[im.w-1-hx,hy]}}
 // The blades that cross an enemy right now: {p8bl, x, y} joins the depth sort just in front of that enemy.
 const p8Over=[];
-function p8Blades(ents){let n=0;const one=(o,e)=>{const q=o.pose;if(!q||q.from&&q.ab&&p8Own(e?e.cls:CLS,q.ab))return; /* a hop away lands on nobody */const s=p8Pose(e,false);if(!s||!s.beat)return;
+function p8Blades(ents){let n=0;const one=(o,e)=>{const q=o.pose;if(!q||q.from&&q.ab&&p8Own(e?e.cls:CLS,q.ab)||q.ab==='consec'||q.ab==='bdraw')return; /* a hop away, or a spell off the ground or his own chest, lands on nobody */const s=p8Pose(e,false);if(!s||!s.beat||s.dull)return;
     let m=e?null:player.target;if(e&&q.at)mobs.forEach(k=>{if(!k.dead&&!m&&Math.abs(k.x-q.at[0])<14&&Math.abs(k.y-q.at[1])<14)m=k});
     if(!m||m.y<=o.y||m.y-o.y>40||Math.abs(m.x-o.x)>40)return;
     const b=p8Over[n]||(p8Over[n]={});n++;b.p8bl=s;b.src=o;b.x=o.x;b.y=m.y+0.1;ents.push(b)};
@@ -1309,6 +1311,7 @@ function worldOut(){const o=worldOf;if(!o)return;worldOf=null;S=o.S;camX=o.x;cam
 // Does it stand still on whole pixels (a tree, a prop, a chest, a critter)?
 const isStill=e=>!!(e.tree||e.prop||e.kind==='chest!'||e.crPast||e.crSort),eb=[0,0,0,0];
 function entBox(e){if(e.tree){const m=e.obj&&(e.obj.swing||e.obj.kind==='stable')?10:0;eb[0]=e.b[0]-m;eb[1]=e.b[1]-m;eb[2]=e.b[2]+1+m;eb[3]=e.b[3]+1+m;return}
+  if(e.fireT){eb[0]=e.x-5;eb[1]=Math.floor(e.y)-24;eb[2]=e.x+6;eb[3]=Math.ceil(e.y)+3;return}
   let w=64,u=112;if(e===player||e.net||e.folk||e.p8bl){w=48;u=64}else if(e.def&&!e.def.boss&&!e.def.named&&IMG[e.def.img]){const im=IMG[e.def.img];w=(im.w>>1)+24;u=im.h+28}
   eb[0]=Math.floor(e.x)-w;eb[1]=Math.floor(e.y)-u;eb[2]=Math.floor(e.x)+w;eb[3]=Math.floor(e.y)+20;
   const lo=e===player&&leapOff(e);if(lo){eb[0]+=Math.min(0,lo.dx);eb[1]+=Math.min(0,lo.dy);eb[2]+=Math.max(0,lo.dx);eb[3]+=Math.max(0,lo.dy)}} // a Monk's leap starts back where he jumped from: that ground too, or he's cut off (flmDraw as well)
@@ -1428,9 +1431,9 @@ function renderFrame(){
   // Holy ground: a dotted gold ring on the floor that blinks out in its last 3 seconds.
   // Other players' circles, totems and traps in your area too (owner, Dec 10: a friend couldn't see the Shaman's totem).
   const gAll=grounds.filter(g=>!(g.show>time)),tAll=traps.slice();if(net.state==='on')peers.forEach(p=>{if(p.z!==zoneId)return;(p.grounds||[]).forEach(g=>gAll.push(g));(p.traps||[]).forEach(q=>tAll.push(q))});
-  gAll.forEach(g=>{if(g.t<3&&Math.floor(time*6)%2)return;lx.fillStyle=g.col;for(let a=0;a<48;a++){if((a+Math.floor(time*4))%4===0)continue;const an=a/48*Math.PI*2;lx.fillRect(Math.round(g.x+Math.cos(an)*g.r),Math.round(g.y+Math.sin(an)*g.r*0.6),1,1)}});
+  gAll.forEach(g=>{if(g.fire){fireGround(g);return}if(g.t<3&&Math.floor(time*6)%2)return;if(g.holy){holyDraw(g);return}lx.fillStyle=g.col;for(let a=0;a<48;a++){if((a+Math.floor(time*4))%4===0)continue;const an=a/48*Math.PI*2;lx.fillRect(Math.round(g.x+Math.cos(an)*g.r),Math.round(g.y+Math.sin(an)*g.r*0.6),1,1)}});
   // Venom Totem: a little carved post in the middle of its ring. Spike Traps: grey spikes on the ground.
-  fxo.forEach(f=>{if(f.k==='ice')iceDraw(f,true)}); // Frost Nova's far spikes, behind everyone (js/anim.js)
+  fxo.forEach(f=>{if(f.k==='ice')iceDraw(f,true);else if(f.k==='stomp')stompDraw(f,true)}); // Frost Nova's far spikes and the dust behind a stamping Warrior, under everyone (js/anim.js)
   gAll.forEach(g=>{if(!g.totem)return;const x=Math.round(g.x),y=Math.round(g.y);lx.fillStyle='#0b0a0f';lx.fillRect(x-2,y-9,4,10);lx.fillStyle='#6e4a2a';lx.fillRect(x-1,y-8,2,8);lx.fillStyle=Math.floor(time*3)%2?'#7a9a3a':'#9be37a';lx.fillRect(x-1,y-9,2,2)});
   tAll.forEach(tr=>{const x=Math.round(tr.x),y=Math.round(tr.y);lx.fillStyle='#8d8692';for(let i=-3;i<=3;i+=2)lx.fillRect(x+i,y-1-((i+3)%4?0:1),1,2);lx.fillStyle='#4a3b33';lx.fillRect(x-4,y+1,9,1)});
   // Trees in view join the depth sort (v0.30): whoever stands north of a trunk is drawn first, so the crown covers them.
@@ -1444,11 +1447,12 @@ function renderFrame(){
   if(A0&&A0.folkPast)for(const n of A0.folkPast)if(n.folk!=='wizard'||!(tutOn()||zoneId==='cross'&&A0.folk&&A0.folk.some(q=>q.folk==='wizard')))ents.push(n); // ED1: someone standing past a joined border (looks only)
   if(A0&&A0.chestPast)for(const c of A0.chestPast)ents.push(c);
   if(A0&&A0.joins)critPast(A0,ents);
-  if(pet)ents.push(pet);if(pet2)ents.push(pet2);if(decoy)ents.push(decoy);ents.push(player);peersHere().forEach(p=>{ents.push(p);(p.pets||[]).forEach(q=>ents.push(q))});if(net.state==='on')peers.forEach(p=>{if(p.dead&&p.z===zoneId)ents.push(p);if(p.dec&&p.z===zoneId)ents.push(p.dec)}); // fallen players lie where they fell (card A) // other players and their pets (multiplayer, js/net.js)
+  if(pet)ents.push(pet);if(pet2)ents.push(pet2);if(decoy)ents.push(decoy);ents.push(player);if(net.state==='on')peers.forEach(p=>{if(p.dec&&p.z===zoneId)ents.push(p.dec)}); /* before its owner, so it comes out from behind them */peersHere().forEach(p=>{ents.push(p);(p.pets||[]).forEach(q=>ents.push(q))});if(net.state==='on')peers.forEach(p=>{if(p.dead&&p.z===zoneId)ents.push(p)}); // fallen players lie where they fell (card A) // other players and their pets (multiplayer, js/net.js)
   if(A0){const tv=treesInView(A0);for(let i=0;i<tv.length;i++)ents.push(tv[i]);
     if(HB3_AREAS.has(A0.id))A0.chests.forEach(ch=>ents.push(ch._e||(ch._e={kind:'chest!',ch:ch,get x(){return ch.x},get y(){return ch.y}})));
     if(A0.crit&&HB3_AREAS.has(A0.id))A0.crit.forEach(c=>{if(c.st!=='gone'&&(CRIT_SORT[c.kind]||c.rock)){c.crSort=1;ents.push(c)}})}
   p8Blades(ents); // a sword landing on an enemy in front of its owner
+  for(let i=0;i<gAll.length;i++)if(gAll[i].fire)fireEnts(gAll[i],ents); // Flame Wall: each tongue stands in the depth order (js/anim.js)
   ents.sort(byY);
   flmMarkers(A0); // FL1: the flames on screen join the sort (flmDraw below)
   // A tree you (or your target) are behind fades so you never lose sight of the fight.
@@ -1468,7 +1472,7 @@ function renderFrame(){
       // Shadow under the feet: the feet column measured from the standing picture, mirrored when facing left.
       const sd=pp?player.dir:player.dir*WALK_FLIP; // standing/walking pictures are drawn mirrored (WALK_FLIP), poses aren't
       const i8=!pp&&!player.sit&&!(player.fd>0)&&!riding()&&p8Img(p8Face(player,moving)); // P8: the Warrior faces the way he walks
-      const fo=pp&&pp.p8?0:i8?(sd<0?-i8.fo:i8.fo):pim&&pim.fo||0;if(riding()&&!player.sit)shadow(player.x,player.y,rideView(moving)?9:14); /* narrower from the front or back */else shadow(Math.round(player.x)+lo.dx+(sd<0?-fo:fo),player.y+lo.dy,5);
+      const fo=pp&&pp.p8?-(pp.st||0):i8?(sd<0?-i8.fo:i8.fo):pim&&pim.fo||0;if(riding()&&!player.sit)shadow(player.x,player.y,rideView(moving)?9:14); /* narrower from the front or back */else shadow(Math.round(player.x)+lo.dx+(sd<0?-fo:fo),player.y+lo.dy,5);
       if(hidden())lx.globalAlpha=hideFade(player); // hidden Rogue draws see-through
       if(riding()&&!player.sit&&!(player.fd>0)){drawMounted(pim,moving);lx.globalAlpha=1}
       else if(pp)drawPose(moving&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,player.x+lo.dx,player.y+1+lo.dy-(lo.up||0),player.dir); // attack or cast pose (js/anim.js); legs keep walking
@@ -1501,7 +1505,7 @@ function renderFrame(){
         else{tx=Math.round(player.x)+player.dir*7;ty=Math.round(player.y)-8}
         const cw=CLASS_WEAPON[CLS];player.atkTip={x:tx,y:ty,p:(auE-(au.w||0))/(auraT(au)-(au.w||0)),col:cw&&cw[1]||'#ffd27a',tier:au.tier,w:au.w||0}}
       buffLook(player,buffMask());
-      if(player.cast&&player.cast.a.melee){lx.fillStyle=player.cast.a.col;const k=Math.floor(time*10)%4;lx.fillRect(Math.round(player.x)+5,Math.round(player.y)-15-k,1,1);lx.fillRect(Math.round(player.x)-5,Math.round(player.y)-13+k,1,1)}
+      if(player.cast&&player.cast.a.melee&&!(pp&&pp.dull)){lx.fillStyle=player.cast.a.col;const k=Math.floor(time*10)%4;lx.fillRect(Math.round(player.x)+5,Math.round(player.y)-15-k,1,1);lx.fillRect(Math.round(player.x)-5,Math.round(player.y)-13+k,1,1)}
       player.dir=dir0;
       return;
     }
@@ -1511,9 +1515,9 @@ function renderFrame(){
       // On their horse (M1): the same riding pictures as yours, their class and gear; their own front/back view.
       if(e.mt&&!e.sit&&!e.fd){shadow(e.x,e.y,rideView(e.moving,e)?9:14);if(net.quiet||e.quiet)lx.globalAlpha=0.5;drawMounted(im,e.moving,e,e.cls);lx.globalAlpha=1;e.castTip=e.atkTip=null;e.boltTip={x:Math.round(e.x)+e.dir*6,y:Math.round(e.y)-16};return}
       const i8=!e.sit&&!e.fd&&p8Img(p8Face(e,e.moving),e); // P8: a teammate's Warrior turns the same way yours does
-      shadow(Math.round(e.x)+(i8?i8.fo:e.dir<0?-fo:fo),e.y,5);if(e.hid&&!e.fd)lx.globalAlpha=hideFade(e);else if(net.quiet||e.quiet)lx.globalAlpha=0.5; /* a hidden Rogue is see-through to teammates too */
+      shadow(Math.round(e.x)+(i8?i8.fo:e.dir<0?-fo:fo)-e.dir*(e.p8st||0),e.y,5);if(e.hid&&!e.fd)lx.globalAlpha=hideFade(e);else if(net.quiet||e.quiet)lx.globalAlpha=0.5; /* a hidden Rogue is see-through to teammates too */
       const P0=im&&im.poses;if(e.fd)e.fdWas=1;else if(e.fdWas){e.fdWas=0;if(!e.dead)monkRise(e,P0,e.fdRise)} // a Monk's Feign Death: lying, then up (js/anim.js)
-      const pp=e.sit?null:e.fd&&P0&&P0.fdl?peerPose(e,im)||monkLie(e,P0):p8Pose(e,e.moving)||peerPose(e,im),mv=e.moving&&!e.sit; // their attack or cast pose (v0.172), legs keep walking
+      const pp=e.sit?null:e.fd&&P0&&P0.fdl?peerPose(e,im)||monkLie(e,P0):p8Pose(e,e.moving)||peerPose(e,im),mv=e.moving&&!e.sit;e.p8st=pp&&pp.st||0; // their attack or cast pose (v0.172), legs keep walking
       const dir0=e.dir,at=pp&&!pp.p8&&!e.cast&&e.pose&&e.pose.at;if(at&&at[0]!==e.x)e.dir=at[0]>e.x?1:-1; // same for a teammate: their attack faces what it hits
       if(pp)drawPose(mv&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,e.x,e.y+1,e.dir);else if(i8){const w8=walkFrame(i8,e.walk,mv);drawSprite(w8.im,e.x,e.y+1,1,0,false)}else drawSprite(wf.im,e.x,e.y+1,e.dir*WALK_FLIP,wf.bob,e.sit);lx.globalAlpha=1;
       // The staff tip (or hand) of the pose, for their channel glow and weapon aura, worked out the same way as yours.
@@ -1522,12 +1526,12 @@ function renderFrame(){
       const flE=e.flash?time-e.flash.t0:9;if(flE>=FLASH_T||e.cast)e.flash=null;
       e.boltTip=tipAt(6,10); // their spell bolts leave from here (js/anim.js spellBolt)
       const cdg=e.cast?null:castHoldGlow(e),cd=cdg!=null?e.pose.cd:null; // their cast hold's glow (js/anim.js)
-      e.castTip=null;if((e.cast||e.flash||cd)&&!e.sit){const q=tipAt(6,10);e.castTip={x:q.x,y:q.y,p:e.cast?Math.max(0,Math.min(1,e.cast.p||0)):cd?cdg:1-flE/FLASH_T,col:(cd||e.cast||e.flash).col||'#cfc8b2',tier:cd?cd.tier:1,pu:e.cast&&!e.cast.ai&&!e.cast.su&&e.castT0!=null?castPulse(time-e.castT0):1,faint:pp&&pp.faint,soft:!!(im&&im.soft)}}
+      e.castTip=null;if((e.cast||e.flash||cd)&&!e.sit&&!(pp&&pp.dull)){const q=tipAt(6,10);e.castTip={x:q.x,y:q.y,p:e.cast?Math.max(0,Math.min(1,e.cast.p||0)):cd?cdg:1-flE/FLASH_T,col:(cd||e.cast||e.flash).col||'#cfc8b2',tier:cd?cd.tier:1,pu:e.cast&&!e.cast.ai&&!e.cast.su&&e.castT0!=null?castPulse(time-e.castT0):1,faint:pp&&pp.faint,soft:!!(im&&im.soft)}}
       const auE=e.aura?time-e.aura.t0:9;if(auE>=AURA.t||e.cast)e.aura=null;
       e.atkTip=null;if(e.aura&&!e.sit){const q=tipAt(7,8);e.atkTip={x:q.x,y:q.y,p:auE/AURA.t,col:e.aura.col}}
       buffLook(e,e.bu);e.dir=dir0;return}
-    if(e.pdec){const im=peerImg(e.p);if(im){lx.globalAlpha=0.45;drawSprite(im,e.x,e.y+1,e.dir*WALK_FLIP,0,false);lx.globalAlpha=1}return} // another player's Phantasm copy
-    if(e===decoy){lx.globalAlpha=0.45;drawSprite(playerImg(),e.x,e.y+1,e.dir*WALK_FLIP,0,false);lx.globalAlpha=1;return}
+    if(e.pdec){const im=peerImg(e.p);if(im&&!ghostDraw(e,e.p,im)){lx.globalAlpha=0.45;drawSprite(im,e.x,e.y+1,e.dir*WALK_FLIP,0,false);lx.globalAlpha=1}return} // another player's Phantasm copy
+    if(e===decoy){if(ghostDraw(e,null,playerImg()))return;lx.globalAlpha=0.45;drawSprite(playerImg(),e.x,e.y+1,e.dir*WALK_FLIP,0,false);lx.globalAlpha=1;return}
     if(e===pet||e===pet2||e.rpet){const im=IMG[e.img||'pet']||IMG.pet,lo=petOff(e),ex=e.x+lo.dx,ey=e.y+lo.dy; // rpet: another player's pet; lo: its attack lunge
       if(e.img==='blade'){shadow(e.x,e.y,2);drawSprite(im,ex,ey-4+Math.round(Math.sin(time*3)),e.dir,0,false);return} // the sword floats
       shadow(e.x,e.y,Math.max(4,Math.round(im.w/2.4)));
@@ -1579,6 +1583,7 @@ function renderFrame(){
   // nudged by the leftover fraction so it moves as smoothly as the camera and the overlays stay stuck to it.
   const drawOne=(e,again)=>{ // again: it was painted small already this frame (a fade moves once)
     if(e.p8bl){const o=e.src,ox=snx(o)-Math.round(o.x),oy=sny(o)-Math.round(o.y);lx.translate(ox,oy);drawEnt(e);lx.translate(-ox,-oy);return} // a blade over an enemy moves with its owner
+    if(e.fireT){fireTongue(e);return}
     if(e.prop){if(!e.still){if(!again){const goal=(!(player.dead>0)&&behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*(1-Math.pow(0.8,fk));if(Math.abs(goal-e.a)<0.02)e.a=goal}lx.globalAlpha=e.a} // HB3: a prop on the area's sheet
       lx.drawImage(e.tree.c,e.sx,e.sy,e.w,e.h,e.px,e.py,e.w,e.h);if(e.eye)drawOrbEye(e);lx.globalAlpha=1;return}
     if(e.kind==='chest!'){drawChest(e.ch);return}
@@ -1647,7 +1652,7 @@ function renderFrame(){
   const ox=Math.floor(camX),oy=Math.floor(camY),DW=VW+2,DH=VH+2;
   // v0.72 (owner, Nov 21): the player no longer carries a light; you see by the world's own lights and ambient.
   // PLAYER_LIGHT = 1 brings the old glow back (radius 95) if dark spots turn out unreadable on the phone.
-  const ct=player.castTip,lights=(PLAYER_LIGHT?[{x:player.x,y:player.y-8,r:95,w:18}]:[]).concat(ct?[{x:ct.x,y:ct.y,r:ct.faint?6:6+(tierAt(GLOW_TIER.light,ct.tier)-6)*ct.p,w:0,steady:1}]:[],boltLights(),zl) // channel glow lights the ground around the caster
+  const ct=player.castTip,lights=(PLAYER_LIGHT?[{x:player.x,y:player.y-8,r:95,w:18}]:[]).concat(ct?[{x:ct.x,y:ct.y,r:ct.faint?6:6+(tierAt(GLOW_TIER.light,ct.tier)-6)*ct.p,w:0,steady:1}]:[],boltLights(),fireLights(gAll),zl) // channel glow lights the ground around the caster
     .map(l=>({x:Math.round(l.x),y:Math.round(l.y),r:Math.round(l.r*(l.c||l.steady?1:fl)),w:l.w,c:l.c})).filter(l=>l.x>camX-l.r&&l.x<camX+VW+l.r&&l.y>camY-l.r&&l.y<camY+VH+l.r);
   if(dark.width!==DW||dark.height!==DH){dark.width=DW;dark.height=DH}
   dg.globalCompositeOperation='source-over';dg.clearRect(0,0,DW,DH);dg.fillStyle='rgba('+(AT?AT.col:'0,0,0')+','+(1-amb)+')';dg.fillRect(0,0,DW,DH);

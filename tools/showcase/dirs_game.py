@@ -7,7 +7,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); CLS, WID, OH, TAG = sys.argv[1:5]; WID, OH = WID.strip('-'), OH.strip('-')
 DRAFT = sys.argv[5] if len(sys.argv) > 5 and sys.argv[5] != '-' else None; MOB = sys.argv[6] if len(sys.argv) > 6 else 'cskel'
-FAR, CASTS = int(os.environ.get('FAR', 0)), int(os.environ.get('CASTS', 1)); CALM = int(os.environ.get('CALM', 0))   # FAR: enemy this many px away (archers); CASTS: attacks in a row (combos); CALM: the Bard's lute walk only; SPELL: cast this ability id instead of the main attack (env); SONGS=smend,dirge: songs already playing (Crescendo needs one); PET: the class's first pet stands this many px away toward the enemy before each cast (Detonate needs one)
+FAR, CASTS = int(os.environ.get('FAR', 0)), int(os.environ.get('CASTS', 1)); CALM = int(os.environ.get('CALM', 0))   # FAR: enemy this many px away (archers); CASTS: attacks in a row (combos); CALM: the Bard's lute walk only; SPELL: cast this ability id instead of the main attack (env); SONGS=smend,dirge: songs already playing (Crescendo needs one); PET: the class's first pet stands this many px away toward the enemy before each cast (Detonate needs one); EVERY: frames between casts (28), longer for an effect that stays
 W, H = (int(x) for x in os.environ.get('BOX', '78x70' if FAR else '58x52').split('x')); N = int(os.environ.get('N', 34 if FAR else 6 + 28 * CASTS)); S = max(4, 700 // (2 * W)); w, h, s = 36, 36, 8   # BOX=84x80: a wider crop (area effects); N: frames filmed. Misses are off while filming (a leap that misses stays put)
 WALK = """([cls,wid,oh,W,H])=>{const out={},c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  for(const v of P8_KEYS){const im=p8Img(v,{cls:cls,w:wid,oh:oh,ch:'',hd:'',lg:'',fightT:window.CALM?null:time});out[v]=[im.steps[0],im,im.steps[1],im].map(q=>{g.fillStyle='#7a8a5c';g.fillRect(0,0,W,H);
@@ -18,10 +18,11 @@ FIGHT = """([mob,wid,oh,W,H,N,FAR])=>{const G=__game,P=G.player;simState.busy=tr
  for(const v in D){const[dx,dy]=D[v],n=Math.hypot(dx,dy);mobs.length=0;parts.length=0;floats.length=0;
   if(window.PLVL)P.lvl=window.PLVL;P.x=312;P.y=146;P.tx=null;P.pose=null;P.cds={};P.gcd=0;P.dead=0;P.p8v=v;P._p8x=null;P.target=null;P.cast=null;P.mp=999;P.dir=dx<0?-1:1;P.songs=(window.SONGS||'').split(',').filter(Boolean);
   const m=G.arenaMob(mob,7,0,0),r=FAR||reachOf(m)-0.5;m.hx=m.x=P.x+dx/n*r;m.hy=m.y=P.y+dy/n*r;m.maxhp=m.hp=9999;m.state='chase';m.dir=dx>0?-1:1;m.threat={p:999,pet:0};P.target=m;
+  const more=[];for(let k=1;k<=(window.MORE||0);k++){const an=Math.atan2(dy,dx)+k*Math.PI*2/(window.MORE+1),o=G.arenaMob(mob,7,0,0);o.ox=Math.cos(an)*22;o.oy=Math.sin(an)*20;o.maxhp=o.hp=9999;o.state='chase';o.dir=o.ox>0?-1:1;o.threat={p:999,pet:0};more.push(o)}const hold=()=>more.forEach(o=>{o.atk=99;o.hx=o.x=P.x+o.ox;o.hy=o.y=P.y+o.oy});hold();
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;out[v]=[];const seen=[],mx=dx/n*r/2,my=dy/n*r/2;let leap=null;const X0=P.x,Y0=P.y; // leap: a dash skill or a hop back travels to an enemy that stays put, filmed from where he started
-  const tick=()=>{m.atk=99;P.hp=maxHP(P.lvl);time+=1/30;update(1/30);if(leap){m.x=leap[0];m.y=leap[1]}else{m.x=P.x+dx/n*r;m.y=P.y+dy/n*r}render()};
+  const tick=()=>{m.atk=99;P.hp=maxHP(P.lvl);time+=1/30;update(1/30);hold();if(leap){m.x=leap[0];m.y=leap[1]}else{m.x=P.x+dx/n*r;m.y=P.y+dy/n*r}render()};
   for(let i=0;i<10;i++){P.gcd=9;tick()}floats.length=0;
-  for(let i=0;i<N;i++){if(i>=6&&(i-6)%28===0){P.gcd=0;P.cds={};{const A0=ABI[window.SPELL||loadout[0]];if(window.SET)Object.assign(A0,window.SET);if(A0.dash||A0.back)leap=[m.x,m.y];if(window.PET){raisePet(AB.find(b=>b.kind==='pet').pet);pet.x=P.x+dx/n*window.PET;pet.y=P.y+dy/n*window.PET;parts.length=0}cast(A0,true)}}tick();const q=p8Pose(null,false);if(i>=6)seen.push(q?q.beat:'-');
+  for(let i=0;i<N;i++){if(i>=6&&(i-6)%(window.EVERY||28)===0){P.gcd=0;P.cds={};{const A0=ABI[window.SPELL||loadout[0]];if(window.SET)Object.assign(A0,window.SET);if(A0.dash||A0.back)leap=[m.x,m.y];if(window.PET){raisePet(AB.find(b=>b.kind==='pet').pet);pet.x=P.x+dx/n*window.PET;pet.y=P.y+dy/n*window.PET;parts.length=0}cast(A0,true)}}tick();const q=p8Pose(null,false);if(i>=6)seen.push(q?q.beat:'-');
    g.drawImage(cv,Math.round((Math.round((leap?X0:P.x)+mx)-(W>>1)-camX)*S),Math.round((Math.round((leap?Y0:P.y)+my)-10-(H>>1)-camY)*S),W*S,H*S,0,0,W,H);out[v].push(c.toDataURL())}
   out[v+'_d']=seen.join('')+' '+P.p8v+' hit '+Math.round(m.maxhp-m.hp)}
  return out}"""
@@ -55,7 +56,8 @@ with sync_playwright() as p:
     try: pg.click('text=Play', timeout=1500)
     except Exception: pass
     pg.wait_for_timeout(800); pg.evaluate("()=>__game.enterZone('town')"); pg.wait_for_timeout(4000)
-    pg.evaluate('([c,s])=>{window.CALM=c;window.SPELL=s[0];window.SET=s[1]?JSON.parse(s[1]):null;window.SONGS=s[2];window.PET=s[3]}', [CALM, [os.environ.get('SPELL', ''), os.environ.get('SET', ''), os.environ.get('SONGS', ''), int(os.environ.get('PET', 0))]]); a = pg.evaluate(WALK, [CLS, WID, OH, w, h]); r = pg.evaluate(FIGHT, [MOB, WID, OH, W, H, N, FAR]); b.close()
+    pg.evaluate('n=>{window.MORE=n}', int(os.environ.get('MORE', 0)))   # MORE=2: that many extra enemies round him (area spells)
+    pg.evaluate('([c,s])=>{window.CALM=c;window.SPELL=s[0];window.SET=s[1]?JSON.parse(s[1]):null;window.SONGS=s[2];window.PET=s[3];window.EVERY=s[4]}', [CALM, [os.environ.get('SPELL', ''), os.environ.get('SET', ''), os.environ.get('SONGS', ''), int(os.environ.get('PET', 0)), int(os.environ.get('EVERY', 0))]]); a = pg.evaluate(WALK, [CLS, WID, OH, w, h]); r = pg.evaluate(FIGHT, [MOB, WID, OH, W, H, N, FAR]); b.close()
 print(CLS, {k: v for k, v in r.items() if k.endswith('_d')}, errs)
 im = lambda d: {v: [Image.open(io.BytesIO(base64.b64decode(f.split(',')[1]))).convert('RGB') for f in d[v]] for v in d if not v.endswith('_d')}
 a, r = im(a), im(r)

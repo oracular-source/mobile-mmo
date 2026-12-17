@@ -297,6 +297,7 @@ function boneEnd(f,x,y){sfxMove('bone_hit',{x:x,y:y}); // sound: it cracks and s
 function fxDraw(){
   fxo.forEach(f=>{
     if(f.k==='ice'){iceDraw(f,false);return}
+    if(f.k==='stomp'){stompDraw(f,false);return}
     if(f.k==='linger'){drawSprite(f.im,Math.round(f.x),Math.round(f.y)+1,f.dir,0,false);return}
     if(f.k==='crack'){const p=f.t/f.life;lx.fillStyle='#0e0b09';lx.globalAlpha=Math.max(0,1-p*p);
       f.seg.forEach(([cx,cy,len])=>{const n=Math.round(len*Math.min(1,p*4));for(let j=2;j<n;j++)lx.fillRect(Math.round(f.x+cx*j),Math.round(f.y+cy*j),1,1)});lx.globalAlpha=1}
@@ -327,7 +328,7 @@ function fxDrawLit(){
     boneGlow(bx,by,5+p*5,0.12+p*0.18);
     if(Math.random()<(0.3+p*0.5)*fk){const a=fr(0,6.3),r=fr(8,14);parts.push({x:bx+Math.cos(a)*r,y:by+Math.sin(a)*r,vx:-Math.cos(a)*r*2.5,vy:-Math.sin(a)*r*2.5,t:0,life:0.35,col:'#b48cff'})}
     drawBone(bx,by,(-0.6-p*0.7)*m.dir,12)}
-  fxo.forEach(f=>{if(f.k==='wake')wakeDraw(f);else if(f.k==='sink')sinkDraw(f);else if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='knife')knifeDraw(f);else if(f.k==='rvol')rockVolleyDraw(f);else if(f.k==='avol')arrowVolleyDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f);else if(f.k==='imp')impDraw(f);else if(f.k==='sbolt')boltDraw(f)});
+  fxo.forEach(f=>{if(f.k==='wake')wakeDraw(f);else if(f.k==='sink')sinkDraw(f);else if(f.k==='howl')howlDraw(f);else if(f.k==='rock')rockDraw(f);else if(f.k==='knife')knifeDraw(f);else if(f.k==='rvol')rockVolleyDraw(f);else if(f.k==='avol')arrowVolleyDraw(f);else if(f.k==='wnote')noteDraw(f);else if(f.k==='arrow')arrowDraw(f);else if(f.k==='imp')impDraw(f);else if(f.k==='sbolt')boltDraw(f);else if(f.k==='mote')moteDraw(f);else if(f.k==='blood')bloodDrawn(f)});
   fxo.forEach(f=>{
     if(f.k==='bone'){const pos=q=>{const p=Math.min(1,q/f.life);return[f.x0+(f.tx-f.x0)*p,f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*14]};
       const p=Math.min(1,f.t/f.life),[bx,by]=pos(f.t);
@@ -394,6 +395,7 @@ function leapOff(o){const p=o.pose,h=p&&p.from&&p.ab&&p8Own(o.cls||CLS,p.ab)&&PL
 const RSHOT=[0.13,0.16]; // a Ranger's bow shot: a longer draw so it can be seen, then the release (looks only; the hit is the same)
 // Which drawing a skill plays in 8 directions: its id, or a level 10+ upgrade's own (Whirlwind spins, plain Cleave doesn't).
 function skillMove(a){if(a.id==='cleave'&&a.threatX||a.id==='dstrike'&&a.radius>30)return 'whirl'; // Whirlwind, Divine Storm
+  if(a.id==='cleave'&&a.crack&&p8Own('warrior','sunder'))return 'sunder';if(a.id==='bash'&&a.sweep&&p8Own('warrior','sweep'))return 'sweep'; // Sunder: one heavy chop; Shield Sweep: the shield swung across his front
   if(a.kind==='song'&&a.id!=='discord')return 'strum'; // the Bard starts every song with one shared strum; Discord has its own, harsher
   return (a.id==='dstrike'||a.id==='dcleave')&&a.single?'heavy':a.id} // Crusader Strike, Rending Blow: one big hit
 // An instant spell with its own drawn move (Lay on Hands, Harm Touch, the Paladin's Taunt) plays that instead of the shared cast
@@ -422,6 +424,95 @@ function iceDraw(f,back){if(f.t<0)return;const C=['#12202f','#4f86c6','#9fd4f5',
   const N=Math.round(22+14*p),g=Math.min(1,f.t/0.5),out=1-(1-g)*(1-g); // the snow: quick out of the staff, slow and falling at the end
   if(f.t<0.75)for(let i=0;i<N;i++){if(f.t>0.45+(i%7)*0.045)continue;const a=i*2.4,rr=f.r*(0.25+(i*5%8)/8*0.75)*out,y=f.y+Math.sin(a)*rr*0.62;if(back!==(y<f.y))continue;
     lx.fillStyle=C[i%3?3:2];lx.fillRect(Math.round(f.x+Math.cos(a)*rr),Math.round(y-Math.sin(Math.PI*Math.min(1,f.t/0.7))*(3+i%4)),1,1)}}
+// Consecrate's holy ground (Paladin, Dec 16): the ring opens outward from where his mace touched instead of popping in, and a few motes
+// of light rise along its edge as it gets there. It grows with hitSize: just the ring when learned, at 50 more motes and a faint sun cross
+// lying in it. A flat light on the floor, under everyone. g: the ground circle; p: 0 to 1; o: the player, if not you; age: seconds since it started (a teammate's).
+const HOLY={open:0.4,life:0.75};
+function holyOpen(g,p,o,age){const q=(o||player).pose,c=o?o.cls:CLS,K=PLAYER_DIRS[c].arm,M=K.sk.consec,on=q&&q.ab==='consec'&&time-q.t0<1; // on: the move is playing
+  const armed=(p8Gear(o||null)||{}).wid,V=(!armed&&K.ske||K.sk).consec.v[q&&q.v||(o||player).p8v||'s'];
+  g.holy={p:p,t0:time-(age||0)+(on&&!o?M.fx:0),at:on&&V?V.at:[0,0]};
+  if(!(age>0.3))fxo.push({k:'mote',x:g.x,y:g.y,r:g.r,p:p,t:-0.25-(o&&age<0?-age:0),life:HOLY.life})}
+function holyDraw(g){const h=g.holy,e=time-h.t0;if(e<0)return;const k=Math.min(1,e/HOLY.open),s=1-(1-k)*(1-k),x=g.x+h.at[0]*(1-s),y=g.y+h.at[1]*(1-s);
+  const ring=(r,n,skip,c,a)=>{lx.globalAlpha=a;lx.fillStyle=c;for(let i=0;i<n;i++){if(skip&&(i+Math.floor(time*4))%4===0)continue;const an=i/n*Math.PI*2;lx.fillRect(Math.round(x+Math.cos(an)*r),Math.round(y+Math.sin(an)*r*0.6),1,1)}};
+  if(k<1){ring(g.r*s,64,0,'#fff3c4',1);if(s>0.3)ring(g.r*(s-0.2),48,0,g.col,0.6);if(s>0.55)ring(g.r*(s-0.45),32,0,g.col,0.3)} // light running outward, two fainter rings behind it
+  else ring(g.r,48,1,g.col,1);
+  if(h.p>0.15&&e>HOLY.open*0.6){const a=Math.min(1,(e-HOLY.open*0.6)/0.5)*(0.14+0.36*h.p),L=Math.round(g.r*(0.3+0.22*h.p)),Y=v=>Math.round(g.y+v*0.6),X=Math.round(g.x);lx.globalAlpha=a;lx.fillStyle='#ffd27a';
+    for(let i=-L;i<=L;i++){const w=Math.abs(i)>L-3?1:0;lx.fillRect(X+i,Y(0)-w,1,1+2*w)} // the cross, its arms flared at the ends
+    for(let j=Math.round(-L*0.6);j<=Math.round(L*0.6);j++){if(!j)continue;const w=Math.abs(j)>L*0.6-2?1:0;lx.fillRect(X-w,Y(0)+j,1+2*w,1)}
+    if(h.p>0.6)for(const[q,z]of[[1,1],[1,-1],[-1,1],[-1,-1]])for(let i=Math.round(L*0.35);i<=L*0.65;i++)lx.fillRect(X+q*i,Y(z*i),1,1)} // short rays between them
+  lx.globalAlpha=1}
+function moteDraw(f){if(f.t<0)return;const n=Math.round(5+7*f.p);for(let i=0;i<n;i++){const t=f.t-(i*5%4)*0.07;if(t<0||t>0.5)continue;
+    const a=(i+0.35)/n*Math.PI*2,x=Math.round(f.x+Math.cos(a)*f.r),y=Math.round(f.y+Math.sin(a)*f.r*0.6-t*(12+8*f.p)),h=t<0.3?2:1;
+    lx.fillStyle=t<0.22?'#fff3c4':'#ffd27a';lx.fillRect(x,y-h,1,h)}}
+// Blood Draw (Shadow Knight, Dec 16): from every enemy it hit a thin ragged stream of blood flies into him and arrives as his fist closes
+// on his chest (arm.sk.bdraw.land), which glows for a moment. Nobody hit, nothing drawn. One thin stream each when learned, two, the
+// first one thicker, at 50 (hitSize). src: him, or a teammate; hits: [[x,y],...] where the enemies stood. Looks only.
+function bloodDraw(src,hits,p){if(!hits.length||!p8Own(src===player?CLS:src.cls,'bdraw'))return;
+  fxo.push({k:'blood',src:src,h:hits.slice(0,8),p:Math.max(0,Math.min(1,p||0)),t:0,life:PLAYER_DIRS[src===player?CLS:src.cls].arm.sk.bdraw.land+0.3})}
+function bloodDrawn(f){const s=f.src,M=PLAYER_DIRS[s===player?CLS:s.cls].arm.sk.bdraw,land=M.land,p=f.p,tx=s.x,ty=s.y-9,n=p>0.4?2:1,N=Math.round(7+3*p),C=['#c0202c','#96141f','#640b16'];
+  const go=f.t/land; // the front of the stream: slow out of the body, fast at the end
+  f.h.forEach((q,i)=>{const x0=q[0],y0=q[1]-7,dx=tx-x0,dy=ty-y0,d=Math.hypot(dx,dy)||1,ux=-dy/d,uy=dx/d;
+    for(let j=0;j<n;j++){const bend=((i+j)%2?-1:1)*(3+1.5*p-j)+(d<16?1:0);
+      for(let k=N;k>=0;k--){const u0=Math.pow(Math.max(0,go-j*0.06),1.6)-k*0.075;if(u0<=0||u0>=1||(k*7+j*3+i)%5===3)continue; // gaps: ragged
+        const w=Math.sin(Math.PI*u0)*bend+((k+i)%3-1)*0.6,x=Math.round(x0+dx*u0+ux*w),y=Math.round(y0+dy*u0+uy*w),z=k<1+3*p*(j?0.4:1)?2:1;
+        lx.fillStyle=C[k<2?0:k<N*0.6?1:2];lx.fillRect(x,y,z,z)}}});
+  const e=f.t-land;if(e>=0){const gl=M.v[s.pose&&s.pose.v||s.p8v||'s'].gl;lx.globalAlpha=Math.max(0,1-e/0.3);gl.forEach(g=>{lx.fillStyle=g[2];lx.fillRect(Math.round(s.x)+g[0],Math.round(s.y)+g[1],1,1)});lx.globalAlpha=1}}
+// His heal number waits for the blood to arrive: the last floating number goes to moveFree's list.
+function bloodHeal(){if(logMute||!p8Own(CLS,'bdraw')||!player.pose||player.pose.t0!==time||!floats.length)return;moveHeld.push({at:time+PLAYER_DIRS[CLS].arm.sk.bdraw.land,z:zoneId,L:[[floats,floats.splice(-1)]]})}
+// ---------- Flame Wall in 8 directions (Art 1, Dec 16; was a round patch) ----------
+// As the Wizard's staff sweeps up, tongues of fire come out of the ground one after another along a line across the enemy's path,
+// lick for as long as the spell burns, and sink at the end. The line is the spell's width; what hurts is still the whole circle, so a
+// scorched outline of the true circle stays on the ground (round, not squashed: that is how the hits are measured). How tall the fire
+// is follows the damage (hitSize): knee high when learned, about waist to chest at 50. Each tongue is sorted with the characters, so
+// far ones are behind people and near ones in front; the near ones are kept low so the monsters in it can be seen. Looks only: kept on
+// the ground circle as g.fire, nothing in the rules reads it. Teammates get its direction and size with the circle (js/net.js).
+// Flame shape: a pear, widest a quarter of the way up, pale low down, red only at the rim, the tip bending the other way to the belly.
+const FIREW={gap:3.6,run:0.3,up:0.16,down:1.3};
+function fireWall(g,dx,dy,p,t0){const a=Math.atan2(dy,dx||(dy?0:player.dir)),ux=-Math.sin(a),uy=Math.cos(a),L=g.r-3,n=Math.floor(L*2/FIREW.gap)+1,T=[];
+  for(let i=0;i<n;i++){const q=i/(n-1)*2-1,s=i*37%11,row=i%2?1:-1,ex=Math.cos(a)*row*1.5,ey=Math.sin(a)*row*1.5; // two loose rows, so it has some depth
+    const x=Math.round(g.x+ux*q*L+ex),y=Math.round(g.y+uy*q*L+ey),near=y>g.y&&Math.abs(x-g.x)<9; // near: in front of whoever stands in the middle
+    T.push({fireT:1,x:x,y:y+0.5,s:s,at:i/(n-1)*FIREW.run,k:(0.72+(s%5)*0.09)*(near?0.6+0.2*(1-p):1)*(Math.abs(q)>0.9?0.8:1),g:g,h:0})}
+  g.fire={a:a,p:p,t0:t0,T:T}}
+const fireAge=g=>time-g.fire.t0-(g.show?g.show-g.fire.t0:0.2);
+// Every tongue's height right now; the ones that are up join the depth sort (js/render.js).
+function fireEnts(g,ents){const F=g.fire,age=fireAge(g),end=Math.min(1,g.t/FIREW.down),hi=5.6+4.6*F.p;
+  for(const q of F.T){const t=age-q.at;if(t<0)continue;const up=Math.min(1,t/FIREW.up),over=t<0.34?1+0.3*Math.sin(Math.PI*t/0.34):1; // a little taller as it bursts out
+    q.g=g;q.f=Math.floor(time*9+q.s);const fl=[0,1,0,-1,1,0,-1][(q.f*3+q.s)%7]*(0.5+0.5*F.p);q.h=Math.round(hi*q.k*up*over*Math.min(1,end*(0.8+q.s/22))+(end>0.3&&up===1?fl:0));if(q.h>0)ents.push(q)}}
+function fireTongue(q){const h=q.h,x=q.x,y=Math.floor(q.y),big=h>6?2:1;
+  for(let k=0;k<h;k++){const u=(k+0.5)/h,w=u<0.14&&big>1?1:u<0.5?big:u<0.72?big>1?1:(q.s+q.f)%2:0,sx=k?Math.round(Math.sin(q.f*1.3+q.s-u*3.4)*u*(big>1?1.7:1.1)):0,X=x+sx,Y=y-k;
+    lx.fillStyle=u<0.72?'#e0611f':'#b8401a';lx.fillRect(X-w,Y,w*2+1,1);
+    if(big>1&&w===2){lx.fillStyle='#b8401a';lx.fillRect(X+(q.s%2?2:-2),Y,1,1)}
+    if(u<0.62){const i=Math.max(0,w-1);lx.fillStyle='#ffb347';lx.fillRect(X-i,Y,i*2+1,1)}
+    if(u<0.36){lx.fillStyle='#ffe9a8';lx.fillRect(X,Y,1,1)}}
+  if(h>3&&(q.f+q.s)%4===0){lx.fillStyle='#ff8a3c';lx.fillRect(x+(q.s%3)-1,y-h-1-(q.f>>2)%2,1,1)}} // a pixel breaking off the tip
+// On the ground: the true circle as a ring of char with embers glowing in it, and the scorched strip the wall stands on.
+function fireGround(g){const F=g.fire,age=fireAge(g);if(age<0)return;const out=Math.min(1,g.t/0.8),n=Math.round(g.r*2.4),grown=Math.min(1,age/0.35);
+  for(let i=0;i<n*grown;i++){const k=i*7%5;if(k===1)continue;const a=F.a+Math.PI/2+i/n*Math.PI*2,hot=k===3||k===0;
+    lx.globalAlpha=out*(hot?0.6+0.3*Math.sin(time*4+i*2.1):0.65);lx.fillStyle=hot?'#e0611f':'#1d130e';lx.fillRect(Math.round(g.x+Math.cos(a)*g.r),Math.round(g.y+Math.sin(a)*g.r),k===2?2:1,1)}
+  for(const q of F.T){if(age<q.at)continue;lx.globalAlpha=0.5*out;lx.fillStyle='#1d130e';lx.fillRect(q.x-3,Math.floor(q.y),6,1);lx.fillRect(q.x-2,Math.floor(q.y)+1,3,1);
+    lx.globalAlpha=0.8*out;lx.fillStyle=(Math.floor(time*5)+q.s)%3?'#8e2a16':'#e0611f';lx.fillRect(q.x-1+(q.s%3),Math.floor(q.y)+1,1,1)}
+  lx.globalAlpha=1}
+// It lights the ground round it, two soft pools along the line (js/render.js lights).
+function fireLights(G){const L=[];for(const g of G){if(!g.fire)continue;const age=fireAge(g);if(age<0)continue;const F=g.fire,k=Math.min(1,age/0.3)*Math.min(1,g.t/FIREW.down);if(k<0.1)continue;
+    for(const s of[-1,1])L.push({x:g.x-Math.sin(F.a)*s*g.r*0.5,y:g.y+Math.cos(F.a)*s*g.r*0.5-4,r:(24+10*F.p)*(0.5+0.5*k),w:(18+12*F.p)*k})}return L}
+// ---------- Phantasm in 8 directions (Art 1, Dec 16) ----------
+// The Enchanter's double slides out of him, pale violet and see-through, in whatever pose he is in, to where the decoy stands
+// (that spot, and when monsters go for it, are the rules' and unchanged), then a violet shimmer runs up it and it's the decoy as
+// always. Returns true while it draws the double instead of the decoy. e: the decoy; o: another player, or nothing for you.
+const GHOST={go:0.3,shim:0.3};
+// His picture in violet: dark stays dark (so the outline still reads), light goes pale violet. Made once per picture.
+function ghostTint(im){if(im.gh)return im.gh;const c=document.createElement('canvas'),w=c.width=im.c.width,h=c.height=im.c.height,g=c.getContext('2d'),A=[[42,26,74],[150,112,214],[246,238,255]];
+  g.drawImage(im.c,0,0);const D=g.getImageData(0,0,w,h),d=D.data;for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const l=Math.min(1,(d[i]*0.35+d[i+1]*0.4+d[i+2]*0.25)/170)*2,k=l<1?0:1,u=l-k;for(let j=0;j<3;j++)d[i+j]=A[k][j]+(A[k+1][j]-A[k][j])*u}
+  g.putImageData(D,0,0);const f=document.createElement('canvas');f.width=w;f.height=h;const q=f.getContext('2d');q.translate(w,0);q.scale(-1,1);q.drawImage(c,0,0);return im.gh=Object.assign({},im,{c:c,f:im.f===im.c?c:f})}
+function ghostDraw(e,o,img){const cls=o?o.cls:CLS;if(!(e.t0>-99)||!p8Own(cls,'phantasm'))return false;const t=time-e.t0-PLAYER_DIRS[cls].arm.sk.phantasm.fx,w=o||player;
+  if(t<0)return true;if(t>=GHOST.go+GHOST.shim)return false;
+  if(t<GHOST.go){const q=t/GHOST.go,s=1-(1-q)*(1-q),pp=p8Pose(o,false),i8=pp?null:p8Img(w.p8v||(w.dir<0?'sw':'se'),o),one=(s,al)=>{const x=w.x+(e.x-w.x)*s,y=w.y+(e.y-w.y)*s;lx.globalAlpha=al;
+      if(pp)drawPose({im:ghostTint(pp.im),ax:pp.ax},x,y+1,w.dir);else if(i8)drawSprite(ghostTint(i8),x,y+1,1,0,false);else drawSprite(img,x,y+1,e.dir*WALK_FLIP,0,false)};
+    if(q>0.2)one(s*0.5,0.25);one(s,0.75);lx.globalAlpha=1;return true} // a fainter one trailing behind it
+  const q=(t-GHOST.go)/GHOST.shim,x=Math.round(e.x),y=Math.round(e.y),dir=e.dir*WALK_FLIP;lx.globalAlpha=0.45;drawSprite(img,e.x,e.y+1,dir,0,false);
+  lx.globalAlpha=0.7*(1-q);drawSprite(ghostTint(img),e.x,e.y+1,dir,0,false); // the violet drains out of it
+  for(let i=0;i<16;i++){const u=q*1.5-(i%4)*0.12;if(u<0||u>1)continue;lx.globalAlpha=1-u*0.7;lx.fillStyle=i%3?'#d8bcff':'#ffffff';lx.fillRect(x+[-7,7,-4,4,-1,-6,6,2,-2,5,-5,1,3,-3,8,-8][i],y-Math.round(u*19)-(i*5%6),1,i%2?2:1)}
+  lx.globalAlpha=1;return true}
 // A spell's own move lights the weapon's tip through its wind-up like any cast, when its drawing asks for it (sk[id].glow).
 // rel: the light peaks this many seconds in, when the wind-up is more than one beat (Detonate's closing fist); else after the first beat.
 function spellLight(o,cd){const p=o.pose,K=PLAYER_DIRS[o.cls||CLS].arm.sk[p.ab];if(K.glow){cd.r=K.rel||p.rel;p.cd=cd}}
@@ -437,6 +528,18 @@ function moveHold(w){if(!w||!player.pose||player.pose.t0!==time)return;
 function moveFree(){for(let i=moveHeld.length-1;i>=0;i--){const h=moveHeld[i];if(time<h.at&&zoneId===h.z)continue;moveHeld.splice(i,1);if(zoneId===h.z)h.L.forEach(([l,q])=>q.forEach(x=>l.push(x)))}}
 // id: a class with no shared cast hold can still have one spell drawn its own way (arm.cs: the Ranger's Salve).
 function p8Casts(cls,id){const D=P8_ON&&typeof PLAYER_DIRS!=='undefined'&&PLAYER_DIRS[cls];return !!(D&&(D.arm.cx||D.arm.cs&&D.arm.cs[id]))}
+// Bandage (arm.cs with dull: work done by hand, no magic): no light anywhere, and when the bar is full he just stands up (end: seconds
+// and beats). The same for a teammate. Null for every other cast.
+function dullCast(cls,id){const D=p8Casts(cls,id)&&PLAYER_DIRS[cls].arm.cs,W=D&&D[id];return W&&W.dull?W:null}
+function dullPose(cls,id){const W=dullCast(cls,id);return W&&{k:'cx',t0:time,T:W.end.T,fi:W.end.b,rel:0,cd:{id:id,aimed:false,su:0,dull:1,r:0}}}
+// Defensive Stance: dust kicked up where his boots and the shield's edge hit the ground (sk.stance.dust[view], from his feet), as they
+// land. Small brown puffs, low and quick; the far ones are drawn under everyone. No random rolls. o: you or a teammate.
+function stompDust(o,cls){const K=PLAYER_DIRS[cls].arm.sk.stance;fxo.push({k:'stomp',o:o,x:o.x,y:o.y,cls:cls,S:K.dust,t:-K.T[0],life:0.45})}
+function stompDraw(f,back){if(f.t<0)return;const o=f.o,C=['#a08c6c','#76664e','#564a3a'],p=f.t/f.life,out=1-(1-p)*(1-p);
+  if(!f.v){f.v=o.pose&&o.pose.ab==='stance'&&o.pose.v||o.p8v||'s';f.ol=!!(p8Gear(o===player?null:o)||{}).ol}
+  f.S[f.v].forEach((s,j)=>{if(s[2]&&!f.ol)return;const y0=Math.round(f.y)+s[1];if(back!==(y0<f.y))return;
+    for(let i=0;i<5;i++){if(p>0.6+(i*3%5)*0.09)continue;const d=[-1,-0.45,0.1,0.6,1.1][i],x=Math.round(f.x+s[0]+d*(2+4.5*out)),y=Math.round(y0-[0,2,3.2,1.2,0.2][i]*(0.4+0.9*out)),w=p<0.5&&i>0&&i<4?2:1; // a low heap that spreads
+      lx.fillStyle=C[Math.min(2,(p>0.5?1:0)+(i+j)%2)];lx.fillRect(x,y,w,w)}})}
 // Throw Stone: seconds from the button to the stone leaving his hand (his wind-up), and in the air (owner, Dec 15: a real stone, not a line).
 const STONE_WAIT=0.28,STONE_FLY=0.18;
 function animPlayer(a,t){if(logMute||!a)return;
@@ -461,6 +564,7 @@ function animPlayer(a,t){if(logMute||!a)return;
   // face: which side the target was on when this move started. The picture keeps facing it even if you're already running
   // the other way (owner, Dec 14: "I'll swing while I'm looking away"); the 8-direction swing picks its own view (p8Pose).
   const face=a.tgt&&t&&!t.dead&&Math.abs(t.x-player.x)>(k==='cast'?CAST_SLACK:0)?(t.x>player.x?1:-1):0;
+  const dull=k==='cast'&&dullPose(CLS,a.id);if(dull){player.pose=dull;player.flash=null;return} // Bandage
   if(k==='cast'&&!a.melee&&castPose(a,P)){if(player.pose){player.pose.face=face;if(a.tgt&&t&&t!==player)player.pose.at=[t.x,t.y]}return} // cast hold: raise, hold, release by spell type (looks only)
   player.pose={k:k,t0:time,T:k==='main'&&CLS==='ranger'&&weaponShown()?RSHOT:poseT(CLS,k)};
   player.pose.face=face;if(phys)player.pose.ab=skillMove(a); // ab: which skill, for classes whose skills each have their own 8-direction move (js/render.js p8Pose)
@@ -563,7 +667,7 @@ function cxIdx(o){const p=o.pose,T=p.T;let e=time-p.t0,i=0;if(e<0)return -1;
   if(i>=T.length)return -1;const f=p.fi[i],am=p.cd&&p.cd.aimed;return f<0?(am?CX_HOLD.aim[0]:castHoldFrame(CASTD.raise+e,0,false,p.cd&&p.cd.su)):f} // an instant offensive spell's hold: the quick tip, no shake
 // The staff-tip glow during the pose: builds through the raise and hold, holds at full on the release (a bolt takes it
 // with it after a moment; a heal's flare stays through the release) and fades on the way down. null = no glow.
-function castHoldGlow(o){const p=(o||player).pose;if(!p||!p.cd)return null;const r=p.cd.r;let e=time-p.t0;
+function castHoldGlow(o){const p=(o||player).pose;if(!p||!p.cd||p.cd.dull)return null;const r=p.cd.r;let e=time-p.t0;
   if(e<r)return 0.3+0.7*e/r;e-=r;if(p.cd.bolt)return e<0.05?1:null;
   if(e<CASTD.rel)return 1;e-=CASTD.rel;return e<CASTD.follow?1-e/CASTD.follow:null}
 // Channel glow (character lane, owner Nov 27): while a spell with a cast time charges, light gathers at the staff tip in the
