@@ -7,12 +7,25 @@
    "date": "2026-12-16",
    "lane": "art2",
    "tag": "Chapel cult, new looks",
-   "file": "v0.634-cult-round2.gif",
-   "title": "DRAFT round 2: the whole cult, your notes in",
-   "note": "Not in the game. Ashcaller: ash and embers whirl up out of his palm, no torch. Chanter: a bigger smoking incense burner, held clear of him. Mender: a flask of green healing light in place of the book. Summoner: both arms up with two wisps circling his crown. Deacon: keeps the hat, but a plain dark robe, a cream stole and a short scepter. Ashen Acolyte: redrawn, cracked open and burning from the hem up.",
+   "file": "v0.634-cult-acolyte-abc.gif",
+   "title": "PICK: the Ashen Acolyte, three new ideas",
+   "note": "Not in the game. The hole with fire is gone, and so is the idea that he is made of embers. A: a monk with a red-hot branding iron. In the game he is the one who burns a ring of fire under your feet, so you would see where it comes from. B: an empty robe with nobody in it, trailing off into smoke. C: a monk pouring ash out of a bowl.",
    "wide": true,
    "ask": [
-    "Anyone still not right? Say the number. Everyone else I'll call passed."
+    "A, B or C? I'd go A: it explains his fire ring. B looks great too, but it sits close to the Weeping Bride."
+   ]
+  },
+  {
+   "version": "v0.634",
+   "date": "2026-12-16",
+   "lane": "art2",
+   "tag": "Chapel cult, new looks",
+   "file": "v0.634-cult-round2.gif",
+   "title": "DRAFT round 2: the whole cult, your notes in",
+   "note": "Not in the game. Ashcaller: ash and embers whirl up out of his palm, no torch. Chanter: a bigger smoking incense burner, held clear of him. Mender: a flask of green healing light in place of the book. Summoner: both arms up with two wisps circling his crown. Deacon: keeps the hat, but a plain dark robe, a cream stole and a short scepter. Ashen Acolyte: redrawn from scratch, see the pick above; take A stands in here.",
+   "wide": true,
+   "ask": [
+    "Anyone in 1 to 6 still not right? Say the number. Everyone else I'll call passed."
    ]
   },
   {

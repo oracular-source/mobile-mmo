@@ -7,7 +7,7 @@ What tells them apart is the OUTLINE, not the colour (squint test: fill them bla
   zealot    short ragged robe, cape, legs, sickle out           ashcaller  tall bent hood, long cloak, a live ember over his palm
   chanter   round and wide, big shoulder cape, swinging censer  mender     bent over with a hump, bandaged face, flask of green light
   summoner  a crown of three lit candles, wisps circling it     deacon     tall gold-edged mitre, plain dark cassock, stole, scepter
-  Acolyte   tall, thin and pale, cracked and burning from the hem up
+  Acolyte   tall, pale and plain, a glowing branding iron
 ROUND 2 (owner, Dec 16 18:13): the censer and the mender's book didn't read (a 5 px book is just a box): the censer hangs clear of him at
 twice the size with smoke, the mender holds a lit flask. Two torches was one too many: the ashcaller whirls ash, the summoner has wisps.
 The deacon was "too samey" with Malrec: he keeps the hat, loses the gold-trimmed cloak and red robe, and the pole is a short scepter.
@@ -42,8 +42,15 @@ LOOK['summoner'] = [
     ".kBBkHaaadaaadkBbk.", "kCBbkHaadaaadadkBbk", "kCBbkHaadaaadadkBbk", "kBbkyyyyyyyyyyykbbk", ".kkkkkuukkkuukkkkk.", "......kk...kk......"]
 LOOK['deacon'] = [
     "..........kkk..........", ".........kyYyk.........", "........kyBYBok........", ".......kyBBYBBok.......", ".......kyBBYBBok.......", ".......kyyyYyyok.......", ".......kfffffffk.......", ".......kffefeffk.......", ".......kkfffffkk.......", "......kCBkfffkBbk......", ".....kCBBbkkkbBBbk.....", "....kCBBBwWdwWBBBbk....", "....kCBkawWdwWakBbk....", "....kkkHawWdwWadkbk....", ".....kkHawWdwWadkkk....", ".....kkrrrrrrrrrssk....", ".....kHaawWdwWaadk.....", ".....kHaawWdwWaadk.....", "....kHaaawWdwWaaadk....", "....kHadawWdwWadadk....", "....kHadayYdyYadadk....", "...kHaadaaadaaadaadk...", "...kDddDdddDdddDddDk...", "...kkkkuukkkkkuukkkk...", ".......kk.....kk......."]
-LOOK['acolyte'] = [
-    "..........kk.........", ".........kHak........", "........kHaadk.......", ".......kHaaadk.......", "......kHaaaaadk......", "......kHafffadk......", "......kafefefak......", "......kafffffdk......", "......kdafffadk......", ".....kHadafadadk.....", "....kHaadaaadaadk....", "...kHaaadagadaaadk...", "..kHaakdaagadkaaddk..", "..kHaakHagaadkkaadk..", ".kHaadkHagGaadkHaadk.", ".kHadkkHaaGgadkkHadk.", ".kdadkkHaaagGdkkdadk.", "..kgk.kHagaagdk.kgk..", "..gkg.kHaGgaadk.gkg..", "......kHaaGaadk......", ".....kadgdGgddDk.....", ".....kadGddgdGDk.....", "....kadgGdgdGgdDk....", "....kdgGgGdGgGgDk....", "....gGkgGkgGkgGkg....", ".....g.G.g..G.g......"]
+# The Acolyte, round 3 (owner, Dec 16 18:18: "I didn't really get why there was a hole in the robe with fire ... is he made of embers? ... I don't
+# really like the design either"): one idea you can name, no fire inside him. A = a monk with a branding iron (he is the one who burns a
+# ring under your feet, Ember Brand), B = an empty robe trailing off into smoke, C = a monk spilling ash from a burial urn.
+ACO = {}
+ACO['A'] = ACO['C'] = [
+    "........kkk........", ".......kHaak.......", "......kHaaadk......", ".....kHaaaaadk.....", ".....kHdddddak.....", ".....kafefefdk.....", ".....kafffffdk.....", ".....kdafffadk.....", "....kBBCdddBBbk....", "...kCBBBBBBBBBbk...", "...kbkBbkBkbBkbk...", "....kHaaaaaaadk....", "....kHaaaaaaadk....", "....kHrrrrrrrdk....", "....kHaaadaaadk....", "....kHaaadaaadk....", "....kHaadadaadk....", "....kHaadadaadk....", "...kHaaadadaaadk...", "...kHaaadadaaadk...", "...kHaadaaadaadk...", "...kDddDdddDddDk...", "....kkuukkkuukk....", "......kk...kk......"]
+ACO['B'] = [
+    "........kkk........", ".......kHaak.......", "......kHaaadk......", ".....kHaaaaadk.....", ".....kHfffffak.....", ".....kafefefdk.....", ".....kafffffdk.....", ".....kdfffffdk.....", "...kkHaadddaadkk...", "..kHaaaaaaaaaaadk..", ".kHaadkaaaaaakaadk.", ".kHadkkHaaaadkkadk.", ".kdddk.kHaadk.kdddk", ".kZkzk.kHaadk.kzkZk", "..Z.z...kaadk..z.Z.", ".......kaaadk......", "......kHaadk.......", ".....kaadZk........", "....kdaZzk.........", ".....ZzZz.Z........", "...zZ.Zz.z.........", "..z..z..Z.........."]
+LOOK['acolyte'] = ACO['A']
 GOLD = dict(y='#c9a227', Y='#f0d070', o='#7a5a1a')
 EXTRA = {'ashcaller': dict(a='#6a666c', H='#98929a', d='#45434b', t='#b0562c'), 'chanter': dict(a='#48427a', H='#6e66a6', d='#2c2850', t='#9a94b4'),
          'mender': dict(a='#56704e', H='#82a074', d='#374a34', t='#86987a', w='#d8cfb8', W='#a89c84', j='#58d878', J='#d8ffe0', B='#33342c', b='#1c1d18', C='#50523f'),
@@ -57,7 +64,7 @@ CENS = ["...n...", "..nNn..", ".nNNNn.", "nGgGgGn", "ngGgGgn", ".nnnnn.", "..nnn
 BELL = ["..o..", "..o..", ".nNn.", ".nNn.", ".nNn.", "nNNNn", "nnnnn"]
 VIAL = [".oo.", ".ww.", "wjjw", "wJjjw"[:4], "wjjw", ".ww."]
 WISP = ["..F..", ".FFF.", "FkWkF", "FWWWF", ".FFF."]
-TAKE = {'chanter': 'A'}                    # A = censer, B = handbell
+TAKE = {'chanter': 'A', 'acolyte': 'A'}                    # A = censer, B = handbell
 
 
 def grid(rows, w): return {(x - w // 2, y - len(rows) + 1): c for y, r in enumerate(rows) for x, c in enumerate(r) if c != '.'}
@@ -75,10 +82,10 @@ def arm(*p): return rim(Z.sleeve(*p))
 
 def frame(k, i):
     """One of 12 idle frames (0.16 s each): everyone breathes, and each does their own small thing."""
-    rows = LOOK[k]; h = len(rows); dn = int(i in (3, 4, 5, 6, 7, 8)); w = len(rows[0]); px = {}; f = i // 2 % 2
-    if k == 'acolyte':                                 # the cracks glow in a slow climb, the hem flickers
-        rows = [''.join({'g': 'gGg'[(y + i // 2) % 3], 'G': 'GgG'[(y + i // 2) % 3]}.get(c, c) for c in r) for y, r in enumerate(rows)]
-        rows = rows[:-2] + [q[1:] + q[0] if f else q for q in rows[-2:]]
+    rows = ACO[TAKE['acolyte']] if k == 'acolyte' else LOOK[k]; h = len(rows); dn = int(i in (3, 4, 5, 6, 7, 8)); w = len(rows[0]); px = {}; f = i // 2 % 2
+    if k == 'acolyte' and TAKE[k] == 'B':              # the smoke tail streams away under him
+        rows = [q if y < h - 5 else q[(i // 2 + y) % 3 // 2:] + q[:(i // 2 + y) % 3 // 2] for y, q in enumerate(rows)] + ['.' * w] * (3 + (i in (2, 3, 4, 5, 6)))
+        h = len(rows); dn = 0
     if k == 'summoner': rows = [r.replace('G', '1').replace('g', '2').replace('1', 'gG'[(y + f) % 2]).replace('2', 'Gg'[(y + f) % 2]) for y, r in enumerate(rows)]
     px.update(grid(breathe(rows, h - 6) if dn else rows, w)); T = -h + 1 + dn
     ph = i / 12 * 2 * math.pi
@@ -122,10 +129,18 @@ def frame(k, i):
         hx, hy = -10, T + 13; px.update(rim({(hx, y): 'o' for y in range(hy - 5, hy + 3)})); px.update(rim(stamp([".Y.", "yYy", "yry", "yYy", ".o."], hx - 1, hy - 10)))
         px.update(arm((-6, T + 12), (hx, hy)))
         if i in (9, 10): px[(hx, hy - 9)] = 'W'
-    if k == 'acolyte':                                 # round 2: his hem is on fire and he smokes from the shoulders
-        for j in range(5):
-            t = (j / 5 + i / 12) % 1; px.setdefault(((-9, 8, -6, 10, -10)[j] + round(math.sin(t * 6 + j) * 1.5), T + 12 - round(t * 13)), 'Z' if t < 0.5 else 'z')
-            px.setdefault(((-7, 7, -8, 6, 8)[j] + round(math.sin(t * 5 + j)), -2 - round(t * 12)), 'G' if t < 0.4 else 'g')
+    if k == 'acolyte' and TAKE[k] == 'A':              # the iron's ring glows white to orange and smokes
+        hx, hy = -10, T + 14; px.update(rim({(hx, y): 'L' if y < hy - 1 else 'o' for y in range(T + 5, hy + 5)}))
+        ring = ['.ggg.', 'g...g', 'g...g', 'g...g', '.ggg.'] if 3 < i < 9 else ['.gGg.', 'G...G', 'g...G', 'G...g', '.GgG.']
+        hot = stamp(ring, hx - 2, T); px.update(rim(hot)); px.update(arm((-5, T + 12), (-7, T + 14), (hx, hy)))
+        for j in range(3):
+            t = (j / 3 + i / 12) % 1; px.setdefault((hx + round(math.sin(t * 6 + j) * 1.6), T - 3 - round(t * 7)), 'Z' if t < 0.5 else 'z')
+        t = (i / 12) % 1; px.setdefault((hx - 3, T + 4 + round(t * 12)), 'G' if t < 0.4 else 'g')
+    if k == 'acolyte' and TAKE[k] == 'C':              # ash runs over the urn's lip and heaps by his feet
+        for y in range(T + 13, 0): px[(-7 - (y - T > 15), y)] = 'Zz'[(y + i) % 3 == 0]; px[(-8 - (y - T > 15), y)] = 'zZ'[(y + i) % 4 == 0]
+        for x, y in ((-12, 0), (-11, 0), (-10, 0), (-9, 0), (-8, 0), (-7, 0), (-6, 0), (-10, -1), (-9, -1), (-8, -1), (-7, -1)): px[(x, y)] = 'Zz'[(x + y) % 3 == 0]
+        urn = ['nnnnnnn', '.nNNNn.', 'nNNNNNn', 'nNNNNnn', '.nNNnn.', '..nnn..']; px.update(rim(stamp(urn, -6, T + 12)))
+        for q in ((-6, T + 15), (0, T + 16)): px[q] = 's'
     return {(x + W // 2 + 4, y + GY): c for (x, y), c in px.items()}
 
 
