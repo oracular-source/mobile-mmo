@@ -248,14 +248,23 @@ function slotLook(eq,sl){const id=eq&&eq[sl],it=id&&ITEMS[id];if(!it)return 0;
   if(it.rar==='named')return GEAR_MAKER[id]||it.zl||1;return it.rar==='rare'?(it.zl||1):0}
 // True when a weapon is drawn in your hand (an equipped weapon with a look, on a class that holds one; never the Monk).
 // Shields and armor buffs you can see on a body (Defensive Stance, Barkskin, Divine Aura, Mana Shield): the same specks on you
-// and on a teammate (MP1, owner Dec 15). The mask goes out with your state (js/net.js): 1 stance, 2 bark, 4 aura, 8 mana shield.
+// and on a teammate (MP1, owner Dec 15). The mask goes out with your state (js/net.js): 1 stance, 2 bark, 4 aura, 8 mana shield, 16-48 how many bones are left (Bone Shield), 64 his pet is on fire (Burnout).
 // Divine Aura's ring opens out of the Cleric's hands as he spreads his arms (arm.sk.aura, js/anim.js auraOpen), then stays as always.
-const buffMask=()=>{const b=player.buffs;return (b.stance>0?1:0)|(b.bark>0?2:0)|(b.aura>0?4:0)|(b.mshield>0?8:0)};
-function buffLook(e,m){if(!m)return;const x=Math.round(e.x),y=Math.round(e.y),t4=Math.floor(time*4);
+const buffMask=()=>{const b=player.buffs;return (b.stance>0?1:0)|(b.bark>0?2:0)|(b.aura>0?4:0)|(b.mshield>0?8:0)|(b.bones>0&&player.soakB==='bones'?Math.min(3,player.soakN)<<4:0)|(b.burnout>0?64:0)};
+// The half of a look that lies behind him, drawn just before he is.
+function buffBack(e,m){if(m&48&&p8Own(e===player?CLS:e.cls,'bones'))boneRing(e,m>>4&3,true)}
+// Divine Aura: the ring (wider and doubled as he grows) and, from the second step, the halo over his hood, both for as long as it lasts.
+const AURA_R=[[8,10,16],[10,12,48],[14,17,70]];
+function buffLook(e,m){if(!m)return;const own=id=>p8Own(e===player?CLS:e.cls,id),x=Math.round(e.x),y=Math.round(e.y),t4=Math.floor(time*4);
   if(m&1&&t4%2===0){lx.fillStyle='#c9a227';lx.fillRect(x-7,y-12,1,1);lx.fillRect(x+7,y-12,1,1)}
   if(m&2&&t4%4===0){lx.fillStyle='#a07850';lx.fillRect(x-6,y-10,1,1);lx.fillRect(x+6,y-6,1,1)}
-  if(m&4&&auraOpen(e)){const k=auraOpen(e);lx.fillStyle='#ffd27a';for(let a=0;a<16;a++){if((a+Math.floor(time*8))%2)continue;const an=a/16*Math.PI*2;lx.fillRect(Math.round(e.x+Math.cos(an)*8*k),Math.round(e.y-7+Math.sin(an)*10*k),1,1)}}
-  if(m&8&&t4%2===0){lx.fillStyle='#7dbbff';lx.fillRect(x-7,y-8,1,2);lx.fillRect(x+7,y-8,1,2)}}
+  if(m&4&&auraOpen(e)){const k=auraOpen(e),st=own('aura')?growStep(e,'aura'):0,[rx,ry,n]=AURA_R[st];
+    const ring=(q,c,o)=>{lx.fillStyle=c;for(let a=0;a<n;a++){if(st?(a+o+Math.floor(time*8))%5===0:(a+Math.floor(time*8))%2)continue;const an=a/n*Math.PI*2;if(q<1&&Math.sin(an)<-0.5)continue; /* room for the halo */lx.fillRect(Math.round(e.x+Math.cos(an)*rx*k*q),Math.round(e.y-7+Math.sin(an)*ry*k*q),1,1)}};
+    ring(1,'#ffd27a',0);if(st>1)ring(0.84,'#c98f3a',2);if(st&&k>0.9)haloDraw(e,st)}
+  if(m&48&&own('bones'))boneRing(e,m>>4&3,false);
+  if(m&8&&own('mshield'))bubbleDraw(e);else if(m&8&&t4%2===0){lx.fillStyle='#7dbbff';lx.fillRect(x-7,y-8,1,2);lx.fillRect(x+7,y-8,1,2)}}
+function haloDraw(e,st){const d=e.p8v==='e'?1:e.p8v==='w'?-1:0,x=Math.round(e.x)+d,y=Math.round(e.y)-19+(Math.sin(time*2.5)>0.6?-1:0),w=st>1?3:2; // a thin ring lying over his hood, floating a little
+  lx.fillStyle='#ffd27a';lx.fillRect(x-w,y,w*2+1,1);if(st>1){lx.fillRect(x-w-2,y-1,2,1);lx.fillRect(x+w+1,y-1,2,1);lx.fillStyle='#fff3c4';lx.fillRect(x-w,y-2,w*2+1,1)}}
 function weaponShown(){const w=inv.equip.weapon,it=w&&ITEMS[w];return !!(it&&WEAPON_LOOKS[it.wt]&&it.look&&CLASS_WEAPON[CLS])}
 // Off hand (character lane, owner Nov 28: what's in the off hand is a real item that shows and comes off). Which frame set
 // to draw: knights n (no shield) / plank (the base frames) / band (a blue or better shield: iron band); Rogue and Ranger n
@@ -1453,6 +1462,7 @@ function renderFrame(){
       const sd=pp?player.dir:player.dir*WALK_FLIP; // standing/walking pictures are drawn mirrored (WALK_FLIP), poses aren't
       const i8=!pp&&!player.sit&&!(player.fd>0)&&!riding()&&p8Img(p8Face(player,moving)); // P8: the Warrior faces the way he walks
       const fo=pp&&pp.p8?-(pp.st||0):i8?(sd<0?-i8.fo:i8.fo):pim&&pim.fo||0;if(riding()&&!player.sit)shadow(player.x,player.y,rideView(moving)?9:14); /* narrower from the front or back */else shadow(Math.round(player.x)+lo.dx+(sd<0?-fo:fo),player.y+lo.dy,5);
+      buffBack(player,buffMask());
       if(hidden())lx.globalAlpha=hideFade(player); // hidden Rogue draws see-through
       if(riding()&&!player.sit&&!(player.fd>0)){drawMounted(pim,moving);lx.globalAlpha=1}
       else if(pp)drawPose(moving&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,player.x+lo.dx,player.y+1+lo.dy-(lo.up||0),player.dir); // attack or cast pose (js/anim.js); legs keep walking
@@ -1499,6 +1509,7 @@ function renderFrame(){
       const P0=im&&im.poses;if(e.fd)e.fdWas=1;else if(e.fdWas){e.fdWas=0;if(!e.dead)monkRise(e,P0,e.fdRise)} // a Monk's Feign Death: lying, then up (js/anim.js)
       const pp=e.sit?null:e.fd&&P0&&P0.fdl?peerPose(e,im)||monkLie(e,P0):p8Pose(e,e.moving)||peerPose(e,im),mv=e.moving&&!e.sit;e.p8st=pp&&pp.st||0; // their attack or cast pose (v0.172), legs keep walking
       const dir0=e.dir,at=pp&&!pp.p8&&!e.cast&&e.pose&&e.pose.at;if(at&&at[0]!==e.x)e.dir=at[0]>e.x?1:-1; // same for a teammate: their attack faces what it hits
+      buffBack(e,e.bu);
       if(pp)drawPose(mv&&pp.legs?{im:pp.legs[wf.leg||0],ax:pp.ax}:pp,e.x,e.y+1,e.dir);else if(i8){const w8=walkFrame(i8,e.walk,mv);drawSprite(w8.im,e.x,e.y+1,1,0,false)}else drawSprite(wf.im,e.x,e.y+1,e.dir*WALK_FLIP,wf.bob,e.sit);lx.globalAlpha=1;
       // The staff tip (or hand) of the pose, for their channel glow and weapon aura, worked out the same way as yours.
       const tipAt=(dx0,dy0)=>{if(pp&&pp.tip){const pim=mv&&pp.legs?pp.legs[wf.leg||0]:pp.im,dx=Math.round(e.x)-(e.dir<0?pim.w-1-pp.ax:pp.ax),dy=Math.round(e.y+1)-pim.h+(pp.by||0)+(pim.by||0);
@@ -1515,8 +1526,10 @@ function renderFrame(){
     if(e===pet||e===pet2||e.rpet){const im=IMG[e.img||'pet']||IMG.pet,lo=petOff(e),ex=e.x+lo.dx,ey=e.y+lo.dy; // rpet: another player's pet; lo: its attack lunge
       if(e.img==='blade'){shadow(e.x,e.y,2);drawSprite(im,ex,ey-4+Math.round(Math.sin(time*3)),e.dir,0,false);return} // the sword floats
       shadow(e.x,e.y,Math.max(4,Math.round(im.w/2.4)));
+      const bo=e.rpet?peers.get(e.pid):player,fire=bo&&(e.rpet?bo.bu&64:player.buffs.burnout>0)&&p8Own(e.rpet?bo.cls:CLS,'burnout');if(fire)petFire(bo,{x:ex,y:ey},im.w,true); // Burnout: fire round its feet, the far side behind it
       if(im.steps){const mv=e._lw!==e.walk;e._lw=e.walk;drawSprite(walkFrame(im,e.walk,mv).im,ex,ey+1,e.dir,0,false)} // new pets step their legs, standing still when idle
       else drawSprite(im,ex,ey+1,e.dir,Math.floor(e.walk*6)%2,false);
+      if(fire)petFire(bo,{x:ex,y:ey},im.w,false);
       if(e.charm&&Math.floor(time*3)%2===0){lx.fillStyle='#ff9de2';const hy=Math.round(e.y-im.h-3);lx.fillRect(Math.round(e.x)-1,hy,1,1);lx.fillRect(Math.round(e.x)+1,hy,1,1);lx.fillRect(Math.round(e.x),hy+1,1,1)} // little heart over a charmed mob
       return}
     if(e.folk){shadow(e.x,e.y,5);drawFolk(e);return}

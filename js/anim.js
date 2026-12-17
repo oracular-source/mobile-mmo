@@ -584,7 +584,7 @@ function stompDraw(f,back){if(f.t<0)return;const o=f.o,C=['#a08c6c','#76664e','#
 // One small effect each, instead of the stock sparks. They start small at the level the spell is learned and grow in two steps up to the
 // level cap (selfStep 0, 1, 2). Looks only, no rolls; nothing happens unless the move is drawn (arm.sk[id]). o: you or a teammate.
 function selfStep(o,id){const a=clsAb(o.cls||CLS,id),l=a&&a.lvl||1,q=((o===player?player.lvl:+o.lv||l)-l)/Math.max(1,LEVEL_CAP-l);return q>=1?2:q>=0.4?1:0}
-const SELF_LIFE={blink:0.3,mshield:0.62,shroud:0.5,bones:1.25};
+const SELF_LIFE={blink:0.3,mshield:0.01,shroud:0.5,bones:0.01}; // Mana Shield and Bone Shield stay on him instead (bubbleDraw, boneRing)
 // n: how many stock sparks were just thrown (still rolled, so the sim is unchanged; taken back here). from: where a blink left from.
 // wait: a teammate's effect waits for the move here; yours is held back by moveWait.
 function selfSpell(o,id,n,from,wait){if(!p8Own(o.cls||CLS,id))return;if(n)parts.length-=n;if(logMute)return;const W=PLAYER_DIRS[o.cls||CLS].arm.sk[id],f={k:'self',id:id,o:o,x:o.x,y:o.y,st:selfStep(o,id),t:wait?-(W.fx||0):0,life:SELF_LIFE[id]};
@@ -598,12 +598,6 @@ function selfDraw(f,back,lit){if(f.t<0)return;const t=f.t,st=f.st,o=f.o,x=Math.r
   if(f.id==='blink'){if(!lit)return;const one=(X,Y,q,al)=>{if(q<0||q>=1)return;const im=f.im,w=Math.max(0,Math.round(9*(1-q*q))),c=im.w>>1;lx.globalAlpha=al;lx.drawImage(im.c,c-w,0,w*2+1,im.h,Math.round(X)-w,Math.round(Y)+1-im.h+im.by,w*2+1,im.h);lx.globalAlpha=1};
     one(f.x,f.y,t/0.2,0.5+0.1*st);const to=f.to;if(!to)return;const dx=to.x-f.x,dy=to.y-f.y;if(st>1)one(f.x+dx*0.5,f.y+dy*0.5,(t-0.04)/0.16,0.35);
     if(st)for(let i=0;i<3+st;i++){const u=(i+1)/(4+st),q=t-u*0.14;if(q<0||q>0.14)continue;px(Math.round(f.x+dx*u),Math.round(f.y+dy*u)-8+(i%2?2:-2),q<0.07?'#f0faff':'#7dbbff')}return}
-  // Mana Shield: one thin blue line runs up round him from the ground as the orb goes up, stands a moment and fades into the two small
-  // ticks that show it's on (buffLook). First only the two sides; then it closes over his head; then a second short line of shine inside it.
-  if(f.id==='mshield'){if(!lit)return;const up=Math.min(1,t/0.18),al=t<0.3?1:Math.max(0,1-(t-0.3)/0.32),top=[0.62,1,1][st];lx.globalAlpha=al*0.9;
-    for(let k=0;k<=22;k++){const u=k/22;if(u>up*top||k%7===5)continue;const a=u*Math.PI,X=Math.round(Math.sin(a)*10),Y=Math.round(-9+Math.cos(a)*12),c=u>up*top-0.12&&t<0.2?'#e8f8ff':'#7dbbff';px(x-X,y+Y,c);if(X)px(x+X,y+Y,c)}
-    if(st>1)for(let k=0;k<4;k++){const a=Math.PI*(0.62+k*0.07);if(0.62+k*0.07<up)px(x-Math.round(Math.sin(a)*8),y-9+Math.round(Math.cos(a)*10),'#cfeaff')}
-    lx.globalAlpha=1;return}
   if(lit)return;
   // Grave Shroud: a low ring of grave dust pushed out from under him as he drops. Grows wider, then two thin wisps rise out of it.
   if(f.id==='shroud'){const p=t/f.life,out=1-(1-p)*(1-p),n=6+st*2,C=['#8fa384','#6c7a66','#4b5449'];
@@ -611,14 +605,35 @@ function selfDraw(f,back,lit){if(f.t<0)return;const t=f.t,st=f.st,o=f.o,x=Math.r
       px(X,Y,C[Math.min(2,(p>0.45?1:0)+i%2)],p<0.5?2:1,p<0.5&&i%2?2:1)}
     if(st>1&&!back)for(const s of[-1,1])for(let k=0;k<3;k++){const q=p*1.5-0.2-k*0.08;if(q<0||q>1)continue;lx.globalAlpha=0.8*(1-q);px(Math.round(f.x+s*8+Math.sin(q*5+k)*1.5),Math.round(f.y-2-q*13),'#a8bc9c',1,2);lx.globalAlpha=1}
     return}
-  // Bone Shield: three bones, one for each hit it takes, come up out of the ground round him, go round him once and fade. Small
-  // finger bones first, then longer ones. The far ones pass behind him.
-  if(f.id==='bones'){const up=Math.min(1,t/0.16),al=Math.max(0,Math.min(1,(f.life-t)/0.25)),n=3+st;lx.globalAlpha=al;
-    for(let i=0;i<3;i++){const a=i*2.094+0.5+t*5,s=Math.sin(a);if(back!==(s<0))continue;const m=i%2?-1:1,X=x+Math.round(Math.cos(a)*11),Y=y-Math.round(1+6*up)+Math.round(s*4),P=[];
-      for(let k=0;k<n;k++)P.push([k,-k]);P.push([-1,0],[0,1],[n-1,-n],[n,1-n]); // a slanted shaft with two knuckles at each end
-      for(const[u,v]of P)px(X+m*(u-(n>>1))-1,Y+v,'#0b0a0f',3,1),px(X+m*(u-(n>>1)),Y+v-1,'#0b0a0f',1,3);
-      for(const[u,v]of P)px(X+m*(u-(n>>1)),Y+v,s<0?'#a89f88':u>=n-1?'#f6f0dc':'#d8d0b8')}
-    lx.globalAlpha=1}}
+  // Bone Shield: the hit that used one up breaks it: five chips where it was. a: the broken bone's place in the ring (boneRing).
+  if(f.id==='chip'&&!back){const p=t/f.life;for(let i=0;i<5;i++){const a=i*1.3+f.a;px(Math.round(f.x+Math.cos(a)*9*p),Math.round(f.y+Math.sin(a)*5*p-6*p+14*p*p),i%2?'#f6f0dc':'#a89f88',p<0.4&&i<2?2:1)}}}
+// ---------- Looks that stay for as long as the spell does (owner, Dec 16: "keep the mana shield around him", the bones "give a visual on
+// what's going on", "keep a fire going around the pet") ----------
+// Drawn by buffLook and the pet's own drawing (js/render.js), the same for a teammate. selfSince: seconds since the spell's move let its
+// effect out, less than 0 while he's still winding up, a big number long after. ringPts: the pixels of a true circle, each once.
+function selfSince(o,id){const q=o.pose;return q&&q.ab===id?time-q.t0-PLAYER_DIRS[o===player?CLS:o.cls].arm.sk[id].fx:99}
+const RINGS={};
+function ringPts(R){if(RINGS[R])return RINGS[R];const L=new Map();for(let a=0;a<=R;a++){const b=Math.round(Math.sqrt(R*R-a*a));if(b<a)break;for(const[p,q]of[[a,b],[b,a]])for(const sx of[-1,1])for(const sy of[-1,1])L.set(p*sx+','+q*sy,[p*sx,q*sy])}return RINGS[R]=[...L.values()]}
+// Mana Shield: a round bubble, closed from the ground up as his orb goes round. A thin line when learned; then a second line inside it and
+// the first hint of a fill; at the top a thick rim, a light fill and a shine, and he still reads through it. It flares when it takes a hit.
+function bubbleDraw(o){const t=selfSince(o,'mshield');if(t<0)return;const st=selfStep(o,'mshield'),R=12,x=Math.round(o.x),y=Math.round(o.y)-8,up=Math.min(1,t/0.25),hit=time-(o.msHit||-9)<0.18,new_=t<0.35?1:0,C='#7dbbff';
+  const ring=(r,al)=>{lx.globalAlpha=al;for(const[a,b]of ringPts(r)){if((r-b)/(2*r)>up)continue;const g=Math.cos(Math.atan2(b,a)-time*1.4)>0.94;lx.fillStyle=hit||g?'#e8f8ff':C;lx.fillRect(x+a,y+b,1,1)}};
+  if(st&&up===1){lx.fillStyle=C;lx.globalAlpha=(st>1?0.17:0.08)+(hit?0.12:0);for(let b=1-R;b<R;b++){const w=Math.round(Math.sqrt(R*R-b*b))-1;if(w>0)lx.fillRect(x-w,y+b,w*2+1,1)}}
+  ring(R,new_||hit?1:st?0.85:0.7);if(st)ring(R-1,st>1?0.65:0.3);if(st>1)ring(R-2,0.28);
+  if(st>1&&up===1){lx.globalAlpha=0.7;lx.fillStyle='#e8f8ff';for(const[a,b]of[[-7,-6],[-6,-7],[-5,-8],[-8,-4]])lx.fillRect(x+a,y+b,1,1)}
+  lx.globalAlpha=1}
+// Bone Shield: one bone for each hit it still takes, going round him. n: how many are left; a used one leaves its gap. back: the far half.
+const boneAng=i=>i*2.094+0.5+time*2.2;
+function boneRing(o,left,back){const t=selfSince(o,'bones');if(t<0)return;const up=Math.min(1,t/0.16),n=3+selfStep(o,'bones'),x=Math.round(o.x),y=Math.round(o.y),px=(X,Y,c,w,h)=>{lx.fillStyle=c;lx.fillRect(X,Y,w||1,h||1)};
+  for(let i=0;i<left;i++){const a=boneAng(i),s=Math.sin(a);if(back!==(s<0))continue;const m=i%2?-1:1,X=x+Math.round(Math.cos(a)*11),Y=y-Math.round(1+6*up)+Math.round(s*4),P=[];
+    for(let k=0;k<n;k++)P.push([k,-k]);P.push([-1,0],[0,1],[n-1,-n],[n,1-n]); // a slanted shaft with two knuckles at each end
+    for(const[u,v]of P)px(X+m*(u-(n>>1))-1,Y+v,'#0b0a0f',3,1),px(X+m*(u-(n>>1)),Y+v-1,'#0b0a0f',1,3);
+    for(const[u,v]of P)px(X+m*(u-(n>>1)),Y+v,s<0?'#a89f88':u>=n-1?'#f6f0dc':'#d8d0b8')}}
+function boneBreak(o,i){if(logMute||!p8Own(CLS,'bones'))return;const a=boneAng(i);fxo.push({k:'self',id:'chip',o:o,a:a,x:o.x+Math.cos(a)*11,y:o.y-7+Math.sin(a)*4,t:0,life:0.35})}
+// Burnout: small flames walk round the pet's feet for as long as it's fired up. Four low ones when learned, then more and taller.
+function petFire(o,P,w,back){if(selfSince(o,'burnout')<0)return;const st=growStep(o,'burnout'),n=[4,6,8][st],r=Math.max(6,w*0.5+1),C=['#fff0b8','#ffb347','#ff7a2a','#b8401a'];
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2+time*1.6,s=Math.sin(a);if(back!==(s<0))continue;const f=Math.floor(time*9+i*5),h=2+st+[0,1,0,2,1][(f*3+i)%5],X=Math.round(P.x+Math.cos(a)*r),Y=Math.round(P.y+s*3);
+    for(let k=0;k<h;k++){const c=h<2?1:Math.min(3,Math.round(k*3/(h-1)));lx.fillStyle=C[c];lx.fillRect(X+(k>1&&(f+i)%2?1:0)-(k===0&&st?1:0),Y-k,k===0?(st?3:2):k===1&&st>1?2:1,1)}}}
 // Throw Stone: seconds from the button to the stone leaving his hand (his wind-up), and in the air (owner, Dec 15: a real stone, not a line).
 const STONE_WAIT=0.28,STONE_FLY=0.18;
 function animPlayer(a,t){if(logMute||!a)return;

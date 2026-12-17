@@ -1900,3 +1900,6 @@ FPS2. **Fights on his PC (Firefox, RX 6800, 1440p, 180 Hz): take two live v0.650
 - v0.626 Art 2: the Weeping Bride in 8 directions with longer claws; every undead monster done (M8, owner)
 - v0.627 Sound: all Zone 1 music redone, 2 to 4 minutes each; new songs for Wolfwood and the rat tunnel, an organ at the chapel, a darker graveyard (MUS1, owner)
 - **v0.605** **A guest's stuns, roots and sleeps always stick; what teammates can't see, audited** (Code, MP1): see the card. Lay on Hands shows a whole number.
+- v0.629 Art 2: the Weeping Bride's claws come out and swipe in one fast motion (BRIDE1, owner)
+- v0.628 Code: the PC layout is live for everyone with a mouse; hover a spell or item to see what it does, Shift for more (UI3, owner); a file that fails to download is fetched again or says so, instead of a dead Play button (LOAD1, owner's crash); you can walk under the smith's awning (AWN1, owner); Code's board trimmed to what's open
+- **v0.606** **An FPS counter in the minimap's corner; talks close when you walk away, start over, and never repeat in the chat** (Code, FPS1, TLK1, owner): see the cards.

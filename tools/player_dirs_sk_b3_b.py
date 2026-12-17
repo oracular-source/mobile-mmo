@@ -3,7 +3,7 @@ He never turns to the target (free), and self = his own light instead of the sto
   bark     Barkskin (Druid, arm.sk / ske): crook lifted, then planted at his side as he sinks into the ground behind one folded arm;
            bark grows up his robe from the hem, he stands up tall in it, and it flakes off. No crook: both arms crossed on his chest.
   aura     Divine Aura (Cleric): the mace goes in his belt; palms together, hood bowed, then both arms open low and wide,
-           palms up, and the gold ring opens out of them (js/anim.js auraOpen). From the second step a thin halo over his hood.
+           palms up, and the gold ring opens out of them (js/anim.js auraOpen). The halo over his hood and the ring are drawn by the game (js/render.js buffLook), for as long as it lasts.
   canni    Cannibalize (Shaman): spear leaned back out of the way, totem held low against him, then drawn out to arm's length with
            one thin red thread of life running from his chest into it; the thread ends and the totem shines mana blue.
            Nothing in that hand: his open hand draws it out. (Venom Totem lifts it overhead and slams it down.)
@@ -34,6 +34,7 @@ def body(top, lg, s):
     for y, r in enumerate(top + lg):
         for x, c in enumerate(r):
             if c != '.': P[(x + (s[0] if y < 13 else 0), y + (s[1] if y < 13 else 0))] = c
+            if c != '.' and y == 12 and s[1] < 0: P[(x, 12)] = c     # standing tall: the game stretches this row to close the gap
     return P
 
 
@@ -46,12 +47,13 @@ CROSS = {'s': ((2, 11), (8, 10)), 'se': ((2, 11), (9, 10)), 'sw': ((2, 11), (7, 
 
 
 def grow(P, low, keep, skip):
-    """Bark on the robe from row low down: upright ridges with gaps and knots, light on the left like everything else. Few plates
-    when learned, closed up by the last step. keep 1 = all of it, 2 = flaking off."""
+    """Bark on the robe from row low down: upright ridges with gaps and knots, light on the left like everything else. Only a few
+    plates round the skirt when learned, up to the chest at the second step, everything but his eyes at the top (owner, Dec 16). keep 1 = all of it, 2 = flaking off."""
     o = []
     for (x, y), c in sorted(P.items()):
-        if y < low or c not in 'HnNdyGLh' or (x, y) in skip: continue
-        k = (x * 5 + (y // 3) * 7 + x * (y // 3)) % 8; ridge = (x + (y // 3 % 2)) % 3; step = 0 if k < 4 else 1 if k < 6 else 2
+        cloth = c in 'HnNdyGLh' and y >= low and (x, y) not in skip
+        if not cloth and not (c in 'HnNdyGLhsSo' and (y >= low or low <= 9)): continue     # his head and hands too, but only at the top step (never the eyes)
+        k = (x * 5 + (y // 3) * 7 + x * (y // 3)) % 8; ridge = (x + (y // 3 % 2)) % 3; step = 2 if not cloth or y < 8 else 0 if k < 3 and y >= 11 else 1 if k < 5 else 2
         if keep == 2 and (x * 3 + y * 5) % 4: continue
         o.append([x, y, DARK if ridge == 2 or (y % 3 == 2 and k % 3 == 0) else LITE if ridge == 0 else MID] + ([step] if step else []))
     return o
@@ -105,12 +107,7 @@ BELT = {'s': [2, 9, 198, 0], 'se': [2, 9, 198, 0], 'sw': [2, 9, 198, 0], 'e': [5
 PRAY = {'s': (6, 8), 'se': (7, 9), 'sw': (5, 7), 'e': (11, 11), 'w': (3, 3)}
 WIDE = {'s': ((2, 10), (-2, 9), (12, 10), (15, 9), ('face', 15, 10, 1)), 'se': ((2, 10), (-2, 10), (12, 10), (15, 8), ('face', 15, 9, 1)), 'sw': ((2, 10), (-2, 8), (12, 10), (15, 10), ('face', 15, 11, 1)),
         'e': ((5, 10), (2, 10), (11, 10), (14, 8), ('edge', 14, 10, 0)), 'w': ((2, 10), (-1, 8), (9, 10), (11, 10), ('face', 11, 11, 1)),
-        'n': ((12, 10), (15, 9), (2, 10), (-2, 9), ('rim', -1, 10, 0)), 'ne': ((12, 10), (15, 8), (2, 10), (-2, 10), ('rim', -1, 11, 0)), 'nw': ((12, 10), (15, 10), (2, 10), (-2, 8), ('sliver', -1, 9, 0))}
-
-
-def halo(v, s, full):
-    dx = {'e': 1, 'w': -1}.get(v, 0); y = -3 + s[1]; o = [[x + dx, y + 1, GOLD, 1] for x in range(5, 10)] if full else [[x + dx, y + 1, GOLD, 1] for x in range(6, 9)]
-    return o + ([[4 + dx, y, GOLD, 2], [10 + dx, y, GOLD, 2]] + [[x + dx, y - 1, PALE, 2] for x in range(5, 10)] if full else [])
+        'n': ((12, 10), (15, 9), (2, 10), (-2, 9), ('rim', -4, 10, 1)), 'ne': ((12, 10), (15, 8), (2, 10), (-2, 10), ('rim', -4, 11, 1)), 'nw': ((12, 10), (15, 10), (2, 10), (-2, 8), ('sliver', -4, 9, 1))}
 
 
 def aura(D):
@@ -134,7 +131,7 @@ def aura(D):
             R, L = add(R_SH[v], s), add(L_SH[v], s); rr, ll = add(r, (0, i)), add(l, (0, i)); hr, hl = (v == 'w'), (v == 'e')
             b = beat([R, re, near(re, rr)], None, 0 if hr or not fr else 1, hr, [L, le, near(le, ll)], 0 if hl or not fr else 1, hl, s, p=palm(rr), p2=palm(ll), w=w[:], tp=N if fr else T[:8] + ["..kHnNnnnnNdk.."] * 2 + ["..kHyyyyyyyNk.."] + T[11:])
             b['o'] = [sh[0], sh[1], sh[2] + i, sh[3], 0]
-            if lit: b['x'] = [[q[0] + j, q[1] - 1, c] for q in (rr, ll) for j, c in ((0, PALE), (1, GOLD))] + halo(v, s, lit == 2)
+            if lit: b['x'] = [[q[0] + j, q[1] - 1, c] for q in (rr, ll) for j, c in ((0, PALE), (1, GOLD))]
             return b
         o[v] = {'top': T, 'top2': N if fr else T, 'b': [pray((0, 0)), pray((0, 1)), wide((0, 0), 1, 1), wide((0, -1), 2, 0), wide((0, 0), 0, 1)]}
         for b in o[v]['b']:

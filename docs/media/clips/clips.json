@@ -1,15 +1,161 @@
 [
  {
+  "version": "v0.655",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.655-mshield9-wizard-attack.gif",
+  "title": "DRAFT round 2: Wizard, Mana Shield at level 9, when you learn it, true speed",
+  "note": "A true circle now, and it stays round him the whole time. It flares when it takes a hit."
+ },
+ {
+  "version": "v0.655",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.655-mshield12-wizard-attack.gif",
+  "title": "DRAFT round 2: Wizard, Mana Shield, second look, from about level 12, true speed",
+  "note": "A second line inside the first, and it starts to fill in."
+ },
+ {
+  "version": "v0.655",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.655-mshield16-wizard-attack.gif",
+  "title": "DRAFT round 2: Wizard, Mana Shield at level 16, true speed",
+  "note": "Thick rim, filled in, a small shine. He still reads through it.",
+  "ask": [
+   "Good to go at all three levels? I recommend yes."
+  ]
+ },
+ {
+  "version": "v0.655",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.655-mshield16-wizard-attack-slow.gif",
+  "title": "DRAFT round 2: Wizard, Mana Shield at level 16, slowed",
+  "note": ""
+ },
+ {
+  "version": "v0.655",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.655-bark8-druid-attack.gif",
+  "title": "DRAFT round 2: Druid, Barkskin at level 8, when you learn it, true speed",
+  "note": "Just a few plates round the skirt. The bark only shows while he casts, under a second, then it flakes off and his gear shows again."
+ },
+ {
+  "version": "v0.655",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.655-bark16-druid-attack.gif",
+  "title": "DRAFT round 2: Druid, Barkskin at level 16, true speed",
+  "note": "Covers all of him, head and hands too. Same here: it flakes off at the end of the cast.",
+  "ask": [
+   "Ready with both looks? I recommend yes."
+  ]
+ },
+ {
+  "version": "v0.655",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.655-bark16-druid-attack-slow.gif",
+  "title": "DRAFT round 2: Druid, Barkskin at level 16, slowed",
+  "note": ""
+ },
+ {
+  "version": "v0.655",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.655-aura11-cleric-attack.gif",
+  "title": "DRAFT round 2: Cleric, Divine Aura at level 11, when you learn it, true speed",
+  "note": "The small ring, as today."
+ },
+ {
+  "version": "v0.655",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.655-aura16-cleric-attack.gif",
+  "title": "DRAFT round 2: Cleric, Divine Aura at level 16, true speed",
+  "note": "Nearly twice as big, with a second ring. The halo stays over him for the whole 4 seconds, and his shield shows from behind.",
+  "ask": [
+   "Big enough? I recommend yes."
+  ]
+ },
+ {
+  "version": "v0.655",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.655-aura16-cleric-attack-slow.gif",
+  "title": "DRAFT round 2: Cleric, Divine Aura at level 16, slowed",
+  "note": ""
+ },
+ {
+  "version": "v0.655",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.655-burnout8-magician-attack.gif",
+  "title": "FIXED, in the game: Magician, Burnout at level 8, true speed",
+  "note": "Small flames walk round the pet's feet for as long as it has the buff."
+ },
+ {
+  "version": "v0.655",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.655-burnout16-magician-attack.gif",
+  "title": "FIXED, in the game: Magician, Burnout at level 16, true speed",
+  "note": "More flames, and taller."
+ },
+ {
+  "version": "v0.655",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.655-burnout16-magician-attack-slow.gif",
+  "title": "FIXED, in the game: Magician, Burnout at level 16, slowed",
+  "note": ""
+ },
+ {
+  "version": "v0.655",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.655-bones-necro-attack.gif",
+  "title": "FIXED, in the game: Necromancer, Bone Shield, true speed",
+  "note": "The bones keep circling. Each hit breaks one, so what's left is how many hits you have."
+ },
+ {
+  "version": "v0.655",
+  "date": "2026-12-16",
+  "tag": "Character: 8 directions, skills",
+  "lane": "animation",
+  "file": "v0.655-bones-necro-attack-slow.gif",
+  "title": "FIXED, in the game: Necromancer, Bone Shield, slowed",
+  "note": ""
+ },
+ {
   "version": "v0.652",
   "date": "2026-12-16",
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.650-blink-wizard-attack.gif",
-  "title": "DRAFT: Wizard, Blink, true speed",
+  "title": "LIVE v0.655: Wizard, Blink, true speed",
   "note": "He whirls round his staff and is gone; a pale blue shape of him stays at the old spot for a moment, and he steps out of the spin at the new one.",
   "ask": [
    "Ready for the game? I recommend yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.652",
@@ -17,8 +163,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.650-blink-wizard-attack-slow.gif",
-  "title": "DRAFT: Wizard, Blink, slowed",
-  "note": ""
+  "title": "LIVE v0.655: Wizard, Blink, slowed",
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.652",
@@ -30,7 +177,9 @@
   "note": "Staff planted, his orb hand draws one big circle and a thin blue line closes round him.",
   "ask": [
    "Ready for the game? I recommend yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.652",
@@ -39,7 +188,8 @@
   "lane": "animation",
   "file": "v0.650-mshield-wizard-attack-slow.gif",
   "title": "DRAFT: Wizard, Mana Shield, slowed",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.652",
@@ -47,11 +197,13 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.650-shroud-necro-attack.gif",
-  "title": "DRAFT: Necromancer, Grave Shroud, true speed",
+  "title": "LIVE v0.655: Necromancer, Grave Shroud, true speed",
   "note": "He throws his robe up like a cape and drops into a low heap with eyes in the hood, and stays like that while it lasts. It replaces the old picture with the legs cut off.",
   "ask": [
    "Heap with eyes while it lasts, or lying flat? I recommend the heap: it looks like him, and not like the Monk."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.652",
@@ -59,8 +211,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.650-shroud-necro-attack-slow.gif",
-  "title": "DRAFT: Necromancer, Grave Shroud, slowed",
-  "note": ""
+  "title": "LIVE v0.655: Necromancer, Grave Shroud, slowed",
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.652",
@@ -72,7 +225,9 @@
   "note": "Arms snatched in and crossed, and three bones come up out of the ground and circle him.",
   "ask": [
    "The bones fade after a second today. Should they keep circling, one gone for each hit soaked? I recommend yes: it shows how many hits you have left."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.652",
@@ -81,7 +236,8 @@
   "lane": "animation",
   "file": "v0.650-bones-necro-attack-slow.gif",
   "title": "DRAFT: Necromancer, Bone Shield, slowed",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.652",
@@ -93,7 +249,9 @@
   "note": "He plants the crook, sinks down behind his arm, and bark grows up his robe from the hem.",
   "ask": [
    "Ready for the game? I recommend yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.652",
@@ -102,7 +260,8 @@
   "lane": "animation",
   "file": "v0.650-bark-druid-attack-slow.gif",
   "title": "DRAFT: Druid, Barkskin, slowed",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.652",
@@ -111,7 +270,8 @@
   "lane": "animation",
   "file": "v0.650-bark16-druid-attack.gif",
   "title": "DRAFT: Druid, Barkskin at level 16, its biggest look, true speed",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.652",
@@ -123,7 +283,9 @@
   "note": "Palms together, hood bowed, then both arms open wide and the gold ring opens with them. Still to fix: from behind his shield disappears during the move.",
   "ask": [
    "At higher levels a halo grows over his hood. Keep it, or just the gold ring? I recommend keeping it for the top look only, like the star on Consecrate."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.652",
@@ -132,7 +294,8 @@
   "lane": "animation",
   "file": "v0.650-aura-cleric-attack-slow.gif",
   "title": "DRAFT: Cleric, Divine Aura, slowed",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.652",
@@ -141,7 +304,8 @@
   "lane": "animation",
   "file": "v0.650-aura16-cleric-attack.gif",
   "title": "DRAFT: Cleric, Divine Aura at level 16, its biggest look, true speed",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.652",
@@ -149,11 +313,14 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.650-canni-shaman-attack.gif",
-  "title": "DRAFT: Shaman, Cannibalize, true speed",
-  "note": "He draws a thin red thread out of his chest into the totem, and the totem lights up blue.",
+  "title": "DRAFT, pick a name: Shaman, the health for mana spell, true speed",
+  "note": "You're right, the name says eating people. It came from EverQuest, where the Shaman has the same spell. What it does: he gives up some health and gets mana. The thread is that health going into the totem, so the look has nothing to do with eating.",
   "ask": [
-   "Ready for the game? I recommend yes."
-  ]
+   "New name? A: Spirit Offering (my pick: he gives the spirits some of his life, they pay him in mana). B: Life for Mana. C: Lifeblood. Or say your own.",
+   "With the new name, does this look work, or do you want a different idea? I recommend keeping it."
+  ],
+  "passed": false,
+  "answered": false
  },
  {
   "version": "v0.652",
@@ -161,8 +328,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.650-canni-shaman-attack-slow.gif",
-  "title": "DRAFT: Shaman, Cannibalize, slowed",
-  "note": ""
+  "title": "DRAFT, Shaman, the same move, slowed",
+  "note": "",
+  "passed": false
  },
  {
   "version": "v0.652",
@@ -171,7 +339,8 @@
   "lane": "animation",
   "file": "v0.650-canni16-shaman-attack.gif",
   "title": "DRAFT: Shaman, Cannibalize at level 16, its biggest look, true speed",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.652",
@@ -183,7 +352,9 @@
   "note": "He whirls the scepter like a wheel of fire and stops it dead, and an ember races round his pet.",
   "ask": [
    "Ready for the game? I recommend yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.652",
@@ -192,7 +363,8 @@
   "lane": "animation",
   "file": "v0.650-burnout-magician-attack-slow.gif",
   "title": "DRAFT: Magician, Burnout, slowed",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.652",
@@ -201,7 +373,8 @@
   "lane": "animation",
   "file": "v0.650-burnout16-magician-attack.gif",
   "title": "DRAFT: Magician, Burnout at level 16, its biggest look, true speed",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.652",
@@ -209,11 +382,13 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.650-elink-magician-attack.gif",
-  "title": "DRAFT: Magician, Elemental Link, true speed",
+  "title": "LIVE v0.655: Magician, Elemental Link, true speed",
   "note": "Fists together, pulled apart with a gold thread between them, and a chain runs to the pet and pulls tight.",
   "ask": [
    "The chain shows for about a second, the spell lasts ten. Enough, or leave a faint one the whole time? I recommend the short one, so the fight stays clear."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.652",
@@ -221,8 +396,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.650-elink-magician-attack-slow.gif",
-  "title": "DRAFT: Magician, Elemental Link, slowed",
-  "note": ""
+  "title": "LIVE v0.655: Magician, Elemental Link, slowed",
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.652",
@@ -230,8 +406,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.650-elink16-magician-attack.gif",
-  "title": "DRAFT: Magician, Elemental Link at level 16, its biggest look, true speed",
-  "note": ""
+  "title": "LIVE v0.655: Magician, Elemental Link at level 16, its biggest look, true speed",
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.652",
@@ -243,7 +420,9 @@
   "note": "Reads clearly, but it is still the old side-on drawing: when he faces away he snaps round first.",
   "ask": [
    "Redraw the fall in 8 directions and keep the lying pose? I recommend yes, but last."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.652",
@@ -252,7 +431,8 @@
   "lane": "animation",
   "file": "v0.650-mfeign-monk-attack-slow.gif",
   "title": "DRAFT check: Monk, Feign Death (in the game today, not redrawn), slowed",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.650",
@@ -260,11 +440,13 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.650-consec-l7-paladin-attack.gif",
-  "title": "DRAFT round 2: Paladin, Consecrate at level 7, when you learn it, true speed",
+  "title": "LIVE v0.655: Paladin, Consecrate at level 7, when you learn it, true speed",
   "note": "One line opening out, no sparkles, a softer light on the mace. The small sun cross on the ground is his symbol.",
   "ask": [
    "Small enough for when you learn it? I recommend yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.650",
@@ -272,8 +454,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.650-consec-l7-paladin-attack-slow.gif",
-  "title": "DRAFT round 2: Paladin, Consecrate at level 7, when you learn it, slowed",
-  "note": ""
+  "title": "LIVE v0.655: Paladin, Consecrate at level 7, when you learn it, slowed",
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.650",
@@ -281,8 +464,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.650-consec-l11-paladin-attack.gif",
-  "title": "DRAFT round 2: Paladin, Consecrate, second look, from about level 11, true speed",
-  "note": "Brighter, a second fainter line behind the first, a bigger cross."
+  "title": "LIVE v0.655: Paladin, Consecrate, second look, from about level 11, true speed",
+  "note": "Brighter, a second fainter line behind the first, a bigger cross.",
+  "passed": true
  },
  {
   "version": "v0.650",
@@ -290,8 +474,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.650-consec-l11-paladin-attack-slow.gif",
-  "title": "DRAFT round 2: Paladin, Consecrate, second look, from about level 11, slowed",
-  "note": ""
+  "title": "LIVE v0.655: Paladin, Consecrate, second look, from about level 11, slowed",
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.650",
@@ -299,11 +484,13 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.650-consec-l15-paladin-attack.gif",
-  "title": "DRAFT round 2: Paladin, Consecrate, top look, from about level 15, true speed",
+  "title": "LIVE v0.655: Paladin, Consecrate, top look, from about level 15, true speed",
   "note": "Two lines behind the first, the star on the mace, rays round the cross and a few motes of light. Better gear brings each look a little sooner.",
   "ask": [
    "Are the three looks far enough apart, with the star saved for this one? I recommend yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.650",
@@ -311,8 +498,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.650-consec-l15-paladin-attack-slow.gif",
-  "title": "DRAFT round 2: Paladin, Consecrate, top look, from about level 15, slowed",
-  "note": ""
+  "title": "LIVE v0.655: Paladin, Consecrate, top look, from about level 15, slowed",
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.650",
@@ -320,11 +508,13 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.650-bandage-warrior-attack.gif",
-  "title": "DRAFT round 2: Warrior, Bandage, true speed",
+  "title": "LIVE v0.655: Warrior, Bandage, true speed",
   "note": "From behind, the elbow that looked like another arm is gone: you only see the arm being wrapped, and his hand as it comes over the top. From the front, his upper arm is now sleeve, so it reads as one arm reaching across.",
   "ask": [
    "Does it read as one arm being wrapped in every direction now? I recommend yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.650",
@@ -332,8 +522,9 @@
   "tag": "Character: 8 directions, skills",
   "lane": "animation",
   "file": "v0.650-bandage-warrior-attack-slow.gif",
-  "title": "DRAFT round 2: Warrior, Bandage, slowed",
-  "note": ""
+  "title": "LIVE v0.655: Warrior, Bandage, slowed",
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.650",

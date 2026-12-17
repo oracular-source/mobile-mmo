@@ -9,7 +9,7 @@ NAMES = ['rogue', 'monk', 'ranger', 'bard', 'robes1', 'robes2', 'b2_knights', 'b
 FX = {'wizard': {'nova': .27}, 'enchanter': {'flash': .27}, 'magician': {'detonate': .26}, 'shaman': {'totem': .26}, 'bard': {'crescendo': .22}}
 
 # Drawn but waiting for the owner's OK: left out of the game's own file (a draft run, with a path, has them all). None = the whole class.
-HOLD = {'paladin': ['consec'], 'warrior': ['bandage'], 'wizard': ['blink', 'mshield'], 'necro': ['shroud', 'bones'], 'druid': ['bark'], 'cleric': ['aura'], 'shaman': ['canni'], 'magician': ['burnout', 'elink']}
+HOLD = {'wizard': ['mshield'], 'druid': ['bark'], 'cleric': ['aura'], 'shaman': ['canni']}
 
 
 def main(out):

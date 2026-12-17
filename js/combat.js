@@ -52,10 +52,10 @@ const respawnTime=m=>(m.def.boss||m.def.named||m.def.rare||m.type==='gnaw')?300:
 function shieldDmg(dmg){
   if(player.buffs.aura>0){floatText(player.x,player.y-20,'IMMUNE','#ffd27a');return 0}
   // Bone Shield (any buff with soakHits): each of the next few hits has up to soakEach taken off, then the bones are gone.
-  if(player.soakN>0&&dmg>0&&player.buffs[player.soakB]>0){const soak=Math.min(player.soakEach,dmg);dmg-=soak;player.soakN--;floatText(player.x+6,player.y-24,'-'+Math.round(soak)+' '+player.soakTxt,'#e8e2cf');
+  if(player.soakN>0&&dmg>0&&player.buffs[player.soakB]>0){const soak=Math.min(player.soakEach,dmg);dmg-=soak;player.soakN--;if(player.soakB==='bones')boneBreak(player,player.soakN);floatText(player.x+6,player.y-24,'-'+Math.round(soak)+' '+player.soakTxt,'#e8e2cf');
     if(player.soakN<=0){player.buffs[player.soakB]=0;log('Your '+player.soakName+' shatters.','#ffb37a')}}
   if(player.vshield>0&&dmg>0){const soak=Math.min(player.vshield,dmg);player.vshield-=soak;dmg-=soak;floatText(player.x+6,player.y-24,'-'+Math.round(soak)+' shield','#a0d890')} // Verdant Touch's shield
-  if(player.buffs.mshield>0&&player.mp>0){const per=(ABI.mshield&&ABI.mshield.soak)||1,soak=Math.min(player.mp*per,dmg);player.mp-=soak/per;dmg-=soak;floatText(player.x+6,player.y-24,'-'+Math.round(soak)+' mana','#7dbbff');if(player.mp<1){player.buffs.mshield=0;log('Your Mana Shield collapses.','#ffb37a')}}
+  if(player.buffs.mshield>0&&player.mp>0){const per=(ABI.mshield&&ABI.mshield.soak)||1,soak=Math.min(player.mp*per,dmg);player.mp-=soak/per;dmg-=soak;player.msHit=time;floatText(player.x+6,player.y-24,'-'+Math.round(soak)+' mana','#7dbbff');if(player.mp<1){player.buffs.mshield=0;log('Your Mana Shield collapses.','#ffb37a')}}
   return dmg;
 }
 // Rogue helpers. "Behind" = on the side the mob's back faces (mobs face left or right).

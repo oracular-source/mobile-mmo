@@ -4,6 +4,9 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 16',items:[
+    'The Necromancer\'s Bone Shield keeps its bones circling you, and each hit breaks one, so you can see how many hits you have left. Grave Shroud drops you into a heap of robe with eyes in the hood.',
+    'The Magician\'s Burnout sets a fire going round your pet for as long as it lasts, and Elemental Link throws a chain of light to it.',
+    'New moves in all 8 directions: the Wizard whirls out of sight on Blink and leaves a pale shape behind, the Paladin plants his mace for Consecrate, which grows as you level, and the Warrior kneels to wrap his arm for Bandage.',
     'You can hop. Press Space, or tap the Hop button beside Sit. In the air you clear the Bellringer\'s ring. It works on your horse too, and friends see it. H now calls your horse instead of Space.',
     'Monk: after Palm Strike or Flying Kick your next skill comes out faster. A gold line under your skills shows when it\'s ready. Palm Strike itself hits a little softer at higher levels.',
     'Druid: Thornlash hits 10% harder on an enemy you snared and 50% harder on one you rooted, and Rootgrip now holds through far more hits.',
