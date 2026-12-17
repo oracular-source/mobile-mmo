@@ -3,6 +3,8 @@
 // Full history: the start screen shows the newest 4 days, changelog.html (linked from there) shows every day.
 // Never delete old days; add new ones at the top.
 const CHANGES=[
+  {date:'Dec 17',items:[
+    'The Monk\'s Feign Death is drawn from every side: he reels back, his knees go and he drops the way he was facing, with no snap round to the enemy first. Perfect Split\'s palm strike turns to the monster that stayed.']},
   {date:'Dec 16',items:[
     'Brother Malrec kneels at his altar with his back to you now. Come close and he gets up, opens his arms, his fires catch, and only then does he turn round and look at you.',
     'Malrec\'s fireballs look like real fire, and his two fires go round the room one more time before they come back.',

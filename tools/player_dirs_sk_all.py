@@ -10,7 +10,7 @@ FX = {'wizard': {'nova': .27}, 'enchanter': {'flash': .27}, 'magician': {'detona
 
 # Drawn but waiting for the owner's OK: left out of the game's own file (a draft run, with a path, has them all). None = the whole class.
 HOLD = {}
-HOLD_NAMES = {'monk_fd'}   # whole tools held back the same way (Feign Death, Dec 17)
+HOLD_NAMES = set()   # whole tools held back the same way, by name (e.g. 'monk_fd')
 
 
 def main(out):
