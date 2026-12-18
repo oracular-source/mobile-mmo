@@ -31,8 +31,20 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(max-width:600px){.pair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
+<div class="band" id="mus2c">
+<p class="tag">Sound chat · graveyard music in the game · Dec 17 · <b>live in v0.666</b></p>
+<h2>Weirdness 2 in the game, and a deeper crypt</h2>
+<p>Your pick, now about 2 minutes: the tune comes round twice more. The crypt plays the same song slightly deeper as a quick test: darker, farther away, more echo, nothing added on top.</p>
+<div class="clips" style="grid-template-columns:minmax(0,1fr)">
+<figure class="clip song"><video src="docs/media/clips/v0.627-stroll-graveyard.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus2-game-graveyard.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>Graveyard · The Well at 2</b> (2:00) The same take you picked, made longer.</figcaption></figure>
+<figure class="clip song"><video src="docs/media/clips/v0.627-stroll-graveyard.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus2-game-crypt.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>Crypt · The Well, deeper</b> (2:01) The same song heard from further down. The video is the graveyard stroll; listen for the difference.</figcaption></figure>
+</div>
+<div class="ask"><b>Your call</b><ol><li><b>Crypt: keep it this deep, go deeper, or back to the graveyard's version?</b> My pick: keep it. It lets you feel you've gone down without changing the song.</li></ol></div>
+<script>document.querySelectorAll('#mus2c .song').forEach(function(x){var a=x.querySelector('audio'),v=x.querySelector('video');a.addEventListener('play',function(){document.querySelectorAll('audio').forEach(function(b){if(b!==a)b.pause()});v.play().catch(function(){})});a.addEventListener('pause',function(){v.pause()})})</script>
+</div>
+<details class="band"><summary>Round 2: weirdness 2 and 3 (you picked 2)</summary>
 <div class="band" id="mus2b">
-<p class="tag">Sound chat · graveyard music, round 2 · Dec 16 · <b>drafts, not in the game</b></p>
+<p class="tag">Sound chat · graveyard music, round 2 · Dec 16 · <b>answered: 2</b></p>
 <h2>The same tune at 2 and 3</h2>
 <p>Both are built on the 0 you liked. The off-beat drums and the late shadow tune that made the 10 sound like two songs are gone: one tune, one steady pulse.</p>
 <div class="clips" style="grid-template-columns:minmax(0,1fr)">
@@ -48,6 +60,7 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 <script>document.addEventListener('play',function(e){if(e.target.tagName!=='AUDIO')return;document.querySelectorAll('audio').forEach(function(a){if(a!==e.target)a.pause()})},true);
 document.querySelectorAll('#mus2b .song').forEach(function(x){var a=x.querySelector('audio'),v=x.querySelector('video');a.addEventListener('play',function(){v.play().catch(function(){})});a.addEventListener('pause',function(){v.pause()});v.addEventListener('click',function(){a.paused?a.play():a.pause()});v.style.cursor='pointer'})</script>
 </div>
+</details>
 <details class="band"><summary>Round 1: weirdness 0, 5 and 10</summary>
 <div class="band" id="mus2pilot">
 <p class="tag">Sound chat · graveyard music, how weird? · Dec 16 · <b>answered</b></p>
