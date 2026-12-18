@@ -773,6 +773,7 @@ function handTip(e,cls,armedNow){const d=PLAYER15[cls],g=d&&((armedNow&&d.g&&d.g
 
 /* ---------- Render ---------- */
 let S=3,VW=160,VH=200,camX=0,camY=0,dpr=1;
+const RES_CAP={full:3,mid:2,low:1.5};
 // Screen space the top and bottom UI leave free over the player, in CSS pixels from the top of the view (ui() measures it,
 // render() eases toward it). SAFE_HEAD / SAFE_FEET: game pixels from your feet to just above your head / just below your feet.
 const camSafe={top:0,bot:0,wantTop:0,wantBot:0,t:0},SAFE_HEAD=30,SAFE_FEET=3;
@@ -836,7 +837,10 @@ function uiScale(){
 }
 function resize(){
   const zc=uiScale();
-  const r=$('view').getBoundingClientRect();dpr=Math.min(3,window.devicePixelRatio||1);
+  // FPS3 (owner, Dec 18: 30 fps on a Galaxy S23+): Settings → Display → Detail draws the game on fewer pixels and lets the phone
+  // stretch it. Full = the screen's own pixels (up to 3 a point), Balanced = 2, Light = 1.5. Pixels stay whole and crisp; the zoom
+  // steps are coarser, so the view lands a little wider.
+  const r=$('view').getBoundingClientRect();dpr=Math.min(RES_CAP[settings.res]||3,window.devicePixelRatio||1);
   cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
   stoneSize(UIZ*(window.devicePixelRatio||1)); // the Seeing Stone's pixels stay whole screen pixels at any size (js/frames.js)
   const land=r.width>r.height;

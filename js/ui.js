@@ -437,6 +437,7 @@ function renderSettings(){
     vol('Music volume','musVol')+vol('Your sounds (hits, spells, loot)','sfxVol')+vol('Monster sounds','mobVol')+vol('Other players','othVol')+vol('Ambience (water, fire, critters)','ambVol')+vol('Town voices','talkVol')+
     grp('Display')+
     seg('Minimap','minimap',[['true','On'],['false','Off']])+
+    seg('Detail','res',[['full','Full'],['mid','Balanced'],['low','Light']])+'<p class="hint">Lower detail draws fewer pixels: faster on phones, and you see a little more of the world (pinch to zoom back in).</p>'+
     seg('FPS counter','fps',[['true','On'],['false','Off']])+ // frames a second, in the minimap's corner (js/main.js fpsTick; owner, Dec 15)
     seg('Map pins','pins',[['S','Small'],['M','Medium'],['L','Large']])+
     seg('Buffs and debuffs','fxRows',[[1,'One row'],[2,'Two rows']])+ // rows of icons under the top frames (js/frames.js)
@@ -484,7 +485,7 @@ $('setbox').addEventListener('click',e=>{
   if(e.target.id==='skreset'){settings.spellKeys=DEF_SPELLKEYS();settings.petKeys.forEach((b,j)=>{if(b&&!b.shift&&/^Digit[1-8]$/.test(b.code))settings.petKeys[j]=DEF_PETKEYS()[j]}); /* a pet key on a plain 1-8 goes back to its Shift default */keyBindSlot=null;keyBindMsg='Spell keys are back to 1 – 8.';saveSettings();renderSettings();buildControls();return}
   const b=e.target.closest('button[data-k]');if(!b)return;
   let v=b.dataset.v;if(v==='true')v=true;else if(v==='false')v=false;else if(/^\d+$/.test(v))v=+v;
-  settings[b.dataset.k]=v;saveSettings();renderSettings();buildControls();
+  settings[b.dataset.k]=v;saveSettings();renderSettings();buildControls();if(b.dataset.k==='res')resize();
 });
 
 /* ---------- Skill choices (Menu → Spells, second tab): skill tree forks (v0.38) ---------- */

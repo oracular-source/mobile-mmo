@@ -1972,3 +1972,5 @@ PACE2. ★ **CLEARED (owner, Dec 17 14:49: "let's go 2 hours"): a much faster cl
 - **v0.657** **Malrec round 2: wakes with his back to you, real fire, longer sweep, six candles by his health, no eye laser, one seamless fall; the deacon bonks you; Brother Tallow** (Art 2, MALREC3, owner; 1 helper).
 - **v0.658** **The Monk's Feign Death drafted in 8 directions: fall, getting up, Perfect Split's palm; the lying picture stays** (Art 1, P8b): showcase only.
 - v0.662 Art 2: Malrec round 4: hood covers the eye and he stares, rounder slower fire, swung throws that loop out and back, fuller sleeves, smoother arms (MALREC5, owner); the ashcaller's arm tidied (ASH8); the Prior and the Bellringer passed to Art 1; 1 helper
+- **v0.659** **The Monk's Feign Death live: the last skill, so all 14 classes are done in 8 directions** (Art 1, P8, owner OK'd).
+- v0.663 Art 1: the Drowned Prior drafted in 8 directions (stand, walk, lantern swing, Grasp), right-handed, showcase only (PB8)

@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 18',items:[
+    'New setting: Settings → Display → Detail. Balanced or Light draws the game on fewer pixels, which can run much smoother on phones. You see a little more of the world; pinch to zoom back in.',
     'Phones: hold your thumb on the FPS number by the map for half a second, then let go, to share or copy the FPS report. A quick tap still opens the map.',
     "Malrec's two fireballs circle him a little faster and in opposite directions. When he attacks, one swings out through you as it comes round, then carries on circling.",
     'The start screen shows an Update button when a newer version of the game is out. Tap it to get the newest one straight away.',
