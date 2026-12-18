@@ -1966,3 +1966,6 @@ PACE2. ★ **CLEARED (owner, Dec 17 14:49: "let's go 2 hours"): a much faster cl
 - v0.660 Art 2: Malrec round 3: fire that flies like a meteor, arms that throw in turn, wide hood with the finale's eye, candles overhead that drop when burnt, dark until his fires catch, hittable from his prayer on (MALREC4, owner); the ashcaller in 8 directions drafted on the showcase (ASH8); 1 helper
 - v0.659 Art 1: the Monk's Feign Death live, the last of the 112 skills in 8 directions (P8 done, owner OK'd)
 - **v0.655** **Consecrate, Bandage, Blink, Grave Shroud, Elemental Link, Burnout and Bone Shield live; Mana Shield, Barkskin and Divine Aura round 2** (Art 1, P8b, owner's review).
+- **v0.657** **Malrec round 2: wakes with his back to you, real fire, longer sweep, six candles by his health, no eye laser, one seamless fall; the deacon bonks you; Brother Tallow** (Art 2, MALREC3, owner; 1 helper).
+- **v0.656** **Mana Shield, Barkskin, Divine Aura and Spirit Offering (was Cannibalize) live** (Art 1, P8b, owner OK'd): every skill but the Monk's Feign Death is drawn in 8 directions.
+- v0.661 Code: about twice as fast to level (even growth, +3 kills a level), small XP numbers, quest XP capped by your level, loot per kill up to match, Backstab only from behind, Hide at 2, Flurry at 3, souls from level 5, 8 big rats instead of 13 (PACE2, PLAY2, owner)

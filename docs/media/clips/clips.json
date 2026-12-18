@@ -21565,9 +21565,8 @@
   "file": "v0.676-malrec-orbit-hit.mp4",
   "title": "LIVE: the fires never leave their circle",
   "note": "They go round a little faster (2.6 seconds a lap, was 3.2) and the two go opposite ways, crossing in front of him and behind. When he attacks, he picks whichever fire will reach you soonest and nudges its speed so it comes round to you right as the hit lands. As it passes, its circle swings out through you and straight back in, and it keeps going round. His arm rises and falls with it.",
-  "ask": [
-   "3. Is this the flow you pictured? If it's close, tell me what's off: faster or slower, or a bigger swing out."
-  ]
+  "ask": [],
+  "answered": true
  },
  {
   "version": "v0.676",
@@ -21578,7 +21577,8 @@
   "file": "v0.676-malrec-orbit-hit-diagonal.mp4",
   "title": "LIVE: the same, you standing low and to his side",
   "note": "The swing reaches out to wherever you stand.",
-  "ask": []
+  "ask": [],
+  "answered": true
  },
  {
   "version": "v0.675",
@@ -21611,6 +21611,86 @@
   "note": "The horse hops a little lower (12 px to 10; on foot is 9).",
   "ask": [
    "2. Anything else to hop over? On foot: bushes and the campfire. On a horse: those plus logs. Benches, stumps, crates and gravestones still stop you (recommended: keep it to that)."
+  ]
+ },
+ {
+  "version": "v0.678",
+  "date": "2026-12-18",
+  "lane": "art2",
+  "wide": true,
+  "tag": "Draft: Malrec's toss",
+  "file": "v0.678-malrec-toss-a.mp4",
+  "title": "TAKE A: hang and dart",
+  "note": "From the research (Elden Ring's floating blades: they circle, wait a beat, then launch cleanly). The fire that will reach you first slows to a stop at the front of its circle and hangs there a beat while his arm points. Then it darts straight at you, carries on a little past you, curves back into its circle and catches up with its twin. Both fires go the same way, a little faster than before. Draft only, not in the game.",
+  "ask": []
+ },
+ {
+  "version": "v0.678",
+  "date": "2026-12-18",
+  "lane": "art2",
+  "wide": true,
+  "tag": "Draft: Malrec's toss",
+  "file": "v0.678-malrec-toss-a-diagonal.mp4",
+  "title": "TAKE A, you standing low to his side",
+  "note": "The same take aimed down-left.",
+  "ask": []
+ },
+ {
+  "version": "v0.678",
+  "date": "2026-12-18",
+  "lane": "art2",
+  "wide": true,
+  "tag": "Draft: Malrec's toss",
+  "file": "v0.678-malrec-toss-b.mp4",
+  "title": "TAKE B: the first loop, straight from the circle",
+  "note": "The quick loop out through you and back from the start of the night, but the fire leaves straight from wherever it is on its circle (the one nearest you). No stop under his arm; his arm lifts and sweeps across as it goes. Draft only.",
+  "ask": []
+ },
+ {
+  "version": "v0.678",
+  "date": "2026-12-18",
+  "lane": "art2",
+  "wide": true,
+  "tag": "Draft: Malrec's toss",
+  "file": "v0.678-malrec-toss-b-diagonal.mp4",
+  "title": "TAKE B, you standing low to his side",
+  "note": "The same take aimed down-left.",
+  "ask": []
+ },
+ {
+  "version": "v0.678",
+  "date": "2026-12-18",
+  "lane": "art2",
+  "wide": true,
+  "tag": "Draft: Malrec's toss",
+  "file": "v0.678-malrec-toss-start.mp4",
+  "title": "For comparison: the start-of-chat throw",
+  "note": "What was live at the start of the night: the fire is drawn in under his arm, then loops out through you and back. Filmed the same way, with the same faster same-way circle so it compares fairly.",
+  "ask": []
+ },
+ {
+  "version": "v0.678",
+  "date": "2026-12-18",
+  "lane": "art2",
+  "wide": true,
+  "tag": "Draft: Malrec's toss",
+  "file": "v0.678-malrec-toss-start-diagonal.mp4",
+  "title": "The start-of-chat throw, you standing low to his side",
+  "note": "For comparison.",
+  "ask": []
+ },
+ {
+  "version": "v0.678",
+  "date": "2026-12-18",
+  "lane": "art2",
+  "tag": "Draft: Malrec's toss",
+  "for": [
+   "v0.678-malrec-toss-a.mp4",
+   "v0.678-malrec-toss-b.mp4",
+   "v0.678-malrec-toss-start.mp4"
+  ],
+  "ask": [
+   "3. Which one goes in: A (hang and dart), B (loop straight from the circle), or the start-of-chat throw? Anything to change on it? I'd go with A: it's the only one with a clear wind-up, and the fire never parks."
   ]
  }
 ]
