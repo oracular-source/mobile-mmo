@@ -3,27 +3,27 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.672",
+   "version": "v0.675",
    "date": "2026-12-18",
    "lane": "art2",
    "wide": true,
    "tag": "Live: Malrec",
-   "file": "v0.672-malrec-toss.mp4",
-   "title": "LIVE: he tosses the fire like a sling",
-   "note": "Before, the fire left its circle and hung under his arm before he threw it, which looked stiff. Now it never stops going round: as he winds up it spins faster and a little wider, and he lets go at the point where its path heads straight at you. It flies off, through you, curves on round and drops back into the circle from behind, going the same way the circle goes. His arm rises and falls with the fire while he winds up, then flings across. The arms take turns.",
+   "file": "v0.675-malrec-orbit-hit.mp4",
+   "title": "LIVE: the fires never leave their circle",
+   "note": "They go round a little faster (2.6 seconds a lap, was 3.2) and the two go opposite ways, crossing in front of him and behind. When he attacks, he picks whichever fire will reach you soonest and nudges its speed so it comes round to you right as the hit lands. As it passes, its circle swings out through you and straight back in, and it keeps going round. His arm rises and falls with it.",
    "ask": [
-    "3. Does the toss look natural now? If it's close, tell me what's off: the spin-up too fast or too slow, the throw too short, or the way it comes back."
+    "3. Is this the flow you pictured? If it's close, tell me what's off: faster or slower, or a bigger swing out."
    ]
   },
   {
-   "version": "v0.672",
+   "version": "v0.675",
    "date": "2026-12-18",
    "lane": "art2",
    "wide": true,
    "tag": "Live: Malrec",
-   "file": "v0.672-malrec-toss-diagonal.mp4",
-   "title": "LIVE: the toss, you standing low and to his side",
-   "note": "The same toss aimed down-left. He picks the spot on his circle that points at you wherever you stand, so it always leaves the circle heading your way.",
+   "file": "v0.675-malrec-orbit-hit-diagonal.mp4",
+   "title": "LIVE: the same, you standing low and to his side",
+   "note": "The swing reaches out to wherever you stand.",
    "ask": []
   },
   {

@@ -14,12 +14,12 @@
    each phone when his health there passes half, and the host says when a candle burns out (by his health, MFT.candles).
    Ground spots: a fire has a floor spot (x, y) and a height h; you are hit by where it is on the floor. */
 const MFT={ // light balance by feel (owner: "you do a light balance"); his damage numbers are x (8 + 2 x level)
-  orbit:27,lap:3.2, // his fires at rest
+  orbit:27,lap:2.6, // his fires at rest (owner, Dec 18: a little faster, was 3.2)
   sweep:{pull:1.1,out:4.6,back:4.2,far:88,lap:3.4,lap2:2.7,first:8,every:17,r:10,x:0.55,cd:0.9}, // one pair: in, out across the room, back (lap2: faster on the way back)
   twin:{pull:0.9,dur:11,mid:58,amp:32,beat:5,lap:4.6,lap2:3.8,first:7,every:19}, // two pairs, opposite ways, near and far in turn
   turn:{arms:0.9,lift:1.5,gap:0.18,fly:1.6,orbs:3.3,end:5}, // breaking open at half health, seconds
   candles:{at:[0.44,0.36,0.28,0.2,0.12,0.05],order:[0,3,1,4,2,5],heal:0.025,gap:1.6,run:0.7,up:58,rx:35,ry:10}, // each burns out as his health falls to its mark, its light runs into him and heals him: the last one goes near his death, however long the fight. up, rx, ry: the ring they float in, high over his hood
-  wind:{wide:7,min:0.9}, // the throw: how much wider the ring gets as he winds up, px; the least extra turn it makes before he lets go, radians
+  wind:{w:0.75}, // the throw: how wide (radians round his circle) the bulge out to you is
   home:[272,99]}; // the middle of the sanctum: he glides there for the sweep, so it fits the room
 const malSq=r=>0.3+0.32*malEase((r-27)/40);
 function malF(m){return m.mf||(m.mf={t:0,a:[0,0.8],r:[MFT.orbit,31],fire:1,up:1,low:0,h:[[],[],[],[]],p2:-1,mv:null,bt:[],dr:[],cd:0,side:1,bell:0})}
@@ -65,17 +65,22 @@ function malClock(m,dt){
     else{const S=MFT.twin,k=malEase(u/1.2)*malEase((S.dur-u)/1.2),w=Math.sin(2*Math.PI*u/S.beat);r0=u<0?27-8*malEase(mv.t/P):27-8*(1-malEase(u/0.4))+(S.mid-27+S.amp*w)*k;r1=u<0?31-12*malEase(mv.t/P):31-12*(1-malEase(u/0.4))+(S.mid-31-S.amp*w)*k;low=k;if(u>S.dur)F.mv=null}}
   else if(held)lap=9;
   F.r[0]+=(r0-F.r[0])*(mv?1:Math.min(1,dt*5));F.r[1]+=(r1-F.r[1])*(mv?1:Math.min(1,dt*5));F.drop=low;F.a[0]+=2*Math.PI/lap*dt;F.a[1]-=2*Math.PI/lap*dt;
-  // the throw, round 5 (owner, Dec 18: "he tosses them at you as they revolve around him"; round 4's fire left the ring and
-  // hung under his arm first, which looked unnatural). Like a sling: the fire never stops going round. While he winds up it
-  // spins faster and a little wider, timed so it reaches the point of its circle where it is heading straight at you, and
-  // he lets go there: it flies off along its own path, through you, curves on round and drops back into the ring from behind,
-  // going the way the ring goes. The arms take turns.
-  const tw=mobT('malrec'),e=(m.swDur||0)-(m.swT||0),sw=m.swT>0,wi=!mv&&m.near>0&&m.atk>0&&m.atk<tw[0]&&m.aimX!==undefined&&!m.casting;
-  if(wi&&!F.wi){F.side=-F.side;F.wk=null}F.wi=wi||sw;if(F.swOn&&!sw){F.lk=0;F.wu=0}F.swOn=sw;F.lk=sw?1:0;if(wi||sw){F.ax=m.aimX;F.ay=m.aimY}
-  if(wi){const u=Math.max(0,Math.min(1,1-m.atk/tw[0])),me=F.side<0?0:1,sq=malSq(F.r[0]+MFT.wind.wide),dx=F.ax-m.x,dy=F.ay-m.y-2,
-      want=Math.atan2(-dx,dy/sq),now=F.a[0]+me*Math.PI,at=now+2*Math.PI/lap*m.atk,P2=2*Math.PI; // want: where on the ring its path points at you
-    let x=((want-at)%P2+P2)%P2;if(x<MFT.wind.min)x+=P2;if(F.wk!=null)x+=P2*Math.round((F.wk-x)/P2);F.wk=Math.max(MFT.wind.min*0.5,x);F.wu=u}
-  else if(!sw)F.wu=Math.max(0,(F.wu||0)-dt/0.3); // he stops winding without throwing: it eases back into the ring
+  // the throw, round 6 (owner, Dec 18 00:25: "as they are going round him, he directs them to you and they hit you and keep
+  // moving around him in a circle ... more natural with flow"). The fire never leaves its circle. He picks whichever of his
+  // two fires will come round to you soonest, nudges its speed so it passes your side of him right as the hit lands, and as
+  // it passes, its circle bulges out through you and straight back in: one smooth swing on its way round.
+  const tw=mobT('malrec'),e=(m.swDur||0)-(m.swT||0),sw=m.swT>0,wi=!mv&&m.near>0&&m.atk>0&&m.atk<tw[0]&&m.aimX!==undefined&&!m.casting,P2=2*Math.PI;
+  if(!F.off)F.off=[0,0,0,0];
+  if(wi||sw){F.ax=m.aimX;F.ay=m.aimY}
+  const R=wi?m.atk+tw[1]:sw&&e<tw[1]?tw[1]-e:0,w=2*Math.PI/lap; // R: seconds until the hit lands
+  if(R>0){const dx=F.ax-m.x,dy=F.ay-m.y-2;let rt=Math.hypot(dx,dy);for(let k=0;k<2;k++)rt=Math.hypot(dx,dy/malSq(rt)); // how far out the circle must reach
+    const tp=Math.atan2(dy/malSq(rt),dx),lo=-0.6*w*R,wrap=x=>{x=((x-lo)%P2+P2)%P2+lo;return x},err=j=>{const sg=j?-1:1;return sg*(tp-(malAng(F,j)+sg*w*R))}; // err: extra turn fire j needs, in its own direction
+    if(wi&&!F.wi){const c=[0,1].map(j=>{const x=wrap(err(j));return x<0?-2*x:x});F.me=c[0]<=c[1]?0:1;F.side=F.me?1:-1;F.ek=wrap(err(F.me))}
+    let x=err(F.me);x+=P2*Math.round((F.ek-x)/P2);F.ek=x; // keep following you if you move, without jumping a lap
+    F.off[F.me]+=(F.me?-1:1)*x*Math.min(1,dt/Math.max(0.06,R));F.rt=rt;F.tp=tp}
+  else F.off.forEach((o,j)=>{const n=Math.round(o/P2)*P2;F.off[j]+=(n-o)*Math.min(1,dt*0.8)}); // afterwards it drifts back into step with its twin
+  F.wi=wi||sw;F.wu=wi?Math.min(1,(F.wu||0)+dt/0.35):sw?1:Math.max(0,(F.wu||0)-dt/((tw[2]+tw[3])||0.3)); // how far the bulge is open
+  if(F.swOn&&!sw)F.lk=0;F.swOn=sw;F.lk=sw?1:0;
   F.lash=sw&&e>=tw[1]&&e<tw[1]+tw[2];if(F.lash&&!F.hitB){F.hitB=1;burst(F.ax,F.ay-8,'#ffd27a',6)}else if(!F.lash)F.hitB=0;
   F.sw=sw?e<tw[1]?0.5*Math.pow(e/tw[1],0.85):e<tw[1]+tw[2]?0.5+0.06*(e-tw[1])/tw[2]:0.56+0.44*malEase((e-tw[1]-tw[2])/tw[3]):0; // 0 to 0.5 out to you, 0.5 to 1 on round and back into the ring
   const n=F.p2>=MFT.turn.orbs?4:2;F.o=[];for(let i=0;i<n;i++)F.o.push(malOrb(m,F,i));
@@ -85,15 +90,11 @@ function malClock(m,dt){
   if(mv&&mv.t>malPull(mv)&&F.cd<=0&&!player.dead&&F.o.some(o=>Math.hypot(player.x-o.x,player.y-o.y)<MFT.sweep.r)){F.cd=MFT.sweep.cd;burst(player.x,player.y-8,'#ff8a3c',10);mobSpellHit(m,(8+2*m.lv)*MFT.sweep.x,'Ring of Fire','#ff8a3c')}}
 const T2=16,malPull=mv=>MFT[mv.k].pull;
 // Where fire i is now: 0 and 1 are the first pair, 2 and 3 the second, turning the other way and lower.
-function malOrb(m,F,i){const p=i>>1,a=F.a[p]+(i&1)*Math.PI,r=F.r[p],h0=p?13:23;let o={x:m.x+r*Math.cos(a),y:m.y+2+r*malSq(r)*Math.sin(a),h:h0+(8-h0)*F.drop};
+function malAng(F,i){const p=i>>1;return(i&1?Math.PI-F.a[p]:F.a[p])+(F.off?F.off[i]:0)} // the two fires of a pair go round opposite ways
+function malOrb(m,F,i){const p=i>>1,a=malAng(F,i),r=F.r[p],h0=p?13:23;let o={x:m.x+r*Math.cos(a),y:m.y+2+r*malSq(r)*Math.sin(a),h:h0+(8-h0)*F.drop};
   const mix=(u,q)=>({x:o.x+(u.x-o.x)*q,y:o.y+(u.y-o.y)*q,h:o.h+(u.h-o.h)*q});
-  const me=F.side<0?0:1;if(i===me&&(F.sw>0||F.wu>0)){const W=MFT.wind,ring=(a,rr)=>({x:m.x+rr*Math.cos(a),y:m.y+2+rr*malSq(rr)*Math.sin(a),h:o.h}),
-      tan=(a,rr)=>{const x=-Math.sin(a),y=malSq(rr)*Math.cos(a),l=Math.hypot(x,y)||1;return{x:x/l,y:y/l}}; // pair 0 turns this way round
-    if(F.sw>0&&F.rel){const R=F.rel,T={x:F.ax,y:F.ay+1,h:9},d=Math.hypot(T.x-R.x,T.y-R.y)||1,b=Math.min(30,d*0.6),O=o,tO=tan(a,r),
-        bz=(A,B,C,D,u)=>{const v=1-u,k=[v*v*v,3*v*v*u,3*v*u*u,u*u*u];return{x:k[0]*A.x+k[1]*B.x+k[2]*C.x+k[3]*D.x,y:k[0]*A.y+k[1]*B.y+k[2]*C.y+k[3]*D.y,h:k[0]*A.h+k[1]*B.h+k[2]*C.h+k[3]*D.h}};
-      if(F.sw<=0.5){const u=Math.min(1,F.sw*2),C1={x:R.x+R.tx*b,y:R.y+R.ty*b,h:R.h},C2={x:T.x-(T.x-R.x)/d*b*0.4,y:T.y-(T.y-R.y)/d*b*0.4,h:T.h+3};o=bz(R,C1,C2,T,u)} // off along its circle's path, straight on through you
-      else{const u=(Math.min(1,F.sw)-0.5)*2,fx=(T.x-R.x)/d,fy=(T.y-R.y)/d,C1={x:T.x+fx*b*0.7,y:T.y+fy*b*0.7,h:T.h+4},C2={x:O.x-tO.x*b,y:O.y-tO.y*b,h:O.h};o=bz(T,C1,C2,O,u)}} // on past you, curving round, and into the ring from behind
-    else if(F.wu>0){const z=F.wu,k=z*z,rr=r+W.wide*malEase(Math.min(1,z*1.6)),th=a+(F.wk||0)*k;o=ring(th,rr);o.h=h0+(8-h0)*F.drop;const t=tan(th,rr);F.rel={x:o.x,y:o.y,h:o.h,tx:t.x,ty:t.y};F.th=th}} // winding up: faster and faster round its circle
+  if(i===F.me&&F.wu>0&&F.rt){const d=((a-F.tp)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI,k=malEase(F.wu)*Math.exp(-(d*d)/(MFT.wind.w*MFT.wind.w)),rr=r+Math.max(0,F.rt-r)*k; // the bulge: out through you as it passes, back in after
+    o={x:m.x+rr*Math.cos(a),y:m.y+2+rr*malSq(rr)*Math.sin(a),h:o.h+(9-o.h)*k}}
   if(p&&F.p2<MFT.turn.orbs+0.9)o=mix({x:m.x+(i===2?-1:1)*25,y:m.y+2,h:9},1-malEase((F.p2-MFT.turn.orbs-0.5)/0.5)); // born at the lower cuffs
   return o}
 /* The host's turn (js/update.js, in the fight): true while he stands still for a move. */
@@ -117,10 +118,10 @@ function malrecFrame(m,moving){if(m.def.img!=='malrec')return null;const F=malF(
     const bj=malCands(m).findIndex((o,j)=>F.p2-F.bt[j]<0.75);if(bj>=0)A[mine(Math.cos(malCandA(m,F,bj)))]=[17,-49,10]} // reaching for the one whose flame he takes
   const lerpW=(a,b,z)=>a.map((v,k)=>Math.round(v+(b[k]-v)*z)),Z=z=>Math.round(Math.max(0,Math.min(1,z))*4)/4; // in quarter steps, so the arms flow without a picture per frame
   if(F.mv&&F.mv.t>malPull(F.mv)-0.12){const u=F.mv.t-malPull(F.mv);[-1,1].forEach((w,k)=>{ // steering: each arm leads its own fire, rising as it passes behind him, lowering as it comes round the front
-      const z=u<0.18?1:Math.sin(F.a[0]+(k?0:Math.PI));set(mine(w),lerpW(P0.high,P0.down,Z((z+1)/2)))})}
+      const z=u<0.18?1:Math.sin(F.a[0]);set(mine(w),lerpW(P0.high,P0.down,Z((z+1)/2)))})}
   else if(F.mv&&two)A[2]=A[3]=P0.tuck; // drawing the fires in
   if(!F.mv&&(F.wu>0.05||F.sw>0)){const e=(m.swDur||0)-(m.swT||0),sw=m.swT>0,tw=mobT('malrec'); // winding: the arm circles with its fire (up as it passes behind him, down round the front); then it flings across at you
-    set(mine(F.side),sw?lerpW(P0.high,P0.across,Z(e/tw[1])):lerpW(P0.half,lerpW(P0.high,P0.down,Z((Math.sin(F.th||0)+1)/2)),Z(F.wu*2)))}
+    set(mine(F.side),sw?lerpW(P0.high,P0.across,Z(e/tw[1])):lerpW(P0.half,lerpW(P0.high,P0.down,Z((Math.sin(malAng(F,F.me||0))+1)/2)),Z(F.wu*2)))}
   const eye=F.ouch>0?0.5:malBlink(m);
   return m.malP=malPic({look:look*2,ly:fight?P.y>m.y-6?1:-1:0,eye:eye,br:br,step:step,up:up,low:low,A:A})}
 // Wrists [x, y, cuff length]: half raised; high and down for steering; back: held out to the side with the fire under it; across: swept
