@@ -96,6 +96,7 @@ CF1. **Casters turn with a moving enemy (owner, Dec 14 22:18).** While you cast 
 
 ### Art 2 chat: monsters and world (top to bottom)
 Monsters, bosses, mounts and the world; publishes the Art 2 lane showcase and the Art 2 pixel notes. Finished cards (RF1, PT2, PT4 cistern, PT5, NM1, 0f, SM1, IC1, idles, PXN1, HS1, FL1, RF2, SB1, RS1) are in `docs/archive.md` (Desk trim, Dec 14).
+MALREC5. ✅ **Malrec round 4, live v0.662 (owner, Dec 17 18:26).** Hood covers part of the eye (same size), he blinks, rounder fire with half the tail, slower laps (sweep 3.4/2.7, twin 4.6/3.8), the snap is now a swing: arm out, swept across, the fire loops out through you and back into the ring; fuller raised sleeves; arms move in quarter steps. **Waiting on owner (Art 2 showcase):** the loop's feel; ashcaller into the game. Ashcaller cast and attack arm tidied (one length, ASH8).
 MALREC4. ✅ **Malrec round 3, live v0.660 (owner, Dec 17 15:15).** Meteor fire with the coal (he picked take B), arms throw in turn (lower pair from half health), sweeps faster on the way back (`lap2`), no light until his fires catch, hittable from his prayer on, wide hood with the finale's own eye (it looks round when it comes out), candles circle overhead and drop when burnt. Passed: the break into four and its idle, the deacon's bonk, Brother Tallow. **Waiting on owner (Art 2 showcase):** sweep speed, which arms do what. **Left:** two real phones (`mz` `burn`, and hitting him while he prays as a guest; tested on one phone only). **Sound:** his throw, the candle dropping, the robe falling and the deacon's bonk have no sound of their own (the throw borrows ash_bolt, a candle going out candle_wake).
 ASH8. **The ashcaller in 8 directions, drafted v0.660** (`tools/dir_ashcaller.py`, pilot for the cult, M8), waiting on owner. To put him in: add him to `tools/wolf_export.py` (sh 8, keep 1), his whirl while walking (`v.<dir>.stroll`) on its own clock, casts per direction (`c.<dir>`), his bolt from his hand in each view; tidy the N strike's arm; his whirl is most of his 186 KB, draw it in code.
 BRIDE1. ✅ **The Weeping Bride's claws come out and swipe in one motion, live v0.629** (new `rise` picture, `EATK_T.bride` 0.16/0.08/0.08/0.12; damage unchanged). Owner, Dec 16 18:02: \"fast enough, I'd keep that\".
@@ -191,6 +192,7 @@ Older entries are in `docs/archive.md` (Desk trim, Dec 14).
 
 ## Changelog
 Last 15 entries, newest first; older ones are in `docs/archive.md`.
+- **v0.662** **Malrec round 4: hood covers the eye and he blinks, rounder slower fire, swung throws that loop out and back, fuller sleeves; the ashcaller's arm tidied; the Prior and the Bellringer passed to Art 1** (Art 2, MALREC5, owner; 1 helper).
 - **v0.661** **Twice as fast to level, small XP numbers, quest rewards that fit your level, loot to match** (Code, PACE2 and half of PLAY2, owner): Backstab from behind only, Hide at 2, Flurry at 3, souls from 5, 8 big rats instead of 13. Sim baseline saved new.
 - **v0.660** **Malrec round 3: meteor fire, arms that throw in turn, wide hood and full-size eye, candles overhead, hittable from the start; the ashcaller in 8 directions drafted** (Art 2, MALREC4 and ASH8, owner; 1 helper).
 - **v0.659** **The Monk's Feign Death live: the last skill, so all 14 classes are done in 8 directions** (Art 1, P8, owner OK'd).
@@ -205,4 +207,3 @@ Last 15 entries, newest first; older ones are in `docs/archive.md`.
 - **v0.648** **Brother Malrec's new body and two-phase fight, the chapel cult's new looks, Kindler Voss in the Acolyte's place** (Art 2, M8 / MALREC2, owner; 1 helper).
 - **v0.646** **Skills batch 2 drafted: Consecrate, Blood Draw, Flame Wall, Phantasm, Bandage, Defensive Stance, Sunder, Shield Sweep, Salve on one knee** (Art 1, P8b, 3 helpers): showcase only.
 - **v0.645** **Mounting no longer drops the frame rate** (Code, FPS2, owner): the poof, same picture, a tenth of the drawing.
-- **v0.642** **Every Ranger skill and Frost Nova live; Frost Nova's ice grows with its damage; the Rogue's dagger goes behind his back** (Art 1, P8b, owner OK'd). P8b's finish-line part is done.

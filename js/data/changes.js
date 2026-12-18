@@ -4,6 +4,10 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 17',items:[
+    "Brother Malrec's hood now covers part of his eye, and he blinks.",
+    "Malrec swings his fireballs at you: one whips out in a quick loop, passes through where you stand and curves back round to him.",
+    "Malrec's fireballs are rounder, with shorter tails, and circle him a little slower.",
+    "Malrec's sleeves are fuller when he lifts his arms, and his arms move more smoothly while he steers his fires.",
     'Levelling is about twice as fast. Every level takes a little longer than the one before it, with no sudden wall.',
     'Experience numbers are much smaller and easier to read: 10 for an even monster at level 1, about 30 at level 15. Your character keeps its level and how far along it was.',
     'Each monster pays more: gear and Enchant Orbs drop at least twice as often, with three times the coins, so you are just as well dressed by the time you reach Malrec.',

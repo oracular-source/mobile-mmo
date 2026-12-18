@@ -1,5 +1,75 @@
 [
  {
+  "version": "v0.662",
+  "date": "2026-12-17",
+  "lane": "art2",
+  "tag": "Live: Malrec",
+  "file": "v0.662-malrec-throws.mp4",
+  "title": "LIVE: he swings the fire at you",
+  "note": "He draws a fire in under one arm held out, then sweeps that arm across at you. The fire whips out in a quick loop, out round one side, through you and back round the other into his ring, without stopping. The arms take turns. The fire is rounder, with half the tail.",
+  "wide": true,
+  "ask": [
+   "1. Is the loop the flow you pictured, and is its speed right? It takes about half a second there and back, the same timing as his hit."
+  ]
+ },
+ {
+  "version": "v0.662",
+  "date": "2026-12-17",
+  "lane": "art2",
+  "tag": "Live: Malrec",
+  "file": "v0.662-malrec-hood.mp4",
+  "title": "LIVE: the hood covers the eye",
+  "note": "The eye is the same size, but the hood's opening is smaller and a little lower, so the brim hides its top and the cloth tucks over its sides. He blinks every few seconds, now and then twice.",
+  "wide": true,
+  "ask": []
+ },
+ {
+  "version": "v0.662",
+  "date": "2026-12-17",
+  "lane": "art2",
+  "tag": "Live: Malrec",
+  "file": "v0.662-malrec-sweep.mp4",
+  "title": "LIVE: the sweep, a little slower",
+  "note": "The fires go round about a fifth slower: 3.4 seconds a lap out, 2.7 on the way back (was 2.8 and 2.1). His raised sleeves are fuller, with the cloth hanging under them, and his arms move smoothly as they lead the fires.",
+  "wide": true,
+  "ask": []
+ },
+ {
+  "version": "v0.662",
+  "date": "2026-12-17",
+  "lane": "art2",
+  "tag": "Live: Malrec",
+  "file": "v0.662-malrec-second-half.mp4",
+  "title": "LIVE: the second half",
+  "note": "The lower arms now flow as they steer, and the four-fire move is slower too (4.6 seconds a lap, 3.8 on the way back).",
+  "wide": true,
+  "ask": []
+ },
+ {
+  "version": "v0.662",
+  "date": "2026-12-17",
+  "lane": "art2",
+  "tag": "Draft: the cult",
+  "file": "v0.662-ashcaller-cast.gif",
+  "title": "DRAFT: the ashcaller casting, arm tidied",
+  "note": "His arm is one fixed length now, shoulder, elbow, hand, the same as from the front, and the ember sits in his hand. He lifts it on a bent elbow.",
+  "wide": true,
+  "ask": [
+   "2. Good to put him in the game and do the chanter, mender, summoner, deacon and Brother Tallow the same way? (from last round, not answered yet) I'd say yes."
+  ]
+ },
+ {
+  "version": "v0.662",
+  "date": "2026-12-17",
+  "lane": "art2",
+  "tag": "Draft: the cult",
+  "file": "v0.662-ashcaller-attack.gif",
+  "title": "DRAFT: the ashcaller attacking, arm tidied",
+  "note": "The same fixed-length arm, the embers thrown from his fist.",
+  "wide": true,
+  "ask": []
+ },
+ {
   "version": "v0.660",
   "date": "2026-12-17",
   "lane": "art2",
@@ -8,7 +78,9 @@
   "title": "LIVE: the fireballs, and how he throws them",
   "note": "Redone after how real meteors fly: the front edge is the hottest and roundest, everything else is stripped straight back, and the tail narrows to points. Your coal (take B) tumbles inside. He controls them now: an arm goes up with a fire over it, he brings it down and the fire goes, then the other arm. At the end he steers them into the sweep.",
   "wide": true,
-  "ask": []
+  "ask": [],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.660",
@@ -19,7 +91,9 @@
   "title": "LIVE: he wakes in the dark",
   "note": "No light on him while he prays. The first light in the room is his own two fires catching, then the candles. You can hit him from the moment you see him: the first hit wakes him. Also new: the wide hood, and the full-size veined eye that opens last.",
   "wide": true,
-  "ask": []
+  "ask": [],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.660",
@@ -32,7 +106,9 @@
   "wide": true,
   "ask": [
    "1. I read \"faster on the second round\" as the way back in, and sped up the second half of his four-fire move too (4 seconds a lap down to 3.2). Is that what you meant, and is it fast enough? Best judged by playing it."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.660",
@@ -43,7 +119,9 @@
   "title": "LIVE: half health, the candles go up",
   "note": "They fly up and circle high over his hood, like a crown, so nobody has to walk round them.",
   "wide": true,
-  "ask": []
+  "ask": [],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.660",
@@ -56,7 +134,9 @@
   "wide": true,
   "ask": [
    "2. Upper arms for the candles, lower arms for the fires: keep it that way round? I would. It keeps the two jobs easy to tell apart."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.660",
@@ -67,7 +147,9 @@
   "title": "LIVE: he falls, the eye looks around",
   "note": "The eye in the hood is now the very same one that comes out. It slips out as the robes drop, looks left, right and down at you, then calls the two souls.",
   "wide": true,
-  "ask": []
+  "ask": [],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.660",
@@ -78,7 +160,9 @@
   "title": "DRAFT: the ashcaller, turning all the way round",
   "note": "The first cultist after the zealot in 8 directions, not in the game yet. His fire stays in his right hand.",
   "wide": true,
-  "ask": []
+  "ask": [],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.660",
@@ -91,7 +175,8 @@
   "wide": true,
   "ask": [
    "3. Good to put him in the game and do the chanter, mender, summoner, deacon and Brother Tallow the same way? I'd say yes."
-  ]
+  ],
+  "passed": true
  },
  {
   "version": "v0.660",
@@ -102,7 +187,9 @@
   "title": "DRAFT: the ashcaller attacking",
   "note": "A fistful of embers over the top, landing on whoever he faces. Straight up (N) his arm looks a bit long and bendy; I'll tidy that when he goes in.",
   "wide": true,
-  "ask": []
+  "ask": [],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.660",
@@ -113,7 +200,9 @@
   "title": "DRAFT: the ashcaller casting",
   "note": "The same cast you approved from the front, from every side.",
   "wide": true,
-  "ask": []
+  "ask": [],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.658",

@@ -932,3 +932,10 @@ A building on posts isn't a closed building: give it its own boxes in `OBJECT_HI
 - **A spent thing shows it is spent:** the flame leaves the candle in one thread, the candle drops, bounces, and lies there grey and smoking.
 - **No light before its source (owner).** Malrec prays in the dark; the first light is his fires catching.
 - **The eye in the hood is the finale's eye, 1 for 1** (`malEye` reads `MFIN_FX.eye`), lighter tones because he stands in the dark; the hood is 25 px wide, built round it (`MAL_HW`). He squints at every hit (`F.ouch`), so you can see it lands.
+
+### Malrec round 4 (Art 2, v0.662, owner Dec 17 18:26; changes round 3)
+- **Fire is a ball, not a meteor.** Owner: the meteor look was too much and read as too fast. Keep the round hot front and the straight-back licks, but a short tail (19 px, was 40), short slow licks, and slower laps. A long tail reads as speed.
+- **A thrown thing flows, it doesn't get smacked down.** Malrec holds his arm out with the fire under it, sweeps the arm across, and the fire flies one fast loop (two curves, out round one side and back round the other) through the target and back into his ring without stopping (`malOrb`, `F.sw` 0 to 1).
+- **A hood shows part of what's in it.** The eye keeps its size; the opening is smaller and lower than the eye and the eye is only drawn inside it (`malHoodPx`). He blinks (`malBlink`).
+- **Big sleeves stay full when raised:** wider at shoulder and cuff, with the cloth hanging in a point under the arm. Arms that follow something move in small even steps (quarter steps between two wrist poses), never jumping between three fixed poses.
+- **A cultist's arm keeps one length in every view** (`tools/dir_ashcaller.py` POSE and limb()): shoulder, elbow, hand, measured off the approved front view; a lift is a bent elbow, never a stretched arm.
