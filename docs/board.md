@@ -199,7 +199,7 @@ Older entries are in `docs/archive.md` (Desk trim, Dec 14).
 ## Changelog
 Last 15 entries, newest first; older ones are in `docs/archive.md`.
 - **v0.680** **Phones: hold the FPS number to share the FPS report** (Code, FPS3, owner).
-- **v0.680** **Malrec's toss: takes A (hang and dart) and B (loop straight from the circle) drafted next to the start-of-chat throw, after research on orbiting attacks** (Art 2, MALREC9): showcase only.
+- **v0.678** **Malrec's toss: takes A (hang and dart) and B (loop straight from the circle) drafted next to the start-of-chat throw, after research on orbiting attacks** (Art 2, MALREC9): showcase only.
 - **v0.677** **The new Prior and Bellringer in 8 directions; three new Malrec looks** (Art 1, PB8, MALREC7, 5 helpers): showcase only.
 - **v0.675** **Update button on the start screen; hops carry you over a bush or the campfire instead of hovering; the horse hops lower** (Code, UPD1 and HOP2, owner).
 - **v0.676** **Malrec's fires circle faster and opposite ways; his hit swings one out through you and it keeps going round** (Art 2, MALREC7, owner).
