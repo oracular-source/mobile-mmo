@@ -156,7 +156,7 @@ const need=L=>NEED[L]||NEED[NEED.length-1];
 function levelUps(){
   while(player.lvl<LEVEL_CAP&&player.xp>=need(player.lvl)){
     player.xp-=need(player.lvl);player.lvl++;player.hp=maxHP(player.lvl);player.mp=maxMP(player.lvl);
-    floatText(player.x,player.y-26,'LEVEL '+player.lvl+'!','#ffd27a',true);burst(player.x,player.y-8,'#ffd27a',24,true);
+    floatText(player.x,player.y-26,'LEVEL '+player.lvl+'!','#ffd27a',true);if(!logMute)confetti(null); // confetti over your head (PLAY2), in place of the old gold burst
     log('You have reached level '+player.lvl+'!','#ffd27a');
     const learned=AB.filter(a=>a.lvl===player.lvl);
     applyForks();syncBar(); // new spells go straight onto the next empty slot of the bar (owner, Nov 29)
@@ -666,6 +666,7 @@ function cast(a,quiet){
     if(!t){if(!quiet)log('No enemy nearby.','#9aa');return false}
     if(dist(player,t)>a.range+(a.melee?pad(t):0)){if(!quiet){log('Out of range. Move closer.','#ff8a80');floatText(player.x,player.y-24,'Out of range','#ff8a80')}rangeShow=0.8;rangeR=a.range;return false}
     if(!sightClear(player,t)){if(!quiet){log("You can't see your target from here.",'#ff8a80');floatText(player.x,player.y-24,'Not in sight','#ff8a80')}return false} // v0.126: no casting through walls
+    if(a.dash&&!dashPlan(t)){if(!quiet){log("There's no way through to "+t.def.name+'.','#ff8a80');floatText(player.x,player.y-24,'No way through','#ff8a80')}return false}
     // Backstab only works from behind, from Hide, or on a target that isn't watching (owner, Dec 17; replaces PN1's half hit from the front).
     if(a.kind==='backstab'&&!backstabOpen(t)){if(!quiet){log('Get behind '+t.def.name+' to Backstab, or open from Hide.','#ff8a80');floatText(player.x,player.y-24,'Get behind it','#ff8a80')}return false}
     if(a.undeadOnly&&!isUndead(t)){if(!quiet){log(a.name+' only works on the undead.','#ff8a80');floatText(player.x,player.y-24,'Undead only','#ff8a80')}return false}
@@ -1008,10 +1009,32 @@ function songPulse(a,power,finale){
 }
 // Monk's Flying Kick: leap toward the target, stopping next to it (or at a wall).
 function dashTo(t){
-  const dx=t.x-player.x,dy=t.y-player.y,d=Math.hypot(dx,dy)||1;let n=0;
-  for(let s=2;s<=d-10;s+=2){if(blocked(player.x+dx/d*s,player.y+dy/d*s))break;n=s}
-  player.x+=dx/d*n;player.y+=dy/d*n;player.tx=null;burst(player.x,player.y-6,'#ffd27a',6);
+  const p=dashPlan(t)||dashLine(player.x,player.y,t);
+  player.x=p.x;player.y=p.y;player.tx=null;burst(player.x,player.y-6,'#ffd27a',6);
 }
+// Where Flying Kick lands (PLAY2, owner Dec 17: it "got stuck" on small things). Straight in when nothing's in the way, exactly as
+// before; otherwise round it along the monsters' walking map, at most DASH_ROUND tiles of travel. null = no way to him (cast()
+// then refuses it, so the kick isn't spent).
+const DASH_ROUND=6;
+function dashLine(ax,ay,t){const dx=t.x-ax,dy=t.y-ay,d=Math.hypot(dx,dy)||1;let n=0,clear=true;
+  for(let s=2;s<=d-10;s+=2){if(blocked(ax+dx/d*s,ay+dy/d*s)){clear=false;break}n=s}
+  return{x:ax+dx/d*n,y:ay+dy/d*n,clear}}
+function dashPlan(t){
+  const st=dashLine(player.x,player.y,t);if(st.clear)return st;
+  pathSync();const f=pathField(Math.floor(t.x/T),Math.floor(t.y/T));
+  let x=Math.floor(player.x/T),y=Math.floor(player.y/T);
+  if(!pathOk(x,y)){let b=null; // standing in the open corner of a blocked tile: start from an open tile beside you
+    for(const[dx,dy]of PATH_DIRS)if(pathOk(x+dx,y+dy)&&clearLine(player.x,player.y,(x+dx)*T+8,(y+dy)*T+8)&&(!b||f[(y+dy)*MW+x+dx]<f[b[1]*MW+b[0]]))b=[x+dx,y+dy];
+    if(!b)return null;[x,y]=b}
+  let px=player.x,py=player.y,len=0;
+  for(let i=0;i<=DASH_ROUND+1;i++){
+    if(f[y*MW+x]===PATH_FAR)return null;
+    const cx=x*T+8,cy=y*T+8;len+=Math.hypot(cx-px,cy-py);px=cx;py=cy;if(len>DASH_ROUND*T)return null;
+    const l=dashLine(cx,cy,t);if(l.clear)return l;
+    let bx=-1,by=-1,bv=f[y*MW+x];
+    for(const[dx,dy]of PATH_DIRS){if(!pathStep(x,y,dx,dy))continue;const v=f[(y+dy)*MW+x+dx];if(v<bv){bv=v;bx=x+dx;by=y+dy}}
+    if(bx<0)return null;x=bx;y=by}
+  return null}
 // Dragon Strike: shove the mob straight back from you, stopping at a wall.
 function knockBack(m,px,ox,oy){ // ox,oy: push away from this point instead of you (Blast Trap)
   if(ox==null){ox=player.x;oy=player.y}

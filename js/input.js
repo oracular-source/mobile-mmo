@@ -23,9 +23,15 @@ cv.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:
 cv.addEventListener('pointerdown',e=>{
   e.preventDefault();
   fingers[e.pointerId]={x:e.clientX,y:e.clientY};
-  if(joy.id!==null){taps[e.pointerId]={x:e.clientX,y:e.clientY,t0:performance.now()};
+  // PLAY2 (owner, Dec 17: clicking an enemy while moving missed). The enemy under the press is picked when the press lands, not
+  // when it lifts: by then the world has scrolled and the hand has moved. A mouse targets it right away (with a little more room
+  // round each monster) and the rest of that press does nothing, so it never walks you off. A finger remembers it for the tap.
+  const hit=player.dead?null:mobAtScreen(e.clientX,e.clientY,e.pointerType==='mouse'?1.3:1);
+  if(hit&&e.pointerType==='mouse'&&joy.id===null){joy.id=e.pointerId;joy.sx=joy.cx=e.clientX;joy.sy=joy.cy=e.clientY;joy.dx=joy.dy=0;joy.active=false;joy.noTap=true;joy.hit=null;joy.hold=true;
+    pickMob(hit);try{cv.setPointerCapture(e.pointerId)}catch(_){}return}
+  if(joy.id!==null){taps[e.pointerId]={x:e.clientX,y:e.clientY,t0:performance.now(),hit};
     try{cv.setPointerCapture(e.pointerId)}catch(_){}return}
-  joy.id=e.pointerId;joy.sx=joy.cx=e.clientX;joy.sy=joy.cy=e.clientY;joy.dx=0;joy.dy=0;joy.active=false;joy.noTap=false;joy.t0=performance.now();
+  joy.id=e.pointerId;joy.sx=joy.cx=e.clientX;joy.sy=joy.cy=e.clientY;joy.dx=0;joy.dy=0;joy.active=false;joy.noTap=false;joy.hold=false;joy.hit=hit;joy.t0=performance.now();
   try{cv.setPointerCapture(e.pointerId)}catch(_){}
 });
 cv.addEventListener('pointermove',e=>{
@@ -34,10 +40,10 @@ cv.addEventListener('pointermove',e=>{
   const tp=taps[e.pointerId];
   if(tp&&!pinch&&Math.hypot(e.clientX-tp.x,e.clientY-tp.y)>=20&&Object.keys(fingers).length>=2){pinch=zoomPinch(fingerDist());joy.active=false;joy.dx=joy.dy=0;}
   if(pinch){zoomPinchMove(pinch,fingerDist());return}
-  if(e.pointerId!==joy.id)return;
+  if(e.pointerId!==joy.id||joy.hold)return; // joy.hold: a mouse press that picked an enemy doesn't steer
   joy.cx=e.clientX;joy.cy=e.clientY;
   const dx=e.clientX-joy.sx,dy=e.clientY-joy.sy;
-  if(!joy.active&&Math.hypot(dx,dy)>12){
+  if(!joy.active&&Math.hypot(dx,dy)>(joy.hit?24:12)){ // a finger that landed on an enemy gets more slop before it steers (PLAY2)
     if(settings.move==='tap'){joy.noTap=true;return} // tap mode: a drag isn't a tap and doesn't steer
     joy.active=true;player.tx=null;player.sit=false;}
   if(settings.move==='tap')return;
@@ -51,23 +57,39 @@ function endJoy(e){
     return} // a pinch never walks or targets
   const tp=taps[e.pointerId];
   if(tp){delete taps[e.pointerId];
-    if(performance.now()-tp.t0<400&&Math.hypot(e.clientX-tp.x,e.clientY-tp.y)<20)tapWorld(tp.x,tp.y,true);return}
+    if(performance.now()-tp.t0<400&&Math.hypot(e.clientX-tp.x,e.clientY-tp.y)<20){if(liveHit(tp.hit))pickMob(tp.hit);else tapWorld(tp.x,tp.y,true)}return}
   if(e.pointerId!==joy.id)return;
   const quick=performance.now()-joy.t0<HOLD_MS,wasTap=!joy.active&&!joy.noTap&&(settings.move!=='hold'||quick);joy.id=null;joy.active=false;
+  if(joy.hold){joy.hold=false;return} // a mouse press on an enemy: already targeted when it went down
+  // A finger that landed on an enemy and didn't start steering picks it, even if it slid a little (up to 24 px) on the way.
+  const hit=joy.hit;joy.hit=null;
+  if(liveHit(hit)&&!joy.active&&(wasTap||(joy.noTap&&Math.hypot(e.clientX-joy.sx,e.clientY-joy.sy)<24))){pickMob(hit);return}
   if(wasTap)tapWorld(joy.sx,joy.sy);
 }
 cv.addEventListener('pointerup',endJoy);cv.addEventListener('pointercancel',e=>{delete taps[e.pointerId];delete fingers[e.pointerId];if(pinch&&Object.keys(fingers).length<2){zoomPinchEnd(pinch);pinch=null}if(e.pointerId===joy.id){joy.id=null;joy.active=false}});
+// Screen to world, with the camera as it is right now. r.width: the canvas is stretched while the zoom glides.
+function screenWorld(clientX,clientY){const r=cv.getBoundingClientRect(),px=cv.width/r.width/S;return[camX+(clientX-r.left)*px,camY+(clientY-r.top)*px]}
+// The enemy (or your own charmed pet) under a spot, nearest first. room: 1 = a finger's reach as always, more for a mouse.
+function mobAt(wx,wy,room){let best=null,bd=1e9;room=room||1;
+  mobs.forEach(m=>{if(m.dead||unseen(m))return;const img=IMG[m.def.img];const d=Math.hypot(wx-m.x,wy-(m.y-img.h/2));if(d<Math.max(12,img.h*0.8)*room&&d<bd){bd=d;best=m}});
+  [pet,pet2].forEach(q=>{if(!q||!q.charm||q.charm.mirror)return;const img=IMG[q.img]||IMG.pet,d=Math.hypot(wx-q.x,wy-(q.y-img.h/2));if(d<Math.max(12,img.h*0.8)*room&&d<bd){bd=d;best=q.charm}});
+  return best?{m:best,d:bd}:null}
+// At the press: only an enemy counts, and not one with a townsperson or another player nearer (those keep their own taps).
+function mobAtScreen(cx,cy,room){const[wx,wy]=screenWorld(cx,cy),h=mobAt(wx,wy,room);if(!h)return null;
+  const pa=peerAt(wx,wy,11);if(pa&&pa.d<h.d)return null;
+  const A=curArea();if(A&&A.folk&&A.folk.some(n=>Math.hypot(wx-n.x,wy-(n.y-9))<12))return null;
+  return h.m}
+const liveHit=m=>!!m&&!m.dead&&!player.dead&&!unseen(m)&&(mobs.includes(m)||!!charmOf(m));
+function pickMob(m){switchTarget(m);if(!charmOf(m))player.held=null}
 function tapWorld(clientX,clientY,targetOnly){
   if(player.dead)return;
-  const r=cv.getBoundingClientRect(),px=cv.width/r.width/S,wx=camX+(clientX-r.left)*px,wy=camY+(clientY-r.top)*px; // r.width: the canvas is stretched while the zoom glides
+  const[wx,wy]=screenWorld(clientX,clientY);
   if(zoneId==='over')for(const n of npcs){if(Math.hypot(wx-n.x,wy-(n.y-8))<13){if(n.kind==='peddler'&&nearMerchant()){say(n,'Let us see what you have found.',true);charTab='char';charSel=null;openModal('charUI')}else say(n,pick(LINES[n.kind]),true);return}}
   if(zoneId==='over'&&Math.hypot(wx-SIGN.x,wy-(SIGN.y-11))<11){say(SIGN,SIGN.text,true);return}
   {const A=curArea(),f=A&&A.folk&&A.folk.find(n=>Math.hypot(wx-n.x,wy-(n.y-9))<12);if(f){folkTap(f);return}} // townsfolk (v0.158): talk, then their service
-  let best=null,bd=1e9;
-  mobs.forEach(m=>{if(m.dead||unseen(m))return;const img=IMG[m.def.img];const d=Math.hypot(wx-m.x,wy-(m.y-img.h/2));if(d<Math.max(12,img.h*0.8)&&d<bd){bd=d;best=m}});
+  const h=mobAt(wx,wy),best=h&&h.m,bd=h?h.d:1e9;
   // Another player (multiplayer): tapping them picks them for your heals (tap again to heal yourself). Your enemy target stays.
   // Your charmed pet can be picked too (owner, Dec 6), so an attack on it breaks the charm (breakCharm). A tap only targets it.
-  [pet,pet2].forEach(q=>{if(!q||!q.charm||q.charm.mirror)return;const img=IMG[q.img]||IMG.pet,d=Math.hypot(wx-q.x,wy-(q.y-img.h/2));if(d<Math.max(12,img.h*0.8)&&d<bd){bd=d;best=q.charm}});
   {const pa=peerAt(wx,wy,11);if(pa&&pa.d<bd){allyToggle(pa.p.id);return}}
   if(best&&charmOf(best)){switchTarget(best);return}
   if(best){switchTarget(best);player.held=null;return} // a tap only targets (Dec 6: "1st hit" is gone); Auto then swings if it's on, even at a target picked for you

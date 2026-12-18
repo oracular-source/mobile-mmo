@@ -2048,15 +2048,19 @@ function bellPic(e){const n=bellTilt(e.obj);if(!n)return e.tree.c;const P=e.tree
 // side, then the other, then back. The stand is a still picture with the eye looking ahead; only while it glances is the eye
 // drawn over it (from the depth sort in render.js, so whoever stands in front still covers it). Looks only: Math.random, never rng().
 let orbPlan=null; // the next look: from when, the wait before it, which side first, how long each glance is held
-function orbLook(){const L=SEEING_STONE.look,r=([a,b])=>a+Math.random()*(b-a),s=L.step;let P=orbPlan;
+function orbLook(){if(typeof stoneGaze==='function'&&stoneGaze())return 1; // a quest just turned in: it looks your way (js/anim.js)
+  const L=SEEING_STONE.look,r=([a,b])=>a+Math.random()*(b-a),s=L.step;let P=orbPlan;
   if(!P||time<P.t0||time>=P.t0+P.gap+P.a+P.b+s*5)P=orbPlan={t0:time,gap:r(L.gap),side:Math.random()<0.5?-1:1,a:r(L.hold),b:r(L.hold)};
   let t=time-P.t0-P.gap;if(t<0)return 0;
   for(const [at,d] of [[1,s],[2,P.a],[1,s],[0,s],[-1,s],[-2,P.b],[-1,s]]){if(t<d)return at*P.side;t-=d}return 0}
-// Its lids (UI4, owner Dec 16): a blink every few seconds, now and then a squint. 0 open, 1 squint, 2 shut.
+// Its lids (UI4, owner Dec 16): a blink now and then, sometimes a squint. 0 open, 1 squint, 2 shut, 3 half shut.
+// PLAY2 (owner, Dec 17): blinks less often (every 5-11 s), and a blink closes in steps, half, shut, half, so it reads as a blink.
+const ORB_BLINK=[[0.07,3],[0.19,2],[0.28,3]]; // seconds from the start of the blink, and the lid until then
 let orbLidPlan=null;
-function orbLid(){let P=orbLidPlan;if(!P||time<P.t0||time>=P.at+P.d){const sq=Math.random()<0.2;P=orbLidPlan={t0:time,at:time+2+Math.random()*4,d:sq?0.9:0.13,k:sq?1:2}}return time>=P.at?P.k:0}
+function orbLid(){let P=orbLidPlan;if(!P||time<P.t0||time>=P.at+P.d){const sq=Math.random()<0.2;P=orbLidPlan={t0:time,at:time+5+Math.random()*6,d:sq?0.9:ORB_BLINK[2][0],k:sq?1:0}}
+  if(time<P.at)return 0;if(P.k)return P.k;const t=time-P.at;for(const[e,k]of ORB_BLINK)if(t<e)return k;return 0}
 function drawOrbEye(e){const n=orbLook(),lid=orbLid();if(!n&&!lid)return;const S=SEEING_STONE,[px,py,pw,ph]=S.pupil,x=e.px,y=e.py;
-  if(lid){for(let r=0;r<ph;r++){const R=S.big[py+r],a=R.indexOf('e'),b=R.lastIndexOf('e'),open=lid===1&&r===1;lx.fillStyle=open?S.pal.e:r===1?S.pal.k:S.pal['4'];lx.fillRect(x+a,y+py+r,b-a+1,1);if(open){lx.fillStyle=S.pal.p;lx.fillRect(x+px+n,y+py+r,pw,1)}}return}
+  if(lid){for(let r=0;r<ph;r++){const R=S.big[py+r],a=R.indexOf('e'),b=R.lastIndexOf('e'),open=lid===1&&r===1||lid===3&&r>0;lx.fillStyle=open?S.pal.e:r===1?S.pal.k:S.pal['4'];lx.fillRect(x+a,y+py+r,b-a+1,1);if(open){lx.fillStyle=S.pal.p;lx.fillRect(x+px+n,y+py+r,pw,1)}}return}
   lx.fillStyle=S.pal.e;lx.fillRect(x+px,y+py,pw,ph);lx.fillStyle=S.pal.p;lx.fillRect(x+px+n,y+py,pw,ph)}
 function drawObj(g,R,o){
   const X=o.x*T+(o.ox||0),Y=o.y*T,W=o.w*T,H=o.h*T,k=o.kind;

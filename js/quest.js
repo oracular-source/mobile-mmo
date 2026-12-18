@@ -24,6 +24,7 @@ function questKill(m){const q=questCur();if(!q||simState.busy)return;let hit=nul
 // Turning a part in pays its XP; with both parts in, the step closes and the next one starts.
 function questTurnIn(part){const q=questCur();if(!q||!questDone(q,part)||(part==='boss'?quest.bIn:quest.sIn))return;
   const xp=questXP(q,part);if(part==='boss')quest.bIn=1;else quest.sIn=1;
+  questEyeShow(); // the stone over your head and the one in the top left look at each other (PLAY2)
   if(xp>0){player.xp+=xp;floatText(player.x,player.y-30,'+'+xp+' xp','#c9a227',true);log('Quest turned in: '+q[part].text+'. You gain '+xp+' experience!','#c9a227','main')}
   if(quest.bIn&&(quest.sIn||!q.side)){banner('Quest line',q.name+': done',RAR.orb);
     quest.step++;quest.b=quest.s=quest.bIn=quest.sIn=quest.seen=0;

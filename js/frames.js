@@ -66,14 +66,16 @@ function fxRow(el,items){
 ['buffbar','tfx'].forEach(id=>$(id).addEventListener('click',e=>{const el=$(id);if(e.target.closest('.fxmore'))el._all=true;else if(el._all)el._all=false}));
 // The Seeing Stone's picture (ORB1, js/data/seeing_stone.js): four drawn frames side by side in one strip, so CSS only steps from
 // one to the next (.stone, css/game.css): at rest, lit, lit with rays, and the same with a light outline (the tutorial's "tap this").
-(function(){const S=SEEING_STONE,up=(rows,n)=>rows.map(r=>[...r].map(c=>{for(let i=0;i<n;i++)c=S.up[c]||c;return c}));
+(function(){const S=SEEING_STONE,EYE=S.rest.map((r,y)=>/e/.test(r)?y:-1).filter(y=>y>=0),up=(rows,n)=>rows.map(r=>[...r].map(c=>{for(let i=0;i<n;i++)c=S.up[c]||c;return c}));
   const rays=G=>{S.rays.forEach(([x,y])=>{G[y][x]='r'});return G},ring=rays(up(S.rest,2));
   S.rest.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='k')ring[y][x]='r'}));
   const fr=[up(S.rest,0),up(S.rest,1),rays(up(S.rest,2)),ring];
-  // The same four frames with the eye turned (n: -1, 0, 1) or lidded (lid: 1 squint, 2 shut); they follow the big orb's plan (orbLook).
+  // The same four frames with the eye turned (n: -1, 0, 1) or lidded (lid: 1 squint, 2 shut, 3 half shut); they follow the big orb's plan
+  // (orbLook, orbLid). EYE: the three rows the eye is on (PLAY2, Dec 17: it was one row low, so looking round shifted a lid row and left
+  // a stray pixel on the left, and the top of the eye never closed).
   const pics={},pic=k=>pics[k]||(pics[k]=(()=>{const [n,lid]=k.split(',').map(Number),A=fr.map(f=>f.map(r=>r.slice()));
-    A.forEach((f,i)=>[6,7,8].forEach(y=>{const R=S.rest[y],a=R.search(/[eWp]/),b=R.length-1-[...R].reverse().join('').search(/[eWp]/),p=R.search(/[Wp]/),pe=R.lastIndexOf('p'),src=f[y].slice(),white=src[a];
-      if(lid===2||lid===1&&y!==7){for(let x=a;x<=b;x++)f[y][x]=lid===2&&y===7?'k':src[a-1];return}
+    A.forEach((f,i)=>EYE.forEach((y,r)=>{const R=S.rest[y],a=R.search(/[eWp]/),b=R.length-1-[...R].reverse().join('').search(/[eWp]/),p=R.search(/[Wp]/),pe=R.lastIndexOf('p'),src=f[y].slice(),white=src[a];
+      if(lid===2||lid===1&&r!==1||lid===3&&r===0){for(let x=a;x<=b;x++)f[y][x]=lid===2&&r===1?'k':src[a-1];return}
       for(let x=p;x<=pe;x++)f[y][x]=white;for(let x=p;x<=pe;x++)if(x+n>=a&&x+n<=b)f[y][x+n]=src[x]}));
     return 'url('+gridPic(S.rest.map((_,y)=>A.map(f=>f[y].join('')).join('')),c=>S.pal[c])+')'})()),show=k=>document.documentElement.style.setProperty('--stone',pic(k));
   let was='0,0';show(was);setInterval(()=>{if(document.hidden||typeof orbLook!=='function')return;const n=Math.sign(orbLook()),k=n+','+orbLid();if(k!==was){was=k;show(k)}},50)})();

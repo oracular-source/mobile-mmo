@@ -212,7 +212,7 @@ function peerUpsert(d){const id=d.f;if(!id||id===net.myId)return null;const cls=
   if(!d.dead)p.deadT=null;else if(!p.dead)p.deadT=known&&wasHere&&!zoneChanged?time:-99; // when they fell (js/anim.js deathDraw): seen falling here, else already lying // down: monsters on them go home (unless someone else is fighting them)
   {const mt=!!d.mt;if(known&&!zoneChanged&&d.z===zoneId&&mt!==!!p.mt)horsePuff(d.x,d.y);p.mt=mt} // on their horse (M1): drawn mounted, the same poof when it comes or goes
   p.hid=!!d.hid;p.fd=+d.fd||0;p.fdStill=p.fd===2; // a Monk lying in Feign Death (2: Still Water, perfectly still; js/anim.js monkLie)
-  p.dir=d.d<0?-1:1;p.moving=!!d.m;p.sit=!!d.sit;p.dead=!!d.dead;p.hp=d.hp;p.mhp=d.mhp||1;p.lv=d.lv;p.w=d.w&&ITEMS[d.w]?d.w:'';p.cast=d.c&&typeof d.c==='object'?d.c:null;
+  p.dir=d.d<0?-1:1;p.moving=!!d.m;p.sit=!!d.sit;p.dead=!!d.dead;p.hp=d.hp;p.mhp=d.mhp||1;if(p.lv&&d.lv>p.lv&&typeof confetti==='function')confetti(p.id);p.lv=d.lv;p.w=d.w&&ITEMS[d.w]?d.w:'';p.cast=d.c&&typeof d.c==='object'?d.c:null;
   if(p.cast){const t0=time-Math.max(0,+p.cast.e||0);if(p.castT0==null||Math.abs(p.castT0-t0)>0.25)p.castT0=t0}else p.castT0=null; // when their cast started (their cast hold's raise and wobble, js/anim.js)
   // MP1 (owner, Dec 15): the shields you can see on them, the songs they play, and their poisons on the monsters you share.
   p.bu=+d.bu||0;p.songs=Array.isArray(d.so)?d.so.slice(0,2).filter(k=>{const a=clsAb(cls,k);return a&&a.kind==='song'}):[];

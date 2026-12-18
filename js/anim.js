@@ -1165,3 +1165,45 @@ function peerSoulMark(x,y,k){const P=soulPose(time,SOUL_FX.slow),c=soulImgs()[P.
   cx.drawImage(c,Math.round(x),Math.round(y-c.height*q/2+P.bob*q),c.width*q,c.height*q);cx.restore()}
 // Your soul lights the ground a little in the darkness (render.js lights); someone else's faint one gives no light.
 function soulLights(){return soul.list.filter(s=>s.z===zoneId).map(s=>({x:s.x,y:s.y-2,r:10,w:0,c:16}))}
+
+/* ---------- Level up and quest moments (PLAY2, owner Dec 17) ---------- */
+// Level up: confetti bursting above your head, the same at every level; teammates see it over yours (js/net.js, when your level
+// goes up in their copy of you). Each piece flies up and out, then flutters down swaying and turning (1 px, then 2 px wide, as if
+// it tumbles), and winks out near the end. Worked out from the time it started, so nothing needs updating each frame.
+// Looks only: Math.random, never rng(), so the sims don't move.
+const CONFETTI={n:34,cols:['#ffd27a','#ff6a6a','#7ab8ff','#7dffa6','#fff6dc','#ff9ad5','#c9a0ff'],up:[34,58],side:30,g:130,fall:10,life:[1.5,2.1],head:20};
+let cheers=[]; // {who, t0, x, y, bits}: who follows a player (null = you, else a teammate's id)
+function confetti(who){const C=CONFETTI,last=cheers.find(c=>c.who===who&&time-c.t0<0.6);if(last)return; // two dings at once: one burst
+  const bits=[];for(let i=0;i<C.n;i++){const a=Math.random();bits.push({vx:(Math.random()*2-1)*C.side,vy:-(C.up[0]+Math.random()*(C.up[1]-C.up[0])),
+    col:C.cols[i%C.cols.length],life:C.life[0]+Math.random()*(C.life[1]-C.life[0]),ph:a*6.3,spin:4+Math.random()*6})}
+  cheers.push({who,t0:time,bits})}
+// The Seeing Stone over your head when you finish a quest: it looks up at the one in the top left while that one looks down at
+// you (orbLook follows stoneGaze), then blinks and goes. Only you see it.
+const QUEST_EYE={t:2.2,look:[0.25,1.35],blink:1.4,rise:4};
+let questEye=null;
+function questEyeShow(){questEye={t0:time}}
+const stoneGaze=()=>questEye&&time-questEye.t0>=QUEST_EYE.look[0]&&time-questEye.t0<QUEST_EYE.look[1]; // the top-left stone looks your way
+const eyePics={};
+function eyePic(k){if(eyePics[k])return eyePics[k]; // k: 'up' looking up-left, 'ahead', or a lid 2 shut / 3 half
+  const S=SEEING_STONE,G=S.rest.map(r=>[...r]),rows=S.rest.map((r,y)=>/e/.test(r)?y:-1).filter(y=>y>=0);
+  rows.forEach((y,i)=>{const R=S.rest[y],a=R.indexOf('e'),b=R.lastIndexOf('e'),lid=G[y][a-1];
+    if(k==='2'||k==='3'&&i===0){for(let x=a;x<=b;x++)G[y][x]=k==='2'&&i===1?'k':lid;return}
+    if(k==='up'){const src=S.rest[y];for(let x=a;x<=b;x++)G[y][x]='e';
+      const want=rows[i+1]!=null?S.rest[rows[i+1]]:null; // up: each row shows the row below it, one to the left
+      if(want)for(let x=a;x<=b;x++){const c=want[x+1];if(c==='p'||c==='W')G[y][x]=c}}});
+  const c=document.createElement('canvas');c.width=15;c.height=15;const g=c.getContext('2d');
+  G.forEach((r,y)=>r.forEach((ch,x)=>{if(ch!=='.'){g.fillStyle=S.pal[ch];g.fillRect(x,y,1,1)}}));return eyePics[k]=c}
+// The quest eye carries a little light of its own, so it reads in the dark too (render.js lights).
+function cheerLights(){return questEye?[{x:player.x,y:player.y-30,r:22,w:0,c:30}]:[]}
+function cheerDraw(){
+  if(cheers.length){const C=CONFETTI;cheers=cheers.filter(c=>time-c.t0<C.life[1]);
+    cheers.forEach(c=>{const o=c.who?peers.get(c.who):player;if(!o)return;const ox=o.x,oy=o.y-C.head,t=time-c.t0;
+      c.bits.forEach(b=>{if(t>b.life||(t>b.life-0.35&&Math.sin(t*40+b.ph)>0))return; // winks out at the end
+        const tu=Math.min(t,(C.fall-b.vy)/C.g),y=b.vy*tu+0.5*C.g*tu*tu+C.fall*(t-tu); // up, then a slow flutter down
+        const x=b.vx*(1-Math.exp(-2.5*t))/2.5+Math.sin(t*3+b.ph)*3*Math.min(1,t); // the burst slows, then it sways
+        lx.fillStyle=b.col;lx.fillRect(Math.round(ox+x),Math.round(oy+y),Math.sin(t*b.spin+b.ph)>0?2:1,1)})})}
+  if(questEye){const E=QUEST_EYE,t=time-questEye.t0;if(t>=E.t){questEye=null;return}
+    const k=t<E.look[0]?'ahead':t<E.look[1]?'up':t<E.blink?'ahead':t<E.blink+0.07?'3':t<E.blink+0.19?'2':t<E.blink+0.28?'3':'ahead';
+    const rise=Math.min(1,t/0.2)*E.rise,bob=Math.round(Math.sin(t*4)),x=Math.round(player.x-7),y=Math.round(player.y-36-rise+bob);
+    if(t>E.t-0.25&&Math.sin(t*50)>0)return; // flickers out at the end
+    lx.drawImage(eyePic(k),x,y)}}

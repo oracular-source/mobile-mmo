@@ -28,6 +28,9 @@ SETUP={
 'gnawbite':'''const m=G.mobs.find(m=>m.type==='brat'&&!m.dead);m.type='gnaw';m.def=TYPES.gnaw;G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+16;P.y=m.y-3;m.state='chase';m.threat={p:999,pet:0};m.atk=0.5;W.n=84;W.god=1;''',
 'stairs':'''const m=G.mobs.find(m=>m.type==='malrec')||G.mobs[0];const hx=m.hx,hy=m.hy;G.mobs.forEach(o=>o.dead=true);P.x=17*16;P.y=8*16+12;P.dir=1;P.tx=null;W.at=15;W.act=()=>dungeonCleared(hx,hy);W.n=200;W.god=1;'''
 }
+# PLAY2 (Code, Dec 17): level-up confetti, the quest eye over your head while the top-left stone looks at you, the stone's blink.
+SETUP['confetti']="G.mobs.forEach(o=>o.dead=true);W.focus={x:P.x,y:P.y-16};W.crop=[96,80];W.at=8;W.act=()=>{P.xp=need(P.lvl);levelUps()};W.n=80;W.god=1;"
+SETUP['questeye']="G.mobs.forEach(o=>o.dead=true);W.focus={x:P.x,y:P.y-16};W.crop=[96,80];W.at=8;W.act=()=>questEyeShow();W.n=80;W.god=1;"
 # Front/back in the game (v0.333, card W3): a mire beetle walks down to you, you step away north and it turns and walks up.
 SETUP['beetlens']="G.enterZone('arena');G.mobs.forEach(o=>o.dead=true);const ax=ARENA.start.x+40,ay=ARENA.start.y-40;const m=arenaMob('beetle',3,ax,ay);P.x=ax+2;P.y=ay+70;m.state='chase';m.threat={p:999,pet:0};W.focus={x:ax,y:ay+30};W.at=66;W.act=()=>{P.x=m.x+2;P.y=m.y-80};W.n=150;W.god=1;"
 AREA={'beetlens':'crossroads','stairs':'dungeon1_f2','howl':'wolfwood','bite':'wolfwood','greyfangbite':'wolfwood','scarbite':'wolfwood','ratbite':'graveyard','bratbite':'rat_tunnel','palebite':'rat_tunnel','gnawbite':'rat_tunnel'}  # scenes outside the crypt
