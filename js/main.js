@@ -109,3 +109,14 @@ $('start').addEventListener('click',()=>pressPlay());
 requestAnimationFrame(t=>{last=t;loop(t)});
 // LOAD1: every file ran, all the way to this last line. The small script at the top of index.html checks for it.
 if(window.__boot)__boot.ready=true;$('start').disabled=false;
+
+// UPD1 (owner, Dec 18: new versions took a while to reach his phone). The page itself can be kept for up to ten minutes by the
+// phone (GitHub Pages), so a new version only shows up once that runs out. On the start screen we ask the site for the newest
+// page, skipping every cache; if its version is newer, an Update button appears. Updating loads the page by a fresh address, so
+// the phone has to fetch it, and the new page's ?v= tags bring the new game files with it. Start screen only (owner, Dec 18).
+const VER_NOW=((document.body.innerHTML.match(/Prototype v([\d.]+)/)||[])[1])||'';
+function updateNow(){const q=location.search.replace(/[?&]u=\d+/,'').replace(/^&/,'?');location.replace(location.pathname+(q?q+'&':'?')+'u='+Date.now())}
+function updateCheck(){if(/[?&](debug|film)\b/.test(location.search)||typeof fetch!=='function')return;
+  fetch('index.html?nc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const v=((t.match(/Prototype v([\d.]+)/)||[])[1])||'';
+    const b=$('updnew');if(!b||!v||v===VER_NOW)return;b.textContent='Update to v'+v;b.style.display='';b.onclick=updateNow}).catch(()=>{})}
+updateCheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateCheck()});

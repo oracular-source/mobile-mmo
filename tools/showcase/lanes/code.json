@@ -3,29 +3,62 @@
  "title": "Code lane",
  "clips": [
   {
-   "version": "v0.663",
+   "version": "v0.671",
+   "date": "2026-12-18",
+   "lane": "code",
+   "tag": "Jumping",
+   "file": "v0.671-hopfire.gif",
+   "title": "Hop over the campfire",
+   "note": "Crossroads only (the pilot). Walking at it you go round; a hop carries you over and lands you past it. You float on a moment over something low, and never land inside it.",
+   "ask": [
+    "1. Does hopping over things feel right? If yes, I put it in every area (recommended: yes)."
+   ]
+  },
+  {
+   "version": "v0.671",
+   "date": "2026-12-18",
+   "lane": "code",
+   "tag": "Jumping",
+   "file": "v0.671-hopbush.gif",
+   "title": "Hop over a bush",
+   "note": "Bushes are low for anyone. Trees, fences, walls, buildings and water still stop you. Checked: nowhere you can hop into that monsters can't walk to."
+  },
+  {
+   "version": "v0.671",
+   "date": "2026-12-18",
+   "lane": "code",
+   "tag": "Jumping",
+   "file": "v0.671-hoplog.gif",
+   "title": "Over the fallen log on a horse",
+   "note": "Logs only on a horse (your list): the horse hops higher. On foot the log still stops you.",
+   "ask": [
+    "2. Anything else to hop over? On foot today: bushes and the campfire. On a horse: those plus logs. Benches, stumps, crates and gravestones still stop you (recommended: keep it to that)."
+   ]
+  },
+  {
+   "version": "v0.664",
    "date": "2026-12-17",
    "lane": "code",
    "tag": "Level up",
-   "file": "v0.663-confetti.gif",
+   "file": "v0.664-confetti.gif",
    "title": "Level-up confetti",
    "note": "Confetti bursts over your head at every level, then flutters down. Teammates see it over you. Replaces the old gold sparks."
   },
   {
-   "version": "v0.663",
+   "version": "v0.664",
    "date": "2026-12-17",
    "lane": "code",
    "tag": "Quests",
-   "file": "v0.663-questeye.gif",
+   "file": "v0.664-questeye.gif",
    "title": "The quest eye",
    "note": "Turn in a quest and the Seeing Stone appears over your head. It looks up at the one beside your quest line (that one looks back at you), blinks and goes. Only you see it."
   },
   {
-   "version": "v0.663",
+   "version": "v0.664",
    "date": "2026-12-17",
    "lane": "code",
    "tag": "Seeing Stone",
-   "file": "v0.663-stone-eye.gif",
+   "file": "v0.664-stone-eye.gif",
    "title": "The stone beside your quest line",
    "note": "Looks left and right with no stray pixel, blinks in steps (half, shut, half), sometimes squints. Blinks every 5 to 11 seconds now, was every 2 to 6."
   },
@@ -224,43 +257,6 @@
    "file": "v0.605-mp1-names.mp4",
    "title": "Spell names pile up over casters",
    "note": "Sword and bow classes don't show a name for their main attack. Casters show it every single shot."
-  },
-  {
-   "file": "v0.534-ui1-fight.mp4",
-   "title": "Top frames in a fight",
-   "tag": "UI",
-   "note": "Live in the game. Matching frames, portraits cut from the real pictures, percents beside the bars, timers on every icon, one quest line, and a bag mark when there's loot you haven't looked at.",
-   "ask": [
-    "1. The quest line shows the side task first, then the boss. Keep it that way, or boss first? (I recommend keeping it: the side task is what you do on the way.)"
-   ],
-   "version": "v0.534",
-   "date": "2026-12-14",
-   "lane": "code"
-  },
-  {
-   "file": "v0.534-ui1-boss.mp4",
-   "title": "Top frames on a boss",
-   "tag": "UI",
-   "note": "Live in the game. Red skull on dungeon bosses, white star on named and rares. The boss's spell fills the orange bar in the frame, and the big purple bar mid-screen still shows too. Owner: drop the purple bar, put the orange one over the boss (v0.540).",
-   "ask": [
-    "Boss spells now show twice, in the frame and in the big purple bar. Keep both, or drop the purple one?"
-   ],
-   "version": "v0.534",
-   "date": "2026-12-14",
-   "lane": "code",
-   "answered": true
-  },
-  {
-   "file": "v0.534-map1-exits.mp4",
-   "title": "Map: ways out always show",
-   "tag": "Map",
-   "note": "Live in the game. Arrows show before you've explored. Tap one for the area, its levels coloured against yours, and which way. Zoom heads for the pin you picked, or for you.",
-   "ask": [
-    "2. Doors down (crypt, rat tunnel, dungeon) and the crypt's back tunnel stay off the map until you find them. Right call? (I recommend yes: they're the things worth finding.)"
-   ],
-   "version": "v0.534",
-   "date": "2026-12-14",
-   "lane": "code"
   }
  ]
 }

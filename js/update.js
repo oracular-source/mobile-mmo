@@ -3,19 +3,20 @@
 /* ---------- The hop (UI4 / JUMP1 part 1, owner Dec 16) ----------
    Space, or the Hop button. About half a second up and down, your walking carries on. The only thing it dodges is the Bellringer's ring
    (tollWave, js/world.js). hop0: when it started, for you and for teammates (js/net.js); js/render.js lifts the body and shrinks the shadow. */
-const HOP={t:0.55,wait:1.5,up:9,ride:12,hang:0.3}; // hang: HOP2, the most a hop floats on over a low thing
+const HOP={t:0.55,wait:1.5,up:9,ride:10,hang:0.35,carry:95}; // HOP2: a hop ending over a low thing carries you on over it at carry px/s, at most hang s (owner, Dec 18: hovering in place looked stuck; the horse's hop 12 -> 10, it cleared the log by too much)
 const hopP=o=>{const e=time-(o.hop0==null?-9:o.hop0);return e>=0&&e<HOP.t?e/HOP.t:-1}; // 0 to 1 through the hop, -1 on the ground
 const hopLift=o=>{const p=hopP(o);return p<0?0:4*p*(1-p)*((o===player?riding():o.mt)?HOP.ride:HOP.up)};
-// HOP2: high enough to clear a low thing between 12% and 88% of the hop. Landing never leaves you inside it: over one near the end
-// you float on a little longer (up to HOP.hang) as long as you keep moving; still over it, you land just past it, or back where
-// you took off from.
+// HOP2: high enough to clear a low thing between 12% and 88% of the hop. Landing never leaves you inside it: a hop that runs out
+// over one carries you on over it, quickly, the way you're facing (up to HOP.hang); still over it, you land just past it, or back
+// where you took off from.
 const hopAir=()=>{const p=hopP(player);return p>=0.12&&p<=0.88?(riding()?2:1):0};
 const lowUnder=(x,y)=>{const L=map.low;if(!L||!map.hit)return false;const C=map.hitCell||HIT_CELL;
   for(const ox of[-3,0,3]){const k=Math.floor(y/C)*map.hitW+Math.floor((x+ox)/C);if(map.hit[k]===1&&L[k])return true}return false};
 function hopLand(steering,dt){const P=player,p=hopP(P);
   if(p>=0&&p<0.88){if(p<0.12&&!lowUnder(P.x,P.y))P.hopSafe={x:P.x,y:P.y};P.hang=0;return}
   if(!lowUnder(P.x,P.y))return;
-  if(p>=0&&steering&&(P.hang||0)<HOP.hang){P.hang=(P.hang||0)+dt;P.hop0+=dt;return} // keep floating over it
+  if(p>=0&&(P.hang||0)<HOP.hang&&(P.fx||P.fy)){P.hang=(P.hang||0)+dt;P.hop0+=dt; // carried on over it, still off the ground
+    hopClear=riding()?2:1;moveToward(P,P.x+P.fx*20,P.y+P.fy*20,HOP.carry,dt);hopClear=0;return}
   // Down inside it: the nearest clear spot ahead, else where you took off.
   const fx=P.fx||0,fy=P.fy||0;for(let s=1;s<=24;s++){const x=P.x+fx*s,y=P.y+fy*s;if(bodyFits(x,y)&&!bodyWet(x,y)){P.x=x;P.y=y;return}}
   if(P.hopSafe){P.x=P.hopSafe.x;P.y=P.hopSafe.y}}
