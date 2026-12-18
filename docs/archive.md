@@ -1957,3 +1957,5 @@ PACE2. ★ **CLEARED (owner, Dec 17 14:49: "let's go 2 hours"): a much faster cl
 - v0.655 Art 1: seven more skills live, Bone Shield counts down, fire round a pet with Burnout; Mana Shield, Barkskin, Divine Aura round 2 on the showcase (P8b, owner)
 - **v0.651** **Seven skills from batch 2 live; Consecrate and Bandage round 2; spell looks reach their top at level 16** (Art 1, P8b, owner's review): Consecrate in three steps (`lookStep`).
 - v0.656 Art 1: Mana Shield, Barkskin, Divine Aura live; the Shaman's Cannibalize is now Spirit Offering, with its own move (P8b, owner OK'd)
+- v0.657 Art 2: Malrec wakes with his back to you, real-looking fire, longer sweep, six candles that burn by his health, no eye laser, one seamless fall; the deacon bonks you; Brother Tallow with an orange Ember Bolt (MALREC3, owner); 1 helper
+- **v0.652** **Skills batch 3 drafted: nine shields and self spells, each its own move** (Art 1, P8b, 2 helpers): showcase only.

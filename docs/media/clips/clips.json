@@ -1,5 +1,53 @@
 [
  {
+  "version": "v0.674",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.674-boss-size.png",
+  "title": "DRAFT: the new Prior and Bellringer at true size beside a zealot and Malrec",
+  "note": "Your picks, redrawn smaller at their real size (never shrunk): the Prior 36 pixels tall, the Bellringer 33 to the top of his bell, Malrec 42 and 48 wide, a zealot 21. The Bellringer's robe is rust and bronze-brown now. Each has his measured model sheet for the 8 directions.",
+  "ask": [
+   "1. Right sizes, so I can start the 8 directions? I recommend yes."
+  ]
+ },
+ {
+  "version": "v0.674",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.674-prior-C2-idle.gif",
+  "title": "DRAFT: the Drowned Prior, idle",
+  "note": "Water pours from his hood into the pool, drips land, the lantern glows."
+ },
+ {
+  "version": "v0.674",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.674-prior-C2-swing.gif",
+  "title": "DRAFT: the Drowned Prior, lantern slam",
+  "note": "Hauls the lantern up over his hood across three moving frames, then slams it down. No frame held over 0.16 s."
+ },
+ {
+  "version": "v0.674",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.674-bell-B2-idle.gif",
+  "title": "DRAFT: the Bellringer, idle",
+  "note": "Ropes sway, a glint runs down the bell, heavy breathing."
+ },
+ {
+  "version": "v0.674",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.674-bell-B2-smash.gif",
+  "title": "DRAFT: the Bellringer, maul smash",
+  "note": "Five moving wind-up frames, a fast strike, a small ring on the floor. No frame held over 0.17 s."
+ },
+ {
   "version": "v0.670",
   "date": "2026-12-18",
   "tag": "Boss: new look",
@@ -11,7 +59,8 @@
    "1. Which Prior: A, B or C? I recommend C: the least like a cultist, and a hood that never stops pouring is why his room floods.",
    "2. His eyes are ghost green to match his Grasp hands, where the cult's are ember red. Keep green? I recommend yes."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.670",
@@ -20,7 +69,8 @@
   "lane": "animation",
   "file": "v0.670-prior-A-idle.gif",
   "title": "DRAFT: Prior A, idle",
-  "note": "A, the drowned abbot: a heavy soaked cloak, the hood's point slumped over and running with water, a gold stole. Swings the lantern underarm."
+  "note": "A, the drowned abbot: a heavy soaked cloak, the hood's point slumped over and running with water, a gold stole. Swings the lantern underarm.",
+  "passed": true
  },
  {
   "version": "v0.670",
@@ -29,7 +79,8 @@
   "lane": "animation",
   "file": "v0.670-prior-A-swing.gif",
   "title": "DRAFT: Prior A, lantern swing",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.670",
@@ -38,7 +89,8 @@
   "lane": "animation",
   "file": "v0.670-prior-B-idle.gif",
   "title": "DRAFT: Prior B, idle",
-  "note": "B, the angler: tall and narrow, leaning on a gold crook with an anchor at its foot, the lantern dangling over his face like a lure. Swings the staff and flings the lantern."
+  "note": "B, the angler: tall and narrow, leaning on a gold crook with an anchor at its foot, the lantern dangling over his face like a lure. Swings the staff and flings the lantern.",
+  "passed": true
  },
  {
   "version": "v0.670",
@@ -47,7 +99,8 @@
   "lane": "animation",
   "file": "v0.670-prior-B-swing.gif",
   "title": "DRAFT: Prior B, lantern swing",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.670",
@@ -56,7 +109,8 @@
   "lane": "animation",
   "file": "v0.670-prior-C-idle.gif",
   "title": "DRAFT: Prior C, idle",
-  "note": "C, the hollow drowned: a swollen body crusted with barnacles, no face in the hood, only black water and two pale lights, water pouring out of it nonstop. Hauls the lantern overhead and slams it down with a splash."
+  "note": "C, the hollow drowned: a swollen body crusted with barnacles, no face in the hood, only black water and two pale lights, water pouring out of it nonstop. Hauls the lantern overhead and slams it down with a splash.",
+  "passed": true
  },
  {
   "version": "v0.670",
@@ -65,7 +119,8 @@
   "lane": "animation",
   "file": "v0.670-prior-C-swing.gif",
   "title": "DRAFT: Prior C, lantern swing",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.670",
@@ -79,7 +134,8 @@
    "3. Which Bellringer: A, B or C? I recommend B: the strongest boss outline, and nothing else has a shape like it.",
    "4. Both bosses are in green now, and they fight side by side after Malrec. Give the Bellringer a rust and bronze-brown robe so you can tell them apart at a glance? I recommend yes."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.670",
@@ -88,7 +144,8 @@
   "lane": "animation",
   "file": "v0.670-bell-A-idle.gif",
   "title": "DRAFT: Bellringer A, idle",
-  "note": "A, bell-helm: a cracked great bell rammed over his head, eyes burning through a slit, a glow pulsing up the crack."
+  "note": "A, bell-helm: a cracked great bell rammed over his head, eyes burning through a slit, a glow pulsing up the crack.",
+  "passed": true
  },
  {
   "version": "v0.670",
@@ -97,7 +154,8 @@
   "lane": "animation",
   "file": "v0.670-bell-A-smash.gif",
   "title": "DRAFT: Bellringer A, maul smash",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.670",
@@ -106,7 +164,8 @@
   "lane": "animation",
   "file": "v0.670-bell-B-idle.gif",
   "title": "DRAFT: Bellringer B, idle",
-  "note": "B, bell on his back: the great bell strapped on like a shell, its dome above his hood, ropes swaying off the rim."
+  "note": "B, bell on his back: the great bell strapped on like a shell, its dome above his hood, ropes swaying off the rim.",
+  "passed": true
  },
  {
   "version": "v0.670",
@@ -115,7 +174,8 @@
   "lane": "animation",
   "file": "v0.670-bell-B-smash.gif",
   "title": "DRAFT: Bellringer B, maul smash",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.670",
@@ -124,7 +184,8 @@
   "lane": "animation",
   "file": "v0.670-bell-C-idle.gif",
   "title": "DRAFT: Bellringer C, idle",
-  "note": "C, rope-wound ringer: tall and thin, the bell-rope wound round him, handbells on his belt and one held up."
+  "note": "C, rope-wound ringer: tall and thin, the bell-rope wound round him, handbells on his belt and one held up.",
+  "passed": true
  },
  {
   "version": "v0.670",
@@ -133,7 +194,8 @@
   "lane": "animation",
   "file": "v0.670-bell-C-smash.gif",
   "title": "DRAFT: Bellringer C, maul smash",
-  "note": ""
+  "note": "",
+  "passed": true
  },
  {
   "version": "v0.668",

@@ -21,7 +21,8 @@ References first (owner rule). Searched "pixel art drowned monk ghost sprite" (O
      above it, so the pool shimmers without strobing.
 Swing rule (owner Dec 17, the old swing "freezes"): no held frame over 0.2 s; the wind-up keeps moving over 3 frames with the flame
 trailing before the fast strike.
-  python3 tools/boss_looks_prior.py [out folder]  -> fronts.png, idle_A/B/C.gif, swing_A/B/C.gif"""
+  python3 tools/boss_looks_prior.py [out folder]            -> round 2 (take C, new size): front_C.png, idle_C.gif, swing_C.gif, scale.png
+  python3 tools/boss_looks_prior.py [out folder] --round1   -> round 1: fronts.png, idle_A/B/C.gif, swing_A/B/C.gif"""
 import math, os, re, sys
 from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -113,18 +114,18 @@ def chain(fx, a, b):
 
 
 # ---------- the pool, the drips (the flair) ----------
-def pool(t, n, rx=17, ry=2, rings=()):
+def pool(t, n, rx=17, ry=2, rings=(), deep=3, off=2):
     """A flat rippling pool on the ground under him. t = frame, n = frames in the loop."""
     px = {}
-    ry = 3
+    ry = deep
     for y in range(-ry, ry + 1):
         hw = round(rx * math.sqrt(max(0, 1 - (y / (ry + 0.6)) ** 2)))
         for x in range(-hw, hw + 1):
-            px[(x, y + 2)] = 'P' if abs(x) > hw - 2 or y == ry else 'p'
+            px[(x, y + off)] = 'P' if abs(x) > hw - 2 or y == ry else 'p'
     for j, (sx, sy) in enumerate(((-11, 0), (7, 1), (-3, 2), (12, -1))):      # shimmer dashes that slide 1 px
         s = (1 if (t // 2 + j) % 2 else 0)
         for d in range(2 + j % 2):
-            q = (sx + s + d, sy + 2)
+            q = (sx + s + d, min(sy + off, off + ry - 1))
             if q in px: px[q] = 'q'
     for (x, y, age) in rings:                                                  # ring: hit line -> hollow ring -> two dots -> gone
         if age == 0: pts = [(x, y), (x + 1, y)]
@@ -513,19 +514,111 @@ def gif(path, frames, ms):
     Q[0].save(path, save_all=True, append_images=Q[1:], duration=ms, loop=0, optimize=False, disposal=1)
 
 
-TAKES = {'A': prior_A, 'B': prior_B, 'C': prior_C}
-SWINGS = {'A': swing_A, 'B': swing_B, 'C': swing_C}
+# ---------- ROUND 2: take C picked (owner Dec 18, green eyes kept), redrawn SMALLER pixel by pixel ----------
+# Round 1's C stood 47 px with pool and tip, taller than Malrec (42 px). Redrawn at the new size from its own spans (never shrunk).
+# MODEL SHEET, front view (y = 0 is the hem's bottom row, x = 0 his middle; right hand = viewer's left):
+#   total height   36 rows, hood tip y-35 to hem y0 (+2 pool rows below, y1..y2); Malrec 42, zealot 21
+#   hood           15 wide (x-7..7) rows y-33..y-23 (dome; bent point 3 px at y-35..-34 leaning to viewer's left), 17 wide at shoulders y-22..-21
+#   face water     opening 9 wide x 6 rows (y-29..-24: 5/9/9/9/9/7 wide), lining row y-30; lapping line y-28/-27; eyes 1 px at (-2,-26) (2,-26)
+#   shoulder row   y-21 (body 17 wide); bell bulges to 25 wide (x-12..12) from y-12 down; hem 25 wide with notches
+#   robe front     5 wide at y-20 widening to 13 at the hem; cord sags y-11 (middle) to y-10 (sides)
+#   water stream   3 wide (x-1..1) from y-23 to the pool
+#   lantern        5 wide x 7 tall, ring at (-13, -15) hanging from the hand at (-13, -17); flame rows 3-4
+#   arm            2 px sleeve shoulder (-8,-18) -> elbow (-11,-19) -> hand (-13,-17); left hand on the belly at (4..5, -10..-9)
+#   pool           31 wide (x-15..15) rows y-1..y2
+#   overall width  30 with the lantern (x-16..13 incl. outline)
+LANTERN2 = ["..L..", ".lLl.", "lLLLl", "lGWgl", "lgGgl", "lLLLl", ".lll."]
+
+
+def lantern2(px, cx, top, fl):
+    rows = list(LANTERN2)
+    rows[3:5] = [["lGWgl", "lgGgl"], ["lgWGl", "lGgGl"], ["lGGWl", "lgGgl"], ["lWGgl", "lgGWl"]][fl % 4]
+    px.update(stamp(rows, cx - 2, top))
+
+
+def body_C2(t):
+    px = {}
+    bell = lambda y, a, b: round(a + b * math.sin(min(1, (y + 21) / 21 * 1.25) * math.pi * 0.62))
+    for y in range(-21, 1):
+        hw = bell(y, 8, 4.5)
+        for x in range(-hw, hw + 1): px[(x, y)] = cloak_col(x, -hw, hw, -1 if x < 0 else 1)
+    for x in range(-12, 13):
+        if x % 5 == 2: px.pop((x, 0), None)
+    for y in range(-20, 1):
+        hw = bell(y, 2, 4)
+        for x in range(-hw, hw + 1): px[(x, y)] = robe_col(x, -hw, hw, (-3, 3) if y > -13 else ())
+        px[(-hw - 1, y)] = 'y'; px[(hw + 1, y)] = 'o' if y > -10 else 'y'
+    for x in range(-7, 8):
+        y = -11 + round(x * x / 40); px[(x, y)] = 'Y' if x == -3 else 'y' if x < 0 else 'o'
+    hood = {-33: (-3, 3), -32: (-5, 5), -31: (-6, 6), -30: (-7, 7), -29: (-7, 7), -28: (-7, 7), -27: (-7, 7), -26: (-7, 7), -25: (-7, 7),
+            -24: (-7, 7), -23: (-7, 7), -22: (-8, 8), -21: (-8, 8)}
+    for y, (a, b) in hood.items():
+        for x in range(a, b + 1): px[(x, y)] = 'C' if x <= a + 1 else 'b' if x >= b - 1 else 'B'
+    for q in ((-1, -34), (0, -34), (1, -34), (-2, -35), (-3, -35)): px[q] = 'B'               # the point, bent over
+    px[(-3, -35)] = px[(-1, -34)] = 'C'
+    face = {-29: (-2, 2), -28: (-4, 4), -27: (-4, 4), -26: (-4, 4), -25: (-4, 4), -24: (-3, 3)}
+    for y, (a, b) in face.items():
+        for x in range(a, b + 1): px[(x, y)] = 'h'
+        px[(a - 1, y)] = 'y'; px[(b + 1, y)] = 'o'
+    for x in range(-1, 2): px[(x, -30)] = 'y'
+    for x in range(-2, 3): px[(x, -23)] = 'o'
+    lap = t % 8
+    for x in range(-4, 5):                                   # the lapping surface of the water in his hood
+        y = -28 + (1 if (x + lap) % 6 < 3 else 0)
+        if px.get((x, y)) == 'h': px[(x, y)] = 'j'
+    px[(-2, -26)] = px[(2, -26)] = 'j' if lap == 5 else 'e'
+    for q in ((-7, -21), (-8, -20), (7, -21), (8, -20), (5, -31), (-11, -10), (12, -6)): px[q] = 'n'
+    for q in ((-7, -20), (9, -19), (-11, -9), (12, -5)): px[q] = 'N'
+    for q in ((-5, -31), (-3, -32)): px[q] = 'x'
+    sw = (0, 0, 1, 1, 0, 0, -1, -1)[t % 8]
+    for j, q in enumerate(((2, -32), (3, -31), (3, -30), (4, -29))): px[(q[0] + (sw if j > 1 else 0), q[1])] = 'V' if j < 2 else 'w'
+    return px
+
+
+def prior_C2(t, n, pose=None):
+    breath = pose is None and t % 8 in (3, 4, 5, 6)
+    px = body_C2(t)
+    hand, ring = ((-13, -17), (-13, -15)) if pose is None else pose[:2]
+    sleeve(px, [(-8, -18), (-11, -19), hand] if hand[0] <= -12 else [(-8, -18), hand], wide=2)
+    px[(4, -10)] = px[(5, -10)] = 's'; px[(4, -9)] = px[(5, -9)] = 'S'
+    fig = slump(px, -18, breath)
+    if breath: hand = (hand[0], hand[1] + 1); ring = (ring[0], ring[1] + 1)
+    lan = {}; lantern2(lan, ring[0], ring[1], t)
+    body = rim(fig)
+    fx = {}; chain(fx, (hand[0], hand[1] + 1), (ring[0], ring[1] - 1))
+    for y in range(-23 + breath, 1):                          # water pouring out of the hood, down his front, into the pool
+        for x in (-1, 0, 1):
+            k = (y - t * 2 + x) % 5
+            fx[(x, y)] = ('X' if x < 1 else 'Q') if k == 0 else 'Q' if k == 1 else 'j' if x == 1 else 'q'
+    fx[(-2, -1)] = fx[(2, -1)] = 'Q' if t % 2 else 'q'
+    src = [(-10, 0, 2, 1), (10, 0, 2, 5), (ring[0], ring[1] + 6, 2, 3), (-5, 0, 2, 6)] if pose is None else []
+    d, rings = drips(src, t, n); fx.update(d)
+    rings += [(-1, 1, t % 4), (1, 2, (t + 2) % 4)]
+    return compose(pool(t, n, 15, 2, rings, deep=2, off=0), body, fx, glow='XQqj', front=lan), lan
+
+
+POSE_C2 = [((-13, -17), (-13, -15)), ((-13, -22), (-16, -24)), ((-11, -27), (-14, -32)), ((-7, -31), (-9, -40)),
+           ((-4, -19), (-2, -13)), ((-2, -10), (0, -6)), ((-5, -11), (-2, -7)), ((-11, -15), (-10, -13)), ((-13, -17), (-13, -15))]
+def _splash2(px, i):
+    if i == 5:
+        for q in ((-5, 0), (-4, -1), (-6, -2), (4, 0), (5, -1), (6, -2), (-8, 1), (8, 1), (-3, -3), (3, -3)): px[q] = 'X'
+    if i == 6:
+        for q in ((-7, -1), (-8, -3), (7, -1), (8, -3), (-10, 1), (10, 1)): px[q] = 'Q'
+def swing_C2(i): return run_swing(prior_C2, POSE_C2, {4: (-2, -40), 5: (2, -10)}, i, _splash2)
+
+
+TAKES = {'A': prior_A, 'B': prior_B, 'C': prior_C2, 'C1': prior_C}
+SWINGS = {'A': swing_A, 'B': swing_B, 'C': swing_C2, 'C1': swing_C}
 IDLE_N, IDLE_MS = 8, 160
 
-if __name__ == '__main__':
-    out = sys.argv[1] if len(sys.argv) > 1 else '/tmp/looks_prior'; os.makedirs(out, exist_ok=True)
+def round1(out):
     up = lambda im, k: im.resize((im.width * k, im.height * k), Image.NEAREST)
     S = 6
-    for k, f in TAKES.items():
+    for k, f in (('A', prior_A), ('B', prior_B), ('C', prior_C)):
+        sw = {'A': swing_A, 'B': swing_B, 'C': swing_C}[k]
         gif(out + '/idle_%s.gif' % k, [up(render(f(i, IDLE_N)[0]), S) for i in range(IDLE_N)], [IDLE_MS] * IDLE_N)
-        gif(out + '/swing_%s.gif' % k, [up(render(SWINGS[k](i)), S) for i in range(9)], SWING_MS)
-    # lineup: today's Prior, two cultists, then A B C, all on one ground line
-    cols = [('today', *old_prior())] + [(nm, p, pal) for nm, (p, pal) in zip(('deacon', 'chanter'), cultists())] + [(k, TAKES[k](0, IDLE_N)[0], None) for k in 'ABC']
+        gif(out + '/swing_%s.gif' % k, [up(render(sw(i)), S) for i in range(9)], SWING_MS)
+    cols = [('today', *old_prior())] + [(nm, p, pal) for nm, (p, pal) in zip(('deacon', 'chanter'), cultists())] + [(k, f(0, IDLE_N)[0], None) for k, f in (('A', prior_A), ('B', prior_B), ('C', prior_C))]
     cw = [34, 30, 30, 46, 46, 46][:len(cols)]
     lw, lh, gy = sum(cw), 60, 49
     im = Image.new('RGB', (lw, lh), BG); x0 = 0
@@ -535,4 +628,30 @@ if __name__ == '__main__':
     for (name, _, _), w in zip(cols, cw):
         d.text((x0 * 6 + w * 3 - 3 * len(name) * 2, (gy + 7) * 6), name, fill=(20, 20, 24)); x0 += w
     big.save(out + '/fronts.png')
+
+
+def round2(out):
+    """Take C at its new size: front_C.png, idle_C.gif, swing_C.gif, and scale.png (zealot, Prior C, Malrec at true relative size)."""
+    up = lambda im, k: im.resize((im.width * k, im.height * k), Image.NEAREST)
+    W2, H2, ox, oy = 40, 48, 22, 44
+    up(render(prior_C2(0, IDLE_N)[0], None, W2, H2, ox, oy), 6).save(out + '/front_C.png')
+    gif(out + '/idle_C.gif', [up(render(prior_C2(i, IDLE_N)[0], None, W2, H2, ox, oy), 6) for i in range(IDLE_N)], [IDLE_MS] * IDLE_N)
+    gif(out + '/swing_C.gif', [up(render(swing_C2(i), None, W2, H2, ox, oy), 6) for i in range(9)], SWING_MS)
+    ref = lambda f: Image.open(os.path.join('/tmp/ref', f)).convert('RGBA')
+    zl, ml = ref('zealot_real.png'), ref('malrec_real.png')
+    zl, ml = zl.crop(zl.getbbox()), ml.crop(ml.getbbox())
+    pr = render(prior_C2(0, IDLE_N)[0], None, W2, H2, ox, oy)
+    gy = 50; im = Image.new('RGB', (6 + zl.width + 8 + W2 + 8 + ml.width + 6, gy + 6), BG); x = 6
+    im.paste(zl, (x, gy - zl.height + 1), zl); x += zl.width + 8
+    im.paste(pr, (x, gy - oy)); x += W2 + 8
+    im.paste(ml, (x, gy - ml.height + 1), ml)
+    big = up(im, 6); d = ImageDraw.Draw(big)
+    for t_, xx in (('zealot 21', 6), ('Prior C 36', 6 + zl.width + 8 + 8), ('Malrec 42', 6 + zl.width + 16 + W2)): d.text((xx * 6, (gy + 3) * 6), t_, fill=(20, 20, 24))
+    big.save(out + '/scale.png')
+
+
+if __name__ == '__main__':
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    out = args[0] if args else '/tmp/looks_prior2'; os.makedirs(out, exist_ok=True)
+    round1(out) if '--round1' in sys.argv else round2(out)
     print('wrote', out)

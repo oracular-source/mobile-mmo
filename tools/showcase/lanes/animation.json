@@ -3,138 +3,52 @@
  "title": "Art lane",
  "clips": [
   {
-   "version": "v0.670",
+   "version": "v0.674",
    "date": "2026-12-18",
    "tag": "Boss: new look",
    "lane": "animation",
-   "file": "v0.670-prior-looks.png",
-   "title": "DRAFT: the Drowned Prior, three new looks (with today's Prior, the deacon and the chanter for size)",
-   "note": "Your note: we can do better, like the chapel cult and Malrec. All three wear the cult's soot cloak over a drowned sea-green robe, gold trim gone green with age (above the deacon, below Malrec), a green-glowing lantern, and stand in a pool that drips keep landing in: his flair, the way Malrec has his fire. No still frame over 0.16 s in any swing (the old one froze 0.66 s on its wind-up, in the game too).",
+   "file": "v0.674-boss-size.png",
+   "title": "DRAFT: the new Prior and Bellringer at true size beside a zealot and Malrec",
+   "note": "Your picks, redrawn smaller at their real size (never shrunk): the Prior 36 pixels tall, the Bellringer 33 to the top of his bell, Malrec 42 and 48 wide, a zealot 21. The Bellringer's robe is rust and bronze-brown now. Each has his measured model sheet for the 8 directions.",
    "ask": [
-    "1. Which Prior: A, B or C? I recommend C: the least like a cultist, and a hood that never stops pouring is why his room floods.",
-    "2. His eyes are ghost green to match his Grasp hands, where the cult's are ember red. Keep green? I recommend yes."
+    "1. Right sizes, so I can start the 8 directions? I recommend yes."
    ]
   },
   {
-   "version": "v0.670",
+   "version": "v0.674",
    "date": "2026-12-18",
    "tag": "Boss: new look",
    "lane": "animation",
-   "file": "v0.670-prior-A-idle.gif",
-   "title": "DRAFT: Prior A, idle",
-   "note": "A, the drowned abbot: a heavy soaked cloak, the hood's point slumped over and running with water, a gold stole. Swings the lantern underarm."
+   "file": "v0.674-prior-C2-idle.gif",
+   "title": "DRAFT: the Drowned Prior, idle",
+   "note": "Water pours from his hood into the pool, drips land, the lantern glows."
   },
   {
-   "version": "v0.670",
+   "version": "v0.674",
    "date": "2026-12-18",
    "tag": "Boss: new look",
    "lane": "animation",
-   "file": "v0.670-prior-A-swing.gif",
-   "title": "DRAFT: Prior A, lantern swing",
-   "note": ""
+   "file": "v0.674-prior-C2-swing.gif",
+   "title": "DRAFT: the Drowned Prior, lantern slam",
+   "note": "Hauls the lantern up over his hood across three moving frames, then slams it down. No frame held over 0.16 s."
   },
   {
-   "version": "v0.670",
+   "version": "v0.674",
    "date": "2026-12-18",
    "tag": "Boss: new look",
    "lane": "animation",
-   "file": "v0.670-prior-B-idle.gif",
-   "title": "DRAFT: Prior B, idle",
-   "note": "B, the angler: tall and narrow, leaning on a gold crook with an anchor at its foot, the lantern dangling over his face like a lure. Swings the staff and flings the lantern."
+   "file": "v0.674-bell-B2-idle.gif",
+   "title": "DRAFT: the Bellringer, idle",
+   "note": "Ropes sway, a glint runs down the bell, heavy breathing."
   },
   {
-   "version": "v0.670",
+   "version": "v0.674",
    "date": "2026-12-18",
    "tag": "Boss: new look",
    "lane": "animation",
-   "file": "v0.670-prior-B-swing.gif",
-   "title": "DRAFT: Prior B, lantern swing",
-   "note": ""
-  },
-  {
-   "version": "v0.670",
-   "date": "2026-12-18",
-   "tag": "Boss: new look",
-   "lane": "animation",
-   "file": "v0.670-prior-C-idle.gif",
-   "title": "DRAFT: Prior C, idle",
-   "note": "C, the hollow drowned: a swollen body crusted with barnacles, no face in the hood, only black water and two pale lights, water pouring out of it nonstop. Hauls the lantern overhead and slams it down with a splash."
-  },
-  {
-   "version": "v0.670",
-   "date": "2026-12-18",
-   "tag": "Boss: new look",
-   "lane": "animation",
-   "file": "v0.670-prior-C-swing.gif",
-   "title": "DRAFT: Prior C, lantern swing",
-   "note": ""
-  },
-  {
-   "version": "v0.670",
-   "date": "2026-12-18",
-   "tag": "Boss: new look",
-   "lane": "animation",
-   "file": "v0.670-bell-looks.png",
-   "title": "DRAFT: the Bellringer, three new looks (with the zealot, the deacon, today's Bellringer and Malrec for size)",
-   "note": "Same family: soot cloak over a robe in old-bronze green with bronze trim, ember eyes, the great bell's iron clapper as his maul in his right hand. His flair is the bell. Malrec stands smaller here than he really is; in the game he stays the biggest.",
-   "ask": [
-    "3. Which Bellringer: A, B or C? I recommend B: the strongest boss outline, and nothing else has a shape like it.",
-    "4. Both bosses are in green now, and they fight side by side after Malrec. Give the Bellringer a rust and bronze-brown robe so you can tell them apart at a glance? I recommend yes."
-   ]
-  },
-  {
-   "version": "v0.670",
-   "date": "2026-12-18",
-   "tag": "Boss: new look",
-   "lane": "animation",
-   "file": "v0.670-bell-A-idle.gif",
-   "title": "DRAFT: Bellringer A, idle",
-   "note": "A, bell-helm: a cracked great bell rammed over his head, eyes burning through a slit, a glow pulsing up the crack."
-  },
-  {
-   "version": "v0.670",
-   "date": "2026-12-18",
-   "tag": "Boss: new look",
-   "lane": "animation",
-   "file": "v0.670-bell-A-smash.gif",
-   "title": "DRAFT: Bellringer A, maul smash",
-   "note": ""
-  },
-  {
-   "version": "v0.670",
-   "date": "2026-12-18",
-   "tag": "Boss: new look",
-   "lane": "animation",
-   "file": "v0.670-bell-B-idle.gif",
-   "title": "DRAFT: Bellringer B, idle",
-   "note": "B, bell on his back: the great bell strapped on like a shell, its dome above his hood, ropes swaying off the rim."
-  },
-  {
-   "version": "v0.670",
-   "date": "2026-12-18",
-   "tag": "Boss: new look",
-   "lane": "animation",
-   "file": "v0.670-bell-B-smash.gif",
-   "title": "DRAFT: Bellringer B, maul smash",
-   "note": ""
-  },
-  {
-   "version": "v0.670",
-   "date": "2026-12-18",
-   "tag": "Boss: new look",
-   "lane": "animation",
-   "file": "v0.670-bell-C-idle.gif",
-   "title": "DRAFT: Bellringer C, idle",
-   "note": "C, rope-wound ringer: tall and thin, the bell-rope wound round him, handbells on his belt and one held up."
-  },
-  {
-   "version": "v0.670",
-   "date": "2026-12-18",
-   "tag": "Boss: new look",
-   "lane": "animation",
-   "file": "v0.670-bell-C-smash.gif",
-   "title": "DRAFT: Bellringer C, maul smash",
-   "note": ""
+   "file": "v0.674-bell-B2-smash.gif",
+   "title": "DRAFT: the Bellringer, maul smash",
+   "note": "Five moving wind-up frames, a fast strike, a small ring on the floor. No frame held over 0.17 s."
   },
   {
    "version": "v0.656",
