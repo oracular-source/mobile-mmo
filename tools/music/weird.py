@@ -162,7 +162,17 @@ def build(w):
                 for c in X: c[a:z] = np.concatenate([np.interp(pos, np.arange(a, a + n + 1), c[a:a + n + 1]) * (1 - u ** 3), np.zeros(z - a - n)])
     x0 = np.abs(M.dry).max(0); e = np.sqrt(fftconvolve(x0 ** 2, np.ones(int(.3 * SR)) / (.3 * SR), 'same').clip(1e-9)); ref = np.median(e); g = np.clip(e / ref, .5, 4) ** -.35; M.dry *= g; M.wet *= g # glue: the whole band breathes together
     return M, rep_, at
-if __name__ == '__main__':
+# In the game (owner, Dec 17 18:32/18:39): weirdness 2 is the graveyard's song, longer (the tune comes round twice more);
+# the crypt plays the same song "slightly deeper" as a quick test: darker, farther away, more echo. Nothing added on top.
+#   python3 tools/music/weird.py game   -> audio/graveyard.mp3 and audio/crypt.mp3
+def game():
+    global ORDER
+    ORDER = ['I', 'A', 'N', 'C', 'A2', 'N', 'A', 'A2', 'O']; M, L, at = build(2); A = os.path.join(os.path.dirname(OUT), '..', 'audio')
+    for name, room, dark, lufs in (('graveyard', 3.2, 3400, -20), ('crypt', 4.6, 1500, -21)):
+        x = M.done(room, lufs, dark); save(x, f'{A}/{name}.mp3', '104k'); print(name, f'{x.shape[1] / SR:.0f} s', f'{loud(x):.1f} LUFS', flush=True)
+
+if __name__ == '__main__' and sys.argv[1:] == ['game']: game()
+elif __name__ == '__main__':
     for w in [int(a) for a in sys.argv[1:]] or [0, 5, 10]:
         M, L, at = build(w); x = M.done({5: 3.6, 10: 3.0}.get(w, 3.2), dark=3400); save(x, f'{OUT}/graveyard-w{w}.mp3', '128k')
         sp = np.abs(np.fft.rfft(x.mean(0))) ** 2; fr = np.fft.rfftfreq(x.shape[1], 1 / SR); B = [(0, 120), (120, 300), (300, 1000), (1000, 2500), (2500, 5000), (5000, 20000)]

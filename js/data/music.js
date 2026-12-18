@@ -5,12 +5,13 @@ const MUSIC_PIECES={
   town:{file:'audio/town.mp3?v=2',gap:[60,100],vol:1},            // Lantern Light
   crossroads:{file:'audio/crossroads.mp3?v=2',gap:[80,140],vol:1}, // Hearth After Dark
   tunnel:{file:'audio/tunnel.mp3?v=2',gap:[80,140],vol:1},        // Under the Road
-  graveyard:{file:'audio/graveyard.mp3?v=2',gap:[80,140],vol:1},  // The Well
+  graveyard:{file:'audio/graveyard.mp3?v=3',gap:[80,140],vol:1},  // The Well, weirdness 2 (MUS2, owner Dec 17; tools/music/weird.py game)
+  crypt:{file:'audio/crypt.mp3?v=1',gap:[80,140],vol:1},          // the same song slightly deeper, a quick test (owner, Dec 17)
   wolfwood:{file:'audio/wolfwood.mp3?v=2',gap:[80,140],vol:1},    // The Hollow Pines
   chapel:{file:'audio/chapel.mp3?v=2',gap:[80,140],vol:1},        // Lantern in the Fog
   dungeon:{file:'audio/dungeon.mp3?v=2',gap:[80,140],vol:1}       // Old Bells
 };
-// Area key (js/area.js) → piece. The crypt shares the graveyard's, so it carries on as you go down; same for Dungeon 1's two floors.
-const MUSIC={town1:'town',crossroads:'crossroads',rat_tunnel:'tunnel',graveyard:'graveyard',crypt:'graveyard',wolfwood:'wolfwood',chapel:'chapel',dungeon1:'dungeon',dungeon1_f2:'dungeon'};
+// Area key (js/area.js) → piece. The crypt has the graveyard's song made deeper (Dec 17); Dungeon 1's two floors share one.
+const MUSIC={town1:'town',crossroads:'crossroads',rat_tunnel:'tunnel',graveyard:'graveyard',crypt:'crypt',wolfwood:'wolfwood',chapel:'chapel',dungeon1:'dungeon',dungeon1_f2:'dungeon'};
 const MUSIC_LEVEL=0.15;   // at the Music slider's 70 this sits about 7 dB under a sword hit, level with a soft spell
 const MUSIC_BACK=120;     // come back within this many seconds and the piece picks up where it left off

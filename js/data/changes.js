@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 17',items:[
+    'New graveyard music: the same song with the bass sinking under it the second time round, and a darker, more distant version of it down in the crypt. Still being tested, so you can turn music off in Settings.',
     'Clicking or tapping an enemy while you walk picks it now. It counts where the enemy was when you pressed, so it no longer misses because you or the screen moved. On a computer it targets the moment the button goes down.',
     'Monk: Flying Kick goes round small things in the way, like a bush or a fence post, instead of stopping short. If there is truly no way through, it says so and the kick is not used up.',
     'The Seeing Stone blinks less often, and its blink now closes in steps so it reads as a blink. Fixed a stray pixel by its eye when it looked around.',
