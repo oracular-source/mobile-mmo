@@ -1,5 +1,57 @@
 [
  {
+  "version": "v0.663",
+  "date": "2026-12-17",
+  "tag": "Boss: 8 directions",
+  "lane": "animation",
+  "file": "v0.663-prior8-idle.gif",
+  "title": "DRAFT: the Drowned Prior in 8 directions, standing",
+  "note": "His approved front picture, turned round so the lantern hangs from his right hand like every monster since the crypt skeleton. The other views are built from the same measurements: the same hood, face and robe from every side. Face and two eyes means he's looking at you, one eye at the hood's edge means side-on, a seam down the hood means he's facing away.",
+  "ask": [
+   "1. The lantern is in his right hand now, so from the front it hangs on your left (it used to be on your right). OK? I recommend yes: it's the rule for every monster.",
+   "2. Does he read as the same drowned monk from every side? Mark anything that looks off on a picture and I'll fix it."
+  ]
+ },
+ {
+  "version": "v0.663",
+  "date": "2026-12-17",
+  "tag": "Boss: 8 directions",
+  "lane": "animation",
+  "file": "v0.663-prior8-walk.gif",
+  "title": "DRAFT: the Prior, walking",
+  "note": "He doesn't step: he slumps forward and drags, his torn hem sloshes and drips, and the lantern swings a beat behind him."
+ },
+ {
+  "version": "v0.663",
+  "date": "2026-12-17",
+  "tag": "Boss: 8 directions",
+  "lane": "animation",
+  "file": "v0.663-prior8-swing.gif",
+  "title": "DRAFT: the Prior, lantern swing, true speed",
+  "note": "Underarm, as before: back, up under his arm and out at you, then down again. The lantern always hangs upright from its chain."
+ },
+ {
+  "version": "v0.663",
+  "date": "2026-12-17",
+  "tag": "Boss: 8 directions",
+  "lane": "animation",
+  "file": "v0.663-prior8-swing-slow.gif",
+  "title": "DRAFT: the Prior, lantern swing, slowed",
+  "note": ""
+ },
+ {
+  "version": "v0.663",
+  "date": "2026-12-17",
+  "tag": "Boss: 8 directions",
+  "lane": "animation",
+  "file": "v0.663-prior8-grasp.gif",
+  "title": "DRAFT: the Prior, Grasp",
+  "note": "He lifts the lantern high and it pulses ghost green while his cast bar fills, then he thrusts it down. The hands that come out of the floor stay as they are.",
+  "ask": [
+   "3. Are the swing and Grasp ready, so the Prior can go into the game? I recommend yes. Then I'll draw the Bellringer the same way."
+  ]
+ },
+ {
   "version": "v0.662",
   "date": "2026-12-17",
   "lane": "art2",

@@ -1944,3 +1944,5 @@ PACE2. ★ **CLEARED (owner, Dec 17 14:49: "let's go 2 hours"): a much faster cl
 ## Moved, Dec 17 (v0.662)
 - **v0.642** **Every Ranger skill and Frost Nova live; Frost Nova's ice grows with its damage; the Rogue's dagger goes behind his back** (Art 1, P8b, owner OK'd). P8b's finish-line part is done.
 - v0.645 Code: the horse's poof drawn with a tenth of the work, same picture (his PC fell from 180 to ~100 on mounting); the FPS report says when you're riding (FPS2, owner)
+- v0.646 Art 1: skills batch 2 drafted (8 moves and Salve's knee), on the showcase only (P8b, owner); 3 helpers
+- **v0.645** **Mounting no longer drops the frame rate** (Code, FPS2, owner): the poof, same picture, a tenth of the drawing.
