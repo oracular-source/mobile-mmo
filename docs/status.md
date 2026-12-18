@@ -4,7 +4,7 @@
 
 Each chat edits only its own row of the chats table (**keep it to Last / Next / Waiting on owner, one line each**) and adds its own lines under Last shipped (**keep 15; move older lines to `docs/archive.md`**); push.sh merges status.md clashes on its own.
 
-**Live version: v0.667** (Dec 17, 2026). Game: https://oracular-source.github.io/mobile-mmo/
+**Live version: v0.668** (Dec 17, 2026). Game: https://oracular-source.github.io/mobile-mmo/
 
 **Goal (owner, Dec 13):** finish Zone 1 with everything in it, love pass included (`docs/zone1-finish.md`: fix and tune → tutorial and UI → love pass → final walk). It goes to more friends after the love pass (owner, Dec 14). Release roadmap on the board.
 
@@ -20,6 +20,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 | **Desk** ("Connect to GitHub. Desk chat.") — owner's notes, ideas, design talks, what's waiting on him, watches every lane's queue | **Last:** Dec 16 18:55 his PC play notes sorted: UI4 to Code; the hop too (19:04); roads, trees and jumping over things (JUMP1) on the backlog; Dec 16 17:35 Elijah's main-attack passives for all 14 classes saved with Desk's view (PASS1, backlog; talked through with him: Monk, Druid and the Necro's range to Code as PASS1a, the rest waits until he's played those); Dec 16 17:07 his start-screen crash traced to a file that didn't load, reproduced, carded for Code (LOAD1); the blacksmith's awning hitbox (AWN1); Dec 16 16:51 the Bride's attack note to Art 2 (BRIDE1); friends alpha stays Zone 1, replay speeds (REPLAY1) to be asked again right before it; Dec 15 20:55 his Art 2 picks carded (ORB1, M8), Firefox note (FFX1), Art 1 back to one signature skill per class, 44 stray files (74 MB) removed from the repo; Dec 15 20:42 fires burning through people fixed (FL2), PC lag solved (Firefox's graphics card setting, 180 FPS) and the speed pass (OPT1), all built in Desk because he asked; Dec 15 17:20 his notes from the live tutorial (FPS1, TLK1, OPT1, ORB1), moves for the plain monsters on the back burner (MOVE1); Dec 15 15:45 his tutorial test notes to Code (CAM1, TU1), script updated with his picks; target ring bug traced (RING1); every area crossing walked and measured, the last two to Art 2 (ED1); linked spells idea (LINK1); Dec 14 23:45 capes idea for Zone 2 or 3 on the backlog (CAPE1, not decided); Dec 14 23:25 put PF1 at the front of Code's Next (owner); Dec 14 22:45 traced the shields on the class-pick screen and portrait page to old base pictures (SH1 on Code's list, not urgent). **Next:** PLAY1 watch list when he plays. Work split (owner OK'd Dec 14 21:45): Art 2 takes the tutorial's talk panel (TU1a) and the undead, cult and bosses in 8 directions (M8); Art 1 only player classes. Love pass finish line agreed (`docs/zone1-finish.md`). **Waiting on owner:** PASS1, the rest of the classes once he's played the Monk and Druid (Bard is a yes); coworker's notes. |
 
 ## Last shipped (newest first; last 15, older lines in `docs/archive.md`)
+- v0.668 Art 2: Malrec's arms move about half as much, sleeves redrawn as natural bell sleeves (MALREC5, owner)
 - v0.666 Sound: the graveyard's music at weirdness 2 (2:00), and a darker, farther-off copy in the crypt as a quick test (MUS2, owner)
 - v0.665 Art 2: Malrec no longer blinks, he just stares (owner)
 - v0.664 Code: clicks and taps pick the enemy under the press, Flying Kick goes round props, the Seeing Stone's blink fixed, level-up confetti, the quest eye (PLAY2, owner)
@@ -34,9 +35,6 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 - v0.655 Art 1: seven more skills live, Bone Shield counts down, fire round a pet with Burnout; Mana Shield, Barkskin, Divine Aura round 2 on the showcase (P8b, owner)
 - v0.654 Code: the hop (Space; H calls the horse), PC comforts, Monk and Druid main attacks set up the next button, Lifetap a little shorter (UI4, PASS1a, owner)
 - v0.652 Art 1: skills batch 3 drafted (nine shields and self spells), on the showcase only (P8b); 2 helpers
-- v0.651 Art 1: seven batch 2 skills live, Salve really on one knee, spell looks reach their top at level 16; Consecrate and Bandage round 2, drafts on the showcase (P8b, owner)
-- v0.650 Code: the target ring and flames no longer copy any big picture, and border fades are ready-made, the two things his report pointed at (28-38 fps with one monster, 80 by Ironshell); confirmed on his PC: 175-178 in fights (FPS2, owner)
-- Sound Dec 16: the graveyard's tune at weirdness 0, 5 and 10, then 2 and 3, drafts on the showcase only; his music answers saved in the brief (MUS2, owner)
 
 ## Showcases
 - Each area of work keeps its own showcase page (`tools/showcase/lane.py <lane>`, slugs in `tools/showcase/lanes.json`; Character, Mounts and Animation have one; Mounts' v0.223 round approved, others get one on their next clip). Send the owner that page's link.

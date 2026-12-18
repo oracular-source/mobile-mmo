@@ -115,7 +115,8 @@ function malrecFrame(m,moving){if(m.def.img!=='malrec')return null;const F=malF(
   return m.malP=malPic({look:look*2,ly:fight?P.y>m.y-6?1:-1:0,eye:eye,br:br,step:step,up:up,low:low,A:A})}
 // Wrists [x, y, cuff length]: half raised; high and down for steering; back: held out to the side with the fire under it; across: swept
 // in front of him at you; tuck: drawing the fires in.
-const MAL_UP={half:[20,-40,12],high:[18,-44,11],down:[25,-22,10],back:[27,-33,11],across:[11,-25,10]},MAL_LO={half:[25,-19,11],high:[25,-26,10],down:[25,-11,8],back:[28,-17,9],across:[12,-11,8],tuck:[17,-12,8]};
+// Owner, Dec 17 23:50: the moves were too big; these are about halfway between round 3's and round 4's.
+const MAL_UP={half:[20,-38,12],high:[20,-39,11],down:[24,-27,10],back:[25,-33,11],across:[16,-28,10]},MAL_LO={half:[24,-18,11],high:[25,-22,10],down:[25,-14,8],back:[26,-17,9],across:[18,-13,8],tuck:[18,-13,8]};
 // He never blinks: he just stares (owner, Dec 17 18:40). Kept as a hook in case that changes.
 function malBlink(m){return 1}
 // Where his Ash Bolt leaves from (js/world.js): the fire nearest you. Others: their chest.

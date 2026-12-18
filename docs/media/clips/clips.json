@@ -1,5 +1,29 @@
 [
  {
+  "version": "v0.668",
+  "date": "2026-12-17",
+  "lane": "art2",
+  "wide": true,
+  "tag": "Live: Malrec",
+  "file": "v0.668-malrec-arms.mp4",
+  "title": "LIVE: calmer arms, natural sleeves",
+  "note": "His arms move about half as far as last round: a smaller lift when he holds a fire out, a shorter sweep across, a gentler rise and fall while he steers. The sleeves are bell sleeves now: narrow at the shoulder, widest at the cuff, with only a soft sag under a raised arm instead of the hanging flag.",
+  "ask": [
+   "1. Arms and sleeves: right now, or still too much / too little? Easiest to judge in the game."
+  ]
+ },
+ {
+  "version": "v0.668",
+  "date": "2026-12-17",
+  "lane": "art2",
+  "wide": true,
+  "tag": "Live: Malrec",
+  "file": "v0.668-malrec-arms-second-half.mp4",
+  "title": "LIVE: the second half with the calmer arms",
+  "note": "The lower arms steer the four fires with the smaller moves; the upper arms hold the candles.",
+  "ask": []
+ },
+ {
   "version": "v0.663",
   "date": "2026-12-17",
   "tag": "Boss: 8 directions",
@@ -62,7 +86,9 @@
   "wide": true,
   "ask": [
    "1. Is the loop the flow you pictured, and is its speed right? It takes about half a second there and back, the same timing as his hit."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.662",
@@ -73,7 +99,9 @@
   "title": "LIVE: the hood covers the eye",
   "note": "The eye is the same size, but the hood's opening is smaller and a little lower, so the brim hides its top and the cloth tucks over its sides. He never blinks: he just stares (Dec 17 18:40).",
   "wide": true,
-  "ask": []
+  "ask": [],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.662",
@@ -84,7 +112,9 @@
   "title": "LIVE: the sweep, a little slower",
   "note": "The fires go round about a fifth slower: 3.4 seconds a lap out, 2.7 on the way back (was 2.8 and 2.1). His raised sleeves are fuller, with the cloth hanging under them, and his arms move smoothly as they lead the fires.",
   "wide": true,
-  "ask": []
+  "ask": [],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.662",
@@ -95,7 +125,9 @@
   "title": "LIVE: the second half",
   "note": "The lower arms now flow as they steer, and the four-fire move is slower too (4.6 seconds a lap, 3.8 on the way back).",
   "wide": true,
-  "ask": []
+  "ask": [],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.662",

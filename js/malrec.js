@@ -30,8 +30,8 @@ function malPoly(P,c){const o=new Map(),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);
   return o}
 // One great empty sleeve, shoulder to cuff: soot outside, the cuff's mouth black with a red lining and a gold edge.
 function malSleeve(s,wx,wy,drop,sx,sy,bk){const m=P=>P.map(([a,b])=>[s*a,b]),
-    lift=Math.max(0,sy-wy),mx=Math.round((sx+wx)/2),my=Math.round(Math.max(sy+8,(sy+wy)/2+5+lift*0.25)), // a raised arm: the sleeve stays full and its cloth hangs below it (owner, Dec 17: thicker)
-    cl=malPoly(m([[sx-4,sy-3],[wx-2,wy-4],[wx+4,wy-1],[wx+2,wy+drop],[wx-3,wy+drop+1]].concat(lift>6?[[mx-1,my]]:[]).concat([[sx,sy+8]])),'B');
+    lift=Math.max(0,sy-wy),mx=Math.round((sx+wx)/2),my=Math.round(Math.max(sy+6,(sy+wy)/2+3+lift*0.1)), // a raised arm: the cloth sags a little under the forearm (owner, Dec 17: fuller, then "look natural": a bell sleeve, narrow at the shoulder, widest at the cuff, a soft sag, no flag)
+    cl=malPoly(m([[sx-3,sy-2],[wx-2,wy-3],[wx+3,wy-1],[wx+2,wy+drop],[wx-3,wy+drop]].concat(lift>6?[[mx,my]]:[]).concat([[sx,sy+6]])),'B');
   [...cl.keys()].filter(k=>!cl.has(k-1)).forEach(k=>cl.set(k,'C'));
   const mo=malPoly(m([[wx-1,wy-2],[wx+3,wy],[wx+1,wy+drop],[wx-2,wy+drop]]),'h'),ed=[...mo.keys()].filter(k=>[1000,-1000,1,-1].some(d=>!mo.has(k+d)));
   mo.forEach((c,k)=>cl.set(k,bk?'b':c));ed.forEach(k=>cl.set(k,bk?'y':'R'));if(!bk)ed.forEach(k=>{if(!cl.has(k+s*1000))cl.set(k,'y')});return malRim(cl)}
