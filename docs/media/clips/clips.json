@@ -10,7 +10,8 @@
   "ask": [
    "1. Which Prior: A, B or C? I recommend C: the least like a cultist, and a hood that never stops pouring is why his room floods.",
    "2. His eyes are ghost green to match his Grasp hands, where the cult's are ember red. Keep green? I recommend yes."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.670",
@@ -77,7 +78,8 @@
   "ask": [
    "3. Which Bellringer: A, B or C? I recommend B: the strongest boss outline, and nothing else has a shape like it.",
    "4. Both bosses are in green now, and they fight side by side after Malrec. Give the Bellringer a rust and bronze-brown robe so you can tell them apart at a glance? I recommend yes."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.670",
