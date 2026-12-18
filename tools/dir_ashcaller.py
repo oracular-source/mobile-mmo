@@ -22,6 +22,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import cult_looks as L
 import cult_export as X
+import dir_cult as Z
 from dir_cult import gif
 from cult_export import over, ball, sparks, motes, BURST
 
@@ -121,21 +122,54 @@ def idle(v): return [figure(v, i, int(3 <= i <= 8)) for i in range(12)]
 def walk(v): return [figure(v, i, (1, 0, 1, 0)[i % 4], i % 4) for i in range(12)]          # three strides to one turn of the whirl
 
 
-# ---- the strike and the cast. Every y is counted down from the hood's tip ----
-#        wind: arm to the hand, the ember     bend of the streak   hit: arm, where the ember lands
-HITS = {'s':  ([(-5, 13), (-12, 8), (-11, 0)], (-11, -3), (-21, 16), [(-5, 13), (-7, 17), (-3, 19)], (-1, 23)),
-        'se': ([(-4, 13), (-11, 8), (-10, 0)], (-10, -3), (18, -8),  [(-4, 13), (2, 15), (8, 17)], (11, 20)),
-        'e':  ([(0, 13), (-9, 8), (-10, 0)], (-10, -3), (15, -11),     [(0, 13), (5, 14), (11, 13)], (15, 12)),
-        'ne': ([(6, 13), (9, 5), (3, -2)], (1, -5), (16, -12),       [(6, 13), (10, 11), (13, 7)], (15, 4)),
-        'n':  ([(5, 13), (12, 10), (12, 4)], (13, 1), (12, -12),     [(5, 13), (9, 6), (4, -1)], (1, -5)),
-        'nw': ([(5, 13), (11, 8), (10, 0)], (10, -3), (-2, -15),     [(2, 12), (-7, 9), (-11, 4)], (-13, 0)),
-        'w':  ([(2, 13), (9, 8), (9, 0)], (9, -3), (-15, -11),       [(-2, 13), (-6, 14), (-11, 13)], (-15, 12)),
-        'sw': ([(-5, 13), (-12, 8), (-11, 0)], (-11, -3), (-21, 5),  [(-5, 13), (-9, 16), (-10, 17)], (-12, 20))}
-REC = {'s': [(-5, 13), (-8, 17), (-7, 19)], 'se': [(-4, 13), (-4, 17), (2, 18)], 'e': [(0, 13), (4, 17), (9, 17)], 'ne': [(6, 13), (9, 12), (12, 10)],
-       'n': [(5, 13), (10, 11), (10, 7)], 'nw': [(4, 13), (8, 12), (9, 8)], 'w': [(-3, 13), (-6, 17), (-10, 17)], 'sw': [(-5, 13), (-9, 17), (-10, 18)]}
-#       cast: the ember lifted over his head
-LIFT = {'s': [(-5, 13), (-12, 9), (-11, 1)], 'se': [(-4, 13), (-11, 9), (-10, 1)], 'e': [(0, 13), (8, 11), (9, 1)], 'ne': [(6, 13), (12, 9), (11, 1)],
-        'n': [(5, 13), (12, 9), (11, 1)], 'nw': [(5, 13), (11, 9), (10, 1)], 'w': [(-3, 13), (-9, 10), (-9, 1)], 'sw': [(-5, 13), (-12, 9), (-11, 1)]}
+# ---- the strike and the cast (round 3, Dec 17: "when he casts, his arm gets way too long and squiggly. Tidy that up.") ----
+# ONE ARM, measured off the approved front (REST['s']): shoulder (-5,13) -> elbow (-9,15) is 4.5 px, elbow -> hand (-11,13) is 2.8 px. Every cast and
+# strike pose uses at most UPPER for the upper arm and FORE for the forearm (shorter when it points toward or away from you), drawn as one straight
+# line or one bend (shoulder, elbow, hand) on clean slopes (flat, 1:1, 1:2, upright), 2 px thick, outlined. The ember sits IN the hand at the end of
+# it, never beyond; for the cast he lifts it on a bent elbow, and from behind (n, ne, nw) the forearm is short, coming up past the hood's side.
+# Every y is counted down from the hood's tip.
+UPPER, FORE = 4.5, 3.2
+#        wind: the ember drawn back           hit: arm out where he faces      rec: on its way back down       cast: the ember lifted
+POSE = {'s':  dict(wind=[(-5, 13), (-8, 10), (-8, 7)],  hit=[(-5, 13), (-7, 17), (-5, 19)],   rec=[(-5, 13), (-7, 17), (-7, 19)], lift=[(-5, 13), (-8, 10), (-8, 7)]),
+        'se': dict(wind=[(-4, 13), (-7, 10), (-7, 7)],  hit=[(-4, 13), (-2, 17), (0, 19)],    rec=[(-4, 13), (-6, 17), (-6, 19)], lift=[(-4, 13), (-7, 10), (-7, 7)]),
+        'e':  dict(wind=[(0, 13), (-3, 10), (-3, 7)],   hit=[(0, 13), (4, 13), (7, 13)],      rec=[(0, 13), (4, 15), (6, 17)],    lift=[(0, 13), (4, 11), (6, 9)]),
+        'ne': dict(wind=[(6, 13), (8, 17), (10, 18)],   hit=[(6, 13), (10, 11), (12, 9)],     rec=[(6, 13), (10, 15), (12, 15)],  lift=[(6, 13), (8, 9), (8, 7)]),
+        'n':  dict(wind=[(5, 13), (7, 17), (9, 18)],    hit=[(5, 13), (7, 9), (7, 6)],        rec=[(5, 13), (9, 15), (10, 17)],   lift=[(5, 13), (7, 9), (7, 7)]),
+        'nw': dict(wind=[(5, 13), (7, 17), (9, 18)],    hit=[(5, 13), (7, 9), (6, 6)],        rec=[(5, 13), (9, 15), (10, 17)],   lift=[(5, 13), (7, 9), (7, 7)]),
+        'w':  dict(wind=[(-3, 13), (-6, 10), (-6, 7)],  hit=[(-3, 13), (-7, 13), (-10, 13)],  rec=[(-3, 13), (-7, 15), (-9, 17)], lift=[(-3, 13), (-7, 11), (-9, 9)]),
+        'sw': dict(wind=[(-5, 13), (-8, 10), (-8, 7)],  hit=[(-5, 13), (-9, 15), (-11, 17)],  rec=[(-5, 13), (-7, 17), (-7, 19)], lift=[(-5, 13), (-8, 10), (-8, 7)])}
+for v, q in POSE.items():
+    for k, (sh, el, hd) in q.items():
+        assert math.dist(sh, el) <= UPPER + 0.01 and math.dist(el, hd) <= FORE + 0.01, (v, k, 'the arm is longer than his front arm')
+
+
+def limb(P, lean=0):
+    """The cast and strike arm: shoulder, elbow, hand. A 2 px sleeve, lit edge on top (flat runs) or on the left (steep runs, light from the left),
+    the elbow filled so the bend has no notch, the bare hand at the end, outlined."""
+    P = [(x + lean, T + y) for x, y in P]; px = {}
+    for a, b in zip(P, P[1:]):
+        steep = abs(b[1] - a[1]) > abs(b[0] - a[0])
+        for x, y in Z.line(a, b): px.setdefault((x + 1, y) if steep else (x, y + 1), 'd')
+    ex, ey = P[1]
+    for q in ((ex + 1, ey), (ex, ey + 1), (ex + 1, ey + 1)): px.setdefault(q, 'd')
+    for a, b in zip(P, P[1:]):
+        for q in Z.line(a, b): px[q] = 'm'
+    px[P[-1]] = 's'
+    return L.rim(px), P
+
+
+def held(P, r):
+    """Where the ember sits: on the hand, carried on along the forearm so its edge is in his fingers."""
+    (ex, ey), (hx, hy) = P[-2], P[-1]; l = math.hypot(hx - ex, hy - ey) or 1; d = max(1, r * 0.8)
+    return round(hx + (hx - ex) / l * d), round(hy + (hy - ey) / l * d)
+
+
+def swing(P, a, b, sh):
+    """The bend of the streak: the hand turns about his shoulder, so the fire's path bows out away from it."""
+    m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); u = (m[0] - sh[0], m[1] - sh[1]); l = math.hypot(*u)
+    if l < 1.5: u = (-(b[1] - a[1]), b[0] - a[0]); l = math.hypot(*u)              # the ends face each other across him: bow to one side
+    R = (math.dist(a, sh) + math.dist(b, sh)) / 2
+    return round(sh[0] + u[0] / l * R * 1.45), round(sh[1] + u[1] / l * R * 1.45)
 
 
 def streak(a, m, b, w, hot, cool):
@@ -158,24 +192,27 @@ def lay(v, B, arm, *fire):
     return over(*[f for f in fire], B, arm) if v == 'ne' else over(B, *fire, arm)
 
 
-def down(p): return (p[0], T + p[1])
 def attack(v):
-    """[wind, smear, hit, rec]: a fistful of embers, over the top and into you, toward wherever he faces."""
-    wa, we, bend, ha, he = HITS[v]; dx = V[v][0]; arm = lambda P, lean=0: L.arm((P[0][0] + lean, T + P[0][1]), *[down(p) for p in P[1:]])
-    w, b, h = down(we), down(bend), down(he); hand = down(ha[-1])
-    return {'wind': lay(v, body(v, lean=-dx), arm(wa, -dx), sparks(*w, [(-2, -3), (1, -5), (3, -2), (-3, 0)], 'gG'), ball(*w, 2.3, 'G', 'g')),
-            'smear': lay(v, body(v, 1, dx), arm(ha, dx), streak(w, b, h, 5, 'G', 'g')),
-            'hit': lay(v, body(v, 1, dx), arm(ha, dx), {(h[0] + (x if dx >= 0 else -x), h[1] + y): 'gGg'[j % 3] for j, (x, y) in enumerate(BURST)}, ball(*h, 2.6, 'G', 'g')),
-            'rec': lay(v, body(v), arm(REC[v]), sparks(hand[0], hand[1], [(dx * 3, 3), (dx * 5, 5), (dx * 2 - 1, 6), (4, 1)], 'gzgz'))}
+    """[wind, smear, hit, rec]: a fistful of embers drawn back and swung into you, toward wherever he faces; the ember never leaves his hand."""
+    q = POSE[v]; dx = V[v][0]
+    wa, wp = limb(q['wind'], -dx); ha, hp = limb(q['hit'], dx); ra, rp = limb(q['rec'])
+    w, h = held(wp, 2.3), held(hp, 2.6); b = swing(hp, w, h, hp[0])
+    return {'wind': lay(v, body(v, lean=-dx), wa, sparks(*w, [(-2, -3), (1, -5), (3, -2), (-3, 0)], 'gG'), ball(*w, 2.3, 'G', 'g')),
+            'smear': lay(v, body(v, 1, dx), ha, streak(w, b, h, 5, 'G', 'g'), ball(*h, 1.6, 'G', 'g')),
+            'hit': lay(v, body(v, 1, dx), ha, {(h[0] + (x if dx >= 0 else -x), h[1] + y): 'gGg'[j % 3] for j, (x, y) in enumerate(BURST)}, ball(*h, 2.6, 'G', 'g')),
+            'rec': lay(v, body(v), ra, sparks(*rp[-1], [(dx * 3, 3), (dx * 5, 5), (dx * 2 - 1, 6), (4, 1)], 'gzgz'))}
 
 
 def cast(v):
-    """Ash Bolt, the approved idea from every side: the ember lifted high swells as the bar fills, sparks drawn in (4 held frames); then it is flung where he
-    faces (the release), and the empty hand comes down. The bolt itself is the game's."""
-    P = [down(p) for p in LIFT[v]]; hx, hy = P[-1]; dx, dy = V[v]; _, _, bend, ha, he = HITS[v]
-    h = [lay(v, body(v, i % 2), L.arm(*P), motes(hx, hy - 5, 9, i, 5 + i * 2, 'Gg'), ball(hx, hy - 4 - i // 2, 1.2 + i * 0.75, 'G', 'g')) for i in range(4)]
-    to = (he[0] + dx * 2, T + he[1] + dy * 2 - (4 if dy == 0 else 0)); arm = [(ha[0][0] + dx, T + ha[0][1])] + [down(p) for p in ha[1:]]
-    r = lay(v, body(v, 1, dx * 2), L.arm(*arm), streak((hx, hy - 4), down(bend), to, 2.5, 'g', 'z'), ball(*to, 3, 'G', 'g'))
+    """Ash Bolt, the approved idea from every side: the ember lifted on a bent elbow swells in his palm as the bar fills, sparks drawn in (4 held
+    frames); then his arm snaps out where he faces and the bolt leaves his hand (the release), and the empty hand comes down. The bolt is the game's."""
+    q = POSE[v]; dx, dy = V[v]; arm, P = limb(q['lift']); h = []
+    for i in range(4):
+        r = 1.2 + i * 0.75; e = held(P, r + 1)
+        h.append(lay(v, body(v, i % 2), arm, motes(*e, 9, i, 5 + i * 2, 'Gg'), ball(*e, r, 'G', 'g')))
+    ha, hp = limb(q['hit'], dx * 2); e = held(P, 3.2); hand = hp[-1]; l = math.hypot(dx, dy)
+    to = (round(hand[0] + dx / l * 7), min(T + 21, round(hand[1] + dy / l * 7) - (3 if dy == 0 else 0)))      # just off his hand, never under his feet
+    r = lay(v, body(v, 1, dx * 2), ha, streak(e, swing(hp, e, to, hp[0]), to, 2.5, 'g', 'z'), ball(*to, 3, 'G', 'g'))
     return h, [r, attack(v)['rec']]
 
 
