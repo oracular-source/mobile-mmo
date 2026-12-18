@@ -16,9 +16,162 @@
    "date": "2026-12-18",
    "lane": "animation",
    "tag": "Boss: 8 directions",
+   "file": "v0.677-prior8-idle.gif",
+   "title": "DRAFT: Prior: idle, 8 directions",
+   "note": ""
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: 8 directions",
+   "file": "v0.677-prior8-walk.gif",
+   "title": "DRAFT: Prior: walking",
+   "note": "He drags and sways rather than steps; the hem sloshes, the lantern lags a beat, the pool goes with him."
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: 8 directions",
+   "file": "v0.677-prior8-slam.gif",
+   "title": "DRAFT: Prior: lantern slam, true speed",
+   "note": "Up over his hood across three moving frames, a green streak down the way he faces, a splash."
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: 8 directions",
+   "file": "v0.677-prior8-slam-slow.gif",
+   "title": "DRAFT: Prior: lantern slam, slowed",
+   "note": ""
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: 8 directions",
+   "file": "v0.677-prior8-grasp.gif",
+   "title": "DRAFT: Prior: Grasp",
+   "note": "Lantern held high in a pulsing green ring while small ghost hands rise from the pool, then thrust down into a green burst."
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: 8 directions",
+   "file": "v0.677-prior8-wail.gif",
+   "title": "DRAFT: Prior: the half-health wail (front only)",
+   "note": ""
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: 8 directions",
+   "file": "v0.677-prior8-vanish.gif",
+   "title": "DRAFT: Prior: vanishing (front only)",
+   "note": "His cloth turns to water and he sinks into the widening pool."
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: 8 directions",
+   "file": "v0.677-prior8-death.gif",
+   "title": "DRAFT: Prior: death (front only)",
+   "note": "He sinks into a heap, his lights go out, the lantern drops and rolls away, dimming.",
+   "ask": [
+    "1. Is the Prior ready for the game? I recommend yes."
+   ]
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: 8 directions",
    "file": "v0.677-bell8-turn.png",
    "title": "DRAFT: the Bellringer from all 8 sides",
    "note": "Same model sheet in every view. The bell is clearly strapped on his back; from behind you see the whole bell, mouth down, with the ropes. The maul is in his right hand."
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: 8 directions",
+   "file": "v0.677-bell8-idle.gif",
+   "title": "DRAFT: Bellringer: idle, 8 directions",
+   "note": ""
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: 8 directions",
+   "file": "v0.677-bell8-walk.gif",
+   "title": "DRAFT: Bellringer: walking",
+   "note": "He dips on every step and his shoulders roll; the bell bobs a beat late, ropes swing, the maul swings like a pendulum.",
+   "ask": [
+    "2. From behind he's almost all bell: his hood and arms are hidden, so he looks like a walking bell. Keep it that way? I recommend yes: it's his outline. The other way is his hood peeking over the top."
+   ]
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: 8 directions",
+   "file": "v0.677-bell8-smash.gif",
+   "title": "DRAFT: Bellringer: maul smash, true speed",
+   "note": ""
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: 8 directions",
+   "file": "v0.677-bell8-smash-slow.gif",
+   "title": "DRAFT: Bellringer: maul smash, slowed",
+   "note": ""
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: 8 directions",
+   "file": "v0.677-bell8-toll.gif",
+   "title": "DRAFT: Bellringer: the Toll",
+   "note": "He raises the maul and holds it bobbing while sparks crawl round the bell's rim, then swings back over his shoulder and strikes the bell on his back: it flashes and a bright ring leaves its mouth across the floor."
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: 8 directions",
+   "file": "v0.677-bell8-wail.gif",
+   "title": "DRAFT: Bellringer: the half-health wail (front only)",
+   "note": ""
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: 8 directions",
+   "file": "v0.677-bell8-vanish.gif",
+   "title": "DRAFT: Bellringer: vanishing (front only)",
+   "note": "The bell lifts off his back and comes down over him, then fades in soot and embers."
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: 8 directions",
+   "file": "v0.677-bell8-death.gif",
+   "title": "DRAFT: Bellringer: death (front only)",
+   "note": "His knees go, he falls face down; the bell slides off, tips over and rolls to a stop.",
+   "ask": [
+    "3. Is the Bellringer ready for the game? I recommend yes."
+   ]
   },
   {
    "version": "v0.677",
@@ -32,6 +185,114 @@
     "4. Which Malrec: A, B, C, or keep today's? I recommend B: he reads as the head of this cult at a glance (the deacon's mitre, grown up), the candles fit him, and the cape tearing at half health is a great moment. A's threads are the best story idea if you'd rather have that.",
     "5. Once you pick, I'd build him in Art 1 alongside the Prior and the Bellringer, so all three bosses come from one chat, and Art 2 keeps the cult. OK? I recommend yes. Tell Art 2 too, so it stops working on Malrec."
    ]
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: Malrec looks",
+   "file": "v0.677-malrecA-lineup.png",
+   "title": "DRAFT: Malrec A, the puppet: at true size with the zealot, the Prior, the Bellringer and today's Malrec",
+   "note": ""
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: Malrec looks",
+   "file": "v0.677-malrecA-idle.gif",
+   "title": "DRAFT: Malrec A: idle",
+   "note": ""
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: Malrec looks",
+   "file": "v0.677-malrecA-toss.gif",
+   "title": "DRAFT: Malrec A: the fire toss",
+   "note": "His sleeve follows the fire round as it speeds up, then flings it at you; it curves back into the ring."
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: Malrec looks",
+   "file": "v0.677-malrecA-reveal.gif",
+   "title": "DRAFT: Malrec A: half health, four arms",
+   "note": ""
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: Malrec looks",
+   "file": "v0.677-malrecB-lineup.png",
+   "title": "DRAFT: Malrec B, the high priest: at true size with the zealot, the Prior, the Bellringer and today's Malrec",
+   "note": ""
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: Malrec looks",
+   "file": "v0.677-malrecB-idle.gif",
+   "title": "DRAFT: Malrec B: idle",
+   "note": ""
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: Malrec looks",
+   "file": "v0.677-malrecB-toss.gif",
+   "title": "DRAFT: Malrec B: the fire toss",
+   "note": "His sleeve follows the fire round as it speeds up, then flings it at you; it curves back into the ring."
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: Malrec looks",
+   "file": "v0.677-malrecB-reveal.gif",
+   "title": "DRAFT: Malrec B: half health, four arms",
+   "note": ""
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: Malrec looks",
+   "file": "v0.677-malrecC-lineup.png",
+   "title": "DRAFT: Malrec C, the demon breaking through: at true size with the zealot, the Prior, the Bellringer and today's Malrec",
+   "note": ""
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: Malrec looks",
+   "file": "v0.677-malrecC-idle.gif",
+   "title": "DRAFT: Malrec C: idle",
+   "note": ""
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: Malrec looks",
+   "file": "v0.677-malrecC-toss.gif",
+   "title": "DRAFT: Malrec C: the fire toss",
+   "note": "His sleeve follows the fire round as it speeds up, then flings it at you; it curves back into the ring."
+  },
+  {
+   "version": "v0.677",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Boss: Malrec looks",
+   "file": "v0.677-malrecC-reveal.gif",
+   "title": "DRAFT: Malrec C: half health, four arms",
+   "note": ""
   },
   {
    "version": "v0.656",
