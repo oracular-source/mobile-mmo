@@ -1,5 +1,139 @@
 [
  {
+  "version": "v0.670",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.670-prior-looks.png",
+  "title": "DRAFT: the Drowned Prior, three new looks (with today's Prior, the deacon and the chanter for size)",
+  "note": "Your note: we can do better, like the chapel cult and Malrec. All three wear the cult's soot cloak over a drowned sea-green robe, gold trim gone green with age (above the deacon, below Malrec), a green-glowing lantern, and stand in a pool that drips keep landing in: his flair, the way Malrec has his fire. No still frame over 0.16 s in any swing (the old one froze 0.66 s on its wind-up, in the game too).",
+  "ask": [
+   "1. Which Prior: A, B or C? I recommend C: the least like a cultist, and a hood that never stops pouring is why his room floods.",
+   "2. His eyes are ghost green to match his Grasp hands, where the cult's are ember red. Keep green? I recommend yes."
+  ]
+ },
+ {
+  "version": "v0.670",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.670-prior-A-idle.gif",
+  "title": "DRAFT: Prior A, idle",
+  "note": "A, the drowned abbot: a heavy soaked cloak, the hood's point slumped over and running with water, a gold stole. Swings the lantern underarm."
+ },
+ {
+  "version": "v0.670",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.670-prior-A-swing.gif",
+  "title": "DRAFT: Prior A, lantern swing",
+  "note": ""
+ },
+ {
+  "version": "v0.670",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.670-prior-B-idle.gif",
+  "title": "DRAFT: Prior B, idle",
+  "note": "B, the angler: tall and narrow, leaning on a gold crook with an anchor at its foot, the lantern dangling over his face like a lure. Swings the staff and flings the lantern."
+ },
+ {
+  "version": "v0.670",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.670-prior-B-swing.gif",
+  "title": "DRAFT: Prior B, lantern swing",
+  "note": ""
+ },
+ {
+  "version": "v0.670",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.670-prior-C-idle.gif",
+  "title": "DRAFT: Prior C, idle",
+  "note": "C, the hollow drowned: a swollen body crusted with barnacles, no face in the hood, only black water and two pale lights, water pouring out of it nonstop. Hauls the lantern overhead and slams it down with a splash."
+ },
+ {
+  "version": "v0.670",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.670-prior-C-swing.gif",
+  "title": "DRAFT: Prior C, lantern swing",
+  "note": ""
+ },
+ {
+  "version": "v0.670",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.670-bell-looks.png",
+  "title": "DRAFT: the Bellringer, three new looks (with the zealot, the deacon, today's Bellringer and Malrec for size)",
+  "note": "Same family: soot cloak over a robe in old-bronze green with bronze trim, ember eyes, the great bell's iron clapper as his maul in his right hand. His flair is the bell. Malrec stands smaller here than he really is; in the game he stays the biggest.",
+  "ask": [
+   "3. Which Bellringer: A, B or C? I recommend B: the strongest boss outline, and nothing else has a shape like it.",
+   "4. Both bosses are in green now, and they fight side by side after Malrec. Give the Bellringer a rust and bronze-brown robe so you can tell them apart at a glance? I recommend yes."
+  ]
+ },
+ {
+  "version": "v0.670",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.670-bell-A-idle.gif",
+  "title": "DRAFT: Bellringer A, idle",
+  "note": "A, bell-helm: a cracked great bell rammed over his head, eyes burning through a slit, a glow pulsing up the crack."
+ },
+ {
+  "version": "v0.670",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.670-bell-A-smash.gif",
+  "title": "DRAFT: Bellringer A, maul smash",
+  "note": ""
+ },
+ {
+  "version": "v0.670",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.670-bell-B-idle.gif",
+  "title": "DRAFT: Bellringer B, idle",
+  "note": "B, bell on his back: the great bell strapped on like a shell, its dome above his hood, ropes swaying off the rim."
+ },
+ {
+  "version": "v0.670",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.670-bell-B-smash.gif",
+  "title": "DRAFT: Bellringer B, maul smash",
+  "note": ""
+ },
+ {
+  "version": "v0.670",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.670-bell-C-idle.gif",
+  "title": "DRAFT: Bellringer C, idle",
+  "note": "C, rope-wound ringer: tall and thin, the bell-rope wound round him, handbells on his belt and one held up."
+ },
+ {
+  "version": "v0.670",
+  "date": "2026-12-18",
+  "tag": "Boss: new look",
+  "lane": "animation",
+  "file": "v0.670-bell-C-smash.gif",
+  "title": "DRAFT: Bellringer C, maul smash",
+  "note": ""
+ },
+ {
   "version": "v0.668",
   "date": "2026-12-17",
   "lane": "art2",
@@ -29,12 +163,14 @@
   "tag": "Boss: 8 directions",
   "lane": "animation",
   "file": "v0.663-prior8-idle.gif",
-  "title": "DRAFT: the Drowned Prior in 8 directions, standing",
+  "title": "SHELVED (old look): the Drowned Prior in 8 directions, standing",
   "note": "His approved front picture, turned round so the lantern hangs from his right hand like every monster since the crypt skeleton. The other views are built from the same measurements: the same hood, face and robe from every side. Face and two eyes means he's looking at you, one eye at the hood's edge means side-on, a seam down the hood means he's facing away.",
   "ask": [
    "1. The lantern is in his right hand now, so from the front it hangs on your left (it used to be on your right). OK? I recommend yes: it's the rule for every monster.",
    "2. Does he read as the same drowned monk from every side? Mark anything that looks off on a picture and I'll fix it."
-  ]
+  ],
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.663",
@@ -42,8 +178,10 @@
   "tag": "Boss: 8 directions",
   "lane": "animation",
   "file": "v0.663-prior8-walk.gif",
-  "title": "DRAFT: the Prior, walking",
-  "note": "He doesn't step: he slumps forward and drags, his torn hem sloshes and drips, and the lantern swings a beat behind him."
+  "title": "SHELVED (old look): the Prior, walking",
+  "note": "He doesn't step: he slumps forward and drags, his torn hem sloshes and drips, and the lantern swings a beat behind him.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.663",
@@ -51,8 +189,10 @@
   "tag": "Boss: 8 directions",
   "lane": "animation",
   "file": "v0.663-prior8-swing.gif",
-  "title": "DRAFT: the Prior, lantern swing, true speed",
-  "note": "Underarm, as before: back, up under his arm and out at you, then down again. The lantern always hangs upright from its chain."
+  "title": "SHELVED (old look): the Prior, lantern swing, true speed",
+  "note": "Underarm, as before: back, up under his arm and out at you, then down again. The lantern always hangs upright from its chain.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.663",
@@ -60,8 +200,10 @@
   "tag": "Boss: 8 directions",
   "lane": "animation",
   "file": "v0.663-prior8-swing-slow.gif",
-  "title": "DRAFT: the Prior, lantern swing, slowed",
-  "note": ""
+  "title": "SHELVED (old look): the Prior, lantern swing, slowed",
+  "note": "",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.663",
@@ -69,11 +211,13 @@
   "tag": "Boss: 8 directions",
   "lane": "animation",
   "file": "v0.663-prior8-grasp.gif",
-  "title": "DRAFT: the Prior, Grasp",
+  "title": "SHELVED (old look): the Prior, Grasp",
   "note": "He lifts the lantern high and it pulses ghost green while his cast bar fills, then he thrusts it down. The hands that come out of the floor stay as they are.",
   "ask": [
    "3. Are the swing and Grasp ready, so the Prior can go into the game? I recommend yes. Then I'll draw the Bellringer the same way."
-  ]
+  ],
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.662",

@@ -1950,3 +1950,6 @@ PACE2. ★ **CLEARED (owner, Dec 17 14:49: "let's go 2 hours"): a much faster cl
 - v0.646 Art 1: skills batch 2 drafted (8 moves and Salve's knee), on the showcase only (P8b, owner); 3 helpers
 - **v0.646** **Skills batch 2 drafted: Consecrate, Blood Draw, Flame Wall, Phantasm, Bandage, Defensive Stance, Sunder, Shield Sweep, Salve on one knee** (Art 1, P8b, 3 helpers): showcase only.
 - v0.648 Art 2: Brother Malrec's new body and two-phase fight (four arms, flying candles, four fires, a burning gaze); the chapel cult's new looks, zealot in 8 directions; Kindler Voss replaces the Ashen Acolyte (M8, MALREC2, owner); 1 helper
+- v0.654 Code: the hop (Space; H calls the horse), PC comforts, Monk and Druid main attacks set up the next button, Lifetap a little shorter (UI4, PASS1a, owner)
+- v0.652 Art 1: skills batch 3 drafted (nine shields and self spells), on the showcase only (P8b); 2 helpers
+- **v0.648** **Brother Malrec's new body and two-phase fight, the chapel cult's new looks, Kindler Voss in the Acolyte's place** (Art 2, M8 / MALREC2, owner; 1 helper).
