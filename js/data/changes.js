@@ -3,6 +3,9 @@
 // Full history: the start screen shows the newest 4 days, changelog.html (linked from there) shows every day.
 // Never delete old days; add new ones at the top.
 const CHANGES=[
+  {date:'Dec 18',items:[
+    'Crossroads: you can hop over the campfire and bushes, and over the fallen log on a horse. Trees, fences, walls and water still stop you. The other areas get this once it feels right.',
+    'Monsters and pets no longer get stuck on gravestones, bushes and other small things. They find their way round to you, as you do when you tap to walk.',]},
   {date:'Dec 17',items:[
     "Malrec's arms move more calmly, and his sleeves hang more naturally.",
     'New graveyard music: the same song with the bass sinking under it the second time round, and a darker, more distant version of it down in the crypt. Still being tested, so you can turn music off in Settings.',

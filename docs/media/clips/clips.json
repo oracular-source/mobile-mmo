@@ -21129,5 +21129,38 @@
   "file": "v0.664-stone-eye.gif",
   "title": "The stone beside your quest line",
   "note": "Looks left and right with no stray pixel, blinks in steps (half, shut, half), sometimes squints. Blinks every 5 to 11 seconds now, was every 2 to 6."
+ },
+ {
+  "version": "v0.671",
+  "date": "2026-12-18",
+  "lane": "code",
+  "tag": "Jumping",
+  "file": "v0.671-hopfire.gif",
+  "title": "Hop over the campfire",
+  "note": "Crossroads only (the pilot). Walking at it you go round; a hop carries you over and lands you past it. You float on a moment over something low, and never land inside it.",
+  "ask": [
+   "1. Does hopping over things feel right? If yes, I put it in every area (recommended: yes)."
+  ]
+ },
+ {
+  "version": "v0.671",
+  "date": "2026-12-18",
+  "lane": "code",
+  "tag": "Jumping",
+  "file": "v0.671-hopbush.gif",
+  "title": "Hop over a bush",
+  "note": "Bushes are low for anyone. Trees, fences, walls, buildings and water still stop you. Checked: nowhere you can hop into that monsters can't walk to."
+ },
+ {
+  "version": "v0.671",
+  "date": "2026-12-18",
+  "lane": "code",
+  "tag": "Jumping",
+  "file": "v0.671-hoplog.gif",
+  "title": "Over the fallen log on a horse",
+  "note": "Logs only on a horse (your list): the horse hops higher. On foot the log still stops you.",
+  "ask": [
+   "2. Anything else to hop over? On foot today: bushes and the campfire. On a horse: those plus logs. Benches, stumps, crates and gravestones still stop you (recommended: keep it to that)."
+  ]
  }
 ]

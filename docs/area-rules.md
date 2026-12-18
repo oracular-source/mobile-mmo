@@ -947,3 +947,8 @@ A building on posts isn't a closed building: give it its own boxes in `OBJECT_HI
 - **Quest turned in:** the 15 px Seeing Stone floats over your head (with a small light, so it reads in the dark) and looks up-left at the stone by the quest line, which looks back right; then it blinks (half, shut, half) and flickers out, 2.2 s in all. Only you see it. `QUEST_EYE` in js/anim.js.
 - **The stone's blink:** every 5-11 s, in three steps (half shut 0.07 s, shut 0.12 s, half 0.09 s); the eye's rows are found from the picture (the rows with white of the eye), never written in by number. `ORB_BLINK` in js/area.js.
 - **Round 4b (v0.668, owner Dec 17 23:50):** his arm moves were too big; now about halfway between round 3 and round 4 (`MAL_UP`, `MAL_LO`). Sleeves look natural as bell sleeves: narrow at the shoulder, widest at the cuff, a soft sag under a raised forearm, never a hanging flag (`malSleeve`).
+
+## What a hop clears (Code, HOP2, owner Dec 16-17)
+- Every hitbox is tall unless the thing is marked low by **what it is**, never by its box size (a tree's box is only its trunk). Low for anyone: bushes, the campfire. Low on a horse only: fallen and sawn logs. Never: trees, fences, walls, buildings, water, and everything not listed. `HOP_LOW_TILES`, `HOP_LOW_OBJS` in js/area.js.
+- Anything new marked low must leave no spot a hop reaches that monsters can't walk to (monsters never hop): check with a flood fill of where a body stands, walking vs hopping.
+- A new low prop is drawn no taller than about a hop (9 px on foot, 12 on a horse), so clearing it makes sense to the eye.
