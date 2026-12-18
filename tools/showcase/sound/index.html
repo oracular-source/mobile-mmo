@@ -31,8 +31,21 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(max-width:600px){.pair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
+<div class="band" id="mus3">
+<p class="tag">Sound chat · Wolfwood music · Dec 17 · <b>draft, not in the game</b></p>
+<h2>Wolfwood, rebuilt like the graveyard</h2>
+<p>You said the old Wolfwood song got annoying. This one keeps its tune and story but blends everything, the way the graveyard does.</p>
+<div class="clips" style="grid-template-columns:minmax(0,1fr)">
+<figure class="clip song"><video src="docs/media/clips/v0.627-stroll-wolfwood.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus3-wolfwood-w2.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>Wolfwood · The Hollow Pines at weirdness 2</b> (1:47) Built the way the graveyard was. The flute is now one voice among three, no longer the lead. Light wood knocks, two far-off birds, and one faint howl instead of two loud ones.<p style="margin:12px 0 4px"><b>What the music is doing</b></p><ul style="margin:0;padding-left:20px"><li style="margin:6px 0"><b>Its own tune, same family.</b> The tune is Wolfwood's own, from the old song, but it now sits on the graveyard's recipe: one band, the fiddle, the wooden flute and the lute all sharing it, none in front.</li><li style="margin:6px 0"><b>Why it sounds woodsy and not spooky.</b> It uses the D minor scale with one note raised (a B instead of a B-flat). That brighter note gives an old folk-song feel, open air instead of a tomb.</li><li style="margin:6px 0"><b>Weirdness 2, like the graveyard.</b> The first time through it's plain. When the tune returns at 0:42 the bass walks down underneath it one step at a time, so the woods feel like they're closing in. It ends at home.</li><li style="margin:6px 0"><b>The four town notes (0:35).</b> This time they climb up and come back down, like a call through the trees. That's where the one faint howl sits, and the only quiet stretch.</li></ul></figcaption></figure>
+</div>
+<div class="ask"><b>Your call</b><ol>
+<li><b>Does it fit Wolfwood, and is it still annoying?</b> If yes, it goes in the game as it is.</li>
+<li><b>Woodsy enough?</b> I kept the knocks and birds very light. I can bring them up a little if the woods should feel busier.</li>
+</ol></div>
+<script>document.querySelectorAll('#mus3 .song').forEach(function(x){var a=x.querySelector('audio'),v=x.querySelector('video');a.addEventListener('play',function(){document.querySelectorAll('audio').forEach(function(b){if(b!==a)b.pause()});v.play().catch(function(){})});a.addEventListener('pause',function(){v.pause()})})</script>
+</div>
 <div class="band" id="mus2c">
-<p class="tag">Sound chat · graveyard music in the game · Dec 17 · <b>live in v0.666</b></p>
+<p class="tag">Sound chat · graveyard music in the game · Dec 17 · <b>in the game</b></p>
 <h2>Weirdness 2 in the game, and a deeper crypt</h2>
 <p>Your pick, now about 2 minutes: the tune comes round twice more. The crypt plays the same song slightly deeper as a quick test: darker, farther away, more echo, nothing added on top.</p>
 <div class="clips" style="grid-template-columns:minmax(0,1fr)">

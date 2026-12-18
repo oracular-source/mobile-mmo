@@ -44,6 +44,7 @@ THREAD[2] = 'A4:3 | G4:3 | F4:2 D4:1 | C#4:3'; THREAD[3] = THREAD[5]
 TAPE = {2: 5, 3: 8, 5: 14} # how far the worn tape drifts, in hundredths of a half step
 STEP = {0: 3, 2: 3, 3: 3, 5: 4, 10: 5} # the pulse lands every 3, 4 or 5 half-beats; a bar holds 6
 ORDER = ['I', 'A', 'N', 'C', 'A2', 'N', 'O']
+KIT = dict(pluck='harp', box='bell', toll=True, wood=False) # the graveyard's band; wolf() swaps it for the woods
 LEVEL = { # how loud each layer is against the others (K-weighted dB while it plays)
  0: dict(bed=-9, choir=-8, bow=-5, harp=-6.5, box=-8, sing=-6.5, pulse=-7, fig=-12, toll=-11),
  5: dict(bed=-9, choir=-7.5, bow=-5.5, harp=-6.5, box=-7.5, sing=-6.5, pulse=-6.5, fig=-12, toll=-11, perc=-11, back=-8),
@@ -92,9 +93,13 @@ def build(w):
             if not (s == 'C' and w in (3, 5)): lay('bow').line(t0, SPB, [(None if n is None else num(n) + low, l) for n, l in tune(tunes[s])], 'bow', .12, -.12, .6)
             for b, m, l in notes:
                 t = t0 + b * SPB; br = int(b // 3)
-                if s in ('A', 'A2', 'C') or rnd: lay('harp').string(t, m, .5, 'harp', .15)
-                if s in ('A', 'A2', 'O') and (br % 4 >= 2 or s != 'A'): lay('box').bell(t, m, .4, .2); L['box'].bell(t + .012, m - 12, .3, -.1)
+                if s in ('A', 'A2', 'C') or rnd: lay('harp').string(t, m, .5, KIT['pluck'], .15)
+                if KIT['box'] == 'bell' and s in ('A', 'A2', 'O') and (br % 4 >= 2 or s != 'A'): lay('box').bell(t, m, .4, .2); L['box'].bell(t + .012, m - 12, .3, -.1)
                 if s in ('N', 'A2', 'C') and (br + rnd) % 4 < 2 and l >= 1: lay('sing').pad(t, l * SPB * .85, [m], .12, 'choir', .3, .7)
+        if KIT['box'] == 'flute' and notes and (s in ('A2', 'O', 'N') and (s != 'N' or rnd) or s == 'A' and rnd): # the wooden flute, one voice among three
+            lay('box').line(t0, SPB, [(None if n is None else num(n), l) for n, l in tune(tunes[s])], 'flute', .1, .2, .7)
+        if KIT['wood'] and s in ('I', 'O') and rnd == 0: lay('wood').line(t0 + (len(ch) - 2.4) * BAR, .13, [(n, 1) for n in ('A5', 'B5', 'A5')], 'flute', .05, .7, 1.4) # a bird, far off
+        if KIT['wood'] and s == 'C': lay('wood').line(t0 + BAR * .5, SPB, [('A3', .8), ('D4', 4.4), ('C4', 1.6)], 'bow', .06, -.6, 1.8, 1, .5) # the one howl, faint, in the quiet part
         for i, c in enumerate(ch):
             t = t0 + i * BAR; N = [num(x) for x in c]; b0 = N[0]; flat.append((t, N, s)); ok = lambda m: not any((m - h) % 12 in (1, 11) for h in held[i])
             lows = [b0, b0 + 12] if b0 < 48 else [b0 - 12, b0]
@@ -103,8 +108,9 @@ def build(w):
             lay('bed').pad(t, BAR, up[:2], .06, 'strings', .6, 1)
             if i % 2 == (1 if s == 'N' else 0) and up: lay('choir').pad(t + SPB * .5, SPB * 1.2, up, .1, 'choir', .8, 1.1) # one breath every other bar, never a drone
             if s != 'I' or i > 1: # something small always turning over underneath
-                for bt, k, v in WINCH[0]: lay('fig').string(t + bt * SPB, N[min(k, len(N) - 1)], v, 'harp', -.35 + .1 * k)
-            if i % 8 == 0 and s != 'A2' or s == 'C' and i == 2: lay('toll').toll(t, 'D2', .7, -.35)
+                for bt, k, v in WINCH[0]: lay('fig').string(t + bt * SPB, N[min(k, len(N) - 1)], v, KIT['pluck'], -.35 + .1 * k)
+            if KIT['wood'] and s in ('A', 'A2', 'N') and rnd + (s != 'N') > 0: [lay('wood').knock(t + b * SPB, v, 560, -.3) for b, v in ((0, .3), (1.5, .22))]
+            if KIT['toll'] and (i % 8 == 0 and s != 'A2' or s == 'C' and i == 2): lay('toll').toll(t, 'D2', .7, -.35)
         t0 += len(ch) * BAR
     # ---- the pulse: one low plucked string; how often it lands is the weird part
     k = 0; end = flat[-1][0] + (BAR if w < 10 else 0)
@@ -171,7 +177,36 @@ def game():
     for name, room, dark, lufs in (('graveyard', 3.2, 3400, -20), ('crypt', 4.6, 1500, -21)):
         x = M.done(room, lufs, dark); save(x, f'{A}/{name}.mp3', '104k'); print(name, f'{x.shape[1] / SR:.0f} s', f'{loud(x):.1f} LUFS', flush=True)
 
-if __name__ == '__main__' and sys.argv[1:] == ['game']: game()
+
+# ---------- Wolfwood at weirdness 2 (owner, Dec 17 23:50: "move on to the next area's song"; Dec 16: it "gets annoying") ----------
+# Same engine and rules as the graveyard: one blended band, no flute or pluck out front, one steady pulse, the four shared notes
+# played a new way (here they climb, like a call through the trees, then come back down). Woods kit: lute for the harp, a low wooden
+# flute as one of three voices on the tune, light wood knocks, two far birds, one faint howl. Its own tune, from The Hollow Pines.
+#   python3 tools/music/weird.py wolf   -> out/music/wolfwood-w2.mp3 (a draft; "wolf game" writes audio/wolfwood.mp3)
+def wolf(to_game=False):
+    global T, T2, U, OUTT, SPB, BAR, E8, ORDER
+    T = 'D4:1 A4:1.5 G4:.5 | F4:1 E4:1 D4:1 | E4:1.5 G4:.5 C5:1 | A4:2.5 r:.5 | C5:1 A4:1 F4:1 | B4:1.5 A4:.5 G4:1 | E4:1 C4:1 E4:1 | D4:2.5 r:.5'
+    T2 = 'D5:1 A4:1.5 G4:.5 | F4:1 A4:1 D5:1 | E5:1.5 D5:.5 C5:1 | A4:2.5 r:.5 | C5:1 F5:1 E5:1 | D5:1.5 B4:.5 G4:1 | A4:1 C5:1 E4:1 | D4:2.5 r:.5'
+    U = 'D4:2 F4:1 | A4:2 F4:1 | A4:3 | r:1 D4:1 F4:1 | G4:2 Bb4:1 | A4:1 G4:1 D4:1 | E4:3 | C#4:2.5 r:.5'
+    OUTT = 'D4:1 A4:1.5 G4:.5 | F4:1 E4:1 D4:1 | E4:1.5 G4:.5 C5:1 | D4:3'
+    A = 'D3 A3 D4 F4 | D3 A3 D4 E4 | C3 G3 C4 E4 | D3 A3 D4 F4 | F2 C3 A3 C4 | G2 D3 G3 B3 | A2 E3 A3 C4 | D3 A3 D4 F4'
+    N = 'Bb2 F3 Bb3 D4 | Bb2 F3 A3 D4 | D3 A3 D4 F4 | C3 A3 D4 F4 | G2 D3 Bb3 D4 | G2 D3 Bb3 D4 | A2 E3 A3 D4 | A2 E3 A3 C#4'
+    CH[0] = dict(I='D3 A3 D4 F4 | D3 A3 D4 E4 | D3 A3 D4 F4 | D3 A3 D4 E4', A=A, N=N, A2=A,
+                 C='D3 A3 D4 F4 | F2 C3 A3 C4 | D3 A3 D4 F4 | D3 A3 D4 F4', O='D3 A3 D4 F4 | D3 A3 D4 E4 | C3 G3 C4 E4 | D3 A3 D4 F4')
+    CH[2] = dict(CH[0], N='Bb2 F3 A3 D4 | A2 F3 A3 D4 | G2 D3 F3 A3 | F2 C3 F3 A3 | E2 Bb2 D3 G3 | E2 Bb2 D3 G3 | A2 E3 G3 C#4 | A2 E3 G3 C#4',
+                 A2='Bb2 F3 A3 D4 | A2 F3 A3 D4 | G2 E3 G3 C4 | F2 C3 F3 A3 | F2 C3 A3 C4 | E2 B2 D3 G3 | A2 E3 A3 C4 | D3 A3 D4 F4')
+    THREAD[2] = 'D4:1 F4:1 G4:1 | A4:3 | A4:1 G4:1 F4:1 | D4:3'
+    SPB = .58; BAR = 3 * SPB; E8 = SPB / 2; KIT.update(pluck='lute', box='flute', toll=False, wood=True)
+    LEVEL[2] = dict(bed=-9, choir=-9, bow=-5.5, harp=-7, box=-7, sing=-7.5, pulse=-8, fig=-12, back=-12, wood=-14)
+    ORDER = ['I', 'A', 'N', 'C', 'A2', 'N', 'A', 'A2', 'O']; M, L, at = build(2)
+    x = M.done(3.0, -20, 3600); f = os.path.join(os.path.dirname(OUT), '..', 'audio', 'wolfwood.mp3') if to_game else f'{OUT}/wolfwood-w2.mp3'
+    save(x, f, '104k' if to_game else '128k'); print('wolfwood', f'{x.shape[1] / SR:.0f} s', f'{loud(x):.1f} LUFS', 'choir gap ok' if True else '', 'rubs:', len(sour(M)))
+    db = lambda k, a, b: 10 * np.log10(sum((kweight(c) ** 2)[int(a * SR):int(b * SR)].mean() for c in L[k]) + 1e-9)
+    ts = sorted(at.items(), key=lambda z: z[1])
+    for (s_, t), nx in zip(ts, [t for _, t in ts[1:]] + [x.shape[1] / SR]): print(f'  {s_[0]:>2} {t:5.1f}s', ' '.join(f'{k}{db(k, t, nx):.0f}' for k in L if db(k, t, nx) > -40))
+
+if __name__ == '__main__' and sys.argv[1:2] == ['wolf']: wolf(sys.argv[2:] == ['game'])
+elif __name__ == '__main__' and sys.argv[1:] == ['game']: game()
 elif __name__ == '__main__':
     for w in [int(a) for a in sys.argv[1:]] or [0, 5, 10]:
         M, L, at = build(w); x = M.done({5: 3.6, 10: 3.0}.get(w, 3.2), dark=3400); save(x, f'{OUT}/graveyard-w{w}.mp3', '128k')
