@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 18',items:[
+    "Malrec tosses his fireballs like a sling now: the fire spins faster round him as he winds up and flies off its circle straight at you, then curves on round and drops back into his ring.",
     'Crossroads: you can hop over the campfire and bushes, and over the fallen log on a horse. Trees, fences, walls and water still stop you. The other areas get this once it feels right.',
     'Monsters and pets no longer get stuck on gravestones, bushes and other small things. They find their way round to you, as you do when you tap to walk.',]},
   {date:'Dec 17',items:[

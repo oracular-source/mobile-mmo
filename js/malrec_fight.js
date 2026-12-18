@@ -19,6 +19,7 @@ const MFT={ // light balance by feel (owner: "you do a light balance"); his dama
   twin:{pull:0.9,dur:11,mid:58,amp:32,beat:5,lap:4.6,lap2:3.8,first:7,every:19}, // two pairs, opposite ways, near and far in turn
   turn:{arms:0.9,lift:1.5,gap:0.18,fly:1.6,orbs:3.3,end:5}, // breaking open at half health, seconds
   candles:{at:[0.44,0.36,0.28,0.2,0.12,0.05],order:[0,3,1,4,2,5],heal:0.025,gap:1.6,run:0.7,up:58,rx:35,ry:10}, // each burns out as his health falls to its mark, its light runs into him and heals him: the last one goes near his death, however long the fight. up, rx, ry: the ring they float in, high over his hood
+  wind:{wide:7,min:0.9}, // the throw: how much wider the ring gets as he winds up, px; the least extra turn it makes before he lets go, radians
   home:[272,99]}; // the middle of the sanctum: he glides there for the sweep, so it fits the room
 const malSq=r=>0.3+0.32*malEase((r-27)/40);
 function malF(m){return m.mf||(m.mf={t:0,a:[0,0.8],r:[MFT.orbit,31],fire:1,up:1,low:0,h:[[],[],[],[]],p2:-1,mv:null,bt:[],dr:[],cd:0,side:1,bell:0})}
@@ -64,13 +65,19 @@ function malClock(m,dt){
     else{const S=MFT.twin,k=malEase(u/1.2)*malEase((S.dur-u)/1.2),w=Math.sin(2*Math.PI*u/S.beat);r0=u<0?27-8*malEase(mv.t/P):27-8*(1-malEase(u/0.4))+(S.mid-27+S.amp*w)*k;r1=u<0?31-12*malEase(mv.t/P):31-12*(1-malEase(u/0.4))+(S.mid-31-S.amp*w)*k;low=k;if(u>S.dur)F.mv=null}}
   else if(held)lap=9;
   F.r[0]+=(r0-F.r[0])*(mv?1:Math.min(1,dt*5));F.r[1]+=(r1-F.r[1])*(mv?1:Math.min(1,dt*5));F.drop=low;F.a[0]+=2*Math.PI/lap*dt;F.a[1]-=2*Math.PI/lap*dt;
-  // the throw (owner, Dec 17 evening: "swing them at you ... they zip around, kind of like an orbit, but quickly"): he draws
-  // the fire in beside him with one arm held out, then sweeps that arm across at you; the fire leaves its ring, flies a fast
-  // loop out through you and back into the ring without stopping. The arms take turns.
+  // the throw, round 5 (owner, Dec 18: "he tosses them at you as they revolve around him"; round 4's fire left the ring and
+  // hung under his arm first, which looked unnatural). Like a sling: the fire never stops going round. While he winds up it
+  // spins faster and a little wider, timed so it reaches the point of its circle where it is heading straight at you, and
+  // he lets go there: it flies off along its own path, through you, curves on round and drops back into the ring from behind,
+  // going the way the ring goes. The arms take turns.
   const tw=mobT('malrec'),e=(m.swDur||0)-(m.swT||0),sw=m.swT>0,wi=!mv&&m.near>0&&m.atk>0&&m.atk<tw[0]&&m.aimX!==undefined&&!m.casting;
-  if(wi&&!F.wi)F.side=-F.side;F.wi=wi||sw;if(F.swOn&&!sw)F.lk=0;F.swOn=sw;F.lk=sw?1:Math.max(0,Math.min(1,(F.lk||0)+(wi?dt/0.35:-dt/0.35)));if(wi||sw){F.ax=m.aimX;F.ay=m.aimY}
+  if(wi&&!F.wi){F.side=-F.side;F.wk=null}F.wi=wi||sw;if(F.swOn&&!sw){F.lk=0;F.wu=0}F.swOn=sw;F.lk=sw?1:0;if(wi||sw){F.ax=m.aimX;F.ay=m.aimY}
+  if(wi){const u=Math.max(0,Math.min(1,1-m.atk/tw[0])),me=F.side<0?0:1,sq=malSq(F.r[0]+MFT.wind.wide),dx=F.ax-m.x,dy=F.ay-m.y-2,
+      want=Math.atan2(-dx,dy/sq),now=F.a[0]+me*Math.PI,at=now+2*Math.PI/lap*m.atk,P2=2*Math.PI; // want: where on the ring its path points at you
+    let x=((want-at)%P2+P2)%P2;if(x<MFT.wind.min)x+=P2;if(F.wk!=null)x+=P2*Math.round((F.wk-x)/P2);F.wk=Math.max(MFT.wind.min*0.5,x);F.wu=u}
+  else if(!sw)F.wu=Math.max(0,(F.wu||0)-dt/0.3); // he stops winding without throwing: it eases back into the ring
   F.lash=sw&&e>=tw[1]&&e<tw[1]+tw[2];if(F.lash&&!F.hitB){F.hitB=1;burst(F.ax,F.ay-8,'#ffd27a',6)}else if(!F.lash)F.hitB=0;
-  F.sw=sw?e<tw[1]?0.5*Math.pow(e/tw[1],1.3):e<tw[1]+tw[2]?0.5+0.06*(e-tw[1])/tw[2]:0.56+0.44*malEase((e-tw[1]-tw[2])/tw[3]):0; // 0 to 0.5 out to you, 0.5 to 1 back round into the ring
+  F.sw=sw?e<tw[1]?0.5*Math.pow(e/tw[1],0.85):e<tw[1]+tw[2]?0.5+0.06*(e-tw[1])/tw[2]:0.56+0.44*malEase((e-tw[1]-tw[2])/tw[3]):0; // 0 to 0.5 out to you, 0.5 to 1 on round and back into the ring
   const n=F.p2>=MFT.turn.orbs?4:2;F.o=[];for(let i=0;i<n;i++)F.o.push(malOrb(m,F,i));
   if(!logMute)F.o.forEach((o,i)=>{const h=F.h[i];h.push([o.x,o.y,o.h,F.t]);while(h.length&&F.t-h[0][3]>0.45)h.shift();const g=h[Math.max(0,h.length-3)],gt=F.t-g[3];if(F.fire>0.6&&gt>0&&Math.random()<dt*(i>1?6:10)*fk){const vx=(o.x-g[0])/gt,vy=(o.y-o.h-g[1]+g[2])/gt;parts.push({x:o.x-vx*0.04+fr(-2,2),y:o.y-o.h-vy*0.04+fr(-2,2),vx:vx*0.2+fr(-5,5),vy:vy*0.2+fr(2,14),t:0,life:fr(0.25,0.6),col:Math.random()<0.5?'#ff8a3c':'#ffd070'})}}); // sparks shed behind them
   if(F.p2>=0)malCands(m).forEach((c,j)=>{if(F.dr[j]||!(F.p2-F.bt[j]>0.55))return;const a=malCandA(m,F,j),w=1.25+0.1*(j%3);F.dr[j]={t:F.t,j:j,x0:m.x+MFT.candles.rx*Math.cos(a),y0:m.y+MFT.candles.ry*Math.sin(a),x:m.x+44*w*Math.cos(a),y:m.y+16+20*Math.sin(a)}}); // burnt out: it drops
@@ -80,11 +87,13 @@ const T2=16,malPull=mv=>MFT[mv.k].pull;
 // Where fire i is now: 0 and 1 are the first pair, 2 and 3 the second, turning the other way and lower.
 function malOrb(m,F,i){const p=i>>1,a=F.a[p]+(i&1)*Math.PI,r=F.r[p],h0=p?13:23;let o={x:m.x+r*Math.cos(a),y:m.y+2+r*malSq(r)*Math.sin(a),h:h0+(8-h0)*F.drop};
   const mix=(u,q)=>({x:o.x+(u.x-o.x)*q,y:o.y+(u.y-o.y)*q,h:o.h+(u.h-o.h)*q});
-  const me=F.side<0?0:1,two=F.p2>=0;if(i===me&&F.lk>0){const O=o,W={x:m.x+F.side*(two?27:25),y:m.y+(two?1:-3),h:two?17:30}; // W: drawn in beside him, under the arm held out
-    if(F.sw>0){const T={x:F.ax,y:F.ay+1,h:9},dx=T.x-W.x,dy=T.y-W.y,d=Math.hypot(dx,dy)||1,nx=-dy/d*F.side,ny=dx/d*F.side,b=Math.min(34,d*0.45),
-        bz=(A,B,C,u)=>{const v=1-u;return{x:v*v*A.x+2*v*u*B.x+u*u*C.x,y:v*v*A.y+2*v*u*B.y+u*u*C.y,h:v*v*A.h+2*v*u*B.h+u*u*C.h}};
-      o=F.sw<=0.5?bz(W,{x:(W.x+T.x)/2+nx*b,y:(W.y+T.y)/2+ny*b*0.6,h:(W.h+T.h)/2+6},T,Math.min(1,F.sw*2)):bz(T,{x:(T.x+O.x)/2-nx*b,y:(T.y+O.y)/2-ny*b*0.6,h:(T.h+O.h)/2+8},O,(Math.min(1,F.sw)-0.5)*2)} // out round one side, back round the other: one loop
-    else o=mix(W,malEase(F.lk))}
+  const me=F.side<0?0:1;if(i===me&&(F.sw>0||F.wu>0)){const W=MFT.wind,ring=(a,rr)=>({x:m.x+rr*Math.cos(a),y:m.y+2+rr*malSq(rr)*Math.sin(a),h:o.h}),
+      tan=(a,rr)=>{const x=-Math.sin(a),y=malSq(rr)*Math.cos(a),l=Math.hypot(x,y)||1;return{x:x/l,y:y/l}}; // pair 0 turns this way round
+    if(F.sw>0&&F.rel){const R=F.rel,T={x:F.ax,y:F.ay+1,h:9},d=Math.hypot(T.x-R.x,T.y-R.y)||1,b=Math.min(30,d*0.6),O=o,tO=tan(a,r),
+        bz=(A,B,C,D,u)=>{const v=1-u,k=[v*v*v,3*v*v*u,3*v*u*u,u*u*u];return{x:k[0]*A.x+k[1]*B.x+k[2]*C.x+k[3]*D.x,y:k[0]*A.y+k[1]*B.y+k[2]*C.y+k[3]*D.y,h:k[0]*A.h+k[1]*B.h+k[2]*C.h+k[3]*D.h}};
+      if(F.sw<=0.5){const u=Math.min(1,F.sw*2),C1={x:R.x+R.tx*b,y:R.y+R.ty*b,h:R.h},C2={x:T.x-(T.x-R.x)/d*b*0.4,y:T.y-(T.y-R.y)/d*b*0.4,h:T.h+3};o=bz(R,C1,C2,T,u)} // off along its circle's path, straight on through you
+      else{const u=(Math.min(1,F.sw)-0.5)*2,fx=(T.x-R.x)/d,fy=(T.y-R.y)/d,C1={x:T.x+fx*b*0.7,y:T.y+fy*b*0.7,h:T.h+4},C2={x:O.x-tO.x*b,y:O.y-tO.y*b,h:O.h};o=bz(T,C1,C2,O,u)}} // on past you, curving round, and into the ring from behind
+    else if(F.wu>0){const z=F.wu,k=z*z,rr=r+W.wide*malEase(Math.min(1,z*1.6)),th=a+(F.wk||0)*k;o=ring(th,rr);o.h=h0+(8-h0)*F.drop;const t=tan(th,rr);F.rel={x:o.x,y:o.y,h:o.h,tx:t.x,ty:t.y};F.th=th}} // winding up: faster and faster round its circle
   if(p&&F.p2<MFT.turn.orbs+0.9)o=mix({x:m.x+(i===2?-1:1)*25,y:m.y+2,h:9},1-malEase((F.p2-MFT.turn.orbs-0.5)/0.5)); // born at the lower cuffs
   return o}
 /* The host's turn (js/update.js, in the fight): true while he stands still for a move. */
@@ -110,7 +119,8 @@ function malrecFrame(m,moving){if(m.def.img!=='malrec')return null;const F=malF(
   if(F.mv&&F.mv.t>malPull(F.mv)-0.12){const u=F.mv.t-malPull(F.mv);[-1,1].forEach((w,k)=>{ // steering: each arm leads its own fire, rising as it passes behind him, lowering as it comes round the front
       const z=u<0.18?1:Math.sin(F.a[0]+(k?0:Math.PI));set(mine(w),lerpW(P0.high,P0.down,Z((z+1)/2)))})}
   else if(F.mv&&two)A[2]=A[3]=P0.tuck; // drawing the fires in
-  if(!F.mv&&(F.lk>0.15||F.sw>0)){const e=(m.swDur||0)-(m.swT||0),sw=m.swT>0,tw=mobT('malrec');set(mine(F.side),sw?lerpW(P0.back,P0.across,Z(e/tw[1])):lerpW(P0.half,P0.back,Z(F.lk)))} // held out, then swept across at you
+  if(!F.mv&&(F.wu>0.05||F.sw>0)){const e=(m.swDur||0)-(m.swT||0),sw=m.swT>0,tw=mobT('malrec'); // winding: the arm circles with its fire (up as it passes behind him, down round the front); then it flings across at you
+    set(mine(F.side),sw?lerpW(P0.high,P0.across,Z(e/tw[1])):lerpW(P0.half,lerpW(P0.high,P0.down,Z((Math.sin(F.th||0)+1)/2)),Z(F.wu*2)))}
   const eye=F.ouch>0?0.5:malBlink(m);
   return m.malP=malPic({look:look*2,ly:fight?P.y>m.y-6?1:-1:0,eye:eye,br:br,step:step,up:up,low:low,A:A})}
 // Wrists [x, y, cuff length]: half raised; high and down for steering; back: held out to the side with the fire under it; across: swept

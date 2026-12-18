@@ -1955,3 +1955,5 @@ PACE2. ★ **CLEARED (owner, Dec 17 14:49: "let's go 2 hours"): a much faster cl
 - **v0.648** **Brother Malrec's new body and two-phase fight, the chapel cult's new looks, Kindler Voss in the Acolyte's place** (Art 2, M8 / MALREC2, owner; 1 helper).
 - **v0.650** **Fights and Ironshell's corner on a PC with a graphics card, take two** (Code, FPS2, owner's report): confirmed on his PC, 175-178 fps in fights.
 - v0.655 Art 1: seven more skills live, Bone Shield counts down, fire round a pet with Burnout; Mana Shield, Barkskin, Divine Aura round 2 on the showcase (P8b, owner)
+- **v0.651** **Seven skills from batch 2 live; Consecrate and Bandage round 2; spell looks reach their top at level 16** (Art 1, P8b, owner's review): Consecrate in three steps (`lookStep`).
+- v0.656 Art 1: Mana Shield, Barkskin, Divine Aura live; the Shaman's Cannibalize is now Spirit Offering, with its own move (P8b, owner OK'd)
