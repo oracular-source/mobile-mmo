@@ -6,6 +6,14 @@ let last=0,uiT=0;
 // and written only twice a second, and only when the number changes, so it costs nothing itself. Settings → More settings → Display.
 const fpsEl=$('fps');let fpsN=0,fpsT=0,fpsTxt='';
 fpsEl.addEventListener('click',()=>perfCopy()); // with a mouse: click the number to copy the speed report (css/corner.css keeps a thumb from doing it)
+// FPS3 (owner, Dec 18: "I can't copy the report on mobile"): on a phone, hold your thumb on the number for half a second. A quick
+// tap still opens the map as before (the number sits on the minimap's corner), so it can't happen by accident.
+let fpsHold=0; // when the press on the number began (0 = none). Copying waits for the lift: a phone only lets a page share or copy then.
+mmEl.addEventListener('pointerdown',e=>{fpsHold=0;if(fpsEl.style.display==='none'||!fpsEl.offsetWidth)return;
+  const r=fpsEl.getBoundingClientRect();if(e.clientX<r.left-6||e.clientX>r.right+6||e.clientY<r.top-6||e.clientY>r.bottom+6)return;
+  fpsHold=performance.now();setTimeout(()=>{if(fpsHold&&performance.now()-fpsHold>=480)try{floatText(player.x,player.y-26,'Let go to copy the FPS report','#d8d4ca')}catch(_){}},500)},true);
+mmEl.addEventListener('pointerup',e=>{const t=fpsHold;fpsHold=0;if(!t||performance.now()-t<500)return;mmPress=null;perfCopy()},true); // held: copy, and don't open the map
+mmEl.addEventListener('pointercancel',()=>{fpsHold=0},true);
 function fpsTick(ts){const on=settings.fps&&!FILMING;
   if(!on||document.hidden||ts-last>1000){fpsN=0;fpsT=ts;if(!on&&fpsTxt){fpsTxt='';fpsEl.style.display='none'}return} // off, or back from a locked screen: start counting afresh
   fpsN++;const w=ts-fpsT;if(w<500)return;const f=Math.round(fpsN*1000/w);fpsN=0;fpsT=ts;
