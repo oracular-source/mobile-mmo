@@ -1963,3 +1963,6 @@ PACE2. ★ **CLEARED (owner, Dec 17 14:49: "let's go 2 hours"): a much faster cl
 - v0.657 Art 2: Malrec wakes with his back to you, real-looking fire, longer sweep, six candles that burn by his health, no eye laser, one seamless fall; the deacon bonks you; Brother Tallow with an orange Ember Bolt (MALREC3, owner); 1 helper
 - **v0.654** **The hop, PC comforts, and main attacks that set something up for the Monk and Druid** (Code, UI4 and PASS1a, owner): Space hops, H calls the horse; Necro's Lifetap at 60; Druid, Monk and Necro sim numbers saved new, the other 11 unchanged.
 - v0.658 Art 1: the Monk's Feign Death drafted in 8 directions (fall, getting up, Perfect Split's palm), the lying pose kept, on the showcase only (P8b)
+- v0.660 Art 2: Malrec round 3: fire that flies like a meteor, arms that throw in turn, wide hood with the finale's eye, candles overhead that drop when burnt, dark until his fires catch, hittable from his prayer on (MALREC4, owner); the ashcaller in 8 directions drafted on the showcase (ASH8); 1 helper
+- v0.659 Art 1: the Monk's Feign Death live, the last of the 112 skills in 8 directions (P8 done, owner OK'd)
+- **v0.655** **Consecrate, Bandage, Blink, Grave Shroud, Elemental Link, Burnout and Bone Shield live; Mana Shield, Barkskin and Divine Aura round 2** (Art 1, P8b, owner's review).
