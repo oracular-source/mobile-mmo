@@ -3,9 +3,22 @@
 /* ---------- The hop (UI4 / JUMP1 part 1, owner Dec 16) ----------
    Space, or the Hop button. About half a second up and down, your walking carries on. The only thing it dodges is the Bellringer's ring
    (tollWave, js/world.js). hop0: when it started, for you and for teammates (js/net.js); js/render.js lifts the body and shrinks the shadow. */
-const HOP={t:0.55,wait:1.5,up:9,ride:12};
+const HOP={t:0.55,wait:1.5,up:9,ride:12,hang:0.3}; // hang: HOP2, the most a hop floats on over a low thing
 const hopP=o=>{const e=time-(o.hop0==null?-9:o.hop0);return e>=0&&e<HOP.t?e/HOP.t:-1}; // 0 to 1 through the hop, -1 on the ground
 const hopLift=o=>{const p=hopP(o);return p<0?0:4*p*(1-p)*((o===player?riding():o.mt)?HOP.ride:HOP.up)};
+// HOP2: high enough to clear a low thing between 12% and 88% of the hop. Landing never leaves you inside it: over one near the end
+// you float on a little longer (up to HOP.hang) as long as you keep moving; still over it, you land just past it, or back where
+// you took off from.
+const hopAir=()=>{const p=hopP(player);return p>=0.12&&p<=0.88?(riding()?2:1):0};
+const lowUnder=(x,y)=>{const L=map.low;if(!L||!map.hit)return false;const C=map.hitCell||HIT_CELL;
+  for(const ox of[-3,0,3]){const k=Math.floor(y/C)*map.hitW+Math.floor((x+ox)/C);if(map.hit[k]===1&&L[k])return true}return false};
+function hopLand(steering,dt){const P=player,p=hopP(P);
+  if(p>=0&&p<0.88){if(p<0.12&&!lowUnder(P.x,P.y))P.hopSafe={x:P.x,y:P.y};P.hang=0;return}
+  if(!lowUnder(P.x,P.y))return;
+  if(p>=0&&steering&&(P.hang||0)<HOP.hang){P.hang=(P.hang||0)+dt;P.hop0+=dt;return} // keep floating over it
+  // Down inside it: the nearest clear spot ahead, else where you took off.
+  const fx=P.fx||0,fy=P.fy||0;for(let s=1;s<=24;s++){const x=P.x+fx*s,y=P.y+fy*s;if(bodyFits(x,y)&&!bodyWet(x,y)){P.x=x;P.y=y;return}}
+  if(P.hopSafe){P.x=P.hopSafe.x;P.y=P.hopSafe.y}}
 function hop(){const p=player;if(p.dead>0||p.stunT>0||p.held>0||p.mireT>0||p.fd>0||time-(p.hop0==null?-9:p.hop0)<HOP.wait)return;
   p.sit=false;p.hop0=time;if(p.cast){p.cast=null;log('Your spell is interrupted. Stand still to cast.','#ffb37a')}
   sfx('boar_hoof',{vol:0.35});if(net.state==='on')netSend({t:'hop'})}
@@ -33,6 +46,7 @@ function update(dt){
       // Perfect Split (Monk fork): standing up stuns the mob you kept.
       if(!(player.fd>0)&&player.fdStand){const k=player.fdKeep;if(k&&!k.dead){player.dir=k.x<player.x?-1:1;k.stun=player.fdStand*durMult(k);k.mez=0;floatText(k.x,k.y-26,'STUNNED','#9fb8e0')}player.fdStand=0}}
     if(player.shroud)shroudTick(); // Grave Shroud (js/combat.js): ends when he's up or the pet is gone
+    hopClear=hopAir(); // HOP2: mid-hop you pass over low things (bushes, the campfire; logs on a horse)
     if(steering&&!(player.fd>0)){const d=Math.hypot(mx,my);player.fx=mx/d;player.fy=my/d;player.tx=null;player.sit=false;moveToward(player,player.x+mx/d*20,player.y+my/d*20,pSpeed(),dt);}
     else if(player.tx!==null){const fd=Math.hypot(player.tx-player.x,player.ty-player.y);if(fd>1){player.fx=(player.tx-player.x)/fd;player.fy=(player.ty-player.y)/fd}const tg=player.tapGoal,mine=tg&&tg.x===player.tx&&tg.y===player.ty,ox=player.x,oy=player.y;
       let done=mine?pathTo(player,player.tx,player.ty,pSpeed(),dt,tg.W):moveToward(player,player.tx,player.ty,pSpeed(),dt);
@@ -45,6 +59,7 @@ function update(dt){
         if(md>0.01){player.fx=mvx/md;player.fy=mvy/md} // face the way you actually walk round things, not straight at the goal
         // A tapped walk that stops getting anywhere (a mob or pet standing in a gap) ends after half a second instead of walking on the spot.
         player.stuckT=md<pSpeed()*dt*0.2?(player.stuckT||0)+dt:0;if(player.stuckT>0.5){player.tx=null;player.tapGoal=null}}}
+    hopClear=0;hopLand(steering||player.tx!==null,dt);
     if(player.cast&&(steering||player.tx!==null)){player.cast=null;log('Your spell is interrupted. Stand still to cast.','#ffb37a')}
     if(player.cast){player.cast.time+=dt;const a=player.cast.a,t=player.cast.t;
       // Keep aiming at an enemy that moves while you cast (CF1, owner Dec 14). A few pixels of slack so you never flicker

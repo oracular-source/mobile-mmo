@@ -33,7 +33,9 @@ const tileAt=(px,py)=>{const tx=Math.floor(px/T),ty=Math.floor(py/T);if(tx<0||ty
 // cells drawn as land on a water tile walkable, so open and water tiles read the grid too.
 const blocked=(px,py)=>{const t=tileAt(px,py),sol=t===2||t===3||t===4||t===5||t===7||t===9;if(!sol&&t!==0)return false;
   const H=map.hit;if(!H)return sol;const tx=Math.floor(px/T),ty=Math.floor(py/T);if(map.orig[ty*MW+tx]!==t)return sol;
-  const C=map.hitCell||HIT_CELL;return H[Math.floor(py/C)*map.hitW+Math.floor(px/C)]===1}; // HB2 areas use a 1 px grid
+  const C=map.hitCell||HIT_CELL,k=Math.floor(py/C)*map.hitW+Math.floor(px/C);if(H[k]!==1)return false; // HB2 areas use a 1 px grid
+  return !(hopClear&&map.low&&map.low[k]&&map.low[k]<=hopClear)}; // in the air over something low (HOP2, js/update.js)
+let hopClear=0; // what you can pass over right now: 0 on the ground, 1 mid-hop, 2 mid-hop on a horse. Only ever set round your own moves.
 // Is this spot drawn as (unwadeable) water? The 'wet feet' check in moveToward (js/fx.js) uses it; the fine grid where
 // there is one, else the tile.
 const wetAt=(px,py)=>{const t=tileAt(px,py),W=map.wet;if(!W)return t===2;const tx=Math.floor(px/T),ty=Math.floor(py/T);

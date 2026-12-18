@@ -258,6 +258,7 @@ function enterZone(id,from,at,land){ // land (v0.172): [x,y] in tiles where you 
   arriveSafe(); // v0.77: nothing jumps you on arrival
   prebuildNext(); // v0.92: build the areas next door in spare moments so the next doorway doesn't freeze
   if(!simState.busy)soulSettle(fresh); // a soul left in a dungeon whose run is over moves to its door (js/combat.js)
+  if(!simState.busy)setTimeout(()=>{try{if(zoneId===id)mobWalkGet()}catch(e){}},0); // PF1: build the monsters' walk map now, while the area comes in, not on their first chase
 }
 /* ---------- Summoning a named (v0.31) ---------- */
 // At a named's spot (the crypt throne, Gnawbone's bone pile) you can call it back if it isn't up, so a trip is never wasted.

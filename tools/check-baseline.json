@@ -3443,10 +3443,10 @@
 {
 "lvl": 5,
 "fight": "Old Gnawbone (lvl 6)",
-"wins": 8,
-"deaths": 2,
-"kill": 88.1,
-"dmg": 33
+"wins": 9,
+"deaths": 1,
+"kill": 93.3,
+"dmg": 30
 },
 {
 "lvl": 6,
@@ -4362,7 +4362,7 @@
 "wins": 9,
 "deaths": 1,
 "kill": 55.0,
-"dmg": 110
+"dmg": 107
 },
 {
 "lvl": 8,
@@ -4409,8 +4409,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 51.3,
-"dmg": 68
+"kill": 50.7,
+"dmg": 64
 },
 {
 "lvl": 9,
@@ -4457,8 +4457,8 @@
 "fight": "Old Gnawbone (lvl 6)",
 "wins": 10,
 "deaths": 0,
-"kill": 45.9,
-"dmg": 66
+"kill": 45.8,
+"dmg": 57
 },
 {
 "lvl": 10,

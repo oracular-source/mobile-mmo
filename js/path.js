@@ -16,6 +16,8 @@ function pathReset(){pathMapRef=map;pathFields.clear();walkGrids.clear();pathFre
 const okIn=(G,x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&G[y*MW+x]===1;
 const stepIn=(G,x,y,dx,dy)=>okIn(G,x+dx,y+dy)&&(!(dx&&dy)||(okIn(G,x+dx,y)&&okIn(G,x,y+dy)))&&!(G.no&&G.no[y*MW+x]&stepBit(dx,dy)); // G.no: steps you don't fit through (FORGE1, your walks only)
 const pathOk=(x,y)=>okIn(pathFree,x,y);
+// Where in a tile a walker aims: its middle, or for the monsters' grid (G.sp) the open spot found in it (PF1).
+const spotX=(G,x,y)=>x*T+(G&&G.sp?G.sp[(y*MW+x)*2]:8),spotY=(G,x,y)=>y*T+(G&&G.sp?G.sp[(y*MW+x)*2+1]:8);
 // A diagonal step needs both side tiles open, so nothing cuts through the corner of a wall or a tree trunk.
 const pathStep=(x,y,dx,dy)=>stepIn(pathFree,x,y,dx,dy);
 
@@ -70,7 +72,7 @@ function walkNoGet(){if(walkNoRef===pathFree)return walkNo;walkNoRef=pathFree;wa
 // you're standing in the open corner of a blocked tile too.
 function walkFirst(e,G,f){const ex=Math.floor(e.x/T),ey=Math.floor(e.y/T);let best=null,bv=1e9;
   for(let y=ey-1;y<=ey+1;y++)for(let x=ex-1;x<=ex+1;x++){if(!okIn(G,x,y))continue;const n=f?f[y*MW+x]:0;if(n===PATH_FAR)continue;
-    const cx=x*T+8,cy=y*T+8,v=n*T+Math.hypot(cx-e.x,cy-e.y)*0.5;if(v<bv&&yourLine(e.x,e.y,cx,cy,G)){bv=v;best=[x,y]}}
+    const cx=spotX(G,x,y),cy=spotY(G,x,y),v=n*T+Math.hypot(cx-e.x,cy-e.y)*0.5;if(v<bv&&yourLine(e.x,e.y,cx,cy,G)){bv=v;best=[x,y]}}
   return best}
 // A straight walk for you: your body fits all the way and it never crosses a way out you didn't tap (G.out).
 const outAt=(G,x,y)=>!!G.out&&G.out[Math.floor(y/T)*MW+Math.floor(x/T)]===1;
@@ -84,25 +86,44 @@ function walkPath(e,tx,ty,spd,dt,W){const G=W.G;let w=e.wp;
   if(w&&(w.W!==W||w.tx!==tx||w.ty!==ty||w.map!==map||Math.hypot(w.x-e.x,w.y-e.y)>w.d+2))w=null; // a new walk, or something moved you
   if(!w){
     if(yourLine(e.x,e.y,tx,ty,G)){e.wp=null;return moveToward(e,tx,ty,spd,dt)}
-    pathSync();const f=fieldIn(G,W.C,Math.floor(tx/T),Math.floor(ty/T)),p=walkFirst(e,G,f);
+    pathSync();let gx=Math.floor(tx/T),gy=Math.floor(ty/T);
+    if(G.sp&&!okIn(G,gx,gy)){let b=null,bd=1e9;for(const[dx,dy]of PATH_DIRS){if(!okIn(G,gx+dx,gy+dy))continue; // PF1: the goal stands where no body fits (in a prop's tile): the open tile beside it
+      const d=Math.hypot(spotX(G,gx+dx,gy+dy)-tx,spotY(G,gx+dx,gy+dy)-ty);if(d<bd){bd=d;b=[gx+dx,gy+dy]}}if(b)[gx,gy]=b}
+    const f=fieldIn(G,W.C,gx,gy),p=walkFirst(e,G,f);
     if(!p)return moveToward(e,tx,ty,spd,dt);
-    let[x,y]=p,aim={x:x*T+8,y:y*T+8};
-    if(f[y*MW+x]===0&&Math.hypot(aim.x-e.x,aim.y-e.y)<1)return moveToward(e,tx,ty,spd,dt); // the last few pixels
+    let[x,y]=p,aim={x:spotX(G,x,y),y:spotY(G,x,y)};
+    if(f[y*MW+x]===0&&(Math.hypot(aim.x-e.x,aim.y-e.y)<1||G.sp&&yourLine(e.x,e.y,tx,ty,G)))return moveToward(e,tx,ty,spd,dt); // the last few pixels
     for(let s=0;s<PATH_LOOK;s++){const cur=f[y*MW+x];if(cur===0)break;
       let bx=-1,by=-1,bv=cur,bd=1e9;
       for(const[dx,dy]of PATH_DIRS){if(!stepIn(G,x,y,dx,dy))continue;
-        const v=f[(y+dy)*MW+x+dx],dd=Math.hypot((x+dx)*T+8-tx,(y+dy)*T+8-ty);
+        const v=f[(y+dy)*MW+x+dx],dd=Math.hypot(spotX(G,x+dx,y+dy)-tx,spotY(G,x+dx,y+dy)-ty);
         if(v<bv||(v===bv&&v<cur&&dd<bd)){bv=v;bd=dd;bx=x+dx;by=y+dy}}
-      if(bx<0)break;x=bx;y=by;const cx=x*T+8,cy=y*T+8;
+      if(bx<0)break;x=bx;y=by;const cx=spotX(G,x,y),cy=spotY(G,x,y);
       if(yourLine(e.x,e.y,cx,cy,G))aim={x:cx,y:cy};else break}
     w=e.wp={W,tx,ty,map,x:aim.x,y:aim.y,d:1e9}}
   w.d=Math.hypot(w.x-e.x,w.y-e.y);
   if(moveToward(e,w.x,w.y,spd,dt)||w.d<0.6||Math.hypot(w.x-e.x,w.y-e.y)>w.d-0.01)e.wp=null; // there, or not getting closer: look again
   return false}
 
+// PF1 (Desk Dec 14, owner: "tons" of stuck monsters since the small hitboxes): monsters and pets walk like you do now. Their grid
+// counts a tile as open when a body fits anywhere useful in it (its middle first, else a side or corner), and that spot is
+// where they aim (G.sp), so the open half of a prop's tile is somewhere to stand. Steps a body can't fit through are cut
+// (G.no), and the straight bits are checked with a body's width, as for you. Exits don't matter to them, so no G.out.
+const PF1_OLD=/[?&]pf1=0/.test(typeof location!=='undefined'?location.search:''); // ?pf1=0: the old way, to compare
+const MOB_SPOTS=[[8,8],[3,8],[13,8],[8,4],[8,13],[4,4],[12,4],[4,13],[12,13]];
+let mobWalkRef=null,mobWalk=null;
+function mobWalkGet(){pathSync();if(mobWalkRef===pathFree)return mobWalk;mobWalkRef=pathFree;
+  const G=new Uint8Array(MW*MH),sp=new Uint8Array(MW*MH*2);G.sp=sp;
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(map[y][x]===2)continue;
+    for(const[ox,oy]of MOB_SPOTS){const px=x*T+ox,py=y*T+oy;if(bodyFits(px,py)&&!bodyWet(px,py)){G[y*MW+x]=1;sp[(y*MW+x)*2]=ox;sp[(y*MW+x)*2+1]=oy;break}}}
+  G.no=new Uint16Array(MW*MH);
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(G[y*MW+x])for(const[dx,dy]of [[1,0],[0,1],[1,1],[-1,1]]){
+    if(okIn(G,x+dx,y+dy)&&!bodyLine(spotX(G,x,y),spotY(G,x,y),spotX(G,x+dx,y+dy),spotY(G,x+dx,y+dy))){G.no[y*MW+x]|=stepBit(dx,dy);G.no[(y+dy)*MW+x+dx]|=stepBit(-dx,-dy)}}
+  return mobWalk={G,C:new Map()}}
 // Drop-in for moveToward that finds its way around things. Returns true on arrival, like moveToward.
 function pathTo(e,tx,ty,spd,dt,W){
   if(W)return walkPath(e,tx,ty,spd,dt,W);
+  if(!PF1_OLD)return walkPath(e,tx,ty,spd,dt,mobWalkGet()); // PF1: monsters and pets on their own grid (below, the old way)
   const G=null;
   if(clearLine(e.x,e.y,tx,ty,G))return moveToward(e,tx,ty,spd,dt);
   const gx=Math.floor(tx/T),gy=Math.floor(ty/T),f=pathField(gx,gy); // also syncs the walk grid
