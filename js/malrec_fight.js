@@ -15,8 +15,8 @@
    Ground spots: a fire has a floor spot (x, y) and a height h; you are hit by where it is on the floor. */
 const MFT={ // light balance by feel (owner: "you do a light balance"); his damage numbers are x (8 + 2 x level)
   orbit:27,lap:3.2, // his fires at rest
-  sweep:{pull:1.1,out:4.6,back:4.2,far:88,lap:2.8,lap2:2.1,first:8,every:17,r:10,x:0.55,cd:0.9}, // one pair: in, out across the room, back (lap2: faster on the way back)
-  twin:{pull:0.9,dur:11,mid:58,amp:32,beat:5,lap:4,lap2:3.2,first:7,every:19}, // two pairs, opposite ways, near and far in turn
+  sweep:{pull:1.1,out:4.6,back:4.2,far:88,lap:3.4,lap2:2.7,first:8,every:17,r:10,x:0.55,cd:0.9}, // one pair: in, out across the room, back (lap2: faster on the way back)
+  twin:{pull:0.9,dur:11,mid:58,amp:32,beat:5,lap:4.6,lap2:3.8,first:7,every:19}, // two pairs, opposite ways, near and far in turn
   turn:{arms:0.9,lift:1.5,gap:0.18,fly:1.6,orbs:3.3,end:5}, // breaking open at half health, seconds
   candles:{at:[0.44,0.36,0.28,0.2,0.12,0.05],order:[0,3,1,4,2,5],heal:0.025,gap:1.6,run:0.7,up:58,rx:35,ry:10}, // each burns out as his health falls to its mark, its light runs into him and heals him: the last one goes near his death, however long the fight. up, rx, ry: the ring they float in, high over his hood
   home:[272,99]}; // the middle of the sanctum: he glides there for the sweep, so it fits the room
@@ -64,11 +64,13 @@ function malClock(m,dt){
     else{const S=MFT.twin,k=malEase(u/1.2)*malEase((S.dur-u)/1.2),w=Math.sin(2*Math.PI*u/S.beat);r0=u<0?27-8*malEase(mv.t/P):27-8*(1-malEase(u/0.4))+(S.mid-27+S.amp*w)*k;r1=u<0?31-12*malEase(mv.t/P):31-12*(1-malEase(u/0.4))+(S.mid-31-S.amp*w)*k;low=k;if(u>S.dur)F.mv=null}}
   else if(held)lap=9;
   F.r[0]+=(r0-F.r[0])*(mv?1:Math.min(1,dt*5));F.r[1]+=(r1-F.r[1])*(mv?1:Math.min(1,dt*5));F.drop=low;F.a[0]+=2*Math.PI/lap*dt;F.a[1]-=2*Math.PI/lap*dt;
-  // the throw: an arm goes up with a fire over its cuff, he brings it down and the fire goes; then the other arm's turn
+  // the throw (owner, Dec 17 evening: "swing them at you ... they zip around, kind of like an orbit, but quickly"): he draws
+  // the fire in beside him with one arm held out, then sweeps that arm across at you; the fire leaves its ring, flies a fast
+  // loop out through you and back into the ring without stopping. The arms take turns.
   const tw=mobT('malrec'),e=(m.swDur||0)-(m.swT||0),sw=m.swT>0,wi=!mv&&m.near>0&&m.atk>0&&m.atk<tw[0]&&m.aimX!==undefined&&!m.casting;
-  if(wi&&!F.wi)F.side=-F.side;F.wi=wi||sw;F.lk=sw?1:Math.max(0,Math.min(1,(F.lk||0)+(wi?dt/0.3:-dt/0.3)));if(wi||sw){F.ax=m.aimX;F.ay=m.aimY}
+  if(wi&&!F.wi)F.side=-F.side;F.wi=wi||sw;if(F.swOn&&!sw)F.lk=0;F.swOn=sw;F.lk=sw?1:Math.max(0,Math.min(1,(F.lk||0)+(wi?dt/0.35:-dt/0.35)));if(wi||sw){F.ax=m.aimX;F.ay=m.aimY}
   F.lash=sw&&e>=tw[1]&&e<tw[1]+tw[2];if(F.lash&&!F.hitB){F.hitB=1;burst(F.ax,F.ay-8,'#ffd27a',6)}else if(!F.lash)F.hitB=0;
-  F.sw=sw?e<tw[1]?Math.pow(e/tw[1],1.5):e<tw[1]+tw[2]?1:1-malEase((e-tw[1]-tw[2])/tw[3]):0;
+  F.sw=sw?e<tw[1]?0.5*Math.pow(e/tw[1],1.3):e<tw[1]+tw[2]?0.5+0.06*(e-tw[1])/tw[2]:0.56+0.44*malEase((e-tw[1]-tw[2])/tw[3]):0; // 0 to 0.5 out to you, 0.5 to 1 back round into the ring
   const n=F.p2>=MFT.turn.orbs?4:2;F.o=[];for(let i=0;i<n;i++)F.o.push(malOrb(m,F,i));
   if(!logMute)F.o.forEach((o,i)=>{const h=F.h[i];h.push([o.x,o.y,o.h,F.t]);while(h.length&&F.t-h[0][3]>0.45)h.shift();const g=h[Math.max(0,h.length-3)],gt=F.t-g[3];if(F.fire>0.6&&gt>0&&Math.random()<dt*(i>1?6:10)*fk){const vx=(o.x-g[0])/gt,vy=(o.y-o.h-g[1]+g[2])/gt;parts.push({x:o.x-vx*0.04+fr(-2,2),y:o.y-o.h-vy*0.04+fr(-2,2),vx:vx*0.2+fr(-5,5),vy:vy*0.2+fr(2,14),t:0,life:fr(0.25,0.6),col:Math.random()<0.5?'#ff8a3c':'#ffd070'})}}); // sparks shed behind them
   if(F.p2>=0)malCands(m).forEach((c,j)=>{if(F.dr[j]||!(F.p2-F.bt[j]>0.55))return;const a=malCandA(m,F,j),w=1.25+0.1*(j%3);F.dr[j]={t:F.t,j:j,x0:m.x+MFT.candles.rx*Math.cos(a),y0:m.y+MFT.candles.ry*Math.sin(a),x:m.x+44*w*Math.cos(a),y:m.y+16+20*Math.sin(a)}}); // burnt out: it drops
@@ -78,7 +80,11 @@ const T2=16,malPull=mv=>MFT[mv.k].pull;
 // Where fire i is now: 0 and 1 are the first pair, 2 and 3 the second, turning the other way and lower.
 function malOrb(m,F,i){const p=i>>1,a=F.a[p]+(i&1)*Math.PI,r=F.r[p],h0=p?13:23;let o={x:m.x+r*Math.cos(a),y:m.y+2+r*malSq(r)*Math.sin(a),h:h0+(8-h0)*F.drop};
   const mix=(u,q)=>({x:o.x+(u.x-o.x)*q,y:o.y+(u.y-o.y)*q,h:o.h+(u.h-o.h)*q});
-  const me=F.side<0?0:1,two=F.p2>=0;if(i===me&&F.lk>0){o=mix(two?{x:m.x+F.side*27,y:m.y+3,h:37}:{x:m.x+F.side*21,y:m.y+2,h:54},malEase(F.lk));if(F.sw>0)o=mix({x:F.ax,y:F.ay+1,h:9},F.sw)}
+  const me=F.side<0?0:1,two=F.p2>=0;if(i===me&&F.lk>0){const O=o,W={x:m.x+F.side*(two?27:25),y:m.y+(two?1:-3),h:two?17:30}; // W: drawn in beside him, under the arm held out
+    if(F.sw>0){const T={x:F.ax,y:F.ay+1,h:9},dx=T.x-W.x,dy=T.y-W.y,d=Math.hypot(dx,dy)||1,nx=-dy/d*F.side,ny=dx/d*F.side,b=Math.min(34,d*0.45),
+        bz=(A,B,C,u)=>{const v=1-u;return{x:v*v*A.x+2*v*u*B.x+u*u*C.x,y:v*v*A.y+2*v*u*B.y+u*u*C.y,h:v*v*A.h+2*v*u*B.h+u*u*C.h}};
+      o=F.sw<=0.5?bz(W,{x:(W.x+T.x)/2+nx*b,y:(W.y+T.y)/2+ny*b*0.6,h:(W.h+T.h)/2+6},T,Math.min(1,F.sw*2)):bz(T,{x:(T.x+O.x)/2-nx*b,y:(T.y+O.y)/2-ny*b*0.6,h:(T.h+O.h)/2+8},O,(Math.min(1,F.sw)-0.5)*2)} // out round one side, back round the other: one loop
+    else o=mix(W,malEase(F.lk))}
   if(p&&F.p2<MFT.turn.orbs+0.9)o=mix({x:m.x+(i===2?-1:1)*25,y:m.y+2,h:9},1-malEase((F.p2-MFT.turn.orbs-0.5)/0.5)); // born at the lower cuffs
   return o}
 /* The host's turn (js/update.js, in the fight): true while he stands still for a move. */
@@ -100,15 +106,18 @@ function malrecFrame(m,moving){if(m.def.img!=='malrec')return null;const F=malF(
   const base=two?2:0,set=(k,v)=>{A[base+k]=v},P0=two?MAL_LO:MAL_UP,mine=w=>(w*d<0?0:1);
   if(two){A[0]=[19,-44+(sway?2:0)-br,11];A[1]=[19,-42-(sway?2:0)-br,11];
     const bj=malCands(m).findIndex((o,j)=>F.p2-F.bt[j]<0.75);if(bj>=0)A[mine(Math.cos(malCandA(m,F,bj)))]=[17,-49,10]} // reaching for the one whose flame he takes
-  if(F.mv&&F.mv.t>malPull(F.mv)-0.12){const u=F.mv.t-malPull(F.mv);[-1,1].forEach((w,k)=>{ // steering: each arm leads its own fire, up as it passes behind him, down as it comes round in front
-      const z=u<0.18?1:Math.sin(F.a[0]+(k?0:Math.PI));set(mine(w),z>0.35?P0.down:z<-0.35?P0.high:P0.mid)})}
+  const lerpW=(a,b,z)=>a.map((v,k)=>Math.round(v+(b[k]-v)*z)),Z=z=>Math.round(Math.max(0,Math.min(1,z))*4)/4; // in quarter steps, so the arms flow without a picture per frame
+  if(F.mv&&F.mv.t>malPull(F.mv)-0.12){const u=F.mv.t-malPull(F.mv);[-1,1].forEach((w,k)=>{ // steering: each arm leads its own fire, rising as it passes behind him, lowering as it comes round the front
+      const z=u<0.18?1:Math.sin(F.a[0]+(k?0:Math.PI));set(mine(w),lerpW(P0.high,P0.down,Z((z+1)/2)))})}
   else if(F.mv&&two)A[2]=A[3]=P0.tuck; // drawing the fires in
-  if(!F.mv&&(F.lk>0.15||F.sw>0)){const e=(m.swDur||0)-(m.swT||0),sw=m.swT>0;set(mine(F.side),sw?e<0.05?P0.mid:e<0.3?P0.down:P0.mid:F.lk<0.5?P0.half:P0.high)}
-  const eye=F.ouch>0?0.5:fight||m.casting?malBlink(m,0.5):malBlink(m,1);
+  if(!F.mv&&(F.lk>0.15||F.sw>0)){const e=(m.swDur||0)-(m.swT||0),sw=m.swT>0,tw=mobT('malrec');set(mine(F.side),sw?lerpW(P0.back,P0.across,Z(e/tw[1])):lerpW(P0.half,P0.back,Z(F.lk)))} // held out, then swept across at you
+  const eye=F.ouch>0?0.5:malBlink(m);
   return m.malP=malPic({look:look*2,ly:fight?P.y>m.y-6?1:-1:0,eye:eye,br:br,step:step,up:up,low:low,A:A})}
-// Wrists [x, y, cuff length]: half raised, raised to throw, coming down, down and out at you; tuck: drawing the fires in.
-const MAL_UP={half:[20,-40,12],high:[17,-47,11],mid:[26,-29,11],down:[25,-16,10]},MAL_LO={half:[25,-19,11],high:[25,-28,10],mid:[27,-18,9],down:[25,-9,7],tuck:[17,-12,8]};
-function malBlink(m,x){const t=(time+(m.nid||0)*1.7)%4.3;return x===1&&t<0.2?(t<0.06||t>0.14?0.5:0):1}
+// Wrists [x, y, cuff length]: half raised; high and down for steering; back: held out to the side with the fire under it; across: swept
+// in front of him at you; tuck: drawing the fires in.
+const MAL_UP={half:[20,-40,12],high:[18,-44,11],down:[25,-22,10],back:[27,-33,11],across:[11,-25,10]},MAL_LO={half:[25,-19,11],high:[25,-26,10],down:[25,-11,8],back:[28,-17,9],across:[12,-11,8],tuck:[17,-12,8]};
+// He blinks (owner, Dec 17): every few seconds, now and then twice; half shut on the way down and up.
+function malBlink(m){const c=time+(m.nid||0)*1.7,t=c%3.6,two=Math.floor(c/3.6)%3===1,b=u=>u<0.05||u>0.13?0.5:0;return t<0.18?b(t):two&&t>0.3&&t<0.48?b(t-0.3):1}
 // Where his Ash Bolt leaves from (js/world.js): the fire nearest you. Others: their chest.
 function mobBoltFrom(m){if(m.def.img!=='malrec')return{x:m.x,y:m.y-12};const O=m.mf&&m.mf.o;if(!O||!O.length)return{x:m.x,y:m.y-28};
   const o=O.reduce((a,b)=>dist(a,player)<dist(b,player)?a:b);return{x:o.x,y:o.y-o.h}}
@@ -125,8 +134,10 @@ function malrecWakeDraw(f){const m=f.m;if(!m||m.def.img!=='malrec')return false;
    (leaning up a little when it hardly moves, as any flame does). Five flat colours, each a teardrop inside the next, all
    touching at the front. The edges are tongues that grow as they slide back and end in a sharp tip, never a wave or a blob.
    A dark cracked coal sits in the head (owner's pick, take B), lopsided and tumbling so it never looks like a second eye.
+   Dec 17 evening: "a little too much like meteors ... moving a little too fast": the tail is half as long and the licks
+   slower and shorter, so it reads as a ball of fire, and the fires themselves go round slower.
    R: the head's size; len: longest tail, px; lean: how fast still fire climbs, px/s; tongue: length of one lick; back: how fast licks slide back. */
-const MAL_FIRE={R:5.2,len:40,lean:34,tongue:8.5,back:64,cols:['#8a1c10','#e2481a','#ff8a3c','#ffd070','#fff8de'],w:[0.7,-0.2,-1.2,-2,-2.9],l:[1,0.86,0.64,0.44,0.24]},
+const MAL_FIRE={R:5.6,len:19,lean:30,tongue:5.5,back:34,cols:['#8a1c10','#e2481a','#ff8a3c','#ffd070','#fff8de'],w:[0.7,-0.2,-1.2,-2,-2.9],l:[1,0.86,0.64,0.44,0.24]},
   MAL_COAL=[['.99..','9999.','9c999','.9c9.','.99..'],['.999.','99c9.','9999c','99c9.','.9...'],['..99.','.9999','9c99.','99c99','.99..'],['.9c9.','99999','.9c99','9999.','..99.']],
   MFG={n:128,g:new Uint8Array(128*128)}; // the little board one fire is painted on before it goes on the screen
 function malFlame(m,o,h,i,small){const C=MAL_FIRE,N=MFG.n,G=MFG.g,t=Math.floor(time*18)/18+i*1.7,bk=o.y<m.y&&Math.abs(o.x-m.x)<48,hx=o.x,hy=o.y-o.h,ox=Math.round(hx)-(N>>1),oy=Math.round(hy)-(N>>1),k=small?0.55:1,now=h.length?h[h.length-1][3]:0;

@@ -8,7 +8,8 @@ const MAL_PAL={k:'#0b0a0f',h:'#0e0a0c',B:'#2a1d22',b:'#160e12',C:'#43303a',R:'#8
   f:'#ff8a3c',F:'#ffd070',W:'#fff6d8',x:'#8a2414',w:'#cfc0b0',v:'#8a7a70',P:'#fff6e4',G:'#e8e0cc',V:'#b02a28',I:'#8a1e24'};
 /* The hood (owner, Dec 17: "a big hood ... 1-for-1 almost the eye"): 25 wide, its opening just big enough for the eye. The eye
    in it is the very same one that comes out when he dies (MFIN_FX.eye: 13 x 11, veins and all), in lighter tones because he
-   stands in the dark. Built here row by row: MAL_HW = half the hood's width at each row, the eye's middle on row MAL_EY. */
+   stands in the dark. Dec 17 evening: "the eye is too big, keep the size but make the hood cover it a little": the opening is
+   now smaller than the eye and sits a little low, so the brim hides its top and the sides tuck under the cloth. Built here row by row: MAL_HW = half the hood's width at each row, the eye's middle on row MAL_EY. */
 const MAL_HW=[0,1,2,4,5,7,8,9,10,11,11,12,12,12,12,12,12,11,11],MAL_EY=11,MAL_HUP=4, // MAL_HUP: rows the hood stands above where the old one began
   MAL_EKEY={w:'1',W:'2',s:'3',v:'4',f:'5',F:'6',a:'7',k:'5'},MAL_IKEY={o:'8',i:'9',y:'0',p:'k'},MAL_EYEC='0123456789';
 Object.assign(MAL_PAL,{1:'#e6dcc0',2:'#fff6e0',3:'#b5a78e',4:'#b8483c',5:'#4a181c',6:'#74303a',7:'#5a1418',8:'#4a0a0c',9:'#f0481e',0:'#ffd080'});
@@ -18,7 +19,7 @@ function malEye(lx,ly,lid){const E=MFIN_FX.eye,B=E.ball,I=E.iris,o=new Map(),W=B
   I.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='.')return;const X=lx+x-2,Y=ly+y-3,k=malK(X,Y);if('1234'.indexOf(o.get(k)||'.')>=0)o.set(k,MAL_IKEY[c])}));
   if(lid<1){const n=lid>0?5:H-2;for(let y=1;y<=n;y++)for(let x=0;x<W;x++){const k=malK(x-6,y-5);if(o.has(k)&&B[y][x]!=='k')o.set(k,y===n?'b':y%4===2?'r':'5')}}
   return o}
-const MAL_HOOD=MAL_HW.map((w,y)=>{let r='';for(let x=-18;x<=18;x++){const a=Math.abs(x),dy=y-MAL_EY,q=Math.hypot(a/8.1,dy/6.9);
+const MAL_HOOD=MAL_HW.map((w,y)=>{let r='';for(let x=-18;x<=18;x++){const a=Math.abs(x),dy=y-MAL_EY,q=Math.hypot(a/6.7,(dy-0.7)/4.9);
   r+=a>w?'.':a===w||!y?'k':y<3||a===w-1?(y===1?'Y':'y'):q<0.93?'h':q<1.08?'r':x<-w+4?'C':x>w-4?'b':'B'}return r});
 const MAL_H=38,malK=(x,y)=>x*1000+y,malEase=u=>u<0?0:u>1?1:u*u*(3-2*u);
 function malRim(px){const o=new Map(px);px.forEach((c,k)=>[1000,-1000,1,-1].forEach(d=>{if(!o.has(k+d))o.set(k+d,'k')}));return o}
@@ -29,7 +30,8 @@ function malPoly(P,c){const o=new Map(),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);
   return o}
 // One great empty sleeve, shoulder to cuff: soot outside, the cuff's mouth black with a red lining and a gold edge.
 function malSleeve(s,wx,wy,drop,sx,sy,bk){const m=P=>P.map(([a,b])=>[s*a,b]),
-    cl=malPoly(m([[sx-3,sy-2],[wx-1,wy-3],[wx+3,wy],[wx+1,wy+drop],[wx-3,wy+drop+1],[sx,sy+7]]),'B');
+    lift=Math.max(0,sy-wy),mx=Math.round((sx+wx)/2),my=Math.round(Math.max(sy+8,(sy+wy)/2+5+lift*0.25)), // a raised arm: the sleeve stays full and its cloth hangs below it (owner, Dec 17: thicker)
+    cl=malPoly(m([[sx-4,sy-3],[wx-2,wy-4],[wx+4,wy-1],[wx+2,wy+drop],[wx-3,wy+drop+1]].concat(lift>6?[[mx-1,my]]:[]).concat([[sx,sy+8]])),'B');
   [...cl.keys()].filter(k=>!cl.has(k-1)).forEach(k=>cl.set(k,'C'));
   const mo=malPoly(m([[wx-1,wy-2],[wx+3,wy],[wx+1,wy+drop],[wx-2,wy+drop]]),'h'),ed=[...mo.keys()].filter(k=>[1000,-1000,1,-1].some(d=>!mo.has(k+d)));
   mo.forEach((c,k)=>cl.set(k,bk?'b':c));ed.forEach(k=>cl.set(k,bk?'y':'R'));if(!bk)ed.forEach(k=>{if(!cl.has(k+s*1000))cl.set(k,'y')});return malRim(cl)}
@@ -45,7 +47,7 @@ function malBody(look,eye,ly){let px=new Map();const top=1-MAL_H;
   malHoodPx(look,eye,ly).forEach((c,k)=>px.set(k,c));return px}
 // Hood and eye alone (drawn again over the sleeves, so a raised arm never cuts into the hood). eye -1: an empty hood.
 function malHoodPx(look,eye,ly){const o=new Map(),top=1-MAL_H-MAL_HUP;MAL_HOOD.forEach((r,y)=>[...r].forEach((c,i)=>{if(c!=='.')o.set(malK(i-18,top+y),c)}));
-  if(eye>=0)malEye(look,ly|0,eye).forEach((c,k)=>o.set(k+top+MAL_EY,c));return o}
+  if(eye>=0)malEye(look,ly|0,eye).forEach((c,k)=>{const K=k+top+MAL_EY;if(o.get(K)==='h')o.set(K,c)});return o} // only inside the opening: the hood covers the rest
 /* Him turned by th degrees (0 = facing you, 90 = side on, 180 = his back), for his entrance (owner, Dec 16: he kneels with
    his back to you, gets up, opens his arms, then turns). The robe and hood are round: every pixel is the spot on the cloth
    that faces you at that angle, so the red front, the gold and the hood's opening travel round him by themselves. His back is
