@@ -116,8 +116,8 @@ function malrecFrame(m,moving){if(m.def.img!=='malrec')return null;const F=malF(
 // Wrists [x, y, cuff length]: half raised; high and down for steering; back: held out to the side with the fire under it; across: swept
 // in front of him at you; tuck: drawing the fires in.
 const MAL_UP={half:[20,-40,12],high:[18,-44,11],down:[25,-22,10],back:[27,-33,11],across:[11,-25,10]},MAL_LO={half:[25,-19,11],high:[25,-26,10],down:[25,-11,8],back:[28,-17,9],across:[12,-11,8],tuck:[17,-12,8]};
-// He blinks (owner, Dec 17): every few seconds, now and then twice; half shut on the way down and up.
-function malBlink(m){const c=time+(m.nid||0)*1.7,t=c%3.6,two=Math.floor(c/3.6)%3===1,b=u=>u<0.05||u>0.13?0.5:0;return t<0.18?b(t):two&&t>0.3&&t<0.48?b(t-0.3):1}
+// He never blinks: he just stares (owner, Dec 17 18:40). Kept as a hook in case that changes.
+function malBlink(m){return 1}
 // Where his Ash Bolt leaves from (js/world.js): the fire nearest you. Others: their chest.
 function mobBoltFrom(m){if(m.def.img!=='malrec')return{x:m.x,y:m.y-12};const O=m.mf&&m.mf.o;if(!O||!O.length)return{x:m.x,y:m.y-28};
   const o=O.reduce((a,b)=>dist(a,player)<dist(b,player)?a:b);return{x:o.x,y:o.y-o.h}}

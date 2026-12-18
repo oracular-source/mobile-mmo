@@ -9,7 +9,7 @@ const CHANGES=[
     'The Seeing Stone blinks less often, and its blink now closes in steps so it reads as a blink. Fixed a stray pixel by its eye when it looked around.',
     'Levelling up bursts confetti over your head. Your teammates see it too.',
     'Turning in a quest: the Seeing Stone appears over your head and looks up at the one beside your quest line, which looks back at you.',
-    "Brother Malrec's hood now covers part of his eye, and he blinks.",
+    "Brother Malrec's hood now covers part of his eye, and he never blinks: he just stares at you.",
     "Malrec swings his fireballs at you: one whips out in a quick loop, passes through where you stand and curves back round to him.",
     "Malrec's fireballs are rounder, with shorter tails, and circle him a little slower.",
     "Malrec's sleeves are fuller when he lifts his arms, and his arms move more smoothly while he steers his fires.",
