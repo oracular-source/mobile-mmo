@@ -3,6 +3,33 @@
  "title": "Code lane",
  "clips": [
   {
+   "version": "v0.663",
+   "date": "2026-12-17",
+   "lane": "code",
+   "tag": "Level up",
+   "file": "v0.663-confetti.gif",
+   "title": "Level-up confetti",
+   "note": "Confetti bursts over your head at every level, then flutters down. Teammates see it over you. Replaces the old gold sparks."
+  },
+  {
+   "version": "v0.663",
+   "date": "2026-12-17",
+   "lane": "code",
+   "tag": "Quests",
+   "file": "v0.663-questeye.gif",
+   "title": "The quest eye",
+   "note": "Turn in a quest and the Seeing Stone appears over your head. It looks up at the one beside your quest line (that one looks back at you), blinks and goes. Only you see it."
+  },
+  {
+   "version": "v0.663",
+   "date": "2026-12-17",
+   "lane": "code",
+   "tag": "Seeing Stone",
+   "file": "v0.663-stone-eye.gif",
+   "title": "The stone beside your quest line",
+   "note": "Looks left and right with no stray pixel, blinks in steps (half, shut, half), sometimes squints. Blinks every 5 to 11 seconds now, was every 2 to 6."
+  },
+  {
    "version": "v0.628",
    "date": "2026-12-16",
    "lane": "code",
@@ -234,114 +261,6 @@
    "version": "v0.534",
    "date": "2026-12-14",
    "lane": "code"
-  },
-  {
-   "file": "v0.529-rat-tunnel-wade.gif",
-   "title": "Rat tunnel: wading into the pool",
-   "version": "v0.529",
-   "date": "2026-12-14",
-   "tag": "water",
-   "lane": "code",
-   "note": "In the game. Knee-deep, slower, with the splash and ripples."
-  },
-  {
-   "file": "v0.529-chapel-pond-wade.gif",
-   "title": "Ruined Chapel: wading into the herb pond",
-   "version": "v0.529",
-   "date": "2026-12-14",
-   "tag": "water",
-   "lane": "code",
-   "note": "In the game. Knee-deep, slower, with the splash and ripples."
-  },
-  {
-   "file": "v0.521-town-stall.gif",
-   "title": "Town 1: walking behind the gem stall",
-   "version": "v0.521",
-   "date": "2026-12-14",
-   "tag": "draw order",
-   "lane": "code",
-   "note": "Left: before. Right: now. The stall draws in front of you and fades while you are behind it, like trees and roofs."
-  },
-  {
-   "file": "v0.521-town-fence.gif",
-   "title": "Town 1: walking behind the paddock fence",
-   "version": "v0.521",
-   "date": "2026-12-14",
-   "tag": "draw order",
-   "lane": "code",
-   "note": "Left: before, you stood on the rails. Right: now the rails cover your legs."
-  },
-  {
-   "file": "v0.521-town-barrels.gif",
-   "title": "Town 1: the smith's barrels",
-   "version": "v0.521",
-   "date": "2026-12-14",
-   "tag": "draw order",
-   "lane": "code",
-   "note": "Left: before, the whole stack stopped you. Right: now you pass close behind the tops. This is the small block you pointed at."
-  },
-  {
-   "file": "v0.521-cloister-column.gif",
-   "title": "Chapel column",
-   "version": "v0.521",
-   "date": "2026-12-14",
-   "tag": "draw order",
-   "lane": "code",
-   "note": "In the game since v0.527, in every area. Left: before. Right: now."
-  },
-  {
-   "file": "v0.521-crypt-table.gif",
-   "title": "Crypt table",
-   "version": "v0.521",
-   "date": "2026-12-14",
-   "tag": "draw order",
-   "lane": "code",
-   "note": "In the game since v0.527, in every area. Left: before. Right: now."
-  },
-  {
-   "file": "v0.521-graveyard-wade.gif",
-   "title": "Sunken Graveyard: wading into the water",
-   "version": "v0.521",
-   "date": "2026-12-14",
-   "tag": "water",
-   "lane": "code",
-   "note": "In the game. You sink to your knees, slow down and splash, like the crossroads creek. The old headstones in the water stop you at their foot."
-  },
-  {
-   "file": "v0.521-coffin-lids.png",
-   "title": "Crypt: loose coffin lids are walk-over",
-   "version": "v0.521",
-   "date": "2026-12-14",
-   "tag": "hitboxes",
-   "lane": "code",
-   "note": "Left: before. Right: now. Red = what stops you. Lids on the floor no longer block; the coffins still do."
-  },
-  {
-   "file": "v0.521-smith-barrels.png",
-   "title": "Town 1: the barrels' hitbox",
-   "version": "v0.521",
-   "date": "2026-12-14",
-   "tag": "hitboxes",
-   "lane": "code",
-   "note": "Left: before. Right: now. Red = what stops you: only the lower half."
-  },
-  {
-   "title": "Draw order pilot: Town 1",
-   "lane": "code",
-   "version": "v0.521",
-   "date": "2026-12-14",
-   "for": [
-    "v0.521-town-stall.gif",
-    "v0.521-town-fence.gif",
-    "v0.521-town-barrels.gif",
-    "v0.521-cloister-column.gif",
-    "v0.521-crypt-table.gif"
-   ],
-   "ask": [
-    "Walk round Town 1: is walking behind things right, and can I switch it on in every other area?",
-    "Big things (stall, wagon, columns) fade while you are behind them; small ones (fence, barrels, lantern) just cover you. Is that the right split?"
-   ],
-   "answered": true
   }
  ]
 }

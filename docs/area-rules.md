@@ -941,3 +941,8 @@ A building on posts isn't a closed building: give it its own boxes in `OBJECT_HI
 - **A hood shows part of what's in it.** The eye keeps its size; the opening is smaller and lower than the eye and the eye is only drawn inside it (`malHoodPx`). He blinks (`malBlink`).
 - **Big sleeves stay full when raised:** wider at shoulder and cuff, with the cloth hanging in a point under the arm. Arms that follow something move in small even steps (quarter steps between two wrist poses), never jumping between three fixed poses.
 - **A cultist's arm keeps one length in every view** (`tools/dir_ashcaller.py` POSE and limb()): shoulder, elbow, hand, measured off the approved front view; a lift is a bent elbow, never a stretched arm.
+
+## Level-up confetti and the quest eye (Code, PLAY2, owner Dec 17)
+- **Level up:** confetti over the head, the same at every level, for you and over teammates. 34 pieces in 7 colours (gold, red, blue, green, cream, pink, lilac), 1 px tall, flipping between 1 and 2 px wide as they tumble; they fly up 4-13 px above the head, spread, then flutter down slowly with a sway and wink out after 1.5-2.1 s. Two levels at once give one burst. `CONFETTI` in js/anim.js.
+- **Quest turned in:** the 15 px Seeing Stone floats over your head (with a small light, so it reads in the dark) and looks up-left at the stone by the quest line, which looks back right; then it blinks (half, shut, half) and flickers out, 2.2 s in all. Only you see it. `QUEST_EYE` in js/anim.js.
+- **The stone's blink:** every 5-11 s, in three steps (half shut 0.07 s, shut 0.12 s, half 0.09 s); the eye's rows are found from the picture (the rows with white of the eye), never written in by number. `ORB_BLINK` in js/area.js.

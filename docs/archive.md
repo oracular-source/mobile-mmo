@@ -1946,3 +1946,7 @@ PACE2. ★ **CLEARED (owner, Dec 17 14:49: "let's go 2 hours"): a much faster cl
 - v0.645 Code: the horse's poof drawn with a tenth of the work, same picture (his PC fell from 180 to ~100 on mounting); the FPS report says when you're riding (FPS2, owner)
 - v0.646 Art 1: skills batch 2 drafted (8 moves and Salve's knee), on the showcase only (P8b, owner); 3 helpers
 - **v0.645** **Mounting no longer drops the frame rate** (Code, FPS2, owner): the poof, same picture, a tenth of the drawing.
+- **v0.645** **Mounting no longer drops the frame rate** (Code, FPS2, owner): the poof, same picture, a tenth of the drawing.
+- v0.646 Art 1: skills batch 2 drafted (8 moves and Salve's knee), on the showcase only (P8b, owner); 3 helpers
+- **v0.646** **Skills batch 2 drafted: Consecrate, Blood Draw, Flame Wall, Phantasm, Bandage, Defensive Stance, Sunder, Shield Sweep, Salve on one knee** (Art 1, P8b, 3 helpers): showcase only.
+- v0.648 Art 2: Brother Malrec's new body and two-phase fight (four arms, flying candles, four fires, a burning gaze); the chapel cult's new looks, zealot in 8 directions; Kindler Voss replaces the Ashen Acolyte (M8, MALREC2, owner); 1 helper

@@ -4,6 +4,11 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 17',items:[
+    'Clicking or tapping an enemy while you walk picks it now. It counts where the enemy was when you pressed, so it no longer misses because you or the screen moved. On a computer it targets the moment the button goes down.',
+    'Monk: Flying Kick goes round small things in the way, like a bush or a fence post, instead of stopping short. If there is truly no way through, it says so and the kick is not used up.',
+    'The Seeing Stone blinks less often, and its blink now closes in steps so it reads as a blink. Fixed a stray pixel by its eye when it looked around.',
+    'Levelling up bursts confetti over your head. Your teammates see it too.',
+    'Turning in a quest: the Seeing Stone appears over your head and looks up at the one beside your quest line, which looks back at you.',
     "Brother Malrec's hood now covers part of his eye, and he blinks.",
     "Malrec swings his fireballs at you: one whips out in a quick loop, passes through where you stand and curves back round to him.",
     "Malrec's fireballs are rounder, with shorter tails, and circle him a little slower.",

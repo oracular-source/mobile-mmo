@@ -20926,5 +20926,32 @@
   "file": "v0.627-stroll-dungeon.mp4",
   "title": "A stroll: Dungeon 1",
   "note": "A silent minute in the area, played behind its song on the Sound showcase."
+ },
+ {
+  "version": "v0.664",
+  "date": "2026-12-17",
+  "lane": "code",
+  "tag": "Level up",
+  "file": "v0.664-confetti.gif",
+  "title": "Level-up confetti",
+  "note": "Confetti bursts over your head at every level, then flutters down. Teammates see it over you. Replaces the old gold sparks."
+ },
+ {
+  "version": "v0.664",
+  "date": "2026-12-17",
+  "lane": "code",
+  "tag": "Quests",
+  "file": "v0.664-questeye.gif",
+  "title": "The quest eye",
+  "note": "Turn in a quest and the Seeing Stone appears over your head. It looks up at the one beside your quest line (that one looks back at you), blinks and goes. Only you see it."
+ },
+ {
+  "version": "v0.664",
+  "date": "2026-12-17",
+  "lane": "code",
+  "tag": "Seeing Stone",
+  "file": "v0.664-stone-eye.gif",
+  "title": "The stone beside your quest line",
+  "note": "Looks left and right with no stray pixel, blinks in steps (half, shut, half), sometimes squints. Blinks every 5 to 11 seconds now, was every 2 to 6."
  }
 ]
