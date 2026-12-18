@@ -21255,12 +21255,12 @@
   "passed": true
  },
  {
-  "version": "v0.675",
+  "version": "v0.676",
   "date": "2026-12-18",
   "lane": "art2",
   "wide": true,
   "tag": "Live: Malrec",
-  "file": "v0.675-malrec-orbit-hit.mp4",
+  "file": "v0.676-malrec-orbit-hit.mp4",
   "title": "LIVE: the fires never leave their circle",
   "note": "They go round a little faster (2.6 seconds a lap, was 3.2) and the two go opposite ways, crossing in front of him and behind. When he attacks, he picks whichever fire will reach you soonest and nudges its speed so it comes round to you right as the hit lands. As it passes, its circle swings out through you and straight back in, and it keeps going round. His arm rises and falls with it.",
   "ask": [
@@ -21268,12 +21268,12 @@
   ]
  },
  {
-  "version": "v0.675",
+  "version": "v0.676",
   "date": "2026-12-18",
   "lane": "art2",
   "wide": true,
   "tag": "Live: Malrec",
-  "file": "v0.675-malrec-orbit-hit-diagonal.mp4",
+  "file": "v0.676-malrec-orbit-hit-diagonal.mp4",
   "title": "LIVE: the same, you standing low and to his side",
   "note": "The swing reaches out to wherever you stand.",
   "ask": []
