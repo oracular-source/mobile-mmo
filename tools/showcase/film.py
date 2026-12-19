@@ -354,9 +354,12 @@ SETUP['maltear']=_DODGE+"up();m.x=272;m.y=99;P.x=272;P.y=140;m.bolt=99;malF(m).s
 _PROBE="const st={flips:0,bad:0,worst:0,fr:0};const last=[null,null];each(f=>{if(f===W.n-6)log('PROBE '+JSON.stringify(st));const F=m.mf;if(!F||!F.o||!m.malP)return;st.fr++;F.o.forEach((o,i)=>{const bk=o.y<m.y+2;let ov=0;const X=Math.round(o.x),Y=Math.round(o.y-o.h);for(let dy=-6;dy<=6;dy++)for(let dx=-6;dx<=6;dx++)if(dx*dx+dy*dy<=36&&malCovers(m,X+dx,Y+dy))ov++;if(last[i]!==null&&last[i]!==bk){st.flips++;if(ov>0){st.bad++;st.worst=Math.max(st.worst,ov)}}last[i]=bk})});"
 SETUP['malprobe1']=_DODGE+"up();m.x=272;m.y=99;P.x=272;P.y=150;m.bolt=99;malF(m).sc=3;W.n=900;W.crop=[40,40];P.target=null;"+_PROBE
 SETUP['malprobe2']=_DODGE+"up();m.x=272;m.y=99;P.x=272;P.y=150;m.bolt=99;m.maxhp=99999;m.hp=m.maxhp*0.49;malF(m).sc=3;W.n=900;W.crop=[40,40];P.target=null;"+_PROBE
+# MALREC11 draft: the flow (owner Dec 19 16:06): fires breathing out and in together; first half, second half
+SETUP['malflow1']=_DODGE+"MFT.flow.on=1;up();m.x=272;m.y=99;P.x=292;P.y=118;P.dir=-1;m.bolt=99;malF(m).sc=14;W.god=0;W.nums=1;W.focus={x:272,y:84};W.crop=[200,150];W.n=600;P.target=null;"
+SETUP['malflow2']=_DODGE+"MFT.flow.on=1;up();m.x=272;m.y=99;P.x=292;P.y=118;P.dir=-1;m.bolt=99;m.maxhp=99999;m.hp=m.maxhp*0.49;W.pre=175;malF(m).sc=99;W.god=0;W.nums=1;W.focus={x:272,y:84};W.crop=[200,150];W.n=360;P.target=null;"
 SETUP['malsweep2']=_DODGE+"up();m.x=272;m.y=99;P.x=286;P.y=126;m.bolt=99;m.hp=m.maxhp*0.49;W.pre=175;W.focus={x:272,y:100};W.crop=[230,160];W.n=300;P.target=null;each(f=>DODGE(f));"
 SETUP['malfire']=_DODGE+"up();m.x=272;m.y=99;P.x=286;P.y=126;malF(m).sc=4;m.bolt=99;m.wakes=2;W.focus={x:272,y:94};W.crop=[170,120];W.n=260;P.target=null;each(f=>DODGE(f));"
-for _k in ('malfire','malsweep2','malpray','malone','malbreak','maltwo','maldie','malrest','malfling','maltear','malprobe1','malprobe2'): AREA[_k]='dungeon1_f2'; CLASS[_k]='warrior'; VIEW[_k]=(1200,1500,1)
+for _k in ('malfire','malsweep2','malpray','malone','malbreak','maltwo','maldie','malrest','malfling','maltear','malprobe1','malprobe2','malflow1','malflow2'): AREA[_k]='dungeon1_f2'; CLASS[_k]='warrior'; VIEW[_k]=(1200,1500,1)
 # The chapel cult's new looks in the game (Art 2, Dec 16). cultline: all six idling in the chapel; cultfight: a real camp against a Warrior;
 # tallow: Brother Tallow, Ember Brand under you, a wisp born from his hands, his Ember Bolt as you step off, his death. cultcheck: every picture of every one, for checking.
 _chap="P.tx=null;W.god=1;{const _A=curArea();AREA_TINT[_A.tint]=Object.assign({},AREA_TINT[_A.tint],{amb:0.78})}"  # lifted a little so the looks read

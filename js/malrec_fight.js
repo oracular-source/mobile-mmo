@@ -22,6 +22,14 @@ const MFT={ // light balance by feel (owner: "you do a light balance"); his dama
   twin:{pull:0.9,dur:11,mid:58,amp:32,beat:5,lap:4.6,lap2:3.8,first:7,every:19}, // two pairs, opposite ways, near and far in turn
   turn:{arms:0.9,lift:1.5,gap:0.18,fly:1.6,orbs:3.3,end:5}, // breaking open at half health, seconds
   candles:{at:[0.44,0.36,0.28,0.2,0.12,0.05],order:[0,3,1,4,2,5],heal:0.025,gap:1.6,run:0.7,up:58,rx:35,ry:10}, // each burns out as his health falls to its mark, its light runs into him and heals him: the last one goes near his death, however long the fight. up, rx, ry: the ring they float in, high over his hood
+  // MALREC11 draft (owner, Dec 19 16:06: "instead of attack, it's just like a flow ... spinning out and then in, across the room"):
+  // the two fires breathe out across the room and back in, together, on a steady beat; the second half the same beat, quicker.
+  // Melee gets the near side while they're out, ranged a breather while they're home. Ring of Fire stays as the rarer big breath.
+  // Draft: only with ?malflow (or MFT.flow.on=1) until he OKs it.
+  flow:{on:/[?&]malflow\b/.test(location.search)?1:0,
+    p1:{home:1.6,out:3.0,hold:0.5,back:3.0,far:76,lap:3.4,x:0.35,r:10,cd:1.0}, // seconds; about 8 s a breath
+    p2:{home:0.9,out:2.2,hold:0.3,back:2.2,far:76,lap:2.7,x:0.35,r:10,cd:1.0}, // about 5.6 s a breath
+    every:[22,16]}, // the big Ring of Fire breath: first half / second half
   steer:0, // MALREC10: his swing no longer steers a circling fire onto you (the shot from his cuff is the attack now, and circling fires burn on their own)
   wind:{w:0.75}, // the throw: how wide (radians round his circle) the bulge out to you is
   home:[272,99]}; // the middle of the sanctum: he glides there for the sweep, so it fits the room
@@ -70,6 +78,9 @@ function malClock(m,dt){
     if(mv.k!=='twin'){const S=MFT[mv.k];const o0=MFT.orbit;r0=u<0?o0:u<S.out?o0+(S.far-o0)*malEase(u/S.out):S.far-(S.far-o0)*malEase((u-S.out)/S.back); /* never pulled in inside his robe (it read as the fire going through him) */low=u<0?0:malEase(u/1.2)*malEase((S.out+S.back-u)/1);if(u>S.out+S.back)F.mv=null}
     else{const S=MFT.twin,k=malEase(u/1.2)*malEase((S.dur-u)/1.2),w=Math.sin(2*Math.PI*u/S.beat);r0=u<0?27-8*malEase(mv.t/P):27-8*(1-malEase(u/0.4))+(S.mid-27+S.amp*w)*k;r1=u<0?31-12*malEase(mv.t/P):31-12*(1-malEase(u/0.4))+(S.mid-31-S.amp*w)*k;low=k;if(u>S.dur)F.mv=null}}
   else if(held)lap=9;
+  else if(MFT.flow.on&&!m.ent&&!calm&&!(F.p2>=0&&F.p2<MFT.turn.end)){const B=F.p2>=0?MFT.flow.p2:MFT.flow.p1,L=B.home+B.out+B.hold+B.back,u=(F.fl=((F.fl||0)+dt))%L,o0=MFT.orbit;
+    const k=u<B.home?0:u<B.home+B.out?malEase((u-B.home)/B.out):u<B.home+B.out+B.hold?1:1-malEase((u-B.home-B.out-B.hold)/B.back);
+    r0=o0+(B.far-o0)*k;r1=r0;low=Math.min(1,k*1.4);lap=lap+(B.lap-lap)*k;F.flk=k} // both fires together; a little slower round when far out, so they can be dodged
   F.r[0]+=(r0-F.r[0])*(mv?1:Math.min(1,dt*5));F.r[1]+=(r1-F.r[1])*(mv?1:Math.min(1,dt*5));F.drop=low;F.a[0]+=2*Math.PI/lap*dt;F.a[1]-=2*Math.PI/lap*dt;
   // the throw, round 6 (owner, Dec 18 00:25: "as they are going round him, he directs them to you and they hit you and keep
   // moving around him in a circle ... more natural with flow"). The fire never leaves its circle. He picks whichever of his
@@ -94,7 +105,7 @@ function malClock(m,dt){
   if(F.p2>=0)malCands(m).forEach((c,j)=>{if(F.dr[j]||!(F.p2-F.bt[j]>0.55))return;const a=malCandA(m,F,j),w=1.25+0.1*(j%3);F.dr[j]={t:F.t,j:j,x0:m.x+MFT.candles.rx*Math.cos(a),y0:m.y+MFT.candles.ry*Math.sin(a),x:m.x+44*w*Math.cos(a),y:m.y+16+20*Math.sin(a)}}); // burnt out: it drops
   // you: only a fire that is out on its sweep burns (the calm ones are just his)
   // you: a fire burns whoever it touches, sweeping or circling (MALREC10; before, only a sweep's did). Not while he rises or hangs held.
-  const out=mv&&mv.t>malPull(mv),H=out?MFT.sweep:MFT.rest;
+  const out=mv&&mv.t>malPull(mv),fo=!out&&MFT.flow.on&&(F.flk||0)>0.25,H=out?MFT.sweep:fo?(F.p2>=0?MFT.flow.p2:MFT.flow.p1):MFT.rest; // out on a breath: a sweep-like burn
   if(!m.ent&&!calm&&F.fire>0.9&&F.cd<=0&&!player.dead&&F.o.some(o=>Math.hypot(player.x-o.x,player.y-o.y)<H.r)){F.cd=H.cd;burst(player.x,player.y-8,'#ff8a3c',10);mobSpellHit(m,(8+2*m.lv)*H.x,out?'Ring of Fire':'Circling fire','#ff8a3c')}
   malBoltsRun(m,F,dt)}
 // His Ash Bolt as a thrown fireball (MALREC10, owner Dec 19: "a cast, a spell, so he can do damage from far away"): when the cast
@@ -121,8 +132,9 @@ function malThink(m,dt){const F=malF(m);
   if(F.mv){if(zoneId==='d2'){const H=MFT.home,dx=H[0]-m.x,dy=H[1]-m.y,d=Math.hypot(dx,dy),s=Math.min(d,95*dt);if(d>0.5){m.x+=dx/d*s;m.y+=dy/d*s}}return true}
   if(F.p2>=0&&F.p2<MFT.turn.end)return true; // breaking open: he stands there, and you can hit him all the while
   if(m.casting)return false;
-  const two=F.p2>=0,S=two?MFT.sweep2:MFT.sweep,near=foeDist(m)<150;F.sc=(F.sc===undefined?S.first:F.sc)-dt;
-  if(F.sc<=0&&near){F.sc=S.every;const k=two?'sweep2':'sweep';malStart(m,k);malTell(m,{k:k});return true}
+  const two=F.p2>=0,S=two?MFT.sweep2:MFT.sweep,near=foeDist(m)<150,FL=MFT.flow.on;F.sc=(F.sc===undefined?S.first:F.sc)-dt;
+  if(F.sc<=0&&near&&!(FL&&(F.flk||0)>0.02)){F.sc=FL?MFT.flow.every[two?1:0]:S.every;F.fl=0; // with the flow: only from home, and the breaths start over after it
+  const k=two?'sweep2':'sweep';malStart(m,k);malTell(m,{k:k});return true}
   return false}
 
 /* ---------- drawing ---------- */

@@ -3,6 +3,31 @@
  "title": "Art lane",
  "clips": [
   {
+   "version": "v0.777",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "Boss: Malrec fight",
+   "file": "v0.777-malrec11-flow-first-half.mp4",
+   "title": "DRAFT: Malrec's fires as a flow, first half",
+   "note": "Your idea: instead of circling at his robe and sweeping now and then, the two fires keep breathing out across the room and back in, together, on a steady beat: 1.6 s home, 3 s out, a short hold, 3 s back (about 8 s a breath). While they're out, it's safe up close for melee; while they're home, ranged gets a breather. They go round a little slower when far out so you can step between them. The big Ring of Fire breath stays as the peak (here at 14 s). 20 s, true light, 3x. A video, not a GIF, because it's long and the pixels aren't the point. Draft only: the game is unchanged (try it with ?malflow).",
+   "ask": [
+    "4. First-half beat (about 8 s a breath): right pace? Recommendation: yes, then tune by feel.",
+    "6. Put the flow in the game for real (it replaces the circling at his robe)? Recommendation: yes."
+   ]
+  },
+  {
+   "version": "v0.777",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "Boss: Malrec fight",
+   "file": "v0.777-malrec11-flow-second-half.mp4",
+   "title": "DRAFT: Malrec's fires as a flow, second half",
+   "note": "The same breath, quicker after the arms tear out: 0.9 s home, 2.2 s out, 2.2 s back (about 5.6 s). The big Ring of Fire breath comes about every 16 s here (22 s in the first half). 12 s, true light, 3x.",
+   "ask": [
+    "5. Second-half beat (about 5.6 s a breath): right? Recommendation: yes."
+   ]
+  },
+  {
    "version": "v0.776",
    "date": "2026-12-19",
    "lane": "animation",
@@ -12,7 +37,8 @@
    "note": "Your notes: the fires did nothing unless he was sweeping, and they clipped through his robe. Now a circling fire that touches you burns (a small hit, at most once every 1.4 s; a sweep still hits harder). The ring sits 3 pixels further out and no longer pulls in inside him before a sweep, so a fire only passes behind him at his sides, clear of the robe (measured: 0 clips in 30 s, was 26). True light, 4x.",
    "ask": [
     "1. Circling fires burn for a small hit when they touch you: right amount? Recommendation: yes, then tune by feel when you play. (Stand inside the ring, hugging him, or outside it, and they miss you.)"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.776",
@@ -36,7 +62,8 @@
    "note": "Desk's card from your playthrough: you didn't feel the second-half speed-up. Now it kicks in right as the lower arms rip out, with a flare on both fires, and goes to 1.6 s a lap (was 1.9). The sweeps across the room are about 17% slower so you can read them. True light, 4x.",
    "ask": [
     "3. Second-half spin: fast enough now, without being crazy? Recommendation: yes."
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.769-bell8-hit-small.gif",
