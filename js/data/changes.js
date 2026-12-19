@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 18',items:[
+    'Much smoother walking in Wolfwood and next to any area border: monsters across the border were redoing their route-finding many times a frame.',
     'Smoother when zoomed out: trees and props are drawn once and reused instead of redrawn every frame. Looks exactly the same.',
     "The chapel's ashcallers now turn to face you from every side: they walk with their ash whirling round them and throw their fire from whichever way they're facing.",
     "The Sunken Graveyard has one open grave left, with its own headstone, a dark pit and a heap of earth, and more headstones where the others were. The crypt's walls are plain stone now (no more rows of skulls), and both stairways meet the walls cleanly.",

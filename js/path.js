@@ -111,15 +111,18 @@ function walkPath(e,tx,ty,spd,dt,W){const G=W.G;let w=e.wp;
 // (G.no), and the straight bits are checked with a body's width, as for you. Exits don't matter to them, so no G.out.
 const PF1_OLD=/[?&]pf1=0/.test(typeof location!=='undefined'?location.search:''); // ?pf1=0: the old way, to compare
 const MOB_SPOTS=[[8,8],[3,8],[13,8],[8,4],[8,13],[4,4],[12,4],[4,13],[12,13]];
-let mobWalkRef=null,mobWalk=null;
-function mobWalkGet(){pathSync();if(mobWalkRef===pathFree)return mobWalk;mobWalkRef=pathFree;
+// FPS5 (owner's phone, Dec 18: 22-28 ms of game work a frame walking in Wolfwood): kept per walk map, not just the last one.
+// Monsters past a border (js/past.js) swap the other area's maps in and out every frame, so a single-slot cache was rebuilt
+// (every tile, a body's width, every step) many times a frame next to any joined border.
+const mobWalks=new WeakMap();let mobWalk=null;
+function mobWalkGet(){pathSync();const had=mobWalks.get(pathFree);if(had)return mobWalk=had;
   const G=new Uint8Array(MW*MH),sp=new Uint8Array(MW*MH*2);G.sp=sp;
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(map[y][x]===2)continue;
     for(const[ox,oy]of MOB_SPOTS){const px=x*T+ox,py=y*T+oy;if(bodyFits(px,py)&&!bodyWet(px,py)){G[y*MW+x]=1;sp[(y*MW+x)*2]=ox;sp[(y*MW+x)*2+1]=oy;break}}}
   G.no=new Uint16Array(MW*MH);
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(G[y*MW+x])for(const[dx,dy]of [[1,0],[0,1],[1,1],[-1,1]]){
     if(okIn(G,x+dx,y+dy)&&!bodyLine(spotX(G,x,y),spotY(G,x,y),spotX(G,x+dx,y+dy),spotY(G,x+dx,y+dy))){G.no[y*MW+x]|=stepBit(dx,dy);G.no[(y+dy)*MW+x+dx]|=stepBit(-dx,-dy)}}
-  return mobWalk={G,C:new Map()}}
+  mobWalk={G,C:new Map()};mobWalks.set(pathFree,mobWalk);return mobWalk}
 // Drop-in for moveToward that finds its way around things. Returns true on arrival, like moveToward.
 function pathTo(e,tx,ty,spd,dt,W){
   if(W)return walkPath(e,tx,ty,spd,dt,W);
