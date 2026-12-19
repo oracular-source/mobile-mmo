@@ -197,8 +197,10 @@ def arm_and_lantern(view, pose, t, dy=0):
     fx = {}
     if pose.get('nolan'): return arm, {}, fx, view in NEAR
     if TAKE == 'B':
-        ax = pose.get('axis', (pose.get('lag', 0) * 0.3, 1))
-        return arm, anchor_px(hand, ax), fx, view in NEAR
+        if 'axis' in pose: return arm, anchor_px(hand, pose['axis']), fx, view in NEAR
+        a_ = anchor_px(hand, (0, 1))                           # hanging: always straight down, so the flukes stay whole;
+        lg = pose.get('lag', 0)                                # the walk's lag moves it as one rigid piece
+        return arm, ({(x + lg, y): c for (x, y), c in a_.items()} if lg else a_), fx, view in NEAR
     if pose.get('held'):
         lan_c = (hand[0], hand[1] - 7); fx[(hand[0], hand[1] - 1)] = fx[(hand[0], hand[1] - 2)] = fx[(hand[0], hand[1] - 3)] = 'c'
     elif 'lan' in pose:
@@ -463,18 +465,25 @@ def grasp2(view, i, take='B'):
         def glow(px, v, t):
             if take == 'A': cx, cy = hand[0], hand[1] - 7
             else:                                               # the anchor glows: a ghost-green rim on it, a soft pulsing glow round the flukes
-                cx, cy = hand[0], hand[1] - 10
+                # owner, Dec 19: no orb, no heavy outline: the anchor keeps its own colours, its lit (left/top) edge turns ghost green
+                # and a faint 1 px halo breathes around it
                 iron = {q for q, c in px.items() if c in 'RrZ'}
+                rim_on = i in (1, 2)
+                for (x, y) in iron:                              # only the lit (left) edge, and only on the lit-colour pixels
+                    if (x - 1, y) not in iron and px[(x, y)] in 'RZ' and (x + y) % 2 == (0 if rim_on else 1): px[(x, y)] = 'G' if rim_on else 'g'
+                halo = set()
                 for (x, y) in iron:
-                    for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-                        if px.get(q) == 'k': px[q] = 'G' if (q[0] + q[1] + i) % 3 == 0 else 'g'
-                for (x, y) in iron:
-                    if px[(x, y)] == 'Z' or (px[(x, y)] == 'R' and (x + y + i) % 2 == 0): px[(x, y)] = 'G' if i % 2 else 'g'
-            r = (5, 6, 7, 6)[i] if take == 'B' else (4, 5, 6, 5)[i]
-            for k in range(28):
-                a = k * math.pi / 14 + i * 0.25
-                q = (cx + round(r * math.cos(a)), cy + round(r * 0.9 * math.sin(a)))
-                if px.get(q) not in ('l', 'L', 'G', 'W', 'g', 's', 'S', 'H', 'a', 'c', 'R', 'r', 'Z'): px[q] = 'G' if (k + i) % 7 == 0 else 'g'
+                    for q in ((x + 2, y), (x - 2, y), (x, y + 2), (x, y - 2)):
+                        if q not in iron and px.get(q, 'p') not in 'kRrZsSHaDGg' : halo.add(q)
+                for q in halo:                                    # a faint dotted halo that thickens a little on the pulse
+                    if (q[0] + q[1] + i) % (2 if rim_on else 3) == 0: px[q] = 'g'
+                cx = None
+            if cx is not None:
+                r = (4, 5, 6, 5)[i]
+                for k in range(28):
+                    a = k * math.pi / 14 + i * 0.25
+                    q = (cx + round(r * math.cos(a)), cy + round(r * 0.9 * math.sin(a)))
+                    if px.get(q) not in ('l', 'L', 'G', 'W', 'g', 's', 'S', 'H', 'a', 'c', 'R', 'r', 'Z'): px[q] = 'G' if (k + i) % 7 == 0 else 'g'
             for j, sd in enumerate((-8, 0, 8)):
                 hx, gy = ahead(phi, 14, sd); h = 1 + (i + j) % 3
                 for yy in range(h): put(px, (hx, gy - yy), 'g', phi)

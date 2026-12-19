@@ -410,11 +410,14 @@ def smash(v):
     return frames, ms
 
 
-# the Toll (round 2, owner Dec 18: "he should hit the bell behind him and ring the bell off of his back"): raise the maul in front (2),
-# a moving 4-frame hold while the bar fills (shown twice), then UP AND BACK over his own right shoulder, the blow lands on the top of the
-# bell on his back, the bell flashes and the ring leaves its mouth and spreads over the floor. No ground strike in any direction.
+# the Toll (round 5, owner Dec 18): a low rattle of the maul by his right foot (3 frames, the looping wind-up while the bar fills,
+# shown twice), then STRAIGHT UP over his head, STRAIGHT DOWN onto the top of the bell behind him, and back up and down to rest.
+# No sweeping arc: the maul never crosses the bell or its ropes (facing away it stays behind the dome and its head lands on top).
+TOLL_BULB_H = 32                                                    # the bulb's middle sits on the dome's crown
+
+
 def toll_target(v):
-    F, R = axes(v); return (bell_f(F) + 1, 5, 28)                           # top of the bell, on his right-hand side
+    F, R = axes(v); return (bell_f(F), 0, TOLL_BULB_H)
 
 
 def mouth_of(v, ctx):
@@ -423,38 +426,26 @@ def mouth_of(v, ctx):
 
 def toll(v):
     frames, ms = [stand(v)], [150]
-    for hand, psi in (((3, 9, 18), 40), ((3, 8, 22), 70)):
-        frames.append(compose(v, hand=hand, maul=maul_from(hand, psi), i=len(frames))); ms.append(120)
-    for rep in range(2):
-        for n in range(4):
-            hand = (3, 8, 23 + (0, 1, 2, 1)[n]); psi = (70, 78, 86, 78)[n]
-            def fx(px, ctx, n=n, hand=hand, psi=psi):
+    for rep in range(2):                                                      # the low rattle (wind-up loop): head bumping the floor
+        for n in range(3):
+            hand = (2, 14 + (0, 0.8, -0.6)[n], 11 + (0, 0.6, 0)[n]); psi = (-34, -26, -38)[n]   # out to his right side, so it shows from behind too
+            def fx(px, ctx, n=n):
                 mx, my = mouth_of(v, ctx)
                 for x in range(-14, 15):                                     # the bell hums: sparks crawl along its mouth
                     if (x + n * 2) % 5 == 0: px.setdefault((round(mx + x), round(my + 1)), 'N' if (x + n) % 2 else 'M')
-                bx, by, _ = proj(v, *maul_from(hand, psi))
-                for k in range(3):                                           # the clapper gathers glow
-                    a = (n * 90 + k * 120); px.setdefault((math.floor(bx + 4 * math.cos(math.radians(a)) + 0.5), math.floor(by + 4 * math.sin(math.radians(a)) + 0.5)), 'g' if k else 'G')
-            frames.append(compose(v, dn=-1 if n in (1, 2) else 0, hand=hand, maul=maul_from(hand, psi), i=len(frames), fx=fx)); ms.append(130)
-    up = (0, 8, 27)                                                           # up and back over his shoulder (the swing you can read)
-    def fx_up(px, ctx):
-        for a in range(78, 112, 4):                                           # short trail from the hold to overhead
-            x, y, _ = proj(v, *maul_from((1.5, 8, 26.5), a)); px.setdefault((math.floor(x + 0.5), math.floor(y + 0.5)), 'w')
-    frames.append(compose(v, dn=-1, hand=up, maul=maul_from(up, 104), i=len(frames), fx=fx_up)); ms.append(80)
-    tg = toll_target(v); want = (6, 8, 20); d = [w - t for w, t in zip(want, tg)]; L = math.sqrt(sum(q * q for q in d))
-    hand = tuple(t + L_MAUL * q / L for t, q in zip(tg, d))
-    for n in range(5):                                                        # the blow, then the ring leaves the bell's mouth to the floor
+            frames.append(compose(v, dn=(0, 1, 0)[n], hand=hand, maul=maul_from(hand, psi), i=len(frames), fx=fx)); ms.append(110)
+    for hand, psi, t in (((3, 8, 18), 60, 90), ((3, 7, 24), 90, 90), ((3, 7, 26), 92, 80)):      # straight up over his head
+        frames.append(compose(v, dn=-1, hand=hand, maul=maul_from(hand, psi), i=len(frames))); ms.append(t)
+    tg = toll_target(v); want = (3, 7, 26); d = [w - t for w, t in zip(want, tg)]; L = math.sqrt(sum(q * q for q in d))
+    hand = tuple(t + L_MAUL * q / L for t, q in zip(tg, d))                   # straight down: the head lands on the crown
+    for n in range(5):
         def fx(px, ctx, n=n):
-            cx, top, rimy = ctx['bell']; mx, my = mouth_of(v, ctx)
-            if n == 0:                                                        # the trail from overhead down onto the bell
-                for a in range(0, 6):
-                    q = (0.5 * a / 5, 8, 30 - a * 0.4); x, y, _ = proj(v, *maul_from(q, 104 + a * 14))
-                    px.setdefault((math.floor(x + 0.5), math.floor(y + 0.5)), 'w')
+            mx, my = mouth_of(v, ctx)
             if n <= 1:                                                        # the bell sings: short arcs off its dome
                 bx, by, _ = proj(v, *tg)
-                for r in (4, 7):
+                for r in (6, 9):
                     for a in range(200, 341, 20):
-                        px.setdefault((math.floor(bx + r * math.cos(math.radians(a)) + 0.5), math.floor(by + r * 0.8 * math.sin(math.radians(a)) + 0.5)), 'M' if r == 4 else 'N')
+                        px.setdefault((math.floor(bx + r * math.cos(math.radians(a)) + 0.5), math.floor(by + r * 0.8 * math.sin(math.radians(a)) + 0.5)), 'M' if r == 6 else 'N')
             if n >= 1:
                 t = (n - 1) / 3; cyr = my + (1 - my) * t; rx = 9 + 15 * t      # from the bell's mouth down to the floor round his feet
                 for a in range(0, 360, 4):
@@ -462,7 +453,8 @@ def toll(v):
                     if n < 3 or a % 8 == 0: px.setdefault((x, y), 'G' if n == 1 else 'M' if n == 2 else 'g' if n == 3 else 'N')
         frames.append(compose(v, dn=1 if n < 2 else 0, bdn=1 if n == 1 else 0, hand=hand, maul=tg, flash=n in (0, 1), i=len(frames), fx=fx))
         ms.append((70, 110, 110, 120, 120)[n])
-    frames.append(compose(v, hand=(2, 9, 16), maul=maul_from((2, 9, 16), -60), i=len(frames))); ms.append(130)
+    for hand, psi, t in (((3, 7, 25), 90, 110), ((3, 9, 16), 20, 110)):          # straight back up, then down to rest
+        frames.append(compose(v, hand=hand, maul=maul_from(hand, psi), i=len(frames))); ms.append(t)
     frames.append(stand(v)); ms.append(150)
     return frames, ms
 
@@ -542,61 +534,60 @@ def rot_bell(angle, cx, cy):
 
 
 def death():
-    """Round 4 (owner Dec 18: "the bell ringer is also a soul"): he reels, his knees go, and the soul leaves: the robe crumples to an
-    empty heap on the floor (no hands, no boots, the hood's empty opening facing us), the bell slides off his back and lands on its side
-    beside the heap, partly on its edge, and rocks to a stop. The heap and the hood's opening stay in view. No particles."""
+    """Round 5 (owner Dec 18): he reels, his knees go, the soul leaves and the robe crumples fast; the bell drops STRAIGHT DOWN, upright,
+    onto the back of the heap and squashes it, bounces once and settles. In front of it the robe, the empty sleeves, the hood's empty
+    opening and the dropped clapper stay in view. No particles."""
     frames, ms = [], []
     seq = [dict(dn=-1, hand=(2, 13, 20), off=(2, -13, 19)), dict(dn=2, hand=(3, 10, 9), off=(3, -10, 7)), dict(dn=4, hand=(4, 10, 6), off=(4, -10, 5))]
     for n, s_ in enumerate(seq):
         frames.append(compose('s', dn=s_['dn'], bdn=s_['dn'], i=n, hand=s_['hand'], maul=rest_maul(s_['hand'], -60), off=s_['off'])); ms.append((140, 120, 100)[n])
-    _, bpx, _ = bell_layer('s', 0)
-    steps = [(0, None), (1, (25, 9, -20)), (2, (70, 15, -15)), (2, (100, 18, -14)), (2, (84, 18, -14)), (2, (92, 18, -14))]
-    for n, (k, roll) in enumerate(steps):
-        heap = robe_heap(k); px = {}
-        if roll is None:                                                     # the bell still on what's left of his back, sinking
-            px.update(rim({(x, y + 9): c for (x, y), c in bpx.items()})); px.update(heap)
-        else:
-            ang, bx, by = roll; px.update(heap); px.update(rim(rot_bell(ang, bx, by)))
-        frames.append(px); ms.append((110, 100, 100, 120, 150, 700)[n])
+    _, bpx, (cx, top, rimy) = bell_layer('s', 0)
+    # (heap height, bell bottom row or None = still on his back with this drop, ms)
+    for H, bot, drop, t in ((12, None, 5, 90), (10, None, 11, 80), (9, -10, None, 90), (10, -12, None, 90), (9, -10, None, 700)):
+        back, front = robe_heap(H)
+        sh = drop if bot is None else bot - (rimy + 1)
+        bx = 0 if bot is None else 9                                          # it lands a little to his right, on the back of the heap
+        b = rim({(x + bx, y + sh): c for (x, y), c in bpx.items()})
+        px = {}
+        if bot is None: px.update(b); px.update(back)                         # still falling behind what's left of him
+        else: px.update(back); px.update(b)                                   # landed on the back of the heap
+        px.update(front); frames.append(px); ms.append(t)
     return frames, ms
 
 
-def robe_heap(k):
-    """The empty robe, crumpling: k 0 = slumped (the hood still up, eyes dying), 1 = sinking, 2 = flat on the floor."""
-    H = (13, 9, 6)[k]; px = {}
+def robe_heap(H):
+    """The empty robe, crumpling to height H. Returns (back: the cloak heap, front: robe hem, hood with its empty opening, sleeves, clapper)."""
+    px = {}
     for y in range(-H, 1):
-        t = (y + H) / H; hw = round(8 + 5 * t ** 0.7)
+        t = (y + H) / max(1, H); hw = round(9 + 4 * t ** 0.7)
         for x in range(-hw, hw + 1):
             if y == -H and (x + 40) % 4 == 0: continue                      # a lumpy top edge (folds)
             px[(x, y)] = 'C' if x < -hw + 2 else 'b' if x > hw - 2 else 'B'
-    for f0 in (-7, 6):                                                      # two deep folds
+    for f0 in (-8, 7):
         for y in range(-H + 2, 0): px[(f0 + (y % 3 == 0) * (1 if f0 > 0 else -1), y)] = 'b'
-    for y in range(-min(5, H - 1), 1):                                       # the rust robe spilling out in front, bronze hem
-        hw = 4 + (y + 5) // 2
-        for x in range(-hw, hw + 1): px[(x, y)] = 'H' if x < -hw + 2 else 'd' if x > hw - 2 else 'a'
-    for x in range(-6, 7): px[(x, 0)] = 'Y' if x < -2 else 'y' if x < 3 else 'o'
-    for x in range(-12, 13):                                                # the harness rope, gone slack across the heap
-        y = -H // 2 - 1 + round(1.5 * math.sin(x / 3.0))
-        if (x, y) in px: px[(x, y)] = 'r'; px[(x, y + 1)] = 'R'
-    out = rim(px)
-    hood = {}; hy = -H - (4 if k == 0 else 2)                               # the hood: up and dying (k 0), then slumped forward on the heap
-    hws = [2, 3, 4, 5, 5, 5, 4] if k == 0 else [3, 4, 5, 5, 5]
-    for j, hw in enumerate(hws):
-        for x in range(-hw, hw + 1): hood[(x, hy + j)] = 'C' if x < -hw + 2 else 'b' if x > hw - 1 else 'B'
-    oy = hy + (2 if k == 0 else 1)                                           # its empty opening, lined, facing us
-    for x in range(-3, 4): hood[(x, oy)] = 't' if x < 0 else 'o'
-    for j in (1, 2):
-        for x in range(-3, 4): hood[(x, oy + j)] = 'f' if abs(x) <= 2 - (j == 2) else ('t' if x < 0 else 'o')
-    if k == 0: hood[(-1, oy + 1)] = hood[(1, oy + 1)] = 'g'                  # the last of his eyes
-    lay(out, hood)
+    back = rim(px)
+    fr = {}
+    for y in range(-3, 1):                                                  # the rust robe spilling out in front, bronze hem
+        hw = 5 + (y + 3) // 2
+        for x in range(-hw + 3, hw + 4): fr[(x, y)] = 'H' if x < -hw + 5 else 'd' if x > hw + 1 else 'a'
+    for x in range(-1, 9): fr[(x, 0)] = 'Y' if x < 2 else 'y' if x < 6 else 'o'
+    front = rim(fr)
+    hood = {}; hy = -8; hx = -8                                             # the hood, slumped at the front left of the heap
+    for j, hw in enumerate([3, 5, 6, 6, 6, 6, 5, 4]):
+        for x in range(-hw, hw + 1): hood[(x + hx, hy + j)] = 'C' if x < -hw + 2 else 'b' if x > hw - 1 else 'B'
+    oy = hy + 2                                                             # its empty opening, lined, facing us
+    for x in range(-4, 5): hood[(x + hx, oy)] = 't' if x < 0 else 'o'
+    for j in (1, 2, 3):
+        for x in range(-4, 5): hood[(x + hx, oy + j)] = 'f' if abs(x) <= 3 - (j == 3) else ('t' if x < 0 else 'o')
+    lay(front, hood)
     for sx in (-1, 1):                                                      # empty sleeves, flat, no hands in them
         sl = {}
-        for x in range(9, 15):
+        for x in range(10, 16):
             sl[(sx * x, -2)] = 'H' if sx < 0 else 'a'; sl[(sx * x, -1)] = 'd'
-        sl[(sx * 15, -1)] = 'y'; sl[(sx * 15, -2)] = 'y'
-        lay(out, sl)
-    lay(out, clapper(-14, -3, 190, L_MAUL - 1, R_BULB))                     # the clapper dropped beside him
-    return out
+        sl[(sx * 16, -1)] = 'y'; sl[(sx * 16, -2)] = 'y'
+        lay(front, sl)
+    lay(front, clapper(-17, 0, 188, L_MAUL - 3, R_BULB))                   # the clapper dropped beside him
+    return back, front
 
 
 # ---------- output ----------
@@ -660,7 +651,7 @@ if __name__ == '__main__':
     for st in ('smash', 'toll'):
         fr = [compass({v: V[v][st][n] for v in ORDER}) for n in range(len(T[st]))]
         BL.gif(out + '/%s.gif' % st, fr, T[st])
-        if st == 'smash': BL.gif(out + '/smash-slow.gif', fr, [t * 3 for t in T[st]])
+        BL.gif(out + '/%s-slow.gif' % st, fr, [t * 3 for t in T[st]])
     F = {}
     for st, fn in (('wail', wail), ('vanish', vanish), ('death', death)):
         fr, ms = fn(); F[st] = fr

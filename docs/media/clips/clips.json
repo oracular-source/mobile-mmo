@@ -22589,7 +22589,8 @@
   "ask": [
    "9. Does the side-on bell now read upright and on his back, lined up with the other views?"
   ],
-  "answered": false
+  "answered": false,
+  "passed": true
  },
  {
   "version": "v0.692",
@@ -22602,7 +22603,8 @@
   "ask": [
    "10. Is the bigger maul smack dramatic enough now?"
   ],
-  "answered": false
+  "answered": false,
+  "passed": true
  },
  {
   "version": "v0.692",
@@ -22612,7 +22614,8 @@
   "file": "v0.692-bell8e-smash.gif",
   "title": "DRAFT: Bellringer smash",
   "note": "Same smash with the bigger maul; it rests leaning forward on the floor and drags as he walks.",
-  "answered": false
+  "answered": false,
+  "passed": true
  },
  {
   "version": "v0.692",
@@ -22625,7 +22628,8 @@
   "ask": [
    "11. Bellringer death right?"
   ],
-  "answered": false
+  "answered": false,
+  "passed": true
  },
  {
   "version": "v0.695",
@@ -22667,7 +22671,8 @@
   "tag": "Draft: bosses",
   "file": "v0.695-malrecA6-reveal.gif",
   "title": "DRAFT: Malrec half-health reveal, coal orbs",
-  "note": "The two new orbs fall from the candles, grow in, and join the ring at the same size."
+  "note": "The two new orbs fall from the candles, grow in, and join the ring at the same size.",
+  "passed": true
  },
  {
   "version": "v0.695",
@@ -22688,7 +22693,8 @@
   "note": "He raises the anchor straight up; it turns ghost green, its edge pulses and a green ring glows round the flukes; ghost hands rise; on release he drives it down with a green burst.",
   "ask": [
    "14. Glowing anchor Grasp right? Facing north the anchor is mostly hidden behind him on the drive down."
-  ]
+  ],
+  "passed": true
  },
  {
   "version": "v0.695",
@@ -22706,7 +22712,8 @@
   "tag": "Draft: bosses",
   "file": "v0.695-prior8e-walk.gif",
   "title": "DRAFT: Prior walk with the anchor",
-  "note": "The anchor swings a little behind his sway."
+  "note": "The anchor swings a little behind his sway.",
+  "passed": true
  },
  {
   "version": "v0.695",
@@ -22724,7 +22731,10 @@
   "tag": "Draft: bosses",
   "file": "v0.695-prior8e-wail.gif",
   "title": "DRAFT: Prior wail",
-  "note": "Anchor stays in hand."
+  "note": "Anchor stays in hand.",
+  "ask": [
+   "15. You said the wail needs something else (your message cut off). What should it be? E.g. he lifts the anchor and the room's water rises in a wave, or he slams the anchor into the floor and a green ripple spreads. Tell me in your words."
+  ]
  },
  {
   "version": "v0.695",
@@ -22734,5 +22744,86 @@
   "file": "v0.695-prior8e-vanish.gif",
   "title": "DRAFT: Prior vanish",
   "note": "The anchor turns to water with him and melts into the pool."
+ },
+ {
+  "version": "v0.699",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Draft: bosses",
+  "file": "v0.699-malrecA7-spawn.gif",
+  "title": "DRAFT: Malrec at the start of the fight",
+  "note": "Your note: his first two coal orbs no longer drop from the sky. The hem glows, sparks spit out, and the orbs slide out from under his robe, grow and settle into the slow ring."
+ },
+ {
+  "version": "v0.699",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Draft: bosses",
+  "file": "v0.699-malrecA7-reveal.gif",
+  "title": "DRAFT: Malrec half health: orbs from under the robe",
+  "note": "After the lower sleeves rip out, the hem glows and two new orbs slide out from underneath and join the ring at the same size.",
+  "ask": [
+   "16. New orbs at half health: from under the robe (this one, matches the start of the fight) or out of the new sleeves (next clip)? I lean under the robe."
+  ]
+ },
+ {
+  "version": "v0.699",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Draft: bosses",
+  "file": "v0.699-malrecA7-reveal_sleeves.gif",
+  "title": "DRAFT: Malrec half health: orbs from the sleeves",
+  "note": "The other take: the new lower cuffs glow and an orb drops out of each into the ring."
+ },
+ {
+  "version": "v0.699",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Draft: bosses",
+  "file": "v0.699-prior8f-grasp.gif",
+  "title": "DRAFT: Prior Grasp: just the anchor edge glowing",
+  "note": "Your note: no ring and no heavy outline. The anchor keeps its rust colours with a soft green glow along its outside edge that pulses on the hold."
+ },
+ {
+  "version": "v0.699",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Draft: bosses",
+  "file": "v0.699-prior8f-walk.gif",
+  "title": "DRAFT: Prior walk: anchor stays whole",
+  "note": "Your note: the bottom-left hook broke facing south. The anchor now hangs straight down and swings as one piece, so the hooks stay whole in every step."
+ },
+ {
+  "version": "v0.699",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Draft: bosses",
+  "file": "v0.699-bell8f-toll.gif",
+  "title": "DRAFT: Bellringer Toll: rattle, straight up, straight down",
+  "note": "Your note: he rattles the maul on the floor by his foot, lifts it straight up over his head and brings it straight down onto the top of the bell, then back. No sweep, so it never passes through the bell or its ropes facing north.",
+  "ask": [
+   "17. Toll right now?"
+  ]
+ },
+ {
+  "version": "v0.699",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Draft: bosses",
+  "file": "v0.699-bell8f-toll-slow.gif",
+  "title": "DRAFT: Bellringer Toll, slowed 3x",
+  "note": "To see each step."
+ },
+ {
+  "version": "v0.699",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Draft: bosses",
+  "file": "v0.699-bell8f-death.gif",
+  "title": "DRAFT: Bellringer death: bell drops upright on the robe",
+  "note": "Your note: the robe crumples fast, the bell drops straight down upright onto the back of the heap and squashes it, bounces once and settles. The robe, an empty sleeve, the maul and the empty hood show in front.",
+  "ask": [
+   "18. Death right now? At true size the heap is low and dark beside the big bell; the hood opening is the clearest part."
+  ]
  }
 ]
