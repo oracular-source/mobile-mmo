@@ -668,7 +668,10 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
   // copy the rooms by the edge (love pass C7: the landing's floor carried on below the crypt stairs). The strips are tiled
   // from the corner tile, which is always plain wall there.
   const cave=A.tint==='earth',rock=cave||A.tint==='crypt'||A.tint==='vault'; // ED1: the rat tunnel too (it showed an upside-down den)
-  const fillRock=(e,w,h)=>{const t=document.createElement('canvas'),tw=cave?T*4:T,th=cave?T*16:T,ty=cave?T*10:0;t.width=tw;t.height=th;t.getContext('2d').drawImage(c,0,ty,tw,th,0,0,tw,th); // the cave's own plain earth, from its west side
+  const fillRock=(e,w,h)=>{const t=document.createElement('canvas'),tw=cave?T*4:T,th=cave?T*16:T,ty=cave?T*10:0;t.width=tw;t.height=th;const tg=t.getContext('2d');
+    // ED1b: the crypt's walls are painted later (scenery pass), so its corner tile was still bare flagstone here and a faint
+    // floor carried on past the edge; paint one plain rock tile (no face, no top) instead, the same as solid rock inside
+    if(cave)tg.drawImage(c,0,ty,tw,th,0,0,tw,th);else drawRock((x,y,ww,hh,col)=>{tg.fillStyle=col;tg.fillRect(x,y,ww,hh)},0,0,false,false,0.5); // the cave's own plain earth, from its west side
     const eg=e.getContext('2d');eg.fillStyle=eg.createPattern(t,'repeat');eg.fillRect(0,0,w,h)};
   {const E=Math.min(H,EDGE_STRIP),cut=y=>{const e=document.createElement('canvas');e.width=W;e.height=E;if(rock)fillRock(e,W,E);else e.getContext('2d').drawImage(c,0,y,W,E,0,0,W,E);return e};
     c.edgeTop=cut(0);c.edgeBot=cut(H-E);
@@ -703,7 +706,10 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       else if(n==='grave')drawGrave(R,bx,by,ah(tx,ty,6),tx,ty);
       else if(n==='dug_grave')drawDug(R,bx,by,ah(tx,ty,7));
       else if(n==='rubble')drawRubble(R,bx,by,ah(tx,ty,8));
-      else if(n==='rock')drawRock(R,bx,by,name(tx,ty+1)!=='rock'&&ty+1<A.h,name(tx,ty-1)!=='rock'&&ty>0,ah(tx,ty,9));
+      // ED1b: a bone niche in a side wall draws as plain rock (drawNiche), so the rock above it counts it as rock too; else it
+      // grew a brick face every other tile down the ossuary's walls, reading as stubs sticking out (audit, Dec 14)
+      else if(n==='rock'){const rk=(x,y)=>{const m=name(x,y);return m==='rock'||m==='bone_niche'&&(name(x,y+1)==='rock'||name(x,y+1)==='bone_niche')};
+        drawRock(R,bx,by,!rk(tx,ty+1)&&ty+1<A.h,!rk(tx,ty-1)&&ty>0,ah(tx,ty,9))}
       else if(n==='bones')drawBones(R,bx,by,ah(tx,ty,11));
       else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y)||joinName(A,x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ drawStoneWall(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty)}
       else if(n==='pillar')drawColumn(R,g,bx,by,ah(tx,ty,17));
@@ -1089,10 +1095,24 @@ function drawGrave(R,bx,by,r,tx,ty){
   if(c>0.82&&(k===0||k===2))P(k===0?10:11,k===0?2:5,1,1,AP.out); // a chipped corner
   if(e>0.9){R(bx+4,by+12,1,2,'#4a5a3a');R(bx+6,by+12,1,2,'#4a5a3a');R(bx+3,by+11,2,1,'#7a5a62');R(bx+6,by+11,2,1,'#8a6a4a')} // dead flowers left on the mound
 }
+// ED1b (audit: they read as flat black boxes): drawn like the gravedigger's half-dug grave, one tile wide. In 3/4 view you
+// see the far wall of the hole in raw earth (lit rim, a darker band), then the floor in shadow, then a crumbling near lip;
+// the dug-out dirt is a rounded heap on the east side, lit from the top left. Refs: "pixel open grave", "video game grave".
 function drawDug(R,bx,by,r){
-  R(bx+3,by+2,10,12,AP.out);R(bx+4,by+3,8,10,'#0e0c10');R(bx+4,by+3,8,1,'#2a2018');
-  R(bx+12,by+5,3,7,AP.dirt);R(bx+12,by+5,2,1,AP.dirtHi);R(bx+13,by+9,2,1,AP.dirtHi);
-  if(r<0.5){R(bx+1,by+10,2,4,AP.stoneDk);R(bx+1,by+10,2,1,AP.stone)} // a tipped-over stone beside the hole
+  const FD='#5a4632',FH='#76603f',FK='#2e241a',FE='#3a2e22';
+  [[0,4],[3,15],[14,15],[6,3]].forEach(([x,y],i)=>R(bx+x,by+y,i%2?1:2,1,i%2?FD:FE)); // dirt kicked about on the grass
+  // the hole, wider than deep like the half-dug grave: ragged rim, far wall of raw earth (3/4 view), floor in shadow, near lip
+  R(bx+1,by+6,10,8,AP.out);R(bx+2,by+5,7,1,AP.out);R(bx,by+8,1,4,AP.out);
+  R(bx+1,by+6,9,3,FK);R(bx+2,by+6,6,1,FD);R(bx+3,by+7,3,1,FE);
+  R(bx+1,by+9,9,3,'#1a1510');R(bx+2,by+10,3,1,'#241c14');R(bx+7,by+9,1,2,'#0e0c10');
+  R(bx+1,by+12,10,1,FD);R(bx+3,by+12,3,1,FH);R(bx,by+11,1,1,FE);
+  // the heap at its east end: a rounded mound (not a box), lit from the top left, a clod and a stone in it
+  R(bx+9,by+13,7,2,'rgba(0,0,0,0.4)');
+  for(let y=6;y<=13;y++){const t=(13-y)/7.5,hw=Math.round(4.2*Math.sqrt(Math.max(0,1-t*t)));R(bx+12-hw-1,by+y,hw*2+2,1,AP.out)}
+  for(let y=7;y<=12;y++){const t=(13-y)/7.5,hw=Math.round(4.2*Math.sqrt(Math.max(0,1-t*t)))-1;if(hw<1)continue;
+    R(bx+12-hw,by+y,hw*2,1,y<9?FH:y<11?FD:'#4a3a2a');R(bx+12-hw,by+y,1,1,y<11?FH:FD);R(bx+11+hw,by+y,1,1,y<9?FD:'#4a3a2a')} // lit top, shaded right
+  R(bx+13,by+9,1,1,FK);R(bx+10,by+11,1,1,FK);R(bx+14,by+11,1,1,'#6a6470');
+  if(r<0.5){R(bx+2,by+1,2,4,AP.out);R(bx+2,by+1,2,3,AP.stoneDk);R(bx+2,by+1,2,1,AP.stone)} // a tipped-over stone behind it
 }
 // Crypt walls: dark rock, with a lit stone face where the wall meets the floor below it (3/4 view).
 function drawRock(R,bx,by,face,top,r){
@@ -1223,9 +1243,14 @@ function* paintEarthWallsGen(A,g,name){ // pauses after each row of pixels
     if(n==='rat_hole'){const f=footAt(bx+8,by+4,by+22);if(f<0)continue;const hy=f-15; // the hole sits on the foot of the face
       // Remember where the dark mouth was drawn, so Old Gnawbone's rats can climb out of it (v0.157, js/anim.js emergeClip).
       A.holes.forEach(o=>{if(o.tx===tx&&o.ty===ty){o.mx=bx+4;o.my=hy+8;o.mw=8;o.f=f}});
-      R(bx+3,hy+7,10,8,AP.out);R(bx+4,hy+8,8,7,'#050404');R(bx+5,hy+7,6,1,AP.out);R(bx+4,hy+8,8,1,'#2a2018');
-      R(bx+2,hy+14,12,2,AP.caveHi);R(bx+1,hy+15,3,1,AP.earthFace);R(bx+12,hy+15,3,1,AP.earthFace);R(bx+6,hy+12,2,1,AP.boneDk);
-      R(bx+3,f+1,9,1,AP.caveHi);R(bx+5,f+2,5,1,AP.cave[1]);continue} // gnawed bone in the mouth, loose dirt spilled out on the floor
+      // ED1b (audit: the holes read as square vents): a round burrow. An arched mouth (narrow top, widening to the floor),
+      // dark all through but a shade lighter at the bottom where the tunnel floor runs in, a lit earth lip round the arch
+      // (light from the top left), and a fan of dug-out dirt spilling onto the floor. Refs: "pixel rat hole", "video game burrow".
+      const cx=bx+8,HW=[2,3,4,4,5,5,5,5]; // half-width of the mouth per row, top (hy+8) to the floor (f)
+      HW.forEach((w,r)=>{const y=hy+8+r;R(cx-w-1,y,w*2+2,1,AP.out);R(cx-w,y,w*2,1,r<5?'#050404':'#120e0b')});R(cx-2,hy+7,4,1,AP.out);
+      HW.forEach((w,r)=>{if(r<4){R(cx-w-2,hy+8+r,1,1,r<2?AP.earthFace:'#4a3b2b');R(cx+w+1,hy+8+r,1,1,AP.earthFace2)}});R(cx-2,hy+6,4,1,AP.earthFace); // the lip
+      R(cx-1,hy+13,2,1,AP.boneDk);R(cx+1,hy+13,1,1,AP.bone); // a gnawed bone just inside
+      R(bx+2,f+1,12,1,AP.caveHi);R(bx+3,f+2,10,1,AP.cave[2]);R(bx+5,f+3,6,1,AP.caveHi);R(bx+3,f+1,2,1,'#5a4a38');R(bx+10,f+2,1,1,AP.pebble||AP.caveDk);continue} // loose dirt kicked out onto the floor
     // a stone stuck in the soil
     if(ah(tx,ty,13)<0.5){const x=bx+2+Math.floor(ah(tx,ty,14)*11),f=footAt(x,by,by+22);if(f>=0&&footAt(x+2,f-1,f+3)===f){R(x,f-6,3,2,AP.out);R(x,f-6,2,1,AP.stoneDk);R(x+1,f-5,1,1,AP.stoneDk2)}}
     // roots: one or two hanging out of the face, a few with a pale tip, the odd one reaching the floor
@@ -2724,8 +2749,10 @@ let fogBlob=null;
 // sx, sy: how far the caller has moved the drawing (a neighbour's fog past a joined border, js/join.js), so the off-screen check fits.
 function drawAreaFog(A,sx,sy){sx=sx||0;sy=sy||0;
   if(!A.fogs.length)return;
-  if(!fogBlob){fogBlob=document.createElement('canvas');fogBlob.width=64;fogBlob.height=32;const f=fogBlob.getContext('2d'),gr=f.createRadialGradient(32,16,2,32,16,30);
-    gr.addColorStop(0,'rgba(190,210,205,0.55)');gr.addColorStop(1,'rgba(190,210,205,0)');f.fillStyle=gr;f.save();f.scale(1,0.5);f.beginPath();f.arc(32,32,30,0,7);f.restore();f.fillRect(0,0,64,32)}
+  if(!fogBlob){fogBlob=document.createElement('canvas');fogBlob.width=64;fogBlob.height=32;const f=fogBlob.getContext('2d'),gr=f.createRadialGradient(32,32,2,32,32,30);
+    // ED1b: the gradient is squashed to the blob's half height, so it fades out top and bottom too; unsquashed it was cut off
+    // at the canvas's top and bottom rows and every patch of mist had hard straight edges (audit: a square of mist on the rock)
+    gr.addColorStop(0,'rgba(190,210,205,0.55)');gr.addColorStop(1,'rgba(190,210,205,0)');f.fillStyle=gr;f.save();f.scale(1,0.5);f.fillRect(0,0,64,64);f.restore()}
   lx.globalAlpha=0.22;
   A.fogs.forEach((z,i)=>{const n=Math.round(z.w*z.h/2600)+2;for(let k=0;k<n;k++){
     const bx=z.x+ah(i,k,70)*z.w,by=z.y+ah(i,k,71)*z.h,sp=4+ah(i,k,72)*5,dx=Math.sin(time/sp+k)*18;

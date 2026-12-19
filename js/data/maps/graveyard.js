@@ -51,7 +51,7 @@ MAPS.graveyard = {
     'TTTTTTT,,#x.....t.....+.+.+.o.+.+.+.+.+..#:=====',
     'TTTTTTT,,#.t..t..........................#:,,,,,',
     'TTTTTTTTT##################/##############:,,,,,',
-    'TTTTTTTTTTTTTTTTTTTTTTTTTTr:,,,,,,,,,,,,,,:T,,,T',
+    'TTTTTTTTT,,,,,,,,,,,,,,,,,r:,,,,,,,,,,,,,,:T,,,T',
     'TTTTTTTTTTTTTTTTTTTTTTTTTT,::::::,,,,,,::::TTTTT',
     'TTTTTTTTTTTTTTTTTTTTTTTTTT,,,,,,::::::::,,,,T,TT',
     'TTTTTTTTTTTTTTTTTTTTTTTTTT,,,TT,,,,,,,,,,TT,TTTT',
