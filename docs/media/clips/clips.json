@@ -22881,7 +22881,8 @@
   "file": "v0.694-ed1c-graves.gif",
   "title": "LIVE: Sunken Graveyard: one open grave, not a row of them",
   "note": "The straight column of four open graves is gone (and the other scattered ones): one open grave is left, off to the side in the middle of a row, with headstones in every other spot. It's redrawn to read as a grave: its own headstone still stands at the head, a black pit with the lit earth wall at the back, and a rounded heap of dug dirt beside it. The chapel's monks' plot uses the same drawing. True brightness, game zoom 3x. Before and after flip every second.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.706",
@@ -22893,7 +22894,9 @@
   "note": "Four stones instead of today's five: a round-topped slab on a plinth with a carved cross and worn lines, a stone cross on a stepped base, a tall slab that leans with a crack and a knocked-off corner, and a low marker. Each has a lit top and left edge with a darker right side so it has thickness, moss on the tops, rain streaks and lichen on some, now and then a pixel off the line so the rows look set by hand. Same scene, today's stones and the draft flip every second. True brightness, game zoom 3x.",
   "ask": [
    "5. Headstones: go with this set across Zone 1 (graveyard, chapel, crypt)? Recommendation: yes"
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.706",
@@ -22903,7 +22906,8 @@
   "file": "v0.694-ed1c-cryptwalls.gif",
   "title": "LIVE: Crypt: plain walls, no skull rows",
   "note": "The ossuary's skull shelves are now plain low stone walls like the rest of the crypt, with the odd empty hole in the face. Nothing sticks out past a wall's end any more (the little bone lines and the stepped-down strip are gone), and the broken slots in the back wall are empty holes, no skulls. True brightness, 1 for 1 (3x). Before and after flip every second.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.706",
@@ -22913,7 +22917,8 @@
   "file": "v0.694-ed1c-cryptdoors.gif",
   "title": "LIVE: Crypt: both entrances lined up",
   "note": "Left: the stairs up to the graveyard. Right: the stairs out to Wolfwood. The top step now starts on the same line as the wall beside it, the walls frame the steps with a thin dark edge, and the stray strip under the bottom step is gone. True brightness, 1 for 1 (4x). Before and after flip every second.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.706",
