@@ -38,6 +38,8 @@
 | Ruined Chapel | Lantern in the Fog | The town's tune over slipping chords, then as a hymn on an old organ |
 | Dungeon 1 | Old Bells | Deep bells, music box, the cult chanting to a slow march |
 
+**Owner, Dec 19 01:43: areas share no notes** (the same tune and the town's four notes, heard over and over, got repetitive). The family is the Toy Box sound, the beat and the production; every area writes its own tunes, and the "four falling notes" thread below is dropped.
+
 **Family rules (every new piece follows them):** the same band; the far-off choir; a bass that creeps by half steps somewhere; the music box; one unexpected dark chord; and the **thread**, four falling notes from the start of the town's tune (E, D, C, A) that turn up at least once. Areas differ by their lead instrument, their rhythm and one sound of the place itself. Pieces run 2½ to 4 minutes: the tune comes round on a new instrument each time, with one or two new sections, not more notes.
 
 **How a piece is written:** `tools/music/zone1.py`, a list of sections (chords, how they're plucked, who sings the tune, what's held underneath). The held voices step aside by themselves when the tune leans on a half step. `tools/music/film_areas.py` films a stroll in each area for the showcase. Level: about 7 dB under a sword hit at the sliders' 70. While it's being tested, players are asked once if they want it.
