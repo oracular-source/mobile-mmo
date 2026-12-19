@@ -543,8 +543,10 @@ def death():
         frames.append(compose('s', dn=s_['dn'], bdn=s_['dn'], i=n, hand=s_['hand'], maul=rest_maul(s_['hand'], -60), off=s_['off'])); ms.append((140, 120, 100)[n])
     _, bpx, (cx, top, rimy) = bell_layer('s', 0)
     # (heap height, bell bottom row or None = still on his back with this drop, ms)
-    for H, bot, drop, t in ((12, None, 5, 90), (10, None, 11, 80), (9, -10, None, 90), (10, -12, None, 90), (9, -10, None, 700)):
-        back, front = robe_heap(H)
+    # Round 6 (owner Dec 19 00:20, pixel notes on frame 6: arrows moving the bell's rim ~6 rows down): the bell comes down onto the
+    # heap, nearly to the ground, and squashes the robe flat and wide under it, bounces a little and settles.
+    for H, bot, drop, t, wide in ((12, None, 5, 90, 0), (10, None, 11, 80, 0), (5, -4, None, 90, 2), (7, -6, None, 90, 1), (5, -4, None, 700, 2)):
+        back, front = robe_heap(H, wide)
         sh = drop if bot is None else bot - (rimy + 1)
         bx = 0 if bot is None else 9                                          # it lands a little to his right, on the back of the heap
         b = rim({(x + bx, y + sh): c for (x, y), c in bpx.items()})
@@ -555,11 +557,11 @@ def death():
     return frames, ms
 
 
-def robe_heap(H):
+def robe_heap(H, wide=0):
     """The empty robe, crumpling to height H. Returns (back: the cloak heap, front: robe hem, hood with its empty opening, sleeves, clapper)."""
     px = {}
     for y in range(-H, 1):
-        t = (y + H) / max(1, H); hw = round(9 + 4 * t ** 0.7)
+        t = (y + H) / max(1, H); hw = round(9 + wide + 4 * t ** 0.7)          # wide: squashed out under the bell
         for x in range(-hw, hw + 1):
             if y == -H and (x + 40) % 4 == 0: continue                      # a lumpy top edge (folds)
             px[(x, y)] = 'C' if x < -hw + 2 else 'b' if x > hw - 2 else 'B'

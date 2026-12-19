@@ -3,6 +3,18 @@
  "title": "Art lane",
  "clips": [
   {
+   "version": "v0.726",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "Draft: bosses",
+   "file": "v0.726-bell9-death.gif",
+   "title": "DRAFT: Bellringer death: the bell squashes the robe",
+   "note": "Your pixel note on frame 6: the bell comes down about 6 rows lower, nearly to the ground, and squashes the empty robe flat and wide under it, bounces a little and settles. Hood, sleeves and clapper stay in front.",
+   "ask": [
+    "Bell down on the ground, squashing the robe: good? (yes, or your notes)"
+   ]
+  },
+  {
    "version": "v0.717",
    "date": "2026-12-18",
    "lane": "animation",
