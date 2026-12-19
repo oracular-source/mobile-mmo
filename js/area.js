@@ -3043,7 +3043,7 @@ function* hb2RefineGen(A){
       in little groups; 3) the ground tells you where things are: damp and lusher toward water and under trees, dry and
       worn to bare dirt where feet go (along the roads, round the campfire, a trodden shortcut or two).
    Stable: every roll is the painter's own hash (ah/noiseGrid), never rng() or rnd(), so spawns and the sim don't move. */
-const GROUND2=typeof location!=='undefined'&&/[?&]ground2\b/.test(location.search);
+const GROUND2=!(typeof location!=='undefined'&&/[?&]ground2=0\b/.test(location.search)); // live in G2_AREAS since GRD2 (owner passed it Dec 18 21:27); ?ground2=0 = the old ground
 const G2_AREAS=new Set(['crossroads']);
 // Grass looks, each four tones that stand in for the four normal grass tones (AP.gg), so the old 8 x 8 patch pattern shows through.
 const G2P={damp:['#1d2a21','#1e2b22','#202d23','#1f2b21'],lush:['#293822','#2a3a23','#2c3c24','#2a3922'],dry:['#313220','#333421','#353622','#323320'],
@@ -3133,7 +3133,7 @@ function ground2Skip(A,x,y){const g=A.g2reg;if(!g)return false;const r=g[y*A.g2W
    in clumps, with plain dirt between; 2) the edge is ragged: grass creeps in at some spots, never a hard square line; 3) a
    few scuffs and the odd dark wet hollow for wear and tear. Nothing drawn on top that has to "read" as an object.
    Stable: the painter's own hash and noise only (never rng()/rnd()). */
-const ROAD2=GROUND2&&typeof location!=='undefined'&&/[?&]road2\b/.test(location.search);
+const ROAD2=GROUND2&&!(typeof location!=='undefined'&&/[?&]road2=0\b/.test(location.search)); // live since ROAD1 take 4 (owner, Dec 19 00:32: "this path looks much better"); ?road2=0 = the old road
 const g2RoadOn=A=>ROAD2&&G2_AREAS.has(A.id);
 function g2Road(A,types,at,d32,W,H){
   if(!g2RoadOn(A))return;const ri=types.indexOf('road'),pi=types.indexOf('dirt_path');if(ri<0&&pi<0)return;

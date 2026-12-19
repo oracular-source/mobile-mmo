@@ -3,6 +3,9 @@
 // Full history: the start screen shows the newest 4 days, changelog.html (linked from there) shows every day.
 // Never delete old days; add new ones at the top.
 const CHANGES=[
+  {date:'Dec 19',items:[
+    'The crossroads has new ground: grass with worn and bare patches, dry tufts and wildflowers, and the dirt roads are redone, darker dirt with lighter dusty patches and ragged grassy edges. The path up to Gnawbone\'s pit is the same dirt now. The other areas get the same treatment one at a time.',
+  ]},
   {date:'Dec 18',items:[
     'No more freeze when you walk from one area into the next: the area ahead is fully prepared in the background while you are still next to it.',
     'Music is quite a bit quieter everywhere, so spells and fights come through clearly. The Music slider in Settings still turns it up.',
