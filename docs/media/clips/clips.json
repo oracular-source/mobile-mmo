@@ -81,7 +81,8 @@
   "note": "He sinks into a heap, his lights go out, the lantern drops and rolls away, dimming.",
   "ask": [
    "1. Is the Prior ready for the game? I recommend yes."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.677",
@@ -111,7 +112,8 @@
   "note": "He dips on every step and his shoulders roll; the bell bobs a beat late, ropes swing, the maul swings like a pendulum.",
   "ask": [
    "2. From behind he's almost all bell: his hood and arms are hidden, so he looks like a walking bell. Keep it that way? I recommend yes: it's his outline. The other way is his hood peeking over the top."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.677",
@@ -168,7 +170,8 @@
   "note": "His knees go, he falls face down; the bell slides off, tips over and rolls to a stop.",
   "ask": [
    "3. Is the Bellringer ready for the game? I recommend yes."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.677",
@@ -181,7 +184,8 @@
   "ask": [
    "4. Which Malrec: A, B, C, or keep today's? I recommend B: he reads as the head of this cult at a glance (the deacon's mitre, grown up), the candles fit him, and the cape tearing at half health is a great moment. A's threads are the best story idea if you'd rather have that.",
    "5. Once you pick, I'd build him in Art 1 alongside the Prior and the Bellringer, so all three bosses come from one chat, and Art 2 keeps the cult. OK? I recommend yes. Tell Art 2 too, so it stops working on Malrec."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.677",
