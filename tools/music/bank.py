@@ -280,7 +280,7 @@ def produce(x, marks, bar, t0, nbars, sr=44100):
     x = x * g
     sub = np.zeros(n) # the low pulse: a soft sine on each 1, A in the breakdown, D elsewhere
     for k in range(nbars):
-        tt = t0 + k * bar; f = 55 if (any(a <= tt < b for a, b in marks['breaks']) if 'breaks' in marks else tb <= tt < th) else 73.4; a = int(tt * sr); m = min(int(.5 * sr), n - a)
+        tt = t0 + k * bar; hf, bf = marks.get('pulse', (73.4, 55)); f = bf if (any(a <= tt < b for a, b in marks['breaks']) if 'breaks' in marks else tb <= tt < th) else hf; a = int(tt * sr); m = min(int(.5 * sr), n - a)
         if m > 0: v = np.arange(m) / sr; sub[a:a + m] += np.sin(2 * np.pi * f * v) * np.exp(-v / .18) * np.minimum(1, v / .01)
     x = np.stack([sosfilt(butter(1, 3500, 'low', fs=sr, output='sos'), c) for c in x]) # gentle roll-off over the whole top end (owner: still "ringy")
     return x + sub * np.abs(x).max() * .06 # no peak squashing: it crackled when the bass and drum hit together (owner, Dec 18)

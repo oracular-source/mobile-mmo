@@ -5,6 +5,7 @@
 const CHANGES=[
   {date:'Dec 19',items:[
     'Smoother fights on phones when you have a target: the ring under your target no longer makes the phone\'s graphics chip stop and wait every frame.',
+    'The Sunken Graveyard has a brand-new song: almost five minutes, music box and glass harmonica, with quiet breaks, a darker middle part and a short solo so it doesn\'t wear thin. The crypt plays it deeper and farther away.',
     'The crossroads has new ground: grass with worn and bare patches, dry tufts and wildflowers, and the dirt roads are redone, darker dirt with lighter dusty patches and ragged grassy edges. The path up to Gnawbone\'s pit is the same dirt now. The other areas get the same treatment one at a time.',
   ]},
   {date:'Dec 18',items:[
