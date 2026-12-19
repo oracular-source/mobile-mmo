@@ -1715,7 +1715,7 @@ function renderFrame(){
   lx.translate(-camX,-camY);
   for(let i=0;i<ents.length;i++){const e=ents[i],st=isStill(e);if(st){entBox(e);if(!dirtyBox(eb[0],eb[1],eb[2],eb[3]))continue}flmDraw(e,()=>drawOne(e,st))}
   lx=cx;if(!noCard)layMovers(runsOn);
-  perfPart(2);
+  perfPart(2);perfSub(-1);
   // Effects over everyone sit on whole game pixels: painted small once, for both halves.
   worldIn(wo);wo.clearRect(0,0,VW,VH);lx.save();lx.translate(-camX,-camY);
   if(A0){drawAreaCritters(A0,1);joinCritters(A0,1)} // perched crows, owl, bats, chimney smoke (v0.49)
@@ -1727,7 +1727,7 @@ function renderFrame(){
   cheerDraw(); // level-up confetti and the quest eye (js/anim.js)
   horsePuffDraw(); // a horse appearing or leaving in a big white poof, over everyone (js/mount.js)
   fxDraw(); // slashes, sinking bodies, the Skeleton King's bone (js/anim.js)
-  lx.restore();worldOut();layRuns(ocv,runsOn);
+  lx.restore();worldOut();layRuns(ocv,runsOn);perfSub(0);
   // v0.71: def.glow = a named that carries its own cold light (the Drowned Prior's lantern; without it he melted into his
   // dark water and read as a plain hooded shape).
   // Nov 29 (owner): the lantern's light is a natural warm flame, not a ghostly one: a warm pool that flickers like a fire,
@@ -1755,7 +1755,7 @@ function renderFrame(){
   lights.forEach(l=>dg.drawImage(lightStamp(l.r,amb,'cut'),l.x-ox-l.r-1,l.y-oy-l.r-1));
   ringCover();
   dg.fillStyle='rgba(0,0,0,0.5)';for(let i=0;i<ringCut.length;i+=2)dg.fillRect(ringCut[i]-ox,ringCut[i+1]-oy,1,1); // the target ring: half the darkness, faint but findable
-  dg.globalCompositeOperation='source-over';
+  dg.globalCompositeOperation='source-over';perfSub(1);
   // The firelight, gathered small: the baked glow, each flame's flicker, the lights that move.
   worldIn(gl);gl.clearRect(0,0,VW,VH);gl.save();gl.translate(-camX,-camY);gl.globalCompositeOperation='lighter';
   if(baked){drawLightMap(gl,AR.lmGlow,ox,oy,DW,DH,ox,oy);joinLight(AR,'lmGlow',gl,ox,oy,DW,DH,ox,oy);
@@ -1763,14 +1763,14 @@ function renderFrame(){
     AR.lights.forEach(l=>{if(!(l.w>0)||(l.ent&&!malEntLit(l))||(l.cand&&l.cand.up)||l.x<camX-l.r||l.x>camX+VW+l.r||l.y<camY-l.r||l.y>camY+VH+l.r)return;const a=(fl-0.95)*3;if(a<=0)return;
       const r=Math.max(6,Math.round(l.r*0.45));gl.globalAlpha=a*l.w/255;gl.drawImage(lightStamp(r,amb,'warm'),Math.round(l.x)-r-1,Math.round(l.y)-r-1)})}
   lights.forEach(l=>{if(l.w>0){gl.globalAlpha=l.w/255;gl.drawImage(lightStamp(l.r,amb,'warm'),l.x-l.r-1,l.y-l.r-1)}if(l.c>0){gl.globalAlpha=l.c/255;gl.drawImage(lightStamp(l.r,amb,'cool'),l.x-l.r-1,l.y-l.r-1)}}); // c = cold daylight
-  gl.restore();worldOut();
+  gl.restore();worldOut();perfSub(2);
   // Darkness and firelight over the movers' squares, then over the small picture, which fills the rest of the screen.
   layRuns(dark,runsOn);cx.globalCompositeOperation='lighter';layRuns(glo,runsOn);cx.restore();
   wx.setTransform(1,0,0,1,0,0);wx.globalAlpha=1;wx.globalCompositeOperation='source-over';wx.drawImage(ocv,0,0);wx.drawImage(dark,0,0);wx.globalCompositeOperation='lighter';wx.drawImage(glo,0,0);wx.globalCompositeOperation='source-over';
-  layRuns(wcv,runsOff);cx.setTransform(S,0,0,S,0,0);
-  flmCover();drawGlows();flmUncover(); // FL1: the glows, then the flames somebody stands in front of
-  lx.save();lx.translate(-camX,-camY);fxDrawLit();kingHeadDraw(1);soulDraw();castGlowDraw();auraDraw();peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
-  pastHide();perfPart(3);
+  layRuns(wcv,runsOff);cx.setTransform(S,0,0,S,0,0);perfSub(3);
+  flmCover();drawGlows();flmUncover();perfSub(4); // FL1: the glows, then the flames somebody stands in front of
+  lx.save();lx.translate(-camX,-camY);fxDrawLit();kingHeadDraw(1);soulDraw();perfSub(5);castGlowDraw();auraDraw();perfSub(6);peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
+  perfSub(7);pastHide();perfPart(3);
   cx.setTransform(1,0,0,1,0,0); // back to screen pixels for the crisp text layer
   // Crisp text layer
   cx.textAlign='center';cx.textBaseline='middle'; const td=dpr*UIZ/zoomK; // td: text and bar size; UIZ grows them with the desktop HUD (PC check), 1 on phones
