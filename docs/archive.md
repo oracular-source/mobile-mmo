@@ -1981,3 +1981,8 @@ PACE2. ★ **CLEARED (owner, Dec 17 14:49: "let's go 2 hours"): a much faster cl
 - **v0.661** **Twice as fast to level, small XP numbers, quest rewards that fit your level, loot to match** (Code, PACE2 and half of PLAY2, owner): Backstab from behind only, Hide at 2, Flurry at 3, souls from 5, 8 big rats instead of 13. Sim baseline saved new.
 - v0.665 Art 2: Malrec no longer blinks, he just stares (owner)
 - v0.666 Sound: the graveyard's music at weirdness 2 (2:00), and a darker, farther-off copy in the crypt as a quick test (MUS2, owner)
+- v0.671 Code: hop over the campfire, bushes and (on a horse) the log, crossroads pilot; monsters and pets walk round props instead of getting stuck, every area (HOP2, PF1, owner)
+- v0.670 Art 1: three new looks each for the Drowned Prior and the Bellringer in the cult's family look, showcase only (PB8, owner); 2 helpers
+- Sound Dec 17: Wolfwood's song rebuilt at weirdness 2 like the graveyard, draft on the showcase only (MUS3, owner)
+- v0.668 Art 2: Malrec's arms move about half as much, sleeves redrawn as natural bell sleeves (MALREC5, owner)
+- v0.666 Sound: the graveyard's music at weirdness 2 (2:00), and a darker, farther-off copy in the crypt as a quick test (MUS2, owner)

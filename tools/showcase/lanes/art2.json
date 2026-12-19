@@ -3,6 +3,28 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.691",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Draft: ashcaller, 8 directions",
+   "file": "v0.691-ashcaller-cast.gif",
+   "title": "Ashcaller's cast, round 2",
+   "note": "From your notes: from behind (north, north-west, north-east) he was lifting the fire up at the player's face. Now it goes like the front views: the arm goes up, and the fire arcs over the top of his hood and comes down out in front of him. Afterwards his empty hand comes back down beside him instead of poking out of his hem. North-west: the grey strip down his left side that looked like an arm dragging is now plain dark robe. The direction names are written out in big letters.",
+   "ask": [
+    "2. Does the cast from behind read right now? If yes, he goes into the game, then the other cultists and Tallow get the same treatment."
+   ]
+  },
+  {
+   "version": "v0.691",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Draft: ashcaller, 8 directions",
+   "file": "v0.691-ashcaller-attack.gif",
+   "title": "Ashcaller's attack (unchanged, north-west robe fixed)",
+   "note": "Same strike as before; only the north-west robe edge changed.",
+   "ask": []
+  },
+  {
    "version": "v0.683",
    "date": "2026-12-18",
    "lane": "art2",
@@ -57,9 +79,8 @@
    "title": "DRAFT: the ashcaller casting, arm tidied",
    "note": "His arm is one fixed length now, shoulder, elbow, hand, the same as from the front, and the ember sits in his hand. He lifts it on a bent elbow.",
    "wide": true,
-   "ask": [
-    "2. Good to put him in the game and do the chanter, mender, summoner, deacon and Brother Tallow the same way? (from last round, not answered yet) I'd say yes."
-   ]
+   "ask": [],
+   "answered": true
   },
   {
    "version": "v0.662",
@@ -70,7 +91,8 @@
    "title": "DRAFT: the ashcaller attacking, arm tidied",
    "note": "The same fixed-length arm, the embers thrown from his fist.",
    "wide": true,
-   "ask": []
+   "ask": [],
+   "answered": true
   }
  ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."

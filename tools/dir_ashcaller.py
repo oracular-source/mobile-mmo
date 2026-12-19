@@ -60,6 +60,8 @@ def relit(rows):
 
 
 BODY = {'s': S, 'se': SE, 'e': E, 'ne': NE, 'n': N, 'nw': relit(SE[:6] + NE[6:]), 'w': relit(E), 'sw': relit(NE[:6] + SE[6:])}
+# owner, Dec 18 19:52: from the north-west the grey gown edge down his left side "looks like an arm" dragging: from behind it's all robe.
+BODY['nw'] = [r[:4].replace('H', 'C').replace('a', 'B') + r[4:] if 12 <= i <= 21 else r for i, r in enumerate(BODY['nw'])]
 for v, r in BODY.items(): assert len(r) == H and all(len(q) == W for q in r), (v, [(i, len(q)) for i, q in enumerate(r) if len(q) != W])
 ORDER = ['s', 'se', 'e', 'ne', 'n', 'nw', 'w', 'sw']
 V = {'s': (0, 1), 'se': (1, 1), 'e': (1, 0), 'ne': (1, -1), 'n': (0, -1), 'nw': (-1, -1), 'w': (-1, 0), 'sw': (-1, 1)}      # the way he faces, on screen
@@ -203,6 +205,10 @@ def attack(v):
             'rec': lay(v, body(v), ra, sparks(*rp[-1], [(dx * 3, 3), (dx * 5, 5), (dx * 2 - 1, 6), (4, 1)], 'gzgz'))}
 
 
+AWAY_HIT = {'ne': [(6, 13), (8, 9), (8, 6)]}          # north-east: the arm goes up like the others from behind, not out sideways
+AWAY_REC = {'n': [(5, 13), (8, 12), (9, 15)], 'nw': [(5, 13), (8, 12), (9, 15)], 'ne': [(6, 13), (9, 12), (10, 15)]}   # from behind: the empty hand comes back down beside him, not out of his hem
+
+
 def cast(v):
     """Ash Bolt, the approved idea from every side: the ember lifted on a bent elbow swells in his palm as the bar fills, sparks drawn in (4 held
     frames); then his arm snaps out where he faces and the bolt leaves his hand (the release), and the empty hand comes down. The bolt is the game's."""
@@ -210,6 +216,10 @@ def cast(v):
     for i in range(4):
         r = 1.2 + i * 0.75; e = held(P, r + 1)
         h.append(lay(v, body(v, i % 2), arm, motes(*e, 9, i, 5 + i * 2, 'Gg'), ball(*e, r, 'G', 'g')))
+    if dy < 0:      # owner, Dec 18 19:52: from behind he was lifting it up at their face; like the front, the throw comes over the top and DOWN
+        ha, hp = limb(AWAY_HIT.get(v, q['hit'])); e = held(P, 3.2); to = (round(dx * 3), T - 3); top = ((e[0] + to[0]) / 2, T - 15)
+        r = lay(v, body(v, 1), ha, streak(e, top, to, 2.5, 'g', 'z'), ball(*to, 3, 'G', 'g'))
+        ra, _ = limb(AWAY_REC[v]); return h, [r, lay(v, body(v, 0), ra)]
     ha, hp = limb(q['hit'], dx * 2); e = held(P, 3.2); hand = hp[-1]; l = math.hypot(dx, dy)
     to = (round(hand[0] + dx / l * 7), min(T + 21, round(hand[1] + dy / l * 7) - (3 if dy == 0 else 0)))      # just off his hand, never under his feet
     r = lay(v, body(v, 1, dx * 2), ha, streak(e, swing(hp, e, to, hp[0]), to, 2.5, 'g', 'z'), ball(*to, 3, 'G', 'g'))
@@ -238,7 +248,7 @@ def export():
 
 # ---- pictures ----
 BG = (112, 118, 104); RGB = {k: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) for k, h in PAL.items()}
-NAMES = dict(s='S', se='SE', e='E', ne='NE', n='N', nw='NW', w='W', sw='SW')
+NAMES = dict(s='South', se='South-east', e='East', ne='North-east', n='North', nw='North-west', w='West', sw='South-west')   # spelled out and big: owner couldn't read the small letters (Dec 18)
 def draw(im, f, cx, gy, box):
     for (x, y), c in f.items():
         if box[0] <= cx + x < box[2] and box[1] <= gy + y < box[3]: im.putpixel((cx + x, gy + y), RGB[c])
@@ -254,7 +264,7 @@ def board(get, k, views=ORDER, cw=46, ch=42, gy=36, cols=4, guide=False, label=T
                 for q in range(0, cw, 3): im.putpixel((x + q, y + gy + T + r), (255, 80, 200))
     im = im.resize((im.width * k, im.height * k), Image.NEAREST)
     if label:
-        d = ImageDraw.Draw(im); d.fontmode = '1'; font = ImageFont.load_default(size=20)
+        d = ImageDraw.Draw(im); d.fontmode = '1'; font = ImageFont.load_default(size=34)
         for j, v in enumerate(views): d.text((j % cols * cw * k + 8, j // cols * ch * k + 6), NAMES[v] if isinstance(v, str) and v in NAMES else '', fill=(240, 236, 220), font=font)
     return im
 
