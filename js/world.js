@@ -813,8 +813,8 @@ function killQuiet(m){m.dead=true;m.hp=0;m.sp.timer=Infinity;m.sp.mob=null;if(pl
 // vanished (his room's guarded chest moves there, or a new one), and the Bellringer's last toll is a real one: the
 // shockwave rolls out and hurts (and slows) like his Toll, just no stun. The animations (BOSS_FX) play where he stood.
 const VANISH={at:0.25,chest:1.5,toll:0.42}; // chest: seconds until it drops in (after the animation); toll: the slam in his animation
-// The Prior's wail and vanish (PB8) runs longer: the kill (his water draining, the doors, the chest) waits until he's gone.
-function vanishT(m){const D=m.def.grasp&&MOB_DEATH_IMG.prior_vanish&&MOB_DEATH_IMG.prior_vanish.f.length>11?MOB_DEATH_IMG.prior_vanish:null;return D?Math.max(VANISH.chest,D.t.reduce((a,b)=>a+b,0)-0.3):VANISH.chest}
+// The Prior's and the Bellringer's wail and vanish (PB8) run longer: the kill (his water draining, the doors, the chest) waits until he's gone.
+function vanishT(m){const D=typeof BOSS8!=='undefined'&&BOSS8[m.def.img]?MOB_DEATH_IMG[m.def.img+'_vanish']:null;return D?Math.max(VANISH.chest,D.t.reduce((a,b)=>a+b,0)-0.3):VANISH.chest}
 const FINALE={hp:0.75,dmg:0.75,gap:4,first:2.5,pass:3,rise:3,ring:3,drag:10,wade:0.5}; // wade: speed in the finale water (owner, Nov 30: a 50% slow; the Prior's own room keeps WADE) // rise 60 -> 3 s (owner, Nov 30: the water pours in and fills the whole room from the start)
 const finale={on:false,done:false,armed:false,turn:'toll',cd:0,mobs:[],L:null,at:null,A:null}; // A = the floor it's on
 function finaleReset(){finFxClear();finale.body=null;finale.pay=null;finale.on=false;finale.done=false;finale.armed=false;finale.mobs=[];finale.L=null;finale.at=null;finale.A=null}

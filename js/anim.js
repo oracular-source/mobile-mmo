@@ -177,7 +177,7 @@ function castFrame(m){const C=MOB_CAST_IMG[m.def.img];if(!C)return null;
 // on the same tick, so damage, timing and the sim are untouched. Your hurt number waits for the strike frame (the smear's
 // length, mobHurtWait). The Weeping Bride is the one exception (owner, Dec 16): claws out and swipe in one fast motion. ?eatkt=0 shows the old timing.
 const EATKT=!/[?&]eatkt=0\b/.test(location.search);
-const EATK_T={boss1:[0.81,0.05,0.08,0.16],malrec:[0.63,0.2,0.08,0.22],prior:[0.47,0.11,0.12,0.34],bellringer:[0.73,0.05,0.08,0.15],
+const EATK_T={boss1:[0.81,0.05,0.08,0.16],malrec:[0.63,0.2,0.08,0.22],prior:[0.47,0.11,0.12,0.34],bellringer:[0.52,0.05,0.1,0.38],
   gnaw:[0.54,0.05,0.08,0.12],greyfang:[0.62,0.06,0.16,0.16],oldscar:[0.33,0.05,0.08,0.11],skel:[0.48,0.05,0.08,0.11],boar:[0.37,0.05,0.08,0.12],ironshell:[0.58,0.05,0.08,0.14],bride:[0.16,0.08,0.08,0.12],dead:[0.54,0.05,0.08,0.14], // heavy
   wolf:[0.31,0.05,0.07,0.11],zealot:[0.39,0.05,0.07,0.13],ashcaller:[0.33,0.05,0.07,0.12],chanter:[0.39,0.05,0.07,0.13],deacon:[0.42,0.05,0.1,0.07],mender:[0.35,0.05,0.07,0.12],
   summoner:[0.33,0.05,0.07,0.12],acolyte:[0.39,0.05,0.07,0.13],brat:[0.51,0.05,0.07,0.12],palerat:[0.51,0.05,0.07,0.12], // mid
@@ -317,7 +317,7 @@ function fxDraw(){
       const last=i===T.length-1,e=f.t-acc; // on the last frame: lies there (its time + hold), then fades; old deaths without fade fade over the last frame
       const a=!last||D.stay?1:D.fade?Math.max(0,Math.min(1,1-(e-T[i]-(D.hold||0))/D.fade)):Math.max(0,1-e/T[i]);
       if(f.sr){lx.globalAlpha=f.fl?a*Math.max(0,1-f.t/f.life):a;shadow(f.x,f.sy,f.sr)} // its shadow stays under it (a wisp's goes as it does)
-      lx.globalAlpha=a;drawPose(D.f[i],f.x,f.y,f.dir,f.iw);lx.globalAlpha=1}
+      lx.globalAlpha=a*(D.f[i].a===undefined?1:D.f[i].a);drawPose(D.f[i],f.x,f.y,f.dir,f.iw);lx.globalAlpha=1}
     else if(f.k==='parc'||f.k==='pthrust')playerFxDraw(f)
 });finFxDraw()} // the finale bosses' dark shapes (js/malrec_finale.js)
 // Every frame, after the lighting (so the dark doesn't swallow it): the bone in the King's hand, in the air and in pieces.
