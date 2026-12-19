@@ -78,7 +78,7 @@ class Mix:
         ir = np.exp(-np.arange(int(room * SR)) / SR / (room / 6.9)); ir = np.stack([lp(R.normal(0, 1, len(ir)), 5000) * ir for _ in (0, 1)]) * .03
         ir[:, :int(.02 * SR)] = 0; x = s.dry + np.stack([fftconvolve(s.wet[c], ir[c])[:s.n] for c in (0, 1)])
         return resample_poly(x, 2, 1, axis=1) # back up to 44.1 kHz; the 22 kHz top end stays soft, like the old banks
-def save(x, path, lufs=-20):
+def save(x, path, lufs=-23): # owner, Dec 18: drafts were "screaming a little loud"; 3 dB down from -20
     from sound_measure import kweight
     p = sum(kweight(c) ** 2 for c in x); w = int(.4 * 44100); b = p[:p.size // w * w].reshape(-1, w).mean(1); b = b[b > b.max() * .05]
     x = x * 10 ** ((lufs - (-.691 + 10 * np.log10(b.mean()))) / 20); x = x / max(1, np.abs(x).max() / .95)
