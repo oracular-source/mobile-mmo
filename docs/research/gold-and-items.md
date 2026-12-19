@@ -1,5 +1,7 @@
 # Gold, items and teleport orbs (research, Nov 19)
 
+> **Start at `docs/items.md`** (Dec 18): it gathers every gear decision and notes what changed since this research (repairs replaced by the soul, Malrec's chest is no longer pick 1 of 3).
+
 Deep dive for the "Items and gold rethink" card on the board. Must be settled before Zone 2. Nothing here is built yet; the owner picks.
 
 ## The owner's brief (Nov 19)
