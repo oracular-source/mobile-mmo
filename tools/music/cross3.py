@@ -15,6 +15,9 @@ from bank import Mix, bars, produce, level, save, OUT
 T = 'B4:1 D5:1 G5:1 | F5:1.5 E5:.5 D5:1 | E5:2 C5:1 | D5:3 | B4:1 E5:1 G5:1 | A5:1.5 G5:.5 F5:1 | E5:1 G5:1 E5:1 | D5:2.5 r:.5'
 T2 = 'B4:1 D5:1 G5:1 | F5:1.5 E5:.5 D5:1 | E5:2 C5:1 | D5:2.5 r:.5 | B4:1 E5:1 G5:1 | F5:1.5 E5:.5 C5:1 | D5:1 C5:1 A4:1 | G4:2.5 r:.5'
 THREAD = 'E5:.5 D5:.5 C5:1 A4:1 | r:3 | E5:.5 D5:.5 C5:1 A4:1 | B4:3' # the town's four notes, whistled quick
+TAKES_D = dict(T='D5:1 G5:1 B5:1 | A5:1.5 G5:.5 E5:1 | D5:2 E5:1 | G5:3 | E5:1 G5:1 C6:1 | B5:1.5 A5:.5 G5:1 | F5:1 A5:1 F5:1 | D5:2.5 r:.5',
+              T2='B4:1 D5:1 G5:1 | E5:2 D5:1 | C5:1 E5:1 A5:1 | G5:3 | E5:1 D5:1 B4:1 | C5:1.5 B4:.5 A4:1 | D5:1 C5:1 A4:1 | G4:2.5 r:.5',
+              END='D5:1 G5:1 B5:1 | A5:1.5 G5:.5 E5:1 | G5:3') # Roadside's new tune (take d)
 TAKES = {
     'a': dict(bpm=105, chime=76, sharp=False, land='E5:3', pulse=(82.4, 110), # Hearth: the old chords
               I='E2 B2 E3 G3 | D3 A3 D4 F4 | C3 G3 C4 E4 | E2 B2 E3 G3',
@@ -38,11 +41,42 @@ TAKES = {
               A2='G2 D3 B3 D4 | C3 G3 C4 E4 | A2 E3 A3 C4 | G2 D3 B3 D4 | E2 B2 E3 G3 | A2 E3 A3 C4 | D3 A3 C4 F#4 | G2 D3 B3 D4',
               B='C3 G3 C4 E4 | G2 D3 B3 D4 | F2 C3 A3 C4 | D3 A3 D4 F#4',
               ENDC='G2 D3 B3 D4 | A2 E3 A3 C4 | D3 A3 D4 F#4 | G2 D3 B3 D4'),
+    # owner, Dec 19 01:58: Roadside's new tune was "really fancy, like Disney"; keep it middle ground, ominous. So: E Dorian, the
+    # old folk mode (minor, but its raised sixth keeps it from sounding sad), one dark borrowed chord (C) and a B major turn home;
+    # played plain (no turns on long notes), lower (running notes and glass an octave down), one bird each time, 108 bpm
+    'e': dict(bpm=108, chime=76, sharp=False, land='E5:3', pulse=(82.4, 82.4), birds=1, orn=False, low=True,
+              T='B4:1 E5:1 F#5:1 | G5:2 F#5:1 | E5:1 D5:1 E5:1 | B4:3 | A4:1 C#5:1 E5:1 | D5:1.5 C#5:.5 B4:1 | A4:1 B4:1 D5:1 | E5:2.5 r:.5',
+              T2='G5:1 F#5:1 E5:1 | D5:2 B4:1 | C#5:1 E5:1 A5:1 | G5:3 | F#5:1 E5:1 D5:1 | E5:1.5 D5:.5 B4:1 | A4:1 B4:1 G4:1 | E4:2.5 r:.5',
+              BR='B4:1 r:2 | A4:1 r:2 | G4:1 F#4:1 E4:1 | r:3',
+              END='B4:1 E5:1 F#5:1 | G5:2 F#5:1 | E5:3',
+              I='E2 B2 E3 G3 | A2 E3 A3 C#4 | E2 B2 E3 G3 | B2 F#3 B3 D#4',
+              A='E2 B2 E3 G3 | G2 D3 B3 D4 | A2 E3 A3 C#4 | E2 B2 E3 G3 | A2 E3 A3 C#4 | D3 A3 D4 F#4 | B2 F#3 B3 D4 | E2 B2 E3 G3',
+              A2='E2 B2 E3 G3 | G2 D3 B3 D4 | A2 E3 A3 C#4 | E2 B2 E3 G3 | D3 A3 D4 F#4 | E2 B2 E3 G3 | C3 G3 C4 E4 | E2 B2 E3 G3',
+              B='E2 B2 E3 G3 | A2 E3 A3 C#4 | C3 G3 C4 E4 | B2 F#3 B3 D#4',
+              ENDC='E2 B2 E3 G3 | G2 D3 B3 D4 | C3 G3 C4 E4 | E2 B2 E3 G3'),
     'c': dict(bpm=100, chime=79, sharp=True, land='G5:3', pulse=(98.0, 110), # Campfire: plain G major, F sharp in the tune
               I='G2 D3 B3 D4 | C3 G3 C4 E4 | G2 D3 B3 D4 | D3 A3 D4 F#4',
               A='G2 D3 B3 D4 | D3 A3 D4 F#4 | C3 G3 C4 E4 | G2 D3 B3 D4 | E2 B2 E3 G3 | D3 A3 D4 F#4 | C3 G3 C4 E4 | D3 A3 D4 F#4',
               A2='G2 D3 B3 D4 | D3 A3 D4 F#4 | C3 G3 C4 E4 | G2 D3 B3 D4 | E2 B2 E3 G3 | C3 G3 C4 E4 | D3 A3 C4 F#4 | G2 D3 B3 D4',
               B='A2 E3 A3 C4 | E2 B2 E3 G3 | C3 G3 C4 E4 | D3 A3 D4 F#4'),
+    # middle-ground trials (owner, Dec 19 01:58 "ABC trials on this"): e above is A; f = B, the Roadside tune toned down (plain, low,
+    # minor chords under it); g = C, a new walking tune in A minor, the darkest of the three
+    'f': dict(bpm=112, chime=79, sharp=False, land='G5:3', pulse=(82.4, 82.4), birds=1, orn=False, low=True,
+              T=TAKES_D['T'], T2=TAKES_D['T2'], BR='E5:1 r:2 | D5:1 r:2 | C5:1 B4:1 A4:1 | r:3', END=TAKES_D['END'],
+              I='E2 B2 E3 G3 | A2 E3 A3 C4 | E2 B2 E3 G3 | D3 A3 D4 F#4',
+              A='E2 B2 E3 G3 | A2 E3 A3 C4 | G2 D3 B3 D4 | E2 B2 E3 G3 | C3 G3 C4 E4 | E2 B2 E3 G3 | F2 C3 A3 C4 | D3 A3 D4 F#4',
+              A2='E2 B2 E3 G3 | C3 G3 C4 E4 | A2 E3 A3 C4 | E2 B2 E3 G3 | E2 B2 E3 G3 | A2 E3 A3 C4 | D3 A3 C4 F#4 | G2 D3 B3 D4',
+              B='A2 E3 A3 C4 | G2 D3 B3 D4 | F2 C3 A3 C4 | D3 A3 D4 F#4',
+              ENDC='E2 B2 E3 G3 | A2 E3 A3 C4 | D3 A3 D4 F#4 | G2 D3 B3 D4'),
+    'g': dict(bpm=100, chime=76, sharp=False, land='A4:3', pulse=(55.0, 82.4), birds=1, orn=False, low=True,
+              T='E5:1 A5:1 G5:1 | E5:2 D5:1 | C5:1 D5:1 E5:1 | A4:3 | C5:1 E5:1 G5:1 | F5:1.5 E5:.5 D5:1 | E5:1 C5:1 B4:1 | A4:2.5 r:.5',
+              T2='A5:1 G5:1 E5:1 | D5:2 E5:1 | F5:1 E5:1 D5:1 | E5:3 | A4:1 C5:1 E5:1 | D5:1 C5:1 B4:1 | C5:1 B4:1 G#4:1 | A4:2.5 r:.5',
+              BR='E5:1 r:2 | D5:1 r:2 | C5:1 B4:1 A4:1 | r:3', END='E5:1 A5:1 G5:1 | E5:2 D5:1 | A4:3',
+              I='A2 E3 A3 C4 | F2 C3 A3 C4 | A2 E3 A3 C4 | E2 B2 G#3 D4',
+              A='A2 E3 A3 C4 | C3 G3 C4 E4 | A2 E3 A3 C4 | F2 C3 A3 C4 | C3 G3 C4 E4 | D3 A3 D4 F4 | E2 B2 G#3 D4 | A2 E3 A3 C4',
+              A2='A2 E3 A3 C4 | G2 D3 B3 D4 | D3 A3 D4 F4 | E2 B2 E3 G3 | A2 E3 A3 C4 | G2 D3 B3 D4 | E2 B2 G#3 D4 | A2 E3 A3 C4',
+              B='A2 E3 A3 C4 | G2 D3 B3 D4 | F2 C3 A3 C4 | E2 B2 G#3 D4',
+              ENDC='A2 E3 A3 C4 | C3 G3 C4 E4 | E2 B2 G#3 D4 | A2 E3 A3 C4'),
 }
 
 def take(k):
@@ -51,30 +85,31 @@ def take(k):
     full.M = M = Mix(75); marks = {'breaks': [], 'pulse': o['pulse']}; P = full.P
     I, A, A2, B = (bars(o[x]) for x in ('I', 'A', 'A2', 'B'))
     TT, TT2, BRK = o.get('T', T), o.get('T2', T2), o.get('BR', THREAD)
+    OR = o.get('orn', True); UP = 24 if o.get('low') else 12; HG = -12 if o.get('low') else 12
     def birds(t0, n): # two or three quick high celesta notes falling, like a bird in the trees; soft, panned wide
         for k in range(n):
             tt = t0 + k * 2.3 * bar + (k % 2) * spb; hi = (98, 95, 93)[k % 3]
             for j, m in enumerate((hi, hi - 3, hi - 5)[:2 + k % 2]): M.play(tt + j * .09, P['arp2'], m - 12, .12, .09, (-.7, .7)[k % 2], .5)
     t = .3
     # intro, 4 bars: running notes, a low pluck, one chime
-    full.arp(t, I, P['arp'], .3, .3, 12)
-    if o.get('birds'): birds(t + bar, 2)
+    full.arp(t, I, P['arp'], .3, .3, UP)
+    if o.get('birds'): birds(t + bar, 1 if o['birds'] == 1 else 2)
     for i, c in enumerate(full.nums(I)): M.play(t + i * bar, P['bass'], c[0] - (12 if c[0] >= 45 else 0), spb, .35 * bank.BASSV, -.15, .3)
     M.play(t, P['bell'], o['chime'], 3, .15, -.4, .6); full.fill(t + 3 * bar); t += 4 * bar
     # the tune on the music box, the band under it
-    full.lead(t, sh(TT), P['lead'], .6, .1); full.oompah(t, A, drum=.22, back=0); t += 8 * bar
+    full.lead(t, sh(TT), P['lead'], .6, .1, orn=OR); full.oompah(t, A, drum=.22, back=0); t += 8 * bar
     # the tune's second half-answer, glass voice under it, celesta running, the choir in
-    full.lead(t, sh(TT2), P['lead'], .56, .1); full.third(t, sh(TT2), P['third'], .22, -.2, A2); full.oompah(t, A2, .38, .14, .24)
-    full.arp(t, A2, P['arp2'], .15, -.45); full.pad(t, A2, .035); full.fill(t + 7 * bar); t += 8 * bar
+    full.lead(t, sh(TT2), P['lead'], .56, .1, orn=OR); full.third(t, sh(TT2), P['third'], .22, -.2, A2); full.oompah(t, A2, .38, .14, .24)
+    full.arp(t, A2, P['arp2'], .15, -.45, UP); full.pad(t, A2, .035); full.fill(t + 7 * bar); t += 8 * bar
     # a short breath: the town's four notes whistled on the celesta over plucked chords, no drum
     b0 = t
     for i, c in enumerate(full.nums(B)): M.play(t + i * bar, P['bass'], c[0] - (12 if c[0] >= 45 else 0), spb, .33 * bank.BASSV, -.15, .3); M.play(t + i * bar + spb, P['chord'], c[2], spb * .7, .1, .3, .35)
     full.lead(t, BRK, P['arp2'], .5, -.1, orn=False)
-    if o.get('birds'): birds(t + spb, 2)
+    if o.get('birds'): birds(t + spb, 1 if o['birds'] == 1 else 2)
     marks['breaks'].append((b0, t + 4 * bar)); t += 4 * bar
     # home: the tune once more, fuller, the glass an octave up softly, knock on 1 and 3
-    full.lead(t, sh(TT), P['lead'], .6, -.1); full.lead(t, sh(TT), P['home'], .22, .2, 12, orn=False); full.oompah(t, A, .4, .15, .26)
-    full.arp(t, A, P['arp'], .18, .45); full.pad(t, A, .03); t += 8 * bar
+    full.lead(t, sh(TT), P['lead'], .6, -.1, orn=OR); full.lead(t, sh(TT), P['home'], .22, .2, HG, orn=False); full.oompah(t, A, .4, .15, .26)
+    full.arp(t, A, P['arp'], .18, .45, UP); full.pad(t, A, .03); t += 8 * bar
     # ending: the opening phrase, landing home
     full.lead(t, sh(o.get('END', 'B4:1 D5:1 G5:1 | F5:1.5 E5:.5 D5:1 | ' + o['land'])), P['lead'], .5); full.oompah(t, bars(o.get('ENDC', o['I'].rsplit('|', 1)[0] + '| ' + o['A2'].split('|')[-1])), .32, .12)
     M.play(t + 3 * bar, P['bell'], o['chime'], 3, .14, -.4, .6); t += 4 * bar
