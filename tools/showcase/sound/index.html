@@ -31,8 +31,25 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(max-width:600px){.pair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
+<div class="band" id="mus5k">
+<p class="tag">Sound chat · Toy Box, round 8 · Dec 18 · <b>waiting on you</b></p>
+<h2>Toy Box: everything on the beat</h2>
+<div class="clips" style="grid-template-columns:minmax(0,1fr)">
+<figure class="clip song"><video src="docs/media/clips/v0.627-stroll-graveyard.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus5-graveyard-toybox8.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>Toy Box, round 8</b> (0:58) Your note: round 7 is better, but the part that comes in around 0:15 feels off the beat.<ul style="margin:8px 0 0;padding-left:20px">
+<li style="margin:5px 0"><b>Why it felt late.</b> The chords and the second voice are played on the glass harmonica, and the soft pad under them is a choir. Both swell in instead of striking: the glass takes about a tenth of a second to reach full volume, the choir half a second. So they started on the beat but you heard them land after it, a little behind everything else. That's what jumps out at about 0:15 to 0:18, where the second tune brings in the glass voice under the lead.</li>
+<li style="margin:5px 0"><b>The fix.</b> Swelling sounds now start just before the beat, so they peak exactly on it, like a real player leaning into a bowed or sung note. They're still soft; nothing got sharper.</li>
+<li style="margin:5px 0"><b>Everything else is round 7:</b> the chords that fit, the levelling and the volume.</li>
+</ul></figcaption></figure>
+<figure class="clip song"><video src="docs/media/clips/v0.627-stroll-graveyard.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus5-graveyard-toybox7.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>Toy Box, round 7</b> for comparison.</figcaption></figure>
+</div>
+<div class="ask"><b>Questions</b><ol>
+<li>Does everything sit on the beat now, around 0:15 and anywhere else? <i>My pick: yes; if a spot still feels off, give the time.</i></li>
+<li>If yes: go on to the full 4 to 6 minute graveyard song in this sound? <i>My pick: yes.</i></li>
+</ol></div>
+<script>document.querySelectorAll('#mus5k .song').forEach(function(x){var a=x.querySelector('audio'),v=x.querySelector('video');a.addEventListener('play',function(){document.querySelectorAll('audio').forEach(function(b){if(b!==a)b.pause()});v.play().catch(function(){})});a.addEventListener('pause',function(){v.pause()})})</script>
+</div>
 <div class="band" id="mus5j">
-<p class="tag">Sound chat · Toy Box, round 7 · Dec 18 · <b>waiting on you</b></p>
+<p class="tag">Sound chat · Toy Box, round 7 · Dec 18 · <b>you: better; timing at 0:15 off (round 8 above)</b></p>
 <h2>Toy Box: chords that fit, everything levelled, quieter</h2>
 <div class="clips" style="grid-template-columns:minmax(0,1fr)">
 <figure class="clip song"><video src="docs/media/clips/v0.627-stroll-graveyard.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus5-graveyard-toybox7.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>Toy Box, round 7</b> (0:58) Your notes: the lower chords don't match the tune super well; keep them ominous. Everything levelled out and quieter.<ul style="margin:8px 0 0;padding-left:20px">

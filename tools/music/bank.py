@@ -119,6 +119,10 @@ class Mix:
     def __init__(s, secs): s.n = int(secs * SR); s.dry = np.zeros((2, s.n)); s.wet = np.zeros((2, s.n))
     def play(s, t, inst, m, dur, vel=.7, pan=0., rev=.4):
         x = note(inst, m, dur, vel).copy(); f = min(len(x), int(.04 * SR)); x[-f:] *= np.linspace(1, 0, f) ** 2 # no click at the end
+        if TIGHT: # owner, Dec 18 22:28: the part coming in at ~0:15-0:18 felt off the beat. Swelling sounds (the glass harmonica's
+            # 0.1 s rub-in, the choir's 0.5 s) only reach full volume well after the beat, so they sound late. Start them early
+            # so each one peaks right on its beat, the way a player leans into a bowed or sung note.
+            t = max(0., t - {'glassharm': .07, 'choir': .3, 'bowmetal': .08, 'synpad': .17}.get(inst, 0.))
         i = int(t * SR); k = min(len(x), s.n - i)
         if k <= 0: return
         g = np.array([np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)])[:, None]
@@ -152,6 +156,7 @@ BASSV = 1. # the low pluck; round 5 .7 so it doesn't grow when the tune comes do
 CHORDV = 1. # the bouncing chords and running notes; round 6 .8 (owner, Dec 18 21:41: down a tad, the lead stays the lead)
 LEADV = 1. # how loud the tune is against the band; Toy Box round 5 uses .63 (-4 dB)
 ROOM = 1. # how much reverb; Toy Box round 4 uses less (owner: the notes stack into a ring)
+TIGHT = False # swelling instruments start early so they peak on the beat (round 8)
 FIT = False # chords picked to hold the tune's notes (round 7)
 LEVEL = False # even the song out section to section (round 7)
 LUFS = -26 # how loud drafts are saved
@@ -290,6 +295,9 @@ def toy6(): # the approved Toy Box mix (owner, Dec 18 21:41): the base for the f
 def toy7(): # owner, Dec 18 22:19: low chords that fit the tune (still ominous), everything levelled out and quieter
     global ROOM, LEADV, BASSV, CHORDV, FIT, LEVEL, LUFS
     ROOM, LEADV, BASSV, CHORDV, FIT, LEVEL, LUFS = .55, .63, .7, .8, True, True, -29; grave('toybox2', True, 'graveyard-toybox7')
+def toy8(): # owner, Dec 18 22:28: round 7 is better; get the part that comes in around 0:15 on the beat, easy for any ear
+    global ROOM, LEADV, BASSV, CHORDV, FIT, LEVEL, LUFS, TIGHT
+    ROOM, LEADV, BASSV, CHORDV, FIT, LEVEL, LUFS, TIGHT = .55, .63, .7, .8, True, True, -29, True; grave('toybox2', True, 'graveyard-toybox8')
 def styles():
     grave('ours', True, 'graveyard-C2')
     for k in ('toybox', 'synth', 'noir'): grave(k, True, f'graveyard-{k}')
@@ -297,4 +305,4 @@ def abc():
     grave('ours', False, 'graveyard-A'); grave('old', True, 'graveyard-B'); grave('ours', True, 'graveyard-C')
     for k in INST2:
         M = Mix(9.5); M.line(.2, .66, PHRASE, k, .75, 0, .35, -12 if k == 'muted' else 0); save(M.done(), f'{OUT}/{k}.mp3', -25)
-if __name__ == '__main__': {'sheet': sheet, 'grave': grave, 'abc': abc, 'styles': styles, 'toy2': toy2, 'toy3': toy3, 'toy4': toy4, 'toy5': toy5, 'toy6': toy6, 'toy7': toy7}[sys.argv[1]]()
+if __name__ == '__main__': {'sheet': sheet, 'grave': grave, 'abc': abc, 'styles': styles, 'toy2': toy2, 'toy3': toy3, 'toy4': toy4, 'toy5': toy5, 'toy6': toy6, 'toy7': toy7, 'toy8': toy8}[sys.argv[1]]()
