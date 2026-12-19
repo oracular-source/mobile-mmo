@@ -355,12 +355,21 @@ SETUP['cultcheck']=("G.mobs.forEach(o=>o.dead=true);P.x=27.5*16;P.y=26*16;P.dir=
   "const F=[['mender',-40,-2],['summoner',40,-2],['deacon',2,-44]].map(([t,x,y])=>{const o=arenaMob(t,14,P.x+x,P.y+y,'pk');o.maxhp=o.hp=9999;o.noLoot=1;o.state='chase';o.threat={p:999,pet:0};return o}),[a,b,c]=F;"
   "a.healCd=2;b.bolt=3;a.atk=1.2;b.atk=0.8;W.focus={x:P.x,y:P.y-14};W.crop=[130,100];W.acts=[[20,()=>{c.hp=4000}],[200,()=>killMob(a)],[225,()=>killMob(b)],[250,()=>killMob(c)]];W.n=300;")
 for _k in ('cultline','cultfight','cultcheck','tallow','deaconbonk'): AREA[_k]='chapel';CLASS[_k]='warrior'
+# ED1c (Art 2, Dec 18): the graveyard's headstone rows by the flooded corner, walking past the one open grave left.
+SETUP['ed1cgraves']="G.mobs.forEach(o=>o.dead=true);P.x=34*16;P.y=22.6*16;P.dir=-1;P.tx=30*16;P.ty=22.6*16;W.focus={x:32*16,y:22*16};W.crop=[208,144];W.n=90;W.god=1;"
+SETUP['ed1cchapel']="G.mobs.forEach(o=>o.dead=true);P.x=19*16;P.y=25*16;P.tx=null;W.focus={x:16*16,y:24.5*16};W.crop=[120,90];W.n=2;W.god=1;"
+AREA['ed1cchapel']='chapel';AREA['ed1cgraves']='graveyard';VIEW['ed1cgraves']=(960,720,1)  # wide, so the camera holds the whole block of rows
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
     vw=VIEW.get(scene,(390,844,2));pg=await b.new_page(viewport={'width':vw[0],'height':vw[1]},device_scale_factor=vw[2])
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    if os.environ.get('FILM_PATCH'):   # ED1c: append a draft file to js/area.js (a later function of the same name wins), to film drafts without touching the game
+      _extra=open(os.environ['FILM_PATCH']).read()
+      async def _patch(route):
+        await route.fulfill(body=open(ROOT+'/js/area.js').read()+'\n'+_extra,content_type='text/javascript')
+      await pg.route('**/js/area.js*',_patch)
     if scene in CLASS:
       await pg.goto('file://'+ROOT+'/index.html?debug&film');await pg.evaluate("c=>{localStorage['ashfen-class']=JSON.stringify(c)}",CLASS[scene])
     await pg.goto('file://'+ROOT+'/index.html?debug&film&level=9&area='+AREA.get(scene,'crypt'))

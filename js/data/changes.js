@@ -4,6 +4,10 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 18',items:[
+    "The chapel's ashcallers now turn to face you from every side: they walk with their ash whirling round them and throw their fire from whichever way they're facing.",
+    "The Sunken Graveyard has one open grave left, with its own headstone, a dark pit and a heap of earth, and more headstones where the others were. The crypt's walls are plain stone now (no more rows of skulls), and both stairways meet the walls cleanly.",
+    "The old bridge north of the crossroads has handrails, and the bank's lamp hangs out over the stone walk up to its door.",
+    "Stepping out of water, the ripple round your feet fades away at the bank instead of following you onto dry ground. In Dungeon 1 the urn lies spilled with its ash on the floor, and the bedrolls are big enough to sleep on.",
     'The FPS report now notes your detail setting, zoom and whether a finger is on the screen every second, to pin down where phones slow down.',
     'Ruined Chapel: fewer, smaller cultist camps with more room between them, so pulling one no longer drags in the next. Each kill there is worth more, so levelling there takes about as long.',
     "The old bridge north of the crossroads looks like one bridge now, and the bank has barrels and a lamp out front.",

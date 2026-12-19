@@ -131,7 +131,8 @@ const MAL_UP={half:[20,-38,12],high:[20,-39,11],down:[24,-27,10],back:[25,-33,11
 // He never blinks: he just stares (owner, Dec 17 18:40). Kept as a hook in case that changes.
 function malBlink(m){return 1}
 // Where his Ash Bolt leaves from (js/world.js): the fire nearest you. Others: their chest.
-function mobBoltFrom(m){if(m.def.img!=='malrec')return{x:m.x,y:m.y-12};const O=m.mf&&m.mf.o;if(!O||!O.length)return{x:m.x,y:m.y-28};
+function mobBoltFrom(m){const A=typeof DIR_IMG!=='undefined'&&DIR_IMG[m.def.img],h=A&&A.ho&&m._nsv&&A.ho[m._nsv.d8];if(h)return{x:m.x+h[0],y:m.y+h[1]}; // the ashcaller: from his hand, the way he faces (ASH9)
+  if(m.def.img!=='malrec')return{x:m.x,y:m.y-12};const O=m.mf&&m.mf.o;if(!O||!O.length)return{x:m.x,y:m.y-28};
   const o=O.reduce((a,b)=>dist(a,player)<dist(b,player)?a:b);return{x:o.x,y:o.y-o.h}}
 // Candle Wake: motes leave a fire of his for the candle, whose flame stretches and splits as the wisp tears free (js/anim.js).
 const MALREC_WAKE={m0:0.26,m1:0.62,s0:0.56,s1:0.94};

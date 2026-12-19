@@ -205,6 +205,7 @@ def attack(v):
             'rec': lay(v, body(v), ra, sparks(*rp[-1], [(dx * 3, 3), (dx * 5, 5), (dx * 2 - 1, 6), (4, 1)], 'gzgz'))}
 
 
+CAST_TO = {}                                          # where the bolt sits as it leaves him, per view: the game's Ash Bolt starts there (ASH9)
 AWAY_HIT = {'ne': [(6, 13), (8, 9), (8, 6)]}          # north-east: the arm goes up like the others from behind, not out sideways
 AWAY_REC = {'n': [(5, 13), (8, 12), (9, 15)], 'nw': [(5, 13), (8, 12), (9, 15)], 'ne': [(6, 13), (9, 12), (10, 15)]}   # from behind: the empty hand comes back down beside him, not out of his hem
 
@@ -218,12 +219,13 @@ def cast(v):
         h.append(lay(v, body(v, i % 2), arm, motes(*e, 9, i, 5 + i * 2, 'Gg'), ball(*e, r, 'G', 'g')))
     if dy < 0:      # owner, Dec 18 19:52: from behind he was lifting it up at their face; like the front, the throw comes over the top and DOWN
         ha, hp = limb(AWAY_HIT.get(v, q['hit'])); e = held(P, 3.2); to = (round(dx * 3), T - 3); top = ((e[0] + to[0]) / 2, T - 15)
-        r = lay(v, body(v, 1), ha, streak(e, top, to, 2.5, 'g', 'z'), ball(*to, 3, 'G', 'g'))
+        r = lay(v, body(v, 1), ha, streak(e, top, to, 2.5, 'g', 'z'), ball(*to, 3, 'G', 'g')); CAST_TO[v] = to
         ra, _ = limb(AWAY_REC[v]); return h, [r, lay(v, body(v, 0), ra)]
     ha, hp = limb(q['hit'], dx * 2); e = held(P, 3.2); hand = hp[-1]; l = math.hypot(dx, dy)
     to = (round(hand[0] + dx / l * 7), min(T + 21, round(hand[1] + dy / l * 7) - (3 if dy == 0 else 0)))      # just off his hand, never under his feet
-    r = lay(v, body(v, 1, dx * 2), ha, streak(e, swing(hp, e, to, hp[0]), to, 2.5, 'g', 'z'), ball(*to, 3, 'G', 'g'))
+    r = lay(v, body(v, 1, dx * 2), ha, streak(e, swing(hp, e, to, hp[0]), to, 2.5, 'g', 'z'), ball(*to, 3, 'G', 'g')); CAST_TO[v] = to
     return h, [r, attack(v)['rec']]
+
 
 
 VIEWS = {v: {'stand': figure(v, 0), 'idle': idle(v), 'walk': walk(v)} for v in ORDER}
@@ -233,16 +235,48 @@ EATK = [0.33, 0.05, 0.07, 0.12]                               # EATK_T.ashcaller
 CAST_T = 1.0; REL_T = [0.1, 0.13]                             # js/data/mobs.js Ash Bolt, cult_export.py casts()
 
 
+def plain(v, dn=0, beat=None):
+    """figure() without the whirl: his robe and resting arm. The game draws the whirl itself (js/render.js ashWhirl), so it isn't stored 36 times over."""
+    B = body(v, dn, beat=beat); arm = L.arm(*pts(v, REST[v], dn, beat is not None))
+    return over(arm, B) if v in FAR else over(B, arm)
+
+
+def lay_whirl(v, base, i, dn=0, moving=False):
+    """The game's way of putting the whirl on plain(): must give exactly figure(). Behind him from the far side; from the near side the rest
+    of it behind, the part at his palm in front (fire over anything, ash only where nothing is drawn)."""
+    hx, hy = REST[v][-1][0], T + REST[v][-1][1] + (0 if moving else dn); go = V[v] if moving else (0, 0); n = math.hypot(*go) or 1
+    near, back = whirl(hx, hy, i, (go[0] / n, go[1] / n))
+    if v in FAR: return over(back, near, base)
+    out = over(back, base)
+    for p, c in near.items():
+        if p not in out or c in 'gG': out[p] = c
+    return out
+
+
+GAME_VIEWS = ('e', 'w', 's', 'n')                             # js/render.js dirBite picks only these four for a strike
+
+
 def export():
-    """For the game, same shape as dir_cult.export(): v (stand, walk x4, idle patches), b (all 8 strikes), and what the zealot hasn't got: v.<dir>.stroll (the
-    whirl over each walking beat, 12 patches) and c (casts {dir: {h, r}} as {rows, ox, by})."""
-    patch = __import__('wolf_export').patch; half = 24; out = {'por': 1, 'pal': PAL, 't': EATK, 'ms': IDLE_MS, 'v': {}, 'b': {}, 'c': {}}
+    """For the game (tools/wolf_export.py, ASH9), same shape as dir_cult.export(): v (stand, walk x4, idle patches: his breathing), b (strikes),
+    plus wh {dir: [hand x, hand y]} where the whirl rises from (js/render.js draws it in code, on its own clock, standing or walking),
+    far (views where it's behind him), c {dir: {h, r}} his Ash Bolt cast in all 8 views, ho {dir: [x, y]} where the bolt leaves his hand.
+    x = 0 his middle, y = 0 the row his feet stand on (the game's m.y + 1)."""
+    patch = __import__('wolf_export').patch
+    for v in ORDER:                                            # the split must give back the reviewed pictures exactly
+        for i in range(12):
+            assert lay_whirl(v, plain(v, int(3 <= i <= 8)), i, int(3 <= i <= 8)) == VIEWS[v]['idle'][i], (v, i)
+            assert lay_whirl(v, plain(v, (1, 0, 1, 0)[i % 4], i % 4), i, moving=True) == VIEWS[v]['walk'][i], (v, 'walk', i)
+    bodies = [plain(v, dn, b) for v in ORDER for dn in (0, 1) for b in (None, 0, 1, 2, 3)]
+    half = max(abs(x) for f in bodies for x, y in f)
+    out = {'por': 1, 'pal': PAL, 't': EATK, 'ms': IDLE_MS, 'v': {}, 'b': {}, 'c': {}, 'wh': {}, 'far': sorted(FAR), 'ho': {}}
     grid = lambda f: X.cut([f], half)[0]
     def pose(f): p = X.pose(f); return {'rows': p['rows'], 'ox': half - p['ax'], 'by': p['by']}
     for v in ORDER:
-        st = grid(VIEWS[v]['stand']); wk = [grid(f) for f in VIEWS[v]['walk']]
-        out['v'][v] = {'stand': st, 'walk': wk[:4], 'idle': [patch(st, grid(f)) for f in VIEWS[v]['idle']], 'stroll': [patch(wk[i % 4], f) for i, f in enumerate(wk)]}
-        out['b'][v] = {k: pose(f) for k, f in BITES[v].items()}; out['c'][v] = {k: [pose(f) for f in q] for k, q in zip('hr', CASTS[v])}
+        st = grid(plain(v)); wk = [grid(plain(v, (1, 0, 1, 0)[b], b)) for b in range(4)]
+        out['v'][v] = {'stand': st, 'walk': wk, 'idle': [patch(st, grid(plain(v, int(3 <= i <= 8)))) for i in range(12)]}
+        if v in GAME_VIEWS: out['b'][v] = {k: pose(f) for k, f in BITES[v].items()}
+        out['c'][v] = {k: [pose(f) for f in q] for k, q in zip('hr', CASTS[v])}
+        out['wh'][v] = [REST[v][-1][0], T + REST[v][-1][1]]; out['ho'][v] = list(CAST_TO[v])
     return out
 
 

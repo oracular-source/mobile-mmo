@@ -16,8 +16,8 @@ MAPS.town1 = {
     'T,TTTTTTTT,WW,,,,,,,ss,,,,,,,WW,TTTTTTTTTT',
     'TTTT,T,,T,WW,,,,,,,,ss,,,,,,,,WW,,TTT,TTTT',
     ',T,T,TT,T,W,,,,,,,,,ss,,,,,,,,,W,TTTTTT,TT',
-    ',T,T,TTT,WW,,,,:::,,ss,,:,,,,,,WW,TTTTT,T,',
-    'TTTTT,,,,W,,,,,,::ssssss:,,jjjjjW,,TTTTTTT',
+    ',T,T,TTT,WW,,,,:::,,ss,,s,,,,,,WW,TTTTT,T,',
+    'TTTTT,,,,W,,,,,,::sssssss,,jjjjjW,,TTTTTTT',
     'TT,TTTTT,W,,,,,,,ssssssss,,j,,,,W,TTTTTTT,',
     'TT,,TTT,,W,,,,,,,ssssssss,,j,,,,W,,TT,TTTT',
     'TTTT,TT,,W,,,,,,ssssssssss,j,,,,W,,TTT,,,T',
@@ -59,11 +59,11 @@ obj bench 23 11
 # south-west: the smith on a packed-dirt work yard; his barrels at its edge
 obj forge 13 13
 obj barrels 18 15
-# east of the street: the bank (5x3, bigger and grander), a worn trail from his door to the square
+# east of the street: the bank (5x3, bigger and grander), a stone walk from his door to the square (ED1c, owner Dec 18: "actual stone leading up to the bank"; was a worn trail)
 obj bank 22 3
 # ED1b (Dec 18, audit: the bank was the only bare yard): his stores stacked by the east corner and a lamp post by his trail (a tile clear of the walls, mapcheck rule)
 obj barrels 28 5
-obj lantern 25 7
+obj lantern 25 7 w   # ED1c (owner, Dec 18): hung out west over the stone walk to his door
 # west of the square: the gem cutter's stall on a trodden patch, him under the lamppost (its moths give him away);
 # Marrow the Peddler's wagon tucked in the corner between the tower and the gems (sell junk, buy orbs)
 obj gem_table 14 10

@@ -22,6 +22,8 @@ Output per game image key (the mob's def.img):
        A patch = [[rows up from the ground row, left col, letters], ...] ('.' wipes a pixel): only what differs is stored.
   sh: shadow half width; keep: his casts and stuns stay in the 8 directions; skull, at: the headless King's held-up head
        (see dir_king.export)
+  wh, far, c, ho: the ashcaller (dir_ashcaller.export): where his whirl rises (drawn in code), the views it's behind him, his cast per view
+       {dir: {h: held frames, r: release frames}} as {rows, ox, by}, where his bolt leaves his hand [x, y from his feet]
   r, rt: Old Scar's rend {dir: [7 x {rows, ox, by}]} for 'e', 'w' (his own), 's', 'n', and its seconds per frame."""
 import json, os, sys
 
@@ -30,7 +32,7 @@ sys.path.insert(0, HERE)
 import ns_wolves as W  # noqa: E402
 import dir_wolf3 as DW  # noqa: E402
 import dir_greyfang3 as DG  # noqa: E402
-import dir_skel as DSk, dir_corpse as DCo, dir_king as DKi, dir_bride as DBd, dir_cult as DCu  # noqa: E402
+import dir_skel as DSk, dir_corpse as DCo, dir_king as DKi, dir_bride as DBd, dir_cult as DCu, dir_ashcaller as DAs  # noqa: E402
 import dir_boar as DBo, dir_smallrats as DSr, dir_bigrats as DBr, dir_beetles as DBe, dir_rend as DR  # noqa: E402
 
 OUT = os.path.join(HERE, '..', 'js', 'data', 'mob_dirs.js')
@@ -150,6 +152,10 @@ def build():
     undead(M)
     # The fen zealot (owner OK'd Dec 16): keep = a stun or sleep leaves him in the view he had; cult.js holds his death and portrait
     D = DCu.export(); D['sh'] = 7; D['keep'] = 1; D['ims'] = D.pop('ms'); two_legged(M, 'zealot', D, 'zealot ')
+    # The ashcaller (owner OK'd round 2 Dec 18, ASH9): his whirl is drawn by the game (wh, far), his Ash Bolt cast in 8 views (c), the bolt from his hand (ho)
+    D = DAs.export(); D['sh'] = 8; D['keep'] = 1; D['ims'] = D.pop('ms'); two_legged(M, 'ashcaller', D, 'ashcaller ')
+    for d, q in D['c'].items():
+        for f in q['h'] + q['r']: check(f['rows'], 'ashcaller cast ' + d); check_pal([f['rows']], D['pal'], 'ashcaller cast ' + d)
     return M
 
 

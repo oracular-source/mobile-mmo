@@ -149,6 +149,11 @@ if(MOB_NS_ON&&typeof MOB_DIRS!=='undefined')Object.keys(MOB_DIRS).forEach(k=>{co
   DIR_IMG[k]={v:v,b:b,pal:pal,r:D.r?r:null,rt:D.rt,por:D.por,sh:D.sh,keep:D.keep,lifts:D.lifts,at:D.at};
   if(D.ims){let t=0;DIR_IMG[k].idl={end:D.ims.map(ms=>(t+=ms/1000)),len:D.ims.reduce((a,b)=>a+b,0)/1000}}
   if(D.skull){const s=DIR_IMG[k].skull={};Object.keys(D.skull).forEach(f=>{s[f]=mk(D.skull[f],pal)})}});
+// The ashcaller (ASH9, owner OK'd Dec 18): his whirl of ash and embers is drawn here, not stored (it was most of his pictures), on its own
+// clock standing or walking; his Ash Bolt cast in all 8 views (c); rows kept to see where his robe is (ash goes only where nothing is drawn).
+Object.keys(DIR_IMG).forEach(k=>{const D=MOB_DIRS[k],I=DIR_IMG[k];if(!D.wh)return;I.wh=D.wh;I.far=D.far;I.ho=D.ho;I.c={};
+  Object.keys(D.c).forEach(d=>{const f=F=>({im:mk(F.rows,I.pal),ox:F.ox,by:F.by});I.c[d]={h:D.c[d].h.map(f),r:D.c[d].r.map(f)}});
+  Object.keys(D.v).forEach(d=>{const q=D.v[d],v=I.v[d],R=v.rows=new Map([[v.stand,q.stand]]);q.walk.forEach((r,j)=>R.set(v.walk[j],r));q.idle.forEach((P,j)=>R.set(v.idle[j],dirPatch(q.stand,P)))})});
 // A picture with a patch laid on it (tools/wolf_export.py): [rows up from the ground, left column, letters], '.' wipes.
 function dirPatch(rows,P){const h=P.reduce((a,q)=>Math.max(a,q[0]+1),rows.length),w=rows[0].length,o=[];for(let i=rows.length;i<h;i++)o.push('.'.repeat(w));
   rows.forEach(r=>o.push(r));P.forEach(([u,x,s])=>{const y=h-1-u;o[y]=o[y].slice(0,x)+s+o[y].slice(x+s.length)});return o}
@@ -165,6 +170,28 @@ function dirIdle(m,d,p,mmv){const DV=DIR_IMG[m.def.img];if(DV.idl){ // two-legge
   const I=MOB_IDLE_IMG[m.def.img];if(!I||!I.d8||(d!=='e'&&d!=='w'))return null;
   const own=d==='w'&&!p.flip,fr=own?I.w:I.f;if(!fr)return null;const i=mobIdleIdx(m,I);if(!mmv)return fr[i];
   const c=own?I.cw:I.ce;return c&&m.state==='idle'?c(i,Math.floor(m.walk*6)%4):null}
+// The ashcaller's whirl (tools/dir_ashcaller.py whirl(), dot for dot; Python rounds halves to even): rising out of his palm (hx, hy),
+// bent back by blow as he moves. -> [near his palm, the rest] as Maps "x,y" -> letter.
+function pyRound(x){const f=Math.floor(x);return x-f===0.5?(f%2?f+1:f):Math.round(x)}
+function ashWhirl(hx,hy,i,bx,by){const a=new Map([[hx+','+(hy-2),'G'],[(hx-1)+','+(hy-2),'g'],[(hx+1)+','+(hy-2),'g'],[hx+','+(hy-3),'g']]),b=new Map();
+  for(let n=0;n<22;n++){const up=(n/22+i/12)%1,y=hy-3-pyRound(up*(15-4*Math.abs(bx)+3*by)),t=up*9+n*2.1;
+    const x=hx+pyRound(Math.sin(t)*(1+up*(4.2-1.4*Math.abs(bx))))-pyRound(bx*13*Math.pow(up,1.4)),c=up<0.2?'G':up<0.5?'g':up<0.8?'Z':'z',q=up<0.3||!bx?a:b;
+    if(!q.has(x+','+y)||c==='g'||c==='G')q.set(x+','+y,c);if(n%3===0&&up>0.25)q.set((x+1)+','+y,up>0.5?'Z':'g')}
+  return[a,b]}
+const ASH_GO={s:[0,1],se:[1,1],e:[1,0],ne:[1,-1],n:[0,-1],nw:[-1,-1],w:[-1,0],sw:[-1,1]};
+// Which whirl pixels go behind his body and which in front, for the picture dwf about to be drawn: [behind, front] as [x, y, colour] lists.
+function ashWhirlAt(m,D,dwf,mmv){const v=dwf.flip?dwf.d.replace('w','e'):dwf.d,V=D.v[v],rows=V.rows&&V.rows.get(dwf.im);if(!rows||!D.wh[v])return null;
+  const ph=((m.hx||0)*0.37+(m.hy||0)*0.61)%D.idl.len,t=(time+ph)%D.idl.len;let i=0;while(i<D.idl.end.length-1&&t>=D.idl.end[i])i++; // the idle clock (mobIdleIdx), no sound
+  const dn=!mmv&&dwf.im===V.idle[i]&&i>=3&&i<=8?1:0,g=mmv?ASH_GO[v]:[0,0],n=Math.hypot(g[0],g[1])||1,W=ashWhirl(D.wh[v][0],D.wh[v][1]+dn,i,g[0]/n,g[1]/n);
+  const half=rows[0].length>>1,bottom=rows.length-1,body=(x,y)=>{const r=rows[bottom+y];return r&&r[half+x]&&r[half+x]!=='.'},P=c=>{const [x,y]=c[0].split(',').map(Number);return[dwf.flip?-x:x,y,c[1]]};
+  if(D.far.indexOf(v)>=0){const all=new Map([...W[1],...W[0]]);return[[...all].map(P),[]]}
+  return[[...W[1]].map(P),[...W[0]].filter(([k,c])=>{if(c==='g'||c==='G')return true;const [x,y]=k.split(',').map(Number);return !W[1].has(k)&&!body(x,y)}).map(P)]}
+function ashPaint(L,m,pal){const X=Math.round(m.x),Y=Math.round(m.y+1)-1;L.forEach(([x,y,c])=>{lx.fillStyle=pal[c];lx.fillRect(X+x,Y+y,1,1)})}
+// His cast toward whoever it's for, in the view he's turned (castFrame's clock, js/anim.js), or null.
+function dirCast(m,D,pf){if(!D.c||!pf)return null;const C=MOB_CAST_IMG[m.def.img],A=C&&C.bolt;if(!A)return null;let f=null;
+  if(m.casting){if(castKind(m.casting)!=='bolt')return null;f=Math.min(3,Math.floor(m.casting.t/m.casting.dur*4));f=pf===A.h[f]?['h',f]:null}
+  else if(m.cpK==='bolt'){const j=A.r.indexOf(pf);if(j>=0)f=['r',j]}
+  if(!f)return null;const d=mobDirView(m),q=D.c[d];if(!q)return null;return{f:q[f[0]][f[1]],sw:D.v[d].stand.w,flip:false,view:d}}
 const DIR8_EDGE=[22.5,67.5],DIR8_HYS=6;
 function mobDir8(cur,vx,vy){const a=Math.atan2(Math.abs(vy),Math.abs(vx))*180/Math.PI;let band=a<DIR8_EDGE[0]?0:a<DIR8_EDGE[1]?1:2;
   const cb=!cur?-1:cur==='e'||cur==='w'?0:cur.length===2?1:2;
@@ -1555,7 +1582,7 @@ function renderFrame(){
     const pf=hp?null:khd?poseFrame(m):kingHeadFrame(m)||malrecFrame(m,mmv)||poseFrame(m); // malrecFrame: Brother Malrec, every pose (js/malrec_fight.js); kingHeadFrame: the Skeleton King tearing his head off, then headless (js/kinghead.js); an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
     // 8 directions (DIR_IMG): a bite (or Old Scar's rend) toward the target, or the walk / stand view; stuns, sleep, casts
     // and howls keep the side pictures below.
-    const DV=khd?DIR_IMG.boss1h:DIR_IMG[m.def.img],dsd=DV&&(hp||!DV.keep&&(m.casting||m.stun>0||m.mez>0)),db=DV&&!dsd?dirRend(m,DV)||dirBite(m,DV,pf):null; // dirBite: null for a cast or rend frame
+    const DV=khd?DIR_IMG.boss1h:DIR_IMG[m.def.img],dsd=DV&&(hp||!DV.keep&&(m.casting||m.stun>0||m.mez>0)),db=DV&&!dsd?dirRend(m,DV)||dirBite(m,DV,pf)||dirCast(m,DV,pf):null; // dirBite: null for a cast or rend frame
     let dwf=null;if(DV&&!dsd&&!db&&!pf){const d=mobDirView(m),p=dirPick(DV,d),di=khd?(!mmv&&!(m.stun>0)&&Math.floor(time*6)%3===0?p.v.stand2:null):!an.dx&&!an.dy&&!(m.stun>0)&&!(DV.keep&&(m.casting||m.mez>0))?dirIdle(m,d,p,mmv):null; // di: its idle loop side-on (ID1)
       dwf={im:di||(mmv?p.v.walk[Math.floor(m.walk*6)%4]:p.v.stand),sw:p.v.stand.w,flip:p.flip,d:d}}
     if(m.kh&&!khd&&DV)m._nsv.d8='s'; // he tears his head off facing you (M8)
@@ -1565,7 +1592,7 @@ function renderFrame(){
     if(m.def.rare){ // RS1 (owner, Dec 14): a rare stands in its own soft light (see the lights list below), with no glowing ellipse over its shadow
       if(Math.random()<0.12*fk)parts.push({x:m.x+(Math.random()-0.5)*img.w,y:m.y-Math.random()*img.h,vx:0,vy:-8,t:0,life:0.7,col:'#e6dcff'})} // the faint glow that says "rare" (visual only, no game rolls)
     if(m.mf)malFloor(m); // Brother Malrec: the shadows of his fires (js/malrec_fight.js)
-    if(dwf){drawDirFrame(dwf.im,dwf.sw,0,0,m.x,m.y+1,dwf.flip);if(khd)kingSkull(m,DV,dwf.d,null,m.x,m.y+1,mmv)}else if(db){const lg=poseLunge(m);drawDirFrame(db.f.im,db.sw,db.f.ox,db.f.by,m.x+lg.dx,m.y+1+lg.dy,db.flip);if(khd)kingSkull(m,DV,db.view,db,m.x+lg.dx,m.y+1+lg.dy)}else if(nim)drawSprite(nim,m.x,m.y+1,1,0,false);else if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.kh&&DV?-1:m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
+    if(dwf){const aw=DV.wh&&ashWhirlAt(m,DV,dwf,mmv);if(aw)ashPaint(aw[0],m,DV.pal);drawDirFrame(dwf.im,dwf.sw,0,0,m.x,m.y+1,dwf.flip);if(aw)ashPaint(aw[1],m,DV.pal);if(khd)kingSkull(m,DV,dwf.d,null,m.x,m.y+1,mmv)}else if(db){const lg=poseLunge(m);drawDirFrame(db.f.im,db.sw,db.f.ox,db.f.by,m.x+lg.dx,m.y+1+lg.dy,db.flip);if(khd)kingSkull(m,DV,db.view,db,m.x+lg.dx,m.y+1+lg.dy)}else if(nim)drawSprite(nim,m.x,m.y+1,1,0,false);else if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.kh&&DV?-1:m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
     if(m.root>0){lx.fillStyle='#5e3e24';for(let i=-5;i<=5;i+=2)lx.fillRect(Math.round(m.x)+i,Math.round(m.y)-((i+Math.floor(time*3))%3===0?2:1),1,2);lx.fillStyle='#3f6b3a';lx.fillRect(Math.round(m.x)-4,Math.round(m.y)-3,1,1);lx.fillRect(Math.round(m.x)+4,Math.round(m.y)-2,1,1)}
     if(m.snare>0&&Math.floor(time*3)%2===0){
       lx.fillStyle='#5f9ea0';lx.fillRect(Math.round(m.x)-3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x)+3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x),Math.round(m.y)+1,1,1)}
@@ -1602,11 +1629,17 @@ function renderFrame(){
       // 16 and stuck out past the body and over a pillar's foot), its bottom corners are rounded off, and it's a little
       // see-through so the shins show dimly under it: water round your knees, not a dark box pasted over your feet.
       if(dep>0){const x=Math.round(e.x),y=Math.round(e.y),fl=SA.rows[ty][tx]==='z',w=e===player?13:Math.min(26,Math.max(11,Math.round(((IMG[e.img]||{}).w||14)*0.8))),ph=Math.floor(time*5+x)%4,hh=2+Math.round(3*dep),x0=x-Math.floor(w/2);
-        lx.fillStyle=fl?AP.flood[1]:AP.water;lx.globalAlpha=0.82;lx.fillRect(x0,y+2-hh,w,hh-1);lx.fillRect(x0+1,y+1,w-2,1);lx.globalAlpha=1;
-        lx.fillStyle=fl?AP.floodHi:AP.waterHi;lx.fillRect(x0+(ph%2),y+2-hh,w-1,1); // the waterline across the shins, lapping
-        lx.fillStyle=AP.glint;lx.globalAlpha=0.5;lx.fillRect(x0-2-ph,y-1,2,1);lx.fillRect(x0+w+ph,y-1,2,1);
-        const rt=(time*0.9+x*0.013)%1,rr=w/2+1+rt*7;lx.globalAlpha=0.45*(1-rt); // the spreading ripple ring, flattened (3/4 view)
-        for(let a=0;a<20;a++){const an=a/20*6.283;lx.fillRect(Math.round(x+Math.cos(an)*rr),Math.round(y+Math.sin(an)*rr*0.35),1,1)}
+        // ED1c (Dec 18, owner: "the ring should start to disappear as it reaches the dry ground"): every column of the water and
+        // every ripple pixel asks whether the ground under it is drawn as water (the creek's curved banks, A.wetV), so stepping
+        // out the ring and water shrink away at the shoreline instead of being carried onto the bank. Flood water fills its tiles.
+        const wa=(px,py)=>{const a=Math.floor(px/T),b=Math.floor(py/T);if(a<0||b<0||a>=SA.w||b>=SA.h)return 0;const sl=SA.slow[b*SA.w+a];
+          if(sl&&SA.rows[b][a]!=='~')return 1;if(!SA.wetV)return sl?1:0;return Math.max(0,Math.min(1,SA.wetV(px,py)/0.08))};
+        for(let i=0;i<w;i++){const a=wa(x0+i+0.5,y+1);if(a<=0)continue;
+          lx.fillStyle=fl?AP.flood[1]:AP.water;lx.globalAlpha=0.82*a;lx.fillRect(x0+i,y+2-hh,1,hh-1);if(i>0&&i<w-1)lx.fillRect(x0+i,y+1,1,1);
+          if(i>=(ph%2)&&i<(ph%2)+w-1){lx.fillStyle=fl?AP.floodHi:AP.waterHi;lx.globalAlpha=a;lx.fillRect(x0+i,y+2-hh,1,1)}} // the waterline across the shins, lapping
+        lx.fillStyle=AP.glint;for(const gx0 of [x0-2-ph,x0+w+ph]){const a=wa(gx0+1,y-1);if(a>0){lx.globalAlpha=0.5*a;lx.fillRect(gx0,y-1,2,1)}}
+        const rt=(time*0.9+x*0.013)%1,rr=w/2+1+rt*7; // the spreading ripple ring, flattened (3/4 view)
+        for(let a=0;a<20;a++){const an=a/20*6.283,px=Math.round(x+Math.cos(an)*rr),py=Math.round(y+Math.sin(an)*rr*0.35),k=wa(px+0.5,py+0.5);if(k<=0)continue;lx.globalAlpha=0.45*(1-rt)*k;lx.fillRect(px,py,1,1)}
         const st=time-(e._spl||-9);if(st<0.4){lx.globalAlpha=1-st/0.4; // the splash: drops thrown up and out, falling back
           for(let k=0;k<6;k++){const dx=(k-2.5)*3.2*(1+st*3),dy=-8*st*(1+k%2)+22*st*st;lx.fillRect(Math.round(x+dx),Math.round(y-2+dy),1,1+(k%2))}}
         lx.globalAlpha=1}}
