@@ -3,13 +3,38 @@
  "title": "Art lane",
  "clips": [
   {
+   "version": "v0.717",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Draft: bosses",
+   "file": "v0.717-prior8h-wail.gif",
+   "title": "DRAFT: Prior wail round 3: anchor raised straight up (8 directions)",
+   "note": "Your note: the waving looked like he was bonking himself on the head. Now he leans back, rises off the water and brings the anchor up from his side, held high just clear of his hood, with only a small shake at the top. It never crosses his face. Lights flare, pool swells as before.",
+   "ask": [
+    "Anchor raised from his side and held up high: good? (yes, or your notes)"
+   ],
+   "wide": true
+  },
+  {
+   "version": "v0.717",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Draft: bosses",
+   "file": "v0.717-prior8h-wail_vanish.gif",
+   "title": "DRAFT: Prior wail into the vanish, round 3",
+   "note": "The new straight-up wail running into him sinking away."
+  },
+  {
    "version": "v0.708",
    "date": "2026-12-18",
    "lane": "animation",
    "tag": "Draft: bosses",
    "file": "v0.708-malrecA8-spawn.gif",
    "title": "DRAFT: Malrec: first orbs from his top sleeves",
-   "note": "Your note: at the start of the fight the top cuffs glow and an orb drops out of each, grows and settles into the ring. The threads go taut, the arm jolts and his body sways as each one drops."
+   "note": "Your note: at the start of the fight the top cuffs glow and an orb drops out of each, grows and settles into the ring. The threads go taut, the arm jolts and his body sways as each one drops.",
+   "ask": [
+    "Malrec's first orbs dropping from his top sleeves: good to go in the game? (yes, or your notes)"
+   ]
   },
   {
    "version": "v0.708",
@@ -18,25 +43,10 @@
    "tag": "Draft: bosses",
    "file": "v0.708-malrecA8-reveal.gif",
    "title": "DRAFT: Malrec half health: new orbs from the lower sleeves",
-   "note": "The lower sleeves rip out, their cuffs glow and drop the two new orbs into the ring; same body reaction."
-  },
-  {
-   "version": "v0.708",
-   "date": "2026-12-18",
-   "lane": "animation",
-   "tag": "Draft: bosses",
-   "file": "v0.708-prior8g-wail.gif",
-   "title": "DRAFT: Prior wail: waving the anchor overhead",
-   "note": "Your note: he throws his head back, leans back, rises off the water and waves the anchor overhead left to right and back twice; his body and robe sway with it, lights flare and the pool swells. Arm stays its normal length."
-  },
-  {
-   "version": "v0.708",
-   "date": "2026-12-18",
-   "lane": "animation",
-   "tag": "Draft: bosses",
-   "file": "v0.708-prior8g-wail_vanish.gif",
-   "title": "DRAFT: Prior wail into the vanish",
-   "note": "The wail running straight into him sinking away."
+   "note": "The lower sleeves rip out, their cuffs glow and drop the two new orbs into the ring; same body reaction.",
+   "ask": [
+    "Half health, the lower sleeves rip and drop the two new orbs: good? (yes, or your notes)"
+   ]
   },
   {
    "version": "v0.656",

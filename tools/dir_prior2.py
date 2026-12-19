@@ -507,7 +507,9 @@ def grasp2(view, i, take='B'):
 # rule: never animate by sliding a few lines of pixels, move the whole body) ----------
 # He rises off the water, his whole body leans back and sways after the anchor, which he waves overhead at his normal arm length in two
 # sweeps, his left to his right and back; his lights flare and the water surges out of the hood. It flows straight into the vanish.
-WAIL_A = [None, -5, 15, -15, -45, -65, -30, 10, 15, -20]       # arm angle from straight up, + toward his left (kept off his face)
+# Round 3 (owner, Dec 18 21:51: the sweeps looked like he bonked himself on the head; "just raise it up straight"): the anchor goes
+# up from his side (never across his face) and stays high, just clear of the hood, a small shake at the top only; the lean back, rise, flare and surge stay.
+WAIL_A = [None, -70, -40, -18, -14, -12, -16, -14, -14, -20]                # arm angle from straight up, + toward his left (kept off his face)
 WAIL_MS = [110, 110, 110, 100, 100, 110, 100, 100, 110, 160]
 
 
@@ -520,7 +522,7 @@ def wail8(view, i):
     hand = (round(sh[0] + sweep * ARM * math.sin(a)), round(sh[1] - ARM * math.cos(a)))
     axis = (hand[0] - sh[0], hand[1] - sh[1] - 1)
     pose = {'hand': hand, 'axis': axis, 'surge': 5 if i in (3, 4, 5, 6) else None}
-    shear = back * (2 if 2 <= i <= 8 else 1) + sweep * round(1.5 * math.sin(a))  # leans back, and sways after the anchor
+    shear = back * (2 if 2 <= i <= 8 else 1)                   # leans back (no sway: the anchor goes straight up)
     lift = 2 if 3 <= i <= 7 else 1
     def flare(px, v, t):
         if 3 <= i <= 6:                                           # the lights flare white-green
