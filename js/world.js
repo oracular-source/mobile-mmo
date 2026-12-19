@@ -492,16 +492,21 @@ function mobCast(m,dt){const c=m.def.cast;
   if(m.aslow>0&&m.slowCast)dt/=(m.aslowX||1.6);
   if(m.casting){m.casting.t+=dt;if(m.casting.t<m.casting.dur)return true;const foe=m.casting.foe;m.casting=null;m.bolt=c.every;castPlay(m,'bolt');
     if(foe){if(!peerHere(foe)||dist(m,foe)>c.range||!sightClear(m,foe)){if(peerHere(foe))floatText(foe.x,foe.y-20,'MISS',c.col);return false} // at another player (multiplayer)
-      {const o=mobBoltFrom(m);beams.push({x1:o.x,y1:o.y,x2:foe.x,y2:foe.y-8,t:0,col:c.col})}burst(foe.x,foe.y-8,c.col,8);netSpellAlly(m,foe,c.boss?(8+2*m.lv):(m.def.dmg+m.def.dmgl*m.lv)*c.x,c.name,c.col);return false}
+      const hit=()=>{burst(foe.x,foe.y-8,c.col,8);netSpellAlly(m,foe,c.boss?(8+2*m.lv):(m.def.dmg+m.def.dmgl*m.lv)*c.x,c.name,c.col)};
+      if(c.fling){malFling(m,foe,hit);return false} // Malrec throws his as a fireball that lands when it reaches them (MALREC10)
+      {const o=mobBoltFrom(m);beams.push({x1:o.x,y1:o.y,x2:foe.x,y2:foe.y-8,t:0,col:c.col})}hit();return false}
     if(castOnDecoy(m,c.name))return false;
     if(dist(m,player)>c.range){floatText(player.x,player.y-20,'MISS',c.col);log('The '+c.name.toLowerCase()+' falls short. You were out of range.','#9fb8e0');return false}
     if(!sightClear(m,player)){floatText(player.x,player.y-20,'MISS',c.col);log('The '+c.name.toLowerCase()+' breaks on the wall.','#9fb8e0');return false} // v0.126
-    {const o=mobBoltFrom(m);beams.push({x1:o.x,y1:o.y,x2:player.x,y2:player.y-8,t:0,col:c.col})} burst(player.x,player.y-8,c.col,8); // Malrec's leaves one of his fires (mobBoltFrom)
-    if(player.buffs.deflect>0){floatText(player.x,player.y-20,'DODGE','#cfd6e0');log('You dodge the '+c.name.toLowerCase()+'.','#9fb8e0');return false}
-    mobSpellHit(m,c.boss?(8+2*m.lv):(m.def.dmg+m.def.dmgl*m.lv)*c.x,c.name,c.col);return false}
+    const land=()=>{if(player.dead)return;burst(player.x,player.y-8,c.col,8);
+      if(player.buffs.deflect>0){floatText(player.x,player.y-20,'DODGE','#cfd6e0');log('You dodge the '+c.name.toLowerCase()+'.','#9fb8e0');return}
+      mobSpellHit(m,c.boss?(8+2*m.lv):(m.def.dmg+m.def.dmgl*m.lv)*c.x,c.name,c.col)};
+    if(c.fling){malFling(m,player,land);return false} // Malrec's flies from his cuff as a fireball and lands on arrival (MALREC10)
+    {const o=mobBoltFrom(m);beams.push({x1:o.x,y1:o.y,x2:player.x,y2:player.y-8,t:0,col:c.col})}land();return false}
   m.bolt=(m.bolt===undefined?c.first:m.bolt)-dt;
   const cf=net.state==='on'?castFoe(m):player; // multiplayer: it casts at whoever it's fighting
-  if(m.bolt<=0&&dist(m,cf)<c.range&&(victim(m)===player||cf!==player)&&sightClear(m,cf)){m.casting={name:c.name,t:0,dur:c.dur};if(cf!==player)m.casting.foe=cf;
+  if(m.bolt<=0&&dist(m,cf)<c.range&&(!c.far||dist(m,cf)>(m.def.reach||0)+c.far)&&(victim(m)===player||cf!==player)&&sightClear(m,cf)){ // far: only casts at someone out of his reach (Malrec swings up close)
+    m.casting={name:c.name,t:0,dur:c.dur};if(cf!==player)m.casting.foe=cf;
     if(c.boss)log(cap(m.def.name)+' begins casting '+c.name+'! Stun or fear it, or get out of range.',c.col);return true}
   return false}
 // A spell or burn on you from a mob: same softening as the King's bolt (Warrior passives, shields), plus the level gap.

@@ -3,6 +3,42 @@
  "title": "Art lane",
  "clips": [
   {
+   "version": "v0.776",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "Boss: Malrec fight",
+   "file": "v0.776-malrec10-rest-burn.gif",
+   "title": "IN GAME: Malrec's circling fires burn you, and stay clear of his robe",
+   "note": "Your notes: the fires did nothing unless he was sweeping, and they clipped through his robe. Now a circling fire that touches you burns (a small hit, at most once every 1.4 s; a sweep still hits harder). The ring sits 3 pixels further out and no longer pulls in inside him before a sweep, so a fire only passes behind him at his sides, clear of the robe (measured: 0 clips in 30 s, was 26). True light, 4x.",
+   "ask": [
+    "1. Circling fires burn for a small hit when they touch you: right amount? Recommendation: yes, then tune by feel when you play. (Stand inside the ring, hugging him, or outside it, and they miss you.)"
+   ]
+  },
+  {
+   "version": "v0.776",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "Boss: Malrec fight",
+   "file": "v0.776-malrec10-ash-bolt.gif",
+   "title": "IN GAME: Malrec's Ash Bolt is a real fireball from across the room",
+   "note": "Your note: make the sleeve fireball a spell so he can hurt you from far away. His Ash Bolt was a thin line that hit instantly. Now: a cast bar (you can still interrupt it), the cuff tips at you and fills with fire, then the fireball flies from his sleeve, follows you and hits when it arrives. He casts it only when you're out of his reach, every ~6 s (was 9), from further away (140, was 110). Up close he still swings.",
+   "ask": [
+    "2. The thrown Ash Bolt: right? Recommendation: yes."
+   ]
+  },
+  {
+   "version": "v0.776",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "Boss: Malrec fight",
+   "file": "v0.776-malrec10-tear-faster.gif",
+   "title": "IN GAME: half health, the ring speeds up as the arms tear out",
+   "note": "Desk's card from your playthrough: you didn't feel the second-half speed-up. Now it kicks in right as the lower arms rip out, with a flare on both fires, and goes to 1.6 s a lap (was 1.9). The sweeps across the room are about 17% slower so you can read them. True light, 4x.",
+   "ask": [
+    "3. Second-half spin: fast enough now, without being crazy? Recommendation: yes."
+   ]
+  },
+  {
    "file": "v0.769-bell8-hit-small.gif",
    "title": "IN GAME: The Bellringer's maul back to its size, still landing on you",
    "version": "v0.769",
@@ -21,7 +57,8 @@
    "note": "Your note: four orbs got messy with the sleeve shots. Now he only ever has his two. At half health the lower sleeves still rip out and the candles still fly to him, but no new orbs drop. Instead the same two sweep the room quicker: out in 3.4 s and back in 3.1 s (was 4.6 and 4.2), every 13 s (was 17), and they circle him faster at rest. Damage per hit unchanged. Clip: he breaks into four sleeves, then the first fast sweep while you dodge.",
    "ask": [
     "6. Two orbs and the faster sweep from half health: right speed? Recommendation: yes, then tune by feel in a playthrough"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.760-bell8-vanish.gif",
@@ -51,7 +88,8 @@
    "note": "Your picked take A, the puppet, now in the game as pictures (built by a helper). He hangs from his ember threads over his shadow, crown and eye, coal orbs circling low. His basic attack is now your round 2-4 idea: fire gathers in the cuff on your side and a small fireball shoots out of the sleeve at you, landing on the same beat as before. This replaces Art 2's live toss (the orb bulging out through you). Fight rules and numbers unchanged.",
    "ask": [
     "2. Is Malrec right in the game, the sleeve shot in place of the old toss included? Recommendation: yes"
-   ]
+   ],
+   "answered": true
   },
   {
    "file": "v0.760-malrec8-death-gap.gif",
@@ -63,7 +101,8 @@
    "note": "Never drafted on the puppet, so this is your Dec 16 idea applied to the new body: the threads are cut, he drops, the four sleeves fall limp, the robe caves into a heap, the hood tips onto it and the eye leaves the hood for the finale. Same timing as before. His entrance had no puppet drawing either: at prayer he hangs low with slack threads and an empty hood, then the threads lift him and the eye opens as before.",
    "ask": [
     "3. His death and entrance were never drafted on the puppet (made from your earlier ideas). Keep, or want a draft round? Recommendation: keep for now, love pass later"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.656",

@@ -14,13 +14,15 @@
    each phone when his health there passes half, and the host says when a candle burns out (by his health, MFT.candles).
    Ground spots: a fire has a floor spot (x, y) and a height h; you are hit by where it is on the floor. */
 const MFT={ // light balance by feel (owner: "you do a light balance"); his damage numbers are x (8 + 2 x level)
-  orbit:27,lap:2.6, // his fires at rest (owner, Dec 18: a little faster, was 3.2)
-  sweep:{pull:1.1,out:4.6,back:4.2,far:88,lap:3.4,lap2:2.7,first:8,every:17,r:10,x:0.55,cd:0.9}, // one pair: in, out across the room, back (lap2: faster on the way back)
-  sweep2:{pull:0.9,out:3.4,back:3.1,far:88,lap:2.6,lap2:2.0,first:6,every:13,r:10,x:0.55,cd:0.9}, // owner, Dec 19 02:56: "the 4 balls gets messy ... let's do 2. Make it faster on the later phases": from half health the same pair sweeps the room again, quicker out and back, quicker laps, more often (was 'twin', two pairs)
-  lap2p:1.9, // his fires at rest from half health (lap: 2.6 before it)
+  orbit:30,lap:2.6, // his fires at rest (owner, Dec 18: a little faster, was 3.2). orbit 30 (was 27; owner Dec 19: they clipped through his robe): at his sides, where a fire swaps from in front of him to behind, it now clears his hem (21 px) by a pixel or two
+  rest:{x:0.2,r:7,cd:1.4}, // MALREC10 (owner Dec 19: "the fireballs don't do anything"): a circling fire that touches you burns, sweep or not, a bit softer than a sweep
+  sweep:{pull:1.1,out:5.4,back:4.9,far:88,lap:3.4,lap2:2.7,first:8,every:17,r:10,x:0.55,cd:0.9}, // one pair: in, out across the room, back (lap2: faster on the way back)
+  sweep2:{pull:0.9,out:4.0,back:3.6,far:88,lap:2.6,lap2:2.0,first:6,every:13,r:10,x:0.55,cd:0.9}, // owner, Dec 19 02:56: "the 4 balls gets messy ... let's do 2. Make it faster on the later phases": from half health the same pair sweeps the room again, quicker out and back, quicker laps, more often (was 'twin', two pairs)
+  lap2p:1.6, // his fires at rest once the lower arms tear out (lap 2.6 before it; MALREC10: was 1.9, he didn't feel it)
   twin:{pull:0.9,dur:11,mid:58,amp:32,beat:5,lap:4.6,lap2:3.8,first:7,every:19}, // two pairs, opposite ways, near and far in turn
   turn:{arms:0.9,lift:1.5,gap:0.18,fly:1.6,orbs:3.3,end:5}, // breaking open at half health, seconds
   candles:{at:[0.44,0.36,0.28,0.2,0.12,0.05],order:[0,3,1,4,2,5],heal:0.025,gap:1.6,run:0.7,up:58,rx:35,ry:10}, // each burns out as his health falls to its mark, its light runs into him and heals him: the last one goes near his death, however long the fight. up, rx, ry: the ring they float in, high over his hood
+  steer:0, // MALREC10: his swing no longer steers a circling fire onto you (the shot from his cuff is the attack now, and circling fires burn on their own)
   wind:{w:0.75}, // the throw: how wide (radians round his circle) the bulge out to you is
   home:[272,99]}; // the middle of the sanctum: he glides there for the sweep, so it fits the room
 const MAL_PAIR2=0; // a second pair of orbs from the lower cuffs at half health (the candle fire flying into them): off since Dec 19 (owner: two orbs only)
@@ -53,7 +55,8 @@ function malClock(m,dt){
     
     log('Cloth tears. A second pair of arms claws its way out of Brother Malrec\'s robe!','#ff8a5a');shake(3,0.6);if(!logMute)sfxMove('dead_rise',m,0.8)}
   if(F.p2>=0){const was=F.p2,T=MFT.turn,C=malCands(m);F.p2+=dt;
-    if(was<T.arms&&F.p2>=T.arms){for(let i=0;i<14&&!logMute;i++)parts.push({x:m.x+(i%2?1:-1)*fr(9,14),y:m.y-fr(12,20),vx:(i%2?1:-1)*fr(12,38),vy:-fr(8,34),t:0,life:fr(0.4,0.9),col:['#2a1d22','#43303a','#ff8a3c','#ffd070'][i%4]});shake(3,0.3)}
+    if(was<T.arms&&F.p2>=T.arms){if(F.o&&!logMute)F.o.forEach(o=>burst(o.x,o.y-o.h,'#ffd070',8)); // the fires flare as they speed up (MALREC10)
+      for(let i=0;i<14&&!logMute;i++)parts.push({x:m.x+(i%2?1:-1)*fr(9,14),y:m.y-fr(12,20),vx:(i%2?1:-1)*fr(12,38),vy:-fr(8,34),t:0,life:fr(0.4,0.9),col:['#2a1d22','#43303a','#ff8a3c','#ffd070'][i%4]});shake(3,0.3)}
     C.forEach((o,j)=>{if(!o.up&&F.p2>=T.lift+j*T.gap){malCandSet(o,true);if(j%3===0&&!logMute)sfxMove('candle_wake',{x:o.x*T2+8,y:o.y*T2})}});
     
     const H=MFT.candles;if(!m.mirror&&!calm&&F.p2>T.orbs+1){const k=C.findIndex((o,i)=>F.bt[H.order[i]]==null);if(k>=0&&m.hp<=m.maxhp*H.at[k]&&F.p2-(F.bl||0)>=H.gap){F.bl=F.p2;malBurn(m,F,H.order[k]);malTell(m,{k:'burn',a:H.order[k]})}}
@@ -62,9 +65,9 @@ function malClock(m,dt){
   const pray=m.ent&&m.ent.st==='pray',wantUp=pray?0:m.ent?malEase((m.ent.t-EP.arms[0])/(EP.arms[1]-EP.arms[0])):F.mv&&F.mv.t<malPull(F.mv)?1-malEase(F.mv.t/0.4):1;
   F.up+=(wantUp-F.up)*Math.min(1,dt*14);F.low=F.p2<0?0:F.p2<MFT.turn.arms?0.06*(F.p2>0.3?1:0):Math.min(1,malEase((F.p2-MFT.turn.arms)/0.25));
   // ---- the fires ----
-  let r0=MFT.orbit,r1=31,lap=F.p2>=0?MFT.lap2p:MFT.lap,low=0;const mv=F.mv;
+  let r0=MFT.orbit,r1=31,lap=F.p2>=MFT.turn.arms?MFT.lap+(MFT.lap2p-MFT.lap)*malEase((F.p2-MFT.turn.arms)/0.5):MFT.lap,low=0;const mv=F.mv; // the ring speeds up as the arms tear out
   if(mv){mv.t+=dt;const P=malPull(mv),u=mv.t-P,S0=MFT[mv.k],half=mv.k!=='twin'?S0.out:S0.dur*0.5;lap=u<0?1.5:S0.lap+(S0.lap2-S0.lap)*malEase((u-half)/0.8);F.lapN=lap;
-    if(mv.k!=='twin'){const S=MFT[mv.k];r0=u<0?27-12*malEase(mv.t/P):u<S.out?15+(S.far-15)*malEase(u/S.out):S.far-(S.far-27)*malEase((u-S.out)/S.back);low=u<0?0:malEase(u/1.2)*malEase((S.out+S.back-u)/1);if(u>S.out+S.back)F.mv=null}
+    if(mv.k!=='twin'){const S=MFT[mv.k];const o0=MFT.orbit;r0=u<0?o0:u<S.out?o0+(S.far-o0)*malEase(u/S.out):S.far-(S.far-o0)*malEase((u-S.out)/S.back); /* never pulled in inside his robe (it read as the fire going through him) */low=u<0?0:malEase(u/1.2)*malEase((S.out+S.back-u)/1);if(u>S.out+S.back)F.mv=null}
     else{const S=MFT.twin,k=malEase(u/1.2)*malEase((S.dur-u)/1.2),w=Math.sin(2*Math.PI*u/S.beat);r0=u<0?27-8*malEase(mv.t/P):27-8*(1-malEase(u/0.4))+(S.mid-27+S.amp*w)*k;r1=u<0?31-12*malEase(mv.t/P):31-12*(1-malEase(u/0.4))+(S.mid-31-S.amp*w)*k;low=k;if(u>S.dur)F.mv=null}}
   else if(held)lap=9;
   F.r[0]+=(r0-F.r[0])*(mv?1:Math.min(1,dt*5));F.r[1]+=(r1-F.r[1])*(mv?1:Math.min(1,dt*5));F.drop=low;F.a[0]+=2*Math.PI/lap*dt;F.a[1]-=2*Math.PI/lap*dt;
@@ -76,7 +79,7 @@ function malClock(m,dt){
   if(!F.off)F.off=[0,0,0,0];
   if(wi||sw){F.ax=m.aimX;F.ay=m.aimY}
   const R=wi?m.atk+tw[1]:sw&&e<tw[1]?tw[1]-e:0,w=2*Math.PI/lap; // R: seconds until the hit lands
-  if(R>0){const dx=F.ax-m.x,dy=F.ay-m.y-2;let rt=Math.hypot(dx,dy);for(let k=0;k<2;k++)rt=Math.hypot(dx,dy/malSq(rt)); // how far out the circle must reach
+  if(R>0&&MFT.steer){const dx=F.ax-m.x,dy=F.ay-m.y-2;let rt=Math.hypot(dx,dy);for(let k=0;k<2;k++)rt=Math.hypot(dx,dy/malSq(rt)); // how far out the circle must reach
     const tp=Math.atan2(dy/malSq(rt),dx),lo=-0.6*w*R,wrap=x=>{x=((x-lo)%P2+P2)%P2+lo;return x},err=j=>{const sg=j?-1:1;return sg*(tp-(malAng(F,j)+sg*w*R))}; // err: extra turn fire j needs, in its own direction
     if(wi&&!F.wi){const c=[0,1].map(j=>{const x=wrap(err(j));return x<0?-2*x:x});F.me=c[0]<=c[1]?0:1;F.side=F.me?1:-1;F.ek=wrap(err(F.me))}
     let x=err(F.me);x+=P2*Math.round((F.ek-x)/P2);F.ek=x; // keep following you if you move, without jumping a lap
@@ -90,7 +93,17 @@ function malClock(m,dt){
   if(!logMute)F.o.forEach((o,i)=>{const h=F.h[i];h.push([o.x,o.y,o.h,F.t]);while(h.length&&F.t-h[0][3]>0.45)h.shift();}); // where each has been (the puppet's coal orbs shed no sparks: the approved look, round 6)
   if(F.p2>=0)malCands(m).forEach((c,j)=>{if(F.dr[j]||!(F.p2-F.bt[j]>0.55))return;const a=malCandA(m,F,j),w=1.25+0.1*(j%3);F.dr[j]={t:F.t,j:j,x0:m.x+MFT.candles.rx*Math.cos(a),y0:m.y+MFT.candles.ry*Math.sin(a),x:m.x+44*w*Math.cos(a),y:m.y+16+20*Math.sin(a)}}); // burnt out: it drops
   // you: only a fire that is out on its sweep burns (the calm ones are just his)
-  if(mv&&mv.t>malPull(mv)&&F.cd<=0&&!player.dead&&F.o.some(o=>Math.hypot(player.x-o.x,player.y-o.y)<MFT.sweep.r)){F.cd=MFT.sweep.cd;burst(player.x,player.y-8,'#ff8a3c',10);mobSpellHit(m,(8+2*m.lv)*MFT.sweep.x,'Ring of Fire','#ff8a3c')}}
+  // you: a fire burns whoever it touches, sweeping or circling (MALREC10; before, only a sweep's did). Not while he rises or hangs held.
+  const out=mv&&mv.t>malPull(mv),H=out?MFT.sweep:MFT.rest;
+  if(!m.ent&&!calm&&F.fire>0.9&&F.cd<=0&&!player.dead&&F.o.some(o=>Math.hypot(player.x-o.x,player.y-o.y)<H.r)){F.cd=H.cd;burst(player.x,player.y-8,'#ff8a3c',10);mobSpellHit(m,(8+2*m.lv)*H.x,out?'Ring of Fire':'Circling fire','#ff8a3c')}
+  malBoltsRun(m,F,dt)}
+// His Ash Bolt as a thrown fireball (MALREC10, owner Dec 19: "a cast, a spell, so he can do damage from far away"): when the cast
+// bar fills, the shot of his attack leaves the tipped cuff and flies at you, turning after you; it lands (land()) when it reaches you.
+// Before it was a thin line that hit at once and didn't read. land: the hit, run only on the phone that cast it.
+const MBOLT={spd:150,max:1.2};
+function malFling(m,foe,land){const F=malF(m),o=mobBoltFrom(m);(F.bolts||(F.bolts=[])).push({x:o.x,y:o.y,foe:foe,t:0,land:land});if(!logMute)sfxMove('ash_bolt',m,0.5)}
+function malBoltsRun(m,F,dt){if(!F.bolts)return;F.bolts=F.bolts.filter(b=>{const f=b.foe,tx=f.x,ty=f.y-8,dx=tx-b.x,dy=ty-b.y,d=Math.hypot(dx,dy),st=MBOLT.spd*dt;b.t+=dt;b.a=Math.atan2(dy,dx);
+  if(d<=st+2||b.t>MBOLT.max||m.dead){if(b.land)b.land();return false}b.x+=dx/d*st;b.y+=dy/d*st;return true})}
 const T2=16,malPull=mv=>MFT[mv.k].pull;
 // Where fire i is now: 0 and 1 are the first pair, 2 and 3 the second, turning the other way and lower.
 function malAng(F,i){const p=i>>1;return(i&1?Math.PI-F.a[p]:F.a[p])+(F.off?F.off[i]:0)} // the two fires of a pair go round opposite ways
@@ -167,7 +180,8 @@ function malDrawLit(){mobs.forEach(m=>{if(m.dead||m.def.img!=='malrec'||!m.mf)re
       if(MAL_PAIR2&&F.p2>T.orbs&&F.p2<T.orbs+1)for(let q=0;q<5;q++){const z=malEase((F.p2-T.orbs-q*0.08)/0.6),tx=m.x+(j%2?25:-25);if(z>0&&z<1){lx.fillStyle=q%2?'#fff6d8':'#ff8a3c';lx.fillRect(Math.round(X+(tx-X)*z),Math.round(Y-10+(m.y-7-Y+10)*z-6*Math.sin(z*Math.PI)),2,1)}}}})}); // and into the two new fires
   // the coal orbs (pictures, js/malrec.js): full size, or growing as they drop out of a cuff; one behind him is hidden by his body
   if(F.fire>0.05&&F.o)F.o.forEach((o,i)=>{if(i>1&&F.p2<T.orbs+0.5)return;const rad=i<2?(m.ent&&F.fire<0.999?Math.round(3+4*F.fire):7):Math.round(3+4*malEase((F.p2-T.orbs-0.5)/0.45)),
-    bk=o.y<m.y&&Math.abs(o.x-m.x)<48;items.push({y:o.y,f:()=>malPaintIm(m,malOrbIm(rad,Math.floor(time*9)+i*21),o.x,o.y-o.h,bk)})});
+    bk=o.y<m.y+2&&Math.abs(o.x-m.x)<48; /* behind = the back half of his ring (its middle is m.y+2), so the swap happens at his sides, clear of the robe */items.push({y:o.y,f:()=>malPaintIm(m,malOrbIm(rad,Math.floor(time*9)+i*21),o.x,o.y-o.h,bk)})});
+  (F.bolts||[]).forEach(b=>items.push({y:9e9,f:()=>malPaintIm(m,malShotIm(b.a||0,Math.floor(time*14)),b.x,b.y,false)})); // his thrown Ash Bolts
   const sh=malShotAt(m);if(sh)items.push({y:9e9,f:()=>malPaintIm(m,malShotIm(sh.a,Math.floor(time*14)),sh.x,sh.y,false)}); // his attack's fireball, over everything
   items.sort((a,b)=>a.y-b.y).forEach(q=>q.f());
   if(F.lash)for(let a=0;a<8;a++){lx.fillStyle='#ffd070';lx.fillRect(Math.round(F.ax+9*Math.cos(a*0.785)),Math.round(F.ay-8+7*Math.sin(a*0.785)),1,1)}})}

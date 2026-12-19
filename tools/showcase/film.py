@@ -346,9 +346,17 @@ SETUP['maltwo']=_DODGE+("up();m.x=272;m.y=99;P.x=278;P.y=124;m.bolt=99;m.maxhp=9
 SETUP['maldie']=_DODGE+"up();m.x=272;m.y=99;P.x=290;P.y=122;m.bolt=99;m.hp=m.maxhp*0.49;W.pre=170;W.n=210;W.focus={x:272,y:92};W.crop=[210,124];W.acts=[[25,()=>killMob(m)]];"
 # malfire: his fires close up: at rest, thrown by each arm in turn, the start of the sweep.
 # Owner, Dec 19 02:56: two orbs only; from half health the same pair sweeps faster and more often (sweep2). Break, then the first fast sweep.
+# MALREC10 (Dec 19): a circling fire burns you at rest; his Ash Bolt thrown as a fireball from across the room; the faster ring as the arms tear out
+SETUP['malrest']=_DODGE+"up();m.x=272;m.y=99;P.x=304;P.y=101;P.dir=-1;m.bolt=99;malF(m).sc=99;m.root=99;m.atk=99;W.god=0;W.nums=1;W.focus={x:282,y:70};W.crop=[132,100];W.n=150;P.target=null;"
+SETUP['malfling']=_DODGE+"up();m.x=272;m.y=99;P.x=360;P.y=118;P.dir=-1;malF(m).sc=99;m.root=99;m.bolt=0.05;W.god=0;W.nums=1;W.focus={x:318,y:72};W.crop=[180,104];W.n=100;P.target=null;"
+SETUP['maltear']=_DODGE+"up();m.x=272;m.y=99;P.x=272;P.y=140;m.bolt=99;malF(m).sc=99;W.focus={x:272,y:80};W.crop=[140,116];W.n=210;W.acts=[[20,()=>{m.hp=m.maxhp*0.49}]];P.target=null;"
+# probe (no clip needed): counts every time a fire swaps in front of / behind him while overlapping his body (that reads as clipping through the robe)
+_PROBE="const st={flips:0,bad:0,worst:0,fr:0};const last=[null,null];each(f=>{if(f===W.n-6)log('PROBE '+JSON.stringify(st));const F=m.mf;if(!F||!F.o||!m.malP)return;st.fr++;F.o.forEach((o,i)=>{const bk=o.y<m.y+2;let ov=0;const X=Math.round(o.x),Y=Math.round(o.y-o.h);for(let dy=-6;dy<=6;dy++)for(let dx=-6;dx<=6;dx++)if(dx*dx+dy*dy<=36&&malCovers(m,X+dx,Y+dy))ov++;if(last[i]!==null&&last[i]!==bk){st.flips++;if(ov>0){st.bad++;st.worst=Math.max(st.worst,ov)}}last[i]=bk})});"
+SETUP['malprobe1']=_DODGE+"up();m.x=272;m.y=99;P.x=272;P.y=150;m.bolt=99;malF(m).sc=3;W.n=900;W.crop=[40,40];P.target=null;"+_PROBE
+SETUP['malprobe2']=_DODGE+"up();m.x=272;m.y=99;P.x=272;P.y=150;m.bolt=99;m.maxhp=99999;m.hp=m.maxhp*0.49;malF(m).sc=3;W.n=900;W.crop=[40,40];P.target=null;"+_PROBE
 SETUP['malsweep2']=_DODGE+"up();m.x=272;m.y=99;P.x=286;P.y=126;m.bolt=99;m.hp=m.maxhp*0.49;W.pre=175;W.focus={x:272,y:100};W.crop=[230,160];W.n=300;P.target=null;each(f=>DODGE(f));"
 SETUP['malfire']=_DODGE+"up();m.x=272;m.y=99;P.x=286;P.y=126;malF(m).sc=4;m.bolt=99;m.wakes=2;W.focus={x:272,y:94};W.crop=[170,120];W.n=260;P.target=null;each(f=>DODGE(f));"
-for _k in ('malfire','malsweep2','malpray','malone','malbreak','maltwo','maldie'): AREA[_k]='dungeon1_f2'; CLASS[_k]='warrior'; VIEW[_k]=(1200,1500,1)
+for _k in ('malfire','malsweep2','malpray','malone','malbreak','maltwo','maldie','malrest','malfling','maltear','malprobe1','malprobe2'): AREA[_k]='dungeon1_f2'; CLASS[_k]='warrior'; VIEW[_k]=(1200,1500,1)
 # The chapel cult's new looks in the game (Art 2, Dec 16). cultline: all six idling in the chapel; cultfight: a real camp against a Warrior;
 # tallow: Brother Tallow, Ember Brand under you, a wisp born from his hands, his Ember Bolt as you step off, his death. cultcheck: every picture of every one, for checking.
 _chap="P.tx=null;W.god=1;{const _A=curArea();AREA_TINT[_A.tint]=Object.assign({},AREA_TINT[_A.tint],{amb:0.78})}"  # lifted a little so the looks read
