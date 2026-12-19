@@ -1974,3 +1974,5 @@ PACE2. ★ **CLEARED (owner, Dec 17 14:49: "let's go 2 hours"): a much faster cl
 - v0.662 Art 2: Malrec round 4: hood covers the eye and he stares, rounder slower fire, swung throws that loop out and back, fuller sleeves, smoother arms (MALREC5, owner); the ashcaller's arm tidied (ASH8); the Prior and the Bellringer passed to Art 1; 1 helper
 - **v0.659** **The Monk's Feign Death live: the last skill, so all 14 classes are done in 8 directions** (Art 1, P8, owner OK'd).
 - v0.663 Art 1: the Drowned Prior drafted in 8 directions (stand, walk, lantern swing, Grasp), right-handed, showcase only (PB8)
+- **v0.660** **Malrec round 3: meteor fire, arms that throw in turn, wide hood and full-size eye, candles overhead, hittable from the start; the ashcaller in 8 directions drafted** (Art 2, MALREC4 and ASH8, owner; 1 helper).
+- v0.664 Code: clicks and taps pick the enemy under the press, Flying Kick goes round props, the Seeing Stone's blink fixed, level-up confetti, the quest eye (PLAY2, owner)

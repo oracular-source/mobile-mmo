@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 18',items:[
+    "Malrec's eye no longer half-closes when you hit him, so he never looks like he's blinking.",
     'New music in the crossroads and Wolfwood: calmer, with the instruments blended together instead of a flute out in front. Same family as the graveyard, so walking between the three feels like one place.',
     'New setting: Settings → Display → Detail. Balanced or Light draws the game on fewer pixels, which can run much smoother on phones. You see a little more of the world; pinch to zoom back in.',
     'Phones: hold your thumb on the FPS number by the map for half a second, then let go, to share or copy the FPS report. A quick tap still opens the map.',

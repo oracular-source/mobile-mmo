@@ -6,3 +6,5 @@ All three: both fires circle the same way, 2.6 s a lap (owner: "same way is ok")
 - `take_b.js`: the start-of-chat loop, launched straight from wherever the fire is on its circle (the one nearest you), no parking under his arm.
 To build the pick: copy its file over `js/malrec_fight.js` (check nothing else changed in that file since v0.678 first).
 Film: `python3 tools/drafts/malrec_toss/film_toss.py` with K="tossR tossD" (copies its output to PRE<scene>.mp4).
+
+- `take_c.js` (v0.682, owner Dec 18 19:32, from his notes on B): circle 1.9 s a lap; the fire heading most towards you is bent out of its circle at its own speed (cubic out to you, first handle = its circle velocity), swings through you as the hit lands, and rejoins its own moving slot with the circle's velocity (`F.dv`, `MFT.divert`). Eye never squints when hit (also live from v0.682).

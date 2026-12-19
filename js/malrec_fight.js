@@ -122,7 +122,7 @@ function malrecFrame(m,moving){if(m.def.img!=='malrec')return null;const F=malF(
   else if(F.mv&&two)A[2]=A[3]=P0.tuck; // drawing the fires in
   if(!F.mv&&(F.wu>0.05||F.sw>0)){const e=(m.swDur||0)-(m.swT||0),sw=m.swT>0,tw=mobT('malrec'); // winding: the arm circles with its fire (up as it passes behind him, down round the front); then it flings across at you
     set(mine(F.side),sw?lerpW(P0.high,P0.across,Z(e/tw[1])):lerpW(P0.half,lerpW(P0.high,P0.down,Z((Math.sin(malAng(F,F.me||0))+1)/2)),Z(F.wu*2)))}
-  const eye=F.ouch>0?0.5:malBlink(m);
+  const eye=malBlink(m); // never squints when hit: it read as a blink (owner, Dec 18)
   return m.malP=malPic({look:look*2,ly:fight?P.y>m.y-6?1:-1:0,eye:eye,br:br,step:step,up:up,low:low,A:A})}
 // Wrists [x, y, cuff length]: half raised; high and down for steering; back: held out to the side with the fire under it; across: swept
 // in front of him at you; tuck: drawing the fires in.

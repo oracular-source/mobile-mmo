@@ -508,9 +508,9 @@
   "file": "v0.668-malrec-arms.mp4",
   "title": "LIVE: calmer arms, natural sleeves",
   "note": "His arms move about half as far as last round: a smaller lift when he holds a fire out, a shorter sweep across, a gentler rise and fall while he steers. The sleeves are bell sleeves now: narrow at the shoulder, widest at the cuff, with only a soft sag under a raised arm instead of the hanging flag.",
-  "ask": [
-   "1. Arms and sleeves: right now, or still too much / too little? Easiest to judge in the game."
-  ]
+  "ask": [],
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.668",
@@ -521,7 +521,9 @@
   "file": "v0.668-malrec-arms-second-half.mp4",
   "title": "LIVE: the second half with the calmer arms",
   "note": "The lower arms steer the four fires with the smaller moves; the upper arms hold the candles.",
-  "ask": []
+  "ask": [],
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.663",
@@ -21622,7 +21624,9 @@
   "file": "v0.678-malrec-toss-a.mp4",
   "title": "TAKE A: hang and dart",
   "note": "From the research (Elden Ring's floating blades: they circle, wait a beat, then launch cleanly). The fire that will reach you first slows to a stop at the front of its circle and hangs there a beat while his arm points. Then it darts straight at you, carries on a little past you, curves back into its circle and catches up with its twin. Both fires go the same way, a little faster than before. Draft only, not in the game.",
-  "ask": []
+  "ask": [],
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.678",
@@ -21633,7 +21637,9 @@
   "file": "v0.678-malrec-toss-a-diagonal.mp4",
   "title": "TAKE A, you standing low to his side",
   "note": "The same take aimed down-left.",
-  "ask": []
+  "ask": [],
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.678",
@@ -21666,7 +21672,9 @@
   "file": "v0.678-malrec-toss-start.mp4",
   "title": "For comparison: the start-of-chat throw",
   "note": "What was live at the start of the night: the fire is drawn in under his arm, then loops out through you and back. Filmed the same way, with the same faster same-way circle so it compares fairly.",
-  "ask": []
+  "ask": [],
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.678",
@@ -21677,7 +21685,9 @@
   "file": "v0.678-malrec-toss-start-diagonal.mp4",
   "title": "The start-of-chat throw, you standing low to his side",
   "note": "For comparison.",
-  "ask": []
+  "ask": [],
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.678",
@@ -21691,6 +21701,31 @@
   ],
   "ask": [
    "3. Which one goes in: A (hang and dart), B (loop straight from the circle), or the start-of-chat throw? Anything to change on it? I'd go with A: it's the only one with a clear wind-up, and the fire never parks."
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.682",
+  "date": "2026-12-18",
+  "lane": "art2",
+  "wide": true,
+  "tag": "Draft: Malrec's toss",
+  "file": "v0.682-malrec-toss-c.mp4",
+  "title": "TAKE C: he bends its path, it never stops",
+  "note": "From your notes on B: the fires circle faster (1.9 seconds a lap, was 2.6), and he never grabs one. As he winds up, he picks the fire already heading most towards you and bends its path. It leaves the circle at the speed it was going, swings through you right as the hit lands, carries on round in front of him and drops back into its own place on the circle, at the circle's speed and direction, so there's no seam at either end. His arm lifts and guides it across at you. His eye no longer half-closes when he's hit (that read as a blink). Draft only.",
+  "ask": [
+   "3. Is this the flow you meant? I'd put it in as is. If it's close: faster or slower circle, a wider swing out, or a quicker trip back?"
   ]
+ },
+ {
+  "version": "v0.682",
+  "date": "2026-12-18",
+  "lane": "art2",
+  "wide": true,
+  "tag": "Draft: Malrec's toss",
+  "file": "v0.682-malrec-toss-c-diagonal.mp4",
+  "title": "TAKE C, you standing low to his side",
+  "note": "The same, aimed down-left.",
+  "ask": []
  }
 ]
