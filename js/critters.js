@@ -20,11 +20,13 @@ function furOpen(A,i,j){const w=A.w*T/FUR_C,h=A.h*T/FUR_C;if(i<1||j<1||i>=w-1||j
   const ok=!blocked(x,y)&&!blocked(x-2,y)&&!blocked(x+2,y)&&!wetAt(x,y)&&!sl;N[k]=ok?1:2;return ok}
 // Every cell it can run to from (x,y), nearest first, with the way there (costs 5 straight, 7 diagonal per cell = 4 px).
 // avoid: how close to you the way may pass.
-function furReach(A,x,y,avoid){const n=FUR_R*2+1,ci=Math.floor(x/FUR_C),cj=Math.floor(y/FUR_C),D=new Uint16Array(n*n).fill(65535),V=new Int32Array(n*n).fill(-1),out=[],B=[];
+function furReach(A,x,y,avoid){return finishGen(furReachGen(A,x,y,avoid))}
+// NEW1: the same search, pausing every 1500 cells (a critter's look round on arrival, furScout).
+function* furReachGen(A,x,y,avoid){let np=0;const n=FUR_R*2+1,ci=Math.floor(x/FUR_C),cj=Math.floor(y/FUR_C),D=new Uint16Array(n*n).fill(65535),V=new Int32Array(n*n).fill(-1),out=[],B=[];
   let si=0,sj=0,bd=1e9;for(let b=-3;b<=3;b++)for(let a=-3;a<=3;a++)if(furOpen(A,ci+a,cj+b)&&a*a+b*b<bd){bd=a*a+b*b;si=a;sj=b}
   if(bd===1e9)return null;const s=(sj+FUR_R)*n+si+FUR_R;D[s]=0;B[0]=[s];
   for(let d=0;d<B.length;d++){const L=B[d];if(!L)continue;for(let q=0;q<L.length;q++){const k=L[q];if(D[k]!==d)continue;
-    const a=k%n,b=(k/n)|0;out.push(k);
+    const a=k%n,b=(k/n)|0;out.push(k);if(++np%1500===0)yield;
     for(let m=0;m<8;m++){const dx=PATH_DIRS[m][0],dy=PATH_DIRS[m][1],a2=a+dx,b2=b+dy;if(a2<0||b2<0||a2>=n||b2>=n)continue;
       const i=ci+a-FUR_R,j=cj+b-FUR_R,k2=b2*n+a2,nd=d+(dx&&dy?7:5);if(nd>=D[k2]||!furOpen(A,i+dx,j+dy))continue;
       if(dx&&dy&&!(furOpen(A,i+dx,j)&&furOpen(A,i,j+dy)))continue;
@@ -56,8 +58,12 @@ function furHidden(kind,x,y,near,live){const S=furShape(kind),X=Math.round(x),Y=
 // Every hiding spot it can reach from home. Done a little at a time while it grazes, so nothing stutters when it bolts.
 function* furScout(A,c){const r=FUR_R*FUR_C+24;
   c.near=A.trees.filter(t=>t.tree&&t.tree.c&&t.b[0]<c.hx+r&&t.b[2]>c.hx-r&&t.b[1]<c.hy+r&&t.b[3]>c.hy-r);c.spots=[];yield;
-  const R=furReach(A,c.hx,c.hy,0);if(!R)return;yield;
-  for(let i=0;i<R.out.length;i++){const x=R.x(R.out[i]),y=R.y(R.out[i]);if(furHidden(c.kind,x,y,c.near,false))c.spots.push({x,y});if(i%150===149)yield}}
+  // NEW1 (owner, Dec 18): look at the ground round it a row at a time first (furOpen keeps each answer), so the search below
+  // doesn't test ~13,000 cells in one frame.
+  {const ci=Math.floor(c.hx/FUR_C),cj=Math.floor(c.hy/FUR_C);for(let j=cj-FUR_R-1;j<=cj+FUR_R+1;j++){for(let i=ci-FUR_R-1;i<=ci+FUR_R+1;i++)furOpen(A,i,j);if(j%8===0)yield}}
+  const R=yield* furReachGen(A,c.hx,c.hy,0);if(!R)return;yield;
+  let t0=performance.now();for(let i=0;i<R.out.length;i++){const x=R.x(R.out[i]),y=R.y(R.out[i]);if(furHidden(c.kind,x,y,c.near,false))c.spots.push({x,y});if(performance.now()-t0>1){yield;t0=performance.now()}}} // NEW1: about 1 ms a step, however slow the phone
+let furStepT=-1; // NEW1 (owner, Dec 18): the tick a critter last scouted its cover
 function furReady(A,c,all){if(c.scouted)return;const g=c.scout||(c.scout=furScout(A,c));do{if(g.next().done){c.scouted=1;c.scout=null}}while(all&&!c.scouted)}
 /* ---------- What it does ---------- */
 // Off it goes: the nearest good cover away from you, else off the screen. False if you've got it cornered.
@@ -111,7 +117,7 @@ function furTick(A,c,dt,d,home){const K=FUR_T[c.kind];
       if(!furBolt(A,c,true)){c.st='back';c.gait=null;c.rest=0.5;c.jump=0;c.pth=[{x:c.x,y:c.y}]}} // nowhere left: it stands and watches you, and tries again
     return}
   // sit and back: on its feet, taking it easy
-  if(c.st==='sit'&&!c.scouted&&d<340)furReady(A,c,false);
+  if(c.st==='sit'&&!c.scouted&&d<340&&furStepT!==time){furStepT=time;furReady(A,c,false)} // NEW1: one critter's look-round a tick, not every one in sight on the tick you arrive
   if(d<K.near){if(!(c.cd>0)){if(furBolt(A,c,false))return;c.cd=0.4}}if(c.cd>0)c.cd-=dt;
   if(c.nib>0)c.nib-=dt;if(c.up>0)c.up-=dt;
   c.alert=K.look>0&&d<K.look;

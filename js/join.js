@@ -23,29 +23,44 @@ function joinName(A,x,y){const j=(A.joins||[]).find(j=>x>=0&&x<A.w?(j.ns&&x*T>=j
   const r=j&&MAPS[j.to].tiles[y+j.dy],t=r&&r[x+j.dx];return t&&AREA_TILES[t]?AREA_TILES[t].name:''}
 const joinsTo=(A,id)=>(A.joins||[]).some(j=>j.to===id)?1:0;
 // An area was just finished: link it to every joined neighbour that's ready.
-function joinLink(A){let n=0;(A.joins||[]).forEach(j=>{const B=AREAS[j.to],k=B&&B.joins&&B.joins.find(q=>q.to===A.id);if(!k)return;j.on=k.on=true;n++});
-  if(n)for(const id in AREAS)if((AREAS[id].joins||[]).some(j=>j.on))joinFill(AREAS[id])} // all of them: a third area can show in the corner of the second
+function joinLink(A){finishGen(joinLinkGen(A))}
+// NEW1 (owner, Dec 18: a 117-567 ms freeze walking into the crossroads): the same work a step at a time (js/area.js buildTick runs
+// it in slices). Every area's new tree list is worked out with the new borders switched on only while a step runs, so between
+// steps the screen still shows the old edge exactly; all of them switch over together at the end, as one picture.
+function* joinLinkGen(A){const add=[];(A.joins||[]).forEach(j=>{const B=AREAS[j.to],k=B&&B.joins&&B.joins.find(q=>q.to===A.id);if(k)add.push(j,k)});
+  if(!add.length)return;const was=add.map(j=>j.on),on=()=>add.forEach(j=>{j.on=true}),off=()=>add.forEach((j,i)=>{j.on=was[i]});
+  on();const list=Object.keys(AREAS).filter(id=>(AREAS[id].joins||[]).some(j=>j.on)).map(id=>AREAS[id]);off(); // all of them: a third area can show in the corner of the second
+  const done=[];for(const X of list){const g=joinFillGen(X);for(;;){let r;on();try{r=g.next()}finally{off()}if(r.done){done.push([X,r.value]);break}yield}}
+  on();done.forEach(([X,v])=>joinFillApply(X,v))}
 // Corners (the graveyard, crossroads and Wolfwood meet in one): past the line you see the neighbour as it looks from inside it,
 // so past ITS other joined borders the third area shows. joinPast lists those borders of B, seen from A.
 const joinPast=(A,B)=>B.joins.filter(k=>k.on&&k.to!==A.id);
-function joinFill(A){
+function joinFill(A){joinFillApply(A,finishGen(joinFillGen(A)))}
+// Works out A's trees, flames, lights, townsfolk and chests past its borders without touching what's on screen (joinFillApply
+// puts them in). Pauses every few hundred trees (NEW1).
+function* joinFillGen(A){
   if(!A.trees0){A.trees0=A.trees;A.flames0=A.flames;A.lights0=A.lights}
-  const own=A.trees0.filter(t=>{const [x,y]=joinSpot(t);return !A.joins.some(j=>j.on&&joinTheirs(j,x,y))}),before=[],after=[];
-  A.flames=A.flames0.slice();A.lights=A.lights0.slice();A.folkPast=[];A.chestPast=[];
-  A.joins.forEach(j=>{if(!j.on)return;const B=AREAS[j.to],dx=j.dx*T,dy=j.dy*T,far=JOIN_FAR*T;
+  const own=[],before=[],after=[];let n=0;
+  for(const t of A.trees0){const [x,y]=joinSpot(t);if(!A.joins.some(j=>j.on&&joinTheirs(j,x,y)))own.push(t);if(++n%400===0)yield}
+  const R={flames:A.flames0.slice(),lights:A.lights0.slice(),folkPast:[],chestPast:[]};
+  for(const j of A.joins){if(!j.on)continue;const B=AREAS[j.to],dx=j.dx*T,dy=j.dy*T,far=JOIN_FAR*T;
     const mine=(x,y)=>joinTheirs(j,x,y)&&Math.abs((j.ns?y:x)-j.line)<far;
     const out=j.near?after:before; // the upper (left) map's trees first on both maps, so ties in the depth sort fall the same way
-    const past=joinPast(A,B),take=(list,dx,dy,ok)=>list.forEach(t=>{const [x,y]=joinSpot(t);if(!mine(x-dx,y-dy)||!ok(x,y))return;
-      out.push(Object.assign({},t,{x:t.x-dx,y:t.y-dy,px:t.px-dx,py:t.py-dy,b:[t.b[0]-dx,t.b[1]-dy,t.b[2]-dx,t.b[3]-dy],src:t}))});
-    past.forEach(k=>{const C=AREAS[k.to],kx=k.dx*T,ky=k.dy*T;take(C.trees0||C.trees,dx+kx,dy+ky,(x,y)=>joinTheirs(k,x-kx,y-ky)&&Math.abs((k.ns?y-ky:x-kx)-k.line)<far)});
-    take(B.trees0||B.trees,dx,dy,(x,y)=>!past.some(k=>joinTheirs(k,x,y)));
+    const past=joinPast(A,B),take=function*(list,dx,dy,ok){for(const t of list){const [x,y]=joinSpot(t);if(++n%400===0)yield;if(!mine(x-dx,y-dy)||!ok(x,y))continue;
+      out.push(Object.assign({},t,{x:t.x-dx,y:t.y-dy,px:t.px-dx,py:t.py-dy,b:[t.b[0]-dx,t.b[1]-dy,t.b[2]-dx,t.b[3]-dy],src:t}))}};
+    for(const k of past){const C=AREAS[k.to],kx=k.dx*T,ky=k.dy*T;yield* take(C.trees0||C.trees,dx+kx,dy+ky,(x,y)=>joinTheirs(k,x-kx,y-ky)&&Math.abs((k.ns?y-ky:x-kx)-k.line)<far)}
+    yield* take(B.trees0||B.trees,dx,dy,(x,y)=>!past.some(k=>joinTheirs(k,x,y)));
     // Lanterns past the line burn too (looks only: a campfire over there doesn't rest you).
     const near=l=>mine(l.x-dx,l.y-dy);
-    A.flames=A.flames.concat((B.flames0||B.flames).filter(near).map(f=>Object.assign({},f,{x:f.x-dx,y:f.y-dy,by:f.by==null?f.by:f.by-dy,camp:0})));
-    A.lights=A.lights.concat((B.lights0||B.lights).filter(near).map(l=>Object.assign({},l,{x:l.x-dx,y:l.y-dy})));
-    A.folkPast=A.folkPast.concat((B.folk||[]).filter(n=>!n.visit&&mine(n.x-dx,n.y-dy)).map(n=>Object.assign({},n,{x:n.x-dx,y:n.y-dy})));
-    A.chestPast=A.chestPast.concat(B.chests.filter(c=>mine(c.x-dx,c.y-dy)).map(c=>({kind:'chest!',x:c.x-dx,y:c.y-dy,ch:Object.create(c,{x:{value:c.x-dx},y:{value:c.y-dy}})})))}); // looks only; open or shut is read from the real chest
-  A.trees=before.concat(own,after);flameHide(A)}
+    R.flames=R.flames.concat((B.flames0||B.flames).filter(near).map(f=>Object.assign({},f,{x:f.x-dx,y:f.y-dy,by:f.by==null?f.by:f.by-dy,camp:0})));
+    R.lights=R.lights.concat((B.lights0||B.lights).filter(near).map(l=>Object.assign({},l,{x:l.x-dx,y:l.y-dy})));
+    R.folkPast=R.folkPast.concat((B.folk||[]).filter(n=>!n.visit&&mine(n.x-dx,n.y-dy)).map(n=>Object.assign({},n,{x:n.x-dx,y:n.y-dy})));
+    R.chestPast=R.chestPast.concat(B.chests.filter(c=>mine(c.x-dx,c.y-dy)).map(c=>({kind:'chest!',x:c.x-dx,y:c.y-dy,ch:Object.create(c,{x:{value:c.x-dx},y:{value:c.y-dy}})}))); // looks only; open or shut is read from the real chest
+    yield}
+  R.trees=before.concat(own,after);R.hid=[];
+  for(const f of R.flames){R.hid.push(flameHid(f,R.trees));if(R.hid.length%4===0)yield} // which flames a tree hides (flameHide), a few at a time
+  return R}
+function joinFillApply(A,R){A.flames=R.flames;A.lights=R.lights;A.folkPast=R.folkPast;A.chestPast=R.chestPast;A.trees=R.trees;R.flames.forEach((f,i)=>{f.hid=R.hid[i]})}
 // The neighbour's ground past the line, over this map's own edge woods (render.js).
 function joinGround(A){const x=Math.floor(camX),y=Math.floor(camY);(A.joins||[]).forEach(j=>{if(j.on)joinGroundOf(A,j,x,y,x+VW+2,y+VH+2,camX,camY,1)})}
 // One border: x0..y1 = the part of A in view, cX,cY = the camera, all on A's grid; deep = also look round B's corner.

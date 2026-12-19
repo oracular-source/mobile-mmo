@@ -11,8 +11,16 @@ const PATH_DIRS=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
 let pathMapRef=null,pathFree=null,pathFields=new Map(),walkGrids=new Map(); // 'x,y' -> Uint16Array, least recently used first
 
 // Rebuilt once per area: which tiles can be walked on (same rule as blocked()).
-function pathReset(){pathMapRef=map;pathFields.clear();walkGrids.clear();pathFree=new Uint8Array(MW*MH);
-  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)pathFree[y*MW+x]=blocked(x*T+8,y*T+8)||map[y][x]===2?0:1} // a water tile stays off the path map even if its middle is drawn as bank (HB1)
+function pathReset(){pathStamp++;pathMapRef=map;pathFields=new Map();walkGrids=new Map(); /* new, not cleared: an area you left may still hold the old ones (NEW1) */ pathFree=new Uint8Array(MW*MH);
+  for(let y=0;y<MH;y++)pathFreeRow(pathFree,y)}
+function pathFreeRow(F,y){for(let x=0;x<MW;x++)F[y*MW+x]=blocked(x*T+8,y*T+8)||map[y][x]===2?0:1} // a water tile stays off the path map even if its middle is drawn as bank (HB1)
+let pathStamp=0; // NEW1: counts resets, so a walk map built in slices is thrown away if the area changed under it (a door, a seal)
+// NEW1 (owner, Dec 18: a 117-567 ms freeze walking into the crossroads): each outdoor area keeps its own walking maps while you're
+// away (A._paths, the same set js/past.js lends its monsters past a border), so crossing back doesn't rebuild them on the spot.
+// Dungeon floors (instances) and an area whose walls changed while you were in it (A.pathDirty, the chapel's bar) start fresh as before.
+function pathPark(A){if(A&&!A.instance&&!A.pathDirty&&pathMapRef===A.map&&pathFree)A._paths={ref:pathMapRef,free:pathFree,fields:pathFields,grids:walkGrids}}
+function pathTake(A){if(!A)return;const P=A._paths;if(A.pathDirty){A.pathDirty=0;A._paths=null;return}
+  if(P&&!A.instance&&P.ref===A.map&&P.free&&P.free.length===A.w*A.h)pathSwap(P)}
 const okIn=(G,x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&G[y*MW+x]===1;
 const stepIn=(G,x,y,dx,dy)=>okIn(G,x+dx,y+dy)&&(!(dx&&dy)||(okIn(G,x+dx,y)&&okIn(G,x,y+dy)))&&!(G.no&&G.no[y*MW+x]&stepBit(dx,dy)); // G.no: steps you don't fit through (FORGE1, your walks only)
 const pathOk=(x,y)=>okIn(pathFree,x,y);
@@ -116,13 +124,24 @@ const MOB_SPOTS=[[8,8],[3,8],[13,8],[8,4],[8,13],[4,4],[12,4],[4,13],[12,13]];
 // (every tile, a body's width, every step) many times a frame next to any joined border.
 const mobWalks=new WeakMap();let mobWalk=null;
 function mobWalkGet(){pathSync();const had=mobWalks.get(pathFree);if(had)return mobWalk=had;
-  const G=new Uint8Array(MW*MH),sp=new Uint8Array(MW*MH*2);G.sp=sp;
-  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(map[y][x]===2)continue;
-    for(const[ox,oy]of MOB_SPOTS){const px=x*T+ox,py=y*T+oy;if(bodyFits(px,py)&&!bodyWet(px,py)){G[y*MW+x]=1;sp[(y*MW+x)*2]=ox;sp[(y*MW+x)*2+1]=oy;break}}}
-  G.no=new Uint16Array(MW*MH);
-  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(G[y*MW+x])for(const[dx,dy]of [[1,0],[0,1],[1,1],[-1,1]]){
-    if(okIn(G,x+dx,y+dy)&&!bodyLine(spotX(G,x,y),spotY(G,x,y),spotX(G,x+dx,y+dy),spotY(G,x+dx,y+dy))){G.no[y*MW+x]|=stepBit(dx,dy);G.no[(y+dy)*MW+x+dx]|=stepBit(-dx,-dy)}}
+  const G=new Uint8Array(MW*MH);finishGen(mobWalkRows(G));
   mobWalk={G,C:new Map()};mobWalks.set(pathFree,mobWalk);return mobWalk}
+// The monsters' walk map, filled in one row at a time (NEW1: the same steps, so it can be built in slices ahead, js/area.js walkTick).
+function* mobWalkRows(G){const sp=new Uint8Array(MW*MH*2);G.sp=sp;
+  for(let y=0;y<MH;y++){for(let x=0;x<MW;x++){if(map[y][x]===2)continue;
+    for(const[ox,oy]of MOB_SPOTS){const px=x*T+ox,py=y*T+oy;if(bodyFits(px,py)&&!bodyWet(px,py)){G[y*MW+x]=1;sp[(y*MW+x)*2]=ox;sp[(y*MW+x)*2+1]=oy;break}}}yield}
+  G.no=new Uint16Array(MW*MH);
+  for(let y=0;y<MH;y++){for(let x=0;x<MW;x++)if(G[y*MW+x])for(const[dx,dy]of [[1,0],[0,1],[1,1],[-1,1]]){
+    if(okIn(G,x+dx,y+dy)&&!bodyLine(spotX(G,x,y),spotY(G,x,y),spotX(G,x+dx,y+dy),spotY(G,x+dx,y+dy))){G.no[y*MW+x]|=stepBit(dx,dy);G.no[(y+dy)*MW+x+dx]|=stepBit(-dx,-dy)}}yield}}
+// NEW1: the walking map and the monsters' walk map of the area whose map, walls and size are in place right now, built a row
+// per step. Each step must run with that same area in place (walkTick). Kept only if nothing reset the area meanwhile.
+function* pathPrepGen(){const m=map,st=pathStamp,F=new Uint8Array(MW*MH);
+  for(let y=0;y<MH;y++){pathFreeRow(F,y);yield}
+  const G=new Uint8Array(MW*MH);yield* mobWalkRows(G);
+  if(pathStamp!==st||map!==m)return false;
+  if(!(pathMapRef===map&&pathFree&&pathFree.length===MW*MH)){pathMapRef=map;pathFields=new Map();walkGrids=new Map();pathFree=F}
+  if(!mobWalks.has(pathFree))mobWalks.set(pathFree,{G,C:new Map()});return true}
+const pathReady=()=>pathMapRef===map&&!!pathFree&&pathFree.length===MW*MH&&mobWalks.has(pathFree);
 // Drop-in for moveToward that finds its way around things. Returns true on arrival, like moveToward.
 function pathTo(e,tx,ty,spd,dt,W){
   if(W)return walkPath(e,tx,ty,spd,dt,W);

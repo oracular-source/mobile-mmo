@@ -226,12 +226,13 @@ function enterZone(id,from,at,land){ // land (v0.172): [x,y] in tiles where you 
   // v0.92: only floors you've already walked are thrown away; one built ahead of time (prebuildNext) is still untouched.
   if(fresh)Object.keys(MAPS).forEach(k=>{if(MAPS[k].instance&&AREAS[k]&&AREAS[k].used)delete AREAS[k]});
   herdLeave(AREAS[AREA_OF[zoneId]]||null,AREA_OF[id]); // ED1: what you leave over a joined border carries on (js/past.js)
+  pathPark(AREAS[AREA_OF[zoneId]]); // NEW1: the area you leave keeps its walking maps (js/path.js)
   zoneId=id;const A=curArea();if(A)A.used=1;
   if(id==='dun'){map=DUN.map;MW=DUN.w;MH=DUN.h;world=DUN.world;spawns=dunSpawns();}
   else if(id==='arena'){map=ARENA.map;MW=ARENA.w;MH=ARENA.h;world=ARENA.world;spawns=[];}
   else if(A){map=A.map;MW=A.w;MH=A.h;world=A.world;spawns=A.spawns;}
   else{map=overMap;MW=40;MH=30;world=overWorld;spawns=overSpawns;}
-  WW=MW*T;WH=MH*T;
+  WW=MW*T;WH=MH*T;if(A)pathTake(A); // NEW1: ones built ahead (or kept from last time) are used as they are
   mobs.length=0;const same=herdTake(A);if(!same)spawns.forEach(sp=>{sp.mob=null;if(sp.gone){sp.timer=Infinity;return}sp.timer=0;spawn(sp)}); // gone = killed earlier this dungeon run
   if(!same&&A&&A.rare){A.rare.sp.mob=null;if(A.rare.sp.up)spawn(A.rare.sp)} // a rare still out there waits for you (no reroll by walking in and out)
   player.target=null;player.tx=null;player.cast=null;player.queued=null;bubbles.length=0;parts.length=0;floats.length=0;
@@ -258,7 +259,7 @@ function enterZone(id,from,at,land){ // land (v0.172): [x,y] in tiles where you 
   arriveSafe(); // v0.77: nothing jumps you on arrival
   prebuildNext(); // v0.92: build the areas next door in spare moments so the next doorway doesn't freeze
   if(!simState.busy)soulSettle(fresh); // a soul left in a dungeon whose run is over moves to its door (js/combat.js)
-  if(!simState.busy)setTimeout(()=>{try{if(zoneId===id)mobWalkGet()}catch(e){}},0); // PF1: build the monsters' walk map now, while the area comes in, not on their first chase
+  // PF1 built the monsters' walk map here in one go; NEW1 (owner, Dec 18): built in slices by walkTick (js/area.js), ahead of time when it can.
 }
 /* ---------- Summoning a named (v0.31) ---------- */
 // At a named's spot (the crypt throne, Gnawbone's bone pile) you can call it back if it isn't up, so a trip is never wasted.
@@ -462,7 +463,7 @@ function boarCharge(m,v,d,dt,spd){
 // for every character); from the ledge outside it won't budge.
 function checkBars(A){(A.bars||[]).forEach(b=>{const tx=Math.floor(player.x/T),ty=Math.floor(player.y/T),near=Math.abs(tx-b.tx)<=1&&Math.abs(ty-b.ty)<=1;
   if(near&&!b.near&&!b.open){const inside=b.from==='W'?tx<b.tx:b.from==='E'?tx>b.tx:b.from==='N'?ty<b.ty:ty>b.ty;
-    if(inside){b.open=true;A.map[b.ty][b.tx]=0;const g=store.get('ashfen-gates',{});g[b.id]=1;store.set('ashfen-gates',g);burst(b.tx*T+8,b.ty*T+4,'#c8b89a',10,true);
+    if(inside){b.open=true;A.map[b.ty][b.tx]=0;A.pathDirty=1; /* NEW1: rebuilt walking maps next visit, as before */ const g=store.get('ashfen-gates',{});g[b.id]=1;store.set('ashfen-gates',g);burst(b.tx*T+8,b.ty*T+4,'#c8b89a',10,true);
       log('You lift the heavy bar and the east gate creaks open. A steep path leads down toward the crossroads.','#f0c890');floatText(b.tx*T+8,b.ty*T-10,'Gate open','#f0c890',true)}
     else log('The gate is barred from the other side.','#9aa')}
   b.near=near})}

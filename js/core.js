@@ -30,6 +30,10 @@ function readsPixels(){if(_readsPx!==null)return _readsPx;
   return _readsPx}
 // Lay pixels written into a fresh (see-through) ImageData over a canvas: the pixels written are opaque and replace what's
 // there exactly, the rest stays as it was. Same result as getImageData + edit + putImageData, without reading anything back.
+// NEW1 (owner, Dec 18): the same in strips of 64 rows, a step each (the area builders run it in slices).
+function* putOverGen(g,img){const W=img.width,H=img.height,t=document.createElement('canvas');t.width=W;t.height=H;const q=t.getContext('2d');
+  for(let y=0;y<H;y+=64){const h=Math.min(64,H-y);putPx(q,new ImageData(img.data.slice(y*W*4,(y+h)*W*4),W,h),0,y);yield}
+  g.drawImage(t,0,0)}
 function putOver(g,img){const t=document.createElement('canvas');t.width=img.width;t.height=img.height;
   putPx(t.getContext('2d'),img);g.drawImage(t,0,0)}
 // Does putImageData really write pixels? In the owner's Windows Firefox it silently writes nothing (some canvas-blocking

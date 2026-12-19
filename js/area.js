@@ -38,6 +38,7 @@ function finishGen(it){let r;do{r=it.next()}while(!r.done);return r.value}
 // Build an area now, in one go (or finish the one already part-built). Everything outside the builder calls this.
 function buildArea(id){
   if(AREAS[id])return AREAS[id];
+  if(linkJob){finishGen(linkJob);linkJob=null} // NEW1: a join still being worked out in slices is finished first
   let A;if(buildJob&&buildJob.id===id){A=finishGen(buildJob.it);buildJob=null}else A=finishGen(buildAreaGen(id));
   AREAS[id]=A;joinLink(A);return A}
 function paintArea(A){return finishGen(paintAreaGen(A))} // a repaint in one go (drainFlood: the flood goes, the floor is painted again)
@@ -47,20 +48,41 @@ function prebuildNext(){
     if(!AREAS[k]||(AREAS[k].used&&MAPS[k].instance&&!A.instance))prebuildQ.push(k)});
   prebuildQ.sort((a,b)=>joinsTo(A,b)-joinsTo(A,a)); // ED1: a neighbour you can see past the edge comes first
 }
+// NEW1 (owner, Dec 18: 117-567 ms freezes walking into the crossroads): two more jobs share the same slices. linkJob joins a
+// freshly built area to its neighbours (js/join.js joinLinkGen) a step at a time; walkJob builds an area's walking maps ahead
+// (js/path.js pathPrepGen): the one you're in first, then every built area next door, so neither waits for the first step over.
+let linkJob=null,walkJob=null,mapJob=null; // mapJob: the minimap of an area next door (js/minimap.js mmWarmGen)
+function mapNext(A){if(!A||simState.busy)return null;for(const e of A.exits){const z=ZONE_OF[e.to];if(AREAS[e.to]&&AREAS[e.to]!==A&&z&&MM_ZONES[z]&&!MM.z[z])return mmWarmGen(z)}return null}
 function buildTick(){
   if(simState.busy)return; // the sim runs its own fixed steps; leave the browser to it
   const end=performance.now()+Math.max(1.5,BUILD_SLICE*fk); // a fast screen has more, shorter frames: a smaller bite of each (OPT1)
   while(performance.now()<end){
-    if(!buildJob){const k=prebuildQ.shift();if(!k)return;const cur=curArea();
+    if(linkJob){let r;try{r=linkJob.next()}catch(e){crashReport(e,'join ahead');r={done:true}}if(r.done)linkJob=null;continue}
+    const cur=curArea();
+    if(cur&&(!walkJob||walkJob.B!==cur)&&!pathReady())walkJob={B:cur,it:pathPrepGen()}; // the area you're in goes first
+    if(!buildJob&&!prebuildQ.length&&!walkJob)walkJob=walkNext(cur);
+    if(!buildJob&&!prebuildQ.length&&!walkJob&&!mapJob)mapJob=mapNext(cur);
+    if(mapJob&&!walkJob&&!buildJob&&!prebuildQ.length){let r;try{r=mapJob.next()}catch(e){crashReport(e,'map ahead');r={done:true}}if(r.done)mapJob=null;continue}
+    if(walkJob&&(walkJob.B===cur||!buildJob&&!prebuildQ.length)){if(!walkStep())return;continue}
+    if(!buildJob){const k=prebuildQ.shift();if(!k)return;
       if(AREAS[k]&&AREAS[k].used&&MAPS[k].instance&&!(cur&&cur.instance))Object.keys(MAPS).forEach(j=>{if(MAPS[j].instance&&AREAS[j]&&AREAS[j].used)delete AREAS[j]});
       if(AREAS[k])continue;
       buildJob={id:k,it:buildAreaGen(k)}}
     let r;try{r=buildJob.it.next()}catch(e){crashReport(e,'build ahead '+buildJob.id);buildJob=null;continue} // a broken build is dropped; entering builds it again
-    if(r.done){const B=AREAS[buildJob.id]=r.value;buildJob=null;joinLink(B);
+    if(r.done){const B=AREAS[buildJob.id]=r.value;buildJob=null;linkJob=joinLinkGen(B);
       // A dungeon's lower floors come along once its first floor is ready, so the stairs down don't freeze either.
       if(B.instance)B.exits.forEach(e=>{const j=e.to;if(MAPS[j]&&MAPS[j].instance&&!AREAS[j]&&prebuildQ.indexOf(j)<0)prebuildQ.push(j)})}
   }
 }
+// The next area whose walking maps aren't ready: built neighbours you can walk into (joined ones first). Null when all are.
+function walkNext(A){if(!A)return null;const ids=A.exits.map(e=>e.to).filter((k,i,l)=>l.indexOf(k)===i&&AREAS[k]&&AREAS[k]!==A&&!AREAS[k].instance&&!AREAS[k].pathDirty); // a changed wall: built on arrival, as before
+  ids.sort((a,b)=>joinsTo(A,b)-joinsTo(A,a));
+  for(const k of ids){const B=AREAS[k],P=B._paths;if(!(P&&P.ref===B.map&&P.free&&mobWalks.has(P.free)))return{B,it:pathPrepGen()}}return null}
+// One step of walkJob, run with its area in place (js/past.js inArea). False when there's nothing left to do this frame.
+function walkStep(){const J=walkJob,cur=curArea();
+  if(J.B!==cur&&!(cur&&cur.exits.some(e=>AREAS[e.to]===J.B))){walkJob=null;return true} // walked off somewhere else: drop it
+  let r;try{if(J.B===cur)r=J.it.next();else inArea(J.B,()=>{r=J.it.next()})}catch(e){crashReport(e,'walk ahead');walkJob=null;return false}
+  if(r.done)walkJob=null;return true} // done, or thrown away because the area changed under it (it starts again)
 function* buildAreaGen(id){
   const M=MAPS[id],rows=M.tiles,w=rows[0].length,h=rows.length;
   const A={id:id,name:M.name,w:w,h:h,rows:rows.slice(),rows0:rows.slice(),map:[],objs:[],spawns:[],exits:[],fogs:[],lights:[],flames:[],chests:[],holes:[],named:[],start:null,tint:M.tint,enter:M.enter||'',wake:M.wake||'',instance:!!M.instance,seals:[],blend:M.blend||null};
@@ -128,7 +150,7 @@ function* buildAreaGen(id){
   // Wading water (v0.64, owner: the crossroads creek): wade: 1 on a map lets you walk into its water, slowed like the flood
   // in Dungeon 1, a little taste of what's to come. Mobs wade too. Drawn the same; you sink to your knees (render.js).
   if(M.wade)for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(rows[y][x]==='~'){A.map[y][x]=0;A.slow[y*w+x]=1}
-  buildHits(A); // HB1: the fine collision grid (must come before seals/bars change tiles at run time)
+  yield* buildHitsGen(A); // HB1: the fine collision grid (must come before seals/bars change tiles at run time)
   joinSetup(A); // ED1: borders that meet the neighbour one for one (js/join.js)
   A.seals.forEach(sl=>{sl.obj=A.objs.find(o=>o.kind===sl.by)||null;sl.named=A.named.find(n=>n.name===sl.by)||null});sealArea(A);
   (A.locks||[]).forEach(L=>{L.named=A.named.find(n=>n.name===L.by)||null});
@@ -200,17 +222,18 @@ function* buildAreaGen(id){
   if(!A.start)A.start={x:st.tx*T+8,y:st.ty*T+8};
   if(M.startAt)A.start={x:M.startAt[0]*T+8,y:M.startAt[1]*T+8}; // v0.64: where you start and wake when the way in is a closed gate
   yield; // after reading the map file
-  A.trees=[];A.world=yield* paintAreaGen(A);yield* edgeWoodsGen(A);hb2Refine(A);
+  A.trees=[];A.world=yield* paintAreaGen(A);yield* edgeWoodsGen(A);yield* hb2RefineGen(A);
   // A flame behind a tree crown (v0.64, owner: a lantern flickering through a tree at the crossroads): flames draw after the
   // lighting, over everything, so one under a crown in front showed through the leaves. Those stay unlit-looking now.
-  flameHide(A);flameLines(A);
+  for(const f of A.flames){f.hid=flameHid(f,A.trees);yield} // flameHide, a flame a step (NEW1)
+  yield;flameLines(A);yield;
   malrecEntTag(A); // the sanctum's candles start dark: kept out of the bake, lit live (js/malrec_entrance.js)
   yield* bakeLightGen(A);
   return A;
 }
 
-function flameHide(A){
-  A.flames.forEach(f=>{f.hid=A.trees.some(t=>t.tree&&!(Math.abs(t.y-f.by)<=1)&& /* not its own gate, stable, shrine or altar (owner, Dec 15) */ !t.prop&&!t.tree.chapel&&!t.tree.shrub&&f.x>=t.b[0]+6&&f.x<=t.b[2]-6&&f.y>=t.b[1]+6&&f.y<=t.y-4&&t.y>f.y+6)});}
+function flameHide(A){A.flames.forEach(f=>{f.hid=flameHid(f,A.trees)})}
+const flameHid=(f,trees)=>trees.some(t=>t.tree&&!(Math.abs(t.y-f.by)<=1)&& /* not its own gate, stable, shrine or altar (owner, Dec 15) */ !t.prop&&!t.tree.chapel&&!t.tree.shrub&&f.x>=t.b[0]+6&&f.x<=t.b[2]-6&&f.y>=t.b[1]+6&&f.y<=t.y-4&&t.y>f.y+6);
 // Which side of a flame are you on? (FL1; owner's screenshot, Dec 15: the campfire burning on his Monk's stomach.) A flame must
 // agree with the thing it burns on. If that thing is in the depth sort, the flame takes its exact line: you cover both or neither.
 // If it's painted on the ground (campfires, braziers, some candles), you always cover it, so the flame's line is its own foot, less
@@ -474,7 +497,7 @@ function* paintWaterGen(A,g,groundOf){ // pauses after each water-edge tile
       else if(v<0.2)c=ah(px,py,8)<0.5?'#16293a':AP.water;                  // stepping down
       else c=v>0.42&&N9(px,py)<0.5?'#0f202b':(N11(px,py)<0.45?'#16293a':AP.water); // deep, in soft patches
       put(px,py,c)}yield}
-  putOver(g,img);
+  yield* putOverGen(g,img);
   // Bank details on top: pebbles in the wet strip, reeds in clumps, lily pads in still water, light catching the deep.
   const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};const dead=A.tint==='moonlit';
   near.forEach(([tx,ty])=>{for(let i=0;i<8;i++){const x=tx*T+Math.floor(ah(tx,ty,300+i)*16),y=ty*T+Math.floor(ah(tx,ty,320+i)*16),v=V(x,y),r=ah(tx,ty,340+i);
@@ -1261,7 +1284,7 @@ function* paintEarthWallsGen(A,g,name){ // pauses after each row of pixels
     else if(py>1&&!wall(px,py-2))put(px,py,AP.out);
     else if(!wall(px-1,py)||!wall(px+1,py))put(px,py,'#1f1913'); // a thin rim on the sides
     else put(px,py,ah(px,py,44)<0.02?'#211b15':AP.earth)}yield}
-  putOver(g,img);
+  yield* putOverGen(g,img);
   const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
   // Where a face column ends: the last wall pixel above the floor, searched down from y0. -1 if there's no full face there.
   const footAt=(x,y0,y1)=>{for(let y=y0;y<y1&&y<H-1;y++)if(wall(x,y)&&!wall(x,y+1)){for(let s=1;s<EARTH_FACE;s++)if(!wall(x,y-s))return -1;return y}return -1};
@@ -2831,7 +2854,8 @@ function drawAreaFog(A,sx,sy){sx=sx||0;sy=sy||0;
 // sight and the minimap; A.map.hit is a grid of 4 px cells where 1 = solid, built from TILE_HIT / OBJECT_HIT. A.map.orig
 // holds each tile's code as built, so anything that changes a tile later (seals, gates, the Prior's portcullis) is solid on
 // its whole square again (blocked() in js/map.js).
-function buildHits(A){
+// NEW1: a generator, paused between stages and rows, so building ahead never stops a frame for long (owner, Dec 18).
+function* buildHitsGen(A){
   const w=A.w,h=A.h,C=T/HIT_CELL,HW=w*C,hit=new Uint8Array(HW*h*C),orig=new Uint8Array(w*h);
   const fill=(x0,y0,x1,y1)=>{for(let y=Math.max(0,Math.floor(y0/HIT_CELL));y<Math.min(h*C,Math.ceil(y1/HIT_CELL));y++)
     for(let x=Math.max(0,Math.floor(x0/HIT_CELL));x<Math.min(HW,Math.ceil(x1/HIT_CELL));x++)hit[y*HW+x]=1};
@@ -2842,7 +2866,7 @@ function buildHits(A){
   A.objs.forEach(o=>{if(!o.blocks)return;const m=OBJECT_SOLID[o.kind],X=o.x*T+(o.ox||0),Y=o.y*T,B=OBJECT_HIT[o.kind];
     for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)if(!m||m[y-o.y][x-o.x]==='#')objTile[y*w+x]=1;
     if(B)B.forEach(b=>fill(X+b[0],Y+b[1],X+b[2],Y+b[3]));
-    else for(let y=0;y<o.h;y++)for(let x=0;x<o.w;x++)if(!m||m[y][x]==='#')fill(X+x*T,Y+y*T,X+x*T+T,Y+y*T+T)});
+    else for(let y=0;y<o.h;y++)for(let x=0;x<o.w;x++)if(!m||m[y][x]==='#')fill(X+x*T,Y+y*T,X+x*T+T,Y+y*T+T)});yield;
   // Open ground you can actually walk to from the area's ways in (and its start). A tree only shows its trunk where it
   // borders such ground; grass pockets sealed inside a thick wood stay sealed (solid), so trunk gaps never lead into a stand.
   const reach=new Uint8Array(w*h),q=[];
@@ -2850,8 +2874,8 @@ function buildHits(A){
   A.exits.forEach(e=>{seed(e.tx,e.ty);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>seed(e.tx+dx,e.ty+dy))});
   const SA=MAPS[A.id]&&MAPS[A.id].startAt;if(SA)seed(Math.floor(SA[0]),Math.floor(SA[1]));
   A.spawns.forEach(sp=>seed(Math.floor(sp.x/T),Math.floor(sp.y/T)));
-  for(let i=0;i<q.length;i++){const x=q[i]%w,y=(q[i]/w)|0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>seed(x+dx,y+dy))}
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const c=A.map[y][x];
+  for(let i=0;i<q.length;i++){const x=q[i]%w,y=(q[i]/w)|0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>seed(x+dx,y+dy))}yield;
+  for(let y=0;y<h;y++){for(let x=0;x<w;x++){const c=A.map[y][x];
     if(c===3&&!objTile[y*w+x]){const k=ch(x,y),r=TILE_HIT[k],X=x*T,Y=y*T;
       if(r==='none'){A.map[y][x]=0;continue} // walk-over decor: open ground for pathing too
       if(r&&r.trunk){const inner=[[1,0],[-1,0],[0,1],[0,-1]].every(([dx,dy])=>!reach[(y+dy)*w+x+dx]||x+dx<0||y+dy<0||x+dx>=w||y+dy>=h);
@@ -2862,7 +2886,7 @@ function buildHits(A){
       else if(r&&r.base)fill(X+r.base[0],Y+r.base[1],X+r.base[2],Y+r.base[3]);
       else if(Array.isArray(r))fill(X+r[0],Y+r[1],X+r[2],Y+r[3]);
       else fill(X,Y,X+T,Y+T)}
-    else if(c===3||c===2)fill(x*T,y*T,x*T+T,y*T+T)}
+    else if(c===3||c===2)fill(x*T,y*T,x*T+T,y*T+T)}yield}
   // Colonnades (the chapel cloister): columns one above the other, touching or one tile apart, are drawn as one unbroken
   // stone line (each shaft reaches up over the tile above), so the line is solid from column to column, gap tile included.
   if(!HB2_AREAS.has(A.id))for(let y=0;y<h;y++)for(let x=0;x<w;x++){const r=TILE_HIT[ch(x,y)];if(!r||!r.col||A.map[y][x]!==3)continue; const k=ch(x,y),X=x*T; // HB2 (owner 18:13): columns stand apart, walk between them
@@ -2879,10 +2903,10 @@ function buildHits(A){
   const isEarth=(x,y)=>{const n=nm(x,y);return n==='earth_wall'||n==='rat_hole'};
   let earth=0;for(let y=0;y<h&&!earth;y++)for(let x=0;x<w;x++)if(nm(x,y)==='earth_wall'){earth=1;break}
   if(earth){const E=earthWallField(A,nm);
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(objTile[y*w+x]||!E.edge(x,y))continue;const c=A.map[y][x],wallT=c===3&&isEarth(x,y);
+    yield;for(let y=0;y<h;y++){for(let x=0;x<w;x++){if(objTile[y*w+x]||!E.edge(x,y))continue;const c=A.map[y][x],wallT=c===3&&isEarth(x,y);
       if(!wallT&&c!==0)continue; // other scenery keeps its own box
       for(let j=0;j<C;j++)for(let i=0;i<C;i++){const cx=x*C+i,cy=y*C+j,k=cy*HW+cx,solid=most(E.at,cx,cy);
-        if(wallT)hit[k]=solid?1:0;else if(solid)hit[k]=1}}
+        if(wallT)hit[k]=solid?1:0;else if(solid)hit[k]=1}}yield}
     // an object's own box stays solid even where it overlaps a wall tile we just opened up
     A.objs.forEach(o=>{if(!o.blocks)return;const B=OBJECT_HIT[o.kind],X=o.x*T+(o.ox||0),Y=o.y*T,m=OBJECT_SOLID[o.kind];
       if(B)B.forEach(b=>fill(X+b[0],Y+b[1],X+b[2],Y+b[3]));else for(let yy=0;yy<o.h;yy++)for(let xx=0;xx<o.w;xx++)if(!m||m[yy][xx]==='#')fill(X+xx*T,Y+yy*T,X+xx*T+T,Y+yy*T+T)})}
@@ -2890,10 +2914,10 @@ function buildHits(A){
   // have none and stay as they are). Land next to it, but never a bridge or wading water, takes the bulges.
   let anyW=0;for(let y=0;y<h&&!anyW;y++)for(let x=0;x<w;x++)if(A.map[y][x]===2&&!objTile[y*w+x]){anyW=1;break}
   if(anyW){const V=waterField(A,areaGroundOf(A)),f=(px,py)=>V(px,py)>=0,nearW=(x,y)=>{for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(code(x+i,y+j)===2)return 1;return 0};
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(objTile[y*w+x])continue;const c=A.map[y][x];
+    yield;for(let y=0;y<h;y++){for(let x=0;x<w;x++){if(objTile[y*w+x])continue;const c=A.map[y][x];
       if(!(c===2||(c===0&&!A.slow[y*w+x]&&nm(x,y)!=='bridge'&&nearW(x,y))))continue;
       for(let j=0;j<C;j++)for(let i=0;i<C;i++){const cx=x*C+i,cy=y*C+j,k=cy*HW+cx,water=most(f,cx,cy);
-        if(c===2){hit[k]=water?1:0;wet[k]=water?1:0}else if(water){hit[k]=1;wet[k]=1}}}}
+        if(c===2){hit[k]=water?1:0;wet[k]=water?1:0}else if(water){hit[k]=1;wet[k]=1}}}yield}}
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)orig[y*w+x]=A.map[y][x];
   A.map.hit=hit;A.map.hitW=HW;A.map.orig=orig;A.map.wet=wet}
 
@@ -2964,10 +2988,11 @@ function propSorter(A,g0,use){
       list.forEach(r=>{if(x+r.w>W){x=0;y+=rh+1;rh=0}at.push([x,y]);x+=r.w+1;rh=Math.max(rh,r.h)});
       const s=document.createElement('canvas');s.width=W;s.height=y+rh;const g=s.getContext('2d');
       list.forEach((r,i)=>{g.drawImage(r.tree,at[i][0],at[i][1]);r.sx=at[i][0];r.sy=at[i][1]});const t={c:s};list.forEach(r=>{r.tree=t})}}}
-function hb2Refine(A){
+// NEW1: a generator too, paused every row, prop and few trees (owner, Dec 18: freezes walking into the crossroads).
+function* hb2RefineGen(A){
   if(!HB2_AREAS.has(A.id)||!A.hbRec)return;
   const M=A.map,C0=HIT_CELL,W=A.w*T,H=A.h*T,oh=M.hit,ow=M.wet,oW=M.hitW,hit=new Uint8Array(W*H),wet=new Uint8Array(W*H);
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=Math.floor(y/C0)*oW+Math.floor(x/C0);hit[y*W+x]=oh[k];wet[y*W+x]=ow[k]}
+  for(let y=0;y<H;y++){for(let x=0;x<W;x++){const k=Math.floor(y/C0)*oW+Math.floor(x/C0);hit[y*W+x]=oh[k];wet[y*W+x]=ow[k]}if(y%16===15)yield}
   const clear=(x0,y0,x1,y1)=>{for(let y=Math.max(0,y0);y<Math.min(H,y1);y++)for(let x=Math.max(0,x0);x<Math.min(W,x1);x++)hit[y*W+x]=0};
   const feet=[]; // each thing's drawn pixels, as a flat list x,y,x,y...
   const fromRects=r=>{const p=[];for(let i=0;i<r.length;i+=4)for(let y=r[i+1];y<r[i+1]+r[i+3];y++)for(let x=r[i];x<r[i]+r[i+2];x++)p.push(x,y);return p};
@@ -2977,33 +3002,34 @@ function hb2Refine(A){
   const tileName=(x,y)=>AREA_TILES[A.rows[y][x]].name,solidObj=new Uint8Array(A.w*A.h);
   A.objs.forEach(o=>{if(!o.blocks)return;const m=OBJECT_SOLID[o.kind];for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)if(!m||m[y-o.y][x-o.x]==='#')solidObj[y*A.w+x]=1});
   // scenery tiles that border open ground (inner tiles of a thick stand stay solid, as in HB1)
-  for(let ty=0;ty<A.h;ty++)for(let tx=0;tx<A.w;tx++){const r=A.hbRec['t'+tx+','+ty],k=A.rows[ty][tx],th=TILE_HIT[k];
+  yield;for(let ty=0;ty<A.h;ty++){if(ty)yield;for(let tx=0;tx<A.w;tx++){const r=A.hbRec['t'+tx+','+ty],k=A.rows[ty][tx],th=TILE_HIT[k];
     const n=tileName(tx,ty),bush=n==='bush'||n==='dead_bush'; // a bush tile reads its own drawing (lower half), not a trunk box
     if(!r||!r.length||M[ty][tx]!==3||solidObj[ty*A.w+tx]||(th&&!bush&&(th.trunk||th==='rail')))continue;if(n==='tree'||n==='dead_tree'||n==='fir'||HB_WALLS.has(n))continue;
     if(![[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>open(tx+dx,ty+dy)))continue;
-    clear(tx*T,ty*T,tx*T+T,ty*T+T);const fp=fromRects(r);fp.half=n==='bush'||n==='dead_bush';fp.flat=HB_FLAT.has(n);fp.table=HB_TABLE.has(n);feet.push(fp)}
+    clear(tx*T,ty*T,tx*T+T,ty*T+T);const fp=fromRects(r);fp.half=n==='bush'||n==='dead_bush';fp.flat=HB_FLAT.has(n);fp.table=HB_TABLE.has(n);feet.push(fp)}}
   for(const k in A.hbRec)if(k[0]==='s'&&A.hbRec[k].length){const fp=fromRects(A.hbRec[k]);fp.half=1;feet.push(fp)} // headstones standing in water you can wade
   // props: drawn on the ground (their recorded rects) or on their own picture (sorted props, big trees)
-  A.objs.forEach((o,i)=>{if(!o.blocks||HB_KEEP.has(o.kind))return;
+  for(let i=0;i<A.objs.length;i++){const o=A.objs[i];if(!o.blocks||HB_KEEP.has(o.kind))continue;yield;
     const t=A.trees.find(e=>e.obj===o),r=A.hbRec['o'+i];let p=null;
     if(t){const c=t.tree.c||t.tree;if(c&&c.width)p=fromImg(c,t.px,t.py)}else if(r&&r.length)p=fromRects(r);
-    if(!p||!p.length)return;p.flat=HB_FLAT.has(o.kind);p.table=HB_TABLE.has(o.kind);p.half=HB_HALF.has(o.kind);
+    if(!p||!p.length)continue;p.flat=HB_FLAT.has(o.kind);p.table=HB_TABLE.has(o.kind);p.half=HB_HALF.has(o.kind);
     const X=o.x*T+(o.ox||0),Y=o.y*T,B=OBJECT_HIT[o.kind],m=OBJECT_SOLID[o.kind];
     if(Array.isArray(B))B.forEach(b=>clear(X+b[0],Y+b[1],X+b[2],Y+b[3]));
     for(let y=0;y<o.h;y++)for(let x=0;x<o.w;x++)if(!m||m[y][x]==='#')clear(X+x*T,Y+y*T,X+x*T+T,Y+y*T+T);
-    feet.push(p)});
+    feet.push(p)}
   // Wolfwood bushes: a clump filling a gap in the treeline blocks its own shape (not a trunk); a small bush at a tree's foot
   // blocks too, on top of the trunk
-  A.trees.forEach(e=>{if(!e.hbTile)return;const[tx,ty,kind]=e.hbTile,c=e.tree.c||e.tree;if(!c||!c.width)return;
+  let nb=0;for(const e of A.trees){if(!e.hbTile)continue;const[tx,ty,kind]=e.hbTile,c=e.tree.c||e.tree;if(!c||!c.width)continue;if(++nb%8===0)yield;
     if(kind===2&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>open(tx+dx,ty+dy)))clear(tx*T,ty*T,tx*T+T,ty*T+T);
-    const fp=fromImg(c,e.px,e.py);fp.half=1;feet.push(fp)});
-  feet.forEach(p=>{let y0=1e9,y1=-1;for(let i=1;i<p.length;i+=2){if(p[i]<y0)y0=p[i];if(p[i]>y1)y1=p[i]}
+    const fp=fromImg(c,e.px,e.py);fp.half=1;feet.push(fp)}
+  yield;for(let fi=0;fi<feet.length;fi++){const p=feet[fi];if(fi%16===15)yield;let y0=1e9,y1=-1;for(let i=1;i<p.length;i+=2){if(p[i]<y0)y0=p[i];if(p[i]>y1)y1=p[i]}
     const top=hbTop(y0,y1,p.flat,p.half);
     if(p.table){const lo={},hi={};for(let i=0;i<p.length;i+=2){const x=p[i],y=p[i+1];if(lo[y]===undefined||x<lo[y])lo[y]=x;if(hi[y]===undefined||x>hi[y])hi[y]=x}
       // a table's footprint: from its top edge down to its feet, as wide as the top at each row (fills between the legs)
       let L=1e9,R=-1;for(const y in lo){if(lo[y]<L)L=lo[y];if(hi[y]>R)R=hi[y]}const tb=Math.max(y0,y1-hbBand(y1-y0+1)+1);
-      for(let y=tb;y<=y1;y++){const a=lo[y]!==undefined?lo[y]:L,b=hi[y]!==undefined?hi[y]:R;for(let x=a;x<=b;x++)if(x>=0&&y>=0&&x<W&&y<H)hit[y*W+x]=1}return}
-    for(let i=0;i<p.length;i+=2){const x=p[i],y=p[i+1];if(y>=top&&x>=0&&y>=0&&x<W&&y<H)hit[y*W+x]=1}});
+      for(let y=tb;y<=y1;y++){const a=lo[y]!==undefined?lo[y]:L,b=hi[y]!==undefined?hi[y]:R;for(let x=a;x<=b;x++)if(x>=0&&y>=0&&x<W&&y<H)hit[y*W+x]=1}continue}
+    for(let i=0;i<p.length;i+=2){const x=p[i],y=p[i+1];if(y>=top&&x>=0&&y>=0&&x<W&&y<H)hit[y*W+x]=1}}
+  yield;
   // the smith's dog (owner 18:20): lies in one spot, so it gets a fixed hitbox, the lower half of its sleeping shape:
   // walk behind it, never over it
   (A.critDefs||[]).forEach(d=>{if(d.kind!=='dog')return;let G=null;try{G=dogFrame({kind:'dog',st:'sleep',t:0,dir:1,rise:0,bark:0})}catch(e){}
