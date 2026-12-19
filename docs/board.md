@@ -199,6 +199,7 @@ Older entries are in `docs/archive.md` (Desk trim, Dec 14).
 
 ## Changelog
 Last 15 entries, newest first; older ones are in `docs/archive.md`.
+- **Art 1, Dec 18** **The Prior and Bellringer round 2 in 8 directions; Malrec the puppet round 2** (Art 1, PB8, MALREC7, 3 helpers): showcase only.
 - **v0.684** **Hopping taken out; hide behind a pillar, the fallen bell or the bell mould from the Bellringer's toll** (Code, HOP2, owner).
 - **v0.683** **Malrec's toss take C: fires circle faster, he bends one's path through you and it carries on back into its place; his eye no longer squints when hit** (Art 2, MALREC9, owner): take C showcase only, the eye live.
 - **v0.681** **Settings → Display → Detail (Full, Balanced, Light) to speed up phones** (Code, FPS3, owner).

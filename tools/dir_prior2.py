@@ -110,19 +110,67 @@ def lantern_px(cx, top, fl, side=False):
     return B.stamp(rows, cx - 3, top)
 
 
-def arm_and_lantern(phi, pose, t, dy=0):
-    """pose: hand (az, r, y) and lantern ring (az, r, y) or None (hangs 2 under the hand). Returns (pixels, lantern, z, hand screen)."""
-    hand = pose.get('hand', (-70, 14, -17)); ring = pose.get('ring')
-    (hx, hy), z = proj(*hand, phi); hy += dy
-    sh, _ = proj(-90, 8, -18 + dy, phi); el, _ = proj(-80, 11, -19 + dy, phi)
-    pts = [sh, el, (hx, hy)] if abs(hx - sh[0]) > 3 and abs(el[0]) > abs(sh[0]) else [sh, (hx, hy)]
-    arm = {}; B.sleeve(arm, pts, wide=2)
-    if ring is None: rx, ry = hx, hy + 2
-    else: (rx, ry), _ = proj(*ring, phi); ry += dy
-    lan = lantern_px(rx + pose.get('lag', 0), ry, t)
+# Round 2 (owner, Dec 18): the right arm stays on ITS OWN side of the body in every view and frame, and on the far-side views it is drawn
+# behind him and never crosses in front. Near views: s, se, e, ne; far: n, nw, w, sw. SIDE = which screen side his right arm is on
+# (0 = side-on: e near, in front of him; w far, behind him).
+SIDE = {'s': -1, 'se': -1, 'e': 0, 'ne': 1, 'n': 1, 'nw': 1, 'w': 0, 'sw': -1}
+NEAR = {'s', 'se', 'e', 'ne'}
+L_HANG = 5                                                     # hand to lantern centre when it hangs still
+
+
+def lim(y): return radius(y) + 2 if -33 <= y <= 0 else 5
+
+
+def keep_side(view, x, y, pad=0):
+    s_ = SIDE[view]
+    if s_ and s_ * x < lim(y) + pad: x = s_ * (lim(y) + pad)
+    return x
+
+
+def hand3(view, az, r, y):
+    """A hand point turned with him, then kept out on its own side of the body."""
+    (x, y), _ = proj(az, r, y, VIEWS[view]); return (keep_side(view, x, y), y)
+
+
+def shoulder(view):
+    s_ = SIDE[view]
+    return (s_ * 8, -19) if s_ else (round(math.sin(math.radians(VIEWS[view]))), -19)
+
+
+def draw_arm(view, sh, hand):
+    """A rounded shoulder cap the sleeve leaves from (no notch), a 2 px sleeve (lit on top), a pale hand. Outlined as one piece."""
+    s_ = SIDE[view] or 1
+    arm = {}
+    mid = ((sh[0] + hand[0]) / 2 + s_ * (1 if SIDE[view] else 0), (sh[1] + hand[1]) / 2)
+    pts = [sh, (round(mid[0]), round(mid[1])), hand]
+    for a, b in zip(pts, pts[1:]):
+        for x, y in B.line(a, b): arm[(x, y)] = 'H'; arm.setdefault((x, y + 1), 'a')
+    sx, sy = sh
+    for q, c in (((sx, sy - 1), 'H'), ((sx - 1, sy), 'H'), ((sx + 1, sy), 'H'), ((sx - 1, sy + 1), 'a'), ((sx, sy + 1), 'a'), ((sx + 1, sy + 1), 'a'),
+                 ((sx, sy + 2), 'D')):
+        arm[q] = c
+    hx, hy = hand
+    arm[(hx, hy)] = arm[(hx + 1, hy)] = 's'; arm[(hx, hy + 1)] = arm[(hx + 1, hy + 1)] = 'S'
+    return arm
+
+
+def arm_and_lantern(view, pose, t, dy=0):
+    """pose (screen points): 'hand', 'lan' (lantern centre; default hanging straight down), 'held' (lantern on top of the fist, no chain),
+    'lag' (x nudge of a hanging lantern). Returns (arm, lantern, chain, near)."""
+    hand = pose.get('hand') or hand3(view, -70, 14, -17)
+    hand = (hand[0], hand[1] + dy)
+    lan_c = pose.get('lan') or (hand[0] + pose.get('lag', 0), hand[1] + L_HANG)
+    if 'lan' in pose: lan_c = (lan_c[0], lan_c[1] + dy)
+    arm = draw_arm(view, (shoulder(view)[0], shoulder(view)[1] + dy), hand)
+    lan = lantern_px(lan_c[0], lan_c[1] - 3, t) if not pose.get('nolan') else {}
     fx = {}
-    if ring is None or ry > hy: B.chain(fx, (hx, hy + 1), (rx + pose.get('lag', 0), ry - 1))
-    return arm, lan, fx, z, (hx, hy)
+    if pose.get('nolan'): pass
+    elif pose.get('held'):
+        for y in range(lan_c[1] + 4, hand[1]): fx[(hand[0], y)] = 'c'
+    else:
+        end = (lan_c[0], lan_c[1] - 4) if lan_c[1] - 3 > hand[1] else (lan_c[0], lan_c[1] + 4) if lan_c[1] + 3 < hand[1] else lan_c
+        B.chain(fx, (hand[0], hand[1] + 1), end)
+    return arm, lan, fx, view in NEAR
 
 
 def stream(phi, t, top=-23, wide=None):
@@ -148,7 +196,7 @@ def figure(view, t=0, n=8, pose=None, sway=0, slump=False, slosh=0, rings=(), sm
     bd = body(phi, t, eyes)
     bd = shift(bd, lambda y: sway if y <= -8 else (sway // 2 if y <= -3 else slosh))
     bd = B.slump(bd, -18, slump)
-    arm, lan, cfx, z, hand = arm_and_lantern(phi, pose, t, dy=1 if slump else 0)
+    arm, lan, cfx, near = arm_and_lantern(view, pose, t, dy=1 if slump else 0); z = 1 if near else -1
     arm = shift(arm, lambda y: sway); lan = shift(lan, lambda y: sway); cfx = shift(cfx, lambda y: sway)
     # the belly hand (his left)
     (bx, _), bz = proj(25, 12, -10, phi)
@@ -207,10 +255,28 @@ def walk(view, i):
     return figure(view, i, 6, pose={'lag': lag}, sway=s, slump=i in (1, 4), slosh=-s, rings=rings)[0]
 
 
-SLAM = [{}, {'hand': (-80, 13, -22), 'ring': (-85, 16, -24)}, {'hand': (-60, 9, -28), 'ring': (-65, 12, -33)},
-        {'hand': (-25, 6, -31), 'ring': (-20, 8, -40)}, {'hand': (-10, 9, -23), 'ring': (-5, 13, -15)}, {'hand': (0, 12, -13), 'ring': (0, 15, -7)},
-        {'hand': (-15, 12, -11), 'ring': (-10, 14, -7)}, {'hand': (-50, 13, -15), 'ring': (-50, 14, -13)}, {}]
+# The lantern is a weight on a chain (owner, Dec 18: "the lantern wouldn't stay in that direction"): it trails behind the hand on the
+# wind-up, is flung up past it at the top, lags above it as the arm whips down, overtakes it and slams the ground, swings back, settles.
+SLAM_H = [(-70, 14, -17), (-100, 12, -24), (-110, 9, -31), (-95, 6, -37), (-50, 11, -26), (-40, 15, -13), (-45, 14, -14), (-60, 14, -16), (-70, 14, -17)]
+SLAM_SF = [0, -1, -1, 1, -1, 1, -0.7, 0.35, 0]               # -1 trails the hand's motion, +1 flung ahead of it, 0 hangs straight down
+SLAM_L = [5, 6, 6, 6, 6, 8, 6, 5, 5]
 SLAM_MS = [130, 150, 150, 150, 60, 70, 140, 150, 160]
+
+
+def unit(v):
+    n = math.hypot(*v); return (v[0] / n, v[1] / n) if n > 0.01 else (0, 1)
+
+
+def pendulum(view, H, SF, Ls, still_from):
+    """Screen hands and lantern centres for a swing; frames from still_from on keep the strike's direction (the hand has stopped)."""
+    hands = [hand3(view, *h) for h in H]; lans = []; d_last = (0, 1)
+    for i, h in enumerate(hands):
+        d = unit((h[0] - hands[i - 1][0], h[1] - hands[i - 1][1])) if i and i < still_from else d_last if i else (0, 1)
+        if i and i < still_from: d_last = d
+        sf = SF[i]; v = unit((d[0] * sf, (1 - abs(sf)) + d[1] * sf))
+        c = (round(h[0] + v[0] * Ls[i]), round(h[1] + v[1] * Ls[i]))
+        lans.append((keep_side(view, c[0], c[1], 1), min(c[1], -3)))
+    return hands, lans
 
 
 def arc_ctrl(phi, p0, p1):
@@ -222,50 +288,56 @@ def arc_ctrl(phi, p0, p1):
 
 def slam(view, i):
     phi = VIEWS[view]; sm = None
+    hands, lans = pendulum(view, SLAM_H, SLAM_SF, SLAM_L, 6)
     if i in (4, 5):
-        _, prev, _ = figure(view, i - 1, 9, pose=dict(SLAM[i - 1], stream=True), drips=False)
-        _, cur, _ = figure(view, i, 9, pose=SLAM[i], drips=False)
-        p0, p1 = lc(prev), lc(cur)
+        p0, p1 = lans[i - 1], lans[i]
         sm = (p0, arc_ctrl(phi, p0, p1), p1)
     def splash(px, v, t):
         if i in (5, 6):
-            (fx_, _), _ = proj(0, 15, 0, phi); fy = round(3 * math.cos(math.radians(phi)))
+            fx_ = lans[5][0]; fy = 0 if view in NEAR else -1
             pts = ((-4, 0), (-3, -1), (-5, -2), (4, 0), (5, -1), (6, -2), (-2, -3), (2, -3)) if i == 5 else ((-6, -1), (-7, -3), (6, -1), (7, -3), (-8, 1), (8, 1))
-            away = math.cos(math.radians(phi)) < -0.3
-            for dx, dy in pts:
-                q = (fx_ + dx, fy + dy)
-                if not away or px.get(q, 'p') in 'pPqQ': px[q] = 'X' if i == 5 else 'Q'
-    return figure(view, i, 9, pose=SLAM[i], smear=sm, extra=splash, drips=False)[0]
+            for dx, dy in pts: put(px, (fx_ + dx, fy + dy), 'X' if i == 5 else 'Q', phi)
+    return figure(view, i, 9, pose={'hand': hands[i], 'lan': lans[i]}, smear=sm, extra=splash, drips=False)[0]
 
 
-GRASP_HOLD = {'hand': (-40, 7, -34), 'ring': (-40, 7, -42)}
+def grasp_hold(view, i):
+    """His arm straight up (owner, Dec 18), the lantern held high over his hood on top of the fist; a 1 px bob keeps it alive."""
+    s_ = SIDE[view]; x = s_ * 9 if s_ else (9 if VIEWS[view] == 90 else -9)
+    y = -35 - (0, 1, 1, 0)[i % 4]
+    return {'hand': (x, y), 'lan': (x, y - 6), 'held': True}
+
+
 def grasp(view, i):
     """0-3 = the hold (loops, pulsing), 4-5 = the release thrust down."""
     phi = VIEWS[view]
     if i < 4:
+        pose = grasp_hold(view, i)
         def glow(px, v, t):
-            (cx, _), _ = proj(-40, 7, 0, phi); cy = -39
+            cx, cy = pose['lan']
             r = (4, 5, 6, 5)[i]
             for k in range(24):
                 a = k * math.pi / 12 + i * 0.25
                 q = (cx + round(r * math.cos(a)), cy + round(r * math.sin(a)))
-                if px.get(q) not in ('l', 'L', 'G', 'W', 'g', 's', 'S'): px[q] = 'G' if (k + i) % 6 == 0 else 'g'
+                if px.get(q) not in ('l', 'L', 'G', 'W', 'g', 's', 'S', 'H', 'a', 'c'): px[q] = 'G' if (k + i) % 6 == 0 else 'g'
             for j, sd in enumerate((-8, 0, 8)):                # ghost hands starting to rise from the pool ahead of him
                 hx, gy = ahead(phi, 14, sd); h = 1 + (i + j) % 3
                 for yy in range(h): put(px, (hx, gy - yy), 'g', phi)
                 put(px, (hx - 1, gy - h), 'G', phi); put(px, (hx + 1, gy - h), 'G', phi)
-        return figure(view, i, 4, pose=dict(GRASP_HOLD), extra=glow, drips=False)[0]
-    pose = [{'hand': (-10, 9, -23), 'ring': (-5, 13, -15)}, {'hand': (0, 12, -13), 'ring': (0, 15, -7)}][i - 4]
-    def burst(px, v, t):
-        sx, fy = ahead(phi, 14)
+        return figure(view, i, 4, pose=pose, extra=glow, drips=False)[0]
+    top = grasp_hold(view, 0)
+    H = [None, (-45, 12, -22), (-40, 15, -13)]
+    h1, h2 = hand3(view, *H[1]), hand3(view, *H[2])
+    hand = h1 if i == 4 else h2
+    d = unit((hand[0] - (top['hand'] if i == 4 else h1)[0], hand[1] - (top['hand'] if i == 4 else h1)[1]))
+    sf, L = (-1, 6) if i == 4 else (1, 8)
+    v = unit((d[0] * sf, (1 - abs(sf)) + d[1] * sf)); lan = (keep_side(view, round(hand[0] + v[0] * L), round(hand[1] + v[1] * L), 1), min(-3, round(hand[1] + v[1] * L)))
+    def burst(px, v_, t):
+        sx, fy = (lan[0], 0 if view in NEAR else -1)
         rr = 4 if i == 4 else 8
         for k in range(20):
             a = k * math.pi / 10; put(px, (sx + round(rr * math.cos(a)), fy + round(rr * 0.35 * math.sin(a))), 'G' if k % 2 else 'g', phi)
-    sm = None
-    if i == 4:
-        _, prev, _ = figure(view, 0, 4, pose=dict(GRASP_HOLD), drips=False); _, cur, _ = figure(view, 4, 4, pose=pose, drips=False)
-        sm = (lc(prev), arc_ctrl(phi, lc(prev), lc(cur)), lc(cur))
-    return figure(view, i, 4, pose=pose, extra=burst, smear=sm, drips=False)[0]
+    sm = (top['lan'], arc_ctrl(phi, top['lan'], lan), lan) if i == 4 else None
+    return figure(view, i, 4, pose={'hand': hand, 'lan': lan}, extra=burst, smear=sm, drips=False)[0]
 
 
 # ---------- front only ----------
@@ -307,52 +379,76 @@ def wail(i):
 def _hash(x, y, k): return ((x * 73856093) ^ (y * 19349663) ^ (k * 83492791)) & 1023
 
 
+def to_water(c):
+    """The colour of water nearest in brightness to a pixel of him."""
+    r, g, b = B.RGB[c]; v = 0.3 * r + 0.55 * g + 0.15 * b
+    return 'P' if v < 45 else 'p' if v < 85 else 'q' if v < 140 else 'Q' if v < 200 else 'X'
+
+
+VANISH_MS = [110, 110, 110, 110, 120, 120, 120, 130, 140, 140, 150, 400]
 def vanish(i):
-    """He dissolves into water and sinks into his own pool."""
-    sink = (0, 2, 4, 7, 10, 14, 19, 25, 31, 38)[i]
-    px, lan, z = figure('s', i, 8, eyes=i < 6, rx=15 + min(4, i // 2), rings=[(-6, 1, i % 4), (6, 1, (i + 2) % 4), (0, 2, (i + 1) % 4)])
-    pool_ = {q: c for q, c in px.items() if q[1] >= -2 and c in 'pPqQX'}
-    out = dict(pool_)
+    """He turns into water (owner, Dec 18): his colours shift to the pool's, he melts down into it, then the water goes away. Nothing else."""
+    frac = (0, 0.35, 0.7, 1, 1, 1, 1, 1, 1, 1, 1, 1)[i]
+    sink = (0, 0, 1, 2, 5, 9, 14, 20, 27, 36, 36, 36)[i]
+    rx = (15, 15, 15, 15, 16, 17, 18, 18, 15, 10, 5, 0)[i]
+    px, lan, z = figure('s', i, 8, eyes=i < 3, drips=False, rx=15)
+    out = B.pool(i, 8, rx, 2, [], deep=2 if rx > 6 else 1, off=0) if rx else {}
     for (x, y), c in px.items():
         if c in 'pPqQX' and y >= -2: continue
         ny = y + sink
-        if ny > 0: continue
-        if i >= 2 and _hash(x, y, 1) % 10 < i - 1 and c != 'k': c = 'qQjp'[_hash(x, y, 2) % 4]     # cloth turning to water
-        if i >= 4 and c == 'k' and _hash(x, y, 3) % 10 < i - 3: continue
+        if ny > 0 - (1 if sink else 0) or i >= 9: continue
+        if frac and (frac >= 1 or _hash(x, y, 1) % 100 < frac * 100): c = to_water(c)
         out[(x, ny)] = c
-    for x in range(-12, 13):                                       # the line where he meets the water
-        if i in range(1, 9) and (x + i) % 3: out[(x, 0)] = 'Q'
-    for k in range(6):                                             # drops shed as he goes
-        if i >= 2:
-            x = -10 + _hash(k, i, 4) % 21; y = -30 + sink + _hash(k, i, 5) % 12
-            if y < 0: out[(x, y)] = 'X'
+    return out
+
+
+HEAP = ['...kkkkk...................',
+        '..kCBBBbk..................',
+        '.kCyhhhyBk....kkkkk........',
+        '.kCyhhhyBbkkkkBBBBBkk......',
+        '..kCyyyBBBBBBBBBBBBBbkk....',
+        '..kCCBBBBBByHaaaaadoBBBbbk.',
+        '.kCCBBBnBByHaaaaaaadoBBnbbk',
+        'kCCBBBBBByHaaaaaaaaadoBBBbb']   # the hood has fallen on its side, its empty mouth toward you
+DEATH_MS = [120, 120, 120, 120, 120, 120, 130, 160, 200, 900]
+
+
+def heap(i):
+    """The empty robe lying in a small puddle, its hollow hood on top, the gold edge of the robe showing (Malrec's idea, our own shape)."""
+    out = B.pool(i, 8, 13, 2, [(-3, 1, i % 4)] if i < 9 else [], deep=2, off=0)
+    w = len(HEAP[0])
+    for j, r in enumerate(HEAP):
+        for x, c in enumerate(r):
+            if c != '.': out[(x - w // 2, j - len(HEAP) + 1)] = c
+    if i in (7, 8):                                           # the last water runs out of the hood's mouth
+        for q in ((-9, -3), (-9, -2), (-10, -1), (-10, 0)): out[q] = 'q' if (q[1] + i) % 2 else 'Q'
     return out
 
 
 def death(i):
-    """He collapses into the pool: rows leave the middle of the robe (never squashed), the lights go out, the lantern rolls away."""
-    k = (0, 2, 4, 7, 10, 13, 16, 18, 19, 19)[i]
-    lan_pose = [None, {'ring': (-70, 14, -8)}, {'ring': (-70, 14, -7)}][min(i, 2)] if i < 3 else None
-    pose = {'stream': i < 5}
-    if lan_pose: pose.update(lan_pose)
-    px, lan, z = figure('s', i, 8, pose=pose, eyes=i < 3, drips=False, rings=[(-4, 1, i % 4), (5, 2, (i + 1) % 4)])
-    if i >= 3:                                                     # lantern rolled away on its side
-        px = {q: c for q, c in px.items() if q not in B.rim(lan) or c in 'pPqQX'}
-        pool_ = B.pool(i, 8, 15, 2, [], deep=2, off=0)
-        for q in B.rim(lan):
-            if q in pool_: px[q] = pool_[q]
-        side = lantern_px((-15, -17, -19, -20, -20, -20, -20)[i - 3], -4, i, side=True)
-        if i >= 7: side = {q: ('g' if c in 'GW' else c) for q, c in side.items()}
-        for q, c in B.rim(side).items(): px[q] = c
-    out = {}
-    for (x, y), c in px.items():
-        if c in 'pPqQX' and y >= -2: out[(x, y)] = c; continue
-        if y < -2 and c in 'lLgGWc' and i >= 3: out[(x, y)] = c; continue
-        if -2 - k < y <= -2 and c not in 'lLgGWc': continue           # the middle rows leave
-        out[(x, y + k if y <= -2 - k else y)] = c
-    if i >= 5:                                                     # water still runs out of the hollow hood onto the heap
-        for y in range(-24 + k + 1, 1):
-            if (y + i) % 3: out[(0, y)] = 'q'
+    """He collapses (rows leave the middle of the robe, never squashed), the water drains out of the hood, the lights go out, and a
+    sodden empty robe is left in a small puddle; the lantern falls and rolls away, dimming."""
+    lx = (None, None, -13, -15, -17, -18, -19, -19, -19, -19)[i]
+    if i >= 7: out = heap(i)
+    else:
+        k = (0, 0, 2, 5, 9, 13, 17)[i]
+        pose = {'stream': i < 6}
+        if i == 1: pose['lan'] = hand3('s', -70, 14, -17); pose['lan'] = (pose['lan'][0], pose['lan'][1] + 7)
+        if i >= 2: pose['hand'] = (-11, -13); pose['nolan'] = True                     # dropped: drawn on its own below
+        px, lan, z = figure('s', i, 8, pose=pose, eyes=i < 1 or (i == 1 and False), drips=False, rx=15 if i < 4 else 14)
+        out = {}
+        for (x, y), c in px.items():
+            if c in 'pPqQX' and y >= -2: out[(x, y)] = c; continue
+            if i >= 3 and c in 'hj': c = 'b' if i >= 4 or y < -26 else c            # the hood drains
+            if -2 - k < y <= -2: continue                                          # the middle rows leave
+            out[(x, y + k if y <= -2 - k else y)] = c
+        if i == 1: out[(2, -26)] = 'j'                                             # one light goes out first
+    if lx is not None:
+        side = i >= 3
+        L = lantern_px(lx, -6 if not side else -4, i, side=side)
+        if i >= 6: L = {q: ('g' if c in 'GW' else c) for q, c in L.items()}
+        if i >= 8: L = {q: ('l' if c == 'g' else c) for q, c in L.items()} if i == 9 else L
+        for q, c in B.rim(L).items(): out[q] = c
     return out
 
 
@@ -376,6 +472,7 @@ def compass(get, k=6):
 
 
 def rows_of(px):
+    if not px: return {'x0': 0, 'y0': 0, 'rows': []}
     xs = [q[0] for q in px]; ys = [q[1] for q in px]; x0, y0 = min(xs), min(ys)
     g = [['.'] * (max(xs) - x0 + 1) for _ in range(max(ys) - y0 + 1)]
     for (x, y), c in px.items(): g[y - y0][x - x0] = c
@@ -383,7 +480,7 @@ def rows_of(px):
 
 
 if __name__ == '__main__':
-    out = sys.argv[1] if len(sys.argv) > 1 else '/tmp/prior8b'; os.makedirs(out, exist_ok=True)
+    out = sys.argv[1] if len(sys.argv) > 1 else '/tmp/prior8c'; os.makedirs(out, exist_ok=True)
     order = ['s', 'se', 'e', 'ne', 'n', 'nw', 'w', 'sw']
     stand = lambda v: figure(v, 0, 8, drips=False)[0]
     # turntable with guide lines: hood top, shoulder row, cord row, hem
@@ -402,14 +499,14 @@ if __name__ == '__main__':
     B.gif(out + '/grasp.gif', [compass(lambda v: figure(v, 0, 8, drips=False)[0])] + [compass(lambda v: grasp(v, i)) for i in gseq],
           [300] + [140] * 8 + [80, 160])
     B.gif(out + '/wail.gif', [up(img(wail(i))) for i in range(8)], [120, 110, 110, 110, 120, 110, 120, 300])
-    B.gif(out + '/vanish.gif', [up(img(vanish(i))) for i in range(10)], [110] * 9 + [500])
-    B.gif(out + '/death.gif', [up(img(death(i))) for i in range(10)], [120] * 9 + [900])
+    B.gif(out + '/vanish.gif', [up(img(vanish(i))) for i in range(12)], VANISH_MS)
+    B.gif(out + '/death.gif', [up(img(death(i))) for i in range(10)], DEATH_MS)
     data = {'pal': PAL, 'origin': 'x 0 = his middle, y 0 = hem bottom row', 'views': {}}
     for v in order:
         data['views'][v] = {'stand': [rows_of(stand(v))], 'idle': [rows_of(figure(v, i, 8, slump=i in (3, 4, 5, 6))[0]) for i in range(8)],
                             'walk': [rows_of(walk(v, i)) for i in range(6)], 'slam': [rows_of(slam(v, i)) for i in range(9)],
                             'grasp': [rows_of(grasp(v, i)) for i in range(6)]}
-    data['front'] = {'wail': [rows_of(wail(i)) for i in range(8)], 'vanish': [rows_of(vanish(i)) for i in range(10)], 'death': [rows_of(death(i)) for i in range(10)]}
+    data['front'] = {'wail': [rows_of(wail(i)) for i in range(8)], 'vanish': [rows_of(vanish(i)) for i in range(12)], 'death': [rows_of(death(i)) for i in range(10)]}
     data['ms'] = {'idle': 160, 'walk': 150, 'slam': SLAM_MS, 'grasp': [140] * 4 + [80, 160]}
     json.dump(data, open(out + '/prior8.json', 'w'))
     print('wrote', out)

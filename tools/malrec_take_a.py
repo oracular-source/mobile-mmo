@@ -16,12 +16,36 @@ TECHNIQUE (research Dec 18, for technique only: floating spirits, cultist bosses
     and the tension shows as a small pinch (the cloth tents up a pixel) at each attach point.
  3. Light only from a visible source: fire lights the cloth in two hard steps (no smoothing, no dithering), plus a stepped floor pool;
     the base cloth itself is shaded from the top-left with hue-shifted ramps (soot goes purple-grey, red goes orange in the light).
-  python3 tools/malrec_take_a.py <out folder>   -> front.png, lineup.png, idle.gif, toss.gif, reveal.gif"""
+ROUND 2 (owner Dec 18, picked take A): fire is a round head (bright core, small dark coal, flickering skin) with a SHORT tail that
+follows its motion, between Art 2's in-game fire and a plain ball, never a meteor streak. The crown is a real circlet (band + five
+teeth) and the hood mouth is lined red, so the gold reads as a crown, not a ring. The toss wind-up sweeps the front and both sides on
+a widening circle (one fast frame behind him). The back pair are long sagging sleeves held out sideways, open end facing out.
+
+MODEL SHEET (true pixels; x from his centre line, r = row from the hood tip, 0..45; draw every direction/pose from these)
+  height     46 rows hood tip to hem (+ rags 0-3 rows) ; floats 5 px above the floor (+1 on the bob), shadow 31x5 stays on the floor
+  hood       rows 0-17, half-width per row 0,1,1,2,3,4,5,6,7,8,9,9,10,10,11,11,11,11 (23 wide); soot, lit edge left
+  crown      band rows 7-8, x -7..7 (wraps 1 px past the hood); teeth at x -6,-3,0,3,6, heights 2,3,4,3,2 above row 7, tips pale
+             gold, soot gaps between; red jewel at (0,7)
+  opening    oval centre (0,12.3), rx 6.4, ry 5.0, top cut flat at row 9 (brim covers the eye's top); lined red, no gold
+  eye        oval centre (0,12.4), rx 6.0, ry 4.7 (13 x ~9, sides tucked under the cloth); iris r 3.3, slit pupil 1x5, one glint
+  body       half-width: row 18 = 13, 19-20 = 14, then 15 + (r-21)*0.18 (hem 39 wide); black outline all round
+  front      cloak opening half-width 3 + (r-18)*0.3; gold stole 2 px along both edges, red band rows 36-37, ends row 41;
+             pointed tabard half-width 4 rows 18-33, point at row 37, gold edge, gold eye-diamond at (0,25);
+             gold hem band rows 42-43 on the robe, torn gold trim row 44 on the cloak, rags drift below row 45
+  threads    1 px, from: hood tip (0,-1), shoulders (+-12,15), raised cuffs (+-22,2), back cuffs (+-28,19); they lean in toward
+             one point 30 px above the frame top (x pulled 55% toward the middle); colour steps 2 px bright gold, to 6 orange,
+             to 14 red, then dark red (taut: bright parts 4-8 px longer); the cloth tents up 1 px at each anchor
+  sleeves    raised pair: shoulder (+-13,18), cuff thread point (+-22,4), bell hangs 11 rows below it, 9-10 wide at the mouth,
+             gold band 3-4 rows above the mouth, mouth oval rx 4.6 ry 1.7 facing the floor (black, red lining, gold lip)
+             back pair (half health): from (+-12,24) out to the cuff at (+-29,21), tube 8-9 rows tall sagging to cuff row +8,
+             gold band 2 columns in, mouth a tall oval rx 1.9 ry 4.2 facing OUT
+  fire       orbit centre at body row 26, rx 28 (31 with four fires / when winding up), ry 7 (front half drawn over him);
+             head radius 4 (9 px; the second pair's two are radius 3), tail at most 5 px (+1 on flicker), coal 2x2
+  python3 tools/malrec_take_a.py <out folder>   -> front.png, front_four.png, lineup.png, idle.gif, toss.gif, reveal.gif"""
 import math, os, sys
 from PIL import Image
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/malrec_a'
-os.makedirs(OUT, exist_ok=True)
+OUT = '/tmp/malrec_a2'
 PAL = {
     'k': '#0b0a0f', 'h': '#0e0a0c',
     'S0': '#110a0f', 'S1': '#2a1c24', 'S2': '#46323e', 'S3': '#5e4858',               # soot cloak, cool-purple highlight
@@ -58,7 +82,7 @@ def poly(pts, c):
 
 
 # ---------- the body (body coords: x from centre, r = row from hood tip) ----------
-HOOD_HW = [0, 1, 1, 2, 2, 3, 4, 5, 6, 7, 8, 9, 9, 10, 10, 11, 11, 11]
+HOOD_HW = [0, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 10, 10, 11, 11, 11, 11]
 EYE_C = (0, 12.4)
 
 
@@ -156,12 +180,17 @@ def body(t=0., look=0, rag_phase=0., four=0.):
     for (x, r), c in px.items():
         if r < 18 and c != 'h':
             if any(px.get((x + dx, r + dy)) == 'h' for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
-                rimpx[(x, r)] = 'Y2' if (x < 0 and r < 13) else 'Y0' if (x > 2 and r > 12) or r > 15 else 'Y1'
+                rimpx[(x, r)] = 'R2' if (x < 0 and r < 14) else 'R0' if (x > 2 and r > 12) or r > 15 else 'R1'   # red lining; the gold is the crown
     px.update(rimpx)
-    for x in range(-5, 6): px[(x, 8)] = 'Y1' if x > -3 else 'Y2'           # a solid brim band (covers the eye's top)
-    for tx, ht in ((-5, 1), (-3, 2), (0, 3), (3, 2), (5, 1)):                                 # crown teeth
-        for j in range(1, ht + 1): px[(tx, 8 - j)] = 'Y2' if tx <= 0 else 'Y1'
-    px[(0, 6)] = 'R3'; px[(0, 5)] = 'Y3'; px[(0, 7)] = 'R2'                                     # red jewel under a gold point
+    # the crown: a gold circlet round the hood just above the eye, wider than the hood so it wraps it, five teeth with soot gaps
+    for x in range(-7, 8):
+        px[(x, 8)] = 'Y2' if x < -2 else 'Y1' if x < 4 else 'Y0'
+        px[(x, 7)] = 'Y1' if x < 0 else 'Y0'
+    for tx, ht in ((-6, 2), (-3, 3), (0, 4), (3, 3), (6, 2)):
+        for j in range(1, ht + 1): px[(tx, 7 - j)] = 'Y3' if j == ht else 'Y2' if tx <= 0 else 'Y1'
+    for gx in (-5, -4, -2, -1, 1, 2, 4, 5):                 # dark gaps between teeth so they read apart
+        if (gx, 6) in px: px[(gx, 6)] = 'S0'
+    px[(0, 7)] = 'R3'; px[(-1, 7)] = px[(1, 7)] = 'Y2'      # the red jewel
     eye(px, look, t)
     return rim(px)
 
@@ -198,37 +227,65 @@ def sleeve(s, sx, sy, wx, wy, droop=0):
 
 
 def back_sleeve(s, k):
-    """The second pair (half health): ripped out of his back, lower and wider; k 0..1 how far out."""
-    sx, sy = 9, 25
-    wx = round(10 + k * 18); wy = round(26 - k * 2)
-    return sleeve(s, sx, sy, wx, wy, droop=-1)
+    """The second pair (half health): ripped out of his back and held out sideways at the waist, lifted by a thread at the cuff.
+    Unlike the raised pair they read as sleeves by their length: a long soot tube sagging under its own weight, the open end facing
+    OUT (a tall oval mouth: black inside, red lining, gold rim) and a gold cuff band. k 0..1: how far out."""
+    sx, sy = 12, 24
+    wx = round(13 + k * 16); wy = round(23 - k * 2)
+    m = lambda P: [(s * a, b) for a, b in P]
+    sag = (round((sx + wx) / 2), wy + 8)
+    cl = poly(m([(sx - 1, sy - 2), (wx - 1, wy - 1), (wx + 1, wy + 1), (wx + 1, wy + 7), sag, (sx - 1, sy + 6)]), 'S1')
+    for (x, y) in list(cl):
+        if (x, y - 1) not in cl: cl[(x, y)] = 'S2' if s < 0 else 'S1'
+        elif (x, y + 1) not in cl: cl[(x, y)] = 'S0'
+        elif (x, y + 2) not in cl and abs(x) % 3 == 0: cl[(x, y)] = 'S0'
+    for (x, y) in list(cl):                        # torn under-edge
+        if (x, y + 1) not in cl and abs(x) % 4 == 1 and abs(x) < wx - 2: cl[(x, y + 1)] = 'S0'
+    for (x, y) in list(cl):                        # gold cuff band two columns in from the mouth
+        if s * x in (wx - 3, wx - 2) and y > wy - 1: cl[(x, y)] = 'Y1' if s * x == wx - 3 else 'Y0'
+    mcx, mcy = s * (wx + .5), wy + 3.6
+    for y in range(round(mcy) - 5, round(mcy) + 6):
+        for x in range(round(mcx) - 3, round(mcx) + 4):
+            q = ((x - mcx) / 1.9) ** 2 + ((y - mcy) / 4.2) ** 2
+            if q <= 1: cl[(x, y)] = 'h' if q < .4 and s * (x - mcx) < .6 else 'R2' if q < .7 else 'Y1' if s * (x - mcx) > 0 else 'R1'
+    cl[(s * (wx - 1), wy - 2)] = 'S2'              # the pinch where the thread holds the cuff
+    return rim(cl)
 
 
 # ---------- fire ----------
-def fire(cx, cy, t, rad=3, vel=(0, 0)):
-    px = {}
-    sp = math.hypot(*vel)
-    if sp > .1:                                   # flame tail streams behind it
-        ux, uy = -vel[0] / sp, -vel[1] / sp
-        n = min(7, 2 + round(sp * 1.2))
-        for i in range(1, n + 1):
-            d = rad + i * .9
-            px[(round(cx + ux * d), round(cy + uy * d))] = 'f' if i < 2 else 'X' if i < n * .6 else 'x'
-            if i < n - 2: px[(round(cx + ux * d + uy * .9), round(cy + uy * d - ux * .9))] = 'X' if i < 3 else 'x'
+def fire(cx, cy, t, rad=4, vel=(0, 0)):
+    """Round fireball (owner Dec 18: like Art 2's in-game fire but "not a meteor"): a round head with a dark coal in a bright core,
+    an orange skin whose edge flickers, and a SHORT tail licking behind it along its motion (at most ~0.6 of the head's width,
+    about a third of Art 2's streak). Standing still, the tail licks upward like a flame."""
+    px = {}; T = int(t); X0, Y0 = round(cx), round(cy)
+    vx, vy = vel; sp = math.hypot(vx, vy)
+    ux, uy = ((-vx / sp, -vy / sp) if sp > .3 else (0, -1))          # the tail points away from where it's going
+    L = (2 if sp <= .3 else min(5, 2 + round(sp * .5))) + (T % 3 == 1)
+    R = rad + L + 1
+    for y in range(-R, R + 1):                                      # the tail, tapering: filled per pixel so it has no holes
+        for x in range(-R, R + 1):
+            al = x * ux + y * uy; ac = abs(x * uy - y * ux)
+            if al < rad - 1 or al > rad - .5 + L: continue
+            k = (al - (rad - 1)) / (L + .5); w = (rad - .3) * (1 - k)
+            if ac > w: continue
+            c = 'F' if ac < w * .4 and k < .45 else 'f' if ac < w * .75 and k < .8 else 'X' if k < .9 else 'x'
+            px[(X0 + x, Y0 + y)] = c
     for y in range(-rad - 1, rad + 2):
         for x in range(-rad - 1, rad + 2):
             d = math.hypot(x, y)
-            if d > rad + .25: continue
-            if d > rad - .8: c = 'f' if (x + y) < 0 else 'X'
-            elif d > 1.3: c = 'F' if (x + y) < 1 else 'f'
-            else: c = 'c'
-            if c == 'f' and (x * 3 + y * 5 + int(t)) % 7 == 0: c = 'F'
-            px[(round(cx) + x, round(cy) + y)] = c
-    px[(round(cx), round(cy))] = 'X' if int(t) % 2 else 'x'          # the coal glows
-    px[(round(cx) - 1, round(cy) - 2)] = 'W'
-    lick = (int(t) % 3) - 1                                           # a flick of flame on top
-    px[(round(cx) + lick, round(cy) - rad - 1)] = 'F'
+            edge = rad + .3 - (.8 if (x * 7 + y * 3 + T) % 5 == 0 else 0)   # flickering rim
+            if d > edge: continue
+            lead = x * -ux + y * -uy                                 # >0 on the front (leading) side
+            if d > rad - .9: c = 'f' if lead > 0 or (x + y) < 0 else 'X'
+            elif d > rad - 2.2: c = 'F'
+            else: c = 'W' if (x + y) < 0 else 'F'                    # a bright core
+            px[(X0 + x, Y0 + y)] = c
+    for q in ((0, 0), (1, 0), (0, 1), (1, 1)): px[(X0 + q[0], Y0 + q[1])] = 'c'   # the coal: a small dark lump, off-centre, glowing
+    px[(X0 + (1 if T % 2 else 0), Y0 + (0 if T % 2 else 1))] = 'x'
     return px
+
+
+def tangent(a, sp, rx=28, ry=7): return (-math.sin(a) * rx * sp, math.cos(a) * ry * sp)
 
 
 # ---------- scene ----------
@@ -261,7 +318,7 @@ def scene(t, fires, look=0, bob=0, sleeves=None, backk=0., taut=0, extra_threads
     hand = (CX + round(2 * math.sin(t * 2 * math.pi / 10)), -30)
     pts = [(ox, oy - 1), (ox - 12, oy + 15), (ox + 12, oy + 15), (ox - wl[0], oy + wl[1] - 2), (ox + wr[0], oy + wr[1] - 2)]
     if backk > 0:
-        for s in (-1, 1): pts.append((ox + s * round(10 + backk * 18), oy + round(26 - backk * 2) - 2))
+        for s in (-1, 1): pts.append((ox + s * (round(13 + backk * 16) - 1), oy + round(23 - backk * 2) - 2))
     pts += list(extra_threads)
     thr = {}
     for (ax, ay) in pts:
@@ -308,8 +365,9 @@ def scene(t, fires, look=0, bob=0, sleeves=None, backk=0., taut=0, extra_threads
     return img
 
 
-def orbit(a, rad=4, vel=(0, 0), rx=28, ry=7, oy_off=26, bob=0):
+def orbit(a, rad=4, vel=None, rx=28, ry=7, oy_off=26, bob=0, sp=.1):
     oy = FLOOR - 5 - bob - H
+    if vel is None: vel = tangent(a, sp, rx, ry)
     return (a, CX + rx * math.cos(a), oy + oy_off + ry * math.sin(a), rad, vel)
 
 
@@ -328,8 +386,8 @@ def idle_frames(n=10, four=False, look=0):
         a = i / n * 2 * math.pi
         b = 1 if i in (2, 3, 4, 7, 8) else 0
         sway = round(math.sin(a))
-        fs = [orbit(a + k * math.pi, bob=b) for k in range(2)]
-        if four: fs = [orbit(a + k * math.pi / 2, rad=4 if k % 2 == 0 else 3, rx=31, bob=b) for k in range(4)]
+        fs = [orbit(a + k * math.pi, bob=b, sp=n and 2 * math.pi / n) for k in range(2)]
+        if four: fs = [orbit(a + k * math.pi / 2, rad=4 if k % 2 == 0 else 3, rx=31, bob=b, sp=2 * math.pi / n) for k in range(4)]
         out.append(scene(i, fs, look=look, bob=b, sleeves=((22, 4 + sway), (22, 4 - sway)), backk=1. if four else 0))
     return out
 
@@ -341,16 +399,18 @@ def main():
     x6(front).save(os.path.join(OUT, 'front.png'))
     # ---- toss: fire A spins faster, the left cuff is dragged along, flung toward front-left, B keeps circling, A re-lights at the cuff
     frames, durs = [], []
-    a = math.pi * .9; b_ang = a + math.pi
-    speeds = [.35, .45, .6, .8, 1.0, 1.25, 1.5]
-    for i, sp in enumerate(speeds):
-        a += sp; b_ang += .35
+    b_ang = 2.2 + math.pi
+    wind = [2.2, 1.85, 1.4, .8, .0, -1.0, -2.3, -3.9]                 # front-left -> front -> right -> (one quick frame behind) -> left -> front-left
+    for i in range(len(wind) - 1):
+        a = wind[i + 1]; sp = wind[i] - wind[i + 1]; b_ang += .35
+        rxw = 28 + min(4, i)                                         # the circle widens as it speeds up
         pull = min(1, i / 5)
-        fA = orbit(a, rad=3, vel=(-math.sin(a) * sp * 6, math.cos(a) * sp * 2))
-        wl = (round(22 - pull * 3 + 3 * math.cos(a) * pull), round(4 + pull * 3 + 2 * math.sin(a) * pull))
-        frames.append(scene(i, [fA, orbit(b_ang)], look=-pull, sleeves=(wl, (22, 4)), taut=pull)); durs.append(100 if i < 4 else 80)
+        fA = orbit(a, rad=4, rx=rxw, vel=tangent(a, -sp * .5, rxw))
+        cxw = CX - 22 + round(pull * (fA[1] - (CX - 22)) * .25)       # the left cuff is dragged after the fire
+        wl = (CX - cxw, round(4 + pull * 3 + 2 * math.sin(a) * pull))
+        frames.append(scene(i, [fA, orbit(b_ang)], look=-pull, sleeves=(wl, (22, 4)), taut=pull)); durs.append(100 if i < 3 else 80)
     # release: from the front-left of the ring, out toward the viewer
-    rx0, ry0 = CX - 20, FLOOR - 5 - H + 26 + 5
+    rx0, ry0 = CX - 23, FLOOR - 5 - H + 26 + 5
     for j in range(5):
         b_ang += .35
         fx, fy = rx0 - 7 * (j + 1), ry0 + 6 * (j + 1)
@@ -422,4 +482,6 @@ def main():
 
 
 if __name__ == '__main__':
+    if len(sys.argv) > 1: OUT = sys.argv[1]
+    os.makedirs(OUT, exist_ok=True)
     main()
