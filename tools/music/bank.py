@@ -149,6 +149,7 @@ def sheet():
 GT = 'A4:1 D5:1 F5:1 | E5:2 D5:1 | Db5:2 F5:1 | Bb4:3 | A4:1 D5:1 F5:1 | G5:1.5 F5:.5 E5:1 | D5:1 Bb4:1 G4:1 | A4:2 C#5:1'
 GT2 = 'A4:1 D5:1 F5:1 | E5:2 D5:1 | Db5:2 F5:1 | Bb4:3 | A4:1 D5:1 F5:1 | G5:1.5 F5:.5 D5:1 | C#5:1.5 D5:.5 E5:1 | D5:2.5 r:.5'
 BASSV = 1. # the low pluck; round 5 .7 so it doesn't grow when the tune comes down
+CHORDV = 1. # the bouncing chords and running notes; round 6 .8 (owner, Dec 18 21:41: down a tad, the lead stays the lead)
 LEADV = 1. # how loud the tune is against the band; Toy Box round 5 uses .63 (-4 dB)
 ROOM = 1. # how much reverb; Toy Box round 4 uses less (owner: the notes stack into a ring)
 SCALE = [2, 4, 5, 7, 9, 10, 1] # D minor with the raised 7th (C#), the graveyard's notes
@@ -192,13 +193,13 @@ def grave(pal='old', prod=False, name='graveyard-1min'):
         for i, c in enumerate(ch):
             N = [num(x) for x in c]; tt = t0 + i * bar; r = N[0] - (12 if N[0] >= 45 else 0)
             M.play(tt, P['bass'], r, spb * .9, bass * BASSV, -.15, .25)
-            for b in (1, 2): [M.play(tt + b * spb, P['chord'], x, spb * .7, chord * .75, .35, .35) for x in N[2:4]]
+            for b in (1, 2): [M.play(tt + b * spb, P['chord'], x, spb * .7, chord * .75 * CHORDV, .35, .35) for x in N[2:4]]
             if drum: M.play(tt, P.get('drum', 'frame'), 0, .3, drum * .8, 0, .2)
     def arp(t0, ch, inst, vel, pan=-.4, up=12): # six eighths a bar, up and back: 1 5 8 10 8 5
         for i, c in enumerate(ch):
             N = [num(x) for x in c]; tt = t0 + i * bar; lo = N[1] if N[1] < 60 else N[1] - 12
             for k, m in enumerate((N[0] + 12, lo + 12, N[2] + 12 - up, N[3] + 12 - up, N[2] + 12 - up, lo + 12)):
-                M.play(tt + k * spb / 2, inst, m, spb * .45, vel * .7 * (1.15 if k == 0 else 1), pan, .4)
+                M.play(tt + k * spb / 2, inst, m, spb * .45, vel * .7 * CHORDV * (1.15 if k == 0 else 1), pan, .4)
     I = bars('D3 A3 D4 F4 | D3 A3 D4 E4 | D3 A3 D4 F4 | A2 E3 C#4 G4')
     # 1. intro, 4 bars: kalimba broken chords, a low pluck on each 1, one chime
     arp(t, I, P['arp'], .32, .3, 12); [M.play(t + i * bar, P['bass'], num(c[0]) - 12, spb, .35 * BASSV, -.15, .3) for i, c in enumerate(I)]
@@ -262,6 +263,9 @@ def toy4():
 def toy5():
     global ROOM, LEADV, BASSV
     ROOM, LEADV, BASSV = .55, .63, .7; grave('toybox2', True, 'graveyard-toybox5')
+def toy6(): # the approved Toy Box mix (owner, Dec 18 21:41): the base for the full graveyard song and the other areas
+    global ROOM, LEADV, BASSV, CHORDV
+    ROOM, LEADV, BASSV, CHORDV = .55, .63, .7, .8; grave('toybox2', True, 'graveyard-toybox6')
 def styles():
     grave('ours', True, 'graveyard-C2')
     for k in ('toybox', 'synth', 'noir'): grave(k, True, f'graveyard-{k}')
@@ -269,4 +273,4 @@ def abc():
     grave('ours', False, 'graveyard-A'); grave('old', True, 'graveyard-B'); grave('ours', True, 'graveyard-C')
     for k in INST2:
         M = Mix(9.5); M.line(.2, .66, PHRASE, k, .75, 0, .35, -12 if k == 'muted' else 0); save(M.done(), f'{OUT}/{k}.mp3', -25)
-if __name__ == '__main__': {'sheet': sheet, 'grave': grave, 'abc': abc, 'styles': styles, 'toy2': toy2, 'toy3': toy3, 'toy4': toy4, 'toy5': toy5}[sys.argv[1]]()
+if __name__ == '__main__': {'sheet': sheet, 'grave': grave, 'abc': abc, 'styles': styles, 'toy2': toy2, 'toy3': toy3, 'toy4': toy4, 'toy5': toy5, 'toy6': toy6}[sys.argv[1]]()
