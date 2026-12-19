@@ -1241,7 +1241,7 @@ function drawGround(world,cX,cY){
 // FPS2 (Dec 16): nothing here copies the screen or any other big picture. Copying one into a small picture makes the graphics card
 // stop and hand it back, 22-27 ms a frame on his PC in every fight. The small pictures are kept off the card on purpose
 // (willReadFrequently) and everything drawn into them is small and off the card too. tools/fight_fps.py counts it ('back').
-const offCard=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d',{willReadFrequently:true})]};
+const offCard=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;c._offCard=1;return [c,c.getContext('2d',{willReadFrequently:true})]};
 const FLM=[],flmPool=[],flmHits=[],flmSkip=new Set();let flmOwn=offCard(1,1);
 // A small picture of at least w x h, wiped, drawing in world pixels enlarged k times from the world spot (x0, y0).
 function flmCanvas(P,w,h,k,x0,y0){let [c,g]=P||offCard(w,h);if(c.width<w||c.height<h){c.width=Math.max(c.width,w);c.height=Math.max(c.height,h)}
@@ -1261,6 +1261,19 @@ const teeTo=[],teeLx={};
 for(const k of Object.getOwnPropertyNames(CanvasRenderingContext2D.prototype)){const d=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,k);
   if(d.get)Object.defineProperty(teeLx,k,{get(){return teeTo[0][k]},set(v){for(let i=0;i<teeTo.length;i++)teeTo[i][k]=v}});
   else if(typeof d.value==='function'&&k!=='constructor')teeLx[k]=function(...a){const o=teeTo[0][k](...a);for(let i=1;i<teeTo.length;i++)teeTo[i][k](...a);return o}}
+// FPS6 (owner, Dec 18: fights drop to 42 fps on his phone, the "light" part 13-14 ms): Chrome keeps even small pictures (a wolf's
+// frame, your pet) on the graphics card, so painting them into a cover picture, which is kept off the card, made the card stop and
+// hand each one back when the cover was read (ringCover) or laid on (flmUncover): ~30 hand-backs a frame in a fight with a target
+// ring. The covers now get an off-card copy of each picture, made once and dropped as soon as the picture is drawn on again.
+teeLx.drawImage=function(q,...a){const o=teeTo[0].drawImage(q,...a);if(teeTo.length>1){const c=offCopy(q);for(let i=1;i<teeTo.length;i++)teeTo[i].drawImage(c,...a)}return o};
+const OFF_KEEP=new Set(['getImageData','measureText','isPointInPath','isPointInStroke','getTransform','getLineDash','getContextAttributes','createImageData','createLinearGradient','createRadialGradient','createConicGradient','createPattern','isContextLost','save']);
+function offCopy(q){if(!(q instanceof HTMLCanvasElement)||q._offCard)return q;if(q._cpu)return q._cpu;
+  const [c,g]=offCard(q.width,q.height);g.drawImage(q,0,0);q._cpu=c;
+  if(!q._cpuWatch){q._cpuWatch=1;const x=q.getContext('2d'),P=CanvasRenderingContext2D.prototype; // anything that paints on the picture (or resizes it) drops the copy
+    for(const k of Object.getOwnPropertyNames(P)){const d=Object.getOwnPropertyDescriptor(P,k);if(d.get||typeof d.value!=='function'||k==='constructor'||OFF_KEEP.has(k))continue;
+      x[k]=function(...b){q._cpu=null;return d.value.apply(this,b)}}
+    for(const k of['width','height']){const d=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,k);Object.defineProperty(q,k,{get(){return d.get.call(this)},set(v){q._cpu=null;d.set.call(this,v)},configurable:true})}}
+  return c}
 // A tree's or building's picture, copied once to keep off the card.
 function coverPic(e){const o=e.prop?e:e.tree;if(o._off)return o._off;const c=e.tree.c,w=e.prop?e.w:c.width,h=e.prop?e.h:c.height,[q,g]=offCard(w,h);g.drawImage(c,e.prop?e.sx:0,e.prop?e.sy:0,w,h,0,0,w,h);return o._off=q}
 // Draw one sorted entry, and into the cover of every flame or ring it stands in front of.
