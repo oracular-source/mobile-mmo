@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 18',items:[
+    'Ruined Chapel: fewer, smaller cultist camps with more room between them, so pulling one no longer drags in the next. Each kill there is worth more, so levelling there takes about as long.',
     "The old bridge north of the crossroads looks like one bridge now, and the bank has barrels and a lamp out front.",
     "Open graves in the graveyard and the chapel's monks' plot look dug up, with a heap of earth beside them; the graveyard's iron fence shows all along its south side.",
     "Rat holes in Gnawbone's tunnel look like burrows, and ground mist everywhere fades out softly instead of in boxes.",
