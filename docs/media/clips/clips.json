@@ -23787,5 +23787,30 @@
    "9. Size: about a crow's so they read on a phone, or smaller like real songbirds? Recommendation: keep this size"
   ],
   "answered": true
+ },
+ {
+  "version": "v0.780",
+  "date": "2026-12-19",
+  "lane": "art2",
+  "tag": "Wolfwood forest floor (draft)",
+  "file": "v0.775-grd2-wolfroad.gif",
+  "title": "DRAFT: Wolfwood road, a few dark patches",
+  "note": "Your note: like the old Wolfwood road, a few dark patches, a tiny bit more lively. The dirt now has a few soft, darker damp patches in a couple of sizes, with plain dirt between. Flips between the last draft ('before') and this one ('new'). Only Wolfwood's road changed; the crossroads road you approved is the same. True game light.",
+  "ask": [
+   "10. The dark patches: about right? If you want a touch more, I'd add a few more rather than make them darker. Recommendation: about right",
+   "12. If 10 and 11 are yes, the new floor and road go live across all of Wolfwood. Recommendation: yes"
+  ]
+ },
+ {
+  "version": "v0.780",
+  "date": "2026-12-19",
+  "lane": "art2",
+  "tag": "Wolfwood forest floor (draft)",
+  "file": "v0.775-grd2-wolf-bush.gif",
+  "title": "DRAFT: thick needles only under the pines",
+  "note": "Your note: needles under the pines, not the bushes. The thick dark carpet of needles now gathers only under the pine trees; the leafy trees and bushes don't get it. Flips 'before' and 'new' where pines stand next to leafy trees. The change is small here because the leafy treetops hide most of the ground under them. True game light.",
+  "ask": [
+   "11. Do the leafy trees and bushes look clear of the pine carpet now? (The loose fallen needles across the whole floor stay.) Recommendation: yes"
+  ]
  }
 ]

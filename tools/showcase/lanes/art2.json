@@ -3,17 +3,42 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.780",
+   "date": "2026-12-19",
+   "lane": "art2",
+   "tag": "Wolfwood forest floor (draft)",
+   "file": "v0.775-grd2-wolfroad.gif",
+   "title": "DRAFT: Wolfwood road, a few dark patches",
+   "note": "Your note: like the old Wolfwood road, a few dark patches, a tiny bit more lively. The dirt now has a few soft, darker damp patches in a couple of sizes, with plain dirt between. Flips between the last draft ('before') and this one ('new'). Only Wolfwood's road changed; the crossroads road you approved is the same. True game light.",
+   "ask": [
+    "10. The dark patches: about right? If you want a touch more, I'd add a few more rather than make them darker. Recommendation: about right",
+    "12. If 10 and 11 are yes, the new floor and road go live across all of Wolfwood. Recommendation: yes"
+   ]
+  },
+  {
+   "version": "v0.780",
+   "date": "2026-12-19",
+   "lane": "art2",
+   "tag": "Wolfwood forest floor (draft)",
+   "file": "v0.775-grd2-wolf-bush.gif",
+   "title": "DRAFT: thick needles only under the pines",
+   "note": "Your note: needles under the pines, not the bushes. The thick dark carpet of needles now gathers only under the pine trees; the leafy trees and bushes don't get it. Flips 'before' and 'new' where pines stand next to leafy trees. The change is small here because the leafy treetops hide most of the ground under them. True game light.",
+   "ask": [
+    "11. Do the leafy trees and bushes look clear of the pine carpet now? (The loose fallen needles across the whole floor stay.) Recommendation: yes"
+   ]
+  },
+  {
    "version": "v0.772",
    "date": "2026-12-19",
    "lane": "art2",
    "tag": "Wolfwood forest floor (draft)",
    "file": "v0.765-grd2-wolf-a.gif",
    "title": "DRAFT: Wolfwood needles floor, the south road",
-   "note": "Walking up Wolfwood's road just north of the crossroads, flipping between today and the new floor. The road and paths are the same dirt as the crossroads' new road. Beside them the ground is packed earth with scuffs and a few pebbles, and the needles lie in soft patches: darker under the trees, rusty drifts in the open. Same dusk light, nothing brightened. Draft only, one spot.",
+   "note": "Walking up Wolfwood's road just north of the crossroads, flipping between today and the new floor. The road and paths are the same dirt as the crossroads' new road. Beside them the ground is packed earth with scuffs and a few pebbles, and the needles lie in soft patches: darker under the trees, rusty drifts in the open. Same dusk light, nothing brightened. Draft only, one spot. Owner, Dec 19 16:04: the road looks good; add a few more dark patches like the old Wolfwood road had, a tiny bit more lively (next draft).",
    "ask": [
-    "1. The needles floor: right direction for Wolfwood? Recommendation: yes",
-    "2. Wolfwood's road gets the crossroads' new dirt road, so the two match at the border? Recommendation: yes"
-   ]
+    "1. The needles floor: right direction for Wolfwood? Recommendation: yes"
+   ],
+   "answered": true
   },
   {
    "version": "v0.772",
@@ -22,38 +47,41 @@
    "tag": "Wolfwood forest floor (draft)",
    "file": "v0.765-grd2-wolf-b.gif",
    "title": "DRAFT: Wolfwood needles floor, under the firs",
-   "note": "A close spot under the firs by a mossy patch, flipping between today and the new floor. Thick dark needles round the trunks, rusty drifts of fallen needles, moss in raised cushions with dark hollows between, the odd pine-cone group and a twig, with plain floor in between so it stays calm. At true dusk light the change is subtle on purpose. Draft only.",
+   "note": "A close spot under the firs by a mossy patch, flipping between today and the new floor. Thick dark needles round the trunks, rusty drifts of fallen needles, moss in raised cushions with dark hollows between, the odd pine-cone group and a twig, with plain floor in between so it stays calm. At true dusk light the change is subtle on purpose. Draft only. Owner, Dec 19 16:11: reads as forest floor, not messy; moss good; needles only under the pines, not the bushes; live in all of Wolfwood once he's happy.",
    "ask": [
     "3. Under the firs: does it read as a forest floor, not noise? Recommendation: yes",
     "4. The moss: the new cushions and hollows, or today's speckles? Recommendation: cushions",
     "5. If yes, it goes live in all of Wolfwood (already built for the whole area), then the soft grey edge where the blight creeps in by the dead giant. Recommendation: yes, Wolfwood first"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.772",
    "date": "2026-12-19",
    "lane": "art2",
-   "tag": "Songbirds (draft)",
+   "tag": "Songbirds, live",
    "file": "v0.765-bird1-songbirds.gif",
    "title": "DRAFT: Songbirds in the crossroads",
-   "note": "The crossroads' crows are now small colourful songbirds (crows stay in the graveyard). They behave just like the crows: they sit and peck, take off when you walk up, fly right off the screen, then fly back in and land on their spot. True game light. They still use the crow's sound until Sound makes a chirp. Draft only.",
+   "note": "The crossroads' crows are now small colourful songbirds (crows stay in the graveyard). They behave just like the crows: they sit and peck, take off when you walk up, fly right off the screen, then fly back in and land on their spot. True game light. They still use the crow's sound until Sound makes a chirp. Draft only. Owner, Dec 19 16:04: \"I really like the songbirds. All 3 of them look great.\" Now live.",
    "ask": [
     "6. Songbirds in the crossroads: keep them? Recommendation: yes",
     "7. Do they show up enough at dusk, or colours a touch stronger (still nothing neon)? Recommendation: keep as they are"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.772",
    "date": "2026-12-19",
    "lane": "art2",
-   "tag": "Songbirds (draft)",
+   "tag": "Songbirds, live",
    "file": "v0.765-bird1-close.gif",
    "title": "DRAFT: The three songbirds up close",
-   "note": "A close look at the three birds on the crossroads road: a robin with a rusty breast, a soft yellow finch and a blue-grey one with a tan breast. They peck and turn, fly off when you come near, and land back one by one. True game light, 6x bigger.",
+   "note": "A close look at the three birds on the crossroads road: a robin with a rusty breast, a soft yellow finch and a blue-grey one with a tan breast. They peck and turn, fly off when you come near, and land back one by one. True game light, 6x bigger. Owner, Dec 19 16:04: \"I really like the songbirds. All 3 of them look great.\" Now live.",
    "ask": [
     "8. Which colours: robin, finch, blue-grey, or all three mixed? Recommendation: all three, mixed",
     "9. Size: about a crow's so they read on a phone, or smaller like real songbirds? Recommendation: keep this size"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.756",
