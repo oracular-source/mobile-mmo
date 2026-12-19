@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 18',items:[
+    'Smoother fights on phones, and smoother near campfires and torches: the outline of whoever stands in front of a flame or your target ring no longer makes the phone\'s graphics chip stop and wait every frame.',
     'Much smoother walking in Wolfwood and next to any area border: monsters across the border were redoing their route-finding many times a frame.',
     'Smoother when zoomed out: trees and props are drawn once and reused instead of redrawn every frame. Looks exactly the same.',
     "The chapel's ashcallers now turn to face you from every side: they walk with their ash whirling round them and throw their fire from whichever way they're facing.",
