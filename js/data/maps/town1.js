@@ -61,6 +61,9 @@ obj forge 13 13
 obj barrels 18 15
 # east of the street: the bank (5x3, bigger and grander), a worn trail from his door to the square
 obj bank 22 3
+# ED1b (Dec 18, audit: the bank was the only bare yard): his stores stacked by the east corner and a lamp post by his trail (a tile clear of the walls, mapcheck rule)
+obj barrels 28 5
+obj lantern 25 7
 # west of the square: the gem cutter's stall on a trodden patch, him under the lamppost (its moths give him away);
 # Marrow the Peddler's wagon tucked in the corner between the tower and the gems (sell junk, buy orbs)
 obj gem_table 14 10

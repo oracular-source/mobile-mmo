@@ -712,7 +712,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       else if(n==='rail_gate'){const isG=(x,y)=>name(x,y)==='rail_gate';drawRailGate(R,g,bx,by,isG(tx-1,ty),isG(tx+1,ty),tx,ty)}
       else if(n==='earth_wall'||n==='rat_hole'){} // drawn earlier as one shape (paintEarthWalls, v0.74)
       else if(n==='dirt_pile')drawDirtPile(R,bx,by,ah(tx,ty,14));
-      else if(n==='bridge')drawBridge(R,bx,by,name(tx,ty-1)!=='bridge',name(tx,ty+1)!=='bridge');
+      else if(n==='bridge')drawBridge(R,bx,by,name(tx,ty-1)!=='bridge',name(tx,ty+1)!=='bridge',name(tx-1,ty)!=='bridge',name(tx+1,ty)!=='bridge');
       else if(n==='coffin'){if(name(tx,ty-1)!=='coffin')drawCoffin(R,bx,by,ah(tx,ty,12))}
       else if(n==='pew')drawPew(R,g,bx,by,name(tx-1,ty)==='pew',name(tx+1,ty)==='pew',ah(tx,ty,18));
       else if(n==='bone_niche'){const wl=m=>m==='rock'||m==='bone_niche';drawNiche(R,bx,by,!wl(name(tx,ty+1)),ah(tx,ty,19),!wl(name(tx+1,ty))?'e':!wl(name(tx-1,ty))?'w':'',tx,ty)}
@@ -1241,13 +1241,17 @@ function drawDirtPile(R,bx,by,r){
   R(bx+5+Math.floor(r*4),by+8,2,1,AP.pebble);if(r>0.5)R(bx+10,by+11,1,1,AP.boneDk);
 }
 // The old plank bridge on the north road: boards across the creek, a rail on each side.
-function drawBridge(R,bx,by,topEnd,botEnd){
+function drawBridge(R,bx,by,topEnd,botEnd,lEdge=true,rEdge=true){
   R(bx,by,16,16,AP.plankDk);
-  // Old planks, the odd one a shade off (v0.190, owner: no missing planks, the gaps looked broken and weird)
-  for(let y=0;y<16;y+=3){const r=ah(bx,by+y,61);
+  // Old planks, the odd one a shade off (v0.190, owner: no missing planks, the gaps looked broken and weird).
+  // ED1b (Dec 18): a bridge two tiles wide is one deck, so each board's shade is rolled once for the whole width (from the
+  // left tile) and the dark outline and end posts go only on its outer sides; drawn per tile they met in a black seam.
+  const hx=lEdge?bx:bx-16;
+  for(let y=0;y<16;y+=3){const r=ah(hx,by+y,61);
     R(bx,by+y,16,2,r>0.8?'#5e4632':AP.plank);R(bx,by+y,16,1,AP.plankHi);R(bx+5+((y/3)%2)*6,by+y,1,2,AP.plankDk)}
-  R(bx,by,1,16,AP.out);R(bx+15,by,1,16,AP.out);
-  if(topEnd){R(bx,by-3,2,5,AP.woodDk);R(bx+14,by-3,2,5,AP.woodDk);R(bx,by-3,2,1,AP.moss)}if(botEnd){R(bx,by+13,2,4,AP.woodDk);R(bx+14,by+13,2,4,AP.woodDk);R(bx+14,by+16,2,1,AP.moss)}
+  if(lEdge)R(bx,by,1,16,AP.out);if(rEdge)R(bx+15,by,1,16,AP.out);
+  if(topEnd){if(lEdge){R(bx,by-3,2,5,AP.woodDk);R(bx,by-3,2,1,AP.moss)}if(rEdge)R(bx+14,by-3,2,5,AP.woodDk)}
+  if(botEnd){if(lEdge)R(bx,by+13,2,4,AP.woodDk);if(rEdge){R(bx+14,by+13,2,4,AP.woodDk);R(bx+14,by+16,2,1,AP.moss)}}
 }
 function drawRubble(R,bx,by,r){
   [[3,9,4,3],[8,11,5,3],[6,6,3,2],[11,7,3,3],[2,13,3,2]].forEach(([x,y,w,h],i)=>{if(i===4&&r<0.5)return;R(bx+x-1,by+y-1,w+2,h+2,AP.out);R(bx+x,by+y,w,h,i%2?AP.stoneDk:AP.stone);R(bx+x,by+y,w,1,AP.stoneHi)});

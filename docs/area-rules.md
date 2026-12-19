@@ -961,3 +961,7 @@ A building on posts isn't a closed building: give it its own boxes in `OBJECT_HI
 ### Malrec round 6: the fires never leave their circle (Art 2, v0.676, owner Dec 18 00:25; replaces round 5's sling toss)
 - **Faster, mirrored orbit.** His calm fires go round in 2.6 s (was 3.2), the two of a pair turning opposite ways (`malAng`: the second is pi minus the first), so they cross in front of him and behind.
 - **The hit is a bulge in the circle, not a throw (owner: "they hit you and keep moving around him in a circle ... more natural with flow").** At the wind-up he picks the fire that reaches your side soonest and steers its speed (`F.off`) so it passes your angle as the hit lands; as it passes, its radius swells out to you and back in (a bell curve about your angle, `MFT.wind.w`), dropping to your chest height at the peak, then it carries on round and eases back into step with its twin.
+
+### ED1b one-offs, town/crossroads (Art 2, Dec 18)
+- **Wide bridges are one deck:** a bridge two tiles wide draws its dark outline and end posts only on its outer sides, and each board's shade is rolled once for the whole width (`drawBridge` gets left/right neighbours); drawn per tile, the two inner outlines met in a black seam down the middle.
+- **The bank has a yard:** two barrels and a crate stacked by its east corner (28,5) and a lamp post beside the worn trail from its door (25,7), both a tile clear of the walls; every townsfolk yard has a few things that belong to it.
