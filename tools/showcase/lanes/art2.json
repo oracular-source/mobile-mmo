@@ -6,32 +6,34 @@
    "version": "v0.780",
    "date": "2026-12-19",
    "lane": "art2",
-   "tag": "Wolfwood forest floor (draft)",
+   "tag": "Wolfwood forest floor, live",
    "file": "v0.775-grd2-wolfroad.gif",
    "title": "DRAFT: Wolfwood road, a few dark patches",
-   "note": "Your note: like the old Wolfwood road, a few dark patches, a tiny bit more lively. The dirt now has a few soft, darker damp patches in a couple of sizes, with plain dirt between. Flips between the last draft ('before') and this one ('new'). Only Wolfwood's road changed; the crossroads road you approved is the same. True game light.",
+   "note": "Your note: like the old Wolfwood road, a few dark patches, a tiny bit more lively. The dirt now has a few soft, darker damp patches in a couple of sizes, with plain dirt between. Flips between the last draft ('before') and this one ('new'). Only Wolfwood's road changed; the crossroads road you approved is the same. True game light. Owner, Dec 19 16:27: \"the road looks good\". Live with the floor, Dec 19 16:28.",
    "ask": [
     "10. The dark patches: about right? If you want a touch more, I'd add a few more rather than make them darker. Recommendation: about right",
     "12. If 10 and 11 are yes, the new floor and road go live across all of Wolfwood. Recommendation: yes"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.780",
    "date": "2026-12-19",
    "lane": "art2",
-   "tag": "Wolfwood forest floor (draft)",
+   "tag": "Wolfwood forest floor, live",
    "file": "v0.775-grd2-wolf-bush.gif",
    "title": "DRAFT: thick needles only under the pines",
-   "note": "Your note: needles under the pines, not the bushes. The thick dark carpet of needles now gathers only under the pine trees; the leafy trees and bushes don't get it. Flips 'before' and 'new' where pines stand next to leafy trees. The change is small here because the leafy treetops hide most of the ground under them. True game light.",
+   "note": "Your note: needles under the pines, not the bushes. The thick dark carpet of needles now gathers only under the pine trees; the leafy trees and bushes don't get it. Flips 'before' and 'new' where pines stand next to leafy trees. The change is small here because the leafy treetops hide most of the ground under them. True game light. Owner, Dec 19 16:27: nothing seems to change and it reads as shadows. Going live as is; the needles under the pines get redone as visible rusty clumps in the tree pass (TREE1).",
    "ask": [
     "11. Do the leafy trees and bushes look clear of the pine carpet now? (The loose fallen needles across the whole floor stay.) Recommendation: yes"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.772",
    "date": "2026-12-19",
    "lane": "art2",
-   "tag": "Wolfwood forest floor (draft)",
+   "tag": "Wolfwood forest floor, live",
    "file": "v0.765-grd2-wolf-a.gif",
    "title": "DRAFT: Wolfwood needles floor, the south road",
    "note": "Walking up Wolfwood's road just north of the crossroads, flipping between today and the new floor. The road and paths are the same dirt as the crossroads' new road. Beside them the ground is packed earth with scuffs and a few pebbles, and the needles lie in soft patches: darker under the trees, rusty drifts in the open. Same dusk light, nothing brightened. Draft only, one spot. Owner, Dec 19 16:04: the road looks good; add a few more dark patches like the old Wolfwood road had, a tiny bit more lively (next draft).",
@@ -44,7 +46,7 @@
    "version": "v0.772",
    "date": "2026-12-19",
    "lane": "art2",
-   "tag": "Wolfwood forest floor (draft)",
+   "tag": "Wolfwood forest floor, live",
    "file": "v0.765-grd2-wolf-b.gif",
    "title": "DRAFT: Wolfwood needles floor, under the firs",
    "note": "A close spot under the firs by a mossy patch, flipping between today and the new floor. Thick dark needles round the trunks, rusty drifts of fallen needles, moss in raised cushions with dark hollows between, the odd pine-cone group and a twig, with plain floor in between so it stays calm. At true dusk light the change is subtle on purpose. Draft only. Owner, Dec 19 16:11: reads as forest floor, not messy; moss good; needles only under the pines, not the bushes; live in all of Wolfwood once he's happy.",

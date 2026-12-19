@@ -3208,7 +3208,7 @@ function ground2Skip(A,x,y){const g=A.g2reg;if(!g)return false;const r=g[y*A.g2W
    cushions in damp hollows and by water and moss, bare packed earth and scuffs along the road and paths, a ragged grey edge
    where the blight bleeds into the needles, the odd pine-cone cluster and a few twigs. No flowers, nothing brighter.
    Stable: the painter's own hash and noise only (ah/noiseGrid), never rng() or rnd(). Baked once into the ground picture. */
-const NEEDLES2=typeof location!=='undefined'&&/[?&]needles2(?!=0)\b/.test(location.search);
+const NEEDLES2=GROUND2&&!(typeof location!=='undefined'&&/[?&]needles2=0\b/.test(location.search)); // live in Wolfwood since GRD2 (owner, Dec 19 16:28: "go live now"); ?needles2=0 = the old floor
 const n2On=A=>NEEDLES2&&A.id==='wolfwood';
 // Four tones per look, standing in for the four needle (AP.needles) or moss (AP.mossG) tones, so the soft 8 x 8 patches show through.
 const N2P={litter:['#211e17','#231f17','#252118','#201d16'],rust:['#3a3020','#3d3221','#403422','#382f1f'],damp:['#262a1e','#282c1f','#2a2e20','#26291d'],

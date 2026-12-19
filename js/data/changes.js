@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 19',items:[
+    'Wolfwood has a new forest floor: drifts of fallen needles, soft moss cushions, scuffed earth along the paths and the odd pine cone, and its road is the same worn dirt as the crossroads with a few dark damp patches.',
     'Brother Malrec: his two fires now breathe out across the room and back in, over and over, quicker after half health: melee gets a window to hit him while they\'re out, and casters at range are no longer safe.',
     'Walking into a headstone, post or other small thing no longer glues you to it: push along it and you slide round it.',
     'Town 1 has a new song: a homey tune at lamp-lighting time on music box and glass harmonica, nearly five minutes, with a little shadow in the middle.',
