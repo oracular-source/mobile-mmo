@@ -23429,10 +23429,11 @@
   "tag": "Graveyard ground and headstones, live",
   "file": "v0.742-grd2-graveyard-y.gif",
   "title": "LIVE: the Sunken Graveyard, the new headstones and the dead ground",
-  "note": "Live now. The headstones you passed are in the game: round slabs with a carved cross, stone crosses, tall slabs that lean, and low markers, each with moss, lichen and the odd rain streak. They're in the graveyard and in the monks' plot at the chapel. The one open grave's little headstone is drawn the same way now. The dead grass inside the fence gets the crossroads ground pass in its own dead colours: dark, sodden patches, a last sickly green in clumps, dull moss and pale straw where it's dry. There are no flowers or clover, because the graveyard stays dead inside its fence. The flip only swaps the ground (the headstones are new in both). True brightness.",
+  "note": "Live now. The headstones you passed are in the game: round slabs with a carved cross, stone crosses, tall slabs that lean, and low markers, each with moss, lichen and the odd rain streak. They're in the graveyard and in the monks' plot at the chapel. The one open grave's little headstone is drawn the same way now. The dead grass inside the fence gets the crossroads ground pass in its own dead colours: dark, sodden patches, a last sickly green in clumps, dull moss and pale straw where it's dry. There are no flowers or clover, because the graveyard stays dead inside its fence. The flip only swaps the ground (the headstones are new in both). True brightness. Owner, Dec 19 01:58: \"this all looks really good, let's keep going\" (both questions yes).",
   "ask": [
    "1. These are the graveyard's dead-grass patches as they are now. Your 01:25 note (darker soil and grass, eased in from the crossroads) is the next pilot, on the border. Anything here to change besides that? Recommendation: no, go to the pilot"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.750",
@@ -23441,9 +23442,44 @@
   "tag": "Graveyard ground and headstones, live",
   "file": "v0.742-grd2-graveyard-z.gif",
   "title": "LIVE: outside the graveyard fence, the green grass and the road",
-  "note": "Live now. The green grass outside the fence and the road down the west side get the same new ground and road as the crossroads, so walking between the two areas feels like one place. A worn dirt patch sits by the gravedigger's door where he stands. True brightness.",
+  "note": "Live now. The green grass outside the fence and the road down the west side get the same new ground and road as the crossroads, so walking between the two areas feels like one place. A worn dirt patch sits by the gravedigger's door where he stands. True brightness. Owner, Dec 19 01:58: \"this all looks really good, let's keep going\" (both questions yes).",
   "ask": [
    "2. After the graveyard pilot, Wolfwood is next. Its floor is almost all pine needles, moss and grey blight, with very little grass, so it needs its own needles look. I'd pilot one spot by the crossroads road first. OK? Recommendation: yes"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.753",
+  "date": "2026-12-19",
+  "lane": "art2",
+  "tag": "Draft: graveyard mood (darker ground)",
+  "file": "v0.753-grd3-gymood-m.gif",
+  "title": "DRAFT: walking west from the crossroads toward the graveyard",
+  "note": "Your note: the graveyard's ground should be darker soil and darker grass, eased in as you walk toward it, not overdone. Here the crossroads' west road heads to the graveyard (left). From about ten tiles out, the ground slowly darkens and loses a little colour. The soil darkens a bit more than the grass. There's no line: the change drifts in with a soft wobble. Only the ground changes. Trees, props and the light stay as they are. The flip shows 'today' against 'new'. Draft only, true brightness.",
+  "ask": [
+   "1. The lead-in from the crossroads: about right, too soft, or too strong? Recommendation: about right"
+  ]
+ },
+ {
+  "version": "v0.753",
+  "date": "2026-12-19",
+  "lane": "art2",
+  "tag": "Draft: graveyard mood (darker ground)",
+  "file": "v0.753-grd3-gymood-n.gif",
+  "title": "DRAFT: the graveyard's gate, at full strength",
+  "note": "At the gate the graveyard's ground has reached its full mood: the road and the grass inside the fence are darker and greyer than out on the crossroads. The two maps share their border, so there's no jump where one area hands over to the other. Draft only, true brightness."
+ },
+ {
+  "version": "v0.753",
+  "date": "2026-12-19",
+  "lane": "art2",
+  "tag": "Draft: graveyard mood (darker ground)",
+  "file": "v0.753-grd3-gymood-y.gif",
+  "title": "DRAFT: inside, among the graves",
+  "note": "Inside, among the headstones: about 11% darker grass and 17% darker soil, a little less colour. The stones and the fog are unchanged. Draft only, true brightness.",
+  "ask": [
+   "2. Inside the graveyard: is this dark enough, or go one step darker? Desk's rule is to carry the mood with several small things (ground, trees, birds, sound) rather than one big one, so I'd keep the ground at this level. Recommendation: keep",
+   "3. If yes, it goes live in the graveyard and the crossroads' west end, and I start the Wolfwood needles pilot. Same lead-in idea for Wolfwood's sick side later? Recommendation: yes"
   ]
  }
 ]

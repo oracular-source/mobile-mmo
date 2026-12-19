@@ -15,6 +15,8 @@ SPOTS={'a':((22.5,31.5),[(30,27.5),(23,24.5)],(26,28.2),(200,150)),
        'k':((20.5,11),[(24,7.5),(21,9)],(23,7.5),(200,150),'town1'),  # the bank's forecourt
        'y':((24.5,24),[(38,20.5),(30,22.5)],(31,21.8),(200,150),'graveyard'),  # GRD2/HS2: the grave rows
        'z':((2,26),[(8,31.5),(4,23)],(5.5,27.5),(200,150),'graveyard'),         # GRD2: the green grass and road by the west gate
+       'm':((14,30.5),[(1.5,30.6),(9,28.5)],(7,29.5),(200,150)),               # GRD3: the crossroads' west road into the graveyard
+       'n':((43.5,34),[(38.5,32.8),(43,35.5)],(40.5,33.5),(200,150),'graveyard'),  # GRD3: the graveyard's east gate from outside
        'w':((8,36),[(13,33),(6,31.5)],(9.5,33.5),(200,150))}
 async def main(spot,flag):
   (sx,sy),legs,(fx,fy),(cw,ch),*ar=SPOTS[spot];area=ar[0] if ar else 'crossroads';out=os.environ.get('FILM_OUT','/tmp/grd');os.makedirs(out,exist_ok=True)  # spot t is in Town 1
@@ -22,7 +24,7 @@ async def main(spot,flag):
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
     pg=await b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.goto('file://'+ROOT+'/index.html?debug&film');await pg.evaluate("()=>{localStorage['ashfen-class']=JSON.stringify('warrior')}")
-    await pg.goto('file://'+ROOT+'/index.html?debug&film&level=9&area='+area+('' if flag else '&ground2=0&cob2=0')+('&road2=0' if flag==1 else '')+('&cob2' if flag==3 else ''))  # 0 old, 1 new ground + old road, 2 both new (live), 3 + COB1 cobbles
+    await pg.goto('file://'+ROOT+'/index.html?debug&film&level=9&area='+area+('' if flag else '&ground2=0&cob2=0')+('&road2=0' if flag==1 else '')+('&cob2' if flag==3 else '')+('&gymood' if flag==4 else ''))  # 0 old, 1 new ground + old road, 2 both new (live), 3 + COB1 cobbles, 4 live + GRD3 graveyard mood
     await pg.wait_for_timeout(1500)
     try: await pg.click('text=Play',timeout=1500)
     except Exception: pass
