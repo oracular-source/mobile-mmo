@@ -31,8 +31,21 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(max-width:600px){.pair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
+<div class="band" id="mus4">
+<p class="tag">Sound chat · crossroads music · Dec 18 · <b>in the game, v0.682</b></p>
+<h2>Crossroads, rebuilt like the graveyard</h2>
+<p>Wolfwood is in the game as you heard it. The crossroads is done the same way, so walking between the crossroads, the graveyard and Wolfwood sounds like one place.</p>
+<div class="clips" style="grid-template-columns:minmax(0,1fr)">
+<figure class="clip song"><video src="docs/media/clips/v0.627-stroll-crossroads.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus4-crossroads-w2.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>Crossroads · Hearth After Dark at weirdness 2</b> (1:54) The flute that answered from down the road is gone; the band plays together.<p style="margin:12px 0 4px"><b>What the music is doing</b></p><ul style="margin:0;padding-left:20px"><li style="margin:6px 0"><b>Its own tune, same family.</b> Hearth After Dark's tune, now on the graveyard's recipe: lute, music box and the low fiddle share it, one steady waltz pulse under it.</li><li style="margin:6px 0"><b>Why it feels like walking.</b> The bass already steps down in the main part (E, D, C, B-flat), like walking downhill. That was there before; now nothing sits on top of it.</li><li style="margin:6px 0"><b>Weirdness 2.</b> The second tune comes back at 0:59 over chords that sink one step at a time under the same notes. It ends at home.</li><li style="margin:6px 0"><b>The four town notes (0:37).</b> Here they're whistled quick, twice, like someone humming as they walk.</li></ul></figcaption></figure>
+</div>
+<div class="ask"><b>Your call</b><ol>
+<li><b>After walking the three in game: do they feel like one place, and does any one stick out?</b></li>
+<li><b>Crypt (still open): keep it this deep, go deeper, or back to the graveyard's version?</b> My pick: keep it.</li>
+</ol></div>
+<script>document.querySelectorAll('#mus4 .song').forEach(function(x){var a=x.querySelector('audio'),v=x.querySelector('video');a.addEventListener('play',function(){document.querySelectorAll('audio').forEach(function(b){if(b!==a)b.pause()});v.play().catch(function(){})});a.addEventListener('pause',function(){v.pause()})})</script>
+</div>
 <div class="band" id="mus3">
-<p class="tag">Sound chat · Wolfwood music · Dec 17 · <b>draft, not in the game</b></p>
+<p class="tag">Sound chat · Wolfwood music · Dec 17 · <b>in the game, v0.682 (you: "so much better")</b></p>
 <h2>Wolfwood, rebuilt like the graveyard</h2>
 <p>You said the old Wolfwood song got annoying. This one keeps its tune and story but blends everything, the way the graveyard does.</p>
 <div class="clips" style="grid-template-columns:minmax(0,1fr)">

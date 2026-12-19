@@ -205,7 +205,38 @@ def wolf(to_game=False):
     ts = sorted(at.items(), key=lambda z: z[1])
     for (s_, t), nx in zip(ts, [t for _, t in ts[1:]] + [x.shape[1] / SR]): print(f'  {s_[0]:>2} {t:5.1f}s', ' '.join(f'{k}{db(k, t, nx):.0f}' for k in L if db(k, t, nx) > -40))
 
-if __name__ == '__main__' and sys.argv[1:2] == ['wolf']: wolf(sys.argv[2:] == ['game'])
+
+# ---------- Crossroads at weirdness 2 (owner, Dec 18 19:27: keep Wolfwood, do the crossroads, hear them together in game) ----------
+# Hearth After Dark's own tune on the same engine. The walker's song: lute and music box with the fiddle, one steady waltz pulse.
+# Its bass already walks down in the main part (E D C B-flat), so the bend at 2 is in the second tune: the same notes over chords
+# that step down under it the second time round. The four shared notes (here E D C A) are whistled quick, like someone walking.
+#   python3 tools/music/weird.py cross [game]
+def cross(to_game=False):
+    global T, T2, U, OUTT, SPB, BAR, E8, ORDER
+    T = 'B4:1 D5:1 G5:1 | F5:1.5 E5:.5 D5:1 | E5:2 C5:1 | D5:3 | B4:1 E5:1 G5:1 | A5:1.5 G5:.5 F5:1 | E5:1 G5:1 E5:1 | D5:2.5 r:.5'
+    T2 = 'B4:1 D5:1 G5:1 | F5:1.5 E5:.5 D5:1 | E5:2 C5:1 | D5:2.5 r:.5 | B4:1 E5:1 G5:1 | F5:1.5 E5:.5 C5:1 | D5:1 C5:1 A4:1 | G4:2.5 r:.5'
+    U = 'G4:1.5 E4:.5 B3:1 | C4:2 E4:1 | A4:1.5 G4:.5 E4:1 | D#4:2 B3:1 | E4:1 G4:1 B4:1 | C5:1.5 B4:.5 G4:1 | A4:1 F4:1 C4:1 | D4:2.5 r:.5'
+    OUTT = 'B4:1 D5:1 G5:1 | F5:1.5 E5:.5 D5:1 | E5:2 C5:1 | E5:3'
+    A = 'E2 B2 E3 G3 | D3 A3 D4 F4 | C3 G3 C4 E4 | Bb2 F3 Bb3 D4 | '
+    CH[0] = dict(I='E2 B2 G3 B3 | D#3 B3 G3 B3 | D3 B3 G3 B3 | C#3 A3 G3 A3',
+                 A=A + 'E2 B2 E3 G3 | F2 C3 F3 A3 | A2 E3 A3 C4 | G2 D3 Bb3 D4',
+                 A2=A + 'E2 B2 E3 G3 | F2 C3 F3 A3 | D3 A3 C4 F#4 | E2 B2 E3 G3',
+                 N='E2 B2 E3 G3 | C3 G3 C4 E4 | C#3 A3 C#4 G4 | D#3 B3 D#4 A4 | E3 B3 E4 G4 | C3 G3 C4 E4 | F2 C3 A3 C4 | Bb2 F3 Bb3 D4',
+                 C='A2 E3 A3 C4 | E2 B2 E3 G3 | A2 E3 A3 C4 | E2 B2 E3 G3',
+                 O='E2 B2 E3 G3 | D3 A3 D4 F4 | C3 G3 C4 E4 | E2 B2 E3 G3')
+    CH[2] = dict(CH[0], N='E3 B3 E4 G4 | D3 G3 C4 E4 | C#3 G3 C#4 E4 | B2 F#3 A3 D#4 | A2 E3 G3 B3 | G2 D3 G3 B3 | F2 C3 F3 A3 | Bb2 F3 Bb3 D4')
+    THREAD[2] = 'E5:.5 D5:.5 C5:1 A4:1 | r:3 | E5:.5 D5:.5 C5:1 A4:1 | B4:3'
+    SPB = .62; BAR = 3 * SPB; E8 = SPB / 2; KIT.update(pluck='lute', box='bell', toll=False, wood=False)
+    LEVEL[2] = dict(bed=-9, choir=-9, bow=-5.5, harp=-6.5, box=-8, sing=-7.5, pulse=-8, fig=-12, back=-12)
+    ORDER = ['I', 'A', 'N', 'C', 'A2', 'N', 'A', 'A2', 'O']; M, L, at = build(2)
+    x = M.done(3.0, -20, 3800); f = os.path.join(os.path.dirname(OUT), '..', 'audio', 'crossroads.mp3') if to_game else f'{OUT}/crossroads-w2.mp3'
+    save(x, f, '104k'); print('crossroads', f'{x.shape[1] / SR:.0f} s', f'{loud(x):.1f} LUFS', 'rubs:', len(sour(M)), flush=True)
+    db = lambda k, a, b: 10 * np.log10(sum((kweight(c) ** 2)[int(a * SR):int(b * SR)].mean() for c in L[k]) + 1e-9)
+    ts = sorted(at.items(), key=lambda z: z[1])
+    for (s_, t), nx in zip(ts, [t for _, t in ts[1:]] + [x.shape[1] / SR]): print(f'  {s_[0]:>2} {t:5.1f}s', ' '.join(f'{k}{db(k, t, nx):.0f}' for k in L if db(k, t, nx) > -40))
+
+if __name__ == '__main__' and sys.argv[1:2] == ['cross']: cross(sys.argv[2:] == ['game'])
+elif __name__ == '__main__' and sys.argv[1:2] == ['wolf']: wolf(sys.argv[2:] == ['game'])
 elif __name__ == '__main__' and sys.argv[1:] == ['game']: game()
 elif __name__ == '__main__':
     for w in [int(a) for a in sys.argv[1:]] or [0, 5, 10]:
