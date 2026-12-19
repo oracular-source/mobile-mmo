@@ -127,7 +127,7 @@ function glowSparks(A,skip){(A.sparks||[]).forEach(p=>{if(skip&&skip(p.x,p.y))re
 function drawGlows(){
   lx.save();lx.translate(-camX,-camY);
   const CA=curArea();if(CA){const A=CA;A.flames.forEach(f=>{if(!flmSkip.has(f))glowFlame(f)});
-    glowSparks(A,flmIn);
+    glowSparks(A); // FPS9: sparks always after the light (flames somebody stands in front of are drawn in the sort, js/render.js flmDraw)
     // Cold motes drifting up out of the crypt mouth.
     A.objs.forEach(o=>{if(o.kind!=='crypt_mouth')return;const cx=o.x*T+o.w*T/2,cy=(o.y+o.h)*T-8;for(let i=0;i<4;i++){const ph=(time*0.6+i/4)%1;lx.fillStyle=i%2?'#6f8fe0':'#b9cbbf';lx.fillRect(Math.round(cx-8+i*5+Math.sin(time+i)*2),Math.round(cy-ph*22),1,1)}});
     // Dust turning in the daylight shafts (rat tunnel) and rising out of the sinkhole (crossroads).

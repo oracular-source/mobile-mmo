@@ -1284,11 +1284,19 @@ function flmDraw(e,draw){if(!FLM.length){draw();return}
   const tr=!!e.tree,y=e.prop?e.y-5:tr?e.y:sortY(e),/* a sorted prop (HB3) never hides the flame it carries */lo=e===player&&leapOff(e)||{dx:0,dy:0},/* a Monk's leap is drawn back toward its start */
     bx0=tr?e.b[0]:Math.floor(e.x)-48+Math.min(0,lo.dx),by0=tr?e.b[1]:Math.floor(e.y)-96+Math.min(0,lo.dy),bx1=tr?e.b[2]+1:Math.floor(e.x)+48+Math.max(0,lo.dx),by1=tr?e.b[3]+1:Math.floor(e.y)+16+Math.max(0,lo.dy);
   flmHits.length=0;for(let i=0;i<FLM.length;i++){const m=FLM[i];if(y>m.by&&m.x1>bx0&&m.x0<bx1&&m.y1>by0&&m.y0<by1)flmHits.push(m)}
+  // FPS9: a flame somebody stands in front of is drawn right here, in its place in the sort, just before the first one in front of
+  // it (so everyone in front covers it and everyone behind stays behind). Only the target ring still gets a cover.
+  let rings=0;for(let i=0;i<flmHits.length;i++){const m=flmHits[i];if(m.ring){flmHits[rings++]=m;continue}if(!m.hit){m.hit=1;m.draw(m.f)}}flmHits.length=rings;
   if(!flmHits.length){draw();return}
   for(const m of flmHits)if(!m.hit){m.hit=1;const k=m.ring?1:S;m.mk=flmCanvas(m.mk||onCard(1,1),(m.x1-m.x0)*k,(m.y1-m.y0)*k,k,m.x0,m.y0)}
   if(tr){draw();const c=e.tree.c;for(const m of flmHits){const g=m.mk[1];g.globalAlpha=e.still||e.a==null?1:e.a;if(e.prop)g.drawImage(c,e.sx,e.sy,e.w,e.h,e.px,e.py,e.w,e.h);else g.drawImage(c,e.px,e.py);g.globalAlpha=1}return}
   const main=lx;teeTo.length=0;teeTo.push(main);for(const m of flmHits)teeTo.push(m.mk[1]);
   lx=teeLx;try{draw()}finally{lx=main;for(let i=1;i<teeTo.length;i++)teeTo[i].globalAlpha=1}}
+// FPS9 (owner's v0.775 report, Dec 19: flames still 11-17 ms a frame in Iris's room and the chapel, calm or not): the covers
+// themselves were the cost. Drawing everyone in front of a candle into its cover made the phone's graphics chip switch between the
+// screen-sized picture and the little cover for every sprite, and the chip pays for each switch; the bill came due when the covers
+// were laid on. A covered flame is now drawn in the sort instead (flmDraw), before the darkness, where its own candle light keeps it
+// bright; no covers for flames at all. The FPS8 note below is history.
 // FPS8 (owner's v0.774 report, Dec 19: Brother Iris's room 29-33 fps in his fight, "flames" 11-15 ms a frame of ~20): the flame
 // covers were still kept off the graphics card, so every candle someone stood in front of made the phone copy pictures off the card
 // and back, every frame (Iris is big and stands among his candles). Like the ring's cover (FPS7), they now stay on the card: the
@@ -1296,12 +1304,7 @@ function flmDraw(e,draw){if(!FLM.length){draw();return}
 // no longer used by the flames.
 // After the lighting: the covered flames. Before drawGlows (which leaves them out, flmSkip), then laid on after it.
 function flmCover(){for(const m of FLM)if(m.hit&&!m.ring)flmSkip.add(m.f)}
-function flmUncover(){if(!flmSkip.size)return;const A=curArea();
-  for(const m of FLM){if(!m.hit||m.ring)continue;const w=(m.x1-m.x0)*S,h=(m.y1-m.y0)*S;flmOwn=flmCanvas(flmOwn,w,h,S,m.x0,m.y0);const [c,g]=flmOwn;
-    lx=g;try{m.draw(m.f);if(A)glowSparks(A)}finally{lx=cx}
-    g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='destination-out';g.drawImage(m.mk[0],0,0);
-    cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.drawImage(c,0,0,w,h,Math.round((m.x0-camX)*S),Math.round((m.y0-camY)*S),w,h);cx.restore()}}
-const flmIn=(x,y)=>{for(const m of FLM)if(m.hit&&!m.ring&&x>=m.x0&&x<m.x1&&y>=m.y0&&y<m.y1)return true;return false}; // a spark in a covered flame's box goes with that flame
+function flmUncover(){} // FPS9: flames are drawn in the sort now (flmDraw), so there is nothing left to lay on
 // Takes the ring's dots somebody stands on out of the list that gets lit. A shadow (half see-through) doesn't count as somebody.
 // PASS2 (owner OK'd Dec 16): the build-up as three small marks floating by your character, lighting up one at a time,
 // each class its own shape: Cleric a star of Grace, Shadow Knight a blood drop, Paladin a shield, Bard a note.

@@ -8,7 +8,7 @@ const CHANGES=[
     'Brother Malrec: his circling fires now burn you when they touch you (stand inside his ring or outside it), and they no longer pass through his robe.',
     'Brother Malrec\'s Ash Bolt is now a fireball thrown from his sleeve: he casts it at you from across the room, and it flies and hits when it reaches you. Interrupt the cast to stop it.',
     'Brother Malrec: from half health his fires spin faster, with a flare as his second pair of arms tears out; his sweeps across the room are a little slower, so they\'re easier to read.',
-    'Brother Iris\'s room runs smoother on phones: the candles and fires around him no longer slow the game down when someone stands in front of them.',
+    'Brother Iris\'s room and the Ruined Chapel run smoother on phones: candles no longer slow the game down when someone stands in front of them.',
     'Town 1: the blacksmith now smelts blue and pink gear: walk up to him and he gives more dust than breaking it down yourself, plus copper (pinks pay the most). One button smelts every blue and pink in your bags; starred and enchanted gear stays put.',
     'On a computer: right-click or double-click an item to wear it, drag it onto its slot (or off a slot back to your bags), and the item you\'re wearing shows right underneath to compare. Right-click sells while a shop is open.',
     'On a computer, your horse is now on X (was H), and the Mount button shows the key.',
