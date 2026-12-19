@@ -1247,9 +1247,9 @@ const offCard=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.heigh
 // effects): the ring's cover now stays on the graphics card like the sprites drawn into it, and is laid over the ring's dots
 // there (ringCover), so no sprite is copied off the card and nothing is read back.
 const onCard=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')]};
-const FLM=[],flmPool=[],flmHits=[],flmSkip=new Set();let flmOwn=offCard(1,1);
+const FLM=[],flmPool=[],flmHits=[],flmSkip=new Set();let flmOwn=onCard(1,1);
 // A small picture of at least w x h, wiped, drawing in world pixels enlarged k times from the world spot (x0, y0).
-function flmCanvas(P,w,h,k,x0,y0){let [c,g]=P||offCard(w,h);if(c.width<w||c.height<h){c.width=Math.max(c.width,w);c.height=Math.max(c.height,h)}
+function flmCanvas(P,w,h,k,x0,y0){let [c,g]=P||onCard(w,h);if(c.width<w||c.height<h){c.width=Math.max(c.width,w);c.height=Math.max(c.height,h)}
   g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=false;g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,-x0*k,-y0*k);return P||[c,g]}
 // The flames on screen this frame, each a box in world pixels with its sort line and the way to draw it alone.
 function flmMarkers(A){FLM.length=0;flmSkip.clear();
@@ -1279,18 +1279,21 @@ function offCopy(q){if(!(q instanceof HTMLCanvasElement)||q._offCard)return q;if
       x[k]=function(...b){q._cpu=null;return d.value.apply(this,b)}}
     for(const k of['width','height']){const d=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,k);Object.defineProperty(q,k,{get(){return d.get.call(this)},set(v){q._cpu=null;d.set.call(this,v)},configurable:true})}}
   return c}
-// A tree's or building's picture, copied once to keep off the card.
-function coverPic(e){const o=e.prop?e:e.tree;if(o._off)return o._off;const c=e.tree.c,w=e.prop?e.w:c.width,h=e.prop?e.h:c.height,[q,g]=offCard(w,h);g.drawImage(c,e.prop?e.sx:0,e.prop?e.sy:0,w,h,0,0,w,h);return o._off=q}
 // Draw one sorted entry, and into the cover of every flame or ring it stands in front of.
 function flmDraw(e,draw){if(!FLM.length){draw();return}
   const tr=!!e.tree,y=e.prop?e.y-5:tr?e.y:sortY(e),/* a sorted prop (HB3) never hides the flame it carries */lo=e===player&&leapOff(e)||{dx:0,dy:0},/* a Monk's leap is drawn back toward its start */
     bx0=tr?e.b[0]:Math.floor(e.x)-48+Math.min(0,lo.dx),by0=tr?e.b[1]:Math.floor(e.y)-96+Math.min(0,lo.dy),bx1=tr?e.b[2]+1:Math.floor(e.x)+48+Math.max(0,lo.dx),by1=tr?e.b[3]+1:Math.floor(e.y)+16+Math.max(0,lo.dy);
   flmHits.length=0;for(let i=0;i<FLM.length;i++){const m=FLM[i];if(y>m.by&&m.x1>bx0&&m.x0<bx1&&m.y1>by0&&m.y0<by1)flmHits.push(m)}
   if(!flmHits.length){draw();return}
-  for(const m of flmHits)if(!m.hit){m.hit=1;const k=m.ring?1:S;m.mk=flmCanvas(m.mk||(m.ring?onCard(1,1):null),(m.x1-m.x0)*k,(m.y1-m.y0)*k,k,m.x0,m.y0)}
-  if(tr){draw();const c=coverPic(e);for(const m of flmHits){const g=m.mk[1];g.globalAlpha=e.still||e.a==null?1:e.a;g.drawImage(c,e.px,e.py);g.globalAlpha=1}return}
+  for(const m of flmHits)if(!m.hit){m.hit=1;const k=m.ring?1:S;m.mk=flmCanvas(m.mk||onCard(1,1),(m.x1-m.x0)*k,(m.y1-m.y0)*k,k,m.x0,m.y0)}
+  if(tr){draw();const c=e.tree.c;for(const m of flmHits){const g=m.mk[1];g.globalAlpha=e.still||e.a==null?1:e.a;if(e.prop)g.drawImage(c,e.sx,e.sy,e.w,e.h,e.px,e.py,e.w,e.h);else g.drawImage(c,e.px,e.py);g.globalAlpha=1}return}
   const main=lx;teeTo.length=0;teeTo.push(main);for(const m of flmHits)teeTo.push(m.mk[1]);
   lx=teeLx;try{draw()}finally{lx=main;for(let i=1;i<teeTo.length;i++)teeTo[i].globalAlpha=1}}
+// FPS8 (owner's v0.774 report, Dec 19: Brother Iris's room 29-33 fps in his fight, "flames" 11-15 ms a frame of ~20): the flame
+// covers were still kept off the graphics card, so every candle someone stood in front of made the phone copy pictures off the card
+// and back, every frame (Iris is big and stands among his candles). Like the ring's cover (FPS7), they now stay on the card: the
+// sprites and trees go in as they are, nothing is copied or read back. flmCanvas makes on-card pictures; coverPic and offCopy are
+// no longer used by the flames.
 // After the lighting: the covered flames. Before drawGlows (which leaves them out, flmSkip), then laid on after it.
 function flmCover(){for(const m of FLM)if(m.hit&&!m.ring)flmSkip.add(m.f)}
 function flmUncover(){if(!flmSkip.size)return;const A=curArea();
