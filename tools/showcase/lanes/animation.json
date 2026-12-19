@@ -3,13 +3,13 @@
  "title": "Art lane",
  "clips": [
   {
-   "file": "v0.745-prior8-hit-nowade.mp4",
+   "file": "v0.745-prior8-hit-nowade.gif",
    "title": "IN GAME: The Prior without the stray water box",
-   "version": "v0.745",
+   "version": "v0.750",
    "date": "2026-12-19",
    "lane": "animation",
    "tag": "In the game: the Drowned Prior",
-   "note": "Your note: his water looked wrong. The game drew its usual knee-deep water patch over anyone standing in the flood. On him it showed as a dark box across his robe, and when he lurched it stayed behind. He doesn't get that patch any more: his own pool and wet hem are already in his pictures. Same swings as before, from four sides. You said the hit lands well enough from every side, so this is the last change on him for now."
+   "note": "Your note: his water looked wrong. The game drew its usual knee-deep water patch over anyone standing in the flood. On him it showed as a dark box across his robe, and when he lurched it stayed behind. He doesn't get that patch any more: his own pool and wet hem are already in his pictures. Same swings as before, from four sides. You said the hit lands well enough from every side, so this is the last change on him for now. Now a GIF: the video version smeared colours at the edges (that was the brown and green you saw at the bottom), a GIF shows the game's pixels exactly."
   },
   {
    "version": "v0.656",
