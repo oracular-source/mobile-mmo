@@ -148,6 +148,8 @@ def sheet():
         save(M.done(), f'{OUT}/{k}.mp3', -22); print(k, flush=True)
 GT = 'A4:1 D5:1 F5:1 | E5:2 D5:1 | Db5:2 F5:1 | Bb4:3 | A4:1 D5:1 F5:1 | G5:1.5 F5:.5 E5:1 | D5:1 Bb4:1 G4:1 | A4:2 C#5:1'
 GT2 = 'A4:1 D5:1 F5:1 | E5:2 D5:1 | Db5:2 F5:1 | Bb4:3 | A4:1 D5:1 F5:1 | G5:1.5 F5:.5 D5:1 | C#5:1.5 D5:.5 E5:1 | D5:2.5 r:.5'
+BASSV = 1. # the low pluck; round 5 .7 so it doesn't grow when the tune comes down
+LEADV = 1. # how loud the tune is against the band; Toy Box round 5 uses .63 (-4 dB)
 ROOM = 1. # how much reverb; Toy Box round 4 uses less (owner: the notes stack into a ring)
 SCALE = [2, 4, 5, 7, 9, 10, 1] # D minor with the raised 7th (C#), the graveyard's notes
 def step(m, k): # move m by k steps along the scale (k=-2 is a third below)
@@ -174,7 +176,7 @@ def grave(pal='old', prod=False, name='graveyard-1min'):
     A = bars('D3 A3 D4 F4 | D3 A3 D4 E4 | Bb2 F3 Db4 F4 | Bb2 F3 Db4 F4 | D3 A3 D4 F4 | G2 D3 Bb3 E4 | Eb3 Bb3 D4 G4 | A2 E3 C#4 G4')
     A2 = bars('D3 A3 D4 F4 | D3 A3 D4 E4 | Bb2 F3 Db4 F4 | Bb2 F3 Db4 F4 | D3 A3 D4 F4 | G2 D3 Bb3 D4 | A2 E3 C#4 G4 | D3 A3 D4 F4')
     def lead(t0, txt, inst, vel, pan=0., shift=0, rev=.35):
-        b = 0
+        vel *= LEADV; b = 0 # the tune sits level with the band, not on top (owner, Dec 18 21:33)
         for m, l in ornament(txt):
             if m is not None: M.play(t0 + b * spb, inst, (num(m) if isinstance(m, str) else m) + shift, l * spb * .92, vel * (1.12 if b % 3 == 0 else 1), pan, rev)
             b += l
@@ -189,7 +191,7 @@ def grave(pal='old', prod=False, name='graveyard-1min'):
     def oompah(t0, ch, bass=.42, chord=.2, drum=0.):
         for i, c in enumerate(ch):
             N = [num(x) for x in c]; tt = t0 + i * bar; r = N[0] - (12 if N[0] >= 45 else 0)
-            M.play(tt, P['bass'], r, spb * .9, bass, -.15, .25)
+            M.play(tt, P['bass'], r, spb * .9, bass * BASSV, -.15, .25)
             for b in (1, 2): [M.play(tt + b * spb, P['chord'], x, spb * .7, chord * .75, .35, .35) for x in N[2:4]]
             if drum: M.play(tt, P.get('drum', 'frame'), 0, .3, drum * .8, 0, .2)
     def arp(t0, ch, inst, vel, pan=-.4, up=12): # six eighths a bar, up and back: 1 5 8 10 8 5
@@ -199,19 +201,22 @@ def grave(pal='old', prod=False, name='graveyard-1min'):
                 M.play(tt + k * spb / 2, inst, m, spb * .45, vel * .7 * (1.15 if k == 0 else 1), pan, .4)
     I = bars('D3 A3 D4 F4 | D3 A3 D4 E4 | D3 A3 D4 F4 | A2 E3 C#4 G4')
     # 1. intro, 4 bars: kalimba broken chords, a low pluck on each 1, one chime
-    arp(t, I, P['arp'], .32, .3, 12); [M.play(t + i * bar, P['bass'], num(c[0]) - 12, spb, .35, -.15, .3) for i, c in enumerate(I)]
+    arp(t, I, P['arp'], .32, .3, 12); [M.play(t + i * bar, P['bass'], num(c[0]) - 12, spb, .35 * BASSV, -.15, .3) for i, c in enumerate(I)]
     M.play(t, P.get('bell', 'chime'), 74, 3, .16, -.4, .6); t += 4 * bar
     # 2. the tune, 8 bars: dulcimer, ornamented; oom-pah-pah under it; a soft drum on 1
     lead(t, GT, P['lead'], .6, .1); oompah(t, A, drum=.22); t += 8 * bar
     # 3. the second tune, 8 bars: dulcimer with the ocarina a third below it; harpsichord broken chords fill the gaps
     lead(t, GT2, P['lead'], .55, .15); third(t, GT2, P['third'], .24, -.2, A2); oompah(t, A2, .38, .14, .24); arp(t, A2, P['arp2'], .17, -.45)
-    M.play(t, 'choir', 62, 8 * bar, .05, .3, .7); t += 8 * bar
+    for i, c in enumerate(A2): # the pad follows the chords bar by bar instead of holding one note (it droned)
+        N = [num(x) for x in c]; M.play(t + i * bar, 'choir', N[2], bar * .96, .045, .3, .7); M.play(t + i * bar, 'choir', N[3], bar * .96, .035, -.3, .7)
+    t += 8 * bar
     marks['break'] = t
     # 4. breakdown, 6 bars: only kalimba on the beats, a held choir, soft timpani on 1, chimes with the four notes. Still a pulse.
     for i in range(6):
         tt = t + i * bar; [M.play(tt + b * spb, P['arp'], m, .4, .3 if b == 0 else .2, .3, .4) for b, m in ((0, 57), (1, 64), (2, 61))]
         M.play(tt, 'timpani', 45, 1.2, .22, 0, .4)
-    M.play(t, 'choir', 57, 6 * bar, .07, .3, .7); M.play(t, 'choir', 64, 6 * bar, .05, -.3, .7)
+    for i, m in enumerate((69, 67, 65, 62, 64, 61)): # in the breakdown the pad walks with the chimes' four notes, an octave down
+        M.play(t + i * bar, 'choir', m - 12, bar * .96, .06, .3, .7); M.play(t + i * bar, 'choir', 57 if m != 67 else 55, bar * .96, .035, -.3, .7)
     M.line(t, spb, 'A5:3 | G5:3 | F5:3 | D5:3 | E5:3 | C#5:3', P.get('bell', 'chime'), .34, .3, .65); t += 6 * bar
     marks['home'] = t
     # 5. home, 8 bars, the fullest part: the tune on lute with the dulcimer an octave up, broken chords, oom-pah-pah, drum on 1 and 3
@@ -254,6 +259,9 @@ def toy3():
 def toy4():
     global ROOM
     ROOM = .55; grave('toybox2', True, 'graveyard-toybox4')
+def toy5():
+    global ROOM, LEADV, BASSV
+    ROOM, LEADV, BASSV = .55, .63, .7; grave('toybox2', True, 'graveyard-toybox5')
 def styles():
     grave('ours', True, 'graveyard-C2')
     for k in ('toybox', 'synth', 'noir'): grave(k, True, f'graveyard-{k}')
@@ -261,4 +269,4 @@ def abc():
     grave('ours', False, 'graveyard-A'); grave('old', True, 'graveyard-B'); grave('ours', True, 'graveyard-C')
     for k in INST2:
         M = Mix(9.5); M.line(.2, .66, PHRASE, k, .75, 0, .35, -12 if k == 'muted' else 0); save(M.done(), f'{OUT}/{k}.mp3', -25)
-if __name__ == '__main__': {'sheet': sheet, 'grave': grave, 'abc': abc, 'styles': styles, 'toy2': toy2, 'toy3': toy3, 'toy4': toy4}[sys.argv[1]]()
+if __name__ == '__main__': {'sheet': sheet, 'grave': grave, 'abc': abc, 'styles': styles, 'toy2': toy2, 'toy3': toy3, 'toy4': toy4, 'toy5': toy5}[sys.argv[1]]()
