@@ -3,16 +3,39 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.736",
+   "date": "2026-12-19",
+   "lane": "art2",
+   "tag": "Draft: town stone pass (Town 1)",
+   "file": "v0.736-cob3-t.gif",
+   "title": "DRAFT: Town 1 stone round 3, the square",
+   "note": "Round 2's big calm stones, the direction you said was on track, now with some flair. About one stone in six has a story: some are cracked across, split in two, or chipped at a corner, and a few are a shade darker or lighter. Moss creeps along the joints at the edges and in a few damp patches, and the odd stone has sunk away, showing dirt and a blade of grass. The new grass and dirt surround the square. 'today' is the live town. Draft only, true brightness.",
+   "ask": [
+    "1. Town stone round 3: is this the right amount of flair? If yes, it goes live in Town 1 with the new grass and the bank forecourt, then on the rest of the town's stone. Recommendation: yes",
+    "2. Moss and sunken stones: keep, fewer, or more? Recommendation: keep"
+   ]
+  },
+  {
+   "version": "v0.736",
+   "date": "2026-12-19",
+   "lane": "art2",
+   "tag": "Draft: town stone pass (Town 1)",
+   "file": "v0.736-cob3-k.gif",
+   "title": "DRAFT: Town 1 stone round 3, up to the bank",
+   "note": "The bank's stone forecourt with the same flair. Draft only, true brightness."
+  },
+  {
    "version": "v0.734",
    "date": "2026-12-19",
    "lane": "art2",
    "tag": "Draft: town stone pass (Town 1)",
    "file": "v0.734-cob2-square.gif",
-   "title": "DRAFT: Town 1 stone round 2, the square",
-   "note": "Round 2 after your note that round 1 was too hectic. Big worn paving stones now, about four times the size of round 1's. The joints are only a little darker than the stone, the tones sit close together, and the wear comes in big soft patches, so nothing is busy. The new grass and dirt from the crossroads are on around the square in this draft too, so you can see them next to the stone. 'today' is the live town. Draft only, at true brightness.",
+   "title": "DRAFT (round 2): Town 1 stone round 2, the square",
+   "note": "Round 2 after your note that round 1 was too hectic. Big worn paving stones now, about four times the size of round 1's. The joints are only a little darker than the stone, the tones sit close together, and the wear comes in big soft patches, so nothing is busy. The new grass and dirt from the crossroads are on around the square in this draft too, so you can see them next to the stone. 'today' is the live town. Draft only, at true brightness. Owner, Dec 19 00:57: \"absolutely on the right track\" (the forecourt too); wants it more dynamic, some broken stones, a bit of flair. Round 3 does that.",
    "ask": [
     "1. Town stone round 2: is this calm enough, with the right stone size? If yes, it goes live with the new grass, then the rest of the town's stone. Recommendation: yes"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.734",
@@ -20,11 +43,12 @@
    "lane": "art2",
    "tag": "Draft: town stone pass (Town 1)",
    "file": "v0.734-cob2-bank.gif",
-   "title": "DRAFT: Town 1 stone round 2, up to the bank",
-   "note": "The stone now runs the bank's full width up to his steps, a forecourt joined to the square, so the entrance stands out. Before, there was only a one-tile walk to his door. The same big stones and the new grass. Draft only. True brightness.",
+   "title": "DRAFT (round 2): Town 1 stone round 2, up to the bank",
+   "note": "The stone now runs the bank's full width up to his steps, a forecourt joined to the square, so the entrance stands out. Before, there was only a one-tile walk to his door. The same big stones and the new grass. Draft only. True brightness. Owner, Dec 19 00:57: \"absolutely on the right track\" (the forecourt too); wants it more dynamic, some broken stones, a bit of flair. Round 3 does that.",
    "ask": [
     "2. The stone forecourt up to the bank: good? Recommendation: yes"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.732",

@@ -3157,7 +3157,7 @@ function g2Cob(A,types,at,d32,W,H){
   const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
   // stone tones: [top, body] per family; joints and dirt separately
   const TONE=[['#5c585f','#514d55'],['#5a565c','#4f4b52'],['#5e5a60','#534f57'],['#5c5753','#514c49'],['#585a60','#4d4f55']].map(t=>t.map(pack));
-  const WORN=[pack('#69656a'),pack('#5c585e')],JOINT=pack('#3a373d'),JOINT2=pack('#403d43'),DIRT=[pack('#4b3d30'),pack('#433629')],MOSS=[pack('#2f3a26'),pack('#36432b')];
+  const WORN=[pack('#69656a'),pack('#5c585e')],DARKT=[pack('#4e4a50'),pack('#433f46')],LIGHTT=[pack('#68646a'),pack('#5d5960')],JOINT=pack('#3a373d'),JOINT2=pack('#403d43'),DIRT=[pack('#4b3d30'),pack('#433629')],MOSS=[pack('#2f3a26'),pack('#36432b')];
   const N=W*H,notF=new Uint8Array(N);for(let i=0;i<N;i++)if(at[i]!==fi)notF[i]=1;
   const dE=g2Dist(notF,W,H,20);
   const big=noiseGrid(W+64,H+64,40,861),mid=noiseGrid(W+64,H+64,12,862);
@@ -3173,9 +3173,15 @@ function g2Cob(A,types,at,d32,W,H){
       const h1=ah(id,3,865),h2=ah(id,5,866);
       if(h1<thin*thin*0.25){d32[i]=(thin>0.5&&mid(x,y)>0.5?MOSS:DIRT)[0];continue} // only at the very edge: a stone gone
       const corner=(sx===0||sx===w-1)&&(ry===0||ry===RH-2);
-      if(ry===RH-1||sx===w||corner){d32[i]=(thin>0.4&&mid(x+9,y)>0.6)?MOSS[0]:JOINT2;continue}
-      const t=TONE[Math.floor(h2*TONE.length)],wear=big(x,y*1.4)>0.6&&thin<0.2;
-      const c=wear?WORN:t;d32[i]=ry===0?c[0]:c[1];
+      if(ry===RH-1||sx===w||corner){d32[i]=(thin>0.4&&mid(x+9,y)>0.6)||(mid(x+31,y*1.3)>0.74&&big(x+5,y)<0.45)?MOSS[(x+y)&1]:JOINT2;continue} // moss in the joints: at the edge, and in a few damp patches
+      // Round 3 flair (owner, Dec 19 00:57: "more dynamic ... some broken ... nothing too crazy"): one stone in ~6 has a story.
+      const h3=ah(id,9,867),cx=Math.round(w*(0.3+ah(id,11,868)*0.4));
+      if(h3<0.05&&ry>=1&&ry<=RH-3&&(sx===cx+((ry*2)>>2)-1||sx===cx+((ry*2)>>2))&&sx<w-1){d32[i]=JOINT2;continue} // cracked across
+      if(h3>=0.05&&h3<0.08&&sx===Math.floor(w/2)){d32[i]=JOINT2;continue}                                         // split in two
+      if(h3>=0.08&&h3<0.12&&sx>=w-3&&ry>=RH-4){d32[i]=sx===w-3||ry===RH-4?JOINT2:DIRT[0];continue}               // a chipped corner
+      if(h3>=0.12&&h3<0.135&&thin<0.3){d32[i]=ry===RH-2&&mid(x,y)>0.5?MOSS[1]:DIRT[(x+y)&1];continue}            // sunk away: dirt, a blade of grass
+      const t=h3>=0.135&&h3<0.17?DARKT:h3>=0.17&&h3<0.2?LIGHTT:TONE[Math.floor(h2*TONE.length)],wear=big(x,y*1.4)>0.6&&thin<0.2;
+      const c=wear&&t!==DARKT?WORN:t;d32[i]=ry===0?c[0]:c[1];
       if(ry===RH-2&&sx>=1)d32[i]=JOINT2===0?0:(wear?WORN[1]:t[1])}}}
 function g2Road(A,types,at,d32,W,H){
   if(!g2RoadOn(A))return;const ri=types.indexOf('road'),pi=types.indexOf('dirt_path');if(ri<0&&pi<0)return;
