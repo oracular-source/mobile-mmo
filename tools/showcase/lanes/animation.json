@@ -3,11 +3,11 @@
  "title": "Art lane",
  "clips": [
   {
-   "version": "v0.777",
+   "version": "v0.779",
    "date": "2026-12-19",
    "lane": "animation",
    "tag": "Boss: Malrec fight",
-   "file": "v0.777-malrec11-flow-first-half.mp4",
+   "file": "v0.779-malrec11-flow-first-half.mp4",
    "title": "DRAFT: Malrec's fires as a flow, first half",
    "note": "Your idea: instead of circling at his robe and sweeping now and then, the two fires keep breathing out across the room and back in, together, on a steady beat: 1.6 s home, 3 s out, a short hold, 3 s back (about 8 s a breath). While they're out, it's safe up close for melee; while they're home, ranged gets a breather. They go round a little slower when far out so you can step between them. The big Ring of Fire breath stays as the peak (here at 14 s). 20 s, true light, 3x. A video, not a GIF, because it's long and the pixels aren't the point. Draft only: the game is unchanged (try it with ?malflow).",
    "ask": [
@@ -16,11 +16,11 @@
    ]
   },
   {
-   "version": "v0.777",
+   "version": "v0.779",
    "date": "2026-12-19",
    "lane": "animation",
    "tag": "Boss: Malrec fight",
-   "file": "v0.777-malrec11-flow-second-half.mp4",
+   "file": "v0.779-malrec11-flow-second-half.mp4",
    "title": "DRAFT: Malrec's fires as a flow, second half",
    "note": "The same breath, quicker after the arms tear out: 0.9 s home, 2.2 s out, 2.2 s back (about 5.6 s). The big Ring of Fire breath comes about every 16 s here (22 s in the first half). 12 s, true light, 3x.",
    "ask": [

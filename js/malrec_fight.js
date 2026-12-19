@@ -26,9 +26,10 @@ const MFT={ // light balance by feel (owner: "you do a light balance"); his dama
   // the two fires breathe out across the room and back in, together, on a steady beat; the second half the same beat, quicker.
   // Melee gets the near side while they're out, ranged a breather while they're home. Ring of Fire stays as the rarer big breath.
   // Draft: only with ?malflow (or MFT.flow.on=1) until he OKs it.
-  flow:{on:/[?&]malflow\b/.test(location.search)?1:0,
-    p1:{home:1.6,out:3.0,hold:0.5,back:3.0,far:76,lap:3.4,x:0.35,r:10,cd:1.0}, // seconds; about 8 s a breath
-    p2:{home:0.9,out:2.2,hold:0.3,back:2.2,far:76,lap:2.7,x:0.35,r:10,cd:1.0}, // about 5.6 s a breath
+  flow:{on:/[?&]malflow=0\b/.test(location.search)?0:1, // live (owner, Dec 19 16:18: "this looks good"); ?malflow=0 = the old circling
+    sqF:0.85, // out on a breath the near half of the ring rounds out (0.85 of its width, was ~0.62) so it reaches a caster standing at spell range (80) in front of him as well as to the sides; the far half stays flat (the altar wall is right behind him)
+    p1:{home:1.6,out:3.0,hold:0.5,back:3.0,far:84,lap:3.4,x:0.35,r:10,cd:1.0}, // seconds; about 8 s a breath. far 84 (+10 hit) catches a caster at spell range (80) to his sides; 84 x 0.85 = 71 (+10) in front (owner Dec 19 16:18: far enough to threaten a caster, not so far it's harmless)
+    p2:{home:0.9,out:2.2,hold:0.3,back:2.2,far:84,lap:2.7,x:0.35,r:10,cd:1.0}, // about 5.6 s a breath
     every:[22,16]}, // the big Ring of Fire breath: first half / second half
   steer:0, // MALREC10: his swing no longer steers a circling fire onto you (the shot from his cuff is the attack now, and circling fires burn on their own)
   wind:{w:0.75}, // the throw: how wide (radians round his circle) the bulge out to you is
@@ -122,7 +123,8 @@ function malAng(F,i){const p=i>>1;return(i&1?Math.PI-F.a[p]:F.a[p])+(F.off?F.off
 // bulges out at you any more: his basic attack is a fireball from a sleeve). The first two drop out of his top cuffs as his
 // fires catch in the entrance; the half-health pair drop out of the lower cuffs. Positions only matter to the game during
 // a sweep (the hit test), where none of this applies.
-function malOrb(m,F,i){const p=i>>1,a=malAng(F,i),r=F.r[p],h0=9;let o={x:m.x+r*Math.cos(a),y:m.y+2+r*malSq(r)*Math.sin(a),h:h0+(8-h0)*F.drop};
+function malOrb(m,F,i){const p=i>>1,a=malAng(F,i),r=F.r[p],h0=9,sn=Math.sin(a);let sq=malSq(r);if(MFT.flow.on&&!F.mv&&sn>0)sq+=(MFT.flow.sqF-sq)*(F.flk||0); // the flow's near half reaches casters in front of him (MALREC11)
+  let o={x:m.x+r*Math.cos(a),y:m.y+2+r*sq*sn,h:h0+(8-h0)*F.drop};
   const mix=(u,q)=>({x:o.x+(u.x-o.x)*q,y:o.y+(u.y-o.y)*q,h:o.h+(u.h-o.h)*q}),cuff=(P,s)=>({x:m.x+s*P[0],y:m.y+2,h:2-P[1]}),sd=i&1?1:-1;
   if(!p&&m.ent&&F.fire<0.999)o=mix(cuff(MALREC8.pts.top,sd),1-F.fire); // out of the top cuffs
   if(p&&F.p2<MFT.turn.orbs+0.95)o=mix(cuff(MALREC8.pts.low,sd),1-malEase((F.p2-MFT.turn.orbs-0.5)/0.45)); // out of the lower cuffs
