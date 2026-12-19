@@ -3,6 +3,15 @@
  "title": "Code lane",
  "clips": [
   {
+   "version": "v0.686",
+   "date": "2026-12-18",
+   "lane": "code",
+   "tag": "Bosses",
+   "file": "v0.686-toll-break.gif",
+   "title": "The toll breaks on cover",
+   "note": "Your note: the shockwave now smashes into the pillar and the fallen bell in a burst of stone dust and leaves a gap behind each, so you can see where you're safe. No COVER word any more. It still passes straight through people."
+  },
+  {
    "version": "v0.684",
    "date": "2026-12-18",
    "lane": "code",

@@ -740,22 +740,33 @@ function tollRing(m){
   // The bell's ring knocks the hands back down (finale: the safe spot is mid range, slowed but not stunned).
   for(let i=hands.length-1;i>=0;i--)hands.splice(i,1);player.mireT=0}
 // Each tick: has the ring's line reached you yet? Each phone checks its own player (multiplayer), once per wave.
-// Cover (owner, Dec 18: the hop is gone; "give the place some cover"): something heavy between the bell and you takes the
-// toll for you: a stone pillar or wall, the fallen bell, the bell mould. Checked along the floor from where he rang to your
-// feet; the ends are skipped so standing hard against the pillar still counts. Returns what hid you, or ''.
-const TOLL_COVER={fallen_bell:'fallen bell',bell_mold:'bell mould'};
-function tollCover(r,p){const A=typeof curArea==='function'?curArea():null;if(!A)return '';
-  const dx=p.x-r.x,dy=p.y-r.y,L=Math.hypot(dx,dy);if(L<24)return '';
-  const box=A.objs.filter(o=>TOLL_COVER[o.kind]).map(o=>{const X=o.x*T+(o.ox||0),Y=o.y*T;return[X+3,Y+4,X+o.w*T-3,Y+o.h*T,TOLL_COVER[o.kind]]});
-  for(let s=14;s<L-5;s+=3){const x=r.x+dx*s/L,y=r.y+dy*s/L,tx=Math.floor(x/T),ty=Math.floor(y/T);
-    if(tx>=0&&ty>=0&&tx<A.w&&ty<A.h){const t=AREA_TILES[A.rows[ty][tx]];if(t&&t.tags.indexOf('wall')>=0)return t.name==='pillar'?'pillar':'wall'}
-    for(const b of box)if(x>=b[0]&&x<b[2]&&y>=b[1]&&y<b[3])return b[4]}
-  return ''}
-function tollWave(r){if(!r.rung&&r.t>=0){r.rung=1;sfxToll(r)} // sound: the bell, as the clapper hits (his last toll too, on every phone)
+// Cover (owner, Dec 18: the hop is gone; "give the place some cover"; 19:48: "the cover breaks the visual ... it goes
+// through a person, but not a wall"): something heavy between the bell and you takes the toll: a stone pillar or wall, the
+// fallen bell, the bell mould. People don't. tollShade works out once per ring, for TOLL_RAYS directions round the bell,
+// how far the floor line runs before something heavy stops it (r.cut); the ring is drawn only inside that (a gap opens
+// behind a pillar) and you're safe where your feet are past it. r.hits: where it smashes into cover, for the dust.
+const TOLL_COVER={fallen_bell:'fallen bell',bell_mold:'bell mould'},TOLL_RAYS=256;
+function tollShade(r){if(r.cut)return r;const A=typeof curArea==='function'?curArea():null,cut=new Float32Array(TOLL_RAYS).fill(1e9),what=new Array(TOLL_RAYS).fill('');r.cut=cut;r.what=what;r.hits=[];if(!A)return r;
+  const box=A.objs.filter(o=>TOLL_COVER[o.kind]).map(o=>{const X=o.x*T+(o.ox||0),Y=o.y*T;return[X+3,Y+4,X+o.w*T-3,Y+o.h*T,TOLL_COVER[o.kind]]}),grp={};
+  for(let a=0;a<TOLL_RAYS;a++){const an=a/TOLL_RAYS*6.283,c=Math.cos(an),sn=Math.sin(an)*0.6;
+    for(let R=14;R<=TOLL.slowR+6;R+=2){const x=r.x+c*R,y=r.y+sn*R,tx=Math.floor(x/T),ty=Math.floor(y/T);let w='',key='';
+      if(tx<0||ty<0||tx>=A.w||ty>=A.h)break;const t=AREA_TILES[A.rows[ty][tx]];
+      if(t&&t.tags.indexOf('wall')>=0){w=t.name==='pillar'?'pillar':'wall';key=w==='pillar'?tx+','+ty:''}
+      else for(const b of box)if(x>=b[0]&&x<b[2]&&y>=b[1]&&y<b[3]){w=b[4];key=b[0]+','+b[1];break}
+      if(w){cut[a]=R;what[a]=w;if(key){const g=grp[key]||(grp[key]={n:0,x:0,y:0,R:1e9});g.n++;g.x+=x;g.y+=y;g.R=Math.min(g.R,R)}break}}}
+  for(const k in grp){const g=grp[k];r.hits.push({x:g.x/g.n,y:g.y/g.n,R:g.R})}
+  return r}
+const tollRay=(r,p)=>((Math.round(Math.atan2((p.y-r.y)/0.6,p.x-r.x)/6.283*TOLL_RAYS)%TOLL_RAYS)+TOLL_RAYS)%TOLL_RAYS;
+function tollCover(r,p){tollShade(r);const a=tollRay(r,p),d=floorDist(r,p);return d>r.cut[a]?r.what[a]:''}
+// The smash (looks only, Math.random so the sim's rolls don't move): stone dust and chips thrown back off the face it hit.
+function tollSmash(r,rad){tollShade(r);r.hits.forEach(h=>{if(h.done||rad<h.R)return;h.done=1;const ux=(h.x-r.x),uy=(h.y-r.y),L=Math.hypot(ux,uy)||1;
+  for(let i=0;i<30;i++){const sp=20+Math.random()*45;parts.push({x:h.x+(Math.random()-0.5)*10,y:h.y-1-Math.random()*6,vx:-ux/L*sp*0.5+(Math.random()-0.5)*40,vy:-uy/L*sp*0.4-10-Math.random()*20,t:0,life:0.35+Math.random()*0.5,col:i%3?'#b8ad98':'#fff2cc'})}})}
+function tollWave(r){if(!r.rung&&r.t>=0){r.rung=1;sfxToll(r)}
+  if(r.t>=0)tollSmash(r,Math.min(TOLL.slowR,r.t*TOLL.spd)); // sound: the bell, as the clapper hits (his last toll too, on every phone)
   const m=r.toll;if(!m||r.hit||player.dead)return;const d=floorDist(r,player),rad=Math.min(TOLL.slowR,r.t*TOLL.spd),was=r.rad||0;r.rad=rad;
   if(d<was-3){r.hit=true;log('You slip past the toll\'s shockwave.','#9fb8e0');return} // you got inside the ring without it crossing you (a blink, a hop)
   if(rad<d&&rad<TOLL.slowR)return;r.hit=true;
-  const cov=d<=TOLL.slowR&&tollCover(r,player);if(cov){floatText(player.x,player.y-30,'COVER','#7dffa6',true);log('You duck behind the '+cov+' and the toll breaks on it.','#7dffa6','main');return} // Dec 18: cover, not a hop
+  const cov=d<=TOLL.slowR&&tollCover(r,player);if(cov){log('You duck behind the '+cov+' and the toll breaks on it.','#7dffa6','main');return} // Dec 18: cover, not a hop
   if(d>TOLL.slowR){log('The toll rolls past. You were far enough away.','#9fb8e0');return}
   const base=(m.def.dmg+m.def.dmgl*m.lv)*TOLL.x*finX(m);
   if(d<=TOLL.stunR&&!r.last){const s=(TOLL.stunMax-(TOLL.stunMax-TOLL.stunMin)*(d/TOLL.stunR))*((wornTrick('stun')||{}).stun||1); /* Bellringer's Band */player.stunT=s;player.cast=null;

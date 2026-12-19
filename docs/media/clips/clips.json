@@ -21975,5 +21975,14 @@
   "file": "v0.684-toll-cover.gif",
   "title": "Hiding from the Bellringer's toll",
   "note": "Hopping is gone. While he winds up, you step behind one of the two new stone pillars in his foundry; the shockwave breaks on it (COVER) and you're not slowed or hurt. The fallen bell and the bell mould work too."
+ },
+ {
+  "version": "v0.686",
+  "date": "2026-12-18",
+  "lane": "code",
+  "tag": "Bosses",
+  "file": "v0.686-toll-break.gif",
+  "title": "The toll breaks on cover",
+  "note": "Your note: the shockwave now smashes into the pillar and the fallen bell in a burst of stone dust and leaves a gap behind each, so you can see where you're safe. No COVER word any more. It still passes straight through people."
  }
 ]

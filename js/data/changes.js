@@ -11,7 +11,7 @@ const CHANGES=[
     "Malrec's two fireballs circle him a little faster and in opposite directions. When he attacks, one swings out through you as it comes round, then carries on circling.",
     'The start screen shows an Update button when a newer version of the game is out. Tap it to get the newest one straight away.',
     'Hopping is gone: no more Hop button or Space to hop. Bushes, the campfire and logs stop you again.',
-    "The Bellringer's toll: hide from it. Put one of the two new stone pillars in his foundry, the fallen bell or the bell mould between you and him as the shockwave rolls out, and it breaks on that instead of you.",
+    "The Bellringer's toll: hide from it. Put one of the two new stone pillars in his foundry, the fallen bell or the bell mould between you and him as the shockwave rolls out: it smashes into it in a burst of stone dust and leaves a gap behind it, so you can see where you're safe. It still goes straight through people.",
     'Monsters and pets no longer get stuck on gravestones, bushes and other small things. They find their way round to you, as you do when you tap to walk.',]},
   {date:'Dec 17',items:[
     "Malrec's arms move more calmly, and his sleeves hang more naturally.",
