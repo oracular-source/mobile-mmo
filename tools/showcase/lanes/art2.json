@@ -3,12 +3,12 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.682",
+   "version": "v0.683",
    "date": "2026-12-18",
    "lane": "art2",
    "wide": true,
    "tag": "Draft: Malrec's toss",
-   "file": "v0.682-malrec-toss-c.mp4",
+   "file": "v0.683-malrec-toss-c.mp4",
    "title": "TAKE C: he bends its path, it never stops",
    "note": "From your notes on B: the fires circle faster (1.9 seconds a lap, was 2.6), and he never grabs one. As he winds up, he picks the fire already heading most towards you and bends its path. It leaves the circle at the speed it was going, swings through you right as the hit lands, carries on round in front of him and drops back into its own place on the circle, at the circle's speed and direction, so there's no seam at either end. His arm lifts and guides it across at you. His eye no longer half-closes when he's hit (that read as a blink). Draft only.",
    "ask": [
@@ -16,12 +16,12 @@
    ]
   },
   {
-   "version": "v0.682",
+   "version": "v0.683",
    "date": "2026-12-18",
    "lane": "art2",
    "wide": true,
    "tag": "Draft: Malrec's toss",
-   "file": "v0.682-malrec-toss-c-diagonal.mp4",
+   "file": "v0.683-malrec-toss-c-diagonal.mp4",
    "title": "TAKE C, you standing low to his side",
    "note": "The same, aimed down-left.",
    "ask": []
