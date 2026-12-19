@@ -1894,13 +1894,34 @@ function drawChapelProp(g,R,o,X,Y,W,H,shadow){
       R(x+i,y+1+j,1,1,edge?AP.out:d<6&&d>1.6?AP.sigil:i<4?AP.cloth:AP.clothDk)}
     return true}
   if(k==='torn_banner'){
-    // The monks' white banner, torn down and left crumpled at the foot of the wall: pale cloth, a gold sun stitched on it.
-    shadow(X+2,Y+12,13,2);R(X+1,Y+7,14,7,AP.out);R(X+2,Y+8,12,5,'#c8c0b0');R(X+2,Y+11,12,2,'#a39c8e');R(X+5,Y+6,6,2,AP.out);R(X+6,Y+7,4,1,'#d8d0c0');
-    R(X+7,Y+9,3,2,'#c9a227');R(X+6,Y+10,1,1,'#c9a227');R(X+10,Y+10,1,1,'#c9a227');R(X+8,Y+8,1,1,'#c9a227');R(X+12,Y+12,3,1,'#5a4030');return true}
+    // The monks' white banner, torn down and left crumpled at the foot of the wall. ED1b (Dec 18, audit: it read as "a
+    // white sign with a gold triangle"): what makes a banner read at this size is its pole and its cloth, so the snapped
+    // pole lies slanted across the top (splintered at the break), the cloth hangs off it in folds (light and shadow
+    // stripes), ends in the same swallowtail cut as the cult's wall banners, with a rip up one side; a small gold sun
+    // (a dot with four rays) stitched in the middle.
+    shadow(X+1,Y+13,14,3);
+    const CL=['#d8d0c0','#c8c0b0','#a39c8e'],G='#c9a227';
+    // the cloth: columns 2..12, from under the pole (row 6/7) down to row 13; folds every few columns; swallowtail notch
+    for(let i=0;i<11;i++){const x=X+2+i,top=Y+4+(i>6?1:0),bot=Y+14-(i===4||i===6?1:i===5?2:0)-(i>8?1:0),fold=[0,1,2,1,0,0,1,2,1,0,1][i];
+      R(x,top,1,bot-top+1,AP.out);if(bot-top>1)R(x,top+1,1,bot-top-1,i===0||i===10?CL[2]:CL[fold])}
+    R(X+1,Y+5,1,8,AP.out);R(X+13,Y+7,1,5,AP.out);R(X+12,Y+10,1,2,AP.out);R(X+11,Y+12,1,1,AP.out); // edges, the rip at the side
+    R(X+6,Y+9,3,1,G);R(X+7,Y+8,1,3,G);R(X+5,Y+9,1,1,'#8a6e1c');R(X+9,Y+9,1,1,'#8a6e1c');R(X+7,Y+7,1,1,'#8a6e1c');R(X+7,Y+11,1,1,'#8a6e1c'); // the sun
+    // the pole: a dark-outlined wooden rod slanting down to the right across the cloth's top, snapped at the right end
+    for(let i=0;i<15;i++){const x=X+i,y=Y+2+(i>>2);R(x,y,1,3,AP.out);R(x,y+1,1,1,i<2?AP.woodHi:AP.wood)}
+    R(X,Y+3,1,1,AP.woodHi);R(X+15,Y+4,1,1,AP.woodHi);R(X+15,Y+6,1,1,AP.woodHi); // a knob on the end; splinters at the break
+    return true}
   if(k==='bedroll'){
-    // A cultist's bedroll: a rolled blanket with a sack for a pillow.
-    shadow(X+1,Y+12,14,2);R(X+1,Y+6,14,7,AP.out);R(X+2,Y+7,12,5,'#5a4a3c');R(X+2,Y+7,12,1,'#6e5c4a');R(X+5,Y+7,1,5,'#3e3228');R(X+10,Y+7,1,5,'#3e3228');
-    R(X+11,Y+4,5,5,AP.out);R(X+12,Y+5,3,3,'#7a6a52');return true}
+    // A cultist's bedroll. ED1b (Dec 18, audit: they read as "small brown crates"): a bedroll reads by being laid out
+    // flat and long, not stacked, with a pillow at one end and the blanket's top turned back. So: a long, low blanket
+    // (15 px) in dull red wool with one pale stripe near the foot, its top folded back in a lighter band by the pillow,
+    // a soft pale sack-pillow at the head (rounded corners), and a rumple where someone lay.
+    shadow(X,Y+12,16,2);
+    R(X+1,Y+6,15,7,AP.out);R(X,Y+7,1,5,AP.out); // outline, the head end a little rounder
+    R(X+5,Y+7,10,5,'#6a4234');R(X+5,Y+7,10,1,'#84523f');R(X+12,Y+7,1,5,'#9a8a6a');R(X+14,Y+7,1,5,'#4a2c24'); // wool, top light, stripe, foot
+    R(X+5,Y+7,2,5,'#9c6a54');R(X+7,Y+7,1,5,'#4a2c24'); // the turned-back top and its shadow line
+    R(X+9,Y+8,2,1,'#84523f');R(X+9,Y+11,3,1,'#4a2c24'); // the rumple
+    R(X+1,Y+7,3,5,'#9a8a6e');R(X+1,Y+7,1,1,AP.out);R(X+1,Y+11,1,1,AP.out);R(X+2,Y+7,2,1,'#b4a688');R(X+1,Y+11,3,1,'#7a6c54'); // the pillow
+    R(X+4,Y+7,1,5,AP.out);return true}
   if(k==='well'){
     // The courtyard well (love pass, Dec 13, owner: "doesn't look great"): drawn pixel by pixel. A ring of separate cut
     // stones seen from above at an angle (lit top-left, mortar between them), the near face in two staggered courses with
@@ -2550,13 +2571,16 @@ function drawObj(g,R,o){
     [sx-12,sx+11].forEach(x=>{R(x-1,Y-8,4,11,AP.out);R(x,Y-7,2,9,'#8a6a4a');R(x,Y-7,1,9,'#a88a64')}); // a handle at each end
     for(let i=0;i<10;i++)R(X+18+Math.floor(ah(o.x,i,61)*12),Y+13+Math.floor(ah(o.y,i,62)*3),1,1,i%2?'#c8b088':'#a89070'); // sawdust
     R(X+6,Y+13,4,2,AP.out);R(X+7,Y+13,2,1,AP.woodHi);return}
-  if(k==='log_stack'){
+  if(k==='log_stack'||k==='firewood'){
     // A woodcutters' stack left to go grey: cut ends in rows of three, two and one, bark between, moss on the top.
-    shadow(X+1,Y+13,W-2,3);
+    // firewood (ED1b, Dec 18, audit: in the foundry the grey stack read as "stone cannonballs"): the same stack, freshly
+    // cut for the melt, so the ends are warm pale wood with a brown bark rim and a darker heart, and no moss indoors.
+    shadow(X+1,Y+13,W-2,3);const F=k==='firewood',C=F?['#6a4630','#b08a5a','#c9a472','#7a5a3a','#d8b888']:[AP.out,'#9a9080','#b0a896','#7a7062','#c4bca8'];
     // round cut ends (an octagon at this size), pale wood with a darker ring and the heart in the middle
-    const end=(x,y)=>{R(x+1,y-1,6,9,AP.out);R(x-1,y+1,10,5,AP.out);R(x,y,8,7,AP.out);R(x+1,y,6,7,'#9a9080');R(x,y+1,8,5,'#9a9080');R(x+2,y+1,4,5,'#b0a896');R(x+1,y+2,6,3,'#b0a896');R(x+3,y+2,2,3,'#7a7062');R(x+2,y,4,1,'#c4bca8')};
+    const end=(x,y)=>{R(x+1,y-1,6,9,AP.out);R(x-1,y+1,10,5,AP.out);R(x,y,8,7,AP.out);if(F){R(x+1,y,6,7,C[0]);R(x,y+1,8,5,C[0])}
+      R(x+1,y+(F?1:0),6,F?5:7,C[1]);R(x+(F?1:0),y+1,F?6:8,5,C[1]);R(x+2,y+1,4,5,C[2]);R(x+1,y+2,6,3,C[2]);R(x+3,y+2,2,3,C[3]);R(x+2,y+(F?1:0),4,1,C[4])};
     [[1,6],[11,6],[21,6],[6,-1],[16,-1],[11,-8]].forEach(([x,y])=>end(X+x,Y+y));
-    R(X+10,Y-9,6,2,AP.mossHi);R(X+4,Y-2,4,1,AP.mossHi);R(X+24,Y+4,5,1,AP.mossHi);return}
+    if(!F){R(X+10,Y-9,6,2,AP.mossHi);R(X+4,Y-2,4,1,AP.mossHi);R(X+24,Y+4,5,1,AP.mossHi)}return}
   if(k==='deer_bones'){
     // The blight kills: what's left of a deer in the grey. Skull with antlers, a curl of ribs, the spine and a leg bone.
     const B=AP.bone,D=AP.boneDk;
@@ -2802,7 +2826,7 @@ const hbTop=(y0,y1,flat,half)=>flat?y0:y1-hbBand(y1-y0+1,half)+1;
 // Things that lie flat on the ground are drawn taller than 16 px in this view but have no "up" to walk behind: they block
 // their whole shape (helpers' review: coffins, open graves, fallen bells). Tables, benches and counters block their whole
 // footprint, legs and the space between them, so you can't stand under one.
-const HB_FLAT=new Set(['coffin','open_coffin','smashed_coffin','sarcophagus','pine_box','dug_grave','fresh_dig','barrow','fallen_bell','bell_mold','slab','bedroll','cot','carpet','throne','fallen_log','saw_log','log_stack','robber_remains','hunter_remains','deer_bones','skull_pile','gnaw_pile']),
+const HB_FLAT=new Set(['coffin','open_coffin','smashed_coffin','sarcophagus','pine_box','dug_grave','fresh_dig','barrow','fallen_bell','bell_mold','slab','bedroll','cot','carpet','throne','fallen_log','saw_log','log_stack','firewood','robber_remains','hunter_remains','deer_bones','skull_pile','gnaw_pile']),
   HB_TABLE=new Set(['table','feast_table','gem_table','bench','pew','chop_block','orb_stand','altar','stall','market_stall']);
 // HB3 (owner, Dec 14): "anywhere you can walk behind something, it draws in front of you, and you never look like you're
 // standing on top of something". Anything whose picture rises above the ground it blocks (hbTop, the same line the hitbox

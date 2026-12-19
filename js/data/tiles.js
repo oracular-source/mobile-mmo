@@ -95,6 +95,7 @@ foxfire      1 1 0      ground 0     -    1
 hunter_remains 2 1 0    ground 0     -    0
 saw_log      3 1 1      ground 0     -    0
 log_stack    2 1 1      ground 0     -    0
+firewood     2 1 1      ground 0     -    0
 deer_bones   2 1 0      ground 0     -    0
 camp_kit     1 1 0      ground 0     -    0
 toadstools   1 1 0      ground 0     -    0
@@ -220,7 +221,7 @@ const OBJECT_HIT = {
   // Low things on the ground: what they cover.
   hay_bale: [[0, 4, 16, 14]], trough: [[2, 4, 30, 16]], barrels: [[0, 4, 16, 16]],
   cart: [[0, 4, 28, 16]], wagon: [[8, 12, 44, 32]], fallen_log: [[0, 4, 48, 16]], saw_log: [[0, 4, 48, 16]],
-  log_stack: [[0, 4, 32, 16]], chop_block: [[0, 4, 32, 16]], gnaw_pile: [[0, 8, 32, 28]],
+  log_stack: [[0, 4, 32, 16]], firewood: [[0, 4, 32, 16]], chop_block: [[0, 4, 32, 16]], gnaw_pile: [[0, 8, 32, 28]],
   // the sinkhole (4x3 tiles) is drawn as a round pit: its cells row by row, the corners left open
   sinkhole: [[12, 0, 52, 4], [8, 4, 56, 8], [4, 8, 60, 16], [0, 16, 64, 36], [4, 36, 60, 40], [8, 40, 56, 44], [20, 44, 44, 48]],
 };

@@ -1598,9 +1598,13 @@ function renderFrame(){
       // v0.123 (owner): the wading look starts only once you're really in the water and gets deeper as you go in; a splash
       // when you step in, and a ring of ripples spreading from your legs while you're in it.
       if(dep>0&&!e._wd){e._spl=time;if(typeof ambCritter==='function')ambCritter('splash',e.x,e.y)}e._wd=dep; // and you hear it (owner, Dec 14)
-      if(dep>0){const x=Math.round(e.x),y=Math.round(e.y),fl=SA.rows[ty][tx]==='z',w=e===player?16:Math.min(26,Math.max(12,Math.round(((IMG[e.img]||{}).w||14)*0.9))),ph=Math.floor(time*5+x)%4,hh=2+Math.round(3*dep);
-        lx.fillStyle=fl?AP.flood[1]:AP.water;lx.fillRect(x-w/2,y+2-hh,w,hh);lx.fillStyle=fl?AP.floodHi:AP.waterHi;lx.fillRect(x-w/2-1+ph%2,y+2-hh,w+2,1);
-        lx.fillStyle=AP.glint;lx.globalAlpha=0.5;lx.fillRect(x-w/2-2-ph,y-1,2,1);lx.fillRect(x+w/2+ph,y-1,2,1);
+      // ED1b (Dec 18, audit: "a flat box"): the water is only as wide as the legs (13 px, inside the hero's outline, was
+      // 16 and stuck out past the body and over a pillar's foot), its bottom corners are rounded off, and it's a little
+      // see-through so the shins show dimly under it: water round your knees, not a dark box pasted over your feet.
+      if(dep>0){const x=Math.round(e.x),y=Math.round(e.y),fl=SA.rows[ty][tx]==='z',w=e===player?13:Math.min(26,Math.max(11,Math.round(((IMG[e.img]||{}).w||14)*0.8))),ph=Math.floor(time*5+x)%4,hh=2+Math.round(3*dep),x0=x-Math.floor(w/2);
+        lx.fillStyle=fl?AP.flood[1]:AP.water;lx.globalAlpha=0.82;lx.fillRect(x0,y+2-hh,w,hh-1);lx.fillRect(x0+1,y+1,w-2,1);lx.globalAlpha=1;
+        lx.fillStyle=fl?AP.floodHi:AP.waterHi;lx.fillRect(x0+(ph%2),y+2-hh,w-1,1); // the waterline across the shins, lapping
+        lx.fillStyle=AP.glint;lx.globalAlpha=0.5;lx.fillRect(x0-2-ph,y-1,2,1);lx.fillRect(x0+w+ph,y-1,2,1);
         const rt=(time*0.9+x*0.013)%1,rr=w/2+1+rt*7;lx.globalAlpha=0.45*(1-rt); // the spreading ripple ring, flattened (3/4 view)
         for(let a=0;a<20;a++){const an=a/20*6.283;lx.fillRect(Math.round(x+Math.cos(an)*rr),Math.round(y+Math.sin(an)*rr*0.35),1,1)}
         const st=time-(e._spl||-9);if(st<0.4){lx.globalAlpha=1-st/0.4; // the splash: drops thrown up and out, falling back

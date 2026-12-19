@@ -76,7 +76,8 @@ obj smashed_coffin 31 38
 obj skull_pile 12 40
 obj cobweb 14 33
 obj cobweb 31 33
-obj urn 33 40
+# ED1b (Dec 18): the urn moved off the east wall (it was half lost in the wall's edge) to a spot where it stands upright
+obj urn 31 40
 spawn skeleton 14 16 38
 spawn corpse 14 17 40
 spawn skeleton 14 22 35

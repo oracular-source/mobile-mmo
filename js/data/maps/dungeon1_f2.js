@@ -126,7 +126,8 @@ chest 22 32
 # v0.140 love pass: it's a foundry, so it looks like one: a cracked bell that came out of the mould wrong, firewood for
 # the melt, a shovel left in the slag
 obj fallen_bell 15 36
-obj log_stack 11 32
+# ED1b (Dec 18): firewood, warm fresh-cut wood (the grey woodcutters' log_stack read as stone balls here)
+obj firewood 11 32
 obj shovel 12 37
 # v0.79 (boss pass): the passage north stays shut by an iron gate until the Bellringer is driven off (wails and vanishes at half health)
 seal 16 29 17 30 bellringer
