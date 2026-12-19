@@ -984,3 +984,7 @@ A building on posts isn't a closed building: give it its own boxes in `OBJECT_HI
 - **Bone heaps (`B`) are for crypts and dungeons only:** they sit on a square of crypt floor, which in the wood reads as a skull-and-crossbones badge. Outdoors use story props (`hunter_remains`, `deer_bones`) on the area's own ground. Wolfwood's two were taken out; the hunter's remains moved to 30,5 so the fir no longer hides his bow and horn.
 - **A building's fade box hugs its solid walls:** the chapel fades only when you are really behind it, measured from its solid pixels (alpha > 200), not its picture's padding or see-through shadow (it used to fade a tile early beside its side walls).
 - Merge note (Dec 18): the chapel's dug graves and the graveyard's share one drawing, `drawDug`; the graveyard helper's version was kept for both (hole wider than deep, ragged rim, rounded heap on the east).
+
+
+## Movement uses the whole body (owner, Dec 18)
+Never animate by lifting or dragging a few lines of pixels (an arm stretching out, a hand sliding). Every move involves more of the body: the head tilts back or forward, shoulders rise, the body leans or crouches, the robe swells or swings, what they hold moves with them. Limbs keep their model-sheet length. Check each move frame by frame for any part that just slides.

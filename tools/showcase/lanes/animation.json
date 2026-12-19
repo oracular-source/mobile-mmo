@@ -84,6 +84,24 @@
    ]
   },
   {
+   "version": "v0.699",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Draft: bosses",
+   "file": "v0.699-prior8f-wail.gif",
+   "title": "DRAFT: Prior wail (today)",
+   "note": "What it's for: when he drops to a quarter of his health he cries out, then vanishes (the Prior sinks into his water, the Bellringer melts into the dark), drops a chest, and comes back with Malrec at the end. The wail is the warning beat right before the vanish."
+  },
+  {
+   "version": "v0.699",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Draft: bosses",
+   "file": "v0.699-bell8f-wail.gif",
+   "title": "DRAFT: Bellringer wail (today)",
+   "note": "What it's for: when he drops to a quarter of his health he cries out, then vanishes (the Prior sinks into his water, the Bellringer melts into the dark), drops a chest, and comes back with Malrec at the end. The wail is the warning beat right before the vanish."
+  },
+  {
    "version": "v0.695",
    "date": "2026-12-18",
    "lane": "animation",
@@ -142,18 +160,6 @@
    "file": "v0.695-prior8e-death.gif",
    "title": "DRAFT: Prior death",
    "note": "The anchor drops beside him, then the robe collapses into the empty sodden robe in its puddle."
-  },
-  {
-   "version": "v0.695",
-   "date": "2026-12-18",
-   "lane": "animation",
-   "tag": "Draft: bosses",
-   "file": "v0.695-prior8e-wail.gif",
-   "title": "DRAFT: Prior wail",
-   "note": "Anchor stays in hand.",
-   "ask": [
-    "15. You said the wail needs something else (your message cut off). What should it be? E.g. he lifts the anchor and the room's water rises in a wave, or he slams the anchor into the floor and a green ripple spreads. Tell me in your words."
-   ]
   },
   {
    "version": "v0.695",
