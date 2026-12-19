@@ -23452,34 +23452,37 @@
   "version": "v0.756",
   "date": "2026-12-19",
   "lane": "art2",
-  "tag": "Draft: graveyard mood (darker ground)",
+  "tag": "Graveyard mood (darker ground), live",
   "file": "v0.753-grd3-gymood-m.gif",
   "title": "DRAFT: walking west from the crossroads toward the graveyard",
-  "note": "Your note: the graveyard's ground should be darker soil and darker grass, eased in as you walk toward it, not overdone. Here the crossroads' west road heads to the graveyard (left). From about ten tiles out, the ground slowly darkens and loses a little colour. The soil darkens a bit more than the grass. There's no line: the change drifts in with a soft wobble. Only the ground changes. Trees, props and the light stay as they are. The flip shows 'today' against 'new'. Draft only, true brightness.",
+  "note": "Your note: the graveyard's ground should be darker soil and darker grass, eased in as you walk toward it, not overdone. Here the crossroads' west road heads to the graveyard (left). From about ten tiles out, the ground slowly darkens and loses a little colour. The soil darkens a bit more than the grass. There's no line: the change drifts in with a soft wobble. Only the ground changes. Trees, props and the light stay as they are. The flip shows 'today' against 'new'. Draft only, true brightness. Owner, Dec 19 02:33: \"it all looks good\" (all 3 yes). Now live.",
   "ask": [
    "1. The lead-in from the crossroads: about right, too soft, or too strong? Recommendation: about right"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.756",
   "date": "2026-12-19",
   "lane": "art2",
-  "tag": "Draft: graveyard mood (darker ground)",
+  "tag": "Graveyard mood (darker ground), live",
   "file": "v0.753-grd3-gymood-n.gif",
   "title": "DRAFT: the graveyard's gate, at full strength",
-  "note": "At the gate the graveyard's ground has reached its full mood: the road and the grass inside the fence are darker and greyer than out on the crossroads. The two maps share their border, so there's no jump where one area hands over to the other. Draft only, true brightness."
+  "note": "At the gate the graveyard's ground has reached its full mood: the road and the grass inside the fence are darker and greyer than out on the crossroads. The two maps share their border, so there's no jump where one area hands over to the other. Draft only, true brightness. Owner, Dec 19 02:33: \"it all looks good\" (all 3 yes). Now live.",
+  "answered": true
  },
  {
   "version": "v0.756",
   "date": "2026-12-19",
   "lane": "art2",
-  "tag": "Draft: graveyard mood (darker ground)",
+  "tag": "Graveyard mood (darker ground), live",
   "file": "v0.753-grd3-gymood-y.gif",
   "title": "DRAFT: inside, among the graves",
-  "note": "Inside, among the headstones: about 11% darker grass and 17% darker soil, a little less colour. The stones and the fog are unchanged. Draft only, true brightness.",
+  "note": "Inside, among the headstones: about 11% darker grass and 17% darker soil, a little less colour. The stones and the fog are unchanged. Draft only, true brightness. Owner, Dec 19 02:33: \"it all looks good\" (all 3 yes). Now live.",
   "ask": [
    "2. Inside the graveyard: is this dark enough, or go one step darker? Desk's rule is to carry the mood with several small things (ground, trees, birds, sound) rather than one big one, so I'd keep the ground at this level. Recommendation: keep",
    "3. If yes, it goes live in the graveyard and the crossroads' west end, and I start the Wolfwood needles pilot. Same lead-in idea for Wolfwood's sick side later? Recommendation: yes"
-  ]
+  ],
+  "answered": true
  }
 ]

@@ -563,7 +563,7 @@ function* paintGroundGen(A,g,groundOf){ // pauses after each row of tiles (see B
   ground2Px(A,types,at,d32,W,H); // GRD1 draft, ?ground2 only
   g2Road(A,types,at,d32,W,H); // ROAD1 draft, ?ground2&road2 only
   g2Cob(A,types,at,d32,W,H); // COB1 draft, ?cob2 only (Town 1)
-  gyMood(A,d32,W,H); // GRD3 draft, ?gymood only: the graveyard's darker ground with a lead-in from the crossroads
+  gyMood(A,d32,W,H); // GRD3 (live): the graveyard's darker ground with a lead-in from the crossroads
   putPx(g,img);
   if(!readsPixels())A.groundPx=img.data; // the minimap's colours when this browser can't read the canvas back (Firefox privacy)
   return {types:types,at:at}}
@@ -3256,7 +3256,7 @@ function g2Cob(A,types,at,d32,W,H){
       const t=h3>=0.16&&h3<0.185?DARKT:h3>=0.185&&h3<0.21?LIGHTT:TONE[Math.floor(h2*TONE.length)],wear=big(x,y*1.4)>0.6&&thin<0.2;
       const c=wear&&t!==DARKT?WORN:t;d32[i]=ry===0?c[0]:c[1];
       if(ry===RH-2&&sx>=1)d32[i]=JOINT2===0?0:(wear?WORN[1]:t[1])}}}
-/* ---------- GRD3 graveyard mood pilot (Art 2 DRAFT, Dec 19; only with ?gymood) ----------
+/* ---------- GRD3 graveyard mood (Art 2, Dec 19; live, ?gymood=0 turns it off) ----------
    Owner, Dec 19 01:25 (via Desk): the graveyard's ground carries its mood, darker soil and darker grass, and the ground eases
    into it as you walk toward it: a few tiles where the colours drift, not a hard line. Don't overdo it (a strong shift reads
    black and white next to the crossroads). How: one ground-only pass after painting, so props, trees and lights are untouched.
@@ -3264,7 +3264,7 @@ function g2Cob(A,types,at,d32,W,H){
    line along the road (crossroads tile x; the graveyard is x-45): none from crossroads x 10 eastward, full from the graveyard
    fence (crossroads x -4) westward, eased between, with a soft wobble so the change line is never straight. Both maps share
    their 3 overlapping columns, so both sides compute the same colour at the seam. Painter's own hash only (no rng). */
-const GYMOOD=typeof location!=='undefined'&&/[?&]gymood\b/.test(location.search)&&!/[?&]gymood=0\b/.test(location.search);
+const GYMOOD=!(typeof location!=='undefined'&&/[?&]gymood=0\b/.test(location.search)); // live since the owner's yes (Dec 19 02:33: "it all looks good"); ?gymood=0 = the old ground
 function gyMood(A,d32,W,H){
   if(!GYMOOD||(A.id!=='graveyard'&&A.id!=='crossroads'))return;
   const off=A.id==='graveyard'?-45*T:0,x0=10*T,x1=-4*T,SOIL=0.17,GRASS=0.11,GREY=0.14; // how much darker soil and grass get, how much colour goes
