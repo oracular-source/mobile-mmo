@@ -101,59 +101,45 @@ exit dungeon 27 22 to=dungeon1 at=out lit
 # the east path down to the crossroads fell away (v0.126): the barred gate now opens onto a ledge with a view
 # the east gate is barred: it opens from the inside (west) and stays open
 bar 44 18 chapel_east_gate W
-# on the road in: lone wisps and the first camp (10)
+# CHAP1 (owner, Dec 18, picked Desk's version: "way too overrun ... pulling one is just so risky"): 8 camps, was 11
+# threes. The first four and the herb garden are pairs; every camp sits 10+ tiles from the next (camps call help within
+# 8, CAMP_CALL), so a pull is one camp. The lost kills are paid back by AREA_XP chapel (js/data/mobs.js).
+# on the road in: lone wisps and the first camp, a pair (10)
 spawn ash_wisp 10 35 36
 spawn ash_wisp 10 20 36
-spawn cult_zealot 10 14 31
-spawn cult_ashcaller 10 15 30
-spawn cult_chanter 10 13 30
-# up the west side, outside the wall (11)
+spawn cult_zealot 10 18 32
+spawn cult_ashcaller 10 19 31
+# up the west side, outside the wall, a pair (11)
 spawn cult_zealot 11 3 15
-spawn cult_ashcaller 11 2 14
-spawn cult_chanter 11 3 13
+spawn cult_chanter 11 2 14
 spawn ash_wisp 11 8 9
 spawn ash_wisp 12-13 12 1
-# inside the gap: the monks' plot (12)
+# inside the gap: the monks' plot, a pair (12)
 spawn cult_zealot 12 13 24
 spawn cult_ashcaller 12 15 24
-spawn cult_chanter 12 18 24
 spawn ash_wisp 12 21 21
-# herb garden, the quiet corner (12-13)
-spawn cult_zealot 12-13 14 8
-spawn cult_ashcaller 12-13 16 8
+# herb garden, the quiet corner, a pair (12-13)
+spawn cult_zealot 12-13 13 6
 spawn cult_chanter 12-13 15 6
-# courtyard by the well (13)
-spawn cult_zealot 13 19 16
-spawn cult_ashcaller 13 18 18
-spawn cult_chanter 13 20 18
+# courtyard by the well, up by the pond's end (13)
+spawn cult_zealot 13 20 14
+spawn cult_ashcaller 13 19 15
+spawn cult_chanter 13 21 15
 spawn ash_wisp 13 31 26
-# the east yard, by the barred gate (14)
-spawn cult_zealot 14 40 17
-spawn cult_ashcaller 14 41 19
-spawn cult_chanter 14 39 19
 spawn ash_wisp 14 42 23
 # the ash circle: the cult's ritual (13-14)
 spawn cult_zealot 13-14 35 22
 spawn cult_ashcaller 13-14 36 20
 spawn cult_chanter 13-14 37 22
-# cloister round the fallen bell (13-14)
-spawn cult_zealot 13-14 35 9
-spawn cult_ashcaller 13-14 37 9
-spawn cult_chanter 13-14 39 9
-# behind the chapel (14)
-spawn cult_zealot 14 25 9
-spawn cult_ashcaller 14 27 10
-spawn cult_chanter 14 26 8
+# cloister round the fallen bell, its east side (13-14)
+spawn cult_zealot 13-14 39 9
+spawn cult_ashcaller 13-14 40 8
+spawn cult_chanter 13-14 41 9
+# behind the chapel, the north yard (14)
+spawn cult_zealot 14 27 6
+spawn cult_ashcaller 14 28 7
+spawn cult_chanter 14 26 7
 spawn ash_wisp 14 22 6
-# the chapel steps (14)
-spawn cult_zealot 14 21 25
-spawn cult_ashcaller 14 23 26
-spawn cult_chanter 14 22 26
-# B2 (Dec 6, owner: fill the level gaps): one more top-of-band camp in the open yard east of the chapel, between the
-# cloister and the ash circle (14). The chapel is already the densest area, so the rest of its pace comes from AREA_XP.
-spawn cult_zealot 14 32 15
-spawn cult_ashcaller 14 34 15
-spawn cult_chanter 14 33 16
 rare ashen_acolyte 13 10
 # secret: under the fallen bell's lip
 chest 38 7

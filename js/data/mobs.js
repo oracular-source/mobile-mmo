@@ -116,7 +116,9 @@ const TOUGH_RANGE=[0.5,2];
 // 4) AREA_XP (B2, owner Dec 6): a multiplier on every kill's XP in that area (map name -> x; areas not listed pay 1x).
 //    For an area whose pace drags as a whole (the Chapel's camps take longer to pull apart than Wolfwood's singles); groups,
 //    named and rares all get it too. Never use it to tune a single mob.
-const AREA_XP={chapel:1.15}; // PACE2: was 1.4 for the old steep curve; with even growth that made 12-13 quicker than 11
+// PACE2: chapel 1.4 -> 1.15 for the even curve. CHAP1 (owner Dec 18 picked Desk's version): 11 camps of three -> 8 smaller
+// ones (33 -> 20 cultists), so 1.15 -> 1.7 keeps a full clear's XP the same (~1084 -> ~1075). Dungeon 1's cultists unchanged.
+const AREA_XP={chapel:1.7};
 // 3) Spawn count lives in the map files: enough mobs that one clear takes you through most of an area's levels.
 // Check all three with DEV -> Testing grounds -> Zone 1 pace.
 // Group scaling (owner, Nov 27, a rough first pass; the real balance pass comes later). When more than one player
