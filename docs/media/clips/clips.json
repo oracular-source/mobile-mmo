@@ -30,7 +30,9 @@
   "ask": [
    "1. Is the sleeve cast right for his basic attack? I recommend yes."
   ],
-  "passed": true
+  "passed": true,
+  "answered": true,
+  "answered_note": "Superseded: built and live (Dec 19 Art 1 tidy)"
  },
  {
   "version": "v0.689",
@@ -53,7 +55,9 @@
   "ask": [
    "2. Is the spin right? With four big fires at half health it's a lot of fire: say if you want them smaller then."
   ],
-  "passed": true
+  "passed": true,
+  "answered": true,
+  "answered_note": "Superseded: built and live (Dec 19 Art 1 tidy)"
  },
  {
   "version": "v0.689",
@@ -76,7 +80,9 @@
   "ask": [
    "3. To build him: he stays facing you (he hangs in one spot at the altar, no 8 directions), drawn in code like today's Malrec. OK? I recommend yes."
   ],
-  "passed": true
+  "passed": true,
+  "answered": true,
+  "answered_note": "Superseded: built and live (Dec 19 Art 1 tidy)"
  },
  {
   "version": "v0.686",
@@ -90,7 +96,9 @@
    "4. Side-on, does the bell read as riding on his back now? I recommend yes.",
    "5. Is the Bellringer ready for the game? I recommend yes."
   ],
-  "passed": true
+  "passed": true,
+  "answered": true,
+  "answered_note": "Superseded: built and live (Dec 19 Art 1 tidy)"
  },
  {
   "version": "v0.686",
@@ -309,7 +317,9 @@
   "ask": [
    "6. Is the Prior ready for the game? I recommend yes."
   ],
-  "passed": true
+  "passed": true,
+  "answered": true,
+  "answered_note": "Superseded: built and live (Dec 19 Art 1 tidy)"
  },
  {
   "version": "v0.684",
@@ -22477,7 +22487,9 @@
   "ask": [
    "7. Which big fire: i (fire wheel) or ii (coal orb)? I lean ii: darker and heavier, so it's easy to tell apart from the bright little cast fireball."
   ],
-  "passed": true
+  "passed": true,
+  "answered": true,
+  "answered_note": "Superseded: built and live (Dec 19 Art 1 tidy)"
  },
  {
   "version": "v0.692",
@@ -22530,7 +22542,9 @@
   "ask": [
    "12. (Not answered last round) Build him always facing you, drawn in code like today, rather than turning in 8 directions? I lean yes: a floating puppet doesn't need to turn, and it keeps the fight code simple."
   ],
-  "passed": true
+  "passed": true,
+  "answered": true,
+  "answered_note": "Superseded: built and live (Dec 19 Art 1 tidy)"
  },
  {
   "version": "v0.692",
@@ -22553,7 +22567,9 @@
   "ask": [
    "8. Prior's weapon: B, the rusted anchor, or A, the lantern held short by its handle? I lean B: it reads as a weapon, reaches further so the swing looks heavy, and fits a drowned monk."
   ],
-  "passed": true
+  "passed": true,
+  "answered": true,
+  "answered_note": "Superseded: built and live (Dec 19 Art 1 tidy)"
  },
  {
   "version": "v0.692",
@@ -22616,8 +22632,9 @@
   "ask": [
    "9. Does the side-on bell now read upright and on his back, lined up with the other views?"
   ],
-  "answered": false,
-  "passed": true
+  "answered": true,
+  "passed": true,
+  "answered_note": "Superseded: built and live (Dec 19 Art 1 tidy)"
  },
  {
   "version": "v0.692",
@@ -22630,8 +22647,9 @@
   "ask": [
    "10. Is the bigger maul smack dramatic enough now?"
   ],
-  "answered": false,
-  "passed": true
+  "answered": true,
+  "passed": true,
+  "answered_note": "Superseded: built and live (Dec 19 Art 1 tidy)"
  },
  {
   "version": "v0.692",
@@ -22655,8 +22673,9 @@
   "ask": [
    "11. Bellringer death right?"
   ],
-  "answered": false,
-  "passed": true
+  "answered": true,
+  "passed": true,
+  "answered_note": "Superseded: built and live (Dec 19 Art 1 tidy)"
  },
  {
   "version": "v0.695",
@@ -22669,7 +22688,9 @@
   "ask": [
    "13. Coal orbs right now? To keep them one steady size the flame tongues that licked past the edge are gone, so they read a bit like round tokens. I can add fixed flame tongues that flicker in colour only. I lean yes, add them."
   ],
-  "passed": true
+  "passed": true,
+  "answered": true,
+  "answered_note": "Superseded: built and live (Dec 19 Art 1 tidy)"
  },
  {
   "version": "v0.695",
@@ -22692,7 +22713,9 @@
   "ask": [
    "12. (Still open) Build him always facing you, drawn in code like today, rather than turning in 8 directions? I lean yes."
   ],
-  "passed": true
+  "passed": true,
+  "answered": true,
+  "answered_note": "Superseded: built and live (Dec 19 Art 1 tidy)"
  },
  {
   "version": "v0.695",
@@ -22725,7 +22748,9 @@
   "ask": [
    "14. Glowing anchor Grasp right? Facing north the anchor is mostly hidden behind him on the drive down."
   ],
-  "passed": true
+  "passed": true,
+  "answered": true,
+  "answered_note": "Superseded: built and live (Dec 19 Art 1 tidy)"
  },
  {
   "version": "v0.695",
@@ -22798,7 +22823,9 @@
   "ask": [
    "16. New orbs at half health: from under the robe (this one, matches the start of the fight) or out of the new sleeves (next clip)? I lean under the robe."
   ],
-  "passed": true
+  "passed": true,
+  "answered": true,
+  "answered_note": "Superseded: built and live (Dec 19 Art 1 tidy)"
  },
  {
   "version": "v0.699",
@@ -22841,7 +22868,9 @@
   "ask": [
    "17. Toll right now?"
   ],
-  "passed": true
+  "passed": true,
+  "answered": true,
+  "answered_note": "Superseded: built and live (Dec 19 Art 1 tidy)"
  },
  {
   "version": "v0.699",
@@ -22864,7 +22893,9 @@
   "ask": [
    "18. Death right now? At true size the heap is low and dark beside the big bell; the hood opening is the clearest part."
   ],
-  "passed": true
+  "passed": true,
+  "answered": true,
+  "answered_note": "Superseded: built and live (Dec 19 Art 1 tidy)"
  },
  {
   "version": "v0.699",
@@ -22878,7 +22909,9 @@
    "19. Keep the wail as its own move, or fold it into the start of the vanish (one move: he cries out, then sinks/melts)? I lean fold it in: it only ever plays right before the vanish, so one smooth move reads better than two.",
    "20. Either way, redraw it with the whole body moving (your new rule): head thrown back, shoulders rising, robe swelling, anchor/maul lifting, not just a few lines of pixels sliding. Pilot on the Prior first, then the Bellringer? I lean yes."
   ],
-  "passed": true
+  "passed": true,
+  "answered": true,
+  "answered_note": "Superseded: built and live (Dec 19 Art 1 tidy)"
  },
  {
   "version": "v0.699",
