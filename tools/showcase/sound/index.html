@@ -31,8 +31,21 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(max-width:600px){.pair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
+<div class="band" id="mus5g">
+<p class="tag">Sound chat · Toy Box, round 4 · Dec 18 · <b>draft, not in the game</b></p>
+<h2>Toy Box, tighter</h2>
+<div class="clips" style="grid-template-columns:minmax(0,1fr)">
+<figure class="clip song"><video src="docs/media/clips/v0.627-stroll-graveyard.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus5-graveyard-toybox4.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>Toy Box, round 4: tighter</b> (0:58) Your note: the notes stack into a ringing that makes your ears ring.<ul style="margin:8px 0 0;padding-left:20px"><li style="margin:5px 0"><b>Notes stop stacking.</b> Each music box and celesta note is damped shortly after its time is up, and its ring is about half as long. Before, six or seven were still sounding at once.</li><li style="margin:5px 0"><b>Chords end cleanly.</b> The glass harmonica swells in faster and fades out quicker, so the chords on beats 2 and 3 no longer blur into each other.</li><li style="margin:5px 0"><b>Less reverb.</b> A smaller room, and less of the swell into the breakdown.</li></ul></figcaption></figure>
+<figure class="clip song"><video src="docs/media/clips/v0.627-stroll-graveyard.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus5-graveyard-toybox3.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>Toy Box, round 3</b> for comparison.</figcaption></figure>
+</div>
+<div class="ask"><b>Your call</b><ol>
+<li><b>Is the ringing gone?</b> If it's now too dry or choppy, I can let notes ring a little longer.</li>
+<li><b>Ready for the 2-minute version?</b></li>
+</ol></div>
+<script>document.querySelectorAll('#mus5g .song').forEach(function(x){var a=x.querySelector('audio'),v=x.querySelector('video');a.addEventListener('play',function(){document.querySelectorAll('audio').forEach(function(b){if(b!==a)b.pause()});v.play().catch(function(){})});a.addEventListener('pause',function(){v.pause()})})</script>
+</div>
 <div class="band" id="mus5f">
-<p class="tag">Sound chat · Toy Box, round 3 · Dec 18 · <b>draft, not in the game</b></p>
+<p class="tag">Sound chat · Toy Box, round 3 · Dec 18 · <b>you: notes stack into a ring</b></p>
 <h2>Toy Box, crackle gone, softer still</h2>
 <div class="clips" style="grid-template-columns:minmax(0,1fr)">
 <figure class="clip song"><video src="docs/media/clips/v0.627-stroll-graveyard.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus5-graveyard-toybox3.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>Toy Box, round 3</b> (0:58) Your note: still a little crackly or staticky, the highs ringy and glaring.<ul style="margin:8px 0 0;padding-left:20px"><li style="margin:5px 0"><b>No more clicks.</b> Each plucked note was being cut off while still faintly ringing, which makes a tiny click. With the quick running notes that was hundreds a minute, a fine crackle. Every note now fades out instead.</li><li style="margin:5px 0"><b>No more pop on each bar.</b> The "breathing" dip on beat 1 dropped the volume instantly, which pops. It now glides down.</li><li style="margin:5px 0"><b>No fizz in the room.</b> The reverb was built from raw noise, which put a faint hiss on everything. It's now soft.</li><li style="margin:5px 0"><b>Softer on top.</b> The music box and celesta are mellower again, the glass harmonica rings less, and the whole mix has a gentle roll-off on the highest sounds.</li></ul></figcaption></figure>

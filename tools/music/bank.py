@@ -54,11 +54,12 @@ def note(inst, m, dur, vel=.7):
     if inst == 'softbox': # the music box made easy on the ears (owner, Dec 18 20:56: "too jarring"): written pitch, not an octave up;
         # a rounded strike instead of a click; only a whisper of the metal ring, gone in a blink; the top end rolled off
         n = int(1.8 * SR); t = np.arange(n) / SR
-        x = np.sin(2 * np.pi * f * t) * np.exp(-t / .7) + .1 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t / .2) + .02 * np.sin(2 * np.pi * f * 2.98 * t) * np.exp(-t / .03)
-        return lp(lp(x * np.minimum(1, t / .009), 2000), 3000) * vel * .85
+        x = np.sin(2 * np.pi * f * t) * np.exp(-t / .35) + .1 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t / .12) + .02 * np.sin(2 * np.pi * f * 2.98 * t) * np.exp(-t / .03)
+        gate = np.clip((dur + .15 - t) / .1, 0, 1) # damped once its time is up: notes stop stacking into a ring (owner, Dec 18 21:11)
+        return lp(lp(x * np.minimum(1, t / .009), 2000), 3000) * gate * vel * .85
     if inst == 'softcel': # celesta, softened the same way
         n = int(1.6 * SR); t = np.arange(n) / SR
-        return lp(lp((np.sin(2 * np.pi * f * t) * np.exp(-t / .9) + .04 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t / .08)) * np.minimum(1, t / .009), 1900), 3000) * vel
+        return lp(lp((np.sin(2 * np.pi * f * t) * np.exp(-t / .35) + .04 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t / .08)) * np.minimum(1, t / .009), 1900), 3000) * np.clip((dur + .15 - t) / .1, 0, 1) * vel
     if inst == 'softtick': # a padded knock instead of a click
         n = int(.3 * SR); t = np.arange(n) / SR
         return lp(np.sin(2 * np.pi * 110 * t) * np.exp(-t / .06) + .25 * np.sin(2 * np.pi * 520 * t) * np.exp(-t / .01), 1200) * vel * .8
@@ -101,7 +102,7 @@ def note(inst, m, dur, vel=.7):
         x = (osc(BOWM, f, n, .003, 4.4, .3) + osc(BOWM, f * 1.0035, n, .003, 4.9, .3)) / 2 + .05 * np.sin(2 * np.pi * f * 2.76 * np.arange(n) / SR)
         x = lp(x, 3200); e = env(n, .12, .5, .8, .35, hold)
     elif inst == 'glassharm': # glass harmonica: pure tone rubbed into being, beating softly
-        x = (np.sin(2 * np.pi * f * np.arange(n) / SR) + np.sin(2 * np.pi * f * 1.003 * np.arange(n) / SR) + .1 * np.sin(2 * np.pi * f * 2 * np.arange(n) / SR)) / 2.1; e = env(n, .18, .6, .7, .4, hold)
+        x = (np.sin(2 * np.pi * f * np.arange(n) / SR) + np.sin(2 * np.pi * f * 1.003 * np.arange(n) / SR) + .1 * np.sin(2 * np.pi * f * 2 * np.arange(n) / SR)) / 2.1; e = env(n, .1, .5, .7, .15, hold) # shorter swell and fade so chords don't blur together (owner, Dec 18 21:11)
     elif inst == 'synpad': # soft old synth strings: two saws a hair apart, filtered dark
         tb = table([1 / k for k in range(1, 14)]); x = lp((osc(tb, f, n) + osc(tb, f * 1.004, n)) / 2, 1500); e = env(n, .25, .6, .8, .5, hold)
     elif inst == 'saw': # a musical saw: almost a pure tone, a slow wide wobble, sliding up into each note
@@ -147,6 +148,7 @@ def sheet():
         save(M.done(), f'{OUT}/{k}.mp3', -22); print(k, flush=True)
 GT = 'A4:1 D5:1 F5:1 | E5:2 D5:1 | Db5:2 F5:1 | Bb4:3 | A4:1 D5:1 F5:1 | G5:1.5 F5:.5 E5:1 | D5:1 Bb4:1 G4:1 | A4:2 C#5:1'
 GT2 = 'A4:1 D5:1 F5:1 | E5:2 D5:1 | Db5:2 F5:1 | Bb4:3 | A4:1 D5:1 F5:1 | G5:1.5 F5:.5 D5:1 | C#5:1.5 D5:.5 E5:1 | D5:2.5 r:.5'
+ROOM = 1. # how much reverb; Toy Box round 4 uses less (owner: the notes stack into a ring)
 SCALE = [2, 4, 5, 7, 9, 10, 1] # D minor with the raised 7th (C#), the graveyard's notes
 def step(m, k): # move m by k steps along the scale (k=-2 is a third below)
     pcs = sorted(SCALE); o, pc = divmod(m, 12)
@@ -219,7 +221,7 @@ def grave(pal='old', prod=False, name='graveyard-1min'):
     # 6. ending, 4 bars: the opening phrase, landing on D
     lead(t, 'A4:1 D5:1 F5:1 | E5:2 D5:1 | Db5:2 F5:1 | D5:3', P['lead'], .5); oompah(t, bars('D3 A3 D4 F4 | D3 A3 D4 E4 | Bb2 F3 Db4 F4 | D3 A3 D4 F4'), .32, .12)
     M.play(t + 3 * bar, P.get('bell', 'chime'), 74, 3, .14, -.4, .6)
-    x = M.done(2.2)
+    x = M.done(2.2 * ROOM if ROOM < 1 else 2.2)
     if prod: x = produce(x, marks, bar, .3, round(t / bar + 4))
     save(x, f'{OUT}/{name}.mp3'); print(name, round(x.shape[1] / 44100, 1), 's')
 def produce(x, marks, bar, t0, nbars, sr=44100):
@@ -233,7 +235,7 @@ def produce(x, marks, bar, t0, nbars, sr=44100):
     ir = np.exp(-np.arange(int(4 * sr)) / sr / .6) * np.random.default_rng(3).normal(0, 1, int(4 * sr)) * .02 # a bigger room, swelling in
     ir = sosfilt(butter(2, 2500, 'low', fs=sr, output='sos'), ir) # soft room, no fizz
     big = np.stack([fftconvolve(c, ir)[:n] for c in x]); sw = np.clip((u - (tb - 2 * bar)) / (2 * bar), 0, 1) * np.clip((th + bar - u) / bar, 0, 1)
-    x = x * (1 - .35 * sw) + big * (.2 + .45 * sw)
+    x = x * (1 - .35 * sw * ROOM) + big * (.2 + .45 * sw) * ROOM
     g = np.ones(n) # breathing: everything dips a little on each beat 1 and swells back
     for k in range(nbars):
         a = int((t0 + k * bar) * sr); m = min(int(.35 * sr), n - a)
@@ -249,6 +251,9 @@ def toy2():
     grave('toybox2', True, 'graveyard-toybox2')
 def toy3():
     grave('toybox2', True, 'graveyard-toybox3')
+def toy4():
+    global ROOM
+    ROOM = .55; grave('toybox2', True, 'graveyard-toybox4')
 def styles():
     grave('ours', True, 'graveyard-C2')
     for k in ('toybox', 'synth', 'noir'): grave(k, True, f'graveyard-{k}')
@@ -256,4 +261,4 @@ def abc():
     grave('ours', False, 'graveyard-A'); grave('old', True, 'graveyard-B'); grave('ours', True, 'graveyard-C')
     for k in INST2:
         M = Mix(9.5); M.line(.2, .66, PHRASE, k, .75, 0, .35, -12 if k == 'muted' else 0); save(M.done(), f'{OUT}/{k}.mp3', -25)
-if __name__ == '__main__': {'sheet': sheet, 'grave': grave, 'abc': abc, 'styles': styles, 'toy2': toy2, 'toy3': toy3}[sys.argv[1]]()
+if __name__ == '__main__': {'sheet': sheet, 'grave': grave, 'abc': abc, 'styles': styles, 'toy2': toy2, 'toy3': toy3, 'toy4': toy4}[sys.argv[1]]()
