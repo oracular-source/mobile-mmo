@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 19',items:[
+    'The crossroads has a new song too: a slow walk at dusk on music box and glass harmonica, nearly five minutes, so the graveyard next door still feels like a step into the dark.',
     'On a phone held upright, the sword, Menu and Mount buttons now sit under your spells in the bottom corner, a little smaller, so the right side of the screen stays clear.',
     'Your horse comes faster: out of a fight for a second and a half (was three) and you climb on by yourself.',
     'New headstones in the Sunken Graveyard and the monks\' plot by the chapel: round slabs with a carved cross, stone crosses, tall slabs that lean, and low markers, with moss, lichen and rain streaks. The graveyard\'s dead grass has the new ground too: dark sodden patches, a last sickly green and pale straw, and the grass and road outside its fence match the crossroads.',

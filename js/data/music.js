@@ -3,7 +3,7 @@
 // or phones keep the old one). How the music should feel: docs/research/music.md. gap = quiet seconds between plays [least, most].
 const MUSIC_PIECES={
   town:{file:'audio/town.mp3?v=2',gap:[60,100],vol:1},            // Lantern Light
-  crossroads:{file:'audio/crossroads.mp3?v=3',gap:[80,140],vol:1}, // Hearth After Dark, weirdness 2 (MUS4, owner Dec 18; weird.py cross game)
+  crossroads:{file:'audio/crossroads.mp3?v=4',gap:[80,140],vol:1}, // Dusk Walk, the Toy Box crossroads song, 4:48 (MUS6, owner Dec 19: "sounds really good"; tools/music/cross.py game)
   tunnel:{file:'audio/tunnel.mp3?v=2',gap:[80,140],vol:1},        // Under the Road
   graveyard:{file:'audio/graveyard.mp3?v=4',gap:[80,140],vol:1},  // the full Toy Box song, 4:48 (MUS5, owner Dec 19: "our first real win"; tools/music/full.py game)
   crypt:{file:'audio/crypt.mp3?v=2',gap:[80,140],vol:1},          // the graveyard's Toy Box song slightly deeper (darker, farther, more echo)

@@ -77,6 +77,35 @@ TAKES = {
               A2='A2 E3 A3 C4 | G2 D3 B3 D4 | D3 A3 D4 F4 | E2 B2 E3 G3 | A2 E3 A3 C4 | G2 D3 B3 D4 | E2 B2 G#3 D4 | A2 E3 A3 C4',
               B='A2 E3 A3 C4 | G2 D3 B3 D4 | F2 C3 A3 C4 | E2 B2 G#3 D4',
               ENDC='A2 E3 A3 C4 | C3 G3 C4 E4 | E2 B2 G#3 D4 | A2 E3 A3 C4'),
+    # ---- Town 1, three 1-minute samples (owner, Dec 19 02:26: crossroads passed, "next area, 3 1 minute samples"). The safe place:
+    # warmer than the crossroads, homey (his Dec 15 mood), plain and low like the crossroads (no fancy turns), its own notes.
+    'ta': dict(name='town', bpm=96, chime=79, sharp=False, land='G4:3', pulse=(98.0, 82.4), birds=1, orn=False, low=True, # Hearthside
+              T='G4:1 B4:1 D5:1 | C5:2 B4:1 | A4:1 B4:1 C5:1 | D5:3 | E5:1 D5:1 B4:1 | C5:1.5 B4:.5 A4:1 | B4:1 A4:1 F#4:1 | G4:2.5 r:.5',
+              T2='D5:1 E5:1 G5:1 | F#5:2 E5:1 | D5:1 C5:1 B4:1 | A4:3 | B4:1 C5:1 D5:1 | E5:1.5 D5:.5 C5:1 | B4:1 A4:1 F#4:1 | G4:2.5 r:.5',
+              BR='B4:1 r:2 | C5:1 r:2 | D5:1 C5:1 A4:1 | r:3', END='G4:1 B4:1 D5:1 | C5:1 A4:1 F#4:1 | G4:3',
+              I='G2 D3 B3 D4 | C3 G3 C4 E4 | G2 D3 B3 D4 | D3 A3 D4 F#4',
+              A='G2 D3 B3 D4 | C3 G3 C4 E4 | A2 E3 A3 C4 | D3 A3 D4 F#4 | E2 B2 E3 G3 | C3 G3 C4 E4 | D3 A3 C4 F#4 | G2 D3 B3 D4',
+              A2='G2 D3 B3 D4 | D3 A3 D4 F#4 | G2 D3 B3 D4 | D3 A3 D4 F#4 | G2 D3 B3 D4 | C3 G3 C4 E4 | D3 A3 C4 F#4 | G2 D3 B3 D4',
+              B='E2 B2 E3 G3 | A2 E3 A3 C4 | C3 G3 C4 E4 | D3 A3 D4 F#4',
+              ENDC='G2 D3 B3 D4 | C3 G3 C4 E4 | D3 A3 D4 F#4 | G2 D3 B3 D4'),
+    'tb': dict(name='town', bpm=112, chime=74, sharp=False, land='D5:3', pulse=(73.4, 98.0), birds=1, orn=False, low=True, # Market
+              T='A4:1 D5:1 F#5:1 | E5:1 D5:1 C5:1 | D5:2 A4:1 | B4:3 | G4:1 B4:1 D5:1 | C5:1.5 B4:.5 A4:1 | B4:1 C5:1 E5:1 | D5:2.5 r:.5',
+              T2='F#5:1 E5:1 D5:1 | C5:2 E5:1 | D5:1 B4:1 G4:1 | A4:3 | B4:1 D5:1 G5:1 | F#5:1.5 E5:.5 D5:1 | C5:1 B4:1 A4:1 | D5:2.5 r:.5',
+              BR='D5:.5 E5:.5 F#5:1 r:1 | C5:.5 D5:.5 E5:1 r:1 | B4:.5 C5:.5 D5:1 r:1 | A4:3', END='A4:1 D5:1 F#5:1 | E5:1 C5:1 A4:1 | D5:3',
+              I='D3 A3 D4 F#4 | C3 G3 C4 E4 | G2 D3 B3 D4 | D3 A3 D4 F#4',
+              A='D3 A3 D4 F#4 | C3 G3 C4 E4 | D3 A3 D4 F#4 | G2 D3 B3 D4 | G2 D3 B3 D4 | A2 E3 A3 C4 | C3 G3 C4 E4 | D3 A3 D4 F#4',
+              A2='D3 A3 D4 F#4 | C3 G3 C4 E4 | G2 D3 B3 D4 | D3 A3 D4 F#4 | G2 D3 B3 D4 | D3 A3 D4 F#4 | A2 E3 A3 C4 | D3 A3 D4 F#4',
+              B='D3 A3 D4 F#4 | C3 G3 C4 E4 | G2 D3 B3 D4 | D3 A3 D4 F#4',
+              ENDC='D3 A3 D4 F#4 | C3 G3 C4 E4 | A2 E3 A3 C4 | D3 A3 D4 F#4'),
+    'tc': dict(name='town', bpm=100, chime=77, sharp=False, land='F4:3', pulse=(87.3, 73.4), birds=0, orn=False, low=True, # Lantern dusk
+              T='A4:1 C5:1 F5:1 | E5:2 C5:1 | D5:1 E5:1 F5:1 | C5:3 | D5:1 F5:1 Bb5:1 | A5:1.5 G5:.5 F5:1 | G5:1 E5:1 C5:1 | F5:2.5 r:.5',
+              T2='C5:1 D5:1 F5:1 | A5:2 G5:1 | F5:1 D5:1 Bb4:1 | C5:3 | A4:1 C5:1 F5:1 | G5:1.5 F5:.5 E5:1 | D5:1 C5:1 E5:1 | F5:2.5 r:.5',
+              BR='A4:1 r:2 | G4:1 r:2 | F4:1 E4:1 D4:1 | r:3', END='A4:1 C5:1 F5:1 | E5:1 D5:1 G4:1 | F4:3',
+              I='F2 C3 A3 C4 | D3 A3 D4 F4 | Bb2 F3 D4 F4 | C3 G3 Bb3 E4',
+              A='F2 C3 A3 C4 | C3 G3 C4 E4 | D3 A3 D4 F4 | A2 E3 A3 C4 | Bb2 F3 D4 F4 | F2 C3 A3 C4 | C3 G3 C4 E4 | F2 C3 A3 C4',
+              A2='F2 C3 A3 C4 | D3 A3 D4 F4 | Bb2 F3 D4 F4 | A2 E3 A3 C4 | F2 C3 A3 C4 | C3 G3 C4 E4 | C3 G3 Bb3 E4 | F2 C3 A3 C4',
+              B='D3 A3 D4 F4 | A2 E3 A3 C4 | Bb2 F3 D4 F4 | C3 G3 Bb3 E4',
+              ENDC='F2 C3 A3 C4 | C3 G3 C4 E4 | C3 G3 Bb3 E4 | F2 C3 A3 C4'),
 }
 
 def take(k):
@@ -115,7 +144,7 @@ def take(k):
     M.play(t + 3 * bar, P['bell'], o['chime'], 3, .14, -.4, .6); t += 4 * bar
     n = int((t + 3) * bank.SR); M.dry, M.wet, M.n = M.dry[:, :n], M.wet[:, :n], n
     x = M.done(2.2 * bank.ROOM); x = produce(x, marks, bar, .3, round(t / bar + 2)); x = level(x)
-    save(x, f'{OUT}/crossroads-1min-{k}.mp3', bank.LUFS); print(k, round(x.shape[1] / 44100, 1), 's')
+    save(x, f"{OUT}/{o.get('name', 'crossroads')}-1min-{k}.mp3", bank.LUFS); print(k, round(x.shape[1] / 44100, 1), 's')
 
 if __name__ == '__main__':
     for k in sys.argv[1:] or 'abc': take(k)
