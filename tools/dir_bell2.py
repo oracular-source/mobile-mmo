@@ -39,7 +39,7 @@ RGBP = BL.rgb('B')
 ORDER = ['s', 'se', 'e', 'ne', 'n', 'nw', 'w', 'sw']
 ANG = {'e': 0, 'ne': 45, 'n': 90, 'nw': 135, 'w': 180, 'sw': 225, 's': 270, 'se': 315}     # facing, map degrees (north up)
 KY = 0.3                                    # how much nearer things sit lower on screen (feet, hands, maul, floor effects)
-L_MAUL, R_BULB = 21, 5.5                     # round 6 (owner Dec 19 02:36: "longer ... like a staff almost ... a bigger scepter"): take B; was 13 / 4.2 (round 4), 9 / 2.8 before
+L_MAUL, R_BULB = 13, 4.2                     # back to round 4 (owner Dec 19 03:06: "the bell ringer is small size", after trying take B 21 / 5.5 that night); 9 / 2.8 before that
 
 
 def axes(v):

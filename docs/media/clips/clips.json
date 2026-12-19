@@ -23597,7 +23597,9 @@
   "note": "Your notes: the maul longer and bigger, like a scepter (take B is in: about 60% longer, a bigger head), and the impact wasn't landing on your character. The head used to slam the floor at your feet; now the swing stops level with the head at chest height on you, with a short burst where it lands, and he lurches in so it connects from every side. Same damage and timing. One swing each from the right, lower right, below and upper left.",
   "ask": [
    "5. Does the hit land on you now, from every side? Recommendation: yes"
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "file": "v0.766-bell8-toll-scepter.gif",
@@ -23606,7 +23608,9 @@
   "date": "2026-12-19",
   "lane": "animation",
   "tag": "In the game: the Bellringer",
-  "note": "The same Toll with the scepter-length maul: rattle while the bar fills, straight up, down onto his bell as the ring rolls out."
+  "note": "The same Toll with the scepter-length maul: rattle while the bar fills, straight up, down onto his bell as the ring rolls out.",
+  "passed": true,
+  "answered": true
  },
  {
   "file": "v0.768-malrec8-two-orbs-fast.gif",
@@ -23619,5 +23623,14 @@
   "ask": [
    "6. Two orbs and the faster sweep from half health: right speed? Recommendation: yes, then tune by feel in a playthrough"
   ]
+ },
+ {
+  "file": "v0.769-bell8-hit-small.gif",
+  "title": "IN GAME: The Bellringer's maul back to its size, still landing on you",
+  "version": "v0.769",
+  "date": "2026-12-19",
+  "lane": "animation",
+  "tag": "In the game: the Bellringer",
+  "note": "Your note: keep the hit landing on you, but the maul back to the size it was before tonight's longer one. The swing still stops level with the head on your chest and a short burst, and he lurches in. One swing each from the right, lower right, below and upper left."
  }
 ]

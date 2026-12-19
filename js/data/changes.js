@@ -7,7 +7,7 @@ const CHANGES=[
     'On a computer: right-click or double-click an item to wear it, drag it onto its slot (or off a slot back to your bags), and the item you\'re wearing shows right underneath to compare. Right-click sells while a shop is open.',
     'On a computer, your horse is now on X (was H), and the Mount button shows the key.',
     'Brother Malrec keeps just his two fire orbs the whole fight; from half health they sweep the room faster and more often instead of two more joining in.',
-    'The Bellringer swings a much longer maul now, like a big scepter, and his smash lands on you instead of the floor at your feet.',
+    'The Bellringer\'s smash now lands on you instead of the floor at your feet.',
     'Brother Malrec is redrawn as a puppet: an empty robe hung from glowing threads, a crowned hood with his great eye, coal fires circling him. He shoots fire out of his sleeve at you, and at half health a second pair of sleeves rips out of his back.',
     'The Bellringer in Dungeon 1 is redrawn with a bigger maul: he turns to face you from every side, smashes the floor at your feet, rattles the maul and slams it onto his bell for the Toll, hides inside his bell when he flees, and leaves his crushed robe under it when he dies for good.',
     'The Sunken Graveyard feels gloomier underfoot: its soil and grass are a little darker and greyer, and the ground slowly darkens as you walk the west road out of the crossroads toward it.',
