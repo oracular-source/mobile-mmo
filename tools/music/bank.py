@@ -54,11 +54,11 @@ def note(inst, m, dur, vel=.7):
     if inst == 'softbox': # the music box made easy on the ears (owner, Dec 18 20:56: "too jarring"): written pitch, not an octave up;
         # a rounded strike instead of a click; only a whisper of the metal ring, gone in a blink; the top end rolled off
         n = int(1.8 * SR); t = np.arange(n) / SR
-        x = np.sin(2 * np.pi * f * t) * np.exp(-t / .7) + .18 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t / .25) + .04 * np.sin(2 * np.pi * f * 2.98 * t) * np.exp(-t / .04)
-        return lp(x * np.minimum(1, t / .006), 2800) * vel * .85
+        x = np.sin(2 * np.pi * f * t) * np.exp(-t / .7) + .1 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t / .2) + .02 * np.sin(2 * np.pi * f * 2.98 * t) * np.exp(-t / .03)
+        return lp(lp(x * np.minimum(1, t / .009), 2000), 3000) * vel * .85
     if inst == 'softcel': # celesta, softened the same way
         n = int(1.6 * SR); t = np.arange(n) / SR
-        return lp((np.sin(2 * np.pi * f * t) * np.exp(-t / .9) + .08 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t / .1)) * np.minimum(1, t / .006), 2600) * vel
+        return lp(lp((np.sin(2 * np.pi * f * t) * np.exp(-t / .9) + .04 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t / .08)) * np.minimum(1, t / .009), 1900), 3000) * vel
     if inst == 'softtick': # a padded knock instead of a click
         n = int(.3 * SR); t = np.arange(n) / SR
         return lp(np.sin(2 * np.pi * 110 * t) * np.exp(-t / .06) + .25 * np.sin(2 * np.pi * 520 * t) * np.exp(-t / .01), 1200) * vel * .8
@@ -101,7 +101,7 @@ def note(inst, m, dur, vel=.7):
         x = (osc(BOWM, f, n, .003, 4.4, .3) + osc(BOWM, f * 1.0035, n, .003, 4.9, .3)) / 2 + .05 * np.sin(2 * np.pi * f * 2.76 * np.arange(n) / SR)
         x = lp(x, 3200); e = env(n, .12, .5, .8, .35, hold)
     elif inst == 'glassharm': # glass harmonica: pure tone rubbed into being, beating softly
-        x = (np.sin(2 * np.pi * f * np.arange(n) / SR) + np.sin(2 * np.pi * f * 1.003 * np.arange(n) / SR) + .2 * np.sin(2 * np.pi * f * 2 * np.arange(n) / SR)) / 2.2; e = env(n, .18, .6, .7, .4, hold)
+        x = (np.sin(2 * np.pi * f * np.arange(n) / SR) + np.sin(2 * np.pi * f * 1.003 * np.arange(n) / SR) + .1 * np.sin(2 * np.pi * f * 2 * np.arange(n) / SR)) / 2.1; e = env(n, .18, .6, .7, .4, hold)
     elif inst == 'synpad': # soft old synth strings: two saws a hair apart, filtered dark
         tb = table([1 / k for k in range(1, 14)]); x = lp((osc(tb, f, n) + osc(tb, f * 1.004, n)) / 2, 1500); e = env(n, .25, .6, .8, .5, hold)
     elif inst == 'saw': # a musical saw: almost a pure tone, a slow wide wobble, sliding up into each note
@@ -117,7 +117,8 @@ INST = ['harpsi', 'lute', 'dulcimer', 'kalimba', 'celesta', 'chime', 'flute', 'o
 class Mix:
     def __init__(s, secs): s.n = int(secs * SR); s.dry = np.zeros((2, s.n)); s.wet = np.zeros((2, s.n))
     def play(s, t, inst, m, dur, vel=.7, pan=0., rev=.4):
-        x = note(inst, m, dur, vel); i = int(t * SR); k = min(len(x), s.n - i)
+        x = note(inst, m, dur, vel).copy(); f = min(len(x), int(.04 * SR)); x[-f:] *= np.linspace(1, 0, f) ** 2 # no click at the end
+        i = int(t * SR); k = min(len(x), s.n - i)
         if k <= 0: return
         g = np.array([np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)])[:, None]
         s.dry[:, i:i + k] += g * x[:k]; s.wet[:, i:i + k] += g * x[:k] * rev
@@ -127,7 +128,7 @@ class Mix:
             if n_: s.play(t0 + b * spb, inst, num(n_) + shift, l * spb * legato, vel, pan, rev)
             b += l
     def done(s, room=2.6):
-        ir = np.exp(-np.arange(int(room * SR)) / SR / (room / 6.9)); ir = np.stack([lp(R.normal(0, 1, len(ir)), 5000) * ir for _ in (0, 1)]) * .03
+        ir = np.exp(-np.arange(int(room * SR)) / SR / (room / 6.9)); ir = np.stack([lp(R.normal(0, 1, len(ir)), 3000) * ir for _ in (0, 1)]) * .03
         ir[:, :int(.02 * SR)] = 0; x = s.dry + np.stack([fftconvolve(s.wet[c], ir[c])[:s.n] for c in (0, 1)])
         return resample_poly(x, 2, 1, axis=1) # back up to 44.1 kHz; the 22 kHz top end stays soft, like the old banks
 def save(x, path, lufs=-26): # owner, Dec 18: still loud at -23; now -26
@@ -135,7 +136,7 @@ def save(x, path, lufs=-26): # owner, Dec 18: still loud at -23; now -26
     p = sum(kweight(c) ** 2 for c in x); w = int(.4 * 44100); b = p[:p.size // w * w].reshape(-1, w).mean(1); b = b[b > b.max() * .05]
     x = x * 10 ** ((lufs - (-.691 + 10 * np.log10(b.mean()))) / 20); x = x / max(1, np.abs(x).max() / .95)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', '44100', '-ac', '2', '-i', '-', '-b:a', '128k', path], input=x.T.astype(np.float32).tobytes(), check=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', '44100', '-ac', '2', '-i', '-', '-q:a', '0', path], input=x.T.astype(np.float32).tobytes(), check=True)
 PHRASE = 'A4:1 D5:1 F5:1 | E5:2 D5:1 | Db5:2 F5:1 | Bb4:3'
 def sheet():
     for k in INST:
@@ -230,20 +231,24 @@ def produce(x, marks, bar, t0, nbars, sr=44100):
     lo = np.stack([sosfilt(butter(2, 850, 'low', fs=sr, output='sos'), c) for c in x]) # underwater: the breakdown loses its top
     w = np.clip((u - tb) / bar, 0, 1) * np.clip((th + bar * .5 - u) / (bar * .5), 0, 1); x = x * (1 - w) + lo * w * .8
     ir = np.exp(-np.arange(int(4 * sr)) / sr / .6) * np.random.default_rng(3).normal(0, 1, int(4 * sr)) * .02 # a bigger room, swelling in
+    ir = sosfilt(butter(2, 2500, 'low', fs=sr, output='sos'), ir) # soft room, no fizz
     big = np.stack([fftconvolve(c, ir)[:n] for c in x]); sw = np.clip((u - (tb - 2 * bar)) / (2 * bar), 0, 1) * np.clip((th + bar - u) / bar, 0, 1)
     x = x * (1 - .35 * sw) + big * (.2 + .45 * sw)
     g = np.ones(n) # breathing: everything dips a little on each beat 1 and swells back
     for k in range(nbars):
         a = int((t0 + k * bar) * sr); m = min(int(.35 * sr), n - a)
-        if m > 0: g[a:a + m] *= 1 - .18 * np.exp(-np.arange(m) / sr / .12)
+        if m > 0: v = np.arange(m) / sr; g[a:a + m] *= 1 - .14 * np.exp(-v / .12) * np.minimum(1, v / .03) # glides down, never steps (a step popped every bar)
     x = x * g
     sub = np.zeros(n) # the low pulse: a soft sine on each 1, A in the breakdown, D elsewhere
     for k in range(nbars):
         tt = t0 + k * bar; f = 55 if tb <= tt < th else 73.4; a = int(tt * sr); m = min(int(.5 * sr), n - a)
         if m > 0: v = np.arange(m) / sr; sub[a:a + m] += np.sin(2 * np.pi * f * v) * np.exp(-v / .18) * np.minimum(1, v / .01)
+    x = np.stack([sosfilt(butter(1, 3500, 'low', fs=sr, output='sos'), c) for c in x]) # gentle roll-off over the whole top end (owner: still "ringy")
     return x + sub * np.abs(x).max() * .06 # no peak squashing: it crackled when the bass and drum hit together (owner, Dec 18)
 def toy2():
     grave('toybox2', True, 'graveyard-toybox2')
+def toy3():
+    grave('toybox2', True, 'graveyard-toybox3')
 def styles():
     grave('ours', True, 'graveyard-C2')
     for k in ('toybox', 'synth', 'noir'): grave(k, True, f'graveyard-{k}')
@@ -251,4 +256,4 @@ def abc():
     grave('ours', False, 'graveyard-A'); grave('old', True, 'graveyard-B'); grave('ours', True, 'graveyard-C')
     for k in INST2:
         M = Mix(9.5); M.line(.2, .66, PHRASE, k, .75, 0, .35, -12 if k == 'muted' else 0); save(M.done(), f'{OUT}/{k}.mp3', -25)
-if __name__ == '__main__': {'sheet': sheet, 'grave': grave, 'abc': abc, 'styles': styles, 'toy2': toy2}[sys.argv[1]]()
+if __name__ == '__main__': {'sheet': sheet, 'grave': grave, 'abc': abc, 'styles': styles, 'toy2': toy2, 'toy3': toy3}[sys.argv[1]]()
