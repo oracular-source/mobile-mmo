@@ -1,6 +1,6 @@
 """GRD1 (Art 2, Dec 18): film the same crossroads spot with and without ?ground2 (the ground love pass draft), a player
 walking through, at true brightness and one image pixel per game pixel. Run from the repo root:
-  python3 tools/showcase/film_ground.py <spot> <0|1>      spots: a (the crossroads), b (the campfire), c (Old Wick's bank)
+  python3 tools/showcase/film_ground.py <spot> <0|1|2> (2 = ground and the ROAD1 road draft)      spots: r (the north road), a (the crossroads), b (the campfire), c (Old Wick's bank)
 Frames land in /tmp/grd/<spot><flag>_NNN.png. Join them with tools/showcase/film_ground_gif.py."""
 import asyncio,base64,sys,os
 from playwright.async_api import async_playwright
@@ -9,6 +9,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPOTS={'a':((22.5,31.5),[(30,27.5),(23,24.5)],(26,28.2),(200,150)),
        'b':((16.5,27.5),[(23.5,25.8),(19,23)],(20.5,25.8),(200,150)),
        'c':((25.6,11.5),[(29.5,8.6),(34,10.6)],(30,9.6),(200,150)),
+       'r':((25.5,24),[(26.2,15),(25.6,21)],(26,19.5),(200,150)),
        'w':((8,36),[(13,33),(6,31.5)],(9.5,33.5),(200,150))}
 async def main(spot,flag):
   (sx,sy),legs,(fx,fy),(cw,ch)=SPOTS[spot];out=os.environ.get('FILM_OUT','/tmp/grd');os.makedirs(out,exist_ok=True)
@@ -16,7 +17,7 @@ async def main(spot,flag):
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
     pg=await b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.goto('file://'+ROOT+'/index.html?debug&film');await pg.evaluate("()=>{localStorage['ashfen-class']=JSON.stringify('warrior')}")
-    await pg.goto('file://'+ROOT+'/index.html?debug&film&level=9&area=crossroads'+('&ground2' if flag else ''))
+    await pg.goto('file://'+ROOT+'/index.html?debug&film&level=9&area=crossroads'+('&ground2' if flag else '')+('&road2' if flag==2 else ''))
     await pg.wait_for_timeout(1500)
     try: await pg.click('text=Play',timeout=1500)
     except Exception: pass

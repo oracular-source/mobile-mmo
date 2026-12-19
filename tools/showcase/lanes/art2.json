@@ -3,46 +3,27 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.706",
+   "version": "v0.714",
    "date": "2026-12-18",
    "lane": "art2",
-   "tag": "Live: Sunken Graveyard graves",
-   "file": "v0.694-ed1c-graves.gif",
-   "title": "LIVE: Sunken Graveyard: one open grave, not a row of them",
-   "note": "The straight column of four open graves is gone (and the other scattered ones): one open grave is left, off to the side in the middle of a row, with headstones in every other spot. It's redrawn to read as a grave: its own headstone still stands at the head, a black pit with the lit earth wall at the back, and a rounded heap of dug dirt beside it. The chapel's monks' plot uses the same drawing. True brightness, game zoom 3x. Before and after flip every second.",
-   "ask": []
-  },
-  {
-   "version": "v0.706",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Draft: headstones",
-   "file": "v0.694-ed1c-headstones.gif",
-   "title": "DRAFT: new headstone set (not in the game yet)",
-   "note": "Four stones instead of today's five: a round-topped slab on a plinth with a carved cross and worn lines, a stone cross on a stepped base, a tall slab that leans with a crack and a knocked-off corner, and a low marker. Each has a lit top and left edge with a darker right side so it has thickness, moss on the tops, rain streaks and lichen on some, now and then a pixel off the line so the rows look set by hand. Same scene, today's stones and the draft flip every second. True brightness, game zoom 3x.",
+   "tag": "Draft: road pass (crossroads)",
+   "file": "v0.714-road1-a.gif",
+   "title": "DRAFT: Road pilot, the crossing",
+   "note": "The new ground you passed is on in both halves. The tag at top left flips between 'today', meaning today's road, and 'new', meaning the road draft. New: one worn groove runs down the middle of each road, the way horses and feet would wear it, and it bends where the roads meet. The road is no longer one flat brown: it has dusty and damp stretches and clumps of darker grit. The edges are ragged, with grass creeping in here and there. A few broken, half-sunk cobbles sit at the crossing itself as a nod to Town 1, with plain dirt where the rest were lost. This is a draft only, and the live game is unchanged. Filmed at true brightness, not brightened.",
    "ask": [
-    "5. Headstones: go with this set across Zone 1 (graveyard, chapel, crypt)? Recommendation: yes"
+    "1. Road pilot: is this the direction (groove down the middle, ragged edges, darker grit)? If yes, it goes live in the crossroads with the ground, then on the other roads. Recommendation: yes",
+    "2. Cobbles at the crossing: right amount, more, or fewer? Recommendation: keep as is",
+    "3. The groove: keep it as wide as this, or make it thinner, like a single foot trail? Recommendation: a touch thinner"
    ]
   },
   {
-   "version": "v0.706",
+   "version": "v0.714",
    "date": "2026-12-18",
    "lane": "art2",
-   "tag": "Live: Zone 1 one-offs",
-   "file": "v0.694-ed1c-cryptwalls.gif",
-   "title": "LIVE: Crypt: plain walls, no skull rows",
-   "note": "The ossuary's skull shelves are now plain low stone walls like the rest of the crypt, with the odd empty hole in the face. Nothing sticks out past a wall's end any more (the little bone lines and the stepped-down strip are gone), and the broken slots in the back wall are empty holes, no skulls. True brightness, 1 for 1 (3x). Before and after flip every second.",
-   "ask": []
-  },
-  {
-   "version": "v0.706",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Live: Zone 1 one-offs",
-   "file": "v0.694-ed1c-cryptdoors.gif",
-   "title": "LIVE: Crypt: both entrances lined up",
-   "note": "Left: the stairs up to the graveyard. Right: the stairs out to Wolfwood. The top step now starts on the same line as the wall beside it, the walls frame the steps with a thin dark edge, and the stray strip under the bottom step is gone. True brightness, 1 for 1 (4x). Before and after flip every second.",
-   "ask": []
+   "tag": "Draft: road pass (crossroads)",
+   "file": "v0.714-road1-r.gif",
+   "title": "DRAFT: Road pilot, the north road",
+   "note": "The same flip on the straight road north toward the bridge. The old ruts that looked painted on are gone. In their place, a worn groove wanders down the middle and breaks now and then, with ragged grassy edges and little groups of stones near the sides. Filmed at true brightness."
   },
   {
    "version": "v0.706",
@@ -53,89 +34,6 @@
    "title": "LIVE: The ashcaller in the game, 8 directions",
    "note": "He's in. Filmed in the Ruined Chapel at the game's real brightness and speed. First he walks a loop so you see every direction, his whirl of ash still turning in his hand and trailing behind him as he moves. Then you step round him and he turns to face you and throws Ash Bolt from all 8 sides; the bolt now leaves from the fire in his hand instead of his chest. Last, his close-up fire swing from four sides. When he dies he still falls facing forward. His damage, cast time and range are unchanged.",
    "ask": []
-  },
-  {
-   "version": "v0.706",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Draft: ground love pass (crossroads)",
-   "file": "v0.694-grd1-ground-a.gif",
-   "title": "DRAFT: Ground pilot, the crossroads",
-   "note": "Today and the new ground swap every second as you walk the same steps (tag top left). New: the grass comes in patches of different sizes: damp dark-green hollows, lusher clumps, dry yellowed swathes, little drifts of flowers and clover, and the grass wears down to bare dirt along the roads, where feet go. Tall tufts stand just past the worn edge. Only on in this draft, the live game is unchanged. True brightness, not brightened.",
-   "ask": [
-    "8. Ground pilot: is this the direction (more kinds of patches, clustered, worn paths)? If yes it goes live in the crossroads, then every area. Recommendation: yes",
-    "9. Anything you want more or less of (flowers, dirt, moss, stones)?"
-   ]
-  },
-  {
-   "version": "v0.706",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Draft: ground love pass (crossroads)",
-   "file": "v0.694-grd1-ground-b.gif",
-   "title": "DRAFT: Ground pilot, the campfire",
-   "note": "Same flip. The ground round the campfire is trodden to bare dirt, with a worn shortcut to the road, and greener, damper grass under the trees behind it. True brightness."
-  },
-  {
-   "version": "v0.706",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Draft: ground love pass (crossroads)",
-   "file": "v0.694-grd1-ground-c.gif",
-   "title": "DRAFT: Ground pilot, Old Wick's bank",
-   "note": "Same flip. A faint trodden line runs from the road round the bush to where Old Wick fishes; the grass by the creek is darker and damper, with moss in it. True brightness."
-  },
-  {
-   "version": "v0.706",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Live: Zone 1 one-offs",
-   "file": "v0.694-ed1c-wading.gif",
-   "title": "LIVE: Wading: the ring stays in the water",
-   "note": "Walking out of the crossroads creek. Left is before: the ripple ring and the water at your legs came up onto the bank with you. Right is now: each bit of the ring and the water only shows where the ground is really water, so it shrinks away at the shoreline as you step out. True brightness, 3x.",
-   "ask": []
-  },
-  {
-   "version": "v0.706",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Live: Zone 1 one-offs",
-   "file": "v0.694-ed1c-urn.gif",
-   "title": "LIVE: Dungeon 1: the spilled urn is back",
-   "note": "The catacomb urn lies tipped on its side again, its dark mouth to the right and a fan of grey ash spilled out on the floor, still clear of the wall. Left before (standing), right now. True brightness, 3x.",
-   "ask": []
-  },
-  {
-   "version": "v0.706",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Live: Zone 1 one-offs",
-   "file": "v0.694-ed1c-bedrolls.gif",
-   "title": "LIVE: Dungeon 1: bedrolls as long as a person",
-   "note": "The cult's bedrolls by the south wall are now a body long (20 px, a person is 18 tall) and wider, with the pillow, the turned-back top and a little thickness at the front. Left before, right now. True brightness, 3x.",
-   "ask": []
-  },
-  {
-   "version": "v0.706",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Live: Zone 1 one-offs",
-   "file": "v0.694-ed1c-bridge.gif",
-   "title": "LIVE: Crossroads: handrails on the old bridge",
-   "note": "From your note: low wooden handrails down both sides of the bridge, a post at each end and one in the middle, so you can't fall off. They start and stop exactly where the boards do, and you still walk the deck between them. True brightness, nothing brightened. Before, then after.",
-   "ask": []
-  },
-  {
-   "version": "v0.706",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Live: Zone 1 one-offs",
-   "file": "v0.694-ed1c-bankyard.gif",
-   "title": "LIVE: Town 1: stone walk and lamp at the bank",
-   "note": "From your notes: the worn dirt patch under the bank door is now a stone walk from the square up to his steps, and the lamp post's lantern hangs out over that walk (its glow moved with it). Barrels and crate stay. True brightness, nothing brightened. Before, then after.",
-   "ask": [
-    "6. The small white thing you saw on the road left of the banker isn't anything we placed: nothing sits on that spot in the game, and I watched it for 30 seconds without it showing up. It was only in that one clip, so it was most likely something passing through (a critter) at that moment. If you still see it in the game, send me a screenshot and I'll hunt it down. Recommendation: nothing to remove."
-   ]
   }
  ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."

@@ -538,6 +538,7 @@ function* paintGroundGen(A,g,groundOf){ // pauses after each row of tiles (see B
       let cx=px,cy=py;if(!built[t]){const k=((py>>1)*OW+(px>>1))*2;cx+=OFF[k];cy+=OFF[k+1]}
       d32[py*W+px]=pal[t][cell[((cy>>3)+1)*CW+(cx>>3)+1]]}}yield}
   ground2Px(A,types,at,d32,W,H); // GRD1 draft, ?ground2 only
+  g2Road(A,types,at,d32,W,H); // ROAD1 draft, ?ground2&road2 only
   putPx(g,img);
   if(!readsPixels())A.groundPx=img.data; // the minimap's colours when this browser can't read the canvas back (Firefox privacy)
   return {types:types,at:at}}
@@ -585,7 +586,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         else if(i===4&&r1<0.2){R(x,y,2,1,'#4a3424');R(x+1,y-1,1,1,'#5a3e28')}else if(i===5&&r1<0.06){R(x,y,3,1,AP.trunkHi);R(x+2,y-1,1,1,AP.trunkHi)}else if(i===5&&r1<0.1)R(x,y,1,1,AP.stone)}
       else if(gname==='grass'){if(i<4&&!ground2Skip(A,x,y)){R(x,y,1,2,i%2?AP.ggTuft:AP.ggTuft2);if(i===1)R(x+1,y,1,1,AP.ggTuft)}}
       else if(gname==='dirt_path'||gname==='gate'){if(i<3)R(x,y,1,1,AP.pebble);else if(i===3)R(x,y,2,1,'#4a3e32')}
-      else if(gname==='road'){
+      else if(gname==='road'&&!g2RoadOn(A)){ // (ROAD1's draft draws its own road: g2Road)
         // Packed dirt road (v0.187, owner: the old full-width rut lines read as planks laid across the road): grit and a few
         // stones, and two broken wheel ruts that run ALONG the road (dashes with gaps and a wobble, never straight across a tile).
         // A two-wide road gets one rut in each tile, so the pair sits a cart's width apart.
@@ -646,6 +647,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
     // Heart pass (v0.49): leaves drift under the dead trees.
     if(gname==='dead_grass'&&[[0,1],[0,-1],[1,0],[-1,0],[0,0]].some(([dx,dy])=>name(tx+dx,ty+dy)==='dead_tree'))for(let i=0;i<4;i++){const x=bx+Math.floor(ah(tx,ty,100+i)*15),y=by+Math.floor(ah(tx,ty,110+i)*15);R(x,y,2,1,i%2?'#4a3424':'#5e4026')}
   }yield}
+  g2RoadDetail(A,R); // ROAD1 draft, ?ground2&road2 only
   ground2Detail(A,R); // GRD1 draft, ?ground2 only
 
   // 1b) Water with natural edges (v0.52): drawn over the square tiles as one smooth shape, then the bank details.
@@ -3096,3 +3098,69 @@ function ground2Detail(A,R){
   A.g2reg=null} // done with it: free the memory
 // Turn the usual even sprinkle of grass tufts down where the new pass has its own (worn, bare and moss ground).
 function ground2Skip(A,x,y){const g=A.g2reg;if(!g)return false;const r=g[y*A.g2W+x];return r===6||r===7||r===3}
+/* ---------- ROAD1 road love pass (Art 2 DRAFT, Dec 18; only with ?ground2&road2, only the crossroads for now) ----------
+   Owner: "the road doesn't look very good on the crossroads"; ruts down the MIDDLE (few carts, mostly horses and feet);
+   a few broken cobbles at the crossing as a nod to Town 1's cobble pass. Technique (pixel tile guides; our palette):
+   1) one worn groove follows the road's own middle line, bending with it, broken now and then so it never reads as a rail;
+   2) the road isn't one flat brown: dusty and damp swathes plus darker grit in clumps; 3) the edge is ragged, the grass
+   creeps in at some spots, never a hard square line; 4) stones come in little groups with plain dirt between.
+   Stable: the painter's own hash and noise only (never rng()/rnd()). */
+const ROAD2=GROUND2&&typeof location!=='undefined'&&/[?&]road2\b/.test(location.search);
+const R2_COBBLE={crossroads:[[26,29,2.8]]}; // the crossing: centre tile x, y and radius in tiles
+const g2RoadOn=A=>ROAD2&&G2_AREAS.has(A.id);
+function g2Road(A,types,at,d32,W,H){
+  if(!g2RoadOn(A))return;const ri=types.indexOf('road');if(ri<0)return;
+  const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
+  const C={base:['#6e5a48','#6b5746','#705c4a','#6a5645'].map(pack),dust:['#7a6551','#7c6753','#786350','#7b6652'].map(pack),
+    damp:['#5f4d3e','#5d4b3c','#614f3f','#5e4c3d'].map(pack),grit:pack('#574535'),groove:['#4a3b2e','#483a2d'].map(pack),
+    shoulder:['#5a4838','#584737'].map(pack),creep:G2P.worn.map(pack),creep2:G2P.dry.map(pack)};
+  const N=W*H,notR=new Uint8Array(N);for(let i=0;i<N;i++)if(at[i]!==ri)notR[i]=1;
+  const dE=g2Dist(notR,W,H,20); // how far inside the road each pixel is (0 off the road)
+  // The middle line: road pixels as deep as the deepest pixel in a 9 px window (the road's spine; bends at the turns).
+  const R=4,hm=new Float32Array(N),M=new Float32Array(N);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let m=0;for(let k=-R;k<=R;k++){const X=x+k;if(X>=0&&X<W&&dE[y*W+X]>m)m=dE[y*W+X]}hm[y*W+x]=m}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let m=0;for(let k=-R;k<=R;k++){const Y=y+k;if(Y>=0&&Y<H&&hm[Y*W+x]>m)m=hm[Y*W+x]}M[y*W+x]=m}
+  const big=noiseGrid(W+64,H+64,48,801),mid=noiseGrid(W+64,H+64,16,802),sml=noiseGrid(W+64,H+64,6,803),jit=noiseGrid(W+64,H+64,3,804),gap=noiseGrid(W+64,H+64,11,805);
+  const spine=new Uint8Array(N);for(let i=0;i<N;i++){if(notR[i])continue;const x=i%W,y=(i/W)|0;if(dE[i]>=4&&dE[i]>=M[i]-0.9+(jit(x,y)-0.5)*0.6)spine[i]=1}
+  const dG=g2Dist(spine,W,H,10);
+  const reg=new Uint8Array(N);A.r2reg=reg; // 1 road, 2 groove, 3 grass creeping in at the edge, 4 road near its edge (stones go here)
+  for(let y=0;y<H;y++){const yy=y*1.6;for(let x=0;x<W;x++){const i=y*W+x;if(notR[i])continue;
+    const k=(x>>2^y>>1)&3,j=(jit(x,y)-0.5);
+    // Ragged edge: grass creeps a few pixels in where the noise says, the road keeps its line elsewhere.
+    const creep=1.2+mid(x+40,yy)*3.4+j*1.2;
+    if(dE[i]<creep&&dE[i]<4.5){reg[i]=3;d32[i]=(big(x+9,yy)>0.5?C.creep:C.creep2)[k];continue}
+    // The groove: dark and packed down the middle, a softer shoulder either side; broken where the gap noise is high.
+    const broke=gap(x,yy)>0.68,deep=dG[i]<1.2&&!broke,sh=dG[i]<2.6;
+    if(deep){reg[i]=2;d32[i]=C.groove[(x+y)&1];continue}
+    let c=C.base[k];const b=big(x,yy)+j*0.2;
+    if(b>0.66)c=C.dust[k];else if(b<0.3)c=C.damp[k];
+    if(sh&&!broke)c=C.shoulder[k&1];else if(sh)c=C.damp[k];
+    else if(sml(x,yy)>0.74&&mid(x,yy)>0.45)c=C.grit; // darker grit in clumps, not an even sprinkle
+    d32[i]=c;reg[i]=dE[i]<8?4:1}}
+  A.r2W=W}
+// The small things on the road, drawn after the usual details: broken cobbles at the crossing (bluish greys like Town 1's
+// flagstones, light top, dark lip, shadow under), little groups of stones near the edges, and the odd tuft of grass
+// surviving on the road's sides where feet don't go.
+function g2RoadDetail(A,R){
+  const reg=A.r2reg;if(!reg)return;const W=A.r2W,H=reg.length/W,rg=(x,y)=>x<0||y<0||x>=W||y>=H?0:reg[y*W+x];
+  // Bigger, rounder stones (4 x 3: cut corners), toned toward the dirt so they sit IN the road, kept in clumps (whole
+  // stretches of plain dirt where the rest were robbed out or sank), thinning out toward the edge of the crossing.
+  const COB=[['#666166','#57535a','#3a363c'],['#5f5b5f','#514d53','#353238'],['#6c6669','#5c575c','#3d393e'],['#5a5658','#4c484c','#333034']];
+  (R2_COBBLE[A.id]||[]).forEach(([cx,cy,rad])=>{const ox=cx*T,oy=cy*T,rp=rad*T,clump=noiseGrid(W+64,H+64,9,816);
+    for(let row=-Math.ceil(rp/4);row*4<=rp;row++)for(let col=-Math.ceil(rp/5)-1;col*5<=rp;col++){
+      const x=Math.round(ox+col*5+(row&1)*2+(ah(col,row,817)-0.5)*1.2),y=Math.round(oy+row*4),d=Math.hypot((x-ox)/1.2,y-oy)/rp;
+      if(d>1||clump(x,y)<0.42+d*0.38||ah(x,y,812)<0.12)continue; // gone in patches, more of them gone toward the rim
+      let ok=true;for(let k=0;k<4&&ok;k++)for(let m=0;m<3;m++){const g=rg(x+k,y+m);if(g!==1&&g!==2&&g!==4){ok=false;break}}if(!ok)continue;
+      const c=COB[Math.floor(ah(x,y,813)*4)],sunk=ah(x,y,815)<0.3;
+      if(sunk){R(x+1,y+1,2,1,c[1]);R(x,y+2,4,1,'#3a2f25');continue} // sunk to its top: a flat sliver in the dirt
+      R(x,y,4,1,c[1]);R(x+1,y,2,1,c[0]);R(x,y+1,4,1,c[1]);R(x+1,y+1,1,1,c[0]);R(x,y+2,4,1,c[2]);R(x+1,y+3,3,1,'#2e2820')}});
+  const CS=32;
+  for(let cy=0;cy*CS<H;cy++)for(let cx=0;cx*CS<W;cx++)for(let s=0;s<2;s++){
+    const r0=ah(cx,cy,820+s),ox=cx*CS+Math.floor(ah(cx,cy,822+s)*CS),oy=cy*CS+Math.floor(ah(cx,cy,824+s)*CS),here=rg(ox,oy);if(!here)continue;
+    const put=(n,rad,f)=>{for(let k=0;k<n;k++){const a=ah(cx*7+k,cy*5+s,826)*6.283,d=Math.sqrt(ah(cx+k,cy*3+s,827))*rad,x=Math.round(ox+Math.cos(a)*d*1.5),y=Math.round(oy+Math.sin(a)*d*0.8);f(x,y,k)}};
+    if((here===4||here===3)&&r0<0.55){ // a little group of stones by the edge
+      put(3+Math.floor(ah(cx,cy,828)*4),5,(x,y,k)=>{const g=rg(x,y);if(g!==4&&g!==3)return;const big=k===0&&ah(x,y,829)<0.6;
+        if(big){R(x-1,y+1,3,1,'#2a231c');R(x-1,y,3,1,'#6a6258');R(x,y-1,2,1,'#7e766a')}else{R(x,y+1,1,1,'#2a231c');R(x,y,1,1,k%2?'#7e766a':'#665e54')}})}
+    else if(here===1&&r0<0.3){ // a few blades surviving between the groove and the edge
+      put(3+Math.floor(ah(cx,cy,830)*3),4,(x,y,k)=>{if(rg(x,y)!==1)return;R(x,y-1,1,2,'#3a4430');if(k%2)R(x+1,y,1,1,'#33402c')})}}
+  A.r2reg=null}

@@ -4,7 +4,8 @@ nearest-pixel enlarging, 255 colours per frame, no dithering.  python3 tools/sho
 import sys,glob
 from PIL import Image,ImageDraw
 spot,out=sys.argv[1],sys.argv[2];K=int(sys.argv[3]) if len(sys.argv)>3 else 3;SEG=38
-A=sorted(glob.glob(f'/tmp/grd/{spot}0_*.png'));B=sorted(glob.glob(f'/tmp/grd/{spot}1_*.png'))
+import os;FA,FB=os.environ.get('FLIP','01')  # ROAD1: FLIP=12 compares the passed ground with the road draft
+A=sorted(glob.glob(f'/tmp/grd/{spot}{FA}_*.png'));B=sorted(glob.glob(f'/tmp/grd/{spot}{FB}_*.png'))
 fr=[]
 for i,(a,b) in enumerate(zip(A,B)):
   new=(i//SEG)%2==1;im=Image.open(b if new else a).convert('RGB');im=im.resize((im.width*K,im.height*K),Image.NEAREST)

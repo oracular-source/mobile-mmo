@@ -23075,5 +23075,28 @@
   "file": "v0.708-prior8g-wail_vanish.gif",
   "title": "DRAFT: Prior wail into the vanish",
   "note": "The wail running straight into him sinking away."
+ },
+ {
+  "version": "v0.714",
+  "date": "2026-12-18",
+  "lane": "art2",
+  "tag": "Draft: road pass (crossroads)",
+  "file": "v0.714-road1-a.gif",
+  "title": "DRAFT: Road pilot, the crossing",
+  "note": "The new ground you passed is on in both halves. The tag at top left flips between 'today', meaning today's road, and 'new', meaning the road draft. New: one worn groove runs down the middle of each road, the way horses and feet would wear it, and it bends where the roads meet. The road is no longer one flat brown: it has dusty and damp stretches and clumps of darker grit. The edges are ragged, with grass creeping in here and there. A few broken, half-sunk cobbles sit at the crossing itself as a nod to Town 1, with plain dirt where the rest were lost. This is a draft only, and the live game is unchanged. Filmed at true brightness, not brightened.",
+  "ask": [
+   "1. Road pilot: is this the direction (groove down the middle, ragged edges, darker grit)? If yes, it goes live in the crossroads with the ground, then on the other roads. Recommendation: yes",
+   "2. Cobbles at the crossing: right amount, more, or fewer? Recommendation: keep as is",
+   "3. The groove: keep it as wide as this, or make it thinner, like a single foot trail? Recommendation: a touch thinner"
+  ]
+ },
+ {
+  "version": "v0.714",
+  "date": "2026-12-18",
+  "lane": "art2",
+  "tag": "Draft: road pass (crossroads)",
+  "file": "v0.714-road1-r.gif",
+  "title": "DRAFT: Road pilot, the north road",
+  "note": "The same flip on the straight road north toward the bridge. The old ruts that looked painted on are gone. In their place, a worn groove wanders down the middle and breaks now and then, with ragged grassy edges and little groups of stones near the sides. Filmed at true brightness."
  }
 ]
