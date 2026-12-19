@@ -20,7 +20,7 @@ async def main(spot,flag):
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
     pg=await b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.goto('file://'+ROOT+'/index.html?debug&film');await pg.evaluate("()=>{localStorage['ashfen-class']=JSON.stringify('warrior')}")
-    await pg.goto('file://'+ROOT+'/index.html?debug&film&level=9&area='+area+('' if flag else '&ground2=0')+('&road2=0' if flag==1 else '')+('&cob2' if flag==3 else ''))  # 0 old, 1 new ground + old road, 2 both new (live), 3 + COB1 cobbles
+    await pg.goto('file://'+ROOT+'/index.html?debug&film&level=9&area='+area+('' if flag else '&ground2=0&cob2=0')+('&road2=0' if flag==1 else '')+('&cob2' if flag==3 else ''))  # 0 old, 1 new ground + old road, 2 both new (live), 3 + COB1 cobbles
     await pg.wait_for_timeout(1500)
     try: await pg.click('text=Play',timeout=1500)
     except Exception: pass

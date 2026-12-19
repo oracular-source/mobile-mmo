@@ -3,17 +3,36 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.739",
+   "date": "2026-12-19",
+   "lane": "art2",
+   "tag": "Town stone (Town 1), live",
+   "file": "v0.739-cob4-t.gif",
+   "title": "LIVE: Town 1 stone, the square",
+   "note": "Live now. Round 3's stones with your last note: the whole missing stones are gone. Instead, a few stones have a small broken patch in part of them, filled with the same dirt as the town's paths so they blend in. The new grass and dirt surround the square. The flip shows 'today', the old slabs, against 'new'. True brightness."
+  },
+  {
+   "version": "v0.739",
+   "date": "2026-12-19",
+   "lane": "art2",
+   "tag": "Town stone (Town 1), live",
+   "file": "v0.739-cob4-k.gif",
+   "title": "LIVE: Town 1 stone, up to the bank",
+   "note": "Live now: the stone forecourt runs the bank's full width up to his steps. True brightness."
+  },
+  {
    "version": "v0.736",
    "date": "2026-12-19",
    "lane": "art2",
    "tag": "Draft: town stone pass (Town 1)",
    "file": "v0.736-cob3-t.gif",
    "title": "DRAFT: Town 1 stone round 3, the square",
-   "note": "Round 2's big calm stones, the direction you said was on track, now with some flair. About one stone in six has a story: some are cracked across, split in two, or chipped at a corner, and a few are a shade darker or lighter. Moss creeps along the joints at the edges and in a few damp patches, and the odd stone has sunk away, showing dirt and a blade of grass. The new grass and dirt surround the square. 'today' is the live town. Draft only, true brightness.",
+   "note": "Round 2's big calm stones, the direction you said was on track, now with some flair. About one stone in six has a story: some are cracked across, split in two, or chipped at a corner, and a few are a shade darker or lighter. Moss creeps along the joints at the edges and in a few damp patches, and the odd stone has sunk away, showing dirt and a blade of grass. The new grass and dirt surround the square. 'today' is the live town. Draft only, true brightness. Owner, Dec 19 01:10: \"this looks fantastic ... this is really coming together\"; keep it, but the whole missing stones didn't read: make them small broken patches in the same dirt as around it. Done and live.",
    "ask": [
     "1. Town stone round 3: is this the right amount of flair? If yes, it goes live in Town 1 with the new grass and the bank forecourt, then on the rest of the town's stone. Recommendation: yes",
     "2. Moss and sunken stones: keep, fewer, or more? Recommendation: keep"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.736",
@@ -22,7 +41,8 @@
    "tag": "Draft: town stone pass (Town 1)",
    "file": "v0.736-cob3-k.gif",
    "title": "DRAFT: Town 1 stone round 3, up to the bank",
-   "note": "The bank's stone forecourt with the same flair. Draft only, true brightness."
+   "note": "The bank's stone forecourt with the same flair. Draft only, true brightness. Owner, Dec 19 01:10: \"this looks fantastic ... this is really coming together\"; keep it, but the whole missing stones didn't read: make them small broken patches in the same dirt as around it. Done and live.",
+   "answered": true
   },
   {
    "version": "v0.734",

@@ -16,8 +16,8 @@ MAPS.town1 = {
     'T,TTTTTTTT,WW,,,,,,,ss,,,,,,,WW,TTTTTTTTTT',
     'TTTT,T,,T,WW,,,,,,,,ss,,,,,,,,WW,,TTT,TTTT',
     ',T,T,TT,T,W,,,,,,,,,ss,,,,,,,,,W,TTTTTT,TT',
-    ',T,T,TTT,WW,,,,:::,,ss,,s,,,,,,WW,TTTTT,T,',
-    'TTTTT,,,,W,,,,,,::sssssss,,jjjjjW,,TTTTTTT',
+    ',T,T,TTT,WW,,,,:::,,sssssss,,,,WW,TTTTT,T,',
+    'TTTTT,,,,W,,,,,,::sssssssssjjjjjW,,TTTTTTT',
     'TT,TTTTT,W,,,,,,,ssssssss,,j,,,,W,TTTTTTT,',
     'TT,,TTT,,W,,,,,,,ssssssss,,j,,,,W,,TT,TTTT',
     'TTTT,TT,,W,,,,,,ssssssssss,j,,,,W,,TTT,,,T',
@@ -60,6 +60,7 @@ obj bench 23 11
 obj forge 13 13
 obj barrels 18 15
 # east of the street: the bank (5x3, bigger and grander), a stone walk from his door to the square (ED1c, owner Dec 18: "actual stone leading up to the bank"; was a worn trail)
+# COB1 (owner, Dec 19 01:10): the stone runs the bank's full width up to his steps (row 6, x 22-26), joined to the square
 obj bank 22 3
 # ED1b (Dec 18, audit: the bank was the only bare yard): his stores stacked by the east corner and a lamp post by his trail (a tile clear of the walls, mapcheck rule)
 obj barrels 28 5
