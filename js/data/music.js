@@ -13,5 +13,5 @@ const MUSIC_PIECES={
 };
 // Area key (js/area.js) → piece. The crypt has the graveyard's song made deeper (Dec 17); Dungeon 1's two floors share one.
 const MUSIC={town1:'town',crossroads:'crossroads',rat_tunnel:'tunnel',graveyard:'graveyard',crypt:'crypt',wolfwood:'wolfwood',chapel:'chapel',dungeon1:'dungeon',dungeon1_f2:'dungeon'};
-const MUSIC_LEVEL=0.15;   // at the Music slider's 70 this sits about 7 dB under a sword hit, level with a soft spell
+const MUSIC_LEVEL=0.075; // owner, Dec 18 22:17-22:20: "too loud overall", "bring it down quite a bit", hard to hear spells; 6 dB down from 0.15 (about 13 dB under a sword hit at the slider's 70)
 const MUSIC_BACK=120;     // come back within this many seconds and the piece picks up where it left off

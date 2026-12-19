@@ -152,6 +152,9 @@ BASSV = 1. # the low pluck; round 5 .7 so it doesn't grow when the tune comes do
 CHORDV = 1. # the bouncing chords and running notes; round 6 .8 (owner, Dec 18 21:41: down a tad, the lead stays the lead)
 LEADV = 1. # how loud the tune is against the band; Toy Box round 5 uses .63 (-4 dB)
 ROOM = 1. # how much reverb; Toy Box round 4 uses less (owner: the notes stack into a ring)
+FIT = False # chords picked to hold the tune's notes (round 7)
+LEVEL = False # even the song out section to section (round 7)
+LUFS = -26 # how loud drafts are saved
 SCALE = [2, 4, 5, 7, 9, 10, 1] # D minor with the raised 7th (C#), the graveyard's notes
 def step(m, k): # move m by k steps along the scale (k=-2 is a third below)
     pcs = sorted(SCALE); o, pc = divmod(m, 12)
@@ -176,6 +179,14 @@ def grave(pal='old', prod=False, name='graveyard-1min'):
     spb = .48; bar = 3 * spb; M = Mix(58); t = .3; marks = {}
     A = bars('D3 A3 D4 F4 | D3 A3 D4 E4 | Bb2 F3 Db4 F4 | Bb2 F3 Db4 F4 | D3 A3 D4 F4 | G2 D3 Bb3 E4 | Eb3 Bb3 D4 G4 | A2 E3 C#4 G4')
     A2 = bars('D3 A3 D4 F4 | D3 A3 D4 E4 | Bb2 F3 Db4 F4 | Bb2 F3 Db4 F4 | D3 A3 D4 F4 | G2 D3 Bb3 D4 | A2 E3 C#4 G4 | D3 A3 D4 F4')
+    END = bars('D3 A3 D4 F4 | D3 A3 D4 E4 | Bb2 F3 Db4 F4 | D3 A3 D4 F4')
+    if FIT: # owner, Dec 18 22:19: the low chords didn't match the tune; keep them dark but every chord now holds the tune's long note
+        # bar 2 A minor (holds the E), bar 3 A-C#-F, the spooky augmented chord (holds the tune's C# and F exactly; was B-flat
+        # minor, whose B-flat rubbed on the C#), bar 4 B-flat major (the dark-but-sweet sixth chord), bar 6 plain G minor (its E
+        # rubbed on the tune's F), bar 7 B-flat major (the E-flat chord put a major 7th under the tune's D)
+        A = bars('D3 A3 D4 F4 | A2 E3 C4 E4 | A2 F3 C#4 F4 | Bb2 F3 D4 F4 | D3 A3 D4 F4 | G2 D3 Bb3 D4 | Bb2 F3 Bb3 D4 | A2 E3 C#4 G4')
+        A2 = bars('D3 A3 D4 F4 | A2 E3 C4 E4 | A2 F3 C#4 F4 | Bb2 F3 D4 F4 | D3 A3 D4 F4 | G2 D3 Bb3 D4 | A2 E3 C#4 G4 | D3 A3 D4 F4')
+        END = bars('D3 A3 D4 F4 | A2 E3 C4 E4 | A2 F3 C#4 F4 | D3 A3 D4 F4')
     def lead(t0, txt, inst, vel, pan=0., shift=0, rev=.35):
         vel *= LEADV; b = 0 # the tune sits level with the band, not on top (owner, Dec 18 21:33)
         for m, l in ornament(txt):
@@ -214,7 +225,8 @@ def grave(pal='old', prod=False, name='graveyard-1min'):
     marks['break'] = t
     # 4. breakdown, 6 bars: only kalimba on the beats, a held choir, soft timpani on 1, chimes with the four notes. Still a pulse.
     for i in range(6):
-        tt = t + i * bar; [M.play(tt + b * spb, P['arp'], m, .4, .3 if b == 0 else .2, .3, .4) for b, m in ((0, 57), (1, 64), (2, 61))]
+        tt = t + i * bar; BK = ((57, 64, 61), (57, 64, 67), (57, 65, 61), (57, 62, 65), (57, 64, 61), (57, 64, 61))[i] if FIT else (57, 64, 61) # follows the chimes' note
+        [M.play(tt + b * spb, P['arp'], m, .4, .3 if b == 0 else .2, .3, .4) for b, m in zip((0, 1, 2), BK)]
         M.play(tt, 'timpani', 45, 1.2, .22, 0, .4)
     for i, m in enumerate((69, 67, 65, 62, 64, 61)): # in the breakdown the pad walks with the chimes' four notes, an octave down
         M.play(t + i * bar, 'choir', m - 12, bar * .96, .06, .3, .7); M.play(t + i * bar, 'choir', 57 if m != 67 else 55, bar * .96, .035, -.3, .7)
@@ -225,11 +237,20 @@ def grave(pal='old', prod=False, name='graveyard-1min'):
     for i in range(8): M.play(t + i * bar + 2 * spb, P.get('drum', 'frame'), 0, .2, .1, 0, .2)
     t += 8 * bar
     # 6. ending, 4 bars: the opening phrase, landing on D
-    lead(t, 'A4:1 D5:1 F5:1 | E5:2 D5:1 | Db5:2 F5:1 | D5:3', P['lead'], .5); oompah(t, bars('D3 A3 D4 F4 | D3 A3 D4 E4 | Bb2 F3 Db4 F4 | D3 A3 D4 F4'), .32, .12)
+    lead(t, 'A4:1 D5:1 F5:1 | E5:2 D5:1 | Db5:2 F5:1 | D5:3', P['lead'], .5); oompah(t, END, .32, .12)
     M.play(t + 3 * bar, P.get('bell', 'chime'), 74, 3, .14, -.4, .6)
     x = M.done(2.2 * ROOM if ROOM < 1 else 2.2)
     if prod: x = produce(x, marks, bar, .3, round(t / bar + 4))
-    save(x, f'{OUT}/{name}.mp3'); print(name, round(x.shape[1] / 44100, 1), 's')
+    if LEVEL: x = level(x)
+    save(x, f'{OUT}/{name}.mp3', LUFS); print(name, round(x.shape[1] / 44100, 1), 's')
+def level(x, sr=44100, most=4.):
+    """Evens the song out (owner, Dec 18 22:19: "things all leveled out"): measures each 2 s, pulls loud parts down and quiet parts
+    up toward the middle, at most `most` dB either way, gliding so nothing jumps. The breakdown keeps a little of its dip."""
+    w = 2 * sr; k = -(-x.shape[1] // w); r = np.array([np.sqrt((x[:, i * w:(i + 1) * w] ** 2).mean() + 1e-12) for i in range(k)])
+    db = 20 * np.log10(r); live = db > db.max() - 30; mid = np.median(db[live])
+    g = np.where(live, np.clip((mid - db) * .7, -most, most), 0)
+    c = np.interp(np.arange(x.shape[1]), np.arange(k) * w + w / 2, g); c = np.convolve(c, np.ones(sr) / sr, 'same')
+    return x * 10 ** (c / 20)
 def produce(x, marks, bar, t0, nbars, sr=44100):
     """Modern production on old instruments (MUS5 take B): tape warmth, a soft low pulse felt more than heard, the whole band
     breathing on each beat 1, the breakdown sinking underwater with the room growing around it, and coming back up for home."""
@@ -266,6 +287,9 @@ def toy5():
 def toy6(): # the approved Toy Box mix (owner, Dec 18 21:41): the base for the full graveyard song and the other areas
     global ROOM, LEADV, BASSV, CHORDV
     ROOM, LEADV, BASSV, CHORDV = .55, .63, .7, .8; grave('toybox2', True, 'graveyard-toybox6')
+def toy7(): # owner, Dec 18 22:19: low chords that fit the tune (still ominous), everything levelled out and quieter
+    global ROOM, LEADV, BASSV, CHORDV, FIT, LEVEL, LUFS
+    ROOM, LEADV, BASSV, CHORDV, FIT, LEVEL, LUFS = .55, .63, .7, .8, True, True, -29; grave('toybox2', True, 'graveyard-toybox7')
 def styles():
     grave('ours', True, 'graveyard-C2')
     for k in ('toybox', 'synth', 'noir'): grave(k, True, f'graveyard-{k}')
@@ -273,4 +297,4 @@ def abc():
     grave('ours', False, 'graveyard-A'); grave('old', True, 'graveyard-B'); grave('ours', True, 'graveyard-C')
     for k in INST2:
         M = Mix(9.5); M.line(.2, .66, PHRASE, k, .75, 0, .35, -12 if k == 'muted' else 0); save(M.done(), f'{OUT}/{k}.mp3', -25)
-if __name__ == '__main__': {'sheet': sheet, 'grave': grave, 'abc': abc, 'styles': styles, 'toy2': toy2, 'toy3': toy3, 'toy4': toy4, 'toy5': toy5, 'toy6': toy6}[sys.argv[1]]()
+if __name__ == '__main__': {'sheet': sheet, 'grave': grave, 'abc': abc, 'styles': styles, 'toy2': toy2, 'toy3': toy3, 'toy4': toy4, 'toy5': toy5, 'toy6': toy6, 'toy7': toy7}[sys.argv[1]]()
