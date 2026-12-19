@@ -1700,7 +1700,7 @@ function renderFrame(){
     const em=e.emerge?emergeDraw(e):0;if(em===2){drawEnt(e);lx.restore()}else if(em!==1)drawEnt(e); // a rat climbing out of its hole (js/anim.js)
     // Wading (v0.64): in slow water (Dungeon 1's flood, the crossroads creek) the water covers your feet and shins, with a
     // ripple ring that moves, so you can see why you're slow. Floating things (wisps, the sword) skim over.
-    if(slowArea&&!e.dead&&!e.lying&&!(e.def&&(e.def.float||e.def.swoop))&&e.img!=='blade'&&e!==decoy&&!(e===player&&player.dead>0)){const SA=slowArea,tx=Math.floor(e.x/T),ty=Math.floor(e.y/T);
+    if(slowArea&&!e.dead&&!e.lying&&!(e.def&&(e.def.float||e.def.swoop||typeof BOSS8!=='undefined'&&BOSS8[e.def.img]))&&e.img!=='blade'&&e!==decoy&&!(e===player&&player.dead>0)){const SA=slowArea,tx=Math.floor(e.x/T),ty=Math.floor(e.y/T);
       const dep=tx>=0&&ty>=0&&tx<SA.w&&ty<SA.h&&SA.slow[ty*SA.w+tx]?wadeDepth(e.x,e.y):0;
       // v0.123 (owner): the wading look starts only once you're really in the water and gets deeper as you go in; a splash
       // when you step in, and a ring of ripples spreading from your legs while you're in it.

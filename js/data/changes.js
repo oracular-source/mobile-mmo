@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 19',items:[
+    'The Drowned Prior no longer has a dark box of water drawn across his robe while he stands in his flood.',
     'Every class\'s main attack now carries a little extra, automatically, no new buttons. Warrior: Strike hits 15% harder out of Defensive Stance.',
     'Cleric: each Smite that lands builds Grace (up to 3, gold marks by your character); your next heal casts quicker and costs less.',
     'Paladin: three Strikes ready a guard (marks by your character); the next hit you take is 30% weaker.',

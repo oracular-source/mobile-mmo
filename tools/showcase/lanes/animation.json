@@ -3,25 +3,13 @@
  "title": "Art lane",
  "clips": [
   {
-   "file": "v0.741-prior8-hit.mp4",
-   "title": "IN GAME: The Prior's anchor now lands on you",
-   "version": "v0.742",
+   "file": "v0.745-prior8-hit-nowade.mp4",
+   "title": "IN GAME: The Prior without the stray water box",
+   "version": "v0.745",
    "date": "2026-12-19",
    "lane": "animation",
    "tag": "In the game: the Drowned Prior",
-   "note": "Your note: the swing missed, the anchor stopped well short of you. Now the whole Prior lurches in on the strike so the flukes land right on you, then he settles back as he recovers. On the wind-up he leans back a hair first. He stops at your near side, so he never slides over you, and when you're above him (behind his back) he only leans a little. It's only drawn that way: the hit lands on the same beat for the same damage as before. The clip shows one swing each from the right, the lower right, straight below and the upper left. True game light.",
-   "ask": [
-    "1. Does the anchor land on you now, from every side? If yes, the Bellringer goes in next the same way. Recommendation: yes"
-   ]
-  },
-  {
-   "file": "v0.741-prior8-game-fight.mp4",
-   "title": "IN GAME: The Prior's fight with the lurch: swing, Grasp, walking round him",
-   "version": "v0.742",
-   "date": "2026-12-19",
-   "lane": "animation",
-   "tag": "In the game: the Drowned Prior",
-   "note": "The same fight as before with the new lurch on every swing: you walk round him and he turns and lunges at you from each side."
+   "note": "Your note: his water looked wrong. The game drew its usual knee-deep water patch over anyone standing in the flood. On him it showed as a dark box across his robe, and when he lurched it stayed behind. He doesn't get that patch any more: his own pool and wet hem are already in his pictures. Same swings as before, from four sides. You said the hit lands well enough from every side, so this is the last change on him for now."
   },
   {
    "version": "v0.656",
