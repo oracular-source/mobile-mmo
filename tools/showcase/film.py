@@ -151,6 +151,12 @@ AREA['priordrain']='dungeon1'
 # Smooth rising water (card, owner Nov 21): stand in the Prior's doorway, step in, the portcullis slams and the flood spreads.
 SETUP['priorrise']=_boss%'prior'+"P.x=23*16;P.y=16*16+12;P.dir=-1;P.tx=null;W.focus=m;W.at=6;W.act=()=>{P.y=12*16+8};W.n=130;"
 AREA['priorrise']='dungeon1'
+# PB8 (Art 1, Dec 19): the new 8-direction Prior in the game. You stand off his front-right; he swings the anchor, casts his
+# Grasp, then you walk round him (he drags after you and turns, swinging the way he faces). priordeath: killed for good.
+SETUP['prior8fight']=_boss%'prior'+"m.root=0;m.atk=1.0;m.graspCd=5.5;P.x=m.x+17;P.y=m.y+12;P.dir=-1;P.tx=null;W.focus={x:m.x,y:m.y-4};W.crop=[150,120];W.acts=[[230,()=>{P.tx=m.x-20;P.ty=m.y+16}],[330,()=>{P.tx=m.x-24;P.ty=m.y-14}],[430,()=>{P.tx=m.x+16;P.ty=m.y-22}],[530,()=>{P.tx=m.x+44;P.ty=m.y+8}]];W.n=640;"
+SETUP['priordeath']=_boss%'prior'+"P.x=m.x+30;P.y=m.y+8;P.dir=-1;P.tx=null;W.focus={x:m.x,y:m.y-8};W.crop=[90,70];W.at=12;W.act=()=>{m.finale=1;m.hp=0;killMob(m)};W.n=150;"
+SETUP['prior8vanish']=_boss%'prior'+"P.x=m.x+30;P.y=m.y+8;P.dir=-1;P.tx=null;W.focus={x:m.x,y:m.y-8};W.crop=[90,70];W.at=8;W.act=()=>{m.hp=m.maxhp*0.24;vanishMob(m)};W.n=110;"
+for _k in ('prior8fight','priordeath','prior8vanish'):AREA[_k]='dungeon1'
 for _k,_a in {'priorvanish':'dungeon1','bellvanish':'dungeon1_f2','candlewake':'dungeon1_f2','wakemelt':'dungeon1_f2','finale':'dungeon1_f2'}.items():AREA[_k]=_a
 # Malrec finale (v0.308, Art 2): two demon souls leave his robes and wrap into the Bellringer and the Prior (finalesouls);
 # the watching eye hangs over the fight, its pupil following you as you walk, then flees when both fall (finaleeye; W.pre

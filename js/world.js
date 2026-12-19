@@ -813,6 +813,8 @@ function killQuiet(m){m.dead=true;m.hp=0;m.sp.timer=Infinity;m.sp.mob=null;if(pl
 // vanished (his room's guarded chest moves there, or a new one), and the Bellringer's last toll is a real one: the
 // shockwave rolls out and hurts (and slows) like his Toll, just no stun. The animations (BOSS_FX) play where he stood.
 const VANISH={at:0.25,chest:1.5,toll:0.42}; // chest: seconds until it drops in (after the animation); toll: the slam in his animation
+// The Prior's wail and vanish (PB8) runs longer: the kill (his water draining, the doors, the chest) waits until he's gone.
+function vanishT(m){const D=m.def.grasp&&MOB_DEATH_IMG.prior_vanish&&MOB_DEATH_IMG.prior_vanish.f.length>11?MOB_DEATH_IMG.prior_vanish:null;return D?Math.max(VANISH.chest,D.t.reduce((a,b)=>a+b,0)-0.3):VANISH.chest}
 const FINALE={hp:0.75,dmg:0.75,gap:4,first:2.5,pass:3,rise:3,ring:3,drag:10,wade:0.5}; // wade: speed in the finale water (owner, Nov 30: a 50% slow; the Prior's own room keeps WADE) // rise 60 -> 3 s (owner, Nov 30: the water pours in and fills the whole room from the start)
 const finale={on:false,done:false,armed:false,turn:'toll',cd:0,mobs:[],L:null,at:null,A:null}; // A = the floor it's on
 function finaleReset(){finFxClear();finale.body=null;finale.pay=null;finale.on=false;finale.done=false;finale.armed=false;finale.mobs=[];finale.L=null;finale.at=null;finale.A=null}
@@ -825,7 +827,7 @@ function vanishMob(m){const prior=!!m.def.grasp;m.casting=null;m.vanished=1;
   // chest once his animation has played, so the water is still there to sink into and nothing spoils the chest. The sim
   // (logMute) takes it at once. Multiplayer: the host tells the guests now, so their animation starts with his.
   if(net.role==='host')netKill(m,'vanish');m.vanSent=1;
-  if(logMute)killMob(m,'vanish');else soon.push({t:VANISH.chest,f:()=>killMob(m,'vanish')});
+  if(logMute)killMob(m,'vanish');else soon.push({t:vanishT(m),f:()=>killMob(m,'vanish')});
   const i=mobs.indexOf(m);if(i>=0)mobs.splice(i,1);if(player.target===m)player.target=null}
 // Things that happen a moment later (rules, not looks), counted down in game time (update.js soonTick).
 const soon=[];
@@ -835,7 +837,7 @@ function soonTick(dt){for(let i=soon.length-1;i>=0;i--){const q=soon[i];q.t-=dt;
 function vanishChest(m){const A=curArea();if(!A||!A.instance)return;let x=m.x,y=m.y+8;if(blocked(x,y)){x=m.x;y=m.y}if(blocked(x,y)){x=m.hx;y=m.hy}
   let ch=A.chests.find(c=>!c.open&&Math.hypot(m.hx-c.x,m.hy-c.y)<6*T);
   if(!ch){ch={open:false,at:0};A.chests.push(ch)}
-  ch.x=x;ch.y=y;ch.tx=Math.floor(x/T);ch.ty=Math.floor(y/T);ch.popAt=time+VANISH.chest;ch.landed=0;ch.near=false}
+  ch.x=x;ch.y=y;ch.tx=Math.floor(x/T);ch.ty=Math.floor(y/T);ch.popAt=time+vanishT(m);ch.landed=0;ch.near=false}
 // One clock for the finale's two casts: true when it's this kind's turn (or the other one is down) and the gap is over.
 function finaleTurn(kind){if(finale.cd>0)return false;const other=finale.mobs.find(o=>o.def[kind==='toll'?'grasp':'toll']);
   return finale.turn===kind||!other||other.dead}

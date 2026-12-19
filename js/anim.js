@@ -43,8 +43,9 @@ function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
     fxo.push({k:'flip',D:D,x:m.x,y:m.y+1-(m.def.float?6:0),dir:m.dir,iw:img.w,sr:m.def.shadow||sr,sy:m.y,fl:!!m.def.float,t:0,life:D.stay?Infinity:deathLife(D),stay:D.stay,type:m.type,z:zoneId});return} // stay: Malrec's empty robes lie there through the finale (owner, Nov 30) until you leave or he is back // a family death drawn as frames (rats, beetles, boar, wisp, cultists); a floating wisp dies where it hovers
   // The Prior and the Bellringer, killed for good in the finale: they leave the way they left at half health (sinking
   // into his water, melting into the dark) rather than the plain sink.
-  const V=MOB_DEATH_IMG[m.def.img+'_vanish'];if(V){sfxVanish(m);if(!m.def.grasp)soon.push({t:VANISH.toll,f:()=>sfxToll(m)}); // sound: the same leaving, and the bell as his clapper hits the floor
-    fxo.push({k:'flip',D:V,x:m.x,y:m.y+1,dir:m.dir||1,iw:img.w,sr:sr,sy:m.y,fl:true,t:0,life:deathLife(V)});return}
+  const V=MOB_DEATH_IMG[m.def.img+'_death']||MOB_DEATH_IMG[m.def.img+'_vanish'];if(V){ // _death: the Prior's own (his empty robe left on the ground, PB8)
+    sfxVanish(m);if(!m.def.grasp)soon.push({t:VANISH.toll,f:()=>sfxToll(m)}); // sound: the same leaving, and the bell as his clapper hits the floor
+    fxo.push({k:'flip',D:V,x:m.x,y:m.y+1,dir:b8Dir(m),iw:img.w,sr:sr,sy:m.y,fl:true,t:0,life:deathLife(V)});return}
   if(m.def.float)return;
   if(m.def.img==='dead'){fxo.push({k:'hands',img:img,x:m.x,y:m.y+1,dir:m.dir,sr:sr,t:0,life:HANDS_LIFE,d:0});return}
   fxo.push({k:'fall',img:img,x:m.x,y:m.y+1,dir:m.dir,sr:sr,t:0,life:1.1});fxBits(m.x,m.y-1,['#6e6458','#8a7f70','#5a5248'],8,16,4,0.9)}
@@ -103,7 +104,7 @@ function handsDraw(f){const p=f.t/f.life,im=f.img,gy=Math.round(f.y),spots=hands
 // Malrec's finale: frame animations (BOSS_FX in sprites.js) played where the boss stands. Returns how long a coming-back
 // takes until the boss is solid (the rule keeps him still and hidden that long, in the sim too).
 function animBoss(m,key){const D=MOB_DEATH_IMG[key];if(!D)return 0;const life=D.t.reduce((a,b)=>a+b,0);
-  if(!logMute)fxo.push({k:'flip',D:D,x:m.x,y:m.y+1,dir:m.dir||1,iw:(IMG[m.def.img]||{}).w,t:0,life:life});
+  if(!logMute)fxo.push({k:'flip',D:D,x:m.x,y:m.y+1,dir:b8Dir(m),iw:(IMG[m.def.img]||{}).w,t:0,life:life});
   return key.indexOf('return')>0?life-D.t[D.t.length-1]:life}
 // Candle Wake: gold motes cross from Malrec's caged flame to the candle, then its flame stretches up and flares white-gold
 // (the wisp tears free of it at the end, world.js candleWake). Drawn over the lighting, like a spell.
@@ -176,7 +177,7 @@ function castFrame(m){const C=MOB_CAST_IMG[m.def.img];if(!C)return null;
 // on the same tick, so damage, timing and the sim are untouched. Your hurt number waits for the strike frame (the smear's
 // length, mobHurtWait). The Weeping Bride is the one exception (owner, Dec 16): claws out and swipe in one fast motion. ?eatkt=0 shows the old timing.
 const EATKT=!/[?&]eatkt=0\b/.test(location.search);
-const EATK_T={boss1:[0.81,0.05,0.08,0.16],malrec:[0.63,0.2,0.08,0.22],prior:[0.66,0.05,0.08,0.16],bellringer:[0.73,0.05,0.08,0.15],
+const EATK_T={boss1:[0.81,0.05,0.08,0.16],malrec:[0.63,0.2,0.08,0.22],prior:[0.47,0.11,0.12,0.34],bellringer:[0.73,0.05,0.08,0.15],
   gnaw:[0.54,0.05,0.08,0.12],greyfang:[0.62,0.06,0.16,0.16],oldscar:[0.33,0.05,0.08,0.11],skel:[0.48,0.05,0.08,0.11],boar:[0.37,0.05,0.08,0.12],ironshell:[0.58,0.05,0.08,0.14],bride:[0.16,0.08,0.08,0.12],dead:[0.54,0.05,0.08,0.14], // heavy
   wolf:[0.31,0.05,0.07,0.11],zealot:[0.39,0.05,0.07,0.13],ashcaller:[0.33,0.05,0.07,0.12],chanter:[0.39,0.05,0.07,0.13],deacon:[0.42,0.05,0.1,0.07],mender:[0.35,0.05,0.07,0.12],
   summoner:[0.33,0.05,0.07,0.12],acolyte:[0.39,0.05,0.07,0.13],brat:[0.51,0.05,0.07,0.12],palerat:[0.51,0.05,0.07,0.12], // mid

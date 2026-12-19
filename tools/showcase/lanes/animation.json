@@ -3,6 +3,36 @@
  "title": "Art lane",
  "clips": [
   {
+   "file": "v0.735-prior8-game-fight.mp4",
+   "title": "IN GAME: The Drowned Prior in the game: swing, Grasp, turning",
+   "version": "v0.739",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "In the game: the Drowned Prior",
+   "note": "Live now in Dungeon 1. This is the real game, filmed at its true light in his flooded room. You stand off his front-right. He winds the anchor up at his side and swings it flat into you, then casts Grasp of the Deep: the anchor goes up and its edge glows green, and the hands rise under you. Then you walk all the way round him. He drags after you and turns through his 8 views, always swinging the way he faces. Water pours from his hood the whole time. Every pose is a picture, so it carries straight over to Godot.",
+   "ask": [
+    "1. Is the Prior right in the game? If yes, the Bellringer goes in the same way next (with his bigger maul), then Malrec. Recommendation: yes"
+   ]
+  },
+  {
+   "file": "v0.735-prior8-game-vanish.gif",
+   "title": "IN GAME: The Prior at a quarter health: wail, then gone into the water",
+   "version": "v0.739",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "In the game: the Drowned Prior",
+   "note": "Live. He raises the anchor straight up and wails, then turns to water and sinks into his pool. His room drains, the doors open and the chest drops in only once he's gone. That used to happen half-way through his old, shorter animation."
+  },
+  {
+   "file": "v0.735-prior8-game-death.gif",
+   "title": "IN GAME: The Prior killed for good (Malrec's finale): his empty robe left behind",
+   "version": "v0.739",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "In the game: the Drowned Prior",
+   "note": "Live. The anchor drops and topples beside him, the lights go out and the robe sinks into an empty, sodden heap. It lies there for a few seconds, then fades. He used to just sink away here."
+  },
+  {
    "version": "v0.656",
    "date": "2026-12-16",
    "tag": "Character: 8 directions, skills",
