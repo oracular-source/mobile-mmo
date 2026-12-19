@@ -5,6 +5,7 @@
 const CHANGES=[
   {date:'Dec 19',items:[
     'Brother Malrec: his two fires now breathe out across the room and back in, over and over, quicker after half health: melee gets a window to hit him while they\'re out, and casters at range are no longer safe.',
+    'Walking into a headstone, post or other small thing no longer glues you to it: push along it and you slide round it.',
     'Town 1 has a new song: a homey tune at lamp-lighting time on music box and glass harmonica, nearly five minutes, with a little shadow in the middle.',
     'The crossroads has songbirds now instead of crows: little robins, finches and blue-grey birds that hop about, fly off when you come near and land back on their spot. The crows stay in the graveyard.',
     'Brother Malrec: his circling fires now burn you when they touch you (stand inside his ring or outside it), and they no longer pass through his robe.',

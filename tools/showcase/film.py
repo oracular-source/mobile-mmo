@@ -41,6 +41,10 @@ for _k,(_x,_y,_tx,_ty) in {'edgenorth':(6.5,1.7,15,1.7),'edgewest':(6.5,13.5,1.5
 # RS1 (Art 2, Dec 14): a rare with no glowing circle under it (the Weeping Bride).
 SETUP['rareshadow']="const A=curArea();let m=G.mobs.find(m=>m.def.rare);if(!m){A.rare.sp.up=true;spawn(A.rare.sp);m=G.mobs.find(m=>m.def.rare)}G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+46;P.y=m.y+10;P.dir=-1;m.state='idle';W.focus=m;W.n=75;W.god=1;"
 AREA['rareshadow']='graveyard'
+# SLIDE1 (Dec 19): walk east into a headstone, then push north while still leaning into it: you slide round it, never glued.
+SETUP['slide']=("G.mobs.forEach(o=>o.dead=true);P.x=70;P.y=167;P.tx=null;W.focus={x:84,y:160};W.crop=[96,72];W.n=120;W.god=1;"
+  "W.acts=[];for(let f=0;f<W.n;f++)W.acts.push([f,()=>{joy.active=true;if(f<45){joy.dx=1;joy.dy=0}else{joy.dx=0.3;joy.dy=-1}}]);")
+AREA['slide']='graveyard'
 SETUP['rareshadow2']=SETUP['rareshadow'];AREA['rareshadow2']='chapel'
 for _k,_a in {'rarerat':'rat_tunnel','rarescar':'wolfwood'}.items(): SETUP[_k]=SETUP['rareshadow'];AREA[_k]=_a
 # ED1 in every outdoor area (Dec 14): both sides of each border, and the rat tunnel's dark rock.

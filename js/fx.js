@@ -75,8 +75,12 @@ function moveToward(e,tx,ty,spd,dt){
   // already overlapping something (spawned or pushed there) moves on point feet until clear, so nobody gets stuck.
   const wide=(x,y)=>blocked(x,y)||blocked(x-3,y)||blocked(x+3,y),wd=!wide(e.x,e.y);
   const bk=(x,y)=>(wd?wide(x,y):blocked(x,y))||(!was&&wet(x,y));
-  if(!bk(e.x+vx,e.y))e.x+=vx;else if(!bk(e.x+vx,e.y+(vy>=0?3:-3)))e.y+=(vy>=0?1:-1)*Math.abs(vx);
-  if(!bk(e.x,e.y+vy))e.y+=vy;else if(!bk(e.x+(vx>=0?3:-3),e.y+vy))e.x+=(vx>=0?1:-1)*Math.abs(vy);
+  // SLIDE1 (owner, Dec 19: "when they hit a surface, they hit it ... but not super glue"): blocked on one axis, you're nudged round
+  // the thing a little, trying the side you lean toward first and then the other side. It used to try only the lean side, which
+  // pushing into a headstone is the stone itself, so you stuck flush to it until you backed away.
+  const side=(lean,k)=>lean>0.01?[k,-k]:lean<-0.01?[-k,k]:[k,-k];
+  if(!bk(e.x+vx,e.y))e.x+=vx;else if(Math.abs(vx)>0.01){for(const n of side(vy,3))if(!bk(e.x+vx,e.y+n)){e.y+=Math.sign(n)*Math.abs(vx);break}}
+  if(!bk(e.x,e.y+vy))e.y+=vy;else if(Math.abs(vy)>0.01){for(const n of side(vx,3))if(!bk(e.x+n,e.y+vy)){e.x+=Math.sign(n)*Math.abs(vy);break}}
   e.x=Math.max(4,Math.min(WW-4,e.x));e.y=Math.max(8,Math.min(WH-2,e.y));
   if(Math.abs(vx)>step*0.4)e.dir=vx>0?1:-1; // only turn when clearly moving sideways, so walking up/down doesn't flip the sprite back and forth
   e.walk+=dt;

@@ -3,6 +3,15 @@
  "title": "Code lane",
  "clips": [
   {
+   "file": "v0.782-slide.gif",
+   "title": "Sliding round a headstone (SLIDE1)",
+   "version": "v0.782",
+   "date": "2026-12-19",
+   "tag": "fix",
+   "lane": "code",
+   "note": "Walk east into the cross headstone, then push north while still leaning into it: you slide round it instead of sticking. Before, the game only tried to nudge you toward the stone itself."
+  },
+  {
    "version": "v0.686",
    "date": "2026-12-18",
    "lane": "code",
@@ -234,85 +243,6 @@
    "file": "v0.609-mp1-names.mp4",
    "title": "No name on a caster's main attack",
    "note": "Frost Bolt lands quietly now; every other spell still shows its name."
-  },
-  {
-   "version": "v0.605",
-   "date": "2026-12-15",
-   "lane": "code",
-   "answered": true,
-   "tag": "Teammates",
-   "ask": [
-    "Make a hidden teammate see-through for you too? (I'd say yes)"
-   ],
-   "file": "v0.605-mp1-hide.mp4",
-   "title": "Rogue hides: teammates can't tell",
-   "note": "Left, the Rogue's own phone: see-through. Right, a teammate's: he looks completely normal."
-  },
-  {
-   "version": "v0.605",
-   "date": "2026-12-15",
-   "lane": "code",
-   "answered": true,
-   "tag": "Teammates",
-   "ask": [
-    "Show these four on teammates, the same look the caster sees? (I'd say yes)"
-   ],
-   "file": "v0.605-mp1-shield.mp4",
-   "title": "Divine Aura: no sign of it on a teammate",
-   "note": "The Cleric can't be hurt here and has a faint gold ring. A teammate only gets the name. Same for Mana Shield, Barkskin and Defensive Stance."
-  },
-  {
-   "version": "v0.605",
-   "date": "2026-12-15",
-   "lane": "code",
-   "answered": true,
-   "tag": "Teammates",
-   "ask": [
-    "Show the specks, plus a dimmed icon on your target frame, for teammates' poisons? (I'd say yes)"
-   ],
-   "file": "v0.605-mp1-dot.mp4",
-   "title": "Plagues and poisons: nothing shows on the monster",
-   "note": "The caster sees green specks rise off it and an icon on the target frame. A teammate sees neither, only the damage numbers. Same for every class's damage over time."
-  },
-  {
-   "version": "v0.605",
-   "date": "2026-12-15",
-   "lane": "code",
-   "answered": true,
-   "tag": "Teammates",
-   "ask": [
-    "Show the arrow and the rock to teammates? (I'd say yes)"
-   ],
-   "file": "v0.605-mp1-shoot.mp4",
-   "title": "Ranger shoots: no arrow for teammates",
-   "note": "The bow comes up and the number lands, but nothing flies between. A bare-handed Ranger's rock is missing too."
-  },
-  {
-   "version": "v0.605",
-   "date": "2026-12-15",
-   "lane": "code",
-   "answered": true,
-   "tag": "Teammates",
-   "ask": [
-    "Should songs help teammates near the Bard? The design says he's the group buff class, so I'd say yes, at half strength to start.",
-    "Should Consecrate heal teammates standing in it? (I'd say yes, at half strength to start)"
-   ],
-   "file": "v0.605-mp1-song.mp4",
-   "title": "Bard songs: no notes, and no help for the group",
-   "note": "A teammate doesn't see the notes. Bigger: only the Bard gets the song. Mending heals him, Travel speeds him up, and you get nothing. The Paladin's Consecrate works the same way: standing in his circle doesn't heal you."
-  },
-  {
-   "version": "v0.605",
-   "date": "2026-12-15",
-   "lane": "code",
-   "answered": true,
-   "tag": "Teammates",
-   "ask": [
-    "Hide the name for a caster's main attack, and keep it for everything else? (I'd say yes)"
-   ],
-   "file": "v0.605-mp1-names.mp4",
-   "title": "Spell names pile up over casters",
-   "note": "Sword and bow classes don't show a name for their main attack. Casters show it every single shot."
   }
  ]
 }
