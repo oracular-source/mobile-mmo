@@ -55,7 +55,7 @@ CROW_FLARE=['...........','.kk.....kk.','kvvk...khk.','.kvvk.khk..','.kvvvkkkk..
 // with an eye, no neck, a 1 px beak (a crow's head runs into a long one), a short tail cocked up, and a coloured breast
 // under the head with a pale belly. Template keys: B back and head, W near wing, H far wing, Q breast, P belly, z beak;
 // each look swaps them for its own CRIT_PAL keys. Black outline as always, so they still read at night.
-const SONG_ON=typeof location!=='undefined'&&/[?&]birds\b/.test(location.search),SONG_AREAS=new Set(['crossroads']);
+const SONG_ON=!(typeof location!=='undefined'&&/[?&]birds=0\b/.test(location.search)) /* live since BIRD1 (owner, Dec 19 16:04: "all 3 of them look great"); ?birds=0 = crows */,SONG_AREAS=new Set(['crossroads']);
 const SONG_T={sit:['...kkk.','k.kBkBz','kkBBQQk','kHWWQQk','.kkPPk.','..k.k..'],peck:['.......','...kkk.','k.kBBkk','kkHBQkz','kHWWQQk','.kkkkk.'],
   up:['.........','.kk..kk..','.kWk.kHk.','..kWkkHk.','..kWWkkkk','kkkBWWBkz','.kHBQQQk.','..kkPPk..','...k.k...','.........','.........'],
   level:['.........','.........','.........','.........','....kkkk.','kkkBBBkBz','.kWWWWQk.','..kWWWkk.','...kkkk..','.........','.........'],

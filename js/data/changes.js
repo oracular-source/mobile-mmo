@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 19',items:[
+    'The crossroads has songbirds now instead of crows: little robins, finches and blue-grey birds that hop about, fly off when you come near and land back on their spot. The crows stay in the graveyard.',
     'Brother Malrec: his circling fires now burn you when they touch you (stand inside his ring or outside it), and they no longer pass through his robe.',
     'Brother Malrec\'s Ash Bolt is now a fireball thrown from his sleeve: he casts it at you from across the room, and it flies and hits when it reaches you. Interrupt the cast to stop it.',
     'Brother Malrec: from half health his fires spin faster, with a flare as his second pair of arms tears out; his sweeps across the room are a little slower, so they\'re easier to read.',
