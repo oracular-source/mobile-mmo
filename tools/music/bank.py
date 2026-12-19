@@ -51,6 +51,17 @@ def note(inst, m, dur, vel=.7):
     if inst == 'frame':
         n = int(.6 * SR); t = np.arange(n) / SR
         return (np.sin(2 * np.pi * 85 * t) * np.exp(-t / .12) + lp(R.normal(0, 1, n), 900) * np.exp(-t / .04) * .5) * vel
+    if inst == 'softbox': # the music box made easy on the ears (owner, Dec 18 20:56: "too jarring"): written pitch, not an octave up;
+        # a rounded strike instead of a click; only a whisper of the metal ring, gone in a blink; the top end rolled off
+        n = int(1.8 * SR); t = np.arange(n) / SR
+        x = np.sin(2 * np.pi * f * t) * np.exp(-t / .7) + .18 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t / .25) + .04 * np.sin(2 * np.pi * f * 2.98 * t) * np.exp(-t / .04)
+        return lp(x * np.minimum(1, t / .006), 2800) * vel * .85
+    if inst == 'softcel': # celesta, softened the same way
+        n = int(1.6 * SR); t = np.arange(n) / SR
+        return lp((np.sin(2 * np.pi * f * t) * np.exp(-t / .9) + .08 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t / .1)) * np.minimum(1, t / .006), 2600) * vel
+    if inst == 'softtick': # a padded knock instead of a click
+        n = int(.3 * SR); t = np.arange(n) / SR
+        return lp(np.sin(2 * np.pi * 110 * t) * np.exp(-t / .06) + .25 * np.sin(2 * np.pi * 520 * t) * np.exp(-t / .01), 1200) * vel * .8
     if inst == 'musicbox': # a tiny comb: bright, short, a little out of tune with itself
         n = int(1.6 * SR); t = np.arange(n) / SR
         x = np.sin(2 * np.pi * f * 2 * t) * np.exp(-t / .5) + .3 * np.sin(2 * np.pi * f * 2 * 2.98 * t) * np.exp(-t / .12) + .2 * np.sin(2 * np.pi * f * 2 * 1.004 * t) * np.exp(-t / .5)
@@ -152,6 +163,7 @@ def grave(pal='old', prod=False, name='graveyard-1min'):
     faster (125 bpm, was 91), and more notes in between (broken chords in eighths, turns on long notes)."""
     P = dict(old=dict(lead='dulcimer', third='ocarina', bass='lute', chord='harpsi', arp='kalimba', arp2='harpsi', home='lute'),
              ours=dict(lead='bellmetal', third='bowmetal', bass='muted', chord='handpan', arp='glassmar', arp2='glassmar', home='bowmetal'),
+             toybox2=dict(lead='softbox', third='glassharm', bass='muted', chord='glassharm', arp='softbox', arp2='softcel', home='glassharm', bell='softbox', drum='softtick'),
              toybox=dict(lead='musicbox', third='glassharm', bass='muted', chord='glassharm', arp='musicbox', arp2='celesta', home='glassharm', bell='musicbox', drum='tick'),
              synth=dict(lead='synbell', third='synpad', bass='synbass', chord='synpad', arp='synbell', arp2='synpluck', home='synpad', bell='synbell', drum='tick'),
              noir=dict(lead='vibes', third='saw', bass='muted', chord='epiano', arp='vibes', arp2='epiano', home='saw', bell='vibes', drum='brush'))[pal]
@@ -230,6 +242,8 @@ def produce(x, marks, bar, t0, nbars, sr=44100):
         tt = t0 + k * bar; f = 55 if tb <= tt < th else 73.4; a = int(tt * sr); m = min(int(.5 * sr), n - a)
         if m > 0: v = np.arange(m) / sr; sub[a:a + m] += np.sin(2 * np.pi * f * v) * np.exp(-v / .18) * np.minimum(1, v / .01)
     return x + sub * np.abs(x).max() * .06 # no peak squashing: it crackled when the bass and drum hit together (owner, Dec 18)
+def toy2():
+    grave('toybox2', True, 'graveyard-toybox2')
 def styles():
     grave('ours', True, 'graveyard-C2')
     for k in ('toybox', 'synth', 'noir'): grave(k, True, f'graveyard-{k}')
@@ -237,4 +251,4 @@ def abc():
     grave('ours', False, 'graveyard-A'); grave('old', True, 'graveyard-B'); grave('ours', True, 'graveyard-C')
     for k in INST2:
         M = Mix(9.5); M.line(.2, .66, PHRASE, k, .75, 0, .35, -12 if k == 'muted' else 0); save(M.done(), f'{OUT}/{k}.mp3', -25)
-if __name__ == '__main__': {'sheet': sheet, 'grave': grave, 'abc': abc, 'styles': styles}[sys.argv[1]]()
+if __name__ == '__main__': {'sheet': sheet, 'grave': grave, 'abc': abc, 'styles': styles, 'toy2': toy2}[sys.argv[1]]()
