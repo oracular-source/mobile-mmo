@@ -106,6 +106,35 @@ TAKES = {
               A2='F2 C3 A3 C4 | D3 A3 D4 F4 | Bb2 F3 D4 F4 | A2 E3 A3 C4 | F2 C3 A3 C4 | C3 G3 C4 E4 | C3 G3 Bb3 E4 | F2 C3 A3 C4',
               B='D3 A3 D4 F4 | A2 E3 A3 C4 | Bb2 F3 D4 F4 | C3 G3 Bb3 E4',
               ENDC='F2 C3 A3 C4 | C3 G3 C4 E4 | C3 G3 Bb3 E4 | F2 C3 A3 C4'),
+    # ---- The rat tunnel, three 1-minute samples (owner, Dec 19 16:25: town in, "move to the next one"). Under the crossroads, Gnawbone's
+    # den: a step down from the road, dank and noticed on the way in, but not the graveyard's dread; plain and low, no birds, own notes.
+    'ua': dict(name='tunnel', bpm=92, chime=64, sharp=False, land='E4:3', pulse=(82.4, 61.7), birds=0, orn=False, low=True, # Drip
+              T='B4:1 E5:1 G5:1 | F#5:2 E5:1 | D5:1 E5:1 F#5:1 | B4:3 | C5:1 E5:1 A5:1 | G5:1.5 F#5:.5 E5:1 | F#5:1 D#5:1 B4:1 | E5:2.5 r:.5',
+              T2='G5:1 F#5:1 E5:1 | D5:2 B4:1 | C5:1 D5:1 E5:1 | A4:3 | B4:1 C5:1 D5:1 | E5:1.5 D5:.5 C5:1 | B4:1 A4:1 F#4:1 | E4:2.5 r:.5',
+              BR='E5:1 r:2 | D#5:1 r:2 | E5:1 G5:1 C5:1 | r:3', END='B4:1 E5:1 G5:1 | F#5:1 D#5:1 B4:1 | E5:3',
+              I='E2 B2 E3 G3 | C3 G3 C4 E4 | A2 E3 A3 C4 | B2 F#3 D#4 F#4',
+              A='E2 B2 E3 G3 | B2 F#3 B3 D4 | D3 A3 D4 F#4 | E2 B2 E3 G3 | A2 E3 A3 C4 | E2 B2 E3 G3 | B2 F#3 D#4 F#4 | E2 B2 E3 G3',
+              A2='E2 B2 E3 G3 | G2 D3 B3 D4 | C3 G3 C4 E4 | A2 E3 A3 C4 | G2 D3 B3 D4 | C3 G3 C4 E4 | B2 F#3 D#4 A4 | E2 B2 E3 G3',
+              B='E2 B2 E3 G3 | B2 F#3 D#4 F#4 | C3 G3 C4 E4 | B2 F#3 D#4 A4',
+              ENDC='E2 B2 E3 G3 | B2 F#3 D#4 A4 | E2 B2 E3 G3 | E2 B2 E3 G3'),
+    'ub': dict(name='tunnel', bpm=120, chime=71, sharp=False, land='B4:3', pulse=(61.7, 92.5), birds=0, orn=False, low=True, # Scurry
+              T='F#5:.5 E5:.5 D5:1 B4:1 | C#5:.5 D5:.5 E5:2 | D5:.5 C#5:.5 B4:1 F#4:1 | B4:3 | G5:.5 F#5:.5 E5:1 B4:1 | F#5:.5 E5:.5 D5:2 | E5:.5 D5:.5 C#5:1 A#4:1 | B4:2.5 r:.5',
+              T2='D5:.5 E5:.5 F#5:1 A5:1 | G5:.5 F#5:.5 E5:2 | C#5:.5 D5:.5 E5:1 G5:1 | F#5:3 | B4:.5 C#5:.5 D5:1 F#5:1 | E5:.5 D5:.5 C#5:2 | D5:.5 C#5:.5 B4:1 A#4:1 | B4:2.5 r:.5',
+              BR='B4:.5 D5:.5 F#5:.5 r:1.5 | A#4:.5 C#5:.5 F#5:.5 r:1.5 | B4:.5 D5:.5 G5:.5 r:1.5 | F#5:3', END='F#5:.5 E5:.5 D5:1 B4:1 | C#5:1 A#4:1 F#4:1 | B4:3',
+              I='B2 F#3 B3 D4 | G2 D3 B3 D4 | E2 B2 E3 G3 | F#2 C#3 A#3 E4',
+              A='B2 F#3 B3 D4 | A2 E3 A3 C#4 | B2 F#3 B3 D4 | B2 F#3 B3 D4 | E2 B2 E3 G3 | B2 F#3 B3 D4 | F#2 C#3 A#3 E4 | B2 F#3 B3 D4',
+              A2='D3 A3 D4 F#4 | A2 E3 A3 C#4 | A2 E3 G3 C#4 | B2 F#3 B3 D4 | B2 F#3 B3 D4 | F#2 C#3 A#3 E4 | F#2 C#3 A#3 E4 | B2 F#3 B3 D4',
+              B='B2 F#3 B3 D4 | F#2 C#3 A#3 E4 | G2 D3 B3 D4 | F#2 C#3 A#3 E4',
+              ENDC='B2 F#3 B3 D4 | F#2 C#3 A#3 E4 | B2 F#3 B3 D4 | B2 F#3 B3 D4'),
+    'uc': dict(name='tunnel', bpm=104, chime=60, sharp=False, land='C5:3', pulse=(65.4, 49.0), birds=0, orn=False, low=True, # Deep lantern
+              T='G4:1 C5:1 Eb5:1 | D5:2 C5:1 | Bb4:1 C5:1 D5:1 | G4:3 | Ab4:1 C5:1 F5:1 | Eb5:1.5 D5:.5 C5:1 | D5:1 B4:1 G4:1 | C5:2.5 r:.5',
+              T2='Eb5:1 F5:1 G5:1 | Ab5:2 G5:1 | F5:1 Eb5:1 D5:1 | Eb5:3 | C5:1 D5:1 Eb5:1 | F5:1.5 Eb5:.5 D5:1 | G5:1 D5:1 B4:1 | C5:2.5 r:.5',
+              BR='G4:1 r:2 | Ab4:1 r:2 | G4:1 F4:1 D4:1 | r:3', END='G4:1 C5:1 Eb5:1 | D5:1 B4:1 G4:1 | C5:3',
+              I='C3 G3 C4 Eb4 | Ab2 Eb3 Ab3 C4 | F2 C3 F3 Ab3 | G2 D3 G3 B3',
+              A='C3 G3 C4 Eb4 | G2 D3 G3 B3 | Bb2 F3 Bb3 D4 | C3 G3 C4 Eb4 | F2 C3 F3 Ab3 | C3 G3 C4 Eb4 | G2 D3 G3 B3 | C3 G3 C4 Eb4',
+              A2='C3 G3 C4 Eb4 | F2 C3 F3 Ab3 | Bb2 F3 Bb3 D4 | Eb3 Bb3 Eb4 G4 | Ab2 Eb3 Ab3 C4 | Bb2 F3 Bb3 D4 | G2 D3 G3 B3 | C3 G3 C4 Eb4',
+              B='C3 G3 C4 Eb4 | F2 C3 F3 Ab3 | G2 D3 G3 B3 | G2 D3 G3 B3',
+              ENDC='C3 G3 C4 Eb4 | G2 D3 G3 B3 | C3 G3 C4 Eb4 | C3 G3 C4 Eb4'),
 }
 
 def take(k):

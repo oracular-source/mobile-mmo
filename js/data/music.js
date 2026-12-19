@@ -2,7 +2,7 @@
 // the chapel and the rat tunnel have their own). Made by tools/music/zone1.py and saved in audio/ (raise the ?v= when a file changes,
 // or phones keep the old one). How the music should feel: docs/research/music.md. gap = quiet seconds between plays [least, most].
 const MUSIC_PIECES={
-  town:{file:'audio/town.mp3?v=2',gap:[60,100],vol:1},            // Lantern Light
+  town:{file:'audio/town.mp3?v=3',gap:[60,100],vol:1},            // Lantern dusk, the Toy Box town song, 4:48 (MUS7, owner Dec 19 16:25: "sounds a lot better"; tools/music/townsong.py game)
   crossroads:{file:'audio/crossroads.mp3?v=4',gap:[80,140],vol:1}, // Dusk Walk, the Toy Box crossroads song, 4:48 (MUS6, owner Dec 19: "sounds really good"; tools/music/cross.py game)
   tunnel:{file:'audio/tunnel.mp3?v=2',gap:[80,140],vol:1},        // Under the Road
   graveyard:{file:'audio/graveyard.mp3?v=4',gap:[80,140],vol:1},  // the full Toy Box song, 4:48 (MUS5, owner Dec 19: "our first real win"; tools/music/full.py game)
