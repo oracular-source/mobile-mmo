@@ -1242,6 +1242,10 @@ function drawGround(world,cX,cY){
 // stop and hand it back, 22-27 ms a frame on his PC in every fight. The small pictures are kept off the card on purpose
 // (willReadFrequently) and everything drawn into them is small and off the card too. tools/fight_fps.py counts it ('back').
 const offCard=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;c._offCard=1;return [c,c.getContext('2d',{willReadFrequently:true})]};
+// FPS7 (owner's v0.730 report, Dec 19: fights 31-46 fps with a target, 66-79 the second the target dropped, same wolves and
+// effects): the ring's cover now stays on the graphics card like the sprites drawn into it, and is laid over the ring's dots
+// there (ringCover), so no sprite is copied off the card and nothing is read back.
+const onCard=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')]};
 const FLM=[],flmPool=[],flmHits=[],flmSkip=new Set();let flmOwn=offCard(1,1);
 // A small picture of at least w x h, wiped, drawing in world pixels enlarged k times from the world spot (x0, y0).
 function flmCanvas(P,w,h,k,x0,y0){let [c,g]=P||offCard(w,h);if(c.width<w||c.height<h){c.width=Math.max(c.width,w);c.height=Math.max(c.height,h)}
@@ -1265,7 +1269,7 @@ for(const k of Object.getOwnPropertyNames(CanvasRenderingContext2D.prototype)){c
 // frame, your pet) on the graphics card, so painting them into a cover picture, which is kept off the card, made the card stop and
 // hand each one back when the cover was read (ringCover) or laid on (flmUncover): ~30 hand-backs a frame in a fight with a target
 // ring. The covers now get an off-card copy of each picture, made once and dropped as soon as the picture is drawn on again.
-teeLx.drawImage=function(q,...a){const o=teeTo[0].drawImage(q,...a);if(teeTo.length>1){const c=offCopy(q);for(let i=1;i<teeTo.length;i++)teeTo[i].drawImage(c,...a)}return o};
+teeLx.drawImage=function(q,...a){const o=teeTo[0].drawImage(q,...a);if(teeTo.length>1){let c=null;for(let i=1;i<teeTo.length;i++){const t=teeTo[i];t.drawImage(t.canvas._offCard?(c||(c=offCopy(q))):q,...a)}}return o};
 const OFF_KEEP=new Set(['getImageData','measureText','isPointInPath','isPointInStroke','getTransform','getLineDash','getContextAttributes','createImageData','createLinearGradient','createRadialGradient','createConicGradient','createPattern','isContextLost','save']);
 function offCopy(q){if(!(q instanceof HTMLCanvasElement)||q._offCard)return q;if(q._cpu)return q._cpu;
   const [c,g]=offCard(q.width,q.height);g.drawImage(q,0,0);q._cpu=c;
@@ -1282,7 +1286,7 @@ function flmDraw(e,draw){if(!FLM.length){draw();return}
     bx0=tr?e.b[0]:Math.floor(e.x)-48+Math.min(0,lo.dx),by0=tr?e.b[1]:Math.floor(e.y)-96+Math.min(0,lo.dy),bx1=tr?e.b[2]+1:Math.floor(e.x)+48+Math.max(0,lo.dx),by1=tr?e.b[3]+1:Math.floor(e.y)+16+Math.max(0,lo.dy);
   flmHits.length=0;for(let i=0;i<FLM.length;i++){const m=FLM[i];if(y>m.by&&m.x1>bx0&&m.x0<bx1&&m.y1>by0&&m.y0<by1)flmHits.push(m)}
   if(!flmHits.length){draw();return}
-  for(const m of flmHits)if(!m.hit){m.hit=1;const k=m.ring?1:S;m.mk=flmCanvas(m.mk,(m.x1-m.x0)*k,(m.y1-m.y0)*k,k,m.x0,m.y0)}
+  for(const m of flmHits)if(!m.hit){m.hit=1;const k=m.ring?1:S;m.mk=flmCanvas(m.mk||(m.ring?onCard(1,1):null),(m.x1-m.x0)*k,(m.y1-m.y0)*k,k,m.x0,m.y0)}
   if(tr){draw();const c=coverPic(e);for(const m of flmHits){const g=m.mk[1];g.globalAlpha=e.still||e.a==null?1:e.a;g.drawImage(c,e.px,e.py);g.globalAlpha=1}return}
   const main=lx;teeTo.length=0;teeTo.push(main);for(const m of flmHits)teeTo.push(m.mk[1]);
   lx=teeLx;try{draw()}finally{lx=main;for(let i=1;i<teeTo.length;i++)teeTo[i].globalAlpha=1}}
@@ -1295,8 +1299,17 @@ function flmUncover(){if(!flmSkip.size)return;const A=curArea();
     cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.drawImage(c,0,0,w,h,Math.round((m.x0-camX)*S),Math.round((m.y0-camY)*S),w,h);cx.restore()}}
 const flmIn=(x,y)=>{for(const m of FLM)if(m.hit&&!m.ring&&x>=m.x0&&x<m.x1&&y>=m.y0&&y<m.y1)return true;return false}; // a spark in a covered flame's box goes with that flame
 // Takes the ring's dots somebody stands on out of the list that gets lit. A shadow (half see-through) doesn't count as somebody.
-function ringCover(){if(!readsPixels())return;for(const m of FLM){if(!m.ring||!m.hit)continue;const w=m.x1-m.x0,h=m.y1-m.y0,d=m.mk[1].getImageData(0,0,w,h).data;
-    for(let i=ringCut.length-2;i>=0;i-=2){const x=ringCut[i]-m.x0,y=ringCut[i+1]-m.y0;if(x>=0&&y>=0&&x<w&&y<h&&d[(y*w+x)*4+3]>150)ringCut.splice(i,2)}}}
+function ringCover(){for(const m of FLM)if(m.ring&&m.hit)return true;return false}
+// The ring's dots, half-lit, minus whoever stands on them: all on the card (dots into ringDots, the covers cut out of it).
+const ringDots=document.createElement('canvas'),rdg=ringDots.getContext('2d');
+function ringLight(ox,oy,DW,DH){
+  if(!ringCover()){dg.fillStyle='rgba(0,0,0,0.5)';for(let i=0;i<ringCut.length;i+=2)dg.fillRect(ringCut[i]-ox,ringCut[i+1]-oy,1,1);return}
+  if(ringDots.width!==DW||ringDots.height!==DH){ringDots.width=DW;ringDots.height=DH}
+  rdg.globalCompositeOperation='source-over';rdg.globalAlpha=1;rdg.clearRect(0,0,DW,DH);rdg.fillStyle='#000';
+  for(let i=0;i<ringCut.length;i+=2)rdg.fillRect(ringCut[i]-ox,ringCut[i+1]-oy,1,1);
+  rdg.globalCompositeOperation='destination-out';
+  for(const m of FLM)if(m.ring&&m.hit)rdg.drawImage(m.mk[0],0,0,m.x1-m.x0,m.y1-m.y0,m.x0-ox,m.y0-oy,m.x1-m.x0,m.y1-m.y0);
+  rdg.globalCompositeOperation='source-over';dg.globalAlpha=0.5;dg.drawImage(ringDots,0,0);dg.globalAlpha=1}
 // v0.194: a chest that pops up where a boss vanished drops in from a little above, lands with a bump of dust. Sorted with
 // characters since HB3 (you used to stand on the lid when you were behind it).
 function drawChest(ch){if(ch.popAt&&time<ch.popAt)return;const pp=ch.popAt?Math.min(1,(time-ch.popAt)/0.22):1,x=Math.round(ch.x),y=Math.round(ch.y-(1-pp*pp)*14),f=(X,Y,w,h,c)=>{lx.fillStyle=c;lx.fillRect(X,Y,w,h)};
@@ -1753,8 +1766,7 @@ function renderFrame(){
   dg.globalCompositeOperation='destination-out';
   if(baked){drawLightMap(dg,AR.lmCut,ox,oy,DW,DH,0,0);joinLight(AR,'lmCut',dg,ox,oy,DW,DH,0,0)}
   lights.forEach(l=>dg.drawImage(lightStamp(l.r,amb,'cut'),l.x-ox-l.r-1,l.y-oy-l.r-1));
-  ringCover();
-  dg.fillStyle='rgba(0,0,0,0.5)';for(let i=0;i<ringCut.length;i+=2)dg.fillRect(ringCut[i]-ox,ringCut[i+1]-oy,1,1); // the target ring: half the darkness, faint but findable
+  ringLight(ox,oy,DW,DH); // the target ring: half the darkness, faint but findable
   dg.globalCompositeOperation='source-over';perfSub(1);
   // The firelight, gathered small: the baked glow, each flame's flicker, the lights that move.
   worldIn(gl);gl.clearRect(0,0,VW,VH);gl.save();gl.translate(-camX,-camY);gl.globalCompositeOperation='lighter';
