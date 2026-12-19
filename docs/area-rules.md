@@ -1016,7 +1016,9 @@ Take 1 (a groove down the middle, broken cobbles at the crossing) was a **no** (
 - **Dark dirt, lighter patches (take 4, owner Dec 19 00:20):** the base is a dark brown close to the old road; the patches are lighter (dust, with a softer rim), never darker blotches on a light road (take 3 read too light and thin). The grain's pits and lit pixels stay dark enough not to lift the road.
 - Ragged edges: grass creeps a few pixels into the road where the noise says (less on a narrow path so it never breaks up); the ground pass already wears the grass bare just outside.
 
-## Cobblestones (Art 2, COB1 draft, owner Dec 19)
+## Town stone (Art 2, COB1 draft, owner Dec 19)
+**Round 2 rule (owner 00:49: round 1 "too hectic ... make the stones bigger"):** calm beats detailed. Big worn paving stones (rows of 8 px, stones 10-15 px wide), joints only a little darker than the stone, tones close together, wear in big soft patches, no specks; missing stones only at the very edge. Round 1's notes below are what NOT to do.
+### Round 1 (too busy)
 Town 1's square was big flat slabs on a grid with cracks: it read as a tiled floor. Owner: "the same things for the cobblestone too". How it's drawn (`g2Cob` in js/area.js, behind `?cob2`, Town 1 only for now):
 - Small rounded stones in loose rows, never a grid: rows of 5 px (4 of stone, 1 dark joint), each stone 6-9 px wide, the joints landing in new places every row; all four corners of a stone belong to the joint, so it reads round. Rows of 3 px read as brick: too busy.
 - Lit from the top-left: a lighter top row, the body, a slightly darker bottom-right corner.

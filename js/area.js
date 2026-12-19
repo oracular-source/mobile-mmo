@@ -84,7 +84,7 @@ function walkStep(){const J=walkJob,cur=curArea();
   let r;try{if(J.B===cur)r=J.it.next();else inArea(J.B,()=>{r=J.it.next()})}catch(e){crashReport(e,'walk ahead');walkJob=null;return false}
   if(r.done)walkJob=null;return true} // done, or thrown away because the area changed under it (it starts again)
 function* buildAreaGen(id){
-  const M=MAPS[id],rows=M.tiles,w=rows[0].length,h=rows.length;
+  const M=MAPS[id],rows=cobRows(id,M.tiles),w=rows[0].length,h=rows.length;
   const A={id:id,name:M.name,w:w,h:h,rows:rows.slice(),rows0:rows.slice(),map:[],objs:[],spawns:[],exits:[],fogs:[],lights:[],flames:[],chests:[],holes:[],named:[],start:null,tint:M.tint,enter:M.enter||'',wake:M.wake||'',instance:!!M.instance,seals:[],blend:M.blend||null};
   M.things.split('\n').forEach(line=>{const p=line.split('#')[0].trim().split(/\s+/);if(!p[0])return;
     const k=p[0],px=x=>x*T+8,py=y=>y*T+10;
@@ -3061,7 +3061,7 @@ function g2Dist(src,W,H,cap){ // pixel distance (chamfer 3-4, /3) from every pix
 // The big pass: every grass pixel gets a look (damp, lush, moss, normal, dry, worn, bare) from a few soft noise fields at
 // different sizes, nudged by how far it is from water, trees and paths. Called from paintGroundGen before the picture goes down.
 function ground2Px(A,types,at,d32,W,H){
-  if(!GROUND2||!G2_AREAS.has(A.id))return;
+  if(!GROUND2||!(G2_AREAS.has(A.id)||cobOn(A)))return; // COB1 round 2: the town gets the new grass in the cobble draft (owner: see it next to the stone)
   const gi=types.indexOf('grass');if(gi<0)return;
   const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
   const tone=new Map();AP.gg.forEach((c,k)=>tone.set(pack(c),k));
@@ -3135,7 +3135,7 @@ function ground2Skip(A,x,y){const g=A.g2reg;if(!g)return false;const r=g[y*A.g2W
    few scuffs and the odd dark wet hollow for wear and tear. Nothing drawn on top that has to "read" as an object.
    Stable: the painter's own hash and noise only (never rng()/rnd()). */
 const ROAD2=GROUND2&&!(typeof location!=='undefined'&&/[?&]road2=0\b/.test(location.search)); // live since ROAD1 take 4 (owner, Dec 19 00:32: "this path looks much better"); ?road2=0 = the old road
-const g2RoadOn=A=>ROAD2&&G2_AREAS.has(A.id);
+const g2RoadOn=A=>ROAD2&&(G2_AREAS.has(A.id)||cobOn(A));
 /* ---------- COB1 Town 1 cobblestone love pass (Art 2 DRAFT, Dec 19; only with ?cob2, only Town 1's square for now) ----------
    Owner, Dec 19 00:33: "the same things for the cobblestone too" (after the ground and road passes). Today the square is
    big flat 16 px slabs on a grid with cracks: it reads as a tiled floor. Technique (pixel cobble tile guides; our palette):
@@ -3147,31 +3147,36 @@ const g2RoadOn=A=>ROAD2&&G2_AREAS.has(A.id);
 const COB2=typeof location!=='undefined'&&/[?&]cob2\b/.test(location.search);
 const COB_AREAS=new Set(['town1']);
 const cobOn=A=>COB2&&COB_AREAS.has(A.id);
+// COB1 round 2 (owner: "more cobblestone up to the bank, make the entrance to the bank a little more prominent"): a stone
+// forecourt the bank's width in front of his door, joined to the square. Draft only (?cob2); the map file is untouched.
+const COB_TILES={town1:[[22,6,'s',5],[25,7,'s',2]]}; // [x, y, tile, run]
+function cobRows(id,rows){if(!COB2||!COB_TILES[id])return rows;const out=rows.slice();
+  COB_TILES[id].forEach(([x,y,t,n])=>{let r=out[y];for(let k=0;k<n;k++)r=r.slice(0,x+k)+t+r.slice(x+k+1);out[y]=r});return out}
 function g2Cob(A,types,at,d32,W,H){
   if(!cobOn(A))return;const fi=types.indexOf('flagstone');if(fi<0)return;
   const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
   // stone tones: [top, body] per family; joints and dirt separately
-  const TONE=[['#5f5b62','#524e56'],['#5b575d','#4e4a51'],['#635e63','#55515a'],['#605a55','#534d48'],['#575a62','#4a4d55'],['#5d5960','#504c53']].map(t=>t.map(pack));
-  const WORN=[pack('#69656a'),pack('#5c585e')],JOINT=pack('#2f2c31'),JOINT2=pack('#3a373d'),DIRT=[pack('#4b3d30'),pack('#433629')],MOSS=[pack('#2f3a26'),pack('#36432b')];
+  const TONE=[['#5c585f','#514d55'],['#5a565c','#4f4b52'],['#5e5a60','#534f57'],['#5c5753','#514c49'],['#585a60','#4d4f55']].map(t=>t.map(pack));
+  const WORN=[pack('#69656a'),pack('#5c585e')],JOINT=pack('#3a373d'),JOINT2=pack('#403d43'),DIRT=[pack('#4b3d30'),pack('#433629')],MOSS=[pack('#2f3a26'),pack('#36432b')];
   const N=W*H,notF=new Uint8Array(N);for(let i=0;i<N;i++)if(at[i]!==fi)notF[i]=1;
   const dE=g2Dist(notF,W,H,20);
   const big=noiseGrid(W+64,H+64,40,861),mid=noiseGrid(W+64,H+64,12,862);
-  const RH=5; // rows of 5 px (4 of stone, 1 of joint); round 2: 3 px rows read as brick, too busy
-  // Each row: joints at random gaps of 6-9 px; stone id = row*1000 + index along the row.
-  const rowCuts=[];for(let r=0;r*RH<H+RH;r++){const cuts=[];let x=-Math.floor(ah(r,7,863)*8);while(x<W+10){cuts.push(x);x+=6+Math.floor(ah(r,x,864)*4)}rowCuts.push(cuts)}
+  // Round 2 (owner, Dec 19 00:49: "too hectic ... way too much going on ... make the stones bigger"; needn't be cobbles):
+  // big worn paving stones, calm. Rows of 8 px (7 of stone, 1 joint), each stone 10-15 px wide; joints only a little darker
+  // than the stone; one soft highlight row on top; tones close together; wear in big soft patches; no specks.
+  const RH=8;
+  const rowCuts=[];for(let r=0;r*RH<H+RH;r++){const cuts=[];let x=-Math.floor(ah(r,7,863)*12);while(x<W+16){cuts.push(x);x+=10+Math.floor(ah(r,x,864)*6)}rowCuts.push(cuts)}
   for(let y=0;y<H;y++){const r=Math.floor(y/RH),ry=y-r*RH,cuts=rowCuts[r];let ci=0;
     for(let x=0;x<W;x++){const i=y*W+x;if(notF[i])continue;
-      while(ci+1<cuts.length&&cuts[ci+1]<=x)ci++;const x0=cuts[ci],x1=(cuts[ci+1]||W+10)-1,id=r*1000+ci,sx=x-x0,w=x1-x0;
-      const edge=dE[i],thin=edge<5?(5-edge)/5:0; // 0 inside the square, up to 1 at its edge
+      while(ci+1<cuts.length&&cuts[ci+1]<=x)ci++;const x0=cuts[ci],x1=(cuts[ci+1]||W+16)-1,id=r*1000+ci,sx=x-x0,w=x1-x0;
+      const edge=dE[i],thin=edge<4?(4-edge)/4:0;
       const h1=ah(id,3,865),h2=ah(id,5,866);
-      if(h1<0.008+thin*thin*0.4){d32[i]=(thin>0.5&&mid(x,y)>0.45?MOSS:DIRT)[(x+y)&1];continue} // a missing stone: rare inside, more at the edge
-      // joints: the row's bottom pixel and the stone's last column; rounded: all four corners belong to the joint
+      if(h1<thin*thin*0.25){d32[i]=(thin>0.5&&mid(x,y)>0.5?MOSS:DIRT)[0];continue} // only at the very edge: a stone gone
       const corner=(sx===0||sx===w-1)&&(ry===0||ry===RH-2);
-      if(ry===RH-1||sx===w||corner){d32[i]=(thin>0.3&&mid(x+9,y)>0.55)?MOSS[0]:(h2<0.5?JOINT:JOINT2);continue}
-      const t=TONE[Math.floor(h2*TONE.length)],wear=big(x,y*1.4)>0.62&&thin<0.2;
-      // lit from the top-left: top row light, bottom row a touch darker than the body
-      const c=wear?WORN:t;d32[i]=ry===0?c[0]:ry===RH-2?(c===WORN?WORN[1]:JOINT2===0?c[1]:c[1]):c[1];
-      if(ry===RH-2&&sx>w-3)d32[i]=JOINT2}}}
+      if(ry===RH-1||sx===w||corner){d32[i]=(thin>0.4&&mid(x+9,y)>0.6)?MOSS[0]:JOINT2;continue}
+      const t=TONE[Math.floor(h2*TONE.length)],wear=big(x,y*1.4)>0.6&&thin<0.2;
+      const c=wear?WORN:t;d32[i]=ry===0?c[0]:c[1];
+      if(ry===RH-2&&sx>=1)d32[i]=JOINT2===0?0:(wear?WORN[1]:t[1])}}}
 function g2Road(A,types,at,d32,W,H){
   if(!g2RoadOn(A))return;const ri=types.indexOf('road'),pi=types.indexOf('dirt_path');if(ri<0&&pi<0)return;
   const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);

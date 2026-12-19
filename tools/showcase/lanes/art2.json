@@ -3,18 +3,43 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.734",
+   "date": "2026-12-19",
+   "lane": "art2",
+   "tag": "Draft: town stone pass (Town 1)",
+   "file": "v0.734-cob2-square.gif",
+   "title": "DRAFT: Town 1 stone round 2, the square",
+   "note": "Round 2 after your note that round 1 was too hectic. Big worn paving stones now, about four times the size of round 1's. The joints are only a little darker than the stone, the tones sit close together, and the wear comes in big soft patches, so nothing is busy. The new grass and dirt from the crossroads are on around the square in this draft too, so you can see them next to the stone. 'today' is the live town. Draft only, at true brightness.",
+   "ask": [
+    "1. Town stone round 2: is this calm enough, with the right stone size? If yes, it goes live with the new grass, then the rest of the town's stone. Recommendation: yes"
+   ]
+  },
+  {
+   "version": "v0.734",
+   "date": "2026-12-19",
+   "lane": "art2",
+   "tag": "Draft: town stone pass (Town 1)",
+   "file": "v0.734-cob2-bank.gif",
+   "title": "DRAFT: Town 1 stone round 2, up to the bank",
+   "note": "The stone now runs the bank's full width up to his steps, a forecourt joined to the square, so the entrance stands out. Before, there was only a one-tile walk to his door. The same big stones and the new grass. Draft only. True brightness.",
+   "ask": [
+    "2. The stone forecourt up to the bank: good? Recommendation: yes"
+   ]
+  },
+  {
    "version": "v0.732",
    "date": "2026-12-19",
    "lane": "art2",
    "tag": "Draft: cobblestone pass (Town 1)",
    "file": "v0.732-cob1-square.gif",
-   "title": "DRAFT: Town 1 cobblestones, the square",
-   "note": "The same love pass as the ground and road, now on Town 1's square. The tag at top left flips between 'today', meaning the big flat grey slabs on a grid, and 'new', meaning the cobbles. New: small, rounded stones in loose rows that never line up into a grid, each lit from the top-left with a lighter top edge. The stones vary a little in colour: grey, a few warmer, a few bluish. They're worn lighter and smoother in the middle where people walk most. At the square's edge they thin out, with a few stones missing and dirt and moss in the gaps, so the square sits in the grass instead of ending on a hard line. My first try had smaller stones and read as brick, so I made them bigger and rounder. Draft only, the live game is unchanged. True brightness.",
+   "title": "DRAFT (round 1): Town 1 cobblestones, the square",
+   "note": "The same love pass as the ground and road, now on Town 1's square. The tag at top left flips between 'today', meaning the big flat grey slabs on a grid, and 'new', meaning the cobbles. New: small, rounded stones in loose rows that never line up into a grid, each lit from the top-left with a lighter top edge. The stones vary a little in colour: grey, a few warmer, a few bluish. They're worn lighter and smoother in the middle where people walk most. At the square's edge they thin out, with a few stones missing and dirt and moss in the gaps, so the square sits in the grass instead of ending on a hard line. My first try had smaller stones and read as brick, so I made them bigger and rounder. Draft only, the live game is unchanged. True brightness. Owner, Dec 19 00:49: too hectic, too busy; make the stones bigger, and it needn't be cobbles. Round 2 does that.",
    "ask": [
     "1. Town cobbles: is this the direction? If yes, they go live in the square, then on the town's other stone ground. Recommendation: yes",
     "2. Stone size: keep, bigger, or smaller? Recommendation: keep",
     "3. The worn, lighter middle where people walk: keep, more, or less? Recommendation: keep"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.726",
