@@ -94,39 +94,66 @@ def sheet():
         save(M.done(), f'{OUT}/{k}.mp3', -22); print(k, flush=True)
 GT = 'A4:1 D5:1 F5:1 | E5:2 D5:1 | Db5:2 F5:1 | Bb4:3 | A4:1 D5:1 F5:1 | G5:1.5 F5:.5 E5:1 | D5:1 Bb4:1 G4:1 | A4:2 C#5:1'
 GT2 = 'A4:1 D5:1 F5:1 | E5:2 D5:1 | Db5:2 F5:1 | Bb4:3 | A4:1 D5:1 F5:1 | G5:1.5 F5:.5 D5:1 | C#5:1.5 D5:.5 E5:1 | D5:2.5 r:.5'
+SCALE = [2, 4, 5, 7, 9, 10, 1] # D minor with the raised 7th (C#), the graveyard's notes
+def step(m, k): # move m by k steps along the scale (k=-2 is a third below)
+    pcs = sorted(SCALE); o, pc = divmod(m, 12)
+    if pc not in pcs: return m + (1 if k > 0 else -1) * (1 if abs(k) == 1 else 3)
+    i = pcs.index(pc) + k; return (o + i // 7) * 12 + pcs[i % 7]
+def ornament(txt): # fill long notes: a 2-beat note gets a turn to the note above, a 3-beat note a slower one
+    out = []
+    for n_, l in tune(txt):
+        if not n_ or l < 2: out.append((n_, l)); continue
+        m = num(n_); up = step(m, 1)
+        out += [(m, 1), (up, .5), (m, .5)] if l == 2 else [(m, 1.5), (up, .5), (m, .5), (step(m, -1), .5)] if l == 3 else [(m, l)]
+    return out
 def grave():
-    """One minute, in miniature: sparse intro, the tune, a breakdown, the tune back on the low strings, home."""
-    spb = .66; bar = 3 * spb; M = Mix(64); t = .3
+    """Pass 2 (owner, Dec 18 20:00): lighter bass, a beat you can nod to (oom-pah-pah: low note on 1, light chord on 2 and 3),
+    faster (125 bpm, was 91), and more notes in between (broken chords in eighths, turns on long notes)."""
+    spb = .48; bar = 3 * spb; M = Mix(58); t = .3
     A = bars('D3 A3 D4 F4 | D3 A3 D4 E4 | Bb2 F3 Db4 F4 | Bb2 F3 Db4 F4 | D3 A3 D4 F4 | G2 D3 Bb3 E4 | Eb3 Bb3 D4 G4 | A2 E3 C#4 G4')
     A2 = bars('D3 A3 D4 F4 | D3 A3 D4 E4 | Bb2 F3 Db4 F4 | Bb2 F3 Db4 F4 | D3 A3 D4 F4 | G2 D3 Bb3 D4 | A2 E3 C#4 G4 | D3 A3 D4 F4')
-    def bed(t0, ch, choir=.22, cello=.5):
+    def lead(t0, txt, inst, vel, pan=0., shift=0, rev=.35):
+        b = 0
+        for m, l in ornament(txt):
+            if m is not None: M.play(t0 + b * spb, inst, (num(m) if isinstance(m, str) else m) + shift, l * spb * .92, vel * (1.12 if b % 3 == 0 else 1), pan, rev)
+            b += l
+    def third(t0, txt, inst, vel, pan): # the same tune a third below, the way a second player would harmonise it
+        b = 0
+        for n_, l in tune(txt):
+            if n_: M.play(t0 + b * spb, inst, step(num(n_), -2), l * spb * .9, vel, pan, .4)
+            b += l
+    def oompah(t0, ch, bass=.42, chord=.2, drum=0.):
         for i, c in enumerate(ch):
-            N = [num(x) for x in c]; tt = t0 + i * bar
-            M.play(tt, 'cello', N[0] - (12 if N[0] >= 50 else 0), bar * .98, cello, -.2, .45)
-            if choir: M.play(tt, 'choir', N[2], bar * .95, choir, .3, .6); M.play(tt, 'choir', N[3], bar * .95, choir * .8, -.3, .6)
-    # 1. intro, 4 bars: low string on D, a kalimba figure turning over, one chime
-    for i in range(4):
-        M.play(t + i * bar, 'cello', 38, bar, .28, -.2, .5)
-        for b, m, v in ((0, 62, .5), (1, 69, .35), (1.5, 65, .3), (2, 69, .35)): M.play(t + (i * 3 + b) * spb, 'kalimba', m, .5, v, .35, .4)
-    M.play(t, 'chime', 74, 4, .4, -.4, .7); t += 4 * bar
-    # 2. the tune, 8 bars: dulcimer with the ocarina doubling under it, a harpsichord counter-line from bar 5, choir breathing
-    M.line(t, spb, GT, 'dulcimer', .62, .15, .35); M.line(t, spb, GT, 'ocarina', .28, -.1, .4, -12)
-    for i in range(4, 8): [M.play(t + (i * 3 + b) * spb, 'harpsi', num(x), .4, .3, .45, .3) for b, x in zip((0, 1, 2), [c for c in A[i][1:]])]
-    bed(t, A); t += 8 * bar
-    # 3. the breakdown, 6 bars: almost everything stops. Low string and choir hold A, timpani on the downbeat, chimes play the four notes slowly
+            N = [num(x) for x in c]; tt = t0 + i * bar; r = N[0] - (12 if N[0] >= 45 else 0)
+            M.play(tt, 'lute', r, spb * .9, bass, -.15, .25)
+            for b in (1, 2): [M.play(tt + b * spb, 'harpsi', x, spb * .7, chord, .35, .3) for x in N[2:4]]
+            if drum: M.play(tt, 'frame', 0, .3, drum, 0, .2)
+    def arp(t0, ch, inst, vel, pan=-.4, up=12): # six eighths a bar, up and back: 1 5 8 10 8 5
+        for i, c in enumerate(ch):
+            N = [num(x) for x in c]; tt = t0 + i * bar; lo = N[1] if N[1] < 60 else N[1] - 12
+            for k, m in enumerate((N[0] + 12, lo + 12, N[2] + 12 - up, N[3] + 12 - up, N[2] + 12 - up, lo + 12)):
+                M.play(tt + k * spb / 2, inst, m, spb * .45, vel * (1.25 if k == 0 else 1), pan, .3)
+    I = bars('D3 A3 D4 F4 | D3 A3 D4 E4 | D3 A3 D4 F4 | A2 E3 C#4 G4')
+    # 1. intro, 4 bars: kalimba broken chords, a low pluck on each 1, one chime
+    arp(t, I, 'kalimba', .32, .3, 12); [M.play(t + i * bar, 'lute', num(c[0]) - 12, spb, .35, -.15, .3) for i, c in enumerate(I)]
+    M.play(t, 'chime', 74, 3, .3, -.4, .6); t += 4 * bar
+    # 2. the tune, 8 bars: dulcimer, ornamented; oom-pah-pah under it; a soft drum on 1
+    lead(t, GT, 'dulcimer', .6, .1); oompah(t, A, drum=.22); t += 8 * bar
+    # 3. the second tune, 8 bars: dulcimer with the ocarina a third below it; harpsichord broken chords fill the gaps
+    lead(t, GT2, 'dulcimer', .55, .15); third(t, GT2, 'ocarina', .26, -.2); oompah(t, A2, .38, .14, .24); arp(t, A2, 'harpsi', .17, -.45)
+    M.play(t, 'choir', 62, 8 * bar, .05, .3, .7); t += 8 * bar
+    # 4. breakdown, 6 bars: only kalimba on the beats, a held choir, soft timpani on 1, chimes with the four notes. Still a pulse.
     for i in range(6):
-        M.play(t + i * bar, 'cello', 45, bar, .22, -.2, .6); M.play(t + i * bar, 'timpani', 45 if i % 2 == 0 else 52, 1.5, .3 if i % 2 == 0 else .16, 0, .4)
-    M.play(t, 'choir', 57, 6 * bar, .09, .3, .7); M.play(t, 'choir', 64, 6 * bar, .07, -.3, .7)
-    M.line(t, spb, 'A5:3 | G5:3 | F5:3 | D5:3 | E5:3 | C#5:3', 'chime', .38, .3, .7); t += 6 * bar
-    # 4. the tune comes home on the low strings, harpsichord answering, kalimba turning over
-    M.line(t, spb, GT2, 'cello', .5, -.15, .45, -12); M.line(t, spb, GT2, 'flute', .16, .25, .5)
-    for i in range(8):
-        N = [num(x) for x in A2[i]]
-        for b, k in ((.5, 2), (1.5, 3), (2.5, 2)): M.play(t + (i * 3 + b) * spb, 'harpsi', N[k] + 12, .3, .26, .45, .3)
-    bed(t, A2, .18, .35); t += 8 * bar
-    # 5. the end, 4 bars: the opening's tail, ocarina and kalimba, low D
-    M.line(t, spb, 'A4:1 D5:1 F5:1 | E5:2 D5:1 | Db5:2 F5:1 | D5:3', 'ocarina', .35, 0, .5)
-    for i in range(4): M.play(t + i * bar, 'cello', 38, bar, .35, -.2, .5)
-    M.play(t + 3 * bar, 'chime', 74, 4, .3, -.4, .7)
-    x = M.done(2.8); save(x, f'{OUT}/graveyard-1min.mp3'); print('graveyard', round(x.shape[1] / 44100, 1), 's')
+        tt = t + i * bar; [M.play(tt + b * spb, 'kalimba', m, .4, .3 if b == 0 else .2, .3, .4) for b, m in ((0, 57), (1, 64), (2, 61))]
+        M.play(tt, 'timpani', 45, 1.2, .22, 0, .4)
+    M.play(t, 'choir', 57, 6 * bar, .07, .3, .7); M.play(t, 'choir', 64, 6 * bar, .05, -.3, .7)
+    M.line(t, spb, 'A5:3 | G5:3 | F5:3 | D5:3 | E5:3 | C#5:3', 'chime', .34, .3, .65); t += 6 * bar
+    # 5. home, 8 bars, the fullest part: the tune on lute with the dulcimer an octave up, broken chords, oom-pah-pah, drum on 1 and 3
+    lead(t, GT, 'lute', .62, -.1); lead(t, GT, 'dulcimer', .3, .2, 12); oompah(t, A2, .4, .15, .26); arp(t, A2, 'kalimba', .2, .45)
+    for i in range(8): M.play(t + i * bar + 2 * spb, 'frame', 0, .2, .12, 0, .2)
+    t += 8 * bar
+    # 6. ending, 4 bars: the opening phrase, landing on D
+    lead(t, 'A4:1 D5:1 F5:1 | E5:2 D5:1 | Db5:2 F5:1 | D5:3', 'dulcimer', .5); oompah(t, bars('D3 A3 D4 F4 | D3 A3 D4 E4 | Bb2 F3 Db4 F4 | D3 A3 D4 F4'), .32, .12)
+    M.play(t + 3 * bar, 'chime', 74, 3, .25, -.4, .6)
+    x = M.done(2.2); save(x, f'{OUT}/graveyard-1min.mp3'); print('graveyard', round(x.shape[1] / 44100, 1), 's, bars', round(t / bar + 4))
 if __name__ == '__main__': {'sheet': sheet, 'grave': grave}[sys.argv[1]]()
