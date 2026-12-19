@@ -82,12 +82,12 @@ def bell():
     ORDER_ = ['s', 'se', 'e', 'ne', 'n', 'nw', 'w', 'sw']
     sm_ms = BB.smash('s')[1]; tl_ms = BB.toll('s')[1]
     d = {'pal': BB.PAL, 'ms': {'idle': BB.IDLE_MS, 'walk': BB.WALK_MS, 'slam': sm_ms, 'cast': tl_ms},
-         'hit': 6, 'wind': 5, 'cast': {'kind': 'toll', 'loop': [1, 7], 'up': [7, 10]}, 'aimUp': 1, 'v': {}, 'f': {}, 'tip': {}}
-    hand = BB.ground_hand(6, 8, -40); mp = BB.maul_from(hand, -40)
+         'hit': 6, 'wind': 5, 'cast': {'kind': 'toll', 'loop': [1, 7], 'up': [7, 10]}, 'aimUp': 8, 'v': {}, 'f': {}, 'tip': {}}
+    hand = (5, 8, 15); mp = BB.maul_from(hand, -15)                    # the head on the hit frame (round 6: level, at chest height)
     for v in ORDER_:
         B_, base, mv = pack(BB.stand(v), {'idle': BB.idle(v), 'walk': BB.walk(v), 'slam': BB.smash(v)[0], 'cast': BB.toll(v)[0]})
         d['v'][v] = dict(box=B_, stand=base, **mv)
-        x, y, _ = BB.proj(v, *mp); d['tip'][v] = [math.floor(x + 0.5), math.floor(y + 0.5)]   # the maul's head on the floor at the hit
+        x, y, _ = BB.proj(v, *mp); d['tip'][v] = [math.floor(x + 0.5), math.floor(y + 0.5)]   # the maul's head at the hit
     for k, fn in (('wail', BB.wail), ('vanish', BB.vanish), ('death', BB.death)):
         fr, ms = fn(); sol = [solid(p) for p in fr]
         B_, base, mv = pack(sol[0][0], {'p': [q[0] for q in sol[1:]]})

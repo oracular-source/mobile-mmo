@@ -39,7 +39,7 @@ RGBP = BL.rgb('B')
 ORDER = ['s', 'se', 'e', 'ne', 'n', 'nw', 'w', 'sw']
 ANG = {'e': 0, 'ne': 45, 'n': 90, 'nw': 135, 'w': 180, 'sw': 225, 's': 270, 'se': 315}     # facing, map degrees (north up)
 KY = 0.3                                    # how much nearer things sit lower on screen (feet, hands, maul, floor effects)
-L_MAUL, R_BULB = 13, 4.2                     # round 4 (owner Dec 18): the clapper 1.5x (was 9 and 2.8) so the Toll smack is dramatic
+L_MAUL, R_BULB = 21, 5.5                     # round 6 (owner Dec 19 02:36: "longer ... like a staff almost ... a bigger scepter"): take B; was 13 / 4.2 (round 4), 9 / 2.8 before
 
 
 def axes(v):
@@ -374,8 +374,10 @@ def ground_hand(f, r, psi, bh=R_BULB): return (f, r, bh - L_MAUL * math.sin(math
 
 # smash toward the way he faces: (hand f, r, h or None = solved onto the floor, maul angle psi in his forward/up plane, dn, ms)
 SMASH = [((0, 10, 14), -120, 0, 110), ((-2, 10, 18), 200, -1, 100), ((-2, 9, 23), 150, -1, 100), ((-1, 8, 27), 112, -1, 100),
-         ((0, 8, 28), 95, -1, 110), ((4, 8, 20), 10, 1, 50), ((6, 8, None), -40, 1, 100), ((6, 8, None), -40, 1, 110),
-         ((4, 9, None), -62, 0, 120), (None, None, 0, 150)]
+         ((0, 8, 28), 95, -1, 110), ((4, 8, 20), 10, 1, 50), ((5, 8, 15), -15, 1, 100), ((5, 8, 15), -15, 1, 110),
+         ((4, 9, 13), -40, 0, 120), (None, None, 0, 150)]
+# round 6 (owner Dec 19 02:51: "impact isn't landing like it should on the character"): the head no longer slams the floor at your
+# feet; the swing stops level, head at chest height out in front (frames 6-7), with a burst where it lands, then it drops away (8).
 
 
 def floor_ring(px, v, f, r, rad, col, every=1, ky=KY):
@@ -397,15 +399,12 @@ def smash(v):
                     for dl in (-1, 0, 1):
                         q = (hand[0] + (L_MAUL + dl) * math.cos(math.radians(a)), hand[1], hand[2] + (L_MAUL + dl) * math.sin(math.radians(a)))
                         x, y, d = proj(v, *q); px.setdefault((math.floor(x + 0.5), math.floor(y + 0.5) + 1), 'w' if dl == 0 else 'Z')
-            if n in (6, 7, 8):
-                away = axes(v)[0][1] > 0.3                                      # facing away: the bell hides the blow, so the dust rises past it
-                rad = ((n - 5) * 3 + 1) * (1.6 if away else 1)
-                x0, y0, _ = proj(v, mp[0], mp[1], 0)
-                for j, (dx, hh) in enumerate(((-5, 2), (-2, 4), (2, 4), (5, 2))):
-                    x = math.floor(x0 + dx * (0.8 + (n - 6) * 0.4) * (2.4 if away else 1) + 0.5); y = math.floor(y0 - hh - (n - 6) * 2 - (14 if away else 0) + 0.5)
-                    for q in ((0, 0), (1, 0), (0, 1)) if n < 8 else ((0, 0),): px.setdefault((x + q[0], y + q[1]), 'Z' if n < 8 else 'z')
-                if n < 8:
-                    for q in ((-4, 1), (-5, 1), (4, 0), (5, 1), (0, 2), (-1, 2)): px.setdefault((math.floor(x0 + 0.5) + q[0], math.floor(y0 + 0.5) + q[1]), 'k')
+            if n in (6, 7):                                                  # the impact: a short burst round the head where it lands on you
+                bx, by, _ = proj(v, *mp); r0 = R_BULB + (1.5 if n == 6 else 3.5)
+                for a in range(0, 360, 30 if n == 6 else 24):
+                    x = math.floor(bx + r0 * math.cos(math.radians(a)) + 0.5); y = math.floor(by + r0 * 0.8 * math.sin(math.radians(a)) + 0.5)
+                    px.setdefault((x, y), 'w' if n == 6 else 'Z')
+                    if n == 6: px.setdefault((math.floor(bx + (r0 + 1.5) * math.cos(math.radians(a)) + 0.5), math.floor(by + (r0 + 1.5) * 0.8 * math.sin(math.radians(a)) + 0.5)), 'Z')
         frames.append(compose(v, dn=dn, bdn=dn, hand=hand, maul=mp, i=n, fx=fx)); ms.append(t)
     return frames, ms
 

@@ -23496,7 +23496,9 @@
   "note": "Live in Dungeon 1's foundry. Your passed take B with the bigger maul, built as pictures like the Prior. He turns to face you from any side, heaves the maul up and smashes it down at your feet with a puff of dust, and lurches in like the Prior so it lands on you. One smash each from the right, lower right, straight below and upper left. True game light, exact pixels (GIF).",
   "ask": [
    "1. Is the Bellringer right in the game (smash, Toll, wail and vanish, death)? If yes, he's done. Recommendation: yes"
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "file": "v0.760-bell8-toll.gif",
@@ -23505,7 +23507,9 @@
   "date": "2026-12-19",
   "lane": "animation",
   "tag": "In the game: the Bellringer",
-  "note": "While his Toll bar fills he rattles the maul low by his foot. As it ends he swings it straight up, then down onto the top of the bell on his back, and the ring rolls out at that moment, the same timing as before. Then you walk round him."
+  "note": "While his Toll bar fills he rattles the maul low by his foot. As it ends he swings it straight up, then down onto the top of the bell on his back, and the ring rolls out at that moment, the same timing as before. Then you walk round him.",
+  "passed": true,
+  "answered": true
  },
  {
   "file": "v0.760-bell8-vanish.gif",
@@ -23577,6 +23581,29 @@
   "note": "Your note: the thing that rings the bell should be longer and bigger, like a bigger scepter. Left is today's maul (in the game now). Middle is take A, about 40% longer with a bigger head. Right is take B, about 60% longer with a bigger head still, closer to a staff. Each plays his smash facing right and facing you, then his Toll both ways. Draft only, exact pixels (GIF).",
   "ask": [
    "4. Which maul: A (middle) or B (right)? It goes into the game right after. Recommendation: B, it reads as a scepter"
+  ],
+  "passed": true,
+  "answered": true
+ },
+ {
+  "file": "v0.766-bell8-hit-scepter.gif",
+  "title": "IN GAME: The Bellringer's long maul lands on you",
+  "version": "v0.766",
+  "date": "2026-12-19",
+  "lane": "animation",
+  "tag": "In the game: the Bellringer",
+  "note": "Your notes: the maul longer and bigger, like a scepter (take B is in: about 60% longer, a bigger head), and the impact wasn't landing on your character. The head used to slam the floor at your feet; now the swing stops level with the head at chest height on you, with a short burst where it lands, and he lurches in so it connects from every side. Same damage and timing. One swing each from the right, lower right, below and upper left.",
+  "ask": [
+   "5. Does the hit land on you now, from every side? Recommendation: yes"
   ]
+ },
+ {
+  "file": "v0.766-bell8-toll-scepter.gif",
+  "title": "IN GAME: The Bellringer's Toll with the long maul",
+  "version": "v0.766",
+  "date": "2026-12-19",
+  "lane": "animation",
+  "tag": "In the game: the Bellringer",
+  "note": "The same Toll with the scepter-length maul: rattle while the bar fills, straight up, down onto his bell as the ring rolls out."
  }
 ]
