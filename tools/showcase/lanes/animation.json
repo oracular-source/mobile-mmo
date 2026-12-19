@@ -3,18 +3,6 @@
  "title": "Art lane",
  "clips": [
   {
-   "version": "v0.729",
-   "date": "2026-12-19",
-   "lane": "animation",
-   "tag": "Draft: bosses",
-   "file": "v0.729-bell10-death.gif",
-   "title": "DRAFT: Bellringer death: the bell drops straight down",
-   "note": "Your note: it fell and then jumped sideways. Now it drops straight down from where it hung on his back and lands on the heap, squashing the robe, bounces a little and settles.",
-   "ask": [
-    "Bell drops straight down and squashes the robe: good? (yes, or your notes)"
-   ]
-  },
-  {
    "version": "v0.656",
    "date": "2026-12-16",
    "tag": "Character: 8 directions, skills",
