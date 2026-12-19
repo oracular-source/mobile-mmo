@@ -77,7 +77,7 @@ function talkPlace(){let dy=0,push=null;
       if(over&&!LAND){push=card;const m=Math.round(talkEl.getBoundingClientRect().height/UIZ+6)+'px';if(card.style.marginTop!==m)card.style.marginTop=m}}
     if(!w){
     const l=hud.l,r=LAND?hud.r:Math.min(mm?mm.l-6:hud.r,talk.narrow&&mb?mb.l-6:1e9);
-    const top=Math.max(...['pcol','tcol','topbtns'].map(R).filter(q=>q&&q.l<r&&q.r>l).map(q=>q.b))+6;
+    const top=Math.max(...(btnsLow()?['pcol','tcol']:['pcol','tcol','topbtns']).map(R).filter(q=>q&&q.l<r&&q.r>l).map(q=>q.b))+6;
     px('left',l);px('top',top);px('width',r-l);
     const me=R('talk');
     if(!talk.narrow&&!LAND&&mb&&me.b>mb.t-4&&r>mb.l-6&&mb.b>top){talk.narrow=true;talkPlace();return} // a long line would touch the Mount button

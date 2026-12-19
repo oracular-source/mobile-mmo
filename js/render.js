@@ -808,7 +808,8 @@ const SAFE_TOP_IDS=['pcol','tcol','topbtns','mm','devbtn']; // not the sword's p
 function measureSafe(){
   const vr=$('view').getBoundingClientRect(),g=S/dpr,px=vr.left+(player.x-camX)*g,half=12*g; // your sprite's left and right, with a little room
   const over=r=>r.width>0&&r.height>0&&r.right>px-half&&r.left<px+half;
-  let top=0;SAFE_TOP_IDS.forEach(id=>{const el=$(id);if(!el||el.style.visibility==='hidden')return;const r=el.getBoundingClientRect();if(over(r))top=Math.max(top,r.bottom-vr.top)});
+  let top=0;SAFE_TOP_IDS.forEach(id=>{const el=$(id);if(!el||el.style.visibility==='hidden'||(id==='topbtns'&&btnsLow()))return; // UI5: low buttons are part of the bottom, not the top
+  const r=el.getBoundingClientRect();if(over(r))top=Math.max(top,r.bottom-vr.top)});
   let bot=vr.height;[...ctrl.children,logEl].forEach(el=>{const r=el.getBoundingClientRect();if(over(r)&&r.top-vr.top>vr.height/2)bot=Math.min(bot,r.top-vr.top)});
   camSafe.wantTop=top+4;camSafe.wantBot=bot-4; // nothing over you: just keep your head and feet on screen
   if(!camSafe.ready){camSafe.top=camSafe.wantTop;camSafe.bot=camSafe.wantBot;camSafe.ready=1} // first measure: start where it should be
@@ -1908,7 +1909,7 @@ function ui(){
   {const vt=$('view').getBoundingClientRect().top,bot=id=>($(id).getBoundingClientRect().bottom-vt)/UIZ,base=$('hud').offsetTop+72, // /UIZ: the rect is on-screen size, offsetTop is before the desktop UI zoom
       dy=Math.max(0,Math.round(bot('tcol')-base)),ly=Math.max(dy,Math.round(bot('pcol')-base-(LAND?0:2))),
       bt=settings.minimap&&MM_ZONES[zoneId]?204:82,pt=bt+6+btnH()+mountRow(); // the buttons' top and the panels' top: higher when there's no minimap
-    (LAND?[['logpanel',76,ly]]:[['mm',82,dy],['topbtns',bt,dy],['toggles',pt,dy],['logpanel',0,Math.max(pt+dy,120+ly)],['devbtn',pt,dy]]).forEach(([id,top,d])=>{const el=$(id);if(el&&el.dataset.dy!==String(top+d)){el.dataset.dy=top+d;el.style.top='calc('+(top+d)+'px + env(safe-area-inset-top))'}})}
+    (LAND?[['logpanel',76,ly]]:btnsLow()?[['mm',82,dy],['logpanel',0,Math.max(bt+dy,120+ly)],['devbtn',bt,dy]] /* UI5: the buttons moved under the spells; DEV takes their old spot */:[['mm',82,dy],['topbtns',bt,dy],['toggles',pt,dy],['logpanel',0,Math.max(pt+dy,120+ly)],['devbtn',pt,dy]]).forEach(([id,top,d])=>{const el=$(id);if(el&&el.dataset.dy!==String(top+d)){el.dataset.dy=top+d;el.style.top='calc('+(top+d)+'px + env(safe-area-inset-top))'}})}
 
   // The open Log stops just above Back / Next, so you can still fight while you read. On a short phone that leaves too little
   // room under the buttons, so there it starts higher and covers the minimap instead of your spells.

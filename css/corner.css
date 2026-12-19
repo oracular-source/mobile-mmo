@@ -41,3 +41,7 @@ body:not(.land) #banner{top:calc(212px + var(--btn,36px) + var(--mrow,0px) + env
 
 /* The hop's button, beside Sit; a main attack that set up your next skill (Monk) marks the buttons */
 .gb.combo{box-shadow:inset 0 -3px 0 #ffd27a!important}
+
+/* UI5 (owner, Dec 19): upright phone, the sword, Menu and Mount under the spell grid (placed by buildControls, js/ui.js). */
+body.lowbtns #topbtns{z-index:3}body.lowbtns #topbtns .hudb{height:30px}
+body.lowbtns #topbtns #mountbtn{height:18px;font-size:10px}body.lowbtns #topbtns #mountbtn::after{inset:-3px -2px -8px}

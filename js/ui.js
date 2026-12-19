@@ -9,6 +9,9 @@ const SLOT_LABELS={pad:['Tap center','Flick up','Flick up-right','Flick down-rig
 // the old grid bottom (~84 px on Medium) and the old Sit bottom (156 px): chat box bottom + height + 16 px gap.
 const SIT_BASE=8+96+16;
 const GRID_LIFT=1.6; // v0.41 (owner): spells up a bit more off the bottom edge (was 1)
+// UI5 (owner, Dec 19): on an upright phone the sword, Menu and Mount sit under the spell grid, in the empty bottom corner, so
+// the right side under the minimap stays open. Sideways, on a PC and with the round pad they stay where they were.
+const btnsLow=()=>!LAND&&!pcui()&&settings.scheme==='grid';
 const TGT_GAP=16; // v0.41 (owner): clear space between Back/Next and the spells so you don't hit a spell by mistake
 const TGT_GAP_LAND=10; // sideways there's less height to spare
 // Button size (owner, Dec 14 23:54): Small is what everyone starts on, since most players want their buttons smaller; Medium and
@@ -81,6 +84,11 @@ function buildControls(){
       ctrl.appendChild(t);
     });
     autoPill(side,0,true);
+    document.body.classList.toggle('lowbtns',btnsLow());
+    if(btnsLow()){ // under the grid, as wide as it: sword and Menu one spell-button wide each, a bit shorter than before; Mount a slim bar below
+      const tr=$('topbtns'),tg=$('toggles'),up=MB-8; // up: the row's top, just under the grid's bottom row with a small gap (from the bottom edge)
+      tr.style.cssText='top:calc(100% - '+up+'px);bottom:auto;'+side+':'+M+'px;'+(side==='left'?'right:auto;':'')+'width:'+(2*W+G)+'px;gap:'+G+'px';
+      tg.style.cssText='display:'+(swordOpen?'block':'none')+';top:auto;bottom:'+(up+6)+'px;'+side+':'+M+'px'+(side==='left'?';right:auto':'')}
     sideBar(settings.left?'right':'left',true); // only Sit on the far side: room for pet controls later
     if(typeof pcLay==='function')pcLay(); // the PC layout moves them (js/pc.js, loads later)
     ctrlEls=Array.from(ctrl.querySelectorAll('[data-slot]'));markNewSpells();return;
@@ -217,7 +225,7 @@ function petPortrait(q,i,W){
   return b}
 // How far up the pet portraits may stack: just under whatever sits above them on their side of the screen.
 function petPickTop(side){let y=0;
-  (side==='right'?['mm','topbtns']:LAND?[]:['pcol']).forEach(id=>{const e=$(id);if(e)y=Math.max(y,e.getBoundingClientRect().bottom/UIZ)});
+  (side==='right'?(btnsLow()?['mm']:['mm','topbtns']):LAND?[]:['pcol']).forEach(id=>{const e=$(id);if(e)y=Math.max(y,e.getBoundingClientRect().bottom/UIZ)});
   return y+6}
 function petPickDraw(){
   const pp=$('petpick');if(!pp)return;const all=myPets(),show=(all.length>1||all.some(q=>q.charm))&&!player.dead; // a charmed pet alone shows too (Break charm)

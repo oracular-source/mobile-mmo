@@ -262,7 +262,7 @@ const CHEST_REFILL=1200; // seconds; v0.154 (owner, Nov 28): 20 min. v0.146 made
 // (math, Nov 30 climb, 6 classes: ~12,000 copper in hand at the Malrec kill even after enchanting like the bot, ~14,500 earned in
 // all, ~3,000 an hour late in the zone for a real player; options 12,000 = all of it / 15,000 = about an hour more / 18,000 = about two; owner picked 12,000 Nov 30: buy right away; one number, change it here). autoMount: seconds out of a
 // fight before you climb on by yourself. puff: seconds the white poof lasts when the horse appears or you get off (owner, Nov 30: pretty fast).
-const HORSE={price:12000,autoMount:3,puff:0.5};
+const HORSE={price:12000,autoMount:1.5,puff:0.5}; // autoMount 3 -> 1.5 s (owner, Dec 19: "a second and a half ... just ship something")
 const LOOT={
   coin:3,                             // copper a kill: (its level + 0 to 3) x this (PACE2)
   // PT3.7 (owner, Dec 13): fewer blues and pinks (aim ~3 blues an hour), more greys and whites. Was: white 2.2%, junk 60%,
