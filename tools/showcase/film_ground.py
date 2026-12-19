@@ -1,6 +1,6 @@
 """GRD1 (Art 2, Dec 18): film the same crossroads spot with and without ?ground2 (the ground love pass draft), a player
 walking through, at true brightness and one image pixel per game pixel. Run from the repo root:
-  python3 tools/showcase/film_ground.py <spot> <0|1|2> (2 = ground and the ROAD1 road draft)      spots: r (the north road), a (the crossroads), b (the campfire), c (Old Wick's bank)
+  python3 tools/showcase/film_ground.py <spot> <0|1|2|5> (2 = ground and the ROAD1 road draft, 5 = the Wolfwood needles draft)      spots: r (the north road), a (the crossroads), b (the campfire), c (Old Wick's bank)
 Frames land in /tmp/grd/<spot><flag>_NNN.png. Join them with tools/showcase/film_ground_gif.py."""
 import asyncio,base64,sys,os
 from playwright.async_api import async_playwright
@@ -17,14 +17,16 @@ SPOTS={'a':((22.5,31.5),[(30,27.5),(23,24.5)],(26,28.2),(200,150)),
        'z':((2,26),[(8,31.5),(4,23)],(5.5,27.5),(200,150),'graveyard'),         # GRD2: the green grass and road by the west gate
        'm':((14,30.5),[(1.5,30.6),(9,28.5)],(7,29.5),(200,150)),               # GRD3: the crossroads' west road into the graveyard
        'n':((43.5,34),[(38.5,32.8),(43,35.5)],(40.5,33.5),(200,150),'graveyard'),  # GRD3: the graveyard's east gate from outside
-       'w':((8,36),[(13,33),(6,31.5)],(9.5,33.5),(200,150))}
+       'w':((8,36),[(13,33),(6,31.5)],(9.5,33.5),(200,150)),
+       'wa':((56.5,46.5),[(53.8,36.5),(55.5,41)],(55,40.5),(200,150),'wolfwood'),  # GRD2 needles: the south road just north of the crossroads
+       'wb':((27.3,37.4),[(30.4,35.7),(28.4,36.6)],(28.8,36.4),(200,150),'wolfwood')}  # GRD2 needles: under the firs by the moss
 async def main(spot,flag):
   (sx,sy),legs,(fx,fy),(cw,ch),*ar=SPOTS[spot];area=ar[0] if ar else 'crossroads';out=os.environ.get('FILM_OUT','/tmp/grd');os.makedirs(out,exist_ok=True)  # spot t is in Town 1
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
     pg=await b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.goto('file://'+ROOT+'/index.html?debug&film');await pg.evaluate("()=>{localStorage['ashfen-class']=JSON.stringify('warrior')}")
-    await pg.goto('file://'+ROOT+'/index.html?debug&film&level=9&area='+area+('' if flag else '&ground2=0&cob2=0')+('&road2=0' if flag==1 else '')+('&cob2' if flag==3 else '')+('&gymood' if flag==4 else ''))  # 0 old, 1 new ground + old road, 2 both new (live), 3 + COB1 cobbles, 4 live + GRD3 graveyard mood
+    await pg.goto('file://'+ROOT+'/index.html?debug&film&level=9&area='+area+('' if flag else '&ground2=0&cob2=0')+('&road2=0' if flag==1 else '')+('&cob2' if flag==3 else '')+('&gymood' if flag==4 else '')+('&needles2' if flag==5 else ''))  # 0 old, 1 new ground + old road, 2 both new (live), 3 + COB1 cobbles, 4 live + GRD3 graveyard mood, 5 live + GRD2 Wolfwood needles
     await pg.wait_for_timeout(1500)
     try: await pg.click('text=Play',timeout=1500)
     except Exception: pass

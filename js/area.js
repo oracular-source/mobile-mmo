@@ -561,6 +561,7 @@ function* paintGroundGen(A,g,groundOf){ // pauses after each row of tiles (see B
       let cx=px,cy=py;if(!built[t]){const k=((py>>1)*OW+(px>>1))*2;cx+=OFF[k];cy+=OFF[k+1]}
       d32[py*W+px]=pal[t][cell[((cy>>3)+1)*CW+(cx>>3)+1]]}}yield}
   ground2Px(A,types,at,d32,W,H); // GRD1 draft, ?ground2 only
+  needles2Px(A,types,at,d32,W,H); // GRD2 Wolfwood needles draft, ?needles2 only
   g2Road(A,types,at,d32,W,H); // ROAD1 draft, ?ground2&road2 only
   g2Cob(A,types,at,d32,W,H); // COB1 draft, ?cob2 only (Town 1)
   gyMood(A,d32,W,H); // GRD3 (live): the graveyard's darker ground with a lead-in from the crossroads
@@ -632,6 +633,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         else if(i===4&&r1<0.2)R(x,y,2,2,'#251f19')}
       else if(gname==='dirt_slope'&&i===0){for(let k=0;k<4;k++){R(bx,by+k*4,16,3,k%2?'#3a3026':'#463a2c');R(bx,by+k*4,16,1,AP.root)}R(bx+3,by,1,16,AP.root);R(bx+11,by+2,1,14,AP.rootHi)}
       // Wolfwood floor (v0.40): rusty needles, soft moss, grey blight with ash and cracks, ferns.
+      else if(gname==='needles'&&n2On(A)){}else if(gname==='moss'&&n2On(A)){if(i===3&&r1<0.3)R(x,y,1,1,'#7a8a4a')} // GRD2 draft: its own clusters (needles2Detail)
       else if(gname==='needles'){if(i<4){R(x,y,2,1,i%2?AP.needleHi:AP.needleDk)}else if(i===4&&r1<0.25)R(x,y,1,1,AP.cone)}
       else if(gname==='moss'){if(i<2)R(x,y,3,2,AP.mossHi);else if(i===2)R(x,y,2,1,AP.mossDk);else if(i===3&&r1<0.3)R(x,y,1,1,'#7a8a4a')}
       else if(gname==='blight'){if(i<2)R(x,y,1,1,AP.ash);else if(i===2&&r1<0.5){R(x,y,3,1,AP.crack);R(x+2,y+1,2,1,AP.crack)}else if(i===3&&r1<0.2)R(x,y,2,1,AP.boneDk)}
@@ -673,6 +675,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
     if(gname==='dead_grass'&&[[0,1],[0,-1],[1,0],[-1,0],[0,0]].some(([dx,dy])=>name(tx+dx,ty+dy)==='dead_tree'))for(let i=0;i<4;i++){const x=bx+Math.floor(ah(tx,ty,100+i)*15),y=by+Math.floor(ah(tx,ty,110+i)*15);R(x,y,2,1,i%2?'#4a3424':'#5e4026')}
   }yield}
   ground2Detail(A,R); // GRD1 draft, ?ground2 only
+  needles2Detail(A,R); // GRD2 Wolfwood needles draft, ?needles2 only
 
   // 1b) Water with natural edges (v0.52): drawn over the square tiles as one smooth shape, then the bank details.
   yield* paintWaterGen(A,g,groundOf);
@@ -3194,6 +3197,85 @@ function ground2Detail(A,R){
   A.g2reg=null;A.g2dead=null} // done with it: free the memory
 // Turn the usual even sprinkle of grass tufts down where the new pass has its own (worn, bare and moss ground).
 function ground2Skip(A,x,y){const g=A.g2reg;if(!g)return false;const r=g[y*A.g2W+x];return r===6||r===7||r===3}
+/* ---------- GRD2 Wolfwood needles floor (Art 2 DRAFT, Dec 19; only with ?needles2, only Wolfwood) ----------
+   Owner, Dec 18-19: "more dynamic ... not enough patches of this and that", like the crossroads grass pass, but Wolfwood's
+   floor is almost all needles, moss and blight, so it gets its own needles recipe (not the grass one). Technique taken from
+   pixel texture/tile guides (technique only; our palette and Dusk hush stay): 1) block out the big light/dark areas first
+   (soft swathes at a few sizes, wider than tall in the 3/4 view), then add a few simple clusters on top, repeated with a
+   varied spread, never lone orphan pixels; 2) negative space: detail lives in select spots and the plain floor between them
+   lets the texture be implied, so it never turns to noise; 3) balance: a cluster here wants a smaller one somewhere near,
+   not an even sprinkle. The ground tells you where things are: thick dark needle litter right under the firs, mossy
+   cushions in damp hollows and by water and moss, bare packed earth and scuffs along the road and paths, a ragged grey edge
+   where the blight bleeds into the needles, the odd pine-cone cluster and a few twigs. No flowers, nothing brighter.
+   Stable: the painter's own hash and noise only (ah/noiseGrid), never rng() or rnd(). Baked once into the ground picture. */
+const NEEDLES2=typeof location!=='undefined'&&/[?&]needles2(?!=0)\b/.test(location.search);
+const n2On=A=>NEEDLES2&&A.id==='wolfwood';
+// Four tones per look, standing in for the four needle (AP.needles) or moss (AP.mossG) tones, so the soft 8 x 8 patches show through.
+const N2P={litter:['#211e17','#231f17','#252118','#201d16'],rust:['#3a3020','#3d3221','#403422','#382f1f'],damp:['#262a1e','#282c1f','#2a2e20','#26291d'],
+  cush:['#2a3b21','#2c3e22','#2f4024','#29391f'],worn:['#342f24','#363025','#383226','#342e23'],bare:['#3e3529','#40362a','#42382b','#3e3428'],
+  bleed:['#32302a','#34322b','#36342c','#31302a'],
+  mossUp:['#2f4025','#314326','#344628','#2e3e24'],mossHol:['#202b1b','#212c1c','#232e1d','#1f2a1a'],mossLit:['#262a1d','#28291c','#2a2b1d','#25281b']};
+function needles2Px(A,types,at,d32,W,H){
+  if(!n2On(A))return;const ni=types.indexOf('needles'),fi=types.indexOf('fern'),mi=types.indexOf('moss'),bi=types.indexOf('blight');if(ni<0&&mi<0)return;
+  const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
+  const tone=new Map();AP.needles.forEach((c,k)=>tone.set(pack(c),k));AP.mossG.forEach((c,k)=>tone.set(pack(c),k));
+  const PK={};for(const k in N2P)PK[k]=N2P[k].map(pack);
+  const N=W*H,isP=new Uint8Array(N),isW=new Uint8Array(N),isT=new Uint8Array(N),isM=new Uint8Array(N),isB=new Uint8Array(N);
+  const pathT=new Set(['dirt_path','road','gate','bridge'].map(n=>types.indexOf(n)).filter(i=>i>=0)),wetT=new Set(['water','marsh','mud'].map(n=>types.indexOf(n)).filter(i=>i>=0));
+  for(let i=0;i<N;i++){const t=at[i];if(pathT.has(t))isP[i]=1;if(wetT.has(t))isW[i]=1;if(t===mi)isM[i]=1;if(t===bi)isB[i]=1}
+  // where the trunks stand: the litter is thickest right round them (the canopy drips its needles there)
+  for(let ty=0;ty<A.h;ty++)for(let tx=0;tx<A.w;tx++){const n=AREA_TILES[A.rows[ty][tx]].name;if(n==='fir'||n==='tree')for(let oy=6;oy<14;oy++)for(let ox=5;ox<11;ox++)isT[(ty*T+oy)*W+tx*T+ox]=1}
+  const dP=g2Dist(isP,W,H,20),dW=g2Dist(isW,W,H,40),dT=g2Dist(isT,W,H,24),dM=g2Dist(isM,W,H,16),dB=g2Dist(isB,W,H,10);
+  const GH=Math.ceil(H*1.6)+64,big=noiseGrid(W+64,GH,70,901),big2=noiseGrid(W+64,GH,38,902),mid=noiseGrid(W+64,GH,22,903),sml=noiseGrid(W+64,GH,11,904),jit=noiseGrid(W+64,GH,3,905),drift=noiseGrid(W+64,GH,30,906);
+  const reg=new Uint8Array(N);A.n2reg=reg;A.n2W=W; // 1 litter, 2 rust drift, 3 moss cushion, 4 plain, 5 worn, 6 bare, 7 blight bleed, 8 damp; 9-11 moss tiles (cushion, hollow, plain); 12 needles over moss
+  for(let y=0;y<H;y++){const yy=y*1.6;for(let x=0;x<W;x++){const i=y*W+x,t=at[i];const nd=t===ni||t===fi,ms=t===mi;if(!nd&&!ms)continue;
+    const j=(jit(x,y)-0.5)*0.16,k=tone.has(d32[i])?tone.get(d32[i]):(x>>3^y>>3)&3;
+    const m=big(x,yy)*0.6+big2(x,yy)*0.4-0.5+Math.max(0,1-dW[i]/40)*0.45+(nd?Math.max(0,1-dM[i]/16)*0.22:0);
+    const wr=(dP[i]<=1.5?1:0)+Math.max(0,1-dP[i]/7)*(0.5+mid(x+31,yy)*0.7)+j*1.5;
+    const lit=Math.max(0,1-dT[i]/14)*(0.75+mid(x+77,yy)*0.6)+j;
+    let r;
+    if(ms){ // moss tiles: raised cushions with dark hollows between, worn by the path, needles dropped on it under the firs
+      if(wr>0.95)r=wr>1.25&&sml(x,yy)>0.5?6:5;
+      else if(lit>0.75&&sml(x+13,yy)>0.45)r=12;
+      else{const c=sml(x+40,yy)*0.7+mid(x,yy)*0.3+j;r=c>0.6?9:c<0.33?10:11}}
+    else{
+      const bl=Math.max(0,1-dB[i]/10)*(0.55+mid(x+90,yy)*0.8)+j;
+      if(wr>0.95)r=wr>1.25&&sml(x,yy)>0.45?6:5;                    // packed earth along the road and paths, bare scuffs
+      else if(bl>0.72)r=7;                                       // the blight bleeding in, ragged
+      else if(m+j>0.3)r=sml(x+50,yy)+j>0.58?3:8;                 // damp hollow, with moss cushions in it
+      else if(lit>0.62)r=1;                                      // thick dark litter under the firs
+      else if(drift(x,yy)+j>0.7&&m<0.15)r=2;                     // a drift of fresh rusty needles
+      else if(mid(x+5,yy)+j>0.8&&m<0.05&&dP[i]<14)r=6;           // the odd trodden scuff near a way
+      else r=4}
+    reg[i]=r;if(r===4||r===11)continue;
+    d32[i]=PK[['','litter','rust','cush','','worn','bare','bleed','damp','mossUp','mossHol','','litter'][r]][k]}}}
+// The small things, in clusters with plain floor between: short needle strokes (lit above, dark below), pine-cone groups
+// under the firs, a few twigs, moss stars on the cushions, pebbles on the packed earth, ash flecks where the blight bleeds.
+function needles2Detail(A,R){
+  const reg=A.n2reg;if(!reg)return;const W=A.n2W,H=reg.length/W,rg=(x,y)=>x<0||y<0||x>=W||y>=H?0:reg[y*W+x];
+  const CS=36;
+  for(let cy=0;cy*CS<H;cy++)for(let cx=0;cx*CS<W;cx++)for(let s=0;s<3;s++){
+    const r0=ah(cx,cy,920+s),ox=cx*CS+Math.floor(ah(cx,cy,930+s)*CS),oy=cy*CS+Math.floor(ah(cx,cy,940+s)*CS),here=rg(ox,oy);if(!here)continue;
+    const put=(n,rad,f)=>{for(let k=0;k<n;k++){const a=ah(cx*7+k,cy*5+s,950)*6.283,d=Math.sqrt(ah(cx+k,cy*3+s,951))*rad,x=Math.round(ox+Math.cos(a)*d*1.6),y=Math.round(oy+Math.sin(a)*d*0.75);f(x,y,k)}};
+    const ndl=g=>g===1||g===2||g===4||g===8||g===12;
+    if(here===1&&r0<0.22&&s===0){ // pine cones, two to four lying together under a fir
+      put(2+Math.floor(ah(cx,cy,960)*3),5,(x,y,k)=>{if(rg(x,y)!==1&&rg(x,y)!==4)return;R(x-1,y+2,4,1,'#1a1712');R(x,y,2,2,AP.cone);R(x,y+1,1,1,'#45351f');R(x+1,y-1,1,1,'#6c5538');if(k===0)R(x+2,y+1,1,1,'#45351f')})}
+    else if(ndl(here)&&r0<0.55){ // a clump of fallen needles: short strokes, lit on top and a dark pixel under, lying every which way
+      const lit=here===1?'#3a3022':'#463a28';
+      put(5+Math.floor(ah(cx,cy,962)*7),8,(x,y,k)=>{if(!ndl(rg(x,y)))return;const d=ah(x,y,963);
+        if(d<0.4){R(x,y,2,1,lit);R(x,y+1,2,1,'#1d1a14')}else if(d<0.7){R(x,y,1,1,lit);R(x+1,y+1,1,1,lit);R(x+1,y+2,1,1,'#1d1a14')}else{R(x+1,y,1,1,lit);R(x,y+1,1,1,lit);R(x,y+2,1,1,'#1d1a14')}})}
+    else if((here===3||here===9||here===8||here===11)&&r0<0.85){ // moss cushions: soft lit tops on a shadow line
+      put(4+Math.floor(ah(cx,cy,964)*5),7,(x,y,k)=>{const g=rg(x,y);if(g!==3&&g!==9&&g!==8&&g!==11)return;R(x-1,y+1,4,1,'#1b2517');R(x,y,2,1,'#3a4d2c');if(k%2)R(x+2,y,1,1,'#33452a');if(k%3===0)R(x,y-1,1,1,'#45583a')})}
+    else if((here===5||here===6)&&r0<0.55){ // pebbles and a scuff on the packed earth
+      put(2+Math.floor(ah(cx,cy,965)*4),5,(x,y,k)=>{const g=rg(x,y);if(g!==5&&g!==6)return;if(k===0&&ah(x,y,966)<0.5){R(x-1,y,3,1,'#4a4136');R(x-2,y+1,4,1,'#2a241c')}else{R(x,y,1,1,'#565046');R(x,y+1,1,1,'#211c16')}})}
+    else if(here===7&&r0<0.5){ // ash flecks and a grey dead needle or two where the blight creeps in
+      put(3+Math.floor(ah(cx,cy,967)*4),6,(x,y,k)=>{if(rg(x,y)!==7)return;R(x,y,k%2?2:1,1,k%2?'#4c4a44':'#5a5850')})}}
+  // Twigs: few, each a 4-6 px stick with a fork, lit along its top, on the plain needles near the trees.
+  for(let cy=0;cy*60<H;cy++)for(let cx=0;cx*60<W;cx++){if(ah(cx,cy,970)>0.45)continue;const x=cx*60+Math.floor(ah(cx,cy,971)*60),y=cy*60+Math.floor(ah(cx,cy,972)*60),g=rg(x,y);
+    if(g!==1&&g!==4&&g!==2)continue;const n=4+Math.floor(ah(cx,cy,973)*3),fl=ah(cx,cy,974)<0.5?1:-1;let ok=1;for(let i=0;i<n;i++)if(!rg(x+i,y+Math.floor(i*fl/3)))ok=0;if(!ok)continue;
+    for(let i=0;i<n;i++){const yy=y+Math.floor(i*fl/3);R(x+i,yy+1,1,1,'#1a1712');R(x+i,yy,1,1,i<2?'#5a4632':'#4a3a2a')}R(x+2,y-1+(fl>0?0:-1),1,1,'#4a3a2a')}
+  A.n2reg=null} // done with it: free the memory
+// The old even sprinkle of needle and moss specks is skipped where this pass is on (it has its own clusters).
 /* ---------- ROAD1 road love pass, take 2 (Art 2 DRAFT, Dec 18; only with ?ground2&road2, only the crossroads for now) ----------
    Owner, Dec 19 00:20 (take 4): take 3 looked too light and thin; darker dirt with lighter patches matches better.
    Owner, Dec 18 22:23 (take 3): less checkery; his reference is warm dirt with a fine grain of tiny pits and pebbles all over.
@@ -3205,7 +3287,7 @@ function ground2Skip(A,x,y){const g=A.g2reg;if(!g)return false;const r=g[y*A.g2W
    few scuffs and the odd dark wet hollow for wear and tear. Nothing drawn on top that has to "read" as an object.
    Stable: the painter's own hash and noise only (never rng()/rnd()). */
 const ROAD2=GROUND2&&!(typeof location!=='undefined'&&/[?&]road2=0\b/.test(location.search)); // live since ROAD1 take 4 (owner, Dec 19 00:32: "this path looks much better"); ?road2=0 = the old road
-const g2RoadOn=A=>ROAD2&&(G2_AREAS.has(A.id)||cobOn(A));
+const g2RoadOn=A=>ROAD2&&(G2_AREAS.has(A.id)||cobOn(A)||n2On(A)); // GRD2: Wolfwood's road gets the same dirt in the needles draft
 /* ---------- COB1 Town 1 cobblestone love pass (Art 2 DRAFT, Dec 19; only with ?cob2, only Town 1's square for now) ----------
    Owner, Dec 19 00:33: "the same things for the cobblestone too" (after the ground and road passes). Today the square is
    big flat 16 px slabs on a grid with cracks: it reads as a tiled floor. Technique (pixel cobble tile guides; our palette):
