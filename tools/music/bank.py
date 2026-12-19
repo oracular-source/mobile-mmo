@@ -254,19 +254,24 @@ def level(x, sr=44100, most=4.):
     w = 2 * sr; k = -(-x.shape[1] // w); r = np.array([np.sqrt((x[:, i * w:(i + 1) * w] ** 2).mean() + 1e-12) for i in range(k)])
     db = 20 * np.log10(r); live = db > db.max() - 30; mid = np.median(db[live])
     g = np.where(live, np.clip((mid - db) * .7, -most, most), 0)
-    c = np.interp(np.arange(x.shape[1]), np.arange(k) * w + w / 2, g); c = np.convolve(c, np.ones(sr) / sr, 'same')
+    c = np.interp(np.arange(x.shape[1]), np.arange(k) * w + w / 2, g); cs = np.concatenate([[0], np.cumsum(c)]); i = np.arange(c.size); lo = np.clip(i - sr // 2, 0, c.size); hi = np.clip(i + sr // 2, 0, c.size); c = (cs[hi] - cs[lo]) / np.maximum(1, hi - lo) # 1 s glide (a running sum: fast on long songs)
     return x * 10 ** (c / 20)
 def produce(x, marks, bar, t0, nbars, sr=44100):
     """Modern production on old instruments (MUS5 take B): tape warmth, a soft low pulse felt more than heard, the whole band
     breathing on each beat 1, the breakdown sinking underwater with the room growing around it, and coming back up for home."""
-    n = x.shape[1]; u = np.arange(n) / sr; tb, th = marks['break'], marks['home']
+    n = x.shape[1]; u = np.arange(n) / sr
+    if 'breaks' in marks: # a long song has several quiet parts: each one sinks underwater and grows its room
+        ws = [np.clip((u - a) / bar, 0, 1) * np.clip((b + bar * .5 - u) / (bar * .5), 0, 1) for a, b in marks['breaks']]
+        ss = [np.clip((u - (a - 2 * bar)) / (2 * bar), 0, 1) * np.clip((b + bar - u) / bar, 0, 1) for a, b in marks['breaks']]
+        W, SW = np.max(ws, 0), np.max(ss, 0); tb, th = marks['breaks'][0]
+    else: tb, th = marks['break'], marks['home']; W = SW = None
     d = .0009 * np.sin(2 * np.pi * .23 * u) + .0005 * np.sin(2 * np.pi * .61 * u + 1) # tape: the pitch drifts a few cents, slowly
     x = np.stack([np.interp(np.arange(n) - d * sr, np.arange(n), c) for c in x])
     lo = np.stack([sosfilt(butter(2, 850, 'low', fs=sr, output='sos'), c) for c in x]) # underwater: the breakdown loses its top
-    w = np.clip((u - tb) / bar, 0, 1) * np.clip((th + bar * .5 - u) / (bar * .5), 0, 1); x = x * (1 - w) + lo * w * .8
+    w = W if W is not None else np.clip((u - tb) / bar, 0, 1) * np.clip((th + bar * .5 - u) / (bar * .5), 0, 1); x = x * (1 - w) + lo * w * .8
     ir = np.exp(-np.arange(int(4 * sr)) / sr / .6) * np.random.default_rng(3).normal(0, 1, int(4 * sr)) * .02 # a bigger room, swelling in
     ir = sosfilt(butter(2, 2500, 'low', fs=sr, output='sos'), ir) # soft room, no fizz
-    big = np.stack([fftconvolve(c, ir)[:n] for c in x]); sw = np.clip((u - (tb - 2 * bar)) / (2 * bar), 0, 1) * np.clip((th + bar - u) / bar, 0, 1)
+    big = np.stack([fftconvolve(c, ir)[:n] for c in x]); sw = SW if SW is not None else np.clip((u - (tb - 2 * bar)) / (2 * bar), 0, 1) * np.clip((th + bar - u) / bar, 0, 1)
     x = x * (1 - .35 * sw * ROOM) + big * (.2 + .45 * sw) * ROOM
     g = np.ones(n) # breathing: everything dips a little on each beat 1 and swells back
     for k in range(nbars):
@@ -275,7 +280,7 @@ def produce(x, marks, bar, t0, nbars, sr=44100):
     x = x * g
     sub = np.zeros(n) # the low pulse: a soft sine on each 1, A in the breakdown, D elsewhere
     for k in range(nbars):
-        tt = t0 + k * bar; f = 55 if tb <= tt < th else 73.4; a = int(tt * sr); m = min(int(.5 * sr), n - a)
+        tt = t0 + k * bar; f = 55 if (any(a <= tt < b for a, b in marks['breaks']) if 'breaks' in marks else tb <= tt < th) else 73.4; a = int(tt * sr); m = min(int(.5 * sr), n - a)
         if m > 0: v = np.arange(m) / sr; sub[a:a + m] += np.sin(2 * np.pi * f * v) * np.exp(-v / .18) * np.minimum(1, v / .01)
     x = np.stack([sosfilt(butter(1, 3500, 'low', fs=sr, output='sos'), c) for c in x]) # gentle roll-off over the whole top end (owner: still "ringy")
     return x + sub * np.abs(x).max() * .06 # no peak squashing: it crackled when the bass and drum hit together (owner, Dec 18)
