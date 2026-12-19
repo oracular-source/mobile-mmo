@@ -3,17 +3,52 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.726",
+   "date": "2026-12-19",
+   "lane": "art2",
+   "tag": "Draft: road pass (crossroads)",
+   "file": "v0.726-road4-a.gif",
+   "title": "DRAFT: Road take 4, the crossing",
+   "note": "Take 4, after your note on take 3 ('too light, darker with lighter patches'). The dirt is back to a dark brown, close to today's road, and the lighter dusty patches show clearly on top of it, each with a soft rim. Take 3's fine grain stays: tiny pits and the odd pebble, now a little darker so they don't lift the road. The ragged grassy edges stay too. Same flip, 'today' against 'new', with your passed ground on in both. Draft only, at true brightness.",
+   "ask": [
+    "1. Road take 4: is this the look (dark dirt, lighter patches, fine grain)? If yes, it goes live in the crossroads together with the ground, then on the other roads. Recommendation: yes",
+    "2. The light patches: more of them, fewer, or keep as is? Recommendation: keep"
+   ]
+  },
+  {
+   "version": "v0.726",
+   "date": "2026-12-19",
+   "lane": "art2",
+   "tag": "Draft: road pass (crossroads)",
+   "file": "v0.726-road4-r.gif",
+   "title": "DRAFT: Road take 4, the north road",
+   "note": "The straight road north: dark dirt with lighter patches and the fine grain. True brightness."
+  },
+  {
+   "version": "v0.726",
+   "date": "2026-12-19",
+   "lane": "art2",
+   "tag": "Draft: road pass (crossroads)",
+   "file": "v0.726-road4-g.gif",
+   "title": "DRAFT: Road take 4, the path up to Gnawbone",
+   "note": "The path to Gnawbone in the same dark dirt, tapering off the road. True brightness.",
+   "ask": [
+    "3. The path to Gnawbone as the same dirt as the road: good? Recommendation: yes"
+   ]
+  },
+  {
    "version": "v0.721",
    "date": "2026-12-18",
    "lane": "art2",
    "tag": "Draft: road pass (crossroads)",
    "file": "v0.721-road3-a.gif",
-   "title": "DRAFT: Road take 3, the crossing",
-   "note": "Take 3 follows your reference, the 'Brown Pixel Art Dirt with Scattered Stones'. The checker is gone: take 2 picked each shade from a repeating grid, and now the shades come from soft random patches, toned down so they barely show. The grain does the work now: tiny pits all over, each a dark pixel with a lit pixel above it, plus the odd tiny pebble. Ragged grassy edges as before. Same flip, with your passed ground on in both. Draft only. True brightness.",
+   "title": "DRAFT (take 3): Road take 3, the crossing",
+   "note": "Take 3 follows your reference, the 'Brown Pixel Art Dirt with Scattered Stones'. The checker is gone: take 2 picked each shade from a repeating grid, and now the shades come from soft random patches, toned down so they barely show. The grain does the work now: tiny pits all over, each a dark pixel with a lit pixel above it, plus the odd tiny pebble. Ragged grassy edges as before. Same flip, with your passed ground on in both. Draft only. True brightness. Owner, Dec 19 00:20: too light and thin; he wants it darker with lighter patches. Take 4 does that.",
    "ask": [
     "1. Road take 3: is this the look? If yes, it goes live in the crossroads together with the ground, then on the other roads. Recommendation: yes",
     "2. Grain: right amount, more, or less? Recommendation: keep"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.721",
@@ -21,8 +56,9 @@
    "lane": "art2",
    "tag": "Draft: road pass (crossroads)",
    "file": "v0.721-road3-r.gif",
-   "title": "DRAFT: Road take 3, the north road",
-   "note": "The straight road north with the same grain and soft patches. True brightness."
+   "title": "DRAFT (take 3): Road take 3, the north road",
+   "note": "The straight road north with the same grain and soft patches. True brightness.",
+   "answered": true
   },
   {
    "version": "v0.721",
@@ -30,11 +66,12 @@
    "lane": "art2",
    "tag": "Draft: road pass (crossroads)",
    "file": "v0.721-road3-g.gif",
-   "title": "DRAFT: Road take 3, the path up to Gnawbone",
-   "note": "The path to Gnawbone is the same dirt and grain, tapering off the road. True brightness.",
+   "title": "DRAFT (take 3): Road take 3, the path up to Gnawbone",
+   "note": "The path to Gnawbone is the same dirt and grain, tapering off the road. True brightness. Owner, Dec 19 00:20: too light and thin; he wants it darker with lighter patches. Take 4 does that.",
    "ask": [
     "3. The path to Gnawbone as the same dirt as the road: good? Recommendation: yes"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.717",

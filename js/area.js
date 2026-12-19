@@ -3124,6 +3124,7 @@ function ground2Detail(A,R){
 // Turn the usual even sprinkle of grass tufts down where the new pass has its own (worn, bare and moss ground).
 function ground2Skip(A,x,y){const g=A.g2reg;if(!g)return false;const r=g[y*A.g2W+x];return r===6||r===7||r===3}
 /* ---------- ROAD1 road love pass, take 2 (Art 2 DRAFT, Dec 18; only with ?ground2&road2, only the crossroads for now) ----------
+   Owner, Dec 19 00:20 (take 4): take 3 looked too light and thin; darker dirt with lighter patches matches better.
    Owner, Dec 18 22:23 (take 3): less checkery; his reference is warm dirt with a fine grain of tiny pits and pebbles all over.
    Owner, take 1 (groove down the middle, broken cobbles): "I don't like the idea ... just make them look like a normal dirt
    road with some wear and tear ... we're thinking too hard about it"; rocks and cobbles didn't read: gone. And the road and
@@ -3137,8 +3138,8 @@ const g2RoadOn=A=>ROAD2&&G2_AREAS.has(A.id);
 function g2Road(A,types,at,d32,W,H){
   if(!g2RoadOn(A))return;const ri=types.indexOf('road'),pi=types.indexOf('dirt_path');if(ri<0&&pi<0)return;
   const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
-  const C={base:['#6e5a48','#6b5746','#705c4a','#6a5645'].map(pack),dust:['#735e4c','#745f4d','#725d4b','#735f4c'].map(pack),
-    damp:['#675342','#665241','#685443','#665341'].map(pack),grit:pack('#5d4b3b'),wet:pack('#4e3f32'),scuff:pack('#7e6955'),pit:pack('#4a3b2f'),lit:pack('#86715c'),peb:pack('#8c7c6a'),peb2:pack('#6f6152'),
+  const C={base:['#5f4d3d','#5c4b3b','#614f3e','#5d4c3c'].map(pack),dust:['#75604d','#77624f','#735f4c','#76614e'].map(pack),
+    damp:['#6a5644','#685543','#6b5745','#695644'].map(pack),grit:pack('#5d4b3b'),wet:pack('#4e3f32'),scuff:pack('#7e6955'),pit:pack('#43352a'),lit:pack('#74604d'),peb:pack('#8c7c6a'),peb2:pack('#6f6152'),
     creep:G2P.worn.map(pack),creep2:G2P.dry.map(pack)};
   const N=W*H,notR=new Uint8Array(N);for(let i=0;i<N;i++)if(at[i]!==ri&&at[i]!==pi)notR[i]=1;
   const dE=g2Dist(notR,W,H,20); // how far inside the road (or path) each pixel is
@@ -3149,7 +3150,7 @@ function g2Road(A,types,at,d32,W,H){
     const creep=(path?0.8:1.2)+mid(x+40,yy)*(path?2.0:3.2)+j*1.2;
     if(dE[i]<creep&&dE[i]<(path?3:4.5)){d32[i]=(big(x+9,yy)>0.5?C.creep:C.creep2)[k];continue}
     let c=C.base[k];const b=big(x,yy)+j*0.2;
-    if(b>0.64)c=C.dust[k];else if(b<0.32)c=C.damp[k];
+    if(b>0.6)c=C.dust[k];else if(b>0.5)c=C.damp[k]; // take 4: dark base, lighter patches (damp = the soft rim of a light patch)
     if(hol(x,yy)>0.83&&b<0.45&&dE[i]>3)c=C.wet;                                  // the odd dark, damp hollow
     else if(sml(x,yy)>0.76&&mid(x,yy)>0.42)c=C.grit;                             // darker grit in clumps
     else if(sml(x+70,yy)>0.8&&mid(x+20,yy)<0.35&&jit(x+11,y)>0.5)c=C.scuff;            // light scuffs where it's dry and kicked up
