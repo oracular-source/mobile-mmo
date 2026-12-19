@@ -86,7 +86,7 @@ function buildControls(){
     autoPill(side,0,true);
     document.body.classList.toggle('lowbtns',btnsLow());
     if(btnsLow()){ // under the grid, as wide as it: sword and Menu one spell-button wide each, a bit shorter than before; Mount a slim bar below
-      const tr=$('topbtns'),tg=$('toggles'),up=MB-8; // up: the row's top, just under the grid's bottom row with a small gap (from the bottom edge)
+      const tr=$('topbtns'),tg=$('toggles'),up=MB-20; // up: the row's top, from the bottom edge; 20 px clear under the grid's bottom row (owner, Dec 19: "some space in between the spells and those options", was 8)
       tr.style.cssText='top:calc(100% - '+up+'px);bottom:auto;'+side+':'+M+'px;'+(side==='left'?'right:auto;':'')+'width:'+(2*W+G)+'px;gap:'+G+'px';
       tg.style.cssText='display:'+(swordOpen?'block':'none')+';top:auto;bottom:'+(up+6)+'px;'+side+':'+M+'px'+(side==='left'?';right:auto':'')}
     sideBar(settings.left?'right':'left',true); // only Sit on the far side: room for pet controls later
