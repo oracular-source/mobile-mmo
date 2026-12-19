@@ -287,5 +287,8 @@ const LOOT={
   orbPrice:1000,                      // backstop: buy an orb at a campfire for about an hour of copper
   dustPerOrb:40,                      // dust to make one orb
   dust:{common:2,uncommon:5,rare:16,named:35}, // dust from breaking down an item of each rarity (owner, Nov 29: blues 12 → 16, pinks 25 → 35)
+  // The blacksmith (SMITH1, owner Dec 18): at his anvil a blue or pink breaks down for more dust plus copper (pink ~+75%, his
+  // "start there"). Breaking down anywhere else (bags, the orb's auto) keeps the plain numbers above. Copper = sell price x this.
+  smithDust:{rare:20,named:60},smithCopper:{rare:1,named:2},
   autoRar:{common:1,uncommon:2,rare:3}  // Wizard's Orb auto-disenchant: the lowest setting that breaks gear of each rarity (pinks never)
 };

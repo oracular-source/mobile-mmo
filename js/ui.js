@@ -637,6 +637,14 @@ const nearMerchant=()=>{if(nearFolk('marrow'))return true;const m=npcs.find(n=>n
 // Who does what (v0.158, Town 1): each service works only at the right townsperson since the gate opened (v0.168).
 // Campfires keep resting and fork swaps (the hearth is one).
 const canEnchant=()=>nearFolk('gems')||tutFree();  // enchant, move enchants, dust into orbs
+// The blacksmith (SMITH1): near his anvil, blues and pinks smelt for extra dust plus copper. White and green he won't take.
+const canSmith=()=>nearFolk('smith');
+const smithFor=b=>{const it=b&&ITEMS[b.id],d=it&&it.slot&&LOOT.smithDust[it.rar];
+  return d&&canSmith()?{d:d+Math.floor((b.e||0)*LOOT.dustPerOrb/2),c:it.value*LOOT.smithCopper[it.rar]}:null}; // enchants give their half orb back too
+const smeltable=b=>b&&ITEMS[b.id].slot&&LOOT.smithDust[ITEMS[b.id].rar]&&!wiz.keep[b.id]&&!b.e; // "Smelt all" skips starred and enchanted gear
+function smithWork(){const A=curArea(),n=A&&A.folk&&A.folk.find(f=>f.folk==='smith');
+  if(typeof ambOne==='function')ambOne('amb_tw_anvil');sfx('loot_dust');
+  if(n){burst(n.x+6,n.y-6,'#ffb347',10,true);burst(n.x+6,n.y-6,'#ffe08a',6,true)}}
 const enchCost=e=>tutFree()?0:LOOT.enchFee[e]; // the two in the tutorial are on the wizard: a new character has no coin
 const canBuyOrb=()=>nearFolk('gems')||nearFolk('marrow');
 const atBank=()=>nearFolk('bank')||tutBank();
@@ -677,9 +685,9 @@ function folkOpen(n){const d=TOWNSFOLK[n.folk];player.dir=n.x>player.x?1:-1;
   if(n.folk==='wizard'&&(!wiz.orb||!wiz.gift)){wizardGift(n);return}
   // Everyone talks in the panel (TU1a, js/talk.js); bubbles are for guards and chatter. Whoever has a window opens it with the same
   // tap, the line sitting above it. wizard: the quest line in his orb (v0.241). stable: your first horse (SB1, js/mount.js).
-  // The smith, Old Wick and the gravedigger only talk.
-  const win={wizard:'orbUI',stable:'stableUI',bank:'charUI',gems:'charUI',marrow:'charUI'}[n.folk];
-  const say=n.folk==='wizard'?questNews():n.folk==='stable'?stableSay():n.folk==='gems'&&wiz.orb&&!wiz.gemTip?"The wizard sent you? Tap a piece you're wearing and I'll show you.":null; // before the window opens: the orb marks its quest as heard
+  // Old Wick and the gravedigger only talk; the smith opens your bags to smelt blues and pinks (SMITH1).
+  const win={wizard:'orbUI',stable:'stableUI',bank:'charUI',gems:'charUI',marrow:'charUI',smith:'charUI'}[n.folk];
+  const say=n.folk==='wizard'?questNews():n.folk==='stable'?stableSay():n.folk==='gems'&&wiz.orb&&!wiz.gemTip?"The wizard sent you? Tap a piece you're wearing and I'll show you.":n.folk==='smith'&&inv.bags.some(smeltable)?"Good iron in those bags. Blues and pinks, I'll smelt them and pay you for it.":null; // before the window opens: the orb marks its quest as heard
   if(win){if(win==='charUI'){charTab=n.folk==='bank'?'bank':'char';charSel=null}openModal(win)}
   // The gem cutter walks you through your first enchant (the hint on the character screen does the rest).
   talkOpen(n,say||pick(d.lines),{win:win})}
@@ -709,6 +717,9 @@ function renderChar(){
     h+='<div class="bfoot"><span>Bags '+inv.bags.filter(Boolean).length+'/'+inv.bags.length+'</span>'+purse()+(canEnchant()||!bagCount('orb1')?'':'<span class="q">Enchant at the gem cutter</span>')+'</div>';
     // Marrow buys all junk in one tap (junk rarity only; keys, orbs and gear never count).
     if(near){const c=junkWorth();h+='<button data-act="selljunk" class="sellall"'+(c?'':' disabled')+'>'+(c?'Sell all junk · <span class="cop">'+c+' copper</span>':'No junk to sell')+'</button>'}
+    // At the smith (SMITH1): one button smelts every blue and pink in the bags (starred and enchanted ones stay).
+    if(canSmith()){let k=0,d=0,c=0;inv.bags.forEach(b=>{if(smeltable(b)){const sm=smithFor(b);k++;d+=sm.d;c+=sm.c}});
+      h+='<button data-act="smelt" class="sellall"'+(k?'':' disabled')+'>'+(k?'Smelt blues and pinks ('+k+') · '+d+' dust + <span class="cop">'+c+' copper</span>':'No blues or pinks to smelt')+'</button>'}
     // Break down from the bags (UI4): turn it on, then click gear. Off again when the window closes. Blues, pinks, enchanted and starred gear are never taken this way.
     if(wiz.orb)h+='<div class="dustrow"><button data-act="dustmode" class="'+(dustMode?'on':'')+'">'+(dustMode?'Click gear to break down · Done':'Break down gear…')+'</button><button data-act="dustauto">Auto: '+AUTO_OPTS[wiz.auto][0].toLowerCase()+'</button></div>';
     h+=orbRow()+'</div>';
@@ -814,8 +825,8 @@ function detailStrip(near){
     h+='</div>'}
   // Gear breaks down into orb dust (enchanted gear gives some of its orbs back); junk and keys can still be destroyed.
   // Starred kinds (Wizard's Orb, owner Nov 29) can't be sold or broken down until unstarred, so a stray tap never loses them.
-  const dz=it.slot?dustFor(b):0,kept=it.slot&&wiz.keep[b.id];
-  return h+'<div class="acts">'+(it.slot?'<button data-act="equip" class="main">Equip</button>':'')+move+(near&&!kept?'<button data-act="sell">Sell</button>':'')+(it.slot?starBtn(b.id)+(kept?'':'<button data-act="breakdown" class="warn">Break down<small>'+dz+' dust</small></button>'):'<button data-act="destroy" class="warn">Destroy</button>')+'</div>';
+  const dz=it.slot?dustFor(b):0,kept=it.slot&&wiz.keep[b.id],sm=smithFor(b);
+  return h+'<div class="acts">'+(it.slot?'<button data-act="equip" class="main">Equip</button>':'')+move+(near&&!kept?'<button data-act="sell">Sell</button>':'')+(it.slot?starBtn(b.id)+(kept?'':sm?'<button data-act="breakdown" class="warn">Smelt<small>'+sm.d+' dust + '+sm.c+' copper</small></button>':'<button data-act="breakdown" class="warn">Break down<small>'+dz+' dust</small></button>'):'<button data-act="destroy" class="warn">Destroy</button>')+'</div>';
 }
 const junkWorth=()=>inv.bags.reduce((t,b)=>t+(b&&ITEMS[b.id].rar==='junk'?ITEMS[b.id].value*b.n:0),0); // what "Sell all junk" pays
 // Star an item kind: every item of that kind is kept (auto-disenchant skips it; no Sell or Break down until unstarred).
@@ -847,6 +858,10 @@ $('cbody').addEventListener('click',e=>{
     else{takeItem('orb1',1);inv.copper-=fee;inv.ench[sl]=e+1;const nm=enchName(ITEMS[id],e+1);
       if(!wiz.gemTip){wiz.gemTip=1;saveWiz()} // the first-enchant walk-through is done
       log('The orb sinks into your gear: '+nm+'.',RAR.orb,'main');banner('Enchanted',nm,RAR.orb);burst(player.x,player.y-10,RAR.orb,e+1>=5?30:e+1>=3?22:16,true)}}
+  else if(act==='breakdown'&&bi!==null&&!wiz.keep[inv.bags[bi].id]&&smithFor(inv.bags[bi])){const b=inv.bags[bi],it=ITEMS[b.id],sm=smithFor(b);inv.bags[bi]=null;
+    addDust(sm.d);inv.copper+=sm.c;smithWork();log('The smith smelts the '+enchName(it,b.e)+': '+sm.d+' orb dust and '+sm.c+' copper.',RAR.orb,'loot');charSel=null}
+  else if(act==='smelt'){let d=0,c=0,k=0;inv.bags.forEach((b,i)=>{if(smeltable(b)&&canSmith()){const sm=smithFor(b);d+=sm.d;c+=sm.c;k++;inv.bags[i]=null}});charSel=null;
+    if(k){addDust(d);inv.copper+=c;smithWork();log('The smith smelts '+k+' piece'+(k>1?'s':'')+': '+d+' orb dust and '+c+' copper.',RAR.orb,'loot')}else log('Nothing for the smith: he takes blues and pinks (not starred or enchanted ones).','#9aa')}
   else if(act==='breakdown'&&bi!==null&&!wiz.keep[inv.bags[bi].id]){const b=inv.bags[bi],it=ITEMS[b.id],d=dustFor(b);inv.bags[bi]=null;
     if(!addDust(d)){inv.bags[bi]=b;log('No room for the dust.','#ff8a80')}else{log('You break down the '+enchName(it,b.e)+' into '+d+' orb dust.',RAR.orb,'loot');charSel=null}}
   else if(act==='makeorb')makeOrb();
