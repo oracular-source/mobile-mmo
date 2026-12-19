@@ -1,7 +1,9 @@
 // Shared basics: the screen canvas, tile size and current zone size. Loaded first.
 'use strict';
 const $=id=>document.getElementById(id);
-const cv=$('c'),cx=cv.getContext('2d');
+// FPS4 (owner, Dec 18: low fps on his phone): every frame covers the whole screen canvas, so it's marked solid (alpha:false) and the
+// phone doesn't have to blend it with the page behind it. Before the first frame it shows black (the page is #050507).
+const cv=$('c'),cx=cv.getContext('2d',{alpha:false});
 // lx: where the world is drawn. While a frame is painted it points at a small canvas, one pixel per game pixel, which then goes
 // onto the screen enlarged in one step (render.js worldIn / worldOut, OPT1). The rest of the time it's the screen itself.
 let lx=cx; // let, not const: FL1 (render.js) points it at a spare canvas for a moment to catch who stands in front of a flame

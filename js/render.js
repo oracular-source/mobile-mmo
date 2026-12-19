@@ -1329,6 +1329,52 @@ function worldIn(g){const ox=Math.floor(camX),oy=Math.floor(camY);worldOf={S:S,x
 function worldOut(){const o=worldOf;if(!o)return;worldOf=null;S=o.S;camX=o.x;camY=o.y;VW=o.w;VH=o.h;lx=cx;cx.setTransform(S,0,0,S,0,0);cx.imageSmoothingEnabled=false}
 // Does it stand still on whole pixels (a tree, a prop, a chest, a critter)?
 const isStill=e=>!!(e.tree||e.prop||e.kind==='chest!'||e.crPast||e.crSort),eb=[0,0,0,0];
+// A tree or prop fades to see-through while you (or your target) stand behind it; eased a little each frame.
+function stillFade(e){if(e.prop?e.still:e.obj&&e.obj.up)return;const goal=(!(player.dead>0)&&behindTree(player,e))||behindTree(player.target,e)?0.4:1;e.a+=(goal-e.a)*(1-Math.pow(0.8,fk));if(Math.abs(goal-e.a)<0.02)e.a=goal}
+const behindTree=(o,tr)=>o&&!o.dead&&o.y<tr.y&&o.x+6>tr.b[0]&&o.x-6<tr.b[2]&&o.y>tr.b[1]+4&&o.y-14<tr.b[3];
+// FPS4 (owner, Dec 18: fps falls as he zooms out on his phone): every tree and prop in view was drawn into the small world picture
+// every frame (291 trees and ~400 draws at the farthest zoom). Now the ones that stand still are drawn once into their own picture,
+// a margin bigger than the view, laid on in one draw. It's redrawn only when the view leaves the margin, the area or its tree list
+// changes, or one starts or stops being "live". Live (drawn every frame, in depth order, as before): anything that moves or animates
+// (critters, chests, a swinging bell, the stable's horses, the orb's eye, a lifted candlestick), a tree fading because you're
+// behind it, and the few buildings with half see-through pixels. A cached one drawn after a live one in depth order is drawn again
+// where they meet (scAgain), so the depth order stays exactly as before.
+// ?still=0 turns it off to compare.
+let STILL_CACHE=!/[?&]still=0/.test(location.search);const SC_M=64,[scv,sg]=small(),SC={A:null,L:null,n:-1,x0:0,y0:0,w:0,h:0,gen:0},scBuf=[],scBox=[];let scSt=0;
+// Does this picture have half see-through pixels (asked once per picture)? Those can't be drawn twice, so they stay live. Trees and
+// shrubs (pictures with .sh) are drawn cell by cell, always solid, so they're not read back (a read stalls a phone's graphics card).
+function scHalf(t){const c=t.c;if(c._half!=null)return c._half;c._half=false;if(t.sh==null&&readsPixels()){const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=3;i<d.length;i+=4)if(d[i]&&d[i]<255){c._half=true;break}}return c._half}
+const scCan=e=>!!e.tree&&!e.eye&&!(e.obj&&(e.obj.swing||e.obj.up||e.obj.kind==='stable'))&&(e.prop&&e.still||e.a===1)&&!scHalf(e.tree);
+function scBoxOf(e){ // where it can paint, generously (the overlap test must never miss)
+  if(e.tree){const m=e.obj&&(e.obj.swing||e.obj.kind==='stable')?10:0,w=e.prop?e.w:e.tree.c.width,h=e.prop?e.h:e.tree.c.height;
+    eb[0]=Math.min(e.px,e.b[0])-m;eb[1]=Math.min(e.py,e.b[1])-m;eb[2]=Math.max(e.px+w,e.b[2]+1)+m;eb[3]=Math.max(e.py+h,e.b[3]+1)+m;return}
+  const x=Math.round(e.x),y=Math.round(e.y);eb[0]=x-48;eb[1]=y-72;eb[2]=x+48;eb[3]=y+16} // a chest dropping in, a horse, a deer
+// The still pictures of area A over the world box x0,y0 (w x h), in the same order the depth sort draws them.
+function scBuild(A,x0,y0,w,h){
+  if(scv.width!==w||scv.height!==h){scv.width=w;scv.height=h}else{sg.setTransform(1,0,0,1,0,0);sg.clearRect(0,0,w,h)}
+  sg.setTransform(1,0,0,1,-x0,-y0);sg.imageSmoothingEnabled=false;sg.globalAlpha=1;sg.globalCompositeOperation='source-over';
+  const gen=++SC.gen,L=scBuf;L.length=0;scSt++;
+  for(let cy=Math.floor(y0/TG);cy<=Math.floor((y0+h)/TG);cy++)for(let cx=Math.floor(x0/TG);cx<=Math.floor((x0+w)/TG);cx++){const c=A.tg.get(cx*65536+cy);if(!c)continue;
+    for(let i=0;i<c.length;i++){const tr=c[i];if(tr.scs===scSt)continue;tr.scs=scSt;
+      if(tr.b[2]>=x0&&tr.b[0]<=x0+w&&tr.b[3]>=y0&&tr.b[1]<=y0+h&&scCan(tr))L.push(tr)}}
+  L.sort((a,b)=>a.y-b.y||a.ti-b.ti);
+  for(let i=0;i<L.length;i++){const e=L[i];e.scG=gen;if(e.prop)sg.drawImage(e.tree.c,e.sx,e.sy,e.w,e.h,e.px,e.py,e.w,e.h);else sg.drawImage(e.tree.c,e.px,e.py)}
+  SC.A=A;SC.L=A.trees;SC.n=A.trees.length;SC.x0=x0;SC.y0=y0;SC.w=w;SC.h=h;L.length=0}
+// Called inside worldIn (camX, camY whole; VW, VH the small picture): the still things of this frame's sorted list.
+function drawStills(ents,A,drawOne){
+  let ok=SC.A===A&&SC.L===A.trees&&SC.n===A.trees.length&&camX>=SC.x0&&camY>=SC.y0&&camX+VW<=SC.x0+SC.w&&camY+VH<=SC.y0+SC.h;
+  for(let i=0;i<ents.length;i++){const e=ents[i];if(!e.tree)continue;stillFade(e);e.scC=scCan(e);if(ok&&(e.scG===SC.gen)!==e.scC)ok=false} // one in the picture went live, or the other way
+  if(!ok)scBuild(A,camX-SC_M,camY-SC_M,VW+2*SC_M,VH+2*SC_M);
+  lx.drawImage(scv,camX-SC.x0,camY-SC.y0,VW,VH,camX,camY,VW,VH);
+  scBox.length=0;
+  for(let i=0;i<ents.length;i++){const e=ents[i];if(!isStill(e))continue;
+    if(e.tree&&e.scC){if(scBox.length)scAgain(e);continue}
+    drawOne(e,true);scBoxOf(e);scBox.push(eb[0],eb[1],eb[2],eb[3])}} // live (trees were faded above)
+// A cached one drawn after a live one in depth order: drawn again, but only where it meets a live one's box, so it covers that one
+// as it should and touches nothing else (its pixels are solid or empty, so a second coat looks exactly like the first).
+function scAgain(e){const w=e.prop?e.w:e.tree.c.width,h=e.prop?e.h:e.tree.c.height,sx=e.prop?e.sx:0,sy=e.prop?e.sy:0;
+  for(let k=0;k<scBox.length;k+=4){const x0=Math.max(e.px,scBox[k]),y0=Math.max(e.py,scBox[k+1]),x1=Math.min(e.px+w,scBox[k+2]),y1=Math.min(e.py+h,scBox[k+3]);
+    if(x1>x0&&y1>y0)lx.drawImage(e.tree.c,sx+x0-e.px,sy+y0-e.py,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0)}}
 function entBox(e){if(e.tree){const m=e.obj&&(e.obj.swing||e.obj.kind==='stable')?10:0;eb[0]=e.b[0]-m;eb[1]=e.b[1]-m;eb[2]=e.b[2]+1+m;eb[3]=e.b[3]+1+m;return}
   if(e.fireT){eb[0]=e.x-5;eb[1]=Math.floor(e.y)-24;eb[2]=e.x+6;eb[3]=Math.ceil(e.y)+3;return}
   let w=64,u=112;if(e===player||e.net||e.folk||e.p8bl){w=48;u=64}else if(e.def&&!e.def.boss&&!e.def.named&&IMG[e.def.img]){const im=IMG[e.def.img];w=(im.w>>1)+24;u=im.h+28}
@@ -1475,7 +1521,6 @@ function renderFrame(){
   ents.sort(byY);
   flmMarkers(A0); // FL1: the flames on screen join the sort (flmDraw below)
   // A tree you (or your target) are behind fades so you never lose sight of the fight.
-  const behind=(o,tr)=>o&&!o.dead&&o.y<tr.y&&o.x+6>tr.b[0]&&o.x-6<tr.b[2]&&o.y>tr.b[1]+4&&o.y-14<tr.b[3];
   const drawEnt=e=>{
     if(e.p8bl){const o=e.src;if(o.net&&(net.quiet||o.quiet))lx.globalAlpha=0.5;drawPose({im:e.p8bl.blade,ax:e.p8bl.ax},o.x,o.y+1,1);lx.globalAlpha=1;return}
     if(e===player){
@@ -1608,12 +1653,12 @@ function renderFrame(){
   const drawOne=(e,again)=>{ // again: it was painted small already this frame (a fade moves once)
     if(e.p8bl){const o=e.src,ox=snx(o)-Math.round(o.x),oy=sny(o)-Math.round(o.y);lx.translate(ox,oy);drawEnt(e);lx.translate(-ox,-oy);return} // a blade over an enemy moves with its owner
     if(e.fireT){fireTongue(e);return}
-    if(e.prop){if(!e.still){if(!again){const goal=(!(player.dead>0)&&behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*(1-Math.pow(0.8,fk));if(Math.abs(goal-e.a)<0.02)e.a=goal}lx.globalAlpha=e.a} // HB3: a prop on the area's sheet
+    if(e.prop){if(!e.still){if(!again)stillFade(e);lx.globalAlpha=e.a} // HB3: a prop on the area's sheet
       lx.drawImage(e.tree.c,e.sx,e.sy,e.w,e.h,e.px,e.py,e.w,e.h);if(e.eye)drawOrbEye(e);lx.globalAlpha=1;return}
     if(e.kind==='chest!'){drawChest(e.ch);return}
     if(e.crPast){lx.save();lx.translate(-e.dx,-e.dy);drawCrit(e.crPast);lx.restore();return}
     if(e.crSort){drawCrit(e);return}
-    if(e.tree){if(e.obj&&e.obj.up)return; /* a candlestick Malrec has lifted off the floor */if(!again){const goal=(player.dead>0?false:behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*(1-Math.pow(0.8,fk));if(Math.abs(goal-e.a)<0.02)e.a=goal}
+    if(e.tree){if(e.obj&&e.obj.up)return; /* a candlestick Malrec has lifted off the floor */if(!again)stillFade(e);
       lx.globalAlpha=e.a;lx.drawImage(e.obj&&e.obj.swing?bellPic(e):e.tree.c,e.px,e.py);lx.globalAlpha=1;if(e.obj&&e.obj.kind==='stable')drawStallHeads(curArea(),e);return} // HS1: stall horses mid-toss, live
     // Nudge there and back instead of save()/restore() per sprite (restore was ~8% of the frame); the alpha is reset after.
     const ox=snx(e)-Math.round(e.x),oy=sny(e)-Math.round(e.y);lx.translate(ox,oy);
@@ -1645,7 +1690,7 @@ function renderFrame(){
         lx.globalAlpha=1}}
     lx.translate(-ox,-oy);lx.globalAlpha=1};
   gx.globalCompositeOperation='copy';gx.drawImage(wcv,0,0);gx.globalCompositeOperation='source-over';
-  for(let i=0;i<ents.length;i++)if(isStill(ents[i]))drawOne(ents[i]);
+  if(STILL_CACHE&&A0)drawStills(ents,A0,drawOne);else for(let i=0;i<ents.length;i++)if(isStill(ents[i]))drawOne(ents[i]); // FPS4: the still ones from one cached picture
   lx.restore();worldOut();
   perfPart(1);
   // Where anyone moves, at full size: the ground, then everyone and every tree there in order.
