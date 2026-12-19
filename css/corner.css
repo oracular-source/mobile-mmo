@@ -44,4 +44,4 @@ body:not(.land) #banner{top:calc(212px + var(--btn,36px) + var(--mrow,0px) + env
 
 /* UI5 (owner, Dec 19): upright phone, the sword, Menu and Mount under the spell grid (placed by buildControls, js/ui.js). */
 body.lowbtns #topbtns{z-index:3}body.lowbtns #topbtns .hudb{height:30px}
-body.lowbtns #topbtns #mountbtn{height:18px;font-size:10px}body.lowbtns #topbtns #mountbtn::after{inset:-3px -2px -8px}
+body.lowbtns #topbtns #mountbtn{height:18px;font-size:10px;order:-1}body.lowbtns #topbtns #mountbtn::after{inset:-6px -2px -3px}

@@ -86,9 +86,10 @@ function buildControls(){
     autoPill(side,0,true);
     document.body.classList.toggle('lowbtns',btnsLow());
     if(btnsLow()){ // under the grid, as wide as it: sword and Menu one spell-button wide each, a bit shorter than before; Mount a slim bar below
-      const tr=$('topbtns'),tg=$('toggles'),up=MB-20; // up: the row's top, from the bottom edge; 20 px clear under the grid's bottom row (owner, Dec 19: "some space in between the spells and those options", was 8)
-      tr.style.cssText='top:calc(100% - '+up+'px);bottom:auto;'+side+':'+M+'px;'+(side==='left'?'right:auto;':'')+'width:'+(2*W+G)+'px;gap:'+G+'px';
-      tg.style.cssText='display:'+(swordOpen?'block':'none')+';top:auto;bottom:'+(up+6)+'px;'+side+':'+M+'px'+(side==='left'?';right:auto':'')}
+      // Owner, Dec 19 02:20: down in the very corner, Mount as a slim bar on top, the bigger sword and Menu right at the bottom edge.
+      const tr=$('topbtns'),tg=$('toggles'),low=10,stack=30+G+18; // low: gap to the bottom edge; stack: the row (30) + gap + Mount (18)
+      tr.style.cssText='top:auto;bottom:'+low+'px;'+side+':'+M+'px;'+(side==='left'?'right:auto;':'')+'width:'+(2*W+G)+'px;gap:'+G+'px';
+      tg.style.cssText='display:'+(swordOpen?'block':'none')+';top:auto;bottom:'+(low+stack+6)+'px;'+side+':'+M+'px'+(side==='left'?';right:auto':'')}
     sideBar(settings.left?'right':'left',true); // only Sit on the far side: room for pet controls later
     if(typeof pcLay==='function')pcLay(); // the PC layout moves them (js/pc.js, loads later)
     ctrlEls=Array.from(ctrl.querySelectorAll('[data-slot]'));markNewSpells();return;

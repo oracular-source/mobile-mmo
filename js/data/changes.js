@@ -9,7 +9,7 @@ const CHANGES=[
     'The Bellringer in Dungeon 1 is redrawn with a bigger maul: he turns to face you from every side, smashes the floor at your feet, rattles the maul and slams it onto his bell for the Toll, hides inside his bell when he flees, and leaves his crushed robe under it when he dies for good.',
     'The Sunken Graveyard feels gloomier underfoot: its soil and grass are a little darker and greyer, and the ground slowly darkens as you walk the west road out of the crossroads toward it.',
     'The crossroads has a new song too: a slow walk at dusk on music box and glass harmonica, nearly five minutes, so the graveyard next door still feels like a step into the dark.',
-    'On a phone held upright, the sword, Menu and Mount buttons now sit under your spells in the bottom corner, a little smaller, so the right side of the screen stays clear.',
+    'On a phone held upright, the sword and Menu buttons now sit down in the bottom corner under your spells, with Mount just above them, so the right side of the screen stays clear.',
     'Your horse comes faster: out of a fight for a second and a half (was three) and you climb on by yourself.',
     'New headstones in the Sunken Graveyard and the monks\' plot by the chapel: round slabs with a carved cross, stone crosses, tall slabs that lean, and low markers, with moss, lichen and rain streaks. The graveyard\'s dead grass has the new ground too: dark sodden patches, a last sickly green and pale straw, and the grass and road outside its fence match the crossroads.',
     'The Drowned Prior no longer has a dark box of water drawn across his robe while he stands in his flood.',
