@@ -1,5 +1,135 @@
 [
  {
+  "version": "v0.686",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Boss: 8 directions",
+  "file": "v0.686-bell8r3-turn.png",
+  "title": "DRAFT: the Bellringer round 3, from all 8 sides",
+  "note": "Your notes: the rope holding the bell up is a thick 2-pixel rope now, wrapped round the bell's middle, crossing his chest in an X from the front, over his hump side-on, knotted on the bell from behind. No more blue (mold) pixels: bronze only.",
+  "ask": [
+   "1. Side-on, does the bell read as riding on his back now? I recommend yes.",
+   "2. Is the Bellringer ready for the game? I recommend yes."
+  ]
+ },
+ {
+  "version": "v0.686",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Boss: 8 directions",
+  "file": "v0.686-bell8r3-toll.gif",
+  "title": "DRAFT: Bellringer: the Toll",
+  "note": ""
+ },
+ {
+  "version": "v0.686",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Boss: 8 directions",
+  "file": "v0.686-bell8r3-idle.gif",
+  "title": "DRAFT: Bellringer: idle",
+  "note": ""
+ },
+ {
+  "version": "v0.686",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Boss: 8 directions",
+  "file": "v0.686-bell8r3-wail.gif",
+  "title": "DRAFT: Bellringer: the half-health wail (front only)",
+  "note": "The pose you liked, with nothing floating up off him: arms quivering, the cracks on the bell glowing, his eyes flaring."
+ },
+ {
+  "version": "v0.686",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Boss: 8 directions",
+  "file": "v0.686-bell8r3-vanish.gif",
+  "title": "DRAFT: Bellringer: vanishing (front only)",
+  "note": "Nothing floating up: he ducks, the bell comes down over him and fades."
+ },
+ {
+  "version": "v0.686",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Boss: 8 directions",
+  "file": "v0.686-bell8r3-death.gif",
+  "title": "DRAFT: Bellringer: death (front only)",
+  "note": ""
+ },
+ {
+  "version": "v0.686",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Boss: Malrec looks",
+  "file": "v0.686-malrecA3-four.png",
+  "title": "DRAFT: Malrec, the puppet round 3: four arms",
+  "note": "The lower sleeves now hang from their threads by the cuff like the top pair, gently arched, a little lower and wider so the top pair has room."
+ },
+ {
+  "version": "v0.686",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Boss: Malrec looks",
+  "file": "v0.686-malrecA3-cast.gif",
+  "title": "DRAFT: Malrec: his basic attack, fire from the sleeve",
+  "note": "Your idea: a thread jerks one sleeve toward you, fire gathers inside the open cuff, a fireball shoots out at you with its tail always trailing behind it, the cuff snaps back up.",
+  "ask": [
+   "3. Is the sleeve cast right for his basic attack? I recommend yes."
+  ]
+ },
+ {
+  "version": "v0.686",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Boss: Malrec looks",
+  "file": "v0.686-malrecA3-cast_four.gif",
+  "title": "DRAFT: Malrec: the sleeve cast at half health",
+  "note": ""
+ },
+ {
+  "version": "v0.686",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Boss: Malrec looks",
+  "file": "v0.686-malrecA3-spin.gif",
+  "title": "DRAFT: Malrec: the spin",
+  "note": "Now and then his circling fires speed up and swing out into a wide fast ring for a couple of laps, then draw back in. The threads go taut and the cuffs sway with it.",
+  "ask": [
+   "4. Is the spin right for his other move? I recommend yes."
+  ]
+ },
+ {
+  "version": "v0.686",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Boss: Malrec looks",
+  "file": "v0.686-malrecA3-spin_four.gif",
+  "title": "DRAFT: Malrec: the spin at half health, four fires",
+  "note": ""
+ },
+ {
+  "version": "v0.686",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Boss: Malrec looks",
+  "file": "v0.686-malrecA3-reveal.gif",
+  "title": "DRAFT: Malrec: half health, the second pair of sleeves",
+  "note": ""
+ },
+ {
+  "version": "v0.686",
+  "date": "2026-12-18",
+  "lane": "animation",
+  "tag": "Boss: Malrec looks",
+  "file": "v0.686-malrecA3-idle.gif",
+  "title": "DRAFT: Malrec: idle",
+  "note": "",
+  "ask": [
+   "5. To build him: he stays facing you (he hangs in one spot at the altar, so no 8 directions) and he's drawn in code like today's Malrec. OK? I recommend yes."
+  ]
+ },
+ {
   "version": "v0.684",
   "date": "2026-12-18",
   "lane": "animation",
@@ -84,7 +214,9 @@
   "note": "Facing east and west the bell now rides on his back: further behind him and higher, tipped forward over his hump, a strap over his shoulder and across his chest, and him leaning forward under it.",
   "ask": [
    "2. Side-on, does the bell read as on his back now? I recommend yes. If it looks like a tipped lampshade to you, say so and I'll try it upright and higher."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.684",
@@ -93,7 +225,9 @@
   "tag": "Boss: 8 directions",
   "file": "v0.684-bell8-toll.gif",
   "title": "DRAFT: Bellringer: the Toll",
-  "note": "He swings the maul up and back over his right shoulder and strikes the bell on his back, in every direction; it flashes and the ring leaves its mouth. No ground strike."
+  "note": "He swings the maul up and back over his right shoulder and strikes the bell on his back, in every direction; it flashes and the ring leaves its mouth. No ground strike.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.684",
@@ -102,7 +236,9 @@
   "tag": "Boss: 8 directions",
   "file": "v0.684-bell8-smash.gif",
   "title": "DRAFT: Bellringer: maul smash",
-  "note": "Dust and cracks only now, no bright ring, so it can't be mistaken for the Toll."
+  "note": "Dust and cracks only now, no bright ring, so it can't be mistaken for the Toll.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.684",
@@ -111,7 +247,9 @@
   "tag": "Boss: 8 directions",
   "file": "v0.684-bell8-walk.gif",
   "title": "DRAFT: Bellringer: walking",
-  "note": ""
+  "note": "",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.684",
@@ -120,7 +258,9 @@
   "tag": "Boss: 8 directions",
   "file": "v0.684-bell8-wail.gif",
   "title": "DRAFT: Bellringer: the half-health wail (front only)",
-  "note": "Redone: no more clipping through his middle. One steady rear-up, both arms flung out clear of his hood, the maul straight up; his arms quiver, the cracks crawl over the bell."
+  "note": "Redone: no more clipping through his middle. One steady rear-up, both arms flung out clear of his hood, the maul straight up; his arms quiver, the cracks crawl over the bell.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.684",
@@ -132,7 +272,9 @@
   "note": "He ducks lower and pulls the maul to his chest; nothing of him shows past the bell once it's down.",
   "ask": [
    "3. Is the Bellringer ready for the game now? I recommend yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.684",
@@ -141,7 +283,9 @@
   "tag": "Boss: Malrec looks",
   "file": "v0.684-malrecA-four.png",
   "title": "DRAFT: Malrec, the puppet, round 2 (four arms)",
-  "note": "Your pick. New fire: a round fireball with a dark coal and a short flickering tail, between Art 2's live fire and less of a meteor. The crown reads as a crown now, and the lower sleeves at half health are clearly sleeves held up by their threads."
+  "note": "Your pick. New fire: a round fireball with a dark coal and a short flickering tail, between Art 2's live fire and less of a meteor. The crown reads as a crown now, and the lower sleeves at half health are clearly sleeves held up by their threads.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.684",
@@ -150,7 +294,9 @@
   "tag": "Boss: Malrec looks",
   "file": "v0.684-malrecA-idle.gif",
   "title": "DRAFT: Malrec, the puppet: idle",
-  "note": ""
+  "note": "",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.684",
@@ -159,7 +305,9 @@
   "tag": "Boss: Malrec looks",
   "file": "v0.684-malrecA-toss.gif",
   "title": "DRAFT: Malrec, the puppet: the fire toss",
-  "note": "The speeding fire now passes mostly in front and at his sides, so you see it wind up. How it flies will follow whichever toss you pick on the Art 2 showcase."
+  "note": "The speeding fire now passes mostly in front and at his sides, so you see it wind up. How it flies will follow whichever toss you pick on the Art 2 showcase.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.684",
@@ -172,7 +320,9 @@
   "ask": [
    "4. Fire right now? I recommend yes.",
    "5. To build him: he stays facing you (he hangs in one spot at the altar, so no 8 directions), drawn in code like today's Malrec, built in Art 1 with Art 2's fight kept as it is. OK? I recommend yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.677",

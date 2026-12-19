@@ -87,6 +87,11 @@ def body_layer(v, dn=0, roll=0, sway=0):
         A, D, o = A_of(h), D_of(h), open_of(h)
         def mat(r, fr, h=h, o=o):
             sr = R[0] * r                                          # where along the screen-x this point lies (left = lit)
+            if 11 <= h <= 20 and fr > 0.2:                           # round 3: the harness, two 2-px ropes crossing on his chest
+                for sg in (1, -1):
+                    d = r - sg * (6 - (20 - h) * 1.0)
+                    if abs(d) < 1.0: return 'r' if d * sg * R[0] >= 0 else 'R'
+                    if abs(d) < 1.35: return 'k'
             if h <= 19 and h >= 2 and fr > 0.25:
                 ar = abs(r)
                 if ar <= o:
@@ -96,9 +101,6 @@ def body_layer(v, dn=0, roll=0, sway=0):
                     return 'H' if sr < -o + 1.2 else 'd' if sr > o - 1.2 else 'a'
                 if ar <= o + 0.9: return 'k'
                 if ar <= o + 1.9: return 't' if sr < 0 else 'o'
-                if 11 <= h <= 20:
-                    hr = 6 - (20 - h) / 9 * 3                      # harness rope over the shoulders down to the belt
-                    if abs(ar - hr) < 0.5: return 'r' if h % 2 else 'R'
             if fr < -0.85 and h >= 4 and abs(r) < 0.8: return 'b'   # the long fold down his back
             return None
         cf = lean(h) + (sway if h >= 9 else 0) * 0
@@ -183,10 +185,12 @@ def bell_tilted(cx, cy, deg, flash=False):
         if t == 'crown': px[q] = 'n' if w * left > 0 else 'Q'
         elif t == 'mouth': px[q] = 'q'
         elif u >= n - 1.5: px[q] = 'Y' if w * left > r / 3 else 'y' if w * left > -r / 3 else 'n'
-        elif abs(u - 9) < 0.5: px[q] = 'r' if (q[0] + q[1]) % 2 else 'R'
+        elif abs(u - 8.5) < 0.5: px[q] = 'k'
+        elif abs(u - 9.5) < 0.5: px[q] = 'r' if (q[0] + q[1]) % 4 else 'R'
+        elif abs(u - 10.5) < 0.5: px[q] = 'R'
+        elif abs(u - 11.5) < 0.5: px[q] = 'k'
         elif abs(u - 6) < 0.5 or abs(u - 13) < 0.5: px[q] = {'M': 'N', 'N': 'n', 'n': 'Q'}.get(px[q], px[q])
         elif 1 <= u <= 10 and abs(w * left - r * 2 / 3) < 0.55: px[q] = 'M' if 2 <= u <= 4 else 'N'
-        elif 2 <= u <= 15 and abs(-w * left - (r - 1)) < 0.5 and int(u * 3) % 5 < 2: px[q] = 'v' if int(u) % 2 else 'V'
     return px
 
 
@@ -227,8 +231,17 @@ def bell_layer(v, bdn=0, flash=False, glint=None, cracks=None):
             dk = {'M': 'N', 'N': 'n', 'n': 'Q', 'Q': 'Q', 'v': 'V'}
             for x in range(-hw + 1, hw + 1):
                 if (cx + x, top + j) in px: px[(cx + x, top + j)] = dk.get(px[(cx + x, top + j)], px[(cx + x, top + j)])
-        if j == 9:                                                  # the rope band that straps it on
-            for x in range(-hw, hw + 1): px[(cx + x, top + j)] = 'r' if (x + 20) % 2 else 'R'
+        if j == 9:                                                  # round 3: the rope wrapped round its waist, 2 px, light over dark
+            for x in range(-hw - 1, hw + 2):
+                px[(cx + x, top + 8)] = 'k'; px[(cx + x, top + 9)] = 'r' if (x + 20) % 4 else 'R'
+                px[(cx + x, top + 10)] = 'R'; px[(cx + x, top + 11)] = 'k'
+            if F[1] > 0.3:                                          # from behind: the knot, and the two straps up over his shoulders
+                for x0 in (-6, 6):
+                    for k_, (x, y) in enumerate(line((cx + x0, top + 8), (cx + x0 - (1 if x0 < 0 else -1), top + 1))):
+                        px[(x - 1, y)] = 'k'; px[(x, y)] = 'r'; px[(x + 1, y)] = 'R'; px[(x + 2, y)] = 'k'
+                for (dx, dy), c in {(-1, 8): 'k', (0, 8): 'r', (1, 8): 'k', (-2, 9): 'r', (-1, 9): 'r', (0, 9): 'R', (1, 9): 'R', (2, 9): 'R',
+                                    (-1, 10): 'R', (0, 10): 'R', (1, 10): 'k', (-1, 11): 'r', (0, 12): 'R', (1, 11): 'R'}.items():
+                    px[(cx + dx, top + dy)] = c
     if glint is not None:
         path = [(cx - B_BELL[j] + 1, top + j) for j in range(1, 12) if j != 6 and j != 9]
         for n, q in enumerate(path[glint % 10:glint % 10 + 2]):
@@ -249,6 +262,7 @@ def bell_layer(v, bdn=0, flash=False, glint=None, cracks=None):
                 q = rot_pt(cx + x, top + y, cx, top + 9, deg); tl[(round(q[0]), round(q[1]))] = 'G' if (n + cracks) % 4 == 0 else 'g' if (n + cracks) % 4 == 1 else 'e'
         if flash: tl = {q: {'Q': 'n', 'n': 'N', 'N': 'M', 'q': 'Q', 'V': 'v', 'R': 'r'}.get(c, c) for q, c in tl.items()}
         px = tl
+    px = {q: ('Q' if c in 'vV' else c) for q, c in px.items()}       # round 3: no blue/green drips, bronze only
     depth = -F[1] * bell_f(F)
     return depth, px, (cx, top, rimy)
 
@@ -317,8 +331,7 @@ def compose(v, dn=0, bdn=0, roll=0, sway=0, step=(0, 0), lift=(0, 0), hand=REST_
           sp = [proj(v, *q, ky=0) for q in pts]
           for a, b in zip(sp, sp[1:]):
             for k, (x, y) in enumerate(line((math.floor(a[0] + 0.5), math.floor(a[1] + 0.5) + dn), (math.floor(b[0] + 0.5), math.floor(b[1] + 0.5) + dn))):
-                st[(x, y)] = 'r' if (x + y) % 2 else 'R'
-                st[(x, y + 1)] = 'R' if (x + y) % 2 else 'r'
+                st[(x, y)] = 'r'; st[(x, y + 1)] = 'R'
         layers.append((0.5, rim(st)))
     for sh, hd, mp in ((shR, hand, maul), (shL, off, None)):
         d, p = arm_layer(v, sh, hd, dn, mp)
@@ -458,14 +471,6 @@ def wail():
         q = (0, 1, 1, 0, 0, 1, 1, 0)[n]
         def fx(px, ctx, n=n):
             for x in (-1, 1): px[(x, -23)] = 'G'
-            for k in (0, 0.5):                                               # rings off his hood
-                u = (n / 8 + k) % 1; r = 8 + u * 8; col = 'M' if u < 0.3 else 'N' if u < 0.65 else 'Q'
-                for a in range(-30, 31, 10):
-                    for sx in (-1, 1):
-                        x = round(sx * r * math.cos(math.radians(a))); y = round(-24 + r * 0.8 * math.sin(math.radians(a)))
-                        if (x, y) not in px: px[(x, y)] = col
-            for k in range(5):                                               # soot rising off the cracks
-                t = (k / 5 + n / 8) % 1; px.setdefault((-9 + k * 4 + round(math.sin(t * 6 + k)), -35 - round(t * 6)), 'z' if t > 0.5 else 'Z')
         hand = (1, 13, 27 + q); off = (1, -13, 28 - q)
         frames.append(compose('s', dn=-2, bdn=-2, hand=hand, maul=maul_from(hand, 92), off=off, i=n, cracks=n, fx=fx, rope_amp=2))
     return frames, [130] * 8
@@ -497,9 +502,6 @@ def vanish():
     b = rim({(x, y - rimy): c for (x, y), c in bpx.items()})
     for n in range(5):                                                         # fades, soot and embers rising
         a = 1 - (n + 1) / 5; px = fade(b, a)
-        for k in range(10):
-            t = (k / 10 + n * 0.17) % 1; x = -12 + k * 3 + round(math.sin(t * 5 + k) * 1.5); y = -8 - round((t + n * 0.2) * 22)
-            px.setdefault((x, y), ('g' if k % 3 == 0 else 'Z', max(0.25, 1 - n * 0.18)))
         frames.append(px); ms.append(140)
     frames.append({}); ms.append(400)
     return frames, ms

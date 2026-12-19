@@ -32,16 +32,23 @@ MODEL SHEET (true pixels; x from his centre line, r = row from the hood tip, 0..
   front      cloak opening half-width 3 + (r-18)*0.3; gold stole 2 px along both edges, red band rows 36-37, ends row 41;
              pointed tabard half-width 4 rows 18-33, point at row 37, gold edge, gold eye-diamond at (0,25);
              gold hem band rows 42-43 on the robe, torn gold trim row 44 on the cloak, rags drift below row 45
-  threads    1 px, from: hood tip (0,-1), shoulders (+-12,15), raised cuffs (+-22,2), back cuffs (+-28,19); they lean in toward
+  threads    1 px, from: hood tip (0,-1), shoulders (+-12,15), raised cuffs (+-22,2), back cuffs (+-31,18); they lean in toward
              one point 30 px above the frame top (x pulled 55% toward the middle); colour steps 2 px bright gold, to 6 orange,
              to 14 red, then dark red (taut: bright parts 4-8 px longer); the cloth tents up 1 px at each anchor
   sleeves    raised pair: shoulder (+-13,18), cuff thread point (+-22,4), bell hangs 11 rows below it, 9-10 wide at the mouth,
              gold band 3-4 rows above the mouth, mouth oval rx 4.6 ry 1.7 facing the floor (black, red lining, gold lip)
-             back pair (half health): from (+-12,24) out to the cuff at (+-29,21), tube 8-9 rows tall sagging to cuff row +8,
-             gold band 2 columns in, mouth a tall oval rx 1.9 ry 4.2 facing OUT
+             back pair (half health, round 3): the SAME puppet sleeve, from (+-12,24) to a thread point at (+-31,20): a gentle
+             arch (rises 4 rows vs the top pair's 14), lower and wider so a clear gap sits under the top bells; bell 9 rows
+             (2 shorter than the top pair's), mouth facing the floor; anchor (+-31,18)
+             casting: the cuff tips toward you (bell 4 rows shorter, mouth a rounder oval ry 3.5) and fire grows inside the mouth
   fire       orbit centre at body row 26, rx 28 (31 with four fires / when winding up), ry 7 (front half drawn over him);
              head radius 4 (9 px; the second pair's two are radius 3), tail at most 5 px (+1 on flicker), coal 2x2
-  python3 tools/malrec_take_a.py <out folder>   -> front.png, front_four.png, lineup.png, idle.gif, toss.gif, reveal.gif"""
+ROUND 3 (owner Dec 18 evening: "maybe he just summons fire out of his sleeves and throws a fireball at you, and the ones that are
+surrounding him spin around him every once in a while as a move ... kinda cheat a little"): the sling toss is gone. Two moves:
+cast (a cuff tips at you, fire gathers in its mouth, the shot flies out with its tail trailing opposite its flight, the cuff
+recoils) and spin (the ring speeds up, swings out wide for ~2.5 laps, draws back in). The lower pair now match the top pair.
+  python3 tools/malrec_take_a.py <out folder>
+     -> front.png, front_four.png, lineup.png, idle.gif, cast.gif, cast_four.gif, spin.gif, spin_four.gif, reveal.gif"""
 import math, os, sys
 from PIL import Image
 
@@ -195,12 +202,12 @@ def body(t=0., look=0, rag_phase=0., four=0.):
     return rim(px)
 
 
-def sleeve(s, sx, sy, wx, wy, droop=0):
+def sleeve(s, sx, sy, wx, wy, droop=0, tip=0., glow=0, T=0):
     """One empty sleeve, hung by its cuff from a thread like a puppet's wrist: (sx,sy) shoulder, (wx,wy) the thread point (right side
     coords; s mirrors). The arm-cloth runs up to the thread, and the bell cuff droops straight down from it, mouth facing the floor:
     black inside, red lining, gold edge."""
     m = lambda P: [(s * a, b) for a, b in P]
-    bl = 11 + droop                                # how far the bell hangs below the thread point
+    bl = round(11 + droop - 4 * tip)               # how far the bell hangs below the thread point (shorter when tipped at you)
     cl = poly(m([(sx - 2, sy - 3), (wx - 1, wy - 1), (wx + 1, wy + 3), (wx - 1, wy + 6), (sx, sy + 5)]), 'S1')
     # the drape: loose cloth hanging under the raised arm, from the cuff back to his side, its lower edge torn
     dr = poly(m([(wx - 1, wy + 2), (wx - 2, wy + bl - 2), ((wx + sx) / 2, (wy + bl + sy + 8) / 2 + 1), (sx, sy + 8), (sx - 1, sy + 4)]), 'S0')
@@ -217,39 +224,31 @@ def sleeve(s, sx, sy, wx, wy, droop=0):
         if y - wy in (bl - 4, bl - 3): bell[(x, y)] = 'Y2' if (y - wy == bl - 4 and s < 0) else 'Y1' if y - wy == bl - 4 else 'Y0'
     cl.update(bell)
     mcx, mcy = s * (wx + 1.5), wy + bl
-    for y in range(round(mcy) - 2, round(mcy) + 3):
+    ry = 1.7 + 1.8 * tip; rx = 4.6 - .4 * tip; mcy -= tip * 1.5     # tipped toward you: the mouth opens into a rounder oval
+    for y in range(round(mcy) - 4, round(mcy) + 5):
         for x in range(round(mcx) - 5, round(mcx) + 6):
-            q = ((x - mcx) / 4.6) ** 2 + ((y - mcy) / 1.7) ** 2
-            if q <= 1: cl[(x, y)] = 'h' if (q < .45 and y <= mcy) else 'R2' if q < .75 and y <= mcy else 'Y1' if y >= mcy else 'R1'
+            q = ((x - mcx) / rx) ** 2 + ((y - mcy) / ry) ** 2
+            if q > 1: continue
+            up = y <= mcy or tip > .5
+            cl[(x, y)] = 'h' if (q < .45 and up) else 'R2' if q < .75 and up else 'Y1' if y >= mcy else 'R1'
+            if glow and q < .45:                     # fire gathering in the dark mouth: grows from the middle out
+                g = q / .45
+                if g < glow * .25: cl[(x, y)] = 'W' if g < glow * .07 else 'F' if g < glow * .14 else 'f' if (x + y + T) % 3 else 'F'
+                elif g < glow * .25 + .25: cl[(x, y)] = 'x' if glow < 3 else 'X'
     cl[(s * wx, wy - 2)] = 'S2'                    # the pinch where the thread holds the cuff
     cl[(s * (wx + 1), wy - 2)] = 'S1'
     return rim(cl)
 
 
-def back_sleeve(s, k):
-    """The second pair (half health): ripped out of his back and held out sideways at the waist, lifted by a thread at the cuff.
-    Unlike the raised pair they read as sleeves by their length: a long soot tube sagging under its own weight, the open end facing
-    OUT (a tall oval mouth: black inside, red lining, gold rim) and a gold cuff band. k 0..1: how far out."""
-    sx, sy = 12, 24
-    wx = round(13 + k * 16); wy = round(23 - k * 2)
-    m = lambda P: [(s * a, b) for a, b in P]
-    sag = (round((sx + wx) / 2), wy + 8)
-    cl = poly(m([(sx - 1, sy - 2), (wx - 1, wy - 1), (wx + 1, wy + 1), (wx + 1, wy + 7), sag, (sx - 1, sy + 6)]), 'S1')
-    for (x, y) in list(cl):
-        if (x, y - 1) not in cl: cl[(x, y)] = 'S2' if s < 0 else 'S1'
-        elif (x, y + 1) not in cl: cl[(x, y)] = 'S0'
-        elif (x, y + 2) not in cl and abs(x) % 3 == 0: cl[(x, y)] = 'S0'
-    for (x, y) in list(cl):                        # torn under-edge
-        if (x, y + 1) not in cl and abs(x) % 4 == 1 and abs(x) < wx - 2: cl[(x, y + 1)] = 'S0'
-    for (x, y) in list(cl):                        # gold cuff band two columns in from the mouth
-        if s * x in (wx - 3, wx - 2) and y > wy - 1: cl[(x, y)] = 'Y1' if s * x == wx - 3 else 'Y0'
-    mcx, mcy = s * (wx + .5), wy + 3.6
-    for y in range(round(mcy) - 5, round(mcy) + 6):
-        for x in range(round(mcx) - 3, round(mcx) + 4):
-            q = ((x - mcx) / 1.9) ** 2 + ((y - mcy) / 4.2) ** 2
-            if q <= 1: cl[(x, y)] = 'h' if q < .4 and s * (x - mcx) < .6 else 'R2' if q < .7 else 'Y1' if s * (x - mcx) > 0 else 'R1'
-    cl[(s * (wx - 1), wy - 2)] = 'S2'              # the pinch where the thread holds the cuff
-    return rim(cl)
+LOW = (31, 20)                                     # the lower cuffs' thread point when fully out (upper pair: (22, 4))
+def low_pt(k): return (round(12 + k * (LOW[0] - 12)), round(24 - k * (24 - LOW[1])))
+
+
+def back_sleeve(s, k, at=None, tip=0., glow=0, T=0):
+    """The second pair (half health): ripped out of his back, the same puppet sleeves as the top pair (hung from a thread by the
+    cuff, bell mouth facing down), in a gentler arch: lower, wider, a shorter bell. k 0..1: how far out; at: its own thread point."""
+    wx, wy = at or low_pt(k)
+    return sleeve(s, 12, 24, wx, wy, droop=-2, tip=tip, glow=glow, T=T)
 
 
 # ---------- fire ----------
@@ -296,7 +295,8 @@ def line(x0, y0, x1, y1):
     return pts
 
 
-def scene(t, fires, look=0, bob=0, sleeves=None, backk=0., taut=0, extra_threads=(), shake=0, sparks=()):
+def scene(t, fires, look=0, bob=0, sleeves=None, backk=0., taut=0, extra_threads=(), shake=0, sparks=(), low=None, cuff=None, glows=()):
+    """low: the lower cuffs' thread points ((l),(r)); cuff: (which, tip, glow) with which in 'L','R','l','r' (upper/lower)."""
     """t: animation clock (frames); fires: list of (angle or None, x, y, rad, vel). Returns an RGB image at 1x."""
     lift = 5 + bob
     oy = FLOOR - lift - H                         # canvas y of body row 0
@@ -306,9 +306,13 @@ def scene(t, fires, look=0, bob=0, sleeves=None, backk=0., taut=0, extra_threads
     wl, wr = sleeves or ((22, 4), (22, 4))
     bodypx = put(body(t, look, t * .7))
     slv = {}
+    cw, ctip, cg = cuff or ('', 0, 0)
+    lows = low or (low_pt(backk), low_pt(backk))
     if backk > 0:
-        for s in (-1, 1): slv.update(put(back_sleeve(s, backk)))
-    for s, (wx, wy) in ((-1, wl), (1, wr)): slv.update(put(sleeve(s, 13, 18, wx, wy)))
+        for s, at, nm in ((-1, lows[0], 'l'), (1, lows[1], 'r')):
+            slv.update(put(back_sleeve(s, backk, at, *((ctip, cg, t) if cw == nm else (0, 0, t)))))
+    for s, (wx, wy), nm in ((-1, wl, 'L'), (1, wr, 'R')):
+        slv.update(put(sleeve(s, 13, 18, wx, wy, 0, *((ctip, cg, t) if cw == nm else (0, 0, t)))))
     back_f = [f for f in fires if f[0] is not None and math.sin(f[0]) < 0]
     front_f = [f for f in fires if not (f[0] is not None and math.sin(f[0]) < 0)]
     firepx_b, firepx_f = {}, {}
@@ -318,7 +322,7 @@ def scene(t, fires, look=0, bob=0, sleeves=None, backk=0., taut=0, extra_threads
     hand = (CX + round(2 * math.sin(t * 2 * math.pi / 10)), -30)
     pts = [(ox, oy - 1), (ox - 12, oy + 15), (ox + 12, oy + 15), (ox - wl[0], oy + wl[1] - 2), (ox + wr[0], oy + wr[1] - 2)]
     if backk > 0:
-        for s in (-1, 1): pts.append((ox + s * (round(13 + backk * 16) - 1), oy + round(23 - backk * 2) - 2))
+        for s, at in ((-1, lows[0]), (1, lows[1])): pts.append((ox + s * at[0], oy + at[1] - 2))
     pts += list(extra_threads)
     thr = {}
     for (ax, ay) in pts:
@@ -332,7 +336,8 @@ def scene(t, fires, look=0, bob=0, sleeves=None, backk=0., taut=0, extra_threads
     img = Image.new('RGB', (CW, CH), GROUND)
     P = img.load()
     lights = [(f[1], f[2]) for f in fires]
-    front_l = [(f[1], f[2]) for f in front_f]       # a fire behind him lights only the floor, not his front
+    front_l = [(f[1], f[2]) for f in front_f] + list(glows)
+    lights = lights + list(glows)       # a fire behind him lights only the floor, not his front
     # floor: his shadow (stays on the floor, narrower when he rises) and a stepped pool of firelight
     sw = 15 - bob
     for y in range(FLOOR - 2, FLOOR + 3):
@@ -392,39 +397,77 @@ def idle_frames(n=10, four=False, look=0):
     return out
 
 
+def ring(a, four, sp=.3, rx=None, ry=7, b=0):
+    if four: return [orbit(a + k * math.pi / 2, rad=4 if k % 2 == 0 else 3, rx=rx or 31, ry=ry, bob=b, sp=sp) for k in range(4)]
+    return [orbit(a + k * math.pi, rx=rx or 28, ry=ry, bob=b, sp=sp) for k in range(2)]
+
+
+def mouth_xy(at, tip, lower=False, bob=0):
+    """Canvas spot of a LEFT cuff's mouth centre (where the cast fire is born)."""
+    wx, wy = at; bl = round((9 if lower else 11) - 4 * tip)
+    return CX - (wx + 1.5), FLOOR - 5 - bob - H + wy + bl - tip * 1.5
+
+
+def cast_frames(four):
+    """His basic attack (owner Dec 18: "he just summons fire out of his sleeves and throws a fireball at you"): the thread jerks the
+    left cuff so its mouth tips toward you, fire gathers inside the dark mouth, a fireball shoots out at the viewer (front-left),
+    its short tail always trailing opposite its flight, and the cuff recoils up. The ring keeps its slow orbit throughout."""
+    frames, durs = [], []
+    # (left cuff thread point, tip, glow, taut, look, ms)
+    plan = [((22, 4), 0, 0, 0, 0, 110), ((21, 6), .5, 0, 1, -1, 90), ((20, 8), 1, 1, 1, -1, 90), ((20, 8), 1, 2, .5, -2, 90),
+            ((20, 9), 1, 3, .5, -2, 90), ((20, 9), 1, 4, 1, -2, 80)]
+    a = .67                                          # the ring drifts slowly across his front/back, clear of the shot's path
+    for i, (at, tip, g, taut, look, ms) in enumerate(plan):
+        a += .15
+        mx, my = mouth_xy(at, tip)
+        sp = []
+        if g >= 3:                                   # sparks spitting from the mouth
+            for q in range(3 + g):
+                ang = q * 2.1 + i; r = 3 + (q + i) % 3
+                sp.append((round(mx + math.cos(ang) * r), round(my + math.sin(ang) * r * .6), 'F' if q % 2 else 'X'))
+        frames.append(scene(i, ring(a, four, sp=.15), look=look, sleeves=(at, (22, 4)), taut=taut, backk=1. if four else 0,
+                            cuff=('L', tip, g), glows=[(mx, my)] if g >= 2 else [], sparks=sp)); durs.append(ms)
+    # the shot: born at the mouth, flying front-left and speeding up; the cuff snaps back up and settles
+    fx, fy = mouth_xy((20, 9), 1); v = (-4.0, 5.0)
+    recoil = [(24, 1), (23, 2), (22, 3), (22, 4), (22, 4), (22, 4)]
+    for j, at in enumerate(recoil):
+        a += .15
+        fl = []
+        if j < 4:
+            m = (1.0, 1.4, 1.8, 2.2)[j]; dv = (v[0] * m, v[1] * m)
+            fx += dv[0]; fy += dv[1]
+            fl = [(None, fx, fy, 4 + (j > 1), dv)]
+        frames.append(scene(6 + j, ring(a, four, sp=.15) + fl, look=-2 if j < 3 else -1, sleeves=(at, (22, 4)), taut=1 if j < 2 else 0,
+                            backk=1. if four else 0, cuff=('L', max(0, .3 - j * .15), 0))); durs.append(70 if j < 4 else 110)
+    return frames, durs
+
+
+def spin_frames(four, n=24):
+    """The ring move: the circling fires speed up and swing out into a wide fast circle (about two and a half laps), tails trailing
+    round the circle, then draw back in to the slow orbit. Threads go taut and the cuffs lift and sway with the swing."""
+    frames, durs = [], []
+    a = .3
+    for i in range(n):
+        e = math.sin(math.pi * i / (n - 1)) ** 1.5    # 0 -> 1 -> 0: how far into the spin
+        sp = .25 + .8 * e
+        a += sp
+        rx = (31 if four else 28) + round(5 * e) - (1 if four and e > .8 else 0); ry = 7 + round(3 * e)
+        sway = round(1.5 * e * math.cos(a))
+        cuffs = ((22 - sway, 4 - round(2 * e)), (22 + sway, 4 - round(2 * e)))
+        low = ((LOW[0] - sway, LOW[1] - round(e)), (LOW[0] + sway, LOW[1] - round(e)))
+        frames.append(scene(i, ring(a, four, sp=sp, rx=rx, ry=ry), look=round(2 * math.cos(a) * e), sleeves=cuffs, taut=1 if e > .4 else 0,
+                            backk=1. if four else 0, low=low if four else None)); durs.append(80 if e > .3 else 100)
+    return frames, durs
+
+
 def main():
     fr = idle_frames()
     save_gif(fr, [110] * len(fr), 'idle.gif')
     front = scene(0, [orbit(math.pi * .15), orbit(math.pi * 1.15)])
     x6(front).save(os.path.join(OUT, 'front.png'))
-    # ---- toss: fire A spins faster, the left cuff is dragged along, flung toward front-left, B keeps circling, A re-lights at the cuff
-    frames, durs = [], []
-    b_ang = 2.2 + math.pi
-    wind = [2.2, 1.85, 1.4, .8, .0, -1.0, -2.3, -3.9]                 # front-left -> front -> right -> (one quick frame behind) -> left -> front-left
-    for i in range(len(wind) - 1):
-        a = wind[i + 1]; sp = wind[i] - wind[i + 1]; b_ang += .35
-        rxw = 28 + min(4, i)                                         # the circle widens as it speeds up
-        pull = min(1, i / 5)
-        fA = orbit(a, rad=4, rx=rxw, vel=tangent(a, -sp * .5, rxw))
-        cxw = CX - 22 + round(pull * (fA[1] - (CX - 22)) * .25)       # the left cuff is dragged after the fire
-        wl = (CX - cxw, round(4 + pull * 3 + 2 * math.sin(a) * pull))
-        frames.append(scene(i, [fA, orbit(b_ang)], look=-pull, sleeves=(wl, (22, 4)), taut=pull)); durs.append(100 if i < 3 else 80)
-    # release: from the front-left of the ring, out toward the viewer
-    rx0, ry0 = CX - 23, FLOOR - 5 - H + 26 + 5
-    for j in range(5):
-        b_ang += .35
-        fx, fy = rx0 - 7 * (j + 1), ry0 + 6 * (j + 1)
-        frames.append(scene(7 + j, [(None, fx, fy, 3 + (j > 1), (-7, 6)), orbit(b_ang)], look=-2,
-                            sleeves=((16 if j < 2 else 19, 12 if j < 2 else 8), (22, 4)), taut=1 if j < 2 else 0)); durs.append(70)
-    for j in range(6):                            # recover: a new flame grows at the cuff and swings back into the ring
-        b_ang += .35
-        k = j / 5
-        ang = math.pi * (1.0 - .25 * k)
-        o = orbit(ang)
-        cx, cy = CX - 22 + (o[1] - (CX - 22)) * k, FLOOR - 5 - H + 10 + (o[2] - (FLOOR - 5 - H + 10)) * k
-        frames.append(scene(12 + j, [(ang if k > .5 else None, cx, cy, 1 + round(2 * k), (0, 0)), orbit(b_ang)], look=-1 + k,
-                            sleeves=((22, 4 + (1 if j < 3 else 0)), (22, 4)))); durs.append(100)
-    save_gif(frames, durs, 'toss.gif')
+    for four in (False, True):
+        fr, du = cast_frames(four); save_gif(fr, du, 'cast_four.gif' if four else 'cast.gif')
+        fr, du = spin_frames(four); save_gif(fr, du, 'spin_four.gif' if four else 'spin.gif')
     # ---- reveal: two-arm idle beat, threads go taut and shake, two new threads drop and rip the back sleeves out, candle flames fall in
     frames, durs = [], []
     for f in idle_frames(4): frames.append(f); durs.append(110)
@@ -448,7 +491,7 @@ def main():
         frames.append(scene(27 + i, base(a0) + drop, backk=1, sleeves=((22, 4), (22, 4)))); durs.append(90)
     for f in idle_frames(10, four=True): frames.append(f); durs.append(110)
     save_gif(frames, durs, 'reveal.gif')
-    x6(idle_frames(1, four=True)[0]).save(os.path.join(OUT, 'front_four.png'))
+    x6(scene(0, ring(math.pi / 4, True), backk=1.)).save(os.path.join(OUT, 'front_four.png'))
     # ---- lineup at true size, one ground line, 4x
     mine = scene(0, [orbit(math.pi * .15), orbit(math.pi * 1.15)])
     def crop_fg(im, bg):
