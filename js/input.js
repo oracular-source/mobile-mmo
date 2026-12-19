@@ -106,7 +106,7 @@ function tapWorld(clientX,clientY,targetOnly){
 // Keys a spell can't take: walking, targeting and windows (Shift doesn't free them up, Shift+Tab and Shift+W are in use),
 // plus the browser's own reload / fullscreen / dev tools keys.
 const KEY_RESERVED={KeyW:'walking',KeyA:'walking',KeyS:'walking',KeyD:'walking',ArrowUp:'walking',ArrowDown:'walking',ArrowLeft:'walking',ArrowRight:'walking',
-  Tab:'targeting',Escape:'closing windows',KeyC:'your character window',KeyM:'the map',KeyZ:'sitting',KeyH:'your horse',F5:'the browser',F11:'the browser',F12:'the browser'};
+  Tab:'targeting',Escape:'closing windows',KeyC:'your character window',KeyM:'the map',KeyZ:'sitting',KeyX:'your horse',F5:'the browser',F11:'the browser',F12:'the browser'};
 const MOD_KEY=/^(Shift|Control|Alt|Meta|OS|CapsLock|NumLock|Fn)/; // pressed alone these wait for the real key
 const keyCode=c=>{const m=/^Numpad(\d)$/.exec(c);return m?'Digit'+m[1]:c}; // number pad digits count as the top-row digits (as before)
 const KEY_NAMES={Space:'Space',Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backslash:'\\',Semicolon:';',Quote:"'",
@@ -150,7 +150,7 @@ window.addEventListener('keydown',e=>{if(typing(e)){if(e.key==='Escape')e.target
   if(e.key==='Tab'){e.preventDefault();tabTarget(e.shiftKey)} // PC tab-targeting (owner, Dec 10): js/ui.js tabTarget
   const k=e.key.toLowerCase();
   if(k==='c'||(k==='b'&&pcui())){if($('charUI').classList.contains('show'))escKey();else{charTab='char';charSel=null;openModal('charUI')}}
-  if(k==='h'&&!e.shiftKey)horseToggle();
+  if(k==='x'&&!e.shiftKey)horseToggle(); // UI6 (owner, Dec 19): X, not H; a spell you bound to X still wins (it's checked above)
   if(k==='z'&&!e.shiftKey)toggleSit(); // owner (Nov 29): Z sits and stands, like the Sit button
   if(k==='m'&&MM_ZONES[zoneId]){if($('mapUI').classList.contains('show'))escKey();else openMapScreen()}
 });

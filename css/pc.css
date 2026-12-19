@@ -65,3 +65,7 @@ body.pcui.land #menuUI .card{max-width:430px;max-height:calc((100vh - 96px)/var(
 body.pcui #orbUI .card,body.pcui #stableUI .card{left:auto;right:0;max-width:372px}
 body.pcui #logpanel{width:min(340px,calc(50% - 326px));height:32%}
 body.pcui.pcslim #logpanel{width:340px}
+
+/* UI6 (owner, Dec 19): "You wear" label on the compare card under the one you're looking at; the horse's key on the Mount button. */
+#itip .tcard+.tcard{margin-top:6px}#itip .tlab{margin:0 0 5px;color:#a19d93;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+body.pcui #mountbtn{position:relative}body.pcui #mountbtn .hk{position:absolute;left:3px;top:1px;font-size:10px;line-height:11px;color:#a19d93;pointer-events:none}
