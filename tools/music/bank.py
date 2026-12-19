@@ -51,6 +51,26 @@ def note(inst, m, dur, vel=.7):
     if inst == 'frame':
         n = int(.6 * SR); t = np.arange(n) / SR
         return (np.sin(2 * np.pi * 85 * t) * np.exp(-t / .12) + lp(R.normal(0, 1, n), 900) * np.exp(-t / .04) * .5) * vel
+    if inst == 'musicbox': # a tiny comb: bright, short, a little out of tune with itself
+        n = int(1.6 * SR); t = np.arange(n) / SR
+        x = np.sin(2 * np.pi * f * 2 * t) * np.exp(-t / .5) + .3 * np.sin(2 * np.pi * f * 2 * 2.98 * t) * np.exp(-t / .12) + .2 * np.sin(2 * np.pi * f * 2 * 1.004 * t) * np.exp(-t / .5)
+        return x * np.minimum(1, t / .002) * vel * .8
+    if inst in ('synbell', 'synpluck'): # an old FM bell and pluck: one sine bending another
+        n = int((1.8 if inst == 'synbell' else .6) * SR); t = np.arange(n) / SR; rt, ix, d = (3.5, 2.2, .8) if inst == 'synbell' else (1, 1.6, .18)
+        x = np.sin(2 * np.pi * f * t + ix * np.exp(-t / (d * .5)) * np.sin(2 * np.pi * f * rt * t)) * np.exp(-t / d)
+        return x * np.minimum(1, t / .003) * vel
+    if inst == 'synbass':
+        n = int((dur + .2) * SR); t = np.arange(n) / SR; x = lp(np.sign(np.sin(2 * np.pi * f * t)) * .5 + np.sin(2 * np.pi * f * t), 500)
+        return x * np.exp(-t / .5) * np.minimum(1, t / .006) * np.clip((dur + .1 - t) / .08, 0, 1) * vel * .7
+    if inst in ('vibes', 'epiano'): # vibraphone with its slow wobble; a soft electric piano
+        n = int((2.6 if inst == 'vibes' else 1.8) * SR); t = np.arange(n) / SR
+        if inst == 'vibes': x = (np.sin(2 * np.pi * f * t) + .2 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t / .2)) * np.exp(-t / 1.1) * (1 - .35 * (.5 + .5 * np.sin(2 * np.pi * 5.2 * t)))
+        else: x = (np.sin(2 * np.pi * f * t) + .25 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t / .3) + .15 * np.sin(2 * np.pi * f * 7.1 * t) * np.exp(-t / .03)) * np.exp(-t / .8)
+        return x * np.minimum(1, t / .003) * vel * np.clip((dur + .6 - t) / .2, 0, 1)
+    if inst in ('tick', 'brush'):
+        n = int(.3 * SR); t = np.arange(n) / SR
+        if inst == 'tick': return (np.sin(2 * np.pi * 1800 * t) * np.exp(-t / .008) * .5 + np.sin(2 * np.pi * 90 * t) * np.exp(-t / .07)) * vel
+        return bp(R.normal(0, 1, n), 2000, 7000) * np.exp(-t / .06) * np.minimum(1, t / .015) * vel * .5
     if inst in ('bellmetal', 'handpan', 'muted', 'glassmar'): # our own struck sounds: a few partials each, slightly off true harmonics
         P = dict(bellmetal=((1, 1, 1.1), (2.0, .38, .55), (3.01, .2, .28), (4.23, .14, .16), (6.6, .07, .06)),
                  handpan=((1, 1, .9), (2, .32, .45), (3, .12, .25), (5.1, .05, .05), (1.003, .5, .9)),
@@ -69,6 +89,13 @@ def note(inst, m, dur, vel=.7):
     elif inst == 'bowmetal': # bowed metal: two voices a hair apart so they beat slowly, a faint off-harmonic shimmer
         x = (osc(BOWM, f, n, .003, 4.4, .3) + osc(BOWM, f * 1.0035, n, .003, 4.9, .3)) / 2 + .05 * np.sin(2 * np.pi * f * 2.76 * np.arange(n) / SR)
         x = lp(x, 3200); e = env(n, .12, .5, .8, .35, hold)
+    elif inst == 'glassharm': # glass harmonica: pure tone rubbed into being, beating softly
+        x = (np.sin(2 * np.pi * f * np.arange(n) / SR) + np.sin(2 * np.pi * f * 1.003 * np.arange(n) / SR) + .2 * np.sin(2 * np.pi * f * 2 * np.arange(n) / SR)) / 2.2; e = env(n, .18, .6, .7, .4, hold)
+    elif inst == 'synpad': # soft old synth strings: two saws a hair apart, filtered dark
+        tb = table([1 / k for k in range(1, 14)]); x = lp((osc(tb, f, n) + osc(tb, f * 1.004, n)) / 2, 1500); e = env(n, .25, .6, .8, .5, hold)
+    elif inst == 'saw': # a musical saw: almost a pure tone, a slow wide wobble, sliding up into each note
+        tt = np.arange(n) / SR; fr = f * (1 - .03 * np.exp(-tt / .08)) * (1 + .009 * np.clip((tt - .15) / .3, 0, 1) * np.sin(2 * np.pi * 5.6 * tt))
+        x = np.sin(2 * np.pi * np.cumsum(fr) / SR) + .06 * np.sin(4 * np.pi * np.cumsum(fr) / SR); e = env(n, .09, .5, .85, .3, hold)
     elif inst == 'organ': x = osc(ORGAN, f, n); e = env(n, .03, .1, 1, .12, hold)
     elif inst == 'choir':
         x = sum(osc(OO, f * c, n, .005, 5.1 + i * .4, .1) for i, c in enumerate((1, 1.004, .9965))) / 3; e = env(n, .5, .8, .85, .7, hold)
@@ -92,7 +119,7 @@ class Mix:
         ir = np.exp(-np.arange(int(room * SR)) / SR / (room / 6.9)); ir = np.stack([lp(R.normal(0, 1, len(ir)), 5000) * ir for _ in (0, 1)]) * .03
         ir[:, :int(.02 * SR)] = 0; x = s.dry + np.stack([fftconvolve(s.wet[c], ir[c])[:s.n] for c in (0, 1)])
         return resample_poly(x, 2, 1, axis=1) # back up to 44.1 kHz; the 22 kHz top end stays soft, like the old banks
-def save(x, path, lufs=-23): # owner, Dec 18: drafts were "screaming a little loud"; 3 dB down from -20
+def save(x, path, lufs=-26): # owner, Dec 18: still loud at -23; now -26
     from sound_measure import kweight
     p = sum(kweight(c) ** 2 for c in x); w = int(.4 * 44100); b = p[:p.size // w * w].reshape(-1, w).mean(1); b = b[b > b.max() * .05]
     x = x * 10 ** ((lufs - (-.691 + 10 * np.log10(b.mean()))) / 20); x = x / max(1, np.abs(x).max() / .95)
@@ -124,7 +151,10 @@ def grave(pal='old', prod=False, name='graveyard-1min'):
     """Pass 2 (owner, Dec 18 20:00): lighter bass, a beat you can nod to (oom-pah-pah: low note on 1, light chord on 2 and 3),
     faster (125 bpm, was 91), and more notes in between (broken chords in eighths, turns on long notes)."""
     P = dict(old=dict(lead='dulcimer', third='ocarina', bass='lute', chord='harpsi', arp='kalimba', arp2='harpsi', home='lute'),
-             ours=dict(lead='bellmetal', third='bowmetal', bass='muted', chord='handpan', arp='glassmar', arp2='glassmar', home='bowmetal'))[pal]
+             ours=dict(lead='bellmetal', third='bowmetal', bass='muted', chord='handpan', arp='glassmar', arp2='glassmar', home='bowmetal'),
+             toybox=dict(lead='musicbox', third='glassharm', bass='muted', chord='glassharm', arp='musicbox', arp2='celesta', home='glassharm', bell='musicbox', drum='tick'),
+             synth=dict(lead='synbell', third='synpad', bass='synbass', chord='synpad', arp='synbell', arp2='synpluck', home='synpad', bell='synbell', drum='tick'),
+             noir=dict(lead='vibes', third='saw', bass='muted', chord='epiano', arp='vibes', arp2='epiano', home='saw', bell='vibes', drum='brush'))[pal]
     spb = .48; bar = 3 * spb; M = Mix(58); t = .3; marks = {}
     A = bars('D3 A3 D4 F4 | D3 A3 D4 E4 | Bb2 F3 Db4 F4 | Bb2 F3 Db4 F4 | D3 A3 D4 F4 | G2 D3 Bb3 E4 | Eb3 Bb3 D4 G4 | A2 E3 C#4 G4')
     A2 = bars('D3 A3 D4 F4 | D3 A3 D4 E4 | Bb2 F3 Db4 F4 | Bb2 F3 Db4 F4 | D3 A3 D4 F4 | G2 D3 Bb3 D4 | A2 E3 C#4 G4 | D3 A3 D4 F4')
@@ -133,30 +163,33 @@ def grave(pal='old', prod=False, name='graveyard-1min'):
         for m, l in ornament(txt):
             if m is not None: M.play(t0 + b * spb, inst, (num(m) if isinstance(m, str) else m) + shift, l * spb * .92, vel * (1.12 if b % 3 == 0 else 1), pan, rev)
             b += l
-    def third(t0, txt, inst, vel, pan): # the same tune a third below, the way a second player would harmonise it
+    def third(t0, txt, inst, vel, pan, ch): # a second voice under the tune, only ever on a note of the chord below (owner, Dec 18)
         b = 0
         for n_, l in tune(txt):
-            if n_: M.play(t0 + b * spb, inst, step(num(n_), -2), l * spb * .9, vel, pan, .4)
+            if n_:
+                m = num(n_); pcs = {num(x) % 12 for x in ch[min(int(b // 3), len(ch) - 1)]}
+                c = [k for k in range(m - 9, m - 2) if k % 12 in pcs]
+                if c: M.play(t0 + b * spb, inst, max(c), l * spb * .9, vel, pan, .4)
             b += l
     def oompah(t0, ch, bass=.42, chord=.2, drum=0.):
         for i, c in enumerate(ch):
             N = [num(x) for x in c]; tt = t0 + i * bar; r = N[0] - (12 if N[0] >= 45 else 0)
             M.play(tt, P['bass'], r, spb * .9, bass, -.15, .25)
-            for b in (1, 2): [M.play(tt + b * spb, P['chord'], x, spb * .7, chord, .35, .3) for x in N[2:4]]
-            if drum: M.play(tt, 'frame', 0, .3, drum, 0, .2)
+            for b in (1, 2): [M.play(tt + b * spb, P['chord'], x, spb * .7, chord * .75, .35, .35) for x in N[2:4]]
+            if drum: M.play(tt, P.get('drum', 'frame'), 0, .3, drum * .8, 0, .2)
     def arp(t0, ch, inst, vel, pan=-.4, up=12): # six eighths a bar, up and back: 1 5 8 10 8 5
         for i, c in enumerate(ch):
             N = [num(x) for x in c]; tt = t0 + i * bar; lo = N[1] if N[1] < 60 else N[1] - 12
             for k, m in enumerate((N[0] + 12, lo + 12, N[2] + 12 - up, N[3] + 12 - up, N[2] + 12 - up, lo + 12)):
-                M.play(tt + k * spb / 2, inst, m, spb * .45, vel * (1.25 if k == 0 else 1), pan, .3)
+                M.play(tt + k * spb / 2, inst, m, spb * .45, vel * .7 * (1.15 if k == 0 else 1), pan, .4)
     I = bars('D3 A3 D4 F4 | D3 A3 D4 E4 | D3 A3 D4 F4 | A2 E3 C#4 G4')
     # 1. intro, 4 bars: kalimba broken chords, a low pluck on each 1, one chime
     arp(t, I, P['arp'], .32, .3, 12); [M.play(t + i * bar, P['bass'], num(c[0]) - 12, spb, .35, -.15, .3) for i, c in enumerate(I)]
-    M.play(t, 'chime', 74, 3, .3, -.4, .6); t += 4 * bar
+    M.play(t, P.get('bell', 'chime'), 74, 3, .16, -.4, .6); t += 4 * bar
     # 2. the tune, 8 bars: dulcimer, ornamented; oom-pah-pah under it; a soft drum on 1
     lead(t, GT, P['lead'], .6, .1); oompah(t, A, drum=.22); t += 8 * bar
     # 3. the second tune, 8 bars: dulcimer with the ocarina a third below it; harpsichord broken chords fill the gaps
-    lead(t, GT2, P['lead'], .55, .15); third(t, GT2, P['third'], .26, -.2); oompah(t, A2, .38, .14, .24); arp(t, A2, P['arp2'], .17, -.45)
+    lead(t, GT2, P['lead'], .55, .15); third(t, GT2, P['third'], .24, -.2, A2); oompah(t, A2, .38, .14, .24); arp(t, A2, P['arp2'], .17, -.45)
     M.play(t, 'choir', 62, 8 * bar, .05, .3, .7); t += 8 * bar
     marks['break'] = t
     # 4. breakdown, 6 bars: only kalimba on the beats, a held choir, soft timpani on 1, chimes with the four notes. Still a pulse.
@@ -164,15 +197,15 @@ def grave(pal='old', prod=False, name='graveyard-1min'):
         tt = t + i * bar; [M.play(tt + b * spb, P['arp'], m, .4, .3 if b == 0 else .2, .3, .4) for b, m in ((0, 57), (1, 64), (2, 61))]
         M.play(tt, 'timpani', 45, 1.2, .22, 0, .4)
     M.play(t, 'choir', 57, 6 * bar, .07, .3, .7); M.play(t, 'choir', 64, 6 * bar, .05, -.3, .7)
-    M.line(t, spb, 'A5:3 | G5:3 | F5:3 | D5:3 | E5:3 | C#5:3', 'chime', .34, .3, .65); t += 6 * bar
+    M.line(t, spb, 'A5:3 | G5:3 | F5:3 | D5:3 | E5:3 | C#5:3', P.get('bell', 'chime'), .34, .3, .65); t += 6 * bar
     marks['home'] = t
     # 5. home, 8 bars, the fullest part: the tune on lute with the dulcimer an octave up, broken chords, oom-pah-pah, drum on 1 and 3
     lead(t, GT, P['home'], .62, -.1); lead(t, GT, P['lead'], .3, .2, 12); oompah(t, A2, .4, .15, .26); arp(t, A2, P['arp'], .2, .45)
-    for i in range(8): M.play(t + i * bar + 2 * spb, 'frame', 0, .2, .12, 0, .2)
+    for i in range(8): M.play(t + i * bar + 2 * spb, P.get('drum', 'frame'), 0, .2, .1, 0, .2)
     t += 8 * bar
     # 6. ending, 4 bars: the opening phrase, landing on D
     lead(t, 'A4:1 D5:1 F5:1 | E5:2 D5:1 | Db5:2 F5:1 | D5:3', P['lead'], .5); oompah(t, bars('D3 A3 D4 F4 | D3 A3 D4 E4 | Bb2 F3 Db4 F4 | D3 A3 D4 F4'), .32, .12)
-    M.play(t + 3 * bar, 'chime', 74, 3, .25, -.4, .6)
+    M.play(t + 3 * bar, P.get('bell', 'chime'), 74, 3, .14, -.4, .6)
     x = M.done(2.2)
     if prod: x = produce(x, marks, bar, .3, round(t / bar + 4))
     save(x, f'{OUT}/{name}.mp3'); print(name, round(x.shape[1] / 44100, 1), 's')
@@ -196,10 +229,12 @@ def produce(x, marks, bar, t0, nbars, sr=44100):
     for k in range(nbars):
         tt = t0 + k * bar; f = 55 if tb <= tt < th else 73.4; a = int(tt * sr); m = min(int(.5 * sr), n - a)
         if m > 0: v = np.arange(m) / sr; sub[a:a + m] += np.sin(2 * np.pi * f * v) * np.exp(-v / .18) * np.minimum(1, v / .01)
-    x = x + sub * np.abs(x).max() * .09
-    pk = np.abs(x).max(); return np.tanh(x / pk * 1.4) / np.tanh(1.4) * pk # warm, gently squashed peaks
+    return x + sub * np.abs(x).max() * .06 # no peak squashing: it crackled when the bass and drum hit together (owner, Dec 18)
+def styles():
+    grave('ours', True, 'graveyard-C2')
+    for k in ('toybox', 'synth', 'noir'): grave(k, True, f'graveyard-{k}')
 def abc():
     grave('ours', False, 'graveyard-A'); grave('old', True, 'graveyard-B'); grave('ours', True, 'graveyard-C')
     for k in INST2:
         M = Mix(9.5); M.line(.2, .66, PHRASE, k, .75, 0, .35, -12 if k == 'muted' else 0); save(M.done(), f'{OUT}/{k}.mp3', -25)
-if __name__ == '__main__': {'sheet': sheet, 'grave': grave, 'abc': abc}[sys.argv[1]]()
+if __name__ == '__main__': {'sheet': sheet, 'grave': grave, 'abc': abc, 'styles': styles}[sys.argv[1]]()
