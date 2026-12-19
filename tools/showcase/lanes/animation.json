@@ -3,6 +3,18 @@
  "title": "Art lane",
  "clips": [
   {
+   "file": "v0.765-bell-maul-takes.gif",
+   "title": "DRAFT: the Bellringer's maul, longer like a scepter (two takes)",
+   "version": "v0.765",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "Draft: Bellringer maul length",
+   "note": "Your note: the thing that rings the bell should be longer and bigger, like a bigger scepter. Left is today's maul (in the game now). Middle is take A, about 40% longer with a bigger head. Right is take B, about 60% longer with a bigger head still, closer to a staff. Each plays his smash facing right and facing you, then his Toll both ways. Draft only, exact pixels (GIF).",
+   "ask": [
+    "4. Which maul: A (middle) or B (right)? It goes into the game right after. Recommendation: B, it reads as a scepter"
+   ]
+  },
+  {
    "file": "v0.760-bell8-hit.gif",
    "title": "IN GAME: The Bellringer in 8 directions, his maul smash",
    "version": "v0.760",
