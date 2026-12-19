@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 19',items:[
+    'The Drowned Prior now lurches in on every swing so his anchor actually lands on you, instead of stopping short.',
     'Town 1 has new stone: the square is big worn paving stones now, a few cracked or broken with moss in the joints, the stone runs right up to the bank\'s steps, and the grass around town has the same worn and bare patches as the crossroads.',
     'Smoother fights on phones when you have a target: the ring under your target no longer makes the phone\'s graphics chip stop and wait every frame.',
     'The Sunken Graveyard has a brand-new song: almost five minutes, music box and glass harmonica, with quiet breaks, a darker middle part and a short solo so it doesn\'t wear thin. The crypt plays it deeper and farther away.',

@@ -5,6 +5,7 @@
 What's stored, per boss key (the mob's def.img):
   pal: {letter: colour}
   ms:  milliseconds per frame for every move (idle, walk, slam, grasp, wail, vanish, death), as reviewed
+  tip: per view, the anchor's flukes on the hit frame (x, y from his feet), so the game can lunge him at whoever he hits
   hit: which slam frame the anchor lands on (the game's strike moment); gr: how many grasp frames are the held loop
   v:   per view (s, se, e, ne, n, nw, w, sw; each its own drawing, the left views relit, never mirrored):
        box [x0, y0, w, h] = the canvas every frame of that view sits on (x 0 = his middle, y 0 = the hem's bottom row),
@@ -48,13 +49,14 @@ def pack(base_px, lists):
 def prior():
     d = {'pal': P.PAL, 'ms': {'idle': [160] * 8, 'walk': [150] * 6, 'slam': P.SIDE_MS, 'grasp': [140] * 4 + [80, 160],
                               'wail': P.WAIL_MS, 'vanish': P.VANISH_MS, 'death': P.DEATH_MS},
-         'hit': 6, 'gr': 4, 'v': {}, 'f': {}}
+         'hit': 6, 'gr': 4, 'v': {}, 'f': {}, 'tip': {}}
     for v in ORDER:
         st = P.figure(v, 0, 8, drips=False)[0]
         B, base, mv = pack(st, {'idle': [P.figure(v, i, 8, slump=i in (3, 4, 5, 6))[0] for i in range(8)],
                                 'walk': [P.walk(v, i) for i in range(6)], 'slam': [P.side_swing(v, i) for i in range(10)],
                                 'grasp': [P.grasp2(v, i) for i in range(6)]})
         d['v'][v] = dict(box=B, stand=base, **mv)
+        d['tip'][v] = list(P.tip_of(v, 6))       # where the anchor's flukes are on the hit frame (his own x, y): the lunge aims this at you
     for k, fs in (('wail', [P.wail8('s', i) for i in range(10)]), ('vanish', [P.vanish(i) for i in range(12)]),
                   ('death', [P.death(i) for i in range(10)])):
         B, base, mv = pack(fs[0], {'p': fs[1:]}); d['f'][k] = {'box': B, 'rows': base, 'p': mv['p']}

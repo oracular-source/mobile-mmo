@@ -157,6 +157,9 @@ SETUP['prior8fight']=_boss%'prior'+"m.root=0;m.atk=1.0;m.graspCd=5.5;P.x=m.x+17;
 SETUP['priordeath']=_boss%'prior'+"P.x=m.x+30;P.y=m.y+8;P.dir=-1;P.tx=null;W.focus={x:m.x,y:m.y-8};W.crop=[90,70];W.at=12;W.act=()=>{m.finale=1;m.hp=0;killMob(m)};W.n=150;"
 SETUP['prior8vanish']=_boss%'prior'+"P.x=m.x+30;P.y=m.y+8;P.dir=-1;P.tx=null;W.focus={x:m.x,y:m.y-8};W.crop=[90,70];W.at=8;W.act=()=>{m.hp=m.maxhp*0.24;vanishMob(m)};W.n=110;"
 for _k in ('prior8fight','priordeath','prior8vanish'):AREA[_k]='dungeon1'
+# The lunge check (owner, Dec 19: the anchor missed you): you stand at his reach to the east, south-east, south, then north-west; one swing each.
+SETUP['priorhit']=_boss%'prior'+"m.atk=0.6;P.x=m.x+m.def.reach;P.y=m.y;P.dir=-1;P.tx=null;W.focus={x:m.x,y:m.y-4};W.crop=[110,90];const R=m.def.reach,at=(a,b)=>()=>{P.x=m.x+a*R;P.y=m.y+b*R;m.atk=0.6};W.acts=[[60,at(0.66,0.66)],[120,at(0,0.95)],[180,at(-0.66,-0.66)]];W.n=240;"
+AREA['priorhit']='dungeon1'
 for _k,_a in {'priorvanish':'dungeon1','bellvanish':'dungeon1_f2','candlewake':'dungeon1_f2','wakemelt':'dungeon1_f2','finale':'dungeon1_f2'}.items():AREA[_k]=_a
 # Malrec finale (v0.308, Art 2): two demon souls leave his robes and wrap into the Bellringer and the Prior (finalesouls);
 # the watching eye hangs over the fight, its pupil following you as you walk, then flees when both fall (finaleeye; W.pre

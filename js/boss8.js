@@ -6,7 +6,7 @@
 // (x 0 = his middle, y 0 = the hem's bottom row). The left views are their own drawings (relit), so nothing is mirrored.
 const B8IMG={};
 function b8Rows(base,P){const o=base.slice();P.forEach(([y,x,s])=>{o[y]=o[y].slice(0,x)+s+o[y].slice(x+s.length)});return o}
-function b8Get(k){if(B8IMG[k])return B8IMG[k];const D=BOSS8[k];if(!D)return null;const pal=Object.assign({},PAL,D.pal),I={v:{},f:{},ms:{},hit:D.hit,gr:D.gr};
+function b8Get(k){if(B8IMG[k])return B8IMG[k];const D=BOSS8[k];if(!D)return null;const pal=Object.assign({},PAL,D.pal),I={v:{},f:{},ms:{},hit:D.hit,gr:D.gr,tip:D.tip||{}};
   Object.keys(D.ms).forEach(n=>{let t=0;I.ms[n]={end:D.ms[n].map(ms=>(t+=ms/1000)),len:t}});
   Object.keys(D.v).forEach(d=>{const q=D.v[d],v=I.v[d]={box:q.box,stand:mk(q.stand,pal)};['idle','walk','slam','grasp'].forEach(n=>{v[n]=q[n].map(P=>mk(b8Rows(q.stand,P),pal))})});
   Object.keys(D.f).forEach(n=>{const q=D.f[n];I.f[n]={box:q.box,f:[q.rows].concat(q.p.map(P=>b8Rows(q.rows,P))).map(r=>mk(r,pal))}});
@@ -31,10 +31,17 @@ function b8Frame(m,mmv){if(typeof BOSS8==='undefined'||!BOSS8[m.def.img])return 
   if(m.stun>0||m.mez>0)return pick(v.stand);
   if(m.casting&&m.casting.grasp){const L=I.ms.grasp.end[I.gr-1],e=(m.casting.t||0)%L;return pick(v.grasp[Math.min(I.gr-1,b8At(I.ms.grasp,e))])}
   if(m.cpK==='grasp'&&m.cpAt!==undefined){const g0=I.ms.grasp.end[I.gr-1],e=g0+(time-m.cpAt);if(e<I.ms.grasp.len)return pick(v.grasp[b8At(I.ms.grasp,e)]);m.cpK=null}
-  if(m.swT>0&&m.rendAt==null){const h0=I.hit>0?I.ms.slam.end[3]:0,e=h0+((m.swDur||0)-m.swT);return pick(v.slam[Math.min(v.slam.length-1,b8At(I.ms.slam,e))])} // the strike starts on frame 4, the hit is frame 6
-  if(m.near>0&&m.atk>0&&m.atk<tw[0]&&m.aimX!==undefined&&!m.casting){const e=tw[0]-m.atk;return pick(v.slam[Math.min(3,b8At(I.ms.slam,e))])} // wind-up: frames 0-3, all moving (none held over 0.2 s)
+  if(m.swT>0&&m.rendAt==null){const h0=I.hit>0?I.ms.slam.end[3]:0,e=h0+((m.swDur||0)-m.swT),i=Math.min(v.slam.length-1,b8At(I.ms.slam,e));return b8Lunge(m,I,d,i,pick(v.slam[i]))} // the strike starts on frame 4, the hit is frame 6
+  if(m.near>0&&m.atk>0&&m.atk<tw[0]&&m.aimX!==undefined&&!m.casting){const e=tw[0]-m.atk,i=Math.min(3,b8At(I.ms.slam,e));return b8Lunge(m,I,d,i,pick(v.slam[i]))} // wind-up: frames 0-3, all moving (none held over 0.2 s)
   if(mmv)return pick(v.walk[b8At(I.ms.walk,time%I.ms.walk.len)]);
   const ph=((m.hx||0)*0.37+(m.hy||0)*0.61)%I.ms.idle.len;return pick(v.idle[b8At(I.ms.idle,(time+ph)%I.ms.idle.len)])}
+// The lunge (owner, Dec 19: "the swing isn't hitting the person ... it's completely missing"): the anchor's hit lands a hand
+// in front of his belly, but he stops a stride away (def.reach), so the whole Prior surges in on the strike, aimed so the
+// flukes land on the near side of whoever he swings at (B8_EDGE px short of their middle, 7 px up from their feet), so he never slides over them, and settles back as he recovers. Drawn only:
+// he never moves (rules, reach and the hit tick are unchanged). Capped at B8_LUNGE px so a far-off swing doesn't drag him; only a quarter as far at someone above him (behind his body), or he'd slide right over them.
+const B8_LUNGE=12,B8_EDGE=6,B8_ENV=[0,-0.05,-0.12,-0.15,0.7,1,1,0.6,0.3,0.1]; // per slam frame: a little lean back on the wind-up, all the way in on the hit
+function b8Lunge(m,I,d,i,F){const t=I.tip[d];if(!t||m.aimX===undefined)return F;const ax=m.aimX-m.x,ay=m.aimY-m.y,u=Math.hypot(ax,ay)||1;let dx=ax-ax/u*B8_EDGE-t[0],dy=ay-7-ay/u*B8_EDGE-t[1];const n=Math.hypot(dx,dy);
+  if(n>B8_LUNGE){dx*=B8_LUNGE/n;dy*=B8_LUNGE/n}const k=(B8_ENV[i]||0)*(dy<0?0.25:1);F.dx=Math.round(dx*k);F.dy=Math.round(dy*k);return F}
 // Draws him (b8Paint, at the end): a small shadow of his own (the pool is in his pictures), then the frame with its hem on his feet row.
 // His standing picture facing you, cut tight: portraits, target ring and name size go by it (IMG.prior).
 function b8Portrait(k){const D=BOSS8[k];if(!D)return null;const q=D.v.s,R=q.stand,top=R.findIndex(r=>/[^.]/.test(r)),
@@ -50,6 +57,6 @@ function b8Life(D){return D.t.reduce((a,b)=>a+b,0)+(D.hold||0)+(D.fade||0)}
 if(typeof BOSS8!=='undefined'&&BOSS8.prior){const p=b8Portrait('prior');if(p)IMG.prior=p;
   const W=b8Flip('prior',[['wail',0],['vanish',1]]);W.t[9]=0.11; // the wail runs straight into the vanish (as reviewed)
   MOB_DEATH_IMG.prior_vanish=W;MOB_DEATH_IMG.prior_death=b8Flip('prior',[['death',0]],2.5,1)}
-function b8Paint(m,F){const x=Math.round(m.x),y=Math.round(m.y+1)-1;shadow(m.x,m.y,9);lx.drawImage(F.im.c,x+F.box[0],y+F.box[1]);m._nsh=-F.box[1]-2}
+function b8Paint(m,F){const x=Math.round(m.x),y=Math.round(m.y+1)-1;shadow(m.x+(F.dx||0),m.y+(F.dy||0),9);lx.drawImage(F.im.c,x+F.box[0]+(F.dx||0),y+F.box[1]+(F.dy||0));m._nsh=-F.box[1]-2}
 // Which way a boss's facing-you animation is drawn: never mirrored for the Prior.
 function b8Dir(m){return m&&m.def&&typeof BOSS8!=='undefined'&&BOSS8[m.def.img]?1:(m&&m.dir)||1}
