@@ -1015,3 +1015,10 @@ Take 1 (a groove down the middle, broken cobbles at the crossing) was a **no** (
 - **No grid-picked shades (take 2 read as a checkerboard):** shades come from soft noise. **A fine grain does the work** (owner's reference, Dec 18 22:23): tiny pits all over, one dark pixel with a lit pixel just above, and the odd tiny 2 px pebble; the dusty/damp swathes stay faint.
 - **Dark dirt, lighter patches (take 4, owner Dec 19 00:20):** the base is a dark brown close to the old road; the patches are lighter (dust, with a softer rim), never darker blotches on a light road (take 3 read too light and thin). The grain's pits and lit pixels stay dark enough not to lift the road.
 - Ragged edges: grass creeps a few pixels into the road where the noise says (less on a narrow path so it never breaks up); the ground pass already wears the grass bare just outside.
+
+## Cobblestones (Art 2, COB1 draft, owner Dec 19)
+Town 1's square was big flat slabs on a grid with cracks: it read as a tiled floor. Owner: "the same things for the cobblestone too". How it's drawn (`g2Cob` in js/area.js, behind `?cob2`, Town 1 only for now):
+- Small rounded stones in loose rows, never a grid: rows of 5 px (4 of stone, 1 dark joint), each stone 6-9 px wide, the joints landing in new places every row; all four corners of a stone belong to the joint, so it reads round. Rows of 3 px read as brick: too busy.
+- Lit from the top-left: a lighter top row, the body, a slightly darker bottom-right corner.
+- A little colour variation (greys, a few warm, a few bluish), worn lighter and smoother where people walk the most.
+- At the edge the stones thin out: missing stones show dirt, moss in the joints, so the square sits in the grass. Missing stones stay rare inside (they read as noise).

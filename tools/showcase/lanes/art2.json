@@ -3,6 +3,20 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.732",
+   "date": "2026-12-19",
+   "lane": "art2",
+   "tag": "Draft: cobblestone pass (Town 1)",
+   "file": "v0.732-cob1-square.gif",
+   "title": "DRAFT: Town 1 cobblestones, the square",
+   "note": "The same love pass as the ground and road, now on Town 1's square. The tag at top left flips between 'today', meaning the big flat grey slabs on a grid, and 'new', meaning the cobbles. New: small, rounded stones in loose rows that never line up into a grid, each lit from the top-left with a lighter top edge. The stones vary a little in colour: grey, a few warmer, a few bluish. They're worn lighter and smoother in the middle where people walk most. At the square's edge they thin out, with a few stones missing and dirt and moss in the gaps, so the square sits in the grass instead of ending on a hard line. My first try had smaller stones and read as brick, so I made them bigger and rounder. Draft only, the live game is unchanged. True brightness.",
+   "ask": [
+    "1. Town cobbles: is this the direction? If yes, they go live in the square, then on the town's other stone ground. Recommendation: yes",
+    "2. Stone size: keep, bigger, or smaller? Recommendation: keep",
+    "3. The worn, lighter middle where people walk: keep, more, or less? Recommendation: keep"
+   ]
+  },
+  {
    "version": "v0.726",
    "date": "2026-12-19",
    "lane": "art2",

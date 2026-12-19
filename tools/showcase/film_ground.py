@@ -11,25 +11,26 @@ SPOTS={'a':((22.5,31.5),[(30,27.5),(23,24.5)],(26,28.2),(200,150)),
        'c':((25.6,11.5),[(29.5,8.6),(34,10.6)],(30,9.6),(200,150)),
        'r':((25.5,24),[(26.2,15),(25.6,21)],(26,19.5),(200,150)),
        'g':((28.5,26.5),[(35.5,23),(39.5,19.5)],(34.5,22.5),(200,150)),
+       't':((21,15.5),[(19,8.5),(24,11)],(21,10.8),(200,150),'town1'),
        'w':((8,36),[(13,33),(6,31.5)],(9.5,33.5),(200,150))}
 async def main(spot,flag):
-  (sx,sy),legs,(fx,fy),(cw,ch)=SPOTS[spot];out=os.environ.get('FILM_OUT','/tmp/grd');os.makedirs(out,exist_ok=True)
+  (sx,sy),legs,(fx,fy),(cw,ch),*ar=SPOTS[spot];area=ar[0] if ar else 'crossroads';out=os.environ.get('FILM_OUT','/tmp/grd');os.makedirs(out,exist_ok=True)  # spot t is in Town 1
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
     pg=await b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.goto('file://'+ROOT+'/index.html?debug&film');await pg.evaluate("()=>{localStorage['ashfen-class']=JSON.stringify('warrior')}")
-    await pg.goto('file://'+ROOT+'/index.html?debug&film&level=9&area=crossroads'+('' if flag else '&ground2=0')+('&road2=0' if flag==1 else ''))  # live since GRD2/ROAD1: 0 old, 1 new ground + old road, 2 both new
+    await pg.goto('file://'+ROOT+'/index.html?debug&film&level=9&area='+area+('' if flag else '&ground2=0')+('&road2=0' if flag==1 else '')+('&cob2' if flag==3 else ''))  # 0 old, 1 new ground + old road, 2 both new (live), 3 + COB1 cobbles
     await pg.wait_for_timeout(1500)
     try: await pg.click('text=Play',timeout=1500)
     except Exception: pass
     await pg.wait_for_timeout(2000)
     n=150;acts=[[4,legs[0]],[80,legs[1]]]
-    js='''([sx,sy,fx,fy,cw,ch,acts,n])=>{const G=__game,P=G.player;simState.busy=true;G.mobs.forEach(m=>{m.dead=true});P.x=sx*16;P.y=sy*16;P.tx=null;
+    js='''([sx,sy,fx,fy,cw,ch,acts,n,zn])=>{const G=__game,P=G.player;if(zn&&G.zone()!==zn)G.enterZone(zn);simState.busy=true;G.mobs.forEach(m=>{m.dead=true});P.x=sx*16;P.y=sy*16;P.tx=null;
       const cv=document.querySelector('canvas'),out=[],dt=1/30,k=document.createElement('canvas');k.width=cw;k.height=ch;const g=k.getContext('2d');g.imageSmoothingEnabled=false;
       for(let i=0;i<n;i++){P.hp=P.maxhp;acts.forEach(([f,[x,y]])=>{if(f===i){P.tx=x*16;P.ty=y*16}});time+=dt;update(dt);floats.length=0;render();
         g.clearRect(0,0,cw,ch);g.drawImage(cv,Math.round((fx*16-cw/2-camX)*S),Math.round((fy*16-ch/2-camY)*S),cw*S,ch*S,0,0,cw,ch);out.push(k.toDataURL())}
       return out}'''
-    shots=await pg.evaluate(js,[sx,sy,fx,fy,cw,ch,acts,n])
+    shots=await pg.evaluate(js,[sx,sy,fx,fy,cw,ch,acts,n,('town' if area=='town1' else None)])
     for i,s in enumerate(shots): open(f'{out}/{spot}{flag}_{i:03d}.png','wb').write(base64.b64decode(s.split(',')[1]))
     print(spot,flag,len(shots),'errors',errs);await b.close()
 asyncio.run(main(sys.argv[1],int(sys.argv[2])))

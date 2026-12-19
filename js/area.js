@@ -562,6 +562,7 @@ function* paintGroundGen(A,g,groundOf){ // pauses after each row of tiles (see B
       d32[py*W+px]=pal[t][cell[((cy>>3)+1)*CW+(cx>>3)+1]]}}yield}
   ground2Px(A,types,at,d32,W,H); // GRD1 draft, ?ground2 only
   g2Road(A,types,at,d32,W,H); // ROAD1 draft, ?ground2&road2 only
+  g2Cob(A,types,at,d32,W,H); // COB1 draft, ?cob2 only (Town 1)
   putPx(g,img);
   if(!readsPixels())A.groundPx=img.data; // the minimap's colours when this browser can't read the canvas back (Firefox privacy)
   return {types:types,at:at}}
@@ -638,7 +639,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       // gravel paths with pebbles, broken flagstone slabs before the door (seams, cracks, the odd missing corner), herb rows.
       else if(gname==='ash'){if(i<2)R(x,y,1,1,AP.ashHi);else if(i===2)R(x,y,2,1,AP.ashDk);else if(i===3&&r1<0.25){R(x,y,3,1,'#1a1a1b');R(x+1,y-1,1,1,'#1a1a1b')}else if(i===4&&r1<0.07)R(x,y,1,1,'#a8502a')}
       else if(gname==='gravel'){if(i<3){R(x,y,2,1,AP.gravHi);R(x,y+1,2,1,AP.gravDk)}else if(i===3)R(x,y,1,1,AP.gravDk)}
-      else if(gname==='flagstone'&&i===0){const sx=(ty%2)?8:0;R(bx,by,16,1,AP.flagLine);R(bx+sx,by,1,16,AP.flagLine);R(bx+1,by+1,6,1,AP.flagHi);
+      else if(gname==='flagstone'&&i===0&&!cobOn(A)){const sx=(ty%2)?8:0;R(bx,by,16,1,AP.flagLine);R(bx+sx,by,1,16,AP.flagLine);R(bx+1,by+1,6,1,AP.flagHi);
         if(r1<0.35){R(bx+4,by+5,1,1,AP.flagLine);R(bx+5,by+6,2,1,AP.flagLine);R(bx+7,by+7,1,2,AP.flagLine)} // a crack
         if(r2<0.18){R(bx+11,by+10,5,6,AP.ashG[1]);R(bx+11,by+10,5,1,AP.flagLine);R(bx+11,by+10,1,6,AP.flagLine);R(bx+13,by+13,1,1,AP.ashHi)}} // a corner gone, ash showing
       else if(gname==='herbs'&&i===0){for(let k=0;k<3;k++){const hx=bx+2+k*5,hy=by+7+((k+tx)%2);R(hx-1,hy+2,5,2,AP.out);R(hx,hy,3,3,AP.herb);R(hx-1,hy+1,1,2,AP.herb);R(hx+3,hy+1,1,2,AP.herb);R(hx,hy,1,1,AP.herbHi);R(hx+1,hy-1,1,1,AP.herbHi);
@@ -3135,6 +3136,42 @@ function ground2Skip(A,x,y){const g=A.g2reg;if(!g)return false;const r=g[y*A.g2W
    Stable: the painter's own hash and noise only (never rng()/rnd()). */
 const ROAD2=GROUND2&&!(typeof location!=='undefined'&&/[?&]road2=0\b/.test(location.search)); // live since ROAD1 take 4 (owner, Dec 19 00:32: "this path looks much better"); ?road2=0 = the old road
 const g2RoadOn=A=>ROAD2&&G2_AREAS.has(A.id);
+/* ---------- COB1 Town 1 cobblestone love pass (Art 2 DRAFT, Dec 19; only with ?cob2, only Town 1's square for now) ----------
+   Owner, Dec 19 00:33: "the same things for the cobblestone too" (after the ground and road passes). Today the square is
+   big flat 16 px slabs on a grid with cracks: it reads as a tiled floor. Technique (pixel cobble tile guides; our palette):
+   1) small, roughly rounded stones (4-7 px wide, 3 rows tall in our 3/4 view) in loose rows, never a grid; each row's joints
+   land in new places; 2) every stone lit from the top-left: a lighter top row, its base colour, and the dark joint under it;
+   3) stones vary a little (greys, a few warm, a few bluish) and wear lighter and smoother where people walk the most;
+   4) at the square's edge the stones thin out: a few missing, dirt and moss in the joints, so it sits in the grass instead
+   of ending on a hard line. Dark overall, like the owner's darker road. Stable: the painter's own hash and noise only. */
+const COB2=typeof location!=='undefined'&&/[?&]cob2\b/.test(location.search);
+const COB_AREAS=new Set(['town1']);
+const cobOn=A=>COB2&&COB_AREAS.has(A.id);
+function g2Cob(A,types,at,d32,W,H){
+  if(!cobOn(A))return;const fi=types.indexOf('flagstone');if(fi<0)return;
+  const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
+  // stone tones: [top, body] per family; joints and dirt separately
+  const TONE=[['#5f5b62','#524e56'],['#5b575d','#4e4a51'],['#635e63','#55515a'],['#605a55','#534d48'],['#575a62','#4a4d55'],['#5d5960','#504c53']].map(t=>t.map(pack));
+  const WORN=[pack('#69656a'),pack('#5c585e')],JOINT=pack('#2f2c31'),JOINT2=pack('#3a373d'),DIRT=[pack('#4b3d30'),pack('#433629')],MOSS=[pack('#2f3a26'),pack('#36432b')];
+  const N=W*H,notF=new Uint8Array(N);for(let i=0;i<N;i++)if(at[i]!==fi)notF[i]=1;
+  const dE=g2Dist(notF,W,H,20);
+  const big=noiseGrid(W+64,H+64,40,861),mid=noiseGrid(W+64,H+64,12,862);
+  const RH=5; // rows of 5 px (4 of stone, 1 of joint); round 2: 3 px rows read as brick, too busy
+  // Each row: joints at random gaps of 6-9 px; stone id = row*1000 + index along the row.
+  const rowCuts=[];for(let r=0;r*RH<H+RH;r++){const cuts=[];let x=-Math.floor(ah(r,7,863)*8);while(x<W+10){cuts.push(x);x+=6+Math.floor(ah(r,x,864)*4)}rowCuts.push(cuts)}
+  for(let y=0;y<H;y++){const r=Math.floor(y/RH),ry=y-r*RH,cuts=rowCuts[r];let ci=0;
+    for(let x=0;x<W;x++){const i=y*W+x;if(notF[i])continue;
+      while(ci+1<cuts.length&&cuts[ci+1]<=x)ci++;const x0=cuts[ci],x1=(cuts[ci+1]||W+10)-1,id=r*1000+ci,sx=x-x0,w=x1-x0;
+      const edge=dE[i],thin=edge<5?(5-edge)/5:0; // 0 inside the square, up to 1 at its edge
+      const h1=ah(id,3,865),h2=ah(id,5,866);
+      if(h1<0.008+thin*thin*0.4){d32[i]=(thin>0.5&&mid(x,y)>0.45?MOSS:DIRT)[(x+y)&1];continue} // a missing stone: rare inside, more at the edge
+      // joints: the row's bottom pixel and the stone's last column; rounded: all four corners belong to the joint
+      const corner=(sx===0||sx===w-1)&&(ry===0||ry===RH-2);
+      if(ry===RH-1||sx===w||corner){d32[i]=(thin>0.3&&mid(x+9,y)>0.55)?MOSS[0]:(h2<0.5?JOINT:JOINT2);continue}
+      const t=TONE[Math.floor(h2*TONE.length)],wear=big(x,y*1.4)>0.62&&thin<0.2;
+      // lit from the top-left: top row light, bottom row a touch darker than the body
+      const c=wear?WORN:t;d32[i]=ry===0?c[0]:ry===RH-2?(c===WORN?WORN[1]:JOINT2===0?c[1]:c[1]):c[1];
+      if(ry===RH-2&&sx>w-3)d32[i]=JOINT2}}}
 function g2Road(A,types,at,d32,W,H){
   if(!g2RoadOn(A))return;const ri=types.indexOf('road'),pi=types.indexOf('dirt_path');if(ri<0&&pi<0)return;
   const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
