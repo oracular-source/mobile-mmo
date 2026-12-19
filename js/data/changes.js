@@ -4,7 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 19',items:[
-    'Brother Iris's room runs smoother on phones: the candles and fires around him no longer slow the game down when someone stands in front of them.',
+    'Brother Iris\'s room runs smoother on phones: the candles and fires around him no longer slow the game down when someone stands in front of them.',
     'Town 1: the blacksmith now smelts blue and pink gear: walk up to him and he gives more dust than breaking it down yourself, plus copper (pinks pay the most). One button smelts every blue and pink in your bags; starred and enchanted gear stays put.',
     'On a computer: right-click or double-click an item to wear it, drag it onto its slot (or off a slot back to your bags), and the item you\'re wearing shows right underneath to compare. Right-click sells while a shop is open.',
     'On a computer, your horse is now on X (was H), and the Mount button shows the key.',
