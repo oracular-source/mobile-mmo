@@ -23742,7 +23742,8 @@
   "note": "Walking up Wolfwood's road just north of the crossroads, flipping between today and the new floor. The road and paths are the same dirt as the crossroads' new road. Beside them the ground is packed earth with scuffs and a few pebbles, and the needles lie in soft patches: darker under the trees, rusty drifts in the open. Same dusk light, nothing brightened. Draft only, one spot. Owner, Dec 19 16:04: the road looks good; add a few more dark patches like the old Wolfwood road had, a tiny bit more lively (next draft).",
   "ask": [
    "1. The needles floor: right direction for Wolfwood? Recommendation: yes"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.772",
@@ -23751,12 +23752,13 @@
   "tag": "Wolfwood forest floor (draft)",
   "file": "v0.765-grd2-wolf-b.gif",
   "title": "DRAFT: Wolfwood needles floor, under the firs",
-  "note": "A close spot under the firs by a mossy patch, flipping between today and the new floor. Thick dark needles round the trunks, rusty drifts of fallen needles, moss in raised cushions with dark hollows between, the odd pine-cone group and a twig, with plain floor in between so it stays calm. At true dusk light the change is subtle on purpose. Draft only.",
+  "note": "A close spot under the firs by a mossy patch, flipping between today and the new floor. Thick dark needles round the trunks, rusty drifts of fallen needles, moss in raised cushions with dark hollows between, the odd pine-cone group and a twig, with plain floor in between so it stays calm. At true dusk light the change is subtle on purpose. Draft only. Owner, Dec 19 16:11: reads as forest floor, not messy; moss good; needles only under the pines, not the bushes; live in all of Wolfwood once he's happy.",
   "ask": [
    "3. Under the firs: does it read as a forest floor, not noise? Recommendation: yes",
    "4. The moss: the new cushions and hollows, or today's speckles? Recommendation: cushions",
    "5. If yes, it goes live in all of Wolfwood (already built for the whole area), then the soft grey edge where the blight creeps in by the dead giant. Recommendation: yes, Wolfwood first"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.772",
