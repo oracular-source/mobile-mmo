@@ -486,6 +486,9 @@ const SPELL_SFX_ON=true;
 // played with the release about 6 dB under it, so spells of one school differ inside a class. Key = ability kind
 // ('root_frost' for frost roots). Heals, buffs, pets and nukes have none. js/audio.js sfxCast.
 const KIND_SFX={
+  // Bard's third note (PASS2): a bright plucked note and its fifth, the next song pulse is stronger
+  note:{vol:0.35,rev:0.12,max:2,gap:0.05,jit:0.02,layers:[{wave:'sine',f0:784,f1:784,drop:0.3,dur:0.26,att:0.005,vol:0.16},
+    {wave:'sine',f0:1175,f1:1175,drop:0.3,dur:0.22,att:0.005,vol:0.09,at:0.09}]},
   // DoT: a slow fizzling hiss that lingers after the hit (it keeps eating at them)
   dot:{vol:0.955,rev:0.06,max:3,gap:0.05,jit:0.04,layers:[{wave:'noise',bp:1800,bp1:1100,fdur:0.45,q:2,dur:0.42,att:0.06,vol:0.25,trem:[14,0.7],at:0.05}]},
   // Lifetap: a backwards pull, swelling up toward you and cut off (the life coming back)

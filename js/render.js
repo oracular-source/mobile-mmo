@@ -1299,6 +1299,14 @@ function flmUncover(){if(!flmSkip.size)return;const A=curArea();
     cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.drawImage(c,0,0,w,h,Math.round((m.x0-camX)*S),Math.round((m.y0-camY)*S),w,h);cx.restore()}}
 const flmIn=(x,y)=>{for(const m of FLM)if(m.hit&&!m.ring&&x>=m.x0&&x<m.x1&&y>=m.y0&&y<m.y1)return true;return false}; // a spark in a covered flame's box goes with that flame
 // Takes the ring's dots somebody stands on out of the list that gets lit. A shadow (half see-through) doesn't count as somebody.
+// PASS2 (owner OK'd Dec 16): the build-up as three small marks floating by your character, lighting up one at a time,
+// each class its own shape: Cleric a star of Grace, Shadow Knight a blood drop, Paladin a shield, Bard a note.
+const PASS_MARK={grace:[0,-1,-1,0,0,0,1,0,0,1],siphon:[0,-1,-1,0,0,0,-1,1,0,1],guard:[-1,-1,0,-1,-1,0,0,0,0,1,-1,1],note:[0,-2,0,-1,0,0,-1,0,-1,1]};
+function passMarks(){const P=C.pass;if(!P||!P.col||!(player.pb>0)||player.dead)return;const pts=PASS_MARK[P.kind];if(!pts)return;
+  const bx=Math.round(player.x)+(player.dir<0?-10:10),by=Math.round(player.y)-21;lx.fillStyle=P.col;
+  for(let i=0;i<P.max;i++){const y=by+i*5+Math.round(Math.sin(time*3+i*1.3)*0.8);lx.globalAlpha=i<player.pb?1:0.22;
+    for(let k=0;k<pts.length;k+=2)lx.fillRect(bx+pts[k],y+pts[k+1],1,1)}
+  lx.globalAlpha=1}
 function ringCover(){for(const m of FLM)if(m.ring&&m.hit)return true;return false}
 // The ring's dots, half-lit, minus whoever stands on them: all on the card (dots into ringDots, the covers cut out of it).
 const ringDots=document.createElement('canvas'),rdg=ringDots.getContext('2d');
@@ -1782,7 +1790,7 @@ function renderFrame(){
   wx.setTransform(1,0,0,1,0,0);wx.globalAlpha=1;wx.globalCompositeOperation='source-over';wx.drawImage(ocv,0,0);wx.drawImage(dark,0,0);wx.globalCompositeOperation='lighter';wx.drawImage(glo,0,0);wx.globalCompositeOperation='source-over';
   layRuns(wcv,runsOff);cx.setTransform(S,0,0,S,0,0);perfSub(3);
   flmCover();drawGlows();flmUncover();perfSub(4); // FL1: the glows, then the flames somebody stands in front of
-  lx.save();lx.translate(-camX,-camY);fxDrawLit();kingHeadDraw(1);soulDraw();perfSub(5);castGlowDraw();auraDraw();perfSub(6);peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
+  lx.save();lx.translate(-camX,-camY);fxDrawLit();kingHeadDraw(1);soulDraw();passMarks();perfSub(5);castGlowDraw();auraDraw();perfSub(6);peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
   perfSub(7);pastHide();perfPart(3);
   cx.setTransform(1,0,0,1,0,0); // back to screen pixels for the crisp text layer
   // Crisp text layer

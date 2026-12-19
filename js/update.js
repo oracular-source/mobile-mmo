@@ -39,15 +39,16 @@ function update(dt){
         // A tapped walk that stops getting anywhere (a mob or pet standing in a gap) ends after half a second instead of walking on the spot.
         player.stuckT=md<pSpeed()*dt*0.2?(player.stuckT||0)+dt:0;if(player.stuckT>0.5){player.tx=null;player.tapGoal=null}}}
     if(player.cast&&(steering||player.tx!==null)){player.cast=null;log('Your spell is interrupted. Stand still to cast.','#ffb37a')}
-    if(player.cast){player.cast.time+=dt;const a=player.cast.a,t=player.cast.t;
+    if(player.cast){player.cast.time+=dt*(player.cast.spd||1); // Cleric's Grace runs the cast clock faster (PASS2)
+      const a=player.cast.a,t=player.cast.t;
       // Keep aiming at an enemy that moves while you cast (CF1, owner Dec 14). A few pixels of slack so you never flicker
       // when it stands straight above or below you. Teammates see it too: your facing is in every position update.
       if(a.tgt&&castAimed(a)&&t&&t.def&&!t.dead&&Math.abs(t.x-player.x)>CAST_SLACK)player.dir=t.x>player.x?1:-1;
-      if(player.cast.time>=a.cast){player.cast=null;
+      if(player.cast.time>=a.cast){const cmx=player.cast.mx;player.cast=null;
         if(a.tgt&&(!t||t.dead)){log('Your target is gone.','#9aa')}
         else if(a.tgt&&dist(player,t)>a.range*1.2){log('Your target moved out of range.','#ff8a80')}
-        else if(a.mana&&player.mp<manaCost(a)){log('Not enough mana.','#ff8a80')}
-        else{player.mp-=manaCost(a);player.cds[a.id]=cdFor(a);applyAbility(a,t)}}}
+        else if(a.mana&&player.mp<manaCost(a)*(cmx||1)){log('Not enough mana.','#ff8a80')}
+        else{player.mp-=manaCost(a)*(cmx||1);player.cds[a.id]=cdFor(a);applyAbility(a,t)}}}
     sfxCastTick(); // sound (js/audio.js): the wind-up follows the cast bar, faded if the cast is cut short
     player.gcd=Math.max(0,player.gcd-dt);
     tickLateHits(dt); // Rogue Stab's second dagger (js/combat.js)
@@ -86,7 +87,8 @@ function update(dt){
     if(player.drainM){const dm=player.drainM.m;if(dm.dead||!(dm.aslow>0)||mobs.indexOf(dm)<0)player.drainM=null;else player.mp=Math.min(maxMP(L),player.mp+maxMP(L)*player.drainM.x*dt)} // Mind Drain
     if(!fight)player.tempo=0; // Battle Tempo starts over each fight
     // Bard songs pulse every 3s while they play: walking, fighting or sitting.
-    if(player.songs&&player.songs.length){player.songNext-=dt;if(player.songNext<=0){player.songNext+=SONG_EVERY;player.songs.forEach(id=>songPulse(ABI[id],1))}}
+    if(player.songs&&player.songs.length){player.songNext-=dt;if(player.songNext<=0){player.songNext+=SONG_EVERY;const np=player.noteUp?C.pass.x:1;player.noteUp=0;player.songs.forEach(id=>songPulse(ABI[id],np))}} // PASS2: every third Slash, the next pulse is stronger
+    if(player.stealT>0)player.stealT-=dt;if(player.pb>0&&time-(player.pbT||0)>PASS_FADE)player.pb=0; // PASS2: build-ups fade out of use
   }
   rangeShow=Math.max(0,rangeShow-dt);
   // Holy ground (Paladin's Consecrate): once a second, heals you if you stand in it and burns undead inside.

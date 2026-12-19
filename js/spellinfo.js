@@ -47,6 +47,7 @@ function spellInfo(a,o){
     if(a.sure)rules.push('Never misses, so it always breaks a cast.');
     if(a.chill)rules.push('Chill: each hit slows the mob '+siPct(MOBX.chill)+' more (up to '+MOBX.chillMax+' stacks, '+siPct(MOBX.chill*MOBX.chillMax)+'), fading '+MOBX.chillT+'s after your last one.');
     if(a.vsRoot)rules.push('Hits '+siPct(a.vsRoot-1)+' harder on an enemy held by roots, '+siPct(a.vsSnare-1)+' harder on a snared one (the bigger one counts).');
+    if(C.pass&&C.pass.main===a.id)rules.push(C.pass.text); // PASS2
     if(C.combo&&C.combo.by.includes(a.id))rules.push('Your next skill is quicker: you wait '+C.combo.gcd+'s after it instead of '+GCD+'s. That skill doesn\'t set it up again.');
     if(a.dash)rules.push('You leap next to the target first (stops at walls).');
     if(a.knock)rules.push('Knocks the mob back '+siTiles(a.knock)+' (not bosses).');

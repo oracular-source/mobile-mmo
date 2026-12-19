@@ -229,6 +229,7 @@ function hurtPlayerNow(m){
   if(player.buffs.stance>0)dmg*=player.stanceX||BUFFX.stance; // Iron Stance (Warrior fork) blocks more
   if(m.chantT>0)dmg*=CHANT.x; // a chanter's song (v0.62)
   if(m.finale)dmg*=FINALE.dmg; // the finale's returning bosses hit softer (v0.79)
+  if(C.pass&&C.pass.kind==='guard'&&player.pb>=C.pass.max){dmg*=C.pass.x;player.pb=0;floatText(player.x,player.y-26,'GUARD','#f2e6b0',0,'small')} // PASS2: three Strikes ready it
   dmg*=weakX(m); // Sap Strength, Judgment, Rebuke, Withering Cloud (forks): the mob hits softer
   dmg=tankMods(dmg);
   if(grounds.some(g=>g.sanct&&Math.hypot(player.x-g.x,player.y-g.y)<=g.r))dmg*=grounds.find(g=>g.sanct).sanct; // Sanctuary (Paladin fork)
@@ -385,7 +386,8 @@ function updatePetOne(dt,second){
     if(pt&&!pt.dead&&pt.state==='chase'&&!(pt.mez>0))pet.target=pt;
     else{const m=mobs.filter(m=>!m.dead&&m.state==='chase'&&!(m.mez>0)&&dist(m,player)<90).sort((a,b)=>dist(a,pet)-dist(b,pet))[0];if(m)pet.target=m;}}
   const t=pet.target;
-  if(t){if(dist(pet,t)>12)pathTo(pet,t.x,t.y,38,dt);else{pet.dir=t.x>pet.x?1:-1;if(pet.atk<=0){pet.atk=(pet.rate||1.8)/(player.buffs.burnout>0?(player.petHaste||1.3):1);burst(t.x,t.y-6,pet.img==='fire'?'#ff9a4a':'#cfc8b2',3);petLunge(pet,t);netPetHit(second?1:0,t,pet.img==='fire'?'#ff9a4a':'#cfc8b2'); // looks only: a lunge here, and the others see it (v0.200)
+  if(t){if(dist(pet,t)>12)pathTo(pet,t.x,t.y,38,dt);else{pet.dir=t.x>pet.x?1:-1;if(pet.atk<=0){if(C.pass&&C.pass.kind==='steal'&&t.aslow>0){player.stealX=Math.min(C.pass.max,((t.aslowX||MOBX.aslow)-1)/2);player.stealT=C.pass.t} // PASS2: the slower it is, the faster your summon
+    pet.atk=(pet.rate||1.8)/(player.buffs.burnout>0?(player.petHaste||1.3):1)/(player.stealT>0?1+(player.stealX||0):1);burst(t.x,t.y-6,pet.img==='fire'?'#ff9a4a':'#cfc8b2',3);petLunge(pet,t);netPetHit(second?1:0,t,pet.img==='fire'?'#ff9a4a':'#cfc8b2'); // looks only: a lunge here, and the others see it (v0.200)
 const pd=pet.dmg*rr(ROLL.pet[0],ROLL.pet[1])*(pet.firstHit||1)*petMult();pet.firstHit=0; /* first hit after a summon (pink trick) */hitMob(t,pd*(1-t.def.armor),'melee',petName(),'pet');
       // Wildfire (Magician fork): during Burnout the pet's hits splash onto mobs near its target.
       if(pet&&player.buffs.burnout>0&&player.petSplash)mobs.filter(o=>o!==t&&!o.dead&&dist(o,t)<=20).forEach(o=>hitMob(o,pd*player.petSplash*(1-o.def.armor),'melee',petName(),'pet'));
@@ -687,11 +689,12 @@ function cast(a,quiet){
   // Using anything but Hide brings you out of hiding (Backstab still gets its stealth bonus).
   const fromHide=hidden();if(a.kind!=='stealth')unhide();
   if(free){player.freeSummon=0;applyAbility(a,t,fromHide);log('Rebirth: your summon comes instantly, at no cost.','#ff9a4a');return true}
-  if(a.cast<=0){player.mp-=manaCost(a);player.cds[a.id]=cdFor(a);
+  const grace=graceTake(a); // PASS2 Cleric
+  if(a.cast<=0){player.mp-=manaCost(a)*(grace?grace.mx:1);player.cds[a.id]=cdFor(a);
     if(a.charges&&!(player.spareT>0)){player.spareT=cdFor(a);player.cds[a.id]=0.6} // Double Hop (Ranger fork): a second hop waits in store
     applyAbility(a,t,fromHide);return true}
   player.tx=null; // cast-time spells stop a tap-to-move walk
-  player.cast={a:a,t:t,time:0};
+  player.cast={a:a,t:t,time:0,spd:grace?grace.spd:1,mx:grace?grace.mx:1};
   return true;
 }
 const castSlot=(i,quiet)=>{const a=ABI[loadout[i]];if(a&&!quiet)player.held=null;return a?cast(a,quiet):false}; // a spell you tap lets Auto go on a held target (autoNext, js/update.js) // empty slots do nothing
@@ -722,6 +725,19 @@ function tickLateHits(dt){if(!lateHits.length)return;
     if(h.swap&&h.t&&!h.t.dead){const o=mobs.filter(m=>m!==h.t&&!m.dead&&m.state==='chase'&&m.hp<h.t.hp&&dist(m,player)<=18+pad(m)).sort((p,q)=>dist(p,player)-dist(q,player))[0];if(o)t=o}
     if(!t||t.dead||!mobs.includes(t)||!hitLands(t,h.a))continue;
     hitMob(t,abVal(h.a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*h.mult,'direct',h.a.name)}}
+// Main-attack passives (PASS2, owner Dec 18: "not too much, but that extra spice and flair"; C.pass in js/data/classes.js).
+// Every one has a hard cap; BAL2 tunes the numbers. player.pb = the build-up (the three marks by your character, js/render.js).
+const PASS_FADE=10; // build-ups fade if you stop using your main attack for this long
+function passHit(a){const P=C.pass;if(!P||a.id!==P.main||!P.max||P.kind==='stack'||P.kind==='steal')return;player.pbT=time;
+  if(P.kind==='note'){player.pb=(player.pb||0)+1;if(player.pb>=P.max){player.pb=0;player.noteUp=1;if(!logMute){songNotes(a,1);sfxKind('note')}}return}
+  const was=player.pb||0;player.pb=Math.min(P.max,was+1);if(player.pb>=P.max&&was<P.max&&!logMute&&P.kind!=='grace')burst(player.x,player.y-14,P.col,6,true)}
+function passMult(a,t){const P=C.pass;if(!P||a.id!==P.main||!t)return 1;
+  if(P.kind==='open')return player.buffs.stance>0?1:P.x;
+  if(P.kind==='far'){const f=Math.max(0,Math.min(1,(dist(player,t)-18)/Math.max(1,a.range-18)));return 1+P.x*f}
+  if(P.kind==='stack'){const ids=new Set();t.dots.forEach(d=>{if(!d.pet)ids.add(d.id)});return 1+P.x*Math.min(P.max,ids.size+(t.aslow>0?1:0))}
+  return 1}
+// Cleric's Grace, spent by a direct heal as it starts: quicker (cast clock runs faster) and cheaper.
+function graceTake(a){const P=C.pass;if(!P||P.kind!=='grace'||a.kind!=='heal'||!(player.pb>0))return null;const n=player.pb;player.pb=0;return {spd:1/Math.max(0.2,1-P.spd*n),mx:1-P.mana*n}}
 function applyAbilityCore(a,t,fromHide){
   animPlayer(a,t); // looks only (js/anim.js): the body's attack or cast pose
   sfxCast(a); // sound (js/audio.js): the spell's school release, at its own pitch (weapon moves and songs: none)
@@ -736,12 +752,14 @@ function applyAbilityCore(a,t,fromHide){
   if(a.tgt&&a.kind!=='taunt'&&!a.sure&&!(a.kind==='backstab'&&fromHide)&&!((a.hits||1)>1)&&rng()<resistChance(t)){
     floatText(t.x,t.y-18,a.melee?'MISS':'RESIST',a.melee?'#cfd6e0':'#c8a0ff');
     log(a.melee?'You miss '+t.def.name+' with '+a.name+'.':cap(t.def.name)+' resists your '+a.name+'!',a.melee?'#9aa':'#c8a0ff',a.melee?'fight':'main');engage(t);return 'miss';}
+  passHit(a); // PASS2: a main attack that lands builds up
   // Ability field interrupt:1 (Wizard's Freeze, owner Nov 29): landing it breaks off the target's cast, like a stun does.
   // A resisted one doesn't. On a guest's copy of a host monster the host breaks the cast (js/net.js authIn, 'brk').
   if(a.interrupt&&t){if(t.mirror)netSend({t:'fx',l:[[t.nid,'brk',1]]});else interruptCast(t)}
   if(a.kind==='nuke'||a.kind==='stun'){
     // Druid (PASS1a, owner Dec 16): Thornlash bites harder on an enemy you hold. The bigger one counts, they don't add up.
     if(a.vsRoot&&t.root>0){mult*=a.vsRoot;if(!logMute){burst(t.x,t.y-6,'#c8f08a',10,true);floatText(t.x+8,t.y-30,'ROOTED','#c8f08a',0,'small')}}else if(a.vsSnare&&t.snare>0)mult*=a.vsSnare;
+    mult*=passMult(a,t); // PASS2: Warrior out of stance, Ranger at range, Shaman per poison
     if(a.dash)dashTo(t); // Monk's Flying Kick: leap in first
     // Crane Kick (Monk fork): the landing stuns every mob around you. Tiger Leap: the kick comes back if this mob dies soon.
     if(a.crane)mobs.filter(m=>!m.dead&&dist(m,player)<=a.craneR+pad(m)).forEach(m=>{m.stun=Math.max(m.stun||0,a.crane*(m.def.boss?0.5:1)*durMult(m));m.mez=0;floatText(m.x,m.y-26,'STUN','#9fb8e0')});
@@ -839,7 +857,8 @@ function applyAbilityCore(a,t,fromHide){
   else if(a.kind==='lifetap'){
     if(boltNew=spellBolt(player,t,a.beam,glowLv(a)))boltNew.tap=1;else beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});burst(t.x,t.y-6,a.beam,6);
     const dmg=Math.max(1,Math.round(abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult));hitMob(t,dmg,'direct',a.name);
-    const h=Math.max(1,Math.round(dmg*(a.tapHeal||LIFETAP_HEAL)*(t.dots.reduce((x,d)=>d.wither?Math.max(x,d.wither):x,1))));player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#b48cff'); // Withering Cloud (SK fork): Siphon heals more off it
+    const blood=C.pass&&C.pass.kind==='siphon'&&a.id==='siphon'&&player.pb>=C.pass.max?(player.pb=0,C.pass.x):1; // PASS2: three Strikes ready it
+    const h=Math.max(1,Math.round(dmg*(a.tapHeal||LIFETAP_HEAL)*blood*(t.dots.reduce((x,d)=>d.wither?Math.max(x,d.wither):x,1))));player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#b48cff'); // Withering Cloud (SK fork): Siphon heals more off it
     // Bone Tap (Necro fork): your skeleton(s) heal too. Twin Tap: a second mob near the target takes half.
     if(a.petTap)[pet,pet2].forEach(p=>{if(p&&!p.charm){const ph=Math.round(h*a.petTap);p.hp=Math.min(p.maxhp,p.hp+ph);floatText(p.x,p.y-20,'+'+ph,'#b48cff')}});
     if(a.twin){const o=mobs.filter(m=>m!==t&&!m.dead&&dist(m,t)<=40).sort((x,y)=>dist(x,t)-dist(y,t))[0];if(o){beams.push({x1:t.x,y1:t.y-6,x2:o.x,y2:o.y-6,t:0,col:a.beam});hitMob(o,dmg*a.twin,'direct',a.name)}}}
