@@ -3,17 +3,52 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.721",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Draft: road pass (crossroads)",
+   "file": "v0.721-road3-a.gif",
+   "title": "DRAFT: Road take 3, the crossing",
+   "note": "Take 3 follows your reference, the 'Brown Pixel Art Dirt with Scattered Stones'. The checker is gone: take 2 picked each shade from a repeating grid, and now the shades come from soft random patches, toned down so they barely show. The grain does the work now: tiny pits all over, each a dark pixel with a lit pixel above it, plus the odd tiny pebble. Ragged grassy edges as before. Same flip, with your passed ground on in both. Draft only. True brightness.",
+   "ask": [
+    "1. Road take 3: is this the look? If yes, it goes live in the crossroads together with the ground, then on the other roads. Recommendation: yes",
+    "2. Grain: right amount, more, or less? Recommendation: keep"
+   ]
+  },
+  {
+   "version": "v0.721",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Draft: road pass (crossroads)",
+   "file": "v0.721-road3-r.gif",
+   "title": "DRAFT: Road take 3, the north road",
+   "note": "The straight road north with the same grain and soft patches. True brightness."
+  },
+  {
+   "version": "v0.721",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Draft: road pass (crossroads)",
+   "file": "v0.721-road3-g.gif",
+   "title": "DRAFT: Road take 3, the path up to Gnawbone",
+   "note": "The path to Gnawbone is the same dirt and grain, tapering off the road. True brightness.",
+   "ask": [
+    "3. The path to Gnawbone as the same dirt as the road: good? Recommendation: yes"
+   ]
+  },
+  {
    "version": "v0.717",
    "date": "2026-12-18",
    "lane": "art2",
    "tag": "Draft: road pass (crossroads)",
    "file": "v0.717-road2-a.gif",
-   "title": "DRAFT: Road take 2, the crossing",
-   "note": "Take 2 has the same flip, 'today' against 'new', with your passed ground on in both. The groove, the cobbles and the stones are gone. Now it's just a normal dirt road with some wear and tear: soft dusty and damp stretches instead of one flat brown, clumps of darker grit, the odd damp hollow and light scuffs, and ragged edges where the grass creeps in. Draft only, the live game is unchanged. Filmed at true brightness.",
+   "title": "DRAFT (take 2): Road take 2, the crossing",
+   "note": "Take 2 has the same flip, 'today' against 'new', with your passed ground on in both. The groove, the cobbles and the stones are gone. Now it's just a normal dirt road with some wear and tear: soft dusty and damp stretches instead of one flat brown, clumps of darker grit, the odd damp hollow and light scuffs, and ragged edges where the grass creeps in. Draft only, the live game is unchanged. Filmed at true brightness. Owner, Dec 18 22:22: better, but too checkery; take 3 follows his reference.",
    "ask": [
     "1. Road take 2: is this the look (plain dirt, a little wear and tear, ragged edges)? If yes, it goes live in the crossroads together with the ground, then on the other roads. Recommendation: yes",
     "2. More or less wear: more dusty and damp patches, fewer, or keep as is? Recommendation: keep"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.717",
@@ -21,8 +56,9 @@
    "lane": "art2",
    "tag": "Draft: road pass (crossroads)",
    "file": "v0.717-road2-r.gif",
-   "title": "DRAFT: Road take 2, the north road",
-   "note": "The straight road north. The old painted rut lines are gone; it's plain worn dirt with soft patches and ragged grassy edges. True brightness."
+   "title": "DRAFT (take 2): Road take 2, the north road",
+   "note": "The straight road north. The old painted rut lines are gone; it's plain worn dirt with soft patches and ragged grassy edges. True brightness.",
+   "answered": true
   },
   {
    "version": "v0.717",
@@ -30,11 +66,12 @@
    "lane": "art2",
    "tag": "Draft: road pass (crossroads)",
    "file": "v0.717-road2-g.gif",
-   "title": "DRAFT: Road take 2, the path up to Gnawbone",
-   "note": "The dirt path from the road up to Gnawbone's pit is now the same dirt as the road, so it reads as the road tapering off into a narrower path rather than a different ground. Its edges are ragged too, but less so, so the narrow path never breaks up. True brightness.",
+   "title": "DRAFT (take 2): Road take 2, the path up to Gnawbone",
+   "note": "The dirt path from the road up to Gnawbone's pit is now the same dirt as the road, so it reads as the road tapering off into a narrower path rather than a different ground. Its edges are ragged too, but less so, so the narrow path never breaks up. True brightness. Owner, Dec 18 22:22: better, but too checkery; take 3 follows his reference.",
    "ask": [
     "3. The path to Gnawbone as the same dirt as the road: good? Recommendation: yes"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.715",
