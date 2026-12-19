@@ -23548,7 +23548,8 @@
   "date": "2026-12-19",
   "lane": "animation",
   "tag": "In the game: Brother Malrec",
-  "note": "The threads strain, two more threads drop and rip a second pair of sleeves out of his back, then he hovers with four. The new orbs drop out of the lower cuffs and grow into the ring, as you passed. The candles still fly in as before (code). There's no puppet drawing for the old candle-reaching arms, so the sleeves just hover while the candles come."
+  "note": "The threads strain, two more threads drop and rip a second pair of sleeves out of his back, then he hovers with four. The new orbs drop out of the lower cuffs and grow into the ring, as you passed. The candles still fly in as before (code). There's no puppet drawing for the old candle-reaching arms, so the sleeves just hover while the candles come.",
+  "passed": true
  },
  {
   "file": "v0.760-malrec8-ring-of-fire.gif",
@@ -23557,7 +23558,8 @@
   "date": "2026-12-19",
   "lane": "animation",
   "tag": "In the game: Brother Malrec",
-  "note": "His sweep with the drafted spin poses: threads taut, cuffs lifting and swaying with the ring. The orbs' paths and timing are the same code as before, so it plays exactly the same."
+  "note": "His sweep with the drafted spin poses: threads taut, cuffs lifting and swaying with the ring. The orbs' paths and timing are the same code as before, so it plays exactly the same.",
+  "passed": true
  },
  {
   "file": "v0.760-malrec8-death-gap.gif",
@@ -23605,5 +23607,17 @@
   "lane": "animation",
   "tag": "In the game: the Bellringer",
   "note": "The same Toll with the scepter-length maul: rattle while the bar fills, straight up, down onto his bell as the ring rolls out."
+ },
+ {
+  "file": "v0.768-malrec8-two-orbs-fast.gif",
+  "title": "IN GAME: Malrec keeps two orbs; faster from half health",
+  "version": "v0.768",
+  "date": "2026-12-19",
+  "lane": "animation",
+  "tag": "In the game: Brother Malrec",
+  "note": "Your note: four orbs got messy with the sleeve shots. Now he only ever has his two. At half health the lower sleeves still rip out and the candles still fly to him, but no new orbs drop. Instead the same two sweep the room quicker: out in 3.4 s and back in 3.1 s (was 4.6 and 4.2), every 13 s (was 17), and they circle him faster at rest. Damage per hit unchanged. Clip: he breaks into four sleeves, then the first fast sweep while you dodge.",
+  "ask": [
+   "6. Two orbs and the faster sweep from half health: right speed? Recommendation: yes, then tune by feel in a playthrough"
+  ]
  }
 ]

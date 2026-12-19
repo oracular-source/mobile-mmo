@@ -1,4 +1,4 @@
-// Brother Malrec's fight (Art 2, Dec 16; the puppet's looks, MALREC7): two coal orbs circle him, he shoots fire from a sleeve and sweeps the room with the orbs; at half health a second pair of sleeves rips out, the room's candles fly to him, and two more orbs drop out of them.
+// Brother Malrec's fight (Art 2, Dec 16; the puppet's looks, MALREC7): two coal orbs circle him, he shoots fire from a sleeve and sweeps the room with the orbs; at half health a second pair of sleeves rips out and the room's candles fly to him, and the same two orbs sweep faster and more often (owner, Dec 19: four orbs got messy).
 'use strict';
 /* Owner, Dec 16: "It breaks into 4, and then ... it creates 2 more orbs. Maybe he takes the fire from the candles"; single
    candlesticks "floating around him"; the sweep "needs to go faster ... too close, too far, alternating"; candles
@@ -16,11 +16,14 @@
 const MFT={ // light balance by feel (owner: "you do a light balance"); his damage numbers are x (8 + 2 x level)
   orbit:27,lap:2.6, // his fires at rest (owner, Dec 18: a little faster, was 3.2)
   sweep:{pull:1.1,out:4.6,back:4.2,far:88,lap:3.4,lap2:2.7,first:8,every:17,r:10,x:0.55,cd:0.9}, // one pair: in, out across the room, back (lap2: faster on the way back)
+  sweep2:{pull:0.9,out:3.4,back:3.1,far:88,lap:2.6,lap2:2.0,first:6,every:13,r:10,x:0.55,cd:0.9}, // owner, Dec 19 02:56: "the 4 balls gets messy ... let's do 2. Make it faster on the later phases": from half health the same pair sweeps the room again, quicker out and back, quicker laps, more often (was 'twin', two pairs)
+  lap2p:1.9, // his fires at rest from half health (lap: 2.6 before it)
   twin:{pull:0.9,dur:11,mid:58,amp:32,beat:5,lap:4.6,lap2:3.8,first:7,every:19}, // two pairs, opposite ways, near and far in turn
   turn:{arms:0.9,lift:1.5,gap:0.18,fly:1.6,orbs:3.3,end:5}, // breaking open at half health, seconds
   candles:{at:[0.44,0.36,0.28,0.2,0.12,0.05],order:[0,3,1,4,2,5],heal:0.025,gap:1.6,run:0.7,up:58,rx:35,ry:10}, // each burns out as his health falls to its mark, its light runs into him and heals him: the last one goes near his death, however long the fight. up, rx, ry: the ring they float in, high over his hood
   wind:{w:0.75}, // the throw: how wide (radians round his circle) the bulge out to you is
   home:[272,99]}; // the middle of the sanctum: he glides there for the sweep, so it fits the room
+const MAL_PAIR2=0; // a second pair of orbs from the lower cuffs at half health (the candle fire flying into them): off since Dec 19 (owner: two orbs only)
 const malSq=r=>0.3+0.32*malEase((r-27)/40);
 function malF(m){return m.mf||(m.mf={t:0,a:[0,0.8],r:[MFT.orbit,31],fire:1,up:1,low:0,h:[[],[],[],[]],p2:-1,mv:null,bt:[],dr:[],cd:0,side:1,bell:0})}
 // The candlesticks of his room (js/area.js 'candlestand'), in the order they fly.
@@ -46,22 +49,22 @@ function malClock(m,dt){
   F.fire+=((m.ent?m.ent.st==='rise'?malEase((m.ent.t-EP.fire[0])/(EP.fire[1]-EP.fire[0])):0:1)-F.fire)*Math.min(1,dt*8);
   if((held||calm)&&F.mv&&!m.mirror){F.mv=null;malTell(m,{k:'stop'});if(held)floatText(m.x,m.y-46,'his fires falter','#cfc8b2')}
   // ---- half health: he breaks open ----
-  if(F.p2<0&&!calm&&!m.ent&&m.hp<=m.maxhp*0.5){F.p2=0;F.mv=null;m.casting=null;F.sc=MFT.twin.first;if(m.mirror&&F.t<1)MFT.candles.at.forEach((h,k)=>{if(m.hp<m.maxhp*h)F.bt[MFT.candles.order[k]]=-9}); // joined late: those are out already
+  if(F.p2<0&&!calm&&!m.ent&&m.hp<=m.maxhp*0.5){F.p2=0;F.mv=null;m.casting=null;F.sc=MFT.sweep2.first;if(m.mirror&&F.t<1)MFT.candles.at.forEach((h,k)=>{if(m.hp<m.maxhp*h)F.bt[MFT.candles.order[k]]=-9}); // joined late: those are out already
     
     log('Cloth tears. A second pair of arms claws its way out of Brother Malrec\'s robe!','#ff8a5a');shake(3,0.6);if(!logMute)sfxMove('dead_rise',m,0.8)}
   if(F.p2>=0){const was=F.p2,T=MFT.turn,C=malCands(m);F.p2+=dt;
     if(was<T.arms&&F.p2>=T.arms){for(let i=0;i<14&&!logMute;i++)parts.push({x:m.x+(i%2?1:-1)*fr(9,14),y:m.y-fr(12,20),vx:(i%2?1:-1)*fr(12,38),vy:-fr(8,34),t:0,life:fr(0.4,0.9),col:['#2a1d22','#43303a','#ff8a3c','#ffd070'][i%4]});shake(3,0.3)}
     C.forEach((o,j)=>{if(!o.up&&F.p2>=T.lift+j*T.gap){malCandSet(o,true);if(j%3===0&&!logMute)sfxMove('candle_wake',{x:o.x*T2+8,y:o.y*T2})}});
-    if(was<T.orbs+0.9&&F.p2>=T.orbs+0.9){burst(m.x-23,m.y-12,'#ffd27a',8);burst(m.x+23,m.y-12,'#ffd27a',8)}
+    
     const H=MFT.candles;if(!m.mirror&&!calm&&F.p2>T.orbs+1){const k=C.findIndex((o,i)=>F.bt[H.order[i]]==null);if(k>=0&&m.hp<=m.maxhp*H.at[k]&&F.p2-(F.bl||0)>=H.gap){F.bl=F.p2;malBurn(m,F,H.order[k]);malTell(m,{k:'burn',a:H.order[k]})}}
     if(!m.mirror)C.forEach((o,j)=>{const at=F.bt[j]+H.run;if(was<at&&F.p2>=at){const n=Math.round(m.maxhp*H.heal);m.hp=Math.min(m.maxhp,m.hp+n);floatText(m.x,m.y-44,'+'+n,'#ffd27a');log('A candle gutters out, and its light runs into Brother Malrec. He heals for '+n+'.','#ffd27a')}})}
   // ---- arms ----
   const pray=m.ent&&m.ent.st==='pray',wantUp=pray?0:m.ent?malEase((m.ent.t-EP.arms[0])/(EP.arms[1]-EP.arms[0])):F.mv&&F.mv.t<malPull(F.mv)?1-malEase(F.mv.t/0.4):1;
   F.up+=(wantUp-F.up)*Math.min(1,dt*14);F.low=F.p2<0?0:F.p2<MFT.turn.arms?0.06*(F.p2>0.3?1:0):Math.min(1,malEase((F.p2-MFT.turn.arms)/0.25));
   // ---- the fires ----
-  let r0=MFT.orbit,r1=31,lap=MFT.lap,low=0;const mv=F.mv;
-  if(mv){mv.t+=dt;const P=malPull(mv),u=mv.t-P,S0=MFT[mv.k],half=mv.k==='sweep'?S0.out:S0.dur*0.5;lap=u<0?1.5:S0.lap+(S0.lap2-S0.lap)*malEase((u-half)/0.8);F.lapN=lap;
-    if(mv.k==='sweep'){const S=MFT.sweep;r0=u<0?27-12*malEase(mv.t/P):u<S.out?15+(S.far-15)*malEase(u/S.out):S.far-(S.far-27)*malEase((u-S.out)/S.back);low=u<0?0:malEase(u/1.2)*malEase((S.out+S.back-u)/1);if(u>S.out+S.back)F.mv=null}
+  let r0=MFT.orbit,r1=31,lap=F.p2>=0?MFT.lap2p:MFT.lap,low=0;const mv=F.mv;
+  if(mv){mv.t+=dt;const P=malPull(mv),u=mv.t-P,S0=MFT[mv.k],half=mv.k!=='twin'?S0.out:S0.dur*0.5;lap=u<0?1.5:S0.lap+(S0.lap2-S0.lap)*malEase((u-half)/0.8);F.lapN=lap;
+    if(mv.k!=='twin'){const S=MFT[mv.k];r0=u<0?27-12*malEase(mv.t/P):u<S.out?15+(S.far-15)*malEase(u/S.out):S.far-(S.far-27)*malEase((u-S.out)/S.back);low=u<0?0:malEase(u/1.2)*malEase((S.out+S.back-u)/1);if(u>S.out+S.back)F.mv=null}
     else{const S=MFT.twin,k=malEase(u/1.2)*malEase((S.dur-u)/1.2),w=Math.sin(2*Math.PI*u/S.beat);r0=u<0?27-8*malEase(mv.t/P):27-8*(1-malEase(u/0.4))+(S.mid-27+S.amp*w)*k;r1=u<0?31-12*malEase(mv.t/P):31-12*(1-malEase(u/0.4))+(S.mid-31-S.amp*w)*k;low=k;if(u>S.dur)F.mv=null}}
   else if(held)lap=9;
   F.r[0]+=(r0-F.r[0])*(mv?1:Math.min(1,dt*5));F.r[1]+=(r1-F.r[1])*(mv?1:Math.min(1,dt*5));F.drop=low;F.a[0]+=2*Math.PI/lap*dt;F.a[1]-=2*Math.PI/lap*dt;
@@ -83,7 +86,7 @@ function malClock(m,dt){
   if(F.swOn&&!sw)F.lk=0;F.swOn=sw;F.lk=sw?1:0;
   F.lash=sw&&e>=tw[1]&&e<tw[1]+tw[2];if(F.lash&&!F.hitB){F.hitB=1;burst(F.ax,F.ay-8,'#ffd27a',6)}else if(!F.lash)F.hitB=0;
   F.sw=sw?e<tw[1]?0.5*Math.pow(e/tw[1],0.85):e<tw[1]+tw[2]?0.5+0.06*(e-tw[1])/tw[2]:0.56+0.44*malEase((e-tw[1]-tw[2])/tw[3]):0; // 0 to 0.5 out to you, 0.5 to 1 on round and back into the ring
-  const n=F.p2>=MFT.turn.orbs?4:2;F.o=[];for(let i=0;i<n;i++)F.o.push(malOrb(m,F,i));
+  const n=2;F.o=[];for(let i=0;i<n;i++)F.o.push(malOrb(m,F,i));
   if(!logMute)F.o.forEach((o,i)=>{const h=F.h[i];h.push([o.x,o.y,o.h,F.t]);while(h.length&&F.t-h[0][3]>0.45)h.shift();}); // where each has been (the puppet's coal orbs shed no sparks: the approved look, round 6)
   if(F.p2>=0)malCands(m).forEach((c,j)=>{if(F.dr[j]||!(F.p2-F.bt[j]>0.55))return;const a=malCandA(m,F,j),w=1.25+0.1*(j%3);F.dr[j]={t:F.t,j:j,x0:m.x+MFT.candles.rx*Math.cos(a),y0:m.y+MFT.candles.ry*Math.sin(a),x:m.x+44*w*Math.cos(a),y:m.y+16+20*Math.sin(a)}}); // burnt out: it drops
   // you: only a fire that is out on its sweep burns (the calm ones are just his)
@@ -105,8 +108,8 @@ function malThink(m,dt){const F=malF(m);
   if(F.mv){if(zoneId==='d2'){const H=MFT.home,dx=H[0]-m.x,dy=H[1]-m.y,d=Math.hypot(dx,dy),s=Math.min(d,95*dt);if(d>0.5){m.x+=dx/d*s;m.y+=dy/d*s}}return true}
   if(F.p2>=0&&F.p2<MFT.turn.end)return true; // breaking open: he stands there, and you can hit him all the while
   if(m.casting)return false;
-  const two=F.p2>=0,S=two?MFT.twin:MFT.sweep,near=foeDist(m)<150;F.sc=(F.sc===undefined?S.first:F.sc)-dt;
-  if(F.sc<=0&&near){F.sc=S.every;const k=two?'twin':'sweep';malStart(m,k);malTell(m,{k:k});return true}
+  const two=F.p2>=0,S=two?MFT.sweep2:MFT.sweep,near=foeDist(m)<150;F.sc=(F.sc===undefined?S.first:F.sc)-dt;
+  if(F.sc<=0&&near){F.sc=S.every;const k=two?'sweep2':'sweep';malStart(m,k);malTell(m,{k:k});return true}
   return false}
 
 /* ---------- drawing ---------- */
@@ -125,7 +128,8 @@ function malrecFrame(m,moving){if(m.def.img!=='malrec')return null;const F=malF(
     sw=m.swT>0,wi=!F.mv&&m.near>0&&m.atk>0&&m.atk<tw[0]&&m.aimX!==undefined&&!m.casting;
   let k='idle'+S,i=Math.floor((time+n*0.37)/0.11)%12;
   if(!wi&&!sw)F.csOn=0;
-  if(F.p2>=0&&F.p2<T.orbs+0.95&&(F.p2<T.arms+0.32||F.p2>=T.orbs+0.2)){const u=F.p2;
+  if(F.p2>=0&&F.p2<T.arms+0.32){ // (the lower cuffs no longer drop a second pair of orbs: owner, Dec 19)
+    const u=F.p2;
     if(u<T.arms){k='strain';i=u<0.27?Math.floor(u/0.09):1+Math.floor((u-0.27)/0.09)%2}
     else if(u<T.arms+0.32){k='rip';i=Math.floor((u-T.arms)/0.08)}
     else{k='emerge';i=u<T.orbs+0.5?Math.floor((u-T.orbs-0.2)/0.1):3+Math.floor((u-T.orbs-0.5)/0.09)}}
@@ -160,7 +164,7 @@ function malDrawLit(){mobs.forEach(m=>{if(m.dead||m.def.img!=='malrec'||!m.mf)re
       px(X-1,Y-9,3,10,'#0b0a0f',bk);px(X-2,Y,5,3,'#0b0a0f',bk);px(X,Y-8,1,8,'#e8e0c8',bk);px(X-1,Y+1,3,1,'#c9a227',bk);
       px(X,Y-11,1,2,'#ffd070',bk);px(X+(fl?0:0),Y-12-(fl||C.hot?1:0),1,1,'#fff6d8',bk);if(C.hot){px(X-1,Y-13,3,3,'#fff6d8',bk);px(X,Y-15,1,2,'#ffd070',bk)}
       if(C.v!=null)for(let q=0;q<16;q++){const z=malEase((C.v-q*0.018)/0.42);if(z>0&&z<1){const ex=m.x,ey=m.y-39,w=Math.max(1,Math.round((1-q/16)*3*(1-z*0.5)));lx.fillStyle=q<3?'#fff6d8':q<9?'#ffd070':'#ff8a3c';lx.fillRect(Math.round(X+(ex-X)*z-w/2),Math.round(Y-11+(ey-Y+11)*z-9*Math.sin(z*Math.PI)),w,w)}} // its flame drawn out in one thread, into the top of his hood
-      if(F.p2>T.orbs&&F.p2<T.orbs+1)for(let q=0;q<5;q++){const z=malEase((F.p2-T.orbs-q*0.08)/0.6),tx=m.x+(j%2?25:-25);if(z>0&&z<1){lx.fillStyle=q%2?'#fff6d8':'#ff8a3c';lx.fillRect(Math.round(X+(tx-X)*z),Math.round(Y-10+(m.y-7-Y+10)*z-6*Math.sin(z*Math.PI)),2,1)}}}})}); // and into the two new fires
+      if(MAL_PAIR2&&F.p2>T.orbs&&F.p2<T.orbs+1)for(let q=0;q<5;q++){const z=malEase((F.p2-T.orbs-q*0.08)/0.6),tx=m.x+(j%2?25:-25);if(z>0&&z<1){lx.fillStyle=q%2?'#fff6d8':'#ff8a3c';lx.fillRect(Math.round(X+(tx-X)*z),Math.round(Y-10+(m.y-7-Y+10)*z-6*Math.sin(z*Math.PI)),2,1)}}}})}); // and into the two new fires
   // the coal orbs (pictures, js/malrec.js): full size, or growing as they drop out of a cuff; one behind him is hidden by his body
   if(F.fire>0.05&&F.o)F.o.forEach((o,i)=>{if(i>1&&F.p2<T.orbs+0.5)return;const rad=i<2?(m.ent&&F.fire<0.999?Math.round(3+4*F.fire):7):Math.round(3+4*malEase((F.p2-T.orbs-0.5)/0.45)),
     bk=o.y<m.y&&Math.abs(o.x-m.x)<48;items.push({y:o.y,f:()=>malPaintIm(m,malOrbIm(rad,Math.floor(time*9)+i*21),o.x,o.y-o.h,bk)})});

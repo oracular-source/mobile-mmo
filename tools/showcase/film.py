@@ -345,8 +345,10 @@ SETUP['maltwo']=_DODGE+("up();m.x=272;m.y=99;P.x=278;P.y=124;m.bolt=99;m.maxhp=9
   "each(f=>{P.target=m;if(f===24)m.hp=m.maxhp*0.499;if(f>190)m.hp=Math.max(m.maxhp*0.04,m.hp-m.maxhp*0.00085);const mv=m.mf&&m.mf.mv;if(mv&&mv.t>0.5)DODGE(f);else if(dist(P,m)>27){if(f%8===0){P.tx=m.x+5;P.ty=m.y+24}}else{P.tx=null;if(f%40===10){P.gcd=0;P.cds.strike=0;cast(ABI.strike,true)}}});")
 SETUP['maldie']=_DODGE+"up();m.x=272;m.y=99;P.x=290;P.y=122;m.bolt=99;m.hp=m.maxhp*0.49;W.pre=170;W.n=210;W.focus={x:272,y:92};W.crop=[210,124];W.acts=[[25,()=>killMob(m)]];"
 # malfire: his fires close up: at rest, thrown by each arm in turn, the start of the sweep.
+# Owner, Dec 19 02:56: two orbs only; from half health the same pair sweeps faster and more often (sweep2). Break, then the first fast sweep.
+SETUP['malsweep2']=_DODGE+"up();m.x=272;m.y=99;P.x=286;P.y=126;m.bolt=99;m.hp=m.maxhp*0.49;W.pre=175;W.focus={x:272,y:100};W.crop=[230,160];W.n=300;P.target=null;each(f=>DODGE(f));"
 SETUP['malfire']=_DODGE+"up();m.x=272;m.y=99;P.x=286;P.y=126;malF(m).sc=4;m.bolt=99;m.wakes=2;W.focus={x:272,y:94};W.crop=[170,120];W.n=260;P.target=null;each(f=>DODGE(f));"
-for _k in ('malfire','malpray','malone','malbreak','maltwo','maldie'): AREA[_k]='dungeon1_f2'; CLASS[_k]='warrior'; VIEW[_k]=(1200,1500,1)
+for _k in ('malfire','malsweep2','malpray','malone','malbreak','maltwo','maldie'): AREA[_k]='dungeon1_f2'; CLASS[_k]='warrior'; VIEW[_k]=(1200,1500,1)
 # The chapel cult's new looks in the game (Art 2, Dec 16). cultline: all six idling in the chapel; cultfight: a real camp against a Warrior;
 # tallow: Brother Tallow, Ember Brand under you, a wisp born from his hands, his Ember Bolt as you step off, his death. cultcheck: every picture of every one, for checking.
 _chap="P.tx=null;W.god=1;{const _A=curArea();AREA_TINT[_A.tint]=Object.assign({},AREA_TINT[_A.tint],{amb:0.78})}"  # lifted a little so the looks read
