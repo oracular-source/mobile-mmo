@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 19',items:[
+    'New headstones in the Sunken Graveyard and the monks\' plot by the chapel: round slabs with a carved cross, stone crosses, tall slabs that lean, and low markers, with moss, lichen and rain streaks. The graveyard\'s dead grass has the new ground too: dark sodden patches, a last sickly green and pale straw, and the grass and road outside its fence match the crossroads.',
     'The Drowned Prior no longer has a dark box of water drawn across his robe while he stands in his flood.',
     'Every class\'s main attack now carries a little extra, automatically, no new buttons. Warrior: Strike hits 15% harder out of Defensive Stance.',
     'Cleric: each Smite that lands builds Grace (up to 3, gold marks by your character); your next heal casts quicker and costs less.',

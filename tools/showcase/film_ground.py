@@ -13,6 +13,8 @@ SPOTS={'a':((22.5,31.5),[(30,27.5),(23,24.5)],(26,28.2),(200,150)),
        'g':((28.5,26.5),[(35.5,23),(39.5,19.5)],(34.5,22.5),(200,150)),
        't':((21,15.5),[(19,8.5),(24,11)],(21,10.8),(200,150),'town1'),
        'k':((20.5,11),[(24,7.5),(21,9)],(23,7.5),(200,150),'town1'),  # the bank's forecourt
+       'y':((24.5,24),[(38,20.5),(30,22.5)],(31,21.8),(200,150),'graveyard'),  # GRD2/HS2: the grave rows
+       'z':((2,26),[(8,31.5),(4,23)],(5.5,27.5),(200,150),'graveyard'),         # GRD2: the green grass and road by the west gate
        'w':((8,36),[(13,33),(6,31.5)],(9.5,33.5),(200,150))}
 async def main(spot,flag):
   (sx,sy),legs,(fx,fy),(cw,ch),*ar=SPOTS[spot];area=ar[0] if ar else 'crossroads';out=os.environ.get('FILM_OUT','/tmp/grd');os.makedirs(out,exist_ok=True)  # spot t is in Town 1
@@ -26,12 +28,12 @@ async def main(spot,flag):
     except Exception: pass
     await pg.wait_for_timeout(2000)
     n=150;acts=[[4,legs[0]],[80,legs[1]]]
-    js='''([sx,sy,fx,fy,cw,ch,acts,n,zn])=>{const G=__game,P=G.player;if(zn&&G.zone()!==zn)G.enterZone(zn);simState.busy=true;G.mobs.forEach(m=>{m.dead=true});P.x=sx*16;P.y=sy*16;P.tx=null;
+    js='''([sx,sy,fx,fy,cw,ch,acts,n,zn])=>{const G=__game,P=G.player;if(zn){zn=ZONE_OF[zn]||zn;if(G.zone()!==zn)G.enterZone(zn)}simState.busy=true;G.mobs.forEach(m=>{m.dead=true});P.x=sx*16;P.y=sy*16;P.tx=null;
       const cv=document.querySelector('canvas'),out=[],dt=1/30,k=document.createElement('canvas');k.width=cw;k.height=ch;const g=k.getContext('2d');g.imageSmoothingEnabled=false;
       for(let i=0;i<n;i++){P.hp=P.maxhp;acts.forEach(([f,[x,y]])=>{if(f===i){P.tx=x*16;P.ty=y*16}});time+=dt;update(dt);floats.length=0;render();
         g.clearRect(0,0,cw,ch);g.drawImage(cv,Math.round((fx*16-cw/2-camX)*S),Math.round((fy*16-ch/2-camY)*S),cw*S,ch*S,0,0,cw,ch);out.push(k.toDataURL())}
       return out}'''
-    shots=await pg.evaluate(js,[sx,sy,fx,fy,cw,ch,acts,n,('town' if area=='town1' else None)])
+    shots=await pg.evaluate(js,[sx,sy,fx,fy,cw,ch,acts,n,(None if area=='crossroads' else area)])
     for i,s in enumerate(shots): open(f'{out}/{spot}{flag}_{i:03d}.png','wb').write(base64.b64decode(s.split(',')[1]))
     print(spot,flag,len(shots),'errors',errs);await b.close()
 asyncio.run(main(sys.argv[1],int(sys.argv[2])))

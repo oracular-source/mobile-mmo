@@ -3,6 +3,30 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.748",
+   "date": "2026-12-19",
+   "lane": "art2",
+   "tag": "Graveyard ground and headstones, live",
+   "file": "v0.742-grd2-graveyard-y.gif",
+   "title": "LIVE: the Sunken Graveyard, the new headstones and the dead ground",
+   "note": "Live now. The headstones you passed are in the game: round slabs with a carved cross, stone crosses, tall slabs that lean, and low markers, each with moss, lichen and the odd rain streak. They're in the graveyard and in the monks' plot at the chapel. The one open grave's little headstone is drawn the same way now. The dead grass inside the fence gets the crossroads ground pass in its own dead colours: dark, sodden patches, a last sickly green in clumps, dull moss and pale straw where it's dry. There are no flowers or clover, because the graveyard stays dead inside its fence. The flip only swaps the ground (the headstones are new in both). True brightness.",
+   "ask": [
+    "1. These are the graveyard's dead-grass patches as they are now. Your 01:25 note (darker soil and grass, eased in from the crossroads) is the next pilot, on the border. Anything here to change besides that? Recommendation: no, go to the pilot"
+   ]
+  },
+  {
+   "version": "v0.748",
+   "date": "2026-12-19",
+   "lane": "art2",
+   "tag": "Graveyard ground and headstones, live",
+   "file": "v0.742-grd2-graveyard-z.gif",
+   "title": "LIVE: outside the graveyard fence, the green grass and the road",
+   "note": "Live now. The green grass outside the fence and the road down the west side get the same new ground and road as the crossroads, so walking between the two areas feels like one place. A worn dirt patch sits by the gravedigger's door where he stands. True brightness.",
+   "ask": [
+    "2. After the graveyard pilot, Wolfwood is next. Its floor is almost all pine needles, moss and grey blight, with very little grass, so it needs its own needles look. I'd pilot one spot by the crossroads road first. OK? Recommendation: yes"
+   ]
+  },
+  {
    "version": "v0.739",
    "date": "2026-12-19",
    "lane": "art2",

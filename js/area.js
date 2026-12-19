@@ -605,7 +605,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
     const gname=groundOf(tx,ty),bx=tx*T,by=ty*T;
     const R0=R;{const R=(x,y,w,h,col)=>{if(w>2||h>4||egAt(x,y)===gname)R0(x,y,w,h,col)}; // a tuft only where its own ground shows
     for(let i=0;i<6;i++){const r1=ah(tx,ty,10+i),r2=ah(tx,ty,30+i),x=bx+Math.floor(r1*15),y=by+Math.floor(r2*15);
-      if(gname==='dead_grass'){if(i<3){R(x,y,1,2,AP.dgTuft);if(i===0)R(x+1,y+1,1,1,AP.dgTuft)}else if(i===3&&r1<0.4)R(x,y,1,1,AP.dgDot)
+      if(gname==='dead_grass'){if(ground2Skip(A,x,y)){}else if(i<3){R(x,y,1,2,AP.dgTuft);if(i===0)R(x+1,y+1,1,1,AP.dgTuft)}else if(i===3&&r1<0.4)R(x,y,1,1,AP.dgDot)
         // Heart pass (v0.49): fallen leaves, a dry twig now and then, a pale pebble
         else if(i===4&&r1<0.2){R(x,y,2,1,'#4a3424');R(x+1,y-1,1,1,'#5a3e28')}else if(i===5&&r1<0.06){R(x,y,3,1,AP.trunkHi);R(x+2,y-1,1,1,AP.trunkHi)}else if(i===5&&r1<0.1)R(x,y,1,1,AP.stone)}
       else if(gname==='grass'){if(i<4&&!ground2Skip(A,x,y)){R(x,y,1,2,i%2?AP.ggTuft:AP.ggTuft2);if(i===1)R(x+1,y,1,1,AP.ggTuft)}}
@@ -1102,31 +1102,91 @@ function drawBush(R,bx,by,dead,r){
   if(dead){const c=AP.twig;[[3,12,7,6],[8,12,6,5],[12,12,14,7],[8,12,9,4]].forEach(([x0,y0,x1,y1])=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let i=0;i<=n;i++)R(bx+Math.round(x0+(x1-x0)*i/n),by+Math.round(y0+(y1-y0)*i/n),1,1,i<2?AP.trunk:c)});return}
   for(let y=-5;y<=4;y++)for(let x=-7;x<=7;x++){const d=x*x/49+y*y/25;if(d>1)continue;R(bx+8+x,by+10+y,1,1,d>0.75?AP.out:(x+y<-3?AP.leafHi:AP.leaf))}
 }
+// HS2 (owner, Dec 18 21:26: "headstones look fantastic"): the ED1c headstone set, four kinds drawn from grids (round slab on
+// a plinth, stone cross, tall leaning slab, low marker); recipe in docs/area-rules.md "Headstone pilot". Was tools/drafts/ed1c_headstones.js.
+const HS_GRIDS=[
+ [ // 0 round-topped slab on a plinth, a carved cross and two worn lines
+  '................',
+  '.....kkkkkk.....',
+  '....khhhhssk....',
+  '...khsMmsssdk...',
+  '...khsmDsssdk...',
+  '...khsDDDssdk...',
+  '...khssDsssdk...',
+  '...khsssssDdk...',
+  '...khsDDDDsdk...',
+  '...khssssssdk...',
+  '...khsDDDssdk...',
+  '...khlsssssdk...',
+  '..kkkkkkkkkkkk..',
+  '..kMmddddddDDk..',
+  '..keEeeeeeeeek..',
+  '...kkkkkkkkkk...'],
+ [ // 1 a stone cross on a stepped base, moss on the arms
+  '.......kkk......',
+  '......khsdk.....',
+  '......khsdk.....',
+  '...kkkkhsdkkkk..',
+  '...kMmhhssssdk..',
+  '...khsssssDsdk..',
+  '...kkkkhsdkkkk..',
+  '......khsdk.....',
+  '......khsdk.....',
+  '......khDdk.....',
+  '.....kkhsdkk....',
+  '....khhhhhssk...',
+  '...kkdddddddkk..',
+  '...kdddddddDDk..',
+  '...kmeeeeeEeek..',
+  '....kkkkkkkkk...'],
+ [ // 2 a tall square slab, leaning, cracked down the face, a corner knocked off (the lean is added when drawn)
+  '...kkkkkkk......',
+  '...khhhhhkk.....',
+  '...khssDsdk.....',
+  '...khssDsdk.....',
+  '...khsDhsdk.....',
+  '...khsDssdk.....',
+  '...khssDsdk.....',
+  '...khlsDhdk.....',
+  '...khsssDdk.....',
+  '...khsssDdk.....',
+  '...khssssdk.....',
+  '...kmssssdk.....',
+  '..kkkkkkkkkkk...',
+  '..keEeeeeeeek...',
+  '..kgeeeeeeegk...',
+  '...kkkkkkkkk....'],
+ [ // 3 a small low marker, its lit top face showing (3/4 view), a worn plate, dead flowers
+  '................',
+  '................',
+  '................',
+  '................',
+  '................',
+  '................',
+  '....kkkkkkkk....',
+  '...khhhhhhhsk...',
+  '...kMmhhhhssk...',
+  '...kssssssssk...',
+  '...ksDDDDDsdk...',
+  '...kslssssddk...',
+  '..kkkkkkkkkkkk..',
+  '..keeeEeeeeeek..',
+  '..kgeeeeeeeegk..',
+  '...kkkkkkkkkk...']];
+const HS_COL={k:'#0b0a0f',h:'#9a93a0',s:'#6b6470',d:'#4d4752',D:'#3a3343',m:'#4d6640',M:'#6a8a50',l:'#a8a48a',g:'#3e5434',e:'#3b3128',E:'#4e4132'};
 function drawGrave(R,bx,by,r,tx,ty){
-  // Headstone on a low mound. Five shapes, and every stone weathers on its own (Heart pass, v0.49): some lean, some are
-  // chipped, cracked or broken off, moss sits on the tops and at the foot, pale lichen spots the faces, and now and then
-  // someone has left flowers that have long since died.
-  const a=ah(tx,ty,70),b=ah(tx,ty,71),c=ah(tx,ty,72),d=ah(tx,ty,73),e=ah(tx,ty,74);
-  R(bx+3,by+12,10,3,AP.dirt);R(bx+3,by+12,10,1,AP.dirtHi);R(bx+2,by+15,12,1,'rgba(0,0,0,0.35)');
-  const lean=a<0.2?-1:a>0.84?1:0;
-  // A leaning stone: its upper rows shift one pixel over, the top rows two, as if the ground gave way on one side.
-  const S=(x,y,w,h,col)=>{for(let j=0;j<h;j++){const yy=y+j,sh=lean*((yy<by+4)?2:(yy<by+8)?1:0);R(bx+x+sh,yy,w,1,col)}};
-  const P=(x,y,w,h,col)=>S(x,by+y,w,h,col),k=r<0.12?4:Math.floor((r-0.12)/0.88*4); // about 1 in 8 is broken
-  let top; // where moss settles: [x,y,w] on the top edge
-  if(k===0){P(4,2,8,11,AP.out);P(5,1,6,1,AP.out);P(5,2,6,10,AP.stone);P(5,2,2,9,AP.stoneHi);P(10,3,1,9,AP.stoneDk);P(7,5,2,1,AP.stoneDk);P(7,7,3,1,AP.stoneDk);top=[5,2,4]}
-  else if(k===1){P(6,0,4,13,AP.out);P(3,3,10,4,AP.out);P(7,1,2,11,AP.stone);P(4,4,8,2,AP.stone);P(7,1,1,10,AP.stoneHi);P(4,4,3,1,AP.stoneHi);top=[4,4,3]}
-  else if(k===2){P(3,5,10,8,AP.out);P(4,6,8,6,AP.stone);P(4,6,8,1,AP.stoneHi);P(4,6,1,6,AP.stoneHi);P(11,7,1,5,AP.stoneDk);P(6,8,4,1,AP.stoneDk);top=[4,6,5]}
-  else if(k===3){ // round-topped stone
-    P(6,0,4,1,AP.out);P(5,1,6,1,AP.out);P(4,2,8,11,AP.out);P(6,1,4,1,AP.stone);P(5,2,6,10,AP.stone);P(5,2,2,9,AP.stoneHi);P(10,3,1,9,AP.stoneDk);P(6,4,4,1,AP.stoneDk);P(7,6,2,1,AP.stoneDk);top=[6,1,3]}
-  else{ // snapped off, the top half lying in the grass beside it
-    P(4,6,8,7,AP.out);P(5,7,6,5,AP.stone);P(5,7,2,5,AP.stoneHi);P(10,7,1,5,AP.stoneDk);P(7,6,2,1,AP.out);P(9,6,1,1,AP.stone);P(5,6,1,1,AP.stone);
-    R(bx+10,by+11,6,4,AP.out);R(bx+11,by+12,4,2,AP.stoneDk);R(bx+11,by+12,4,1,AP.stone);top=[5,7,3]}
-  if(b<0.5)P(top[0],top[1],top[2],1,b<0.2?'#5f7a4a':AP.moss); // moss on the top edge
-  if(c<0.55){R(bx+4+Math.floor(c*6),by+12,3,1,AP.moss);R(bx+5+Math.floor(c*6),by+11,1,1,'#3e5434')} // moss at the foot
-  if(d<0.45&&k!==1){P(6+Math.floor(d*6),5+Math.floor(e*4),1,1,'#a8a48a');if(d<0.2)P(7+Math.floor(d*8),8,2,1,'#8f8c76')} // pale lichen
-  if(b>0.78&&k!==1&&k!==4){P(8,3,1,2,AP.stoneDk2);P(9,5,1,2,AP.stoneDk2);P(8,7,1,1,AP.stoneDk2)} // a crack down the face
-  if(c>0.82&&(k===0||k===2))P(k===0?10:11,k===0?2:5,1,1,AP.out); // a chipped corner
-  if(e>0.9){R(bx+4,by+12,1,2,'#4a5a3a');R(bx+6,by+12,1,2,'#4a5a3a');R(bx+3,by+11,2,1,'#7a5a62');R(bx+6,by+11,2,1,'#8a6a4a')} // dead flowers left on the mound
+  const a=ah(tx,ty,70),b=ah(tx,ty,71),c=ah(tx,ty,72),k=r<0.3?0:r<0.55?1:r<0.8?2:3,G=HS_GRIDS[k];
+  const lean=k===2?(a<0.5?-1:1):(a<0.15?-1:a>0.88?1:0); // the tall slab always leans; now and then another does too
+  const jit=c<0.2?-1:c>0.8?1:0; // a pixel off the line now and then: set by hand, not by a ruler
+  R(bx+2+jit,by+15,12,1,'rgba(0,0,0,0.35)');
+  G.forEach((row,y)=>{const sh=(y<12?lean*(y<3?2:y<7?1:0):0)+jit;
+    for(let x=0;x<16;x++){let ch=row[x];if(ch==='.')continue;
+      if(k===2&&lean>0&&y<3&&x>=8)continue; // knocked-off corner on the side it leans to
+      if((ch==='m'||ch==='M')&&b<0.25)ch=ch==='m'?'s':'h'; // not every stone has moss
+      if(ch==='l'&&c<0.4)ch='s';
+      R(bx+x+sh,by+y,1,1,HS_COL[ch])}});
+  if(b>0.6&&k!==3){R(bx+9+(k===1?-1:0),by+4+(k===1?3:0),1,3,'#433d4a')} // a rain streak down the face
+  if(c>0.85){R(bx+4,by+13,1,1,'#7a5a62');R(bx+6,by+13,1,1,'#8a6a4a');R(bx+5,by+12,1,1,'#4a5a3a')} // dead flowers left at the foot
 }
 // ED1b (audit: they read as flat black boxes): drawn like the gravedigger's half-dug grave, one tile wide.
 // ED1c (owner, Dec 18: "make them look like an open grave, but a little better"): what makes it read at phone zoom, from
@@ -1138,11 +1198,14 @@ function drawDug(R,bx,by,r){
   const FD='#5e4a34',FH='#7c6442',FL='#9a805a',FK='#2e241a',FE='#3e3124',PIT='#070606';
   const lean=r<0.5?1:0; // some headstones have tipped back, away from the hole
   [[0,15],[13,0],[15,5],[0,4]].forEach(([x,y],i)=>R(bx+x,by+y,i%2?1:2,1,i%2?FD:FE)); // dirt kicked about on the grass
-  // the headstone at its head: round-topped, its foot hidden behind the pit's far rim
-  R(bx+4+lean,by,5,1,AP.out);R(bx+3+lean,by+1,7,2,AP.out);R(bx+3,by+3,7,4,AP.out);
-  R(bx+5+lean,by,3,1,AP.stone);R(bx+4+lean,by+1,5,2,AP.stone);R(bx+4,by+3,5,3,AP.stone);
-  R(bx+4+lean,by+1,1,2,AP.stoneHi);R(bx+4,by+3,1,3,AP.stoneHi);R(bx+8,by+3,1,3,AP.stoneDk);R(bx+5,by+3,3,1,AP.stoneDk);R(bx+6,by+4,1,1,AP.stoneDk2);
-  if(r>0.3)R(bx+4+lean,by+1,2,1,AP.moss);
+  // the headstone at its head (HS2: the same look as the new headstone set): round-topped, 1 px lit top and left edge, darker
+  // right side, a carved cross, moss on the shoulder; its foot hidden behind the pit's far rim. Tips back on some.
+  const H=HS_COL,L=lean;
+  R(bx+5+L,by,4,1,H.k);R(bx+4+L,by+1,6,2,H.k);R(bx+3,by+3,8,4,H.k);
+  R(bx+5+L,by+1,3,1,H.h);R(bx+8+L,by+1,1,1,H.s);R(bx+5+L,by+2,4,1,H.s);R(bx+4,by+3,6,3,H.s);
+  R(bx+4,by+3,1,3,H.h);R(bx+5+L,by+2,1,1,H.h);R(bx+9,by+3,1,3,H.d);R(bx+8+L,by+2,1,1,H.d);
+  R(bx+6,by+3,1,3,H.D);R(bx+5,by+4,3,1,H.D); // the carved cross
+  if(r>0.3){R(bx+5+L,by+1,2,1,H.M);R(bx+7+L,by+1,1,1,H.m)}
   // the pit: black depth framed by a ragged dark edge (no box corners), the far wall lit in raw earth (3/4 view)
   R(bx+1,by+6,10,10,AP.out);R(bx,by+7,1,7,AP.out);R(bx+11,by+7,1,7,AP.out);
   R(bx+1,by+7,10,1,FL);R(bx+4,by+7,1,1,FH);R(bx+8,by+7,2,1,FH); // the cut edge, catching the light
@@ -3045,10 +3108,15 @@ function* hb2RefineGen(A){
       worn to bare dirt where feet go (along the roads, round the campfire, a trodden shortcut or two).
    Stable: every roll is the painter's own hash (ah/noiseGrid), never rng() or rnd(), so spawns and the sim don't move. */
 const GROUND2=!(typeof location!=='undefined'&&/[?&]ground2=0\b/.test(location.search)); // live in G2_AREAS since GRD2 (owner passed it Dec 18 21:27); ?ground2=0 = the old ground
-const G2_AREAS=new Set(['crossroads','town1']); // town1 with COB1 (owner, Dec 19 01:10)
+const G2_AREAS=new Set(['crossroads','town1','graveyard']); // town1 with COB1 (owner, Dec 19 01:10); graveyard GRD2 step 2 (Dec 19, with HS2)
 // Grass looks, each four tones that stand in for the four normal grass tones (AP.gg), so the old 8 x 8 patch pattern shows through.
 const G2P={damp:['#1d2a21','#1e2b22','#202d23','#1f2b21'],lush:['#293822','#2a3a23','#2c3c24','#2a3922'],dry:['#313220','#333421','#353622','#323320'],
   worn:['#3a3527','#3b3628','#3d3829','#3a3627'],bare:['#463b2d','#473c2e','#493e2f','#463b2d'],moss:['#273d1f','#283e20','#2a4021','#283e1f']};
+// GRD2 step 2, the graveyard: dead grass gets the same patches in its own dead tones (stand-ins for AP.dg): sodden and dark by
+// the water, a last sickly green in clumps, dull moss, pale straw where it's dry; worn and bare dirt are the same as the live
+// grass so the paths match. No clover or flowers on dead ground (area-rules: dead areas are dead all the way).
+const G2D={damp:['#1f211b','#20221c','#22241d','#21221b'],lush:['#272b1f','#282c20','#2b2f21','#2a2d20'],dry:['#37341f','#393620','#3b3822','#383520'],
+  worn:G2P.worn,bare:G2P.bare,moss:['#252f1e','#26301f','#283220','#27301e']};
 // Desire lines, in tiles: a trodden shortcut from the campfire to the road, and Old Wick's way from the road round the bush to his bank.
 const G2_TRAILS={crossroads:[[[20.6,25.8],[22.5,25.6],[24.2,25.9]],[[27.2,8.0],[29.4,7.4],[31.6,7.6],[33.6,8.5]]]};
 function g2Dist(src,W,H,cap){ // pixel distance (chamfer 3-4, /3) from every pixel to the nearest source pixel, capped
@@ -3062,14 +3130,14 @@ function g2Dist(src,W,H,cap){ // pixel distance (chamfer 3-4, /3) from every pix
 // different sizes, nudged by how far it is from water, trees and paths. Called from paintGroundGen before the picture goes down.
 function ground2Px(A,types,at,d32,W,H){
   if(!GROUND2||!(G2_AREAS.has(A.id)||cobOn(A)))return; // COB1 round 2: the town gets the new grass in the cobble draft (owner: see it next to the stone)
-  const gi=types.indexOf('grass');if(gi<0)return;
+  const gi=types.indexOf('grass'),di=types.indexOf('dead_grass');if(gi<0&&di<0)return;
   const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
-  const tone=new Map();AP.gg.forEach((c,k)=>tone.set(pack(c),k));
-  const PK={};for(const k in G2P)PK[k]=G2P[k].map(pack);
+  const tone=new Map();AP.gg.forEach((c,k)=>tone.set(pack(c),k));AP.dg.forEach((c,k)=>tone.set(pack(c),k));
+  const PK={},PD={};for(const k in G2P){PK[k]=G2P[k].map(pack);PD[k]=G2D[k].map(pack)}
   const isP=new Uint8Array(W*H),isW=new Uint8Array(W*H),isT=new Uint8Array(W*H);
   const pathT=new Set(['dirt_path','road','gate','bridge'].map(n=>types.indexOf(n)).filter(i=>i>=0)),wetT=new Set(['water','marsh','mud'].map(n=>types.indexOf(n)).filter(i=>i>=0));
   for(let i=0;i<W*H;i++){if(pathT.has(at[i]))isP[i]=1;if(wetT.has(at[i]))isW[i]=1}
-  for(let ty=0;ty<A.h;ty++)for(let tx=0;tx<A.w;tx++){const n=AREA_TILES[A.rows[ty][tx]].name;if(n==='tree'||n==='fir'||n==='bush')for(let oy=4;oy<12;oy++)for(let ox=4;ox<12;ox++)isT[(ty*T+oy)*W+tx*T+ox]=1}
+  for(let ty=0;ty<A.h;ty++)for(let tx=0;tx<A.w;tx++){const n=AREA_TILES[A.rows[ty][tx]].name;if(n==='tree'||n==='fir'||n==='bush'||n==='dead_tree')for(let oy=4;oy<12;oy++)for(let ox=4;ox<12;ox++)isT[(ty*T+oy)*W+tx*T+ox]=1}
   const wob=noiseGrid(4096,64,9,707);(G2_TRAILS[A.id]||[]).forEach(L=>{for(let s=1;s<L.length;s++){const [x0,y0]=L[s-1],[x1,y1]=L[s],n=Math.ceil(Math.hypot(x1-x0,y1-y0)*T);
     const len=Math.hypot(x1-x0,y1-y0),nx=-(y1-y0)/len,ny=(x1-x0)/len; // a trodden line wanders a little and is 2-3 px wide
     for(let k=0;k<=n;k++){const w=wob(k+s*97,3)-0.5,px=Math.round((x0+(x1-x0)*k/n)*T+nx*w*5),py=Math.round((y0+(y1-y0)*k/n)*T+ny*w*5);
@@ -3079,8 +3147,8 @@ function ground2Px(A,types,at,d32,W,H){
   // Noise at three sizes (big moist/dry swathes, mid patches, small clumps), stretched sideways so blobs sit wider than tall,
   // plus a 3 px jitter for ragged pixel edges.
   const big=noiseGrid(W+64,H+64,72,701),big2=noiseGrid(W+64,H+64,40,702),mid=noiseGrid(W+64,H+64,26,703),sml=noiseGrid(W+64,H+64,14,704),jit=noiseGrid(W+64,H+64,3,705),lush=noiseGrid(W+64,H+64,22,706);
-  const reg=new Uint8Array(W*H);A.g2reg=reg;A.g2W=W; // 0 not grass, 1 damp, 2 lush, 3 moss, 4 normal, 5 dry, 6 worn, 7 bare (the detail pass reads it)
-  for(let y=0;y<H;y++){const yy=y*1.6;for(let x=0;x<W;x++){const i=y*W+x;if(at[i]!==gi)continue;
+  const reg=new Uint8Array(W*H),dead=new Uint8Array(W*H);A.g2reg=reg;A.g2W=W;A.g2dead=dead; // 0 not grass, 1 damp, 2 lush, 3 moss, 4 normal, 5 dry, 6 worn, 7 bare (the detail pass reads it)
+  for(let y=0;y<H;y++){const yy=y*1.6;for(let x=0;x<W;x++){const i=y*W+x;if(at[i]!==gi&&at[i]!==di)continue;if(at[i]===di)dead[i]=1;
     const j=(jit(x,y)-0.5)*0.16,trail=isP[i]===2;
     // How damp: the big swathes, wetter near water and under trees, drier by the roads.
     let m=big(x,yy)*0.6+big2(x,yy)*0.4-0.5;m+=Math.max(0,1-dW[i]/56)*0.42+Math.max(0,1-dT[i]/40)*0.2-Math.max(0,1-dP[i]/24)*0.18;
@@ -3094,21 +3162,22 @@ function ground2Px(A,types,at,d32,W,H){
     else if(m+j<-0.22)r=5;                                   // dry, sun-yellowed
     else r=lush(x,yy)+j>0.6?2:4;                            // normal, with lusher clumps
     reg[i]=r;if(r===4)continue;
-    const k=tone.has(d32[i])?tone.get(d32[i]):(x>>3^y>>3)&3,P=PK[['','damp','lush','moss','','dry','worn','bare'][r]];d32[i]=P[k]}}}
+    const k=tone.has(d32[i])?tone.get(d32[i]):(x>>3^y>>3)&3,P=(dead[i]?PD:PK)[['','damp','lush','moss','','dry','worn','bare'][r]];d32[i]=P[k]}}}
 // The small things, in clusters: clover and wildflowers in the lush and normal grass, moss stars in the damp, pebbles on
 // bare dirt and the worn edges, tall tufts standing along the edge of the wear (where feet don't go). Drawn with R after
 // the usual tufts; tufts are only drawn on the ground they belong to.
 function ground2Detail(A,R){
   const reg=A.g2reg;if(!reg)return;const W=A.g2W,H=reg.length/W,rg=(x,y)=>x<0||y<0||x>=W||y>=H?0:reg[y*W+x];
+  const DG=A.g2dead,dd=(x,y)=>DG&&x>=0&&y>=0&&x<W&&y<H&&DG[y*W+x]; // dead grass (graveyard): no clover or flowers, straw tufts
   const CS=40; // one cluster roll per 40 x 40 px cell, several kinds
   for(let cy=0;cy*CS<H;cy++)for(let cx=0;cx*CS<W;cx++)for(let s=0;s<3;s++){
     const r0=ah(cx,cy,720+s),ox=cx*CS+Math.floor(ah(cx,cy,730+s)*CS),oy=cy*CS+Math.floor(ah(cx,cy,740+s)*CS),here=rg(ox,oy);if(!here)continue;
     const put=(n,rad,f)=>{for(let k=0;k<n;k++){const a=ah(cx*7+k,cy*5+s,750)*6.283,d=Math.sqrt(ah(cx+k,cy*3+s,751))*rad,x=Math.round(ox+Math.cos(a)*d*1.5),y=Math.round(oy+Math.sin(a)*d*0.8);f(x,y,k)}};
-    if((here===2||here===4)&&r0<0.34){ // clover: little three-leaf clumps, one or two with a white head
-      put(6+Math.floor(ah(cx,cy,760)*8),7,(x,y,k)=>{const g=rg(x,y);if(g!==2&&g!==4&&g!==1)return;R(x,y,1,1,'#3e5632');R(x-1,y+1,1,1,'#344a2c');R(x+1,y+1,1,1,'#344a2c');R(x,y+1,1,1,'#2a3a24');if(k<2&&ah(x,y,761)<0.5)R(x,y-1,1,1,'#b8b4a0')})}
-    else if((here===2||here===4||here===5)&&r0<0.5){ // wildflowers: a loose drift of one colour, the odd one of another
+    if((here===2||here===4)&&r0<0.34&&!dd(ox,oy)){ // clover: little three-leaf clumps, one or two with a white head
+      put(6+Math.floor(ah(cx,cy,760)*8),7,(x,y,k)=>{const g=rg(x,y);if(g!==2&&g!==4&&g!==1||dd(x,y))return;R(x,y,1,1,'#3e5632');R(x-1,y+1,1,1,'#344a2c');R(x+1,y+1,1,1,'#344a2c');R(x,y+1,1,1,'#2a3a24');if(k<2&&ah(x,y,761)<0.5)R(x,y-1,1,1,'#b8b4a0')})}
+    else if((here===2||here===4||here===5)&&r0<0.5&&!dd(ox,oy)){ // wildflowers: a loose drift of one colour, the odd one of another
       const col=['#9a86b0','#c8b45a','#b8b4a0','#a8605a'][Math.floor(ah(cx,cy,762)*4)];
-      put(5+Math.floor(ah(cx,cy,763)*7),9,(x,y,k)=>{const g=rg(x,y);if(!g||g>=6)return;R(x,y+1,1,1,'#2e3e26');R(x,y,1,1,k===3?'#b8b4a0':col);if(k%3===0)R(x+1,y+1,1,1,'#34452c')})}
+      put(5+Math.floor(ah(cx,cy,763)*7),9,(x,y,k)=>{const g=rg(x,y);if(!g||g>=6||dd(x,y))return;R(x,y+1,1,1,'#2e3e26');R(x,y,1,1,k===3?'#b8b4a0':col);if(k%3===0)R(x+1,y+1,1,1,'#34452c')})}
     else if((here===1||here===3)&&r0<0.55){ // damp: star moss cushions and a darker wet spot
       put(4+Math.floor(ah(cx,cy,764)*5),6,(x,y,k)=>{if(rg(x,y)!==1&&rg(x,y)!==3)return;if(k===0){R(x-2,y,5,2,'#1a231a');return}R(x,y,2,1,'#3a5230');R(x,y+1,2,1,'#2a3c24');if(k%2)R(x+1,y-1,1,1,'#4a6238')})}
     else if((here===6||here===7)&&r0<0.7){ // pebbles kicked to the side: a few stones, light on top, dark under
@@ -3119,9 +3188,9 @@ function ground2Detail(A,R){
   // Tall tufts stand just past the edge of the wear, in runs, where feet don't reach: 3 px blades, lit tips.
   for(let y=2;y<H-2;y+=3)for(let x=2;x<W-2;x+=3){const r=rg(x,y);if(r<1||r>5)continue;
     let edge=0;for(let k=1;k<=3&&!edge;k++)if(rg(x+k,y)>=6||rg(x-k,y)>=6||rg(x,y+k)>=6||rg(x,y-k)>=6)edge=1;
-    if(!edge||ah(x>>2,y>>2,770)>0.42)continue;const h=ah(x,y,771)<0.5;
-    R(x,y-1,1,2+(h?1:0),'#33402c');R(x+1,y,1,2,'#2c3a27');R(x-1,y,1,2,'#2c3a27');R(x,y-1-(h?1:0),1,1,'#46583a')}
-  A.g2reg=null} // done with it: free the memory
+    if(!edge||ah(x>>2,y>>2,770)>0.42)continue;const h=ah(x,y,771)<0.5,D=dd(x,y);
+    R(x,y-1,1,2+(h?1:0),D?'#3a3727':'#33402c');R(x+1,y,1,2,D?'#34311f':'#2c3a27');R(x-1,y,1,2,D?'#34311f':'#2c3a27');R(x,y-1-(h?1:0),1,1,D?'#4c4632':'#46583a')}
+  A.g2reg=null;A.g2dead=null} // done with it: free the memory
 // Turn the usual even sprinkle of grass tufts down where the new pass has its own (worn, bare and moss ground).
 function ground2Skip(A,x,y){const g=A.g2reg;if(!g)return false;const r=g[y*A.g2W+x];return r===6||r===7||r===3}
 /* ---------- ROAD1 road love pass, take 2 (Art 2 DRAFT, Dec 18; only with ?ground2&road2, only the crossroads for now) ----------
