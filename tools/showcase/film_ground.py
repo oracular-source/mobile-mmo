@@ -19,7 +19,8 @@ SPOTS={'a':((22.5,31.5),[(30,27.5),(23,24.5)],(26,28.2),(200,150)),
        'n':((43.5,34),[(38.5,32.8),(43,35.5)],(40.5,33.5),(200,150),'graveyard'),  # GRD3: the graveyard's east gate from outside
        'w':((8,36),[(13,33),(6,31.5)],(9.5,33.5),(200,150)),
        'wa':((56.5,46.5),[(53.8,36.5),(55.5,41)],(55,40.5),(200,150),'wolfwood'),  # GRD2 needles: the south road just north of the crossroads
-       'wb':((27.3,37.4),[(30.4,35.7),(28.4,36.6)],(28.8,36.4),(200,150),'wolfwood')}  # GRD2 needles: under the firs by the moss
+       'wb':((27.3,37.4),[(30.4,35.7),(28.4,36.6)],(28.8,36.4),(200,150),'wolfwood'),  # GRD2 needles: under the firs by the moss
+       'wc':((15.5,38.4),[(17.5,38.4),(16.5,38.6)],(17.5,38.5),(200,150),'wolfwood')}  # GRD2: firs beside leafy trees, south-west (needles under firs only)
 async def main(spot,flag):
   (sx,sy),legs,(fx,fy),(cw,ch),*ar=SPOTS[spot];area=ar[0] if ar else 'crossroads';out=os.environ.get('FILM_OUT','/tmp/grd');os.makedirs(out,exist_ok=True)  # spot t is in Town 1
   async with async_playwright() as p:

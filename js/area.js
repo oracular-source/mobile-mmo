@@ -3223,8 +3223,9 @@ function needles2Px(A,types,at,d32,W,H){
   const N=W*H,isP=new Uint8Array(N),isW=new Uint8Array(N),isT=new Uint8Array(N),isM=new Uint8Array(N),isB=new Uint8Array(N);
   const pathT=new Set(['dirt_path','road','gate','bridge'].map(n=>types.indexOf(n)).filter(i=>i>=0)),wetT=new Set(['water','marsh','mud'].map(n=>types.indexOf(n)).filter(i=>i>=0));
   for(let i=0;i<N;i++){const t=at[i];if(pathT.has(t))isP[i]=1;if(wetT.has(t))isW[i]=1;if(t===mi)isM[i]=1;if(t===bi)isB[i]=1}
-  // where the trunks stand: the litter is thickest right round them (the canopy drips its needles there)
-  for(let ty=0;ty<A.h;ty++)for(let tx=0;tx<A.w;tx++){const n=AREA_TILES[A.rows[ty][tx]].name;if(n==='fir'||n==='tree')for(let oy=6;oy<14;oy++)for(let ox=5;ox<11;ox++)isT[(ty*T+oy)*W+tx*T+ox]=1}
+  // where the fir trunks stand: the litter is thickest right round them (the canopy drips its needles there). Firs only
+  // (owner, Dec 19 16:11): leafy trees, bushes and dead trees drop no needles.
+  for(let ty=0;ty<A.h;ty++)for(let tx=0;tx<A.w;tx++){const n=AREA_TILES[A.rows[ty][tx]].name;if(n==='fir')for(let oy=6;oy<14;oy++)for(let ox=5;ox<11;ox++)isT[(ty*T+oy)*W+tx*T+ox]=1}
   const dP=g2Dist(isP,W,H,20),dW=g2Dist(isW,W,H,40),dT=g2Dist(isT,W,H,24),dM=g2Dist(isM,W,H,16),dB=g2Dist(isB,W,H,10);
   const GH=Math.ceil(H*1.6)+64,big=noiseGrid(W+64,GH,70,901),big2=noiseGrid(W+64,GH,38,902),mid=noiseGrid(W+64,GH,22,903),sml=noiseGrid(W+64,GH,11,904),jit=noiseGrid(W+64,GH,3,905),drift=noiseGrid(W+64,GH,30,906);
   const reg=new Uint8Array(N);A.n2reg=reg;A.n2W=W; // 1 litter, 2 rust drift, 3 moss cushion, 4 plain, 5 worn, 6 bare, 7 blight bleed, 8 damp; 9-11 moss tiles (cushion, hollow, plain); 12 needles over moss
@@ -3365,7 +3366,7 @@ function g2Road(A,types,at,d32,W,H){
     creep:G2P.worn.map(pack),creep2:G2P.dry.map(pack)};
   const N=W*H,notR=new Uint8Array(N);for(let i=0;i<N;i++)if(at[i]!==ri&&at[i]!==pi)notR[i]=1;
   const dE=g2Dist(notR,W,H,20); // how far inside the road (or path) each pixel is
-  const big=noiseGrid(W+64,H+64,44,801),mid=noiseGrid(W+64,H+64,16,802),sml=noiseGrid(W+64,H+64,6,803),jit=noiseGrid(W+64,H+64,3,804),hol=noiseGrid(W+64,H+64,9,805);const tone=noiseGrid(W+64,H+64,7,806);
+  const big=noiseGrid(W+64,H+64,44,801),mid=noiseGrid(W+64,H+64,16,802),sml=noiseGrid(W+64,H+64,6,803),jit=noiseGrid(W+64,H+64,3,804),hol=noiseGrid(W+64,H+64,9,805);const tone=noiseGrid(W+64,H+64,7,806);const wolf=n2On(A),pb=wolf?noiseGrid(W+64,H*2+64,30,807):null,ps=wolf?noiseGrid(W+64,H*2+64,15,808):null;
   for(let y=0;y<H;y++){const yy=y*1.6;for(let x=0;x<W;x++){const i=y*W+x;if(notR[i])continue;
     const tn=tone(x,yy)+(jit(x+5,y)-0.5)*0.25,k=tn<0.3?3:tn<0.5?1:tn<0.7?0:2,j=jit(x,y)-0.5,path=at[i]===pi; // shade from soft blobs, not a grid (a grid read as a checkerboard, owner Dec 18 22:22)
     // Ragged edge: grass creeps a few pixels in where the noise says (less on the narrow path, so it never breaks up).
@@ -3373,6 +3374,9 @@ function g2Road(A,types,at,d32,W,H){
     if(dE[i]<creep&&dE[i]<(path?3:4.5)){d32[i]=(big(x+9,yy)>0.5?C.creep:C.creep2)[k];continue}
     let c=C.base[k];const b=big(x,yy)+j*0.2;
     if(b>0.6)c=C.dust[k];else if(b>0.5)c=C.damp[k]; // take 4: dark base, lighter patches (damp = the soft rim of a light patch)
+    // GRD2 (owner, Dec 19 16:04: the old Wolfwood road's dark patches, "a tiny bit more dynamic, not a ton"): Wolfwood only,
+    // a few soft damp-earth blobs at two sizes, wider than tall, plain dirt between; wet core, ragged grit rim. Crossroads untouched.
+    if(wolf&&b<0.6&&dE[i]>2.5){const p=Math.max(pb(x,yy*1.15),ps(x+23,yy)*0.92)+j*0.12;if(p>0.67){d32[i]=p>0.71?C.wet:C.grit;continue}}
     if(hol(x,yy)>0.83&&b<0.45&&dE[i]>3)c=C.wet;                                  // the odd dark, damp hollow
     else if(sml(x,yy)>0.76&&mid(x,yy)>0.42)c=C.grit;                             // darker grit in clumps
     else if(sml(x+70,yy)>0.8&&mid(x+20,yy)<0.35&&jit(x+11,y)>0.5)c=C.scuff;            // light scuffs where it's dry and kicked up
