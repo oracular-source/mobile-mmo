@@ -3,130 +3,112 @@
  "title": "Art lane",
  "clips": [
   {
-   "version": "v0.692",
+   "version": "v0.695",
    "date": "2026-12-18",
    "lane": "animation",
    "tag": "Draft: bosses",
-   "file": "v0.692-malrecA5-styles.png",
-   "title": "DRAFT: Malrec: two styles for the big fires",
-   "note": "The small fireball from his sleeve stays the same. The big circling fires get their own look. i: a spinning wheel of fire with a hot hollow middle. ii: a dark coal with slow molten cracks in a thin skin of flame. He floats a little higher and the ring rides near the ground, so no fire touches the lower sleeves now.",
+   "file": "v0.695-malrecA6-front_four.png",
+   "title": "DRAFT: Malrec: coal orbs, all one size",
+   "note": "Your pick: the coal orb only, and all four orbs the same size (the second pair was smaller). The outline no longer pulses; only the cracks and flame colours flicker. The small fireball from his sleeve is unchanged.",
    "ask": [
-    "7. Which big fire: i (fire wheel) or ii (coal orb)? I lean ii: darker and heavier, so it's easy to tell apart from the bright little cast fireball."
+    "13. Coal orbs right now? To keep them one steady size the flame tongues that licked past the edge are gone, so they read a bit like round tokens. I can add fixed flame tongues that flicker in colour only. I lean yes, add them."
    ]
   },
   {
-   "version": "v0.692",
+   "version": "v0.695",
    "date": "2026-12-18",
    "lane": "animation",
    "tag": "Draft: bosses",
-   "file": "v0.692-malrecA5-idle_i.gif",
-   "title": "DRAFT: Malrec idle, fire wheel (i)",
-   "note": "Fires circle slowly, low round his robe."
+   "file": "v0.695-malrecA6-idle.gif",
+   "title": "DRAFT: Malrec idle, coal orbs",
+   "note": "Slow circling, low round his robe."
   },
   {
-   "version": "v0.692",
+   "version": "v0.695",
    "date": "2026-12-18",
    "lane": "animation",
    "tag": "Draft: bosses",
-   "file": "v0.692-malrecA5-idle_ii.gif",
-   "title": "DRAFT: Malrec idle, coal orb (ii)",
-   "note": "Same, with the coal orbs."
-  },
-  {
-   "version": "v0.692",
-   "date": "2026-12-18",
-   "lane": "animation",
-   "tag": "Draft: bosses",
-   "file": "v0.692-malrecA5-spin_four_i.gif",
-   "title": "DRAFT: Malrec spin at half health, fire wheel (i)",
-   "note": "The spin move with four arms; no fire crosses a sleeve."
-  },
-  {
-   "version": "v0.692",
-   "date": "2026-12-18",
-   "lane": "animation",
-   "tag": "Draft: bosses",
-   "file": "v0.692-malrecA5-spin_four_ii.gif",
-   "title": "DRAFT: Malrec spin at half health, coal orb (ii)",
-   "note": "Same, with the coal orbs."
-  },
-  {
-   "version": "v0.692",
-   "date": "2026-12-18",
-   "lane": "animation",
-   "tag": "Draft: bosses",
-   "file": "v0.692-malrecA5-cast_four.gif",
-   "title": "DRAFT: Malrec sleeve cast at half health",
-   "note": "The small fireball is unchanged; with four arms it leaves sideways over the lower sleeve, then drops toward you.",
+   "file": "v0.695-malrecA6-spin_four.gif",
+   "title": "DRAFT: Malrec spin at half health, coal orbs",
+   "note": "All four orbs the same size; none crosses a sleeve.",
    "ask": [
-    "12. (Not answered last round) Build him always facing you, drawn in code like today, rather than turning in 8 directions? I lean yes: a floating puppet doesn't need to turn, and it keeps the fight code simple."
+    "12. (Still open) Build him always facing you, drawn in code like today, rather than turning in 8 directions? I lean yes."
    ]
   },
   {
-   "version": "v0.692",
+   "version": "v0.695",
    "date": "2026-12-18",
    "lane": "animation",
    "tag": "Draft: bosses",
-   "file": "v0.692-malrecA5-reveal.gif",
-   "title": "DRAFT: Malrec half-health reveal",
-   "note": "The lower sleeves rip out; the falling candle flames now drop in front of his robe."
+   "file": "v0.695-malrecA6-reveal.gif",
+   "title": "DRAFT: Malrec half-health reveal, coal orbs",
+   "note": "The two new orbs fall from the candles, grow in, and join the ring at the same size."
   },
   {
-   "version": "v0.692",
+   "version": "v0.695",
    "date": "2026-12-18",
    "lane": "animation",
    "tag": "Draft: bosses",
-   "file": "v0.692-prior8d-slamB.gif",
-   "title": "DRAFT: Prior swing, take B: rusted anchor",
-   "note": "Arm back to its normal length. He cocks the anchor high at his side, swings it round flat into you like the Paladin's mace, stops on the hit with a splash, sags back a little, then rests. Slower than last round. His green light is now a small lantern on his hip.",
-   "ask": [
-    "8. Prior's weapon: B, the rusted anchor, or A, the lantern held short by its handle? I lean B: it reads as a weapon, reaches further so the swing looks heavy, and fits a drowned monk."
-   ]
-  },
-  {
-   "version": "v0.692",
-   "date": "2026-12-18",
-   "lane": "animation",
-   "tag": "Draft: bosses",
-   "file": "v0.692-prior8d-slamB-slow.gif",
-   "title": "DRAFT: Prior anchor swing, slowed 3x",
-   "note": "To see each step."
-  },
-  {
-   "version": "v0.692",
-   "date": "2026-12-18",
-   "lane": "animation",
-   "tag": "Draft: bosses",
-   "file": "v0.692-prior8d-slamA.gif",
-   "title": "DRAFT: Prior swing, take A: lantern held short",
-   "note": "Same side swing, lantern held by its handle (no chain, so no whip or bounce). Reads, but small, since a short arm and a short hold do not reach far."
-  },
-  {
-   "version": "v0.692",
-   "date": "2026-12-18",
-   "lane": "animation",
-   "tag": "Draft: bosses",
-   "file": "v0.692-prior8d-graspB.gif",
-   "title": "DRAFT: Prior Grasp, take B",
-   "note": "Anchor raised straight up at his normal arm length; the hip lantern pulses green as the ghost hands rise."
-  },
-  {
-   "version": "v0.692",
-   "date": "2026-12-18",
-   "lane": "animation",
-   "tag": "Draft: bosses",
-   "file": "v0.692-prior8d-graspA.gif",
-   "title": "DRAFT: Prior Grasp, take A",
-   "note": "Lantern raised straight up at normal arm length, level with the top of his hood."
-  },
-  {
-   "version": "v0.692",
-   "date": "2026-12-18",
-   "lane": "animation",
-   "tag": "Draft: bosses",
-   "file": "v0.692-prior8d-turnB.png",
+   "file": "v0.695-prior8e-turntable.png",
    "title": "DRAFT: Prior with the anchor, all 8 sides",
-   "note": "Standing: the anchor hangs from his fist, the small lantern at his hip."
+   "note": "Your pick: the anchor. The lantern is gone everywhere; he holds the anchor by the shank at his right side."
+  },
+  {
+   "version": "v0.695",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Draft: bosses",
+   "file": "v0.695-prior8e-grasp.gif",
+   "title": "DRAFT: Prior Grasp: the anchor glows",
+   "note": "He raises the anchor straight up; it turns ghost green, its edge pulses and a green ring glows round the flukes; ghost hands rise; on release he drives it down with a green burst.",
+   "ask": [
+    "14. Glowing anchor Grasp right? Facing north the anchor is mostly hidden behind him on the drive down."
+   ]
+  },
+  {
+   "version": "v0.695",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Draft: bosses",
+   "file": "v0.695-prior8e-slam.gif",
+   "title": "DRAFT: Prior anchor swing",
+   "note": "The side swing from last round, anchor only."
+  },
+  {
+   "version": "v0.695",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Draft: bosses",
+   "file": "v0.695-prior8e-walk.gif",
+   "title": "DRAFT: Prior walk with the anchor",
+   "note": "The anchor swings a little behind his sway."
+  },
+  {
+   "version": "v0.695",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Draft: bosses",
+   "file": "v0.695-prior8e-death.gif",
+   "title": "DRAFT: Prior death",
+   "note": "The anchor drops beside him, then the robe collapses into the empty sodden robe in its puddle."
+  },
+  {
+   "version": "v0.695",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Draft: bosses",
+   "file": "v0.695-prior8e-wail.gif",
+   "title": "DRAFT: Prior wail",
+   "note": "Anchor stays in hand."
+  },
+  {
+   "version": "v0.695",
+   "date": "2026-12-18",
+   "lane": "animation",
+   "tag": "Draft: bosses",
+   "file": "v0.695-prior8e-vanish.gif",
+   "title": "DRAFT: Prior vanish",
+   "note": "The anchor turns to water with him and melts into the pool."
   },
   {
    "version": "v0.692",
@@ -138,7 +120,8 @@
    "note": "No straps over the bell facing south. Side-on the bell is upright, not tilted. The bell top, its rope wrap and its rim (and the hanging ropes) sit on the same rows in every view; guide lines show it. Maul about 1.5x bigger.",
    "ask": [
     "9. Does the side-on bell now read upright and on his back, lined up with the other views?"
-   ]
+   ],
+   "answered": false
   },
   {
    "version": "v0.692",
@@ -150,7 +133,8 @@
    "note": "The long maul swings back over his right shoulder onto the top of the bell; the bell flashes and the ring leaves its mouth.",
    "ask": [
     "10. Is the bigger maul smack dramatic enough now?"
-   ]
+   ],
+   "answered": false
   },
   {
    "version": "v0.692",
@@ -159,7 +143,8 @@
    "tag": "Draft: bosses",
    "file": "v0.692-bell8e-smash.gif",
    "title": "DRAFT: Bellringer smash",
-   "note": "Same smash with the bigger maul; it rests leaning forward on the floor and drags as he walks."
+   "note": "Same smash with the bigger maul; it rests leaning forward on the floor and drags as he walks.",
+   "answered": false
   },
   {
    "version": "v0.692",
@@ -171,7 +156,8 @@
    "note": "He reels, the robe crumples flat in three steps, the hood opening facing you; the bell slides off his back and lands on its side at the edge of the heap. No particles.",
    "ask": [
     "11. Bellringer death right?"
-   ]
+   ],
+   "answered": false
   },
   {
    "version": "v0.656",

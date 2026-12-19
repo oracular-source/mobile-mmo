@@ -50,6 +50,7 @@ MODEL SHEET (true pixels; x from his centre line, r = row from the hood tip, 0..
   ROUND 5    big circling fires get their own style (no streaming tail; draft i ember wheel / ii coal orb, big_fire()); the cast
              shot is unchanged. Floats 8 px (was 5). Ring centre body row 47, ry 6 (rx 33 / 36, spin +3): the big fires pass
              below the lower bells' tips. scene() logs fire-on-sleeve pixels in OVERLAP. Canvas 96 x 84.
+  ROUND 6    owner picked ii (coal orb): every circling orb radius 7 (15 px), steady outline (only cracks/skin flicker).
 ROUND 3 (owner Dec 18 evening: "maybe he just summons fire out of his sleeves and throws a fireball at you, and the ones that are
 surrounding him spin around him every once in a while as a move ... kinda cheat a little"): the sling toss is gone. Two moves:
 cast (a cuff tips at you, fire gathers in its mouth, the shot flies out with its tail trailing opposite its flight, the cuff
@@ -74,10 +75,10 @@ RGB = {k: tuple(int(v[i:i + 2], 16) for i in (1, 3, 5)) for k, v in PAL.items()}
 H = 46                       # hood tip to hem (today 42 with sleeves; Prior 36, Bellringer 33)
 CW, CH, FLOOR = 96, 84, 74   # canvas and floor row (round 4: 96 wide; round 5: 84 tall for the low ring)
 LIFT = 8                      # float gap above the floor (round 5: 8, was 5)
-STYLE = 'i'                   # the big circling fires' style: 'i' ember wheel, 'ii' coal orb (round 5 draft)
+STYLE = 'ii'                  # the big circling fires' style: 'ii' coal orb (owner's pick, round 6); 'i' ember wheel kept for reference
 OVERLAP = []                  # per scene: how many fire pixels land on a sleeve (round 5 check: must be 0)
 CX = 48
-ORAD, ORAD2 = 7, 6           # orbit fires: 15 px heads (13 px for the half-health pair); the cast shot stays 7-9 px
+ORAD, ORAD2 = 7, 7           # orbit fires: 15 px heads (13 px for the half-health pair); the cast shot stays 7-9 px
 RX2, RX4, ORY, OYO = 33, 36, 6, 47   # ring half-width (two fires / four), half-height, centre row (low, round his hips, under the arms)
 
 
@@ -332,8 +333,7 @@ def big_fire(cx, cy, t, rad=7, style='i'):
         for y in range(-rad - 3, rad + 2):
             for x in range(-rad - 2, rad + 3):
                 d = math.hypot(x, y); ang = math.atan2(y, x)
-                wob = .8 * math.sin(3 * ang + swirl * 2) + (1.2 if y < 0 and abs(x) < rad * .6 else 0) * (.5 + .5 * math.sin(x + T))
-                if d > rad + wob: continue
+                if d > rad + .3: continue                                                       # round 6: a steady outline, no pulsing
                 if d > rad: c = 'X' if y < 0 else 'x'                                          # tongues past the rim
                 elif d > rad - 1.3: c = 'X' if math.sin(3 * ang + swirl * 2) > 0 else 'x'    # the flame skin, deep red-orange
                 elif d > rad - 2.2: c = 'R0'                                                    # the coal's dark crust
@@ -549,7 +549,7 @@ def reveal_frames():
                             sleeves=((22, 3), (22, 3)))); durs.append(80)
     for i in range(4):                            # two candle flames fall from above into the ring
         a0 = 2.8 + i * .4
-        drop = [(None, CX + s * 6, 4 + i * 18, 2 + i, (0, 5)) for s in (-1, 1)]
+        drop = [(None, CX + s * 6, 4 + i * 18, (3, 4, 4, 7)[i], (0, 5)) for s in (-1, 1)]
         if i == 3: drop = [orbit(a0 + math.pi / 2, rad=ORAD2, rx=RX4), orbit(a0 + 3 * math.pi / 2, rad=ORAD2, rx=RX4)]
         frames.append(scene(27 + i, base(a0) + drop, backk=1, sleeves=((22, 4), (22, 4)))); durs.append(90)
     for f in idle_frames(10, four=True): frames.append(f); durs.append(110)
@@ -557,32 +557,17 @@ def reveal_frames():
 
 
 def main():
-    global STYLE
-    # round 5: two styles for the big circling fires, side by side on the half-health look
-    tiles = []
-    for st in ('i', 'ii'):
-        STYLE = st; tiles.append(x6(scene(0, ring(.35, True), backk=1.)))
-    W, Hh = tiles[0].size
-    sheet = Image.new('RGB', (W * 2 + 60, Hh + 50), GROUND); sheet.paste(tiles[0], (20, 40)); sheet.paste(tiles[1], (W + 40, 40))
-    from PIL import ImageDraw
-    dr = ImageDraw.Draw(sheet)
-    dr.text((20, 14), 'i  ember wheel (spinning ring of fire)', fill=(230, 220, 200))
-    dr.text((W + 40, 14), 'ii  coal orb (molten coal in a flame skin)', fill=(230, 220, 200))
-    sheet.save(os.path.join(OUT, 'styles.png'))
     OVERLAP.clear()
-    for st in ('i', 'ii'):
-        STYLE = st
-        fr = idle_frames(); save_gif(fr, [110] * len(fr), 'idle_%s.gif' % st)
-        fr = idle_frames(four=True); save_gif(fr, [110] * len(fr), 'idle_four_%s.gif' % st)
-        fr, du = spin_frames(True); save_gif(fr, du, 'spin_four_%s.gif' % st)
-        fr, du = spin_frames(False); save_gif(fr, du, 'spin_%s.gif' % st)
-    STYLE = 'i'
+    fr = idle_frames(); save_gif(fr, [110] * len(fr), 'idle.gif')
+    fr = idle_frames(four=True); save_gif(fr, [110] * len(fr), 'idle_four.gif')
+    fr, du = spin_frames(True); save_gif(fr, du, 'spin_four.gif')
+    fr, du = spin_frames(False); save_gif(fr, du, 'spin.gif')
+    fr, du = reveal_frames(); save_gif(fr, du, 'reveal.gif')
+    print('idle/spin/reveal frames with fire in front of a sleeve:', sum(1 for o in OVERLAP if o[0]), ' behind:', sum(1 for o in OVERLAP if o[1]))
     for four in (False, True):
         fr, du = cast_frames(four); save_gif(fr, du, 'cast_four.gif' if four else 'cast.gif')
-    fr, du = reveal_frames(); save_gif(fr, du, 'reveal.gif')
     x6(scene(0, [orbit(math.pi * .15), orbit(math.pi * 1.15)])).save(os.path.join(OUT, 'front.png'))
     x6(scene(0, ring(.35, True), backk=1.)).save(os.path.join(OUT, 'front_four.png'))
-    print('frames with fire in front of a sleeve:', sum(1 for o in OVERLAP if o[0]), ' behind a sleeve:', sum(1 for o in OVERLAP if o[1]))
     # ---- lineup at true size, one ground line, 4x
     mine = scene(0, [orbit(math.pi * .15), orbit(math.pi * 1.15)])
     def crop_fg(im, bg):

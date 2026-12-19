@@ -158,7 +158,7 @@ def draw_arm(view, sh, hand):
 # held SHORT by its handle (take A), so it can't whip or bounce; take B swaps it for a heavy rusted anchor held by the shank, with a small
 # green lantern hung on his cord at the hip (it gives Grasp its glow).
 ARM = 6
-TAKE = 'A'
+TAKE = 'B'                                                       # owner, Dec 19: the anchor (take B) it is; no lantern
 PAL.update(R='#9a5a34', r='#5a3424', Z='#c8844c')            # rusted iron for the anchor
 for k_ in 'RrZ': B.RGB[k_] = tuple(int(PAL[k_][i:i + 2], 16) for i in (1, 3, 5))
 
@@ -239,10 +239,6 @@ def figure(view, t=0, n=8, pose=None, sway=0, slump=False, slosh=0, rings=(), sm
     (bx, _), bz = proj(25, 12, -10, phi)
     if bz > 0.3:
         for q, c in (((bx, -10), 's'), ((bx - 1, -10), 's'), ((bx, -9), 'S'), ((bx - 1, -9), 'S')): bd[(q[0] + sway // 2, q[1])] = c
-    if TAKE == 'B':                                            # take B: the green lantern hangs on his cord at the hip
-        (lx, _), lz = proj(35, 12, -10, phi)
-        if lz > 0.15:
-            for q, c in B.rim(mini_lantern(lx + sway // 2, -10, t, pose.get('glow', False))).items(): bd[q] = c
     fx = stream(phi, t) if pose.get('stream', True) else {}
     fx = shift(fx, lambda y: sway if y <= -8 else 0)
     rg = list(rings)
@@ -434,7 +430,7 @@ def tip_of(view, i):
     return B.lcenter(held)
 
 
-def side_swing(view, i, take='A'):
+def side_swing(view, i, take='B'):
     global TAKE; TAKE = take
     phi = VIEWS[view]; sm = None
     if i in (4, 5, 6):                                         # the streak follows the real path of the lantern / flukes
@@ -452,10 +448,10 @@ def side_swing(view, i, take='A'):
     f_ = math.sin(math.radians(phi)); fwd = (1 if f_ > 0 else -1) if abs(f_) > 0.5 else -SIDE[view]
     lean = {2: -1, 3: -1, 5: 1, 6: 1}.get(i, 0) * fwd               # he twists back into the wind-up and leans into the hit
     out = figure(view, i, 10, pose=side_pose(view, i), smear=sm, extra=hit, drips=False, sway=lean)[0]
-    TAKE = 'A'; return out
+    TAKE = 'B'; return out
 
 
-def grasp2(view, i, take='A'):
+def grasp2(view, i, take='B'):
     """Grasp with his real arm: straight up from the shoulder, ARM px long; the lantern rides on top of the fist (take A) or the anchor
     is raised overhead and the hip lantern blazes (take B). 0-3 hold (looping, the light pulsing, 1 px bob), 4-5 the release."""
     global TAKE; TAKE = take
@@ -466,14 +462,19 @@ def grasp2(view, i, take='A'):
         pose = {'hand': hand, 'held': True} if take == 'A' else {'hand': hand, 'axis': (0, -1), 'glow': True}
         def glow(px, v, t):
             if take == 'A': cx, cy = hand[0], hand[1] - 7
-            else:
-                (cx, _), lz = proj(35, 12, -10, phi); cy = -8
-                if lz <= 0.15: cx, cy = hand[0], hand[1] - 6
-            r = (4, 5, 6, 5)[i] - (1 if take == 'B' else 0)
-            for k in range(24):
-                a = k * math.pi / 12 + i * 0.25
-                q = (cx + round(r * math.cos(a)), cy + round(r * math.sin(a)))
-                if px.get(q) not in ('l', 'L', 'G', 'W', 'g', 's', 'S', 'H', 'a', 'c', 'R', 'r', 'Z'): px[q] = 'G' if (k + i) % 6 == 0 else 'g'
+            else:                                               # the anchor glows: a ghost-green rim on it, a soft pulsing glow round the flukes
+                cx, cy = hand[0], hand[1] - 10
+                iron = {q for q, c in px.items() if c in 'RrZ'}
+                for (x, y) in iron:
+                    for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                        if px.get(q) == 'k': px[q] = 'G' if (q[0] + q[1] + i) % 3 == 0 else 'g'
+                for (x, y) in iron:
+                    if px[(x, y)] == 'Z' or (px[(x, y)] == 'R' and (x + y + i) % 2 == 0): px[(x, y)] = 'G' if i % 2 else 'g'
+            r = (5, 6, 7, 6)[i] if take == 'B' else (4, 5, 6, 5)[i]
+            for k in range(28):
+                a = k * math.pi / 14 + i * 0.25
+                q = (cx + round(r * math.cos(a)), cy + round(r * 0.9 * math.sin(a)))
+                if px.get(q) not in ('l', 'L', 'G', 'W', 'g', 's', 'S', 'H', 'a', 'c', 'R', 'r', 'Z'): px[q] = 'G' if (k + i) % 7 == 0 else 'g'
             for j, sd in enumerate((-8, 0, 8)):
                 hx, gy = ahead(phi, 14, sd); h = 1 + (i + j) % 3
                 for yy in range(h): put(px, (hx, gy - yy), 'g', phi)
@@ -487,7 +488,7 @@ def grasp2(view, i, take='A'):
             for k in range(20):
                 a = k * math.pi / 10; put(px, (sx + round(rr * math.cos(a)), fy + round(rr * 0.35 * math.sin(a))), 'G' if k % 2 else 'g', phi)
         out = figure(view, i, 4, pose=pose, extra=burst, drips=False)[0]
-    TAKE = 'A'; return out
+    TAKE = 'B'; return out
 
 
 # ---------- front only ----------
@@ -578,7 +579,6 @@ def heap(i):
 def death(i):
     """He collapses (rows leave the middle of the robe, never squashed), the water drains out of the hood, the lights go out, and a
     sodden empty robe is left in a small puddle; the lantern falls and rolls away, dimming."""
-    lx = (None, None, -13, -15, -17, -18, -19, -19, -19, -19)[i]
     if i >= 7: out = heap(i)
     else:
         k = (0, 0, 2, 5, 9, 13, 17)[i]
@@ -593,12 +593,10 @@ def death(i):
             if -2 - k < y <= -2: continue                                          # the middle rows leave
             out[(x, y + k if y <= -2 - k else y)] = c
         if i == 1: out[(2, -26)] = 'j'                                             # one light goes out first
-    if lx is not None:
-        side = i >= 3
-        L = lantern_px(lx, -6 if not side else -4, i, side=side)
-        if i >= 6: L = {q: ('g' if c in 'GW' else c) for q, c in L.items()}
-        if i >= 8: L = {q: ('l' if c == 'g' else c) for q, c in L.items()} if i == 9 else L
-        for q, c in B.rim(L).items(): out[q] = c
+    if i >= 2:                                                 # the anchor falls from his hand and topples over beside the robe
+        A = {2: ((-15, -13), (0, 1)), 3: ((-17, -11), (-0.6, 1)), 4: ((-21, -8), (0.3, 1))}.get(i, ((-23, -4), (1, 0.12)))
+        for q, c in B.rim(anchor_px(*A)).items():
+            if c != 'k' or q not in out or out[q] in 'pPqQX': out[q] = c
     return out
 
 
@@ -630,7 +628,7 @@ def rows_of(px):
 
 
 if __name__ == '__main__':
-    out = sys.argv[1] if len(sys.argv) > 1 else '/tmp/prior8d'; os.makedirs(out, exist_ok=True)
+    out = sys.argv[1] if len(sys.argv) > 1 else '/tmp/prior8e'; os.makedirs(out, exist_ok=True)
     order = ['s', 'se', 'e', 'ne', 'n', 'nw', 'w', 'sw']
     stand = lambda v: figure(v, 0, 8, drips=False)[0]
     # turntable with guide lines: hood top, shoulder row, cord row, hem
@@ -643,26 +641,17 @@ if __name__ == '__main__':
     tt.save(out + '/turntable.png')
     B.gif(out + '/idle.gif', [compass(lambda v: figure(v, i, 8, slump=i in (3, 4, 5, 6))[0]) for i in range(8)], [160] * 8)
     B.gif(out + '/walk.gif', [compass(lambda v: walk(v, i)) for i in range(6)], [150] * 6)
-    for tk in 'AB':
-        sl = [compass(lambda v: side_swing(v, i, tk)) for i in range(10)]
-        B.gif(out + '/slam%s.gif' % tk, sl, SIDE_MS); B.gif(out + '/slam%s-slow.gif' % tk, sl, [m * 3 for m in SIDE_MS])
+    sl = [compass(lambda v: side_swing(v, i)) for i in range(10)]
+    B.gif(out + '/slam.gif', sl, SIDE_MS); B.gif(out + '/slam-slow.gif', sl, [m * 3 for m in SIDE_MS])
     gseq = [0, 1, 2, 3, 0, 1, 2, 3, 4, 5]
-    for tk, nm in (('A', 'grasp'), ('B', 'graspB')):
-        B.gif(out + '/%s.gif' % nm, [compass(lambda v: side_swing(v, 0, tk))] + [compass(lambda v: grasp2(v, i, tk)) for i in gseq],
-              [300] + [140] * 8 + [80, 160])
-    TAKE = 'B'
-    tb = Image.new('RGB', (CW * 8, CH), B.BG)
-    for i, v in enumerate(order): tb.paste(img(stand(v)), (i * CW, 0))
-    TAKE = 'A'
-    up(tb).save(out + '/turnB.png')
+    B.gif(out + '/grasp.gif', [compass(lambda v: side_swing(v, 0))] + [compass(lambda v: grasp2(v, i)) for i in gseq], [300] + [140] * 8 + [80, 160])
     B.gif(out + '/wail.gif', [up(img(wail(i))) for i in range(8)], [120, 110, 110, 110, 120, 110, 120, 300])
     B.gif(out + '/vanish.gif', [up(img(vanish(i))) for i in range(12)], VANISH_MS)
     B.gif(out + '/death.gif', [up(img(death(i))) for i in range(10)], DEATH_MS)
     data = {'pal': PAL, 'origin': 'x 0 = his middle, y 0 = hem bottom row', 'views': {}}
     for v in order:
         data['views'][v] = {'stand': [rows_of(stand(v))], 'idle': [rows_of(figure(v, i, 8, slump=i in (3, 4, 5, 6))[0]) for i in range(8)],
-                            'walk': [rows_of(walk(v, i)) for i in range(6)], 'slamA': [rows_of(side_swing(v, i, 'A')) for i in range(10)],
-                            'slamB': [rows_of(side_swing(v, i, 'B')) for i in range(10)], 'grasp': [rows_of(grasp2(v, i)) for i in range(6)]}
+                            'walk': [rows_of(walk(v, i)) for i in range(6)], 'slam': [rows_of(side_swing(v, i)) for i in range(10)], 'grasp': [rows_of(grasp2(v, i)) for i in range(6)]}
     data['front'] = {'wail': [rows_of(wail(i)) for i in range(8)], 'vanish': [rows_of(vanish(i)) for i in range(12)], 'death': [rows_of(death(i)) for i in range(10)]}
     data['ms'] = {'idle': 160, 'walk': 150, 'slam': SIDE_MS, 'grasp': [140] * 4 + [80, 160]}
     json.dump(data, open(out + '/prior8.json', 'w'))
