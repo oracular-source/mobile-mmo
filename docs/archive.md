@@ -1986,3 +1986,6 @@ PACE2. ★ **CLEARED (owner, Dec 17 14:49: "let's go 2 hours"): a much faster cl
 - Sound Dec 17: Wolfwood's song rebuilt at weirdness 2 like the graveyard, draft on the showcase only (MUS3, owner)
 - v0.668 Art 2: Malrec's arms move about half as much, sleeves redrawn as natural bell sleeves (MALREC5, owner)
 - v0.666 Sound: the graveyard's music at weirdness 2 (2:00), and a darker, farther-off copy in the crypt as a quick test (MUS2, owner)
+- **v0.663** **The Drowned Prior drafted in 8 directions: standing, walking, lantern swing, Grasp; lantern in his right hand** (Art 1, PB8): showcase only.
+- **v0.662** **Malrec round 4: hood covers the eye and he blinks, rounder slower fire, swung throws that loop out and back, fuller sleeves; the ashcaller's arm tidied; the Prior and the Bellringer passed to Art 1** (Art 2, MALREC5, owner; 1 helper).
+- v0.672 Art 2: Malrec tosses his fires like a sling: they keep going round as he winds up and fly off their circle at you, then curve back into the ring (MALREC6, owner)

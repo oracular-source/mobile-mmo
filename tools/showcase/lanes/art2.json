@@ -3,6 +3,182 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.693",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Live: Zone 1 one-offs",
+   "file": "v0.693-ed1b-14.gif",
+   "title": "LIVE: Crossroads: the old bridge",
+   "note": "One deck now, no black seam down the middle. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
+   "ask": []
+  },
+  {
+   "version": "v0.693",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Live: Zone 1 one-offs",
+   "file": "v0.693-ed1b-11.gif",
+   "title": "LIVE: Town 1: the bank yard",
+   "note": "Two barrels, a crate and a lamp post by the door, a tile clear of the walls. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
+   "ask": []
+  },
+  {
+   "version": "v0.693",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Live: Zone 1 one-offs",
+   "file": "v0.693-ed1b-25.gif",
+   "title": "LIVE: Graveyard: open graves",
+   "note": "Redrawn like the gravedigger's half-dug grave: ragged rim, earth wall, shadowed floor, a heap of dug dirt. The chapel's opened graves use the same drawing. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
+   "ask": []
+  },
+  {
+   "version": "v0.693",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Live: Zone 1 one-offs",
+   "file": "v0.693-ed1b-26.gif",
+   "title": "LIVE: Graveyard: south fence",
+   "note": "One open row of grass between the fence and the treeline, so the iron fence shows all the way along. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
+   "ask": []
+  },
+  {
+   "version": "v0.693",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Live: Zone 1 one-offs",
+   "file": "v0.693-ed1b-37.gif",
+   "title": "LIVE: Crypt: ossuary walls",
+   "note": "No more brick stubs over the bone niches. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
+   "ask": []
+  },
+  {
+   "version": "v0.693",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Live: Zone 1 one-offs",
+   "file": "v0.693-ed1b-38.gif",
+   "title": "LIVE: Crypt: past the edge",
+   "note": "Plain rock past the map edge instead of floor running off into the dark. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
+   "ask": []
+  },
+  {
+   "version": "v0.693",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Live: Zone 1 one-offs",
+   "file": "v0.693-ed1b-41.gif",
+   "title": "LIVE: Rat tunnel: mist patch",
+   "note": "Mist fades softly on every side now, no straight-edged box (every area's ground mist gets this). Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
+   "ask": []
+  },
+  {
+   "version": "v0.693",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Live: Zone 1 one-offs",
+   "file": "v0.693-ed1b-42.gif",
+   "title": "LIVE: Rat tunnel: rat holes",
+   "note": "Arched burrows with a lit earth lip, a gnawed bone and dug dirt, instead of square black vents. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
+   "ask": []
+  },
+  {
+   "version": "v0.693",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Live: Zone 1 one-offs",
+   "file": "v0.693-ed1b-1.gif",
+   "title": "LIVE: Chapel: the wall-gap candle",
+   "note": "The plot tree moved into the corner (now a slim cypress), so both candles show. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
+   "ask": []
+  },
+  {
+   "version": "v0.693",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Live: Zone 1 one-offs",
+   "file": "v0.693-ed1b-4.gif",
+   "title": "LIVE: Wolfwood: hunter's remains",
+   "note": "The skull-and-crossbones looking bone tiles are gone; the hunter's cloak, snapped bow and horn moved clear of the fir, beside the den. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
+   "ask": []
+  },
+  {
+   "version": "v0.693",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Live: Zone 1 one-offs",
+   "file": "v0.693-ed1b-5.gif",
+   "title": "LIVE: Chapel: walking behind it",
+   "note": "It only turns see-through when you are really behind it, not a tile early beside its walls. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
+   "ask": []
+  },
+  {
+   "version": "v0.693",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Live: Zone 1 one-offs",
+   "file": "v0.693-ed1b-69.gif",
+   "title": "LIVE: Wading",
+   "note": "The water round your legs is only as wide as your body, with soft corners, so no flat box covering pillars (all wadeable water). Before and after flip every second.",
+   "ask": []
+  },
+  {
+   "version": "v0.693",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Live: Zone 1 one-offs",
+   "file": "v0.693-ed1b-71.gif",
+   "title": "LIVE: Dungeon 1: the urn",
+   "note": "Moved off the wall; it stands upright now instead of looking like a brick. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
+   "ask": []
+  },
+  {
+   "version": "v0.693",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Live: Zone 1 one-offs",
+   "file": "v0.693-ed1b-72.gif",
+   "title": "LIVE: Dungeon 1: bedrolls and torn banner",
+   "note": "Bedrolls are red wool blankets with a pillow; the banner is a snapped pole with the cloth hanging in folds. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
+   "ask": []
+  },
+  {
+   "version": "v0.693",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Live: Zone 1 one-offs",
+   "file": "v0.693-ed1b-81.gif",
+   "title": "LIVE: Dungeon 1: foundry firewood",
+   "note": "Warm fresh-cut wood with bark instead of grey stone-looking ends. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
+   "ask": []
+  },
+  {
+   "version": "v0.693",
+   "date": "2026-12-18",
+   "lane": "art2",
+   "tag": "Live: Zone 1 one-offs",
+   "for": [
+    "v0.693-ed1b-14.gif",
+    "v0.693-ed1b-11.gif",
+    "v0.693-ed1b-25.gif",
+    "v0.693-ed1b-26.gif",
+    "v0.693-ed1b-37.gif",
+    "v0.693-ed1b-38.gif",
+    "v0.693-ed1b-41.gif",
+    "v0.693-ed1b-42.gif",
+    "v0.693-ed1b-1.gif",
+    "v0.693-ed1b-4.gif",
+    "v0.693-ed1b-5.gif",
+    "v0.693-ed1b-69.gif",
+    "v0.693-ed1b-71.gif",
+    "v0.693-ed1b-72.gif",
+    "v0.693-ed1b-81.gif"
+   ],
+   "ask": [
+    "4. Any of these one-off fixes you don't like? Left for you to decide: the bank could also get a strongbox, a sign or a guard (new art); the stable horses already have their heads out over the stall doors, so tell me if they still don't read."
+   ]
+  },
+  {
    "version": "v0.691",
    "date": "2026-12-18",
    "lane": "art2",
