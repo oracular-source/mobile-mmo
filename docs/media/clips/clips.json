@@ -1143,7 +1143,8 @@
   "note": "His arm is one fixed length now, shoulder, elbow, hand, the same as from the front, and the ember sits in his hand. He lifts it on a bent elbow.",
   "wide": true,
   "ask": [],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.662",
@@ -1155,7 +1156,8 @@
   "note": "The same fixed-length arm, the embers thrown from his fist.",
   "wide": true,
   "ask": [],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.660",
@@ -22145,7 +22147,8 @@
   "file": "v0.678-malrec-toss-b.mp4",
   "title": "TAKE B: the first loop, straight from the circle",
   "note": "The quick loop out through you and back from the start of the night, but the fire leaves straight from wherever it is on its circle (the one nearest you). No stop under his arm; his arm lifts and sweeps across as it goes. Draft only.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.678",
@@ -22156,7 +22159,8 @@
   "file": "v0.678-malrec-toss-b-diagonal.mp4",
   "title": "TAKE B, you standing low to his side",
   "note": "The same take aimed down-left.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.678",
@@ -22210,7 +22214,9 @@
   "note": "From your notes on B: the fires circle faster (1.9 seconds a lap, was 2.6), and he never grabs one. As he winds up, he picks the fire already heading most towards you and bends its path. It leaves the circle at the speed it was going, swings through you right as the hit lands, carries on round in front of him and drops back into its own place on the circle, at the circle's speed and direction, so there's no seam at either end. His arm lifts and guides it across at you. His eye no longer half-closes when he's hit (that read as a blink). Draft only.",
   "ask": [
    "3. Is this the flow you meant? I'd put it in as is. If it's close: faster or slower circle, a wider swing out, or a quicker trip back?"
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.683",
@@ -22221,7 +22227,8 @@
   "file": "v0.683-malrec-toss-c-diagonal.mp4",
   "title": "TAKE C, you standing low to his side",
   "note": "The same, aimed down-left.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.684",
@@ -22252,7 +22259,8 @@
   "ask": [
    "2. Does the cast from behind read right now? If yes, he goes into the game, then the other cultists and Tallow get the same treatment."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.691",
@@ -22262,7 +22270,8 @@
   "file": "v0.691-ashcaller-attack.gif",
   "title": "Ashcaller's attack (unchanged, north-west robe fixed)",
   "note": "Same strike as before; only the north-west robe edge changed.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.693",
@@ -22272,7 +22281,8 @@
   "file": "v0.693-ed1b-14.gif",
   "title": "LIVE: Crossroads: the old bridge",
   "note": "One deck now, no black seam down the middle. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.693",
@@ -22282,7 +22292,8 @@
   "file": "v0.693-ed1b-11.gif",
   "title": "LIVE: Town 1: the bank yard",
   "note": "Two barrels, a crate and a lamp post by the door, a tile clear of the walls. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.693",
@@ -22292,7 +22303,8 @@
   "file": "v0.693-ed1b-25.gif",
   "title": "LIVE: Graveyard: open graves",
   "note": "Redrawn like the gravedigger's half-dug grave: ragged rim, earth wall, shadowed floor, a heap of dug dirt. The chapel's opened graves use the same drawing. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.693",
@@ -22302,7 +22314,8 @@
   "file": "v0.693-ed1b-26.gif",
   "title": "LIVE: Graveyard: south fence",
   "note": "One open row of grass between the fence and the treeline, so the iron fence shows all the way along. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.693",
@@ -22312,7 +22325,8 @@
   "file": "v0.693-ed1b-37.gif",
   "title": "LIVE: Crypt: ossuary walls",
   "note": "No more brick stubs over the bone niches. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.693",
@@ -22322,7 +22336,8 @@
   "file": "v0.693-ed1b-38.gif",
   "title": "LIVE: Crypt: past the edge",
   "note": "Plain rock past the map edge instead of floor running off into the dark. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.693",
@@ -22332,7 +22347,8 @@
   "file": "v0.693-ed1b-41.gif",
   "title": "LIVE: Rat tunnel: mist patch",
   "note": "Mist fades softly on every side now, no straight-edged box (every area's ground mist gets this). Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.693",
@@ -22342,7 +22358,8 @@
   "file": "v0.693-ed1b-42.gif",
   "title": "LIVE: Rat tunnel: rat holes",
   "note": "Arched burrows with a lit earth lip, a gnawed bone and dug dirt, instead of square black vents. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.693",
@@ -22352,7 +22369,8 @@
   "file": "v0.693-ed1b-1.gif",
   "title": "LIVE: Chapel: the wall-gap candle",
   "note": "The plot tree moved into the corner (now a slim cypress), so both candles show. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.693",
@@ -22362,7 +22380,8 @@
   "file": "v0.693-ed1b-4.gif",
   "title": "LIVE: Wolfwood: hunter's remains",
   "note": "The skull-and-crossbones looking bone tiles are gone; the hunter's cloak, snapped bow and horn moved clear of the fir, beside the den. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.693",
@@ -22372,7 +22391,8 @@
   "file": "v0.693-ed1b-5.gif",
   "title": "LIVE: Chapel: walking behind it",
   "note": "It only turns see-through when you are really behind it, not a tile early beside its walls. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.693",
@@ -22382,7 +22402,8 @@
   "file": "v0.693-ed1b-69.gif",
   "title": "LIVE: Wading",
   "note": "The water round your legs is only as wide as your body, with soft corners, so no flat box covering pillars (all wadeable water). Before and after flip every second.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.693",
@@ -22392,7 +22413,8 @@
   "file": "v0.693-ed1b-71.gif",
   "title": "LIVE: Dungeon 1: the urn",
   "note": "Moved off the wall; it stands upright now instead of looking like a brick. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.693",
@@ -22402,7 +22424,8 @@
   "file": "v0.693-ed1b-72.gif",
   "title": "LIVE: Dungeon 1: bedrolls and torn banner",
   "note": "Bedrolls are red wool blankets with a pillow; the banner is a snapped pole with the cloth hanging in folds. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.693",
@@ -22412,7 +22435,8 @@
   "file": "v0.693-ed1b-81.gif",
   "title": "LIVE: Dungeon 1: foundry firewood",
   "note": "Warm fresh-cut wood with bark instead of grey stone-looking ends. Brightened 2x in this clip only, so you can see it in the dark. Before and after flip every second.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.693",
@@ -22438,7 +22462,9 @@
   ],
   "ask": [
    "4. Any of these one-off fixes you don't like? Left for you to decide: the bank could also get a strongbox, a sign or a guard (new art); the stable horses already have their heads out over the stall doors, so tell me if they still don't read."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.692",
@@ -22848,7 +22874,7 @@
   "note": "What it's for: when he drops to a quarter of his health he cries out, then vanishes (the Prior sinks into his water, the Bellringer melts into the dark), drops a chest, and comes back with Malrec at the end. The wail is the warning beat right before the vanish."
  },
  {
-  "version": "v0.703",
+  "version": "v0.706",
   "date": "2026-12-18",
   "lane": "art2",
   "tag": "Live: Sunken Graveyard graves",
@@ -22858,7 +22884,7 @@
   "ask": []
  },
  {
-  "version": "v0.703",
+  "version": "v0.706",
   "date": "2026-12-18",
   "lane": "art2",
   "tag": "Draft: headstones",
@@ -22870,7 +22896,7 @@
   ]
  },
  {
-  "version": "v0.703",
+  "version": "v0.706",
   "date": "2026-12-18",
   "lane": "art2",
   "tag": "Live: Zone 1 one-offs",
@@ -22880,7 +22906,7 @@
   "ask": []
  },
  {
-  "version": "v0.703",
+  "version": "v0.706",
   "date": "2026-12-18",
   "lane": "art2",
   "tag": "Live: Zone 1 one-offs",
@@ -22890,7 +22916,7 @@
   "ask": []
  },
  {
-  "version": "v0.703",
+  "version": "v0.706",
   "date": "2026-12-18",
   "lane": "art2",
   "tag": "Live: ashcaller, 8 directions",
@@ -22900,7 +22926,7 @@
   "ask": []
  },
  {
-  "version": "v0.703",
+  "version": "v0.706",
   "date": "2026-12-18",
   "lane": "art2",
   "tag": "Draft: ground love pass (crossroads)",
@@ -22913,7 +22939,7 @@
   ]
  },
  {
-  "version": "v0.703",
+  "version": "v0.706",
   "date": "2026-12-18",
   "lane": "art2",
   "tag": "Draft: ground love pass (crossroads)",
@@ -22922,7 +22948,7 @@
   "note": "Same flip. The ground round the campfire is trodden to bare dirt, with a worn shortcut to the road, and greener, damper grass under the trees behind it. True brightness."
  },
  {
-  "version": "v0.703",
+  "version": "v0.706",
   "date": "2026-12-18",
   "lane": "art2",
   "tag": "Draft: ground love pass (crossroads)",
@@ -22931,7 +22957,7 @@
   "note": "Same flip. A faint trodden line runs from the road round the bush to where Old Wick fishes; the grass by the creek is darker and damper, with moss in it. True brightness."
  },
  {
-  "version": "v0.703",
+  "version": "v0.706",
   "date": "2026-12-18",
   "lane": "art2",
   "tag": "Live: Zone 1 one-offs",
@@ -22941,7 +22967,7 @@
   "ask": []
  },
  {
-  "version": "v0.703",
+  "version": "v0.706",
   "date": "2026-12-18",
   "lane": "art2",
   "tag": "Live: Zone 1 one-offs",
@@ -22951,7 +22977,7 @@
   "ask": []
  },
  {
-  "version": "v0.703",
+  "version": "v0.706",
   "date": "2026-12-18",
   "lane": "art2",
   "tag": "Live: Zone 1 one-offs",
@@ -22961,7 +22987,7 @@
   "ask": []
  },
  {
-  "version": "v0.703",
+  "version": "v0.706",
   "date": "2026-12-18",
   "lane": "art2",
   "tag": "Live: Zone 1 one-offs",
@@ -22971,7 +22997,7 @@
   "ask": []
  },
  {
-  "version": "v0.703",
+  "version": "v0.706",
   "date": "2026-12-18",
   "lane": "art2",
   "tag": "Live: Zone 1 one-offs",
