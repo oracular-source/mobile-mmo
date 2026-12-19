@@ -162,7 +162,25 @@ function randomRunSpot(e,from){pathSync();
 // An exit on the map's edge (walking off the side) keeps the old rule: the edge tile or one beside it.
 const EXIT_WIDE=new Set(['stairs','steps','dirt_slope']);
 function exitEdge(A,e){return e.tx<=0||e.ty<=0||e.tx>=A.w-1||e.ty>=A.h-1}
+// PIT1 (owner, Dec 18: "you should be able to go down wherever the hole is"): an exit marked `rim` is a hole you step down
+// into from any side. Its tile only marks where you climb back out; standing on it does nothing. You go down by walking INTO
+// the hole (pushing toward its middle for a moment, RIM.hold) or by tapping the hole itself, so brushing past the edge
+// never drops you. The hole is the object beside the exit tile; its edge is its hitbox (OBJECT_HIT).
+const RIM={reach:6,tapReach:16,hold:0.15,into:0.6}; // px from the hole's edge, px for a tapped walk, s of pushing, how straight at it
+function rimPit(A,e){if(e.pit===undefined)e.pit=A.objs.find(o=>OBJECT_HIT[o.kind]&&e.tx>=o.x-1&&e.tx<=o.x+o.w&&e.ty>=o.y-1&&e.ty<=o.y+o.h)||null;return e.pit}
+function rimDist(o,x,y){let bd=1e9;for(const r of OBJECT_HIT[o.kind]){const x0=o.x*T+r[0],y0=o.y*T+r[1],x1=o.x*T+r[2],y1=o.y*T+r[3];
+  bd=Math.min(bd,Math.hypot(x-Math.max(x0,Math.min(x1,x)),y-Math.max(y0,Math.min(y1,y))))}return bd}
+const rimOn=(A,e,x,y)=>{const o=rimPit(A,e);return !!o&&x>=o.x&&x<o.x+o.w&&y>=o.y&&y<o.y+o.h}; // a tile of the hole's box
+// Are you stepping down into this hole right now? (checkPortals, js/world.js)
+function rimStep(A,e){const o=rimPit(A,e);if(!o)return false;const d=rimDist(o,player.x,player.y);
+  if(player.rimTap===e&&d<=RIM.tapReach&&(player.tx===null||d<=RIM.reach))return true; // you tapped the hole and walked up to it
+  const m=player.mv,cx=o.x*T+o.w*T/2,cy=o.y*T+o.h*T/2,vx=cx-player.x,vy=cy-player.y;
+  const push=m&&d<=RIM.reach&&(m.x*vx+m.y*vy)/((Math.hypot(m.x,m.y)*Math.hypot(vx,vy))||1)>=RIM.into;
+  if(!push){if(player.rimE===e)player.rimE=null;return false}
+  if(player.rimE!==e){player.rimE=e;player.rimT0=time}
+  return time-player.rimT0>=RIM.hold}
 function exitTrigger(A,e,x,y){
+  if(e.rim)return false;  // PIT1: a hole goes by rimStep, never by standing on a tile
   if(e.join)return joinHit(e,x,y); // ED1: a joined border, the whole gap in the trees (js/join.js)
   if(x===e.tx&&y===e.ty)return true;
   if(Math.abs(e.tx-x)+Math.abs(e.ty-y)!==1)return false;
@@ -170,7 +188,7 @@ function exitTrigger(A,e,x,y){
   const c=A.rows[y]&&A.rows[y][x];return c===A.rows[e.ty][e.tx]&&!!AREA_TILES[c]&&EXIT_WIDE.has(AREA_TILES[c].name)}
 // A tap counts as tapping an exit if it's on it or right beside it, as before, or (v0.94) anywhere on the building or rock
 // within 2 tiles of a doorway: tapping the top of the crypt's dark doorway used to walk you round behind the crypt.
-const exitNear=(A,e,x,y)=>(e.join&&joinBeyond(e,x,y))||(Math.abs(e.tx-x)<=1&&Math.abs(e.ty-y)<=1&&(e.tx===x||e.ty===y))||
+const exitNear=(A,e,x,y)=>e.rim?rimOn(A,e,x,y):(e.join&&joinBeyond(e,x,y))||(Math.abs(e.tx-x)<=1&&Math.abs(e.ty-y)<=1&&(e.tx===x||e.ty===y))||
   (!exitEdge(A,e)&&!okIn(pathFree,x,y)&&Math.max(Math.abs(e.tx-x),Math.abs(e.ty-y))<=2);
 function walkGrid(gx,gy){pathSync();
   const A=curArea(),ex=A&&A.exits||[],near=ex.filter(e=>exitNear(A,e,gx,gy)),k=near.length?ex.indexOf(near.length>1&&near[0].join?joinNearest(near,gx,gy):near[0]):-1,open=ex[k];
@@ -187,6 +205,7 @@ function walkGoal(e,tx,ty){
   let gx=Math.floor(tx/T),gy=Math.floor(ty/T);const W=walkGrid(gx,gy),G=W.G;
   // Tapped a building or rock next to a doorway (v0.94): walk to the doorway itself, not the nearest bit of ground.
   if(W.ex&&W.ex.join&&!okIn(pathFree,gx,gy)){[tx,ty]=joinClamp(W.ex,tx,ty);gx=Math.floor(tx/T);gy=Math.floor(ty/T)}
+  else if(W.ex&&W.ex.rim){} // PIT1: tapped a hole: walk to the nearest bit of its edge (below), not round to one tile
   else if(W.ex&&!okIn(pathFree,gx,gy)){tx=W.ex.tx*T+8;ty=W.ex.ty*T+8;gx=W.ex.tx;gy=W.ex.ty}
   let ex=Math.floor(e.x/T),ey=Math.floor(e.y/T);
   // Standing in the open corner of a blocked tile, or cut off from your own tile's middle: start from the open tile beside you.
@@ -196,11 +215,12 @@ function walkGoal(e,tx,ty){
   let Gs=G;if(!okIn(G,ex,ey)){Gs=G.slice();Gs.no=G.no;Gs.out=G.out.slice();Gs.out[ey*MW+ex]=0;Gs[ey*MW+ex]=1}
   const f=Gs===G?fieldIn(G,W.C,ex,ey):fieldIn(Gs,new Map(),ex,ey);
   const Wg=Gs===G?W:{G:Gs,C:new Map()};
-  if(okIn(Gs,gx,gy)&&f[gy*MW+gx]!==PATH_FAR)return{x:tx,y:ty,W:Wg};
+  const rim=W.ex&&W.ex.rim?W.ex:null; // PIT1: a tap on a hole steps you down when you get there (rimStep)
+  if(okIn(Gs,gx,gy)&&f[gy*MW+gx]!==PATH_FAR)return{x:tx,y:ty,W:Wg,rim};
   let best=-1,bd=1e9,bs=PATH_FAR;
   for(let i=0;i<f.length;i++){const s=f[i];if(s===PATH_FAR)continue;
     const d=Math.hypot((i%MW)*T+8-tx,((i/MW)|0)*T+8-ty);if(d<bd-0.01||(d<bd+0.01&&s<bs)){bd=d;bs=s;best=i}}
-  return best<0?{x:tx,y:ty,W:Wg}:{x:(best%MW)*T+8,y:((best/MW)|0)*T+8,W:Wg}}
+  return best<0?{x:tx,y:ty,W:Wg,rim}:{x:(best%MW)*T+8,y:((best/MW)|0)*T+8,W:Wg,rim}}
 
 // Running in fear (optimization lane, Nov 27; Brogue's "safety map", docs/research/pathing.md). A feared mob used to run in a
 // straight line directly away from you, so it slammed into the nearest wall, tree or corner and ground there. Now it walks

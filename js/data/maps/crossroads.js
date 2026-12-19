@@ -79,7 +79,7 @@ exit west_creek 0 18 to=graveyard   # ED1: you can wade across too, the picture 
 # wide as Wolfwood's where they meet, and you step out on the same line. A wolf's tracks come up from the creek onto the
 # road (the same tracks leave it again in Wolfwood, by the bones of a deer).
 exit north 26 0 to=wolfwood land=57,45.5
-exit sinkhole 38 23 to=rat_tunnel at=mouth
+exit sinkhole 38 23 to=rat_tunnel at=mouth rim   # PIT1 (owner, Dec 18): walk into the hole from any side, or tap it; this tile is where you climb back out
 # by the town road: the easiest rats
 spawn rat 1 21 37
 spawn rat 1 28 33

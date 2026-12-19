@@ -19,7 +19,7 @@ function update(dt){
     if(player.tollT>0)player.tollT=Math.max(0,player.tollT-dt);
     if(player.hideT>0)player.hideT=Math.max(0,player.hideT-dt); // Old Scar's Hide Grips (pink trick) // the Toll's slow further out (v0.79)
     if(player.held>0||player.stunT>0){player.held=Math.max(0,(player.held||0)-dt);player.stunT=Math.max(0,(player.stunT||0)-dt);mx=0;my=0;player.tx=null}
-    const steering=mx!==0||my!==0;if(steering)player.lastMove={x:mx,y:my}; // which way you were heading when you took an exit
+    const steering=mx!==0||my!==0;if(steering)player.lastMove={x:mx,y:my};player.mv=steering?{x:mx,y:my}:null;if(steering)player.rimTap=null; // mv: PIT1 (walking into a hole) // which way you were heading when you took an exit
     if(player.fd>0){player.fd-=dt;if(steering||player.tx!==null){player.fd=0;log('You get back up.','#9aa')}
       // Still Water (Monk fork): health and mana come back fast while you lie there.
       if(player.fd>0&&player.fdStill){player.hp=Math.min(maxHP(player.lvl),player.hp+maxHP(player.lvl)*player.fdStill*dt);player.mp=Math.min(maxMP(player.lvl),player.mp+maxMP(player.lvl)*player.fdStill*dt)}

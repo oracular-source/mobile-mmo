@@ -208,7 +208,7 @@ $('pno').addEventListener('click',closePrompt);
 // tile right beside it, never on a tile that would take you straight back. Map-edge exits still put you 2 tiles in.
 function areaSpot(A,ex,dir){
   let offs=[[0,2],[0,-2],[2,0],[-2,0],[0,3],[0,-3],[3,0],[-3,0],[2,2],[-2,2],[2,-2],[-2,-2]];
-  if(!exitEdge(A,ex))offs=[[0,1],[0,-1],[1,0],[-1,0]].concat(offs);
+  if(!exitEdge(A,ex)&&!ex.rim)offs=[[0,1],[0,-1],[1,0],[-1,0]].concat(offs); // PIT1: climbing out of a hole lands you 2+ tiles clear of its edge
   if(dir&&(dir.x||dir.y)){const d=Math.hypot(dir.x,dir.y);offs=offs.map((o,i)=>[o,i]).sort((a,b)=>{const s=o=>(o[0]*dir.x+o[1]*dir.y)/(d*Math.hypot(o[0],o[1]));return (s(b[0])-s(a[0]))||(a[1]-b[1])}).map(o=>o[0])}
   // Open ground only (v0.64, owner: coming up out of the rat tunnel dropped you in a pocket behind the lamppost that was
   // hard to get out of): a spot needs most of the ground around it open, so you never arrive boxed in by a tree, a post
@@ -237,7 +237,7 @@ function enterZone(id,from,at,land){ // land (v0.172): [x,y] in tiles where you 
   player.target=null;player.tx=null;player.cast=null;player.queued=null;bubbles.length=0;parts.length=0;floats.length=0;
   if(id==='dun'){run.t0=time;run.kills=0;run.xp=0;run.loot=[];run.chest=null;run.portal=null;run.stairs=null;player.x=DUN.start.x;player.y=DUN.start.y;log('Old Zone: the first crypt (frozen, kept to compare).','#c8a0ff');floatText(player.x,player.y-30,'Old crypt','#c8a0ff',true)}
   else if(id==='arena'){player.x=ARENA.start.x;player.y=ARENA.start.y;log('Testing grounds. Spawn mobs from the DEV panel.','#ff8a80')}
-  else if(A){const ex=(at&&A.exits.find(e=>e.name===at))||(from&&A.exits.find(e=>e.to===from)),p=land&&land.length===2?{x:land[0]*T,y:land[1]*T}:ex?areaSpot(A,ex,player.lastMove):A.start;player.x=p.x;player.y=p.y;player.atExit=ex||null;player.exitGuard=ex||null;player.exitGuardT=time;player.atSummon=null;
+  else if(A){const ex=(at&&A.exits.find(e=>e.name===at))||(from&&A.exits.find(e=>e.to===from)),p=land&&land.length===2?{x:land[0]*T,y:land[1]*T}:ex?areaSpot(A,ex,player.lastMove):A.start;player.x=p.x;player.y=p.y;player.rimTap=null;player.rimE=null;player.atExit=ex||null;player.exitGuard=ex||null;player.exitGuardT=time;player.atSummon=null;
     const col=(AREA_TINT[A.tint]||{}).text||'#9fd8c0';
     log(id==='crypt'&&from==='wolfwood'?'You duck into the old tunnel. It slopes down into cold blue light.':id==='crypt'?'You descend the stairs into the crypt. Cold air and old bone, and somewhere below, candles still burning.':from==='crypt'&&id==='wolf'?'You climb out of the tunnel into a hillside of mossy boulders. Firs all around.':from==='crypt'?'You climb back up into the Sunken Graveyard.':from==='rat_tunnel'?'You climb out of the dark into the open air.':A.enter||('You stand in the '+A.name+'.'),col);
     floatText(player.x,player.y-30,A.name,col,true)}
@@ -309,7 +309,7 @@ function checkPortals(){
     if(on&&!run.atPortal)finishRun();run.atPortal=on}
   const A=curArea();
   if(A){checkSummon(A);checkChests(A);checkBars(A);if(!netGuestMirror()){checkSeals(A);checkLocks(A)} // a guest's floor follows the host's (js/net.js)
-    const tx=Math.floor(player.x/T),ty=Math.floor(player.y/T),ex=A.exits.find(e=>exitTrigger(A,e,tx,ty)); // v0.94: doorways fire under your feet, not a tile early
+    const tx=Math.floor(player.x/T),ty=Math.floor(player.y/T),ex=A.exits.find(e=>exitTrigger(A,e,tx,ty))||A.exits.find(e=>e.rim&&rimStep(A,e)); // v0.94: doorways fire under your feet, not a tile early
     // The exit you just came out of wakes up 1 second after you arrive (owner, Nov 20; was "after walking 3 tiles away"):
     // you can run straight back in (to help a friend), but you can't flicker in and out. If you're already back on it when the
     // second is up, it takes you through then (you always arrive 2+ tiles off it, so arriving never counts as standing on it).

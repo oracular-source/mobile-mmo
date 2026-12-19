@@ -9,6 +9,7 @@ const CHANGES=[
     "Rat holes in Gnawbone's tunnel look like burrows, and ground mist everywhere fades out softly instead of in boxes.",
     "The chapel only turns see-through when you're really behind it, both wall-gap candles show, and the hunter's remains in Wolfwood are easier to spot.",
     "Wading water hugs your legs instead of drawing a box, and Dungeon 1's bedrolls, torn banner, urn and the foundry's firewood look like what they are.",
+    "Gnawbone's pit in the crossroads: you can go down from any side now. Walk into the hole, or tap the hole itself. Just walking past its edge no longer drops you in.",
     "Malrec's eye no longer half-closes when you hit him, so he never looks like he's blinking.",
     'New music in the crossroads and Wolfwood: calmer, with the instruments blended together instead of a flute out in front. Same family as the graveyard, so walking between the three feels like one place.',
     'New setting: Settings → Display → Detail. Balanced or Light draws the game on fewer pixels, which can run much smoother on phones. You see a little more of the world; pinch to zoom back in.',

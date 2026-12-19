@@ -98,7 +98,7 @@ function tapWorld(clientX,clientY,targetOnly){
   if(settings.move!=='tap')return; // only tap-to-walk walks on a ground tap
   // Find the way round trees and walls (js/path.js). tapGoal marks this walk as yours, so it paths; anything else that
   // sets tx (the sim's bots) keeps walking straight, and the sims stay the same.
-  const g=walkGoal(player,wx,wy);g.raw=[wx,wy];player.tx=g.x;player.ty=g.y;player.tapGoal=g;player.stuckT=0;player.sit=false;
+  const g=walkGoal(player,wx,wy);g.raw=[wx,wy];player.tx=g.x;player.ty=g.y;player.tapGoal=g;player.rimTap=g.rim||null;player.stuckT=0;player.sit=false;
 }
 // Keyboard (PC): WASD or arrows walk (update.js reads keys), the spell keys cast (1-8 unless rebound in Settings →
 // Keyboard & mouse), Tab / Shift+Tab pick targets, Esc closes the open window (or drops your target), C opens your
