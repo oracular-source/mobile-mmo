@@ -22941,7 +22941,9 @@
   "ask": [
    "8. Ground pilot: is this the direction (more kinds of patches, clustered, worn paths)? If yes it goes live in the crossroads, then every area. Recommendation: yes",
    "9. Anything you want more or less of (flowers, dirt, moss, stones)?"
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.706",
@@ -22950,7 +22952,8 @@
   "tag": "Draft: ground love pass (crossroads)",
   "file": "v0.694-grd1-ground-b.gif",
   "title": "DRAFT: Ground pilot, the campfire",
-  "note": "Same flip. The ground round the campfire is trodden to bare dirt, with a worn shortcut to the road, and greener, damper grass under the trees behind it. True brightness."
+  "note": "Same flip. The ground round the campfire is trodden to bare dirt, with a worn shortcut to the road, and greener, damper grass under the trees behind it. True brightness.",
+  "passed": true
  },
  {
   "version": "v0.706",
@@ -22959,7 +22962,8 @@
   "tag": "Draft: ground love pass (crossroads)",
   "file": "v0.694-grd1-ground-c.gif",
   "title": "DRAFT: Ground pilot, Old Wick's bank",
-  "note": "Same flip. A faint trodden line runs from the road round the bush to where Old Wick fishes; the grass by the creek is darker and damper, with moss in it. True brightness."
+  "note": "Same flip. A faint trodden line runs from the road round the bush to where Old Wick fishes; the grass by the creek is darker and damper, with moss in it. True brightness.",
+  "passed": true
  },
  {
   "version": "v0.706",
@@ -22969,7 +22973,8 @@
   "file": "v0.694-ed1c-wading.gif",
   "title": "LIVE: Wading: the ring stays in the water",
   "note": "Walking out of the crossroads creek. Left is before: the ripple ring and the water at your legs came up onto the bank with you. Right is now: each bit of the ring and the water only shows where the ground is really water, so it shrinks away at the shoreline as you step out. True brightness, 3x.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.706",
@@ -22979,7 +22984,8 @@
   "file": "v0.694-ed1c-urn.gif",
   "title": "LIVE: Dungeon 1: the spilled urn is back",
   "note": "The catacomb urn lies tipped on its side again, its dark mouth to the right and a fan of grey ash spilled out on the floor, still clear of the wall. Left before (standing), right now. True brightness, 3x.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.706",
@@ -22989,7 +22995,8 @@
   "file": "v0.694-ed1c-bedrolls.gif",
   "title": "LIVE: Dungeon 1: bedrolls as long as a person",
   "note": "The cult's bedrolls by the south wall are now a body long (20 px, a person is 18 tall) and wider, with the pillow, the turned-back top and a little thickness at the front. Left before, right now. True brightness, 3x.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.706",
@@ -22999,7 +23006,8 @@
   "file": "v0.694-ed1c-bridge.gif",
   "title": "LIVE: Crossroads: handrails on the old bridge",
   "note": "From your note: low wooden handrails down both sides of the bridge, a post at each end and one in the middle, so you can't fall off. They start and stop exactly where the boards do, and you still walk the deck between them. True brightness, nothing brightened. Before, then after.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.706",
@@ -23011,6 +23019,8 @@
   "note": "From your notes: the worn dirt patch under the bank door is now a stone walk from the square up to his steps, and the lamp post's lantern hangs out over that walk (its glow moved with it). Barrels and crate stay. True brightness, nothing brightened. Before, then after.",
   "ask": [
    "6. The small white thing you saw on the road left of the banker isn't anything we placed: nothing sits on that spot in the game, and I watched it for 30 seconds without it showing up. It was only in that one clip, so it was most likely something passing through (a critter) at that moment. If you still see it in the game, send me a screenshot and I'll hunt it down. Recommendation: nothing to remove."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  }
 ]
