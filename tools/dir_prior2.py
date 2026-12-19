@@ -260,10 +260,10 @@ def figure(view, t=0, n=8, pose=None, sway=0, slump=False, slosh=0, rings=(), sm
         for j, (a, b) in enumerate(zip(pts, pts[1:])):
             u = j / max(1, len(pts) - 2)
             for q in B.line(a, b):
-                for d in ((0, 0), (0, -1), (1, 0)):
+                for d in ((0, 0),):                            # one subtle 1 px streak, fading in toward the anchor
                     r_ = (q[0] + d[0], q[1] + d[1])
-                    if r_ in keep or (z < 0 and r_ in solid): continue
-                    out[r_] = 'W' if u > 0.75 and d == (0, 0) else 'G' if u > 0.4 else 'g'
+                    if r_ in keep or (z < 0 and r_ in solid) or u < 0.3: continue
+                    out[r_] = 'G' if u > 0.7 else 'g'
         smear = None
     if smear:
         if z >= 0:
@@ -447,7 +447,7 @@ def side_swing(view, i, take='B'):
                 a = k * math.pi / 4 + 0.4; put(px, (hx + round(7 * math.cos(a)), hy + round(5 * math.sin(a))), 'Q', phi)
     f_ = math.sin(math.radians(phi)); fwd = (1 if f_ > 0 else -1) if abs(f_) > 0.5 else -SIDE[view]
     lean = {2: -1, 3: -1, 5: 1, 6: 1}.get(i, 0) * fwd               # he twists back into the wind-up and leans into the hit
-    out = figure(view, i, 10, pose=side_pose(view, i), smear=sm, extra=hit, drips=False, sway=lean)[0]
+    out = figure(view, i, 10, pose=side_pose(view, i), smear=sm, extra=None, drips=False, sway=lean)[0]   # no splash on the hit (owner, Dec 19: clean)
     TAKE = 'B'; return out
 
 
