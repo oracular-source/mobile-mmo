@@ -50,6 +50,8 @@ MODEL SHEET (true pixels; x from his centre line, r = row from the hood tip, 0..
   ROUND 5    big circling fires get their own style (no streaming tail; draft i ember wheel / ii coal orb, big_fire()); the cast
              shot is unchanged. Floats 8 px (was 5). Ring centre body row 47, ry 6 (rx 33 / 36, spin +3): the big fires pass
              below the lower bells' tips. scene() logs fire-on-sleeve pixels in OVERLAP. Canvas 96 x 84.
+  ROUND 8    first orbs drop from the TOP cuffs (spawn), half-health orbs from the LOWER cuffs (reveal default); the whole
+             puppet reacts: threads pull the arm up taut, body lifts, then the arm jolts down as the orb drops, body sways
   ROUND 7    new orbs come out of him (emerge()): from under the hem (default) or out of the lower cuffs; spawn.gif
   ROUND 6    owner picked ii (coal orb): every circling orb radius 7 (15 px), steady outline (only cracks/skin flicker).
 ROUND 3 (owner Dec 18 evening: "maybe he just summons fire out of his sleeves and throws a fireball at you, and the ones that are
@@ -549,11 +551,13 @@ def emerge(frames, durs, how, base_four=False, spawn=False):
         k = max(0., (i - 2) / (n - 3))                  # 0..1: out and into place
         ke = k * k * (3 - 2 * k)
         new, glows, sp = [], [], []
+        jerk, bobs, sway = (-1, -2, -2, 2, 1, 0, 0, 0), (0, 1, 1, 0, 0, 0, 0, 0), (0, 0, 0, -1, 1, 0, 0, 0)
         for sgn, ang in ((-1, a + math.pi / 2), (1, a + 3 * math.pi / 2)) if not spawn else ((-1, a + math.pi / 2), (1, a - math.pi / 2)):
             tx = CX + (RX4 if four else RX2) * math.cos(ang); ty = oy + OYO + ORY * math.sin(ang)
             if how == 'hem': sx, sy = CX + sgn * 7, oy + HEM + 1
+            elif how == 'top': sx, sy = CX + sgn * (22 + 1.5), oy + 4 + 11 + jerk[i]
             else:
-                lw = low_pt(1.); sx, sy = CX + sgn * (lw[0] + 1.5), oy + lw[1] + 9
+                lw = low_pt(1.); sx, sy = CX + sgn * (lw[0] + 1.5), oy + lw[1] + 9 + jerk[i]
             if i < 3:                                   # the glow before it appears
                 glows.append((sx, sy - 1))
                 if how == 'hem':
@@ -564,9 +568,15 @@ def emerge(frames, durs, how, base_four=False, spawn=False):
             rad = round(3 + 4 * ke)
             depth = ang if ke > .7 else math.pi / 2      # stays in front until it has nearly reached its place in the ring
             new.append((depth, x, y, rad, (0, 0), True))
-        cuff = ('lr', 0, g) if how == 'sleeves' and i < 4 else None
-        frames.append(scene(40 + i, base + new, backk=1. if four else 0, glows=glows, sparks=sp, cuff=cuff,
-                            look=0, sleeves=((22, 4), (22, 4)))); durs.append(100 if i < 3 else 90)
+        # whole-body reaction (owner: more than the cuff): the threads pull the arm up taut while the fire gathers, the shoulders
+        # and robe lift with it, then the arm drops with a jolt as the orb falls out, the body sways and settles
+        top = how == 'top'
+        cuff = (('LR' if top else 'lr'), 0, g) if i < 4 else None
+        up_slv = ((22, 4 + jerk[i]), (22, 4 + jerk[i])) if top else ((22, 4 - (i < 3)), (22, 4 - (i < 3)))
+        lw = low_pt(1.); low = ((lw[0], lw[1] + jerk[i]), (lw[0], lw[1] + jerk[i])) if not top and how != 'hem' else None
+        frames.append(scene(40 + i, base + new, backk=1. if four else 0, glows=glows, sparks=sp, cuff=cuff, low=low,
+                            look=(0, 0, -1, 1, 0, 0, 0, 0)[i], sleeves=up_slv, taut=1 if i < 3 else 0, bob=bobs[i], shake=sway[i]))
+        durs.append(100 if i < 3 else 90)
 
 
 def spawn_frames():
@@ -574,12 +584,12 @@ def spawn_frames():
     frames, durs = [], []
     for i in range(3):
         frames.append(scene(i, [], look=0, sleeves=((22, 4), (22, 4)))); durs.append(120)
-    emerge(frames, durs, 'hem', spawn=True)
+    emerge(frames, durs, 'top', spawn=True)   # owner, round 8: the first orbs drop out of his top sleeves
     for f in idle_frames(12, a0=0.)[1:]: frames.append(f); durs.append(110)   # the orbs landed at the sides = idle's a=0
     return frames, durs
 
 
-def reveal_frames(how='hem'):
+def reveal_frames(how='sleeves'):   # round 8: the lower sleeves are the default
     # ---- reveal: two-arm idle beat, threads go taut and shake, two new threads drop and rip the back sleeves out, candle flames fall in
     frames, durs = [], []
     for f in idle_frames(4): frames.append(f); durs.append(110)
@@ -604,10 +614,9 @@ def reveal_frames(how='hem'):
 
 def main():
     OVERLAP.clear()
-    fr, du = reveal_frames('hem'); save_gif(fr, du, 'reveal.gif'); o1 = list(OVERLAP); OVERLAP.clear()
-    fr, du = reveal_frames('sleeves'); save_gif(fr, du, 'reveal_sleeves.gif'); o2 = list(OVERLAP); OVERLAP.clear()
-    fr, du = spawn_frames(); save_gif(fr, du, 'spawn.gif'); o3 = list(OVERLAP)
-    for nm, o in (('reveal', o1), ('reveal_sleeves', o2), ('spawn', o3)):
+    fr, du = spawn_frames(); save_gif(fr, du, 'spawn.gif'); o1 = list(OVERLAP); OVERLAP.clear()
+    fr, du = reveal_frames('sleeves'); save_gif(fr, du, 'reveal.gif'); o2 = list(OVERLAP)
+    for nm, o in (('spawn', o1), ('reveal', o2)):
         print(nm, 'frames with fire in front of a sleeve:', [i for i, q in enumerate(o) if q[0]], ' behind:', [i for i, q in enumerate(o) if q[1]])
     # ---- lineup at true size, one ground line, 4x
     mine = scene(0, [orbit(math.pi * .15), orbit(math.pi * 1.15)])

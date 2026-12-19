@@ -230,7 +230,7 @@ def shift(px, dx_of_y):
     return {(x + dx_of_y(y), y): c for (x, y), c in px.items()}
 
 
-def figure(view, t=0, n=8, pose=None, sway=0, slump=False, slosh=0, rings=(), smear=None, extra=None, eyes=True, drips=True, rx=15):
+def figure(view, t=0, n=8, pose=None, sway=0, slump=False, slosh=0, rings=(), smear=None, extra=None, eyes=True, drips=True, rx=15, shear=0, lift=0):
     phi = VIEWS[view]; pose = pose or {}
     bd = body(phi, t, eyes)
     bd = shift(bd, lambda y: sway if y <= -8 else (sway // 2 if y <= -3 else slosh))
@@ -241,8 +241,11 @@ def figure(view, t=0, n=8, pose=None, sway=0, slump=False, slosh=0, rings=(), sm
     (bx, _), bz = proj(25, 12, -10, phi)
     if bz > 0.3:
         for q, c in (((bx, -10), 's'), ((bx - 1, -10), 's'), ((bx, -9), 'S'), ((bx - 1, -9), 'S')): bd[(q[0] + sway // 2, q[1])] = c
-    fx = stream(phi, t) if pose.get('stream', True) else {}
+    fx = stream(phi, t, wide=pose.get('surge')) if pose.get('stream', True) else {}
     fx = shift(fx, lambda y: sway if y <= -8 else 0)
+    if shear or lift:                                          # the WHOLE body leans (each row by its height) and rises: never a slid strip
+        T = lambda d: {(x + round(shear * (-y) / 34), y - lift): c for (x, y), c in d.items()}
+        bd, arm, lan, cfx, fx = T(bd), T(arm), T(lan), T(cfx), T(fx)
     rg = list(rings)
     if drips:
         src = [(-10, 0, 2, 1), (10, 0, 2, 5), (-5, 0, 2, 6)] + ([(lan and min(q[0] for q in lan) + 2, max(q[1] for q in lan) + 1, 2, 3)] if z > -0.2 else [])
@@ -500,6 +503,37 @@ def grasp2(view, i, take='B'):
     TAKE = 'B'; return out
 
 
+# ---------- the wail, round 2 (owner, Dec 19: "flail his anchor a little bit up in the air from left to right, so it's not straight up";
+# rule: never animate by sliding a few lines of pixels, move the whole body) ----------
+# He rises off the water, his whole body leans back and sways after the anchor, which he waves overhead at his normal arm length in two
+# sweeps, his left to his right and back; his lights flare and the water surges out of the hood. It flows straight into the vanish.
+WAIL_A = [None, -5, 15, -15, -45, -65, -30, 10, 15, -20]       # arm angle from straight up, + toward his left (kept off his face)
+WAIL_MS = [110, 110, 110, 100, 100, 110, 100, 100, 110, 160]
+
+
+def wail8(view, i):
+    phi = VIEWS[view]; c, sn = math.cos(math.radians(phi)), math.sin(math.radians(phi))
+    sweep = (1 if c > 0 else -1) if abs(c) > 0.3 else (1 if sn > 0 else -1)   # screen direction of his left (side-on: forward)
+    back = -(1 if sn > 0 else -1) if abs(sn) > 0.3 else 0                    # leaning back, away from where he faces
+    if WAIL_A[i] is None: return figure(view, 0, 8, drips=False)[0]
+    a = math.radians(WAIL_A[i]); sh = shoulder(view)
+    hand = (round(sh[0] + sweep * ARM * math.sin(a)), round(sh[1] - ARM * math.cos(a)))
+    axis = (hand[0] - sh[0], hand[1] - sh[1] - 1)
+    pose = {'hand': hand, 'axis': axis, 'surge': 5 if i in (3, 4, 5, 6) else None}
+    shear = back * (2 if 2 <= i <= 8 else 1) + sweep * round(1.5 * math.sin(a))  # leans back, and sways after the anchor
+    lift = 2 if 3 <= i <= 7 else 1
+    def flare(px, v, t):
+        if 3 <= i <= 6:                                           # the lights flare white-green
+            for q, ch in list(px.items()):
+                if ch == 'e':
+                    px[q] = 'E'
+                    for d in ((1, 0), (-1, 0)):
+                        r_ = (q[0] + d[0], q[1] + d[1])
+                        if px.get(r_) in ('h', 'j'): px[r_] = 'e'
+    return figure(view, i, 10, pose=pose, drips=False, shear=shear, lift=lift, extra=flare,
+                  rx=15 + (2 if 4 <= i <= 7 else 0), rings=[(-8, 1, (i - 3) % 4), (8, 1, (i - 2) % 4)] if i >= 3 else ())[0]
+
+
 # ---------- front only ----------
 def rear(px, r):
     """Rear back: everything above row -18 lifts r rows; the row at -18 is repeated to fill (never squashed)."""
@@ -636,6 +670,13 @@ def rows_of(px):
     return {'x0': x0, 'y0': y0, 'rows': [''.join(r) for r in g]}
 
 
+if __name__ == '__main__' and '--wail' in sys.argv:
+    out = [a for a in sys.argv[1:] if not a.startswith('--')]; out = out[0] if out else '/tmp/prior8g'; os.makedirs(out, exist_ok=True)
+    wl = [compass(lambda v: wail8(v, i)) for i in range(10)]
+    B.gif(out + '/wail.gif', wl, WAIL_MS); B.gif(out + '/wail-slow.gif', wl, [m * 3 for m in WAIL_MS])
+    B.gif(out + '/wail_vanish.gif', [up(img(wail8('s', i))) for i in range(10)] + [up(img(vanish(i))) for i in range(1, 12)],
+          WAIL_MS[:-1] + [110] + VANISH_MS[1:])
+    print('wrote', out); sys.exit()
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else '/tmp/prior8e'; os.makedirs(out, exist_ok=True)
     order = ['s', 'se', 'e', 'ne', 'n', 'nw', 'w', 'sw']
