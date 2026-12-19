@@ -23,8 +23,8 @@ MAPS.wolfwood = {
     'FFFnnnnFnnFvvFnvvvvvvnFOnnnnnnnnOnnFnnn::nnnnnFFFFfnnnnnnnFFFFFF',
     'FFFnnnnfnFnvnnvFFvFvvFvnnnnnnnnnnnFFnnn::nnnnnnfFFFFnnnnnnfFFFFF',
     'FFFnnFFFFnvnvnvvFnFnFFnnnnnnnnnnnnnnnFn::nnnnnnfnFFFFnnnnFFFnFFF',
-    'FFnnFnnnnnnvnvnFFvvvFnnnnnnnnnnBnFnnnnn::nnnnnnFFFFFvvnvvvfnnnFF',
-    'FFFnnfFnnFnvvnvfvFFFnFvnnBnnnnnnnnnnnnn:::nnnnFFFFFvvFnFvnnFnnFF',
+    'FFnnFnnnnnnvnvnFFvvvFnnnnnnnnnnnnFnnnnn::nnnnnnFFFFFvvnvvvfnnnFF',
+    'FFFnnfFnnFnvvnvfvFFFnFvnnnnnnnnnnnnnnnn:::nnnnFFFFFvvFnFvnnFnnFF',
     'FFnnFFFfFFFFnnFFvvnvvFvnnnnnnnnnkknnnnnn::nnnnFFFFFvnvvFvvvFFFFF',
     'FFnnnnnFFFFnnnnnFFnnnFFFnFnvnktvFnnnnnnn::nnFFnFFFfvFvnvvFnnnFFF',
     'FFFnFnnnnnnnnnnnnnnFfnnnFnFknvkkkFtFFnnn:::FFnnnnFFFvvnFnvFnnFFF',
@@ -93,7 +93,9 @@ obj lantern 58 44
 # a stew pot still hangs over the fire (v0.87; the second bedroll and the camp kit were cut: they did not read).
 # Story 2, the woodcutters gave up: a fir half sawn through with the saw left in it, their stack gone grey, a cart.
 # Story 3, the blight kills: a deer's bones in the grey, toadstools (foxfire cut in v0.88: it did not read).
-obj hunter_remains 31 7
+# ED1b (Dec 18): two tiles up and one left, so the fir south-east of it no longer hides his bow and horn and the dead tree's twigs stay clear; the two crypt bone heaps
+# (B tiles) that stood here are gone: on a square of crypt floor they read as a skull-and-crossbones badge, not bones in the wood.
+obj hunter_remains 30 5
 obj saw_log 45 13
 obj log_stack 47 15
 obj stump 49 14

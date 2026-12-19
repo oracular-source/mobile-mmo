@@ -748,7 +748,11 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       if(o.kind==='town_gate'){const im=gateImg(o),X=o.x*T,Y=o.y*T; // v0.172: sorted with characters, so you walk through the arch (and the gate fades while you're behind it), never over it
         A.trees.push({tree:im,x:X-im.ox,y:Y+o.h*T-1,px:X-im.ox,py:Y-im.oy,b:[X-im.ox,Y-im.oy,X-im.ox+im.c.width-1,Y+o.h*T],a:1});return}
       if(o.kind==='chapel'){const im=chapelImg(o),X=o.x*T,Y=o.y*T;im.box=[0,0,im.c.width-1,im.c.height-1];
-        A.trees.push({tree:im,x:X-im.ox,y:Y+o.h*T-1,px:X-im.ox,py:Y-im.oy,b:[X-im.ox,Y-im.oy+20,X-im.ox+im.c.width,Y+o.h*T],a:1});return} // sorted with characters, like a tree
+        // ED1b (RF2 leftover): the fade box hugs the walls as drawn (solid pixels only), not the picture's padding and
+        // see-through shadow, which made the chapel fade while you walked a tile clear of its side walls.
+        const cw=im.c.width,ch=im.c.height,d=im.c.getContext('2d').getImageData(0,0,cw,ch).data;let wl=cw,wr=0;
+        for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(d[(y*cw+x)*4+3]>200){if(x<wl)wl=x;if(x>wr)wr=x}
+        A.trees.push({tree:im,x:X-im.ox,y:Y+o.h*T-1,px:X-im.ox,py:Y-im.oy,b:[X-im.ox+wl,Y-im.oy+20,X-im.ox+wr,Y+o.h*T],a:1});return} // sorted with characters, like a tree
       if(SORTED_OBJS.has(o.kind)){const im=objImg(A,o);if(im){A.trees.push({tree:im,x:im.px,y:o.y*T+o.h*T-1,px:im.px,py:im.py,b:[im.px,im.py,im.px+im.c.width-1,o.y*T+o.h*T],a:1,obj:o});return}}
       HB_CUR=hbOn?(A.hbRec['o'+A.objs.indexOf(o)]=[]):null;const own=hbOn&&sorter.obj(o);PAINT_A=A;drawObj(g,R,o);PAINT_A=null;if(own)sorter.done();HB_CUR=null});
   HB_CUR=null;yield}
