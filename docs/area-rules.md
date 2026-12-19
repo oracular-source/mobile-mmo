@@ -16,6 +16,12 @@ Zone 1 got its small details in passes afterwards. From Zone 2 on they're part o
 - **Build these in from the first draft:** both sides of every border, 8-direction monsters, walk-behind and hitboxes, critters that never pop.
 - **Small and few:** one or two per screen, quiet enough to find rather than be shown.
 
+## Each area has its own feel, and many small things carry it (owner, Dec 19 01:25-01:31)
+- **An area's mood comes from everything together, not one dial:** the ground and grass colour, the trees, the birds and critters, the sounds and music. Shift one thing hard (even with a soft lead-in) and it reads as black and white next to the area before; shift several things a little and the place feels different without a jump.
+- **Moving from area to area,** change the vibe a little in each of those at once: e.g. the crossroads brighter and alive (colourful songbirds), the graveyard darker soil and grass, crows, quieter.
+- **Light touch:** reuse what we have (a recoloured bird on the crow's animation, a lighter call), and check the two areas side by side at a border before calling it done.
+- We're learning this as we go: write down each area's mood ingredients in its brief.
+
 ## How full an area is (XP1, owner Dec 14)
 - One sweep of an area (every spawn killed once) should give about 0.6–1.0 of a level at its middle level, with a step-up spot of monsters 2–3 levels higher inside it; monsters by the start or a road at most 1–2 levels above a player who'd be there; don't cram. Measure with `python3 tools/sweep.py`; the full system is `docs/pace.md`.
 
