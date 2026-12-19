@@ -548,7 +548,7 @@ def death():
     for H, bot, drop, t, wide in ((12, None, 5, 90, 0), (10, None, 11, 80, 0), (5, -4, None, 90, 2), (7, -6, None, 90, 1), (5, -4, None, 700, 2)):
         back, front = robe_heap(H, wide)
         sh = drop if bot is None else bot - (rimy + 1)
-        bx = 0 if bot is None else 9                                          # it lands a little to his right, on the back of the heap
+        bx = 0                                                                # round 7 (owner Dec 19): straight down where it hung, no jump sideways
         b = rim({(x + bx, y + sh): c for (x, y), c in bpx.items()})
         px = {}
         if bot is None: px.update(b); px.update(back)                         # still falling behind what's left of him
