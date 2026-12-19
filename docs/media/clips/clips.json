@@ -22831,7 +22831,11 @@
   "tag": "Draft: bosses",
   "file": "v0.699-prior8f-wail.gif",
   "title": "DRAFT: Prior wail (today)",
-  "note": "What it's for: when he drops to a quarter of his health he cries out, then vanishes (the Prior sinks into his water, the Bellringer melts into the dark), drops a chest, and comes back with Malrec at the end. The wail is the warning beat right before the vanish."
+  "note": "What it's for: when he drops to a quarter of his health he cries out, then vanishes (the Prior sinks into his water, the Bellringer melts into the dark), drops a chest, and comes back with Malrec at the end. The wail is the warning beat right before the vanish. The Bellringer's wail is the next clip, to compare.",
+  "ask": [
+   "19. Keep the wail as its own move, or fold it into the start of the vanish (one move: he cries out, then sinks/melts)? I lean fold it in: it only ever plays right before the vanish, so one smooth move reads better than two.",
+   "20. Either way, redraw it with the whole body moving (your new rule): head thrown back, shoulders rising, robe swelling, anchor/maul lifting, not just a few lines of pixels sliding. Pilot on the Prior first, then the Bellringer? I lean yes."
+  ]
  },
  {
   "version": "v0.699",
@@ -22841,20 +22845,5 @@
   "file": "v0.699-bell8f-wail.gif",
   "title": "DRAFT: Bellringer wail (today)",
   "note": "What it's for: when he drops to a quarter of his health he cries out, then vanishes (the Prior sinks into his water, the Bellringer melts into the dark), drops a chest, and comes back with Malrec at the end. The wail is the warning beat right before the vanish."
- },
- {
-  "version": "v0.699",
-  "date": "2026-12-18",
-  "lane": "animation",
-  "tag": "Draft: bosses",
-  "title": "Question: the two wails",
-  "for": [
-   "v0.699-prior8f-wail.gif",
-   "v0.699-bell8f-wail.gif"
-  ],
-  "ask": [
-   "19. Keep the wail as its own move, or fold it into the start of the vanish (one move: he cries out, then sinks/melts)? I lean fold it in: it only ever plays right before the vanish, so one smooth move reads better than two.",
-   "20. Either way, redraw it with the whole body moving (your new rule): head thrown back, shoulders rising, robe swelling, anchor/maul lifting, not just a few lines of pixels sliding. Pilot on the Prior first, then the Bellringer? I lean yes."
-  ]
  }
 ]
