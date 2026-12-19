@@ -28,8 +28,8 @@ const MFT={ // light balance by feel (owner: "you do a light balance"); his dama
   // Draft: only with ?malflow (or MFT.flow.on=1) until he OKs it.
   flow:{on:/[?&]malflow=0\b/.test(location.search)?0:1, // live (owner, Dec 19 16:18: "this looks good"); ?malflow=0 = the old circling
     sqF:0.85, // out on a breath the near half of the ring rounds out (0.85 of its width, was ~0.62) so it reaches a caster standing at spell range (80) in front of him as well as to the sides; the far half stays flat (the altar wall is right behind him)
-    p1:{home:1.6,out:3.0,hold:0.5,back:3.0,far:84,lap:3.4,x:0.35,r:10,cd:1.0}, // seconds; about 8 s a breath. far 84 (+10 hit) catches a caster at spell range (80) to his sides; 84 x 0.85 = 71 (+10) in front (owner Dec 19 16:18: far enough to threaten a caster, not so far it's harmless)
-    p2:{home:0.9,out:2.2,hold:0.3,back:2.2,far:84,lap:2.7,x:0.35,r:10,cd:1.0}, // about 5.6 s a breath
+    p1:{home:1.0,out:1.6,hold:2.0,back:1.6,far:84,seq:[44,64,84],lap:2.8,x:0.35,r:10,cd:1.0}, // seconds; about 6 s a breath, ~18 s for close, middle and far. far 84 (+10 hit) catches a caster at spell range (80) to his sides; 84 x 0.85 = 71 (+10) in front (owner Dec 19 16:18: far enough to threaten a caster, not so far it's harmless)
+    p2:{home:0.6,out:1.2,hold:1.5,back:1.2,far:84,seq:[44,64,84],lap:2.2,x:0.35,r:10,cd:1.0}, // about 4.5 s a breath
     every:[22,16]}, // the big Ring of Fire breath: first half / second half
   steer:0, // MALREC10: his swing no longer steers a circling fire onto you (the shot from his cuff is the attack now, and circling fires burn on their own)
   wind:{w:0.75}, // the throw: how wide (radians round his circle) the bulge out to you is
@@ -79,9 +79,9 @@ function malClock(m,dt){
     if(mv.k!=='twin'){const S=MFT[mv.k];const o0=MFT.orbit;r0=u<0?o0:u<S.out?o0+(S.far-o0)*malEase(u/S.out):S.far-(S.far-o0)*malEase((u-S.out)/S.back); /* never pulled in inside his robe (it read as the fire going through him) */low=u<0?0:malEase(u/1.2)*malEase((S.out+S.back-u)/1);if(u>S.out+S.back)F.mv=null}
     else{const S=MFT.twin,k=malEase(u/1.2)*malEase((S.dur-u)/1.2),w=Math.sin(2*Math.PI*u/S.beat);r0=u<0?27-8*malEase(mv.t/P):27-8*(1-malEase(u/0.4))+(S.mid-27+S.amp*w)*k;r1=u<0?31-12*malEase(mv.t/P):31-12*(1-malEase(u/0.4))+(S.mid-31-S.amp*w)*k;low=k;if(u>S.dur)F.mv=null}}
   else if(held)lap=9;
-  else if(MFT.flow.on&&!m.ent&&!calm&&!(F.p2>=0&&F.p2<MFT.turn.end)){const B=F.p2>=0?MFT.flow.p2:MFT.flow.p1,L=B.home+B.out+B.hold+B.back,u=(F.fl=((F.fl||0)+dt))%L,o0=MFT.orbit;
+  else if(MFT.flow.on&&!m.ent&&!calm&&!(F.p2>=0&&F.p2<MFT.turn.end)){const B=F.p2>=0?MFT.flow.p2:MFT.flow.p1,L=B.home+B.out+B.hold+B.back,u=(F.fl=((F.fl||0)+dt))%L,o0=MFT.orbit,far=B.seq[Math.floor(F.fl/L)%B.seq.length]; // close, middle, far in turn, holding at each (owner Dec 19 16:40: "close, middle, far ... I want them to have to move"; one distance only let you sit in the middle)
     const k=u<B.home?0:u<B.home+B.out?malEase((u-B.home)/B.out):u<B.home+B.out+B.hold?1:1-malEase((u-B.home-B.out-B.hold)/B.back);
-    r0=o0+(B.far-o0)*k;r1=r0;low=Math.min(1,k*1.4);lap=lap+(B.lap-lap)*k;F.flk=k} // both fires together; a little slower round when far out, so they can be dodged
+    r0=o0+(far-o0)*k;r1=r0;low=Math.min(1,k*1.4);lap=lap+(B.lap-lap)*k;F.flk=k} // both fires together; a little slower round when far out, so they can be dodged
   F.r[0]+=(r0-F.r[0])*(mv?1:Math.min(1,dt*5));F.r[1]+=(r1-F.r[1])*(mv?1:Math.min(1,dt*5));F.drop=low;F.a[0]+=2*Math.PI/lap*dt;F.a[1]-=2*Math.PI/lap*dt;
   // the throw, round 6 (owner, Dec 18 00:25: "as they are going round him, he directs them to you and they hit you and keep
   // moving around him in a circle ... more natural with flow"). The fire never leaves its circle. He picks whichever of his
