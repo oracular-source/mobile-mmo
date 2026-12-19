@@ -1,0 +1,66 @@
+"""Crossroads, three 1-minute options in the Toy Box sound (MUS6 round 2, owner Dec 19 01:28: draft 1 was "a little bit too sad for
+the crossroads"; the graveyard must feel like a clear step into ominous, the first "I have something to worry about" place; go back to
+the earlier crossroads songs, which had the area's feeling, now with our signature sound; a minute at a time, three options).
+All three use Hearth After Dark's tune (tools/music/weird.py cross, tools/music/zone1.py crossroads): the walker's song.
+  A Hearth:    the tune as it was, its own modal chords (E minor, D minor, C, B-flat): wistful, a little mysterious
+  B Roadside:  folk-bright, the same tune over G, F, C, B-flat (the old 'mixolydian' sound): warm with a touch of mystery
+  C Campfire:  homey, the tune in plain G major, a little slower, the celesta singing it like someone humming by Old Wick's fire
+  python3 tools/music/cross3.py   -> out/music/bank/crossroads-1min-a.mp3, -b, -c
+"""
+import os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+import full, bank
+from bank import Mix, bars, produce, level, save, OUT
+
+T = 'B4:1 D5:1 G5:1 | F5:1.5 E5:.5 D5:1 | E5:2 C5:1 | D5:3 | B4:1 E5:1 G5:1 | A5:1.5 G5:.5 F5:1 | E5:1 G5:1 E5:1 | D5:2.5 r:.5'
+T2 = 'B4:1 D5:1 G5:1 | F5:1.5 E5:.5 D5:1 | E5:2 C5:1 | D5:2.5 r:.5 | B4:1 E5:1 G5:1 | F5:1.5 E5:.5 C5:1 | D5:1 C5:1 A4:1 | G4:2.5 r:.5'
+THREAD = 'E5:.5 D5:.5 C5:1 A4:1 | r:3 | E5:.5 D5:.5 C5:1 A4:1 | B4:3' # the town's four notes, whistled quick
+TAKES = {
+    'a': dict(bpm=105, chime=76, sharp=False, land='E5:3', pulse=(82.4, 110), # Hearth: the old chords
+              I='E2 B2 E3 G3 | D3 A3 D4 F4 | C3 G3 C4 E4 | E2 B2 E3 G3',
+              A='E2 B2 E3 G3 | D3 A3 D4 F4 | C3 G3 C4 E4 | Bb2 F3 Bb3 D4 | E2 B2 E3 G3 | F2 C3 F3 A3 | A2 E3 A3 C4 | G2 D3 Bb3 D4',
+              A2='E2 B2 E3 G3 | D3 A3 D4 F4 | C3 G3 C4 E4 | Bb2 F3 Bb3 D4 | E2 B2 E3 G3 | F2 C3 F3 A3 | D3 A3 C4 F#4 | E2 B2 E3 G3',
+              B='A2 E3 A3 C4 | E2 B2 E3 G3 | A2 E3 A3 C4 | E2 B2 E3 G3'),
+    'b': dict(bpm=112, chime=79, sharp=False, land='G5:3', pulse=(98.0, 110), # Roadside: G with the flat seventh, folk-bright
+              I='G2 D3 B3 D4 | F2 C3 A3 C4 | C3 G3 C4 E4 | G2 D3 B3 D4',
+              A='G2 D3 B3 D4 | F2 C3 A3 C4 | C3 G3 C4 E4 | Bb2 F3 Bb3 D4 | E2 B2 E3 G3 | F2 C3 F3 A3 | C3 G3 C4 E4 | G2 D3 B3 D4',
+              A2='G2 D3 B3 D4 | F2 C3 A3 C4 | C3 G3 C4 E4 | Bb2 F3 Bb3 D4 | E2 B2 E3 G3 | F2 C3 F3 A3 | D3 A3 C4 F#4 | G2 D3 B3 D4',
+              B='A2 E3 A3 C4 | E2 B2 E3 G3 | F2 C3 A3 C4 | G2 D3 B3 D4'),
+    'c': dict(bpm=100, chime=79, sharp=True, land='G5:3', pulse=(98.0, 110), # Campfire: plain G major, F sharp in the tune
+              I='G2 D3 B3 D4 | C3 G3 C4 E4 | G2 D3 B3 D4 | D3 A3 D4 F#4',
+              A='G2 D3 B3 D4 | D3 A3 D4 F#4 | C3 G3 C4 E4 | G2 D3 B3 D4 | E2 B2 E3 G3 | D3 A3 D4 F#4 | C3 G3 C4 E4 | D3 A3 D4 F#4',
+              A2='G2 D3 B3 D4 | D3 A3 D4 F#4 | C3 G3 C4 E4 | G2 D3 B3 D4 | E2 B2 E3 G3 | C3 G3 C4 E4 | D3 A3 C4 F#4 | G2 D3 B3 D4',
+              B='A2 E3 A3 C4 | E2 B2 E3 G3 | C3 G3 C4 E4 | D3 A3 D4 F#4'),
+}
+
+def take(k):
+    o = TAKES[k]; sh = (lambda s: s.replace('F5', 'F#5').replace('F4', 'F#4')) if o['sharp'] else (lambda s: s)
+    full.spb = 60 / o['bpm']; full.bar = bar = 3 * full.spb; spb = full.spb
+    full.M = M = Mix(75); marks = {'breaks': [], 'pulse': o['pulse']}; P = full.P
+    I, A, A2, B = (bars(o[x]) for x in ('I', 'A', 'A2', 'B'))
+    t = .3
+    # intro, 4 bars: running notes, a low pluck, one chime
+    full.arp(t, I, P['arp'], .3, .3, 12)
+    for i, c in enumerate(full.nums(I)): M.play(t + i * bar, P['bass'], c[0] - (12 if c[0] >= 45 else 0), spb, .35 * bank.BASSV, -.15, .3)
+    M.play(t, P['bell'], o['chime'], 3, .15, -.4, .6); full.fill(t + 3 * bar); t += 4 * bar
+    # the tune on the music box, the band under it
+    full.lead(t, sh(T), P['lead'], .6, .1); full.oompah(t, A, drum=.22, back=0); t += 8 * bar
+    # the tune's second half-answer, glass voice under it, celesta running, the choir in
+    full.lead(t, sh(T2), P['lead'], .56, .1); full.third(t, sh(T2), P['third'], .22, -.2, A2); full.oompah(t, A2, .38, .14, .24)
+    full.arp(t, A2, P['arp2'], .15, -.45); full.pad(t, A2, .035); full.fill(t + 7 * bar); t += 8 * bar
+    # a short breath: the town's four notes whistled on the celesta over plucked chords, no drum
+    b0 = t
+    for i, c in enumerate(full.nums(B)): M.play(t + i * bar, P['bass'], c[0] - (12 if c[0] >= 45 else 0), spb, .33 * bank.BASSV, -.15, .3); M.play(t + i * bar + spb, P['chord'], c[2], spb * .7, .1, .3, .35)
+    full.lead(t, THREAD, P['arp2'], .5, -.1, orn=False); marks['breaks'].append((b0, t + 4 * bar)); t += 4 * bar
+    # home: the tune once more, fuller, the glass an octave up softly, knock on 1 and 3
+    full.lead(t, sh(T), P['lead'], .6, -.1); full.lead(t, sh(T), P['home'], .22, .2, 12, orn=False); full.oompah(t, A, .4, .15, .26)
+    full.arp(t, A, P['arp'], .18, .45); full.pad(t, A, .03); t += 8 * bar
+    # ending: the opening phrase, landing home
+    full.lead(t, sh('B4:1 D5:1 G5:1 | F5:1.5 E5:.5 D5:1 | ' + o['land']), P['lead'], .5); full.oompah(t, bars(o['I'].rsplit('|', 1)[0] + '| ' + o['A2'].split('|')[-1]), .32, .12)
+    M.play(t + 3 * bar, P['bell'], o['chime'], 3, .14, -.4, .6); t += 4 * bar
+    n = int((t + 3) * bank.SR); M.dry, M.wet, M.n = M.dry[:, :n], M.wet[:, :n], n
+    x = M.done(2.2 * bank.ROOM); x = produce(x, marks, bar, .3, round(t / bar + 2)); x = level(x)
+    save(x, f'{OUT}/crossroads-1min-{k}.mp3', bank.LUFS); print(k, round(x.shape[1] / 44100, 1), 's')
+
+if __name__ == '__main__':
+    for k in sys.argv[1:] or 'abc': take(k)
