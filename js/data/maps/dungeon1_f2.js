@@ -45,7 +45,7 @@ MAPS.dungeon1_f2 = {
     'XXXXXXXXX________________XXXXXXXXX',
     'XXXXXXXXX________________XXXXXXXXX',
     'XXXXXXXXX________________XXXXXXXXX',
-    'XXXXXXXXX________________XXXXXXXXX',
+    'XXXXXXXXX____P______P____XXXXXXXXX',
     'XXXXXXXXX________________XXXXXXXXX',
     'XXXXXXXXXX______________XXXXXXXXXX',
     'XXXXXXXXXXXB__________BXXXXXXXXXXX',
@@ -116,6 +116,9 @@ obj brazier 13 38
 obj brazier 20 38
 obj bell_mold 10 34
 obj brazier 23 34
+# Cover (owner, Dec 18: the hop is gone; dodge the toll by putting something heavy between you and the bell): two old
+# stone pillars hold up the foundry roof, one either side of the room, three tiles from the middle, a row in from the
+# braziers; the fallen bell and the bell mould hide you too (tollCover, js/world.js).
 named bellringer 15 17 33 group=bell
 spawn cult_zealot 15 14 34 group=bell
 spawn cult_ashcaller 15 20 34 group=bell

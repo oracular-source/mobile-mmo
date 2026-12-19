@@ -10,8 +10,8 @@ const CHANGES=[
     'Phones: hold your thumb on the FPS number by the map for half a second, then let go, to share or copy the FPS report. A quick tap still opens the map.',
     "Malrec's two fireballs circle him a little faster and in opposite directions. When he attacks, one swings out through you as it comes round, then carries on circling.",
     'The start screen shows an Update button when a newer version of the game is out. Tap it to get the newest one straight away.',
-    'Hopping over a bush or the campfire carries you over in one go; it no longer looks like you hang in the air. The horse hops a little lower.',
-    'Crossroads: you can hop over the campfire and bushes, and over the fallen log on a horse. Trees, fences, walls and water still stop you. The other areas get this once it feels right.',
+    'Hopping is gone: no more Hop button or Space to hop. Bushes, the campfire and logs stop you again.',
+    "The Bellringer's toll: hide from it. Put one of the two new stone pillars in his foundry, the fallen bell or the bell mould between you and him as the shockwave rolls out, and it breaks on that instead of you.",
     'Monsters and pets no longer get stuck on gravestones, bushes and other small things. They find their way round to you, as you do when you tap to walk.',]},
   {date:'Dec 17',items:[
     "Malrec's arms move more calmly, and his sleeves hang more naturally.",

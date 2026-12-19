@@ -128,7 +128,7 @@ function* buildAreaGen(id){
   // Wading water (v0.64, owner: the crossroads creek): wade: 1 on a map lets you walk into its water, slowed like the flood
   // in Dungeon 1, a little taste of what's to come. Mobs wade too. Drawn the same; you sink to your knees (render.js).
   if(M.wade)for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(rows[y][x]==='~'){A.map[y][x]=0;A.slow[y*w+x]=1}
-  buildHits(A);hopMarks(A); // HB1: the fine collision grid (must come before seals/bars change tiles at run time)
+  buildHits(A); // HB1: the fine collision grid (must come before seals/bars change tiles at run time)
   joinSetup(A); // ED1: borders that meet the neighbour one for one (js/join.js)
   A.seals.forEach(sl=>{sl.obj=A.objs.find(o=>o.kind===sl.by)||null;sl.named=A.named.find(n=>n.name===sl.by)||null});sealArea(A);
   (A.locks||[]).forEach(L=>{L.named=A.named.find(n=>n.name===L.by)||null});
@@ -200,7 +200,7 @@ function* buildAreaGen(id){
   if(!A.start)A.start={x:st.tx*T+8,y:st.ty*T+8};
   if(M.startAt)A.start={x:M.startAt[0]*T+8,y:M.startAt[1]*T+8}; // v0.64: where you start and wake when the way in is a closed gate
   yield; // after reading the map file
-  A.trees=[];A.world=yield* paintAreaGen(A);yield* edgeWoodsGen(A);hb2Refine(A);hopMarks(A);
+  A.trees=[];A.world=yield* paintAreaGen(A);yield* edgeWoodsGen(A);hb2Refine(A);
   // A flame behind a tree crown (v0.64, owner: a lantern flickering through a tree at the crossroads): flames draw after the
   // lighting, over everything, so one under a crown in front showed through the leaves. Those stay unlit-looking now.
   flameHide(A);flameLines(A);
@@ -2843,18 +2843,6 @@ function propSorter(A,g0,use){
       list.forEach(r=>{if(x+r.w>W){x=0;y+=rh+1;rh=0}at.push([x,y]);x+=r.w+1;rh=Math.max(rh,r.h)});
       const s=document.createElement('canvas');s.width=W;s.height=y+rh;const g=s.getContext('2d');
       list.forEach((r,i)=>{g.drawImage(r.tree,at[i][0],at[i][1]);r.sx=at[i][0];r.sy=at[i][1]});const t={c:s};list.forEach(r=>{r.tree=t})}}}
-// HOP2 (owner, Dec 17: "jump over things ... like jump over the campfire"): what a hop clears. Every hitbox counts as tall unless
-// marked here, so trees, fences, walls, buildings and water always stop you (owner's list, Dec 16 19:09). The height comes from
-// what the thing is, never from how big its box is (a tree's box is only its small trunk). 1 = anyone, 2 = only on a horse.
-// map.low marks those solid cells; blocked() (js/map.js) lets a hop through them. Monsters never hop: they walk round.
-const HOP_LOW_TILES={bush:1},HOP_LOW_OBJS={campfire:1,fallen_log:2,saw_log:2};
-const HOP_AREAS=new Set(['crossroads']); // pilot first (owner's rule): the crossroads only until he's tried it, then every area
-function hopMarks(A){const M=A.map,H=M.hit;M.low=null;if(!H||!HOP_AREAS.has(A.id))return;const C=M.hitCell||HIT_CELL,W=M.hitW,low=new Uint8Array(H.length);
-  const mark=(x0,y0,x1,y1,v)=>{for(let y=Math.max(0,Math.floor(y0/C));y<Math.min(H.length/W,Math.ceil(y1/C));y++)
-    for(let x=Math.max(0,Math.floor(x0/C));x<Math.min(W,Math.ceil(x1/C));x++){const k=y*W+x;if(H[k]===1)low[k]=v}};
-  for(let ty=0;ty<A.h;ty++)for(let tx=0;tx<A.w;tx++){const t=AREA_TILES[A.rows[ty][tx]],v=t&&HOP_LOW_TILES[t.name];if(v)mark(tx*T,ty*T,tx*T+T,ty*T+T,v)}
-  A.objs.forEach(o=>{const v=HOP_LOW_OBJS[o.kind];if(!v)return;const X=o.x*T+(o.ox||0),Y=o.y*T;mark(X,Y,X+o.w*T,Y+o.h*T,v)});
-  M.low=low}
 function hb2Refine(A){
   if(!HB2_AREAS.has(A.id)||!A.hbRec)return;
   const M=A.map,C0=HIT_CELL,W=A.w*T,H=A.h*T,oh=M.hit,ow=M.wet,oW=M.hitW,hit=new Uint8Array(W*H),wet=new Uint8Array(W*H);

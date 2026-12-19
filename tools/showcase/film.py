@@ -54,13 +54,6 @@ SETUP['lockbox']="G.mobs.forEach(o=>{if(!(o.x<8*16&&o.y<20*16))o.dead=true});con
 AREA['digger']=AREA['gravescare']=AREA['lockbox']='graveyard'
 SETUP['bankfrog']="G.mobs.length=0;const c=curArea().crit||areaCritters(curArea());const g=c.find(q=>q.kind==='frog'&&!q.rock&&Math.abs(q.hx-12.5*16)<3);g.croak=0.2;P.x=g.hx-2;P.y=g.hy+78;P.dir=-1;W.focus={x:g.hx-14,y:g.hy+30};W.acts=[[45,()=>{P.tx=g.hx+10;P.ty=g.hy+12}],[110,()=>{P.tx=g.hx-2;P.ty=g.hy+80}]];W.crop=[130,130];W.n=400;W.god=1;"
 AREA['bankfrog']='crossroads'
-# HOP2 (Code, Dec 17): the crossroads pilot. Hop over the campfire and a bush on foot; over the fallen log on a horse.
-SETUP['hopfire']="G.mobs.forEach(o=>o.dead=true);const fy=25*16+11;P.x=18.2*16;P.y=fy;P.dir=1;P.tx=22.8*16;P.ty=fy;W.focus={x:20.5*16,y:fy-6};W.crop=[120,72];W.acts=[[16,()=>hop()]];W.n=75;W.god=1;"
-SETUP['hopbush']="G.mobs.forEach(o=>o.dead=true);const A=curArea();let b=null;for(let y=2;y<A.h-2&&!b;y++)for(let x=3;x<A.w-3&&!b;x++){const n=t=>(AREA_TILES[A.rows[y][x+t]]||{}).name;if(n(0)==='bush'&&n(-1)!=='bush'&&n(1)!=='bush'&&A.map[y][x-2]===0&&A.map[y][x+2]===0&&A.map[y][x-1]===0&&A.map[y][x+1]===0)b=[x,y]}const fy=b[1]*16+13;P.x=(b[0]-2.6)*16;P.y=fy;P.dir=1;P.tx=(b[0]+3)*16;P.ty=fy;W.focus={x:b[0]*16+8,y:fy-8};W.crop=[120,72];W.acts=[[30,()=>hop()]];W.n=75;W.god=1;"
-SETUP['hoplog']="simState.film=true;G.mobs.forEach(o=>o.dead=true);horse.own=true;horse.on=true;const x=19.4*16;P.x=x;P.y=29.6*16;P.dir=1;P.tx=x;P.ty=25.4*16;W.focus={x:x,y:27.5*16};W.crop=[96,104];W.acts=[[14,()=>hop()]];W.n=70;W.god=1;"
-AREA['hopfire']='crossroads'
-AREA['hopbush']='crossroads'
-AREA['hoplog']='crossroads'
 # The croak up close in three eye colours (owner, Dec 14 21:59): he picked red (22:04).
 for _k,_c in {'croaka':'#ffb238','croakb':'#e8503a','croakc':'#9fe0f0'}.items():
   SETUP[_k]="G.mobs.length=0;CRIT_PAL.E='%s';const g=(curArea().crit||areaCritters(curArea())).find(q=>q.rock);g.croak=0.4;g.dir=1;P.x=g.hx+62;P.y=g.hy+34;P.dir=-1;W.focus={x:g.hx,y:g.hy-9};W.acts=[[34,()=>{g.croak=0.01}],[62,()=>{g.croak=0.01}]];W.crop=[34,28];W.n=90;W.god=1;"%_c
@@ -94,6 +87,10 @@ AREA['toll']='dungeon1_f2'
 SETUP['tollwave']=("const m=G.mobs.find(m=>m.type==='bellringer'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+80;P.y=m.y+10;m.state='chase';"
   "m.threat={p:999,pet:0};m.root=99;m.atk=99;m.tollCd=0.1;W.n=125;W.god=1;")
 AREA['tollwave']='dungeon1_f2'
+# Dec 18 (HOP2 out): you step behind the foundry's right pillar while he winds up, and the shockwave breaks on it.
+SETUP['tollcover']=("const m=G.mobs.find(m=>m.type==='bellringer'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=300;P.y=604;P.tx=350;P.ty=604;P.dir=1;m.state='chase';"
+  "m.threat={p:999,pet:0};m.root=99;m.atk=99;m.tollCd=0.1;W.focus={x:m.x+30,y:m.y+40};W.crop=[150,110];W.n=125;W.god=1;")
+AREA['tollcover']='dungeon1_f2'
 # Old Gnawbone's screech (v0.155): drop him just under 2/3 health so he squeals and rats claw out of the wall holes.
 SETUP['gnawsqueal']=("const m=G.mobs.find(m=>m.type==='gnaw'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+34;P.y=m.y-2;m.state='chase';"
   "m.threat={p:999,pet:0};m.root=99;m.atk=99;m.hp=m.maxhp*0.65;W.n=105;W.god=1;")

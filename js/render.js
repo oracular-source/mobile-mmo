@@ -883,8 +883,7 @@ function targetRing(o,w,col){const x=Math.round(o.x),y=Math.round(o.y)+1,rx=Math
   for(let i=0;i<pts.length;i+=2){const X=x+pts[i],Y=y+pts[i+1],k=X+','+Y;if(seen.has(k))continue;seen.add(k);lx.fillRect(X,Y,1,1);if(pts[i+1]>=0||Math.abs(pts[i])>hw)ringCut.push(X,Y)}
   ringBox.push(x-rx-1,y-ry-1,x+rx+2,y+ry+2);
   lx.globalAlpha=1}
-let hopUp=0; // how high whoever is being drawn has hopped: the shadow stays on the ground and shrinks
-function shadow(x,y,r){if(hopUp){y+=hopUp;r=Math.max(2,r-Math.round(hopUp/4))}x=Math.round(x);y=Math.round(y);lx.fillStyle='rgba(0,0,0,0.5)';lx.fillRect(x-r,y-1,r*2+1,2);lx.fillRect(x-r+1,y+1,r*2-1,1)}
+function shadow(x,y,r){x=Math.round(x);y=Math.round(y);lx.fillStyle='rgba(0,0,0,0.5)';lx.fillRect(x-r,y-1,r*2+1,2);lx.fillRect(x-r+1,y+1,r*2-1,1)}
 // Mob attack frames (MOB_POSES, from tools/mob_attack_draft.py) turned into pictures once: each with its ax and by.
 const MOB_POSE_IMG={},MOB_DEATH_IMG={};Object.keys(MOB_POSES._deaths).forEach(k=>{const D=MOB_POSES._deaths[k];MOB_DEATH_IMG[k]={t:D.t,hold:D.hold||0,fade:D.fade||0,stay:D.stay||0,f:D.f.map(p=>({im:mk(p.rows,D.pal),ax:p.ax,by:p.by}))}}); // rat deaths (v0.118); hold/fade: how long the body lies there, then fades (deaths pass, Nov 28)
 // Cast poses (v0.147): MOB_CASTS[img][kind] = {h: frames held while the bar fills, r: frames played once when it goes off}.
@@ -1590,11 +1589,11 @@ function renderFrame(){
     if(e.tree){if(e.obj&&e.obj.up)return; /* a candlestick Malrec has lifted off the floor */if(!again){const goal=(player.dead>0?false:behind(player,e))||behind(player.target,e)?0.4:1;e.a+=(goal-e.a)*(1-Math.pow(0.8,fk));if(Math.abs(goal-e.a)<0.02)e.a=goal}
       lx.globalAlpha=e.a;lx.drawImage(e.obj&&e.obj.swing?bellPic(e):e.tree.c,e.px,e.py);lx.globalAlpha=1;if(e.obj&&e.obj.kind==='stable')drawStallHeads(curArea(),e);return} // HS1: stall horses mid-toss, live
     // Nudge there and back instead of save()/restore() per sprite (restore was ~8% of the frame); the alpha is reset after.
-    const up=e===player||e.net?sn(hopLift(e)):0,ox=snx(e)-Math.round(e.x),oy=sny(e)-Math.round(e.y)-up;hopUp=up;lx.translate(ox,oy);
-    const em=e.emerge?emergeDraw(e):0;if(em===2){drawEnt(e);lx.restore()}else if(em!==1)drawEnt(e);hopUp=0; // a rat climbing out of its hole (js/anim.js)
+    const ox=snx(e)-Math.round(e.x),oy=sny(e)-Math.round(e.y);lx.translate(ox,oy);
+    const em=e.emerge?emergeDraw(e):0;if(em===2){drawEnt(e);lx.restore()}else if(em!==1)drawEnt(e); // a rat climbing out of its hole (js/anim.js)
     // Wading (v0.64): in slow water (Dungeon 1's flood, the crossroads creek) the water covers your feet and shins, with a
     // ripple ring that moves, so you can see why you're slow. Floating things (wisps, the sword) skim over.
-    if(slowArea&&!up&&!e.dead&&!e.lying&&!(e.def&&(e.def.float||e.def.swoop))&&e.img!=='blade'&&e!==decoy&&!(e===player&&player.dead>0)){const SA=slowArea,tx=Math.floor(e.x/T),ty=Math.floor(e.y/T);
+    if(slowArea&&!e.dead&&!e.lying&&!(e.def&&(e.def.float||e.def.swoop))&&e.img!=='blade'&&e!==decoy&&!(e===player&&player.dead>0)){const SA=slowArea,tx=Math.floor(e.x/T),ty=Math.floor(e.y/T);
       const dep=tx>=0&&ty>=0&&tx<SA.w&&ty<SA.h&&SA.slow[ty*SA.w+tx]?wadeDepth(e.x,e.y):0;
       // v0.123 (owner): the wading look starts only once you're really in the water and gets deeper as you go in; a splash
       // when you step in, and a ring of ripples spreading from your legs while you're in it.

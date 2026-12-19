@@ -284,7 +284,6 @@ function netMsg(d){
   if(d.t==='c'){if(peerHere(p))peerMove(p,d);return}
   if(d.t==='sh'){const q=d.i===net.myId?null:peers.get(d.i),h=Math.max(0,Math.min(99999,Math.round(+d.h||0)));if(q&&h&&peerHere(q))floatText(q.x,q.y-22,'+'+h,'#7dffa6',0,'small');return} // a teammate was healed
   if(d.t==='bd'){if(peerHere(p)&&Array.isArray(d.h))bloodDraw(p,d.h.slice(0,8).filter(q=>Array.isArray(q)&&isFinite(+q[0])&&isFinite(+q[1])).map(q=>[+q[0],+q[1]]),+d.hz||0);return} // their Blood Draw: the streams fly into them
-  if(d.t==='hop'){p.hop0=time;return} // a teammate's hop (looks only)
   if(d.t==='soul'){soulIn(p,d);return}
   if(d.t==='rs'){p.dead=false;p.deadT=null;jumpIn(p,d);return} // they woke (their next update says so too)
   if(d.t==='pa'){const o=p.pets&&p.pets[d.i|0];if(o&&peerHere(p)){const t={x:+d.x||0,y:+d.y||0};petLunge(o,t);burst(t.x,t.y-6,d.c||'#cfc8b2',3)}return} // their pet's swing

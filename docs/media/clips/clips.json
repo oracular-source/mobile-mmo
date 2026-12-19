@@ -21592,7 +21592,8 @@
   "note": "A hop that runs out over the fire no longer hangs in the air: it carries you on over it in one go (owner: it looked stuck).",
   "ask": [
    "1. Does hopping over things feel right now? If yes, I put it in every area (recommended: yes)."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.675",
@@ -21613,7 +21614,8 @@
   "note": "The horse hops a little lower (12 px to 10; on foot is 9).",
   "ask": [
    "2. Anything else to hop over? On foot: bushes and the campfire. On a horse: those plus logs. Benches, stumps, crates and gravestones still stop you (recommended: keep it to that)."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.678",
@@ -21727,5 +21729,14 @@
   "title": "TAKE C, you standing low to his side",
   "note": "The same, aimed down-left.",
   "ask": []
+ },
+ {
+  "version": "v0.684",
+  "date": "2026-12-18",
+  "lane": "code",
+  "tag": "Bosses",
+  "file": "v0.684-toll-cover.gif",
+  "title": "Hiding from the Bellringer's toll",
+  "note": "Hopping is gone. While he winds up, you step behind one of the two new stone pillars in his foundry; the shockwave breaks on it (COVER) and you're not slowed or hurt. The fallen bell and the bell mould work too."
  }
 ]

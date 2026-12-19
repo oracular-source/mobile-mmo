@@ -130,8 +130,6 @@ function sideBar(side,sitOnly){
   sit.textContent=player.sit?'Stand':'Sit';
   sit.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();toggleSit()});
   ctrl.appendChild(sit);
-  const hp=document.createElement('button');hp.id='bhop';hp.className='gb';hp.style.cssText=sit.style.cssText+';'+side+':'+(10+W+g[2])+'px';hp.textContent='Hop';
-  hp.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!arranging)hop()});ctrl.appendChild(hp);
   // v0.34 pet orders (owner pick B): Attack and Back off, stacked above Sit at Sit's size. Built for everyone but only
   // shown while a pet is out (render.js), so non-pet classes never see them and nothing else on this side moves.
   const G=g[2],pb0=sitOnly?base+H+(LAND?TGT_GAP_LAND:G+TGT_GAP):base+3*(sz+gap); // v0.41: a clear gap between Sit and the pet buttons // the old pad layout has slots 7-8 above Sit, so go above those
@@ -445,7 +443,7 @@ function renderSettings(){
     (document.body.classList.contains('mouse')?grp('Keyboard &amp; mouse')+'<ul class="keys">'+
       [['W A S D / arrows','walk'],['Spell keys','cast the spell in that slot (1 – 8 unless changed below)'],['Pet keys','pick a pet, press again to send it (Shift+1 – 5, All Shift+6 unless changed below)'],['Tab / Shift+Tab','next / previous target'],
        ['Click','target an enemy, talk, use (like a tap)'],['Click and drag','steer (Movement: Joystick or Hold)'],
-       ['Mouse wheel','zoom in and out']].concat(pcui()?[['Hover','a spell or an item: what it does. Hold Shift for more'],['Right-click','put an item on, or take it off']]:[],[['C'+(pcui()?' or B':''),'character and bags'],['M','map'],['Space','hop'],['H','call your horse, or send it off'],['Z','sit / stand'],['Esc','close a window, or drop your target']])
+       ['Mouse wheel','zoom in and out']].concat(pcui()?[['Hover','a spell or an item: what it does. Hold Shift for more'],['Right-click','put an item on, or take it off']]:[],[['C'+(pcui()?' or B':''),'character and bags'],['M','map'],['H','call your horse, or send it off'],['Z','sit / stand'],['Esc','close a window, or drop your target']])
       .map(([k,v])=>'<li><b>'+k+'</b> '+v+'</li>').join('')+'</ul><p class="hint">Want to click the ground to walk? Set Movement to Tap to walk.</p>'+spellKeysHTML():'')+
     // Testing and developer rows only with ?dev (owner, Dec 13).
     (dev.on?grp('Testing')+

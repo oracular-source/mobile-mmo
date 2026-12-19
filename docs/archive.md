@@ -1976,3 +1976,7 @@ PACE2. ★ **CLEARED (owner, Dec 17 14:49: "let's go 2 hours"): a much faster cl
 - v0.663 Art 1: the Drowned Prior drafted in 8 directions (stand, walk, lantern swing, Grasp), right-handed, showcase only (PB8)
 - **v0.660** **Malrec round 3: meteor fire, arms that throw in turn, wide hood and full-size eye, candles overhead, hittable from the start; the ashcaller in 8 directions drafted** (Art 2, MALREC4 and ASH8, owner; 1 helper).
 - v0.664 Code: clicks and taps pick the enemy under the press, Flying Kick goes round props, the Seeing Stone's blink fixed, level-up confetti, the quest eye (PLAY2, owner)
+
+## Moved from the board changelog and status, Dec 18 (Code, v0.684)
+- **v0.661** **Twice as fast to level, small XP numbers, quest rewards that fit your level, loot to match** (Code, PACE2 and half of PLAY2, owner): Backstab from behind only, Hide at 2, Flurry at 3, souls from 5, 8 big rats instead of 13. Sim baseline saved new.
+- v0.665 Art 2: Malrec no longer blinks, he just stares (owner)
