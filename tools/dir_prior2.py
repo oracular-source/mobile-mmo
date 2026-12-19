@@ -154,22 +154,59 @@ def draw_arm(view, sh, hand):
     return arm
 
 
+# Round 3 (owner, Dec 18): the arm NEVER stretches: shoulder to fist is at most ARM px (his standing arm), in every pose. The lantern is
+# held SHORT by its handle (take A), so it can't whip or bounce; take B swaps it for a heavy rusted anchor held by the shank, with a small
+# green lantern hung on his cord at the hip (it gives Grasp its glow).
+ARM = 6
+TAKE = 'A'
+PAL.update(R='#9a5a34', r='#5a3424', Z='#c8844c')            # rusted iron for the anchor
+for k_ in 'RrZ': B.RGB[k_] = tuple(int(PAL[k_][i:i + 2], 16) for i in (1, 3, 5))
+
+
+def reach(sh, hand, n=ARM):
+    v = (hand[0] - sh[0], hand[1] - sh[1]); d = math.hypot(*v)
+    return hand if d <= n + 0.5 else (round(sh[0] + v[0] / d * n), round(sh[1] + v[1] / d * n))
+
+
+def anchor_px(fist, axis):
+    """A rusted anchor held by its shank: ring just above the fist, stock (cross bar) below it, a 10 px shank, curved flukes at the end."""
+    u = B.unit(axis) if hasattr(B, 'unit') else unit(axis); pp = (-u[1], u[0])
+    at = lambda a, b: (round(fist[0] + u[0] * a + pp[0] * b), round(fist[1] + u[1] * a + pp[1] * b))
+    px = {}
+    px[at(-2, 0)] = 'r'; px[at(-2, 1)] = 'r'; px[at(-2, -1)] = 'r'            # ring
+    for a in range(1, 11): px[at(a, 0)] = 'R'; px.setdefault(at(a, 1), 'r')  # shank, lit side and dark side
+    for b in range(-3, 4): px[at(2, b)] = 'Z' if b < 0 else 'R'             # stock
+    for b, a in ((-1, 11), (-2, 11), (-3, 10), (-4, 9), (-4, 8), (1, 11), (2, 11), (3, 10), (4, 9), (4, 8)):
+        px[at(a, b)] = 'R' if b < 0 else 'r'                                  # the flukes curl back up
+    px[at(7, -5)] = px[at(7, 5)] = 'Z'                                        # fluke tips
+    return px
+
+
+def mini_lantern(cx, top, t, bright=False):
+    rows = [".L.", "lGl", "l" + ('W' if t % 2 or bright else 'G') + "l", "lgl", ".l."]
+    return B.stamp(rows, cx - 1, top)
+
+
 def arm_and_lantern(view, pose, t, dy=0):
-    """pose (screen points): 'hand', 'lan' (lantern centre; default hanging straight down), 'held' (lantern on top of the fist, no chain),
-    'lag' (x nudge of a hanging lantern). Returns (arm, lantern, chain, near)."""
+    """pose (screen points): 'hand', 'lan' (lantern centre), 'held' (lantern on top of the fist), 'axis' (anchor direction),
+    'lag' (x nudge). Returns (arm, held object, handle pixels, near)."""
+    sh = (shoulder(view)[0], shoulder(view)[1] + dy)
     hand = pose.get('hand') or hand3(view, -70, 14, -17)
-    hand = (hand[0], hand[1] + dy)
-    lan_c = pose.get('lan') or (hand[0] + pose.get('lag', 0), hand[1] + L_HANG)
-    if 'lan' in pose: lan_c = (lan_c[0], lan_c[1] + dy)
-    arm = draw_arm(view, (shoulder(view)[0], shoulder(view)[1] + dy), hand)
-    lan = lantern_px(lan_c[0], lan_c[1] - 3, t) if not pose.get('nolan') else {}
+    hand = reach(sh, (hand[0], hand[1] + dy))
+    arm = draw_arm(view, sh, hand)
     fx = {}
-    if pose.get('nolan'): pass
-    elif pose.get('held'):
-        for y in range(lan_c[1] + 4, hand[1]): fx[(hand[0], y)] = 'c'
-    else:
-        end = (lan_c[0], lan_c[1] - 4) if lan_c[1] - 3 > hand[1] else (lan_c[0], lan_c[1] + 4) if lan_c[1] + 3 < hand[1] else lan_c
-        B.chain(fx, (hand[0], hand[1] + 1), end)
+    if pose.get('nolan'): return arm, {}, fx, view in NEAR
+    if TAKE == 'B':
+        ax = pose.get('axis', (pose.get('lag', 0) * 0.3, 1))
+        return arm, anchor_px(hand, ax), fx, view in NEAR
+    if pose.get('held'):
+        lan_c = (hand[0], hand[1] - 7); fx[(hand[0], hand[1] - 1)] = fx[(hand[0], hand[1] - 2)] = fx[(hand[0], hand[1] - 3)] = 'c'
+    elif 'lan' in pose:
+        lan_c = (pose['lan'][0], pose['lan'][1] + dy); B.chain(fx, hand, lan_c)
+    else:                                                       # held short by the handle, right under the fist
+        lan_c = (hand[0] + pose.get('lag', 0) + pose.get('tilt', 0), hand[1] + 5)
+        fx[(hand[0], hand[1] + 2)] = 'c'
+    lan = lantern_px(lan_c[0], lan_c[1] - 3, t)
     return arm, lan, fx, view in NEAR
 
 
@@ -202,6 +239,10 @@ def figure(view, t=0, n=8, pose=None, sway=0, slump=False, slosh=0, rings=(), sm
     (bx, _), bz = proj(25, 12, -10, phi)
     if bz > 0.3:
         for q, c in (((bx, -10), 's'), ((bx - 1, -10), 's'), ((bx, -9), 'S'), ((bx - 1, -9), 'S')): bd[(q[0] + sway // 2, q[1])] = c
+    if TAKE == 'B':                                            # take B: the green lantern hangs on his cord at the hip
+        (lx, _), lz = proj(35, 12, -10, phi)
+        if lz > 0.15:
+            for q, c in B.rim(mini_lantern(lx + sway // 2, -10, t, pose.get('glow', False))).items(): bd[q] = c
     fx = stream(phi, t) if pose.get('stream', True) else {}
     fx = shift(fx, lambda y: sway if y <= -8 else 0)
     rg = list(rings)
@@ -218,8 +259,21 @@ def figure(view, t=0, n=8, pose=None, sway=0, slump=False, slosh=0, rings=(), sm
         if q not in bd or c in 'XQqj': out[q] = c
     if z >= 0:
         out.update(cfx); out.update(B.rim(arm)); out.update(B.rim(lan))
+    if smear and smear[0] == 'path':                           # a thick fading streak along a list of points, behind the held thing
+        pts = smear[1]; keep = set(B.rim(lan)); solid = B.rim(bd)
+        for j, (a, b) in enumerate(zip(pts, pts[1:])):
+            u = j / max(1, len(pts) - 2)
+            for q in B.line(a, b):
+                for d in ((0, 0), (0, -1), (1, 0)):
+                    r_ = (q[0] + d[0], q[1] + d[1])
+                    if r_ in keep or (z < 0 and r_ in solid): continue
+                    out[r_] = 'W' if u > 0.75 and d == (0, 0) else 'G' if u > 0.4 else 'g'
+        smear = None
     if smear:
-        if z >= 0: B.smear(out, smear[0], smear[1], smear[2], set(B.rim(lan))); out.update(B.rim(lan))
+        if z >= 0:
+            B.smear(out, smear[0], smear[1], smear[2], set(B.rim(lan)))
+            if pose.get('thick'): B.smear(out, (smear[0][0], smear[0][1] - 1), (smear[1][0], smear[1][1] - 1), (smear[2][0], smear[2][1] - 1), set(B.rim(lan)))
+            out.update(B.rim(lan))
         else:                                                  # swinging away from you: the streak shows only past his outline
             tmp = {}; B.smear(tmp, *smear); solid = B.rim(bd)
             for q, c in tmp.items():
@@ -340,6 +394,102 @@ def grasp(view, i):
     return figure(view, i, 4, pose={'hand': hand, 'lan': lan}, extra=burst, smear=sm, drips=False)[0]
 
 
+# ---------- round 3: the side swing (owner, Dec 18: "winds it up from the side and smacks, like the paladin swings the mace from the
+# side ... it hits him and kind of falls back a little") ----------
+# Motion idea from the player Paladin/Warrior cut (tools/player_dirs_group1.py): weapon cocked back at his side, a flat swing round
+# in front, a short stop on the hit, the arm sagging back. The fist moves on a flat circle of ARM px round his right shoulder:
+# beta = 0 straight ahead, 90 out to his right, 155 drawn back behind him.
+SIDE_B = [None, 100, 135, 160, 100, 10, -40, -15, 30, None]
+SIDE_Y = [None, -19, -22, -24, -21, -16, -14, -15, -16, None]   # a tilted circle: high and back, low and ahead
+SIDE_MS = [110, 110, 120, 130, 50, 60, 120, 110, 110, 120]   # wind-up 0.36 s, strike 0.11, hit 0.12, recover 0.34
+
+
+def side_hand(view, beta, y):
+    xb = -8 - ARM * math.sin(math.radians(beta)); f = ARM * math.cos(math.radians(beta))
+    az = math.degrees(math.atan2(xb, f)); r = math.hypot(xb, f)
+    (x, _), _ = proj(az, r, y, VIEWS[view]); return (x, y)
+
+
+def side_pose(view, i):
+    if SIDE_B[i] is None: return {}
+    h = side_hand(view, SIDE_B[i], SIDE_Y[i]); sh = shoulder(view)
+    d = (h[0] - sh[0], h[1] - sh[1])
+    if TAKE == 'B':                                            # cocked up behind him on the wind-up, out and down through the strike
+        ax = (d[0] * 0.5, -2) if i in (1, 2, 3) else (d[0], d[1] + (2 if i in (4, 5, 6) else 4))
+        return {'hand': h, 'axis': ax}
+    u = unit((d[0], d[1] + 1)) if i in range(2, 8) else (0, 1)  # held short by the handle: it rides out along the arm like a mace head
+    return {'hand': h, 'lan': (round(h[0] + u[0] * 4), round(h[1] + u[1] * 4 + 2))}
+
+
+def tip_at(view, beta, y):
+    h = side_hand(view, beta, y); sh = shoulder(view); h = reach(sh, h)
+    d = unit((h[0] - sh[0], h[1] - sh[1] + 2))
+    if TAKE == 'B': return (round(h[0] + d[0] * 10), round(h[1] + d[1] * 10))
+    return (round(h[0] + d[0] * 7), round(h[1] + d[1] * 7 + 2))       # just past the lantern, so the streak trails off its far side
+
+
+def tip_of(view, i):
+    """Where the business end is (lantern middle or anchor flukes), for the streak."""
+    _, held, _, _ = arm_and_lantern(view, side_pose(view, i) or {}, i)
+    return B.lcenter(held)
+
+
+def side_swing(view, i, take='A'):
+    global TAKE; TAKE = take
+    phi = VIEWS[view]; sm = None
+    if i in (4, 5, 6):                                         # the streak follows the real path of the lantern / flukes
+        sm = ('path', [tip_at(view, SIDE_B[i - 1] + (SIDE_B[i] - SIDE_B[i - 1]) * u / 8, SIDE_Y[i - 1] + (SIDE_Y[i] - SIDE_Y[i - 1]) * u / 8)
+                       for u in range(9)] if i < 6 else [tip_at(view, SIDE_B[4] + (SIDE_B[6] - SIDE_B[4]) * u / 12, SIDE_Y[4] + (SIDE_Y[6] - SIDE_Y[4]) * u / 12) for u in range(4, 13)])
+    def hit(px, v, t):
+        hx, hy = tip_of(view, 6); hx += round(math.sin(math.radians(phi)) * 3) + lean
+        if i == 6:                                              # the smack: a burst of water where it lands, ahead of him
+            for k in range(12):
+                a = k * math.pi / 6; r_ = 4 + k % 2
+                put(px, (hx + round(r_ * math.cos(a)), hy + round(r_ * 0.8 * math.sin(a))), 'X' if k % 2 else 'Q', phi)
+        if i == 7:
+            for k in range(8):
+                a = k * math.pi / 4 + 0.4; put(px, (hx + round(7 * math.cos(a)), hy + round(5 * math.sin(a))), 'Q', phi)
+    f_ = math.sin(math.radians(phi)); fwd = (1 if f_ > 0 else -1) if abs(f_) > 0.5 else -SIDE[view]
+    lean = {2: -1, 3: -1, 5: 1, 6: 1}.get(i, 0) * fwd               # he twists back into the wind-up and leans into the hit
+    out = figure(view, i, 10, pose=side_pose(view, i), smear=sm, extra=hit, drips=False, sway=lean)[0]
+    TAKE = 'A'; return out
+
+
+def grasp2(view, i, take='A'):
+    """Grasp with his real arm: straight up from the shoulder, ARM px long; the lantern rides on top of the fist (take A) or the anchor
+    is raised overhead and the hip lantern blazes (take B). 0-3 hold (looping, the light pulsing, 1 px bob), 4-5 the release."""
+    global TAKE; TAKE = take
+    phi = VIEWS[view]; sh = shoulder(view); bob = (0, 1, 1, 0)[i % 4]
+    if i < 4:
+        f_ = math.sin(math.radians(phi)); fw = (1 if f_ > 0 else -1) if not SIDE[view] else 0
+        hand = (sh[0] + 3 * fw, sh[1] - (ARM - 1 if fw else ARM) + bob)       # side-on he lifts it up and a little ahead
+        pose = {'hand': hand, 'held': True} if take == 'A' else {'hand': hand, 'axis': (0, -1), 'glow': True}
+        def glow(px, v, t):
+            if take == 'A': cx, cy = hand[0], hand[1] - 7
+            else:
+                (cx, _), lz = proj(35, 12, -10, phi); cy = -8
+                if lz <= 0.15: cx, cy = hand[0], hand[1] - 6
+            r = (4, 5, 6, 5)[i] - (1 if take == 'B' else 0)
+            for k in range(24):
+                a = k * math.pi / 12 + i * 0.25
+                q = (cx + round(r * math.cos(a)), cy + round(r * math.sin(a)))
+                if px.get(q) not in ('l', 'L', 'G', 'W', 'g', 's', 'S', 'H', 'a', 'c', 'R', 'r', 'Z'): px[q] = 'G' if (k + i) % 6 == 0 else 'g'
+            for j, sd in enumerate((-8, 0, 8)):
+                hx, gy = ahead(phi, 14, sd); h = 1 + (i + j) % 3
+                for yy in range(h): put(px, (hx, gy - yy), 'g', phi)
+                put(px, (hx - 1, gy - h), 'G', phi); put(px, (hx + 1, gy - h), 'G', phi)
+        out = figure(view, i, 4, pose=pose, extra=glow, drips=False)[0]
+    else:
+        hand = side_hand(view, 0, -18) if i == 4 else side_hand(view, 0, -14)
+        pose = {'hand': hand} if take == 'A' else {'hand': hand, 'axis': (0, 1)}
+        def burst(px, v, t):
+            sx, fy = ahead(phi, 12); rr = 4 if i == 4 else 8
+            for k in range(20):
+                a = k * math.pi / 10; put(px, (sx + round(rr * math.cos(a)), fy + round(rr * 0.35 * math.sin(a))), 'G' if k % 2 else 'g', phi)
+        out = figure(view, i, 4, pose=pose, extra=burst, drips=False)[0]
+    TAKE = 'A'; return out
+
+
 # ---------- front only ----------
 def rear(px, r):
     """Rear back: everything above row -18 lifts r rows; the row at -18 is repeated to fill (never squashed)."""
@@ -453,7 +603,7 @@ def death(i):
 
 
 # ---------- output ----------
-CW, CH, OX, OY = 46, 54, 23, 46
+CW, CH, OX, OY = 50, 54, 25, 46
 
 
 def img(px, w=CW, h=CH, ox=OX, oy=OY): return B.render(px, None, w, h, ox, oy)
@@ -480,7 +630,7 @@ def rows_of(px):
 
 
 if __name__ == '__main__':
-    out = sys.argv[1] if len(sys.argv) > 1 else '/tmp/prior8c'; os.makedirs(out, exist_ok=True)
+    out = sys.argv[1] if len(sys.argv) > 1 else '/tmp/prior8d'; os.makedirs(out, exist_ok=True)
     order = ['s', 'se', 'e', 'ne', 'n', 'nw', 'w', 'sw']
     stand = lambda v: figure(v, 0, 8, drips=False)[0]
     # turntable with guide lines: hood top, shoulder row, cord row, hem
@@ -493,20 +643,27 @@ if __name__ == '__main__':
     tt.save(out + '/turntable.png')
     B.gif(out + '/idle.gif', [compass(lambda v: figure(v, i, 8, slump=i in (3, 4, 5, 6))[0]) for i in range(8)], [160] * 8)
     B.gif(out + '/walk.gif', [compass(lambda v: walk(v, i)) for i in range(6)], [150] * 6)
-    sl = [compass(lambda v: slam(v, i)) for i in range(9)]
-    B.gif(out + '/slam.gif', sl, SLAM_MS); B.gif(out + '/slam-slow.gif', sl, [m * 3 for m in SLAM_MS])
+    for tk in 'AB':
+        sl = [compass(lambda v: side_swing(v, i, tk)) for i in range(10)]
+        B.gif(out + '/slam%s.gif' % tk, sl, SIDE_MS); B.gif(out + '/slam%s-slow.gif' % tk, sl, [m * 3 for m in SIDE_MS])
     gseq = [0, 1, 2, 3, 0, 1, 2, 3, 4, 5]
-    B.gif(out + '/grasp.gif', [compass(lambda v: figure(v, 0, 8, drips=False)[0])] + [compass(lambda v: grasp(v, i)) for i in gseq],
-          [300] + [140] * 8 + [80, 160])
+    for tk, nm in (('A', 'grasp'), ('B', 'graspB')):
+        B.gif(out + '/%s.gif' % nm, [compass(lambda v: side_swing(v, 0, tk))] + [compass(lambda v: grasp2(v, i, tk)) for i in gseq],
+              [300] + [140] * 8 + [80, 160])
+    TAKE = 'B'
+    tb = Image.new('RGB', (CW * 8, CH), B.BG)
+    for i, v in enumerate(order): tb.paste(img(stand(v)), (i * CW, 0))
+    TAKE = 'A'
+    up(tb).save(out + '/turnB.png')
     B.gif(out + '/wail.gif', [up(img(wail(i))) for i in range(8)], [120, 110, 110, 110, 120, 110, 120, 300])
     B.gif(out + '/vanish.gif', [up(img(vanish(i))) for i in range(12)], VANISH_MS)
     B.gif(out + '/death.gif', [up(img(death(i))) for i in range(10)], DEATH_MS)
     data = {'pal': PAL, 'origin': 'x 0 = his middle, y 0 = hem bottom row', 'views': {}}
     for v in order:
         data['views'][v] = {'stand': [rows_of(stand(v))], 'idle': [rows_of(figure(v, i, 8, slump=i in (3, 4, 5, 6))[0]) for i in range(8)],
-                            'walk': [rows_of(walk(v, i)) for i in range(6)], 'slam': [rows_of(slam(v, i)) for i in range(9)],
-                            'grasp': [rows_of(grasp(v, i)) for i in range(6)]}
+                            'walk': [rows_of(walk(v, i)) for i in range(6)], 'slamA': [rows_of(side_swing(v, i, 'A')) for i in range(10)],
+                            'slamB': [rows_of(side_swing(v, i, 'B')) for i in range(10)], 'grasp': [rows_of(grasp2(v, i)) for i in range(6)]}
     data['front'] = {'wail': [rows_of(wail(i)) for i in range(8)], 'vanish': [rows_of(vanish(i)) for i in range(12)], 'death': [rows_of(death(i)) for i in range(10)]}
-    data['ms'] = {'idle': 160, 'walk': 150, 'slam': SLAM_MS, 'grasp': [140] * 4 + [80, 160]}
+    data['ms'] = {'idle': 160, 'walk': 150, 'slam': SIDE_MS, 'grasp': [140] * 4 + [80, 160]}
     json.dump(data, open(out + '/prior8.json', 'w'))
     print('wrote', out)
