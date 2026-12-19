@@ -14,7 +14,7 @@
 
 ## Looks
 - **A look follows power, never rarity colour.** An upgrade never looks plainer than what you had. A Zone 2 blue can outgrow a Zone 1 pink, and **a Zone 1 pink must not look like a last-zone pink.**
-- **Pinks wear their boss's colours:** Malrec soot and ember, the Skeleton King bone and violet, the Prior drowned green, Greyfang silver and ice. High-level players in odd boss colours can become a look the game is known for. Later bosses may share colours.
+- **Pinks wear their boss's colours:** Brother Iris (was Malrec) soot and ember, the Skeleton King bone and violet, the Prior drowned green, Greyfang silver and ice. High-level players in odd boss colours can become a look the game is known for. Later bosses may share colours.
 - **One look step per zone.** Zone 1 is colour and trim only, calm and conventional. Shape changes come from Zone 2-3 (hoods, mantles, pauldrons, plumes), **capes** later (CAPE1), and **glow only at the very end**. The body stays 15x18, and gear grows the outline instead.
 - **Weapons stop growing in size after Zone 1** and step up in metal, then trim, gems and finally glow.
 - **One weapon type and one off-hand type per class**, never shared. Monks fight bare-handed. A **scythe** is saved for a special drop later.
