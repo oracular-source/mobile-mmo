@@ -3,38 +3,94 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.756",
+   "version": "v0.771",
    "date": "2026-12-19",
    "lane": "art2",
-   "tag": "Draft: graveyard mood (darker ground)",
-   "file": "v0.753-grd3-gymood-m.gif",
-   "title": "DRAFT: walking west from the crossroads toward the graveyard",
-   "note": "Your note: the graveyard's ground should be darker soil and darker grass, eased in as you walk toward it, not overdone. Here the crossroads' west road heads to the graveyard (left). From about ten tiles out, the ground slowly darkens and loses a little colour. The soil darkens a bit more than the grass. There's no line: the change drifts in with a soft wobble. Only the ground changes. Trees, props and the light stay as they are. The flip shows 'today' against 'new'. Draft only, true brightness.",
+   "tag": "Wolfwood forest floor (draft)",
+   "file": "v0.765-grd2-wolf-a.gif",
+   "title": "DRAFT: Wolfwood needles floor, the south road",
+   "note": "Walking up Wolfwood's road just north of the crossroads, flipping between today and the new floor. The road and paths are the same dirt as the crossroads' new road. Beside them the ground is packed earth with scuffs and a few pebbles, and the needles lie in soft patches: darker under the trees, rusty drifts in the open. Same dusk light, nothing brightened. Draft only, one spot.",
    "ask": [
-    "1. The lead-in from the crossroads: about right, too soft, or too strong? Recommendation: about right"
+    "1. The needles floor: right direction for Wolfwood? Recommendation: yes",
+    "2. Wolfwood's road gets the crossroads' new dirt road, so the two match at the border? Recommendation: yes"
+   ]
+  },
+  {
+   "version": "v0.771",
+   "date": "2026-12-19",
+   "lane": "art2",
+   "tag": "Wolfwood forest floor (draft)",
+   "file": "v0.765-grd2-wolf-b.gif",
+   "title": "DRAFT: Wolfwood needles floor, under the firs",
+   "note": "A close spot under the firs by a mossy patch, flipping between today and the new floor. Thick dark needles round the trunks, rusty drifts of fallen needles, moss in raised cushions with dark hollows between, the odd pine-cone group and a twig, with plain floor in between so it stays calm. At true dusk light the change is subtle on purpose. Draft only.",
+   "ask": [
+    "3. Under the firs: does it read as a forest floor, not noise? Recommendation: yes",
+    "4. The moss: the new cushions and hollows, or today's speckles? Recommendation: cushions",
+    "5. If yes, it goes live in all of Wolfwood (already built for the whole area), then the soft grey edge where the blight creeps in by the dead giant. Recommendation: yes, Wolfwood first"
+   ]
+  },
+  {
+   "version": "v0.771",
+   "date": "2026-12-19",
+   "lane": "art2",
+   "tag": "Songbirds (draft)",
+   "file": "v0.765-bird1-songbirds.gif",
+   "title": "DRAFT: Songbirds in the crossroads",
+   "note": "The crossroads' crows are now small colourful songbirds (crows stay in the graveyard). They behave just like the crows: they sit and peck, take off when you walk up, fly right off the screen, then fly back in and land on their spot. True game light. They still use the crow's sound until Sound makes a chirp. Draft only.",
+   "ask": [
+    "6. Songbirds in the crossroads: keep them? Recommendation: yes",
+    "7. Do they show up enough at dusk, or colours a touch stronger (still nothing neon)? Recommendation: keep as they are"
+   ]
+  },
+  {
+   "version": "v0.771",
+   "date": "2026-12-19",
+   "lane": "art2",
+   "tag": "Songbirds (draft)",
+   "file": "v0.765-bird1-close.gif",
+   "title": "DRAFT: The three songbirds up close",
+   "note": "A close look at the three birds on the crossroads road: a robin with a rusty breast, a soft yellow finch and a blue-grey one with a tan breast. They peck and turn, fly off when you come near, and land back one by one. True game light, 6x bigger.",
+   "ask": [
+    "8. Which colours: robin, finch, blue-grey, or all three mixed? Recommendation: all three, mixed",
+    "9. Size: about a crow's so they read on a phone, or smaller like real songbirds? Recommendation: keep this size"
    ]
   },
   {
    "version": "v0.756",
    "date": "2026-12-19",
    "lane": "art2",
-   "tag": "Draft: graveyard mood (darker ground)",
-   "file": "v0.753-grd3-gymood-n.gif",
-   "title": "DRAFT: the graveyard's gate, at full strength",
-   "note": "At the gate the graveyard's ground has reached its full mood: the road and the grass inside the fence are darker and greyer than out on the crossroads. The two maps share their border, so there's no jump where one area hands over to the other. Draft only, true brightness."
+   "tag": "Graveyard mood (darker ground), live",
+   "file": "v0.753-grd3-gymood-m.gif",
+   "title": "DRAFT: walking west from the crossroads toward the graveyard",
+   "note": "Your note: the graveyard's ground should be darker soil and darker grass, eased in as you walk toward it, not overdone. Here the crossroads' west road heads to the graveyard (left). From about ten tiles out, the ground slowly darkens and loses a little colour. The soil darkens a bit more than the grass. There's no line: the change drifts in with a soft wobble. Only the ground changes. Trees, props and the light stay as they are. The flip shows 'today' against 'new'. Draft only, true brightness. Owner, Dec 19 02:33: \"it all looks good\" (all 3 yes). Now live.",
+   "ask": [
+    "1. The lead-in from the crossroads: about right, too soft, or too strong? Recommendation: about right"
+   ],
+   "answered": true
   },
   {
    "version": "v0.756",
    "date": "2026-12-19",
    "lane": "art2",
-   "tag": "Draft: graveyard mood (darker ground)",
+   "tag": "Graveyard mood (darker ground), live",
+   "file": "v0.753-grd3-gymood-n.gif",
+   "title": "DRAFT: the graveyard's gate, at full strength",
+   "note": "At the gate the graveyard's ground has reached its full mood: the road and the grass inside the fence are darker and greyer than out on the crossroads. The two maps share their border, so there's no jump where one area hands over to the other. Draft only, true brightness. Owner, Dec 19 02:33: \"it all looks good\" (all 3 yes). Now live.",
+   "answered": true
+  },
+  {
+   "version": "v0.756",
+   "date": "2026-12-19",
+   "lane": "art2",
+   "tag": "Graveyard mood (darker ground), live",
    "file": "v0.753-grd3-gymood-y.gif",
    "title": "DRAFT: inside, among the graves",
-   "note": "Inside, among the headstones: about 11% darker grass and 17% darker soil, a little less colour. The stones and the fog are unchanged. Draft only, true brightness.",
+   "note": "Inside, among the headstones: about 11% darker grass and 17% darker soil, a little less colour. The stones and the fog are unchanged. Draft only, true brightness. Owner, Dec 19 02:33: \"it all looks good\" (all 3 yes). Now live.",
    "ask": [
     "2. Inside the graveyard: is this dark enough, or go one step darker? Desk's rule is to carry the mood with several small things (ground, trees, birds, sound) rather than one big one, so I'd keep the ground at this level. Recommendation: keep",
     "3. If yes, it goes live in the graveyard and the crossroads' west end, and I start the Wolfwood needles pilot. Same lead-in idea for Wolfwood's sick side later? Recommendation: yes"
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.739",
