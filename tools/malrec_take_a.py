@@ -43,6 +43,10 @@ MODEL SHEET (true pixels; x from his centre line, r = row from the hood tip, 0..
              casting: the cuff tips toward you (bell 4 rows shorter, mouth a rounder oval ry 3.5) and fire grows inside the mouth
   fire       orbit centre at body row 26, rx 28 (31 with four fires / when winding up), ry 7 (front half drawn over him);
              head radius 4 (9 px; the second pair's two are radius 3), tail at most 5 px (+1 on flicker), coal 2x2
+  ROUND 4    (owner Dec 18 20:02: two fire sizes, slower) orbit fires radius 7 (15 px; the half-health pair 6 = 13 px), coal 3x3
+             (corners off), ring rx 33 (36 with four) ry 7, centred on body row 37 (low round his robe, under the lower cuffs), idle half a lap
+             per 12 frames (half round 3's speed), spin peaks at ~4x idle; the cast shot stays radius 3-4. Canvas 96 x 80.
+             Lower sleeves 3 rows lower: shoulder row 27, thread point (+-31,23), same arch.
 ROUND 3 (owner Dec 18 evening: "maybe he just summons fire out of his sleeves and throws a fireball at you, and the ones that are
 surrounding him spin around him every once in a while as a move ... kinda cheat a little"): the sling toss is gone. Two moves:
 cast (a cuff tips at you, fire gathers in its mouth, the shot flies out with its tail trailing opposite its flight, the cuff
@@ -65,8 +69,10 @@ PAL = {
 GROUND = (0x2a, 0x2a, 0x30)
 RGB = {k: tuple(int(v[i:i + 2], 16) for i in (1, 3, 5)) for k, v in PAL.items()}
 H = 46                       # hood tip to hem (today 42 with sleeves; Prior 36, Bellringer 33)
-CW, CH, FLOOR = 80, 80, 74   # canvas and floor row
-CX = 40
+CW, CH, FLOOR = 96, 80, 74   # canvas and floor row (round 4: 96 wide for the bigger, wider ring)
+CX = 48
+ORAD, ORAD2 = 7, 6           # orbit fires: 15 px heads (13 px for the half-health pair); the cast shot stays 7-9 px
+RX2, RX4, ORY, OYO = 33, 36, 7, 37   # ring half-width (two fires / four), half-height, centre row (low, round his hips, under the arms)
 
 
 def rim(px):
@@ -240,15 +246,16 @@ def sleeve(s, sx, sy, wx, wy, droop=0, tip=0., glow=0, T=0):
     return rim(cl)
 
 
-LOW = (31, 20)                                     # the lower cuffs' thread point when fully out (upper pair: (22, 4))
-def low_pt(k): return (round(12 + k * (LOW[0] - 12)), round(24 - k * (24 - LOW[1])))
+LOW = (31, 23)                                     # the lower cuffs' thread point when fully out (upper pair: (22, 4))
+LOW_SH = 27                                        # the lower pair's back-shoulder row (round 4: 3 rows lower, same arch)
+def low_pt(k): return (round(12 + k * (LOW[0] - 12)), round(LOW_SH - k * (LOW_SH - LOW[1])))
 
 
 def back_sleeve(s, k, at=None, tip=0., glow=0, T=0):
     """The second pair (half health): ripped out of his back, the same puppet sleeves as the top pair (hung from a thread by the
     cuff, bell mouth facing down), in a gentler arch: lower, wider, a shorter bell. k 0..1: how far out; at: its own thread point."""
     wx, wy = at or low_pt(k)
-    return sleeve(s, 12, 24, wx, wy, droop=-2, tip=tip, glow=glow, T=T)
+    return sleeve(s, 12, LOW_SH, wx, wy, droop=-2, tip=tip, glow=glow, T=T)
 
 
 # ---------- fire ----------
@@ -259,7 +266,7 @@ def fire(cx, cy, t, rad=4, vel=(0, 0)):
     px = {}; T = int(t); X0, Y0 = round(cx), round(cy)
     vx, vy = vel; sp = math.hypot(vx, vy)
     ux, uy = ((-vx / sp, -vy / sp) if sp > .3 else (0, -1))          # the tail points away from where it's going
-    L = (2 if sp <= .3 else min(5, 2 + round(sp * .5))) + (T % 3 == 1)
+    L = (2 if sp <= .3 else min(5 + (rad >= 6), 2 + round(sp * .5) + (rad >= 6))) + (T % 3 == 1)
     R = rad + L + 1
     for y in range(-R, R + 1):                                      # the tail, tapering: filled per pixel so it has no holes
         for x in range(-R, R + 1):
@@ -275,16 +282,22 @@ def fire(cx, cy, t, rad=4, vel=(0, 0)):
             edge = rad + .3 - (.8 if (x * 7 + y * 3 + T) % 5 == 0 else 0)   # flickering rim
             if d > edge: continue
             lead = x * -ux + y * -uy                                 # >0 on the front (leading) side
-            if d > rad - .9: c = 'f' if lead > 0 or (x + y) < 0 else 'X'
+            if rad >= 6:                                             # big orbit fire: skin, flame, a hot halo round a big coal
+                if d > rad - 1.4: c = 'f' if lead > 0 or (x + y) < 0 else 'X'
+                elif d > 2.7: c = 'F' if (x * 3 + y * 5 + T) % 4 else 'f'
+                elif d > 1.7: c = 'W' if (x + y) < 1 else 'F'
+                else: c = 'c'
+            elif d > rad - .9: c = 'f' if lead > 0 or (x + y) < 0 else 'X'
             elif d > rad - 2.2: c = 'F'
             else: c = 'W' if (x + y) < 0 else 'F'                    # a bright core
             px[(X0 + x, Y0 + y)] = c
-    for q in ((0, 0), (1, 0), (0, 1), (1, 1)): px[(X0 + q[0], Y0 + q[1])] = 'c'   # the coal: a small dark lump, off-centre, glowing
+    if rad < 6:
+        for q in ((0, 0), (1, 0), (0, 1), (1, 1)): px[(X0 + q[0], Y0 + q[1])] = 'c'   # the coal: a small dark lump, off-centre, glowing
     px[(X0 + (1 if T % 2 else 0), Y0 + (0 if T % 2 else 1))] = 'x'
     return px
 
 
-def tangent(a, sp, rx=28, ry=7): return (-math.sin(a) * rx * sp, math.cos(a) * ry * sp)
+def tangent(a, sp, rx=33, ry=8): return (-math.sin(a) * rx * sp, math.cos(a) * ry * sp)
 
 
 # ---------- scene ----------
@@ -345,7 +358,7 @@ def scene(t, fires, look=0, bob=0, sleeves=None, backk=0., taut=0, extra_threads
             if 0 <= x < CW and 0 <= y < CH:
                 if ((x - CX) / sw) ** 2 + ((y - FLOOR) / 2.2) ** 2 <= 1: P[x, y] = (0x1a, 0x18, 0x1e)
     for (lx, ly) in lights:
-        gy = FLOOR - 1 + round((ly - (oy + 26)) * .3)
+        gy = FLOOR - 1 + round((ly - (oy + OYO)) * .3)
         for y in range(gy - 4, gy + 5):
             for x in range(round(lx) - 12, round(lx) + 13):
                 if not (0 <= x < CW and 0 <= y < CH): continue
@@ -370,7 +383,7 @@ def scene(t, fires, look=0, bob=0, sleeves=None, backk=0., taut=0, extra_threads
     return img
 
 
-def orbit(a, rad=4, vel=None, rx=28, ry=7, oy_off=26, bob=0, sp=.1):
+def orbit(a, rad=ORAD, vel=None, rx=RX2, ry=ORY, oy_off=OYO, bob=0, sp=.05):
     oy = FLOOR - 5 - bob - H
     if vel is None: vel = tangent(a, sp, rx, ry)
     return (a, CX + rx * math.cos(a), oy + oy_off + ry * math.sin(a), rad, vel)
@@ -385,21 +398,21 @@ def save_gif(frames, durs, name):
 
 
 BOB = [0, 0, 1, 1, 1, 0, 0, -0, 1, 1]           # a slow hover (in pixels up)
-def idle_frames(n=10, four=False, look=0):
+def idle_frames(n=12, four=False, look=0):
     out = []
     for i in range(n):
-        a = i / n * 2 * math.pi
-        b = 1 if i in (2, 3, 4, 7, 8) else 0
-        sway = round(math.sin(a))
-        fs = [orbit(a + k * math.pi, bob=b, sp=n and 2 * math.pi / n) for k in range(2)]
-        if four: fs = [orbit(a + k * math.pi / 2, rad=4 if k % 2 == 0 else 3, rx=31, bob=b, sp=2 * math.pi / n) for k in range(4)]
+        a = i / n * math.pi                     # half a lap per loop: half round 3's speed
+        b = 1 if i in (2, 3, 4, 5, 8, 9, 10) else 0
+        sway = round(math.sin(2 * a))
+        fs = ring(a, False, sp=math.pi / n, b=b)
+        if four: fs = ring(a, True, sp=math.pi / n, b=b)
         out.append(scene(i, fs, look=look, bob=b, sleeves=((22, 4 + sway), (22, 4 - sway)), backk=1. if four else 0))
     return out
 
 
-def ring(a, four, sp=.3, rx=None, ry=7, b=0):
-    if four: return [orbit(a + k * math.pi / 2, rad=4 if k % 2 == 0 else 3, rx=rx or 31, ry=ry, bob=b, sp=sp) for k in range(4)]
-    return [orbit(a + k * math.pi, rx=rx or 28, ry=ry, bob=b, sp=sp) for k in range(2)]
+def ring(a, four, sp=.3, rx=None, ry=ORY, b=0):
+    if four: return [orbit(a + k * math.pi / 2, rad=ORAD if k % 2 == 0 else ORAD2, rx=rx or RX4, ry=ry, bob=b, sp=sp) for k in range(4)]
+    return [orbit(a + k * math.pi, rx=rx or RX2, ry=ry, bob=b, sp=sp) for k in range(2)]
 
 
 def mouth_xy(at, tip, lower=False, bob=0):
@@ -418,45 +431,45 @@ def cast_frames(four):
             ((20, 9), 1, 3, .5, -2, 90), ((20, 9), 1, 4, 1, -2, 80)]
     a = .67                                          # the ring drifts slowly across his front/back, clear of the shot's path
     for i, (at, tip, g, taut, look, ms) in enumerate(plan):
-        a += .15
+        a += .1
         mx, my = mouth_xy(at, tip)
         sp = []
         if g >= 3:                                   # sparks spitting from the mouth
             for q in range(3 + g):
                 ang = q * 2.1 + i; r = 3 + (q + i) % 3
                 sp.append((round(mx + math.cos(ang) * r), round(my + math.sin(ang) * r * .6), 'F' if q % 2 else 'X'))
-        frames.append(scene(i, ring(a, four, sp=.15), look=look, sleeves=(at, (22, 4)), taut=taut, backk=1. if four else 0,
+        frames.append(scene(i, ring(a, four, sp=.1), look=look, sleeves=(at, (22, 4)), taut=taut, backk=1. if four else 0,
                             cuff=('L', tip, g), glows=[(mx, my)] if g >= 2 else [], sparks=sp)); durs.append(ms)
     # the shot: born at the mouth, flying front-left and speeding up; the cuff snaps back up and settles
     fx, fy = mouth_xy((20, 9), 1); v = (-4.0, 5.0)
     recoil = [(24, 1), (23, 2), (22, 3), (22, 4), (22, 4), (22, 4)]
     for j, at in enumerate(recoil):
-        a += .15
+        a += .1
         fl = []
         if j < 4:
             m = (1.0, 1.4, 1.8, 2.2)[j]; dv = (v[0] * m, v[1] * m)
             fx += dv[0]; fy += dv[1]
-            fl = [(None, fx, fy, 4 + (j > 1), dv)]
-        frames.append(scene(6 + j, ring(a, four, sp=.15) + fl, look=-2 if j < 3 else -1, sleeves=(at, (22, 4)), taut=1 if j < 2 else 0,
+            fl = [(None, fx, fy, 3 + (j > 0), dv)]
+        frames.append(scene(6 + j, ring(a, four, sp=.1) + fl, look=-2 if j < 3 else -1, sleeves=(at, (22, 4)), taut=1 if j < 2 else 0,
                             backk=1. if four else 0, cuff=('L', max(0, .3 - j * .15), 0))); durs.append(70 if j < 4 else 110)
     return frames, durs
 
 
-def spin_frames(four, n=24):
+def spin_frames(four, n=28):
     """The ring move: the circling fires speed up and swing out into a wide fast circle (about two and a half laps), tails trailing
     round the circle, then draw back in to the slow orbit. Threads go taut and the cuffs lift and sway with the swing."""
     frames, durs = [], []
     a = .3
     for i in range(n):
         e = math.sin(math.pi * i / (n - 1)) ** 1.5    # 0 -> 1 -> 0: how far into the spin
-        sp = .25 + .8 * e
+        sp = .12 + .42 * e                           # round 4: gentler (idle is ~.13)
         a += sp
-        rx = (31 if four else 28) + round(5 * e) - (1 if four and e > .8 else 0); ry = 7 + round(3 * e)
+        rx = (RX4 if four else RX2) + round(3 * e); ry = ORY + round(2 * e)
         sway = round(1.5 * e * math.cos(a))
         cuffs = ((22 - sway, 4 - round(2 * e)), (22 + sway, 4 - round(2 * e)))
         low = ((LOW[0] - sway, LOW[1] - round(e)), (LOW[0] + sway, LOW[1] - round(e)))
         frames.append(scene(i, ring(a, four, sp=sp, rx=rx, ry=ry), look=round(2 * math.cos(a) * e), sleeves=cuffs, taut=1 if e > .4 else 0,
-                            backk=1. if four else 0, low=low if four else None)); durs.append(80 if e > .3 else 100)
+                            backk=1. if four else 0, low=low if four else None)); durs.append(90)
     return frames, durs
 
 
@@ -471,7 +484,7 @@ def main():
     # ---- reveal: two-arm idle beat, threads go taut and shake, two new threads drop and rip the back sleeves out, candle flames fall in
     frames, durs = [], []
     for f in idle_frames(4): frames.append(f); durs.append(110)
-    base = lambda a: [orbit(a), orbit(a + math.pi)]
+    base = lambda a: ring(a, False, sp=.1)
     for i in range(3):                            # strain
         ex = [(CX + s * 10, FLOOR - 5 - H + 23) for s in (-1, 1)]
         frames.append(scene(20 + i, base(i * .4), look=0, taut=1, shake=(-1, 1, 0)[i], extra_threads=ex[:1 + (i > 0)],
@@ -486,8 +499,8 @@ def main():
                             sleeves=((22, 3), (22, 3)))); durs.append(80)
     for i in range(4):                            # two candle flames fall from above into the ring
         a0 = 2.8 + i * .4
-        drop = [(None, CX + s * 13, -2 + i * 9, 2 + (i > 1), (0, 5)) for s in (-1, 1)]
-        if i == 3: drop = [orbit(a0 + math.pi / 2, rad=3, rx=31), orbit(a0 + 3 * math.pi / 2, rad=3, rx=31)]
+        drop = [(None, CX + s * 13, -2 + i * 9, 2 + 2 * i, (0, 5)) for s in (-1, 1)]
+        if i == 3: drop = [orbit(a0 + math.pi / 2, rad=ORAD2, rx=RX4), orbit(a0 + 3 * math.pi / 2, rad=ORAD2, rx=RX4)]
         frames.append(scene(27 + i, base(a0) + drop, backk=1, sleeves=((22, 4), (22, 4)))); durs.append(90)
     for f in idle_frames(10, four=True): frames.append(f); durs.append(110)
     save_gif(frames, durs, 'reveal.gif')
