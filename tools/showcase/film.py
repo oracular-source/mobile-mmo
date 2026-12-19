@@ -377,6 +377,13 @@ for _k in ('cultline','cultfight','cultcheck','tallow','deaconbonk'): AREA[_k]='
 SETUP['ed1cgraves']="G.mobs.forEach(o=>o.dead=true);P.x=34*16;P.y=22.6*16;P.dir=-1;P.tx=30*16;P.ty=22.6*16;W.focus={x:32*16,y:22*16};W.crop=[208,144];W.n=90;W.god=1;"
 SETUP['ed1cchapel']="G.mobs.forEach(o=>o.dead=true);P.x=19*16;P.y=25*16;P.tx=null;W.focus={x:16*16,y:24.5*16};W.crop=[120,90];W.n=2;W.god=1;"
 AREA['ed1cchapel']='chapel';AREA['ed1cgraves']='graveyard';VIEW['ed1cgraves']=(960,720,1)  # wide, so the camera holds the whole block of rows
+# BIRD1 (Art 2, Dec 19): the crossroads songbirds (?birds). birdsground: by the two ground birds, spooked off, then back to land;
+# birdsclose: the two perched on the signpost and the wagon plus one on the ground, you stay away so they sit and peck.
+QS={'birdsground':'&birds','birdsclose':'&birds'}
+SETUP['birdsclose']=_crow+"P.x=20.8*16;P.y=30.2*16;P.dir=-1;const B=curArea().crit.filter(c=>c.kind==='crow');[[15.1,29.7,1,1],[15.6,29.95,2,-1],[16.15,29.75,3,-1]].forEach(([x,y,l,d],i)=>{const c=B[i];c.hx=c.x=x*16;c.hy=c.y=y*16;c.look=l;c.ground=true;c.dir=d;c.st='sit';c.t=0;c.pk=0.4+i*0.5});W.focus={x:15.8*16,y:29.4*16};W.crop=[64,40];W.acts=[[120,()=>{P.tx=16.8*16;P.ty=29.9*16}],[200,()=>{P.tx=20.8*16;P.ty=30.2*16}]];W.n=600;"
+AREA['birdsclose']='crossroads';VIEW['birdsclose']=(780,844,2);VIEW['birdsground']=(1200,900,2)  # wide enough to see the perch while you stand far enough off for them to come back
+SETUP['birdsground']=_crow+"P.x=20.4*16;P.y=30.4*16;P.dir=-1;W.focus={x:16.1*16,y:30.4*16};W.crop=[160,100];W.acts=[[60,()=>{P.tx=16.4*16;P.ty=29.8*16}],[115,()=>{P.tx=20.4*16;P.ty=30.4*16}]];W.n=480;"
+AREA['birdsground']='crossroads'
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:
@@ -390,7 +397,7 @@ async def main(scene):
       await pg.route('**/js/area.js*',_patch)
     if scene in CLASS:
       await pg.goto('file://'+ROOT+'/index.html?debug&film');await pg.evaluate("c=>{localStorage['ashfen-class']=JSON.stringify(c)}",CLASS[scene])
-    await pg.goto('file://'+ROOT+'/index.html?debug&film&level=9&area='+AREA.get(scene,'crypt'))
+    await pg.goto('file://'+ROOT+'/index.html?debug&film&level=9&area='+AREA.get(scene,'crypt')+QS.get(scene,'')+os.environ.get('FILM_QS',''))   # FILM_QS='&birds': film with a draft URL flag on
     await pg.wait_for_timeout(1500)
     try: await pg.click('text=Play',timeout=1500)
     except Exception: pass

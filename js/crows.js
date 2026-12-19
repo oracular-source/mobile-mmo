@@ -48,14 +48,35 @@ CROW_LEVEL=['...........','...........','...........','...........','.....kkkkk.
 CROW_DOWN=['...........','...........','...........','...........','.....kkkk..','kkkkbbbbbky','.kkbvvvbk..','...kvvvkk..','...kvvkhk..','..kvvk.kk..','..kkk......'],
 CROW_GLIDE=['...........','.......kkk.','......khk..','.....khhk..','.....khkkk.','kkkkbbbbbky','.kkvvvbbk..','..kvvvkk...','.kvvkk.....','.kkk.......','...........'],
 CROW_FLARE=['...........','.kk.....kk.','kvvk...khk.','.kvvk.khk..','.kvvvkkkk..','..kvvkbbky.','...kvbbkk..','..kbbbky...','.kbkk.y.y..','kkk...y....','...........'];
+// BIRD1 (owner, Dec 19 01:31): small colourful songbirds in the crossroads instead of crows, behind ?birds for now. Same
+// behaviour and timing as a crow (every line above is shared); only the pictures differ (c.look: 0 crow, 1-3 a songbird).
+// Drawn as pictures: 7 x 6 sitting (crow 7 x 5) and 9 x 11 in the air (crow 11 x 11), body on the crow's rows so every offset
+// below holds. What makes it a songbird, not a crow (pixel bird sprites, technique only): a round body and a round head
+// with an eye, no neck, a 1 px beak (a crow's head runs into a long one), a short tail cocked up, and a coloured breast
+// under the head with a pale belly. Template keys: B back and head, W near wing, H far wing, Q breast, P belly, z beak;
+// each look swaps them for its own CRIT_PAL keys. Black outline as always, so they still read at night.
+const SONG_ON=typeof location!=='undefined'&&/[?&]birds\b/.test(location.search),SONG_AREAS=new Set(['crossroads']);
+const SONG_T={sit:['...kkk.','k.kBkBz','kkBBQQk','kHWWQQk','.kkPPk.','..k.k..'],peck:['.......','...kkk.','k.kBBkk','kkHBQkz','kHWWQQk','.kkkkk.'],
+  up:['.........','.kk..kk..','.kWk.kHk.','..kWkkHk.','..kWWkkkk','kkkBWWBkz','.kHBQQQk.','..kkPPk..','...k.k...','.........','.........'],
+  level:['.........','.........','.........','.........','....kkkk.','kkkBBBkBz','.kWWWWQk.','..kWWWkk.','...kkkk..','.........','.........'],
+  down:['.........','.........','.........','.........','....kkkk.','kkkBBBkBz','.kHWWWQk.','..kWWWQk.','..kWWkkk.','..kWk....','..kk.....'],
+  glide:['.........','......kk.','.....kHk.','....kHHk.','....kHkkk','kkkBBBkBz','.kWWWBQk.','..kWWWkk.','.kWWkk...','.kkk.....','.........'],
+  flare:['.........','.kk....kk','kWWk..kHk','.kWWkkHk.','.kWWWkkkk','..kWWBkBz','..kWBQQk.','..kBQPk..','.kBkk.y.y','kkk...y..','.........']};
+// The looks: a russet-breasted robin, a muted yellow finch, a soft blue-grey one with a buff breast (colours in art/palette.md).
+const SONG_PAL=[{B:'a',W:'A',H:'f',Q:'F',P:'i',z:'I'},{B:'j',W:'J',H:'l',Q:'N',P:'p',z:'P'},{B:'q',W:'Q',H:'T',Q:'U',P:'V',z:'W'}];
+Object.assign(CRIT_PAL,{a:'#7a6450',A:'#9a8268',f:'#4e4034',F:'#d06a38',i:'#d8cbb4',I:'#4a3a30', j:'#8a8a44',J:'#b0a450',l:'#4e4e2c',N:'#e0bc3c',p:'#e4d8a0',P:'#c8a880',
+  q:'#7090b8',Q:'#a4b8d0',T:'#3b4a6b',U:'#c8a07a',V:'#dcdad2',W:'#2a2a34'});
+const SONG_LOOKS=SONG_PAL.map(m=>{const o={};for(const k in SONG_T)o[k]=SONG_T[k].map(r=>r.replace(/[BWHQPz]/g,ch=>m[ch]));return o});
+const CROW_LOOK={sit:CROW,peck:CROW_PECK,up:CROW_UP,level:CROW_LEVEL,down:CROW_DOWN,glide:CROW_GLIDE,flare:CROW_FLARE};
+const crowLook=c=>c.look?SONG_LOOKS[c.look-1]:CROW_LOOK;
 // Which picture, and how far down to set it so its body sits where the sitting crow's does.
-function crowFrame(c){
-  if(c.st==='crouch')return c.t<0.1?[CROW.slice(0,4),0]:[CROW_UP,3]; // legs fold, then push, the wings already up
-  if(c.st==='land')return c.t<0.1?[CROW_FLARE,1]:c.t<0.2?[CROW.slice(0,4),0]:[CROW,c.t>0.34&&c.t<0.5?-Math.round(Math.sin((c.t-0.34)/0.16*Math.PI)*2):0]; // down, knees bent, up, a small settling hop
-  if(c.st==='in'&&c.rem<24)return[c.rem>11||Math.floor(c.t*9)%2?CROW_FLARE:CROW_UP,1]; // braking: wings thrown back, beating against the air
-  if(c.glide||(c.st==='in'&&c.rem<58))return[CROW_GLIDE,3];
-  const b=c.fp%1;return b<0.28?[CROW_UP,3]:b<0.42?[CROW_LEVEL,3]:b<0.76?[CROW_DOWN,2]:[CROW_LEVEL,3]} // the body lifts a pixel on the down beat
-function drawCrow(c){if(c.st==='sit'){critGrid(c.peck>0?CROW_PECK:CROW,c.x,c.y,c.dir);return}const F=crowFrame(c);critGrid(F[0],c.x,c.y+F[1],c.dir)}
+function crowFrame(c){const L=crowLook(c),fold=critCut(L.sit,L.sit.length-1); // legs folded: the sitting picture without its feet row
+  if(c.st==='crouch')return c.t<0.1?[fold,0]:[L.up,3]; // legs fold, then push, the wings already up
+  if(c.st==='land')return c.t<0.1?[L.flare,1]:c.t<0.2?[fold,0]:[L.sit,c.t>0.34&&c.t<0.5?-Math.round(Math.sin((c.t-0.34)/0.16*Math.PI)*2):0]; // down, knees bent, up, a small settling hop
+  if(c.st==='in'&&c.rem<24)return[c.rem>11||Math.floor(c.t*9)%2?L.flare:L.up,1]; // braking: wings thrown back, beating against the air
+  if(c.glide||(c.st==='in'&&c.rem<58))return[L.glide,3];
+  const b=c.fp%1;return b<0.28?[L.up,3]:b<0.42?[L.level,3]:b<0.76?[L.down,2]:[L.level,3]} // the body lifts a pixel on the down beat
+function drawCrow(c){if(c.st==='sit'){const L=crowLook(c);critGrid(c.peck>0?L.peck:L.sit,c.x,c.y,c.dir);return}const F=crowFrame(c);critGrid(F[0],c.x,c.y+F[1],c.dir)}
 const crowDown=c=>c.st==='sit'||c.st==='crouch'||c.st==='land'; // standing on something: ground crows then sort with the characters
 // A ground crow's shadow: under its feet, then left behind on the grass, smaller and fainter as it climbs.
 function crowShadow(c){if(!c.ground)return;const up=crowUp(c),a=0.4*(1-up/46);if(a<=0)return;const w=up<6?6:up<22?5:3;

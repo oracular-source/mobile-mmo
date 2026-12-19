@@ -965,7 +965,8 @@ function areaCritters(A){
   (A.critDefs||[]).forEach(d=>{for(let i=0;i<d.n;i++){const c={kind:d.kind,tied:d.tied,rock:d.rock,hx:d.x,hy:d.y,x:d.x,y:d.y,ph:Math.random()*6.28,dir:Math.random()<0.5?1:-1,t:0,st:'sit',pk:vr(1,4),hop:vr(1,5),blink:vr(2,6),look:0};
     if(d.kind==='moth'){c.r=vr(5,9)+i*2;c.sp=vr(0.8,1.6)}if(d.kind==='bat'){c.r=vr(13,19)+i*4;c.sp=vr(0.9,1.4)}if(d.kind==='firefly'){c.r=vr(10,26);c.sp=vr(0.15,0.35);c.hx+=vr(-12,12);c.hy+=vr(-8,8)} // bats swing out past the tower's sides so they show against the sky and walls
     // a crow standing where you could walk is on the ground; anywhere else it's perched up on something
-    if(d.kind==='crow')c.ground=!d.high;if(d.kind==='bubbles')c.bub=[];if(d.kind==='fishjump'){c.next=vr(4,12);c.jt=-1;c.spl=[]} // ready to draw at once: an area next door shows its critters before its first tick (js/join.js)
+    if(d.kind==='crow'){c.ground=!d.high;if(SONG_ON&&SONG_AREAS.has(A.id))c.look=1+A.crit.filter(q=>q.kind==='crow').length%SONG_LOOKS.length} // BIRD1: songbirds in place of crows (js/crows.js)
+    if(d.kind==='bubbles')c.bub=[];if(d.kind==='fishjump'){c.next=vr(4,12);c.jt=-1;c.spl=[]} // ready to draw at once: an area next door shows its critters before its first tick (js/join.js)
     if(d.kind==='horse'){c.coat=A.crit.filter(q=>q.kind==='horse').length%3;c.pose='graze';c.hop=vr(1,4)}
     if(d.kind==='frog')c.croak=vr(0.5,3);if(c.rock){c.hy=c.y=d.y+FROG_UP;c.up=FROG_UP} // the map gives the seat on top; its feet line is the rock's foot, so it sorts in front of the rock
     A.crit.push(c)}});
