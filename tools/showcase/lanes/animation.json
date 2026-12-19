@@ -3,13 +3,85 @@
  "title": "Art lane",
  "clips": [
   {
-   "file": "v0.745-prior8-hit-nowade.gif",
-   "title": "IN GAME: The Prior without the stray water box",
-   "version": "v0.750",
+   "file": "v0.760-bell8-hit.gif",
+   "title": "IN GAME: The Bellringer in 8 directions, his maul smash",
+   "version": "v0.760",
    "date": "2026-12-19",
    "lane": "animation",
-   "tag": "In the game: the Drowned Prior",
-   "note": "Your note: his water looked wrong. The game drew its usual knee-deep water patch over anyone standing in the flood. On him it showed as a dark box across his robe, and when he lurched it stayed behind. He doesn't get that patch any more: his own pool and wet hem are already in his pictures. Same swings as before, from four sides. You said the hit lands well enough from every side, so this is the last change on him for now. Now a GIF: the video version smeared colours at the edges (that was the brown and green you saw at the bottom), a GIF shows the game's pixels exactly."
+   "tag": "In the game: the Bellringer",
+   "note": "Live in Dungeon 1's foundry. Your passed take B with the bigger maul, built as pictures like the Prior. He turns to face you from any side, heaves the maul up and smashes it down at your feet with a puff of dust, and lurches in like the Prior so it lands on you. One smash each from the right, lower right, straight below and upper left. True game light, exact pixels (GIF).",
+   "ask": [
+    "1. Is the Bellringer right in the game (smash, Toll, wail and vanish, death)? If yes, he's done. Recommendation: yes"
+   ]
+  },
+  {
+   "file": "v0.760-bell8-toll.gif",
+   "title": "IN GAME: The Bellringer's Toll",
+   "version": "v0.760",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "In the game: the Bellringer",
+   "note": "While his Toll bar fills he rattles the maul low by his foot. As it ends he swings it straight up, then down onto the top of the bell on his back, and the ring rolls out at that moment, the same timing as before. Then you walk round him."
+  },
+  {
+   "file": "v0.760-bell8-vanish.gif",
+   "title": "IN GAME: The Bellringer at a quarter health: wail, then the bell swallows him",
+   "version": "v0.760",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "In the game: the Bellringer",
+   "note": "He rears up and wails with the maul held high, his last toll rolls out, then he tucks the maul in and ducks, the bell comes down over him and fades. The chest drops in once he's gone."
+  },
+  {
+   "file": "v0.760-bell8-death.gif",
+   "title": "IN GAME: The Bellringer killed for good (the finale)",
+   "version": "v0.760",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "In the game: the Bellringer",
+   "note": "Your passed death: he reels, the robe crumples, the bell drops straight down and squashes it flat, the maul on the floor in front. It lies a few seconds, then fades."
+  },
+  {
+   "file": "v0.760-malrec8-attack-hover.gif",
+   "title": "IN GAME: Malrec the puppet, hovering and his sleeve shot",
+   "version": "v0.760",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "In the game: Brother Malrec",
+   "note": "Your picked take A, the puppet, now in the game as pictures (built by a helper). He hangs from his ember threads over his shadow, crown and eye, coal orbs circling low. His basic attack is now your round 2-4 idea: fire gathers in the cuff on your side and a small fireball shoots out of the sleeve at you, landing on the same beat as before. This replaces Art 2's live toss (the orb bulging out through you). Fight rules and numbers unchanged.",
+   "ask": [
+    "2. Is Malrec right in the game, the sleeve shot in place of the old toss included? Recommendation: yes"
+   ]
+  },
+  {
+   "file": "v0.760-malrec8-half-health-four-sleeves.gif",
+   "title": "IN GAME: Malrec at half health: the lower sleeves rip out",
+   "version": "v0.760",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "In the game: Brother Malrec",
+   "note": "The threads strain, two more threads drop and rip a second pair of sleeves out of his back, then he hovers with four. The new orbs drop out of the lower cuffs and grow into the ring, as you passed. The candles still fly in as before (code). There's no puppet drawing for the old candle-reaching arms, so the sleeves just hover while the candles come."
+  },
+  {
+   "file": "v0.760-malrec8-ring-of-fire.gif",
+   "title": "IN GAME: Malrec's Ring of Fire with the spin poses",
+   "version": "v0.760",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "In the game: Brother Malrec",
+   "note": "His sweep with the drafted spin poses: threads taut, cuffs lifting and swaying with the ring. The orbs' paths and timing are the same code as before, so it plays exactly the same."
+  },
+  {
+   "file": "v0.760-malrec8-death-gap.gif",
+   "title": "IN GAME: Malrec's death (not drafted before, please look)",
+   "version": "v0.760",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "In the game: Brother Malrec",
+   "note": "Never drafted on the puppet, so this is your Dec 16 idea applied to the new body: the threads are cut, he drops, the four sleeves fall limp, the robe caves into a heap, the hood tips onto it and the eye leaves the hood for the finale. Same timing as before. His entrance had no puppet drawing either: at prayer he hangs low with slack threads and an empty hood, then the threads lift him and the eye opens as before.",
+   "ask": [
+    "3. His death and entrance were never drafted on the puppet (made from your earlier ideas). Keep, or want a draft round? Recommendation: keep for now, love pass later"
+   ]
   },
   {
    "version": "v0.656",

@@ -69,10 +69,13 @@ function malEntRise(m,e,dt){e.t+=dt;const f=mentFrame(MALREC_ENTRANCE.rise,e.t,f
   if(!m.mirror)log('Brother Malrec turns round, his eye burning.','#ffb37a')}
 // Host's tell on a guest (net.js 'cp' 'malent'): play the rise on the copy.
 function malrecEntGuest(m){if(!m.ent)m.ent={st:'pray',t:0};malEntStart(m,null)}
-// Draw hook (render.js): true while the prayer or the rise is drawn instead of his normal body. Praying: on his knees at the
-// altar with his back to you, head hanging. Rising (owner, Dec 16): his head comes up, he gets to his feet, opens his arms
-// and his two fires catch, and only then he turns round; the eye opens last, looking at you.
-function malrecEntDraw(m){const e=m.ent;if(!e)return false;const P=MALREC_ENTRANCE.pose,t=e.st==='pray'?-1:e.t,at=k=>malEase((t-P[k][0])/(P[k][1]-P[k][0])),u=at('rise'),a=at('arms'),L=(x,y)=>Math.round(x+(y-x)*a),
-    br=t<0&&Math.sin(time*1.6)>0.3?1:0,th=180-Math.round(6*at('turn'))*30,bow=th===180?Math.round(4*(1-at('head'))):0,cr=Math.round(8*(1-u))+br;
-  const p=m.malP=malPic(th>0?{th:th,bow:bow,cr:cr,fold:a<=0?1:0,up:[L(13,21),L(-24,-35),L(9,13)]}:{ly:1,eye:t<P.eye?0:t<P.eye+0.1?0.5:1,up:[21,-35,13]});
-  shadow(m.x,m.y,17);drawPose(p,m.x,m.y+1,m.dir);return true}
+// Draw hook (render.js): true while the prayer or the rise is drawn instead of his normal body. The puppet (MALREC7, front
+// only as drafted): praying, his threads are slack and he hangs low, an empty dark hood; rising, the threads lift him up to
+// his float, the first two orbs drop out of his top cuffs as his fires catch (the draft's spawn), and the eye opens last.
+// GAP: the old kneel with his back to you and the turn round have no puppet drawing; this reuses the approved hover and spawn.
+function malrecEntDraw(m){const e=m.ent;if(!e)return false;const P=MALREC_ENTRANCE.pose,t=e.st==='pray'?-1:e.t,n=m.nid||0,f0=P.fire[0],f1=P.fire[1]+0.1,
+    low=Math.round(5*(1-malEase((t-P.rise[0])/(P.rise[1]-P.rise[0]))));
+  let k='idle2',i=Math.floor((time+n*0.37)/0.11)%12;
+  if(t>=f0-0.3&&t<f0){k='spawn';i=Math.floor((t-f0+0.3)/0.1)}else if(t>=f0&&t<f1){k='spawn';i=3+Math.floor(5*(t-f0)/(f1-f0))}
+  const p=malPose(k,i,t<P.eye?null:Math.max(-2,Math.min(2,Math.round((player.x-m.x)/13))));p.by+=low;
+  shadow(m.x,m.y,17);drawPose(malSet(m,p),m.x,m.y+1,1);return true}
