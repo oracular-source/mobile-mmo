@@ -30,7 +30,7 @@ const TYPES={
   // Named rares (v0.32, map chat): about 1 in 100 spawns in an area brings out that area's rare at its own spot on the map.
   // rare:1 = 3x XP, a sure uncommon for your class (and a rare chance), a faint glow. shell = direct hits mostly glance off (DoTs work best).
   // callAt = at that share of health it runs to the nearest idle mob and brings it (and its neighbours) back. Adds from:'ground' = they rise beside it.
-  ironshell:{name:'Ironshell',img:'ironshell',reach:25,lunge:3,death:'flip',lv:[3,3],hp:120,hpl:36,dmg:4.56,dmgl:1.92,spd:22,aggro:34,armor:0.6,named:1,shell:1,zone:'Crossroads'},
+  ironshell:{name:'Ironshell',img:'ironshell',reach:25,lunge:3,death:'flip',lv:[7,7],hp:120,hpl:36,dmg:4.56,dmgl:1.92,spd:22,aggro:34,armor:0.6,named:1,shell:1,zone:'Crossroads'},
   // Named +50% health (PT3.5, owner Dec 13) and +20% damage (owner, Dec 13 later: "make them harder"): longer, more dangerous fights for their better drops.
   palerat:{name:'the Pale Rat',img:'palerat',reach:23,lunge:3,death:'flip',lv:[5,5],hp:135,hpl:42,dmg:4.08,dmgl:1.92,spd:37,aggro:52,armor:0.05,rare:1,callAt:0.3,zone:'Rat tunnel'},
   bride:{name:'the Weeping Bride',img:'bride',reach:16,death:'flip',lv:[8,8],hp:165,hpl:51,dmg:6.24,dmgl:2.4,spd:25,aggro:50,undead:1,armor:0,rare:1,zone:'Sunken Graveyard',
