@@ -32,6 +32,8 @@ var _slots: Array = []
 var _log: Label
 var _lines: Array = []            # [text, game time]
 var _respawn: Button
+var _copy: Button
+var perf: PerfReport
 var _item_names := {}
 
 
@@ -67,7 +69,23 @@ func setup(s: GameState, player_id: int) -> void:
 	_respawn.visible = false
 	_respawn.pressed.connect(func() -> void: respawn_pressed.emit())
 	add_child(_respawn)
+	_copy = Button.new()
+	_copy.text = "Copy FPS report"
+	_copy.add_theme_font_size_override("font_size", 18)
+	_copy.position = Vector2(12, 96)
+	_copy.size = Vector2(190, 40)
+	_copy.modulate.a = 0.75
+	_copy.pressed.connect(_copy_report)
+	add_child(_copy)
 	s.events.listen(_on_event)
+
+
+func _copy_report() -> void:
+	if perf == null:
+		return
+	DisplayServer.clipboard_set(perf.text())
+	_copy.text = "Copied! Paste it in chat"
+	get_tree().create_timer(2.5).timeout.connect(func() -> void: _copy.text = "Copy FPS report")
 
 
 ## Screen px this page covers with something you can press (the input router doesn't treat these as world taps).
@@ -76,6 +94,8 @@ func covers(screen_pos: Vector2) -> bool:
 	for b in _slots:
 		if Rect2(b.position, b.size).has_point(p):
 			return true
+	if Rect2(_copy.position, _copy.size).has_point(p):
+		return true
 	return _respawn.visible and Rect2(_respawn.position, _respawn.size).has_point(p)
 
 

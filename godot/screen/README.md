@@ -42,3 +42,5 @@ godot --headless --path godot res://screen/tests/input_check.tscn       # real t
 ## Not in yet
 Warrior attack, sit and death pictures (not exported: he stands to swing, lies down rotated when dead); his gear as
 layers; sounds; saving; zoom buttons and pinch; the Grave-iron UI look (MENU1); exits to other areas; the rat tunnel.
+
+`perf_report.gd`: the copyable FPS report. Each frame is filed as fight / walking / calm / dead; each second becomes a sample (fps, slowest frame, draw calls, objects, our own work, monsters near, spot). The HUD's "Copy FPS report" button puts the last 2 minutes on the clipboard as text.

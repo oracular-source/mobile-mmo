@@ -11,6 +11,7 @@ var state: GameState
 var auth: HostAuthority
 var me := -1
 var _acc := 0.0
+var perf := PerfReport.new()
 @onready var world: Node2D = $World
 @onready var ring: Node2D = $World/Ring
 @onready var bars: Node2D = $World/Bars
@@ -48,6 +49,9 @@ func _ready() -> void:
 	hud.setup(state, me)
 	pops.setup(state, actors, me)
 	router.setup(state, auth, me, actors, hud, world.origin)
+	perf.state = state
+	perf.me = me
+	hud.perf = perf
 	_layout()
 	get_viewport().size_changed.connect(_layout)
 
@@ -60,15 +64,18 @@ func _layout() -> void:
 	var z: int = maxi(2, ceili(minf(vs.x, vs.y) / 210.0) - 1)
 	cam.zoom = Vector2(z, z)
 	ActorView.step = 1.0 / z
+	perf.zoom = z
 
 
 func _process(delta: float) -> void:
+	var t0 := Time.get_ticks_usec()
 	_acc = minf(_acc + delta, GameState.TICK * MAX_STEPS)
 	while _acc >= GameState.TICK:
 		router.before_step()
 		actors.remember()
 		auth.step(GameState.TICK)
 		_acc -= GameState.TICK
+	var t1 := Time.get_ticks_usec()
 	actors.sync(delta, _acc / GameState.TICK)
 	var v: ActorView = actors.view(me)
 	# The camera sits on his drawn feet (whole screen pixels), so he never shakes against the world around him.
@@ -76,3 +83,4 @@ func _process(delta: float) -> void:
 	world.animate(delta, cam.position)
 	ring.follow()
 	hud.refresh()
+	perf.frame((t1 - t0) / 1000.0, (Time.get_ticks_usec() - t1) / 1000.0)
