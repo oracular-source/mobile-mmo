@@ -3,6 +3,96 @@
  "title": "Art 2 lane",
  "clips": [
   {
+   "version": "v0.860",
+   "date": "2026-12-20",
+   "tag": "draft",
+   "lane": "art2",
+   "file": "v0.860-boarboss-walk8.gif",
+   "title": "DRAFT: Boar boss walking, all 8 directions",
+   "note": "A trot: diagonal pairs of legs step together, back kept level, the tail sways a step each beat. Same height as standing in every view.",
+   "ask": [
+    "1. Does his walk read in all 8 directions? My pick: yes. (Front and back views are quiet because his short legs sit under a big body; I left out a body bob so he never changes height.)"
+   ]
+  },
+  {
+   "version": "v0.860",
+   "date": "2026-12-20",
+   "tag": "draft",
+   "lane": "art2",
+   "file": "v0.860-boarboss-walkturn.gif",
+   "title": "DRAFT: Boar boss walking, one direction at a time (bigger)",
+   "note": "Each direction walks two loops, then he turns: front, front-right, right, back-right, back, back-left, left, front-left."
+  },
+  {
+   "version": "v0.860",
+   "date": "2026-12-20",
+   "tag": "draft",
+   "lane": "art2",
+   "file": "v0.860-boarboss-wind8.gif",
+   "title": "DRAFT: Boar boss wind-up, all 8 directions",
+   "note": "Head down, haunches set, one front hoof scrapes back with a puff of dust. This loops while he aims at you.",
+   "ask": [
+    "2. Do his wind-up and his charge run read in all 8 directions? My pick: yes, ship them. (The front and back runs are the quietest; the paw-scrape shows best from the side.)"
+   ]
+  },
+  {
+   "version": "v0.860",
+   "date": "2026-12-20",
+   "tag": "draft",
+   "lane": "art2",
+   "file": "v0.860-boarboss-run8.gif",
+   "title": "DRAFT: Boar boss charging, all 8 directions",
+   "note": "The gallop you passed from the side, now from every view: tail straight out back, dust kicked at the hooves."
+  },
+  {
+   "version": "v0.860",
+   "date": "2026-12-20",
+   "tag": "draft",
+   "lane": "art2",
+   "file": "v0.860-boarboss-charge-side.gif",
+   "title": "DRAFT: Boar boss charge from the side, miss and crash (pilot)",
+   "note": "Pass 1: winds up, charges, misses, skids to a stop and stands open for 2 s. Pass 2: charges into a tree (graveyard tree as a stand-in; in the cave it will be a rock pillar), stunned 3 s, gets back up.",
+   "ask": [
+    "3. Skid and stun, side view only as the pilot: OK to draw them 8 ways? My pick: yes, but first give the stun a bigger head wobble (today it looks a lot like the \"open\" pose after a skid). No stars: stunned monsters in the game show no stars today."
+   ]
+  },
+  {
+   "version": "v0.860",
+   "date": "2026-12-20",
+   "tag": "draft",
+   "lane": "art2",
+   "file": "v0.860-boarboss-skidstun.gif",
+   "title": "DRAFT: Boar boss skid + open (left) and stun (right), side by side",
+   "note": "Left: skid with braced front legs and dust, then panting with his head low (the 2 s you get free hits). Right: stunned, legs splayed, swaying, eye dimmed."
+  },
+  {
+   "file": "v0.838-boar1-room.gif",
+   "answered": true,
+   "reply": "Owner Dec 20 02:11: good feeling; pillars solid dirt/rock, not twisted roots; 3 tougher (higher level) boars, not 5; boulders another pass; a bit darker at the back; normal red eyes; middle pillar good, the other two toward the middle; a new Boar boss look.",
+   "title": "DRAFT: the boar cave, inside (one-room mock-up, picture only)",
+   "version": "v0.838",
+   "date": "2026-12-20",
+   "tag": "draft",
+   "lane": "art2",
+   "note": "Your picks: C (dirt floor, roots, boulders), dark with only daylight from the way in, about 2/3 of Gnawbone's den (99 floor tiles vs ~150). Two boar packs on the way in, the boss (a stand-in: a big boar, his real design comes later) asleep at the back on a straw bed, three root pillars and four boulders to bait his charge into. Not in the game; where the cave sits in Wolfwood waits on 44.",
+   "ask": [
+    "46. Overall feel: is this the boar cave? Recommendation: yes as a base; fix 47-48 in round 2.",
+    "47. The boulders read a bit like grey pillows (smooth domes). Rougher, chunkier rock with flat faces and edges, like a big broken stone? Recommendation: yes, it's the same note you gave on the cave mouth.",
+    "48. The back: dark enough, or darker so you see less of what's going on? Recommendation: a step darker; the boss should still be visible as a shape.",
+    "49. The boars' eyes: their normal red eyes (like outside), or dark so nothing glows in here? Recommendation: normal red: same boar as outside, and it helps you spot them in the dark.",
+    "50. The middle root pillar between the way in and the boss: good spot (it's cover to bait his charge into)? Recommendation: yes."
+   ]
+  },
+  {
+   "version": "v0.829",
+   "date": "2026-12-20",
+   "tag": "draft",
+   "lane": "art2",
+   "file": "v0.829-boar1-caveden.gif",
+   "title": "BOAR1: Greyfang's den (today), for comparison",
+   "note": "North of the wood. OLD1 turns this into the walk-in den with a chest; it shouldn't look like the boar cave."
+  },
+  {
    "version": "v0.814",
    "date": "2026-12-19",
    "lane": "art2",
@@ -115,12 +205,13 @@
    "lane": "art2",
    "tag": "Trees: Wolfwood and graveyard",
    "file": "v0.800-tree1-gb.gif",
+   "answered": true,
+   "reply": "Owner Dec 20 02:25: doesn't remember what he meant; closed (graveyard trees are done, nothing planned for the crypt underground).",
    "title": "DRAFT: the crypt and the big dead oak",
    "note": "By the crypt: the big old dead oak you like is unchanged, with its owl; the trees round it are the new set. Today vs new.",
    "ask": [
     "23. You mentioned new things for \"the crypt\": did you mean the graveyard (done here), or the crypt underground (no trees down there; tell me what you picture)?"
-   ],
-   "answered": true
+   ]
   },
   {
    "version": "v0.792",

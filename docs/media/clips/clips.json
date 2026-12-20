@@ -25139,7 +25139,8 @@
   "ask": [
    "54. Which look? A the old scarred tusker (huge curled tusk, one snapped, grey mane, claw scars), B the thornback giant (bone thorns down his back, blight moss), C the mud-caked brute. Recommendation: A, with a few of B's thorns along his mane: the tusk is the hero of a charge fight and it says 'old king of the boars'.",
    "55. Size about right (big, but still well under Brother Iris)? Recommendation: yes."
-  ]
+  ],
+  "passed": true
  },
  {
   "version": "v0.839",
@@ -25148,7 +25149,10 @@
   "lane": "art2",
   "file": "v0.839-boarboss-a.gif",
   "title": "DRAFT: Boar boss A, the old scarred tusker",
-  "note": "Idle (breathing, ear flick, snort), then the wind-up (head down, hoof scrapes twice), then the charge. Side view only for now; the other directions come once you pick."
+  "note": "Idle (breathing, ear flick, snort), then the wind-up (head down, hoof scrapes twice), then the charge. Side view only for now; the other directions come once you pick.",
+  "passed": true,
+  "answered": true,
+  "reply": "Superseded: look approved Dec 20 13:17."
  },
  {
   "version": "v0.839",
@@ -25157,7 +25161,10 @@
   "lane": "art2",
   "file": "v0.839-boarboss-b.gif",
   "title": "DRAFT: Boar boss B, the thornback giant",
-  "note": "Same moves. Thorns with briar wraps down the spine, a mat of blight moss."
+  "note": "Same moves. Thorns with briar wraps down the spine, a mat of blight moss.",
+  "passed": true,
+  "answered": true,
+  "reply": "Superseded: look approved Dec 20 13:17."
  },
  {
   "version": "v0.839",
@@ -25166,7 +25173,10 @@
   "lane": "art2",
   "file": "v0.839-boarboss-c.gif",
   "title": "DRAFT: Boar boss C, the mud-caked brute",
-  "note": "Same moves. Lower and squarer, dried mud plates on the shoulders and back."
+  "note": "Same moves. Lower and squarer, dried mud plates on the shoulders and back.",
+  "passed": true,
+  "answered": true,
+  "reply": "Superseded: look approved Dec 20 13:17."
  },
  {
   "version": "v0.841",
@@ -25258,7 +25268,8 @@
   "ask": [
    "56. Thorns: right amount and size? Recommendation: keep the 4.",
    "57. Head dip on the charge: right now? Recommendation: yes."
-  ]
+  ],
+  "passed": true
  },
  {
   "version": "v0.843",
@@ -25274,7 +25285,8 @@
    "58. Same boar in every view? Recommendation: yes, but one more pass on the front and back (they come out round like barrels; the side's high shoulder and small rump should show more) and the NE/NW head.",
    "59. Big tusk always his right side, the stub his left? Recommendation: yes, it makes him one specific old boar.",
    "60. His eyes from the front (two red dots): fine, or smaller so they don't look glowy? Recommendation: 1 px each."
-  ]
+  ],
+  "passed": true
  },
  {
   "version": "v0.843",
@@ -25283,7 +25295,10 @@
   "lane": "art2",
   "file": "v0.843-boarboss-turn.gif",
   "title": "DRAFT: Boar boss turning (one view at a time, big)",
-  "note": "The same 8 views cycling, so you can see each one large."
+  "note": "The same 8 views cycling, so you can see each one large.",
+  "passed": true,
+  "answered": true,
+  "reply": "Superseded: look approved Dec 20 13:17."
  },
  {
   "version": "v0.848",
@@ -25442,7 +25457,10 @@
   "lane": "art2",
   "file": "v0.849-boarboss-a3b.gif",
   "title": "DRAFT: Boar boss, spikes with stained tips (side)",
-  "note": "Same, with the top of each spike a shade darker (old bone, no blood)."
+  "note": "Same, with the top of each spike a shade darker (old bone, no blood).",
+  "passed": true,
+  "answered": true,
+  "reply": "Superseded: look approved Dec 20 13:17."
  },
  {
   "version": "v0.849",
@@ -25467,7 +25485,10 @@
   "lane": "art2",
   "file": "v0.849-boarboss-turntable3.gif",
   "title": "DRAFT: Boar boss, all 8 directions with spikes",
-  "note": "Every view with the spike ridge and the fixed back corners. Stub on his left and the eyes unchanged, as you said."
+  "note": "Every view with the spike ridge and the fixed back corners. Stub on his left and the eyes unchanged, as you said.",
+  "passed": true,
+  "answered": true,
+  "reply": "Superseded: look approved Dec 20 13:17."
  },
  {
   "version": "v0.849",
@@ -25476,7 +25497,10 @@
   "lane": "art2",
   "file": "v0.849-boarboss-turn3.gif",
   "title": "DRAFT: Boar boss turning (one view at a time, big)",
-  "note": "The same 8 views cycling."
+  "note": "The same 8 views cycling.",
+  "passed": true,
+  "answered": true,
+  "reply": "Superseded: look approved Dec 20 13:17."
  },
  {
   "version": "v0.853",
@@ -25631,5 +25655,68 @@
   "file": "v0.864-fire-camp-acde.gif",
   "title": "DRAFT: the same four at the chapel's cult camp (darker)",
   "note": "A, C, D, E at the camp below the chapel wall, true light, 3x."
+ },
+ {
+  "version": "v0.860",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "art2",
+  "file": "v0.860-boarboss-walk8.gif",
+  "title": "DRAFT: Boar boss walking, all 8 directions",
+  "note": "A trot: diagonal pairs of legs step together, back kept level, the tail sways a step each beat. Same height as standing in every view.",
+  "ask": [
+   "1. Does his walk read in all 8 directions? My pick: yes. (Front and back views are quiet because his short legs sit under a big body; I left out a body bob so he never changes height.)"
+  ]
+ },
+ {
+  "version": "v0.860",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "art2",
+  "file": "v0.860-boarboss-walkturn.gif",
+  "title": "DRAFT: Boar boss walking, one direction at a time (bigger)",
+  "note": "Each direction walks two loops, then he turns: front, front-right, right, back-right, back, back-left, left, front-left."
+ },
+ {
+  "version": "v0.860",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "art2",
+  "file": "v0.860-boarboss-wind8.gif",
+  "title": "DRAFT: Boar boss wind-up, all 8 directions",
+  "note": "Head down, haunches set, one front hoof scrapes back with a puff of dust. This loops while he aims at you.",
+  "ask": [
+   "2. Do his wind-up and his charge run read in all 8 directions? My pick: yes, ship them. (The front and back runs are the quietest; the paw-scrape shows best from the side.)"
+  ]
+ },
+ {
+  "version": "v0.860",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "art2",
+  "file": "v0.860-boarboss-run8.gif",
+  "title": "DRAFT: Boar boss charging, all 8 directions",
+  "note": "The gallop you passed from the side, now from every view: tail straight out back, dust kicked at the hooves."
+ },
+ {
+  "version": "v0.860",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "art2",
+  "file": "v0.860-boarboss-charge-side.gif",
+  "title": "DRAFT: Boar boss charge from the side, miss and crash (pilot)",
+  "note": "Pass 1: winds up, charges, misses, skids to a stop and stands open for 2 s. Pass 2: charges into a tree (graveyard tree as a stand-in; in the cave it will be a rock pillar), stunned 3 s, gets back up.",
+  "ask": [
+   "3. Skid and stun, side view only as the pilot: OK to draw them 8 ways? My pick: yes, but first give the stun a bigger head wobble (today it looks a lot like the \"open\" pose after a skid). No stars: stunned monsters in the game show no stars today."
+  ]
+ },
+ {
+  "version": "v0.860",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "art2",
+  "file": "v0.860-boarboss-skidstun.gif",
+  "title": "DRAFT: Boar boss skid + open (left) and stun (right), side by side",
+  "note": "Left: skid with braced front legs and dust, then panting with his head low (the 2 s you get free hits). Right: stunned, legs splayed, swaying, eye dimmed."
  }
 ]

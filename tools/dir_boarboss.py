@@ -78,6 +78,10 @@ PAL = B.TAKES[LOOK]
 SPIKY = LOOK != 'a2'
 TOP, GROUND = -4, 31          # thorn-tip row and hoof-bottom row, every view
 poly = B.poly_fill
+# Walk hooks (tools/dir_boarboss_walk.py sets these per frame; empty = the standing pose, pixel-identical):
+# LIFT = {leg name: (rows up, columns forward for the hoof's lower row)}; SWAY = tail tuft shift in x (+ = screen-right
+# in the drawn, right-facing source views).
+LIFT, SWAY = {}, 0
 
 
 class Spr:
@@ -113,9 +117,12 @@ def shade(s, regions, dark=0, light_left=True):
         s.put(x, y, ramp[min(3, i + dark)], s.reg[(x, y)])
 
 
-def leg(s, x0, top, foot, w, near, toe=0):
+def leg(s, x0, top, foot, w, near, toe=0, name=None):
     """A straight leg, columns x0..x0+w-1 from row top to the hoof (2 rows ending on row `foot`). Near: lit front
-    column 'a', shade 'd'; far: all 'D'. Only paints over empty pixels when far (it stays behind)."""
+    column 'a', shade 'd'; far: all 'D'. Only paints over empty pixels when far (it stays behind).
+    name: key into LIFT (walk): the hoof ends `rows` higher, its lower row shifted `fwd` columns (tipped forward)."""
+    lift, fwd = LIFT.get(name, (0, 0))
+    foot -= lift
     for y in range(top, foot - 1):
         for i in range(w):
             c = ('a' if i == 0 else 'd') if near else 'D'
@@ -124,8 +131,9 @@ def leg(s, x0, top, foot, w, near, toe=0):
     hw = w + (1 if near else 0)
     for y in (foot - 1, foot):
         for i in range(hw + toe):
-            if not near and (x0 + i, y) in s.px: continue
-            s.put(x0 + i, y, 'h', 'hoof')
+            xx = x0 + i + (fwd if y == foot else 0)
+            if not near and (xx, y) in s.px: continue
+            s.put(xx, y, 'h', 'hoof')
 
 
 def mane_strands(s, xs, height, base_rows=None, lean=0):
@@ -193,6 +201,20 @@ def spike(s, x0, root, tip, lean=-1):
     s.put(x0 + 2, root, 'h', 'thorn')
 
 
+def tail(s, root, kind, ring=False):
+    """B.draw_tail with the walk's SWAY: the tuft rows and the shaft row above them shifted SWAY px (0 = as is)."""
+    if not SWAY: return B.draw_tail(s, root, kind, ring)
+    pts = B.tail_px(kind)
+    tuft = min(dy for dx, dy, c in pts if c in 'bB') - 1
+    pts = [(root[0] + dx + (SWAY if dy >= tuft else 0), root[1] + dy, c) for dx, dy, c in pts]
+    own = {(x, y) for x, y, c in pts}
+    for x, y, c in pts: s.put(x, y, c, 'tail')
+    if ring:
+        for x, y, c in pts:
+            for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if q not in own and q[1] >= root[1] and q in s.px: s.put(q[0], q[1], 'k', 'tail')
+
+
 def tusk(s, base, path, shade_pts=(), col='w', shcol='W'):
     for dx, dy in path: s.put(base[0] + dx, base[1] + dy, col, 'tusk')
     for dx, dy in shade_pts: s.put(base[0] + dx, base[1] + dy, shcol, 'tusk')
@@ -202,7 +224,15 @@ def tusk(s, base, path, shade_pts=(), col='w', shcol='W'):
 # SIDE: the approved side view itself (boar_boss_looks.boar('a2')). flank='L' = his left flank (for 'w').
 # =====================================================================================================================
 def side(flank='R'):
-    b = B.boar(LOOK, {'flank': flank})
+    pose = {'flank': flank}
+    if LIFT:   # walk: (rows, fwd) per leg -> boar()'s legs {name: (hoof dx, lift)}
+        pose['legs'] = {{'nh': 'nb', 'fh': 'fb'}.get(k, k): (f, n) for k, (n, f) in LIFT.items()}
+    if SWAY:   # boar() draws the tail through B.draw_tail: point it at the swayed one for this call
+        keep = B.draw_tail; B.draw_tail = tail
+        try: b = B.boar(LOOK, pose)
+        finally: B.draw_tail = keep
+    else:
+        b = B.boar(LOOK, pose)
     s = Spr()
     for p, c in b.px.items(): s.put(p[0], p[1], c, b.reg.get(p))
     return s
@@ -219,8 +249,8 @@ def front():
     # shoulders: the widest, highest hide mass, 29 px across
     body = [(10, 14), (12, 8), (17, 5), (24, 4), (31, 5), (36, 8), (38, 14), (39, 22), (37, 27), (11, 27), (9, 22)]
     s.fill(poly(body), 'a', 'body')
-    leg(s, 16, 26, 30, 3, False); leg(s, 30, 26, 30, 3, False)
-    leg(s, 11, 24, GROUND, 4, True); leg(s, 33, 24, GROUND, 4, True)
+    leg(s, 16, 26, 30, 3, False, name='lh'); leg(s, 30, 26, 30, 3, False, name='rh')
+    leg(s, 11, 24, GROUND, 4, True, name='lf'); leg(s, 33, 24, GROUND, 4, True, name='rf')
     shade(s, ('body',))
     # head: brow 15 px across (17-31), narrowing to the snout disc at knee height
     head = [(16, 13), (18, 11), (30, 11), (32, 13), (33, 18), (31, 23), (30, 29), (18, 29), (17, 23), (15, 18)]
@@ -283,13 +313,13 @@ def back():
     s = Spr()
     sh = [(9, 14), (12, 8), (17, 5), (24, 4), (31, 5), (36, 8), (39, 14), (39, 23), (9, 23)]
     s.fill(poly(sh), 'a', 'body')
-    leg(s, 10, 22, 29, 3, False); leg(s, 35, 22, 29, 3, False)   # fore legs, far, a row and more higher
+    leg(s, 10, 22, 29, 3, False, name='lf'); leg(s, 35, 22, 29, 3, False, name='rf')   # fore legs, far, a row and more higher
     shade(s, ('body',), dark=0)
     # the big tusk's tip past the right cheek, low (head hangs in front of the shoulders)
     tusk(s, (39, 22), [(0, 0), (1, -1), (1, -2), (2, -3), (2, -4), (1, -5)], [(0, 1), (1, 0)])
     rump = [(14, 16), (18, 13), (24, 12), (30, 13), (34, 16), (35, 22), (33, 27), (15, 27), (13, 22)]
     s.fill(poly(rump), 'a', 'rump')
-    leg(s, 15, 26, GROUND, 4, True); leg(s, 29, 26, GROUND, 4, True)
+    leg(s, 15, 26, GROUND, 4, True, name='lh'); leg(s, 29, 26, GROUND, 4, True, name='rh')
     shade(s, ('rump',))
     # the crease between the shoulders and the rump (the back dipping), haunch split under the tail
     for x in range(15, 34):
@@ -318,7 +348,7 @@ def back():
         crest(s, range(14, 35), lambda x: max(1, 5 - abs(x - 24) // 3) // 2 + 1)
         spike_row(s, ((18, 2), (21, -1), (27, -3), (30, 1)), 0); spike(s, 24, top_at(s, 24), -4, 0)
     # tail (round 4, the model-sheet tail): from the top of the rump, down its middle, one shaft row foreshortened
-    B.draw_tail(s, (23, 13), 'hang_n', ring=True)
+    tail(s, (23, 13), 'hang_n', ring=True)
     s.outline()
     return s
 
@@ -334,16 +364,16 @@ def se(big_near=True):
     body = [(5, 15), (8, 12), (14, 10), (20, 7), (26, 4), (33, 4), (37, 8), (39, 16), (37, 24), (30, 27), (21, 27),
             (13, 25), (7, 22), (5, 19)]
     s.fill(poly(body), 'a', 'body')
-    leg(s, 9, 22, 29, 3, False)       # far hind, highest
-    leg(s, 33, 24, 30, 3, False)      # far fore
-    leg(s, 12, 23, 30, 4, True)       # near hind
+    leg(s, 9, 22, 29, 3, False, name='fh')       # far hind, highest
+    leg(s, 33, 24, 30, 3, False, name='ff')      # far fore
+    leg(s, 12, 23, 30, 4, True, name='nh')       # near hind
     shade(s, ('body',))
     for (x, y), r in list(s.reg.items()):   # the near flank's lower edge in shade (it turns away from the light)
         if r == 'body' and y >= 21 and s.px[(x, y)] == 'a': s.put(x, y, 'd', 'body')
     # head: 3/4 front face, brow under the hump, the snout coming out down-right
     head = [(27, 12), (30, 10), (38, 10), (42, 13), (45, 18), (47, 23), (45, 28), (37, 29), (31, 27), (27, 21)]
     s.fill(poly(head), 'a', 'head')
-    leg(s, 25, 26, GROUND, 4, True)    # near fore, lowest, in front of the chest
+    leg(s, 25, 26, GROUND, 4, True, name='nf')    # near fore, lowest, in front of the chest
     shade(s, ('head',))
     for (x, y), r in list(s.reg.items()):
         if r == 'head' and x + y >= 61: s.put(x, y, {'A': 'u', 'a': 'U', 'd': 'h', 'D': 'D'}.get(s.px[(x, y)], 'U'), 'head')
@@ -395,7 +425,7 @@ def se(big_near=True):
         tusk(s, (47, 27), [(0, 0), (1, 0), (1, -1), (2, -2), (2, -3), (2, -4), (2, -5), (1, -6), (1, -7)],
              [(2, -1), (3, -4)], col='W', shcol='t')                                # big far tusk past the disc
     # tail (round 4, the model-sheet tail): out back off the rump's top-left corner, hanging clear of the rump
-    B.draw_tail(s, (5, 14), 'side')
+    tail(s, (5, 14), 'side')
     s.outline()
     return s
 
@@ -414,8 +444,8 @@ def ne(big_near=True):
     s = Spr()
     sh = [(14, 10), (19, 6), (26, 4), (33, 5), (38, 9), (41, 15), (40, 22), (34, 26), (22, 25), (14, 18)]
     s.fill(poly(sh), 'a', 'body')
-    leg(s, 36, 23, 29, 3, False)      # far fore, highest, peeking past the near one
-    leg(s, 30, 24, 30, 4, True)       # near fore
+    leg(s, 36, 23, 29, 3, False, name='ff')      # far fore, highest, peeking past the near one
+    leg(s, 30, 24, 30, 4, True, name='nf')       # near fore
     # the head's back and near cheek showing right of the hump, low
     cheek = [(37, 13), (41, 11), (44, 14), (45, 20), (42, 24), (38, 23)]
     s.fill(poly(cheek), 'a', 'head')
@@ -424,8 +454,8 @@ def ne(big_near=True):
     far_h = [(5, 17), (7, 13), (10, 11), (14, 11), (14, 26), (7, 26), (5, 22)]
     near_h = [(14, 11), (19, 10), (23, 12), (26, 15), (27, 21), (25, 27), (14, 27)]
     s.fill(poly(far_h), 'a', 'hl'); s.fill(poly(near_h), 'a', 'hr')
-    leg(s, 8, 25, 30, 3, False)       # far hind under the far haunch, a row higher
-    leg(s, 17, 26, GROUND, 4, True)   # near hind under the near haunch, lowest; ground shows between the two
+    leg(s, 8, 25, 30, 3, False, name='fh')       # far hind under the far haunch, a row higher
+    leg(s, 17, 26, GROUND, 4, True, name='nh')   # near hind under the near haunch, lowest; ground shows between the two
     shade(s, ('hl',)); shade(s, ('hr',))
     for (x, y), r in list(s.reg.items()):
         if r == 'hr' and s.px[(x, y)] == 'a' and x >= 25: s.put(x, y, 'd', r)                 # near haunch turning
@@ -463,7 +493,7 @@ def ne(big_near=True):
              [(0, 1), (1, 1), (4, -3)])
     # tail (round 4, the model-sheet tail): from the top of the crease, hanging down over it, outlined in black on
     # the hide (like every loose part) so it reads as its own thing over the haunches; the tuft clear of the legs
-    B.draw_tail(s, (13, 11), 'hang', ring=True)
+    tail(s, (13, 11), 'hang', ring=True)
     s.outline()
     return s
 
