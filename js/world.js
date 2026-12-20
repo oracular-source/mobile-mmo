@@ -246,7 +246,7 @@ function enterZone(id,from,at,land){ // land (v0.172): [x,y] in tiles where you 
   else if(id==='arena'){player.x=ARENA.start.x;player.y=ARENA.start.y;log('Testing grounds. Spawn mobs from the DEV panel.','#ff8a80')}
   else if(A){const ex=(at&&A.exits.find(e=>e.name===at))||(from&&A.exits.find(e=>e.to===from)),p=land&&land.length===2?{x:land[0]*T,y:land[1]*T}:ex?areaSpot(A,ex,player.lastMove):A.start;player.x=p.x;player.y=p.y;player.rimTap=null;player.rimE=null;player.atExit=ex||null;player.exitGuard=ex||null;player.exitGuardT=time;player.atSummon=null;
     const col=(AREA_TINT[A.tint]||{}).text||'#9fd8c0';
-    log(id==='crypt'&&from==='wolfwood'?'You duck into the old tunnel. It slopes down into cold blue light.':id==='crypt'?'You descend the stairs into the crypt. Cold air and old bone, and somewhere below, candles still burning.':from==='crypt'&&id==='wolf'?'You climb out of the tunnel into a hillside of mossy boulders. Firs all around.':from==='crypt'?'You climb back up into the Sunken Graveyard.':from==='rat_tunnel'?'You climb out of the dark into the open air.':A.enter||('You stand in the '+A.name+'.'),col);
+    log(id==='crypt'&&from==='wolfwood'?'You duck into the old tunnel. It slopes down into cold blue light.':id==='crypt'?'You descend the stairs into the crypt. Cold air and old bone, and somewhere below, candles still burning.':from==='crypt'&&id==='wolf'?'You climb out of the tunnel into a hillside of mossy boulders. Firs all around.':from==='crypt'?'You climb back up into the Sunken Graveyard.':from==='rat_tunnel'?'You climb out of the dark into the open air.':from==='boar_cave'?'You climb out of the boar cave into the dusk under the firs.':A.enter||('You stand in the '+A.name+'.'),col);
     floatText(player.x,player.y-30,A.name,col,true)}
   else{player.x=DOOR.x;player.y=DOOR.y+22;log('You climb back out into the graveyard.','#9aa')}
   run.cryptT0=id==='crypt'?time:null;
@@ -272,6 +272,7 @@ function enterZone(id,from,at,land){ // land (v0.172): [x,y] in tiles where you 
 // It takes one of the area's key items (dropped by the mobs there), used up; no cooldown (owner, Nov 17).
 const SUMMON_TEXT={
   throne:{hint:'The throne sits empty. A crown shard from the crypt\'s skeletons could call its king back.',act:'You set the crown shard on the throne. The bones in the dark begin to stir...'},
+  straw_bed:{hint:'A wallow of trampled straw and churned mud. A curled tusk from a thornback boar might call back whatever sleeps here.',act:'You toss the curled tusk into the straw. Deep in the cave, something huge snorts and stamps...'},
   gnaw_pile:{hint:'A heap of gnawed bones. A severed paw from the tunnel rats might draw out whatever made it.',act:'You toss the severed paw onto the bones. Something huge scrabbles in the walls...'}};
 function keyCount(id){return inv.bags.reduce((n,b)=>n+(b&&b.id===id?b.n:0),0)}
 function useKey(id){const i=inv.bags.findIndex(b=>b&&b.id===id);if(i<0)return false;if(--inv.bags[i].n<=0)inv.bags[i]=null;saveInv();return true}

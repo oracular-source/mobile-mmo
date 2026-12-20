@@ -232,12 +232,12 @@ function mobPay(m,how){
 }
 // Looks only: the number (and hurt sound) for a melee hit waits for the enemy's strike frame (js/anim.js EATK_T, mobHurtWait).
 function hurtPlayer(m){floatWait=mobHurtWait(m);floatUp=m&&m.def.numUp||0;try{hurtPlayerNow(m)}finally{floatWait=0;floatUp=0}}
-function hurtPlayerNow(m){
+function hurtPlayerNow(m,o){ // o: a special hit (the Boar boss's charge): x times his swing, its own roll, noDodge (your thumb was the dodge), what = its name in the chat
   // Monk's Deflect: every melee hit misses for a few seconds.
   if(player.buffs.deflect>0){floatText(player.x,player.y-20,'DODGE','#cfd6e0');return}
   // Class passive dodge (Rogue): a chance for any melee hit to miss outright.
-  if(C.dodge&&rng()<C.dodge){floatText(player.x,player.y-20,'DODGE','#cfd6e0');log('You dodge '+m.def.name+"'s attack.",'#9aa','fight');return}
-  let dmg=(m.def.dmg+m.def.dmgl*m.lv)*rr(0.7,1.25);
+  if(C.dodge&&!(o&&o.noDodge)&&rng()<C.dodge){floatText(player.x,player.y-20,'DODGE','#cfd6e0');log('You dodge '+m.def.name+"'s attack.",'#9aa','fight');return}
+  let dmg=(m.def.dmg+m.def.dmgl*m.lv)*(o?rr(o.roll[0],o.roll[1])*o.x:rr(0.7,1.25));
   // Higher-level mobs hit much harder; lower-level ones a little softer.
   const ld=m.lv-player.lvl;dmg*=ld>0?1+0.15*ld:Math.max(0.7,1+0.05*ld);
   if(player.buffs.bark>0)dmg*=BUFFX.bark;
@@ -266,7 +266,7 @@ function hurtPlayerNow(m){
   if(player.buffs.stance>0&&player.retal&&!m.dead)hitMob(m,player.retal*rr(ROLL.soft[0],ROLL.soft[1])*(1-m.def.armor),'direct','Retaliation');
   // An ash wisp's touch (v0.62) burns mana as well as health.
   if(m.def.drain&&player.mp>0&&dmg>0){const lost=Math.min(player.mp,Math.round(dmg*m.def.drain));player.mp-=lost;floatText(player.x+8,player.y-12,'-'+lost+' mana','#7dbbff',0,'small')}
-  log(cap(m.def.name)+' hits YOU for '+dmg+'.','#ff8a80',dmg>=maxHP(player.lvl)*0.2?'main':'fight'); // big hits (a fifth of your health) stay in the chat box
+  log(cap(m.def.name)+(o&&o.what?"'s "+o.what+' slams into YOU for '+dmg+'!':' hits YOU for '+dmg+'.'),'#ff8a80',o||dmg>=maxHP(player.lvl)*0.2?'main':'fight'); // big hits (a fifth of your health) stay in the chat box
   unhide('You are no longer hidden.');
   if(player.cast&&rng()<CAST_PUSH){player.cast=null;log('Your spell is interrupted.','#ffb37a')}
   if(player.hp<=0&&!lastStand())playerDie(m);
@@ -525,7 +525,7 @@ function namedOffer(type,pinks,n){
 function malrecChest(){const left=MALREC.filter(id=>!owned(id)),out=[];if(left.length)out.push(pick(left));
   for(let tries=0;out.length<2&&tries<12;tries++){const id=blueOrGreen();if(out.indexOf(id)<0)out.push(id)}
   lootMem.first.malrec=1;saveLoot();return out}
-const NAMED_PINKS={gnaw:()=>['gnawring'],ironshell:()=>['ironbracers'],greyfang:()=>['fangring'],prior:()=>['priorcowl'],bellringer:()=>['bellband']};
+const NAMED_PINKS={gnaw:()=>['gnawring'],ironshell:()=>['ironbracers'],greyfang:()=>['fangring'],prior:()=>['priorcowl'],bellringer:()=>['bellband'],boarboss:()=>['wallowboots']};
 // A rare mob's own item (src in items.js): it's the blue a rare drops, unless you already have it (then any blue for your class).
 const OWN_ITEM={};Object.keys(ITEMS).forEach(id=>{if(ITEMS[id].src)OWN_ITEM[ITEMS[id].src]=id});
 // Journal collection log: the items a named, boss or rare can drop for your class (its pink, its own blue, a boss chest's pinks).
@@ -546,12 +546,12 @@ function lootIds(m,zone,direct){
   // later rng() call stays in the same order (sim numbers don't move).
   {const jr=rng();if(jr<LOOT.junk||JUNK[m.type]==='shell')got.push(JUNK[m.type]);}
   if(m.type==='dead'&&rng()<0.3)got.push('rag');
-  const cave=zone==='crypt'||zone==='tunnel'?LOOT.caveX:1,boss=m.def.named||m.type==='boss1'||NAMED_PINKS[m.type]||m.type==='malrec';
+  const cave=zone==='crypt'||zone==='tunnel'||zone==='boarcave'?LOOT.caveX:1,boss=m.def.named||m.type==='boss1'||NAMED_PINKS[m.type]||m.type==='malrec';
   if(!boss&&!m.def.rare){const r=rng(),pc=LOOT.mobCommon+LOOT.mobCommonLv*m.lv,pu=LOOT.mobUnc*cave;
     if(r<pc)got.push(pick(COMMONS));else if(r<pc+pu)got.push(pick(UNCOMMONS));
     if(m.lv>=LOOT.mobRareLv&&rng()<LOOT.mobRare*cave&&RARES.length)got.push(pick(RARES))}
   // Summon keys: only from that area's mobs, in that area (the zone check comes first, so the arena sim rolls nothing extra).
-  const key=KEY_DROPS[zone]&&KEY_DROPS[zone][m.type];if(key&&rng()<KEY_CHANCE[key])got.push(key);
+  const key=(KEY_DROPS[zone]&&KEY_DROPS[zone][m.type])||(zone!=='arena'&&KEY_ANY[m.type]);if(key&&rng()<KEY_CHANCE[key])got.push(key);
   if(m.def.rare){const own=OWN_ITEM[m.type];const b=rng()<LOOT.rareMobBlue&&blueReady(m.type);if(b)blueTaken(m.type);got.push(b?(own&&!owned(own)?own:blueOrGreen()):pick(UNCOMMONS))} // a rare always pays one item: green, sometimes its own blue
   if(NAMED_PINKS[m.type])got.push(namedOffer(m.type,NAMED_PINKS[m.type](),1)[0]);
   // The Skeleton King's item waits in his chest; so does Brother Malrec's: one of his two pinks plus a blue (v0.131).

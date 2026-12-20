@@ -87,7 +87,13 @@ lean_to      3 2 1      ground 1     S    0
 firepit      1 1 1      ground 1     -    0
 drying_rack  2 1 1      ground 0     -    0
 trap         1 1 0      ground 0     -    0
-wolf_den     4 2 1      ground 1     S    0
+boar_cave_mouth 4 2 1   ground 1     S    0
+boar_cave_path 4 1 0    ground 0     -    0
+earth_pillar 2 1 1      floor  0     -    0
+cave_boulder 2 1 1      floor  0     -    0
+straw_bed    3 1 0      floor  0     -    0
+straw_nest   2 1 0      floor  0     -    0
+cave_daylight 1 1 0     floor  0     -    3
 fallen_log   3 1 1      ground 0     -    0
 stump        1 1 1      ground 0     -    0
 sunbeam      1 1 0      ground 0     -    3
@@ -202,6 +208,9 @@ const OBJECT_HIT = {
   // The smith's forge is an open shed on posts (AWN1, owner Dec 16): the hearth and left post, the right post and quench barrel.
   // Between them you walk in under the awning, front to back.
   forge: [[0, 8, 24, 32], [56, 20, 64, 32]],
+  // The boar cave mouth (BOAR1, take C): the hillside and hole fill the footprint; the rock shoulder spills 16 px past its
+  // left side (and its fallen chunks a little lower), so that rock is solid too. The way in is the open tile below the hole.
+  boar_cave_mouth: [[0, 0, 64, 32], [-16, 0, 0, 36], [0, 32, 12, 36]],
   well: [[4, 12, 28, 32]],                            // the stone ring and its posts; you pass behind the roof and roller
   // Posts, lanterns, braziers, stands: a small spot at the foot.
   torch: [[5, 10, 11, 16]], lantern: [[5, 10, 11, 16]], signpost: [[5, 10, 11, 16]], censer: [[5, 10, 11, 16]],

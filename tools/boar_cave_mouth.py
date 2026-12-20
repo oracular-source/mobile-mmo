@@ -62,6 +62,7 @@ symmetrical right now ... you can move the tree."):
     them; wolf_tracks 24 11 stays clear), and their crowns end left of the picture (world x < 400). TREE_MOVE below.
 """
 import asyncio, math, os, sys, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -507,7 +508,7 @@ async def film(takes, edits=(), hero=HERO):
             pg = await b.new_page(viewport={'width': 1000, 'height': 900}, device_scale_factor=1)
             errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
             if P is not None:
-                hook = ('\n;(function(){const M=%s;const _d=drawObj;drawObj=function(g,R,o){if(o.kind===\'wolf_den\'){'
+                hook = ('\n;(function(){const M=%s;const _d=drawObj;drawObj=function(g,R,o){if(o.kind===\'boar_cave_mouth\'){'
                         'const X=o.x*T,Y=o.y*T;for(const q of M)R(X+q[0],Y+q[1],1,1,q[2]);return}return _d(g,R,o)}})();\n') % json.dumps(P.css())
                 async def route(r, *_, hook=hook):
                     body = open(os.path.join(ROOT, 'js/area.js'), encoding='utf-8').read() + hook
@@ -593,8 +594,28 @@ def label_bar(text, w, scale):
         x += 4
     return bar.resize((w * scale, 9 * scale), Image.NEAREST)
 
+def export():
+    """--export: take C (approved Dec 20 14:32) into the game as a picture, js/data/boarcave_mouth.js. Two layers so the
+    path can lie in the ground: `path` (the worn dirt and hoof prints, painted flat, you walk over it) and `rock` (hill,
+    shoulder, lintel, hole: sorted like a building, you pass behind it). Split by drawing C again without its path: every
+    pixel that changes is path. Coordinates: game px from the object's footprint top-left (boar_cave_mouth, tile 26,4)."""
+    import picdata
+    full = take_c().px
+    g = globals(); keep = g['path_bent']; g['path_bent'] = lambda *a, **k: None
+    try: bare = take_c().px
+    finally: g['path_bent'] = keep
+    path = {k: v for k, v in full.items() if bare.get(k) != v}
+    rock = {k: v for k, v in full.items() if k not in path}
+    # the path object sits one row lower (tile 26,6), so its pixels shift up by 2 tiles
+    path2 = {(x, y - 2 * T): v for (x, y), v in path.items()}
+    out = os.path.join(ROOT, 'js/data/boarcave_mouth.js')
+    open(out, 'w').write(picdata.js('BOARCAVE_MOUTH', {'rock': picdata.encode(rock), 'path': picdata.encode(path2)},
+        'The boar cave mouth in Wolfwood (BOAR1, take C, owner Dec 20 14:32): a picture, written by tools/boar_cave_mouth.py --export. Do not edit by hand.'))
+    print('wrote', out, len(rock), 'rock px', len(path), 'path px')
+
 def main():
     os.makedirs(OUT, exist_ok=True)
+    if '--export' in sys.argv: return export()
     takes = [('a', take_a()), ('b', take_b())]
     for name, P in takes:
         im = P.image(); im.save(os.path.join(OUT, 'take_%s.png' % name))

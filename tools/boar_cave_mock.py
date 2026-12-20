@@ -406,6 +406,53 @@ for i, (tx, ty, rw, hg, sh) in enumerate(BOULDERS): boulder(int(tx * T), int(ty 
 boulder(int(3.6 * T) + 17, int(5.9 * T) + 3, 6, 7, 80, 1); boulder(int(12.4 * T) - 17, int(9.8 * T) + 2, 5, 6, 81, 2)   # broken-off pieces
 for i, (tx, ty, h) in enumerate(PILLARS): earth_pillar(int(tx * T), int(ty * T), 70 + i, h)
 
+# ---------------- --export: the room's props into the game as pictures (BOAR1 build, Dec 20) ----------------
+# Each pillar, boulder (with its broken-off piece) and straw bed is drawn alone on an empty picture and written to
+# js/data/boarcave_props.js in the game's own coordinates for js/data/maps/boar_cave.js (same tiles as this mock: the map
+# is this room, rows 0-13, plus the slope out at the bottom). Each picture is placed from its object's footprint
+# top-left, so it sits exactly where the approved mock put it. The flat contact shadows (mudDk under the foot) become
+# see-through shadow so the game's floor shows through; everything else is unlit full colour (the game lights it).
+# The furrows, hoof prints and specks become one flat floor picture (`floor`), painted into the ground.
+EXPORT = '--export' in __import__('sys').argv
+if EXPORT:
+    import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import picdata
+    def _alone(fn):
+        global base
+        base = [[None] * W for _ in range(H)]
+        fn(); px = {(x, y): base[y][x] for y in range(H) for x in range(W) if base[y][x] is not None}
+        return px
+    # object footprints (tile x, y, w, h) for each prop, in the order they were added to props
+    # (the two broken-off pieces, props 4 and 5, go into the picture of the boulder they broke from: 0 and 3)
+    FOOT = [('boulder0', 3, 5, 2, [4]), ('boulder1', 14, 6, 2, []), ('boulder2', 5, 9, 2, []), ('boulder3', 11, 9, 2, [5]),
+            ('pillar0', 6, 5, 2, [6]), ('pillar1', 11, 5, 2, [7]), ('pillar2', 9, 6, 2, [8])]
+    pics = {}
+    for name, tx, ty, tw, more in FOOT:
+        i = int(name[-1]) if name.startswith('boulder') else None
+        parts = [props[i]] if i is not None else []
+        parts += [props[j] for j in more]
+        px = {}; cy = parts[0][0]
+        for pcy, fn in parts:
+            for k, v in _alone(fn).items():
+                if v == AP['mudDk'] and k[1] >= pcy - 1 and k in px: continue   # a shadow never covers the rock beside it
+                px[k] = v
+        out = {}
+        for (x, y), c in px.items():
+            a = 255
+            if c == AP['mudDk'] and y >= cy - 1: c, a = (0, 0, 0), 92          # contact shadow: see-through
+            out[(x - tx * T, y - ty * T)] = tuple(c) + (a,)
+        pics[name] = picdata.encode(out)
+    # the straw beds: the boss's (summon spot) and the two boars' nests, each its own object
+    for name, (ntx, nty, rw, rh), (tx, ty) in zip(['bed', 'nest0', 'nest1'], NESTS, [(8, 3), (4, 8), (13, 8)]):
+        px = _alone(lambda: nest(int(ntx * T), int(nty * T), rw, rh, 30 + NESTS.index((ntx, nty, rw, rh))))
+        pics[name] = picdata.encode({(x - tx * T, y - ty * T): tuple(c) + (255,) for (x, y), c in px.items()})
+    open(os.path.join(ROOT, 'js/data/boarcave_props.js'), 'w').write(picdata.js('BOARCAVE_PROPS', pics,
+        'The boar cave room\'s props (BOAR1, room round 2, owner Dec 20): pictures written by tools/boar_cave_mock.py --export. Do not edit by hand.'))
+    print('wrote js/data/boarcave_props.js:', ', '.join('%s %dx%d' % (k, v['w'], v['h']) for k, v in pics.items()))
+    # the tile map this room becomes: E wall, d floor (a tile is floor when most of it is), for js/data/maps/boar_cave.js
+    for ty in range(TH):
+        print("    '" + ''.join('d' if sum(1 - M[y][x] for y in range(ty * T, ty * T + T) for x in range(tx * T, tx * T + T)) > T * T // 2 else 'E' for tx in range(TW)) + "',")
+    _s.exit(0)
+
 # ---------------- creatures ----------------
 src = open(os.path.join(ROOT, 'js/data/sprites.js')).read()
 redo = json.loads(re.search(r'const REDO_SPR=(\{.*?\});\n', src).group(1))

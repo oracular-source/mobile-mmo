@@ -457,6 +457,15 @@ for _k,(_a,_t,_x,_y,_l) in {'sackx':('crossroads','boar',25,33.6,'sqw'),'sackg':
 for _k,(_a,_x,_y) in {'cavehill':('wolfwood',9.5,15),'caveden':('wolfwood',28,5.5),'cavegnaw':('rat_tunnel',34.5,30)}.items():
   SETUP[_k]="G.mobs.forEach(o=>o.dead=true);P.x=%s*16;P.y=%s*16+40;P.tx=null;W.focus={x:%s*16,y:%s*16};W.crop=[240,160];W.n=2;W.god=1;"%(_x,_y,_x,_y);AREA[_k]=_a
 
+# BOAR1 build (Art 2, Dec 20): the boar cave in the game. boarwalkin: up Wolfwood's worn path, through the mouth (take C), into
+# the room (true light, no names), a look round it (the boars, the pillars, the boss's straw at the back). One crop for both
+# maps: the mouth and its hillside in Wolfwood, then the whole room (it is 18 x 16 tiles, 288 x 256 game px).
+SETUP['boarwalkin']=("G.mobs.forEach(o=>{if(Math.hypot(o.x-28*16,o.y-6*16)<200)o.dead=true});P.x=28.6*16;P.y=11.6*16;P.dir=-1;P.tx=28.6*16;P.ty=7.4*16;W.god=1;W.crop=[288,256];{const c=$('c');S=3;VW=Math.ceil(c.width/3);VH=Math.ceil(c.height/3)}"
+  "W.focus={get x(){return zoneId==='boarcave'?9*16:28*16},get y(){return zoneId==='boarcave'?8*16:5.6*16}};W.acts=[[75,()=>{P.tx=27.5*16;P.ty=6.5*16}]];"
+  "for(let f=0;f<400;f++)W.acts.push([f,()=>{if(zoneId==='boarcave'&&!W.inC){W.inC=f;P.tx=9*16+8;P.ty=11.6*16}"
+  "}]);W.n=250;")
+AREA['boarwalkin']='wolfwood';VIEW['boarwalkin']=(1200,1000,2)
+
 # Question 46 (Art 1, Dec 20): the rite at the Ring of Ash. Tallow and the two chanters chant round the circle (true light), you
 # watch from the path, then walk up: the chant breaks off and they turn on you.
 SETUP['rite46']="const A=curArea();if(A.rare)spawnRare(A);const R={x:36.5*16,y:21.5*16+2};G.mobs.forEach(o=>{if(!o.dead&&Math.hypot(o.hx-R.x,o.hy-R.y)>60)o.dead=true});G.mobs.forEach(o=>{if(!o.dead){o.x=o.hx;o.y=o.hy;o.state='idle';o.noLoot=1}});"+\
@@ -472,6 +481,22 @@ for _k,(_a,_x,_y) in {'firecross':('crossroads',20,25),'firechap':('chapel',16,3
 for _k,(_a,_x,_y) in {'lampcross':('crossroads',4,28),'lampgrave':('graveyard',7,28),'lamptown':('town',25,7),'lampsink':('crossroads',37,24),'lampgy2':('graveyard',37,30),'lampgy3':('graveyard',21,24),'lampbank':('town',28,6),'lampgem':('town',13,9),'lampwolf':('wolfwood',38,7)}.items():
   SETUP[_k]="G.mobs.forEach(o=>o.dead=true);P.x=%s*16+30;P.y=%s*16+14;P.dir=-1;P.tx=null;W.god=1;W.focus={x:%s*16+8,y:%s*16};W.crop=[96,72];W.n=60;"%(_x,_y,_x,_y);AREA[_k]=_a
 
+# BOAR1 (Code helper for Art 2, Dec 20): the Boar boss's charge in the testing grounds (the cave map comes from its own helper).
+# Charge 1: you sidestep, he runs out, skids and stands open. Then you walk under the north brazier; charge 2: you sidestep
+# again and he runs headlong into it: stunned. Your character steps out of his lane the way the sim's player does (bcDodge).
+SETUP['boarfight']=("G.enterZone('arena');G.mobs.forEach(o=>o.dead=true);P.lvl=13;P.x=12*16;P.y=11*16;P.tx=null;W.god=1;"
+  "const m=arenaMob('boarboss',13,5*16,11*16);m.noLoot=1;m.state='chase';m.threat={p:999,pet:0};addAggro(m,P);"
+  "W.focus={get x(){return Math.max(130,Math.min(286,(m.x+P.x)/2))},get y(){return Math.max(86,Math.min(234,(m.y+P.y)/2-10))}};W.crop=[260,172];"
+  "W.acts=[];for(let f=0;f<640;f++)W.acts.push([f,()=>{if(!bcDodge()&&!(m.bc&&m.bc.ph))P.tx=W.go?W.go.x:null,P.ty=W.go?W.go.y:null}]);"
+  "W.acts.push([215,()=>{W.go={x:13*16+8,y:4*16}}]);W.n=640;")
+AREA['boarfight']='crossroads';VIEW['boarfight']=(1170,800,1)
+# boarfight2 (Dec 20): the same fight in the real boar cave: boars cleared, he wakes on his straw, you stand south of the middle pillar
+SETUP['boarfight2']=("G.mobs.forEach(o=>o.dead=true);P.lvl=13;P.x=9.5*16;P.y=10*16;P.tx=null;W.god=1;"
+  "const m=arenaMob('boarboss',13,9.5*16,4*16);m.noLoot=1;m.state='chase';m.threat={p:999,pet:0};addAggro(m,P);"
+  "W.focus={get x(){return 9.5*16},get y(){return 7*16}};W.crop=[260,200];"
+  "W.acts=[];for(let f=0;f<640;f++)W.acts.push([f,()=>{if(!bcDodge()&&!(m.bc&&m.bc.ph))P.tx=W.go?W.go.x:null,P.ty=W.go?W.go.y:null}]);"
+  "W.acts.push([215,()=>{W.go={x:9.5*16,y:8.2*16}}]);W.n=640;")
+AREA['boarfight2']='boar_cave';VIEW['boarfight2']=(1170,800,1)
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:

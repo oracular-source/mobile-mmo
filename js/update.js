@@ -126,13 +126,14 @@ function update(dt){
   if(partyN>1&&!netGuestMirror())groupExtras(spawns);
   // The group got smaller: extras for more players than are here fade out unless they're in a fight.
   spawns.forEach(sp=>{if(sp.extra&&sp.mob&&sp.need>partyN&&!sp.mob.dead&&sp.mob.state!=='chase'){const m=sp.mob,i=mobs.indexOf(m);m.dead=true;sp.mob=null;sp.timer=1;if(i>=0)mobs.splice(i,1);if(player.target===m)player.target=null}});
-  if(!netGuestMirror())spawns.forEach(sp=>{if(!sp.mob&&!(sp.need>partyN)){sp.timer-=dt;if(sp.timer<=0){spawn(sp);rollRare(curArea())}}}); // every respawn has a small chance to bring out the area's rare
+  if(!netGuestMirror())spawns.forEach(sp=>{if(!sp.mob&&!(sp.need>partyN)){sp.timer-=dt;if(sp.timer<=0&&!bcHold(sp)){spawn(sp);rollRare(curArea())}}}); // every respawn has a small chance to bring out the area's rare
   mobs.forEach(m=>{
     if(m.dead)return;
     if(m.kh)kingHeadTick(m,dt); // the Skeleton King tearing his head off: the clock runs and the bats come out even while he's stunned (js/world.js)
     if(m.def.swoop&&m.lord&&!m.mirror&&(m.state!=='chase'||m.lord.dead)){batGone(m);return} // a bat whose fight is over flies back into him (swoop: only his bats; without it Malrec's drifting candle wisps were removed as they appeared, Nov 30 to Dec 14)
     if(m.def.end)malClock(m,dt); // his fires, arms and candles (js/malrec_fight.js): they run whatever else is happening to him
     if((m.ent||m.entHold||m.def.end)&&malrecEntTick(m,dt))return; // Brother Malrec praying or rising, his deacons waiting with him (js/malrec_entrance.js)
+    if(m.def.bcharge)bcClock(m,dt); // the Boar boss's charge clock, dust and hooves on every phone; a held wind-up is spent (js/boarboss.js)
     if(m.mirror){mirrorTick(m,dt);return} // multiplayer guest: a copy of the host's monster (js/net.js)
     if(tickDots(m,dt))return;
     if(m._riteWas)riteBreak(m); // pulled out of the rite at the Ring of Ash: the chant breaks off (js/world.js)
@@ -193,6 +194,7 @@ function update(dt){
       if(m.def.cast&&mobCast(m,dt))return;if(m.dead||pOut)return; // chapel casters (v0.62): stand still while the bar fills
       if(m.def.chant)chantThink(m,dt);if(m.def.brand)brandThink(m,dt);if(m.def.burn)burnThink(m,dt);if(m.def.blink)wispBlink(m,dt);
       if(m.def.flee&&wolfFlee(m,dt,spd))return; // a wolf running off at low health
+      if(m.def.bcharge&&bcThink(m,dt,spd))return; // the Boar boss trotting back, winding up, running, skidding or open (js/boarboss.js)
       if(m.def.charge&&boarCharge(m,v,d,dt,spd))return; // the boar lowering its head or rushing in
       if(m.def.swoop){batSwoop(m,v,d,dt,spd);return} // the Skeleton King's bats circle you instead (js/world.js)
       if(d>reachOf(m)){if(spd>0)pathTo(m,v.x,v.y,spd,dt)} // around trees and walls, not into them (js/path.js). reach: every enemy stops a few pixels off you, its attack frames lunge in (Art, v0.225)
@@ -227,7 +229,7 @@ function mobStroll(m,dt){
 }
 // Walking home after a fight: full health and a clean slate on arrival.
 function mobGoHome(m,dt){
-  if(pathTo(m,m.hx,m.hy,m.def.spd*1.6,dt)||Math.hypot(m.x-m.hx,m.y-m.hy)<3){m.state='idle';if((m.gn||1)!==partyN)mobScale(m); /* multiplayer: back home, it takes the group size */m.allyHad=0;m.hp=m.maxhp;m.root=0;m.snare=0;m.aslow=0;m.chill=0;m.mark=0;m.weak=null;m.crack=0;m.ruin=0;m.fled=false;m.fleeT=0;m.fleeTo=null;m.rush=false;m.wind=0;m.howled=false;m.shouted=false;m.chantT=0;m.casting=null;m.bolt=undefined;m.brandCd=undefined;m.healCd=undefined;m.graspCd=undefined;m.tollCd=undefined;m.riseCd=undefined;m.riseN=0;m.wakes=0;kingHeadReset(m);if(m.def.birth)birthReset(m)}}
+  if(pathTo(m,m.hx,m.hy,m.def.spd*1.6,dt)||Math.hypot(m.x-m.hx,m.y-m.hy)<3){m.state='idle';if((m.gn||1)!==partyN)mobScale(m); /* multiplayer: back home, it takes the group size */m.allyHad=0;m.hp=m.maxhp;m.root=0;m.snare=0;m.aslow=0;m.chill=0;m.mark=0;m.weak=null;m.crack=0;m.ruin=0;m.fled=false;m.fleeT=0;m.fleeTo=null;m.rush=false;m.wind=0;m.bc=null;m.howled=false;m.shouted=false;m.chantT=0;m.casting=null;m.bolt=undefined;m.brandCd=undefined;m.healCd=undefined;m.graspCd=undefined;m.tollCd=undefined;m.riseCd=undefined;m.riseN=0;m.wakes=0;kingHeadReset(m);if(m.def.birth)birthReset(m)}}
 // A mob's DoTs tick (yours and your pet's). Returns true if the mob died. Shared with the multiplayer guest's mirrors (js/net.js).
 function tickDots(m,dt){
     for(let i=m.dots.length-1;i>=0;i--){const d=m.dots[i];d.t-=dt;d.next-=dt;

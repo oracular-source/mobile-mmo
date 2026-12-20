@@ -716,6 +716,7 @@ function mirrorIn(d){if(net.role!=='guest'||d.f!=='h')return false;
     else if(k==='malent')malrecEntGuest(m); // Brother Malrec rises (js/malrec_entrance.js)
     else if(k==='howl'){animHowl(m);log(cap(m.def.name)+' throws back his head and howls!','#ffb37a')}
     else{castPlay(m,k);const w=TELL_SAY[k];if(w)floatText(m.x,m.y-26,w[0],w[1],k==='squeal')}return true}
+  if(d.t==='bc'){const m=mirrors.get(d.i);if(m&&!m.dead&&m.def.bcharge&&netGuestMirror())bcMsg(m,d);return true} // the Boar boss's charge (js/boarboss.js)
   if(d.t==='mz'){const m=mirrors.get(d.i);if(m&&!m.dead&&m.def.end&&netGuestMirror())malStart(m,String(d.k||''),d.g==null?null:String(d.g),+d.a||0);return true} // Malrec's big moves (js/malrec_fight.js)
   if(d.t==='sp'){const m=mirrors.get(d.i);if(!m||m.dead||player.dead)return true;const col=d.c||'#c8a0ff',base=Math.max(0,Math.min(9999,+d.b||0));
     if(castOnDecoy(m,String(d.n||'spell')))return true; // your Phantasm takes it (js/world.js)

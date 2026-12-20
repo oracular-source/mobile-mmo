@@ -26,9 +26,9 @@ MAPS.wolfwood = {
     'FFnnFnnnnnnvnvnFFvvvFnnnnnnnnnnnnFnnnnn::nnnnnnFFFFFvvnvvvfnnnFF',
     'FFFnnfFnnFnvvnvfvFFFnFvnnnnnnnnnnnnnnnn:::nnnnFFFFFvvFnFvnnFnnFF',
     'FFnnFFFfFFFFnnFFvvnvvFvnnnnnnnnnkknnnnnn::nnnnFFFFFvnvvFvvvFFFFF',
-    'FFnnnnnFFFFnnnnnFFnnnFFFnFnvnktvFnnnnnnn::nnFFnFFFfvFvnvvFnnnFFF',
-    'FFFnFnnnnnnnnnnnnnnFfnnnFnFknvkkkFtFFnnn:::FFnnnnFFFvvnFnvFnnFFF',
-    'FFFnFnnnnnnnnnnnnnnFnFnFknkvkkkkkkknFknnn::FnnnnnnnnvvFvvFFFnnFF',
+    'FFnnnnnFFFFnnnnnFFnnnFFFnnnvnktvFnnnnnnn::nnFFnFFFfvFvnvvFnnnFFF',
+    'FFFnFnnnnnnnnnnnnnnFfnFnFnnknvkkkFtFFnnn:::FFnnnnFFFvvnFnvFnnFFF',
+    'FFFnFnnnnnnnnnnnnnnFnFFFknkvkkkkkkknFknnn::FnnnnnnnnvvFvvFFFnnFF',
     'FFFfFnnnnnnnnnnnnFFnFFFtnkkkkkkkkktkkkkFF::nnnnnnnnnnFnFFFnnnnFF',
     'FFFFnnnnnnnnnnnnFFnnnnknkkkkkkkkkkkkkkktk::nnnnnnnnnnnnFFFnnFnFF',
     'FFFFFnnnnnnnnnnnnnnFkknkkkkkkkkkkkkkkkkkn::nnnnnnnnnnnnnFFFFFFFF',
@@ -76,7 +76,11 @@ obj lantern 38 7 look=C
 obj giant_tree 29 15
 # the crypt tunnel comes up through a rock face in the hillside (v0.118, owner's pick D)
 obj hill_face 5 10
-obj wolf_den 26 4
+# BOAR1 (owner, Dec 20): the boar cave, where Greyfang's den was (the den is cut: "Greyfang just wanders and he lives in the
+# woods"). Its mouth is take C (a low hole in the hillside, a rock shoulder on its left, the lintel slab leaning), its worn
+# path bending in from the lower right; the two firs that stood in front of it moved west (TREE_MOVE, tools/boar_cave_mouth.py).
+obj boar_cave_mouth 26 4
+obj boar_cave_path 26 6
 obj cot 53 26
 obj campfire 53 29 pot look=D
 # Hunter's camp laid out symmetrically round the fire (v0.85, owner): cot at the back, tripod and tanning frame either side, a stew pot hung over the fire, the two traps side by side; his woodpile against the treeline to the north (v0.86).
@@ -130,11 +134,13 @@ obj deer_bones 59 42
 exit south 56 47 to=crossroads at=north land=26,2.5
 exit graveyard 16 42 to=graveyard at=north land=31,4
 exit crypt_tunnel 9 16 to=crypt at=back_tunnel lit
+exit boar_cave 27 6 to=boar_cave at=mouth
 exit north 40 0 to=chapel at=south
 # Greyfang wanders a loop round the middle of the wood with two pack wolves; howls them back, never flees
-named greyfang 11 28 7 pack=2 route=28,7;38,9;46,14;45,22;40,27;30,29;20,26;15,19;20,11
+# BOAR1 (Dec 20): he starts at 38,9 now (the old start, 28,7, is a step from the boar cave's way out: safe arrival); same loop
+named greyfang 11 38 9 pack=2 route=38,9;46,14;45,22;40,27;30,29;20,26;15,19;20,11;28,7
 # His prints, here and there along that loop, pointing the way he walks (owner, Dec 14: not on the road in from the crossroads)
-obj wolf_tracks 28 6 e
+obj wolf_tracks 30 6 e   # BOAR1: was 28,6, under the boar cave's path now
 obj wolf_tracks 42 12 se
 obj wolf_tracks 42 23 sw
 obj wolf_tracks 21 25 w

@@ -315,7 +315,7 @@ OBJ_COL = {'bell_tower': '#5d5668', 'crypt_mouth': '#4a4560', 'shack': '#5a4030'
            'throne': '#3a3446', 'brazier': '#ff9a3c', 'campfire': '#ff9a3c', 'signpost': '#8a6a4a', 'sinkhole': '#120d0a',
            'burrow': '#1a120c', 'light_shaft': '#cfd8dc', 'gnaw_pile': '#b9b0a0',
            'giant_tree': '#b8b2a6', 'tunnel_mouth': '#4a4a48', 'hill_face': '#5a5a55', 'lean_to': '#6a5034', 'firepit': '#3a3430',
-           'drying_rack': '#7a5a3a', 'trap': '#8a8a90', 'wolf_den': '#3e3c3a', 'fallen_log': '#5a4430', 'stump': '#6a5038',
+           'drying_rack': '#7a5a3a', 'trap': '#8a8a90', 'boar_cave_mouth': '#3e3c3a', 'fallen_log': '#5a4430', 'stump': '#6a5038',
            'chapel': '#6a6672', 'fallen_bell': '#a08a50', 'ash_circle': '#2a2624', 'shrine': '#7a7480', 'censer': '#ffb060', 'hung_censer': '#ffb060',
            'banner': '#3a1418', 'frog_rock': '#7c7b73', 'bedroll': '#6a5a48', 'cot': '#8a6a48', 'wagon': '#8a7254', 'fishing_rod': '#7a5a42', 'town_gate': '#5a4030', 'forge': '#7a3a20', 'bank': '#6a6a80', 'townhouse': '#5a4a3a', 'wizard_tower': '#4a3a7a', 'orb_stand': '#9fd8ff', 'gem_table': '#3a8a8a', 'stable': '#7a5034', 'hay_bale': '#c8a850', 'trough': '#3a6a8a', 'barrels': '#6a4a2a', 'bench': '#7a5a3a', 'hitching_post': '#6a4a30',
            'well': '#6a6672', 'book_pyre': '#ff8a3c', 'torn_banner': '#c8c0b0', 'pack': '#7a5a3a', 'altar': '#8a8494',
@@ -591,7 +591,7 @@ def draw_objects(d, m, s, ox=0, oy=0, x0=0, y0=0):
         if k == 'crypt_mouth':
             d.rectangle([px + 1.6 * s, py + 1.2 * s, px + 3.4 * s, py + h - 1], fill=hexc('#07060a'))
             d.rectangle([px + 1.8 * s, py + 1.5 * s, px + 3.2 * s, py + h - 1], fill=hexc('#2a3a6a'))
-        if k in ('tunnel_mouth', 'wolf_den', 'hill_face'):
+        if k in ('tunnel_mouth', 'boar_cave_mouth', 'hill_face'):
             d.rectangle([px + w * 0.3, py + h * 0.45, px + w * 0.7, py + h - 1], fill=hexc('#07060a'))
         if k == 'lean_to':
             d.polygon([(px, py + h - 1), (px + w / 2, py), (px + w - 1, py + h - 1)], fill=hexc('#7a5a38'), outline=hexc('#1c1712'))

@@ -71,7 +71,7 @@ The named at the **Crypt** throne, summoned with a crown shard.
 The giant rat named at the bottom of the **Rat tunnel**, summoned with a severed paw.
 
 **Greyfang**:
-**Wolfwood**'s named wolf, who wanders with his pack; a walk-in den is planned (OLD1).
+**Wolfwood**'s named wolf, who wanders with his pack. He has no den (cut Dec 20: "he lives in the woods"); the **Boar cave** took its spot.
 
 **Named rare**:
 A rare, tougher version of an area's mob with its own name and look, back on a window after it dies (RARE2; was about 1 spawn in 100): Ironshell (Crossroads), the Pale Rat (Rat tunnel), the Weeping Bride (Sunken Graveyard), Old Scar (Wolfwood), Brother Tallow (Ruined Chapel).
@@ -175,13 +175,15 @@ _Avoid_: the port, the rewrite
 ## Added Dec 20 (Zone 1 grill)
 
 **Boar cave**:
-The enterable cave in **Wolfwood** with boar packs and the **Boar boss** at the back (card BOAR1).
+The enterable cave in **Wolfwood** with boar packs and the **Boar boss** at the back (card BOAR1). It sits where Greyfang's den was; in the files the map is `boar_cave` and its mouth in Wolfwood the object `boar_cave_mouth` (with `boar_cave_path`, its worn path).
+_Avoid_: Greyfang's den, `wolf_den` (cut Dec 20)
 
 **Boar boss**:
-Placeholder name for the boar cave's boss; summoned with a **tusk** key. The owner names him later.
+Placeholder name for the boar cave's boss; summoned with a **Curled Tusk**; shown in the game as "Boar Boss" (`boarboss`). The owner names him later.
 
-**Tusk**:
-The boar cave's summon key, dropped by its boars.
+**Curled Tusk**:
+The **Boar boss**'s summon key (item `curled_tusk`, key rarity): 1 in 15 from every thornback boar in **Wolfwood**, outside and in the **Boar cave**; laid on the straw at the back of the cave.
+_Avoid_: tusk (alone): **Boar Tusk** is the junk every boar drops (`tusk`)
 
 **Play stats**:
 The anonymous visit counter on the live game (card STATS1): devices, session length, how far they get; never names.

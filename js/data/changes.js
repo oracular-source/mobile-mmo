@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 20',items:[
+    'The Boar Boss lives at the back of the new boar cave in Wolfwood. When he paws the ground and lowers his tusks, step out of his path: if he misses he skids and stands winded for a moment, and if he runs into rock he is stunned. Any thornback boar can drop a Curled Tusk to call him back early. He can drop the Wallowed Boots.',
     'The crooked lanterns in Wolfwood and by Gnawbone\'s sinkhole are lit again: a tree standing in front was hiding their flame. Their glow is brighter too.',
     'Class balance: the classes are now much closer in how fast they kill. Pure damage classes (Wizard, Rogue, Ranger, Monk) kill fastest, hybrids a little slower, tanks and the Cleric slower but hard to kill. Ranger (+55%) and Shadow Knight (+32%) hit much harder; Rogue, Wizard and Magician a little harder; Bard, Shaman and Enchanter a little softer; Warrior 12% softer. Heals and songs are unchanged.',
     'Wizard: a bigger mana bar (25% more), so a long boss fight like Old Gnawbone doesn\'t leave you dry.',

@@ -5,17 +5,20 @@ const AREA_TILES={},AREA_OBJS={};
 TILESET.trim().split('\n').slice(1).forEach(l=>{const p=l.trim().split(/\s+/);AREA_TILES[p[0]]={name:p[1],walk:p[2]==='1',tags:p.slice(4)}});
 OBJECTS.trim().split('\n').slice(1).forEach(l=>{const p=l.trim().split(/\s+/);AREA_OBJS[p[0]]={w:+p[1],h:+p[2],blocks:p[3]==='1',light:+p[7]}});
 // Map file mob names -> mob types in js/data/mobs.js. The Skeleton King's mob id is still boss1 (kept so saves and the sim stay the same).
-const AREA_MOBS={corpse:'dead',rat:'rat',beetle:'beetle',crypt_rat:'crat',skeleton:'cskel',skeleton_king:'boss1',tunnel_rat:'trat',big_rat:'brat',old_gnawbone:'gnaw',ironshell:'ironshell',pale_rat:'palerat',weeping_bride:'bride',blight_wolf:'wolf',thornback_boar:'boar',greyfang:'greyfang',old_scar:'oldscar',cult_zealot:'zealot',cult_ashcaller:'ashcaller',cult_chanter:'chanter',ash_wisp:'wisp',ashen_acolyte:'acolyte',cult_mender:'mender',cult_deacon:'deacon',drowned_prior:'prior',bellringer:'bellringer',malrec:'malrec',great_wisp:'gwisp',cult_summoner:'summoner'};
+const AREA_MOBS={corpse:'dead',rat:'rat',beetle:'beetle',crypt_rat:'crat',skeleton:'cskel',skeleton_king:'boss1',tunnel_rat:'trat',big_rat:'brat',old_gnawbone:'gnaw',ironshell:'ironshell',pale_rat:'palerat',weeping_bride:'bride',blight_wolf:'wolf',thornback_boar:'boar',boarboss:'boarboss',greyfang:'greyfang',old_scar:'oldscar',cult_zealot:'zealot',cult_ashcaller:'ashcaller',cult_chanter:'chanter',ash_wisp:'wisp',ashen_acolyte:'acolyte',cult_mender:'mender',cult_deacon:'deacon',drowned_prior:'prior',bellringer:'bellringer',malrec:'malrec',great_wisp:'gwisp',cult_summoner:'summoner'};
 const AREAS={}; // built once, the first time you enter
 // Zone ids that are built from map files (the old 'gy' id is kept so explored maps carry over).
-const AREA_OF={gy:'graveyard',crypt:'crypt',cross:'crossroads',tunnel:'rat_tunnel',wolf:'wolfwood',chapel:'chapel',d1:'dungeon1',d2:'dungeon1_f2',town:'town1'},ZONE_OF={graveyard:'gy',crypt:'crypt',crossroads:'cross',rat_tunnel:'tunnel',wolfwood:'wolf',chapel:'chapel',dungeon1:'d1',dungeon1_f2:'d2',town1:'town'}; // town1 joined in v0.168: the crossroads gate opens
+const AREA_OF={gy:'graveyard',crypt:'crypt',cross:'crossroads',tunnel:'rat_tunnel',wolf:'wolfwood',chapel:'chapel',d1:'dungeon1',d2:'dungeon1_f2',town:'town1',boarcave:'boar_cave'},ZONE_OF={graveyard:'gy',crypt:'crypt',crossroads:'cross',rat_tunnel:'tunnel',wolfwood:'wolf',chapel:'chapel',dungeon1:'d1',dungeon1_f2:'d2',town1:'town',boar_cave:'boarcave'}; // town1 joined in v0.168: the crossroads gate opens
 // Each map's light: how bright the dark is (amb) and the colour of the night over it. Indoors, spill (how strong) and reach
 // (times a light's radius) give every light a long faint tail that fills its room (v0.95, bakeLight); outdoors has none. Shared by render.js and the minimap.
 const AREA_TINT={moonlit:{amb:0.44,col:'3,12,14',text:'#9fd8c0'},crypt:{amb:0.22,col:'2,4,14',text:'#9fb4ee',spill:0.35,reach:2.6},dusk:{amb:0.5,col:'14,8,4',text:'#ffd8a0'},earth:{amb:0.34,col:'6,8,8',text:'#c8b89a',spill:0.35,reach:2.6},wood:{amb:0.42,col:'6,12,8',text:'#c8dca0'},
   // Ruined Chapel (v0.62, Vesper embers): cold blue-grey dusk; the warmth comes from its candles, censers and embers.
   chapel:{amb:0.4,col:'8,10,20',text:'#f0c890'},
   // Dungeon 1 (v0.63): the crypt's cold blue-black, a touch brighter so the flood water, pews and cultists read on a phone.
-  vault:{amb:0.3,col:'4,6,16',text:'#f0c890',spill:0.35,reach:2.6}};
+  vault:{amb:0.3,col:'4,6,16',text:'#f0c890',spill:0.35,reach:2.6},
+  // The boar cave (BOAR1, owner Dec 20: "dark ... light seeps in from the entrance only, so the back is darker"): the rat
+  // tunnel's earth darkness much deeper; its only light is the daylight object at the way in (cave_daylight).
+  burrow:{amb:0.13,col:'6,8,8',text:'#c8b89a',spill:0.35,reach:2.6}};
 function curArea(){const k=AREA_OF[zoneId];return k?buildArea(k):null}
 // Small integer hash so every tile gets the same "random" details each time (no effect on the game's seeded rolls).
 function ah(x,y,s){let n=(x*374761393+y*668265263+(s||0)*1442695041)|0;n=(n^(n>>>13))*1274126177|0;return((n^(n>>>16))>>>0)/4294967296}
@@ -96,6 +99,7 @@ function* buildAreaGen(id){
       if(o.opt==='against')o.opt=''; // 'against': placed right beside a building on purpose (only the map checker reads it)
       A.objs.push(o)}
     const opt=n=>(p.find(s=>s.indexOf(n+'=')===0)||'').slice(n.length+1); // name=value extras on a line
+    if((k==='spawn'||k==='named')&&AREA_MOBS[p[1]]&&!TYPES[AREA_MOBS[p[1]]])return; // a monster not in the game yet (BOAR1: the Boar boss's line waits for his fight)
     if(k==='spawn'||k==='named'){const lv=p[2].split('-').map(Number),sp={type:AREA_MOBS[p[1]]||'dead',x:px(+p[3]),y:py(+p[4]),timer:0,mob:null,group:null,lv:[lv[0],lv[lv.length-1]]};A.spawns.push(sp);
       if(p.indexOf('aloof')>4)sp.aloof=1; // v0.126: seen but out of reach (never fights, never joins a camp)
       const ly=opt('lying');if(ly)sp.lying=+ly>1?+ly:1; // Dec 14 (Dungeon 1's cistern): waits (bone heap / under the water) until someone comes close (js/world.js lieUp); lying=N = wakes when anyone comes within N tiles
@@ -209,6 +213,8 @@ function* buildAreaGen(id){
     if(o.kind==='coffin'&&o.opt==='candle'){A.lights.push({x:o.x*T+5,y:o.y*T+16,r:28,w:20});A.flames.push({x:o.x*T+5,y:o.y*T+11,big:0,tiny:1})} // flame on the standing stub's wick (PT4)
     // Rat tunnel love pass (Nov 27): pale glow caps on damp ground give the pool cavern and Gnawbone's den a faint cold light with a reason.
     if(o.kind==='glow_caps'){A.lights.push({x:cx,y:o.y*T+10,r:26,w:0,c:24});(A.caps=A.caps||[]).push({x:o.x*T,y:o.y*T,spots:glowCapSpots(o),ph:ah(o.x,o.y,65)*6.3,by:o.y*T+14})}
+    // BOAR1 (Dec 20): daylight seeping in at the boar cave's way in, its only light (no flame, nothing drawn)
+    if(o.kind==='cave_daylight')A.lights.push({x:cx,y:o.y*T+8,r:o.opt==='far'?78:44,w:o.opt==='far'?6:10,c:o.opt==='far'?6:10});
     if(o.kind==='light_shaft'){A.lights.push({x:cx,y:o.y*T+8,r:54,w:0,c:30});A.motes=(A.motes||[]).concat([{x:cx,y:o.y*T+12}]);(A.shafts=A.shafts||[]).push({x:cx,y:o.y*T+12,ph:ah(o.x,o.y,66)*6.3})} // cold daylight from a crack above (its beam: world.js drawGlows)
     // FL1 (Dec 14): each flame's sort line (by) for the depth sort with characters (render.js flmMarkers): by default the
     // foot of its object, so anyone standing south of that hides the flame and anyone north of it is behind it. Floor
@@ -642,6 +648,12 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         if(i<2)R(x,y,1,1,AP.caveHi);else if(i===2)R(x,y,2,1,AP.caveDk);
         // drips darken the dirt (mushrooms at the foot of the walls: paintEarthWalls)
         else if(i===4&&r1<0.2)R(x,y,2,2,'#251f19')}
+      // BOAR1 (Dec 20): the boar cave's way out is a trodden earth ramp up to daylight, not the rat tunnel's root ladder (that
+      // read as a grate there): broken, wobbly step edges (dark scuff, lit lip above), a little paler toward the outside.
+      else if(gname==='dirt_slope'&&i===0&&A.tint==='burrow'){R(bx,by,16,16,'#3e3429');R(bx,by+8,16,8,'#463a2c');
+        for(let k=0;k<3;k++){const y0=by+3+k*5;for(let p=0;p<16;){const n=Math.min(16-p,3+Math.floor(ah(tx*5+k,ty*3+p,93)*6)),w=ah(tx+p,ty+k,94)<0.3?1:0;
+          if(ah(tx*7+p,ty+k,95)<0.78){R(bx+p,y0+w,n,1,AP.caveDk);R(bx+p,y0+w-1,n,1,AP.caveHi)}p+=n+1}}
+        R(bx+2+Math.floor(ah(tx,ty,96)*9),by+12,1,2,AP.mudDk);R(bx+4+Math.floor(ah(tx,ty,96)*9),by+12,1,2,AP.mudDk)} // a split hoof print going in
       else if(gname==='dirt_slope'&&i===0){for(let k=0;k<4;k++){R(bx,by+k*4,16,3,k%2?'#3a3026':'#463a2c');R(bx,by+k*4,16,1,AP.root)}R(bx+3,by,1,16,AP.root);R(bx+11,by+2,1,14,AP.rootHi)}
       // Wolfwood floor (v0.40): rusty needles, soft moss, grey blight with ash and cracks, ferns.
       else if(gname==='needles'&&n2On(A)){}else if(gname==='moss'&&n2On(A)){if(i===3&&r1<0.3)R(x,y,1,1,'#7a8a4a')} // GRD2 draft: its own clusters (needles2Detail)
@@ -909,7 +921,7 @@ function treeImg(kind,sp,size,shade,v){
 // stand north of the front wall and you're behind the building, and it fades so you can still see yourself.
 // Floor things (carpets, the ash circle) stay painted into the ground.
 const SORTED_OBJS=new Set(['bank','townhouse','forge','wizard_tower','stable','well','bell_tower','mausoleum','crypt_mouth','shack',
-  'wolf_den','hill_face','shrine','statue','drying_rack','game_rack','throne','altar','candlestand']);
+  'boar_cave_mouth','hill_face','shrine','statue','drying_rack','game_rack','throne','altar','candlestand']);
 // Draw one object on its own picture (same drawObj as the ground, same seeded detail), cropped to what it draws.
 function objImg(A,o){const X=o.x*T+(o.ox||0),Y=o.y*T,P=96,W=o.w*T+P*2,H=o.h*T+P*2,c=document.createElement('canvas');c.width=W;c.height=H;
   const g=c.getContext('2d');g.translate(P-X,P-Y);const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
@@ -2316,6 +2328,11 @@ function orbLid(){let P=orbLidPlan;if(!P||time<P.t0||time>=P.at+P.d){const sq=Ma
 function drawOrbEye(e){const n=orbLook(),lid=orbLid();if(!n&&!lid)return;const S=SEEING_STONE,[px,py,pw,ph]=S.pupil,x=e.px,y=e.py;
   if(lid){for(let r=0;r<ph;r++){const R=S.big[py+r],a=R.indexOf('e'),b=R.lastIndexOf('e'),open=lid===1&&r===1||lid===3&&r>0;lx.fillStyle=open?S.pal.e:r===1?S.pal.k:S.pal['4'];lx.fillRect(x+a,y+py+r,b-a+1,1);if(open){lx.fillStyle=S.pal.p;lx.fillRect(x+px+n,y+py+r,pw,1)}}return}
   lx.fillStyle=S.pal.e;lx.fillRect(x+px,y+py,pw,ph);lx.fillStyle=S.pal.p;lx.fillRect(x+px+n,y+py,pw,ph)}
+// A picture as data (js/data/boarcave_*.js, written by tools/picdata.py): rows of palette keys, '.' = nothing. Runs of one
+// colour go in one fillRect. X, Y = the object's footprint top-left; the picture sits at ox, oy from there.
+const PIC_KEY='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!#$%&()*+,-/:;<=>?@[]^_`{|}~'+Array.from({length:0xC0},(_,i)=>i+0xC0).filter(c=>c<0x180&&c!==0xD7&&c!==0xF7).map(c=>String.fromCharCode(c)).join('');
+function drawPic(R,P,X,Y){if(!P)return;for(let y=0;y<P.rows.length;y++){const r=P.rows[y];for(let x=0;x<r.length;){const c=r[x];let n=1;while(x+n<r.length&&r[x+n]===c)n++;
+  if(c!=='.')R(X+P.ox+x,Y+P.oy+y,n,1,P.pal[PIC_KEY.indexOf(c)]);x+=n}}}
 function drawObj(g,R,o){
   const X=o.x*T+(o.ox||0),Y=o.y*T,W=o.w*T,H=o.h*T,k=o.kind;
   const shadow=(x,y,w,h)=>{g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(x,y,w,h)};
@@ -2665,32 +2682,15 @@ function drawObj(g,R,o){
     rock(cx-38,ry-9,[[0,6],[3,1],[9,0],[13,4],[12,9],[2,10]]);R(cx-34,ry-7,5,1,AP.bouldHi);R(cx-35,ry-6,1,3,AP.bouldHi);R(cx-35,ry,9,1,AP.bouldDk);
     rock(cx+26,ry-7,[[0,5],[2,1],[8,0],[10,5],[7,8],[1,8]]);R(cx+29,ry-5,4,1,AP.bouldHi);R(cx+28,ry-4,1,2,AP.bouldHi);R(cx+27,ry,7,1,AP.bouldDk);
     [[cx-24,ry-2],[cx-44,ry-1],[cx+38,ry-1],[cx+20,ry-3]].forEach(([x,y])=>{R(x,y,3,2,AP.out);R(x,y,2,1,AP.bould)});return}
-  if(k==='wolf_den'){
-    // Greyfang's den as a cave (v0.84; owner: "change it to a cave style, that will read better"). A low outcrop of grey
-    // stone in layered ledges, lit from the upper left, moss on the ledge tops, with a big black arched mouth in its face;
-    // a worn dirt apron spills out with white bones, a skull, paw prints going in and the hunter's gnawed bow.
-    const base=Y+H-1,cx=X+32;shadow(X+1,base-2,W-2,5);
-    const topAt=x=>Y-12+Math.round(6*Math.pow((x-cx)/32,2)*1.6)+Math.round((ah(Math.floor(x/5),3,85)-0.5)*4); // humped top edge
-    for(let x=X;x<X+W;x++){const t=Math.max(Y-14,topAt(x)),side=Math.abs(x-cx)>27?Math.round((Math.abs(x-cx)-27)*2.2):0;
-      for(let y=t+side;y<base;y++){const edge=y===t+side||x===X||x===X+W-1;if(edge){R(x,y,1,1,AP.out);continue}
-        const band=Math.floor((y-Y+20+Math.floor(ah(Math.floor(x/9),1,86)*3))/6),inb=(y-Y+20+Math.floor(ah(Math.floor(x/9),1,86)*3))%6;
-        const lit=x<cx-8?1:x>cx+12?-1:0;
-        R(x,y,1,1,inb===0?AP.bouldDk:inb===1?(lit>0?AP.bouldHi:AP.bould):lit<0?AP.bouldDk:(band%2?AP.bould:'#646460'))}
-      if(ah(x,5,87)<0.7)R(x,Math.max(Y-14,topAt(x))+1,1,1,ah(x,6,88)<0.5?AP.mossHi:'#5f7a4a')} // moss on the top ledge
-    for(let i=0;i<5;i++){const x=X+6+Math.floor(ah(i,9,89)*52),y=Y-6+Math.floor(ah(i,10,90)*14);if(Math.abs(x-cx)<17&&y>Y)continue;treeLine(R,x,y,x+1+(i%2),y+4,1,AP.out)} // cracks
-    // the mouth
-    const my=base-1,mh=21,mw=15;
-    for(let y=0;y<=mh;y++){const t=(mh-y)/(mh+1),hw=Math.round(mw*Math.sqrt(Math.max(0,1-t*t)))+(ah(y,7,84)<0.25?1:0);const yy=my-mh+y;
-      if(hw>0){R(cx-hw-2,yy,2*hw+4,1,AP.out);R(cx-hw-1,yy,1,1,AP.bouldHi);R(cx-hw,yy,2*hw,1,y<5?'#120e0c':'#030202')}}
-    [[-8,6],[-3,8],[4,5],[9,7]].forEach(([x,l])=>{for(let j=0;j<l;j++)R(cx+x,my-mh+1+j,1,1,j<l-1?AP.root:AP.rootHi)}); // roots hanging into the mouth
-    // the apron: worn dirt spilling out, bones, a skull, prints going in, fur, the hunter's bow
-    for(let y=0;y<7;y++){const hw=mw+1+y*2;R(cx-hw,base+y-1,2*hw,1,y%2?'#4e3e2c':'#5a4834')}
-    [[cx-19,base+4],[cx-14,base+2],[cx+16,base+3],[cx+20,base+5]].forEach(([x,y])=>{R(x,y,2,2,'#2a2016');R(x-1,y-1,1,1,'#2a2016');R(x+1,y-2,1,1,'#2a2016');R(x+2,y-1,1,1,'#2a2016')});
-    const bone=(x,y,l,d)=>{for(let j=0;j<l;j++)R(x+j,y+(d?Math.floor(j/2):0),1,1,'#e2dac6');R(x-1,y-1,2,3,AP.out);R(x-1,y-1,2,1,'#e2dac6');R(x-1,y+1,2,1,'#e2dac6');const ex=x+l-1,ey=y+(d?Math.floor((l-1)/2):0);R(ex,ey-1,2,3,AP.out);R(ex,ey-1,2,1,'#e2dac6');R(ex,ey+1,2,1,'#e2dac6');for(let j=1;j<l-1;j++)R(x+j,y+1+(d?Math.floor(j/2):0),1,1,'#9a907c')};
-    bone(cx-15,base+1,6,0);bone(cx+7,base+4,7,1);bone(cx-5,base+5,5,0);bone(cx+12,base,5,0);
-    R(cx-24,base-1,7,6,AP.out);R(cx-23,base-1,5,4,'#e2dac6');R(cx-23,base-1,5,1,'#f4eedc');R(cx-22,base+1,1,1,AP.out);R(cx-20,base+1,1,1,AP.out);R(cx-22,base+3,3,1,'#b8ae98'); // skull
-    [[cx-11,base-1],[cx+18,base+1]].forEach(([x,y])=>{R(x,y,3,1,'#8a8a88');R(x+1,y-1,1,1,'#b0b0ac')});
-    R(cx+4,base+8,12,1,AP.out);R(cx+5,base+7,10,1,'#9a7448');R(cx+4,base+6,1,2,'#9a7448');R(cx+15,base+6,1,2,'#9a7448');R(cx+9,base+7,2,1,'#5a4030');return}
+  // BOAR1 (Dec 20): pictures, not drawing code (owner, Dec 19: pictures carry to Godot). The boar cave mouth (take C,
+  // tools/boar_cave_mouth.py --export) in two layers: the rock (sorted like a building) and its worn path (flat, walked
+  // over). The cave room's pillars, boulders and straw from tools/boar_cave_mock.py --export (opt = which picture).
+  if(k==='boar_cave_mouth'){drawPic(R,BOARCAVE_MOUTH.rock,X,Y);return}
+  if(k==='boar_cave_path'){drawPic(R,BOARCAVE_MOUTH.path,X,Y);return}
+  if(k==='earth_pillar'||k==='cave_boulder'){drawPic(R,BOARCAVE_PROPS[(k==='earth_pillar'?'pillar':'boulder')+(o.opt||'0')],X,Y);return}
+  if(k==='straw_bed'){drawPic(R,BOARCAVE_PROPS.bed,X,Y);return}
+  if(k==='straw_nest'){drawPic(R,BOARCAVE_PROPS['nest'+(o.opt||'0')],X,Y);return}
+  if(k==='cave_daylight')return;
   if(k==='cot'){
     // The hunter's sleeping cot (v0.84; owner: "just do a sleeping cot instead of the hunter shelter"): a camp cot by the
     // fire, two side rails on crossed legs with a hide stretched between them, a grey wool blanket thrown over it and
@@ -3046,7 +3046,7 @@ function* buildHitsGen(A){
 // Piloted in Wolfwood (v0.503), then every area (owner 18:56: "most of it's really good"; roll it out). Bushes block only
 // their lower half, so you can walk behind their tops like a woodpile (owner 18:56).
 const HB2_AREAS={has:id=>!HB2_OFF.has(id)},HB2_OFF=new Set(); // an area id in HB2_OFF keeps HB1's 4 px boxes
-const HB_KEEP=new Set(['bank','townhouse','forge','wizard_tower','stable','bell_tower','mausoleum','crypt_mouth','shack','chapel','town_gate','hill_face','wolf_den',
+const HB_KEEP=new Set(['bank','townhouse','forge','wizard_tower','stable','bell_tower','mausoleum','crypt_mouth','shack','chapel','town_gate','hill_face','boar_cave_mouth',
   'sinkhole','bone_wall','sconce','banner']); // + its HB1 curve (sinkhole, owner loved it) and things hung on or built into walls
 // Wall lines keep their whole HB1 shape: read from the drawing, a wall would only block a band at each tile's foot and you
 // could walk through the line (the reach check found it at the graveyard fence, the chapel wall and Town 1's ring).

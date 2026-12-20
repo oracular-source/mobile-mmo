@@ -36,6 +36,7 @@ function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
   if(m.kh){kingEndStart(m);return} // the headless Skeleton King: bats home, sword raised, then he crumbles into his cape (sword and crown left in front) (js/kinghead.js)
   if(m.def.death==='puff'){fxBits(m.x,m.y-KH_LIFT-3,['#9a6aff','#4a3660','#2a2034','#d8b8ff'],9,22,4,0.7);return} // a bone bat bursts into violet dust
   if(m.def.death==='bones'){if(m.type==='boss1')sfxMove('king_crumble',m);boneCollapse(m,img);return}
+  if(m.def.bcharge&&bcDeath(m))return; // the Boar boss staggers and fades (js/boarboss.js)
   const sr=m.def.float?3:Math.max(4,Math.round(img.w/2.4)); // the same shadow it had standing
   if(m.def.death==='flip'&&MOB_DEATH_IMG[m.def.img]){const k=m.def.img,vs=[k,k+'_2',k+'_3'].filter(v=>MOB_DEATH_IMG[v]),D=MOB_DEATH_IMG[vs[Math.floor(Math.random()*vs.length)]]; // a monster may have 2 more deaths, picked at random (looks only, so Math.random, not the game's dice)
     if(m.def.end){run.malStage=4;malCands(m).forEach((o,j)=>{const F=m.mf||{},d=F.dr&&F.dr[j],C=!d&&F.p2>=0&&malCandAt(m,F,o,j);if(o.up)fxo.push({k:'candback',o:o,x:d?d.x:C?C.x:m.x,y:d?d.y+10:C?C.y-C.h+10:m.y,t:-j*0.07,life:1.1,z:zoneId})});if(m.mf&&m.mf.o)m.mf.o.forEach(o=>burst(o.x,o.y-o.h,'#ff8a3c',10,true))} // his fires and candles go out with him

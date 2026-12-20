@@ -42,6 +42,9 @@ const TYPES={
   boar:{name:'a thornback boar',img:'boar',reach:22,lunge:2,death:'flip',lv:[8,11],hp:56,hpl:23,dmg:3.5,dmgl:1.65,spd:27,aggro:44,armor:0.15,charge:1},
   // Greyfang (named, 11): walks a loop round the middle of the wood with two pack wolves (route on the map). howl = when it's pulled,
   // its whole pack comes from much farther off. Never flees. No summon key: it comes back on its own timer.
+  // The Boar boss (BOAR1, owner Dec 20 14:32, option B of docs/specs/BOAR1-fight-math.md): the boar cave's summoned named at
+  // 13. 950 health at 13 (hp 222 + hpl 56), a 36 swing, walks 30; his charge every 9 s (bcharge: js/boarboss.js). Placeholder name.
+  boarboss:{name:'Boar Boss',img:'boarboss',reach:30,lunge:4,lv:[13,13],hp:222,hpl:56,dmg:6,dmgl:2.3,spd:30,bite:1,aggro:60,armor:0.15,named:1,bcharge:1,zone:'Wolfwood'},
   greyfang:{name:'Greyfang',img:'greyfang',reach:29,death:'flip',lv:[11,11],hp:207,hpl:51,dmg:5.88,dmgl:2.34,spd:34,bite:1,aggro:60,armor:0.1,named:1,howl:1,zone:'Wolfwood'},
   // Old Scar (rare, 11): an old one-eyed wolf, alone, hits hard.
   oldscar:{name:'Old Scar',img:'oldscar',reach:22,lunge:2,death:'flip',lv:[11,11],hp:168,hpl:48,dmg:6.72,dmgl:2.52,spd:36,bite:1,aggro:56,armor:0.05,rare:1,zone:'Wolfwood'},

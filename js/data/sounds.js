@@ -459,7 +459,7 @@ const OTHERS={vol:0.25,lp:900,range:10*16}; // Dec 13 23:44: placed on the share
 const MOB_SFX={rat:{fam:'rat'},trat:{fam:'rat',p:0.95},crat:{fam:'rat',p:0.93},brat:{fam:'rat',p:0.8},palerat:{fam:'rat',p:1.12},
   gnaw:{fam:'rat',p:0.6,v:1.3},wolf:{fam:'wolf'},oldscar:{fam:'wolf',p:0.9,v:1.1},greyfang:{fam:'wolf',p:0.82,v:1.25},cskel:{fam:'skel'},
   // round 2 (v0.280)
-  beetle:{fam:'beetle'},ironshell:{fam:'beetle',p:0.75,v:1.25},boar:{fam:'boar'},dead:{fam:'dead'},bride:{fam:'bride',v:1.1},
+  beetle:{fam:'beetle'},ironshell:{fam:'beetle',p:0.75,v:1.25},boar:{fam:'boar'},boarboss:{fam:'boar',p:0.75,v:1.3},dead:{fam:'dead'},bride:{fam:'bride',v:1.1},
   zealot:{fam:'cult'},ashcaller:{fam:'cult',p:1.07},chanter:{fam:'cult',p:1.15},summoner:{fam:'cult',p:0.93},mender:{fam:'cult',p:1.23},
   deacon:{fam:'cult',p:0.86},acolyte:{fam:'cult',p:0.8,v:1.15},prior:{fam:'cult',p:0.68,v:1.25},bellringer:{fam:'cult',p:0.62,v:1.25},
   malrec:{fam:'cult',p:0.74,v:1.3},boss1:{fam:'king'},wisp:{fam:'wisp'},gwisp:{fam:'wisp',p:0.8,v:1.2},cwisp:{fam:'wisp',p:1.2,v:0.8}};

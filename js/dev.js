@@ -49,6 +49,7 @@ function devAct(a){
   else if(a==='town'){enterZone('town');if(pet){pet.x=player.x;pet.y=player.y}} // Town 1 (open since v0.168)
   else if(a==='cross'){enterZone('cross');if(pet){pet.x=player.x;pet.y=player.y}}
   else if(a==='tunnel'){enterZone('tunnel');if(pet){pet.x=player.x;pet.y=player.y}}
+  else if(a==='boarcave'){enterZone('boarcave');if(pet){pet.x=player.x;pet.y=player.y}} // BOAR1 (Dec 20)
   else if(a==='wolf'){enterZone('wolf');if(pet){pet.x=player.x;pet.y=player.y}}
   else if(a==='chapel'){enterZone('chapel');if(pet){pet.x=player.x;pet.y=player.y}}
   // Dungeon 1 (v0.66, two floors): floor 1's catacomb, the Drowned Prior's pool, or floor 2 for the Bellringer or Brother Malrec.
@@ -94,7 +95,7 @@ function renderDev(){
   $('devbox').innerHTML=
     sec('char','Character',g(b('lvldn','Level −'),b('lvlup','Level +'),b('heal','Full heal'),b('cds','Reset cooldowns'),b('god','God mode'),b('mount','Mount'),b('kill','Kill target'),b('die','Die here (soul test)'),b('soultip','Soul tip again')))+
     sec('loot','Loot',g(b('white','White'),b('gear','Green'),b('rare','Blue'),b('pink','Pink'),b('boss','Skeleton King item'),b('wpns','All my weapons'),b('copper','+500 copper'),b('orbs','+5 orbs')))+'<div class="dgrid"><input id="devgive" placeholder="Item name or id" style="grid-column:span 2">'+b('give','Give item')+'</div>'+
-    sec('tp','Teleport',g(b('town','Town 1'),b('cross','Crossroads'),b('tunnel','Rat tunnel'),b('den','Gnawbone den'),b('gy','Graveyard'),b('crypt','Crypt'),b('wolf','Wolfwood'),b('chapel','Chapel'),b('d1','Dungeon 1'),b('prior','Drowned Prior'),b('bell','Bellringer'),b('malrec','Iris')))+
+    sec('tp','Teleport',g(b('town','Town 1'),b('cross','Crossroads'),b('tunnel','Rat tunnel'),b('den','Gnawbone den'),b('gy','Graveyard'),b('crypt','Crypt'),b('wolf','Wolfwood'),b('boarcave','Boar cave'),b('chapel','Chapel'),b('d1','Dungeon 1'),b('prior','Drowned Prior'),b('bell','Bellringer'),b('malrec','Iris')))+
     // Old Zone (owner, Nov 27): the first build (Gate Road, guards, the first crypt), kept only to compare then and now.
     // Frozen: not part of the game, nobody works on it.
     sec('old','Old Zone (first build, frozen)',g(b('gate','Old gate'),b('door','Old crypt door'),b('dun','Old crypt'),b('bossroom','Old boss room')))+

@@ -25934,7 +25934,10 @@
   "note": "Your mix: A's low hole in the hillside with a little more rock, now lopsided. C: a rock shoulder on the left, a slab leaning over the hole, plain hillside on the right. D: a rock shoulder on the right, a long slab toppled across the hole's top-left, a block lying on its side. The hole sits off-centre and the path curves in at an angle. The pine is moved; a second pine behind it was then in the way too, so it moved as well (both a couple of tiles west, among the other trees).",
   "ask": [
    "1. Cave mouth: C or D? My pick: D, the toppled slab makes it read most like a natural hole in a hill. Moving the second pine too is part of this: OK?"
-  ]
+  ],
+  "passed": true,
+  "answered": true,
+  "reply": "Owner Dec 20 14:32: \"these all sound good ... I go with B on the boar and C on the cave.\""
  },
  {
   "version": "v0.869",
@@ -25943,7 +25946,22 @@
   "lane": "art2",
   "file": "v0.869-boarcave-mouth2-close.png",
   "title": "Close-up: A, C, D on their own (4x, true pixels, no fog)",
-  "note": "The three mouths without the forest light, so you can see every pixel."
+  "note": "The three mouths without the forest light, so you can see every pixel.",
+  "passed": true,
+  "answered": true,
+  "reply": "Owner Dec 20 14:32: \"these all sound good ... I go with B on the boar and C on the cave.\""
+ },
+ {
+  "version": "v0.872",
+  "date": "2026-12-20",
+  "tag": "build",
+  "lane": "art2",
+  "file": "v0.872-boarcave-walkin.gif",
+  "title": "IN THE GAME: the boar cave, walking in from Wolfwood",
+  "note": "The new cave mouth (take C) where Greyfang's den was, both pines moved, the worn path in; inside, dark with daylight only from the way in, the 3 boars (level 12), the pillars, boulders and his straw bed at the back.",
+  "ask": [
+   "1. Does the cave read right in the game, mouth and room, at its true darkness (check it on your phone too)? My pick: yes."
+  ]
  },
  {
   "version": "v0.869",
@@ -25955,6 +25973,22 @@
   "ask": [
    "2. How tough: A, B or C? My pick: B. It sits between Greyfang and the Bellringer, and dodging is the whole fight with a little time to spare on a phone.",
    "3. Four small rules, all yes? (a) he aims his charge at you, never at your pet; (b) a stun or root during his wind-up cancels that charge, and he tries again 3 s later; (c) the 3 boars do not come back while you fight him; (d) the tusk that summons him drops 1 in 15 from every boar in Wolfwood, not just the 3 in the cave (from those 3 alone you would almost never get one). My pick: yes to all four."
+  ],
+  "passed": true,
+  "answered": true,
+  "reply": "Owner Dec 20 14:32: \"these all sound good ... I go with B on the boar and C on the cave.\""
+ },
+ {
+  "version": "v0.872",
+  "date": "2026-12-20",
+  "tag": "game",
+  "lane": "art2",
+  "file": "v0.872-boarboss-cavefight.gif",
+  "title": "IN THE GAME: the Boar Boss fight in his cave",
+  "note": "He trots back, paws the ground (his aim follows you, then a dust puff and a faint streak on the floor mean it's locked) and charges straight down that line. Here you step aside: he runs past, skids and stands winded for 2 s. Run him into a pillar or boulder instead and he's stunned 3 s. 950 health, level 13 (option B).",
+  "ask": [
+   "2. His normal swing uses his head-down wind-up picture plus a little lunge, and his death is his stun pictures then a fade (neither was drawn for him): draw him a real swing and death next? My pick: yes, one small round.",
+   "3. Play him yourself and tell me how the dodge feels on your phone (too easy, fair, too hard)? My pick: start with option B as built; I tune after your notes."
   ]
  },
  {

@@ -14,6 +14,7 @@ const ITEMS={
   ember:{name:'Cold Ember',rar:'junk',value:9,stack:true},
   // Summon keys (v0.31): used up at a named's spot to call it if it isn't up. Not junk, so "Sell all junk" leaves them alone.
   severed_paw:{name:'Severed Paw',rar:'key',value:1,stack:true,desc:"Summon key · lay it on the bone pile at the bottom of the rat tunnel to call Old Gnawbone"},
+  curled_tusk:{name:'Curled Tusk',rar:'key',value:1,stack:true,desc:"Summon key · lay it on the straw at the back of the boar cave to call the Boar Boss"}, // BOAR1: 1 in 15 from any thornback boar (KEY_ANY)
   crown_shard:{name:'Crown Shard',rar:'key',value:1,stack:true,desc:"Summon key · set it on the empty throne in the crypt to call the Skeleton King"},
   // Enchanting (v0.100, Items lane): orbs raise a worn item one step (+1 to +5); unwanted gear breaks into dust, enough dust makes an orb.
   // One orb tier for now (Zone 1); higher tiers and merging 3 into 1 come with Zone 2.
@@ -184,6 +185,10 @@ const ITEMS={
   // Dungeon 1 (v0.63). The Drowned Prior and the Bellringer each drop one item any class can wear; Brother Malrec's chest holds
   // one for your gear group (a step above the Skeleton King's). Placeholder names until the setting is decided.
   dcultjunk:{name:'Waterlogged Psalter',rar:'junk',value:11,stack:true},
+  // The Boar boss's pink (BOAR1/KIT1, feet): stats only (PURP1), mud brown and tusk ivory in name only (boots don't show).
+  // Math: Old Scar's grips (11) and the Prior's cowl (15) are both armour plus 6 points; at 13 he sits between, so the cowl's
+  // ac 4 and 6 points (item levels already make a level 13 drop about 95% of these).
+  wallowboots:{name:'Wallowed Boots',slot:'feet',rar:'named',dex:1,ac:4,sta:3,str:1,wis:1,value:130},
   priorcowl:{name:"Drowned Prior's Cowl",slot:'head',rar:'named',dex:1,ac:4,sta:3,wis:2,value:150},
   bellband:{name:"Bellringer's Band",slot:'ring',rar:'named',dex:1,sta:3,str:2,int:1,value:150},
   malstaff:{name:"Iris's Censer-staff",slot:'weapon',rar:'named',dex:1,int:7,wis:3,sta:1,value:200,cls:'caster',wt:'staff',look:4},
@@ -245,7 +250,9 @@ const KEY_DROPS={tunnel:{trat:'severed_paw',brat:'severed_paw'},crypt:{cskel:'cr
 // by grinding. Crown shards (PLAY3.2, owner Dec 18: "too many crown drops"): at 0.2 that was 1 shard in 5 kills, and the crypt's
 // 13 skeletons gave about 2.6 shards a clear (two or three King summons from one walk to the throne). At 0.067, 1 in 15 kills like
 // the paw: about 0.9 a clear (13 x 0.067), so roughly one summon per full crypt clear.
-const KEY_CHANCE={severed_paw:0.065,crown_shard:0.067};
+const KEY_CHANCE={severed_paw:0.065,crown_shard:0.067,curled_tusk:1/15};
+// Keys that drop from a kind of mob wherever it lives (outside the arena): every thornback boar, in Wolfwood and its cave (BOAR1 rule d).
+const KEY_ANY={boar:'curled_tusk'};
 // Hidden chests (v0.32): each opening rolls one piece of gear your class can use. Chance of uncommon and rare by area (the rest is common), plus copper.
 // Deeper areas pay better. An opened chest fills again after CHEST_REFILL seconds.
 // lv (v0.214): the item level of what a chest gives, about the area's mob level.

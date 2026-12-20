@@ -1505,6 +1505,7 @@ function renderFrame(){
     if(!b.open){f(x+1,y-3,14,18,'#0b0a0f');f(x+2,y-2,12,16,'#4a3222');[4,7,10].forEach(i=>f(x+2+i,y-2,1,16,'#2a1a12'));f(x+1,y+4,14,3,'#0b0a0f');f(x+1,y+5,14,1,'#7a5a42');f(x+3,y+4,2,3,'#2b2738');f(x+11,y+4,2,3,'#2b2738')}
     else{f(x+1,y-3,3,18,'#0b0a0f');f(x+2,y-2,1,16,'#4a3222');f(x+12,y-3,3,18,'#0b0a0f');f(x+13,y-2,1,16,'#4a3222');f(x-4,y+13,8,2,'#0b0a0f');f(x-3,y+13,6,1,'#7a5a42')}})}
   // Ember Brand (v0.62): a ring of embers on the ground under where you stood, filling in as it comes to a head; step out.
+  bcFloor(); // the Boar boss's locked lane, faint on the floor (js/boarboss.js)
   hazards.forEach(h=>{const p=h.t/h.dur;for(let a=0;a<56;a++){if((a+Math.floor(time*10))%6===0)continue;const an=a/56*6.283;lx.fillStyle=a%2?'#ff8a3c':'#ffe9a8';lx.fillRect(Math.round(h.x+Math.cos(an)*h.r),Math.round(h.y+Math.sin(an)*h.r*0.6)-1,2,2)}
     lx.globalAlpha=0.18+0.32*p;lx.fillStyle=p>0.8&&Math.floor(time*12)%2?'#ffb060':'#c4471f';lx.beginPath();lx.ellipse(Math.round(h.x),Math.round(h.y),h.r*p,h.r*0.6*p,0,0,7);lx.fill();lx.globalAlpha=1});
     const CHA=curArea();if(CHA&&!HB3_AREAS.has(CHA.id))CHA.chests.forEach(drawChest); // HB3 areas sort them with characters instead (below)
@@ -1689,7 +1690,7 @@ function renderFrame(){
     const mmv=mobMoveTrack(m)&&!(m.root>0); // legs move when it really moves (was: by state, so a mob still in reach slid with frozen legs)
     // v0.102 (js/anim.js): the swing lunge moves the sprite only, never the mob itself.
     const an=mobAnim(m),fim=img.steps?(mmv?(!an.dx&&!an.dy&&idleWalkFrame(m,img))||walkFrame(img,m.walk,mmv).im:(!an.dx&&!an.dy&&!(m.stun>0)&&mobIdleFrame(m))||img):(!mmv&&!an.dx&&!an.dy&&!(m.stun>0)&&mobIdleFrame(m))||img,fb=img.steps?0:(mmv?(Math.floor(m.walk*6)%2):0);
-    const B8=b8Frame(m,mmv); // the Drowned Prior in 8 directions, every pose a picture (js/boss8.js, PB8); the paths below are skipped for him
+    const BB=bcFrame(m,mmv),B8=BB||b8Frame(m,mmv); // BB: the Boar boss (js/boarboss.js) // the Drowned Prior in 8 directions, every pose a picture (js/boss8.js, PB8); the paths below are skipped for him
     const hp=B8?null:howlFrame(m); // Greyfang's howl pose while he howls, running legs and all (js/anim.js)
     const khd=!!m.kh&&!!DIR_IMG.boss1h&&khE(m)>=khT().out; // the King once his head is off
     const pf=hp||B8?null:khd?poseFrame(m):kingHeadFrame(m)||malrecFrame(m,mmv)||poseFrame(m); // malrecFrame: Brother Malrec, every pose (js/malrec_fight.js); kingHeadFrame: the Skeleton King tearing his head off, then headless (js/kinghead.js); an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
@@ -1705,7 +1706,7 @@ function renderFrame(){
     if(m.def.rare){ // RS1 (owner, Dec 14): a rare stands in its own soft light (see the lights list below), with no glowing ellipse over its shadow
       if(Math.random()<0.12*fk)parts.push({x:m.x+(Math.random()-0.5)*img.w,y:m.y-Math.random()*img.h,vx:0,vy:-8,t:0,life:0.7,col:'#e6dcff'})} // the faint glow that says "rare" (visual only, no game rolls)
     if(m.mf)malFloor(m); // Brother Malrec: the shadows of his fires (js/malrec_fight.js)
-    if(B8)b8Paint(m,B8);else if(dwf){const aw=DV.wh&&ashWhirlAt(m,DV,dwf,mmv);if(aw)ashPaint(aw[0],m,DV.pal);drawDirFrame(dwf.im,dwf.sw,0,0,m.x,m.y+1,dwf.flip);if(aw)ashPaint(aw[1],m,DV.pal);if(khd)kingSkull(m,DV,dwf.d,null,m.x,m.y+1,mmv)}else if(db){const lg=poseLunge(m);drawDirFrame(db.f.im,db.sw,db.f.ox,db.f.by,m.x+lg.dx,m.y+1+lg.dy,db.flip);if(khd)kingSkull(m,DV,db.view,db,m.x+lg.dx,m.y+1+lg.dy)}else if(nim)drawSprite(nim,m.x,m.y+1,1,0,false);else if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.kh&&DV?-1:m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
+    if(BB)bcPaint(m,BB);else if(B8)b8Paint(m,B8);else if(dwf){const aw=DV.wh&&ashWhirlAt(m,DV,dwf,mmv);if(aw)ashPaint(aw[0],m,DV.pal);drawDirFrame(dwf.im,dwf.sw,0,0,m.x,m.y+1,dwf.flip);if(aw)ashPaint(aw[1],m,DV.pal);if(khd)kingSkull(m,DV,dwf.d,null,m.x,m.y+1,mmv)}else if(db){const lg=poseLunge(m);drawDirFrame(db.f.im,db.sw,db.f.ox,db.f.by,m.x+lg.dx,m.y+1+lg.dy,db.flip);if(khd)kingSkull(m,DV,db.view,db,m.x+lg.dx,m.y+1+lg.dy)}else if(nim)drawSprite(nim,m.x,m.y+1,1,0,false);else if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.kh&&DV?-1:m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
     if(m.root>0){lx.fillStyle='#5e3e24';for(let i=-5;i<=5;i+=2)lx.fillRect(Math.round(m.x)+i,Math.round(m.y)-((i+Math.floor(time*3))%3===0?2:1),1,2);lx.fillStyle='#3f6b3a';lx.fillRect(Math.round(m.x)-4,Math.round(m.y)-3,1,1);lx.fillRect(Math.round(m.x)+4,Math.round(m.y)-2,1,1)}
     if(m.snare>0&&Math.floor(time*3)%2===0){
       lx.fillStyle='#5f9ea0';lx.fillRect(Math.round(m.x)-3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x)+3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x),Math.round(m.y)+1,1,1)}

@@ -67,7 +67,8 @@ const B={
   // Boss telegraph (any class, checked before the playbook): when a boss starts its big cast, a player taps a stun or fear
   // that reaches (or any ability with interrupt:1: the Wizard's Freeze, owner Nov 29); failing that, steps out of range if there's time to make it. Returns true if it acted this tick.
   // How far a stun reaches this mob: melee and point-blank ones reach a big monster's edge (fx.js pad), spells go by range.
-  counter:()=>{const stunR=(a,m)=>(a.radius||a.range||18)+(a.melee||a.radius||!a.range?pad(m):0);
+  counter:()=>{if(bcDodge())return true; // the Boar boss's charge: step out of his lane (js/boarboss.js)
+    const stunR=(a,m)=>(a.radius||a.range||18)+(a.melee||a.radius||!a.range?pad(m):0);
     // Telegraphed ground (v0.76): a player steps out of rings marked under them (Ember Brand, a great wisp's Fire Ring, the
     // Prior's ripples) and back out of the Bellringer's Toll, unless a stun that reaches stops the caster first.
     const inEll=(cx,cy,r)=>Math.hypot((player.x-cx)/r,(player.y-cy)/(r*0.6))<=1;
