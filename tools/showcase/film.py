@@ -463,6 +463,11 @@ SETUP['rite46']="const A=curArea();if(A.rare)spawnRare(A);const R={x:36.5*16,y:2
   "P.x=36.5*16;P.y=27.5*16;P.dir=-1;P.tx=null;W.god=1;W.focus={x:36.5*16,y:22*16};W.crop=[160,150];W.pre=10;W.acts=[[300,()=>{P.tx=36.5*16;P.ty=24.6*16}]];W.n=420;"
 AREA['rite46']='chapel';CLASS['rite46']='warrior'
 
+# OLD1 campfire pilot (Art 1, Dec 20): one campfire up close at true light, you standing beside it for scale. FILM_QS='&fire=A' (B, C)
+# films that take; without it, today's campfire. firecross: the crossroads fire; firechap: the cult camp below the chapel wall.
+for _k,(_a,_x,_y) in {'firecross':('crossroads',20,25),'firechap':('chapel',16,31)}.items():
+  SETUP[_k]="G.mobs.forEach(o=>o.dead=true);P.x=%s*16+30;P.y=%s*16+14;P.dir=-1;P.tx=null;W.god=1;W.focus={x:%s*16+8,y:%s*16+4};W.crop=[96,64];W.n=60;"%(_x,_y,_x,_y);AREA[_k]=_a
+
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:

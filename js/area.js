@@ -819,6 +819,9 @@ function mixHex(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16)
 function shiftCol(hex,d){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map((v,i)=>Math.max(0,Math.min(255,v+d[i]+(d[i]&&v>60?Math.round(d[i]*(v-60)/120):0))));
   return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
 function pickByWeight(list,r){for(const [k,w] of list){if(r<w)return k;r-=w}return list[list.length-1][0]}
+// OLD1 campfire pilot (Art 1 DRAFT, Dec 20): the take named by ?fire=A|B|C, or null (the old campfire).
+const CF2_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]fire=([ABC])/)||[])[1];
+function cf2Take(){return CF2_TAKE&&typeof CAMPFIRE2!=='undefined'?CAMPFIRE2.takes[CF2_TAKE]:null}
 // TREE1 (Art 2 DRAFT, Dec 19): the new trees, drawn as pixel pictures in tools/trees2/ (js/data/trees2.js): taller, in a range
 // of sizes, crowns of lit clumps. Live in the crossroads (his OK, Dec 19); other areas join TREES2_AREAS one at a time.
 const TREES2_ON=typeof TREES2!=='undefined'&&!(typeof location!=='undefined'&&/[?&]trees2=0/.test(location.search)); // live (owner, Dec 19 22:26: "these look fantastic"); ?trees2=0 shows the old trees
@@ -2516,8 +2519,10 @@ function drawObj(g,R,o){
     R(cx-3,Y-16,6,6,AP.out);R(cx-2,Y-15,4,4,AP.bone);R(cx-2,Y-13,1,1,AP.out);R(cx+1,Y-13,1,1,AP.out);return}
   if(k==='campfire'){
     // The crossroads campfire: a ring of stones round a few burning logs (the flame is drawn live in world.js).
-    shadow(X+1,Y+12,14,3);[[2,9],[5,12],[10,12],[13,9],[4,6],[11,6]].forEach(([x,y])=>{R(X+x-1,Y+y-1,4,3,AP.out);R(X+x,Y+y,2,1,AP.stoneHi)});
-    R(X+4,Y+8,9,3,AP.out);R(X+5,Y+9,7,1,AP.woodHi);R(X+6,Y+7,5,3,AP.out);R(X+7,Y+8,3,1,AP.wood);R(X+6,Y+10,5,1,'#ff7a2a');
+    // OLD1 pilot (Art 1 DRAFT, Dec 20): ?fire=A|B|C draws that take's picture instead (js/data/campfire2.js, tools/campfire2/draw.py).
+    const CF=cf2Take();if(CF){const B=CF.base,P=CAMPFIRE2.pal;shadow(X+1,Y+13,14,3);B.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+B.ox+x,Y+B.oy+y,1,1,P[r[x]])})}
+    else{shadow(X+1,Y+12,14,3);[[2,9],[5,12],[10,12],[13,9],[4,6],[11,6]].forEach(([x,y])=>{R(X+x-1,Y+y-1,4,3,AP.out);R(X+x,Y+y,2,1,AP.stoneHi)});
+    R(X+4,Y+8,9,3,AP.out);R(X+5,Y+9,7,1,AP.woodHi);R(X+6,Y+7,5,3,AP.out);R(X+7,Y+8,3,1,AP.wood);R(X+6,Y+10,5,1,'#ff7a2a');}
     if(o.opt==='pot'){ // a stew pot hung over the fire on three sticks (v0.87, Wolfwood hunter's camp); steam drawn live in world.js
       [[X-1,Y+13],[X+17,Y+13],[X+12,Y+10]].forEach(([fx,fy])=>{treeLine(R,fx,fy,X+8,Y-9,2,AP.out);treeLine(R,fx,fy,X+8,Y-9,1,AP.woodHi)});
       R(X+7,Y-10,3,2,'#c8b48a');R(X+8,Y-8,1,3,'#8a8a90'); // lashing and the hook chain
