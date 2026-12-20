@@ -4,6 +4,9 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 19',items:[
+    'Ranger: Shoot hits up to 30% harder at full range (was 20%).',
+    'Paladin: two Strikes that land (was three) ready your guard, so the next hit on you is 30% weaker more often.',
+    'Enchanter: your summon now attacks up to 50% faster against an enemy you slowed (was 30%).',
     'Druid: Starfire hits 50% harder on a rooted enemy, so root it, stand still and land it: on a held enemy it now beats Thornlash by a good margin.',
     'The crossroads has new trees: taller oaks, birches, poplars, firs, spruces and Scots pines with fuller, leafier crowns, so on a horse you no longer stand as tall as the trees. The owl over the crossing sits up in its birch.',
     'Dungeon 1: when Brother Iris falls, his hood drops straight onto his robes and the two souls rise out of it; his eye stares ahead, then looks left and right as they come out.',

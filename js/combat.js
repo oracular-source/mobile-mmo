@@ -392,7 +392,7 @@ function updatePetOne(dt,second){
     if(pt&&!pt.dead&&pt.state==='chase'&&!(pt.mez>0))pet.target=pt;
     else{const m=mobs.filter(m=>!m.dead&&m.state==='chase'&&!(m.mez>0)&&dist(m,player)<90).sort((a,b)=>dist(a,pet)-dist(b,pet))[0];if(m)pet.target=m;}}
   const t=pet.target;
-  if(t){if(dist(pet,t)>12)pathTo(pet,t.x,t.y,38,dt);else{pet.dir=t.x>pet.x?1:-1;if(pet.atk<=0){if(C.pass&&C.pass.kind==='steal'&&t.aslow>0){player.stealX=Math.min(C.pass.max,((t.aslowX||MOBX.aslow)-1)/2);player.stealT=C.pass.t} // PASS2: the slower it is, the faster your summon
+  if(t){if(dist(pet,t)>12)pathTo(pet,t.x,t.y,38,dt);else{pet.dir=t.x>pet.x?1:-1;if(pet.atk<=0){if(C.pass&&C.pass.kind==='steal'&&t.aslow>0){player.stealX=Math.min(C.pass.max,((t.aslowX||MOBX.aslow)-1)*(C.pass.k||0.5)) /* k: share of the slow it steals (BAL2: 0.85, so Slow Mind's 1.6 gives the full 50%) */;player.stealT=C.pass.t} // PASS2: the slower it is, the faster your summon
     pet.atk=(pet.rate||1.8)/(player.buffs.burnout>0?(player.petHaste||1.3):1)/(player.stealT>0?1+(player.stealX||0):1);burst(t.x,t.y-6,pet.img==='fire'?'#ff9a4a':'#cfc8b2',3);petLunge(pet,t);netPetHit(second?1:0,t,pet.img==='fire'?'#ff9a4a':'#cfc8b2'); // looks only: a lunge here, and the others see it (v0.200)
 const pd=pet.dmg*rr(ROLL.pet[0],ROLL.pet[1])*(pet.firstHit||1)*petMult();pet.firstHit=0; /* first hit after a summon (pink trick) */hitMob(t,pd*(1-t.def.armor),'melee',petName(),'pet');
       // Wildfire (Magician fork): during Burnout the pet's hits splash onto mobs near its target.
