@@ -125,9 +125,10 @@ def make(name, game=False):
     SEC.append(('2', t, 'Tune A on the music box'))
     # 2. Tune A on the music box, the band in under it
     lead(t, GT, P['lead'], .6, .1); oompah(t, A, drum=.22, back=0); fill(t + 7 * bar); t += 8 * bar
-    SEC.append(('3', t, 'Tune A again'))
-    # 3. Tune A again, now the glass voice answers under it and the celesta runs
-    lead(t, GT, P['lead'], .58, .1); third(t, GT, P['third'], .22, -.2, A); oompah(t, A, .4, .16, .24); arp(t, A, P['arp2'], .15, -.45); t += 8 * bar
+    if '3' not in SKIP: # (skippable for the slow four-beat songs, which run long: owner, songs 3-5 minutes)
+        SEC.append(('3', t, 'Tune A again'))
+        # 3. Tune A again, now the glass voice answers under it and the celesta runs
+        lead(t, GT, P['lead'], .58, .1); third(t, GT, P['third'], .22, -.2, A); oompah(t, A, .4, .16, .24); arp(t, A, P['arp2'], .15, -.45); t += 8 * bar
     SEC.append(('4', t, 'The second tune'))
     # 4. The second tune, the pad in
     lead(t, GT2, P['lead'], .55, .15); third(t, GT2, P['third'], .24, -.2, A2); oompah(t, A2, .38, .14, .24); arp(t, A2, P['arp2'], .17, -.45); pad(t, A2)
@@ -138,17 +139,18 @@ def make(name, game=False):
     for i, (m, k3) in enumerate(((69, (57, 64, 61)), (67, (57, 64, 67)), (65, (57, 65, 61)), (62, (57, 62, 65)),
                                  (64, (57, 64, 61)), (61, (57, 64, 61)), (65, (57, 65, 62)), (64, (57, 64, 61)))):
         m, k3 = m + BK, [n + BK for n in k3] # the breakdown leans on the home key's fifth (graveyard D: on A)
-        tt = t + i * bar; [M.play(tt + b * spb, P['arp'], n, .4, .3 if b == 0 else .2, .3, .4) for b, n in zip((0, 1, 2), k3)]
+        tt = t + i * bar; [M.play(tt + b * spb, P['arp'], n, .4, .3 if b == 0 else .2, .3, .4) for b, n in zip(range(BEATS), list(k3) + [k3[1]])]
         M.play(tt, 'timpani', 45 + BK, 1.2, .22, 0, .4); M.play(tt, P['bell'], m, bar * .9, .34, .3, .65)
         M.play(tt, 'choir', m - 12, bar * .96, .06, .3, .7); M.play(tt, 'choir', (57 if m != 67 + BK else 55) + BK, bar * .96, .035, -.3, .7)
     t += 8 * bar; marks['breaks'].append((b0, t))
     SEC.append(('6', t, 'Home'))
     # 6. Home, but on new voices: the celesta takes tune A, the glass an octave under it; lighter band
     lead(t, GT, P['arp2'], .62, -.1); lead(t, GT, P['home'], .26, .2, -12, orn=False); oompah(t, A, .36, .12, .2); t += 8 * bar
-    lead(t, GT2, P['arp2'], .6, -.1); third(t, GT2, P['lead'], .28, .2, A2); oompah(t, A2, .36, .12, .22); arp(t, A2, P['arp'], .14, .45); fill(t + 7 * bar); t += 8 * bar
+    if '6b' not in SKIP: lead(t, GT2, P['arp2'], .6, -.1); third(t, GT2, P['lead'], .28, .2, A2); oompah(t, A2, .36, .12, .22); arp(t, A2, P['arp'], .14, .45); fill(t + 7 * bar); t += 8 * bar
     SEC.append(('7', t, 'The middle tune, minor and low'))
     # 7. The middle tune, minor and low, twice: first plain, then with the glass answering and the celesta running
-    for k in range(2):
+    for k in range(1 if '7b' in SKIP else 2):
+        if '7b' in SKIP: k = 1 # one pass only: the fuller one
         lead(t, GC, MID, .62, .1, MIDS, orn=False); oompah(t, C, .38, .14, .22, back=k)
         if k: third(t, GC, P['lead'], .2, -.2, C); arp(t, C, P['arp2'], .13, -.45, 24); pad(t, C, .035)
         if k: fill(t + 7 * bar)
@@ -158,7 +160,7 @@ def make(name, game=False):
     for i, c in enumerate(nums(A2[:4] + A2[:4])):
         tt = t + i * bar; M.play(tt, P['bass'], c[0] - (12 if c[0] >= 45 else 0), spb * .9, .42 * bank.BASSV, -.15, .25)
         M.play(tt + 2 * spb, P['bass'], c[1] - 12, spb * .6, .28 * bank.BASSV, -.1, .25)
-        for b, v in ((0, .3), (1, .14), (2, .2)): M.play(tt + b * spb, P['drum'], 0, .2, v, 0, .2)
+        for b, v in (((0, .3), (1, .14), (2, .2)) if BEATS == 3 else ((0, .3), (1, .14), (2, .22), (3, .14))): M.play(tt + b * spb, P['drum'], 0, .2, v, 0, .2)
     lead(t + 4 * bar, BD2, P['lead'], .38, .2, orn=False); fill(t + 7 * bar); t += 8 * bar
     SEC.append(('9', t, 'Full band'))
     # 9. Full band, tune A: music box with the glass an octave up softly, running notes, the knock on 1 and 3
@@ -175,8 +177,9 @@ def make(name, game=False):
     # 11. A new key: tune A in G minor (everything a fourth up), sparse then full, and a two-bar turn back to D
     G = up(nums(A), KEY)
     lead(t, txt_up(GT, KEY), P['lead'], .52, .1, -12); oompah(t, G, .36, .12, 0); arp(t, G, P['arp'], .16, .4, 24); t += 8 * bar
-    lead(t, txt_up(GT2, KEY), P['lead'], .55, .1); third(t, txt_up(GT2, KEY), P['third'], .22, -.2, up(nums(A2), KEY)); oompah(t, up(nums(A2), KEY), .38, .14, .24); pad(t, up(nums(A2), KEY))
-    t += 8 * bar
+    if '11b' not in SKIP:
+        lead(t, txt_up(GT2, KEY), P['lead'], .55, .1); third(t, txt_up(GT2, KEY), P['third'], .22, -.2, up(nums(A2), KEY)); oompah(t, up(nums(A2), KEY), .38, .14, .24); pad(t, up(nums(A2), KEY))
+        t += 8 * bar
     oompah(t, TURN, .4, .16, .22); arp(t, TURN, P['arp2'], .17, -.45); M.play(t + bar, P['bell'], LEADTONE, bar, .2, -.3, .6); fill(t + bar); t += 2 * bar
     SEC.append(('12', t, 'The second tune at home'))
     # 12. The second tune at home, the glass voice taking the lead this time, music box answering under it
@@ -186,31 +189,33 @@ def make(name, game=False):
         for i, c in enumerate(nums(C)): # the chime calls a bar, the celesta answers it, over plucked chords only; no drum
             tt = t + i * bar; M.play(tt, P['bass'], c[0] - (12 if c[0] >= 45 else 0), spb, .3 * bank.BASSV, -.15, .3)
             if i % 2 == 0: M.play(tt, P['bell'], c[3], spb * 1.8, .3, -.3, .6); M.play(tt + spb * 2, P['bell'], c[2], spb * .9, .24, -.3, .6)
-            else: [M.play(tt + k * spb, P['third'], m, spb * .9, .16, .35, .45) for k, m in enumerate((c[2], c[3], c[2]))] # the glass answers, low (was the celesta up high: too toy-box)
+            else: [M.play(tt + k * spb, P['third'], m, spb * .9, .16, .35, .45) for k, m in enumerate((c[2], c[3], c[2], c[3])[:BEATS])] # the glass answers, low (was the celesta up high: too toy-box)
             M.play(tt + spb, P['chord'], c[2], spb * .7, .1, .3, .35)
         marks['breaks'].append((t, t + 8 * bar)); t += 8 * bar
-    SEC.append(('13', t, 'Quiet stretch'))
-    # 13. Quiet stretch, 8 bars: running notes and a pluck, the middle tune's opening once on the celesta (a callback)
-    arp(t, C, P['arp'], .24, .3, 24) # an octave lower than the intro: owner, Dec 19 00:37, 3:30 was "too toy boxy and happy"
-    for i, c in enumerate(nums(C)): M.play(t + i * bar, P['bass'], c[0] - (12 if c[0] >= 45 else 0), spb, .33 * bank.BASSV, -.15, .3)
-    lead(t + 4 * bar, ' | '.join(GC.split('|')[4:]).strip(), MID, .5, -.1, MIDS, orn=False); marks['breaks'].append((t, t + 8 * bar)); t += 8 * bar
+    if '13' not in SKIP:
+        SEC.append(('13', t, 'Quiet stretch'))
+        # 13. Quiet stretch, 8 bars: running notes and a pluck, the middle tune's opening once on the celesta (a callback)
+        arp(t, C, P['arp'], .24, .3, 24) # an octave lower than the intro: owner, Dec 19 00:37, 3:30 was "too toy boxy and happy"
+        for i, c in enumerate(nums(C)): M.play(t + i * bar, P['bass'], c[0] - (12 if c[0] >= 45 else 0), spb, .33 * bank.BASSV, -.15, .3)
+        lead(t + 4 * bar, ' | '.join(GC.split('|')[4:]).strip(), MID, .5, -.1, MIDS, orn=False); marks['breaks'].append((t, t + 8 * bar)); t += 8 * bar
     if '13b' not in SKIP: SEC.append(('13b', t, 'The middle tune returns, full'))
     if '13b' not in SKIP: lead(t, GC, MID, .62, .1, MIDS, orn=False); third(t, GC, P['lead'], .2, -.2, C); oompah(t, C, .4, .15, .26); arp(t, C, P['arp2'], .14, -.45, 24); pad(t, C, .035); fill(t + 7 * bar); t += 8 * bar
     SEC.append(('14', t, 'Home'))
     # 14. Home, the fullest part: tune A on the music box, glass an octave up, everything in, then the second tune once more
     lead(t, GT, P['lead'], .62, -.1); lead(t, GT, P['home'], .3, .2, HIGH, orn=False); third(t, GT, P['third'], .18, -.25, A2)
     oompah(t, A2, .4, .15, .26); arp(t, A2, P['arp'], .2, .45); pad(t, A2, .035); t += 8 * bar
-    lead(t, GT2, P['lead'], .6, .1); oompah(t, A2, .38, .14, .24); arp(t, A2, P['arp2'], .17, -.45); fill(t + 7 * bar); t += 8 * bar
+    if '14c' not in SKIP: lead(t, GT2, P['lead'], .6, .1); oompah(t, A2, .38, .14, .24); arp(t, A2, P['arp2'], .17, -.45); fill(t + 7 * bar); t += 8 * bar
     if '14a' not in SKIP:
         SEC.append(('14a', t, 'Livelier: a knock on every beat'))
         lead(t, GT, P['lead'], .58, .1); oompah(t, A2, .38, .14, .22); arp(t, A2, P['arp'], .18, .45, 0)
         for i in range(8): [M.play(t + i * bar + b * spb, P['drum'], 0, .15, v, 0, .2) for b, v in ((1, .12), (2, .16))]
         fill(t + 7 * bar); t += 8 * bar
-    SEC.append(('14b', t, 'A soft last pass before the end'))
-    # 14b. A soft last pass before the end: only the running notes, the pluck and the music box
-    lead(t, GT, P['lead'], .5, 0); arp(t, A, P['arp'], .22, .35)
-    for i, c in enumerate(nums(A)): M.play(t + i * bar, P['bass'], c[0] - (12 if c[0] >= 45 else 0), spb, .3 * bank.BASSV, -.15, .3)
-    t += 8 * bar
+    if '14b' not in SKIP:
+        SEC.append(('14b', t, 'A soft last pass before the end'))
+        # 14b. A soft last pass before the end: only the running notes, the pluck and the music box
+        lead(t, GT, P['lead'], .5, 0); arp(t, A, P['arp'], .22, .35)
+        for i, c in enumerate(nums(A)): M.play(t + i * bar, P['bass'], c[0] - (12 if c[0] >= 45 else 0), spb, .3 * bank.BASSV, -.15, .3)
+        t += 8 * bar
     SEC.append(('15', t, 'Ending'))
     # 15. Ending, 4 bars: the opening phrase landing on D, a last chime
     lead(t, END, P['lead'], .5); oompah(t, ENDC, .32, .12); M.play(t + 3 * bar, P['bell'], CHIME, 3, .14, -.4, .6); t += 4 * bar
