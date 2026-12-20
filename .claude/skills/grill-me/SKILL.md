@@ -18,7 +18,7 @@ Work the tree in **rounds**. The **frontier** is every decision whose earlier de
 
 - Word each question so "yes" takes your pick. He answers by number and often gives takes instead of answers: after each round, say which numbers he didn't answer.
 - A question that depends on another one still open this round goes in a later round.
-- If a question is about something he can look at (art, a layout, a clip), it goes on a page under the thing itself (CLAUDE.md "Questions go under the artifact"); the reply only says how many are waiting there.
+- If a question is about something he can look at (art, a layout, a clip), it goes on a page, numbered from 1 at the top with your pick, the thing itself below (CLAUDE.md "Questions: 1, 2, 3 at the top"); the reply only says how many are waiting there.
 - Plain words, no jargon. Use the names in `docs/glossary.md`.
 
 ## Facts are ours, decisions are his
