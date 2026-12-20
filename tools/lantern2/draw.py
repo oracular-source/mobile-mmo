@@ -231,3 +231,10 @@ if __name__ == '__main__':
     for t in tiles: sh.paste(t, (x, 0)); x += t.width + 20
     os.makedirs(os.path.join(root, 'out'), exist_ok=True); sh.save(os.path.join(root, 'out/lantern2-sheet.png'))
     for k, t in TAKES.items(): print(k, 'base', len(t['base']['rows'][0]), 'x', len(t['base']['rows']), 'at', t['base']['ox'], t['base']['oy'], 'flame', t['fx'], t['fy'])
+
+# Art 1 (Dec 20): also write the game's copy, js/data/lantern2.js (shown only with ?lamp=A|B|C until he picks).
+if __name__ == '__main__':
+    import json as _j, os as _o
+    _r=_o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))))
+    _d=_j.load(open(_o.path.join(_r,'tools/lantern2/lantern2.json')))
+    open(_o.path.join(_r,'js/data/lantern2.js'),'w').write("// OLD1 lantern pilot (Art 1 DRAFT, Dec 20): three takes as pixel pictures (numbers only; written by tools/lantern2/draw.py).\n'use strict';\nconst LANTERN2="+_j.dumps(_d,separators=(',',':'))+";\n")

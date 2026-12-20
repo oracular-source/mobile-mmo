@@ -25809,5 +25809,44 @@
   "file": "v0.865-boarcave-mouth-close.png",
   "title": "Close-up: old den, take A, take B (4x, still)",
   "note": "The three mouths on their own, enlarged 4x without the forest fog, so you can see every pixel."
+ },
+ {
+  "version": "v0.868",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.868-lamp-old.gif",
+  "title": "DRAFT (for comparison): the lantern as it is today",
+  "note": "Crossroads, graveyard, and Town 1's lantern hung out west. True light, 3x."
+ },
+ {
+  "version": "v0.868",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.868-lamp-a.gif",
+  "title": "DRAFT: lantern A, the wooden gallows post",
+  "note": "A square post with grain, a knot and rot at the foot, a crossarm with a brace, an iron hook and a cage lantern with a peaked cap. Same three spots.",
+  "ask": [
+   "1. Lanterns: which one, A wooden gallows post, B iron post on a stone footing, or C crooked rope-lashed post? Or a set like the campfires (e.g. A on the roads, B in town, C in the woods)? My pick: a set, A roads, B town, C Wolfwood."
+  ]
+ },
+ {
+  "version": "v0.868",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.868-lamp-b.gif",
+  "title": "DRAFT: lantern B, iron post on a stone footing",
+  "note": "An iron post with collars and rust, scroll brackets, a caged lantern on top, a cracked stone footing with moss. Stands straight up (no arm), so it doesn't lean out over a path."
+ },
+ {
+  "version": "v0.868",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.868-lamp-c.gif",
+  "title": "DRAFT: lantern C, the crooked post",
+  "note": "A leaning post with a rope-lashed splint, a bent arm tied on with rope, a squat lantern on a short chain with soot-stained glass and a dimmer glow."
  }
 ]
