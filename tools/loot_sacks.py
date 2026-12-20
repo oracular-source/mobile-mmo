@@ -21,7 +21,7 @@ Guild Wars 2 bag of loot), real burlap sack photos (stock photos of tied jute sa
 In the game the body would sit under the area's light like any prop and the glow would draw after the dark (as the
 Bone Throw's glow does), so it reads at night without lighting up the ground.
 
-Run from the repo root: python3 tools/loot_sacks.py [--film]
+Run from the repo root: python3 tools/loot_sacks.py [--round2] [--film]  (--round2: A, A1, A2, graveyard only)
   writes /home/claude/out/sacks/frames/*.png, sack_patch.js (the draft hook for tools/showcase/film.py, FILM_PATCH),
   board.gif (3 shapes x 4 states at 10x on plain ground); --film also films the 3 places x 3 shapes (true light)."""
 import os,sys,json,math,base64,io,subprocess,glob
@@ -42,6 +42,25 @@ SHAPES={
       "kMMxMMDDk",
       ".kDMDDDk.",
       "..kkkkk.."],
+ # Round 2 (owner, Dec 20 01:14: sack A "a little bit too big"): the same sack 1 px and 2 px smaller, tuft, cord and
+ # fat round bottom kept; A stays as it was for the side-by-side.
+ 'A1':[".kk..kk.",   # 8x9, 1 px smaller each way
+       ".kLkkMk.",
+       "..kcck..",
+       ".kLMMMk.",
+       "kLLMxMDk",
+       "kLMMMMDk",
+       "kMMxMDDk",
+       ".kDMDDk.",
+       "..kkkk.."],
+ 'A2':[".kk.kk.",    # 7x8, 2 px smaller each way
+       ".kLkMk.",
+       "..kck..",
+       ".kLMMk.",
+       "kLLMxDk",
+       "kLMMMDk",
+       ".kMDDk.",
+       "..kkk.."],
  'B':["..kkkk..",
       "..kcck..",
       ".kLLMMk.",
@@ -113,12 +132,13 @@ def patch(data):
    " fxDrawLit=function(){f1();const f=Math.floor(time/%s)%%%d;SACKS.forEach(q=>{if(q.st==='plain')return;const I=SACK_IMG[q.s],[x,y]=at(q,I);lx.drawImage(I.glow[q.st][f],x,y)})}});\n")%(PAD,FT,NF)
   open(OUT+'/sack_patch.js','w').write(js)
 
-def board():
-  """3 shapes (rows A, B, C) x 4 states (plain, blue, pink, orb) at 10x on plain grass, no lighting."""
+ROWS=['A','B','C']   # what the board and the film show; --round2 = today's A against A1 and A2
+def board(name='board'):
+  """One row per shape in ROWS x 4 states (plain, blue, pink, orb) at 10x on plain grass, no lighting."""
   K,CW,CH=10,16,16;bg=hexrgb('#242c20');fr=[]
   for f in range(NF):
-    im=Image.new('RGB',(CW*4,CH*3),bg)
-    for r,s in enumerate(SHAPES):
+    im=Image.new('RGB',(CW*4,CH*len(ROWS)),bg)
+    for r,s in enumerate(ROWS):
       b=body(s)
       for c,st in enumerate(('plain','blue','pink','orb')):
         ox=c*CW+(CW-b.width)//2;oy=r*CH+(CH-b.height)//2+1;by=oy+b.height-PAD   # feet row
@@ -127,16 +147,16 @@ def board():
         for dx in range(-3,4):im.putpixel((cx+dx,by),tuple(int(v*0.5) for v in bg))
         im.paste(b,(ox,oy),b);g=glow(s,st,f);im.paste(Image.alpha_composite(Image.new('RGBA',g.size,(0,0,0,0)),g),(ox,oy),g)
     fr.append(im.resize((im.width*K,im.height*K),Image.NEAREST))
-  gif(fr,OUT+'/board.gif',int(FT*1000))
+  gif(fr,f'{OUT}/{name}.gif',int(FT*1000))
 
 def gif(fr,path,ms):
   q=[f.quantize(colors=255,method=Image.Quantize.MEDIANCUT,kmeans=1,dither=Image.Dither.NONE) for f in fr]
   q[0].save(path,save_all=True,append_images=q[1:],duration=ms,loop=0,optimize=False,disposal=1);print(path,len(q))
 
-def film():
+def film(scenes=('sackx','sackg','sackw')):
   env=dict(os.environ,FILM_PATCH=OUT+'/sack_patch.js')
-  for scene in ('sackx','sackg','sackw'):
-    for s in SHAPES:
+  for scene in scenes:
+    for s in ROWS:
       d=f'/tmp/sackfilm/{scene}{s}';os.makedirs(d,exist_ok=True);[os.remove(p) for p in glob.glob(d+'/*.png')]
       subprocess.run([sys.executable,ROOT+'/tools/showcase/film.py',scene],env=dict(env,FILM_OUT=d,FILM_QS='&sack='+s),check=True,cwd=ROOT)
       K=4;fr=[Image.open(p).convert('RGB') for p in sorted(glob.glob(d+'/*.png'))]
@@ -144,5 +164,10 @@ def film():
       gif(fr,f'{OUT}/{scene}{s}.gif',33)
 
 if __name__=='__main__':
-  data=frames();patch(data);board()
-  if '--film' in sys.argv:film()
+  data=frames();patch(data)
+  if '--round2' in sys.argv:
+    ROWS[:]=['A','A1','A2'];board('board2')
+    if '--film' in sys.argv:film(('sackg',))
+  else:
+    board()
+    if '--film' in sys.argv:film()

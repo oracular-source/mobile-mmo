@@ -430,7 +430,7 @@ AREA['birdsground']='crossroads'
 # long, so the crossroads row is spread wider; Wolfwood's clearing is narrow between the old tree and the stumps, so two by two.
 _LAY={'row30':'[[-45,0],[-15,3],[15,0],[45,3]]','row38':'[[-57,0],[-19,3],[19,0],[57,3]]','sq':'[[-28,0],[16,2],[-28,18],[16,20]]','sqw':'[[-30,0],[22,2],[-30,18],[22,20]]'}
 for _k,(_a,_t,_x,_y,_l) in {'sackx':('crossroads','boar',25,33.6,'sqw'),'sackg':('graveyard','rat',33,29.6,'row30'),'sackw':('wolfwood','wolf',35.6,17.2,'sq')}.items():
-  SETUP[_k]=("G.mobs.forEach(o=>o.dead=true);const s=(location.search.match(/sack=(\\w)/)||[])[1]||'A';const cx=Math.round(%s*16),by=Math.round(%s*16);window.SACKS=[];"
+  SETUP[_k]=("G.mobs.forEach(o=>o.dead=true);const s=(location.search.match(/sack=(\\w+)/)||[])[1]||'A';const cx=Math.round(%s*16),by=Math.round(%s*16);window.SACKS=[];"
     "['plain','blue','pink','orb'].forEach((q,i)=>{const L=%s[i],x=cx+L[0]-6,y=by+L[1];const m=arenaMob('%s',3,x,y);m.noLoot=1;m.dir=1;killMob(m);"
     "const f=fxo[fxo.length-1];if(f&&f.k==='flip'){f.D=Object.assign({},f.D,{stay:1});f.life=Infinity}SACKS.push({x:x+12,y:y+3,s:s,st:q})});"
     "P.x=cx;P.y=by-18;P.dir=-1;P.tx=null;W.preAct=()=>{pillars.length=0;parts.length=0};W.pre=45;W.focus={x:cx,y:by-10+(%s)};W.crop=[176,72];W.n=96;W.god=1;"

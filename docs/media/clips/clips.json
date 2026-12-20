@@ -24921,5 +24921,59 @@
   "file": "mus12-crypt-cc2.mp3",
   "title": "DRAFT: crypt sample C2 Wingbeat, eerier",
   "note": "MUS12 round 2, his pick C slower and eerier"
+ },
+ {
+  "version": "v0.831",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "file": "v0.831-loot2a-r2-board.gif",
+  "title": "DRAFT round 2: sack A, today and two smaller takes",
+  "note": "Your note: a little bit too big. Top row: today's sack (9x10 game pixels). Middle: A1, 1 px smaller each way (8x9). Bottom: A2, 2 px smaller (7x8). Tied neck, tuft and fat round bottom kept; glow unchanged. Plain, blue, pink, orb left to right. 10x, no lighting.",
+  "ask": [
+   "38. Which size: today's A, A1 (1 px smaller) or A2 (2 px smaller)? My pick: A1. It still reads as a sack at a glance, and A2's tuft starts to look big for its body."
+  ]
+ },
+ {
+  "version": "v0.831",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "file": "v0.831-loot2a-r2-graveA.gif",
+  "title": "DRAFT round 2: today's sack A in the graveyard at night",
+  "note": "For comparison: the size you said was a little big. Real game light, next to a rat and you for scale."
+ },
+ {
+  "version": "v0.831",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "file": "v0.831-loot2a-r2-graveA1.gif",
+  "title": "DRAFT round 2: A1 (1 px smaller) in the graveyard at night",
+  "note": "Same spot, same light."
+ },
+ {
+  "version": "v0.831",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "file": "v0.831-loot2a-r2-graveA2.gif",
+  "title": "DRAFT round 2: A2 (2 px smaller) in the graveyard at night",
+  "note": "Same spot, same light.",
+  "ask": [
+   "39. In the dark, can you still tell plain, blue, pink and orb apart at the size you picked? yes / no"
+  ]
+ },
+ {
+  "version": "v0.831",
+  "date": "2026-12-20",
+  "tag": "live",
+  "lane": "animation",
+  "file": "v0.831-cult8-tallow-alone.gif",
+  "title": "IN GAME: Brother Tallow on his own (question 34 again)",
+  "note": "One monster per clip, as you asked. His Ember Brand under you, a wisp born from his hands, his Ember Bolt as you step off, his death. Real chapel light.",
+  "ask": [
+   "34. (asked again) The whole cult in the chapel: anything off? Two soft spots I know of: (a) Tallow's Ember Brand still uses his old side picture (watch the start of this clip); (b) the chanter's censer can hang about 4 px into you when he stands still beside you (you passed his clip). My pick: fix (a) now, leave (b), since 4 px is hard to notice in play. Fix both / fix (a) only / leave both?"
+  ]
  }
 ]

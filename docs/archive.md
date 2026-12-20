@@ -2170,3 +2170,5 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - Art 2: the crossroads' new trees are live: taller, every kind in three sizes, leafier crowns; the owl up in its birch (TREE1, his OK)
 
 - Sound Dec 19: Wolfwood's new song (The hollow, half-time, no waltz) in the game; the off-sounding chords from 2:33 fixed (MUS9, his OK)
+- Art 2: Wolfwood's pine wood and the graveyard's dead oaks are live (8 dead oaks, only some hollow) (TREE1, his OK)
+- v0.805 Art 1: Brother Iris centred on his altar; the Bellringer's fallen bell fades when you're behind it (his notes)
