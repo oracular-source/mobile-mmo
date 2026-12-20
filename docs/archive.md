@@ -2162,3 +2162,8 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - v0.676 Art 2: Malrec's fires circle faster and opposite ways; his hit swings one out through you and it keeps going round (MALREC8, owner)
 - v0.675 Code: an Update button on the start screen when a newer version is out; hops carry you over a bush or the fire instead of hovering; the horse hops lower (UPD1, HOP2, owner)
 - v0.674 Art 1: the new Prior (C) and Bellringer (B) redrawn smaller so Malrec stays the biggest, rust robe for the Bellringer, showcase only (PB8, owner); 2 helpers
+
+- Sound Dec 19: Wolfwood's full song drafted, The hollow, 4:41, four beats a bar in half-time (MUS9, his pick C, showcase only)
+- v0.798 Code: Druid's Starfire hits 50% harder on a rooted mob, so stopping to cast it pays (BAL2, his pick)
+- Sound Dec 19: Wolfwood, three samples with no waltz, each its own four-beat groove and chords (MUS9, his note, showcase only)
+- Art 2: the crossroads' new trees are live: taller, every kind in three sizes, leafier crowns; the owl up in its birch (TREE1, his OK)

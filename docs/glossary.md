@@ -170,3 +170,18 @@ The 🟢/🟡/🔴 line at the end of every reply saying when to start a new cha
 **ENG1**:
 The engine plan: finish **Zone 1**, then move the game to Godot.
 _Avoid_: the port, the rewrite
+
+
+## Added Dec 20 (Zone 1 grill)
+
+**Boar cave**:
+The enterable cave in **Wolfwood** with boar packs and the **Boar boss** at the back (card BOAR1).
+
+**Boar boss**:
+Placeholder name for the boar cave's boss; summoned with a **tusk** key. The owner names him later.
+
+**Tusk**:
+The boar cave's summon key, dropped by its boars.
+
+**Play stats**:
+The anonymous visit counter on the live game (card STATS1): devices, session length, how far they get; never names.

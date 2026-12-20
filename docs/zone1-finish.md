@@ -1,5 +1,7 @@
 # Zone 1 finish line
 
+**Dec 20 grill (owner, confirmed):** finish Zone 1 → move to Godot → friends alpha (about 10 friends), no dates. One list: new ideas wait for after Zone 1 unless he moves one in by name. Before Godot: art, sound, maps, surface tuning, the boar cave (BOAR1). In Godot: loot pickup, bag slots, the UI pass, horse hitboxes, first-visit moments. **Bot watch and group sims move to after Zone 1** (the two Phase D lines below are out of the finish line).
+
 Owner, Dec 13 (Desk): **everything moves into Zone 1, the love pass included.** Zone 1 is the template: we design every kind of polish once here (animations, sounds, onboarding, UI, world detail), so Zone 2 starts fresh with no loose ends and a known recipe for "all the love we can give a zone". Ideas can still be drafted as we go; they land in the phase they fit.
 
 **Zone 1 is done when:** a new friend can go crossroads → Malrec without help (the wizard walks them through the loop one thing at a time); no known bugs; every monster and boss move has a look and a sound; every model reads from every direction; the world feels lived in; the owner's timed climb measures how long it really takes (~2 h to level 15 since PACE2, Dec 17; no target); Elijah's notes are cleared. Then the end-of-Zone-1 showcase, then the progression plan, then Zone 2.
