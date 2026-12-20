@@ -25965,5 +25965,41 @@
   "file": "v0.872-lamps-live.gif",
   "title": "IN GAME: the lanterns, a set with flavour",
   "note": "Your picks. Top row: crossroads road west (A wooden post), by Gnawbone's sinkhole (C crooked), the gravedigger (A), graveyard where the east path bends (B stone). Bottom row: graveyard by the middle path (B, new), the gem cutter (A), beside the bank, moved to the end of his stone walk (B), Wolfwood by the chapel road (C; the other Wolfwood one by the south road is C too). True light, 3x."
+ },
+ {
+  "version": "v0.877",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.877-lampc-wolfwood-before.gif",
+  "title": "BEFORE: Wolfwood, the crooked post by the road (38,7)",
+  "note": "Unlit: a big tree or bush in front switched the flame off, though its leaves never touch the glass."
+ },
+ {
+  "version": "v0.877",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.877-lampc-wolfwood.gif",
+  "title": "IN GAME: Wolfwood, the crooked post by the road (38,7), lit",
+  "note": "The flame is back (a tree only hides a flame where its leaves really cover it) and the glow is a full warm flame with one soot streak. True light, 4x."
+ },
+ {
+  "version": "v0.877",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.877-lampc-sinkhole-before.gif",
+  "title": "BEFORE: By Gnawbone's sinkhole, crossroads (37,24)",
+  "note": "Unlit: a big tree or bush in front switched the flame off, though its leaves never touch the glass."
+ },
+ {
+  "version": "v0.877",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.877-lampc-sinkhole.gif",
+  "title": "IN GAME: By Gnawbone's sinkhole, crossroads (37,24), lit",
+  "note": "The flame is back (a tree only hides a flame where its leaves really cover it) and the glow is a full warm flame with one soot streak. True light, 4x."
  }
 ]

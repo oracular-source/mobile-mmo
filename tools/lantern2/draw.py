@@ -188,7 +188,7 @@ def take_C():
     c.r(13, -4, 3, 1, 'i'); c.p(13, -4, 'I')
     c.r(12, -3, 5, 1, 'i'); c.p(12, -3, 'I'); c.p(16, -3, 'j')
     c.r(12, -2, 1, 5, 'i'); c.r(16, -2, 1, 5, 'j'); c.p(12, -2, 'I')
-    c.r(13, -2, 3, 4, 'G'); c.r(13, -2, 3, 1, 'z'); c.p(15, -1, 'z')  # soot band + streak
+    c.r(13, -2, 3, 4, 'G'); c.p(15, -2, 'z')  # soot streak in the top corner
     c.r(12, 2, 5, 1, 'i'); c.p(12, 2, 'I'); c.p(16, 2, 'q'); c.p(13, 2, 'q')
     c.p(14, 3, 'j')
     # foot: dirt, a stone the post leans on, weeds
@@ -196,7 +196,8 @@ def take_C():
     c.p(3, 14, 'm'); c.p(3, 13, 'M'); c.p(7, 14, 'm')
     c.outline()
     b = c.crop()
-    fl = flames(3, 4, soot_rows=1, dim=True, holes=[(2, 1)])
+    # owner (Dec 20): the crooked lanterns read unlit; a full warm glow now, soot only as one streak in the top corner
+    fl = flames(3, 4, holes=[(2, 0)])
     return dict(base=b, flame=fl, fx=14, fy=2)
 
 

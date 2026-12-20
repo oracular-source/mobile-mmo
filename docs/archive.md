@@ -31,6 +31,8 @@ Moved out of `docs/board.md` on Nov 24 to keep the board short (every chat reads
 | ~~**Settings cleanup**~~ (built v0.35, owner picked A: one Menu window with Spells and Settings tabs; Settings in four groups: Controls, Combat, Display, Game) | H | S | done |
 
 ## Older changelog
+- Art 1 Dec 20: Brother Tallow's Ember Brand from every side; the chanter stops a step further off so his censer doesn't hang into you (CULT8, question 34); the loot sack's size picked, 8x9 (LOOT2a)
+- Code Dec 20: the Shaman's sim bot jabs like a person (it never used its main attack from level 7), so he clears at a normal pace; passives checked against before (0-10% faster)
 - v0.609 Code: teammates see stealth, shields, poisons, arrows, song notes and heal numbers; Bard songs and Consecrate help the group at half strength (MP1, owner)
 - v0.608 Desk: smooth scrolling back (v0.607 made it jittery, owner); still things painted cheaply, picture identical to v0.606; FPS number shows on the PC minimap (OPT1, FPS1)
 - v0.606 Code: FPS counter in the minimap's corner; talks close 5 tiles off, start from the top, never repeat in the chat (FPS1, TLK1)

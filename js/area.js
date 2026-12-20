@@ -234,7 +234,11 @@ function* buildAreaGen(id){
 }
 
 function flameHide(A){A.flames.forEach(f=>{f.hid=flameHid(f,A.trees)})}
-const flameHid=(f,trees)=>trees.some(t=>t.tree&&!(Math.abs(t.y-f.by)<=1)&& /* not its own gate, stable, shrine or altar (owner, Dec 15) */ !t.prop&&!t.tree.chapel&&!t.tree.shrub&&f.x>=t.b[0]+6&&f.x<=t.b[2]-6&&f.y>=t.b[1]+6&&f.y<=t.y-4&&t.y>f.y+6);
+const flameHid=(f,trees)=>trees.some(t=>t.tree&&!(Math.abs(t.y-f.by)<=1)&& /* not its own gate, stable, shrine or altar (owner, Dec 15) */ !t.prop&&!t.tree.chapel&&!t.tree.shrub&&f.x>=t.b[0]+6&&f.x<=t.b[2]-6&&f.y>=t.b[1]+6&&f.y<=t.y-4&&t.y>f.y+6&&flameUnderPic(f,t));
+// OLD1 (owner, Dec 20: the crooked lanterns read unlit): the box above is rough, so a big new tree or bush standing just in front
+// hid a flame its leaves never touch. Only hide one when the tree's picture really covers the flame's spot.
+function flameUnderPic(f,t){const c=t.tree.c;if(!c||!c.width||typeof furMask!=='function')return true;const M=furMask(c),h=M.a.length/M.w;
+  return [[0,-1],[0,-3],[1,-2],[-1,-2]].some(([dx,dy])=>{const u=Math.round(f.x+dx-t.px),v=Math.round(f.y+dy-t.py);return u>=0&&v>=0&&u<M.w&&v<h&&M.a[v*M.w+u]})}
 // Which side of a flame are you on? (FL1; owner's screenshot, Dec 15: the campfire burning on his Monk's stomach.) A flame must
 // agree with the thing it burns on. If that thing is in the depth sort, the flame takes its exact line: you cover both or neither.
 // If it's painted on the ground (campfires, braziers, some candles), you always cover it, so the flame's line is its own foot, less

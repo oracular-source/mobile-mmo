@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 20',items:[
+    'The crooked lanterns in Wolfwood and by Gnawbone\'s sinkhole are lit again: a tree standing in front was hiding their flame. Their glow is brighter too.',
     'Class balance: the classes are now much closer in how fast they kill. Pure damage classes (Wizard, Rogue, Ranger, Monk) kill fastest, hybrids a little slower, tanks and the Cleric slower but hard to kill. Ranger (+55%) and Shadow Knight (+32%) hit much harder; Rogue, Wizard and Magician a little harder; Bard, Shaman and Enchanter a little softer; Warrior 12% softer. Heals and songs are unchanged.',
     'Wizard: a bigger mana bar (25% more), so a long boss fight like Old Gnawbone doesn\'t leave you dry.',
     'Campfires got a love pass: four different fire pits (a stone ring, a low pit, river stones and an old mossy pit) with livelier flames, at the crossroads, the chapel camp, Town 1 and the Wolfwood hunters\' camp, where the stew pot now hangs on three long sticks clear of the fire.',
