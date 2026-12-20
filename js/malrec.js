@@ -55,9 +55,9 @@ function malPaintIm(m,im,x,y,back){const X=Math.round(x)+im.box[0],Y=Math.round(
 IMG.malrec=m8Im(MALREC8.still.rows);
 MOB_POSE_IMG.malrec={t:MOB_POSES.malrec.t};MOB_CAST_IMG.malrec={};['bolt','heal','wake','wakeheal','sweep','zap'].forEach(k=>MOB_CAST_IMG.malrec[k]={h:[],r:[],rt:[]}); // the names only (sounds and multiplayer tells): malrecFrame draws the poses
 /* His death. NOT DRAFTED YET (a gap for the owner to review): the owner's Dec 16 death on the new body. His threads are cut,
-   he drops to the floor, the four sleeves fall limp, the empty robe caves in from the top and the hood rides down onto the
-   pile; the eye leaves the hood on frame eyeI (js/malrec_finale.js takes it from there at MALREC_AT.eyeOut, MALREC_AT.eyeOutT
+   he drops to the floor, the four sleeves fall limp, the empty robe caves in from the top and the hood rides straight down onto the
+   pile, opening to the front (owner, Dec 19: the souls come up out of it, MALREC_AT.hoodOut); the eye leaves the hood on frame eyeI (js/malrec_finale.js takes it from there at MALREC_AT.eyeOut, MALREC_AT.eyeOutT
    seconds in). Same frame times as before, so the finale's timing is unchanged. */
-const MALREC_AT=(()=>{const D=MALREC8.death;return{eyeOut:[D.eyeOut[0],D.eyeOut[1]-1],eyeOutT:D.ms.slice(0,D.eyeI).reduce((a,b)=>a+b,0)/1000}})();
+const MALREC_AT=(()=>{const D=MALREC8.death;return{eyeOut:[D.eyeOut[0],D.eyeOut[1]-1],hoodOut:D.hoodOut?[D.hoodOut[0],D.hoodOut[1]]:[0,-10],eyeOutT:D.ms.slice(0,D.eyeI).reduce((a,b)=>a+b,0)/1000}})();
 MOB_DEATH_IMG.malrec=(()=>{const D=MALREC8.death,B=D.box,f=[D.rows].concat(D.p.map(P=>m8Apply(D.rows,P))).map(r=>({im:m8Im(r),ax:-B[0],by:B[1]+B[3]-1}));
   return{t:D.ms.map(ms=>ms/1000),hold:1,fade:0,stay:1,f:f}})();

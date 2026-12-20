@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 19',items:[
+    'Dungeon 1: when Brother Iris falls, his hood drops straight onto his robes and the two souls rise out of it; his eye stares ahead, then looks left and right as they come out.',
     'Dungeon 1: the empty robes the bosses leave behind now lie on the floor, so you walk over them instead of them covering you; the Bellringer\'s fallen bell still stands, and you can step behind it.',
     'Your damage numbers read at a glance: a normal hit is a small white number, a crit a big one, and when your main attack\'s extra kicks in (Thornlash on a tangled or rooted enemy, the Ranger at range, the Bard\'s third note and the rest) the number turns orange. The ROOTED word is gone.',
     'Dungeon 1\'s boss has his real name now: Brother Iris.',

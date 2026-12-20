@@ -30,7 +30,10 @@ function finShape(m){const I=finImgs(),k=m.def.img;if(I.shape[k])return I.shape[
 // A boss coming back: its soul leaves Malrec's body (bx,by; his robes) and flies to the boss. Returns how long the boss
 // stays hidden (until the shape is whole), for world.js (m.rising), the same with or without looks (the sim).
 function finSoul(m,kind,bx,by){const N=MFN.soul,lag=N.lag[kind]||0;
-  if(!logMute)MFIN.souls.push({m:m,kind:kind,x0:bx,y0:by-10,t:-lag,z:zoneId,sx:bx,sy:by});
+  // Owner, Dec 19 22:17: they come up out of his fallen hood's opening (it lands upright on the pile, MALREC_AT.hoodOut),
+  // the hole the eye left by; was 10 px up from the robes' foot.
+  const H=typeof MALREC_AT!=='undefined'?MALREC_AT.hoodOut:[0,-10];
+  if(!logMute)MFIN.souls.push({m:m,kind:kind,x0:bx+H[0],y0:by+H[1],t:-lag,z:zoneId,sx:bx,sy:by});
   return N.solid+lag}
 const finEase=u=>u<0?0:u>1?1:u*u*(3-2*u);
 // Where a soul is at time t (fly: an arc up and over, out to the boss's middle).
@@ -70,8 +73,9 @@ function finSoulDraw(s){const N=MFN.soul;if(s.t<N.wrap)return;const m=s.m,S=finS
 // His death order (owner, Dec 16; replaces the kneeling one of Nov 30): the robes fall in one go; part way down the eye slips
 // out of the hood and stays up where it was, growing, as the cloth drops away under it; once the pile lies still the two souls
 // rise out of it. The bosses still turn solid at 3.0 s (MFN.soul.solid unchanged, so the fight and the sim are the same).
-const MDEATH_OPT={soul:{out:1.45,fly:1.72,wrap:2.35},grow:0.3,rise:1.6,pop:1,about:[[0.3,-1,0],[0.55,-1,0],[0.8,1,0],[1.05,1,0],[1.25,0,1]]}; // his death's own frame times: MOB_DEATH_IMG.malrec in js/malrec.js
-// about: out of the hood it looks round the room first (owner, Dec 17): until each time, the way it looks [left/right, down].
+const MDEATH_OPT={soul:{out:1.45,fly:1.72,wrap:2.35},grow:0.3,rise:1.6,pop:1}; // his death's own frame times: MOB_DEATH_IMG.malrec in js/malrec.js
+// Out of the hood it stares straight ahead (owner, Dec 19 22:17: it looked round too much before the souls came out; was a
+// look round the room, Dec 17), and only once the souls come out of the hood does it look left, then right (MFIN_SUM).
 let MFN_GROW=0.8,MFN_RISE=MFN.eye.rise;
 (function mdeathWire(){const O=MDEATH_OPT;Object.assign(MFN.soul,O.soul);MFN_GROW=O.grow;MFN_RISE=O.rise})();
 function finEyeStart(x,y){if(logMute)return;const E=MFN.eye;
@@ -104,18 +108,19 @@ function finEyeTarget(e){let best=null,bd=1e9;[player].concat(typeof peersHere==
 // back left at the Bellringer at the end; it should end looking straight at you and hold).
 const MFIN_SUM={look:[3,1],lean:1,first:0.4,back:0.4,min:0.3,side:16,hold:3};
 function finEyeSummon(e,dt){const N=MFN.soul;
-  if(!e.sum){if(e.sumDone||e.flee||e.t<(e.grow?MDEATH_OPT.about[4][0]:0.35))return null;e.sumDone=1;
-    const S=MFIN.souls.filter(s=>s.z===zoneId&&s.t<N.wrap&&!s.m.dead).sort((a,b)=>(a.kind==='bell'?0:1)-(b.kind==='bell'?0:1));if(!S.length)return null;
-    const left=Math.max(...S.map(s=>N.wrap-s.t)),h=Math.max(MFIN_SUM.min,(left-MFIN_SUM.first)/S.length);
-    // the queue: you, each soul once (Bellringer first), you again
-    const q=[{p:1,hold:MFIN_SUM.first}].concat(S.map(s=>({s:s,hold:h})),[{p:1,hold:MFIN_SUM.back}]);
-    e.sum={q:q,i:0,t:0}}
+  if(!e.sum){if(e.sumDone||e.flee||e.t<(e.grow?0:0.35))return null;
+    const S=MFIN.souls.filter(s=>s.z===zoneId&&s.t<N.wrap&&!s.m.dead);if(!S.length){if(!e.grow)e.sumDone=1;return null}
+    // Owner, Dec 19 22:17: it stares ahead until the souls come out of the hood, then looks left, then right (as you see it on
+    // screen: its own right, then its left), then back at you. Was: you, each soul's boss, you (Dec 6).
+    if(!S.some(s=>s.t>=N.out))return null;e.sumDone=1;
+    const left=Math.max(...S.map(s=>N.wrap-s.t)),h=Math.max(MFIN_SUM.min,left/2);
+    e.sum={q:[{d:-1,hold:h},{d:1,hold:h},{p:1,hold:MFIN_SUM.back}],i:0,t:0}}
   const m=e.sum;m.t+=dt;if(m.t>=m.q[m.i].hold){m.t-=m.q[m.i].hold;m.i++}
   // Done: hand over to the everyday tracking (the nearest player) and hold there. Clear any glance left from before the
   // summon too: one picked while it was still growing out of the hood sat frozen through the summon and then played
   // (usually at the Bellringer), which was the stray look left the owner saw.
   if(m.i>=m.q.length||e.flee){e.sum=null;e.gl=null;e.calm=MFIN_SUM.hold;return null}
-  const it=m.q[m.i];if(it.p){const tg=finEyeTarget(e);return tg?{x:tg.x,y:tg.y-8}:{x:e.x,y:e.y+20}}
+  const it=m.q[m.i];if(it.d)return{x:e.x+it.d*40,y:e.y};if(it.p){const tg=finEyeTarget(e);return tg?{x:tg.x,y:tg.y-8}:{x:e.x,y:e.y+20}}
   // It looks at the boss the soul is becoming, or at the soul itself once it's out to the side: while a soul is still
   // rising from the robes it is right under the eye, and looking there would centre the iris and lose the left/right read.
   const s=it.s,b=s.m,im=IMG[b.def.img]||{h:24},bp={x:b.x,y:b.y-im.h*0.45};
@@ -141,7 +146,7 @@ function finEyeTick(dt){const e=MFIN.eye;if(!e)return;if(e.z!==zoneId){MFIN.eye=
   if(at){const dx=at.x-e.x,dy=at.y-e.y,d=Math.hypot(dx,dy)||1;lx0=Math.round(dx/d*lk[0]*Math.min(1,d/20));ly0=Math.round(dy/d*lk[1]*Math.min(1,d/12));
     if(sum){lx0=Math.round(Math.max(-1,Math.min(1,dx/20))*lk[0]); // summoning: the full sideways look, not shortened by how far below the boss is
       if(Math.abs(dx)>8)e.lean=dx<0?-MFIN_SUM.lean:MFIN_SUM.lean}}
-  if(e.grow&&!sum&&!e.sumDone){const a=MDEATH_OPT.about.find(q=>e.t<q[0]);if(a){lx0=a[1]*3;ly0=a[2];e.lean=a[1]}}
+  if(e.grow&&!sum&&!e.sumDone){lx0=0;ly0=0;e.lean=0} // out of his hood: a straight stare until the souls come out
   e.look.x=lx0;e.look.y=ly0;
   // Blinks: a quick lid down and up every few seconds, sometimes twice.
   if(e.blinkT>0)e.blinkT-=dt;else{e.blinkAt-=dt;if(e.blinkAt<=0){e.blinkT=E.blinkDur;e.blinkAt=Math.random()<E.double?E.blinkDur+0.12:fr(E.blink[0],E.blink[1])}}

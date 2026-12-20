@@ -169,11 +169,13 @@ def ease(u): u = max(0., min(1., u)); return u * u * (3 - 2 * u)
 
 def death_frame(i):
     """Threads cut: he drops the 8 px to the floor, the four sleeves fall limp, then the empty robe caves in from the top
-    (the hem keeps its rows and spreads) and the hood rides down on it and tips over onto the pile."""
+    (the hem keeps its rows and spreads) and the hood rides straight down on it, landing upright on the pile, opening to the front (owner, Dec 19)."""
     u = i / (DEATH_N - 1)
     drop = round(A.LIFT * min(1., (u / .28)) ** 2)
     fall = ease(u / .5)
-    cave = ease((u - .3) / .65); tip = ease((u - .62) / .38)
+    cave = ease((u - .3) / .65)
+    tip = 0   # owner, Dec 19 22:17: the hood falls straight down onto the pile, its opening still facing you, so the two
+              # souls come up out of it (was: tipped over to his left, ease((u - .62) / .38))
     b = A.body(0, 0, 0)
     if i >= EYE_I:
         for (x, r) in list(b):
@@ -289,7 +291,7 @@ def build():
     dfr = [death_frame(i) for i in range(DEATH_N)]
     DB = box_of([f for f, _ in dfr]); drows = canvas(dfr[0][0], DB)
     d['death'] = {'box': DB, 'rows': drows, 'p': [patches(drows, canvas(f, DB)) for f, _ in dfr[1:]], 'ms': DEATH_MS,
-                  'eyeI': EYE_I, 'eyeOut': list(dfr[EYE_I][1])}
+                  'eyeI': EYE_I, 'eyeOut': list(dfr[EYE_I][1]), 'hoodOut': list(dfr[-1][1])}  # hoodOut: the hood's opening where it lies (the souls rise out of it)
     # his standing picture without threads, down to the floor: portraits, the name's height and the target ring go by it
     still = figure(0, threads=False)
     PB = box_of([still, {(0, 0): 'k'}]); d['still'] = {'box': PB, 'rows': canvas(still, PB)}
