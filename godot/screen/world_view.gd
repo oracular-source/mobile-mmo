@@ -56,11 +56,20 @@ func _sprite(tex: Texture2D) -> Sprite2D:
 
 func _add_things(dir: String) -> void:
 	var cache := {}
+	# One sheet for every thing picture (tools/godot_pack_atlas.py): trees next to each other then share one draw call.
+	var sheet: Texture2D = load(dir + "things_atlas.png") if ResourceLoader.exists(dir + "things_atlas.png") else null
 	for t: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(dir + "things.json")):
 		var s := Sprite2D.new()
 		var img: String = t["img"]
 		if not cache.has(img):
-			cache[img] = load(dir + img)
+			if sheet and t.has("atlas"):
+				var at := AtlasTexture.new()
+				at.atlas = sheet
+				var r: Array = t["atlas"]
+				at.region = Rect2(r[0], r[1], r[2], r[3])
+				cache[img] = at
+			else:
+				cache[img] = load(dir + img)
 		s.texture = cache[img]
 		s.centered = false
 		# Sorted by sort_y; +0.5 so a character standing exactly on sort_y is drawn behind it (the web game's tie rule).
