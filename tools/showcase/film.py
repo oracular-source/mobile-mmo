@@ -436,6 +436,10 @@ for _k,(_a,_t,_x,_y,_l) in {'sackx':('crossroads','boar',25,33.6,'sqw'),'sackg':
     "P.x=cx;P.y=by-18;P.dir=-1;P.tx=null;W.preAct=()=>{pillars.length=0;parts.length=0};W.pre=45;W.focus={x:cx,y:by-10+(%s)};W.crop=[176,72];W.n=96;W.god=1;"
     "if(/sackwide/.test(location.search)){W.crop=[290,200];W.n=1}")%(_x,_y,_LAY[_l],_t,'8' if _l[:2]=='sq' else '0')
   AREA[_k]=_a;VIEW[_k]=(1200,900,1)
+# BOAR1 (Art 2, Dec 20): stills of the two closed Wolfwood caves and Gnawbone's den, for the boar cave pilot page.
+for _k,(_a,_x,_y) in {'cavehill':('wolfwood',9.5,15),'caveden':('wolfwood',28,5.5),'cavegnaw':('rat_tunnel',34.5,30)}.items():
+  SETUP[_k]="G.mobs.forEach(o=>o.dead=true);P.x=%s*16;P.y=%s*16+40;P.tx=null;W.focus={x:%s*16,y:%s*16};W.crop=[240,160];W.n=2;W.god=1;"%(_x,_y,_x,_y);AREA[_k]=_a
+
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:
