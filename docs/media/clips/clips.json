@@ -19352,7 +19352,34 @@
   "note": "The 5 drawn views at one scale with guide lines at the band, chin, belt and feet. Every class gets one of these before its views are drawn.",
   "answered": true
  },
- {},
+ {
+  "version": "v0.693",
+  "date": "2026-12-18",
+  "lane": "art2",
+  "tag": "Live: Zone 1 one-offs",
+  "for": [
+   "v0.693-ed1b-14.gif",
+   "v0.693-ed1b-11.gif",
+   "v0.693-ed1b-25.gif",
+   "v0.693-ed1b-26.gif",
+   "v0.693-ed1b-37.gif",
+   "v0.693-ed1b-38.gif",
+   "v0.693-ed1b-41.gif",
+   "v0.693-ed1b-42.gif",
+   "v0.693-ed1b-1.gif",
+   "v0.693-ed1b-4.gif",
+   "v0.693-ed1b-5.gif",
+   "v0.693-ed1b-69.gif",
+   "v0.693-ed1b-71.gif",
+   "v0.693-ed1b-72.gif",
+   "v0.693-ed1b-81.gif"
+  ],
+  "ask": [
+   "4. Any of these one-off fixes you don't like? Left for you to decide: the bank could also get a strongbox, a sign or a guard (new art); the stable horses already have their heads out over the stall doors, so tell me if they still don't read."
+  ],
+  "passed": true,
+  "answered": true
+ },
  {
   "file": "v0.462-snd-eye-lead.mp4",
   "title": "Demon chant: deep choir lead-in, then mix 1",
@@ -23568,7 +23595,33 @@
   "passed": true
  },
  {
-  "note": "The same fight as before with the new lurch on every swing: you walk round him and he turns and lunges at you from each side."
+  "note": "The same fight as before with the new lurch on every swing: you walk round him and he turns and lunges at you from each side.",
+  "version": "v0.693",
+  "date": "2026-12-18",
+  "lane": "art2",
+  "tag": "Live: Zone 1 one-offs",
+  "for": [
+   "v0.693-ed1b-14.gif",
+   "v0.693-ed1b-11.gif",
+   "v0.693-ed1b-25.gif",
+   "v0.693-ed1b-26.gif",
+   "v0.693-ed1b-37.gif",
+   "v0.693-ed1b-38.gif",
+   "v0.693-ed1b-41.gif",
+   "v0.693-ed1b-42.gif",
+   "v0.693-ed1b-1.gif",
+   "v0.693-ed1b-4.gif",
+   "v0.693-ed1b-5.gif",
+   "v0.693-ed1b-69.gif",
+   "v0.693-ed1b-71.gif",
+   "v0.693-ed1b-72.gif",
+   "v0.693-ed1b-81.gif"
+  ],
+  "ask": [
+   "4. Any of these one-off fixes you don't like? Left for you to decide: the bank could also get a strongbox, a sign or a guard (new art); the stable horses already have their heads out over the stall doors, so tell me if they still don't read."
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.750",
@@ -25777,7 +25830,10 @@
   "note": "The side view you passed, now from every side: front legs braced, dust sprayed ahead of him, then 2 s panting with his head low (your free hits).",
   "ask": [
    "1. Do the skid, panting and stun read in all 8 directions? My pick: yes, then he goes into the game (no fight yet, just his pictures ready)."
-  ]
+  ],
+  "passed": true,
+  "answered": true,
+  "reply": "Owner Dec 20 14:13: \"everything reads really well from all directions. I like A and B mix, but B is like way too rocky, but I do like a little more rocks. It's too symmetrical right now ... you can move the tree.\""
  },
  {
   "version": "v0.865",
@@ -25786,7 +25842,10 @@
   "lane": "art2",
   "file": "v0.865-boarboss-stun8.gif",
   "title": "DRAFT: Boar boss stunned, all 8 directions",
-  "note": "Head rocks back on the hit, then 3 s of splayed legs, a small sway and dimmed eyes. No stars, as passed."
+  "note": "Head rocks back on the hit, then 3 s of splayed legs, a small sway and dimmed eyes. No stars, as passed.",
+  "passed": true,
+  "answered": true,
+  "reply": "Owner Dec 20 14:13: \"everything reads really well from all directions. I like A and B mix, but B is like way too rocky, but I do like a little more rocks. It's too symmetrical right now ... you can move the tree.\""
  },
  {
   "version": "v0.865",
@@ -25799,7 +25858,10 @@
   "ask": [
    "2. Cave mouth: take A or B? My pick: A, it sits in the hillside like it belongs; B is taller than anything around it and its big blocks start to look built.",
    "3. The pine in front of the mouth (lower left) hides part of the boulder and path: move that one tree when I build it? My pick: yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true,
+  "reply": "Owner Dec 20 14:13: \"everything reads really well from all directions. I like A and B mix, but B is like way too rocky, but I do like a little more rocks. It's too symmetrical right now ... you can move the tree.\""
  },
  {
   "version": "v0.865",
@@ -25808,7 +25870,10 @@
   "lane": "art2",
   "file": "v0.865-boarcave-mouth-close.png",
   "title": "Close-up: old den, take A, take B (4x, still)",
-  "note": "The three mouths on their own, enlarged 4x without the forest fog, so you can see every pixel."
+  "note": "The three mouths on their own, enlarged 4x without the forest fog, so you can see every pixel.",
+  "passed": true,
+  "answered": true,
+  "reply": "Owner Dec 20 14:13: \"everything reads really well from all directions. I like A and B mix, but B is like way too rocky, but I do like a little more rocks. It's too symmetrical right now ... you can move the tree.\""
  },
  {
   "version": "v0.868",
@@ -25848,5 +25913,38 @@
   "file": "v0.868-lamp-c.gif",
   "title": "DRAFT: lantern C, the crooked post",
   "note": "A leaning post with a rope-lashed splint, a bent arm tied on with rope, a squat lantern on a short chain with soot-stained glass and a dimmer glow."
+ },
+ {
+  "version": "v0.869",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "art2",
+  "file": "v0.869-boarcave-mouth2.gif",
+  "title": "DRAFT: Boar cave mouth round 2, filmed in Wolfwood (A for reference, then C, then D)",
+  "note": "Your mix: A's low hole in the hillside with a little more rock, now lopsided. C: a rock shoulder on the left, a slab leaning over the hole, plain hillside on the right. D: a rock shoulder on the right, a long slab toppled across the hole's top-left, a block lying on its side. The hole sits off-centre and the path curves in at an angle. The pine is moved; a second pine behind it was then in the way too, so it moved as well (both a couple of tiles west, among the other trees).",
+  "ask": [
+   "1. Cave mouth: C or D? My pick: D, the toppled slab makes it read most like a natural hole in a hill. Moving the second pine too is part of this: OK?"
+  ]
+ },
+ {
+  "version": "v0.869",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "art2",
+  "file": "v0.869-boarcave-mouth2-close.png",
+  "title": "Close-up: A, C, D on their own (4x, true pixels, no fog)",
+  "note": "The three mouths without the forest light, so you can see every pixel."
+ },
+ {
+  "version": "v0.869",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "art2",
+  "title": "The Boar boss fight: how tough (math, no sim yet)",
+  "note": "Today: Greyfang (level 11) 768 health; the Bellringer (15) 1020. You walk 34 px a second; sidestepping his 29 px-wide body takes about 1 s on a phone (0.6 s walking + 0.4 s to react). How it goes: he walks a bit slower than you and swings every 2 s; every so often he trots back ~4 tiles, paws the ground (his aim follows you, then a dust puff means it is LOCKED), and runs straight down that line. Hits you = charge damage. Misses = skids, open 2 s. Hits a pillar/wall = stunned 3 s. A gentler: 800 health, hits 32, charge 50, 1.4 s wind-up, charges every 12 s, ~35 s fight (bot), 0.44 s to spare on the dodge. B middle: 950 health, hits 36, charge 65 (about 40% of a Wizard), 1.2 s wind-up, every 9 s, ~45 s fight (slowest class ~80 s), 3-6 charges, 0.23 s to spare. C harder: 1100 health, hits 40, charge 85, 1.0 s wind-up, every 7 s, ~50 s fight; too short to dodge on a phone (0.93 s). Real play is maybe 1.5x the bot times. A whole visit (3 boars as separate pulls, then him) is 3-4 minutes, 5-6 for the slowest class.",
+  "ask": [
+   "2. How tough: A, B or C? My pick: B. It sits between Greyfang and the Bellringer, and dodging is the whole fight with a little time to spare on a phone.",
+   "3. Four small rules, all yes? (a) he aims his charge at you, never at your pet; (b) a stun or root during his wind-up cancels that charge, and he tries again 3 s later; (c) the 3 boars do not come back while you fight him; (d) the tusk that summons him drops 1 in 15 from every boar in Wolfwood, not just the 3 in the cave (from those 3 alone you would almost never get one). My pick: yes to all four."
+  ]
  }
 ]

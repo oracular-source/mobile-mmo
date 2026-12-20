@@ -35,6 +35,31 @@ split between leaning slabs; a cave in rocks with trees on top: roots over the l
     rock above it overhangs (a lintel with a dark underside), so the black isn't just a painted blob.
  2. Rocks read as rocks, not cobbles, by being few and big with clear planes; small chips only at the feet.
  3. A worn path that narrows into the opening pulls the eye in and says "walk here".
+ROUND 2 (owner, Dec 20 14:13: "I like A and B mix, but B is like way too rocky, but I do like a little more rocks. It's too
+symmetrical right now ... you can move the tree."):
+  python3 tools/boar_cave_mouth.py --round2   -> docs/media/clips/v0.869-boarcave-mouth2.gif (A, C, D in Wolfwood, 4x)
+                                                 and v0.869-boarcave-mouth2-close.png (A, C, D at 4x on flat needles, no fog)
+  C  "shoulder left": A's hillside hole moved left of centre under a stepped broken shoulder (a low front block walling the
+     hole's left side, a taller one behind and further out, moss spilling down it) on the LEFT only; the lintel is one slab
+     leaning down to the right; the right side is plain hillside, earth face and roots with one squat half-buried boulder;
+     fallen chunks only at the shoulder's foot; the path bends in from the lower right.
+  D  "shoulder right, toppled slab": the hole right of centre against a stepped shoulder on the RIGHT; no lintel: a long
+     slab has toppled and leans across the hole's top-left, foot in the needles; the left is open hillside with one low
+     block fallen on its side; the path bends in from the lower left.
+  Recipe changes from A: (1) the hill is lopsided (crest off-centre, steeper on the shoulder side, its earth face tilted and
+  steeper on one side: hill()); (2) rock on one side only, built as a stepped pair (front block low, back block taller and
+  set further out, overlapping so it reads as one broken mass, never stacked on top) plus moss_drape() tongues over its
+  ledge; the other side stays hillside with one small boulder; (3) the path curves in at an angle (path_bent(): the middle
+  line bends sideways with the square of the distance), hole and lit floor off-centre (dark_hole lit_x).
+  THE TREE (film only, js/ untouched): two firs stood in front of the mouth's lower-left, both 'F' letters in
+  js/data/maps/wolfwood.js `tiles` (row 0 = the line after "tiles: ["):
+    - row 9 (file line 29 today, starting 'FFnnnnnFFFFnnnnnFFnnnFFFnFnvnktvF...'), column 25: its crown hid A's left boulder and the
+      mouth. Change that 'F' to 'n' and put the tree at row 10, column 22 (that letter is 'n' now: change it to 'F').
+    - row 10 (file line 30 today, starting 'FFFnFnnnnnnnnnnnnnnFfnnnFnFknvkkk...'), column 26: the one right behind it; once the first
+      went, its crown hid the shoulder's foot and the bottom of the path. Change that 'F' to 'n' and put it at row 11,
+      column 22 (now 'n': change it to 'F').
+    Both new spots are on the needles west of the den, in the existing tree cluster there (no prop, mob, track or road on
+    them; wolf_tracks 24 11 stays clear), and their crowns end left of the picture (world x < 400). TREE_MOVE below.
 """
 import asyncio, math, os, sys, json
 from PIL import Image
@@ -345,11 +370,135 @@ def take_b():
     return P
 
 
+# ---------------- round 2 (owner, Dec 20 14:13): A and B mixed, A's hillside hole with a bit of B's rock, NOT symmetrical ----------------
+def path_bent(P, x_top, y_top, w_top, y_bot, w_bot, s, bend):
+    """The worn path, curving in at an angle: its middle line bends sideways by `bend` px at the bottom (a curve, not a
+    straight ramp), so the way in comes from one side. Same clumps, ragged edges and hoof prints as path()."""
+    off = lambda y: bend * ((y - y_top) / max(1, y_bot - y_top)) ** 2
+    for y in range(y_top, y_bot + 1):
+        t = (y - y_top) / max(1, y_bot - y_top)
+        hw = (w_top + (w_bot - w_top) * t) / 2; cx = x_top + off(y)
+        for x in range(int(cx - hw - 3), int(cx + hw + 4)):
+            d = abs(x + 0.5 - cx) - hw + (ah(x // 2, y // 2, s) - 0.5) * 3
+            if y > y_bot - 4: d += (y - (y_bot - 4)) * 0.9
+            if d > 1: continue
+            if d > 0:
+                if ah(x, y, s + 1) < 0.5: P.put(x, y, C['pathDk'])
+                continue
+            c = C['path'] if ah(x // 2, y // 2, s + 2) < 0.7 else C['pathDk']
+            if abs(x + 0.5 - cx) < hw * 0.35 and ah(x // 2, y // 2, s + 3) < 0.45: c = C['pathHi']
+            if ah(x, y, s + 4) < 0.03: c = C['needleHi']
+            P.put(x, y, c)
+    for i in range(3):
+        y = y_top + 4 + int(ah(i, 1, s + 5) * (y_bot - y_top - 8)); x = int(x_top + off(y) + (ah(i, 2, s + 5) - 0.5) * (w_top + 2))
+        P.put(x, y, C['pathHi']); P.put(x, y + 1, C['mudDk'])
+    for i in range(3):
+        y = y_top + 3 + i * 4; x = int(x_top + off(y) + (-3 if i % 2 else 2))
+        for dx in (0, 2):
+            P.put(x + dx, y, C['mudDk']); P.put(x + dx, y + 1, C['mudDk']); P.put(x + dx, y + 2, C['pathHi'])
+
+def hill(P, s, peak, left_w, right_w, rise, face_c, face_l, face_r, face_y, x0, x1, tilt=0.0):
+    """A lopsided hump of hillside: its crest sits off-centre and falls away faster on one side; the earth face under the
+    lip is tilted (`tilt` px per px) and steeper on one side, so nothing mirrors."""
+    def hump(x):
+        w = left_w if x < peak else right_w
+        if abs(x - peak) > w: return None
+        return -rise + (rise + 24) * ((x - peak) / w) ** 2 + (ah(x // 4, 0, s) - 0.5) * 2.5
+    def face_top(x):
+        if not (x0 <= x <= x1): return None
+        k = face_l if x < face_c else face_r
+        return face_y + abs(x - face_c) * k + (x - face_c) * tilt + (ah(x // 3, 5, s) - 0.5) * 2.5
+    for x in range(peak - left_w, peak + right_w):  # soft shadow thrown to the right
+        if hump(x) is not None and x > peak - 4: P.put(x + 3, 32, (0, 0, 0), 70); P.put(x + 3, 33, (0, 0, 0), 40)
+    ground_lump(P, peak - left_w, peak + right_w, hump, 33, s)
+    earth_face(P, x0, x1, face_top, 31, s + 10)
+    for x in range(x0, x1 + 1):
+        t = face_top(x)
+        if t is not None: P.put(x, int(t) - 1, C['mossTop'] if ah(x, 1, s + 11) < 0.5 else C['needleHi']); P.put(x, int(t), C['earth'])
+    return face_top
+
+def moss_drape(P, x0, x1, y0, depth, s):
+    """Moss spilling over a ledge and down a rock's front in uneven tongues (only over rock that's already drawn)."""
+    for x in range(x0, x1 + 1):
+        d = int(depth * ah(x // 2, 3, s))
+        for y in range(y0, y0 + d):
+            c = P.get(x, y)
+            if c is None or c[:3] == C['out'] or c[3] < 255: continue
+            P.put(x, y, C['moss'] if y < y0 + d - 1 else C['mossDk'])
+
+def take_c():
+    """C  "shoulder left": the hole sits left of centre under a broken rock shoulder that rises on its LEFT only; the lintel
+    is a slab leaning down to the right; the right side is just hillside with one squat half-buried boulder; the path
+    curves in from the lower right."""
+    P = Pic(); s = 700
+    hill(P, s, peak=14, left_w=32, right_w=56, rise=11, face_c=25, face_l=0.5, face_r=0.28, face_y=6, x0=-2, x1=62, tilt=0.06)
+    roots_hang(P, [(42, 9, 5), (47, 10, 3), (53, 10, 4), (57, 12, 2)])
+    hole = [(12, 31), (11, 24), (13, 17), (18, 13), (24, 11), (30, 13), (35, 17), (38, 23), (39, 31)]
+    dark_hole(P, hole, 31, s + 20, lit_x=24)
+    path_bent(P, 25, 31, 15, 47, 24, s + 30, bend=16)
+    # the shoulder: a back block set into the hill, a front block that walls the hole's left side (stepped, broken)
+    rock(P, -5, 20, 10, 22, s + 1, pts=[(-13, 20), (-14, 9), (-11, 0), (-4, -3), (3, -1), (6, 6), (5, 20)], ridge_f=0.62,
+         split_f=0.45, moss=0.45, shadow=False, chips=False, cracks=1)
+    rock(P, 3, 32, 10, 19, s + 2, pts=[(-7, 32), (-8, 24), (-4, 16), (4, 13), (10, 14), (14, 19), (13.6, 24), (12, 31)],
+         ridge_f=0.6, split_f=0.5, moss=0.3, lean=0.1, cracks=1)
+    moss_drape(P, -14, 2, 2, 4, s + 40)
+    # the lintel: one slab leaning down to the right, its left end resting on the shoulder
+    rock(P, 26, 17, 13, 10, s + 3, pts=[(11, 16), (11, 11), (17, 7), (28, 6), (37, 10), (41, 15), (39, 19), (31, 16), (21, 14)],
+         ridge_f=0.6, split_f=0.5, moss=0.35, shadow=False, chips=False, underside=True, cracks=1, lean=0.3)
+    roots_hang(P, [(23, 14, 4), (33, 17, 2)])
+    # right side: hillside, one squat half-buried boulder well off the hole, a pebble beside it
+    rock(P, 51, 31, 7, 8, s + 4, pts=[(44, 31), (44, 27), (47, 24), (54, 23), (58, 26), (58, 31)], ridge_f=0.55, moss=0.2, cracks=1)
+    rock(P, 62, 34, 3, 3, s + 5, shape=3, chips=False, cracks=0)
+    # fallen chunks at the shoulder's foot (bigger near it, smaller further out)
+    rock(P, -3, 39, 5, 5, s + 6, pts=[(-8, 39), (-8, 36), (-5, 34), (0, 34), (2, 37), (1, 39)], ridge_f=0.5, chips=False, cracks=0)
+    rock(P, 7, 37, 3, 4, s + 7, shape=1, chips=False, cracks=0)
+    rock(P, 46, 2, 4, 4, s + 8, shape=1, moss=0.3, chips=False, cracks=0)    # half-buried up on the hill, right of the crest
+    for (x, y, b) in [(15, -6, False), (30, 3, True), (40, 31, False), (60, 30, True), (66, 31, False), (-12, 35, False)]: fern(P, x, y, s + x, b)
+    return P
+
+def take_d():
+    """D  "shoulder right, toppled slab": the hole sits right of centre against a broken rock shoulder on its RIGHT; instead
+    of a lintel, a long slab has toppled and leans across the hole's top-left, its foot in the needles; the left is open
+    hillside with a low fallen block; the path curves in from the lower left."""
+    P = Pic(); s = 900
+    hill(P, s, peak=48, left_w=56, right_w=30, rise=10, face_c=38, face_l=0.26, face_r=0.5, face_y=8, x0=2, x1=66, tilt=-0.05)
+    roots_hang(P, [(5, 12, 3), (9, 11, 5), (14, 12, 2)])
+    hole = [(25, 31), (24, 26), (27, 20), (32, 16), (38, 14), (43, 15), (47, 19), (49, 25), (48, 31)]
+    dark_hole(P, hole, 31, s + 20, lit_x=38)
+    path_bent(P, 37, 31, 14, 47, 24, s + 30, bend=-15)
+    # the shoulder on the right: back block peeking over, front block walling the hole's right side
+    rock(P, 68, 22, 9, 23, s + 1, pts=[(59, 22), (58, 10), (61, 1), (68, -2), (75, 2), (78, 11), (77, 22)], ridge_f=0.62,
+         split_f=0.35, moss=0.4, shadow=False, chips=False, cracks=1)
+    rock(P, 57, 32, 9, 19, s + 2, pts=[(48.6, 32), (49, 25), (47, 18), (51, 14), (58, 13), (64, 16), (67, 23), (66, 32)],
+         ridge_f=0.62, split_f=0.35, moss=0.3, lean=0.1, cracks=2)
+    moss_drape(P, 60, 76, 3, 4, s + 40)
+    # the toppled slab: long, leaning down to the left across the hole's top-left, its foot planted in the needles
+    rock(P, 28, 22, 18, 10, s + 3, pts=[(9, 25), (9, 21), (13, 17), (27, 12), (41, 9), (49, 11), (50, 15), (37, 17), (24, 21), (16, 25)],
+         ridge_f=0.55, split_f=0.75, moss=0.3, shadow=False, chips=False, underside=True, cracks=2, lean=0.1)
+    roots_hang(P, [(41, 16, 3)])
+    # left: a low block that fell on its side, and chunks; the right foot gets one small chunk by the shoulder
+    rock(P, 4, 36, 9, 7, s + 4, pts=[(-6, 36), (-6, 32), (-2, 29), (10, 28), (14, 31), (13, 36)], ridge_f=0.6, moss=0.25, cracks=1)
+    rock(P, 18, 38, 2, 3, s + 5, shape=3, chips=False, cracks=0)
+    rock(P, 64, 37, 4, 4, s + 6, shape=0, chips=False, cracks=0)
+    rock(P, 18, 1, 4, 4, s + 7, shape=2, moss=0.3, chips=False, cracks=0)   # half-buried up on the hill, left of the crest
+    for (x, y, b) in [(-8, 30, True), (2, 27, False), (22, 33, False), (52, 34, True), (30, 2, False), (44, -4, False)]: fern(P, x, y, s + x, b)
+    return P
+
 # ---------------- filming in the real game ----------------
 BOX = (26 * T - 56, 4 * T - 46, 176, 140)           # world px: x, y, w, h (11 x ~9 tiles round the den)
 HERO = (26 * T + 54, 4 * T + 50)                     # the hero stands just right of the path, below the mouth
 
-async def film(takes):
+def map_with(edits):
+    """js/data/maps/wolfwood.js as text with some tiles changed (in the page only; the real file isn't touched).
+    edits = [(tile x, tile y, new letter)]; the tile rows start on the line after 'tiles: ['."""
+    lines = open(os.path.join(ROOT, 'js/data/maps/wolfwood.js'), encoding='utf-8').read().split('\n')
+    r0 = next(i for i, l in enumerate(lines) if l.strip().startswith('tiles: [')) + 1
+    for (x, y, ch) in edits:
+        l = lines[r0 + y]; q = l.index("'") + 1 + x
+        lines[r0 + y] = l[:q] + ch + l[q + 1:]
+    return '\n'.join(lines)
+
+async def film(takes, edits=(), hero=HERO):
     from playwright.async_api import async_playwright
     shots = []
     async with async_playwright() as p:
@@ -364,13 +513,17 @@ async def film(takes):
                     body = open(os.path.join(ROOT, 'js/area.js'), encoding='utf-8').read() + hook
                     await r.fulfill(status=200, content_type='application/javascript', body=body)
                 await pg.route('**/js/area.js*', route)
+            if edits:
+                async def mroute(r, *_, body=map_with(edits)):
+                    await r.fulfill(status=200, content_type='application/javascript', body=body)
+                await pg.route('**/js/data/maps/wolfwood.js*', mroute)
             await pg.goto('file://' + ROOT + '/index.html?debug&film&area=wolfwood')
             await pg.wait_for_timeout(1500)
             try: await pg.click('text=Play', timeout=1500)
             except Exception: pass
             await pg.wait_for_timeout(1200)
             await pg.evaluate('([x,y])=>{const P=__game.player;P.x=x;P.y=y;P.tx=null;__game.mobs.length=0;'
-                              'document.querySelectorAll("body *").forEach(e=>e.style.visibility="hidden");document.getElementById("c").style.visibility="visible"}', list(HERO))
+                              'document.querySelectorAll("body *").forEach(e=>e.style.visibility="hidden");document.getElementById("c").style.visibility="visible"}', list(hero))
             await pg.wait_for_timeout(1500)
             info = await pg.evaluate('()=>{const c=document.getElementById("c");const r=c.getBoundingClientRect();'
                                      'return {camX:camX,camY:camY,S:S,l:r.left,t:r.top,cw:c.width,rw:r.width}}')
@@ -390,6 +543,39 @@ async def film(takes):
     return shots
 
 LABELS = {'old': 'old den (cut)', 'a': 'A  rock-ringed hole', 'b': 'B  split in a rock face'}
+LABELS2 = {'a': 'A  (round one)', 'c': 'C  shoulder left', 'd': 'D  shoulder right  toppled slab'}
+# Round 2: the fir whose crown hid A's left boulder and the path ('F' at tile 25,9 of wolfwood.js) moves to tile 22,10.
+TREE_MOVE = [(25, 9, 'n'), (22, 10, 'F'), (26, 10, 'n'), (22, 11, 'F')]
+HERO2 = (26 * T + 74, 4 * T + 58)                    # the hero stands off to the right, clear of both bent paths
+
+def gif_of(frames, path):
+    """One palette for all frames, no dithering, so every pixel stays the game's own colour."""
+    allpix = Image.new('RGB', (frames[0].width, frames[0].height * len(frames)))
+    for i, f in enumerate(frames): allpix.paste(f, (0, i * f.height))
+    pal = allpix.quantize(colors=255, method=Image.Quantize.MAXCOVERAGE, dither=Image.Dither.NONE)
+    q = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in frames]
+    q[0].save(path, save_all=True, append_images=q[1:], duration=1500, loop=0)
+
+def round2():
+    """Round 2: A (for reference), C, D filmed in Wolfwood with the tree moved, and a 4x close-up of the three on their own."""
+    takes = [('a', take_a()), ('c', take_c()), ('d', take_d())]
+    S = 4
+    # close-up: each picture at 4x on flat Wolfwood needles (no fog, no game light), caption under each
+    cw = PW * S; close = Image.new('RGB', ((cw + 4 * S) * 3 - 4 * S, (PH + 9) * S), (20, 18, 24))
+    for i, (name, P) in enumerate(takes):
+        im = P.image(); bg = Image.new('RGBA', im.size, C['needles'] + (255,)); bg.alpha_composite(im)
+        close.paste(bg.convert('RGB').resize((cw, PH * S), Image.NEAREST), (i * (cw + 4 * S), 0))
+        close.paste(label_bar(LABELS2[name].split('  toppled')[0], PW, S), (i * (cw + 4 * S), PH * S))
+    close.save(os.path.join(ROOT, 'docs/media/clips/v0.869-boarcave-mouth2-close.png'))
+    shots = asyncio.run(film(takes, TREE_MOVE, HERO2))
+    frames = []
+    for name, im in shots:
+        f = Image.new('RGB', (BOX[2] * S, (BOX[3] + 9) * S))
+        f.paste(im.resize((BOX[2] * S, BOX[3] * S), Image.NEAREST), (0, 0))
+        f.paste(label_bar(LABELS2[name], BOX[2], S), (0, BOX[3] * S))
+        f.save(os.path.join(OUT, 'frame2_%s.png' % name)); frames.append(f)
+    gif_of(frames, os.path.join(ROOT, 'docs/media/clips/v0.869-boarcave-mouth2.gif'))
+    print('round 2 written')
 
 def label_bar(text, w, scale):
     """A plain caption bar under the picture (never drawn on the game's pixels), in a 3x5 pixel font."""
@@ -413,6 +599,7 @@ def main():
     for name, P in takes:
         im = P.image(); im.save(os.path.join(OUT, 'take_%s.png' % name))
         im.resize((PW * 4, PH * 4), Image.NEAREST).save(os.path.join(OUT, 'take_%s_x4.png' % name))
+    if '--round2' in sys.argv: return round2()
     if '--film' not in sys.argv: print('pictures in', OUT); return
     shots = asyncio.run(film([('old', None)] + takes))
     S = 4; frames = []
