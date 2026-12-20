@@ -21,7 +21,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 
 ## Last shipped (newest first; last 15, older lines in `docs/archive.md`)
 - Sound Dec 20: the crypt's own song started: 4 new instruments and 3 one-minute samples to pick from (MUS12, showcase only)
-- Desk Dec 20: a full kit of Zone 1 pinks planned: the Boar boss drops boots, the Weeping Bride legs, Brother Tallow an off-hand (KIT1)
+- Desk Dec 20: a full kit of Zone 1 pinks planned: the Boar boss drops boots, the Weeping Bride legs, Brother Tallow an off-hand (KIT1); named rares come back on a 20-30 minute window instead of pure luck (RARE2)
 - Sound Dec 20: Dungeon 1's new song (Drowned nave, 4:55, ominous, its own instruments) in the game on both floors (MUS11, his OK)
 - Code Dec 20: monsters above your level are tougher for spells, DoTs and pets (10% less damage a level), melee unchanged (BAL2 step 7, his pick D); a training dummy in the sim (DUMMY1)
 - Desk Dec 20: Zone 1 plan settled with him: finish Zone 1, then Godot, then friends; the boar cave (BOAR1) and anonymous play stats (STATS1) carded
