@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 20',items:[
+    'Levelling up plays a little music-box climb with the confetti.',
+    'The crossroads songbirds chirp now (two different calls), now and then on their perches and when they fly off, instead of cawing like crows.',
     'The Ruined Chapel has a new song, Ash hymn: a slow, uneasy procession with its own new instruments (a breathy reed, a singing bowl, a soft harp and a wordless voice), nearly five minutes.',
     'The Ruined Chapel\'s cultists now turn and walk every way: the chanter, mender, summoner, deacon and Brother Tallow; the ashcaller walks with real steps.',
   ]},

@@ -331,6 +331,9 @@ Object.assign(AMB_SOUNDS,{
     {wave:'sawtooth',f0:722,f1:562,drop:0.25,dur:0.2,att:0.03,vol:0.12,bp:2300,q:3},
     {wave:'noise',bp:1400,q:1.8,dur:0.2,att:0.03,vol:0.2}]},
   // a crow's wings beating as it lifts off: four soft feathery whooshes, each a little weaker
+  // CHIRP1 (owner, Dec 20 00:34: "put both ... in there"): the crossroads songbirds pick one of the two at random
+  crit_chirp_a:{vol:0.065,rev:0.08,layers:[{wave:"sine",f0:2900,f1:3450,drop:0.045,dur:0.07,att:0.008,vol:0.5,lp:4500,vib:[24,30]},{wave:"sine",f0:3450,f1:3000,drop:0.03,dur:0.03,att:0.002,vol:0.25,lp:4500,at:0.05},{wave:"sine",f0:2800,f1:3350,drop:0.045,dur:0.07,att:0.008,vol:0.45,lp:4500,vib:[24,30],at:0.14},{wave:"sine",f0:3350,f1:2850,drop:0.03,dur:0.03,att:0.002,vol:0.22,lp:4500,at:0.19}]},
+  crit_chirp_b:{vol:0.058,rev:0.08,layers:[{wave:"sine",f0:2600,f1:3100,drop:0.2,dur:0.2,att:0.015,vol:0.42,lp:4500,vib:[26,140]},{wave:"sine",f0:3300,f1:2500,drop:0.09,dur:0.09,att:0.006,vol:0.4,lp:4500,at:0.24}]},
   crit_wings:{vol:0.36,rev:0.04,layers:[
     {wave:'noise',bp:750,bp1:460,fdur:0.08,q:0.9,dur:0.08,att:0.025,vol:0.5},
     {wave:'noise',bp:780,bp1:480,fdur:0.08,q:0.9,dur:0.08,att:0.025,vol:0.42,at:0.1},
@@ -602,6 +605,10 @@ const BUBBLES={every:[7,14],pair:0.2,near:72,greet:{n:2,gap:[0.5,1.4]}};
 const AMB_CRITTER={
   bubble_pop:{s:['crit_bubble'],range:7,max:3,win:1,pitch:[0.8,1.25],vol:[0.6,1]}, // marsh gas bubble pops (owner, Dec 14 17:02)
   crow:{s:['crit_caw','crit_wings'],at:[0,0.05],p:[1,0.8],delay:[0,0.35],range:14,max:4,win:0.8,pitch:[0.92,1.08]},
+  songbird_a:{s:['crit_chirp_a','crit_wings'],at:[0,0.05],p:[1,0.8],delay:[0,0.35],range:14,max:4,win:0.8,pitch:[0.92,1.08]}, // a songbird taking off (look>0 in js/crows.js)
+  songbird_b:{s:['crit_chirp_b','crit_wings'],at:[0,0.05],p:[1,0.8],delay:[0,0.35],range:14,max:4,win:0.8,pitch:[0.92,1.08]},
+  songsit_a:{s:['crit_chirp_a'],range:14,max:2,win:1,pitch:[0.94,1.06]}, // a songbird on its perch, now and then
+  songsit_b:{s:['crit_chirp_b'],range:14,max:2,win:1,pitch:[0.94,1.06]},
   frog_plop:{s:['crit_plop'],range:9,pitch:[0.85,1.15],vol:[0.6,1]}, // the frog lands in the water (owner, Dec 13 23:27)
   frog:{s:['crit_frog'],range:9,max:2,win:1,pitch:[0.9,1.12],vol:[0.6,1]},
   rabbit:{s:['crit_rustle','amb_ww_twig'],at:[0,0.08],p:[1,0.5],range:10,pitch:[0.9,1.1]},
@@ -763,7 +770,7 @@ const AMB_TIER={
   amb_rt_drip:'close',amb_d1_drip:'close',amb_gy_lap:'close',amb_d1_lap:'close',amb_rt_trickle:'close',amb_rt_clod:'close',crit_frog:'close',crit_plop:'close',crit_bubble:'close',
   crit_rustle:'close',amb_brook:'close',brook_d:'whisper',splash_in:'close',amb_ch_plop:'close',fish_out:'close',
   amb_d2_ember:'near',amb_d2_tick:'near',amb_chirp:'near',amb_ch_finch:'near',crit_hoof:'near',crit_clop:'near',
-  crit_caw:'near',amb_ww_twig:'near',tree_rustle:'near',amb_rt_scurry:'near',amb_cy_bones:'near',crit_bat:'near',amb_d2_whisper:'near',king_pop:'near',
+  crit_caw:'near',crit_chirp_a:'near',crit_chirp_b:'near',amb_ww_twig:'near',tree_rustle:'near',amb_rt_scurry:'near',amb_cy_bones:'near',crit_bat:'near',amb_d2_whisper:'near',king_pop:'near',
   king_seat:'near',dog_huff:'near',amb_d2_hiss:'near',
   amb_tw_anvil:'far',dog_bark:'far',amb_tw_horse:'far',amb_ww_owl:'far',amb_ch_bell:'far',amb_cy_pebble:'far',
   amb_gy_bell:'distant'};

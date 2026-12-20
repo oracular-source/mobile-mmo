@@ -9,6 +9,8 @@ const SFX_MASTER=2.4;               // live boost after the compressor, then a l
 const SFX_MODE=2;                   // ringing filters let little through, so their gain is scaled by Q times this
 const SFX_ROOM={len:0.25,lp:2500};  // the shared room echo: length in s, darkened above lp Hz (v0.260: shorter, owner found 0.4 too chamber-like)
 const SOUNDS={
+  // LVL1 (owner, Dec 20 00:34: "I like the music box climb"): three soft music-box notes climbing over a low bell, with the confetti
+  level_up:{vol:0.22,rev:0.14,layers:[{wave:"impulse",fix:0.41,hit:0.002,ring:0.55,modes:[[784,80,0.55,0.5],[786,80,0.5,0.35],[1568,80,0.22,0.12],[2352,80,0.1,0.04]]},{wave:"impulse",fix:0.41,hit:0.002,ring:0.55,at:0.12,p:1.26,modes:[[784,80,0.55,0.5],[786,80,0.5,0.35],[1568,80,0.22,0.12],[2352,80,0.1,0.04]]},{wave:"impulse",fix:0.41,hit:0.002,ring:0.6,at:0.24,p:1.4983,modes:[[784,80,0.9,0.5],[786,80,0.85,0.35],[1568,80,0.3,0.12],[2352,80,0.12,0.04]]},{wave:"impulse",fix:0.41,hit:0.003,ring:0.45,at:0.24,modes:[[392,60,1.2,0.35],[394,60,1.1,0.25],[784,60,0.6,0.1],[1082,60,0.4,0.06]]}]},
   // v0.260 (owner on v0.259: blade/blunt/fist too alike; crit ring good but too ringy; everything too echoey, "like a
   // chamber"): each weapon gets its own colour, room echo cut way down, crit rings shimmer (two close notes beating
   // against each other, "back and forth") instead of echoing.

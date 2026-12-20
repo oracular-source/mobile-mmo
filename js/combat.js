@@ -167,7 +167,7 @@ const need=L=>NEED[L]||NEED[NEED.length-1];
 function levelUps(){
   while(player.lvl<LEVEL_CAP&&player.xp>=need(player.lvl)){
     player.xp-=need(player.lvl);player.lvl++;player.hp=maxHP(player.lvl);player.mp=maxMP(player.lvl);
-    floatText(player.x,player.y-26,'LEVEL '+player.lvl+'!','#ffd27a',true);if(!logMute)confetti(null); // confetti over your head (PLAY2), in place of the old gold burst
+    floatText(player.x,player.y-26,'LEVEL '+player.lvl+'!','#ffd27a',true);if(!logMute){confetti(null);if(typeof sfx==='function')sfx('level_up')} // confetti over your head (PLAY2), in place of the old gold burst
     log('You have reached level '+player.lvl+'!','#ffd27a');
     const learned=AB.filter(a=>a.lvl===player.lvl);
     applyForks();syncBar(); // new spells go straight onto the next empty slot of the bar (owner, Nov 29)

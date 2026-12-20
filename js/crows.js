@@ -8,7 +8,7 @@
 const CROW_T={crouch:0.15,wait:[11,16],retry:[6,10],near:50,calm:72,cruise:88,beat:3.6,hard:5.4,land:0.62};
 const crowSeen=(x,y,m)=>x>camX-m&&x<camX+VW+m&&y>camY-m&&y<camY+VH+m; // m: game pixels past the screen's edge that still count
 const crowUp=c=>Math.max(0,c.hy-c.y)*0.75; // how high above its shadow a ground crow is (46 = too high for one)
-function crowSpook(A,c,led){c.st='crouch';c.t=0;c.spook=0;c.dir=c.x>player.x+4?1:c.x<player.x-4?-1:Math.random()<0.5?1:-1;c.again=0;ambCrit('crow',c);
+function crowSpook(A,c,led){c.st='crouch';c.t=0;c.spook=0;c.dir=c.x>player.x+4?1:c.x<player.x-4?-1:Math.random()<0.5?1:-1;c.again=0;ambCrit(c.look>0?(Math.random()<0.5?'songbird_a':'songbird_b'):'crow',c); // songbirds: one of the two chirps (CHIRP1)
   // where it heads: away from you and up, each on its own line; one that follows its neighbour climbs steeper
   const a=led?vr(0.62,0.85):vr(0.3,0.5);c.ax=Math.cos(a)*c.dir;c.ay=-Math.sin(a);c.lead=led?1:0;
   if(!led)A.crit.forEach(o=>{if(o!==c&&o.kind==='crow'&&o.st==='sit'&&!(o.spook>0)&&Math.hypot(o.x-c.x,o.y-c.y)<56)o.spook=vr(0.22,0.42)})} // its neighbour goes a beat later
@@ -24,6 +24,7 @@ function crowTick(A,c,dt,d,home){ // d, home: how far you are from it and from i
     A.crit.forEach(q=>{if(q!==c&&q.kind==='crow'&&q.st==='gone'&&Math.hypot(q.hx-c.hx,q.hy-c.hy)<56)q.wait=Math.max(q.wait,q.t+vr(0.7,1.7))});return} // its neighbour follows a beat later
   if(c.st==='sit'){if(!crowSeen(c.x,c.y,16))return;
     c.pk-=dt;if(c.pk<=0){c.pk=vr(0.8,3);if(Math.random()<0.5)c.dir*=-1;else c.peck=0.25}if(c.peck>0)c.peck-=dt;
+    if(c.look>0){if(c.ch==null)c.ch=vr(2,10);c.ch-=dt;if(c.ch<=0){c.ch=vr(6,16);ambCrit(Math.random()<0.5?'songsit_a':'songsit_b',c)}} // a perched songbird chirps now and then, A or B at random (owner, Dec 20)
     if(c.spook>0){c.spook-=dt;if(c.spook<=0)crowSpook(A,c,1)}else if(d<(c.ground?34:26))crowSpook(A,c,0);return}
   if(c.st==='crouch'){if(c.t>=CROW_T.crouch){c.st='fly';c.t=0;c.fp=0;c.glide=0;c.vx=c.ax*46;c.vy=-62}return} // the spring: legs first, the wings already up
   if(c.st==='fly'){const v=Math.min(150,CROW_T.cruise+c.t*22),k=Math.min(1,dt*2.6); // it keeps speeding up, so you can't keep it on screen by running after it, even on a horse
