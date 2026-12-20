@@ -255,5 +255,3 @@ Last 15 entries, newest first; older ones are in `docs/archive.md`.
 - **v0.776** **Malrec's circling fires burn on touch and stay clear of his robe; Ash Bolt thrown as a fireball from across the room; faster spin at the arm rip; slower sweeps** (Art 1, MALREC10, his playthrough).
 - **v0.769** **The Bellringer's maul back to its earlier size; the smash still lands on you** (Art 1, PB8, his note).
 - **v0.768** **Malrec keeps two orbs; faster sweeps from half health** (Art 1, MALREC7, his note).
-- **v0.766** **The Bellringer's maul scepter-length; his smash lands on you** (Art 1, PB8, his notes).
-- **v0.764** **Brother Malrec the puppet in the game; the Bellringer in 8 directions (v0.759)** (Art 1, MALREC7, PB8, 1 helper).
