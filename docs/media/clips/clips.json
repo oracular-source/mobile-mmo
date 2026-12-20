@@ -24643,5 +24643,35 @@
  "ask": [
   "33. Mender from behind, no clipping now? yes / no"
  ]
+},
+{
+ "file": "v0.824-cult8-chanter-mender.gif",
+ "title": "IN GAME: the chanter and the mender in 8 directions",
+ "version": "v0.824",
+ "date": "2026-12-20",
+ "tag": "live",
+ "lane": "animation",
+ "note": "The real chapel at true light: the chanter rolls along with his censer swinging and lifts it before the swing; the mender shuffles with his flask."
+},
+{
+ "file": "v0.824-cult8-summoner-deacon.gif",
+ "title": "IN GAME: the summoner and the deacon in 8 directions",
+ "version": "v0.824",
+ "date": "2026-12-20",
+ "tag": "live",
+ "lane": "animation",
+ "note": "The summoner walks upright with his wisp; the deacon's heavy stride and short bonk."
+},
+{
+ "file": "v0.824-cult8-tallow-ashcaller.gif",
+ "title": "IN GAME: Brother Tallow and the ashcaller's real steps",
+ "version": "v0.824",
+ "date": "2026-12-20",
+ "tag": "live",
+ "lane": "animation",
+ "note": "Tallow glides with his wisp overhead and casts his Ember Bolt and wisp birth in every direction; the ashcaller with the shorter arm and real steps.",
+ "ask": [
+  "34. The whole cult in the game: anything off when you see them in the chapel? (His Ember Brand still uses the old side picture; the chanter's censer can hang about 4 px into you at rest.)"
+ ]
 }
 ]
