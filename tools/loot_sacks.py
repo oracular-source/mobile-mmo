@@ -3,7 +3,7 @@ itself says what's inside with a faint glow, nothing more (owner, Dec 19 23:09):
 a soft pink glow for a pink, a fainter teal for an orb. No beam, no bounce, no glint.
 
 Three shapes, drawn pixel by pixel at true game size (characters are 15x18):
-  A sack   9x10  tied neck with a two-flap tuft, fat round bottom (potato sack)
+  A sack   8x9   tied neck with a two-flap tuft, fat round bottom (potato sack); his pick, Dec 20 (round 1 was 9x10)
   B pouch  8x7   drawstring purse, gathered band on top
   C bundle 10x7  cloth bundle, two knotted corner ears on top
 Each in 4 states (plain, blue, pink, orb), the glow a slow soft pulse of 8 pictures (0.2 s each, 1.6 s loop).
@@ -21,7 +21,7 @@ Guild Wars 2 bag of loot), real burlap sack photos (stock photos of tied jute sa
 In the game the body would sit under the area's light like any prop and the glow would draw after the dark (as the
 Bone Throw's glow does), so it reads at night without lighting up the ground.
 
-Run from the repo root: python3 tools/loot_sacks.py [--round2] [--film]  (--round2: A, A1, A2, graveyard only)
+Run from the repo root: python3 tools/loot_sacks.py [--film]
   writes /home/claude/out/sacks/frames/*.png, sack_patch.js (the draft hook for tools/showcase/film.py, FILM_PATCH),
   board.gif (3 shapes x 4 states at 10x on plain ground); --film also films the 3 places x 3 shapes (true light)."""
 import os,sys,json,math,base64,io,subprocess,glob
@@ -32,35 +32,17 @@ OUT='/home/claude/out/sacks'
 # burlap tone, to record in art/palette.md if the sack ships), c cord, x weave speck
 PAL={'k':'#0b0a0f','L':'#93693d','M':'#6e4a2a','D':'#4a3b33','c':'#3a2c22','x':'#5a3e26'}
 SHAPES={
- 'A':["..kk.kk..",
-      "..kLkMk..",
-      "...kck...",
-      "..kLMMk..",
-      ".kLLMMMk.",
-      "kLLMxMMDk",
-      "kLMMMMDDk",
-      "kMMxMMDDk",
-      ".kDMDDDk.",
-      "..kkkkk.."],
- # Round 2 (owner, Dec 20 01:14: sack A "a little bit too big"): the same sack 1 px and 2 px smaller, tuft, cord and
- # fat round bottom kept; A stays as it was for the side-by-side.
- 'A1':[".kk..kk.",   # 8x9, 1 px smaller each way
-       ".kLkkMk.",
-       "..kcck..",
-       ".kLMMMk.",
-       "kLLMxMDk",
-       "kLMMMMDk",
-       "kMMxMDDk",
-       ".kDMDDk.",
-       "..kkkk.."],
- 'A2':[".kk.kk.",    # 7x8, 2 px smaller each way
-       ".kLkMk.",
-       "..kck..",
-       ".kLMMk.",
-       "kLLMxDk",
-       "kLMMMDk",
-       ".kMDDk.",
-       "..kkk.."],
+ # Round 2 (owner, Dec 20 02:02: picked A1, "I want people to be able to see the loot", A2 a bit small): sack A is 1 px smaller each way
+ # than round 1's 9x10; tied neck, two-flap tuft, cord and fat round bottom kept.
+ 'A':[".kk..kk.",   # 8x9
+      ".kLkkMk.",
+      "..kcck..",
+      ".kLMMMk.",
+      "kLLMxMDk",
+      "kLMMMMDk",
+      "kMMxMDDk",
+      ".kDMDDk.",
+      "..kkkk.."],
  'B':["..kkkk..",
       "..kcck..",
       ".kLLMMk.",
@@ -132,7 +114,7 @@ def patch(data):
    " fxDrawLit=function(){f1();const f=Math.floor(time/%s)%%%d;SACKS.forEach(q=>{if(q.st==='plain')return;const I=SACK_IMG[q.s],[x,y]=at(q,I);lx.drawImage(I.glow[q.st][f],x,y)})}});\n")%(PAD,FT,NF)
   open(OUT+'/sack_patch.js','w').write(js)
 
-ROWS=['A','B','C']   # what the board and the film show; --round2 = today's A against A1 and A2
+ROWS=['A','B','C']   # what the board and the film show
 def board(name='board'):
   """One row per shape in ROWS x 4 states (plain, blue, pink, orb) at 10x on plain grass, no lighting."""
   K,CW,CH=10,16,16;bg=hexrgb('#242c20');fr=[]
@@ -165,9 +147,5 @@ def film(scenes=('sackx','sackg','sackw')):
 
 if __name__=='__main__':
   data=frames();patch(data)
-  if '--round2' in sys.argv:
-    ROWS[:]=['A','A1','A2'];board('board2')
-    if '--film' in sys.argv:film(('sackg',))
-  else:
-    board()
-    if '--film' in sys.argv:film()
+  board()
+  if '--film' in sys.argv:film()

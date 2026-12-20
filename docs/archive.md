@@ -2174,3 +2174,5 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - Sound Dec 19: Wolfwood's new song (The hollow, half-time, no waltz) in the game; the off-sounding chords from 2:33 fixed (MUS9, his OK)
 - Art 2: Wolfwood's pine wood and the graveyard's dead oaks are live (8 dead oaks, only some hollow) (TREE1, his OK)
 - v0.805 Art 1: Brother Iris centred on his altar; the Bellringer's fallen bell fades when you're behind it (his notes)
+- v0.808 Art 1: the bell goes see-through only round you; the candlesticks by the altar and the sanctum's moths are gone (his notes)
+- Sound Dec 19: the rat tunnel's new song (Deep lantern, 4:37) in the game (MUS8, his OK); chapel and Dungeon 1, three 1-minute samples each, no waltz (MUS10, MUS11, showcase only)

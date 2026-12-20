@@ -9,6 +9,9 @@ import asyncio,os,re,sys
 from playwright.async_api import async_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BODY=5;GAP=3;BITE=3
+# Swinging things past the standing picture's front (owner, Dec 20, question 34): the chanter's censer hangs ~4 px further out
+# while he idles, so he stops 4 px further off you.
+EXTRA={'chanter':4}
 JS='''()=>{const op=cv=>{const x=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;let r=-1;
    for(let y=0;y<cv.height;y++)for(let i=0;i<cv.width;i++)if(x[(y*cv.width+i)*4+3]>0&&i>r)r=i;return r};
  const o={};for(const k of Object.keys(TYPES)){const im=IMG[TYPES[k].img];if(!im)continue;const P=MOB_POSE_IMG[TYPES[k].img];
@@ -21,7 +24,7 @@ async def probe():
 def main():
   R=asyncio.run(probe());P=os.path.join(ROOT,'js/data/mobs.js');src=open(P).read()
   for k,e in R.items():
-    reach=e['front']+BODY+1+GAP
+    reach=e['front']+BODY+1+GAP+EXTRA.get(k,0)
     hitF=e['hit'] if e['hit'] is not None else e['front']   # no drawn frames: the generic lunge (mobAnim) uses the same number
     lunge=max(0,reach-BODY-1+BITE-hitF)
     m=re.search(r"^(  %s:\{name:'[^']*',img:'[^']*',)((?:reach:\d+,)?(?:lunge:\d+,)?)"%re.escape(k),src,re.M)
@@ -29,4 +32,4 @@ def main():
     src=src[:m.end(1)]+f'reach:{reach},'+(f'lunge:{lunge},' if lunge else '')+src[m.end():]
     print(f'{k:11} front {e["front"]:2} hit {str(e["hit"]):4} reach {reach:2} lunge {lunge}')
   open(P,'w').write(src)
-main()
+if __name__=='__main__':main()  # importing this file (e.g. for probe()) must not rewrite mobs.js

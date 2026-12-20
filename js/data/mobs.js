@@ -53,7 +53,7 @@ const TYPES={
   zealot:{name:'a fen zealot',img:'zealot',reach:18,lunge:3,death:'flip',shadow:7,lv:[10,14],hp:55,hpl:22,dmg:3.6,dmgl:1.65,spd:28,aggro:50,armor:0.1,camp:1},
   ashcaller:{name:'a fen ashcaller',img:'ashcaller',reach:17,death:'flip',shadow:8,lv:[10,14],hp:42,hpl:17,dmg:2.6,dmgl:1.2,spd:27,aggro:56,armor:0,camp:1,
     cast:{name:'Ash Bolt',first:1.5,every:4.5,dur:1,range:90,x:1.6,col:'#ff9a4a'}},
-  chanter:{name:'a fen chanter',img:'chanter',reach:17,death:'flip',shadow:7,lv:[10,14],hp:46,hpl:18,dmg:2.8,dmgl:1.3,spd:27,aggro:50,armor:0,camp:1,chant:1},
+  chanter:{name:'a fen chanter',img:'chanter',reach:21,death:'flip',shadow:7,lv:[10,14],hp:46,hpl:18,dmg:2.8,dmgl:1.3,spd:27,aggro:50,armor:0,camp:1,chant:1},
   wisp:{name:'an ash wisp',img:'wisp',reach:13,lunge:2,death:'flip',lv:[10,14],hp:36,hpl:15,dmg:2.8,dmgl:1.3,spd:30,aggro:46,armor:0,drain:1,blink:1,float:1},
   // Brother Tallow, the named summoner (rare, 14, herb garden; took the Ashen Acolyte's place Dec 16, id 'acolyte' kept for saves and
   // quests): a telegraphed Ember Bolt (orange, owner Dec 16; was a purple Shadow Bolt), Ember Brand: a ring of embers flares under you (1.5 s to step out, then a

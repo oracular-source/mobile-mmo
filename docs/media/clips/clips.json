@@ -24936,7 +24936,10 @@
   "note": "Your note: a little bit too big. Top row: today's sack (9x10 game pixels). Middle: A1, 1 px smaller each way (8x9). Bottom: A2, 2 px smaller (7x8). Tied neck, tuft and fat round bottom kept; glow unchanged. Plain, blue, pink, orb left to right. 10x, no lighting.",
   "ask": [
    "38. Which size: today's A, A1 (1 px smaller) or A2 (2 px smaller)? My pick: A1. It still reads as a sack at a glance, and A2's tuft starts to look big for its body."
-  ]
+  ],
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 02:02: A1, \"I want people to be able to see the loot\"; A2 a little small."
  },
  {
   "version": "v0.831",
@@ -24945,7 +24948,10 @@
   "lane": "animation",
   "file": "v0.831-loot2a-r2-graveA.gif",
   "title": "DRAFT round 2: today's sack A in the graveyard at night",
-  "note": "For comparison: the size you said was a little big. Real game light, next to a rat and you for scale."
+  "note": "For comparison: the size you said was a little big. Real game light, next to a rat and you for scale.",
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 02:02: A1 picked."
  },
  {
   "version": "v0.831",
@@ -24954,7 +24960,10 @@
   "lane": "animation",
   "file": "v0.831-loot2a-r2-graveA1.gif",
   "title": "DRAFT round 2: A1 (1 px smaller) in the graveyard at night",
-  "note": "Same spot, same light."
+  "note": "Same spot, same light.",
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 02:02: A1 picked."
  },
  {
   "version": "v0.831",
@@ -24966,7 +24975,10 @@
   "note": "Same spot, same light.",
   "ask": [
    "39. In the dark, can you still tell plain, blue, pink and orb apart at the size you picked? yes / no"
-  ]
+  ],
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 02:02: yes, at every size you can tell them apart."
  },
  {
   "version": "v0.831",
@@ -24978,7 +24990,10 @@
   "note": "One monster per clip, as you asked. His Ember Brand under you, a wisp born from his hands, his Ember Bolt as you step off, his death. Real chapel light.",
   "ask": [
    "34. (asked again) The whole cult in the chapel: anything off? Two soft spots I know of: (a) Tallow's Ember Brand still uses his old side picture (watch the start of this clip); (b) the chanter's censer can hang about 4 px into you when he stands still beside you (you passed his clip). My pick: fix (a) now, leave (b), since 4 px is hard to notice in play. Fix both / fix (a) only / leave both?"
-  ]
+  ],
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 02:02: fix both."
  },
  {
   "file": "v0.834-boar1-spots.gif",
@@ -25052,5 +25067,41 @@
   "file": "mus13-boss-king-c.mp3",
   "title": "DRAFT: Skeleton King fight loop C Wings",
   "note": "MUS13 pilot"
+ },
+ {
+  "version": "v0.838",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.838-tallow-brand-8dir.gif",
+  "title": "IN GAME: Brother Tallow's Ember Brand, 8 directions",
+  "note": "Your \"fix both\" on 34 (a). His Ember Brand had only the old side picture; now it is drawn from every side off his model sheet: the ember ball swells over his crown with both hands up, then both hands are thrown where he faces and the embers rain down there (beyond him when he faces away). Same three beats and timing as his approved front."
+ },
+ {
+  "version": "v0.838",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.838-tallow-brand-game.gif",
+  "title": "IN GAME: Brother Tallow alone, Ember Brand from the side, true light",
+  "note": "The real chapel at its true light (the old clip had the chapel lifted a little, which it shouldn't). Ember Brand under you, a wisp, his Ember Bolt, his death."
+ },
+ {
+  "version": "v0.838",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.838-chanter-reach.gif",
+  "title": "IN GAME: the chanter stops a little further off, true light",
+  "note": "Your \"fix both\" on 34 (b). He now stops 4 px further from you (reach 17 to 21), so his swinging censer no longer hangs into you at rest. His hit still lands: the swing reaches you as before. You step round him so he stops beside you from every side."
+ },
+ {
+  "version": "v0.838",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.838-loot2a-sack-final.gif",
+  "title": "DRAFT: the loot sack at your size (A1), with the pouch and bundle for reference",
+  "note": "Your pick saved as the sack: 8x9, glow as is. Top row is the sack. Waits for Code to build the pickup (LOOT2), then it goes in and the kill's light column goes."
  }
 ]

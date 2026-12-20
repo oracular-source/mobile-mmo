@@ -196,7 +196,7 @@ function ashPaint(L,m,pal){const X=Math.round(m.x),Y=Math.round(m.y+1)-1;L.forEa
 function dirCast(m,D,pf){if(!D.c||!pf)return null;const C=MOB_CAST_IMG[m.def.img];if(!C)return null;let f=null,k=null;
   if(m.casting){k=castKind(m.casting);const A=k&&C[k];if(!A)return null;const j=A.h.indexOf(pf);if(j>=0)f=['h',j,A.h.length]}
   else if(m.cpK&&C[m.cpK]){k=m.cpK;const j=C[k].r.indexOf(pf);if(j>=0)f=['r',j,C[k].r.length]}
-  if(!f)return null;const d=mobDirView(m),q=D.c[d]&&D.c[d][k],L=q&&q[f[0]];if(!L||!L.length)return null; // a cast with no view of its own (Tallow's Ember Brand) keeps its side picture
+  if(!f)return null;const d=mobDirView(m),q=D.c[d]&&D.c[d][k],L=q&&q[f[0]];if(!L||!L.length)return null; // a cast with no view of its own keeps its side picture
   return{f:L[Math.min(L.length-1,Math.floor(f[1]*L.length/f[2]))],sw:D.v[d].stand.w,flip:false,view:d}}
 // The walking picture: four steps on the walk clock (6 a second), or a 12-frame walk at its own timings (wk, CULT8).
 function dirWalk(D,V,m){const W=D.wk;if(!W)return V.walk[Math.floor(m.walk*6)%4];const t=m.walk%W.len;let i=0;while(i<W.end.length-1&&t>=W.end[i])i++;return V.walk[i]}

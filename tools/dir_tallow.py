@@ -28,7 +28,8 @@ HIS WAY OF MOVING (grander than the summoner): a slow processional glide. His bo
   carried lantern and trails a pixel behind; the five candle flames lean back away from where he goes and keep licking.
 CASTS: Ember Bolt (cast bar): the shared STRAIGHT-UP HOLD: both hands up, the orange orb swells over his crown, sparks drawn in (4 held
   frames), then both hands thrown where he faces and the orb leaves them (going away it goes over the top), the empty hands come down.
-  Birth: the same hold, the spark grows to a wisp and lifts off (5 frames, 0.18 s). Ember Brand stays front-only for now.
+  Birth: the same hold, the spark grows to a wisp and lifts off (5 frames, 0.18 s). Ember Brand (instant, Dec 20): the front's three beats
+  from every side, ember ball over the crown, then both hands thrown and the embers rain down where he faces.
 REFERENCES, technique only (searched "pixel robed monk 8 directions", "video game procession candle bearer cultist walk"):
   1. Long-robed 8-direction sprites walk by the hem: the feet barely show and the body stays level, the hem swings as one piece.
   2. A crown of points on a ring shows fewer points side-on: keep the tallest at the facing edge and let near points hide far ones.
@@ -207,7 +208,7 @@ def walk(v): return [figure(v, i, i // 3) for i in range(12)]                   
 
 # ---- the slam (attack) and the casts ----
 EATK = [0.39, 0.05, 0.07, 0.13]                                                 # EATK_T.acolyte, js/anim.js
-CAST_T = 2.0; REL_T = [0.12, 0.12]; BIRTH_T = [0.18] * 5                           # js/data/mobs.js Ember Bolt dur 2; cult_export casts()
+CAST_T = 2.0; REL_T = [0.12, 0.12]; BIRTH_T = [0.18] * 5; BRAND_T = [0.14, 0.14, 0.2]                           # js/data/mobs.js Ember Bolt dur 2; cult_export casts()
 
 
 def streak(a, m, b, w, hot, cool):
@@ -260,7 +261,16 @@ def cast(v):
     else: rel = put(v, body(v, 1, dx * 2), a, orb(*to, 3.2))
     bolt = (h, [rel, attack(v)['rec']])
     f = [put(v, body(v, int(0 < i < 4), fl=i % 2), arms(v, 'up', int(0 < i < 4), lift=int(i > 2)), motes(wx, T - 7, 12, i, 8, 'Gg'), wisp(g, wx, T - 4 - up)) for i, (g, up) in enumerate(((0, 0), (0, 0), (1, 0), (2, 0), (2, 2)))]
-    return {'bolt': bolt, 'birth': ([], f)}
+    # Ember Brand (question 34, owner Dec 20: "fix both"): the front's three beats (cult_export casts()) from every side: leaning
+    # back with an ember ball over his crown and both hands up, then both hands thrown where he faces and the embers rain down
+    # there, then settle on the ground. Going away, the embers fall beyond him (drawn behind).
+    ex = 14 if (dx, dy) == (0, 1) else dx * 13 if dy >= 0 else dx * 8               # where the embers land: off to his right facing you (as the front), else where he faces
+    emb = lambda y0, n, sp: {(ex + (j * 5 % 13) - 6, min(0, y0 + j * 7 % sp)): 'gGg'[j % 3] for j in range(n)}
+    def lay(B, a, f): return put(v, B, a, fx_back=(f,)) if dy < 0 else put(v, B, a, f)
+    brand = [put(v, body(v, lean=-dx), arms(v, 'up', lift=1), motes(wx, T - 5, 8, 1, 10, 'Gg'), ball(wx, T - 5, 2.4, 'G', 'g')),
+             lay(body(v, 1, dx * 2), arms(v, 'out', 1, dx * 2), emb(-12, 14, 12)),
+             lay(body(v, 1, dx), arms(v, 'out', 1, dx), emb(-5, 18, 6))]
+    return {'bolt': bolt, 'birth': ([], f), 'brand': ([], brand)}
 
 
 VIEWS = {v: {'stand': figure(v, 0), 'idle': idle(v), 'walk': walk(v)} for v in ORDER}
@@ -331,6 +341,11 @@ def clips(out):
     for i in range(5): F.append(B(lambda v: CASTS[v]['birth'][1][i])); D.append(BIRTH_T[i] * 1000)
     for i in range(3): F.append(B(lambda v: VIEWS[v]['idle'][i + 9])); D.append(160)
     gif(out + '/tallow-cast-birth.gif', F, D)
+    F, D = [], []
+    for i in range(3): F.append(B(lambda v: VIEWS[v]['idle'][i])); D.append(160)
+    for i in range(3): F.append(B(lambda v: CASTS[v]['brand'][1][i])); D.append(BRAND_T[i] * 1000)
+    for i in range(4): F.append(B(lambda v: VIEWS[v]['idle'][i + 3])); D.append(160)
+    gif(out + '/tallow-cast-brand.gif', F, D)
 
 
 if __name__ == '__main__':

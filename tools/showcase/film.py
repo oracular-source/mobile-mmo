@@ -403,6 +403,13 @@ SETUP['tallow']=("const m=G.mobs.find(m=>m.type==='acolyte'&&!m.dead)||spawnRare
   "W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===CLASS_WEAPON[CLS][0]&&ITEMS[k].look===2);W.god=1;W.focus={x:m.x+14,y:m.y-4};W.crop=[160,112];m.brandCd=2.6;m.birthCd=6;m.bolt=99;engage(m);"
   "const hit=()=>{const w=G.mobs.find(o=>o.type==='wisp'&&!o.dead)||m;P.target=w;P.gcd=0;P.cds.strike=0;cast(ABI.strike,true)};W.acts=[[92,()=>{P.tx=m.x+26;P.ty=m.y+34}],[132,()=>{P.tx=m.x+22;P.ty=m.y+6}]];"
   "[40,70,160,235].forEach(f=>W.acts.push([f,hit]));W.acts.push([225,()=>{m.bolt=0.01}],[238,()=>{P.tx=W.focus.x+44;P.ty=W.focus.y+38}],[305,()=>G.mobs.forEach(o=>{if(o.type==='wisp'&&!o.dead)killMob(o)})],[345,hit],[350,()=>killMob(m)]);W.n=450;")
+# Question 34 (Art 1, Dec 20, "fix both"): at the game's true light (no _chap lift), one monster per clip (owner, Dec 20).
+# tallow34: Brother Tallow's Ember Brand now drawn from every side. chant34: one chanter alone, you step round him so he stops beside
+# you from every side (reach 21 now, so his swinging censer no longer hangs into you).
+SETUP['tallow34']=SETUP['tallow'].replace(_chap,"P.tx=null;W.god=1;");AREA['tallow34']=AREA.get('tallow','chapel')
+SETUP['chant34']=_open8+"const m=arenaMob('chanter',14,ax,ay),F=[m];F.forEach(o=>{o.noLoot=1;o.aloof=false});"+_d8true+\
+  "W.focus={get x(){return (m.x+P.x)/2},get y(){return (m.y+P.y)/2-8}};W.crop=[120,100];"
+AREA['chant34']='chapel';CLASS['chant34']='warrior'
 # deaconbonk: the deacon's scepter held high, then straight down on your head, from your left and then from your right.
 SETUP['deaconbonk']=("G.mobs.forEach(o=>o.dead=true);P.x=27.5*16;P.y=26*16;P.dir=-1;P.lvl=15;W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===CLASS_WEAPON[CLS][0]&&ITEMS[k].look===2);"+_chap+
   "const m=arenaMob('deacon',15,P.x-17,P.y,'pk');m.maxhp=m.hp=9999;m.noLoot=1;m.state='chase';m.threat={p:999,pet:0};m.atk=0.9;W.focus={x:P.x,y:P.y-18};W.crop=[110,96];"
