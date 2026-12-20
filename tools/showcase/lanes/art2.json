@@ -3,67 +3,47 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.860",
+   "version": "v0.865",
    "date": "2026-12-20",
    "tag": "draft",
    "lane": "art2",
-   "file": "v0.860-boarboss-walk8.gif",
-   "title": "DRAFT: Boar boss walking, all 8 directions",
-   "note": "A trot: diagonal pairs of legs step together, back kept level, the tail sways a step each beat. Same height as standing in every view.",
+   "file": "v0.865-boarboss-skid8.gif",
+   "title": "DRAFT: Boar boss skid + panting, all 8 directions",
+   "note": "The side view you passed, now from every side: front legs braced, dust sprayed ahead of him, then 2 s panting with his head low (your free hits).",
    "ask": [
-    "1. Does his walk read in all 8 directions? My pick: yes. (Front and back views are quiet because his short legs sit under a big body; I left out a body bob so he never changes height.)"
+    "1. Do the skid, panting and stun read in all 8 directions? My pick: yes, then he goes into the game (no fight yet, just his pictures ready)."
    ]
   },
   {
-   "version": "v0.860",
+   "version": "v0.865",
    "date": "2026-12-20",
    "tag": "draft",
    "lane": "art2",
-   "file": "v0.860-boarboss-walkturn.gif",
-   "title": "DRAFT: Boar boss walking, one direction at a time (bigger)",
-   "note": "Each direction walks two loops, then he turns: front, front-right, right, back-right, back, back-left, left, front-left."
+   "file": "v0.865-boarboss-stun8.gif",
+   "title": "DRAFT: Boar boss stunned, all 8 directions",
+   "note": "Head rocks back on the hit, then 3 s of splayed legs, a small sway and dimmed eyes. No stars, as passed."
   },
   {
-   "version": "v0.860",
+   "version": "v0.865",
    "date": "2026-12-20",
    "tag": "draft",
    "lane": "art2",
-   "file": "v0.860-boarboss-wind8.gif",
-   "title": "DRAFT: Boar boss wind-up, all 8 directions",
-   "note": "Head down, haunches set, one front hoof scrapes back with a puff of dust. This loops while he aims at you.",
+   "file": "v0.865-boarcave-mouth.gif",
+   "title": "DRAFT: Boar cave mouth at Greyfang's old den, filmed in Wolfwood",
+   "note": "Filmed in the real game at true light: the old den, then take A (low rock-ringed hole in the hillside), then take B (a split in a rock face). Broken-rock boulders with flat faces and cracks, no eyes, dark inside with a little daylight at the lip, a worn dirt path with hoof prints going in. Same spot and footprint as the old den.",
    "ask": [
-    "2. Do his wind-up and his charge run read in all 8 directions? My pick: yes, ship them. (The front and back runs are the quietest; the paw-scrape shows best from the side.)"
+    "2. Cave mouth: take A or B? My pick: A, it sits in the hillside like it belongs; B is taller than anything around it and its big blocks start to look built.",
+    "3. The pine in front of the mouth (lower left) hides part of the boulder and path: move that one tree when I build it? My pick: yes."
    ]
   },
   {
-   "version": "v0.860",
+   "version": "v0.865",
    "date": "2026-12-20",
    "tag": "draft",
    "lane": "art2",
-   "file": "v0.860-boarboss-run8.gif",
-   "title": "DRAFT: Boar boss charging, all 8 directions",
-   "note": "The gallop you passed from the side, now from every view: tail straight out back, dust kicked at the hooves."
-  },
-  {
-   "version": "v0.860",
-   "date": "2026-12-20",
-   "tag": "draft",
-   "lane": "art2",
-   "file": "v0.860-boarboss-charge-side.gif",
-   "title": "DRAFT: Boar boss charge from the side, miss and crash (pilot)",
-   "note": "Pass 1: winds up, charges, misses, skids to a stop and stands open for 2 s. Pass 2: charges into a tree (graveyard tree as a stand-in; in the cave it will be a rock pillar), stunned 3 s, gets back up.",
-   "ask": [
-    "3. Skid and stun, side view only as the pilot: OK to draw them 8 ways? My pick: yes, but first give the stun a bigger head wobble (today it looks a lot like the \"open\" pose after a skid). No stars: stunned monsters in the game show no stars today."
-   ]
-  },
-  {
-   "version": "v0.860",
-   "date": "2026-12-20",
-   "tag": "draft",
-   "lane": "art2",
-   "file": "v0.860-boarboss-skidstun.gif",
-   "title": "DRAFT: Boar boss skid + open (left) and stun (right), side by side",
-   "note": "Left: skid with braced front legs and dust, then panting with his head low (the 2 s you get free hits). Right: stunned, legs splayed, swaying, eye dimmed."
+   "file": "v0.865-boarcave-mouth-close.png",
+   "title": "Close-up: old den, take A, take B (4x, still)",
+   "note": "The three mouths on their own, enlarged 4x without the forest fog, so you can see every pixel."
   },
   {
    "file": "v0.838-boar1-room.gif",
