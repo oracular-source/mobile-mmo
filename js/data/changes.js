@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 20',items:[
+    'The Skeleton King has his own fight music: a fast, tense loop with bat-wing flutters that kicks in when he comes for you, and the crypt\'s song comes back after.',
     'Brother Tallow\'s Ember Brand now plays from every side he faces, and the fen chanter stops a step further off so his swinging censer no longer hangs into you.',
     'The crypt has its own song now, Wingbeat: eerie and a little playful, with new instruments of its own (a bone marimba, a tomb drum, a low plucked bass and soft hollow pipes), a little over four minutes.',
     'Dungeon 1 has a new song, Drowned nave: slow and ominous, with its own sunken, watery instruments, on both floors, nearly five minutes.',

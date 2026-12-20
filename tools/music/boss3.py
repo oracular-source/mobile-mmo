@@ -7,6 +7,7 @@ past the end is folded onto the start, so the restart is seamless.
   a Bone dance:   F minor, 132 bpm; four-on-the-floor tomb drum, bone marimba running eighths, G-flat over F; music box tune
   b Crowned dead: C minor, 120 bpm, half-time with busy drums; a saturated low bass riff, the tune answered by a low horn
   c Wings:        F minor, 140 bpm; tense pulse, tritone/diminished lines on pipes, quiet stuttered bone flutters for the bats
+  c2 Wings:       owner Dec 20 02:12: "definitely C, but it's a bit too fast": the same at 126 bpm (python3 boss3.py c2)
   python3 tools/music/boss3.py [a b c]   -> out/music/bank/boss-king-<a|b|c>.mp3 (-29 LUFS)
 """
 import os, sys, numpy as np
@@ -145,8 +146,8 @@ def wings(S, b, v=.05): # wing flutter: soft filtered noise beating 18 times a s
     n = int(S.spb * .5 * SR); t = np.arange(n) / SR; x = bp(R.normal(0, 1, n), 300, 1400) * (.5 + .5 * np.sin(2 * np.pi * 18 * t)) * np.sin(np.pi * t / t[-1])
     i = int(S.T(b, 3.5) * SR); p = R.uniform(-.6, .6); g = np.array([np.cos((p + 1) * np.pi / 4), np.sin((p + 1) * np.pi / 4)])[:, None]
     S.M.dry[:, i:i + n] += g * x * v; S.M.wet[:, i:i + n] += g * x * v * .5
-def take_c():
-    S = Song(140, 4, 44)
+def take_c(bpm=140):
+    S = Song(bpm, 4, 44)
     A = nums(ch(Fm, Bd, Fm, Gb3, Fm, Bd, Db3, C3x))
     I = nums(ch(Fm, Bd, Fm, C3x))
     T1 = 'C5:.5 B4:.5 C5:1 F5:1 Ab5:1 | B5:1 Ab5:1 F5:1 D5:1 | C5:.5 Db5:.5 F5:1 Ab5:2 | Gb5:1 F5:1 Db5:1 Bb4:1 | C5:.5 B4:.5 C5:1 Ab5:1 F5:1 | D5:1 F5:1 B5:2 | Ab5:1 F5:1 Db5:1 C5:1 | E5:1 G5:1 Bb5:1 C6:1'
@@ -188,5 +189,5 @@ def check(x, name):
 
 if __name__ == '__main__':
     for k in sys.argv[1:] or 'abc':
-        x = {'a': take_a, 'b': take_b, 'c': take_c}[k](); check(x, k)
+        x = {'a': take_a, 'b': take_b, 'c': take_c, 'c2': lambda: take_c(126)}[k](); check(x, k)
         save(x, f'{OUT}/boss-king-{k}.mp3', -29)

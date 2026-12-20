@@ -6,14 +6,17 @@ const musP={};
 function musVolume(){const s=typeof settings!=='undefined'?settings:null;if(s&&s.music===false)return 0;return MUSIC_LEVEL*(s&&typeof s.musVol==='number'?s.musVol:70)/100}
 // One player per piece, made the first time it's needed. It joins after the sound effects' compressor, so hits don't squash the
 // music, and before the Master volume. (Opened straight from disk, browsers mute that route, so there it plays on its own.)
-function musGet(key){if(musP[key])return musP[key];const M=MUSIC_PIECES[key],el=new Audio(M.file);el.preload='auto';const P=musP[key]={el:el,M:M,g:null,next:0,left:0,on:false};
+function musGet(key){if(musP[key])return musP[key];const M=MUSIC_PIECES[key],el=new Audio(M.file);el.preload='auto';if(M.loop)el.loop=true; // boss loops go round with no gap
+  const P=musP[key]={el:el,M:M,g:null,next:0,left:0,on:false};
   if(location.protocol!=='file:'){P.g=actx.createGain();P.g.gain.value=0;actx.createMediaElementSource(el).connect(P.g);P.g.connect(aboost||actx.destination)}
   el.addEventListener('ended',()=>{P.on=false;P.next=performance.now()/1000+M.gap[0]+Math.random()*(M.gap[1]-M.gap[0])});return P}
 function musLevel(P,v,secs){if(P.g){const n=actx.currentTime;P.g.gain.cancelScheduledValues(n);P.g.gain.setTargetAtTime(v,n,Math.max(0.01,secs/4))}else P.el.volume=Math.min(1,v*sfxBoost())}
 function musOut(P){if(!P||!P.on)return;P.on=false;P.left=performance.now()/1000;musLevel(P,0,2.5);clearTimeout(P.off);P.off=setTimeout(()=>{if(!P.on)P.el.pause()},2600)}
 function musTick(){
-  const on=sfxOn()&&musVolume()>0&&actx&&actx.state==='running',a=on?AREA_OF[zoneId]:null,key=a&&MUSIC[a]||null,now=performance.now()/1000;
-  if(key!==musKey){musOut(musP[musKey]);musKey=key;if(key){const P=musGet(key);P.next=Math.max(P.next,now+2)}} // a breath after you arrive
+  const on=sfxOn()&&musVolume()>0&&actx&&actx.state==='running',a=on?AREA_OF[zoneId]:null,now=performance.now()/1000;
+  const boss=on&&typeof mobs!=='undefined'&&mobs.find(m=>!m.dead&&m.state==='chase'&&BOSS_MUSIC[m.type]); // a boss with its own loop is fighting (MUS13)
+  const key=boss?BOSS_MUSIC[boss.type]:a&&MUSIC[a]||null;
+  if(key!==musKey){musOut(musP[musKey]);musKey=key;if(key){const P=musGet(key);P.next=P.M.loop?0:Math.max(P.next,now+2)}} // a breath after you arrive; a boss loop starts at once
   if(!key)return;const P=musP[key];
   if(P.on){const v=musVolume()*(P.M.vol||1);if(v!==P.v){P.v=v;musLevel(P,v,0.2)}return}
   if(now<P.next)return;
