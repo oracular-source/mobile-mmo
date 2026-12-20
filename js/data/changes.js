@@ -8,6 +8,7 @@ const CHANGES=[
     'Wolfwood is a pine wood now: tall Scots pines with orange trunks, big drooping firs and dark spruces, rusty fallen needles and pine cones under them.',
     'The Sunken Graveyard\'s bare trees are old gnarled dead oaks, each one different, some hollow, with broken snags and stumps among them; its living trees round the edge are new too.',
     'Dungeon 1: Brother Iris now sits right in the middle of his altar, and the Bellringer\'s fallen bell fades see-through when you step behind it.',
+    'The rat tunnel has a new song: a lantern walk down under the crossroads, a step darker than the road, about four and a half minutes.',
     'Wolfwood has a new song: slow and watchful, with a steady half-time beat instead of the waltz the other areas use, nearly five minutes.',
     'Dungeon 1: Brother Iris has a new entrance: his empty robe lies slumped at the altar until you come near, then his threads haul him up; only his fires and the candles light him now.',
     'Dungeon 1: the Bellringer\'s fallen bell stays where it lands and is solid, so you have to walk round it; moths no longer circle Brother Iris\'s candles before they\'re lit.',
