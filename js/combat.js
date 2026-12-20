@@ -11,9 +11,11 @@ const durTxt=d=>d>=9999?'':' ('+Math.round(d)+'s)';
    the last); aslow = default attack slow (swing time x); discord = Bard's Discord swing time x; atk = a mob's base swing
    time in seconds. TAP_R etc: reach in pixels of the area extras (16 px = 1 tile). */
 const ROLL={hit:[0.85,1.15],soft:[0.9,1.1],pet:[0.8,1.2]};
-// BAL2 step 7 test switch (DUMMY1, Dec 20): your damage drops x a level for each level a monster is above you, pets too
-// with pet:1, and miss adds a miss chance a level. All 0 in the game until the owner picks A, B or C; only the sim turns it on.
-const LVGAP={x:0,pet:0,miss:0};
+// Higher monsters (BAL2 step 7, owner Dec 20: option D): for each level a monster is above you, your spells, DoTs and your
+// pet's hits do 10% less (never below 20%). Melee swings stay whole (melee:0), since melee already pays for the gap in
+// damage taken. Why: casters and pets cleared +2s with no risk (the dummy table). The sim can change these to compare options.
+const LVGAP={x:0.1,pet:1,miss:0,melee:0};
+let gapMelee=0; // set while a melee ability lands (applyAbility, late hits), so LVGAP can leave it whole
 const DOT_TICK=3,HOT_TICK=2,ROOT_BREAK=0.25;
 const MOBX={snare:0.5,chill:0.12,chillMax:4,chillT:8,aslow:1.6,discord:1.25,atk:2};
 // SONG_EVERY: seconds between a song's pulses. PET_BURN: a fire elemental's burn (seconds, first tick). CHARM_X: a charmed
@@ -111,7 +113,7 @@ function hitMob(m,dmg,kind,label,src){
   const ally=src==='ally'||src==='allypet'; // another player's hit (multiplayer host): worked out on their phone already
   if(src!=='npc'&&!ally&&m.mark)dmg*=m.mark; // Ranger's Hunter's Mark: your (and your pet's) hits do more
   if(src!=='npc'&&!ally&&m.crack>0)dmg*=1.2; // Sunder (Warrior fork): cracked armor
-  if(LVGAP.x&&src!=='npc'&&!ally&&(src!=='pet'||LVGAP.pet)){const ld=m.lv-player.lvl;if(ld>0){
+  if(LVGAP.x&&src!=='npc'&&!ally&&(src==='pet'?LVGAP.pet:!(gapMelee&&!LVGAP.melee&&(kind==='direct'||kind==='shatter')))){const ld=m.lv-player.lvl;if(ld>0){
     if(LVGAP.miss&&rng()<LVGAP.miss*ld){floatText(m.x,m.y-18,'MISS','#cfd6e0',0,'small');return}dmg*=Math.max(0.2,1-LVGAP.x*ld)}}
   // Crit (stats pass): your own hits, on your own phone. Since v0.209 (tighter balance) DoT ticks and your pet's hits can
   // crit too, so DEX gear helps pet and DoT classes as much as nukers. Songs and damage shields still never crit.
@@ -718,7 +720,7 @@ const durX=d=>Math.max(0.25,Math.min(1.5,1-0.15*d)); // d = mob level minus your
 const durMult=m=>durX(m.lv-player.lvl);
 function applyAbility(a,t,fromHide){
   const before={hp:player.hp,x:player.x,y:player.y,pet:pet&&!pet.charm?{x:pet.x,y:pet.y}:null};
-  const wait=moveWait(a,pet),r=applyAbilityCore(a,t,fromHide);moveHold(wait);boltHold(); // a spell bolt keeps its sparks until it lands (looks only, js/anim.js)
+  const wait=moveWait(a,pet);gapMelee=a.melee?1:0;let r;try{r=applyAbilityCore(a,t,fromHide)}finally{gapMelee=0}moveHold(wait);boltHold(); // a spell bolt keeps its sparks until it lands (looks only, js/anim.js)
   if(r==='miss')return;
   pinkTricks(a,t,before);
 }
@@ -735,7 +737,7 @@ function tickLateHits(dt){if(!lateHits.length)return;
     if(h.list){const L=h.list.filter(o=>!o.dead&&mobs.includes(o));t=L[h.h%Math.max(1,L.length)]} // Whirling Flurry: the punches go round the mobs that are still there
     if(h.swap&&h.t&&!h.t.dead){const o=mobs.filter(m=>m!==h.t&&!m.dead&&m.state==='chase'&&m.hp<h.t.hp&&dist(m,player)<=18+pad(m)).sort((p,q)=>dist(p,player)-dist(q,player))[0];if(o)t=o}
     if(!t||t.dead||!mobs.includes(t)||!hitLands(t,h.a))continue;
-    hitBonus=h.bon?time:-1;hitMob(t,abVal(h.a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*h.mult,'direct',h.a.name)}}
+    hitBonus=h.bon?time:-1;gapMelee=h.a.melee?1:0;hitMob(t,abVal(h.a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*h.mult,'direct',h.a.name);gapMelee=0}}
 // Main-attack passives (PASS2, owner Dec 18: "not too much, but that extra spice and flair"; C.pass in js/data/classes.js).
 // Every one has a hard cap; BAL2 tunes the numbers. player.pb = the build-up (the three marks by your character, js/render.js).
 const PASS_FADE=10; // build-ups fade if you stop using your main attack for this long

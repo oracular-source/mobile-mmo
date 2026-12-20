@@ -292,7 +292,7 @@ function spellInfo(a,o){
   if(powered||a.kind==='pet'){const pw=a.kind==='pet'?PP:P;rows.push(['Power',(a.kind==='pet'?'INT (pet damage)':phys?'STR':'INT'+(C.intX&&C.intX!==1?' (counts '+C.intX+'× for you)':''))+(gear&&pw!==1?' · ×'+(Math.round(pw*100)/100)+' from your gear':'')]);}
   // Rules every ability of its sort shares (docs/spells.md lists these once at the top instead of under every spell).
   const common=[];
-  if(a.tgt&&a.kind!=='taunt'&&!a.sure){const r0=resistAt(0),r1=resistAt(1)-r0;common.push((phys?'Can miss':'Can be resisted')+': '+siPct(r0)+' on an even-level mob, +'+siPct(r1)+' per level above you (mana is still spent).');}
+  if(a.tgt&&a.kind!=='taunt'&&!a.sure){const r0=resistAt(0),r1=resistAt(1)-r0;common.push((phys?'Can miss':'Can be resisted')+': '+siPct(r0)+' on an even-level mob, +'+siPct(r1)+' per level above you (mana is still spent).');if(LVGAP.x&&!(a.melee&&!LVGAP.melee))common.push('On a mob above your level: '+siPct(LVGAP.x)+' less damage per level.');}
   if(a.noGcd)rules.push('Doesn\'t cost you a swing (no '+GCD+'s global wait).');
   else common.push('Starts the '+GCD+'s global wait between abilities.');
   if(a.cast>0)common.push('Moving cancels the cast; each hit you take has a '+siPct(CAST_PUSH)+' chance to interrupt it.');

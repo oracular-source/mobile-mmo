@@ -5,6 +5,7 @@
 const CHANGES=[
   {date:'Dec 20',items:[
     'Dungeon 1 has a new song, Drowned nave: slow and ominous, with its own sunken, watery instruments, on both floors, nearly five minutes.',
+    'Monsters above your level are tougher for spells and pets: for each level a monster is above you, your spells, damage over time and your pet do 10% less. Melee hits stay the same. The spell card says so.',
     'Levelling up plays a little music-box climb with the confetti.',
     'The crossroads songbirds chirp now (two different calls), now and then on their perches and when they fly off, instead of cawing like crows.',
     'The Ruined Chapel has a new song, Ash hymn: a slow, uneasy procession with its own new instruments (a breathy reed, a singing bowl, a soft harp and a wordless voice), nearly five minutes.',

@@ -805,10 +805,11 @@ function dummyFight(L,gap,secs,back,seed){
   const bot=BOTS[CLS],st={mode:'',fight:'dummy'};
   for(let t=0;t<15&&!bot.prep(st);t+=SIM_DT)update(SIM_DT);
   player.hp=maxHP(L);player.mp=maxMP(L);player.sit=false;
-  const m=arenaMob('cskel',L+gap,player.x+80,player.y);m.atPull=1;
-  // It walks up to you once like a normal pull (melee bots wait for a chasing mob to arrive), then never moves again.
+  // It stands right beside you from the start and never moves (melee bots wait for a chasing mob to arrive, and a pet
+  // drew a walking dummy away from the Shadow Knight, who then stood waiting).
+  const m=arenaMob('cskel',L+gap,player.x+14,player.y);m.atPull=1;
   const still=Object.assign({},m.def,{name:'the training dummy',spd:0,dmg:back/0.975,dmgl:0}); // 0.975: the hit roll's average (rr 0.7-1.25)
-  m.def=Object.assign({},still,{spd:m.def.spd});m.maxhp=m.hp=1e7;let frozen=false;
+  m.def=still;m.spd=0;m.maxhp=m.hp=1e7;m.fx=m.x;m.fy=m.y;
   const mpMax=maxMP(L),got={you:0,pet:0},hm=hitMob;
   // Count every hit on the dummy by who landed it (your pet's and a charmed monster's hits come in as 'pet').
   hitMob=function(mm,d,k,l,s){const h0=mm.hp;hm(mm,d,k,l,s);if(mm===m){const n=h0-mm.hp;if(s==='pet')got.pet+=n;else if(s!=='npc')got.you+=n}};
@@ -819,8 +820,7 @@ function dummyFight(L,gap,secs,back,seed){
     m.atk=1e9; // never swings
     if(first>=0){if(m.state!=='chase')m.state='chase';m.threat.p=Math.max(m.threat.p,1)} // never walks home (Feign Death, fear)
     update(SIM_DT);t+=SIM_DT;
-    if(!frozen&&dist(m,player)<=reachOf(m)+4){frozen=true;m.def=still;m.spd=0;m.fx=m.x;m.fy=m.y}
-    if(frozen){m.x=m.fx;m.y=m.fy} // knock-backs don't move it either (a Monk bot waits for a knocked mob to walk back)
+    m.x=m.fx;m.y=m.fy; // knock-backs don't move it either (a Monk bot waits for a knocked mob to walk back)
     if(first<0&&m.hp<m.maxhp)first=t;
     if(back>0&&first>=0&&!player.dead){acc+=SIM_DT;if(acc>=1){acc-=1;hurtPlayer(m)}}
     if(player.hp<hp0)taken+=hp0-player.hp;else heal+=player.hp-hp0;
