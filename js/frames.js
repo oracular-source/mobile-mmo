@@ -78,7 +78,7 @@ function fxRow(el,items){
       if(lid===2||lid===1&&r!==1||lid===3&&r===0){for(let x=a;x<=b;x++)f[y][x]=lid===2&&r===1?'k':src[a-1];return}
       for(let x=p;x<=pe;x++)f[y][x]=white;for(let x=p;x<=pe;x++)if(x+n>=a&&x+n<=b)f[y][x+n]=src[x]}));
     return 'url('+gridPic(S.rest.map((_,y)=>A.map(f=>f[y].join('')).join('')),c=>S.pal[c])+')'})()),show=k=>document.documentElement.style.setProperty('--stone',pic(k));
-  let was='0,0';show(was);setInterval(()=>{if(document.hidden||typeof orbLook!=='function')return;const n=Math.sign(orbLook()),k=n+','+orbLid();if(k!==was){was=k;show(k)}},50)})();
+  let was='0,0';show(was);setInterval(()=>{if(document.hidden||typeof orbLook!=='function'||typeof time==='undefined')return; /* CRASH9: this timer starts before js/render.js declares time */const n=Math.sign(orbLook()),k=n+','+orbLid();if(k!==was){was=k;show(k)}},50)})();
 // One stone pixel in page pixels, 2 (and 3 for the big one) rounded so it's a whole number of screen pixels. z = screen pixels per page pixel.
 function stoneSize(z){const s=document.documentElement.style;[2,3].forEach(n=>s.setProperty('--st'+n,Math.round(n*z)/z+'px'))}
 // The quest orb (owner, Dec 14): one line under your frame that starts with the wizard's orb. What's ready to turn in comes

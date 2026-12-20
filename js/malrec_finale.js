@@ -11,7 +11,9 @@
    the sim). Hooks: world.js startFinale / finishFinale / finaleAbort / finaleReset, anim.js fxTick / fxDraw / fxDrawLit /
    boltLights (light), net.js (a guest sees the eye too). */
 const MFIN={souls:[],eye:null,img:null};
-const MFN=MFIN_FX.n;
+// CRASH9 (Dec 20): if js/data/malrec_finale_fx.js didn't download, this file used to stop here and every frame then threw
+// on MFN (a crash loop). Now MFN is null and the hooks at the bottom of the file turn into no-ops.
+const MFN=typeof MFIN_FX!=='undefined'?MFIN_FX.n:null;
 // The pictures, built once on first use (mk is in render.js).
 function finImgs(){if(MFIN.img)return MFIN.img;const S=MFIN_FX.soul,E=MFIN_FX.eye,I={soul:{},shape:{}};
   Object.keys(S.tint).forEach(k=>{const pal=Object.assign({},S.base,S.tint[k]);I.soul[k]=S.f.map(r=>mk(r,pal))});
@@ -76,8 +78,8 @@ function finSoulDraw(s){const N=MFN.soul;if(s.t<N.wrap)return;const m=s.m,S=finS
 const MDEATH_OPT={soul:{out:1.45,fly:1.72,wrap:2.35},grow:0.3,rise:1.6,pop:1}; // his death's own frame times: MOB_DEATH_IMG.malrec in js/malrec.js
 // Out of the hood it stares straight ahead (owner, Dec 19 22:17: it looked round too much before the souls came out; was a
 // look round the room, Dec 17), and only once the souls come out of the hood does it look left, then right (MFIN_SUM).
-let MFN_GROW=0.8,MFN_RISE=MFN.eye.rise;
-(function mdeathWire(){const O=MDEATH_OPT;Object.assign(MFN.soul,O.soul);MFN_GROW=O.grow;MFN_RISE=O.rise})();
+let MFN_GROW=0.8,MFN_RISE=MFN?MFN.eye.rise:1.6;
+(function mdeathWire(){if(!MFN)return;const O=MDEATH_OPT;Object.assign(MFN.soul,O.soul);MFN_GROW=O.grow;MFN_RISE=O.rise})();
 function finEyeStart(x,y){if(logMute)return;const E=MFN.eye;
   const f=typeof fxo!=='undefined'&&fxo.find(q=>q.k==='flip'&&q.type==='malrec'&&q.t<0.5&&q.z===zoneId),A=MALREC_AT;
   const x0=f?f.x+(f.dir<0?-1:1)*A.eyeOut[0]:x,y0=f?f.y+A.eyeOut[1]:y-6;
@@ -201,3 +203,5 @@ function finLights(){const L=[],N=MFN.soul;MFIN.souls.forEach(s=>{if(s.t<N.out||
 function finFxClear(){MFIN.souls.length=0;finEyeAbort()}
 // Multiplayer: a guest doesn't run the finale (the host's bosses come as copies), but sees the eye over the sanctum.
 function finGuest(on,A){if(on){const R=A&&A.finale;if(!R||MFIN.eye)return;finEyeStart((R.x0+R.x1+1)/2*T,(R.y0+R.y1+1)/2*T+20)}else finEyeFlee()}
+// CRASH9: no finale pictures (the data file failed to load): the finale still plays, just without its souls and eye.
+if(!MFN){finSoul=()=>3;finEyeStart=finEyeFlee=finEyeAbort=finFxTick=finFxDraw=finFxDrawLit=finFxClear=finGuest=()=>{};finLights=()=>[]}
