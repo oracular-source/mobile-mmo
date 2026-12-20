@@ -609,7 +609,10 @@ const BOTS={
       if(th&&d<30+pad(th)&&!grounds.length&&B.can('totem')){B.use('totem');return}
       // 6. Mana low and health fine: Spirit Offering.
       if(B.mp()<0.25&&B.hp()>0.7&&B.can('canni')){B.use('canni');return}
-      // 7. Everything ticking: kite and let it rot. Out of reach of the mobs, top up with a heal.
+      // 7. Everything ticking: Spear Jab (Dec 20: the old bot only kited here and never used its main attack, so the
+      // Jab passive that ticks every poison once more never fired from level 7 on; a person keeps jabbing). Jab while
+      // healthy and no more than one other mob is on you; when hurt or swarmed, kite and let it rot.
+      if(B.hp()>=0.55&&on.length<=1){if(B.near(t,14)&&B.can('jab'))B.use('jab',t);return}
       if(th&&d<34+pad(th))B.kite(th);else if(dist(player,t)>75)B.near(t,75);else B.stop();
       if(B.hp()<0.7&&d>40&&B.can('sheal')){B.stop();B.use('sheal')}
     }
