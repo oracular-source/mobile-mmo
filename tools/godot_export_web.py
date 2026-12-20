@@ -29,14 +29,20 @@ def main() -> int:
     for f in OUT.iterdir():
         if f.is_file() and not f.name.startswith(name + ".") and (f.name.startswith("slice-") or f.name.startswith("index.")):
             f.unlink()
-    (OUT / "index.html").write_text(f"""<!doctype html>
+    # index.html never changes, so a cached copy is harmless: it asks for latest.txt with a fresh query each time
+    # (the ?t= skips GitHub Pages' ~10 min cache), then opens that build. Old builds' files are deleted above.
+    (OUT / "latest.txt").write_text(name + "\n")
+    (OUT / "index.html").write_text("""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="cache-control" content="no-cache">
 <title>Oren's Eye (Godot)</title>
-<!-- Written by tools/godot_export_web.py: always sends you to the newest build, {name}.html -->
-<script>location.replace("{name}.html" + location.search + location.hash);</script>
-<p><a href="{name}.html">Open the game (build {build})</a></p>
+<!-- Written by tools/godot_export_web.py: opens the newest build named in latest.txt (fetched fresh every time). -->
+<p id="m" style="font:16px sans-serif;color:#ccc;background:#111;padding:20px">Finding the newest build...</p>
+<script>
+fetch("latest.txt?t=" + Date.now(), {cache: "no-store"}).then(r => r.text()).then(n => {
+  location.replace(n.trim() + ".html" + location.search + location.hash);
+}).catch(() => { document.getElementById("m").textContent = "Couldn't reach the game. Check your connection and reload."; });
+</script>
 """)
     print(f"build {build}: godot-web/{name}.html")
     return 0
