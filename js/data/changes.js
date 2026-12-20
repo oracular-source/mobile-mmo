@@ -3,6 +3,9 @@
 // Full history: the start screen shows the newest 4 days, changelog.html (linked from there) shows every day.
 // Never delete old days; add new ones at the top.
 const CHANGES=[
+  {date:'Dec 20',items:[
+    'The Ruined Chapel has a new song, Ash hymn: a slow, uneasy procession with its own new instruments (a breathy reed, a singing bowl, a soft harp and a wordless voice), nearly five minutes.',
+  ]},
   {date:'Dec 19',items:[
     'Monk: you learn your skills in a new order, hitting and defending in turn: Dragon Strike at level 7 (was 11), Feign Death 8, Leg Sweep 9, Deflect 11.',
     'Monk: every Palm Strike that lands takes a second off Flurry\'s cooldown.',
