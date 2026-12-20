@@ -26,7 +26,7 @@ function arenaMob(type,lv,x,y,group){
   spawns.push(sp);return spawn(sp);
 }
 function arenaSpawn(f,L){
-  const lv=f.lv||L,x=player.x+80,y=player.y;
+  const lv=(f.lv||L)+(simGap||0),x=player.x+80,y=player.y;
   // lvs: each mob's own level. atPull marks the mobs there from the start (a named's guards), not ones raised mid-fight.
   return f.mobs.map((t,i)=>{const m=arenaMob(t,f.lvs?f.lvs[i]:lv,x+i*14,y+(i?14:0),f.mobs.length>1?'pair':null);if(m)m.atPull=1;return m});
 }
@@ -747,6 +747,7 @@ function simFight(f,L,seed,mode){
 }
 
 /* ---------- A full run for the class you're playing ---------- */
+let simGap=0; // runSim({gap}): every fight's mobs that many levels above you (BAL2 step 7)
 const simState={busy:false,last:null};
 // Keep the real character safe while a sim runs: no saving, no gear, no god mode, chat muted; simEnd puts it all back.
 function simBegin(){
@@ -773,6 +774,7 @@ function runSim(opts){
   const keep=simBegin();
   const seeds=opts.seeds||SIM_SEEDS,modes=SIM_MODES[CLS]||[{id:'',name:''}],jobs=[];
   const levels=opts.levels||SIM_LEVELS;
+  simGap=opts.gap||0;const lvOld=Object.assign({},LVGAP);if(opts.lvgap)Object.assign(LVGAP,opts.lvgap);
   modes.forEach(md=>levels.forEach(L=>SIM_FIGHTS.forEach(f=>{if(opts.fights&&opts.fights.indexOf(f.id)<0)return;if(!f.minL||L>=f.minL)jobs.push({md:md,L:L,f:f})})));
   const rows=[];let i=0;
   return new Promise(resolve=>{
@@ -784,13 +786,67 @@ function runSim(opts){
           kill:avg(w,'t'),dmg:avg(rs,'dmg'),mana:avg(rs,'mana'),rest:avg(w,'rest'),left:avg(rs.filter(r=>!r.win),'left'),petDied:rs.filter(r=>r.petDied).length});
         if(opts.onProgress)opts.onProgress(i,jobs.length);
         setTimeout(step,0);return}
-      simEnd(keep);
-      const res={cls:CLS,name:C.name,seeds:seeds,rows:rows};
+      simEnd(keep);simGap=0;Object.assign(LVGAP,lvOld);
+      const res={cls:CLS,name:C.name,seeds:seeds,gap:opts.gap||0,lvgap:opts.lvgap||null,rows:rows};
       simState.last=res;simState.lastAt=Date.now();resolve(res);
     };
     step();
   });
 }
+/* ---------- Training dummy (DUMMY1, Dec 20) ---------- */
+// Backend only (owner, Dec 19 23:41: "through the back end for you to test"): no art, no readout. Your class's bot fights a
+// dummy that never dies, never walks and never swings, for a set time. It logs your damage per second (yours and your pet's
+// apart), mana spent per second and when you'd run dry, healing per second, and with back:X a steady X damage a second on
+// you (before armour and the level gap; reaches you at any range) to time how long a tank or healer lasts. The dummy is a
+// crypt skeleton at your level + gap, so resists, shorter roots and DoTs and the step 7 switch (LVGAP) all count.
+// Bots play perfectly: a ceiling, not what a person gets.
+function dummyFight(L,gap,secs,back,seed){
+  seedRng(seed);pet=null;pet2=null;enterZone('arena');finaleReset();resetPlayer(L);
+  const bot=BOTS[CLS],st={mode:'',fight:'dummy'};
+  for(let t=0;t<15&&!bot.prep(st);t+=SIM_DT)update(SIM_DT);
+  player.hp=maxHP(L);player.mp=maxMP(L);player.sit=false;
+  const m=arenaMob('cskel',L+gap,player.x+80,player.y);m.atPull=1;
+  // It walks up to you once like a normal pull (melee bots wait for a chasing mob to arrive), then never moves again.
+  const still=Object.assign({},m.def,{name:'the training dummy',spd:0,dmg:back/0.975,dmgl:0}); // 0.975: the hit roll's average (rr 0.7-1.25)
+  m.def=Object.assign({},still,{spd:m.def.spd});m.maxhp=m.hp=1e7;let frozen=false;
+  const mpMax=maxMP(L),got={you:0,pet:0},hm=hitMob;
+  // Count every hit on the dummy by who landed it (your pet's and a charmed monster's hits come in as 'pet').
+  hitMob=function(mm,d,k,l,s){const h0=mm.hp;hm(mm,d,k,l,s);if(mm===m){const n=h0-mm.hp;if(s==='pet')got.pet+=n;else if(s!=='npc')got.you+=n}};
+  let t=0,mana=0,heal=0,taken=0,dry=-1,died=-1,acc=0,first=-1,mpLow=mpMax;
+  try{while(t<secs){
+    const hp0=player.hp,mp0=player.mp;
+    if(!B.counter())bot.think(st);
+    m.atk=1e9; // never swings
+    if(first>=0){if(m.state!=='chase')m.state='chase';m.threat.p=Math.max(m.threat.p,1)} // never walks home (Feign Death, fear)
+    update(SIM_DT);t+=SIM_DT;
+    if(!frozen&&dist(m,player)<=reachOf(m)+4){frozen=true;m.def=still;m.spd=0;m.fx=m.x;m.fy=m.y}
+    if(frozen){m.x=m.fx;m.y=m.fy} // knock-backs don't move it either (a Monk bot waits for a knocked mob to walk back)
+    if(first<0&&m.hp<m.maxhp)first=t;
+    if(back>0&&first>=0&&!player.dead){acc+=SIM_DT;if(acc>=1){acc-=1;hurtPlayer(m)}}
+    if(player.hp<hp0)taken+=hp0-player.hp;else heal+=player.hp-hp0;
+    if(player.mp<mp0)mana+=mp0-player.mp;mpLow=Math.min(mpLow,player.mp);
+    if(dry<0&&mpMax>0&&player.mp<mpMax*0.05)dry=t;
+    if(player.dead>0||player.hp<=0){died=t;break}
+    m.hp=Math.max(m.hp,1e6); // never dies
+  }}finally{hitMob=hm}
+  const T=Math.max(1,t-Math.max(0,first)),r1=x=>Math.round(x*10)/10;
+  return{gap:gap,secs:secs,start:r1(first),you:got.you/T,pet:got.pet/T,dps:(got.you+got.pet)/T,total:got.you+got.pet,
+    mps:mana/T,dry:r1(dry),mpEnd:mpMax?player.mp/mpMax:0,mpLow:mpMax?mpLow/mpMax:0,hps:heal/T,tps:taken/T,died:r1(died)}
+}
+// runDummy({lvl:9, gaps:[0,1,2,3], secs:[60,180], back:0, seeds:1, kit, forks, lvgap:{x:0.1,pet:1}}): one row per gap and length.
+function runDummy(opts){opts=opts||{};if(simState.busy||!BOTS[CLS])return null;const keep=simBegin(),L=opts.lvl||9,rows=[];
+  if(opts.kit){inv.equip=Object.assign({},STARTER[CLS]||{},simKit());inv.ench={};inv.lv={}}
+  const oldForks=forkPick,lvOld=Object.assign({},LVGAP);
+  forkPick=opts.forks?(typeof opts.forks==='string'?Object.fromEntries(MYFORKS.map(f=>[f.lvl,opts.forks])):opts.forks):{};
+  if(opts.lvgap)Object.assign(LVGAP,opts.lvgap);
+  try{(opts.gaps||[0,1,2,3]).forEach(g=>(opts.secs||[60,180]).forEach(sec=>{
+    const rs=[];for(let s=0;s<(opts.seeds||1);s++)rs.push(dummyFight(L,g,sec,opts.back||0,2000+s));
+    const avg=k=>rs.reduce((x,r)=>x+r[k],0)/rs.length;
+    rows.push({gap:g,secs:sec,dps:avg('dps'),you:avg('you'),pet:avg('pet'),total:avg('total'),mps:avg('mps'),hps:avg('hps'),tps:avg('tps'),
+      mpEnd:avg('mpEnd'),mpLow:avg('mpLow'),dry:rs.map(r=>r.dry),died:rs.map(r=>r.died),start:avg('start')})}))}
+  finally{forkPick=oldForks;Object.assign(LVGAP,lvOld)}
+  simEnd(keep);applyForks();return{cls:CLS,name:C.name,lvl:L,back:opts.back||0,lvgap:opts.lvgap||null,rows:rows}}
+
 /* ---------- Fork check (v0.38): both sides of each fork against the base ability ---------- */
 // The plan's rule: both sides a bit stronger than the base, about equal, better in different situations. So each side
 // fights a single, a pack of three and two long named fights at the fork's level; if one side wins everywhere, redesign.

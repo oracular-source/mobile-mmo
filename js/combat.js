@@ -11,6 +11,9 @@ const durTxt=d=>d>=9999?'':' ('+Math.round(d)+'s)';
    the last); aslow = default attack slow (swing time x); discord = Bard's Discord swing time x; atk = a mob's base swing
    time in seconds. TAP_R etc: reach in pixels of the area extras (16 px = 1 tile). */
 const ROLL={hit:[0.85,1.15],soft:[0.9,1.1],pet:[0.8,1.2]};
+// BAL2 step 7 test switch (DUMMY1, Dec 20): your damage drops x a level for each level a monster is above you, pets too
+// with pet:1, and miss adds a miss chance a level. All 0 in the game until the owner picks A, B or C; only the sim turns it on.
+const LVGAP={x:0,pet:0,miss:0};
 const DOT_TICK=3,HOT_TICK=2,ROOT_BREAK=0.25;
 const MOBX={snare:0.5,chill:0.12,chillMax:4,chillT:8,aslow:1.6,discord:1.25,atk:2};
 // SONG_EVERY: seconds between a song's pulses. PET_BURN: a fire elemental's burn (seconds, first tick). CHARM_X: a charmed
@@ -108,6 +111,8 @@ function hitMob(m,dmg,kind,label,src){
   const ally=src==='ally'||src==='allypet'; // another player's hit (multiplayer host): worked out on their phone already
   if(src!=='npc'&&!ally&&m.mark)dmg*=m.mark; // Ranger's Hunter's Mark: your (and your pet's) hits do more
   if(src!=='npc'&&!ally&&m.crack>0)dmg*=1.2; // Sunder (Warrior fork): cracked armor
+  if(LVGAP.x&&src!=='npc'&&!ally&&(src!=='pet'||LVGAP.pet)){const ld=m.lv-player.lvl;if(ld>0){
+    if(LVGAP.miss&&rng()<LVGAP.miss*ld){floatText(m.x,m.y-18,'MISS','#cfd6e0',0,'small');return}dmg*=Math.max(0.2,1-LVGAP.x*ld)}}
   // Crit (stats pass): your own hits, on your own phone. Since v0.209 (tighter balance) DoT ticks and your pet's hits can
   // crit too, so DEX gear helps pet and DoT classes as much as nukers. Songs and damage shields still never crit.
   let crit=false;if((!src||src==='pet')&&kind!=='song'&&kind!=='shield'&&rng()<critChance()){crit=true;dmg*=CRIT.x}
