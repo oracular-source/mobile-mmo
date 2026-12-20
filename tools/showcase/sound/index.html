@@ -31,7 +31,16 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(max-width:600px){.pair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
-<div class="band" style="padding-bottom:0"><p class="tag"><b>Newest first.</b> Open now: the Dungeon 1 picks and two small sounds (songbird chirp, level-up). The chapel&#39;s Ash hymn is in the game. Everything you&#39;ve finished (the slower Ash hymn speeds, the first chapel and Dungeon 1 samples, Wolfwood, the tunnel, the town, the crossroads, the graveyard and older sound rounds) is folded under &quot;Earlier rounds&quot; at the bottom.</p></div>
+<div class="band" style="padding-bottom:0"><p class="tag"><b>Newest first.</b> Open now: Dungeon 1, ominous versions (2 questions). In the game: the chapel&#39;s Ash hymn, the songbird chirps, the level-up climb. Everything you&#39;ve finished (the slower Ash hymn speeds, the first chapel and Dungeon 1 samples, Wolfwood, the tunnel, the town, the crossroads, the graveyard and older sound rounds) is folded under &quot;Earlier rounds&quot; at the bottom.</p></div>
+<div class="band" id="mus11d">
+<p class="tag">Sound chat · Dungeon 1, more ominous · Dec 20 · <b>waiting on you</b></p>
+<h2>Dungeon 1: the three samples, ominous instead of sad</h2>
+<p>Your note: they sounded sad. Same three takes on the dungeon&#39;s own instruments, each a little slower. The hopeful chords are gone, the bass creeps by half steps, and the tunes climb into the tension and stop there instead of sighing back home. The music box still has the tune.</p>
+<div class="clips" style="grid-template-columns:minmax(0,1fr)"><figure class="clip song"><video src="docs/media/clips/v0.627-stroll-dungeon.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus11-dungeon-dark-da.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>A · Drowned nave</b> (1:54) 78 beats a minute, half-time. The bass sinks a half step and back; two tense chords where it used to lift.</figcaption></figure><figure class="clip song"><video src="docs/media/clips/v0.627-stroll-dungeon.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus11-dungeon-dark-db.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>B · Procession</b> (1:37) 92, a walking beat. The march leans on a dark half step; phrases end unresolved.</figcaption></figure><figure class="clip song"><video src="docs/media/clips/v0.627-stroll-dungeon.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus11-dungeon-dark-dc.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>C · Creeping</b> (1:30) 100, a steady low pulse. The bass creeps between two notes a half step apart; the endings hang on the uneasy chord.</figcaption></figure></div>
+<div class="ask"><b>Questions</b><ol start="12"><li>Which one for Dungeon 1&#39;s full song: A, B or C? <i>My pick: A, Drowned nave: the sinking bass fits the flooded floor and the Prior.</i></li>
+<li>Music box on the tune here too, or a lead voice of the dungeon&#39;s own (the low bow or the sunken keys)? <i>My pick: keep the music box, it&#39;s our game&#39;s voice; say if it&#39;s too sweet down here.</i></li></ol></div>
+<script>document.querySelectorAll('#mus11d .song').forEach(function(x){var a=x.querySelector('audio'),v=x.querySelector('video');a.addEventListener('play',function(){document.querySelectorAll('audio').forEach(function(b){if(b!==a)b.pause()});v.play().catch(function(){})});a.addEventListener('pause',function(){v.pause()})})</script>
+</div>
 <div class="band" id="mus10f">
 <p class="tag">Sound chat · the chapel, Ash hymn full song · Dec 20 · <b>you: &quot;sounds great&quot;; in the game</b></p>
 <h2>The Ruined Chapel: Ash hymn, full length (4:41)</h2>
@@ -43,12 +52,12 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 <script>document.querySelectorAll('#mus10f .song').forEach(function(x){var a=x.querySelector('audio'),v=x.querySelector('video');a.addEventListener('play',function(){document.querySelectorAll('audio').forEach(function(b){if(b!==a)b.pause()});v.play().catch(function(){})});a.addEventListener('pause',function(){v.pause()})})</script>
 </div>
 <div class="band" id="small1">
-<p class="tag">Sound chat · small sounds · Dec 20 · <b>waiting on you</b></p>
+<p class="tag">Sound chat · small sounds · Dec 20 · <b>you: both chirps at random, the music box climb; in the game</b></p>
 <h2>Songbird chirp and level-up sound</h2>
 <h3 style="font-family:'Pixelify Sans',Inter,sans-serif">The crossroads songbirds (they still use the crow's caw)</h3><div class="area"><h3>A · Tsee-tsee</h3><p>Two quick soft whistles, each a little rise and dip. As loud as the crow.</p><audio src="docs/media/clips/snd-chirp-a.mp3" controls preload="none" style="width:100%"></audio></div><div class="area"><h3>B · Warble</h3><p>A short trill, then one falling note.</p><audio src="docs/media/clips/snd-chirp-b.mp3" controls preload="none" style="width:100%"></audio></div>
-<div class="ask"><b>Question</b><ol start="10"><li>Chirp A or B? <i>My pick: A: short and light, won&#39;t get old with three kinds of bird about.</i></li></ol></div>
+<div class="ask"><b>Question</b><ol start="10"><li>Answered: both, at random.</li></ol></div>
 <h3 style="font-family:'Pixelify Sans',Inter,sans-serif">Level up (plays with the confetti)</h3><div class="area"><h3>A · Music box climb</h3><p>Three soft music-box notes climbing, over a low, soft bell. Our Toy Box sound.</p><audio src="docs/media/clips/snd-levelup-a.mp3" controls preload="none" style="width:100%"></audio></div><div class="area"><h3>B · Warm swell</h3><p>A warm chord swelling in, with a celesta touch as it peaks.</p><audio src="docs/media/clips/snd-levelup-b.mp3" controls preload="none" style="width:100%"></audio></div>
-<div class="ask"><b>Question</b><ol start="11"><li>Level-up A or B? <i>My pick: A: it sounds like the game&#39;s music, short and clear over a fight.</i></li></ol></div>
+<div class="ask"><b>Question</b><ol start="11"><li>Answered: A, the music box climb.</li></ol></div>
 </div>
 <div class="band" id="mus10n">
 <p class="tag">Sound chat · new instruments for the chapel and Dungeon 1 · Dec 19 · <b>you: &quot;this all sounds good&quot;, hollow voice cleaned; picks waiting</b></p>
@@ -64,7 +73,7 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 <div class="clips" style="grid-template-columns:minmax(0,1fr)"><figure class="clip song"><video src="docs/media/clips/v0.627-stroll-dungeon.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus11-dungeon-new-da.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>A · Drowned nave, new instruments</b> (1:49)</figcaption></figure><figure class="clip song"><video src="docs/media/clips/v0.627-stroll-dungeon.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus11-dungeon-new-db.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>B · Procession, new instruments</b> (1:33)</figcaption></figure><figure class="clip song"><video src="docs/media/clips/v0.627-stroll-dungeon.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus11-dungeon-new-dc.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>C · Creeping, new instruments</b> (1:26)</figcaption></figure></div>
 <div class="ask"><b>Questions: Dungeon 1</b><ol start="3">
 <li>Answered: all four stay.</li>
-<li>Which take for the full song, with the new sound: A, B or C? <i>My pick: A, Drowned nave.</i></li>
+<li>Moved up: the ominous versions above.</li>
 <li>Should the music box stay on the tune here too, or give the dungeon a new lead voice of its own (the low bow or the sunken keys)? <i>My pick: keep the music box so it still sounds like our game; say if it's too sweet for the dungeon.</i></li>
 </ol></div>
 <script>document.querySelectorAll('#mus10n audio').forEach(function(a){var f=a.closest('.song'),v=f&&f.querySelector('video');a.addEventListener('play',function(){document.querySelectorAll('audio').forEach(function(b){if(b!==a)b.pause()});if(v)v.play().catch(function(){})});a.addEventListener('pause',function(){if(v)v.pause()})})</script>
