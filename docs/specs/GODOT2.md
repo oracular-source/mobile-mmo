@@ -31,8 +31,8 @@ The cast is one module (one gate for pad, keys and auto-cast); the kill payout r
 - **Sounds recorded** (Q8): 3-5 fixed versions per effect, picked at random; music is already files.
 - **Cleanups** (Q9): class switch without restart; drop the Gate Road and the draft-look flags; glossary names in code (malrec → iris); areas stay separate, joined at the edges.
 - **Target phones:** S20 series and up (Q10); a "what can it run on?" benchmark later (BENCH1, backlog). The group host's load gets measured when multiplayer goes in.
-- **His brother reads this plan before any port code** (Q11).
-- **Order** (round 2): Zone 1 art finishes first (Dec 20 order); meanwhile this plan, his brother's read, and the tools (exporters for every area, monster and character; the map importer; the data converter; sound recording) since they don't touch the web game and can be re-run.
+- **His brother doesn't need to sign off** (owner, Dec 20 14:28, replaces Q11: "This isn't his job. He's just helping me when he can"): he and the owner go over it on a call later; any discrepancies come back as notes. Port work doesn't wait for him.
+- **Order** (round 2): Zone 1 art finishes first (Dec 20 order); meanwhile this plan and the tools (exporters for every area, monster and character; the map importer; the data converter; sound recording) since they don't touch the web game and can be re-run.
 - **First slice** (pilot first): crossroads + rat tunnel, Warrior, start to finish (town walk, rats and beetles, tunnel, levelling, loot, saving) on the real layers; his OK before helpers fan out to all 14 classes and the rest of Zone 1.
 - **UI:** the new Grave-iron UI built straight in Godot; pilot one screen first (main menu + character select, or the action bar and health bars). MENU1 mock-up and its pictures can be designed before the port (they carry over); the working screens are built once, in Godot (owner, Dec 20 14:17).
 - **Browser first** for friends (the same link, phone or PC); Android app later; check one iPhone before friends join.
@@ -56,4 +56,5 @@ The first slice above. Before it: the tools, each shown to him on one page (e.g.
 
 ## Open questions
 1. Godot 4.8 stable vs release candidate: check his editor and export templates match before the port (a fact, the Godot chat checks).
-2. His brother's notes on this plan.
+2. Anything from his call with his brother.
+3. Portrait, not landscape: the pilot's project is set to landscape 1280x720; the real build is portrait (Nov 17 decision).
