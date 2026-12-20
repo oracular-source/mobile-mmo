@@ -520,6 +520,23 @@ def build(d):
             report['oddities'].append('item %s has unconverted fields %s' % (iid, extra))
         write(files, 'items/%s.tres' % new_id(iid), t.text(props))
 
+    # Rules-wide numbers (GODOT2 layer 2 reads them through game/rules/tuning.gd). Plain JSON, not a .tres: one flat table
+    # of knobs the sim may override, written straight from the JS values. pools: each pilot class's random gear pools in
+    # the JS order of ITEMS (state.js pool), so a seeded pick() picks the same item.
+    pools = {}
+    for cid in PILOT_CLASSES:
+        C = d['CLASSES'][cid]
+        pools[cid] = {r: [new_id(i) for i in d['ITEM_ORDER'] if d['ITEMS'][i]['rar'] == r and in_pool(i, d['ITEMS'][i])
+                          and for_me(d['ITEMS'][i], cid, C, d['WPN_OF'])] for r in ('common', 'uncommon', 'rare')}
+    tuning = {k: d[k] for k in ('XP_KILL', 'KILLS_PER_LEVEL', 'LEVEL_CAP', 'STD_MOB', 'TOUGH_RANGE', 'AREA_XP', 'AGGRO',
+                                'STATS', 'CRIT', 'MOBX', 'ROLL', 'LVGAP', 'CAST_PUSH', 'DOT_TICK', 'GCD', 'PSPEED', 'BUFFX',
+                                'ARRIVE', 'WADE', 'GROUP_XP', 'SOUL_XP', 'SOUL_FREE_LV', 'SOUL_TOUCH', 'ZONE_OF')}
+    tuning['LOOT'] = {k: L[k] for k in ('coin', 'junk', 'mobCommon', 'mobCommonLv', 'mobUnc', 'mobRare', 'mobRareLv', 'caveX',
+                                        'namedPink', 'pinkStep', 'namedBlue', 'blueCD', 'orbMob', 'orbMobLv', 'orbNamed', 'orbRare')}
+    tuning['pools'] = pools
+    tuning['_source'] = 'js/data/*.js, combat.js (ROLL LVGAP CAST_PUSH DOT_TICK MOBX ARRIVE), state.js (GCD PSPEED BUFFX), fx.js (WADE)'
+    write(files, 'tuning.json', json.dumps(tuning, indent=1, sort_keys=True) + '\n')
+
     # What the test compares against: a few numbers straight from the JS.
     W = d['CLASSES']['warrior']
     expect = {

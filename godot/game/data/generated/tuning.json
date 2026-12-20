@@ -1,0 +1,200 @@
+{
+ "AGGRO": {
+  "cap": 1.25,
+  "floor": 0.8,
+  "step": 0.1,
+  "zone": {
+   "chapel": 1,
+   "cross": 1,
+   "crypt": 1,
+   "d1": 1,
+   "d2": 1,
+   "gy": 1,
+   "town": 1,
+   "tunnel": 1,
+   "wolf": 1
+  }
+ },
+ "AREA_XP": {
+  "chapel": 1.7
+ },
+ "ARRIVE": {
+  "close": 0.6,
+  "grace": 3,
+  "pad": 32
+ },
+ "BUFFX": {
+  "bark": 0.75,
+  "hide": 0.7,
+  "sprint": 1.5,
+  "stance": 0.75,
+  "travel": 1.6,
+  "travelFight": 1.35,
+  "wardAC": 8,
+  "wardHP": 1.1
+ },
+ "CAST_PUSH": 0.15,
+ "CRIT": {
+  "base": 0.05,
+  "cls": {
+   "paladin": 0.04,
+   "rogue": 0.07,
+   "shadowknight": 0.04,
+   "warrior": 0.04,
+   "wizard": 0.07
+  },
+  "x": 1.5
+ },
+ "DOT_TICK": 3,
+ "GCD": 1.5,
+ "GROUP_XP": [
+  1,
+  1,
+  1.14,
+  1.17,
+  1.2,
+  1.2,
+  1.19,
+  1.19,
+  1.19
+ ],
+ "KILLS_PER_LEVEL": [
+  0,
+  8,
+  11,
+  14,
+  17,
+  20,
+  23,
+  26,
+  29,
+  32,
+  35,
+  38,
+  41,
+  44,
+  47,
+  50
+ ],
+ "LEVEL_CAP": 16,
+ "LOOT": {
+  "blueCD": 30,
+  "caveX": 1.5,
+  "coin": 3,
+  "junk": 0.7,
+  "mobCommon": 0.08,
+  "mobCommonLv": 0.00115,
+  "mobRare": 0.0035,
+  "mobRareLv": 4,
+  "mobUnc": 0.016,
+  "namedBlue": 0.2,
+  "namedPink": 0.1,
+  "orbMob": 0.022222222222222223,
+  "orbMobLv": 3,
+  "orbNamed": 0.5,
+  "orbRare": 0.8,
+  "pinkStep": 0.05
+ },
+ "LVGAP": {
+  "melee": 0,
+  "miss": 0,
+  "pet": 1,
+  "x": 0.1
+ },
+ "MOBX": {
+  "aslow": 1.6,
+  "atk": 2,
+  "chill": 0.12,
+  "chillMax": 4,
+  "chillT": 8,
+  "discord": 1.25,
+  "snare": 0.5
+ },
+ "PSPEED": 34,
+ "ROLL": {
+  "hit": [
+   0.85,
+   1.15
+  ],
+  "pet": [
+   0.8,
+   1.2
+  ],
+  "soft": [
+   0.9,
+   1.1
+  ]
+ },
+ "SOUL_FREE_LV": 4,
+ "SOUL_TOUCH": 10,
+ "SOUL_XP": 0.05,
+ "STATS": {
+  "dex": 0.005,
+  "int": 0.03,
+  "pet": 0.03,
+  "sta": 3,
+  "str": 0.02,
+  "wisMana": 5,
+  "wisRegen": 0.03
+ },
+ "STD_MOB": {
+  "dmg": 3.2,
+  "dmgl": 1.5,
+  "hp": 50,
+  "hpl": 20
+ },
+ "TOUGH_RANGE": [
+  0.5,
+  2
+ ],
+ "WADE": 0.6,
+ "XP_KILL": {
+  "base": 10,
+  "grow": 1.08
+ },
+ "ZONE_OF": {
+  "chapel": "chapel",
+  "crossroads": "cross",
+  "crypt": "crypt",
+  "dungeon1": "d1",
+  "dungeon1_f2": "d2",
+  "graveyard": "gy",
+  "rat_tunnel": "tunnel",
+  "town1": "town",
+  "wolfwood": "wolf"
+ },
+ "_source": "js/data/*.js, combat.js (ROLL LVGAP CAST_PUSH DOT_TICK MOBX ARRIVE), state.js (GCD PSPEED BUFFX), fx.js (WADE)",
+ "pools": {
+  "warrior": {
+   "common": [
+    "cap",
+    "legs",
+    "sandals",
+    "gloves",
+    "cring",
+    "rsword",
+    "ishield",
+    "tunic",
+    "neckbead"
+   ],
+   "rare": [
+    "gravemail",
+    "gwblade",
+    "gwhelm",
+    "barrowgreaves",
+    "necktorc"
+   ],
+   "uncommon": [
+    "mosscap",
+    "boots",
+    "coif",
+    "axe",
+    "kite",
+    "ringmail",
+    "wolfgloves",
+    "gdbreeches",
+    "neckfang"
+   ]
+  }
+ }
+}

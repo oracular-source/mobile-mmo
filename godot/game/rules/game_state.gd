@@ -1,0 +1,99 @@
+class_name GameState
+extends RefCounted
+## Everything that is true about the game right now, in one place. Only rules code changes it, and only inside
+## Authority.step. No nodes, no screen: a sim, a test, a phone or a server can each hold one.
+
+const TICK := 1.0 / 30.0             # sim.js SIM_DT: 30 rules ticks a second on every screen
+
+var time: float = 0.0                # game clock (seconds); nothing reads the real-world clock
+var tick_n: int = 0
+var rng := GameRng.new()
+var tuning: RulesTuning
+var events := RulesEvents.new()
+var map: GameMap
+var paths: Pathing
+var players: Dictionary = {}         # id -> PlayerModel
+var mobs: Array[MobModel] = []
+var spawns: Array[SpawnPoint] = []
+var monsters: Dictionary = {}        # type id -> MonsterDef
+var timers: Array[Dictionary] = []   # {at, kind, data}: game-time timers (no Timer nodes, no setTimeout)
+var kills: Dictionary = {}           # journal: monster type -> kills
+var world_reactions: Array[Callable] = []   # kill payout's last step: quest credit, seals, a finale (s, mob, player)
+var next_id: int = 1
+
+
+func _init(t: RulesTuning) -> void:
+	tuning = t
+
+
+func set_map(m: GameMap) -> void:
+	map = m
+	paths = Pathing.new(m, tuning.wade)
+	mobs.clear()
+	spawns.clear()
+	timers.clear()
+
+
+func new_id() -> int:
+	next_id += 1
+	return next_id
+
+
+func player(pid: int) -> PlayerModel:
+	return players.get(pid)
+
+
+func mob(mid: int) -> MobModel:
+	if mid < 0:
+		return null
+	for m in mobs:
+		if m.id == mid:
+			return m
+	return null
+
+
+func monster_def(type: StringName) -> MonsterDef:
+	if not monsters.has(type):
+		monsters[type] = load("res://game/data/generated/monsters/%s.tres" % type)
+	return monsters[type]
+
+
+func add_timer(delay: float, kind: StringName, data: Dictionary) -> void:
+	timers.append({"at": time + delay, "kind": kind, "data": data})
+
+
+## The area's spawn lines (area.json) as spawn points; each comes up at once (spawns.js runs spawn() on load).
+func load_spawns() -> void:
+	for s: Dictionary in map.spawns:
+		var sp := SpawnPoint.new()
+		sp.index = int(s.i)
+		sp.type = StringName(s.type)
+		sp.x = s.x
+		sp.y = s.y
+		sp.lv = Vector2i(int(s.lv[0]), int(s.lv[1]))
+		sp.group = str(s.group) if s.group != null else ""
+		sp.named = s.kind == "named"
+		spawns.append(sp)
+
+
+## spawns.js spawn(): the level is rolled in its range, the wander clock starts at 1-4 s (two dice, in this order).
+func spawn(sp: SpawnPoint) -> MobModel:
+	var d := monster_def(sp.type)
+	var m := MobModel.new()
+	m.id = new_id()
+	m.def = d
+	m.type = sp.type
+	m.sp = sp
+	m.lv = int(floor(rng.rr(sp.lv.x, sp.lv.y + 1)))
+	m.maxhp = d.hp + d.hp_per_level * m.lv
+	m.hp = m.maxhp
+	m.x = sp.x
+	m.y = sp.y
+	m.hx = sp.x
+	m.hy = sp.y
+	m.wx = sp.x
+	m.wy = sp.y
+	m.wt = rng.rr(1, 4)
+	sp.mob = m
+	mobs.append(m)
+	return m

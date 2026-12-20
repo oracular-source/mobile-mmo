@@ -1,0 +1,70 @@
+class_name Intent
+extends RefCounted
+## What a player asks for. Touch, keys, a bot or a guest's network message all become these and go to the Authority,
+## which checks and applies them inside the tick. Nothing else changes a player.
+
+enum Kind { MOVE_TO, STOP, SET_TARGET, CAST_SLOT, CAST_ABILITY, AUTO_ATTACK, SIT, RESPAWN }
+
+var kind: Kind
+var at: Vector2 = Vector2.ZERO
+var target_id: int = -1
+var slot: int = 0
+var ability_id: StringName
+var on: bool = false
+
+
+static func move_to(p: Vector2) -> Intent:
+	var i := Intent.new()
+	i.kind = Kind.MOVE_TO
+	i.at = p
+	return i
+
+
+static func stop() -> Intent:
+	var i := Intent.new()
+	i.kind = Kind.STOP
+	return i
+
+
+static func set_target(mob_id: int) -> Intent:
+	var i := Intent.new()
+	i.kind = Kind.SET_TARGET
+	i.target_id = mob_id
+	return i
+
+
+## A tapped button (pad, grid or key): slot 0-7.
+static func cast_slot(s: int) -> Intent:
+	var i := Intent.new()
+	i.kind = Kind.CAST_SLOT
+	i.slot = s
+	return i
+
+
+## A cast by ability id, with an optional target first (bots; a spellbook tap).
+static func cast_ability(ab_id: StringName, mob_id: int = -1) -> Intent:
+	var i := Intent.new()
+	i.kind = Kind.CAST_ABILITY
+	i.ability_id = ab_id
+	i.target_id = mob_id
+	return i
+
+
+static func auto_attack(want: bool) -> Intent:
+	var i := Intent.new()
+	i.kind = Kind.AUTO_ATTACK
+	i.on = want
+	return i
+
+
+static func sit(want: bool) -> Intent:
+	var i := Intent.new()
+	i.kind = Kind.SIT
+	i.on = want
+	return i
+
+
+static func respawn() -> Intent:
+	var i := Intent.new()
+	i.kind = Kind.RESPAWN
+	return i

@@ -1,0 +1,321 @@
+class_name Pathing
+extends RefCounted
+## Walking: the straight step with sliding (fx.js moveToward) and the way round things (path.js walkPath on the monsters'
+## PF1 grid). One of these per map; it caches the walk grid and the distance maps and rebuilds them if collision changes.
+## Pilot: players use the monsters' grid too (the web game's own tap grid also keeps you off exit tiles: to do).
+
+const T := 16
+const FAR := 0xffff
+const LOOK := 4                      # path.js PATH_LOOK: tiles ahead it looks to cut corners
+const CACHE := 24
+const DIRS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1),
+	Vector2i(1, 1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(-1, -1)]
+const SPOTS: Array[Vector2i] = [Vector2i(8, 8), Vector2i(3, 8), Vector2i(13, 8), Vector2i(8, 4), Vector2i(8, 13),
+	Vector2i(4, 4), Vector2i(12, 4), Vector2i(4, 13), Vector2i(12, 13)]   # path.js MOB_SPOTS
+
+var map: GameMap
+var slow_x: float = 0.6
+var _built_version: int = -1
+var _open := PackedByteArray()       # w*h, 1 = a body fits somewhere in the tile
+var _spot := PackedByteArray()       # w*h*2, where in the tile it stands
+var _no := PackedInt32Array()        # w*h, step bits a body doesn't fit through
+var _fields: Dictionary = {}         # goal tile index -> PackedInt32Array distances (least recently used first)
+
+
+func _init(m: GameMap, wade: float) -> void:
+	map = m
+	slow_x = wade
+
+
+## fx.js moveToward: one straight step, sliding round what it bumps, turning only on a clear sideways step.
+## Returns true when it has arrived.
+func step_toward(e: Actor, tx: float, ty: float, spd: float, dt: float) -> bool:
+	var dx := tx - e.x
+	var dy := ty - e.y
+	var d := sqrt(dx * dx + dy * dy)
+	if d < 0.5:
+		return true
+	if map.slow_at(e.x, e.y):
+		spd *= slow_x
+	var step := minf(d, spd * dt)
+	var vx := dx / d * step
+	var vy := dy / d * step
+	var was := _wet3(e.x, e.y)
+	var wd := not _wide(e.x, e.y)
+	var bk := func(px: float, py: float) -> bool:
+		return (_wide(px, py) if wd else map.blocked(px, py)) or (not was and _wet3(px, py))
+	if not bk.call(e.x + vx, e.y):
+		e.x += vx
+	elif absf(vx) > 0.01:
+		for n: float in _side(vy, 3.0):
+			if not bk.call(e.x + vx, e.y + n):
+				e.y += signf(n) * absf(vx)
+				break
+	if not bk.call(e.x, e.y + vy):
+		e.y += vy
+	elif absf(vy) > 0.01:
+		for n: float in _side(vx, 3.0):
+			if not bk.call(e.x + n, e.y + vy):
+				e.x += signf(n) * absf(vy)
+				break
+	e.x = clampf(e.x, 4.0, map.w_px - 4.0)
+	e.y = clampf(e.y, 8.0, map.h_px - 2.0)
+	if absf(vx) > step * 0.4:
+		e.dir = 1 if vx > 0.0 else -1
+	if step > 0.0:
+		e.face = Vector2(dx, dy) / d
+	e.walk += dt
+	e.moved = true
+	return d <= step + 0.01
+
+
+static func _side(lean: float, k: float) -> Array[float]:
+	if lean > 0.01:
+		return [k, -k]
+	if lean < -0.01:
+		return [-k, k]
+	return [k, -k]
+
+
+func _wide(px: float, py: float) -> bool:
+	return map.blocked(px, py) or map.blocked(px - 3.0, py) or map.blocked(px + 3.0, py)
+
+
+func _wet3(px: float, py: float) -> bool:
+	return map.wet_at(px - 4.0, py) or map.wet_at(px + 4.0, py) or map.wet_at(px, py - 4.0)
+
+
+## path.js bodyLine: a body's width fits all the way, checked every pixel; never newly into water.
+func body_line(ax: float, ay: float, bx: float, by: float) -> bool:
+	var dx := bx - ax
+	var dy := by - ay
+	var n := maxi(1, int(ceil(sqrt(dx * dx + dy * dy))))
+	var fit := not _wide(ax, ay)
+	var dry := not _wet3(ax, ay)
+	for i in range(1, n + 1):
+		var x := ax + dx * i / n
+		var y := ay + dy * i / n
+		if map.blocked(x, y):
+			return false
+		if _wide(x, y):
+			if fit:
+				return false
+		else:
+			fit = true
+		if _wet3(x, y):
+			if dry:
+				return false
+		else:
+			dry = true
+	return true
+
+
+## path.js pathTo for monsters and pets (PF1 walkPath): straight when a body fits all the way, else one corner at a time
+## down the distance map. Returns true when it has arrived.
+func path_to(e: Actor, tx: float, ty: float, spd: float, dt: float) -> bool:
+	_sync()
+	var w: Dictionary = e.wp
+	if not w.is_empty() and (w.tx != tx or w.ty != ty or Vector2(w.x - e.x, w.y - e.y).length() > w.d + 2.0):
+		w = {}
+	if w.is_empty():
+		if body_line(e.x, e.y, tx, ty):
+			e.wp = {}
+			return step_toward(e, tx, ty, spd, dt)
+		var gx := int(floor(tx / T))
+		var gy := int(floor(ty / T))
+		if not _ok(gx, gy):
+			var best := Vector2i(-1, -1)
+			var bd := 1e9
+			for dd in DIRS:
+				if not _ok(gx + dd.x, gy + dd.y):
+					continue
+				var dist := Vector2(_sx(gx + dd.x, gy + dd.y) - tx, _sy(gx + dd.x, gy + dd.y) - ty).length()
+				if dist < bd:
+					bd = dist
+					best = Vector2i(gx + dd.x, gy + dd.y)
+			if best.x >= 0:
+				gx = best.x
+				gy = best.y
+		var f := _field(gx, gy)
+		var p := _first(e, f)
+		if p.x < 0:
+			return step_toward(e, tx, ty, spd, dt)
+		var x := p.x
+		var y := p.y
+		var aim := Vector2(_sx(x, y), _sy(x, y))
+		if f[y * map.w + x] == 0 and (aim.distance_to(e.pos()) < 1.0 or body_line(e.x, e.y, tx, ty)):
+			return step_toward(e, tx, ty, spd, dt)
+		for _s in LOOK:
+			var cur := f[y * map.w + x]
+			if cur == 0:
+				break
+			var bx := -1
+			var by := -1
+			var bv := cur
+			var bdd := 1e9
+			for dd in DIRS:
+				if not _step(x, y, dd.x, dd.y):
+					continue
+				var v := f[(y + dd.y) * map.w + x + dd.x]
+				var ddd := Vector2(_sx(x + dd.x, y + dd.y) - tx, _sy(x + dd.x, y + dd.y) - ty).length()
+				if v < bv or (v == bv and v < cur and ddd < bdd):
+					bv = v
+					bdd = ddd
+					bx = x + dd.x
+					by = y + dd.y
+			if bx < 0:
+				break
+			x = bx
+			y = by
+			var c := Vector2(_sx(x, y), _sy(x, y))
+			if body_line(e.x, e.y, c.x, c.y):
+				aim = c
+			else:
+				break
+		if aim.distance_to(e.pos()) < 0.5:
+			# Within half a pixel of its own tile's spot, the straight step can't move it (moveToward's dead zone) and
+			# the pixel line to the next spot can differ from the spot-to-spot line the grid was checked with, so a
+			# monster could stand there for good. Stand it on the spot: next tick the grid's own line holds.
+			e.x = aim.x
+			e.y = aim.y
+		w = {"tx": tx, "ty": ty, "x": aim.x, "y": aim.y, "d": 1e9}
+		e.wp = w
+	w.d = Vector2(w.x - e.x, w.y - e.y).length()
+	if step_toward(e, w.x, w.y, spd, dt) or w.d < 0.6 or Vector2(w.x - e.x, w.y - e.y).length() > w.d - 0.01:
+		e.wp = {}
+	return false
+
+
+## How many steps a tile is from the goal on the walk grid (FAR = can't get there).
+func steps_between(a: Vector2, b: Vector2) -> int:
+	_sync()
+	var f := _field(int(floor(b.x / T)), int(floor(b.y / T)))
+	var ax := int(floor(a.x / T))
+	var ay := int(floor(a.y / T))
+	if ax < 0 or ay < 0 or ax >= map.w or ay >= map.h:
+		return FAR
+	return f[ay * map.w + ax]
+
+
+# --- the walk grid (path.js mobWalkRows) -----------------------------------------------------------------------------
+
+func _sync() -> void:
+	if _built_version == map.version:
+		return
+	_built_version = map.version
+	_fields.clear()
+	var n := map.w * map.h
+	_open.resize(n)
+	_open.fill(0)
+	_spot.resize(n * 2)
+	_no.resize(n)
+	_no.fill(0)
+	for y in map.h:
+		for x in map.w:
+			if map.is_water_tile(x, y):
+				continue
+			for s in SPOTS:
+				var px := x * T + s.x
+				var py := y * T + s.y
+				if not _wide(px, py) and not _wet3(px, py):
+					_open[y * map.w + x] = 1
+					_spot[(y * map.w + x) * 2] = s.x
+					_spot[(y * map.w + x) * 2 + 1] = s.y
+					break
+	for y in map.h:
+		for x in map.w:
+			if _open[y * map.w + x] == 0:
+				continue
+			for dd: Vector2i in [Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1), Vector2i(-1, 1)]:
+				if _ok(x + dd.x, y + dd.y) and not body_line(_sx(x, y), _sy(x, y), _sx(x + dd.x, y + dd.y), _sy(x + dd.x, y + dd.y)):
+					_no[y * map.w + x] |= _bit(dd.x, dd.y)
+					_no[(y + dd.y) * map.w + x + dd.x] |= _bit(-dd.x, -dd.y)
+
+
+func _ok(x: int, y: int) -> bool:
+	return x >= 0 and y >= 0 and x < map.w and y < map.h and _open[y * map.w + x] == 1
+
+
+func _sx(x: int, y: int) -> float:
+	return x * T + _spot[(y * map.w + x) * 2]
+
+
+func _sy(x: int, y: int) -> float:
+	return y * T + _spot[(y * map.w + x) * 2 + 1]
+
+
+## path.js stepBit: one bit per way out of a tile (the middle skipped).
+static func _bit(dx: int, dy: int) -> int:
+	return 1 << ((dy + 1) * 3 + dx + 1 - (1 if (dy > 0 or (dy == 0 and dx > 0)) else 0))
+
+
+## path.js stepIn: a diagonal needs both side tiles open; a cut step (a body doesn't fit) is never taken.
+func _step(x: int, y: int, dx: int, dy: int) -> bool:
+	if not _ok(x + dx, y + dy):
+		return false
+	if dx != 0 and dy != 0 and not (_ok(x + dx, y) and _ok(x, y + dy)):
+		return false
+	return (_no[y * map.w + x] & _bit(dx, dy)) == 0
+
+
+## path.js fieldIn: one breadth-first pass from the goal tile (a Dijkstra map), cached.
+func _field(gx: int, gy: int) -> PackedInt32Array:
+	var k := gy * map.w + gx
+	if _fields.has(k):
+		var hit: PackedInt32Array = _fields[k]
+		_fields.erase(k)
+		_fields[k] = hit
+		return hit
+	var n := map.w * map.h
+	var f := PackedInt32Array()
+	f.resize(n)
+	f.fill(FAR)
+	if _ok(gx, gy):
+		var q := PackedInt32Array()
+		q.resize(n)
+		var head := 0
+		var tail := 0
+		f[k] = 0
+		q[tail] = k
+		tail += 1
+		while head < tail:
+			var i := q[head]
+			head += 1
+			var x := i % map.w
+			@warning_ignore("integer_division")
+			var y := i / map.w
+			var nd := f[i] + 1
+			for dd in DIRS:
+				if not _step(x, y, dd.x, dd.y):
+					continue
+				var j := (y + dd.y) * map.w + x + dd.x
+				if f[j] == FAR:
+					f[j] = nd
+					q[tail] = j
+					tail += 1
+	_fields[k] = f
+	if _fields.size() > CACHE:
+		_fields.erase(_fields.keys()[0])
+	return f
+
+
+## path.js walkFirst: of the tiles round you that you can walk straight to, the one nearest the goal.
+func _first(e: Actor, f: PackedInt32Array) -> Vector2i:
+	var ex := int(floor(e.x / T))
+	var ey := int(floor(e.y / T))
+	var best := Vector2i(-1, -1)
+	var bv := 1e9
+	for y in range(ey - 1, ey + 2):
+		for x in range(ex - 1, ex + 2):
+			if not _ok(x, y):
+				continue
+			var n := f[y * map.w + x]
+			if n == FAR:
+				continue
+			var cx := _sx(x, y)
+			var cy := _sy(x, y)
+			var v := n * T + Vector2(cx - e.x, cy - e.y).length() * 0.5
+			if v < bv and body_line(e.x, e.y, cx, cy):
+				bv = v
+				best = Vector2i(x, y)
+	return best

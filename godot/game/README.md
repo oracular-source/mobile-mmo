@@ -7,7 +7,8 @@ The real port, layer by layer (`docs/specs/GODOT2.md`). `godot/pilot/` is the GO
 | --- | --- |
 | `data/defs/` | Layer 1 record types (typed Resource scripts): `ClassDef`, `AbilityDef`, `AbilityKindDef`, `ForkDef` + `ForkOptionDef`, `MonsterDef` + `BehaviourDef`, `ItemDef`, `LootTable`. Hand-written. |
 | `data/generated/` | The `.tres` files the converter writes from `js/data/`. **Never edit by hand**: re-run the converter. `expected.json` holds the JS numbers the test compares against. |
-| `tests/` | Headless checks. `print_data.gd` loads every generated resource and compares key numbers with the JS. |
+| `rules/` | Layers 2 + 3: the game rules (GameState, Cast, ability kinds, monster behaviours, kill payout) and the Authority seam. No nodes; runs headless. See `rules/README.md`. |
+| `tests/` | Headless checks. `print_data.gd` loads every generated resource and compares key numbers with the JS. `sim_warrior.gd` runs the Warrior sim on the rules layer and compares it with the web baseline. |
 | `areas/` | Map importer output (another tool). |
 
 ## Re-running the data converter
@@ -32,7 +33,7 @@ The converter already handles every Zone 1 monster in memory; widen `PILOT_CLASS
 **To do:**
 - The other 13 classes: each new ability kind needs its row in `KINDS` (the converter stops if one is missing).
 - Boss chests (Skeleton King, Brother Iris: `namedOffer`, `malrecChest`) aren't in `LootTable` yet.
-- Rules-wide numbers (XP knobs, `CRIT.x`, `STATS`, `GROUP_SCALE`, `AGGRO`, chest odds, item levels) need a tuning resource.
+- Rules-wide numbers (XP knobs, `CRIT.x`, `STATS`, `AGGRO`, rolls, GCD, loot odds, the class's gear pools in JS order) are in `data/generated/tuning.json` (read by `rules/tuning.gd`); chest odds, item levels and `GROUP_SCALE` aren't in it yet.
 - Quests, tutorial, areas (`AreaDef`), summon keys' spots.
 - Rare one-ability fields sit in `params` (JS names); promote one to a typed field once a second ability uses it.
 - Tables that still live in rules files are read from there (`JUNK` state.js, `NAMED_PINKS`/`MOBX` combat.js,
