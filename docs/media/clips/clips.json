@@ -24992,5 +24992,21 @@
   "44. Where does the boar cave go? A (yellow): where Greyfang's den is now, north of the dead giant, past the level 11 packs; B (blue): tucked in the far north-east corner behind the level 11 packs past the chapel road, a short worn path off the road. Recommendation: B: it's tucked away, you go looking for it, and it's past the hardest packs.",
   "45. With the den gone, does spot A get anything new, or just trees and the hunter's things already on Greyfang's trail? Recommendation: just trees; the hunter's remains and Greyfang's prints stay."
  ]
+},
+{
+ "file": "v0.838-boar1-room.gif",
+ "title": "DRAFT: the boar cave, inside (one-room mock-up, picture only)",
+ "version": "v0.838",
+ "date": "2026-12-20",
+ "tag": "draft",
+ "lane": "art2",
+ "note": "Your picks: C (dirt floor, roots, boulders), dark with only daylight from the way in, about 2/3 of Gnawbone's den (99 floor tiles vs ~150). Two boar packs on the way in, the boss (a stand-in: a big boar, his real design comes later) asleep at the back on a straw bed, three root pillars and four boulders to bait his charge into. Not in the game; where the cave sits in Wolfwood waits on 44.",
+ "ask": [
+  "46. Overall feel: is this the boar cave? Recommendation: yes as a base; fix 47-48 in round 2.",
+  "47. The boulders read a bit like grey pillows (smooth domes). Rougher, chunkier rock with flat faces and edges, like a big broken stone? Recommendation: yes, it's the same note you gave on the cave mouth.",
+  "48. The back: dark enough, or darker so you see less of what's going on? Recommendation: a step darker; the boss should still be visible as a shape.",
+  "49. The boars' eyes: their normal red eyes (like outside), or dark so nothing glows in here? Recommendation: normal red: same boar as outside, and it helps you spot them in the dark.",
+  "50. The middle root pillar between the way in and the boss: good spot (it's cover to bait his charge into)? Recommendation: yes."
+ ]
 }
 ]
