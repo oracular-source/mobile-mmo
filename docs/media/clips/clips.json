@@ -24880,8 +24880,8 @@
   "tag": "draft",
   "lane": "art2",
   "file": "v0.829-boar1-cavehill.gif",
- "answered": true,
- "reply": "Owner Dec 20 01:29-01:51: no glowing eyes; the rock round the mouth reads like cobblestone, wants boulders (love pass). 38 yes, BUT this cave turned out to be the crypt's back way out, so the boar cave can't go here: see 44. 39: no eyes.",
+  "answered": true,
+  "reply": "Owner Dec 20 01:29-01:51: no glowing eyes; the rock round the mouth reads like cobblestone, wants boulders (love pass). 38 yes, BUT this cave turned out to be the crypt's back way out, so the boar cave can't go here: see 44. 39: no eyes.",
   "title": "BOAR1: the closed cave in Wolfwood's west hillside (today)",
   "note": "The cave with the glowing eyes. My pick for the boar cave's way in, since the north-west one is Greyfang's den (you picked a walk-in den with a chest there).",
   "ask": [
@@ -24904,8 +24904,8 @@
   "tag": "draft",
   "lane": "art2",
   "file": "v0.829-boar1-cavegnaw.gif",
- "answered": true,
- "reply": "Owner Dec 20 01:51: 40 no picture, 'take a pass'; 41 C; 42 dark, no glow caps, only light seeping in from the mouth, darker at the back (maybe a light source later); 43 yes.",
+  "answered": true,
+  "reply": "Owner Dec 20 01:51: 40 no picture, 'take a pass'; 41 C; 42 dark, no glow caps, only light seeping in from the mouth, darker at the back (maybe a light source later); 43 yes.",
   "title": "BOAR1: Gnawbone's den (today), the size to come in under",
   "note": "The boar room is one room a bit smaller than this, drawn as pictures (not the code-drawn cave walls).",
   "ask": [
@@ -24980,33 +24980,77 @@
    "34. (asked again) The whole cult in the chapel: anything off? Two soft spots I know of: (a) Tallow's Ember Brand still uses his old side picture (watch the start of this clip); (b) the chanter's censer can hang about 4 px into you when he stands still beside you (you passed his clip). My pick: fix (a) now, leave (b), since 4 px is hard to notice in play. Fix both / fix (a) only / leave both?"
   ]
  },
-{
- "file": "v0.834-boar1-spots.gif",
- "title": "BOAR1: where the boar cave goes (Wolfwood map)",
- "version": "v0.834",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "art2",
- "note": "Correction to question 38: the west hillside cave (red box) isn't closed, it's the crypt's back way out (the crypt tunnel comes up there), so the boar cave can't use it. It still gets your note: no eyes, real boulders. Greyfang's den comes out (your call), which frees the north.",
- "ask": [
-  "44. Where does the boar cave go? A (yellow): where Greyfang's den is now, north of the dead giant, past the level 11 packs; B (blue): tucked in the far north-east corner behind the level 11 packs past the chapel road, a short worn path off the road. Recommendation: B: it's tucked away, you go looking for it, and it's past the hardest packs.",
-  "45. With the den gone, does spot A get anything new, or just trees and the hunter's things already on Greyfang's trail? Recommendation: just trees; the hunter's remains and Greyfang's prints stay."
- ]
-},
-{
- "file": "v0.838-boar1-room.gif",
- "title": "DRAFT: the boar cave, inside (one-room mock-up, picture only)",
- "version": "v0.838",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "art2",
- "note": "Your picks: C (dirt floor, roots, boulders), dark with only daylight from the way in, about 2/3 of Gnawbone's den (99 floor tiles vs ~150). Two boar packs on the way in, the boss (a stand-in: a big boar, his real design comes later) asleep at the back on a straw bed, three root pillars and four boulders to bait his charge into. Not in the game; where the cave sits in Wolfwood waits on 44.",
- "ask": [
-  "46. Overall feel: is this the boar cave? Recommendation: yes as a base; fix 47-48 in round 2.",
-  "47. The boulders read a bit like grey pillows (smooth domes). Rougher, chunkier rock with flat faces and edges, like a big broken stone? Recommendation: yes, it's the same note you gave on the cave mouth.",
-  "48. The back: dark enough, or darker so you see less of what's going on? Recommendation: a step darker; the boss should still be visible as a shape.",
-  "49. The boars' eyes: their normal red eyes (like outside), or dark so nothing glows in here? Recommendation: normal red: same boar as outside, and it helps you spot them in the dark.",
-  "50. The middle root pillar between the way in and the boss: good spot (it's cover to bait his charge into)? Recommendation: yes."
- ]
-}
+ {
+  "file": "v0.834-boar1-spots.gif",
+  "title": "BOAR1: where the boar cave goes (Wolfwood map)",
+  "version": "v0.834",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "art2",
+  "note": "Correction to question 38: the west hillside cave (red box) isn't closed, it's the crypt's back way out (the crypt tunnel comes up there), so the boar cave can't use it. It still gets your note: no eyes, real boulders. Greyfang's den comes out (your call), which frees the north.",
+  "ask": [
+   "44. Where does the boar cave go? A (yellow): where Greyfang's den is now, north of the dead giant, past the level 11 packs; B (blue): tucked in the far north-east corner behind the level 11 packs past the chapel road, a short worn path off the road. Recommendation: B: it's tucked away, you go looking for it, and it's past the hardest packs.",
+   "45. With the den gone, does spot A get anything new, or just trees and the hunter's things already on Greyfang's trail? Recommendation: just trees; the hunter's remains and Greyfang's prints stay."
+  ]
+ },
+ {
+  "file": "v0.838-boar1-room.gif",
+  "title": "DRAFT: the boar cave, inside (one-room mock-up, picture only)",
+  "version": "v0.838",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "art2",
+  "note": "Your picks: C (dirt floor, roots, boulders), dark with only daylight from the way in, about 2/3 of Gnawbone's den (99 floor tiles vs ~150). Two boar packs on the way in, the boss (a stand-in: a big boar, his real design comes later) asleep at the back on a straw bed, three root pillars and four boulders to bait his charge into. Not in the game; where the cave sits in Wolfwood waits on 44.",
+  "ask": [
+   "46. Overall feel: is this the boar cave? Recommendation: yes as a base; fix 47-48 in round 2.",
+   "47. The boulders read a bit like grey pillows (smooth domes). Rougher, chunkier rock with flat faces and edges, like a big broken stone? Recommendation: yes, it's the same note you gave on the cave mouth.",
+   "48. The back: dark enough, or darker so you see less of what's going on? Recommendation: a step darker; the boss should still be visible as a shape.",
+   "49. The boars' eyes: their normal red eyes (like outside), or dark so nothing glows in here? Recommendation: normal red: same boar as outside, and it helps you spot them in the dark.",
+   "50. The middle root pillar between the way in and the boss: good spot (it's cover to bait his charge into)? Recommendation: yes."
+  ]
+ },
+ {
+  "version": "v0.840",
+  "date": "2026-12-20",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus12-crypt-full.mp3",
+  "title": "IN GAME: the crypt, Wingbeat full song",
+  "note": "MUS12, his OK"
+ },
+ {
+  "version": "v0.840",
+  "date": "2026-12-20",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus13-boss-king-a.mp3",
+  "title": "DRAFT: Skeleton King fight loop A Bone dance",
+  "note": "MUS13 pilot"
+ },
+ {
+  "version": "v0.840",
+  "date": "2026-12-20",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus13-boss-king-b.mp3",
+  "title": "DRAFT: Skeleton King fight loop B Crowned dead",
+  "note": "MUS13 pilot"
+ },
+ {
+  "version": "v0.840",
+  "date": "2026-12-20",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus13-boss-king-c.mp3",
+  "title": "DRAFT: Skeleton King fight loop C Wings",
+  "note": "MUS13 pilot"
+ }
 ]

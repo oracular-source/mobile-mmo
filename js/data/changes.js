@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 20',items:[
+    'The crypt has its own song now, Wingbeat: eerie and a little playful, with new instruments of its own (a bone marimba, a tomb drum, a low plucked bass and soft hollow pipes), a little over four minutes.',
     'Dungeon 1 has a new song, Drowned nave: slow and ominous, with its own sunken, watery instruments, on both floors, nearly five minutes.',
     'Monsters above your level are tougher for spells and pets: for each level a monster is above you, your spells, damage over time and your pet do 10% less. Melee hits stay the same. The spell card says so.',
     'Levelling up plays a little music-box climb with the confetti.',
