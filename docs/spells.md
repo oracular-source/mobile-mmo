@@ -36,7 +36,7 @@ Rules for every ability (from the code, not repeated below):
 | Creeping Rot | dot | 5 | 11→19 | 0 | 12→6 | 5 | 18→23 | — | 10–12/tick ×6 ≈66 | 17–21/tick ×6 ≈114 | 24–30/tick ×7 ≈189 |
 | Rootgrip | root | 7 | 11→17 | 0.6 | 24→12 | 5 | 12→16 | — | — | 13.5s hold | 16s hold |
 | Barkskin | buff | 8 | 17→24 | 0 | 30→15 | — | 120 | — | — | 120s | 120s |
-| Thornskin | buff | 11 | 20→24 | 1 | 6 | — | 120 | — | — | — | 4–5 per hit |
+| Thornskin | buff | 11 | 20→24 | 0 | 6 | — | 120 | — | — | — | 4–5 per hit |
 | Starfire | nuke | 9 | 18→24 | 2.5 | 8→5 | 5 | — | — | — | 71–97 | 99–135 |
 | Tanglefoot → **Thornsnare** | snare | 10 | 11→14 | 0 | 10 | 5 | 33→38 | — | — | 33s snare | 38s snare |
 | Tanglefoot → **Tangle Field** | snare | 10 | 11→14 | 0 | 10 | 5 | 33→38 | — | — | 33s snare | 38s snare |
@@ -48,7 +48,7 @@ Rules for every ability (from the code, not repeated below):
 ### Druid: rules
 
 - **Thornlash** (Nuke). Hits your target.
-  - Hits 50% harder on an enemy held by roots, 10% harder on a snared one (the bigger one counts).
+  - Hits 50% harder on an enemy held by roots, 20% harder on a snared or slowed one (the bigger one counts).
 - **Mending Touch** (Heal). Heals you (or the player you picked in a group).
 - **Tanglefoot** (Snare). Slows your target's walking to 50% speed. Stacking: Recast sets it again (no stacking).
   - Lasts longer on lower-level mobs, shorter on higher ones.
@@ -61,6 +61,7 @@ Rules for every ability (from the code, not repeated below):
 - **Thornskin** (Damage shield (you or an ally)). Whatever hits the one wearing it takes thorn damage back. Stacking: Recast refreshes it.
   - In a group: goes on the player you picked (tap them, like for a heal); otherwise on you.
 - **Starfire** (Slow big nuke). Hits your target.
+  - Hits 50% harder on an enemy held by roots.
 - **Tanglefoot → Thornsnare (lv 10 choice for Tanglefoot)** (Snare). Slows your target's walking to 50% speed. Stacking: Recast sets it again (no stacking).
   - Thorns: 14 every 3s while it walks (not while it stands and swings).
   - Lasts longer on lower-level mobs, shorter on higher ones.
@@ -102,6 +103,7 @@ Rules for every ability (from the code, not repeated below):
 ### Warrior: rules
 
 - **Strike** (Melee). Hits your target.
+  - Out of Defensive Stance, Strike hits 15% harder.
 - **Bandage** (Heal). Heals you (or the player you picked in a group).
 - **Throw Stone** (Pull). Hits your target.
 - **Shield Bash** (Stun). Hits your target and stuns it: it can't move, attack or cast. Stacking: Recast sets the stun again (no stacking).
@@ -273,6 +275,7 @@ Rules for every ability (from the code, not repeated below):
 ### Cleric: rules
 
 - **Smite** (Melee). Hits your target.
+  - Each Smite that lands builds Grace (up to 3). Your next direct heal spends it: 20% quicker and 5% cheaper per Grace. Heals over time don't spend it.
 - **Minor Heal** (Heal). Heals you (or the player you picked in a group).
   - Holy: 60% of the heal (14) burns every undead fighting within 2.5 tiles of you.
 - **Renew** (Heal over time). Heals you (or the player you picked in a group) a little every 2s. Stacking: Recast restarts it (one at a time).
@@ -330,6 +333,7 @@ Rules for every ability (from the code, not repeated below):
 ### Enchanter: rules
 
 - **Mind Lash** (Nuke). Hits your target.
+  - Your summon steals speed from what you slow: it attacks up to 70% faster against a slowed enemy, and keeps it for 4s after.
 - **Mind Rot** (DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
   - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
 - **Mesmerize** (Sleep). Puts your target to sleep. Stacking: Recast sets it again.
@@ -393,6 +397,7 @@ Rules for every ability (from the code, not repeated below):
 ### Paladin: rules
 
 - **Strike** (Melee). Hits your target.
+  - Two Strikes that land ready a guard: the next hit you take is 30% weaker.
 - **Lay on Hands** (Full heal). Heals you (or the player you picked in a group) to full health.
   - Can't crit.
 - **Holy Bash** (Stun). Hits your target and stuns it: it can't move, attack or cast. Stacking: Recast sets the stun again (no stacking).
@@ -451,6 +456,7 @@ Rules for every ability (from the code, not repeated below):
 ### Shadow Knight: rules
 
 - **Strike** (Melee). Hits your target.
+  - Three Strikes that land ready your blood: the next Siphon heals 50% more.
 - **Siphon** (Lifetap). Hits your target and heals you for part of the damage.
 - **Disease Cloud** (DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
   - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
@@ -621,6 +627,7 @@ Rules for every ability (from the code, not repeated below):
 ### Ranger: rules
 
 - **Shoot** (Ranged, on the move). Hits your target.
+  - Shoot hits harder the farther you stand: nothing extra up close, up to 30% at full range.
   - Shoot while walking. With no bow you throw a rock: same damage.
 - **Hunter's Mark** (+20% damage on it). Marks your target: your hits (and your pet's) on it do 20% more until it dies or walks home.
 - **Ensnaring Shot** (Snare). Slows your target's walking to 50% speed. Stacking: Recast sets it again (no stacking).
@@ -656,13 +663,13 @@ Rules for every ability (from the code, not repeated below):
 | Palm Strike | nuke | 1 | 0 | 0 | — | 1.1 | — | 10–14 | 20–26 | 31–43 | 43–59 |
 | Mend | heal | 5 | 0 | 0 | 40→25 | — | — | — | 48–58 | 79–97 | 111–135 |
 | Flying Kick | nuke | 1 | 0 | 0 | 12→8 | 3.8 | — | 7–10 | 15–21 | 26–35 | 36–48 |
-| Feign Death | feign | 7 | 0 | 0 | 20→12 | — | — | — | — | — | — |
-| Leg Sweep | stun | 8 | 0 | 0 | 10→6 | 1.1 | 2→2.7 | — | — | 11–15, stun 2.2s | 15–21, stun 2.7s |
+| Feign Death | feign | 8 | 0 | 0 | 20→12 | — | — | — | — | — | — |
+| Leg Sweep | stun | 9 | 0 | 0 | 10→6 | 1.1 | 2→2.6 | — | — | 11–15, stun 2.1s | 15–21, stun 2.6s |
 | Flurry | nuke | 3 | 0 | 0 | 14→9 | 1.1 | — | — | 8–10 ×5 | 13–17 ×5 | 18–24 ×5 |
-| Deflect | buff | 9 | 0 | 0 | 40→28 | — | 3→3.6 | — | — | 3.1s | 3.6s |
-| Dragon Strike | nuke | 11 | 0 | 0 | 16→10 | 1.1 | — | — | — | — | 92–124 |
-| Feign Death → **Perfect Split** | feign | 10 | 0 | 0 | 18.2→12 | — | — | — | — | — | — |
-| Feign Death → **Still Water** | feign | 10 | 0 | 0 | 18.2→12 | — | — | — | — | — | — |
+| Deflect | buff | 11 | 0 | 0 | 40→28 | — | 3→3.4 | — | — | — | 3.4s |
+| Dragon Strike | nuke | 7 | 0 | 0 | 16→10 | 1.1 | — | — | — | 66–90 | 92–124 |
+| Feign Death → **Perfect Split** | feign | 10 | 0 | 0 | 18.8→12 | — | — | — | — | — | — |
+| Feign Death → **Still Water** | feign | 10 | 0 | 0 | 18.8→12 | — | — | — | — | — | — |
 | Flurry → **Hundred Fists** | nuke | 12 | 0 | 0 | 9.5→9 | 1.1 | — | — | — | — | 15–20 ×7 |
 | Flurry → **Whirling Flurry** | nuke | 12 | 0 | 0 | 9.5→9 | 1.1 | — | — | — | — | 18–24 ×6 |
 | Flying Kick → **Tiger Leap** | nuke | 14 | 0 | 0 | 8 | 3.8 | — | — | — | — | 39–52 |
@@ -671,6 +678,7 @@ Rules for every ability (from the code, not repeated below):
 ### Monk: rules
 
 - **Palm Strike** (Melee). Hits your target.
+  - Each hit that lands takes 1s off Flurry's cooldown.
   - Your next skill is quicker: you wait 1s after it instead of 1.5s. That skill doesn't set it up again.
 - **Mend** (Instant heal). Heals you (or the player you picked in a group).
 - **Flying Kick** (Leap + kick). Leap to your target and kick it.
@@ -733,6 +741,7 @@ Rules for every ability (from the code, not repeated below):
 ### Shaman: rules
 
 - **Spear Jab** (Melee). Hits your target.
+  - Each Spear Jab that lands makes every poison on the target tick once more right away, at a quarter strength (up to 3 poisons).
 - **Sicken** (DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
   - Shaman: each DoT ticks 10% harder for every other DoT on the same mob.
   - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
@@ -789,6 +798,7 @@ Rules for every ability (from the code, not repeated below):
 ### Bard: rules
 
 - **Slash** (Melee). Hits your target.
+  - Every second Slash that lands makes the next pulse of your songs 50% stronger.
 - **Song of Mending** (Song: heal). A song that plays on its own, pulsing every 3s. Two songs at once; a third replaces the oldest. Tap again to stop.
   - Mana is paid once, when you start it.
 - **Dirge** (Song: hurt mobs near you). A song that plays on its own, pulsing every 3s. Two songs at once; a third replaces the oldest. Tap again to stop. Area: Every mob fighting within 2 tiles of you.

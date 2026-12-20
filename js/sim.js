@@ -112,6 +112,11 @@ const B={
 
 /* ---------- Playbooks as code ("when X, do Y", top rule first) ---------- */
 // prep(st): before the pull (not counted in kill time); returns true when ready. think(st): one decision per tick.
+// Bard's two fight songs (BAL2, Dec 20): the bot asked for Chant and Discord from level 6, but they come at 8 and 9, so at
+// levels 6-7 it walked in with no songs. Now the pair is picked from what you know; BARD_SET is for trying other pairs.
+let BARD_SET=['chant','dirge'];
+function bardFight(){const ok=id=>ABI[id]&&player.lvl>=ABI[id].lvl;
+  return BARD_SET.concat(['dirge','smend']).filter((id,i,a)=>ok(id)&&a.indexOf(id)===i).slice(0,2)}
 const BOTS={
   druid:{
     // Barkskin (level 8, 25% less damage, 2 min) goes up before the pull, as a player buffs before a fight. Until Nov 28 the
@@ -619,7 +624,7 @@ const BOTS={
   },
   bard:{
     // Before the pull: Mending + Dirge (levels 2-5), Chant of Blades + Discord (level 6+). Level 1: Mending only.
-    prep(){const want=simBardKite&&B.knows('travel')?['travel','dirge']:player.lvl>=6?['chant','discord']:player.lvl>=2?['smend','dirge']:['smend']; // kite mode walks in already fast
+    prep(){const want=simBardKite&&B.knows('travel')?['travel','dirge']:bardFight(); // BAL2 (Dec 20): the songs you actually know // kite mode walks in already fast
       for(const id of want){if(!songOn(id)){if(B.can(id))B.use(id);return false}}return true},
     think(st){
       if(player.cast)return;
@@ -647,7 +652,7 @@ const BOTS={
       // 1. Low: swap to Mending; level 8: Crescendo with Mending playing.
       if(B.hp()<0.35){if(!songOn('smend')&&B.can('smend')){B.use('smend');return}if(songOn('smend')&&B.can('crescendo')){B.use('crescendo');return}}
       // Back to the fight songs once healthy again.
-      if(B.hp()>0.7&&player.lvl>=6&&songOn('smend')){const want=['chant','discord'].find(id=>!songOn(id));if(want&&B.can(want)){B.use(want);return}}
+      if(B.hp()>0.7&&songOn('smend')&&bardFight()[0]!=='smend'){const want=bardFight().find(id=>!songOn(id));if(want&&B.can(want)){B.use(want);return}}
       // 2. A second mob coming: Lullaby it.
       const extra=fight.filter(m=>m!==t&&!(m.mez>0)&&!m.def.boss);
       if(extra.length&&B.can('lullaby')&&dist(extra[0],player)<=70){B.use('lullaby');player.target=t;return}

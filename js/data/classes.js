@@ -22,7 +22,7 @@ const CRIT={x:1.5,base:0.05,cls:{rogue:0.07,wizard:0.07,warrior:0.04,paladin:0.0
 const CLASSES={
   druid:{name:'Druid',role:'Caster',solo:'Steady',blurb:'Nature caster. Kites with snares, roots and rot.',sprite:'druid',hp:[40,12],mana:[48,12],ac:0,regen:1,desc:'Nature caster. Kites with snares, roots and rot.',
     loadout:['thorn','mend','snare','rot','thornskin','root','starfire','bark'],abilities:[
-    {id:'thorn',icon:'thorn',name:'Thornlash',short:'Thorn',lvl:1,mana:4.5,cast:0,cd:null,range:80,col:'#7dbb4a',tgt:1,tag:'Nuke',kind:'nuke',dmg:[8,3],beam:'#9be37a',vsSnare:1.15,vsRoot:1.5},
+    {id:'thorn',icon:'thorn',name:'Thornlash',short:'Thorn',lvl:1,mana:4.5,cast:0,cd:null,range:80,col:'#7dbb4a',tgt:1,tag:'Nuke',kind:'nuke',dmg:[8,3],beam:'#9be37a',vsSnare:1.2,vsRoot:1.5},
     {id:'mend',icon:'heal',name:'Mending Touch',short:'Mend',lvl:3,mana:9,cd:[8,4,0.5],cast:1.2,col:'#7dffa6',tgt:0,tag:'Heal',kind:'heal',heal:[15,6]},
     {id:'snare',icon:'boot',name:'Tanglefoot',short:'Tangle',lvl:1,mana:6,cd:[18,10,1],cast:0,range:80,col:'#5f9ea0',tgt:1,tag:'Snare',kind:'snare',dur:[24,1]},
     {id:'rot',icon:'drip',name:'Creeping Rot',short:'Rot',lvl:5,mana:8,cd:[12,6,0.75],cast:0,range:80,col:'#6aa84f',tgt:1,tag:'DoT',kind:'dot',dmg:[3,1.6],dur:[18,0.5]},
@@ -86,7 +86,7 @@ const CLASSES={
     {id:'turn',icon:'ghost',name:'Turn Undead',short:'Turn',lvl:9,mana:8,cast:0,cd:[20,12,0.8],range:80,col:'#fff3c4',tgt:1,tag:'Fear',kind:'fear',dur:[6,0.3]} /* works on any mob since v0.239 (owner, Nov 29; was undead only) */,
     {id:'gheal',icon:'bigheal',name:'Greater Heal',short:'GHeal',lvl:8,mana:22,cast:2.5,cd:[12,8,0.5],col:'#fff3c4',tgt:0,tag:'Big heal',kind:'heal',heal:[40,12],holy:0.6},
     {id:'aura',icon:'aura',name:'Divine Aura',short:'Aura',lvl:11,mana:10,cast:0,cd:[120,90,3],col:'#ffd27a',tgt:0,tag:'Immune',kind:'buff',buff:'aura',dur:[4,0]}]},
-  enchanter:{pass:{main:'mlash',kind:'steal',max:0.5,k:0.85,t:4,text:'Your summon steals speed from what you slow: it attacks up to 50% faster against a slowed enemy, and keeps it for 4s after.'},name:'Enchanter',role:'CC',solo:'Steady',blurb:'Puts extra mobs to sleep and slows the one you fight. Keep control.',hp:[34,9],mana:[48,12],ac:0,regen:1,caster:1,desc:'Crowd control. Puts extra mobs to sleep, slows the one you fight, and lets a floating sword or a charmed mob do the hitting. Solo: fine if you keep control.',
+  enchanter:{pass:{main:'mlash',kind:'steal',max:0.7,k:1.2,t:4,text:'Your summon steals speed from what you slow: it attacks up to 70% faster against a slowed enemy, and keeps it for 4s after.'},name:'Enchanter',role:'CC',solo:'Steady',blurb:'Puts extra mobs to sleep and slows the one you fight. Keep control.',hp:[34,9],mana:[48,12],ac:0,regen:1,caster:1,desc:'Crowd control. Puts extra mobs to sleep, slows the one you fight, and lets a floating sword or a charmed mob do the hitting. Solo: fine if you keep control.',
     loadout:['mlash','mrot','mez','blade','slow','charm','flash','phantasm'],abilities:[
     {id:'mlash',icon:'mind',name:'Mind Lash',short:'Lash',lvl:1,mana:4.5,cast:0,cd:null,range:80,col:'#e0c3ff',tgt:1,tag:'Nuke',kind:'nuke',dmg:[5.5,2.3],beam:'#e0c3ff'},
     {id:'mrot',icon:'drip',name:'Mind Rot',short:'Rot',lvl:7,mana:6,cast:0,cd:[8,5,0.4],range:80,col:'#c8a0ff',tgt:1,tag:'DoT',kind:'dot',dmg:[4.5,2.1],dur:[12,0.5]/* was [5,2.5]; with the sword [3.5,1.75]->[3,1.5]: after the B2 pull fix the Zone 1 climb ran 3.2 h, fastest of all (median ~4.2) */},

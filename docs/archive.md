@@ -2176,3 +2176,6 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - v0.805 Art 1: Brother Iris centred on his altar; the Bellringer's fallen bell fades when you're behind it (his notes)
 - v0.808 Art 1: the bell goes see-through only round you; the candlesticks by the altar and the sanctum's moths are gone (his notes)
 - Sound Dec 19: the rat tunnel's new song (Deep lantern, 4:37) in the game (MUS8, his OK); chapel and Dungeon 1, three 1-minute samples each, no waltz (MUS10, MUS11, showcase only)
+- **v0.768** **Malrec keeps two orbs; faster sweeps from half health** (Art 1, MALREC7, his note).
+- Art 2: every tree in Zone 1 is new: the chapel and Town 1 too, the big dead oak by the crypt and Wolfwood's dead giant redrawn (TREE1, his note)
+- Art 1 Dec 19: the chanter, mender, summoner, deacon and Brother Tallow drafted in 8 directions, and the ashcaller's shorter arm and real steps (CULT8, taken from Art 2; showcase only)

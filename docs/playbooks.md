@@ -420,15 +420,15 @@ New rules this batch needs:
 | Lvl | Ability | Kind | What it does |
 | --- | --- | --- | --- |
 | 1 | Slash | melee | Blade swing (main attack) |
-| 1 | Song of Mending | song | Heals you and anyone nearby a little every pulse |
-| 2 | Dirge | song | Hurts every mob near you a little every pulse |
-| 3 | Song of Travel | song | Much faster run speed while it plays (1.6x; 1.35x while anything fights you, v0.76) |
-| 4 | Lullaby | mez | Puts a mob to sleep (shorter than the Enchanter's) |
-| 5 | Chant of Blades | song | Your swings are 25% faster |
-| 6 | Discord | song | Mobs near you attack 20% slower |
-| 8 | Crescendo | burst | Ends both songs for one big pulse of whatever they were (big heal, big hit, etc.) |
+| 1 | Dirge | song | Hurts every mob near you a little every pulse |
+| 3 | Song of Mending | song | Heals you and anyone nearby a little every pulse |
+| 5 | Song of Travel | song | Much faster run speed while it plays (1.6x; 1.35x while anything fights you, v0.76) |
+| 7 | Lullaby | mez | Puts a mob to sleep (shorter than the Enchanter's) |
+| 8 | Chant of Blades | song | Your swings are 25% faster |
+| 9 | Discord | song | Mobs near you attack 20% slower |
+| 11 | Crescendo | burst | Ends both songs for one big pulse of whatever they were (big heal, big hit, etc.) |
 
-**Before pulling:** Song of Mending plus Dirge (levels 2–4), Chant of Blades plus Discord (level 6+).
+**Before pulling:** Song of Mending plus Dirge (Dirge alone at levels 1-2) until you learn Chant of Blades (level 8), then Chant of Blades plus Dirge (BAL2, Dec 20: the fastest pair, and Dirge is the song your Slash note makes stronger; Discord swaps in when you need to take less damage).
 **Pull:** walk in and Slash; Dirge is already hitting it.
 **Fight, in order:**
 1. Health low → swap a song to Song of Mending; level 8: Crescendo with Mending playing.
