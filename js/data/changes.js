@@ -4,9 +4,10 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 19',items:[
+    'Your damage numbers read at a glance: a normal hit is a small white number, a crit a big one, and when your main attack\'s extra kicks in (Thornlash on a tangled or rooted enemy, the Ranger at range, the Bard\'s third note and the rest) the number turns orange. The ROOTED word is gone.',
     'Dungeon 1\'s boss has his real name now: Brother Iris.',
     'Brother Iris no longer stutters when he tears open at half health.',
-    'Druid: Thornlash hits 15% harder on a tangled or slowed enemy, and a small green SNARED shows when it does.',
+    'Druid: Thornlash hits 15% harder on a tangled or slowed enemy.',
     'Druid: Thornskin is instant now, so you can put it on mid-fight.',
     'Crown Shards drop less often: about one per trip through the crypt.',
     'The Seeing Stone by your quest line sits a little lower, clear of your effect icons, and flashes when the wizard has news.',

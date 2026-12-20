@@ -97,6 +97,11 @@ function engage(m,byPet,ally){ // ally: the id of another player who pulled it (
   if(m.def.camp)campCall(m); // a chapel camp shouts for the nearest other camp (v0.62)
 }
 // src 'npc' = a guard. XP only goes to the player if they did at least half the damage.
+// HITNUM2 (owner, Dec 19 17:37): your numbers say two things at a glance, one signal each: SIZE = crit (big), COLOUR =
+// your main attack's extra kicked in (orange). Small white, big white, small orange, big orange. No words like ROOTED,
+// SNARED or CRIT: small signals over big words (like the mez Zz). hitBonus is set by the caller just before a hit and
+// read once by hitMob (your own hits only).
+let hitBonus=-1;const BONUS_COL='#ff9a3c';
 let critShow=0; // set just before a hit that is a crit by rule (Ambush), so it reads as one; no 'CRIT!' word (owner, v0.241)
 function hitMob(m,dmg,kind,label,src){
   if(m.dead)return;
@@ -106,7 +111,8 @@ function hitMob(m,dmg,kind,label,src){
   // Crit (stats pass): your own hits, on your own phone. Since v0.209 (tighter balance) DoT ticks and your pet's hits can
   // crit too, so DEX gear helps pet and DoT classes as much as nukers. Songs and damage shields still never crit.
   let crit=false;if((!src||src==='pet')&&kind!=='song'&&kind!=='shield'&&rng()<critChance()){crit=true;dmg*=CRIT.x}
-  if(critShow&&!src){crit=true;critShow=0} // Ambush's sure crit (damage already doubled by the caller): shown as a crit, the big bold gold number
+  if(critShow&&!src){crit=true;critShow=0} // Ambush's sure crit (damage already doubled by the caller): shown as a crit, a big number
+  const bon=!src&&hitBonus===time;if(!src)hitBonus=-1; // set this same moment by the caller, so a leftover never colours a later hit
   dmg=Math.max(1,Math.round(dmg));
   if(crit&&boltNew&&boltNew.m===m)boltNew.crit=1; // looks only: a crit's spell bolt flies bigger and brighter (js/anim.js boltDraw)
   let numWait=0;if(!src&&(kind==='direct'||kind==='shatter'))numWait=swingHit(m,dmg,crit)||0; // looks only: the weapon's gleam and impact, sized by this hit (js/anim.js)
@@ -117,9 +123,9 @@ function hitMob(m,dmg,kind,label,src){
   m.hp-=dmg;
   if(ally){m.adm=(m.adm||0)+dmg;floatText(m.x,m.y-18,String(dmg),'#9fd8ff',0,'small');engage(m,false,m._af||'?')} // _af: which player (js/net.js authIn)
   else if(src==='npc'){m.odmg+=dmg;floatText(m.x,m.y-18,String(dmg),'#cfd6e0',0,'small');log(label+' hits '+m.def.name+' for '+dmg+'.','#b8c4d4','fight');}
-  else if(src==='pet'){m.petT=pet;m.pdmg+=dmg;m.threat.pet+=dmg*((pet&&pet.threat)||3)+(m.petHit?0:20);m.petHit=1;floatText(m.x,m.y-18,String(dmg),crit?'#ffd27a':'#d8d2c0',crit,crit?'hit':'small');log('Your '+petName()+(crit?' CRITS ':' hits ')+m.def.name+' for '+dmg+(crit?'!':'.'),crit?'#ffd27a':'#bdb6a0','fight');engage(m,true);}
-  else if(crit){m.pdmg+=dmg;m.threat.p+=dmg;floatText(m.x,m.y-20,String(dmg),'#ffd27a',true);log('Your '+label+' CRITS '+m.def.name+' for '+dmg+'!','#ffd27a','fight');engage(m);}
-  else{m.pdmg+=dmg;m.threat.p+=dmg;floatText(m.x,m.y-18,String(dmg),kind==='dot'?'#9be37a':kind==='song'?'#ffd27a':kind==='shield'?'#ff9a4a':'#ffffff',0,(kind==='dot'||kind==='song'||kind==='shield')?'small':'hit');log('Your '+label+' hits '+m.def.name+' for '+dmg+'.','#e8e2cf','fight');engage(m);}
+  else if(src==='pet'){m.petT=pet;m.pdmg+=dmg;m.threat.pet+=dmg*((pet&&pet.threat)||3)+(m.petHit?0:20);m.petHit=1;floatText(m.x,m.y-18,String(dmg),'#d8d2c0',crit,crit?'hit':'small');log('Your '+petName()+(crit?' CRITS ':' hits ')+m.def.name+' for '+dmg+(crit?'!':'.'),crit?'#ffd27a':'#bdb6a0','fight');engage(m,true);}
+  else if(crit){m.pdmg+=dmg;m.threat.p+=dmg;floatText(m.x,m.y-20,String(dmg),bon?BONUS_COL:kind==='dot'?'#9be37a':kind==='song'?'#ffd27a':'#ffffff',true);log('Your '+label+' CRITS '+m.def.name+' for '+dmg+'!','#ffd27a','fight');engage(m);}
+  else{m.pdmg+=dmg;m.threat.p+=dmg;floatText(m.x,m.y-18,String(dmg),bon?BONUS_COL:kind==='dot'?'#9be37a':kind==='song'?'#ffd27a':kind==='shield'?'#d8b880':'#ffffff',0,(kind==='dot'||kind==='song'||kind==='shield')?'small':'hit');log('Your '+label+' hits '+m.def.name+' for '+dmg+'.','#e8e2cf','fight');engage(m);}
   floatWait=0;
   // Anything that hits a sleeping (mesmerized) mob wakes it, angry.
   if(m.mez>0&&m.mezDeep){m.mezDeep=0;floatText(m.x,m.y-26,'stirs','#e0c3ff')} // Deep Sleep: the first hit only stirs it
@@ -724,7 +730,7 @@ function tickLateHits(dt){if(!lateHits.length)return;
     if(h.list){const L=h.list.filter(o=>!o.dead&&mobs.includes(o));t=L[h.h%Math.max(1,L.length)]} // Whirling Flurry: the punches go round the mobs that are still there
     if(h.swap&&h.t&&!h.t.dead){const o=mobs.filter(m=>m!==h.t&&!m.dead&&m.state==='chase'&&m.hp<h.t.hp&&dist(m,player)<=18+pad(m)).sort((p,q)=>dist(p,player)-dist(q,player))[0];if(o)t=o}
     if(!t||t.dead||!mobs.includes(t)||!hitLands(t,h.a))continue;
-    hitMob(t,abVal(h.a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*h.mult,'direct',h.a.name)}}
+    hitBonus=h.bon?time:-1;hitMob(t,abVal(h.a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*h.mult,'direct',h.a.name)}}
 // Main-attack passives (PASS2, owner Dec 18: "not too much, but that extra spice and flair"; C.pass in js/data/classes.js).
 // Every one has a hard cap; BAL2 tunes the numbers. player.pb = the build-up (the three marks by your character, js/render.js).
 const PASS_FADE=10; // build-ups fade if you stop using your main attack for this long
@@ -758,8 +764,9 @@ function applyAbilityCore(a,t,fromHide){
   if(a.interrupt&&t){if(t.mirror)netSend({t:'fx',l:[[t.nid,'brk',1]]});else interruptCast(t)}
   if(a.kind==='nuke'||a.kind==='stun'){
     // Druid (PASS1a, owner Dec 16): Thornlash bites harder on an enemy you hold. The bigger one counts, they don't add up.
-    if(a.vsRoot&&t.root>0){mult*=a.vsRoot;if(!logMute){burst(t.x,t.y-6,'#c8f08a',10,true);floatText(t.x+8,t.y-30,'ROOTED','#c8f08a',0,'small')}}else if(a.vsSnare&&(t.snare>0||t.aslow>0||t.chill>0)){mult*=a.vsSnare;if(!logMute)floatText(t.x+8,t.y-30,'SNARED','#8fcf6a',0,'small')} // quieter than ROOTED: no burst; tangled/snared, attack-slowed or chilled all count (PLAY3.1, owner Dec 19: 15%)
-    mult*=passMult(a,t); // PASS2: Warrior out of stance, Ranger at range, Shaman per poison
+    let bon=0;if(a.vsRoot&&t.root>0){mult*=a.vsRoot;bon=1;if(!logMute)burst(t.x,t.y-6,'#c8f08a',10,true)}else if(a.vsSnare&&(t.snare>0||t.aslow>0||t.chill>0)){mult*=a.vsSnare;bon=1} // HITNUM2: the bonus shows as an orange number, no ROOTED/SNARED word (the root keeps its small burst); tangled/snared, attack-slowed or chilled all count (PLAY3.1: 15%)
+    {const pm=passMult(a,t);mult*=pm;if(pm>1.001)bon=1} // PASS2: Warrior out of stance, Ranger at range, Shaman per poison
+    hitBonus=bon?time:-1; // HITNUM2: the hits below (and the late ones) show orange
     if(a.dash)dashTo(t); // Monk's Flying Kick: leap in first
     // Crane Kick (Monk fork): the landing stuns every mob around you. Tiger Leap: the kick comes back if this mob dies soon.
     if(a.crane)mobs.filter(m=>!m.dead&&dist(m,player)<=a.craneR+pad(m)).forEach(m=>{m.stun=Math.max(m.stun||0,a.crane*(m.def.boss?0.5:1)*durMult(m));m.mez=0;floatText(m.x,m.y-26,'STUN','#9fb8e0')});
@@ -780,21 +787,21 @@ function applyAbilityCore(a,t,fromHide){
     if(a.spread){ // Whirling Flurry (Monk fork): the punches go round every mob next to you, your target first
       const list=[t].concat(mobs.filter(m=>m!==t&&!m.dead&&dist(m,player)<=a.spread));
       // v0.245 (owner: every punch shown must really land): with a beat, each punch lands on its own frame, picking its mob then
-      if(a.beat)a.beat.forEach((w,h)=>lateHits.push({t,wait:w,a,mult,list,h}));
-      else for(let h=0;h<a.hits;h++){const m=list.filter(o=>!o.dead)[h%Math.max(1,list.filter(o=>!o.dead).length)];if(!m)break;if(hitLands(m,a))hitMob(m,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-m.def.armor)*mult,'direct',a.name)}}
+      if(a.beat)a.beat.forEach((w,h)=>lateHits.push({t,wait:w,a,mult,list,h,bon}));
+      else for(let h=0;h<a.hits;h++){const m=list.filter(o=>!o.dead)[h%Math.max(1,list.filter(o=>!o.dead).length)];if(!m)break;if(hitLands(m,a)){hitBonus=bon?time:-1;hitMob(m,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-m.def.armor)*mult,'direct',a.name)}}}
     // Rogue Stab (owner, Nov 28): with a beat, each hit lands that many seconds after the press (lateHits, ticked in update),
     // each with its own damage roll, crit and number, so the two daggers read as two blows. The beats are the pose's hit
     // frames, so number, damage and impact all land exactly on the jab and on the down stab (owner, v0.241).
     // v0.319 (owner, Nov 30): Stab's second dagger goes to another enemy right next to you with less health left than your
     // target (swap), so weak fast adds that rush the Rogue get stabbed; in an even fight both daggers stay on your target.
-    else if(a.beat){a.beat.forEach((w,i)=>lateHits.push({t,wait:w,a,mult:mult*x,swap:a.swap2&&i===a.beat.length-1}))}
-    else for(let h=0;h<(a.hits||1)&&!t.dead;h++)if(hitLands(t,a))hitMob(t,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult*x,a.shatter?'shatter':'direct',a.name);
+    else if(a.beat){a.beat.forEach((w,i)=>lateHits.push({t,wait:w,a,mult:mult*x,swap:a.swap2&&i===a.beat.length-1,bon}))}
+    else for(let h=0;h<(a.hits||1)&&!t.dead;h++)if(hitLands(t,a)){hitBonus=bon?time:-1;hitMob(t,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult*x,a.shatter?'shatter':'direct',a.name)}
     // Throwing Knife bounce (owner, Nov 30: the Rogue's answer to adds like Gnawbone's rats): the knife skips on to the
     // nearest a.bounce.n other mobs already fighting you (never pulls a pack: it's the Rogue's pull) within a.bounce.r of the target, each hit for a.bounce.x of the damage.
     if(a.bounce){let from=t;mobs.filter(m=>m!==t&&!m.dead&&!m.vanished&&m.threat&&m.threat.p>0&&dist(m,t)<=a.bounce.r).sort((p,q)=>dist(p,t)-dist(q,t)).slice(0,a.bounce.n).forEach((m,i)=>{
       if(spin){if(!logMute)knifeHop(from,m,i);if(player.swing)player.swing.hop=(i+1)*KNIFE_HOP}
       else if(a.beam)beams.push({x1:from.x,y1:from.y-6,x2:m.x,y2:m.y-6,t:0,col:a.beam});from=m;
-      hitMob(m,abVal(a,'dmg')*a.bounce.x*rr(ROLL.hit[0],ROLL.hit[1])*(1-m.def.armor)*mult,'direct',a.name)})}
+      hitBonus=bon?time:-1;hitMob(m,abVal(a,'dmg')*a.bounce.x*rr(ROLL.hit[0],ROLL.hit[1])*(1-m.def.armor)*mult,'direct',a.name)})}
     if(a.melee)bladesong(t); // Bladesong (Bard fork): melee also nicks a mob beside the target
     if(a.weak&&!t.dead)weaken(t,a.weak,a.weakT); // Judgment (Cleric fork)
     // Living Bomb (Wizard fork): burns, then explodes onto everything near it (forkOnDeath sets it off early if the mob dies).
@@ -1019,7 +1026,7 @@ function songPulse(a,power,finale){
   else if(a.song==='dmg'){const near=mobs.filter(m=>!m.dead&&m.state==='chase'&&!(m.mez>0)&&dist(m,player)<=r);
     // Dirge of Ruin (Bard fork): +15% for each pulse in a row a mob stays near you (up to +75%). Requiem: kills heal you.
     if(a.ruin)mobs.forEach(m=>{if(near.indexOf(m)<0)m.ruin=0});
-    near.forEach(m=>{if(a.ruin)m.ruin=Math.min(6,(m.ruin||0)+(finale?0:1));hitMob(m,abVal(a,'dmg')*mult*power*(a.ruin?1+0.15*Math.max(0,(m.ruin||1)-1):1)*rr(ROLL.soft[0],ROLL.soft[1])*(1-m.def.armor),'song',a.name);
+    near.forEach(m=>{hitBonus=power>1&&!finale?time:-1;if(a.ruin)m.ruin=Math.min(6,(m.ruin||0)+(finale?0:1));hitMob(m,abVal(a,'dmg')*mult*power*(a.ruin?1+0.15*Math.max(0,(m.ruin||1)-1):1)*rr(ROLL.soft[0],ROLL.soft[1])*(1-m.def.armor),'song',a.name);
       if(m.dead&&a.requiem){const h=Math.round(maxHP(L)*a.requiem);player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#7dffa6');log('Requiem: '+m.def.name+"'s end heals you.",'#7dffa6','fight')}})}
   else if(a.song==='discord'){mobs.filter(m=>!m.dead&&dist(m,player)<=r).forEach(m=>{m.discord=3.5;if(finale&&!m.def.boss){m.stun=2*durMult(m);m.mez=0}})}
   else if(a.song==='speed'&&finale){player.buffs.sprint=6}

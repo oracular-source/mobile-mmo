@@ -6,9 +6,10 @@ let rangeShow=0,rangeR=80;
 // Floating text, option A (owner, Nov 18; v0.33): spread out and hold. kind: 'hit' = your own hits (big, white);
 // 'small' = DoT ticks, pet and NPC hits; numbers otherwise medium. Words (Zz, MARKED, RESIST...) sit still over the head.
 // Each new number near a recent one is nudged sideways so they never stack; text stays solid most of the way, then fades.
-// Crits (owner, v0.237 notes): a crit number is a big gold (or green, for a heal) number drawn heavier, with no "!"
+// Crits (owner, v0.237 notes; HITNUM2 Dec 19): a crit number is BIG (18 vs 12), in the hit's own colour (white, green for a heal,
+// orange when your main attack's extra kicked in), no longer gold; drawn heavier, with no "!"
 // after it; floatText marks any number shown big as a crit (only crits do that), and render.js draws it bolder.
-const FLOAT={big:{px:15,life:1.6,rise:10},hit:{px:13,life:1.1,rise:16},num:{px:11,life:1.1,rise:14},small:{px:9,life:0.9,rise:10},word:{px:10,life:1.3,rise:0}};
+const FLOAT={big:{px:18,life:1.6,rise:10},hit:{px:12,life:1.1,rise:16},num:{px:11,life:1.1,rise:14},small:{px:9,life:0.9,rise:10},word:{px:10,life:1.3,rise:0}};
 const NUDGE=[[0,0],[16,-4],[-16,-4],[8,-12],[-8,-12],[24,-10],[-24,-10],[0,-20]]; // spots around the first number: sideways first, then a row up
 let floatWait=0; // seconds a number waits before it shows (?atkt: your weapon hit's number waits for the strike frame)
 let floatUp=0; // pixels higher a number starts: a mob's numUp, for a hit that lands on the top of your head (the deacon), so it doesn't cover it
