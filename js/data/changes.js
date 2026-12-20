@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 19',items:[
+    'Druid: Starfire hits 50% harder on a rooted enemy, so root it, stand still and land it: on a held enemy it now beats Thornlash by a good margin.',
     'The crossroads has new trees: taller oaks, birches, poplars, firs, spruces and Scots pines with fuller, leafier crowns, so on a horse you no longer stand as tall as the trees. The owl over the crossing sits up in its birch.',
     'Dungeon 1: when Brother Iris falls, his hood drops straight onto his robes and the two souls rise out of it; his eye stares ahead, then looks left and right as they come out.',
     'Dungeon 1: the empty robes the bosses leave behind now lie on the floor, so you walk over them instead of them covering you; the Bellringer\'s fallen bell still stands, and you can step behind it.',

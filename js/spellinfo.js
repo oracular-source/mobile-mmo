@@ -46,7 +46,7 @@ function spellInfo(a,o){
     if(a.kind==='stun'){const sd=a.blind?g(BASE_AB[a.id]?BASE_AB[a.id].dur:a.dur):dur;row('Stun',siSec(sd));main+=', stun '+siSec(sd);stack='Recast sets the stun again (no stacking).';rules.push('A stun stops a mob\'s spell (interrupt).');}
     if(a.sure)rules.push('Never misses, so it always breaks a cast.');
     if(a.chill)rules.push('Chill: each hit slows the mob '+siPct(MOBX.chill)+' more (up to '+MOBX.chillMax+' stacks, '+siPct(MOBX.chill*MOBX.chillMax)+'), fading '+MOBX.chillT+'s after your last one.');
-    if(a.vsRoot)rules.push('Hits '+siPct(a.vsRoot-1)+' harder on an enemy held by roots, '+siPct(a.vsSnare-1)+' harder on a snared or slowed one (the bigger one counts).');
+    if(a.vsRoot)rules.push('Hits '+siPct(a.vsRoot-1)+' harder on an enemy held by roots'+(a.vsSnare?', '+siPct(a.vsSnare-1)+' harder on a snared or slowed one (the bigger one counts).':'.')); // Starfire has the root bonus only (BAL2)
     if(C.pass&&C.pass.main===a.id)rules.push(C.pass.text); // PASS2
     if(C.combo&&C.combo.by.includes(a.id))rules.push('Your next skill is quicker: you wait '+C.combo.gcd+'s after it instead of '+GCD+'s. That skill doesn\'t set it up again.');
     if(a.dash)rules.push('You leap next to the target first (stops at walls).');
