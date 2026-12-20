@@ -2218,3 +2218,6 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 ## Status: Last shipped lines moved Dec 20 (Code, BAL3)
 - Art 1 Dec 20: loot sack A drafted 1 px and 2 px smaller, side by side with today's, in the graveyard at night (LOOT2a round 2, showcase only)
 - Sound Dec 20: the crypt's own song (Wingbeat, 4:18, its own instruments) in the game, so every Zone 1 area has its own song; three Skeleton King fight loops drafted (MUS12, MUS13)
+
+## Status: Last shipped lines moved Dec 20 (Code, MOUNT3)
+- Sound Dec 20: the Skeleton King has his own fight music (a fast, tense loop with bat flutters); Brother Iris's fight music drafted, three scary ideas in two parts (MUS13, MUS14)

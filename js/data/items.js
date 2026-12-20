@@ -156,7 +156,7 @@ const ITEMS={
   wolfgloves:{name:'Wolfhide Gloves',slot:'hands',rar:'uncommon',ac:2,sta:1,value:20},
   gdbreeches:{name:"Gravedigger's Breeches",slot:'legs',rar:'uncommon',ac:2,sta:1,str:1,value:25},
   // Each rare mob's own item (src = the mob): when a rare would drop a blue, it's this one, unless you already have it.
-  ironbracers:{name:'Ironshell Bracers',slot:'hands',rar:'rare',ac:3,sta:3,value:70,src:'ironshell'},
+  ironbracers:{name:'Ironshell Bracers',slot:'hands',rar:'named',ac:3,sta:3,value:70,src:'ironshell'},
   tunnelboots:{name:"Tunnel-runner's Boots",slot:'feet',rar:'rare',ac:2,sta:2,str:1,value:70,src:'palerat'},
   brideveil:{name:"Bride's Mourning Veil",slot:'head',rar:'rare',ac:2,wis:3,int:2,value:80,src:'bride'},
   emberring:{name:'Ember-knot Ring',slot:'ring',rar:'rare',sta:2,int:1,wis:1,str:1,value:80,src:'acolyte'},
