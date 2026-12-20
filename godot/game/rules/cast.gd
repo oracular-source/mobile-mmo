@@ -79,8 +79,8 @@ static func try_cast(s: GameState, p: PlayerModel, a: AbilityDef, source: Source
 		return why
 	if t and t.x != p.x:
 		p.dir = 1 if t.x > p.x else -1
-	if t and t.pos() != p.pos():
-		p.face = (t.pos() - p.pos()).normalized()   # the screen's 8-way picture turns to what you hit (rules own facing)
+	if t and t.pos() != p.pos() and not p.moved:
+		p.face = (t.pos() - p.pos()).normalized()   # standing: turn to what you hit; walking keeps facing the way you go
 	p.sit = false
 	if shared_clock and not a.off_gcd:
 		p.gcd = s.tuning.gcd

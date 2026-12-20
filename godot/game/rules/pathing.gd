@@ -63,7 +63,8 @@ func step_toward(e: Actor, tx: float, ty: float, spd: float, dt: float) -> bool:
 	if absf(vx) > step * 0.4:
 		e.dir = 1 if vx > 0.0 else -1
 	if step > 0.0:
-		e.face = Vector2(dx, dy) / d
+		var nf := (e.face * 0.5 + Vector2(dx, dy) / d).normalized()   # eased, so path corners don't snap the picture
+		e.face = nf if nf != Vector2.ZERO else Vector2(dx, dy) / d
 	e.walk += dt
 	e.moved = true
 	return d <= step + 0.01

@@ -27,6 +27,7 @@ var cast: Dictionary = {}            # a cast bar: {a, target, time}; empty = no
 var queued: Dictionary = {}          # a tapped skill waiting for the wait to end: {a, until}
 var target_id: int = -1
 var goal: Vector2 = Vector2.INF      # where a move order walks to; INF = standing
+var steer: Vector2 = Vector2.ZERO    # a held joystick/key direction; ZERO = none
 var stuck_t: float = 0.0
 var stun_t: float = 0.0
 var arriving: bool = false

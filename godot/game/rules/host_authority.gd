@@ -45,8 +45,14 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 				p.goal = it.at
 				p.sit = false
 				p.stuck_t = 0.0
+		Intent.Kind.STEER:
+			p.steer = it.at
+			if it.at != Vector2.ZERO:
+				p.goal = Vector2.INF
+				p.sit = false
 		Intent.Kind.STOP:
 			p.goal = Vector2.INF
+			p.steer = Vector2.ZERO
 		Intent.Kind.SET_TARGET:
 			var m := s.mob(it.target_id)
 			p.target_id = m.id if m and not m.dead else -1

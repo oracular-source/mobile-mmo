@@ -65,10 +65,12 @@ func _process(delta: float) -> void:
 	_acc = minf(_acc + delta, GameState.TICK * MAX_STEPS)
 	while _acc >= GameState.TICK:
 		router.before_step()
+		actors.remember()
 		auth.step(GameState.TICK)
 		_acc -= GameState.TICK
-	actors.sync(delta)
+	actors.sync(delta, _acc / GameState.TICK)
 	var v: ActorView = actors.view(me)
+	# The camera sits on his drawn (whole-pixel) feet, so he never shakes against the world around him.
 	cam.position = v.feet() if v else cam.position
 	world.animate(delta, cam.position)
 	ring.follow()

@@ -13,8 +13,13 @@ static func tick(s: GameState, p: PlayerModel, dt: float) -> void:
 	if p.stun_t > 0.0:
 		p.stun_t = maxf(0.0, p.stun_t - dt)
 		p.goal = Vector2.INF
-	var walking := p.has_goal()
-	if walking:
+		p.steer = Vector2.ZERO
+	var steering := p.steer != Vector2.ZERO
+	if steering:
+		s.paths.step_toward(p, p.x + p.steer.x * 32.0, p.y + p.steer.y * 32.0, s.tuning.player_speed, dt)
+		p.face = p.steer
+	var walking := p.has_goal() or steering
+	if p.has_goal():
 		var ox := p.x
 		var oy := p.y
 		var spd := s.tuning.player_speed
@@ -28,6 +33,10 @@ static func tick(s: GameState, p: PlayerModel, dt: float) -> void:
 				p.stuck_t = 0.0
 				s.events.emit(&"walk_stuck", {"player": p.id})
 	Cast.tick(s, p, dt, walking)
+	if not walking:
+		var t := s.mob(p.target_id)
+		if t and not t.dead and t.pos().distance_to(p.pos()) < 40.0 and t.pos() != p.pos():
+			p.face = (t.pos() - p.pos()).normalized()
 	var fight := Combat.in_combat(s, p)
 	if not fight:
 		p.ls_used = false                            # Last Stand comes back once the fight is over

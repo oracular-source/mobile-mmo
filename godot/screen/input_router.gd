@@ -7,7 +7,6 @@ extends Node
 const TAP_MS := 400
 const TAP_SLOP := 20.0            # screen px a tap may slide
 const STEER_AT := 12.0            # screen px before a drag steers (24 when the press landed on a monster)
-const AHEAD := 12.0               # game px ahead of you a held direction asks to walk
 
 var state: GameState
 var auth: Authority
@@ -20,6 +19,7 @@ var _start := Vector2.ZERO
 var _t0 := 0
 var _hit: MobModel = null         # the monster under the press
 var _vec := Vector2.ZERO          # joystick direction, zero = not steering
+var _last_dir := Vector2.ZERO     # the last steer sent
 var _steering := false            # a direction was held last tick (so letting go sends one stop)
 
 
@@ -99,9 +99,9 @@ func before_step() -> void:
 			v += pair[1]
 	if v == Vector2.ZERO:
 		v = _vec
-	if v != Vector2.ZERO:
-		_send(Intent.move_to(p.pos() + v.normalized() * AHEAD))
-		_steering = true
-	elif _steering:
-		_send(Intent.stop())
-		_steering = false
+	# Send only when the direction changes: the rules keep walking it every tick.
+	var d := v.normalized() if v != Vector2.ZERO else Vector2.ZERO
+	if d.distance_to(_last_dir) > 0.02:
+		_send(Intent.steer(d))
+		_last_dir = d
+	_steering = d != Vector2.ZERO

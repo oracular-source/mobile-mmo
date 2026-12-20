@@ -21,7 +21,15 @@ func view(id: int) -> ActorView:
 	return views.get(id)
 
 
-func sync(delta: float) -> void:
+## Before each rules tick: every view notes where its body stands, for drawing between ticks.
+func remember() -> void:
+	for v: ActorView in views.values():
+		v.remember()
+
+
+func sync(delta: float, alpha := 1.0) -> void:
+	for v: ActorView in views.values():
+		v.alpha = alpha
 	var seen := {}
 	for pid: int in state.players:
 		seen[pid] = true

@@ -3,7 +3,7 @@ extends RefCounted
 ## What a player asks for. Touch, keys, a bot or a guest's network message all become these and go to the Authority,
 ## which checks and applies them inside the tick. Nothing else changes a player.
 
-enum Kind { MOVE_TO, STOP, SET_TARGET, CAST_SLOT, CAST_ABILITY, AUTO_ATTACK, SIT, RESPAWN }
+enum Kind { MOVE_TO, STEER, STOP, SET_TARGET, CAST_SLOT, CAST_ABILITY, AUTO_ATTACK, SIT, RESPAWN }
 
 var kind: Kind
 var at: Vector2 = Vector2.ZERO
@@ -17,6 +17,15 @@ static func move_to(p: Vector2) -> Intent:
 	var i := Intent.new()
 	i.kind = Kind.MOVE_TO
 	i.at = p
+	return i
+
+
+## A held direction (joystick, keys): walk straight that way, sliding along walls; ZERO lets go. No path finding,
+## so the body follows the thumb instead of zig-zagging along the walk grid.
+static func steer(d: Vector2) -> Intent:
+	var i := Intent.new()
+	i.kind = Kind.STEER
+	i.at = d.normalized() if d != Vector2.ZERO else Vector2.ZERO
 	return i
 
 

@@ -38,8 +38,25 @@ func height() -> float:
 	return float(pics.height) if pics else 12.0
 
 
+## Where the model stood before the last rules tick; the screen draws between that and now (rules tick 30 times a
+## second, the screen up to 120), so walking is smooth instead of jumping every few frames.
+var _prev := Vector2.INF
+var alpha := 1.0
+
+
+func remember() -> void:
+	_prev = model.pos()
+
+
+func smooth_pos() -> Vector2:
+	var now := model.pos()
+	if _prev == Vector2.INF or _prev.distance_to(now) > 24.0:   # first frame or a jump (respawn): no slide
+		return now + origin
+	return _prev.lerp(now, alpha) + origin
+
+
 func feet() -> Vector2:
-	return (model.pos() + origin).round()
+	return smooth_pos().round()
 
 
 func update_view(delta: float) -> void:
