@@ -23,6 +23,7 @@ ap.add_argument('--gaps', default='0,1,2,3')
 ap.add_argument('--secs', default='60,180')
 ap.add_argument('--back', type=float, default=0)
 ap.add_argument('--seeds', type=int, default=1)
+ap.add_argument('--sit', type=float, default=0, help='sit when dry until mana is back to this share, e.g. 0.6 (group play: the tank holds threat)')
 ap.add_argument('--kit', action='store_true')
 ap.add_argument('--forks', default='')
 ap.add_argument('--lvgap', default='', help='x,pet,miss e.g. 0.1,1,0')
@@ -35,7 +36,7 @@ if a.lvgap:
     x, pet, miss = (a.lvgap.split(',') + ['0', '0'])[:3]
     lvgap = {'x': float(x), 'pet': int(float(pet)), 'miss': float(miss)}
 opts = {'lvl': a.lvl, 'gaps': [int(g) for g in a.gaps.split(',')], 'secs': [int(s) for s in a.secs.split(',')],
-        'back': a.back, 'seeds': a.seeds, 'kit': a.kit, 'forks': a.forks or None, 'lvgap': lvgap}
+        'back': a.back, 'sit': a.sit, 'seeds': a.seeds, 'kit': a.kit, 'forks': a.forks or None, 'lvgap': lvgap}
 srv = serve(); url = 'http://127.0.0.1:%d/' % srv.server_address[1]
 
 def one(cls):
@@ -52,8 +53,8 @@ def one(cls):
     for x in r['rows']:
         dry = ','.join('-' if d < 0 else '%g' % d for d in x['dry'])
         died = ','.join('-' if d < 0 else '%g' % d for d in x['died'])
-        print('%-13s +%d %3ds  dps %6.1f (you %6.1f pet %5.1f)  mana/s %5.2f  dry %-6s  heal/s %5.1f  taken/s %5.1f  died %s'
-              % (cls, x['gap'], x['secs'], x['dps'], x['you'], x['pet'], x['mps'], dry, x['hps'], x['tps'], died), flush=True)
+        print('%-13s +%d %3ds  dps %6.1f (you %6.1f pet %5.1f)  mana/s %5.2f  dry %-6s  heal/s %5.1f  taken/s %5.1f  died %s  sat %ds'
+              % (cls, x['gap'], x['secs'], x['dps'], x['you'], x['pet'], x['mps'], dry, x['hps'], x['tps'], died, x.get('sitT', 0)), flush=True)
     return r
 
 with sync_playwright() as p:

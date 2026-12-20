@@ -800,7 +800,7 @@ function runSim(opts){
 // you (before armour and the level gap; reaches you at any range) to time how long a tank or healer lasts. The dummy is a
 // crypt skeleton at your level + gap, so resists, shorter roots and DoTs and the step 7 switch (LVGAP) all count.
 // Bots play perfectly: a ceiling, not what a person gets.
-function dummyFight(L,gap,secs,back,seed){
+function dummyFight(L,gap,secs,back,seed,sit){
   seedRng(seed);pet=null;pet2=null;enterZone('arena');finaleReset();resetPlayer(L);
   const bot=BOTS[CLS],st={mode:'',fight:'dummy'};
   for(let t=0;t<15&&!bot.prep(st);t+=SIM_DT)update(SIM_DT);
@@ -813,10 +813,15 @@ function dummyFight(L,gap,secs,back,seed){
   const mpMax=maxMP(L),got={you:0,pet:0},hm=hitMob;
   // Count every hit on the dummy by who landed it (your pet's and a charmed monster's hits come in as 'pet').
   hitMob=function(mm,d,k,l,s){const h0=mm.hp;hm(mm,d,k,l,s);if(mm===m){const n=h0-mm.hp;if(s==='pet')got.pet+=n;else if(s!=='npc')got.you+=n}};
-  let t=0,mana=0,heal=0,taken=0,dry=-1,died=-1,acc=0,first=-1,mpLow=mpMax;
+  let t=0,mana=0,heal=0,taken=0,dry=-1,died=-1,acc=0,first=-1,mpLow=mpMax,sitting=false,sits=0,sitT=0;
   try{while(t<secs){
     const hp0=player.hp,mp0=player.mp;
-    if(!B.counter())bot.think(st);
+    // sit (owner, Dec 20: "sits when it runs out of mana ... in a group you'll be able to sit down and rebuild"): when you
+    // run dry, sit until mana is back to sit (e.g. 0.6), then fight again. Safe because the dummy never swings, like a
+    // group where the tank holds the threat. The sitting counts in the damage per second.
+    if(sit&&mpMax>0&&player.mp<mpMax*0.05&&!sitting){sitting=true;sits++}
+    if(sitting){if(player.mp>=mpMax*sit)sitting=false;else{player.sit=true;player.cast=null;player.tx=null;sitT+=SIM_DT}}
+    if(!sitting&&!B.counter())bot.think(st);
     m.atk=1e9; // never swings
     if(first>=0){if(m.state!=='chase')m.state='chase';m.threat.p=Math.max(m.threat.p,1)} // never walks home (Feign Death, fear)
     update(SIM_DT);t+=SIM_DT;
@@ -827,11 +832,13 @@ function dummyFight(L,gap,secs,back,seed){
     if(player.mp<mp0)mana+=mp0-player.mp;mpLow=Math.min(mpLow,player.mp);
     if(dry<0&&mpMax>0&&player.mp<mpMax*0.05)dry=t;
     if(player.dead>0||player.hp<=0){died=t;break}
-    m.hp=Math.max(m.hp,1e6); // never dies
+    // Its health bar falls over a 20 s 'fight' and refills, so bot rules like "while it's healthy" (Harm Touch) and
+    // "finish it off" fire about as often as in a real fight (a full bar flattered the Shadow Knight 40%). Never dies.
+    if(first>=0)m.hp=m.maxhp*(1-0.9*(((t-first)%20)/20));
   }}finally{hitMob=hm}
   const T=Math.max(1,t-Math.max(0,first)),r1=x=>Math.round(x*10)/10;
   return{gap:gap,secs:secs,start:r1(first),you:got.you/T,pet:got.pet/T,dps:(got.you+got.pet)/T,total:got.you+got.pet,
-    mps:mana/T,dry:r1(dry),mpEnd:mpMax?player.mp/mpMax:0,mpLow:mpMax?mpLow/mpMax:0,hps:heal/T,tps:taken/T,died:r1(died)}
+    mps:mana/T,dry:r1(dry),sits:sits,sitT:r1(sitT),mpEnd:mpMax?player.mp/mpMax:0,mpLow:mpMax?mpLow/mpMax:0,hps:heal/T,tps:taken/T,died:r1(died)}
 }
 // runDummy({lvl:9, gaps:[0,1,2,3], secs:[60,180], back:0, seeds:1, kit, forks, lvgap:{x:0.1,pet:1}}): one row per gap and length.
 function runDummy(opts){opts=opts||{};if(simState.busy||!BOTS[CLS])return null;const keep=simBegin(),L=opts.lvl||9,rows=[];
@@ -840,10 +847,10 @@ function runDummy(opts){opts=opts||{};if(simState.busy||!BOTS[CLS])return null;c
   forkPick=opts.forks?(typeof opts.forks==='string'?Object.fromEntries(MYFORKS.map(f=>[f.lvl,opts.forks])):opts.forks):{};
   if(opts.lvgap)Object.assign(LVGAP,opts.lvgap);
   try{(opts.gaps||[0,1,2,3]).forEach(g=>(opts.secs||[60,180]).forEach(sec=>{
-    const rs=[];for(let s=0;s<(opts.seeds||1);s++)rs.push(dummyFight(L,g,sec,opts.back||0,2000+s));
+    const rs=[];for(let s=0;s<(opts.seeds||1);s++)rs.push(dummyFight(L,g,sec,opts.back||0,2000+s,opts.sit||0));
     const avg=k=>rs.reduce((x,r)=>x+r[k],0)/rs.length;
     rows.push({gap:g,secs:sec,dps:avg('dps'),you:avg('you'),pet:avg('pet'),total:avg('total'),mps:avg('mps'),hps:avg('hps'),tps:avg('tps'),
-      mpEnd:avg('mpEnd'),mpLow:avg('mpLow'),dry:rs.map(r=>r.dry),died:rs.map(r=>r.died),start:avg('start')})}))}
+      mpEnd:avg('mpEnd'),mpLow:avg('mpLow'),sits:avg('sits'),sitT:avg('sitT'),dry:rs.map(r=>r.dry),died:rs.map(r=>r.died),start:avg('start')})}))}
   finally{forkPick=oldForks;Object.assign(LVGAP,lvOld)}
   simEnd(keep);applyForks();return{cls:CLS,name:C.name,lvl:L,back:opts.back||0,lvgap:opts.lvgap||null,rows:rows}}
 
