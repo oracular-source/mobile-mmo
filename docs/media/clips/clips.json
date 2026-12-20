@@ -25417,7 +25417,8 @@
   "note": "Your note: they're not loggers. Just the fire, their hand cart and two bedrolls. 2x, true light.",
   "ask": [
    "46. (still open) The rite: Tallow and the two chanters chant round the ash circle until you pull them, then fight. Build it? My pick: yes. Today they just stand there."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.849",
@@ -25481,5 +25482,18 @@
   "file": "mus14-iris-fight.mp4",
   "title": "IN GAME: Brother Iris fight, Hollow Mass part 1 into part 2",
   "note": "MUS14, his pick, the switch at his second arms"
+ },
+ {
+  "version": "v0.851",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.851-rite46.gif",
+  "title": "IN GAME: the rite at the Ring of Ash",
+  "note": "Your yes on 46 (\"work on what's next\"). Tallow, two chanters and the zealot face the circle; the chanters raise their censers a third of a beat apart, Tallow kindles a spark and the circle throws embers with it. You watch from the path, then walk up: within about 3.5 tiles the chant breaks off and they turn on you. Also fixed: Tallow wasn't actually at the Ring in v0.850 (a typo put him by the south-west camp); he is now. 3x, true light.",
+  "ask": [
+   "1. Does the rite read (the beat, the embers, them only noticing you up close)? My pick: yes, ship as is.",
+   "2. Art 1's own list is empty. Take OLD1's pilots off Art 2 (campfire first, then the stable; one pilot each for your OK)? My pick: yes."
+  ]
  }
 ]

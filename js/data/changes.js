@@ -5,7 +5,8 @@
 const CHANGES=[
   {date:'Dec 20',items:[
     'Brother Iris has his own fight music: a creepy monks\' mass over a heartbeat, and when his second arms come out it warps and gets heavier, all the way through the flood.',
-    'The way up to the Ruined Chapel opens up: fewer pines along the road, dead oaks among them, a cult camp by the fire below the wall and more packs on the way, easiest first. Brother Tallow now leads a rite at the Ring of Ash.',
+    'The way up to the Ruined Chapel opens up: fewer pines along the road, dead oaks among them, a cult camp by the fire below the wall and more packs on the way, easiest first.',
+    'At the Ring of Ash by the Ruined Chapel, Brother Tallow and his chanters now hold a rite: they stand round the circle chanting, censers raised and embers rising, and only notice you when you walk right up. Pull them and the chant breaks off.',
     'You can delete a character to start that class over: pick it on the start screen and tap Delete under Play, then tap again to confirm. Only that class is wiped; your bank and settings stay.',
     'The Skeleton King has his own fight music: a fast, tense loop with bat-wing flutters that kicks in when he comes for you, and the crypt\'s song comes back after.',
     'Brother Tallow\'s Ember Brand now plays from every side he faces, and the fen chanter stops a step further off so his swinging censer no longer hangs into you.',

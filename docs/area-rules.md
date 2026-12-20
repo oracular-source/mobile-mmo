@@ -173,6 +173,11 @@ Whenever the owner makes a call on how things should look or feel (in any chat),
 - **Pick one panel (Malrec's chest):** the grey see-through window style (UI look), centred over the upper middle, three full-width buttons: item name in its rarity colour, then slot · rarity · stats, then "vs what you wear" in green and red. Shows only while you stand by the opened chest; never pauses.
 - **Worn gear:** the paper-doll slot shows a small condition line under the item name: amber "70%", red "broken".
 
+## Monsters busy with something: the rite (CHAPEL1 question 46, Art 1, Dec 20)
+A camp can be doing something until you pull it, so you walk up on a scene instead of a crowd standing about. The first is the rite at the Ring of Ash (chapel): Brother Tallow, two fen chanters and a zealot whose spots are within ~3.5 tiles of an `ash_circle`.
+**How it's drawn:** everyone faces the circle's ember heap (the zealot just stands with them). The chanters raise their censers on a counted beat (down ~1.1 s, up through their four chant pictures, held 0.6 s, back down), a third of a beat apart so it reads as call and response, never in step. Tallow's own idle (arms up, sparks off his crown) plays; once a beat he kindles a spark between his hands (his bolt's first two pictures, there and back), and the circle throws a puff of embers with a spark sound at that moment. Between, a slow trickle of single embers rises off the heap (bright gold cooling to orange, drawn after the light). Pulled or hit, the chant breaks off (one log line) and they fight as normal; once back home and calm, they chant again.
+**Rules it keeps:** only the notice range changes (3.5 tiles while chanting, like the cistern's dead), no numbers. Code: `RITE` in js/world.js, `riteCast` in js/render.js.
+
 ## Characters and monsters: size (owner, Nov 21)
 - **Player characters are 15 × 18 on screen (final).** How it's drawn: each class is authored at 20 × 24 in `RAGS` (`js/data/sprites.js`) and the renderer drops every 4th row and column (`js/render.js`) to show it at 15 × 18. New class looks are drawn the same way.
 - Humanoid monsters and NPCs are sized against that 15 × 18; undead (skeletons, the Skeleton King, zombies) get redrawn bigger than today in the character design pass. The rats, Old Gnawbone and the chapel placeholders are the bar to match.

@@ -2075,6 +2075,9 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 
 
 ## Status trim, Dec 20 (Desk retro): older Last shipped lines
+- Code Dec 20: monsters above your level are tougher for spells, DoTs and pets (10% less damage a level), melee unchanged (BAL2 step 7, his pick D); a training dummy in the sim (DUMMY1)
+- Desk Dec 20: Zone 1 plan settled with him: finish Zone 1, then Godot, then friends; the boar cave (BOAR1) and anonymous play stats (STATS1) carded
+- Sound Dec 20: the crossroads songbirds chirp (two calls, at random, perched and taking off); a music-box climb when you level up (CHIRP1, LVL1, his picks)
 - v0.792 Art 2: the new trees drafted for the crossroads: taller, every kind in three sizes, drawn as pictures (TREE1, showcase only, `?trees2`)
 - v0.791 Code: damage numbers: small white, big white crit, orange when your main attack's extra kicks in; ROOTED/SNARED words gone (HITNUM2)
 - v0.796 Art 1: Brother Iris's death: his hood falls straight, the souls rise out of it, his eye stares then looks left and right (his note)
