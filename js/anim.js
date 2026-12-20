@@ -40,12 +40,12 @@ function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
   if(m.def.death==='flip'&&MOB_DEATH_IMG[m.def.img]){const k=m.def.img,vs=[k,k+'_2',k+'_3'].filter(v=>MOB_DEATH_IMG[v]),D=MOB_DEATH_IMG[vs[Math.floor(Math.random()*vs.length)]]; // a monster may have 2 more deaths, picked at random (looks only, so Math.random, not the game's dice)
     if(m.def.end){run.malStage=4;malCands(m).forEach((o,j)=>{const F=m.mf||{},d=F.dr&&F.dr[j],C=!d&&F.p2>=0&&malCandAt(m,F,o,j);if(o.up)fxo.push({k:'candback',o:o,x:d?d.x:C?C.x:m.x,y:d?d.y+10:C?C.y-C.h+10:m.y,t:-j*0.07,life:1.1,z:zoneId})});if(m.mf&&m.mf.o)m.mf.o.forEach(o=>burst(o.x,o.y-o.h,'#ff8a3c',10,true))} // his fires and candles go out with him
     if(m.def.end)fxo.push({k:'dim',x:m.x,y:m.y,t:0,life:2.6}); // Malrec: the room dims as he falls (owner, Nov 28)
-    fxo.push({k:'flip',D:D,x:m.x,y:m.y+1-(m.def.float?6:0),dir:m.dir,iw:img.w,sr:m.def.shadow||sr,sy:m.y,fl:!!m.def.float,t:0,life:D.stay?Infinity:deathLife(D),stay:D.stay,type:m.type,z:zoneId});return} // stay: Malrec's empty robes lie there through the finale (owner, Nov 30) until you leave or he is back // a family death drawn as frames (rats, beetles, boar, wisp, cultists); a floating wisp dies where it hovers
+    fxo.push({k:'flip',D:D,x:m.x,y:m.y+1-(m.def.float?6:0),dir:m.dir,iw:img.w,sr:m.def.shadow||sr,sy:m.y,fl:!!m.def.float,lie:m.def.float?0:'floor',t:0,life:D.stay?Infinity:deathLife(D),stay:D.stay,type:m.type,z:zoneId});return} // stay: Malrec's empty robes lie there through the finale (owner, Nov 30) until you leave or he is back // a family death drawn as frames (rats, beetles, boar, wisp, cultists); a floating wisp dies where it hovers
   // The Prior and the Bellringer, killed for good in the finale: they leave the way they left at half health (sinking
   // into his water, melting into the dark) rather than the plain sink.
   const V=MOB_DEATH_IMG[m.def.img+'_death']||MOB_DEATH_IMG[m.def.img+'_vanish'];if(V){ // _death: the Prior's own (his empty robe left on the ground, PB8)
     sfxVanish(m);if(!m.def.grasp)soon.push({t:VANISH.toll,f:()=>sfxToll(m)}); // sound: the same leaving, and the bell as his clapper hits the floor
-    fxo.push({k:'flip',D:V,x:m.x,y:m.y+1,dir:b8Dir(m),iw:img.w,sr:sr,sy:m.y,fl:true,t:0,life:deathLife(V)});return}
+    fxo.push({k:'flip',D:V,x:m.x,y:m.y+1,dir:b8Dir(m),iw:img.w,sr:sr,sy:m.y,fl:true,lie:MOB_DEATH_IMG[m.def.img+'_death']?(m.def.img==='bellringer'?'up':'floor'):0,t:0,life:deathLife(V),z:zoneId});return}
   if(m.def.float)return;
   if(m.def.img==='dead'){fxo.push({k:'hands',img:img,x:m.x,y:m.y+1,dir:m.dir,sr:sr,t:0,life:HANDS_LIFE,d:0});return}
   fxo.push({k:'fall',img:img,x:m.x,y:m.y+1,dir:m.dir,sr:sr,t:0,life:1.1});fxBits(m.x,m.y-1,['#6e6458','#8a7f70','#5a5248'],8,16,4,0.9)}
@@ -294,6 +294,19 @@ function boneEnd(f,x,y){sfxMove('bone_hit',{x:x,y:y}); // sound: it cracks and s
   else if(f.out==='dodge'){fxo.push({k:'frag',x:x,y:y,vx:(x-f.x0>0?1:-1)*50,vy:-60,gy:y+10,ang:0,va:18,len:12,t:0,life:1.2});fxBits(x,y,['#cfc6ae'],5,18,4)}
   else{fxo.push({k:'frag',x:x,y:y,vx:f.spin*14,vy:-30,gy:y+6,ang:0,va:12,len:12,t:0,life:1.3});fxBits(x,y+6,['#6e6458','#8a7f70'],6,14,4)}}
 
+// A death drawn as frames ('flip'). Bodies that end lying on the floor (f.lie 'floor': every walking monster's death,
+// the Prior's empty robe, Brother Iris's fallen robe) are drawn with the floor once they're down, under everyone, so
+// you stand on the robe instead of it covering you (owner, Dec 19: "the robes clip through everything"; MALREC12).
+// The Bellringer's ends as his great bell standing upright on the squashed robe (f.lie 'up'): that last picture joins
+// the depth sort like a prop, so you pass behind the bell from the north and in front of it from the south.
+// While still falling they're drawn over everyone, as before. mode: false from fxDraw, 'floor' from render's floor
+// pass, 'up' from the depth sort (drawEnt).
+function flipDraw(f,mode){let acc=0,i=0;const D=f.D,T=D.t;for(;i<T.length-1;i++){acc+=T[i];if(f.t<acc)break} // the frame for this moment
+  const last=i===T.length-1,e=f.t-acc; // on the last frame: lies there (its time + hold), then fades; old deaths without fade fade over the last frame
+  if((f.lie&&last?f.lie:false)!==mode)return;
+  const a=!last||D.stay?1:D.fade?Math.max(0,Math.min(1,1-(e-T[i]-(D.hold||0))/D.fade)):Math.max(0,1-e/T[i]);
+  if(f.sr){lx.globalAlpha=f.fl?a*Math.max(0,1-f.t/f.life):a;shadow(f.x,f.sy,f.sr)} // its shadow stays under it (a wisp's goes as it does)
+  lx.globalAlpha=a*(D.f[i].a===undefined?1:D.f[i].a);drawPose(D.f[i],f.x,f.y,f.dir,f.iw);lx.globalAlpha=1}
 // Every frame (from render, in the world's camera, before the lighting): slashes and sinking bodies, which should sit in
 // the room's light like the mobs do.
 function fxDraw(){
@@ -313,11 +326,7 @@ function fxDraw(){
     else if(f.k==='dim'){const p=f.t/f.life;lx.globalAlpha=0.4*(p<0.25?p/0.25:p>0.75?(1-p)/0.25:1);lx.fillStyle='#000';lx.fillRect(Math.round(f.x)-400,Math.round(f.y)-300,800,600);lx.globalAlpha=1}
     else if(f.k==='bones')bonesDraw(f)
     else if(f.k==='kingend')kingEndDraw(f)
-    else if(f.k==='flip'){let acc=0,i=0;const D=f.D,T=D.t;for(;i<T.length-1;i++){acc+=T[i];if(f.t<acc)break} // the frame for this moment
-      const last=i===T.length-1,e=f.t-acc; // on the last frame: lies there (its time + hold), then fades; old deaths without fade fade over the last frame
-      const a=!last||D.stay?1:D.fade?Math.max(0,Math.min(1,1-(e-T[i]-(D.hold||0))/D.fade)):Math.max(0,1-e/T[i]);
-      if(f.sr){lx.globalAlpha=f.fl?a*Math.max(0,1-f.t/f.life):a;shadow(f.x,f.sy,f.sr)} // its shadow stays under it (a wisp's goes as it does)
-      lx.globalAlpha=a*(D.f[i].a===undefined?1:D.f[i].a);drawPose(D.f[i],f.x,f.y,f.dir,f.iw);lx.globalAlpha=1}
+    else if(f.k==='flip')flipDraw(f,false)
     else if(f.k==='parc'||f.k==='pthrust')playerFxDraw(f)
 });finFxDraw()} // the finale bosses' dark shapes (js/malrec_finale.js)
 // Every frame, after the lighting (so the dark doesn't swallow it): the bone in the King's hand, in the air and in pieces.

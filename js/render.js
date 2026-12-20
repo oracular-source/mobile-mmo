@@ -1539,7 +1539,7 @@ function renderFrame(){
   const gAll=grounds.filter(g=>!(g.show>time)),tAll=traps.slice();if(net.state==='on')peers.forEach(p=>{if(p.z!==zoneId)return;(p.grounds||[]).forEach(g=>gAll.push(g));(p.traps||[]).forEach(q=>tAll.push(q))});
   gAll.forEach(g=>{if(g.fire){fireGround(g);return}if(g.t<3&&Math.floor(time*6)%2)return;if(g.holy){holyDraw(g);return}lx.fillStyle=g.col;for(let a=0;a<48;a++){if((a+Math.floor(time*4))%4===0)continue;const an=a/48*Math.PI*2;lx.fillRect(Math.round(g.x+Math.cos(an)*g.r),Math.round(g.y+Math.sin(an)*g.r*0.6),1,1)}});
   // Venom Totem: a little carved post in the middle of its ring. Spike Traps: grey spikes on the ground.
-  fxo.forEach(f=>{if(f.k==='ice')iceDraw(f,true);else if(f.k==='stomp')stompDraw(f,true);else if(f.k==='self')selfDraw(f,true,false)}); // Frost Nova's far spikes and the dust behind a stamping Warrior, under everyone (js/anim.js)
+  fxo.forEach(f=>{if(f.k==='ice')iceDraw(f,true);else if(f.k==='stomp')stompDraw(f,true);else if(f.k==='self')selfDraw(f,true,false);else if(f.k==='flip'&&f.lie==='floor')flipDraw(f,'floor')}); // Frost Nova's far spikes and the dust behind a stamping Warrior, under everyone (js/anim.js)
   gAll.forEach(g=>{if(!g.totem)return;const x=Math.round(g.x),y=Math.round(g.y);lx.fillStyle='#0b0a0f';lx.fillRect(x-2,y-9,4,10);lx.fillStyle='#6e4a2a';lx.fillRect(x-1,y-8,2,8);lx.fillStyle=Math.floor(time*3)%2?'#7a9a3a':'#9be37a';lx.fillRect(x-1,y-9,2,2)});
   tAll.forEach(tr=>{const x=Math.round(tr.x),y=Math.round(tr.y);lx.fillStyle='#8d8692';for(let i=-3;i<=3;i+=2)lx.fillRect(x+i,y-1-((i+3)%4?0:1),1,2);lx.fillStyle='#4a3b33';lx.fillRect(x-4,y+1,9,1)});
   // Trees in view join the depth sort (v0.30): whoever stands north of a trunk is drawn first, so the crown covers them.
@@ -1559,10 +1559,12 @@ function renderFrame(){
     if(A0.crit&&HB3_AREAS.has(A0.id))A0.crit.forEach(c=>{if(c.st!=='gone'&&(CRIT_SORT[c.kind]||c.rock)){c.crSort=1;ents.push(c)}})}
   p8Blades(ents); // a sword landing on an enemy in front of its owner
   for(let i=0;i<gAll.length;i++)if(gAll[i].fire)fireEnts(gAll[i],ents); // Flame Wall: each tongue stands in the depth order (js/anim.js)
+  for(let i=0;i<fxo.length;i++){const f=fxo[i];if(f.k==='flip'&&f.lie==='up'&&f.z===zoneId)ents.push(f._up||(f._up={flipUp:f,get x(){return f.x},get y(){return f.y}}))} // MALREC12: the Bellringer's bell stands in the depth order
   ents.sort(byY);
   flmMarkers(A0); // FL1: the flames on screen join the sort (flmDraw below)
   // A tree you (or your target) are behind fades so you never lose sight of the fight.
   const drawEnt=e=>{
+    if(e.flipUp){flipDraw(e.flipUp,'up');return}
     if(e.p8bl){const o=e.src;if(o.net&&(net.quiet||o.quiet))lx.globalAlpha=0.5;drawPose({im:e.p8bl.blade,ax:e.p8bl.ax},o.x,o.y+1,1);lx.globalAlpha=1;return}
     if(e===player){
       player.castTip=null;if(player.dead>0){deathDraw(player,playerImg());return}player.deadT=null; // dead: the shared fall, then lying where you fell (js/anim.js deathDraw)

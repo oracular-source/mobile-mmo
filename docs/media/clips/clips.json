@@ -23924,5 +23924,41 @@
   "ask": [
    "18. Next area after the crossroads: Wolfwood (with the rusty needle clumps under the pines), then the graveyard? Recommendation: yes, Wolfwood next."
   ]
+ },
+ {
+  "file": "v0.793-robeprior.gif",
+  "title": "The Prior's robe lies under you (MALREC12)",
+  "version": "v0.793",
+  "date": "2026-12-19",
+  "tag": "fix",
+  "lane": "animation",
+  "note": "The Drowned Prior killed for good in the finale, then you walk across his empty robe. It's drawn with the floor now, so you stand on it; before, the robe was drawn over you.",
+  "ask": [
+   "Prior: do you stand on his robe the way you pictured? yes / no + note"
+  ]
+ },
+ {
+  "file": "v0.793-robebell.gif",
+  "title": "The Bellringer's bell stands, his robe lies under it (MALREC12)",
+  "version": "v0.793",
+  "date": "2026-12-19",
+  "tag": "fix",
+  "lane": "animation",
+  "note": "The Bellringer killed for good, then you walk past his fallen bell. The bell is a big upright thing (most of that picture), so it stands in the depth order like a prop: from the north you go behind it, from the south you're in front of it. The squashed robe is under the bell.",
+  "ask": [
+   "Bellringer: I kept the bell standing (you go behind it from the north) rather than flat like the robes, since you can't stand on top of a bell. Right call? yes / no"
+  ]
+ },
+ {
+  "file": "v0.793-robeiris.gif",
+  "title": "Brother Iris's robe lies under you (MALREC12)",
+  "version": "v0.793",
+  "date": "2026-12-19",
+  "tag": "fix",
+  "lane": "animation",
+  "note": "Brother Iris dies in open floor, then you walk across his empty robe while the finale starts (the eye rising, the souls leaving). The robe is drawn with the floor, under everyone; same for every other monster that dies lying down.",
+  "ask": [
+   "Iris: robe under you reads right? yes / no + note"
+  ]
  }
 ]

@@ -171,6 +171,11 @@ SETUP['bell8fight']=_boss%'bellringer'+"m.root=0;m.atk=1.0;m.tollCd=2.5;P.x=m.x+
 SETUP['belldeath']=_boss%'bellringer'+"P.x=m.x+34;P.y=m.y+8;P.dir=-1;P.tx=null;W.focus={x:m.x,y:m.y-10};W.crop=[100,80];W.at=12;W.act=()=>{m.finale=1;m.hp=0;killMob(m)};W.n=130;"
 SETUP['bell8vanish']=_boss%'bellringer'+"P.x=m.x+34;P.y=m.y+8;P.dir=-1;P.tx=null;W.focus={x:m.x,y:m.y-10};W.crop=[100,80];W.at=8;W.act=()=>{m.hp=m.maxhp*0.24;vanishMob(m)};W.n=110;"
 for _k in ('bellhit','bell8fight','belldeath','bell8vanish'):AREA[_k]='dungeon1_f2'
+# MALREC12 (Art 1, Dec 19): walk over each boss's empty robe once it lies there: you stand on it, it never covers you.
+for _k,_t,_a,_w in (('robeprior','prior','dungeon1',75),('robebell','bellringer','dungeon1_f2',75),('robeiris','malrec','dungeon1_f2',110)):
+  SETUP[_k]=_boss%_t+("m.entSeen=1;m.ent=null;run.malStage=4;m.y+=40;" if _t=='malrec' else "")+("P.x=m.x-4;P.y=m.y-26;P.dir=1;P.tx=null;W.focus={x:m.x,y:m.y-8};W.crop=[90,80];W.at=4;"
+    "W.act=()=>{m.finale=1;m.hp=0;killMob(m)};W.acts=[[%d,()=>{P.tx=m.x+2;P.ty=m.y+22}]];W.n=%d;")%(_w,_w+60)
+  AREA[_k]=_a
 for _k,_a in {'priorvanish':'dungeon1','bellvanish':'dungeon1_f2','candlewake':'dungeon1_f2','wakemelt':'dungeon1_f2','finale':'dungeon1_f2'}.items():AREA[_k]=_a
 # Malrec finale (v0.308, Art 2): two demon souls leave his robes and wrap into the Bellringer and the Prior (finalesouls);
 # the watching eye hangs over the fight, its pupil following you as you walk, then flees when both fall (finaleeye; W.pre
