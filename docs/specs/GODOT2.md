@@ -14,6 +14,19 @@ Each layer only talks to the one below it. Drawing never changes the game.
 
 The cast is one module (one gate for pad, keys and auto-cast); the kill payout runs in named steps (payout, presentation, notice, world reactions).
 
+**Smaller notes from the brother review (Godot chat, Dec 20), each gets one home:**
+- **Version:** one build stamp (`version.gd`, written at export); the build id on screen, network hello and save header all read it. No copies, no regex.
+- **Monster attack timing:** one timing table per monster in its `MonsterDef` (wind-up, smear, beat, recover); no shadow tables, no merge.
+- **Save keys:** one save-schema file owns every key and upgrade step; tutorial and menus use it.
+- **Pets:** passed in as a parameter, never a swapped global.
+- **Death and respawn:** rules emit "died" / "respawn at X"; the screen and HUD react; placement asks the area loader.
+- **Trees and other old/new art fallbacks:** one lookup per kind, so retiring an old look is one line.
+- **Dev panel:** calls the real rules functions (level up, teleport); nothing re-implemented.
+- **Mounts:** one owner of the mount state and its button; event-driven, no polling.
+- **Tutorial state:** one query ("is the wizard tour on, at which step?"), read everywhere through it.
+- **Area building:** one job queue behind the area facade.
+- **UI geometry:** the UI layer owns button positions; nothing else moves its nodes.
+
 ## What the player sees
 1. The same Zone 1, same classes (all 14), same fights, running smoothly on phones from the S20 series up, in the browser on any phone or PC.
 2. Switch class without restarting.
