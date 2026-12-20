@@ -25508,6 +25508,9 @@
  "tag": "draft",
  "lane": "art2",
  "file": "v0.857-boarboss-tails.gif",
+ "answered": true,
+ "passed": true,
+ "reply": "Owner Dec 20 13:17: the tail looks much better; ship it (look approved).",
  "title": "DRAFT: Boar boss, one tail in every view (close-up)",
  "note": "One tail for every view: 7 px long, 2 px thick, a lighter bristle tuft (3 px, ragged tip) and a black outline so it stands out from his dark hide. From the side it hangs clear of the rump with a gap; from behind it hangs down the crease; straight from the front it's hidden behind him.",
  "ask": [
@@ -25520,6 +25523,7 @@
  "tag": "draft",
  "lane": "art2",
  "file": "v0.857-boarboss-turntable4.gif",
+ "passed": true,
  "title": "DRAFT: Boar boss, all 8 directions, final look",
  "note": "Spikes only, the fixed back corners and the new tail."
 },
@@ -25529,6 +25533,7 @@
  "tag": "draft",
  "lane": "art2",
  "file": "v0.857-boarboss-a3t.gif",
+ "passed": true,
  "title": "DRAFT: Boar boss side clip with the tail",
  "note": "The tail flicks with his ear in the idle and sticks straight out back when he charges."
 }
