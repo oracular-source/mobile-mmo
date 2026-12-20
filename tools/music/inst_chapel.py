@@ -44,12 +44,15 @@ def new_note(inst, m, dur, vel=.7):
         return lp(x * np.minimum(1, t / .003), 2400) * gate(t, dur, .12) * vel * .75
     if inst == 'hollowvoice': # a buzz shaped by two mouth resonances, gliding from "oo" toward "ah" through the note
         n = int((dur + .2) * SR); t = np.arange(n) / SR
-        src = osc(GLOT, f, n, vib=.006, rate=5., delay=.2)
-        oo = bp(src, 260, 420) + .6 * bp(src, 700, 950); ah = bp(src, 620, 820) + .5 * bp(src, 1050, 1300)
+        # owner, Dec 19 23:42: "static in the background": no breath noise any more, and the buzz only carries partials under
+        # ~3.5 kHz (the full 21 folded back as fizz on high notes at 22 kHz); each mouth resonance filtered twice so it's smooth
+        src = osc(table([1 / k for k in range(1, max(2, min(21, int(3500 / f))) + 1)]), f, n, vib=.006, rate=5., delay=.2)
+        b2 = lambda x, lo, hi: bp(bp(x, lo, hi), lo, hi)
+        oo = b2(src, 260, 420) + .6 * b2(src, 700, 950); ah = b2(src, 620, 820) + .5 * b2(src, 1050, 1300)
         w = np.clip(t / max(dur, .2), 0, 1) * .6
-        x = (1 - w) * oo + w * ah + .02 * bp(_R.normal(0, 1, n), 1500, 3000)
+        x = (1 - w) * oo + w * ah
         e = np.minimum(1, t / .06) * gate(t, dur, .15)
-        return lp(x, 2400) * e * vel * 1.25 # ~2 dB under the bass in the mix, never level with the lead
+        return lp(lp(x, 2000), 2400) * e * vel * 1.6 # filtered twice is quieter: gain raised to stay ~2 dB under the bass # ~2 dB under the bass in the mix, never level with the lead
     return _old(inst, m, dur, vel)
 
 _old = bank.note
