@@ -636,6 +636,31 @@ const graveAt=m=>{if(m._gr===undefined){const A=curArea(),tx=Math.floor(m.hx/T),
 // and auto-target skip them, so Auto never swings at empty ground and gives the scare away. Bone heaps show, so they count.
 const unseen=m=>!!(m.lying&&m.def.img!=='skel'&&m.def.death!=='bones');
 function lieUp(m){if(!m.lying)return;m.lying=0;m.getUp=LIE.up;lieRiseFx(m)}
+// The rite at the Ring of Ash (CHAPEL1 question 46, owner Dec 20): Brother Tallow, the fen chanters and the zealot whose home is beside an
+// ash_circle stand still facing it (the zealot just stands with them) and chant (render.js riteCast: the chanters raise their censers on a counted beat, a third
+// of a beat apart; Tallow kindles a spark between his raised hands and the circle throws embers with it, riteEmbers below).
+// While they chant they only notice someone who comes within RITE.notice (like the cistern's dead), so you can walk up, watch
+// and pull. Pulled or hit, the chant breaks off (one log line) and they fight as usual; back home and calm, they chant again.
+// No new rules or numbers. Guests see it too: it only needs the mob's kind, where it stands and that it's idle.
+const RITE={r:3.6*T,notice:LIE.r,kinds:{chanter:1,acolyte:1,zealot:1},cyc:3.3,kindle:[2.0,2.9],trickle:0.35};
+// The circle this mob chants round ({x,y} in pixels, its embers' heap), or null. Worked out once per mob from where it lives.
+function riteRing(m){if(m._rite!==undefined)return m._rite;m._rite=null;if(!RITE.kinds[m.def.img])return null;const A=curArea();if(!A)return null;
+  const hx=m.hx!=null?m.hx:m.x,hy=m.hy!=null?m.hy:m.y;
+  A.objs.forEach(o=>{if(o.kind!=='ash_circle')return;const x=o.x*T+(o.w||3)*T/2,y=o.y*T+(o.h||3)*T/2+2;if(Math.hypot(x-hx,y-hy)<RITE.r)m._rite={x:x,y:y}});return m._rite}
+// Chanting right now: idle at home by its circle (not walking back, not in a fight).
+function riteOn(m){return !m.dead&&m.state==='idle'&&!!riteRing(m)&&!(m.stun>0||m.mez>0)}
+// The idle tick while chanting: walk back to its spot if it drifted, else stand. Remembers it was chanting, for the break.
+function riteTick(m,dt){m._riteWas=1;if(m.hx!=null&&Math.hypot(m.x-m.hx,m.y-m.hy)>2)moveToward(m,m.hx,m.hy,m.def.spd*0.35,dt)}
+// Called every tick: the first moment out of the rite into a fight, the chant breaks off.
+function riteBreak(m){if(m._riteWas&&m.state==='chase'){m._riteWas=0;if(!m.mirror&&m.def.img==='acolyte')log('The chant round the Ring of Ash breaks off. Brother Tallow turns on you!','#ff8a3c')}}
+// Where a chanter is in his beat (0..RITE.cyc), each a third of a beat apart (by where he stands); Tallow sets the beat.
+function ritePhase(m){const o=m.def.img==='acolyte'?0:(m.hx||m.x)<(riteRing(m)||{x:0}).x?RITE.cyc/3:RITE.cyc*2/3;return (time+o)%RITE.cyc}
+// The circle's embers while anyone chants round it: a slow trickle, and a flare when Tallow kindles his spark.
+function riteEmbers(A,dt){A.objs.forEach(o=>{if(o.kind!=='ash_circle')return;const x=o.x*T+(o.w||3)*T/2,y=o.y*T+(o.h||3)*T/2+2;if(!(x>camX-16&&x<camX+VW+16&&y>camY-16&&y<camY+VH+16))return; // on screen only
+  const who=mobs.filter(m=>riteOn(m)&&riteRing(m)&&riteRing(m).x===x&&riteRing(m).y===y);if(!who.length)return;
+  const ember=n=>{for(let i=0;i<n;i++)A.sparks.push({x:x+vr(-5,5),y:y+vr(-2,2),vx:vr(-5,5),vy:-vr(16,30),t:0,life:vr(0.7,1.2)})};
+  o.riT=(o.riT==null?vr(0,RITE.trickle):o.riT)-dt;if(o.riT<=0){o.riT=vr(RITE.trickle*0.6,RITE.trickle*1.6);ember(1)}
+  const L=who.find(m=>m.def.img==='acolyte');if(L){const p=ritePhase(L),k=p>=RITE.kindle[0]&&p<RITE.kindle[1];if(k&&!o.riK){ember(5);ambCrit('spark',{x:x,y:y})}o.riK=k}})}
 function lieRiseFx(m){m.getUp0=time;m.getUp=LIE.up;const skel=m.def.img==='skel'||m.def.death==='bones';
   const tx=Math.floor(m.x/T),ty=Math.floor(m.y/T),A=curArea(),wet=!!(A&&A.slow&&A.slow[ty*A.w+tx]);burst(m.x,m.y-4,skel?'#cfc6ae':wet?'#9fd8c0':'#6e6458',12,true);floatText(m.x,m.y-20,'rises','#9fd8c0');
   log(skel?'The bones rattle and fly together: '+m.def.name+' pulls itself back up!':(wet?'The water churns, and '+m.def.name+' claws its way up out of it!':m.def.name.replace(/^a /,'A ')+(graveAt(m)?' climbs out of the open grave!':' claws its way up out of the floor!')),'#9fd8c0')}
@@ -1126,6 +1151,7 @@ function updateAreaCritters(A,dt){
   // Campfire sparks (owner, Dec 14): every few seconds the fire throws a few sparks up, and the big pop is heard with them.
   A.flames.forEach(f=>{if(!f.camp||f.hid||!inView(f.x,f.y))return;f.spT=(f.spT==null?vr(1,3):f.spT)-dt;if(f.spT>0)return;f.spT=vr(2,5);
     const n=1+Math.floor(Math.random()*3);for(let i=0;i<n;i++)A.sparks.push({x:f.x+vr(-2,2),y:f.y-4,vx:vr(-10,10),vy:-vr(26,44),t:0,life:vr(0.5,0.95)});ambCrit('spark',f)});
+  riteEmbers(A,dt); // the rite at the Ring of Ash (above): embers off the circle while they chant
   A.sparks.forEach(p=>{p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=22*dt;p.vx*=0.98});A.sparks=A.sparks.filter(p=>p.t<p.life);
   if(A.chimneys.length){A.smokeT-=dt;if(A.smokeT<=0){A.smokeT=0.4;A.chimneys.forEach(ch=>{if(inView(ch.x,ch.y))A.smoke.push({x:ch.x+vr(-1,1),y:ch.y,t:0})})}}
   A.smoke.forEach(p=>{p.t+=dt;p.y-=7*dt;p.x+=(3+Math.sin(p.t*2))*dt});A.smoke=A.smoke.filter(p=>p.t<3.2);

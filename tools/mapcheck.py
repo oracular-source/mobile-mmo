@@ -87,7 +87,9 @@ def check(m, tiles, objs):
             placed.append(o)
         elif k == 'spawn': markers.append(dict(k=k, type=t[1], lv=lv_range(t[2]), x=int(t[3]), y=int(t[4]), aloof='aloof' in t[5:]))  # aloof: seen but out of reach on purpose (v0.126)
         elif k == 'named': markers.append(dict(k=k, type=t[1], lv=lv_range(t[2]), x=int(float(t[3])), y=int(t[4]), extra=t[5:]))  # a named may sit on a half tile (Brother Iris centred on his altar, Dec 19)
-        elif k == 'rare': markers.append(dict(k=k, type=t[1], x=int(t[2]), y=int(t[3])))
+        elif k == 'rare':
+            if len(t) > 4: E.append(f'rare {t[1]}: a rare line is "rare <type> x y" with no level; the extra number moves it (Tallow sat at 13,36 instead of 36,19, Dec 20)')
+            markers.append(dict(k=k, type=t[1], x=int(t[2]), y=int(t[3])))
         elif k == 'chest': markers.append(dict(k=k, type='chest', x=int(t[1]), y=int(t[2])))
         elif k == 'exit': markers.append(dict(k=k, type=t[1], x=int(t[2]), y=int(t[3]), extra=t[4:]))
         elif k == 'fog': fogs.append(tuple(int(v) for v in t[1:5]))

@@ -83,6 +83,7 @@ function arriveSafe(){if(zoneId==='arena'||simState.busy){arriveEnd();return}pla
 function arriveEnd(){if(!player.arriving)return;player.arriving=0;player.arriveT=0;mobs.forEach(m=>{m.arrCalm=0})}
 // How far m notices a player of level lvl (AGGRO in js/data/mobs.js): higher mobs see a bit further, lower ones a bit less.
 function noticeRange(m,lvl){if(tutOn()&&(zoneId==='cross'||zoneId==='town'))return 0; // nothing picks a fight while the wizard shows you round (TU1); hit something and it fights back
+  if(riteOn(m))return RITE.notice; // chanting at the Ring of Ash: lost in it until you walk right up (js/world.js)
   if(m.lying)return m.lying>1?m.lying*T:LIE.r; // face down in the cistern: only stirs when someone comes right up (js/world.js)
   const k=Math.min(AGGRO.cap,Math.max(AGGRO.floor,1+AGGRO.step*(m.lv-(lvl||1))));
   const z=AGGRO.zone[zoneId];return m.def.aggro*k*(z==null?1:z)}

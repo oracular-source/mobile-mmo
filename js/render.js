@@ -198,6 +198,14 @@ function dirCast(m,D,pf){if(!D.c||!pf)return null;const C=MOB_CAST_IMG[m.def.img
   else if(m.cpK&&C[m.cpK]){k=m.cpK;const j=C[k].r.indexOf(pf);if(j>=0)f=['r',j,C[k].r.length]}
   if(!f)return null;const d=mobDirView(m),q=D.c[d]&&D.c[d][k],L=q&&q[f[0]];if(!L||!L.length)return null; // a cast with no view of its own keeps its side picture
   return{f:L[Math.min(L.length-1,Math.floor(f[1]*L.length/f[2]))],sw:D.v[d].stand.w,flip:false,view:d}}
+// The rite at the Ring of Ash (js/world.js RITE): a chanter's counted beat (censer down a while, then raised on its chain
+// through his chant pictures, held, and lowered back), or Tallow kindling a spark between his raised hands (his bolt's first
+// two pictures, there and back, in RITE.kindle). Null between beats, so his own idle plays. Facing: mobDirView.
+const RITE_BEAT=[[1.1,-1],[0.22,0],[0.22,1],[0.22,2],[0.6,3],[0.22,2],[0.22,1],[0.22,0]]; // [seconds, chant picture or -1 = his idle]
+function riteCast(m,D){if(!D.c||!riteOn(m))return null;const d=mobDirView(m),q=D.c[d];if(!q)return null;const p=ritePhase(m);let L=null,i=-1;
+  if(m.def.img==='chanter'){L=q.chant&&q.chant.r;let e=p*(RITE_BEAT.reduce((a,b)=>a+b[0],0)/RITE.cyc);for(const b of RITE_BEAT){if(e<b[0]){i=b[1];break}e-=b[0]}}
+  else if(m.def.img==='acolyte'&&p>=RITE.kindle[0]&&p<RITE.kindle[1]){L=q.bolt&&q.bolt.h;const k=(p-RITE.kindle[0])/(RITE.kindle[1]-RITE.kindle[0]);i=k<0.25||k>=0.8?0:1}
+  if(!L||i<0||!L[i])return null;return{f:L[i],sw:D.v[d]?D.v[d].stand.w:D.v[d.replace('w','e')].stand.w,flip:false,view:d}}
 // The walking picture: four steps on the walk clock (6 a second), or a 12-frame walk at its own timings (wk, CULT8).
 function dirWalk(D,V,m){const W=D.wk;if(!W)return V.walk[Math.floor(m.walk*6)%4];const t=m.walk%W.len;let i=0;while(i<W.end.length-1&&t>=W.end[i])i++;return V.walk[i]}
 const DIR8_EDGE=[22.5,67.5],DIR8_HYS=6;
@@ -213,6 +221,7 @@ function mobDirView(m){const V=m._nsv;
   if(m.casting&&DIR_IMG[m.def.img].keep){const P=m.casting.foe||player;V.d8=mobDir8(V.d8,P.x-m.x,P.y-m.y)} // the King turns to whoever his bone is for
   else if(m._mv)V.d8=mobDir8(V.d8,V.vx,V.vy);
   else if(m.near>0&&m.aimX!==undefined)V.d8=mobFaceDir(m.aimX-m.x,m.aimY-m.y,m.dir);
+  else if(riteOn(m)){const R=riteRing(m);V.d8=mobDir8(V.d8,R.x-m.x,R.y-m.y)} // chanting at the Ring of Ash: faces the circle (js/world.js)
   else if(m.state==='chase'&&DIR_IMG[m.def.img].keep)V.d8=mobDir8(V.d8,player.x-m.x,player.y-m.y); // the King, out of reach, keeps facing you
   else if(m.state==='chase'||!V.d8)V.d8=m.dir<0?'w':'e';
   return V.d8}
@@ -1686,7 +1695,7 @@ function renderFrame(){
     const pf=hp||B8?null:khd?poseFrame(m):kingHeadFrame(m)||malrecFrame(m,mmv)||poseFrame(m); // malrecFrame: Brother Malrec, every pose (js/malrec_fight.js); kingHeadFrame: the Skeleton King tearing his head off, then headless (js/kinghead.js); an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
     // 8 directions (DIR_IMG): a bite (or Old Scar's rend) toward the target, or the walk / stand view; stuns, sleep, casts
     // and howls keep the side pictures below.
-    const DV=B8?null:khd?DIR_IMG.boss1h:DIR_IMG[m.def.img],dsd=DV&&(hp||!DV.keep&&(m.casting||m.stun>0||m.mez>0)),db=DV&&!dsd?dirRend(m,DV)||dirBite(m,DV,pf)||dirCast(m,DV,pf):null; // dirBite: null for a cast or rend frame
+    const DV=B8?null:khd?DIR_IMG.boss1h:DIR_IMG[m.def.img],dsd=DV&&(hp||!DV.keep&&(m.casting||m.stun>0||m.mez>0)),db=DV&&!dsd?dirRend(m,DV)||dirBite(m,DV,pf)||dirCast(m,DV,pf)||(!pf&&!mmv&&riteCast(m,DV)):null; // dirBite: null for a cast or rend frame
     let dwf=null;if(DV&&!dsd&&!db&&!pf){const d=mobDirView(m),p=dirPick(DV,d),di=khd?(!mmv&&!(m.stun>0)&&Math.floor(time*6)%3===0?p.v.stand2:null):!an.dx&&!an.dy&&!(m.stun>0)&&!(DV.keep&&(m.casting||m.mez>0))?dirIdle(m,d,p,mmv):null; // di: its idle loop side-on (ID1)
       dwf={im:di||(mmv?dirWalk(DV,p.v,m):p.v.stand),sw:p.v.stand.w,flip:p.flip,d:d}}
     if(m.kh&&!khd&&DV)m._nsv.d8='s'; // he tears his head off facing you (M8)

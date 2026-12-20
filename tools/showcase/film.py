@@ -457,6 +457,12 @@ for _k,(_a,_t,_x,_y,_l) in {'sackx':('crossroads','boar',25,33.6,'sqw'),'sackg':
 for _k,(_a,_x,_y) in {'cavehill':('wolfwood',9.5,15),'caveden':('wolfwood',28,5.5),'cavegnaw':('rat_tunnel',34.5,30)}.items():
   SETUP[_k]="G.mobs.forEach(o=>o.dead=true);P.x=%s*16;P.y=%s*16+40;P.tx=null;W.focus={x:%s*16,y:%s*16};W.crop=[240,160];W.n=2;W.god=1;"%(_x,_y,_x,_y);AREA[_k]=_a
 
+# Question 46 (Art 1, Dec 20): the rite at the Ring of Ash. Tallow and the two chanters chant round the circle (true light), you
+# watch from the path, then walk up: the chant breaks off and they turn on you.
+SETUP['rite46']="const A=curArea();if(A.rare)spawnRare(A);const R={x:36.5*16,y:21.5*16+2};G.mobs.forEach(o=>{if(!o.dead&&Math.hypot(o.hx-R.x,o.hy-R.y)>60)o.dead=true});G.mobs.forEach(o=>{if(!o.dead){o.x=o.hx;o.y=o.hy;o.state='idle';o.noLoot=1}});"+\
+  "P.x=36.5*16;P.y=27.5*16;P.dir=-1;P.tx=null;W.god=1;W.focus={x:36.5*16,y:22*16};W.crop=[160,150];W.pre=10;W.acts=[[300,()=>{P.tx=36.5*16;P.ty=24.6*16}]];W.n=420;"
+AREA['rite46']='chapel';CLASS['rite46']='warrior'
+
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:

@@ -135,6 +135,7 @@ function update(dt){
     if((m.ent||m.entHold||m.def.end)&&malrecEntTick(m,dt))return; // Brother Malrec praying or rising, his deacons waiting with him (js/malrec_entrance.js)
     if(m.mirror){mirrorTick(m,dt);return} // multiplayer guest: a copy of the host's monster (js/net.js)
     if(tickDots(m,dt))return;
+    if(m._riteWas)riteBreak(m); // pulled out of the rite at the Ring of Ash: the chant breaks off (js/world.js)
     if(m.lying&&m.state!=='idle')lieUp(m); // a face-down dead pulled, hit or called by its pack: it gets up first (js/world.js)
     if(m.getUp>0){m.getUp-=dt;return} // still getting to its feet: it can be hit, but doesn't move or attack yet
     if(m.climb>0){m.climb-=dt;return} // still climbing out of its wall hole (HOLE_CLIMB in js/world.js): it can be hit, but doesn't move or attack yet
@@ -156,6 +157,7 @@ function update(dt){
     if(m.state==='drift'){wispDrift(m,dt,spd);return} // a candle wisp drifting to Brother Malrec (v0.63)
     if(m.state==='idle'){
       if(m.lying){} // face down in the water: doesn't stir until someone comes within LIE.r (noticeRange) or it's pulled
+      else if(riteOn(m))riteTick(m,dt); // chanting at the Ring of Ash: stands at its spot (js/world.js)
       else mobStroll(m,dt);
       // Notice range scales gently with level (noticeRange, js/combat.js; B2 Dec 6): each player at their own level, pets 0.8x of yours.
       // Noticing needs line of sight (v0.339, owner Dec 1: mobs noticed you through walls and round corners); same wall

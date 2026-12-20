@@ -148,7 +148,7 @@ spawn ash_wisp 13 31 26
 spawn ash_wisp 14 42 23
 # the ash circle: the cult's ritual (13-14)
 # CHAPEL1 (owner Dec 20, 43): the rite at the Ring of Ash, Brother Tallow leading it with chanters round the circle
-rare ashen_acolyte 13 36 19
+rare ashen_acolyte 36 19   # no level on a rare line: he is always 14 (TYPES)
 spawn cult_chanter 13 33 21
 spawn cult_chanter 13 38 21
 spawn cult_zealot 13-14 36 23
