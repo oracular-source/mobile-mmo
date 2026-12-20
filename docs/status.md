@@ -8,7 +8,7 @@ Each chat edits only its own row of the chats table (**keep it to Last / Next / 
 
 **Goal (owner, Dec 13):** finish Zone 1 with everything in it, love pass included (`docs/zone1-finish.md`: fix and tune → tutorial and UI → love pass → final walk). It goes to more friends after the love pass (owner, Dec 14). Release roadmap on the board.
 
-## Five chats: Code, Art 1, Art 2, Sound, Desk (owner, Nov 29; Art split in two late that night)
+## Six chats: Code, Art 1, Art 2, Sound, Godot, Desk (owner, Nov 29; Godot added Dec 20, owns engine and port calls; Art split in two late that night)
 Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks; never touches code). Sound split out of Code (Nov 29 night). Code, Art and Sound only build; long talks move to Desk. A feature needing code and art is done end to end by one chat. Parallel work happens inside a chat with helper agents: **as many as the job needs (owner, Nov 29), and say how many you used.** Push only with `bash tools/push.sh`. **Questions for the owner: numbered 1, 2, 3 at the top of the page they're about, each with your pick, details below in the same order (owner, Dec 20, every chat; CLAUDE.md).**
 
 | Chat (start phrase) | Next up (top to bottom) |

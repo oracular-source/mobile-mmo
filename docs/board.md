@@ -3,7 +3,7 @@
 One place for the work: what's being built now, what's next, every idea, and what shipped. The game design lives in `design.md`; this file is the flow.
 
 ## How we work (lean)
-**Five chats: Code, Art 1, Art 2, Sound, Desk (owner, Nov 29; Sound split out of Code that night; Art split in two late that night because it was the bottleneck; replaces Build/Art/Playtest from Nov 28).** Running ~10 lane chats at once broke the live game twice (two chats pushing the same files) and every chat paid the start-up cost for a small piece of work. "Build" was renamed **Code** (owner: "art build" kept getting mixed up with the Build chat). Now:
+**Six chats: Code, Art 1, Art 2, Sound, Godot, Desk (owner, Nov 29; Godot added Dec 20 for the move, owns engine and port calls; Sound split out of Code that night; Art split in two late that night because it was the bottleneck; replaces Build/Art/Playtest from Nov 28).** Running ~10 lane chats at once broke the live game twice (two chats pushing the same files) and every chat paid the start-up cost for a small piece of work. "Build" was renamed **Code** (owner: "art build" kept getting mixed up with the Build chat). Now:
 | Chat (start phrase) | Covers | Owns |
 | --- | --- | --- |
 | **Code** ("Connect to GitHub. Code chat.") | bugs, balance, multiplayer, map, items, mounts code, skill tree, optimization | game rules, data numbers, maps, `net.js`, sim |
