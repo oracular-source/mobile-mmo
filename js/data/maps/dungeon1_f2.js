@@ -165,7 +165,7 @@ obj candlestand 9 6
 obj candlestand 24 6
 obj candlestand 12 10
 obj candlestand 21 10
-named malrec 15 16 4 group=sanctum
+named malrec 15 16.5 4 group=sanctum   # centred on the altar (owner, Dec 19 23:05): the altar and the candlestands are centred on x 16.5
 spawn cult_deacon 15 13 5 group=sanctum
 spawn cult_deacon 15 20 5 group=sanctum
 # v0.79 (boss pass): when Malrec dies the Bellringer and the Drowned Prior come back (the finale); the sanctum floods

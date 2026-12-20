@@ -320,7 +320,7 @@ function flipDraw(f,mode){let acc=0,i=0;const D=f.D,T=D.t;for(;i<T.length-1;i++)
   if((f.lie&&last?f.lie:false)!==mode)return;
   const a=!last||D.stay?1:D.fade?Math.max(0,Math.min(1,1-(e-T[i]-(D.hold||0))/D.fade)):Math.max(0,1-e/T[i]);
   if(f.sr){lx.globalAlpha=f.fl?a*Math.max(0,1-f.t/f.life):a;shadow(f.x,f.sy,f.sr)} // its shadow stays under it (a wisp's goes as it does)
-  lx.globalAlpha=a*(D.f[i].a===undefined?1:D.f[i].a);drawPose(D.f[i],f.x,f.y,f.dir,f.iw);lx.globalAlpha=1}
+  lx.globalAlpha=a*(D.f[i].a===undefined?1:D.f[i].a)*(mode==='up'&&f.ua!=null?f.ua:1);drawPose(D.f[i],f.x,f.y,f.dir,f.iw);lx.globalAlpha=1}
 // Every frame (from render, in the world's camera, before the lighting): slashes and sinking bodies, which should sit in
 // the room's light like the mobs do.
 function fxDraw(){

@@ -23939,7 +23939,8 @@
   "note": "The Drowned Prior killed for good in the finale, then you walk across his empty robe. It's drawn with the floor now, so you stand on it; before, the robe was drawn over you.",
   "ask": [
    "1. Prior: do you stand on his robe the way you pictured? yes / no + note"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.793-robebell.gif",
@@ -23951,7 +23952,8 @@
   "note": "The Bellringer killed for good, then you walk past his fallen bell. The bell is a big upright thing (most of that picture), so it stands in the depth order like a prop: from the north you go behind it, from the south you're in front of it. The squashed robe is under the bell.",
   "ask": [
    "2. Bellringer: I kept the bell standing (you go behind it from the north) rather than flat like the robes, since you can't stand on top of a bell. Right call? yes / no"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.793-robeiris.gif",
@@ -23963,7 +23965,8 @@
   "note": "Brother Iris dies in open floor, then you walk across his empty robe while the finale starts (the eye rising, the souls leaving). The robe is drawn with the floor, under everyone; same for every other monster that dies lying down.",
   "ask": [
    "3. Iris: robe under you reads right? yes / no + note"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.793-iris-entrance-a.gif",
@@ -24033,7 +24036,8 @@
   "ask": [
    "11. Does the hood read as a hood lying on the pile, with the souls coming out of it? yes / no + note",
    "12. The eye: straight stare, then left and right as the souls come out. Right feel? yes / no + note"
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.800",
@@ -24114,7 +24118,8 @@
   "note": "His bell now stays where it fell (it used to fade after 3 s) and you can't walk through it: walking at it from the north you stop behind it, then you go round its side and come out in front. Pets and monsters stop at it too. Only its foot blocks, so you can still step behind its top like any tall prop.",
   "ask": [
    "13. Bell: solid the way you wanted (you go round it)? yes / no + note"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.801-iris-entrance-a.gif",
@@ -24127,6 +24132,31 @@
   "ask": [
    "14. Entrance A in the game: right? yes / no + note",
    "15. With no light on his body, does he still read well enough in the fight? yes / no"
+  ],
+  "answered": true
+ },
+ {
+  "file": "v0.805-bell-fade.gif",
+  "title": "IN GAME: the fallen bell fades when you're behind it",
+  "version": "v0.805",
+  "date": "2026-12-19",
+  "tag": "fix",
+  "lane": "animation",
+  "note": "Like trees and buildings: step behind the Bellringer's fallen bell (or your target does) and it fades to see-through so you never lose yourself; out in front it's solid again. Still solid to walk into.",
+  "ask": [
+   "16. Bell fade: right? yes / no"
+  ]
+ },
+ {
+  "file": "v0.805-iris-centred.gif",
+  "title": "IN GAME: Brother Iris centred on his altar",
+  "version": "v0.805",
+  "date": "2026-12-19",
+  "tag": "fix",
+  "lane": "animation",
+  "note": "He was 8 px left of the altar's middle; now he sits on the altar's centre line, the same line as the carpet and the candles round the room. Entrance A as before.",
+  "ask": [
+   "17. Centred now? yes / no"
   ]
  }
 ]

@@ -1564,7 +1564,10 @@ function renderFrame(){
   flmMarkers(A0); // FL1: the flames on screen join the sort (flmDraw below)
   // A tree you (or your target) are behind fades so you never lose sight of the fight.
   const drawEnt=e=>{
-    if(e.flipUp){flipDraw(e.flipUp,'up');return}
+    if(e.flipUp){const f=e.flipUp,P=f.D.f[f.D.f.length-1],im=P.im,x0=Math.round(f.x)-P.ax,y0=Math.round(f.y)-im.h+(P.by||0),bx={y:f.y,b:[x0,y0,x0+im.w,y0+im.h]};
+      // The fallen bell fades to see-through while you (or your target) are behind it, like a tree (owner, Dec 19 23:05: "so you don't get lost").
+      const goal=(!(player.dead>0)&&behindTree(player,bx))||behindTree(player.target,bx)?0.4:1;f.ua=f.ua==null?1:f.ua+(goal-f.ua)*(1-Math.pow(0.8,fk));
+      flipDraw(f,'up');return}
     if(e.p8bl){const o=e.src;if(o.net&&(net.quiet||o.quiet))lx.globalAlpha=0.5;drawPose({im:e.p8bl.blade,ax:e.p8bl.ax},o.x,o.y+1,1);lx.globalAlpha=1;return}
     if(e===player){
       player.castTip=null;if(player.dead>0){deathDraw(player,playerImg());return}player.deadT=null; // dead: the shared fall, then lying where you fell (js/anim.js deathDraw)

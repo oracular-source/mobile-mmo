@@ -86,7 +86,7 @@ def check(m, tiles, objs):
             o = dict(objs[kind], kind=kind, x=x, y=y, against='against' in t[4:])  # against: set right beside a building on purpose (owner, e.g. the wizard's own orb)
             placed.append(o)
         elif k == 'spawn': markers.append(dict(k=k, type=t[1], lv=lv_range(t[2]), x=int(t[3]), y=int(t[4]), aloof='aloof' in t[5:]))  # aloof: seen but out of reach on purpose (v0.126)
-        elif k == 'named': markers.append(dict(k=k, type=t[1], lv=lv_range(t[2]), x=int(t[3]), y=int(t[4]), extra=t[5:]))
+        elif k == 'named': markers.append(dict(k=k, type=t[1], lv=lv_range(t[2]), x=int(float(t[3])), y=int(t[4]), extra=t[5:]))  # a named may sit on a half tile (Brother Iris centred on his altar, Dec 19)
         elif k == 'rare': markers.append(dict(k=k, type=t[1], x=int(t[2]), y=int(t[3])))
         elif k == 'chest': markers.append(dict(k=k, type='chest', x=int(t[1]), y=int(t[2])))
         elif k == 'exit': markers.append(dict(k=k, type=t[1], x=int(t[2]), y=int(t[3]), extra=t[4:]))
