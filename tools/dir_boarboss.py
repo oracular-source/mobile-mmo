@@ -35,8 +35,23 @@ MODEL SHEET (fill pixels before the outline; measured off the approved side view
 - Thorns: 4, set into the mane over the withers (side x 25, 29, 33, 37; lengths 6, 8, 8, 6 from the hide), bone
   'w' / 'W' with a dark back edge 'h', each with one dark-red briar twist ('v' / 'V') where it leaves the hair.
 - Scars: right shoulder 3 claw lines + 1 across the right brow; left shoulder 1 long gash.
-- Tail: thin, dark, a tuft, from the top of the small rump. In NE / NW (and only there) it hangs over the rump's
-  back face, so it gets its own black outline to read on the hide (round 3 fix).
+- Tail (round 4, owner Dec 20 13:03: "His tail just isn't reading. Make sure that all the tails stay consistent in
+  size and look from different views."): ONE tail, the templates in boar_boss_looks.TAILS, drawn by
+  boar_boss_looks.draw_tail in every view and in the side clip. Thin, from the top of the rump, a flat tufted tip:
+    * shaft 2 px thick: lit edge 'A' on the light side, 'd' on the other (light from the top-left; flips with the
+      mirrored views);
+    * tuft 3 px wide x 3 rows of bristle, lighter than the hide ('b' #b0946f, its dark side 'B' #6f5641), the last
+      row ragged (two tips) so it reads as a little flag;
+    * black outline 'k' all round, also where it lies on the hide (N / NE / NW: draw_tail ring=True);
+    * 7 px from the root to the tuft tip (root + 3 shaft rows + 3 tuft rows), N 6 (hangs toward the camera, one
+      shaft row foreshortened).
+  Where: E / W (and the side clip): root at the rump's top-back corner (side 9,14), 3 px out back along the top, a
+  kink, hanging clear of the rump with a 1 px gap of floor ('side'); SE / SW: the same template off the rump's
+  top-left corner (5,14), peeking out behind the rump; NE / NW: 'hang' down the crease between the haunches,
+  root (13,11) at the haunches' top, tuft rows 15-17, clear of the hind legs (from row 25); N: 'hang_n' down the
+  middle of the rump, root (23,13), tuft rows 16-18; S: hidden (the rump is behind the shoulders and head, so the
+  tail is too: no tuft peeking, it would have to grow out of his hip). Side clip: 'swish' (flicked up level, the
+  tuft dropping off its end) on the idle's ear-flick frame, 'run' (straight out back, tuft flagging) in the charge.
 - Round 3 (owner Dec 20 12:23-12:24): SPIKES ONLY, no hair ("too much spikes and hair mixed ... I'm leaning spikes").
   Where the mane sat: a crest of dark bare hide, half the mane's height (lit top 'a', the rest 'd', the hide-top row
   under it 'd'), so the shoulder hump keeps its height. Out of it 5 bone spikes raked back along the spine, rump end
@@ -49,14 +64,15 @@ MODEL SHEET (fill pixels before the outline; measured off the approved side view
   the far haunch (x 8-10, a row higher), near hind under the near one (x 17-20), ground between them; near fore
   x 30-33, far fore x 36-38 peeking past it: 4 legs in every back 3/4 view.
 
-python3 tools/dir_boarboss.py  ->  /tmp/boarboss3/turntable_x4.png, turntable_x4.gif (LOOK picks the round)
+python3 tools/dir_boarboss.py  ->  /tmp/boarboss4/turntable_x4.png, turntable_x4.gif, tails_x8.png (the rump /
+tail of all 8 views at 8x) (LOOK picks the round)
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import boar_boss_looks as B
 from PIL import Image, ImageDraw
 
-OUT = '/tmp/boarboss3'
+OUT = '/tmp/boarboss4'
 LOOK = 'a3'                   # 'a2' = round 2's grey mane + 4 briar thorns; 'a3' / 'a3b' = round 3, spikes only
 PAL = B.TAKES[LOOK]
 SPIKY = LOOK != 'a2'
@@ -301,9 +317,8 @@ def back():
     else:
         crest(s, range(14, 35), lambda x: max(1, 5 - abs(x - 24) // 3) // 2 + 1)
         spike_row(s, ((18, 2), (21, -1), (27, -3), (30, 1)), 0); spike(s, 24, top_at(s, 24), -4, 0)
-    # tail: from the top of the rump, hanging down the middle, a tuft
-    for y in range(14, 21): s.put(24, y, 'h', 'tail')
-    s.put(23, 21, 'D', 'tail'); s.put(24, 21, 'D', 'tail'); s.put(25, 21, 'D', 'tail'); s.put(24, 22, 'D', 'tail')
+    # tail (round 4, the model-sheet tail): from the top of the rump, down its middle, one shaft row foreshortened
+    B.draw_tail(s, (23, 13), 'hang_n', ring=True)
     s.outline()
     return s
 
@@ -379,9 +394,8 @@ def se(big_near=True):
         tusk(s, (36, 28), [(0, 0), (1, -1)], [(1, 0), (2, -1)])                    # near stub
         tusk(s, (47, 27), [(0, 0), (1, 0), (1, -1), (2, -2), (2, -3), (2, -4), (2, -5), (1, -6), (1, -7)],
              [(2, -1), (3, -4)], col='W', shcol='t')                                # big far tusk past the disc
-    # tail: up-left off the rump's top
-    for (x, y) in ((5, 16), (4, 17), (4, 18), (3, 19)): s.put(x, y, 'h', 'tail')
-    s.put(3, 20, 'D', 'tail'); s.put(2, 20, 'D', 'tail')
+    # tail (round 4, the model-sheet tail): out back off the rump's top-left corner, hanging clear of the rump
+    B.draw_tail(s, (5, 14), 'side')
     s.outline()
     return s
 
@@ -447,12 +461,9 @@ def ne(big_near=True):
     if big_near:   # the big tusk curling up past the near cheek
         tusk(s, (42, 24), [(0, 0), (1, 0), (2, -1), (3, -2), (3, -3), (4, -4), (4, -5), (4, -6), (3, -7), (3, -8)],
              [(0, 1), (1, 1), (4, -3)])
-    # tail: from the top of the crease, hanging down over it, a lit edge on its left so it reads on the hide, a tuft
-    # (outlined in black on the hide, like every loose part, so it reads as its own thing over the haunches)
-    for y in range(10, 18):
-        s.put(14, y, 'd', 'tail'); s.put(13, y, 'k', 'tail'); s.put(15, y, 'k', 'tail')
-    for (x, y) in ((13, 18), (14, 18), (15, 18), (13, 19), (14, 19), (15, 19)): s.put(x, y, 'D', 'tail')
-    for (x, y) in ((12, 18), (12, 19), (16, 18), (16, 19), (13, 20), (14, 20), (15, 20)): s.put(x, y, 'k', 'tail')
+    # tail (round 4, the model-sheet tail): from the top of the crease, hanging down over it, outlined in black on
+    # the hide (like every loose part) so it reads as its own thing over the haunches; the tuft clear of the legs
+    B.draw_tail(s, (13, 11), 'hang', ring=True)
     s.outline()
     return s
 
@@ -525,6 +536,29 @@ def main():
         f = f.convert('RGBA'); f.alpha_composite(ims[dname], ((cw - ims[dname].width) // 2, base + 1 - ims[dname].height))
         frames.append(f)
     B.save_gif(frames, [400] * len(frames), f'{OUT}/turntable_x4.gif', k=4)
+    # round 4: just the rump / tail of every view, two rows of four at 8x, so the tails can be compared (S: hidden)
+    cw_, ch_, k8 = 26, 24, 8
+    strip = Image.new('RGB', (4 * (cw_ + 2) * k8, 2 * (ch_ * k8 + 24)), (20, 17, 14))
+    dd = ImageDraw.Draw(strip)
+    for i, dname in enumerate(ORDER):
+        sp, im = v[dname], ims[dname]
+        x0 = min(x for x, y in sp.px); y0 = TOP - 1
+        tp = [p for p, r in sp.reg.items() if r == 'tail' and sp.px[p] != 'k']
+        if tp:
+            cx = (min(p[0] for p in tp) + max(p[0] for p in tp)) // 2 - x0
+            cy = (min(p[1] for p in tp) + max(p[1] for p in tp)) // 2 - y0
+        else:   # S: no tail; show the middle of his back end (the hips) to say so
+            cx, cy = im.width // 2, 20 - y0
+        f = B.floor(cw + 2 * cw_, frames[i].height, seed=7).convert('RGBA')   # floor past the cell's edges
+        f.alpha_composite(frames[i], (cw_, 0))
+        ox = cw_ + (cw - im.width) // 2
+        box = (ox + cx - cw_ // 2, base + 1 - im.height + cy - ch_ // 2)
+        crop = f.crop((box[0], box[1], box[0] + cw_, box[1] + ch_)).convert('RGB')
+        px_, py_ = (i % 4) * (cw_ + 2) * k8, (i // 4) * (ch_ * k8 + 24)   # two rows of four
+        strip.paste(crop.resize((cw_ * k8, ch_ * k8), Image.NEAREST), (px_, py_))
+        dd.text((px_ + 4, py_ + ch_ * k8 + 6), dname.upper() + ('' if tp else ' (tail hidden behind him)'),
+                fill=(230, 220, 200))
+    strip.save(f'{OUT}/tails_x8.png')
 
 
 if __name__ == '__main__':

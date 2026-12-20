@@ -25426,6 +25426,9 @@
   "tag": "draft",
   "lane": "art2",
   "file": "v0.849-boarboss-a3.gif",
+ "answered": true,
+ "passed": true,
+ "reply": "Owner Dec 20 13:03: spikes look a lot better; plain spikes.",
   "title": "DRAFT: Boar boss, spikes only (side)",
   "note": "The grey hair is gone: a ridge of dark bare hide with 5 bone spikes raked back along his spine. The spikes are a little dimmer than the tusk, so the tusk stays the brightest thing on him.",
   "ask": [
@@ -25447,6 +25450,9 @@
   "tag": "draft",
   "lane": "art2",
   "file": "v0.849-boarboss-back34.gif",
+ "answered": true,
+ "passed": true,
+ "reply": "Owner Dec 20 13:03: yes, but the tail isn't reading; keep all tails consistent in size and look from every view.",
   "title": "DRAFT: Boar boss from behind at an angle, before and after",
   "note": "Left two: before (the tripod). Right two: now. Two rounded haunches with a crease between them, both back legs apart with ground between, the front legs further off, so you count four, and the tail hanging off the rump (outlined so it doesn't vanish on his dark hide).",
   "ask": [
@@ -25495,5 +25501,35 @@
    "1. Does the rite read (the beat, the embers, them only noticing you up close)? My pick: yes, ship as is.",
    "2. Art 1's own list is empty. Take OLD1's pilots off Art 2 (campfire first, then the stable; one pilot each for your OK)? My pick: yes."
   ]
- }
+ },
+{
+ "version": "v0.857",
+ "date": "2026-12-20",
+ "tag": "draft",
+ "lane": "art2",
+ "file": "v0.857-boarboss-tails.gif",
+ "title": "DRAFT: Boar boss, one tail in every view (close-up)",
+ "note": "One tail for every view: 7 px long, 2 px thick, a lighter bristle tuft (3 px, ragged tip) and a black outline so it stands out from his dark hide. From the side it hangs clear of the rump with a gap; from behind it hangs down the crease; straight from the front it's hidden behind him.",
+ "ask": [
+  "1. Does the tail read now, the same in every view? Recommendation: yes, then the look is done and I move on to his walk and charge in every direction."
+ ]
+},
+{
+ "version": "v0.857",
+ "date": "2026-12-20",
+ "tag": "draft",
+ "lane": "art2",
+ "file": "v0.857-boarboss-turntable4.gif",
+ "title": "DRAFT: Boar boss, all 8 directions, final look",
+ "note": "Spikes only, the fixed back corners and the new tail."
+},
+{
+ "version": "v0.857",
+ "date": "2026-12-20",
+ "tag": "draft",
+ "lane": "art2",
+ "file": "v0.857-boarboss-a3t.gif",
+ "title": "DRAFT: Boar boss side clip with the tail",
+ "note": "The tail flicks with his ear in the idle and sticks straight out back when he charges."
+}
 ]

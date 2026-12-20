@@ -36,9 +36,13 @@ REFERENCES (Dec 20; technique only, nothing copied)
 ROUNDS 2-3 (take A family, picked Dec 20 02:23): 'a2' = A + four of B's briar-wrapped bone thorns in the grey mane,
 the charge tilting the whole head ~3 px; 'a3' / 'a3b' = spikes only (the mane replaced by a dark hide crest and 5
 bone spikes, see spike_ridge); pose 'flank': 'L' draws his left side (stub near, big tusk far, the long gash).
+Round 4 (owner Dec 20 13:03, "His tail just isn't reading"): a3 / a3b get the one model-sheet tail (TAILS /
+draw_tail, shared with tools/dir_boarboss.py): 2 px shaft with a lit edge, a 3 x 3 light bristle tuft, black outline,
+7 px root to tip; it hangs clear of the rump standing, flicks up level on the idle's ear-flick frame (tail=1) and
+sticks straight out back in the charge (tail=2). 'a' / 'a2' keep their old tail.
 'a2' here was rebuilt Dec 20 12:30 after its code was lost (the repo kept only round 1): its standing pose and both
 flanks match the passed round-2 pictures pixel for pixel; the charge tilt is a close fit (TILT), not exact.
-Run:  python3 tools/boar_boss_looks.py a3 a3b  ->  /tmp/boarboss3/a3_x4.gif, a3b_x4.gif (+ _1x.png stills)
+Run:  python3 tools/boar_boss_looks.py a3 a3b  ->  /tmp/boarboss4/a3_x4.gif, a3b_x4.gif (+ _1x.png stills)
 Run:  python3 tools/boar_boss_looks.py   ->  /tmp/boarboss/take_a_x4.gif, take_b_x4.gif, take_c_x4.gif,
       /tmp/boarboss/lineup_x4.png (needs /tmp/film/cavegnaw001.png for the player; film.py cavegnaw).
 """
@@ -69,7 +73,7 @@ TAKES['a2'] = dict(TAKES['a'], v='#5a2a3a', V='#7d3c4e')
 # A round 3 (owner Dec 20 12:24: "too much spikes and hair mixed ... I'm leaning spikes ... maybe not blood"):
 # the grey hair mane is gone; a ridge of bone spikes raked back along the withers and spine, dark hide under it.
 # a3: plain bone spikes; a3b: the same with the tips a shade darker (old, stained bone, no blood).
-TAKES['a3'] = dict(TAKES['a'], g='#d2c6a6', G='#93866a')
+TAKES['a3'] = dict(TAKES['a'], g='#d2c6a6', G='#93866a', b='#b0946f', B='#6f5641')   # b / B: the tail tuft (round 4)
 TAKES['a3b'] = dict(TAKES['a3'], z='#a3916f', Z='#7a6a50')
 AFAM = ('a', 'a2', 'a3', 'a3b')   # the take-A family: same body, head, tusks, scars
 TILT = (2, 35, 20, 0.6)   # head tilt on the charge (fit to the passed round-2 clip)
@@ -427,7 +431,9 @@ def boar(take, pose):
 
     # tail: thin, a tuft at the end; flicks with the ear
     tx, ty = 7, 15 - rump + by
-    if pose.get('tail', 0) == 0:
+    if sub in ('a3', 'a3b'):   # round 4: the one model-sheet tail (see TAILS): hangs / swishes / straight back
+        draw_tail(s, (9, 14 - rump + by), ('side', 'swish', 'run')[pose.get('tail', 0)])
+    elif pose.get('tail', 0) in (0, 2):   # older takes: no run pose for the tail
         for (x, y) in ((tx - 1, ty), (tx - 2, ty + 1), (tx - 2, ty + 2), (tx - 3, ty + 3)): s.put(x, y, 'd', 'tail')
         s.put(tx - 3, ty + 4, 'D', 'tail'); s.put(tx - 4, ty + 4, 'D', 'tail')
     else:
@@ -445,6 +451,76 @@ def boar(take, pose):
     for (x, y, c) in fx:
         if (x, y) not in s.px and 0 <= x < W and 0 <= y < H: s.px[(x, y)] = c
     return s
+
+
+# ---- the tail (round 4, owner Dec 20 13:03: "His tail just isn't reading. Make sure that all the tails stay
+# consistent in size and look from different views.") ---------------------------------------------------------------
+# ONE tail, measured, used by every view (tools/dir_boarboss.py too). A thin tail from the top of the rump with a flat
+# tufted tip (a little flag of bristles):
+# - shaft 2 px thick: lit edge 'A' on the light side, 'd' on the other; tuft 3 px wide x 3 rows of bristle ('b' light,
+#   'B' its dark side), the last row ragged (two tips); black outline 'k' all round, also where it lies on the hide.
+# - 7 px from the root to the tuft tip in every view (root + 3 shaft rows + 3 tuft rows hanging; 7 columns straight
+#   back), N only 6 (it hangs toward the camera: one shaft row foreshortened).
+# 'O' / 'o' = the root (lit / shade), the pixel touching the rump; templates face right, light from the top-left
+# (the left-facing views are mirrored, the light flips with them as everywhere else).
+TAILS = {
+    'side': """
+...AAAO
+.AAdddd
+Ad.....
+Ad.....
+bbB....
+bbB....
+b.B....""",            # E / W / SE / SW: out back off the rump's top, a kink, then hanging clear of the rump
+    'swish': """
+..AAAAO
+.Adddd.
+bbB....
+bbB....
+b.B....""",            # idle flick: the same tail flicked up level, the tuft dropping off its end (one frame)
+    'run': """
+bbbAAAO
+.bbdddd
+BBB....""",            # the charge: straight out back, the tuft flagging behind
+    'hang': """
+Od.
+Ad.
+Ad.
+Ad.
+bbB
+bbB
+b.B""",                # NE / NW: hanging down the crease between the haunches
+    'hang_n': """
+Od.
+Ad.
+Ad.
+bbB
+bbB
+b.B""",                # N: the same, one shaft row foreshortened
+}
+
+
+def tail_px(kind):
+    """The template as (dx, dy, colour) from its root."""
+    rows = TAILS[kind].strip('\n').split('\n')
+    pts, root = [], None
+    for y, r in enumerate(rows):
+        for x, c in enumerate(r):
+            if c in 'Oo': root = (x, y); c = 'A' if c == 'O' else 'd'
+            if c != '.': pts.append((x, y, c))
+    return [(x - root[0], y - root[1], c) for x, y, c in pts]
+
+
+def draw_tail(s, root, kind, ring=False):
+    """Paint the tail with its root at `root`. ring=True (it lies over the hide: N / NE / NW): a black outline round
+    it where it sits on the body, except above the root (it grows out of the rump there)."""
+    pts = [(root[0] + dx, root[1] + dy, c) for dx, dy, c in tail_px(kind)]
+    own = {(x, y) for x, y, c in pts}
+    for x, y, c in pts: s.put(x, y, c, 'tail')
+    if ring:
+        for x, y, c in pts:
+            for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if q not in own and q[1] >= root[1] and q in s.px: s.put(q[0], q[1], 'k', 'tail')
 
 
 SPIKES = ((21, 2), (25, -1), (29, -3), (33, -4), (37, -1))   # (x where it leaves the ridge, tip row)
@@ -504,13 +580,13 @@ def anims():
         (dict(drop=5, rump=2, bob=1, legs=paw(-3, 0), dust=[(31, GROUND, 'q'), (29, GROUND - 1, 'Q'), (27, GROUND - 2, 'q')]), 130),
         (dict(drop=5, rump=2, bob=2, legs=paw(0, 0), dust=[(25, GROUND - 2, 'q')]), 260),   # the held aim
     ]
-    run = [  # gallop, head locked low; dust puffs off the back hooves
-        (dict(drop=5, bob=1, legs={'nf': (5, 2), 'ff': (3, 1), 'nb': (-5, 0), 'fb': (-4, 0)},
+    run = [  # gallop, head locked low; dust puffs off the back hooves; the tail straight out back (a3 on)
+        (dict(drop=5, tail=2, bob=1, legs={'nf': (5, 2), 'ff': (3, 1), 'nb': (-5, 0), 'fb': (-4, 0)},
               dust=[(6, GROUND, 'Q'), (4, GROUND - 1, 'q')]), 90),
-        (dict(drop=5, bob=0, legs={'nf': (2, 0), 'ff': (5, 2), 'nb': (-2, 1), 'fb': (-1, 2)},
+        (dict(drop=5, tail=2, bob=0, legs={'nf': (2, 0), 'ff': (5, 2), 'nb': (-2, 1), 'fb': (-1, 2)},
               dust=[(3, GROUND - 2, 'q'), (1, GROUND - 3, 'q')]), 90),
-        (dict(drop=5, bob=2, legs={'nf': (-4, 0), 'ff': (-2, 0), 'nb': (3, 2), 'fb': (4, 3)}), 90),
-        (dict(drop=5, bob=1, legs={'nf': (-1, 1), 'ff': (0, 2), 'nb': (1, 0), 'fb': (-2, 0)},
+        (dict(drop=5, tail=2, bob=2, legs={'nf': (-4, 0), 'ff': (-2, 0), 'nb': (3, 2), 'fb': (4, 3)}), 90),
+        (dict(drop=5, tail=2, bob=1, legs={'nf': (-1, 1), 'ff': (0, 2), 'nb': (1, 0), 'fb': (-2, 0)},
               dust=[(8, GROUND, 'q')]), 90),
     ]
     return idle, wind, run
@@ -672,6 +748,6 @@ def main_round(takes, out):
 if __name__ == '__main__':
     import sys
     if len(sys.argv) > 1:     # e.g. python3 tools/boar_boss_looks.py a3 a3b  ->  /tmp/boarboss3/a3_x4.gif ...
-        main_round(sys.argv[1:], '/tmp/boarboss3')
+        main_round(sys.argv[1:], '/tmp/boarboss4')
     else:
         main()
