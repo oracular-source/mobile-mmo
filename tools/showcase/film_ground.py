@@ -34,7 +34,7 @@ async def main(spot,flag):
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
     pg=await b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.goto('file://'+ROOT+'/index.html?debug&film');await pg.evaluate("()=>{localStorage['ashfen-class']=JSON.stringify('warrior')}")
-    await pg.goto('file://'+ROOT+'/index.html?debug&film&dev&level=9&area='+area+('' if flag else '&ground2=0&cob2=0')+('&road2=0' if flag==1 else '')+('&cob2' if flag==3 else '')+('&gymood' if flag==4 else '')+('&needles2' if flag==5 else '')+('&trees2' if flag==6 else '')+('&trees2d' if flag==7 else ''))  # 6 = live + TREE1 trees draft  # 0 old, 1 new ground + old road, 2 both new (live), 3 + COB1 cobbles, 4 live + GRD3 graveyard mood, 5 live + GRD2 Wolfwood needles
+    await pg.goto('file://'+ROOT+'/index.html?debug&film&dev&level=9&area='+area+('' if flag else '&ground2=0&cob2=0')+('&road2=0' if flag==1 else '')+('&cob2' if flag==3 else '')+('&gymood' if flag==4 else '')+('&needles2' if flag==5 else '')+('&trees2' if flag==6 else '')+('&trees2d' if flag==7 else '')+('&trees2=0' if flag==8 else ''))  # 6 = live + TREE1 trees draft  # 0 old, 1 new ground + old road, 2 both new (live), 3 + COB1 cobbles, 4 live + GRD3 graveyard mood, 5 live + GRD2 Wolfwood needles
     await pg.wait_for_timeout(1500)
     try: await pg.click('text=Play',timeout=1500)
     except Exception: pass

@@ -140,13 +140,17 @@ def grooves(P, T, rnd, ybot, ytop, x_of, w_of):
             y -= run + rnd.randint(2, 5)
 
 def finish(P, T, rnd):
-    # breaks: a pale jagged end on a snapped limb
+    # breaks (owner, Dec 19 23:21: some "look like they were cut clean off instead of snapping"): a snapped limb ends in
+    # splinters of uneven length across its width, pale broken wood at the tips and a dark crack between, never a flat cut
     for (x, y, a, r) in T.breaks:
-        ca, sa = math.cos(a), math.sin(a)
-        for k in range(-int(round(r)), int(round(r)) + 1):
-            bx, by = x - sa * k * 0.9, y + ca * k * 0.9
-            P.put(bx, by, 's' if (k + 1) % 2 else 'l')
-            if rnd.random() < 0.5: P.put(bx + ca, by + sa, 'l')       # a splinter sticking out
+        ca, sa = math.cos(a), math.sin(a); R = max(1, int(round(r)))
+        for k in range(-R, R + 1):
+            ln = rnd.choice((0, 1, 1, 2, 3)) if abs(k) < R else rnd.choice((0, 1))
+            if k == 0 or rnd.random() < 0.25: ln += 1                  # the longest spikes near the middle
+            for d in range(ln + 1):
+                bx, by = x + ca * d - sa * k * 0.9, y + sa * d + ca * k * 0.9
+                P.put(bx, by, 's' if d == ln else ('l' if (k + d) % 2 else 'k'))
+            if ln >= 2 and rnd.random() < 0.5: P.put(x + ca * (ln - 1) - sa * k * 0.9 + sa, y + sa * (ln - 1) + ca * k * 0.9 - ca, 'h')  # a crack
     # hollows / knot holes: a dark opening with a deep core and a lit lower lip
     for (x, y, w, h) in T.holes:
         for yy in range(int(y - h), int(y + h) + 1):
@@ -235,8 +239,7 @@ def deadoak(size, v):
         up = -math.pi / 2 + (rnd.random() - 0.5) * 0.4
         limb(T, rnd, x, y, heavy, L * 1.0, w * 0.9, 1, heavy + side * 0.12)
         limb(T, rnd, x, y, other, L * (0.55 if b == 2 else 0.85), w * 0.75, 1, other - side * 0.05, snap=(b == 2))
-        if b == 2:   # the snapped limb's partner still grows, and a short stub sticks out low on the trunk
-            limb(T, rnd, x, y, other + side * 0.35, L * 0.7, w * 0.45, 2, other + side * 0.25)
+        # (b == 2: the snapped limb stands alone; a limb growing up out of the break read as a second tree, owner Dec 19 23:21)
         limb(T, rnd, x, y, up, L * 0.75, w * 0.6, 1, up)
     # a broken-off stub of an old limb low on the trunk (bigger trees)
     if size > 0:

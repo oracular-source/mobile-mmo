@@ -24049,7 +24049,8 @@
   "note": "Your note: lean into the pines for a woodsy feel. Wolfwood now grows mostly Scots pines (tall bare orange trunks, flat needle tops), big drooping firs and dark spruces in stands, more old giants than elsewhere; most of its leafy spots grow conifers too, with oaks and birches left only at the far south edge by the crossroads. Trees right beside a path stay smaller so the narrow forest paths aren't buried. Today vs new, on a horse, true game light.",
   "ask": [
    "19. Wolfwood as a pine wood: live as it is? Recommendation: yes."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.800",
@@ -24061,7 +24062,8 @@
   "note": "The north-west, near the old cave mouth: pines and firs over the open needle floor. Under the conifers the dark carpet that read as shadow is now a rusty bed with clumps of fallen needles and more pine cones (your 16:27 note). Today vs new.",
   "ask": [
    "20. Can you see the rusty needle clumps under the pines, or should they be a step brighter? Recommendation: one step brighter if you have to look for them."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.800",
@@ -24070,7 +24072,8 @@
   "tag": "Trees: Wolfwood and graveyard",
   "file": "v0.800-tree1-wa.gif",
   "title": "DRAFT: Wolfwood, the south road from the crossroads",
-  "note": "Where you ride in from the crossroads: the first tall pines by the lantern, the wood thickening behind them. Today vs new."
+  "note": "Where you ride in from the crossroads: the first tall pines by the lantern, the wood thickening behind them. Today vs new.",
+  "answered": true
  },
  {
   "version": "v0.800",
@@ -24082,7 +24085,8 @@
   "note": "Your note: you like the old dead trees that look like dead oaks, not dead pines. The graveyard's bare trees are now drawn as old dead oaks in the same spirit as the big one by the crypt (which stays as it is): a short thick trunk splitting low into heavy crooked limbs that fork again and again into fine twigs, wider than tall, a hollow, a snapped limb, grey lichen, the odd rusty dead leaf. Also broken snags and old stumps. Three sizes, four of each. 2x bigger.",
   "ask": [
    "21. The dead oaks: right vibe? Recommendation: yes; the small ones are the twiggiest, say if they should be stouter."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.800",
@@ -24094,7 +24098,8 @@
   "note": "The row of bare trees by the mausoleum and the water, today vs new dead oaks. The graveyard's living trees round its edge get the new set too (like the crossroads). True game light.",
   "ask": [
    "22. Graveyard trees live as they are? Recommendation: yes."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.800",
@@ -24172,5 +24177,32 @@
   "ask": [
    "18. Window round you instead of the whole bell: right? yes / no + note"
   ]
+ },
+ {
+  "version": "v0.809",
+  "date": "2026-12-19",
+  "lane": "art2",
+  "tag": "Trees: graveyard live",
+  "file": "v0.809-tree1-deadoaks8.gif",
+  "title": "LIVE: the graveyard's dead oaks, 8 of each size",
+  "note": "Your notes: more variety, not all with a hole, and the extra ones branching their own way; then \"some look cut clean off\" and one \"looks like a tree growing into another tree\". Now 8 per size (large, medium, small rows): only 3 of 8 hollow; 4 of them twistier and reaching wider and lower; snapped limbs end in splinters of uneven length with pale broken wood, and nothing grows up out of a break any more. 2x bigger."
+ },
+ {
+  "version": "v0.809",
+  "date": "2026-12-19",
+  "lane": "art2",
+  "tag": "Trees: graveyard live",
+  "file": "v0.809-tree1-ga.gif",
+  "title": "LIVE: dead oaks along the graveyard's east side, old vs new",
+  "note": "In the game now, true light, on a horse."
+ },
+ {
+  "version": "v0.809",
+  "date": "2026-12-19",
+  "lane": "art2",
+  "tag": "Trees: graveyard live",
+  "file": "v0.809-tree1-gb.gif",
+  "title": "LIVE: by the crypt, old vs new",
+  "note": "The big dead oak by the crypt is unchanged (you like it); the trees round it are the new set."
  }
 ]
