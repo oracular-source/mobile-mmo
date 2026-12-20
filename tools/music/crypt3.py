@@ -44,7 +44,20 @@ cross3.TAKES.update({
                B=ch(Fm, Gb, Fm, B7), ENDC=ch(Fm, Gb, B7, Fm)),
 })
 
+# owner, Dec 20 01:45, picked C: "a little bit playful" but "a little too upbeat": slow it a little, less playful, more eerie, and the
+# notes near the end (~1:10, the tune's last return) "aren't hitting very well". cc2: 96 bpm (was 106); fewer quick note pairs; the
+# bright D-flat chord becomes B-flat minor; the high jump Db6 -> D6 at the tune's end is gone (it clashed a half step and leapt), the
+# phrase now steps down through the tense chord to C; the ending steps down to F instead of leaping up; the running notes in the
+# second half on the soft hollow pipes instead of the bone marimba (less clicky, more breath).
+cross3.TAKES['cc2'] = dict(cross3.TAKES['cc'], bpm=96, land='F4:4',
+    T='C5:1 F5:1 Eb5:.5 C5:.5 Ab4:1 | Db5:1 Gb5:1 Bb5:2 | Ab5:.5 G5:.5 F5:1 C5:1 Ab4:1 | Ab4:1 B4:1 D5:1 F5:1 | F5:1 Ab5:1 F5:1 Db5:1 | Gb5:1 F5:.5 Db5:.5 Bb4:2 | Ab5:1 F5:1 D5:1 B4:1 | C5:3 r:1',
+    T2='Bb4:1 Db5:1 F5:2 | Gb5:1 F5:.5 Db5:.5 Bb4:2 | Ab4:1 C5:1 F5:2 | F5:1 D5:1 B4:2 | Db5:1 F5:1 Bb5:2 | Bb5:1 F5:1 Db5:2 | B4:1 D5:1 F5:1 Ab5:1 | G5:3 r:1',
+    BR='F5:1 C5:1 Ab4:1 r:1 | Gb5:1 Db5:1 Bb4:1 r:1 | F5:1 C5:1 Ab4:1 r:1 | F5:1 D5:1 B4:2',
+    END='C5:1 F5:1 Eb5:.5 C5:.5 Ab4:1 | Db5:1 Gb5:1 Bb5:2 | D5:1 B4:1 Ab4:2 | F4:4',
+    A=ch(Fm, Gb, Fm, B7, Bbm, Gb, B7, Fm), A2=ch(Bbm, Gb, Fm, B7, Bbm, Bbm, B7, Fm))
+
 if __name__ == '__main__':
     full.P.update(inst_crypt.PAL) # the crypt band, like inst_dungeon's takes()
+    if 'cc2' in sys.argv: full.P['arp2'] = 'hollowpipe' # cc2's softer running notes
     for k in sys.argv[1:] or ('ca', 'cb', 'cc'):
         cross3.take(k); os.replace(f'{OUT}/crypt-1min-{k}.mp3', f'{OUT}/crypt-{k}.mp3')

@@ -24874,41 +24874,52 @@
   "title": "DRAFT: crypt sample C Wingbeat",
   "note": "MUS12, 1-minute sample"
  },
-{
- "version": "v0.829",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "art2",
- "file": "v0.829-boar1-cavehill.gif",
- "title": "BOAR1: the closed cave in Wolfwood's west hillside (today)",
- "note": "The cave with the glowing eyes. My pick for the boar cave's way in, since the north-west one is Greyfang's den (you picked a walk-in den with a chest there).",
- "ask": [
-  "38. Boar cave goes through THIS cave (the west hillside, glowing eyes), and Greyfang's den stays the north one? Recommendation: yes.",
-  "39. The mouth before you go in: a worn dirt path up to it, churned-up earth and tusk scrapes on the rock, the eyes kept as a boar peering out. Recommendation: yes, keep the eyes, they already say 'something lives here'."
- ]
-},
-{
- "version": "v0.829",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "art2",
- "file": "v0.829-boar1-caveden.gif",
- "title": "BOAR1: Greyfang's den (today), for comparison",
- "note": "North of the wood. OLD1 turns this into the walk-in den with a chest; it shouldn't look like the boar cave."
-},
-{
- "version": "v0.829",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "art2",
- "file": "v0.829-boar1-cavegnaw.gif",
- "title": "BOAR1: Gnawbone's den (today), the size to come in under",
- "note": "The boar room is one room a bit smaller than this, drawn as pictures (not the code-drawn cave walls).",
- "ask": [
-  "40. Got a picture of what you picture inside the boar cave? A screenshot from any game, or a photo, is plenty. If not, pick 41.",
-  "41. Inside, which feel? A: an earthy burrow (dirt walls, roots through the ceiling, trampled mud and straw nests, rooted-up ground); B: a stone cave (grey rock, a puddle, boulders the boss can crash into); C: a mix, dirt floor and roots with a few big boulders and two or three thick root pillars. Recommendation: C, because his charge needs things to slam into and roots say 'forest boar'.",
-  "42. Light: dark like Gnawbone's den with one soft light source (daylight from the mouth behind you, or glowing fungus)? Recommendation: daylight from the mouth plus a few glow caps, so it's not a copy of the rat den.",
-  "43. Size: about 2/3 of Gnawbone's den, the boss's spot at the back, two boar packs on the way in. Recommendation: yes; enough open floor to dodge a charge, with 3-4 things to bait him into."
- ]
-}
+ {
+  "version": "v0.829",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "art2",
+  "file": "v0.829-boar1-cavehill.gif",
+  "title": "BOAR1: the closed cave in Wolfwood's west hillside (today)",
+  "note": "The cave with the glowing eyes. My pick for the boar cave's way in, since the north-west one is Greyfang's den (you picked a walk-in den with a chest there).",
+  "ask": [
+   "38. Boar cave goes through THIS cave (the west hillside, glowing eyes), and Greyfang's den stays the north one? Recommendation: yes.",
+   "39. The mouth before you go in: a worn dirt path up to it, churned-up earth and tusk scrapes on the rock, the eyes kept as a boar peering out. Recommendation: yes, keep the eyes, they already say 'something lives here'."
+  ]
+ },
+ {
+  "version": "v0.829",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "art2",
+  "file": "v0.829-boar1-caveden.gif",
+  "title": "BOAR1: Greyfang's den (today), for comparison",
+  "note": "North of the wood. OLD1 turns this into the walk-in den with a chest; it shouldn't look like the boar cave."
+ },
+ {
+  "version": "v0.829",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "art2",
+  "file": "v0.829-boar1-cavegnaw.gif",
+  "title": "BOAR1: Gnawbone's den (today), the size to come in under",
+  "note": "The boar room is one room a bit smaller than this, drawn as pictures (not the code-drawn cave walls).",
+  "ask": [
+   "40. Got a picture of what you picture inside the boar cave? A screenshot from any game, or a photo, is plenty. If not, pick 41.",
+   "41. Inside, which feel? A: an earthy burrow (dirt walls, roots through the ceiling, trampled mud and straw nests, rooted-up ground); B: a stone cave (grey rock, a puddle, boulders the boss can crash into); C: a mix, dirt floor and roots with a few big boulders and two or three thick root pillars. Recommendation: C, because his charge needs things to slam into and roots say 'forest boar'.",
+   "42. Light: dark like Gnawbone's den with one soft light source (daylight from the mouth behind you, or glowing fungus)? Recommendation: daylight from the mouth plus a few glow caps, so it's not a copy of the rat den.",
+   "43. Size: about 2/3 of Gnawbone's den, the boss's spot at the back, two boar packs on the way in. Recommendation: yes; enough open floor to dodge a charge, with 3-4 things to bait him into."
+  ]
+ },
+ {
+  "version": "v0.833",
+  "date": "2026-12-20",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus12-crypt-cc2.mp3",
+  "title": "DRAFT: crypt sample C2 Wingbeat, eerier",
+  "note": "MUS12 round 2, his pick C slower and eerier"
+ }
 ]
