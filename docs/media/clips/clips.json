@@ -23927,7 +23927,7 @@
  },
  {
   "file": "v0.793-robeprior.gif",
-  "title": "The Prior's robe lies under you (MALREC12)",
+  "title": "IN GAME: The Prior's robe lies under you (MALREC12)",
   "version": "v0.793",
   "date": "2026-12-19",
   "tag": "fix",
@@ -23939,7 +23939,7 @@
  },
  {
   "file": "v0.793-robebell.gif",
-  "title": "The Bellringer's bell stands, his robe lies under it (MALREC12)",
+  "title": "IN GAME: The Bellringer's bell stands, his robe lies under it (MALREC12)",
   "version": "v0.793",
   "date": "2026-12-19",
   "tag": "fix",
@@ -23951,7 +23951,7 @@
  },
  {
   "file": "v0.793-robeiris.gif",
-  "title": "Brother Iris's robe lies under you (MALREC12)",
+  "title": "IN GAME: Brother Iris's robe lies under you (MALREC12)",
   "version": "v0.793",
   "date": "2026-12-19",
   "tag": "fix",
@@ -23963,7 +23963,7 @@
  },
  {
   "file": "v0.793-iris-entrance-a.gif",
-  "title": "Brother Iris entrance, take A: hauled up",
+  "title": "DRAFT: Brother Iris entrance, take A: hauled up",
   "version": "v0.793",
   "date": "2026-12-19",
   "tag": "Brother Iris entrance draft",
@@ -23976,7 +23976,7 @@
  },
  {
   "file": "v0.793-iris-entrance-b.gif",
-  "title": "Brother Iris entrance, take B: the hanged",
+  "title": "DRAFT: Brother Iris entrance, take B: the hanged",
   "version": "v0.793",
   "date": "2026-12-19",
   "tag": "Brother Iris entrance draft",
@@ -23989,7 +23989,7 @@
  },
  {
   "file": "v0.793-iris-entrance-c.gif",
-  "title": "Brother Iris entrance, take C: stitched",
+  "title": "DRAFT: Brother Iris entrance, take C: stitched",
   "version": "v0.793",
   "date": "2026-12-19",
   "tag": "Brother Iris entrance draft",
@@ -24001,7 +24001,7 @@
   ]
  },
  {
-  "title": "Brother Iris entrance: which take goes in?",
+  "title": "DRAFT: Brother Iris entrance: which take goes in?",
   "version": "v0.793",
   "date": "2026-12-19",
   "lane": "animation",

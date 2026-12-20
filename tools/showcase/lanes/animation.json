@@ -3,6 +3,95 @@
  "title": "Art lane",
  "clips": [
   {
+   "file": "v0.793-robeprior.gif",
+   "title": "IN GAME: The Prior's robe lies under you (MALREC12)",
+   "version": "v0.793",
+   "date": "2026-12-19",
+   "tag": "fix",
+   "lane": "animation",
+   "note": "The Drowned Prior killed for good in the finale, then you walk across his empty robe. It's drawn with the floor now, so you stand on it; before, the robe was drawn over you.",
+   "ask": [
+    "1. Prior: do you stand on his robe the way you pictured? yes / no + note"
+   ]
+  },
+  {
+   "file": "v0.793-robebell.gif",
+   "title": "IN GAME: The Bellringer's bell stands, his robe lies under it (MALREC12)",
+   "version": "v0.793",
+   "date": "2026-12-19",
+   "tag": "fix",
+   "lane": "animation",
+   "note": "The Bellringer killed for good, then you walk past his fallen bell. The bell is a big upright thing (most of that picture), so it stands in the depth order like a prop: from the north you go behind it, from the south you're in front of it. The squashed robe is under the bell.",
+   "ask": [
+    "2. Bellringer: I kept the bell standing (you go behind it from the north) rather than flat like the robes, since you can't stand on top of a bell. Right call? yes / no"
+   ]
+  },
+  {
+   "file": "v0.793-robeiris.gif",
+   "title": "IN GAME: Brother Iris's robe lies under you (MALREC12)",
+   "version": "v0.793",
+   "date": "2026-12-19",
+   "tag": "fix",
+   "lane": "animation",
+   "note": "Brother Iris dies in open floor, then you walk across his empty robe while the finale starts (the eye rising, the souls leaving). The robe is drawn with the floor, under everyone; same for every other monster that dies lying down.",
+   "ask": [
+    "3. Iris: robe under you reads right? yes / no + note"
+   ]
+  },
+  {
+   "file": "v0.793-iris-entrance-a.gif",
+   "title": "DRAFT: Brother Iris entrance, take A: hauled up",
+   "version": "v0.793",
+   "date": "2026-12-19",
+   "tag": "Brother Iris entrance draft",
+   "lane": "animation",
+   "note": "Take A, hauled up (about 2.4 s). The empty robe sits slumped in a heap at the altar, hood bowed, threads hanging slack and dark. When you come near, the threads pull taut one after another and haul him off the floor into his hover: the shoulders lead, the robe unfolds off the floor, the hood comes up a beat later, then the sleeves are lifted by their cuffs. The eye opens and stares, fire glows in both cuffs, the two coal orbs drop out, and the candles catch in a ripple toward you. Filmed in the real sanctum at the game's true light (nothing brightened): the room starts dark, you walk up from the south, he wakes, then about a second of the fight starting. Every frame of him is a picture built from his approved puppet parts (hood, crown, eye, sleeves, threads); only the light, his two coal orbs' flight and the candle ripple are the game's own code. You can hit him the whole time; the first hit wakes him, like today. Draft only, nothing in the game changed.",
+   "ask": [
+    "4. Take A: does the haul-up read as a puppet being pulled up off the floor? yes / no + note",
+    "5. Take A: the slumped heap at the start: does it read as an empty robe fallen at the altar? yes / no + note"
+   ]
+  },
+  {
+   "file": "v0.793-iris-entrance-b.gif",
+   "title": "DRAFT: Brother Iris entrance, take B: the hanged",
+   "version": "v0.793",
+   "date": "2026-12-19",
+   "tag": "Brother Iris entrance draft",
+   "lane": "animation",
+   "note": "Take B, the hanged (about 3 s). He hangs high and limp from his threads in the dark, swaying a little, sleeves dangling. When you come near, only the eye lights, in the dark, and stares at you for a held beat. Then the threads flare and he drops into his hover, bouncing on the threads, robe flaring, sleeves flung up; fire spills out of both cuffs, then the candles catch toward you. Filmed in the real sanctum at the game's true light (nothing brightened): the room starts dark, you walk up from the south, he wakes, then about a second of the fight starting. Every frame of him is a picture built from his approved puppet parts (hood, crown, eye, sleeves, threads); only the light, his two coal orbs' flight and the candle ripple are the game's own code. You can hit him the whole time; the first hit wakes him, like today. Draft only, nothing in the game changed.",
+   "ask": [
+    "6. Take B: does the eye lighting first in the dark, before anything else, land as creepy? yes / no + note",
+    "7. Take B: does the drop and bounce on the threads read? yes / no + note"
+   ]
+  },
+  {
+   "file": "v0.793-iris-entrance-c.gif",
+   "title": "DRAFT: Brother Iris entrance, take C: stitched",
+   "version": "v0.793",
+   "date": "2026-12-19",
+   "tag": "Brother Iris entrance draft",
+   "lane": "animation",
+   "note": "Take C, stitched (about 3.1 s). His robe lies flat in a pile on the floor with an empty hood. When you come near, the eye rolls in across the floor and hops into the hood; ember threads come down out of the dark and stitch into the cloth; the robe fills from the hem up (hem first, then the body, the hood stands up last), the sleeves are lifted, and his two orbs come out from under his hem. Then the candles catch toward you. Filmed in the real sanctum at the game's true light (nothing brightened): the room starts dark, you walk up from the south, he wakes, then about a second of the fight starting. Every frame of him is a picture built from his approved puppet parts (hood, crown, eye, sleeves, threads); only the light, his two coal orbs' flight and the candle ripple are the game's own code. You can hit him the whole time; the first hit wakes him, like today. Draft only, nothing in the game changed.",
+   "ask": [
+    "8. Take C: does the eye rolling in across the floor read (and is it the good kind of weird)? yes / no + note",
+    "9. Take C: does the robe filling up from the hem read as being stitched upright? yes / no + note"
+   ]
+  },
+  {
+   "title": "DRAFT: Brother Iris entrance: which take goes in?",
+   "version": "v0.793",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "for": [
+    "v0.793-iris-entrance-a.gif",
+    "v0.793-iris-entrance-b.gif",
+    "v0.793-iris-entrance-c.gif"
+   ],
+   "ask": [
+    "10. Which entrance goes in the game: A (hauled up), B (the hanged), C (stitched), or a mix (say which parts)? Recommendation: B. The eye lighting alone in the dark is the strongest moment of the three and keeps your \"no light before its source\" rule (the eye is the first thing that glows), and the drop onto the threads sells the puppet in one move. A is the safe one (closest to today's idea). C is the most unusual but the flat pile is small and hard to read at true size."
+   ]
+  },
+  {
    "version": "v0.785",
    "date": "2026-12-19",
    "lane": "animation",
