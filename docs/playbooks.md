@@ -55,12 +55,13 @@ Things all classes share (from the game rules today):
 
 **Fight, in order:**
 0. Last Stand just went off and Bandage is ready → Bandage (nothing can kill you for 5s, so this is the safest heal of the fight).
-1. Health low and Defensive Stance ready (level 8) → Defensive Stance.
+1. Stance (level 8, a toggle since WAR2): Battle by default; switch to Defensive below 40% health or with 3+ mobs on you; back to Battle above 70% health.
 2. Health low and nothing hitting you → Bandage (2s cast; a hit interrupts it).
 2b. A mob in the fight is going for someone else (a groupmate or their pet) and Taunt is ready (level 11, B2) → Taunt it back onto you. (Solo this never comes up.)
-3. The mob is trying to run (low health) → Hamstring.
+3. Hamstring not on the target and it's above 25% health → Hamstring (WAR2: it bleeds and slows swings, so open with it).
 4. Shield Bash ready → Shield Bash.
 5. Two or more mobs next to you and Cleave ready (level 3) → Cleave.
+5b. In Battle Stance and the target is stunned → Cleave (the Bash → Cleave combo: +20% on stunned mobs).
 6. Otherwise → Strike.
 
 **Losing the fight:** keep fighting. In the sim a Warrior never runs; if it dies, that counts as a death in the results.

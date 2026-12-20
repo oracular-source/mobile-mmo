@@ -35,15 +35,15 @@ const CLASSES={
     // level 10) beat Starfire (34/s); now Starfire on a rooted mob is ~50/s, a third more, so the root-then-stand payoff is real.
     {id:'thornskin',icon:'thornwrap',name:'Thornskin',short:'Thrnskn',lvl:11,mana:10,cast:0,cd:[6,6,0],col:'#8fbf5a',tgt:0,tag:'Damage shield (you or an ally)',kind:'buff',buff:'thornskin',dur:[120,0],val:[1.6,0.65],ally:1},
     {id:'starfire',icon:'starfire',name:'Starfire',short:'Starfr',lvl:8,mana:10,cast:2.5,cd:[8,5,0.25],range:80,col:'#bfd8ff',tgt:1,tag:'Slow big nuke',kind:'nuke',dmg:[18,6.6],beam:'#dfe8ff',vsRoot:1.5}]},
-  warrior:{pass:{main:'strike',kind:'open',x:1.15,text:'Out of Defensive Stance, Strike hits 15% harder.'},name:'Warrior',role:'Tank',solo:'Hard',blurb:'Hardest class to kill. No mana, skills on cooldowns; best with a group.',sprite:'warrior',hp:[60,16],mana:null,ac:12,regen:1.5,holdLine:0.2,holdMax:3,lastStand:{dr:0.75,dur:5},desc:'Armored tank. No mana; skills on cooldowns. Hold the Line: takes 20% less damage for each mob on you (up to 3). Last Stand: once a fight, a killing blow leaves you at 1 HP and you can\'t die for 5s (damage cut by 75%). Hardest class to kill.',
+  warrior:{pass:{main:'strike',kind:'open',x:1.15,text:'In Battle Stance, Strike hits 15% harder.'},defThreat:2,name:'Warrior',role:'Tank',solo:'Hard',blurb:'Hardest class to kill. No mana, skills on cooldowns; best with a group.',sprite:'warrior',hp:[60,16],mana:null,ac:12,regen:1.5,holdLine:0.2,holdMax:3,lastStand:{dr:0.75,dur:5},desc:'Armored tank. No mana; skills on cooldowns. Hold the Line: takes 20% less damage for each mob on you (up to 3). Last Stand: once a fight, a killing blow leaves you at 1 HP and you can\'t die for 5s (damage cut by 75%). Hardest class to kill.',
     loadout:['strike','bandage','bash','ham','wtaunt','stance','cleave','throw'],abilities:[
     {id:'strike',icon:'sword',name:'Strike',short:'Strike',lvl:1,mana:0,cast:0,cd:null,range:18,col:'#cfd6e0',tgt:1,tag:'Melee',kind:'nuke',dmg:[7,3],melee:1},
     {id:'bandage',icon:'heal',name:'Bandage',short:'Bandage',lvl:5,mana:0,cast:2,cd:[20,12,1],col:'#e8e2cf',tgt:0,tag:'Heal',kind:'heal',heal:[12,5],melee:1},
     {id:'throw',icon:'rock',name:'Throw Stone',short:'Throw',lvl:9,mana:0,cast:0,cd:[6,4,0.25],range:80,col:'#8d8692',tgt:1,tag:'Pull',kind:'nuke',dmg:[3,1],melee:1,beam:'#cfc8b2'},
-    {id:'bash',icon:'star',name:'Shield Bash',short:'Bash',lvl:1,mana:0,cast:0,cd:[12,8,0.5],range:18,col:'#6a82b0',tgt:1,tag:'Stun',kind:'stun',dmg:[4,1],dur:[2,0.1],melee:1},
-    {id:'ham',icon:'boot',name:'Hamstring',short:'Hamstr',lvl:7,mana:0,cast:0,cd:[18,10,1],range:18,col:'#a3252f',tgt:1,tag:'Snare',kind:'snare',dur:[16,1],melee:1},
-    {id:'stance',icon:'shield',name:'Defensive Stance',short:'Stance',lvl:8,mana:0,cast:0,cd:[45,30,1.5],col:'#c9a227',tgt:0,tag:'Defense',kind:'buff',buff:'stance',dur:[10,0.5]},
-    {id:'cleave',icon:'arc',name:'Cleave',short:'Cleave',lvl:3,mana:0,cast:0,cd:[10,6,0.5],col:'#ffb37a',tgt:0,tag:'Area',kind:'cleave',dmg:[6,2.5],radius:24,melee:1},
+    {id:'bash',icon:'star',name:'Shield Bash',short:'Bash',lvl:1,mana:0,cast:0,cd:[12,8,0.5],range:18,col:'#6a82b0',tgt:1,tag:'Stun',kind:'stun',dmg:[4,1],dur:[2,0.1],melee:1,offGcd:1,battleX:1.15,defStun:1.3}, // WAR2 (owner, Dec 20): fires the moment you tap it, even mid-swing; Battle hits 15% harder, Defensive stuns 30% longer
+    {id:'ham',icon:'boot',name:'Hamstring',short:'Hamstr',lvl:7,mana:0,cast:0,cd:[18,10,1],range:18,col:'#a3252f',tgt:1,tag:'Snare',kind:'snare',dur:[16,1],melee:1,aslow:1,swingOnly:1,slowX:1.25,defSlowX:1.4,dot:[0.9,0.35],defDot:0.5}, // WAR2: also slows their swings (20%, 29% in Defensive) and bleeds them (half the bleed in Defensive)
+    {id:'stance',icon:'shield',name:'Defensive Stance',short:'Stance',lvl:8,mana:0,cast:0,cd:[3,3,0],col:'#c9a227',tgt:0,tag:'Stance',kind:'buff',buff:'stance',dur:[99999,0],toggle:1,offGcd:1}, // WAR2 (owner, Dec 20): a toggle, Battle (off) vs Defensive (on), like the Bard's songs; 3s between swaps
+    {id:'cleave',icon:'arc',name:'Cleave',short:'Cleave',lvl:3,mana:0,cast:0,cd:[10,6,0.5],col:'#ffb37a',tgt:0,tag:'Area',kind:'cleave',dmg:[6,2.5],radius:24,melee:1,vsStun:1.2}, // WAR2: the Bash -> Cleave combo: stunned mobs take 20% more in Battle Stance
     // B2 kit (owner, Dec 6): pull a mob off an ally. The Paladin's taunt kind (threat set above everyone else's, plus 40).
     {id:'wtaunt',icon:'shout',name:'Taunt',short:'Taunt',lvl:11,mana:0,cast:0,cd:[8,6,0.2],range:40,col:'#ffb37a',tgt:1,tag:'Taunt',kind:'taunt',melee:1}]},
   rogue:{name:'Rogue',role:'Melee',solo:'Hard',blurb:'Huge Backstab from Hide, Evade to drop aggro. No heal: best with a tank.',sprite:'rogue',hp:[50,15],mana:null,ac:8,regen:1.2,dodge:0.25,desc:'Sneaky melee damage. Open from Hide with a huge Backstab, hit hard from behind, Evade to drop aggro. Dodges a quarter of melee hits, but has no heal: best with a tank.',
@@ -241,8 +241,8 @@ const FORKS={
     {id:'a',name:'Whirlwind',desc:'A wider spin that hits every mob around you, with double threat on each.',set:{radius:34,dmg:[6.6,2.75],threatX:2}},
     {id:'b',name:'Sunder',desc:'A heavy hit on your target that cracks its armor (+20% damage taken, 10s). Mobs beside it take a light hit.',set:{needT:1,mainX:1.8,sideX:0.4,crack:10}}]},
   {lvl:14,ab:'stance',opts:[
-    {id:'a',name:'Iron Stance',desc:'Lasts longer and blocks much more (65% less damage), but you hit 25% softer.',set:{dur:[14,0.6],stanceX:0.35,stanceHit:0.75}},
-    {id:'b',name:'Retaliation',desc:'Shorter, but every hit you take strikes back at the attacker.',set:{dur:[6,0.3],retal:[4,1.6]}}]}],
+    {id:'a',name:'Iron Stance',desc:'Defensive Stance blocks more: 35% less damage instead of 25%.',set:{stanceX:0.65}},
+    {id:'b',name:'Retaliation',desc:'In Defensive Stance, every hit you take strikes back at the attacker.',set:{retal:[4,1.6]}}]}],
   rogue:[{lvl:10,ab:'evade',opts:[
     {id:'a',name:'Ambush',desc:'Evade also stuns your target for 3s, and your next Backstab crits for double.',set:{evStun:3,evCrit:2}}, 
     {id:'b',name:'Feint',desc:'Evade also dazes every mob around you for 2s, so you can handle two.',set:{evDaze:2}}]},

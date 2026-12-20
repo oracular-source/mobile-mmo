@@ -132,8 +132,8 @@ function hitMob(m,dmg,kind,label,src){
   if(ally){m.adm=(m.adm||0)+dmg;floatText(m.x,m.y-18,String(dmg),'#9fd8ff',0,'small');engage(m,false,m._af||'?')} // _af: which player (js/net.js authIn)
   else if(src==='npc'){m.odmg+=dmg;floatText(m.x,m.y-18,String(dmg),'#cfd6e0',0,'small');log(label+' hits '+m.def.name+' for '+dmg+'.','#b8c4d4','fight');}
   else if(src==='pet'){m.petT=pet;m.pdmg+=dmg;m.threat.pet+=dmg*((pet&&pet.threat)||3)+(m.petHit?0:20);m.petHit=1;floatText(m.x,m.y-18,String(dmg),'#d8d2c0',crit,crit?'hit':'small');log('Your '+petName()+(crit?' CRITS ':' hits ')+m.def.name+' for '+dmg+(crit?'!':'.'),crit?'#ffd27a':'#bdb6a0','fight');engage(m,true);}
-  else if(crit){m.pdmg+=dmg;m.threat.p+=dmg;floatText(m.x,m.y-20,String(dmg),bon?BONUS_COL:kind==='dot'?'#9be37a':kind==='song'?'#ffd27a':'#ffffff',true);log('Your '+label+' CRITS '+m.def.name+' for '+dmg+'!','#ffd27a','fight');engage(m);}
-  else{m.pdmg+=dmg;m.threat.p+=dmg;floatText(m.x,m.y-18,String(dmg),bon?BONUS_COL:kind==='dot'?'#9be37a':kind==='song'?'#ffd27a':kind==='shield'?'#d8b880':'#ffffff',0,(kind==='dot'||kind==='song'||kind==='shield')?'small':'hit');log('Your '+label+' hits '+m.def.name+' for '+dmg+'.','#e8e2cf','fight');engage(m);}
+  else if(crit){m.pdmg+=dmg;m.threat.p+=dmg*defThreat();floatText(m.x,m.y-20,String(dmg),bon?BONUS_COL:kind==='dot'?'#9be37a':kind==='song'?'#ffd27a':'#ffffff',true);log('Your '+label+' CRITS '+m.def.name+' for '+dmg+'!','#ffd27a','fight');engage(m);}
+  else{m.pdmg+=dmg;m.threat.p+=dmg*defThreat();floatText(m.x,m.y-18,String(dmg),bon?BONUS_COL:kind==='dot'?'#9be37a':kind==='song'?'#ffd27a':kind==='shield'?'#d8b880':'#ffffff',0,(kind==='dot'||kind==='song'||kind==='shield')?'small':'hit');log('Your '+label+' hits '+m.def.name+' for '+dmg+'.','#e8e2cf','fight');engage(m);}
   floatWait=0;
   // Anything that hits a sleeping (mesmerized) mob wakes it, angry.
   if(m.mez>0&&m.mezDeep){m.mezDeep=0;floatText(m.x,m.y-26,'stirs','#e0c3ff')} // Deep Sleep: the first hit only stirs it
@@ -649,7 +649,10 @@ function cast(a,quiet){
   if(!quiet&&player.queued&&player.queued.a===a&&(own>0||player.cast||player.gcd>0)){player.queued=null;log(a.name+' unqueued.','#9aa','fight');return false}
   const free=a.kind==='pet'&&player.freeSummon; // Magician's Rebirth: the next summon is instant and free
   if(own>0&&!free){if(!quiet){if(own<1)player.queued={a:a,until:time+2};else{sfx('nope');log(a.name+' is ready in '+Math.ceil(own)+'s.','#9aa','fight');floatText(player.x,player.y-24,a.short+' '+Math.ceil(own)+'s','#9aa')}}return false}
-  if(player.cast||player.gcd>0){if(!quiet){player.queued={a:a,until:time+2};}return false}
+  // WAR2: a stance toggle (Warrior) flips back to Battle Stance on a second tap.
+  if(a.toggle&&player.buffs[a.buff]>0){player.buffs[a.buff]=0;player.cds[a.id]=cdFor(a);log('You drop into Battle Stance.','#c8b07a');return true}
+  // offGcd (WAR2, Shield Bash, the stance): fires the moment you tap it, even inside the global wait, and doesn't add to it.
+  if(player.cast||(player.gcd>0&&!a.offGcd)){if(!quiet){player.queued={a:a,until:time+2};}return false}
   if(a.mana&&player.mp<manaCost(a)&&!free){if(!quiet){sfx('nope');log('Not enough mana for '+a.name+'.','#ff8a80')}return false}
   let t=null;
   // Lying in Grave Shroud: any spell or attack gets you up (and ends it); lying in a real Feign Death you have to move.
@@ -696,10 +699,10 @@ function cast(a,quiet){
   }
   if(player.sit)player.sit=false;
   // Ranger's Rapid Fire doubles the speed of Shoot; the Bard's Chant of Blades makes melee 25% faster.
-  player.gcd=a.noGcd?0:GCD*(a.shot&&player.buffs.rapid>0?HASTE.rapid:1)*(a.melee?songKind('haste')?tempoX():1-(1-HASTE.chant)*teamSong('haste'):1); // teamSong: a Bard in your group plays it (js/net.js) // noGcd (v0.175, Rebuke): doesn't cost you a swing
+  if(!a.offGcd)player.gcd=a.noGcd?0:GCD*(a.shot&&player.buffs.rapid>0?HASTE.rapid:1)*(a.melee?songKind('haste')?tempoX():1-(1-HASTE.chant)*teamSong('haste'):1); // teamSong: a Bard in your group plays it (js/net.js) // noGcd (v0.175, Rebuke): doesn't cost you a swing
   // Main attack sets up your next skill (PASS1a, owner Dec 16; C.combo in js/data/classes.js): after Palm Strike or Flying Kick the
   // Monk's next skill has the short wait. On or off, never stored up; the skill that used it can't set it up again.
-  if(C.combo&&!a.noGcd){if(player.quick>time&&a.id!==C.combo.main){player.gcd*=C.combo.gcd/GCD;player.quick=0}else if(C.combo.by.includes(a.id))player.quick=time+C.combo.t}
+  if(C.combo&&!a.noGcd&&!a.offGcd){if(player.quick>time&&a.id!==C.combo.main){player.gcd*=C.combo.gcd/GCD;player.quick=0}else if(C.combo.by.includes(a.id))player.quick=time+C.combo.t}
   // Using anything but Hide brings you out of hiding (Backstab still gets its stealth bonus).
   const fromHide=hidden();if(a.kind!=='stealth')unhide();
   if(free){player.freeSummon=0;applyAbility(a,t,fromHide);log('Rebirth: your summon comes instantly, at no cost.','#ff9a4a');return true}
@@ -751,6 +754,8 @@ function passPulse(a,t){const P=C.pass;if(!P||P.kind!=='pulse'||a.id!==P.main||!
   const ds=t.dots.filter(d=>!d.pet&&d.dmg>0).slice(0,P.max);if(!ds.length)return;
   const all=t.dots.filter(o=>!o.pet).reduce((n,o)=>n+(o.cnt||1),0);
   ds.forEach(d=>{if(t.dead)return;const sx=C.dotStack?1+C.dotStack*(all-(d.cnt||1)):1;hitBonus=time;hitMob(t,d.dmg*sx*P.x*rr(ROLL.soft[0],ROLL.soft[1]),'dot',d.name||'Poison')})}
+// WAR2: a Warrior in Defensive Stance builds double threat with every hit.
+const defThreat=()=>C.defThreat&&player.buffs.stance>0?C.defThreat:1;
 function passMult(a,t){const P=C.pass;if(!P||a.id!==P.main||!t)return 1;
   if(P.kind==='open')return player.buffs.stance>0?1:P.x;
   if(P.kind==='far'){const f=Math.max(0,Math.min(1,(dist(player,t)-18)/Math.max(1,a.range-18)));return 1+P.x*f}
@@ -785,6 +790,7 @@ function applyAbilityCore(a,t,fromHide){
   if(a.kind==='nuke'||a.kind==='stun'){
     // Druid (PASS1a, owner Dec 16): Thornlash bites harder on an enemy you hold. The bigger one counts, they don't add up.
     let bon=0;if(a.vsRoot&&t.root>0){mult*=a.vsRoot;bon=1;if(!logMute)burst(t.x,t.y-6,'#c8f08a',10,true)}else if(a.vsSnare&&(t.snare>0||t.aslow>0||t.chill>0)){mult*=a.vsSnare;bon=1} // HITNUM2: the bonus shows as an orange number, no ROOTED/SNARED word (the root keeps its small burst); tangled/snared, attack-slowed or chilled all count (PLAY3.1: 15%)
+    if(a.battleX&&!(player.buffs.stance>0)){mult*=a.battleX;bon=1} // WAR2: Shield Bash hits harder in Battle Stance
     {const pm=passMult(a,t);mult*=pm;if(pm>1.001)bon=1} // PASS2: Warrior out of stance, Ranger at range, Shaman per poison
     hitBonus=bon?time:-1; // HITNUM2: the hits below (and the late ones) show orange
     if(a.dash)dashTo(t); // Monk's Flying Kick: leap in first
@@ -836,7 +842,7 @@ function applyAbilityCore(a,t,fromHide){
     const blindOk=a.blind&&!t.def.boss&&mobs.some(m=>m!==t&&!m.dead&&m.state==='chase'&&!(m.mez>0));
     if(a.kind==='stun'&&!t.dead&&blindOk){
       t.mez=at(a.dur,a)*durMult(t);t.stun=0;t.mezDeep=0;if(pet&&pet.target===t)pet.target=null;floatText(t.x,t.y-26,'BLIND','#c9a227');log(cap(t.def.name)+' is blinded ('+Math.round(t.mez)+'s). Any damage breaks it.','#c9a227')}
-    else if(a.kind==='stun'&&!t.dead){t.stun=(a.blind?at(BASE_AB[a.id].dur,a):at(a.dur,a))*durMult(t);log(cap(t.def.name)+' is stunned ('+t.stun.toFixed(1)+'s).','#9fb8e0')}
+    else if(a.kind==='stun'&&!t.dead){t.stun=(a.blind?at(BASE_AB[a.id].dur,a):at(a.dur,a))*durMult(t)*(a.defStun&&player.buffs.stance>0?a.defStun:1);log(cap(t.def.name)+' is stunned ('+t.stun.toFixed(1)+'s).','#9fb8e0')}
     if(a.kidney){player.kidney=a.kidney;player.kidneyT=15} // Kidney Shot: the next 2 Backstabs work from any side
     // Shield Sweep (Warrior fork): every other mob in front of you takes the hit and a shorter stun.
     if(a.sweep){mobs.filter(m=>m!==t&&!m.dead&&dist(m,player)<=a.sweep+pad(m)&&(m.x-player.x)*player.dir>=-4).forEach(m=>{hitMob(m,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-m.def.armor)*mult,'direct',a.name);if(!m.dead){m.stun=at(a.dur,a)*a.sweepX*durMult(m);m.mez=0}})}
@@ -852,9 +858,9 @@ function applyAbilityCore(a,t,fromHide){
   else if(a.kind==='hot'){player.hots=(player.hots||[]).filter(o=>o.id!==a.id);player.hots.push({id:a.id,name:a.name,t:at(a.dur,a),next:HOT_TICK,heal:abVal(a,'heal')*mult,holy:a.holy||0,holyAll:a.holyAll||0});if(a.ward)player.ward=at(a.dur,a);/* Warding Renew: blocks the next big hit while it lasts */burst(player.x,player.y-6,a.col,10,true);log(a.name+' is on you ('+Math.round(at(a.dur,a))+'s).','#7dffa6');}
   else if(a.kind==='root'){t.root=at(a.dur,a)*durMult(t);t.rootBrk=a.brk||0;/* Rootgrip holds better than the others (PASS1a) */burst(t.x,t.y,a.col,8);log(cap(t.def.name)+' is held by roots ('+Math.round(t.root)+'s).','#c8b07a');engage(t);}
   else if(a.kind==='snare'){if(a.dmg){if(a.beam&&!a.bow&&!(isSpellBolt(a)&&(boltNew=spellBolt(player,t,a.beam,glowLv(a)))))beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});if(a.bow&&!logMute){if(hasBow())arrowFly(t,a.beam);else ensnareToss(t)}hitMob(t,abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult,'direct',a.name);if(t.dead)return}
-    t.snare=at(a.dur,a)*durMult(t);if(a.aslow){t.aslow=t.snare;t.aslowX=a.slowX||MOBX.aslow;t.slowCast=1;t.deepSlow=a.deepSlow||0;if(a.drain)player.drainM={m:t,x:a.drain}} /* Deep Slow, Mind Drain (Enchanter forks) */{const n0=parts.length;burst(t.x,t.y,a.col,8);if(a.bow&&!hasBow())parts.length=n0} /* a thrown stone: same rolls, no teal specks on the body (owner, v0.245) */log(cap(t.def.name)+' is slowed by your '+a.name+' ('+Math.round(t.snare)+'s).','#9fd0d0');engage(t);
+    t.snare=at(a.dur,a)*durMult(t);if(a.aslow){t.aslow=t.snare;t.aslowX=(a.defSlowX&&player.buffs.stance>0?a.defSlowX:a.slowX)||MOBX.aslow;t.slowCast=a.swingOnly?0:1;t.deepSlow=a.deepSlow||0;if(a.drain)player.drainM={m:t,x:a.drain}} /* Deep Slow, Mind Drain (Enchanter forks) */{const n0=parts.length;burst(t.x,t.y,a.col,8);if(a.bow&&!hasBow())parts.length=n0} /* a thrown stone: same rolls, no teal specks on the body (owner, v0.245) */log(cap(t.def.name)+' is slowed by your '+a.name+' ('+Math.round(t.snare)+'s).','#9fd0d0');engage(t);
     // Clinging Darkness: the snare also ticks like a DoT for as long as it holds (its own id, so it stacks with Plague).
-    if(a.dot){t.dots=t.dots.filter(d=>d.id!==a.id);t.dots.push({id:a.id,name:a.name,t:t.snare,next:DOT_TICK,dmg:abVal(a,'dot')*mult})}
+    if(a.dot){t.dots=t.dots.filter(d=>d.id!==a.id);t.dots.push({id:a.id,name:a.name,t:t.snare,next:DOT_TICK,dmg:abVal(a,'dot')*mult*(a.defDot&&player.buffs.stance>0?a.defDot:1)})}
     // Thornsnare (Druid fork): thorns tick while the mob walks (update.js skips the tick while it stands and swings).
     if(a.thorns){t.dots=t.dots.filter(d=>d.id!=='thorns');t.dots.push({id:'thorns',name:'Thornsnare',t:t.snare,next:DOT_TICK,dmg:at(a.thorns,a)*mult,walk:1})}
     // Tangle Field: every other mob near the target is snared too, for a shorter time.
@@ -881,7 +887,7 @@ function applyAbilityCore(a,t,fromHide){
     if(a.buff==='stance'){player.stanceX=a.stanceX||0;player.stanceHit=a.stanceHit||0;player.retal=a.retal?at(a.retal,a)*meleeMult():0}
     if(a.shelter){player.hots=(player.hots||[]).filter(o=>o.id!=='shelter');player.hots.push({id:'shelter',name:'Divine Shelter',t:at(a.dur,a),next:1,heal:at(a.shelter,a)*mult,holy:0,holyAll:0})}
     if(a.wrath){player.wrathT=at(a.dur,a);player.wrath={dmg:at(a.wrath,a)*mult,r:a.wrathR}}
-    if(a.buff==='fshield')player.fsPet=a.onPet?1:0;if(a.val){player.bval=player.bval||{};player.bval[a.buff]=at(a.val,a)*mult}burst(player.x,player.y-6,a.col,12,true);if(a.id==='mshield'||a.id==='bones')selfSpell(player,a.id,12);if(a.buff==='stance'&&p8Own(CLS,'stance')){parts.length-=12;if(!logMute)stompDust(player,CLS)} /* a stamp and dust, no sparks; still rolled */if(!logMute&&p8Self(CLS,a.id))parts.length-=12; /* Barkskin, Divine Aura, Elemental Link: their own light (js/anim.js selfFx); still rolled */log(a.name+' is on you'+durTxt(player.buffs[a.buff])+'.','#c8b07a');if(net.state==='on')netBuffAlly(a,player.buffs[a.buff]);} // multiplayer: group buffs land on players close by too
+    if(a.buff==='fshield')player.fsPet=a.onPet?1:0;if(a.val){player.bval=player.bval||{};player.bval[a.buff]=at(a.val,a)*mult}burst(player.x,player.y-6,a.col,12,true);if(a.id==='mshield'||a.id==='bones')selfSpell(player,a.id,12);if(a.buff==='stance'&&p8Own(CLS,'stance')){parts.length-=12;if(!logMute)stompDust(player,CLS)} /* a stamp and dust, no sparks; still rolled */if(!logMute&&p8Self(CLS,a.id))parts.length-=12; /* Barkskin, Divine Aura, Elemental Link: their own light (js/anim.js selfFx); still rolled */log(a.toggle?'You take '+a.name+'.':a.name+' is on you'+durTxt(player.buffs[a.buff])+'.','#c8b07a');if(net.state==='on')netBuffAlly(a,player.buffs[a.buff]);} // multiplayer: group buffs land on players close by too
   else if(a.kind==='lifetap'){
     if(boltNew=spellBolt(player,t,a.beam,glowLv(a)))boltNew.tap=1;else beams.push({x1:player.x,y1:player.y-8,x2:t.x,y2:t.y-6,t:0,col:a.beam});burst(t.x,t.y-6,a.beam,6);
     const dmg=Math.max(1,Math.round(abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-t.def.armor)*mult));hitMob(t,dmg,'direct',a.name);
@@ -970,7 +976,7 @@ function applyAbilityCore(a,t,fromHide){
       if(blood)blood.push([Math.round(m.x),Math.round(m.y)]); // Blood Draw: a stream flies from here (looks only)
       // Sunder (Warrior fork): heavy on your target, light on the rest.
       const sx=a.mainX?(m===player.target?a.mainX:a.sideX):1;
-      if(a.dmg){const v=Math.max(1,Math.round(abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-m.def.armor)*mult*sx*(a.undead&&isUndead(m)?a.undead:1)));dealt+=v;hitMob(m,v,'direct',a.name);
+      if(a.dmg){const v=Math.max(1,Math.round(abVal(a,'dmg')*rr(ROLL.hit[0],ROLL.hit[1])*(1-m.def.armor)*mult*sx*(a.undead&&isUndead(m)?a.undead:1)*(a.vsStun&&m.stun>0&&!(player.buffs.stance>0)?a.vsStun:1)));dealt+=v;hitMob(m,v,'direct',a.name);
         if(a.threatX)m.threat.p+=v*(a.threatX-1);}else engage(m); // Whirlwind (Warrior fork): extra threat on every mob hit
       if(m.dead)return;
       if(a.crack&&m===player.target){m.crack=a.crack;floatText(m.x,m.y-26,'SUNDERED','#ffb37a')}

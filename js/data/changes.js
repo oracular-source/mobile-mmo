@@ -4,6 +4,10 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 20',items:[
+    'Warrior: Defensive Stance is now a switch. Tap it to go between Battle Stance (you hit harder) and Defensive Stance (you take 25% less damage and hold the monsters\' attention twice as well). 3 seconds between swaps.',
+    'Warrior: Shield Bash and the stance fire the moment you tap them, even mid-swing, so you choose when the stun lands.',
+    'Warrior: Hamstring also slows the enemy\'s swings and makes it bleed. In Battle Stance, Cleave hits stunned enemies 20% harder, so Shield Bash into Cleave pays off.',
+    'Warrior: the level 14 choices work with the switch: Iron Stance makes Defensive block more (35%), Retaliation hits back at whatever strikes you in Defensive.',
     'Enchanter: Animate Blade comes at level 2 (was 3), so your sword is out early and steals speed from what Mind Lash slows.',
     'Brother Iris has his own fight music: a creepy monks\' mass over a heartbeat, and when his second arms come out it warps and gets heavier, all the way through the flood.',
     'The way up to the Ruined Chapel opens up: fewer pines along the road, dead oaks among them, a cult camp by the fire below the wall and more packs on the way, easiest first.',

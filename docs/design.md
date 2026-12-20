@@ -82,7 +82,7 @@ Armored tank with no mana: every skill runs on its own cooldown. High HP (60 + 1
 | 3 | Cleave | Area | Hits every enemy next to you; 10s cooldown, down to 6s |
 | 5 | Bandage | Heal | 2s cast standing still, then heals; 20s cooldown, down to 12s |
 | 7 | Hamstring | Snare | Slows the target; 18s cooldown, down to 10s |
-| 8 | Defensive Stance | Defense | Half damage taken for 10s; 45s cooldown, down to 30s |
+| 8 | Defensive Stance | Stance | A toggle (WAR2): Battle (hit harder: Strike +15%, Bash +15%, Cleave +20% on stunned mobs) or Defensive (25% less damage taken, double threat, longer Bash stun, stronger Hamstring slow); 3s between swaps |
 | 9 | Throw Stone | Pull | Ranged poke to pull mobs; not in the default loadout |
 | 11 | Taunt | Taunt | Pulls a mob off an ally: its threat on you goes above everyone else's (B2, Dec 6; level is a placeholder) |
 

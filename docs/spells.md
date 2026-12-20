@@ -89,48 +89,68 @@ Rules for every ability (from the code, not repeated below):
 | Bandage | heal | 5 | 0 | 2 | 20→12 | — | — | — | 33–41 | 56–68 | 78–96 |
 | Throw Stone | nuke | 9 | 0 | 0 | 6→4 | 5 | — | — | — | 11–15 | 15–21 |
 | Shield Bash | stun | 1 | 0 | 0 | 12→8 | 1.1 | 2→3.4 | 4–6, stun 2s | 8–10, stun 2.4s | 12–16, stun 2.9s | 16–22, stun 3.4s |
-| Hamstring | snare | 7 | 0 | 0 | 18→10 | 1.1 | 16→24 | — | — | 19s snare | 24s snare |
-| Defensive Stance | buff | 8 | 0 | 0 | 45→30 | — | 10→13.5 | — | — | 11s | 13.5s |
+| Hamstring | snare | 7 | 0 | 0 | 18→10 | 1.1 | 16→24 | — | — | 19s snare, 4–5/tick ×6 | 24s snare, 6–7/tick ×8 |
+| Defensive Stance | buff | 8 | 0 | 0 | 3 | — | toggle | — | — | toggle | toggle |
 | Cleave | cleave | 3 | 0 | 0 | 10→6 | — | — | — | 16–21 each | 26–36 each | 37–50 each |
 | Taunt | taunt | 11 | 0 | 0 | 8→6 | 2.5 | — | — | — | — | — |
 | Shield Bash → **Shield Slam** | stun | 10 | 0 | 0 | 8 | 1.1 | 4.6→5.4 | — | — | 12–16, stun 4.6s | 16–22, stun 5.4s |
 | Shield Bash → **Shield Sweep** | stun | 10 | 0 | 0 | 8 | 1.1 | 2.9→3.4 | — | — | 12–16, stun 2.9s | 16–22, stun 3.4s |
 | Cleave → **Whirlwind** | cleave | 12 | 0 | 0 | 6 | — | — | — | — | — | 41–55 each |
 | Cleave → **Sunder** | cleave | 12 | 0 | 0 | 6 | — | — | — | — | — | 37–50 each |
-| Defensive Stance → **Iron Stance** | buff | 14 | 0 | 0 | 36→30 | — | 17.6→18.2 | — | — | — | 18.2s |
-| Defensive Stance → **Retaliation** | buff | 14 | 0 | 0 | 36→30 | — | 7.8→8.1 | — | — | — | 8.1s |
+| Defensive Stance → **Iron Stance** | buff | 14 | 0 | 0 | 3 | — | toggle | — | — | — | toggle |
+| Defensive Stance → **Retaliation** | buff | 14 | 0 | 0 | 3 | — | toggle | — | — | — | toggle |
 
 ### Warrior: rules
 
 - **Strike** (Melee). Hits your target.
-  - Out of Defensive Stance, Strike hits 15% harder.
+  - In Battle Stance, Strike hits 15% harder.
 - **Bandage** (Heal). Heals you (or the player you picked in a group).
 - **Throw Stone** (Pull). Hits your target.
 - **Shield Bash** (Stun). Hits your target and stuns it: it can't move, attack or cast. Stacking: Recast sets the stun again (no stacking).
   - A stun stops a mob's spell (interrupt).
-- **Hamstring** (Snare). Slows your target's walking to 50% speed. Stacking: Recast sets it again (no stacking).
+  - Fires the moment you tap it, even mid-swing (no global wait).
+  - In Battle Stance it hits 15% harder; in Defensive Stance the stun lasts 30% longer.
+- **Hamstring** (Snare). Slows your target's walking to 50% speed. It also attacks and casts slower. Stacking: Recast sets it again (no stacking).
+  - In Defensive Stance it slows swings 29% and bleeds half as much.
+  - Also ticks like a DoT while the snare holds (its own DoT: stacks with your others).
   - Lasts longer on lower-level mobs, shorter on higher ones.
-- **Defensive Stance** (Defense). You take 50% less damage from every hit. Stacking: Recast refreshes it.
+- **Defensive Stance** (Stance). Tap to switch between Battle Stance and Defensive Stance. In Defensive you take 25% less damage from every hit and build double threat. In Battle your skills hit harder. Stacking: Recast refreshes it.
+  - Battle: Strike +15%, Shield Bash +15%, Cleave +20% on stunned mobs, Hamstring bleeds fully. Defensive: Shield Bash stuns 30% longer, Hamstring slows swings more (half the bleed).
+  - Fires the moment you tap it, even mid-swing. 3s between swaps.
+  - Lasts until you die.
 - **Cleave** (Area). Hits every mob around you. Area: Every mob within 1.5 tiles of you (plus its reach).
+  - In Battle Stance, stunned mobs take 20% more (Shield Bash, then Cleave).
   - Each mob rolls its own resist.
 - **Taunt** (Taunt). Your target turns to attack you.
   - Never misses.
 - **Shield Bash → Shield Slam (lv 10 choice for Shield Bash)** (Stun). Hits your target and stuns it: it can't move, attack or cast. Stacking: Recast sets the stun again (no stacking).
   - A stun stops a mob's spell (interrupt).
   - Never misses, so it always breaks a cast.
+  - Fires the moment you tap it, even mid-swing (no global wait).
+  - In Battle Stance it hits 15% harder; in Defensive Stance the stun lasts 30% longer.
 - **Shield Bash → Shield Sweep (lv 10 choice for Shield Bash)** (Stun). Hits your target and stuns it: it can't move, attack or cast. Stacking: Recast sets the stun again (no stacking).
   - A stun stops a mob's spell (interrupt).
+  - Fires the moment you tap it, even mid-swing (no global wait).
+  - In Battle Stance it hits 15% harder; in Defensive Stance the stun lasts 30% longer.
   - Also hits and stuns every other mob in front of you within 1.6 tiles (stun 60% as long).
 - **Cleave → Whirlwind (lv 12 choice for Cleave)** (Area). Hits every mob around you. Area: Every mob within 2.1 tiles of you (plus its reach).
   - 2× threat on every mob hit.
+  - In Battle Stance, stunned mobs take 20% more (Shield Bash, then Cleave).
   - Each mob rolls its own resist.
 - **Cleave → Sunder (lv 12 choice for Cleave)** (Area). Hits every mob around you. Area: Every mob within 1.5 tiles of you (plus its reach).
   - Needs your target next to you.
   - Cracks your target's armor: +20% damage taken for 10s.
+  - In Battle Stance, stunned mobs take 20% more (Shield Bash, then Cleave).
   - Each mob rolls its own resist.
-- **Defensive Stance → Iron Stance (lv 14 choice for Defensive Stance)** (Defense). You take 65% less damage from every hit. Your melee hits 25% softer. Stacking: Recast refreshes it.
-- **Defensive Stance → Retaliation (lv 14 choice for Defensive Stance)** (Defense). You take 50% less damage from every hit. Stacking: Recast refreshes it.
+- **Defensive Stance → Iron Stance (lv 14 choice for Defensive Stance)** (Stance). Tap to switch between Battle Stance and Defensive Stance. In Defensive you take 35% less damage from every hit and build double threat. In Battle your skills hit harder. Stacking: Recast refreshes it.
+  - Battle: Strike +15%, Shield Bash +15%, Cleave +20% on stunned mobs, Hamstring bleeds fully. Defensive: Shield Bash stuns 30% longer, Hamstring slows swings more (half the bleed).
+  - Fires the moment you tap it, even mid-swing. 3s between swaps.
+  - Lasts until you die.
+- **Defensive Stance → Retaliation (lv 14 choice for Defensive Stance)** (Stance). Tap to switch between Battle Stance and Defensive Stance. In Defensive you take 25% less damage from every hit and build double threat. In Battle your skills hit harder. Stacking: Recast refreshes it.
+  - Battle: Strike +15%, Shield Bash +15%, Cleave +20% on stunned mobs, Hamstring bleeds fully. Defensive: Shield Bash stuns 30% longer, Hamstring slows swings more (half the bleed).
+  - Fires the moment you tap it, even mid-swing. 3s between swaps.
   - Retaliation: every hit you take strikes back for 15.
+  - Lasts until you die.
 
 ## Rogue
 

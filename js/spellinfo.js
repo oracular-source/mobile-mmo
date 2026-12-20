@@ -47,6 +47,7 @@ function spellInfo(a,o){
     if(a.sure)rules.push('Never misses, so it always breaks a cast.');
     if(a.chill)rules.push('Chill: each hit slows the mob '+siPct(MOBX.chill)+' more (up to '+MOBX.chillMax+' stacks, '+siPct(MOBX.chill*MOBX.chillMax)+'), fading '+MOBX.chillT+'s after your last one.');
     if(a.vsRoot)rules.push('Hits '+siPct(a.vsRoot-1)+' harder on an enemy held by roots'+(a.vsSnare?', '+siPct(a.vsSnare-1)+' harder on a snared or slowed one (the bigger one counts).':'.')); // Starfire has the root bonus only (BAL2)
+    if(a.offGcd)rules.push('Fires the moment you tap it, even mid-swing (no global wait).');if(a.battleX)rules.push('In Battle Stance it hits '+siPct(a.battleX-1)+' harder; in Defensive Stance the stun lasts '+siPct((a.defStun||1)-1)+' longer.');
     if(a.hitSlow)rules.push('Each hit slows the enemy\'s attacks by '+siPct(1-1/a.hitSlow.x)+' for '+a.hitSlow.dur+'s (not on top of a stronger slow).'); // Mind Lash (BAL2, Dec 20)
     if(C.pass&&C.pass.main===a.id)rules.push(C.pass.text); // PASS2
     if(C.combo&&C.combo.cut&&a.id===C.combo.main)rules.push('Each hit that lands takes '+Object.entries(C.combo.cut).map(([k,v])=>v+'s off '+(ABI[k]?ABI[k].name:k)).join(', ')+'\'s cooldown.');if(C.combo&&C.combo.by.includes(a.id))rules.push('Your next skill is quicker: you wait '+C.combo.gcd+'s after it instead of '+GCD+'s. That skill doesn\'t set it up again.');
@@ -111,7 +112,7 @@ function spellInfo(a,o){
     const ax=a.kind==='slow'?(a.aslowX||1.4):a.aslow?(a.slowX||MOBX.aslow):0;
     if(a.kind==='slow'){what='Your target swings slower (it still runs at full speed).';row('Duration',siSec(dur));main=Math.round((1-1/ax)*100)+'% slower, '+siSec(dur);}
     if(ax)row('Attack slow','attacks '+Math.round((1-1/ax)*100)+'% slower (swing every '+siSec(MOBX.atk*ax)+' instead of '+siSec(MOBX.atk)+')');
-    if(a.aslow)rules.push('Also slows its spellcasting by as much.');
+    if(a.aslow&&!a.swingOnly)rules.push('Also slows its spellcasting by as much.');if(a.defSlowX)rules.push('In Defensive Stance it slows swings '+Math.round((1-1/a.defSlowX)*100)+'% and bleeds half as much.');
     if(a.dmg){const hv=v('dmg');hitRow('Damage',hv);main=siRoll(hv,ROLL.hit)+' + '+main;}
     if(a.bow)rules.push('A bow shot (with no bow, a thrown rock: same numbers).');
     if(a.dot){const per=v('dot'),tk=siTicks(dur,DOT_TICK,DOT_TICK);row('Damage per tick',siRoll(per,ROLL.soft));total=siN(per*tk);row('Total','≈'+total+' over the snare ('+tk+' ticks)');main+=', '+siRoll(per,ROLL.soft)+'/tick ×'+tk;rules.push('Also ticks like a DoT while the snare holds (its own DoT: stacks with your others).');}
@@ -123,7 +124,7 @@ function spellInfo(a,o){
     break;}
   case 'buff':{
     const B={bark:'You take '+siPct(1-BUFFX.bark)+' less damage from every hit.',
-      stance:'You take '+siPct(1-(a.stanceX||BUFFX.stance))+' less damage from every hit.'+(a.stanceHit?' Your melee hits '+siPct(1-a.stanceHit)+' softer.':''),
+      stance:a.toggle?'Tap to switch between Battle Stance and Defensive Stance. In Defensive you take '+siPct(1-(a.stanceX||BUFFX.stance))+' less damage from every hit and build double threat. In Battle your skills hit harder.':'You take '+siPct(1-(a.stanceX||BUFFX.stance))+' less damage from every hit.'+(a.stanceHit?' Your melee hits '+siPct(1-a.stanceHit)+' softer.':''),
       aura:'Nothing can hurt you. You can\'t attack either (heals and buffs still work).',
       mshield:'Hits take your mana first: each mana point soaks '+(a.soak||1)+' damage. It collapses when your mana runs out.',
       sprint:'You run '+siPct(BUFFX.sprint-1)+' faster.',
@@ -134,7 +135,7 @@ function spellInfo(a,o){
       ward:'+'+BUFFX.wardAC+' armor and +'+siPct(BUFFX.wardHP-1)+' max health.',
       rapid:'Shoot fires '+Math.round(1/HASTE.rapid)+'× as fast.',
       deflect:'Every melee hit on you misses.'};
-    what=B[a.buff]||'A buff on you.';row('Lasts',siDur(dur));main=dur>=9999?'until death':siSec(dur);
+    what=B[a.buff]||'A buff on you.';if(a.toggle){row('Lasts','until you tap it again');main='toggle';rules.push('Battle: Strike +15%, Shield Bash +15%, Cleave +20% on stunned mobs, Hamstring bleeds fully. Defensive: Shield Bash stuns 30% longer, Hamstring slows swings more (half the bleed).');rules.push('Fires the moment you tap it, even mid-swing. '+cdAt(a,player.lvl)+'s between swaps.')}else{row('Lasts',siDur(dur));main=dur>=9999?'until death':siSec(dur);}
     if(a.val){const bv=gp(a.val);row(a.onPet?'Burn on attackers (pet)':a.buff==='fshield'?'Burn back per hit':'Damage back per hit',siRoll(bv,ROLL.soft));main=siRoll(bv,ROLL.soft)+' per hit';}
     if(a.onPet)rules.push('Goes on your pet (on you when no pet is out).');
     if(typeof GROUP_BUFFS!=='undefined'&&GROUP_BUFFS.indexOf(a.buff)>=0)rules.push('In a group: also lands on players near you.');
@@ -269,7 +270,7 @@ function spellInfo(a,o){
     if(a.need2)rules.push('Needs two or more mobs next to you.');
     if(a.single||a.needT)rules.push('Needs your target next to you.');
     if(a.crack)rules.push('Cracks your target\'s armor: +20% damage taken for '+a.crack+'s.');
-    if(a.threatX)rules.push(a.threatX+'× threat on every mob hit.');
+    if(a.threatX)rules.push(a.threatX+'× threat on every mob hit.');if(a.vsStun)rules.push('In Battle Stance, stunned mobs take '+siPct(a.vsStun-1)+' more (Shield Bash, then Cleave).');
     if(a.knock)rules.push('Knocks mobs back '+siTiles(a.knock)+' (not bosses).');
     if(a.healPct)rules.push('Heals you '+siPct(a.healPct)+' of the damage dealt.');
     if(a.undead)undeadTxt();
@@ -294,12 +295,12 @@ function spellInfo(a,o){
   // Rules every ability of its sort shares (docs/spells.md lists these once at the top instead of under every spell).
   const common=[];
   if(a.tgt&&a.kind!=='taunt'&&!a.sure){const r0=resistAt(0),r1=resistAt(1)-r0;common.push((phys?'Can miss':'Can be resisted')+': '+siPct(r0)+' on an even-level mob, +'+siPct(r1)+' per level above you (mana is still spent).');if(LVGAP.x&&!(a.melee&&!LVGAP.melee))common.push('On a mob above your level: '+siPct(LVGAP.x)+' less damage per level.');}
-  if(a.noGcd)rules.push('Doesn\'t cost you a swing (no '+GCD+'s global wait).');
+  if(a.offGcd){}else if(a.noGcd)rules.push('Doesn\'t cost you a swing (no '+GCD+'s global wait).');
   else common.push('Starts the '+GCD+'s global wait between abilities.');
   if(a.cast>0)common.push('Moving cancels the cast; each hit you take has a '+siPct(CAST_PUSH)+' chance to interrupt it.');
   if(/^(nuke|stun|backstab|lifetap|detonate|trap)$/.test(a.kind)||(a.kind==='cleave'&&a.dmg)||(a.kind==='snare'&&a.dmg))common.push('Damage shown is before the mob\'s armor.');
   return {id:a.id,name:a.name,fork:a.fork||'',tag:a.tag,kind:a.kind,lvl:a.lvl,what:what,rows:rows,rules:rules,common:common,main:main,total:total,
-    doc:{kind:a.kind,mana:mana,cast:a.cast||0,cd:a.cd?Math.round(cd*10)/10:0,range:a.tgt?Math.round(a.range/T*10)/10:0,dur:a.dur?(dur>=9999?'until death':Math.round(dur*10)/10):'',stack:stack,area:area,rules:rules.slice(),what:what}};
+    doc:{kind:a.kind,mana:mana,cast:a.cast||0,cd:a.cd?Math.round(cd*10)/10:0,range:a.tgt?Math.round(a.range/T*10)/10:0,dur:a.dur?(a.toggle?'toggle':dur>=9999?'until death':Math.round(dur*10)/10):'',stack:stack,area:area,rules:rules.slice(),what:what}};
 }
 // An ability with a fork side laid on top, the way applyForks does it (without touching the real ability).
 function forkSide(f,o){const b=Object.assign({},BASE_AB[f.ab],o.set);b.fork=o.name;return b}

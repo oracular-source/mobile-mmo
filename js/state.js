@@ -118,7 +118,7 @@ const GCD=1.5, PSPEED=34;
 // What the self buffs do (shared by the fight code and the spell detail card, js/spellinfo.js). bark/stance: share of a hit
 // you still take; sprint: run speed x; ward: +AC and max health x;
 // hide: sneak speed x.
-const BUFFX={bark:0.75,stance:0.5,sprint:1.5,wardAC:8,wardHP:1.1,hide:0.7,travel:1.6,travelFight:1.35}; // travel: Song of Travel, out of / in a fight
+const BUFFX={bark:0.75,stance:0.75,sprint:1.5,wardAC:8,wardHP:1.1,hide:0.7,travel:1.6,travelFight:1.35}; // travel: Song of Travel, out of / in a fight
 // Rogue: Hide lets you sneak at 70% speed; Sprint is +50%.
 // Chill (Wizard's Frost Bolt) only slows mobs; nothing slows you yet.
 // Shaman's Spirit of the Wolf +30%; the Bard's Song of Travel +60% (they don't add up: the faster one counts).

@@ -34,7 +34,7 @@ function arenaSpawn(f,L){
 /* ---------- Bot helpers: what a player sees and can tap ---------- */
 const B={
   ready:id=>{const a=ABI[id];return !!a&&player.lvl>=a.lvl&&!(player.cds[id]>0)&&(!a.mana||player.mp>=manaCost(a))},
-  can:id=>B.ready(id)&&player.gcd<=0&&!player.cast,
+  can:id=>B.ready(id)&&(player.gcd<=0||ABI[id]&&ABI[id].offGcd)&&!player.cast, // offGcd (WAR2): Shield Bash and the stance fire mid-swing
   knows:id=>!!ABI[id]&&player.lvl>=ABI[id].lvl, // learned by this level (cooldown or not)
   use:(id,t)=>{if(t)player.target=t;return cast(ABI[id],true)},
   hp:()=>player.hp/maxHP(player.lvl),
@@ -178,15 +178,17 @@ const BOTS={
       const hitting=B.onMe().filter(m=>dist(m,player)<16+pad(m)&&!(m.stun>0));
       // Last Stand window: get a Bandage off while nothing can kill you.
       if(player.buffs.laststand>0&&B.can('bandage')){B.stop();B.use('bandage');return}
-      if(B.hp()<0.35&&B.can('stance')){B.use('stance');return}
+      // WAR2 stance toggle: Battle by default, Defensive when it gets dangerous (low health or 3+ on you), back to Battle once safe.
+      if(player.lvl>=ABI.stance.lvl){const def=player.buffs.stance>0,risky=B.hp()<0.4||B.onMe().length>=3;if(def!==risky&&(risky||B.hp()>0.7)&&B.can('stance')){B.use('stance');return}}
       if(B.hp()<0.35&&!hitting.length&&B.can('bandage')){B.stop();B.use('bandage');return}
       // Taunt (B2): a mob in the fight going for someone else (a groupmate or their pet): pull it back onto you.
       const off=B.fighting().find(m=>victim(m)!==player&&!(m.mez>0)&&!(m.fear>0)&&dist(m,player)<=38);
       if(off&&B.can('wtaunt')){B.use('wtaunt',off);player.target=t;return}
       if(dist(player,t)>18+pad(t))return;
-      if(t.hp/t.maxhp<0.3&&!(t.snare>0)&&B.can('ham')){B.use('ham',t);return}
+      if(!(t.snare>0)&&t.hp/t.maxhp>0.25&&B.can('ham')){B.use('ham',t);return} // WAR2: Hamstring now bleeds and slows swings, so open with it
       if(B.can('bash')){B.use('bash',t);return}
       if(B.live().filter(m=>dist(m,player)<=24+pad(m)).length>=2&&B.can('cleave')){B.use('cleave');return}
+      if(t.stun>0&&!(player.buffs.stance>0)&&B.can('cleave')){B.use('cleave');return} // WAR2 combo: Bash, then Cleave a stunned mob in Battle
       if(B.can('strike'))B.use('strike',t);
     }
   },
