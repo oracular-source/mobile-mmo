@@ -20,7 +20,7 @@ const CRIT={x:1.5,base:0.05,cls:{rogue:0.07,wizard:0.07,warrior:0.04,paladin:0.0
 // dur: [seconds, extra seconds per level after learning it]. Spells grow a little stronger every level.
 // feign + shroud:N (Necro's Grave Shroud, Dec 11): lie down N seconds while mobs on you turn to your pet; they keep your hate.
 const CLASSES={
-  druid:{name:'Druid',role:'Caster',solo:'Steady',blurb:'Nature caster. Kites with snares, roots and rot.',sprite:'druid',hp:[40,12],mana:[48,12],ac:0,regen:1,desc:'Nature caster. Kites with snares, roots and rot.',
+  druid:{spellX:1.12,name:'Druid',role:'Caster',solo:'Steady',blurb:'Nature caster. Kites with snares, roots and rot.',sprite:'druid',hp:[40,12],mana:[48,12],ac:0,regen:1,desc:'Nature caster. Kites with snares, roots and rot.',
     loadout:['thorn','mend','snare','rot','thornskin','root','starfire','bark'],abilities:[
     {id:'thorn',icon:'thorn',name:'Thornlash',short:'Thorn',lvl:1,mana:4.5,cast:0,cd:null,range:80,col:'#7dbb4a',tgt:1,tag:'Nuke',kind:'nuke',dmg:[8,3],beam:'#9be37a',vsSnare:1.2,vsRoot:1.5},
     {id:'mend',icon:'heal',name:'Mending Touch',short:'Mend',lvl:3,mana:9,cd:[8,4,0.5],cast:1.2,col:'#7dffa6',tgt:0,tag:'Heal',kind:'heal',heal:[15,6]},
@@ -129,7 +129,7 @@ const CLASSES={
   // hits ~15% softer but costs 4 (same damage per mana, so long boss fights keep their sustain; quick pulls die slower);
   // Fireball, mostly the opener on a pull, about half (Pyroblast to match). Its deaths to Malrec are his bolts (the Wizard
   // has no interrupt), so Mana Shield lasts longer, comes back sooner and soaks 2.5 a mana point: safer vs bosses, not faster.
-  wizard:{name:'Wizard',role:'Caster',solo:'Steady',blurb:'Glass cannon. Freeze and Shatter, Blink away. Strong on one mob, weak on two.',hp:[32,10],mana:[48,12],ac:0,regen:1,caster:1,desc:'Glass cannon. Frost Bolt chills, Freeze holds, Shatter hits huge. Blink to get around, Flame Wall to burn what chases you. Solo: strong on one mob, weak on two.',
+  wizard:{spellX:1.12,name:'Wizard',role:'Caster',solo:'Steady',blurb:'Glass cannon. Freeze and Shatter, Blink away. Strong on one mob, weak on two.',hp:[32,10],mana:[48,12],ac:0,regen:1,caster:1,desc:'Glass cannon. Frost Bolt chills, Freeze holds, Shatter hits huge. Blink to get around, Flame Wall to burn what chases you. Solo: strong on one mob, weak on two.',
     loadout:['frost','freeze','blink','shatter','nova','fireball','mshield','fwall'],abilities:[
     {id:'frost',icon:'frost',name:'Frost Bolt',short:'Frost',lvl:1,mana:5.25,cast:0,cd:null,range:80,col:'#9fd8ff',tgt:1,tag:'Nuke + chill',kind:'nuke',dmg:[6.8,2.7],chill:1,beam:'#9fd8ff'},
     {id:'blink',icon:'blink',name:'Blink',short:'Blink',lvl:5,mana:5,cast:0,cd:[12,6,0.6],col:'#c8e8ff',tgt:0,tag:'Teleport',kind:'blink',range:50},

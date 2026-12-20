@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 20',items:[
+    'Mana: in a fight, mana now comes back a little slower, so casters run dry after about a minute of nonstop casting instead of never. Sit between fights (or mid-fight, if the tank has it) to fill back up. Out of a fight it refills as fast as before.',
+    'Druid and Wizard: spells hit 12% harder, so running dry sooner doesn\'t leave them behind.',
     'Campfires got a love pass: four different fire pits (a stone ring, a low pit, river stones and an old mossy pit) with livelier flames, at the crossroads, the chapel camp, Town 1 and the Wolfwood hunters\' camp, where the stew pot now hangs on three long sticks clear of the fire.',
     'Warrior: Defensive Stance is now a switch. Tap it to go between Battle Stance (you hit harder) and Defensive Stance (you take 25% less damage and hold the monsters\' attention twice as well). 3 seconds between swaps.',
     'Warrior: Shield Bash and the stance fire the moment you tap them, even mid-swing, so you choose when the stun lands.',

@@ -88,7 +88,7 @@ const saveSoul=()=>{if(soul.list.length||soul.told)store.set(KEY('soul'),{list:s
 // for the level they fell at. Bug (owner, Dec 6): a level-8 soul (773 XP) outlived a reload with ?level=7 and paid back
 // level-8 XP at level 7, where a soul holds ~485.
 const soulForget=()=>{if(!soul.list.length)return;soul.list=[];saveSoul()};
-const spellMult=()=>1+stat('int')*STATS.int*(C.intX||1); // INT: spell damage and healing per point (stats pass: WIS's share moved to mana regen). intX: a class whose INT counts extra (Shaman)
+const spellMult=()=>(1+stat('int')*STATS.int*(C.intX||1))*(C.spellX||1); // spellX: a class whose spells hit harder (mana pass: Druid, Wizard) // INT: spell damage and healing per point (stats pass: WIS's share moved to mana regen). intX: a class whose INT counts extra (Shaman)
 const petMult=()=>1+stat('int')*STATS.pet;              // INT: +3% pet damage per point, same as spells (v0.209; was 2%)
 // Pink tricks (v0.121): the trick an item does in your hands (weapons by class, named items for everyone), and the ones you're wearing.
 const trickOf=id=>{const t=TRICKS[id];return t?(t[CLS]||t.all||null):null};
@@ -111,7 +111,11 @@ const critBase=()=>CRIT.cls[CLS]!=null?CRIT.cls[CLS]:CRIT.base; // with no gear
 const critChance=()=>critBase()+stat('dex')*STATS.dex;
 // Mana back per second in a fight (stats pass, Nov 28): 1.1 at level 1 as before, then it grows as fast as your base mana
 // bar, so long high-level fights stay playable now that costs grow with level (MANA_GROW). Was 1 + level/10.
-const fightRegen=L=>C.mana?1.1*(C.mana[0]+C.mana[1]*L)/(C.mana[0]+C.mana[1]):0;
+// Mana pass (owner, Dec 20: "I don't want ... you can just go forever"; his pick D): starts at 0.7 a second and grows a little
+// slower than your mana bar (power 0.85), so nonstop casting lasts ~20-27 s at level 1 and about a minute from level 5 on,
+// instead of forever. Was 1.1 x the bar's growth.
+const MANA_REGEN={base:0.7,grow:0.85};
+const fightRegen=L=>C.mana?MANA_REGEN.base*Math.pow((C.mana[0]+C.mana[1]*L)/(C.mana[0]+C.mana[1]),MANA_REGEN.grow):0;
 // WIS: more mana regen in a fight.
 const wisRegen=()=>1+stat('wis')*STATS.wisRegen;
 const GCD=1.5, PSPEED=34;

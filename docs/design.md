@@ -199,7 +199,7 @@ Level difference is the main source of danger, like EverQuest. A mob two or more
 - **Movement:** tap the ground to walk there, or drag anywhere on the game screen to steer with a floating joystick (hidden by default, can be shown). Option: hold to move, walking toward wherever your finger presses.
 - **Global cooldown:** around 1.5 seconds, more deliberate than an action game.
 - **Danger:** aggro and pulls matter. Pulling too many mobs is the main way to die.
-- **Downtime:** sitting speeds up mana and health regen, like EverQuest's med breaks, but much shorter.
+- **Downtime:** sitting speeds up mana and health regen, like EverQuest's med breaks, but much shorter. In a fight mana trickles back slowly (mana pass, Dec 20): nonstop casting lasts ~20-27 s at level 1 and about a minute from level 5 on, so casters sit between fights.
 
 ### Controls and customization
 

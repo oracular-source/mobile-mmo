@@ -2203,3 +2203,9 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - Sound Dec 20: the crypt's own song started: 4 new instruments and 3 one-minute samples to pick from (MUS12, showcase only)
 - Desk Dec 20: a full kit of Zone 1 pinks planned: the Boar boss drops boots, the Weeping Bride legs, Brother Tallow an off-hand (KIT1); named rares come back on a 20-30 minute window instead of pure luck (RARE2); a new purple tier: only dungeon bosses' purples carry a trick, pinks are stats only (PURP1)
 - Sound Dec 20: Dungeon 1's new song (Drowned nave, 4:55, ominous, its own instruments) in the game on both floors (MUS11, his OK)
+
+## Board changelog lines moved Dec 20 (Code, mana pass)
+- **Art 1, Dec 19 17:40** **Malrec's breaths ~20% slower so they can be dodged** (MALREC11 round 3, his note).
+
+## Status: Last shipped lines moved Dec 20 (Code, mana pass)
+- Sound Dec 20: the crypt's own song (Wingbeat, 4:18, its own instruments) in the game, so every Zone 1 area has its own song; three Skeleton King fight loops drafted (MUS12, MUS13)
