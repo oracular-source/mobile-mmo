@@ -72,8 +72,8 @@ PY
 # main's, take main's + 0.001 for every ?v= tag and the start-screen text in index.html.
 # Docs (incl. status.md) are left alone: only index.html holds the real version.
 game_version() { git show "$1:index.html" 2>/dev/null | grep -o 'css/game\.css?v=[0-9.]*' | head -1 | sed 's/.*?v=//'; }
-# Godot project (GODOT1, Dec 20): godot/ and its web build godot-web/ aren't the web game, so like docs it needs no web
-# game, so like docs they need no web version bump and no browser checks.
+# Godot (GODOT1, Dec 20): godot/ and its web build godot-web/ are not the web game, so like
+# docs they need no web version bump and no browser checks.
 game_changed() { git diff --name-only "$1" "$2" | grep -v '\.md$' | grep -qv '^godot'; }
 fix_version() {
   game_changed origin/main HEAD || return 0   # docs or Godot only: no version

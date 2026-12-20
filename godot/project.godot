@@ -5,7 +5,7 @@ config_version=5
 [application]
 
 config/name="Oren's Eye (Godot pilot)"
-run/main_scene="res://main.tscn"
+run/main_scene="res://pilot/crossroads.tscn"
 config/features=PackedStringArray("4.8")
 boot_splash/bg_color=Color(0.0196, 0.0196, 0.0275, 1)
 
@@ -14,8 +14,9 @@ boot_splash/bg_color=Color(0.0196, 0.0196, 0.0275, 1)
 ; Landscape phone screen; stretch keeps the pixel art crisp at any size.
 window/size/viewport_width=1280
 window/size/viewport_height=720
-window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+; No stretching: the camera zooms in whole steps like the web game, so every game pixel is a crisp square.
+window/stretch/mode="disabled"
+window/dpi/allow_hidpi=true
 window/handheld/orientation=4
 
 [rendering]
@@ -25,4 +26,10 @@ renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 ; Pixel art: nearest-pixel, never blurred.
 textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true
 environment/defaults/default_clear_color=Color(0.0196, 0.0196, 0.0275, 1)
+
+[input_devices]
+
+; A mouse acts like a finger, so PC and phone share one set of controls.
+pointing/emulate_touch_from_mouse=true

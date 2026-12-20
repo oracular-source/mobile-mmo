@@ -1,0 +1,249 @@
+"""Export an area's look from the live web game for Godot (GODOT1 pilot), so Godot shows exactly the same pixels.
+It does not port any drawing code: it opens the real game in headless Chrome, lets it build the area the normal way
+(neighbours and borders included), then asks the game's own drawing functions to draw the whole area once into big
+pictures and saves them. 1 PNG pixel = 1 game pixel.
+
+Run from the repo root:  python3 tools/godot_export_area.py crossroads
+Writes godot/assets/<area>/: ground.png, things/*.png, things.json, light.png, glow.png, hit.png, meta.json,
+preview.png (the browser's own 1x composite) and shot_game.png (a phone screenshot of the real game, for comparison)."""
+import base64, functools, hashlib, io, json, os, shutil, sys, threading, time
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PORT = 8771
+CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
+CLS = 'warrior'  # any class; the area doesn't depend on it
+
+
+def serve():
+    class Quiet(SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    srv = ThreadingHTTPServer(('127.0.0.1', PORT), functools.partial(Quiet, directory=ROOT))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+
+# Page side: everything below runs inside the game, using the game's own functions and pictures.
+WAIT_JS = """id=>{const A=AREAS[id];if(!A||buildJob||linkJob)return false;
+  return (A.joins||[]).every(j=>j.on)}"""
+
+EXPORT_JS = r"""id=>{
+const A=AREAS[id],M=EDGE_STRIP,W=A.w*T,H=A.h*T,GW=W+2*M,GH=H+2*M,AT=AREA_TINT[A.tint];
+const url=c=>c.toDataURL('image/png').split(',')[1];
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+// Draw with the game's own functions into a canvas covering the whole area plus M pixels of edge on every side.
+const save={lx,camX,camY,VW,VH};
+const out={};
+try{
+  camX=-M;camY=-M;VW=GW;VH=GH;
+  // 1) Ground: the painted map, its mirrored edge strips (drawGround) and the neighbours' ground past joined borders (joinGround).
+  const gc=mk(GW,GH),gg=gc.getContext('2d');gg.imageSmoothingEnabled=false;lx=gg;
+  gg.setTransform(1,0,0,1,M,M);drawGround(A.world,camX,camY);joinGround(A);gg.setTransform(1,0,0,1,0,0);
+  out.ground=url(gc);
+  // 2) Things in the depth sort: every tree, edge-wood tree, building and sorted prop (A.trees, which already holds the
+  //    neighbours' trees past the borders). Each is its own picture; props are a piece of a shared sheet.
+  const seen=new Map(),imgs=[],things=[];
+  const L=A.trees.map((e,i)=>({e,i})).sort((a,b)=>a.e.y-b.e.y||a.i-b.i);
+  for(const {e,i} of L){const w=e.prop?e.w:e.tree.c.width,h=e.prop?e.h:e.tree.c.height;if(!w||!h)continue;
+    const c=mk(w,h),g=c.getContext('2d');g.imageSmoothingEnabled=false;
+    if(e.prop)g.drawImage(e.tree.c,e.sx,e.sy,w,h,0,0,w,h);else g.drawImage(e.tree.c,0,0);
+    const d=url(c);let k=seen.get(d);if(k===undefined){k=imgs.length;seen.set(d,k);imgs.push(d)}
+    const o=e.obj||null;
+    things.push({img:k,x:e.px+M,y:e.py+M,sort_y:e.y+M,order:i,kind:o?o.kind:(e.prop?'prop':'tree'),
+      prop:!!e.prop,box:[e.b[0]+M,e.b[1]+M,e.b[2]+M,e.b[3]+M],
+      live:!!(e.eye||o&&(o.swing||o.kind==='stable')),fades:e.prop?!e.still:!(o&&o.up)})}
+  out.imgs=imgs;out.things=things;
+  // 3) Darkness exactly as renderFrame builds it: the night colour at 1-amb, the border fades (blendEdges), then the baked
+  //    light map (and the neighbours' across the borders) rubbed out of it. Uses the game's own dark canvas for a moment.
+  const dw0=dark.width,dh0=dark.height;dark.width=GW;dark.height=GH;
+  dg.globalCompositeOperation='source-over';dg.clearRect(0,0,GW,GH);dg.fillStyle='rgba('+AT.col+','+(1-AT.amb)+')';dg.fillRect(0,0,GW,GH);
+  if(A.blend)blendEdges(A,AT,-M,-M,GW,GH);
+  dg.globalCompositeOperation='destination-out';drawLightMap(dg,A.lmCut,-M,-M,GW,GH,0,0);joinLight(A,'lmCut',dg,-M,-M,GW,GH,0,0);
+  dg.globalCompositeOperation='source-over';
+  const lc=mk(GW,GH);lc.getContext('2d').drawImage(dark,0,0);out.light=url(lc);
+  dark.width=dw0;dark.height=dh0;
+  // 4) Firelight (added with 'lighter'): the baked glow map and the neighbours'.
+  const fc=mk(GW,GH),fg=fc.getContext('2d');fg.globalCompositeOperation='lighter';
+  drawLightMap(fg,A.lmGlow,-M,-M,GW,GH,-M,-M);joinLight(A,'lmGlow',fg,-M,-M,GW,GH,-M,-M);out.glow=url(fc);
+  // 5) Preview: ground, things in sort order, darkness over, firelight added, then the flames (as drawGlows draws them now).
+  const pc=mk(GW,GH),pg=pc.getContext('2d');pg.imageSmoothingEnabled=false;pg.drawImage(gc,0,0);
+  for(const {e} of L){if(e.prop)pg.drawImage(e.tree.c,e.sx,e.sy,e.w,e.h,e.px+M,e.py+M,e.w,e.h);else pg.drawImage(e.tree.c,e.px+M,e.py+M)}
+  pg.drawImage(lc,0,0);pg.globalCompositeOperation='lighter';pg.drawImage(fc,0,0);pg.globalCompositeOperation='source-over';
+  lx=pg;pg.setTransform(1,0,0,1,M,M);A.flames.forEach(f=>{try{glowFlame(f)}catch(err){}});pg.setTransform(1,0,0,1,0,0);
+  out.preview=url(pc);
+  // 6) Collision: the fine hit grid blocked() reads (1 = solid), as a picture, one pixel per cell.
+  const mp=A.map,C=mp.hitCell||HIT_CELL,hw=mp.hitW,hh=mp.hit.length/hw,hc=mk(hw,hh),hg=hc.getContext('2d'),hi=hg.createImageData(hw,hh);
+  for(let k=0;k<mp.hit.length;k++){const v=mp.hit[k]===1?0:255;hi.data[k*4]=hi.data[k*4+1]=hi.data[k*4+2]=v;hi.data[k*4+3]=255}
+  hg.putImageData(hi,0,0);out.hit=url(hc);out.hitCell=C;out.hitW=hw;out.hitH=hh;
+}finally{lx=save.lx;camX=save.camX;camY=save.camY;VW=save.VW;VH=save.VH}
+// Data
+out.meta={tile:T,margin:M,map_w_px:W,map_h_px:H,w_tiles:A.w,h_tiles:A.h,
+  walk:A.map.map(r=>r.map(v=>v===0?'1':'0').join('')),
+  start:[A.start.x+M,A.start.y+M],start_map:[A.start.x,A.start.y],
+  tint_name:A.tint,tint:AT,blend:A.blend||[],
+  lights:A.lights.map(l=>({x:l.x+M,y:l.y+M,r:l.r,w:l.w||0,c:l.c||0})),
+  flames:A.flames.map(f=>({x:f.x+M,y:f.y+M,sort_y:f.by+M,big:f.big?1:0,tiny:f.tiny?1:0,lamp:f.lamp?1:0,camp:f.camp?1:0,hidden:!!f.hid,kind:f.k||''})),
+  fogs:A.fogs.map(z=>({x:z.x+M,y:z.y+M,w:z.w,h:z.h})),
+  critters:(A.critDefs||[]).map(c=>({kind:c.kind,x:c.x+M,y:c.y+M,n:c.n})),
+  exits:A.exits.map(e=>({name:e.name,tx:e.tx,ty:e.ty,to:e.to})),
+  joins:(A.joins||[]).map(j=>({side:j.side,to:j.to,dx:j.dx,dy:j.dy})),
+  zoom:{S:S,dpr:dpr,zoomNormal:zoomNormal(),canvas:[cv.width,cv.height],view_game_px:[VW,VH]}};
+return out}"""
+
+
+def b64img(s):
+    return Image.open(io.BytesIO(base64.b64decode(s))).convert('RGBA')
+
+
+def main(area):
+    out = os.path.join(ROOT, 'godot', 'assets', area)
+    if os.path.isdir(os.path.join(out, 'things')):
+        shutil.rmtree(os.path.join(out, 'things'))  # re-runnable: old thing pictures never linger
+    os.makedirs(os.path.join(out, 'things'), exist_ok=True)
+    srv = serve()
+    url = 'http://127.0.0.1:%d/' % PORT
+    errors = []
+    try:
+        with sync_playwright() as p:
+            b = p.chromium.launch(executable_path=CHROME)
+            ctx = b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=3, is_mobile=True, has_touch=True)
+            ctx.add_init_script("try{localStorage.setItem('ashfen-class',JSON.stringify(%s))}catch(e){}" % json.dumps(CLS))
+            pg = ctx.new_page()
+            pg.on('pageerror', lambda e: errors.append(str(e)))
+            pg.goto(url + 'index.html?debug&film&area=' + area, wait_until='load')
+            pg.wait_for_function('window.__game', timeout=20000)
+            pg.evaluate('startGame()')
+            # Let the game build the area and its neighbours on its own (joined borders need both sides built).
+            t0 = time.time()
+            while not pg.evaluate(WAIT_JS, area):
+                if time.time() - t0 > 60:
+                    print('neighbours not joined after 60 s; building them now')
+                    pg.evaluate("id=>{(AREAS[id].joins||[]).forEach(j=>buildArea(j.to))}", area)
+                    pg.wait_for_function('id=>(AREAS[id].joins||[]).every(j=>j.on)', arg=area, timeout=20000)
+                    break
+                time.sleep(0.5)
+            time.sleep(2)
+            # A phone screenshot of the real game at the start spot (mobs cleared so the scenery shows).
+            pg.evaluate("()=>{mobs.forEach(m=>{m.dead=1});mobs.length=0}")
+            time.sleep(1.5)
+            pg.screenshot(path=os.path.join(out, 'shot_game.png'))
+            cam = pg.evaluate('()=>({camX,camY,S,dpr,VW,VH,px:player.x,py:player.y,zk:zoomK})')
+            r = pg.evaluate(EXPORT_JS, area)
+            b.close()
+    finally:
+        srv.shutdown()
+
+    M = r['meta']['margin']
+    b64img(r['ground']).save(os.path.join(out, 'ground.png'))
+    b64img(r['light']).save(os.path.join(out, 'light.png'))
+    # Firelight: keep it as an additive picture (RGB already multiplied by its strength, black = nothing added).
+    g = b64img(r['glow'])
+    raw = g.tobytes()
+    buf = bytearray(len(raw) // 4 * 3)
+    for i in range(len(raw) // 4):
+        a = raw[i * 4 + 3]
+        if a:
+            buf[i * 3] = (raw[i * 4] * a + 127) // 255
+            buf[i * 3 + 1] = (raw[i * 4 + 1] * a + 127) // 255
+            buf[i * 3 + 2] = (raw[i * 4 + 2] * a + 127) // 255
+    Image.frombytes('RGB', g.size, bytes(buf)).save(os.path.join(out, 'glow.png'))
+    b64img(r['preview']).save(os.path.join(out, 'preview.png'))
+    b64img(r['hit']).convert('L').save(os.path.join(out, 'hit.png'))
+
+    # Thing pictures: trimmed to their drawn pixels, named by content so the same picture is one file.
+    names, offs, sizes = [], [], []
+    for s in r['imgs']:
+        im = b64img(s)
+        bb = im.getchannel('A').getbbox()
+        if not bb:
+            names.append(None); offs.append((0, 0)); sizes.append((0, 0)); continue
+        im = im.crop(bb)
+        h = hashlib.sha1(im.tobytes() + bytes(str(im.size), 'ascii')).hexdigest()[:12]
+        n = 'things/%s.png' % h
+        im.save(os.path.join(out, n))
+        names.append(n); offs.append(bb[:2]); sizes.append(im.size)
+    things = []
+    GW, GH = r['meta']['map_w_px'] + 2 * M, r['meta']['map_h_px'] + 2 * M
+    used = set()
+    for t in r['things']:
+        n = names[t['img']]
+        if not n: continue
+        ox, oy = offs[t['img']]
+        w, h = sizes[t['img']]
+        x, y = t['x'] + ox, t['y'] + oy
+        if x >= GW or y >= GH or x + w <= 0 or y + h <= 0: continue  # wholly outside the picture: the camera never sees it
+        used.add(n)
+        things.append({'img': n, 'x': x, 'y': y, 'sort_y': t['sort_y'], 'kind': t['kind'],
+                       'fades': t['fades'], 'live': t['live'], 'box': t['box']})
+    for n in set(x for x in names if x) - used:
+        os.remove(os.path.join(out, n))
+    with open(os.path.join(out, 'things.json'), 'w') as f:
+        f.write('[\n' + ',\n'.join(json.dumps(t, separators=(',', ':')) for t in things) + '\n]\n')
+
+    m = r['meta']
+    tint = m['tint']
+    meta = {
+        'area': area, 'tile': m['tile'], 'map_w_px': m['map_w_px'], 'map_h_px': m['map_h_px'],
+        'w_tiles': m['w_tiles'], 'h_tiles': m['h_tiles'],
+        'origin': [M, M],
+        'ground_size': [m['map_w_px'] + 2 * M, m['map_h_px'] + 2 * M],
+        'walk': m['walk'],
+        'hit': {'img': 'hit.png', 'cell_px': r['hitCell'], 'w': r['hitW'], 'h': r['hitH'],
+                'note': 'black = solid. One pixel per collision cell of cell_px game pixels, map space (no margin: cell (0,0) = origin). This is what the game\'s blocked() reads; walk is only the coarse tile map.'},
+        'start': m['start'], 'start_map_px': m['start_map'],
+        'tint': tint, 'tint_name': m['tint_name'], 'blend': m['blend'],
+        'light_composite': (
+            'Draw order, all at 1 game px = 1 px: ground.png; then things (and the player and mobs) sorted by sort_y; then '
+            'light.png over everything with NORMAL alpha blending (out = scene*(1-a) + rgb*a); then glow.png with ADDITIVE '
+            'blending (out += glow.rgb; it is already multiplied by its strength, black adds nothing); then the flames. '
+            'light.png already contains the ambient tint (rgb = tint.col, alpha = 1 - tint.amb in the open dark), the border fades '
+            'toward the neighbours\' tints (blend) and every fixed light cut out of it, so do not add the tint again. '
+            'Moving lights (spell glows, mobs that carry light) are not in it: in the game each is a radial stamp that cuts the '
+            'darkness by min(1, v*v*0.9/(1-amb)) and adds warm (255,150,60) at alpha v*v*w/255, v = max(0, 1 - hypot(dx, dy*1.15)/r).'),
+        'flicker': (
+            'Every frame fl = 1 + 0.04*sin(9t) + 0.02*sin(23t) (t in seconds). For each light in lights with w > 0, when '
+            'a = (fl - 0.95)*3 > 0, add (additively) a warm stamp of radius rr = max(6, round(r*0.45)) centred on (x, y): '
+            'colour (255,150,60), alpha a*w/255 * v*v, v = max(0, 1 - hypot(dx, dy*1.15)/rr). The baked light itself does not flicker.'),
+        'lights': m['lights'],
+        'flames': m['flames'],
+        'flames_note': ('Flames are drawn after the light, unlit, animated (world.js glowFlame / flame): tiny = 1x2 px candle '
+                        '#ffb347 with a #ffe9a8 top pixel, flickering 6 fps; lamp = a 2x3 px #ffd27a/#ffb347 at (x+4, y-4); otherwise '
+                        'the flame() sprite (big for campfires and braziers). hidden = behind a tree crown, never drawn. sort_y: '
+                        'a character whose feet are south of it (y > sort_y) and overlaps it covers the flame.'),
+        'fogs': m['fogs'],
+        'fogs_note': ('Live mist (area.js drawAreaFog): per fog rect, round(w*h/2600)+2 blobs 96x48, radial white-green '
+                      'rgba(190,210,205,0.55 -> 0) squashed to half height, at alpha 0.22, drifting sideways 18 px on a slow sine. '
+                      'Drawn on the ground under the things. Not in ground.png.'),
+        'critters': m['critters'],
+        'exits': m['exits'], 'joins': m['joins'],
+        'sort_rule': ('Things and characters are drawn north to south by their sort y (a thing: sort_y; a character: its feet y). '
+                      'Ties: characters first, then things, so a player at exactly sort_y is drawn behind the thing. So the player is '
+                      'behind a thing when player_feet_y <= sort_y. things.json is already in draw order (sort_y, then the game\'s list order).'),
+        'fade_rule': ('A thing with fades=true turns 40% opaque while the player (or their target) stands behind it: '
+                      'feet y < sort_y, x within box[0]-6..box[2]+6, feet y > box[1]+4 and feet y - 14 < box[3]. It eases each frame '
+                      'toward the goal by 1 - 0.8^(dt*60).'),
+        'camera_zoom_default': m['zoom']['zoomNormal'],
+        'camera_zoom_note': ('Screen DEVICE pixels per game pixel at Normal zoom = max(2, ceil(min(canvas_w, canvas_h) / 210) - 1), '
+                             'canvas = CSS size * min(3, devicePixelRatio). Measured here on a 390x844 CSS phone at dpr 3: canvas %s, '
+                             'S = %s device px per game px, view %s game px. The player can zoom one step closer or further.'
+                             % (m['zoom']['canvas'], m['zoom']['S'], m['zoom']['view_game_px'])),
+        'notes': [
+            'All positions are in ground.png pixel space (top-left = 0,0); add origin to map pixels to get there.',
+            'ground.png includes %d px of edge past every map side: the game\'s mirrored edge strips plus the neighbours\' real ground past joined borders.' % M,
+            'things include the edge woods and the neighbours\' trees past joined borders (Wolfwood north, graveyard west). Their crowns can reach past ground.png; positions may be negative.',
+            'live=true things animate in the game (a swinging bell, stable horses, the orb eye); they are exported as their still picture.',
+            'Not in these files (drawn live in the game): critters (moths, crows, frogs, owl), fog, flames, mobs, NPCs, the creek wading effect.',
+            'The game draws the light maps (2x2 px cells) with smoothing; light.png/glow.png are those maps as Chrome draws them at this alignment, so they can differ from a moving camera by at most a rounding step.',
+        ],
+        'game_camera_at_shot': cam,
+    }
+    with open(os.path.join(out, 'meta.json'), 'w') as f:
+        json.dump(meta, f, indent=1)
+    print('things: %d placed, %d pictures' % (len(things), len(used)))
+    print('errors:', errors[:10])
+
+
+if __name__ == '__main__':
+    main(sys.argv[1] if len(sys.argv) > 1 else 'crossroads')
