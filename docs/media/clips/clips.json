@@ -24880,6 +24880,8 @@
   "tag": "draft",
   "lane": "art2",
   "file": "v0.829-boar1-cavehill.gif",
+ "answered": true,
+ "reply": "Owner Dec 20 01:29-01:51: no glowing eyes; the rock round the mouth reads like cobblestone, wants boulders (love pass). 38 yes, BUT this cave turned out to be the crypt's back way out, so the boar cave can't go here: see 44. 39: no eyes.",
   "title": "BOAR1: the closed cave in Wolfwood's west hillside (today)",
   "note": "The cave with the glowing eyes. My pick for the boar cave's way in, since the north-west one is Greyfang's den (you picked a walk-in den with a chest there).",
   "ask": [
@@ -24902,6 +24904,8 @@
   "tag": "draft",
   "lane": "art2",
   "file": "v0.829-boar1-cavegnaw.gif",
+ "answered": true,
+ "reply": "Owner Dec 20 01:51: 40 no picture, 'take a pass'; 41 C; 42 dark, no glow caps, only light seeping in from the mouth, darker at the back (maybe a light source later); 43 yes.",
   "title": "BOAR1: Gnawbone's den (today), the size to come in under",
   "note": "The boar room is one room a bit smaller than this, drawn as pictures (not the code-drawn cave walls).",
   "ask": [
@@ -24975,5 +24979,18 @@
   "ask": [
    "34. (asked again) The whole cult in the chapel: anything off? Two soft spots I know of: (a) Tallow's Ember Brand still uses his old side picture (watch the start of this clip); (b) the chanter's censer can hang about 4 px into you when he stands still beside you (you passed his clip). My pick: fix (a) now, leave (b), since 4 px is hard to notice in play. Fix both / fix (a) only / leave both?"
   ]
- }
+ },
+{
+ "file": "v0.834-boar1-spots.gif",
+ "title": "BOAR1: where the boar cave goes (Wolfwood map)",
+ "version": "v0.834",
+ "date": "2026-12-20",
+ "tag": "draft",
+ "lane": "art2",
+ "note": "Correction to question 38: the west hillside cave (red box) isn't closed, it's the crypt's back way out (the crypt tunnel comes up there), so the boar cave can't use it. It still gets your note: no eyes, real boulders. Greyfang's den comes out (your call), which frees the north.",
+ "ask": [
+  "44. Where does the boar cave go? A (yellow): where Greyfang's den is now, north of the dead giant, past the level 11 packs; B (blue): tucked in the far north-east corner behind the level 11 packs past the chapel road, a short worn path off the road. Recommendation: B: it's tucked away, you go looking for it, and it's past the hardest packs.",
+  "45. With the den gone, does spot A get anything new, or just trees and the hunter's things already on Greyfang's trail? Recommendation: just trees; the hunter's remains and Greyfang's prints stay."
+ ]
+}
 ]
