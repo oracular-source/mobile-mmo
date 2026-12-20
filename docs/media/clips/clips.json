@@ -23874,5 +23874,55 @@
   "tag": "fix",
   "lane": "code",
   "note": "Walk east into the cross headstone, then push north while still leaning into it: you slide round it instead of sticking. Before, the game only tried to nudge you toward the stone itself."
+ },
+ {
+  "version": "v0.792",
+  "date": "2026-12-19",
+  "lane": "art2",
+  "tag": "Trees: crossroads pilot",
+  "file": "v0.792-tree1-set.gif",
+  "title": "DRAFT: the new tree set, every kind in three sizes",
+  "note": "The whole set as pixel pictures (drawn as pictures now, so they carry over to Godot as they are). Top: oak, birch, poplar. Bottom: fir, spruce, Scots pine, dead fir. Small, medium, large of each. Most are now 65 to 100 px tall; today's were about 40 to 50, barely taller than a rider. Crowns are bunches of leaf clumps lit from the upper left with darker undersides, trunks with root swells, bark and moss. Each size has 4 variants and the game still tints each tree a touch warmer or cooler, so no two neighbours match. 2x bigger.",
+  "ask": [
+   "13. Sizes: most trees now 2.5 to 4 times a rider's height. About right, taller, or a bit shorter? Recommendation: about right.",
+   "14. Any kind you don't like the look of (oak, birch, poplar, fir, spruce, pine, dead fir)? Recommendation: all keep; the small spruce is the weakest."
+  ]
+ },
+ {
+  "version": "v0.792",
+  "date": "2026-12-19",
+  "lane": "art2",
+  "tag": "Trees: crossroads pilot",
+  "file": "v0.792-tree1-ta.gif",
+  "title": "DRAFT: new trees, the wood east of the north road (on a horse)",
+  "note": "Riding past the wood beside the north road, flipping between today and the new trees. Taller oaks and birches with real clumps of leaves, so a rider no longer looks tree-height. The tree you ride behind still fades so you can see yourself, and trunks still block where they did (same spot, same hitbox). True game light, nothing brightened. Draft only, crossroads only.",
+  "ask": [
+   "15. Put the new trees live in the crossroads as they are? Recommendation: yes.",
+   "16. The new crowns are a touch lighter than today's near-black trees, so the clumps read. Keep, or one step darker? Recommendation: keep."
+  ]
+ },
+ {
+  "version": "v0.792",
+  "date": "2026-12-19",
+  "lane": "art2",
+  "tag": "Trees: crossroads pilot",
+  "file": "v0.792-tree1-tb.gif",
+  "title": "DRAFT: new trees, the north road and the creek",
+  "note": "The north road over the creek, where the leafy trees turn into Wolfwood's firs, spruces and pines. Flips today and new. The firs droop in tiers, the spruces are narrow dark spires, the Scots pines have tall bare orange trunks with flat pads of needles at the top. True game light. Draft only.",
+  "ask": [
+   "17. The spruces are darker and bluer than the rest on purpose. Keep, or a step lighter? Recommendation: keep."
+  ]
+ },
+ {
+  "version": "v0.792",
+  "date": "2026-12-19",
+  "lane": "art2",
+  "tag": "Trees: crossroads pilot",
+  "file": "v0.792-tree1-tc.gif",
+  "title": "DRAFT: new trees, the west road by the wagon",
+  "note": "The west road toward the graveyard by the broken wagon: birch stands and oaks, today and new. The owl over the crossing now sits a little low inside its birch's crown; I'll lift it when this goes live. True game light. Draft only.",
+  "ask": [
+   "18. Next area after the crossroads: Wolfwood (with the rusty needle clumps under the pines), then the graveyard? Recommendation: yes, Wolfwood next."
+  ]
  }
 ]
