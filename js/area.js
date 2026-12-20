@@ -813,7 +813,20 @@ function mixHex(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16)
 function shiftCol(hex,d){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map((v,i)=>Math.max(0,Math.min(255,v+d[i]+(d[i]&&v>60?Math.round(d[i]*(v-60)/120):0))));
   return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
 function pickByWeight(list,r){for(const [k,w] of list){if(r<w)return k;r-=w}return list[list.length-1][0]}
+// TREE1 (Art 2 DRAFT, Dec 19): the new trees, drawn as pixel pictures in tools/trees2/ (js/data/trees2.js): taller, in a range
+// of sizes, crowns of lit clumps. Only with ?trees2, only in the crossroads (the pilot) until the owner passes it.
+const TREES2_ON=typeof location!=='undefined'&&/[?&]trees2\b(?!=0)/.test(location.search)&&typeof TREES2!=='undefined';
+const TREES2_AREAS={crossroads:1};
+let T2_NOW=false; // set by pickTree for the area being built, read by treeImg
+function tree2Img(kind,size,shade,v){
+  const key=kind+'|'+size+'|'+v,D=TREES2.pics[key];if(!D)return null;
+  const ck='t2|'+key+'|'+shade;if(TREE_IMGS[ck])return TREE_IMGS[ck];
+  const pal={},P=TREES2.pal[kind];for(const k in P)pal[k]='abcdefg'.indexOf(k)>=0?shiftCol(P[k],SHADE[shade]):P[k]; // the shade shifts touch only the leaves
+  const c=document.createElement('canvas');c.width=D.w;c.height=D.h;const g=c.getContext('2d');
+  D.rows.forEach((r,y)=>{let x=0;r.replace(/(\d*)(.)/g,(m,n,ch)=>{const k=n?+n:1;if(ch!=='.'){g.fillStyle=pal[ch];g.fillRect(x,y,k,1)}x+=k;return ''})});
+  return TREE_IMGS[ck]={c:c,ox:D.ox,oy:D.oy,box:[0,0,D.w-1,D.h-1],sh:D.sh,shx:0}}
 function pickTree(A,n,tx,ty){
+  T2_NOW=TREES2_ON&&!!TREES2_AREAS[A.id];
   // Stands: neighbouring trees mostly share a kind (cells about 5 tiles across, edges wobbled), with one tree in four mixed in.
   const cx=Math.floor((tx+ah(ty,0,71)*3)/5),cy=Math.floor((ty+ah(tx,0,72)*3)/5),stand=ah(tx,ty,73)<0.75?ah(cx,cy,70):ah(tx,ty,74);
   const sz=ah(tx,ty,31),size=sz<0.14?0:sz>0.88?2:1,hr=ah(tx,ty,32),shade=hr<0.58?0:hr<0.77?1:hr<0.9?2:3,v=Math.floor(ah(tx,ty,33)*4);
@@ -837,6 +850,7 @@ function boxGrow(b,x,y,w,h,W,H){if(w<=0||h<=0)return;const a=Math.max(0,Math.flo
   if(a>c||d>e)return;if(a<b[0])b[0]=a;if(d<b[1])b[1]=d;if(c>b[2])b[2]=c;if(e>b[3])b[3]=e}
 function treeImg(kind,sp,size,shade,v){
   sp=sp||'';size=size===undefined?1:size;shade=shade||0;v=v||0;
+  if(T2_NOW&&(kind==='live'||kind==='fir')){const im=tree2Img(sp||'fir',size,shade,v);if(im)return im} // TREE1 draft
   const key=[kind,sp,size,shade,v].join('|');if(TREE_IMGS[key])return TREE_IMGS[key];
   const [w,h,ox,oy]=TREE_BOX[kind==='fir'?'live':kind],c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
   const bb=[w,h,-1,-1],R=(x,y,ww,hh,col)=>{g.fillStyle=col;g.fillRect(x,y,ww,hh);boxGrow(bb,x,y,ww,hh,w,h)},r=(v+0.5)/4;
