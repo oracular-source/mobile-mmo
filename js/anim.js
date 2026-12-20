@@ -320,7 +320,20 @@ function flipDraw(f,mode){let acc=0,i=0;const D=f.D,T=D.t;for(;i<T.length-1;i++)
   if((f.lie&&last?f.lie:false)!==mode)return;
   const a=!last||D.stay?1:D.fade?Math.max(0,Math.min(1,1-(e-T[i]-(D.hold||0))/D.fade)):Math.max(0,1-e/T[i]);
   if(f.sr){lx.globalAlpha=f.fl?a*Math.max(0,1-f.t/f.life):a;shadow(f.x,f.sy,f.sr)} // its shadow stays under it (a wisp's goes as it does)
-  lx.globalAlpha=a*(D.f[i].a===undefined?1:D.f[i].a)*(mode==='up'&&f.ua!=null?f.ua:1);drawPose(D.f[i],f.x,f.y,f.dir,f.iw);lx.globalAlpha=1}
+  if(mode==='up'&&f.ua!=null&&f.ua<0.99){flipWindow(f,D.f[i],a);return}
+  lx.globalAlpha=a*(D.f[i].a===undefined?1:D.f[i].a);drawPose(D.f[i],f.x,f.y,f.dir,f.iw);lx.globalAlpha=1}
+// The fallen bell with a see-through window where you stand behind it (owner, Dec 19 23:16: fading the whole thing "makes
+// you feel like it's not there": only the part you'd be walking past and under, a little below that). The bell is drawn
+// into a small picture, an oval round your body (and your target's) is cut down to 40% there, edges stepped in whole
+// pixels, then it's laid on. f.ua (0.4..1) eases the cut in and out. Only source-over and destination-out (FPS2's rule).
+const BELL_WIN={rx:9,top:22,bot:4};
+let bellWinC=null;
+function flipWindow(f,P,a){const im=P.im,W=im.w,H=im.h;if(!bellWinC||bellWinC.width<W||bellWinC.height<H){bellWinC=document.createElement('canvas');bellWinC.width=Math.max(W,64);bellWinC.height=Math.max(H,64)}
+  const g=bellWinC.getContext('2d');g.clearRect(0,0,bellWinC.width,bellWinC.height);g.drawImage(im.c,0,0);
+  const x0=Math.round(f.x)-P.ax,y0=Math.round(f.y)-H+(P.by||0),B=BELL_WIN;g.globalCompositeOperation='destination-out';g.globalAlpha=1-f.ua;g.fillStyle='#000';
+  [player,player.target].forEach(o=>{if(!o||o.dead)return;const cx=Math.round(o.x)-x0,top=Math.round(o.y)-B.top-y0,bot=Math.round(o.y)+B.bot-y0,cy=(top+bot)/2,ry=(bot-top)/2;
+    for(let y=top;y<=bot;y++){const k=1-Math.pow((y-cy)/ry,2);if(k<=0)continue;const hw=Math.round(B.rx*Math.sqrt(k));g.fillRect(cx-hw,y,hw*2+1,1)}});
+  g.globalCompositeOperation='source-over';g.globalAlpha=1;lx.globalAlpha=a*(P.a===undefined?1:P.a);lx.drawImage(bellWinC,0,0,W,H,x0,y0,W,H);lx.globalAlpha=1}
 // Every frame (from render, in the world's camera, before the lighting): slashes and sinking bodies, which should sit in
 // the room's light like the mobs do.
 function fxDraw(){

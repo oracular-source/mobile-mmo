@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 19',items:[
+    'Dungeon 1: behind the Bellringer\'s fallen bell only the part round you goes see-through; the knocked-over candlesticks by Brother Iris\'s altar and the moths in his room are gone.',
     'Wolfwood is a pine wood now: tall Scots pines with orange trunks, big drooping firs and dark spruces, rusty fallen needles and pine cones under them.',
     'The Sunken Graveyard\'s bare trees are old gnarled dead oaks, each one different, some hollow, with broken snags and stumps among them; its living trees round the edge are new too.',
     'Dungeon 1: Brother Iris now sits right in the middle of his altar, and the Bellringer\'s fallen bell fades see-through when you step behind it.',

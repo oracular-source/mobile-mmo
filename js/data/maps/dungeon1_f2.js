@@ -152,8 +152,7 @@ spawn great_wisp 15 26 20 group=east
 # candlesticks flank the altar. The pole censer that stood on the carpet's line is gone.
 obj altar 15 3
 obj carpet 16 5
-obj candlestick 14 3
-obj candlestick 19 3
+# (Dec 19 23:16, owner: the two candlesticks lying by the altar didn't read; removed)
 # v0.140 (owner, Nov 27): the way out. After the finale the floor behind the altar splits and stairs rise up to daylight.
 # The altar, Malrec and his deacons sit one row further south than before so the stairs have their own two rows.
 outstairs 16 1
@@ -176,8 +175,7 @@ finale 8 1 25 12 ring=0
 critter bat 16.5 36 2
 critter moth 6.3 17 1
 critter moth 27.3 27 1
-critter moth 12.3 3 2
-critter moth 21.3 9 2
+# (owner, Dec 19 23:16: no moths at Brother Iris's candles; removed from his sanctum)
 fog 13 19 8 6
 fog 9 2 16 8
 label 16 47 3b. Cistern (drowned dead)
