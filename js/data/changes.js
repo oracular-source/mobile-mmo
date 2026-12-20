@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 20',items:[
+    'The way up to the Ruined Chapel opens up: fewer pines along the road, dead oaks among them, a cult camp by the fire below the wall and more packs on the way, easiest first. Brother Tallow now leads a rite at the Ring of Ash.',
     'You can delete a character to start that class over: pick it on the start screen and tap Delete under Play, then tap again to confirm. Only that class is wiped; your bank and settings stay.',
     'The Skeleton King has his own fight music: a fast, tense loop with bat-wing flutters that kicks in when he comes for you, and the crypt\'s song comes back after.',
     'Brother Tallow\'s Ember Brand now plays from every side he faces, and the fen chanter stops a step further off so his swinging censer no longer hangs into you.',

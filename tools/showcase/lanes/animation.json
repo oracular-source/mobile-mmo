@@ -3,47 +3,25 @@
  "title": "Art lane",
  "clips": [
   {
-   "version": "v0.849",
+   "version": "v0.850",
    "date": "2026-12-20",
    "lane": "animation",
-   "tag": "draft",
-   "file": "v0.849-chapel1-r2-after.png",
-   "title": "DRAFT round 2: the Ruined Chapel from above, on your notes",
-   "note": "Bottom left and bottom right shed: the solid pine rows along the Wolfwood border are clumps now (Wolfwood's side matched one for one), and the closed wood past the south edge thins out with dead oaks, so the path is clear from the border to the camp. The wall on the west path thinned the same way (your B). The camp stays. Brother Tallow left the top-left corner for the Ring of Ash.",
+   "tag": "live",
+   "file": "v0.850-chapel1-live.png",
+   "title": "IN GAME: the Ruined Chapel, the new way in",
+   "note": "Your round 2, shipped: trees shed, the closed wood thinned west and south with dead oaks, 11 packs on the way climbing green to red, Brother Tallow at the Ring of Ash."
+  },
+  {
+   "version": "v0.850",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "live",
+   "file": "v0.850-chapel1-camp-live.png",
+   "title": "IN GAME: the cult camp, no logging gear",
+   "note": "Your note: they're not loggers. Just the fire, their hand cart and two bedrolls. 2x, true light.",
    "ask": [
-    "44. Enough opened up now, or shed even more (I can take the closed wood thinner, or open the corners too)? My pick: this, then judge it walking in the game."
+    "46. (still open) The rite: Tallow and the two chanters chant round the ash circle until you pull them, then fight. Build it? My pick: yes. Today they just stand there."
    ]
-  },
-  {
-   "version": "v0.849",
-   "date": "2026-12-20",
-   "lane": "animation",
-   "tag": "draft",
-   "file": "v0.849-chapel1-r2-levels.png",
-   "title": "DRAFT round 2: every pack, coloured by level",
-   "note": "Green 10-11, yellow 12, orange 13, red 14. The way in is all green: a new low pair in the opened south-west, two lone wanderers south-east, the camp of three, the shrine pair, two pairs up the west path. Inside, the west side drops a level (11-12, plus a low pack where Tallow stood); orange through the middle; Tallow (13) leads the rite at the Ring of Ash with two chanters at the circle and a zealot guarding; red only at the top and far east. 8 packs on the way to the gate before, now 11.",
-   "ask": [
-    "45. Does the climb feel right: green on the way in and the west side, red only deep in the north and east? My pick: yes.",
-    "46. The rite: Tallow and the two chanters stand round the ash circle chanting (the chanters' own chant, his candle-crown glow) until you pull them, then fight. Build it like that? My pick: yes."
-   ]
-  },
-  {
-   "version": "v0.849",
-   "date": "2026-12-20",
-   "lane": "animation",
-   "tag": "draft",
-   "file": "v0.849-chapel1-r2-west.png",
-   "title": "DRAFT round 2: your screenshot spot, today (top) and round 2 (bottom)",
-   "note": "The closed wood past the west edge is a third as thick now, with dead oaks in it, so the west path has woods beside it, not a wall. 2x."
-  },
-  {
-   "version": "v0.849",
-   "date": "2026-12-20",
-   "lane": "animation",
-   "tag": "draft",
-   "file": "v0.849-chapel1-r2-camp.png",
-   "title": "DRAFT round 2: the way in by the camp, today (top) and round 2 (bottom)",
-   "note": "The pines that covered the path south of the camp are gone; you can see the road from the Wolfwood border to the fire. 2x."
   },
   {
    "version": "v0.838",

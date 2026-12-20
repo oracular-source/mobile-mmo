@@ -17,9 +17,9 @@ MAPS.wolfwood = {
   // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)
   edge: [['north',39,40,'road',[[0,0],[5,0],[14,-7]]],['south',55,57,'road']],
   tiles: [
-    'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFnfnFnnvn::nnnnfFnFFFFFFFFFFFFFFFF',
-    'FFFFFFFFFfFFFFFFFFFFFFFFFnFFFFFFFFfnnFn::nnnFFFFFFnfnFFFFFFFFFFF',
-    'FFFfnFFFFnvFFFFFFFnFFFFFOnnFnnFOFFfFnnF::nnFFFFFFFFFnFnFFFFFFFFF',
+    'FFFFFFFFFFFFFFvnnvnnvnnvnnvnntnnfnnnnvn::nnnnfnnnnvnnFFnvtnFFFFF',
+    'FFFFFFFFFfFFFFnnvtnvnnvnnFFnvnnvFnfntvn::nntnFFnnvnfnnFvnnvFFFFF',
+    'FFFfnFFFFnvFFFFvnnnnnvnnOFFFnnvOFFfnnnn::nnnnvFnvtnvnnnntvFFFFFF',
     'FFFnnnnFnnFvvFnvvvvvvnFOnnnnnnnnOnnFnnn::nnnnnFFFFfnnnnnnnFFFFFF',
     'FFFnnnnfnFnvnnvFFvFvvFvnnnnnnnnnnnFFnnn::nnnnnnfFFFFnnnnnnfFFFFF',
     'FFFnnFFFFnvnvnvvFnFnFFnnnnnnnnnnnnnnnFn::nnnnnnfnFFFFnnnnFFFnFFF',
