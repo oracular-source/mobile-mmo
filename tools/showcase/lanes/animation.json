@@ -3,6 +3,54 @@
  "title": "Art lane",
  "clips": [
   {
+   "version": "v0.860",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "draft",
+   "file": "v0.860-fire-old.gif",
+   "title": "DRAFT (for comparison): the campfire as it is today (crossroads)",
+   "note": "For comparison: six grey stones, two logs and a 5-pixel flame. True light, 4x."
+  },
+  {
+   "version": "v0.860",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "draft",
+   "file": "v0.860-fire-a.gif",
+   "title": "DRAFT: campfire A, the stone ring",
+   "note": "Eight field stones of mixed size with gaps (the back ones catch the fire on their faces), a pale ash bed with embers, two logs crossed, charred where they burn. Flame: 6 pictures looping, tongues that rise and split. Crossroads, you beside it for scale. True light, 4x."
+  },
+  {
+   "version": "v0.860",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "draft",
+   "file": "v0.860-fire-b.gif",
+   "title": "DRAFT: campfire B, the tepee",
+   "note": "Three logs leaned together into a cone over the fire, seven rounded stones, the flame inside the cone. Reads as a campfire from the furthest away of the three."
+  },
+  {
+   "version": "v0.860",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "draft",
+   "file": "v0.860-fire-c.gif",
+   "title": "DRAFT: campfire C, the low pit",
+   "note": "Flat slabs round a shallow pit of embers, one log burning down across it, a low wide flame. Quieter: an old fire people have sat at for a while."
+  },
+  {
+   "version": "v0.860",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "draft",
+   "file": "v0.860-fire-camp-abc.gif",
+   "title": "DRAFT: A, B and C at the cult camp below the chapel (darker)",
+   "note": "Same three, left to right, at the chapel camp's true light.",
+   "ask": [
+    "1. Which campfire goes in every area (crossroads, the chapel camp, Town 1's hearth, the Wolfwood hunters' fire with its pot): A ring, B tepee or C low pit? My pick: B, it reads as a campfire instantly at true size."
+   ]
+  },
+  {
    "version": "v0.851",
    "date": "2026-12-20",
    "lane": "animation",
@@ -13,7 +61,9 @@
    "ask": [
     "1. Does the rite read (the beat, the embers, them only noticing you up close)? My pick: yes, ship as is.",
     "2. Art 1's own list is empty. Take OLD1's pilots off Art 2 (campfire first, then the stable; one pilot each for your OK)? My pick: yes."
-   ]
+   ],
+   "answered": true,
+   "reply": "Owner Dec 20 13:21: \"Yep, this reads right.\" 2: yes, take OLD1's pilots."
   },
   {
    "version": "v0.850",

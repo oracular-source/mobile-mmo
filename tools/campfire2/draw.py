@@ -8,6 +8,7 @@ import json, math, random, os
 PAL = {'o':'#0b0a0f','S':'#9a929e','s':'#6b6470','d':'#4d4752','D':'#3a3343','w':'#9a6e52','W':'#c48858',
        'a':'#1e1a1a','A':'#2e2a28','p':'#5e5a54','P':'#7a756c','e':'#ff7a2a','r':'#c4471f','y':'#ffd27a','R':'#5a2414',
        'L':'#7a5a42','l':'#5a4030','k':'#3b2a1e','c':'#1c1614','g':'#ff8a3c',
+       'T':'#9aa2a8','t':'#6e7880','u':'#4c5460','U':'#363c48','m':'#5c7a44','M':'#3a502f',
        'Y':'#fff1c0','F':'#ffc04a','O':'#f07a22','Q':'#c03a1a'}
 class G:
     def __init__(s,w,h): s.w,s.h=w,h; s.g=[['.']*w for _ in range(h)]
@@ -21,12 +22,14 @@ def ell(G_,cx,cy,rx,ry,fn):
         for x in range(int(cx-rx)-1,int(cx+rx)+2):
             d=((x-cx)/rx)**2+((y-cy)/ry)**2
             if d<=1: fn(x,y,d,(x-cx)/rx,(y-cy)/ry)
-def stone(g,cx,cy,rx,ry,warm=False,flat=False):
+def stone(g,cx,cy,rx,ry,warm=False,flat=False,kind='field',moss=0):
     # outline ring, then body: lit top-left, dark bottom-right; a stone in the back row (warm) catches the fire on its front face
     ell(g,cx,cy,rx+0.6,ry+0.6,lambda x,y,d,u,v:g.px(x,y,'o'))
     def body(x,y,d,u,v):
         t=-u*0.5-v*0.9
-        c='S' if t>0.55 else 's' if t>0.0 else 'd' if t>-0.6 else 'D'
+        R4=('T','t','u','U') if kind=='river' else ('S','s','d','D')
+        c=R4[0] if t>0.55 else R4[1] if t>0.0 else R4[2] if t>-0.6 else R4[3]
+        if moss and v<-0.2 and (int(x*7+y*3)%5)<moss: c='m' if t>0.4 else 'M'
         if warm and v>0.1 and d>0.35: c='W' if v>0.5 else 'w'
         g.px(x,y,c)
     ell(g,cx,cy,rx,ry,body)
@@ -97,12 +100,30 @@ def take_C():
     ring=[(-9.8,0.2,2.4,1.3),(-6,-3.4,2.8,1.0),(1,-4.4,3.0,1.0),(7.5,-3.2,2.4,1.0),(10.2,0.6,2.0,1.3),(6.5,3.8,3.0,1.3),(-1,4.5,2.6,1.2),(-7,3.6,2.4,1.3)]
     for dx,dy,rx,ry in sorted(ring,key=lambda r:r[1]): stone(g,cx+dx,cy+dy,rx,ry,warm=dy<0)
     return dict(base=dict(rows=g.rows(),ox=-4,oy=3),flame=flames(8,5,3,wide=True),fx=8,fy=10)
-TAKES={'A':take_A(),'B':take_B(),'C':take_C()}
+def take_D():
+    # D, river-stone pit (between A and C): smooth round blue-grey river stones, sunk low like C, two logs crossed like A
+    g=G(22,13); cx,cy=10.5,6.5
+    ashbed(g,cx,cy+0.4,6.5,3.2)
+    log(g,5,8,16,5,glow_at=0.5); log(g,6,5,15,9,glow_at=0.5)
+    ring=[(-8.8,0.3,1.9,1.4),(-6,-3.2,1.7,1.1),(-1.5,-4.3,1.9,1.1),(3,-4.2,1.6,1.0),(7,-3,1.8,1.1),(9,0.6,1.7,1.3),(6.5,3.6,2.1,1.3),(1.5,4.4,1.8,1.2),(-3,4.4,1.7,1.2),(-7,3.3,1.9,1.3)]
+    for dx,dy,rx,ry in sorted(ring,key=lambda r:r[1]): stone(g,cx+dx,cy+dy,rx,ry,warm=dy<0,kind='river')
+    return dict(base=dict(rows=g.rows(),ox=-3,oy=3),flame=flames(7,6,4),fx=8,fy=10)
+def take_E():
+    # E, the old mossy pit (between A and C): broken slabs and field stones, moss on their tops, a gap where one fell out,
+    # one log burning across a heap of ash, a few embers
+    g=G(23,13); cx,cy=11,6.5
+    ashbed(g,cx,cy+0.4,7,3.4)
+    log(g,6,7,16,6,glow_at=0.6)
+    ring=[(-9.5,0.2,2.2,1.3),(-6.5,-3.2,2.6,1.1),(-1,-4.4,2.2,1.0),(4.5,-4.1,2.6,1.1),(8.8,-1.2,1.8,1.2),(7,3.6,2.8,1.3),(-1,4.6,2.0,1.2),(-6.5,3.8,2.6,1.3)]
+    for i,(dx,dy,rx,ry) in enumerate(sorted(ring,key=lambda r:r[1])): stone(g,cx+dx,cy+dy,rx,ry,warm=dy<0,moss=2 if i%2 else 1)
+    stone(g,cx+12.2,cy+3.5,1.3,0.9,moss=1) # the one that fell out of the ring
+    return dict(base=dict(rows=g.rows(),ox=-3,oy=3),flame=flames(7,6,5,wide=True),fx=8,fy=10)
+TAKES={'A':take_A(),'C':take_C(),'D':take_D(),'E':take_E()}
 if __name__=='__main__':
     root=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     with open(os.path.join(root,'js/data/campfire2.js'),'w') as f:
         f.write("// OLD1 campfire pilot (Art 1 DRAFT, Dec 20): three takes as pixel pictures (numbers only; written by tools/campfire2/draw.py).\n")
-        f.write("// Shown only with ?fire=A|B|C; base = stones, logs, ash (baked with the area); flame = 6 looping pictures drawn after the light.\n'use strict';\n")
+        f.write("// Shown only with ?fire=A|C|D|E; base = stones, logs, ash (baked with the area); flame = 6 looping pictures drawn after the light.\n'use strict';\n")
         f.write('const CAMPFIRE2='+json.dumps({'pal':PAL,'takes':TAKES},separators=(',',':'))+';\n')
     from PIL import Image
     S=10; tiles=[]

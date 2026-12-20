@@ -25545,8 +25545,9 @@
   "lane": "animation",
   "tag": "draft",
   "file": "v0.860-fire-old.gif",
-  "title": "TODAY: the campfire as it is now (crossroads)",
-  "note": "For comparison: six grey stones, two logs and a 5-pixel flame. True light, 4x."
+  "title": "DRAFT (for comparison): the campfire as it is today (crossroads)",
+  "note": "For comparison: six grey stones, two logs and a 5-pixel flame. True light, 4x.",
+  "passed": true
  },
  {
   "version": "v0.860",
@@ -25564,7 +25565,8 @@
   "tag": "draft",
   "file": "v0.860-fire-b.gif",
   "title": "DRAFT: campfire B, the tepee",
-  "note": "Three logs leaned together into a cone over the fire, seven rounded stones, the flame inside the cone. Reads as a campfire from the furthest away of the three."
+  "note": "Three logs leaned together into a cone over the fire, seven rounded stones, the flame inside the cone. Reads as a campfire from the furthest away of the three.",
+  "passed": true
  },
  {
   "version": "v0.860",
@@ -25585,6 +25587,49 @@
   "note": "Same three, left to right, at the chapel camp's true light.",
   "ask": [
    "1. Which campfire goes in every area (crossroads, the chapel camp, Town 1's hearth, the Wolfwood hunters' fire with its pot): A ring, B tepee or C low pit? My pick: B, it reads as a campfire instantly at true size."
+  ],
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 13:39: likes C and A; B's logs don't read; wants a mix of fire pits, 2 more between A and C."
+ },
+ {
+  "version": "v0.864",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.864-fire-d.gif",
+  "title": "DRAFT: campfire D, river-stone pit (between A and C)",
+  "note": "Smooth round blue-grey river stones, sunk low like C, two logs crossed like A, a middle-height flame. Crossroads, true light, 4x."
+ },
+ {
+  "version": "v0.864",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.864-fire-e.gif",
+  "title": "DRAFT: campfire E, the old mossy pit (between A and C)",
+  "note": "Broken slabs and field stones with moss on their tops, one stone fallen out of the ring, a single log burning across the ash, a low flame. Crossroads, true light, 4x."
+ },
+ {
+  "version": "v0.864",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.864-fire-cross-acde.gif",
+  "title": "DRAFT: the set side by side at the crossroads: A, C, D, E",
+  "note": "Left to right: A stone ring, C low pit, D river stones, E old mossy pit. B is gone (its logs didn't read). 3x, true light.",
+  "ask": [
+   "1. Keep all four (A, C, D, E) as our set of fire pits to reuse round the world? My pick: yes.",
+   "2. Where each goes: crossroads A (the main road's fire), the chapel's cult camp E (old and mossy), Town 1's hearth C (low and well used), the Wolfwood hunters' fire with its pot D. OK? My pick: yes."
   ]
+ },
+ {
+  "version": "v0.864",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.864-fire-camp-acde.gif",
+  "title": "DRAFT: the same four at the chapel's cult camp (darker)",
+  "note": "A, C, D, E at the camp below the chapel wall, true light, 3x."
  }
 ]

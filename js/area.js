@@ -820,7 +820,7 @@ function shiftCol(hex,d){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n
   return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
 function pickByWeight(list,r){for(const [k,w] of list){if(r<w)return k;r-=w}return list[list.length-1][0]}
 // OLD1 campfire pilot (Art 1 DRAFT, Dec 20): the take named by ?fire=A|B|C, or null (the old campfire).
-const CF2_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]fire=([ABC])/)||[])[1];
+const CF2_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]fire=([ACDE])/)||[])[1];
 function cf2Take(){return CF2_TAKE&&typeof CAMPFIRE2!=='undefined'?CAMPFIRE2.takes[CF2_TAKE]:null}
 // TREE1 (Art 2 DRAFT, Dec 19): the new trees, drawn as pixel pictures in tools/trees2/ (js/data/trees2.js): taller, in a range
 // of sizes, crowns of lit clumps. Live in the crossroads (his OK, Dec 19); other areas join TREES2_AREAS one at a time.
