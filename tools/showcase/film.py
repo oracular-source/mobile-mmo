@@ -423,6 +423,19 @@ SETUP['birdsclose']=_crow+"P.x=20.8*16;P.y=30.2*16;P.dir=-1;const B=curArea().cr
 AREA['birdsclose']='crossroads';VIEW['birdsclose']=(780,844,2);VIEW['birdsground']=(1200,900,2)  # wide enough to see the perch while you stand far enough off for them to come back
 SETUP['birdsground']=_crow+"P.x=20.4*16;P.y=30.4*16;P.dir=-1;W.focus={x:16.1*16,y:30.4*16};W.crop=[160,100];W.acts=[[60,()=>{P.tx=16.4*16;P.ty=29.8*16}],[115,()=>{P.tx=20.4*16;P.ty=30.4*16}]];W.n=480;"
 AREA['birdsground']='crossroads'
+# LOOT2a (Art 2, Dec 20, draft): loot sacks by four corpses (plain, blue, pink, orb) with you standing by, at true light.
+# Needs FILM_PATCH=/home/claude/out/sacks/sack_patch.js and FILM_QS='&sack=A|B|C' (run by tools/loot_sacks.py --film); '&sackwide' = one wide still to pick a spot.
+# Spots are open ground picked by eye (tiles): the row of four sits on them, you stand just south of its middle.
+# Lay: where each of the four corpses lies, from the spot (game pixels; the sack sits 12 px east of its corpse). The boar is
+# long, so the crossroads row is spread wider; Wolfwood's clearing is narrow between the old tree and the stumps, so two by two.
+_LAY={'row30':'[[-45,0],[-15,3],[15,0],[45,3]]','row38':'[[-57,0],[-19,3],[19,0],[57,3]]','sq':'[[-28,0],[16,2],[-28,18],[16,20]]','sqw':'[[-30,0],[22,2],[-30,18],[22,20]]'}
+for _k,(_a,_t,_x,_y,_l) in {'sackx':('crossroads','boar',25,33.6,'sqw'),'sackg':('graveyard','rat',33,29.6,'row30'),'sackw':('wolfwood','wolf',35.6,17.2,'sq')}.items():
+  SETUP[_k]=("G.mobs.forEach(o=>o.dead=true);const s=(location.search.match(/sack=(\\w)/)||[])[1]||'A';const cx=Math.round(%s*16),by=Math.round(%s*16);window.SACKS=[];"
+    "['plain','blue','pink','orb'].forEach((q,i)=>{const L=%s[i],x=cx+L[0]-6,y=by+L[1];const m=arenaMob('%s',3,x,y);m.noLoot=1;m.dir=1;killMob(m);"
+    "const f=fxo[fxo.length-1];if(f&&f.k==='flip'){f.D=Object.assign({},f.D,{stay:1});f.life=Infinity}SACKS.push({x:x+12,y:y+3,s:s,st:q})});"
+    "P.x=cx;P.y=by-18;P.dir=-1;P.tx=null;W.preAct=()=>{pillars.length=0;parts.length=0};W.pre=45;W.focus={x:cx,y:by-10+(%s)};W.crop=[176,72];W.n=96;W.god=1;"
+    "if(/sackwide/.test(location.search)){W.crop=[290,200];W.n=1}")%(_x,_y,_LAY[_l],_t,'8' if _l[:2]=='sq' else '0')
+  AREA[_k]=_a;VIEW[_k]=(1200,900,1)
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:
