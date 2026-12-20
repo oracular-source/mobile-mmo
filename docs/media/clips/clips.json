@@ -24651,6 +24651,9 @@
  "date": "2026-12-20",
  "tag": "live",
  "lane": "animation",
+ "answered": true,
+ "passed": true,
+ "reply": "Owner Dec 20 01:14: all good (two cultists per clip was a bit messy to watch).",
  "note": "The real chapel at true light: the chanter rolls along with his censer swinging and lifts it before the swing; the mender shuffles with his flask."
 },
 {
@@ -24660,6 +24663,9 @@
  "date": "2026-12-20",
  "tag": "live",
  "lane": "animation",
+ "answered": true,
+ "passed": true,
+ "reply": "Owner Dec 20 01:14: all good (two cultists per clip was a bit messy to watch).",
  "note": "The summoner walks upright with his wisp; the deacon's heavy stride and short bonk."
 },
 {
@@ -24669,6 +24675,9 @@
  "date": "2026-12-20",
  "tag": "live",
  "lane": "animation",
+ "answered": true,
+ "passed": true,
+ "reply": "Owner Dec 20 01:14: all good (two cultists per clip was a bit messy to watch).",
  "note": "Tallow glides with his wisp overhead and casts his Ember Bolt and wisp birth in every direction; the ashcaller with the shorter arm and real steps.",
  "ask": [
   "34. The whole cult in the game: anything off when you see them in the chapel? (His Ember Brand still uses the old side picture; the chanter's censer can hang about 4 px into you at rest.)"
@@ -24681,6 +24690,9 @@
  "date": "2026-12-20",
  "tag": "draft",
  "lane": "animation",
+ "answered": true,
+ "passed": true,
+ "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
  "note": "Top row A sack, middle B pouch, bottom C bundle. Left to right: plain loot, a blue inside, a pink inside, an orb inside. The glow is a faint slow pulse, drawn as pictures. Not in the game.",
  "ask": [
   "35. Which sack: A sack, B pouch or C bundle? I'd pick A (C reads weakest).",
@@ -24694,6 +24706,9 @@
  "date": "2026-12-20",
  "tag": "draft",
  "lane": "animation",
+ "answered": true,
+ "passed": true,
+ "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
  "note": "Real game light (the crossroads is always dusk), next to a corpse and you for scale."
 },
 {
@@ -24703,6 +24718,9 @@
  "date": "2026-12-20",
  "tag": "draft",
  "lane": "animation",
+ "answered": true,
+ "passed": true,
+ "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
  "note": "Same spot."
 },
 {
@@ -24712,6 +24730,9 @@
  "date": "2026-12-20",
  "tag": "draft",
  "lane": "animation",
+ "answered": true,
+ "passed": true,
+ "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
  "note": "Same spot."
 },
 {
@@ -24721,6 +24742,9 @@
  "date": "2026-12-20",
  "tag": "draft",
  "lane": "animation",
+ "answered": true,
+ "passed": true,
+ "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
  "note": "The darkest place: can you still tell the colours apart?"
 },
 {
@@ -24730,6 +24754,9 @@
  "date": "2026-12-20",
  "tag": "draft",
  "lane": "animation",
+ "answered": true,
+ "passed": true,
+ "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
  "note": "Same spot."
 },
 {
@@ -24739,6 +24766,9 @@
  "date": "2026-12-20",
  "tag": "draft",
  "lane": "animation",
+ "answered": true,
+ "passed": true,
+ "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
  "note": "Same spot."
 },
 {
@@ -24748,6 +24778,9 @@
  "date": "2026-12-20",
  "tag": "draft",
  "lane": "animation",
+ "answered": true,
+ "passed": true,
+ "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
  "note": "Among the pine needles.",
  "ask": [
   "37. Once the sack glows, should the short column of light on a kill go? I'd say yes, the sack says it all."
