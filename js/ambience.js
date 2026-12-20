@@ -96,7 +96,7 @@ function sndSpace(x,y,range,ref,roll){if(typeof player==='undefined')return {k:1
   return {k:k,pan:ambPan(dx,d),lp:lp}}
 // Critters of the listed kinds ('crit:moth'): the moths buzzing round a lantern hum from the lantern they circle.
 // Dec 14: reads the area's own critters (A.crit); it used to read the old gate camp's list, so the moths never buzzed.
-function ambCrits(at){const A=typeof curArea==='function'?curArea():null;if(!A||!A.crit)return [];const ks=at.slice(5).split(',');return A.crit.filter(c=>ks.indexOf(c.kind)>=0).map(c=>({x:c.hx,y:c.hy-6}))}
+function ambCrits(at){const A=typeof curArea==='function'?curArea():null;if(!A||!A.crit)return [];const ks=at.slice(5).split(',');return A.crit.filter(c=>ks.indexOf(c.kind)>=0&&(c.kind!=='moth'||typeof mothLit!=='function'||mothLit(A,c))).map(c=>({x:c.hx,y:c.hy-6}))}
 // How far a sound carries (owner, Dec 14): its reach level by sound name (AMB_TIER → AMB_REACH in js/data/ambience.js),
 // else the range/ref/roll written on the spot, critter or loop itself. Tiles.
 function ambReach(name,o){const t=typeof AMB_TIER!=='undefined'&&AMB_TIER[name];if(t&&AMB_REACH[t])return AMB_REACH[t];

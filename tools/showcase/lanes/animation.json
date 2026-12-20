@@ -3,6 +3,19 @@
  "title": "Art lane",
  "clips": [
   {
+   "file": "v0.796-iris-death-hood.gif",
+   "title": "IN GAME: Brother Iris's death: hood falls straight, souls out of it",
+   "version": "v0.796",
+   "date": "2026-12-19",
+   "tag": "fix",
+   "lane": "animation",
+   "note": "His hood now comes straight down and lands upright on the robe pile, its opening facing you (it used to tip over to his left). The eye leaves through it as before and stares straight ahead (no more looking round the room). Then the two souls rise out of the hood's opening, and as they come out the eye looks left, then right (as you see it), then back at you. Same timing as before.",
+   "ask": [
+    "11. Does the hood read as a hood lying on the pile, with the souls coming out of it? yes / no + note",
+    "12. The eye: straight stare, then left and right as the souls come out. Right feel? yes / no + note"
+   ]
+  },
+  {
    "file": "v0.793-robeprior.gif",
    "title": "IN GAME: The Prior's robe lies under you (MALREC12)",
    "version": "v0.793",

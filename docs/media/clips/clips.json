@@ -23976,7 +23976,8 @@
   "ask": [
    "4. Take A: does the haul-up read as a puppet being pulled up off the floor? yes / no + note",
    "5. Take A: the slumped heap at the start: does it read as an empty robe fallen at the altar? yes / no + note"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.793-iris-entrance-b.gif",
@@ -23989,7 +23990,8 @@
   "ask": [
    "6. Take B: does the eye lighting first in the dark, before anything else, land as creepy? yes / no + note",
    "7. Take B: does the drop and bounce on the threads read? yes / no + note"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.793-iris-entrance-c.gif",
@@ -24002,7 +24004,8 @@
   "ask": [
    "8. Take C: does the eye rolling in across the floor read (and is it the good kind of weird)? yes / no + note",
    "9. Take C: does the robe filling up from the hem read as being stitched upright? yes / no + note"
-  ]
+  ],
+  "answered": true
  },
  {
   "title": "DRAFT: Brother Iris entrance: which take goes in?",
@@ -24016,7 +24019,8 @@
   ],
   "ask": [
    "10. Which entrance goes in the game: A (hauled up), B (the hanged), C (stitched), or a mix (say which parts)? Recommendation: B. The eye lighting alone in the dark is the strongest moment of the three and keeps your \"no light before its source\" rule (the eye is the first thing that glows), and the drop onto the threads sells the puppet in one move. A is the safe one (closest to today's idea). C is the most unusual but the flat pile is small and hard to read at true size."
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.796-iris-death-hood.gif",
@@ -24098,6 +24102,31 @@
   "note": "By the crypt: the big old dead oak you like is unchanged, with its owl; the trees round it are the new set. Today vs new.",
   "ask": [
    "23. You mentioned new things for \"the crypt\": did you mean the graveyard (done here), or the crypt underground (no trees down there; tell me what you picture)?"
+  ]
+ },
+ {
+  "file": "v0.801-bell-solid.gif",
+  "title": "IN GAME: the Bellringer's fallen bell is solid",
+  "version": "v0.801",
+  "date": "2026-12-19",
+  "tag": "fix",
+  "lane": "animation",
+  "note": "His bell now stays where it fell (it used to fade after 3 s) and you can't walk through it: walking at it from the north you stop behind it, then you go round its side and come out in front. Pets and monsters stop at it too. Only its foot blocks, so you can still step behind its top like any tall prop.",
+  "ask": [
+   "13. Bell: solid the way you wanted (you go round it)? yes / no + note"
+  ]
+ },
+ {
+  "file": "v0.801-iris-entrance-a.gif",
+  "title": "IN GAME: Brother Iris's entrance, take A (hauled up)",
+  "version": "v0.801",
+  "date": "2026-12-19",
+  "tag": "boss",
+  "lane": "animation",
+  "note": "Your pick, now in the game, all pictures. His empty robe lies slumped at the altar with slack threads; when you come near the threads pull taut and haul him up, the eye opens and follows you, his fires drop out of his cuffs and the candles catch toward you. No light on his body any more (entrance or fight): only his fire orbs and the candles light him, so he stays dim until his fires catch. Filmed at the game's true light.",
+  "ask": [
+   "14. Entrance A in the game: right? yes / no + note",
+   "15. With no light on his body, does he still read well enough in the fight? yes / no"
   ]
  }
 ]

@@ -176,6 +176,8 @@ for _k,_t,_a,_w in (('robeprior','prior','dungeon1',75),('robebell','bellringer'
   SETUP[_k]=_boss%_t+("m.entSeen=1;m.ent=null;run.malStage=4;m.y+=40;" if _t=='malrec' else "")+("P.x=m.x-4;P.y=m.y-26;P.dir=1;P.tx=null;W.focus={x:m.x,y:m.y-8};W.crop=[90,80];W.at=4;"
     "W.act=()=>{m.finale=1;m.hp=0;killMob(m)};W.acts=[[%d,()=>{P.tx=m.x+2;P.ty=m.y+22}]];W.n=%d;")%(_w,_w+60)
   AREA[_k]=_a
+SETUP['bellsolid']=SETUP['robebell'].replace("W.acts=[[75,()=>{P.tx=m.x+2;P.ty=m.y+22}]];W.n=135;","W.acts=[[75,()=>{P.tx=m.x+2;P.ty=m.y+22}],[125,()=>{P.tx=m.x+30;P.ty=m.y-4}],[160,()=>{P.tx=m.x+30;P.ty=m.y+20}],[190,()=>{P.tx=m.x+2;P.ty=m.y+22}]];W.n=230;")
+AREA['bellsolid']='dungeon1_f2'  # the fallen bell is solid: walk into it, then round it (owner, Dec 19 22:31)
 for _k,_a in {'priorvanish':'dungeon1','bellvanish':'dungeon1_f2','candlewake':'dungeon1_f2','wakemelt':'dungeon1_f2','finale':'dungeon1_f2'}.items():AREA[_k]=_a
 # Malrec finale (v0.308, Art 2): two demon souls leave his robes and wrap into the Bellringer and the Prior (finalesouls);
 # the watching eye hangs over the fight, its pupil following you as you walk, then flees when both fall (finaleeye; W.pre
@@ -347,6 +349,8 @@ const pr=[0,0];const DODGE=f=>{if(P.dead)return;const F=m.mf,C=[];if(!F)return;c
   if(best[1]<0){P.tx=null}else{P.tx=P.x+best[2]*0.5;P.ty=P.y+best[3]*0.5}};
 const each=fn=>{W.acts=W.acts||[];for(let i=0;i<W.n;i++)W.acts.push([i,()=>fn(i)])};const up=()=>{run.malStage=4;m.ent=null;m.entSeen=1;m.state='chase';m.threat={p:999,pet:0}};m.lv=15;"""
 SETUP['malpray']=_DODGE+"run.malStage=0;m.entSeen=0;P.x=272;P.y=180;P.tx=null;W.n=230;W.focus={x:264,y:92};W.crop=[160,118];W.acts=[[70,()=>{P.tx=272;P.ty=120}]];"
+# malentA (Art 1, Dec 19): take A "hauled up" in the game: the heap at the altar, you walk up, he is hauled up, the candles ripple, a beat of the fight.
+SETUP['malentA']=_DODGE+"run.malStage=0;m.entSeen=0;m.ent=null;P.x=m.x+6;P.y=m.y+88;P.tx=null;W.n=200;W.focus={x:m.x,y:m.y-14};W.crop=[176,120];W.acts=[[36,()=>{P.tx=m.x+6;P.ty=m.y+40}]];"
 SETUP['malone']=_DODGE+"up();m.x=272;m.y=99;P.x=278;P.y=125;malF(m).sc=6;m.bolt=99;m.wakes=2;W.n=560;P.target=null;each(f=>DODGE(f));"
 SETUP['malbreak']=_DODGE+"up();m.x=272;m.y=99;P.x=278;P.y=132;m.bolt=99;W.n=260;W.acts=[[30,()=>{m.hp=m.maxhp*0.49}]];"
 # maltwo: the Warrior fights back (he can be hit all through the second half); his health is walked down so the candles go out one by one.
@@ -375,7 +379,7 @@ SETUP['malflow1']=_DODGE+"MFT.flow.on=1;up();m.x=272;m.y=99;P.x=292;P.y=118;P.di
 SETUP['malflow2']=_DODGE+"MFT.flow.on=1;up();m.x=272;m.y=99;P.x=292;P.y=118;P.dir=-1;m.bolt=99;m.maxhp=99999;m.hp=m.maxhp*0.49;W.pre=175;malF(m).sc=99;W.god=0;W.nums=1;W.focus={x:272,y:84};W.crop=[200,150];W.n=360;P.target=null;"
 SETUP['malsweep2']=_DODGE+"up();m.x=272;m.y=99;P.x=286;P.y=126;m.bolt=99;m.hp=m.maxhp*0.49;W.pre=175;W.focus={x:272,y:100};W.crop=[230,160];W.n=300;P.target=null;each(f=>DODGE(f));"
 SETUP['malfire']=_DODGE+"up();m.x=272;m.y=99;P.x=286;P.y=126;malF(m).sc=4;m.bolt=99;m.wakes=2;W.focus={x:272,y:94};W.crop=[170,120];W.n=260;P.target=null;each(f=>DODGE(f));"
-for _k in ('malfire','malsweep2','malpray','malone','malbreak','maltwo','maldie','malrest','malfling','maltear','malprobe1','malprobe2','malflow1','malflow2','malcaster','malreach','malcover','malcover2','malflingl','malflow3'): AREA[_k]='dungeon1_f2'; CLASS[_k]='warrior'; VIEW[_k]=(1200,1500,1)
+for _k in ('malfire','malsweep2','malpray','malentA','malone','malbreak','maltwo','maldie','malrest','malfling','maltear','malprobe1','malprobe2','malflow1','malflow2','malcaster','malreach','malcover','malcover2','malflingl','malflow3'): AREA[_k]='dungeon1_f2'; CLASS[_k]='warrior'; VIEW[_k]=(1200,1500,1)
 # The chapel cult's new looks in the game (Art 2, Dec 16). cultline: all six idling in the chapel; cultfight: a real camp against a Warrior;
 # tallow: Brother Tallow, Ember Brand under you, a wisp born from his hands, his Ember Bolt as you step off, his death. cultcheck: every picture of every one, for checking.
 _chap="P.tx=null;W.god=1;{const _A=curArea();AREA_TINT[_A.tint]=Object.assign({},AREA_TINT[_A.tint],{amb:0.78})}"  # lifted a little so the looks read

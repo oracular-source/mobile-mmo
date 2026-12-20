@@ -206,8 +206,8 @@ def tail(t0, frames, settle_from, n_idle=0):
     return frames
 
 
-def take_a():
-    """Slumped at the altar, hauled up by the threads."""
+def take_a(look=1):
+    """Slumped at the altar, hauled up by the threads. look: where the open eye looks (-2..2; the game picks it live)."""
     pray, rise = [], []
     slump = dict(lift=0, sy=.52, sx_hem=1.22, sx_mid=1.08, bow=1., sink=2, look=0, eye=0, sl=(HANG, HANG))
     for i in range(8):                                    # praying: the heap breathes, the hood nods a pixel, threads hang dark
@@ -234,9 +234,9 @@ def take_a():
     for i, (t, lift, sy, hem, mid, bow, sink, lean, cu, eye, th) in enumerate(plan):
         sl = tuple((round(lerp(HANG[0], RAISED[0], min(cu, 1.1))), round(lerp(HANG[1], RAISED[1], cu))) for _ in (0, 1))
         thr = [(n, th[n][0], th[n][1], 1) for n in ('hood', 'shL', 'shR', 'cL', 'cR')]
-        px, _ = pose(20 + i, lift=lift, sy=sy, sx_hem=hem, sx_mid=mid, bow=bow, sink=sink, lean=lean, sl=sl, look=1, eye=eye, threads=thr)
+        px, _ = pose(20 + i, lift=lift, sy=sy, sx_hem=hem, sx_mid=mid, bow=bow, sink=sink, lean=lean, sl=sl, look=look, eye=eye, threads=thr)
         rise.append(F(px, t, sh=round(lerp(21, 17, min(1, lift / 8))), eyel=1 if eye >= 1 else 0))
-    rise += fire_and_ripple(30)
+    rise += fire_and_ripple(30, look=look)
     return pray, rise
 
 
@@ -426,8 +426,40 @@ def save_gif(ims, path, scale=3):
     q[0].save(path, save_all=True, append_images=q[1:], duration=durs, loop=0, disposal=1, optimize=False)
 
 
+# ---------------- take A into the game (owner, Dec 19 22:31: "the draft A for the entrance") ----------------
+ENT_OUT = os.path.join(ROOT, 'js', 'data', 'malrec_ent.js')
+
+
+def export_a():
+    """Writes js/data/malrec_ent.js (numbers only): take A's frames as pictures on one canvas, so the game plays exactly what
+    was reviewed. pray: the slumped heap's loop; rise: the haul-up. Frame 0 of each is full rows, later frames are patches over
+    it (as malrec8.js's death). The eye: rise frames are drawn looking 1; eyes[look] holds, per rise frame, the patches that turn
+    it to look -2..2 (empty where the eye isn't open yet), so the game keeps his eye on you as in the fight."""
+    looks = {L: take_a(L) for L in (-2, -1, 0, 1, 2)}
+    pray, rise = looks[1]
+    allpx = [f['px'] for L in looks.values() for fs in L for f in fs]
+    xs = [p[0] for px in allpx for p in px]; ys = [p[1] for px in allpx for p in px]
+    x0 = min(min(xs), -max(xs)); y0, y1 = min(ys), max(ys)
+    B = [x0, y0, 1 - 2 * x0, y1 - y0 + 1]
+    cv = lambda px: X.canvas({p: X.KEY[c] for p, c in px.items()}, B)
+    def pack(fs):
+        r = [cv(f['px']) for f in fs]
+        return r, {'rows': r[0], 'p': [X.patches(r[0], q) for q in r[1:]], 'ms': [round(f['t'] * 1000) for f in fs],
+                   'sh': [f['shadow'] for f in fs]}
+    _, P = pack(pray)
+    rr, R = pack(rise)
+    R['stage'] = [f['stage'] for f in rise]; R['fire'] = [1 if f.get('fire') else 0 for f in rise]
+    R['eyes'] = {str(L): [X.patches(rr[i], cv(f['px'])) for i, f in enumerate(looks[L][1])] for L in (-2, -1, 0, 2)}
+    d = {'box': B, 'pray': P, 'rise': R}
+    s = json.dumps(d, separators=(',', ':'))
+    open(ENT_OUT, 'w').write("// Brother Iris's entrance, take A \"hauled up\" (owner, Dec 19), as pictures: numbers only; written by "
+                             "tools/malrec_entrance_takes.py --export. Played by js/malrec_entrance.js.\n'use strict';\nconst MALREC_ENTA=" + s + ";\n")
+    print('wrote', ENT_OUT, len(s), 'bytes; box', B, 'rise', sum(R['ms']), 'ms')
+
+
 if __name__ == '__main__':
     os.makedirs(TMP, exist_ok=True)
+    if '--export' in sys.argv: export_a(); sys.exit()
     v = 'v' + version()
     for k, fn in TAKES.items():
         if len(sys.argv) > 1 and sys.argv[1] in TAKES and sys.argv[1] != k: continue

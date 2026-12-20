@@ -45,7 +45,7 @@ function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
   // into his water, melting into the dark) rather than the plain sink.
   const V=MOB_DEATH_IMG[m.def.img+'_death']||MOB_DEATH_IMG[m.def.img+'_vanish'];if(V){ // _death: the Prior's own (his empty robe left on the ground, PB8)
     sfxVanish(m);if(!m.def.grasp)soon.push({t:VANISH.toll,f:()=>sfxToll(m)}); // sound: the same leaving, and the bell as his clapper hits the floor
-    fxo.push({k:'flip',D:V,x:m.x,y:m.y+1,dir:b8Dir(m),iw:img.w,sr:sr,sy:m.y,fl:true,lie:MOB_DEATH_IMG[m.def.img+'_death']?(m.def.img==='bellringer'?'up':'floor'):0,t:0,life:deathLife(V),z:zoneId});return}
+    fxo.push({k:'flip',D:V,x:m.x,y:m.y+1,dir:b8Dir(m),iw:img.w,sr:sr,sy:m.y,fl:true,lie:MOB_DEATH_IMG[m.def.img+'_death']?(m.def.img==='bellringer'?'up':'floor'):0,t:0,life:V.stay?Infinity:deathLife(V),stay:V.stay,type:m.type,z:zoneId});return}
   if(m.def.float)return;
   if(m.def.img==='dead'){fxo.push({k:'hands',img:img,x:m.x,y:m.y+1,dir:m.dir,sr:sr,t:0,life:HANDS_LIFE,d:0});return}
   fxo.push({k:'fall',img:img,x:m.x,y:m.y+1,dir:m.dir,sr:sr,t:0,life:1.1});fxBits(m.x,m.y-1,['#6e6458','#8a7f70','#5a5248'],8,16,4,0.9)}
@@ -285,7 +285,21 @@ function fxTick(dt){
     else if(f.k==='sbolt')boltTick(f);
     else if(f.k==='frag'){if(f.y<f.gy)f.ang+=f.va*dt;f.vy+=160*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.y>f.gy){f.y=f.gy;f.vy*=-0.35;f.vx*=0.5}}
     if(f.stay&&(zoneId!==f.z||mobs.some(o=>o.type===f.type&&!o.dead)))f.t=f.life; // a body that stays goes once you leave the area or it stands again
-    if(f.t>=f.life)fxo.splice(i,1)}}
+    if(f.k==='flip'&&f.lie==='up'){const down=f.t>=f.D.t.reduce((a,b)=>a+b,0)-f.D.t[f.D.t.length-1];if(down!==!!f.solid&&f.t<f.life&&zoneId===f.z)bellSolid(f,down)}
+    if(f.t>=f.life){if(f.solid&&zoneId===f.z)bellSolid(f,false);fxo.splice(i,1)}}}
+// The fallen bell is solid once it's down (MALREC12 follow-up, owner Dec 19 22:31): the cells of the area's collision grid
+// under the foot of its last picture (the lowest BELL_FOOT rows: you can still walk behind its top, like any tall prop,
+// HB2 "the outline, up a little") are made solid, and given back when it goes (you leave, or the fight resets).
+// Players, pets and monsters all stop at it and slide round it (blocked(), js/map.js). Looks-side only: the sim never sees
+// deaths drawn, so the baseline doesn't move.
+const BELL_FOOT=7;
+function bellSolid(f,on){const H=map.hit;if(!H)return;
+  if(!on){if(f.solid)f.solid.forEach(([k,v])=>H[k]=v);f.solid=null;return}
+  const P=f.D.f[f.D.f.length-1],im=P.im;let d;try{d=(im.c.getContext('2d')).getImageData(0,0,im.w,im.h).data}catch(e){return}
+  const dx=Math.round(f.x)-P.ax,dy=Math.round(f.y)-im.h+(P.by||0),C=map.hitCell||HIT_CELL,seen=new Set(),out=[];
+  for(let j=Math.max(0,im.h-1-(P.by||0)-BELL_FOOT);j<=im.h-1-(P.by||0);j++)for(let i=0;i<im.w;i++){if(d[(j*im.w+i)*4+3]<128)continue;
+    const k=Math.floor((dy+j)/C)*map.hitW+Math.floor((dx+i)/C);if(k<0||k>=H.length||seen.has(k))continue;seen.add(k);out.push([k,H[k]]);H[k]=1}
+  f.solid=out}
 // Where the bone ends up. Hit: it cracks apart on you. Dodged: it glances off and tumbles away. Short or broken off: it
 // clatters to the ground and lies there a moment.
 function boneEnd(f,x,y){sfxMove('bone_hit',{x:x,y:y}); // sound: it cracks and splinters where it lands

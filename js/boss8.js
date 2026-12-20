@@ -66,4 +66,8 @@ function b8Flip(k,moves,hold,fade){const I=b8Get(k);if(!I)return null;const D=BO
   return{t:t,hold:hold||0,fade:fade||0,f:f}}
 if(typeof BOSS8!=='undefined')Object.keys(BOSS8).forEach(k=>{const p=b8Portrait(k);if(p)IMG[k]=p;
   const W=k==='prior'?b8Flip(k,[['wail',0],['vanish',1]]):b8Flip(k,[['wail',0],['vanish',0]]);if(k==='prior')W.t[9]=0.11; // the Prior's wail runs straight into the vanish (as reviewed)
-  MOB_DEATH_IMG[k+'_vanish']=W;MOB_DEATH_IMG[k+'_death']=b8Flip(k,[['death',0]],2.5,1)});
+  MOB_DEATH_IMG[k+'_vanish']=W;
+  // The Bellringer's fallen bell stays where it landed, solid (owner, Dec 19 22:31: "you cannot walk through the bell
+  // ringer's bell when he's dead ... you have to go around it, collision, the whole 9 yards"): bellSolid in js/anim.js.
+  // The Prior's robe still lies 2.5 s and fades.
+  const Dd=k==='bellringer'?b8Flip(k,[['death',0]]):b8Flip(k,[['death',0]],2.5,1);if(k==='bellringer')Dd.stay=1;MOB_DEATH_IMG[k+'_death']=Dd});

@@ -73,6 +73,7 @@ Owner: make the world feel alive and dynamic, down to the smallest details. Ever
 - **Check every new prop on the in-game phone view, zoomed crop next to the game** (the saw first floated above its log, the log ends read as boxes, the deer bones hid behind firs: all caught that way).
 
 ## Light with a reason (owner, Nov 25: "make sure the lights make sense, tell a story, give flavor")
+- **Bosses carry no light of their own on their body (owner, Dec 19):** only their fire and the room's flames light them (Brother Iris: his fire orbs and the sanctum candles, no lamp on his chest, no eye glow, praying, rising or fighting).
 - **Every light has a source you can see** (fire, lantern, candle, window, crack of sky, glowing fungus), sized to it: a candle lights a step, a brazier a room, a campfire a camp.
 - **Two colours and an accent per area:** warm (fire, lamps, dusk sun) against cold (crypt light, moon, foxfire), plus one accent at most (the stained glass's colours, the cult's red). Never plain white.
 - **Light tells who's here:** a place still in use is lit (the cult keeps its braziers fed, the hunter keeps his fire); a place that was given up is dark (the woodcutters' stack). A light that shouldn't be there is a story too.
@@ -262,6 +263,9 @@ Drawn as frames from each live sprite (`tools/family_anims_draft.py`, written in
 - **Not yet:** great ash wisp, candle wisp, Ashen Acolyte (reuse their family's moves later); mob **cast poses** (backlog).
 
 - **Bodies on the floor lie under everyone (MALREC12, owner Dec 19: "the robes clip through everything. We need to make it so you stand on top of the robes").** A death that ends lying flat (a robe, a body) is drawn with the floor once it's down, so players, pets and monsters walk over it; while it's still falling it's drawn over everyone. Something that ends upright (the Bellringer's bell on his squashed robe) joins the depth sort like a prop instead: you go behind it from the north and in front of it from the south. Decide per death which it is by what most of the last picture is.
+
+- **A fallen thing you can't stand on is solid (owner, Dec 19: "you cannot walk through the bell ringer's bell ... collision, the whole 9 yards").** The Bellringer's bell stays where it lands and its foot (the lowest 7 rows of its last picture) goes into the area's collision grid while it lies there (`bellSolid`, js/anim.js), given back when it goes; you can step behind its top like any tall prop.
+- **Moths only circle a flame that's burning (owner, Dec 19: "they're not on, so no bugs would be flying around it yet").** Bugs wander into crypts and gather at steady flames; a candle that's out (Brother Iris's before his entrance, or one that's flown off to him) has none, and its hum goes with them (`mothLit`, js/world.js).
 
 ## UI look (owner, Nov 18–20)
 Minimal EverQuest-style until the theme is decided; every screen part uses one look (UI breakdowns in `docs/research/ui.md`).
@@ -951,6 +955,7 @@ A building on posts isn't a closed building: give it its own boxes in `OBJECT_HI
 - **A hood shows part of what's in it.** The eye keeps its size; the opening is smaller and lower than the eye and the eye is only drawn inside it (`malHoodPx`). He never blinks, he just stares (owner, Dec 17 18:40).
 - **Big sleeves stay full when raised:** wider at shoulder and cuff, with the cloth hanging in a point under the arm. Arms that follow something move in small even steps (quarter steps between two wrist poses), never jumping between three fixed poses.
 - **A cultist's arm keeps one length in every view** (`tools/dir_ashcaller.py` POSE and limb()): shoulder, elbow, hand, measured off the approved front view; a lift is a bent elbow, never a stretched arm.
+- **Brother Iris's entrance, take A "hauled up" in the game (Art 1, owner Dec 19 22:31; replaces the kneel and turn):** pictures only (`js/data/malrec_ent.js`, written by `python3 tools/malrec_entrance_takes.py --export` from the reviewed take). *Praying:* the empty robe slumped in a heap at the altar (robe rows folded to about half height, hem pooled wider, hood bowed into the shoulders, sleeves hanging limp, five threads slack and dark), breathing a pixel. *Rising (2.4 s):* the shoulder threads pull taut first, then the hood's, then the cuffs'; the robe unfolds off the floor shoulders first with the hood still bowed, overshoots its hover by 2-3 px and settles, the hood snaps up, the eye opens (it looks at you from there, as in the fight), fire glows in both cuff mouths, the puppet jolts as the two orbs drop out (the game's orbs), then the candles catch in four steps toward you. No light on his body at any point.
 
 ## Level-up confetti and the quest eye (Code, PLAY2, owner Dec 17)
 - **Level up:** confetti over the head, the same at every level, for you and over teammates. 34 pieces in 7 colours (gold, red, blue, green, cream, pink, lilac), 1 px tall, flipping between 1 and 2 px wide as they tumble; they fly up 4-13 px above the head, spread, then flutter down slowly with a sway and wink out after 1.5-2.1 s. Two levels at once give one burst. `CONFETTI` in js/anim.js.

@@ -1273,10 +1273,16 @@ function drawOwl(c){
   G.forEach((row,j)=>{const off=j<5?c.look:0;for(let i=0;i<7;i++){const ch=row[i];if(ch==='.')continue;lx.fillStyle=P[ch];lx.fillRect(x0+i+off,y0+j,1,1)}});
 }
 // After the lighting: moths circling their light (they catch it, so they show), and a glint in the owl's eyes.
+// A moth only circles a flame that's burning (owner, Dec 19 22:31: "they're not on, so no bugs would be flying around it
+// yet"): Brother Iris's candles start dark and light in his entrance (l.ent, malEntLit), and fly off to him at half
+// health (l.cand.up). Always-lit lights (braziers, lanterns, the crypt's torches) keep their moths. c.lt: the light the
+// moth circles, the nearest within 24 px, found once.
+function mothLit(A,c){if(c.lt===undefined){c.lt=null;let bd=24;(A.lights||[]).forEach(l=>{const d=Math.hypot(l.x-c.hx,l.y-(c.hy-6));if(d<bd){bd=d;c.lt=l}})}
+  const l=c.lt;if(!l)return true;if(l.cand&&l.cand.up)return false;return !l.ent||typeof malEntLit!=='function'||malEntLit(l)}
 function drawCritterGlows(A){
   if(!A.crit)return;
   A.crit.forEach(c=>{
-    if(c.kind==='moth'){const x=Math.round(c.hx+Math.cos(time*c.sp*2+c.ph)*c.r),y=Math.round(c.hy-6+Math.sin(time*c.sp*3.1+c.ph)*c.r*0.6);
+    if(c.kind==='moth'&&mothLit(A,c)){const x=Math.round(c.hx+Math.cos(time*c.sp*2+c.ph)*c.r),y=Math.round(c.hy-6+Math.sin(time*c.sp*3.1+c.ph)*c.r*0.6);
       lx.fillStyle='#efe3c4';lx.fillRect(x,y,1,1);if(Math.floor(time*14+c.ph*3)%2){lx.fillStyle='#b8ad90';lx.fillRect(x-1,y,1,1);lx.fillRect(x+1,y,1,1)}}
     if(c.kind==='firefly'){const x=Math.round(c.hx+Math.cos(time*c.sp+c.ph)*c.r+Math.sin(time*c.sp*2.7+c.ph)*6),y=Math.round(c.hy+Math.sin(time*c.sp*1.3+c.ph)*c.r*0.5);
       const on=0.5+0.5*Math.sin(time*(1.3+c.sp*3)+c.ph*5);if(on>0.35){lx.globalAlpha=(on-0.35)*0.5;lx.fillStyle='#c8e070';lx.fillRect(x-1,y,3,1);lx.fillRect(x,y-1,1,3);lx.globalAlpha=Math.min(1,(on-0.35)*2.2);lx.fillStyle='#f0ff9a';lx.fillRect(x,y,1,1);lx.globalAlpha=1}}

@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 19',items:[
+    'Dungeon 1: Brother Iris has a new entrance: his empty robe lies slumped at the altar until you come near, then his threads haul him up; only his fires and the candles light him now.',
+    'Dungeon 1: the Bellringer\'s fallen bell stays where it lands and is solid, so you have to walk round it; moths no longer circle Brother Iris\'s candles before they\'re lit.',
     'Ranger: Shoot hits up to 30% harder at full range (was 20%).',
     'Paladin: two Strikes that land (was three) ready your guard, so the next hit on you is 30% weaker more often.',
     'Enchanter: your summon now attacks up to 50% faster against an enemy you slowed (was 30%).',
