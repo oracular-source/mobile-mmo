@@ -27,7 +27,6 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 - Desk Dec 20: Zone 1 plan settled with him: finish Zone 1, then Godot, then friends; the boar cave (BOAR1) and anonymous play stats (STATS1) carded
 - Sound Dec 20: the crossroads songbirds chirp (two calls, at random, perched and taking off); a music-box climb when you level up (CHIRP1, LVL1, his picks)
 - v0.826 Art 1: the Ruined Chapel's whole cult turns and walks every way: chanter, mender, summoner, deacon and Brother Tallow; the ashcaller takes real steps (CULT8)
-- Code Dec 20: a training dummy in the sim (backend only) and the higher-monsters table for his pick (DUMMY1, BAL2 step 7; nothing in the game changed)
 - Sound Dec 20: the Ruined Chapel's new song (Ash hymn, 4:41) in the game, with the chapel's own new instruments (MUS10, his OK)
 - Art 1 Dec 20: cult round 2: the deacon and mender swing down in front of them from behind, the chanter raises his censer before the swing, the ashcaller fixes shown big (CULT8, showcase only)
 - Art 1 Dec 19: the chanter, mender, summoner, deacon and Brother Tallow drafted in 8 directions, and the ashcaller's shorter arm and real steps (CULT8, taken from Art 2; showcase only)
