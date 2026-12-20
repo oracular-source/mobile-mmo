@@ -20,7 +20,8 @@ TOWARD or AWAY: two red eyes = toward you, one at the hood's edge = side, none a
 HIS WAY OF MOVING: a bent-over shuffle. Short sliding steps (each boot moves a pixel or two, never lifts far), the whole top dips on each
   step and the hump rocks side to side (front/back) or nods forward (side on), the ragged hem sways, and the flask swings a pixel with his
   hand while its bubbles keep rising and trail back behind him. Idle = the approved idle (breath + bubbles) in every view.
-STRIKE: the flask drawn up, jabbed where he faces with a slop of green, a splash, the hand back down. CAST (Mend): the shared straight-up
+STRIKE: the flask drawn up, jabbed where he faces (from behind, n/ne/nw: lifted up over the hump, then swung over and DOWN ahead of him
+  out of sight, the slop splashing on the ground ahead; the ashcaller's from-behind rule) with a slop of green, a splash, the hand back down. CAST (Mend): the shared straight-up
   hold: flask lifted on a bent elbow (never a long arm) while green motes are drawn in, then the approved green ring goes out twice.
 
 REFERENCES, technique only (searched "pixel art hunchback sprite 8 directions walk", "video game hunchback plague doctor potion flask sprite"):
@@ -198,12 +199,37 @@ def lay(v, B, arm, fl, *fire):
 def attack(v):
     """[wind, smear, hit, rec]: the flask drawn up and jabbed where he faces, a slop of green thrown off it, a splash, the hand back down."""
     q = POSE[v]; dx, dy = V[v]
+    if dy < 0: return away(v)
     wa, wp = limb(q['wind'], -dx); ha, hp = limb(q['hit'], dx); ra, rp = limb(q['rec'])
     w, h = mid(wp), mid(hp); l = math.hypot(dx, dy); out = (round(h[0] + dx / l * 4), min(-1, round(h[1] + dy / l * 4)))
     return {'wind': lay(v, body(v, lean=-dx), wa, held(wp, 2), sparks(*w, [(0, -5), (-2, -4), (2, -6)], 'jJj')),
             'smear': lay(v, body(v, 1, dx), ha, held(hp, 4), streak(w, swing(hp, w, out, hp[0]), out, 4, 'J', 'j')),
             'hit': lay(v, body(v, 1, dx), ha, held(hp, 4), {(out[0] + (x if dx >= 0 else -x), out[1] + y): 'jJj'[j % 3] for j, (x, y) in enumerate(BURST) if out[1] + y <= 0}),
             'rec': lay(v, body(v), ra, held(rp, 6), sparks(*rp[-1], [(dx * 3, 3), (dx * 4 - 1, 5), (dx * 2, 6)], 'jJj'))}
+
+
+# From behind (owner, Dec 20: "jabbing upwards instead of swinging down" from n/ne/nw), the ashcaller's from-behind rule: the flask goes UP
+# over his hump on a bent elbow (arm in front, beside the hump), then swings over and DOWN in front of him, away from the camera: the arm
+# foreshortens forward, hand and flask drop out of sight behind the hump, and the green slop lands on the ground ahead of him (above his
+# head on screen), splashing there. The empty hand then comes back down beside him. Shoulder per view = REST[v][0].
+AWAY = {'n':  dict(wind=[(5, 11), (7, 8), (7, 5)],  smear=[(5, 11), (5, 9), (4, 8)], hit=[(5, 11), (5, 9), (4, 10)], rec=[(5, 11), (8, 13), (9, 15)]),
+        'ne': dict(wind=[(5, 11), (7, 8), (8, 5)],  smear=[(5, 11), (6, 9), (5, 8)], hit=[(5, 11), (6, 9), (5, 10)], rec=[(5, 11), (8, 13), (10, 15)]),
+        'nw': dict(wind=[(4, 11), (6, 8), (6, 5)],  smear=[(4, 11), (4, 9), (3, 8)], hit=[(4, 11), (4, 9), (3, 10)], rec=[(4, 11), (7, 13), (8, 15)])}
+for v, q in AWAY.items():
+    for k, (sh, el, hd) in q.items(): assert math.dist(sh, el) <= UPPER and math.dist(el, hd) <= FORE, (v, k, 'the arm is longer than his front arm')
+
+
+def away(v):
+    """[wind, smear, hit, rec] facing away: up over the hump, over and down out of sight ahead of him, the slop splashing on the ground ahead."""
+    q = AWAY[v]; dx = V[v][0]
+    wa, wp = limb(q['wind'], -1); sa, sp = limb(q['smear']); ha, hp = limb(q['hit']); ra, rp = limb(q['rec'])
+    w = mid(wp); to = (dx * 3 - 1, T - 3); top = ((w[0] + to[0]) / 2 + 1, T - 9)          # the slop's path bows up over the hump
+    drops = {(to[0] + (x if dx >= 0 else -x), to[1] + y // 2): 'jJj'[j % 3] for j, (x, y) in enumerate(BURST) if to[1] + y // 2 <= T + 1}
+    drops.update({(to[0] + x, to[1] + 1): 'j' if abs(x) > 1 else 'J' for x in range(-2, 4)})                              # the slop puddle it lands as
+    return {'wind': over(body(v, lean=1), wa, held(wp, 2), sparks(*w, [(0, -5), (-2, -4), (2, -6)], 'jJj')),          # up over the hump, leaning onto it
+            'smear': over(streak(w, top, to, 3, 'J', 'j'), held(sp, 4), sa, body(v, 1, -1)),                           # over and down behind the hump
+            'hit': over(drops, held(hp, 4), ha, body(v, 1)),                                                            # gone ahead of him, the splash
+            'rec': lay(v, body(v), ra, held(rp, 6), sparks(to[0], to[1] + 1, [(-2, 0), (2, 0), (0, 1)], 'jJj'))}
 
 
 CAST_TO = {}                                                  # where the flask's light is when Mend goes out, per view
@@ -269,13 +295,13 @@ def board(get, k, views=ORDER, cw=46, ch=40, gy=34, cols=4, guide=False, label=T
                 for q in range(0, cw, 3): im.putpixel((x + q, y + gy + T + r), (255, 80, 200))
     im = im.resize((im.width * k, im.height * k), Image.NEAREST)
     if label:
-        d = ImageDraw.Draw(im); d.fontmode = '1'; font = ImageFont.load_default(size=34)
+        d = ImageDraw.Draw(im); d.fontmode = '1'; font = ImageFont.load_default(size=48)
         for j, v in enumerate(views): d.text((j % cols * cw * k + 8, j // cols * ch * k + 6), NAMES.get(v, '') if isinstance(v, str) else '', fill=(240, 236, 220), font=font)
     return im
 
 
 def clips(out):
-    B = lambda get: board(get, 8)
+    B = lambda get: board(get, 10, cols=2)                    # owner Dec 20: bigger, 2 x 4 (s|se, e|ne, n|nw, w|sw), 10x
     gif(out + '/mender-stand.gif', [B(lambda v: VIEWS[v]['idle'][i]) for i in range(12)], IDLE_MS)
     gif(out + '/mender-walk.gif', [B(lambda v: VIEWS[v]['walk'][i % 4]) for i in range(12)], [170] * 12)
     F, D = [], []

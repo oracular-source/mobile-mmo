@@ -22,7 +22,11 @@ HIS WAY OF MOVING: a slow rolling waddle. Two steps per 12 frames: his whole top
   boot lifts out of sight under the hem, he dips as each foot lands; from the side he rocks forward onto each step instead. The censer never
   stops: one full pendulum swing per 12 frames, standing or walking, a quarter swing behind his roll (the roll drives it, like a weight on a
   chain), and walking its smoke streams out behind him instead of rising straight.
-ATTACK: the censer drawn back over his shoulder on a short chain, swung round in an arc into wherever he faces (the chain let out, at most
+ATTACK (owner, Dec 20: "it kind of teleports to the top of his head"): 11 lift in-betweens first (0.025 s each, then the held wind 0.115 s:
+  the same 0.39 s as EATK_T's wind), arm rising, body leaning into it, the censer swinging round his hand on a straight chain (never more than
+  ~3 px a frame), round his outer side (side-on: up in front of him, never across his face). From behind (n, ne, nw): raised over his shoulder,
+  then up over his hood and DOWN in front of him, landing past his hood with its lower half hidden behind it. Then:
+  the censer drawn back over his shoulder on a short chain, swung round in an arc into wherever he faces (the chain let out, at most
   10 px), sparks and ash on the hit, then it swings back to hang in front of him.
 CHANT (no cast bar, played once, 4 x 0.22 s like the live front): the censer goes up and round over his head on a raised arm, the smoke turns
   violet and his eyes with it. The approved front's four censer spots, turned to his hand's side in each view.
@@ -195,28 +199,71 @@ def streak(a, m, b, w, hot, cool):
 
 
 ARM = 6.3; CHAIN = 10
-HIT = {'s': (-3, 20), 'se': (9, 18), 'e': (17, 12), 'ne': (13, 3), 'n': (4, -3), 'nw': (-6, -2), 'w': (-17, 12), 'sw': (-13, 18)}   # censer's middle as it lands
+HIT = {'s': (-3, 20), 'se': (9, 18), 'e': (17, 12), 'ne': (3, 0), 'n': (0, 0), 'nw': (-3, 0), 'w': (-17, 12), 'sw': (-13, 18)}   # censer's middle as it lands
+# From behind (owner rule, the ashcaller's fix): the censer goes up over his hood, then comes DOWN in front of him, away from you, and lands
+# just past his hood (its lower half hidden behind it), never on his head or jabbing up and out.
+LIFT_N = 12                                                     # in-between frames raising the censer (owner, Dec 20: it teleported up)
+
+
+def sgn(x): return (x > 0) - (x < 0)
+
+
+def lifts(rh, rc, wh, wc, way, n):
+    """Hand from rh to wh, the censer from rc to wc swinging round the hand on its chain (a pendulum: slow off the bottom, the chain
+    straight), going round by the `way` side (-1 = screen left) so it never passes through him. n frames, the last one is the wind."""
+    a0 = math.atan2(rc[1] - rh[1], rc[0] - rh[0]); a1 = math.atan2(wc[1] - wh[1], wc[0] - wh[0]); r0 = math.dist(rh, rc); r1 = math.dist(wh, wc)
+    best = None
+    for d in (a1 - a0, a1 - a0 + 2 * math.pi, a1 - a0 - 2 * math.pi):
+        if abs(d) > 1.6 * math.pi: continue
+        mx = math.cos(a0 + d / 2)
+        if best is None or mx * way > math.cos(a0 + best / 2) * way: best = d
+    out = []
+    for k in range(1, n + 1):
+        t = k / n; e = 0.8 * t + 0.2 * t * t * (3 - 2 * t)     # a little ease in and out: he heaves it, it settles over his shoulder
+        h = (rh[0] + (wh[0] - rh[0]) * e, rh[1] + (wh[1] - rh[1]) * e); ang = a0 + best * (0.8 * e + 0.2 * t * t)   # the censer lags the hand a little
+        r = r0 + (r1 - r0) * e; out.append(((round(h[0]), round(h[1])), (round(h[0] + r * math.cos(ang)), round(h[1] + r * math.sin(ang)))))
+    out[-1] = (wh, wc); return out
+
+
+def compose2(v, B, arm, held, fx=(), behind=False):
+    """compose(), but `behind` puts the censer (and its streak) behind him in any view: from behind it lands past his hood, out of sight."""
+    if not behind: return compose(v, B, arm, held, {}, fx)
+    out = {}
+    for l in (*fx, held): out.update(l)
+    if v in FAR: out.update(arm); out.update(B)
+    else: out.update(B); out.update(arm)
+    return out
 
 
 def attack(v):
-    """[wind, smear, hit, rec]. Drawn back over his shoulder, round in an arc on the let-out chain, into where he faces, back to hanging."""
+    """{lift: [LIFT_N-1 in-betweens], wind, smear, hit, rec}. From hanging, his arm comes up and the censer swings round on its chain up over
+    his shoulder (lift), held there (wind), whirled round on the let-out chain into wherever he faces, back to hanging."""
     dx, dy = V[v]; side = SIDE[v]; sh = REST[v][0]; P = lambda p, dn=0, lean=0: (p[0] + lean, T + p[1] + dn)
-    # wind: hand up beside his hood, the censer hanging back over that shoulder
-    wh = (sh[0] - dx * 2 + side, sh[1] - 6); wa = (wh[0] - dx * 4 + (side * 2 if dx == 0 else 0), wh[1] - 7)
-    # hit: the arm out toward the landing spot, the chain let out to at most CHAIN
+    wl = side if dx == 0 else -dx                              # he leans back with it (straight on: toward the arm, a twist into it)
+    if dy < 0:  # from behind: hand up beside the hood, the censer raised over that shoulder
+        wh = (sh[0] + side, sh[1] - 6); wa = (wh[0], wh[1] - 7)
+    else:
+        wh = (sh[0] - dx * 2 + side, sh[1] - 6); wa = (wh[0] - dx * 4 + (side * 2 if dx == 0 else 0), wh[1] - 7)
     hat = HIT[v]; hh = toward(sh, hat, ARM)
     if math.dist(hh, hat) > CHAIN: hat = toward(hh, hat, CHAIN)
-    # smear: three quarters of the way round
-    m = bow(wa, hat, sh); t = 0.78; u = 1 - t; sat = tuple(round(u * u * wa[q] + 2 * u * t * m[q] + t * t * hat[q]) for q in (0, 1)); sh2 = toward(sh, sat, ARM)
-    # rec: back to hanging; from behind it hangs out at his side, so the robe doesn't swallow it
+    if dy < 0: m = ((wa[0] + hat[0]) / 2, -12)                 # up and over the top, then down in front of him
+    else: m = bow(wa, hat, sh)
+    t = 0.78; u = 1 - t; sat = tuple(round(u * u * wa[q] + 2 * u * t * m[q] + t * t * hat[q]) for q in (0, 1)); sh2 = toward(sh, sat, ARM)
     rh = (sh[0] + dx * 3 + (side * 5 if dy < 0 else 0), sh[1] + 2); ra = (rh[0] + (dx * 2 if dy >= 0 else side), rh[1] + 6)
-    f = {}
-    B0 = body(v, lean=-dx); f['wind'] = compose(v, B0, limb([P(sh, 0, -dx), P(wh, 0, -dx)]), swung(P(wh, 0, -dx), P(wa, 0, -dx)), {})
-    B1 = body(v, 1, lean=dx)
-    f['smear'] = compose(v, B1, limb([P(sh, 1, dx), P(sh2, 1, dx)]), swung(P(sh2, 1, dx), P(sat, 1, dx)), {},
-                         (streak(P(wa, 1, dx), P(m, 1, dx), P(sat, 1, dx), 4, 'G', 'n'),))
+    # lift: from the standing pose (censer hanging straight, 8 px under the hand) to the wind
+    r0 = REST[v][1]; c0 = (r0[0], r0[1] + 8)
+    way = dx if dy == 0 and dx else side                       # round his outer side; side-on up in front of him: never across his face
+    f = {'lift': []}
+    for k, (h, c) in enumerate(lifts(r0, c0, wh, wa, way, LIFT_N)):
+        ln = wl if k >= LIFT_N // 3 else 0
+        fr = compose(v, body(v, lean=ln), limb([P(sh, 0, ln), P(h, 0, ln)]), swung(P(h, 0, ln), P(c, 0, ln)), {})
+        if k < LIFT_N - 1: f['lift'].append(fr)
+        else: f['wind'] = fr
+    B1 = body(v, 1, lean=dx); far = dy < 0
+    f['smear'] = compose2(v, B1, limb([P(sh, 1, dx), P(sh2, 1, dx)]), swung(P(sh2, 1, dx), P(sat, 1, dx)),
+                          (streak(P(wa, 1, dx), P(m, 1, dx), P(sat, 1, dx), 4, 'G', 'n'),), behind=False)
     hc = P(hat, 1, dx)
-    f['hit'] = compose(v, B1, limb([P(sh, 1, dx), P(hh, 1, dx)]), over(swung(P(hh, 1, dx), hc), sparks(hc[0], hc[1], [(x * (dx or 1), y) for x, y in BURST], 'gGZ')), {})
+    f['hit'] = compose2(v, B1, limb([P(sh, 1, dx), P(hh, 1, dx)]), over(swung(P(hh, 1, dx), hc), sparks(hc[0], hc[1], [(x * (dx or 1), y) for x, y in BURST], 'gGZ')), behind=far)
     f['rec'] = compose(v, body(v), limb([P(sh), P(rh)]), swung(P(rh), P(ra)), {})
     return f
 
@@ -244,7 +291,11 @@ def chant(v):
 VIEWS = {v: {'stand': figure(v, 0), 'idle': idle(v), 'walk': walk(v)} for v in ORDER}
 BITES = {v: attack(v) for v in ORDER}
 CASTS = {v: chant(v) for v in ORDER}
-EATK = [0.39, 0.05, 0.07, 0.13]                               # EATK_T.chanter, js/anim.js
+EATK = [0.39, 0.05, 0.07, 0.13]                               # EATK_T.chanter, js/anim.js (the game's four beats; total kept)
+LIFT_T = [0.025] * (LIFT_N - 1)                                # the wind's 0.39 s split: the lift in-betweens, then the held wind
+ATK_T = LIFT_T + [round(EATK[0] - sum(LIFT_T), 3)] + EATK[1:]   # every strike frame's time, lift first; sums to the same 0.64 s
+ATK_K = ['lift'] * (LIFT_N - 1) + ['wind', 'smear', 'hit', 'rec']
+def strike(v): return BITES[v]['lift'] + [BITES[v][k] for k in ('wind', 'smear', 'hit', 'rec')]
 GAME_VIEWS = ('e', 'w', 's', 'n')                             # js/render.js dirBite picks only these four for a strike
 
 
@@ -267,11 +318,11 @@ def export():
     half = max(abs(x) for f in frames for x, y in f); top = min(y for f in frames for x, y in f)
     grid = lambda f: [''.join(f.get((x, y), '.') for x in range(-half, half + 1)) for y in range(top, 1)]
     def pose(f): p = X.pose(f); return {'rows': p['rows'], 'ox': half - p['ax'], 'by': p['by']}
-    out = {'por': 1, 'pal': PAL, 't': EATK, 'ms': IDLE_MS, 'wms': WALK_MS, 'crt': CHANT_T, 'v': {}, 'b': {}, 'c': {}, 'far': sorted(FAR)}
+    out = {'por': 1, 'pal': PAL, 't': [ATK_T[LIFT_N - 1]] + EATK[1:], 'lt': LIFT_T, 'ms': IDLE_MS, 'wms': WALK_MS, 'crt': CHANT_T, 'v': {}, 'b': {}, 'c': {}, 'far': sorted(FAR)}
     for v in ORDER:
         st = grid(VIEWS[v]['stand'])
         out['v'][v] = {'stand': st, 'walk': [grid(f) for f in VIEWS[v]['walk']], 'idle': [patch(st, grid(f)) for f in VIEWS[v]['idle']]}
-        if v in GAME_VIEWS: out['b'][v] = {k: pose(f) for k, f in BITES[v].items()}
+        if v in GAME_VIEWS: out['b'][v] = {k: ([pose(f) for f in fr] if k == 'lift' else pose(fr)) for k, fr in BITES[v].items()}
         out['c'][v] = {'h': [], 'r': [pose(f) for f in CASTS[v]]}
     return out
 
@@ -305,7 +356,7 @@ def clips(out):
     gif(out + '/chanter-walk.gif', [B(lambda v: VIEWS[v]['walk'][i]) for i in range(12)], WALK_MS)
     F, D = [], []
     for i in range(6): F.append(B(lambda v: VIEWS[v]['idle'][i])); D.append(160)
-    for k, t in zip(('wind', 'smear', 'hit', 'rec'), EATK): F.append(B(lambda v: BITES[v][k])); D.append(t * 1000)
+    for j, t in enumerate(ATK_T): F.append(B(lambda v: strike(v)[j])); D.append(t * 1000)
     for i in range(6, 12): F.append(B(lambda v: VIEWS[v]['idle'][i])); D.append(160)
     gif(out + '/chanter-attack.gif', F, D)
     F, D = [], []
@@ -323,6 +374,6 @@ if __name__ == '__main__':
         assert un == VIEWS['s']['idle'][i], ('the front must stay the approved picture', i, set(un.items()) ^ set(VIEWS['s']['idle'][i].items()))
     board(lambda v: VIEWS[v]['stand'], 8, guide=True).save(out + '/turntable.png')
     strip = lambda name, fs, n, k=5: board(lambda q: fs(q[0])[q[1]], k, [(v, i) for v in ORDER for i in range(n)], cols=n * 2, label=False).save(out + '/' + name)
-    strip('walk.png', lambda v: VIEWS[v]['walk'][::2], 6); strip('attack.png', lambda v: list(BITES[v].values()), 4); strip('cast.png', lambda v: CASTS[v], 4)
-    used = {c for v in ORDER for f in VIEWS[v]['idle'] + VIEWS[v]['walk'] + list(BITES[v].values()) + CASTS[v] for c in f.values()}; assert used <= set(PAL), used - set(PAL)
+    strip('walk.png', lambda v: VIEWS[v]['walk'][::2], 6); strip('attack.png', strike, len(ATK_T)); strip('cast.png', lambda v: CASTS[v], 4)
+    used = {c for v in ORDER for f in VIEWS[v]['idle'] + VIEWS[v]['walk'] + strike(v) + CASTS[v] for c in f.values()}; assert used <= set(PAL), used - set(PAL)
     clips(out); export(); print('ok', out)

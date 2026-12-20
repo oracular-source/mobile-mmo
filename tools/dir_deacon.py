@@ -170,6 +170,15 @@ POSE = {'s':  dict(wind=((-8, 5), 98),  up=((0, 4), 90),   hit=((0, 13), -90)),
         'nw': dict(wind=((8, 5), 92),   up=((-1, 4), 88),  hit=((-3, 8), 118))}
 
 
+# From behind (n, ne, nw): where the scepter's head lands (ahead of him, hidden behind his shoulders), his hands (right, left) low ahead of
+# him, and the rod's angle (pointing down and away). Drawn behind his body, so only the sleeves on his shoulders and the sparks show.
+AWAY_IMPACT = {'n': (0, 9), 'ne': (2, 9), 'nw': (-2, 9)}
+AWAY_HANDS = {'n': ((-1, 10), (1, 10)), 'ne': ((0, 10), (2, 10)), 'nw': ((-2, 10), (0, 10))}
+AWAY_FLARE = [(-8, -2), (8, -2), (-9, 0), (9, 0), (-8, -4), (8, -4), (-10, -3), (10, -3), (-8, 3), (8, 3)]   # wider, so the flare shows past his shoulders
+AWAY_MID = {'n': ((1, 4), (-1, 4)), 'ne': ((2, 4), (0, 4)), 'nw': ((0, 4), (-2, 4))}   # hands mid-swing, hidden by the mitre
+AWAY_DEG = {'n': -90, 'ne': -80, 'nw': -100}
+
+
 def ik(sh, hd, v):
     """Elbow for an arm from sh to hd with UPPER / FORE: bent outward (front and back views) or down (side views)."""
     d = math.dist(sh, hd); assert d <= UPPER + FORE + 0.01, (v, sh, hd, 'out of reach')
@@ -237,8 +246,19 @@ def attack(v):
     smear = lay(v, body(v, 1, dx, hand=False), scepter((g1[0][0], T + g1[0][1] + 1), g1[1]), ra, la, streak(a, mid, b, 3, 'Y', 'y'))
     hit = lay(v, body(v, 1, dx, hand=False), scepter((g1[0][0], T + g1[0][1] + 1), g1[1]), ra, la,
               {(b[0] + x, b[1] + y): 'YYYYyy'[j % 6] for j, (x, y) in enumerate(BONK) if b[1] + y <= 0})
-    rh = (rs[0] + (4 if rs[0] > 0 else -4), 10) if dy < 0 else (rs[0] + (dx * 3 if dx else -2), 9); rd = 90 - 35 * dx    # from behind it comes back down outside him, where you can see it
+    if dy < 0:      # owner, Dec 20: from behind he was bonking his own mitre. From-behind rule (dir_ashcaller cast, AWAY_HIT): raised up over
+        # the mitre, then brought DOWN in front of him, away from you: the head arcs over the top and drops out of sight behind his
+        # shoulders; only the sparks flare out past his head where it lands. Hands end low ahead of him, so just the sleeves show.
+        ih = AWAY_IMPACT[v]; c = (ih[0], T + ih[1] + 1); top = ((a[0] + c[0]) / 2 + 7 + dx * 2, T - 6)      # bows out on his scepter side as it comes over
+        hd = AWAY_HANDS[v]; ra = arm2(v, rs, hd[0], 1); la = arm2(v, ls, hd[1], 1)
+        sc = scepter((hd[0][0], T + hd[0][1] + 1), AWAY_DEG[v])
+        mh = AWAY_MID[v]; smear = over(streak(a, top, c, 3, 'Y', 'y'), scepter((mh[0][0], T + mh[0][1] + 1), AWAY_DEG[v]),
+                                       arm2(v, rs, mh[0], 1), arm2(v, ls, mh[1], 1), body(v, 1, dx, hand=False))   # mid-swing: elbows up and out
+        burst = {(c[0] + x, c[1] + y): 'YYYYyy'[j % 6] for j, (x, y) in enumerate(BONK + AWAY_FLARE) if c[1] + y <= 0 and y >= -4}   # only below the mitre's band: never a halo on his hat
+        hit = over(burst, sc, ra, la, body(v, 1, dx, hand=False))
+    rh = (rs[0] + (4 if rs[0] > 0 else -4), 10) if dy < 0 else (rs[0] + (dx * 3 if dx else -2), 9); rd = 75 if dy < 0 else 90 - 35 * dx    # from behind it tips outward, never back across his mitre; from behind it comes back down outside him, where you can see it
     rec = lay(v, body(v), scepter((rh[0], T + rh[1]), rd), arm2(v, rs, rh), {})
+    if dy < 0: rec = over(scepter((rh[0], T + rh[1]), rd), arm2(v, rs, rh), body(v))        # from behind: hand over the rod, like north
     return {'wind': wind, 'wind2': wind2, 'smear': smear, 'hit': hit, 'rec': rec}
 
 
@@ -298,8 +318,8 @@ def board(get, k, views=ORDER, cw=CW, ch=CH, gy=GY, cols=4, guide=False, label=T
     return im
 
 
-def clips(out, k=7):
-    B = lambda get: board(get, k)
+def clips(out, k=10):
+    B = lambda get: board(get, k, cols=2)      # owner, Dec 20: bigger, 2 across (s|se, e|ne, n|nw, w|sw)
     gif(out + '/deacon-stand.gif', [B(lambda v: VIEWS[v]['idle'][i]) for i in range(12)], IDLE_MS)
     gif(out + '/deacon-walk.gif', [B(lambda v: VIEWS[v]['walk'][i]) for i in range(12)], [WALK_MS] * 12)
     F, D = [], []
